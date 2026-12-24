@@ -2,7 +2,7 @@
 
 > **Draft of 24 December 2026, written by the AI tool from the project's files. It belongs to the students: correct it, cut it, say it in your own words. Do not hand it in as it is.** Only you can fill the boxes marked [student writes]. Delete this frame when the page is yours.
 
-**In three sentences.** An AI tool (Claude) made most of the drawings, programs, sums and texts of this project. A student set the goals, measured the real parts, printed and built the first plastic dart, and refused some of the tool's ideas. Nothing has been thrown, no drill has been in soil, and no anchor has been pulled, so almost every number we show is calculated or guessed.
+**In three sentences.** An AI tool (Claude) made most of the drawings, programs, sums and texts of this project. A student set the goals, measured the real parts, printed the first plastic dart and tried how its parts fit, and refused some of the tool's ideas. Nothing has been thrown, no drill has been in soil, and no anchor has been pulled, so almost every number we show is calculated or guessed.
 
 ## Who did what
 
@@ -10,7 +10,7 @@
 |---|---|---|
 | Goals, rules, choice between designs | student | dated notes, some with the student's words |
 | Measuring motors and boards with a caliper | student | a file of caliper photos |
-| Printing the first full size dart, putting it together, finding its faults | student | notes of 20 December. **No photo is in the files yet** |
+| Printing the first full size dart, trying how its parts fit, finding its faults | student | notes of 20 December. **No photo is in the files yet** |
 | Wiring, running motors on the table | student, with a test program and steps from the tool | notes and measured currents |
 | Drawings, programs, simulations, sums | AI tool, after the student's wishes | the files |
 | Looking for faults in all that | further runs of the same tool, and the student | dated reports |
@@ -52,12 +52,12 @@
 
 | The mistake | Found by |
 |---|---|
-| "The dart holds 49 N in garden soil." The number had been typed in, not worked out. Now 38 N (20 to 60), and 6 N in dry sand | AI tool, checking its own work |
-| Two motors drawn a quarter turn wrong. They would not have fitted, and several AI checks had missed it | AI tool, **in the student's caliper photos** |
+| "The dart holds 49 N in garden soil." The number had been typed in, not worked out. Now 38 N (20 to 60), and 6 N in dry sand, both calculated and only with the drills all the way in | AI tool, checking its own work |
+| Two motors drawn a quarter turn wrong. By the drawing they would not have fitted, and several AI checks had missed it | AI tool, **in the student's caliper photos** |
 | Loose motor box, wobbling tray, snapped tabs, a nose that nothing held, a rope on a cap | **student, with the plastic in the hand** |
 | Springs counted with 18.1 joules. The maker's own numbers give 14.8, and a throw of 4.8 m, not 5.8 | second sums |
 | The launcher program could shoot without an order when one contact stuck: 112 of 610 simulated draws. After the repair 0 of 2,440 | a second model of the machine |
-| "Three small gears pull 11 % harder." They pull about 9 % less | AI tool, checking its own claim |
+| "Three small gears pull 11 % harder." By our sums they pull about 9 % less | AI tool, checking its own claim |
 | "Set a screw first" was the best machine on 23 December (41 of 100 imagined places). A day later it is last (10), and no machine at all is the likeliest answer (58) | AI tool, with measurements by others and a second program |
 
 [student writes: Did you find mistakes that are not in this list? How did you notice them?]

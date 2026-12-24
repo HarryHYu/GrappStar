@@ -86,7 +86,7 @@ G.setdefault("T", (.6, [[(.02, .97), (.58, 1)], [(.3, .98), (.28, 0)]])); G.setd
 def garden(seed, day, V, **ink):
     f = Form("garden", THIN, 7, seed, **ink); y0 = next(w for w in f.w if w[4] == "Round")[3]; y1 = next(w for w in f.w if w[4] == "again")[1] + 60; no, kg = units(f.w, "no.", y0, y1), units(f.w, "kg", y0, y1); E = {n: units(f.w, n, y0, y1) for n in ("out", "limit", "broke", "stone", "other")}; d = next(w for w in f.w if w[4] == "Date"); f.p.write(d[2] + 6, d[3] - 3, "28 Dec" if day == 1 else "29 Dec"); q = [w for w in f.w if w[4] == ("one" if day == 1 else "two") and abs(w[1] - d[1]) < 4][0]; f.p.ring(q[0] - 22, q[1] - 2, q[2] + 3, q[3] + 2); q = [w for w in f.w if w[4] == "settled"][0]; f.p.ring(q[0] - 3, q[1] - 2, q[2] + 26, q[3] + 2); f.T["day"] = dict(value=day, ask=None); f.T["soil"] = dict(value="settled soil", ask=None)
     for r, row in V.items():
-        if r > 6: a = units(f.w, "again", y0, y1)[r - 7]; f.p.write(a[0] + 5, a[3] + 11, str(row[3])); name = f"again round {row[3]}"
+        if r > 6: a = units(f.w, "again", y0, y1)[r - 7]; f.p.write(a[0] + 34, a[3] + 13, str(row[3])); name = f"again round {row[3]}"
         else: name = f"round {r + 6 * (day - 1)}"
         for j, (n, v) in enumerate(zip(("thick", "long", "middle"), row)):
             at = GO[row[3] if r > 6 else r].index("TLM"[j]); i = 3 * (r - 1) + at          # the boxes stand in the order of pulling

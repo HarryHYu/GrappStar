@@ -8,11 +8,11 @@
 | [ONE_BOX.pdf](ONE_BOX.pdf), A4 | the teacher: what is in it, 25 minutes, what to say, what to do when everything is "=" |
 | [BOARD.pdf](BOARD.pdf), A4, better copied to A3 | the table of 12 pairs, filled by two or three classes |
 | [ONCE_AT_SCHOOL.pdf](ONCE_AT_SCHOOL.pdf), A4 | the student: once in the own school, three numbers with their limits |
-| `one_box_PLA.3mf` | 2 sticks, 2 ploughs: 1 h 58, 59 g (Bambu Studio, shapes of `../print`, not changed) |
+| `one_box_PLA.3mf` | 2 sticks, 2 ploughs: 1 h 58, 59 g (calculated by Bambu Studio, shapes of `../print`, not changed) |
 
 ## Six pairs in one lesson was wrong
 
-The first idea was six pairs in 25 minutes and "6 of 6 is clear". Played 1000 times ([play.txt](play.txt)):
+The first idea was six pairs in 25 minutes and "6 of 6 is clear". Played 1000 times by a computer, no class was there ([play.txt](play.txt)):
 
 | | 6 of 6 for the plough, of 1000 |
 |---|---|
@@ -22,11 +22,11 @@ The first idea was six pairs in 25 minutes and "6 of 6 is clear". Played 1000 ti
 | sand too dry, scale with fine steps / steps of 0.2 kg | 821 / 639 |
 | no difference at all | 2, and 6 for the stick |
 
-- So even a true "almost twice as strong" is seen clearly in fewer than half of the lessons. **A jerk or one frozen reading costs little. A scale that always freezes costs most.** Dry sand does not hide the winner, but its kilos are tiny (0.07 and 0.3), and a real scale may show nothing at all. The sum does not know that.
+- So by this sum even a true "almost twice as strong" is seen clearly in fewer than half of the lessons. **A jerk or one frozen reading costs little. A scale that always freezes costs most.** Dry sand does not hide the winner, but its kilos are tiny (0.07 and 0.3), and a real scale may show nothing at all. The sum does not know that.
 - **"=" six times never came up in these sums.** If it happens, it is the scale or the sand, or our numbers are wrong.
 - **And six pairs do not fit.** With 3.2 minutes a pair, 17 minutes hold six in 53 of 1000 lessons, four or five in 825. With the 4 minutes of a cold reader: three or fewer in 628.
 
-**Now: 12 pairs over two or three classes, one table, judged only at the end.** Clear in 917 of 1000 (spread 30 %) or 471 (spread 50 %). With no difference at all in 18. Pairs count as independent here, which they are only roughly.
+**Now: 12 pairs over two or three classes, one table, judged only at the end.** By the same sum clear in 917 of 1000 (spread 30 %) or 471 (spread 50 %). With no difference at all in 18. Pairs count as independent here, which they are only roughly.
 
 ## Compared with three free lessons
 

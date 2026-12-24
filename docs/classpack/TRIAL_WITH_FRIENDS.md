@@ -4,7 +4,7 @@
 
 **You need:** 3 to 5 people of 12 or older, one adult, one printed kit, two loops of cord 50 cm long (2 to 3 mm thick), a 5 kg spring scale or a luggage scale, a ruler, glasses for everybody, garden gloves, pencils, a phone for time and photos. Two of you: one leads, one only watches and writes.
 
-**The day before:** an adult knows that no pipes or cables lie there. Not sure? Take a big box of soil. Dig a patch of 1.2 x 1 m, 15 cm deep. Take out stones and roots. Water it a little until a ball of soil just holds. Rake it level and pat it with the flat hand. Damp sand works too. Not the lawn, not hard ground, not dry sand, no potting mix. Hang a full 1 litre bottle on the scale: it must show about 1.0 kg.
+**The day before:** the cable plans are there (byda.com.au) and an adult shows the spot. No plans? Take a big box of soil. Dig a patch of 1.2 x 1 m, 15 cm deep. Take out stones and roots. Water it a little until a ball of soil just holds. Rake it level and pat it with the flat hand. Damp sand works too. Not the lawn, not hard ground, not dry sand, no potting mix. Hang a full 1 litre bottle on the scale: it must show about 1.0 kg.
 
 ![Stick, screw and plough in the ground, computer picture](img/in_the_ground.png "165 mm")
 
@@ -20,7 +20,7 @@
 |---|---|
 | 0 to 5 | Tell them only the question: "How many kilos will each of these three hold, 5 cm deep?" Show the safety rules. Do not explain more. |
 | 5 to 10 | Everybody writes three guesses in kg and hides them. |
-| 10 to 32 | You are only one group, so you pull all three (in class each group pulls the stick and one other). 15 pulls, 5 for each anchor, in turns: stick, screw, plough, stick, screw, plough. A new spot each time, 20 cm from the last one. The screw goes in with turns to the right until one eye looks at the puller. The plough goes in slanting until its foot lies on the ground. |
+| 10 to 32 | You are only one group, so you pull all three (in class each group pulls the stick and one other). 15 pulls, 5 for each anchor, in turns: stick, screw, plough, stick, screw, plough. A new spot each time, 20 cm from the last one. The screw goes in with turns to the right until one eye looks at the puller. The plough goes in slanting until its foot lies on the ground. The minutes are guessed. Too slow? Then three pulls for each. |
 | 32 to 36 | Put the five numbers of each anchor in order. The one in the middle is the result. Show the guesses. |
 | 36 to 45 | The five questions on the next page. |
 

@@ -1,8 +1,9 @@
 {
- "drill_bite/BITE_TEST.md": "1d5ae5a1cb5474c701c9a2e0642d64bb96b19e7840fd7092d9f0fa2a96cab896",
- "drill_bite/PULL_IT_THERE.md": "bd07cf62639604dd47b5d2d06e747ce6d5d76a68c25307cdf705807e17de658a",
+ "drill_bite/BITE_TEST.md": "0e143a39b8c9517b4e4ecd4180e5e846f2d6ab55f6364aa94a05444fce9aeba3",
+ "drill_bite/PULL_IT_THERE.md": "f113d740ffe9cc149a7e4953820cd0dbec0ed3fa0a29f3ba58e74bc4a8d19425",
  "drill_bite/expect/EXPECT.md": "a36f0499e281a0959e6207e6a179529a356d091ed026927116114d01d8c37599",
- "test_days/GARDEN_DAY.md": "6e91062c047efc60078674ccbe4b35670ae19ae1af035de27302dc35b67952be",
- "test_days/make_pdf.py": "81efe876cb03ea8837b4a5686f68648ecd40e5d1fde8ee8e0a95efc5b0386c45",
- "anchor_tests/PULL_FORM.pdf": "72f7f1644d067412e7534a9f90acbae8ed71a931c8af3d82830b6e16b19f4382"
+ "test_days/GARDEN_DAY.md": "a1ecc202ef262b55641e2bc244588236faf83695865cfc438551cf46ac9c66fd",
+ "test_days/make_pdf.py": "4e84522ffe16b31e4c1e50427438be8417b9569773021573bb323225cb9b1ceb",
+ "anchor_tests/PULL_FORM.pdf": "72f7f1644d067412e7534a9f90acbae8ed71a931c8af3d82830b6e16b19f4382",
+ "anchor_tests/GARDEN_PULL_TEST.pdf": "51da02cae28696a1e21eb1e82281917f9e01b55232585f2ddfedf23bc1e7ef7e"
 }

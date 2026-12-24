@@ -11,8 +11,9 @@
 | Can a second rover be the anchor? | [TWO_ROVERS.md](TWO_ROVERS.md) |
 | Is a stake set by hand before the drive enough? | [STAKE.md](STAKE.md) |
 | What must the tests answer? | [what only tests can say](WHAT_THE_TESTS_MUST_ANSWER.md) |
+| What would change the answer "build none"? | [WHAT_WOULD_CHANGE_THE_ANSWER.md](WHAT_WOULD_CHANGE_THE_ANSWER.md) |
 | What did we guess before the first test? | [predictions](predictions/README.md), and a guess about a calculation: [which sum wins](predictions/WHICH_SUM_WINS.md) |
-| What happens after the drill test? | [yes](after_the_drill_test/PLAN_YES.md), [half](after_the_drill_test/PLAN_HALF.md), [no](after_the_drill_test/PLAN_NO.md) |
+| What happens after the drill test? | [yes](after_the_drill_test/PLAN_YES.md), [half](after_the_drill_test/PLAN_HALF.md), [no](after_the_drill_test/PLAN_NO.md). Much less tested than planned, or nothing: [less](after_the_drill_test/LESS.md) |
 | Is a measured number normal? | [is_it_normal](is_it_normal/README.md) |
 | Which small papers could come out of it? | [paper](paper/README.md): [plan](paper/PLAN.md), [question](paper/QUESTION.md), [rules fixed before](paper/PREREGISTRATION.md), [one morning](paper/ONE_MORNING.md), [for the teacher](paper/TEACHER.md), [garden pulls](paper/garden_pulls/README.md) |
 | How was it worked, with an AI tool? | [HOW_WE_WORKED.md](how_we_worked/HOW_WE_WORKED.md), [LOGBOOK.md](logbook/LOGBOOK.md) |

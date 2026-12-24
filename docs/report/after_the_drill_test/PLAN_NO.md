@@ -4,7 +4,7 @@
 
 **Is it really this door?** This is your plan if at **1 kg** every try stayed under 1 cm after 40 turns, in ordinary ground **and** in the dug bed. **NO counts only if the drill was also tried in moist or watered ground.** Both dry, or nobody wrote it down: no door yet. **Too dry to say. Water one spot (one can, two evenings before) and try again.** Only ordinary ground tried so far? **Then you have no door yet.** Do the first line of the table, then choose. The bed says yes, or the drill stops between 1 and 2 cm? Plan HALF.
 
-**What is true now, if it stays a no.** This drill does not get into your soil, not even with six times the push the dart has. **So the dart as it is cannot anchor here.** A motor, stronger plastic or a better program does not change that. Do not say the 38 N any more. **Wire nothing: there will be no working whole dart for the two competitions.** The garden mornings, the writing, both films and handing in stay as they are.
+**What is true now, if it stays a no.** This drill does not get into your soil, not even with 1 kg, twenty times the push the dart has at best. **So the dart as it is cannot anchor here.** A motor, stronger plastic or a better program does not change that. Do not say the 38 N any more. **Wire nothing: there will be no working whole dart for the two competitions.** The garden mornings, the writing, both films and handing in stay as they are.
 
 | In the calendar | What you do behind this door | Have ready |
 |---|---|---|

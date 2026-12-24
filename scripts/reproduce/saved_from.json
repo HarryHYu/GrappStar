@@ -2047,13 +2047,15 @@
 "docs/review/second_sums/e_after_comparison.py": "bbcfa87950856ba1"
 }
 },
-"docs/rover/sums: python3 a_export.py && cc -O2 -o recoil recoil.c -lm && for s in tipover pull who_first better wheels maypull power mission recoil_run recoil_back rule12 low_eye rope fix reach holes; do echo \"== $s\"; if [ $s = rope ]; then python3 rope.py build || exit 1; else python3 $s.py || exit 1; fi; done": {
-"seconds": 182,
+"docs/rover/sums: python3 a_export.py && cc -O2 -o recoil recoil.c -lm && for s in model tipover pull who_first better wheels maypull power mission recoil_run recoil_back rule12 low_eye rope fix reach holes low_rope; do echo \"== $s\"; if [ $s = rope ]; then python3 rope.py build || exit 1; else python3 $s.py || exit 1; fi; done": {
+"seconds": 156,
 "saved": [
 "docs/rover/sums/better.json",
 "docs/rover/sums/fix.json",
 "docs/rover/sums/holes.json",
 "docs/rover/sums/low_eye.json",
+"docs/rover/sums/low_rope.json",
+"docs/rover/sums/mass.json",
 "docs/rover/sums/maypull.json",
 "docs/rover/sums/mission.json",
 "docs/rover/sums/parts.json",
@@ -2126,6 +2128,7 @@
 "docs/rover/sums/fix.py": "15193c4efd4cc574",
 "docs/rover/sums/holes.py": "ecd596d5a68a91fd",
 "docs/rover/sums/low_eye.py": "887d776159e8381b",
+"docs/rover/sums/low_rope.py": "61f6b0b24fc6fa29",
 "docs/rover/sums/maypull.py": "21d712524e90069b",
 "docs/rover/sums/mission.py": "60a7ba9895c20e7e",
 "docs/rover/sums/model.py": "5ae834f01ad64305",
@@ -2143,7 +2146,7 @@
 }
 },
 "docs/rover/sums: python3 a_export.py && cc -O2 -o recoil recoil.c -lm && for s in tipover recoil_run rule12; do echo \"== $s\"; if [ $s = rope ]; then python3 rope.py build || exit 1; else python3 $s.py || exit 1; fi; done": {
-"seconds": 113,
+"seconds": 82,
 "saved": [
 "docs/rover/sums/parts.json",
 "docs/rover/sums/recoil.json",

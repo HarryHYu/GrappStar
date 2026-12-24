@@ -159,10 +159,10 @@ class Places:
     """where the numbers live. The older programs look there already"""
     def __init__(s, root):
         p = lambda *a: os.path.join(root, *a); s.root, s.kit, s.guess = root, p("testkit/data"), p("docs/report/predictions"); s.garden, s.sand, s.hand = (os.path.join(s.guess, n) for n in ("my_pulls.csv", "sand_short.csv", "measured.csv"))
-        s.out = p("docs/report/measured"); s.raw, s.undo, s.report = os.path.join(s.out, "raw"), os.path.join(s.out, "undo"), p("docs/report/GrappStar_Report.md"); s.up = os.path.join(s.raw, "my_pulls_up.csv"); s.days = os.path.join(s.out, "days.json")
+        s.out = p("docs/report/measured"); s.raw, s.undo, s.report = os.path.join(s.out, "raw"), os.path.join(s.out, "undo"), p("docs/report/GrappStar_Report.md"); s.short = p("docs/report/short/SHORT_REPORT.md"); s.up = os.path.join(s.raw, "my_pulls_up.csv"); s.days = os.path.join(s.out, "days.json")
     def watched(s):
         """every file that a run may touch"""
-        f = [s.report, s.garden, s.sand, s.hand] + [os.path.join(s.guess, n) for n in ("RESULT.md", "result.csv", "result.png")]
+        f = [s.report, s.short, s.garden, s.sand, s.hand] + [os.path.join(s.guess, n) for n in ("RESULT.md", "result.csv", "result.png")]
         for d in (s.kit, os.path.join(s.root, "docs/report/garden"), s.out): f += [os.path.join(a, x) for a, _, X in os.walk(d) for x in X if not a.startswith(s.undo)]
         return sorted(set(f))
 
@@ -630,7 +630,7 @@ def facts(P, day):
     if S5 or hour_paper or bad("S5"):
         A = S5 or hour_paper; Q = M.first_hour(A); s = Q["sentence"]; g = lambda p, h: k1([r["peak_kg"] for r in A if (r["press_g"], r["hole"]) == (p, h)]) or "nothing yet"
         nxt = "Finish the twelve sticks in their row." if "Not all 12" in s else "Ten more sticks with exactly that push. 8 of the 10 must hold." if "more" in s and ("set ten" in s or "do ten" in s or "go on," in s and "more tries" in s) else "Do sand morning 1. If the turned wheels need 0.3 of the weight or less, 1.5 kg is enough." if "wheel test first" in s else "Put the small screw away. That is a result: write it down. The sand mornings decide about the next machine." if "drop" in s or "cannot" in s or "not worth" in s else "Tell the chat: the machine that sets the screw may be drawn now."
-        o.append(dict(key="hour", title="The first hour with the small screw", day=days_of(use("S5")) or when("first_hour"), n=f"{len(A)} sticks", lost=lost("S5"), bad=bad("S5"), out=f"Highest pulls in kg. Pressed with 0.6 kg: {g(600, False)}. With 0.9 kg: {g(900, False)}. With 1.5 kg: {g(1500, False)}. Hole first: {g(900, True)}.", means=s, guess=(("FIRSTHOUR-900-holds", "How many of 3 hold 2.5 kg when pressed with 0.9 kg"), ("FIRSTHOUR-900-depth", "How deep it goes")), next=nxt, rules=Q["rules"], open="more" in s or "Not all" in s))
+        o.append(dict(screws=A, key="hour", title="The first hour with the small screw", day=days_of(use("S5")) or when("first_hour"), n=f"{len(A)} sticks", lost=lost("S5"), bad=bad("S5"), out=f"Highest pulls in kg. Pressed with 0.6 kg: {g(600, False)}. With 0.9 kg: {g(900, False)}. With 1.5 kg: {g(1500, False)}. Hole first: {g(900, True)}.", means=s, guess=(("FIRSTHOUR-900-holds", "How many of 3 hold 2.5 kg when pressed with 0.9 kg"), ("FIRSTHOUR-900-depth", "How deep it goes")), next=nxt, rules=Q["rules"], open="more" in s or "Not all" in s))
     if os.path.exists(P.garden):
         with contextlib.redirect_stdout(io.StringIO()): G = F.run(P.garden, P.up if os.path.exists(P.up) else None, os.path.join(tmp, "garden"))
         text = open(P.garden, encoding="utf-8").read(); q, m = G["Q"]; w = lambda c: f"{c['ratio']:.2f} times (range {c['low']:.2f} to {c['high']:.2f})" if "ratio" in c else "no number yet"; early = G.get("words"); kind = G["kind"]; over = bool(early) and early.startswith("Ended"); D = re.findall(r"\d{4}-\d\d-\d\d", (re.search(r"^#\s*typed on (.*)$", text, re.M) or [0, ""])[1])
@@ -804,6 +804,7 @@ def write(P, L):
         if not at: raise Stop("I cannot find the place in the report (before Appendix D).")
         s = s.replace("\n" + at, "\n" + block + at)
     open(P.report, "w", encoding="utf-8").write(s)
+    short_table(P, L)
     plan = next((q["plan"] for q in L if q.get("plan")), None); K = [q["key"] for q in L]; o = ["# One page to write from", "", QUESTION, "", "**Facts only: the words, the reasons and the story are yours.** Say **measured** for the numbers on this page, and **calculated** or **guessed** for what was said before the test."] + ["", " ".join(WORDS[k] for k in ("drill", "garden") if k in K) + " " + WORDS["all"]]
     for q in L:
         a, b = allowed(q); no = [x for x in MAY_NOT.get(q["key"], ()) if "helper turned them" not in x or any("turned by a helper" in y for y in q.get("letter", ()))] + (["\"The screw is strong enough for the cart\": the screw was pulled in garden soil, the cart in dry sand."] if q["key"] == "sand1" and "garden" in K else [])
@@ -825,6 +826,51 @@ def write(P, L):
     try: [os.rename(f, f + ".aside") for f in aside]; e = subprocess.run([sys.executable, os.path.join(P.guess, "score.py")], capture_output=True, text=True)
     finally: [os.rename(f + ".aside", f) for f in aside if os.path.exists(f + ".aside")]
     return plan, None if not e.returncode else "The comparison with our guesses did not run: " + (e.stderr.strip().splitlines() or ["no reason given"])[-1]
+# ---------------------------------------------------------------- the table of the short report. Only its columns "Measured" and "Date", only numbers that may be written down
+ROWS = {"drill": "One drill of the dart", "screw": "The small screw", "stick": "A printed stick", "locked": "A cart of 5 kilograms", "free": "The same cart, wheels free", "turned": "The same cart, a helper", "scoop": "A heavier scoop"}
+ROW_TEST = dict(drill="drill", screw="hour", stick="garden", locked="sand1", free="sand1", turned="sand1", scoop="sand2")
+def cells(P, L):
+    """{row: what stands in "Measured"}. A test without its answer yet gives no number: the box stays empty, as the sheets say"""
+    Q = {q["key"]: q for q in L}; o = {}; ready = lambda k: k in Q and not Q[k].get("early") and not Q[k].get("damp")
+    A = [r for r in Q.get("drill", {}).get("tries", []) if (r["ground"], float(r["push_g"]), float(r["lean_deg"]), r.get("way") or "right", r.get("part") or "first") == ("ordinary", 150, 45, "right", "first")]
+    if A and Q["drill"].get("plan"):
+        o["drill"] = f"{sum(max(float(r.get(m) or 0) for m in ('mm10', 'mm20', 'mm40')) > 20 for r in A)} of {len(A)}"
+    A = [r for r in Q.get("hour", {}).get("screws", []) if r["press_g"] == 900 and not r["hole"]][:3]
+    if len(A) == 3:
+        mid = lambda k: sorted(float(r[k]) for r in A)[1]; o["screw"] = f"{mid('depth_cm'):.1f} cm {mid('peak_kg'):.1f} kg"
+    if ready("garden"):
+        x = [p["kg"] for p in q_pulls(P)[0] if p["piece"] == "thick stick"]
+        if x:
+            o["stick"] = f"{st.median(x):.1f} kg"
+    for k, line in zip(("locked", "free", "turned"), Q.get("sand1", {}).get("letter", ())):          # the letter's own gate: NOT READY stays empty
+        m = re.search(r": ([\d.]+) kg", line)
+        if m and not line.startswith("NOT READY"):
+            o[k] = m[1] + " kg"
+    m = re.search(r"middle ([\d.]+)\.", Q.get("sand2", {}).get("out", ""))
+    if m and m[1]:
+        o["scoop"] = m[1] + " kg"
+    return o
+def brief(day):
+    """"5 January 2027 and 7 January 2027" -> "5, 7 Jan": the date column of the short table is narrow"""
+    d = [re.match(r"(\d+) (\w{3})\w* \d{4}", x) for x in day.split(" and ")]
+    return day if not all(d) else f"{d[0][1]} {d[0][2]}" if len(d) == 1 else f"{d[0][1]} to {d[-1][1]} {d[-1][2]}" if d[0][2] == d[-1][2] else f"{d[0][1]} {d[0][2]} to {d[-1][1]} {d[-1][2]}"
+def short_table(P, L):
+    if not os.path.exists(P.short):
+        return {}
+    got = cells(P, L); days = {q["key"]: q.get("day", "") for q in L}; lines = open(P.short, encoding="utf-8").read().split("\n")
+    for i, l in enumerate(lines):
+        for row, start in ROWS.items():
+            c = l.split("|")
+            if len(c) == 6 and c[1].replace("*", "").strip().startswith(start) and row in got:
+                c[3], c[4] = f" {got[row]} ", f" {brief(days[ROW_TEST[row]])} "; lines[i] = "|".join(c)
+    open(P.short, "w", encoding="utf-8").write("\n".join(lines)); return got
+DECIDE = dict(drill="drill", hour="screw", garden="garden", sand1="cart", sand2="scoop")
+def to_decide(P, keys):
+    """the places in the short report where the student must decide something, for the tests just given"""
+    if not os.path.exists(P.short):
+        return []
+    want = {DECIDE[k] for k in keys if k in DECIDE} | {"any"}
+    return [f"line {i}: {m[2]}" for i, l in enumerate(open(P.short, encoding="utf-8").read().split("\n"), 1) for m in [re.match(r"<!-- DECIDE \((\w+)\): (.*?) -->", l)] if m and m[1] in want]
 def q_pulls(P):
     text = open(P.garden, encoding="utf-8").read(); F.TWO[0], _ = F.day_two(text, None); good, A, _ = F.clean(text); Q, _, _, good, A, _ = F.decide(good, A); return good, A, Q
 def kit_lines(P):
@@ -911,6 +957,8 @@ def run(files, root, look=False, replace=False, day=None, ground=None):
     M_ = [q for q in L if q["key"] in mine]; about = dict(garden="garden (?:test|pull|morning)|stick", drill="drill", hour="screw", sand1="stuck cart|the cart|wheel test|wheels that turn", sand2="scoop"); word = "|".join(about.get(k, "test") for k in mine); still = [i for i, l in enumerate(open(P.report, encoding="utf-8").read().splitlines(), 1) if SAID_BEFORE.search(l) and re.search(word, l, re.I)]
     o = lines3(L) + show(L) + letters(L) + small(said) + ["", "QUESTIONS FOR THE STUDENT (the answers go into the logbook, in their own words)"] + ["- " + x for x in list(dict.fromkeys(x for q in M_ for x in ASK[q["key"]]))[:3]]
     o += ["", "WHAT I WROTE", "- docs/report/measured/FACTS.html: one page to write from, the picture \"Is it normal?\", the plan", "- docs/report/measured/LOGBOOK_FACTS.html: the facts of each test for the logbook, one page each. Not the student's text: the boxes for the own words are empty", f"- Your plan now: {PLANS[plan]}" if plan and "drill" in mine else f"- What changes in the plan: {next(q['scoop'] for q in M_ if q.get('scoop'))}" if any(q.get("scoop") for q in M_) else "- The plan does not change through this test." + (f" It stays {PLANS[plan]}" if plan else " The drill by hand decides it."), "- The report: a table before Appendix D. Its PDF: the same command with --pdf"]
+    D = to_decide(P, mine)
+    if D: o += ["", "IN THE SHORT REPORT (docs/report/short/SHORT_REPORT.md): its table is filled as far as the numbers allow. The sentences are yours to decide:"] + ["- " + x for x in D]
     if trouble: o.append("- " + trouble)
     elif os.path.exists(os.path.join(P.guess, "RESULT.md")) and not any(q.get("early") or q.get("damp") for q in M_): o.append("- How good our guesses were: docs/report/predictions/RESULT.md")
     if any(q["key"] == "garden" and not q["early"] for q in M_): o.append(f"- The page \"Is my number normal?\" to print, with these pulls: {NORMAL}")

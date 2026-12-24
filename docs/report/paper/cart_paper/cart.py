@@ -59,7 +59,7 @@ def analyse(rows):
         mine = [r for r in rows if r["cart"] == c and r["peak"] != ""]; good = {(int(r["round"]), r["kind"]): r for r in mine if not r["left_out"]}
         if len(good) != sum(not r["left_out"] for r in mine): sys.exit(f"{c}: a round has two pulls of one kind that both count. Mark the spoiled one in left_out.")
         rn = sorted({k[0] for k in good if (k[0], "blocked") in good and (k[0], "free") in good}); share = lambda r, w="peak": float(r[w]) / (float(r["weight"]) * float(r["thread"]))
-        if len(rn) < 5: R[c] = dict(n=len(rn)); continue
+        if len(rn) < 5: R[c] = dict(n=len(rn), had=sorted({(int(r["round"]), r["kind"]) for r in mine})); continue
         b, f = (np.array([share(good[i, k]) for i in rn]) for k in ("blocked", "free")); d = np.log(b / f); p = float(stats.ttest_1samp(d, 0).pvalue) if d.std() > 0 else 1.
         flips = [abs(np.dot(s, d)) >= abs(d.sum()) - 1e-12 for s in itertools.product((1, -1), repeat=len(d))]
         e = {k: gm([share(good[i, k], "end") for i in rn]) for k in ("blocked", "free")} if all(good[i, k]["end"] != "" for i in rn for k in ("blocked", "free")) else None
@@ -86,25 +86,32 @@ def figures(R, out, fake):
         plt.close(fig)
     def log(ax, t, y=True): a = ax.yaxis if y else ax.xaxis; (ax.set_yscale if y else ax.set_xscale)("log"); a.set_major_locator(FixedLocator(t)); a.set_minor_locator(NullLocator()); a.set_major_formatter(FuncFormatter(lambda v, _: f"{v:g}"))
     C = [c for c in R if "ratio" in R[c]]
-    fig, A = plt.subplots(1, 2, figsize=(7, 3.1), sharey=True)                                                                                  # every pull
+    none = lambda c: f"{R[c]['n']} of {ROUNDS[c]} rounds: too few, no result" if R.get(c, {}).get("had") else "not pulled"
+    fig, A = plt.subplots(1, 2, figsize=(7, 3.1), sharey=bool(C) and len(C) == len(ORDER))                                                                                  # every pull
     for a, c in zip(A, ORDER):
         a.set_title(NAME[c], fontsize=9.5, loc="left", pad=8); a.set_xlim(-.55, 1.6); a.set_xticks([0, 1], ["locked", "free"]); a.set_ylim(.2, 3.6); log(a, (.25, .5, 1, 2, 3)); a.tick_params(length=0); a.yaxis.grid(True, color="#e6e6e6"); a.set_axisbelow(True)
-        if c not in C: a.text(.5, 1, "not pulled", ha="center"); continue
+        if c not in C:                                                        # no result: what was pulled, and nothing that shows which was more
+            a.set_yscale("linear"); a.set_ylim(.4, ROUNDS[c] + 1.4); a.set_yticks(range(1, ROUNDS[c] + 1), [f"round {i}" for i in range(1, ROUNDS[c] + 1)] if not C else []); a.yaxis.grid(False)
+            for i in range(1, ROUNDS[c] + 1):
+                for x, k in ((0, "blocked"), (1, "free")): a.plot([x], [i], "s", ms=7, mec="#191919", mfc="#191919" if (i, k) in R.get(c, {}).get("had", []) else "white")
+            a.text(.5, ROUNDS[c] + .9, none(c), ha="center", fontsize=8.5); continue
         r = R[c]
         for x, y in zip(r["b"], r["f"]): a.plot([0, 1], [x, y], color="#b9b9b9", lw=.9, zorder=1)
         for x, k, v, col, m in ((0, "blocked", r["b"], BL, "o"), (1, "free", r["f"], OR, "s")):
             g = r[k]; a.plot([x] * len(v), v, m, ms=5, mfc="white", mec=col, mew=1.2, zorder=3); s = -.24 if x == 0 else .24; a.errorbar([x + s], [g[0]], [[g[0] - g[1]], [g[2] - g[0]]], fmt=m, ms=7, color=col, capsize=3, lw=1.6, zorder=4); a.text(x + s * 1.35, g[0], f"{g[0]:.2f}", va="center", ha="right" if x == 0 else "left", weight="bold")
-    A[0].set_ylabel("highest pull / weight of the cart"); fig.subplots_adjust(.085, .1, .99, .84, .06); done(fig, "fig_pulls")
+    A[0].set_ylabel("highest pull / weight of the cart" if C else ""); fig.subplots_adjust(.085, .1, .99, .84, .06 if len(C) == len(ORDER) else .16); done(fig, "fig_pulls")
     fig, a = plt.subplots(figsize=(3.5, 2.3)); y = 0; L = []                                                                                    # the ratio
     for c in ORDER:
         lo, hi = GUESS[c, "ratio"][1:]; a.barh([y], [hi - lo], left=[lo], height=.62, color="#e3e3e3", zorder=0); L.append((y, NAME[c].replace(", ", "\n", 1)))
         if c in C: r = R[c]; q = r["ratio"]; a.plot(r["b"] / r["f"], y + np.linspace(-.17, .17, r["n"]), "o", ms=3.6, mfc="white", mec=GR, mew=.9, zorder=2); a.errorbar([q[0]], [y], xerr=[[q[0] - q[1]], [q[2] - q[0]]], fmt="D", ms=6, color="#191919", capsize=3.5, lw=1.8, zorder=4)
+        else: a.text(2.1, y, none(c).replace(': ', ':\n'), ha="center", va="center", fontsize=7.5)
         y -= 1
     a.axvline(1, color="#191919", lw=.9, ls=(0, (4, 3))); log(a, (.5, 1, 2, 4), False); a.set_xlim(.45, 5); a.set_ylim(-1.6, .6); a.set_yticks([v[0] for v in L], [v[1] for v in L]); a.tick_params(axis="y", length=0); a.set_xlabel("pull locked / pull free"); fig.subplots_adjust(.29, .2, .97, .9); done(fig, "fig_ratio")
     fig, a = plt.subplots(figsize=(3.5, 2.3)); r = R.get("outdoor", {})                                                                         # from the peak to the end of the 40 cm
     if r.get("end"):
         for k, col, m, s in (("blocked", BL, "o", -.04), ("free", OR, "s", .04)):
             v = [r[k], r["end"][k]]; a.errorbar([s, 1 + s], [q[0] for q in v], [[q[0] - q[1] for q in v], [q[2] - q[0] for q in v]], fmt=m + "-", color=col, ms=6, capsize=3, lw=1.6); a.text(1.12, v[1][0], "locked" if k == "blocked" else k, color=col, va="center", weight="bold")
+    else: a.text(.5, .8, none("outdoor") if not r.get("ratio") else "no pull at the end was noted", ha="center", fontsize=8.5)
     a.set_xlim(-.3, 1.6); a.set_ylim(0, max(1.6, 1.1 * r["blocked"][2] if r.get("end") else 0)); a.set_xticks([0, 1], ["highest", "at the end, 40 cm"]); a.tick_params(axis="x", length=0); a.yaxis.grid(True, color="#e6e6e6"); a.set_axisbelow(True); a.set_ylabel("pull / weight, 5 kg cart"); fig.subplots_adjust(.16, .12, .98, .88); done(fig, "fig_end")
 
 def setup():
@@ -149,6 +156,7 @@ def main(a):
     elif a[:1] == ["analyse"] and len(a) == 3:
         rows = list(csv.DictReader(open(a[1], encoding="utf-8"))); fake = "PRETEND" in os.path.basename(a[1]) + a[2].upper() or any("PRETEND" in r["note"].upper() for r in rows); R = analyse(rows); os.makedirs(a[2], exist_ok=True); figures(R, a[2], fake)
         w = "pretend" if fake else "raw"; T, O = [], ["PRETEND DATA. NOT MEASURED."] if fake else []; q = lambda v: f"{v[0]:.2f} ({v[1]:.2f} to {v[2]:.2f})"; put = lambda n, v: T.append(f"\\renewcommand{{\\{n}}}{{\\{w}{{{v}}}}}")
+        if not any("ratio" in R[c] for c in R): T.append("\\def\\noresult{}")
         for c, s in (("table", "T"), ("outdoor", "O")):
             r = R[c]; put("n" + s, r["n"])
             if "ratio" not in r: O.append(f"{c}: {r['n']} whole rounds. Under 5: no result."); continue

@@ -26,7 +26,7 @@ Only five minutes? Read the summary of the [report](docs/report/GrappStar_Report
 
 ![The dart in the soil, its line tight, the launcher far behind it: a picture made by the computer, not a photograph](docs/media/hero.jpg)
 
-*Made by the computer from the real drawings, not a photograph. So the dart should hold in the soil. The far part of the line is drawn thicker than it is.*
+*Made by the computer from the real drawings, not a photograph. This is how the dart should hold, with both drills all the way in. By our sums they seldom get so far. The far part of the line is drawn thicker than it is.*
 
 ## How it should work
 
@@ -46,7 +46,7 @@ None of these five steps has been done with real parts.
 
 ## Films
 
-Computer pictures from the drawings, not camera films. The movements are calculated, and in real soil they may not happen.
+Computer pictures from the drawings, not camera films. The movements are calculated, and in real soil they may not happen. The drill film shows the good case: by our sums most tries stop far earlier.
 
 | Turning upright | Drilling in |
 |---|---|

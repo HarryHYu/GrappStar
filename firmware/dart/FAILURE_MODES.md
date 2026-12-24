@@ -1,4 +1,4 @@
-# KEDGE dart: what can go wrong (firmware v4.9, dart v37)
+# KEDGE dart: what can go wrong (firmware v5.0, dart v37)
 
 What can break, what the dart notices, what it does by itself, and what you or the Jetson should do. Limits are from
 `kedge_dart/kedge_logic.h` (`struct Tuning`, `struct Flight`); currents are at 8.0 V. "Tested" says where:
@@ -50,7 +50,7 @@ A fault stays on (phase `FAULT`, everything off, disarmed) until `/stop`, `/auto
 
 | What | The dart notices | The dart does | You do | Tested |
 |---|---|---|---|---|
-| Battery low at rest | under 6.8 V `low`, under 6.4 V `critical` | critical: `/auto` refused, video off; `/release` always works | charge | logic, sim |
+| Battery low at rest | under 6.8 V `low` (video off), under 6.6 V `critical` | critical: `/auto` refused; under 7.0 V no arming with auto; `/release` always works | charge | logic, sim |
 | Battery sags under load, or the motor supply wire is off | rail under 5.6 V for 0.5 s while a motor runs | fault `LOW_RAIL` | charge, check wires 8 to 11 | logic, sim |
 | Short power cut (plug or cell contact bounces at the impact) | the reason for the restart | starts with all motors off; `BROWNOUT` or phase `IDLE` with a small `t_ms`; arm, step and flight log are lost, `arms_on_stops` is null | the Jetson treats this after a shot as "landed" and sends `/auto`. The big capacitor bridges short cuts (wires 47, 48) | sim, plug itself no |
 | Protection board of the cells cuts off | nothing | everything goes dark, the worm gears hold | charge | no |

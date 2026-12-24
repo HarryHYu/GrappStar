@@ -89,6 +89,12 @@ def missing():
     return None
 
 
+def _quiet(u):
+    if u.exc_type is not None and issubclass(u.exc_type, KeyboardInterrupt):
+        _stopped()
+    sys.__unraisablehook__(u)
+
+
 def main(argv):
     signal.signal(signal.SIGINT, _stopped)                       # Ctrl+C while the big parts load
     os.environ.setdefault("OPENCV_LOG_LEVEL", "SILENT")          # OpenCV's own warnings only confuse
@@ -124,6 +130,7 @@ def main(argv):
             else:
                 from smart_rover.desk import main as go
         signal.signal(signal.SIGINT, signal.default_int_handler)
+        sys.unraisablehook = _quiet                              # Ctrl+C in a moment where Python can only print it: start the stop again
         r = go(argv[1:] if what in ("check", "demo", "rescue", "probe", "ruler", "slip", "watch", "digin", "box", "result") else argv)
         return r if isinstance(r, int) else 0
     except KeyboardInterrupt:

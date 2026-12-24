@@ -441,25 +441,27 @@ def write_3mf(fn, meshes):
 
 def count_3mf_items(fn) -> int:
     """Independent reread of 3D/3dmodel.model: the build items whose object is a mesh with triangles (or a component
-    object built from such meshes). This is what a slicer puts on the plate."""
-    with zipfile.ZipFile(fn) as z:
-        root = ET.fromstring(z.read("3D/3dmodel.model"))
+    object built from such meshes, also when Bambu Studio keeps those in 3D/Objects/*.model). This is what a slicer puts on the plate."""
+    MAIN = "3D/3dmodel.model"
 
     def local(t):
         return t.rsplit("}", 1)[-1]
 
+    with zipfile.ZipFile(fn) as z:
+        roots = {n: ET.fromstring(z.read(n)) for n in z.namelist() if n.endswith(".model")}
     objs = {}
-    for el in root.iter():
-        if local(el.tag) == "object":
-            tri = sum(1 for x in el.iter() if local(x.tag) == "triangle")
-            comps = [c.get("objectid") for c in el.iter() if local(c.tag) == "component"]
-            objs[el.get("id")] = (tri, comps)
+    for f, root in roots.items():
+        for el in root.iter():
+            if local(el.tag) == "object":
+                tri = sum(1 for x in el.iter() if local(x.tag) == "triangle")
+                comps = [(next((v.lstrip("/") for k, v in c.attrib.items() if local(k) == "path"), f), c.get("objectid")) for c in el.iter() if local(c.tag) == "component"]
+                objs[f, el.get("id")] = (tri, comps)
 
-    def solid(oid, depth=0):
-        tri, comps = objs.get(oid, (0, []))
+    def solid(key, depth=0):
+        tri, comps = objs.get(key, (0, []))
         return tri > 0 or (depth < 8 and any(solid(c, depth + 1) for c in comps))
 
-    return sum(1 for el in root.iter() if local(el.tag) == "item" and solid(el.get("objectid")))
+    return sum(1 for el in roots[MAIN].iter() if local(el.tag) == "item" and solid((MAIN, el.get("objectid"))))
 
 
 def count_3mf_objects(fn) -> int:

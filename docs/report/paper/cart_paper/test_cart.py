@@ -53,3 +53,8 @@ def test_order_is_the_one_on_the_sheet():
 def test_pretend_is_marked_and_not_in_the_paper():
     assert all("PRETEND" in r["note"] for r in csv.DictReader(open(os.path.join(H, "pretend/PRETEND_pulls.csv"))))
     pypdf = pytest.importorskip("pypdf"); t = " ".join(q.extract_text() for q in pypdf.PdfReader(os.path.join(H, "cart_paper.pdf")).pages); assert "PRETEND" not in t.upper().replace("PRETEND DATA IS NOT", "") and "[MEASURE" in t
+
+def test_the_sand_file_becomes_the_table_of_the_paper():
+    t = "# helper_push_kg=0.7\nsoil,round,piece,kg_first_5cm,kg_60_to_120cm,end,note\n" + "".join(f"dry sand,{r},cart locked,5.0,4.0,out,INVENTED\ndry sand,{r},cart free,2.5,1.8,out,INVENTED\ndry sand,{r},cart turned,1.0,,out,INVENTED\n" for r in range(1, 7))
+    q = cart.from_sand(t, 5.0); assert len(q) == 12 and {r["note"] for r in q} == {"PRETEND"} and [r["place"] for r in q[:2]] == [1, 2] and [r["place"] for r in q[2:4]] == [3, 2]
+    r = cart.analyse(q)["outdoor"]; assert r["n"] == 6 and r["ratio"][0] == pytest.approx(2) and r["blocked"][0] == pytest.approx(1)

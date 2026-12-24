@@ -8,7 +8,7 @@ So here is the question: **can a small robot carry its own anchor, throw it, and
 
 ## What we drew
 
-![The launcher on a robot, a moment after the shot. The dart is the small thing up and to the right, on its thin line. A computer picture, not a photo.](pic_shot.jpg "full")
+![The launcher on a robot, a moment after a calculated shot. The dart is the small thing up and to the right, on its thin line. A computer picture, not a photo: nothing has been fired.](pic_shot.jpg "full")
 
 The anchor looks like a small torpedo, 16 centimetres long, about as long as a pencil. We call it the dart. Springs are to throw it, with a thin line running out behind it. It should land, push itself upright with a leg, and swing down two arms. On each arm sits a drill. The drills should turn into the ground, the line go tight, and a motor wind the robot toward the dart. Then the drills should turn backward, and the line bring the dart home.
 
@@ -58,7 +58,7 @@ By everything we know today, in this order:
 1. **Good wheels.** By our sums a robot of 3 kilograms on ribbed wheels, 15 centimetres high and 5 wide, needs help in at most about 1 of 100 crossings of dry sand. On narrow, smooth wheels it needs help in about half of them. Ribs do much of it, but it takes many: tests by others show that 6 bring little and 24 a lot.
 2. **Stop early.** By our sums it can be too late after a tenth of a turn of its wheels, or after a few. We tried our camera warning on other people's films: it came in time in 1 of 8 cases at best.
 3. **A person,** wherever a person can walk. 
-4. **Slowly turning wheels and a light pull together.** The pull: a scoop, a small shovel that should dig in. Laid straight by hand, by our sums it then digs in and holds in 10 to 100 of 100 sands; we plan with 85 (71 to 100 with 120 g of coins taped on the blade). Thrown, by our sums, it holds only about 1 time in 7. When it digs in, it should hold about 30 N. Nobody has tested that yet.
+4. **Slowly turning wheels and a light pull together.** The pull: a scoop, a small shovel that should dig in. Laid straight by hand, by our sums it then digs in and holds in 10 to 100 of 100 sands; we plan with 85 (71 to 100 with 120 g of coins taped on the blade and a hand on it until the cord is tight). Thrown, by our sums, it holds only about 1 time in 7. When it digs in, it should hold about 30 N. Nobody has tested that yet.
 5. **A small screw, set before the crossing.** The robot sets it in firm ground, drives on, and should wind itself back if stuck. By our sums a robot of 3 kilograms gets it only 2 to 4 centimetres deep.
 6. **Not our present machine.** As drawn it would weigh about 6 kilograms, and its line would pull so high up that a small robot would tip over.
 

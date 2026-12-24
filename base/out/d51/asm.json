@@ -1,6 +1,6 @@
 {
  "version": 1,
- "created": "2026-12-23 22:44",
+ "created": "2026-12-24 08:17",
  "subsystems": [
   "frame",
   "motor",
@@ -2059,8 +2059,8 @@
    "bought_ref": "",
    "printed": true,
    "infill": 1.0,
-   "volume_mm3": 123954.96,
-   "mass_g": 154.94,
+   "volume_mm3": 122522.5,
+   "mass_g": 153.15,
    "bbox": [
     [
      -52.493,
@@ -5317,8 +5317,8 @@
    "bought_ref": "",
    "printed": true,
    "infill": 1.0,
-   "volume_mm3": 57585.68,
-   "mass_g": 71.98,
+   "volume_mm3": 56563.25,
+   "mass_g": 70.7,
    "bbox": [
     [
      -17.0,
@@ -5475,8 +5475,8 @@
    "bought_ref": "",
    "printed": true,
    "infill": 1.0,
-   "volume_mm3": 23348.74,
-   "mass_g": 29.19,
+   "volume_mm3": 23562.22,
+   "mass_g": 29.45,
    "bbox": [
     [
      -23.0,
@@ -6003,8 +6003,8 @@
    "bought_ref": "1 x M3x8 screw",
    "printed": true,
    "infill": 1.0,
-   "volume_mm3": 6109.38,
-   "mass_g": 7.64,
+   "volume_mm3": 6044.35,
+   "mass_g": 7.56,
    "bbox": [
     [
      -24.0,
@@ -7770,7 +7770,7 @@
   },
   {
    "title": "One-way bearings into their gears",
-   "text": "A small loose key joins each bearing to its gear: a wide nose on one side, a narrow one on the other. The side that just fits the slot on the bearing's outside is the right one. Key into the gear's pocket from inside, then the bearing over it, slot over the nose. Each bearing grips in one direction only, so test it before you go on. Look at the open side with the bearing and hold the gear still. DRIVE GEAR: the inner ring must grip when you turn it clockwise and slip when you turn it back. BIG GEAR (its bearing also faces you): the inner ring must slip clockwise and grip counter-clockwise. Wrong way round? Pull the bearing out and put it in the other way up.",
+   "text": "A small loose key joins each bearing to its gear: a wide nose on one side, a narrow one on the other. The side that just fits the slot on the bearing's outside is the right one. Key into the gear's pocket from inside, then the bearing over it, slot over the nose. Each bearing grips in one direction only, so test it before you go on. Look at the open side with the bearing and hold the gear still. DRIVE GEAR: the inner ring must grip when you turn it clockwise and slip when you turn it back. BIG GEAR (its bearing also faces you): the inner ring must slip clockwise and grip counter-clockwise. Wrong way round? Drive gear: push it out from behind with your thumbs. Big gear: push it out from behind with a pencil through its two holes, a little at each in turn. Then the other way up.",
    "parts": [
     "launch_big_gear",
     "launch_backstop",
@@ -8902,7 +8902,7 @@
    "stop": {
     "travel_min": 19.0,
     "peak_force_max": 300.0,
-    "note": "D6/D26: about 2.8 to 3.3 J per shot; a linear printed PLA flexure needs about 19 mm; TPU pads only if Harry gets TPU"
+    "note": "D6/D26: about 2.8 to 3.3 J per shot; a linear printed PLA flexure needs about 19 mm; TPU pads only if the builder gets TPU"
    },
    "carriage_mass_target_kg": 0.06,
    "sleeve": {
@@ -9210,6 +9210,64 @@
    "can_offset": 24.7,
    "can_len": 100.0,
    "box_depth": 24.0,
+   "turn_deg": 0.0,
+   "cover_extra": 0.4,
+   "stall_nm": 6.0,
+   "stall_range_nm": [
+    4.5,
+    12.0
+   ],
+   "n0_rpm": 45.0,
+   "stall_a": 12.0,
+   "free_a": 1.5,
+   "z_pinion": 16,
+   "z_main": 44,
+   "module": 2.5,
+   "ratio": 2.75,
+   "shear_pins": 2,
+   "shear_pin_nm": 1.7
+  },
+  "MOTOR_GUESS": {
+   "measured": false,
+   "source": "photos in the background of measurements.pdf",
+   "rim_d": 71.4,
+   "rim_dx": -2.8,
+   "rim_dy": -1.5,
+   "ears": [
+    [
+     -40.0,
+     -3.1,
+     3.2
+    ],
+    [
+     23.1,
+     -28.3,
+     3.2
+    ],
+    [
+     5.6,
+     34.8,
+     3.2
+    ]
+   ],
+   "wheel_d": 55.0,
+   "wheel_below_rim": 7.0,
+   "rim_in_d": 66.6,
+   "pin_d": 6.0,
+   "pin_below_rim": 3.0,
+   "hub_d": 0.0,
+   "hub_h": 0.0,
+   "ears_fixed": "own",
+   "crank": true,
+   "crank_d": 5.5,
+   "crank_r": 13.7,
+   "crank_below_rim": -1.6,
+   "can_d": 38.0,
+   "can_dir_deg": -117.1,
+   "can_offset": 24.7,
+   "can_len": 100.0,
+   "box_depth": 24.0,
+   "turn_deg": 0.0,
    "cover_extra": 0.4,
    "stall_nm": 6.0,
    "stall_range_nm": [
@@ -13791,7 +13849,7 @@
   {
    "stage": 110,
    "title": "One-way bearings into their gears",
-   "text": "A small loose key joins each bearing to its gear: a wide nose on one side, a narrow one on the other. The side that just fits the slot on the bearing's outside is the right one. Key into the gear's pocket from inside, then the bearing over it, slot over the nose. Each bearing grips in one direction only, so test it before you go on. Look at the open side with the bearing and hold the gear still. DRIVE GEAR: the inner ring must grip when you turn it clockwise and slip when you turn it back. BIG GEAR (its bearing also faces you): the inner ring must slip clockwise and grip counter-clockwise. Wrong way round? Pull the bearing out and put it in the other way up.",
+   "text": "A small loose key joins each bearing to its gear: a wide nose on one side, a narrow one on the other. The side that just fits the slot on the bearing's outside is the right one. Key into the gear's pocket from inside, then the bearing over it, slot over the nose. Each bearing grips in one direction only, so test it before you go on. Look at the open side with the bearing and hold the gear still. DRIVE GEAR: the inner ring must grip when you turn it clockwise and slip when you turn it back. BIG GEAR (its bearing also faces you): the inner ring must slip clockwise and grip counter-clockwise. Wrong way round? Drive gear: push it out from behind with your thumbs. Big gear: push it out from behind with a pencil through its two holes, a little at each in turn. Then the other way up.",
    "parts": [
     "launch_big_gear",
     "launch_backstop",

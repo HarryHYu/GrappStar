@@ -63,7 +63,7 @@ What it says:
 
 **Strength** (`checks/drill_drive.py`, `checks/stop_sum.py`):
 
-| at 75 N (winch at stall) | today | next round |
+| at 75 N (what the winch parts are drawn for, not its stall) | today | next round |
 |---|---|---|
 | drill core beside the thick end, steel shaft inside counted | 6.7 MPa | 7.2 MPa (layers of PLA hold about 15) |
 | force on one arm's stop, hand sum | 154 N | 159 N |

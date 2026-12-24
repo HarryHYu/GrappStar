@@ -1,7 +1,7 @@
 # One piece of the launcher, not the whole plate
 
 - **[LAUNCHER_PIECES.pdf](LAUNCHER_PIECES.pdf)**, 3 pages: every piece with a picture, what it does, minutes, and what to do when it broke. Page 3: the print stopped, what is whole, what to print again.
-- **`base/tools/print_only.py`** makes a ready file for any piece: `cd base; python -m tools.print_only "winch shaft" collar -o spare.3mf`. Settings, turning, rim and plastic are those of its plate. `--black` takes the strong one.
+- **`base/tools/print_only.py`** makes a ready file for any piece: `cd base; python -m tools.print_only "winch shaft" collar -o NAME`. Settings, turning, rim and plastic are those of its plate. `--black` takes the strong one.
 - **`ready/`**: five files made with it.
 
 | Ready file | Why this one | Alone |

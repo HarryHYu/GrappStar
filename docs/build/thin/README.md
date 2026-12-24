@@ -11,18 +11,18 @@
 
 | Day | Long: pages, minutes | Thin: pages, minutes |
 |---|---|---|
-| 24 Dec | 7, 22 | 4, 11 |
+| 24 Dec | 7, 22 | 4, 12 |
 | 26 Dec | 8, 24 | 2, 6 |
 | 27 Dec | 9, 44 | 3, 10 |
 | 28 Dec | 9, 42 | 3, 10 |
 | 29 Dec | 6, 31 | 2, 7 |
-| 30 Dec | 3, 10 | 1, 3 |
+| 30 Dec | 3, 10 | 1, 4 |
 | 31 Dec | 2, 6 | 1, 2 |
 | 2 Jan | 2, 6 | 1, 3 |
 | 3 to 5 Jan | 3, 14 | 1, 3 |
 | 9, 10 Jan | 6, 30 | 2, 6 |
 | for an adult | 2, 11 | 1, 3 |
-| **each sheet once** | **41, 157** | **12, 36** |
+| **each sheet once** | **41, 157** | **12, 38** |
 
 The same thing said in how many of the 29 long sheets, and on how many thin pages:
 
@@ -52,7 +52,7 @@ The same thing said in how many of the 29 long sheets, and on how many thin page
 1. **Sand: the pulls with wheels TURNED by a helper.** They decide if a machine for a 3 kg rover is possible. The thin page only answers "locked against free" and says where the rest stands. This is the biggest loss.
 2. Drill in the bed with 300 g (3 tries). No door needs it.
 3. Rod: hardness at 100 mm. The drill is only 6 cm long.
-4. Salt: whether another shape beats the scoop, and grams turned into a wheel share without the thread check (the ratio does not need it).
+4. Salt: whether another shape beats the scoop (the drops of the small scoop are in, since they decide on the big print), and grams turned into a wheel share without the thread check (the ratio does not need it).
 5. Garden: the jar test, the soil sample, the thin rod and the litre of soil in the break (new since tonight, 10 minutes), rounds 13 to 15 straight up, the third morning after "not decided".
 6. All our own guesses beside the forms. They stay in the long sheets, dated before the first test. The student writes his own guess first.
 7. The small red screw, the electronics evenings, the ten questions to the dart: free hours, long sheets.
@@ -67,3 +67,26 @@ Programs, not people. Only the twelve pages, and something went wrong on every d
 - **Nobody, also no long sheet, says how a piece comes out that still sits at 15 kg.** New: cord off first, then dig it out or turn the screw back, never yank.
 
 Not tried again after these repairs. While the folder was made two long sheets changed (six sand rounds with another rule, 30 flat twigs): the test went red, the pages follow.
+
+## Five tired readers, 24 December at night
+
+Programs, not people. Each had only the twelve pages and one home: a parent who works until 5 pm, rain on 26 December, 36 °C on the 29th, cable plans that come only on the 29th. What two or more hit, and what was done:
+
+| Hit by | What | Now |
+|---|---|---|
+| 5 of 5 | **Conrad lost on 6 January:** nobody had asked the organiser about the AI help, it stood only on page 3 | first thing on day one, and first line for the parent |
+| 5 | Hand in Diamond: what, where? | on the official page, read before 3 January. The repository has no text about it, so there is none here |
+| 5 | "The garden comes a day later" fell on heat and on days without an adult | the four things a garden morning needs, take the next one that has them, also 1 to 3 January, before the dart |
+| 4 | A parent's yes to the film came after the film | in the film line of page 1, page 3 goes to the parent today |
+| 4 to 5 | Write what? Prints how long? Salt, nail, wire, cord seen too late | three things to write, minutes, list "look for these now" |
+| 5 | Drill needed on the 24th, support still on | page 4 |
+| 4 | "20 minutes" were 90, then empty lines and no door | page 4 says 1 to 2 hours, the rest another day |
+| 4 | Cart printed for a rainy day, or although a pram was there | only with a fixed sand day, and no toy, no pram |
+| 4 | The nail: "do it later", never done | in the break of the first garden morning |
+| 3 | 9 of 12 rounds: is that something? | send them, say how many |
+
+Played again afterwards, once with both competitions and once with only Diamond: organiser asked on day one, both garden mornings done in the first, both sand mornings and one garden morning in the second. Left as it is: whoever has only one adult at home needs a second person to read the films.
+
+## Only Diamond
+
+[ONLY_DIAMOND.pdf](ONLY_DIAMOND.pdf): one page to lay on page 1. The test pages fit unchanged. What did not fit: sand on 2 or 3 and on 9 or 10 January instead of once, so the cart is printed on 30 and 31 December and the big scoop before the second morning, and the short form for that morning was missing.

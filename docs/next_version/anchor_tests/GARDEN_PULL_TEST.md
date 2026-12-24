@@ -43,7 +43,7 @@ Luggage scale (none: PULL_WITHOUT_A_SCALE), two phones (one films, one ticks), p
 
 ## 4. How to pull
 
-**Sticks and screws.** Push a stick in by hand until it stands upright, then hammer it down to the ring, wood on top. Turn the screws clockwise with the screwdriver through the head, until a pencil just fits under the head (7 mm). Do not wobble or turn back.
+**Sticks and screws.** Push a stick in by hand until it stands upright, then hammer it down to the ring, wood on top. Soft wood, never steel. Turn the screws clockwise with the screwdriver through the head, until a pencil just fits under the head (7 mm). Do not wobble or turn back.
 
 <img src="img/how_upright.png" width="228" alt="A screw in the ground, the cord in its groove, the scale on a board">
 

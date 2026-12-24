@@ -16,7 +16,7 @@ def text(f):
 
 def test_the_letter_says_what_the_table_quotes():
     a, b = text("docs/safety/LETTER_FIREARMS_REGISTRY.md"), text("docs/safety/LETTER_STAYS_TRUE.md")
-    for w in ("No part of the launcher is printed.", "Nothing has been fired.", "not assembled and with the springs kept apart"):
+    for w in ("No part of the launcher is printed.", "Nothing has been fired.", "A third, stronger anchor with motors may be printed from mid January.", "not assembled and with the springs kept apart"):
         assert w in a and w in b, w
     assert "May the hand winch, a crank and a drum for a line, without spring or motor, be printed before your answer?" in a
 
@@ -49,3 +49,8 @@ def test_no_day_before_the_answer_prints_a_launcher_part():
     """the day tables of the two first pages and the ten days at the printer"""
     for f in ("docs/build/thin/THIN_FOLDER.pdf", "docs/build/thin/ONLY_DIAMOND.pdf", "docs/next_version/faster_print/ten_days/TEN_DAYS.md"):
         assert not re.search(r"bearing pieces|try_the_keys|key test|\| 10 \|", text(f)), f
+
+
+def test_the_letter_is_one_page_in_the_folder():
+    import glob, pypdf
+    f, = glob.glob(os.path.join(R, "docs/student/1_NOW*/*letter_to_the_police*.pdf")); assert len(pypdf.PdfReader(f).pages) == 1

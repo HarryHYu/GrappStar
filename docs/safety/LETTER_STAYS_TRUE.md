@@ -2,7 +2,7 @@
 
 24 December 2026. The [letter](LETTER_FIREARMS_REGISTRY.md) is a draft, an adult fills it in and sends it. **It must be true on the day it is sent and stay true until the answer is here.** So every print, test and photo of the plans was held against its sentences. **Nobody of us knows what the law counts as a part of a launcher.** This table is a rule for ourselves, no legal advice.
 
-**The sentences that can break:** (A) "No part of the launcher is printed." (B) "Nothing has been fired." (C) "Two plastic test prints of the anchor exist, to be put together and tested in soil", and "A third, stronger anchor with its motors may be printed from the middle of January." (D) Question 5: parts "not assembled and with the springs kept apart". (E) "Before any spring is fitted".
+**The sentences that can break:** (A) "No part of the launcher is printed." (B) "Nothing has been fired." (C) "Two plastic test prints of the anchor exist, to be put together and tested in soil", and "A third, stronger anchor with motors may be printed from mid January." (D) Question 5: parts "not assembled and with the springs kept apart". (E) "Before any spring is fitted".
 
 | What | When in the plan | Sentence | Before the answer? |
 |---|---|---|---|

@@ -20,7 +20,7 @@ def main():
     check(); css = "@page{size:A4;margin:10mm 13mm}body{font:10pt/1.27 'Liberation Sans',Arial;margin:0;color:#000}h1{font-size:17pt;margin:0 0 3pt}h2{font-size:12.5pt;margin:7pt 0 2pt}p{margin:3pt 0}ul{margin:1pt 0;padding-left:14pt}li{margin:1.5pt 0}table{border-collapse:collapse;width:100%;margin:3pt 0;font-size:10pt}td,th{border:1px solid #000;padding:2pt 5pt;text-align:left;vertical-align:top}th{background:#eee}td:first-child{white-space:nowrap}code{font:9.2pt 'Liberation Mono',monospace}"
     import markdown
     css40 = css.replace("10pt/1.27", "9.6pt/1.22").replace("li{margin:1.5pt 0}", "li{margin:1pt 0}").replace("th{background", "ol{margin:1pt 0;padding-left:16pt}tr:has(td:nth-child(6)) td{height:19pt}th{background")
-    for n, c in (("SAND_ANSWERS", css.replace("10pt/1.27", "9.3pt/1.2").replace("font-size:10pt", "font-size:9.3pt").replace("margin:7pt 0 2pt", "margin:5pt 0 1pt")), ("SAND_40_MINUTES", css40)):
+    for n, c in (("SAND_ANSWERS", css.replace("10pt/1.27", "9.2pt/1.18").replace("font-size:10pt", "font-size:9.3pt").replace("margin:7pt 0 2pt", "margin:5pt 0 1pt")), ("SAND_40_MINUTES", css40)):
         with tempfile.NamedTemporaryFile("w", suffix=".html", delete=False) as f: f.write(f"<!DOCTYPE html><meta charset=utf-8><style>{c}</style>" + markdown.markdown(open(f"{H}/{n}.md", encoding="utf-8").read(), extensions=["tables"]).replace("[ ]", "&#9744;"))
         subprocess.run([W.os.environ.get("CHROMIUM", "/opt/pw-browsers/chromium"), "--headless", "--no-sandbox", "--no-pdf-header-footer", f"--print-to-pdf={H}/{n}.pdf", f.name], check=True, stderr=subprocess.DEVNULL, timeout=60); os.unlink(f.name)
 if __name__ == "__main__": main()

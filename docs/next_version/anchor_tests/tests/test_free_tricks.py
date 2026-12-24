@@ -29,7 +29,7 @@ def test_small_things():
     assert f"loses {J['angle_loss'][0]:.0f} to {J['angle_loss'][2]:.0f} %, middle {J['angle_loss'][1]:.0f} %" in T
     assert "70 to 95 %" in line("Head leaning 15 degrees away") and "113 to 152 %" in line("Head leaning 15 degrees towards") and (min(F.LEAN["away"]), max(F.LEAN["to_the_pull"])) == (.70, 1.52)
     assert J["lean_sum"]["-15"] < J["lean_sum"]["-5"] < 1 < J["lean_sum"]["5"] < J["lean_sum"]["15"]
-    assert howmany.need(1.7, round(howmany.scatter(), 2)) == 7 and "in 7 rounds" in T and f"{100 * J['own_scatter']:.0f} %" in T
+    assert howmany.need(1.7, round(howmany.scatter(), 2)) == 7 and "in 7 rounds" in T and "87 of 100" in T and f"{100 * J['own_scatter']:.0f} %" in T
 
 
 def test_program_gives_the_file():

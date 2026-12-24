@@ -26,6 +26,7 @@ My questions:
 4. If either Act applies: which licence, permit, exemption or change of the design would make it lawful for a student under 18 with an adult in charge? Who would have to hold it, and is a permit needed to MAKE it?
 5. Until you answer: may the finished parts be kept at home in New South Wales, not assembled and with the springs kept apart? Does it matter whether they are assembled?
 6. May it be carried by car to private land or to a school, and shown at a school or a competition without springs?
+7. May the drawings and print files stand on the internet for everybody to read, as they do now [change this if the project is private by then]? May the finished launcher be lent to a school, given away or sold?
 
 If this is not your area, please tell me who can answer. Please name the version of the Acts your answer is based on.
 

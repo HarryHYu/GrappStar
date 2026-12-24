@@ -756,7 +756,7 @@ const TESTS = {
       { pick: "stopped_by", q: "How did it end?" }, { num: "peak_kg" }]
   },
   T1: {
-    name: "The drills", q: "Do the drills bite?", time: "45 minutes a soil", soil: true,
+    name: "The drills with their motor", q: "Do the drills bite with the motor on?", time: "45 minutes a soil", soil: true,
     parts: {
       hand: { kilos: "Stop at 300 g of push. Never push harder when it does not bite.", name: "One drill in your hand", now: "Possible with one plastic drill and one motor.", unit: "tries",
         steps: ["Motor off. Press the tip on the kitchen scale until it shows 20 g, 150 g, 300 g. Learn how each feels.", "Lean the drill to about 45 degrees, tip on the ground. Motor on, push as you learned.", "Yes means: past 2 cm and still going, within 40 seconds, with the same push. Under 1 cm after 40 seconds: no.", "Let it go on until it stops by itself. Measure how deep it is.", "5 tries for each push, each in a fresh spot 10 cm away."],
@@ -863,7 +863,7 @@ const TESTS = {
       { num: "cup_g", q: ["The full cup on the kitchen scale?", "With the cup."] }, { pick: "how", q: "What did it do?", when: v => v.shape in P.SMALL.slide }]
   },
   S2: {
-    name: "The drill by hand", q: "Does one drill pull itself into the ground?", now: "Possible today with one printed drill. No motor.", time: "20 minutes",
+    name: "The drill by hand", q: "Does one drill bite? No motor, only your fingers.", now: "Possible today with one printed drill. No motor.", time: "20 minutes",
     parts: {
       first: { kilos: "Stop at 1 kg of push. Never harder.", name: "Three tries each", unit: "tries", mix: true, setup: ["dents", "wet"], setupHelp: "Seen from the thick end: two dents turn right, one dent turns left.",
         steps: ["Cardboard on the kitchen scale, set it to zero. Press the point on it until it shows 150 g, then 300 g, then 1 kg. Learn how each feels.", "Point on the ground, always the same push along the drill, turn slowly, up to 40 turns.", "Write how deep the point is after 10, 20 and 40 turns, in mm along the drill.", "Three tries are turned the wrong way, on purpose. They show what your hand does alone. A yes counts only if the right way gets 1 cm deeper. The page draws which one is next.", "New spot for every try, 10 cm from the last one. Film from the side, with the ruler beside it."],
@@ -912,7 +912,7 @@ const TESTS = {
     { num: "mm40", when: v => shallow(v, "mm10", "mm20"), q: ["20 more turns. How deep after 40?", "The same push. In mm along the drill."] },
     { pick: "going", when: v => !shallow(v, "mm10", "mm20", "mm40"), q: "It is past 2 cm. Is it still going deeper?" }]; });
 }
-const SOON = [["Garden pull test", "It has its own page (ENTER_PULLS). First morning rounds 1 to 6, second morning 7 to 12, 90 minutes each. The days stand in your calendar."], ["Test cart in the sand", "Type it into the page of the garden pull test (ENTER_PULLS), under sand test. Not here, so that no number stands twice."]];      /* tests whose sheet is not fixed yet: [name, one line]. They show on the first page, and nothing can be typed in */
+const SOON = [["Garden pull test", "Thick stick, long screw, middle stick: not on this page. They have their own page, it is called Garden pull test. First morning rounds 1 to 6, second morning 7 to 12, 90 minutes each. The days stand in your calendar."], ["Test cart in the sand", "Type it into the page Garden pull test, under sand test. Not here, so that no number stands twice."]];      /* tests whose sheet is not fixed yet: [name, one line]. They show on the first page, and nothing can be typed in */
 const HOME = [["Small tests", ["S1", "S2", "S3", "S4"]], ["With things from the house", ["T9", "T7", "T0", "T8"]], ["With the dart", ["T1", "T2", "T3"]], ["With the launcher", ["T6", "T4", "T5"]]];
 /* when something goes wrong: one short rule each. The garden sheet and the help page use the same words */
 const TROUBLE = {

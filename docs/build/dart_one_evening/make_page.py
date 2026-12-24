@@ -1,9 +1,9 @@
 """DART_ONE_EVENING.pdf, one A4 page: twelve pictures, one sentence and the time each.  python make_page.py  (needs playwright with chromium)"""
 import os, subprocess
 H = os.path.dirname(os.path.abspath(__file__))
-S = [(45, "Clean", "Glasses on. Pull all support out of the orange places (the deep hole goes 38 mm down) and scrape under the long lips."),
+S = [(45, "Clean", "Glasses on. <b>Cut away from the hand that holds it.</b> Pull all support out of the orange places (the deep hole goes 38 mm down) and scrape under the long lips."),
      (20, "Drills", "Drill onto its arm until it stops, then push the paperclip wire into the small slanted hole: it must turn, but not come off."),
-     (15, "Brass", "<b>Ruler first:</b> about 4 mm wide, melt five in at 220 °C; about 5 mm wide, melt none and use tape tonight."),
+     (15, "Brass", "<b>Ruler first:</b> about 4 mm wide, melt five in at 220 °C <b>(iron in its stand, window open, adult at home)</b>; about 5 mm wide, melt none and use tape tonight."),
      (10, "Holder", "Belly up: card roll in the holder, holder straight down into the deep hole, then one screw."),
      (5, "Shafts", "Turn it over, stand roll 2 in its pocket, push in both round shafts; 15 mm stay outside, flat side up."),
      (20, "Corner", "Hold the arm on its shaft, swing it, turn the drill a little, swing again: where the thread catches, file the corner to a slope. Arms off."),
@@ -20,11 +20,11 @@ css = "@page{size:A4;margin:7mm 10mm}body{font:8.6pt/1.2 'Liberation Sans',Arial
 N = ["cleaning", "14", "0", "3", "4, 13", "15", "9", "16", "17, 19", "20", "15, 20", "22"]; o, t = "", 0
 for i, (m, n, x) in enumerate(S): o += f"<div><span class=t><span>{i+1} {n}</span><span><i style='font-weight:normal;font-size:8pt'>sheet {N[i]}</i> &nbsp;{m} min</span></span><img src='file://{H}/img/{i+1:02d}.png'>{x}</div>"; t += m
 rows = "".join("<tr>"+"".join(f"<td><b>{a}</b></td><td>{b}</td>" for a, b in B[k:k+2])+"</tr>" for k in range(0, len(B), 2))
-html = f"""<meta charset=utf-8><style>{css}</style><h1>The dart in one evening</h1><p><b>For the plastic dart that is already printed. No motors, no battery, no wires, no glue. Almost 3 hours</b> (all times are guesses, nobody has done it in this order). On the table: knife, flat file, pliers, tweezers, ruler, soldering iron, 5 screws M3 x 8, 5 brass inserts, 2 paperclips, tape, cereal box, pen.</p>
+html = f"""<meta charset=utf-8><style>{css}</style><h1>The dart in one evening</h1><p><b>For the plastic dart that is already printed. No motors, no battery, no wires, no glue. Almost 3 hours</b> (a guess, nobody has done it yet). On the table: knife, flat file, pliers, tweezers, ruler, soldering iron, 5 screws M3 x 8, 5 brass inserts, 2 paperclips, tape, cereal box, pen.</p>
 <p><b>First:</b> write L and R on drills, arms and caps. One small dent on the drill = left, two = right. <b>Left is on YOUR left when the nose points at you.</b> Roll two strips of card, 33 mm wide, to 10 mm thick: they stand in for the motors. <b>Thumbs only, never a hammer. It stops? Out again, find the shiny spot, file there.</b> More about a step: "sheet" is its number in KEDGE_v37_build_in_pictures.pdf (folder kedge/pack_v37). The order here is another one, so that the caps go on only once.</p>
 <div class=g>{o}</div>
 <h2>Something broke? Most of it can still be built</h2><table>{rows}</table>
 <p><b>Tightest places</b> (from the drawing, with 0.2 mm of printing error): six-sided piece in the leg, arm on its shaft, edges of the covers. <b>Cannot be undone:</b> melted brass, filed corners. So measure and try first. <b>Tired after step 6 or 9?</b> Good places to stop: keep the small parts in a cup.</p>
-<h2>What it can show in the film tonight</h2><p>Your hands cleaning a part (shot K, <b>film it during step 1</b>). The whole dart turned slowly in the hand (shot A). The leg swung over the nose, with a card "moved by hand" (shot B). Say "plastic model, moved by hand". It cannot drill, throw or hold yet. <b>Later, with motors inside: never swing arms or leg by hand,</b> that breaks the gears.</p>"""
+<h2>What it can show in the film tonight</h2><p>Your hands cleaning a part (shot K, <b>film it in step 1</b>). The whole dart turned slowly in the hand (shot A). The leg swung over the nose, with a card "moved by hand" (shot B). Say "plastic model, moved by hand". It cannot drill, throw or hold yet. <b>Later, with motors inside: never swing arms or leg by hand,</b> that breaks the gears.</p>"""
 f = H+"/_t.html"; open(f, "w").write(html); js = f"const {{chromium}}=require('playwright');(async()=>{{const b=await chromium.launch();const p=await b.newPage();await p.goto('file://{f}');await p.pdf({{path:'{H}/DART_ONE_EVENING.pdf',preferCSSPageSize:true}});await b.close()}})()"
 subprocess.run(["node", "-e", js], check=True, env={**os.environ, "NODE_PATH": subprocess.check_output(["npm", "root", "-g"], text=True).strip()}); os.remove(f); print(t, "min")

@@ -6,7 +6,7 @@
 
 **You need:** a steel rod 8 mm thick, about 20 cm long, flat or blunt end. **None at home?** A long nail about 4 mm thick, point filed flat, does it alone. Rings of tape on it, 30, 60 and 100 mm from the end. Then a piece of board with a hole half way through that fits the rod, kitchen scale up to 5 kg, luggage scale, ruler, pen. Weigh scale and board together first: **own weight ______ g**.
 
-**Safety:** nothing under your hand but the scale. Glasses on. Stop at 4.5 kg. Never press where a cable or pipe may lie.
+**Safety:** nothing under your hand but the scale. Glasses on. Stop at 4.5 kg. No cable, no pipe: An adult has opened byda.com.au and shows the spot, 1 m away from any likely line. Glove on the hand that keeps the rod straight, low at the ground. It bends? New nail. 6 to 10 in the morning or after 4, hat, water.
 
 1. Rod upright, board on it, scale on the board, set to zero. The other hand keeps the rod straight.
 2. Press slowly, 1 to 2 cm a second. Read the scale when each ring reaches the ground (a nail that is too short: only 30 and 60 mm). It sinks by itself? Write 0.

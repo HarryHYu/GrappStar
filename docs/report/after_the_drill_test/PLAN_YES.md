@@ -11,7 +11,7 @@
 | Print next | Do NOT print |
 |---|---|
 | the dart's soft parts (nose, battery clamps), 40 min | **the strong black dart parts:** first the plastic dart has turned over with one motor on a cable (sheet ONE_MOTOR), one drill has got in with its motor (T1 part A), and your five measurements are there |
-| on free nights: the key test (50 minutes), then launcher plate 1, the winch (10 h 45). Your hands stay with the tests until Conrad is handed in | **launcher plates 2 to 7 before Conrad is handed in:** 61 h, and no shot is possible before the police answer |
+| on free days, start at 7 in the morning, somebody at home and awake: the key test (50 minutes), then the two winch prints (4 h 23 and 6 h 37). Your hands stay with the tests until Conrad is handed in | **launcher plates 2 to 7 before Conrad is handed in:** 61 h, and no shot is possible before the police answer |
 
 **The story.** Conrad: "Two calculations disagreed about our drill. So we asked the soil. With 150 grams it went in __ of __ times." Diamond: "We were not sure that the drill goes in. In our soil it did, __ of __ times." Say "the anchor works" only if shot 4 shows it.
 

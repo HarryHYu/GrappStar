@@ -58,3 +58,10 @@ Fifteen fresh strangers got a story, pages 2, 4, 5 and 6 of the thin folder and 
 | Read on the phone that nothing is lost | 0 of the 5 with "it did not go in" | 5 of 5 |
 
 Repaired on the way: "stop at 5 cm without cable plans" stood behind a tap; the nail was sent into a bucket; for "the wrong way round went as deep" the page named the wrong next test. `FIN` in `facts.py` holds the questions, `test_page.js` checks every way against the rule of page 5, written there a second time. The last small repairs (go on now, door names, pressed tries) were not walked. No student has tried the page.
+
+### What falls away, and a job done at another hour (24 December, later)
+
+- `facts.ASK`: after "Done" at the ten drops and at the first sand morning the page asks for the result. No line with 8 Y, or turned wheels that needed more than 2.9 kg: the scoop, its prints and the scoop part of the second sand morning go, the ribs stay. 2.1 to 2.9 kg is too close to call, nothing goes. The answer can be changed under What have I done.
+- "I did a job. Tell the page": a list of all open jobs, today's first. Five of five fresh readers had found no way to report a sand morning after 8 o'clock; two of two did afterwards. See the README of `fix_it`.
+- Before 15 January there is no second sand morning without the scoop: the ribs come after the hand-in.
+

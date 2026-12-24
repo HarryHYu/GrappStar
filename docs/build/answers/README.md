@@ -33,6 +33,6 @@ After the repairs nearly all 280 are found, but that only shows the repair. **Ex
 |---|---|
 | `rows.py` | the lines, each with the exact words of its papers. Change them here |
 | `make.py` | writes ANSWERS.md, stops when a paper, a file or a prediction line is gone or was replaced |
-| `cases.json`, `test_answers.py` | the 280 sentences and the tests |
+| `cases.json`, `test_answers.py` | the 306 sentences and the tests |
 
 Our own judgement, not from a paper: the question to ask back, and the order of the lines.

@@ -113,8 +113,8 @@ foot of the right plate: x -50 to 49, y 90 to 112; plate itself x -81 to 102
    stands  -24.2 mm inside its feet: p.17 right plate, both rails, gears
    stands   16.4 mm inside its feet: p.17 left plate on
    stands   12.4 mm inside its feet: p.17 bumpers and sled in front
-   stands   42.6 mm inside its feet: p.17 with the winch
-   stands   29.8 mm inside its feet: p.17 with the winch, sled drawn
+   stands   42.5 mm inside its feet: p.17 with the winch
+   stands   29.7 mm inside its feet: p.17 with the winch, sled drawn
 
 == pages 4, 8, 9 and BOOK_3: can the bearing be pushed out again? ==
 launch_sprag: 14.0 wide, 47.0 across; the hole right through its gear has radius 19.0: a thumb pushes on the steel from behind up to there
@@ -124,7 +124,7 @@ launch_backstop: 14.0 wide, 47.0 across; the hole right through its gear has rad
 
 == how much of the pocket is closed behind the steel (percent of a ring 1 mm wide)? ==
    launch_drive_gear: radius 9: 0, radius 10: 0, radius 12: 0, radius 15: 0, radius 18: 0, radius 19: 100, radius 22: 100  (the 6 % that stay open are a step 0.8 mm deep, not a hole)
-   launch_big_gear: radius 9: 0, radius 10: 85, radius 12: 94, radius 15: 94, radius 18: 94, radius 19: 100, radius 22: 100  (the 6 % that stay open are a step 0.8 mm deep, not a hole)
+   launch_big_gear: radius 9: 0, radius 10: 85, radius 12: 94, radius 15: 86, radius 18: 80, radius 19: 86, radius 22: 93  (the 6 % that stay open are a step 0.8 mm deep, not a hole)
 
 == goes in the wrong way round? (mm3 in the way, turned half a turn) ==
    soft finger, top end down (winch_finger_drum): -0.0
@@ -184,7 +184,7 @@ frame in the rail's directions: u -260.0 to -178.0, y -91.0 to 50.0, w 19.0 to 8
    plate 3: launch_gear_stub: drawing 43619 mm3, file 43619 (+0.00 %)
    plate 3: launch_sleeve: drawing 48945 mm3, file 48945 (-0.00 %)
    plate 3: crank_extension: drawing 21326 mm3, file 21326 (-0.00 %)
-   plate 3: launch_big_gear: drawing 123955 mm3, file 123955 (-0.00 %)
+   plate 3: launch_big_gear: drawing 122522 mm3, file 123955 (+1.17 %)
    plate 4: launch_side_r: drawing 175908 mm3, file 175908 (+0.00 %)
    plate 4: launch_spacer_big: drawing 10742 mm3, file 10742 (-0.00 %)
    plate 4: launch_spacer_drive: drawing 11879 mm3, file 11879 (-0.00 %)

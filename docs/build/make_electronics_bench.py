@@ -179,7 +179,7 @@ python3 -m smart_rover demo</pre>
 
 P3 = f"""<h1>B. The small board: one USB cable, nothing soldered</h1>
 {fetch((XIAO, "XIAO ESP32S3", "thumbnail size. Take the one without wires on it"), (USBC, "no name", "USB-C cable that carries <b>data</b>, not only for charging"),
-       (LAPTOP, "Arduino IDE 2", "on the Mac"), (PHONE, "your phone", "WiFi on"), (JETSON, "Jetson Orin Nano", "as in evening A"))}
+       (LAPTOP, "Arduino IDE 2", "on the Mac"), (PHONE, "your phone", "WiFi on"), (JETSON, "Jetson Orin Nano", "with its webcam, as in evening A"))}
 <p><b>Before the cable:</b> click the small flat antenna onto the board's round gold socket. Press straight down, it clicks. The board lies on wood or paper. No battery on the table. <b>Only this one board tonight.</b> The one with wires on it: page 5, part 3.</p>
 <h2>1. Put the program on the board, from the Mac (30 to 60 minutes, only once)</h2>
 <p><b>Click by click on page 5, part 1.</b> Then come back here.</p>
@@ -189,7 +189,7 @@ P3 = f"""<h1>B. The small board: one USB cable, nothing soldered</h1>
 python3 -m serial.tools.miniterm /dev/ttyACM0 115200</pre>
 {rows(["Key", "It should answer"], [c("h"), "<i>KEDGE v4.8 (v37) ready.</i> and a list of keys (a higher number is fine)"], [c("z"), "<i>0 device(s). Expect 0x40 ...</i> Right: no sensor is connected"],
       [c("4"), "<i>refused: no foot on this dart</i>"], ["none", "<i>I2C bus stuck: recovered</i> every 3 seconds. <b>Right</b> for a bare board: it looks for its sensors"])}
-<p>{c("Ctrl")} and {c("]")} together end it. Leave the cable in: it feeds the board. <b>Step 2 will not work? Steps 3 and 4 do not need it.</b></p>
+<p>{c("Ctrl")} and {c("]")} together end it. Leave the cable in: it feeds the board. <b>Step 2 will not work, but the phone sees the WiFi KEDGE?</b> Then go on with step 3.</p>
 <h2>3. The phone (10 minutes)</h2>
 <p>WiFi <b>KEDGE</b>, password {c("grappstar")}. "No internet" is normal, stay on it. Open {c("http://192.168.4.1")}. <b>Good:</b> a dark page with buttons, <i>IDLE</i>, and <i>INA219 MISSING, BNO085 MISSING</i>
 (the two sensors, right tonight). Its heading says v4.6, also right. Hold <b>pods down</b> for a second and let go: the last line says <i>keys released, motors stopped</i>. Nothing turns: there is no motor.</p>
@@ -207,9 +207,9 @@ In the window DART is no longer red, with the webcam's picture beside it. Close 
 <h2>The most likely faults</h2>
 {rows(["You see", "Do this"],
       ["<b>no /dev/ttyACM</b>", "Another USB socket of the Jetson, wait 5 seconds, line 1 again. Another number, like ttyACM1: type that number in line 2."],
-      ["<b>Permission denied</b>", f"{c('sudo usermod -aG dialout $USER')}, your password, then restart the Jetson."],
+      ["<b>Permission denied</b>", f"{c('sudo usermod -aG dialout $USER')}, your password (you do not see it while you type), then restart the Jetson."],
       ["<b>it opens, but h gives nothing</b>", f"{c('Ctrl')} and {c(']')}. Cable out, in again, wait 5 seconds, both lines again. Still nothing: the program is not on it, page 5 again."],
-      ["<b>KEDGE not found</b>, no WiFi KEDGE", "Antenna clicked on? Cable out, count to 10, in again, wait 10 seconds. Keep the phone within 2 m."],
+      ["<b>KEDGE not found</b>, no WiFi KEDGE", "Cable out. Antenna clicked on? Count to 10, cable in, wait 10 seconds, the same line again. Phone and Jetson within 2 m."],
       ["<b>the Jetson cannot reach the board, or has no internet afterwards</b>", f"{c('bash setup/field.sh status')} shows which WiFi it is on. {c('field')} goes to the board, {c('home')} goes back."])}
 <p class="stop"><b>Stop when</b> step 4 has worked, and pull the cable. The silver lid gets 50 to 60 °C after a while, that is normal. <b>Too hot to touch within one minute is not:</b> cable out, stop for today, take a photo.</p>"""
 
@@ -262,19 +262,19 @@ P5 = f"""<h1>Help for A and B: program, old copy, second board</h1>
       ["red: <b>port is busy</b>", "Close the Serial Monitor and every other window that uses the board. Arrow again."],
       ["another red text", "Not good. Photo of the red text for whoever helps you. Enough for today."])}
 <h2>2. Your copy on the Jetson is an old one: a small new copy (5 minutes, home WiFi)</h2>
-<p>Only once. Your old folder stays, under the name GrappStar_old. The new one has only what the Jetson needs, about 25 MB. One line at a time:</p>
+<p>Only once. Your old folder stays, under the name GrappStar_old. The new one has only what the Jetson needs, about 25 MB. One line at a time, all in the same window. Lines 2 and 3 answer nothing, that is right. <i>Directory not empty</i>: you did this before, stop here.</p>
 <pre>cd ~
-mv GrappStar GrappStar_old
+mv -T GrappStar GrappStar_old
 A=$(git -C GrappStar_old remote get-url origin)
 git clone -b dart-v1 --depth 1 --filter=blob:none --sparse $A GrappStar
 cd GrappStar
 git sparse-checkout set jetson jetson_smart firmware
 ls jetson_smart/start.py</pre>
-<p><b>Good:</b> the last line answers <i>jetson_smart/start.py</i>. Go on with evening A. Did it fail? {c("cd ~")}, then {c("rm -rf GrappStar")} and {c("mv GrappStar_old GrappStar")}: all is as before.</p>
+<p><b>Good:</b> the last line answers <i>jetson_smart/start.py</i>. Go on with evening A. Did it fail? {c("cd ~")}, then {c("mv -T GrappStar GrappStar_bad")} (an error here is fine) and {c("mv -T GrappStar_old GrappStar")}: all is as before. Tried on another computer, not on a Jetson.</p>
 <h2>3. The second board, with the sensor BNO085 on it: the Serial Monitor stays empty</h2>
 <p>Another evening, when B has worked. Probably the board is not broken: its old program was built with <b>USB CDC On Boot</b> off, then its words go to two pins and not into the cable. This is a guess until you try it:</p>
 <ul>
-<li>The other board out. This board to the Mac. Lines 1 and 5 to 8 of part 1 with it. That replaces its old test program, the file on your Mac stays.</li>
+<li>Tape on this board, so that you know which is which. The other board out. This board to the Mac. Lines 1 and 5 to 8 of part 1 with it. That replaces its old test program.</li>
 <li>Tools, Serial Monitor, <b>115200 baud</b>. Tap R. Type {c("z")}, Enter. <b>Any words at all: the board is alive.</b></li>
 <li><i>I2C device at 0x4a</i> or <i>0x4b</i>: the sensor answers too. <i>0 device(s)</i>: cable out, then look at the four wires: VIN to 3V3, GND to GND, SDA to D4, SCL to D5.</li>
 <li>Still empty: right port? 115200? Tap R again. Then photo of the window and of Tools with its list open.</li>
@@ -288,7 +288,7 @@ code{white-space:nowrap}pre,code{font-family:'Liberation Mono';font-size:.94em}p
 .fetch{display:flex;justify-content:space-between;gap:1.5mm;margin:1mm 0}.fetch div{flex:1;text-align:center;font-size:.86em;line-height:1.15}.fetch>div>b,.fetch>div>span{display:block}.pic{width:100%;max-height:var(--p);font-family:'Liberation Sans'}
 .wide{width:100%;height:33mm;font-family:'Liberation Sans'}.stop{border:.7mm solid #000;padding:1.2mm 2mm;margin-top:1.5mm}.foot{position:absolute;bottom:5mm;left:12mm;right:12mm;font-size:8pt;display:flex;justify-content:space-between}"""
 
-LOOK = [("8.9pt", ".7mm", "17mm"), ("8.9pt", ".7mm", "11mm"), ("9.2pt", "1.4mm", "13mm"), ("9.2pt", "1.3mm", "12.5mm"), ("9.3pt", "1.5mm", "12mm")]
+LOOK = [("8.9pt", ".7mm", "17mm"), ("8.9pt", ".7mm", "11mm"), ("9.2pt", "1.4mm", "13mm"), ("9.2pt", "1.3mm", "12.5mm"), ("9.1pt", "1.2mm", "12mm")]
 
 
 def build():

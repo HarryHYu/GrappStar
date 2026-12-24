@@ -620,7 +620,7 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 | `dw3n` | Answer: The program is not on it | firmware/dart/README.md:22 | File > Open `firmware/dart/kedge_dart/kedge_dart.ino` |
 | `dg1` | Question: Is the phone in the WiFi KEDGE? | firmware/dart/README.md:43 | join WiFi `KEDGE`, password `grappstar` |
 | `dg1n` | Answer: Join KEDGE and stay there | firmware/dart/README.md:43 | ("no internet" is normal) |
-|  |  | jetson/README.md:681 | tell it to stay connected; turn off mobile data switching |
+|  |  | jetson/README.md:682 | tell it to stay connected; turn off mobile data switching |
 | `dg2` | Question: Did you type the address with http, not https? | firmware/dart/README.md:43 | Open `http://192.168.4.1` |
 | `dg2n` | Answer: Type exactly this | firmware/dart/README.md:43 | Open `http://192.168.4.1` |
 | `dg3` | Question: Is another phone or computer open on the dart too? | firmware/dart/FAILURE_MODES.md:67 | one phone on the dart at a time |
@@ -1420,43 +1420,43 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 | `j2` | Answer: The battery sags | docs/build/src/13_troubleshooting.md:41 | Battery low, or voltage dip |
 |  |  | docs/build/ELECTRONICS_BUILD.md:1279 | charge (3.6 V per cell at rest is the latest); tight barrel |
 |  |  | docs/build/ELECTRONICS_BUILD.md:1132 | The Jetson branch is separate from the wiper |
-| `j3` | Question: Type: ls /dev/ttyACM*  Does a name come? | jetson/README.md:200 | expect /dev/ttyACM0 |
-| `j3n` | Answer: Cable or socket | jetson/README.md:662 | Use the DevKitC port marked USB and a data cable |
-|  |  | jetson/README.md:199 | expect a line with 303a:1001 (Espressif) |
-| `j3y` | Answer: Teach it which board is the launcher | jetson/README.md:209 | It prints `ESP32-S3 board on /dev/ttyACM0, serial ...` |
-|  |  | jetson/README.md:221 | `/dev/grappstar-base -> ttyACM0` means it worked |
-|  |  | jetson/README.md:674 | Stop the service (`sudo systemctl stop grappstar`) |
-| `j4` | Question: Does your phone see the WiFi KEDGE beside the dart? | jetson/README.md:679 | Jetson not on KEDGE, dart off, or out of range |
-| `j4y` | Answer: Bring the rover computer into KEDGE | jetson/README.md:364 | bash setup/field.sh field |
-|  |  | jetson/README.md:679 | `nmcli connection up kedge`, power the dart, move closer |
-| `j5` | Question: Is the phone in the same WiFi as the rover computer? | jetson/README.md:680 | phone on a different network, wrong address, or serve not running |
-| `j5n` | Answer: Join KEDGE with the phone | jetson/README.md:681 | tell it to stay connected; turn off mobile data switching |
-| `j5y` | Answer: Address and program | jetson/README.md:680 | Find the address with `hostname -I` |
-|  |  | jetson/README.md:383 | Open `http://192.168.4.x:8080` |
-|  |  | jetson/README.md:685 | \| Port 8080 already in use \| |
-| `j6` | Question: Is the small antenna on the video sender in the dart? | jetson/README.md:677 | RC832 channel does not match the VTX, antenna missing, dart off or too far |
-| `j6n` | Answer: Antennas on first | jetson/README.md:245 | a VTX powered without an antenna can burn out |
-| `j6y` | Answer: Go through the channels | jetson/README.md:278 | press the button to step through channels until |
-|  |  | jetson/README.md:281 | some snow and dropouts are normal |
+| `j3` | Question: Type: ls /dev/ttyACM*  Does a name come? | jetson/README.md:201 | expect /dev/ttyACM0 |
+| `j3n` | Answer: Cable or socket | jetson/README.md:663 | Use the DevKitC port marked USB and a data cable |
+|  |  | jetson/README.md:200 | expect a line with 303a:1001 (Espressif) |
+| `j3y` | Answer: Teach it which board is the launcher | jetson/README.md:210 | It prints `ESP32-S3 board on /dev/ttyACM0, serial ...` |
+|  |  | jetson/README.md:222 | `/dev/grappstar-base -> ttyACM0` means it worked |
+|  |  | jetson/README.md:675 | Stop the service (`sudo systemctl stop grappstar`) |
+| `j4` | Question: Does your phone see the WiFi KEDGE beside the dart? | jetson/README.md:680 | Jetson not on KEDGE, dart off, or out of range |
+| `j4y` | Answer: Bring the rover computer into KEDGE | jetson/README.md:365 | bash setup/field.sh field |
+|  |  | jetson/README.md:680 | `nmcli connection up kedge`, power the dart, move closer |
+| `j5` | Question: Is the phone in the same WiFi as the rover computer? | jetson/README.md:681 | phone on a different network, wrong address, or serve not running |
+| `j5n` | Answer: Join KEDGE with the phone | jetson/README.md:682 | tell it to stay connected; turn off mobile data switching |
+| `j5y` | Answer: Address and program | jetson/README.md:681 | Find the address with `hostname -I` |
+|  |  | jetson/README.md:384 | Open `http://192.168.4.x:8080` |
+|  |  | jetson/README.md:686 | \| Port 8080 already in use \| |
+| `j6` | Question: Is the small antenna on the video sender in the dart? | jetson/README.md:678 | RC832 channel does not match the VTX, antenna missing, dart off or too far |
+| `j6n` | Answer: Antennas on first | jetson/README.md:246 | a VTX powered without an antenna can burn out |
+| `j6y` | Answer: Go through the channels | jetson/README.md:279 | press the button to step through channels until |
+|  |  | jetson/README.md:282 | some snow and dropouts are normal |
 | `j7` | Question: Does the video sender get 5 volts? | docs/build/ELECTRONICS_BUILD.md:842 | meter VTX 5 V; re-check 20 to 22; step the RC832 channels |
 | `j7n` | Answer: Wire 18 or 19 is open | kedge/pack_v39/wire_cut_list.csv:19 | MP1584 OUT+,VTX 5V in |
 |  |  | kedge/pack_v39/wire_cut_list.csv:20 | MP1584 OUT-,VTX GND |
 | `j7b` | Answer: The three wires of the camera | kedge/pack_v39/wire_cut_list.csv:23 | Camera video (yellow),VTX video in |
 |  |  | kedge/pack_v39/KEDGE_round11_run_sheet.pdf page 2 | Only the camera's three wires (20 to 22) may stay |
-| `j7c` | Question: Does the receiver on the rover have a light on? | jetson/README.md:678 | check the yellow video cable and RC832 power |
+| `j7c` | Question: Does the receiver on the rover have a light on? | jetson/README.md:679 | check the yellow video cable and RC832 power |
 | `j7cn` | Answer: The receiver has no power | docs/build/ELECTRONICS_BUILD.md:1202 | 1 A inline fuse right at the tap |
 |  |  | docs/build/ELECTRONICS_BUILD.md:1203 | RC832 label first. |
-| `j7d` | Answer: Cable, then program | jetson/README.md:247 | Connect the RC832 video out (yellow) to the dongle's |
-|  |  | jetson/README.md:277 | If the picture is black or you see JPEG errors with one, try the other. |
-| `j8` | Question: Does it say busy? | jetson/README.md:676 | \| Camera "busy" or will not open \| |
-| `j8y` | Answer: Another program has the camera | jetson/README.md:676 | `sudo fuser /dev/video*` shows who holds it |
-| `j8n` | Answer: Say which picture format it should take | jetson/README.md:273 | python3 -m grappstar serve --fourcc YUYV |
+| `j7d` | Answer: Cable, then program | jetson/README.md:248 | Connect the RC832 video out (yellow) to the dongle's |
+|  |  | jetson/README.md:278 | If the picture is black or you see JPEG errors with one, try the other. |
+| `j8` | Question: Does it say busy? | jetson/README.md:677 | \| Camera "busy" or will not open \| |
+| `j8y` | Answer: Another program has the camera | jetson/README.md:677 | `sudo fuser /dev/video*` shows who holds it |
+| `j8n` | Answer: Say which picture format it should take | jetson/README.md:274 | python3 -m grappstar serve --fourcc YUYV |
 |  |  | jetson/README.md:60 | python3 -m grappstar cameras |
-| `j9` | Answer: It sits in the dart's WiFi. That has no internet | jetson/README.md:365 | back to the home WiFi (remembers which one |
-|  |  | jetson/README.md:326 | `nmcli connection up ` |
-| `j10` | Question: Is it: Permission denied? | jetson/README.md:672 | \| `Permission denied` on the serial port or camera \| |
-| `j10y` | Answer: Join the right groups | jetson/README.md:672 | `bash setup/install.sh --no-apt`, then log out and in (or reboot) |
-| `j10n` | Answer: It is running already | jetson/README.md:685 | Or use `--port 8081` |
+| `j9` | Answer: It sits in the dart's WiFi. That has no internet | jetson/README.md:366 | back to the home WiFi (remembers which one |
+|  |  | jetson/README.md:327 | `nmcli connection up ` |
+| `j10` | Question: Is it: Permission denied? | jetson/README.md:673 | \| `Permission denied` on the serial port or camera \| |
+| `j10y` | Answer: Join the right groups | jetson/README.md:673 | `bash setup/install.sh --no-apt`, then log out and in (or reboot) |
+| `j10n` | Answer: It is running already | jetson/README.md:686 | Or use `--port 8081` |
 | `gu1` | Question: Was the rope loose? | kedge/sim_righting/ground_check/REPORT.md:58 | **The line must be loose.** Pull of 1 newton: 20 of 20. With 2 or 3 newtons: 0 of 40 |
 | `gu1n` | Answer: Give it loose rope and try again | kedge/sim_righting/ground_check/REPORT.md:58 | **The line must be loose.** |
 |  |  | kedge/DART_PULLTEST.md:25 | pull gently toward you the whole time the drills run |
@@ -1528,28 +1528,28 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 |  |  | firmware/dart/FAILURE_MODES.md:72 | disarms and starts |
 | `gn3` | Answer: It restarted at the landing | firmware/dart/FAILURE_MODES.md:55 | Short power cut (plug or cell contact bounces at the impact) |
 |  |  | docs/safety/BATTERY_CARD.md:30 | After a hard landing look at the round cells. |
-| `gw1` | Question: Are you closer than 5 m to the dart? | jetson/README.md:679 | power the dart, move closer |
+| `gw1` | Question: Are you closer than 5 m to the dart? | jetson/README.md:680 | power the dart, move closer |
 | `gw1n` | Answer: Walk closer, from the side | firmware/dart/FAILURE_MODES.md:66 | **carries on to the end by itself**, with all its limits |
 | `gw1y` | Answer: Wait 10 seconds, then look again | firmware/dart/BENCH_TEST.md:97 | the page comes back within about 10 s |
 |  |  | docs/build/ELECTRONICS_BUILD.md:127 | and only then pick the dart up. An armed dart |
 | `g_norel` | Red page: Rope loose first. Nobody in line with it | docs/safety/EMERGENCY_CARD.md:19 | Stop the motor. The rope stays tight without power. Nobody in line with the rope. |
 |  |  | docs/safety/TEST_DAY_CARD_MOTOR.md:32 | Stand 3 m to the side, glasses on, nobody below the rover. |
 | `gl1` | Question: Press RELEASE. Do you hear the drills turn? | firmware/dart/BENCH_TEST.md:260 | the drills unscrew for about 6 s, the pods go up |
-|  |  | jetson/README.md:589 | in firm ground up to 3 minutes |
+|  |  | jetson/README.md:590 | in firm ground up to 3 minutes |
 | `gl2` | Answer: Wait for the word released | firmware/dart/FAILURE_MODES.md:22 | rocks them in and out up to 5 times |
 |  |  | firmware/dart/FAILURE_MODES.md:22 | one more `/release`, then dig it out |
 | `gl3` | Question: Is the page still there? | firmware/dart/FAILURE_MODES.md:53 | `/release` always works |
 | `g_dig` | Answer: Dig it out | firmware/dart/FAILURE_MODES.md:22 | one more `/release`, then dig it out |
 |  |  | docs/build/src/02_safety.md:74 | Hold the dart by the body, never near an arm or the leg. |
 | `gt_s` | Red page: STOP. Hold the rover | docs/rover/MOUNTING_SHEET.pdf page 2 | Rear wheels lift: STOP, hold the rover, roll it forward by hand. |
-|  |  | jetson/README.md:633 | The line stays tight then |
+|  |  | jetson/README.md:634 | The line stays tight then |
 | `gt1` | Question: Did you do the tipping test? | docs/rover/MOUNTING_SHEET.pdf page 2 | Pull slowly until the rear wheels just lift. Read the scale. |
 | `gt1n` | Answer: Do it before the winch pulls again | docs/rover/MOUNTING_SHEET.pdf page 2 | times and take the lowest |
 |  |  | docs/rover/MOUNTING_SHEET.pdf page 2 | The program doesn't notice tipping. |
-|  |  | jetson/README.md:630 | scale in kg: times 10 |
+|  |  | jetson/README.md:631 | scale in kg: times 10 |
 | `gt2` | Answer: Make it harder to tip | docs/rover/MOUNTING_SHEET.pdf page 2 | Let them reach 20 cm ahead of the front wheels |
 |  |  | branch helper/brief: NUMBERS.md:25 | launcher midway between the axles or up to 3 cm behind |
-|  |  | jetson/README.md:588 | not faster than the line |
+|  |  | jetson/README.md:589 | not faster than the line |
 | `gr_s` | Red page: STOP. Nobody in line with the rope | docs/safety/EMERGENCY_CARD.md:19 | Never cut it: the dart is OUT there, and the rope flies back at you. |
 |  |  | docs/safety/TEST_DAY_CARD_MOTOR.md:32 | Stand 3 m to the side, glasses on, nobody below the rover. |
 | `gr1` | Question: Is it caught at the rover: wheel, corner, or beside the launcher's nose? | docs/rover/MOUNTING_SHEET.pdf page 2 | Rope runs straight ahead, at most 30 degrees to the side. |
@@ -1892,7 +1892,7 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 | `ee_p2` | Question: Hold B, tap R, let go of B. Is there a port now? | firmware/dart/README.md:26 | No port, or an error: hold the tiny **B** button on the XIAO, tap **R**, let go of B |
 |  |  | docs/build/ELECTRONICS_BENCH.pdf page 3 | ls /dev/ttyACM* |
 | `ee_p2y` | Answer: Good. Load the program now | firmware/dart/README.md:26 | upload again, then tap R once |
-|  |  | docs/build/ELECTRONICS_BENCH.pdf page 3 | Good: Hard resetting via RTS pin. |
+|  |  | docs/build/ELECTRONICS_BENCH.pdf page 5 | at the end Hard resetting via RTS pin |
 | `ee_p2n` | Answer: Another socket, another board, another computer | firmware/dart/README.md:60 | another cable or socket |
 | `ee_red` | Answer: A lamp only says: there is power | firmware/set_before/EVENING_D.pdf page 1 | 5V and 3V3 of the XIAO stay empty. |
 | `ee_mis` | Answer: Right for a bare board | docs/build/ELECTRONICS_BENCH.pdf page 3 | Right for a bare board: it looks for its sensors |
@@ -2123,7 +2123,7 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 |  |  | firmware/dart/harness_check/harness_check/check_logic.h:140 | the diode is the wrong way round. Its stripe belongs to the XIAO |
 |  |  | firmware/dart/harness_check/HARNESS_CHECK.pdf page 1 | that test first, really. It cannot see the motor supply then. |
 | `hc_hot` | Answer: USB out at once. There is a short | firmware/dart/harness_check/HARNESS_CHECK.pdf page 2 | USB out at once. That is a short on 5V or 3V3: the four beeps again |
-|  |  | docs/build/ELECTRONICS_BENCH.pdf page 3 | to touch within one minute is not: cable out, use the other board. |
+|  |  | docs/build/ELECTRONICS_BENCH.pdf page 3 | to touch within one minute is not: cable out, stop for today, take a photo. |
 | `hc_beep` | Answer: No USB until it is right | firmware/dart/harness_check/HARNESS_CHECK.pdf page 1 | silent, a short |
 |  |  | firmware/dart/harness_check/HARNESS_CHECK.pdf page 1 | 5 volts would kill that pin |
 |  |  | firmware/dart/harness_check/HARNESS_CHECK.pdf page 1 | wrong way round it can burst: |

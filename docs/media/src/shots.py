@@ -10,7 +10,7 @@ from mission import DATA
 NEAR = 1105.0                                                   # mm: the launcher stands this much nearer than in the mission data (range 4.83 m with the newest springs, base/out/d51/physics)
 GZ = -173.0                                                     # the ground in the base's frame (mm)
 SHOTS = {}
-EV = dict(hero=0.9, hero_tall=0.9, drills=0.9, launcher=0.5, launcher_tall=0.5, launcher_motor=0.5, winch=0.5, flight=0.6, dart_exploded=0.05, dart_cut=0.35, dart_cutout=0.2, launcher_cutout=0.1, rover_hero=0.6, rover_shot=0.6, cart_sand=0.0, cart_sand_tall=0.0, drill_macro=0.8, launcher_night=0.3, table_test=0.0, table_test_tall=0.0)      # exposure in stops
+EV = dict(hero=0.9, hero_tall=0.9, drills=0.9, launcher=0.5, launcher_tall=0.5, launcher_motor=0.5, winch=0.5, flight=0.6, flight_tall=0.6, dart_exploded=0.05, dart_cut=0.35, dart_cutout=0.2, launcher_cutout=0.1, rover_hero=0.6, rover_shot=0.6, cart_sand=0.0, cart_sand_tall=0.0, drill_macro=0.8, launcher_night=0.3, table_test=0.0, table_test_tall=0.0)      # exposure in stops
 OPT = {}
 
 
@@ -207,18 +207,31 @@ def flight_field(film=False):
 
 
 @shot
-def flight():
+def flight(tall=False):
     """going out: the dart in the air with the line behind it. The camera goes along with it, so the field is blurred"""
-    m = Mission(); F = Flight(m); t = o("dt", 0.42); X, rp = F.at(t); c = (X @ [80, 0, 0, 1])[:3]; v = ((F.at(t + 0.001)[0] - F.at(t - 0.001)[0]) @ [80, 0, 0, 1])[:3] / 0.002; h = c[2] - GZ; d = D.Dart(); d.pose(root=T(-c) @ X); p = rp - c; D.line_obj("rope", np.array([q for i, q in enumerate(p) if i == 0 or np.linalg.norm(q - p[i - 1]) > 0.05]), "LINE", 1.0, near=(0, 900), grow=o("grow", 1.6))
+    m = Mission(); F = Flight(m); t = o("dt", 0.42); X, rp = F.at(t); c = (X @ [80, 0, 0, 1])[:3]; v = ((F.at(t + 0.001)[0] - F.at(t - 0.001)[0]) @ [80, 0, 0, 1])[:3] / 0.002; h = c[2] - GZ; d = D.Dart(); d.pose(root=T(-c) @ X); p = rp - c; D.line_obj("rope", np.array([q for i, q in enumerate(p) if i == 0 or np.linalg.norm(q - p[i - 1]) > 0.05]), "LINE", 1.0, near=(0, 900), grow=o("grow", 2.3 if tall else 1.6))
     import outside2 as O2                                                                             # real trees in the haze instead of the hedge, the far field as in meadow2
     k, g = E.horizon, E.far_grass; E.horizon, E.far_grass = (lambda **kw: None), (lambda a: g(a, 330.0))
     try: flight_field()
     finally: E.horizon, E.far_grass = k, g
     O2.field_haze(o("haze", 430.0)); O2.woods(h=o("trees", 11.0), haze=o("haze", 430.0))
     L = Launcher_behind(m, t, c); sh = o("shutter", 1 / 300.0) * v / 1000 * 2; bpy.context.scene.render.use_motion_blur = True; bpy.context.scene.frame_set(1)
+    car = bpy.data.objects["block"]
+    if tall:                                                                                          # the launcher on the small rover of the films, the ground so much lower
+        car.hide_render = True; rv = O2.Rover(); rv.set(np.array([-c[0], -c[1], -h - O2.LIFT]), 0.0); car = rv.root; h += O2.LIFT
     for q in env_objects(): keyed(q, 1, Matrix.Translation(Vector((0, 0, -h / 1000)) + Vector(sh / 2)), Matrix.Translation(Vector((0, 0, -h / 1000)) - Vector(sh / 2)))
-    for q in (L.root, bpy.data.objects["block"]): z = Matrix.Translation(q.matrix_basis.to_translation()); keyed(q, 1, Matrix.Translation(Vector(sh / 2)) @ z, Matrix.Translation(-Vector(sh / 2)) @ z)
-    E.sun_sky(o("az", 222.0), o("el", 15.0), o("sun", 4.2), 1.0); print("speed", v, "height", h); E.camera(o("cam", (0.30, -0.17, 0.07)), o("tgt", (-0.651, 0.139, -0.124)), o("lens", 32.0), o("f", 9.0), focus=o("focus", (-0.02, -0.02, 0.0)))
+    for q in (L.root, car): z = Matrix.Translation(q.matrix_basis.to_translation()); keyed(q, 1, Matrix.Translation(Vector(sh / 2)) @ z, Matrix.Translation(-Vector(sh / 2)) @ z)
+    E.sun_sky(o("az", 222.0), o("el", 15.0), o("sun", 4.2), 1.0); print("speed", v, "height", h)
+    if tall:
+        cam = np.array(o("cam", (0.39, -0.105, -0.035))); a, b = -cam, np.array([-c[0], -c[1], -h]) / 1000 - cam; da, la = math.atan2(a[1], a[0]), math.atan2(b[1], b[0]); la += 2 * math.pi * round((da - la) / (2 * math.pi)); yaw = da + (la - da) * o("turn", 0.5); dn = math.radians(o("down", 7.0))
+        E.camera(tuple(cam), tuple(cam + 0.5 * np.array([math.cos(dn) * math.cos(yaw), math.cos(dn) * math.sin(yaw), -math.sin(dn)])), o("lens", 28.0), o("f", 11.0), focus=o("focus", (-0.02, -0.02, 0.0))); return
+    E.camera(o("cam", (0.30, -0.17, 0.07)), o("tgt", (-0.651, 0.139, -0.124)), o("lens", 32.0), o("f", 9.0), focus=o("focus", (-0.02, -0.02, 0.0)))
+
+
+@shot
+def flight_tall():
+    """the same moment upright, for a phone: the dart in the upper third, the line down to the rover, calm sky for the clock above"""
+    flight(tall=True)
 
 
 def Launcher_behind(m, t, c):

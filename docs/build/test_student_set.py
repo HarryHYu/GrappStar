@@ -387,13 +387,15 @@ def test_the_diet_loses_no_stop_number_and_no_never():
 
 def test_what_left_for_the_zip_is_whole_in_the_zip():
     import zipfile
-    z = zipfile.ZipFile(R("docs/next_version/faster_print/Print_these_next.zip"))
-    inside = {os.path.basename(n): n for n in z.namelist()}
+    inside = {}
+    for q in ("Print_these_next", "Later"):
+        z = zipfile.ZipFile(R(f"docs/next_version/faster_print/{q}.zip"))
+        inside.update({os.path.basename(n): z.read(n) for n in z.namelist()})
     for s in MS.SETS:
         for f in s["files"]:
             if MS.GONE.get(f[0].lstrip("+"), [""])[0] == "zip":
                 n = os.path.basename(zipped(f[1]))
-                assert n in inside and z.read(inside[n]) == open(R(zipped(f[1])), "rb").read(), (f[0], n)
+                assert n in inside and inside[n] == open(R(zipped(f[1])), "rb").read(), (f[0], n)
                 keep = [t for t in pages(f[1]) if not any(h in t[:300] for h in (f[2] if len(f) > 2 else []))]
                 have = pages(zipped(f[1]))
                 assert len(have) >= len(keep) and all(a[:400] in " ".join(have) for a in keep), (f[0], "the sheet in the zip is another one: run print_these_next.py page")
@@ -403,7 +405,7 @@ def test_what_left_for_the_zip_is_whole_in_the_zip():
     assert len(drill) == 3 and "Pull it there" in drill[1][:60] and "Stop at 3 kg" in drill[1] and "What we expect in your garden before you try" in drill[2][:80] and "What proves us wrong" in drill[2], "the covers and the plans send him to pages 2 and 3 of Drill_test"
     assert set(MS.GONE) <= {f[0].lstrip("+") for s in MS.SETS for f in s["files"]}
     for w in MS.GONE:
-        assert MS.where(w) in ("not needed", "the phone page Garden pull test") or re.match(r"First_week.zip, |the big zip |the thin folder, page ", MS.where(w)), w
+        assert MS.where(w) in ("not needed", "the phone page Garden pull test") or re.match(r"First_week.zip, |Later.zip, |the big zip |the thin folder, page ", MS.where(w)), w
         assert os.path.exists(R(MS.place(w)[1].split("#")[0])), w
 
 

@@ -17,15 +17,15 @@
   <ol class="chaps">
     <li id="start"><picture><source media="(max-aspect-ratio:3/4)" srcset="media/film-hero-tall.webp" width="780" height="1688"><img class="still" src="media/film-hero.webp" alt="The dart: a black tube as long as a hand, with two ground screws folded along its sides" width="1920" height="1080" fetchpriority="high"></picture><div class="cap first">
       <div><h1>The anchor a stuck rover throws for itself</h1>
-      <p class="state"><b>A student project, nothing tested in soil yet.</b> Only drawn and simulated.</p></div>
+      <p class="state"><b>A student project, nothing tested in soil yet.</b> Only drawn and simulated, nothing has been fired.</p></div>
       <div class="under"><p class="lead">A driver with a stuck car walks out with a rope and an anchor. A robot has nobody who can. So our plan is a robot that throws a dart that screws itself into the ground, and then winches itself out.</p>
-      <p class="lead new"><b>New, as far as we know:</b> a thrown anchor that screws itself in, lets go again and is wound home.</p>
+      <p class="lead new"><b>What others did:</b> in 2025 a university team threw a plough from a small rover and measured it. What we did not find anywhere: an anchor that is thrown, screws itself in, lets go again and is wound home.</p>
       <div><div class="links"><button class="btn hot" type="button" data-play onclick="this.dataset.early=1;this.textContent='One moment'">Play the film</button><a class="btn line" href="#ask">Will it hold?</a></div></div></div></div></li>
-    <li id="ask"><img class="still" src="media/photo-earth.webp" alt="Close up: an orange drill with crumbs of earth on its thread, its point in brown clods" loading="lazy"><div class="cap">
+    <li id="ask"><img class="still" src="media/photo-earth.webp" alt="Computer picture: an orange drill with crumbs of earth on its thread, its point in brown clods" loading="lazy"><div class="cap">
       <h2>Will it hold? Nobody knows yet</h2>
-      <p>In our example a slipping 20 kg rover needs a pull of about 1.7 kg, dug in far more. By our sums the dart should hold about 4 kg in moist garden soil, but half a kilogram in dry sand. And only if the drills get in: in most settled soils they may not.</p>
+      <p>In our example a slipping 20 kg rover needs a pull of about 1.7 kg, dug in far more. By our sums the dart should hold about 4 kg in moist garden soil, but half a kilogram in dry sand. And only if the drills get in: in most settled soils they may not. <b>Can it free a small rover? By our own sums, probably not.</b></p>
       <p class="fact">First test: one drill, turned by hand. <a href="next.html#first">What we test first</a></p>
-      <p class="why">All calculated. <a href="#hold">The numbers for each soil</a></p></div></li>
+      <p class="why">All calculated, every picture made by a computer. <a href="#hold">The numbers for each soil</a></p></div></li>
     <li id="load"><img class="still" src="media/film-load.webp" alt="Computer picture: the dart lying in the rail of the launcher, between the springs, the rope tight behind it" loading="lazy"><div class="cap">
       <h2>The dart sits in the launcher</h2>
       <p>160 mm long and 255 g by the drawing, about as much as a full cup of tea.</p></div></li>
@@ -67,13 +67,19 @@
   </ol>
 </section>
 
-<section class="shot low">
+<section class="shot low" id="hand">
   <picture><source media="(max-width:640px)" srcset="media/photo-hero-tall.webp" width="1080" height="1920"><img src="{{media/photo-hero.webp,media/head-proof.webp}}" alt="Computer picture: the dart holds in dark, crumbly soil, both orange drills in the ground. A tight rope runs back to the blue launcher, far away and out of focus" width="1920" height="1080" loading="lazy"></picture>
+  <img class="over" data-wide="{{media/photo-hero-settled.webp}}" data-tall="{{media/photo-hero-settled-tall.webp,media/photo-hero-settled.webp}}" alt="Computer picture: the same dart on settled soil with thin grass. It stands on its nose and its two drills, its tail up, only the points of the drills are in the ground" hidden>
   <div class="in"><h2>As long as a hand</h2>
     <p class="lead">160 mm, 255 g by the drawing. It is meant to fly, stand up, screw itself in, hold, let go and come home.</p>
-    <p style="margin-top:18px"><a class="go" href="dart.html">Look inside the dart</a><!--if cut15 a_draw b_shot c_flight d_righting e_drills f_pull g_home--> <a class="go" href="films.html" style="margin-left:26px">See the films</a><!--fi--></p></div>
-  <p class="made">The good case, both drills all the way in. Rendered from the drawings, not a photograph</p>
+    <p style="margin-top:18px"><a class="go" href="dart.html">Look inside the dart</a><!--if cut15 a_draw b_shot c_flight d_righting e_drills f_pull g_home--> <a class="go" href="films.html" style="margin-left:26px">See the films</a><!--fi--></p>
+    <div class="pick" role="group" aria-label="Which ground the picture shows" hidden><button type="button" data-soil="dug" aria-pressed="true">Freshly dug</button><button type="button" data-soil="settled" aria-pressed="false">Settled soil</button></div></div>
+  <p class="made" data-made="dug">The good case, both drills all the way in. Rendered from the drawings, not a photograph</p>
+  <p class="made" data-made="settled" hidden>What our sums expect in settled soil: about 1&nbsp;cm, holds almost nothing. Rendered from the drawings, not a photograph</p>
 </section>
+<noscript><section class="shot low"><picture><source media="(max-width:640px)" srcset="{{media/photo-hero-settled-tall.webp,media/photo-hero-settled.webp}}"><img src="{{media/photo-hero-settled.webp}}" alt="Computer picture: the same dart on settled soil with thin grass. It stands on its nose and its two drills, its tail up, only the points of the drills are in the ground" width="1920" height="1080" loading="lazy"></picture>
+  <div class="in"><h2>The same dart in settled soil</h2></div>
+  <p class="made">What our sums expect in settled soil: about 1&nbsp;cm, holds almost nothing. Rendered from the drawings, not a photograph</p></section></noscript>
 
 <!--wide k_glass|The dart turns and its shell becomes clear like glass: two battery cells, small boards and four motors inside, then the leg and the drill arms move|Four motors fit in there|Two turn the drills, one swings both arms down, one swings the leg. Round them sit two battery cells, a small computer, a motion sensor and a camera that looks out through the nose. In the film the leg and the arms move faster than calculated.-->
 
@@ -95,7 +101,7 @@
     <div class="figs" style="margin-top:clamp(50px,6vw,90px)">
       <div><div class="num calc"><span>{{=missions}}</span></div><p><b>Whole missions in the simulator</b>, with the real programs, power cuts, a jammed drill and a lost radio link.</p></div>
       <div><div class="num"><span>22,000</span></div><p><b>Orders between the two computers</b> in ten minutes on the bench. No errors. Bare boards and an older program.</p></div>
-      <div><div class="num"><span>1</span></div><p><b>Full size dart printed, parts tried for fit</b>, the version before this one. It showed nine things the computer had not. All are changed in the drawing, not yet proven on a print.</p></div>
+      <div><div class="num"><span>1</span></div><p><b>Full size dart printed, parts tried for fit</b>, the version before this one. It showed nine things the computer had not. All are changed in the drawing, not yet proven: the next one is printed in plain plastic, but not put together.</p></div>
     </div>
   </div>
 </section>
@@ -105,7 +111,7 @@
     <h2>Getting stuck already has a price</h2>
     <div>
       <p class="lead">At the Australian Rover Challenge, a team loses 10 % of a task's points each time somebody has to step in, and 40 % of everything after the rover is carried to a new spot. The rule book names the case: "becoming bogged in loose regolith". Regolith means loose dust and stones.</p>
-      <p class="lead" style="margin-top:1em">Forty teams are on the list for 2027. On Mars, one rover broke through a crust in 2009 and never got out.</p>
+      <p class="lead" style="margin-top:1em">Forty teams are on the list for 2027. We have not asked any of them yet. On Mars, one rover broke through a crust in 2009 and never got out.</p>
       <p style="margin-top:26px"><a class="go" href="why.html">Who needs this, and who came close before</a></p>
     </div>
   </div>
@@ -117,7 +123,7 @@
     <ul class="ways">
       <li><a href="dart.html"><b>The dart</b><span>Take it apart, tap a part for its name, and follow the pull from the rope to the soil.</span></a></li>
       <li><a href="launcher.html"><b>The launcher</b><span>One wiper motor, two jobs. Turn the gears yourself and watch the gap come round.</span></a></li>
-      <li><a href="proof.html"><b>Proof</b><span>What was checked, what broke on the way, and the empty table that waits for the field.</span></a></li>
+      <li><a href="proof.html"><b>Proven?</b><span>What was checked, what broke on the way, and the empty table that waits for the field.</span></a></li>
       <li><a href="build.html"><b>Build</b><span>Every print file in order, what the parts cost, and the rules that keep eyes and fingers whole.</span></a></li>
       <li><a href="try.html"><b>Try it</b><span>Will an anchor free your rover? Set its weight, its wheels and the ground, and see what our sums say.</span></a></li>
     </ul>

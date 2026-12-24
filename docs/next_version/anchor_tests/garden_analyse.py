@@ -57,9 +57,14 @@ def rounds_words(whole, planned=PLANNED, ended=False, spoiled=0, gap=0):
     if whole >= planned: return ""
     if ended: return f"Ended after {whole} of {planned}: no answer, {whole} round{'' if whole == 1 else 's'} kept."
     return f"{whole} of {planned} rounds, go on, the answer comes after round {planned}." + (f" {spoiled} spoiled." if spoiled else "") + (f" {'Round 1 is' if gap == 1 else f'Rounds 1 to {gap} are'} missing here: on another phone, or typed as another ground?" if gap else "")
+def typing(pulls):
+    """the first pull of round 12 is typed, the others are not: nobody looks yet. A spoiled round 12 is not typing: its other pulls were left out"""
+    P = [p for p in pulls if p["piece"] in MAIN3 and p["round"] <= STEP1]; R = sorted({p["round"] for p in P}); last = [p for p in P if p["round"] == R[0] + PLANNED - 1] if R else []
+    return bool(last) and all(p["end"] in ("out", "limit") for p in last) and not {p["piece"] for p in P if p["round"] in R[-4:]} <= {p["piece"] for p in last}
 def early(pulls, stopped=False, on=False):
     """the sentence for the pulls of ONE ground, or "" when there may be an answer: all 12 rounds pulled, at least NEED of them whole for each stick. on: the numbers of this ground just go on from another one"""
     w, s, g = whole_rounds(pulls); g = 0 if on else g; n, all12, k = begun(pulls)
+    if all12 and w < PLANNED and typing(pulls): n, all12 = n - 1, False
     if w >= PLANNED or all12 and k >= NEED: return ""
     if all12 and not stopped: return f"All {PLANNED} rounds are pulled, but only {k} are whole. At least {NEED} are needed: {NEED - k} more on a third morning, then the answer comes."
     return rounds_words(w if stopped else min(n or w, PLANNED - 1), PLANNED_SCOOP if pulls and all(p["piece"] in SCOOPS for p in pulls) else PLANNED, stopped, s, g)
@@ -173,7 +178,7 @@ def report(pulls, P, invented, stopped=()):
             c = compare(here, a, b)
             if "ratio" not in c: continue
             q = P["ratios"][f"{PIECES[a]}/{PIECES[b]}"][SOILS[s]]; clear = "a clear difference" if c["low"] > 1 or c["high"] < 1 else "no clear difference (not a proof that they are equal)"
-            fits = "SUMS WRONG here" if c["low"] > q["high"] or c["high"] < q["low"] else "fits"
+            fits = "SUMS WRONG here" if c["low"] > q["high"] or c["high"] < q["low"] else "fits" if q["low"] <= c["ratio"] <= q["high"] else "our guess was wrong, but the two ranges still touch"
             o.append(f"  {a} / {b}: {c['ratio']:.2f} times (true value between {c['low']:.2f} and {c['high']:.2f}, {c['rounds']} rounds), {clear}. Predicted {q['best']:.2f} ({q['low']:.2f} to {q['high']:.2f}): {fits}." +
                      (f" {c['lost']} rounds ended at a limit and are missing here: look at them by hand." if c["lost"] else ""))
     return "\n".join(o).strip()

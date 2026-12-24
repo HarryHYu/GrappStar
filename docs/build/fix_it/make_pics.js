@@ -13,6 +13,7 @@ const T = {   // simple drawings of things that no drawing in the repository sho
 };
 (async () => {
   const b = await chromium.launch();
+  const OUT = { css: '', v: {}, p: {} }, CSS = {};                                      // boards.svg.json: css, the drawings of the boards (once), and per picture: size and [drawing, x, width, height, window, pins]
   for (const g of ['d', 'l']) {
     const p = await b.newPage({ viewport: { width: 900, height: 900 }, deviceScaleFactor: 2 });
     await p.goto('file://' + path.join(ROOT, G[g]));
@@ -23,7 +24,7 @@ const T = {   // simple drawings of things that no drawing in the repository sho
         for (const t of pads) { const [id, c] = t.split('='); const q = D.pads[id]; if (!q) return 'no pad ' + id; (by[q[0]] = by[q[0]] || []).push([q, c]); }
         document.querySelectorAll('header,main,footer').forEach(e => { e.style.visibility = 'hidden' }); let o = document.getElementById('OUT'); if (o) o.remove(); o = document.createElement('div'); o.id = 'OUT';
         o.style.cssText = 'position:fixed;left:0;top:0;z-index:999;background:#fff;display:flex;gap:6px;align-items:flex-start;padding:2px';
-        const V = Object.keys(by), two = V.length > 1, W = two ? 166 : 330;
+        const V = Object.keys(by), two = V.length > 1, W = two ? 166 : 330; const R = { parts: [] };
         for (const v of V) {
           let vb = D.views[v].slice(); const P = by[v];
           if (two) { const cx = P.reduce((a, q) => a + q[0][1], 0) / P.length, cy = P.reduce((a, q) => a + q[0][2], 0) / P.length, e = P[0][0][7], w = 23, h = 27;
@@ -39,11 +40,18 @@ const T = {   // simple drawings of things that no drawing in the repository sho
             s += `<rect x="${X}" y="${y}" width="${w}" height="${h}" rx=".35" fill="${col}"/><text x="${X + w / 2}" y="${y + h * .83}" text-anchor="middle" font-family="Liberation Sans,Arial" font-weight="bold" font-size="${f}" fill="${c == 'y' ? '#000' : '#fff'}">${q[4]}</text>`;
             s += `<circle cx="${q[1]}" cy="${q[2]}" r="${r}" fill="${col}" stroke="#000" stroke-width=".3"/><circle cx="${q[1]}" cy="${q[2]}" r="${r * .45}" fill="#fff"/>`;
           }
+          R.parts.push([v, W, Math.round(W * vb[3] / vb[2]), vb.map(x => +x.toFixed(3)).join(' '), s.replace(/(\d+\.\d{3})\d+/g, '$1').replace(/ font-family="[^"]*"/g, '')]);
           o.innerHTML += `<svg style="display:block;outline:${two ? '1px solid #999' : '0'}" xmlns="http://www.w3.org/2000/svg" width="${W}" height="${Math.round(W * vb[3] / vb[2])}" viewBox="${vb.join(' ')}"><use href="#v-${v}"/>${s}</svg>`;
         }
-        document.body.appendChild(o); return '';
+        document.body.appendChild(o); R.v = {}; R.css = {};
+        for (const v of V) { const g = document.getElementById('v-' + v), c = g.cloneNode(true), A = [...g.querySelectorAll('*')], B = [...c.querySelectorAll('*')];
+          A.forEach((e, i) => { const k = e.getAttribute('class'), y = getComputedStyle(e), t = e.tagName == 'text'; if (k && k != 'pd') R.css[e.tagName + '.' + k.split(' ').join('.')] = `fill:${y.fill};` + (y.stroke != 'none' ? `stroke:${y.stroke};stroke-width:${y.strokeWidth};` : '') + (t ? `font-size:${y.fontSize};font-weight:${y.fontWeight};` : '') + (y.opacity != 1 ? `opacity:${y.opacity};` : '') + (/stroke/.test(y.paintOrder) ? 'paint-order:stroke;' : ''); B[i].removeAttribute('data-pad'); if (k == 'pd') B[i].removeAttribute('class') });
+          R.v[v] = c.innerHTML.replace(/><\/(rect|circle|path|line|ellipse|polygon|polyline)>/g, '/>').replace(/(\d+\.\d{3})\d+/g, '$1') }
+        return R;
       }, pads);
-      if (err) throw n + ': ' + err;
+      if (typeof err == 'string') throw n + ': ' + err;
+      for (const v in err.v) OUT.v[g + v] = err.v[v]; for (const c in err.css) { const k = `.${g} ${c}`; if (CSS[k] && CSS[k] != err.css[c]) throw 'two looks of ' + k; CSS[k] = err.css[c] }
+      OUT.p[n] = err.parts.map(([v, ...r]) => [g + v, ...r]);
       await (await p.$('#OUT')).screenshot({ path: path.join(__dirname, 'pics', n + '.png') });
     }
   }
@@ -57,5 +65,8 @@ const T = {   // simple drawings of things that no drawing in the repository sho
     await p.setContent(`<body style="margin:0"><svg id="x" style="display:block" xmlns="http://www.w3.org/2000/svg" width="330" height="184" viewBox="0 0 330 184" font-family="Liberation Sans,Arial">${s}</svg>`);
     await (await p.$('#x')).screenshot({ path: path.join(__dirname, 'pics', n + '.png') });
   }
+  for (const [n, s] of Object.entries(T)) OUT.p[n] = `<svg xmlns="http://www.w3.org/2000/svg" width="330" height="184" viewBox="0 0 330 184" font-family="Arial,Liberation Sans,sans-serif">${s}</svg>`;
+  const same = {}; for (const [k, v] of Object.entries(CSS)) (same[v.replace(/rgb\((\d+), (\d+), (\d+)\)/g, (_, ...c) => '#' + c.slice(0, 3).map(x => (+x).toString(16).padStart(2, '0')).join(''))] ||= []).push(k); OUT.css = Object.entries(same).map(([v, k]) => `${k.join()}{${v}}`).join('');
+  fs.writeFileSync(path.join(__dirname, 'boards.svg.json'), JSON.stringify(OUT));
   await b.close();
 })().catch(e => { console.error(e); process.exit(1) });

@@ -19,6 +19,8 @@ FILE is what the phone page saved ("Send all results" or "Save the table"), with
 
 **Afterwards open** the page FACTS.html. The command says where it lies. On it: the plan now, the facts you may use now, the picture "Is it normal?", the sentences, the lines for the logbook, and three questions for you.
 
+**The short report:** its table fills itself (only "Measured" and "Date", only numbers that may be written down). The sentences around it are yours: a note `DECIDE` above each says what to decide.
+
 ## What it must never write
 
 **Not one sentence of a competition text.** It gives facts and questions only. Also never: why something happened, what you felt, decided or learned, who did what, "it works", "we proved", "the first", a number for another soil or for the whole machine, or a reason to leave a number out. It also does not touch the sentences of the report that say "nothing was tested". It only names their lines.

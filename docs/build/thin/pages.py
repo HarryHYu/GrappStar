@@ -43,7 +43,7 @@ P("Start here: all you need until ~15~ January", """
 <p><b>Read today: pages ~1~, ~2~, ~4~, ~10~. Page ~3~: a parent, today.</b> Sat [[bed1]]: ~7~. Sun [[bed2]]: ~5~, ~6~, ~8~. Tue [[g2]]: ~9~. Fri ~8~ Jan: ~11~, ~12~.</p>
 <table class="plan days"><tr><th>Day<th>You do<th>Page<th>Printer. ~01a~, ~02~, ~03~: First_week.zip. Others: Print_these_next.zip
 <tr><td>Thu ~24~ Dec<td><b>~1~. Write to the Conrad organiser, a parent in copy: how much AI help is allowed, and how do we say it?</b> No yes by [[go]] Jan = no Conrad. ~2~. One photo, five things. ~3~. After [[pm]], with an adult: <b>drill, ordinary ground</b><td>~10~, ~4~<td><b>~01a~,</b> garden pieces, [[gplate]] h [[gplatem]], then <b>~02~,</b> small screw and key, [[m02]] min. After ~7~ pm: ~01a~ on Friday
-<tr><td>Sat [[bed1]] Dec<td><b>The small red screw,</b> one hour, with an adult: sheet Small_screw in First_week.zip. No cable plans, or ~02~ not ready on Friday evening: Tuesday after [[pm]]. Clean the dart. Page ~4~ wants loose soil? A bucket under a roof. <b>Ground dry? Water this evening:</b> one can on one drill spot, [[litres]] litres a square metre on the pull field<td>~4~, ~10~<td>From [[seven]]: what is missing, <b>~01a~ before ~02~</b>. Else ~01a~ again: spares
+<tr><td>Sat [[bed1]] Dec<td><b>The small red screw,</b> an hour and a half, with an adult: sheet Small_screw in First_week.zip. No cable plans, or ~02~ not ready on Friday evening: Tuesday after [[pm]]. Clean the dart. Page ~4~ wants loose soil? A bucket under a roof. <b>Ground dry? Water this evening:</b> one can on one drill spot, [[litres]] litres a square metre on the pull field<td>~4~, ~10~<td>From [[seven]]: what is missing, <b>~01a~ before ~02~</b>. Else ~01a~ again: spares
 <tr><td>Sun [[bed2]] Dec<td><b>Which door? Drill again, nail. Evening, ~1.5~ hours:</b> list on page ~7~, water day two's rows, charge both phones, ask in the chat for a new phone page<td>~5~, ~6~, ~7~<td><b>~01a~ must lie ready tonight.</b> Spares, then ~03~
 <tr><td>Mon [[g1]] Dec<td><b>Garden, first morning.</b><td>~7~, ~8~<td>
 <tr><td>Tue [[g2]] Dec<td><b>Garden, second morning.</b> Write. Too few mornings: this one falls, not at door NO<td>~7~, ~8~<td>Dry sand in January? <b>~13c~</b>, small sharp scoop, [[dprint]] min. HALF or NO: then ~12~, four drill ends, [[m12]] min
@@ -57,7 +57,7 @@ P("Start here: all you need until ~15~ January", """
 <p><b>Garden not possible?</b> It needs cable plans, an adult all morning, no rain, under [[hot]] °C. <b>Take the next morning that has all four, also ~1~ to ~3~ January. It comes first,</b> the dart waits. <b>Any free hour:</b> print ~03~, white card, [[m03]] min, then four photos of the motor (page ~10~).</p>
 <p><b>Look for these at home now:</b> file, hammer, old screwdriver, spade, luggage scale and spare battery, glasses for everyone, two phones, watering can or hose, cord (page ~2~), a steel rod [[rod]] mm thick (or a nail [[nail]] mm). <b>Can wait:</b> [[salt]] kg of salt, a tin [[tl]] x [[tw]] x [[td]] cm, a die, [[wirem]] mm steel wire. No luggage scale: sheet PULL_WITHOUT_A_SCALE in First_week.zip.</p>
 <p><b>Write</b> = what we asked, the number, what we do not know. <b>After each test: photo of the filled page into the chat.</b> <b>Film:</b> each page says which shot (a letter). Phone sideways, on a stand, date card first. Film day: <b>A</b> the dart in your hand, <b>C</b> the garden pieces in one row, <b>M</b> you say what does not work yet, <b>N</b> your names. <b>Never in the picture:</b> school, street, faces without a yes.</p>
-<p class=w>Not now, whatever happens: no motor with a battery, no battery in the dart, no spring, no black parts.</p>""", "the phone page, the help page, the two zips")
+<p class=w>Not now, whatever happens: no motor with a battery, no battery in the dart, no spring, no black parts.</p>""", "the phone page, the help page, the zips")
 
 P("Safe: read once, lies there on every test day", """
 <table class=two>
@@ -111,7 +111,7 @@ P("Drill by hand. Two short visits: ordinary ground, dug bed", """
 <p class=f><b>First your guess, before the drill touches the ground.</b> At [[push]] g in ordinary ground, how many of ~3~ go in? <i></i> Date, time, initials: <i class=l></i></p>
 <ol><li><b>Which way?</b> Look at the dents on the thick end: two = turn right, one = turn left. "WRONG way round": the other way, on purpose.
 <li><b>Learn the push:</b> cardboard on the scale, scale to zero, press the point on it: [[push]] g. Then [[push3]] kg. <b>Again before every try: eyes shut, press, look.</b> (Not ~300~ g.) <b>Never more than [[handmax]] kg.</b>
-<li><b>One try:</b> lean the drill about [[lean]] degrees, push along it, turn slowly, always the same push, [[turns]] turns. "Flat": only about [[flat]] degrees. New spot, [[apart]] cm away (bucket: stir, same spot). A stone: once more. The point snaps: it does not count, take the other drill, it turns the other way.
+<li><b>One try:</b> lean the drill about [[lean]] degrees, push along it, turn slowly, always the same push, [[turns]] turns. "Flat": only about [[flat]] degrees. New spot, [[apart]] cm away (bucket: stir, same spot). Stone, wrong start, push not checked, point snapped: once more (the other drill turns the other way).
 <li><b>Write mm</b> along the drill at [[turns]] turns. Tick "going" if it was still going deeper, or is all the way in (about [[full]] cm). <b>No cable plans yet: at [[deep]] cm stop, that is enough and a yes.</b>
 <li><b>Where it says kg:</b> leave the drill in. Cord round it right at the ground, pull level and low, about [[dsec]] seconds, on the side the point looks to. Write the highest number. It falls over by itself: ~0~. Stop at [[dpull]] kg, or when it has moved [[dmoved]] cm.
 <li>Mix the lines, draw lots. Fingers tired? Rest. Film every try, ruler in the picture: shots <b>D</b> ([[push]] g), <b>E</b> ([[push3]] kg), <b>L</b> (your hand writes).</ol>
@@ -176,7 +176,7 @@ P("Garden form. Print it twice, one for each morning", """
 <p>Day two, stick in the screw's hole, round [[eleven]]: no. ~37~ <i></i> kg &nbsp; round [[r12]]: no. ~38~ <i></i> kg</p>
 """ + FIELD + """<h2>The evening, about [[evening]] minutes</h2>
 <ol><li><b>Cut the strip off.</b> Somebody who was <b>not</b> there and does <b>not</b> see this form reads the films: highest kg in the first [[first5]] cm after ~0.0~.
-<li>Only then copy the kilos to the same slip numbers, not into void rounds. A round with j, s or x is not whole. Nothing else is taken out. <b>Two people check the kilos by slip number.</b> Photo of form and strip into the chat.</ol>
+<li>Only then copy the kilos to the same slip numbers, not into void rounds. A round with j, s or x is not whole. Nothing else is taken out. <b>One reads the strip aloud, one looks at the form.</b> Photo of form and strip into the chat.</ol>
 <p><b>The answer comes after [[nofive]] rounds, not earlier. At least [[need]] of them whole.</b> The chat says: finished, stop, or up to [[more]] more rounds.</p>
 <div style="clear:both;border-top:1.4pt dashed #000;margin-top:1.5mm;padding-top:1mm"><p><b>Strip for the reader. Day one / day two</b> (circle it: left or right number). Not film P. Ruler: always the same edge of the scale. Circle: ok / j = jerk, the ruler jumps / s = stone, it stops hard, the number shoots up / x = scale dark, cord slipped. No film: empty line.</p>
 <table class="form rd"><tr>""" + "<tr>".join("".join(f"<td>{RD[r + 7 * c]} <i></i> kg ok j s x" for c in range(4)) for r in range(7)) + """</table></div>""", "sheet Garden_pull in First_week.zip")
@@ -278,7 +278,7 @@ P("Second sand morning: does the scoop hold more than the stuck cart?", """
 <li>Stone, or something broke: the whole round again. After five rounds stop, good or bad. Fill all holes.</ol>
 <table class="form big"><tr><th>highest kg""" + "".join(f"<th>round ~{i}~" for i in range(7, 12)) + "".join(f"<tr><th>{e} pull" + "".join(f"<td><b>{dict(S='SCOOP', C='CART')[o[k]]}</b><br><i></i> kg<br>out limit" for o in ORD2) for k, e in enumerate(("first", "second"))) + """</table>
 <p><b>What it says:</b> scoop, middle one of five, [[race]] kg or more: it stays in the race for a ~3~ kg rover. Under [[race]] kg: no scoop. Film every pull for the numbers, it is not in the short film.</p>
-<p><b>Ribs on the wheels:</b> not before the hand-in. On ~23~ January: sheet Ribs_for_the_wheels in Print_these_next.zip, print ~rib_cart_4_wheels_PLA~ before, [[ribh]] h, it takes [[ribscrews]] screws.</p>""", "the project, docs/student, folder 3, files 8 and 9")
+<p><b>Ribs on the wheels:</b> not before the hand-in. On ~23~ January: sheet Ribs_for_the_wheels in Later.zip, print ~rib_cart_4_wheels_PLA~ before, [[ribh]] h, it takes [[ribscrews]] screws.</p>""", "the project, docs/student, folder 3, files 8 and 9")
 ONLY, PAGES = PAGES, ONLY
 
 RULES = [                                               # page, words on the thin page, long sheet, its words

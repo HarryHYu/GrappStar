@@ -5,7 +5,7 @@ Made by [facts_25.py](facts_25.py). It reads the words of every text, program, w
 | | Fact | Right value | Stands in | An old one, in use | Old folders |
 |---|---|---|---|---|---|
 | 1 | Black plastic: drying | 110 to 120 °C, 12 hours, on the printer's bed. Never the kitchen oven | BLACK_PLASTIC.md, HOW_TO_OPEN_AND_PRINT.pdf | none found | 2 |
-| 2 | Black plastic: nozzle and bed | 290 and 100 °C (the maker allows 280 to 310 and 100 to 120) | BLACK_PLASTIC.md | `base/tools/pack.py` (launcher prints) | 7 |
+| 2 | Black plastic: nozzle and bed | 290 and 100 °C (the maker allows 280 to 310 and 100 to 120) | BLACK_PLASTIC.md | none found | 7 |
 | 3 | Black plastic: which nozzle | hardened steel, 0.4 mm, never brass | BLACK_PLASTIC.md, HOW_TO_OPEN_AND_PRINT.pdf | no old one known |  |
 | 4 | Black plastic: first layer | thin coat of glue stick, door closed | BLACK_PLASTIC.md, HOW_TO_OPEN_AND_PRINT.pdf | no old one known |  |
 | 5 | Black dart: supports | tree supports from the build plate only, 8 mm brim on frame and leg | BLACK_PLASTIC.md | no old one known |  |
@@ -54,18 +54,18 @@ Nobody should print or test from them. The number in the table is how many files
 
 115 print files hold only shapes. They print with whatever was set last. 103 lie in old folders. These do not. This list does not say that a file may be printed now:
 
-- `base/print_sets/1_launcher_by_hand_PLA_1_of_7_with_brim.3mf`: same name, with settings: `base/print_sets/ready/long_plates_only_if_you_want/1_launcher_by_hand_PLA_1_of_7_with_brim.3mf`
-- `base/print_sets/1_launcher_by_hand_PLA_6_of_7_with_brim.3mf`: same name, with settings: `base/print_sets/ready/long_plates_only_if_you_want/1_launcher_by_hand_PLA_6_of_7_with_brim.3mf`
-- `base/print_sets/5_launcher_strong_parts_PPACF_with_brim.3mf`: same name, with settings: `base/print_sets/ready/long_plates_only_if_you_want/5_launcher_strong_parts_PPACF_with_brim.3mf`
-- `base/print_sets/6_motor_strong_parts_PPACF.3mf`: same name, with settings: `base/print_sets/ready/6_motor_strong_parts_PPACF.3mf`
-- `kedge/pack_v39/WAIT_for_the_five_sizes/round11_covers_PETG.3mf`: same name, with settings: `kedge/pack_v39/WAIT_for_the_five_sizes/ready/round11_covers_PETG.3mf`
-- `kedge/pack_v39/WAIT_for_the_five_sizes/round11_drills_black_PPA-CF_or_PLA.3mf`: no file of the same name with settings
-- `kedge/pack_v39/print_now/round11_dummy_cell_alone_PLA.3mf`: same name, with settings: `kedge/pack_v39/print_now/ready/round11_dummy_cell_alone_PLA.3mf`
-- `kedge/pack_v39/print_now/round11_key_PLA.3mf`: same name, with settings: `kedge/pack_v39/print_now/ready/round11_key_PLA.3mf`
-- `kedge/pack_v39/print_now/round11_soft_parts_TPU.3mf`: same name, with settings: `kedge/pack_v39/print_now/ready/round11_soft_parts_TPU.3mf`
-- `kedge/pack_v39/print_now/round11_try_today_hard_pieces_PLA.3mf`: same name, with settings: `kedge/pack_v39/print_now/ready/round11_try_today_hard_pieces_PLA.3mf`
-- `kedge/pack_v39/print_now/round11_try_today_soft_pieces_TPU.3mf`: same name, with settings: `kedge/pack_v39/print_now/ready/round11_try_today_soft_pieces_TPU.3mf`
-- `kedge/pack_v39/source_shapes_do_not_print/round11_strong_black_parts_PPA-CF.3mf`: no file of the same name with settings
+- `base/print_sets/1_launcher_by_hand_PLA_1_of_7_with_brim`: same name, with settings: `base/print_sets/ready/long_plates_only_if_you_want/1_launcher_by_hand_PLA_1_of_7_with_brim`
+- `base/print_sets/1_launcher_by_hand_PLA_6_of_7_with_brim`: same name, with settings: `base/print_sets/ready/long_plates_only_if_you_want/1_launcher_by_hand_PLA_6_of_7_with_brim`
+- `base/print_sets/5_launcher_strong_parts_PPACF_with_brim`: same name, with settings: `base/print_sets/ready/long_plates_only_if_you_want/5_launcher_strong_parts_PPACF_with_brim`
+- `base/print_sets/6_motor_strong_parts_PPACF`: same name, with settings: `base/print_sets/ready/6_motor_strong_parts_PPACF`
+- `kedge/pack_v39/WAIT_for_the_five_sizes/round11_covers_PETG`: same name, with settings: `kedge/pack_v39/WAIT_for_the_five_sizes/ready/round11_covers_PETG`
+- `kedge/pack_v39/WAIT_for_the_five_sizes/round11_drills_black_PPA-CF_or_PLA`: no file of the same name with settings
+- `kedge/pack_v39/print_now/round11_dummy_cell_alone_PLA`: same name, with settings: `kedge/pack_v39/print_now/ready/round11_dummy_cell_alone_PLA`
+- `kedge/pack_v39/print_now/round11_key_PLA`: same name, with settings: `kedge/pack_v39/print_now/ready/round11_key_PLA`
+- `kedge/pack_v39/print_now/round11_soft_parts_TPU`: same name, with settings: `kedge/pack_v39/print_now/ready/round11_soft_parts_TPU`
+- `kedge/pack_v39/print_now/round11_try_today_hard_pieces_PLA`: same name, with settings: `kedge/pack_v39/print_now/ready/round11_try_today_hard_pieces_PLA`
+- `kedge/pack_v39/print_now/round11_try_today_soft_pieces_TPU`: same name, with settings: `kedge/pack_v39/print_now/ready/round11_try_today_soft_pieces_TPU`
+- `kedge/pack_v39/source_shapes_do_not_print/round11_strong_black_parts_PPA-CF`: no file of the same name with settings
 
 ## Pictures
 

@@ -9,26 +9,27 @@ sys.path.append(os.path.join(H, "../../build")); from make_student_set import wh
 import attack as A; from attack import R, ROOT; from settings_inside import add; from sign import sign
 import numpy as np
 sys.path.append(os.path.join(H, "first_week")); import first_week as FW          # the small zip: its page and two sheets
-OUT = os.path.join(H, "print_these_next"); PAGE = "00_READ_THIS_FIRST.pdf"; ZIP = os.path.join(H, "Print_these_next.zip")
+OUT = os.path.join(H, "print_these_next"); PAGE = "00_READ_THIS_FIRST.pdf"; ZIP = os.path.join(H, "Print_these_next.zip"); ZIP_LATER = os.path.join(H, "Later.zip"); PAGE_LATER = "00_WHY_LATER.pdf"
 N, RD, DART = "docs/next_version/", "base/print_sets/ready/", "kedge/pack_v39/print_now/ready/"
 MADE = "26 December 2026"          # change it with every zip that goes out: the only way to tell two of them apart on a computer
 TOP = "Print these next, 26 December/"          # the folder a Mac makes from the zip
-LATER = "after_15_January"; DOOR = "wait/only_after_the_drill_test_"; DRY = LATER + "/when_the_black_roll_dried_12_hours"
+TOP_LATER = "Later, not before 15 January/"
+LATER = "after_15_January"; DOOR = "wait/only_with_Conrad_and_"; DRY = LATER + "/when_the_black_roll_dried_12_hours"
 POLICE = LATER + "/only_after_the_police_have_answered"; KEYS_FIT = POLICE + "/and_when_the_four_bearing_pieces_fit"          # nothing of the launcher is printed while the letter waits: docs/safety/LETTER_STAYS_TRUE.md
 GP = N + "anchor_tests/GARDEN_PULL_TEST_plate_PLA.3mf"; THREE = "#thick_stick,long_screw,middle_stick"; SIX = "#wide_screw,thin_stick,dart_drill,plate,flat_plough,folded_plough"          # behind the #: only these pieces of the file, each where it stands
-# Three groups (docs/review/attack_beginner/DOES_IT_DECIDE.md): the folder says which. "" = the first two weeks, wait/ = only after a result, after_15_January/ = nothing before the hand-in needs it.
+# Three groups (docs/review/attack_beginner/DOES_IT_DECIDE.md): the folder says which. "" = the first two weeks, wait/ = only after a result, after_15_January/ = nothing before the hand-in needs it, or the police must answer first: these lie in Later.zip.
 # plain name, folder, source, title, when, what it is, when it is done, settings. The small cart in salt (number 4, wheel_test/table_plate_common_PLA.3mf) left the plan on 24 December: no number 4 any more, the others keep theirs.
 L = [("garden_first_three", "", GP + THREE, "{n} pieces for the garden", "First. Then once more: the second set is your spare", "Thick stick, long screw, middle stick. To pull out of the ground with a luggage scale.", "All straight, no layer splits. Glasses on. Cut off the brim (the thin rim), hold the thick end.", dict(layer=.28, brim=8)),
      ("small_screw_and_key", "", N + "set_before/machine/FIRST_HOUR_plate_PLA.3mf", "One small screw and a key", "Between the two sets", "Does a small screw hold in your garden? Turn it in with the key, then pull. One free hour.", "Glasses on. Break the thin stand off, file the point sharp. The head must slide into the key: if not, scrape the slot flat. Sheet Small screw.", None),
      ("white_card", "", "base/stages/0_measuring_card/measuring_card.3mf", "White card", "Last. Take the <b>white</b> roll", "The open wiper motor lies in it while you take photos. The photos measure the motor.", "It lies flat, no corner curls up. All holes are open.", dict(plastic="PLA")),
      ("garden_other_six", "wait/only_for_a_third_garden_day", GP + SIX, "{n} more for the garden", "Two garden days are done, you want a third", "Wide screw, thin stick, the dart's drill, a plate, two ploughs. Both files together {both}.", "Cut off the brim and the thin foot under the folded plough. Sheet PULL_FORM_page_2.", dict(layer=.28, brim=8)),
-     ("drill_guide", DOOR + "HALF_and_your_hand_did_it", N + "drill_bite/guide/DRILL_GUIDE_PLA.3mf", "Guide for the drill, {n} parts", "Door HALF, and it looks as if your hand did it", "A bottle of water pushes the drill instead of your hand, a tube keeps it straight.", "The rod slides through the tube and turns easily. Building it: sheet Drill guide, page 2.", dict(layer=.28, brim=8, again=True)),
-     ("four_drill_ends", DOOR + "HALF_or_NO", N + "drill_bite/plate/DRILL_ENDS_1_with_knob_PLA.3mf", "Four drill ends", "Door HALF or NO. Only Diamond: after 15 January", "Four different points to turn into the ground by hand, and a small winding tool.", "Cut the rims off. Points sharp, screws straight. The thin one bends most: look at its top end.", None),
+     ("drill_guide", DOOR + "HALF_and_your_hand_did_it", N + "drill_bite/guide/DRILL_GUIDE_PLA.3mf", "Guide for the drill, {n} parts", "With Conrad: door HALF, and it looks as if your hand did it", "A bottle of water pushes the drill instead of your hand, a tube keeps it straight.", "The rod slides through the tube and turns easily. Building it: sheet Drill guide, page 2.", dict(layer=.28, brim=8, again=True)),
+     ("four_drill_ends", DOOR + "the_drill_test_HALF_or_NO", N + "drill_bite/plate/DRILL_ENDS_1_with_knob_PLA.3mf", "Four drill ends", "With Conrad: door HALF or NO", "Four different points to turn into the ground by hand, and a small winding tool.", "Cut the rims off. Points sharp, screws straight. The thin one bends most: look at its top end.", None),
      ("small_scoop_sharp", "wait/only_when_you_get_to_dry_sand", N + "scoop_edge/small_scoop_sharp_PLA.3mf", "Small sharp scoop", "You get to dry sand in January", "For ten drops into a tin of salt at home. Thin edge, no filing.", "Glasses on. Cut the rim off. Pull off loose threads and blobs with scissors or tweezers. <b>No filing, no sandpaper, no finger along the edge.</b> Sheet Ten drops.", None),
-     ("big_scoop_sharp", "wait/only_if_the_ten_drops_say_yes", N + "scoop_edge/middle_scoop_sharp_PLA.3mf", "Big sharp scoop", "The ten drops say: print the big one", "For the second sand morning. The sheet Ten drops calls it middle_scoop_sharp.", "Glasses on. Cut the rim off. Pull off loose threads and blobs with scissors or tweezers. <b>No filing, no sandpaper, no finger along the edge.</b> Never drop it.", None),
+     ("big_scoop_sharp", "wait/only_Diamond_and_the_ten_drops_say_yes", N + "scoop_edge/middle_scoop_sharp_PLA.3mf", "Big sharp scoop", "Only Diamond: the ten drops say, print the big one", "For the second sand morning. The sheet Ten drops calls it middle_scoop_sharp.", "Glasses on. Cut the rim off. Pull off loose threads and blobs with scissors or tweezers. <b>No filing, no sandpaper, no finger along the edge.</b> Never drop it.", None),
      ("cart_deck", "wait/only_when_the_sand_day_is_fixed", N + "test_cart/cart_1_deck_PLA.3mf", "Test cart, the deck", "The sand day is fixed, no pram, no toy with four wheels", "A small rover without a motor. It gets stuck in dry sand, you pull it out. In the evening: sheet SAND_EVENING.", "Cut the rim off. Flat, no corner up. It needs 4 screws M3 x 8.", None),
      ("cart_wheels", "wait/only_when_the_sand_day_is_fixed", N + "test_cart/cart_2_wheels_PLA.3mf", "Test cart, wheels and axles", "Right after 13a", "Four wheels, four axles, four pins that lock the wheels.", "Cut the rims off axles and pins, flush. An axle slides through a wheel and the wheel turns freely. Building it: sheet Test cart.", None),
-     ("ribs_for_the_cart", "wait/only_after_the_first_sand_morning", N + "wheels_first/rib_ring/rib_cart_4_wheels_PLA.3mf", "Ribs for the cart's wheels", "First sand morning done, 13b printed. First to leave out", "Rings with ribs. Do ribs keep a wheel from getting stuck?", "The halves close round a wheel with 8 screws M3 x 8. Sheet Ribs for the wheels.", None),
+     ("ribs_for_the_cart", LATER + "/when_the_first_sand_morning_is_done", N + "wheels_first/rib_ring/rib_cart_4_wheels_PLA.3mf", "Ribs for the cart's wheels", "First sand morning done, 13b printed. First to leave out", "Rings with ribs. Do ribs keep a wheel from getting stuck?", "The halves close round a wheel with 8 screws M3 x 8. Sheet Ribs for the wheels.", None),
      ("small_dart_plate_hard", LATER, DART + "round11_try_today_hard_pieces_PLA.3mf", "Small dart plate, hard", "", "An open box, a dummy battery, a key for the ON plug and a spare one, a small tail cover. <b>Never a real battery in the open box.</b>", "Cut the rims off flush, clean the slots. Sheet Small dart plate. It says \"try today\": it can wait.", dict(plastic="PLA")),
      ("small_dart_plate_soft", LATER, DART + "round11_try_today_soft_pieces_TPU.3mf", "Small dart plate, soft", "", "Soft bridge, soft rings, a soft collar, a soft dummy for the camera.", "The two small bridges stand on a tiny foot. Both there, not bent? Brim off, strings off.", dict(plastic="TPU", brim=3)),
      ("soft_nose_of_the_dart", LATER, RD + "3_dart_soft_parts_TPU.3mf", "Soft nose and clamps of the dart", "", "The rubbery nose and two battery clamps.", "Squeeze the nose: it comes back at once, no layer splits.", None),
@@ -57,8 +58,14 @@ SHEETS = [("Small_dart_plate.pdf", "kedge/pack_v39/print_now/TRY_TODAY_small_pla
           ("T0_check_tools.pdf", "testkit/protocols/T0_check_tools.pdf"), ("T7_soil.pdf", "testkit/protocols/T7_soil.pdf"), ("T9_stick.pdf", "testkit/protocols/T9_stick.pdf"), ("MOTOR_LEAD.pdf", "docs/build/MOTOR_LEAD.pdf"), ("BLACK_DRYING.pdf", N + "faster_print/black/BLACK_DRYING.pdf"), ("WINCH_EVENING.pdf", "docs/build/winch_evening/WINCH_EVENING.pdf")]
 # The small download, First_week.zip: the plates of the first group (folder "") and these sheets. Everything else lies only in the big one
 SMALL = "Drill_test.pdf Small_screw.pdf Garden_pull.pdf Take_the_supports_off.pdf PULL_WITHOUT_A_SCALE.pdf".split(); ZIP_SMALL = os.path.join(H, "First_week.zip"); TOP_SMALL = "First week, " + TOP.split(", ")[1]
+# These sheets lie in Later.zip, with the prints of the third group (folder after_15_January). The two big zips have no file in common
+LATE = "Small_dart_plate.pdf Ribs_for_the_wheels.pdf T0_check_tools.pdf T7_soil.pdf T9_stick.pdf MOTOR_LEAD.pdf BLACK_DRYING.pdf WINCH_EVENING.pdf".split()
 def content(P):
-    """THE list: (name in the zip, file on the disk, does it also lie in the small zip). First come the two first pages, each in its own zip"""
+    """what lies in Print_these_next.zip: (name in the zip, file on the disk, does it also lie in the small zip). First come the first pages, each in its own zip"""
+    return [q for q in everything(P) if not is_late(q[0])]
+def is_late(a): return a.startswith(LATER) or a.startswith("sheets/") and a[7:] in LATE
+def everything(P):
+    """THE list, of both big zips"""
     return [(p["file"] if not p["folder"] else os.path.join(p["folder"], p["file"]), file(p), group(p) == 0) for p in P] + [("sheets/" + n, f"{OUT}/sheets/{n}", n in SMALL) for n, _ in SHEETS] + [(n, f, False) for n, f in spares()]
 def spares():
     """the folder spare_dart_pieces: made by spares/make.py, one page and the ready files, not in the order list"""
@@ -115,36 +122,30 @@ WRONG = f"""<h1>If a print goes wrong</h1><p class=t style="border:1.5pt solid #
 def hours(P):
     """group 1 with the second set of 01a"""
     now = [p for p in P if group(p) == 0]; return (sum(p["minutes"] for p in now) + P[0]["minutes"]) / 60, sum(p["grams"] for p in now) + P[0]["grams"]
-def doors(T):
-    """one picture for page 1, three panels under each other: what to print after YES, HALF, NO. One, because today_page/make.py counts the pictures of the PDF"""
-    import io; from PIL import Image; W, Hh = 720, 520; im = Image.new("RGB", (W, 3 * Hh), "white")
-    for i, (tags, c) in enumerate(((["1a"], "#dff0df"), (["12"], "#fbf0cf"), (["12"], "#f6dcd8"))):
-        im.paste(Image.new("RGB", (W, Hh - 24), c), (0, i * Hh + 12)); w = (W - 40) // len(tags)
-        for k, g in enumerate(tags):
-            q = Image.open(io.BytesIO(base64.b64decode(T[g]["picture"]))).convert("RGB"); s = min((w - 20) / q.width, (Hh - 80) / q.height); q = q.resize((round(q.width * s), round(q.height * s)))
-            z = np.asarray(q).astype(float) / 255; b = np.asarray(Image.new("RGB", q.size, c)).astype(float); im.paste(Image.fromarray((z * b).astype(np.uint8)), (20 + k * w + (w - q.width) // 2, i * Hh + (Hh - q.height) // 2))
-    o = io.BytesIO(); im.save(o, "PNG"); return base64.b64encode(o.getvalue()).decode()
+ONE = 'body{font-size:9.2pt;line-height:1.13}h1{font-size:15pt}.t{font-size:9.2pt;margin:.8mm 0 .8mm}h2{font-size:11pt;margin-top:1.3mm}h2 span{font-weight:normal;font-size:9pt}table{border-collapse:collapse;width:100%;table-layout:fixed;margin-top:.5mm}td{border-top:.6pt solid #000;padding:.4mm 1.2mm;vertical-align:middle}.i{width:15mm;padding:0}.i img{max-width:14.5mm;max-height:13mm;display:block;margin:auto}.a{width:60mm;font-size:9.5pt}.f{font:7pt "Liberation Mono",monospace}.first td{font-size:9pt}.first .a{font-size:9.4pt}.first .i img{max-height:13mm}'
 def pages(P):
-    """page 1 in the shape of a phone: tonight's print in five lines. Then ONE sheet with all prints in three groups, and one page about failed prints"""
+    """page 1 in the shape of a phone: the prints by day, nothing on it that must wait. Then one sheet with all prints of this zip in two groups, one page about failed prints, and the page of Later.zip"""
     c = rows(P); T = {p["tag"]: p for p in P}; a = P[0]; h = '<!DOCTYPE html><meta charset=utf-8><title>Print these next</title><style>*{box-sizing:border-box;margin:0}body{font-family:"Liberation Sans",Arial;color:#000}'; H1, G1 = hours(P)
-    hm = lambda p: f"{p['minutes']} minutes" if p["minutes"] < 100 else f"{p['minutes'] // 60} h {p['minutes'] % 60:02d}"; do = lambda t: f'<b class=f>{T[t]["file"]}</b><br>{T[t]["title"]}, {hm(T[t])}, {T[t]["grams"]:.0f} g'
-    phone = h + f'''@page{{size:100mm 190mm;margin:4mm 6mm 3mm}}h1{{font-size:18pt;line-height:1.1;margin:1.2mm 0}}p{{font-size:10pt;line-height:1.12;margin-top:1.2mm}}.f{{font:bold 9.6pt "Liberation Mono",monospace}}.s{{border-top:1pt solid #000;padding-top:1.6mm}}.d{{position:relative;height:78mm;border-bottom:1pt solid #000}}.d img{{position:absolute;left:0;top:0;width:36mm;height:78mm}}.d div{{position:absolute;left:37.5mm;right:0;height:26mm;border-top:1pt solid #000;padding-top:1.2mm;font-size:10pt;line-height:1.14}}.d big{{font-size:17pt;font-weight:bold;line-height:1}}</style>
-<p style="font-size:9pt;margin:0">Made {MADE}. <b>This big folder is for later. Until 28 December take the small one, First_week.zip.</b> An older one? Into the bin.</p><h1>What did the drill say?</h1>
-<div class=d><img src="data:image/png;base64,{doors(T)}"><div style="top:0"><big>YES</big> It pulls itself in.<br><b>Nothing new to print.</b> Only one set of 01a? Print it again. <b>10 and the launcher:</b> only after the police have answered.</div><div style="top:26mm"><big>HALF</big> First this:<br><b class=f>{T["12"]["file"]}</b><br>{hm(T["12"])}, {T["12"]["grams"]:.0f} g.<br><b>Your hand did it?</b> 05 first.</div><div style="top:52mm"><big>NO</big> It stays outside.<br>{do("12")}</div></div>
-<p><b>05, 12: folder wait.</b> Dry sand in January? <b>First 13c, Tuesday 29.</b> No test yet? Sheet Drill_test. <b>Only Diamond?</b> No 05, no 12 before 15 January.</p>
-<p class=s><b>01a, 02, 03 not printed yet? They come first.</b> {a["file"]}: {hm(a)}, {a["grams"]:.0f} g of PLA, twice.</p>
-<p><b>How:</b> unzip, drag the file into Bambu Studio, <b>Open as project</b>, change nothing, slice, print. Only this: roll says Bambu PLA Basic? Choose it. <b>Over 30 degrees?</b> Front door open, top glass off. <b>Stop</b> when time or grams are more than a quarter off, photo into the chat. Only less time, with PLA Basic: fine. Trouble: page 3. All prints: page 2.</p>
-<p><b>The plastic dart you have:</b> sheet The_dart_in_one_evening. No battery in it, no shot.</p>
+    hm = lambda p: f"{p['minutes']} minutes" if p["minutes"] < 100 else f"{p['minutes'] // 60} h {p['minutes'] % 60:02d}"; TOY = "sand day fixed, no toy or pram with four wheels"
+    line = lambda t, when, why: f'<tr><td><i></i><td><b class=f>{T[t]["file"]}</b><br><b>{when},</b> {hm(T[t])}{". Only if: " + why if why else ""}</tr>'
+    phone = h + f'''@page{{size:100mm 214mm;margin:4mm 6mm 3mm}}h1{{font-size:18pt;line-height:1.1;margin:1.2mm 0}}p{{font-size:10pt;line-height:1.12;margin-top:1.2mm}}.f{{font:bold 9.6pt "Liberation Mono",monospace}}.s{{border-top:1pt solid #000;padding-top:1.6mm}}.n{{border-collapse:collapse;width:100%;margin-top:1.4mm}}.n td{{border-top:.6pt solid #888;padding:.9mm 0;font-size:9.6pt;line-height:1.14;vertical-align:top}}.n th{{text-align:left;font-size:11pt;background:#e6e6e6;padding:.8mm 1mm}}.n td:first-child{{width:7mm}}.n i{{display:inline-block;width:4.4mm;height:4.4mm;border:1.2pt solid #000}}</style>
+<p style="font-size:9pt;margin:0">Made {MADE}. An older folder? Into the bin. What must wait is not in here: it lies in Later.zip.</p><h1>Which print is next?</h1>
+<p><b>Go down from the top. The first line that fits you and has no tick: print that one.</b> Then tick it.</p>
+<table class=n>{line("1a", "Ready by Sunday 27 December", "")}{line("2", "After it", "")}{line("1a", "Once more: your spares", "")}{line("3", "White roll", "")}{line("13c", "Tuesday 29", "you get to dry sand in January")}
+<tr><th colspan=2>You hand in for Conrad too</th></tr>{line("12", "Tuesday 29", "the drill test said HALF or NO. (HALF, and your hand did it: 05 before it)")}{line("13a", "Thursday 7 January", TOY)}{line("13b", "Friday 8, at 7 am", "13a is ready")}
+<tr><th colspan=2>Only Diamond: never 05 or 12</th></tr>{line("13a", "Tuesday 29", TOY)}{line("13b", "Wednesday 30, at 7 am", "13a is ready")}{line("13d", "4 to 7 January, at 7 am", "page 9 of the thin folder says print")}</table>
+<p>From 13c on they lie in the folder <b>wait</b>. <b>No line left? Print nothing, that is right.</b> 01b: only for a third garden day. How to print: page 2. Trouble: page 3.</p>
 <p class=s><b>{R.RULE.replace("Big prints start at 7 in the morning.", "Over 4 hours: start at 7 in the morning. All others: before 7 in the evening.")}</b></p>'''
     A4 = h + '''@page{size:A4;margin:7mm 8mm 6mm}body{font-size:8.4pt;line-height:1.25}h1{font-size:16pt}.t{font-size:9pt;margin:1mm 0 2mm}</style>'''
-    one = f'''<style>body{{font-size:8.2pt;line-height:1.13}}h1{{font-size:15pt}}.t{{font-size:8.6pt;margin:.6mm 0 .8mm}}h2{{font-size:10pt;margin-top:1.3mm}}h2 span{{font-weight:normal;font-size:8.4pt}}table{{border-collapse:collapse;width:100%;table-layout:fixed;margin-top:.5mm}}td{{border-top:.6pt solid #000;padding:.18mm 1.2mm;vertical-align:middle}}.i{{width:15mm;padding:0}}.i img{{max-width:14.5mm;max-height:11mm;display:block;margin:auto}}.a{{width:58mm;font-size:8.6pt}}.f{{font:6.4pt "Liberation Mono",monospace}}.first td{{font-size:9pt}}.first .a{{font-size:9.4pt}}.first .i img{{max-height:13mm}}</style>
-<h1>Print these next</h1><p class=t>In this order. Drag a file into Bambu Studio, choose <b>Open as project</b>, change nothing, slice, print. Every setting is inside, no supports. Main nozzle: the left one. Which roll? The file cannot know: read the label. <b>Time or grams more than a quarter off? Stop, send a photo.</b> The PLA label says Bambu PLA Basic? Choose that: up to a third less time is then right. All sheets named here are in the folder <b>sheets</b>. Times are calculated, nothing here has been printed yet.</p><p class=t><b>Enough on the roll?</b> Weigh it with its spool, take off an empty spool of the same kind (none? 300 g, a careful guess). Less left than the grams of the print plus 100? Take a fuller roll.</p>
+    one = f'''<style>{ONE}</style>
+<h1>Print these next</h1><p class=t>In this order. Drag a file into Bambu Studio, choose <b>Open as project</b>, change nothing, slice, print. Every setting is inside, no supports. Main nozzle: the left one. Which roll? The file cannot know: read the label. <b>Time or grams more than a quarter off? Stop, send a photo.</b> The PLA label says Bambu PLA Basic? Choose that: up to a third less time is then right. All sheets named here are in the folder <b>sheets</b>. Times are calculated, nothing here has been printed yet. A piece of the plastic dart broke? Folder <b>spare_dart_pieces</b>. Over 30 degrees in the room: front door open, top glass off.</p><p class=t><b>Enough on the roll?</b> Weigh it with its spool, take off an empty spool of the same kind (none? 300 g, a careful guess). Less left than the grams of the print plus 100? Take a fuller roll.</p>
 <h2>1. The first two weeks: {H1:.1f} hours, {G1:.0f} g, with 1a twice</h2><table class=first>{c[0]}</table>
-<h2>2. Only after a result <span>(folder wait). Bold: the result that opens the print. No such result? Do not print it.</span></h2><p class=t><b>Door</b> = what your drill test said: YES, HALF or NO. <b>Only Diamond</b> = you hand in for Diamond, not for Conrad.</p><table>{c[1]}</table>
-<h2>3. After 15 January <span>(folder after_15_January). Nothing before you hand in needs them. <b>10, 9, 11a, 11b: launcher, not before the police have answered.</b> Soft TPU: roll outside, not the AMS. There is no number 4 any more.</span></h2><table>{c[2]}</table>'''
+<h2>2. Only after a result <span>(folder wait). Bold: the result that opens the print. No such result? Do not print it.</span></h2><p class=t><b>Door</b> = what your drill test said: YES, HALF or NO. <b>Only Diamond</b> = you hand in for Diamond, not for Conrad.</p><table>{c[1]}</table>'''
+    later = f'''<style>{ONE}</style><h1>Later: nothing in here before 15 January</h1><p class=t><b>Why?</b> Nothing here helps before you hand in. <b>10, 9, 11a and 11b are pieces of the launcher: the letter to the police says that no piece of it is printed, so they wait until the police have answered.</b> The black roll must dry a whole day first. Do not open this folder before 15 January.</p><p class=t>In this order. The bold words say what must have happened before. How to print, and what to do when a print fails: pages 2 and 3 of the other folder, Print these next. All sheets named here are in the folder <b>sheets</b>. Soft TPU: roll outside, not the AMS. There is no number 4 any more.</p>
+<table>{c[2]}</table>'''
     assert P[0]["source_sha256"] == WRONG_FOR, "the garden plate has changed: slice it, look at every time in WRONG again, then set WRONG_FOR to its new sha256"
     X = "<style>table{border-collapse:collapse;width:100%;margin:1mm 0 2mm}td,th{border:.6pt solid #000;padding:.8mm 1.3mm;text-align:left;vertical-align:top;font-size:8.4pt}th{background:#eee}td:first-child{width:27mm}</style>"
-    return [phone, A4 + one, A4 + X + WRONG]
+    return [phone, A4 + one, A4 + X + WRONG, A4 + later]
 
 def make():
     old = {}
@@ -173,19 +174,18 @@ def paper(P):
     with tempfile.TemporaryDirectory() as d:
         for i, t in enumerate(pages(P)):
             open(f"{d}/{i}.html", "w", encoding="utf-8").write(t); subprocess.run(["google-chrome", "--headless", "--no-sandbox", "--disable-gpu", "--no-pdf-header-footer", f"--print-to-pdf={d}/{i}.pdf", f"{d}/{i}.html"], check=True, capture_output=True)
-        for i in range(3): assert "Pages:           1\n" in subprocess.run(["pdfinfo", f"{d}/{i}.pdf"], capture_output=True, text=True).stdout, f"page {i + 1} runs over"
-        subprocess.run(["pdfunite", *[f"{d}/{i}.pdf" for i in range(3)], f"{OUT}/{PAGE}"], check=True)
+        for i in range(4): assert "Pages:           1\n" in subprocess.run(["pdfinfo", f"{d}/{i}.pdf"], capture_output=True, text=True).stdout, f"page {i + 1} runs over"
+        subprocess.run(["pdfunite", *[f"{d}/{i}.pdf" for i in range(3)], f"{OUT}/{PAGE}"], check=True); shutil.copyfile(d + "/3.pdf", f"{OUT}/{PAGE_LATER}"); subprocess.run(["pdfunite", f"{OUT}/{PAGE}", f"{OUT}/{PAGE_LATER}", H + "/PRINT_THESE_NEXT.pdf"], check=True)          # the last one: all prints on one paper, for the phone page and the project
     os.makedirs(OUT + "/sheets", exist_ok=True); [os.remove(f"{OUT}/sheets/{f}") for f in os.listdir(OUT + "/sheets") if f not in dict(SHEETS)]; [shutil.copyfile(os.path.join(ROOT, f), f"{OUT}/sheets/{n}") for n, f in SHEETS]
-    shutil.copyfile(f"{OUT}/{PAGE}", H + "/PRINT_THESE_NEXT.pdf")
     with tempfile.TemporaryDirectory() as d:
         open(d + "/a.html", "w", encoding="utf-8").write(FW.first([p for p in P if group(p) == 0], MADE, R.RULE.replace(" Big prints start at 7 in the morning.", ""))); subprocess.run(["google-chrome", "--headless", "--no-sandbox", "--disable-gpu", "--no-pdf-header-footer", f"--print-to-pdf={H}/FIRST_WEEK.pdf", d + "/a.html"], check=True, capture_output=True); assert FW.pages(H + "/FIRST_WEEK.pdf") == 1, "the page of the small zip runs over"
-    for z_, top, one, small in ((ZIP, TOP, f"{OUT}/{PAGE}", False), (ZIP_SMALL, TOP_SMALL, H + "/FIRST_WEEK.pdf", True)):
+    for z_, top, name_, one, L_ in ((ZIP, TOP, PAGE, f"{OUT}/{PAGE}", content(P)), (ZIP_SMALL, TOP_SMALL, PAGE, H + "/FIRST_WEEK.pdf", [q for q in content(P) if q[2]]), (ZIP_LATER, TOP_LATER, PAGE_LATER, f"{OUT}/{PAGE_LATER}", [q for q in everything(P) if is_late(q[0])])):
         with zipfile.ZipFile(z_, "w", zipfile.ZIP_DEFLATED) as z:
-            for a, f in [(PAGE, one)] + [(a, f) for a, f, s in content(P) if s or not small]: z.writestr(zipfile.ZipInfo(top + a, (2026, 12, 24, 0, 0, 0)), open(f, "rb").read(), zipfile.ZIP_DEFLATED)
+            for a, f in [(name_, one)] + [(a, f) for a, f, _ in L_]: z.writestr(zipfile.ZipInfo(top + a, (2026, 12, 24, 0, 0, 0)), open(f, "rb").read(), zipfile.ZIP_DEFLATED)
 
 def said():
     """minutes and grams of every plate as the page says them, read out of the PDF"""
-    t = re.sub(r"\s+", " ", subprocess.run(["pdftotext", "-raw", f"{OUT}/{PAGE}", "-"], capture_output=True, text=True, check=True).stdout)
+    t = re.sub(r"\s+", " ", subprocess.run(["pdftotext", "-raw", H + "/PRINT_THESE_NEXT.pdf", "-"], capture_output=True, text=True, check=True).stdout)
     return {n: (int(m), int(g)) for n, m, g in re.findall(r"(?<![\d.])(\d{1,2}[a-e]?)\. [A-Z][^.]*?(?:\. [A-Z][^.]*?)? (\d+) minutes(?: \(\d+ h \d\d\))?, (\d+) g,", t)}
 
 def inside_faults(p):
@@ -210,18 +210,20 @@ def quick():
     if sorted(S) != sorted(TAG): bad.append(f"the page names plates {sorted(S)}")
     drawn = {q["tag"]: q["sha256"] for q in json.load(open(H + "/look/look.json"))}; bad += [p["file"] + ": the pictures of look/ are older, run look/make.py, then page" for p in P if p["tag"] in drawn and drawn[p["tag"]] != p["sha256"]]
     if json.load(open(H + "/first_week/sources.json")) != FW.sources(): bad.append("a paper behind Drill_test or Garden_pull has changed: run first_week/first_week.py, then page")
-    with zipfile.ZipFile(ZIP) as z, zipfile.ZipFile(ZIP_SMALL) as y:
+    with zipfile.ZipFile(ZIP) as z, zipfile.ZipFile(ZIP_SMALL) as y, zipfile.ZipFile(ZIP_LATER) as l:
+        for q, top, pg, L_ in ((z, TOP, PAGE, content(P)), (l, TOP_LATER, PAGE_LATER, [q for q in everything(P) if is_late(q[0])])):
+            if sorted(q.namelist()) != sorted([top + pg] + [top + a for a, _, _ in L_]): bad.append(f"{top} has other files than the list")
+        read = lambda a: l.read(TOP_LATER + a) if is_late(a) else z.read(TOP + a)
         want = {a: f for a, f, s in content(P) if s}; got = {n[len(TOP_SMALL):] for n in y.namelist()}
         if got != set(want) | {PAGE}: bad.append(f"the small zip has other files: {sorted(got ^ (set(want) | {PAGE}))}")
         bad += [a + ": not the same in both zips" for a in want if a in got and not y.read(TOP_SMALL + a) == z.read(TOP + a) == open(want[a], "rb").read()]
-        if len(z.namelist()) != len(P) + 1 + len(SHEETS) + len(spares()): bad.append("the zip has another number of files")
         for n, q in spares():
             if z.read(TOP + n) != open(q, "rb").read(): bad.append(n + ": the spare piece has changed, run page again")
         for n, q in SHEETS:
-            if z.read(TOP + "sheets/" + n) != open(os.path.join(ROOT, q), "rb").read(): bad.append(n + ": the sheet has changed, run make again")
+            if read("sheets/" + n) != open(os.path.join(ROOT, q), "rb").read(): bad.append(n + ": the sheet has changed, run make again")
         for p in P:
             f = file(p); src = os.path.join(ROOT, p["source"].split("#")[0])
-            if sha(f) != p["sha256"] or z.read(TOP + os.path.join(p["folder"], p["file"])) != open(f, "rb").read(): bad.append(p["file"] + ": changed after it was made")
+            if sha(f) != p["sha256"] or read(os.path.join(p["folder"], p["file"])) != open(f, "rb").read(): bad.append(p["file"] + ": changed after it was made")
             if os.path.exists(src) and sha(src) != p["source_sha256"]: bad.append(p["file"] + ": its source has changed, run make again")
             if A.inside(f) is None or not all(A.inside(f)[k] for k in ("layer_height", "wall_loops", "sparse_infill_density", "brim_type", "filament_settings_id")): bad.append(p["file"] + ": a setting is missing")
             if p["tag"] in S and (abs(S[p["tag"]][0] - p["minutes"]) > .5 or abs(S[p["tag"]][1] - p["grams"]) > .51): bad.append(p["file"] + f": the page says {S[p['tag']]}")

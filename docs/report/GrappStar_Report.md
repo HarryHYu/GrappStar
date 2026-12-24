@@ -59,12 +59,12 @@ This section rests on web searches in English, not on a professional patent sear
 | State | **built and measured** | drawn and calculated |
 | Anchor | plough, no motor, no battery | two drills, 4 small motors, battery, electronics |
 | Mass of launcher and winch | 543 g | about 6 kg |
-| Hold in dry sand | 75 N on average, 58 to 90 N | about 6 N, 3 to 14 N |
+| Hold in dry sand | 75 N on average, 58 to 90 N (read off its figure 9) | about 6 N, 3 to 14 N |
 | How that number was made | five level pulls: dragged 60 cm to bury it, then the highest force in up to 60 cm more | calculated pull at which the dart **starts** to move |
 
 The two forces are not made in the same way. Still, in dry sand the plough is clearly better, simpler and proven.
 
-**Nearly every single idea is older.** A thrown rescue projectile with arms and a line: Germany 1923 [R20]. A rocket thrown anchor that rights itself, so that an armoured vehicle can winch itself out: 1974, expired [R25]. A launched anchor that turns upright and drills in, for bridging rivers: a US application that was abandoned [R2]. Two drills that turn against each other: 1965 [R8]. Hinged spikes that a pull drives deeper: 2022 [R17]. A root-like device that pushes itself into the soil and holds about 120 N upward: 2025 [R4]. Robots have also helped themselves without any anchor in the soil, by inching [R21], by walking on their wheels [R22], and with a line round a tree [R23].
+**Nearly every single idea is older.** A thrown rescue projectile with arms and a line: Germany 1923 [R20]. A rocket thrown anchor that rights itself, so that an armoured vehicle can winch itself out: 1974, expired [R25]. A launched anchor that turns upright and drills in, so that nobody has to walk there: a US application that was abandoned [R2]. Two drills, one inside the other, that turn against each other: 1965 [R8]. Hinged spikes that a pull drives deeper: 2022 [R17]. A root-like device that pushes itself into the soil and holds about 120 N upward: 2025 [R4]. Robots have also helped themselves without any anchor in the soil, by inching [R21], by walking on their wheels [R22], and with a line round a tree [R23].
 
 What may be claimed today is narrow: *we combine a thrown, self righting, self drilling anchor with one that unscrews itself and is reeled home for reuse, in a small machine drawn for a home printer. As far as we know nobody has published this combination, but we searched in English only.* This is a claim about a design, not about a machine that works.
 
@@ -203,7 +203,7 @@ By our sums the shot does little: a wheel hops about 1 cm at most on level groun
 
 ## 8. How much pull does a stuck rover need, and what follows
 
-`need = weight x (drag + slope)`. The drag is the open number. One locked wheel, dragged through dry sand in a laboratory, needed 0.84 to 0.97 times its weight, **measured by others** [R26]. A wheel on a gear motor without power is such a locked wheel. For wheels that turn slowly while the winch pulls we use 0.3 times the weight. **That number is our judgement (0 to 0.8). Nobody we found has measured it on a rover that is dug in.**
+`need = weight x (drag + slope)`. The drag is the open number. One locked wheel, dragged through dry sand in a laboratory, needed 0.84 to 0.97 times its weight, **measured by others** [R26]. Rover wheels in two other laboratories needed less, 0.5 to 0.8 times [R29] [R30]. A wheel on a gear motor without power is such a locked wheel. For wheels that turn slowly while the winch pulls we use 0.3 times the weight. **That number is our judgement (0 to 0.8). Nobody we found has measured it on a rover that is dug in.**
 
 | Pull in N, rover dug in to the axles, level dry sand | 2 kg | 10 kg |
 |---|---|---|
@@ -240,7 +240,7 @@ One program runs in the launcher, one in the dart, one on a small computer on th
 | The same against a second model of the machine, with sticking contacts, power cuts and swapped wires | no shot nobody ordered in 2,440 draws, before the repair 112 in 610 |
 | Dart program 4.8 | more than 400 checks, all pass |
 | Rover program | more than 700 tests, all pass |
-| Whole missions with all three (launcher 3.0.8, dart 4.7) | 23 of 23 |
+| Whole missions with all three (launcher 3.0.8, dart 5.0) | 23 of 23 |
 
 The same tool wrote programs and tests. When the program was told the wrong number of springs, 2 of 300 simulated launchers let go during the draw. So nobody may stand in front, whatever the program says. **No present version has ever run on a real board, and no motor has been moved by one.** The picture program was tried on real recordings of another robot, and mostly warned too late or never (section 1).
 
@@ -517,20 +517,22 @@ Paths start at the top of the project folder. S34, S50, S53 and S57 name every m
 
 ## Appendix E. References
 
-- [R1] "Resettable Land Anchor Launcher", IEEE International Conference on Robotics and Automation (ICRA) 2025, pages 13443 to 13449. https://doi.org/10.1109/ICRA55743.2025.11128100
-- [R2] Tethers Unlimited, launchable tethered remote anchoring module, US patent application 2017/0121927 A1. https://patents.google.com/patent/US20170121927A1/en
-- [R4] Root inspired anchor, 2025. https://arxiv.org/abs/2511.10901 (abstract and introduction read)
-- [R8] US patent 3,181,631, two drills that turn against each other, 1965. https://patents.google.com/patent/US3181631 (abstract read)
-- [R12] JPL, looking back at Purgatory Dune. https://www.jpl.nasa.gov/images/pia07999-looking-back-at-purgatory-dune
+- [R1] A. Kainth and others, "Resettable Land Anchor Launcher for Unmanned Rover Rescue and Slope Climbing", IEEE International Conference on Robotics and Automation (ICRA) 2025, pages 13443 to 13449. https://doi.org/10.1109/ICRA55743.2025.11128100 (read in full in the authors' free copy, https://aschepelmann.github.io/papers/ICRA2025.pdf)
+- [R2] R. Hoyt, Tethers Unlimited, launchable tethered remote anchoring module, US patent application 2017/0121927 A1. https://patents.google.com/patent/US20170121927A1/en (summary, description and status read)
+- [R4] D. Kerimoglu and others, Terradynamics and design of tip-extending robotic anchors, 2025. https://arxiv.org/abs/2511.10901 (abstract and introduction read)
+- [R8] I. P. Nielsen, US patent 3,181,631, counter-rotating earth drill, 1965. https://patents.google.com/patent/US3181631 (read in part)
+- [R12] NASA, looking back at Purgatory Dune, 2005. https://science.nasa.gov/photojournal/looking-back-at-purgatory-dune
 - [R13] The Planetary Society, rover update, May 2011. https://www.planetary.org/articles/05-26-mer-update
 - [R14] The Planetary Society, Spirit becomes a fixed station, 2010. https://www.planetary.org/articles/2320
-- [R17] Traction of interlocking spikes on a granular material, 2022. https://arxiv.org/pdf/2205.00840 (read in part)
+- [R17] V. Nannen and D. Bover, Traction of interlocking spikes on a granular material, 2022. https://arxiv.org/pdf/2205.00840 (read in part)
 - [R20] German patent 385832, rescue projectile with anchor, 1923. https://patents.google.com/patent/DE385832C/en (translation read in part)
-- [R21] Push-pull locomotion for vehicle extrication, 2015. https://www-robotics.jpl.nasa.gov/media/documents/JoT%20final%20-%20push-pull%20locomotion%20for%20extrication.pdf (abstract and section 2 read)
+- [R21] Push-pull locomotion for vehicle extrication, NASA report, 2015. https://ntrs.nasa.gov/citations/20150000897 (abstract and the parts on inching read)
 - [R22] ESA, rover escapes from sand trap, 2021. https://www.esa.int/media/rover-escapes-from-sand-trap
-- [R23] The robustness of tether friction in non-idealized terrains, 2022. https://arxiv.org/pdf/2208.10646 (abstract and field test read)
-- [R25] US patent 3,828,497, ground anchors, rocket thrown and self righting, 1974, expired. https://patents.google.com/patent/US3828497A/en (read in part)
-- [R26] Resistance of a locked wheel pulled through dry sand, 2020. https://link.springer.com/article/10.1186/s40648-020-00183-0 (abstract and tests read)
-- [R28] How tent stakes hold in soil, web article, 2024, mean of 6 pulls. https://backpackinglight.com/how-do-tent-stakes-interact-with-soils-to-create-holding-power/ (closed to programs since)
+- [R23] J. J. Page and others, The robustness of tether friction in non-idealized terrains, 2022. https://arxiv.org/pdf/2208.10646 (abstract and field test read)
+- [R25] W. A. Vinycomb, US patent 3,828,497, ground anchors, rocket thrown and self righting, 1974, expired. https://patents.google.com/patent/US3828497A/en (read in part)
+- [R26] D. Fujiwara and others, resistance of a locked wheel pulled through dry sand, ROBOMECH Journal 7, 38, 2020. https://link.springer.com/article/10.1186/s40648-020-00183-0 (the two numbers were read off its figures 15 to 17 on 23 December; the site is closed to programs, so a person should look again)
+- [R28] R. Jordan, how tent stakes hold in soil, web article, 2024, mean of 6 pulls. https://backpackinglight.com/how-do-tent-stakes-interact-with-soils-to-create-holding-power/ (closed to programs since, so a person should look again)
+- [R29] L. Ding and others, slip and skid of planetary rover wheels, IROS 2013, figure 5: 0.71 to 0.82, read off. https://vigir.missouri.edu/~gdesouza/Research/Conference_CDs/IEEE_IROS_2013/media/files/0376.pdf
+- [R30] Z. Jia and others, planetary rover with a faulty drive wheel, Aerospace 11, 838, 2024, section 2.3: 0.51 to 0.68. https://www.mdpi.com/2226-4310/11/10/838 (read on 24 December in the morning; closed to programs since)
 
-All links were opened on 23 or 24 December 2026, R8 earlier. Author names are still to be added.
+All links were opened between 22 and 24 December 2026. On 24 December every sentence that names one of them, and every source of S32, S34, S50, S53 and S57 that a program may open, was held against its source again: `docs/report/REFERENCES_CHECKED.md`. A name stands here only where we read it on the page or in the register of papers.

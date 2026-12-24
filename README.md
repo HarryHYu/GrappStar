@@ -3,9 +3,10 @@
 GrappStar is a student's design for a rover that is meant to pull itself out when its wheels spin. A launcher on the rover throws a small dart on a thin line; the dart should land,
 turn itself upright and screw two drills into the ground. The rover should then winch itself toward the dart, the dart unscrew, and the line bring it home for the next throw.
 
-> **Honest state, 24 December 2026: nothing has been thrown, drilled or pulled yet.** Every number on this page is calculated ([the list](docs/NUMBERS.md)). The launcher is not printed yet. A plastic test
-> build of the dart is printed, but not put together. What is real so far: a plastic print of the dart before this one, motors running on a breadboard, and radio and cable tests of
-> the bare circuit boards.
+> **Honest state, 24 December 2026: nothing has been thrown, drilled or pulled yet.**
+> - **Real:** a plastic test build of the dart, printed but not put together, and a print of the dart before it. Motors ran on a breadboard, bare circuit boards passed radio and cable tests.
+> - **Only drawn:** the rest, also the whole launcher. Pictures and films come from the computer.
+> - **Only a sum:** what it weighs, how far it throws, how much it holds ([the list](docs/NUMBERS.md)).
 >
 > **What our own sums say today:** the present machine cannot free a small rover from sand. It is a test bench for the idea, not a rescue tool ([the report, first page](docs/report/GrappStar_Report.md)).
 
@@ -51,7 +52,7 @@ Computer pictures from the drawings, not camera films. The movements are calcula
 |---|---|
 | [![A computer picture of the dart turning itself upright](docs/media/film/d_righting2.jpg)](docs/media/film/d_righting2.mp4) | [![A computer picture of the dart with its drills going into the soil](docs/media/film/e_drills2.jpg)](docs/media/film/e_drills2.mp4) |
 
-Click a picture for its film (6 seconds). The whole story in about a minute: [cut60.mp4](docs/media/film/cut60.mp4) (15 MB).
+Click a picture for its film (6 seconds). The whole story: [cut60.mp4](docs/media/film/cut60.mp4) (15 MB).
 
 ## The numbers
 
@@ -73,7 +74,7 @@ None of these was measured on the present machine.
 | Pull limit in the program | 40 N normally, 50 N at most | set by us |
 | Pull that tips a 5 kg rover with a wheel base of 30 cm onto its nose | about 27 N | calculated |
 
-**First the drills must get in.** Calculated, never tested. The hold counts only if the drills get into the ground, and the first 2 cm are the open question. In settled, moist garden soil the black dart gets past 2 cm in roughly 10 to 30 of 100 places by three sums, in lawns in 4 to 11, in dry ground hardly ever, and all the way in in 0 or 1. Nothing is tested. In freshly dug beds it is 31 to 71 of 100, in damp sands 86 to 100, by two sums. All with the leg out in front and the rope loose. The program does not swing the leg out yet: with it as it is, 2 to 8 of 100 settled soils. The 38 N are for drills about 5 cm deep. Where they really stop, even with a gentle pull while drilling, only 6 to 8 of 100 settled soils hold that much, 14 to 42 if the top 2 cm are firm. (Corrected on 24 December with turning tests by others.) A test of 20 minutes by hand decides it.
+**First the drills must get in.** All calculated. The hold counts only if the drills get into the ground, and the first 2 cm are the open question. In settled, moist garden soil the black dart gets past 2 cm in roughly 10 to 30 of 100 places by three sums, in lawns in 4 to 11, in dry ground hardly ever, and all the way in in 0 or 1. Nothing is tested. In freshly dug beds it is 31 to 71 of 100, in damp sands 86 to 100, by two sums. All with the leg out in front and the rope loose. The program does not swing the leg out yet: with it as it is, 2 to 8 of 100 settled soils. The 38 N are for drills about 5 cm deep. Where they really stop, even with a gentle pull while drilling, only 6 to 8 of 100 settled soils hold that much, 14 to 42 if the top 2 cm are firm. (Corrected on 24 December with turning tests by others.) A test of 20 minutes by hand decides it.
 
 **What the hold would mean.** On a 30 degree slope with wheels that roll freely but do not push, 38 N would move about 5 to 6 kg, rover and launcher together. The launcher alone would weigh about that much.
 The line would also pull high up, 55 cm above the ground, so by our sums a light rover can fall onto its nose before the anchor lets go, and the program does not notice it
@@ -114,7 +115,7 @@ This project puts known ideas together in the drawing of a small printed machine
 | [docs/report](docs/report) | the engineering report, with a source for its numbers |
 | [docs/safety](docs/safety), [docs/rover](docs/rover) | cards and forms for the test days; how the launcher stands on the rover, and when it falls over |
 | [docs/learn](docs/learn) | the whole machine explained, with every sum done by hand and questions to test yourself; and [the strongest argument against it](docs/learn/AGAINST.md) |
-| [docs/review](docs/review) | independent checks: the physics worked out a second time, and a reader who tried to follow the building sheets |
+| [docs/review](docs/review) | checks, mostly by the same AI tool: the physics worked out again, readers played by the tool |
 | [docs/next_version](docs/next_version) | studies and small tests for the next version. Which paper counts today: [the map](docs/next_version/README.md) |
 | [docs/media](docs/media), [site](site) | sources of the pictures and films; a website, still being made |
 | [docs/classpack](docs/classpack) | sheets for a school lesson |
@@ -129,7 +130,7 @@ This project puts known ideas together in the drawing of a small printed machine
 | [render](render) | an animation of an older version, made in November |
 | `review`, `knowledge`, `originals` | history: old reviews, plans and source files. They describe older machines and older hopes, not this one |
 
-**About the numbers in the names.** The present dart is v37. The present launcher is D65: that is the number of the latest change of its shape. Its idea (one motor, and the direction picks the job)
+**About the numbers in the names.** The present dart is v37. The present launcher is D65, with small changes up to D70. Its idea (one motor, and the direction picks the job)
 is decision D51, so its files still carry "d51" in their names. What changed when: [docs/LOG.md](docs/LOG.md).
 
 ## Build it
@@ -172,7 +173,7 @@ On Windows type `py` instead of `python3` and use the program Git Bash (not trie
 | Whole missions, all three programs together | `sh systest/batch.sh 2` | about 40 minutes |
 | All of these and the drawing tools | `scripts/check_all.sh` | about 75 minutes |
 
-The small copy from START_HERE (280 MB) was tried with the upper two rows and with the simulator; the last row needs the whole repository. They need Linux or a Mac with Python 3 and a C++ compiler (g++), and take longer on a busy computer. On 23 December 23 of 23 simulated missions passed. They ran with launcher program 3.0.8 and dart program 4.7; when one of them changes, run them again. A passed test shows that the programs do what
+The small copy from START_HERE (280 MB) was tried with the upper two rows and with the simulator; the last row needs the whole repository. They need Linux or a Mac with Python 3 and a C++ compiler (g++), and take longer on a busy computer. On 23 December 23 of 23 simulated missions passed. They ran with launcher program 3.0.8 and dart program 4.7. The dart has 4.9 now, so they must run again. A passed test shows that the programs do what
 their tests ask. It does not show that the machine works.
 
 The drawings are programs too. `kedge/run_all37.sh` makes the dart again (about 65 minutes, up to 11 GB of memory), `bash base/run_all.sh d51` the launcher (about an hour). Both need the

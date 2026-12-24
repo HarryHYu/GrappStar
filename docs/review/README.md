@@ -1,8 +1,8 @@
 # What checkers found wrong
 
-- **What lies here:** reports of checks, mostly made by the same AI tool that made the drawings, so they can share its blind spots.
+- **What lies here:** reports of checks, mostly made by the same AI tool that made the drawings, so they can share its blind spots. The "readers", "beginners" and "referees" were played by it too. They checked drawings, programs and papers: no real machine was tested.
 - **What is old:** each report shows the state of its day. **Most of what they found is repaired since**, so take no number from here.
-- **Where to begin:** with [the physics worked out a second time](second_sums.md). It found that the springs were counted too strong.
+- **Where to begin:** with [the physics worked out a second time](second_sums.md). It found that the springs were counted too strong, by the maker's own numbers. That is repaired.
 
 **Does the physics hold?**
 

@@ -24,7 +24,7 @@ This test has its own sheet: [`testkit/protocols/T1_drill_bite.md`](../testkit/p
 
 1. Same as 1b, but hold the line about 1 m behind the dart, low, and pull gently toward you the whole time the drills run: about
    200 to 300 g on the luggage scale (it feels like almost nothing). Follow the dart as it creeps back, keep the line just tight.
-2. Repeat at about 500 g and about 1 kg.
+2. Repeat once at about 500 g. **Never more:** until both arms are down on their stops, the pull lands on the small gear of the arm motor.
 
 | Soil | Pull (g) | Went in? (how deep, mm) | Seconds | Dart crept back (mm) | Notes |
 |---|---|---|---|---|---|
@@ -53,7 +53,7 @@ arm motor carries nothing. **That is only true when the arms are all the way dow
 ## The stick test first (2 minutes, no dart needed)
 
 It tells you how strong your soil is today, compared with another place or another day. Push a round stick, 20 mm thick, 100 mm deep into the ground, upright. Hook the scale to it
-right at the ground and pull sideways, slowly, until it moves. Three times in fresh spots.
+right at the ground and pull sideways, slowly, until it moves. Five times in fresh spots, half a metre apart (sheet T9).
 
 | Ground | The stick should give about | It can be anything from |
 |---|---|---|
@@ -82,7 +82,7 @@ much. After five pulls with the stick and five with the dart in the same soil yo
 2a. **Look at both arms from the side: are they all the way down, resting on their printed stops?** If the web page said that the
    drills stopped early, or the arms look half way, do not pull harder than 0.5 kg. Then the pull lands on the small gear of the
    arm motor and can break it, and the dart cannot let go any more. Fold it up and try a softer or wetter spot.
-3. In a row: dart, line, scale, a second cord. Lead the cord round a strong stake 3 m behind the dart (not more than about 30 degrees to the side: before the drills hold, a sideways pull of 0.3 kg can roll the dart), and pull it from 3 m
+3. In a row: dart, line, scale, a second cord. Lead the cord round a strong stake 2 m behind the scale, the scale 4 m from the dart (not more than about 30 degrees to the side: before the drills hold, a sideways pull of 0.3 kg can roll the dart), and pull it from 3 m
    to the side of the row. **Nobody stands in line with the dart:** when it lets go, it flies back along the line, sharp drills and all. The scale hangs between dart and stake, so rubbing at the stake does not change what it shows. Glasses on. Gloves on only after the drills have stopped. Film the scale. Hold the scale about 40 cm above the
    ground: the pull then rises a little, as in real use (the rover's rope starts about 55 cm up, that is the same slope from 4 m away).
 
@@ -94,7 +94,7 @@ much. After five pulls with the stick and five with the dart in the same soil yo
    - the nose lifts more than about 15 degrees (the web page pitch, or by eye: the nose clearly off the ground), or
    - the scale reaches 8 kg (about 80 N; 4 kg on a PLA frame): stop there, that is past the stops' design load (75 N).
 6. Pull the line slack. Look at the pods: both should still be at their deploy stops, the caps tight, nothing cracked.
-7. Repeat 3 times in new spots in the same soil. Then the other soil.
+7. Repeat 10 times in new spots in the same soil (3 give only a first look). Then the other soil. The full sheet is `testkit/protocols/T2_pull_out.pdf`.
 
 ## Write down (one line per pull)
 

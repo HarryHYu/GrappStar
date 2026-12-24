@@ -1,5 +1,5 @@
 // The close-up of one machine: turn it, take it apart, tap a part or its name. The names are in the page itself (build.py).
-import { $, $$, calm, clamp } from './site.js';
+import { $, $$, calm, clamp, thin, whenNear } from './site.js';
 import { startStage } from './stage-loader.js';
 
 export async function bench(root, mode) {
@@ -77,7 +77,17 @@ export async function bench(root, mode) {
     told.textContent = 'A film instead of the 3D model, because this browser cannot show it. The names still say what each part does.';
   };
 
-  stage = await startStage(canvas, { fail, onLabel: tags, theme: 'studio', onProgress() {} });
+  // the 3D model is 4 MB: it loads when it comes on the screen, on a very slow line when somebody touches it
+  let asked = false;
+  await new Promise(ok => {
+    const go = () => { asked = true; ok(); };
+    if (thin) for (const ev of ['pointerdown', 'click', 'input']) root.addEventListener(ev, go, { once: true });
+    else whenNear(root, ok, '-12%');
+  });
+  let first = told.innerHTML;
+  const wait = p => { if (!asked || told.innerHTML !== first) return; told.textContent = `The 3D model is loading: ${Math.round(p * 100)} %`; first = told.innerHTML; };
+  stage = await startStage(canvas, { fail, onLabel: tags, theme: 'studio', onProgress: wait });
+  if (stage && asked && told.innerHTML === first) told.innerHTML = idle;
   if (!stage) return null;
   stage.mode(mode);
   stage.orbit(true);

@@ -31,9 +31,15 @@ def measure(fn, kind):
     if not a: add(BAD, "no sound track")
     else:
         i, p = loud(fn)
-        if i is None or i < -30: add(NOTE, "almost silent" + (f" ({i:.0f} LUFS)" if i else "") + ": no voice in it yet")
-        else: add(OK if -24 <= i <= -13 else NOTE, f"loudness {i:.0f} LUFS, good is -24 to -13")
+        if i is None: add(NOTE, "silent: no sound in it yet")
+        else: add(OK if -18 <= i <= -14 else NOTE, f"loudness {i:.1f} LUFS, usual for videos is about -16")
         if p is not None: add(OK if p <= -0.5 else BAD, f"loudest moment {p:.1f} dB, must stay under -0.5")
+    sub = os.path.splitext(fn)[0] + ".srt"
+    if not os.path.exists(sub): add(NOTE, "no subtitles (.srt) beside the film")
+    else:
+        q = re.findall(r"(\d+):(\d+):([\d,]+) --> (\d+):(\d+):([\d,]+)\n(.+?)(?:\n\n|\Z)", open(sub, encoding="utf-8").read().strip() + "\n\n", re.S); sec = lambda h, m, s: int(h) * 3600 + int(m) * 60 + float(s.replace(",", "."))
+        z = [(sec(*x[:3]), sec(*x[3:6]), x[6].replace("\n", " ")) for x in q]; fast = max((len(t) / (b - a) for a, b, t in z), default=0); order = all(p[1] <= n[0] for p, n in zip(z, z[1:])) and z and z[-1][1] <= d
+        add(OK if z and fast < 17 and order else BAD, f"{len(z)} subtitles, the fastest {fast:.1f} letters a second, must stay under 17")
     r = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", fn, "-an", "-vf", "scale=480:-1,blackdetect=d=0.25:pix_th=0.06:pic_th=0.98", "-f", "null", "-"], capture_output=True, text=True).stderr
     b = re.findall(r"black_start:([\d.]+) black_end:([\d.]+)", r); add(BAD if b else OK, "no black picture" if not b else "black picture at " + ", ".join(f"{float(x):.1f} to {float(y):.1f} s" for x, y in b)); return out
 

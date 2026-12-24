@@ -59,9 +59,12 @@ SOIL = dict(bed_dug="dug bed", loam_settled="settled moist soil", sand_dry="dry 
 WRONG = dict(bed_dug=(None, 35.0), loam_settled=(20.0, None), sand_dry=(None, 16.0))        # what was fixed before the first pull: a mean below or above this says the sums are wrong
 STICK_WRONG = dict(bed_dug=(None, 70.0), loam_settled=(20.0, None))
 # one drill in the hand, about 45 degrees, and the whole dart: share of tries that bite, low and high, by soil and push. Same soil check, section 7 and 4.3
-BITE = {("bed_dug", 20): (0, 0.5), ("bed_dug", 150): (0.8, 1), ("bed_dug", 300): (0.8, 1), ("lawn_hard", 20): (0, 0.1), ("lawn_hard", 150): (0.3, 0.7), ("lawn_hard", 300): (0.5, 1),
+# T1, share of tries that should bite. Changed on 24 December 2026, before the first try: two teams of sums disagree (soil_hardness/HARDNESS.md, attack_dart/SOIL_SECOND_OPINION.md), the range holds both.
+BITE = {("bed_dug", 20): (0, 0.6), ("bed_dug", 150): (0, 1), ("bed_dug", 300): (0, 1), ("lawn_hard", 20): (0, 0.2), ("lawn_hard", 150): (0, 0.6), ("lawn_hard", 300): (0, 1),
+        ("loam_settled", 20): (0, 0.4), ("loam_settled", 150): (0, 0.85), ("loam_settled", 300): (0, 1),
         ("ground_dry", 20): (0, 0.1), ("ground_dry", 150): (0, 0.1), ("ground_dry", 300): (0, 0.1),
-        ("bed_dug", "slack"): (0, 0.5), ("bed_dug", "gentle"): (0.8, 1), ("lawn_hard", "slack"): (0, 0.1), ("lawn_hard", "gentle"): (0.3, 0.7), ("ground_dry", "slack"): (0, 0.1), ("ground_dry", "gentle"): (0, 0.1)}
+        ("bed_dug", "slack"): (0, 0.6), ("bed_dug", "gentle"): (0, 1), ("loam_settled", "slack"): (0, 0.4), ("loam_settled", "gentle"): (0, 0.85), ("lawn_hard", "slack"): (0, 0.2), ("lawn_hard", "gentle"): (0, 0.6),
+        ("ground_dry", "slack"): (0, 0.1), ("ground_dry", "gentle"): (0, 0.1)}
 FIRST_MM = 50.0                                                     # number 1 of T2 is the highest pull before the anchor has moved this far, number 2 goes on to 120 cm
 LONG_MM = 1200.0                                                    # 60 cm to dig in and 60 cm to hold, as the 2025 team measured its plough. Changed on 24 December 2026, before the first pull: 60 cm stopped where they began
 # The small tests. All fixed on 23 December 2026 (UTC), before anybody pulled, turned or pressed anything.
@@ -76,14 +79,14 @@ SMALL = dict(cup=dict(scoop=(160, 90, 220), plough=(155, 80, 210), plate=(240, 1
              screw=dict(short=(1, 10), long=None), screw_hold_kg=2.5, screw_stop_kg=dict(short=5, long=3), screw_depth_cm=(4, 10),
              # the hand winch and the stuck cart, highest pull in kg: best, low, high (docs/next_version/winch_rescue/WINCH_RESCUE.pdf). floor: a guess
              winch=dict(tied=None, floor=(0.5, 0, 0.5), free=(1.5, 0.6, 3), locked=(3.5, 2.4, 7), other=(1.5, 0.6, 3)), winch_out_cm=40, winch_slip_cm=10, winch_tied_cm=1, winch_n=5, winch_yes=0.8, winch_no=0.4,
-             winch_stop_kg=dict(tied=2.5, floor=5.5, free=5.5, locked=5.5, other=5.5))
+             winch_stop_kg=dict(tied=2.5, floor=5, free=5, locked=5, other=5))
 CLEAR = 0.05                                                         # below this p a difference counts as clear
 # The main questions, both about number 2, the highest pull of the whole film. The first: settled moist soil, dart against plough.
 # The second was added on 24 December 2026, before the first pull: loose dry sand, because that is where the rovers in our cases from space and dunes sat (docs/next_version/which_ground).
 # The first one stays as it was. Both are reported, whatever comes out.
 MAIN = {("loam_settled", "low rope", "plough", 2): 1, ("sand_dry", "low rope", "plough", 2): 2, ("sand_dry", "low rope", "scoop", 2): 2}
 # The first one was number 1 until 24 December 2026, before the first pull (number 1 ends before 5 cm: a plough cannot have dug in by then). All other comparisons are side results
-ANCHOR = dict(dart="dart", plough="printed plough", scoop="light scoop", plain="plain anchor")
+ANCHOR = dict(dart="dart", plough="printed plough", scoop="one scoop", plain="plain anchor")
 THUMB = dict(fist="under 12 kPa", thumb_easy="12 to 25 kPa", thumb_push="25 to 50 kPa", thumb_dent="50 to 100 kPa", nail="100 to 200 kPa", hard="over 200 kPa",
              loose="loose, does not stick")                         # usual field words for soils that stick (soft, firm, stiff clay); rough
 

@@ -1,0 +1,110 @@
+[
+ {
+  "wheel": "smooth",
+  "kg": 2,
+  "probe cm": 10,
+  "sum 1": 0.04,
+  "sum 2": 0.99,
+  "sum 2 weak": 0.0,
+  "sum 2 strong": 0.99
+ },
+ {
+  "wheel": "smooth",
+  "kg": 2,
+  "probe cm": 15,
+  "sum 1": 0.04,
+  "sum 2": 0.99,
+  "sum 2 weak": 0.0,
+  "sum 2 strong": 0.99
+ },
+ {
+  "wheel": "smooth",
+  "kg": 2,
+  "probe cm": 20,
+  "sum 1": 0.04,
+  "sum 2": 0.99,
+  "sum 2 weak": 0.0,
+  "sum 2 strong": 0.99
+ },
+ {
+  "wheel": "smooth",
+  "kg": 3.5,
+  "probe cm": 10,
+  "sum 1": 0.09,
+  "sum 2": 0.99,
+  "sum 2 weak": 0.0,
+  "sum 2 strong": 0.99
+ },
+ {
+  "wheel": "smooth",
+  "kg": 3.5,
+  "probe cm": 15,
+  "sum 1": 0.09,
+  "sum 2": 0.99,
+  "sum 2 weak": 0.0,
+  "sum 2 strong": 0.99
+ },
+ {
+  "wheel": "smooth",
+  "kg": 3.5,
+  "probe cm": 20,
+  "sum 1": 0.09,
+  "sum 2": 0.99,
+  "sum 2 weak": 0.0,
+  "sum 2 strong": 0.99
+ },
+ {
+  "wheel": "ribbed",
+  "kg": 2,
+  "probe cm": 10,
+  "sum 1": 0.0,
+  "sum 2": 0.31,
+  "sum 2 weak": 0.0,
+  "sum 2 strong": 0.99
+ },
+ {
+  "wheel": "ribbed",
+  "kg": 2,
+  "probe cm": 15,
+  "sum 1": 0.0,
+  "sum 2": 0.2,
+  "sum 2 weak": 0.0,
+  "sum 2 strong": 0.99
+ },
+ {
+  "wheel": "ribbed",
+  "kg": 2,
+  "probe cm": 20,
+  "sum 1": 0.0,
+  "sum 2": 0.15,
+  "sum 2 weak": 0.0,
+  "sum 2 strong": 0.99
+ },
+ {
+  "wheel": "ribbed",
+  "kg": 3.5,
+  "probe cm": 10,
+  "sum 1": 0.0,
+  "sum 2": 0.35,
+  "sum 2 weak": 0.0,
+  "sum 2 strong": 0.99
+ },
+ {
+  "wheel": "ribbed",
+  "kg": 3.5,
+  "probe cm": 15,
+  "sum 1": 0.0,
+  "sum 2": 0.23,
+  "sum 2 weak": 0.0,
+  "sum 2 strong": 0.99
+ },
+ {
+  "wheel": "ribbed",
+  "kg": 3.5,
+  "probe cm": 20,
+  "sum 1": 0.0,
+  "sum 2": 0.17,
+  "sum 2 weak": 0.0,
+  "sum 2 strong": 0.99
+ }
+]

@@ -713,3 +713,9 @@ html:has(.sheets[open]){overflow:hidden}
 @media(max-width:380px){.reads dd{font-size:clamp(20px,6.6vw,25px)}}
 @media(min-width:900px){.shot.studio .lead{max-width:36em}}
 @media(max-width:480px){.price b{font-size:15px;line-height:1.15;white-space:normal;width:min-content;text-align:right}}
+
+/* ---------- the first tests: guess, range, an empty box */
+table.guess{margin:18px 0 14px;font-size:16px}.guess caption{padding-bottom:4px}.guess :is(td,th){vertical-align:middle;padding:7px 12px 7px 0}.guess tbody th{font-weight:500}.guess td{white-space:nowrap}.guess :is(td,th):last-child{padding-right:0;width:92px}
+.guess .box::after{content:"";display:block;height:38px;border:2px dashed currentColor;border-radius:4px}
+#first .goal{align-items:start}#first figure{margin:0}
+.long{margin:0 0 26px}.long img{display:block;width:100%;height:auto}.long figcaption{margin-top:12px;color:var(--dim);font-size:15px}

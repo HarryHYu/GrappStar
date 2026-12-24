@@ -38,7 +38,7 @@
 - When the rover digs in slowly (4 to 8 s), it warned 2 s ahead in 58 of 66 runs. When it digs in fast (1 to 2 s), in **0 of 71**.
 - On rough ground it gives about 5 false alarms in 10 minutes.
 - It notices soft ground only when the wheels are in it.
-- By our sums about one turn of the wheel is already too much, and the two sums do not agree. It has never met a rover that was really stuck.
+- By our sums it is too late after a tenth of a turn of the wheel to several turns, and the two sums do not agree. It has never met a rover that was really stuck.
 
 ## 3. The cheapest test that shows nobody wants it
 

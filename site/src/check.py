@@ -87,6 +87,18 @@ for q in glob.glob(S+'js/*.js')+glob.glob(S+'scene/*.js')+glob.glob(S+'scene/src
     t=re.sub(r'/\*.*?\*/|//[^\n]*','',open(q).read(),flags=re.S)
     for m in re.findall(r'\b(?:alert|confirm|prompt|print|eval)\(|window\.open|pushState|replaceState|new Worker|document\.cookie|localStorage|sessionStorage|clipboard',t): print(q[len(S):],'not possible in a frame:',m)
 for m in re.findall(r'mask[\w-]*:[^;}]*url\((?!["\']?data:)[^)]*\)',open(S+'css/site.css').read()): print('mask from a file does not load in a frame',m)
+# ---- the guesses of the first tests are those of the signed list, and a measured value does not stay out of its box
+L=os.path.dirname(S[:-1])+'/docs/report/predictions/'
+if os.path.exists(L+'predictions.csv'):
+    import csv
+    G={r['id']:r for r in csv.DictReader(open(L+'predictions.csv'))}; done={r['id'] for r in csv.DictReader(open(L+'measured.csv'))} if os.path.exists(L+'measured.csv') else set()
+    t=open(S+'next.html').read(); rows=re.findall(r'<tr data-guess="([^"]+)">.*?<b>([\d.]+) (\w+)</b></td><td>([\d.]+) to ([\d.]+)</td><td class="box">(.*?)</td>',t)
+    if len(rows)!=t.count('data-guess=') or not rows: print('next.html: a guess I cannot read')
+    for i,b,u,lo,hi,box in rows:
+        g=G.get(i)
+        if not g or g['unit']!=u or [float(x) for x in (b,lo,hi)]!=[float(g[k]) for k in ('best','low','high')]: print('next.html: not the guess of the list',i)
+        if any(r['replaces']==i for r in G.values()): print('next.html: this guess was replaced',i)
+        if i in done and 'not measured' in box: print('next.html: measured, but the box is empty',i)
 import bundle
 for q,t in bundle.files().items():
     if not os.path.exists(S+q) or open(S+q).read()!=t: print('older than its sources, run build.py:',q)

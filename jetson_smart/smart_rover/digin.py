@@ -355,6 +355,7 @@ def main(argv=None):
     p.add_argument("--wheel", type=float, default=40, help="height of the filmed wheel, mm")
     p.add_argument("--dot", type=float, default=11, help="middle of the blue dot to middle of the red dot, mm")
     p.add_argument("--rover-wheel", type=float, default=100, help="height of the real rover's wheel, mm")
+    p.add_argument("--count", action="store_true", help="only count the turns of the wheel in each film (blue dot in the middle, red dot beside it)")
     p.add_argument("--out", help="write the results here (default: beside the first film)")
     a = p.parse_args(argv)
     if not (5 <= a.wheel <= 1000 and 5 <= a.rover_wheel <= 1000 and 1 <= a.dot <= a.wheel / 2):
@@ -367,6 +368,10 @@ def main(argv=None):
             return 2
         try:
             k = follow(film_pictures(f), a.dot)
+            if a.count:
+                T = float(k.t[-1] - k.t[0])
+                print(f"{os.path.basename(f)}: {k.turn[-1]:.1f} turns in {T:.1f} s, {60 * k.turn[-1] / max(T, .1):.0f} a minute. Both dots seen in {100 * k.seen:.0f} % of the pictures.")
+                continue
             c = curve(k, a.wheel)
         except Bad as e:
             print(f"{f}: {e}")
@@ -379,6 +384,8 @@ def main(argv=None):
         elif k.seen < .4:
             print(f"{c.name}: both dots were seen in only {100 * k.seen:.0f} % of the pictures. Trust this film less.")
         C.append(c)
+    if a.count:
+        return 0
     mid = middle(C) if len(C) > 1 else C[0]
     J = report(C, mid, a.rover_wheel)
     out = a.out or os.path.splitext(a.film[0])[0]

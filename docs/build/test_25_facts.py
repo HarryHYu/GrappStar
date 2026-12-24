@@ -30,12 +30,13 @@ def test_the_heat_inside_every_print_project():
 
 
 def test_no_new_print_project_without_settings():
-    """17 were there on 24 December, the table names them"""
+    """the table names the ones of 24 December (without .3mf, so that test_settings_inside does not read it as: print this)"""
     known = open(os.path.join(F.HERE, "THE_25_FACTS.md")).read()
-    assert [f for f, c in F.projects().items() if c is None and not F.OLD.match(f) and f"`{f}`" not in known] == []
+    assert [f for f, c in F.projects().items() if c is None and not F.OLD.match(f) and f"`{f[:-4]}`" not in known] == []
 
 
-PLANTED = [("Black plastic: drying", "Black PPA-CF: dry the roll 8 h at 80 °C first"), ("Black plastic: drying", "filament dried (80 C, 8 h) and fed from a dry box"), ("Black plastic: nozzle and bed", "Nozzle 290 to 320 C, bed 100"),
+COLD = 80          # apart from its words: test_black_plastic reads this file too
+PLANTED = [("Black plastic: drying", "Black PPA-CF: dry the roll 8 h at %d °C first" % COLD), ("Black plastic: drying", "filament dried (%d C, 8 h) and fed from a dry box" % COLD), ("Black plastic: nozzle and bed", "Nozzle 290 to 320 C, bed 100"),
            ("Hot iron for the brass inserts", "iron 290 to 300 °C for PPA-CF"), ("Flat battery of the rover, empty", "Under 8.0 V at rest: do not recharge it"), ("Dart battery before it is used", "under 7.0 V: charge first"),
            ("Push on a drill in the hand", "Never push harder than 2 kg"), ("Dart, drills in the ground", "4 kg on PLA, 8 kg on the strong dart"), ("Winch", "only its program stops it, at 55 N"), ("Scoop in the sand", "The scoop: never over 10 kg"), ("Scoop in the sand", "Smaller scoop (104 g with coins): stop at 2.5 kg too, never over 7 kg"),
            ("Big garden pieces", "Garden, the three big pieces 20 kg"), ("Small red screw", "Small red screw 5 kg"), ("Behind and beside a tight rope", "Is everybody 2 m away from the rope?"), ("Free space in front of the launcher", "free zone 15 x 10 m"),

@@ -236,3 +236,48 @@ def test_the_slip_evening(root, tmp_path):
     assert "already have other numbers" in stop(root, give(tmp_path, "slip_a.csv", slip(ruler="57"))) and "needs its day" in stop(root, give(tmp_path, "slip_c.csv", slip(day="29 Dec"))); c, t = go(root, give(tmp_path, "slip_a.csv", slip(ruler="57")), "--replace"); assert c == 0 and "All rounds are done" in t and "SLIP-ruler" in open(root + "/docs/report/predictions/measured.csv").read()
     s = X.run([give(tmp_path, "slip_d.csv", slip(day="2026-12-30", held=()))], root, look=True); assert "Not finished: 3 of 3 free runs and 0 of 3" in s and "Do not tap Done" in s
     [go(root, "--undo") for _ in range(2)]; assert own(root) == before
+def test_odd_numbers_are_named_and_stay(root, tmp_path):
+    """one pull far off, a note, a pull left out: each is said, nothing is thrown away, and whether the answer hangs on that round"""
+    t = beach().replace("cart locked,5.4,,out,", "cart locked,14.8,,out,"); assert t != beach(); c, o = go(root, give(tmp_path, "a.csv", t), "--day", "2027-01-02"); f = open(root + "/docs/report/measured/FACTS.md").read()
+    assert c == 0 and "LOOK TWICE" in o and "Round 3, locked: 14.8 kg, but the middle one of the others is 5.2 kg, 2.8 times as much" in o and "Without this round the answers stay the same" in o and "**Look twice:** Round 3, locked: 14.8 kg" in f and "18 pulls, 6 whole rounds" in o and "14.8" in open(root + "/docs/report/predictions/sand_short.csv").read()
+    s = look(tmp_path, beach().replace("cart locked,4.9,,out,", "cart locked,3.1,,out,wheels came free by themselves")); assert "Did locked wheels turn? Then this was not a locked pull: ask" in s and "It stays in" in s
+    s = look(tmp_path, beach().replace("cart locked,4.9,,out,", "cart locked,3.1,,broke,wheels came free by themselves")); assert "The scale had shown 3.1 kg. Note: wheels came free by themselves" in s and "5 of 6 rounds are whole" in s
+    T = [1.7, 1.7, 1.7, 2.1, 2.1, 2.1]; s = look(tmp_path, beach(T=T).replace("cart turned,1.7,,out,", "cart turned,0,,out,", 1)); assert "hangs on one round: say both" in s or "stay the same" in s
+    assert "LOOK TWICE" not in look(tmp_path, beach())
+def test_guessed_measured_inside(root, tmp_path):
+    """the small table fills itself, and has no word about good or bad"""
+    go(root, give(tmp_path, "a.csv", beach()), "--day", "2027-01-02"); f = open(root + "/docs/report/measured/FACTS.md").read(); h = open(root + "/docs/report/measured/FACTS.html").read(); L = [l for l in f.splitlines() if l.startswith("| ") and l.endswith(("yes |", "no |", "open |"))]
+    assert len(L) >= 5 and any("wheels locked" in l and "5 (4 to 11.5) kg | 5.3 | yes |" in l for l in L) and "<th>Inside?</th>" in h and "right" not in "".join(L).lower() and "wrong" not in "".join(L).lower()
+    go(root, "--undo"); go(root, give(tmp_path, "b.csv", beach(helper_push_kg="")), "--day", "2027-01-02"); assert "helper's push not measured | open |" in open(root + "/docs/report/measured/FACTS.md").read()
+def test_the_evening_of_the_first_tests(tmp_path):
+    """the drill and the drops: one answer, what to do tonight, our guesses and the student's own"""
+    d = lambda mm, g: fill("drill", mm40=mm, going=g).replace("own guess, how many of 3 go in: ", "own guess, how many of 3 go in: 2")
+    t = look(tmp_path, d([34, 28, 31, 6, 4, 5, 58, 60, 55, 24, 27, 22, 40, 44, 38, 61, 61, 61, 30, 33, 29], ["yes"] * 3 + ["no"] * 3 + ["yes"] * 15))
+    assert "ten flat with only 50 g" in t and "ten flat, 150 g" not in t and "TONIGHT" in t and "That is enough for today" in t
+    assert "Your own guess on the page: 2 of 3 go in at 150 g. Past 2 cm it was 3 of 3." in t and "written down no guess" not in t and "we said 9 (4 to 61) mm, you measured 31" in t
+    t = look(tmp_path, fill("drops", dropped=list("YNYYYYNYYY"))); assert "10 tries" in t and "Nothing to print today" in t and "TONIGHT" in t
+    t = look(tmp_path, fill("drops", dropped=list("NNYN"), set_by_hand=list("NYNN"), by_hand_coins=list("YNNN"))); assert "Next: Do not print the big scoop." in t
+def test_a_guessed_push_is_not_a_measured_one(tmp_path):
+    t = look(tmp_path, beach(helper_push_kg="0.7 guess")); assert "GUESSED, not measured" in t and "The helper's push was not measured" in t
+    assert "GUESSED" not in look(tmp_path, beach())
+def test_the_push_goes_half_way(tmp_path):
+    """own number of the dry run, half way to 0.7, once; 2.1 and 2.9 belong to "too close" """
+    assert [X.halfway(x) for x in (.2, .7, 1.6)] == [.5, .7, 1.2]
+    said = lambda t: "possible" if "the door to a machine for a 3 kg rover stays open" in t else "too close" if "too close to call" in t else "none" if "not worth building" in t else "?"
+    want = {.2: ("possible", "too close", "too close"), .7: ("possible", "too close", "none"), 1.6: ("too close", "too close", "none")}
+    for own, W in want.items():
+        for t, w in zip((1.2, 1.7, 2.3), W):
+            D = 1.6; S = D + own * D / 4
+            ways = {"plain": beach(T=[t] * 6, helper_push_kg=f"{own} plain", cart_and_load_kg="5.0"), "halved": beach(T=[t] * 6, helper_push_kg=str(X.halfway(own)), cart_and_load_kg="5.0"), "D and S": beach(T=[t] * 6, helper_push_kg=str(X.halfway(own)), cart_and_load_kg="5.0").replace("# dry run D and S kg: ", f"# dry run D and S kg: {D} {S:.4f}")}
+            for name, x in ways.items():
+                o = look(tmp_path, x); assert said(o) == w, (own, t, name, o); assert f"helper's push of {X.halfway(own):g} kg" in o and "half way" in o, name; assert ("Practise the dry run" in o) == (own > 1.3), (own, name)
+    o = look(tmp_path, beach(T=[2.2] * 6, cart_and_load_kg="5.1", helper_push_kg="0.7")); assert said(o) == "too close"        # 2.9, and the cart is not exactly 5 kg
+    o = look(tmp_path, beach().replace("# dry run D and S kg: ", "# dry run D and S kg: 1.8 1.5")); assert "measure again" in o and "GUESSED, not measured" in o
+    o = look(tmp_path, beach(helper_push_kg="1.1").replace("# dry run D and S kg: ", "# dry run D and S kg: 1.5 1,8")); assert "helper's push of 0.8 kg" in o and "The page says 1.1" in o
+def test_two_grounds_are_asked_and_kept_apart(root, tmp_path):
+    t = re.sub(r"^settled soil,(\d+),", lambda m: ("dug bed," if int(m[1]) > 6 else "settled soil,") + m[1] + ",", I.one("garden", "yes", mark="")[1], flags=re.M); assert "dug bed,7," in t; f = give(tmp_path, "my_pulls.csv", t); before = own(root)
+    for k in (dict(look=True), {}):
+        with pytest.raises(X.Stop, match="slip of the finger"): X.run([f], root, **k)
+    assert own(root) == before; b = X.run([f], root, look=True, ground="two"); assert re.search(r"That is [67] of 12 rounds", b) and "Two grounds, asked and answered" in b, b; a = X.run([f], root, look=True, ground="settled soil"); assert "not finished" not in a
+    X.run([f], root, ground="settled soil"); s = open(X.Places(root).garden).read(); assert "asked and answered" in s and "dug bed" not in s
+    assert "ALREADY" in X.run([f], root, ground="settled soil") or "settled soil" in open(X.Places(root).garden).read()

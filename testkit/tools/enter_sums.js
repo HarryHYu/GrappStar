@@ -417,8 +417,8 @@ function doS2(rows) {
   const w = "first ordinary|150|45|wrong";                              /* a yes counts only if the thread did it: 1 cm deeper than turned the wrong way */
   if (done(a) && done(w)) out.thread = L[a].deep.median - L[w].deep.median >= S.wrong_mm ? "pulls" : "hand";
   if (out.door === "yes" && out.thread !== "pulls") out.door = out.thread === "hand" ? "hand" : "few";
-  const ten = ["ordinary|150|45", "ordinary|70|20", "ordinary|150|20"].map(k => L["repeat " + k]), full = ten.filter(q => q && q.n >= S.again_n);   /* flat with 70 g is what the dart has at the start. Flat with 150 g, the older sheet, can still say no, no longer yes */
-  if (full.includes(ten[1])) out.start = ten[1].yes / ten[1].n >= S.again_share ? "possible" : "missing";
+  const ten = ["ordinary|150|45", "ordinary|50|20", "ordinary|70|20", "ordinary|150|20"].map(k => L["repeat " + k]), full = ten.filter(q => q && q.n >= S.again_n);   /* flat with 50 g is what the dart has at the start, leg out. Flat with 70 or 150 g, the older sheets, can still say no, no longer yes */
+  if (full.includes(ten[1])) out.start = ten[1].yes / ten[1].n >= S.again_share ? "possible" : "missing"; else if (full.includes(ten[2]) && ten[2].yes / ten[2].n < S.again_share) out.start = "missing";
   if (full.some(q => q.yes / q.n < S.again_share)) out.again = "fell"; else if (full.includes(ten[0]) && full.includes(ten[1])) out.again = "held";
   if (out.door === "yes" && out.again === "fell") out.door = "half";
   if (out.door === "half") out.road = good(e) && good(f) ? "A" : [e, f].some(k => done(k) && !good(k)) ? "B" : "open";
@@ -501,7 +501,8 @@ function doS9(rows) {
     const L = {}; groups(g, "start").forEach(([[k], h]) => { h = h.slice().sort((a, b) => (a.nr || 0) - (b.nr || 0)); const ten = h.slice(0, S.bite_n), yes = ten.filter(q => q.bite === "yes").length, no = ten.length - yes; L[k] = { start: k, n: h.length, yes, no, over: yes >= S.bite_pass || no > S.bite_n - S.bite_pass, say: biteWords(k, yes, no), upside: ten.filter(q => q.bite === "upside").length, guess: firstGuess(h) }; });
     let next = "few", row = "air30";
     for (const [k, yes] of [["air30", "strong"], ["hand", "lies"], ["coins", "weak"]]) { row = k; if (!L[k] || !L[k].over) { next = "few"; break; } next = L[k].yes >= S.bite_pass ? yes : "no"; if (next !== "no") break; }
-    return { material: mat, date: dates(g), lines: Object.keys(L).sort().map(k => L[k]), next, row };
+    const e = L.coins30;                                                             /* line E, dropped with the coins: does weight stop the tipping? */
+    return { material: mat, date: dates(g), lines: Object.keys(L).sort().map(k => L[k]), next, row, tips: e && e.over ? (e.yes >= S.bite_pass ? "yes" : "no") : "" };
   });
 }
 function analyseRows(rows) {

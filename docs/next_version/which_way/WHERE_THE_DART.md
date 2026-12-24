@@ -34,7 +34,7 @@ A person needs to be allowed there. A tree needs somebody, or a clever way, to l
 
 ## Another thrown anchor, not the dart
 
-**One narrow job is left for the idea:** a rover of 2 or 3 kg, *already* stuck in loose dry sand, level, its wheels still turning, nobody near, no tree, no second rover. There a light thrower with a **scoop** holds about 30 N and needs about 14 (calc). Our whole sum gives it 16 of 100 places. A plough of 250 g by a university team and NASA **measured** 75 N in dry sand, so a throw can work. On soft slopes of the Moon a plough may do it too.
+**One narrow job is left for the idea:** a rover of 2 or 3 kg, *already* stuck in loose dry sand, level, its wheels still turning, nobody near, no tree, no second rover. There a light thrower with a **scoop** holds about 30 N and needs about 14 (calc). **But only if it lands well: by our newest sum it holds after 12 to 17 of 100 throws,** and a mission works in about 1 of 10 ([THROWN](../scoop_tips/THROWN.md), corrected on 24 December). A plough of 250 g by a university team and NASA **measured** 75 N in dry sand, so a throw can work. On soft slopes of the Moon a plough may do it too.
 
 ## Jobs where a strong hold is not needed (all opinion)
 

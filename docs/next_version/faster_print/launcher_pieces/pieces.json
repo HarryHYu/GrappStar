@@ -40,7 +40,7 @@
    "label": "by hand 1a winch turning parts",
    "sign": "4fbca2eb7b2fd7b64fa0f8de23977a2de520874791e2cfa52425cc6a975f8735",
    "plastic": "PLA",
-   "minutes": 262,
+   "minutes": 263,
    "grams": 146.5,
    "whole": {
     "bearing_key_1": [
@@ -138,7 +138,7 @@
   {
    "plate": "1_launcher_by_hand_PLA_6a_sled_and_axles.3mf",
    "label": "by hand 6a sled and axles",
-   "sign": "9bf243d466c053dc49ff8b979d9aa6d9d109a85f42848325d6be6b8c7e1c6dcf",
+   "sign": "76aefd45e7b3e9599d811b822a3a1670383cde73b3f8fe414449c62ba5f9a6d9",
    "plastic": "PLA",
    "minutes": 378,
    "grams": 202.9,
@@ -389,7 +389,7 @@
    "label": "motor side 2",
    "sign": "6d8c285447c201eee6b6192f6b99d4c0c378565bf8f7af3e789c38e25c8b3078",
    "plastic": "PLA",
-   "minutes": 458,
+   "minutes": 457,
    "grams": 313.3,
    "whole": {
     "lever_3": [
@@ -411,7 +411,7 @@
     "motor_shaft",
     "winch_bracket"
    ],
-   "again": 458
+   "again": 457
   },
   {
    "plate": "3_launcher_motor_side_PLA_4a_gears_and_main_shaft.3mf",
@@ -496,14 +496,14 @@
     "motor_plate",
     "winch_idler_2"
    ],
-   "again": 388
+   "again": 389
   },
   {
    "plate": "3_launcher_motor_side_PLA_3_of_4_with_brim.3mf",
    "label": "motor side 3",
    "sign": "d978bf4ee0de950d3ca0b1fd5c6ab8e1badc0d99b0065f041e3ff999fb6802bd",
    "plastic": "PLA",
-   "minutes": 515,
+   "minutes": 514,
    "grams": 313.8,
    "whole": {
     "drum_coupler": [
@@ -588,10 +588,10 @@
   {
    "plate": "5_launcher_strong_parts_PPACF_a_sled_and_small_parts.3mf",
    "label": "strong parts black a sled and small parts",
-   "sign": "94a07aa5554c29b7a52851bfd1e0874278f24b905dde8cbbf8df7ae9b13a0411",
+   "sign": "1b6927fd2433ddfa924bc4dcd19c3dd9d9cfac1ec256e0507edffab39fe3ba1b",
    "plastic": "PPA-CF",
-   "minutes": 374,
-   "grams": 119.3,
+   "minutes": 376,
+   "grams": 119.2,
    "whole": {
     "bearing_key_1": [
      46,
@@ -631,12 +631,12 @@
     "launch_carriage",
     "launch_gear_stub"
    ],
-   "again": 336
+   "again": 337
   },
   {
    "plate": "5_launcher_strong_parts_PPACF_b_tall_parts.3mf",
    "label": "strong parts black b tall parts",
-   "sign": "d6877286c6d24ca8a044c7cc5b55fa6ac08670d7c51395f66d0cdc3789ad5154",
+   "sign": "54960f78de17d33c0889254117ed0703020f3a8f42251feb300ca1d85d0034e0",
    "plastic": "PPA-CF",
    "minutes": 625,
    "grams": 219.0,
@@ -646,7 +646,7 @@
      140.0
     ],
     "launch_sleeve": [
-     92,
+     91,
      106.4
     ],
     "winch_collar": [
@@ -669,7 +669,7 @@
   {
    "plate": "5_launcher_strong_parts_PPACF_c_motor_side.3mf",
    "label": "strong parts black c motor side",
-   "sign": "ca83415927ad9ac470e928d6540d019bb4ead5665e2dce5c8ae136473158ab7d",
+   "sign": "a50f6b81cddb5ba8b78ccd3784cdb4f48439fd0fdc91690a91e7429ac972cfd9",
    "plastic": "PPA-CF",
    "minutes": 341,
    "grams": 119.7,
@@ -703,9 +703,9 @@
   {
    "plate": "6_motor_strong_parts_PPACF.3mf",
    "label": "6 motor strong parts black",
-   "sign": "23cab5b17e880dbc90b4224dd072a80070c98830db22313cd3e1d40386846dcc",
+   "sign": "858a898af1c35ec8e3a6916693e026efcfba5c7e2308e8dd8aa6d108660c54b0",
    "plastic": "PPA-CF",
-   "minutes": 318,
+   "minutes": 319,
    "grams": 118.0,
    "whole": {
     "motor_cover": [
@@ -727,7 +727,7 @@
     "motor_disc",
     "motor_puck"
    ],
-   "again": 318
+   "again": 319
   }
  ],
  "alone": {
@@ -796,7 +796,7 @@
    "grams": 59.8
   },
   "launch_big_gear": {
-   "minutes": 263,
+   "minutes": 264,
    "grams": 152.5
   },
   "launch_side_r": {
@@ -860,7 +860,7 @@
    "grams": 30.3
   },
   "winch_bracket": {
-   "minutes": 399,
+   "minutes": 398,
    "grams": 278.4
   },
   "drum_shaft": {
@@ -880,7 +880,7 @@
    "grams": 43.0
   },
   "frame_ebay": {
-   "minutes": 277,
+   "minutes": 278,
    "grams": 169.6
   },
   "frame_ebay_lid": {
@@ -900,7 +900,7 @@
    "grams": 23.9
   },
   "winch_idler_bar": {
-   "minutes": 80,
+   "minutes": 79,
    "grams": 51.1
   },
   "check_sheet": {
@@ -953,7 +953,7 @@
     "launch_carriage_yoke"
    ],
    "why": "two thin arms, they move most while it prints",
-   "minutes": 219,
+   "minutes": 220,
    "grams": 79.7,
    "sign": "248c8fd4a2f40fd7aa9d76d67aa459f9c977a2d16e31bf2957759f14be9a43f4"
   },

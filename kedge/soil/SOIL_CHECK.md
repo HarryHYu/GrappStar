@@ -199,20 +199,22 @@ Write the prediction down before pulling. Pull slowly, note the peak.
 
 | Ground | Stick 20 mm, 100 deep: best (range) | 200 deep | 300 deep | Stick 10 mm, 50 deep | Dart divided by the 100 deep stick |
 |---|---|---|---|---|---|
-| Dry sand | 7 N (3 to 16) | 34 (15 to 65) | 87 (38 to 150) | 0.9 (0.4 to 3) | 0.9 (0.25 to 1.5) |
+| Dry sand | 7 N (3 to 16) | **24 (10 to 65)** | **61 (27 to 150)** | 0.9 (0.4 to 3) | 0.9 (0.25 to 1.5) |
 | Damp sand | 33 N (9 to 63) | 105 (29 to 195) | 210 (60 to 390) | 8 (1.6 to 15) | 0.4 (0.25 to 1.5) |
 | Dug bed | 31 N (9 to 55) | 85 (26 to 155) | 155 (50 to 280) | 7.5 (1.9 to 14) | 0.55 (0.25 to 1.5) |
 | Settled loam | 90 N (21 to 165) | 250 (57 to 460) | 450 (105 to 830) | 22 (5 to 41) | 0.4 (0.25 to 1.5) |
 | Firm lawn | 230 N (45 to 420) | 650 (115 to 1190) | 1160 (210 to 2150) | 58 (11 to 105) | drills stop early, no prediction |
 
-**One method for all upright sticks** (stick.py): a stiff free stick with the soil pressure of Brinch Hansen (1961). Best = middle soil of the class. Dry sand: 1.5 times that, because the formula is low there. High end = 1.3 times Hansen in the strong soil of the class (90 %). Low end = Broms in the middle soil.
+*Changed once more on 24 December 2026, before any pull: dry sand, 200 and 300 deep. Before: 34 (15 to 65) and 87 (38 to 150). 24 published lines, sticks and bars 14 to 50 cm deep in dry sand ([Christensen 1961](https://www.geo.dk/media/1390/geodgibulletinno12.pdf), [Jugdernamjil 2021](https://cot.unhas.ac.id/journals/index.php/ialt_lti/article/download/1074/855)), lie at 0.7 of our old best guess in the middle. With the new one 22 of the 24 lie inside our range. Loose sand holds 0.5 to 1.4 of it, dense sand 0.9 to 2.8. The 100 deep stick stays: no published pull there speaks against it.*
+
+**One method for all upright sticks** (stick.py): a stiff free stick with the soil pressure of Brinch Hansen (1961). Best = middle soil of the class. Dry sand: 1.5 times that down to 10 cm, because the formula is low there, and 1.05 times from 14 cm on. High end = 1.3 times Hansen in the strong soil of the class (90 %). Low end = Broms in the middle soil.
 
 Why Hansen and not Broms:
 
 - **The 20 concrete posts in section 3.5** have the same proportions as our stick (5 to 6 times as deep as thick), stand in soils with cohesion 7 to 19 kPa and friction 30 to 40 degrees, and were pulled in under 25 minutes. My script gives the report's own Hansen sums again within 2 %. (It says 8 or 9 inches thick, not which site has which. I took what fits its sums: 9 at the last two.) Measured / Hansen: 0.82, 0.85, 1.04, 1.37, 1.00. Measured / Broms: 2.9 to 3.5. The report advises 0.85 times Hansen for safe design. For a best guess I use 1.
 - Broms does not let friction help the cohesion. That is right for soaked clay pulled fast, not for garden loam.
 - Finite elements for an upright 50 mm blade in c 10 kPa soil give 660 N ([Chi and Kushwaha 1989](https://library.csbe-scgab.ca/docs/journal/31/31_2_135_ocr.pdf)): 0.78 of Hansen, 3.1 of Broms.
-- Road posts 178 mm thick ([report 405-1](https://library.ctr.utexas.edu/hostedPDFs/tti/405-1.pdf), [343-1](https://library.ctr.utexas.edu/hostedPDFs/tti/343-1.pdf)): measured / Hansen 0.7 to 2.1 in wet clay, 1.4 to 2.2 in crushed stone. Rods in glass beads: 1.0 to 1.6. So dry ground gets the factor 1.5.
+- Road posts 178 mm thick ([report 405-1](https://library.ctr.utexas.edu/hostedPDFs/tti/405-1.pdf), [343-1](https://library.ctr.utexas.edu/hostedPDFs/tti/343-1.pdf)): measured / Hansen 0.7 to 2.1 in wet clay, 1.4 to 2.2 in crushed stone. Rods in glass beads: 1.0 to 1.6. So dry ground gets the factor 1.5, but only down to 10 cm (see the change above).
 
 The low end is unlikely. I keep it for two reasons: the top 10 cm of a garden can be dry, cracked or loose, and I found no published pulls of a 10 to 20 mm stick with the soil values beside them.
 

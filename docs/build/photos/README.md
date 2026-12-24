@@ -103,6 +103,16 @@ A fresh reader played a tired student and wrote 100 words from the page alone, o
 
 **The finding: a ban works when it stands beside its number, and a verdict needs its limit in the same sentence.** A list of bans at the end was passed over. Two readers, language programs, no tired student. After the second one the page was repaired once more and not tried again.
 
+## The evening of the sand morning as a whole, and odd numbers
+
+**One half page:** [SAND_EVENING.pdf](../../next_version/which_ground/SAND_EVENING.pdf), sheet, films, logbook, answer, last look. One fresh reader, a language program that played a tired student, went through it with a good, a bad and a damp morning (all INVENTED). They guessed **45 minutes instead of 25.** Where they stuck: the phone was on the cable when the page wanted photos; the result could come before the logbook was written; "guessed, measured" did not say which number; choosing three films out of 18 took 12 minutes. Repaired: photos first, "wait until I write ready", one named number, the three films on another day. That is about 25 by the same guesses. A second fresh reader played the repaired page, good and bad: **26 and 27 minutes, 31 and 32 with reading the long page** (all guesses). So the long page now waits until the next day, and the chat's number says that the helper's push is in it. After that not played again.
+
+**The first tests, the drill and the ten drops,** need no evening page: page 1 of the thin folder says "photo into the chat", page 5 names the door. The command adds four lines, about 10 minutes. Found on the way and repaired: after a YES it asked for ten flat tries with 150 g, the page says 70; it said "we had written down no guess" although our two sums had guesses, and it did not see the student's own guess on page 4.
+
+**Odd numbers are named and stay in.** Six invented tables: a pull almost three times the others, one far too small, wheels that came free, a scale that jumped. The command says "LOOK TWICE", what to look for in the film, and whether the answer changes without that round. A round that ended with "broke" or "stone" is not divided, but its kilos stand on the page.
+
+**Guessed, measured, inside?** Every test on the page of facts now ends with such a table, filled by the command.
+
 ## Boxes that make reading hard: a list for the owners of the pages
 
 ![Four places where the form itself causes the trouble](narrow_boxes.png)

@@ -33,6 +33,10 @@ Measured in the meshes of the drawing (geom.py).
 | Rope leaves the dart | 18 mm above the ground, 3 to 8 degrees upward |
 | Drill motor | stall 0.13 to 0.18 N m (worked out from current, never measured), 100 turns a minute at 12 V |
 
+![One drill from the side with its sizes, the wedge of soil it pushes up, and the rope](wedge.png)
+
+*Drawn to scale from the table, loam with cohesion 5 kPa and friction angle 28 degrees. The angle of the wedge is the one that gives the smallest force in 3.2. Calculated, not seen in soil.*
+
 ## 3. Holding force
 
 ### 3.1 How it fails
@@ -88,10 +92,12 @@ Where the soil values come from: sandy loams 1.4 to 4.8 kPa and one at 13.8 kPa,
 
 ### 3.5 Do the formulas meet real tests?
 
-| Test by others | Measured | My formulas | Reading |
+The first two rows are sums by others, not tests.
+
+| Compared with | They got | My formulas | Reading |
 |---|---|---|---|
 | Finite elements and McKyes for a 50 mm blade in c 10 kPa soil, 60 degrees, 100 deep ([Chi and Kushwaha 1989](https://library.csbe-scgab.ca/docs/journal/31/31_2_135_ocr.pdf)) | 290 / 290 N (calculated by them) | 277 N | good |
-| Same blade at 45 degrees | 230 / 140 N | 190 N | good |
+| Same blade at 45 degrees | 230 / 140 N (calculated by them) | 190 N | between their two |
 | Rod 16 mm in glass beads at 46 mm depth ([Albert 1999 fit](https://www.barabasi.com/media/pub_imports/files/59.pdf)) | 2.1 N | 1.8 to 4.3 N | within a factor of 2 |
 | Leaning 21 mm spike in dry beach sand, 150 deep ([spike anchor, 2022](https://arxiv.org/pdf/2205.00840)) | 300 N | 50 to 200 N | **formula low, 1.5 times or more**; a second small spike helped them |
 | Tent peg 152 long, sideways, loamy ([Backpacking Light](https://backpackinglight.com/how-do-tent-stakes-interact-with-soils-to-create-holding-power/)) | 83 N | 77 to 104 N for a middle loam, 16 to 197 N with the full range (section 7) | fits, but thickness and soil were not stated |
@@ -104,6 +110,8 @@ The spikes are why I give dry sand up to 14 N and not 8 N. The peg thickness was
 A useful comparison: a 250 g **plough** anchor thrown by a rover held up to about 75 N in dry beach sand, but only after it was dragged 60 cm to bury itself ([ICRA 2025](https://aschepelmann.github.io/papers/ICRA2025.pdf)). In dry sand a plough that digs deeper beats a short screw. A 300 g root type anchor held 119 N upward, with roots 45 cm deep ([2025](https://arxiv.org/pdf/2511.10901)). Depth is what pays.
 
 ## 4. Going in
+
+> **Newer than this section, 24 December:** the table below looks only at the turning force. If the point gets into the ground at all was summed later, with hardness measured by others: in settled garden soil the drills get all the way in in 0 or 1 of 100 places. What the dart holds at the depth it really reaches: [HOLD_THERE](../../docs/next_version/drill_bite/hold_there/HOLD_THERE.md). So "fully in" below means only: the motor would be strong enough.
 
 ### 4.1 Torque
 

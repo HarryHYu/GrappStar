@@ -31,13 +31,13 @@ So "they threw a plough and measured it" was not exact. It mixes two tests.
 
 | Where | What | Where the source stands |
 |---|---|---|
-| Judge cards | "the university plough", four times. The page works without internet and shows file names, not links | long report, section 2 and Appendix E |
-| Practice page | the same plough, two answers | the same |
+| Judge cards | repaired later the same day: each card with the university plough or launcher names the paper and its number to type in. No link, because this page must work without internet. The five minute list at the end of the page has none | long report, section 2 and Appendix E |
+| Practice page | repaired the same way: three questions | the same |
 | Short report, on paper | codes like R26, no links | long report, Appendix E |
 | Short report, "6 ribs bring little and 24 a lot" | no code | [REFERENCES_CHECKED](REFERENCES_CHECKED.md), closed list, number 3 |
-| KNOW_YOUR_MACHINE | the launcher of 2025 (twice), locked wheels, the army rule. The words are exact, the links are missing. Not changed, because its PDF would have to be made again | long report, Appendix E; [HOW_HARD_SOURCES](HOW_HARD_SOURCES.md) |
+| KNOW_YOUR_MACHINE | repaired: four links, and "the plough was not thrown for this". PDF made again | |
 | Website, page Dart | "tests with turning tips" | [TURNING](../next_version/drill_bite/turning/TURNING.md), the table with links |
-| [Poster abstract](../next_version/anchor_tests/results/ABSTRACT_POSTER.md) | **Still not exact:** "A thrown plough of 250 g held 75 N". Better: a plough made for throwing, dragged. No link. It is a contest text, so please change it yourself | long report, Appendix E |
+| [Poster abstract](../next_version/anchor_tests/results/ABSTRACT_POSTER.md) | **Still not exact:** "A thrown plough of 250 g held 75 N". It is a contest text, so it stays as it is; the exact fact stands above it as a note for you | the note, with a link |
 | Class pack | "66 pulls measured by others" | the file it names, one click further |
 
 ## Exact only as far as a program could look

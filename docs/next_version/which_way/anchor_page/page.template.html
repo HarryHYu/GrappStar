@@ -44,7 +44,7 @@ if (typeof document !== "undefined") {
     if (!(h >= 4 && h <= 40)) return bad("Wheel height: a number from 4 to 40 cm."); if (!(w >= .5 && w <= 30)) return bad("Wheel width: a number from 0.5 to 30 cm.");
     const a = answer(m, k, h * 10, w * 10, $("r").value === "1", how, g), W = a.ways, ok = ["ribs", "scoop", "screw", "stick", "dart"].filter(x => W[x].says === "yes"), near = D.none.slice().sort((x, y) => Math.abs(Math.log(x[0] / m)) - Math.abs(Math.log(y[0] / m)))[0];
     const alone = ok.length ? "Enough by our sums, if it was set before: " + ok.map(x => NAME[x].split(",")[0].toLowerCase()).join(", ") + "." : "<strong>No anchor of ours is clearly enough.</strong>";
-    const now = how === "belly" ? "Right now: wheels off, they only dig." : "Right now: wheels off, then one short, slow try straight back. It does not move? Off again.";
+    const now = how === "belly" ? "Right now: stop the wheels, they only dig." : "Right now: stop the wheels, then one short, slow try straight back. It does not move? Stop again.";
     H.innerHTML = (how === "level" ? "<b>Probably no machine needed.</b><p>" + now + "</p>" :
       "<b>" + (W.friend.says === "yes" ? "Can somebody walk to it? Then no machine needed." : "One person may not be strong enough.") + "</b><p>" + now + "</p><p>" + (W.friend.says === "yes" ? "Still stuck: lift it out or pull by hand. " : "") + "Nobody can go? " + alone + "</p>") +
       "<p>It needs a pull of <strong>" + rng(a.need) + "</strong>, best guess " + f(a.need[1]) + ", " + (how === "belly" ? "the wheels can't help." : "while its wheels turn slowly.") + (g === "dry" ? "" : " <strong>That is the number for dry sand.</strong> For this ground we have none.") + "</p>";

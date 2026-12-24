@@ -316,7 +316,18 @@ def enter_html(sc):
                        ("/*WORDS*/null", js(words)), ("/*SUMS*/", src("enter_sums.js")), ("/*GUIDE*/", src("enter_words.js")), ("/*APP*/", src("enter_app.js"))):
         assert page.count(mark) == 1, mark
         page = page.replace(mark, text)
-    return page
+    assert page.count("<!--COPY NOTE-->") == 1
+    return page.replace("<!--COPY NOTE-->", copy_note())
+
+
+def copy_note():
+    """the sentence for a copy that shows up but does not work (file preview of a phone). One text for all pages: scripts/copy_note.html"""
+    f = os.path.join(KIT, "..", "scripts", "copy_note.html")
+    if os.path.isfile(f):
+        return open(f, encoding="utf-8").read().strip()
+    m = re.search(r'<p id="copy_note".*?</script>', open(os.path.join(KIT, "enter.html"), encoding="utf-8").read(), re.S)   # only the test kit is here
+    assert m, "no scripts/copy_note.html and none in enter.html"
+    return m.group(0)
 
 
 def enter_page(sc):

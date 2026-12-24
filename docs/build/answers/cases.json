@@ -312,5 +312,15 @@
 ["counted the holes like in the picture. wire 1 red is at GND", ["ee_driver"]],
 ["tape says 2.9 m. thats all of the 28", ["ee_wire8"]],
 ["no cork. rest is ok i think", ["ee_missing"]],
-["dad has time now. want to do the one motor thing", ["no_power", "ee_start"]]]
+["dad has time now. want to do the one motor thing", ["no_power", "ee_start"]]],
+"pieces10": [["prints done!! got weird hairs everywhere is that ok",["piece_good"]],
+["the screw is kinda rough on one side of the thread",["piece_good"]],
+["there is a seam running down the stick",["piece_good"]],
+["i can see a gap between two layers half way up",["piece_line"]],
+["stick has a crack going round it can i superglue it",["piece_line"]],
+["the hole for the screwdriver is blocked with plastic",["head_hole"]],
+["do i tie the rope through the hole on top",["head_hole"]],
+["i think they are hollow they weigh nothing",["piece_hollow"]],
+["thick stick floats lol",["piece_hollow"]],
+["heres a pic of the finished plate",["piece_good"]]]
 }

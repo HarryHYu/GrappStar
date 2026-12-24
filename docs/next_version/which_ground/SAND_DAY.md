@@ -154,7 +154,7 @@ Tie one cord from both low front holes to one point 50 cm ahead: there the scale
 
 ## 3. One round = 7 pulls. Five rounds = 35 pulls, about 3 hours
 
-Draw the order from the cup, new for each round. Every pull gets fresh or freshly loosened sand, 40 cm from the last one.
+**Long test only:** draw the order of the seven from a cup, new for each round. (Morning 1 has its printed order.) Every pull gets fresh or freshly loosened sand, 40 cm from the last one.
 
 1. **Cart with 2, 5 and 10 kg, loose sand (3 pulls).** Press and wiggle it down until the sand reaches the line through the wheels. If it will not go: dig two slots, set it in, push the sand back. Always the same way. Pull level and slowly, 1 cm a second, **at least 40 cm**. Write the **highest** number. (Corrected 24 December: 5 cm was too short, a locked wheel needs about 20 cm until the pull stops rising.)
 2. **Scoop and flat plough, loose sand (2 pulls).** Lay it down by hand, the scoop on its nose and line end, nose toward you. Never drop or throw it. Keep the cord at least 2 m and low. Pull 120 cm, 1 cm a second, never jerk. Write two numbers: the highest in the first 5 cm, and the highest between 60 and 120 cm. **It skates on top? The second number is 0,** and write "skated".

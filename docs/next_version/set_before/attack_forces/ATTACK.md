@@ -2,6 +2,8 @@
 
 24 December 2026. The machine: [MACHINE.md](../machine/MACHINE.md). **Everything here is calculated or guessed. Nothing was built or tried.**
 
+> **This page attacks the first drawing (commit 9d52987f), with the long spindle.** The machine's team is replacing it with a lower one: the screw runs through a small nut, the line sits on a loose ring. I have not seen the new drawing. **Still open for it:** rows 1, 2, 3b, 3c and 6, and the first test in section 7. **Only for the old one:** rows 3a, 4 and 5. A nut on the screw eats turning force too, that must be calculated again.
+
 | | Question | Verdict | The number |
 |---|---|---|---|
 | 1 | Push against lifting of the rear wheels | **weak** (fine for 5 kg) | Lifts at 10 / 15 / 24 N for 2 / 3 / 5 kg on the level. Nose 15 degrees **down**: 8 / 12 / 20. **Their sum has a wrong sign downhill** |

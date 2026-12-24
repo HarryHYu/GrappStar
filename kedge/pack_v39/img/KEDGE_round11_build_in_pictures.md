@@ -53,7 +53,7 @@ Every building step as a picture. **Orange and yellow** is what goes in now, the
 |---|---|
 | Nose pointing at you, tubes away from you. The arm's flat finger hangs down on the side of the body. | One small dimple is left, two are right. The threads also lean the other way. |
 
-Arms, caps and drills are mirror images: a left one does not fit on the right. Write L and R on them with a pen now. The two round shafts are the same part, and so are the six-sided pieces.
+Arms and caps are mirror images: a left one does not fit on the right. **The drills are mirror images too, but a drill fits on the wrong arm and nothing stops you:** count the small dimples. Write L and R on all of them with a pen now. The two round shafts are the same part, and so are the six-sided pieces.
 
 ## 0  Five brass inserts (first and third build)
 
@@ -121,7 +121,7 @@ No picture: this is soldering, the run sheet and the wiring guide show it. The t
 
 **Why only now:** from here on the battery board and the 3-pin socket are live, even with the loop plug out, and one small computer already died because it was wired with the battery on.
 
-**Loop plug out, bench supply unplugged and taken away. USB out.** **7:** first a ring of Kapton tape round the button of each cell, over the whole rim: the rim is minus. Cell 1 (front), flat end to the spring. Then a soft ring on each button, its corner up and to the left. Then the thin metal strip. Cell 2, button to the rear plate: push the plate back with it, then press the front end down. **8:** the two soft clamps: hold each one 1 mm toward the cell, push it down between cell and wall, then outward under the lip into its seat. **Right when** nothing rattles. Then the voltage check (run sheet).
+**Loop plug out, bench supply unplugged and taken away. USB out.** **Only in the strong black body, never a battery cell in a plastic (PLA) one.** **7:** first a ring of Kapton tape round the button of each cell, over the whole rim: the rim is minus. Cell 1 (front), flat end to the spring. Then a soft ring on each button, its corner up and to the left. Then the thin metal strip. Cell 2, button to the rear plate: push the plate back with it, then press the front end down. **8:** the two soft clamps: hold each one 1 mm toward the cell, push it down between cell and wall, then outward under the lip into its seat. **Right when** nothing rattles. Then the voltage check (run sheet).
 
 **Charging:** only as in docs/build/ELECTRONICS_BUILD.pdf, section 4.10, and on docs/safety/BATTERY_CARD.pdf. The 3-pin socket is the bare cells, with no fuse: two of its pins joined can start a fire.
 
@@ -131,7 +131,7 @@ No picture: this is soldering, the run sheet and the wiring guide show it. The t
 |---|---|
 | First build: empty | Third build: with the boards on |
 
-The small corner marks look up, the broad tongue of the lower tray points to the nose. First build: slide in the lower tray first, under the lower pair of lips, then the upper tray, under the upper pair. The upper one jams at the very end: that is right, it is a wedge. **Right when** the small tongues of both trays stand about 1.5 mm out of the tail. If not, scrape the undersides of the lips again. Do not push on the thin tongues, push beside them.
+The small corner marks look up, the broad tongue of the lower tray points to the nose. First build: slide in the lower tray first, under the lower pair of lips, then the upper tray, under the upper pair. The upper one has two long thin ears: they point to the tail (it goes in the wrong way round too). It jams at the very end: that is right, it is a wedge. **Right when** the small tongues of both trays stand about 1.5 mm out of the tail. If not, scrape the undersides of the lips again. Do not push on the thin tongues, push beside them.
 
 Third build: both together, wired. First the cap on the 3-pin socket, tape over the battery board's pads, and a layer of Kapton tape over the wires that lie on the cells. Never push hard.
 

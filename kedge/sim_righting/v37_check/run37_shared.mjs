@@ -26,6 +26,7 @@ const html = fs.readFileSync(HTML, 'utf8');
 const src = html.slice(html.indexOf('function simCore(RAPIER)'), html.indexOf('const { DEG, MM, DT, D, LAYOUTS'));
 const simCore = new Function('return (' + src.trim().replace(/;\s*$/, '') + ')')();
 await RAPIER.init();
+if (RAPIER.version() !== '0.14.0' && !process.env.ANY_RAPIER) { console.error('STOPPED: this simulation was made with @dimforge/rapier3d-compat 0.14.0, here is ' + RAPIER.version() + '. With 0.21.0 the unchanged dart gets up in 166 of 170 runs instead of 170. In this folder: npm ci'); process.exit(3); }
 const core = simCore(RAPIER);
 const { Sim, D, DEG, MM, DT, V, add, sub, scl, dot, len, norm, qrot, qaxis, lx } = core;
 

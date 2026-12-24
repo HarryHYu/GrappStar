@@ -31,7 +31,7 @@ hm = lambda h: "%d h %02d" % (int(h + 1 / 120), round((h + 1 / 120) % 1 * 60 // 
 if TEN:
     ABOUT["0_PLA_fit_coupon"] = ("The fit test, the same as in the last round. Printed already? Then do not print it again.", ABOUT["0_PLA_fit_coupon"][1])
     ABOUT["E_PLA_augers"] = ("The two new drills, only for the new body.", ABOUT["E_PLA_augers"][1])
-    ABOUT["T_PLA_test_build"] = ("The whole dart with the new body and the new drills in cheap PLA. You do not have to print it: it is there if you want to try the new shapes in plastic first. The orange parts need a brim.", ABOUT["T_PLA_test_build"][1])
+    ABOUT["T_PLA_test_build"] = ("The whole dart with the new body and the new drills in cheap PLA. You do not have to print it: it is there if you want to try the new shapes in plastic first. **Never a battery cell in it, although it looks like the real one.** The orange parts need a brim.", ABOUT["T_PLA_test_build"][1])
     ABOUT["D_TPU_nose_clamps"] = ("The soft parts, the same as in the last round.", ABOUT["D_TPU_nose_clamps"][1])
     ABOUT["A_PPA-CF_real"] = ("The strong black parts, all on one plate. Only after the five measurements are in.", ABOUT["A_PPA-CF_real"][1])
     if R.elf(PK):

@@ -4,7 +4,7 @@ One guide from parts to first mission: print, wire, flash, calibrate, test. Ever
 wiring step starts with the battery unplugged.
 
 
-Built 2026-12-24 14:17 Sydney time from commit `821fabdc`.
+Built 2026-12-24 15:21 Sydney time from commit `170d7317`.
 
 
 How to use it: read section 1 and 2 first, then work through the "Order of work" list in section 1. Where a section
@@ -16,6 +16,8 @@ guide after any change, from the repo folder: `kedge/.venv/bin/python docs/build
 *From `docs/build/START_HERE.md`:*
 
 ## Start here
+
+*A visitor? This page is for the student who builds it. Yours is the [front page](../../README.md).*
 
 **Today: open the folder [`docs/student`](../student), in it envelope 1, and read sheet 2, [`TODAY`](TODAY.pdf). All sheets you need lie in that folder. This page is for looking things up.**
 
@@ -289,7 +291,7 @@ Read this before any hands-on step.
   559 N. The base refuses it, but look yourself: dart or dummy in, tied to the line.
 - **Line under tension:** the motor's gearbox holds the line, also with the power off. During any pull (hand test or tow) stand beside or behind the rover, never in line
   with the dart, glasses on. To slacken it, release the dart or drive the rover toward the dart.
-  Calibrate the pull (firmware/base/CALIBRATION.md section 4) before any tow.
+  Calibrate the pull (firmware/base/CALIBRATION.md section 4) before any tow. The first real pull is on a strong post with the luggage scale in the rope, never on the dart, nobody in line with the rope: only the program keeps the pull low, the motor could pull several times as hard.
 - Chock or brake the rover during every shot and every pull test. When the rover itself is to be pulled: wheels free and turning slowly, tipping test done before (`docs/rover/MOUNTING_SHEET.pdf`), one person watches the rear wheels. Strap the LiPo down under a cover on the rover.
 - **Picking up a landed dart:** send dart STOP, check it reads IDLE (an armed dart can start anchoring when moved),
   then pull its loop plug before you touch it.
@@ -1320,8 +1322,8 @@ This sheet is the pin map and the checks. The soldering itself, joint by joint w
 through the dart, number 16 is the diode's own lead at the XIAO. The wire numbers below are its numbers. All are fitted on the first build; only the
 camera's three (20 to 22) may stay out.
 
-**Which body?** Look at the round tail cover from behind, belly down. **No slot** right of the narrow socket: the PLASTIC TEST BODY. It gets the two small motors only and
-**never a battery cell** (`docs/build/ELECTRONICS_BUILD.md` 4.0 A). **A slot** there: the NEW BODY (round 11). This sheet is for it, with the changes in ELECTRONICS_BUILD 4.12.
+**Which body?** Only the **strong black body** (file `round11_strong_black_parts_PPA-CF`) is the NEW BODY (round 11). Any other plastic is the PLASTIC TEST BODY, also with a slot in its tail cover (the small plate has such a cover). It gets the two small motors only and
+**never a battery cell** (`docs/build/ELECTRONICS_BUILD.md` 4.0 A). This sheet is for it, with the changes in ELECTRONICS_BUILD 4.12.
 For the new body: wire 1 is 40 mm and wire 3 is 65 mm long. The rear plate lies on a soft bridge and must be free to move 1 mm, so wire 3 gets a loose bow and
 solder on its first 3 mm only. A soft ring lies over each cell's rim, on top of the Kapton. A soft collar sits over the battery spring. The ON plug sits in the key with the crossbar.
 
@@ -1483,7 +1485,8 @@ shafts, the two drill motors not connected yet (they come with step 4.15). (The 
 screw turns anticlockwise, the RIGHT screw clockwise**. Then both pull themselves into the ground. Each motor drives its
 screw directly, so the screw turns the way its motor does.
 
-- Both wrong: battery unplugged, swap the two thin wires at DRV#2 AIN1 and AIN2 (37, 38). Check again.
+- Both wrong: **first count the dimples** on the drills, one = left, two = right. A drill fits on the wrong arm too. Exchanged: change the drills, touch no wire.
+- Both wrong and the dimples right: battery unplugged, swap the two thin wires at DRV#2 AIN1 and AIN2 (37, 38). Check again.
 - Only one wrong: battery unplugged, swap that drill's own two wires at AOUT1 / AOUT2.
 
 The other two motors, seen from the LEFT: key `1` turns the deploy stub **anticlockwise** (the drills swing down), key
@@ -2452,6 +2455,8 @@ below 2 and do not pip install opencv-python (both broke things in August).
 
 ## GrappStar rover software (Jetson)
 
+**State, December 2026:** installed and tried on the real Jetson with its webcam and with bare boards. A whole mission ran only against simulated machines. **Where to begin:** without a Jetson with the simulator, with one with section 9.1.
+
 This folder is the software that runs on the rover's Jetson Orin Nano. It talks to the base station (USB serial),
 the KEDGE dart (WiFi), and two cameras, and it serves the operator page in a web browser.
 
@@ -2524,6 +2529,8 @@ Two things learned in August that this kit works around:
 - numpy must stay below 2. pip once upgraded it to 2.x and broke system packages. The install keeps it at 1.x.
 
 ### 9.1 Get the code
+
+Only the webcam demo, and never used Linux? One page is enough: `docs/build/JETSON_FIRST.pdf`.
 
 On the Jetson:
 
@@ -3707,6 +3714,7 @@ params.py version: `1.5.0`.
 | WIPER | assumed, not measured yet | MEASURE_LIST |
 | SPRING | assumed, not measured yet | MEASURE_LIST |
 | MOTOR | assumed, not measured yet | MEASURE_LIST |
+| MOTOR_GUESS | assumed, not measured yet | MEASURE_LIST |
 
 
 # 15. Sources

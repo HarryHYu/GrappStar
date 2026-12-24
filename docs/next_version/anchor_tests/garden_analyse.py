@@ -29,7 +29,6 @@ level = lambda a, b: 97 if (a, b) in TWO_STEPS else 95
 SAME_STOP = {("dart's drill", "thin stick"): 5.0}          # both stop here: with 8 and 5 kg the drill could only lose
 ENOUGH = 5                                                  # fewer usable pulls than this: no verdict
 PLANNED = 12                                                # no answer before so many whole rounds in the same ground, each ground alone. Not a middle, not a ratio, not a picture: who sees a tendency stops too early
-NEED = 8                                                    # all twelve rounds were pulled, but in the evening a film was missing, a jerk or a stone: each stick needs so many whole rounds beside the screw. The range gets wider by itself. Fixed on 24 December 2026, before any pull, GUESSED as enough
 PLANNED_SCOOP = 5                                           # only scoops in this ground: the scoop morning has five rounds
 MAIN3 = ("thick stick", "long screw", "middle stick")
 
@@ -39,25 +38,19 @@ def ended(fn):
     return {s for s in re.findall(r"^#\s*ended:\s*(.+?)[\s,;]*$", open(fn, encoding="utf-8-sig").read().lower(), re.M) if s in SOILS}
 def whole_rounds(pulls):
     """(whole, spoiled, gap) for the pulls of ONE ground, rounds 1 to 40. Rounds are counted, not read off the highest number: a spoiled one is done again, and a second phone has only its own.
-    Whole: nothing in it broke or hit a stone, and the long screw and a stick were pulled (other pieces: two of them, or the only one there is). A pull that stopped at the limit counts. gap: so many rounds are missing before the first"""
+    Whole: nothing in it broke or hit a stone, and the long screw and a stick were pulled (other pieces: two of them, or the only one there is). A stick that is still being pulled (seen in one of the last four rounds) may not be missing either: a film that nobody has is a missing pull, a stick that broke for good is not. A pull that stopped at the limit counts. gap: so many rounds are missing before the first"""
     P = [p for p in pulls if p["piece"] in MAIN3]; K = {p["piece"] for p in P}; main = "long screw" in K and len(K) > 1; P = [p for p in (P if main else pulls) if p["round"] <= STEP1]
     if not P: return 0, 0, 0
-    R = {}; [R.setdefault(p["round"], {}).setdefault(p["piece"], []).append(p["end"] in ("out", "limit")) for p in P]; lost = [r for r, q in R.items() if not all(any(v) for v in q.values())]; need = min(2, len({p["piece"] for p in P}))
-    return sum(r not in lost and len(q) >= need and (not main or "long screw" in q) for r, q in R.items()), len(lost), max(min(R) - 1, 0)
+    R = {}; [R.setdefault(p["round"], {}).setdefault(p["piece"], []).append(p["end"] in ("out", "limit")) for p in P]; lost = [r for r, q in R.items() if not all(any(v) for v in q.values())]; need = min(2, len({p["piece"] for p in P})); going = {n for r in sorted(R)[-4:] for n in R[r] if main}
+    return sum(r not in lost and len(q) >= need and (not main or "long screw" in q and going <= set(q)) for r, q in R.items()), len(lost), max(min(R) - 1, 0)
 def rounds_words(whole, planned=PLANNED, ended=False, spoiled=0, gap=0):
     """the one sentence before the planned number of whole rounds, the same on every page and in every program. Empty when the number is reached"""
     if whole >= planned: return ""
     if ended: return f"Ended after {whole} of {planned}: no answer, {whole} round{'' if whole == 1 else 's'} kept."
     return f"{whole} of {planned} rounds, go on, the answer comes after round {planned}." + (f" {spoiled} spoiled." if spoiled else "") + (f" {'Round 1 is' if gap == 1 else f'Rounds 1 to {gap} are'} missing here: on another phone, or typed as another ground?" if gap else "")
-def begun(pulls): return len({p["round"] for p in pulls if p["piece"] in MAIN3 and p["round"] <= STEP1 and p["end"] in ("out", "limit")})
-def beside(pulls):
-    """rounds 1 to 40 with the long screw and the stick, for the stick that has the fewest. None without the screw or without a stick"""
-    D = {n: {p["round"] for p in pulls if p["piece"] == n and p["round"] <= STEP1 and p["end"] in ("out", "limit")} for n in MAIN3}; n = [len(D["long screw"] & D[x]) for x in ("thick stick", "middle stick") if D[x]]; return min(n) if n and D["long screw"] else None
 def early(pulls, stopped=False):
-    """the sentence for the pulls of ONE ground, or "" when there may be an answer: twelve whole rounds, or twelve rounds pulled and at least NEED whole ones for each stick"""
-    w, s, g = whole_rounds(pulls); b = beside(pulls)
-    if b is not None and b >= NEED and begun(pulls) >= PLANNED: return ""
-    return rounds_words(w, PLANNED_SCOOP if pulls and all(p["piece"] in SCOOPS for p in pulls) else PLANNED, stopped, s, g)
+    """the sentence for the pulls of ONE ground, or "" when there may be an answer"""
+    w, s, g = whole_rounds(pulls); return rounds_words(w, PLANNED_SCOOP if pulls and all(p["piece"] in SCOOPS for p in pulls) else PLANNED, stopped, s, g)
 
 
 def read(fn):
@@ -136,7 +129,7 @@ def compare(pulls, a, b, steps=True):
     if steps and (a, b) in TWO_STEPS: pulls = two_steps(pulls)[0]
     A, B = ({p["round"]: p for p in pulls if p["piece"] == n and p["end"] in ("out", "limit")} for n in (a, b)); R = sorted(set(A) & set(B))
     top = SAME_STOP.get((a, b), 99); ok = [r for r in R if A[r]["end"] == B[r]["end"] == "out" and max(A[r]["kg"], B[r]["kg"]) < top and A[r]["kg"] > 0 and B[r]["kg"] > 0]; lost = len(R) - len(ok)
-    if len(R) < PLANNED and not (len(R) >= NEED and a in MAIN3 and b in MAIN3 and begun(pulls) >= PLANNED) or len(ok) < ENOUGH: return dict(rounds=len(ok), lost=lost)
+    if len(R) < PLANNED or len(ok) < ENOUGH: return dict(rounds=len(ok), lost=lost)
     d = [math.log(A[r]["kg"] / B[r]["kg"]) for r in ok]; n = len(d); m, s = st.mean(d), st.stdev(d); w = (T985 if (a, b) in TWO_STEPS else T975)[min(n - 1, 30)] * s / math.sqrt(n)
     return dict(rounds=n, lost=lost, wins=sum(x > 0 for x in d), below=sum(x < 0 for x in d), ratio=math.exp(m), low=math.exp(m - w), high=math.exp(m + w), scatter=s / math.sqrt(2))
 

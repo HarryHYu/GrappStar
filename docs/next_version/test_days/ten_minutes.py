@@ -16,7 +16,7 @@ B = "&#9744;"
 # minutes, name, where, picture, take, do, write, changes, safety
 X = [(10, "Does the drill go in?", "garden", I+"/t_bite.png", "one drill (one of the two big pointed screws of the plastic dart), pen, ruler, phone",
       "Pen mark on the drill, 2 cm from the point. Lay the phone flat on one fingertip and feel its weight: push the drill only that much, or a bit less. Lean it half over, on normal ground, not dug, and give it 40 slow turns. Small dents on the thick end: two = turn right, one = turn left.",
-      f"One photo of the drill in the ground. Mark under the ground? {B} yes {B} no", "The whole dart needs drills that pull themselves in. This is only a first look. The real test, with a scale and a film, takes 20 minutes or more.", "An adult shows the spot: no cables, no pipes. Sharp point: other hand away. Stone? New spot.")
+      f"One photo of the drill in the ground. Mark under the ground? {B} yes {B} no", "The whole dart needs drills that pull themselves in. This is only a first look. The real test, with a scale and a film, takes 20 minutes or more.", "An adult shows the spot: no cables, no pipes. No cable plans yet: at 5 cm stop. Sharp point: other hand away. Stone? New spot.")
 ,
      (10, "Photo of five things", "table", I+"/t_five.svg", "white paper, ruler, phone, and the five things in the picture. You search longer than 5 minutes? Leave out what is missing",
       "Lay them on the paper. Ruler beside them. One photo from straight above, about 40 cm high (two hand spans).", "The photo, and what you did not find", "You measure nothing, we read it from the photo: are the brass rings 4 or 5 mm wide? Wrong means every hole for them is wrong.", "Touch the two boards only at their edges."),

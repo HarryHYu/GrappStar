@@ -27,6 +27,7 @@ NOT_IN_HAND = {
     "KEDGE_v37_build_in_pictures": "only more about a step of the dart evening, the paper names its folder",
     "KEDGE_round11_build_in_pictures": BLACK, "KEDGE_round11_what_is_in_each_file": BLACK, "HARNESS_CHECK": BLACK, "T3_righting": BLACK,
     "ENTER_PULLS": "the phone page Garden pull test, its link is in the calendar page",
+    "TEST_SHEET": "a later test, the short point of the small red screw; its first hour is the sheet Small_screw, which he holds",
     "WHICH_WAY": "why the scoop is tested, nothing to do in it", "START_HERE": "named only as a paper that was corrected",
 }
 # "page N of ..." where that page is left out of the student's copy: where he finds it

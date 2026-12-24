@@ -399,7 +399,7 @@ def test_spoiled_rounds_are_not_whole_rounds(root, tmp_path):
     """an answer always says how many rounds are whole; a round done again on the next morning takes the place of the spoiled one"""
     G = lambda t, d: go(root, give(tmp_path, "g.csv", t), "--day", d); lost = {(1, "long screw"): "stone", (2, "thick stick"): "other", (3, "middle stick"): "broke"}
     c, o = G(TOP + pulled(end=lost), "2026-12-28"); assert c == 0 and "3 of 12 rounds, go on, the answer comes after round 12. 3 spoiled." in o and "3 were left out" in o and "Only 3 of the 6 rounds are whole" in o and "Round 1 to 3: a pull is missing or spoiled" in o
-    c, o = G(TOP + pulled(7, .2), "2026-12-29"); assert c == 0 and "only 9 of 12 rounds are whole: always say that beside the answer" in o and "go on" not in o.split("WHAT I DID")[0], o          # twelve pulled, at least 8 whole for each stick: an answer
+    c, o = G(TOP + pulled(7, .2), "2026-12-29"); assert c == 0 and "9 of 12 rounds, go on" in o and "times" not in o.split("WHAT I DID")[0]
     c, o = G(TOP + pulled(more=.1, note="again", rounds=range(3)), "2026-12-29"); assert c == 0 and "36 pulls count, 12 rounds" in o and "are whole: always" not in o, o
 def test_a_scale_that_comes_back_in_pounds(root, tmp_path):
     c, o = go(root, give(tmp_path, "g.csv", TOP + pulled(more=-2) + pulled(7, -1.8, rounds=range(3)) + pulled(7, -1.8, rounds=range(3, 6), by=2.205)), "--day", "2026-12-29"); f = open(root + "/docs/report/measured/FACTS.md").read(); assert c == 0 and "rounds 10 to 12: every piece about 2.2 times" in o and "kilos of this test are not ready" in f and "The middle one of all pulls" not in f

@@ -84,6 +84,8 @@ jobs:
             /kedge/phys37/
             /kedge/round11/first_pull/
             /testkit/
+            /site/*.html
+            /site/data/
             /jetson/
             /docs/**/*.csv
             /docs/**/*.json

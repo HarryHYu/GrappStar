@@ -1,6 +1,6 @@
 // The same reading, the same sums and the same words as ../analyse.py and results.py. test_results.py holds them against each other.
 // Changed a rule in analyse.py? Change it here too: the test finds every difference.
-const G = 9.81, ENOUGH = 5, PLANNED = 12, NEED = 8, PLANNED_SCOOP = 5;                   // PLANNED: no answer, no middle and no picture before so many whole rounds in the same ground, see ../garden_analyse.py
+const G = 9.81, ENOUGH = 5, PLANNED = 12, PLANNED_SCOOP = 5;                   // PLANNED: no answer, no middle and no picture before so many whole rounds in the same ground, see ../garden_analyse.py
 const PIECES = {"thick stick": "thick_stick", "long screw": "long_screw", "wide screw": "wide_screw", "middle stick": "middle_stick", "thin stick": "thin_stick", "dart's drill": "dart_drill", "plate": "plate", "flat plough": "flat_plough", "folded plough": "folded_plough"};
 // more pieces of other teams (scoops: they dig in or skate) and their stop numbers come from ../analyse.py and its prediction files, through build.py
 const SET = typeof PAGE_SET !== "undefined" ? PAGE_SET : JSON.parse(require("fs").readFileSync(__dirname + "/pieces.json"));
@@ -67,16 +67,14 @@ const T_MAIN = ["thick stick", "long screw", "middle stick"];
 function wholeRounds(pulls) {                                     // one ground, rounds 1 to 40 -> [whole, spoiled, gap]. Counted, not read off the highest number. See whole_rounds() in ../garden_analyse.py
   let Q = pulls.filter(p => T_MAIN.includes(p.piece)); const K = new Set(Q.map(p => p.piece)), main = K.has("long screw") && K.size > 1; Q = (main ? Q : pulls).filter(p => p.round <= STEP1); if (!Q.length) return [0, 0, 0];
   const R = new Map(); Q.forEach(p => { if (!R.has(p.round)) R.set(p.round, {}); const o = R.get(p.round); o[p.piece] = o[p.piece] || good(p); });
-  const kept = [...R.values()].filter(o => Object.values(o).every(Boolean)), need = Math.min(2, new Set(Q.map(p => p.piece)).size);
-  return [kept.filter(o => Object.keys(o).length >= need && (!main || "long screw" in o)).length, R.size - kept.length, Math.max(Math.min(...R.keys()) - 1, 0)];
+  const kept = [...R.values()].filter(o => Object.values(o).every(Boolean)), need = Math.min(2, new Set(Q.map(p => p.piece)).size), going = main ? [...R.keys()].sort((a, b) => a - b).slice(-4).flatMap(r => Object.keys(R.get(r))) : [];   // a stick seen in the last four rounds is still in the test
+  return [kept.filter(o => Object.keys(o).length >= need && (!main || "long screw" in o) && going.every(n => n in o)).length, R.size - kept.length, Math.max(Math.min(...R.keys()) - 1, 0)];
 }
 function roundsWords(whole, planned = PLANNED, ended = false, spoiled = 0, gap = 0) {
   if (whole >= planned) return ""; if (ended) return `Ended after ${whole} of ${planned}: no answer, ${whole} round${whole === 1 ? "" : "s"} kept.`;
   return `${whole} of ${planned} rounds, go on, the answer comes after round ${planned}.` + (spoiled ? ` ${spoiled} spoiled.` : "") + (gap ? ` ${gap === 1 ? "Round 1 is" : `Rounds 1 to ${gap} are`} missing here: on another phone, or typed as another ground?` : "");
 }
-const begun = pulls => new Set(pulls.filter(p => T_MAIN.includes(p.piece) && p.round <= STEP1 && good(p)).map(p => p.round)).size;   // begun(), beside(): see ../garden_analyse.py. Films lost in the evening do not cost the answer
-function beside(pulls) { const D = n => new Set(pulls.filter(p => p.piece === n && p.round <= STEP1 && good(p)).map(p => p.round)), L = D("long screw"), n = ["thick stick", "middle stick"].map(D).filter(x => x.size).map(x => [...x].filter(r => L.has(r)).length); return n.length && L.size ? Math.min(...n) : null; }
-const early = (pulls, stopped = false) => { const [w, s, g] = wholeRounds(pulls); const b = beside(pulls); if (b !== null && b >= NEED && begun(pulls) >= PLANNED) return ""; return roundsWords(w, pulls.length && pulls.every(p => scoop(p.piece)) ? PLANNED_SCOOP : PLANNED, stopped, s, g); };
+const early = (pulls, stopped = false) => { const [w, s, g] = wholeRounds(pulls); return roundsWords(w, pulls.length && pulls.every(p => scoop(p.piece)) ? PLANNED_SCOOP : PLANNED, stopped, s, g); };
 function twoSteps(pulls) {
   const first = pulls.filter(p => p.round <= STEP1); if (first.length === pulls.length) return [pulls, false];
   const [t, m] = TWO_STEPS.map(q => compare(first, ...q.split("/"))), done = (m.low ?? 0) > 1 || (t.high ?? 9) < 1 || !goesOn(t, m)[0]; return [done ? first : pulls, done];
@@ -105,7 +103,7 @@ function compare(pulls, a, b, steps = true) {
   if (steps && level(a, b) === 97) pulls = twoSteps(pulls)[0];
   const D = n => new Map(pulls.filter(p => p.piece === n && good(p)).map(p => [p.round, p])), A = D(a), B = D(b), R = [...A.keys()].filter(r => B.has(r)).sort((x, y) => x - y), top = SAME_STOP[a + "/" + b] ?? 99;
   const ok = R.filter(r => A.get(r).end === "out" && B.get(r).end === "out" && Math.max(A.get(r).kg, B.get(r).kg) < top && A.get(r).kg > 0 && B.get(r).kg > 0), lost = R.length - ok.length;
-  if (R.length < PLANNED && !(R.length >= NEED && T_MAIN.includes(a) && T_MAIN.includes(b) && begun(pulls) >= PLANNED) || ok.length < ENOUGH) return {rounds: ok.length, lost};
+  if (R.length < PLANNED || ok.length < ENOUGH) return {rounds: ok.length, lost};
   const d = ok.map(r => Math.log(A.get(r).kg / B.get(r).kg)), n = d.length, m = d.reduce((x, y) => x + y, 0) / n, s = Math.sqrt(d.reduce((x, y) => x + (y - m) ** 2, 0) / (n - 1)), w = (level(a, b) === 97 ? T985 : T975)[Math.min(n - 1, 30)] * s / Math.sqrt(n);
   return {rounds: n, lost, wins: d.filter(x => x > 0).length, below: d.filter(x => x < 0).length, ratio: Math.exp(m), low: Math.exp(m - w), high: Math.exp(m + w), scatter: s / Math.SQRT2};
 }

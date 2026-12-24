@@ -7,7 +7,7 @@
 It knows the files of both pages: the garden pulls (ENTER_PULLS.html) and the one text file of all other tests (testkit/enter.html, "Send all results").
 For every small test it says ONE sentence, what it means and what you do next, by the rule on that test's own sheet (small_tests.py). Tests without a box on the phone: copy a table from paper/, fill it in, give it to me.
 It never guesses a number. What it cannot read it leaves out, and it says so in plain words. Rules fixed before the first pull:
-  * Two questions: long screw against thick stick (main), long screw against middle stick (control). Round by round, 97 % range, at least 5 rounds.
+  * Two questions: long screw against thick stick (main), long screw against middle stick (control). Round by round, 97 % range, 12 whole rounds.
   * No answer before 12 whole rounds in the same ground: until then only how many rounds there are, no kilos, no comparison, no picture. The line "# ended: settled soil" above the table: nobody goes on there, no answer, the pulls are kept.
   * Two steps. After 12 rounds: yes, no or between = finished. "Not decided" and under half way = stop, no clear difference in this ground. Half way or more = 8 more rounds on another day, rounds 41 to 48, and the same range once more from all of them. That is the last answer. Rounds up to 40 are step 1. Whoever looks twice is fooled more often by luck, so the range is 97 %, not 95 %.
   * A stone, a jerk or something broken takes out that one pull. A round in which one of the two was stopped at its limit is not in the ratio, but it is counted aloud.
@@ -128,7 +128,7 @@ def clean(text, up=False):
         if not re.search(r"^# grounds: two", text, re.M): raise Ask(f'There are two grounds in this table: {each}. Ask the person who pulled: was it really another ground, or a slip of the finger? Then start me again with one of these:\n    --ground two                 really another ground: each one counts alone\n' + "\n".join(f'    --ground "{s}"{" " * max(1, 18 - len(s))}a slip: every round was pulled in {s}' for s in L))
         said.append(f"Two grounds, asked and answered: {each}. Each ground counts alone. This answer is about {L[0]}, {len(G[L[0]])} rounds; the others are not in it." + "".join(f" In {s}: {w}" for s in L[1:] for w in [running([p for p in P if p["soil"] == s], ended_in(text), True)] if w)); P = [p for p in P if p["soil"] == L[0]]; good = [p for p in good if p["soil"] == L[0]]
     for q in odd(good): said.append(f"Look again: round {q['round']}, {q['piece']}, {q['kg']:.2f} kg is far from the other pulls of this piece (middle {q['other']:.2f} kg)." + (f" In newtons it would fit: {q['kg']:.2f} N are {q['kg'] / A.G:.2f} kg." if q["newton"] else "") + " It stays in, I do not take out numbers because they look odd.")
-    main = [p for p in P if p["piece"] in THREE]; last = max([0 if A.early(main) else PLAN] + [p["round"] for p in main if p["round"] <= STEP1]); plan = [*range(1, last + 1), *range(STEP1 + 1, max([STEP1] + [p["round"] for p in main]) + 1)]
+    main = [p for p in P if p["piece"] in THREE]; last = max([0 if A.whole_rounds(main)[0] < PLAN else PLAN] + [p["round"] for p in main if p["round"] <= STEP1]); plan = [*range(1, last + 1), *range(STEP1 + 1, max([STEP1] + [p["round"] for p in main]) + 1)]
     for n in THREE:
         no = [r for r in plan if not any(p["round"] == r and p["piece"] == n for p in main)]
         if no and any(p["piece"] == n for p in main): said.append(f"The {n} has no line in round{'s' if len(no) > 1 else ''} {', '.join(map(str, no))}. {'These rounds do' if len(no) > 1 else 'This round does'} not count for the {n}.")
@@ -175,8 +175,7 @@ def ended_in(text):
     """the grounds where nobody goes on: the line "# ended: settled soil" above the table"""
     return {x.strip().lower() for x in re.findall(r"^#[ \t]*ended[ \t]*:[ \t]*(\S[^\n]*)$", text, re.M | re.I)} | (set(A.SOILS) if re.search(r"^#[ \t]*no more rounds", text, re.M | re.I) else set())
 def running(P, ended=(), two=False):
-    """the one sentence while there is no answer (fewer than 12 whole rounds, and not 12 pulled with 8 whole ones for each stick), else nothing. The words and the counting stand in garden_analyse.py, the phone page has the same"""
-    if P and not A.early(P): return ""
+    """the one sentence while a ground has fewer than 12 whole rounds, else nothing. The words and the counting stand in garden_analyse.py, the phone page has the same"""
     n, bad, gap = A.whole_rounds(P); return A.rounds_words(n, PLAN, bool(P) and P[0]["soil"] in ended, bad, 0 if two else gap)      # two grounds, asked and answered: the numbers just go on
 def decide(good, P, ended=(), two=False):
     """the two steps: (questions, garden, step, the pulls that were used, all lines that were used, what to say about it)"""

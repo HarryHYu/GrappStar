@@ -6,7 +6,7 @@
 
 | | What | Pulls | Time, guessed |
 |---|---|---|---|
-| **Morning 1** | only the cart: locked, free, turned | 6 rounds of 3 = 18 | 3 to 4 hours, stop at 10:00 |
+| **Morning 1** | only the cart: locked, free, turned | 6 rounds of 3 = 18 | 3 to 4 hours, last pull at 10:00 |
 | **Morning 2** | the scoop, and the locked cart once in every round as yardstick. Then the ribs, if the rings are printed | 5 rounds of 2 = 10, then 5 pairs of short drives | up to 4.5 hours |
 
 > **Changed on 24 December 2026, before any pull:** one morning became two. **Why the locked cart comes again on morning 2:** the scoop is compared with the cart round by round, in the same sand. Another day has other sand.
@@ -103,7 +103,8 @@
 **What the numbers decide** (highest pulls, divided round by round):
 - **Locked divided by free:** over 1 in at least 5 of 6 rounds and 1.5 or more in the middle one = turning wheels help as much as an anchor half as strong again. Then "let the wheels turn" becomes the first rule of every rescue. 2 or more: as much as one twice as strong. (The mark was 2 until 24 December, before any pull. Our own guess is 1.8. The first rule would have called that a yes in only 25 of 100 mornings, today's rule does in 78.) Over 1 in 2 rounds or fewer = it does not help, and we were wrong.
 - **Free divided by turned** (the helper's push added): the same rule. Yes = wheels that a motor turns slowly come out easier than wheels that only roll. We expect 1.6 (0.8 to 3.2), a judgement, and see it in only about 61 of 100 mornings.
-- **Only 5 rounds can be used** (one ended at the limit)? Then all 5 must be over 1. Fewer than 5: no answer.
+- **Only 5 of the 6 can be divided** (one ended at the limit: it counts as pulled)? Then all 5 must be over 1.
+- **Cart: Six are planned. Five count if the morning ended before the sixth** (10 o'clock, rain, something broke), never because it already looks clear. Four or fewer: no answer, the rounds are kept. **Scoop: all five.** (Made clear on 24 December, before any pull.)
 - **Scoop divided by locked, both on morning 2:** yes = over 1 in all 5 and 1.5 or more in the middle one. No = over 1 in 2 or fewer. In between: just about.
 - **Half speed divided by turned, on that other day, 5 rounds** (both up to 4 cm, corrected for the hands): over 1 in all 5 and 1.5 or more in the middle one = the wheels must run faster than the line comes in. Over 1 in 2 or fewer = it does not matter. We expect 1.8, and with that five rounds say a clear yes in only 5 to 8 of 10 cases.
 - **End value of the locked cart under 0.7 times its weight** (3.5 kg): then the laboratory number does not fit your sand.

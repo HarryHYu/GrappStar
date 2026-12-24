@@ -50,7 +50,7 @@ def test_missing_rounds(tmp_path):
 def test_comma_for_point(tmp_path):
     a = go(tmp_path, Y); semi = "\n".join(l if l.startswith("#") else re.sub(r"(\d)\.(\d)", r"\1,\2", l.replace(",", ";")) for l in Y.splitlines()); b = go(tmp_path, semi); assert [q["ratio"] for q in a["Q"]] == [q["ratio"] for q in b["Q"]]       # a spreadsheet's table
     quoted = re.sub(r",(\d+)\.(\d+),", r',"\1,\2",', Y); assert go(tmp_path, quoted)["Q"][0]["ratio"] == a["Q"][0]["ratio"]
-    torn = go(tmp_path, change(Y, 2, "long screw", "settled soil,2,long screw,5,68,0,out,PRETEND")); said(torn, "torn a number in two", "Left out"); assert torn["Q"][0]["rounds"] == a["Q"][0]["rounds"] - 1
+    torn = go(tmp_path, change(Y, 2, "long screw", "settled soil,2,long screw,5,68,0,out,PRETEND")); said(torn, "torn a number in two", "Left out"); assert torn["words"].startswith("11 of 12 rounds, go on")
     said(go(tmp_path, change(Y, 2, "long screw", "settled soil,2,long screw,5,68,,out,PRETEND")), "read 5.68 kg. The comma was a decimal point")
 def test_soil_values(tmp_path):
     said(go(tmp_path, Y), "No soil values are noted"); r = go(tmp_path, change(Y, 1, "thick stick", L(1, "thick stick", 5, note="PRETEND SOIL VALUES: jar A; rod 4 mm: 1 1 2 1 1 kg"))); said(r, "Soil, noted with round 1: jar A; rod 4 mm"); assert "No soil values" not in "".join(r["said"])
@@ -94,16 +94,13 @@ def test_limit(tmp_path):
 def test_one_day_only(tmp_path):
     t = "\n".join(l for l in Y.splitlines() if not re.match(r"settled soil,(\d+)", l) or int(l.split(",")[1]) < 5); r = go(tmp_path, t); assert r["kind"] == "early" and r["words"] == "4 of 12 rounds, go on, the answer comes after round 12." and len(r["may"]) == 1 and r["words"] in r["text"]
 def test_no_answer_and_no_tendency_before_twelve_whole_rounds(tmp_path):
-    """six rounds as clear as can be: no kilos, no ratio, no picture, in no file. Twelve pulled and up to four of them spoiled: an answer. Five spoiled: none"""
+    """six rounds as clear as can be: no kilos, no ratio, no picture, in no file. Twelve lines with one spoiled are eleven rounds"""
     six = garden(range(1, 7), lambda r: 1.4); r = go(tmp_path, six); assert r["words"] == "6 of 12 rounds, go on, the answer comes after round 12."
     for f in ("result.txt", "RESULT.html", "table.md", "result.json"): t = (tmp_path / "o" / f"PRETEND_{f}").read_text(); assert not re.search(r"\d kg|times|clearly|higher|ratio|range|middle one|day one", t), (f, t)
     assert not glob.glob(str(tmp_path / "o/*figure.png")) and not os.path.exists(tmp_path / "o/for_the_paper")
     e = go(tmp_path, "# ended: settled soil\n" + six); assert e["words"] == "Ended after 6 of 12: no answer, 6 rounds kept." and e["kind"] == "early"
     assert go(tmp_path, "# ended: dug bed\n" + six)["words"] == r["words"]; twelve = garden(ONE, lambda r: 1.4); assert go(tmp_path, "# ended: settled soil\n" + twelve)["kind"] == "yes"
-    k = next(l for l in twelve.splitlines() if re.match("[^,]*,3,long screw,", l)); s = go(tmp_path, twelve.replace(k, L(3, "long screw", "", "stone"))); assert s["kind"] == "yes" and s["Q"][0]["rounds"] == 11
-    bad = twelve
-    for i in range(3, 8): bad = change(bad, i, "long screw", L(i, "long screw", "", "stone")); s = go(tmp_path, bad); assert s["kind"] == ("yes" if i < 7 else "early")
-    assert s["words"] == "7 of 12 rounds, go on, the answer comes after round 12. 5 spoiled."
+    k = next(l for l in twelve.splitlines() if re.match("[^,]*,3,long screw,", l)); s = go(tmp_path, twelve.replace(k, L(3, "long screw", "", "stone"))); assert s["words"] == "11 of 12 rounds, go on, the answer comes after round 12. 1 spoiled."
     assert go(tmp_path, twelve.replace(k, L(3, "long screw", "", "stone") + "\n" + k))["kind"] == "yes"                                      # done again: whole
     real = "\n".join(l for l in other().splitlines() if not re.match(r"settled soil,(\d+)", l) or int(l.split(",")[1]) < 7) + "\n"
     with pytest.raises(F.Stop, match="Nothing goes into the report"): go(tmp_path, real, "my_pulls.csv", report=True, root=str(tmp_path))

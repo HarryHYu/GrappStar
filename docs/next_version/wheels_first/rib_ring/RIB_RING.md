@@ -34,7 +34,7 @@ The four ready files fit only their own sizes. Another wheel? Write its height, 
 
 ## 3. Does it help? Our cart, second sand morning, in place of the winch
 
-After the scoop. Cart 3 kg, the four sticks tied on as in morning 1, pins out. Glasses on. No cord, nobody pulls.
+After the scoop. Cart 3 kg, the four sticks tied on as in morning 1, pins out. Glasses on. No cord, nobody pulls. **Rings in the shade under a light towel until you need them,** never on the sand, never in a closed bag. A ring feels warm in your hand? Back into the shade. In every break take the bottles off the cart. Last drive at 10. Nothing printed, no battery in a closed car.
 
 1. Smooth the loose sand, set the cart on it, put a stick in the sand beside the front axle.
 2. The helper turns all four wheels from **10 to 2 o'clock in 4 seconds.** Measure how far the axle came, in cm.

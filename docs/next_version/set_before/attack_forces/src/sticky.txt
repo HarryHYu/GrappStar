@@ -1,0 +1,7 @@
+stickiness the depth model draws for settled soil, kPa: middle 11.2, 10 to 90 of 100: 5.6 to 22.3, all 3.1 to 39.9
+0 to 9.7 kPa (60 soils), 3 kg, motor 0.13: in / lifts / motor stands [49, 51, 0], middle depth 67 mm
+0 to 9.7 kPa (60 soils), 3 kg, motor 0.25: in / lifts / motor stands [49, 51, 0], middle depth 67 mm
+9.7 to 16.8 kPa (60 soils), 3 kg, motor 0.13: in / lifts / motor stands [40, 51, 9], middle depth 67 mm
+9.7 to 16.8 kPa (60 soils), 3 kg, motor 0.25: in / lifts / motor stands [49, 51, 0], middle depth 67 mm
+16.8 to 99 kPa (60 soils), 3 kg, motor 0.13: in / lifts / motor stands [10, 41, 49], middle depth 74 mm
+16.8 to 99 kPa (60 soils), 3 kg, motor 0.25: in / lifts / motor stands [58, 41, 1], middle depth 100 mm

@@ -1,4 +1,4 @@
-# Two small papers that need no launcher
+# Two small papers that need no launcher, and a short first step
 
 **Nothing here has been measured.** These are frames for two real papers: question, sources, plan, program and text, with red gaps where numbers are missing. Both follow the order of the big report: the question, who gets stuck, what others measured, our sums and where they were wrong, the test planned. Most of it was written by an AI helper. Read "The hard truth first" in VENUES.md before you use a sentence of it.
 
@@ -10,6 +10,10 @@
 | cart_paper/cart_paper.pdf | the empty paper, 3 pages (`cart_paper.tex`, `make_cart_paper.sh`) |
 | cart_paper/cart.py | the power sum, the empty table for your pulls, all figures. `test_cart.py` checks it |
 | cart_paper/pretend/ | invented pulls and their figures, every one marked PRETEND. They only show that the program works. Nothing of them is in the paper |
+
+| The garden pulls: the short first step of the pins, with the two mornings of the garden day | |
+|---|---|
+| **garden_pulls/garden_pulls.pdf** | registered plan and empty paper in one, 4 pages: 36 pulls of three pieces. Can be finished first. Start with garden_pulls/README.md |
 
 | The pins: does a printed screw hold like a full peg or like its core? | |
 |---|---|

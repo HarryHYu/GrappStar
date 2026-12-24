@@ -1,0 +1,149 @@
+"""Other words for the faults, as people type them. Used only by the search box.
+Key: the page a fault leads to, or (words of the button, page) when one page has several buttons. One entry = one thing somebody types."""
+WORDS = {
+    # danger
+    "x_fire": ["fire", "on fire", "smoke", "smoking", "burning smell", "flames", "battery exploded", "battery is fat", "battery puffed up", "battery hissing", "melting"],
+    ("The launcher is drawn and something is wrong", "x_drawn"): ["launcher stuck loaded", "loaded and wont shoot", "spring still loaded", "cant unload it", "cocked and stuck"],
+    ("The sled stops half way", "x_drawn"): ["sled stuck halfway", "stuck in the middle", "stopped halfway", "sled jammed"],
+    "x_run": ["motor wont stop", "it wont stop", "started by itself", "runs on its own", "motor went crazy", "cant turn it off"],
+    "x_crank": ["crank heavy", "crank pulls back", "cant let go of the crank", "handle pushes back"],
+    "x_slip": ["crank slipped", "let go of the crank", "handle spun back", "crank flew back", "lost the handle"],
+    "x_caught": ["finger stuck", "finger caught", "hair caught", "sleeve caught", "hand is stuck", "trapped"],
+    "x_dig": ["hit a pipe", "hit a cable", "gas smell", "smells like gas", "water coming out of the ground", "wire in the ground", "something metal in the ground"],
+    "x_hurt": ["cut my hand", "bleeding", "blood", "injured", "hit in the eye", "something in my eye", "burnt my finger", "it hurts", "accident", "ambulance"],
+    "x_spring": ["spring snapped", "spring broke", "spring flew off", "spring fell off"],
+    "x_rope": ["rope tight cant get the dart out", "line under tension", "dart stuck in the ground"],
+    # print
+    "pl1": ["warped", "warping", "corner peeling up", "edges curling", "bent print", "not flat", "came off the plate"],
+    "pf1": ["spaghetti", "stringy mess", "knocked over", "fell over printing", "printing in the air", "came loose while printing"],
+    "m_fit": ["parts dont fit", "doesnt go in", "wont go together", "too big", "too small", "wont close"],
+    "pg1": ["too tight", "too loose", "wont slide on", "hole too small"],
+    "ps1": ["supports stuck", "cant remove supports", "support material"],
+    "pb1": ["black filament bad", "carbon stringing", "ppa cf", "popping noise printing", "rough black print"],
+    "pt1": ["tpu jam", "tpu stringing", "rubber filament stuck", "flexible filament"],
+    "pw1": ["too light", "weighs less", "hollow", "not enough plastic", "infill missing"],
+    "pi1": ["insert crooked", "brass thing", "threaded insert", "insert fell out", "soldering iron insert"],
+    "pk1": ["screw keeps spinning", "screw wont tighten", "screw stripped", "stripped thread", "screw hole split", "just spinning screw"],
+    "pn1": ["snapped", "broke off", "broken part", "piece broke", "cracked in half", "can i glue it"],
+    "pz1": ["slicer warning", "yellow warning", "floating cantilever", "wrong print time", "bambu error"],
+    # dart, electronics
+    "f_lid": ["lid wont close", "top wont shut", "cap wont go on", "cover wont close", "cover doesnt fit"],
+    "dk1": ["no light", "nothing comes on", "light is off", "led off", "dead", "no power", "wont turn on", "nothing happens when plugged in", "doesnt turn on"],
+    "du1": ["usb not working", "usb not recognised", "no port", "com port missing", "mac doesnt see it", "not detected"],
+    "dl1": ["upload failed", "arduino error", "wont upload", "compile error", "flash failed", "cant load the code"],
+    "de1": ["serial monitor blank", "nothing in serial", "weird symbols serial", "no text"],
+    "dw1": ["no wifi", "wifi not showing up", "cant see kedge", "cant find the network", "wifi missing"],
+    "dg1": ["website doesnt load", "page wont load", "site not opening", "page keeps disconnecting", "192 168 4 1", "phone loses connection"],
+    "di1": ["ina219", "current sensor missing"], "db1": ["bno085", "gyro missing", "tilt sensor missing", "imu missing"],
+    "dx1": ["says upside down", "says its tipped over but it isnt", "wrong orientation", "thinks it is on its back"],
+    "m_nomot": ["motor not moving", "motor not working", "motor dead", "motor doesnt spin", "drill not spinning", "drill doesnt turn"],
+    "m_wrong": ["motor backwards", "spins the wrong way", "turns backwards", "wrong direction"],
+    "ds1": ["motor stops early", "motor cuts out", "stops after a second"],
+    "dr1": ["keeps restarting", "reboots", "resets when motor starts", "turns off when motor runs"],
+    "sb1": ["battery warm", "battery hot", "battery heating up"], "sc1": ["wont charge", "not charging", "charger red", "charger error", "charger blinking", "charging problem"],
+    "dv1": ["low battery", "battery empty", "battery flat", "battery dies fast", "voltage low"],
+    "dh1": ["chip hot", "board hot", "xiao hot", "processor hot"], "sh1": ["something hot", "smells weird", "hot part", "burnt smell electronics"],
+    "sz1": ["short circuit", "short", "beeps everywhere", "multimeter beeps"], "d51": ["5 volts wrong", "converter wrong voltage", "buck converter", "not 5v"],
+    "m_word": ["error on the page", "error message dart", "fault code", "red text on the page", "capital letters error"],
+    # dart, mechanics
+    ("The leg is stuck", "ml1"): ["leg wont move", "leg jammed", "leg doesnt come out"], "mk1": ["leg loose", "leg flops", "leg floppy", "leg spins freely"],
+    "mw1": ["drill crooked", "drill wobbly", "drill shaking", "drill bent"], "mo1": ["drill fell off", "drill comes off", "drill loose"], "mc1": ["drill hits the body", "drill scrapes", "drill rubbing"],
+    "ma1": ["arm stuck", "arms wont open", "arm doesnt move", "arm wont fold"], "mh1": ["arm hanging", "arm lower than the other", "arm droops", "arms not even"],
+    "mr1": ["rope stuck in the dart", "cable jammed", "rope wont go through", "string wont go through the hole", "rope jammed", "thread the rope", "tangled rope"], "mn1": ["nose fell off", "squishy tip drops off", "soft tip falls off", "tip cover off", "rubber nose loose"], "mt1": ["rattling", "loose bit inside", "makes a noise when shaken", "clicking noise"],
+    # launcher
+    "L1": ["gear doesnt catch", "gear misses the sled", "crank turns but sled doesnt move", "sled doesnt move"], "le_s": ["shot by itself", "went off early", "fired too soon", "misfire", "launched on its own"],
+    "L3": ["sled goes back", "wont stay back", "slides forward again", "doesnt lock", "brake not holding"], "lf_s": ["pressed fire nothing happened", "wont shoot", "wont fire", "didnt launch", "doesnt launch", "fire button does nothing"],
+    "L4": ["sled hard to move", "sled sticks", "rail tight", "rail rough"], "L5": ["safety pin wont go in", "pin wont go in", "red pin", "red stick doesnt fit", "safety bar"],
+    "L6": ["winch not turning", "winch doesnt pull", "winch wont grab", "spool doesnt turn"], "L7": ["winch wont let go", "cant pull rope out", "drum stuck", "spool stuck", "winch locked"], "L8": ["winch slips", "winch cant lift", "bottle drops", "rope slides back down"],
+    "L9": ["rope tangled on the spool", "rope mess", "knot on the drum", "rope tangled", "birds nest"], "L10": ["gear skips", "gear skipping", "tooth broke", "teeth broken", "clicking gears"], "L11": ["gears loud", "grinding noise", "gears hard to turn", "horrible noise", "squeaking", "crunching"],
+    "L12": ["just spinning", "spinning but nothing moves", "motor spins nothing happens", "spins freely", "its only spinning"], "L13": ["not far enough", "shot only went", "only flew a bit", "barely went anywhere", "falls short", "misses the target", "flies too far", "bad range"], "L14": ["launcher jumps", "kicks back", "launcher falls over", "recoil", "shakes when it shoots"], "L15": ["launcher cracked", "launcher part white", "white line on the plastic", "crack in the launcher"],
+    "bu1": ["launcher usb not found", "launcher not detected", "arduino launcher no port"], "B2": ["wiper motor hums", "big motor not moving", "motor buzzing", "motor doesnt move"], "B3": ["big motor backwards", "launcher motor wrong direction"], "B4": ["only goes one way", "only turns one direction"], "B5": ["fuse blew", "fuse gone", "blown fuse", "keeps blowing fuses"],
+    "B6": ["motor hot", "driver hot", "motor burning hot"], "B8": ["motor jerks on startup", "motor twitch", "moves when i plug it in"], "B9": ["launcher restarts", "arduino resets"], "B10": ["switch not working", "lever not detected", "button not registering", "limit switch"],
+    "m_ref": ["launcher says no", "launcher error word", "command refused", "not allowed"], "m_flt": ["launcher fault", "launcher error", "fault message"], "V2": ["battery not connected", "battery aint connected", "no battery power launcher"], "U5": ["voltage dropped", "power dropped"], "u_stuck": ["dart stuck coming back", "cant reel it in"], "v_hold": ["still holding"], "v_json": ["command not recognised", "typed it wrong", "unknown command"],
+    # rover computer
+    "j1": ["jetson wont turn on", "nothing comes on", "computer dead", "computer wont start", "jetson no power", "jetson black screen", "computer doesnt boot"], "j2": ["computer shuts off", "computer dies when motor runs", "jetson turns off"], "j3": ["jetson cant find launcher", "base not connected"], "j4": ["jetson cant reach the dart", "dart not connected"],
+    "j5": ["page not on my phone", "phone cant open it", "website not loading phone", "address doesnt work"], "j6": ["static", "snow on the screen", "white noise video", "no video from dart"], "j7": ["screen is black dart", "blue screen", "no video dart"], "j8": ["rover cam black", "camera already in use", "webcam not working", "screen is black"],
+    "j9": ["no internet", "wifi gone jetson"], "j10": ["permission denied", "port in use", "address already in use", "access denied"], ("The page says: GO AND LOOK AT THE LAUNCHER", "v_sw_s"): ["go and look"],
+    # garden with the dart
+    ("The dart did not stand up", "gu1"): ["lying on its side", "dart fell over", "dart toppled", "dart upside down", "dart on its back", "wont stand up", "fell on its side", "cant flip itself"], ("It stands, but the drills did not bite", "gb1"): ["drills dont dig", "drills just spin on top", "not digging in", "tail in the air"],
+    ("A drill does not go into the ground", "gbt"): ["wont go in the ground", "wont dig", "ground too hard", "cant get it into the soil"], "ga1": ["not holding", "anchor not holding", "says anchored but moves", "pulls straight out", "it just drags"], "gs_1": ["pulled out", "slid out", "just slid out", "ripped out", "anchor slipped", "came out when we pulled", "doesnt hold"],
+    "gn1": ["landed and nothing", "just lies there", "does nothing after landing", "doesnt do anything"], "g_norel": ["wont let go", "wont release", "cant get the dart out", "stuck in the ground"], "gd1": ["arms half way", "arms not down", "arms not fully open"], "gt_s": ["rover tipping", "wheels off the ground", "rover flips"], "gr_s": ["rope caught", "line snagged", "string stuck on a branch", "rope stuck on something", "cable stuck"], "gw1": ["lost connection", "page disappeared", "wifi dropped outside"],
+    # small tests
+    ("The drill skates away over the ground", "sd1"): ["drill slides around", "drill slips", "skids", "wont stay in one place", "keeps sliding away"], ("The drill only scratches, it does not go in", "sd1"): ["only scratches", "wont go in", "drill not going in", "turning and turning nothing happens", "no hole"],
+    "sd_br": ["tip broke", "tip snapped off", "drill broke", "point snapped"], "sd_cl": ["drill clogged", "mud on the drill", "dirt stuck in the drill", "full of dirt", "drill full of clay"], "sd_dir": ["which way to turn", "which way do i twist", "left or right", "clockwise or not", "what direction"],
+    "sp_t1": ["screw just spins", "only spinning", "spins in the ground", "goes round and round", "screw not going in"], "sp_cord": ["string comes off", "cord slipped", "loop came off", "string slides off", "rope came off the stick", "knot came undone"], "sp_o1": ["came straight out", "popped out", "pulled out easily", "no force needed", "comes out too easy"],
+    "sp_wh": ["plastic went white", "white mark", "stick cracked", "stick snapped", "piece broke while pulling", "starting to crack"], "sp_j1": ["number keeps changing", "number wont hold still", "number frozen", "scale stuck", "scale broken", "cant read the scale"], "sp_st": ["hit a rock", "hit something hard", "stones everywhere", "root in the way"],
+    "sp_two": ["different numbers", "we dont agree", "he read something else", "which number is right"], "sp_rain": ["raining", "pissin down", "pissing down", "pouring", "bucketing down", "started raining", "ground got wet", "storm", "thunder"],
+    "st_salt": ["salt clumps", "clumpy salt", "salt lumps", "salt hard", "salt sticking"], "st_cart": ["cart fell over", "wagon falls over", "toy cart crooked", "little cart tips", "cart wont stand"], "st_sc1": ["scoop doesnt dig", "scoop slides", "scoop stays on top"], "st_th": ["thread stuck", "thread came off", "cup fell", "it went too fast"],
+    "ss_w1": ["sand too wet", "wet beach", "damp sand", "sand sticks together"], "ss_l1": ["wheels spin but should be locked", "lock doesnt hold", "pins fell out", "wheel lock broken"], "ss_max": ["scale maxed out", "too heavy for the scale", "scale at the limit", "cant pull any harder", "reached 15 kg"], "ss_tip": ["cart flips", "wagon falls over", "cart tipping", "bottles fell off", "cart fell over"], "ss_sl": ["scoop skims", "scoop doesnt dig in sand"],
+    "sr_open": ["open as project", "import geometry", "which button in bambu", "bambu popup", "file wont open"], "sr_lay": ["wont stick", "not sticking", "first layer bad", "bed adhesion", "comes off the plate", "lines not sticking"], "sr_fall": ["plough fell", "tall piece fell over", "wobbly print"], "sr_brim": ["cant get the edge off", "extra bit round the bottom", "skirt stuck", "remove the brim", "thin plastic round the edge"],
+    "sr_time": ["takes way longer", "print takes too long", "wrong weight", "too many hours", "time different"],
+    "sc_no": ["black screen camera", "no camera", "webcam black", "camera not working", "camera not found", "screen is black"], "sc_wr": ["wrong cam", "wrong camera", "shows my laptop camera", "other camera"], "sc_dk": ["too dark", "not bright enough", "bright enuf", "cannot tell", "cant see anything", "grey screen"], "sc_r1": ["keeps saying stuck", "says stuck but im moving", "red screen"], "sc_gu": ["give up", "gave up"], "sc_dig": ["digging in", "orange screen"], "sc_ck": ["game wont start", "program wont open", "python error", "crashes", "module not found", "command not found", "terminal error"],
+    # the plastic dart in one evening
+    "ev_s1": ["supports deep inside", "cant reach the support", "support stuck in the hole", "cant get the gunk out of the hole", "crap inside the body"], "ev_b1": ["insert too big", "insert too wide", "brass wont go in", "brass thingy too fat", "melted it crooked"],
+    "ev_k": ["cap broke", "cap snapped", "tongue snapped", "tab broke off", "little tab snapped", "broke the lid", "leg snapped", "arm snapped", "thing snapped"], "ev_l1": ["mixed up left and right", "left right swapped", "wrong side", "which one is left", "which drill goes where"],
+    "ev_c1": ["paperclip wont go in", "wire doesnt fit", "wire doesnt fit through the hole", "wire wont go in", "clip wont go through", "paperclip stuck", "paper clip"], "ev_g1": ["leg jammed", "leg wont swing", "leg stuck", "leg wont move"], "ev_t1": ["everything is tight",  "everything too tight", "wont slide in", "too tight", "tray stuck", "tray wont go in", "cover wont go on", "parts dont fit"],
+    "ev_e1": ["drill hits the corner", "drill scrapes the body"], "ev_d1": ["lid wont close", "lid wont go down", "top wont shut"], "ev_r1": ["shaft falls out", "round bit keeps falling out", "shaft slides out"],
+    # the small screw, tonight's print
+    "fs_d1": ["screw wont go deeper", "screw stops going in", "small screw stuck halfway", "screw not going down"], "fs_k": ["key wont fit", "key doesnt fit on the screw", "slot too small"], "fs_st": ["key stuck", "allen key jammed", "key wont come off", "cant get the key off"], "fs_w": ["line wraps round", "string wraps round the screw", "string winding up"],
+    "fs_h": ["screw too hard to turn", "takes too much force", "really stiff to turn"], "fs_o": ["screw came right out", "screw doesnt hold", "screw pulled out easy"], "fs_r": ["screw hit a stone", "rock under the screw"], "fs_b": ["screw snapped", "screw broke", "red screw bent", "screw cracked"],
+    "rp_rim": ["edge lifting", "wont stay on the plate", "brim lifting", "brim curling up", "corner lifting while printing"], "rp_sp": ["spaghetti", "strings everywhere", "messy threads", "stringing"], "rp_skip": ["one piece fell over", "piece fell off the plate", "one of them came loose", "skip object", "it fell over while printing"], "rp_step": ["layers shifted", "layer shift", "print moved sideways", "looks offset"], "rp_tip": ["broke the tip taking off the brim", "tip came off with the brim", "point broke off"],
+    "e2_co": ["drill still catches", "still hits the corner"], "e2_hx": ["hex piece falls out", "hex wont stay in", "six sided bit loose", "hex too loose"], "e2_cv": ["cover rattles", "cover loose", "tray rattles", "cover stiff"], "e2_ar": ["arm wobbles", "arm too loose", "arm wobbly", "arm has play"], "e2_dr": ["drill came off", "drill pops off", "drill pulled off"],
+    "e2_pt": ["arms uneven", "one drill lower", "points not level", "not the same height"], "e2_wt": ["dart too light", "weighs too little"], "e2_rp": ["cracking sound", "cracked when i pulled the rope", "rope post broke"],
+}
+
+# Words that mean the same thing for the search. One line = one group. Each word stands for all others in its line.
+SAME = """
+insert brass gold golden metal
+paperclip clip wire pin
+leg kickstand flap foot
+drill screw spinny auger spiral corkscrew
+shaft rod axle pole tube
+hex hexagon hexagonal sided six
+key handle turny wrench tool spanner
+rope string line cord thread cable
+lid top roof
+cover shell panel case
+cap end hinge
+tray shelf slide drawer
+support supports gunk crap filler scaffolding
+rim brim skirt edge border
+tight tite stiff squeeze jammed stuck jam jams sticks
+loose floppy wobbly wobble wobbles wobbling wiggle wiggly wiggles rattles play
+broke broken snapped snap snaps cracked crack cracks bust busted shattered ruined
+spin spins spinning turns turn rotates rotating rotate twist
+hot warm burning boiling heating
+dead died dark blank
+noise sound noisy loud squeak grinding crunching clicking
+fell fall falls falling tipped tips toppled topples flipped flips knocked
+slides slide slips slip slipped skates sliding skids moved
+phone mobile iphone android
+wifi network internet wlan
+computer jetson pc laptop
+camera cam webcam video picture
+battery lipo cell cells pack
+motor engine servo
+rover car buggy vehicle robot
+cart wagon trolley
+stone rock pebble root
+ground soil dirt grass lawn earth mud garden
+sand beach
+scale scales
+plastic filament pla
+print printing printed printer
+plate bed
+spaghetti spagetti stringy threads strings hairs
+white pale
+raining rain storm wet soaked
+fire flames smoke smoking burnt
+hurt hurts bleeding blood injured cut
+shoot shot fire fires launch launched shooting
+sled slider carriage sledge
+gear gears cog cogs tooth teeth
+winch reel spool drum
+deeper further down
+light led leds lights lamp
+swapped mixed wrong backwards reversed
+number numbers reading
+uneven crooked level height
+"""

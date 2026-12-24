@@ -48,6 +48,18 @@
 
 **Rule for everybody:** `docs/build/test_settings_inside.py` opens every print file that a sheet names and fails when no settings are inside. `settings_inside_old.txt` lists the old ones; it may only get shorter.
 
+## Older files that now have their settings
+
+54 files, `old_files.py`, results in `old_files.json`: dart round 10, class pack, sled clamp, drill ends, plug key, the launcher's step files and the launcher's plates. The text of every shape is the same before and after (hash). Real Bambu Studio: every solid part comes out solid, everything inside the bed. 50 pass the project's strict check. The other four:
+
+| File | Remark | Why it may stay |
+|---|---|---|
+| dart fit test | three ledges of the small hook get no support | 2.5 mm deep, 4 mm above the plate. Look at them, do not worry |
+| dart test build, strong black parts | one place in a drill leg gets no support | the dart's own table names these small inner ledges, the printer spans them. Both still wait |
+| launcher fit test, PLA | the strap's brim is 83 % there, the rule says 85 | the brim of its neighbour lies in the rest |
+
+Two notes. Under the dart's frame only 30 % of the brim is there, because the supports stand in its place. And the papers of the dart name times and grams from another slicing program: 9 h 20 and 145 g, Bambu Studio says 6 h 47 and 128 g. That is within or just over the quarter that the student may be off: 27 % in time.
+
 ## How far the top moves when the nozzle pushes with 3 N
 
 Long screws 9.9 mm, thin drill end 1.0 to 1.1, other drill ends 0.3 to 0.7, small scoop 0.6, dart drill on the garden plate 0.6, middle scoop 0.4. Launcher parts at most 0.11.

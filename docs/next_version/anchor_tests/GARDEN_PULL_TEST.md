@@ -21,7 +21,7 @@
 
 ## 2. You need
 
-Luggage scale, two phones (one films, one ticks), power bank. **Cord: your 1 mm line, or a cord of which 2 m get less than 2 cm longer at 5 kg. No nylon, no elastic**, they store a dangerous jump. How to make the loops: picture in GARDEN_DAY.pdf. A small towel to hang over the cord. Screwdriver up to 8 mm thick as a handle, hammer, block of wood, spade, old knife, ruler, board with a mark every centimetre, nail 3 x 75 mm, sticks to mark holes and lanes, tall jar, 2 litres of water and a bag, slips, cup, die, tape, pens, pencil, the form. Safety glasses, gloves, closed shoes, hat, drinking water.
+Luggage scale, two phones (one films, one ticks), power bank. **Cord: your 1 mm line, or a cord of which 2 m get less than 2 cm longer at 5 kg. No nylon, no elastic**, they store a dangerous jump. How to make the loops: picture in GARDEN_DAY.pdf. A small towel to hang over the cord. Screwdriver up to 8 mm thick as a handle, hammer, block of wood, spade, old knife, ruler, board with a mark every centimetre, nail 3 x 75 mm, twigs to mark holes and lanes, tall jar, 2 litres of water and a bag, slips, cup, die, tape, pens, pencil, the form. Safety glasses, gloves, closed shoes, hat, drinking water.
 
 **Check the scale:** hang up 2 litres of water in a bag, it should show about 2.0 kg. Lift the bag a little: the number must fall. It stays? Switch the hold function off. Then lay the scale flat and set it to zero.
 
@@ -44,39 +44,39 @@ Luggage scale, two phones (one films, one ticks), power bank. **Cord: your 1 mm 
 
 ## 4. How to pull
 
-**Sticks and screws.** Push a stick in by hand until it stands alone, upright. Then hammer it down to the ring mark, wood on top. Turn the screws clockwise with the screwdriver through the head, until a pencil just fits under the head (7 mm). Do not wobble or turn back.
+**Sticks and screws.** Push a stick in by hand until it stands upright, then hammer it down to the ring, wood on top. Turn the screws clockwise with the screwdriver through the head, until a pencil just fits under the head (7 mm). Do not wobble or turn back.
 
 <img src="img/how_upright.png" width="270" alt="A screw in the ground, the cord in its groove, the scale on a board">
 
 **Plate.** Push the spade 8 cm straight down and rock it once. Thread the cord through both holes. Put the plate in, flat against the side you will pull to. Lay the cord in the slit. Tread the gap shut, the same way each time.
 
-<img src="img/how_plate.png" width="270" alt="The plate stands upright in a spade cut, the cord leaves through a narrow slit">
+<img src="img/how_plate.png" width="245" alt="The plate stands upright in a spade cut, the cord leaves through a narrow slit">
 
-**Ploughs.** They need a free lane of 1.5 m. Lay sticks beside it at 5, 60 and 120 cm. The first 60 cm are only for digging in.
+**Ploughs.** They need a free lane of 1.5 m. Lay three twigs beside it at 5, 60 and 120 cm. The first 60 cm are only for digging in.
 
 <img src="img/how_plough.png" width="262" alt="A plough with its point in the ground, pulled level">
 
 **The same speed every time.** Turn on a ticking clock app (60 ticks a minute). Slide the scale along the board, **one centimetre every two ticks**. For the ploughs one centimetre every tick. Never jerk.
 
-**Reading the number.** Film the scale and a slip with the number of the pull, **not the piece**: who reads the film must not know which one it is. Before that one practice pull that does not count, with the piece in the picture. **Two numbers for every piece:** the highest one in the first 5 cm of way, and the highest one between 60 and 120 cm. A stick or screw has come out long before that: then the second number is 0. Take them from the film, the scale's hold function often locks too early.
+**Reading the number.** Film the scale and a slip with the number of the pull, **not the piece**: who reads the film sees no form and does not know which one it is. Before that one practice pull that does not count, with the piece in the picture. **Two numbers for every piece:** the highest one in the first 5 cm of way, and the highest one between 60 and 120 cm. A stick or screw has come out long before that: then the second number is 0. Take them from the film, the scale's hold function can lock too early.
 
 ## 5. In which order, and how many
 
 - **One round = every piece of that list once**, all in the same corner of the garden, in an order drawn by lot, so drying soil or tired arms help no piece. Rounds 1 to 12 with a die: 1 = thick, long, middle; 2 = thick, middle, long; 3 = long, thick, middle; 4 = long, middle, thick; 5 = middle, thick, long; 6 = middle, long, thick. Later rounds: names on slips, from a cup. Always **fresh ground**, 40 cm from any hole and footprint.
 - **Rounds 1 to 12: thick stick, long screw, middle stick.** 36 pulls on two mornings: rounds 1 to 6 on day one, 7 to 12 on day two, about 1.5 hours of pulling each (a guess: 4 to 5 minutes a pull). **Never split a round.** Summer: done by 10. Step by step: GARDEN_DAY.pdf. Question: does the thread count, or only the core?
 - **In rounds 11 and 12 one pull more, "stick in screw hole":** turn the long screw into fresh ground and out again, press the thick stick into that hole, pull.
-- Rounds 13 to 15, if you want them: thick stick and long screw **straight up**, cord through the hole in the head. The screw must win here. **Separate table**, never the one for level pulls.
+- Rounds 13 to 15, if you want them: thick stick and long screw **straight up**, cord through the hole in the head. The screw must win here. A **second form, "straight up" at the top**.
 - **A third day, rounds 16 to 25: long screw, wide screw, thin stick, dart's drill.** 40 pulls. Question: does the long screw hold more than the wide one? Same front, but 8 cm deep against 5.5. **Stop thin stick and drill both at 5 kg**, else the drill can only lose. Only two hours? Rounds 16 to 20, 20 pulls. Decide that before you start.
 - **Have a steel tent peg or a big nail at home (4 to 8 mm thick)?** Hammer it in 8 cm deep, upright, once in each of rounds 16 to 20. Cord right at the ground, **stop at 6 kg**, more can bend it. No peg? Leave it out.
 - **Later, rounds 26 to 30 or more:** plate and ploughs, best in sand.
-- Stone or broken piece: the **whole round** again, new ground, new round number.
+- Stone, or a piece broke: the **whole round** again, new number. Keep both, the film reader decides.
 
 ## 6. Safety, and when to stop
 
 - **Before the day an adult gets the plans of cables and pipes (byda.com.au), asks whose ground it is and shows the place.** An adult is there for every pull above 5 kg.
 - **Glasses on, for everyone.** Towel over the middle of the cord. A piece or a cord that lets go flies along the line. Nobody stands or kneels in line with it: pull from the side of the board. Nobody leans over the piece.
 - Never wrap the cord round your hand. Hold the scale's handle, gloves on.
-- One foot forward, one back, nothing behind you. Pull with the arms, not your weight. Feet away from spade and hammer. Fill all holes.
+- One foot forward, one back, nothing behind you. Pull with the arms, not your weight. Feet away from the spade. Fill all holes.
 - **Stop the pull** at the number on the piece, when plastic cracks or turns white, or when the cord frays. Write "limit" or "broke". **After every pull wipe the piece and look 3 to 4 cm under the ring: a white line means do not use it again.** Rain or thunder: stop the day.
 
 <div class="pb"></div>
@@ -127,9 +127,9 @@ Luggage scale, two phones (one films, one ticks), power bank. **Cord: your 1 mm 
 
 ## 8. From the form to the chart
 
-1. Type the form into a copy of `empty_table.csv` (any spreadsheet, save as CSV). Fill in the column `soil` with your soil.
-2. Run `python3 analyse.py my_pulls.csv`. It needs Python with matplotlib.
-3. You get a chart with prediction and pulls side by side, and a text that says for every piece "inside the predicted range" or "SUMS WRONG". `img/example_INVENTED.png` shows an example with **invented** numbers.
+1. Type the kilos into the phone page `results/ENTER_PULLS.html` (or a copy of `empty_table.csv`) and save the table.
+2. `python3 first_numbers/from_phone.py my_pulls.csv`. It needs Python with matplotlib, scipy and Pillow. Then open the result page it names.
+3. You get a table, a figure, what was left out and why, and the sentences you may write (SENTENCES.pdf). For the other pieces: `analyse.py`.
 
 **No computer? EVENING_CHART.pdf:** one page, a pencil dot for every pull, our guesses behind it in grey.
 

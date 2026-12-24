@@ -1,5 +1,5 @@
 const $ = id => document.getElementById(id), KEY = "garden_pulls_v1", names = Object.keys(ALL);
-let S = {n: 0, rows: [], soil: "settled soil", set: ["thick stick", "long screw"], way: "level"}, real = null, end = "out", editing = null, sure = "", kept = "wait";
+let S = {n: 0, rows: [], soil: "settled soil", set: ["thick stick", "long screw", "middle stick"], way: "level"}, real = null, end = "out", editing = null, sure = "", kept = "wait";
 // The pulls are kept twice, in localStorage and in IndexedDB. Reason: after some reloads of a file on the phone localStorage says "empty" for the whole visit,
 // although the numbers are there (seen in 1 of 5 to 1 of 10 fast reloads, browser_test.js). So: read both, take the newer one (n counts the saves), and NEVER write at the start.
 const openDb = () => new Promise((y, n) => { const q = indexedDB.open(KEY, 1); q.onupgradeneeded = () => q.result.createObjectStore("s"); q.onsuccess = () => y(q.result); q.onerror = q.onblocked = () => n(q.error); });
@@ -60,6 +60,7 @@ function doubt(r) {                                               // allowed, bu
 }
 $("f").onsubmit = e => {
   e.preventDefault(); if (!document.body.dataset.ready) return; const t = id => $(id).value.trim(), piece = $("piece").value, r = {way: S.way, soil: sand() ? "dry sand" : editing ? editing.soil : S.soil, round: t("round"), piece, kg_first_5cm: t("kg").replace(",", "."), kg_60_to_120cm: sand() && turned(piece) ? "" : sand() || late(piece) && S.way === "level" ? t("late").replace(",", ".") : end === "out" && t("kg") ? "0" : "", end, note: t("note")}; if (real) r.note = "INVENTED " + r.note.replace(/^INVENTED ?/, "");
+  const now = new Date(); r.typed = editing && editing.typed || `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
   const w = sand() ? wrongSand(r, part("sand").filter(o => o !== editing)) : wrong(r, parsed(S.way, editing)); if (w) { say(w[0].toUpperCase() + w.slice(1) + ".", true); return; }
   const d = doubt(r), k = JSON.stringify([r.round, r.piece, r.kg_first_5cm, r.kg_60_to_120cm, r.end]); if (d && sure !== k) { sure = k; say(d + " A typing mistake? Correct it. Is it right? Press save again."); return; }
   delete r.ok; if (editing) S.rows[S.rows.indexOf(editing)] = r; else S.rows.push(r); keep(); fresh(); say(""); $("kg").focus({preventScroll: true});
@@ -83,7 +84,9 @@ function result() {
 $("rs").onchange = () => { auto = true; result(); }; $("rp").onchange = () => { auto = false; result(); };
 const pre = () => flagged() ? "INVENTED_" : "";
 function give(blob, name) { const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 20000); }
-const table = way => (flagged() ? "# INVENTED DATA, NOT A MEASUREMENT\n" : "") + (way === "sand" && S.push ? `# helper_push_kg=${S.push}\n` : "") + writeCsv(part(way));
+// the day on which each round was typed stands in a line above the garden table: the result needs to know which rounds belong to day one and which to day two
+const typed = () => { const D = {}; part("level").forEach(r => { if (r.typed) (D[r.typed] = D[r.typed] || new Set()).add(+r.round); }); const k = Object.keys(D).sort(); return k.length ? `# typed on ${k.map(d => `${d} rounds ${[...D[d]].sort((a, b) => a - b).join(" ")}`).join("; ")}\n` : ""; };
+const table = way => (flagged() ? "# INVENTED DATA, NOT A MEASUREMENT\n" : "") + (way === "sand" && S.push ? `# helper_push_kg=${S.push}\n` : "") + (way === "level" ? typed() : "") + writeCsv(part(way));
 // the pulls are safe only when they have left the phone: remember which ones were saved or copied last
 const mark = () => JSON.stringify(S.rows).length + ":" + S.rows.length + (S.push ? ":" + S.push : ""), safe = () => { if (real) return; S.safe = mark(); keep(); };
 $("csv").onclick = () => { give(new Blob([table("level")], {type: "text/csv"}), pre() + "my_pulls.csv"); safe(); }; $("csvsand").onclick = () => { give(new Blob([table("sand")], {type: "text/csv"}), pre() + "sand_short.csv"); safe(); }; $("csvup").onclick = () => give(new Blob([table("up")], {type: "text/csv"}), pre() + "my_pulls_up.csv");

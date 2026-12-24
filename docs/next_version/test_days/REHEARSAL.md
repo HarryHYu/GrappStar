@@ -22,7 +22,25 @@
 
 Pens, pencil (for the 7 mm gap), 2 litres of water and a bag for the scale check, tape, a second phone or clock for the ticks, power bank, free space on the phone, drinking water and hat in the garden, plasters, a towel for the cord, spares, a hard board under the form, sticks to mark the places. All are on the two pages now.
 
+## One plan for the sand, 24 December 2026, before any pull
+
+Four papers lay side by side: SAND_DAY, page 2 of the wheel test, WINCH_RESCUE and a page "who holds what".
+
+| Asked twice, or dropped | Now |
+|---|---|
+| Highest pull and pull at the end, 5 kg cart, locked and free: SAND_DAY (5 rounds) and wheel test page 2 (8 rounds) | SAND_DAY only, 5 rounds. The guesses of both stay in `WHEEL_TEST.md` and on page 2 of its sheet |
+| Pins: SAND_DAY said out before digging, the wheel test said in, then out | in while digging, for both kinds |
+| Locked wheels, winch and hand | by hand only. The winch pulls the cart with free wheels |
+| Winch against screw or scoop as anchor | dropped from this day |
+| "Who holds what" and the winch's sheet | one sheet, two sides: `WINCH_RESCUE.pdf` |
+| How to pull, on the plan and on the sheets | on the sheets only |
+
+**In the hand: two sheets.** Page 1 of `SAND_DAY.pdf` and `WINCH_RESCUE.pdf`. Scoop and winch do not fit into the same morning.
+
 ## Still open
+
+- Added later: a fourth kind of pull, wheels turned by hand with sticks. It is in the plan of the sand day (20 pulls, almost 4 hours). The table above speaks of the 15 pulls before.
+- The garden page now belongs to the owner of the garden test, who planned it again with a third piece on two mornings. The finds above are the ones of the first plan.
 
 - `ONE_MORNING` (the garden form) has no line for the scale check, the jar and the thumb test. For now they go to the top and the back of the page.
 - 30 places, 40 cm apart, and the board beside each: 3 x 3 m is tight. 4 x 4 m is easier, but then watering takes 160 litres.

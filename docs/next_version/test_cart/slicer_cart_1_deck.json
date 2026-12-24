@@ -14,8 +14,8 @@
  "warnings": [],
  "log": [],
  "moved_in_program_mm": 0.0,
- "time_h": 3.63,
- "grams": 136.12,
+ "time_h": 3.62,
+ "grams": 135.82,
  "filament": "PLA",
  "printer": "Bambu Lab X2D",
  "nozzle": "1",
@@ -35,11 +35,11 @@
   "curr_bed_type": "Textured PEI Plate"
  },
  "filled": {
-  "deck": 0.991
+  "deck": 0.99
  },
  "supports": {},
  "on_the_plate_mm2": {
-  "deck": 18239.0
+  "deck": 18238.8
  },
  "brim": {},
  "notes": [],

@@ -9,34 +9,40 @@ def g(f, pattern):
     m = re.search(pattern, T(f), re.S | re.M)
     if not m: sys.exit(f"make_short: {f} has no text like {pattern!r} any more")
     return m.group(1) if m.lastindex == 1 else m.groups()
-SOIL, SUM2, GROUND, SYS, WHEEL = "kedge/soil/SOIL_CHECK.md", "docs/review/second_sums.md", "kedge/sim_righting/ground_check/REPORT.md", "docs/next_version/SYSTEM_SUM.md", "docs/next_version/wheel_test/WHEEL_TEST.md"
+SOIL, SUM2, GROUND, SYS, SAND = "kedge/soil/SOIL_CHECK.md", "docs/review/second_sums.md", "kedge/sim_righting/ground_check/REPORT.md", "docs/next_version/SYSTEM_SUM.md", "docs/next_version/which_ground/SAND_DAY.md"
 def facts():
     A = {r["name"]: r for r in csv.DictReader(open(P("docs/report/paper/anchors_table.csv")))}; d = json.load(open(P("base/out/d51/physics/d51_physics.json"))); f = {}
     f["loam"], f["sand"] = (g(SOIL, rf"\| {k} \| \*\*(\d+) N\*\* \| (\d+) to (\d+) N") for k in ("Settled moist loam", "Dry sand"))
     f["stake"], f["stake_loam"], f["plough"] = A["Tent stake, sandy soil"], A["Tent stake, loam"], A["Thrown plough"]
-    f["locked"], f["turning"] = g(SYS, r"For blocked wheels: (\d\.\d) \((\d\.\d) to (\d\.\d)\) at 5 kg"), g(SYS, r"turn slowly: (\d\.\d) times the weight\. That is judgement \((\d) to (\d\.\d)\)")
+    # what the cart needs, in kg on the scale, best, lowest, highest: the numbers of the sheet that is taken to the sand
+    f["locked"], f["free"] = g(SAND, r"\*\*locked\*\*, printed cart [^|]*\| \*\*(\d) \((\d) to (\d+\.\d)\)"), g(SAND, r"Wheels \*\*free\*\* \| \*\*(\d\.\d) \((\d\.\d) to (\d\.\d)\)")
+    f["turned"], f["scoop140"] = g(SAND, r"with the push added \*\*(\d\.\d) kg \((\d\.\d) to (\d\.\d)\)"), g(SAND, r"\| Scoop, 60 to 120 cm \| \*\*(\d\.\d) ")
+    f["way"] = json.load(open(P("docs/next_version/which_way/one_rule.json")))
     f["scoop"] = g(SYS, r"I take \*\*about (\d+) N\. The whole range is (\d+) to (\d+):\*\*"); f["d"] = d; return f
 def check(md):
     f = facts(); d = f["d"]; mm, N = g(SUM2, r"at most (\d+) mm and (\d+\.\d) N") if re.search(r"at most (\d+) mm and (\d+\.\d) N", T(SUM2)) else g("docs/learn/KNOW_YOUR_MACHINE.md", r"at most (\d+) mm and (\d+\.\d) N")
     old = g(GROUND, r"\| 10, 12 and 15 degrees \| (\d+) of (\d+)[^|]*\| (\d+) of (\d+)"); bump = g(GROUND, r"\| bumps 20 mm \(dug bed\) \| \d+ of \d+ \| (\d+) of (\d+)"); CASES = "docs/next_version/who_gets_stuck/CASES.md"
-    table, out = g(WHEEL, r"\| Blocked \|[^|]*= (\d+) g in the cup \|[^|]*= (\d\.\d) kg"), g(WHEEL, r"\| Turning freely \|[^|]*= (\d+) g in the cup \|[^|]*= (\d\.\d) kg")
+    share = lambda k: float(f[k][0]) / float(f["locked"][0]); w = f["way"]["rover 3"]; none = [f["way"][f"rover {k}"][3] for k in (3, 5, 10, 20)]
+    PAGE = "docs/next_version/which_way/make_page.py"; shallow = g(PAGE, r"We guess (\d to \d) cm"); door_wheels = g(PAGE, r"turned by hand need under <b>half the weight</b>: (\d\.\d) kg"); door_scoop = g(PAGE, r"Scoop under <b>(\d\.\d) kg</b>"); push = g(PAGE, r"rover, (0\.9) for 3 kg")
     say = [f"about {f['loam'][0]} N in settled garden soil, and only about {f['sand'][0]} N in dry sand", f"no further than {mm} millimetres, and no harder than {N} N", f"gave {7 + .125 * float(mm):.1f} N at {mm} millimetres",
            f"store {d['at_34']['energy_j']:.1f} joules, not {g(SUM2, r'Energy, one / three springs .*? 6.0 / (.{4}) J')}", f"flies {d['at_34']['range_m']:.1f} metres, not {g(SUM2, r'Distance, stated springs [^/]*/[^/]*/ (.{3}) m')}",
            f"only after {old[0]} of {old[1]} landings", f"Now it is {old[2]} of {old[3]}", {.75: "one of four landings still fails"}[int(bump[0]) / int(bump[1])],
            f"it held **{float(f['plough']['force_N']):.0f} N** on average", f"tent stake of {1000 * float(f['stake']['own_mass_kg']):.0f} grams", f"held **{float(f['stake']['force_N']):.0f} N** in sandy soil and {float(f['stake_loam']['force_N']):.0f} N",
            "%s to %s of it" % g("docs/next_version/which_ground/WHICH_GROUND.md", r"needed (0\.84) to (0\.97) times|(?:cost\*? )(\d+) to (\d+) %")[:2] if re.search(r"needed 0\.84 to 0\.97 times", T("docs/next_version/which_ground/WHICH_GROUND.md")) else "%s to %s of it" % g("docs/next_version/which_ground/SAND_DAY.md", r"needed (0\.84) to (0\.97) times"),
            f"We read {g(CASES, r'^# Who has the problem. (.d+) robots'.replace('.d+', chr(92) + 'd+'))} public reports. Only {g(CASES, r'loose soil . (.d+) .'.replace('.d+', chr(92) + 'd+'))} of those", "Our anchor would have helped none of the 25" if "None of the 25 fits our anchor" in T(CASES) else "?",
-           f"it holds about {f['scoop'][0]} N", "about one turn of its wheels" if "about one turn or less" in T("docs/next_version/who_gets_stuck/point_of_no_return/POINT_OF_NO_RETURN.md") else "?", f"| {table[0]} grams |", f"| {table[1]} kilograms |", f"| {out[0]} grams |", f"| {out[1]} kilograms |",
-           "may need only a quarter as much" if .2 <= float(f["turning"][0]) / float(f["locked"][0]) <= .3 else "?", "0 to 2 of 3 tries" if re.search(r"Ordinary ground\*\* \| 150 g .*?\| 0 to 2 of 3 \|", T("docs/next_version/drill_bite/BITE_TEST.md")) else "?",
+           f"it holds about {f['scoop'][0]} N", "about one turn of its wheels" if "about one turn or less" in T("docs/next_version/who_gets_stuck/point_of_no_return/POINT_OF_NO_RETURN.md") else "?", f"locked wheels | {float(f['locked'][0]):.1f} kilograms |", f"wheels free | {f['free'][0]} kilograms |", f"turns the wheels | {f['turned'][0]} kilograms |", f"in the same sand | {f['scoop140']} kilograms |",
+           f"gets it only {shallow} centimetres deep", f"| {shallow} cm |", f"robot can, {push} kilograms", f"In {w[3]:.0f} of 100 imagined places no machine of ours is worth building, in {w[1] + w[2]:.0f} it is the scoop, in {w[0]:.0f} the screw",
+           "For heavier robots it looks worse" if none == sorted(none) else "?", "need half the weight of the cart" if float(door_wheels) == 2.5 else "?", f"holds less than {door_scoop} kilograms",
+           "it may need a bit more than half as much" if .5 < share("free") <= .6 else "?", "about a third" if .28 <= share("turned") <= .38 else "?", "0 to 2 of 3 tries" if re.search(r"Ordinary ground\*\* \| 150 g .*?\| 0 to 2 of 3 \|", T("docs/next_version/drill_bite/BITE_TEST.md")) else "?",
            "nine more mistakes" if len(re.findall(r"^\|", T("docs/report/GrappStar_Report.md").split("| We said |")[1].split("\n\n")[0], re.M)) - 1 == 12 else "?"]
     bad = [q for q in say if q not in md]; [print("ERROR: the files now say this, the short report does not:", q) for q in bad]; print(f"short report: {len(say) - len(bad)} of {len(say)} sentences agree with the files"); return not bad
 def figure():
     import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt; from matplotlib import font_manager as fm
     for n in ("Regular", "Bold"): fm.fontManager.addfont(f"/usr/share/fonts/truetype/liberation/LiberationSans-{n}.ttf")
-    plt.rcParams.update({"font.family": "Liberation Sans", "font.size": 10.5}); f = facts(); v = lambda t: [float(x) for x in t]; w = 5 * G
-    rows = [("NEEDED", None, 0), ("wheels blocked", [w * x for x in v(f["locked"])], 0), ("wheels turning slowly", [w * x for x in v(f["turning"])], 0), ("HOLDS", None, 0), ("our dart", v(f["sand"]), 0), ("our light scoop", v(f["scoop"]), 0),
+    plt.rcParams.update({"font.family": "Liberation Sans", "font.size": 10.5}); f = facts(); v = lambda t: [float(x) for x in t]
+    rows = [("NEEDED", None, 0), ("wheels locked", [G * x for x in v(f["locked"])], 0), ("wheels free", [G * x for x in v(f["free"])], 0), ("wheels turned slowly", [G * x for x in v(f["turned"])], 0), ("HOLDS", None, 0), ("our dart", v(f["sand"]), 0), ("our scoop to throw", v(f["scoop"]), 0),
             ("plough thrown by others", [float(f["plough"][k]) for k in ("force_N", "low_N", "high_N")], 1), ("tent stake, by hand*", [float(f["stake"]["force_N"])] * 3, 1)]
-    fig, a = plt.subplots(figsize=(6.9, 3.05)); y = 0
+    fig, a = plt.subplots(figsize=(6.9, 3.0)); y = 0
     for n, q, m in rows:
         if q is None: a.text(-2, y, n, fontweight="bold", ha="right", va="center"); y -= .85; continue
         a.plot(q[1:], [y, y], color=".72", lw=8, solid_capstyle="butt", zorder=1); a.plot([q[0]], [y], "o", ms=9, color="black", mfc="black" if m else "white", mew=1.6, zorder=3); a.text(-2, y, n, ha="right", va="center"); a.text(max(q) + 3, y, f"{q[0]:.0f} N", va="center"); y -= .85
@@ -45,7 +51,7 @@ def figure():
     a.text(130, .0, "* in sandy soil, 23 cm deep", ha="right", va="center", fontsize=9); fig.subplots_adjust(left=.27, right=.985, top=.99, bottom=.16); fig.savefig(os.path.join(H, "fig_short.png"), dpi=220); plt.close(fig)
 def pictures():
     from PIL import Image
-    for src, name, box, width in (("docs/media/rover_shot.jpg", "pic_shot.jpg", (.0, .12, .86, .9), 1700), ("docs/media/dart_studio.jpg", "pic_dart.jpg", (.09, .1, .88, .84), 1000), ("docs/next_version/wheel_test/img/cart.png", "pic_cart.jpg", (0, 0, .505, .9), 740)):
+    for src, name, box, width in (("docs/media/rover_shot.jpg", "pic_shot.jpg", (.0, .12, .86, .9), 1700), ("docs/media/dart_studio.jpg", "pic_dart.jpg", (.09, .1, .88, .84), 1000), ("docs/next_version/test_cart/img/cart.png", "pic_cart.jpg", (0, .1, .515, .98), 865)):
         im = Image.open(P(src)).convert("RGB"); im = im.crop([round(b * s) for b, s in zip(box, im.size * 2)]); im.resize((width, round(im.height * width / im.width)), Image.LANCZOS).save(os.path.join(H, name), quality=88)
 def pdf(md):
     from reportlab import rl_config; rl_config.invariant = 1
@@ -73,7 +79,7 @@ def pdf(md):
             before = [st.pop(-2), st.pop(-1)] if m.group(2) == "fig_short.png" else []          # its heading and first line stay with the figure
             st.append(KeepTogether(before + [img(m.group(2), W), Spacer(1, 3), Paragraph(il(m.group(1)), K)]))
         elif m:                                       # picture on the right, the next block of text on its left
-            w = .40 * W; right = [img(m.group(2), w - 8), Spacer(1, 3), Paragraph(il(m.group(1)), K)]; i += 1
+            w = (.33 if "cart" in m.group(2) else .40) * W; right = [img(m.group(2), w - 8), Spacer(1, 3), Paragraph(il(m.group(1)), K)]; i += 1
             if blocks[i].startswith("|"): st.pop() if False else None; intro = st.pop(); st.append(Table([[intro, right]], colWidths=[W - w, w], style=[("VALIGN", (0, 0), (-1, -1), "TOP"), ("LEFTPADDING", (0, 0), (0, 0), 0), ("RIGHTPADDING", (1, 0), (1, 0), 0)])); st += flow(blocks[i])
             else: st.append(Table([[flow(blocks[i]) + flow(blocks[i + 1]), right]], colWidths=[W - w, w], style=[("VALIGN", (0, 0), (-1, -1), "TOP"), ("LEFTPADDING", (0, 0), (0, 0), 0), ("RIGHTPADDING", (1, 0), (1, 0), 0), ("TOPPADDING", (0, 0), (-1, -1), 0)])); i += 1
         else: st += flow(blocks[i])

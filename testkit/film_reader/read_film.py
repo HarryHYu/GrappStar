@@ -4,7 +4,7 @@
     python3 read_film.py folder --form form.csv              the same with your form: columns slip,soil,round,piece,end,note
     python3 read_film.py folder --compare by_eye.csv         columns film,kg: was the program right? Only after this the table is called my_pulls.csv
 It never guesses. Not sure means "read it yourself", with the reason. Needs opencv (Mac: python3 -m pip install opencv-python), no internet."""
-import argparse, base64, csv, html, json, os, sys
+import argparse, base64, csv, hashlib, html, json, os, re, sys
 import numpy as np
 import cv2
 import board as B
@@ -510,7 +510,7 @@ def table(fn):
 def compare(R, fn):
     """the rule of ten: (allowed?, sentence, lines)"""
     eye = {os.path.basename(r.get("film", "")): number(r.get("kg", "")) for r in table(fn)}
-    both = [(f, eye[f], r) for f, r in R if eye.get(f) is not None]
+    both = [(f, eye[os.path.basename(f)], r) for f, r in R if eye.get(os.path.basename(f)) is not None]
     sure = [(f, e, r) for f, e, r in both if r["sure"]]
     wrong = [f"{f}: by eye {e:.2f}, the program {r['kg']:.2f} kg" for f, e, r in sure if abs(e - r["kg"]) > SAME + 1e-6]
     lines = [f"{len(both)} films read by eye. The program was sure in {len(sure)}, and {len(wrong)} of these were more than {SAME} kg away."] + wrong
@@ -523,8 +523,37 @@ def compare(R, fn):
     return True, "ALLOWED. Still one look at every picture, and every tenth film by eye.", lines
 
 
+def films(path):
+    """(the films of this folder and of the folders in it, what was left out and why). A phone or a Mac puts other things beside them:
+    ._IMG_0412.MOV is no film, "IMG_0412 2.MOV" is the same film copied twice, IMG_E0412.MOV is the one that was cut or changed on the phone"""
+    all_, out, seen, keep = [], [], {}, []
+    for d, sub, F in os.walk(path):
+        sub[:] = sorted(x for x in sub if not x.startswith(".") and x != "curves")
+        all_ += [os.path.relpath(os.path.join(d, f), path) for f in F if f.lower().endswith(FILMS) and not f.startswith(".")]
+    low = {f.lower() for f in all_}
+    for f in sorted(all_, key=lambda f: (os.path.dirname(f), len(os.path.basename(f)), f)):                    # the short name first: the copy has the longer one
+        n, full = os.path.basename(f), os.path.join(path, f)
+        first = os.path.join(os.path.dirname(f), re.sub(r"^IMG_E(?=\d)", "IMG_", n, flags=re.I))
+        if first != f and first.lower() in low:
+            out.append(f"{f}: changed on the phone. I read the film before the change, {os.path.basename(first)}")
+            continue
+        if not os.path.getsize(full):
+            out.append(f"{f}: empty, it did not arrive. Copy it again")
+            continue
+        with open(full, "rb") as h:
+            k = (os.path.getsize(full), hashlib.sha256(h.read(1 << 22)).hexdigest())
+        if k in seen:
+            out.append(f"{f}: the same film as {seen[k]}, read once")
+            continue
+        seen[k] = f
+        keep.append(f)
+    return sorted(keep), out
+
+
 def folder(path, L, form=None, eye=None):
-    names = sorted(f for f in os.listdir(path) if f.lower().endswith(FILMS))
+    names, left = films(path)
+    for x in left:
+        print("Left out: " + x + ".")
     if not names:
         raise SystemExit("There is no film in this folder.")
     rows, R, page = {r.get("slip", ""): r for r in table(form)} if form else {}, [], []
@@ -536,7 +565,7 @@ def folder(path, L, form=None, eye=None):
             r = dict(slip=None, kg=None, way=None, sure=False, why=[str(e)], curve=[], picture=None)
         R.append((f, r))
         print(f"{f}: slip {r['slip'] or '?'}, " + (f"{r['kg']:.2f} kg" if r["sure"] else "READ IT YOURSELF: " + "; ".join(r["why"])), flush=True)
-        with open(os.path.join(path, "curves", os.path.splitext(f)[0] + ".csv"), "w", newline="") as h:
+        with open(os.path.join(path, "curves", os.path.splitext(f)[0].replace(os.sep, "_") + ".csv"), "w", newline="") as h:
             w = csv.writer(h)
             w.writerow(["seconds", "cm", "kg"]), w.writerows([f"{t:.3f}", "" if c is None else c, "" if k is None else k] for t, c, k in r["curve"])
     twice = {r["slip"] for _, r in R if r["slip"] and sum(q["slip"] == r["slip"] for _, q in R) > 1}

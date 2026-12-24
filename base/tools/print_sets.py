@@ -524,7 +524,7 @@ def _stage_md(name, title):
 
 
 GUIDES = [dict(out="HOW_TO_BUILD_2_motor_side.pdf", title="The motor side: print it, build it, try it", foot="The motor side", sets=("drive", "motor"),
-               about="Do this when the launcher works by hand. **The file with \"after motor photos\" in its name waits for the photos of your motor:** the new cover, the drive disc, the loose ring and the check sheet in it are still drawn from guesses. The rest can be printed at any time.",
+               about="Do this when the launcher works by hand, **so only after the police have answered.** **The file with \"after motor photos\" in its name waits for the photos of your motor:** the new cover, the drive disc, the loose ring and the check sheet in it are still drawn from guesses. The rest can be printed at any time.",
                stages=((2, "2_motor", "Part A: the motor on the table"), (5, "5_all_together", "Part B: everything together")))]
 
 

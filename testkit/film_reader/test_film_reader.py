@@ -110,3 +110,16 @@ def test_what_is_written_about_the_trial_is_what_came_out():
     k = sum(r["result"] != "right" for r in said)
     s = open(os.path.join(HERE, "RESULTS.md"), encoding="utf-8").read()
     assert f"{len(t)} films" in s and f"a number {len(said)} times" in s and f"{k} of these" in s and min(int(r["display"]) for r in t) >= 1000
+
+
+def test_a_folder_as_a_phone_makes_it(tmp_path):
+    """the films lie one folder deeper, copied twice, changed on the phone, with things beside them that are no films"""
+    d = tmp_path / "100APPLE"
+    d.mkdir()
+    for n, b in {"IMG_0412.MOV": b"a" * 50, "IMG_0413.MOV": b"b" * 50, "IMG_0413 2.MOV": b"b" * 50, "IMG_E0412.MOV": b"c" * 40, "IMG_0414.mov": b"", "._IMG_0412.MOV": b"x", "IMG_0412.AAE": b"x", "IMG_0400.HEIC": b"x",
+                 "PXL_20261227_190502123.TS.mp4": b"d" * 50, "20261228_061502.mp4": b"e" * 50, "IMG_E0500.MOV": b"f" * 50}.items():
+        (d / n).write_bytes(b)
+    keep, out = R.films(str(tmp_path))
+    assert [os.path.basename(f) for f in keep] == ["20261228_061502.mp4", "IMG_0412.MOV", "IMG_0413.MOV", "IMG_E0500.MOV", "PXL_20261227_190502123.TS.mp4"]
+    t = "\n".join(out)
+    assert len(out) == 3 and "IMG_0413 2.MOV: the same film as" in t and "IMG_E0412.MOV: changed on the phone" in t and "IMG_0414.mov: empty" in t

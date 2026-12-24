@@ -215,9 +215,35 @@ def there(r):
     if not b: return re.sub(r"\s+", " ", a) in text(r["says_file"])
     return any(a in l and b[0] in l for l in open(os.path.join(ROOT, r["says_file"]), encoding="utf-8").read().replace("|  |", "| |").split("\n"))
 add("DIGIN-3D-B-2", "DOES_IT_DIG_IN", "1", "Small sharp scoop without coins, laid down by hand, held at the line end until the thread is tight, pulled 10 cm, then a cup of 50 g on the thread: how often does it stay for ten seconds? Sum in 3D", "bites", "of 10", 9, 6, 10, 60, "3D scoop sum", "docs/next_version/which_way/DOES_IT_DIG_IN.md", "row B 9 of 10 (6 to 10)", tries=10, rep="DIGIN-3D-B")
+# ------------------------------------------------ the last guesses before the signature: tests that stand on the pages of these weeks and had no line (LAST_GUESSES.md, last_guesses.py)
+LG, NOW_ = "docs/report/predictions/LAST_GUESSES.md", "2026-12-24 evening"; last = lambda *a, **k: add(*a, **{"fixed": NOW_, "rng": "today", **k})
+for gr, key, name, v, c in (("ordinary", "ordinary", "ordinary garden ground", ((9, 4, 61), (43, 10, 61)), (80, 80)), ("bed", "bed", "bed dug that day", ((61, 9, 61), (61, 52, 61)), (80, 50))):
+    for s, w, k in zip("AB", v, c): last(f"FLAT-{gr}-150-{s}", "BITE_TEST", "1", f"One drill by hand, held flat, 20 degrees, {name}, push 150 g, 40 turns: how deep? Sum {s}", "middle depth of 3 tries, 61 = all the way in", "mm", *w, k, f"drill sum {s}", LG, f"| Flat, 150 g, {name} | {w[0]} ({w[1]} to {w[2]}) mm, sum {s} | {k} |", err=1, read=f"S2|mm40|ground={key};push_g=150;lean_deg=20;turned=right")
+last("DRILLPULL-150", "PULL_IT_THERE", "1", "One drill, ordinary ground, turned in with 150 g, pulled level where it stopped: how hard? 3 = we stopped", "middle of 3 pulls", "kg", .2, 0, 1.4, 75, "stick formula", LG, "| Pulled where it stopped, 150 g | 0.2 (0 to 1.4) kg | 75 |", err=.1, read="S2|pull_kg|ground=ordinary;push_g=150;lean_deg=45;turned=right")
+last("DRILLPULL-1000", "PULL_IT_THERE", "1", "One drill, ordinary ground, turned in with 1 kg, pulled level where it stopped: how hard? 3 = we stopped", "middle of 3 pulls", "kg", 1.6, .6, 3, 60, "stick formula", LG, "| Pulled where it stopped, 1 kg | 1.6 (0.6 to 3) kg | 60 |", err=.1, read="S2|pull_kg|ground=ordinary;push_g=1000;lean_deg=45;turned=right")
+last("DOOR-yes", "BITE_TEST", "2", "The drill test, page 5: does it say door YES? 0 = no, 1 = yes", "one answer", "yes or no", 0, 0, 0, 63, "both drill sums", LG, "| Door YES | no | 63 |", "neither", tries=1)
+last("DOOR-no", "BITE_TEST", "2", "The drill test, page 5: does it say door NO? 0 = no, 1 = yes", "one answer", "yes or no", 0, 0, 0, 90, "both drill sums", LG, "| Door NO | no | 90 |", "neither", tries=1)
+last("AGAIN-lean-150", "BITE_TEST", "3", "Second drill day, only behind door YES: do 5 or more of 10 go in, leaning, 150 g? 0 = no, 1 = yes", "ten tries", "yes or no", 1, 1, 1, 80, "both drill sums", LG, "| Ten more behind door YES, 5 or more go in | yes | 80 |", "neither", tries=10)
+for so, b, l, h in (("dug bed", 1.1, .4, 3.8), ("settled soil", 3.2, .9, 11), ("firm lawn", 8, 1.8, 29)): last(f"HOLE2-stick-{so.replace(' ', '_')}", "GARDEN_PULL_TEST", "3", f"{so.capitalize()}: how hard can you pull the stick in the screw's hole sideways in the first 5 cm?", "the two pulls of day two, halved", "kg", b, l, h, 60, "stick formula", LG, f"| Stick in the screw's hole, {so} | {g(b)} ({g(l)} to {g(h)}) kg | 60 |", err=.1, tries=2, read=f"garden|first|soil={so};piece=stick in screw hole")
+last("SCOOP-B-yes", "DOES_IT_DIG_IN", "1", "Kitchen table, line B: does it reach 8 bites before 3 misses? 0 = no, 1 = yes", "one line", "yes or no", 1, 1, 1, 60, "3D scoop sum", LG, "| Scoop, line B: 8 bites before 3 misses | yes | 60 |", "neither", tries=1)
+for id, q, m, u, b, l, h, c, pr, sn, good, rd, tr in (
+    ("two-locked", "Sand morning 1, stuck 5 kg cart, wheels locked, only the first and the last pull: how hard?", "the two pulls, halved", "kg", 4.3, 2.5, 11.5, 60, "cart sum", "| Locked, first and last pull | 4.3 (2.5 to 11.5) kg | 60 |", "less", "two", 2),
+    ("two-locked_by_turned", "Sand morning 1: how many times more do locked wheels need than turned ones, helper's push added?", "first and last locked pull, halved, divided by the middle turned one", "times", 2.5, 1.5, 5, 40, "cart sum and judgement", "| Locked divided by turned | 2.5 (1.5 to 5) times | 40 |", "neither", "locked by turned", 2),
+    ("last_by_first", "Sand morning 1: the last locked pull divided by the first. Is it still the same sand?", "one division", "times", 1, .65, 1.5, 75, "scatter of a pull", "| Last locked pull divided by the first | 1.0 (0.65 to 1.5) times | 75 |", "neither", "last by first", 2),
+    ("push", "The evening before the sand: which push of the helper does the table on the page give?", "one number from the dry run", "kg", .7, .5, .9, 65, "judgement", "| Helper's push, from the table | 0.7 (0.5 to 0.9) kg | 65 |", "neither", "push", 1),
+    ("under-A", "Sand morning 1: is the middle turned pull with the push under 2.1 kg? 0 = no, 1 = yes", "one answer", "yes or no", 1, 1, 1, 58, "judgement", "| Turned, under 2.1 kg, our own guess | yes | 58 |", "neither", "under", 4),
+    ("under-B", "The same, if the numbers of others fit: under 2.1 kg? 0 = no, 1 = yes", "one answer", "yes or no", 0, 0, 0, 75, "two numbers of others", "| Turned, under 2.1 kg, if the numbers of others fit | no | 75 |", "neither", "under", 4)):
+    last("SAND-"+id, "SAND_DAY", "1", q, m, u, b, l, h, c, pr, LG, sn, good, err=.1 if u == "kg" and id != "push" else 0, tries=tr, read=f"sand|{rd}|")
+# Which lines a test of the weeks until 15 January can answer, and on which page of the thin folder. Everything else: not tested in these weeks. It belongs to the mark of the list: nobody can say afterwards "that one did not count"
+PAGE = {4: "EXPECT-(ordinary-(150|1000)|bed-(150|1000)|wrongway)-|BITE-(wrongway|ordinary-1000|bed-1000)$|FLAT-|DRILLPULL-", 5: "DOOR-", 6: "PRESSONLY-|AGAIN-(flat-50|lean-150)", 8: "GARDEN-(thick_stick|long_screw|middle_stick|long_screw_by_thick_stick|long_screw_by_middle_stick|thick_stick_by_middle_stick)-(dug_bed|settled_soil|firm_lawn)$|GARDEN-half_way-middle|HOLE2-",
+        9: "SCOOP-B-yes|DIGIN-SCOOP-30cm-2|DIGIN-3D-[AC]$", 11: "SAND-push$", 12: "SAND-(turned|turned-others|two-locked|two-locked_by_turned|last_by_first|stick|under-[AB])$", "red screw": "FIRSTHOUR-"}
+def page(r):
+    """page of the thin folder where this line is tested before 15 January, or "" = not tested in these weeks"""
+    return next((str(k) for k, v in PAGE.items() if re.match(v, r["id"])), "") if r["id"] not in OLD_() else ""
+def OLD_(): return {r["replaces"] for r in ROWS if r["replaces"]}
 finger = lambda r: hashlib.sha256("|".join(str(r[c]) for c in COLS).encode()).hexdigest()[:12]
 def lines(): return list(csv.DictReader(open(CSV, encoding="utf-8"))) if os.path.exists(CSV) else []
-def whole(rows=None): return hashlib.sha256("".join(finger(r) for r in (rows or lines())).encode()).hexdigest()[:10]
+def whole(rows=None): return hashlib.sha256("".join(finger(r)+page(r) for r in (rows or lines())).encode()).hexdigest()[:10]
 def wrong(rows=None, sheet=there):
     """What is not as it was when the guesses were fixed: a list of plain sentences, empty = all well"""
     rows = lines() if rows is None else rows; o = []; old = {r["replaces"] for r in rows if r["replaces"]}; ids = [r["id"] for r in rows]; lock = dict(l.split() [::-1] for l in open(LOCK) if l.strip() and not l.startswith("#"))
@@ -235,5 +261,12 @@ def main():
     if bad: sys.exit("These words do not stand on their sheet: "+", ".join(bad))
     with open(CSV, "w", encoding="utf-8", newline="") as f: w = csv.DictWriter(f, COLS, lineterminator="\n"); w.writeheader(); w.writerows(have+new)
     with open(LOCK, "a") as f: f.writelines(f"{finger(r)} {r['id'].replace(' ', '_')}\n" for r in new)
+    open(H+"/WHAT_IS_TESTED.md", "w", encoding="utf-8").write(table())
     print(f"{len(new)} new lines, {len(have)+len(new)} in all. Mark of the whole list: {whole()}")
+def table():
+    """WHAT_IS_TESTED.md: every line that counts, with the page that can answer it"""
+    now = [r for r in lines() if r["id"] not in OLD_()]; yes = [r for r in now if page(r)]; no = [r for r in now if not page(r)]; sh = {}; [sh.setdefault(r["sheet"], []).append(r) for r in no]
+    a = "\n".join(f"| {'red screw' if page(r) == 'red screw' else 'page '+page(r)} | {r['question']} | {r['best']} ({r['low']} to {r['high']}) {r['unit']} | {r['chance']} |" for r in sorted(yes, key=lambda r: (page(r) == "red screw", int(page(r)) if page(r).isdigit() else 0)))
+    b = "\n".join(f"| {k} | {len(v)} | {', '.join(r['id'] for r in v)} |" for k, v in sh.items())
+    return f"# Which guesses can be answered before 15 January?\n\nMade by collect.py. Mark of the whole list: **{whole()}**. Nothing has been tested.\n\n**{len(yes)} of {len(now)} guesses stand on a page of the thin folder or on the sheet of the small red screw.** In the garden only one ground counts, so there it is a third of them.\n\n| Where | Question | Guess | Sure, % |\n|---|---|---|---|\n{a}\n\n## Not tested in these weeks\n\nThey stay in the list for a later test. Until then they are neither right nor wrong.\n\n| Sheet | Lines | Names in predictions.csv |\n|---|---|---|\n{b}\n"
 if __name__ == "__main__": main()

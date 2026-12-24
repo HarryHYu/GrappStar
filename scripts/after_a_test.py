@@ -560,15 +560,38 @@ def auto_guesses(P, S5, more=()):
     was = [l for l in open(P.hand, encoding="utf-8").read().splitlines() if l.strip() and "by after_a_test" not in l] if os.path.exists(P.hand) else ["id,value,tries,note"]; have = {l.split(",")[0] for l in was}; new = [f"{k},{round(v, 2):g},{n},{'at least: stopped there, ' if k == 'SAND-stick' and v >= 5.9 else ''}by after_a_test" for k, (v, n) in o.items() if k not in have]
     if new or len(was) > 1: open(P.hand, "w", encoding="utf-8").write("\n".join(was + new) + "\n")
     elif os.path.exists(P.hand): os.remove(P.hand)
-def drill_guesses(P, rows):
+def drill_guesses(P, rows, day="9"):
     """page 4 typed by hand, once every line of ordinary ground has its three tries: its values for the list of guesses, by the same filter that the list has for the test kit"""
     o = {}
     if any(sum((r["ground"], r["push_g"], r["lean_deg"], r.get("way") or "right", r.get("part") or "first") == ("ordinary", p, l, w, "first") for r in rows) < 3 for p, l, w in ((150, 45, "right"), (150, 45, "wrong"), (1000, 45, "right"), (150, 20, "right"))): return o
     for q in csv.DictReader(open(os.path.join(CODE, "docs/report/predictions/predictions.csv"), encoding="utf-8")) if rows else ():
-        if not (q.get("read") or "").startswith("S2|"): continue
-        _, what, only = q["read"].split("|"); w = dict(x.split("=") for x in only.split(";")); v = [r["mm40"] for r in rows if r.get("mm40") is not None and all((r.get("way") or "right") == x if k == "turned" else r.get(k) == x or str(r.get(k) or "").removesuffix(".0") == x for k, x in w.items())]
+        if not (q.get("read") or "").startswith("S2|") or " " in q["fixed"] and str(day)[:10] <= q["fixed"][:10]: continue
+        _, what, only = q["read"].split("|"); w = dict(x.split("=") for x in only.split(";")); v = [r["mm40"] for r in rows if what != "pull_kg" and r.get("mm40") is not None and (r.get("part") or "first") == ("first" if any((x.get("part") or "first") == "first" and str(x.get("push_g")).removesuffix(".0") == w.get("push_g") and str(x.get("lean_deg")).removesuffix(".0") == w.get("lean_deg") for x in rows) else "repeat") and all((r.get("way") or "right") == x if k == "turned" else r.get(k) == x or str(r.get(k) or "").removesuffix(".0") == x for k, x in w.items())]
         if len(v) >= int(q["tries"]): v = v[:int(q["tries"])]; o[q["id"]] = (sum(x > 20 for x in v) if what.startswith("count") else st.median(v), len(v))
     return o
+def page_guesses(P, R, A, day):
+    """answers of pages 5, 6 and 9 for the list of guesses: the door, the ten more, only pressed, and line B of the scoop. A test of 24 December or earlier: the guesses written on that evening do not count for it"""
+    o, first = {}, [r for r in A if (r.get("part") or "first") == "first"]; ten = lambda p, l: [r["mm40"] for r in A if r.get("part") == "repeat" and (r["ground"], r["push_g"], r["lean_deg"], r["way"] or "right") == ("ordinary", p, l, "right") and r.get("mm40") is not None]
+    full = all(sum((r["ground"], r["push_g"], r["lean_deg"], r["way"] or "right") == ("ordinary", p, l, w) for r in first) >= 3 for p, l, w in ((150, 45, "right"), (150, 45, "wrong"), (1000, 45, "right"), (150, 20, "right")))
+    late = str(day)[:10] > "2026-12-24"
+    f = os.path.join(P.raw, "drill.csv")
+    if late and os.path.exists(f):          # the kilos stand only on the paper page
+        for p in ("150", "1000"):
+            v = [x for x in (number(i, r, "pull_kg", *LIM("drill_pull_kg"), "kg") for i, r in paper_rows(open(f, encoding="utf-8").read())[1] if (r.get("part") or "first", r.get("ground"), r.get("push_g"), r.get("lean_deg"), r.get("way") or "right") == ("first", "ordinary", p, "45", "right")) if x is not None]
+            if len(v) >= 3: o[f"DRILLPULL-{p}"] = (st.median(v[:3]), 3)
+    if full:
+        m = re.search(r"Plan (YES|HALF|NO)", M.bite(first, T)["sentence"])
+        if m and late: o |= {"DOOR-yes": (m[1] == "YES", 1), "DOOR-no": (m[1] == "NO", 1)}
+        if m and m[1] == "YES":
+            a, b = ten(150, 45), ten(50, 20)
+            if len(a) >= 10 and late: o["AGAIN-lean-150"] = (sum(x > 20 for x in a[:10]) >= 5, 10)
+            if len(b) >= 10: o |= {"AGAIN-flat-50-A": (st.median(b[:10]), 10), "AGAIN-flat-50-B": (st.median(b[:10]), 10), "AGAIN-flat-50-start": (sum(x > 20 for x in b[:10]) >= 5, 10)}
+            q = re.search(r"^# only pressed, not turned, mm of the first 5:[ \t]*(\S[^\n]*)$", open(f, encoding="utf-8").read(), re.M) if os.path.exists(f) else None; v = [float(x.replace(",", ".")) for x in re.findall(r"\d+(?:[.,]\d+)?", re.sub(r",(?=\s)", " ", q[1]))] if q else []
+            if q and len(v) != 5: v = [float(x) for x in re.findall(r"\d+", q[1])]          # 3,4,2,5,3 without a space
+            if len(v) == 5 and len(a) >= 5: o |= {"PRESSONLY-depth-A": (st.median(v), 5), "PRESSONLY-depth-B": (st.median(v), 5), "PRESSONLY-pairs": (sum(x - y >= 5 for x, y in zip(a, v)), 5)}
+    L = {q["start"]: q for q in next((b["lines"] for b in R.get("S9", [])), [])}.get("hand")
+    if L and L["yes"] is not None and (L["yes"] >= 8 or L["n"] - L["yes"] >= 3): o["SCOOP-B-yes"] = (L["yes"] >= 8, 1)
+    return {k: (float(v), n) for k, (v, n) in o.items()}
 def own_guess(f, v):
     """the student's own guess on page 4, one sentence, if it was typed in"""
     n = head_(open(f, encoding="utf-8").read(), "own guess, how many of 3 go in") if os.path.exists(f) else None
@@ -661,7 +684,7 @@ def facts(P, day):
     """[one dictionary for each test that has numbers]"""
     o, tmp = [], tempfile.mkdtemp(); known = json.load(open(P.days)) if os.path.exists(P.days) else {}; when = lambda k: " and ".join(nice(x) for x in known.get(k, day).split(" and ")); paper = {n: os.path.join(P.raw, n + ".csv") for n in M.HEADS}; got = {n: M.table(open(f, encoding="utf-8").read()) for n, f in paper.items() if os.path.exists(f)}
     R, rows, notes, _ = T.analyse(P.kit) if os.path.isdir(P.kit) else ({}, {}, [], 0); use = lambda k: [r for r in rows.get(k, []) if r.get("left_out") != "yes"]; lost = lambda k: len(rows.get(k, [])) - len(use(k)); bad = lambda k: [re.sub(r"^\w\d \([^)]*, line (\d+)\)", r"Try \1", n) for n in notes if n.startswith(k + " ") and "NOT USED" in n]
-    S5 = [dict(press_g=round(r["press_kg"] * 1000), hole=r["hole"] == "yes", depth_cm=r["depth_cm"], turning_g=r.get("turning_g"), line=r["line"], key=r["key"], peak_kg=T.right_kg(R["T0"], r["peak_kg"])) for r in sorted(use("S5"), key=lambda r: (r["soil_no"], r.get("nr", 0)))]; hour_paper = got.get("first_hour", (0, [], []))[1]; web = {}; [web.setdefault(k, v) for n in SEES for f in [os.path.join(P.raw, n + ".csv")] if os.path.exists(f) for E, D in [seen(n, open(f, encoding="utf-8").read())] for _, d in D for k, v in E.guesses(d).items()]; drill = got.get("drill", (0, [], []))[1]; auto_guesses(P, S5 or hour_paper, dict(M.kit_guesses(R), **stick_guess(P), **web, **({} if use("S2") else drill_guesses(P, drill))))
+    S5 = [dict(press_g=round(r["press_kg"] * 1000), hole=r["hole"] == "yes", depth_cm=r["depth_cm"], turning_g=r.get("turning_g"), line=r["line"], key=r["key"], peak_kg=T.right_kg(R["T0"], r["peak_kg"])) for r in sorted(use("S5"), key=lambda r: (r["soil_no"], r.get("nr", 0)))]; hour_paper = got.get("first_hour", (0, [], []))[1]; web = {}; [web.setdefault(k, v) for n in SEES for f in [os.path.join(P.raw, n + ".csv")] if os.path.exists(f) for E, D in [seen(n, open(f, encoding="utf-8").read())] for _, d in D for k, v in E.guesses(d).items()]; drill = got.get("drill", (0, [], []))[1]; auto_guesses(P, S5 or hour_paper, dict(M.kit_guesses(R), **stick_guess(P), **web, **({} if use("S2") else drill_guesses(P, drill, known.get("drill", day))), **page_guesses(P, R, [dict(r, way=r.get("turned", "right")) for r in use("S2")] + drill, known.get("drill", day))))
     if use("S2") or drill or bad("S2"):
         A = [dict(r, way=r.get("turned", "right")) for r in use("S2")] + drill; Q = M.bite(A, T); s = Q["sentence"]; plan = next((p for p in ("YES", "HALF", "NO") if f"Plan {p}" in s), None); head = open(paper["drill"], encoding="utf-8").read() if os.path.exists(paper["drill"]) else ""; looked = re.search(r"^# dents, way of turning and point looked at[^:\n]*:[ \t]*\S", head, re.M)
         short = [f"{n} ({3 - k} {'try' if k == 2 else 'tries'})" for n, p, l, w in (("150 g leaning", 150, 45, "right"), ("150 g the WRONG way round", 150, 45, "wrong"), ("1 kg leaning", 1000, 45, "right"), ("150 g flat", 150, 20, "right")) for k in [sum((r["ground"], r["push_g"], r["lean_deg"], r["way"] or "right", r.get("part") or "first") == ("ordinary", p, l, w, "first") for r in A)] if k < 3]
@@ -793,8 +816,8 @@ def guessed(P, q):
     try: L = [x for x in N.score(N.Data(P.kit, P.guess)) if x["id"].startswith(SHEET[q["key"]]) and x["value"] is not None and x["judged"] and not (q["key"] == "sand1" and "scoop" in x["id"]) and not (q["key"] == "garden" and not x["id"].endswith(q["soil"].replace(" ", "_")))]
     finally: sys.modules.update(analyse=old) if old else sys.modules.pop("analyse", None)
     if not L: return []
-    f = lambda x, u: f"{x:.2f}" if u == "times" else _nr(x); open_ = q["key"] == "sand1" and q["open"]
-    return ["", "| What | Guessed before | Measured | Inside? |", "|---|---|---|---|"] + [f"| {re.sub(' [(][^)]*[)]', '', x['question'])} | {f(float(x['best']), x['unit'])} ({f(float(x['low']), x['unit'])} to {f(float(x['high']), x['unit'])}) {x['unit']} | " + ("helper's push not measured | open |" if open_ and "turned" in x["id"] else f"{f(x['value'], x['unit'])} | {('yes' if float(x['low']) <= x['value'] <= float(x['high']) else 'yes, within the reading error') if x['ok'] else 'no'} |") for x in L]
+    f = lambda x, u: ("yes" if x else "no") if u == "yes or no" else f"{x:.2f}" if u == "times" else _nr(x); open_ = q["key"] == "sand1" and q["open"]
+    return ["", "| What | Guessed before | Measured | Inside? |", "|---|---|---|---|"] + [f"| {re.sub(' 0 = no, 1 = yes|' + ' [(][^)]*[)]', '', x['question'])} | {f(float(x['best']), x['unit'])}" + ("" if x["unit"] == "yes or no" else f" ({f(float(x['low']), x['unit'])} to {f(float(x['high']), x['unit'])}) {x['unit']}") + " | " + ("helper's push not measured | open |" if open_ and "turned" in x["id"] else f"{f(x['value'], x['unit'])} | {('yes' if float(x['low']) <= x['value'] <= float(x['high']) else 'yes, within the reading error') if x['ok'] else 'no'} |") for x in L]
 def remarks(P, q):
     """lines "# note: ..." above a table of pulls: what somebody said about the whole morning"""
     f = {"garden": P.garden, "sand1": P.sand}.get(q["key"]); return re.findall(r"^#[ \t]*note:[ \t]*(\S[^\n]*)$", open(f, encoding="utf-8").read(), re.M | re.I) if f and os.path.exists(f) else []

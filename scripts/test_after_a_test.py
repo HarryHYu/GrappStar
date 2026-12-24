@@ -369,6 +369,15 @@ def test_the_drill_chain_two_visits(root, tmp_path):
     again = lambda R: "\n".join(X.EMPTY["drill_again"].splitlines()[:3]) + "\n" + "".join(f"repeat,{g},{p},{l},right,,,{m},{'yes' if m > 20 else 'no'},,\n" for g, p, l, m in R)
     c, o = step(again([("ordinary", 1000, 45, 40)] * 10)); assert c == 0 and "22 tries" in o and "in 10 of 10" in o and "four drill ends" in o
     c, o = step(F([14, 23, 9, 5, 6, 4, 41, 52, 48, 8, 12, 6])); assert c == 0 and "ALREADY" in o and "in 10 of 10" in o        # the first photo once more: the second visit is not lost
+def test_doors_and_ten_more_reach_the_list_of_guesses(root, tmp_path):
+    """page 5's door, page 6's ten more and the five only pressed: into measured.csv, but the guesses of the evening of 24 December not for a test of that day"""
+    G = lambda v: ["yes" if x > 20 else "no" for x in v]; v = [40, 35, 30, 5, 6, 4, 55, 58, 60, 41, 30, 28]; page = fill("drill", mm40=v, going=G(v), pull_kg=[.1, .3, .2, "", "", "", 1.2, 1.4, 1])
+    f = root + "/docs/report/predictions/measured.csv"; have = lambda: {l.split(",")[0]: l.split(",")[1:3] for l in open(f).read().splitlines()[1:]}
+    c, o = go(root, give(tmp_path, "d.csv", page), "--day", "2026-12-26"); m = have(); assert c == 0 and m["DOOR-yes"] == ["1", "1"] and m["DOOR-no"] == ["0", "1"] and m["DRILLPULL-150"] == ["0.2", "3"] and m["DRILLPULL-1000"] == ["1.2", "3"] and m["FLAT-ordinary-150-A"] == ["30", "3"]
+    w = [36] * 10 + [9] * 10; more = fill("drill_again", mm40=w, going=G(w)).replace("mm of the first 5: ", "mm of the first 5: 3, 4, 2, 3, 5")
+    c, o = go(root, give(tmp_path, "e.csv", more), "--day", "2026-12-27"); m = have(); assert c == 0 and m["AGAIN-lean-150"] == ["1", "10"] and m["AGAIN-flat-50-start"] == ["0", "10"] and m["PRESSONLY-pairs"] == ["5", "5"] and m["PRESSONLY-depth-A"] == ["3", "5"] and m["EXPECT-ordinary-150-A"] == ["35", "3"]
+def test_a_drill_test_of_24_december_counts_only_for_the_older_guesses(root, tmp_path):
+    v = [40, 35, 30, 5, 6, 4, 55, 58, 60, 41, 30, 28]; go(root, give(tmp_path, "d.csv", fill("drill", mm40=v, going=["yes" if x > 20 else "no" for x in v])), "--day", "2026-12-24"); t = open(root + "/docs/report/predictions/measured.csv").read(); assert "EXPECT-ordinary-150-A" in t and "DOOR-" not in t and "FLAT-" not in t
 def test_a_no_asks_only_once(tmp_path):
     n = fill("drill", mm40=[3, 4, 3, 3, 2, 3, 6, 8, 7, 2, 3, 4, 8, 6, 7, 9, 8, 9, 5, 6, 5], wet=["dry"] * 12 + ["watered"] * 9); assert "First check: two dents" in look(tmp_path, n)
     o = look(tmp_path, n.replace("(only for a NO): ", "(only for a NO): two dents, right, whole")); assert "First check" not in o and "Plan NO" in o and "The other drill in a second place" in o and "In the dug bed or bucket: with 150 g in 0 of 3" in o and "you measured 3. That fits, within what a ruler" in o

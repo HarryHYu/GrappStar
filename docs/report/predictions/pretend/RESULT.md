@@ -2,11 +2,21 @@
 
 > **PRETEND. These numbers are invented to try the program. Nobody has measured them.**
 
-**55 of 67 questions: our guess was right. That is 82 of 100. Before the tests we said 60 of 100.** "Right" means that the measured middle lies in the range we wrote down. We had 82 guesses for these 67 questions. Two guesses about the same pulls count as one question, and as right only when both were right.
+**60 of 68 questions: our guess was right. That is 88 of 100. Before the tests we said 61 of 100.** "Right" means that the measured middle lies in the range we wrote down. We had 85 guesses for these 68 questions. Two guesses about the same pulls count as one question. When only one of the two was right, that is half a point.
 
-- **Every sheet counted once** (many lines of one sheet come from one garden, so they are right or wrong together): 86 of 100, we said 61. **We were not sure enough.** Our ranges could have been narrower.
-- 9 of these ranges were so wide (10 times or more from end to end) that being right there is easy. Without them: 81 of 100, we said 59.
-- Not judged: 206 not measured, 0 with too few tries, 0 where you stopped at the limit before the pull could show who is right.
+- **Every sheet counted once** (many lines of one sheet come from one garden, so they are right or wrong together): 91 of 100, we said 62. **We were not sure enough.** Our ranges could have been narrower.
+- 8 of these ranges were so wide (10 times or more from end to end) that being right there is easy. Without them: 88 of 100, we said 60.
+- Not judged: 219 not measured, 0 with too few tries, 3 where the planned rounds are not all done, so nobody looks yet, 0 where you stopped at the limit before the pull could show who is right.
+
+## Good guesses, or only wide ones?
+
+| Of 68 questions | Right |
+|---|---|
+| **We** | **60** |
+| What our own percentages promised | 41.6, with normal luck 35 to 48 |
+| A blind guess: ranges as wide as ours, somebody who only knows how far the ruler or the scale goes | 26.2 |
+
+**Better than blind.** Pure luck gets that many or more in under 1 of 100 such rows of tests. **We were not sure enough:** more were right than our percentages promised. Many of these questions come from one garden or one morning, so the luck is really bigger than this sum says.
 
 ![Picture](result.png)
 
@@ -17,13 +27,13 @@
 | Sum | Lines | Right | |
 |---|---|---|---|
 | digging sum 2 | 5 | 0 | **too kind:** things were 3.6 times worse than it said |
-| two numbers of others | 1 | 0 | **too dark:** things were 2.0 times better than it said (only 1 line, says little) |
+| two numbers of others | 2 | 0 | **too dark:** things were 2.0 times better than it said (only 1 line, says little) |
 | drill sum B | 5 | 1 | **too kind:** things were 2.7 times worse than it said |
 | both drill sums | 3 | 2 | **too kind:** things were 1.7 times worse than it said (only 2 lines, says little) |
 | drill sum A | 5 | 4 | **too kind:** things were 2.1 times worse than it said |
 | screw sum | 7 | 6 | about right |
 | stick formula | 6 | 6 | **too dark:** things were 1.3 times better than it said |
-| judgement | 8 | 8 | about right |
+| judgement | 10 | 10 | about right |
 | cart sum, second | 3 | 3 | about right (only 2 lines, says little) |
 | wheel model | 3 | 3 | **too dark:** things were 1.3 times better than it said (only 2 lines, says little) |
 | wheel rule | 4 | 4 | about right |
@@ -45,6 +55,7 @@
 | | We said | Measured | How far out |
 |---|---|---|---|
 | The same with the hole: how many of the 3 tries hold 2.5 kg? (FIRST_HOUR) | 2 to 3 of 3 | **0** | under the bottom |
+| The same, if the numbers of others fit: under 2.1 kg? 0 = no, 1 = yes (SAND_DAY) | 0 to 0 yes or no | **1** | over the top |
 | 2 kg cart, two wheels turned 0.25 times on the spot, pulled back: highest pull? Sum 2 (TURN_TEST) | 0.15 to 0.6 kg | **2.34** | 3.9 times the top end |
 | One drill by hand, leaning 45 degrees, ordinary garden ground, push 1000 g, 40 turns: how deep? Sum B (EXPECT) | 61 to 61 mm | **20** | 3.1 times under the low end |
 | 2 kg cart, two wheels turned 0 times on the spot, pulled back: highest pull? Sum 2 (TURN_TEST) | 0.1 to 0.4 kg | **1.09** | 2.7 times the top end |
@@ -144,5 +155,8 @@
 | SAND-locked-end-2 | 2.5 to 6 kg | 4.4 | 6 | right |
 | SAND-locked_by_free-2 | 0.5 to 8.8 times | 2.08 | 6 | right |
 | SAND-scoop_by_locked-2 | 0.3 to 2.8 times | 0.741 | 5 | right |
+| SAND-push | 0.5 to 0.9 kg | 0.7 | 1 | right |
+| SAND-under-A | 1 to 1 yes or no | 1 | 6 | right |
+| SAND-under-B | 0 to 0 yes or no | 1 | 6 | **wrong** |
 
 **What this cannot say:** one garden, one sand, one pair of hands. A wrong guess is a result, not a failure. Write down what we should change in the sum, and why.

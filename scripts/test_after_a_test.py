@@ -486,6 +486,12 @@ def test_a_line_above_the_table_may_come_later(root, tmp_path):
     G = lambda t: go(root, give(tmp_path, "s.csv", t), "--day", "2027-01-02"); c, o = G(beach(helper_push_kg="not measured", cart_and_load_kg="not measured")); assert "NOT READY: the cart was not weighed" in o and "only guessed" in o
     c, o = G(beach(helper_push_kg="1.0", cart_and_load_kg="5.6")); assert c == 0 and "helper's push of 1 kg" in o and "0.95 times its weight" in o and "NOT READY" not in o, o
     c, o = G(beach(helper_push_kg="0.6", cart_and_load_kg="5.6")); assert c and "I already have 1.0, the new table says 0.6" in o
+def test_the_one_hour_is_a_test_of_its_own(root, tmp_path):
+    H = "# typed on 2026-12-29\n" + TOP + "".join(f"settled soil,{81 + i},thick stick,{k},0,{'stone' if not k else 'out'},{'no film' if not k else ''}\n" for i, k in enumerate((5.9, 7.1, "", 4.4, 6.6, 8.2, 5.1)))
+    c, o = go(root, give(tmp_path, "my_pulls.csv", H)); assert c == 0 and "6 pulls of the thick stick: all over 2.7 kg" in o and "29 December 2026" in o and "I took today" not in o and "tap Done" not in o and "12 rounds" not in o, o
+    f = open(root + "/docs/report/measured/FACTS.md").read(); assert "between 4.4 and 8.2 kg" in f and "1 left out" in f and not os.path.exists(X.Places(root).garden)
+    c, o = go(root, give(tmp_path, "g.csv", H + pulled().split("\n", 0)[0]), "--day", "2026-12-30"); assert c == 0 and "6 of 12 rounds, go on" in o and "81" not in open(X.Places(root).garden).read(), o          # both in one file: each goes its own way
+    c, o = go(root, give(tmp_path, "p.csv", "hour_pull,ground,hour_kg,end,note\n81,settled soil,17.2,out,\n"), "--day", "2026-12-30"); assert c and "stop at 15" in o
 def test_the_logbook_page_shows_the_kilos_of_the_garden(root, tmp_path):
     """found on 24 December by two players: the sheet on the phone page writes 0 for the kilos at 60 to 120 cm, and the logbook page showed that 0 for every pull. The slip check says what is not in it"""
     t = "\n".join(re.sub(r"^((?:[^,]*,){4})[^,]*,", r"\g<1>0,", l) for l in pulled().splitlines()); t += "\n" + "\n".join(f"settled soil,16,{p},{k},0,out," for p, k in (("thick stick", 6.1), ("long screw", 7.7), ("middle stick", 4.8))) + "\nsettled soil,2,thick stick,,,stone,no film\n"

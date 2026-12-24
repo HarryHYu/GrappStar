@@ -15,6 +15,7 @@ For the AI session that gets it. The student only sends the photo. You read, ask
 | "Wheel test 1", the small cart in salt | `salt` | 5 to 650 g |
 | 12, sand morning: L first, six T, L last, one S (wooden stick) | `sand`. An older print with three pulls in a round: `sand_old` | locked, free 0 to 15 kg, turned and stick 0 to 6 |
 | "Sand test, morning 1", 8 pulls and the stick | `sand_long`. An older print, 18 pulls: `sand_long_old` | cart 0 to 15 kg, turned 0 to 6 |
+| "Only one hour in the garden", the thick stick, slips 81 to 87 | `onehour` | 0 to 15 kg |
 | Second sand morning, the scoop | `scoop_morning` | scoop 0 to 7 kg, cart 0 to 15 |
 | One motor, step 0 | `motor` | 10 to 400 mA |
 | "How well does the webcam see?" (EYE_TEST) | `eye`, see 8 | -5 to 60 cm, light 0 to 255 |

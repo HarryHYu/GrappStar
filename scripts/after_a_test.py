@@ -71,8 +71,9 @@ EMPTY = dict(
     salt="# The long sheet \"Wheel test 1, at the table\". Grams of the full cup. 240 = the cart with an 85 g cup in the thread check; 219 or 262 when that cup was 70 or 100 g\nwhere,round,blocked,turning,cart_weight,note\n" + "".join(f"table,{i},,,240,\n" for i in range(1, 9)),
     drops="# Page 9. Y = yes, N = no, empty = not done. B laid down by hand decides. A dropped and C by hand with coins are for fun\ndrop,dropped,set_by_hand,by_hand_coins,note\n" + "".join(f"{i},,,,\n" for i in range(1, 11)),
     eye="# EYE_TEST. Better: the table that the program itself wrote (folder eye_test on the small computer). Only the paper there? Day into every line, like 2026-12-27. word: STUCK where an S stands behind the number\nday,clock,push,round,true_cm,came_cm,seconds,saw_percent,word,light,counts\n" + "".join(f",,{i},{r},{0 if r == 5 else 30},,,,,,yes\n" for i, r in enumerate((r for r, n in enumerate((5, 3, 3, 3, 2, 3, 3, 3), 1) for _ in range(n)), 1)),
+    onehour="# ONE_HOUR.pdf, the one hour in the garden: only the thick stick. hour_kg: highest kg in the first 5 cm, from the film. end: out, limit (15 kg), broke, stone or other. Another ground than settled soil: change it in every line\nhour_pull,ground,hour_kg,end,note\n" + "".join(f"{i},settled soil,,,\n" for i in range(81, 88)),
     motor="# One motor, step 0. past_level: one word for each try in its row, like: yes yes no\nbag_g,past_level,ma,note\n" + "".join(f"{g},,,\n" for g in (0, 60, 82, 150, 214)))
-OWN = dict(bites=("drop", "dropped", "set_by_hand"), motor=("bag_g", "past_level", "ma"), eye=("day", "clock", "push", "round", "true_cm", "came_cm"), slip=("day", "clock", "run", "round", "turns", "wheel_cm", "came_cm", "slip_percent"))
+OWN = dict(onehour=("hour_pull", "ground", "hour_kg", "end"), bites=("drop", "dropped", "set_by_hand"), motor=("bag_g", "past_level", "ma"), eye=("day", "clock", "push", "round", "true_cm", "came_cm"), slip=("day", "clock", "run", "round", "turns", "wheel_cm", "came_cm", "slip_percent"))
 def paper_rows(text):
     """(names of the columns, [(line, row)]), comma or semicolon"""
     L = [(i, l) for i, l in enumerate(text.splitlines(), 1) if l.strip() and not l.lstrip().startswith("#")]
@@ -83,7 +84,7 @@ def paper_rows(text):
         if len(c) > len(head) and any(c[len(head):]): raise Stop(f"Line {i} has too many commas:\n    {l.strip()}\nWrite points in numbers (1.2, not 1,2), then give me the file again. Nothing was kept.")
         o.append((i, dict(zip(head, c + [""] * len(head)))))
     return head, o
-def own_kind(text): h = paper_rows(text.split("\n\n")[0] if "{" in text else text)[0] if re.search(r"set_by_hand|past_level|came_cm", text) else []; return next((k for k, c in OWN.items() if h[:len(c)] == list(c)), None)
+def own_kind(text): h = paper_rows(text.split("\n\n")[0] if "{" in text else text)[0] if re.search(r"set_by_hand|past_level|came_cm|hour_pull", text) else []; return next((k for k, c in OWN.items() if h[:len(c)] == list(c)), None)
 def number(i, r, c, lo, hi, unit):
     """a number off a paper page, or None for an empty box. One that cannot be is asked back, never repaired"""
     t = r.get(c, "").replace(",", ".")
@@ -122,6 +123,25 @@ def own_test(kind, text):
         may = {} if few else dict(may=["A person turned a broomstick that pulled a small cart with the webcam over a flat table. The stick stood for a wheel, and the program was told how far it turned."] + [x for i, w in enumerate(W) if done[i] for x in [say_(i, w[0])] + [y for y in w[1][:-1] if "send a photo" not in y]], maynot="")
         return dict(extra=dict(n=f"{sum(len(v) for _, v in D)} runs", next="Finish rounds 1 and 2 first: three runs each." if few else "Round 3 next: the stop on the way, three runs." if not three_ else "Send a photo of the paper: the numbers of the ruler stand only there." if not ruler_ else "All rounds are done. Round 4 is for the film.", **may), test="Slip, live", sentence=" ".join(say_(i, w[0]) for i, w in enumerate(W)), rules=['SLIP_EVENING.pdf: "from 70 % STUCK"'], notes=[" ".join(say_(i, " ".join(w[1])) for i, w in enumerate(W))], key="slip", day=" and ".join(nice(d) for d, _ in D), few=few, guess=(("SLIP-free", "Slip with a free way"), ("SLIP-held", "STUCK when held"), ("SLIP-ruler", "Camera against ruler")))
     if not any(r.get(c) for _, r in R for c in OWN[kind][1:]): raise Stop("This is an empty table: there is no try in it.")
+    if kind == "onehour":
+        G_ = F.A; p_ = []; seen_ = set()
+        for i, r in R:
+            if not (r["hour_kg"] or r["end"]): continue
+            if not r["hour_pull"].isdigit() or int(r["hour_pull"]) not in G_.HOUR or r["hour_pull"] in seen_: raise Stop(f"Line {i}: the pulls of the one hour are called 81, 82 and so on, each number once. Nothing was kept.")
+            if r["ground"].lower() not in G_.SOILS: raise Stop(f"Line {i}: the ground \"{r['ground']}\" must be one of: {', '.join(G_.SOILS)}. Nothing was kept.")
+            e_ = (r["end"] or "out").lower(); e_ = "stone" if e_ in ("other", "slipped", "broke") else e_
+            if e_ not in ("out", "limit", "stone"): raise Stop(f"Line {i}: end must be out, limit, broke, stone or other. Nothing was kept.")
+            k_ = number(i, r, "hour_kg", .05, 15.75, "kg, the page says stop at 15. Pounds? Divide by 2.2")
+            if e_ != "stone" and k_ is None: raise Stop(f"Line {i}: the kilos are empty. No film: end \"stone\" and \"no film\" in the note. Nothing was kept.")
+            seen_.add(r["hour_pull"]); p_.append(dict(soil=r["ground"].lower(), kg=k_, end=e_))
+        g_ = list(dict.fromkeys(p["soil"] for p in p_)); 
+        if len(g_) != 1: raise Stop("The one hour is one ground. There are " + (", ".join(g_) or "no pulls") + " in this table. Nothing was kept.")
+        ok_ = [p["kg"] for p in p_ if p["end"] != "stone"]; w_ = G_.hour_words(p_); few = len(ok_) < G_.HOUR_LEAST; t95 = {5: 2.776, 6: 2.571, 7: 2.447, 8: 2.365, 9: 2.306, 10: 2.262, 11: 2.228, 12: 2.201, 13: 2.179, 14: 2.160, 15: 2.145}; import math
+        lim_ = G_.HOUR_LIMIT.get(g_[0]); at15 = sum(p["end"] == "limit" for p in p_)
+        if not few: ln = [math.log(x) for x in ok_]; mean = st.mean(ln); half = t95[len(ln)] * st.stdev(ln) / len(ln) ** .5; rng = f"typical pull {r1(math.exp(mean))} kg" + (f", at least, because {at15} ended at the 15 kg stop" if at15 else f", true value most likely between {r1(math.exp(mean - half))} and {r1(math.exp(mean + half))} kg")
+        return dict(test="One hour in the garden, the thick stick", sentence=w_, rules=["ONE_HOUR.pdf: \"All over the limit, all under it, or not decided.\""], notes=[f"{len(ok_)} pulls count, {len(p_) - len(ok_)} left out." + ("" if few else f" {rng[0].upper() + rng[1:]}.")], few=few,
+                    later=f"Our two sums for {g_[0]}: {lim_[1]:g} kg and {lim_[2]:g} kg. We did not say which one is right." if lim_ else "We had no sum with a limit for this ground.",
+                    extra=dict(n=f"{len(ok_)} pulls", next="These pulls never count in the twelve rounds. The two garden mornings start with round 1.", may=[f"We pulled one printed stick, 25 mm wide and 8 cm deep, level out of one garden by hand, on one day, in {g_[0]}: {len(ok_)} pulls count, {len(p_) - len(ok_)} left out."] + ([] if few else [f"The pulls lay between {r1(min(ok_))} and {r1(max(ok_))} kg, {rng}.", w_]), maynot="" if not few else "any answer: fewer than five pulls count"))
     page = lambda *x: [f'{"ONE_MOTOR.pdf" if kind == "motor" else "THIN_FOLDER.pdf, page 9"}: "{y}"' for y in x]; said_ = {}; say = lambda n, s, rules, notes: dict(test=n, sentence=s, rules=page(*rules), notes=notes, **said_)
     if kind == "bites":
         def ticks(c):
@@ -329,6 +349,12 @@ def parts(name, text):
         if not any("piece" in l.lower() for l in rows[:1]): continue
         if len(rows) < 2: continue
         sand = bool(re.search(r"^[^\n]*,\s*(cart (locked|free|turned|half speed)|one scoop)\s*,", b, re.M | re.I)) and not re.search(r"^[^\n]*,\s*(thick stick|long screw|middle stick)\s*,", b, re.M | re.I)
+        if not sand:                                                            # pulls 81 and up of the thick stick are the one hour test, a test of its own
+            one_ = [l for l in rows[1:] if re.match(r"^[^,]*,\s*(8[1-9]|9[0-5])\s*,\s*thick stick\s*,", l, re.I)]
+            if one_:
+                c_ = [next(csv.reader([l])) + [""] * 7 for l in one_]; d_ = re.search(r"^#\s*typed on (\d{4}-\d\d-\d\d)", b, re.M); t_ = (f"# typed on {d_[1]}\n" if d_ else "") + "hour_pull,ground,hour_kg,end,note\n" + "".join(f"{c[1].strip()},{c[0].strip()},{c[3].strip()},{c[5].strip()},\"{', '.join(x.strip() for x in c[6:] if x.strip())}\"\n" for c in c_); own_test("onehour", t_); o.append(("paper:onehour", t_))
+                b = "\n".join(l for l in b.splitlines() if l not in one_); rows = [l for l in rows if l not in one_]
+                if len(rows) < 2: continue
         o.append(("sand" if sand else "up" if h.lower().startswith("straight") or re.search(r"_up\b", name) else "garden", b.strip() + "\n"))
     if not o: raise Stop(f"I do not know what is in {name}. I can read what the two phone pages save (\"Send all results\", \"Save the table\"), and the tables in docs/next_version/anchor_tests/first_numbers/paper. " + ("There are names of columns in it, but no pull." if "piece" in text.lower() else "Is it the right file?"))
     return o, said
@@ -755,7 +781,7 @@ def for_letter(q):
     return [q["cart"]] + q["letter"] + ([] if any("turned" in x for x in q["letter"]) else ["NOT READY: turned wheels were not pulled."]) + [(f"NOT READY: {'; '.join(bad)}. " if bad else "") + a if a else "NOT READY: locked against the other kind, fewer than 4 rounds can be divided."][:None if a or not q.get("solo") else 0]
 def three(q, said=()):
     """three lines for the student, in plain words. Nothing in them that the five sentences do not say"""
-    job = q["key"] if q["key"] != "garden" else "garden1" if q.get("early") else "garden2"; tap = "" if job in SEES else " Do not tap Done on the morning page yet." if q["key"] == "sand1" and (q.get("early") or q.get("damp") or q.get("three", [""])[0].startswith("0")) or q.get("early") and q["key"] == "garden" and (q["begun"] < 6 or q["look"] or q["words"].startswith("All")) else f" On the morning page tap Done at \"{DONE[job]}\"." if job in DONE else " On the morning page tap what happened." if job == "drill" else " On the morning page tap Done."
+    job = q["key"] if q["key"] != "garden" else "garden1" if q.get("early") else "garden2"; tap = "" if job in SEES or q["title"].startswith("One hour in the garden") else " Do not tap Done on the morning page yet." if q["key"] == "sand1" and (q.get("early") or q.get("damp") or q.get("three", [""])[0].startswith("0")) or q.get("early") and q["key"] == "garden" and (q["begun"] < 6 or q["look"] or q["words"].startswith("All")) else f" On the morning page tap Done at \"{DONE[job]}\"." if job in DONE else " On the morning page tap what happened." if job == "drill" else " On the morning page tap Done."
     lb = next((" Your scale showed " + dict(lb="pounds (lb)", N="newtons (N)")[m[1]] + ", so I changed all numbers to kg. Switch it to kg before the next time." for x in said for m in [re.match(r"The scale showed (lb|N), not kg", x)] if m and q["key"] in ("garden", "sand1", "sand2")), "") or next((" One question: what did the scale show with 2 litres of water?" for x in said if x.startswith("Nobody wrote what the scale showed") and q["key"] in ("garden", "sand1", "sand2")), "")
     if q.get("three"): return [q["three"][0] + lb, q["three"][1], q["three"][2] + tap]
     if q.get("early"): n = q["rounds"]; return [f"{len(q['ours'])} pulls are in and count." + (f" {q['gone']} {'was' if q['gone'] == 1 else 'were'} left out, the reason stands on the page." if q["gone"] else "") + (f" Only {n} of the {q['begun']} rounds {'is' if n == 1 else 'are'} whole." if n < q["begun"] else "") + lb, (q["words"] + " " + q["fit"]).strip(), (f"Next, tonight: {' '.join(x + '.' for x in q['look'])} Then send it once more." if q["look"] else f"Next: {q['step']}") + tap]
@@ -925,7 +951,8 @@ def run(files, root, look=False, replace=False, day=None, ground=None):
     programs(); P = Places(root); nobody_said = not day; day = day or datetime.date.today().isoformat(); o, new, said, why = [], [], [], None
     if not re.fullmatch(r"\d{4}-\d\d-\d\d", day): raise Stop("Write the day like this: --day 2027-01-03")
     for f in files: name, t = read(f); w = invented(name, t); why = why or w and f"{name}: {w}"; p, s = parts(name, t); new += p; said += s
-    if nobody_said and any((k.startswith("paper:") and k not in ("paper:eye", "paper:slip") or k == "sand" or k == "garden" and "typed on" not in t) for k, t in new): said.insert(0, f"The day is not in the table, so I took today, {nice(day)}. Another day? Start me again with --day 2027-01-03.")
+    if nobody_said and new and all(k == "paper:onehour" for k, _ in new) and (d_ := re.search(r"typed on (\S+)", new[0][1])): day = d_[1]
+    if nobody_said and any((k.startswith("paper:") and k not in ("paper:eye", "paper:slip") or k == "sand" or k == "garden" and "typed on" not in t) and not (k == "paper:onehour" and "typed on" in t) for k, t in new): said.insert(0, f"The day is not in the table, so I took today, {nice(day)}. Another day? Start me again with --day 2027-01-03.")
     tests = {"kit": lambda t: {dict(S2="drill", S5="hour").get(k, "other") for k, v in T.pasted(t)["rows"].items() if v}, "garden": lambda t: {"garden"}, "up": lambda t: {"garden"}, "sand": lambda t: ({"sand1"} if re.search(r",\s*cart (free|turned|half)", t, re.I) else set()) | ({"sand2"} if re.search(r",\s*one scoop", t, re.I) else set()), "paper:drill": lambda t: {"drill"}, "paper:eye": lambda t: {"eye"}, "paper:slip": lambda t: {"slip"}, "paper:first_hour": lambda t: {"hour"}}; mine = set().union(*(tests.get(k, lambda t: {"other"})(t) for k, t in new)); mine -= old_morning(P, new, mine); show = lambda L, tag="": [x for q in L if q["key"] in mine for x in ["", q["title"].upper()] + [f"{i}. {s}" for i, s in enumerate(five(q, tag), 1)] + (["   LOOK TWICE (nothing was thrown away):"] + ["   - " + x for x in q["odd"]] if q.get("odd") else []) + (["   I could not use: " + " ".join(q["bad"][:3]) + (f" And {len(q['bad']) - 3} more, they stand on the page." if len(q["bad"]) > 3 else "")] if q["bad"] else [])]
     said += [x for k, t in new if k == "garden" for x in own_numbers(t, open(P.garden, encoding="utf-8").read() if os.path.exists(P.garden) else "")[1]]
     commas = [x for x in said if x.endswith("The comma was a decimal point.")]

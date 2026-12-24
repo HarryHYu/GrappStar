@@ -1,0 +1,188 @@
+{
+ "1_launcher_by_hand_PLA_1a_winch_turning_parts.3mf": {
+  "plate": "1_launcher_by_hand_PLA_1_of_7_with_brim",
+  "parts": [
+   "winch_shaft",
+   "winch_drum",
+   "winch_collar",
+   "winch_bushing",
+   "bearing_key_1",
+   "bearing_key_2"
+  ],
+  "min": 262,
+  "g": 147.58,
+  "bad": [],
+  "warnings": [],
+  "notes": []
+ },
+ "1_launcher_by_hand_PLA_1b_winch_frame_and_crank.3mf": {
+  "plate": "1_launcher_by_hand_PLA_1_of_7_with_brim",
+  "parts": [
+   "winch_frame",
+   "hand_crank",
+   "launch_drive_gear"
+  ],
+  "min": 397,
+  "g": 217.96,
+  "bad": [],
+  "warnings": [],
+  "notes": []
+ },
+ "1_launcher_by_hand_PLA_5a_front_rail.3mf": {
+  "plate": "1_launcher_by_hand_PLA_5_of_7_with_brim",
+  "parts": [
+   "launch_rail_front"
+  ],
+  "min": 526,
+  "g": 327.04,
+  "bad": [],
+  "warnings": [],
+  "notes": []
+ },
+ "1_launcher_by_hand_PLA_5b_wide_fork.3mf": {
+  "plate": "1_launcher_by_hand_PLA_5_of_7_with_brim",
+  "parts": [
+   "launch_carriage_yoke"
+  ],
+  "min": 220,
+  "g": 79.73,
+  "bad": [],
+  "warnings": [],
+  "notes": []
+ },
+ "1_launcher_by_hand_PLA_5c_small_deck_tile.3mf": {
+  "plate": "1_launcher_by_hand_PLA_5_of_7_with_brim",
+  "parts": [
+   "frame_deck_2"
+  ],
+  "min": 199,
+  "g": 142.48,
+  "bad": [],
+  "warnings": [],
+  "notes": []
+ },
+ "1_launcher_by_hand_PLA_6a_sled_and_axles.3mf": {
+  "plate": "1_launcher_by_hand_PLA_6_of_7_with_brim",
+  "parts": [
+   "launch_carriage",
+   "launch_sleeve",
+   "launch_gear_stub",
+   "crank_extension"
+  ],
+  "min": 377,
+  "g": 202.94,
+  "bad": [],
+  "warnings": [
+   "It seems object launch_carriage has floating cantilever. Please re-orient the object or enable support generation."
+  ],
+  "notes": []
+ },
+ "1_launcher_by_hand_PLA_6b_big_gear.3mf": {
+  "plate": "1_launcher_by_hand_PLA_6_of_7_with_brim",
+  "parts": [
+   "launch_big_gear"
+  ],
+  "min": 263,
+  "g": 152.53,
+  "bad": [],
+  "warnings": [],
+  "notes": []
+ },
+ "1_launcher_by_hand_PLA_7a_rear_rail_and_red_bar.3mf": {
+  "plate": "1_launcher_by_hand_PLA_7_of_7_with_brim",
+  "parts": [
+   "launch_rail_rear",
+   "safety_bar"
+  ],
+  "min": 430,
+  "g": 254.89,
+  "bad": [],
+  "warnings": [],
+  "notes": []
+ },
+ "1_launcher_by_hand_PLA_7b_dummy_dart.3mf": {
+  "plate": "1_launcher_by_hand_PLA_7_of_7_with_brim",
+  "parts": [
+   "dummy_dart"
+  ],
+  "min": 340,
+  "g": 249.87,
+  "bad": [],
+  "warnings": [],
+  "notes": []
+ },
+ "3_launcher_motor_side_PLA_4a_gears_and_main_shaft.3mf": {
+  "plate": "3_launcher_motor_side_PLA_4_of_4_with_brim",
+  "parts": [
+   "drum_shaft",
+   "winch_gear",
+   "winch_idler_1",
+   "winch_idler_3",
+   "frame_ebay_esp_clamp"
+  ],
+  "min": 296,
+  "g": 163.08,
+  "bad": [],
+  "warnings": [],
+  "notes": []
+ },
+ "3_launcher_motor_side_PLA_4b_electronics_box.3mf": {
+  "plate": "3_launcher_motor_side_PLA_4_of_4_with_brim",
+  "parts": [
+   "frame_ebay"
+  ],
+  "min": 278,
+  "g": 169.57,
+  "bad": [],
+  "warnings": [],
+  "notes": []
+ },
+ "5_launcher_strong_parts_PPACF_a_sled_and_small_parts.3mf": {
+  "plate": "5_launcher_strong_parts_PPACF_with_brim",
+  "parts": [
+   "launch_carriage",
+   "launch_gear_stub",
+   "spring_pin_1",
+   "spring_pin_2",
+   "spring_pin_3",
+   "spring_pin_4",
+   "bearing_key_1",
+   "bearing_key_2"
+  ],
+  "min": 374,
+  "g": 119.31,
+  "bad": [],
+  "warnings": [
+   "It seems object launch_carriage has floating cantilever. Please re-orient the object or enable support generation."
+  ],
+  "notes": []
+ },
+ "5_launcher_strong_parts_PPACF_b_tall_parts.3mf": {
+  "plate": "5_launcher_strong_parts_PPACF_with_brim",
+  "parts": [
+   "launch_carriage_yoke",
+   "launch_sleeve",
+   "winch_shaft",
+   "winch_collar"
+  ],
+  "min": 628,
+  "g": 219.91,
+  "bad": [],
+  "warnings": [],
+  "notes": []
+ },
+ "5_launcher_strong_parts_PPACF_c_motor_side.3mf": {
+  "plate": "5_launcher_strong_parts_PPACF_with_brim",
+  "parts": [
+   "drum_shaft",
+   "motor_shaft",
+   "motor_pinion",
+   "winch_gear"
+  ],
+  "min": 341,
+  "g": 119.74,
+  "bad": [],
+  "warnings": [],
+  "notes": []
+ }
+}

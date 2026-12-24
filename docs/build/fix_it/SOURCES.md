@@ -2,7 +2,7 @@
 
 Made by `build.py`: it looks for the quoted words in the paper and stops when they are gone. Line = line of the text file, page = page of the sheet.
 
-902 pages: 36 choices, 331 questions, 84 red pages, 451 answers. 198 fault buttons.
+905 pages: 36 choices, 331 questions, 84 red pages, 454 answers. 201 fault buttons.
 
 All numbers in these papers are CALCULATED or taken from data sheets unless the paper says measured. Nothing here has been tried on a finished machine.
 
@@ -179,6 +179,8 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 | The cup or the thread sticks, or runs away (Kitchen table: what happens?) | `st_th` |
 | The sand is wet (Sand day: what happens?) | `ss_w1` |
 | Locked wheels turn when we pull (Sand day: what happens?) | `ss_l1` |
+| Our wheels turned too slowly, or stopped (Sand day: what happens?) | `ss_slow` |
+| When do the locking pins come out? (Sand day: what happens?) | `ss_pin` |
 | The scale is at its stop number (Sand day: what happens?) | `ss_max` |
 | The big cart tips forward (Sand day: what happens?) | `ss_tip` |
 | The scoop only slides on the sand (Sand day: what happens?) | `ss_sl` |
@@ -210,6 +212,7 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 | The lid will not go down (The plastic dart tonight: what is wrong?) | `ev_d1` |
 | A round shaft falls out (The plastic dart tonight: what is wrong?) | `ev_r1` |
 | The screw goes no deeper (The small screw: what happens?) | `fs_d1` |
+| The small screw only turns on the spot (The small screw: what happens?) | `fs_sp` |
 | The key does not go over the head of the screw (The small screw: what happens?) | `fs_k` |
 | The key sticks and does not slide off (The small screw: what happens?) | `fs_st` |
 | The line winds round the screw (The small screw: what happens?) | `fs_w` |
@@ -1378,7 +1381,7 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 |  |  | firmware/dart/BENCH_TEST.md:249 | drags the dart out of its holes instead |
 |  |  | testkit/protocols/T1_drill_bite.md:47 | 5 misses in a row at 300 g in a dug bed: keep the film. |
 | `gbt0` | Answer: One drill, your fingers, a kitchen scale | docs/next_version/drill_bite/BITE_TEST.md:11 | **two = turn right, one = turn left**, seen from the thick end |
-|  |  | docs/next_version/drill_bite/BITE_TEST.md:40 | Never push harder than 1 kg. Not where cables or pipes lie. |
+|  |  | docs/next_version/drill_bite/BITE_TEST.md:39 | Never push harder than 1 kg. Not where cables or pipes lie. |
 |  |  | docs/next_version/drill_bite/BITE_TEST.md:15 | turn slowly, always with the same push, **up to 40 turns** |
 | `gbt1` | Answer: Yes: the drill pulls itself in | docs/report/after_the_drill_test/PLAN_YES.md:7 | **This is your plan if** at **150 g on ordinary ground** at least 2 of 3 tries were a yes |
 | `gbt2` | Answer: Half: the thread works, the push is missing | docs/report/after_the_drill_test/PLAN_HALF.md:9 | The thread works, the push is missing. The dart can give about 160 g on each drill (calculated). |
@@ -1450,12 +1453,12 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 | `gr2` | Answer: Free it by hand | testkit/protocols/T2_pull_out.md:56 | a frayed rope: photo, repair, start the count again |
 |  |  | docs/safety/TEST_DAY_CARD_MOTOR.md:16 | The rope lies straight, nobody stands on it or in a loop. |
 | `sd_s` | Red page: Before the drill goes into the ground | docs/safety/SMALL_TESTS_CARD.md:5 | An adult knows what lies under the ground, or you do not dig there. |
-|  |  | docs/next_version/drill_bite/BITE_TEST.md:40 | the point is sharp, keep the other hand out of its way. Never push harder than 1 kg. |
+|  |  | docs/next_version/drill_bite/BITE_TEST.md:39 | the point is sharp, keep the other hand out of its way. Never push harder than 1 kg. |
 | `sp_s` | Red page: Cord slack first. Then ask | docs/safety/SMALL_TESTS_CARD.md:39 | Bring your face near only when the cord is slack. |
 |  |  | docs/safety/SMALL_TESTS_CARD.md:6 | Glasses on. Nobody in line with a tight cord. |
 |  |  | docs/safety/SMALL_TESTS_CARD.md:13 | **No nylon, no elastic:** |
 |  |  | docs/safety/SMALL_TESTS_CARD.md:37 | Hang a small towel over the middle of the cord |
-| `ss_s` | Red page: Cord slack first. Then ask | docs/next_version/test_days/SAND_DAY_PLAN.md:48 | **Glasses on, both. Nobody in line with the cord. Never wrap it round a hand. |
+| `ss_s` | Red page: Cord slack first. Then ask | docs/next_version/test_days/SAND_DAY_PLAN.md:50 | **Glasses on, both. Nobody in line with the cord. Never wrap it round a hand. |
 |  |  | docs/safety/SMALL_TESTS_CARD.md:15 | before 10 or after 4 |
 |  |  | docs/safety/SMALL_TESTS_CARD.md:48 | **Confused, or cannot go on: 000** |
 | `sd_dir` | Answer: Look for the small dents on the thick end | docs/next_version/drill_bite/BITE_TEST.md:11 | **two = turn right, one = turn left**, seen from the thick end. No dents to find? Look at the thread, as in the picture. |
@@ -1463,19 +1466,19 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 | `sd1` | Question: Do you turn it the right way? | docs/next_version/drill_bite/BITE_TEST.md:11 | **two = turn right, one = turn left**, seen from the thick end |
 | `sd2` | Question: Is the point whole and sharp? | docs/report/after_the_drill_test/PLAN_NO.md:7 | Point not broken? Then the other drill, in a second place. |
 | `sd3` | Question: Do you push along the drill, always with the same push? | docs/next_version/drill_bite/BITE_TEST.md:15 | Push along the drill and turn slowly, always with the same push |
-|  |  | docs/next_version/drill_bite/BITE_TEST.md:13 | Close your eyes and try again until you hit it. |
+|  |  | docs/next_version/drill_bite/BITE_TEST.md:13 | Then **300 g**, then **1 kg**. |
 | `sd3n` | Answer: Learn the push first | docs/next_version/drill_bite/BITE_TEST.md:13 | Press the point on it, upright, until it shows **150 g**. Then **300 g**, then **1 kg**. |
 |  |  | docs/next_version/drill_bite/BITE_TEST.md:15 | New spot for every try, 10 cm from the last one. |
 | `sd4` | Question: Is it still under 1 cm deep after 40 turns? | docs/next_version/drill_bite/BITE_TEST.md:19 | **NO** = still under **1 cm** after 40 turns. |
 | `sd4y` | Answer: This is a NO. A NO is a result | docs/next_version/drill_bite/BITE_TEST.md:15 | Write how deep the point is after **10, 20 and 40 turns** |
 |  |  | testkit/tools/enter_words.js:240 | In mm along the drill. Not in at all is 0. |
 |  |  | docs/next_version/drill_bite/BITE_TEST.md:3 | Two teams of sums disagree about the first 2 cm. You decide it. |
-| `sd4n` | Answer: It goes in a little. Write only the mm | docs/next_version/drill_bite/BITE_TEST.md:19 | **YES** = past **2 cm** and still going (then you may stop). |
+| `sd4n` | Answer: It goes in a little. Write only the mm | docs/next_version/drill_bite/BITE_TEST.md:19 | **YES** = past **2 cm** and still going. Go on to 40 turns all the same. |
 |  |  | docs/next_version/drill_bite/BITE_TEST.md:19 | Anything between: only write the mm. |
 | `sd_br` | Answer: Do not go on with a broken point | docs/report/after_the_drill_test/PLAN_NO.md:7 | Point not broken? Then the other drill, in a second place. |
-|  |  | docs/next_version/drill_bite/BITE_TEST.md:40 | Stone hit? Do that try again. |
+|  |  | docs/next_version/drill_bite/BITE_TEST.md:39 | Stone hit? Do that try again. |
 |  |  | docs/next_version/drill_bite/BITE_TEST.md:32 | Point broken? ____ |
-| `sd_cl` | Answer: Clean it before every try | docs/next_version/test_days/REHEARSAL.md:39 | take out and clean 0.7 |
+| `sd_cl` | Answer: Clean it before every try | docs/next_version/test_days/REHEARSAL.md:54 | take out and clean 0.7 |
 |  |  | docs/next_version/drill_bite/BITE_TEST.md:32 | Date, moist or dry: |
 | `sp_t1` | Question: Is it a piece with a thread, a screw? | docs/next_version/anchor_tests/GARDEN_PULL_TEST.md:47 | **Sticks and screws.** Push a stick in by hand until it stands upright, then hammer it down to the ring, wood on top. |
 | `sp_t1n` | Answer: A stick is not turned. It is hammered in | docs/next_version/anchor_tests/GARDEN_PULL_TEST.md:47 | Push a stick in by hand until it stands upright, then hammer it down to the ring, wood on top. |
@@ -1488,7 +1491,7 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 |  |  | docs/next_version/test_days/GARDEN_DAY.md:9 | **Water the ground** if it is dry: 10 litres a square metre |
 | `sp_t4` | Answer: Nobody knows why. Stop and write to the chat | docs/next_version/anchor_tests/GARDEN_PULL_TEST.md:72 | Stone, or a piece broke: the **whole round** again, new number. Keep both, the film reader decides. |
 | `sp_cord` | Answer: Loop into the groove, then the whole round again | docs/report/paper/ONE_MORNING.md:11 | Cord in the groove, scale flat on the board. Pull **level**, 1 cm every 2 seconds. |
-|  |  | docs/next_version/test_days/GARDEN_DAY.md:44 | Broke, stopped, or perhaps a stone: write it down, photo of the hole, do the whole round again with a new number. **Both rounds go to the reader.** |
+|  |  | docs/next_version/test_days/GARDEN_DAY.md:44 | Broke, stopped (rain), cord slipped off, or perhaps a stone: write that word down, photo of the hole, do the whole round again with a new number. **Both rounds go to the reader.** |
 |  |  | docs/next_version/anchor_tests/GARDEN_PULL_TEST.md:80 | when the cord frays |
 | `sp_o1` | Question: Was it all the way in, upright, in fresh ground? | docs/report/paper/ONE_MORNING.md:9 | New ground for every pull, 40 cm from every old hole and footprint. |
 |  |  | docs/report/paper/ONE_MORNING.md:10 | down to its ring |
@@ -1507,7 +1510,7 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 |  |  | docs/next_version/anchor_tests/GARDEN_PULL_TEST.md:19 | There you **stop pulling**. |
 | `sp_j1` | Question: Hang up a bottle and lift it a little. Does the number fall again? | docs/next_version/test_days/GARDEN_DAY.md:12 | The number must fall again. It stays? Switch the hold function off. |
 |  |  | docs/next_version/anchor_tests/GARDEN_PULL_TEST.md:26 | hang up 2 litres of water in a bag, it should show about 2.0 kg |
-| `sp_j1n` | Answer: Switch the hold function off | docs/next_version/anchor_tests/GARDEN_PULL_TEST.md:61 | Take them from the film, the scale's hold function often locks too early. |
+| `sp_j1n` | Answer: Switch the hold function off | docs/next_version/anchor_tests/GARDEN_PULL_TEST.md:61 | Take them from the film, the scale's hold function can lock too early. |
 |  |  | docs/next_version/anchor_tests/GARDEN_PULL_TEST.md:26 | Then lay the scale flat and set it to zero. |
 | `sp_j2` | Question: Do you pull slowly and evenly, one centimetre every two ticks? | docs/next_version/anchor_tests/GARDEN_PULL_TEST.md:59 | Slide the scale along the board, **one centimetre every two ticks**. For the ploughs one centimetre every tick. Never jerk. |
 | `sp_j2n` | Answer: Slower, with a ticking clock | docs/next_version/anchor_tests/GARDEN_PULL_TEST.md:59 | Turn on a ticking clock app (60 ticks a minute). |
@@ -1549,30 +1552,33 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 |  |  | docs/next_version/table_test/TABLE_TEST_SHEET.pdf page 1 | Stop when the piece has moved 20 cm, when it runs away, or at 1 kg in the cup. |
 | `ss_w1` | Question: Dig 18 cm deep. Does all the sand run through your fingers? | docs/next_version/anchor_tests/GARDEN_PULL_TEST.md:32 | \| Runs through the fingers \| dry sand \| |
 |  |  | docs/next_version/anchor_tests/GARDEN_PULL_TEST.md:33 | \| A ball holds together, but falls apart when you poke it. No ribbon when you press it flat \| damp sand \| |
-| `ss_w1y` | Answer: This is dry sand. Go on | docs/next_version/test_days/SAND_DAY_PLAN.md:31 | Loosens the next lane 20 cm deep and smooths it |
+| `ss_w1y` | Answer: This is dry sand. Go on | docs/next_version/test_days/SAND_DAY_PLAN.md:37 | Loosens the next lane 20 cm deep and smooths it |
 |  |  | docs/next_version/which_ground/SAND_DAY.pdf page 1 | Dry since ______ days |
 | `ss_w1n` | Answer: Not today, or in another place | docs/next_version/which_ground/SAND_DAY.pdf page 1 | sand 18 cm deep |
-|  |  | docs/next_version/test_days/SAND_DAY_PLAN.md:14 | Dry sand: no rain for some days. |
-|  |  | docs/next_version/wheel_test/WHEEL_TEST_SHEET.pdf page 2 | Sand: dry / a little damp |
+|  |  | docs/next_version/test_days/SAND_DAY_PLAN.md:20 | Dry sand: no rain for some days. |
+|  |  | docs/next_version/which_ground/SAND_DAY.pdf page 1 | Dry since ______ days |
 | `ss_l1` | Question: Are all four pins in as far as they go, levers up? | docs/next_version/test_cart/BUILD_SHEET.pdf page 1 | Hold the pin with its lever to the middle and push it in as far as it goes. |
 |  |  | docs/next_version/which_ground/SAND_DAY.pdf page 1 | wheels LOCKED (pins in or tied) |
 | `ss_l1n` | Answer: Pins in, levers up. The whole round again | docs/next_version/test_cart/BUILD_SHEET.pdf page 1 | Turn the lever up. The pin now cannot fall out. |
-|  |  | docs/next_version/test_days/SAND_DAY_PLAN.md:47 | the whole round again |
+|  |  | docs/next_version/test_days/SAND_DAY_PLAN.md:49 | the whole round again |
 | `ss_l2` | Question: Does the rim move only 2 to 3 mm to and fro? | docs/next_version/test_cart/README.md:52 | a locked wheel moves 2 to 3 mm at its rim before it holds |
 |  |  | docs/next_version/test_cart/BUILD_SHEET.pdf page 1 | A locked wheel will probably still wiggle a little, that does no harm. |
 | `ss_l2y` | Answer: This is normal. The pull counts | docs/next_version/test_cart/BUILD_SHEET.pdf page 1 | A locked wheel will probably still wiggle a little, that does no harm. |
 | `ss_l2n` | Answer: The pin is not all the way in, or it is damaged | docs/next_version/test_cart/README.md:42 | \| Locking pin, pull of 70 N held by **one** wheel \| 8.1 MPa \| 6 \| |
 |  |  | docs/next_version/test_cart/README.md:55 | The rounded sides of pins and axles print a little rough. Scrape them if they do not go in. |
 |  |  | docs/next_version/which_ground/SAND_DAY.pdf page 1 | Another cart: cord to tie them |
-| `ss_max` | Answer: Stop. That is a result: write limit | docs/next_version/test_days/SAND_DAY_PLAN.md:45 | **One pull: cart at 15 kg, but 6 kg with turned wheels (the helper is near), scoop at 7 kg,** |
+| `ss_slow` | Answer: Write slow beside the number | docs/next_version/test_days/SAND_DAY_PLAN.md:43 | **Turn the wheels a little faster than you pull:** |
+|  |  | docs/next_version/which_ground/SAND_DAY.pdf page 1 | the sticks from 10 to 2 o'clock |
+| `ss_pin` | Answer: Pins in while you dig, always | docs/next_version/test_days/SAND_DAY_PLAN.md:43 | **All pins in while you dig,** also for "free": only then pull them out. |
+| `ss_max` | Answer: Stop. That is a result: write limit | docs/next_version/test_days/SAND_DAY_PLAN.md:47 | **One pull: cart at 15 kg, but 6 kg with turned wheels or half speed (the helper is near), scoop at 7 kg,** |
 |  |  | docs/safety/SMALL_TESTS_CARD.md:30 | hard ground **3.5, 5.5, 9 kg**. In sand: 2 kg cart **6 kg**, 5 kg cart **15 kg** |
 |  |  | docs/safety/SMALL_TESTS_CARD.md:7 | Stopping is a result. |
 | `ss_tip` | Answer: Stop the pull. Is it dug in deep enough? | docs/next_version/test_cart/BUILD_SHEET.pdf page 1 | on hard ground at 3.5 kg (2 kg cart), 5.5 (3 kg), 9 (5 kg). The 2 kg cart in sand: 6 kg. |
 |  |  | docs/next_version/test_cart/BUILD_SHEET.pdf page 1 | Tie the cord into the hole under the front edge. Pull level. |
-|  |  | docs/next_version/wheel_test/WHEEL_TEST_SHEET.pdf page 2 | or when the rear wheels lift |
-| `ss_sl` | Answer: It slides: write 0. That is a result | docs/next_version/test_days/SAND_DAY_PLAN.md:41 | It only slides: 0. |
-|  |  | docs/next_version/test_days/SAND_DAY_PLAN.md:8 | file both front edges thin from below. Tape on coins: 10 g near the nose, 5 g on each side of the line end |
-|  |  | docs/next_version/test_days/SAND_DAY_PLAN.md:48 | Never drop or throw the scoop |
+|  |  | docs/next_version/which_ground/SAND_DAY.pdf page 1 | or when the rear wheels lift |
+| `ss_sl` | Answer: It slides: write 0. That is a result | docs/next_version/test_days/SAND_DAY_PLAN.md:43 | It only slides: 0. |
+|  |  | docs/next_version/test_days/SAND_DAY_PLAN.md:13 | file both front edges thin from below. Tape on coins: 10 g near the nose, 5 g on each side of the line end |
+|  |  | docs/next_version/test_days/SAND_DAY_PLAN.md:50 | Never drop or throw the scoop |
 | `sr_open` | Answer: Choose Open as project | base/print_sets/ready/HOW_TO_OPEN_AND_PRINT.pdf page 1 | Never "Import geometry only": that throws the settings away. |
 |  |  | base/print_sets/ready/HOW_TO_OPEN_AND_PRINT.pdf page 1 | Do not press Arrange or Auto orient, do not sync the filaments. |
 |  |  | base/print_sets/ready/HOW_TO_OPEN_AND_PRINT.pdf page 1 | The PLA roll says Bambu PLA Basic? |
@@ -1594,7 +1600,7 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 | `sr_brim` | Answer: Cut it, do not tear it | docs/next_version/anchor_tests/GARDEN_PULL_TEST.md:18 | Cut off the brim, and the thin foot under the folded plough. |
 |  |  | docs/next_version/faster_print/print_these_next/00_READ_THIS_FIRST.pdf page 3 | Hold the thick end, never the thread. |
 |  |  | docs/build/START_HERE.md:56 | with a sharp knife |
-|  |  | docs/next_version/test_days/SAND_DAY_PLAN.md:8 | file both front edges thin from below |
+|  |  | docs/next_version/test_days/SAND_DAY_PLAN.md:13 | file both front edges thin from below |
 | `sr_time` | Question: Is it more than a quarter away from the sheet? | docs/next_version/faster_print/PRINT_THESE_NEXT.pdf page 2 | Time or grams more than a quarter off? Stop, send a photo. |
 |  |  | docs/next_version/faster_print/PRINT_THESE_NEXT.pdf page 1 | about 2.9 hours, 110 g of PLA |
 |  |  | docs/next_version/faster_print/PRINT_THESE_NEXT.pdf page 2 | 176 minutes (2 h 56), 95 g, PLA |
@@ -1603,32 +1609,32 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 |  |  | docs/next_version/faster_print/PRINT_THESE_NEXT.pdf page 2 | Time or grams more than a quarter off? Stop, send a photo. |
 | `sr_timen` | Answer: Close enough. Print | docs/next_version/faster_print/PRINT_THESE_NEXT.pdf page 2 | Times are calculated, none of these plates has been printed yet. |
 | `sc_no` | Answer: Plug out, other socket, other programs closed | docs/build/ELECTRONICS_BENCH.pdf page 2 | Plug out, count to 5, into another USB socket. Straight into the Jetson, not through a hub. |
-|  |  | jetson_smart/smart_rover/demo.py:300 | CAMERA BUSY |
+|  |  | jetson_smart/smart_rover/demo.py:305 | CAMERA BUSY |
 |  |  | jetson_smart/DESK_PLAN.md:7 | Close the operator page if it is open. |
-|  |  | jetson_smart/smart_rover/demo.py:296 | I keep looking. q ends. |
-| `sc_wr` | Answer: Tell it another camera number | jetson_smart/DESK_PLAN.md:39 | `python3 start.py demo --camera 1` (or 0, 2) |
+|  |  | jetson_smart/smart_rover/demo.py:301 | I keep looking. q ends. |
+| `sc_wr` | Answer: Tell it another camera number | jetson_smart/DESK_PLAN.md:41 | `python3 start.py demo --camera 1` (or 0, 2) |
 |  |  | docs/build/ELECTRONICS_BENCH.pdf page 2 | One webcam can give two lines. That is normal. |
 |  |  | docs/build/ELECTRONICS_BENCH.pdf page 2 | python3 -m grappstar cameras |
-| `sc_dk` | Answer: More light, a cloth with a pattern, lens down | jetson_smart/DESK_PLAN.md:40 | more light, a cloth with more pattern |
-|  |  | jetson_smart/smart_rover/demo.py:49 | too bright: turn the camera away from the window |
-|  |  | jetson_smart/smart_rover/demo.py:54 | something else is moving in the picture |
-|  |  | jetson_smart/DESK_PLAN.md:13 | lens **20 cm** above the blanket |
-| `sc_r1` | Question: Did the camera stand still at that moment? | jetson_smart/DESK_PLAN.md:25 | LOOK, then **STUCK** (red) after about 2 s |
-| `sc_r1y` | Answer: This is right. Red is no fault here | jetson_smart/DESK_PLAN.md:26 | push the book slowly and evenly forward, a hand's width each second |
-|  |  | jetson_smart/DESK_PLAN.md:34 | How often out of 10? |
-| `sc_r1n` | Answer: Push faster, or tilt the lens lower | jetson_smart/DESK_PLAN.md:41 | push faster, or tilt the camera lower. Other height? Add `--height 0.12` |
-|  |  | jetson_smart/DESK_PLAN.md:34 | did it ever say STUCK while you pushed? |
+| `sc_dk` | Answer: More light, a cloth with a pattern, lens down | jetson_smart/DESK_PLAN.md:42 | more light, a cloth with more pattern |
+|  |  | jetson_smart/smart_rover/demo.py:50 | too bright: turn the camera away from the window |
+|  |  | jetson_smart/smart_rover/demo.py:55 | something else is moving in the picture |
+|  |  | jetson_smart/DESK_PLAN.md:15 | lens **20 cm** above the blanket |
+| `sc_r1` | Question: Did the camera stand still at that moment? | jetson_smart/DESK_PLAN.md:27 | LOOK, then **STUCK** (red) after about 2 s |
+| `sc_r1y` | Answer: This is right. Red is no fault here | jetson_smart/DESK_PLAN.md:28 | push the book slowly and evenly forward, a hand's width each second |
+|  |  | jetson_smart/DESK_PLAN.md:36 | How often out of 10? |
+| `sc_r1n` | Answer: Push faster, or tilt the lens lower | jetson_smart/DESK_PLAN.md:43 | push faster, or tilt the camera lower. Other height? Add `--height 0.12` |
+|  |  | jetson_smart/DESK_PLAN.md:36 | did it ever say STUCK while you pushed? |
 | `sc_gu` | Answer: This is right when you did not pull it back | jetson_smart/WEBCAM_ALONE.md:85 | Pull it slowly back: FREE. Don't: GIVE UP. |
 |  |  | jetson_smart/WEBCAM_ALONE.md:78 | then off for good: "Call a person." |
 |  |  | jetson_smart/WEBCAM_ALONE.md:76 | for only **4 cm of rim** |
-| `sc_dig` | Answer: Normal when you slow down | jetson_smart/DESK_PLAN.md:27 | first **DIGGING IN** (orange), then **STUCK** after about 2 to 4 s |
+| `sc_dig` | Answer: Normal when you slow down | jetson_smart/DESK_PLAN.md:29 | first **DIGGING IN** (orange), then **STUCK** after about 2 to 4 s |
 |  |  | jetson_smart/WEBCAM_ALONE.md:48 | expect a false warning every two minutes or so |
 | `sc_ck` | Answer: Let it check itself | jetson_smart/smart_rover/check.py:96 | NOT READY yet. Look at the line%s with NO: %s |
-|  |  | jetson_smart/smart_rover/check.py:107 | One moment, this takes about 5 seconds. |
-|  |  | jetson_smart/DESK_PLAN.md:42 | type it on the Jetson's own screen, not over ssh |
+|  |  | jetson_smart/smart_rover/check.py:108 | One moment, this takes about 5 seconds. |
+|  |  | jetson_smart/DESK_PLAN.md:44 | type it on the Jetson's own screen, not over ssh |
 |  |  | jetson_smart/start.py:1 | start.py demo     (or: check) |
 | `sc_end` | Answer: Photo of the screen. Enough for today | docs/build/ELECTRONICS_BENCH.pdf page 2 | Or when the same fault comes back three times: photo of the |
-|  |  | jetson_smart/smart_rover/__main__.py:88 | smart_rover_problem.txt |
+|  |  | jetson_smart/smart_rover/__main__.py:91 | smart_rover_problem.txt |
 | `ev_s1` | Question: Can you see the floor of the deep square hole near the nose? | docs/build/dart_one_evening/DART_ONE_EVENING.pdf page 1 | the deep hole goes 38 mm down |
 |  |  | docs/build/dart_one_evening/REHEARSAL.md:12 | Support sits 38 mm deep in a hole of 15 x 19 mm and 27 mm deep in each drill |
 | `ev_s1n` | Answer: Pull it out in small pieces | docs/build/dart_one_evening/DART_ONE_EVENING.pdf page 1 | Glasses on. Pull all support out of the orange |
@@ -1704,6 +1710,8 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 | `fs_dn` | Answer: Learn the push once more, then go on | docs/next_version/set_before/machine/FIRST_HOUR.md:13 | Do it again before each try. **Never press harder to get it in.** |
 | `fs_d2` | Answer: This is what we expect. Measure the depth | docs/next_version/set_before/machine/FIRST_HOUR.md:5 | 0.6 kg goes 2.4 cm deep, 0.9 kg 3.6 cm, 1.5 kg 5.2 cm |
 |  |  | docs/next_version/set_before/machine/FIRST_HOUR.md:21 | **Pull at the depth it reached.** Scale into the line, level, slowly. |
+| `fs_sp` | Answer: That is a result. It counts | docs/next_version/set_before/machine/FIRST_HOUR.md:18 | **Stop when it goes no deeper** in two turns |
+|  |  | docs/next_version/set_before/machine/FIRST_HOUR.md:15 | Every stick is one try, in that order, and stays in the table. |
 | `fs_k` | Answer: Scrape the roof of the slot flat | docs/next_version/set_before/machine/FIRST_HOUR.md:7 | If not, scrape the roof of the slot flat with a knife. |
 |  |  | docs/next_version/set_before/machine/FIRST_HOUR.md:7 | Break the thin stand off the screw, file the point sharp. |
 | `fs_st` | Answer: Write stuck. That is a result | docs/next_version/set_before/machine/FIRST_HOUR.md:20 | **Let go:** pull the key gently toward its open side. Does it slide off by itself? |

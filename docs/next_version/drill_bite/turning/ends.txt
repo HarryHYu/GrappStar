@@ -1,0 +1,16 @@
+TODAY settled loam first   past 20 mm at 150 / 300 / 1000 g: [29, 63, 96] %, middle depth [9.0, 38.0, 60.0] mm
+TODAY settled loam second  past 20 mm at 150 / 300 / 1000 g: [50, 84, 99] %, middle depth [20.0, 60.0, 60.0] mm
+TODAY dug bed      first   past 20 mm at 150 / 300 / 1000 g: [72, 91, 100] %, middle depth [60.0, 60.0, 60.0] mm
+TODAY dug bed      second  past 20 mm at 150 / 300 / 1000 g: [93, 99, 100] %, middle depth [60.0, 60.0, 60.0] mm
+THIN  settled loam first   past 20 mm at 150 / 300 / 1000 g: [47, 79, 100] %, middle depth [17.0, 59.0, 60.0] mm
+THIN  settled loam second  past 20 mm at 150 / 300 / 1000 g: [72, 95, 100] %, middle depth [42.0, 60.0, 60.0] mm
+THIN  dug bed      first   past 20 mm at 150 / 300 / 1000 g: [84, 98, 100] %, middle depth [60.0, 60.0, 60.0] mm
+THIN  dug bed      second  past 20 mm at 150 / 300 / 1000 g: [98, 99, 100] %, middle depth [60.0, 60.0, 60.0] mm
+LIPS  settled loam first   past 20 mm at 150 / 300 / 1000 g: [12, 71, 100] %, middle depth [1.0, 60.0, 60.0] mm
+LIPS  settled loam second  past 20 mm at 150 / 300 / 1000 g: [34, 79, 100] %, middle depth [1.0, 60.0, 60.0] mm
+LIPS  dug bed      first   past 20 mm at 150 / 300 / 1000 g: [81, 96, 100] %, middle depth [60.0, 60.0, 60.0] mm
+LIPS  dug bed      second  past 20 mm at 150 / 300 / 1000 g: [89, 98, 100] %, middle depth [60.0, 60.0, 60.0] mm
+WIRE  settled loam first   past 20 mm at 150 / 300 / 1000 g: [45, 79, 100] %, middle depth [14.0, 59.0, 60.0] mm
+WIRE  settled loam second  past 20 mm at 150 / 300 / 1000 g: [80, 98, 100] %, middle depth [46.0, 60.0, 60.0] mm
+WIRE  dug bed      first   past 20 mm at 150 / 300 / 1000 g: [84, 98, 100] %, middle depth [60.0, 60.0, 60.0] mm
+WIRE  dug bed      second  past 20 mm at 150 / 300 / 1000 g: [99, 100, 100] %, middle depth [60.0, 60.0, 60.0] mm

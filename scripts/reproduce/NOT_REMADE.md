@@ -33,7 +33,7 @@ Made by scripts/reproduce/ledger.py. S and R marks: appendix D and E of the repo
 | 3. How it is drawn to work, step | 24 | DRAWING: S3, S11, S37 | The motor should turn forward and pull a sled (the slider that carries the dart) back against one to three springs, in 24 small steps. |
 | 3. How it is drawn to work, step | 40 50 | A LIMIT chosen for the program or the test, see base/spec/D51.md and docs/safety | The program stops at 40 N and never allows more than 50 N. |
 | 4. The dart | 50 | DRAWING: S3, S11, S37 | They swing down by 50 degrees, and the tips point back toward the rover. |
-| 4. The dart | 75 | the slope, load or size put into the sum; the answer is checked | At 75 N each stop would take about 197 to 199 N. |
+| 4. The dart | 75 | the slope, load or size put into the sum; the answer is checked | At 75 N each stop would take about 198 N. |
 | 4. The dart | 10 | A LIMIT chosen for the program or the test, see base/spec/D51.md and docs/safety | If the drills stop early in hard ground, a pull of about 10 N could already be too much for the small motor. |
 | 4. The dart | 16 | DRAWING: S3, S11, S37 | The drills are printed screws with a motor inside, 16 mm wide, with a sharp point. |
 | 4. The dart | 46.5 | DRAWING, or a depth chosen for the sum (S3, S52) | They are drawn to reach 46.5 mm deep. |
@@ -153,7 +153,7 @@ Made by scripts/reproduce/ledger.py. S and R marks: appendix D and E of the repo
 | Appendix B. The models, and sums | 61 12 5.1 | SUM TO DO BY HAND, written out in the report; 9 to 15 s is a guess | The drill is 61 mm long in the soil, one turn is 12 mm, so 5.1 turns. |
 | Appendix B. The models, and sums | 7.4 60 5.1 | SUM TO DO BY HAND, written out in the report; 9 to 15 s is a guess | At 7.4 V the free motor makes about 60 turns a minute: 5.1 s if every turn bites and nothing slows it. |
 | Appendix B. The models, and sums | 9 15 | SUM TO DO BY HAND, written out in the report; 9 to 15 s is a guess | We write 9 to 15 s. |
-| Appendix B. The models, and sums | 14.7 | SUM TO DO BY HAND, written out in the report; 9 to 15 s is a guess | The finger sits 14.7 mm from the axle: 2.89 / 0.0147 = 197 to 199 N. |
+| Appendix B. The models, and sums | 14.6 | SUM TO DO BY HAND, written out in the report; 9 to 15 s is a guess | The finger sits 14.6 mm from the axle: 2.89 / 0.0146 = 198 N. |
 | Appendix B. The models, and sums | 6 12 1.5 | GUESS or data sheet, an input of the sums (S12, S30) | The winch motor is taken as 6 N m and 12 A when held, 1.5 A when free. |
 | Appendix B. The models, and sums | 1977, | A FORMULA out of a book | Wedge of soil in front of one drill (after McKyes and Ali 1977, written from memory by the tool and compared with published curves): |
 | Appendix B. The models, and sums | 2 3 | A FORMULA out of a book | W = g z r/2 (w + 2s/3) weight of the wedge |

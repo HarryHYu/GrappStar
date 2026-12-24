@@ -4,7 +4,7 @@ One guide from parts to first mission: print, wire, flash, calibrate, test. Ever
 wiring step starts with the battery unplugged.
 
 
-Built 2026-12-24 20:07 Sydney time from commit `30d4c08e6`.
+Built 2026-12-24 20:20 Sydney time from commit `b86115d5`.
 
 
 How to use it: read section 1 and 2 first, then work through the "Order of work" list in section 1. Where a section
@@ -1010,7 +1010,7 @@ Order: 4a to 4g first. With the PLA parts of 4f do every test WITHOUT springs. T
 
 ![One foot: its rear tab is under the bridge, its front edge behind the low step, one screw.](../../base/stages/4_launcher/img/feet.jpg "110 mm")
 
-**No board, no screws?** Leave them out in step 9 and stand the launcher on the floor with weight on the deck: at least **2 kg for one spring, 4 kg for two, 6 kg for three.** A full 2 litre bottle is 2 kg. The first one stands in the right rear corner of the deck, close to the right edge; the next 2 kg (sugar, flour, sand in a flat bag) lie under the rail at the rear; the last bottle stands in front of the first. Nothing may touch the yoke or the springs when the sled goes back. Two screw clamps, or a belt pulled tight over the rear of the deck and round a table, hold just as well. Without weight the rear end jumps up by 2 cm with one spring and by 9 cm with three, just after the dart has gone. **By hand always weigh it down**, also with one spring. (With the motor side on it the launcher is heavier: then other words hold, on the sheet of the motor side.)
+**No board, no screws?** Leave them out in step 9 and stand the launcher on the floor with weight on the deck: at least **2 kg for one spring, 4 kg for two, 6 kg for three.** A full 2 litre bottle is 2 kg. The first one stands in the right rear corner of the deck, close to the right edge; the next 2 kg (sugar, flour, sand in a flat bag) lie under the rail at the rear; the last bottle stands in front of the first. Nothing may touch the yoke or the springs when the sled goes back. Two screw clamps, or a belt pulled tight over the rear of the deck and round a table, hold just as well. Without weight the rear end jumps up by 2 cm with one spring and by 7 cm with three, just after the dart has gone. **By hand always weigh it down**, also with one spring. (With the motor side on it the launcher is heavier: then other words hold, on the sheet of the motor side.)
 
 ### Test 1: without springs
 
@@ -3719,7 +3719,7 @@ Photo rule: for a caliper reading, take a photo with the caliper on the part and
 
 | Item | What it is | Used for |
 |---|---|---|
-| C1 M3 x 8 screws | count them: 57 for the base (60 if the old screws of the wiper motor's cover are gone), 5 for the dart | everything |
+| C1 M3 x 8 screws | count them: 57 for the base (60 if the old screws of the wiper motor's cover are gone), 5 for the dart, 11 to fix the launcher on the rover (73 in all) | everything |
 | C2 Two one-way bearings CSK20PP | steel rings, 47 mm outside, 20 mm hole | base, stages 1 and 4 |
 | C3 M3 brass inserts | count them: 19 for the base, 7 again in its strong parts, 7 for the dart, 5 again in its strong frame (1 for the base's small fit test, 6 for the dart's, if you print them). Pull them out of the plain parts if they run short. How wide and how long is one? | everything |
 | C7 Resistors 2 x 10 k, 1 k, 680 R, 100 k, 22 k; a 1 uF capacitor | small parts with coloured rings, meter each on ohms | base electronics |
@@ -3775,7 +3775,7 @@ Send them, or ask a Claude Code session in the repository to enter them. By hand
 ## Numbers still assumed in params.py right now
 
 
-params.py version: `1.12.0-D51`.
+params.py version: `1.5.0`.
 
 | params.py name | State | Who fixes it |
 |---|---|---|

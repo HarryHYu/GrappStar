@@ -1,4 +1,4 @@
-# The test kit's page and the practice page in a real browser. Starts when a file in the folders below changes. See tests.yml.
+# The test kit's page, the practice page and the morning page in a real browser. Starts when a file in the folders below changes. See tests.yml.
 name: Tests in a browser
 
 on:
@@ -9,6 +9,7 @@ on:
       - testkit/**
       - docs/learn/**
       - docs/next_version/anchor_tests/results/**
+      - docs/build/today_page/**
       - base/out/d51/physics/**
       - .github/workflows/tests-browser.yml
   pull_request:
@@ -16,6 +17,7 @@ on:
       - testkit/**
       - docs/learn/**
       - docs/next_version/anchor_tests/results/**
+      - docs/build/today_page/**
       - base/out/d51/physics/**
       - .github/workflows/tests-browser.yml
 
@@ -43,6 +45,7 @@ jobs:
         with:
           sparse-checkout: |
             base/out/d51/physics
+            docs/build/today_page
             docs/learn
             docs/next_version/anchor_tests/results
             testkit
@@ -68,4 +71,6 @@ jobs:
       - run: node docs/next_version/anchor_tests/results/kill_test.js
         if: ${{ !cancelled() }}
       - run: node docs/learn/practice/browser_test.js
+        if: ${{ !cancelled() }}
+      - run: node docs/build/today_page/test_page.js      # the student's morning page, about 25 s
         if: ${{ !cancelled() }}

@@ -45,7 +45,7 @@ def shots():
 
 
 if __name__ == "__main__":
-    t = open(H + "/shots_page.html", encoding="utf-8").read(); j = lambda x: json.dumps(x, ensure_ascii=False).replace("</", "<\\/")
+    t = open(H + "/shots_page.html", encoding="utf-8").read().replace("<!--COPY NOTE-->", open(H + "/../../../scripts/copy_note.html", encoding="utf-8").read().strip()); j = lambda x: json.dumps(x, ensure_ascii=False).replace("</", "<\\/")
     assert t.count("/*SHOTS*/[]") == 1 and t.count("/*FLAGS*/[]") == 1
     t = t.replace("/*SHOTS*/[]", j(shots())).replace("/*FLAGS*/[]", j(FLAGS)); assert "\u2014" not in t and "http" not in t
     open(H + "/shots.html", "w", encoding="utf-8").write(t); print("shots.html", round(len(t) / 1000), "kB")

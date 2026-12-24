@@ -88,7 +88,7 @@ NUT_M8_H = 6.5                # M8 nut height (DIN 934)
 def _hub_on_wiper(g, P):
     """D48: the coupler hub follows the wiper shaft. params WIPER boss_face_y is the boss face (world y); hub_h,
     shaft_len and thread_len come from params WIPER with cad-frame's motor model defaults (the function the frame
-    builds frame_wiper_shaft from), so Harry's measurements move the shaft and the hub together. The hub stands 1.0
+    builds frame_wiper_shaft from), so the builder's measurements move the shaft and the hub together. The hub stands 1.0
     above the output boss (0.5 once the nut has pulled it onto the end of the flats), the D bore runs from 2.5 above
     the boss to 0.5 past the flats, the M8 nut sits on the thread with two pitches of thread above it, at least 2 mm
     above the D bore end and inside the hub."""

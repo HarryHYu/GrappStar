@@ -14,10 +14,11 @@ PAGES = {                                                       # short name : f
     'fix': 'docs/build/fix_it/fix_it.html', 'enter': 'testkit/enter.html', 'pulls': 'docs/next_version/anchor_tests/results/ENTER_PULLS.html',
     'wires': 'docs/build/wire_guide_launcher.html', 'practice': 'docs/learn/practice/index.html', 'judges': 'docs/learn/judges/judges.html',
     **{'site_' + n: f'site/{n}.html' for n in ('index', 'next', 'try', 'data', 'films')},
-    'shots': 'docs/report/rough_cut/shots.html', 'build3d': 'base/print_sets/BUILD_IN_3D.html', 'viewer': 'kedge/pub39/index.html',
+    'shots': 'docs/report/rough_cut/shots.html', 'build3d': 'base/print_sets/BUILD_IN_3D.html', 'viewer': 'kedge/pub39/index.html', 'today': 'docs/build/today_page/today.html',
 }
 KEYBOARD = 336                                                  # height of an iPhone's keyboard with its bar, px
 arg = lambda n: sys.argv[sys.argv.index(n) + 1] if n in sys.argv else ''
+ROOT = os.path.abspath(arg('--root')) if arg('--root') else ROOT      # another folder with the same pages, for example the state of another branch
 only, SHOTS = [x for x in arg('--only').split(',') if x], arg('--shots')
 faults = []
 
@@ -42,6 +43,9 @@ class Quiet(http.server.SimpleHTTPRequestHandler):
         try: super().copyfile(a, b)
         except (BrokenPipeError, ConnectionResetError): pass
     def do_GET(self):
+        if self.path == '/' + PAGES['viewer']:                  # a page without a head: whoever publishes it puts one round it
+            t = b'<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">' + open(f'{ROOT}/{PAGES["viewer"]}', 'rb').read()
+            self.send_response(200); self.send_header('Content-Type', 'text/html'); self.send_header('Content-Length', str(len(t))); self.end_headers(); self.wfile.write(t); return
         if not self.path.startswith('/__shell?'): return super().do_GET()
         q = dict(urllib.parse.parse_qsl(self.path.split('?', 1)[1])); lock = ' sandbox="allow-scripts"' if q.get('lock') else ''
         t = f'<!doctype html><body style="margin:0"><iframe id="f"{lock} src="/{q["src"]}" style="width:{q["w"]}px;height:{q["h"]}px;border:0;display:block"></iframe>'.encode()
@@ -113,11 +117,12 @@ LOOK = """const w=document.documentElement.clientWidth,o=[],see=e=>{const r=e.ge
 if(document.documentElement.scrollWidth>w+1)o.push('page is '+(document.documentElement.scrollWidth-w)+' px wider than the screen');
 for(const e of document.querySelectorAll('input,textarea,select')){if(!see(e))continue;const t=(e.type||'').toLowerCase();if(!['checkbox','radio','range','file','button'].includes(t)&&parseFloat(getComputedStyle(e).fontSize)<16)o.push('letters under 16 px in '+say(e)+' ('+getComputedStyle(e).fontSize+')')}
 const s=[...document.querySelectorAll('button,summary,select')].filter(e=>{const r=e.getBoundingClientRect();return see(e)&&(r.height<28||r.width<28)});if(s.length){const r=s[0].getBoundingClientRect();o.push('small to touch: '+say(s[0])+' '+Math.round(r.width)+' x '+Math.round(r.height)+(s.length>1?', and others':''))}
-const m=/.{0,30}(undefined|NaN|\\[object).{0,30}/.exec(document.body.innerText);if(m)o.push('broken words: '+m[0]);return [...new Set(o)]"""
+const k=document.getElementById('copy_note');if(k&&see(k))o.push('says "This copy may not work" although its program runs');const m=/.{0,30}(undefined|NaN|\\[object).{0,30}/.exec(document.body.innerText);if(m)o.push('broken words: '+m[0]);return [...new Set(o)]"""
 ERRORS = "window.__e=window.__e||[];addEventListener('error',e=>__e.push(e.message||String(e.target&&(e.target.src||e.target.href))),true);addEventListener('unhandledrejection',e=>__e.push('promise: '+(e.reason&&e.reason.message||e.reason)))"
 
 
 def look(tab, page, where):
+    if page == 'viewer' and where.startswith('file'): return    # wide window, made for a computer there, and without its model: viewer() looks at that
     for x in tab.js(LOOK): fault(page, f'{where}: {x}')
     for x in tab.js('return window.__e||[]'): fault(page, f'{where}: error {x}')
 
@@ -143,6 +148,12 @@ def again(tab, url, inner):
 def enter(tab, page, where, high, keeps, back):
     """the stick test by hand: two tries, a comma in the number, then reload and copy"""
     rows = lambda: tab.js("return Object.values(data.rows).flat().length")
+    for g in tab.js("return [...document.querySelectorAll('[id^=go_]')].map(e=>'#'+e.id)"):      # every test once: its first screen and the one after it
+        tab.click(g); time.sleep(.25); look(tab, page, f'{where}, {g}')
+        if tab.js("const b=document.querySelector('#go');return !!b&&b.getAttribute('aria-disabled')!=='true'"): tab.click('#go'); time.sleep(.25); look(tab, page, f'{where}, {g}, begun')
+        for i in range(6):
+            if tab.js("return !!document.querySelector('#go_T9')"): break
+            tab.click('#nav_home' if tab.js("return !!document.querySelector('#nav_home')") else '#back'); time.sleep(.2)
     tab.click('#go_T9'); time.sleep(.3)
     for i in range(60):
         if rows() >= 2: break
@@ -177,7 +188,7 @@ def pulls(tab, page, where, high, keeps, back):
     if keeps:
         time.sleep(.4); back()
         if n() != 1: fault(page, f'{where}: 1 pull saved, {n()} there after loading again')
-    tab.js(CATCH); tab.click('#csv'); time.sleep(.6); f = tab.js('return __files'); text = f and f[0]['text'] or ''
+    tab.js(CATCH); tab.click('#csv'); time.sleep(.6); f = tab.js('return __files'); text = f and f[0]['text'] or tab.js("return document.querySelector('#text').value")      # in a frame it copies instead of saving a file
     if '4.5' not in text: fault(page, f'{where}: the saved table does not hold 4.5: {text[:80]!r}')
     tab.click('#copy'); time.sleep(.4); t = tab.js("return [document.querySelector('#copy').textContent,document.querySelector('#text').value]")
     if '4.5' not in t[1]: fault(page, f'{where}: nothing to copy')
@@ -241,7 +252,7 @@ PAINTED = "const c=document.querySelector('canvas');if(!c)return 'no canvas';ret
 
 
 def build3d(tab, page, where, high, keeps, back):
-    tab.click('#next'); t0 = time.time()
+    tab.wait("window.B3DAPI&&document.querySelector('#load').hidden", 30); tab.click('#next'); t0 = time.time()
     while 'Step 2' not in tab.js("return document.body.innerText") and time.time() - t0 < 8: time.sleep(.2)
     t = tab.js("return document.body.innerText")
     if 'Step 2' not in t: fault(page, f'{where}: Next does not go on')
@@ -251,10 +262,25 @@ def build3d(tab, page, where, high, keeps, back):
     print('   canvas, size:', tab.js("const c=document.querySelector('canvas'),r=c.getBoundingClientRect();return [r.width,r.height,!!(c.getContext('webgl2')||c.getContext('webgl'))]"))
 
 
+def viewer(tab, page, where, high, keeps, back):
+    """its model lies in files beside it: they load from a web page, not from a file. Then the page must say so"""
+    time.sleep(4); n = tab.js("return document.querySelectorAll('#list .part').length"); said = 'did not load' in tab.js("return document.querySelector('#hint').textContent")
+    if where in ('file', 'locked frame'):
+        if not n and not said: fault(page, f'{where}: no model, and no word about it')
+        print('   model:', 'there' if n else 'not there, and the page says so')
+    elif not n: fault(page, f'{where}: the model does not load')
+    if high <= 844 and n and where != 'file': tab.click('#toggle'); time.sleep(.5); look(tab, page, where + ', panel'); tab.click('#toggle'); time.sleep(.4)
+
+
+def today(tab, page, where, high, keeps, back):
+    for i in range(tab.js("return [...document.querySelectorAll('button')].filter(e=>e.offsetParent).length")):
+        if tab.js("const b=[...document.querySelectorAll('button')].filter(e=>e.offsetParent)[arguments[0]];if(!b||b.disabled)return 0;b.click();return 1", i): time.sleep(.12); look(tab, page, f'{where}, button {i + 1}')
+
+
 def nothing(*a): pass
 
 
-FLOWS = dict(enter=enter, pulls=pulls, fix=fix, wires=wires, practice=practice, judges=judges, shots=shots, build3d=build3d)
+FLOWS = dict(enter=enter, pulls=pulls, fix=fix, wires=wires, practice=practice, judges=judges, shots=shots, build3d=build3d, viewer=viewer, today=today)
 
 
 def main():

@@ -60,6 +60,6 @@ SUBSYSTEM=="video4linux", ATTRS{idVendor}=="1532", ATTRS{idProduct}=="0e06", ATT
 #SUBSYSTEM=="video4linux", ATTRS{idVendor}=="1532", ATTR{index}=="0", SYMLINK+="grappstar-rovercam", MODE="0660", GROUP="video"
 
 # Dart video: DIGITNOW style USB capture dongle fed by the RC832 receiver.
-# VERIFIED on Harry's DIGITNOW dongle: lsusb 534d:0021 "MacroSilicon MS210x Video Grabber" (13 Dec 2026).
+# VERIFIED on the builder's DIGITNOW dongle: lsusb 534d:0021 "MacroSilicon MS210x Video Grabber" (13 Dec 2026).
 # Other MacroSilicon dongles report 534d:2109 (MS2109): change idProduct if lsusb shows that.
 SUBSYSTEM=="video4linux", ATTRS{idVendor}=="534d", ATTRS{idProduct}=="0021", ATTR{index}=="0", SYMLINK+="grappstar-dartcam", MODE="0660", GROUP="video"

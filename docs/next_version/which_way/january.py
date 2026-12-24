@@ -11,7 +11,7 @@ P = dict(
     wrong=(.25, 'G', 'chance, for each truth alone, that we are badly wrong'), mornings=(8, 'G', 'mornings that are planned in January'), rain=(.25, 'G', 'a planned morning is lost by rain, garden and drill'), rain_sand=(.35, 'G', 'the same for the sand: it must be dry, and no wind'), skip=(.10, 'G', 'nobody has time or wants to'),
     broke=(.07, 'G', 'something breaks and there is no spare: a garden morning stops after 3 rounds'), short=(.10, 'G', 'a sand morning ends with fewer than 5 rounds: no answer, do it again'), scoop_broke=(.10, 'G', 'the scoop breaks on sand morning 2: do it again'),
     hand=(.25, 'G', 'one try of the drill against the next, log'), flat=(1.2, 'G', 'the flat drill needs so much more push'), one_cm=(.55, 'G', 'push for 1 cm / push for 2 cm'), pull=(.30, 'G', 'one pull against the next, screw and sand, log'), day=(.15, 'G', 'one day against another, screw, log'), site=(.20, 'G', 'the sand of the test against the sand of the crossing, log'), helper=(.05, 'G', 'error of the helper who turns the wheels, share of the weight'), big=(1.7, 'S', '140 g scoop / 104 g scoop'))
-HOURS = dict(drill=.5, hour=1., bed=.5, ten=1., garden1=2.75, garden2=2.75, garden3=2.75, sand1=3.5, sand2=3.5)                                    # hours of the sheets, all guessed
+HOURS = dict(drill=.5, hour=1., bed=.5, ten=1., garden1=2.75, garden2=2.75, garden3=2.75, sand1=3.35, sand2=3.5)                                    # hours of the sheets, all guessed
 A, B, C, D, E, F_, G3 = ('drill', 'hour'), ('bed', 'ten'), ('garden1',), ('garden2',), ('sand1',), ('sand2',), ('garden3',)                       # what fits into one morning
 CALENDAR = (A, B, C, D, E, F_, G3); SANDFIRST = (A, B, E, F_, C, D, G3); LATE = (A, E, F_, B, C, D, G3)
 ASK = ('drill', 'screw', 'thread', 'wheels', 'turned', 'scoop')
@@ -43,10 +43,10 @@ def tests(t):
     def look(c):
         m = d[:, c]; k = len(c); w = TS.t_mark(k) * m.std(1, ddof=1) / k ** .5; m = m.mean(1); less, more = -m[:, 0] / w[:, 0], m[:, 1] / w[:, 1]; return np.where((less > 1) & (more > 1), MID, np.where(more > 1, YES, np.where(less > 1, NO, OPEN))), np.maximum(less, more)
     for k in (6, 9, 12): o['garden', k], near = look(list(range(k))); o['half', k] = (o['garden', k] == OPEN) & (near >= TS.HALF); o['garden', k, 3] = look(list(range(k)) + list(range(12, 20)))[0]
-    # sand morning 1 and 2: 5 rounds, all over 1 and the middle one 1.5 or more = yes, 2 or fewer over 1 = no
-    p = lambda m: 5 * m[:, None] * np.exp(z(v['pull'], 5)); five = lambda a, b: (lambda q: np.where(((q > 1).all(1)) & (np.median(q, 1) >= 1.5), YES, np.where((q > 1).sum(1) <= 2, NO, OPEN)))(a / b)
-    Lo, Fr, Tu = p(t['Ls']), p(t['Fs']), np.maximum(p(t['Ds']) + 5 * z(v['helper'])[:, None], 0); o['wheels'] = five(Lo, Fr); m = np.median(Tu, 1); o['turned'] = np.where(m < 2.1, YES, np.where(m > 2.9, NO, OPEN)); o['freepull'] = np.median(Fr, 1)
-    Sc = np.minimum(t['Ss'][:, None] * np.exp(z(v['pull'], 5)), 7); o['scoop'] = five(Sc, p(t['Ls'])); o['scoop kg'] = Sc.mean(1); return o
+    # sand morning 1: 6 rounds, 5 of them over 1 and the middle one 1.5 or more = yes. Morning 2: 5 rounds, all over 1. 2 or fewer over 1 = no
+    p = lambda m, k=6: 5 * m[:, None] * np.exp(z(v['pull'], k)); verdict = lambda a, b: (lambda q: np.where(((q > 1).sum(1) >= 5) & (np.median(q, 1) >= 1.5), YES, np.where((q > 1).sum(1) <= 2, NO, OPEN)))(a / b)
+    Lo, Fr, Tu = p(t['Ls']), p(t['Fs']), np.maximum(p(t['Ds']) + 5 * z(v['helper'])[:, None], 0); o['wheels'] = verdict(Lo, Fr); m = np.median(Tu, 1); o['turned'] = np.where(m < 2.1, YES, np.where(m > 2.9, NO, OPEN)); o['freepull'] = np.median(Fr, 1)
+    Sc = np.minimum(t['Ss'][:, None] * np.exp(z(v['pull'], 5)), 7); o['scoop'] = verdict(Sc, p(t['Ls'], 5)); o['scoop kg'] = Sc.mean(1); return o
 
 def right(t, k, a):
     """is this clear answer true?"""
@@ -59,8 +59,11 @@ def right(t, k, a):
     if k == 'scoop': T = t['Ss'] > 5 * t['Ls']
     return np.where(a == YES, T, ~T)
 
-def play(t, o, plan=CALENDAR, mornings=None, drop=(), smart=False):
-    """the month. plan = what is done on which morning, in this order. A lost morning is lost, the next one takes the same job. smart: is it too wet for the sand, the next garden job is done instead"""
+HOME, TRIP = .15, .40                                                              # G: a planned morning at home / a planned trip to the sand does not happen, for whatever reason
+BOTH = ((HOME, (A,)), (HOME, (A, B)), (HOME, (C, D)), (HOME, (C, D)), (TRIP, (E,)))                                    # calendar for both competitions: drill and first hour, 26 or 27 Dec, garden 28 and 29 Dec, sand morning 1 on 10 Jan
+DIAMOND = BOTH[:4] + ((TRIP, (E,)), (TRIP, (E, F_)))                                                                  # only Diamond: sand on 2 or 3 Jan, and on 9 or 10 Jan. Two days to choose from count as one trip
+def play(t, o, plan=CALENDAR, mornings=None, drop=(), smart=False, dates=None):
+    """the month. plan = what is done on which morning, in this order. A lost morning is lost, the next one takes the same job. smart: is it too wet for the sand, the next garden job is done instead. dates: a real calendar instead, for each morning (chance that it fails, jobs in the order in which they are taken)"""
     v, n = t['v'], t['n']; r = np.random.default_rng(77); M = v['mornings'] if mornings is None else mornings; plan = [tuple(j for j in m if j not in drop) for m in plan]; plan = [m for m in plan if m]; done = {j: np.zeros(n, bool) for j in HOURS}; rounds = np.zeros((n, 2), int); hours = np.zeros(n); used = np.zeros(n, int)
     def wanted(m):
         w = np.zeros(n, bool)
@@ -70,7 +73,8 @@ def play(t, o, plan=CALENDAR, mornings=None, drop=(), smart=False):
             elif j == 'garden2': w |= done['garden1'] & ~done['garden2']
             else: w |= ~done[j]
         return w
-    for _ in range(M):
+    for day in range(len(dates) if dates else M):
+        if dates: v = dict(v, skip=0., rain=dates[day][0], rain_sand=dates[day][0]); plan = dates[day][1]
         lost, wet = r.random(n) < v['skip'], r.random(n); trouble = r.random(n); free = ~lost
         for m in plan:
             go = free & wanted(m); sand = m[0].startswith('sand'); dry = wet >= (v['rain_sand'] if sand else v['rain']); ok = go & dry
@@ -113,7 +117,7 @@ if __name__ == '__main__':
     for w, k in ((0., 'IF ALL OUR GUESSES HOLD'), (1., 'IF WE ARE BADLY WRONG EVERYWHERE')): q = truth(n, 21, wrong=w); s = months(q, tests(q)); show(s, k); out[f'wrong{w:g}'] = s
     print('\nONE TEST ALONE, done to its end without rain: clear and right / wrong, hours, right minus wrong for each hour | doubt about the next machine it takes away, for each hour')
     Tm = np.where(t['reserve_screw'] >= 1.5, 1, 0) + np.where(t['reserve_scoop'] >= 1.5, 2, 0); g3 = o['half', 12]; th = np.where(g3, o['garden', 12, 3], o['garden', 12]); scr = np.where(o['hour+ten'] == MID, OPEN, o['hour+ten']); tq = np.digitize(o['freepull'], (1.5, 2.45, 3.5)); sk = np.digitize(o['scoop kg'], (1, 3, 4.3, 6)); R = {}
-    for k, qs, h, ob in (('drill, 3 tries a line', (('drill', o['drill']),), .5, o['drill']), ('drill, bed and ten more', (('drill', o['drill+bed']),), 1., o['drill+bed']), ('small screw, first hour only', (('screw', np.where(o['hour'] == MID, OPEN, o['hour'])),), 1., o['hour']), ('small screw, with the ten more', (('screw', scr),), 1. + o['needs ten'].mean(), o['hour'] * 4 + o['hour+ten']), ('garden, 2 mornings', (('thread', o['garden', 12]),), 5.5, o['garden', 12]), ('garden, with the 3rd when half way', (('thread', th),), 5.5 + 2.75 * g3.mean(), th), ('sand morning 1', (('wheels', o['wheels']), ('turned', o['turned'])), 3.5, o['turned'] * 4 + tq), ('sand morning 2', (('scoop', o['scoop']),), 3.5, sk)):
+    for k, qs, h, ob in (('drill, 3 tries a line', (('drill', o['drill']),), .5, o['drill']), ('drill, bed and ten more', (('drill', o['drill+bed']),), 1., o['drill+bed']), ('small screw, first hour only', (('screw', np.where(o['hour'] == MID, OPEN, o['hour'])),), 1., o['hour']), ('small screw, with the ten more', (('screw', scr),), 1. + o['needs ten'].mean(), o['hour'] * 4 + o['hour+ten']), ('garden, 2 mornings', (('thread', o['garden', 12]),), 5.5, o['garden', 12]), ('garden, with the 3rd when half way', (('thread', th),), 5.5 + 2.75 * g3.mean(), th), ('sand morning 1', (('wheels', o['wheels']), ('turned', o['turned'])), 3.35, o['turned'] * 4 + tq), ('sand morning 2', (('scoop', o['scoop']),), 3.5, sk)):
         a = sum(pc((x != OPEN) & right(t, q, x)) for q, x in qs); b = sum(pc((x != OPEN) & ~right(t, q, x).astype(bool)) for q, x in qs); e = 100 * bits(Tm, ob); R[k] = (a, b, h, (a - b) / h, e, e / h); print(f'   {k:36s} {a:4.0f} / {b:3.0f}   {h:4.1f} h   {(a - b) / h:5.0f}   | {e:4.1f} % in all, {e / h:4.1f} an hour')
     out['alone'] = R; out['sand1'] = {k: (pc((o[k] != OPEN) & right(t, k, o[k])), pc((o[k] != OPEN) & ~right(t, k, o[k]))) for k in ('wheels', 'turned')}; print('   sand morning 1 in two parts: ' + ', '.join(f'{k} {a:.0f} / {b:.0f}' for k, (a, b) in out['sand1'].items()))
     print('\nLEAVE ONE OUT: 8 mornings, order of the calendar | sand before garden. Change of: right answers of six, wrong ones, right machine answer, wrong machine answer, hours'); out['drop'] = {}
@@ -138,6 +142,8 @@ if __name__ == '__main__':
     print('\nIF ONE OF OUR GUESSES IS WRONG: right / wrong machine answers, right answers of six (calendar | sand before garden)'); out['sens'] = {}
     for k, kw in (('as it is', {}), ('no rain at all', dict(rain=0., rain_sand=0.)), ('rain takes half of the mornings', dict(rain=.5, rain_sand=.6)), ('nobody ever skips', dict(skip=0.)), ('3 of 10 mornings skipped', dict(skip=.3)), ('pulls scatter by 20 %', dict(pull=.2)), ('pulls scatter by 45 %', dict(pull=.45)), ('sand differs twice as much from place to place', dict(site=.4)), ('sand mornings fail twice as often', dict(short=.2, scoop_broke=.2)), ('badly wrong in half of all truths', dict(wrong=.5))):
         kw = dict(kw); w = kw.pop('wrong', None); q = truth(50000, 31, wrong=w, **kw); u = tests(q); v = [months(q, u, plan=p) for p in (CALENDAR, SANDFIRST)]; out['sens'][k] = [(*x['J']['machine'], x['right']) for x in v]; print(f'   {k:48s} ' + '  |  '.join(f'{x[0]:3.0f} / {x[1]:2.0f}  {x[2]:.1f}' for x in out['sens'][k]))
+    print('\nTHE TWO REAL CALENDARS (15 of 100 mornings at home fail, 40 of 100 trips to the sand)'); out['calendars'] = {}
+    for k, d in (('both competitions, one sand morning on 10 January', BOTH), ('only Diamond, sand on 2 or 3 and on 9 or 10 January', DIAMOND)): x = months(t, o, dates=d); out['calendars'][k.split(',')[0]] = x; show(x, k)
     print('\nHOW MANY MORNINGS: right answers of six, wrong, right machine, wrong machine (calendar | sand before garden)'); out['many'] = {}
     for k in (2, 3, 4, 5, 6, 8, 10, 12): v = [months(t, o, plan=p, mornings=k) for p in (CALENDAR, SANDFIRST)]; out['many'][k] = [(x['right'], x['wrong'], *x['J']['machine']) for x in v]; print(f'   {k:2d} mornings: ' + '  |  '.join(f'{x[0]:.1f} {x[1]:.2f}  {x[2]:3.0f} {x[3]:3.0f}' for x in out['many'][k]))
     clean = lambda x: {k: clean(v) for k, v in x.items() if k != 'block'} if isinstance(x, dict) else x; json.dump(clean(out), open(os.path.join(H, 'january.json'), 'w'), indent=0)

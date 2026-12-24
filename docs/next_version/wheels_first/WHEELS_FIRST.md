@@ -65,11 +65,11 @@ Gentle and steeper: slopes spread by 6 and 10 degrees. In brackets: with other f
 
 **After `WHEEL_CHECK.md`, same tray, motor, guide and cup, about 25 minutes more (a guess).** An adult is there. **Battery out before a hand goes to the wheel.** Glasses on.
 
-1. Take the plain wheel P. Make two packets of coins: with one the wheel shows **47 g** on the scale, with the other **170 g**. 170 g on this wheel is like 3 kg on the narrow cart wheels.
-2. Stir and smooth the salt before every run. First 47 g: which is the heaviest cup that it pulls 20 cm far, twice? Go up in steps of 2 g.
+1. Take the plain wheel P. Make two packets of coins: with one the wheel shows **47 g** on the scale, with the other **170 g**. 170 g on this wheel is like 3 kg on the narrow cart wheels. The coins go on the pencil, right above the wheel, as in step 2 of [DIG_IN.md](../../../jetson_smart/DIG_IN.md). Else it tips over.
+2. Stir and smooth the salt before every run. **Battery out, then before every run scoop out a lane 2 cm deep in the salt under the motor, 3 to 7 cm beside the wheel.** Else the motor can touch the salt: we expect the heavy wheel to sink 11 to 17 mm, and there are only 14. First 47 g: which is the heaviest cup that it pulls 20 cm far, twice? Go up in steps of 2 g.
 3. Then 170 g. First **without** a cup. Does it drive at all? Then the heaviest cup, as before.
 4. Then 47 g once more. A different cup than in step 2? Take the middle.
-5. The motor touches the salt or gets hot: stop, write it down. This is no result.
+5. The motor touches the salt all the same or gets hot: stop, write it down. This is no result.
 
 | | Heaviest cup, g |
 |---|---|
@@ -77,7 +77,7 @@ Gentle and steeper: slopes spread by 6 and 10 degrees. In brackets: with other f
 | 170 g on the wheel | ______ |
 | **Heavy divided by light** | ______ |
 
-**Our guess, written before any try: the heavy wheel pulls 1.7 times the cup of the light one (0.6 to 2.8), about 10 g (3 to 18).** If only the weight counted, it would be 3.6 times.
+**Our guess, written before any try: the heavy wheel pulls 1.7 times the cup of the light one (0.6 to 2.8), about 16 g (5 to 28).** (The first guess, some hours older, said 10 g. The light wheel is now expected to pull 10 g, not 6.) If only the weight counted, it would be 3.6 times.
 
 | You see | It means |
 |---|---|
@@ -85,7 +85,7 @@ Gentle and steeper: slopes spread by 6 and 10 degrees. In brackets: with other f
 | under 3 times, but it drives | The rule holds here. Close to 3: do it again on another day |
 | 170 g does not even drive without a cup | The old rule was right about narrow wheels, they are nearly always stuck. Good wheels count even more |
 
-**The part about width and ribs** is tested by `WHEEL_CHECK.md` itself: NO GO there means the same. **What neither can show:** a real rover, a slope, 15 cm.
+**The part about ribs** is tested by `WHEEL_CHECK.md` itself: NO GO there means that ribs do not help. **What neither can show:** a real rover, a slope, 15 cm.
 
 ## 4. What it would be worth to others
 
@@ -99,4 +99,4 @@ Gentle and steeper: slopes spread by 6 and 10 degrees. In brackets: with other f
 
 - "on our narrow cart wheels in 89" becomes "on our narrow, smooth cart wheels in about half of them".
 - "15 centimetres high" is no longer the point: "ribbed wheels, 5 centimetres wide" is.
-- `WHICH_WHEEL.md`, "Height and width count more than ribs": not for a narrow wheel. There ribs bring it from 53 to 11, and more width without ribs only to 21.
+- `WHICH_WHEEL.md` said "Height and width count more than ribs" (corrected by its team on 24 December): not for a narrow wheel. There ribs bring it from 53 to 11, and more width without ribs only to 21.

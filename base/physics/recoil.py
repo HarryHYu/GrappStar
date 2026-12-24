@@ -24,7 +24,7 @@ from launcher import launch
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT_DIR = os.path.join(HERE, "..", "out", "physics")
 
-ROVER = dict(               # ASSUMED: Harry to confirm the rover (deck size, wheelbase, mass)
+ROVER = dict(               # ASSUMED: the builder to confirm the rover (deck size, wheelbase, mass)
     mass=4.0,               # kg rover + base + battery
     pivot_h=0.30,           # m rail pivot above the ground (deck ~0.15 + main axis ~0.15 above the deck)
     spring_w=0.060,         # m spring line above the pivot, perpendicular to the rail (cad-launch NOTES w 60)

@@ -6,7 +6,7 @@
 
 1. **The scoop's hold does not fall. 58 / 32 / 10 stays.** Scaled to our size, two anchors that others measured give **52 N (34 to 77) for the 104 g scoop** and **81 N (53 to 120) for the 140 g one, if they dig in.** Our sums say 25 to 43 and 48 to 83. We use 30 and leave it.
 2. **I was wrong when I warned that 43 N may be too high.** Two mistakes. I compared two blades of different size. And the big anchor in that paper stands for sand **under water**, which weighs about a third less. With that the small model held about **39 N, not 27.** If the authors left the water out for one of their two ways of testing, it is 27. The text does not say it clearly, so I carry both.
-3. **The weak point is another one: does it dig in at all?** Our scoop has only 1.1 g for each cm2 of blade. The thrown plough has 2.2, the ship's anchor about 10. Neither can tell us if so light a blade slides.
+3. **The weak point is another one: does it dig in at all?** Our scoop has only 1.1 g for each cm2 of blade. The thrown plough has 2.2, the ship's anchor 5.4 (corrected, first I said 10). Neither can tell us if so light a blade slides. **Next page: [DOES_IT_DIG_IN.md](DOES_IT_DIG_IN.md).**
 
 ## What was measured
 
@@ -54,4 +54,4 @@ Hold = K x weight of the sand x (blade area) to the power 1.5. For the same shap
 
 ## For the grain by grain sum
 
-A good case to check it against, in three steps: this anchor in medium sand (friction 40 degrees, grain 0.14 mm, steel on sand 24 degrees), 65 cm level pull. **It is right if it gives 27 to 39 N and goes 5 cm deep, and in very loose sand goes much deeper with nearly the same hold.** The shape of the model is only in photos, so a flat blade of the same outline, opening to at most 35 degrees, must do. Do not use the weight in the paper's table (0.07 kg): the scale gives about 0.63 kg.
+A good case to check it against, in three steps: this anchor in medium sand (friction 40 degrees, grain 0.14 mm, steel on sand 24 degrees), 65 cm level pull. **It is right if it gives 27 to 39 N and goes 5 cm deep, and in very loose sand goes much deeper with nearly the same hold.** The shape of the model is only in photos, so a flat blade of the same outline, opening to at most 35 degrees, must do. Do not use the weight in the paper's table (0.07 kg). A [newer paper about the same model](https://nora.nerc.ac.uk/id/eprint/542156/1/1-s2.0-S0029801826026879-main.pdf) says 0.35 kg with its instruments.

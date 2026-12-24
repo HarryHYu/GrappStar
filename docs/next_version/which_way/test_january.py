@@ -8,6 +8,7 @@ def test_the_page_says_what_the_program_says():
     for k, w in names.items(): assert f"| {w} | {three(b['J'][k])} | {three(s['J'][k])} |" in M, k
     assert f"| Right answers of the last six | {b['right']:.1f} | {s['right']:.1f} |" in M and f"in {f(b['any_wrong'])} to {f(s['any_wrong'])} of 100 months" in M
     assert O["three_plan0"] == [["drill", "hour"], ["sand1"], ["sand2"]] and f"| Drill and first hour, sand 1, sand 2 | {three(x['J']['machine'])} | {x['right']:.1f} |" in M and f"| Calendar order | {three(O['three']['J']['machine'])} | {O['three']['right']:.1f} |" in M
+    C = O["calendars"]; assert f"on 10 January the machine question ends {three(C['both competitions']['J']['machine'])} (right, wrong, open), with only Diamond" in M and f"on 9 or 10 January {three(C['only Diamond']['J']['machine'])}." in M
     K = O["kinds"]; assert f"\"No machine\" is wrong in {f(K['none'][1])} of {f(K['none'][0])}" in M and f"nearly never wrong ({f(K['screw'][1] + K['scoop'][1])} of {f(K['screw'][0] + K['scoop'][0])})" in M
     w = O["wrong1"]["J"]["machine"]; assert f"{f(w[0])} right, {f(w[1])} wrong (calendar)" in M; assert f"answered right in {f(O['many']['6'][1][2])} of 100" in M
     S = O["sens"]; assert len(S) == 10 and all(b[0] > a[0] for a, b in S.values()); assert f"{f(S['no rain at all'][1][0])} instead of {f(S['no rain at all'][0][0])}" in M

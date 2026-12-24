@@ -9,9 +9,9 @@ SHIP = {"very loose": (.25, 34, 37), "loose": (.38, 36, 38), "medium": (.55, 34,
 gam = lambda Dr: 1 / (Dr / GMAX + (1 - Dr) / GMIN)                   # weight of the sand from its relative density, N/m3
 def ship(t, water): return t * 1000 * G / N**3 / ((16.4 / N) if water else 1.)     # water: the big anchor stands for sand under water, 16.4 / 24 as heavy as dry
 def area(L, w, tip): return w * .18 * L + (w + tip) / 2 * .82 * L                   # our blades: full width over 18 % of the length, then straight to the tip
-A = {"ship": .07146 * .09025, "plough": .075 * .10 + .5 * .075 * .10, "104 g": area(.118, .129, .004), "140 g": area(.137, .150, .004)}; M = {"ship": 8.7e6 / N**3, "plough": 250, "104 g": 104, "140 g": 141}
+A = {"ship": .07146 * .09025, "plough": .075 * .10 + .5 * .075 * .10, "104 g": area(.118, .129, .004), "140 g": area(.137, .150, .004)}; M = {"ship": 350, "plough": 250, "104 g": 104, "140 g": 141}
 if __name__ == "__main__":
-    print("blade outline cm2 | own mass g | g for each cm2 (ship: big one / 24^3)"); [print(f"  {k:7s}{1e4*A[k]:6.0f} |{M[k]:6.0f} |{M[k]/1e4/A[k]:5.1f}") for k in A]
+    print("blade outline cm2 | own mass g | g for each cm2 (ship: 350 g with its instruments, newer paper)"); [print(f"  {k:7s}{1e4*A[k]:6.0f} |{M[k]:6.0f} |{M[k]/1e4/A[k]:5.1f}") for k in A]
     K = []; print("\nSHIP'S ANCHOR at model size, N: water counted / not counted; and K")
     for nm, (Dr, a, b) in SHIP.items():
         q = [ship(t, w) for t in (a, b) for w in (True, False)]; k = [x / gam(Dr) / A["ship"]**1.5 for x in q]; K.append(k); print(f"  {nm:11s} sand {gam(Dr)/1000:.1f} kN/m3 | after 5.6 lengths {q[0]:.0f} / {q[1]:.0f} | at the end {q[2]:.0f} / {q[3]:.0f} | K {k[0]:.1f} / {k[1]:.1f} , {k[2]:.1f} / {k[3]:.1f}")

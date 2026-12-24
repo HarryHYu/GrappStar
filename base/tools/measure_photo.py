@@ -184,7 +184,13 @@ def find_card(gray, corners=None):
             if len(bl) < 12:
                 continue
             allp = np.array([(b[0], b[1]) for b in bl])
-            cand = bl[:16]
+            # the big dots are 3.4 times as large as their NEIGHBOURS. From near and from the side the far big one is smaller than a near small one,
+            # so the 16 largest of the whole picture can miss it (found with testkit/photo_sizes, 24 Dec 2026)
+            q4 = np.array([sorted(range(len(bl)), key=lambda k, i=i: np.hypot(*(allp[k] - allp[i])))[1:5] for i in range(len(bl))])
+            ar_ = np.array([b[2] for b in bl])
+            loc = ar_ / np.median(ar_[q4], axis=1)
+            cand = [bl[k] for k in np.argsort(-loc) if loc[k] > 1.7][:14]
+            cand += [b for b in bl[:16] if b not in cand][:max(0, 16 - len(cand))]
             quads = itertools.permutations(range(len(cand)), 4)
         else:
             cand, quads, allp = [(x, y, 0, 1) for x, y in corners], [(0, 1, 2, 3)], None
@@ -196,7 +202,7 @@ def find_card(gray, corners=None):
             if not all(c < 0 for c in cr):
                 continue
             ar = [cand[k][2] for k in q]
-            if corners is None and max(ar) > 6 * min(ar):
+            if corners is None and max(ar) > 9 * min(ar):
                 continue
             H = _homog(BIG4, s)
             pr = _apply(H, P)

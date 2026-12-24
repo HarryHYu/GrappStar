@@ -5,13 +5,13 @@ H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.dirna
 R = lambda f: open(os.path.join(H, f), encoding="utf-8").read()
 def order(kinds, rounds):
     """the printed order, round by round, out of ../../which_ground/sand_short.py, the one place for all sand papers. docs/build/test_thin.py compares the papers with it"""
-    sys.path.insert(0, os.path.join(H, "../../which_ground")); from sand_short import ORDER; o = [[next(k for k in kinds if W[k] == c) for c in ORDER[r]] for r in rounds]; assert all(sorted(x) == sorted(kinds) for x in o); return o
+    sys.path.insert(0, os.path.join(H, "../../which_ground")); from sand_short import ORDER; o = [[next(k for k in kinds if W[k] == c) for c in ORDER[r]] for r in rounds]; assert {k for x in o for k in x} == set(kinds) and all(len(x) == len(set(x)) for x in o); return o
 W = {"locked": "L", "free": "F", "turned": "T", "one scoop": "S", "cart locked": "C"}
 def sand():
     """the plan of the two sand mornings, read out of its paper ../../which_ground/SAND_DAY.md, so that it stands in one place only"""
     s = R("../../which_ground/SAND_DAY.md"); find = lambda p: re.search(p, s).groups()
-    kinds, n, each, all_ = find(r"\| \*\*Morning 1\*\* \| only the cart: ([a-z, ]+) \| (\d+) rounds of (\d+) = (\d+) \|"); a, b, scoop = find(r"\| morning 2 \(rounds (\d+) to (\d+)\): scoop \|[ |/-]*\| ([^|]+?) \|"); kinds = kinds.split(", "); assert len(kinds) == int(each) and int(n) * int(each) == int(all_) and int(a) == int(n) + 1
-    return dict(one=kinds, order=order(kinds, range(1, int(n) + 1)), order2=order(["one scoop", "cart locked"], range(int(a), int(b) + 1)), rounds=int(n), two=[int(a), int(b)], guess=dict({k: find(rf"\| {k}, highest[^|]*\|[ |/-]*\| ([^|]+?) \|")[0].split(" / ")[0] for k in kinds}, scoop=scoop))
+    n, each, all_ = find(r"\| \*\*Morning 1\*\* \| only the cart: turned \| (\d+) rounds of (\d+) = (\d+), and locked as the first and the last pull \|"); a, b, scoop = find(r"\| morning 2 \(rounds (\d+) to (\d+)\): scoop \|[ |/-]*\| ([^|]+?) \|"); kinds = ["locked", "turned"]; assert int(n) * int(each) == int(all_) and int(a) == int(n) + 1
+    return dict(one=kinds, order=order(kinds, range(1, int(n) + 1)), order2=order(["one scoop", "cart locked"], range(int(a), int(b) + 1)), rounds=int(n), two=[int(a), int(b)], guess=dict({k: find(rf"\| {k}, highest[^|]*\|[ |/-]*\| ([^|]+?) \|")[0].split(" / ")[0] for k in [*kinds, "free"]}, scoop=scoop))
 def garden(): sys.path.insert(0, os.path.join(H, "..")); import garden_order as G; N = dict(T="thick stick", L="long screw", M="middle stick"); return {str(r): [N[c] for c in o] for r, o in G.ORDER.items() if r <= 12}          # the printed order of the garden form
 def settings(): return dict(limits={k: [c["min"], c["max"]] for k, c in A.limits.L.items() if k in ("garden_kg", "round", "sand_kg", "scoop_kg", "helper_push")}, sand=sand(), garden=garden(), all=A.ALL, late=[n for n in A.ALL if A.MAIN[n] == "late"], scoops={n: json.load(open(os.path.join(H, "..", f)))["stop_at_kg"] for n, f in A.SCOOPS.items()})
 def page():

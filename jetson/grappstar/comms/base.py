@@ -81,7 +81,7 @@ def tel_carriage_home(tel: Optional[dict]) -> bool:
 
 # the programs of the two boards that this code was tested with, the oldest one that fits first
 BASE_FW = ("base-3.0.7", "base-3.0.8")
-DART_FW = ("kedge-dart-v4.7", "kedge-dart-v4.8", "kedge-dart-v4.9", "kedge-dart-v5.0")   # without "ground" (4.9) every pull is gentle
+DART_FW = ("kedge-dart-v4.7", "kedge-dart-v4.8", "kedge-dart-v4.9", "kedge-dart-v5.0", "kedge-dart-v5.1")   # without "ground" (4.9) every pull is gentle
 
 
 def fw_age(fw: Any, tested: tuple = BASE_FW) -> str:

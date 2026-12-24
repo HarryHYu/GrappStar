@@ -409,6 +409,9 @@ def test_tow_max_n_follows_the_close_tow_cap(tmp_path):
     assert any("capped" in i for i in infos)
     assert m.tow_max_n(15) == 15
     cap["val"] = 50.0
-    assert m.tow_max_n(40) == 40 and m.tow_max_n(60) == 50
+    assert m.tow_max_n(40) == 40 and m.tow_max_n(60) == 40       # one limit, 4 kg, while the drills are in the ground
+    m.cfg.drills_proven = "2027-01-10 6"
+    assert m.tow_max_n(60) == 50
+    m.cfg.drills_proven = ""
     cap["val"] = None
     assert m.tow_max_n(40) == 40

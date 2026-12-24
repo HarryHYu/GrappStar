@@ -43,13 +43,13 @@ NUMBERS = [
     ("Stands up on smooth ground, up to 15 degrees", "1409 or 1410 of 1410 landings", "simulated", "kedge/sim_righting/ground_check/REPORT.md", r"1409 of 1410 simulated landings", D),
     ("Pull that tips a 5 kg rover, wheels 30 cm apart", "about 27 N", C, FIT, r"5 kg rover with 30 cm wheel base tips forward at about 27 N", D),
     ("The rope leaves the rover", "55 cm above the ground", C + ", the rover's height is guessed", FIT, r"The rope pulls 55 cm above the ground", D),
-    ("Pull for a rover dug in to its axles, wheels dead", "1.3 times its weight (0.8 to 2.3)", C + " from guesses", "docs/report/HOW_HARD_SOURCES.md", r"Ours is 0\.8 to 2\.3, middle 1\.3 \(5 kg rover\)", "24 Dec 2026"),
+    ("Pull for a rover dug in to its axles, wheels dead", "1.3 times its weight (0.5 to 2.3)", C + " from guesses", "docs/report/HOW_HARD_SOURCES.md", r"Ours is 0\.5 to 2\.3, middle 1\.3 \(5 kg rover", "24 Dec 2026"),
     ("The same, wheels turning slowly", "0.3 times its weight (0 to 0.8)", C + " from guesses", "docs/report/HOW_HARD_SOURCES.md", r"Ours is 0 to 0\.8, middle 0\.3", "24 Dec 2026"),
     ("Thrown scoop, 104 g, dry sand: holds after", "12 to 17 of 100 throws", C, "docs/next_version/scoop_tips/THROWN.md", r"\(104 g\) holds after \*\*12 to 17 of 100 throws\*\*", "24 Dec 2026"),
     ("Scoop laid down by hand, 140 g, dry sand: holds", "10 to 100 of 100, we plan with 85", C, "docs/next_version/scoop_tips/THROWN.md", r"\| 140 g \| \*\*9 to 20\*\* \| \*\*10 to 100, we plan with 85\*\*", "24 Dec 2026"),
     ("Missions with the thrown 104 g scoop, 3 kg rover", "9 to 13 of 100 free it", C + ", two of the four factors guessed", "docs/next_version/scoop_tips/missions.txt", r"0\.3 3 kg 9 to 13;.*0\.5 3 kg 9 to 13", "24 Dec 2026"),
     ("Of 100 imagined places, 3 kg rover", "no machine 58, scoop laid by hand 32, screw 10", C + " from guesses", "docs/next_version/which_way/README.md", r"most likely none: 58 of 100 imagined places\. A scoop comes next with 32[\s\S]*The small screw has 10", "24 Dec 2026"),
-    ("Whole missions with all three programs, dart program 5.0", "23 of 23 pass: 22 to the end, 1 stops on purpose", "simulated, a pretend machine", "systest/results/COMPARED.md", r"\*\*Now:\*\* dart program 5\.0, launcher program 3\.0\.8.*\*\*23 of 23 passed\.\*\*[\s\S]*in 22 the mission ran to its end[\s\S]*In 1 the right answer is to stop", "24 Dec 2026"),
+    ("Whole missions with all three programs, dart program 5.1", "23 of 23 pass: 22 to the end, 1 stops on purpose", "simulated, a pretend machine", "systest/results/COMPARED.md", r"\*\*Now:\*\* dart program 5\.1, launcher program 3\.0\.8.*\*\*23 of 23 passed\.\*\*[\s\S]*in 22 the mission ran to its end[\s\S]*In 1 the right answer is to stop", "24 Dec 2026"),
     ("Plough of a university team, dry sand", "75 N (58 to 90)", M, "README.md", r"\*\*measured\*\* 75 N on average \(five level pulls, 58 to 90 N", "2025"),
 ]
 
@@ -66,7 +66,7 @@ OLD = [
     (r"\bfive by five pulls\b|\b5 x 5 pulls\b", "6 rounds of 3 pulls, 18 a morning"),
 ]
 # the same digits, but another thing: file | words that must stand in the line
-OTHER = [("docs/next_version/", r"\b49 N\b|5\.8 m\b"), ("docs/classpack/", r"49 N"), ("docs/build/", r"5\.8 m\b.*(?:pull|cord|string)"), ("docs/rover/", r"\b49 N\b"), ("kedge/soil/", r"\b49 N\b"),
+OTHER = [("scripts/reproduce/", r"\b49 N\b"), ("docs/next_version/", r"\b49 N\b|5\.8 m\b"), ("docs/classpack/", r"49 N"), ("docs/build/", r"5\.8 m\b.*(?:pull|cord|string)"), ("docs/rover/", r"\b49 N\b"), ("kedge/soil/", r"\b49 N\b"),
          ("docs/safety/HAZARD_ANALYSIS.md", r"18\.1 J \(6\.0 J each\)|4\.2, 6\.8, 8\.2 m/s"),      # too strong on purpose, the page says so above its table
          ("docs/report/GrappStar_Report.md", r"It turns upright in all 170 runs")]                 # the column "We said"
 # still old, told to their owners on 24 December 2026; take the line out when it is repaired

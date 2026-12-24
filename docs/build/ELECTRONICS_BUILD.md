@@ -14,7 +14,7 @@ two small motors only and **never a battery cell**. The slot in the tail cover i
 Electronics only. The printed parts have their own guides (`base/stages/` for the base, the run sheet in `kedge/pack_v38` for the dart).
 Where a step depends on a printed part, it names the page.
 
-State of the sources (24 Dec 2026): dart firmware v5.0 (`firmware/dart`), dart CAD v37, print round 10 (`kedge/pack_v38`), base spec
+State of the sources (24 Dec 2026): dart firmware v5.1 (`firmware/dart`), dart CAD v37, print round 10 (`kedge/pack_v38`), base spec
 `base/spec/D51.md` with decisions up to D59, base firmware `firmware/base`, Jetson software as in
 `jetson/README.md`. Every pin and voltage here was checked against the firmware source. Section 8 lists every place
 where the documents disagree and which one this guide follows.
@@ -290,8 +290,8 @@ about 700 mA stall. Everything together stays under 2 A; the firmware trips at 2
 | Battery spring, flat AA-holder plate, thin metal strip | 1 each | front spring B-, rear plate B+, BM strip between the cells |
 | Caddx Ant camera | 1 | red +, black -, yellow video |
 | HGLRC Zeus nano VTX + BetaFPV u.FL 5.8 GHz antenna | 1 + 1 | **check the VTX label or listing accepts 5 V input** (every doc assumes 5 V). Set to 25 mW in step D11 |
-| Worm N20, right-angle, self-locking, 12 V | 2 used (deploy, leg) + 1 spare (the old foot motor) | |
-| Drill gearmotor M3 x 56 threaded shaft, 100 rpm 12 V | 2 used + 1 spare | |
+| Worm N20, right-angle, self-locking, 12 V | 2, both in the dart (deploy, leg) | 2 in hand, **no spare.** Never turn the shaft by hand |
+| Drill gearmotor M3 x 56 threaded shaft, 100 rpm 12 V | 2 used + 1 spare | 3 in hand. The one spare runs in the electronics evenings C and D |
 | Bench: Zeee 3S LiPo, XT60 lead #1 with its 10 A fuse | | bench supply for BUCK 8V and for setting BUCK 5V |
 
 Not on the v37 dart: the foot motor, DRV#3, the kick leg. DRV#2 channel B and XIAO D6 / D7 stay empty.
@@ -483,7 +483,7 @@ Each step starts POWER OFF (section 2 rule 1). "Check" lines must all pass befor
 - Check: every reading above as stated; INA219 says R100; you know which pad is SLP on each driver.
 
 **D2. Flash the bare XIAO (USB only, nothing soldered to it).** Section 4.7. Click the FPC antenna on first.
-- Check: Serial Monitor shows `KEDGE v5.0 (v37) ready.` (a higher number is fine); `z` finds `0 device(s)`;
+- Check: Serial Monitor shows `KEDGE v5.1 (v37) ready.` (a higher number is fine); `z` finds `0 device(s)`;
   your phone sees the WiFi network `KEDGE`. This proves the XIAO, the cable and the IDE before any soldering. Unplug
   USB.
 
@@ -718,7 +718,7 @@ Upload over USB:
 3. Upload. Wait for "Hard resetting via RTS pin".
    No port, or the upload fails: hold the XIAO's **B** (boot) button, tap **R** (reset), release B, upload again, then
    tap R once.
-4. Tools > Serial Monitor, 115200 baud, "No line ending". Expect `KEDGE v5.0 (v37) ready. 1/! pods down/up  2/@ leg out/back  3/# drills in/out`. Type `z`, Enter: on a wired dart `0x40` and `0x4a` (or `0x4b`).
+4. Tools > Serial Monitor, 115200 baud, "No line ending". Expect `KEDGE v5.1 (v37) ready. 1/! pods down/up  2/@ leg out/back  3/# drills in/out`. Type `z`, Enter: on a wired dart `0x40` and `0x4a` (or `0x4b`).
    Blank monitor: right port, 115200, tap R.
 
 Upload over WiFi (OTA, no need to open anything): USB out, loop plug in, join `KEDGE` (password
@@ -735,7 +735,7 @@ Optional before flashing: `cd firmware/dart/test && ./run_tests.sh --quick` (nee
 2. Meter BUCK 8V's output once more: LiPo in, 8.0 V, LiPo out.
 3. Clip BUCK 8V OUT+ to the dart's **MP1584 IN+** pad and OUT- to its **MP1584 IN-** pad (the main ground).
    Check twice: red to IN+, black to IN-. Clip the meter (DC volts) from IN+ to IN-.
-4. Hands clear. Plug the LiPo into lead #1. Watch for 30 s: the XIAO LED lights, nothing smells. Hold
+4. Page `firmware/dart/power/FIRST_TEN_SECONDS.pdf` beside you: who holds the plug, who looks at the meter, and the order of switching off. Hands clear. Plug the LiPo into lead #1. **Eyes on the meter: 8.0 V stays. Under 7.5 V or a minus: plug out at once.** Watch for 30 s: the XIAO LED lights, nothing smells. Hold
    a finger NEAR (not on) each board: nothing warm (the VTX gets warm after a while, that is normal). Anything wrong: unplug the
    LiPo at once.
 5. Measure on deck 2 (red probe on the point, black on MP1584 IN-):
@@ -752,7 +752,7 @@ Optional before flashing: `cd firmware/dart/test && ./run_tests.sh --quick` (nee
 6. Phone: join `KEDGE` (password `grappstar`), open `http://192.168.4.1`. Status must show `IDLE`, `INA219 ok`,
    `BNO085 ok`, rail about 8.0 V, third line `battery ok`. Tilt the decks: roll and pitch follow (key `b`).
 7. **Video sender to its lowest power, 25 mW, and to your channel**, with the button on it. Write both down. After 5 minutes it may be warm, not too hot to touch.
-8. Unplug the LiPo. **Take the clips off**: nothing of the bench supply may stay on the decks when they go into the frame.
+8. Unplug the LiPo **first**, count to five. **Then take the clips off,** red first, tape on it: nothing of the bench supply may stay on the decks when they go into the frame.
 
 **Part B: in the dart, on its cells (step D15, run sheet step 4.11).** Decks in the frame, both right-angle motors connected, **no couplers, pods or
 leg on, no lid, no covers**: nothing touches the motor shafts. The two drill motors are not connected yet.
@@ -762,7 +762,7 @@ leg on, no lid, no covers**: nothing touches the motor shafts. The two drill mot
    big capacitor is filling up; nothing is broken. Serial Monitor, `z`: `0x40` and
    `0x4a` (or `0x4b`). Unplug USB.
 3. DC volts, loop pin 1 to MP1584 IN-: 7.4 to 8.4 V, positive (0 V: wake the battery board, section 4.11). Loop pin 2 to MP1584 IN-: 0 V.
-4. **Insert the power loop plug** (hold the white socket). Nothing moves, nothing gets warm in 30 s.
+4. **Insert the power loop plug** (hold the white socket; the same page FIRST_TEN_SECONDS, right column). Nothing moves, nothing gets warm in 30 s.
 5. Page: `IDLE`, `INA219 ok`, `BNO085 ok`, rail is 0 to 0.2 V lower than the volts of point 3 (you metered without a load; 0.3 V or more: a weak contact), `battery ok 7.xx V`.
 6. Go on with the direction test (section 4.9), a finger on top of the deploy motor.
 7. Power off: pull the loop plug, a finger on the white socket.

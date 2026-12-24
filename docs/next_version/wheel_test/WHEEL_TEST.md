@@ -8,6 +8,9 @@
 
 ![The small cart](img/cart.png)
 
+![A small cart in a tin of salt, a thread runs over the rim to a paper cup](../../../docs/media/table_test.jpg)
+*Computer picture, not a photograph. How the test should stand on the table. Nobody has done it yet.*
+
 ## Why this test comes first
 
 Every table of [SYSTEM_SUM.md](../SYSTEM_SUM.md) hangs on one number that I only judged: the pull a stuck rover needs when its wheels turn, 0.3 of its weight (0 to 0.8). Now every box there says how large that number may be. This test measures the careful side of it.

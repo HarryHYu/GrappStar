@@ -315,6 +315,7 @@ class Stage {
     }
     if (this.playing) { const p = this.playing; p.t += dt / p.len; this.goal = this.s = p.i + Math.min(.9999, ease2(p.t)); if (p.t >= 1) { this.playing = null; p.done(); } }
     else this.go(dt);
+    { const g = this.dugGoal ?? 1, k = this.film.dug1 ?? 1; this.film.dug1 = Math.abs(g - k) < .004 ? g : k + (g - k) * (1 - Math.exp(-dt * 5)); }
     this.wheel += dt * 9.5 * this.film.digging(this.s);
     const e0 = this.exp; this.exp += (this.expGoal - this.exp) * (1 - Math.exp(-dt * 5));
     const f = this.modeName === 'mission' ? this.apply(this.s) : this.applyFree();
@@ -332,7 +333,7 @@ class Stage {
     else if (this.fired && s < B.b) s = B.b - 1e-4;                                                                       // it has flown: the picture after it stays
     this.s = s;
   }
-  goalStill() { const b = this.orb; return [this.modeName, Math.floor(this.goal), this.exp, this.lit, this.pw, this.ph, b ? [b.az, b.el, b.zoom].map(x => x.toFixed(3)) : ''].join(); }
+  goalStill() { const b = this.orb; return [this.modeName, this.dugGoal, Math.floor(this.goal), this.exp, this.lit, this.pw, this.ph, b ? [b.az, b.el, b.zoom].map(x => x.toFixed(3)) : ''].join(); }
   measure(now) {                                                          // the time between pictures decides how much each may cost
     const d = now - (this.t0 || now); this.t0 = now; if (d <= 0 || d > 1500) return;
     this.ms = this.ms ? this.ms * .95 + d * .05 : d; this.frames++;
@@ -373,6 +374,7 @@ class Stage {
       orbit(on) { S.orbiting = !!on; S.canvas.style.touchAction = on ? 'none' : ''; },
       highlight(id) { S.highlight(id); },
       parts() { return PIECES.filter(p => S.modeName === 'mission' || p.of === S.modeName).map(({ id, name, what }) => ({ id, name, what })); },
+      ground(k) { S.dugGoal = k === 'settled' ? 0 : 1; if (S.opts.manual || S.reduced) S.film.dug1 = S.dugGoal; },
       still(i, n) { return S.still(i, n); },
       room(list, text) { S.rooms = list && list.length ? [list[0], list[1] || list[0], ...list.slice(2)] : null; if (text) S.text = text; },
       pick(x, y) { return S.pick(x, y); },

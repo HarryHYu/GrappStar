@@ -12,7 +12,7 @@ For the AI session that gets it. The student only sends the photo. You read, ask
 | 12, sand morning | `sand` | 0 to 15 kg |
 | One motor, step 0 | `motor` | 10 to 400 mA |
 
-**2. Read twice.** Turn the picture straight, cut it into strips, enlarge. Write down every box, an empty one as "empty". Then read all again from new, larger cuts, last box first. Say what you see, not what you remember. Compare the two lists, and each number with the other tries in its row and with its tick.
+**2. Read twice.** Turn the picture straight, cut it into strips, enlarge. Write down every box, an empty one as "empty". Then read all again from new, larger cuts, last box first. Say what you see, not what you remember. Compare the two lists, and each number with the other tries in its row and with its tick. Several photos of one page: take each box from the photo that shows it best, a thumb on one is no reason to ask.
 
 **3. The traps of handwriting.**
 
@@ -24,19 +24,21 @@ For the AI session that gets it. The student only sends the photo. You read, ask
 
 Do not ask about a crossed-out number with a clear new one, "going" without a tick (that is a no), unused lines, a stone without kilos.
 
-**All in one short message,** with one picture of the doubtful boxes, cut out and numbered: "I can read all but these three. What did the scale show? You do not know any more? Then say so, that is fine." Never write the number you expect. Under a finger: ask for a new photo. No day on the page: ask for it here too.
+**All in one short message,** with one picture of the doubtful boxes, cut out and numbered: "I can read all but these three. What did the scale show? You do not know any more? Then say so, that is fine." Never write the number you expect. Hidden on every photo: ask for a new one. No day on the page: ask for it here too.
 
-**5. Type and run.** Points, not commas. An open box stays empty, "asked" goes into the note. A number nobody knows stays empty for good.
+**What comes beside the page.** Garden and sand: what did the scale show with 2 litres of water, and in which letters? A photo of the scale counts as told. Put it into the line `# two litres showed:` (2.0 kg, 4.4 lb). The command changes pounds and newtons, you never do. Not told: ask, all numbers hang on it. **Not kg? Ask also: are the numbers on the page as the scale showed them, or already changed?** Already changed: write `4.4 lb, already kg`. A sentence like "stick 2 wobbled": the pull stays in, the words go into its note, in quotes: `"slip 2, wobbled"`. Slip 2 or the middle stick? Ask. Names of films: note of the first pull. Order, own guess, last rain: a line with # at the top, never ask.
 
-    python3 scripts/after_a_test.py --empty drill > typed.csv      then fill it in
-    python3 scripts/after_a_test.py --look typed.csv               writes nothing. Does it fit the photo?
-    python3 scripts/after_a_test.py typed.csv --day 2027-01-03     the day of the test, not of the photo
+**5. Type and run.** Points, not commas. An open box stays empty, "asked" goes into the note until the answer is in. A number nobody knows stays empty for good.
+
+    python3 scripts/after_a_test.py --empty drill > typed.csv              then fill it in
+    python3 scripts/after_a_test.py --look typed.csv --day 2027-01-03      writes nothing. Does it fit the photo?
+    python3 scripts/after_a_test.py typed.csv --pdf --day 2027-01-03       the day of the test, not of the photo
 
 The last line only when every answer is in. Nothing to ask? Run it at once. Two days on one page: give the first, write the second into the notes. The next visit: fill in the same table further and give it again. Wheel sizes and load go into a note. The photo stays out of the project: it may show a face or a name.
 
-**6. Tell the student.** The command says five sentences for each test: what I got, what came out, what it means, what we guessed, what comes next. Pass them on in plain words, no file names, and say which numbers were left out. Still open boxes? No result yet, also if `--look` shows one. Too few rounds or tries? Say only how many are missing. A stop number on the motor page counts only after a GO. A no is a result: say it as calmly as a yes.
+**6. Tell the student.** The command begins with three lines for the student. Send them as they are, with the picture `normal.png` after a garden morning, and one of its questions. Say which numbers were left out. Still open boxes? No result yet, also if `--look` shows one. Too few rounds or tries? Say only how many are missing. A stop number on the motor page counts only after a GO. A no is a result: say it as calmly as a yes.
 
-**7. What changes.** The command writes the facts in the report, the logbook lines, and the comparison with our guesses (the prediction page). By hand, after the drill: the plan is now YES, HALF or NO. Name that one page, and from now on that way through the calendar. Then save to git and say so.
+**7. What changes.** The command writes `docs/report/measured/FACTS.html` (what they may use now with the word **measured**, what not yet, the picture, the logbook line, the plan) and a table in the report. By hand: the line it names under "FOR THE CHAT", if there is one. Only the drill changes the plan: name that one page, YES, HALF or NO, and from now on that way through the calendar. "Done" on the morning page lives in the student's phone, only they can tap it. Then save to git and say so.
 
 **Never:** repair a number, or leave one out because it looks odd. Write why something happened, what the student felt or learned, or one sentence of a competition text. Say "it works" or "the first". Put a name, a face or an address into the project.
 

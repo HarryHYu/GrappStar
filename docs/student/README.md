@@ -1,6 +1,6 @@
 # The student's folder
 
-**Open folder 1. Leave the others closed until their first page says so.**
+**Print `0_THE_THIN_FOLDER.pdf`: 12 pages, all you need until 15 January.** The six envelopes are for whoever wants to know more. Open envelope 1 first, leave the others closed until their first page says so.
 
 - `1_NOW_the_first_three_days`: open it today
 - `2_AFTER_THE_DRILL_TEST`: open it when the drill test (envelope 1, sheet 5) is done

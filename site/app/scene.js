@@ -4603,6 +4603,7 @@ class Film {
       if (s > .50 && s < 1.12) f.fx.spray = { t: stage.stilling || stage.reduced ? 3.3 : stage.clock, amt: this.digging(s), x: 0 };
     }
     R.pose(pose); f.rover.x = R.joints[0].val / 1000;
+    const hard = c === 6 ? (1 - (this.dug1 ?? 1)) * ss(6.02, 6.12, s) : 0; f.dug = 1 - hard; if (hard) this.standing(f, pose, hard);
     if (s < 2) f.rope = this.slack(stage, s);
     if (s >= 7.42 && s < 8) f.tilt = TILT;
     if (s >= 7 && s < 7.42) f.rope = this.tighten(s, clock);
@@ -4626,7 +4627,7 @@ class Film {
       if (t > e.impact) { f.fx.scuff = new Vector4(h.x - .01, Math.max(x1 - .06, h.x), (z0 + S1.z) / 2, k); f.dust = .34 * ss(0, .4, t - e.impact); }
       if (t > e.impact && t < e.impact + 2.6 && c === 5) { const A = V(h.x, .004, h.z), B = V(end - .02, .004, S1.z); f.fx.splash = { t: t - e.impact, from: A, to: B }; f.fx.dust = { t: t - e.impact, from: A, to: B, amt: .42, size: .045 }; }
     }
-    if (t > e.righted - .5) { f.fx.bed = this.bed; f.fx.bedW = ss(e.righted - .5, e.deploy0 - 1, t); }
+    if (t > e.righted - .5) { f.fx.bed = this.bed; f.fx.bedW = ss(e.righted - .5, e.deploy0 - 1, t) * (1 - (f.up || 0)); }
     if (c >= 6 && t >= e.drills0 - .4) this.drills(f, s, c, u, t);
     if (c === 7) f.dustL = .06;
     f.groundAt = f.cam.look; f.shadowAt = f.cam.look;
@@ -4672,8 +4673,8 @@ class Film {
     }
     const N = E.L.ent.z > E.R.ent.z ? 'L' : 'R', F = N === 'L' ? 'R' : 'L', out = c === 8 ? ss(0, .24, u) : 0;
     const grow = c === 6 ? ss(.25, 1, spin) : 1;
-    f.fx.mound = [N, F].map(n => new Vector4(E[n].ent.x, E[n].ent.z, .021, (.0075 * grow + (c === 8 ? .001 : 0)) * (t > e.drills0 ? 1 : 0)));
-    if (this.held && c > 6) f.fx.mound = this.held; else if (c === 6 && spin >= .98) this.held = f.fx.mound;
+    f.fx.mound = [N, F].map(n => new Vector4(E[n].ent.x, E[n].ent.z, .021, (.0075 * grow * (.25 + .75 * f.dug) + (c === 8 ? .001 : 0)) * (t > e.drills0 ? 1 : 0)));
+    if (this.held && c > 6) f.fx.mound = this.held; else if (c === 6 && spin >= .98 && f.dug === 1) this.held = f.fx.mound;
     if (c === 6) {
       f.fx.spoil = { t: t - e.drills0, end: e.anchored - e.drills0, e: [N, F].map(n => new Vector4(E[n].ent.x, E[n].ent.y + .002, E[n].ent.z, E[n].L)), ax: E[N].ax };
       const k = ss(.14, .34, u) * (1 - ss(.93, 1, u)), far = ss(.60, .72, u), z = lerp(.62, lerp(E[N].ent.z, E[F].ent.z, far), k), W = far < .5 ? N : F, on = k > .98 && (far < .02 || far > .98) ? 1 : 0;           // the cut goes to the drill in front, then on to the one behind: then both are to be seen
@@ -4682,9 +4683,21 @@ class Film {
     }
   }
 
-  // a drawn line where the tips are to arrive, 46.5 mm under the ground
+  // Settled soil lets only the points in (CALCULATED, docs/next_version/drill_bite/hold_there: it stops at 5 or 13 mm along the drill, by two sums).
+  // The arms go on to their stops all the same, so the dart stands up on its nose and on its two drills and lifts its tail
+  standing(f, pose, k) {
+    const R = this.R, d = R.dart, D = .0078, root = R.joints[R.dartRoot].world.clone(), P = V(22, 0, -21).applyMatrix4(root), ax = V(0, 1, 0).transformDirection(root), tips = ['L', 'R'].map(n => V(103, 0, 0).applyMatrix4(R.joints[R.byName['dart_pod_' + n]].world)), was = V(166, 0, 0).applyMatrix4(root);
+    const turn = a => new Quaternion().setFromAxisAngle(ax, -a), deep = a => { const q = turn(a); return tips.reduce((m, p) => m - (p.clone().sub(P).applyQuaternion(q).add(P).z - GZ) / 2000, 0); };
+    if (deep(0) <= D) return; let lo = 0, hi = .9; for (let i = 0; i < 24; i++) { const m = (lo + hi) / 2; if (deep(m) > D) lo = m; else hi = m; }
+    const q = turn(lo * k); f.up = Math.min(1, lo * k / .06); pose.dart = { p: d.p.clone().sub(P).applyQuaternion(q).add(P), q: q.clone().multiply(d.q) }; R.pose(pose);
+    const n = R.lineN, p = this.ropeUp ||= new Float32Array(n * 3), go = V(166, 0, 0).applyMatrix4(R.joints[R.dartRoot].world).sub(was); R.line(R.now, p); const e = 3 * n - 3, x = p[e], y = p[e + 1];
+    for (let i = 0; i < n; i++) { const w = 1 - ss(0, 420, Math.hypot(p[3 * i] - x, p[3 * i + 1] - y)); p[3 * i] += go.x * w; p[3 * i + 1] += go.y * w; p[3 * i + 2] += go.z * w * w; }
+    f.rope = { n, p };                                                                                    // the last piece of the rope goes up with the tail
+  }
+
+  // a drawn line where the tips are to arrive: 46.5 mm under the ground in a dug bed, about 1 cm in settled soil
   depthLine(f, u, z, x) {
-    const k = ss(.40, .50, u) * (1 - ss(.88, .92, u)); if (k <= 0) return; const y = -.0465, q = (a, b) => V(x + a, b, z + .0012), x0 = .062, x1 = lerp(x0, -.062, k), D = []; for (let a = x0; a > x1; a -= .009) D.push([q(a, y), q(Math.max(a - .0055, x1), y)]);
+    const k = ss(.40, .50, u) * (1 - ss(.88, .92, u)); if (k <= 0) return; const y = -lerp(.0078, .0465, f.dug), q = (a, b) => V(x + a, b, z + .0012), x0 = .062, x1 = lerp(x0, -.062, k), D = []; for (let a = x0; a > x1; a -= .009) D.push([q(a, y), q(Math.max(a - .0055, x1), y)]);
     f.mark = [...D, [q(x0 + .008, y), q(x0 + .008, -.001)], [q(x0 + .002, -.001), q(x0 + .014, -.001)], [q(x0 + .002, y), q(x0 + .014, y)]]; f.deep = q(x0 + .008, y * .55);
   }
 
@@ -4737,7 +4750,7 @@ class Film {
     add('leg', 'turning leg', this.toW(V(100, 0, 15).applyMatrix4(this.R.joints[this.R.byName.dart_leg].world)), c === 5 && t > this.ev.righting0 + .3 ? 5 : 9, 5.62);
     if (c === 5) for (const n of 'LR') if (this.R.joints[this.R.byName['dart_pod_' + n]].val > 4 && t < this.ev.righted + 1) add('roll', 'drill arm', this.toW(V(60, 0, 0).applyMatrix4(this.R.joints[this.R.byName['dart_pod_' + n]].world)), 5.6, 5.9);
     const pod = ['L', 'R'].map(n => q => this.toW(V(q, 0, 0).applyMatrix4(this.R.joints[this.R.byName['dart_pod_' + n]].world))).sort((a, b) => b(20).z - a(20).z)[0];                    // the arm on the side of the camera
-    if (f.deep) add('deep', '46.5 mm, calculated', f.deep, 6.40, 6.90);
+    if (f.deep) add(...(f.dug > .5 ? ['deep', '46.5 mm, calculated'] : ['deep1', 'about 1 cm, calculated']), f.deep, 6.40, 6.90);
     add('arm', 'drill arm', pod(20), 6.08, 6.5);
     add('screw', 'ground screw', pod(80), 6.45, 6.95);
     add('collar', 'sliding collar', this.baseW(-227, 100, -84, 'winch_collar'), 7.04, 7.40);
@@ -5740,8 +5753,9 @@ function soilTextures(renderer, size) {
 // where the ground is trodden and bare, how high it lies: the same for grid, crumbs, grass and cut
 const FIELD = /* glsl */`
 #define LEVEL .44
-uniform sampler2D uH, uNA; uniform vec4 uMound[2]; uniform vec4 uScuff, uBed; uniform float uBedW; uniform vec4 uCut; uniform float uCutOn; uniform vec4 uRov; uniform float uHill, uLines;
-float lane(vec2 p){ float w = .42+.10*sin(p.x*1.7+.6)+.07*sin(p.x*4.3+p.y*2.)+.05*sin(p.x*9.1); float d = abs(p.y+.11)-w; d = max(d, max(-p.x-1.0, p.x-8.2)); return d; }     // below 0: bare soil
+uniform sampler2D uH, uNA; uniform vec4 uMound[2]; uniform vec4 uScuff, uBed; uniform float uBedW; uniform vec4 uCut; uniform float uCutOn; uniform vec4 uRov; uniform float uHill, uLines; uniform vec4 uPlot; uniform float uDug;
+float plot(vec2 p){ vec2 q = (p-uPlot.xy)/uPlot.zw; q *= q; float d = sqrt(sqrt(dot(q, q)))+.035*sin(p.x*7.+p.y*3.)*sin(p.y*5.); return 1.-smoothstep(.86, 1., d); }                       // the garden bed round the place where the dart drills: freshly dug and bare (uDug 1) or settled, with grass at its side (0)
+float lane(vec2 p){ float w = .42+.10*sin(p.x*1.7+.6)+.07*sin(p.x*4.3+p.y*2.)+.05*sin(p.x*9.1); float d = abs(p.y+.11)-w; d = max(d, max(-p.x-1.0, p.x-8.2)); return mix(d, min(d, -.25), plot(p)*uDug); }     // below 0: bare soil
 float swell(vec2 p){ float d = clamp(lane(p)*1.6, 0., 1.); return .0022*(sin(p.x*7.+p.y*3.)+sin(p.y*11.-p.x*2.3))*(1.-d)*0. + d*(.018*sin(p.x*1.9+1.)*sin(p.y*2.3)+.03*d) + .10*sin(p.x*.23)*sin(p.y*.31+1.)*smoothstep(2., 9., abs(p.y)) - uHill*(.55*smoothstep(1.1, 3.2, abs(p.y+.07)-.05*sin(p.x*1.3))+.10*max(abs(p.y)-3., 0.)); }                                                        // uHill: the bank of the pull shot, it falls away at both sides
 float mound(vec2 p){ float m = 0.; for (int i=0;i<2;i++){ vec4 q = uMound[i]; float r = length((p-q.xy)*vec2(1.,1.15))/max(q.z, 1e-4); m += q.w*exp(-r*r*1.6)*(1.-.55*exp(-r*r*14.)); }
   if (uBedW > 0.) { vec2 a = uBed.zw-uBed.xy, d = p-uBed.xy; float e = length(d-a*clamp(dot(d,a)/dot(a,a), 0., 1.)); m += uBedW*(.0010+.0050*smoothstep(.005,.017,e))*(1.-smoothstep(.017,.044,e)); }          // the dart has settled a little: soil lies against its belly
@@ -5759,7 +5773,7 @@ float scuff(vec2 p){ float u = clamp((p.x-uScuff.x)/max(uScuff.y-uScuff.x, 1e-4)
 float bedded(vec2 p){ if (uBedW <= 0.) return 0.; vec2 a = uBed.zw-uBed.xy, d = p-uBed.xy; return uBedW*(1.-smoothstep(.010,.024,length(d-a*clamp(dot(d,a)/dot(a,a), 0., 1.)))); }
 float relief(vec2 p){ return swell(p)+mound(p)+dig(p); }
 float crumb(vec2 p, float lod){ return textureLod(uH, p/${TILE}, lod).r; }
-float ground(vec2 p, float lod){ float s = scuff(p); return swell(p)+(crumb(p, lod)-LEVEL)*.0125*(1.-.6*s)*(1.-.8*bedded(p))-.0012*s+mound(p)+dig(p); }
+float ground(vec2 p, float lod){ float s = scuff(p); return swell(p)+(crumb(p, lod)-LEVEL)*.0125*(1.+plot(p)*mix(-.35, .55, uDug))*(1.-.6*s)*(1.-.8*bedded(p))-.0012*s+mound(p)+dig(p); }
 `;
 
 const N = 64;                                                              // cells along one side of a ring (a multiple of 8, or the rings do not close)
@@ -5778,7 +5792,7 @@ class World {
     this.stage = stage; const S = this.shared = stage.shared;
     this.group = new Group();
     this.soil = soilTextures(stage.renderer, stage.phone || stage.opts.smallSoil ? 1024 : 2048);
-    const F = this.f = { uH: U(this.soil.h.texture), uNA: U(this.soil.n.texture), uMound: U([new Vector4(0, 0, .03, 0), new Vector4(0, 0, .03, 0)]), uScuff: U(new Vector4(0, 0, 0, 0)), uCut: U(new Vector4(0, 0, 0, 0)), uCutOn: U(0), uBed: U(new Vector4(5.985, 0, 6.125, -.0075)), uBedW: U(0), uRov: U(new Vector4()), uHill: U(0), uLines: U(0) };
+    const F = this.f = { uH: U(this.soil.h.texture), uNA: U(this.soil.n.texture), uMound: U([new Vector4(0, 0, .03, 0), new Vector4(0, 0, .03, 0)]), uScuff: U(new Vector4(0, 0, 0, 0)), uCut: U(new Vector4(0, 0, 0, 0)), uCutOn: U(0), uBed: U(new Vector4(5.985, 0, 6.125, -.0075)), uBedW: U(0), uRov: U(new Vector4()), uHill: U(0), uLines: U(0), uPlot: U(new Vector4(RX + .05, RZ - .10, 1.35, 1.10)), uDug: U(1) };
     this.ground(); this.stakes(); this.section(); this.stones(); this.clods(); this.grass(); this.chips(); this.dust();
     this.density = 1;
   }
@@ -5948,7 +5962,7 @@ void main(){ if (uCutOn > .5 && dot(vW, uCut.xyz) > uCut.w) discard; vec3 v = no
     };
     const FB = FIELD;
     const V = `precision highp float; precision highp sampler2D; in vec4 iA, iB, aB; uniform float uTime, uEyeK; uniform vec4 uEye; ${FB}
-vec3 put(out vec3 nn){ float c = cos(iB.x), s = sin(iB.x); mat2 M = mat2(c, s, -s, c); vec2 ea = uEye.zw-uEye.xy, ed = iA.xz-uEye.xy; float eh = clamp(dot(ed, ea)/max(dot(ea, ea), 1e-6), 0., 1.), room = mix(1., smoothstep(.04+.05*eh, .13+.12*eh, length(ed-ea*eh)), uEyeK); vec3 q = position*vec3(iA.w, iA.w*(.75+.6*iB.y), iA.w)*room; q.xz = M*q.xz; float t = aB.x, wd = sin(uTime*1.3+iA.x*2.1+iA.z*1.3)*.5+sin(uTime*2.9+iA.x*5.+aB.y*6.)*.25; q.x += wd*t*t*iA.w*.06; q.z += wd*t*t*iA.w*.03;
+vec3 put(out vec3 nn){ float c = cos(iB.x), s = sin(iB.x); mat2 M = mat2(c, s, -s, c); vec2 ea = uEye.zw-uEye.xy, ed = iA.xz-uEye.xy; float eh = clamp(dot(ed, ea)/max(dot(ea, ea), 1e-6), 0., 1.), room = mix(1., smoothstep(.04+.05*eh, .13+.12*eh, length(ed-ea*eh)), uEyeK)*(1.-smoothstep(.25, .60, plot(iA.xz)*uDug)); vec3 q = position*vec3(iA.w, iA.w*(.75+.6*iB.y), iA.w)*room; q.xz = M*q.xz; float t = aB.x, wd = sin(uTime*1.3+iA.x*2.1+iA.z*1.3)*.5+sin(uTime*2.9+iA.x*5.+aB.y*6.)*.25; q.x += wd*t*t*iA.w*.06; q.z += wd*t*t*iA.w*.03;
   vec2 L = M*vec2(cos(aB.z), sin(aB.z)); nn = normalize(vec3(-L.x*.2+L.y*aB.w*.55, .55, -L.y*.2-L.x*aB.w*.55)-vec3(L.x,0.,L.y)*.55); vec3 w = iA.xyz+q; w.y += ground(iA.xz, 5.)-.002; return w; }`;
     this.grassM = new ShaderMaterial({ glslVersion: GLSL3, side: DoubleSide, uniforms: { ...this.shared, ...this.f },
       vertexShader: V + `out vec3 vW, vN; out vec4 vB; out float vT; void main(){ vec3 n; vec3 w = put(n); vW = w; vN = n; vB = aB; vT = iB.z; gl_Position = projectionMatrix*viewMatrix*vec4(w, 1.); }`,
@@ -6024,7 +6038,7 @@ void main(){ vec3 v = normalize(cameraPosition-vW), n = normalize(cross(dFdx(vW)
     const m = this.f.uMound.value; for (let i = 0; i < 2; i++) { const q = w.mound && w.mound[i]; if (q) m[i].copy(q); else m[i].set(0, 0, .03, 0); }
     if (w.scuff) this.f.uScuff.value.copy(w.scuff); else this.f.uScuff.value.set(0, 0, 0, 0);
     this.f.uRov.value.set(...(f.rover ? [f.rover.x, 1, f.rover.dug ?? 1, 0] : [0, 0, 0, 0])); this.f.uHill.value = f.tilt ? 1 : 0;
-    if (w.bed) { this.f.uBed.value.copy(w.bed); this.f.uBedW.value = w.bedW; } else this.f.uBedW.value = 0;
+    this.f.uDug.value = f.dug ?? 1; if (w.bed) { this.f.uBed.value.copy(w.bed); this.f.uBedW.value = w.bedW; } else this.f.uBedW.value = 0;
     this.f.uCutOn.value = w.cut ? 1 : 0; this.cutMesh.visible = !!w.cut; if (w.cut) { this.f.uCut.value.copy(w.cut.plane); this.cutOwn.uX.value = w.cut.x; this.cutOwn.uAugA.value.copy(w.cut.a); this.cutOwn.uAugB.value.copy(w.cut.b); }
     const s = this.splash.userData.u; this.splash.visible = !!w.splash; if (w.splash) { s.uT.value = w.splash.t; s.uFrom.value.copy(w.splash.from); s.uTo.value.copy(w.splash.to); }
     const p = this.spoil.userData.u; this.spoil.visible = !!w.spoil; if (w.spoil) { p.uT.value = w.spoil.t; p.uEnd.value = w.spoil.end; p.uE.value[0].copy(w.spoil.e[0]); p.uE.value[1].copy(w.spoil.e[1]); p.uAx.value.copy(w.spoil.ax); }
@@ -6358,6 +6372,7 @@ class Stage {
     }
     if (this.playing) { const p = this.playing; p.t += dt / p.len; this.goal = this.s = p.i + Math.min(.9999, ease2(p.t)); if (p.t >= 1) { this.playing = null; p.done(); } }
     else this.go(dt);
+    { const g = this.dugGoal ?? 1, k = this.film.dug1 ?? 1; this.film.dug1 = Math.abs(g - k) < .004 ? g : k + (g - k) * (1 - Math.exp(-dt * 5)); }
     this.wheel += dt * 9.5 * this.film.digging(this.s);
     const e0 = this.exp; this.exp += (this.expGoal - this.exp) * (1 - Math.exp(-dt * 5));
     const f = this.modeName === 'mission' ? this.apply(this.s) : this.applyFree();
@@ -6375,7 +6390,7 @@ class Stage {
     else if (this.fired && s < B.b) s = B.b - 1e-4;                                                                       // it has flown: the picture after it stays
     this.s = s;
   }
-  goalStill() { const b = this.orb; return [this.modeName, Math.floor(this.goal), this.exp, this.lit, this.pw, this.ph, b ? [b.az, b.el, b.zoom].map(x => x.toFixed(3)) : ''].join(); }
+  goalStill() { const b = this.orb; return [this.modeName, this.dugGoal, Math.floor(this.goal), this.exp, this.lit, this.pw, this.ph, b ? [b.az, b.el, b.zoom].map(x => x.toFixed(3)) : ''].join(); }
   measure(now) {                                                          // the time between pictures decides how much each may cost
     const d = now - (this.t0 || now); this.t0 = now; if (d <= 0 || d > 1500) return;
     this.ms = this.ms ? this.ms * .95 + d * .05 : d; this.frames++;
@@ -6416,6 +6431,7 @@ class Stage {
       orbit(on) { S.orbiting = !!on; S.canvas.style.touchAction = on ? 'none' : ''; },
       highlight(id) { S.highlight(id); },
       parts() { return PIECES.filter(p => S.modeName === 'mission' || p.of === S.modeName).map(({ id, name, what }) => ({ id, name, what })); },
+      ground(k) { S.dugGoal = k === 'settled' ? 0 : 1; if (S.opts.manual || S.reduced) S.film.dug1 = S.dugGoal; },
       still(i, n) { return S.still(i, n); },
       room(list, text) { S.rooms = list && list.length ? [list[0], list[1] || list[0], ...list.slice(2)] : null; if (text) S.text = text; },
       pick(x, y) { return S.pick(x, y); },

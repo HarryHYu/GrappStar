@@ -124,6 +124,8 @@ For every shot:
 | 2 | about 60 s | about 4 | about 11 s | 3.4 m |
 | 3 | about 60 s | about 5 | about 11 s | 4.7 m |
 
+**After 5 shots with springs the motor rests 30 minutes,** yellow plug out, in the shade (calculated, not measured).
+
 These numbers come from the simulation with a guessed motor: write your own beside them. Stop and send them if `peak_a` is
 over 7 with three springs, if the motor gets too hot to touch, or if anything creaks. A `FAULT` `OVERCURRENT` "wiper over 8.0 A"
 in a draw means something binds or the springs are stronger than planned: do not raise the limit.

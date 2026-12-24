@@ -37,7 +37,6 @@ Read by `test_honest_words.py`. Each one is true as it stands: a thing somebody 
 - `docs/classpack/TRIAL_WITH_FRIENDS.md` Explain to me why the ground holds the anchor.<br>&nbsp;<br>&nbsp;
 - `docs/classpack/TRIAL_WITH_FRIENDS.md` They like it, but cannot say why the ground holds
 - `docs/classpack/TRIAL_WITH_FRIENDS.md` Water it a little until a ball of soil just holds.
-- `docs/report/GrappStar_Report.md` A launched anchor that turns upright and drills in, for bridging rivers: a US application that was abandoned [R2].
 - `docs/report/GrappStar_Report.md` A root-like device that pushes itself into the soil and holds about 120 N upward: 2025 [R4].
 - `docs/report/GrappStar_Report.md` A spring launcher on a rover of half a metre throws a 250 g plough on a line.
 - `docs/report/GrappStar_Report.md` A winch winds the springs, pulls the rover and brings the plough home.
@@ -59,11 +58,11 @@ Read by `test_honest_words.py`. Each one is true as it stands: a thing somebody 
 - `docs/report/GrappStar_Report.md` built and measured
 - `docs/report/short/SHORT_REPORT.md` ## What will be measured in January
 - `docs/report/short/SHORT_REPORT.md` *A project about an anchor that a robot can throw, and about finding out where our own sums were wrong.
-- `docs/report/short/SHORT_REPORT.md` - A plain tent stake of 14 grams, set by hand, held 108 N in sandy soil and 243 N in firmer garden soil.
+- `docs/report/short/SHORT_REPORT.md` - A plain tent stake of 14 grams, set by hand, held 108 N in sandy soil and 243 N in firmer garden soil (one web article, means of 6 pulls).
 - `docs/report/short/SHORT_REPORT.md` A car driver who is stuck gets out, hammers something into the ground, hooks a rope to it and winds the car free.
 - `docs/report/short/SHORT_REPORT.md` A first plastic dart was really printed, and its parts were tried for fit.
-- `docs/report/short/SHORT_REPORT.md` Do it again yourself: sh scripts/run_all_checks.sh runs the sums again.
-- `docs/report/short/SHORT_REPORT.md` In dry beach sand it held 75 N on average.
+- `docs/report/short/SHORT_REPORT.md` Do it again yourself: sh scripts/run_all_checks.sh in the project folder runs the sums again.
+- `docs/report/short/SHORT_REPORT.md` In dry beach sand it held 75 N on average (58 to 90).
 - `docs/report/short/SHORT_REPORT.md` Measured
 - `docs/report/short/SHORT_REPORT.md` Mostly further runs of the same AI tool that had made the drawings and the sums, told to attack them.
 - `docs/report/short/SHORT_REPORT.md` Only the black marks are measured, by other people.

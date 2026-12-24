@@ -8,7 +8,7 @@ Made by `docs/build/machine_numbers.py`. **Change nothing here by hand.** Each n
 |---|---|---|---|---|
 | Dart, weight | **255 g (round 11: 253 g)** | calculated | [mass_props.json](../kedge/out37/mass_props.json) | 23 Dec 2026 |
 | Dart, length | **160 mm** | calculated | [V37_PROGRESS.md](../kedge/V37_PROGRESS.md) | 20 Dec 2026 |
-| Launcher with its motor | **about 6 kg (5.5 to 6.4)** | calculated, the motor's weight is guessed | [ROVER_FIT.md](rover/ROVER_FIT.md) | 23 Dec 2026 |
+| Launcher with its motor | **about 6 kg (5.6 to 6.5)** | calculated, the motor's weight is guessed | [ROVER_FIT.md](rover/ROVER_FIT.md) | 23 Dec 2026 |
 | Launcher's motor, weight | **1.28 kg, from a shop list** | guessed | [ROVER_FIT.md](rover/ROVER_FIT.md) | 23 Dec 2026 |
 | Launcher's floor plate | **239 x 279 mm** | calculated | [D51.md](../base/spec/D51.md) | 22 Dec 2026 |
 | Rail stands at | **34 degrees** | set by us | [RANGE_NOTE.md](../base/out/d51/physics/RANGE_NOTE.md) | 8 Dec 2026 |
@@ -37,6 +37,7 @@ Made by `docs/build/machine_numbers.py`. **Change nothing here by hand.** Each n
 | Scoop laid down by hand, 140 g, dry sand: holds | **10 to 100 of 100, we plan with 85** | calculated | [THROWN.md](next_version/scoop_tips/THROWN.md) | 24 Dec 2026 |
 | Missions with the thrown 104 g scoop, 3 kg rover | **9 to 13 of 100 free it** | calculated, two of the four factors guessed | [missions.txt](next_version/scoop_tips/missions.txt) | 24 Dec 2026 |
 | Of 100 imagined places, 3 kg rover | **no machine 58, scoop laid by hand 32, screw 10** | calculated from guesses | [README.md](next_version/which_way/README.md) | 24 Dec 2026 |
+| Whole missions with all three programs, dart program 5.0 | **23 of 23 pass: 22 to the end, 1 stops on purpose** | simulated, a pretend machine | [COMPARED.md](../systest/results/COMPARED.md) | 24 Dec 2026 |
 | Plough of a university team, dry sand | **75 N (58 to 90)** | measured by others | [README.md](../README.md) | 2025 |
 
 "Since" is the day the number came into that file in this form.

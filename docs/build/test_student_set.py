@@ -289,11 +289,11 @@ def test_sheet_numbers_on_today_and_the_covers():
                  f"sheets {n('1', 'For_a_parent')} and {n('1', 'For_an_adult_letter_to_the_police')}.", "The launcher waits: " + MS.where("3"), "Your plan: " + MS.where("2")]),
             (c["1"], [f"Today: sheets {card}, {n('1', 'Does_one_drill_bite')} and {n('1', 'Photos_of_the_wiper_motor')}.", f"sheets {n('1', 'For_a_parent')} and {n('1', 'For_an_adult_letter_to_the_police')}."]),
             (c["2"], [MS.where("Does_one_drill_bite"), "sheet 2, 3 or 4", "Page 5 of the thin folder", f"(sheet {n('2', 'Four_new_drill_ends')})", MS.where("Ten_drops_of_the_small_scoop"), MS.where("Small_tests_card_read_before_you_pull")]),
-            (c["3"], [f"only sheet {n('3', 'Start_the_launcher')}", f"sheets {n('3', 'Start_the_launcher')} to {n('3', 'BOOK_1_rules_and_plate_1')} alone", f"sheets {n('3', 'Sand_test_two_mornings')} and {n('3', 'Sand_days_step_by_step')}, with the safety card ({MS.where('Small_tests_card_read_before_you_pull')})"]),
+            (c["3"], [f"for the launcher (sheets {n('3', 'Start_the_launcher')} to {n('3', 'BOOK_1_the_rules')}): the police have answered", f"sheets {n('3', 'Start_the_launcher')} to {n('3', 'BOOK_1_the_rules')} alone", f"sheets {n('3', 'Sand_test_two_mornings')} and {n('3', 'Sand_days_step_by_step')}, with the safety card ({MS.where('Small_tests_card_read_before_you_pull')})"]),
             (c["4"], [f"Sheets {n('4', 'The_four_plates')}, {n('4', 'Build_the_motor_side')} and {n('4', 'Wire_the_launcher')} only when", f"read sheet {bat} first", f"Sheet {emer}, the emergency card", "open " + MS.where("5")]),
             (c["5"], [f"emergency card ({MS.where('Emergency_card')})"]),
             (c["6"], [f"({MS.where('Second_evening_ask_the_dart')})", f"battery card ({MS.where('Battery_card')})", f"tipping test (sheet {n('6', 'Launcher_on_the_rover')})"]),
-            (top["Electronics_evenings_when_it_rains"], [f"battery card (sheet {bat}) first"]), (top["BOOK_1_plates_2_to_8"], [MS.where("BOOK_1_rules_and_plate_1")])]
+            (top["Electronics_evenings_when_it_rains"], [f"battery card (sheet {bat}) first"]), (top["BOOK_1_plates_1_to_8"], [MS.where("BOOK_1_the_rules")])]
     f = lambda w: MS.where(w, zip_first=False)
     short = lambda w: f(w).split("file ")[1]
     for p in ("YES", "HALF", "NO"):          # the plans say in which folder a sheet lies
@@ -387,13 +387,15 @@ def test_the_diet_loses_no_stop_number_and_no_never():
 
 def test_what_left_for_the_zip_is_whole_in_the_zip():
     import zipfile
-    z = zipfile.ZipFile(R("docs/next_version/faster_print/Print_these_next.zip"))
-    inside = {os.path.basename(n): n for n in z.namelist()}
+    inside = {}
+    for q in ("Print_these_next", "Later"):
+        z = zipfile.ZipFile(R(f"docs/next_version/faster_print/{q}.zip"))
+        inside.update({os.path.basename(n): z.read(n) for n in z.namelist()})
     for s in MS.SETS:
         for f in s["files"]:
             if MS.GONE.get(f[0].lstrip("+"), [""])[0] == "zip":
                 n = os.path.basename(zipped(f[1]))
-                assert n in inside and z.read(inside[n]) == open(R(zipped(f[1])), "rb").read(), (f[0], n)
+                assert n in inside and inside[n] == open(R(zipped(f[1])), "rb").read(), (f[0], n)
                 keep = [t for t in pages(f[1]) if not any(h in t[:300] for h in (f[2] if len(f) > 2 else []))]
                 have = pages(zipped(f[1]))
                 assert len(have) >= len(keep) and all(a[:400] in " ".join(have) for a in keep), (f[0], "the sheet in the zip is another one: run print_these_next.py page")
@@ -403,7 +405,7 @@ def test_what_left_for_the_zip_is_whole_in_the_zip():
     assert len(drill) == 3 and "Pull it there" in drill[1][:60] and "Stop at 3 kg" in drill[1] and "What we expect in your garden before you try" in drill[2][:80] and "What proves us wrong" in drill[2], "the covers and the plans send him to pages 2 and 3 of Drill_test"
     assert set(MS.GONE) <= {f[0].lstrip("+") for s in MS.SETS for f in s["files"]}
     for w in MS.GONE:
-        assert MS.where(w) in ("not needed", "the phone page Garden pull test") or re.match(r"First_week.zip, |the big zip |the thin folder, page ", MS.where(w)), w
+        assert MS.where(w) in ("not needed", "the phone page Garden pull test") or re.match(r"First_week.zip, |Later.zip, |the big zip |the thin folder, page ", MS.where(w)), w
         assert os.path.exists(R(MS.place(w)[1].split("#")[0])), w
 
 

@@ -6,6 +6,7 @@ Open **`fix_it.html`** in the browser. **On an iPhone open it from a website, or
 |---|---|
 | `fix_it.html` | the page. Made by `build.py`, do not edit |
 | `tree_a.py`, `tree_b.py`, `tree_c.py` (small tests), `tree_d.py` (the plastic dart in one evening, small screw, tonight's print), `tree_e.py` (electronics evenings), `tree_f.py` (hand winch on the cart, two sand mornings), `tree_g.py` (one motor on a cable, print doctor), `tree_h.py` (small pieces of dart round 11), `tree_i.py` (wire check, first battery minutes, driving webcam) | the questions and answers, each with its source |
+| `tree_k.py` | what three hurried readers did not find: pounds, zip, white page, lost numbers, neighbour |
 | `page.html` | look and buttons |
 | `build.py` | `python3 build.py` makes page and `SOURCES.md`; `--pics` draws the pictures again (needs Pillow, pdftotext, pdfimages, node with Playwright, and the branch `helper/brief` fetched) |
 | `test_tree.js` | `node test_tree.js` walks every way: no dead ends, no circles, pictures there, a red page before every danger |
@@ -53,7 +54,15 @@ Part of the look-alike result is our question: it said "blue boards", and no pap
 
 | Reception | Danger now | What to do in a fire | Small tests | All pictures |
 |---|---|---|---|---|
-| 1.6 Mbit/s | 0.6 to 0.9 s | 0.6 to 1.0 s | 2.5 s | 15 s |
-| 0.4 Mbit/s | 1.5 s | 1.6 s | 9.7 s | later |
+| 1.6 Mbit/s | 0.7 s | 0.9 s | 2.7 s | 8 s |
+| 0.4 Mbit/s | 1.5 s | 1.6 s | 10 s | later |
 
-Pictures are WebP since 24 December: the file went from 4.66 to 2.85 MB, all pictures are there after 15 s instead of 24. A very old phone without WebP (iPhone before iOS 14) shows the words and no pictures; that was not tried. Before, everything waited 24 s at 1.6 Mbit/s. **No reception:** a page that is already open keeps working. Loading it again fails. Keep the tab open before you go into the garden, or take a laptop with the file.
+**1.48 MB** since 24 December, night (before: 4.66, then 2.85). The pictures weighed the most, 2.4 MB of it. 59 of the 162 are drawings of boards: every board is now in the file once as a drawing (`boards.svg.json`), a picture names its board and its pins. All of them together weigh 80 kB and stay sharp at every size. The photos are 540 px wide; the words in eight of the hardest ones were compared by eye and can still be read. No picture and no answer was taken out. A very old phone without WebP (iPhone before iOS 14) shows the words and no pictures; that was not tried. Before, everything waited 24 s at 1.6 Mbit/s. **No reception:** a page that is already open keeps working. Loading it again fails (both tried in a simulated phone). Keep the tab open before you go into the garden, or take a laptop with the file.
+
+## Cold hands: three hurried readers, five mishaps each (24 December, night)
+
+Three fresh programs, no people, played a student in a hurry. **Before the repair 9 of 15 ended with a sentence that helps, after 2 to 5 taps and 83 to 144 seconds (reading speed is guessed). 6 of 15 gave up after 2 to 10 taps and 104 to 235 seconds, because no answer was there:** the zip will not open, the today page is white, the scale shows lb, a neighbour asks, the film does not show the scale, the typed numbers are gone. All six have a page now (`tree_k.py`), also half a piece left in the soil.
+
+Answers that began with the wrong line, turned round: the drill does not go in (first the direction, not "This is a NO"), a broken point (first the sharp piece), a tipping cart, support plastic (cut before you pull). "Our papers have no further answer" no longer says only "battery out" to somebody with a cord in the hand.
+
+**A fourth fresh reader, after the repair, ten mishaps** (the six without an answer, the half piece, the turning drill, the broken point, the lifting corner): 10 of 10 found, 1 to 8 taps, 60 to 148 seconds. Repaired after it and **not walked again:** the most important word now stands in the heading (33 lb, glove on, 3 m away), "Let the plate get cold", on a red page the button stands before the picture, and a drill that only turns in the lawn is sent to bare soil. Still long: the red pages before every garden question.

@@ -25,7 +25,7 @@ The old Saturday also said "first 02". Who had not printed 01a yet would have pu
 
 ## The new order
 
-Thu 24: 01a, then 02 (after 7 pm: 02 tonight, 01a on Friday). Sat 26, 7 am: what is missing, 01a before 02, else 01a again. Sun 27: spares, white card. Tue 29: 13c, then 12 (only Diamond: 13a). Wed 30: free for a repeat (only Diamond: 13b, 7 am). Sat 2 January: 10.
+Thu 24: 01a, then 02 (after 7 pm: 02 tonight, 01a on Friday). Sat 26, 7 am: what is missing, 01a before 02, else 01a again. Sun 27: spares, white card. Tue 29: 13c, then 12 (only Diamond: 13a). Wed 30: free for a repeat (only Diamond: 13b, 7 am). Nothing of the launcher, also not 10: it waits until the police have answered.
 
 | Start | Way | Late, no print fails | Late when this one print fails once |
 |---|---|---|---|
@@ -59,7 +59,6 @@ Start on 26 December, door HALF, and the garden pieces fail once:
 | Sun 27 | 03 | 07:00 | 07:56 | 23 g | white roll |
 | Tue 29 | 13c | 10:30 | 11:12 | 5 g | 643 g |
 | Tue 29 | 12 | 11:42 | 13:35 | 56 g | 587 g |
-| Sat 2 | 10 | 07:00 | 07:47 | 20 g | 567 g |
 
 Start on 24 December at 5 pm, only Diamond:
 
@@ -77,12 +76,32 @@ Start on 24 December at 5 pm, only Diamond:
 
 | Way | All prints, normal colour | and the heaviest one twice | The roll must hold at the start (100 g more) |
 |---|---|---|---|
-| YES | 266 g | 376 g | 476 g |
-| HALF | 322 g | 432 g | 532 g |
+| YES | 246 g | 357 g | 457 g |
+| HALF | 302 g | 413 g | 513 g |
 | NO | 302 g | 413 g | 513 g |
 | only Diamond | 550 g | 716 g | 816 g |
 
 The white card needs 23 g from a white roll. How much is on the rolls nobody has told us.
+
+## How many grams are left?
+
+**Weigh the roll with its spool on the kitchen scale, take off 300 g. The rest is plastic.** Nothing is unwound. No kitchen scale: hang it in a light bag on the luggage scale.
+
+- 300 g is a careful GUESS for the empty spool: too much rather than too little, so there is more on the roll than you think. One maker writes 154 g, 10 more or less, for its 1 kg spool ([Elegoo](https://www.elegoo.com/products/pla-filament-1-75mm-colored-1kg), opened 24 December 2026). We found no number of Bambu Lab that we could open. **An empty spool of the same kind in the house? Weigh that one instead.**
+- The number that the printer shows is a guess, and only for Bambu Lab's own rolls in the filament box (AMS). Its program says: "AMS will attempt to estimate the remaining capacity of the Bambu Lab filaments." Another roll, or a roll outside the box: no number.
+- Two half rolls are fine. Each print needs one roll with its own grams and 100 more.
+
+**Not enough? This falls away first:**
+
+| On the roll | Print |
+|---|---|
+| 540 g or more | all, and one print may fail |
+| 430 to 540 g | no spares of 01a. You may go into the garden without: one crack ends the day |
+| 330 to 430 g | also no 02 and 12. 01a and 13c stay, and 01a may fail once. Nothing that is handed in waits for the others. |
+| 210 to 330 g | the same, but a second try of 01a needs another roll |
+| under 210 g | not even 01a: another roll, any colour of PLA |
+
+Only Diamond, and the cart must be printed (13a, 13b): 310 g more, from the same or another roll. Not there? A toy or pram with four wheels does the same job. The big scoop 13d is another 120 g, later.
 
 ## Heat
 

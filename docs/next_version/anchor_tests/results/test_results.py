@@ -24,7 +24,7 @@ def python(t, d):
     return dict(report=A.report(p, R.P, inv, e), up=R.up_line(p), models=[R.model(p, inv, s, q, e) for s in A.SOILS if any(x["soil"] == s and R.good(x) for x in p) for q in (None, *A.PAIRS)])
 def node(T): return json.loads(subprocess.run(["node", "-e", NODE], cwd=H, input=json.dumps([R.P, T]), capture_output=True, text=True, check=True).stdout)
 def no_tendency(N, T):
-    """before 12 whole rounds in a ground nobody says anything that shows a tendency, in both programs (they are the same text): no kg, no ratio, no range"""
+    """before 12 rounds, 8 of them whole, in a ground nobody says anything that shows a tendency, in both programs (they are the same text): no kg, no ratio, no range"""
     seen = {"go on": 0, "ended": 0, "whole": 0}
     for n, t in zip(N, T):
         if "report" not in n: continue

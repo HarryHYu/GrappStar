@@ -18,6 +18,7 @@ import time
 from typing import Any, Optional
 
 from .base import BaseError
+from ..keep import write_json
 
 FREE = ("ping", "status", "stop", "estop", "get", "set")
 FRONT = "i looked, the sled is at the front"
@@ -90,10 +91,7 @@ class ShotLock:
         if not self.path:                       # the simulator: only as long as the program runs
             return
         try:
-            tmp = f"{self.path}.{os.getpid()}.tmp"
-            with open(tmp, "w") as f:
-                json.dump(dict(d, time=time.strftime("%Y-%m-%d %H:%M:%S")), f)
-            os.replace(tmp, self.path)
+            write_json(self.path, dict(d, time=time.strftime("%Y-%m-%d %H:%M:%S")))      # on the disk before "fire" goes out: the power can go off with the shot
         except OSError as e:
             print(f"WARNING: could not write {self.path} ({e}): do not close this program before the launcher is empty", flush=True)
 

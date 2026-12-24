@@ -12,8 +12,8 @@ sums  |  230 | - | base/physics | {sums} let_go.py | -
 more  |  420 | - | base/physics | {sums} stand_lean.py | -
 more  |  750 | - | base/physics | {sums} kick.py | -
 # ---- launcher on the rover (7.6): the meshes first, then every sum in its order
-sums  |  1350 | cc | docs/rover/sums | {sums} a_export.py && cc -O2 -o recoil recoil.c -lm && for s in tipover recoil_run; do echo "== $s"; if [ $s = rope ]; then {sums} rope.py build || exit 1; else {sums} $s.py || exit 1; fi; done | -
-more  |  1350 | cc | docs/rover/sums | {sums} a_export.py && cc -O2 -o recoil recoil.c -lm && for s in tipover pull who_first better wheels maypull power mission recoil_run recoil_back rule12 low_eye rope fix reach holes; do echo "== $s"; if [ $s = rope ]; then {sums} rope.py build || exit 1; else {sums} $s.py || exit 1; fi; done | -
+sums  |  1350 | cc | docs/rover/sums | {sums} a_export.py && cc -O2 -o recoil recoil.c -lm && for s in tipover recoil_run rule12; do echo "== $s"; if [ $s = rope ]; then {sums} rope.py build || exit 1; else {sums} $s.py || exit 1; fi; done | -
+more  |  1350 | cc | docs/rover/sums | {sums} a_export.py && cc -O2 -o recoil recoil.c -lm && for s in model tipover pull who_first better wheels maypull power mission recoil_run recoil_back rule12 low_eye rope fix reach holes low_rope; do echo "== $s"; if [ $s = rope ]; then {sums} rope.py build || exit 1; else {sums} $s.py || exit 1; fi; done | -
 # ---- the dart: weight, drill entry (Appendix A, 7.3)
 sums  |  370 | - | kedge | {sums} mass37.py out37 | -
 sums  |  370 | - | kedge | {sums} entry37.py out37 phys37 | -
@@ -296,3 +296,5 @@ pages |  300 | node:playwright | . | node docs/learn/practice/browser_test.js | 
 tests |  100 | - | . | {sums} site/src/check.py | -
 tests |  300 | - | . | {sums} site/src/check_physics.py | -
 tests |  100 | git file:.git | . | {sums} scripts/check_links.py . | -
+# ---- tests of the pages in a browser that need something before them: the website behind a small web server on port 8123. docs/next_version/anchor_tests/results/browser_test.js runs inside test_results.py beside it
+pages |  900 | light node:playwright | . | {sums} -m http.server 8123 --bind 127.0.0.1 -d site >/dev/null 2>&1 & W=$!; sleep 2; R=0; for t in robot_question_test sound_button_test walk_test; do echo "== $t"; node docs/review/attack_claims/$t.js || R=1; done; for a in '["phone",360,740,0,0]' '["desk",1280,800,0,0]' '["frame",390,740,1,0]'; do node docs/review/attack_claims/try_page_test.js "$a" || R=1; done; kill $W; exit $R | -

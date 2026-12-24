@@ -10,7 +10,7 @@ State 24 December 2026. This is the thinking part only. It **looks, counts and s
 | **Where should the anchor go?** | It looks for flat, clear grass, 1.5 to 5 m ahead. | Useful, but it often says "I don't know". 30 of 32 suggestions were good in 100 drawn gardens. |
 | **How hard may I pull?** | It begins gently, holds, looks, and only then pulls a little more. | Far fewer anchors torn out in the simulator. It frees the rover only a little more often than today. |
 
-**A person decides every time.** The check for people is a help, not a guard. On real photos it missed 3 of 689 large figures, but **16 of 62 small far ones**. It sees only what is in front of the camera, never the whole zone of 15 x 10 m. Your eyes are the safety system.
+**A person decides every time.** The check for people is a help, not a guard. On real photos it missed 3 of 689 large figures, but **16 of 62 small far ones**. It sees only what is in front of the camera, never the whole zone of 20 x 10 m. Your eyes are the safety system.
 
 ![Real robot video. Blue arrows: ground points that agree with driving. The program finds paving and suggests nothing](pictures/1_real_robot.jpg)
 

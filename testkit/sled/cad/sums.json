@@ -1,10 +1,10 @@
 {
  "note": "all CALCULATED from drawings and GUESSED frictions, nothing measured",
  "kg": {
-  "launcher_with_battery": 6.34,
+  "launcher_with_battery": 6.38,
   "board": 2.16,
   "clamp": 0.15,
-  "empty_sled": 8.65
+  "empty_sled": 8.69
  },
  "rope_height_mm": 439,
  "board_behind_deck_mm": 111,
@@ -209,18 +209,18 @@
   ]
  },
  "friction_that_38N_can_beat_10kg": 0.37,
- "friction_that_38N_can_beat_empty": 0.43,
+ "friction_that_38N_can_beat_empty": 0.42,
  "tips_N": {
-  "flat on the board, empty": 108,
+  "flat on the board, empty": 109,
   "flat, 15 kg": 157,
-  "on two sticks 30 cm apart, empty": 17.9,
-  "on two sticks, 2 kg over the rear stick": 30.3,
+  "on two sticks 30 cm apart, empty": 18.1,
+  "on two sticks, 2 kg over the rear stick": 30.4,
   "on a skateboard, wheels 39 cm apart, balance in the middle": 31.0
  },
  "sticks": {
   "front_ahead_of_deck": 30,
   "balance_behind_front_stick_mm": 101,
-  "balance_behind_deck_front_mm": 70,
+  "balance_behind_deck_front_mm": 71,
   "front_end_touches_after_deg": 3.4,
   "rope_height_mm": 464
  },
@@ -242,10 +242,10 @@
  "clamp": {
   "rope 80 N straight": {
    "screw_max": 62,
-   "screws_all": 147,
+   "screws_all": 146,
    "cord_end_max": 64,
    "cords_all": 149,
-   "bar_MPa": 22.6,
+   "bar_MPa": 22.5,
    "sideways": 79
   },
   "rope 80 N, 30 deg left": {
@@ -253,14 +253,14 @@
    "screws_all": 112,
    "cord_end_max": 67,
    "cords_all": 131,
-   "bar_MPa": 18.4,
+   "bar_MPa": 18.3,
    "sideways": 79
   },
   "rope 80 N, 30 deg right": {
    "screw_max": 58,
-   "screws_all": 149,
+   "screws_all": 148,
    "cord_end_max": 65,
-   "cords_all": 129,
+   "cords_all": 128,
    "bar_MPa": 21.0,
    "sideways": 79
   },
@@ -276,7 +276,7 @@
    "screw_max": 137,
    "screws_all": 363,
    "cord_end_max": 150,
-   "cords_all": 350,
+   "cords_all": 349,
    "bar_MPa": 49.8,
    "sideways": 245
   },
@@ -293,17 +293,17 @@
    "screws_all": 727,
    "cord_end_max": 295,
    "cords_all": 694,
-   "bar_MPa": 98.6,
+   "bar_MPa": 98.5,
    "sideways": 464
   }
  },
  "blow_1_spring": {
   "push_Ns": 0.56,
   "blow_ms": 3.0,
-  "swing_of_launcher_on_bars_ms": 82,
+  "swing_of_launcher_on_bars_ms": 83,
   "pull_on_all_cords_N": [
    42,
-   170
+   169
   ],
   "note": "second number: bounces back and turns as well, factor 4; the steady sum above gives 350"
  },

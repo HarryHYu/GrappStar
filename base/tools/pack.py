@@ -79,7 +79,7 @@ SETTINGS = {
                _walls("PPA-CF"), _infill("PPA-CF"),
                "Dry the filament first (heatbed 110 to 120 C, 12 h, turned over after 6 h, or as on the label; never a kitchen oven), thin coat of glue stick on the plate",
                "Enclosure closed, chamber heated if the printer can",
-               "Nozzle 290 to 320 C, bed 100 to 110 C (check the spool label)",
+               "Nozzle 280 to 310 C, never more, bed 100 to 120 C: the numbers of Bambu Lab for its own roll. Our files say 290 and 100. The sheet of your roll's maker wins",
                "Parts marked 100 % infill (the winch shaft, collar, drum, dog ring, gears, idler pin, finger, bushing): "
                "100 % infill, 5 walls; the winch shaft stands on its far journal end with an 8 mm brim"],
     "TPU": ["TPU 95A: 0.4 mm nozzle, 0.2 mm layers", f"{_walls('TPU')}, {_infill('TPU')} (more for stiffer parts)",
@@ -93,7 +93,7 @@ SETTINGS = {
 STAGE_SETTINGS = {
     "PLA": ["0.4 mm nozzle, 0.2 mm layers, 100 % infill, no supports", "Nozzle 220 C, bed 55 to 60 C, textured plate", "Brim 5 mm where the plate table says so"],
     "PPA-CF": ["Hardened steel nozzle, never a brass one. 0.2 mm layers, 100 % infill, no supports", "Dry the filament first (heatbed 110 to 120 C, 12 h, turned over after 6 h, or as on the label; never a kitchen oven), thin coat of glue stick on the plate",
-               "Enclosure closed", "Nozzle and bed temperature as on the spool label (about 300 C and 100 C)", "Brim 5 mm where the plate table says so"],
+               "Enclosure closed", "Nozzle 290 C, never over 310, bed 100 C, as in our ready files. The sheet of your roll's maker wins", "Brim 5 mm where the plate table says so"],
     "TPU": ["0.2 mm layers, 100 % infill, no supports", "Slowly, from an outside spool, not through the AMS", "Nozzle 220 to 230 C, bed 35 to 45 C"],
 }
 
@@ -441,25 +441,27 @@ def write_3mf(fn, meshes):
 
 def count_3mf_items(fn) -> int:
     """Independent reread of 3D/3dmodel.model: the build items whose object is a mesh with triangles (or a component
-    object built from such meshes). This is what a slicer puts on the plate."""
-    with zipfile.ZipFile(fn) as z:
-        root = ET.fromstring(z.read("3D/3dmodel.model"))
+    object built from such meshes, also when Bambu Studio keeps those in 3D/Objects/*.model). This is what a slicer puts on the plate."""
+    MAIN = "3D/3dmodel.model"
 
     def local(t):
         return t.rsplit("}", 1)[-1]
 
+    with zipfile.ZipFile(fn) as z:
+        roots = {n: ET.fromstring(z.read(n)) for n in z.namelist() if n.endswith(".model")}
     objs = {}
-    for el in root.iter():
-        if local(el.tag) == "object":
-            tri = sum(1 for x in el.iter() if local(x.tag) == "triangle")
-            comps = [c.get("objectid") for c in el.iter() if local(c.tag) == "component"]
-            objs[el.get("id")] = (tri, comps)
+    for f, root in roots.items():
+        for el in root.iter():
+            if local(el.tag) == "object":
+                tri = sum(1 for x in el.iter() if local(x.tag) == "triangle")
+                comps = [(next((v.lstrip("/") for k, v in c.attrib.items() if local(k) == "path"), f), c.get("objectid")) for c in el.iter() if local(c.tag) == "component"]
+                objs[f, el.get("id")] = (tri, comps)
 
-    def solid(oid, depth=0):
-        tri, comps = objs.get(oid, (0, []))
+    def solid(key, depth=0):
+        tri, comps = objs.get(key, (0, []))
         return tri > 0 or (depth < 8 and any(solid(c, depth + 1) for c in comps))
 
-    return sum(1 for el in root.iter() if local(el.tag) == "item" and solid(el.get("objectid")))
+    return sum(1 for el in roots[MAIN].iter() if local(el.tag) == "item" and solid((MAIN, el.get("objectid"))))
 
 
 def count_3mf_objects(fn) -> int:

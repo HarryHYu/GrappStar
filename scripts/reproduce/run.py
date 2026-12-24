@@ -21,7 +21,7 @@ NODE = os.pathsep.join(p for p in (os.path.join(OUT, "node", "node_modules"), os
 PYS = {"sums": "env_sums", "rover": "env_rover", "cad": "env_cad"}
 NUM = re.compile(r"(?<![\w.])[-+]?\d+(?:\.\d+)?(?:[eE][-+]?\d+)?")
 READ = (".txt", ".json", ".csv", ".md", ".tex")
-BIG = (".step", ".mp4", ".3mf", ".zip")
+BIG = (".step", ".mp4", ".zip")                    # not .3mf: pieces.py writes one, and through the link it stood in the project itself for a moment
 FOLDERS = ("docs", "testkit", "scripts"); TOGETHER = ("testkit/tests/",)       # the second: one line of jobs.txt runs the whole folder
 TIMES = re.compile(r"\ntime on the processor[^\n]*\n[^\n]*\n(\d+)m([\d.]+)s (\d+)m([\d.]+)s\n?")
 KINDS = ("sums", "tests", "more", "pages")
@@ -51,7 +51,7 @@ def more_tests(words):
             ds[:] = sorted(x for x in ds if x not in SKIP and x not in ("clean_copy", "reproduce"))
             for f in sorted(fs):
                 p = os.path.relpath(os.path.join(d, f), ROOT); py = re.fullmatch(r"test_\w+\.py", f); js = f.endswith(".js") and re.search(r"(^|_)test(_|\.)", f)
-                if not (py or js) or p in known or f"cd {os.path.dirname(p)} && {{sums}} {f}" in known or any(p.startswith(x) for x in TOGETHER) and py:
+                if not (py or js) or p in known or f"cd {os.path.dirname(p)} && {{sums}} {f}" in known or os.path.dirname(p) == "docs/review/attack_claims" and re.search(rf"\b{re.escape(f[:-3])}\b", known) or any(p.startswith(x) for x in TOGETHER) and py:
                     continue
                 needs = "pdftotext" if py else "light node:playwright" if "playwright" in open(os.path.join(ROOT, p), encoding="utf8").read() else "node"
                 j = dict(kind="pages" if "playwright" in needs else "tests", limit=900, needs=needs, dir=".", cmd=("{sums} -m pytest -q " if py else "node ") + p, compare="-")
@@ -143,6 +143,10 @@ class Copies:
         return now
 
 
+def is_test(j):
+    return j["kind"] in ("tests", "pages") or "-m pytest" in j["cmd"]
+
+
 def missing(j):
     """What this computer lacks for the job. The words after 'needs' are programs, or py:package, or file:path."""
     for w in j["needs"].split():
@@ -171,9 +175,9 @@ def run(j, copies, n):
         cmd = j["cmd"]
         for k, d in PYS.items():
             cmd = cmd.replace("{" + k + "}", os.path.join(OUT, d, "bin", "python"))
-        env = dict(os.environ, GRAPPSTAR_BUILD="D51", OMP_NUM_THREADS="1", OPENBLAS_NUM_THREADS="1", NUMBA_NUM_THREADS="1", MPLBACKEND="Agg", PYTHONDONTWRITEBYTECODE="1", PYTHON_CPU_COUNT="2",
+        env = dict(os.environ, GRAPPSTAR_BUILD="D51", OMP_NUM_THREADS="1", OPENBLAS_NUM_THREADS="1", NUMBA_NUM_THREADS="1", MPLBACKEND="Agg", PYTHONDONTWRITEBYTECODE="1", PYTHON_CPU_COUNT="2", PYTHONHASHSEED="0",
                    GIT_LFS_SKIP_SMUDGE="1", NODE_PATH=NODE, REPRODUCE_NODE=os.path.join(OUT, "node"), PATH=os.path.join(OUT, PYS["rover"] if "{rover}" in j["cmd"] else PYS["sums"], "bin") + os.pathsep + os.environ["PATH"])
-        if j["kind"] in ("tests", "pages") and "D51" not in j["compare"]:
+        if is_test(j) and "D51" not in j["compare"]:
             env.pop("GRAPPSTAR_BUILD")
         t = time.time(); log = os.path.join(OUT, "logs", f"{n:03d}{j.get('again', '')}.txt")
         with open(log, "w", encoding="utf8") as f:
@@ -191,10 +195,10 @@ def run(j, copies, n):
             r.update(state="can not run here", note=f"stopped after its {j['limit']} s")
         elif rc == 5 and "pytest" in cmd:
             r.update(state="can not run here", note="its test needs a package or program that is missing: " + (re.findall(r"SKIPPED.*?: (.*)", out) or [out.strip().split("\n")[-1]])[0][:120])
-        elif rc and not (rc == 3 and j["kind"] in ("sums", "more")):                # 3: the program itself says that its numbers differ from the saved ones
+        elif rc and not (rc == 3 and not is_test(j)):                # 3: the program itself says that its numbers differ from the saved ones
             text = TIMES.sub("\n", open(log, encoding="utf8").read()).strip().split("\n"); hint = [x for x in text if re.search(r"Error|FAIL|failed|error:", x)]
             r.update(state="failed", note=(hint or text)[-1].strip()[:150], which=re.findall(r"^FAILED (\S+::\S+)", "\n".join(text), re.M))
-        elif j["kind"] in ("tests", "pages"):
+        elif is_test(j):
             m = re.findall(r"\d+ passed[^\n]*|ALL PASS|\d+ of \d+ passed|\d+ checks[^\n]*|faults: \d+", out); r.update(state="passed", note=(m[-1] if m else "")[:90])
         else:
             now = snapshot(w); old = copies.first[w]; res = []; keep = {}
@@ -248,7 +252,7 @@ def main():
         parts = [ex.submit(go, heavy, n)] + ([ex.submit(go, light, more)] if light else [])
         for p in parts:
             p.result()
-    again = [r for r in R if r["state"] == "failed" and r["kind"] in ("tests", "pages")]                                # some tests race against a clock: once more with an idle computer
+    again = [r for r in R if r["state"] == "failed" and is_test(r)]                                # some tests race against a clock: once more with an idle computer
     for r in again:
         j = next(j for j in J if all(r[k] == j[k] for k in j)); one = r.get("which") and "-m pytest" in j["cmd"]
         q = run(dict(j, cmd=j["cmd"].split("-m pytest")[0] + "-m pytest -m '' " + " ".join(map(shlex.quote, r["which"])) if one else j["cmd"], title=j["cmd"], again="_again"), copies, order[id(j)])
@@ -272,7 +276,7 @@ def main():
                  + (f". In {sum(c[0] == 'reworded' for c in claims)} the words of the report are new, somebody has to change scripts/reproduce/ledger.py: " + "; ".join(c[3] for c in claims if c[0] == "reworded") if any(c[0] == "reworded" for c in claims) else "") + ".\n")
         L += ["| Report | It says | The program says now |\n|---|---|---|"] + [f"| {c[1]} | {c[2]} | {c[3]} |" for c in bad] if bad else []
         L.append(f"\nNumbers that no program here makes again, each with its source: {', '.join(f'{sum(len(x[2]) for x in v)} in {os.path.basename(f)}' for f, v in left.items())}. The list: .reproduce/NOT_REMADE.md\n")
-        open(os.path.join(OUT, "NOT_REMADE.md"), "w", encoding="utf8").write(ledger.page(left))
+        open(os.path.join(OUT, "NOT_REMADE.md"), "w", encoding="utf8").write(ledger.page(left, ROOT))
     for k, t in (("differs", "Ran, but other numbers than the saved ones"), ("failed", "Failed"), ("can not run here", "Can not run here because"), ("same", "Same"), ("ran", "Ran, nothing to compare"), ("passed", "Tests passed")):
         if count(k):
             L.append(f"\n## {t}\n\n| Job | Seconds | of them on the processor | Note |\n|---|---|---|---|\n" + "\n".join(f"| `{say(r).replace('|', '/')}` | {r['s']:.0f} | {r['cpu']:.0f} | {r['note'].replace('|', '/')} |" for r in count(k)))

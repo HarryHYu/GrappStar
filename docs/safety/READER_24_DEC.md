@@ -32,7 +32,7 @@ Everything the student does with their hands until 15 January, read by somebody 
 | 22 | Holes, dry grass, warm soil, all garden and sand sheets | A snake, spider or ant in the grass, a pile of wood or an old hole; a foot in an open hole | rare | an ambulance; a twisted foot | Card: closed shoes, gloves, fill every hole (good). Animals are not named | **Short grass only. Look before you put a hand into a hole or under a board. Snake bite: 000, keep still, pressure bandage, do not wash it.** [3] |
 | 23 | Drying the black roll 12 h at 110 to 120 °C. `BLACK_PLASTIC` p1 (after 15 January) | Hot plate, hot roll, smell in a small room | small | a blister; a headache | **Good:** gloves, "only while somebody is at home and awake, a look every hour, a smoke alarm in the room", start in the morning, no dry sanding | Leave it. This is the text that row 1 should copy. |
 | 24 | Black launcher plate of 21 h 45 (later than 15 January) | It cannot be printed inside one waking day | certain | row 1 again | No paper says who stays awake | **Split the plate, or two adults share the night. Decide before the roll is dried.** |
-| 25 | Hand winch, table tests, drop test, wheel test, sand day | Crank on the knuckles, salt in an eye, a wire end | small | a bruise | **Good:** two people and an adult, 5 kg, the word LOOSE, cloth over the line; "no salt in the eyes"; glasses | Leave them. |
+| 25 | Hand winch, table tests, drop test, wheel test, sand day | Crank on the knuckles, salt in an eye, a wire end | small | a bruise | **Good:** two people, one an adult, 5 kg, the word LOOSE, cloth over the line; "no salt in the eyes"; glasses | Leave them. |
 
 ## 2. Where two papers say different things
 

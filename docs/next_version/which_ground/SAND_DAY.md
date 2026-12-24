@@ -16,7 +16,7 @@ Two versions. **Do the short one, on two mornings. The long one is for another d
 
 > **Added on 23 December 2026, before any pull: a fourth kind of pull, wheels TURNED by a helper.** A rover drives its wheels. Freely turning ones judge it too hard: they put it on the right side of the door in only 63 of 100 cases, turned ones in 89 (our guesses).
 
-**The plan of the day** (packing list, times, who does what): [SAND_DAY_PLAN.pdf](../test_days/SAND_DAY_PLAN.pdf). This page explains the test. **One plan since 24 December:** page 2 of the wheel test (blocked and turning, 8 rounds, the same 5 kg cart) asked the same as these pulls and is gone. The hand winch ([WINCH_RESCUE](../winch_rescue/WINCH_RESCUE.pdf)) is part 2 of the same morning when no scoop is printed.
+**The plan of the day** (packing list, times, who does what): [SAND_DAY_PLAN.pdf](../test_days/SAND_DAY_PLAN.pdf). This page explains the test. **One plan since 24 December:** page 2 of the wheel test (blocked and turning, 8 rounds, the same 5 kg cart) asked the same as these pulls and is gone. The hand winch ([WINCH_RESCUE](../winch_rescue/WINCH_RESCUE.pdf)) comes on morning 2, after the scoop, also when no scoop is printed.
 
 **Two questions, in loose dry sand:**
 1. **How much easier does a stuck 5 kg cart come out when its wheels can turn?** This is the most useful question of the morning.
@@ -53,6 +53,8 @@ Two versions. **Do the short one, on two mornings. The long one is for another d
 - **We expect** with the printed cart: free wheels need a bit more than half (locked divided by free 1.8). The scoop about ties with locked wheels (1.1) and wins with free wheels (2.0).
 
 **On the sand:** the place, safety and care rules are the ones of the long version (sections 2 and 4). In short: ask the owner, look for glass, an adult is there, glasses on, nobody in line with the cord.
+
+**Small towel over the middle of the cord, in every pull of both mornings.** It slows the cord if something lets go.
 
 1. Hang 2 litres of water on the scale: about 2.0 kg. **The number must fall again when you lift the water a little.** It stays? That is the hold function: switch it off, or you cannot read the pull at the end. Lay the scale flat and set it to zero. Loosen a lane 20 cm deep, smooth it.
 2. Draw the order of the three from a cup, new for each round.

@@ -832,7 +832,7 @@ ROW_TEST = dict(drill="drill", screw="hour", stick="garden", locked="sand1", fre
 def cells(P, L):
     """{row: what stands in "Measured"}. A test without its answer yet gives no number: the box stays empty, as the sheets say"""
     Q = {q["key"]: q for q in L}; o = {}; ready = lambda k: k in Q and not Q[k].get("early") and not Q[k].get("damp")
-    A = [r for r in Q.get("drill", {}).get("tries", []) if (r["ground"], str(r["push_g"]), str(r["lean_deg"]), r.get("way") or "right", r.get("part") or "first") == ("ordinary", "150", "45", "right", "first")]
+    A = [r for r in Q.get("drill", {}).get("tries", []) if (r["ground"], float(r["push_g"]), float(r["lean_deg"]), r.get("way") or "right", r.get("part") or "first") == ("ordinary", 150, 45, "right", "first")]
     if A and Q["drill"].get("plan"):
         o["drill"] = f"{sum(max(float(r.get(m) or 0) for m in ('mm10', 'mm20', 'mm40')) > 20 for r in A)} of {len(A)}"
     A = [r for r in Q.get("hour", {}).get("screws", []) if r["press_g"] == 900 and not r["hole"]][:3]
@@ -850,6 +850,10 @@ def cells(P, L):
     if m and m[1]:
         o["scoop"] = m[1] + " kg"
     return o
+def brief(day):
+    """"5 January 2027 and 7 January 2027" -> "5, 7 Jan": the date column of the short table is narrow"""
+    d = [re.match(r"(\d+) (\w{3})\w* \d{4}", x) for x in day.split(" and ")]
+    return day if not all(d) else f"{d[0][1]} {d[0][2]}" if len(d) == 1 else f"{d[0][1]} to {d[-1][1]} {d[-1][2]}" if d[0][2] == d[-1][2] else f"{d[0][1]} {d[0][2]} to {d[-1][1]} {d[-1][2]}"
 def short_table(P, L):
     if not os.path.exists(P.short):
         return {}
@@ -858,7 +862,7 @@ def short_table(P, L):
         for row, start in ROWS.items():
             c = l.split("|")
             if len(c) == 6 and c[1].replace("*", "").strip().startswith(start) and row in got:
-                c[3], c[4] = f" {got[row]} ", f" {days[ROW_TEST[row]]} "; lines[i] = "|".join(c)
+                c[3], c[4] = f" {got[row]} ", f" {brief(days[ROW_TEST[row]])} "; lines[i] = "|".join(c)
     open(P.short, "w", encoding="utf-8").write("\n".join(lines)); return got
 DECIDE = dict(drill="drill", hour="screw", garden="garden", sand1="cart", sand2="scoop")
 def to_decide(P, keys):

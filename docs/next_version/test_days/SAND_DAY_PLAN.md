@@ -26,7 +26,7 @@
 |---|---|---|---|
 | cart, 4 pins, 3 full bottles 1.5 l, **two** full half litre bottles, string, strong tape, 4 sticks 32 cm, 2 cross sticks 30 cm, **morning 2:** scoop, spare coins, 4 rib rings (8 halves), 10 screws M3 x 8 in a box, thin tool; 2 cords (your 1 mm line, or a cord that hardly stretches: **no nylon, no elastic**), a small towel to hang over the cord, luggage scale (or the stick, sheet 06b), screwdriver | spade, stick to search for glass, ruler, stick with marks at 40, 60 and 120 cm, brush | form on a hard board, **safety card** (`SMALL_TESTS_CARD.pdf`, folder docs/safety), 2 pens, 3 slips (locked, free, turned) and a cup, a coin, cards with the round, tape, 2 phones, power bank | **2 safety glasses**, closed shoes, gloves, hat, sun cream, drinking water, plasters, bag for all plastic |
 
-<img src="img/cord.png" alt="Cord, no knot to untie" style="width:33%">
+<img src="img/cord.png" alt="Cord, no knot to untie" style="width:27%">
 
 **Nothing printed, no battery in a closed car:** it bends or burns.
 

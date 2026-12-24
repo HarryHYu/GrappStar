@@ -18,7 +18,7 @@
 <a class="skip" href="#main">Skip to the text</a>
 <header class="bar">
   <a class="name" href="index.html">GrappStar</a>
-  <button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+  <button class="menu" type="button" aria-expanded="false" aria-controls="nav" onclick="var n=document.getElementById('nav'),o=n.classList.toggle('open');this.setAttribute('aria-expanded',o);this.textContent=o?'Close':'Menu'">Menu</button>
   <nav id="nav" aria-label="Pages"><ul><li><a href="dart.html">Dart</a></li><li><a href="launcher.html">Launcher</a></li><li><a href="films.html">Films</a></li><li><a href="proof.html" aria-current="page">Proof</a></li><li><a href="why.html">Why</a></li><li><a href="build.html">Build</a></li><li><a href="next.html">Next</a></li><li><a href="try.html">Try it</a></li></ul></nav>
   <div class="tow" aria-hidden="true"></div>
 </header>
@@ -59,9 +59,9 @@
   <div class="in">
     
     <div class="figs">
-      <div><div class="num calc"><span data-roll>23/23</span></div><p>whole missions in one run on 23 December, all three programs working together. The launcher's was version 3.0.8. All of them are in the list below.</p></div>
-      <div><div class="num calc"><span data-roll>7,600</span></div><p>shots in 497 simulated hours, with random orders, broken contacts and power cuts. That was the launcher's older program, 3.0.3. One of them left 15 mm of loose rope where 11.5 were allowed. That was the one miss of this search. It did not find everything, see below.</p></div>
-      <div><div class="num calc"><span data-roll>37,036</span></div><p>positions of the launcher's 94 parts in the run of 23 December, looking for parts that touch. None do, after two repairs: a lever cut into the rail, and a wire loop of the dart rubbed on the sled. Some shapes changed after that run, so it has to be done again.</p></div>
+      <div><div class="num calc"><span>23/23</span></div><p>whole missions in one run on 23 December, all three programs working together. The launcher's was version 3.0.8. All of them are in the list below.</p></div>
+      <div><div class="num calc"><span>7,600</span></div><p>shots in 497 simulated hours, with random orders, broken contacts and power cuts. That was the launcher's older program, 3.0.3. One of them left 15 mm of loose rope where 11.5 were allowed. That was the one miss of this search. It did not find everything, see below.</p></div>
+      <div><div class="num calc"><span>37,036</span></div><p>positions of the launcher's 94 parts in the run of 23 December, looking for parts that touch. None do, after two repairs: a lever cut into the rail, and a wire loop of the dart rubbed on the sled. Some shapes changed after that run, so it has to be done again.</p></div>
     </div>
     <details class="fold"><summary>All 23 missions, from "All goes well" to "Motor runs on after every stop"</summary>
     <ol class="missions">

@@ -504,4 +504,50 @@ Words like `slid` have to be typed as they stand here.
 | `asked` | What the page had asked for (spot, load, line), the page writes this by itself |  | leave empty |
 | `changed` | What was put right later, with the old value, the page writes this by itself |  | leave empty |
 
+## S8 Ribs on the wheels: does the cart come farther?: `S8_ribs.csv`
+
+| Column | What | Unit | Allowed |
+|---|---|---|---|
+| `date` * | Date |  | 2026-12-28 |
+| `place` | Place |  | words |
+| `wheels` * | The wheels |  | `smooth`, `ribs` with ribs |
+| `round` * | Pair |  | 1 to 99 |
+| `nr` * | Number of this try |  | 1 to 999 |
+| `guess` * | Your own guess | cm | 0 to 50 |
+| `way_cm` * | How far the axle came | cm | 0 to 100 |
+| `film` | Name of the film or photo, only the name |  | words |
+| `note` | Note |  | words |
+| `left_out` | Leave this try out of the sums? |  | `no`, `yes` |
+| `why_left_out` | Why left out |  | words |
+| `spoiled_when` | Marked as spoiled before or after the number was seen, the page writes this by itself |  | leave empty |
+| `odd_ok` | Strange number, looked at twice, the page writes this by itself |  | leave empty |
+| `row_id` | the page writes this by itself |  | leave empty |
+| `who` | Initials of who typed it in |  | words |
+| `entered` | Day and time of typing in, the page writes this by itself |  | leave empty |
+| `asked` | What the page had asked for (spot, load, line), the page writes this by itself |  | leave empty |
+| `changed` | What was put right later, with the old value, the page writes this by itself |  | leave empty |
+
+## S9 Does the small scoop bite?: `S9_small_scoop_bites.csv`
+
+| Column | What | Unit | Allowed |
+|---|---|---|---|
+| `date` * | Date |  | 2026-12-28 |
+| `place` | Place |  | words |
+| `material` * | What is in the tin? |  | `salt` table salt, `sand` dry sand, `sugar`, `rice` |
+| `start` * | How it starts |  | `air30` A. dropped from 30 cm, `hand` B. set down by hand, `coins` C. by hand, 8 g of coins on top, `air100` D. dropped from 1 m |
+| `nr` * | Number of this try |  | 1 to 999 |
+| `guess` * | Your own guess, how many of 10 | bites | 0 to 10 |
+| `bite` * | Bitten? |  | `yes` bitten: the mark moved less than 1 cm, `upside` upside down, hoop below, `slid` it slid, or in doubt |
+| `film` | Name of the film or photo, only the name |  | words |
+| `note` | Note |  | words |
+| `left_out` | Leave this try out of the sums? |  | `no`, `yes` |
+| `why_left_out` | Why left out |  | words |
+| `spoiled_when` | Marked as spoiled before or after the number was seen, the page writes this by itself |  | leave empty |
+| `odd_ok` | Strange number, looked at twice, the page writes this by itself |  | leave empty |
+| `row_id` | the page writes this by itself |  | leave empty |
+| `who` | Initials of who typed it in |  | words |
+| `entered` | Day and time of typing in, the page writes this by itself |  | leave empty |
+| `asked` | What the page had asked for (spot, load, line), the page writes this by itself |  | leave empty |
+| `changed` | What was put right later, with the old value, the page writes this by itself |  | leave empty |
+
 A star means: this cell has to be filled.

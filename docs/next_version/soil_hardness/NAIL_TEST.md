@@ -1,10 +1,10 @@
 # T7, part 2: how hard is the soil? A rod and a kitchen scale
 
-**Why:** the drills must push themselves in. This number says if they can. It adds to the dropped rod of T7. The stick of T9 says how much the soil holds, this one says if anything gets in. **Time:** about 30 minutes a soil (a guess).
+**Why:** the drills must push themselves in. This number says if they can. It adds to the dropped rod (test T7 of the test kit). The stick (test T9) says how much the soil holds, this one says if anything gets in. **Time:** about 30 minutes a soil (a guess).
 
 ![Sketch](nail_test.png)
 
-**You need:** the 8 mm steel rod of T7 (about 20 cm long, flat or blunt end), a 4 mm rod or long nail for hard ground, a piece of board with a hole half way through that fits the rod, kitchen scale up to 5 kg, luggage scale, ruler, pen. Weigh scale and board together first: **own weight ______ g**.
+**You need:** the 8 mm steel rod of the dropped rod test (about 20 cm long, flat or blunt end), a 4 mm rod or long nail for hard ground, a piece of board with a hole half way through that fits the rod, kitchen scale up to 5 kg, luggage scale, ruler, pen. Weigh scale and board together first: **own weight ______ g**.
 
 **Safety:** nothing under your hand but the scale. Glasses on. Stop at 4.5 kg. Never press where a cable or pipe may lie.
 

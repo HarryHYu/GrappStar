@@ -14,6 +14,8 @@
 
 - 2 of 3 hold 2.5 kg: passed, print the slide. If not: the same with the long point. **If that fails too, stop here.**
 
+<div class="pb"></div>
+
 **Part 2, with the motor, 10 screws, new spot each time, 50 cm apart.**
 
 1. Slide on level ground, stone on the foot. Screw into the coupler, tighten its screw. Lower it until the point stands on the ground. Bottle on the tray. **Keep one hand loosely round the bottle, it tips easily.**
@@ -22,11 +24,18 @@
 4. Hook the scale in. Pull level, slowly. Write the highest kg. At the limit stop and write "5+" (long point "3+").
 5. **Out again:** handle on, turn left about 13 turns, then lift.
 
-| Screw | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
-|---|---|---|---|---|---|---|---|---|---|---|
-| How deep, cm | | | | | | | | | | |
-| Why it stopped: in / motor stood / dug a hole | | | | | | | | | | |
-| Highest pull, kg | | | | | | | | | | |
+| Screw | How deep, cm | Why it stopped: in / motor stood / dug a hole | Highest pull, kg | Note: stone, snapped, where |
+|---|---|---|---|---|
+| 1 | | | | |
+| 2 | | | | |
+| 3 | | | | |
+| 4 | | | | |
+| 5 | | | | |
+| 6 | | | | |
+| 7 | | | | |
+| 8 | | | | |
+| 9 | | | | |
+| 10 | | | | |
 
 **Our guess, written before any try.** Two formulas for the pull differ about 5 times. That is why you test.
 

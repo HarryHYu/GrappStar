@@ -92,3 +92,4 @@
 - [docs/student as one pile, 24 December to 23 January, for Conrad and for only Diamond](page_check/STUDENT_PILE.md)
 - [Page check: test sheets, sled, safety, classpack, rover](page_check/TESTS_AND_SAFETY.md)
 - [Page check of the website (site/*.html)](page_check/WEBSITE.md)
+- [Taken apart again: the plastic dart, and the hand pieces for garden and sand](take_apart/HAND_AND_PLASTIC_DART.md)

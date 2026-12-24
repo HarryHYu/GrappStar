@@ -38,6 +38,7 @@ HEAD = """# The student writes: what now?
 | What came | Do |
 |---|---|
 | Photo of a form, or numbers typed into the chat | `docs/build/WHEN_A_PHOTO_COMES.md`. `python3 scripts/after_a_test.py --empty NAME > TYPED` (drill, drill_again, drill_watered, drops, garden, garden_two, salt, sand, scoop_morning, motor), fill in only what was said, `--look TYPED`, ask, then without `--look` |
+| A film, a photo nobody can read, two words, or "do i have to" | no command. The group "A first message" below |
 | A file or the whole copied text of the phone page | save it as it is, `python3 scripts/after_a_test.py FILE` |
 | A few loose numbers in a sentence | no command. Ask for the photo of the form. Every try of a page is in the message? Then it counts as typed numbers |
 | Another day than today | `--day 2026-12-28`. Another ground: `--ground "settled soil"` |
@@ -45,7 +46,7 @@ HEAD = """# The student writes: what now?
 
 ## The days (Sydney time)
 
-- **24 Dec** cable plans asked for, mail to the Conrad organiser. **26** small red screw. **27** drill again, door. **28, 29** garden. **30** ten drops. **2 Jan** dart. **3 to 5 Jan** film. **10 Jan** sand. A day lost: page 1 of the thin folder.
+- **24 Dec** cable plans asked for, mail to the Conrad organiser, print 01a, the drill with an adult. **25** free, only a print or the drill if they want. **26** small red screw. **27** drill again, door. **28, 29** garden. **30** ten drops. **2 Jan** dart. **3 to 5 Jan** film. **10 Jan** sand. A day lost: page 1 of the thin folder.
 - **Conrad:** 6 Jan 18:00 go or no go, hand in 7 Jan, ends 8 Jan 16:59. **Diamond:** hand in 13 Jan, ends **15 Jan 09:00 in the morning.** Handed in = the page says submitted, with a screenshot.
 - **Little time?** First the drill (page 4), then one garden morning after the other. For Conrad our own list asks for two real tests. `docs/report/after_the_drill_test/LESS.md` says what may be said with less.
 - **Doors, all in ordinary ground:** YES = 150 g, at least 2 of 3 leaning and 2 of 3 flat, and 1 cm deeper than the wrong way. NO = every try with 1 kg under 1 cm there and in a dug bed, one of them moist. All else HALF. An empty line: no door.

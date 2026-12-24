@@ -70,7 +70,7 @@ Their "53 of 100" is a 2 kg rover in settled soil that lifts itself first. What 
 
 **So:** more push does little, a stronger limit for the motor helps more, and the turning force of the real soil matters most.
 
-**Added after the check of the hold** ([hold_checked](https://github.com/HarryHYu/GrappStar/tree/helper/attack-dart/docs/next_version/set_before/hold_checked)): seven Danish fields had a stickiness of 9.7 to 16.8 kPa. The model for the depth already draws such soils (middle 11 kPa). Only with soils inside that band, 3 kg gets all the way in 40 of 100, the same as before. Above 17 kPa it is 10 of 100 at 0.13 N m and 58 at 0.25: there the motor stops first, not the rover ([sticky.txt](src/sticky.txt)). **By that check a screw that is all the way in holds more than the plastic allows. So the depth decides, and the depth hangs on the turning force.**
+**Added after the check of the hold** ([hold_checked](https://github.com/HarryHYu/GrappStar/tree/helper/attack-dart/docs/next_version/set_before/hold_checked)): seven Danish fields had a stickiness of 9.7 to 16.8 kPa. The model for the depth already draws such soils (middle 11 kPa). Only with soils inside that band, 3 kg gets all the way in 40 of 100, the same as before. Above 17 kPa it is 10 of 100 at 0.13 N m and 58 at 0.25: there the motor stops first, not the rover ([sticky.txt](src/sticky.txt)). **By that check (as mended in 0f54c6e7) a screw that the motor gets all the way in holds about 75 N (39 to 131), mostly more than the 49 N the plastic allows. So the depth decides, and the depth hangs on the turning force.**
 
 ## 3. The motor
 

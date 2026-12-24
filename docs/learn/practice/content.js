@@ -108,7 +108,7 @@ const QUESTIONS = [
     pts: ['A tilt sensor feels which way is down.',
       'A long leg swings out through half a turn, pushes on the ground and rolls the dart over.',
       'Then the leg folds back. Its worm gear holds it without current.',
-      'In our computer simulation it got up after 1409 of 1410 landings on smooth ground, level or sloping by up to 15 degrees.',
+      'In our computer simulation it got up after 1409 or 1410 of 1410 landings on smooth ground, level or sloping by up to 15 degrees.',
       'On clods, in furrows and on steeper slopes it failed more often. A real dart has not been tested yet.'],
     f: ['What did the simulation find wrong?', 'The older program gave up on slopes of 10 degrees, because it compared the tilt with level ground. Version 4.8 looks at how far the dart has turned.'],
     trap: 'Do not say "it always lands right". Say "in our simulation, on smooth ground up to 15 degrees".' },

@@ -39,7 +39,10 @@ def sheets():
             if pages(d + "/GARDEN_DAY.pdf") == 2: print("garden day, page 1:", size, "pt"); break
         assert pages(d + "/GARDEN_DAY.pdf") == 2, "the garden day runs over"
         subprocess.run(["pdfseparate", "-f", "1", "-l", "1", N + "/anchor_tests/PULL_FORM.pdf", d + "/form.pdf"], check=True); join(H + "/Garden_pull.pdf", d + "/GARDEN_DAY.pdf", d + "/form.pdf")
-def sources(): return {f: hashlib.sha256(open(os.path.join(N, f), "rb").read()).hexdigest() for f in ("drill_bite/BITE_TEST.md", "drill_bite/PULL_IT_THERE.md", "drill_bite/expect/EXPECT.md", "test_days/GARDEN_DAY.md", "test_days/make_pdf.py", "anchor_tests/PULL_FORM.pdf")}
+        # only in the big zip: the form for the six pieces of 01b, then the page with their order, stop kilos and safety. No other sheet that the student holds has them
+        for q, f in (("2", "PULL_FORM"), ("3", "GARDEN_PULL_TEST")): subprocess.run(["pdfseparate", "-f", "2", "-l", "2", f"{N}/anchor_tests/{f}.pdf", f"{d}/p{q}.pdf"], check=True)
+        join(H + "/PULL_FORM_page_2.pdf", d + "/p2.pdf", d + "/p3.pdf")
+def sources(): return {f: hashlib.sha256(open(os.path.join(N, f), "rb").read()).hexdigest() for f in ("drill_bite/BITE_TEST.md", "drill_bite/PULL_IT_THERE.md", "drill_bite/expect/EXPECT.md", "test_days/GARDEN_DAY.md", "test_days/make_pdf.py", "anchor_tests/PULL_FORM.pdf", "anchor_tests/GARDEN_PULL_TEST.pdf")}
 def pages(f): return int(re.search(r"Pages:\s+(\d+)", subprocess.run(["pdfinfo", f], capture_output=True, text=True, check=True).stdout)[1])
 OFF = {"1a": "Three pieces, all straight. Glasses on. Hold the thick end, pull off the thin rim in small bits, do not twist. You see a crack or a step sideways? Print that one again.",
        "2": "A screw and a key. Glasses on. Break the thin stand off the screw, file its point sharp. The head must slide into the key by hand. Too tight? Scrape the slot flat with a knife, away from your fingers.",

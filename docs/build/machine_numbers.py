@@ -39,7 +39,7 @@ NUMBERS = [
     ("Hold in dry sand, all the way in", "6 N (3 to 14)", C, SOIL, r"Dry sand \| \*\*6 N\*\* \| 3 to 14 N", D),
     ("Hold in settled soil at the depth it really reaches", "2 or 10 N, by two sums", C, HOLD, r"Settled soil \|.*\*\*2 \(2 to 26\) / 10 \(1 to 36\)\*\*", "24 Dec 2026"),
     ("Time to drill in", "9 to 15 seconds", C, SUMS, r"Time to drill in \| 9 to 15 s", D),
-    ("Stands up on smooth ground, up to 15 degrees", "1409 of 1410 landings", "simulated", "kedge/sim_righting/ground_check/REPORT.md", r"1409 of 1410 simulated landings", D),
+    ("Stands up on smooth ground, up to 15 degrees", "1409 or 1410 of 1410 landings", "simulated", "kedge/sim_righting/ground_check/REPORT.md", r"1409 of 1410 simulated landings", D),
     ("Pull that tips a 5 kg rover, wheels 30 cm apart", "about 27 N", C, FIT, r"5 kg rover with 30 cm wheel base tips forward at about 27 N", D),
     ("The rope leaves the rover", "55 cm above the ground", C + ", the rover's height is guessed", FIT, r"The rope pulls 55 cm above the ground", D),
     ("Pull for a rover dug in to its axles, wheels dead", "1.3 times its weight (0.8 to 2.3)", C + " from guesses", "docs/report/HOW_HARD_SOURCES.md", r"Ours is 0\.8 to 2\.3, middle 1\.3 \(5 kg rover\)", "24 Dec 2026"),
@@ -56,7 +56,7 @@ OLD = [
     (r"\b6\.85 ?m/s", "7.2 m/s with three springs, 6.0 with two"), (r"\b(?:8\.2|8\.16|6\.83|4\.24) ?m/s", "7.2, 6.0, 3.8 m/s"),
     (r"\b(?:18\.1|12\.1) ?J\b", "14.8 J in three springs"), (r"\b(?:5\.8|5\.95) ?m\b(?!/| wide| long)", "4.8 m from the rover, 5.4 m the dummy on the floor without line"),
     (r"stalls? (?:at|with) (?:about )?75", "only the program keeps the pull low: without it 149 to 202 N"),
-    (r"(?<!kg \()(?<!kilograms \()(?<!kg, )\b49 N\b", "38 N in settled soil"), (r"\b(?:all )?170 (?:runs|landings)\b|\b125 landings\b", "1409 of 1410 landings on smooth ground up to 15 degrees"),
+    (r"(?<!kg \()(?<!kilograms \()(?<!kg, )\b49 N\b", "38 N in settled soil"), (r"\b(?:all )?170 (?:runs|landings)\b|\b125 landings\b", "1409 or 1410 of 1410 landings on smooth ground up to 15 degrees"),
     (r"150 N[^.|]{0,40}rope test|rope test[^.|]{0,40}150 N", "rope test 80 N"), (r"strong (?:black )?dart[^.|]{0,40}\b8 kg|\b8 kg[^.|]{0,20}strong (?:black )?(?:dart|one)\b", "4 kg with the drills in the ground; 8 kg only for the rope's post, a hand holding the body"), (r"\b04_wheels_and_scoops\b|\bprint 04\b", "the salt cart left the plan on 24 December"),
     (r"\b[Aa]ll together about half\b|half of (?:them|it) (?:only laid out by hand|may be thrown)|\b78 of 100 in a simulation on hard ground", "a thrown scoop holds after 12 to 17 of 100 throws, a mission works in 9 to 13, and all 32 places are for a scoop laid by hand"),
     (r"\b86 (?:to|and) 100 of 100\b|[Ll]aid (?:down )?by hand[^.|]{0,60}\b86 (?:to|and) 100\b", "laid down by hand it holds in 10 to 100 of 100, we plan with 85"),
@@ -110,7 +110,7 @@ def table():
     o += [f"| {what} | **{val}** | {kind} | [{os.path.basename(f)}]({os.path.relpath(f, 'docs')}) | {since} |" for what, val, kind, f, _, since in NUMBERS]
     o += ["", "\"Since\" is the day the number came into that file in this form.", "", "## Old numbers", "", "You find one of these in a paper, and it does not say \"old\"? Then the paper is behind.", "", "| Old | Today |", "|---|---|",
           "| 18.1 J, 8.2 m/s, 5.8 m with three springs | 14.8 J, 7.2 m/s, 4.8 m |", "| 12.1 J, 6.85 m/s (the launcher of November) | that launcher is gone |", "| holds 49 N in settled soil, 17 N in dry sand | 38 N and 6 N, only with the drills all the way in |",
-          "| \"the winch stalls at about 75 N\" | only the program keeps the pull low |", "| rope test 150 N | 80 N |", "| strong dart, drills in the ground: stop at 8 kg | 4 kg. Only the test of the rope's post still goes to 8 kg: a hand holds the body, the drills carry nothing |", "| stands up in all 170, or all 125 landings | 1409 of 1410 on smooth ground, less on rough ground |", "| the small cart in salt, print 04 | left the plan |",
+          "| \"the winch stalls at about 75 N\" | only the program keeps the pull low |", "| rope test 150 N | 80 N |", "| strong dart, drills in the ground: stop at 8 kg | 4 kg. Only the test of the rope's post still goes to 8 kg: a hand holds the body, the drills carry nothing |", "| stands up in all 170, or all 125 landings | 1409 or 1410 of 1410 on smooth ground, less on rough ground |", "| the small cart in salt, print 04 | left the plan |",
           "| a thrown scoop frees the rover in about half of the missions, 54 of 100 | 9 to 13 of 100 with today's light scoop |", "| of the scoop's 32 places 16 are for throwing | none, all 32 are laid down by hand |", "| a scoop laid down by hand holds in 86 to 100 of 100 | 10 to 100 of 100, we plan with 85 |", "| the drills get past 2 cm in 9 to 21 of 100 settled garden soils | roughly 10 to 30 of 100 places, settled and moist, by three sums |"]
     return "\n".join(o) + "\n"
 

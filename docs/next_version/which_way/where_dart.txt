@@ -1,0 +1,22 @@
+the dart: share of the weight it can pull, rover 3 kg + machine 6.6 kg, reserve 1.5 on the hold
+  settled soil   38 N -> 0.27
+  dug bed        17 N -> 0.12
+  damp sand      14 N -> 0.10
+  dry sand        6 N -> 0.04
+
+job: pull needed as share of weight | N with the dart machine (9.6 kg), its hold / need | N with a low winch only (3.45 kg) | N with the light thrown scoop (3.87 kg)
+  stuck in dry sand, level                           0.37 |   35 N, 0.2 |  13 N |  14 N
+  stuck in dry sand, 15 degrees up                   0.63 |   59 N, 0.1 |  21 N |  24 N
+  bank of settled soil, 30 degrees, wheels push 0.25 0.37 |   35 N, 1.1 |  13 N |  14 N
+  the same, wheels only roll                         0.59 |   55 N, 0.7 |  20 N |  22 N
+  step, a quarter of the wheel high                  0.87 |   82 N, 0.5 |  29 N |  33 N
+  ice, 10 degrees, wheels push 0.05                  0.14 |   14 N, nan |   5 N |   5 N
+  snow, dug in, level (as sand, guess)               0.37 |   35 N, nan |  13 N |  14 N
+  down a slope of 30 degrees, wheels locked, 0.35    0.20 |   19 N, 2.0 |   7 N |   7 N
+  hanging on a wall                                  1.00 |   94 N, 0.4 |  34 N |  38 N
+  across a gap on a level line, sag 10 degrees       2.88 |  271 N, 0.1 |  97 N | 109 N
+
+others, N: person with a rope 147 (15 kg on the scale at most) | second rover of 3 kg on firm level ground, grip 0.5: 15, of 10 kg: 49 | small winch and a tree 21, big winch 40
+pulling something else, rover on firm level ground, grip 0.5: rover with the dart machine alone 47 N, light rover 17 N, dart adds at most 38
+scoop in dry sand 30 N: share it can pull 0.53, needed 0.37
+light dart (same hold, machine only 0.87 kg): share {'settled soil': 0.67, 'dug bed': 0.3, 'damp sand': 0.25, 'dry sand': 0.11}

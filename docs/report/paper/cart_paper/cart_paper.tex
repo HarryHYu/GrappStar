@@ -24,13 +24,13 @@ A small robot whose wheels have dug themselves into dry sand must be pulled out 
 \section{The question}
 Wheels need the ground to push against. In loose sand they can dig themselves in, and then something else must pull. For a small robot that something is weak: a light anchor, a thin rope, or a second small robot. So its designer must know how hard the pull is, and what makes it smaller.
 
-One thing can be chosen freely: the wheels may be locked, as they are behind a geared motor without power, or free to roll. We ask: \textbf{how many times its own weight does it take to start a small cart that stands in dry sand up to its axles, with wheels locked and with wheels free?}
+A robot with geared motors knows two states: its wheels are locked when the motors have no power, or it drives them. It never rolls freely. We still test free wheels, because they are the simplest case between the two: nothing brakes them and nothing drives them, and everybody can repeat it. Driven wheels depend on how fast they turn, and that needs its own test. So locked is the case of a dead robot, and free shows how much of the pull comes only from the locking. We ask: \textbf{how many times its own weight does it take to start a small cart that stands in dry sand up to its axles, with wheels locked and with wheels free?}
 
 \section{Who gets stuck}
 An earlier reading of 25 public reports of stuck robots counted 3 in loose soil, 5 in mud and 9 on hard things such as rails and pipes~\cite{cases}. So the case tested here is one of several. It matters for sand, dunes and the ground on the Moon and Mars.
 
 \section{What others measured}
-\textbf{Locked wheels.} Single locked wheels of 0.17 to 0.35\,m were dragged through dry sand in a laboratory. The pull grew as the wheel sank, and lay near the load on the wheel, at 0.84 to 0.97 of it when read off the figures~\cite{fujiwara}. The wheels began on the surface, not dug in. A later study of deeper starts exists~\cite{deep}. \todo{read it: we saw only its title and summary}
+\textbf{Locked wheels.} Single locked wheels of 0.17 to 0.35\,m were dragged through dry sand in a laboratory. The pull grew as the wheel sank, and lay near the load on the wheel, at 0.84 to 0.97 of it when read off the figures~\cite{fujiwara}. The wheels began on the surface, not dug in. \todo{Before anything else: read the later study by the same authors on wheels that sink deep, J. Terramech. 94, 2021, doi:10.1016/j.jterra.2020.11.004. We know only its title and summary. It may already answer half of our question. Cite it here only after reading}
 
 \textbf{Free wheels.} A cart on four rolling wheels was towed over prepared sand with at most about 5\,\% of its weight~\cite{creager}. It was not dug in either, and its wheels were large.
 
@@ -99,7 +99,6 @@ A large part of this first text, the plan, the search for sources, the carts and
 \begin{thebibliography}{9}\footnotesize
 \bibitem{cases} \todo{link to the list of 25 reports, with the data}
 \bibitem{fujiwara} D. Fujiwara, N. Tsujikawa, T. Oshima, and K. Iizuka, ``Estimation of resistance force at steady-state sinkage for cylindrical wheel-typed lunar/planetary exploration rovers with function of push--pull locomotion,'' \emph{ROBOMECH J.}, vol. 7, art. 38, 2020, doi:10.1186/s40648-020-00183-0.
-\bibitem{deep} D. Fujiwara, N. Tsujikawa, T. Oshima, and K. Iizuka, ``Analysis of a resistance force for the locked-wheel of push-pull locomotion rovers using large subsidence,'' \emph{J. Terramech.}, vol. 94, pp. 1--12, 2021, doi:10.1016/j.jterra.2020.11.004. Not opened.
 \bibitem{creager} C. Creager et al., ``Push--pull locomotion for vehicle extrication,'' \emph{J. Terramech.}, vol. 57, pp. 71--80, 2015.
 \bibitem{williams} J. M. Williams, F. Vahedifard, G. L. Mason, and J. D. Priddy, ``New algorithms for predicting longitudinal motion resistance of wheels on dry sand,'' \emph{J. Defense Model. Simul.}, vol. 16, pp. 283--295, 2019, doi:10.1177/1548512917693119. Summary read.
 \bibitem{mason} G. L. Mason, J. M. Williams, F. Vahedifard, and J. D. Priddy, ``A unified equation for predicting traction for wheels on sand over a range of braked, towed, and powered operations,'' \emph{J. Terramech.}, vol. 79, pp. 33--40, 2018.

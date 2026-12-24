@@ -6,8 +6,8 @@
 
 - **As a hammer, yes.** 6.6 J (255 g at 7.2 m/s) drive a 10 mm spike about **70 mm into settled garden soil** and 50 mm under grass. The drills of today's dart mostly stop there after 4 to 11 mm. In a dug bed and in sand the spike goes in to its end (85 mm).
 - **As an anchor, no, not alone.** The dart lands leaning back toward the rover. That is the worst lean: the pull draws the spike out like a nail. At 45 degrees the best shapes hold only **about 12 to 15 N** in settled soil (6 to 22). Upright the same blade would hold 39 N (11 to 92).
-- **So the landing solves the start, not the hold.** The fork of team B needs about 85 mm before its threads pull by themselves. Slim points without thread would get most of the way there. That is the best use of these 6 J.
-- **Throw steeper.** Landing at 75 degrees instead of 45 gives the blade 18 N instead of 11 N at the same depth.
+- **So the landing solves the start, not the hold.** The fork (the two long screws, `anchor_b`) needs about 85 mm before its threads pull by themselves. Slim points without thread would get most of the way there. That is the best use of these 6 J.
+- **Throw steeper.** Landing at 75 degrees instead of 45 gives the blade 18 N instead of 11 N at the same depth, 59 mm. (At 45 degrees it goes about 5 % deeper by itself, that makes the 12 N in part 3.)
 - **Dry sand: forget it.** The spike goes in deep, holds 1 to 6 N, and at 45 degrees it falls over.
 - **The drop test costs one plate (under 3 hours) and an afternoon.** It can prove both halves wrong.
 

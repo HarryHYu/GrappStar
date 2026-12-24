@@ -34,8 +34,8 @@ NIGHT = dict(p1="night 1", soft="day 1", p6="night 2", p4="day 2", p3="night 3",
 # For every plate: title, clean, check [(do, must, if not)], screws and inserts that go in for good, build, test, picture(s) of the test, what comes again in black.
 T = dict(
     p1=dict(title="The winch", screws=1, inserts=0,
-            clean=["Brim (the thin rim) off all nine parts, also between the gear teeth and off the two tiny keys. Do not lose the keys.", "Knife once round every red edge."],
-            check=[("All nine parts on the kitchen scale.", "About {grams} g.", "Under {less} g: not printed full. Stop."),
+            clean=["Brim (the thin rim) off all {parts} parts, also between the gear teeth and off the two tiny keys. Do not lose the keys.", "Knife once round every red edge."],
+            check=[("All {parts} parts on the kitchen scale.", "About {grams} g.", "Under {less} g: not printed full. Stop."),
                    ("Drum over the upright shaft, then the round bearing plate.", "The drum slides down by itself. The plate turns freely.", "Scrape the red edges again. Still stuck: stop."),
                    ("Collar onto the coarse screw of the shaft.", "Runs with one finger, rattles a little.", "Cut off strings."),
                    ("Round bearing plate into the frame, 1 screw in and out, three times.", "The screw bites every time.", "It slips, or the plastic splits: stop."),
@@ -154,7 +154,7 @@ def numbers():
     ready = json.load(open(os.path.join(PS.OUT, "ready", "ready.json")))
     whole = 5 * round(0.98 * sum(A.model()["A"][re.sub(r"^(bearing_key)_\d$", r"\1", nm)].volume() for nm in A.NEEDS["p1"]) * 1.24e-3 / 5)
     num = {k: f"{v:.2f} mm" for k, v in A.WANT.items()}
-    num.update(grams=str(whole), less=str(10 * int(whole * 0.085)))
+    num.update(grams=str(whole), less=str(10 * int(whole * 0.085)), parts="zero one two three four five six seven eight nine ten eleven twelve".split()[ready[A.FILE["p1"] + ".3mf"]["parts"]])
     return num, {k: ready[A.FILE[k] + ".3mf"] for k in HAND}, s, i
 
 
@@ -217,7 +217,7 @@ def plates():
               "<p class=w><b>No spring goes on in this book. No motor, no battery.</b></p>"
               "<p><b>Before plate 1:</b> 0_try_the_keys_first_PLA_with_brim, 50 minutes, 20 g. The keys fit? Then plate 1. How: TRY_THE_KEYS_FIRST.</p>"
               f"<table><tr><th></th><th>No.</th><th>File, in the folder ready</th><th>Time</th><th>Weight</th><th>Page</th></tr>{row}</table>"
-              f"<p style='margin-top:2.5mm'><b>Print in this order, not by the numbers in the names.</b> {hours:.0f} hours in all. How to open a file: HOW_TO_OPEN_AND_PRINT.</p>"
+              f"<p style='margin-top:2.5mm'><b>Print in this order, not by the numbers in the names.</b> {hours:.0f} hours in all. How to open a file: HOW_TO_OPEN_AND_PRINT. The program says another time or weight? <b>Stop only when it is more than a quarter off.</b></p>"
               "<p>The folder base/stages has the same launcher in many small files. <b>Follow this book.</b> Use the small files only to test one piece, or to print one part again.</p>"
               "<p><b>Before each plate:</b> is there more plastic on the roll than the weight in the table, plus 100 g? No: take a full roll. Look at the print after one hour.</p>"
               "<div class=s style='margin:3mm 0'>" + "".join(f"<div>{img(P('n', k))}after plate {i}</div>" for k, i in small) + "</div>"

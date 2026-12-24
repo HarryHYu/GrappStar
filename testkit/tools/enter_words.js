@@ -66,7 +66,7 @@ const TESTS = {
   T7: {
     kilos: "No pull in this test.",
     name: "The soil", q: "What soil is it?", now: "Possible today. Start with the jar, it needs 2 days.", time: "1 hour a soil", unit: "sheets",
-    steps: ["Jar: a third soil, water to three quarters, a teaspoon of washing-up liquid. Shake 3 minutes, put it down.", "Tin: fill it with the ground, level, and weigh it. Dry the soil in the oven, 3 hours at 105 degrees, and weigh again.", "Rod: tip 50 cm above the ground, let go. Five times, beside the pulls.", "Hands: press your thumb into a fresh cut. Knead a wet lump into a ribbon."],
+    steps: ["Jar: a third soil, water to three quarters, a teaspoon of washing-up liquid. Shake 3 minutes, put it down.", "Tin: fill it with the ground, level, and weigh it. Dry the soil in the oven, 3 hours at 105 degrees, let it cool 10 minutes and weigh again.", "Rod: tip 50 cm above the ground, let go. Five times, beside the pulls.", "Hands: press your thumb into a fresh cut. Knead a wet lump into a ribbon."],
     safe: ["Ask an adult before the oven goes on. The tin is hot and has sharp edges.", "Closed shoes when the rod drops."], cards: [
       ["Jar", ["jar_sand_mm", "jar_silt_mm", "jar_total_mm"], "Mark the height of the settled layer after 1 minute, 2 hours and 2 days."],
       ["Tin and oven", ["tin_ml", "tin_g", "wet_g", "dry_g"], "Dry again for 30 minutes until it loses less than 1 g. Keep the last number."],
@@ -74,14 +74,15 @@ const TESTS = {
       ["Hands", ["thumb", "ribbon_mm"], "The fist, the thumb, the nail: choose the line that fits."]]
   },
   T9: {
-    kilos: "Stop at 20 kg. Never more.",
+    kilos: "Stop at 15 kg. Never more.",
     name: "The stick test", q: "How strong is the soil?", now: "Possible today. A stick, a scale, half an hour.", time: "half an hour a soil", unit: "pulls", soil: true,
     setup: ["stick_mm", "deep_mm", "limit_kg"], setupHelp: "A round wooden stick, best 20 mm thick, with a pen ring 100 mm from its lower end.",
     steps: ["Push or tap the stick in, upright, down to the ring. It wobbles? New spot.", "Loop of cord round it, right at the ground. Hang the scale into the loop.", "Pull level along the ground, half a kilo more each second. In sand 0.1 kg.", "It tips over: write the highest number. It still holds at your limit: stop.", "10 pulls in each soil, half a metre from every hole and foot mark."],
-    safe: ["Glasses on. Legs apart, the stick lets go suddenly.", "Nobody behind you, no wall behind you.", "Never over 20 kg."],
+    safe: ["Glasses on. Legs apart, the stick lets go suddenly.", "Nobody behind you, no wall behind you.", "Never over 15 kg. Over 5 kg an adult is there.", "Beside the cord, never in line. No nylon. An adult knows that no cable lies there."],
     spoils: ["The cord sat too high on the stick", "I pulled upwards, not level", "The hole was wide, the stick wobbled"],
     rows: [["Stick", {}, 10]],
-    flow: [{ do: v => ({ title: "Pull " + v.nr, lines: ["Fresh spot, half a metre from every hole and foot mark.", "Stick in to the ring. Cord right at the ground.", "Pull level and slowly."], stop: "Glasses on. Nobody behind you. Stop at " + num(v.limit_kg) + " kg.", pace: true, done: "The pull is over" }) },
+    flow: [{ num: "guess", q: v => ["Your own guess first", "How many kg will the stick hold in this ground? Then you see ours."], when: v => !v._guessed },
+      { do: v => ({ title: "Pull " + v.nr, lines: ["Fresh spot, half a metre from every hole and foot mark.", "Stick in to the ring. Cord right at the ground.", "Pull level and slowly."], stop: "Glasses on. Nobody behind you. Stop at " + num(v.limit_kg) + " kg.", pace: true, done: "The pull is over" }) },
       { pick: "stopped_by", q: "How did it end?" }, { num: "peak_kg" }]
   },
   T1: {
@@ -99,7 +100,7 @@ const TESTS = {
         steps: ["Belly down, fresh spot half a metre away. Press AUTO.", "Yes means: both drills 40 mm deep, tail flat, both arms down on their stops, the page says ANCHORED.", "Half of the tries with a slack rope, half with a gentle pull of 200 to 300 g. The page says which.", "Write the depth of the less deep drill, and how far it crept back."],
         safe: ["Arms not fully down on their stops: nobody pulls harder than half a kilo. The pull then lands on the small gear of the arm motor.", "Battery out before you touch a drill."],
         spoils: ["The battery was low", "It was an old hole", "Somebody pulled on the rope"],
-        rows: [["Slack rope", { pull_g: "0" }, 10], ["Gentle pull", { pull_g: "250" }, 10]],
+        rows: [["Slack rope", { pull_g: "0" }, 15], ["Gentle pull", { pull_g: "250" }, 15]],
         flow: [{ do: v => { const slack = num(v.pull_g) === 0; return { title: slack ? "Slack rope" : "Gentle pull, 200 to 300 g", lines: slack ? ["Fresh spot, half a metre away. Belly down.", "The rope lies loose. Nobody touches it.", "Press AUTO."] : ["Fresh spot, half a metre away. Belly down.", "Stand 1 m behind the dart, hold the scale low. Keep it at 200 to 300 g all the time.", "Press AUTO."], stop: "Never harder than half a kilo while the arms are not down on their stops.",
             watch: { start: "AUTO is pressed", ends: [["ANCHORED, both drills in", { went_in: "yes" }, "seconds"], ["It gave up", { went_in: "no" }, "seconds"]] } }; } },
           { num: "depth_mm", skip: true, q: ["How deep is the less deep drill?", "In mm. Yes needs 40 or more."] }, { num: "creep_mm", skip: true }] }
@@ -107,21 +108,22 @@ const TESTS = {
   },
   T2: {
     kilos: "Stop at 4 kg with the plain PLA dart, at 8 kg with the strong black one. The others get the same limit.",
-    name: "Dart against plough", q: "Does the dart hold more than a plough of the same weight? In dry sand also: more than the light scoop?", now: "Possible when the dart drills itself in and the plough is printed.", time: "2 hours a soil", unit: "pulls", soil: true, mix: true, soils: 2,
+    name: "Dart against plough", q: "Does the dart hold more than a plough of the same weight? In dry sand also: more than the one scoop?", now: "Possible when the dart drills itself in and the plough is printed.", time: "2 hours a soil", unit: "pulls", soil: true, mix: true, soils: 2,
     setup: ["limit_kg", "rope_height_cm", "rope_dist_cm"], setupHelp: "Set it up once. It stays the same for all pulls.",
-    steps: ["Weigh both. Fill coins into the plough until it weighs the same as the dart, 5 g apart at most.", "Rope to the scale, hook 40 cm high and 4 m from the anchor. The stake 2 m behind the scale. Cord from the scale round it. You pull from the side.", "Fold a flag of tape on the rope. Tape measure beside it, 0 at the flag. Film scale, flag and tape in one picture.", "Pull slowly, half a kilo more each second. In sand 0.1 kg. It moves? Go on to 120 cm, 1 cm a second.", "Play the film. Number 1: the highest pull before the flag is at 5 cm. Number 2: the highest of the whole film.", "10 pulls with each in every soil, the same day. The page says which one is next.", "Two soils decide: settled moist soil, and loose dry sand above the tide line or in a sandpit. In dry sand the light scoop is pulled too, as it is. Both answers count, whatever comes out."],
-    safe: ["PLA dart: never over 4 kg. Strong black dart: never over 8 kg. The others get the same limit.", "Both arms fully down on their stops before anybody pulls harder than half a kilo.", "Nobody in line with the rope: the anchor can fly back. Glasses. Gloves only when no drill turns.", "Light scoop: never over 5 kg."],
+    steps: ["Weigh both. Fill coins into the plough until it weighs the same as the dart, 5 g apart at most.", "Rope to the scale, hook 40 cm high and 4 m from the anchor. The stake 2 m behind the scale. Cord from the scale round it. You pull from the side.", "Fold a flag of tape on the rope. Tape measure beside it, 0 at the flag. Film scale, flag and tape in one picture.", "Pull slowly, half a kilo more each second. In sand 0.1 kg. It moves? Go on to 120 cm, 1 cm a second.", "Play the film. Number 1: the highest pull before the flag is at 5 cm. Number 2: the highest of the whole film.", "10 pulls with each in every soil, the same day. The page says which one is next.", "Two soils decide: settled moist soil, and loose dry sand above the tide line or in a sandpit. In dry sand the one scoop is pulled too, as it is, with its coins. Both answers count, whatever comes out."],
+    safe: ["PLA dart: never over 4 kg. Strong black dart: never over 8 kg. The others get the same limit.", "Both arms fully down on their stops before anybody pulls harder than half a kilo.", "Nobody in line with the rope: the anchor can fly back. Glasses. Gloves only when no drill turns.", "The scoop: the same limit as the dart, and never over 7 kg."],
     spoils: ["There was a jerk", "The rope caught on something", "The film did not work", "It was an old spot"],
     gate: { title: "Before the first pull today", ticks: ["The line pull test is passed.", "The plough weighs the same as the dart, 5 g apart at most.", "Glasses on. Nobody stands in line with the rope: the anchor can fly back.", "The cord goes round the stake. I pull from the side."] },
     rows: [["Dart", { anchor: "dart", leg: "on" }, 10], ["Plough", { anchor: "plough", leg: "none" }, 10], ["Scoop", { anchor: "scoop", leg: "none" }, 10, "sand_dry"]],     /* the last word: only in this soil */
     flow: [
+      { num: "guess", q: v => ["Your own guess first", (v.anchor === "dart" ? "The dart" : v.anchor === "scoop" ? "The scoop" : "The plough") + ": the highest number of the whole pull in kg? Then you see ours."], when: v => !v._guessed },
       { do: v => v.anchor === "dart" ? { title: "The dart", spot: true, lines: ["Fresh spot, half a metre from every old track.", "Drill it in, with the rope pull that worked best in the test of the drills.", "Do not pull yet."], done: "It is drilled in, or it gave up" }
         : v.anchor === "scoop" ? { title: "The scoop", spot: true, lines: ["Fresh spot, half a metre from every old track.", "Lay it flat, the nose towards the scale.", "Coins taped on near the nose, always the same."], done: "It lies there" }
         : { title: "The plough", spot: true, lines: ["Fresh spot, half a metre from every old track.", "Lay it flat, the point towards the scale.", "Its arm always in the same hole."], done: "It lies there" } },
       { gate: "arms", when: v => v.anchor === "dart", q: "Are both arms fully down on their stops?", help: "The page says \"pods down\". If not, nobody pulls harder than half a kilo: the pull would land on the small gear of the arm motor.",
         options: [["Yes, both. I can pull", {}], ["No, the arms are not down", { stopped_by: "arms_short" }], ["The drills never went in", { stopped_by: "not_in" }]] },
       { num: "depth_mm", skip: true, when: v => v.anchor === "dart" && !NO_PULL.includes(v.stopped_by), q: ["How deep are the drills?", "The less deep one, in mm."] },
-      { do: v => ({ title: "Pull " + (v.anchor === "dart" ? "the dart" : v.anchor === "scoop" ? "the scoop" : "the plough"), spot: true, lines: ["Flag at 0 on the tape measure. The film runs.", "Pull from the side. Slowly, no jerks.", "It moves? Go on slowly to 120 cm."], stop: "Stop at " + (v.anchor === "scoop" ? Math.min(5, num(v.limit_kg)) : num(v.limit_kg)) + " kg. Never more. Nobody in line with the rope.", pace: true, sixty: true, done: "The pull is over" }), when: v => !NO_PULL.includes(v.stopped_by) },
+      { do: v => ({ title: "Pull " + (v.anchor === "dart" ? "the dart" : v.anchor === "scoop" ? "the scoop" : "the plough"), spot: true, lines: ["Flag at 0 on the tape measure. The film runs.", "Pull from the side. Slowly, no jerks.", "It moves? Go on slowly to 120 cm."], stop: "Stop at " + (v.anchor === "scoop" ? Math.min(7, num(v.limit_kg)) : num(v.limit_kg)) + " kg. Never more. Nobody in line with the rope.", pace: true, sixty: true, done: "The pull is over" }), when: v => !NO_PULL.includes(v.stopped_by) },
       { pick: "stopped_by", q: "What ended the pull?", only: v => v.anchor === "dart" ? ["nose_up", "slid", "moved_120", "limit", "broke"] : ["moved_120", "slid", "limit", "broke"], words: v => v.anchor === "dart" ? {} : { slid: "it came out before 120 cm" }, when: v => !NO_PULL.includes(v.stopped_by) },
       { num: "slide_mm", skip: true, when: v => !NO_PULL.includes(v.stopped_by) && v.stopped_by !== "moved_120" },
       { num: "peak_kg", when: v => !NO_PULL.includes(v.stopped_by), q: ["The highest number of the whole pull?", "Number 2. From the film or from the scale."] },
@@ -161,10 +163,10 @@ const TESTS = {
     name: "The distance", q: "How far does it fly, and how much does that change?", now: "Needs the finished launcher, the strong black parts and the answer about the law.", time: "2 hours", unit: "shots", gate: law,
     setup: ["springs", "line", "body", "rail_deg", "start_height_cm", "wind"], setupHelp: "One spring first.", need: true,
     steps: ["Lay a string on the ground from the middle of the rail straight ahead. A towel with a little flour where it should land.", "Shoot as the first building sheet says.", "Find the first touch, not where it stops. Measure from the front edge of the deck along the string, then sideways.", "10 shots without touching the crate, the board or the springs in between. Film each one."],
-    safe: ["No spring on the plain PLA parts, also not the first one. An adult at every shot. Glasses.", "Nobody in front, ever. Never shoot with an empty half pipe.", "Red bar in, or sled at the front, before anyone goes near."],
+    safe: ["No spring on the plain PLA parts, also not the first one. An adult at every shot. Glasses.", "Nobody in front, ever. Never shoot with an empty half pipe.", "With the motor: STOP, yellow plug out first. Look from behind. Sled not at the front: loaded, red bar in before a hand comes near."],
     spoils: ["The board had moved", "The wind moved the branches"],
     rows: [["Shots", {}, 10]],
-    flow: [{ do: v => ({ title: "Shot " + v.nr, lines: ["Glasses on. The adult is beside you. Nobody in front.", "The film runs.", "After the shot: red bar in, or sled at the front, before anyone goes near."], stop: "Never shoot with an empty half pipe.", done: "The shot is done" }) },
+    flow: [{ do: v => ({ title: "Shot " + v.nr, lines: ["Glasses on. The adult is beside you. Nobody in front.", "The film runs.", "After the shot: with the motor first STOP and yellow plug out. Look from behind: is the sled at the front?"], stop: "Never shoot with an empty half pipe.", done: "The shot is done" }) },
       { num: "distance_cm" }, { num: "side_cm" }, { pick: "nose_first", skip: true, q: "Did the nose touch first?" }, { pick: "damage", q: "Anything cracked or loose?" }]
   },
   T5: {
@@ -205,7 +207,7 @@ const TESTS = {
   S3: {
     kilos: "Stop at 5 kg, with the long point at 3 kg. The plastic can snap.",
     name: "The small screw by hand", q: "Does it hold 2.5 kg?", now: "Possible today with the two printed screws and a luggage scale.", time: "30 minutes", unit: "screws", soil: true,
-    steps: ["Settled garden soil, not dug, no thick grass. Learn on the kitchen scale how 1.5 kg of push feels.", "Handle on, press with 1.5 kg, turn right. 13 turns are enough.", "All the way in: eye over the head, handle on top, screwed tight. Not all the way: no eye. Tie a cord round the screw right at the ground.", "Hook the scale in. Pull level and slowly. Write the highest kg.", "Out again: turn left about 13 turns, then lift. New spot, 30 cm away."],
+    steps: ["Settled garden soil, not dug, no thick grass. Learn on the kitchen scale how 1.5 kg of push feels.", "Handle on, press with 1.5 kg, turn right. 13 turns are enough.", "All the way in: eye over the head, handle on top, screwed tight. Not all the way: no eye. Tie a cord round the screw right at the ground.", "Hook the scale in. Pull level and slowly. Write the highest kg.", "Out again: turn left about 13 turns, then lift. New spot, 50 cm away."],
     safe: ["Glasses on. Nobody in line with the pull.", "Ask first: no cable or pipe under that spot."],
     spoils: ["I hit a stone", "I pushed much harder than 1.5 kg", "The cord slipped off"],
     rows: [["Short point", { tip: "short" }, 3], ["Long point", { tip: "long" }, 3, "long"]],
@@ -216,10 +218,10 @@ const TESTS = {
       { pick: "ended", q: "What ended the pull?" }, { num: "peak_kg" }]
   },
   S4: {
-    kilos: "Stop at 5.5 kg: the cart can tip. With the line tied to the cart itself stop at 2.5 kg.",
+    kilos: "Stop at 5 kg: the cart can tip. With the line tied to the cart itself stop at 2.5 kg.",
     name: "Winch rescue", q: "Does the hand winch pull the stuck cart out?", now: "Possible when the winch, its foot, the short crank and the test cart are printed.", time: "1 hour", unit: "pulls", soil: true,
     steps: ["Cart, winch and sand bags: 3 kg together. The line leaves low, 47 mm above the ground.", "Pull 0: tie the line to the cart itself and wind. The cart must stand still. If it moves, your hand pushes it.", "Pull 1: on the floor, line to a table leg.", "Pulls 2 to 4: cart dug in to the axles, anchor 1.5 m in front. The stick is 2 cm thick and 20 cm deep.", "Other hand presses the cart down. Wind slowly. Read the highest kg, then measure how far cart and anchor moved.", "The order is fixed."],
-    safe: ["Never let go of the crank while the line is tight: it spins back. Pencil in first.", "Stop when a wheel lifts or the plastic turns white.", "Glasses on. Nobody in line with the line."],
+    safe: ["Two people. There is no ratchet: never let go of a tight crank, it spins back and hits. To loosen it, turn back slowly by hand. The pencil is only for a pause, up to 3 kg.", "Stop when a wheel lifts or the plastic turns white.", "Glasses on. Nobody in line with the line."],
     spoils: ["I pushed the cart", "The line caught on something", "I let go of the crank"],
     rows: [["Line tied to the cart", { kind: "tied" }, m => { const g = m.filter(r => r.kind === "tied" && r.left_out !== "yes"); return g.length && num(g[g.length - 1].cart_cm) > P.SMALL.winch_tied_cm ? g.length + 1 : Math.max(1, g.length); }],
       ["On the floor", { kind: "floor" }, 1], ["Wheels free, stick", { kind: "free" }, m => { const g = m.filter(r => r.kind === "free" && r.left_out !== "yes"), k = g.filter(r => num(r.cart_cm) >= P.SMALL.winch_out_cm && num(r.slip_cm) < P.SMALL.winch_slip_cm).length; return g.length > 5 || (g.length === 5 && k === 3) ? 10 : 5; }],

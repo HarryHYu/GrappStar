@@ -7,6 +7,8 @@ import traceback
 HELP = """python3 -m smart_rover check     what can this machine do?
 python3 -m smart_rover demo      the desk demo: MOVING, STUCK, CANNOT TELL
 python3 -m smart_rover rescue    the same, and what it would tell the motors: OFF, then slowly back
+python3 -m smart_rover probe     try the ground: 15 cm asked, how far did it come?
+python3 -m smart_rover watch     a person with one button: when would you set the screw? It writes down the times
 python3 -m smart_rover --camera 0 --slope 2     what does it say about a spot on the lawn? (all choices: --help)"""
 
 
@@ -50,7 +52,7 @@ def main(argv):
     if not argv or what in ("help", "-h"):
         say(HELP)
         return 0
-    if what not in ("check", "demo", "rescue") and not what.startswith("-"):
+    if what not in ("check", "demo", "rescue", "probe", "watch") and not what.startswith("-"):
         say("I don't know the word \"%s\". These work:\n%s" % (what, HELP))
         return 2
     try:
@@ -61,15 +63,15 @@ def main(argv):
             if m:
                 say(m)
                 return 2
-            if what in ("demo", "rescue"):
+            if what in ("demo", "rescue", "probe", "watch"):
                 from smart_rover.demo import main as show
 
                 def go(a):
-                    return show(a, rescue=what == "rescue")
+                    return show(a, show=what)
             else:
                 from smart_rover.desk import main as go
         signal.signal(signal.SIGINT, old if callable(old) else signal.default_int_handler)
-        r = go(argv[1:] if what in ("check", "demo", "rescue") else argv)
+        r = go(argv[1:] if what in ("check", "demo", "rescue", "probe", "watch") else argv)
         return r if isinstance(r, int) else 0
     except KeyboardInterrupt:
         say("Stopped.")

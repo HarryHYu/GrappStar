@@ -21,7 +21,7 @@
 1. **Name it.** Dug bed: loose, dug not long ago. Settled soil: moist, not dug for months. Dry sand: runs through the fingers. Damp sand: a ball of it holds. Hard lawn: firm, full of roots. Dry hard ground, gravel.
 2. **Jar.** Fill a third with soil without stones and roots. Water to three quarters, washing-up liquid, shake for 3 minutes, put it down. Mark the height of the settled layer after 1 minute (sand), after 2 hours (sand and silt) and after 2 days (all).
 3. **Density.** Weigh the empty tin. Close the holes with tape and fill it to the brim with water: the grams of water are its mL. Dry it, tape off. Push it into the ground upside down until it is full, dig it out, cut it level, weigh it.
-4. **Water.** Spread all of that soil thinly in a baking dish, 3 hours in the oven at 105 °C. Tip it back into the tin, weigh. Then 30 minutes more, again and again, until it loses less than 1 g. Keep the last number.
+4. **Water.** Spread all of that soil thinly in a baking dish, 3 hours in the oven at 105 °C. Let it cool for 10 minutes. Tip it back into the tin, weigh. Then 30 minutes more, again and again, until it loses less than 1 g. Keep the last number.
 5. **Rod.** Hold it upright, tip 50 cm above the ground, let go. Measure how deep the hole is. 5 times, 20 cm apart, beside the pulls and not in them.
 6. **Thumb.** Press your fist, your thumb, your nail into a fresh cut and choose the line that fits.
 7. **Ribbon.** Knead a wet lump, press it out between thumb and finger. How long does the ribbon get before it breaks?

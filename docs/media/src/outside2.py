@@ -260,15 +260,16 @@ class Trail:
 
 class Falling:
     """crumbs that ride on the drills until they fall off, and crumbs that jump out of the holes. Drawn, not calculated: only the fall itself follows gravity, in the time of the film"""
-    def __init__(s, d, f, entry, when, seed=88, ride=150, jump=150):
-        """entry: places of the two drills (m), when: (first, last) second of the film"""
+    def __init__(s, d, f, entry, when, seed=88, ride=150, jump=150, up=(0.25, 0.85), place=None):
+        """entry: places of the two drills (m), when: (first, last) second of the film, ride: crumbs on each drill, jump: crumbs out of each hole, up: how fast they jump (m/s), place(hole, second): where the hole is by then, if it wanders"""
         s.d, s.f, r = d, f, np.random.default_rng(seed); s.ride = []; src = []; sm = E.soil_mat("crumb6", True); t0, t1 = when; J = []
         for i in range(6): v, g = E.ico(3, 440 + i, 0.24, 0.72); src.append(obj("k", mesh("k", v, g, sm, smooth=0), "ENV")); src[-1].data.shade_smooth()
         for sd in "LR":
             A = d.O[f"drill_leg_{sd}_auger"]; v = np.empty(len(A.data.vertices) * 3, np.float32); A.data.vertices.foreach_get("co", v); v = v.reshape(-1, 3); n = np.empty(v.size, np.float32); A.data.vertices.foreach_get("normal", n); n = n.reshape(-1, 3); rad = np.hypot(v[:, 1], v[:, 2]); ok = np.flatnonzero((np.abs(n[:, 0]) > 0.35) & (rad > 0.003) & (v[:, 0] > 0.036)); i = r.choice(ok, ride); z = 0.0006 + 0.0028 * r.random(ride) ** 1.8
             for a, q in zip(i, z): s.ride.append((A, v[a] + n[a] * q * 0.45, q, r.uniform(t0 + 0.25 * (t1 - t0), t1 + 0.12)))
-        for a, b in entry:
-            for _ in range(jump): w = r.uniform(0, 6.283); h = r.uniform(0.05, 0.42); J.append((np.array([a + 0.010 * math.cos(w), b + 0.010 * math.sin(w), 0.0]), np.array([h * math.cos(w) * 0.55, h * math.sin(w) * 0.55, r.uniform(0.25, 0.85) * (0.45 + 0.55 * r.random())]), 0.0007 + 0.0034 * r.random() ** 2.2, r.uniform(t0, t1 * 0.93)))
+        for side, (a, b) in enumerate(entry):
+            for _ in range(jump): w = r.uniform(0, 6.283); h = r.uniform(0.05, 0.42) * up[1] / 0.85; J.append((np.array([a + 0.010 * math.cos(w), b + 0.010 * math.sin(w), 0.0]), np.array([h * math.cos(w) * 0.55, h * math.sin(w) * 0.55, r.uniform(*up) * (0.45 + 0.55 * r.random())]), 0.0007 + 0.0034 * r.random() ** 2.2, r.uniform(t0, t1 * 0.93)))
+            if place: J[-jump:] = [(p + np.r_[np.array(place(side, t)) - (a, b), 0.0], v, z, t) for p, v, z, t in J[-jump:]]
         s.J = J; m = len(s.ride) + len(J); s.size = np.array([q[2] for q in s.ride] + [q[2] for q in J]); s.off = [None] * len(s.ride); s.kick = [np.r_[r.normal(0, 0.05, 2), r.uniform(-0.02, 0.10)] for _ in s.ride]; s.o = E.scatter("kick", src, np.zeros((m, 3)), r.uniform(0, 6.283, (m, 3)), np.zeros(m), r.integers(0, 6, m), "LINE"); s.at = s.o.data.attributes["scl"]
     def _drop(s, p, v, t):
         """from p with the speed v, t seconds later; it stays where it meets the ground"""
@@ -291,7 +292,7 @@ class Falling:
         for k, (p, v, z, to) in enumerate(s.J):
             if t < to: a[n + k] = 0.0; P[n + k] = p; continue
             q = p.copy(); q[2] = float(s.f.z(p[0], p[1])) + 0.001; P[n + k] = s._drop(q, v, t - to)
-        s.P = P[a > 0]; s.o.data.vertices.foreach_set("co", P.astype(np.float32).ravel()); s.at.data.foreach_set("value", a.astype(np.float32)); s.o.data.update()
+        s.all = P, a; s.P = P[a > 0]; s.o.data.vertices.foreach_set("co", P.astype(np.float32).ravel()); s.at.data.foreach_set("value", a.astype(np.float32)); s.o.data.update()
 
 
 def bpy_vec(p):

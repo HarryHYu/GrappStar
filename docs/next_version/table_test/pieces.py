@@ -1,11 +1,17 @@
 """The seven small pieces on one plate.  python pieces.py [slice]"""
 import os,sys,json,tempfile,zipfile; H=os.path.dirname(os.path.abspath(__file__)); sys.path[:0]=[H+'/../one_scoop',H+'/../anchor_c']
-from scoop_cad import *; from shapely.geometry import box; from shapely.ops import unary_union
+from scoop_cad import *; from shapely.geometry import box, Polygon; from shapely.ops import unary_union
 U=lambda *m:trimesh.boolean.union(list(m),engine='manifold'); X=lambda a,*b:trimesh.boolean.difference([a,*b],engine='manifold'); EX=trimesh.creation.extrude_polygon
 def plough_par(): return par(.25,L=42.,W=28.,rear=.45,nose=2.5,ang=22.,hinge=4.,Ls=76.,ts=3.,tw=2.4,h0=5.5,h1=3.6,web=18.,keel=1.8,edge=.8,lean=11.)      # the proportions of the 250 g rival, 0.28 of its size
 def flat_par(): return par(.25,ang=25.,hinge=40*.25,Ls=225*.25)                                                      # angle, joint and arm of the older light scoop, one piece
 def plough():
     p=plough_par(); b,a,_=parts(p); m=U(b,a); m.apply_transform(to_print(p)); z=trimesh.transform_points([[0,0,0]],to_print(p))[0,2]+.5; k=trimesh.creation.box((300,300,200)); k.apply_translation([0,0,z+100]); m=trimesh.boolean.intersection([m,k],engine='manifold'); m.apply_translation([0,0,-z]); return m
+def prop(m):
+    """a thin post beside the plough's long arm, only for printing: without it 3 N at the nozzle move the top by 4.7 mm. Three little bridges hold the arm, they snap off. The plough itself stays as it is"""
+    lo,hi=m.bounds; x,y=hi[0]+9,(lo[1]+hi[1])/2; t=.8; H=hi[2]-lo[2]-1; o=[m]
+    for s in (0,1): a=[(-7.5,0),(7.5,0),(4.5,H),(-4.5,H)]; q=EX(Polygon(a),2*t); q.apply_transform([[1,0,0,0],[0,0,-1,t],[0,1,0,0],[0,0,0,1]]); q.apply_transform(trimesh.transformations.rotation_matrix(s*np.pi/2,[0,0,1])); q.apply_translation([x,y,lo[2]]); o.append(q)
+    for z in (52,66,77): c=m.section(plane_origin=[0,0,lo[2]+z+.6],plane_normal=[0,0,1]).bounds; q=trimesh.creation.box(bounds=[[c[1,0]-.4,y-.6,lo[2]+z],[x,y+.6,lo[2]+z+1.2]]); o.append(q)
+    return U(*o)
 def plate():                                                       # 40 wide, 25 high, hole one third up, printed flat
     return EX(box(0,0,40,25).difference(Point(20,8.5).buffer(1.)),3.)
 def block():                                                       # a tray for 50 g of coins, hole in the front wall
@@ -28,7 +34,7 @@ if __name__=='__main__':
     if 'slice' in sys.argv:
         R=os.path.abspath(H+'/../../..'); sys.path.insert(0,R+'/base'); from tools import ready_to_print as T
         with tempfile.TemporaryDirectory(dir=R) as d:
-            f=d+'/table_test_plate_PLA.3mf'; T.write(f,[(n,m.vertices,m.faces) for n,m in P],None)
+            f=d+'/table_test_plate_PLA.3mf'; P=[(n,prop(m) if n=='plough' else m) for n,m in P]; T.write(f,[(n,m.vertices,m.faces) for n,m in P],None)      # the post is only in the print file, not in the STL and the grams
             with zipfile.ZipFile(f,'a') as z: z.writestr('Metadata/model_settings.config','<config>'+''.join(f'<object id="{2*i+2}"><metadata key="name" value="{n}"/></object>' for i,(n,_) in enumerate(P))+'</config>')
             j=T.Job(os.path.relpath(f,R),'PLA',brim=['scoop','small_scoop','flat_scoop','plough'],brim_mm=4.,walls=2,infill=100,more={'layer_height':'0.24'},out=os.path.relpath(H,R)); T.make(j); r=T.check(j,pictures=H+'/img')
         json.dump(r,open(H+'/slicer.json','w'),indent=1); print({k:r.get(k) for k in ('time_h','grams','printed_box','filled','supports','on_the_plate_mm2','warnings','notes','bad')})

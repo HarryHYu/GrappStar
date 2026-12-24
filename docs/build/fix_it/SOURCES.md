@@ -2,7 +2,7 @@
 
 Made by `build.py`: it looks for the quoted words in the paper and stops when they are gone. Line = line of the text file, page = page of the sheet.
 
-731 pages: 23 choices, 288 questions, 79 red pages, 341 answers. 131 fault buttons.
+825 pages: 32 choices, 314 questions, 83 red pages, 396 answers. 167 fault buttons.
 
 All numbers in these papers are CALCULATED or taken from data sheets unless the paper says measured. Nothing here has been tried on a finished machine.
 
@@ -16,6 +16,7 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 - The three bank cards (3 x 0.76 mm = 2.3 mm) for the 2 mm rule.
 - On many chargers red means charging. The page says that our papers do not know this charger's lights.
 - Curly quotes come from phones and text programs.
+- Small tests: hold the rim cutting knife away from the hand; let a piece get cold first; look for a HOLD button; write both numbers when two people disagree; a scale that ends early sets the stop number; nothing else may move in the webcam's picture (no hands, no cat).
 - Water hard ground and wait an hour.
 - The pencil test for hard ground.
 - Bend the battery spring a little longer when it does not press.
@@ -32,6 +33,7 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 | I hold the hand crank and it does not turn light (Danger now) | `x_crank` |
 | The hand crank slipped out of my hand (Danger now) | `x_slip` |
 | A finger, hair or cloth is caught (Danger now) | `x_caught` |
+| We hit a pipe or a cable while digging (Danger now) | `x_dig` |
 | Somebody is hurt (Danger now) | `x_hurt` |
 | A spring broke or came off (Danger now) | `x_spring` |
 | The rope is tight and the dart is stuck (Danger now) | `x_rope` |
@@ -150,6 +152,7 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 | The dart did not stand up (Garden: what happened?) | `gu1` |
 | It stands, but the drills did not bite (Garden: what happened?) | `gb1` |
 | A drill does not go into the ground (Garden: what happened?) | `gbt` |
+| It says ANCHORED, but the rope comes (Garden: what happened?) | `ga1` |
 | It slipped when we pulled (Garden: what happened?) | `gs_1` |
 | It landed and did nothing (Garden: what happened?) | `gn1` |
 | The dart does not let go (Garden: what happened?) | `g_norel` |
@@ -157,6 +160,40 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 | The rover tips forward or its wheels lift (Garden: what happened?) | `gt_s` |
 | The rope is caught on something (Garden: what happened?) | `gr_s` |
 | The page of the dart is gone (Garden: what happened?) | `gw1` |
+| The drill skates away over the ground (The drill by hand: what happens?) | `sd1` |
+| The drill only scratches, it does not go in (The drill by hand: what happens?) | `sd1` |
+| The point of the drill broke (The drill by hand: what happens?) | `sd_br` |
+| The thread of the drill is full of soil (The drill by hand: what happens?) | `sd_cl` |
+| Which way do I turn the drill? (The drill by hand: what happens?) | `sd_dir` |
+| The piece turns, but it does not go in (Garden pulls: what happened?) | `sp_t1` |
+| The cord slips off the piece (Garden pulls: what happened?) | `sp_cord` |
+| The piece comes out at once (Garden pulls: what happened?) | `sp_o1` |
+| The plastic turns white or cracks (Garden pulls: what happened?) | `sp_wh` |
+| The number on the scale jumps or stays (Garden pulls: what happened?) | `sp_j1` |
+| I hit a stone, a root or something hard (Garden pulls: what happened?) | `sp_st` |
+| Two people read two different numbers (Garden pulls: what happened?) | `sp_two` |
+| It starts to rain in the middle of a round (Garden pulls: what happened?) | `sp_rain` |
+| The salt cakes together (Kitchen table: what happens?) | `st_salt` |
+| The small cart tips over or stands crooked (Kitchen table: what happens?) | `st_cart` |
+| The scoop only slides on top (Kitchen table: what happens?) | `st_sc1` |
+| The cup or the thread sticks, or runs away (Kitchen table: what happens?) | `st_th` |
+| The sand is wet (Sand day: what happens?) | `ss_w1` |
+| Locked wheels turn when we pull (Sand day: what happens?) | `ss_l1` |
+| The scale is at its stop number (Sand day: what happens?) | `ss_max` |
+| The big cart tips forward (Sand day: what happens?) | `ss_tip` |
+| The scoop only slides on the sand (Sand day: what happens?) | `ss_sl` |
+| Bambu Studio asks what to do with the file (Printing: what happens?) | `sr_open` |
+| The first layer does not stick (Printing: what happens?) | `sr_lay` |
+| The tall thin plough fell over (Printing: what happens?) | `sr_fall` |
+| The thin rim (brim) will not come off (Printing: what happens?) | `sr_brim` |
+| Time or weight is different from the sheet (Printing: what happens?) | `sr_time` |
+| The camera picture is black or there is none (Webcam game: what do you see?) | `sc_no` |
+| It shows the wrong camera (Webcam game: what do you see?) | `sc_wr` |
+| It is too dark, or it says CANNOT TELL (Webcam game: what do you see?) | `sc_dk` |
+| The game says STUCK in red (Webcam game: what do you see?) | `sc_r1` |
+| The game says GIVE UP in red (Webcam game: what do you see?) | `sc_gu` |
+| The game says DIGGING IN (Webcam game: what do you see?) | `sc_dig` |
+| The game does not start, only lines of text (Webcam game: what do you see?) | `sc_ck` |
 
 ## Page by page
 
@@ -167,12 +204,13 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 | `x_drawn` | Red page: Everybody behind the launcher. Nobody in front | docs/safety/TEST_DAY_CARD_MOTOR.md:22 | The screen can say READY although the sled only hangs on the line. |
 |  |  | docs/safety/EMERGENCY_CARD.md:16 | Two people. Yellow plug out, everybody back, nobody in front. |
 |  |  | docs/build/src/02_safety.md:41 | A drawn launcher cannot be let down again. |
-|  |  | docs/safety/TEST_DAY_CARD_MOTOR.md:28 | Red bar in from the left, in the window just in front of the sled |
+|  |  | docs/safety/EMERGENCY_CARD.md:16 | Red bar in from the left, in the window just in front of the sled |
 | `x_run` | Answer: Everybody back, behind the launcher, at once | docs/safety/EMERGENCY_CARD.md:15 | a drawn launcher after about 1 second, one with the sled at the front after about 7 seconds |
 | `x_crank` | Red page: Keep holding the crank. Do not bring it up | base/stages/4_launcher/img/4_launcher.md:126 | Keep holding, do not bring it up. Push on, over the top and right round, until it shoots (the heavy crate must be on the board for that), then springs off. |
 |  |  | base/stages/4_launcher/img/4_launcher.md:126 | hit the brake about three times as hard as they pull |
 | `x_slip` | Red page: Stay behind. Finish this shot with slow hands | base/stages/4_launcher/img/4_launcher.md:126 | Finish that shot with slow hands, springs off, take the gears out |
 | `xk1` | Answer: No spring goes on before you have looked inside | base/stages/4_launcher/img/4_launcher.md:126 | look at the teeth, the two keys and the axle's rib before you draw again |
+| `x_dig` | Answer: Let go. Everybody away. Tell an adult | docs/safety/SMALL_TESTS_CARD.md:47 | let go, leave the tool where it is, everybody away, tell an adult. Gas smell, sparks or a cut cable: far away, **000**. |
 | `x_caught` | Answer: Pull the yellow plug, then the battery | docs/safety/EMERGENCY_CARD.md:14 | Pull the yellow plug in the motor's battery wire, then the battery. Never turn the motor to get free. |
 | `x_hurt` | Answer: Help the person first. 000 for anything bad | docs/safety/EMERGENCY_CARD.md:13 | do not rub, press or rinse it, and pull nothing out |
 |  |  | docs/safety/EMERGENCY_CARD.md:13 | cool running water for 20 minutes. No ice, no cream |
@@ -183,7 +221,7 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 |  |  | base/print_sets/HOW_TO_BUILD_2_motor_side.pdf page 11 | 1 screw from above at each end, pull both pins out to the side |
 |  |  | base/print_sets/BOOK_3_springs_and_shots.pdf page 2 | if the steel ever breaks, the line catches the pieces |
 | `x_rope` | Answer: Stop the motor. The rope stays tight without power | docs/safety/EMERGENCY_CARD.md:19 | Never cut it: the dart is OUT there, and the rope flies back at you. |
-|  |  | docs/safety/EMERGENCY_CARD.md:19 | Loosen it by driving the rover towards the dart or by releasing the dart in the app |
+|  |  | docs/safety/EMERGENCY_CARD.md:19 | Loosen it by driving the rover towards the dart or press RELEASE on the dart's web page |
 | `ld_line` | Question: Does the line between drum and rail give way about 1 cm? | docs/safety/EMERGENCY_CARD.md:16 | The adult, from behind, one finger on the line between drum and rail: |
 |  |  | base/print_sets/HOW_TO_BUILD_2_motor_side.pdf page 10 | It is hard: the sled hangs on the line, not on the gear. |
 | `ld_hang` | Question: Does the dart still lie in the launcher? | docs/safety/EMERGENCY_CARD.md:16 | It is hard like a guitar string. The sled hangs on the line. No button, no filament, no crank. |
@@ -205,6 +243,11 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 |  |  | docs/safety/TEST_DAY_CARD_HAND.md:23 | The yoke leans on the red bar? Never pull the bar out first. |
 |  |  | docs/safety/TEST_DAY_CARD_MOTOR.md:16 | 20 m long, 10 m |
 |  |  | firmware/base/BENCH_TEST.md:151 | look from 2 m away that the dart is in and tied on, then `cal seated` |
+| `ld_again` | Question: Plug out, 2 minutes over. Feel the rope again: does it give way about 1 cm? | base/tools/stages.py:939 | feel the line again first, as in step 2. |
+|  |  | docs/safety/EMERGENCY_CARD.md:16 | The adult, from behind, one finger on the line between drum and rail: |
+| `ld_bar2` | Question: Is a window free in the rail, just in front of the cross piece? | firmware/base/BENCH_TEST.md:57 | use the window just in front of the yoke, never one behind it. |
+| `ld_in2` | Red page: Red bar in again, from the left | base/tools/stages.py:939 | It gives way: bar in again as in step 3, then go on with step 5. |
+|  |  | base/stages/4_launcher/img/4_launcher.md:75 | it slides back 3 mm and its hook sits behind the far wall |
 | `ld_hand` | Answer: Empty it with the hand crank. An adult does it | base/print_sets/HOW_TO_BUILD_2_motor_side.pdf page 10 | push the plain end in with the pliers |
 |  |  | base/print_sets/HOW_TO_BUILD_2_motor_side.pdf page 10 | Never push on past the stop: behind it are the springs. |
 |  |  | base/print_sets/HOW_TO_BUILD_2_motor_side.pdf page 10 | Push the crank first until it comes off, keep pushing, then the bar out. |
@@ -231,14 +274,14 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 |  |  | base/print_sets/BOOK_1_launcher_by_hand.pdf page 2 | Open the same file, delete the other parts, print only that one. |
 | `pl4o` | Answer: This is fine. Use it | base/print_sets/BOOK_1_launcher_by_hand.pdf page 10 | A little is fine. |
 | `pl5` | Question: Was there a thin rim round the part, one layer thick? | base/print_sets/BOOK_1_launcher_by_hand.pdf page 2 | Some parts have a thin skirt all round |
-| `pl_brim` | Answer: Print it again with a rim (brim) of 8 mm | docs/build/START_HERE.md:49 | an 8 mm brim on six parts: the frame, both covers, the leg and the two drills |
+| `pl_brim` | Answer: Print it again with a rim (brim) of 8 mm | docs/build/START_HERE.md:51 | an 8 mm brim on six parts: the frame, both covers, the leg and the two drills |
 |  |  | base/print_sets/BOOK_1_launcher_by_hand.pdf page 1 | 1_launcher_by_hand_PLA_1_of_7_with_brim |
 | `pl6` | Question: Does the part still fit where it belongs? | kedge/pack_v37/KEDGE_v37_after_the_print.pdf page 4 | Push with your thumbs only. |
 | `pl_ok2` | Answer: Use it for the plastic test build | kedge/pack_v37/KEDGE_v37_after_the_print.pdf page 5 | For each row of the table: good, tight (how much you took off) or loose. |
 | `pl6e` | Answer: Wash the plate, print only this part again | base/print_sets/BOOK_1_launcher_by_hand.pdf page 2 | Open the same file, delete the other parts, print only that one. |
 | `pf1` | Question: Are the other parts on the plate still good? | kedge/pack_v37/KEDGE_v37_after_the_print.pdf page 1 | The other parts are probably still good, print only that cover again. |
 | `pf2` | Answer: Print only the part that fell | kedge/pack_v37/KEDGE_v37_after_the_print.pdf page 1 | Did a tall cover fall over? The other parts are probably still good, print only that cover again. |
-|  |  | docs/build/START_HERE.md:49 | an 8 mm brim on six parts |
+|  |  | docs/build/START_HERE.md:51 | an 8 mm brim on six parts |
 | `pf3` | Answer: Print the plate again, with clean plate and brim | base/print_sets/BOOK_1_launcher_by_hand.pdf page 1 | 1_launcher_by_hand_PLA_1_of_7_with_brim |
 | `fit_ask` | Answer: Stop filing. Send the numbers | kedge/pack_v37/KEDGE_v37_after_the_print.pdf page 5 | Do not print the strong black parts before these answers are in. |
 |  |  | kedge/pack_v37/KEDGE_v37_after_the_print.pdf page 5 | with a ruler beside the gap |
@@ -320,7 +363,7 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 | `pg4` | Answer: Tight everywhere? That is the printer, not you | base/print_sets/BOOK_1_launcher_by_hand.pdf page 2 | That is the printer, not you. Do not file. |
 |  |  | base/print_sets/BOOK_1_launcher_by_hand.pdf page 2 | use the same two numbers for every plate |
 | `ps1` | Question: Is it on a thin wall or a thin edge? | kedge/pack_v37/KEDGE_v37_after_the_print.pdf page 2 | its wide ends are only 2 mm thick, snap supports off sideways |
-| `ps2` | Answer: Pull sideways, in small pieces | docs/build/START_HERE.md:52 | Pull sideways, in small pieces, never lever against a thin wall. |
+| `ps2` | Answer: Pull sideways, in small pieces | docs/build/START_HERE.md:54 | Pull sideways, in small pieces, never lever against a thin wall. |
 |  |  | kedge/pack_v37/KEDGE_v37_after_the_print.pdf page 5 | scrape along them, do not lever |
 | `ps3` | Question: Is it deep in a hole? | kedge/pack_v37/KEDGE_v37_after_the_print.pdf page 1 | pull out everything, 38 mm |
 | `ps3e` | Answer: Pick it out in pieces until you see the floor | kedge/pack_v37/KEDGE_v37_after_the_print.pdf page 2 | almost 7 mm deep |
@@ -328,7 +371,7 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 | `ps4` | Question: Is it a part of the launcher? | base/print_sets/BOOK_1_launcher_by_hand.pdf page 2 | there are no supports |
 | `ps4y` | Answer: The settings were changed. Print the ready file | base/print_sets/ready/HOW_TO_OPEN_AND_PRINT.pdf page 1 | Never "Import geometry only": that throws the settings away. |
 |  |  | docs/build/src/04_printing.md:11 | \| Base \| none, on no plate \| |
-| `ps4n` | Answer: Print it again with less support | kedge/pack_v38/KEDGE_round10_run_sheet.pdf page 11 | "Don't support bridges" on: then the |
+| `ps4n` | Answer: Print it again with less support | kedge/pack_v38/KEDGE_round10_run_sheet.pdf page 12 | "Don't support bridges" on: then the |
 | `pb1` | Question: Did you dry the roll just before printing? | docs/build/src/04_printing.md:20 | on the printer's heatbed at 110 to 120 C for 12 hours |
 | `pb1e` | Answer: Dry the roll: 12 hours at 110 to 120 °C | docs/build/src/04_printing.md:20 | under its cardboard box, turned over after 6 hours |
 |  |  | docs/build/src/04_printing.md:21 | Never in a kitchen oven. Wet filament prints weak. |
@@ -350,7 +393,7 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 | `pw1` | Question: Is it much lighter than the sheet says? | base/print_sets/BOOK_1_launcher_by_hand.pdf page 4 | About 360 g. |
 |  |  | base/print_sets/BOOK_1_launcher_by_hand.pdf page 14 | 255 g, 10 g more or less. |
 | `pw1y` | Answer: The inside was not printed full | base/print_sets/BOOK_1_launcher_by_hand.pdf page 4 | not printed full. Stop. |
-|  |  | docs/build/START_HERE.md:41 | Make nothing lighter by yourself: every part stays at 100 % |
+|  |  | docs/build/START_HERE.md:43 | Make nothing lighter by yourself: every part stays at 100 % |
 | `pw1n` | Answer: This is fine | base/print_sets/BOOK_1_launcher_by_hand.pdf page 14 | 255 g, 10 g more or less. |
 | `pi1` | Question: Put a cold insert on the ruler. Is it about 5 mm thick? | kedge/pack_v38/KEDGE_round10_run_sheet.pdf page 2 | FIRST hold one insert to a ruler. |
 |  |  | base/print_sets/BOOK_1_launcher_by_hand.pdf page 3 | About 5 mm wide: melt nothing in. |
@@ -687,7 +730,7 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 | `mk1y` | Answer: Two new small six sided pieces | kedge/pack_v38/KEDGE_round10_run_sheet.pdf page 10 | are meant to slip on the motor's shaft and save the motor |
 |  |  | kedge/pack_v38/img/KEDGE_round10_build_in_pictures.md:246 | Turn that screw 3 or 4 turns into the six-sided piece. |
 |  |  | kedge/pack_v38/img/KEDGE_round10_build_in_pictures.md:48 | two are spares |
-| `mk1n` | Answer: That is right | kedge/pack_v38/KEDGE_round10_run_sheet.pdf page 5 | hold key @ until it lies down |
+| `mk1n` | Answer: That is right | kedge/pack_v38/KEDGE_round10_run_sheet.pdf page 6 | hold key @ until it lies down |
 | `mw1` | Question: Is it the drill on the arm, or the arm on the body? | kedge/pack_v37/KEDGE_v37_after_the_print.pdf page 4 | Each drill on its arm, left on left, right on right. |
 | `mw2` | Question: Is the play more than about half a millimetre? | kedge/pack_v37/KEDGE_v37_after_the_print.pdf page 5 | Up to 0.4 is right |
 |  |  | kedge/pack_v38/KEDGE_round10_run_sheet.pdf page 5 | it moves about 0.5 mm and stops |
@@ -723,123 +766,123 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 |  |  | kedge/pack_v38/img/KEDGE_round10_fit_test_sheet.md:59 | it clicks, holds when you pull a little |
 | `mt1` | Question: Are the two soft battery clamps in? | kedge/pack_v38/img/KEDGE_round10_build_in_pictures.md:124 | **Right when** nothing rattles. |
 | `mt1n` | Answer: Then a rattle is normal | kedge/pack_v38/img/KEDGE_round10_build_in_pictures.md:238 | The empty trays and the card rolls may rattle a little |
-|  |  | docs/build/START_HERE.md:30 | the dart's rubbery nose and two battery clamps |
+|  |  | docs/build/START_HERE.md:32 | the dart's rubbery nose and two battery clamps |
 | `mt2` | Answer: Find it before the dart flies | kedge/pack_v38/img/KEDGE_round10_build_in_pictures.md:124 | push it down between cell and wall, then outward under the lip into its seat |
 |  |  | kedge/pack_v38/img/KEDGE_round10_build_in_pictures.md:238 | Everything else sits firm. |
 | `L1` | Question: Are any springs on the launcher now? | base/print_sets/HOW_TO_BUILD_2_motor_side.pdf page 5 | From the moment the draw begins the |
 | `L1_s` | Red page: First make it safe | base/print_sets/HOW_TO_BUILD_2_motor_side.pdf page 5 | From the moment the draw begins the |
-|  |  | docs/safety/TEST_DAY_CARD_MOTOR.md:30 | Before you walk up: STOP, yellow plug out, sled seen at the FRONT. |
+|  |  | docs/safety/TEST_DAY_CARD_MOTOR.md:28 | Now look from 3 m behind: is the sled at the FRONT? |
 |  |  | docs/safety/TEST_DAY_CARD_MOTOR.md:9 | Nothing happens? Nobody moves for 2 minutes. |
 |  |  | docs/safety/TEST_DAY_CARD_MOTOR.md:24 | stay behind for 10 more seconds |
-| `L1_f` | Question: Is the sled at the front? | docs/safety/TEST_DAY_CARD_MOTOR.md:28 | Sled not at the front: it is still loaded. |
+| `L1_f` | Question: Is the sled at the front? | docs/safety/TEST_DAY_CARD_MOTOR.md:29 | Not at the front: it is still loaded. |
 | `L1_o` | Red page: Springs off, before any hand goes in | firmware/base/BENCH_TEST.md:154 | carriage at the front, battery out, springs off |
 |  |  | base/print_sets/HOW_TO_BUILD_2_motor_side.pdf page 11 | 1 screw from above at each end, pull both pins out to the side |
 |  |  | base/print_sets/BOOK_3_springs_and_shots.pdf page 2 | Springs go on and come off only with the sled at the FRONT. |
 | `L3` | Question: Are any springs on the launcher now? | base/print_sets/HOW_TO_BUILD_2_motor_side.pdf page 5 | From the moment the draw begins the |
 | `L3_s` | Red page: First make it safe | base/print_sets/HOW_TO_BUILD_2_motor_side.pdf page 5 | From the moment the draw begins the |
-|  |  | docs/safety/TEST_DAY_CARD_MOTOR.md:30 | Before you walk up: STOP, yellow plug out, sled seen at the FRONT. |
+|  |  | docs/safety/TEST_DAY_CARD_MOTOR.md:28 | Now look from 3 m behind: is the sled at the FRONT? |
 |  |  | docs/safety/TEST_DAY_CARD_MOTOR.md:9 | Nothing happens? Nobody moves for 2 minutes. |
 |  |  | docs/safety/TEST_DAY_CARD_MOTOR.md:24 | stay behind for 10 more seconds |
-| `L3_f` | Question: Is the sled at the front? | docs/safety/TEST_DAY_CARD_MOTOR.md:28 | Sled not at the front: it is still loaded. |
+| `L3_f` | Question: Is the sled at the front? | docs/safety/TEST_DAY_CARD_MOTOR.md:29 | Not at the front: it is still loaded. |
 | `L3_o` | Red page: Springs off, before any hand goes in | firmware/base/BENCH_TEST.md:154 | carriage at the front, battery out, springs off |
 |  |  | base/print_sets/HOW_TO_BUILD_2_motor_side.pdf page 11 | 1 screw from above at each end, pull both pins out to the side |
 |  |  | base/print_sets/BOOK_3_springs_and_shots.pdf page 2 | Springs go on and come off only with the sled at the FRONT. |
 | `L4` | Question: Are any springs on the launcher now? | base/print_sets/HOW_TO_BUILD_2_motor_side.pdf page 5 | From the moment the draw begins the |
 | `L4_s` | Red page: First make it safe | base/print_sets/HOW_TO_BUILD_2_motor_side.pdf page 5 | From the moment the draw begins the |
-|  |  | docs/safety/TEST_DAY_CARD_MOTOR.md:30 | Before you walk up: STOP, yellow plug out, sled seen at the FRONT. |
+|  |  | docs/safety/TEST_DAY_CARD_MOTOR.md:28 | Now look from 3 m behind: is the sled at the FRONT? |
 |  |  | docs/safety/TEST_DAY_CARD_MOTOR.md:9 | Nothing happens? Nobody moves for 2 minutes. |
 |  |  | docs/safety/TEST_DAY_CARD_MOTOR.md:24 | stay behind for 10 more seconds |
-| `L4_f` | Question: Is the sled at the front? | docs/safety/TEST_DAY_CARD_MOTOR.md:28 | Sled not at the front: it is still loaded. |
+| `L4_f` | Question: Is the sled at the front? | docs/safety/TEST_DAY_CARD_MOTOR.md:29 | Not at the front: it is still loaded. |
 | `L4_o` | Red page: Springs off, before any hand goes in | firmware/base/BENCH_TEST.md:154 | carriage at the front, battery out, springs off |
 |  |  | base/print_sets/HOW_TO_BUILD_2_motor_side.pdf page 11 | 1 screw from above at each end, pull both pins out to the side |
 |  |  | base/print_sets/BOOK_3_springs_and_shots.pdf page 2 | Springs go on and come off only with the sled at the FRONT. |
 | `L5` | Question: Are any springs on the launcher now? | base/print_sets/HOW_TO_BUILD_2_motor_side.pdf page 5 | From the moment the draw begins the |
 | `L5_s` | Red page: First make it safe | base/print_sets/HOW_TO_BUILD_2_motor_side.pdf page 5 | From the moment the draw begins the |
-|  |  | docs/safety/TEST_DAY_CARD_MOTOR.md:30 | Before you walk up: STOP, yellow plug out, sled seen at the FRONT. |
+|  |  | docs/safety/TEST_DAY_CARD_MOTOR.md:28 | Now look from 3 m behind: is the sled at the FRONT? |
 |  |  | docs/safety/TEST_DAY_CARD_MOTOR.md:9 | Nothing happens? Nobody moves for 2 minutes. |
 |  |  | docs/safety/TEST_DAY_CARD_MOTOR.md:24 | stay behind for 10 more seconds |
-| `L5_f` | Question: Is the sled at the front? | docs/safety/TEST_DAY_CARD_MOTOR.md:28 | Sled not at the front: it is still loaded. |
+| `L5_f` | Question: Is the sled at the front? | docs/safety/TEST_DAY_CARD_MOTOR.md:29 | Not at the front: it is still loaded. |
 | `L6` | Question: Are any springs on the launcher now? | base/print_sets/HOW_TO_BUILD_2_motor_side.pdf page 5 | From the moment the draw begins the |
 | `L6_s` | Red page: First make it safe | base/print_sets/HOW_TO_BUILD_2_motor_side.pdf page 5 | From the moment the draw begins the |
-|  |  | docs/safety/TEST_DAY_CARD_MOTOR.md:30 | Before you walk up: STOP, yellow plug out, sled seen at the FRONT. |
+|  |  | docs/safety/TEST_DAY_CARD_MOTOR.md:28 | Now look from 3 m behind: is the sled at the FRONT? |
 |  |  | docs/safety/TEST_DAY_CARD_MOTOR.md:9 | Nothing happens? Nobody moves for 2 minutes. |
 |  |  | docs/safety/TEST_DAY_CARD_MOTOR.md:24 | stay behind for 10 more seconds |
-| `L6_f` | Question: Is the sled at the front? | docs/safety/TEST_DAY_CARD_MOTOR.md:28 | Sled not at the front: it is still loaded. |
+| `L6_f` | Question: Is the sled at the front? | docs/safety/TEST_DAY_CARD_MOTOR.md:29 | Not at the front: it is still loaded. |
 | `L6_o` | Red page: Springs off, before any hand goes in | firmware/base/BENCH_TEST.md:154 | carriage at the front, battery out, springs off |
 |  |  | base/print_sets/HOW_TO_BUILD_2_motor_side.pdf page 11 | 1 screw from above at each end, pull both pins out to the side |
 |  |  | base/print_sets/BOOK_3_springs_and_shots.pdf page 2 | Springs go on and come off only with the sled at the FRONT. |
 | `L7` | Question: Are any springs on the launcher now? | base/print_sets/HOW_TO_BUILD_2_motor_side.pdf page 5 | From the moment the draw begins the |
 | `L7_s` | Red page: First make it safe | base/print_sets/HOW_TO_BUILD_2_motor_side.pdf page 5 | From the moment the draw begins the |
-|  |  | docs/safety/TEST_DAY_CARD_MOTOR.md:30 | Before you walk up: STOP, yellow plug out, sled seen at the FRONT. |
+|  |  | docs/safety/TEST_DAY_CARD_MOTOR.md:28 | Now look from 3 m behind: is the sled at the FRONT? |
 |  |  | docs/safety/TEST_DAY_CARD_MOTOR.md:9 | Nothing happens? Nobody moves for 2 minutes. |
 |  |  | docs/safety/TEST_DAY_CARD_MOTOR.md:24 | stay behind for 10 more seconds |
-| `L7_f` | Question: Is the sled at the front? | docs/safety/TEST_DAY_CARD_MOTOR.md:28 | Sled not at the front: it is still loaded. |
+| `L7_f` | Question: Is the sled at the front? | docs/safety/TEST_DAY_CARD_MOTOR.md:29 | Not at the front: it is still loaded. |
 | `L7_o` | Red page: Springs off, before any hand goes in | firmware/base/BENCH_TEST.md:154 | carriage at the front, battery out, springs off |
 |  |  | base/print_sets/HOW_TO_BUILD_2_motor_side.pdf page 11 | 1 screw from above at each end, pull both pins out to the side |
 |  |  | base/print_sets/BOOK_3_springs_and_shots.pdf page 2 | Springs go on and come off only with the sled at the FRONT. |
 | `L8` | Question: Are any springs on the launcher now? | base/print_sets/HOW_TO_BUILD_2_motor_side.pdf page 5 | From the moment the draw begins the |
 | `L8_s` | Red page: First make it safe | base/print_sets/HOW_TO_BUILD_2_motor_side.pdf page 5 | From the moment the draw begins the |
-|  |  | docs/safety/TEST_DAY_CARD_MOTOR.md:30 | Before you walk up: STOP, yellow plug out, sled seen at the FRONT. |
+|  |  | docs/safety/TEST_DAY_CARD_MOTOR.md:28 | Now look from 3 m behind: is the sled at the FRONT? |
 |  |  | docs/safety/TEST_DAY_CARD_MOTOR.md:9 | Nothing happens? Nobody moves for 2 minutes. |
 |  |  | docs/safety/TEST_DAY_CARD_MOTOR.md:24 | stay behind for 10 more seconds |
-| `L8_f` | Question: Is the sled at the front? | docs/safety/TEST_DAY_CARD_MOTOR.md:28 | Sled not at the front: it is still loaded. |
+| `L8_f` | Question: Is the sled at the front? | docs/safety/TEST_DAY_CARD_MOTOR.md:29 | Not at the front: it is still loaded. |
 | `L8_o` | Red page: Springs off, before any hand goes in | firmware/base/BENCH_TEST.md:154 | carriage at the front, battery out, springs off |
 |  |  | base/print_sets/HOW_TO_BUILD_2_motor_side.pdf page 11 | 1 screw from above at each end, pull both pins out to the side |
 |  |  | base/print_sets/BOOK_3_springs_and_shots.pdf page 2 | Springs go on and come off only with the sled at the FRONT. |
 | `L9` | Question: Are any springs on the launcher now? | base/print_sets/HOW_TO_BUILD_2_motor_side.pdf page 5 | From the moment the draw begins the |
 | `L9_s` | Red page: First make it safe | base/print_sets/HOW_TO_BUILD_2_motor_side.pdf page 5 | From the moment the draw begins the |
-|  |  | docs/safety/TEST_DAY_CARD_MOTOR.md:30 | Before you walk up: STOP, yellow plug out, sled seen at the FRONT. |
+|  |  | docs/safety/TEST_DAY_CARD_MOTOR.md:28 | Now look from 3 m behind: is the sled at the FRONT? |
 |  |  | docs/safety/TEST_DAY_CARD_MOTOR.md:9 | Nothing happens? Nobody moves for 2 minutes. |
 |  |  | docs/safety/TEST_DAY_CARD_MOTOR.md:24 | stay behind for 10 more seconds |
-| `L9_f` | Question: Is the sled at the front? | docs/safety/TEST_DAY_CARD_MOTOR.md:28 | Sled not at the front: it is still loaded. |
+| `L9_f` | Question: Is the sled at the front? | docs/safety/TEST_DAY_CARD_MOTOR.md:29 | Not at the front: it is still loaded. |
 | `L9_o` | Red page: Springs off, before any hand goes in | firmware/base/BENCH_TEST.md:154 | carriage at the front, battery out, springs off |
 |  |  | base/print_sets/HOW_TO_BUILD_2_motor_side.pdf page 11 | 1 screw from above at each end, pull both pins out to the side |
 |  |  | base/print_sets/BOOK_3_springs_and_shots.pdf page 2 | Springs go on and come off only with the sled at the FRONT. |
 | `L10` | Question: Are any springs on the launcher now? | base/print_sets/HOW_TO_BUILD_2_motor_side.pdf page 5 | From the moment the draw begins the |
 | `L10_s` | Red page: First make it safe | base/print_sets/HOW_TO_BUILD_2_motor_side.pdf page 5 | From the moment the draw begins the |
-|  |  | docs/safety/TEST_DAY_CARD_MOTOR.md:30 | Before you walk up: STOP, yellow plug out, sled seen at the FRONT. |
+|  |  | docs/safety/TEST_DAY_CARD_MOTOR.md:28 | Now look from 3 m behind: is the sled at the FRONT? |
 |  |  | docs/safety/TEST_DAY_CARD_MOTOR.md:9 | Nothing happens? Nobody moves for 2 minutes. |
 |  |  | docs/safety/TEST_DAY_CARD_MOTOR.md:24 | stay behind for 10 more seconds |
-| `L10_f` | Question: Is the sled at the front? | docs/safety/TEST_DAY_CARD_MOTOR.md:28 | Sled not at the front: it is still loaded. |
+| `L10_f` | Question: Is the sled at the front? | docs/safety/TEST_DAY_CARD_MOTOR.md:29 | Not at the front: it is still loaded. |
 | `L10_o` | Red page: Springs off, before any hand goes in | firmware/base/BENCH_TEST.md:154 | carriage at the front, battery out, springs off |
 |  |  | base/print_sets/HOW_TO_BUILD_2_motor_side.pdf page 11 | 1 screw from above at each end, pull both pins out to the side |
 |  |  | base/print_sets/BOOK_3_springs_and_shots.pdf page 2 | Springs go on and come off only with the sled at the FRONT. |
 | `L11` | Question: Are any springs on the launcher now? | base/print_sets/HOW_TO_BUILD_2_motor_side.pdf page 5 | From the moment the draw begins the |
 | `L11_s` | Red page: First make it safe | base/print_sets/HOW_TO_BUILD_2_motor_side.pdf page 5 | From the moment the draw begins the |
-|  |  | docs/safety/TEST_DAY_CARD_MOTOR.md:30 | Before you walk up: STOP, yellow plug out, sled seen at the FRONT. |
+|  |  | docs/safety/TEST_DAY_CARD_MOTOR.md:28 | Now look from 3 m behind: is the sled at the FRONT? |
 |  |  | docs/safety/TEST_DAY_CARD_MOTOR.md:9 | Nothing happens? Nobody moves for 2 minutes. |
 |  |  | docs/safety/TEST_DAY_CARD_MOTOR.md:24 | stay behind for 10 more seconds |
-| `L11_f` | Question: Is the sled at the front? | docs/safety/TEST_DAY_CARD_MOTOR.md:28 | Sled not at the front: it is still loaded. |
+| `L11_f` | Question: Is the sled at the front? | docs/safety/TEST_DAY_CARD_MOTOR.md:29 | Not at the front: it is still loaded. |
 | `L11_o` | Red page: Springs off, before any hand goes in | firmware/base/BENCH_TEST.md:154 | carriage at the front, battery out, springs off |
 |  |  | base/print_sets/HOW_TO_BUILD_2_motor_side.pdf page 11 | 1 screw from above at each end, pull both pins out to the side |
 |  |  | base/print_sets/BOOK_3_springs_and_shots.pdf page 2 | Springs go on and come off only with the sled at the FRONT. |
 | `L12` | Question: Are any springs on the launcher now? | base/print_sets/HOW_TO_BUILD_2_motor_side.pdf page 5 | From the moment the draw begins the |
 | `L12_s` | Red page: First make it safe | base/print_sets/HOW_TO_BUILD_2_motor_side.pdf page 5 | From the moment the draw begins the |
-|  |  | docs/safety/TEST_DAY_CARD_MOTOR.md:30 | Before you walk up: STOP, yellow plug out, sled seen at the FRONT. |
+|  |  | docs/safety/TEST_DAY_CARD_MOTOR.md:28 | Now look from 3 m behind: is the sled at the FRONT? |
 |  |  | docs/safety/TEST_DAY_CARD_MOTOR.md:9 | Nothing happens? Nobody moves for 2 minutes. |
 |  |  | docs/safety/TEST_DAY_CARD_MOTOR.md:24 | stay behind for 10 more seconds |
-| `L12_f` | Question: Is the sled at the front? | docs/safety/TEST_DAY_CARD_MOTOR.md:28 | Sled not at the front: it is still loaded. |
+| `L12_f` | Question: Is the sled at the front? | docs/safety/TEST_DAY_CARD_MOTOR.md:29 | Not at the front: it is still loaded. |
 | `L12_o` | Red page: Springs off, before any hand goes in | firmware/base/BENCH_TEST.md:154 | carriage at the front, battery out, springs off |
 |  |  | base/print_sets/HOW_TO_BUILD_2_motor_side.pdf page 11 | 1 screw from above at each end, pull both pins out to the side |
 |  |  | base/print_sets/BOOK_3_springs_and_shots.pdf page 2 | Springs go on and come off only with the sled at the FRONT. |
 | `L13` | Question: Are any springs on the launcher now? | base/print_sets/HOW_TO_BUILD_2_motor_side.pdf page 5 | From the moment the draw begins the |
 | `L13_s` | Red page: First make it safe | base/print_sets/HOW_TO_BUILD_2_motor_side.pdf page 5 | From the moment the draw begins the |
-|  |  | docs/safety/TEST_DAY_CARD_MOTOR.md:30 | Before you walk up: STOP, yellow plug out, sled seen at the FRONT. |
+|  |  | docs/safety/TEST_DAY_CARD_MOTOR.md:28 | Now look from 3 m behind: is the sled at the FRONT? |
 |  |  | docs/safety/TEST_DAY_CARD_MOTOR.md:9 | Nothing happens? Nobody moves for 2 minutes. |
 |  |  | docs/safety/TEST_DAY_CARD_MOTOR.md:24 | stay behind for 10 more seconds |
-| `L13_f` | Question: Is the sled at the front? | docs/safety/TEST_DAY_CARD_MOTOR.md:28 | Sled not at the front: it is still loaded. |
+| `L13_f` | Question: Is the sled at the front? | docs/safety/TEST_DAY_CARD_MOTOR.md:29 | Not at the front: it is still loaded. |
 | `L14` | Question: Are any springs on the launcher now? | base/print_sets/HOW_TO_BUILD_2_motor_side.pdf page 5 | From the moment the draw begins the |
 | `L14_s` | Red page: First make it safe | base/print_sets/HOW_TO_BUILD_2_motor_side.pdf page 5 | From the moment the draw begins the |
-|  |  | docs/safety/TEST_DAY_CARD_MOTOR.md:30 | Before you walk up: STOP, yellow plug out, sled seen at the FRONT. |
+|  |  | docs/safety/TEST_DAY_CARD_MOTOR.md:28 | Now look from 3 m behind: is the sled at the FRONT? |
 |  |  | docs/safety/TEST_DAY_CARD_MOTOR.md:9 | Nothing happens? Nobody moves for 2 minutes. |
 |  |  | docs/safety/TEST_DAY_CARD_MOTOR.md:24 | stay behind for 10 more seconds |
-| `L14_f` | Question: Is the sled at the front? | docs/safety/TEST_DAY_CARD_MOTOR.md:28 | Sled not at the front: it is still loaded. |
+| `L14_f` | Question: Is the sled at the front? | docs/safety/TEST_DAY_CARD_MOTOR.md:29 | Not at the front: it is still loaded. |
 | `L15` | Question: Are any springs on the launcher now? | base/print_sets/HOW_TO_BUILD_2_motor_side.pdf page 5 | From the moment the draw begins the |
 | `L15_s` | Red page: First make it safe | base/print_sets/HOW_TO_BUILD_2_motor_side.pdf page 5 | From the moment the draw begins the |
-|  |  | docs/safety/TEST_DAY_CARD_MOTOR.md:30 | Before you walk up: STOP, yellow plug out, sled seen at the FRONT. |
+|  |  | docs/safety/TEST_DAY_CARD_MOTOR.md:28 | Now look from 3 m behind: is the sled at the FRONT? |
 |  |  | docs/safety/TEST_DAY_CARD_MOTOR.md:9 | Nothing happens? Nobody moves for 2 minutes. |
 |  |  | docs/safety/TEST_DAY_CARD_MOTOR.md:24 | stay behind for 10 more seconds |
-| `L15_f` | Question: Is the sled at the front? | docs/safety/TEST_DAY_CARD_MOTOR.md:28 | Sled not at the front: it is still loaded. |
+| `L15_f` | Question: Is the sled at the front? | docs/safety/TEST_DAY_CARD_MOTOR.md:29 | Not at the front: it is still loaded. |
 | `L15_o` | Red page: Springs off, before any hand goes in | firmware/base/BENCH_TEST.md:154 | carriage at the front, battery out, springs off |
 |  |  | base/print_sets/HOW_TO_BUILD_2_motor_side.pdf page 11 | 1 screw from above at each end, pull both pins out to the side |
 |  |  | base/print_sets/BOOK_3_springs_and_shots.pdf page 2 | Springs go on and come off only with the sled at the FRONT. |
@@ -856,7 +899,7 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 |  |  | base/stages/4_launcher/img/4_launcher.md:58 | round nose first, teeth down |
 | `le_s` | Red page: STOP. Nobody goes near | docs/safety/EMERGENCY_CARD.md:15 | Everybody back, behind the launcher, at once. |
 |  |  | docs/build/src/02_safety.md:43 | a wrong setting or a worn part could let go early |
-| `le1` | Question: Is the sled at the front now? | docs/safety/TEST_DAY_CARD_MOTOR.md:28 | Sled not at the front: it is still loaded. |
+| `le1` | Question: Is the sled at the front now? | docs/safety/TEST_DAY_CARD_MOTOR.md:29 | Not at the front: it is still loaded. |
 | `le2` | Red page: Springs off now | base/print_sets/HOW_TO_BUILD_2_motor_side.pdf page 11 | 1 screw from above at each end, pull both pins out to the side |
 |  |  | base/print_sets/BOOK_3_springs_and_shots.pdf page 2 | Springs go on and come off only with the sled at the FRONT. |
 | `le3` | Question: Did you turn it by hand, with the crank? | base/print_sets/BOOK_3_springs_and_shots.pdf page 5 | The fourth push ends close to the first line, and in the |
@@ -927,7 +970,7 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 | `ws2y` | Answer: Stop. No more load on this winch | base/stages/3_winch_by_hand/img/3_winch_by_hand.md:63 | No cracking, no jumping teeth |
 |  |  | base/print_sets/BOOK_1_launcher_by_hand.pdf page 7 | The shaft must turn freely past it |
 | `ws2n` | Answer: Look at the screws and the bits of filament | base/print_sets/HOW_TO_BUILD_2_motor_side.pdf page 6 | 1 screw from the side through its hub into the shaft |
-|  |  | testkit/protocols/T6_winch.md:21 | Not more than 2 kg. |
+|  |  | testkit/protocols/T6_winch.md:22 | Not more than 2 kg. |
 | `wl1` | Question: Pull at the free rope. Does it come off with almost no force? | base/stages/3_winch_by_hand/img/3_winch_by_hand.md:51 | The drum runs too easily: write it down |
 |  |  | base/stages/3_winch_by_hand/img/3_winch_by_hand.md:50 | pull the line off, slowly |
 | `wl1y` | Answer: The soft finger does not brake the drum | docs/build/src/13_troubleshooting.md:34 | the drum's rubbing finger has no grip |
@@ -961,8 +1004,8 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 |  |  | base/print_sets/BOOK_3_springs_and_shots.pdf page 5 | measure from the front edge of the deck to where |
 | `ld1n` | Answer: This is in the range | base/print_sets/BOOK_3_springs_and_shots.pdf page 6 | Passed when every shot is in the range of the table |
 |  |  | branch helper/brief: NUMBERS.md:44 | Replaces every older throw, speed and energy number |
-| `ld2` | Question: Too short? | docs/safety/TEST_DAY_CARD_MOTOR.md:29 | Outside the table of the building sheet: stop. |
-| `ld2n` | Answer: Stop. The springs are stronger than we think | docs/safety/TEST_DAY_CARD_MOTOR.md:29 | Outside the table of the building sheet: stop. |
+| `ld2` | Question: Too short? | docs/safety/TEST_DAY_CARD_MOTOR.md:30 | Outside the table of the building sheet: stop. |
+| `ld2n` | Answer: Stop. The springs are stronger than we think | docs/safety/TEST_DAY_CARD_MOTOR.md:30 | Outside the table of the building sheet: stop. |
 |  |  | base/spec/DECISIONS.md:136 | 137 mm longer means the list is right, 101 mm means the old numbers were |
 | `ld3` | Answer: Something brakes the sled or the rope | base/stages/4_launcher/img/4_launcher.md:71 | it must slide down to the rear by its own weight |
 |  |  | docs/build/src/02_safety.md:53 | longer than the others is thrown away |
@@ -980,73 +1023,73 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 |  |  | docs/build/src/02_safety.md:56 | Never shoot an empty launcher with springs on. |
 | `B2` | Question: Are any springs on the launcher now? | base/print_sets/HOW_TO_BUILD_2_motor_side.pdf page 5 | From the moment the draw begins the |
 | `B2_s` | Red page: First make it safe | base/print_sets/HOW_TO_BUILD_2_motor_side.pdf page 5 | From the moment the draw begins the |
-|  |  | docs/safety/TEST_DAY_CARD_MOTOR.md:30 | Before you walk up: STOP, yellow plug out, sled seen at the FRONT. |
+|  |  | docs/safety/TEST_DAY_CARD_MOTOR.md:28 | Now look from 3 m behind: is the sled at the FRONT? |
 |  |  | docs/safety/TEST_DAY_CARD_MOTOR.md:9 | Nothing happens? Nobody moves for 2 minutes. |
 |  |  | docs/safety/TEST_DAY_CARD_MOTOR.md:24 | stay behind for 10 more seconds |
-| `B2_f` | Question: Is the sled at the front? | docs/safety/TEST_DAY_CARD_MOTOR.md:28 | Sled not at the front: it is still loaded. |
+| `B2_f` | Question: Is the sled at the front? | docs/safety/TEST_DAY_CARD_MOTOR.md:29 | Not at the front: it is still loaded. |
 | `B2_o` | Red page: Springs off, before any hand goes in | firmware/base/BENCH_TEST.md:154 | carriage at the front, battery out, springs off |
 |  |  | base/print_sets/HOW_TO_BUILD_2_motor_side.pdf page 11 | 1 screw from above at each end, pull both pins out to the side |
 |  |  | base/print_sets/BOOK_3_springs_and_shots.pdf page 2 | Springs go on and come off only with the sled at the FRONT. |
 | `B3` | Question: Are any springs on the launcher now? | base/print_sets/HOW_TO_BUILD_2_motor_side.pdf page 5 | From the moment the draw begins the |
 | `B3_s` | Red page: First make it safe | base/print_sets/HOW_TO_BUILD_2_motor_side.pdf page 5 | From the moment the draw begins the |
-|  |  | docs/safety/TEST_DAY_CARD_MOTOR.md:30 | Before you walk up: STOP, yellow plug out, sled seen at the FRONT. |
+|  |  | docs/safety/TEST_DAY_CARD_MOTOR.md:28 | Now look from 3 m behind: is the sled at the FRONT? |
 |  |  | docs/safety/TEST_DAY_CARD_MOTOR.md:9 | Nothing happens? Nobody moves for 2 minutes. |
 |  |  | docs/safety/TEST_DAY_CARD_MOTOR.md:24 | stay behind for 10 more seconds |
-| `B3_f` | Question: Is the sled at the front? | docs/safety/TEST_DAY_CARD_MOTOR.md:28 | Sled not at the front: it is still loaded. |
+| `B3_f` | Question: Is the sled at the front? | docs/safety/TEST_DAY_CARD_MOTOR.md:29 | Not at the front: it is still loaded. |
 | `B3_o` | Red page: Springs off, before any hand goes in | firmware/base/BENCH_TEST.md:154 | carriage at the front, battery out, springs off |
 |  |  | base/print_sets/HOW_TO_BUILD_2_motor_side.pdf page 11 | 1 screw from above at each end, pull both pins out to the side |
 |  |  | base/print_sets/BOOK_3_springs_and_shots.pdf page 2 | Springs go on and come off only with the sled at the FRONT. |
 | `B4` | Question: Are any springs on the launcher now? | base/print_sets/HOW_TO_BUILD_2_motor_side.pdf page 5 | From the moment the draw begins the |
 | `B4_s` | Red page: First make it safe | base/print_sets/HOW_TO_BUILD_2_motor_side.pdf page 5 | From the moment the draw begins the |
-|  |  | docs/safety/TEST_DAY_CARD_MOTOR.md:30 | Before you walk up: STOP, yellow plug out, sled seen at the FRONT. |
+|  |  | docs/safety/TEST_DAY_CARD_MOTOR.md:28 | Now look from 3 m behind: is the sled at the FRONT? |
 |  |  | docs/safety/TEST_DAY_CARD_MOTOR.md:9 | Nothing happens? Nobody moves for 2 minutes. |
 |  |  | docs/safety/TEST_DAY_CARD_MOTOR.md:24 | stay behind for 10 more seconds |
-| `B4_f` | Question: Is the sled at the front? | docs/safety/TEST_DAY_CARD_MOTOR.md:28 | Sled not at the front: it is still loaded. |
+| `B4_f` | Question: Is the sled at the front? | docs/safety/TEST_DAY_CARD_MOTOR.md:29 | Not at the front: it is still loaded. |
 | `B4_o` | Red page: Springs off, before any hand goes in | firmware/base/BENCH_TEST.md:154 | carriage at the front, battery out, springs off |
 |  |  | base/print_sets/HOW_TO_BUILD_2_motor_side.pdf page 11 | 1 screw from above at each end, pull both pins out to the side |
 |  |  | base/print_sets/BOOK_3_springs_and_shots.pdf page 2 | Springs go on and come off only with the sled at the FRONT. |
 | `B5` | Question: Are any springs on the launcher now? | base/print_sets/HOW_TO_BUILD_2_motor_side.pdf page 5 | From the moment the draw begins the |
 | `B5_s` | Red page: First make it safe | base/print_sets/HOW_TO_BUILD_2_motor_side.pdf page 5 | From the moment the draw begins the |
-|  |  | docs/safety/TEST_DAY_CARD_MOTOR.md:30 | Before you walk up: STOP, yellow plug out, sled seen at the FRONT. |
+|  |  | docs/safety/TEST_DAY_CARD_MOTOR.md:28 | Now look from 3 m behind: is the sled at the FRONT? |
 |  |  | docs/safety/TEST_DAY_CARD_MOTOR.md:9 | Nothing happens? Nobody moves for 2 minutes. |
 |  |  | docs/safety/TEST_DAY_CARD_MOTOR.md:24 | stay behind for 10 more seconds |
-| `B5_f` | Question: Is the sled at the front? | docs/safety/TEST_DAY_CARD_MOTOR.md:28 | Sled not at the front: it is still loaded. |
+| `B5_f` | Question: Is the sled at the front? | docs/safety/TEST_DAY_CARD_MOTOR.md:29 | Not at the front: it is still loaded. |
 | `B5_o` | Red page: Springs off, before any hand goes in | firmware/base/BENCH_TEST.md:154 | carriage at the front, battery out, springs off |
 |  |  | base/print_sets/HOW_TO_BUILD_2_motor_side.pdf page 11 | 1 screw from above at each end, pull both pins out to the side |
 |  |  | base/print_sets/BOOK_3_springs_and_shots.pdf page 2 | Springs go on and come off only with the sled at the FRONT. |
 | `B6` | Question: Are any springs on the launcher now? | base/print_sets/HOW_TO_BUILD_2_motor_side.pdf page 5 | From the moment the draw begins the |
 | `B6_s` | Red page: First make it safe | base/print_sets/HOW_TO_BUILD_2_motor_side.pdf page 5 | From the moment the draw begins the |
-|  |  | docs/safety/TEST_DAY_CARD_MOTOR.md:30 | Before you walk up: STOP, yellow plug out, sled seen at the FRONT. |
+|  |  | docs/safety/TEST_DAY_CARD_MOTOR.md:28 | Now look from 3 m behind: is the sled at the FRONT? |
 |  |  | docs/safety/TEST_DAY_CARD_MOTOR.md:9 | Nothing happens? Nobody moves for 2 minutes. |
 |  |  | docs/safety/TEST_DAY_CARD_MOTOR.md:24 | stay behind for 10 more seconds |
-| `B6_f` | Question: Is the sled at the front? | docs/safety/TEST_DAY_CARD_MOTOR.md:28 | Sled not at the front: it is still loaded. |
+| `B6_f` | Question: Is the sled at the front? | docs/safety/TEST_DAY_CARD_MOTOR.md:29 | Not at the front: it is still loaded. |
 | `B6_o` | Red page: Springs off, before any hand goes in | firmware/base/BENCH_TEST.md:154 | carriage at the front, battery out, springs off |
 |  |  | base/print_sets/HOW_TO_BUILD_2_motor_side.pdf page 11 | 1 screw from above at each end, pull both pins out to the side |
 |  |  | base/print_sets/BOOK_3_springs_and_shots.pdf page 2 | Springs go on and come off only with the sled at the FRONT. |
 | `B8` | Question: Are any springs on the launcher now? | base/print_sets/HOW_TO_BUILD_2_motor_side.pdf page 5 | From the moment the draw begins the |
 | `B8_s` | Red page: First make it safe | base/print_sets/HOW_TO_BUILD_2_motor_side.pdf page 5 | From the moment the draw begins the |
-|  |  | docs/safety/TEST_DAY_CARD_MOTOR.md:30 | Before you walk up: STOP, yellow plug out, sled seen at the FRONT. |
+|  |  | docs/safety/TEST_DAY_CARD_MOTOR.md:28 | Now look from 3 m behind: is the sled at the FRONT? |
 |  |  | docs/safety/TEST_DAY_CARD_MOTOR.md:9 | Nothing happens? Nobody moves for 2 minutes. |
 |  |  | docs/safety/TEST_DAY_CARD_MOTOR.md:24 | stay behind for 10 more seconds |
-| `B8_f` | Question: Is the sled at the front? | docs/safety/TEST_DAY_CARD_MOTOR.md:28 | Sled not at the front: it is still loaded. |
+| `B8_f` | Question: Is the sled at the front? | docs/safety/TEST_DAY_CARD_MOTOR.md:29 | Not at the front: it is still loaded. |
 | `B8_o` | Red page: Springs off, before any hand goes in | firmware/base/BENCH_TEST.md:154 | carriage at the front, battery out, springs off |
 |  |  | base/print_sets/HOW_TO_BUILD_2_motor_side.pdf page 11 | 1 screw from above at each end, pull both pins out to the side |
 |  |  | base/print_sets/BOOK_3_springs_and_shots.pdf page 2 | Springs go on and come off only with the sled at the FRONT. |
 | `B9` | Question: Are any springs on the launcher now? | base/print_sets/HOW_TO_BUILD_2_motor_side.pdf page 5 | From the moment the draw begins the |
 | `B9_s` | Red page: First make it safe | base/print_sets/HOW_TO_BUILD_2_motor_side.pdf page 5 | From the moment the draw begins the |
-|  |  | docs/safety/TEST_DAY_CARD_MOTOR.md:30 | Before you walk up: STOP, yellow plug out, sled seen at the FRONT. |
+|  |  | docs/safety/TEST_DAY_CARD_MOTOR.md:28 | Now look from 3 m behind: is the sled at the FRONT? |
 |  |  | docs/safety/TEST_DAY_CARD_MOTOR.md:9 | Nothing happens? Nobody moves for 2 minutes. |
 |  |  | docs/safety/TEST_DAY_CARD_MOTOR.md:24 | stay behind for 10 more seconds |
-| `B9_f` | Question: Is the sled at the front? | docs/safety/TEST_DAY_CARD_MOTOR.md:28 | Sled not at the front: it is still loaded. |
+| `B9_f` | Question: Is the sled at the front? | docs/safety/TEST_DAY_CARD_MOTOR.md:29 | Not at the front: it is still loaded. |
 | `B9_o` | Red page: Springs off, before any hand goes in | firmware/base/BENCH_TEST.md:154 | carriage at the front, battery out, springs off |
 |  |  | base/print_sets/HOW_TO_BUILD_2_motor_side.pdf page 11 | 1 screw from above at each end, pull both pins out to the side |
 |  |  | base/print_sets/BOOK_3_springs_and_shots.pdf page 2 | Springs go on and come off only with the sled at the FRONT. |
 | `B10` | Question: Are any springs on the launcher now? | base/print_sets/HOW_TO_BUILD_2_motor_side.pdf page 5 | From the moment the draw begins the |
 | `B10_s` | Red page: First make it safe | base/print_sets/HOW_TO_BUILD_2_motor_side.pdf page 5 | From the moment the draw begins the |
-|  |  | docs/safety/TEST_DAY_CARD_MOTOR.md:30 | Before you walk up: STOP, yellow plug out, sled seen at the FRONT. |
+|  |  | docs/safety/TEST_DAY_CARD_MOTOR.md:28 | Now look from 3 m behind: is the sled at the FRONT? |
 |  |  | docs/safety/TEST_DAY_CARD_MOTOR.md:9 | Nothing happens? Nobody moves for 2 minutes. |
 |  |  | docs/safety/TEST_DAY_CARD_MOTOR.md:24 | stay behind for 10 more seconds |
-| `B10_f` | Question: Is the sled at the front? | docs/safety/TEST_DAY_CARD_MOTOR.md:28 | Sled not at the front: it is still loaded. |
+| `B10_f` | Question: Is the sled at the front? | docs/safety/TEST_DAY_CARD_MOTOR.md:29 | Not at the front: it is still loaded. |
 | `B10_o` | Red page: Springs off, before any hand goes in | firmware/base/BENCH_TEST.md:154 | carriage at the front, battery out, springs off |
 |  |  | base/print_sets/HOW_TO_BUILD_2_motor_side.pdf page 11 | 1 screw from above at each end, pull both pins out to the side |
 |  |  | base/print_sets/BOOK_3_springs_and_shots.pdf page 2 | Springs go on and come off only with the sled at the FRONT. |
@@ -1144,64 +1187,64 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 |  |  | firmware/base/BENCH_TEST.md:71 | bend or clean the contact; the screws must part again by themselves |
 | `V2` | Question: Are any springs on the launcher now? | base/print_sets/HOW_TO_BUILD_2_motor_side.pdf page 5 | From the moment the draw begins the |
 | `V2_s` | Red page: First make it safe | base/print_sets/HOW_TO_BUILD_2_motor_side.pdf page 5 | From the moment the draw begins the |
-|  |  | docs/safety/TEST_DAY_CARD_MOTOR.md:30 | Before you walk up: STOP, yellow plug out, sled seen at the FRONT. |
+|  |  | docs/safety/TEST_DAY_CARD_MOTOR.md:28 | Now look from 3 m behind: is the sled at the FRONT? |
 |  |  | docs/safety/TEST_DAY_CARD_MOTOR.md:9 | Nothing happens? Nobody moves for 2 minutes. |
 |  |  | docs/safety/TEST_DAY_CARD_MOTOR.md:24 | stay behind for 10 more seconds |
-| `V2_f` | Question: Is the sled at the front? | docs/safety/TEST_DAY_CARD_MOTOR.md:28 | Sled not at the front: it is still loaded. |
+| `V2_f` | Question: Is the sled at the front? | docs/safety/TEST_DAY_CARD_MOTOR.md:29 | Not at the front: it is still loaded. |
 | `V2_o` | Red page: Springs off, before any hand goes in | firmware/base/BENCH_TEST.md:154 | carriage at the front, battery out, springs off |
 |  |  | base/print_sets/HOW_TO_BUILD_2_motor_side.pdf page 11 | 1 screw from above at each end, pull both pins out to the side |
 |  |  | base/print_sets/BOOK_3_springs_and_shots.pdf page 2 | Springs go on and come off only with the sled at the FRONT. |
 | `V3` | Question: Are any springs on the launcher now? | base/print_sets/HOW_TO_BUILD_2_motor_side.pdf page 5 | From the moment the draw begins the |
 | `V3_s` | Red page: First make it safe | base/print_sets/HOW_TO_BUILD_2_motor_side.pdf page 5 | From the moment the draw begins the |
-|  |  | docs/safety/TEST_DAY_CARD_MOTOR.md:30 | Before you walk up: STOP, yellow plug out, sled seen at the FRONT. |
+|  |  | docs/safety/TEST_DAY_CARD_MOTOR.md:28 | Now look from 3 m behind: is the sled at the FRONT? |
 |  |  | docs/safety/TEST_DAY_CARD_MOTOR.md:9 | Nothing happens? Nobody moves for 2 minutes. |
 |  |  | docs/safety/TEST_DAY_CARD_MOTOR.md:24 | stay behind for 10 more seconds |
-| `V3_f` | Question: Is the sled at the front? | docs/safety/TEST_DAY_CARD_MOTOR.md:28 | Sled not at the front: it is still loaded. |
+| `V3_f` | Question: Is the sled at the front? | docs/safety/TEST_DAY_CARD_MOTOR.md:29 | Not at the front: it is still loaded. |
 | `V3_o` | Red page: Springs off, before any hand goes in | firmware/base/BENCH_TEST.md:154 | carriage at the front, battery out, springs off |
 |  |  | base/print_sets/HOW_TO_BUILD_2_motor_side.pdf page 11 | 1 screw from above at each end, pull both pins out to the side |
 |  |  | base/print_sets/BOOK_3_springs_and_shots.pdf page 2 | Springs go on and come off only with the sled at the FRONT. |
 | `U3` | Question: Are any springs on the launcher now? | base/print_sets/HOW_TO_BUILD_2_motor_side.pdf page 5 | From the moment the draw begins the |
 | `U3_s` | Red page: First make it safe | base/print_sets/HOW_TO_BUILD_2_motor_side.pdf page 5 | From the moment the draw begins the |
-|  |  | docs/safety/TEST_DAY_CARD_MOTOR.md:30 | Before you walk up: STOP, yellow plug out, sled seen at the FRONT. |
+|  |  | docs/safety/TEST_DAY_CARD_MOTOR.md:28 | Now look from 3 m behind: is the sled at the FRONT? |
 |  |  | docs/safety/TEST_DAY_CARD_MOTOR.md:9 | Nothing happens? Nobody moves for 2 minutes. |
 |  |  | docs/safety/TEST_DAY_CARD_MOTOR.md:24 | stay behind for 10 more seconds |
-| `U3_f` | Question: Is the sled at the front? | docs/safety/TEST_DAY_CARD_MOTOR.md:28 | Sled not at the front: it is still loaded. |
+| `U3_f` | Question: Is the sled at the front? | docs/safety/TEST_DAY_CARD_MOTOR.md:29 | Not at the front: it is still loaded. |
 | `U3_o` | Red page: Springs off, before any hand goes in | firmware/base/BENCH_TEST.md:154 | carriage at the front, battery out, springs off |
 |  |  | base/print_sets/HOW_TO_BUILD_2_motor_side.pdf page 11 | 1 screw from above at each end, pull both pins out to the side |
 |  |  | base/print_sets/BOOK_3_springs_and_shots.pdf page 2 | Springs go on and come off only with the sled at the FRONT. |
 | `U4` | Question: Are any springs on the launcher now? | base/print_sets/HOW_TO_BUILD_2_motor_side.pdf page 5 | From the moment the draw begins the |
 | `U4_s` | Red page: First make it safe | base/print_sets/HOW_TO_BUILD_2_motor_side.pdf page 5 | From the moment the draw begins the |
-|  |  | docs/safety/TEST_DAY_CARD_MOTOR.md:30 | Before you walk up: STOP, yellow plug out, sled seen at the FRONT. |
+|  |  | docs/safety/TEST_DAY_CARD_MOTOR.md:28 | Now look from 3 m behind: is the sled at the FRONT? |
 |  |  | docs/safety/TEST_DAY_CARD_MOTOR.md:9 | Nothing happens? Nobody moves for 2 minutes. |
 |  |  | docs/safety/TEST_DAY_CARD_MOTOR.md:24 | stay behind for 10 more seconds |
-| `U4_f` | Question: Is the sled at the front? | docs/safety/TEST_DAY_CARD_MOTOR.md:28 | Sled not at the front: it is still loaded. |
+| `U4_f` | Question: Is the sled at the front? | docs/safety/TEST_DAY_CARD_MOTOR.md:29 | Not at the front: it is still loaded. |
 | `U4_o` | Red page: Springs off, before any hand goes in | firmware/base/BENCH_TEST.md:154 | carriage at the front, battery out, springs off |
 |  |  | base/print_sets/HOW_TO_BUILD_2_motor_side.pdf page 11 | 1 screw from above at each end, pull both pins out to the side |
 |  |  | base/print_sets/BOOK_3_springs_and_shots.pdf page 2 | Springs go on and come off only with the sled at the FRONT. |
 | `U5` | Question: Are any springs on the launcher now? | base/print_sets/HOW_TO_BUILD_2_motor_side.pdf page 5 | From the moment the draw begins the |
 | `U5_s` | Red page: First make it safe | base/print_sets/HOW_TO_BUILD_2_motor_side.pdf page 5 | From the moment the draw begins the |
-|  |  | docs/safety/TEST_DAY_CARD_MOTOR.md:30 | Before you walk up: STOP, yellow plug out, sled seen at the FRONT. |
+|  |  | docs/safety/TEST_DAY_CARD_MOTOR.md:28 | Now look from 3 m behind: is the sled at the FRONT? |
 |  |  | docs/safety/TEST_DAY_CARD_MOTOR.md:9 | Nothing happens? Nobody moves for 2 minutes. |
 |  |  | docs/safety/TEST_DAY_CARD_MOTOR.md:24 | stay behind for 10 more seconds |
-| `U5_f` | Question: Is the sled at the front? | docs/safety/TEST_DAY_CARD_MOTOR.md:28 | Sled not at the front: it is still loaded. |
+| `U5_f` | Question: Is the sled at the front? | docs/safety/TEST_DAY_CARD_MOTOR.md:29 | Not at the front: it is still loaded. |
 | `U5_o` | Red page: Springs off, before any hand goes in | firmware/base/BENCH_TEST.md:154 | carriage at the front, battery out, springs off |
 |  |  | base/print_sets/HOW_TO_BUILD_2_motor_side.pdf page 11 | 1 screw from above at each end, pull both pins out to the side |
 |  |  | base/print_sets/BOOK_3_springs_and_shots.pdf page 2 | Springs go on and come off only with the sled at the FRONT. |
 | `v_seat_s` | Red page: Nobody goes near. Look first | base/print_sets/HOW_TO_BUILD_2_motor_side.pdf page 5 | From the moment the draw begins the |
-|  |  | docs/safety/TEST_DAY_CARD_MOTOR.md:30 | Before you walk up: STOP, yellow plug out, sled seen at the FRONT. |
-| `v_seat_sf` | Question: Is the sled at the front? | docs/safety/TEST_DAY_CARD_MOTOR.md:28 | Sled not at the front: it is still loaded. |
+|  |  | docs/safety/TEST_DAY_CARD_MOTOR.md:28 | Now look from 3 m behind: is the sled at the FRONT? |
+| `v_seat_sf` | Question: Is the sled at the front? | docs/safety/TEST_DAY_CARD_MOTOR.md:29 | Not at the front: it is still loaded. |
 | `v_ready_s` | Red page: Nobody goes near. Look first | base/print_sets/HOW_TO_BUILD_2_motor_side.pdf page 5 | From the moment the draw begins the |
-|  |  | docs/safety/TEST_DAY_CARD_MOTOR.md:30 | Before you walk up: STOP, yellow plug out, sled seen at the FRONT. |
-| `v_ready_sf` | Question: Is the sled at the front? | docs/safety/TEST_DAY_CARD_MOTOR.md:28 | Sled not at the front: it is still loaded. |
+|  |  | docs/safety/TEST_DAY_CARD_MOTOR.md:28 | Now look from 3 m behind: is the sled at the FRONT? |
+| `v_ready_sf` | Question: Is the sled at the front? | docs/safety/TEST_DAY_CARD_MOTOR.md:29 | Not at the front: it is still loaded. |
 | `v_sw_s` | Red page: Nobody goes near. Look first | base/print_sets/HOW_TO_BUILD_2_motor_side.pdf page 5 | From the moment the draw begins the |
-|  |  | docs/safety/TEST_DAY_CARD_MOTOR.md:30 | Before you walk up: STOP, yellow plug out, sled seen at the FRONT. |
-| `v_sw_sf` | Question: Is the sled at the front? | docs/safety/TEST_DAY_CARD_MOTOR.md:28 | Sled not at the front: it is still loaded. |
+|  |  | docs/safety/TEST_DAY_CARD_MOTOR.md:28 | Now look from 3 m behind: is the sled at the FRONT? |
+| `v_sw_sf` | Question: Is the sled at the front? | docs/safety/TEST_DAY_CARD_MOTOR.md:29 | Not at the front: it is still loaded. |
 | `u_ns_s` | Red page: Nobody goes near. Look first | base/print_sets/HOW_TO_BUILD_2_motor_side.pdf page 5 | From the moment the draw begins the |
-|  |  | docs/safety/TEST_DAY_CARD_MOTOR.md:30 | Before you walk up: STOP, yellow plug out, sled seen at the FRONT. |
-| `u_ns_sf` | Question: Is the sled at the front? | docs/safety/TEST_DAY_CARD_MOTOR.md:28 | Sled not at the front: it is still loaded. |
+|  |  | docs/safety/TEST_DAY_CARD_MOTOR.md:28 | Now look from 3 m behind: is the sled at the FRONT? |
+| `u_ns_sf` | Question: Is the sled at the front? | docs/safety/TEST_DAY_CARD_MOTOR.md:29 | Not at the front: it is still loaded. |
 | `u_line_s` | Red page: Nobody goes near. Look first | base/print_sets/HOW_TO_BUILD_2_motor_side.pdf page 5 | From the moment the draw begins the |
-|  |  | docs/safety/TEST_DAY_CARD_MOTOR.md:30 | Before you walk up: STOP, yellow plug out, sled seen at the FRONT. |
-| `u_line_sf` | Question: Is the sled at the front? | docs/safety/TEST_DAY_CARD_MOTOR.md:28 | Sled not at the front: it is still loaded. |
+|  |  | docs/safety/TEST_DAY_CARD_MOTOR.md:28 | Now look from 3 m behind: is the sled at the FRONT? |
+| `u_line_sf` | Question: Is the sled at the front? | docs/safety/TEST_DAY_CARD_MOTOR.md:29 | Not at the front: it is still loaded. |
 | `v_seat` | Question: Does the dart lie right home in the launcher? | docs/build/src/13_troubleshooting.md:27 | push the dart right home, look for `S` in `sw` |
 | `v_seatn` | Answer: Push the dart home | docs/build/src/13_troubleshooting.md:27 | Only with rubber bands instead of springs may the launcher stay empty |
 |  |  | docs/build/src/13_troubleshooting.md:28 | An empty shot would break the bumpers at the front |
@@ -1304,11 +1347,11 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 |  |  | firmware/dart/BENCH_TEST.md:249 | drags the dart out of its holes instead |
 |  |  | testkit/protocols/T1_drill_bite.md:47 | 5 misses in a row at 300 g in a dug bed: keep the film. |
 | `gbt0` | Answer: One drill, your fingers, a kitchen scale | docs/next_version/drill_bite/BITE_TEST.md:11 | **two = turn right, one = turn left**, seen from the thick end |
-|  |  | docs/next_version/drill_bite/BITE_TEST.md:42 | Never push harder than 1 kg. Not where cables or pipes lie. |
+|  |  | docs/next_version/drill_bite/BITE_TEST.md:40 | Never push harder than 1 kg. Not where cables or pipes lie. |
 |  |  | docs/next_version/drill_bite/BITE_TEST.md:15 | turn slowly, always with the same push, **up to 40 turns** |
 | `gbt1` | Answer: Yes: the drill pulls itself in | docs/report/after_the_drill_test/PLAN_YES.md:5 | **This is your plan if** at **150 g on ordinary ground** at least 2 of 3 tries were a yes |
 | `gbt2` | Answer: Half: the thread works, the push is missing | docs/report/after_the_drill_test/PLAN_HALF.md:7 | The thread works, the push is missing. The dart can give about 160 g on each drill (calculated). |
-|  |  | docs/report/after_the_drill_test/PLAN_HALF.md:13 | `DRILL_ENDS_1_with_knob_PLA.3mf` |
+|  |  | docs/report/after_the_drill_test/PLAN_HALF.md:13 | **four drill ends:** `DRILL_ENDS_1_with_knob_PLA.3mf` |
 | `gbt3` | Answer: No: do not believe it yet | docs/report/after_the_drill_test/PLAN_NO.md:5 | right way round (two dents: right, one dent: left)? Point not broken? Then the other drill, in a second place. |
 |  |  | docs/report/after_the_drill_test/PLAN_NO.md:7 | **So the dart as it is cannot anchor here.** |
 | `gb5` | Question: Did a drill hit a stone, a root or an old hole? | firmware/dart/kedge_dart/kedge_logic.h:1126 | auto: drills stalled (stone?), pods carry on |
@@ -1316,6 +1359,13 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 |  |  | testkit/protocols/T1_drill_bite.md:37 | The same hole again. |
 | `gb6` | Answer: Measure how deep they are | testkit/protocols/T1_drill_bite.md:27 | both drills 40 mm deep, tail flat, both arms down on their stops |
 |  |  | firmware/dart/FAILURE_MODES.md:21 | `depth_limited` (so they can still come out) |
+| `ga1` | Question: Does the page show a warning, or is the tail up in the air? | docs/test_runs/HARD_GROUND.md:9 | It never ends in a fault and never says "not anchored". |
+|  |  | docs/test_runs/HARD_GROUND.md:10 | It usually adds the warning `tail_up`. |
+| `ga2` | Question: Are both drills at least 40 mm in the ground? | docs/test_runs/HARD_GROUND.md:61 | If the tips skate sideways, the tail is not lifted. Then nothing warns. |
+|  |  | testkit/protocols/T1_drill_bite.md:27 | both drills 40 mm deep, tail flat, both arms down on their stops |
+| `ga1y` | Answer: It is not in the ground. Do not pull again | docs/test_runs/HARD_GROUND.md:81 | In three others (3 to 4 N) Retry simply dragged the dart home. |
+|  |  | docs/test_runs/HARD_GROUND.md:20 | In all four cases where the arms stopped early, the student chose "Pull gently". |
+|  |  | docs/test_runs/HARD_GROUND.md:21 | The real pull in the model was 0.0 N. |
 | `gs_1` | Question: Were both arms all the way down, before you pulled? | kedge/DART_PULLTEST.md:82 | are they all the way down, resting on their printed stops? |
 | `gs2_` | Question: Did it hold about this much before it slipped? | kedge/DART_PULLTEST.md:43 | \| Freshly dug garden bed \| 10 to 28 N \| 1.0 to 2.9 kg \| |
 |  |  | kedge/DART_PULLTEST.md:44 | \| Settled, moist garden soil \| 20 to 60 N \| 2 to 6 kg \| |
@@ -1352,19 +1402,194 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 | `gl3` | Question: Is the page still there? | firmware/dart/FAILURE_MODES.md:53 | `/release` always works |
 | `g_dig` | Answer: Dig it out | firmware/dart/FAILURE_MODES.md:22 | one more `/release`, then dig it out |
 |  |  | docs/build/src/02_safety.md:72 | Hold the dart by the body, never near an arm or the leg. |
-| `gt_s` | Red page: STOP. Hold the rover | docs/rover/MOUNTING_SHEET.pdf page 1 | Rear wheels lift: STOP, hold the rover, roll it forward by hand. |
+| `gt_s` | Red page: STOP. Hold the rover | docs/rover/MOUNTING_SHEET.pdf page 2 | Rear wheels lift: STOP, hold the rover, roll it forward by hand. |
 |  |  | jetson/README.md:633 | The line stays tight then |
-| `gt1` | Question: Did you do the tipping test? | docs/rover/MOUNTING_SHEET.pdf page 1 | Pull slowly until the rear wheels just lift. Read the scale. |
-| `gt1n` | Answer: Do it before the winch pulls again | docs/rover/MOUNTING_SHEET.pdf page 1 | times and take the lowest |
-|  |  | docs/rover/MOUNTING_SHEET.pdf page 1 | The program doesn't notice tipping. |
+| `gt1` | Question: Did you do the tipping test? | docs/rover/MOUNTING_SHEET.pdf page 2 | Pull slowly until the rear wheels just lift. Read the scale. |
+| `gt1n` | Answer: Do it before the winch pulls again | docs/rover/MOUNTING_SHEET.pdf page 2 | times and take the lowest |
+|  |  | docs/rover/MOUNTING_SHEET.pdf page 2 | The program doesn't notice tipping. |
 |  |  | jetson/README.md:630 | scale in kg: times 10 |
-| `gt2` | Answer: Make it harder to tip | docs/rover/MOUNTING_SHEET.pdf page 1 | Let them reach 20 cm ahead of the front wheels |
+| `gt2` | Answer: Make it harder to tip | docs/rover/MOUNTING_SHEET.pdf page 2 | Let them reach 20 cm ahead of the front wheels |
 |  |  | branch helper/brief: NUMBERS.md:25 | launcher midway between the axles or up to 3 cm behind |
 |  |  | jetson/README.md:588 | not faster than the line |
 | `gr_s` | Red page: STOP. Nobody in line with the rope | docs/safety/EMERGENCY_CARD.md:19 | Never cut it: the dart is OUT there, and the rope flies back at you. |
 |  |  | docs/safety/TEST_DAY_CARD_MOTOR.md:32 | Stand 3 m to the side, glasses on, nobody below the rover. |
-| `gr1` | Question: Is it caught at the rover: wheel, corner, or beside the launcher's nose? | docs/rover/MOUNTING_SHEET.pdf page 1 | Rope runs straight ahead, at most 30 degrees to the side. |
-| `gr1y` | Answer: Free it, then turn the rover | docs/rover/MOUNTING_SHEET.pdf page 1 | Rope isn't under a wheel. All wires go out to the back or right. |
-|  |  | docs/safety/TEST_DAY_CARD_MOTOR.md:30 | Before you walk up: STOP, yellow plug out, sled seen at the FRONT. |
+| `gr1` | Question: Is it caught at the rover: wheel, corner, or beside the launcher's nose? | docs/rover/MOUNTING_SHEET.pdf page 2 | Rope runs straight ahead, at most 30 degrees to the side. |
+| `gr1y` | Answer: Free it, then turn the rover | docs/rover/MOUNTING_SHEET.pdf page 2 | Rope isn't under a wheel. All wires go out to the back or right. |
+|  |  | docs/safety/TEST_DAY_CARD_MOTOR.md:28 | Now look from 3 m behind: is the sled at the FRONT? |
 | `gr2` | Answer: Free it by hand | testkit/protocols/T2_pull_out.md:56 | a frayed rope: photo, repair, start the count again |
 |  |  | docs/safety/TEST_DAY_CARD_MOTOR.md:16 | The rope lies straight, nobody stands on it or in a loop. |
+| `sd_s` | Red page: Before the drill goes into the ground | docs/safety/SMALL_TESTS_CARD.md:5 | An adult knows what lies under the ground, or you do not dig there. |
+|  |  | docs/next_version/drill_bite/BITE_TEST.md:40 | the point is sharp, keep the other hand out of its way. Never push harder than 1 kg. |
+| `sp_s` | Red page: Cord slack first. Then ask | docs/safety/SMALL_TESTS_CARD.md:39 | Bring your face near only when the cord is slack. |
+|  |  | docs/safety/SMALL_TESTS_CARD.md:6 | Glasses on. Nobody in line with a tight cord. |
+|  |  | docs/safety/SMALL_TESTS_CARD.md:13 | **No nylon, no elastic:** |
+|  |  | docs/safety/SMALL_TESTS_CARD.md:37 | Hang a small towel over the middle of the cord |
+| `ss_s` | Red page: Cord slack first. Then ask | docs/next_version/test_days/SAND_DAY_PLAN.md:45 | **Glasses on, both. Nobody in line with the cord. Never wrap it round a hand. |
+|  |  | docs/safety/SMALL_TESTS_CARD.md:15 | before 10 or after 4 |
+|  |  | docs/safety/SMALL_TESTS_CARD.md:48 | **Confused, or cannot go on: 000** |
+| `sd_dir` | Answer: Look for the small dents on the thick end | docs/next_version/drill_bite/BITE_TEST.md:11 | **two = turn right, one = turn left**, seen from the thick end. No dents to find? Look at the thread, as in the picture. |
+|  |  | docs/next_version/drill_bite/plate/DRILL_ENDS_TEST.pdf page 1 | All drills here turn right, like a clock. |
+| `sd1` | Question: Do you turn it the right way? | docs/next_version/drill_bite/BITE_TEST.md:11 | **two = turn right, one = turn left**, seen from the thick end |
+| `sd2` | Question: Is the point whole and sharp? | docs/report/after_the_drill_test/PLAN_NO.md:5 | Point not broken? Then the other drill, in a second place. |
+| `sd3` | Question: Do you push along the drill, always with the same push? | docs/next_version/drill_bite/BITE_TEST.md:15 | Push along the drill and turn slowly, always with the same push |
+|  |  | docs/next_version/drill_bite/BITE_TEST.md:13 | Close your eyes and try again until you hit it. |
+| `sd3n` | Answer: Learn the push first | docs/next_version/drill_bite/BITE_TEST.md:13 | Press the point on it, upright, until it shows **150 g**. Then **300 g**, then **1 kg**. |
+|  |  | docs/next_version/drill_bite/BITE_TEST.md:15 | New spot for every try, 10 cm from the last one. |
+| `sd4` | Question: Is it still under 1 cm deep after 40 turns? | docs/next_version/drill_bite/BITE_TEST.md:19 | **NO** = still under **1 cm** after 40 turns. |
+| `sd4y` | Answer: This is a NO. A NO is a result | docs/next_version/drill_bite/BITE_TEST.md:15 | Write how deep the point is after **10, 20 and 40 turns** |
+|  |  | docs/next_version/drill_bite/BITE_TEST.md:3 | Two teams of sums disagree about the first 2 cm. You decide it. |
+| `sd4n` | Answer: It goes in a little. Write only the mm | docs/next_version/drill_bite/BITE_TEST.md:19 | **YES** = past **2 cm** and still going (then you may stop). |
+|  |  | docs/next_version/drill_bite/BITE_TEST.md:19 | Anything between: only write the mm. |
+| `sd_br` | Answer: Do not go on with a broken point | docs/report/after_the_drill_test/PLAN_NO.md:5 | Point not broken? Then the other drill, in a second place. |
+|  |  | docs/next_version/drill_bite/BITE_TEST.md:40 | Stone hit? Do that try again. |
+|  |  | docs/next_version/drill_bite/BITE_TEST.md:32 | Point broken? ____ |
+| `sd_cl` | Answer: Clean it before the next try | docs/next_version/test_days/REHEARSAL.md:36 | take out and clean 0.7 |
+|  |  | docs/next_version/drill_bite/BITE_TEST.md:32 | Date, moist or dry: |
+| `sp_t1` | Question: Is it a piece with a thread, a screw? | docs/next_version/anchor_tests/GARDEN_PULL_TEST.md:47 | **Sticks and screws.** Push a stick in by hand until it stands alone, upright. |
+| `sp_t1n` | Answer: A stick is not turned. It is hammered in | docs/next_version/anchor_tests/GARDEN_PULL_TEST.md:47 | Push a stick in by hand until it stands alone, upright. Then hammer it down to the ring mark, wood on top. |
+|  |  | docs/safety/SMALL_TESTS_CARD.md:40 | first taps gentle, nobody within an arm and a hammer |
+| `sp_t2` | Question: Do you turn it clockwise, without wobbling? | docs/next_version/anchor_tests/GARDEN_PULL_TEST.md:47 | Turn the screws clockwise with the screwdriver through the head, until a pencil just fits under the head (7 mm). Do not wobble or turn back. |
+| `sp_t2n` | Answer: New ground, and clockwise | docs/next_version/anchor_tests/GARDEN_PULL_TEST.md:47 | until a pencil just fits under the head (7 mm). Do not wobble or turn back. |
+|  |  | docs/next_version/anchor_tests/GARDEN_PULL_TEST.md:65 | Always **fresh ground**, 40 cm from any hole and footprint. |
+| `sp_t3` | Question: Does your thumb go several cm into this ground? | docs/next_version/anchor_tests/GARDEN_PULL_TEST.md:37 | \| Only a fingernail marks it, or it is full of stones \| do not test here \| |
+| `sp_t3n` | Answer: Do not test here | docs/next_version/anchor_tests/GARDEN_PULL_TEST.md:37 | \| Only a fingernail marks it, or it is full of stones \| do not test here \| |
+|  |  | docs/next_version/test_days/GARDEN_DAY.md:9 | **Water the ground** if it is dry: 10 litres a square metre |
+| `sp_t4` | Answer: Our papers have no answer for this one | docs/next_version/anchor_tests/GARDEN_PULL_TEST.md:72 | Stone or broken piece: do the **whole round** again in new ground, with a new round number. |
+| `sp_cord` | Answer: Loop into the groove, then the whole round again | docs/report/paper/ONE_MORNING.md:11 | Cord in the groove, scale flat on the board. Pull **level**, 1 cm every 2 seconds. |
+|  |  | docs/next_version/wheel_test/WHEEL_TEST_SHEET.pdf page 1 | Something went wrong (thread off, wheel hits the wall)? Do the whole round again. |
+|  |  | docs/next_version/anchor_tests/GARDEN_PULL_TEST.md:80 | when the cord frays |
+| `sp_o1` | Question: Was it all the way in, upright, in fresh ground? | docs/report/paper/ONE_MORNING.md:9 | New ground for every pull, 40 cm from every old hole and footprint. |
+|  |  | docs/report/paper/ONE_MORNING.md:10 | down to its ring |
+| `sp_o1n` | Answer: It sat badly. Do the whole round again | docs/next_version/anchor_tests/GARDEN_PULL_TEST.md:65 | Always **fresh ground**, 40 cm from any hole and footprint. |
+|  |  | docs/next_version/wheel_test/WHEEL_TEST_SHEET.pdf page 1 | Never leave a round out because you do not like it. |
+| `sp_o2` | Question: Is your number inside the range for your ground? | docs/next_version/anchor_tests/GARDEN_PULL_TEST.md:91 | \| **long screw** \| **0.4** (0.2 to 1.0) \| **2.1** (0.4 to 4.1) \| **2.0** (0.5 to 3.8) \| **6.1** (1.1 to 11) \| |
+|  |  | docs/next_version/anchor_tests/GARDEN_PULL_TEST.md:90 | \| **thick stick** \| **0.4** (0.2 to 1.0) \| **2.1** (0.6 to 4.1) \| **2.0** (0.7 to 3.8) \| **6.1** (1.5 to 11) \| |
+| `sp_o2y` | Answer: That is what we expect. Write it down | docs/report/paper/ONE_MORNING.md:13 | The number is the **highest one in the first 5 cm of way.** |
+|  |  | docs/next_version/anchor_tests/GARDEN_PULL_TEST.md:104 | In dry sand the two small pieces are too weak for most luggage scales. Leave them out there. |
+| `sp_o2n` | Answer: Perhaps our sums are wrong. That is a good result | docs/next_version/anchor_tests/GARDEN_PULL_TEST.md:3 | Proving them wrong is a good result too. |
+|  |  | docs/next_version/anchor_tests/GARDEN_PULL_TEST.md:124 | Do not change the prediction afterwards. |
+|  |  | docs/next_version/anchor_tests/GARDEN_PULL_TEST.md:126 | Fewer than 5 rounds: no verdict. |
+| `sp_wh` | Answer: Cord slack. This piece is finished | docs/safety/SMALL_TESTS_CARD.md:46 | **White plastic, a crack, a fraying cord, a strange sound:** cord slack, write down the kilos. |
+|  |  | docs/next_version/test_days/GARDEN_DAY.md:44 | when a piece breaks and no spare is left |
+|  |  | docs/next_version/anchor_tests/GARDEN_PULL_TEST.md:19 | The number on each piece is where you **stop pulling** |
+| `sp_j1` | Question: Hang up a bottle and lift it a little. Does the number fall again? | docs/next_version/test_days/GARDEN_DAY.md:12 | The number must fall again. It stays? Switch the hold function off. |
+|  |  | docs/next_version/anchor_tests/GARDEN_PULL_TEST.md:26 | hang up 2 litres of water in a bag, it should show about 2.0 kg |
+| `sp_j1n` | Answer: Switch the hold function off | docs/next_version/anchor_tests/GARDEN_PULL_TEST.md:61 | Take them from the film, the scale's hold function often locks too early. |
+|  |  | docs/next_version/anchor_tests/GARDEN_PULL_TEST.md:26 | Then lay the scale flat and set it to zero. |
+| `sp_j2` | Question: Do you pull slowly and evenly, one centimetre every two ticks? | docs/next_version/anchor_tests/GARDEN_PULL_TEST.md:59 | Slide the scale along the board, **one centimetre every two ticks**. For the ploughs one centimetre every tick. Never jerk. |
+| `sp_j2n` | Answer: Slower, with a ticking clock | docs/next_version/anchor_tests/GARDEN_PULL_TEST.md:59 | Turn on a ticking clock app (60 ticks a minute). |
+|  |  | docs/next_version/test_days/GARDEN_DAY.md:29 | Plays the film: can you read every number? |
+| `sp_j2y` | Answer: A little jumping is normal. Take the highest number | docs/next_version/anchor_tests/GARDEN_PULL_TEST.md:61 | the highest one in the first 5 cm of way, and the highest one between 60 and 120 cm |
+| `sp_st` | Question: Are you sure that it is a stone or a root? | docs/safety/SMALL_TESTS_CARD.md:47 | **You hit something that is not a stone:** let go |
+| `sp_sty` | Answer: Write stone. The whole round again | docs/next_version/anchor_tests/GARDEN_PULL_TEST.md:72 | Stone or broken piece: do the **whole round** again in new ground, with a new round number. |
+|  |  | docs/report/paper/ONE_MORNING.md:12 | Write "out", "limit", "stone" or "broke" at once. |
+| `sp_two` | Answer: The film decides, not the memory | docs/report/paper/ONE_MORNING.md:13 | Best: somebody at home who did not watch reads the films. |
+|  |  | docs/report/paper/PLAN.md:54 | The reader notes the highest number of each film. A second person reads every fifth one. |
+|  |  | docs/next_version/anchor_tests/GARDEN_PULL_TEST.md:61 | who reads the film must not know which one it is |
+| `sp_rain` | Answer: Stop the day. Rain makes a new soil | docs/next_version/anchor_tests/GARDEN_PULL_TEST.md:80 | Stop the day in a thunderstorm or when rain starts: that is a new soil. |
+|  |  | docs/next_version/anchor_tests/results/HOW_TO.md:22 | **Under 5 complete rounds there is no verdict** |
+|  |  | docs/next_version/test_days/GARDEN_DAY.md:44 | Fewer than 5 rounds: no result. |
+| `st_salt` | Answer: Stir it down to the bottom before every pull | docs/next_version/table_test/TABLE_TEST_SHEET.pdf page 1 | stir with the fork down to the bottom, smooth it with the ruler, do not press or shake |
+|  |  | docs/next_version/table_test/TABLE_TEST_SHEET.pdf page 1 | dry salt can stick together in damp air |
+|  |  | docs/next_version/table_test/TABLE_TEST_SHEET.pdf page 1 | Dry sand: guesses times 1.2. Sugar: times 0.77. |
+|  |  | docs/next_version/table_test/TABLE_TEST.md:21 | small piece can look too strong |
+| `st_cart` | Question: Does it roll well on the bare table, with less than 15 g in the cup? | docs/next_version/wheel_test/WHEEL_TEST_SHEET.pdf page 1 | It must roll with less than 15 g. More: loosen the screws. |
+|  |  | docs/next_version/wheel_test/WHEEL_TEST_SHEET.pdf page 1 | Tape coins on the middle until the cart weighs 185 g |
+| `st_cartn` | Answer: Loosen the wheels, coins to the middle | docs/next_version/wheel_test/WHEEL_TEST_SHEET.pdf page 1 | until they just turn freely |
+|  |  | docs/next_version/wheel_test/WHEEL_TEST_SHEET.pdf page 1 | Blow the salt out of the wheels before the next pull. |
+|  |  | docs/next_version/wheel_test/WHEEL_TEST_SHEET.pdf page 1 | Tape coins on the middle until the cart weighs 185 g |
+| `st_carty` | Answer: Wiggle it down evenly, then the whole round again | docs/next_version/wheel_test/WHEEL_TEST_SHEET.pdf page 1 | Wiggle it down sideways until the salt reaches the middle of the screw holes. |
+|  |  | docs/next_version/wheel_test/WHEEL_TEST_SHEET.pdf page 1 | Stop when the cart has moved 4 cm or runs away. |
+|  |  | docs/next_version/wheel_test/WHEEL_TEST_SHEET.pdf page 1 | Something went wrong (thread off, wheel hits the wall)? Do the whole round again. |
+| `st_sc1` | Question: Did you start with its nose 5 mm in the salt? | docs/next_version/table_test/TABLE_TEST_SHEET.pdf page 1 | Scoops and plough: nose 5 mm in the salt, line end on the salt. |
+| `st_sc1n` | Answer: Set the nose 5 mm in | docs/next_version/table_test/TABLE_TEST_SHEET.pdf page 1 | nose 5 mm in the salt, line end on the salt |
+|  |  | docs/next_version/table_test/TABLE_TEST_SHEET.pdf page 1 | Pour salt slowly into the cup, a teaspoon each second. |
+| `st_sc2` | Question: Did you already try it with a small screw taped to its line end? | docs/next_version/table_test/TABLE_TEST_SHEET.pdf page 1 | Tape a small screw (0.6 g) to the line end and try 5 more |
+|  |  | docs/next_version/table_test/TABLE_TEST_SHEET.pdf page 1 | If it slides on top and never digs in, write S beside the number. |
+| `st_sc2n` | Answer: Too light to bite. Give it a small screw | docs/next_version/table_test/TABLE_TEST_SHEET.pdf page 1 | Too light to bite. Tape a small screw (0.6 g) to the line end and try 5 more |
+|  |  | docs/next_version/table_test/TABLE_TEST_SHEET.pdf page 1 | write S beside the number |
+| `st_sc3` | Answer: It still slides. This is an important result | docs/next_version/table_test/TABLE_TEST_SHEET.pdf page 1 | Still slides: the big one will most likely slide in loose sand too. Do not print it. |
+|  |  | docs/next_version/table_test/TABLE_TEST.md:52 | Sum A says that in most kinds of loose salt it slides on top. |
+| `st_th` | Answer: Test the thread once | docs/next_version/table_test/TABLE_TEST_SHEET.pdf page 1 | 50 g in one. Fill the other until it sinks. |
+|  |  | docs/next_version/table_test/TABLE_TEST_SHEET.pdf page 1 | If it is over 110 g, take a smoother thread. |
+|  |  | docs/next_version/table_test/TABLE_TEST_SHEET.pdf page 1 | Stop when the piece has moved 20 cm, when it runs away, or at 1 kg in the cup. |
+| `ss_w1` | Question: Dig 18 cm deep. Does all the sand run through your fingers? | docs/next_version/anchor_tests/GARDEN_PULL_TEST.md:32 | \| Runs through the fingers \| dry sand \| |
+|  |  | docs/next_version/anchor_tests/GARDEN_PULL_TEST.md:33 | \| A ball holds together, but falls apart when you poke it. No ribbon when you press it flat \| damp sand \| |
+| `ss_w1y` | Answer: This is dry sand. Go on | docs/next_version/test_days/SAND_DAY_PLAN.md:30 | Loosens the next lane 20 cm deep and smooths it |
+|  |  | docs/next_version/which_ground/SAND_DAY.pdf page 1 | Dry since ______ days |
+| `ss_w1n` | Answer: Not today, or in another place | docs/next_version/which_ground/SAND_DAY.pdf page 1 | sand 18 cm deep |
+|  |  | docs/next_version/test_days/SAND_DAY_PLAN.md:13 | Dry sand: no rain for some days. |
+|  |  | docs/next_version/wheel_test/WHEEL_TEST_SHEET.pdf page 2 | Sand: dry / a little damp |
+| `ss_l1` | Question: Are all four pins in as far as they go, levers up? | docs/next_version/test_cart/BUILD_SHEET.pdf page 1 | Hold the pin with its lever to the middle and push it in as far as it goes. |
+|  |  | docs/next_version/which_ground/SAND_DAY.pdf page 1 | wheels LOCKED (pins in or tied) |
+| `ss_l1n` | Answer: Pins in, levers up. The whole round again | docs/next_version/test_cart/BUILD_SHEET.pdf page 1 | Turn the lever up. The pin now cannot fall out. |
+|  |  | docs/next_version/test_days/SAND_DAY_PLAN.md:44 | the whole round again |
+| `ss_l2` | Question: Does the wheel only wiggle a little? | docs/next_version/test_cart/BUILD_SHEET.pdf page 1 | A locked wheel still wiggles a little, that is normal. |
+| `ss_l2y` | Answer: This is normal. The pull counts | docs/next_version/test_cart/BUILD_SHEET.pdf page 1 | A locked wheel still wiggles a little, that is normal. |
+| `ss_l2n` | Answer: The pin does not hold. Tie the wheels | docs/next_version/which_ground/SAND_DAY.pdf page 1 | Another cart: cord to tie them |
+|  |  | docs/next_version/test_days/SAND_DAY_PLAN.md:44 | Stone or something broke: the whole round again. |
+| `ss_max` | Answer: Stop. That is a result: write limit | docs/next_version/test_days/SAND_DAY_PLAN.md:42 | **One pull: cart at 15 kg, scoop at 7 kg,** or when plastic cracks. |
+|  |  | docs/next_version/which_ground/SAND_DAY.pdf page 1 | Stop at 6 kg. |
+|  |  | docs/next_version/test_cart/BUILD_SHEET.pdf page 1 | 9 (5 kg) |
+|  |  | docs/safety/SMALL_TESTS_CARD.md:7 | Stopping is a result. |
+| `ss_tip` | Answer: Stop the pull. Is it dug in deep enough? | docs/next_version/test_cart/BUILD_SHEET.pdf page 1 | on hard ground at 3.5 kg (2 kg cart), 5.5 (3 kg), 9 (5 kg) |
+|  |  | docs/next_version/test_cart/BUILD_SHEET.pdf page 1 | Tie the cord into the hole under the front edge. Pull level. |
+|  |  | docs/next_version/wheel_test/WHEEL_TEST_SHEET.pdf page 2 | or when the rear wheels lift |
+| `ss_sl` | Answer: It slides: write 0. That is a result | docs/next_version/test_days/SAND_DAY_PLAN.md:38 | It only slides: 0. |
+|  |  | docs/next_version/test_days/SAND_DAY_PLAN.md:8 | file both front edges thin from below. Tape on coins: 10 g near the nose, 5 g on each side of the line end |
+|  |  | docs/next_version/test_days/SAND_DAY_PLAN.md:45 | Never drop or throw the scoop |
+| `sr_open` | Answer: Choose Open as project | base/print_sets/ready/HOW_TO_OPEN_AND_PRINT.pdf page 1 | Never "Import geometry only": that throws the settings away. |
+|  |  | base/print_sets/ready/HOW_TO_OPEN_AND_PRINT.pdf page 1 | Do not press Arrange or Auto orient, do not sync the filaments. |
+|  |  | base/print_sets/ready/HOW_TO_OPEN_AND_PRINT.pdf page 1 | The PLA roll says Bambu PLA Basic? |
+| `sr_lay` | Question: Is it already the second try with a washed plate? | docs/next_version/faster_print/BLACK_PLASTIC.md:34 | a line that does not stick or gets dragged along, gaps between lines, a corner or the brim that lifts |
+| `sr_lay1` | Answer: Stop, wash the plate, print again | docs/next_version/faster_print/BLACK_PLASTIC.md:34 | Stop at once, wash, glue again. |
+|  |  | base/print_sets/ready/HOW_TO_OPEN_AND_PRINT.pdf page 1 | Thin coat of glue stick on the plate. |
+|  |  | base/print_sets/BOOK_1_launcher_by_hand.pdf page 8 | Wash the plate |
+| `sr_lay2` | Answer: Look at roll, nozzle and plate | base/print_sets/ready/HOW_TO_OPEN_AND_PRINT.pdf page 1 | It must feed the main nozzle. |
+|  |  | base/print_sets/ready/HOW_TO_OPEN_AND_PRINT.pdf page 1 | Textured PEI Plate, or yours |
+|  |  | base/print_sets/ready/HOW_TO_OPEN_AND_PRINT.pdf page 1 | The roll must be dry. |
+| `sr_fall` | Question: Are the other pieces on the plate good? | docs/next_version/faster_print/PRINT_THESE_NEXT.pdf page 1 | The screws stand straight, no layer |
+| `sr_fall1` | Answer: Keep them. You do not need the plough yet | docs/next_version/anchor_tests/GARDEN_PULL_TEST.md:71 | **A third day, rounds 26 to 30 or more:** plate and ploughs, best in sand. |
+|  |  | docs/next_version/anchor_tests/GARDEN_PULL_TEST.md:15 | **brim 5 mm**, **no supports** |
+|  |  | docs/next_version/anchor_tests/GARDEN_PULL_TEST.md:16 | Never mix solid and light pieces in one test. |
+|  |  | base/print_sets/BOOK_1_launcher_by_hand.pdf page 2 | Open the same file, delete the other parts, print only that one. |
+| `sr_fall2` | Answer: Print the plate again | docs/next_version/anchor_tests/GARDEN_PULL_TEST.md:14 | **Open as project**, change nothing |
+|  |  | docs/next_version/anchor_tests/GARDEN_PULL_TEST.md:15 | **brim 5 mm** |
+|  |  | base/print_sets/BOOK_1_launcher_by_hand.pdf page 8 | Wash the plate |
+| `sr_brim` | Answer: Cut it, do not tear it | docs/next_version/anchor_tests/GARDEN_PULL_TEST.md:18 | Cut off the brim, and the thin foot under the folded plough. |
+|  |  | docs/build/START_HERE.md:56 | with a sharp knife |
+|  |  | docs/next_version/test_days/SAND_DAY_PLAN.md:8 | file both front edges thin from below |
+| `sr_time` | Question: Is it more than a quarter away from the sheet? | docs/next_version/faster_print/PRINT_THESE_NEXT.pdf page 1 | Time or grams more than a quarter off? Stop, send a photo. |
+|  |  | docs/next_version/anchor_tests/GARDEN_PULL_TEST.md:14 | **5.5 hours and 211 g** |
+|  |  | docs/next_version/faster_print/PRINT_THESE_NEXT.pdf page 1 | 307 minutes (5 h 07), 185 g, PLA |
+|  |  | docs/next_version/faster_print/PRINT_THESE_NEXT.pdf page 1 | up to a third less time, the same grams |
+| `sr_timey` | Answer: Do not print yet | base/print_sets/ready/HOW_TO_OPEN_AND_PRINT.pdf page 1 | If not: close without saving, open the file again. |
+|  |  | docs/next_version/faster_print/PRINT_THESE_NEXT.pdf page 1 | Time or grams more than a quarter off? Stop, send a photo. |
+| `sr_timen` | Answer: Close enough. Print | docs/next_version/faster_print/PRINT_THESE_NEXT.pdf page 1 | Times are calculated, none of these plates has been printed yet. |
+| `sc_no` | Answer: Plug out, other socket, other programs closed | docs/build/ELECTRONICS_BENCH.pdf page 2 | Plug out, count to 5, into another USB socket. Straight into the Jetson, not through a hub. |
+|  |  | jetson_smart/smart_rover/demo.py:296 | CAMERA BUSY |
+|  |  | jetson_smart/DESK_PLAN.md:7 | Close the operator page if it is open. |
+|  |  | jetson_smart/smart_rover/demo.py:292 | I keep looking. q ends. |
+| `sc_wr` | Answer: Tell it another camera number | jetson_smart/DESK_PLAN.md:39 | `python3 start.py demo --camera 1` (or 0, 2) |
+|  |  | docs/build/ELECTRONICS_BENCH.pdf page 2 | One webcam can give two lines. That is normal. |
+|  |  | docs/build/ELECTRONICS_BENCH.pdf page 2 | python3 -m grappstar cameras |
+| `sc_dk` | Answer: More light, a cloth with a pattern, lens down | jetson_smart/DESK_PLAN.md:40 | more light, a cloth with more pattern |
+|  |  | jetson_smart/smart_rover/demo.py:49 | too bright: turn the camera away from the window |
+|  |  | jetson_smart/smart_rover/demo.py:54 | something else is moving in the picture |
+|  |  | jetson_smart/DESK_PLAN.md:13 | lens **20 cm** above the blanket |
+| `sc_r1` | Question: Did the camera stand still at that moment? | jetson_smart/DESK_PLAN.md:25 | LOOK, then **STUCK** (red) after about 2 s |
+| `sc_r1y` | Answer: This is right. Red is no fault here | jetson_smart/DESK_PLAN.md:26 | push the book slowly and evenly forward, a hand's width each second |
+|  |  | jetson_smart/DESK_PLAN.md:34 | How often out of 10? |
+| `sc_r1n` | Answer: Push faster, or tilt the lens lower | jetson_smart/DESK_PLAN.md:41 | push faster, or tilt the camera lower. Other height? Add `--height 0.12` |
+|  |  | jetson_smart/DESK_PLAN.md:34 | did it ever say STUCK while you pushed? |
+| `sc_gu` | Answer: This is right when you did not pull it back | jetson_smart/WEBCAM_ALONE.md:85 | Pull it slowly back: FREE. Don't: GIVE UP. |
+|  |  | jetson_smart/WEBCAM_ALONE.md:78 | then off for good: "Call a person." |
+|  |  | jetson_smart/WEBCAM_ALONE.md:76 | for only **4 cm of rim** |
+| `sc_dig` | Answer: Normal when you slow down | jetson_smart/DESK_PLAN.md:27 | first **DIGGING IN** (orange), then **STUCK** after about 2 to 4 s |
+|  |  | jetson_smart/WEBCAM_ALONE.md:48 | expect a false warning every two minutes or so |
+| `sc_ck` | Answer: Let it check itself | jetson_smart/smart_rover/check.py:96 | NOT READY yet. Look at the line%s with NO: %s |
+|  |  | jetson_smart/smart_rover/check.py:107 | One moment, this takes about 5 seconds. |
+|  |  | jetson_smart/DESK_PLAN.md:42 | type it on the Jetson's own screen, not over ssh |
+|  |  | jetson_smart/start.py:1 | start.py demo     (or: check) |
+| `sc_end` | Answer: Photo of the screen. Enough for today | docs/build/ELECTRONICS_BENCH.pdf page 2 | Or when the same fault comes back three times: photo of the |
+|  |  | jetson_smart/smart_rover/__main__.py:84 | smart_rover_problem.txt |

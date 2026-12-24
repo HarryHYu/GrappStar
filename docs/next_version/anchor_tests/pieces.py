@@ -19,7 +19,8 @@ LAYER = 0.28
 UP = dict(thick_stick=dict(w=25., deep=DEEP, point=18., kg=15), long_screw=dict(w=25., c0=18., c1=18., deep=DEEP, pitch=10., point=18., tip_h=1.2, kg=15),
           middle_stick=dict(w=18., deep=DEEP, point=18., kg=15),
           wide_screw=dict(w=AREA / SHORT, c0=18., c1=18., deep=SHORT, pitch=15., point=18., tip_h=1.6, kg=15),
-          thin_stick=dict(w=13., deep=DRILL_DEEP, point=14., kg=8), dart_drill=dict(w=13., c0=9.6, c1=6., deep=DRILL_DEEP, pitch=12., point=14., tip_h=1.2, kg=5))
+          thin_stick=dict(w=13., deep=DRILL_DEEP, point=14., kg=5), dart_drill=dict(w=13., c0=9.6, c1=6., deep=DRILL_DEEP, pitch=12., point=14., tip_h=1.2, kg=5))
+NAME = dict(thick_stick="THICK", long_screw="LONG", middle_stick="MID", wide_screw="WIDE", thin_stick="THIN")      # in the end that lies on the bed
 PLATE = dict(side=math.sqrt(AREA), t=4.0, hole=4.2, apart=10.0, kg=15)
 FOOT = (9.0, 0.48)                                       # two layers under the folded plough, so that it stands: cut off after printing
 PL = dict(width=40., straight=40., nose=20., t=4.0, fin=5.0, tow=(63.0, 32.0), hole=5.0, fold=30.0, kg=15)   # ploughs; tow = place of the rope hole from the back edge, height over the blade
@@ -85,7 +86,8 @@ def upright(n):
     s = s - drop.extrude(60).translate((0, 0, -30)).rotate((90, 0, 0)).translate((0, 0, 7.))
     if n == "dart_drill":                                                                                            # room for a nail: the real drill has a steel shaft inside
         s = s - cyl(NAIL[0] / 2, -1, NAIL[1]) - cyl(NAIL[0] / 2, NAIL[1] - .01, NAIL[1] + NAIL[0] / 2, .05); return mark(mark(s, "5 KG", 4.2, (0, 5.2)), "NAIL", 4.2, (0, -5.2))
-    return mark(s, f"{p['kg']} KG", 5.2 if head > 11 else 4.4 if head > 8.5 else 3.8)
+    z, y = (4.8, 3.3) if head > 11 else (4.4, 3.0) if head > 8.5 else (3.8, 2.6)                                      # its name and its stop number, so that nobody mixes them up
+    return mark(mark(s, NAME[n], z, (0, y)), f"{p['kg']} KG", z, (0, -y))
 
 
 # The two long test screws of the fork idea (docs/next_version/anchor_b: thread 16, core 8, pitch 12, 95 of thread, point 12). Theirs stand on a six sided end
@@ -136,7 +138,10 @@ def folded_plough(t=3.1):
     w = PL["width"] / 2; g = math.radians(PL["fold"]); k = math.tan(g); v = t / math.cos(g)
     sec = CS([[(0, 0), (w, w * k), (w, w * k + v), (0, v), (-w, w * k + v), (-w, w * k)]]); L = PL["straight"] + PL["nose"]
     s = sec.extrude(L).transform(np.array([[1, 0, 0, 0], [0, 0, 1, 0], [0, 1, 0, 0]], float)) ^ blade_shape().extrude(80).translate((0, 0, -10))
-    s = s + fin(PL["fin"], base=v * .5); return s
+    s = s + fin(PL["fin"], base=v * .5)
+    for sg in (1, -1):                                                                                               # the stop number on both sides of the arm, upright in the printer
+        s = s - words("15 KG", 6).extrude(1.).transform(np.array([[0, 0, sg, sg * (PL["fin"] / 2 - .5)], [sg, 0, 0, 44.], [0, 1, 0, 15.]], float))
+    return s
 def stand_up(s): return s.transform(np.array([[1, 0, 0, 0], [0, 0, 1, 0], [0, 1, 0, 0]], float) * np.array([[1], [-1], [1]]))       # along the blade = up in the printer
 SAME = .87                                               # plastic of the folded plough / plastic of the flat one, so that both weigh the same once sliced
 def even_folded():
@@ -177,7 +182,7 @@ def one(s, layer=.2):
 
 
 PLACE = dict(thick_stick=(70, 170), long_screw=(108, 170), wide_screw=(151, 170), middle_stick=(191, 168), dart_drill=(80, 133), thin_stick=(112, 133), plate=(153, 118), flat_plough=(91, 38), folded_plough=(156, 50))
-FILE2 = "LONG_SCREW_TEST_plate_PLA.3mf"
+FILE2 = "do_not_print/LONG_SCREW_TEST_plate_PLA.3mf"          # too tall and thin to come out straight (faster_print/attack/push.py)
 FILE = "GARDEN_PULL_TEST_plate_PLA.3mf"
 def slice_it(fn, brim=5, walls=WALLS, fill=FILL):
     """PrusaSlicer with the project's own settings: hours, grams, warnings, supports"""
@@ -219,4 +224,15 @@ def main():
     o["slicer_solid"], o["slicer_long_screws_solid"] = R["whole plate solid"], R["two solid"]; print("SOLID", o["slicer_solid"], o["slicer_long_screws_solid"], {n: R[n + " solid"]["grams"] for n in P})
     print(json.dumps(o["slicer"], indent=1)); print({n: q["grams"] for n, q in o["pieces"].items()}, o["least_room_mm"], o["on_the_bed"]); json.dump(o, open(f"{HERE}/checks.json", "w"), indent=1)
     sys.path.insert(0, os.path.join(ROOT, "docs/next_version/faster_print")); from settings_inside import add; add(fn, layer=LAYER, walls=WALLS, brim=5); add(f"{HERE}/{FILE2}", layer=LAYER, walls=WALLS, brim=8)      # last: solid, and every setting inside the files
-if __name__ == "__main__": main()
+def bambu():
+    """the finished file through the real Bambu Studio (BAMBU_HOME, BAMBU_WORK, BAMBU_STUDIO as in base/tools/bambu_x2d/bambu_studio.sh): minutes, grams, names; written into checks.json"""
+    import hashlib, shutil, zipfile
+    W = tempfile.mkdtemp(dir=os.environ["BAMBU_WORK"]); shutil.copy(f"{HERE}/{FILE}", W + "/g.3mf"); r = subprocess.run(["bash", os.environ["BAMBU_STUDIO"], "run", "--slice", "0", "--outputdir", W, "--export-3mf", "out.3mf", W + "/g.3mf"], capture_output=True, text=True, timeout=600)
+    assert os.path.exists(W + "/out.3mf"), (r.stdout + r.stderr)[-1500:]; x = zipfile.ZipFile(W + "/out.3mf").read("Metadata/slice_info.config").decode(); shutil.rmtree(W); v = lambda k: re.search(rf'key="{k}" value="([^"]*)"', x).group(1)
+    o = json.load(open(HERE + "/checks.json")); o["bambu_studio"] = dict(version=v("X-BBL-Client-Version"), hours=round(float(v("prediction")) / 3600, 2), grams=float(v("weight")), outside=v("outside") == "true", supports=v("support_used") == "true", warnings=re.findall(r"<warning[^>]*>", x),
+        pieces=re.findall(r'<object identify_id="\d+" name="([^"]+)" skipped="false"', x), sha256=hashlib.sha256(open(f"{HERE}/{FILE}", "rb").read()).hexdigest())
+    json.dump(o, open(HERE + "/checks.json", "w"), indent=1); print(o["bambu_studio"])
+if __name__ == "__main__":
+    if sys.argv[1:] != ["bambu"]: main()
+    if os.environ.get("BAMBU_STUDIO"): bambu()
+    else: print("BAMBU_STUDIO is not set: the time in the guide is not checked with the real program, run  python pieces.py bambu  later")

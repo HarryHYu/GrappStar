@@ -2,10 +2,10 @@
 
 > **PRETEND. These numbers are invented to try the program. Nobody has measured them.**
 
-**62 of 77 guesses were right: 81 of 100. Before the tests we said 60 of 100.** "Right" means that the measured middle lies in the range we wrote down.
+**61 of 77 guesses were right: 79 of 100. Before the tests we said 60 of 100.** "Right" means that the measured middle lies in the range we wrote down.
 
-- **Every sheet counted once** (many lines of one sheet come from one garden, so they are right or wrong together): 87 of 100, we said 62. **We were not sure enough.** Our ranges could have been narrower.
-- 9 of these ranges were so wide (10 times or more from end to end) that being right there is easy. Without them: 78 of 100, we said 59.
+- **Every sheet counted once** (many lines of one sheet come from one garden, so they are right or wrong together): 85 of 100, we said 62. **We were not sure enough.** Our ranges could have been narrower.
+- 9 of these ranges were so wide (10 times or more from end to end) that being right there is easy. Without them: 76 of 100, we said 59.
 - Not judged: 173 not measured, 0 with too few tries, 0 where you stopped at the limit before the pull could show who is right.
 
 ![Picture](result.png)
@@ -22,6 +22,7 @@
 | dart motor sum | 6 | 4 | about right |
 | wheel rule | 4 | 3 | **too kind:** things were 1.2 times worse than it said |
 | drill sum A | 5 | 4 | **too kind:** things were 2.1 times worse than it said |
+| wheel rule, new | 5 | 4 | about right |
 | screw sum | 7 | 6 | about right |
 | stick formula | 6 | 6 | **too dark:** things were 1.3 times better than it said |
 | cart sum | 3 | 3 | about right (only 2 lines, says little) |
@@ -33,8 +34,7 @@
 | digging sum 1 | 5 | 5 | about right |
 | landing simulation | 1 | 1 | **too kind:** things were 1.4 times worse than it said (only 1 line, says little) |
 | launcher sum | 3 | 3 | can only be right or wrong |
-| wheel rule, new | 5 | 5 | about right |
-| judgement, two sums disagree | 2 | 2 | **too kind:** things were 1.2 times worse than it said (only 2 lines, says little) |
+| judgement, two sums disagree | 2 | 2 | about right (only 2 lines, says little) |
 
 **Where two sums disagreed:** drill sum: the first was nearer 2 times, the second 0 times. digging sum: the first was nearer 5 times, the second 0 times.
 
@@ -56,6 +56,7 @@
 | 2 kg cart, two wheels turned 1 times on the spot, pulled back: highest pull? Sum 2 (TURN_TEST) | 0.2 to 0.8 kg | **1.3** | 1.6 times the top end |
 | Kitchen table: in how many of 5 rounds does the WIDE wheel come farther than the plain one? (WHEEL_CHECK) | 3 to 5 of 5 | **2** | 1.5 times under the low end |
 | One drill by hand, leaning 45 degrees, ordinary garden ground, push 150 g, 40 turns: how deep? Sum B (EXPECT) | 10 to 61 mm | **7** | 1.4 times under the low end |
+| Test cart, 3 kg, on loose dry sand, its wheels turned by sticks from 10 to 2 o'clock, with the printed ribs: how far does it come? (RIB_RING) | 6 to 10 cm | **4.45** | 1.3 times under the low end |
 | Red screw with a 6 mm hole knocked in first, 0.9 kg: how deep? (FIRST_HOUR) | 8 to 10 cm | **7.39** | 1.1 times under the low end |
 
 ## All that were judged
@@ -134,10 +135,10 @@
 | WHEELCHECK-cup-2 | 5 to 16 g | 11.2 | 1 | right |
 | DIGIN-cup-2 | 5 to 16 g | 8.8 | 1 | right |
 | SAND-free_by_turned | 0.8 to 3.2 times | 1.94 | 6 | right |
-| DIGIN-SCOOP-30cm | 2 to 9 of 10 | 6 | 10 | right |
-| DIGIN-SCOOP-1m | 2 to 9 of 10 | 4 | 10 | right |
-| RIBS-smooth | 0 to 4 cm | 1.41 | 5 | right |
-| RIBS-ring | 6 to 10 cm | 6.27 | 5 | right |
+| RIBS-smooth | 0 to 4 cm | 2.23 | 5 | right |
+| RIBS-ring | 6 to 10 cm | 4.45 | 5 | **wrong** |
 | RIBS-pairs | 5 to 5 of 5 | 5 | 5 | right |
+| DIGIN-SCOOP-30cm-2 | 2 to 9 of 10 | 6 | 10 | right |
+| DIGIN-SCOOP-1m-2 | 2 to 9 of 10 | 6 | 10 | right |
 
 **What this cannot say:** one garden, one sand, one pair of hands. A wrong guess is a result, not a failure. Write down what we should change in the sum, and why.

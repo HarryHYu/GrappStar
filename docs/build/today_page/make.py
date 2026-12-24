@@ -32,9 +32,12 @@ def shrink(im, size, q=66):
 def pic(f, size=520):
     d = open(f"{R}/{f}", "rb").read(); used[f] = hashlib.sha256(d).hexdigest()[:16]
     if f.endswith(".svg"):
-        with tempfile.TemporaryDirectory() as t:
+        c = f"{H}/svg_{os.path.basename(f)[:-4]}_{used[f][:8]}.png"          # drawn once by the browser and kept: GitHub's quick test has no browser. Another drawing has another name
+        if not os.path.exists(c):
             js = "const{chromium}=require('playwright');(async()=>{const b=await chromium.launch(),p=await b.newPage({viewport:{width:900,height:700}});await p.goto('file://'+process.argv[1]);await p.screenshot({path:process.argv[2]});await b.close()})()"
-            subprocess.run(["node", "-e", js, f"{R}/{f}", t + "/p.png"], check=True); return shrink(Image.open(t + "/p.png"), size)
+            for o in glob.glob(f"{H}/svg_{os.path.basename(f)[:-4]}_*.png"): os.remove(o)
+            subprocess.run(["node", "-e", js, f"{R}/{f}", c], check=True)
+        return shrink(Image.open(c), size)
     return shrink(Image.open(io.BytesIO(d)), size)
 
 def sheet(k):
@@ -56,7 +59,7 @@ def prints():
         subprocess.run(["pdfimages", "-png", f"{R}/{FP}PRINT_THESE_NEXT.pdf", t + "/i"], check=True); I = sorted(glob.glob(t + "/i-*.png"))
         need(len(I) == len(P) + 1, f"PRINT_THESE_NEXT.pdf has {len(I)} pictures for {len(P)} prints"); used[FP + "PRINT_THESE_NEXT.pdf"] = hashlib.sha256(open(f"{R}/{FP}PRINT_THESE_NEXT.pdf", "rb").read()).hexdigest()[:16]
         for i, p in enumerate(P):
-            k = re.sub(r"^\d+[ab]?_|\.3mf$", "", p["file"]); need(k in W, f"no words for the print {k}"); w = W[k]
+            k = re.sub(r"^\d+[a-e]?_|\.3mf$", "", p["file"]); need(k in W, f"no words for the print {k}"); w = W[k]
             t_, say = (x.format(n=num[p["parts"]], both="", bearing="") if x else "" for x in (w[3], w[5])); say = say.replace(" Both files together .", "")
             need(re.sub(r"\s", "", t_[1:]) in re.sub(r"\s", "", subprocess.run(["pdftotext", "-raw", f"{R}/{FP}PRINT_THESE_NEXT.pdf", "-"], capture_output=True, text=True).stdout), f"the print page does not know: {t_}")
             why = p["folder"].split("/")[-1].replace("_", " ")
@@ -71,7 +74,7 @@ def dart_prints():
     """the dart team's folder print_now holds nothing that the print list does not know"""
     known = {"round11_dummy_cell_alone_PLA.3mf", "round11_key_PLA.3mf", "round11_soft_parts_TPU.3mf", "round11_try_today_hard_pieces_PLA.3mf", "round11_try_today_soft_pieces_TPU.3mf"}          # key and soft parts are inside prints 6, 7 and 8
     new = {os.path.basename(f) for f in glob.glob(f"{R}/{NOW}/*.3mf")} - known; need(not new, f"new in {NOW}, not on the page yet: {sorted(new)}")
-    P = {re.sub(r"^\d+[ab]?_|\.3mf$", "", p["file"]): p["file"] for p in json.load(open(f"{R}/{FP}print_these_next/list.json"))["plates"]}
+    P = {re.sub(r"^\d+[a-e]?_|\.3mf$", "", p["file"]): p["file"] for p in json.load(open(f"{R}/{FP}print_these_next/list.json"))["plates"]}
     old = []
     for a, b in (("small_dart_plate_hard", "round11_try_today_hard_pieces_PLA"), ("small_dart_plate_soft", "round11_try_today_soft_pieces_TPU")):
         if len(shapes(f"{R}/{FP}print_these_next/{P[a]}")) != len(shapes(f"{R}/{NOW}/{b}.3mf")): old.append(a)

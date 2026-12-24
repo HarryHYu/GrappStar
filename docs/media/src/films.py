@@ -892,4 +892,5 @@ def main():
         c1 = os.times(); print(f"  processor {c1.user + c1.system - c0.user - c0.system:.0f} s", flush=True)
 
 
+import film_q; film_q.register(globals())                             # q_garden_round, the instruction film of one garden pull
 if __name__ == "__main__": main()

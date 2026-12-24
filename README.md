@@ -3,7 +3,7 @@
 GrappStar is a student's design for a rover that is meant to pull itself out when its wheels spin. A launcher on the rover throws a small dart on a thin line; the dart should land,
 turn itself upright and screw two drills into the ground. The rover then winches itself toward the dart, the dart unscrews, and the line brings it home for the next throw.
 
-> **Honest state, 24 December 2026: nothing has been thrown, drilled or pulled yet.** Every number on this page is calculated. The launcher is not printed yet. A plastic test
+> **Honest state, 24 December 2026: nothing has been thrown, drilled or pulled yet.** Every number on this page is calculated ([the list](docs/NUMBERS.md)). The launcher is not printed yet. A plastic test
 > build of the dart is printed, but not put together. What is real so far: a plastic print of the dart before this one, motors running on a breadboard, and radio and cable tests of
 > the bare circuit boards.
 >
@@ -16,6 +16,8 @@ turn itself upright and screw two drills into the ground. The rover then winches
 | Where are the drawings? | Dart: [print files](kedge/pack_v37), [source](kedge/kedge_v37.py). Launcher: [print files](base/print_sets/ready), [source](base/cad) |
 | Can I run something? | Yes, a whole pretend mission on your own computer: [four lines](#try-it-without-any-hardware) |
 | Is there a test without the machine? | Yes, [a stick and a luggage scale](testkit/protocols/T9_stick.md) |
+| My own rover gets stuck. What helps? | Mostly good wheels: [one page](docs/next_version/wheels_first/one_page/WHEELS_IN_SAND.pdf). Then [seven questions](docs/next_version/which_way/DECIDE.md) |
+| Can I teach a lesson with it? | Yes, a first draft, never tried: [class pack](docs/classpack/README.md) |
 | Is it dangerous? | Yes, once springs are on: [the page for a parent](docs/safety/FOR_A_PARENT.md) |
 | Whom do I ask, where do I report a mistake? | The tab **Issues** at the top of this project's page on GitHub. No other address is given here |
 

@@ -1,10 +1,10 @@
 {
  "printer": "Bambu X2D (256 x 256 bed assumed)",
- "infill": "100 % for every part and material (Harry 20 Dec 2026)",
+ "infill": "100 % for every part and material (the builder 20 Dec 2026)",
  "notes": [
   "estimates, supports and a PRINT ORIENTATION TABLE (bed contact, overhangs: reachable from the plate, bridged inside, unreachable) for every printed part.",
   "  python3 pack37.py OUT PACK",
-  "Everything prints at 100 % infill (Harry 20 Dec 2026), PLA included. Orientations (also in the generator's notes): frame belly down",
+  "Everything prints at 100 % infill (the builder 20 Dec 2026), PLA included. Orientations (also in the generator's notes): frame belly down",
   "(8 mm brim: it stands on a 4.8 wide keel strip); tail cover on its inner face (the pusher face up); decks flat; the leg N20 holder",
   "upright on its flat bottom (the foot and the box share it); deploy lid on its flat underside; covers on their tail end; nose tip",
   "down; caps outer face down; arms on the head's inner (horn) face; augers on their base; couplers on their D flat;",
@@ -356,7 +356,7 @@
     7.5
    ],
    "est_hours": 0.05,
-   "bed_contact_mm2": 96.0,
+   "bed_contact_mm2": 97.0,
    "overhang_mm2": 12.0,
    "plate_reachable_mm2": 12.0,
    "inside_bridges_mm2": 0.0,

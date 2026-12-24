@@ -50,10 +50,10 @@ Only the black marks are measured, by other people. The white ones are our guess
 - In 2025 a university team working with NASA built a robot that throws a small plough [R1]. Dragged, not thrown, it held **75 N** on average (58 to 90) in dry sand. Our sums give our dart less.
 - A plain tent stake of 14 grams, set by hand, held **108 N** in sandy soil and 243 N in firmer garden soil (one article, means of 6 pulls [R28]). By our sums nothing we have drawn holds that much. But a person must push it in.
 - We put our guesses for sticks and screws beside 96 pulls that others measured. In dry sand and settled soil ours lie inside theirs; in lawn and damp sand they do not. Why: how well does soil stick to itself?
-- Others measured that a wheel which is locked and dragged through dry sand needs 0.84 to 0.97 of its weight as pull [R26]. Two others: 0.5 to 0.8 [R29, R30]. Sunk in, we guess all of it or more.
+- Others measured that a wheel which is locked and dragged through dry sand needs 0.84 to 0.97 of its weight as pull [R26]. Two others: 0.5 to 0.8 [R29, R30]. Sunk in, we guess about as much or more.
 
 <!-- DECIDE (cart): you have now measured turned wheels on a dug-in cart, with a helper and not a motor. What does "May" become? -->
-The last number changed our view. By our sums a robot whose wheels are locked is very hard to free with anything we have drawn. If the wheels roll freely, it may need a bit more than half as much, and if something turns them slowly while the rope pulls, about a third. **May**, because we found nobody who measured it on a robot that is dug in.
+The last number changed our view. By our sums a robot whose wheels are locked is very hard to free with anything we have drawn. If the wheels roll freely, it may need about two thirds as much, and if something turns them slowly while the rope pulls, less than half. **May**, because we found nobody who measured it on a robot that is dug in.
 
 ## So what gets it out?
 
@@ -83,12 +83,12 @@ No more drawing until these boxes are full. Our guess stands beside each box, wi
 | **One drill of the dart, turned into the garden by hand,** pushed with 150 grams. Does it pull itself in? | 0 to 3 of 3 tries | ____ of ____ | |
 | **The small screw, turned in by hand,** pushed like a 3 kilogram robot can, 0.9 kilograms. What does it hold then? How deep? | 2 to 4 cm | ____ cm ____ kg | |
 | **A printed stick, 2.5 cm thick, 8 cm deep in garden soil.** Pull it out sideways, middle of 12 tries | 6.1 kilograms | ____ kg | |
-| **A cart of 5 kilograms, sunk in dry sand.** Pull with locked wheels | 5.0 kilograms (49 N) | ____ kg | |
+| **A cart of 5 kilograms, sunk in dry sand.** Pull with locked wheels | 4.3 kilograms (42 N) | ____ kg | |
 | The same cart, wheels free | 2.8 kilograms | ____ kg | |
 | The same cart, a helper turns the wheels | 1.7 kilograms | ____ kg | |
 | **A heavier scoop, 140 grams, laid out by hand** in the same sand | 5.5 kilograms | ____ kg | |
 
-Our ranges, in kilograms: stick 1.5 to 11; cart locked 4 to 11.5, free 1.3 to 5.5, turned 0.7 to 4.2; scoop 3 to 7. Screw: by our sums 1 in 10 holds 2.5 kg.
+Our ranges, in kilograms: stick 1.5 to 11; cart locked 2.5 to 11.5, free 1.3 to 5.5, turned 0.7 to 4.2; scoop 3 to 7. Screw: by our sums 1 in 10 holds 2.5 kg.
 
 <!-- DECIDE (any): what is the one thing now? Say it only as far as your numbers carry it. -->
 **If you remember one thing:** we wanted to build an anchor that frees a robot. Our own sums now say: good wheels first, stop early, and most likely no anchor.

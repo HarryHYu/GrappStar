@@ -191,6 +191,15 @@ Good habits that cost nothing: keep wires 29 to 32 away from 39 to 46 where the 
 
 **Proposal to the owner of the program, small and safe:** the dart keeps a note "launch seen" in the memory that survives a short restart, and only **tells** it in `/status` (for example `"restarted_in_flight":true`). It never moves a motor because of it. The rule stays: **after any restart no motor turns before somebody asks.** The page could then say "restarted in flight: look, then STOP, RELEASE, AUTO".
 
+## 7. The first ten seconds
+
+Page: [FIRST_TEN_SECONDS.pdf](FIRST_TEN_SECONDS.pdf). Why the eyes belong on the volts and not on the boards:
+
+- **On the helper converter** the trays take about 0.1 A, with the video sender about 0.35 A (CALCULATED, part 1). A short takes all that the helper can give, about 4 A (its limit, DATA SHEET), and its 8.0 V falls at once. The 10 A fuse sits in front of the helper and sees less than that: **it does not blow.** So the falling number is the first sign, seconds before a smell.
+- **A bench supply** says the same with its amperes. 0.5 A as the limit lets the trays start and holds a short to 4 W (CALCULATED: 8 V times 0.5 A).
+- **On its own cells** there is no fuse and no meter in the line, only the battery board with 8 A. So this comes last, after the trays were good on the helper.
+- **Red and black exchanged** is the one fault that nothing slows down: every board on the 8 V line gets it at once. Only the meter at the free clips finds it before.
+
 ## Where the numbers come from
 
 | Number | Kind | From |

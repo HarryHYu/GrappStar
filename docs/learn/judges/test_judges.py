@@ -60,7 +60,7 @@ OTHER = [
     ("45 of 60", "c", ["bumps"], REPORT, "only 45 of 60 on bumps of 20 mm and 42 of 90 in furrows"), ("20 mm", "c", ["bumps"], REPORT, "on bumps of 20 mm"), ("42 of 90", "c", ["furrows"], REPORT, "42 of 90 in furrows"),
     ("3 of 100", "c", ["plain luck"], LESS, "Luck does that in 3 of 100 tests"), ("53 of 100", "c", ["half as much again"], LESS, "6 rounds show it in 53 of 100 tests, 12 in 90"), ("90", "c", ["Twelve rounds"], LESS, "12 in 90"), ("18 pulls", "", ["no winner"], LESS, "the list of all 18 pulls"),
     ("29 to 100", "c", ["Three good tries"], LESS, "| True may be, of 100 | 29 to 100 |"), ("100", "c", ["Three good tries"], LESS, "29 to 100"), ("25 of 100", "c", ["half the time"], LESS, "gets a YES in 25 of 100 cases. With the ten more in 10"), ("10", "c", ["ten more tries"], LESS, "With the ten more in 10"),
-    ("0.3", "g", ["slowly turning wheels"], REPORT, "we use 0.3 times the weight. That number is our judgement (0 to 0.8)"), ("0 to 0.8", "g", ["Judged"], REPORT, "our judgement (0 to 0.8)"), ("98 of 100", "c", ["as much as locked ones"], WAY, "rises to 98 if turned wheels need as much as blocked ones"), ("58", "c", ["Now: 58"], WAY, "No machine, 58"),
+    ("0.3", "g", ["slowly turning wheels"], REPORT, "we use 0.3 times the weight. That number is our judgement (0 to 0.8)"), ("0 to 0.8", "g", ["Judged"], REPORT, "our judgement (0 to 0.8)"), ("89 of 100", "c", ["as much as locked ones"], WAY, "rises to 89 or 98 if turned wheels need as much as blocked ones"), ("58", "c", ["Now: 58"], WAY, "No machine, 58"),
     ("5 kg", "", ["the cart"], REPORT, "A stuck cart of 5 kg in dry sand"),
 ]
 TABLE = COMMON + [o[:3] for o in OTHER]

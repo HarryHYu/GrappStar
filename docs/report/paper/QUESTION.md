@@ -5,7 +5,7 @@ One printer, one luggage scale, one garden, one place with dry sand. All force v
 **Changed on 24 December 2026: the cart (number 4) comes first.** The reasons:
 
 - **Who gets stuck?** Of 25 public reports only 3 were in loose soil, 9 on hard things and 5 in mud. So the pull out of loose ground must be known before anybody builds an anchor for it.
-- **What others measured:** a locked wheel in dry sand needed 0.84 to 0.97 of its load. For a small cart that is dug in and has free wheels we found nothing.
+- **What others measured:** a locked wheel in dry sand needed 0.84 to 0.97 of its load in one laboratory, 0.5 to 0.8 in two others. For a small cart that is dug in and has free wheels we found nothing.
 - **Where our sums were wrong:** for that locked wheel our own sum gave 2 to 2.7 times too little. The share for turning wheels, 0.3, is only our judgement, and all our tables hang on it.
 - It is 28 pulls with no digging of strips, and it is one of the first two tests of the big report anyway.
 

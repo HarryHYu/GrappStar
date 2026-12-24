@@ -67,7 +67,7 @@ def words():
                  "Then steel cover and screws in the card, the fourth photo, from above. If the white wheel lifts out easily, a fifth: the wheel upside down in the card."]])],
         done=["Drill test", "Garden plate", "Photo of five things", "White card", "Four photos"],
         end=["**Send the film and all photos in the chat. Then stop.** Job 4 can wait until tomorrow.",
-             f"Drill test done? Your plan: {where('2')}. For an adult today: sheets 1 and 8."],
+             f"Drill test done? Your plan: {where('2')}. For an adult today: sheet 1."],
         small="Printing times are calculated. The pictures are drawn by a computer.")
     f = json.load(open(os.path.join(ROOT, "base/print_sets/ready/ready.json"), encoding="utf-8"))[KEYS + ".3mf"]
     t1, g1 = f"{10 * round(f['time_h'] * 6)} minutes", f"{f['grams']:.0f} g"

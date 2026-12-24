@@ -41,6 +41,6 @@ for t in ("Launcher print: when do I look, when do I stop?", "A launcher print f
 N["sp_sty"]["do"].append("Only here in the garden pulls. In the test of the <b>small screw</b> a stone counts as it is, no second try.")
 N["sp_sty"]["src"].append(("FH", "A stone counts as it is: the rover would have met it too."))
 # --- a stone in the sand
-E("ss_st", "Write stone. The whole round again", ["Cord slack. Write <b>s</b> or <b>stone</b> beside the number, it stays on paper.", "Then the <b>whole round</b> again, in fresh sand.", "Take the stone out, look for more with the stick.", "Not a stone but glass, wire or metal: hands off, tell the adult."], [("SY", "Stone or something broke: the whole round again."), ("SS", "s = stone")], risk="pull", pic="s_cart", still="ask")
+E("ss_st", "Write stone. Then pull again", ["Cord slack. Write <b>s</b> or <b>stone</b> beside the number, it stays on paper.", "First morning, only the cart: <b>this pull</b> again, in fresh sand. Scoop morning: the <b>whole round</b> again.", "Take the stone out, look for more with the stick.", "Not a stone but glass, wire or metal: hands off, tell the adult."], [("SY", "Stone, broke: cart, this pull again; scoop, the whole round."), ("SS", "s = stone")], risk="pull", pic="s_cart", still="ask")
 _o = N["m_ssand"]["items"]; _o.append(dict(_o[0], t="We hit a stone in the sand", go="ss_st")); FAULTS.append(("We hit a stone in the sand", "ss_st", "Sand day: what happens?"))
 N["ss_st"].update(ol="Written down. Back to the start")

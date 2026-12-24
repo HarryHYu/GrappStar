@@ -18,6 +18,8 @@ States: *idea* = text and sums. *Drawn* = the shape exists. *Printable* = a prin
 | What happens in the hole, second by second? | [LIFE_OF_THE_HOLE](drill_bite/timeline/LIFE_OF_THE_HOLE.md). It corrects THREE_TRICKS: a steady rope helps more than turning longer | idea | nothing |
 | Which garden piece breaks first, and how do I see it? | [HANDS](anchor_tests/hands/HANDS.md) | calculated | nothing. The stops on the pieces count |
 | How much does turning help in real earth? | [TURNING](drill_bite/turning/TURNING.md) | sums and other people's measurements | nothing |
+| How do I see on the evening what came out? | [EVENING_CHART](anchor_tests/EVENING_CHART.pdf), a page for a pencil | ready | fill in after each garden morning (envelope 2) |
+| Which holes are left in our proofs? | [PROOF_HOLES](proof_holes/PROOF_HOLES.md) | list | nothing |
 | How does the whole garden day run, minute by minute? | [GARDEN_DAY](test_days/GARDEN_DAY.md). Its form is the one of the scientists' paper. The student writes on the form in envelope 2 | ready | the helper may read it before the garden day |
 | Which drill end bites better? | [DRILL_ENDS_TEST](drill_bite/plate/DRILL_ENDS_TEST.md) | printable, 1.9 h | only after HALF or NO (envelope 2) |
 | What does the drill test decide? | [THREE_DOORS](../report/after_the_drill_test/THREE_DOORS.pdf) and one of three plans | ready | **read after the drill test** (envelope 2) |
@@ -47,6 +49,7 @@ States: *idea* = text and sums. *Drawn* = the shape exists. *Printable* = a prin
 | **One machine worth building, or none?** | [WHICH_WAY](which_way/README.md), one page: [PDF](which_way/WHICH_WAY.pdf) | guesses pushed through a sum | nothing. It says which test decides most: small screw, then sand day |
 | Which system for a rover of 2 to 10 kg? | [SYSTEM_SUM](SYSTEM_SUM.md), as a picture: [map](system_sum/map/README.md) | idea | nothing |
 | Which system for a robot of 17 kg, and **in which order are all tests done?** | [NEXT_VERSION](NEXT_VERSION.md), section 7. What is a guess in it: [CHECK](CHECK.md) | idea | nothing |
+| How well does a small screw hold, compared with measured ones? | [hold_checked](set_before/hold_checked/README.md) | 44 pulls measured by others | nothing |
 | A small machine that sets a screw before the crossing? | [MACHINE](set_before/machine/MACHINE.md), its first small test: [FIRST_HOUR](set_before/machine/FIRST_HOUR.md). Two attacks on it: [forces](set_before/attack_forces/ATTACK.md), [hands](set_before/attack_hands/ATTACK_HANDS.md) | drawn | nothing yet |
 | How does a robot set its own screw? | [CONCEPT](CONCEPT.md) | drawn | nothing |
 | A launcher under 1 kg? | [ROUND2](light_launcher/round2/ROUND2.md). Its first small test: [FIRST_HOUR](light_launcher/round2/FIRST_HOUR.md). The study before it: [LIGHT_LAUNCHER](light_launcher/LIGHT_LAUNCHER.md) | drawn, first small piece printable | nothing. No spring before the police have answered |
@@ -67,6 +70,7 @@ States: *idea* = text and sums. *Drawn* = the shape exists. *Printable* = a prin
 |---|---|---|---|
 | What do I film, on which day? | [FILMING_PLAN_2](../report/FILMING_PLAN_2.md) (days, safety, how) | ready | read before the first film |
 | Which shot is still missing in the two films? | [SHOT_LIST](../report/rough_cut/SHOT_LIST.pdf), on the phone: `docs/report/rough_cut/shots.html`. Its letters A to N belong to the rough cuts, the numbers in the filming plan are other ones | ready | tick what is filmed |
+| What comes after January? | [YEAR_2027](../report/YEAR_2027.pdf) | read and guessed | nothing now |
 | Who did what, and when? | [LOGBOOK](../report/logbook/LOGBOOK.md), a draft | ten open questions | answer [QUESTIONS](../report/logbook/QUESTIONS.md), 20 minutes, no hurry |
 | The report | [GrappStar_Report](../report/GrappStar_Report.md) | draft | later: say it in your own words |
 | A paper for scientists | [paper](../report/paper/README.md) | draft | nothing |

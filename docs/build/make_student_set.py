@@ -28,7 +28,7 @@ SETS = [
          goal="Sheet 1 shows three doors. Take the one that fits your result, then read only that plan: sheet 2, 3 or 4. The dates are in your calendar page: https://claude.ai/artifact/KvsHZYmqf85m4P4q1DJeeL . Print it from there, 2 pages, and lay it on top.", not_yet="Print no strong black dart parts. Launcher plates only as your plan says.",
          files=[("Three_doors", AFTER + "THREE_DOORS.pdf"), ("Plan_YES_it_bites", AFTER + "PLAN_YES.pdf"), ("Plan_HALF_only_sometimes", AFTER + "PLAN_HALF.pdf"), ("Plan_NO_it_does_not", AFTER + "PLAN_NO.pdf"), ("How_hard_is_the_ground", "docs/next_version/soil_hardness/NAIL_TEST.pdf"), ("Garden_test", "docs/next_version/anchor_tests/GARDEN_PULL_TEST.pdf", ["9. One more hour"]), ("Garden_test_form", "docs/next_version/anchor_tests/PULL_FORM.pdf"),
                 ("Four_new_drill_ends", "docs/next_version/drill_bite/plate/DRILL_ENDS_TEST.pdf"),
-                ("Salt_test_before_the_big_scoop", "docs/next_version/table_test/TABLE_TEST_SHEET.pdf", [], "File: 03_wheels_and_scoops.3mf in the zip (3.4 h, with a small cart) holds the same pieces."), ("One_scoop_for_dry_sand", "docs/next_version/one_scoop/TEST_SHEET.pdf", [], "For the sand day: only file the edges and tape on the coins (test 2). Leave out the ten drops."), ("If_you_can_get_to_dry_sand", "docs/next_version/which_ground/SAND_DAY.pdf", ["Second day: one morning on sand"], "Two sheets: page 1 and page 3. Page 2 is a longer test, it is left out here."),
+                ("Salt_test_before_the_big_scoop", "docs/next_version/table_test/TABLE_TEST_SHEET.pdf", [], "File: 03_wheels_and_scoops.3mf in the zip (3.4 h, with a small cart) holds the same pieces."), ("One_scoop_for_dry_sand", "docs/next_version/one_scoop/TEST_SHEET.pdf", [], "For the sand day: only file the edges and tape on the coins (test 2). Leave out the ten drops."), ("If_you_can_get_to_dry_sand", "docs/next_version/which_ground/SAND_DAY.pdf", ["Second day: one morning on sand", "Second day: what the numbers mean"], "Pages 1 and 3. Pages 2 and 4 are a longer test, they are left out here."),
                 ("Evening_chart_for_the_garden_test", "docs/next_version/anchor_tests/EVENING_CHART.pdf"),
                 ("What_to_print_next", "docs/next_version/faster_print/PRINT_THESE_NEXT.pdf", ["Tonight: print one file"], "Your plan decides what is next. The word Now only means: nothing stands in its way."),
                 ("Drill_guide_with_a_bottle", "docs/next_version/drill_bite/BITE_TEST.pdf", ["Does one drill pull itself into the ground"], "An extra for the second drill test. It works without it, too.")],
@@ -136,6 +136,9 @@ def cover(b, s, rows, dst):
         q.pdf(path=dst, prefer_css_page_size=True, print_background=True)
         if len(PdfReader(dst).pages) == 1:
             break
+        if mm == 30:                                          # still too long: smaller letters
+            q.add_style_tag(content="body{font-size:12.4pt!important}h2{margin:3mm 0 1mm!important}img{max-height:26mm!important}")
+            q.pdf(path=dst, prefer_css_page_size=True, print_background=True)
     q.close()
     os.remove(tmp)
     assert len(PdfReader(dst).pages) == 1, (dst, "the cover must be one page")

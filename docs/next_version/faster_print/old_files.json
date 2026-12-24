@@ -281,6 +281,14 @@
   "min": 88,
   "notes": []
  },
+ "docs/report/paper/experiment/pins/ALL_FIVE_PINS_plate_PLA.3mf": {
+  "bad": [],
+  "g": 103.5,
+  "min": 437,
+  "notes": [
+   "paper 240 min"
+  ]
+ },
  "docs/review/attack_wiring/plug_key/on_key_x3_PLA.3mf": {
   "bad": [],
   "g": 1.8,
@@ -336,6 +344,20 @@
    "brim of righting_leg is 7.7 mm wide and 82 % of its ring is there: the supports stand in its place"
   ]
  },
+ "kedge/pack_v38/OLD_do_not_print/round10_strong_black_parts_PPA-CF.3mf": {
+  "bad": [
+   "the program warns: Unsupported overhangs were detected.",
+   "the program warns: Unsupported overhangs were detected.\nModel \"drill_leg_R\" has 1 overhang region(s) that could not get support. Try adjusting the support settings or re-orienting the object."
+  ],
+  "g": 81.2,
+  "min": 334,
+  "notes": [
+   "paper 395 min",
+   "paper 98 g",
+   "brim of frame is 6.1 mm wide and 30 % of its ring is there: the supports stand in its place",
+   "brim of righting_leg is 7.7 mm wide and 82 % of its ring is there: the supports stand in its place"
+  ]
+ },
  "kedge/pack_v38/WAIT_for_the_five_sizes/round10_covers_PETG.3mf": {
   "bad": [],
   "g": 14.5,
@@ -352,17 +374,40 @@
    "paper 60 min"
   ]
  },
- "kedge/pack_v38/OLD_do_not_print/round10_strong_black_parts_PPA-CF.3mf": {
+ "kedge/pack_v39/1_dart_fit_test_PLA.3mf": {
+  "bad": [
+   "the program warns: Unsupported overhangs were detected.",
+   "the program warns: Unsupported overhangs were detected.\nModel \"coupon_bar_E_hook\" has 3 overhang region(s) that could not get support. Try adjusting the support settings or re-orienting the object."
+  ],
+  "g": 64.6,
+  "min": 174,
+  "notes": [
+   "paper 210 min"
+  ]
+ },
+ "kedge/pack_v39/1_dart_fit_test_socket_piece_only_PLA.3mf": {
+  "bad": [],
+  "g": 1.2,
+  "min": 13,
+  "notes": [
+   "paper 5 min"
+  ]
+ },
+ "kedge/pack_v39/1_dart_fit_test_soft_pieces_TPU.3mf": {
+  "bad": [],
+  "g": 3.3,
+  "min": 20,
+  "notes": []
+ },
+ "kedge/pack_v39/3_dart_test_build_PLA.3mf": {
   "bad": [
    "the program warns: Unsupported overhangs were detected.",
    "the program warns: Unsupported overhangs were detected.\nModel \"drill_leg_R\" has 1 overhang region(s) that could not get support. Try adjusting the support settings or re-orienting the object."
   ],
-  "g": 81.2,
-  "min": 334,
+  "g": 127.9,
+  "min": 409,
   "notes": [
-   "paper 395 min",
-   "paper 98 g",
-   "brim of frame is 6.1 mm wide and 30 % of its ring is there: the supports stand in its place",
+   "brim of frame is 5.7 mm wide and 28 % of its ring is there: the supports stand in its place",
    "brim of righting_leg is 7.7 mm wide and 82 % of its ring is there: the supports stand in its place"
   ]
  },

@@ -71,7 +71,7 @@ def test_nothing_in_the_small_zip_names_a_file_that_is_not_in_it(tmp_path):
 
 
 def test_every_launcher_print_waits_for_the_police():
-    """09, 11a and 11b are launcher parts. 10, the key test, is not decided"""
+    """10, 09, 11a and 11b are launcher parts"""
     (tmp := os.path.join(B.OUT, B.PAGE)); t = " ".join(subprocess.run(["pdftotext", "-raw", "-f", "2", "-l", "2", tmp, "-"], capture_output=True, text=True, check=True).stdout.split())
-    for a, b in (("09_soft_bumpers.3mf", "11a_winch"), ("11a_winch_turning_parts.3mf", "11b_winch")): assert "Only after the police have answered" in t[t.index(a):t.index(b, t.index(a))], a
+    for a, b in (("10_bearing_pieces.3mf", "09_soft"), ("09_soft_bumpers.3mf", "11a_winch"), ("11a_winch_turning_parts.3mf", "11b_winch")): assert "Only after the police have answered" in t[t.index(a):t.index(b, t.index(a))], a
     assert "After 11a" in t[t.index("11b_winch_frame_and_crank.3mf"):]

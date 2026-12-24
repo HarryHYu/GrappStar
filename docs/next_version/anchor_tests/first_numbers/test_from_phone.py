@@ -52,6 +52,8 @@ def test_comma_for_point(tmp_path):
     quoted = re.sub(r",(\d+)\.(\d+),", r',"\1,\2",', Y); assert go(tmp_path, quoted)["Q"][0]["ratio"] == a["Q"][0]["ratio"]
     torn = go(tmp_path, change(Y, 2, "long screw", "settled soil,2,long screw,5,68,0,out,PRETEND")); said(torn, "torn a number in two", "Left out"); assert torn["Q"][0]["rounds"] == a["Q"][0]["rounds"] - 1
     said(go(tmp_path, change(Y, 2, "long screw", "settled soil,2,long screw,5,68,,out,PRETEND")), "read 5.68 kg. The comma was a decimal point")
+def test_soil_values(tmp_path):
+    said(go(tmp_path, Y), "No soil values are noted"); r = go(tmp_path, change(Y, 1, "thick stick", L(1, "thick stick", 5, note="PRETEND SOIL VALUES: jar A; rod 4 mm: 1 1 2 1 1 kg"))); said(r, "Soil, noted with round 1: jar A; rod 4 mm"); assert "No soil values" not in "".join(r["said"])
 def test_newtons(tmp_path):
     r = go(tmp_path, change(Y, 2, "long screw", L(2, "long screw", "55 N"))); said(r, "55 N are newtons, I used 5.61 kg")
     said(go(tmp_path, change(Y, 2, "long screw", L(2, "long screw", "55"))), "55 kg cannot be", 'write "55 N"', "Left out")

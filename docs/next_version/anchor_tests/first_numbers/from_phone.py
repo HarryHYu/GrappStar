@@ -103,6 +103,9 @@ def clean(text, up=False):
             for p in two: p["kg"] = None; p["end"] = "twice"
         good = [p for p in here if p["kg"]]
         if len({p["soil"] for p in good}) > 1: said.append(f"Round {rnd}: two different soils in one round ({', '.join(sorted({p['soil'] for p in good}))}). The whole round is left out."); [p.update(kg=None, end="two soils") for p in good]
+    if not up:
+        soilv = [p for p in P if "SOIL VALUES:" in p["note"]]; [said.append(f"Soil, noted with round {p['round']}: {p['note'].split('SOIL VALUES:')[1].strip()}") for p in soilv]
+        if not soilv: said.append("No soil values are noted (closed jar, thin rod, weight of a litre). Without them nobody else can use these pulls. Do you have them on the form? Put them into the note of one pull.")
     good = [p for p in P if p["kg"]]
     if up: return good, P, said
     for q in odd(good): said.append(f"Look again: round {q['round']}, {q['piece']}, {q['kg']:.2f} kg is far from the other pulls of this piece (middle {q['other']:.2f} kg)." + (f" In newtons it would fit: {q['kg']:.2f} N are {q['kg'] / A.G:.2f} kg." if q["newton"] else "") + " It stays in, I do not take out numbers because they look odd.")

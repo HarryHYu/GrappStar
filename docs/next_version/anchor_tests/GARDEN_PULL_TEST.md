@@ -35,7 +35,7 @@ Luggage scale, two phones (one films, one ticks), power bank. **Cord: your 1 mm 
 | Full of roots. The thumb only makes a dent | firm lawn |
 | Only a fingernail marks it, or it is full of stones | do not test here |
 
-**Jar test** (start first): fill a third of the jar with soil, add water to three quarters and a drop of washing-up liquid. Shake for 3 minutes, put it down. Mark the height after 1 minute (that is the sand) and after 2 days (that is all). Write both on the form.
+**Jar test** (start first): fill a third of the jar with soil, add water to three quarters and a drop of washing-up liquid. Shake for 3 minutes, put it down. Mark the height after 1 minute (that is the sand) and after 2 days (that is all). Write both on the form. **Each morning also one closed jar of soil from beside the patch,** five presses of the thin rod, weight of a litre (GARDEN_DAY).
 
 **Photos:** the place; the cut soil with a ruler; the jar; each piece in the ground and its hole, ruler beside it, for the first two rounds; anything that broke.
 

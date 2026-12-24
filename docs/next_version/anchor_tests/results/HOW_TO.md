@@ -5,6 +5,7 @@ You come in with a filled form. **Nothing here has been measured yet. The exampl
 1. Open **ENTER_PULLS.html** on the phone. It is one file and needs no internet. If the page does nothing on an iPhone, the Files app only shows a preview: open it on a laptop instead.
 2. Choose the soil and the pieces of your rounds. The page starts with settled soil and thick stick, long screw, middle stick. Only two pieces today? Tap the third away.
 3. Type the kg, press the return key. The page goes to the next piece and the next round by itself. "Out" is set already, tap **limit**, **stone** or **broke** if it was that. After stone or broke it goes on with a new round. The order of typing does not matter.
+   **Soil of this morning, once a day:** tap that button under the note of the first pull and fill in three boxes: jar label, five rod numbers, weight of a litre. They go into the note.
 4. It stops impossible numbers. It asks once about strange ones, for example 40 instead of 4.0.
 5. After round 12 the page says in a box under the picture what is next: finished, stop, or 8 more rounds. It shows the two small sums behind it. For the 8 more type 41 as the round, the page goes on to 48 by itself.
    Rounds 13 to 15: tap **straight up**. They get their own table.

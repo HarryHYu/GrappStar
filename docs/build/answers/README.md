@@ -51,4 +51,12 @@ All five began at the front page and found no word for the AI in the chat there.
 
 **Played once more after the repair,** two new fresh readers, other words: the photo with "yooo it went in" got one next step (the flat line, three tries, new photo), no yes, no wrong number. "nah didnt go", "is all this even needed" and "filmed it" got short right answers. One file before the right one. But the program was wrong for two of these three: now it knows messages that hold no thing at all. That last repair was tried with eleven short sentences, not played again.
 
+## After a silence, played on 24 December 2026
+
+"hi whats next" or an old page after 3 to 23 days, on 27 and 30 December, 3, 7, 9, 14 (20:00) and 16 January, once with nothing measured and once with the drill and half a garden done. Four fresh readers, 15 first messages, all invented. Nobody blamed, nobody sent a list.
+
+- **Before:** the seven answers were right, but the readers had to find them against `--state`. On the last evening before the end of Diamond it said "today: nothing", with the hand-in at place 14 of 15 under "should be over". A half garden stood there as over. A page from last week had no rule.
+- **Now** `--state` has a part ONE STEP TODAY: one step and one question for the day, from the days in `dates.json` and from what is measured. All eight answers of the second play used it and fitted the day. One of them named two steps: on 7 January Conrad stands beside the next test.
+- What still fits after a late start stands in `started_late/STARTED_LATE.md`, not here.
+
 Our own judgement, not from a paper: the question to ask back, and the order of the lines.

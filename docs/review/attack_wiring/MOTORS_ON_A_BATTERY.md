@@ -14,7 +14,7 @@
 | `base/stages/2_motor/img/2_motor.md`, tests 1 and 2 (also `HOW_TO_BUILD_2_motor_side.pdf`) | How the wires are joined, and which fuse. This big motor can take 12 A or more when it stands still (guess): **thin clip leads get hot** | "Use the battery wire with the **20 A** fuse. Twist 2 cm of bare wire together, tape round each joint by itself (no screw terminals are on the parts list). No thin clip leads. The yellow plug is the switch: one person holds it and does nothing else." |
 | `testkit/protocols/T1_drill_bite.md`, step 3 (also `5_One_drill_in_the_soil.pdf`) | "Let it go on until it stops by itself" leaves the motor standing under power | "It stands still? **Battery out within 2 seconds**, then measure how deep it is." And: "The battery plug is the switch. A second person holds it." |
 | `docs/safety/SMALL_TESTS_CARD.md`, line 41 | How long it may stand still | "Motor: battery only through a fuse. **It stands still: plug out within 2 seconds.** Plug out before a hand goes to the screw." |
-| `docs/next_version/set_before/KIT.md`, lines 50 and 51 | "0.13 N m, that is about 0.25 A": the same current can mean 0.11 to 0.2 N m (calculated), nobody has measured it | "Evening D measures it: grams on a kitchen scale at 5 cm." |
+| `docs/next_version/set_before/KIT.md`, lines 50 and 51 | "0.13 N m, that is about 0.25 A": the same current can mean 0.11 to 0.2 N m (calculated), nobody has measured it | "Evening D measures it: the heaviest water bottle it can lift." |
 
 ## Fine as they are
 

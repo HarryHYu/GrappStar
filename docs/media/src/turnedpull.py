@@ -9,7 +9,8 @@ from mathutils import Matrix
 import gs_env as E, gs_mats as G, gs_models as D, scoopcut as K, finger as FG, shots as S, shot_sandcart as SC, film_q as Q
 from shot_mornings import wood_mat
 
-FPS = 24; R, XA, FACE, YW = 47.5, 98.0, 104.8, 96.8; MOVE = 40.0; DX = 235.0                    # DX: the board stands this much further away than in the still cart_sand
+FPS = 24; R, XA, FACE, YW = 47.5, 98.0, 104.8, 96.8; MOVE = 40.0; DX = 655.0                    # DX: the board stands this much further away than in the still cart_sand, just beyond the trench
+TRENCH = (-200.0, 1000.0, 250.0); HEAP = (640.0, 820.0, 210.0, 95.0)          # dug 12 cm deep and filled level with dry sand: x from, to, half its width; the heap of damp sand that came out: x, y, radius, height
 T = dict(a=0.0, b=3.0, pin1=3.55, out1=4.35, pin2=4.45, out2=5.25, c=5.6, tight=6.2, go=6.6, stop=10.6, near=8.5, d=11.4, end=13.0); HOLD = -200.0     # HOLD: where the helper's hands are on the cross stick, from the middle of the cart
 
 
@@ -100,11 +101,13 @@ class Sand:
     D = 2.0
     def __init__(s, seed=5):
         s.S = S.Sand(seed); s.x = np.arange(-300.0, 300.1, s.D); s.y = np.arange(-190.0, 190.1, s.D); s.gx, s.gy = np.meshgrid(s.x, s.y); r = np.random.default_rng(17); s.h0 = s.dug(s.gx, s.gy)
-        X = E.graded(60, 1.8, 560, 60000, 1.05); Y = E.graded(0, 1.8, 330, 60000, 1.05); s.mx, s.my = np.meshgrid(X, Y); s.b = s.plain(s.mx, s.my); n, m = len(X), len(Y); i = np.arange(m - 1)[:, None] * n + np.arange(n - 1)[None]
-        me = D.mesh("sandground", np.c_[s.mx.ravel(), s.my.ravel(), s.b.ravel()] * D.MM, np.stack([i, i + 1, i + n + 1, i + n], -1).reshape(-1, 4), S.sand_mat(), smooth=0); me.shade_smooth(); me.attributes.new("moist", "FLOAT", "POINT"); s.top = D.obj("sand", me, "ENV")
+        X = E.graded(420, 1.9, 960, 60000, 1.05); Y = E.graded(60, 1.9, 420, 60000, 1.04); s.mx, s.my = np.meshgrid(X, Y); s.b = s.plain(s.mx, s.my); n, m = len(X), len(Y); i = np.arange(m - 1)[:, None] * n + np.arange(n - 1)[None]
+        me = D.mesh("sandground", np.c_[s.mx.ravel(), s.my.ravel(), s.b.ravel()] * D.MM, np.stack([i, i + 1, i + n + 1, i + n], -1).reshape(-1, 4), S.sand_mat(), smooth=0); me.shade_smooth(); me.attributes.new("moist", "FLOAT", "POINT").data.foreach_set("value", (0.60 * s.moist(s.mx, s.my)).ravel().astype(np.float32)); s.top = D.obj("sand", me, "ENV")
         g = S.sand_mat("grain", True); s.sets = []
-        for name, k, cx, sx_, sy_, lo, hi, p, sub, sink in (("fine", 260000, 120, 330, 230, 0.30, 1.0, 2.0, 1, (-0.2, 0.5)), ("near", 60000, 0, 130, 75, 0.35, 1.3, 2.5, 1, (-0.1, 0.8)), ("clumps", 700, 80, 380, 300, 1.0, 3.6, 5.0, 2, (-0.3, 0.4))):
-            x, y = r.normal(cx, sx_, k), r.normal(0, sy_, k); sz = lo + (hi - lo) * r.random(k) ** p; st = K.Stones(name, k, g, r, sub=sub); s.sets.append((st, x, y, sz, sz * r.uniform(*sink, k)))
+        for name, k, cx, sx_, sy_, lo, hi, p, sub, sink in (("fine", 330000, 330, 440, 230, 0.30, 1.0, 2.0, 1, (-0.2, 0.5)), ("near", 60000, 0, 130, 75, 0.35, 1.3, 2.5, 1, (-0.1, 0.8)), ("clumps", 700, 80, 380, 300, 1.0, 3.6, 5.0, 2, (-0.3, 0.4))):
+            x, y = r.normal(cx, sx_, k), r.normal(0, sy_, k); keep = s.moist(x, y) < 0.5; x, y = x[keep], y[keep]; k = len(x); sz = lo + (hi - lo) * r.random(k) ** p; st = K.Stones(name, k, g, r, sub=sub); s.sets.append((st, x, y, sz, sz * r.uniform(*sink, k)))
+        k = 90000; x, y = r.uniform(TRENCH[0] - 60, TRENCH[1] + 60, k), r.choice((-1, 1), k) * r.uniform(TRENCH[2] - 30, TRENCH[2] + 140, k); q = 26000; x[:q], y[:q] = HEAP[0] + r.normal(0, 130, q) * 1.25, HEAP[1] + r.normal(0, 110, q); keep = s.moist(x, y) > 0.5; x, y = x[keep], y[keep]; k = len(x)          # damp grains and little lumps
+        sz = 0.35 + 3.0 * r.random(k) ** 12; st = K.Stones("damp", k, K.sand_mat("damp_grain", "grain"), r, sub=1); pal = np.array([K.rgb(c) for c in ("#9c8562", "#8b7452", "#ae9771", "#7a6445", "#bda682")]); st.tone(np.clip(pal[r.integers(0, 5, k)] * r.uniform(0.85, 1.12, k)[:, None], 0, 0.95)); s.sets.append((st, x, y, sz, sz * r.uniform(-0.3, 0.4, k)))
         # grains that ride up on the rim behind the wheel and fall off again
         k = 2400; s.rk = r.integers(0, 4, k); s.rt = r.random(k); s.ry = r.uniform(-7.0, 7.0, k); s.ra = np.radians(r.uniform(4, 34, k)) * r.random(k) ** 0.5; s.rs = 0.4 + 1.0 * r.random(k) ** 2.5; s.ride = K.Stones("riding", k, g, r, sub=1); s.reset()
 
@@ -112,10 +115,19 @@ class Sand:
         """the board lies in the sand"""
         x0, x1, y0, y1 = S.BOARD; b = np.maximum(np.maximum(x0 + DX - x, x - x1 - DX), np.maximum(y0 - y, y - y1)); w = np.clip(1 - b / 45.0, 0, 1); w = w * w * (3 - 2 * w); return h * (1 - w) + np.where(b < 0, 28.0, 33.0) * w
 
+    def zones(s, x, y):
+        """how much a place belongs to the filled trench, to the border of damp sand along its long sides, to the heap"""
+        n = 1.0 * s.S.noise(s.S.a, x * 0.9 + 300, y * 0.9, 0.004); m = s.S.noise(s.S.a, x * 2.1, y * 2.1 + 900, 0.004); ss = lambda a: (lambda q: q * q * (3 - 2 * q))(np.clip(a, 0, 1)); ay = np.abs(y)
+        along = np.maximum(TRENCH[0] - x, x - TRENCH[1]); tr = ss(0.5 - np.maximum(along, ay - TRENCH[2]) / 14.0 - 0.35 * m); edge = ss(0.5 - (np.abs(ay - TRENCH[2] - 50.0) - 46.0 - 9.0 * n) / 14.0 - 0.4 * m) * ss(0.5 - (along - 10.0 * n) / 30.0) * (1 - tr)
+        d = np.hypot((x - HEAP[0]) / 1.25, y - HEAP[1]) / HEAP[2]; return tr, edge, np.clip(1.0 - d - 0.10 * n, 0, 1), d
+
     def plain(s, x, y):
-        """dry sand with ripples of the wind; the lane where the cart is pulled was loosened by hand (SAND_DAY: fresh sand for every pull), so it has soft lumps and no ripples"""
-        q = np.maximum(np.abs(x - 90.0) - 560.0, (np.abs(y) - 250.0) * 1.3) + 45.0 * s.S.noise(s.S.a, x * 0.9 + 300, y * 0.9, 0.004); w = np.clip(0.5 - q / 130.0, 0, 1); w = w * w * (3 - 2 * w)
-        soft = S.SAND + 2.6 * s.S.noise(s.S.a, x * 1.5, y * 1.5 + 700, 0.004) + 0.8 * s.S.noise(s.S.b, x * 0.6, y * 0.6, 0.0015) + 0.25 * s.S.noise(s.S.b, x, y, 0.0015); return s.board(x, y, s.S.base(x, y) * (1 - w) + soft * w)
+        """a thin dry layer with ripples of the wind; in it the trench, filled level; damp sand beside it and in a heap behind"""
+        tr, edge, hp, _ = s.zones(x, y); a, b, c = s.S.noise(s.S.a, x * 1.5, y * 1.5 + 700, 0.004), s.S.noise(s.S.b, x * 0.6, y * 0.6, 0.0015), s.S.noise(s.S.b, x, y, 0.0015)
+        level = S.SAND + 1.3 * a + 0.5 * b + 0.25 * c; damp = S.SAND + 3.0 + 2.2 * a + 1.0 * b + 0.4 * c; h = s.S.base(x, y); h = h * (1 - edge) + damp * edge; h = h * (1 - tr) + level * tr
+        return s.board(x, y, h * (1 - 0.8 * np.clip(hp * 6, 0, 1)) + 0.8 * S.SAND * np.clip(hp * 6, 0, 1) + HEAP[3] * hp ** 0.85 + 4.0 * a * np.clip(hp * 4, 0, 1))
+
+    def moist(s, x, y): _, edge, hp, d = s.zones(x, y); return np.maximum(edge, np.clip((1.05 - d) / 0.08, 0, 1))
 
     def dug(s, x, y):
         """what digging in changed: sand pushed up to the axles round each wheel, the belly free"""
@@ -164,7 +176,7 @@ class Front:
             if n in ("stone", "screw"): q.hide_render = True; continue
             (s.still if n in ("board", "ruler", "tick", "peg") else s.go).append(q)
         for q in s.still: q.matrix_world = mat(move(DX))
-        s.line = G.rope("pullcord", "#e8641a"); s.sand = sand; s.cx = 295.0
+        s.line = G.rope("pullcord", "#e8641a"); s.sand = sand; s.cx = 600.0
         cord = lambda x, y: np.maximum(sand.level((x + s.cx / 1000) * 1000, y * 1000), 53.0 * np.exp(-(y / 0.022) ** 2)) / 1000 + 0.0012; Q.cloth("towel", "#7f97a8", s.cx / 1000, 0.0, 0.15, 0.26, cord, 3)
 
     def set(s, d, tight):
@@ -192,9 +204,9 @@ def scene(tall, cam_key, OPT):
             a = (XA - 28.0, near[0]) if s < T["out1"] + 0.06 else (-XA + 28.0, near[1]); picker.set((a[0], -(FACE + 9.0 + a[1]), R + 16.0))
         else: picker.set(None)
         k = lambda n, dflt: tuple(float(q) for q in OPT[n].split(",")) if n in OPT else dflt
-        if s < T["b"]: v = s / T["b"]; pos, tgt, lens = ((1.30 - 0.05 * v, -0.52, 0.42), (0.27, 0.0, 0.10), 36) if not tall else ((1.42 - 0.05 * v, -0.56, 0.80), (0.29, 0.0, 0.16), 38)
+        if s < T["b"]: v = s / T["b"]; pos, tgt, lens = ((1.96 - 0.06 * v, -0.80, 0.70), (0.50, 0.03, 0.10), 40) if not tall else ((1.98 - 0.06 * v, -0.62, 1.10), (0.56, 0.0, 0.10), 44)
         elif s < T["c"]: v = (s - T["b"]) / (T["c"] - T["b"]); pos, tgt, lens = ((-0.08 - 0.06 * v, -0.82, 0.30), (0.02 - 0.04 * v, -0.07, 0.10), 45) if not tall else ((-0.10 - 0.06 * v, -0.86, 0.46), (0.02 - 0.04 * v, -0.07, 0.13), 38)
-        elif s < T["near"]: v = between(s, T["c"], T["near"]); pos, tgt, lens = ((0.40 - 0.03 * v, -1.48, 0.52), (0.285, 0.0, 0.14), 35) if not tall else ((1.24 - 0.04 * v, -1.08, 0.98), (0.36, 0.0, 0.20), 36)
+        elif s < T["near"]: v = between(s, T["c"], T["near"]); pos, tgt, lens = ((0.00 + 0.03 * v, -1.68, 0.76), (0.385, 0.02, 0.11), 34) if not tall else ((2.04 - 0.05 * v, -0.92, 1.26), (0.57, 0.0, 0.13), 37)
         elif s < T["d"]: v = between(s, T["near"], T["stop"]); pos, tgt, lens = ((-0.30 + 0.03 * v, -0.56, 0.17), (-0.02 + 0.03 * v, -0.08, 0.075), 42) if not tall else ((-0.32 + 0.03 * v, -0.62, 0.27), (0.0 + 0.03 * v, -0.08, 0.13), 38)
         else: v = (s - T["d"]) / (T["end"] - T["d"]); pos, tgt, lens = ((-0.44 + 0.03 * v, -0.62, 0.30), (0.03, -0.04, 0.10), 42) if not tall else ((-0.50 + 0.03 * v, -0.66, 0.46), (0.04, -0.03, 0.15), 38)
         cam_key(cam, k("cam", pos), k("tgt", tgt), float(OPT.get("lens", lens)), k("focus", (tgt[0], -0.10, 0.08)))

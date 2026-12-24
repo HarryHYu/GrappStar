@@ -2015,13 +2015,14 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 |  |  | docs/next_version/winch_rescue/HANDS.md:12 | flat place, knocking when it rolls |
 | `wi_out` | Answer: Write it down. It counts | docs/next_version/winch_rescue/WINCH_RESCUE.pdf page 2 | Pull, wheels free |
 |  |  | docs/next_version/winch_rescue/WINCH_RESCUE.pdf page 2 | when it comes out (40 cm) in 4 of 5 tries and the anchor slipped less than 10 cm |
-| `ss_two` | Answer: First morning the cart, second the scoop and the winch | docs/next_version/test_days/SAND_DAY_PLAN.md:7 | \| **Morning 1** \| Only the cart: locked, free, turned, half speed. 5 rounds, **20 pulls** \| |
+| `ss_two` | Answer: First morning the cart, second the scoop and the winch | docs/next_version/test_days/SAND_DAY_PLAN.md:7 | \| **Morning 1** \| Only the cart: locked, free, turned. 6 rounds, **18 pulls** \| |
 |  |  | docs/next_version/test_days/SAND_DAY_PLAN.md:8 | 5 rounds, **10 pulls**. Then the winch, 5 tries |
 |  |  | docs/next_version/which_ground/SAND_DAY.pdf page 5 | Another morning has other sand |
 |  |  | docs/next_version/test_days/SAND_DAY_PLAN.md:8 | One of them not printed? Do the other |
-| `ss_half` | Answer: Half speed: 11 to 1 o'clock while the cart comes 10 cm | docs/next_version/which_ground/SAND_DAY.pdf page 1 | Count to ten: pull 10 cm, the helper brings the sticks only from 11 to 1 o'clock, evenly |
-|  |  | docs/next_version/which_ground/SAND_DAY.pdf page 1 | the highest up to 4 cm and the highest up to |
-|  |  | docs/next_version/test_days/SAND_DAY_PLAN.md:45 | **Half speed is its own kind:** |
+| `ss_half` | Answer: Half speed: 11 to 1 o'clock while the cart comes 10 cm | docs/next_version/which_ground/SAND_DAY.md:89 | **Half speed: for another day, not in the 18 pulls** |
+|  |  | docs/next_version/which_ground/SAND_DAY.md:89 | from 11 to 1 o'clock, while the cart is pulled 10 cm in 10 seconds |
+|  |  | docs/next_version/which_ground/SAND_DAY.md:90 | the highest up to 4 cm, and the highest up to 10 cm |
+|  |  | docs/next_version/which_ground/SAND_DAY.md:92 | Stop at 6 kg: write 6 |
 | `ss_brk` | Answer: Stop the scoop rounds. Go on with the winch | docs/next_version/test_days/SAND_DAY_PLAN.md:51 | **Scoop broken? Stop the rounds, go on with the winch.** |
 |  |  | docs/next_version/test_days/SAND_DAY_PLAN.md:50 | Fewer than 5 full rounds: no answer. |
 | `om_s` | Red page: Black clip away. Then the battery out | docs/build/one_motor/ONE_MOTOR.pdf page 2 | Take it away: it stops. |
@@ -2133,7 +2134,7 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 | `hc_ok` | Answer: Not yet. That is only one half | firmware/dart/harness_check/HARNESS_CHECK.pdf page 2 | nothing wrong that it can see. It does not mean: everything is right. |
 |  |  | firmware/dart/harness_check/HARNESS_CHECK.pdf page 2 | No battery before both halves are ticked. |
 |  |  | firmware/dart/harness_check/HARNESS_CHECK.pdf page 1 | Afterwards load the dart |
-| `fb_s` | Red page: Pull the ON plug. Then ask | firmware/dart/power/FIRST_TEN_MINUTES.pdf page 1 | Then nobody reaches for the plug: everybody out, 000. |
+| `fb_s` | Red page: Cells cold? Then pull the ON plug | firmware/dart/power/FIRST_TEN_MINUTES.pdf page 1 | Then nobody reaches for the plug: everybody out, 000. |
 |  |  | firmware/dart/power/FIRST_TEN_MINUTES.pdf page 1 | pulling it breaks |
 |  |  | firmware/dart/power/FIRST_TEN_MINUTES.pdf page 1 | has a phone to call 000 |
 | `fb_mv` | Answer: A motor wire sits on a wrong point | firmware/dart/power/FIRST_TEN_MINUTES.pdf page 1 | a motor wire on a wrong pad |

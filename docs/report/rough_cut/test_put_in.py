@@ -169,3 +169,15 @@ def test_facts_and_questions_no_text_to_read_aloud():
     for cut, w in ((r.long_cut(), na.LONG), (r.short_cut(), na.SHORT)):
         q = na.plan(cut, w); assert all(a[0] + a[1] <= b[0] for a, b in zip(q, q[1:]))
     with pytest.raises(AssertionError): na.plan(r.short_cut(), {**na.SHORT, "2.hand": ("We have built an anchor.", "What is it?")})
+
+
+def test_clips_in_the_folder_of_the_phone_are_not_passed_over(tmp_path):
+    (tmp_path / "100APPLE").mkdir(); (tmp_path / "100APPLE" / "A.mov").write_bytes(b"x"); (tmp_path / "100APPLE" / "._A.mov").write_bytes(b"x"); (tmp_path / "empty").mkdir()
+    pick, say = p.choose(str(tmp_path)); assert not pick and any("100APPLE: a folder with 1 films" in x and "one step up" in x for x in say) and not any("empty" in x for x in say)
+
+
+def test_the_room_on_the_phone_and_the_evening_rule():
+    import phone_space as ps, subprocess
+    assert ps.gb("1080p") == (1.1, 4.7) and ps.gb("4K") == (3.1, 12.6) and ps.FREE >= 2 * ps.gb("1080p")[1] > 5 / 2
+    t = " ".join(subprocess.run(["pdftotext", os.path.join(os.path.dirname(os.path.abspath(p.__file__)), "PHONE_TO_FILM.pdf"), "-"], capture_output=True, text=True).stdout.split())
+    for w in ("1080p at 30", "Not 4K.", "10 GB free", "1 to 5 GB, in 4K 3 to 13 GB", "The numbers as text into the chat", "Delete nothing before that."): assert w in t, w

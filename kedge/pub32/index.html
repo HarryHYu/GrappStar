@@ -142,7 +142,9 @@ function resize(){const w=innerWidth,h=innerHeight;if(canvas.width!==Math.floor(
 function loop(){resize();place();renderer.render(scene,cam);requestAnimationFrame(loop);}loop();
 // deployment animation
 let anim=null;
-function spinAll(on,dt){for(const q of parts){if(!q.spin)continue;const isFoot=q.p.name==='foot_auger';const run=isFoot?on.foot:on.drill;if(run)q.spin.rotation[q.spinAxis]+=(q.p.name.includes('_R_')?-1:1)*dt*9;}}
+function spinAll(on,dt){for(const q of parts){if(!q.spin)continue;const isFoot=q.p.name==='foot_auger';const run=isFoot?on.foot:on.drill;
+  // a right-hand thread goes in clockwise seen towards its tip, a left-hand one the other way. Tips: drills at +x, foot drill at -z. The hand stands in the part's note (since dart 35 the left drill is the left-hand one)
+  if(run)q.spin.rotation[q.spinAxis]+=(/left-hand/.test(q.p.note)?-1:1)*(isFoot?-1:1)*dt*9;}}
 function frame(t0){const T=(performance.now()-t0)/1000;const K=P.KICK_DEG,D=P.DEPLOY_DEG;let k,d,on={foot:false,drill:false},ph;
   if(T<6){k=K*Math.min(T/6,1)*Math.min(1,(T/6))**0+0;k=K*(T/6);on.foot=k>175;ph=k<175?'kick leg swinging out over the nose':'foot auger spinning in while the kick pushes it down';d=0;}
   else if(T<7.5){k=K;d=0;on.foot=T<7;ph='foot finishing';}

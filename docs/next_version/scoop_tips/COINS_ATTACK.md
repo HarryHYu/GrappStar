@@ -36,6 +36,7 @@ Pull: middle value, 1 = the scoop as planned without coins. The other rows are i
 
 ## Where this sum is weak
 
+- **The table began to pull 0.2 s after letting go,** while the scoop was still falling back ([COINS](COINS.md), step 6). Eleven rows were run once more, let go for 3 seconds ([coins_attack_let_go.txt](coins_attack_let_go.txt)). With the edge as planned the same things break it: one heap lost 71 / 97 / 43, cord 10 degrees sideways 99 / 97 / 62, 10 degrees upwards 69 / 68 / 100. **With an edge of 0.40 mm one more does:** one heap 1 cm further out, 74 / 99 / 66. Draw the first 10 cm by hand and it does not fall back.
 - **Whether wet tape lets go is not calculated,** only what follows. Try it: tape coins on wet plastic, wipe it over sand, look.
 - The lost coins vanish. In truth they may lie in front of the hoop or under the blade.
 - Ripples are a smooth wave across the pull, as hard as flat sand. The sand does not flatten under the scoop.

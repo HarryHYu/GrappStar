@@ -481,7 +481,7 @@ EASY = {"2_motor": [("cut 40 mm long", "cut 4 cm long: half the long side of a b
                        ("less than 1 mm: good.", "less than 1 mm: good. (A bank card is nearly as thick.)")],
         "5_all_together": [("9 m (not more: it would climb over the rim)", "9 m (not more: it would climb over the rim), about ten big steps"),
                              ("The strong black parts must be in before any spring goes on.", "The strong black parts must be in before any spring goes on: those of the launcher as BOOK_3 says, those of the motor side after test 3 (last page)."),
-                             ("Stop and send a photo when:", "**After 5 shots with springs the motor rests 30 minutes** (calculated: it warms by about 33 degrees and needs that long to lose two thirds). Stop and send a photo when:"),
+                             ("**When the winch pulls: 1 minute at most, then 3 minutes rest.**", "**When the winch pulls: 1 minute at most, then 3 minutes rest.** Before the next shot take all the pulled line off the drum by hand and wind it on again: a tight turn can bite between the others, and the 10 cm test does not find it."),
                              ("**Before test 4:** same place,", "**Before test 4:** the strong black parts of the motor side are in (last page). Same place,"),
                              ("\n## Send back\n", BLACK + "\n## Send back\n")]}
 # these files are printed in another order than the stages: the big deck tile comes last (tools/book_of_plates.py), so step 3 needs a second stand
@@ -524,7 +524,7 @@ def _stage_md(name, title):
 
 
 GUIDES = [dict(out="HOW_TO_BUILD_2_motor_side.pdf", title="The motor side: print it, build it, try it", foot="The motor side", sets=("drive", "motor"),
-               about="Do this when the launcher works by hand. **The file with \"after motor photos\" in its name waits for the photos of your motor:** the new cover, the drive disc, the loose ring and the check sheet in it are still drawn from guesses. The rest can be printed at any time.",
+               about="Do this when the launcher works by hand, **so only after the police have answered.** **The file with \"after motor photos\" in its name waits for the photos of your motor:** the new cover, the drive disc, the loose ring and the check sheet in it are still drawn from guesses. The rest can be printed at any time.",
                stages=((2, "2_motor", "Part A: the motor on the table"), (5, "5_all_together", "Part B: everything together")))]
 
 

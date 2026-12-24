@@ -10,7 +10,7 @@ import zipfile
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
 OLD = os.path.join(HERE, "settings_inside_old.txt")
-LOGS = ("docs/test_runs/", "docs/review/", "review/")          # what was done and found: nobody prints from these
+LOGS = ("docs/test_runs/", "docs/review/", "review/", "docs/safety/THE_25_FACTS.md")          # what was done and found: nobody prints from these
 INSIDE = "Metadata/project_settings.config"
 NAME = re.compile(r"[\w./+-]+\.3mf")
 

@@ -27,7 +27,7 @@ In this order. The times are guesses, nobody has done the tests yet.
 | Test | Question | Time | Possible now? |
 |---|---|---|---|
 | [T0](protocols/T0_check_tools.md) | Are scale and phone right? | 1 hour | **yes, today** |
-| [T8](protocols/T8_springs.md) | How stiff are the springs? | 1.5 hours | **yes, when the springs are in your hand** |
+| [T8](protocols/T8_springs.md) | How stiff are the springs? | 1.5 hours | **no, only after the police have answered** |
 | [T7](protocols/T7_soil.md) | What soil is it? | 1 hour a soil, the jar stands 2 days | **yes, today** |
 | [T9](protocols/T9_stick.md) | How strong is the soil? A stick and a scale | half an hour a soil | **yes, today** |
 | [T1](protocols/T1_drill_bite.md) part A | Does one drill bite? | 45 minutes a soil | when a drill sits on its motor and arm, and the small supply board is set to 8.0 V |
@@ -120,7 +120,7 @@ Files from the old sheet have one number only. The program still reads them. Tha
 ## A weekend without the dart (possible now)
 
 1. **Friday evening:** jars for two or three soils (T7), scale and phone (T0).
-2. **Saturday:** T9 and the rest of T7 in every soil you have. A drill on its motor, and the supply board set to 8.0 V? Then T1 part A beside it. Springs there? T8.
+2. **Saturday:** T9 and the rest of T7 in every soil you have. A drill on its motor, and the supply board set to 8.0 V? Then T1 part A beside it.
 3. **Sunday:** T9 once more in the same soils, that shows how much a day changes. Read the jars. Type in, run the program.
 
 Then you have measured soils, and you know which one is strongest. Put these files into the project before the first pull with the dart. The date then shows that the prediction came first.

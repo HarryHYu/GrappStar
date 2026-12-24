@@ -38,7 +38,7 @@ T = dict(
             clean=["In the folder Print these next the two files are called 11a and 11b.", "Brim (the thin rim) off all {parts} parts, also between the gear teeth and off the two tiny keys. Do not lose the keys.", "Knife once round every red edge."],
             check=[("All {parts} parts on the kitchen scale.", "About {grams} g.", "Under {less} g: not printed full. Stop."),
                    ("Drum over the upright shaft, then the round bearing plate.", "The drum slides down by itself. The plate turns freely.", "Scrape the red edges again. Still stuck: stop."),
-                   ("Collar onto the coarse screw of the shaft.", "Runs with one finger, rattles a little.", "Cut off strings. Still stiff: stop."),
+                   ("Collar, teeth first, onto the coarse screw of the shaft.", "Runs with one finger, rattles a little.", "Cut off strings. Still stiff: stop."),
                    ("Round bearing plate into the frame, 1 screw in and out, three times.", "The screw bites every time.", "It slips, or the plastic splits: stop."),
                    ("One small key and one steel bearing into the drive gear, as on the right page, steps 1 and 2.", "In without a hammer, the last bit a little harder. The inner ring turns one way only.", "Scrape the seat, never the teeth. Still tight: stop, no hammer."),
                    ("Crank onto the six sided end.", "It clicks and stays.", "Clean the hole's corners and the slots. No force: the tongue breaks.")],
@@ -54,9 +54,9 @@ T = dict(
             black="winch shaft, collar and the two keys"),
     soft=dict(title="The soft parts: the winch is complete", screws=2, inserts=0,
               # the winch alone, no spring: docs/review/attack_launcher/by_hand/BY_WINCH.md
-              bench="<h2>The winch alone on the table: no spring, no motor</h2><p><b>Take:</b> winch and soft fingers, <b>4 small screws</b> in all, hex key, 5 m of line, vaseline, scissors, a board of real wood and 2 wood screws (or strong string), books, towel, 2 litre bottle, luggage scale. Not needed: steel bearing, keys, drive gear, brass, soldering iron. Only the winch now? Open the soft file, delete the two bumpers: about half an hour, not 4 hours.</p>"
-                    "<p><b>First pull with the luggage scale,</b> after test 3 on the right page:</p><ol><li>Two layers of sticky tape over the board's far edge, where the line runs: bare wood brakes the line.</li><li>Tie the line to the scale's handle, hang the bottle on its hook. A towel under both.</li>"
-                    "<li>Lift it a hand high and hold still. The scale says <b>about 2 kg</b>. Then lift slowly, three times: write the highest number.</li><li><b>Never hook the scale to something that can't move,</b> a table leg or a door: a small turn of the crank makes 5 kg and more, and the wood screws come out. On this board nothing heavier than the bottle.</li></ol>",
+              bench="<h2>The winch alone on the table: no spring, no motor</h2><p><b>Take:</b> winch and soft fingers, <b>4 small screws</b> in all, hex key, 5 m of line, vaseline, scissors, a board of real wood (only 12 cm wide: lay it 3 cm back from the edge) and 2 wood screws (or strong string), books, towel, 2 litre bottle, luggage scale. Not needed: steel bearing, keys, drive gear, brass, soldering iron. Only the winch now? Open the soft file, delete the two bumpers: about half an hour, not 4 hours.</p>"
+                    "<p><b>First pull with the luggage scale,</b> after test 3 on the right page:</p><ol><li>Two layers of sticky tape over the board's far edge, where the line runs: bare wood brakes the line.</li><li>Tie the line to the scale's handle. A loop of string tight round the bottle's neck, under the ring, onto the hook. A towel under both.</li>"
+                    "<li>Lift it a hand high and hold still. The scale says <b>about 2 kg</b>. Then lift slowly, three times: a second person reads the highest number.</li><li><b>Never hook the scale to something that can't move,</b> a table leg or a door: a small turn of the crank makes 5 kg and more, and the wood screws come out. On this board nothing heavier than the bottle.</li></ol>",
               clean=["In the folder Print these next the file is called 09_soft_bumpers.", "No brim on this plate. Pull off thin strings.", "The long flat side of the two soft fingers must be smooth."],
               check=[("Squeeze a bumper flat, let go.", "Round again at once.", "It cracks or stays flat: dry the roll, print again."),
                      ("Bend a soft finger a little, half a finger wide, ten times.", "It comes back every time.", "The same."),
@@ -65,7 +65,7 @@ T = dict(
                      "End of the line from the drum's groove through the small hole into the big hole. **One** figure of eight, pull it tight, cut the end short, back into its pocket. The shaft must turn freely past it.",
                      "Put the winch together as before. **No vaseline where the soft fingers rub.** Crank on until it clicks, then **a screw from the side:** the holes meet by themselves."],
               test=["Free drum: one big step of line on it, frame held up with the two-hole wall down. 120 g pulls the line off, 30 g does not.",
-                    "Wind on 5 m, turn beside turn. Glove only on the hand that guides the line.",
+                    "Wind on 5 m, turn beside turn, no gap, tight. Glove only on the hand that guides the line.",
                     "Board and winch flat on the table. **2 wood screws** through the two holes into the END of the board, the crank past the table's edge (it needs 9 cm below). **Heavy books on the board.** The line leaves the TOP of the drum and runs over the board. Lift a full 2 litre bottle 20 cm over a towel, three times. **Feet away. Never let go of the crank.** It slipped? Hands off, let it spin.",
                     "**Ten times:** bottle down, crank clockwise a seventh of a turn: the drum must spin freely. Not free: more vaseline on the ring at the end of the screw. Then crank off."],
               pics=["bench"], black=""),
@@ -76,7 +76,7 @@ T = dict(
                    ("Torch: look along the slot of both bearings.", "Plastic fills it from side to side.", "Paper folded twice (4 layers) goes in: no key, or the wrong nose."),
                    ("Extension onto the launch sleeve, crank onto the extension.", "On and off by hand.", "Clean the corners."),
                    ("Both gears flat on the table, teeth in teeth, once round.", "They rattle a tiny bit, nothing sticks.", "Look for brim between the teeth. Still sticks: stop.")],
-            build=["Look at the open side with the bearing, hold the gear still, turn the inner ring.", "**Drive gear: it grips clockwise.**", "**Big gear: it grips counter-clockwise.**", "Wrong way round? Drive gear: push the bearing out from behind with your thumbs. Big gear: nothing can push from behind. Knock it flat, open side down, on a folded towel until the bearing drops out. Turn it over, in again.",
+            build=["Look at the open side with the bearing, hold the gear still, turn the inner ring.", "**Drive gear: it grips clockwise.**", "**Big gear: it grips counter-clockwise.**", "Wrong way round? Drive gear: push the bearing out from behind with your thumbs. Big gear: push it out from behind with a pencil through its two holes, a little at each in turn. Turn it over, in again.",
                    "Launch sleeve into the bearing of the drive gear, its rib in the slot."],
             test=["Hold the drive gear, turn the crank.", "One way it takes the gear along, the other way it runs free.", "Never skip the grip test: nothing else tells you that a bearing is the wrong way round."],
             black="sled, gear axle, launch sleeve"),
@@ -224,7 +224,7 @@ def plates():
     pages = [("", f"<h1>The launcher by hand: plate by plate</h1><p>Eight plates. Some are cut into two or three smaller prints. When all prints of a plate are done: two pages, <b>clean and check</b> on the left, <b>build and test</b> on the right.</p>"
               f"<p class=w><b>{RP.RULE}</b></p>"
               "<p class=w><b>No spring goes on in this book. No motor, no battery.</b></p>"
-              "<p><b>Before plate 1:</b> 0_try_the_keys_first_PLA_with_brim, 50 minutes, 20 g. The keys fit? Then plate 1. How: TRY_THE_KEYS_FIRST.</p>"
+              "<p><b>Before plate 1:</b> 0_try_the_keys_first_PLA_with_brim, 50 minutes, 20 g. The keys fit, <b>and the police have answered?</b> Then plate 1.</p>"
               f"<table class=o><tr><th></th><th>No.</th><th>File, in the folder ready</th><th>Time</th><th>Weight</th><th>Page</th></tr>{row}</table>"
               f"<p style='margin-top:2.5mm'><b>Print in this order, not by the numbers in the names.</b> {hours:.0f} hours in all, no print longer than {math.ceil(longest)} hours. How to open a file: HOW_TO_OPEN_AND_PRINT. The program says another time or weight? <b>Stop only when it is more than a quarter off.</b></p>"
               "<p>The folder base/stages has the same launcher in many small files. <b>Follow this book.</b> Use the small files only to test one piece, or to print one part again.</p>"

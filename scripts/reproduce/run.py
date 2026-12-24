@@ -21,7 +21,7 @@ NODE = os.pathsep.join(p for p in (os.path.join(OUT, "node", "node_modules"), os
 PYS = {"sums": "env_sums", "rover": "env_rover", "cad": "env_cad"}
 NUM = re.compile(r"(?<![\w.])[-+]?\d+(?:\.\d+)?(?:[eE][-+]?\d+)?")
 READ = (".txt", ".json", ".csv", ".md", ".tex")
-BIG = (".step", ".mp4", ".3mf", ".zip")
+BIG = (".step", ".mp4", ".zip")                    # not .3mf: pieces.py writes one, and through the link it stood in the project itself for a moment
 FOLDERS = ("docs", "testkit", "scripts"); TOGETHER = ("testkit/tests/",)       # the second: one line of jobs.txt runs the whole folder
 TIMES = re.compile(r"\ntime on the processor[^\n]*\n[^\n]*\n(\d+)m([\d.]+)s (\d+)m([\d.]+)s\n?")
 KINDS = ("sums", "tests", "more", "pages")
@@ -171,7 +171,7 @@ def run(j, copies, n):
         cmd = j["cmd"]
         for k, d in PYS.items():
             cmd = cmd.replace("{" + k + "}", os.path.join(OUT, d, "bin", "python"))
-        env = dict(os.environ, GRAPPSTAR_BUILD="D51", OMP_NUM_THREADS="1", OPENBLAS_NUM_THREADS="1", NUMBA_NUM_THREADS="1", MPLBACKEND="Agg", PYTHONDONTWRITEBYTECODE="1", PYTHON_CPU_COUNT="2",
+        env = dict(os.environ, GRAPPSTAR_BUILD="D51", OMP_NUM_THREADS="1", OPENBLAS_NUM_THREADS="1", NUMBA_NUM_THREADS="1", MPLBACKEND="Agg", PYTHONDONTWRITEBYTECODE="1", PYTHON_CPU_COUNT="2", PYTHONHASHSEED="0",
                    GIT_LFS_SKIP_SMUDGE="1", NODE_PATH=NODE, REPRODUCE_NODE=os.path.join(OUT, "node"), PATH=os.path.join(OUT, PYS["rover"] if "{rover}" in j["cmd"] else PYS["sums"], "bin") + os.pathsep + os.environ["PATH"])
         if j["kind"] in ("tests", "pages") and "D51" not in j["compare"]:
             env.pop("GRAPPSTAR_BUILD")

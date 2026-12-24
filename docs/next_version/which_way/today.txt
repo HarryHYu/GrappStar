@@ -1,0 +1,2 @@
+Fixed 24 December 2026 before the first run with today's numbers. My expectation: "screw first" falls from 41 to about 30 of 100, "no machine" rises to about 50; the order stays.
+Reason: the turning factor stops the screw of a 3 kg rover earlier; the better formula helps those that get in.

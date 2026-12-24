@@ -271,12 +271,12 @@ One spring pulls with 4 N at the very start (it is wound tight in the factory) a
 
 The springs do not push the dart alone. They also move the sled, the drum and part of themselves.
 
-1. Moving mass: dart 0.255 + sled 0.147 + a third of the springs 0.053 + drum 0.029 = 0.484 kg.
-2. Friction in the rail eats about 2.1 J. Left: 14.8 - 2.1 = 12.7 J.
-3. ½ m v² = 12.7 J, so v = √(2 x 12.7 / 0.484) = **7.23 m/s**, about 26 km/h.
+1. Moving mass: dart 0.255 + sled 0.152 + a third of the springs 0.053 + drum 0.032 = 0.492 kg.
+2. Friction and weight on the rail eat about 2.15 J. Left: 14.8 - 2.15 = 12.65 J.
+3. ½ m v² = 12.65 J, so v = √(2 x 12.65 / 0.492) = **7.17 m/s**, about 26 km/h.
 4. In the dart itself: ½ x 0.255 x 7.24² = 6.7 J. That is only 45 % of the 14.8 J.
 
-**Simulation: 7.24 m/s.** It follows the force and the friction in tiny steps, we took the friction as one lump. Without any friction it would be 7.8 m/s. The start is hard: 103 N on 0.484 kg is 22 g, twenty-two times the weight.
+**Simulation: 7.24 m/s.** It follows the force and the friction in tiny steps, we took the friction as one lump. Without any friction it would be 7.8 m/s. The start is hard: 103 N on 0.492 kg is 21 g, twenty-one times the weight.
 
 ### 3. How far it flies
 
@@ -345,7 +345,7 @@ The most important number, and the least certain. The simple school picture: a d
 | freshly dug garden bed | 2 kPa, 12.5 kN/m³, 28° | 19 N | **17 N** | 10 to 28 N |
 | dry sand | 0 kPa, 16 kN/m³, 32° | 8 N | **6 N** | 3 to 14 N |
 
-**True only if the drills get in.** Two sums give 0 to 50 % for ordinary garden soil with a gentle pull; a ten minute test by hand decides. **The better sum** does two things more. It looks at the whole wedge of soil that the leaning drill has to push up and out. And it balances the whole dart. The line pulls 18 mm above the ground, the drills hold about 25 mm below it: 38 N x 0.043 m = 1.6 N m tip the **nose up**. When the nose rises, the drills come out a little and hold less. In this sum that ends the hold in every soil, not a broken part. A second sum says that the soil gives way first. The last column comes from 200 made up soils of each kind, and is a little wider still, because the formulas are not exact.
+**True only if the drills get in.** By two sums the drill passes the first 2 cm in only about 15 to 25 of 100 settled garden soils, and about 5 cm deep, which the 38 N need, in only 1 to 8; a twenty minute test by hand decides. **The better sum** does two things more. It looks at the whole wedge of soil that the leaning drill has to push up and out. And it balances the whole dart. The line pulls 18 mm above the ground, the drills hold about 25 mm below it: 38 N x 0.043 m = 1.6 N m tip the **nose up**. When the nose rises, the drills come out a little and hold less. In this sum that ends the hold in every soil, not a broken part. A second sum says that the soil gives way first. The last column comes from 200 made up soils of each kind, and is a little wider still, because the formulas are not exact.
 
 **The simulation is no help here, and this is the best lesson of the project.** Older papers say 49 N in loam and 17 N in dry sand "from the simulation". But the simulation had been **told** that one drill holds 25 N in loam and 7 N in sand. Two drills and a rubbing belly, and out come 49 and 17. Nobody found a source for the 25 and the 7. A simulation gives back what you put in. Only a pull test with a luggage scale can settle this number.
 
@@ -538,7 +538,7 @@ Short on purpose. Yours should be longer and in your own words.
 27. The springs would turn the big gear back while the motor winds.
 28. These springs start with 4 N, not with zero.
 29. The sled, the springs and the drum move too, and friction takes some.
-30. The line rubs and brakes, about 0.4 N.
+30. The line rubs and brakes, about 0.46 N.
 31. Loam sticks together. Dry sand only has its weight.
 32. The line presses the tips against the soil. Too much pull makes them skate.
 33. The line then bends steeply over the front and would push the sled off its place.
@@ -550,7 +550,7 @@ Short on purpose. Yours should be longer and in your own words.
 
 **Level 3**
 
-39. From the motor's current: about 15 N for each ampere above 1.5 A. It has to be set with a luggage scale first.
+39. From the motor's current: about 16.6 N for each ampere above 1.5 A. It has to be set with a luggage scale first.
 40. It was put in: 25 N for each drill, two drills, a bit of rubbing. The simulation gave it back. A sum about the soil itself gives 38 N, likely 20 to 60 N, if the drills get in at all.
 41. Not very. The drills may not even get in. If they do: a factor of 1.5 up or down. Our sums disagree about what gives way first: in one the nose tips up, in another the soil breaks. A film of the pull decides.
 42. It needs about 40 N only for itself, more than we expect to hold. It must get lighter, or the wheels must help.

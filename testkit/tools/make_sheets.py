@@ -74,11 +74,11 @@ PAPER = {
              rows=rows(3, 5, ["dart, ready to fly, no rope", "dummy", "plough to compare"]))]),
     "T1": dict(same=["Date", "Place", "Soil number (T7)", "Which soil", "Weather"], tables=[
         dict(title="A. One drill in your hand. Did it bite? Seconds? How deep in the end?", head=["Drill, push", "1", "2", "3", "4", "5", "What the tip did"],
-             w=[34, 21, 21, 21, 21, 21, 43], h=13.5,
-             rows=rows(4, 7, ["45 degrees, 20 g", "45 degrees, 150 g", "45 degrees, 300 g", "25 degrees, 150 g"],
+             w=[30, 24, 24, 24, 24, 24, 32], h=20, lead=17,
+             rows=rows(4, 7, ["45 degrees, 20 g", "45 degrees, 150 g", "45 degrees, 300 g", "20 degrees, 150 g"],
                        **{f"c{i}": YN + "\n......... s\n......... mm" for i in range(1, 6)})),
-        dict(title="B. The whole dart", head=["No.", "Pull on the rope (g, 0 = slack)", "Went in?", "Seconds", "Depth (mm)", "Crept back (mm)", "What the tips did, film, note"],
-             w=[9, 32, 19, 18, 18, 20, 66], h=8.2, rows=rows(20, 7, c2=YN))]),
+        dict(title="B. The whole dart. Pull in g, 0 = slack. Notes: on the other side, with the number", head=["No.", "Pull (g)", "Went in?", "Time (s)", "Deep (mm)", "Crept (mm)"] * 2,
+             w=[9, 15, 20, 15, 16, 16] * 2, h=9, rows=[[str(i + 1), "", YN, "", "", "", str(i + 16), "", YN, "", "", ""] for i in range(15)])]),
     # back: sections that stand above the table, because you need them while you fill it in. wide: the safety rules take the whole width
     "T2": dict(back=("Two numbers from every film", "How many, and why"), wide=True, same=["Date", "Place", "Soil number (T7)", "Which soil", "Anchor (dart / plough / scoop)", "Leg (on / off)", "Hook above ground (cm)", "Hook to anchor (cm)", "Limit (kg)"], tables=[
         dict(title="One line for each pull. Copy this page for each soil and each anchor.",
@@ -97,12 +97,12 @@ PAPER = {
         dict(title="Number of the first picture in which the nose is past the mark", head=["Shot", "0 cm", "10 cm", "20 cm", "30 cm", "40 cm", "50 cm", "Film, note"],
              w=[11, 21, 21, 21, 21, 21, 21, 45], h=17.8, rows=rows(12, 8))]),
     "T6": dict(same=["Date", "Place", "Battery at start (V)", "Battery at end (V)", "Current, loose rope (A)", "Rope on the drum (m)"], tables=[
-        dict(title="A. By hand crank: lifted 20 cm without a slip?", head=["Bottle (kg)", "1", "2", "3", "Note"], w=[30, 30, 30, 30, 62], h=10,
+        dict(title="A. By hand crank: lifted 20 cm without a slip?", head=["Bottle (kg)", "1", "2", "3", "Note"], w=[30, 30, 30, 30, 62], h=7.6,
              rows=rows(4, 5, ["0.5", "1.0", "1.5", "2.0"], c1=YN, c2=YN, c3=YN)),
-        dict(title="B. Speed: seconds for 1 m of rope", head=["Load wanted", "The scale shows (kg)", "1 (s)", "2 (s)", "3 (s)", "Rope on the drum (m)", "Note"], w=[34, 28, 21, 21, 21, 27, 30], h=10,
+        dict(title="B. Speed: seconds for 1 m of rope", head=["Load wanted", "The scale shows (kg)", "1 (s)", "2 (s)", "3 (s)", "Rope on the drum (m)", "Note"], w=[34, 28, 21, 21, 21, 27, 30], h=7.6,
              rows=rows(5, 7, ["no box", "empty box", "about 1 kg", "about 2 kg", "about 3 kg"])),
-        dict(title="C. Scale against current", head=["tow (N)", "1", "2", "3", "4", "5"], w=[17, 33, 33, 33, 33, 33], h=17.8,
-             rows=rows(6, 6, ["10", "15", "20", "25", "30", "35"], **{f"c{i}": "current ............ A\nscreen ............. N\nscale .............. kg" for i in range(1, 6)}))]),
+        dict(title="C. Scale against current. In every box from the top: A = current, N = on the screen, kg = on the scale", head=["tow (N)", "", "1", "2", "3", "4", "5"], w=[17, 10, 31, 31, 31, 31, 31], h=7,
+             rows=[[k if j == 0 else "", u, "", "", "", "", ""] for k in ("10", "15", "20", "25", "30", "35") for j, u in enumerate(("A", "N", "kg"))])]),
     "T7": dict(same=[], tables=[
         dict(title="One column for each soil and each day", head=["", "Sample 1", "Sample 2", "Sample 3", "Sample 4"], w=[74, 27, 27, 27, 27], h=10.7,
              rows=[[x] + SAMPLES for x in (
@@ -122,7 +122,7 @@ PAPER = {
         dict(title="Hooks and wire of each spring, before and after", head=["Spring 1", "Spring 2", "Spring 3"], w=[60.7, 60.7, 60.6], h=48, rows=[["", "", ""]])]),
 }
 # which columns of schema.json have no place of their own on the paper (they go into the note, or the page fills them)
-NOT_ON_PAPER = {"nr", "film", "note", "left_out", "why_left_out", "odd_ok", "row_id", "who", "entered", "asked", "changed"}
+NOT_ON_PAPER = {"nr", "guess", "film", "note", "left_out", "why_left_out", "odd_ok", "row_id", "who", "entered", "asked", "changed"}
 
 
 # ------------------------------------------------------------------------------------------------ the words
@@ -225,7 +225,8 @@ def back(d, tid, st):
     for name in p.get("back", ()):
         out += section(d, name, st)
     for t in p["tables"]:
-        br = lambda c: Paragraph(inline(c).replace("\n", "<br/>"), st["cell"])
+        cell = st["cell"].clone("lead", leading=t["lead"]) if "lead" in t else st["cell"]             # lines to write on stand further apart
+        br = lambda c: Paragraph(inline(c).replace("\n", "<br/>"), cell if "\n" in c else st["cell"])
         data = [[Paragraph(inline(h), st["head"]) for h in t["head"]]] + [[br(c) for c in r] for r in t["rows"]]
         tab = Table(data, colWidths=[w * mm for w in t["w"]], rowHeights=[None] + [t["h"] * mm] * len(t["rows"]), repeatRows=1)
         tab.setStyle(TableStyle([("GRID", (0, 0), (-1, -1), 0.6, colors.black), ("LINEBELOW", (0, 0), (-1, 0), 1.2, colors.black), ("VALIGN", (0, 0), (-1, -1), "MIDDLE"),

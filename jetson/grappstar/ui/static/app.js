@@ -26,7 +26,8 @@ const BASE_FIELDS = [["state", "State"], ["launcher", "Launcher"], ["phase", "Sh
   ["vbat", "Battery V"], ["seated", "Dart seated"], ["fault", "Fault"]];
 const DART_FIELDS = [["phase", "Phase"], ["seq", "Sequence"], ["rail_V", "Battery V"], ["current_mA", "Current mA"],
   ["armed", "Armed"], ["landed", "Landed"], ["arms_on_stops", "Arms all the way down"], ["ground", "In the ground"],
-  ["ground_why", "Why not sure or not in"], ["event", "Last event"]];
+  ["ground_why", "Why not sure or not in"], ["leg_front", "Leg out first"], ["rest_s", "Motors rest s"],
+  ["restarted_in_flight", "Restarted in flight"], ["event", "Last event"]];
 // dart keys: 2/@ drive the righting leg (the old kick channel); no foot (the dart refuses 4/$)
 const DART_KEYS = [["1", "pods down"], ["!", "pods up"], ["2", "leg out"], ["@", "leg back"],
   ["3", "drills in"], ["#", "drills out"]];

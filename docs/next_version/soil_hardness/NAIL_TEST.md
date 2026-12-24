@@ -9,7 +9,7 @@
 **Safety:** nothing under your hand but the scale. Glasses on. Stop at 4.5 kg. No cable, no pipe: The cable plans are there (byda.com.au) and an adult shows the spot, 1 m away from any likely line. Glove on the hand that keeps the rod straight, low at the ground. It bends? New nail. 6 to 10 in the morning or after 4, hat, water.
 
 1. Rod upright, board on it, scale on the board, set to zero. The other hand keeps the rod straight.
-2. Press slowly, 1 to 2 cm a second. Read the scale when each ring reaches the ground (a nail that is too short: only 30 and 60 mm). It sinks by itself? Write 0. **With the 4 mm nail that is not enough:** scale and board alone are too heavy for it in soft soil. Take the scale off, put a cup on the board, pour water in until the ring reaches the ground, weigh cup, water and board: write that with a C.
+2. Press slowly, 1 to 2 cm a second. Read the scale when each ring reaches the ground (a nail that is too short: only 30 and 60 mm). It sinks by itself? Write 0. That means: softer than this test can show. **The middle one of ten is 0? Read it as the middle line of the first table,** also with the thin nail.
 3. Over 4.5 kg with the 8 mm rod: take the 4 mm rod for the whole soil.
 4. At 3 of the 10 spots: hang the luggage scale on the rod and pull it straight out. Read it at 100, 60 and 30 mm. That is only the rubbing.
 5. 10 spots, 20 cm apart, where the dart will be used. A stone or root: write it down, take a new spot. Do it again after rain or after a dry week.

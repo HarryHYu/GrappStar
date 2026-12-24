@@ -101,7 +101,7 @@
    "nr": 5,
    "tag": "5",
    "file": "05_drill_guide.3mf",
-   "folder": "wait/only_after_the_drill_test_HALF_and_your_hand_did_it",
+   "folder": "wait/only_with_Conrad_and_HALF_and_your_hand_did_it",
    "source": "docs/next_version/drill_bite/guide/DRILL_GUIDE_PLA.3mf",
    "source_sha256": "b766f3491647d1c25e52c7bf39b2e42f6f19303dbdd0afad6528f7e83dbc123c",
    "minutes": 86,
@@ -125,7 +125,7 @@
    "nr": 6,
    "tag": "12",
    "file": "12_four_drill_ends.3mf",
-   "folder": "wait/only_after_the_drill_test_HALF_or_NO",
+   "folder": "wait/only_with_Conrad_and_the_drill_test_HALF_or_NO",
    "source": "docs/next_version/drill_bite/plate/DRILL_ENDS_1_with_knob_PLA.3mf",
    "source_sha256": "93b5af3ac5bdc107db562e412c5806ff077678dfa93c0dcd12f8403675f41e43",
    "minutes": 113,
@@ -147,30 +147,6 @@
   },
   {
    "nr": 7,
-   "tag": "10",
-   "file": "10_bearing_pieces.3mf",
-   "folder": "wait/only_after_the_drill_test_YES_or_HALF",
-   "source": "base/print_sets/ready/0_try_the_keys_first_PLA_with_brim.3mf",
-   "source_sha256": "4c6c889855a9b796ac9b6f73d540f43bada0ec8cb0aeb233eaed5fa930f1f9ba",
-   "minutes": 47,
-   "grams": 19.8,
-   "parts": 4,
-   "plastic": "PLA",
-   "settings": {
-    "printer_settings_id": "Bambu Lab X2D 0.4 nozzle",
-    "filament_settings_id": "Generic PLA @BBL X2D 0.4 nozzle",
-    "layer_height": "0.2",
-    "wall_loops": "4",
-    "sparse_infill_density": "100%",
-    "brim_type": "outer_only",
-    "brim_width": "8",
-    "enable_support": "0",
-    "curr_bed_type": "Textured PEI Plate"
-   },
-   "sha256": "4c6c889855a9b796ac9b6f73d540f43bada0ec8cb0aeb233eaed5fa930f1f9ba"
-  },
-  {
-   "nr": 8,
    "tag": "13c",
    "file": "13c_small_scoop_sharp.3mf",
    "folder": "wait/only_when_you_get_to_dry_sand",
@@ -194,10 +170,10 @@
    "sha256": "91232227c14cf060935cc314450460a3ae027add9a96905d4c39e04cd6af49de"
   },
   {
-   "nr": 9,
+   "nr": 8,
    "tag": "13d",
    "file": "13d_big_scoop_sharp.3mf",
-   "folder": "wait/only_if_the_ten_drops_say_yes",
+   "folder": "wait/only_Diamond_and_the_ten_drops_say_yes",
    "source": "docs/next_version/scoop_edge/middle_scoop_sharp_PLA.3mf",
    "source_sha256": "d6bc10416b7febb10f6a336a9a810cf80f76367a939d7ac125c2348897067695",
    "minutes": 265,
@@ -218,7 +194,7 @@
    "sha256": "d6bc10416b7febb10f6a336a9a810cf80f76367a939d7ac125c2348897067695"
   },
   {
-   "nr": 10,
+   "nr": 9,
    "tag": "13a",
    "file": "13a_cart_deck.3mf",
    "folder": "wait/only_when_the_sand_day_is_fixed",
@@ -242,7 +218,7 @@
    "sha256": "1e853f5d7f6d2c12632adbcf62ee6fb686f00ec38f2a60334bdd050039c8d225"
   },
   {
-   "nr": 11,
+   "nr": 10,
    "tag": "13b",
    "file": "13b_cart_wheels.3mf",
    "folder": "wait/only_when_the_sand_day_is_fixed",
@@ -266,13 +242,13 @@
    "sha256": "f1714d444269239597be67473899ba86bae3090a458105cb421648dc2f22365f"
   },
   {
-   "nr": 12,
+   "nr": 11,
    "tag": "13e",
    "file": "13e_ribs_for_the_cart.3mf",
-   "folder": "wait/only_after_the_first_sand_morning",
+   "folder": "after_15_January/when_the_first_sand_morning_is_done",
    "source": "docs/next_version/wheels_first/rib_ring/rib_cart_4_wheels_PLA.3mf",
    "source_sha256": "b59cbc425ef7c8a52ee510f5b6898ae88376eff3dbeb27277c0e6556821050a1",
-   "minutes": 236,
+   "minutes": 237,
    "grams": 114.9,
    "parts": 8,
    "plastic": "PLA",
@@ -290,7 +266,7 @@
    "sha256": "b59cbc425ef7c8a52ee510f5b6898ae88376eff3dbeb27277c0e6556821050a1"
   },
   {
-   "nr": 13,
+   "nr": 12,
    "tag": "6",
    "file": "06_small_dart_plate_hard.3mf",
    "folder": "after_15_January",
@@ -314,7 +290,7 @@
    "sha256": "ce4f4ddb80e26d7eb13fc6db505c35e89e0bdd9bd7cc29bc8d19a430045d5139"
   },
   {
-   "nr": 14,
+   "nr": 13,
    "tag": "7",
    "file": "07_small_dart_plate_soft.3mf",
    "folder": "after_15_January",
@@ -338,7 +314,7 @@
    "sha256": "9a4fb54f33a5ecb84364c7d53edc932e29d247d7f34c9c24e027c467d545ee4d"
   },
   {
-   "nr": 15,
+   "nr": 14,
    "tag": "8",
    "file": "08_soft_nose_of_the_dart.3mf",
    "folder": "after_15_January",
@@ -362,10 +338,34 @@
    "sha256": "daa5c3cffe1205bef252ecfdb6fdb2a8e0d3fa422fb7f7d3248cb61288e09db8"
   },
   {
+   "nr": 15,
+   "tag": "10",
+   "file": "10_bearing_pieces.3mf",
+   "folder": "after_15_January/only_after_the_police_have_answered",
+   "source": "base/print_sets/ready/0_try_the_keys_first_PLA_with_brim.3mf",
+   "source_sha256": "4c6c889855a9b796ac9b6f73d540f43bada0ec8cb0aeb233eaed5fa930f1f9ba",
+   "minutes": 47,
+   "grams": 19.8,
+   "parts": 4,
+   "plastic": "PLA",
+   "settings": {
+    "printer_settings_id": "Bambu Lab X2D 0.4 nozzle",
+    "filament_settings_id": "Generic PLA @BBL X2D 0.4 nozzle",
+    "layer_height": "0.2",
+    "wall_loops": "4",
+    "sparse_infill_density": "100%",
+    "brim_type": "outer_only",
+    "brim_width": "8",
+    "enable_support": "0",
+    "curr_bed_type": "Textured PEI Plate"
+   },
+   "sha256": "4c6c889855a9b796ac9b6f73d540f43bada0ec8cb0aeb233eaed5fa930f1f9ba"
+  },
+  {
    "nr": 16,
    "tag": "9",
    "file": "09_soft_bumpers.3mf",
-   "folder": "after_15_January",
+   "folder": "after_15_January/only_after_the_police_have_answered",
    "source": "base/print_sets/ready/2_launcher_soft_parts_TPU.3mf",
    "source_sha256": "e736410fc97261555e44d5b2e2c50aa9e7e3c9a0c625f188b80d77bd2230f321",
    "minutes": 235,
@@ -389,10 +389,10 @@
    "nr": 17,
    "tag": "11a",
    "file": "11a_winch_turning_parts.3mf",
-   "folder": "after_15_January/when_the_four_bearing_pieces_fit",
+   "folder": "after_15_January/only_after_the_police_have_answered/and_when_the_four_bearing_pieces_fit",
    "source": "base/print_sets/ready/1_launcher_by_hand_PLA_1a_winch_turning_parts.3mf",
    "source_sha256": "85db0d0108ac5f7bb7cb0b0dd987b3501b225abc6e27259500b61a0b11c7112d",
-   "minutes": 263,
+   "minutes": 262,
    "grams": 146.5,
    "parts": 6,
    "plastic": "PLA",
@@ -413,7 +413,7 @@
    "nr": 18,
    "tag": "11b",
    "file": "11b_winch_frame_and_crank.3mf",
-   "folder": "after_15_January/when_the_four_bearing_pieces_fit",
+   "folder": "after_15_January/only_after_the_police_have_answered/and_when_the_four_bearing_pieces_fit",
    "source": "base/print_sets/ready/1_launcher_by_hand_PLA_1b_winch_frame_and_crank.3mf",
    "source_sha256": "c6e64c4cb9136abac437cadb3ee664468c1c04cef427b44e7d98c6d4fb36969a",
    "minutes": 402,
@@ -440,7 +440,7 @@
    "folder": "after_15_January/when_the_black_roll_dried_12_hours",
    "source": "docs/next_version/faster_print/black/FIRST_BLACK_PIECE_PPACF_with_brim.3mf",
    "source_sha256": "817bec4fa790df0dd6582629684da3d3767dcc883b3712781c2c75a023ed5ecb",
-   "minutes": 44,
+   "minutes": 43,
    "grams": 10.0,
    "parts": 1,
    "plastic": "PPA-CF",

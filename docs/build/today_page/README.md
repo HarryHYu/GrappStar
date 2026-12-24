@@ -100,7 +100,11 @@ A fresh reader (a program) who reads two lines, "don't wanna measure", is away f
 
 **Two fresh readers** (programs, no people), 14 openings each: an impatient one from 24 December, and one who opened it first on 2 January with nothing done. The late one knew the first job after one tap (80 to 90 seconds of reading) and had by 13 January a drill result, the dart and garden numbers: an honest film is possible, not proved. The impatient one had a film without numbers. Their worst finds, all repaired: "the garden falls away" after a garden morning that was done; the plans were asked for only behind the time buttons; "STOP: Only 5 cm deep. Push 1 kg" read as "push"; the empty lines of the drill stood before the film until 12 January; the dart did not say glasses; the print of yesterday came as new; "Diamond ends in 2 days" where the hand-in is today.
 
-**The late start once more, after the repairs** (a fresh program): an honest entry came out, handed in on 12 January, with the drill numbers, the dart and the garden kilos. It still found: no word on the phone what the five shots are (now listed), "films you already have" when there are none, the drill offered again although only "Sent" was not tapped, the big line below the text about the late start (now on top). These last repairs were not walked. Open: the page does not name the place where Diamond is handed in, because no paper here does.
+**The late start once more, after the repairs** (a fresh program): an honest entry came out, handed in on 12 January, with the drill numbers, the dart and the garden kilos. It still found: no word on the phone what the five shots are (now listed), "films you already have" when there are none, the drill offered again although only "Sent" was not tapped, the big line below the text about the late start (now on top). These last repairs were not walked.
+
+**Where Diamond is handed in.** From the session that leads the project, 24 December 2026, not from a paper and not checked here: online, in the organiser's own application portal, in a team account. "Manage Collaborators" adds the others one by one, every part must be filled, and the status must read SUBMITTED, not "In Progress". The film card says it; from 4 January there is a job "open the team's account".
+
+**Size.** The page shows the picture of a job at most 150 px high; the files were up to 520 px high. Now at most 320: sharp on a phone with twice the dots.
 
 ### When the phone has forgotten everything (24 December, night)
 

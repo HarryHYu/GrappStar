@@ -5,11 +5,11 @@ Made by [facts_25.py](facts_25.py). It reads the words of every text, program, w
 | | Fact | Right value | Stands in | An old one, in use | Old folders |
 |---|---|---|---|---|---|
 | 1 | Black plastic: drying | 110 to 120 °C, 12 hours, on the printer's bed. Never the kitchen oven | BLACK_PLASTIC.md, HOW_TO_OPEN_AND_PRINT.pdf | none found | 2 |
-| 2 | Black plastic: nozzle and bed | 290 and 100 °C (the maker allows 280 to 310 and 100 to 120) | BLACK_PLASTIC.md | none found | 7 |
+| 2 | Black plastic: nozzle and bed | 290 and 100 °C (the maker allows 280 to 310 and 100 to 120) | BLACK_PLASTIC.md | `base/tools/pack.py` (launcher prints) | 7 |
 | 3 | Black plastic: which nozzle | hardened steel, 0.4 mm, never brass | BLACK_PLASTIC.md, HOW_TO_OPEN_AND_PRINT.pdf | no old one known |  |
 | 4 | Black plastic: first layer | thin coat of glue stick, door closed | BLACK_PLASTIC.md, HOW_TO_OPEN_AND_PRINT.pdf | no old one known |  |
 | 5 | Black dart: supports | tree supports from the build plate only, 8 mm brim on frame and leg | BLACK_PLASTIC.md | no old one known |  |
-| 6 | Print projects: heat inside the file | PLA 220 and 55, soft 240 and 35, clear 255 and 70, black 290 and 100 °C | the 3mf files | none, 165 projects read |  |
+| 6 | Print projects: heat inside the file | PLA 220 and 55, soft 240 and 35, clear 255 and 70, black 290 and 100 °C | the 3mf files | none, 170 projects read |  |
 | 7 | Hot iron for the brass inserts | about 220 °C in PLA, about 280 °C in black plastic | BOOK_1_launcher_by_hand.pdf, BOOK_3_springs_and_shots.pdf | none found | 11 |
 | 8 | Printed parts and batteries in the heat | never in a closed car | SMALL_TESTS_CARD.md | no old one known |  |
 | 9 | Too hot to test | 35 °C or more: not today | SAFE_THIS_WEEK.pdf | none found |  |
@@ -17,13 +17,13 @@ Made by [facts_25.py](facts_25.py). It reads the words of every text, program, w
 | 11 | Flat battery of the rover, empty | under 9.0 V at rest: never charge it again | ELECTRONICS_BUILD.md | none found |  |
 | 12 | Dart battery before it is used | 7.4 to 8.4 V. Under 7.4 V: charge first | ELECTRONICS_BUILD.md | none found |  |
 | 13 | Push on a drill in the hand | never more than 1 kg | BITE_TEST.pdf, THIN_FOLDER.pdf | none found |  |
-| 14 | Dart, drills in the ground | stop at 4 kg, also the strong black one | T2_pull_out.md | `testkit/README.md` (test kit) |  |
+| 14 | Dart, drills in the ground | stop at 4 kg, also the strong black one | T2_pull_out.md | none found |  |
 | 15 | Winch | its program stops at 40 N, never over 50 N | DART_PULLTEST.md | none found |  |
 | 16 | Scoop in the sand | the one scoop: stop at 7 kg. The smaller one (104 g with its coins): never over 4 kg | TEST_SHEET.pdf, USE_THE_SCOOP.pdf, THIN_FOLDER.pdf | none found |  |
 | 17 | Big garden pieces | stop at 15 kg | PULL_FORM.pdf, THIN_FOLDER.pdf | none found |  |
 | 18 | Small red screw | stop at 3 kg | SMALL_TESTS_CARD.md, THIN_FOLDER.pdf | none found | 1 |
 | 19 | Behind and beside a tight rope | 3 m to the side, never in line | TEST_DAY_CARD_MOTOR.md, DART_PULLTEST.md, SMALL_TESTS_CARD.pdf | none found | 1 |
-| 20 | Free space in front of the launcher | 20 m long, 10 m wide. Everybody 3 m behind | BOOK_3_springs_and_shots.pdf, TEST_DAY_CARD_MOTOR.md, TEST_DAY_CARD_HAND.pdf | `jetson_smart/SMART_ROVER.md` (smart rover); `jetson_smart/smart_rover/anchor_spot.py` (smart rover) | 2 |
+| 20 | Free space in front of the launcher | 20 m long, 10 m wide. Everybody 3 m behind | BOOK_3_springs_and_shots.pdf, TEST_DAY_CARD_MOTOR.md, TEST_DAY_CARD_HAND.pdf | none found | 2 |
 | 21 | Glasses | on everybody before the first spring, and when you pull, hammer, cut, solder | BOOK_3_springs_and_shots.pdf, SAFE_THIS_WEEK.pdf | no old one known |  |
 | 22 | Each spring before it is used | hung with 3 kg it is 36 to 42 cm long. Shorter: nobody draws | BOOK_3_springs_and_shots.pdf, TEST_DAY_CARD_HAND.pdf | none found |  |
 | 23 | Motor after shots with springs | rests 30 minutes after 5 shots | HOW_TO_BUILD_2_motor_side.pdf | none found |  |
@@ -52,26 +52,29 @@ Nobody should print or test from them. The number in the table is how many files
 
 ## Print projects without any settings
 
-120 print files hold only shapes. They print with whatever was set last. 103 lie in old folders. These do not. This list does not say that a file may be printed now:
+115 print files hold only shapes. They print with whatever was set last. 103 lie in old folders. These do not. This list does not say that a file may be printed now:
 
-- `base/print_sets/1_launcher_by_hand_PLA_1_of_7_with_brim.3mf`: same name, with settings: `base/print_sets/ready/long_plates_only_if_you_want/1_launcher_by_hand_PLA_1_of_7_with_brim.3mf`
-- `base/print_sets/1_launcher_by_hand_PLA_6_of_7_with_brim.3mf`: same name, with settings: `base/print_sets/ready/long_plates_only_if_you_want/1_launcher_by_hand_PLA_6_of_7_with_brim.3mf`
-- `base/print_sets/5_launcher_strong_parts_PPACF_with_brim.3mf`: same name, with settings: `base/print_sets/ready/long_plates_only_if_you_want/5_launcher_strong_parts_PPACF_with_brim.3mf`
-- `base/print_sets/6_motor_strong_parts_PPACF.3mf`: same name, with settings: `base/print_sets/ready/6_motor_strong_parts_PPACF.3mf`
-- `docs/report/paper/experiment/pins/ALL_FIVE_PINS_plate_PLA.3mf`: no file of the same name with settings
-- `kedge/pack_v39/1_dart_fit_test_PLA.3mf`: no file of the same name with settings
-- `kedge/pack_v39/1_dart_fit_test_socket_piece_only_PLA.3mf`: no file of the same name with settings
-- `kedge/pack_v39/1_dart_fit_test_soft_pieces_TPU.3mf`: no file of the same name with settings
-- `kedge/pack_v39/3_dart_test_build_PLA.3mf`: no file of the same name with settings
-- `kedge/pack_v39/WAIT_for_the_five_sizes/round11_covers_PETG.3mf`: same name, with settings: `kedge/pack_v39/WAIT_for_the_five_sizes/ready/round11_covers_PETG.3mf`
-- `kedge/pack_v39/WAIT_for_the_five_sizes/round11_drills_black_PPA-CF_or_PLA.3mf`: no file of the same name with settings
-- `kedge/pack_v39/print_now/round11_dummy_cell_alone_PLA.3mf`: same name, with settings: `kedge/pack_v39/print_now/ready/round11_dummy_cell_alone_PLA.3mf`
-- `kedge/pack_v39/print_now/round11_key_PLA.3mf`: same name, with settings: `kedge/pack_v39/print_now/ready/round11_key_PLA.3mf`
-- `kedge/pack_v39/print_now/round11_soft_parts_TPU.3mf`: same name, with settings: `kedge/pack_v39/print_now/ready/round11_soft_parts_TPU.3mf`
-- `kedge/pack_v39/print_now/round11_try_today_hard_pieces_PLA.3mf`: same name, with settings: `kedge/pack_v39/print_now/ready/round11_try_today_hard_pieces_PLA.3mf`
-- `kedge/pack_v39/print_now/round11_try_today_soft_pieces_TPU.3mf`: same name, with settings: `kedge/pack_v39/print_now/ready/round11_try_today_soft_pieces_TPU.3mf`
-- `kedge/pack_v39/source_shapes_do_not_print/round11_strong_black_parts_PPA-CF.3mf`: no file of the same name with settings
+- `base/print_sets/1_launcher_by_hand_PLA_1_of_7_with_brim`: same name, with settings: `base/print_sets/ready/long_plates_only_if_you_want/1_launcher_by_hand_PLA_1_of_7_with_brim`
+- `base/print_sets/1_launcher_by_hand_PLA_6_of_7_with_brim`: same name, with settings: `base/print_sets/ready/long_plates_only_if_you_want/1_launcher_by_hand_PLA_6_of_7_with_brim`
+- `base/print_sets/5_launcher_strong_parts_PPACF_with_brim`: same name, with settings: `base/print_sets/ready/long_plates_only_if_you_want/5_launcher_strong_parts_PPACF_with_brim`
+- `base/print_sets/6_motor_strong_parts_PPACF`: same name, with settings: `base/print_sets/ready/6_motor_strong_parts_PPACF`
+- `kedge/pack_v39/WAIT_for_the_five_sizes/round11_covers_PETG`: same name, with settings: `kedge/pack_v39/WAIT_for_the_five_sizes/ready/round11_covers_PETG`
+- `kedge/pack_v39/WAIT_for_the_five_sizes/round11_drills_black_PPA-CF_or_PLA`: no file of the same name with settings
+- `kedge/pack_v39/print_now/round11_dummy_cell_alone_PLA`: same name, with settings: `kedge/pack_v39/print_now/ready/round11_dummy_cell_alone_PLA`
+- `kedge/pack_v39/print_now/round11_key_PLA`: same name, with settings: `kedge/pack_v39/print_now/ready/round11_key_PLA`
+- `kedge/pack_v39/print_now/round11_soft_parts_TPU`: same name, with settings: `kedge/pack_v39/print_now/ready/round11_soft_parts_TPU`
+- `kedge/pack_v39/print_now/round11_try_today_hard_pieces_PLA`: same name, with settings: `kedge/pack_v39/print_now/ready/round11_try_today_hard_pieces_PLA`
+- `kedge/pack_v39/print_now/round11_try_today_soft_pieces_TPU`: same name, with settings: `kedge/pack_v39/print_now/ready/round11_try_today_soft_pieces_TPU`
+- `kedge/pack_v39/source_shapes_do_not_print/round11_strong_black_parts_PPA-CF`: no file of the same name with settings
 
 ## Pictures
 
-No program here reads words inside a picture. On 24 December a helper looked at 155 pictures by eye: test sheets, class pack, electronics, today page, safety, test kit. No old value was seen in them. Not looked at: the other pictures, about 620, most of them drawings of parts, the fix-it page and the reports.
+No program here reads words inside a picture. On 24 December a helper looked by eye at:
+
+- 155 pictures in the test, class pack, electronics, today, safety and test kit folders;
+- the 211 different pictures inside 68 PDFs: thin folder, student folder, both reports, Know your machine, hazard analysis, the teacher's page and how hard to pull;
+- the 71 pictures of the site. The site's pictures of whole sheets were compared by program: all nine come from the PDFs of today.
+
+No old value of the 25 facts and no old part was seen that is not marked as old. Two small differences in pictures, not dangerous, the zone stays the same: one spring throws 1.7 m in the report and 1.6 m on the test sheets; without a line 5.6 m in Know your machine and 5.5 m in the report.
+
+Not looked at: the rest, for example the drawings of the fix-it page and of the step sheets, and the frames of the films.

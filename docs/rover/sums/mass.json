@@ -10,7 +10,7 @@
   "from_right_edge": 142,
   "Ixx": 0.0929,
   "Iyy": 0.1062,
-  "Izz": 0.0962
+  "Izz": 0.0961
  },
  "dart loaded": {
   "kg": 6.29,
@@ -21,7 +21,7 @@
   "behind_front_edge": 100,
   "right_of_rope": 78,
   "from_right_edge": 145,
-  "Ixx": 0.104,
+  "Ixx": 0.1039,
   "Iyy": 0.1199,
   "Izz": 0.1021
  },
@@ -35,7 +35,7 @@
   "right_of_rope": 78,
   "from_right_edge": 145,
   "Ixx": 0.0893,
-  "Iyy": 0.0987,
+  "Iyy": 0.0986,
   "Izz": 0.0955
  },
  "reeling (dart out, 4.4 m of rope out)": {
@@ -49,7 +49,7 @@
   "from_right_edge": 142,
   "Ixx": 0.0929,
   "Iyy": 0.1061,
-  "Izz": 0.0961
+  "Izz": 0.096
  },
  "dart hangs from the nose": {
   "kg": 6.29,
@@ -57,10 +57,10 @@
   "y": 62,
   "z": -33,
   "over_deck_underside": 140,
-  "behind_front_edge": 93,
+  "behind_front_edge": 94,
   "right_of_rope": 78,
   "from_right_edge": 145,
-  "Ixx": 0.1027,
+  "Ixx": 0.1026,
   "Iyy": 0.1349,
   "Izz": 0.1189
  }

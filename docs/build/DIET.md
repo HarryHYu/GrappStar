@@ -11,7 +11,7 @@
 | 5, springs | 14 pages | 14 | only true doubles go |
 | 6, the real dart | 17 pages | 17 | only true doubles go |
 
-**Two zips.** From 24 December, 5 pm, he holds the small `First_week.zip`. The big `Print_these_next.zip` comes after 28 December. A sheet that lies whole in the small one can leave. A sheet that lies only in the big one leaves only when he does not need it before: so the two dart evenings stay in folder 3. `where()` says which zip.
+**Three zips.** What waits until after 15 January or for the police lies in `Later.zip`: its sheets are the small dart plate, the ribs, T0, T7, T9, the motor lead, black drying and the winch evening. From 24 December, 5 pm, he holds the small `First_week.zip`. The big `Print_these_next.zip` comes after 28 December. A sheet that lies whole in the small one can leave. A sheet that lies only in the big one leaves only when he does not need it before: so the two dart evenings stay in folder 3. `where()` says which zip.
 
 **24 December, later:** The winch evening (2 pages) came into folder 3. For it BOOK_1 pages 4 and 5, the same winch, went to the other plates in folder 4. One page for a parent about the winch came too (sheet 7b, the evening is 7c), for it BOOK_1 page 3 went the same way.
 

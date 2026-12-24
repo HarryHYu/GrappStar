@@ -27,7 +27,7 @@
 ## Money, film, internet
 
 - **Conrad** and **Diamond** are the two competitions. Conrad costs **US$499:** decide on 6 January, pay on 7 January. The film needs no launcher and no answer of the police. We do not know if the money comes back. Diamond is handed in on 13 January and costs nothing. Read both sets of rules before 3 January, also what a parent must sign.
-- The launcher needs about A$956 of parts and 77 hours of printing. **Buy nothing for it before the police have answered.**
+- The launcher needs about A$956 of parts and 77 hours of printing. **Buy nothing for it before the police have answered.** None of its parts is printed before that either, also not the winch.
 - **Before 3 January:** yes or no to face, voice and name in a film online.
 - **This week:** all drawings and papers already stand open on the internet. Ask for the link. Is a name, an address or a school in them? Decide if they stay.
 

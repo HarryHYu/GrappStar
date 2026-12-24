@@ -22,12 +22,12 @@ You need to read only this page. The student's sheet has two pages: folder `docs
 - [ ] **Bottle day,** about 1 hour: a helper reads the scale, you are at home. The first lift is a good moment to look in.
 - [ ] **Look once before the first lift:** wood screws in, books on the board, only the bottle hangs on the scale, nothing heavier, and the scale is **never hooked to a table leg or a door.**
 - [ ] **Money:** none. Something is missing? Nothing is bought, the student asks.
-- [ ] **After the hand-ins,** not before.
+- [ ] **Not before the police have answered,** and not before the hand-ins.
 
 ## The one question that is yours
 
-The winch is the first part of a machine that would later throw an anchor with springs. **Alone it can not throw anything.** But we do not know whether the police count its parts already. The letter to them (folder `docs/student/1_NOW_the_first_three_days`, file `08_For_an_adult_letter_to_the_police`) asks in question 5 if parts may be kept at home. It also says "No part of the launcher is printed": **after the winch is printed that sentence is no longer true. Change it, or write to them again.** Unsure? Wait for their answer, or ask a lawyer. The winch can wait.
+The winch is the first part of a machine that would later throw an anchor with springs. **Alone it can not throw anything.** But nobody of us knows whether the police count its parts already. **So the winch waits for their answer, like everything of the launcher.** The letter to them (folder `docs/student/1_NOW_the_first_three_days`, file `08_For_an_adult_letter_to_the_police`) says "No part of the launcher is printed", and that must stay true. Its question 5 asks for you: may the hand winch, without spring or motor, be printed before the answer? No letter back yet? Then the winch is not printed. Nothing else waits for the winch.
 
 **Your yes is only for this winch.** It is no yes to springs, to the motor or to a shot. Each of them comes with its own paper and its own question to you.
 
-Yes to the winch: ______________________   Date: ____________   **You can stop it at any time.**
+The police answered on: ____________   Yes to the winch: ______________________   Date: ____________   **You can stop it at any time.**

@@ -109,20 +109,19 @@ P1 = f"""<h1>Three electronics evenings</h1>
 <p class="big">No dart, no launcher. Start with A. You can stop after any of them.</p>
 {rows(["", "Evening", "You need", "Solder", "Battery", "Time, guessed", "At the end"],
       ["<b>A</b>", "<b>The camera</b>, page 2", "Jetson, webcam", "no", "no", "1 hour", "the Jetson tells if the camera moves"],
-      ["<b>B</b>", "<b>The small board</b>, pages 3 and 5", "one small board, USB cable, phone, Mac, Jetson, USB stick", "no", "no", "1 to 2 hours", "Jetson and phone talk to the board"],
+      ["<b>B</b>", "<b>The small board</b>, pages 3 and 5", "one small board, USB cable, phone, Mac, Jetson", "no", "no", "1 to 2 hours", "Jetson and phone talk to the board"],
       ["<b>C</b>", "<b>The soldering</b>, page 4", "iron, one converter, one spare motor, meter", "yes", "yes, with fuse", "2 to 3 hours", "a motor turns through your joints"])}
 <p><b>Afterwards: evening D</b>, the motor that stops by itself. Its page: <code>firmware/set_before/EVENING_D.pdf</code>.</p>
 <h2>First, once: the newest files (Jetson on the home WiFi)</h2>
-<p>{c("Lines like this")} go into the Terminal, on the Jetson's own monitor. One line, Enter, wait until the {c("$")} comes back. Line 2 can take long.</p>
-<pre>cd ~/GrappStar
-git pull origin dart-v1
-ls jetson_smart/start.py</pre>
-<p><b>Type the name dart-v1 too:</b> without it you may get an old state of the project. <b>Good:</b> after line 2 a list of file names, or <i>Already up to date</i>, <b>and</b> after line 3 <i>jetson_smart/start.py</i>. Only both together are good.</p>
+<p>{c("Lines like this")} go into the Terminal, on the Jetson's own monitor. One line, Enter, wait until the {c("$")} comes back.</p>
+<pre>wget -nv -O- https://raw.githubusercontent.com/HarryHYu/GrappStar/\\
+dart-v1/scripts/get.sh | bash -s jetson</pre>
+<p><b>Good:</b> at the end it says <b>DONE</b>. It broke in the middle: the same again, it goes on where it stopped.</p>
 {rows(["You see", "Do this"],
-      ["<b>Could not resolve host</b>", "No internet. Join the home WiFi, then line 2 again. No WiFi today: steps 1 and 2 of evening A work without it."],
-      ["<b>certificate verification failed</b>", "The Jetson's clock is wrong. On the WiFi it sets itself in a few minutes. Then line 2 again."],
-      ["<b>would be overwritten by merge</b>", f"A file was changed here. Type {c('git stash')}: it puts your change aside, {c('git stash pop')} brings it back. Then line 2 again."],
-      ["line 3: <b>No such file</b>. Or line 2 loads for more than 20 minutes", f"Your copy is an old one. {c('Ctrl')} and {c('C')}, then page 5, part 2: a small new copy."],
+      ["<b>unable to resolve host</b>", "No internet. Join the home WiFi, then the same again. No WiFi today: steps 1 and 2 of evening A work without it."],
+      ["<b>cannot verify</b> ... <b>certificate</b>", "The Jetson's clock is wrong. On the WiFi it sets itself in a few minutes. Then the same again."],
+      ["<b>a file was changed here</b>", f"Type {c('cd ~/GrappStar && git stash')}, then the same again."],
+      ["<b>this folder is on another branch</b>, or it runs for more than 20 minutes", f"Your copy is an old one. {c('Ctrl')} and {c('C')}, then page 5, part 2."],
       ["<b>something else</b>", "Photo of the screen for whoever helps you. Go on with evening A, steps 1 and 2."])}
 <h2>Rules for all three</h2>
 <ul>
@@ -243,10 +242,13 @@ Iron on wire and ring, count 1, solder in, count 2, solder away, iron away. <b>G
 
 P5 = f"""<h1>Help for A and B: program, old copy, second board</h1>
 <h2>1. Evening B, step 1: the program goes onto the small board, click by click</h2>
-<p><b>First the two files, by USB stick.</b> On the Jetson the newest files must be there (page 1). Open Files, Home, GrappStar, firmware, dart. Copy the whole folder {c("kedge_dart")} onto the stick, then from the stick to the Mac's desktop. In it are {c("kedge_dart.ino")} and {c("kedge_logic.h")}. Do not rename anything.</p>
+<p><b>First the files.</b> On the Mac, in the Terminal, home WiFi, about 280 MB. Wait for the word <b>DONE</b>. It broke, or you want the newest files later: the same again.</p>
+<pre>curl -fsSL https://raw.githubusercontent.com/HarryHYu/GrappStar/\\
+dart-v1/scripts/get.sh | bash -s mac</pre>
+<p>Or by USB stick: from the Jetson, Files, Home, GrappStar, firmware, dart, the whole folder {c("kedge_dart")}. Do not rename anything.</p>
 <p><b>Then on the Mac, in the program Arduino IDE.</b> Lines 2 to 4 only once, they need internet.</p>
 {rows(["", "Do this", "You should see"],
-      ["1", "File, Open: the desktop, kedge_dart, kedge_dart.ino", "two tabs on top: kedge_dart.ino, kedge_logic.h"],
+      ["1", "File, Open: your home folder, GrappStar, firmware, dart, kedge_dart, kedge_dart.ino", "two tabs on top: kedge_dart.ino, kedge_logic.h"],
       ["2", "Arduino IDE, Settings, Additional boards manager URLs. Paste, OK:<br>" + c("https://espressif.github.io/arduino-esp32/package_esp32_index.json"), "the window closes"],
       ["3", "Tools, Board, Boards Manager: search esp32, <b>esp32 by Espressif Systems</b>, Install. Version 3.3 or 4.0", "Installed. It is big: this can take long"],
       ["4", "Tools, Manage Libraries: search <b>Adafruit BNO08x</b>, Install, then <b>Install all</b>", "Installed"],
@@ -261,16 +263,10 @@ P5 = f"""<h1>Help for A and B: program, old copy, second board</h1>
       ["red: <b>Failed to connect</b>, or No serial data", "Hold B, tap R, let go of B. Look at the port again (line 7). Arrow. When it is done, tap R once."],
       ["red: <b>port is busy</b>", "Close the Serial Monitor and every other window that uses the board. Arrow again."],
       ["another red text", "Not good. Photo of the red text for whoever helps you. Enough for today."])}
-<h2>2. Your copy on the Jetson is an old one: a small new copy (5 minutes, home WiFi)</h2>
-<p>Only once. Your old folder stays, under the name GrappStar_old. The new one has only what the Jetson needs, about 25 MB. One line at a time, all in the same window. Lines 2 and 3 answer nothing, that is right. <i>Directory not empty</i>: you did this before, stop here.</p>
-<pre>cd ~
-mv -T GrappStar GrappStar_old
-A=$(git -C GrappStar_old remote get-url origin)
-git clone -b dart-v1 --depth 1 --filter=blob:none --sparse $A GrappStar
-cd GrappStar
-git sparse-checkout set jetson jetson_smart firmware
-ls jetson_smart/start.py</pre>
-<p><b>Good:</b> the last line answers <i>jetson_smart/start.py</i>. Go on with evening A. Did it fail? {c("cd ~")}, then {c("mv -T GrappStar GrappStar_bad")} (an error here is fine) and {c("mv -T GrappStar_old GrappStar")}: all is as before. Tried on another computer, not on a Jetson.</p>
+<h2>2. Your copy on the Jetson is an old one: put it aside, get a new one (5 minutes, home WiFi)</h2>
+<pre>mv -T ~/GrappStar ~/GrappStar_old
+ls ~</pre>
+<p>The first line answers nothing, that is right. The list shows <b>GrappStar_old</b>: nothing of yours is lost. Now the long line of page 1 again, until it says <b>DONE</b>. Then {c("ls ~/GrappStar/jetson_smart/start.py")} must answer with this name. <i>Directory not empty</i>: you did this before, photo of the screen. Back to the old one: {c("mv -T ~/GrappStar ~/GrappStar_new")}, {c("mv -T ~/GrappStar_old ~/GrappStar")}. Tried on another computer, not on a Jetson.</p>
 <h2>3. The second board, with the sensor BNO085 on it: the Serial Monitor stays empty</h2>
 <p>Another evening, when B has worked. Probably the board is not broken: its old program was built with <b>USB CDC On Boot</b> off, then its words go to two pins and not into the cable. This is a guess until you try it:</p>
 <ul>
@@ -288,7 +284,7 @@ code{white-space:nowrap}pre,code{font-family:'Liberation Mono';font-size:.94em}p
 .fetch{display:flex;justify-content:space-between;gap:1.5mm;margin:1mm 0}.fetch div{flex:1;text-align:center;font-size:.86em;line-height:1.15}.fetch>div>b,.fetch>div>span{display:block}.pic{width:100%;max-height:var(--p);font-family:'Liberation Sans'}
 .wide{width:100%;height:33mm;font-family:'Liberation Sans'}.stop{border:.7mm solid #000;padding:1.2mm 2mm;margin-top:1.5mm}.foot{position:absolute;bottom:5mm;left:12mm;right:12mm;font-size:8pt;display:flex;justify-content:space-between}"""
 
-LOOK = [("8.9pt", ".7mm", "17mm"), ("8.9pt", ".7mm", "11mm"), ("9.2pt", "1.4mm", "13mm"), ("9.2pt", "1.3mm", "12.5mm"), ("9.1pt", "1.2mm", "12mm")]
+LOOK = [("9.2pt", "1mm", "17mm"), ("8.9pt", ".7mm", "11mm"), ("9.2pt", "1.4mm", "13mm"), ("9.2pt", "1.3mm", "12.5mm"), ("9.4pt", "1.5mm", "12mm")]
 
 
 def build():

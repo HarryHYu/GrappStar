@@ -132,13 +132,7 @@ A$956 in shops (our own price list of December 2026, not published). One kind of
 
 What was guessed because nobody could measure it yet: [the launcher's list](base/spec/ASSUMPTIONS.md), and for the dart the list near the end of [V37_PROGRESS.md](kedge/V37_PROGRESS.md).
 
-The whole repository is more than 5 GB, because the drawings of old versions are in it. These lines get only what a builder needs, about 100 MB. Keep `-b dart-v1`: without it you get an older state of the project:
-
-```bash
-git clone -b dart-v1 --filter=blob:none --sparse <address of this page> grappstar
-cd grappstar
-git sparse-checkout set docs base/spec base/print_sets base/stages base/out/d51/physics kedge/pack_v37 kedge/soil kedge/fw firmware jetson systest scripts testkit
-```
+The whole repository is more than 6 GB, because the drawings of old versions are in it. Do not clone all of it: one line at the top of [START_HERE.md](docs/build/START_HERE.md) gets only what a builder needs, about 280 MB. The same line goes on after a break and brings the newest files later.
 
 ## Try it without any hardware
 

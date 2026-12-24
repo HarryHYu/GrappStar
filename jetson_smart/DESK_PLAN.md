@@ -7,8 +7,8 @@ No soldering, no launcher, no battery, no dart. The program **pretends** that th
 **1. Get it (3 min).** Close the operator page if it is open.
 
 ```bash
+wget -nv -O- https://raw.githubusercontent.com/HarryHYu/GrappStar/dart-v1/scripts/get.sh | bash -s jetson
 cd ~/GrappStar
-git pull origin dart-v1
 cd jetson_smart
 ```
 

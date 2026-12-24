@@ -5,12 +5,12 @@ Only the Jetson, its monitor and the webcam. Type each box, then press Enter. It
 **1. Get the newest version.** One line at a time. The first time you need the internet for this, later you can skip it.
 
 ```bash
+wget -nv -O- https://raw.githubusercontent.com/HarryHYu/GrappStar/dart-v1/scripts/get.sh | bash -s jetson
 cd ~/GrappStar
-git pull origin dart-v1
 ls jetson_smart/start.py
 ```
 
-Good: a list of file names or `Already up to date`, and at the end `jetson_smart/start.py`. Something else? Page 1 of `docs/build/ELECTRONICS_BENCH.pdf` says what to do.
+Good: the word `DONE`, and at the end `jetson_smart/start.py`. Something else? Page 1 of `docs/build/ELECTRONICS_BENCH.pdf` says what to do.
 
 **2. What can this machine do?** Plug the webcam in first.
 

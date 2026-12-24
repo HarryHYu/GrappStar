@@ -94,16 +94,12 @@ Two things learned in August that this kit works around:
 On the Jetson:
 
 ```bash
-cd ~
-git clone -b dart-v1 --depth 1 --filter=blob:none --sparse <address of this project> GrappStar
-cd GrappStar
-git sparse-checkout set jetson jetson_smart firmware
-cd jetson
+wget -nv -O- https://raw.githubusercontent.com/HarryHYu/GrappStar/dart-v1/scripts/get.sh | bash -s jetson
+cd ~/GrappStar/jetson
 ```
 
-- **`-b dart-v1` must stand there.** The project's front page on GitHub (branch `main`) is an old one without `jetson_smart`.
-- This is a small copy, about 25 MB: only the three folders the Jetson needs. The whole project has several GB.
-- To update later: `cd ~/GrappStar && git pull origin dart-v1`. This works on an old copy of `main` too, but then it loads several GB.
+- The first line gets only what the Jetson needs, about 10 MB (the whole project is more than 6 GB). Wait for the word DONE.
+- After a break: the same line again, it goes on where it stopped. To update later: the same line again.
 
 ## 2. Install
 

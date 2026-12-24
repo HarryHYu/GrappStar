@@ -22,5 +22,6 @@ def test_the_list_of_known_ones_is_not_older_than_the_papers():
 def test_the_check_sees_an_old_number_and_leaves_history_alone():
     assert [x[1] for x in m.old_in("docs/x.md", "Three springs throw it 5.8 m far.")] == ["5.8 m"]
     assert m.old_in("docs/x.md", "It was 5.8 m, now 4.8 m.") == []
+    assert m.old_in("docs/x.md", "The cart needs 5 kg (49 N).") == [] and m.old_in("docs/x.md", "The dart holds 49 N.")
     n = m.NUMBERS[13]
     assert m.wrong_sources([n], lambda f: "nothing") and not m.wrong_sources([n])

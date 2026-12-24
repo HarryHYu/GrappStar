@@ -52,7 +52,7 @@ OLD = [
     (r"\b6\.85 ?m/s", "7.2 m/s with three springs, 6.0 with two"), (r"\b(?:8\.2|8\.16|6\.83|4\.24) ?m/s", "7.2, 6.0, 3.8 m/s"),
     (r"\b(?:18\.1|12\.1) ?J\b", "14.8 J in three springs"), (r"\b(?:5\.8|5\.95) ?m\b(?!/| wide| long)", "4.8 m from the rover, 5.4 m the dummy on the floor without line"),
     (r"stalls? (?:at|with) (?:about )?75", "only the program keeps the pull low: without it 149 to 202 N"),
-    (r"\b49 N\b", "38 N in settled soil"), (r"\b(?:all )?170 (?:runs|landings)\b|\b125 landings\b", "1409 of 1410 landings on smooth ground up to 15 degrees"),
+    (r"(?<!kg \()(?<!kilograms \()(?<!kg, )\b49 N\b", "38 N in settled soil"), (r"\b(?:all )?170 (?:runs|landings)\b|\b125 landings\b", "1409 of 1410 landings on smooth ground up to 15 degrees"),
     (r"150 N[^.|]{0,40}rope test|rope test[^.|]{0,40}150 N", "rope test 80 N"), (r"\b04_wheels_and_scoops\b|\bprint 04\b", "the salt cart left the plan on 24 December"),
     (r"\bfive by five pulls\b|\b5 x 5 pulls\b", "6 rounds of 3 pulls, 18 a morning"),
 ]

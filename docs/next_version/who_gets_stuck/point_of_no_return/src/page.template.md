@@ -86,8 +86,8 @@ The cart wheel with ribs is in `src/dig.txt`.
 [TURN_TEST.pdf](TURN_TEST.pdf): a toy car or the printed cart, 2 kg, two wheels turned by hand, then a pull with the luggage scale. 15 pulls, about 30 minutes. Prediction for a 2 kg cart with smooth wheels, in kg on the scale:
 
 {{PRED}}
-- **Sum 1 is right** if the pull jumps by about 40 % after a quarter turn and then stays the same.
-- **Sum 2 is right** if it starts low and has about doubled after 1 to 2 turns.
+- **Look at 0 turns first. 0.8 kg or more: sum 1 is better. 0.4 kg or less: sum 2 is better. Between: neither.** Before it, pull the cart once over a smooth table and take that off: it is the friction of its own axles.
+- **How it grows does not decide.** From 0 to a quarter turn both sums grow about 1.4 times. An earlier version of this page and of the sheet used that as the sign, and that was wrong.
 - **Only two wheels are dug in.** For all four: twice the pull, minus the pull at 0 turns. **0.6 kg there is the line** for a motor that pushes 0.3 times the weight of 2 kg.
 - Both are wrong if the pull does not grow at all in three rounds. Then smooth narrow wheels do not dig themselves in, and the question must be asked again with ribs.
 

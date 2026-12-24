@@ -111,8 +111,8 @@ Read these before every session. They are short on purpose.
 6. **Fuses stay in.** The 3S LiPo can push over 100 A into a short. The 20 A (lead #2) and 10 A (lead #1) fuses and
    the 1 A RC832 fuse are never bypassed. Keep the unfused Y harness legs under 10 cm.
 7. **Cells and LiPo.** On an 18350 only the button is plus. The whole can is minus, up to the rim right round the button. No metal may touch both. Charge on a fire-safe surface,
-   never unattended, never overnight. **Hot, hissing, smelling or getting bigger: do not touch it, everybody out, door closed, 000.**
-   Only one that is puffed or dented and COLD goes outside on concrete, then to recycling.
+   never unattended, never overnight. **Hot, hissing, smelling, smoking or getting bigger: do not touch it, do not carry it, everybody out, door closed, 000.**
+   Only a pack or cell that is found puffed or dented **and cold** goes outside on concrete, then to recycling.
 8. **Soldering.** The iron is 350 C: always back in its stand. Where a joint gets heat shrink (3.1), it goes on the wire before you solder. Keep the
    iron off printed parts (PLA softens at about 60 C). Glasses on when you clip wire ends. Wash your hands after
    leaded solder. Ventilate.
@@ -818,6 +818,8 @@ Charging:
 4. Stay nearby. When it finishes: stop the B6, **the lead out of the dart FIRST**, then the clips. Cap back on the charge
    socket: its pins are the bare cells with no fuse.
 
+The two crocodile clips lie on wood, taped down 10 cm apart, before the lead goes into the dart.
+
 Alternative: cells out as in D12, then the XTAR MC2, button to its plus sign.
 
 ### 4.11 Troubleshooting
@@ -878,7 +880,7 @@ Do the USB test at the end of D8 before you go on: both sensors must answer.
 2. Cell 1 (the better skin) from above, flat end to the nose, always: turned round, the spring itself can short it. Push it forward until the flat end touches the hard wall round the spring.
 3. The thin strip with wire 2 behind its button, its tab up and to the left. The solder joint stays outside the cell's edge.
 4. Cell 2: push the rear plate back with the button, then press the front end down behind the strip. Hard to get in? A strip of clear plastic packaging in front of the plate works like
-   a shoehorn: cell down, strip out. No metal tool, no foil.
+   a shoehorn: cell down, strip out. No metal tool, no foil, no tweezers in the battery bay.
 5. The two soft clamps.
 - Check: push both cells 0.5 mm to the tail with a plastic stick and let go. **They come back by themselves**, ten times. They stay away or rattle: cells out, a slip of card (0.3 to 0.5 mm)
   under the bridge's two legs, again. Then the volts of D12. With a second person: one holds the probes in the wide socket (pins 3 and 1), one pushes. The volts

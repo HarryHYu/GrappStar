@@ -447,6 +447,16 @@ def chart_ground(plt):
 R37 = "kedge/out37/review/"
 
 
+def chart_pulls():
+    """our guesses beside pulls that others measured, from docs/report/is_it_normal; our own middle pulls appear by themselves when they are kept there"""
+    sys.path.insert(0, p("docs/report/is_it_normal"))
+    import picture
+    kept = p("docs/report/predictions/my_pulls.csv")
+    own, fake = picture.mine(kept) if os.path.exists(kept) else ({}, False)
+    picture.draw(own, fake, os.path.join(FIG, "fig18_pulls.png"), rows=1, report=True)
+    return "fig18_pulls.png"
+
+
 def build_figures():
     os.makedirs(FIG, exist_ok=True)
     made = [launcher_labels("src_launcher_1.jpg", LAUNCHER_LABELS, "fig02_launcher.jpg", 40),
@@ -469,6 +479,7 @@ def build_figures():
     made += [chart_range(plt), chart_righting(plt), chart_soil(plt), chart_ground(plt)]
     made.append(copy_png("docs/report/paper/anchors.png", "fig15_anchors.png"))
     made.append(copy_png("docs/next_version/system_sum/map/map.png", "fig17_map.png"))
+    made.append(chart_pulls())
     if "--filming" in sys.argv:
         made.append(copy_pic("render/out/shots_sheet.png", "fig10_storyboard.jpg", crop=(0, 0, 1920, 540)))
     for m in made:
@@ -525,16 +536,32 @@ def check_numbers():
     false_up = g(G, r"\| rough ground \| (\d+) of \d+ \| \*\*(\d+) of (\d+)")
     F = "docs/next_version/light_launcher/round2/ROUND2.md"
     keel = sorted(int(float(q)) for q in g("docs/next_version/one_scoop/NOSE.md", r"\*\*Keel 1\.5 x thicker\*\* \|[^|]*\|[^|]*\| (\d+) N[^|]*\| (\d+) N"))
-    m10, m9 = (J(f"kedge/out3{k}/mass_props.json")["totals"]["folded"]["mass_g"] for k in (8, 7))
+    m10, m9 = (J(f"kedge/out3{k}/mass_props.json")["totals"]["folded"]["mass_g"] for k in (9, 7))
     CAS = "docs/next_version/who_gets_stuck/CASES.md"
-    say = [f"| How far does it fly? | {x[0]}, {x[1]} and {x[2]} m with 1, 2 and 3 springs |", *(f"| {k + 1} | {v[k]} m/s | {x[k]} m | {tt[k]} s |" for k in range(3)), f"falls from {pad[0]} to {pad[1]} m",
+    sys.path.insert(0, p("docs/report/is_it_normal"))
+    import outliers, picture
+    others = picture.others()
+    allp = sum(1 for _ in open(p("docs/report/is_it_normal/pulls_of_others.csv"), encoding="utf-8")) - 1
+    o = {n: (a_, b_) for n, a_, b_ in outliers.table()}
+    ways = g("docs/next_version/which_way/README.md", r"most likely none: (\d+) of 100 imagined places\. A scoop comes next with (\d+), but if it holds 30 % less than we think only (\d+) of them are left\. The small screw has (\d+)")
+    RIBS, HOLD = "docs/next_version/wheels_first/RIBS.md", "docs/next_version/drill_bite/hold_there/HOLD_THERE.md"
+    plates = [r for v_ in J("base/print_sets/sets.json").values() if isinstance(v_, list) for r in v_ if isinstance(r, dict) and "time_h" in r]
+    new = [f"We read {allp} pulls of small things out of 12 open sources", f"{len(others)} of them, from {len({r['who'] for r in others})} sources",
+           "falls from %.1f to %.1f kg in damp sand and from %.1f to %.1f kg in lawn" % (*(o[k][0] for k in ("as in our guess", "stickiness gone")), *(o[k][1] for k in ("as in our guess", "stickiness gone"))),
+           f"In {ways[0]} of 100 imagined places no machine of ours is worth building, in {ways[1]} it is the scoop", f"and in {ways[3]} the screw [S51]", f"only {ways[2]} of its {ways[1]} are left",
+           "a smooth wheel lost %s %% of its way, with 6 low ribs %s %%, with 24 ribs %s %%" % g(RIBS, r"a smooth wheel slipped (\d+) %, with 6 low ribs (\d+) %, with 12 \d+ %, with 24 (\d+) %"), "to about %s (%s to %s)" % g(RIBS, r"from 53 to about (\d+) of 100 crossings with help\. How sure\? \d+ is the middle, the range is \*\*(\d+) to (\d+)"),
+           "it slides in %s of 100 dry sands with an edge of 0.5 mm" % g("docs/next_version/which_way/DOES_IT_DIG_IN.md", r"As printed, edge 0\.5 mm \| (\d+) "), "in %s with the new one of 0.32 mm" % g("docs/next_version/which_way/DOES_IT_DIG_IN.md", r"Edge 0\.32 mm, new print file\*\* \| \*\*(\d+)\*\*"),
+           "in time in %s cases when the wheel speed was known, and in %s with the webcam alone" % g("jetson_smart/REAL_SLIP.md", r"Warned in time, wheel speed known \| [^|]*\| 1, \*\*(\d of \d)\*\* \|\n\| Warned in time, webcam alone \| [^|]*\| 0, \*\*(\d of \d)"),
+           "the middle hold is only %s and %s N" % g(HOLD, r"Settled soil \|.*?\*\*(\d+) \(2 to 26\) / (\d+) \("), f"| about {sum(r['time_h'] for r in plates):.0f} h |", f"| about {sum(r['grams'] for r in plates) / 1000:.1f} kg |",
+           "12 rounds, 36 pulls" if "36 pulls on two mornings" in T("docs/next_version/anchor_tests/GARDEN_PULL_TEST.md") else "?", "Our own rope test will pull 80 N, not 150" if "Rope test 80 N instead of 150 N" in T("docs/test_runs/2026-12-24_dart_round11.md") else "?"]
+    say = new + [f"| How far does it fly? | {x[0]}, {x[1]} and {x[2]} m with 1, 2 and 3 springs |", *(f"| {k + 1} | {v[k]} m/s | {x[k]} m | {tt[k]} s |" for k in range(3)), f"falls from {pad[0]} to {pad[1]} m",
            f"three give {h['spring_j']:.1f} J", f"moves {h['moving_g']:.0f} g", f"= {h['v_mps']} m/s. The full model gives {a[2]['v_muzzle']:.2f}", f"flies {h['range_no_drag_m']:.1f} m in {(h['v_mps'] * 0.5592 + (( h['v_mps'] * 0.5592) ** 2 + 2 * 9.81 * 0.47) ** 0.5) / 9.81:.2f} s", f"pulls at the line with {d['spin_up']['drag_n']} N",
-           f"the dart carries {d['dart_kg'] * a[2]['v_muzzle'] ** 2 / 2:.1f} J", f"gives {reel['k_n_per_a_full']:.1f} N for each ampere, 50 N at {reel['tow_50n']['full']['current_a']:.1f} A", f"about {round(d['stop']['peak_force_n'], -2):.0f} N, perhaps more than {round(d['stop']['stiffest_tpu']['peak_n'], -2):.0f}",
+           f"the dart carries {d['dart_kg'] * a[2]['v_muzzle'] ** 2 / 2:.1f} J", f"gives {reel['k_n_per_a_full']:.1f} N for each ampere above 1.5 A, 50 N at {reel['tow_50n']['full']['current_a']:.1f} A", f"about {round(d['stop']['peak_force_n'], -2):.0f} N, perhaps more than {round(d['stop']['stiffest_tpu']['peak_n'], -2):.0f}",
            f"after {good} of {all_} simulated landings", f"{bump[0]} of {bump[1]} on bumps of 20 mm and {furrow[0]} of {furrow[1]} in furrows", f"only {slope[0]} of {slope[1]}, with program 4.7", f"{false_up[1]} of {false_up[2]} landings on rough ground, before {false_up[0]}",
            f"about {loam[0]} N, {loam[1]} to {loam[2]} N is likely", f"about {sand[0]} N, {sand[1]} to {sand[2]} N is likely", f"**{loam[0]} N and {sand[0]} N**, with wide ranges",
            f"| wheels locked | {need(3, 'Loose sand, dug in')} | {need(4, 'Loose sand, dug in')} |", f"| wheels turning slowly | {need(3, 'Same, wheels TURNING')} | {need(4, 'Same, wheels TURNING')} |",
            f"two sums for the small one give {keel[0]} and {keel[1]} N", "throws a scoop of 104 g for %s m" % g(F, r"Lands, line on[^|]*\| \*\*(\d\.\d) m"), "a rover of 2, 3 or 5 kg on the level only if turning wheels need less than %s, %s or %s of the weight" % g("docs/next_version/SYSTEM_SUM.md", r"light, short throw 2\.1 m \| (0\.\d+) \| (0\.\d+) \| (0\.\d+) \|"),
-           "%s instead of %s times the weight at the table" % g("docs/next_version/wheel_test/WHEEL_TEST.md", r"Blocked \| (\d\.\d) .*?Turning freely \| (\d\.\d) ")[::-1], f"| {m10:.0f} g (round 10); {m9:.0f} g for the version",
+           "we expect %s for free wheels and %s for locked ones" % g("docs/next_version/wheel_test/WHEEL_TEST.md", r"Blocked \| (\d\.\d) .*?Turning freely \| (\d\.\d) ")[::-1], f"| {m10:.0f} g (round 11); {m9:.0f} g for the version",
            f"and **only {g(CAS, r'. loose soil . (\d+) .')} in loose soil**", f"But {g(CAS, r'hard things: [^|]*. (\d+) .')} were caught on hard things", f"{g(CAS, r'mud or soft wet soil . (\d+) .')} were in mud",
            f"{g('jetson/REPORT.md', r'python3 -m pytest`...(\d+ of \d+)')} fast tests, {g('jetson/REPORT.md', r'-m slow`...(\d+ of \d+)')} slow ones", f"logic checks | {g('firmware/base/REPORT.md', r'(\d+ of \d+), the same with a lighter')} |", f"| Dart program 4.8 | {g('firmware/dart/REPORT.md', r'(416 of 416)')} |",
            f"gave {g(SUM2, r'Settled soil . (\d+) N')} N instead of {loam[0]}"]

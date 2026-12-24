@@ -150,6 +150,13 @@ def main(out=OUT):
     for i in range(8):
         for k, m in (("blocked", 330), ("turning", 160)):
             add("S7", material="salt", friction_g=80, wheels=k, round=i + 1, nr=i + 1, guess=200, cup_g=round(m * (1 + 0.05 * ((3 * i) % 7 - 3))))
+    # S8: ribs farther in 5 of 5. S9: row A 6 of 10, row B 9 of 10
+    for i, (a, b) in enumerate(((2, 8), (3.5, 7), (0, 6.5), (1.5, 9), (2.5, 7.5))):
+        add("S8", wheels="smooth", round=i + 1, nr=i + 1, guess=3, way_cm=a)
+        add("S8", wheels="ribs", round=i + 1, nr=i + 1, guess=6, way_cm=b)
+    for k, no in (("air30", (1, 3, 6, 9)), ("hand", (4,))):
+        for i in range(10):
+            add("S9", material="salt", start=k, nr=i + 1, guess=5, bite="yes" if i not in no else "upside" if i == 3 else "slid")
     for t, rs in rows.items():
         names = (["part"] if sc[t]["parts"] else []) + [c["name"] for c in sc[t]["columns"]]
         with open(os.path.join(out, "MADE_UP_" + sc[t]["file"] + ".csv"), "w", newline="", encoding="utf-8") as f:

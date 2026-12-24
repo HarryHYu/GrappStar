@@ -48,6 +48,13 @@ def bridge(xf, squeezed=0.0):
         o = o + bx(s(h + b["leaf"] - .01), s(h + b["leaf"] + b["collar"]), q * 4.8, q * w, b["z0"], b["z1"])
     o = o + bx(s(h + b["leaf"] - .01), s(h + b["leaf"] + b["collar"]), -w, w, b["z0"], ZC - 4.8) + bx(s(h + b["leaf"] - .01), s(h + b["leaf"] + b["ridge"]), -2, 2, b["z0"], b["z1"])
     return o
+COL = dict(t=.8, hole=6.0, d=9.4)
+def collar(xs):
+    """SOFT COLLAR (TPU, 0.8) over the battery spring, in the mouth of its pocket. Only the spring's thin front end comes through the hole; its wide coils stay behind.
+    A cell put in backwards then meets the spring with its button only, never with the rim (minus) round it. The upper part fills the way in from above, so nothing
+    is open there either; the seat holds it left, right and below, the cell in front, the spring behind"""
+    a, b = xs - .05 - COL["t"], xs - .05; o = cx(COL["d"], a, b, z=ZC) + bx(a, b, -4.65, 8.6, ZC + .25, ZC + 5.2)
+    return o - cx(COL["hole"], a - 1, b + 1, z=ZC)
 DISC = dict(d=18.2, hole=8.0, t=.4)
 def disc(x0):
     """SOFT RING (TPU, 0.4) round a cell's button, on both cells: it covers the whole rim (minus). The button (0.72) stands through its hole and holds it in place;

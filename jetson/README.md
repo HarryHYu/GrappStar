@@ -91,18 +91,17 @@ Two things learned in August that this kit works around:
 
 ## 1. Get the code
 
+Only the webcam demo, and never used Linux? One page is enough: `docs/build/JETSON_FIRST.pdf`.
+
 On the Jetson:
 
 ```bash
-cd ~
-GIT_LFS_SKIP_SMUDGE=1 git clone <address of this project> GrappStar
-cd GrappStar
-git checkout dart-v1
-cd jetson
+wget -nv -O- https://raw.githubusercontent.com/HarryHYu/GrappStar/dart-v1/scripts/get.sh | bash -s jetson
+cd ~/GrappStar/jetson
 ```
 
-- `GIT_LFS_SKIP_SMUDGE=1` skips the big caliper photo PDF (145 MB). The Jetson does not need it.
-- To update later: `cd ~/GrappStar && git pull`.
+- The first line gets only what the Jetson needs, about 10 MB (the whole project is more than 6 GB). Wait for the word DONE.
+- After a break: the same line again, it goes on where it stopped. To update later: the same line again.
 
 ## 2. Install
 

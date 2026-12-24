@@ -1,10 +1,12 @@
 """TAKE_THE_SUPPORTS_OFF.pdf belongs to the print files it was drawn from. Red: run docs/next_version/faster_print/supports/make.py"""
-import glob, hashlib, json, os, subprocess, zipfile
+import glob, json, os, subprocess, sys, zipfile
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")); D = ROOT + "/docs/next_version/faster_print/supports/"; J = json.load(open(D + "supports.json"))
+sys.path.insert(0, D)
+from sign import sign
 
 
 def test_the_print_files_are_not_newer_than_the_pictures():
-    old = [f for f, q in J["files"].items() if hashlib.sha256(open(os.path.join(ROOT, f), "rb").read()).hexdigest() != q["sha256"]]
+    old = [f for f, q in J["files"].items() if sign(os.path.join(ROOT, f)) != q["sign"]]
     assert not old, f"changed since the pictures were drawn, run supports/make.py: {old}"
 
 

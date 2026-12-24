@@ -37,16 +37,41 @@ Added on 24 December, after the drawing had moved on to rounds 10 and 11. The re
 | How hard is too hard? | last time a piece snapped | 2 kg on the kitchen scale. A sum by hand: a lid tongue breaks at about 1 kg, the cap's finger at about 4.5 |
 | Nine tools lie on the plate | he looks for their place | a picture of all 30 pieces, grey: into a bag |
 
-**The three photos** (leg, corner, covers) stand where the drawing was changed without anyone having felt the old fit: the holes in the leg, the slope at the tail, the width of the covers. They do not replace the five sizes, but they come without measuring.
+**The three photos** (leg, corner, covers) stand where the drawing was changed without anyone having felt the old fit: the holes in the leg, the slope at the tail, the width of the covers. They come without measuring. The five sizes are asked for one by one, only when a photo is not enough (decided on 24 December).
 
 **The step numbers stay 1 to 12:** the thin folder prints them too. Page 1 has ten boxes, 7 and 8, 10 and 11 stand together.
 
 Files: `front.py` draws page 1, `paths.py` moves the parts, `pictures.py` draws, `make_page.py` makes the page.
 
+## Three readers play the evening
+
+24 December. Three programs (not people) who had never seen the project got only DART_ONE_EVENING.pdf, TAKE_THE_SUPPORTS_OFF.pdf and a written description of the 30 pieces from the meshes and the sliced file, with two bad prints hidden in it: one six-sided piece 0.2 mm too thick, the top cover bent by 0.8 mm. They played move by move. **All of it is on paper: minutes and breakages are guesses. The repaired page was not played again.**
+
+| | Reader 1 | Reader 2 | Reader 3 |
+|---|---|---|---|
+| Minutes (the page said almost 3 hours) | 284 | 238 | 372 |
+| Broken | one belly tab | one belly tab, edge of the top cover, white line in a leg ear | nothing |
+
+| Hit by two or three | Now |
+|---|---|
+| The top cover stops half way and no line says why: all three left it out | "it is bent": press the middle flat, 2 kg at most, do not file |
+| "Push the piece in further" when the cap does not lie flat: force on a piece that is too thick | turn a little, take another one, never pliers. All four are tried in the hand in step 2 |
+| One drill stops 4 mm early on its arm | bits of support inside, said in step 2 |
+| Dents not found, drills swapped (noticed later) | where they are, lamp from the side |
+| Support is as grey as the piece, the pictures show it in colour | first line of step 1 |
+| How much to file? | 3 mm deep at the edge facing the nose, running out after 7 mm |
+| "Stand the dart on the table" with a loose leg | it stays on its belly |
+| The upper tray "jams", the wire has no shape, which of two side holes | tight for the last 5 mm, bent round a pen, the one nearer to the tail |
+| Far longer than 3 hours, much done twice | two evenings, 4 to 6 hours, stop after step 6 |
+
+- **The corner, CALCULATED on the printed shapes:** the thread catches in 8 of 18 drill positions. A slope 2 mm deep leaves 3 of 18, one 3 mm deep over 7 mm leaves none.
+- **Only one hour:** the leg needs no motor, no shaft and no brass to swing: the body itself carries the six-sided pieces. CALCULATED free from 0 to 180 degrees (`paths.txt`, "ONE HOUR"). That it takes an hour is a GUESS.
+- **TAKE_THE_SUPPORTS_OFF.pdf** was repaired by its own team after this: cut the sheet round every belly tab first, never lift. The rim of the covers goes before photo 3, because it hides the gap the photo should show (read from the drawing, not tried). Nobody has played the new version.
+
 ## The second evening
 
 [SECOND_EVENING.pdf](SECOND_EVENING.pdf): ten tries of about a minute each on the finished plastic dart, before the black one is printed. Page: `second_page.py`, numbers: `second.py`, `second.txt`.
 
-- **Why few sizes and many questions.** The dart's own program turns five sizes into gaps and reacts to 0.03 mm. A ruler reads to about 0.3. So a ruler number would change the drawing for nothing. "By thumb, filed, falls out" decides better. The five sizes stand at the bottom for a caliper.
+- **Why few sizes and many questions.** The dart's own program turns five sizes into gaps and reacts to 0.03 mm. A ruler reads to about 0.3. So a ruler number would change the drawing for nothing. "By thumb, filed, falls out" decides better. The five sizes stand at the bottom and stay empty until we ask for one.
 - **Calculated from the drawing:** points of the drills 46 mm below the table top (43 mm at 47 degrees, 49 at 52), the point can be pushed about 4 mm to and fro sideways, 117 g of plastic when full, about 125 with screws, brass, clips and card.
 - **My judgement, for the dart's owner to confirm:** the limits 8 mm, 43 to 49 mm, 110 g, and 2 kg at the paperclip (half of the 4 kg that plain plastic may take).

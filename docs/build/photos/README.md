@@ -1,0 +1,90 @@
+# Invented photos of filled pages
+
+**Everything here is INVENTED.** The writing is drawn by a program, no font and no real hand. Three small ones lie here as examples. All twelve, with a list of the true numbers, only into a folder outside the project:
+
+    python3 docs/build/photos/make_photos.py FOLDER            set 1
+    python3 docs/build/photos/make_photos.py FOLDER --set 2    same kinds of traps, other numbers, other places
+
+In them: tilt 5 to 20 degrees, shadow, blur, a thumb over a box, crossed-out numbers, a comma that is hardly there, 1 and 7 alike, empty boxes, wrong units.
+
+## What fresh AI readers did with them, 24 December 2026
+
+Each reader saw four photos and the project, never the truth. Three readers for each set.
+
+| | Set 1, without the page | Set 2, with [WHEN_A_PHOTO_COMES.md](../WHEN_A_PHOTO_COMES.md) |
+|---|---|---|
+| Boxes | 382 | 378 |
+| Wrong numbers taken in silence | **3** (7 read as 1, each time) | **0** |
+| Rightly asked back | 11 | 15 |
+| Asked without need | 4 | 5 (all hidden or tangled; one of them would have become a wrong number) |
+| Minutes for four photos | about 3 | about 2.3 |
+
+Small numbers: three readers each, one invented hand, and set 2 is not the same as set 1. The page was made better once more after set 2, and that last version was not tried again. Page 9 got a new table for the drops on the same day, after the readers: its two rows are now "dropped" and "set by hand". A real hand and a real phone can be harder.
+
+**The bigger find was behind the reading.** Without the page nobody could tell how a photo becomes a table. For three tables the command had no way in (scoop pulls, scoop drops, one motor), the kilos of the drill had no place, and the scoop's drops would have been judged by the rule of another test. Day two of the garden alone was called "finished". All repaired, with tests.
+
+## The whole evening after the first garden morning, played with invented photos
+
+`make_photos.py FOLDER --evening clear` (or `undecided`, `pounds`) draws the five photos of one evening, one crooked, one with a thumb over a number, two close-ups and the scale with a bottle, and a message: two names of films and "stick 2 wobbled".
+
+| | Clear | Undecided | Scale in pounds |
+|---|---|---|---|
+| Command, all of it | 3 s | 3 s | 3 s |
+| Answer to the student | none before round 12 | the same | the same, numbers changed to kg |
+
+**After one morning clear and undecided sound the same.** That is right: six of twelve rounds, nobody looks yet.
+
+| Where I had to guess or do it twice | Now |
+|---|---|
+| **After six rounds the command wrote "held 0.87 times as much, a clear difference" into the report**, and named two commands that show the same | nothing of this before round 12, neither in the report nor in the picture |
+| Pounds: 6.2 kg stood as 13.7 kg in the table, nothing stopped it | the line `# two litres showed:`. 4.4 is pounds, 20 is newtons, 3.1 is asked back |
+| Two commands for "Is my number normal?" | none: the picture comes with the first command, all pulls together until round 12 |
+| Which sentences go to the student? | the first three lines |
+| Which facts may they use now? | a list on FACTS.html, with "measured" and "not yet" |
+| Which plan page changes? | said each time. Only the drill changes it |
+| "Done" on the morning page | only the student's phone can do that. The third line asks for it by name |
+| "stick 2 wobbled" | goes into the note and the logbook line, the pull stays in. Slip 2 or the middle stick must be asked |
+| The report's PDF, "about a minute" | takes 3 s, one word more in the same command: `--pdf` |
+
+**One fresh reader** with only the page, on the pounds evening: 1.4 minutes, 18 of 18 numbers right, one message with two questions. One of them was not on the page: were the numbers perhaps changed to kg already? It is there now, with six smaller repairs. That last version was not played again.
+
+## The evening after the first sand morning, played with invented photos
+
+`make_photos.py FOLDER --sand clear` (or `no_easier`, `trap`) draws four photos of the long page "Sand test, morning 1", 18 pulls, and a message.
+
+| Morning | What the command says |
+|---|---|
+| Clear | locked 1.0, free 0.5, turned 0.3 times its weight, each with our guess beside it, ready for the letter. The scoop morning stays |
+| Turned wheels no easier | 0.7 times: a light anchor is most likely not worth building. No scoop is printed |
+| Trap: damp below 5 cm, helper's push forgotten, one round not whole, 16 kg over the stop, scale in pounds | no result, no number for the letter, the whole morning again on dry sand |
+
+| What went wrong before | Now |
+|---|---|
+| Three whole rounds of six already gave the middle of each kind, and so the comparison | nothing before the sixth round, neither in the report nor in the list of our guesses |
+| **The helper's push was missing: 0.7 kg were added, and nobody was told that it is a guess** | said each time, and the number is "NOT READY" for the letter. It can still be measured at home |
+| Damp sand counted as dry sand | the line "dry and loose down to". Under 18 cm: no result |
+| 17 kg were taken although the page says stop at 15 | asked back |
+| The locked pull of a round without a free one fell out without a word | it is counted and the missing pull is named |
+| "Times its weight" was worked out nowhere | "Numbers for the letter", only complete ones say measured |
+
+**One fresh reader** with only the page, on the trap evening: 1.2 minutes, all 30 boxes right, five questions in one message, no trap taken. They found one more hidden guess (the push, in the damp case) and unclear places. Repaired after that, not played again.
+
+**Wishes for the sand page:** a box "Cart and load ____ kg" (all "times its weight" hang on it), "Dry down to ____ cm" beside "loose down to", "2 litres show ____ kg / lb", and more than 3 mm between the two strokes in "how it ended": a ring that touches a stroke looks like a b for broke.
+
+## Boxes that make reading hard: a list for the owners of the pages
+
+![Four places where the form itself causes the trouble](narrow_boxes.png)
+
+| | Page | What | A way out |
+|---|---|---|---|
+| 1 | Thin folder, 8 | 9 mm for "6.45", the slip number sits right above it | line 14 mm, "kg" further right. The cell has the room |
+| 2 | Thin folder, 9 | no room to correct, the new number lands on the word "blocked" | word and number side by side, or a higher row |
+| 3 | Thin folder, 4 | 9 mm for mm and kg, a comma melts away | line 14 mm. For kg print the point: `__ . __ kg` |
+| 4 | One motor | "3 tries", but after one miss the rule needs three more | print six small boxes, 3 + 3 |
+| 5 | Thin folder, 4 and 9 | no line for the day at the table (page 4 only inside the box of the guess, for one day) | "Date ____" above each table |
+| 6 | Thin folder, 12 | the "kg" of "Cart and load" falls into the next line | a shorter date line |
+| 7 | Thin folder, 8 and 12 | no place for what the scale shows with 2 litres | "2 litres showed ____ kg / lb" beside the date |
+
+**Repaired by the owners on the same day** (the picture shows the old pages): 14 mm lines and a printed point on page 4, wider lines on page 8, a date at each table, one row for "Cart and load", six boxes on the motor page. Page 9 is now only the drops, with Y and N. Still small: the six boxes of the motor page stand 2.8 mm apart. Still open: "2 litres showed".
+
+The forms of the test kit were looked at too: units and day are printed, the boxes are wide enough. Nothing changed there.

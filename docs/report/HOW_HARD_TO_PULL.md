@@ -7,7 +7,7 @@
 | **turn,** a little faster than you pull | **1.5 kg**, careful **3 kg** | 0 to 4 kg |
 | **do not turn** | **6.5 kg** | 4 to 11.5 kg |
 
-Another weight? 3 kg: about 1 or 2 kg turning, 4.5 kg not turning. 10 kg: 3 or 6 kg turning, 12 kg not turning. Uphill comes on top: about a quarter of the weight at 15 degrees.
+Another weight? 3 kg: about 1 or 2 kg turning, 4.5 kg not turning. 10 kg: 3 or 6 kg turning, 12 kg not turning. Uphill comes on top: about a quarter of the weight at 15 degrees. All this is for four wheels, about 10 to 15 cm high. Bigger wheels or six wheels that do not turn need more.
 
 **This is a guess. Nobody we found has measured it on a small dug in rover, and we have not tested anything.** So we say two numbers for turning wheels:
 
@@ -44,6 +44,6 @@ The dart counts with our best guess for its hold, the plough with its weakest pu
 
 **Questions**
 
-1. Can you measure this one number, wheels turning and wheels not turning?
+1. Can you measure this one number, wheels turning and wheels not turning? How: [MEASURE_IT.pdf](MEASURE_IT.pdf)
 2. What would an anchor have to hold for your rover, and how would you show it?
 3. Who has a small rover that got stuck where nobody could walk to it?

@@ -8,6 +8,10 @@ The page: [WHICH_WAY.pdf](WHICH_WAY.pdf), one A4.
 
 **Nothing has been tested. The shares are our guesses pushed through a sum, no chances measured in the world.** They are good for one thing: to see which test is worth doing first.
 
+**A stranger with a small rover?** One page, seven questions: [DECIDE.pdf](DECIDE.pdf), sources in [DECIDE.md](DECIDE.md).
+
+**Before any machine, look at the wheels.** On paper, a wheel 15 cm high and 5 cm wide with ribs makes the anchor nearly unnecessary in sand: a rover of 2 to 5 kg would need help in at most about 1 of 100 crossings, dry or damp. With a wheel of 9.5 x 5 cm and low ribs it is 6 of 100 for 3 kg in dry sand, with the narrow smooth wheel of our printed cart 89. The rule behind it fits ten wheels that two laboratories measured in dry sand, within 0.03 of the weight. **Its limits:** nothing was built or tried by us; how steep and soft a crossing is, was guessed; damp sand is represented by a sticky moon soil; for a loose garden bed nobody we found has measured anything, and there the sum still says 1 to 20 of 100; the narrow printed wheels lie outside all measured ones, so their number is stretched. Hidden holes, crust, mud, wet grass and dead motors are not in it: there an anchor or a person is still needed. ([WHICH_WHEEL.md](../../../jetson_smart/WHICH_WHEEL.md), by the smart rover team.) These crossings and the "imagined places" below are different things: do not add or compare them.
+
 **What is different from the sheet you have:** there "set a screw first" won with 41 of 100. Now it gets 10, the scoop is in front of it, and "no machine" is in front of both.
 
 **Do not trust it yet.** [BREAK_IT.md](BREAK_IT.md): the five sentences it stands on, and the cheapest look that proves each one false.

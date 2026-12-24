@@ -760,7 +760,9 @@
     "bend_mpa": 1.13,
     "von_mises_mpa": 2.56,
     "sf": 11.7,
-    "note": "d19.8 at the gear wall; printed standing: bending across layers"
+    "note": "d19.8 at the gear wall; printed standing: bending across layers",
+    "hex_torsion_mpa": 2.15,
+    "hex_sf": 7.0
    },
    "gears": {
     "drum_gear_20t": {
@@ -812,7 +814,9 @@
     "bend_mpa": 3.78,
     "von_mises_mpa": 8.58,
     "sf": 3.5,
-    "note": "d19.8 at the gear wall; printed standing: bending across layers"
+    "note": "d19.8 at the gear wall; printed standing: bending across layers",
+    "hex_torsion_mpa": 7.18,
+    "hex_sf": 2.1
    },
    "gears": {
     "drum_gear_20t": {

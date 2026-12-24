@@ -12,70 +12,72 @@ EXPECT-wrongway-B,5,14,50,6.0,3,inside,1.0,PRETEND
 BITE-wrongway,0,0,75,0,3,inside,1.0,PRETEND
 BITE-ordinary-1000,2,3,70,1,3,"outside, less",0.5,PRETEND
 BITE-bed-300,2,3,75,3,3,inside,1.0,PRETEND
-GARDEN-thick_stick-settled_soil,1.5,11.0,65,7.949999999999999,6,inside,1.0,PRETEND
-GARDEN-long_screw-settled_soil,1.1,11.0,60,5.9,6,inside,1.0,PRETEND
-GARDEN-middle_stick-settled_soil,1.2,9.4,65,7.550000000000001,6,inside,1.0,PRETEND
-GARDEN-long_screw_by_thick_stick-settled_soil,0.6,1.1,65,0.7477201364094881,6,inside,1.0,PRETEND
-GARDEN-long_screw_by_middle_stick-settled_soil,0.8,1.5,65,0.7946723047774787,6,"outside, less",0.9933403809718484,PRETEND
-GARDEN-thick_stick_by_middle_stick-settled_soil,1.0,1.5,65,1.062793772805762,6,inside,1.0,PRETEND
-FIRSTHOUR-600-depth,1.6,3.8,60,2.18,3,inside,1.0,PRETEND
-FIRSTHOUR-900-depth,2.4,5.6,60,5.21,3,inside,1.0,PRETEND
-FIRSTHOUR-1500-depth,3.6,10,60,4.48,3,inside,1.0,PRETEND
+GARDEN-thick_stick-settled_soil,1.5,11.0,65,7.949999999999999,12,inside,1.0,PRETEND
+GARDEN-long_screw-settled_soil,1.1,11.0,60,5.9,12,inside,1.0,PRETEND
+GARDEN-middle_stick-settled_soil,1.2,9.4,65,6.5,12,inside,1.0,PRETEND
+GARDEN-long_screw_by_thick_stick-settled_soil,0.6,1.1,65,0.7820742475606949,12,inside,1.0,PRETEND
+GARDEN-long_screw_by_middle_stick-settled_soil,0.8,1.5,65,0.9005495414428885,12,inside,1.0,PRETEND
+GARDEN-thick_stick_by_middle_stick-settled_soil,1.0,1.5,65,1.151488550162239,12,inside,1.0,PRETEND
+FIRSTHOUR-600-depth,1.6,3.8,60,2.07,3,inside,1.0,PRETEND
+FIRSTHOUR-900-depth,2.4,5.6,60,4.67,3,inside,1.0,PRETEND
+FIRSTHOUR-1500-depth,3.6,10,60,5.81,3,inside,1.0,PRETEND
 FIRSTHOUR-900-holds,0,1,85,0.0,3,inside,1.0,PRETEND
-FIRSTHOUR-hole-depth,8,10,55,7.39,3,"outside, less",0.92375,PRETEND
-FIRSTHOUR-hole-holds,2,3,60,2.0,3,inside,1.0,PRETEND
-FIRSTHOUR-turning,0,100,65,84.08,3,inside,1.0,PRETEND
-SAND-locked,4,11.5,65,5.6,11,inside,1.0,PRETEND
+FIRSTHOUR-hole-depth,8,10,55,8.8,3,inside,1.0,PRETEND
+FIRSTHOUR-hole-holds,2,3,60,0.0,3,"outside, less",0.0,PRETEND
+FIRSTHOUR-turning,0,100,65,42.33,3,inside,1.0,PRETEND
+SAND-locked,4,11.5,65,6.2,11,inside,1.0,PRETEND
 SAND-locked-end,3.5,6,60,4.4,11,inside,1.0,PRETEND
-SAND-free,1.3,5.5,70,3.1500000000000004,6,inside,1.0,PRETEND
+SAND-free,1.3,5.5,70,3.1,6,inside,1.0,PRETEND
 SAND-free-end,0.5,4,70,1.8,6,inside,1.0,PRETEND
-SAND-turned,0.7,4.2,60,1.6,6,inside,1.0,PRETEND
-SAND-scoop,3,7,60,3.9,5,inside,1.0,PRETEND
-SAND-locked_by_free,0.7,8.8,90,1.8434343434343434,6,inside,1.0,PRETEND
-SAND-scoop_by_locked,0.3,1.8,75,0.6964285714285715,5,inside,1.0,PRETEND
-WHEEL5-locked,3.5,9.5,65,5.6,11,inside,1.0,PRETEND
+SAND-turned,0.7,4.2,60,1.45,6,inside,1.0,PRETEND
+SAND-locked_by_free,0.7,8.8,90,2.080208333333333,6,inside,1.0,PRETEND
+SAND-scoop_by_locked,0.3,1.8,75,0.7413793103448276,5,inside,1.0,PRETEND
+WHEEL5-locked,3.5,9.5,65,6.2,11,inside,1.0,PRETEND
 WHEEL5-locked-end,3,6,65,4.4,11,inside,1.0,PRETEND
-WHEEL5-free-old,1,5,65,3.1500000000000004,6,inside,1.0,PRETEND
-WHEEL5-locked_by_free,1.1,3.2,65,1.8434343434343434,6,inside,1.0,PRETEND
-WHEEL-table-locked,215,600,60,273.72,8,inside,1.0,PRETEND
-WHEEL-table-turning,70,310,65,179.89,8,inside,1.0,PRETEND
-WHEEL-table-ratio,1.2,3.5,65,1.63,8,inside,1.0,PRETEND
+WHEEL5-free-old,1,5,65,3.1,6,inside,1.0,PRETEND
+WHEEL5-locked_by_free,1.1,3.2,65,2.080208333333333,6,inside,1.0,PRETEND
+WHEEL-table-locked,215,600,60,266.4,8,inside,1.0,PRETEND
+WHEEL-table-turning,70,310,65,126.39,8,inside,1.0,PRETEND
+WHEEL-table-ratio,1.2,3.5,65,1.92,8,inside,1.0,PRETEND
 WINCH-free,0.3,2,65,1.5,5,inside,1.0,PRETEND
 WINCH-works,4,5,60,4,5,inside,1.0,PRETEND
-WHEELCHECK-ribs,4,5,80,4.0,5,inside,1.0,PRETEND
-DIGIN-turns,0.5,3.5,65,1.91,3,inside,1.0,PRETEND
-TURN-0-sum1,0.5,2,40,0.7,3,inside,1.0,PRETEND
-TURN-0-sum2,0.1,0.4,45,0.7,3,"outside, more",1.7499999999999998,PRETEND
-TURN-0.25-sum1,0.75,3.0,40,1.82,3,inside,1.0,PRETEND
-TURN-0.25-sum2,0.15,0.6,45,1.82,3,"outside, more",3.0333333333333337,PRETEND
-TURN-0.5-sum1,0.75,3.0,40,1.3,3,inside,1.0,PRETEND
-TURN-0.5-sum2,0.15,0.6,45,1.3,3,"outside, more",2.166666666666667,PRETEND
-TURN-1-sum1,0.8,3.2,40,1.3,3,inside,1.0,PRETEND
-TURN-1-sum2,0.2,0.8,45,1.3,3,"outside, more",1.625,PRETEND
-TURN-2-sum1,0.8,3.2,40,1.72,3,inside,1.0,PRETEND
-TURN-2-sum2,0.2,0.8,45,1.72,3,"outside, more",2.15,PRETEND
+WHEELCHECK-ribs,4,5,80,5.0,5,inside,1.0,PRETEND
+DIGIN-turns,0.5,3.5,65,1.08,3,inside,1.0,PRETEND
+TURN-0-sum1,0.5,2,40,1.09,3,inside,1.0,PRETEND
+TURN-0-sum2,0.1,0.4,45,1.09,3,"outside, more",2.725,PRETEND
+TURN-0.25-sum1,0.75,3.0,40,2.34,3,inside,1.0,PRETEND
+TURN-0.25-sum2,0.15,0.6,45,2.34,3,"outside, more",3.9,PRETEND
+TURN-0.5-sum1,0.75,3.0,40,1.16,3,inside,1.0,PRETEND
+TURN-0.5-sum2,0.15,0.6,45,1.16,3,"outside, more",1.9333333333333333,PRETEND
+TURN-1-sum1,0.8,3.2,40,1.58,3,inside,1.0,PRETEND
+TURN-1-sum2,0.2,0.8,45,1.58,3,"outside, more",1.975,PRETEND
+TURN-2-sum1,0.8,3.2,40,1.31,3,inside,1.0,PRETEND
+TURN-2-sum2,0.2,0.8,45,1.31,3,"outside, more",1.6375,PRETEND
 SCOOPDROP-nose,5,9,65,5.0,10,inside,1.0,PRETEND
-HOOK-hits,5,9,70,6.0,10,inside,1.0,PRETEND
-ONEMOTOR-82g,3,3,65,1.0,3,"outside, less",0.3333333333333333,PRETEND
+HOOK-hits,5,9,70,7.0,10,inside,1.0,PRETEND
+ONEMOTOR-82g,3,3,65,3.0,3,inside,1.0,PRETEND
 ONEMOTOR-214g,0,0,65,0.0,1,inside,1.0,PRETEND
-ONEMOTOR-60g-mA,60,115,55,67.51,3,inside,1.0,PRETEND
-ONEMOTOR-82g-mA,75,149,55,89.58,3,inside,1.0,PRETEND
+ONEMOTOR-60g-mA,60,115,55,78.4,3,inside,1.0,PRETEND
+ONEMOTOR-82g-mA,75,149,55,116.98,3,inside,1.0,PRETEND
 ONEMOTOR-belly,5,6,60,6.0,6,inside,1.0,PRETEND
 SHOT-far-1-yes,1.2,1.84,50,1.4084,6,inside,1.0,PRETEND
 SHOT-far-2-yes,2.55,3.91,50,2.7884,6,inside,1.0,PRETEND
 SHOT-far-3-yes,3.53,5.4,50,3.5984,6,inside,1.0,PRETEND
-ONEMOTOR-seconds-2,4,5,45,8.89,3,"outside, more",1.778,PRETEND
-RIBS-farther,5,6,60,6.0,6,inside,1.0,PRETEND
-RIBS-taped,0,12,60,6.32,6,inside,1.0,PRETEND
-WHEELCHECK-wide-2,3,5,60,2.0,5,"outside, less",0.6666666666666666,PRETEND
-WHEELCHECK-cup-2,5,16,60,11.18,1,inside,1.0,PRETEND
-DIGIN-cup-2,5,16,60,8.8,1,inside,1.0,PRETEND
-SAND-free_by_turned,0.8,3.2,65,1.9393382352941178,6,inside,1.0,PRETEND
-RIBS-smooth,0,4,50,2.23,5,inside,1.0,PRETEND
-RIBS-ring,6,10,45,4.45,5,"outside, less",0.7416666666666667,PRETEND
+ONEMOTOR-seconds-2,4,5,45,3.73,3,inside,1.0,PRETEND
+RIBS-farther,5,6,60,5.0,6,inside,1.0,PRETEND
+RIBS-taped,0,12,60,10.0,6,inside,1.0,PRETEND
+WHEELCHECK-wide-2,3,5,60,4.0,5,inside,1.0,PRETEND
+WHEELCHECK-cup-2,5,16,60,11.12,1,inside,1.0,PRETEND
+DIGIN-cup-2,5,16,60,11.28,1,inside,1.0,PRETEND
+SAND-free_by_turned,0.8,3.2,65,2.1153846153846154,6,inside,1.0,PRETEND
+RIBS-smooth,0,4,50,3.28,5,inside,1.0,PRETEND
+RIBS-ring,6,10,45,7.62,5,inside,1.0,PRETEND
 RIBS-pairs,5,5,70,5.0,5,inside,1.0,PRETEND
-DIGIN-SCOOP-30cm-2,2,9,65,6.0,10,inside,1.0,PRETEND
+DIGIN-SCOOP-30cm-2,2,9,65,5.0,10,inside,1.0,PRETEND
 DIGIN-SCOOP-1m-2,2,9,65,6.0,10,inside,1.0,PRETEND
 DIGIN-3D-A,0,6,60,1.0,10,inside,1.0,PRETEND
-DIGIN-3D-E,7,10,60,10.0,10,inside,1.0,PRETEND
-SAND-turned-others,2.3,4.5,40,1.6,6,"outside, less",0.6956521739130436,PRETEND
+DIGIN-3D-E,7,10,60,8.0,10,inside,1.0,PRETEND
+SAND-turned-others,2.3,4.5,40,1.45,6,"outside, less",0.6304347826086957,PRETEND
+DIGIN-3D-C,8,10,60,9.0,10,inside,1.0,PRETEND
+SAND-scoop-coins,3,7,60,4.3,5,inside,1.0,PRETEND
+DIGIN-3D-B-2,6,10,60,7.0,10,inside,1.0,PRETEND

@@ -12,13 +12,15 @@ States: *idea* = text and sums. *Drawn* = the shape exists. *Printable* = a prin
 |---|---|---|---|
 | Does today's drill pull itself in? | [BITE_TEST](drill_bite/BITE_TEST.md), sums in [DRILL_BITE](drill_bite/DRILL_BITE.md), **predictions to sign first: [EXPECT](drill_bite/expect/EXPECT.md)** | needs no print | **test, first of all** (folder `1_NOW_the_first_three_days`) |
 | What does one drill hold where it stopped? | [PULL_IT_THERE](drill_bite/PULL_IT_THERE.md), the back side of the drill test | needs no print | **3 pulls, right after the drill test,** same garden visit |
+| The ground is dry and hard: does the test still count? | [DRY_GROUND](dry_ground/DRY_GROUND.md) | sums and published tables | water one spot two evenings before, then test. Dry ground alone never counts as a no |
 | Which shape holds best in the garden? | [GARDEN_PULL_TEST](anchor_tests/GARDEN_PULL_TEST.md), phone page [HOW_TO](anchor_tests/results/HOW_TO.md) | printable, 5 h (solid) | **print and test** (print now, test on the day your plan names, folder `2_AFTER_THE_DRILL_TEST`) |
 | What is dangerous in the small tests, and all stop kilos? | [SMALL_TESTS_CARD](../safety/SMALL_TESTS_CARD.md) | ready | **read before the first pull** (folder `1_NOW_the_first_three_days`) |
 | How hard is the ground? | [NAIL_TEST](soil_hardness/NAIL_TEST.md), sums in [HARDNESS](soil_hardness/HARDNESS.md) | needs no print | **test** (folder `2_AFTER_THE_DRILL_TEST`) |
 | Can the program help the drills without a new part? | [THREE_TRICKS](drill_bite/tricks/THREE_TRICKS.md), sums in [DETAILS](drill_bite/tricks/DETAILS.md) | idea | nothing yet. Drill test first |
 | What would give the drills more push in the first 2 cm? | [MORE_PUSH](drill_bite/MORE_PUSH.md): every way in order, best one: leg out in front and 1 N on the rope | sums | [TABLE_CHECK](drill_bite/TABLE_CHECK.md), 15 minutes with the plastic dart |
 | How would the dart's program put the leg out in front first? | [LEG_OUT_PROGRAM](drill_bite/LEG_OUT_PROGRAM.md): order, currents, what if the leg finds no ground | written down, not coded | nothing |
-| What would make a yes in ordinary ground? | [WHAT_MAKES_A_YES](drill_bite/WHAT_MAKES_A_YES.md): point, weight, water, a hole first, a person | sums | nothing yet, first the flat line with 50 g |
+| What would make a yes in settled garden soil? | [WHAT_MAKES_A_YES](drill_bite/WHAT_MAKES_A_YES.md): point, weight, water, a hole first, a person | sums | nothing yet, first the flat line with 50 g |
+| Is a small hole under the points really worth so much? | [FIRST_HOLE](drill_bite/FIRST_HOLE.md): our own number attacked | sums | five pairs on page 3 of the drill sheet, second day |
 | Does a second, independent sum say the same about the drills? | [SECOND_CHANCE](drill_bite/second_chance/SECOND_CHANCE.md) | calculated, nothing tested | nothing now; write moist or dry and the days since rain beside the drill test |
 | Does a drill hold at the depth it reached? | [PULL_IT_THERE](drill_bite/PULL_IT_THERE.md) (**test, together with the drill test,** folder `1_NOW_the_first_three_days`), sums in [HOLD_THERE](drill_bite/hold_there/HOLD_THERE.md) | sums | nothing |
 | What happens in the hole, second by second? | [LIFE_OF_THE_HOLE](drill_bite/timeline/LIFE_OF_THE_HOLE.md). It corrects THREE_TRICKS: a steady rope helps more than turning longer | idea | nothing |
@@ -26,7 +28,10 @@ States: *idea* = text and sums. *Drawn* = the shape exists. *Printable* = a prin
 | How do I get a piece out that still holds? | [WAY_OUT](anchor_tests/hands/WAY_OUT.md) | calculated, not tried | nothing. The order stands on GARDEN_DAY and in the 12 pictures |
 | How much does turning help in real earth? | [TURNING](drill_bite/turning/TURNING.md) | sums and other people's measurements | nothing |
 | How much does the dart hold at the depth it reaches, beside a peg and a scoop? | [HOLD_THERE](drill_bite/hold_there/HOLD_THERE.md) | sums and other people's measurements | nothing |
-| How do I see on the evening what came out? | [EVENING_CHART](anchor_tests/EVENING_CHART.pdf), a page for a pencil | ready | fill in after each garden morning (folder `2_AFTER_THE_DRILL_TEST`) |
+| What makes stick and screw hold more surely, with nothing new? | [FREE_TRICKS](anchor_tests/FREE_TRICKS.md) | calculated, pair factors from others | after round 12: two on one cord, 25 cm apart |
+| Must the cord between two sticks be tight? Do two scoops help? | [SLACK](anchor_tests/SLACK.md) | calculated from guessed curves | tie after hammering, finger test |
+| Do two sticks really hold more than one? | [ONE_OR_TWO](anchor_tests/ONE_OR_TWO.md), [half a page to print](anchor_tests/ONE_OR_TWO.pdf) | ready | rounds 71 to 77, only after round 12 |
+| How do I see on the evening what came out? | [EVENING_CHART](anchor_tests/EVENING_CHART.pdf), a page for a pencil | ready | fill in after 12 whole rounds, not after day one (folder `2_AFTER_THE_DRILL_TEST`) |
 | Which holes are left in our proofs? | [PROOF_HOLES](proof_holes/PROOF_HOLES.md) | list | nothing |
 | How does the whole garden day run, minute by minute? | [GARDEN_DAY](test_days/GARDEN_DAY.md) | ready | read it the evening before, both (folder `2_AFTER_THE_DRILL_TEST`) |
 | The garden has to wait. What can I test in a planter on the terrace? | [BUCKET_DAY](test_days/BUCKET_DAY.md), the sums: [bucket](test_days/bucket/README.md) | ready, nobody has done it | only if the garden has to wait. It does not replace a garden morning |
@@ -34,6 +39,7 @@ States: *idea* = text and sums. *Drawn* = the shape exists. *Printable* = a prin
 | What do I do with my hands in the first round? | [STRIP](anchor_tests/strip/STRIP.pdf), 12 pictures on one page | ready | take it into the garden with GARDEN_DAY |
 | Which drill end bites better? | [DRILL_ENDS_TEST](drill_bite/plate/DRILL_ENDS_TEST.md) | printable, 1.9 h | only after HALF or NO (folder `2_AFTER_THE_DRILL_TEST`) |
 | What does the drill test decide? | [THREE_DOORS](../report/after_the_drill_test/THREE_DOORS.pdf) and one of three plans | ready | **read after the drill test** (folder `2_AFTER_THE_DRILL_TEST`) |
+| Only one garden morning, only the drill, or nothing tested: what can I say then? | [LESS](../report/after_the_drill_test/LESS.pdf), two pages | ready | only if it comes to that, before you write or film |
 
 ## Then: the next anchor
 
@@ -58,14 +64,20 @@ States: *idea* = text and sums. *Drawn* = the shape exists. *Printable* = a prin
 | In which order do the test mornings give an answer most often? | [JANUARY](which_way/JANUARY.md), one page | played 1,000 times, chances guessed | follows the calendar, sand early if the days are free |
 | Where do rovers get stuck, how much pull? | [WHICH_GROUND](which_ground/WHICH_GROUND.md), checked in [PULL_SECOND_OPINION](which_ground/PULL_SECOND_OPINION.md) | sums and sources | nothing |
 | Can a sum say the pull when the wheels turn? No, it failed its exam | [turning_sum](which_ground/turning_sum/README.md) | sums and sources | nothing |
+| Little time at the beach, about 50 minutes: which five pulls? | [SAND_40_MINUTES](which_ground/SAND_40_MINUTES.md) | one page, chances calculated ([five_pulls.txt](which_ground/five_pulls.txt)) | gives a hint, never an answer |
+| What do the sand answers mean, and what next? | [SAND_ANSWERS](which_ground/SAND_ANSWERS.md) | one page, examples invented | after each sand morning |
 | Will the pull with turned wheels give the right answer? | [TURNED_DECIDES](which_ground/TURNED_DECIDES.md) | played 20,000 times, guesses | half way for the helper's push, decided |
 | Smaller scoops, scoops that may land? | [SMALLEST](one_scoop/SMALLEST.md), [NOSE](one_scoop/NOSE.md) | printable | nothing yet |
+| Does the scoop fall back when I let it go? | [FALL_BACK](scoop_grains/FALL_BACK.md) | yes, calculated | draw the first 10 cm by hand, sand morning 2 |
 | Does the scoop dig in, grain by grain? | [SCOOP_GRAINS](scoop_grains/SCOOP_GRAINS.md) | sum failed its check, stopped before our scoop | nothing: the pull on sand morning 2 decides |
+| Was the grain sum wrong because of our own program? | [SECOND_PROGRAM](scoop_grains/SECOND_PROGRAM.md) | no: a second program misses by the same 46 %. Round balls with one friction number are the reason | nothing |
 | My small rover may get stuck. What should I do? | [DECIDE](which_way/DECIDE.md), one page with seven questions: [PDF](which_way/DECIDE.pdf) | ready, calculated and guessed | read it once. It says which test would change which answer |
 | How is the scoop used without any launcher? | [USE_THE_SCOOP](use_the_scoop/USE_THE_SCOOP.md), one page and a form | ready, calculated | nothing yet. Read it after the second sand morning |
 | Does a second, blind program agree on the scoop? | [SCOOP_IN_WORDS](scoop_checked/SCOOP_IN_WORDS.md), result in its [README](scoop_checked/README.md) | sums | nothing. Answer: about 30 N when it digs in, but it may only slide on top |
 | Does so light a scoop dig in at all? | [DOES_IT_DIG_IN](which_way/DOES_IT_DIG_IN.md), test on one page: [PDF](which_way/DOES_IT_DIG_IN.pdf) | sums and measurements by others | print `small_scoop_sharp` (42 min), 10 drops from 30 cm, before the big scoop is printed |
 | Why does the scoop tip onto one side, and what helps? | [TIPS](scoop_tips/TIPS.md) | sum in 3D | tape coins on the blade: row E of the ten drops |
+| Where exactly do the coins go on the scoop? | [COINS](scoop_tips/COINS.md) | sum in 3D, picture | 60 g on each side, the same coins left and right, against the rear bar |
+| What brings the scoop with coins under 70 of 100? | [COINS_ATTACK](scoop_tips/COINS_ATTACK.md) | sum in 3D | lay it in line with the cord, keep the hand low |
 | How often does a thrown scoop hold? | [THROWN](scoop_tips/THROWN.md) | sum in 3D from the landing on | nothing to throw: rows A and E of the ten drops ask the same |
 | Can a person just throw the scoop on a cord? | [THROWN_BY_HAND](scoop_drop/THROWN_BY_HAND.md) | simulated landings, sums | nothing. Answer: no, walk there and set it down |
 | How does the scoop's edge get thin without a file? | [EDGE](scoop_edge/EDGE.md), one page: [PDF](scoop_edge/EDGE.pdf) | read from the print path, sums | three new print files; old ones stay |
@@ -96,6 +108,8 @@ States: *idea* = text and sums. *Drawn* = the shape exists. *Printable* = a prin
 | Settings, time and weight of each print file? | [PRINT_THESE_NEXT](faster_print/PRINT_THESE_NEXT.pdf), all files in [one zip](faster_print/Print_these_next.zip), faults found in the files: [FINDINGS](faster_print/attack/FINDINGS.md). **When** to print what: the folders decide, not this page | printable | in folder `1_NOW_the_first_three_days`. First the garden pieces, then the white card. After that your plan decides |
 | The first black print | [BLACK_PLASTIC](faster_print/BLACK_PLASTIC.md) | printable, 44 min | later (folder `5_LATER_springs_and_shots`) |
 | Which launcher parts must be black, is one roll enough? | [WHICH_BLACK](faster_print/black_roll/WHICH_BLACK.md), the dart: [BLACK_ROLL](../../kedge/round11/BLACK_ROLL.md) | answered: all black. Calculated | before the first black launcher print |
+| Do printed pieces get weak in the January sun? | [PLA_IN_THE_SUN](faster_print/sun/PLA_IN_THE_SUN.md) | calculated, strength measured by others | before a sand or garden day |
+| Does every piece lie ready the evening before, also when a print fails? | [TEN_DAYS](faster_print/ten_days/TEN_DAYS.md): 24 December to 2 January, hour by hour, grams left on the roll | played on paper, nothing printed | before the first print |
 | What if a long launcher print fails, and is there enough plastic? | [PRINT_DOCTOR](faster_print/doctor/PRINT_DOCTOR.pdf), six long plates cut into smaller prints; the reasons: [DOCTOR](faster_print/doctor/DOCTOR.md) | printable, not printed yet | later, with the launcher (from folder `3_NEXT_dart_and_winch` on) |
 | Does anybody need this? | [CASES](who_gets_stuck/CASES.md): 25 stuck robots, only 3 in loose soil. One page: [WHO_GETS_STUCK](who_gets_stuck/WHO_GETS_STUCK.pdf) | read from public pages | nothing. Read before you talk to judges |
 | What would have helped these 25 robots? | [WHAT_WOULD_HELP](who_gets_stuck/what_would_help/WHAT_WOULD_HELP.md) | one person's judgement | nothing. A question to think about, not a plan |

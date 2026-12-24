@@ -98,6 +98,7 @@ def figs(P, R, S, log, out, inv):
     def save(f, n):
         if inv: f.text(.5, .5, "INVENTED DATA", fontsize=30, color="#c1121f", alpha=.22, ha="center", va="center", rotation=22, zorder=99); f.text(.997, .5, "INVENTED numbers, only to test the program", fontsize=6, color="#c1121f", ha="right", va="center", rotation=90, weight="bold")
         for e in ("pdf", "png"): f.savefig(os.path.join(out, f"{n}.{e}"), dpi=200)
+        if inv: __import__("sys").path.insert(0, __import__("os").path.join(__import__("os").path.dirname(__import__("os").path.abspath(__file__)), "../../../../testkit")); from stamp import stamp; stamp(os.path.join(out, f"{n}.png"))
         plt.close(f)
     f, ax = plt.subplots(1, 2, figsize=(7, 2.9), sharey=True)                       # figure 1: every pull
     for a, k in zip(ax, STATES):

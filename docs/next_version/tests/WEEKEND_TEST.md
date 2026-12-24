@@ -28,7 +28,7 @@
 - **Nobody else stands in line with the rope**, not in front and not behind. **The plough can jump out of the ground and fly at you:** keep the rope low, your face well above it, the rope at least 2 m long.
 - The stick lets go suddenly: sit down when you pull it. For the plough walk backwards slowly, one foot behind the other, nothing behind you to fall over.
 - Use a strong rope that does not stretch. Never pull with more than 15 kg.
-- Ask at home first: no cable, hose or pipe under that spot. Fill the holes afterwards.
+- The cable plans are there (byda.com.au) and an adult shows the spot: no cable, hose or pipe. Fill the holes afterwards.
 - Never put the big screw into a cordless drill. It twists the plastic off and can hurt your wrist.
 - The scale: pull slowly, somebody films the display from the side. Read the highest number from the film.
 

@@ -97,7 +97,7 @@ async function against(f, p, tag) {
       await pull(f, q); await fits(f, "T2 check"); if (i === 1 && tag) await shot(p, tag + "_T2_check" + soil);
       await f.tap("#save"); await fits(f, "T2 result " + soil + "/" + i);
       if (tag && (i === 0 || i === 6 || i === 19)) await shot(p, tag + "_T2_soil" + soil + "_after" + (i + 1), i === 19);
-      if (i === 12) assert(/so far|too early/i.test(await text(f, "#versus")), "names a winner before all pulls are done");
+      if (i === 12) assert(/^Dart against plough: 13 of 20 pulls, go on, the answer comes after pull 20\.$/.test(await text(f, "#versus")) && !(await has(f, "svg[aria-label^='Pulls of']")), "names a winner before all pulls are done");
     }
     for (let b = 0; b < 20; b += 4) assert.strictEqual(order[soil].slice(b, b + 4).filter(a => a === "dart").length, 2, "a block of four is not two and two");
     assert(/number 1 is still missing for 1 pull|number 1 still/i.test(await text(f, "#app")) || soil === 2, "the missing number 1 is not shown");
@@ -164,8 +164,8 @@ async function compare(f, json, name) {
     /* a changed number gives another check code, and analyse.py says so */
     const forged = JSON.parse(json); forged.rows.T2[4].peak_kg = "3.9"; assert(python(JSON.stringify(forged), "forged").notes.some(n => /check code/.test(n)), "a changed file is not noticed");
     /* reading in twice adds nothing, practice cannot come in */
-    assert.deepStrictEqual(await p1.evaluate(s => readIn(s), json), { n: 0, old: 51 });
-    assert.deepStrictEqual(await p1.evaluate(s => { const d = JSON.parse(s); d.rows = { T9: [Object.assign({}, d.rows.T9[0], { row_id: "practice-1" })] }; return readIn(JSON.stringify(d)); }, json), { n: 0, old: 0 });
+    assert.deepStrictEqual(await p1.evaluate(s => readIn(s), json), { n: 0, old: 51, fixed: 0 });
+    assert.deepStrictEqual(await p1.evaluate(s => { const d = JSON.parse(s); d.rows = { T9: [Object.assign({}, d.rows.T9[0], { row_id: "practice-1" })] }; return readIn(JSON.stringify(d)); }, json), { n: 0, old: 0, fixed: 0 });
     /* 2. practice never touches the real numbers */
     await p1.tap("#nav_home"); await p1.tap("details summary"); await p1.tap("#practice"); await fits(p1, "practice"); await shot(p1, "practice_home");
     const before = await p1.evaluate(() => localStorage.getItem("grappstar_testkit_1"));
@@ -187,7 +187,7 @@ async function compare(f, json, name) {
     const [c3, p3] = await open({}), frame = path.join(TMP, "frame.html");
     fs.writeFileSync(frame, `<!doctype html><meta name=viewport content="width=device-width"><style>body{margin:0}iframe{border:0;width:100vw;height:100vh;display:block}</style><iframe sandbox="allow-scripts" allow="clipboard-write" srcdoc="${fs.readFileSync(PAGE, "utf8").replace(/&/g, "&amp;").replace(/"/g, "&quot;")}"></iframe>`);
     await p3.goto("file://" + frame); const f = p3.frames()[1]; await f.waitForSelector("#nav_home");
-    assert.strictEqual(await f.evaluate(() => canStore), false); assert(/cannot keep anything here/.test(await text(f, "#notkept"))); await shot(p3, "frame_home");
+    assert.strictEqual(await f.evaluate(() => canStore), false); assert(/CANNOT KEEP YOUR NUMBERS/.test(await text(f, "#notkept"))); await shot(p3, "frame_home");
     await stick(f, p3); await against(f, p3); await home(f);
     assert(/51 tries not copied yet/.test(await text(f, "#notkept")));
     await f.tap("#nav_sheet"); await fits(f, "frame sheet"); const j3 = await copyOut(f); await compare(f, j3, "frame");

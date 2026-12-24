@@ -80,7 +80,7 @@ much. After five pulls with the stick and five with the dart in the same soil yo
    pods down, drills in; pull the line gently as in test 1c if that worked better) until both drills stop. Check that both augers
    are in about 40 mm.
 2b. **Does the tail point to the pull, within about 20 degrees?** A rope 30 degrees to the side leaves only 57 to 65 % of the hold (calculated, docs/review/attack_dart). Write the angle down with every pull.
-2a. **Look at both arms from the side: are they all the way down, resting on their printed stops?** The web page must say `ANCHORED` and `arms on their stops`. If it said that the
+2a. **Look at both arms from the side: are they all the way down, resting on their printed stops?** The web page must say `ANCHORED`, `ARMS DOWN, NOT PULLED YET` and `arms on their stops`. With `NOT SURE it is in the ground`: not harder than 0.5 kg. With `NOT IN the ground`: no pull, RELEASE, new spot. If it said that the
    drills stopped early, or the arms look half way, do not pull harder than 0.5 kg. Then the pull lands on the small gear of the
    arm motor and can break it, and the dart cannot let go any more. Fold it up and try a softer or wetter spot.
 3. In a row: dart, line, scale, a second cord. Lead the cord round a strong stake 2 m behind the scale, the scale 4 m from the dart (not more than about 30 degrees to the side: before the drills hold, a sideways pull of 0.3 kg can roll the dart), and pull it from 3 m
@@ -109,7 +109,7 @@ much. After five pulls with the stick and five with the dart in the same soil yo
 - Take the lowest peak in a soil and set the reel's tension limit to about 80 percent of it (reel firmware: `l<N>`,
   for example `l30` for 30 N). Over the D51 base's 50 N cap there is nothing to change.
 - If the result is below the range in the table, look at the stick test first: is the soil just weak? If the stick was near its middle value
-  and the dart was far below its own, check how deep the drills went (about 46 mm is all the way) and send the video.
+  and the dart was far below its own, check how deep the drills went (about 50 mm is all the way, 46 mm for the plastic dart) and send the video.
 - 35 N or more in a dug bed, or 16 N or more in dry sand: the calculation is too careful. Good news, write it down.
 - If anything on the pods cracked or a cap loosened, stop and send photos before pulling again.
 

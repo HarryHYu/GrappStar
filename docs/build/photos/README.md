@@ -127,6 +127,39 @@ A fresh reader played a tired student and wrote 100 words from the page alone, o
 
 The program was tried again after that, the photos were not read again.
 
+## The second and third test, garden pulls and sand morning 1, rehearsed
+
+On 24 December 2026, invented data only: about 25 made-up mornings straight through the command, and three photos (one garden page taken twice, one sand page) read by one fresh reader, a language program. **Silent mistakes, now stopped or said aloud, each with a test:**
+
+- One garden page typed as day one and once more as day two: "12 rounds, the screw held clearly more, finished", from 6 rounds. The same in the sand: "more in 12 of 12 rounds".
+- "6 of 12 rounds" when only one of them was whole. Now whole rounds are counted, also beside every answer.
+- A round done again on the second morning threw out six good pulls.
+- The scale came back in pounds in the middle: nobody noticed. Now it asks, `17.2 lb` may stand in a box, and no kilo goes into the letter before that.
+- The helper's push or the weight of the cart, measured a day later: "I have these numbers already", and the number was lost.
+- A second ground starts at round 1 again on the phone page: the file could not be read. It gets round numbers of its own now, and guesses for one ground no longer stand beside pulls of the other.
+- "slip 7" in a note became "the cord slipped off". "A helper turned them with sticks" stood there without a helper.
+
+**Once more after the repairs, the same day.** The same made-up mornings again, now with the rule "no answer before the planned rounds" (12 in one garden ground, 6 with the cart, 5 with the scoop): no crash, no early answer. New photos of one garden page, one sand page in pounds and three drill pages went to a new reader, a language program that knew nothing: every kilo of the garden and the sand page was read right. What they still found, repaired with tests:
+
+- Scale in pounds, two numbers in one box line: only the first was changed to kg, the number "at the end" was not.
+- 35.9 kg on the page: the message spoke of a scoop that was not there. Now it asks for the letters beside the number.
+- After "too dry to say" the table for the watered spot had 20 wrong lines. Now `--empty drill_watered` has the three right ones.
+- Damp sand does not count, but the program still asked for push and weight.
+- "Look twice" named the middle of the other pulls before round 6.
+
+These last repairs were tried with tables, not with photos again.
+
+## The evening after the first garden morning, typed on the phone page
+
+24 December 2026, invented numbers, the real page [ENTER_PULLS.html](../../next_version/anchor_tests/results/ENTER_PULLS.html) played by a program (evening_test.js), its files given to the command. A comma for a point, grams, two slips swapped, a pull at the 15 kg stop, a void round, the page closed in the middle, the file sent twice. **No answer came too early. What broke, repaired with tests:**
+
+- A void round of day one was typed as round 7. On day two the box for round 7 was full, and typing over it threw a good round away without a word. Rounds done again are now 16 and up.
+- Boxes with grams or a forgotten point were not kept, and the command then said "pull more rounds". Now the page says which boxes are not kept, and the command names what is missing, to look up the same evening.
+- 15 kg typed as "out": now both ask if the pull was stopped there.
+- A number corrected on the phone was refused by the command. Now it is taken, the old one stands beside it.
+- The same file twice gave no next step. Now the three lines come once more.
+- **Two swapped slips: no sum finds them.** Tried with made-up gardens: at 28 % scatter an alarm finds about a quarter of them and rings falsely nearly as often. So the command prints the kilos by slip number, and two people read them against the strip.
+
 ## Boxes that make reading hard: a list for the owners of the pages
 
 ![Four places where the form itself causes the trouble](narrow_boxes.png)

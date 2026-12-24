@@ -16,7 +16,7 @@
 | 8 | Printed cart: "stop at 15 kg" for every load | on a hard floor the 5 kg cart tips at about 10 kg | lower stops on the building sheet, 9 kg for the practice on the kitchen floor |
 | 9 | Ten centimetre screw: "12 V" without a fuse | a burnt hand | fuse, adult and "plug out" on the sheet |
 | 10 | Hammer, wood and stick need three hands | a blue thumb of the helper | push the stick in by hand until it stands alone |
-| 11 | Garden: watering 3 x 3 m takes 90 litres | nobody has them ready in the morning | on the evening list as 9 watering cans |
+| 11 | Garden: watering 3 x 3 m takes 90 litres | nobody has them ready in the morning | on the evening list. Since then: 30 litres a square metre, two evenings before, 16 cans |
 
 ## Missing from the packing lists
 

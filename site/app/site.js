@@ -219,12 +219,12 @@ bench($('.bench'), 'dart');
     $('#r-motor').textContent = old ? (F * .9 / 49).toFixed(1) + ' N m' : '0.00 N m';
     $('#r-motor').parentElement.classList.toggle('bad', old && F * .9 / 49 > .21);
     say.textContent = old
-      ? F * .9 / 49 > .21 ? 'In the old layout the tips pointed the other way. The pull folded the arms shut, against a motor that can only give 0.21 N m. That design was dropped.' : 'In the old layout the tips pointed the other way, so nothing but the small arm motor kept the drills down.'
+      ? F * .9 / 49 > .21 ? 'In the old layout the tips pointed the other way. By our sums the pull would have folded the arms shut, against a motor that can only give 0.21 N m. That design was dropped.' : 'In the old layout the tips pointed the other way, so nothing but the small arm motor kept the drills down.'
       : F === 0 ? 'No pull. The arms rest on their stops.'
       : F < 3 ? 'Every ground in our sums should hold this.'
-      : F <= 14 ? 'In dry sand the dart lets go somewhere here, at 3 to 14 N. Best guess 6.'
-      : F < 20 ? 'Dry sand has let go. Settled garden soil should hold.'
-      : F <= 40 ? 'Settled, moist garden soil lets go somewhere between 20 and 60 N. Best guess 38, the weight of about 4 kg.'
+      : F <= 14 ? 'In dry sand the dart should let go somewhere here, at 3 to 14 N. Best guess 6.'
+      : F < 20 ? 'By our sums dry sand has let go. Settled garden soil should hold, if the drills are in.'
+      : F <= 40 ? 'Settled, moist garden soil should let go somewhere between 20 and 60 N. Best guess 38, the weight of about 4 kg.'
       : F <= 60 ? 'The program aims at 40 N, and at 50 N at most. A short, stiff rope can overshoot by 10 to 18 N. A good soil might still hold here.'
       : F < 75 ? 'Settled garden soil and sand have let go in every one of our sums, and the dart plows through. Only firm lawn should hold 59 to 115 N, if the drills get all the way in.'
       : 'The frame is designed for this pull. The soil gives way long before the plastic does, by the calculation.';
@@ -399,7 +399,7 @@ for (const table of $$('table.open')) {
 });
 grappstar.def('js/data-sheets.js', (__out, __use, __load, fetch) => { 'use strict';
 // Made by src/build.py: the pages of the paper sheets, width and height in pixels.
-__out.default = {"know-your-machine":{"title":"Know your machine","pages":[[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500]],"from":"435bf2818850"},"test-sheets":{"title":"Test sheets","pages":[[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500]],"from":"bc17567580c0"},"mounting-sheet":{"title":"The launcher on the rover","pages":[[1060,1500],[1060,1500]],"from":"0bf88ceb823f"},"test-day-card":{"title":"Test day card","pages":[[1061,1500]],"from":"5a4b383ad1e7"},"table-test":{"title":"Does the small scoop bite?","pages":[[1060,1500]],"from":"9e309cd58592"},"hazards":{"title":"What can go wrong","pages":[[1725,1220],[1725,1220],[1725,1220],[1725,1220],[1725,1220]],"from":"10ac00307b75"},"wheels-in-sand":{"title":"Small wheels in dry sand","pages":[[1060,1500]],"from":"7d3018e25105"},"how-hard":{"title":"How hard must I pull?","pages":[[1060,1500],[1060,1500]],"from":"c72e7b47996d"},"is-it-normal":{"title":"Is my number normal?","pages":[[1060,1500]],"from":"8fe676a0071b"}};
+__out.default = {"know-your-machine":{"title":"Know your machine","pages":[[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500]],"from":"2d184716fe90"},"test-sheets":{"title":"Test sheets","pages":[[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500]],"from":"e6f1b48a4ab1"},"mounting-sheet":{"title":"The launcher on the rover","pages":[[1060,1500],[1060,1500]],"from":"0bf88ceb823f"},"test-day-card":{"title":"Test day card","pages":[[1061,1500]],"from":"5a4b383ad1e7"},"table-test":{"title":"Does the small scoop bite?","pages":[[1060,1500]],"from":"3b9dfbea1619"},"hazards":{"title":"What can go wrong","pages":[[1725,1220],[1725,1220],[1725,1220],[1725,1220],[1725,1220]],"from":"10ac00307b75"},"wheels-in-sand":{"title":"Small wheels in dry sand","pages":[[1060,1500]],"from":"7d3018e25105"},"how-hard":{"title":"How hard must I pull?","pages":[[1060,1500],[1060,1500]],"from":"daa5139c6c79"},"is-it-normal":{"title":"Is my number normal?","pages":[[1060,1500]],"from":"8fe676a0071b"}};
 });
 grappstar.def('js/data-throws.js', (__out, __use, __load, fetch) => { 'use strict';
 // Made with physics.js: 1, 2 and 3 springs, rail at 34 degrees. p = path of the dart, f = the rope every 0.04 s, all in metres.
@@ -1208,26 +1208,25 @@ function programPull({ springs, dist, rail = 34 }) {
 }
 
 // Do the drills get into the ground at all? Two teams worked it out separately and do not agree. Nothing here is measured.
-// PUSH: what one drill has along its own length, in N, for a pull on the rope of 0, 1 and 3 N (second sum; the first says 0.2 and 1.6).
-// need: the push one drill needs for its first 2 cm in 90 seconds, in N, 8 of 10 soils. share: in how many of 100 such soils it gets past 2 cm, at a rope pull of `at` N.
-// Both sums are read from docs/next_version/drill_bite/turning/expect.json (corrected on 24 December: how much turning helps was measured by others).
-// A pull that drags the dart away counts as let go. That is why a harder pull does not help more.
-// Hard, dry ground counts as a no: in firm lawn both sums already say "mostly not" at every pull.
-const PUSH = { at: [0, 1, 3], lo: [.17, .3, 1.3], hi: [.25, .7, 1.8] };
-const AT = [0, 1, 2, 3];
+// PUSH: what one drill has along its own length while it goes in, in N, with a loose rope (docs/next_version/drill_bite/tricks/more_push.txt).
+// need: the push one drill needs for its first 2 cm in 90 seconds, in N, 8 of 10 soils (docs/next_version/drill_bite/turning/expect.json).
+// past, all: in how many of 100 such soils the whole dart gets past 2 cm, and all the way in (docs/next_version/drill_bite/tricks/leg_cases.txt).
+// out = the long leg stands out in front, 90 seconds: the plan. back = the leg folded, 25 seconds: the dart's program as it is today.
+// A gentle pull of 1 to 2 N would help a little more, but the winch cannot pull so gently. So the page does not offer it.
+// Hard, dry ground counts as a no: in firm lawn both sums already say "mostly not".
+const PUSH = { out: [0.44, 0.49], back: [0.23, 0.29] };
 const BITE = {
-  loam: { one: { need: [0.8, 7.1], share: [3, 15, 6, 3] }, two: { need: [0.1, 3.1], share: [16, 26, 25, 16] } },
-  bed:  { one: { need: [0.3, 2.9], share: [15, 40, 16, 15] }, two: { need: [0, 1], share: [46, 81, 61, 46] } },
-  damp: { one: { need: [0, 0], share: [100, 100, 100, 100] }, two: { need: [0, 0.7], share: [71, 94, 71, 71] } },
-  sand: { one: { need: [0, 0.2], share: [97, 100, 97, 97] }, two: { need: [0, 0.2], share: [99, 100, 99, 99] } },
+  loam: { one: { need: [0.8, 7.1], out: { past: 9, all: 0 }, back: { past: 2, all: 0 } }, two: { need: [0.1, 3.1], out: { past: 21, all: 1 }, back: { past: 8, all: 1 } } },
+  bed:  { one: { need: [0.3, 2.9], out: { past: 31, all: 17 }, back: { past: 6, all: 4 } }, two: { need: [0, 1], out: { past: 71, all: 6 }, back: { past: 36, all: 6 } } },
+  damp: { one: { need: [0, 0], out: { past: 100, all: 63 }, back: { past: 100, all: 64 } }, two: { need: [0, 0.7], out: { past: 86, all: 22 }, back: { past: 59, all: 22 } } },
+  sand: { one: { need: [0, 0.2], out: { past: 99, all: 33 }, back: { past: 95, all: 34 } }, two: { need: [0, 0.2], out: { past: 100, all: 15 }, back: { past: 98, all: 15 } } },
 };
-const along = (x, xs, ys) => { let i = 1; while (i < xs.length - 1 && x > xs[i]) i++; const t = Math.max(0, Math.min(1, (x - xs[i - 1]) / (xs[i] - xs[i - 1]))); return ys[i - 1] + (ys[i] - ys[i - 1]) * t; };
-const YES = 50, NO = 20;                              // both sums at least YES: it probably gets in. Both at most NO: it probably stays out. Our choice.
-function bite({ soil, pull }) {
-  const push = [along(pull, PUSH.at, PUSH.lo), along(pull, PUSH.at, PUSH.hi)], b = BITE[soil];
+const YES = 50, NO = 25;                              // both sums at least YES: it probably gets in. Both under NO: it probably stays out. Our choice.
+function bite({ soil, leg }) {
+  const push = PUSH[leg], b = BITE[soil];
   if (!b) return { push, end: 'out' };
-  const one = along(pull, AT, b.one.share), two = along(pull, AT, b.two.share);
-  return { push, one: { need: b.one.need, share: one }, two: { need: b.two.need, share: two }, end: Math.min(one, two) >= YES ? 'in' : Math.max(one, two) <= NO ? 'out' : 'open' };
+  const [one, two] = [b.one, b.two].map(s => ({ need: s.need, ...s[leg] })), lo = Math.min(one.past, two.past), hi = Math.max(one.past, two.past);
+  return { push, one, two, lo, hi, end: lo >= YES ? 'in' : hi < NO ? 'out' : 'open' };
 }
 
 // ---------- What the page Next says about scoops, screws and winches. (The question "Will an anchor free my rover?" has its own numbers: js/data-anchor.js.) The numbers in HELP are written by  python3 site/src/check_physics.py --write
@@ -1235,7 +1234,7 @@ function bite({ soil, pull }) {
 // HELP-BEGIN
 const HELP = {rover:{m:[2,3,5,10],base:[0.2,0.24,0.3,0.4],wheel:[0.1,0.11,0.12,0.15]},turning:[0.0,0.3,0.8],locked:{m:[2,5,10,30],r:[[0.9,1.6,3.0],[0.8,1.3,2.3],[0.8,1.2,2.1],[0.8,1.0,1.8]]},firmRoll:[0.05,0.1,0.2],firmLocked:[0.3,0.5,0.8],uphill:{deg:15,f:0.65},reserve:1.5,scoop:[30.0,55.0,90.0],thrown:[0,30,55],light:{mass:0.87,line:12,winch:30,deck:40.0,way:[0.76,1.6],wayNeeded:0.5},set:{mass:0.45,winch:21},wiper:{mass:1.7,winch:50.0},screw:{loam:{m:[2,3,5],low:[0.0,0.0,3.0],best:[1.0,3.0,11.0],high:[7.0,19.0,49.0]},bed:{m:[2,3,5],low:[1.0,2.0,8.0],best:[5.0,13.0,25.0],high:[32.0,49.0,49.0]},damp:{m:[2,3,5],low:[19.0,19.0,20.0],best:[54.0,54.0,54.0],high:[54.0,54.0,54.0]}},lawnTurn:0.16,lift:30.0,slip:[0.04,0.1,0.2],drive:0.25,cases:{all:25,early:[6,5],scoop:[0,0],second:[2,13]},stuck:{hard:9,mud:5,loose:3,snow:3,water:2,sea:1,wood:1,unknown:1},today:{mass:6.6,line:55.0},second:[5,10,17],pass:25.0};
 // HELP-END
-Object.assign(__out, { MODEL, fingerDrag, launch, fly, shoot, pullNeeded, heaviest, tipsAt, SOILS, PULL_STOP, programPull, PUSH, AT, BITE, YES, NO, bite, HELP });
+Object.assign(__out, { MODEL, fingerDrag, launch, fly, shoot, pullNeeded, heaviest, tipsAt, SOILS, PULL_STOP, programPull, PUSH, BITE, YES, NO, bite, HELP });
 });
 grappstar.def('js/proof-page.js', (__out, __use, __load, fetch) => { 'use strict';
 // The old darts, all to the same scale, drills down as if at work.
@@ -1246,13 +1245,13 @@ const { holds } = __use('js/holds.js');
 holds($('#holds'), { rival: true });
 
 const story = {
-  v29: ['Version 29, November', 'A kick leg planted a third drill ahead of the nose. The dart could not lie on its belly by itself, and the drills had to sweep sideways through the soil. No small motor can do that.'],
+  v29: ['Version 29, November', 'A kick leg planted a third drill ahead of the nose. The dart could not lie on its belly by itself, and the drills had to sweep sideways through the soil. By our sums no small motor can do that.'],
   v32: ['Version 32', 'The motors moved into thick, hollow drills. So thick that they might never have unscrewed again.'],
   v33: ['Version 33', 'Slim, pointed drills. Still no way to stand up after a landing on the back.'],
-  v34: ['Version 34', 'The long leg arrived, and one motor fell away. But the tips pointed forward, so the pull folded the arms shut: about 0.9 N m against a motor that gives 0.21.'],
+  v34: ['Version 34', 'The long leg arrived, and one motor fell away. But the tips pointed forward, so by our sums the pull would have folded the arms shut: about 0.9 N m against a motor that gives 0.21.'],
   v35: ['Version 35', 'The arms turned round, tips back like a tent peg. The most important step of all. The shell of two halves still carried the load.'],
   v36: ['Version 36, December', 'One frame for all forces, longer stops. The first one printed at full size. It showed nine things that felt wrong in the hand.'],
-  v37: ['Version 37, now', 'All nine answered in the drawing, not yet on a print. The rope runs round a post, five screws hold everything. The plastic test build is on the printer.'],
+  v37: ['Version 37, now', 'All nine answered in the drawing, not yet proven on a print. The rope runs round a post, five screws hold everything. The plastic test build is printed, but not put together yet.'],
 };
 $('#old').insertAdjacentHTML('afterbegin', Object.entries(story).map(([k, [h, t]]) => {
   const v = DART.hist[k];
@@ -1757,8 +1756,8 @@ const crumbs = (n, w, up) => Array.from({ length: n + 1 }, (_, i) => `${(i / n *
 // everything that follows from the settings
 const setUp = () => {
   const w = svg.clientWidth; if (!w) return false;
-  const springs = +pickOf('springs'), soil = pickOf('soil'), mass = val('k-mass'), slope = val('k-slope'), wheel = val('k-wheels'), pitch = val('k-pitch'), soft = val('k-rope');
-  out('k-mass', mass + ' kg'); out('k-slope', slope + '°'); out('k-wheels', wheel < 0 ? 'nothing' : wheel + '°'); out('k-pitch', pitch + '°'); out('k-rope', soft ? `${soft} N, like ${soft * 100} g` : 'nothing, it hangs loose');
+  const springs = +pickOf('springs'), soil = pickOf('soil'), mass = val('k-mass'), slope = val('k-slope'), wheel = val('k-wheels'), pitch = val('k-pitch'), leg = pickOf('leg');
+  out('k-mass', mass + ' kg'); out('k-slope', slope + '°'); out('k-wheels', wheel < 0 ? 'nothing' : wheel + '°'); out('k-pitch', pitch + '°');
   const k2 = springs + '/' + pitch;
   if (k2 !== key) { key = k2; shot = shoot({ springs, pitch }); }
   const alone = wheel < 0 ? null : wheel, need = pullNeeded({ mass, slope, wheelsAlone: alone }), G = SOILS[soil], hold = G.hold, tips = tipsAt({ mass, slope });
@@ -1773,7 +1772,7 @@ const setUp = () => {
   // what happens at the end of the rope, in the same order as the verdict
   const end = !hold ? 'home' : !tips ? 'back' : need <= 0 ? 'alone' : need > tips && tips < G.hi ? 'nose' : need > prog && need <= G.hi ? 'stuck' : need > tips * 2 / 3 && need <= G.hi ? 'stuck'
     : need <= G.lo ? 'drive' : need > safe && need <= hold ? 'stuck' : need <= hold ? 'drive' : 'plough';
-  S = { w, springs, soil, mass, slope, alone, need, G, hold, tips, range, prog, safe, slim, H, base, wa, wb, k, XMIN, XMAX, aa, deg: aa * 180 / Math.PI, flat, kr, ox: wa, end, soft, B: bite({ soil, pull: soft }), col: ground[soil] };
+  S = { w, springs, soil, mass, slope, alone, need, G, hold, tips, range, prog, safe, slim, H, base, wa, wb, k, XMIN, XMAX, aa, deg: aa * 180 / Math.PI, flat, kr, ox: wa, end, leg, B: bite({ soil, leg }), col: ground[soil] };
   return true;
 };
 
@@ -1868,20 +1867,19 @@ const scale = () => {
 };
 
 // the first 2 cm: the push a drill has against the push it needs, by both sums, and how many of ten soils let it in
-const TOP = 6, nice = n => n < 10 ? String(+n.toFixed(1)) : n.toFixed(0), span = ([a, b]) => `${nice(a)} to ${nice(b)} N`, tens = s => Math.round(s / 10);
+const TOP = 6, nice = n => n < 10 ? String(+n.toFixed(1)) : n.toFixed(0), span = ([a, b]) => `${nice(a)} to ${nice(b)} N`, tens = s => Math.round(s / 10), both = (a, b) => a === b ? String(a) : `${Math.min(a, b)} to ${Math.max(a, b)}`;
 const TELL = { in: 'It probably gets in', open: 'Open question', out: 'It probably stays out' };
 const meter = (fill = 1) => {
   const { B, G } = S, pc = n => Math.min(100, n / TOP * 100).toFixed(2) + '%', p = B.push.map(n => n * fill);
   const need = (t, s) => `<div class="hrow"><b>${t} <span>${s ? s.need[1] < .05 ? 'almost none' : span(s.need) : 'no number'}</span></b><div class="lane">${s ? `<i class="range${s.need[1] > TOP ? ' on' : ''}" style="left:${pc(s.need[0])};width:${pc(Math.min(s.need[1], TOP) - s.need[0])}"></i>` : ''}</div></div>`;
-  $('.push', box).innerHTML = `<div class="hrow"><b>Each drill can push <span>${S.soft ? span(B.push) : 'about 0.2 N'}</span></b><div class="lane"><i class="has" style="width:${pc(p[1])}"></i><i class="has sure" style="width:${pc(p[0])}"></i></div></div>${need('It needs, first sum', B.one)}${need('It needs, second sum', B.two)}
+  $('.push', box).innerHTML = `<div class="hrow"><b>Each drill can push <span>${span(B.push)}</span></b><div class="lane"><i class="has" style="width:${pc(p[1])}"></i><i class="has sure" style="width:${pc(p[0])}"></i></div></div>${need('It needs, first sum', B.one)}${need('It needs, second sum', B.two)}
     <div class="hrow axis" aria-hidden="true"><b></b><div class="lane">${[0, 2, 4, 6].map(k => `<span style="left:${pc(k)}">${k}${k === TOP ? ' N' : ''}</span>`).join('')}</div></div>`;
-  const row = (t, s) => `<div class="ten"><span>${t}</span><span class="dots" aria-hidden="true">${Array.from({ length: 10 }, (_, i) => `<i${i < tens(s.share) ? ' class="y"' : ''}></i>`).join('')}</span><b>${tens(s.share)} of 10</b></div>`;
-  $('.fate', box).innerHTML = fill < 1 ? '<h3>Does it get in?</h3>' : `<h3>${TELL[B.end]}</h3>` + (B.one ? `<p>Ten soils like ${G.short}: how many let a drill past 2 cm?</p>${row('First sum', B.one)}${row('Second sum', B.two)}` : '<p>Neither sum covers hard, dry ground. It is harder than a lawn, and in a lawn the drills already mostly fail with a loose rope. So we count it as a no.</p>');
+  const row = (t, s) => `<div class="ten"><span>${t}</span><span class="dots" aria-hidden="true">${Array.from({ length: 10 }, (_, i) => `<i${i < tens(s.past) ? ' class="y"' : ''}></i>`).join('')}</span><b>${s.past} of 100</b></div>`;
+  $('.fate', box).innerHTML = fill < 1 ? '<h3>Does it get in?</h3>' : `<h3>${TELL[B.end]}</h3>` + (B.one ? `<p>In how many of 100 places like ${G.short} do the drills get past 2 cm?</p>${row('First sum', B.one)}${row('Second sum', B.two)}<p class="dim" style="margin-top:12px">All the way in: ${both(B.one.all, B.two.all)} of 100.</p>` : '<p>Neither sum covers hard, dry ground. It is harder than a lawn, and in a lawn the drills already mostly fail. So we count it as a no.</p>');
 };
 const decided = () => {
-  const { B, G, soft } = S, w = soft ? `With ${soft} N on the rope` : 'With a loose rope';
-  return `<b>${TELL[B.end]}.</b> ` + (!B.one ? 'The drills scrape over hard, dry ground.' : B.end === 'in' ? `${w} both sums let the drills start in ${G.short} at least every second time.` : B.end === 'out' ? `${w} both sums say the drills mostly scrape over ${G.short}.${soft < 1 ? ' Pull a little harder while it drills.' : soft > 1 ? ' Pull more softly, about 1 N: a harder pull drags it away.' : ''}`
-    : `${w} the drills get past 2 cm in ${tens(B.one.share)} of 10 soils like ${G.short} by one sum, and in ${tens(B.two.share)} by the other.`) + ' Calculated, never tested.';
+  const { B, G, leg } = S;
+  return `<b>${TELL[B.end]}.</b> ` + (B.one ? `${leg === 'out' ? 'With the leg out in front' : 'With the program as it is today'} the drills get past 2 cm in ${both(B.lo, B.hi)} of 100 places like ${G.short}, by our two sums.` : 'The drills scrape over hard, dry ground.') + ' Calculated, never tested.';
 };
 
 const ready = { f: 0, arm: 0, tight: 0, go: 0 };
@@ -1919,7 +1917,7 @@ const play = () => {
   if (calm) { rest(); return seeMeter(); }
   box.hidden = pull.hidden = gauge.hidden = true; button.textContent = 'Throwing';
   const n = shot.path.length - 1, FLY = n * .02 / .8, BITE = FLY + .25, PRESS = BITE + 1.1, LEN = PRESS + 1.5, end = REST[S.B.end];
-  film(LEN, [[0, 'It flies.'], [BITE, 'It is down. The drill arms swing out.'], [PRESS, S.soft ? 'The drills turn, and the rope pulls softly.' : 'The drills turn. Only the weight of the dart helps.']], t => {
+  film(LEN, [[0, 'It flies.'], [BITE, 'It is down. The drill arms swing out.'], [PRESS, S.leg === 'out' ? 'The long leg puts more weight on the drills, and they turn.' : 'The drills turn. Only the weight of the dart helps.']], t => {
     const p = clamp((t - PRESS) / 1.3);
     pose({ f: Math.max(.01, Math.min(t / .02 * .8, n)), arm: t < PRESS ? clamp((t - BITE) / 1) * REST.out : mix(REST.out, end, p) + Math.sin(t * 55) * .012 });
     if (t >= PRESS) { const first = box.hidden; box.hidden = false; meter(Math.min(.999, p)); if (first) seeMeter(); }

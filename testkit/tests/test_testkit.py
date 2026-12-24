@@ -470,14 +470,29 @@ def test_the_kitchen_table_calculates_up(tmp_path):
     assert small(tmp_path, "S1", cups("scoop", (180, 192, 200), material="rice"))[0]["big_kg"] is None
 
 
-def bites(ground, push, lean, depths, part="first"):
-    return [dict(part=part, dents="two", ground=ground, push_g=str(push), lean_deg=str(lean), guess="1", mm10="0", mm40=str(d), going="yes" if d > 20 else "") for d in depths]
+def bites(ground, push, lean, depths, part="first", wet="moist"):
+    return [dict(wet=wet, part=part, dents="two", ground=ground, push_g=str(push), lean_deg=str(lean), guess="1", mm10="0", mm40=str(d), going="yes" if d > 20 else "") for d in depths]
 
 
 @pytest.mark.parametrize("a, flat, one, bed, door", [((30, 30, 3), (30, 30, 3), (30,) * 3, (30,) * 3, "yes"), ((30, 3, 3), (30,) * 3, (30,) * 3, (30,) * 3, "half"), ((3,) * 3, (3,) * 3, (3,) * 3, (3,) * 3, "no"),
                                                      ((3,) * 3, (3,) * 3, (3,) * 3, (3, 3, 10), "half"), ((3,) * 3, (3,) * 3, (3,) * 3, (3, 3), "few"), ((30,) * 3, (30,) * 2, (30,) * 3, (30,) * 3, "few"), ((30,) * 3, (30,) * 3, (3,) * 3, (3,) * 3, "check")])
 def test_the_three_doors(tmp_path, a, flat, one, bed, door):
     assert small(tmp_path, "S2", [dict(q, turned="wrong") for q in bites("ordinary", 150, 45, (2, 3, 4))] + bites("ordinary", 150, 45, a) + bites("ordinary", 150, 20, flat) + bites("ordinary", 1000, 45, one) + bites("bed", 1000, 45, bed))["door"] == door
+
+
+def test_no_half_while_a_line_of_ordinary_ground_is_open(tmp_path):
+    """page 5 of the thin folder, in this order: YES, NO, a line of ordinary ground still empty: no door yet, else HALF"""
+    wrong = lambda d: [dict(q, turned="wrong") for q in bites("ordinary", 150, 45, (d,) * 3)]; say = lambda *L: small(tmp_path, "S2", sum(L, []))["door"]; a, b, c = (lambda d: bites("ordinary", 150, 45, (d,) * 3)), (lambda d: bites("ordinary", 150, 20, (d,) * 3)), (lambda d: bites("ordinary", 1000, 45, (d,) * 3))
+    assert say(a(30), b(30), wrong(3)) == "yes" and say(c(3), bites("bed", 1000, 45, (3,) * 3)) == "no"                       # these two do not wait for the rest
+    H = [a(12), b(12), c(30), wrong(3)]; assert say(*H) == "half"
+    for k in range(4): assert say(*[q[:2] if i == k else q for i, q in enumerate(H)]) == "few", k
+    assert say(a(30), b(30), wrong(28)) == "few" and say(a(30), b(30), c(30), wrong(28)) == "hand"
+
+
+@pytest.mark.parametrize("ordinary, bed, door", [("dry", "dry", "dry"), ("", "", "ask"), ("dry", "moist", "no"), ("watered", "dry", "no")])
+def test_no_door_no_from_dry_ground_alone(tmp_path, ordinary, bed, door):
+    r = [dict(q, turned="wrong") for q in bites("ordinary", 150, 45, (2, 3, 4))] + [q for push, lean in ((150, 45), (150, 20), (1000, 45)) for q in bites("ordinary", push, lean, (3,) * 3, wet=ordinary)]
+    assert small(tmp_path, "S2", r + bites("bed", 1000, 45, (3,) * 3, wet=bed))["door"] == door
 
 
 @pytest.mark.parametrize("wrong, door", [((), "few"), ((25, 26, 27), "hand"), ((19, 20, 21), "yes"), ((3, 3), "few")])
@@ -550,7 +565,7 @@ def test_twenty_drops(tmp_path, a, b, want):
     assert small(tmp_path, "S6", [dict(ground="sand", nr=str(i + 1), guess="6", nose="yes" if i < a or 10 <= i < 10 + b else "no") for i in range(20)])["verdict"] == want
 
 
-@pytest.mark.parametrize("pairs, want", [([(1, 8)] * 2, "few"), ([(1, 8)] * 3, "sign"), ([(1, 8)] * 5, "helps"), ([(8, 1)] * 3 + [(1, 8)] * 2, "wrong"), ([(1, 8)] * 4 + [(5, 5)], "open"), ([(9, 11)] * 5, "easy"), ([(1, 8)] * 5 + [(9, 1)] * 5, "helps")])
+@pytest.mark.parametrize("pairs, want", [([(1, 8)] * 2, "few"), ([(1, 8)] * 4, "few"), ([(1, 8)] * 5, "helps"), ([(8, 1)] * 3 + [(1, 8)] * 2, "wrong"), ([(1, 8)] * 4 + [(5, 5)], "open"), ([(9, 11)] * 5, "easy"), ([(1, 8)] * 5 + [(9, 1)] * 5, "helps")])
 def test_ribs(tmp_path, pairs, want):
     rows = [dict(wheels=k, round=str(i + 1), nr=str(i + 1), guess="3", way_cm=str(x)) for i, p in enumerate(pairs) for k, x in zip(("smooth", "ribs"), p)]
     assert small(tmp_path, "S8", rows)["verdict"] == want
@@ -620,7 +635,7 @@ def test_small_predictions_are_those_of_the_sheets():
     s = open(os.path.join(d, "set_before", "TEST_SHEET.md"), encoding="utf-8").read()
     assert "0.6 kg for a 2 kg rover, 0.9 kg for 3 kg, 1.5 kg for 5 kg" in s and "For 2 kg it is 1.8 kg. A 5 kg rover would need 4 kg" in s and "2.5 kg: passed" in s and "0.4 (0 to 1.5) / 0.9 (0.2 to 3+)" in s and "1.0 (0.2 to 5) / 2.4 (0.6 to 3+)" in s
     r = open(os.path.join(d, "wheels_first", "rib_ring", "RIB_RING.md"), encoding="utf-8").read()
-    assert "smooth 0 to 4 cm, ribs 6 to 10" in r and "3 of 3: a good sign, no proof" in r and "Both come 8 cm or more: too easy" in r and "We expect ribs farther in 5 of 5" in r
+    assert "smooth 0 to 4 cm, ribs 6 to 10" in r and "Fewer than 5 pairs: no answer yet, go on." in r and "good sign" not in r and "Both come 8 cm or more: too easy" in r and "We expect ribs farther in 5 of 5" in r
     w = open(os.path.join(d, "which_way", "DOES_IT_DIG_IN.md"), encoding="utf-8").read().replace("*", "")
     assert "6 of 10 from 30 cm (2 to 9)" in w and "A: 8 or more: print the big one" in w
     q = open(os.path.join(d, "one_scoop", "make_sheet.py"), encoding="utf-8").read()

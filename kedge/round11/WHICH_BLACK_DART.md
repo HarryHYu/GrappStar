@@ -2,7 +2,7 @@
 
 24 December 2026. Everything is CALCULATED, nothing was printed or loaded. Same strict numbers as the launcher team: plain plastic at 100 % holds 35 MPa along the layers, 15 across, 7.5 when layers slide on each other. We ask 1.5 times. Sums: `which_black.py`, results in `checks/which_black.txt`.
 
-**Answer: nothing changes, the dart stays black. But print it in three goes, not one: then a wrong size costs 8 g, not 81.** Three parts would hold in plain plastic by the numbers (about 9 g together). That is not worth a mixed dart: the black roll has 276 g to spare.
+**Answer: nothing changes, the dart stays black. But print it in three goes, not one: then a wrong size costs 8 g, not 81.** Three parts would hold in plain plastic by the numbers (about 9 g together). That is not worth a mixed dart: the black roll has 275 g to spare.
 
 ## Part by part
 
@@ -37,7 +37,7 @@ New black parts fit into the plain dart that is already printed, and old ones in
 | 3 | body | 49.7 | 3 h 34 | |
 | | together | 81.1 | 6 h 08, in one go 5 h 33 | about 6 g more for two more starts (GUESSED) |
 
-**How:** open the big file in the folder `ready`, delete all parts that are not in this go, change nothing else. Checked in the real Bambu Studio: right place, brim and supports stay.
+**Three ready files** in `pack_v39/WAIT_for_the_five_sizes/ready`, with all settings inside, opened and sliced in the real Bambu Studio: `round11_black_1_leg_and_small_pieces`, `round11_black_2_arms_caps_trays`, and in a folder of its own, `LAST_only_when_1_and_2_fit`, `round11_black_3_LAST_the_body`. The old file with everything on one plate is now only the source of the shapes (`source_shapes_do_not_print`).
 **One go does not fit? Stop, send the size.** The numbers in the drawing are changed before go 3, so the body is printed once.
 **Dry the roll again** if more than a day lies between two goes.
 

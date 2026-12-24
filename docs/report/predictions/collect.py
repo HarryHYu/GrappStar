@@ -35,6 +35,7 @@ for id, q, k, b, l, h, c, sn in (("wrongway", "ordinary ground, 150 g, WRONG way
 s = "**Turning helps if the turned one is at least 5 mm deeper in 5 of 5 pairs.**"; s2 = "only pressed 2 to 5 mm"
 for x, b, l, h, c in (("A", 2, 2, 3, 55), ("B", 5, 4, 8, 60)): add(f"PRESSONLY-depth-{x}", "BITE_TEST", "3", f"One drill by hand, ordinary ground, 150 g, leaning 45 degrees, only pressed, NOT turned: how deep? Sum {x}", "middle depth of 5 tries", "mm", b, l, h, c, f"drill sum {x}", B, s2, "neither", "today", 1, 5)
 add("PRESSONLY-pairs", "BITE_TEST", "3", "The same: in how many of 5 pairs is the turned drill at least 5 mm deeper than the pressed one?", "pairs", "of 5", 5, 3, 5, 65, "both drill sums", B, s, "more", "today", 0, 5)
+add("HOLE-pairs", "BITE_TEST", "3", "One drill, flat, 50 g, 40 turns: in how many of 5 pairs does it end at least 5 mm deeper in a pencil hole of 1 cm than beside it?", "pairs", "of 5", 4, 3, 5, 65, "both drill sums", B, "4 of 5 (3 to 5)", "more", tries=5)
 TC = N+"drill_bite/TABLE_CHECK.md"
 for id, q, b, l, h, sn in (("bag-back", "with a bag of 130 g, leg back", 95, 80, 115, "| With bag, leg back | 95 g (80 to 115) |"), ("bag-out", "with a bag of 130 g, leg out in front", 180, 160, 200, "**180 g (160 to 200)**"),
                            ("back", "without the bag, leg back", 52, 45, 62, "| No bag, leg back | 52 g (45 to 62) |"), ("out", "without the bag, leg out in front", 90, 78, 102, "| No bag, leg out | 90 g (78 to 102) |")):
@@ -80,6 +81,10 @@ sand("turned", "1", "Stuck 5 kg cart, wheels turned by a helper, helper's push a
 sand("half-4cm", "1", "The same cart at half speed: highest pull up to 4 cm?", "middle of 5 pulls", "kg", 3.5, 2, 7, 60, "judgement", "up to 4 cm **3.5 kg (2 to 7)**", rd="sand|first|piece=cart half speed")
 sand("half-10cm", "1", "The same cart at half speed: highest pull up to 10 cm?", "middle of 5 pulls", "kg", 4.5, 2.5, 8, 60, "judgement", "up to 10 cm **4.5 kg (2.5 to 8)**", rd="sand|second|piece=cart half speed")
 sand("scoop", "5", "The 140 g scoop laid by hand, dry sand, 60 to 120 cm of pulling: highest pull?", "middle of 5 pulls, stopped at 7", "kg", 5.5, 3, 7, 60, "scoop sums", "| Scoop, 60 to 120 cm | **5.5 (3 to 7)** |", "more", rd="sand|second|piece=one scoop")
+sand("scoop-coins", "5", "The 140 g scoop with 120 g of coins on the blade, laid by hand, loosened dry sand, 60 to 120 cm of pulling: highest pull?", "middle of 5 pulls, stopped at 7", "kg", 5.5, 3, 7, 60, "scoop sums", "we guess the same with all coins: **5.5 kg (3 to 7)**", "more", rd="sand|second|piece=one scoop")
+ROWS[-1]["replaces"] = "SAND-scoop"          # same kilos, another scoop: coins since 24 December, before any pull
+sand("scoop-no-coins", "5", "One extra pull of the same scoop without the 120 g on the blade: highest pull from 60 to 120 cm?", "one pull, stopped at 7", "kg", 5.5, 0, 7, 70, "scoop sums", "We guess **5.5 kg (0 to 7)**", "more", tries=1)
+sand("stick", "5", "Wooden stick 2 cm thick, upright, 20 cm deep in loosened dry sand, cord at the ground: highest pull in the first 5 cm?", "one pull, stopped at 6", "kg", 2.4, 1.1, 6.6, 70, "stake sum", "We guess **2.4 kg (1.1 to 6.6)**", "more", tries=1)
 sand("half by turned", "1", "How many times more does half speed need than turned wheels?", "round by round, middle, 0.5 kg taken off", "times", 1.8, 1, 4, 65, "judgement", "We expect 1.8, and with that five rounds", "neither", "sand|half by turned|", "today", err=0)
 J = N+"which_ground/prediction_sand_short.json"
 sand("locked by free", "1", "How many times more do locked wheels need than free ones?", "round by round, middle", "times", 1.8, .7, 8.8, 90, "cart sum", '"locked / free": [ 1.8, 0.7, 8.8 ]', "neither", "sand|ratio|a=cart locked;b=cart free", f=J, err=0)
@@ -122,6 +127,7 @@ DG = N+"which_way/DOES_IT_DIG_IN.md"; s = "6 of 10 from 30 cm (2 to 9), 6 of 10 
 for h, c in (("30cm", "30 cm"), ("1m", "1 m")): add(f"DIGIN-SCOOP-{h}", "DOES_IT_DIG_IN", "1", f"Small scoop dropped from {c} into the tray, then 10 cm of line pulled: how often does it bite?", "bites", "of 10", 6, 2, 9, 65, "judgement, two sums disagree", DG, s, tries=10)
 for h, c in (("30cm", "30 cm"), ("1m", "1 m")): add(f"DIGIN-SCOOP-{h}-2", "DOES_IT_DIG_IN", "1", f"Small sharp scoop dropped from {c}, pulled 10 cm, then a cup of 50 g on the thread: how often does it stay for ten seconds?", "bites", "of 10", 6, 2, 9, 65, "judgement, two sums disagree", DG, "For the new rule with the cup we keep the same guess: 6 of 10 (2 to 9)", tries=10, rep=f"DIGIN-SCOOP-{h}")
 for h, w, b, l, u, sn in (("A", "without coins", 1, 0, 6, "row A 1 of 10 (0 to 6)"), ("E", "with 8 g of coins on the blade", 10, 7, 10, "row E 10 of 10 (7 to 10)")): add(f"DIGIN-3D-{h}", "DOES_IT_DIG_IN", "1", f"Small sharp scoop {w}, dropped from 30 cm, pulled 10 cm, then a cup of 50 g on the thread: how often does it stay for ten seconds? Sum in 3D", "bites", "of 10", b, l, u, 60, "3D scoop sum", DG, sn, tries=10)
+for h, w, b, l, u, sn in (("B", "without coins", 8, 5, 10, "row B 8 of 10 (5 to 10)"), ("C", "with 8 g of coins on the blade", 10, 8, 10, "row C 10 of 10 (8 to 10)")): add(f"DIGIN-3D-{h}", "DOES_IT_DIG_IN", "1", f"Small sharp scoop {w}, set down by hand, nose 5 mm in, pulled 10 cm, then a cup of 50 g on the thread: how often does it stay for ten seconds? Sum in 3D", "bites", "of 10", b, l, u, 60, "3D scoop sum", DG, sn, tries=10)
 TU, WO = N+"who_gets_stuck/point_of_no_return/TURN_TEST.pdf", N+"who_gets_stuck/own_wheels/WAY_OUT_TEST.pdf"
 for t, a, b in ((0, 1, .2), (.25, 1.5, .3), (.5, 1.5, .3), (1, 1.6, .4), (2, 1.6, .4)):
     for s, v, c in ((1, a, 40), (2, b, 45)): add(f"TURN-{g(t)}-sum{s}", "TURN_TEST", "1", f"2 kg cart, two wheels turned {g(t)} times on the spot, pulled back: highest pull? Sum {s}", "middle of 3 pulls", "kg", v, v/2, v*2, c, f"digging sum {s}", TU, f"{g(t)} {a:.1f} {b:.1f}", "less", "sheet, factor 2", .05)
@@ -203,6 +209,7 @@ def there(r):
     a, *b = r["says"].split("~~")
     if not b: return re.sub(r"\s+", " ", a) in text(r["says_file"])
     return any(a in l and b[0] in l for l in open(os.path.join(ROOT, r["says_file"]), encoding="utf-8").read().replace("|  |", "| |").split("\n"))
+add("DIGIN-3D-B-2", "DOES_IT_DIG_IN", "1", "Small sharp scoop without coins, laid down by hand, held at the line end until the thread is tight, pulled 10 cm, then a cup of 50 g on the thread: how often does it stay for ten seconds? Sum in 3D", "bites", "of 10", 9, 6, 10, 60, "3D scoop sum", "docs/next_version/which_way/DOES_IT_DIG_IN.md", "row B 9 of 10 (6 to 10)", tries=10, rep="DIGIN-3D-B")
 finger = lambda r: hashlib.sha256("|".join(str(r[c]) for c in COLS).encode()).hexdigest()[:12]
 def lines(): return list(csv.DictReader(open(CSV, encoding="utf-8"))) if os.path.exists(CSV) else []
 def whole(rows=None): return hashlib.sha256("".join(finger(r) for r in (rows or lines())).encode()).hexdigest()[:10]

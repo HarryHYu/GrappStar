@@ -8,6 +8,9 @@ cart half speed (added 24 Dec 2026): first number = highest up to 4 cm, second =
 cart turned: first number = highest kg in the first 4 cm (0 is allowed), second number empty. The helper's own push from the dry run stands in a line above the table:  # helper_push_kg=0.7
 It is added to every cart turned, because the scale does not see it. Tables without cart turned still work.
 For the cart the first number is the HIGHEST pull and the second the pull AT THE END (40 cm). For the scoop the second number counts."""
+# The printed order in each round, for every sand paper, since 24 December, before any pull: L locked, F free, T turned; S scoop, C cart. It is not drawn on the day: paper slips blew away in both rehearsals.
+# Locked stands before free three times, after it three times. The sticks stay on from round 1 to 2, 3 to 4, 5 to 6.
+ORDER = {1: "LFT", 2: "TFL", 3: "FLT", 4: "TLF", 5: "LFT", 6: "TFL", 7: "SC", 8: "CS", 9: "CS", 10: "SC", 11: "SC"}
 import csv, json, math, os, statistics as st, sys
 H = os.path.dirname(os.path.abspath(__file__)); F = os.path.join(H, "prediction_sand_short.json"); G = 9.81
 PUSH = .7; HOLD = .5; PIECES = ("cart locked", "cart free", "cart turned", "cart half speed", "one scoop"); COL = "soil,round,piece,kg_first_5cm,kg_60_to_120cm,end,note".split(","); PRINTED = json.load(open(os.path.join(H, "../test_cart/cart.json"))); WIDTH = {5: 2.0, 10: 3.0, 15: 4.0}   # wheel widths in cm, GUESSED
@@ -40,7 +43,7 @@ def read(fn):
         r = {k: (r.get(k) or "").strip().lower() for k in COL}; bad = lambda w: ValueError(f"line {i}: {w}")
         if not (r["kg_first_5cm"] or r["kg_60_to_120cm"] or r["end"]): continue
         if r["piece"] not in PIECES: raise bad("piece must be cart locked, cart free, cart turned, cart half speed or one scoop")
-        if r["soil"] != "dry sand": raise bad("this test is for dry sand")
+        if r["soil"] != "dry sand": raise bad("this test is for dry sand. Rounds in damp or firm sand are another test: take them out here and write above the table which rounds they were")
         if r["end"] not in ("out", "limit", "broke", "stone"): raise bad("end must be out, limit, broke or stone")
         if r["end"] in ("broke", "stone"): continue
         n = lambda k: float(r[k].replace(",", ".")) if r[k] else None
@@ -85,7 +88,7 @@ def report(rows, P, d):
     return o
 def picture(rows, P, d, fn):
     import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
-    S = [("cart locked", "cart needs,\nwheels locked", P[KEY(d)]), ("cart free", "cart needs,\nwheels free", P["cart free"]), ("cart turned", "cart needs,\nwheels turned", P["cart turned"]), ("cart half speed", "cart needs,\nhalf speed", P["cart half speed"]), ("one scoop", "scoop holds", P["one scoop"])]; S = [s for s in S if s[0] != "cart half speed" or any(p["piece"] == s[0] for p in rows)]
+    S = [("cart locked", "cart needs,\nwheels locked", P[KEY(d)]), ("cart free", "cart needs,\nwheels free", P["cart free"]), ("cart turned", "wheels turned,\nhelper's push added", P["cart turned"]), ("cart half speed", "cart needs,\nhalf speed", P["cart half speed"]), ("one scoop", "scoop holds", P["one scoop"])]; S = [s for s in S if s[0] != "cart half speed" or any(p["piece"] == s[0] for p in rows)]
     plt.rcParams.update({"font.size": 14, "font.family": ["Liberation Sans", "DejaVu Sans"]}); fig, ax = plt.subplots(figsize=(9, 4.1), dpi=150)
     for y, (n, lab, b) in enumerate(S):
         ax.plot(b[1:], [y, y], color="#d5d3cc", lw=24, solid_capstyle="butt"); ax.plot([b[0]]*2, [y-.24, y+.24], color="#444", lw=2.5); v = [p["kg"] for p in rows if p["piece"] == n]

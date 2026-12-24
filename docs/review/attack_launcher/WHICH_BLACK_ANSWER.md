@@ -20,7 +20,7 @@ The numbers say how many times stronger the plain part is than it must be. We as
 
 In a normal draw the one-way bearing in the big gear holds the springs. That was read rightly. But when the collar sticks in the drum, the sled falls into the line at the shot and hangs there ([ATTACK_LAUNCHER_2](ATTACK_LAUNCHER_2.md), part 1). Then the springs pull through line, drum, collar, winch shaft, winch gear, the row gears and the motor side, back to the worm: through all seven parts. In that state the emergency list sends one adult to the launcher, to feel the line and to cut it. If a part breaks then, it shoots without warning.
 
-- **The proposal's 1.7 for the winch shaft is too good.** It takes the round part, 19.8 mm. The weakest long piece is the six sided end, 16.8 mm across: MEASURED in the print mesh it takes 944 mm³ instead of 1524 ([`evidence/shaft_twist.py`](evidence/shaft_twist.py)). Our own paper made the same mistake (D51.md, part 7: factor 4). Black it is 2.1, enough.
+- **The proposal's 1.7 for the winch shaft is too good.** It takes the round part, 19.8 mm. The weakest long piece is the six sided end, 16.8 mm across: MEASURED in the print mesh it takes 944 mm³ instead of 1524 ([`evidence/shaft_twist.py`](evidence/shaft_twist.py)). Our own paper made the same mistake (D51.md, part 7, said 4; corrected on 24 December). Black it is 2.1, enough.
 - The fall would pull with 370 to 740 N (machine's give GUESSED). The filament lets go at about 250 N. So here the parts really see the load of the last column, and the filament must be the only weak place.
 - The collar is the part whose sticking starts the fault. Nobody knows how plain teeth wear there.
 - The three row gears and the main gear are plain already and lie in the same path (1.7 and more). The proposal would add weaker ones.
@@ -52,7 +52,7 @@ Nobody has measured it. CALCULATED with the rover paper's model and its guessed 
 | 10 minutes: more than the rope is long, so three pulls without a pause | 32 to 82 | **67 to 117** |
 | one mission after the other, 10 minutes pause (rover paper) | 22 to 27 | 57 to 62 |
 
-Ordinary plastic turns soft from about 45 degrees (Bambu Studio's own profile) and is soft at 55 to 60. So these four parts are too warm on a summer day, whatever their strength. **The motor plate they are screwed to is plain too.** With 10 minutes pause it is at its limit on a hot day. That question is open and ours.
+Ordinary plastic turns soft from about 45 degrees (Bambu Studio's own profile) and is soft at 55 to 60. So these four parts are too warm on a summer day, whatever their strength. The motor plate they are screwed to is plain too, but the thick black cover lies between: [MOTOR_PLATE](MOTOR_PLATE.md).
 
 **Corrected:** the first version of this page said that no number for the heat exists, allowed the four motor parts after a test of five draws, and guessed 35 degrees for that. The rover paper had a number, five draws give only about 5 to 7 degrees, and it is the pull that heats.
 
@@ -72,13 +72,9 @@ The mesh says 2069 to 2113 mm³, the bar 2091. Plain 3.4 in use and 1.5 when the
 
 ## 7. How many grams then?
 
-| | Grams | All together |
-|---|---|---|
-| The proposal's list: dart with reprints, fit test, sled and small parts, yoke and sleeve, main shaft and small gear | 582 | 582 |
-| Winch shaft, gear, collar | 124 | 706 |
-| Motor shaft, disc, ring, cover | 152 | **858** |
+Everything black for dart and launcher: **852 g**, counted out of the sliced files with 3 g for each start and one spare body, go 1 and pair of drills for the dart ([BLACK_ROLL](../../../kedge/round11/BLACK_ROLL.md)). A 750 g roll gives about 740 g: **112 g short.** The proposal hoped for 582 g.
 
-A 750 g roll gives about 740 g. **It is about 118 g short.** But the order helps: everything up to 706 g fits on it, and only the four motor parts wait. They are needed last, for shots and pulls with the motor. So start with one roll, and buy the second only when the police have said yes and the launcher works by hand. The starts and the end of the roll are guessed, and nothing is left for a failed big print (a new yoke is 74 g).
+Nothing more is bought now. One 750 g roll covers the dart and the whole launcher worked by hand (608 g); the motor side comes after that, and its last three parts (disc, loose ring, cover) wait until the launcher has worked by hand. What happens when one plate fails: [WHICH_BLACK](../../next_version/faster_print/black_roll/WHICH_BLACK.md).
 
 ## Sources, both opened
 

@@ -24,7 +24,8 @@ def test_happy_path(rig, tmp_path):
     m = rig.run()
     assert m.state == "DONE", (m.error, rig.answers[-3:])
     assert rig.steps() == HAPPY
-    t = rig.base.wait_tel(lambda t: t["sw"].get("S"), 2, what="seated")
+    # the first line with the lever closed can be from just before the base is IDLE again: wait for the state itself
+    t = rig.base.wait_tel(lambda t: t["sw"].get("S") and t["state"] == "IDLE" and t["phase"] == "REST", 2, what="seated and idle")
     assert t["phase"] == "REST" and t["state"] == "IDLE" and not t["fault"]
     assert rig.md.phase == "IDLE"
     assert m.shot["check"]["held"]

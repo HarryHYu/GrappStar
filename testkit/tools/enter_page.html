@@ -54,6 +54,8 @@ main>*,main>textarea,.d>textarea{flex:none}
 .sm{font-size:16px}
 .big{font-size:23px;line-height:1.3;font-weight:700;letter-spacing:-.008em;text-wrap:pretty}
 .stop{border:3px solid #000;border-radius:8px;padding:10px 12px;font-weight:700}
+#strip{margin:0;background:#000;color:#fff;font-weight:700;font-size:16px;line-height:1.3;padding:4px 12px;text-align:center}
+#notkept{font-size:22px;line-height:1.3}
 .stop::before{content:"Stop";display:inline-block;background:#000;color:#fff;font-weight:800;padding:0 8px;margin-right:8px;border-radius:3px}
 .stop.look::before{content:"Look"}
 .kilos{background:#000;color:#fff;padding:8px 12px;margin:0;border-radius:6px}
@@ -130,8 +132,9 @@ details>.d{display:grid;gap:16px;padding:2px 0 20px}
 /* ---- one number, big */
 .numwrap{display:flex;align-items:baseline;gap:10px;border-bottom:4px solid #000}
 .numwrap input{flex:1;min-width:0;width:100%;border:0;background:none;padding:0;height:92px;font-size:76px;font-weight:800;letter-spacing:-.03em;text-align:right;font-variant-numeric:tabular-nums;caret-color:var(--mark);outline:none;border-radius:0}
+@media (max-height:640px){.numwrap:has(+#msg:not([hidden])) input{height:50px;font-size:44px!important}.numwrap:has(+#msg:not([hidden]))~.keys button{min-height:52px}}
 .numwrap span{font-size:28px;font-weight:700;min-width:48px}
-.keys{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:auto}
+.keys{scroll-margin-bottom:92px;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:auto}
 .keys button{min-height:62px;font-size:30px;font-weight:700;text-align:center;padding:0}
 .keys svg{display:block;margin:auto}
 .watch{font-size:92px;font-weight:800;line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}

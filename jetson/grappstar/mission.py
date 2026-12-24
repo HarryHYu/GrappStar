@@ -52,7 +52,7 @@ DRAWN_STEPS = ("COCK", "FIRE")      # a failure here can leave the launcher draw
 RETRIEVE_MAX_S = 600.0           # the longest retrieve the firmware allows (it computes its own limit from line_m)
 DRILL_SEQS = ("deploy + drills", "drills finishing")     # the dart's anchor steps in which the drills go into the ground
 LOG_FREEZE_WAIT_S = 6.0          # API v4: the flight log freezes 3 s after the landing; wait at most this long
-# dart fault codes (firmware/dart/API.md, firmware v4.8 for the v37 dart) in plain words for the operator. It has no foot
+# dart fault codes (firmware/dart/API.md, for the v37 dart) in plain words for the operator. It has no foot
 # and no kick leg: the kick channel drives the righting leg, so KICK_* are about that leg; FOOT_JAM and NO_GROUND are
 # never raised since v4.3 (kept for older firmware).
 DART_FAULT_HELP = {

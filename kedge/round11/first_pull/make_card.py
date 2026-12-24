@@ -29,7 +29,7 @@ page = f"""<h1>The strong black dart: its first real pull in the ground</h1>
 {pic}
 <h2>1. Drill it in. Glasses on, gloves off</h2><ul>
 <li>Dart on its belly, tail to the stake, rope slack. ON plug in, hands away. Phone: WiFi KEDGE, password grappstar, http://192.168.4.1. Press <b>AUTO anchor</b> once. Wait up to 4 minutes. The tail lifts, the dart creeps back 10 cm: that is right.</li>
-<li><b>The phone must say ANCHORED, "arms on their stops" and IN THE GROUND, and your eyes must agree.</b> Anything else, also "not sure" or "pull gently", or a tail that stays up: no pull today at this spot. RELEASE, wait a minute, new spot. "pods down" is a motor button: do not press it.</li></ul>
+<li><b>The phone must say ANCHORED, "arms on their stops" and ARMS DOWN, NOT PULLED YET, and your eyes must agree.</b> Anything else, also "not sure" or "pull gently", or a tail that stays up: no pull today at this spot. RELEASE, wait a minute, new spot. "pods down" is a motor button: do not press it.</li></ul>
 <h2>2. Set up. ON plug out first, then hands may go to the dart</h2><ul>
 <li>Belly flat on the ground, both arms on their stops? Then the drills are about 46 mm deep, all the way. A gap under the tail: no pull.</li>
 <li>Tape the stick on its back, beside the leg, one end level with the tail. A peg 3 cm to the side of its tip. The ruler lies across under the tip. A second peg 10 cm beside the tail, outside the drill arm.</li>

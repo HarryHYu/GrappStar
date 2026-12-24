@@ -4,7 +4,7 @@
 
 **Goal.** Pupils measure how hard the ground holds a small anchor. They learn that the ground pushes back only up to a limit, that one pull says little and five say more, and that a comparison is fair only if one thing changes at a time.
 
-**For each group:** one kit (stick, screw, plough, short stick, angle guide), two loops of cord 50 cm long, a 5 kg (50 N) spring scale or the school's own, a ruler, glasses and gloves for all, the pupil page. **For the class:** one kitchen scale or a full 1 litre bottle (1 kg) to check the scales, a board.
+**For each group:** one kit (stick, screw, plough (a wide flat anchor with a foot), short stick, angle guide), two loops of cord 50 cm long, a 5 kg (50 N) spring scale or the school's own, a ruler, glasses and gloves for all, the pupil page. **For the class:** one kitchen scale or a full 1 litre bottle (1 kg) to check the scales, a board.
 
 **Prepare the day before.** Dig a garden bed 15 cm deep and take out stones and roots. Water it a little: a ball of soil should just hold. Rake it level and pat it flat. Each group needs a patch of 1.2 x 1 m. Damp sand (long jump pit) works too. Ask whether watering pipes run through the bed. No bed? See the page BOTTLE_METHOD: a tray on a table.
 

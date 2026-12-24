@@ -1,0 +1,20 @@
+print file against drawing, mm3: 329.12 329.12
+
+plug pushed at the CHARGE socket, best of 162 ways to hold it: mm it still stands out (4.95 = at the mouth, under 4 = can touch the pins, 0 = in)
+key                            cover on: upright, turned over | cover off: upright, turned over
+whole                           5.25    7.75    5.00    4.75
+printed 0.2 a side too thin     5.00    7.50    5.00    4.75
+printed 0.4 a side too thin     5.00    7.25    5.00    4.75
+finger broken, 4 mm left        5.00    5.50    5.00    2.75
+finger broken, 2 mm left        5.00    4.75    4.75    0.75
+finger broken at its root       5.00    2.75    4.75    0.00
+no key at all, bare plug        5.00    0.00    4.75    0.00
+
+at its OWN socket, straight: overlap with body, cover and charge socket, mm3; key whole / thin / 0.2 and 0.3 a side too fat
+   whole        0.00
+   0.2 too fat  0.00
+   0.3 too fat  2.14
+   0.4 too fat  10.75
+
+broken finger left in its slot: 29.3 mm3; it can slide 12.00 mm further in before it meets something (the next key needs 6.9)
+finger 1.2 x 2.95, 7 mm long: sideways push at its end that breaks it at 50 MPa: 5.1 N (CALCULATED), about 516 g

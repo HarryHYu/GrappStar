@@ -56,9 +56,7 @@ def beside(pulls):
 def early(pulls, stopped=False):
     """the sentence for the pulls of ONE ground, or "" when there may be an answer: twelve whole rounds, or twelve rounds pulled and at least NEED whole ones for each stick"""
     w, s, g = whole_rounds(pulls); b = beside(pulls)
-    if b is not None and begun(pulls) >= PLANNED: 
-        if b >= NEED: return ""
-        w = min(w, b)
+    if b is not None and b >= NEED and begun(pulls) >= PLANNED: return ""
     return rounds_words(w, PLANNED_SCOOP if pulls and all(p["piece"] in SCOOPS for p in pulls) else PLANNED, stopped, s, g)
 
 

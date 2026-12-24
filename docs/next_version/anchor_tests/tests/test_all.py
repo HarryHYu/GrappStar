@@ -141,7 +141,7 @@ def test_a_few_films_lost_in_the_evening_do_not_cost_the_answer(tmp_path):
     T3 = (("thick stick", 5), ("long screw", 9), ("middle stick", 3)); L = lambda gone, last=12: [f"dug bed,{i},{n},{k + i / 50},,out," for i in range(1, last + 1) for n, k in T3 if (i, n) not in gone]; two = lambda *r: {(i, "middle stick") for i in r}
     say = lambda rows: (lambda p: (A.report(p, P, False), p))(A.read(table(tmp_path, rows))[0])
     t, p = say(L(two(7, 10))); assert "Finished after 12 rounds" in t and "in 12 of 12 rounds" in t and "in 10 of 10 rounds" in t and A.compare(p, "long screw", "middle stick")["low"] > 1
-    assert "Finished" in say(L(two(1, 2, 3, 4)))[0]; t = say(L(two(1, 2, 3, 4, 5)))[0]; assert "7 of 12 rounds, go on" in t and "winner" not in t and "times" not in t          # at least 8 whole ones for each stick
+    assert "Finished" in say(L(two(1, 2, 3, 4)))[0]; q = say(L(two(1, 2, 3, 4, 5)))[1]; assert "ratio" not in A.compare(q, "long screw", "middle stick") and "ratio" in A.compare(q, "long screw", "thick stick"); t = say(L({(i, "long screw") for i in range(1, 6)}))[0]; assert "7 of 12 rounds, go on" in t and "times" not in t          # at least 8 whole ones for each stick
     assert "go on" in say(L(set(), 11))[0] and "ratio" not in A.compare(say(L(set(), 11))[1], "long screw", "thick stick")                                    # eleven rounds pulled, all whole: still no look
 def test_no_answer_before_twelve_whole_rounds(tmp_path):
     """the words of the phone page and of all programs. Each ground counts alone, a round with a stone is not whole, a pull at the limit is"""

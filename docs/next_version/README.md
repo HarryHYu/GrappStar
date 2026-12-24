@@ -39,6 +39,7 @@ States: *idea* = text and sums. *Drawn* = the shape exists. *Printable* = a prin
 | What do I do with my hands in the first round? | [STRIP](anchor_tests/strip/STRIP.pdf), 12 pictures on one page | ready | take it into the garden with GARDEN_DAY |
 | Which drill end bites better? | [DRILL_ENDS_TEST](drill_bite/plate/DRILL_ENDS_TEST.md) | printable, 1.9 h | only after HALF or NO (folder `2_AFTER_THE_DRILL_TEST`) |
 | What does the drill test decide? | [THREE_DOORS](../report/after_the_drill_test/THREE_DOORS.pdf) and one of three plans | ready | **read after the drill test** (folder `2_AFTER_THE_DRILL_TEST`) |
+| Only one garden morning, only the drill, or nothing tested: what can I say then? | [LESS](../report/after_the_drill_test/LESS.pdf), two pages | ready | only if it comes to that, before you write or film |
 
 ## Then: the next anchor
 
@@ -63,11 +64,12 @@ States: *idea* = text and sums. *Drawn* = the shape exists. *Printable* = a prin
 | In which order do the test mornings give an answer most often? | [JANUARY](which_way/JANUARY.md), one page | played 1,000 times, chances guessed | follows the calendar, sand early if the days are free |
 | Where do rovers get stuck, how much pull? | [WHICH_GROUND](which_ground/WHICH_GROUND.md), checked in [PULL_SECOND_OPINION](which_ground/PULL_SECOND_OPINION.md) | sums and sources | nothing |
 | Can a sum say the pull when the wheels turn? No, it failed its exam | [turning_sum](which_ground/turning_sum/README.md) | sums and sources | nothing |
-| Only 40 minutes at the beach: which five pulls? | [SAND_40_MINUTES](which_ground/SAND_40_MINUTES.md) | one page, chances calculated ([five_pulls.txt](which_ground/five_pulls.txt)) | gives a hint, never an answer |
+| Little time at the beach, about 50 minutes: which five pulls? | [SAND_40_MINUTES](which_ground/SAND_40_MINUTES.md) | one page, chances calculated ([five_pulls.txt](which_ground/five_pulls.txt)) | gives a hint, never an answer |
 | What do the sand answers mean, and what next? | [SAND_ANSWERS](which_ground/SAND_ANSWERS.md) | one page, examples invented | after each sand morning |
 | Will the pull with turned wheels give the right answer? | [TURNED_DECIDES](which_ground/TURNED_DECIDES.md) | played 20,000 times, guesses | half way for the helper's push, decided |
 | Smaller scoops, scoops that may land? | [SMALLEST](one_scoop/SMALLEST.md), [NOSE](one_scoop/NOSE.md) | printable | nothing yet |
 | Does the scoop dig in, grain by grain? | [SCOOP_GRAINS](scoop_grains/SCOOP_GRAINS.md) | sum failed its check, stopped before our scoop | nothing: the pull on sand morning 2 decides |
+| Was the grain sum wrong because of our own program? | [SECOND_PROGRAM](scoop_grains/SECOND_PROGRAM.md) | no: a second program misses by the same 46 %. Round balls with one friction number are the reason | nothing |
 | My small rover may get stuck. What should I do? | [DECIDE](which_way/DECIDE.md), one page with seven questions: [PDF](which_way/DECIDE.pdf) | ready, calculated and guessed | read it once. It says which test would change which answer |
 | How is the scoop used without any launcher? | [USE_THE_SCOOP](use_the_scoop/USE_THE_SCOOP.md), one page and a form | ready, calculated | nothing yet. Read it after the second sand morning |
 | Does a second, blind program agree on the scoop? | [SCOOP_IN_WORDS](scoop_checked/SCOOP_IN_WORDS.md), result in its [README](scoop_checked/README.md) | sums | nothing. Answer: about 30 N when it digs in, but it may only slide on top |

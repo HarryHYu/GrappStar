@@ -170,7 +170,7 @@ function roundsWords(whole, planned = PLANNED, ended = false, spoiled = 0, gap =
 }
 const begun = pulls => new Set(pulls.filter(p => T_MAIN.includes(p.piece) && p.round <= STEP1 && good(p)).map(p => p.round)).size;   // begun(), beside(): see ../garden_analyse.py. Films lost in the evening do not cost the answer
 function beside(pulls) { const D = n => new Set(pulls.filter(p => p.piece === n && p.round <= STEP1 && good(p)).map(p => p.round)), L = D("long screw"), n = ["thick stick", "middle stick"].map(D).filter(x => x.size).map(x => [...x].filter(r => L.has(r)).length); return n.length && L.size ? Math.min(...n) : null; }
-const early = (pulls, stopped = false) => { let [w, s, g] = wholeRounds(pulls); const b = beside(pulls); if (b !== null && begun(pulls) >= PLANNED) { if (b >= NEED) return ""; w = Math.min(w, b); } return roundsWords(w, pulls.length && pulls.every(p => scoop(p.piece)) ? PLANNED_SCOOP : PLANNED, stopped, s, g); };
+const early = (pulls, stopped = false) => { const [w, s, g] = wholeRounds(pulls); const b = beside(pulls); if (b !== null && b >= NEED && begun(pulls) >= PLANNED) return ""; return roundsWords(w, pulls.length && pulls.every(p => scoop(p.piece)) ? PLANNED_SCOOP : PLANNED, stopped, s, g); };
 function twoSteps(pulls) {
   const first = pulls.filter(p => p.round <= STEP1); if (first.length === pulls.length) return [pulls, false];
   const [t, m] = TWO_STEPS.map(q => compare(first, ...q.split("/"))), done = (m.low ?? 0) > 1 || (t.high ?? 9) < 1 || !goesOn(t, m)[0]; return [done ? first : pulls, done];

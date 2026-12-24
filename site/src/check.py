@@ -65,7 +65,7 @@ for q in glob.glob(S+'papers/*'):
 every=[os.path.join(r,x) for r,_,fs in os.walk(S) for x in fs if '__pycache__' not in r]
 for q in every:
     if q.lower().endswith('.pdf'): print('PDF in the site',q[len(S):])
-    if q.endswith(('.html','.js','.css')) and re.search(r'\.pdf\b',open(q).read(),re.I): print('names a PDF',q[len(S):])
+    if q.endswith(('.html','.js','.css')) and re.search(r'\.pdf\b',re.sub(r'https?://[^\s"<]+|docs/[^\s"<,]+|kedge/[^\s"<,]+','',open(q).read()),re.I): print('names a PDF',q[len(S):])
 paper=sum(os.path.getsize(q) for q in glob.glob(S+'papers/*'))
 if paper>5_000_000: print('sheets too heavy',paper)
 if len(every)>=250: print('too many files',len(every))

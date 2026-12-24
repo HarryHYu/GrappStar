@@ -82,3 +82,17 @@ Left as it is, on purpose: it does not matter if a friend turns, and an unfilmed
 - "3+" is where you stopped, not what it holds. The sheet has one sentence you may say and two you may not.
 
 The sheet has two sides now, with larger letters. A fifth fresh reader played it with all three soils and went the right way each time. Six smaller doubts of that reader are repaired since: the rod on something hard (no screw there), over 200 g, with or without a hole in the sentence, how the key and the line are counted, when the ground is too hard, a no in a dug bed. Nobody has read those last words yet.
+
+## The kitchen evening and the evening before the sand
+
+24 December 2026, four more fresh readers, programs, invented kitchens and carts, every minute an estimate. Pages 9 and 11 belong to other teams: they got the findings and words to take over. What stands on the pages now, look there.
+
+| | Page 9, small scoop in salt | Page 11, sticks and dry run |
+|---|---|---|
+| The page promises | about 1 hour | about 2 hours |
+| The readers needed | 63 and 65 minutes | **2 h 48 and 2 h 55** with a toy car without spokes |
+| Right answer? | both | both sums right, one on a scale that showed pounds |
+| Nearly gave up | no | **both, at the stick on a wheel without spokes** |
+| Wrong without noticing | **a blob on the front edge:** three slides, "do not print". Cleaned, it bit eight times in a row | **the scale showed lb:** 0.9 instead of 0.7 written as the helper's push. **Tiles with gaps:** the wheels roll, and "measure again" repeats the mistake |
+
+**A tin that is too deep does no harm.** The thread then pulls upwards. By the 3D sum ([thread_up.txt](../scoop_grains/thread_up.txt)) the small scoop still bites in 100 of 100 salts with the stick 0.5 to 5 cm above the salt. It only holds less, 170 g down to 81, and the cup weighs 50. An edge 1 mm thick bites in only 73 to 90 of 100: the edge matters, the tin does not.

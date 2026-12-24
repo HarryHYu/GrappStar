@@ -2,7 +2,7 @@
 
 Made by `docs/build/machine_numbers.py`. **Change nothing here by hand.** Each number is read from the one file named beside it, and a test stops when that file says something else.
 
-**None of them was measured on our machine.** The numbers of the soil and sand tests stand in [TEST_NUMBERS.md](build/TEST_NUMBERS.md), more numbers of the dart in [DART_NUMBERS.md](build/DART_NUMBERS.md).
+**None of them was measured on our machine.** Nothing has been thrown, drilled or pulled yet. A plastic test build of the dart is printed, the launcher is only drawn. "Calculated" means a sum, "simulated" a computer playing it, "guessed" that nobody knows yet. The numbers of the soil and sand tests stand in [TEST_NUMBERS.md](build/TEST_NUMBERS.md), more numbers of the dart in [DART_NUMBERS.md](build/DART_NUMBERS.md).
 
 | What | Number | How we know it | Comes from | Since |
 |---|---|---|---|---|
@@ -21,6 +21,7 @@ Made by `docs/build/machine_numbers.py`. **Change nothing here by hand.** Each n
 | Pull limit in the program | **40 N, at most 50 N** | set by us | [params.py](../base/spec/params.py) | 8 Dec 2026 |
 | The winch without a program | **pulls 149 to 202 N, then pins break or the motor stops** | calculated | [RANGE_NOTE.md](../base/out/d51/physics/RANGE_NOTE.md) | 23 Dec 2026 |
 | Rope test of the black dart | **80 N, 5 seconds** | set by us | [round37.py](../kedge/round37.py) | 23 Dec 2026 |
+| Drills get past 2 cm in settled, moist garden soil | **roughly 10 to 30 of 100 places, all the way in 0 or 1** | calculated by three sums, for the leg out in front | [SECOND_CHANCE.md](next_version/drill_bite/second_chance/SECOND_CHANCE.md) | 24 Dec 2026 |
 | Hold in settled, moist soil, drills all the way in | **38 N (20 to 60)** | calculated | [SOIL_CHECK.md](../kedge/soil/SOIL_CHECK.md) | 23 Dec 2026 |
 | Hold in a dug bed, all the way in | **17 N (10 to 28)** | calculated | [SOIL_CHECK.md](../kedge/soil/SOIL_CHECK.md) | 23 Dec 2026 |
 | Hold in damp sand, all the way in | **14 N (8 to 25)** | calculated | [SOIL_CHECK.md](../kedge/soil/SOIL_CHECK.md) | 23 Dec 2026 |

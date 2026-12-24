@@ -29,6 +29,7 @@
    - At the end let it cool 5 to 10 minutes, then print at once, or keep it in a closed box with drying bags.
 
    **May it run alone?** The maker's pages do not say yes and do not say no. They only ask for the turn after 6 hours and gloves. My advice: only while somebody is at home and awake, a look every hour, a smoke alarm in the room, nothing else near the printer. **Never the kitchen oven or microwave**, the maker rules both out [1]. An AMS dryer may not get it fully dry [4].
+
 3. **Still wet?** Popping sounds at the nozzle, bubbles, many strings, a rough surface, holes [4]. Stop and dry again.
 4. **Plate.** Wash it with dish soap and hot water, let it dry, thin coat of glue stick. Door and lid closed. Air the room, and do not sit beside the printer.
 5. **Watch the first layers.** Bad signs: a line that does not stick or gets dragged along, gaps between lines, a corner or the brim that lifts. Stop at once, wash, glue again.

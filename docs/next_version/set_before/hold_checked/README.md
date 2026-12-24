@@ -1,11 +1,11 @@
 # Does the 10 cm screw hold? Checked with other people's pulls
 
-24 December 2026. We still have not pulled anything ourselves. Here both of our formulas are run on 44 pulls that **others measured**.
+24 December 2026. We still have not pulled anything ourselves. Here both of our formulas are run on 44 cases (66 pulls) that **others measured**.
 
 ## The answer
 
 1. **The friendly formula is the right one. The low one is wrong for garden soil.** In soil that both sticks and rubs, the measured force was **1.1 times** the high formula and **3.9 times** the low one. The low formula does not let rubbing help the sticking. It should not be used for the screw any more.
-2. **The band between our two formulas shrinks from about 5 times to about 1.6 times** (0.9 to 1.4 of the high formula, 80 of 100 cases).
+2. **The band between our two formulas shrinks from about 5 times to about 1.8 times** (0.8 to 1.5 of the high formula, 80 of 100 cases).
 3. **All the way in, settled soil: about 97 N (46 to 168).** The plastic screw may only be pulled with 5 kg, 49 N. So then the plastic is the limit, not the soil.
 4. **What is left open is the depth, not the hold.** With a small rover the screw often stops early. Then it holds anything from nothing to 130 N.
 5. **Dry sand stays hopeless: 5 N (3 to 10).** Soaked ground: about half of everything.
@@ -60,7 +60,7 @@ Settled garden soil, motor, two thirds of the push. Line at the ground (ring, or
 | 3 kg | short / long | 71 / 90 mm | 46 (3 to 119) / 65 (9 to 132) | 61 / 73 |
 | 5 kg | short / long | 90 / 100 mm | 61 (11 to 141) / 81 (24 to 146) | 76 / **89** |
 
-With the line at the neck of the screw 5 to 10 fewer of 100 pass (5 kg: 69 and 83). Dug bed: 22 to 28 N, about half pass. Damp sand: 34 to 38 N, two of three pass. Dry sand: none. All rows: [new_numbers.txt](new_numbers.txt).
+With the line at the neck of the screw 3 to 9 fewer of 100 pass (5 kg: 69 and 83). Dug bed: 22 to 28 N, about half pass. Damp sand: 34 to 38 N, two of three pass. Dry sand: none. All rows: [new_numbers.txt](new_numbers.txt).
 
 **Over 49 N does not help:** there the PLA screw is at its limit.
 

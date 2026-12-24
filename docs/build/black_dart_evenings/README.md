@@ -1,5 +1,8 @@
 # The black dart, evening by evening
 
+![The black dart open on a bench under a lamp, its covers, leg and drills beside it](../../../docs/media/dart_bench.jpg)
+*Computer picture, not a photograph. How the bench could look. The black dart is not printed yet, and no battery cell lies there.*
+
 [BLACK_DART_EVENINGS.pdf](BLACK_DART_EVENINGS.pdf), four pages, made by `make_page.py`. State of 24 December 2026. **Nothing black is printed, nothing here was tried.**
 
 **Answer:** no working dart before 8 January. Beginning of February at the earliest, more likely March.

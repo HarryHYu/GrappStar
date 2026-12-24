@@ -5,14 +5,13 @@ Made by `python3 docs/build/test_nothing_yet.py --write`. Change only the mark i
 Marks: **any** false after any first number. **drill, screw, garden, cart, scoop** false after that test. **program** the program changes it by itself. **stays** still true after the five January tests.
 
 - [any] `README.md` …bring it home for the next throw. > **Honest state, 24 December 2026: nothing has been thrown, drilled or pulled yet.** > - **Real:** a plastic test build of the dart, printed but no…
-- [any] `README.md` Nothing is tested yet.* ## How it should work None of these five steps has been done with real parts.
 - [stays] `README.md` calculated, the springs were never measured
 - [stays] `README.md` simulated with dart program 4.8, not tested with a real dart yet
 - [stays] `README.md` calculated by two sums from the same tool, never tested
 - [drill] `README.md` Nothing is tested.
 - [stays] `README.md` …Windows type `py` instead of `python3` and use the program Git Bash (not tried on Windows).…
 - [any] `docs/report/GrappStar_Report.md` A design study of a small rover recovery system, before field tests.
-- [stays] `docs/report/GrappStar_Report.md` No shot has been fired with the present design.
+- [stays] `docs/report/GrappStar_Report.md` No shot has ever been fired.
 - [drill] `docs/report/GrappStar_Report.md` No drill of the dart has been in soil.
 - [stays] `docs/report/GrappStar_Report.md` So every number for distance, turning upright and holding force in this report comes from a calculation or a simulation.
 - [stays] `docs/report/GrappStar_Report.md` These are guesses, not measured chances.

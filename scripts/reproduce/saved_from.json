@@ -405,7 +405,7 @@
 }
 },
 "base/physics: python3 kick.py": {
-"seconds": 66,
+"seconds": 51,
 "saved": [
 "base/out/d51/physics/kick.json"
 ],

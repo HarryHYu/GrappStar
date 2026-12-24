@@ -132,7 +132,7 @@ The program was tried again after that, the photos were not read again.
 On 24 December 2026, invented data only: about 25 made-up mornings straight through the command, and three photos (one garden page taken twice, one sand page) read by one fresh reader, a language program. **Silent mistakes, now stopped or said aloud, each with a test:**
 
 - One garden page typed as day one and once more as day two: "12 rounds, the screw held clearly more, finished", from 6 rounds. The same in the sand: "more in 12 of 12 rounds".
-- "6 of 12 rounds" when only one of them was whole. Now whole rounds are counted, also beside every answer.
+- "6 of 12 rounds" when only one of them was whole. Now the whole rounds stand beside every answer.
 - A round done again on the second morning threw out six good pulls.
 - The scale came back in pounds in the middle: nobody noticed. Now it asks, `17.2 lb` may stand in a box, and no kilo goes into the letter before that.
 - The helper's push or the weight of the cart, measured a day later: "I have these numbers already", and the number was lost.
@@ -159,6 +159,20 @@ These last repairs were tried with tables, not with photos again.
 - A number corrected on the phone was refused by the command. Now it is taken, the old one stands beside it.
 - The same file twice gave no next step. Now the three lines come once more.
 - **Two swapped slips: no sum finds them.** Tried with made-up gardens: at 28 % scatter an alarm finds about a quarter of them and rings falsely nearly as often. So the command prints the kilos by slip number, and two people read them against the strip.
+
+## The evenings of both sand mornings and of the ten drops
+
+Played the same way on 24 December 2026, invented numbers (sand_evening_test.js). **What broke, repaired with tests:**
+
+- A cart round done again was called round 7. That is the first round of the scoop morning: a good pull was refused there, and the first morning fell back to five rounds. Now it is 16 and up, for the scoop 21 and up.
+- **4 typed for every turned pull** (the way in cm) turned the answer about the machine round without a word. Now page and command ask.
+- The verdict came although nobody had written the unit of the scale, the weight of the cart or how deep the sand was dry. The phone page had no box for them. Now it has, and before that there is no answer, only what is missing tonight.
+- What was left of a spoiled round still counted for the middle one.
+- With the file of the second morning the first one got the second date too, and was told once more.
+- "Fell over" in the note of a scoop pull that counts: asked, was it before the cord was tight?
+- The ten drops on a second evening: the page with more in it was refused. Now it is taken, and "next" names line and try.
+
+Locked and free exchanged in one round changes little, five of six still decide. No sum says it surely, so the kilos come in the order of page 12 to read against the paper.
 
 ## Boxes that make reading hard: a list for the owners of the pages
 

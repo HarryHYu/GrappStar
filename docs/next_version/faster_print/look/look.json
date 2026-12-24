@@ -51,8 +51,8 @@
    {
     "name": "After 1 hour",
     "minute": 60,
-    "mm": 10.8,
-    "layer": 39,
+    "mm": 10.6,
+    "layer": 38,
     "layers": 308
    },
    {
@@ -271,7 +271,7 @@
   "tag": "10",
   "file": "10_bearing_pieces.3mf",
   "sha256": "4c6c889855a9b796ac9b6f73d540f43bada0ec8cb0aeb233eaed5fa930f1f9ba",
-  "first_line_min": 5,
+  "first_line_min": 6,
   "states": [
    {
     "name": "After 20 minutes",

@@ -76,7 +76,7 @@ It shows that weight alone does not make an anchor, and that a stake set by hand
 
 ## 3. How it is drawn to work, step by step (none of it has run)
 
-![Figure 2. The three poses of the dart, from its CAD model. In real use pose B happens while the dart lies on its side or back.](fig/fig03_dart_steps.jpg "132 mm")
+![Figure 2. The three poses of the dart, from its CAD model. In real use pose B happens while the dart lies on its side or back. In pose C both drills are all the way down, as if in the soil; by our sums they seldom get so far.](fig/fig03_dart_steps.jpg "132 mm")
 
 1. **Draw.** The motor should turn forward and pull a sled (the slider that carries the dart) back against one to three springs, in 24 small steps.
 2. **Fire.** A person gives the order. The big gear comes to a gap without teeth, the sled is free, the springs throw the dart. The line runs off the drum.

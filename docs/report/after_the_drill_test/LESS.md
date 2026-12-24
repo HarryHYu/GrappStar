@@ -17,7 +17,7 @@
 **How sure, and why 6 are too few** (calculated, one pull scatters by 28 % as road posts of others did)
 - Screw against stick would be known only to a factor of **1.52** up or down, with 12 rounds 1.29. If one really holds 1.5 times as much, 6 rounds show it in **53 of 100** tests, 12 in 90.
 - One piece alone: its typical hold is known to a factor of **1.34** up or down, for this garden on this day.
-- All 6 rounds won by the same piece? Luck does that in 3 of 100 tests, and then you would be tempted to stop. That is why nobody looks before round 12.
+- All 6 rounds won by the same piece? Luck does that in 3 of 100 tests, and then you would be tempted to stop. That is why nobody looks before round 12. The answer comes after 12 rounds, not earlier. At least 8 of them whole.
 
 **One hour.** The films of the pulls show the scale, not the piece. So make one more pull **that does not count, with the piece in the picture** (shot G). An adult is there, glasses on, nobody in line with the cord, stop at 15 kg. No garden any more? Your hands with the three pieces and the form, kilos covered, filmed over your shoulder (shot L).
 

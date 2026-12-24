@@ -215,7 +215,7 @@ P4 = f"""<h1>C. The soldering: a motor turns through your own joints</h1>
 {fetch((IRON, "soldering iron", "350 °C, thin solder, stand, wet sponge or brass wool"), (HOLES, "no name", "a piece of hole board, 2 x 3 cm or more"), (MP, "MP1584", "voltage converter, 22 x 17 mm. Its name is tiny, on the black chip"),
        (LEAD, "10 A on the fuse", "lead with the yellow plug, 10 A fuse"), (BATT, "ZEEE, 3S, 11.1 V", "the flat battery"), (MOTOR, "often no name", "the <b>spare</b> small motor with the sideways shaft"),
        (METER, "V, ohm, beep", "the meter"), (CLIPS, "no name", "4 leads with clips on both ends"))}
-<p>Also: red and black wire (22 AWG), wire stripper, small screwdriver, tape, safety glasses. <b>No computer board on the table.</b></p>
+<p>Also: red and black wire (22 AWG), wire stripper, small screwdriver, tape, safety glasses. <b>No computer board on the table.</b> <b>First read the battery card, also for charging: by day, an adult awake.</b> Rings, watch and bracelet off. Tape on every bare end you are not using now. The fuse stays in the wire.</p>
 {circuit()}
 <h2>1. Four joints for practice (30 minutes, battery in another room)</h2>
 <p>Cut six wires, 10 cm: red A, C, E and black B, D, F. Bare 4 mm at each end. Into the hole board: C and E in two holes side by side, D and F in two other holes, at least 5 holes away. Solder each wire to its hole, then join C with E and D with F with a little more solder.
@@ -247,7 +247,7 @@ code{white-space:nowrap}pre,code{font-family:'Liberation Mono';font-size:.94em}p
 .fetch{display:flex;justify-content:space-between;gap:1.5mm;margin:1mm 0}.fetch div{flex:1;text-align:center;font-size:.86em;line-height:1.15}.fetch>div>b,.fetch>div>span{display:block}.pic{width:100%;max-height:var(--p);font-family:'Liberation Sans'}
 .wide{width:100%;height:33mm;font-family:'Liberation Sans'}.stop{border:.7mm solid #000;padding:1.2mm 2mm;margin-top:1.5mm}.foot{position:absolute;bottom:5mm;left:12mm;right:12mm;font-size:8pt;display:flex;justify-content:space-between}"""
 
-LOOK = [("9.2pt", "1mm", "17mm"), ("9.1pt", "1mm", "11.5mm"), ("9.8pt", "2.2mm", "15mm"), ("9.2pt", "1.3mm", "12.5mm")]
+LOOK = [("9.2pt", "1mm", "17mm"), ("9.1pt", "1mm", "11.5mm"), ("9.8pt", "2.2mm", "15mm"), ("9.1pt", "1mm", "11.5mm")]
 
 
 def build():

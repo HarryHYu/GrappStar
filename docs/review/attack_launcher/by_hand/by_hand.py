@@ -188,7 +188,7 @@ def pocket():
         for r0 in (9, 10, 12, 15, 18, 19, 22):
             ring = prim.place(prim.tube(r0 + 1, r0, e - c[1]), tf.mul(tf.T(0.5 * (a[0] + c[0]), c[1], 0.5 * (a[2] + c[2])), tf.Rx(-90)))
             o.append(f"radius {r0}: {100 * (ring ^ G).volume() / ring.volume():.0f}")
-        say(f"   {g}: " + ", ".join(o) + "  (the 6 % that stay open are a step 0.8 mm deep, not a hole)")
+        say(f"   {g}: " + ", ".join(o) + "  (6 % of it is a step 0.8 mm deep, the rest that is open in the big gear are the two holes for a pencil)")
 
 
 def fingers():

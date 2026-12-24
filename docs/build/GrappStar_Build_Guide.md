@@ -4,7 +4,7 @@ One guide from parts to first mission: print, wire, flash, calibrate, test. Ever
 wiring step starts with the battery unplugged.
 
 
-Built 2026-12-24 20:40 Sydney time from commit `fb8c7b556`.
+Built 2026-12-24 20:45 Sydney time from commit `fd6ee43cd`.
 
 
 How to use it: read section 1 and 2 first, then work through the "Order of work" list in section 1. Where a section
@@ -387,7 +387,7 @@ sets that are tried before the PPA-CF ones). They are in section 4.
 | winch_idler_bar | winch | PLA | 1 | 51.1 | 51.1 | Bar over the ends of the three posts: holds them together, keeps the three gears on and the winch gear at the right distance; 2 x M3 x 8 |
 | winch_sw_index | winch | PLA | 1 | 4.4 | 4.4 | Contact lever felt by the main gear's six bumps: tells the computer how far the shaft has turned; the same print as the two on the launcher |
 | drum_shaft | drum | PPA-CF | 1 | 43.5 | 43.5 | Main shaft: a six sided bar (22 across) with a short round end that sits inside the launch sleeve; prints standing on its thick end with a brim |
-| launch_big_gear | launch | PPA-CF | 1 | 154.9 | 154.9 | Big gear: 27 of 40 teeth for the rack and a full ring of 40 for the small gear; the one-way bearing sits in its back |
+| launch_big_gear | launch | PPA-CF | 1 | 153.2 | 153.2 | Big gear: 27 of 40 teeth for the rack and a full ring of 40 for the small gear; the one-way bearing sits in its back |
 | launch_carriage | launch | PPA-CF | 1 | 65.2 | 65.2 | Sled: runs in the track, rack teeth underneath, round nose for the line in front; prints standing on its long side edge |
 | launch_carriage_yoke | launch | PPA-CF | 1 | 81.8 | 81.8 | Yoke: pushes the dart, carries the springs and the dart's half pipe, its lobes hit the bumpers; on the sled with a tongue and 4 x M3 x 8 from below; prints standing on its flat rear face |
 | launch_drive_gear | launch | PPA-CF | 1 | 26.9 | 26.9 | Small drive gear, 26 teeth, with the other one-way bearing |
@@ -405,10 +405,10 @@ sets that are tried before the PPA-CF ones). They are in section 4.
 | motor_puck | motor | PPA-CF | 1 | 13.1 | 13.1 | Floating joint: loose between disc and shaft, takes up to 1.5 mm of offset |
 | motor_shaft | motor | PPA-CF | 1 | 30.8 | 30.8 | Shaft, 20 mm thick, with its flange; prints on the flange |
 | winch_bushing | winch | PPA-CF | 1 | 7.6 | 7.6 | Round bearing plate at the shaft's thick end: a peg and one M3 x 8; take it off and the shaft comes out |
-| winch_collar | winch | PPA-CF | 1 | 29.2 | 29.2 | Screw collar: a big nut with 6 teeth on its face. Motor backward screws it into the drum, forward out of it |
+| winch_collar | winch | PPA-CF | 1 | 29.5 | 29.5 | Screw collar: a big nut with 6 teeth on its face. Motor backward screws it into the drum, forward out of it |
 | winch_drum | winch | PPA-CF | 1 | 40.7 | 40.7 | Line drum in one print, 6 teeth on its motor side; prints on its flat side, no support |
 | winch_gear | winch | PPA-CF | 1 | 33.5 | 33.5 | Winch gear, 20 teeth, on the shaft's six sided end, one M3 x 8 through its hub; the hub runs in the bar over the posts |
-| winch_shaft | winch | PPA-CF | 1 | 72.0 | 72.0 | Winch shaft with a coarse screw on it; prints standing on its thick end with a brim, no support |
+| winch_shaft | winch | PPA-CF | 1 | 70.7 | 70.7 | Winch shaft with a coarse screw on it; prints standing on its thick end with a brim, no support |
 | launch_bumper_l | launch | TPU | 1 | 22.3 | 22.3 | Bumper: two soft rings that stop the carriage; its foot sits on the square peg of the stop ear, one M3 x 8 from outside holds it |
 | launch_bumper_r | launch | TPU | 1 | 22.3 | 22.3 | Bumper: two soft rings that stop the carriage; its foot sits on the square peg of the stop ear, one M3 x 8 from outside holds it |
 | winch_finger_collar | winch | TPU | 1 | 2.6 | 2.6 | Soft rubbing finger, the same print twice, one M3 x 8 through its foot into the winch frame: holds the collar back a little so that it screws along the shaft |
@@ -419,7 +419,7 @@ sets that are tried before the PPA-CF ones). They are in section 4.
 | material | parts | mass g | filament m (1.75 mm) |
 |---|---|---|---|
 | PLA | 24 | 3025 | 1014.2 |
-| PPA-CF | 23 | 868 | 288.7 |
+| PPA-CF | 23 | 865 | 287.8 |
 | TPU | 4 | 50 | 17.1 |
 
 #### Screws, inserts and the other things
@@ -578,16 +578,16 @@ files of `base/stages` below are for testing one piece at a time, or for printin
 | 4 launcher | `4c_deck_small_and_tools.3mf` | PLA | 10 h 55 | 499 g |  |
 | 4 launcher | `4d_side_left.3mf` | PLA | 5 h 10 | 234 g |  |
 | 4 launcher | `4e_side_right.3mf` | PLA | 4 h 55 | 220 g |  |
-| 4 launcher | `4f_moving_try.3mf` | PLA, brim 5 mm | 15 h 45 | 462 g | for the tests WITHOUT springs. No spring ever goes on these plain plastic parts |
+| 4 launcher | `4f_moving_try.3mf` | PLA, brim 5 mm | 15 h 50 | 460 g | for the tests WITHOUT springs. No spring ever goes on these plain plastic parts |
 | 4 launcher | `4g_bumpers.3mf` | TPU | 3 h 40 | 46 g |  |
-| 4 launcher | `4h_moving_final.3mf` | PPA-CF, brim 5 mm | 19 h 15 | 447 g | before the FIRST spring |
+| 4 launcher | `4h_moving_final.3mf` | PPA-CF, brim 5 mm | 19 h 15 | 445 g | before the FIRST spring |
 | 5 all together | `5a_gear_stand.3mf` | PLA | 6 h 20 | 284 g |  |
 | 5 all together | `5b_three_gears.3mf` | PLA | 5 h 30 | 197 g |  |
 | 5 all together | `5c_main_gear_lid.3mf` | PLA | 7 h 10 | 290 g |  |
 | 5 all together | `5d_box.3mf` | PLA | 5 h 30 | 173 g |  |
 | 5 all together | `5e_main_shaft.3mf` | PPA-CF, brim 5 mm | 1 h 35 | 42 g |  |
 
-All stages together: PLA 4.4 kg in 116 h, PPA-CF 894 g in 37 h, TPU 51 g in 4 h.
+All stages together: PLA 4.4 kg in 116 h, PPA-CF 892 g in 37 h, TPU 51 g in 4 h.
 
 
 If one part breaks or gets lost: every part of the finished base alone, already lying the right way round, is in
@@ -963,9 +963,9 @@ The launcher throws the dart. Two or three long springs pull a sled forward alon
 | 4c_deck_small_and_tools.3mf | PLA | A = the extension for the hand crank; B = the dummy dart; C = the small deck tile; D = the plain loose ring; E = the loose ring with a nose; F = the safety bar (print it in red if you can); G = the square blocks (x2) | 0.2 mm, 100 % infill, no support | 10 h 55 min, 499 g |
 | 4d_side_left.3mf | PLA | A = the left side plate | 0.2 mm, 100 % infill, no support | 5 h 10 min, 234 g |
 | 4e_side_right.3mf | PLA | A = the right side plate | 0.2 mm, 100 % infill, no support | 4 h 55 min, 220 g |
-| 4f_moving_try.3mf | PLA | A = the small keys for the bearings (x2); B = the big gear; C = the sled (long, with teeth); D = the yoke (the wide fork); E = the drive gear; F = the gear axle (with the square); G = the launch sleeve (with the six sided cup); H = the spring pins (x4) | 0.2 mm, 100 % infill, no support, brim 5 mm | 15 h 45 min, 462 g |
+| 4f_moving_try.3mf | PLA | A = the small keys for the bearings (x2); B = the big gear; C = the sled (long, with teeth); D = the yoke (the wide fork); E = the drive gear; F = the gear axle (with the square); G = the launch sleeve (with the six sided cup); H = the spring pins (x4) | 0.2 mm, 100 % infill, no support, brim 5 mm | 15 h 50 min, 460 g |
 | 4g_bumpers.3mf | TPU | A = the soft bumpers (x2) | 0.2 mm, 100 % infill, no support | 3 h 40 min, 46 g |
-| 4h_moving_final.3mf | PPA-CF | the same parts as on 4f, with the same letters | 0.2 mm, 100 % infill, no support, brim 5 mm | 19 h 15 min, 447 g |
+| 4h_moving_final.3mf | PPA-CF | the same parts as on 4f, with the same letters | 0.2 mm, 100 % infill, no support, brim 5 mm | 19 h 15 min, 445 g |
 
 Order: 4a to 4g first. With the PLA parts of 4f do every test WITHOUT springs. Then print 4h (the same parts in PPA-CF, dry the filament first), swap them in (take the launcher apart in the reverse order of the steps) and only then hang in the first spring. **No spring on the PLA parts of 4f**: the plain yoke could crack when the bumpers stop it. The new yoke needs 4 brass inserts: pull them out of the PLA yoke (a screw half way in, the hot iron on the brass, pull the screw with pliers) or take new ones.
 
@@ -996,7 +996,7 @@ Order: 4a to 4g first. With the PLA parts of 4f do every test WITHOUT springs. T
 **Every part has its screw.** Nothing in the launcher stays in place by a tight fit alone. A hole in the plan with no screw in it at the end means that one was forgotten.
 
 1. **Inserts.** 2 into the deck (the two 4 mm holes just behind the two low steps at the front edge), 2 into the rear end of the rear rail (2), 4 into the LEFT flanks of the two rails (2 and 3; the right flanks have smaller holes, the screws go straight in there), 4 into the underside of the yoke (12). Iron at about 220 °C for PLA, 280 °C for PPA-CF; slowly, straight, level with the surface. **The iron burns:** hold only its handle, put it back in its stand each time, open a window.
-2. **Bearings into the gears.** A small loose key joins each bearing to its gear. Hold the wide nose of a key to the slot on the bearing's outside. It goes in: that side looks at the bearing. It does not go in: turn the key round, the narrow nose fits. Never the narrow nose in a wide slot. Lay the big gear (4) down with its open seat up, put the key into the pocket from inside, the right nose to the middle, and push the bearing in with your thumbs, its slot over the nose. The last bit goes a little harder: two small bumps press the key into the slot. The same with the drive gear (6). The bearing now keeps the key in. For the springs the keys must be the strong black ones. **Now look with a torch along the slot of each bearing:** plastic must fill it from side to side. A gap of more than half a millimetre means: no key, or the wrong nose. Each bearing grips in one direction only. Look at the open side with the bearing and hold the gear still. DRIVE GEAR: the inner ring must grip when you turn it clockwise. BIG GEAR: the inner ring must slip when you turn it clockwise and grip counter-clockwise. Wrong way round? Drive gear: push the bearing out from behind with your thumbs. Big gear: nothing can push from behind, knock it flat, open side down, on a folded towel until the bearing drops out. Then the other way up.
+2. **Bearings into the gears.** A small loose key joins each bearing to its gear. Hold the wide nose of a key to the slot on the bearing's outside. It goes in: that side looks at the bearing. It does not go in: turn the key round, the narrow nose fits. Never the narrow nose in a wide slot. Lay the big gear (4) down with its open seat up, put the key into the pocket from inside, the right nose to the middle, and push the bearing in with your thumbs, its slot over the nose. The last bit goes a little harder: two small bumps press the key into the slot. The same with the drive gear (6). The bearing now keeps the key in. For the springs the keys must be the strong black ones. **Now look with a torch along the slot of each bearing:** plastic must fill it from side to side. A gap of more than half a millimetre means: no key, or the wrong nose. Each bearing grips in one direction only. Look at the open side with the bearing and hold the gear still. DRIVE GEAR: the inner ring must grip when you turn it clockwise. BIG GEAR: the inner ring must slip when you turn it clockwise and grip counter-clockwise. Wrong way round? Drive gear: push the bearing out from behind with your thumbs. Big gear: push it out from behind with a pencil through its two holes, a little at each in turn. Then the other way up.
 3. **Rails.** The big deck tile alone, without the small one, is your stand. Slide the foot of the right side plate (1, the one with the big SQUARE hole) back under the bridge on the tile until it stops, lower its front: the foot drops behind the low step. 1 screw at the front of the foot, and the plate stands by itself. Hold the rear rail (2) against the flat inner face of the plate, its square lugs in the square holes, 2 screws from outside. Then the front rail (3) in the same way, 2 screws. Turn each screw slowly and stop when the head touches: it cuts its thread in the plastic.
 4. **Big gear.** Hold it in the slot under the rail, bearing towards the right side plate. Push the gear axle (5) in from outside: its square goes into the plate, its rib into the slot in the bearing. 2 screws through its round flange into the plate: **never leave these out, this axle carries the brake that holds the drawn springs.** Seen from the left, the gear must now turn clockwise only. **Against play in the brake:** the axle goes in with its rib to the FRONT. Take it out again and stick thin packing tape on the UNDERSIDE of the rib only (picture), one strip on the other, until the axle just still goes in by hand. The top side stays bare: there the steel presses when springs are drawn. Hold the axle and rock the gear: it moves less than before.
 5. **Drive gear.** Its slot is just behind the big gear, bearing towards the right side plate again. Bring it up a little further back than its place, then push it forward into the teeth of the big gear. Hold it there and push the launch sleeve (7) in from outside, its rib in the slot of the bearing, until the cup is close to the plate. Turn the big gear until its long gap without teeth looks up into the rail.
@@ -1033,7 +1033,7 @@ When: the tests without springs are passed, and **before the first spring goes o
 
 1. Springs off (sled at the front), crank off. Take the launcher off the deck, then apart in the reverse order of the steps.
 2. The new yoke needs 4 brass inserts: pull the old ones out of the plain yoke (a screw half way in, the hot iron on the brass, pull the screw with pliers). New ones only when that fails: with new ones everywhere none of the 40 is left. Iron at about 280 °C for the black plastic. **The iron burns:** hold only its handle, put it back in its stand each time, open a window.
-3. The two small black keys: the steel bearings have to come out of the two gears. First a pencil cross on the side of the steel that you see. Drive gear: push from behind with your thumbs. Big gear: knock it flat, open side down, on a folded towel. New key in, the cross looks at you again, then the grip test (BOOK_1, page 9).
+3. The two small black keys: the steel bearings have to come out of the two gears. First a pencil cross on the side of the steel that you see. Drive gear: push from behind with your thumbs. Big gear: push it out from behind with a pencil through its two holes, a little at each in turn. New key in, the cross looks at you again, then the grip test (BOOK_1, page 9).
 4. Put everything together again with the black parts, fresh vaseline where it was before.
 5. Do tests 1 and 2 of the winch and test 1 of the launcher once more. Then the first spring, see below.
 

@@ -8,12 +8,17 @@ sys.path[:0] = [BASE, os.path.join(BASE, "cad", "parts")]
 
 
 def _P():
+    """The D51 numbers, a copy of their own: spec.params is read once in a run, and the other test files need the archived one."""
+    from tools.params import load_params
     old = os.environ.get("GRAPPSTAR_BUILD")
     os.environ["GRAPPSTAR_BUILD"] = "D51"
+    kept = sys.modules.pop("spec.params", None)
     try:
-        from tools.params import load_params
         return load_params()
     finally:
+        sys.modules.pop("spec.params", None)
+        if kept is not None:
+            sys.modules["spec.params"] = sys.modules["spec"].params = kept
         os.environ.pop("GRAPPSTAR_BUILD") if old is None else os.environ.update(GRAPPSTAR_BUILD=old)
 
 

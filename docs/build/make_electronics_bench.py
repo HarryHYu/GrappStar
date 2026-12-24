@@ -54,7 +54,7 @@ LEAD = svg(100, 62, '<rect x="6" y="18" width="16" height="24" rx="2" fill="#fff
            + t(46, 27, "10 A", 8, bold=True) + t(88, 22, "red", 7) + t(86, 47, "black", 7))
 HOLES = svg(100, 62, '<rect x="16" y="10" width="68" height="42" fill="#fff"/>' + "".join(
     f'<circle cx="{22 + i * 8}" cy="{17 + j * 7}" r="1.8"/>' for i in range(8) for j in range(5)))
-MOTOR = svg(100, 62, '<rect x="8" y="20" width="38" height="22" rx="4" fill="#ddd"/><rect x="46" y="16" width="26" height="30" fill="#fff"/><path d="M59 16V5" stroke-width="4"/><path d="M8 26H3M8 36H3" stroke-width="3"/>' + t(76, 10, "shaft", 7) + t(12, 53, "two tabs", 7))
+MOTOR = svg(100, 62, '<rect x="8" y="22" width="26" height="18" rx="5" fill="#ddd"/><rect x="34" y="21" width="14" height="20" fill="#fff"/><path d="M48 31h46" stroke-width="5" stroke-dasharray="2 1.500" stroke-linecap="butt"/><path d="M8 27H4M8 35H4" stroke-width="3"/>' + t(72, 22, "long thread", 7) + t(16, 52, "two tabs", 7))
 CLIPS = svg(100, 62, '<path d="M8 20l16-5v6h-5v3h5v6z" fill="#bbb"/><path d="M92 20l-16-5v6h5v3h-5v6z" fill="#bbb"/><path d="M24 22q26 26 52 0"/><path d="M8 44l16-5v6h-5v3h5v6z" fill="#fff"/><path d="M92 44l-16-5v6h5v3h-5v6z" fill="#fff"/><path d="M24 46q26 20 52 0"/>')
 
 SETUP = svg(330, 104, '<path d="M6 90h210" stroke-width="3"/>'
@@ -110,7 +110,7 @@ P1 = f"""<h1>Three electronics evenings</h1>
 {rows(["", "Evening", "You need", "Solder", "Battery", "Time, guessed", "At the end"],
       ["<b>A</b>", "<b>The camera</b>, page 2", "Jetson, webcam", "no", "no", "1 hour", "the Jetson tells if the camera moves"],
       ["<b>B</b>", "<b>The small board</b>, pages 3 and 5", "one small board, USB cable, phone, Mac (Jetson only for step 4)", "no", "no", "1 to 2 hours", "Jetson and phone talk to the board"],
-      ["<b>C</b>", "<b>The soldering</b>, page 4", "iron, one converter, one spare motor, meter", "yes", "yes, with fuse", "2 to 3 hours", "a motor turns through your joints"])}
+      ["<b>C</b>", "<b>The soldering</b>, page 4", "iron, one converter, the spare motor with the long thread, meter", "yes", "yes, with fuse", "2 to 3 hours", "a motor turns through your joints"])}
 <p><b>Afterwards: evening D</b>, the motor that stops by itself. Its page: <code>firmware/set_before/EVENING_D.pdf</code>. <b>C and D run a motor from the battery: only when both competitions are handed in.</b> A and B: any day.</p>
 <h2>First, once: the newest files (Jetson on the home WiFi. For the Mac: page 5)</h2>
 <p>{c("Lines like this")} go into the Terminal, on the Jetson's own monitor. It opens with Ctrl + Alt + T. One line, Enter, wait until the {c("$")} comes back.</p>
@@ -214,7 +214,7 @@ In the window DART is no longer red, with the webcam's picture beside it. Close 
 
 P4 = f"""<h1>C. The soldering: a motor turns through your own joints</h1>
 {fetch((IRON, "soldering iron", "350 °C, stand, wet sponge. <b>Thin</b> solder, never the thick one for pipes"), (HOLES, "no name", "a piece of hole board, 2 x 3 cm. None? See step 1"), (MP, "MP1584", "voltage converter, 22 x 17 mm. <b>Not the one with tape 5.04:</b> that is the dart's"),
-       (LEAD, "10 A on the fuse", "yellow plug, two bare ends. <b>Read the number on the fuse: 10.</b> Never 20"), (BATT, "ZEEE, 3S, 11.1 V", "the flat battery"), (MOTOR, "often no name", "a <b>spare</b> small motor. <b>Never turn its shaft by hand</b>"),
+       (LEAD, "10 A on the fuse", "yellow plug, two bare ends. <b>Read the number on the fuse: 10.</b> Never 20"), (BATT, "ZEEE, 3S, 11.1 V", "the flat battery"), (MOTOR, "often no name", "the <b>one spare</b> motor: straight, long thread. <b>Never turn it by hand</b>"),
        (METER, "V, ohm, beep", "the meter"), (CLIPS, "no name", "4 leads with clips on both ends"))}
 <p>Also: red and black wire (22 AWG), wire stripper, small screwdriver, tape, clear safety glasses. <b>No computer board on the table.</b> <b>All of it lies there? Only then the iron.</b> Something is missing, or two things look alike: page 6.</p>
 <p><b>Now the meter, before any solder:</b> red lead in V, black in COM, knob on beep, tips together: <b>it beeps.</b> Silent: wrong socket, wrong knob, or its own battery is empty.</p>
@@ -228,8 +228,8 @@ Hot enough: thin solder melts at once on the tip. <b>Never test it with a finger
 {rows(["Meter", "Red and black tip on", "Good", "Not good: do not go on"],
       ["beep", "A and B, then E and F", "silent, or one short chirp", "a steady beep: solder touches where it should not"],
       ["beep", "<b>B and D, then A and D</b>", "B and D beep: both are minus. A and D: silent, or a chirp", "A and D beep, or B and D are silent: <b>a wire is on the wrong name. Battery in would kill it</b>"], ["beep", "C at the converter and E's free end, then D and F", "beep", "silent: joint not through, heat it again"],
-      ["ohms", "the motor's two tabs, or its two old wires", "about 20 to 60, long thread 10 to 40", "0.0, or OL: another motor"], ["volts", "<b>red meter lead in the socket V, never in 10 A.</b> The lead's bare ends taped down, 10 cm apart. Red on red, black on black, battery in, read, out", "11.1 to 12.6, <b>no minus sign</b>", "minus sign: do not use the lead"])}
-<p><b>After every break: tips together, it beeps.</b> No beep then means that every "silent" was worth nothing. Ohms look odd, like 5: press the tips harder, measure again.</p>
+      ["ohms", "the motor's two tabs, or its two old wires", "about 10 to 40", "0.0, or OL: press harder, again. Still so: stop, there is only one spare"], ["volts", "<b>red meter lead in the socket V, never in 10 A.</b> The lead's bare ends taped down, 10 cm apart. Red on red, black on black, battery in, read, out", "11.1 to 12.6, <b>no minus sign</b>", "minus sign: do not use the lead"])}
+<p><b>After every break: tips together, it beeps.</b> No beep then means that every "silent" was worth nothing.</p>
 <p><b>Before each plug:</b> battery flat, cold, no dent, no smell. The battery card lies open (sheet 4 of the same folder). An adult holds the plug. First time: photo of the table before it. A spark or a smell: out, photo, ask.</p>
 <h2>4. Set 8.0 volts (15 minutes)</h2>
 <p>Battery out. Clips: lead red to A, lead black to B. Meter on volts, red on E, black on F, nothing else there. No bare metal touches other bare metal. <b>Battery in.</b> Turn the small screw slowly until the meter says <b>8.0</b>. Many turns, mostly to the left. Only the screwdriver goes near, nothing else. <b>Battery out.</b> Write 8.0 V on tape and stick it on.</p>
@@ -310,11 +310,11 @@ P6 = f"""<h1>What is what in the box</h1>
 {look((two(BARE, WIRED, "take this one", "not this one"), "<b>Small computer</b> (XIAO ESP32S3): like a thumbnail, silver lid, USB socket. The evenings use the <b>bare</b> one. One has four wires to another board, one is <b>dead</b>: write a big X on it."),
       (two(STRIP, STICK, "take this one", "not this one"), "<b>WiFi antenna:</b> flat black sticky strip, thin wire, tiny round clip. The <b>stick</b> has the same clip, but belongs to the camera's sender."),
       (two(CONV, TAPED, "take this one", "not this one"), "<b>Converter</b> (MP1584): 22 x 17 mm, a tiny screw, four corners IN+ IN- OUT+ OUT-. Tape with <b>5.04</b>: it is the dart's. Leave it alone."),
-      (two(DRIVER, SENSOR, "motor driver", "not this one"), "<b>Motor driver</b> (DRV8833): two rows of 8 holes, names VIN, GND, AISEN. There are three, <b>two belong to the dart.</b> A big part <b>R100</b> on it: that is the current sensor (INA219)."),
+      (two(DRIVER, SENSOR, "motor driver", "not this one"), "<b>Motor driver</b> (DRV8833): two rows of 8 holes, names VIN, GND, AISEN. There are three, <b>two belong to the dart.</b> With a big <b>R100</b>: a sensor."),
       (two(fuse("10"), fuse("20"), "take this one", "not this one"), "<b>Battery lead:</b> yellow plug, two bare ends. They look alike. <b>Read the number on the fuse, aloud: 10.</b> The 20 is for the big motor, later."),
-      (two(SIDE, LONG, "sideways shaft", "straight, long thread"), "<b>Small motors. Never turn a shaft by hand, not even to try it: the tiny gears break.</b> Sideways: ONE MOTOR. Long thread: D. C: any spare one."),
+      (two(SIDE, LONG, "sideways shaft", "straight, long thread"), "<b>Motors. Never turn a shaft by hand: the tiny gears break.</b> Sideways: two, both the dart's, <b>no spare.</b> Long thread: three, <b>one spare,</b> for C and D."),
       (two(reel(1.2, "0.6 to 1 mm"), reel(4, "2 to 3 mm"), "take this one", "not this one"), "<b>Solder:</b> thin, on a small reel, for electronics. The thick one for water pipes has acid in it. It eats boards."),
-      (two(SOCKETS, f'<g transform="translate(0 -5)">{body(CLIPS)}</g>', "meter: V and COM", "clip leads"), "<b>Meter:</b> black lead in COM, red lead in <b>V</b>. Red in 10 A or mA: silent at every beep, and a short on the battery. <b>First thing each evening: beep, tips together, it must beep.</b>"))}
+      (two(SOCKETS, f'<g transform="translate(0 -5)">{body(CLIPS)}</g>', "meter: V and COM", "clip leads"), "<b>Meter:</b> black lead in COM, red lead in <b>V</b>. Red in 10 A or mA: silent at every beep, and a short on the battery. <b>First thing each evening: tips together, beep.</b>"))}
 <h2>Count before you begin. Missing in the middle of the evening is what ends it</h2>
 {rows(["Missing", "Do this", "Evening goes on?"],
       ["Jetson", "The rover's computer, a green board in a black heat sink. B works on the Mac alone", "A no, B yes"],
@@ -330,7 +330,7 @@ P6 = f"""<h1>What is what in the box</h1>
 {rows(["You see", "Battery out, then"],
       ["<b>0 volts</b> at E and F", "clip the meter to A and B, battery in, read, battery out. Nothing: a clip slipped, or the fuse is gone (find the short first). 11 to 12: a joint at the converter."],
       ["<b>a minus sign</b> at E and F", "red and black are swapped somewhere. Follow each wire with the finger, A to E, B to F."],
-      ["<b>8.0 volts, but the motor stands still</b>", "clips on bare metal? Ohms again (step 3). Still nothing: another motor."])}
+      ["<b>8.0 volts, but the motor stands still</b>", "clips on bare metal? Ohms again (step 3). Still nothing: photo, ask. There is no second spare."])}
 <p class="stop"><b>Knife, iron, battery: an adult in the room.</b> Ends early because something is missing? That is a good evening too: write the list, put the parts back into their bags with a name on each.</p>"""
 
 CSS = """@page{size:A4;margin:0}*{box-sizing:border-box}body{margin:0;font-family:'Liberation Sans';color:#000;background:#fff}

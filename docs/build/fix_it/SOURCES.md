@@ -1676,8 +1676,8 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 |  |  | docs/next_version/wheel_test/WHEEL_TEST_SHEET.pdf page 1 | Wiggle it down sideways until the salt reaches the middle of the screw holes. |
 |  |  | docs/next_version/wheel_test/WHEEL_TEST_SHEET.pdf page 1 | Stop at 650 g in the cup |
 |  |  | docs/next_version/wheel_test/WHEEL_TEST_SHEET.pdf page 1 | Something went wrong (thread off, wheel hits the wall)? Do the whole round again. |
-| `st_dr` | Question: Are you doing the ten drops, line A, B or C? | docs/next_version/which_way/DOES_IT_DIG_IN.md:54 | Cup and salt together weigh 50 g |
-| `st_dry` | Answer: Write N and go on. That is a result | docs/next_version/which_way/DOES_IT_DIG_IN.md:61 | In doubt: not bitten. |
+| `st_dr` | Question: Are you doing the ten drops, line A, B or C? | docs/next_version/which_way/DOES_IT_DIG_IN.md:56 | Cup and salt together weigh 50 g |
+| `st_dry` | Answer: Write N and go on. That is a result | docs/next_version/which_way/DOES_IT_DIG_IN.md:63 | In doubt: not bitten. |
 |  |  | docs/next_version/which_way/DOES_IT_DIG_IN.md:79 | Fewer: do not print it. |
 | `st_sc1` | Question: Did you start with its nose 5 mm in the salt? | docs/next_version/table_test/TABLE_TEST_SHEET.pdf page 1 | Scoops and plough: nose 5 mm in the salt, line end on the salt. |
 | `st_sc1n` | Answer: Set the nose 5 mm in | docs/next_version/table_test/TABLE_TEST_SHEET.pdf page 1 | nose 5 mm in the salt, line end on the salt |
@@ -1958,12 +1958,12 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 | `ee_8` | Question: Does the number change while you turn the small screw? | docs/build/ELECTRONICS_BENCH.pdf page 4 | Turn the small screw slowly until the meter says 8.0. Many turns, mostly to the left. |
 | `ee_8y` | Answer: Go on slowly to 8.0 | docs/build/ELECTRONICS_BENCH.pdf page 4 | Battery out. Write 8.0 V on tape and stick it on. |
 | `ee_8n` | Answer: Battery out. Do not use it above 10 volts | docs/build/ELECTRONICS_BENCH.pdf page 4 | when E and F stay above 10 V |
-| `ee_mot` | Question: Battery out, motor off the clips. Tips on its two tabs, meter on ohms: about 20 to 60? | docs/build/ELECTRONICS_BENCH.pdf page 4 | about 20 to 60 |
+| `ee_mot` | Question: Battery out, motor off the clips. Tips on its two tabs, meter on ohms: about 10 to 40? | docs/build/ELECTRONICS_BENCH.pdf page 4 | about 10 to 40 |
 |  |  | docs/build/ELECTRONICS_BENCH.pdf page 6 | clips on bare metal? Ohms again (step 3). |
 | `ee_moty` | Answer: The motor is good. It is a clip | docs/build/ELECTRONICS_BENCH.pdf page 4 | Fingers away. Battery |
 |  |  | docs/build/ELECTRONICS_BENCH.pdf page 4 | in for one second, out. Good: the shaft turns slowly. |
-| `ee_motn` | Answer: Take another spare motor | docs/build/ELECTRONICS_BENCH.pdf page 4 | 0.0, or OL: another motor |
-|  |  | docs/build/ELECTRONICS_BENCH.pdf page 6 | Still nothing: another motor. |
+| `ee_motn` | Answer: Measure again. Still so: no motor tonight | docs/build/ELECTRONICS_BENCH.pdf page 4 | 0.0, or OL: press harder, again. |
+|  |  | docs/build/ELECTRONICS_BENCH.pdf page 4 | there is only one spare |
 | `ee_rev` | Answer: Swap two wires. That is all | docs/build/ELECTRONICS_BENCH.pdf page 4 | Clips swapped: the other way. |
 |  |  | firmware/set_before/EVENING_D.pdf page 3 | other way round: battery out, swap wires 6 and 7. |
 | `ee_fu` | Answer: First find the short, then a new fuse | docs/build/ELECTRONICS_BENCH.pdf page 6 | (find the short first) |
@@ -2088,7 +2088,7 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 |  |  | docs/build/one_motor/ONE_MOTOR.pdf page 2 | The tail goes up and over the nose and lands on the other |
 | `om_hex` | Answer: The six-sided piece slips on the shaft | docs/build/one_motor/ONE_MOTOR.pdf page 2 | one breaks first, and the plate has two spares. |
 |  |  | docs/build/one_motor/ONE_MOTOR.pdf page 2 | Rock the leg until each six-sided piece slips onto the shaft. |
-| `om_no` | Question: Battery out, motor tabs free. Do both thin wires beep from their clip end to the motor tab? | docs/build/ELECTRONICS_BENCH.pdf page 4 | about 20 to 60 |
+| `om_no` | Question: Battery out, motor tabs free. Do both thin wires beep from their clip end to the motor tab? | firmware/dart/WIRING.md:120 | read about 20 to 60 ohms |
 |  |  | docs/build/one_motor/ONE_MOTOR.pdf page 2 | solder on two thin wires |
 | `om_noy` | Answer: The motor is good. Look at the power | docs/build/one_motor/ONE_MOTOR.pdf page 1 | through its 10 A fuse, set to 8.0 V |
 | `om_non` | Answer: A solder joint at the motor came off | docs/build/one_motor/ONE_MOTOR.pdf page 2 | Cut both tabs to 2 mm, bend them flat, solder on two thin wires |
@@ -2171,9 +2171,10 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 | `hc_tilt` | Answer: Beep four wires from board to board | firmware/dart/harness_check/HARNESS_CHECK.pdf page 2 | it can not always tell which one: beep 26, 28, 30 and 32 from board to board |
 | `hc_bare` | Answer: Stop here and send the text | firmware/dart/harness_check/HARNESS_CHECK.pdf page 1 | wires, blue 29 and green 31: |
 |  |  | firmware/dart/harness_check/HARNESS_CHECK.pdf page 1 | Anything else: stop, send the text. |
-| `hc_ok` | Answer: Not yet. That is only one half | firmware/dart/harness_check/HARNESS_CHECK.pdf page 2 | nothing wrong that it can see. It does not mean: everything is right. |
+| `hc_ok` | Answer: Not yet. That is only one half | firmware/dart/harness_check/HARNESS_CHECK.pdf page 2 | nothing wrong that it can see. The meter list is the other half. |
+|  |  | firmware/dart/harness_check/HARNESS_CHECK.pdf page 2 | 8.0, no minus sign. |
 |  |  | firmware/dart/harness_check/HARNESS_CHECK.pdf page 2 | No battery before both halves are ticked. |
-|  |  | firmware/dart/harness_check/HARNESS_CHECK.pdf page 1 | Afterwards load the dart |
+|  |  | firmware/dart/harness_check/HARNESS_CHECK.pdf page 1 | Then load the dart |
 | `fb_s` | Red page: Cells cold? Then pull the ON plug | firmware/dart/power/FIRST_TEN_MINUTES.pdf page 1 | Then nobody reaches for the plug: everybody out, door closed, 000. |
 |  |  | firmware/dart/power/FIRST_TEN_MINUTES.pdf page 1 | pulling it breaks |
 |  |  | firmware/dart/power/FIRST_TEN_MINUTES.pdf page 1 | has a phone to call 000 |

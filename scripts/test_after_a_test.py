@@ -125,11 +125,11 @@ def test_the_paper_tables(tmp_path):
     assert "Not decided: laid down by hand, 7 bitten, 2 misses" in d((0, 3), (7, 2)) and yes in d((0, 3), (8, 1)) and "Now line C" in d((7, 3), (7, 3)) and "8 of 9 so far, that is enough. A weak yes" in d((7, 3), (0, 3), (8, 1)) and "No: do not print the big scoop. Also with coins 3 misses" in d((0, 3), (0, 3), (5, 3))
     assert "Now line C" in look(tmp_path, "drop,dropped,set_by_hand,note\n" + "1,no,no,\n" * 3)                    # the older table with two lines
     e = lambda a="", b="", c="": look(tmp_path, fill("drops", dropped=list(a), set_by_hand=list(b), by_hand_coins=list(c)))
-    assert yes in e("YNYYNYYYYY") and yes in e("NNYN", "YYYYNYYYY") and "A weak yes" in e("NNN", "NYNN", "YYYYYYYY") and "No: do not print" in e("NNN", "NYNN", "NNYN") and "5 bitten, 2 misses" in e("YNYYNYY") and "line B, laid down by hand" in e("NNYN") and "No result yet" in e("NNYN")
+    assert yes in e("YNYYNYYYYY") and yes in e("NNYN", "YYYYNYYYY") and "A weak yes" in e("NNN", "NYNN", "YYYYYYYY") and "No: do not print" in e("NNN", "NYNN", "NNYN") and "5 bitten, 2 misses" in e("YNYYNYY") and "line B, laid down by hand" in e("NNYN") and "line B, laid down by hand, try 1. Go on until 8 Y or 3 N" in e("NNYN")
     m = lambda t, ma=96: look(tmp_path, fill("motor", past_level=["yes", "yes yes yes", t, "yes no no", "no"], ma=[24, 71, ma, 161, ""]))
     assert "GO. The stop number is 96 mA" in m("yes yes yes") and "GO. The stop" in m("yes yes no yes yes yes") and "Not decided" in m("yes no yes yes yes") and "STOP. Try the other" in m("yes no no") and "STOP. Try the other" in m("yes yes no yes no yes") and "there is no stop number" in m("yes yes yes", "")
     assert "8 of 8 rounds" in look(tmp_path, fill("salt", blocked=[340, 372, 325, 350, 310, 330, 365, 298], turning=[165, 180, 142, 160, 155, 171, 188, 149]))
-    s = look(tmp_path, fill("sand", kg_first_5cm=[5.2, 2.6, ""] * 6, end=["out", "out", ""] * 6)); assert "12 pulls, 6 whole rounds" in s and "Turned wheels were not pulled." in s
+    s = look(tmp_path, fill("sand", kg_first_5cm=[5.2, 2.6, ""] * 6, end=["out", "out", ""] * 6).replace("# two litres showed: ", "# two litres showed: 2.0 kg").replace("# cart and load kg: ", "# cart and load kg: 5").replace("loose down to cm: ", "loose down to cm: 20")); assert "12 pulls, 6 whole rounds" in s and "Turned wheels were not pulled." in s
     d = look(tmp_path, fill("drill", mm40=[34, 28, 31, 6, 4, 5, 58, 60, 55, 24, 12, 26], going=y * 3 + n * 3 + y * 4 + n + y, pull_kg=[.8, 1.1, .9, "", "", "", 1.6, 1.4, 1.9])); assert "Plan YES" in d and "it held 0.8, 1.1, 0.9 kg (150 g)" in d
 def test_a_round_done_again_counts_once(tmp_path):
     t = fill("garden", kg_first_5cm=[6.4, 5.2, 4.8] * 2 + [5.9, "", 4.4] + [6.4, 5.2, 4.8] * 3, end=["out"] * 7 + ["other"] + ["out"] * 10) + "settled soil,3,thick stick,6.2,,out,again\nsettled soil,3,long screw,5.6,,out,again\nsettled soil,3,middle stick,4.7,,out,again\n"
@@ -191,15 +191,14 @@ def test_turned_wheels_are_no_easier(root, tmp_path):
     c, t = go(root, give(tmp_path, "a.csv", beach(T=[2.8, 2.4, 3.1, 2.6, 3.0, 2.5]))); assert c == 0 and "half or more: a light anchor is most likely not worth building" in t and "no scoop on sand morning 2, do not print it" in t
     s = look(tmp_path, beach(T=[1.8, 1.9, 1.7, 1.8, 1.9, 1.7])); assert "too close to call" in s and "not worth" not in s
 def test_a_sand_morning_with_traps(root, tmp_path):
-    s = look(tmp_path, beach(helper_push_kg="")); assert "ask for it" in s and "NOT READY: the helper's push is only guessed (0.7 kg)" in s and "One thing before it counts" in s; s = look(tmp_path, beach(helper_push_kg="not measured")); assert "ask for it" not in s and "push was not measured" in s and "NOT READY" in s; s = look(tmp_path, beach(helper_push_kg="", dry_and_loose_down_to_cm="5")); assert "is GUESSED, not measured" in s
+    s = look(tmp_path, beach(helper_push_kg="")); assert "ask for it" in s and "No answer yet. Missing: the helper's push, or D and S of the dry run." in s and "door" not in s; s = look(tmp_path, beach(helper_push_kg="not measured")); assert "ask for it" not in s and "push was not measured" in s and "NOT READY: the helper's push is only guessed (0.7 kg)" in s and "One thing before it counts" in s; s = look(tmp_path, beach(helper_push_kg="", dry_and_loose_down_to_cm="5")); assert "is GUESSED, not measured" in s
     for k, w in ((dict(skip=(10,)), "5 of 6 rounds. Is the morning over"), (dict(skip=tuple(range(9, 18))), "3 of 6 rounds, go on")):
         c, t = go(root, give(tmp_path, "a.csv", beach(**k)), "--replace"); f = open(root + "/docs/report/measured/FACTS.md").read(); r = open(root + "/docs/report/predictions/RESULT.md").read() if os.path.exists(root + "/docs/report/predictions/RESULT.md") else ""
         assert c == 0 and w in t and "Do not tap Done" in t and "times its weight" not in t + f and "Sand morning 1, the cart | 2" in report(root) and "Locked wheels:" not in report(root) and "Middle of the highest" not in t + f and not any(l.startswith("| SAND-") and "5.2" in l for l in r.splitlines()) and os.path.exists(root + "/docs/report/predictions/sand_short.csv")
-    s = look(tmp_path, beach(skip=(10,))); assert "Is the morning over (10 o'clock, rain, something broke)? Then this counts" in s and "Locked wheels:" not in s and not re.search(r"5\.3|clearly", s)
+    s = look(tmp_path, beach(skip=(10,))); assert "Is the morning over (10 o'clock, rain, something broke)? Then this counts" in s and "Locked wheels:" not in s and not re.search(r"5\.3|clearly", s.split("SAND MORNING")[1])
     for top in ("# no more rounds\n", "# ended: dry sand\n"):
-        s = look(tmp_path, beach(skip=(10,), top=top)); assert "What it means: 5 of 6 rounds, ended early: " in s and "Locked wheels: 5.3 kg" in s and all("5 of 6 rounds, ended early." in l for l in s.splitlines() if l.startswith(("- Locked wheels", "- Wheels", "- Round by round"))) and "go on," not in s, s
-        s = look(tmp_path, beach(skip=(10, 13), top=top)); assert "What it means: 4 of 6 rounds, ended early: " in s and "Locked wheels: " in s and "Round by round" in s
-        s = look(tmp_path, beach(skip=(7, 10, 13), top=top)); assert "Ended after 3 of 6: no answer, 3 rounds kept." in s and "Locked wheels" not in s
+        s = look(tmp_path, beach(skip=(10,), top=top)); assert "What it means: 5 of 6 rounds, ended early: " in s and "Locked wheels: 5.2 kg" in s and all("5 of 6 rounds, ended early." in l for l in s.splitlines() if l.startswith(("- Locked wheels", "- Wheels", "- Round by round"))) and "go on," not in s, s
+        s = look(tmp_path, beach(skip=(10, 13), top=top)); assert "Ended after 4 of 6: no answer, 4 rounds kept." in s and "Locked wheels" not in s
     c, t = go(root, give(tmp_path, "a.csv", beach(skip=(10,), top="# ended: dry sand\n")), "--replace"); assert c == 0 and "| SAND-" in open(root + "/docs/report/predictions/RESULT.md").read()
     s = look(tmp_path, beach(dry_and_loose_down_to_cm="5")); assert "below 5 cm it was damp" in s and "times its weight" not in s and "Do not tap Done" in s
     s = look(tmp_path, beach(k=2.20462, two_litres_showed="4.4 lb")); assert "changed all numbers to kg" in s and re.search("Locked wheels: 5.[23] kg", s) and "push of 0.8 kg" in s
@@ -256,7 +255,7 @@ def test_guessed_measured_inside(root, tmp_path):
     """the small table fills itself, and has no word about good or bad"""
     go(root, give(tmp_path, "a.csv", beach()), "--day", "2027-01-02"); f = open(root + "/docs/report/measured/FACTS.md").read(); h = open(root + "/docs/report/measured/FACTS.html").read(); L = [l for l in f.splitlines() if l.startswith("| ") and l.endswith(("yes |", "no |", "open |"))]
     assert len(L) >= 5 and any("wheels locked" in l and "5 (4 to 11.5) kg | 5.3 | yes |" in l for l in L) and "<th>Inside?</th>" in h and "right" not in "".join(L).lower() and "wrong" not in "".join(L).lower()
-    go(root, "--undo"); go(root, give(tmp_path, "b.csv", beach(helper_push_kg="")), "--day", "2027-01-02"); assert "helper's push not measured | open |" in open(root + "/docs/report/measured/FACTS.md").read()
+    go(root, "--undo"); go(root, give(tmp_path, "b.csv", beach(helper_push_kg="not measured")), "--day", "2027-01-02"); assert "helper's push not measured | open |" in open(root + "/docs/report/measured/FACTS.md").read()
 def test_the_evening_of_the_first_tests(tmp_path):
     """the drill and the drops: one answer, what to do tonight, our guesses and the student's own"""
     d = lambda mm, g: fill("drill", mm40=mm, going=g).replace("own guess, how many of 3 go in: ", "own guess, how many of 3 go in: 2")
@@ -280,7 +279,7 @@ def test_the_push_goes_half_way(tmp_path):
             for name, x in ways.items():
                 o = look(tmp_path, x); assert said(o) == w, (own, t, name, o); assert f"helper's push of {X.halfway(own):g} kg" in o and "half way" in o, name; assert ("Practise the dry run" in o) == (own > 1.3), (own, name)
     o = look(tmp_path, beach(T=[2.2] * 6, cart_and_load_kg="5.1", helper_push_kg="0.7")); assert said(o) == "too close"        # 2.9, and the cart is not exactly 5 kg
-    o = look(tmp_path, beach().replace("# dry run D and S kg: ", "# dry run D and S kg: 1.8 1.5")); assert "measure again" in o and "GUESSED, not measured" in o
+    o = look(tmp_path, beach().replace("# dry run D and S kg: ", "# dry run D and S kg: 1.8 1.5")); assert "Were the two exchanged?" in o and "measure again" in o and "No answer yet. Missing: the helper's push" in o
     o = look(tmp_path, beach(helper_push_kg="1.1").replace("# dry run D and S kg: ", "# dry run D and S kg: 1.5 1,8")); assert "helper's push of 0.8 kg" in o and "The page says 1.1" in o
 def test_push_on_page_sheet_and_program():
     """one rule in three places. The table of thin page 11 is looked at from the day on which it prints the halved number"""
@@ -298,10 +297,11 @@ def test_the_letter_is_ready_or_says_why_not(tmp_path):
     cut = lambda t, r: "\n".join(l for l in t.splitlines() if not any(l.startswith(f"dry sand,{q},") for q in r)) + "\n"; bad = lambda L: [l.startswith("NOT READY") for l in L]
     L = lines(beach()); assert bad(L) == [False] * 5 and L[0] == "Cart with its load: 5.1 kg." and L[1].startswith("Locked wheels: 5.3 kg, 1.04 times its weight. Measured, 6 pulls") and "push of 0.8 kg" in L[3] and "locked wheels needed 1.8 times as much pull as free wheels: more in 6 of 6 rounds" in L[4]
     assert bad(lines(beach(helper_push_kg="0.7 guess"))) == [False] * 3 + [True, False] and bad(lines(beach(helper_push_kg="1.2"))) == [False] * 3 + [True, False]
-    assert bad(lines(beach(two_litres_showed=""))) == [False, True, True, True, False]        # kilos or pounds? The ratio does not mind
-    L = lines(beach(cart_and_load_kg="")); assert bad(L) == [True] * 4 + [False] and "times its weight" not in L[1]
-    assert bad(lines(beach(dry_and_loose_down_to_cm=""))) == [False] + [True] * 4
-    for t in (cut(beach(), [5, 6]), "# no more rounds\n" + cut(beach(), [4, 5, 6]), beach(dry_and_loose_down_to_cm="5")): L = lines(t); assert len(L) == 1 and L[0].startswith("NOT READY") and not re.search(r"\d kg", L[0])
+    assert bad(lines(beach(two_litres_showed="not measured"))) == [False, True, True, True, False]        # kilos or pounds? The ratio does not mind
+    for k in ("two_litres_showed", "cart_and_load_kg", "dry_and_loose_down_to_cm", "helper_push_kg"): L = lines(beach(**{k: ""})); assert len(L) == 1 and "No answer yet. Missing:" in L[0]              # empty is not the same as not measured
+    L = lines(beach(cart_and_load_kg="not measured")); assert bad(L) == [True] * 4 + [False] and "times its weight" not in L[1]
+    assert bad(lines(beach(dry_and_loose_down_to_cm="not measured"))) == [False] + [True] * 4
+    for t in (cut(beach(), [5, 6]), "# no more rounds\n" + cut(beach(), [5, 6]), beach(dry_and_loose_down_to_cm="5")): L = lines(t); assert len(L) == 1 and L[0].startswith("NOT READY") and not re.search(r"\d kg", L[0])
     assert "turned wheels were not pulled" in " ".join(lines("\n".join(l for l in beach().splitlines() if "cart turned" not in l) + "\n"))
     t = beach()
     for a in ("5.4", "4.7", "5.6"): t = t.replace(f"cart locked,{a},,out", "cart locked,15,,limit", 1)
@@ -316,7 +316,7 @@ def test_two_grounds_are_asked_and_kept_apart(root, tmp_path):
 def test_the_logbook_page_is_only_facts(root, tmp_path):
     """no I, no we, no verdict and no advice. What the student noted stands in quotes. The boxes for the own words are empty"""
     d = fill("drill", mm40=[34, 28, 31, 6, 4, 5, 58, 60, 55, 24, 27, 22] + [""] * 9, going=["yes"] * 3 + ["no"] * 3 + ["yes"] * 6 + [""] * 9)
-    files = [d, fill("drops", dropped=list("NNYN"), set_by_hand=list("NYNN"), by_hand_coins=list("YNNN")), eve(note='"slip 2; I think it was a root"'), beach(cart_and_load_kg="").replace("cart locked,5.4,,out,", "cart locked,14.8,,out,wheels came free")]
+    files = [d, fill("drops", dropped=list("NNYN"), set_by_hand=list("NYNN"), by_hand_coins=list("YNNN")), eve(note='"slip 2; I think it was a root"'), beach(cart_and_load_kg="not measured").replace("cart locked,5.4,,out,", "cart locked,14.8,,out,wheels came free")]
     for i, t in enumerate(files): c, o = go(root, give(tmp_path, f"{i}.csv", t), "--day", f"2027-01-0{i + 1}"); assert c == 0, o
     h = open(root + "/docs/report/measured/LOGBOOK_FACTS.html").read(); assert h.count("FACTS FROM THE FORMS") == h.count("<section>") == 4 and h.count("<p class=b>") == 16
     import html as H
@@ -367,7 +367,7 @@ def test_one_page_twice_never_counts_twice(root, tmp_path):
     b = beach(); rows = "".join(l + "\n" for l in b.splitlines() if l.startswith("dry sand")); seven = lambda k: re.sub(r"^dry sand,(\d+),([^,]+),([\d.]+)", lambda m: f"dry sand,{int(m[1]) + 6},{m[2]},{float(m[3]) + k:.1f}", rows, flags=re.M)
     c, o = G(b + seven(0)); assert c and "exactly the same kilos" in o; c, o = G(b + seven(.3)); assert c and "Sand morning 1 has six" in o
 def test_no_answer_before_the_planned_rounds(root, tmp_path):
-    """12 whole rounds in the same ground, 6 with the cart, 5 with the scoop. Before that the same sentence everywhere, no kilos, no list of our guesses, and no tendency"""
+    """12 rounds, 8 of them whole, in the same ground, 6 with the cart, 5 with the scoop. Before that the same sentence everywhere, no kilos, no list of our guesses, and no tendency"""
     R = lambda: open(root + "/docs/report/predictions/RESULT.md").read() if os.path.exists(root + "/docs/report/predictions/RESULT.md") else ""; W = X.F.A.rounds_words if hasattr(X, "F") else __import__("garden_analyse").rounds_words
     bad = r"\d kg|\d times|clearly|middle one|more in \d|between \d"; G = lambda t, *a: go(root, give(tmp_path, "g.csv", t), "--day", "2026-12-28", *a)
     c, o = G(TOP + pulled() + pulled(7, .2, rounds=range(5))); facts = open(root + "/docs/report/measured/FACTS.md").read(); book = open(root + "/docs/report/measured/LOGBOOK_FACTS.html").read()
@@ -378,7 +378,9 @@ def test_no_answer_before_the_planned_rounds(root, tmp_path):
 def test_the_scoop_needs_five_rounds(tmp_path):
     t = fill("scoop_morning"); L = [l for l in t.splitlines() if l.startswith("dry sand")]; put = lambda l: (lambda c: ",".join([*c[:3], "4.0" if c[2] == "one scoop" else "5.1", "4.5" if c[2] == "one scoop" else "", "out", ""]))(l.split(","))
     o = look(tmp_path, "\n".join(put(l) if l in L[:8] else l for l in t.splitlines()) + "\n"); assert "4 of 5 rounds, go on, the answer comes after round 5." in o and "4.3 kg" not in o and "4.5" not in o, o
-    o = look(tmp_path, "\n".join(put(l) if l in L else l for l in t.splitlines()) + "\n"); assert "stays in the race" in o, o
+    o = look(tmp_path, "\n".join(put(l) if l in L else l for l in t.splitlines()) + "\n"); assert "No answer yet: nobody wrote what the scale showed" in o and "race" not in o, o
+    kg = t.replace("# two litres showed: ", "# two litres showed: 2.0 kg"); full = "\n".join(put(l) if l in L else l for l in kg.splitlines()) + "\n"; assert "stays in the race" in look(tmp_path, full)
+    with pytest.raises(X.Stop, match="Did it fall over before the cord was tight"): look(tmp_path, full.replace("4.5,out,", "0,out,fell over", 1))
 def test_what_the_last_reader_of_photos_found(root, tmp_path):
     """two numbers in one line are both changed from pounds; over 20 kg says what it is; damp sand asks for nothing more; no middle in "look twice" before round 6"""
     lb = re.sub(r"(cart (?:locked|free)),([\d.]+),,", lambda m: f"{m[1]},{float(m[2]) * 2.20462:.1f},{float(m[2]) * 2:.1f},", beach(two_litres_showed="4.4 lb"))
@@ -396,7 +398,8 @@ def test_no_fit_while_a_line_of_the_drill_page_is_empty(root, tmp_path):
     for t in (o, open(m + "FACTS.md").read(), open(m + "LOGBOOK_FACTS.html").read(), open(p).read() if os.path.exists(p) else ""): assert "That fits" not in t and "we said" not in t and "EXPECT-ordinary" not in t and "Inside?" not in t
     assert c == 0 and "Still empty: 150 g flat (3 tries). We compare when every line is full." in o, o
     c, o = go(root, give(tmp_path, "b.csv", f([3, 4, 3])), "--day", "2026-12-26", "--replace"); assert c == 0 and "we said" in o and "EXPECT-ordinary" in open(p).read()
-@pytest.mark.skipif(not shutil.which("node") or subprocess.run(["node", "-e", "require('playwright')"], capture_output=True, env=dict(os.environ, NODE_PATH=subprocess.run(["npm", "root", "-g"], capture_output=True, text=True).stdout.strip() if shutil.which("npm") else "")).returncode != 0, reason="needs node and playwright")
+NODES = subprocess.run(["npm", "root", "-g"], capture_output=True, text=True).stdout.strip() if shutil.which("npm") else ""; PLAY = bool(shutil.which("node")) and subprocess.run(["node", "-e", "require('playwright')"], capture_output=True, env=dict(os.environ, NODE_PATH=NODES)).returncode == 0
+@pytest.mark.skipif(not PLAY, reason="needs node and playwright")
 def test_the_evening_typed_on_the_phone_page(tmp_path):
     """the slips that really happen, from the page to the three lines: always one next step, never an answer too early"""
     e = subprocess.run(["node", REAL + "/docs/next_version/anchor_tests/results/evening_test.js", str(tmp_path)], capture_output=True, text=True, env=dict(os.environ, NODE_PATH=subprocess.run(["npm", "root", "-g"], capture_output=True, text=True).stdout.strip())); assert e.returncode == 0, e.stderr[-1500:]
@@ -412,15 +415,38 @@ def test_the_evening_typed_on_the_phone_page(tmp_path):
     a, b = play("void_one", "void_two"); assert a[1] == six + " 1 spoiled." and a[2].startswith(second) and "held clearly more" in b[1] and "12 whole rounds" in b[0]
     a, = play("void_sheet"); assert a[1] == six and a[2].startswith(second)
     a, b = play("half", "whole"); assert a[1].startswith("3 of 12") and "from round 4 on" in a[2] and b[1] == six and b[2].startswith(second)
+def test_the_sand_evenings_typed_on_the_phone_page(tmp_path):
+    """both sand mornings, from the page to the three lines: nothing lost, nothing too early, what is missing is named"""
+    if not PLAY: pytest.skip("needs node and playwright")
+    e = subprocess.run(["node", REAL + "/docs/next_version/anchor_tests/results/sand_evening_test.js", str(tmp_path)], capture_output=True, text=True, env=dict(os.environ, NODE_PATH=NODES)); assert e.returncode == 0, e.stderr[-1500:]
+    make = getattr(root, "__wrapped__", None) or root._get_wrapped_function(); n = [0]
+    def play(*L, days=("2027-01-02", "2027-01-09"), code=0):
+        n[0] += 1; (tmp_path / str(n[0])).mkdir(); r = make(tmp_path / str(n[0])); o = []
+        for f, d in zip(L, days): c, t = go(r, str(tmp_path / (f + ".txt")), "--day", d); assert c == code, t; o.append(t if code else "\n".join(t[t.index("FOR THE STUDENT"):].splitlines()[1:4]))
+        return o, r
+    (a, b), _ = play("full", "full"); assert a == b and "It weighs 5.1 kg" in a and "stays open" in a
+    (a,), _ = play("bare"); assert "No answer yet. Missing: what the scale showed" in a and "cart and load" in a and "how many cm deep" in a and "helper's push" in a and "Next, tonight" in a and "door" not in a and not re.search(r"\d kg", a)
+    (a,), _ = play("hole"); assert "5 of 6 rounds" in a and "nothing in the table for round 4, free" in a and "stays open" not in a
+    (a,), _ = play("four_cm", code=1); assert "4 is the way in cm" in a
+    (a,), _ = play("pounds"); assert "pounds (lb), so I changed all numbers" in a and "5.3 kg (wheels locked)" in a
+    (a, b), r = play("void_one", "void_two"); assert "5.3 kg (wheels locked), 2.8 kg (wheels free), 1.8 kg" in a and b.startswith("Sand morning 2, the scoop: 10 pulls in 5 rounds") and "stays in the race" in b
+    h = open(r + "/docs/report/measured/LOGBOOK_FACTS.html").read(); assert "cart, 2 January 2027<" in h and "scoop, 9 January 2027<" in h and "fell over" in h                                # the first morning keeps its own day
+def test_the_ten_drops_go_on_another_evening(root, tmp_path):
+    f = lambda a, b="": fill("drops", dropped=[*a, *[""] * (10 - len(a))], set_by_hand=[*b, *[""] * (10 - len(b))]); G = lambda t, *k: go(root, give(tmp_path, "d.csv", t), "--day", "2026-12-27", *k)
+    c, o = G(f("nyn")); assert c == 0 and "Next: line A, dropped, try 4. Go on until 8 Y or 3 N" in o; c, o = G(f("nynn")); assert c == 0 and "line B, laid down by hand, try 1" in o; c, o = G(f("nynn", "yyyyyyyy")); assert c == 0 and "that is enough. Yes" in o
+    c, o = G(f("yynn", "yyyyyyyy")); assert c and "with other numbers" in o
 def test_the_strip_is_read_against_the_slip_numbers(root, tmp_path):
     """no sum finds two swapped slips, two people do: kilos by slip number, as on the strip, no piece named"""
     c, o = go(root, give(tmp_path, "g.csv", TOP + pulled())); t = o[o.index("TWO MINUTES, TWO PEOPLE"):].split("\n\n")[0]; assert "1: 6.2, 2: 7.9, 3: 4.6, 4: 7.3, 5: 4.4, 6: 5.8," in t and "18: 5.9" in t and not re.search("screw|stick", t)
 def test_spoiled_rounds_are_not_whole_rounds(root, tmp_path):
     """an answer always says how many rounds are whole; a round done again on the next morning takes the place of the spoiled one"""
     G = lambda t, d: go(root, give(tmp_path, "g.csv", t), "--day", d); lost = {(1, "long screw"): "stone", (2, "thick stick"): "other", (3, "middle stick"): "broke"}
-    c, o = G(TOP + pulled(end=lost), "2026-12-28"); assert c == 0 and "3 of 12 rounds, go on, the answer comes after round 12. 3 spoiled." in o and "3 were left out" in o and "Only 3 of the 6 rounds are whole" in o and "And 3 rounds more in the rows \"again\" of page 8" in o
-    c, o = G(TOP + pulled(7, .2), "2026-12-29"); assert c == 0 and "9 of 12 rounds, go on" in o and "times" not in o.split("WHAT I DID")[0]
+    c, o = G(TOP + pulled(end=lost), "2026-12-28"); assert c == 0 and "6 of 12 rounds, go on, the answer comes after round 12. 3 spoiled." in o and "3 were left out" in o and "Only 3 of the 6 rounds are whole" in o and "3 rounds are not whole: do them once more in the rows \"again\" of page 8, if there is time" in o
+    c, o = G(TOP + pulled(7, .2), "2026-12-29"); assert c == 0 and "only 9 of 12 rounds are whole: always say that beside the answer" in o and "Second garden morning" in o and "go on" not in o.split("WHAT I DID")[0], o
     c, o = G(TOP + pulled(more=.1, note="again", rounds=range(3)), "2026-12-29"); assert c == 0 and "36 pulls count, 12 rounds" in o and "are whole: always" not in o, o
+def test_a_third_morning_when_fewer_than_eight_are_whole(root, tmp_path):
+    lost = {(r, "long screw"): "stone" for r in (1, 2, 3, 4, 5)}; c, o = go(root, give(tmp_path, "g.csv", TOP + pulled(end=lost) + pulled(7, .2)), "--day", "2026-12-29"); three = o.split("THE GARDEN")[0]
+    assert c == 0 and "only 7 are whole. At least 8 are needed: 1 more on a third morning" in o and "a third morning in the same ground: 1 more round, in the rows \"again\" of page 8" in three and "Do not tap Done" in three and "times" not in three, o
 def test_a_scale_that_comes_back_in_pounds(root, tmp_path):
     c, o = go(root, give(tmp_path, "g.csv", TOP + pulled(more=-2) + pulled(7, -1.8, rounds=range(3)) + pulled(7, -1.8, rounds=range(3, 6), by=2.205)), "--day", "2026-12-29"); f = open(root + "/docs/report/measured/FACTS.md").read(); assert c == 0 and "rounds 10 to 12: every piece about 2.2 times" in o and "kilos of this test are not ready" in f and "The middle one of all pulls" not in f
     t = beach()
@@ -428,7 +454,7 @@ def test_a_scale_that_comes_back_in_pounds(root, tmp_path):
     o = look(tmp_path, t); assert "come back in pounds" in o and "NOT READY: the scale seems to have changed its unit" in o; assert "come back in" not in look(tmp_path, beach()) and "come back in" not in look(tmp_path, TOP + pulled() + pulled(7, 1.5))
 def test_a_line_above_the_table_may_come_later(root, tmp_path):
     """the dry run or the weight of the cart is measured afterwards: the number must land, and another number is asked back"""
-    G = lambda t: go(root, give(tmp_path, "s.csv", t), "--day", "2027-01-02"); c, o = G(beach(helper_push_kg="not measured", cart_and_load_kg="")); assert "NOT READY: the cart was not weighed" in o and "only guessed" in o
+    G = lambda t: go(root, give(tmp_path, "s.csv", t), "--day", "2027-01-02"); c, o = G(beach(helper_push_kg="not measured", cart_and_load_kg="not measured")); assert "NOT READY: the cart was not weighed" in o and "only guessed" in o
     c, o = G(beach(helper_push_kg="1.0", cart_and_load_kg="5.6")); assert c == 0 and "helper's push of 1 kg" in o and "0.95 times its weight" in o and "NOT READY" not in o, o
     c, o = G(beach(helper_push_kg="0.6", cart_and_load_kg="5.6")); assert c and "I already have 1.0, the new table says 0.6" in o
 def test_two_grounds_stay_apart_everywhere(root, tmp_path):
@@ -447,7 +473,7 @@ def test_letters_behind_a_number_and_reasons_of_the_form(root, tmp_path):
     G = lambda t: go(root, give(tmp_path, "g.csv", t), "--day", "2026-12-28"); end = {(1, "long screw"): "stone", (3, "middle stick"): "other"}; top = "# note: letters of round 4 unknown\n" + TOP
     c, o = G(top + pulled(end=end, rounds=range(4)) + pulled(rounds=range(4, 6), by=2.20462)); assert c and "stop at 15" in o and "17.2 lb" in o
     t = top + pulled(end=end, rounds=range(4), note="slip 7") + re.sub(r"^([^,]*,\d+,[^,]*,[\d.]+),", r"\1 lb,", pulled(rounds=range(4, 6), by=2.20462), flags=re.M) + pulled(more=.1, rounds=range(1), note="again; slip 19")
-    c, o = G(t); f, h = (open(root + "/docs/report/measured/" + n).read() for n in ("FACTS.md", "LOGBOOK_FACTS.html")); assert c == 0 and "that is 7.80 kg" in o and "5 of 12 rounds, go on" in o and "come back in" not in o
+    c, o = G(t); f, h = (open(root + "/docs/report/measured/" + n).read() for n in ("FACTS.md", "LOGBOOK_FACTS.html")); assert c == 0 and "that is 7.80 kg" in o and "6 of 12 rounds, go on" in o and "come back in" not in o
     assert "Written on the form: letters of round 4 unknown" in f and "letters of round 4 unknown" in h and "the cord slipped off" not in f + h and "the whole round was done again" in f and '"other" on the form: the scale went off or the cord slipped' in f
 def test_nobody_turned_the_wheels(root, tmp_path):
     c, o = go(root, give(tmp_path, "s.csv", "\n".join(l for l in beach().splitlines() if "cart turned" not in l) + "\n"), "--day", "2027-01-02"); f = open(root + "/docs/report/measured/FACTS.md").read()

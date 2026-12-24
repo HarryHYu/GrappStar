@@ -1,4 +1,4 @@
-"""The short sand test: one 5 kg cart from the house, wheels LOCKED, FREE and TURNED by a helper with sticks (morning 1, rounds 1 to 6), and one scoop beside the locked cart (morning 2, rounds 7 to 11). 28 pulls. HALF SPEED is for another day, the program still reads it.
+"""The short sand test: one 5 kg cart from the house, wheels LOCKED and TURNED by a helper with sticks (morning 1, rounds 1 to 6), then three pulls with FREE wheels if there is time, and one scoop beside the locked cart (morning 2, rounds 7 to 11). 22 pulls, 25 with FREE. HALF SPEED is for another day, the program still reads it.
 Yes = over 1 in 5 of 6 rounds (in all of them, when only 4 or 5 can be used; the scoop needs its 5) and 1.5 or more in the middle one. No = over 1 in 2 or fewer.
 python sand_short.py                          the prediction (prediction_sand_short.json, written once)
 python sand_short.py sand_short.csv           your numbers against it, printed cart (its wheels are read from ../test_cart/cart.json).  Makes sand_short.png       --selftest
@@ -8,9 +8,10 @@ cart half speed (added 24 Dec 2026): first number = highest up to 4 cm, second =
 cart turned: first number = highest kg in the first 4 cm (0 is allowed), second number empty. The helper's own push from the dry run stands in a line above the table:  # helper_push_kg=0.7
 It is added to every cart turned, because the scale does not see it. Tables without cart turned still work.
 For the cart the first number is the HIGHEST pull and the second the pull AT THE END (40 cm). For the scoop the second number counts."""
-# The printed order in each round, for every sand paper, since 24 December, before any pull: L locked, F free, T turned; S scoop, C cart. It is not drawn on the day: paper slips blew away in both rehearsals.
-# Locked stands before free three times, after it three times. The sticks stay on from round 1 to 2, 3 to 4, 5 to 6.
-ORDER = {1: "LFT", 2: "TFL", 3: "FLT", 4: "TLF", 5: "LFT", 6: "TFL", 7: "SC", 8: "CS", 9: "CS", 10: "SC", 11: "SC"}
+# The printed order in each round, for every sand paper, since 24 December, before any pull: L locked, T turned; S scoop, C cart. It is not drawn on the day: paper slips blew away in both rehearsals.
+# Locked stands first in three rounds of six, and in two of the first four. The sticks stay on all morning. FREE is no part of a round any more: three pulls at the end if there is time (piece "cart free", rounds 1 to 3), a hint for the report.
+# Tables with the older order (L, F, T in every round) are read as before.
+ORDER = {1: "LT", 2: "TL", 3: "TL", 4: "LT", 5: "LT", 6: "TL", 7: "SC", 8: "CS", 9: "CS", 10: "SC", 11: "SC"}
 import csv, json, math, os, statistics as st, sys
 sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), "../anchor_tests")); import number_limits as limits          # what is possible at all, the same for paper, phone and laptop
 H = os.path.dirname(os.path.abspath(__file__)); F = os.path.join(H, "prediction_sand_short.json"); G = 9.81

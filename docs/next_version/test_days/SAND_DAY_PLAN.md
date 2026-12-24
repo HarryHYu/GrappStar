@@ -4,8 +4,8 @@
 
 | | What | Needs |
 |---|---|---|
-| **Morning 1** | Only the cart: locked, free, **turned by the helper**. 6 rounds, **18 pulls**. Turned decides about a machine for a 3 kg rover | the printed cart, or a pram or toy truck with 5 kg, 4 sticks, a helper |
-| Short form of it, with little time. **An adult is there all the same** | locked and free, **12 pulls**. **Lost: the answer about the machine** | no sticks |
+| **Morning 1** | Only the cart: locked, **turned by the helper**. 6 rounds, **12 pulls**. Still time: 3 with free wheels, for the report. Turned decides about a machine for a 3 kg rover | the printed cart, or a pram or toy truck with 5 kg, 4 sticks, a helper |
+| Little time. **An adult is there all the same** | the same, four rounds count, **8 pulls** | the same |
 | **Morning 2** | Scoop, and the locked cart as yardstick in every round: 5 rounds, **10 pulls**. Then the ribs, **5 pairs of short drives**, smooth against ribs. (only Diamond: after 15 January) | cart, scoop, 4 rib rings. One of them not printed? Do the other |
 
 ## The days before
@@ -33,7 +33,7 @@
 
 | Morning 1 | Morning 2 | Student | Helper (an adult) |
 |---|---|---|---|
-| **0:00** | **0:00** | Digs one hole: sand dry 18 cm deep? Marks lanes 40 cm apart, middle to middle: 22 of 1 m (4 spare; fewer fit: turn a used one over again). Morning 2: 8 of 1 m, 6 of 2 m and a loose patch of 1 x 2 m for the ribs. | Searches every lane for glass and wire with the stick. |
+| **0:00** | **0:00** | Digs one hole: sand dry 18 cm deep? Marks lanes 40 cm apart, middle to middle: 16 of 1 m (fewer fit: turn a used one over again). Morning 2: 8 of 1 m, 6 of 2 m and a loose patch of 1 x 2 m for the ribs. | Searches every lane for glass and wire with the stick. |
 | **0:20** | **0:20** | Hangs up the bottle and the half litre: about 2.0 kg. Writes it down. Lays the scale flat, sets it to zero. | Writes date, place, wheels. |
 | **0:30** | **0:30** | **Practice pull with the cart, does not count.** | Films it, plays it: scale, ruler and card can be read? |
 | **0:45** | **0:45** | **Rounds 1 to 3** (morning 2: **7 to 11, then the one or two extra pulls**). The order is printed on the form. **Every film starts with the ruler upright beside a front wheel, 3 seconds.** | **Only between pulls, cord slack:** fills the last hole, loosens the next lane 20 cm deep. |
@@ -42,7 +42,7 @@
 | | **2:10** | **Ribs, 5 pairs** (`RIB_RING.pdf`, part 3). Changes the rings, measures. | Turns the wheels with the sticks. |
 | **3:05** | **3:55** | **One jar of loosened sand, closed, date and place on it.** Counts pins, sticks, coins, rings, screws. Home. Evening: `SAND_EVENING.pdf`. | Films the empty place. A number is missing? Looks at the film. |
 
-**All pins in while you dig,** also for "free": only then pull them out. **Turn the wheels a little faster than you pull:** the whole swing, 10 cm of rim, in 4 cm of way. **Scoop:** the scoop lies straight in line with the cord. Who pulls kneels or walks bent **beside** it, hand 2 m away, at most 15 cm above the ground. Only the pull from 60 to 120 cm counts. It only slides: 0.
+**All pins in while you dig,** also for "free": only then pull them out. **Sticks: 11 o'clock for locked, back to 10 for turned, never pushed while a pin is in.** **Turn the wheels a little faster than you pull:** the whole swing, 10 cm of rim, in 4 cm of way. **Scoop:** the scoop lies straight in line with the cord. Who pulls kneels or walks bent **beside** it, hand 2 m away, at most 15 cm above the ground. Only the pull from 60 to 120 cm counts. It only slides: 0.
 
 ## Stop
 

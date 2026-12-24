@@ -36,6 +36,7 @@ import os
 from typing import Optional, Sequence, Tuple
 
 import numpy as np
+from ..keep import write_json
 
 DEFAULT_HFOV_DEG = 135.0     # Caddx Ant, equidistant guess from the 165 deg diagonal spec: MEASURE (calibrate dart)
 DEFAULT_SIZE = (720, 480)    # NTSC capture
@@ -118,8 +119,7 @@ class DartLens:
     def save(self, path: str) -> None:
         d = os.path.dirname(os.path.abspath(path))
         os.makedirs(d, exist_ok=True)
-        with open(path, "w") as f:
-            json.dump(self.to_dict(), f, indent=1)
+        write_json(path, self.to_dict(), indent=1)
 
     def scaled(self, size: Tuple[int, int]) -> "DartLens":
         """The same lens for another capture size (the K rows scale with the image)."""

@@ -107,7 +107,8 @@ CALCULATED from guesses, nobody has pulled ([four_rounds.py](../../next_version/
 - **The machine does not need more rounds.** The doubt sits in the helper's push, the same in every round.
 - **So the rule is "four count" and no longer "five count",** as before only when the clock, rain or a broken part ended the morning. With four or five rounds all must be over 1. Six stay the goal, because the sixth halves the missed yes for free wheels.
 - **The least work:** no pull was added or taken away, the printed order stays. The first four rounds are already fair: locked comes before free in two of them, after it in two.
-- **Which pull decides nothing about the machine?** FREE. It stays, because "do free wheels help?" and the cart paper need it. Without it the sticks could stay on all morning. That is the better short form for a helper who comes late, but no program reads it yet. **Not done, the parent session decides.**
+- **Which pull decides nothing about the machine?** FREE. **It has left the rounds (decided by the parent session, 24 December, before any pull).** A round is now LOCKED and TURNED, the sticks stay on all morning. Three FREE pulls come at the end if there is time: 58 of 100 mornings get there, 3 when the helper is an hour late. **Lost:** a yes or no to "do free wheels help?", and the outside part of the cart paper, which needs five rounds of it.
+- **Sticks at 11 and at 10.** Found by the helper who checked the cart: with the stick tied along the thick spoke and leaning back, the pins miss their holes, and LOCKED could break a thin spoke. Now the stick is tied to the two thin spokes, pins first.
 - **The cart paper keeps its own rule:** under five rounds no result outside.
 - **Weak point:** the minutes are guesses of three readers, and at 40 % difference between equal pulls the wrong yes with four rounds is 3 of 100.
 

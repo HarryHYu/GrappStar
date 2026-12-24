@@ -37,6 +37,8 @@ WiFi: click the top right corner of the screen, choose your home WiFi.</p>
       ["<b>unable to resolve host</b>", "No internet. WiFi, step 1. Then the same line again."],
       ["<b>cannot verify</b> ... <b>certificate</b>", "The clock is wrong. Wait a few minutes on the WiFi, then again."],
       ["<b>STOP</b> ... <b>Type: mv</b> ...", "An old copy, or own work in it. Type the line it names, then step 2 again. Nothing is lost."],
+      ["<b>the power was off</b> in the middle", "Switch on, Terminal, the line of step 2 again: it repairs what is half written. Your files stay. Then step 3."],
+      ["STOP: <b>the disk is full</b>", "Move old films to a USB stick, then the same line again."],
       ["<b>NO OpenCV</b>, install.sh", f"Type the line it names. Internet on. It takes minutes. Do not switch off. Then {c('sudo reboot')}: the Jetson restarts. Open the Terminal, step 3 again."],
       ["<b>[sudo] password</b>", "The password you log in with. <b>You see nothing while you type,</b> that is normal. Enter."],
       ["<b>Could not get lock</b>", "Ubuntu is updating itself. Wait 10 minutes, the same line again. Do not switch off."],
@@ -46,15 +48,15 @@ WiFi: click the top right corner of the screen, choose your home WiFi.</p>
       ["<b>CAMERA BUSY</b>", "Close the program it names."],
       ["the picture of another camera", f"Put {c('--camera 1')} behind demo (or 0, 2). It looks for the right number by itself, also video1."],
       ["always <b>CANNOT TELL</b>", "The line below says why. Lamp on, lens clean, more cloth, not a plain one."],
-      ["a thin blue line flickers at the top of the monitor", "We do not know why. Is it there before you start our programs? Then they are not the cause. Push the monitor cable in at both ends, try another cable or monitor. You can read everything? Go on."],
-      ["a hot day, or <b>the chip is hot</b>", "Step 3 shows its degrees. Up to 85 is fine. At 99 it makes itself slower, at 104 it switches off (the maker's numbers). Fan free, out of the sun, no room over 35 °C."],
+      ["a thin blue line flickers", "We do not know why. Monitor cable in at both ends, or another cable. You can read everything? Go on."],
+      ["a hot day, or <b>the chip is hot</b>", "Step 3 shows its degrees. Up to 85 is fine, at 104 it switches off (the maker's numbers). Fan free, out of the sun."],
       ["<b>something else</b>, or the same three times", "Photo of the screen for whoever helps you. Enough for today."])}
 <p class="stop"><b>Finished:</b> STUCK and MOVING have both come. Next: evening A of the electronics evenings, step 3, the same demo with a table to fill in. Tried with a film on another computer, not on your Jetson.</p>"""
 
 
 def build():
     page = (f'<!DOCTYPE html><html lang="en"><meta charset="utf-8"><title>The Jetson: the first ten minutes</title><style>{CSS}.wide{{height:24mm!important}}td{{padding:.4mm 1.4mm}}</style>'
-            f'<body><section class="page" style="--f:9.1pt;--g:1.2mm;--p:12mm">{PAGE}<div class="foot"><span>The Jetson: the first ten minutes</span><span>docs/build/make_jetson_first.py</span></div></section></body></html>')
+            f'<body><section class="page" style="--f:8.9pt;--g:1.2mm;--p:12mm">{PAGE}<div class="foot"><span>The Jetson: the first ten minutes</span><span>docs/build/make_jetson_first.py</span></div></section></body></html>')
     assert "\u2014" not in page and "\u2013" not in page
     js = """const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();const p=await b.newPage();await p.goto('file://'+process.argv[2]);
 const o=await p.evaluate(()=>{const s=document.querySelector('.page'),k=[...s.children].filter(e=>e.className!='foot');return [Math.round((s.querySelector('.foot').getBoundingClientRect().top-Math.max(...k.map(e=>e.getBoundingClientRect().bottom)))*25.4/96),Math.max(...[...s.querySelectorAll('pre')].map(e=>e.scrollWidth-e.clientWidth))]});

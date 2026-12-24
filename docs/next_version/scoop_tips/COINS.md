@@ -11,7 +11,7 @@
 3. Tape over them, flat and tight. **No tape and no coin at the two front edges.**
 4. The 10 g near the nose and the 5 g on each side of the line end stay.
 5. **Lay the scoop straight in line with the cord, and keep your hand low: 2 m away, not more than 15 cm above the ground.** Pulled 10 degrees sideways or 15 degrees upwards it falls under 70 of 100 ([the attack on this page](COINS_ATTACK.md)).
-6. **It leans back when you let go.** One finger on top of the line end, never in a loop. With the other hand draw the cord slowly 10 cm, half a metre in front of the scoop. Now it stays down: walk to the end of the cord and pull (page FALL_BACK in the folder scoop_grains).
+6. **It leans back when you let go.** One finger on top of the line end, never in a loop. With the other hand draw the cord slowly 10 cm, half a metre in front of the scoop. Now it stays down: walk to the end of the cord and pull ([FALL_BACK](../scoop_grains/FALL_BACK.md)).
 
 ## Why no new print
 

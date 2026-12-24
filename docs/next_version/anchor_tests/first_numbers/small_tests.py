@@ -17,7 +17,7 @@ RULES = dict(
     drops_dead=(SCOOP, "5 or fewer: dead."), drops_ten=(SCOOP, "6 or 7: ten more drops, and 15 of all 20 must be a yes. Fewer: dead."), drops_eight=(SCOOP, "8 or more: passed."), drops_ok=(SCOOP, "8 of 10 bite? Then: middle_scoop_sharp_PLA.3mf"), pulls_dead=(SCOOP, "Under 4.3 kg on average: dead"),
     sand_free=(SAND, "over 1 in at least 5 of 6 rounds and 1.5 or more in the middle one"), sand_freeno=(SAND, "Over 1 in 2 rounds or fewer = it does not help, and we were wrong."), sand_slow=(SAND, "Yes = wheels that a motor turns slowly come out easier than wheels that only roll."), sand_scoop=(SAND, "yes = over 1 in all 5 and 1.5 or more in the middle one"), sand_half=(SAND, "over 1 in all 5 and 1.5 or more in the middle one = the wheels must run faster than the line comes in."), sand_turn=(SAND, "Between 2.1 and 2.9 it is too close to call."),
     ribs_yes=(RIBS, "We expect ribs farther in 5 of 5. If so, they help this cart."), ribs_no=(RIBS, "Not farther: we were wrong."), ribs_easy=(RIBS, "too easy, let the cart drag a full half litre bottle and start again."),
-    bites_a=(DIGS, "This is a strong yes. Fewer: do B."), bites_b=(DIGS, "It bites, it only does not land well. Fewer: do C."), bites_c=(DIGS, "you may print the big one, but it is a weak yes."), bites_no=(DIGS, "Fewer: do not print it."),
+    bites_b=(DIGS, "**B: 8 or more: print the big one,**"), bites_no=(DIGS, "Fewer: do not print it."),
     winch=(WINCH, "It works when it comes out (40 cm) in 4 of 5 tries and the anchor slipped less than 10 cm."))
 class Bad(Exception): pass
 def one(name, sentence, *rules, notes=()): return dict(test=name, sentence=sentence, rules=[f"{os.path.basename(RULES[r][0])}: \"{RULES[r][1]}\"" for r in rules], notes=list(notes))
@@ -115,18 +115,16 @@ def ribs(a):
     if a["verdict"] == "wrong": return one(name, f"With ribs the cart came farther in only {k} of {n} pairs: we were wrong.", "ribs_no", notes=notes)
     return one(name, f"With ribs the cart came farther in {k} of {n} pairs, not in all: the sheet has no rule for that, tell the chat.", "ribs_yes", notes=notes)
 def bites(a):
-    """the small scoop, does it bite: line A (dropped) decides, then B (by hand), then C (by hand, with coins). A line is over at 8 bitten (more tries cannot undo it) or at 3 misses (8 of 10 cannot be reached). The verdict is the one of testkit/analyse.py"""
-    L = {q["start"]: q for q in a["lines"]}; name = f"Does the small scoop bite, {a['material']}"; way = dict(air30="dropped from 30 cm", hand="set down by hand", coins="set down by hand with 8 g of coins", coins30="dropped from 30 cm with the coins", air100="dropped from 1 m"); before = dict(hand="air30", coins="hand"); R = dict(air30="bites_a", hand="bites_b", coins="bites_c")[a["row"]]
+    """the small scoop, does it bite: only line B (by hand) decides, A (dropped) and C (by hand, with coins) are for fun. A line is over at 8 bitten (more tries cannot undo it) or at 3 misses (8 of 10 cannot be reached). The verdict is the one of testkit/analyse.py"""
+    L = {q["start"]: q for q in a["lines"]}; name = f"Does the small scoop bite, {a['material']}"; way = dict(air30="dropped from 30 cm", hand="set down by hand", coins="set down by hand with 8 g of coins", coins30="dropped from 30 cm with the coins", air100="dropped from 1 m")
     of = lambda k: (L[k]["yes"], min(L[k]["n"], 10)); miss = lambda k: (lambda y, n: "1 miss" if n - y == 1 else f"{n - y} misses")(*of(k)); so_far = lambda k: "{} of {}".format(*of(k)) + (" so far, that is enough" if of(k)[1] < 10 else "")
     notes = ["Bitten: " + ", ".join(f"{way[k]} {of(k)[0]} of {of(k)[1]}" for k in way if k in L) + "."] + (["The drops from 1 m decide nothing."] if "air100" in L else []) + ({"yes": ["Weight stops the tipping: the big one gets 120 g of coins, flat on top of the blade, half on each side of the arm."], "no": ["Weight alone does not stop the tipping."]}.get(a.get("tips"), []))
     if a["next"] == "few":
-        k = a["row"]; r = dict(air30="bites_a", hand="bites_a", coins="bites_b")[k]
+        k = "hand"; r = "bites_b"
         if k in L: return one(name, f"Not decided: {way[k]}, {of(k)[0]} bitten, {miss(k)}. Go on until 8 bites or 3 misses.", r, notes=notes)
-        return one(name, "Not decided: " + (f"{miss(before[k])}, 8 of 10 cannot be reached. Now" if before.get(k) in L else "first") + f" up to ten tries, {way[k]}.", r, notes=notes)
-    if a["next"] == "strong": return one(name, f"Dropped it bit in {so_far('air30')}: a strong yes, print the big scoop.", R, notes=notes)
-    if a["next"] == "lies": return one(name, f"Set down by hand it bit in {so_far('hand')}: it bites, it only does not land well. Print the big scoop.", R, notes=notes)
-    if a["next"] == "weak": return one(name, f"With coins it bit in {so_far('coins')}: a weak yes, you may print the big scoop.", R, notes=notes)
-    return one(name, f"Also with coins {miss('coins')}, 8 of 10 cannot be reached: do not print the big scoop.", "bites_no", notes=notes)
+        return one(name, f"Not decided: up to ten tries are missing, {way[k]}. Only this line decides.", r, notes=notes)
+    if a["next"] == "strong": return one(name, f"Set down by hand it bit in {so_far('hand')}: yes, print the big scoop.", "bites_b", notes=notes)
+    return one(name, f"Set down by hand {miss('hand')}, 8 of 10 cannot be reached: do not print the big scoop.", "bites_no", notes=notes)
 def kit_guesses(R):
     """S8 and S9 of the phone page for the list of guesses: {id: (value, tries)}. Only whole tests: five pairs, ten tries. A line that stopped early at 8 bites or 3 misses has no "of 10", so it is not compared"""
     a, o = R.get("S8", {}), {}

@@ -519,7 +519,7 @@ function doS8(rows) {
   const S = P.SMALL, g = use(rows), five = wholeRounds(g, rows, "way_cm").slice(0, S.rib_n), n = five.length, wins = five.filter(p => p.ribs > p.smooth).length, side = k => ({ size: n ? size(five.map(p => p[k])) : null, guess: firstGuess(g.filter(q => q.wheels === k)) }), smooth = side("smooth"), ribs = side("ribs");
   return { n, wins, date: g.length ? dates(g) : "", smooth, ribs, verdict: n < S.rib_sign ? "few" : Math.min(smooth.size.median, ribs.size.median) >= S.rib_easy_cm ? "easy" : n < S.rib_n ? "few" : wins === n ? "helps" : 2 * wins <= n ? "wrong" : "open" };
 }
-/* does the small scoop bite? Line A decides, then B, then C. A line is over at 8 bitten (more tries cannot undo it) or at 3 misses (8 of 10 cannot be reached) */
+/* does the small scoop bite? Only line B, laid down by hand, decides. A, C and E are for fun. A line is over at 8 bitten (more tries cannot undo it) or at 3 misses (8 of 10 cannot be reached) */
 function biteWords(start, yes, no) {
   const n = yes + no, goal = P.SMALL.bite_pass, ten = P.SMALL.bite_n;
   if (start === "air100" || n >= ten && yes >= goal) return yes + " of " + n + " bitten";
@@ -531,8 +531,7 @@ function doS9(rows) {
   const S = P.SMALL;
   return groups(use(rows), "material").map(([[mat], g]) => {
     const L = {}; groups(g, "start").forEach(([[k], h]) => { h = h.slice().sort((a, b) => (a.nr || 0) - (b.nr || 0)); const ten = h.slice(0, S.bite_n), yes = ten.filter(q => q.bite === "yes").length, no = ten.length - yes; L[k] = { start: k, n: h.length, yes, no, over: yes >= S.bite_pass || no > S.bite_n - S.bite_pass, say: biteWords(k, yes, no), upside: ten.filter(q => q.bite === "upside").length, guess: firstGuess(h) }; });
-    let next = "few", row = "air30";
-    for (const [k, yes] of [["air30", "strong"], ["hand", "lies"], ["coins", "weak"]]) { row = k; if (!L[k] || !L[k].over) { next = "few"; break; } next = L[k].yes >= S.bite_pass ? yes : "no"; if (next !== "no") break; }
+    const row = "hand", next = L.hand && L.hand.over ? (L.hand.yes >= S.bite_pass ? "strong" : "no") : "few";
     const e = L.coins30;                                                             /* line E, dropped with the coins: does weight stop the tipping? */
     return { material: mat, date: dates(g), lines: Object.keys(L).sort().map(k => L[k]), next, row, tips: e && e.over ? (e.yes >= S.bite_pass ? "yes" : "no") : "" };
   });

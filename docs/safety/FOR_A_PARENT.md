@@ -8,7 +8,7 @@
 
 1. **Show a spot** without pipes or cables. The first test, 20 minutes by hand (all twelve tries: 1 to 2 hours): a printed drill is turned 5 cm deep into the soil. No spot? A bucket of soil.
 2. **Pipes and cables:** send a request at byda.com.au **today, 24 December**: Monday 28 is a public holiday, the plans take some days, and nothing goes deeper than 5 cm before. Until they are there: the drill 5 cm at most, all else in a bucket of soil, and the garden waits.
-3. **Read the letter to the police** (folder `docs/student/1_NOW_the_first_three_days`, file `08_For_an_adult_letter_to_the_police`). It asks if such a launcher is allowed and if its parts may be kept. You sign it. Unsure? Ask a lawyer first. Fill in the letter to the police and send it. This week is soon enough.
+3. **Read the letter to the police** (folder `docs/student/1_NOW_the_first_three_days`, file `08_For_an_adult_letter_to_the_police`). It asks if such a launcher is allowed and if its parts may be kept. First ask a lawyer or a free legal line, then sign and send it. No hurry.
 
 ## When an adult is needed (any adult who has read this). If a day moves: the calendar page
 

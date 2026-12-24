@@ -178,7 +178,7 @@ ASK = dict(
     sand1=dict(q="Page 12, turned wheels: how many kilos, with the helper's push added?", look="The middle one of the six TURNED boxes, plus the helper's push on top of the page. The cart weighs 5 kg.", src=[(SD, "The middle one of six (the two in the middle, halved)")], a=[
         dict(k="none", t="Short form: nobody turned the wheels", say=["That is fine, and nothing falls away. Only the question if a machine is possible stays open."], src=[(TH, "Then the question about the machine stays open")]),
         dict(k="under", t="Under 2.1 kg", say=["Under half the weight of the cart: a machine for a 3 kg rover is still possible. The scoop morning counts."], src=[(SD, "the door to a machine for a 3 kg rover stays open")]),
-        dict(k="near", t="2.1 to 2.9 kg", say=["Too close to call. Nothing falls away. Send all numbers."], src=[(TH, "2.1 to 2.9: too close to call, that is the answer.")]),
+        dict(k="near", t="2.1 to 2.9 kg", say=["Too close to call. Nothing falls away. Send all numbers."], src=[(TH, "2.1 to 2.9: too close to call.")]),
         dict(k="over", t="More than 2.9 kg", scoop=0, say=["More than half the weight of the cart. Then we build no scoop machine for a 3 kg rover, also when the scoop holds well. <b>So the scoop falls away: no big scoop, no scoop morning.</b> You found that out before hours of printing.", "One short test stays, after 15 January, if you like: do rings of ribs help the wheels?"], src=[(WR, "If both are over the door: \"no machine\", stop.")]),
         dict(k="few", t="Fewer than 5 full rounds", say=["No answer yet, and nothing falls away. Send what you have."], src=[(SD, "Fewer than 5: no answer.")])]))
 # the second sand morning when the scoop has fallen away

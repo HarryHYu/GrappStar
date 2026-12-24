@@ -240,7 +240,7 @@ One program runs in the launcher, one in the dart, one on a small computer on th
 | The same against a second model of the machine, with sticking contacts, power cuts and swapped wires | no shot nobody ordered in 2,440 draws, before the repair 112 in 610 |
 | Dart program 4.8 | more than 400 checks, all pass |
 | Rover program | more than 700 tests, all pass |
-| Whole missions with all three (launcher 3.0.8, dart 4.9) | 23 of 23 |
+| Whole missions with all three (launcher 3.0.8, dart 5.0) | 23 of 23 |
 
 The same tool wrote programs and tests. When the program was told the wrong number of springs, 2 of 300 simulated launchers let go during the draw. So nobody may stand in front, whatever the program says. **No present version has ever run on a real board, and no motor has been moved by one.** The picture program was tried on real recordings of another robot, and mostly warned too late or never (section 1).
 

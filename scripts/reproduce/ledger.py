@@ -177,7 +177,7 @@ def claims(F):
         q = [m for m in log("systest/harness.py", r"=== \w+: (PASS|FAIL)")]
         if len(q) < 23 or not all(q):
             raise NotRun("the missions")
-        return [f"(launcher 3.0.8, dart 4.9) | {sum(m[-1] == 'PASS' for m in q)} of {len(q)} |", f"{sum(m[-1] == 'PASS' for m in q)} of {len(q)} in software"]
+        return [f"(launcher 3.0.8, dart 5.0) | {sum(m[-1] == 'PASS' for m in q)} of {len(q)} |", f"{sum(m[-1] == 'PASS' for m in q)} of {len(q)} in software"]
 
     def slopes():
         n = [[int(x) for x in m] for m in re.findall(r"^(?:DIFFERS )?v48_(?:slope|thrown)_\w+?_(?:10|12|15)_\d+: (\d+) of (\d+)", F.text("scripts_reproduce_landings.py_*_4.printed"), re.M)]

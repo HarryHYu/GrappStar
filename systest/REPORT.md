@@ -1,10 +1,13 @@
 # System test report (24 Dec 2026)
 
-## Dart program 4.9 against 4.7
+## Dart programs 5.0 and 4.9 against 4.7
+
+**5.0 (its new switch "leg out in front" is off): 23 of 23, and all missions went as with 4.9**, apart from the chance in `dart_drags20` below. With the switch on
+no whole mission was run here. The table [results/COMPARED.md](results/COMPARED.md) is 4.7 against 5.0. What follows was found with 4.9.
 
 Both ran on 24 December on one computer, each with the launcher's and rover's program of its own day: the rover's program of today refuses a
 full pull with an older dart, so the two must be loaded together. **23 of 23 passed with 4.9, twice, and 23 of 23 with 4.7. No mission became worse.**
-The table is [results/COMPARED.md](results/COMPARED.md). All of it is simulated. Where they differ, and why, read from the logs:
+All of it is simulated. Where they differ, and why, read from the logs:
 
 | Mission | Different | Why | Real or chance |
 |---|---|---|---|

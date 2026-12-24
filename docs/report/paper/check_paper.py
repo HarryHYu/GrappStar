@@ -15,7 +15,7 @@ def say():
     W, CAS, SOIL, GROUND = "docs/next_version/wheel_test/WHEEL_TEST.md", "docs/next_version/who_gets_stuck/CASES.md", "kedge/soil/SOIL_CHECK.md", "docs/next_version/which_ground/WHICH_GROUND.md"
     n = g(CAS, r"# Who has the problem\? (\d+) robots"); loose, hard, mud = g(CAS, r"loose soil . (\d+) ."), g(CAS, r"hard things: [^|]*. (\d+) ."), g(CAS, r"mud or soft wet soil . (\d+) .")
     loam, sand = (g(SOIL, rf"\| {k} \| \*\*(\d+) N\*\* \| (\d+) to (\d+) N") for k in ("Settled moist loam", "Dry sand")); lo, hi = g(GROUND, r"(0\.84) to (0\.97) times")
-    typed = g("docs/report/GrappStar_Report.md", r"The dart holds (\d+) N in loam and 17 N in dry sand[^|]*\|[^|]*\| somebody had typed (\d+) N")
+    typed = g("docs/report/GrappStar_Report.md", r"The dart holds (\d+) N in loam and 17 N in dry sand[^|]*\|[^|]*\| (\d+) N")
     pts = [r for r in csv.DictReader(open(os.path.join(H, "anchors_table.csv"), encoding="utf-8")) if r["state"] == "measured"]; names = {r["name"].split(",")[0] if r["name"].startswith("Tent stake") else r["name"] for r in pts}
     row = lambda q: next(r for r in pts if r["name"].startswith(q)); st, pl = row("Tent stake, loam"), row("Thrown plough")
     a = [g(W, rf"\| {k} \| (\d\.\d+ \([^)]*\))[^|]*\| (\d\.\d+ \([^)]*\))") for k in ("Blocked", "Turning freely", "Blocked divided by turning")]

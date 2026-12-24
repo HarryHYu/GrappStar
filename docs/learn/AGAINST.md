@@ -19,8 +19,8 @@ Read this page before a judge says it. **Every number of ours is calculated, not
 | lift it by hand | 10 % of a task's points at the Australian contest | nobody may or can walk there |
 | a plank under the wheels | cheap, no battery | needs a person or an arm |
 | a rope tied to a tree before you go in | no throw, no doubt about the soil | no tree, and you must plan it |
-| a rover that moves like an inchworm | measured by a NASA team: pulls 37 % of its weight, rolling 27 % | the rover must be able to stretch |
-| a thrown plough (2025) | 0.8 kg, measured, works | won only 2 degrees of slope; firm soil is unknown |
+| a rover that moves like an inchworm | [measured by a NASA team](https://ntrs.nasa.gov/citations/20150000897): pulls 37 % of its weight, rolling 27 % | the rover must be able to stretch |
+| [a thrown plough (2025)](https://doi.org/10.1109/ICRA55743.2025.11128100) | 0.8 kg, built, tested on a rover | won only 2 degrees of slope; firm soil is unknown |
 
 ## What is left
 

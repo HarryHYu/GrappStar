@@ -20,13 +20,13 @@
 
 | Ground | Push | Try 1, mm | Try 2, mm | Try 3, mm | We expect |
 |---|---|---|---|---|---|
-| **Ordinary ground** | 150 g | <small>10:&emsp;&emsp;&ensp;20:&emsp;&emsp;&ensp;40:&emsp;&emsp;&ensp;</small> | <small>10:&emsp;&emsp;&ensp;20:&emsp;&emsp;&ensp;40:&emsp;&emsp;&ensp;</small> | <small>10:&emsp;&emsp;&ensp;20:&emsp;&emsp;&ensp;40:&emsp;&emsp;&ensp;</small> | 0 to 2 of 3 |
+| **Ordinary ground** | 150 g | <small>10:&emsp;&emsp;&ensp;20:&emsp;&emsp;&ensp;40:&emsp;&emsp;&ensp;</small> | <small>10:&emsp;&emsp;&ensp;20:&emsp;&emsp;&ensp;40:&emsp;&emsp;&ensp;</small> | <small>10:&emsp;&emsp;&ensp;20:&emsp;&emsp;&ensp;40:&emsp;&emsp;&ensp;</small> | 0 to 3 of 3 |
 |  | 150 g, **WRONG way** | <small>10:&emsp;&emsp;&ensp;20:&emsp;&emsp;&ensp;40:&emsp;&emsp;&ensp;</small> | <small>10:&emsp;&emsp;&ensp;20:&emsp;&emsp;&ensp;40:&emsp;&emsp;&ensp;</small> | <small>10:&emsp;&emsp;&ensp;20:&emsp;&emsp;&ensp;40:&emsp;&emsp;&ensp;</small> | 0 of 3 |
-|  | 1 kg | <small>10:&emsp;&emsp;&ensp;20:&emsp;&emsp;&ensp;40:&emsp;&emsp;&ensp;</small> | <small>10:&emsp;&emsp;&ensp;20:&emsp;&emsp;&ensp;40:&emsp;&emsp;&ensp;</small> | <small>10:&emsp;&emsp;&ensp;20:&emsp;&emsp;&ensp;40:&emsp;&emsp;&ensp;</small> | 0 to 3 of 3 |
-|  | 150 g, **flat, 20°** | <small>10:&emsp;&emsp;&ensp;20:&emsp;&emsp;&ensp;40:&emsp;&emsp;&ensp;</small> | <small>10:&emsp;&emsp;&ensp;20:&emsp;&emsp;&ensp;40:&emsp;&emsp;&ensp;</small> | <small>10:&emsp;&emsp;&ensp;20:&emsp;&emsp;&ensp;40:&emsp;&emsp;&ensp;</small> | 0 to 2 of 3 |
+|  | 1 kg | <small>10:&emsp;&emsp;&ensp;20:&emsp;&emsp;&ensp;40:&emsp;&emsp;&ensp;</small> | <small>10:&emsp;&emsp;&ensp;20:&emsp;&emsp;&ensp;40:&emsp;&emsp;&ensp;</small> | <small>10:&emsp;&emsp;&ensp;20:&emsp;&emsp;&ensp;40:&emsp;&emsp;&ensp;</small> | 2 to 3 of 3 |
+|  | 150 g, **flat, 20°** | <small>10:&emsp;&emsp;&ensp;20:&emsp;&emsp;&ensp;40:&emsp;&emsp;&ensp;</small> | <small>10:&emsp;&emsp;&ensp;20:&emsp;&emsp;&ensp;40:&emsp;&emsp;&ensp;</small> | <small>10:&emsp;&emsp;&ensp;20:&emsp;&emsp;&ensp;40:&emsp;&emsp;&ensp;</small> | 0 to 3 of 3 |
 | **Bed,** just dug | 150 g | <small>10:&emsp;&emsp;&ensp;20:&emsp;&emsp;&ensp;40:&emsp;&emsp;&ensp;</small> | <small>10:&emsp;&emsp;&ensp;20:&emsp;&emsp;&ensp;40:&emsp;&emsp;&ensp;</small> | <small>10:&emsp;&emsp;&ensp;20:&emsp;&emsp;&ensp;40:&emsp;&emsp;&ensp;</small> | 0 to 3 of 3 |
-|  | 300 g | <small>10:&emsp;&emsp;&ensp;20:&emsp;&emsp;&ensp;40:&emsp;&emsp;&ensp;</small> | <small>10:&emsp;&emsp;&ensp;20:&emsp;&emsp;&ensp;40:&emsp;&emsp;&ensp;</small> | <small>10:&emsp;&emsp;&ensp;20:&emsp;&emsp;&ensp;40:&emsp;&emsp;&ensp;</small> | 0 to 3 of 3 |
-|  | 1 kg | <small>10:&emsp;&emsp;&ensp;20:&emsp;&emsp;&ensp;40:&emsp;&emsp;&ensp;</small> | <small>10:&emsp;&emsp;&ensp;20:&emsp;&emsp;&ensp;40:&emsp;&emsp;&ensp;</small> | <small>10:&emsp;&emsp;&ensp;20:&emsp;&emsp;&ensp;40:&emsp;&emsp;&ensp;</small> | 1 to 3 of 3 |
+|  | 300 g | <small>10:&emsp;&emsp;&ensp;20:&emsp;&emsp;&ensp;40:&emsp;&emsp;&ensp;</small> | <small>10:&emsp;&emsp;&ensp;20:&emsp;&emsp;&ensp;40:&emsp;&emsp;&ensp;</small> | <small>10:&emsp;&emsp;&ensp;20:&emsp;&emsp;&ensp;40:&emsp;&emsp;&ensp;</small> | 2 to 3 of 3 |
+|  | 1 kg | <small>10:&emsp;&emsp;&ensp;20:&emsp;&emsp;&ensp;40:&emsp;&emsp;&ensp;</small> | <small>10:&emsp;&emsp;&ensp;20:&emsp;&emsp;&ensp;40:&emsp;&emsp;&ensp;</small> | <small>10:&emsp;&emsp;&ensp;20:&emsp;&emsp;&ensp;40:&emsp;&emsp;&ensp;</small> | 2 to 3 of 3 |
 |  | 150 g, **flat, 20°** | <small>10:&emsp;&emsp;&ensp;20:&emsp;&emsp;&ensp;40:&emsp;&emsp;&ensp;</small> | <small>10:&emsp;&emsp;&ensp;20:&emsp;&emsp;&ensp;40:&emsp;&emsp;&ensp;</small> | <small>10:&emsp;&emsp;&ensp;20:&emsp;&emsp;&ensp;40:&emsp;&emsp;&ensp;</small> | 0 to 3 of 3 |
 
 10, 20, 40 are the turns. "Ordinary ground" = not dug, no thick grass. Date, moist or dry: ____________ Dents: ____ Point broken? ____
@@ -36,7 +36,7 @@
 - **Mostly yes at 150 g:** the drills can get in. **A yes counts only if the right way got 1 cm deeper than the wrong way.** Else your hand pushed it in, not the thread. (Dry sand: both go in.)
 - **Bed, yes only at 300 g:** a gamble. **Only at 1 kg:** the push is missing. **No even at 1 kg:** this tip does not work in this soil.
 
-**Careful:** the point is sharp, keep the other hand out of its way. Never push harder than 1 kg. Not where cables or pipes lie. Stone hit? Do that try again. *Expected: both teams' range, calculated. To sign before you start: `expect/EXPECT.pdf`.*
+**Careful:** the point is sharp, keep the other hand out of its way. Never push harder than 1 kg. Not where cables or pipes lie. Stone hit? Do that try again. *Expected: calculated. One garden is mostly all yes or all no. To sign before you start: `expect/EXPECT.pdf`.*
 
 <div class="pb"></div>
 
@@ -66,7 +66,7 @@
 
 - **Step 2, the push.** Put bottle, rod and drill **together** on the scale and add water until it shows the number in the column "Scale". For 1 kg fill the bottle with wet sand.
 - **Step 3, the try.** Set the stand down and let the point touch the ground. Read the number at the edge of the tube: that is your start (0 when 1 cm of the drill's thick end still shows). One hand holds the stand down by the TUBE, never on a leg: a leg breaks at about 1.5 kg (calculated). Two fingers of the other hand turn **at the cap**, without pushing. Read again after 10, 20 and 40 turns and take off the start.
-- **Leaning 45 degrees:** push the pencil through the side hole until **12.7 cm** stick out. Screw it fast with the second M3 x 8, gently. Tip the stand over onto two feet and the pencil. Here the start is about **20**, not 0. Stop when the scale reads 70 (5 cm deep). Not with 1 kg: it would fall over.
+- **Leaning 45 degrees:** push the pencil through the side hole until **12.7 cm** stick out. Screw it fast with the second M3 x 8, gently. Tip the stand over onto two feet and the pencil. Here the start is about **20**, not 0. Stop when the number on the blue rod is 70 (5 cm deep). Not with 1 kg: it would fall over.
 
 | Ground | Stand | Scale | Push | Try 1, mm | Try 2, mm | Try 3, mm |
 |---|---|---|---|---|---|---|
@@ -86,4 +86,4 @@ YES and NO mean the same as on page 1. Write the numbers as you read them, take 
 
 **The last line, "Long turn", asks if patience helps:** go on to 90 turns. 5 mm or more deeper between turn 40 and 90: the dart should simply drill longer. No change: it needs more push. *Written before any try: past 2 cm in 21 % of tries after 40 turns and 28 % after 90 (first team), or in 63 % and 69 % (second team). Corrected twice before any try; the first version said 0 and 0, or 62 and 76 %.*
 
-**Good to know.** The drill can still wobble about 2 degrees in the tube. Leaning, rubbing in the tube takes up to 6 % of the push. The dart itself starts even flatter, at about 20 degrees: the guide cannot do that, so keep the "flat" lines of page 1.
+**Good to know.** The drill can still wobble about 2 degrees in the tube. Leaning, rubbing in the tube takes up to 6 % of the push. The dart itself starts even flatter, at about 20 to 24 degrees: the guide cannot do that, so keep the "flat" lines of page 1.

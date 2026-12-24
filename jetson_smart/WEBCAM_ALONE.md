@@ -35,7 +35,7 @@ It compares **now** (0.8 s) with **just before** (10 s): how far does the rover 
 
 - **Why not sooner:** a loss must first be seen. If everything is over in 3 s, nobody can warn 2 s ahead without crying at every bump. More sensitive settings gave half a second more and about five times as many false alarms on rough ground.
 - **The centimetres are few,** because the rover is already slow by then: 12 cm, not 40.
-- **How fast our rover digs in, nobody knows.** That decides everything. Film it: `FILM_IT.md`.
+- **How fast our rover digs in, nobody knows.** That decides everything. **Measure it in 30 minutes with one wheel in a tin of salt: `DIG_IN.md`.** With a toy car on sand: `FILM_IT.md`.
 - With a wheel sensor the warning comes no sooner. A tilt sensor was not tried.
 
 **False alarms in normal driving:**

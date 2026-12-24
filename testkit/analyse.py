@@ -74,7 +74,7 @@ LONG_MM = 1200.0                                                    # 60 cm to d
 SMALL = dict(cup=dict(scoop=(160, 90, 220), plough=(155, 80, 210), plate=(240, 120, 480), block=(30, 20, 45), small=(65, 35, 120), flat=(110, 70, 150)),
              grains=dict(salt=1.0, sand=1.2, sugar=0.77, rice=0.8), slide=dict(scoop=25, plough=25, flat=25, small=9), dig=dict(scoop=60, plough=60, flat=60, small=22),
              g_per_kg=30.0, few=3, plough_over=1.3, cubed=(1.9, 2.0, 3.2), cup_stop_g=1000,
-             bite={"bed|150|45": (0, 3), "bed|300|45": (0, 3), "bed|1000|45": (1, 3), "bed|150|20": (0, 3), "ordinary|150|45": (0, 2), "ordinary|300|45": (0, 3), "ordinary|1000|45": (0, 3), "ordinary|150|20": (0, 2)},
+             bite={"bed|150|45": (0, 3), "bed|300|45": (2, 3), "bed|1000|45": (2, 3), "bed|150|20": (0, 3), "ordinary|150|45": (0, 3), "ordinary|300|45": (0, 3), "ordinary|1000|45": (2, 3), "ordinary|150|20": (0, 3)},
              bite_yes_mm=20, bite_no_mm=10, bite_share=0.66, again_n=10, again_share=0.5,
              screw=dict(short=(1, 10), long=None), screw_hold_kg=2.5, screw_stop_kg=dict(short=5, long=3), screw_depth_cm=(4, 10),
              # the hand winch and the stuck cart, highest pull in kg: best, low, high (docs/next_version/winch_rescue/WINCH_RESCUE.pdf). floor: a guess

@@ -1,0 +1,82 @@
+{
+"TODAY|settled loam|first": [
+29,
+63,
+96
+],
+"TODAY|settled loam|second": [
+50,
+84,
+99
+],
+"TODAY|dug bed|first": [
+72,
+91,
+100
+],
+"TODAY|dug bed|second": [
+93,
+99,
+100
+],
+"THIN|settled loam|first": [
+47,
+79,
+100
+],
+"THIN|settled loam|second": [
+72,
+95,
+100
+],
+"THIN|dug bed|first": [
+84,
+98,
+100
+],
+"THIN|dug bed|second": [
+98,
+99,
+100
+],
+"LIPS|settled loam|first": [
+12,
+71,
+100
+],
+"LIPS|settled loam|second": [
+34,
+79,
+100
+],
+"LIPS|dug bed|first": [
+81,
+96,
+100
+],
+"LIPS|dug bed|second": [
+89,
+98,
+100
+],
+"WIRE|settled loam|first": [
+45,
+79,
+100
+],
+"WIRE|settled loam|second": [
+80,
+98,
+100
+],
+"WIRE|dug bed|first": [
+84,
+98,
+100
+],
+"WIRE|dug bed|second": [
+99,
+100,
+100
+]
+}

@@ -60,6 +60,7 @@ jobs:
       - run: node testkit/tests/enter_page_test.js
         if: ${{ !cancelled() }}      # also when a step before it is red
       - run: node testkit/tests/small_tests_test.js
+      - run: node testkit/tests/kill_test.js
         if: ${{ !cancelled() }}
       - run: node docs/learn/practice/browser_test.js
         if: ${{ !cancelled() }}

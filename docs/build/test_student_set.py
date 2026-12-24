@@ -286,7 +286,7 @@ def test_sheet_numbers_on_today_and_the_covers():
     top = {f[0]: f[3] for s in MS.SETS for f in s["files"] if len(f) > 3}
     card, bat, emer = n("1", "Small_tests_card_read_before_you_pull"), n("4", "Battery_card"), n("4", "Emergency_card")
     says = [(t, [f"First read sheet {card}, the safety card, and sign sheet {n('1', 'Sign_this_before_the_drill_test')}.", f"Sheets {n('1', 'Does_one_drill_bite')} and {n('1', 'Pull_it_before_you_take_it_out')}.", f"(sheet {n('1', 'Print_this_first')})", f"sheet {n('1', 'Small_screw_for_a_free_hour')}, is for a free hour",
-                 f"sheets {n('1', 'For_a_parent')} and {n('1', 'For_an_adult_letter_to_the_police')}.", "The launcher waits: envelope 3", "Envelope 2 says how it goes on"]),
+                 f"sheets {n('1', 'For_a_parent')} and {n('1', 'For_an_adult_letter_to_the_police')}.", "The launcher waits: " + MS.where("3"), "Your plan: " + MS.where("2")]),
             (c["1"], [f"Today: sheets 2 to {n('1', 'Photos_of_the_wiper_motor')}.", f"sheets {n('1', 'For_a_parent')} and {n('1', 'For_an_adult_letter_to_the_police')}."]),
             (c["2"], [MS.where("Does_one_drill_bite"), "sheet 2, 3 or 4", f"(sheet {n('2', 'Four_new_drill_ends')})", f"Sheet {n('2', 'Salt_test_before_the_big_scoop')}: free evenings only", MS.where("Ten_drops_of_the_small_scoop"), MS.where("Small_tests_card_read_before_you_pull")]),
             (c["3"], [f"only sheet {n('3', 'Start_the_launcher')}", f"sheets {n('3', 'Start_the_launcher')} to {n('3', 'BOOK_1_rules_and_plate_1')} alone", f"sheets {n('3', 'Sand_test_two_mornings')} and {n('3', 'Sand_days_step_by_step')}, with the safety card ({MS.where('Small_tests_card_read_before_you_pull')})"]),
@@ -295,10 +295,12 @@ def test_sheet_numbers_on_today_and_the_covers():
             (c["6"], [f"({MS.where('Second_evening_ask_the_dart')})", f"battery card ({MS.where('Battery_card')})", f"tipping test (sheet {n('6', 'Launcher_on_the_rover')})"]),
             (top["Garden_test"], [f"form is sheet {n('2', 'Garden_test_form')},", f"step by step sheet {n('2', 'Garden_day_step_by_step')},", f"for the evening sheet {n('2', 'Evening_chart_for_the_garden_test')} "]),
             (top["Electronics_evenings_when_it_rains"], [f"battery card (sheet {bat}) first"]), (top["BOOK_1_plates_2_to_8"], [MS.where("BOOK_1_rules_and_plate_1")])]
-    for p in ("YES", "HALF", "NO"):          # the plans say in which envelope a sheet lies
-        w = [f"(NAIL_TEST): sheet {n('2', 'How_hard_is_the_ground')} here", f"sheets {n('2', 'Garden_test')} to {n('2', 'Evening_chart_for_the_garden_test')} here", f"envelope 1, sheet {card}.", f"envelope 3, sheets {n('3', 'The_dart_in_one_evening')} and {n('3', 'Dart_clean_and_try')}."]
-        w += [] if p == "YES" else [f"drill ends: sheet {n('2', 'Four_new_drill_ends')} here", f"Salt test: sheet {n('2', 'Salt_test_before_the_big_scoop')} here", f"envelope 3, sheets {n('3', 'Sand_test_two_mornings')} and {n('3', 'Sand_days_step_by_step')}."]
-        w += [] if p == "NO" else [f"ONE_MOTOR: envelope 6, sheets {n('6', 'One_drill_in_the_soil')} and {n('6', 'One_motor_turns_the_plastic_dart')}.", f"battery card (envelope 4, sheet {bat})", "No battery cell ever goes into the plastic dart"]
+    f = lambda w: MS.where(w, zip_first=False)
+    short = lambda w: f(w).split("file ")[1]
+    for p in ("YES", "HALF", "NO"):          # the plans say in which folder a sheet lies
+        w = [f"rod test {short('How_hard_is_the_ground')}", f"{short('Garden_test')} to 09", f"for all of them: {f('Small_tests_card_read_before_you_pull')}", f"{f('The_dart_in_one_evening')} and {short('Dart_clean_and_try')}", f"{f('Sand_test_two_mornings')} and {short('Sand_days_step_by_step')}"]
+        w += [] if p == "YES" else [f"drill ends {short('Four_new_drill_ends')}", f"Salt test {short('Salt_test_before_the_big_scoop')}"]
+        w += [] if p == "NO" else [f"ONE_MOTOR: {f('One_drill_in_the_soil')} and {short('One_motor_turns_the_plastic_dart')}", f"battery card ({f('Battery_card')})", "No battery cell ever goes into the plastic dart"]
         says.append((text(f"docs/report/after_the_drill_test/PLAN_{p}.pdf"), w))
     bad = [(x[:40], w) for x, ws in says for w in ws if w not in x]
     assert not bad, bad
@@ -455,10 +457,8 @@ def test_the_folder_is_up_to_date():
 
 
 # ---- sheets are called by folder and file (or by their place in the zip), never "envelope 4". Papers that still say it, with who repairs them. The list may only get shorter
-STILL = {"docs/build/TODAY.pdf": "make_today.py", "docs/build/TODAY_2.pdf": "make_today.py", "docs/next_version/faster_print/PRINT_THESE_NEXT.pdf": "print_these_next.py", "docs/next_version/faster_print/print_these_next/00_READ_THIS_FIRST.pdf": "print_these_next.py",
-         **{f"docs/report/after_the_drill_test/PLAN_{x}.pdf": "by hand" for x in ("YES", "HALF", "NO")}, "docs/next_version/test_days/GARDEN_DAY.pdf": "by hand", "docs/build/START_HERE.pdf": "by hand", "docs/build/today_page/today.html": "helper/fix-it",
-         "docs/build/thin/THIN_FOLDER.pdf": "helper/attack-beginner", "docs/build/thin/ONLY_DIAMOND.pdf": "helper/attack-beginner"}
-READS = sorted({f[1] for s in MS.SETS for f in s["files"]} | set(STILL) | {"docs/build/fix_it/fix_it.html"})
+STILL = {"docs/build/today_page/today.html": "helper/fix-it", "docs/build/thin/THIN_FOLDER.pdf": "helper/attack-beginner", "docs/build/thin/ONLY_DIAMOND.pdf": "helper/attack-beginner"}
+READS = sorted({f[1] for s in MS.SETS for f in s["files"]} | set(STILL) | {"docs/build/fix_it/fix_it.html", "docs/build/START_HERE.pdf", "docs/build/GrappStar_Build_Guide.pdf", "docs/next_version/faster_print/print_these_next/00_READ_THIS_FIRST.pdf"})
 
 
 @pytest.mark.parametrize("f", [f for f in READS if os.path.exists(R(f))])

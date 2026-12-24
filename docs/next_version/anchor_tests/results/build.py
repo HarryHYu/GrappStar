@@ -6,6 +6,6 @@ R = lambda f: open(os.path.join(H, f), encoding="utf-8").read()
 def settings(): return dict(all=A.ALL, late=[n for n in A.ALL if A.MAIN[n] == "late"], scoops={n: json.load(open(os.path.join(H, "..", f)))["stop_at_kg"] for n, f in A.SCOOPS.items()})
 def page():
     P = A.prediction(); cut = lambda q: {k: q[k] for k in ("best", "low", "high")}; P = {k: {a: {s: cut(v) for s, v in b.items()} for a, b in P[k].items()} for k in ("pieces", "ratios")}; J = lambda x: json.dumps(x, separators=(",", ":"))
-    return R("page.html").replace("/*CORE*/", "const PAGE_SET = " + J(settings()) + ";\n" + R("core.js")).replace("/*PREDICTION*/", J(P)).replace("/*APP*/", R("app.js"))
+    return R("page.html").replace("/*KEEP*/", R("../../../../testkit/tools/keep_twice.js").strip()).replace("/*CORE*/", "const PAGE_SET = " + J(settings()) + ";\n" + R("core.js")).replace("/*PREDICTION*/", J(P)).replace("/*APP*/", R("app.js"))
 if __name__ == "__main__":
     json.dump(settings(), open(os.path.join(H, "pieces.json"), "w"), indent=1); t = page(); open(os.path.join(H, "ENTER_PULLS.html"), "w", encoding="utf-8").write(t); print("ENTER_PULLS.html", round(len(t) / 1024), "kB,", len(A.ALL), "pieces")

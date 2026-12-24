@@ -4,7 +4,7 @@ Where from: a picture file, or 'A5' = picture 5 inside a building sheet (order o
 import os, subprocess, tempfile
 from PIL import Image
 H = os.path.dirname(os.path.abspath(__file__)); R = os.path.abspath(H + "/../../.."); OUT = H + "/pics"
-PDF = dict(A="base/print_sets/AFTER_EACH_PLATE.pdf", H="base/print_sets/HOW_TO_BUILD_1_by_hand.pdf", M="base/print_sets/HOW_TO_BUILD_2_motor_side.pdf", K="kedge/pack_v37/KEDGE_v37_after_the_print.pdf")
+PDF = dict(T="kedge/pack_v39/print_now/TRY_TODAY_small_plate.pdf", A="base/print_sets/AFTER_EACH_PLATE.pdf", H="base/print_sets/HOW_TO_BUILD_1_by_hand.pdf", M="base/print_sets/HOW_TO_BUILD_2_motor_side.pdf", K="kedge/pack_v37/KEDGE_v37_after_the_print.pdf")
 OLD = "1da29809"          # the state in which this page was made; both sheets became BOOK_1 later
 B = "kedge/out38/review/build/"
 P = {
@@ -20,13 +20,15 @@ P = {
     "l_motorparts": ("M5", 0), "l_blackset": ("base/stages/4_launcher/img/4h_moving_final.jpg", 0), "l_who": ("docs/safety/img/who_stands_motor.png", 0),
     "l_tape": ("base/stages/4_launcher/img/tape.jpg", 0), "s_pieces": ("docs/next_version/anchor_tests/img/pieces.png", 0), "s_screw": ("docs/next_version/anchor_tests/img/how_upright.png", 0), "s_plough": ("docs/next_version/anchor_tests/img/how_plough.png", 0), "s_plate": ("docs/next_version/anchor_tests/img/plate.png", 0),
     "s_cord": ("docs/next_version/test_days/img/cord.png", 0), "s_table": ("docs/next_version/table_test/img/setup.png", 0), "s_wheel": ("docs/next_version/wheel_test/img/setup.png", 0), "s_cart": ("docs/next_version/test_cart/img/cart.png", 0), "s_lock": ("docs/next_version/test_cart/img/steps.png", 0),
+    "r_box": ("T1", 0), "r_ring": ("T2", 0), "r_nose": ("T3", 0), "r_key": ("T6", 0),
+    "o_arm": ("docs/build/one_motor/img/m0.png", 0), "o_cut": ("docs/build/one_motor/img/m1.png", 0), "o_wire": ("docs/build/one_motor/img/m2.png", 0), "o_leg": ("docs/build/one_motor/img/m3.png", 0), "o_go": ("docs/build/one_motor/img/strip.png", 0),
     "s_wcart": ("docs/next_version/winch_rescue/img/cart.jpg", 0), "s_wsand": ("docs/next_version/winch_rescue/img/in_sand.jpg", 0), "s_wpen": ("docs/next_version/winch_rescue/img/pencil.jpg", (.08, 0, .87, 1)),
     "s_turned": ("docs/next_version/which_ground/img/turned.png", 0), "s_scoop": ("docs/next_version/one_scoop/img/scoop.png", 0), "s_game": ("E-page", 0), "v_01": ("docs/build/dart_one_evening/img/01.png", 0), "v_02": ("docs/build/dart_one_evening/img/02.png", 0), "v_03": ("docs/build/dart_one_evening/img/03.png", 0), "v_04": ("docs/build/dart_one_evening/img/04.png", 0), "v_05": ("docs/build/dart_one_evening/img/05.png", 0), "v_06": ("docs/build/dart_one_evening/img/06.png", 0), "v_07": ("docs/build/dart_one_evening/img/07.png", 0), "v_08": ("docs/build/dart_one_evening/img/08.png", 0), "v_09": ("docs/build/dart_one_evening/img/09.png", 0), "v_10": ("docs/build/dart_one_evening/img/10.png", 0), "v_11": ("docs/build/dart_one_evening/img/11.png", 0), "v_12": ("docs/build/dart_one_evening/img/12.png", 0),
     "v_key": ("docs/next_version/set_before/machine/img/first_hour.png", 0), "d_bite": ("docs/next_version/drill_bite/img/bite.png", 0),
 }
 GAME = (.25, .355, .67, .472)
 # drawings cut out of a page: (sheet, page, piece)
-PAGES = {"u_c": ("docs/build/ELECTRONICS_BENCH.pdf", 4, (.07, .2, .84, .305)), "u_d": ("firmware/set_before/EVENING_D.pdf", 1, (.27, .19, .74, .355))}
+PAGES = {"u_c": ("docs/build/ELECTRONICS_BENCH.pdf", 4, (.07, .2, .84, .305)), "u_d": ("firmware/set_before/EVENING_D.pdf", 1, (.05, .275, .95, .545))}
 def main():
     with tempfile.TemporaryDirectory() as t:
         for k, f in PDF.items():

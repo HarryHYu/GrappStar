@@ -22,7 +22,7 @@ def stages():
             m = re.search(r"`" + re.escape(f) + r"`\s*\|\s*(PLA|TPU|PPA-CF)(,\sbrim\s5\smm)?\s*\|\s*(?:(\d+)\sh\s?)?(?:(\d+)(?:\smin)?)?\s*\|\s*(\d+)\sg", t); assert m, f
             o.append((J(f"{ST}{d}/{f}", m[1], "plate" if m[2] else None, brim_mm=5.), int(m[3] or 0) * 60 + int(m[4] or 0), int(m[5])))
     return o
-def jobs(): return L + stages() + [(j, None, None) for j in R.TABLE if j.file.startswith(S)]
+def jobs(): return L + stages() + [(j, None, None) for j in R.TABLE if j.file.startswith(S) and not j.only]
 OBJ = re.compile(r'<object id="(\d+)"([^>]*)>\s*<mesh>\s*(<vertices>.*?</vertices>)\s*(<triangles>.*?</triangles>)\s*</mesh>\s*</object>', re.S); ITEM = re.compile(r'<item ([^>]*?)/?>')
 def texts(fn):
     """[(name, text of the vertices, text of the triangles, placing)] of every part, as it stands in the file"""

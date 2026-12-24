@@ -2,7 +2,7 @@
 
 **First: one printed drill in the garden, 20 minutes, by hand. Then start a print.**
 
-Read sheet 3 first, the safety card. No battery, no springs, no soldering. **The launcher waits: envelope 3.**
+First read sheet 3, the safety card, and sign sheet 4. No battery, no springs, no soldering. **The launcher waits: envelope 3.**
 
 ### 1. Now: does one drill bite?
 
@@ -10,15 +10,15 @@ Read sheet 3 first, the safety card. No battery, no springs, no soldering. **The
 
 Take one of the two big pointed screws of the plastic dart you printed, a kitchen scale, cardboard, a ruler, a phone. **Where? An adult shows a spot without cables or pipes, or use a bucket of garden soil.**
 
-Point on the ground, drill leaning about 45 degrees. Push a little (150 g) and turn slowly, up to 40 turns (two dents on the thick end: turn right, one: left). Film it. **Past 2 cm and still going: ONE yes of 3.** Never push harder than 1 kg. Table: sheet 4, `BITE_TEST`.
+Point on the ground, drill leaning about 45 degrees. Push a little (150 g) and turn slowly, up to 40 turns (two dents on the thick end: turn right, one: left). Film it. **Past 2 cm and still going: ONE yes of 3.** Never push harder than 1 kg. Sheets 5 and 6.
 
 ### 2. Print the garden plate
 
 ![The nine pieces for the garden test](today/garden_pieces.png)
 
-File: `01a_garden_first_three.3mf` in `docs/next_version/faster_print/Print_these_next.zip` (sheet 7). PLA, 2 h 51, 110 g. **Open as project**, change nothing, slice, print.
+File: `01a_garden_first_three.3mf` in `docs/next_version/faster_print/Print_these_next.zip` (sheet 9). PLA, 2 h 51, 110 g. **Open as project**, change nothing, slice, print.
 
-Next: `01b_garden_other_six.3mf`, 2 h 56. Then `02_small_screw_and_key.3mf`, 46 minutes: its test, sheet 8, is for a free hour.
+Next: the same file once more, spares for the garden. Then `02_small_screw_and_key.3mf`, 46 minutes: its test, sheet 10, is for a free hour. `01b_garden_other_six.3mf` can wait.
 
 ### 3. While it prints: one photo, five things, one ruler
 
@@ -32,7 +32,7 @@ Next: `01b_garden_other_six.3mf`, 2 h 56. Then `02_small_screw_and_key.3mf`, 46 
 
 ![The motor lies in the card](today/motor_in_card.jpg)
 
-File: `03_white_card.3mf` in the same zip. White PLA, 1 hour. More: sheet 5.
+File: `03_white_card.3mf` in the same zip. White PLA, 1 hour. More: sheet 7.
 
 1. Unplug the wiper motor. Steel cover off, keep its screws. Wipe the grease off the top edge and off the white wheel.
 2. Lay the motor in the card, open side up. The four big corner holes stay free.
@@ -49,6 +49,6 @@ File: `03_white_card.3mf` in the same zip. White PLA, 1 hour. More: sheet 5.
 
 **Send the film and all photos in the chat. Then stop.** Job 4 can wait until tomorrow.
 
-Drill test done? Envelope 2 says how it goes on. For an adult today: sheets 1 and 6.
+Drill test done? Envelope 2 says how it goes on. For an adult today: sheets 1 and 8.
 
 Printing times are calculated. The pictures are drawn by a computer.

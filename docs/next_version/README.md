@@ -16,6 +16,7 @@ States: *idea* = text and sums. *Drawn* = the shape exists. *Printable* = a prin
 | What is dangerous in the small tests, and all stop kilos? | [SMALL_TESTS_CARD](../safety/SMALL_TESTS_CARD.md) | ready | **read before the first pull** (envelope 1) |
 | How hard is the ground? | [NAIL_TEST](soil_hardness/NAIL_TEST.md), sums in [HARDNESS](soil_hardness/HARDNESS.md) | needs no print | **test** (envelope 2) |
 | Can the program help the drills without a new part? | [THREE_TRICKS](drill_bite/tricks/THREE_TRICKS.md), sums in [DETAILS](drill_bite/tricks/DETAILS.md) | idea | nothing yet. Drill test first |
+| What would give the drills more push in the first 2 cm? | [MORE_PUSH](drill_bite/MORE_PUSH.md): every way in order, best one: leg out in front and 1 N on the rope | sums | nothing yet. Kitchen scale first |
 | Does a drill hold at the depth it reached? | [PULL_IT_THERE](drill_bite/PULL_IT_THERE.md) (**test, together with the drill test,** envelope 1), sums in [HOLD_THERE](drill_bite/hold_there/HOLD_THERE.md) | sums | nothing |
 | What happens in the hole, second by second? | [LIFE_OF_THE_HOLE](drill_bite/timeline/LIFE_OF_THE_HOLE.md). It corrects THREE_TRICKS: a steady rope helps more than turning longer | idea | nothing |
 | Which garden piece breaks first, and how do I see it? | [HANDS](anchor_tests/hands/HANDS.md) | calculated | nothing. The stops on the pieces count |
@@ -118,6 +119,7 @@ Every sheet of the envelopes was asked: who holds it, when, and what happens if 
 | A piece of the plastic dart broke: print it again, or build on? | [SPARE_PIECES](faster_print/spares/SPARE_PIECES.pdf), also in the zip, folder spare_dart_pieces | when something snapped |
 | One piece of the launcher broke, or a long print stopped half way | [LAUNCHER_PIECES](faster_print/launcher_pieces/LAUNCHER_PIECES.pdf), any single piece: [README](faster_print/launcher_pieces/README.md) | when it happens |
 | Which piece falls over first, hot days, which roll | [PRINT_RISKS](faster_print/risks/PRINT_RISKS.md) | before a print, only if you want to know why |
+| Which print fails first, and is one roll enough until 15 January? | [TEN_RISKIEST](faster_print/risks/TEN_RISKIEST.md) | when the roll gets thin |
 | The drill test with a bottle that pushes | [BITE_TEST](drill_bite/BITE_TEST.pdf), pages 2 and 3 | only if you print the drill guide |
 | Garden test: all predictions, and what the numbers prove | [GARDEN_PULL_TEST](anchor_tests/GARDEN_PULL_TEST.pdf), page 3 | after the last garden morning |
 | Garden form for the other six pieces | [PULL_FORM](anchor_tests/PULL_FORM.pdf), page 2 | only for a third garden day |

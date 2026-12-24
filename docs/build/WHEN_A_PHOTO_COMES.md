@@ -10,11 +10,12 @@ For the AI session that gets it. The student only sends the photo. You read, ask
 | 8, garden form | `garden` | 0 to 15 kg |
 | 9, does the small scoop bite | `drops` | Y, N or empty. A line that ends at 8 Y or at 3 N is finished |
 | "Wheel test 1", the small cart in salt | `salt` | 5 to 650 g |
-| 12, sand morning, locked and free | `sand` | 0 to 15 kg |
+| 12, sand morning | `sand` | locked, free 0 to 15 kg, turned 0 to 6 |
 | "Sand test, morning 1", 18 pulls, with turned wheels | `sand_long` | cart 0 to 15 kg, turned 0 to 6 |
 | Second sand morning, the scoop | `scoop_morning` | scoop 0 to 7 kg, cart 0 to 15 |
 | One motor, step 0 | `motor` | 10 to 400 mA |
-| "How well does the webcam see?" (EYE_TEST) | its own, see 8 | -5 to 60 cm, light 0 to 255 |
+| "How well does the webcam see?" (EYE_TEST) | `eye`, see 8 | -5 to 60 cm, light 0 to 255 |
+| "Slip, live" (SLIP_EVENING) | the program's own table, see 8 | slip about -100 to 150 % |
 
 **2. Read twice.** Turn the picture straight, cut it into strips, enlarge. Write down every box, an empty one as "empty". Then read all again from new, larger cuts, last box first. Say what you see, not what you remember. Compare the two lists, and each number with the other tries in its row and with its tick. Several photos of one page: take each box from the photo that shows it best, a thumb on one is no reason to ask.
 
@@ -48,9 +49,9 @@ The last line only when every answer is in. A test that is not finished may be g
 
 **8. The webcam page (EYE_TEST), another way.** The Jetson has written every push into a table already. So first ask: "Type `python3 ~/GrappStar/jetson_smart/start.py ruler --read` and send me what it says, also the last lines." The photo is only the second witness: compare a few numbers. Different? Ask. The table is gone: read the photo as in 2 to 4 and type it in:
 
-    python3 jetson_smart/smart_rover/eye_read.py --empty > typed.csv       fill in came_cm, word, light, day
-    python3 jetson_smart/smart_rover/eye_read.py typed.csv                 the sentence, and the lines for our guesses
+    python3 scripts/after_a_test.py --empty eye > typed.csv       fill in came_cm, word, light, day, then go on as in 5
 
+- **"Slip, live" goes the same way:** `slip --read`, and the table that the program wrote (folder eye_test, slip_...csv). From the photo type only the ruler: a new last column `ruler_cm`. Without the table there is no result, the paper does not hold the slip.
 - **S or 5?** An S behind the number in rounds 2 and 3 means "thought STUCK": write STUCK into `word`, never a digit. In a hurried hand both look the same, so **count:** the program always gives **one** digit behind the point. 34.15 is 34.1 and S. Only one sign behind the point and it looks like S or 5 (25.5): always ask, "and did it say STUCK?"
 - **3 and 8, 4 and 6, 8 and 9** cost more questions in our trial than 1 and 7. No help from the other pushes here either.
 - **1 and 7** decide here: 27.1 or 21.7? The other pushes of the round do **not** help, a push may be far off. Compare with the printed small push numbers? No, with sure digits of the same hand.

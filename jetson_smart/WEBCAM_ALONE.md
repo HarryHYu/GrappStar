@@ -33,7 +33,7 @@ It compares **now** (0.8 s) with **just before** (10 s): how far does the rover 
 | 2 to 4 s | 72 | 71 | **2** | 0.9 s | 2 cm | 3.8 s |
 | 4 to 8 s | 66 | 66 | **58** | 2.6 s | 12 cm | 5.0 s |
 
-48 whole clips with pictures say the same: 2 s reached in 24 of 24 when it takes 5 or 7 s, in 0 of 24 when it takes 1.5 or 3 s.
+**Don't mix them up: the 750 clips of section 1 test the word STUCK. The early warning rests on these 48 clips, 9 minutes of drives and the real data in `REAL_SLIP.md`.** 48 whole clips with pictures say the same: 2 s reached in 24 of 24 when it takes 5 or 7 s, in 0 of 24 when it takes 1.5 or 3 s.
 
 - **Why not sooner:** a loss must first be seen. If everything is over in 3 s, nobody can warn 2 s ahead without crying at every bump. More sensitive settings gave half a second more and about five times as many false alarms on rough ground.
 - **The centimetres are few,** because the rover is already slow by then: 12 cm, not 40.
@@ -46,6 +46,8 @@ It compares **now** (0.8 s) with **just before** (10 s): how far does the rover 
 |---|---|---|---|
 | Real drives, not used for the limits (3 min pavement and indoors with a camera, 6 min on a vineyard slope with satellite speed in place of the camera) | 9.3 | **0** | 0, but up to 3 would still fit so few minutes |
 | The same drives made rough: always up to 30 % slip, and every 5 to 15 s a harmless slip of 15 to 40 % more | made up | | **4.9** |
+
+**Long grass in wind breaks it.** Another team drew harder films ([ATTACK_WEBCAM.md](../docs/review/attack_smart_rover/ATTACK_WEBCAM.md), simulated): 21 false alarms in 10 minutes, at 0.1 m/s even 77, at 0.3 m/s 1. Slow is right on sand and wrong in windy grass: **on sand believe the warning, in long grass with wind don't.** Hard shaking gave 2.5. Blur, sun, own shadow and plain sand hardly mattered. A camera only 25 cm high and 30 degrees down was blind half of the time. No curves were driven, by them or by us.
 
 So on rough gravel expect a false warning every two minutes or so. It says "stop" for nothing then, which costs time but does no harm.
 

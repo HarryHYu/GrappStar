@@ -65,7 +65,7 @@ The webcam has another number (try 0, 1, 2):
 python3 ~/GrappStar/jetson_smart/start.py demo --camera 1
 ```
 
-The lens is not 20 cm up (here 12 cm):
+The lens is not 20 cm up (here 12 cm). Don't point it steeper than 20 degrees down when it is that low: it sees too little ground and is blind half of the time.
 
 ```bash
 python3 ~/GrappStar/jetson_smart/start.py demo --height 0.12

@@ -20,7 +20,7 @@ def panel(ax, pieces, rounds, P):
 def main():
     P = json.load(open(H + "/prediction.json")); fig = plt.figure(figsize=(11.69, 8.27)); T = lambda x, y, t, **k: fig.text(x, y, t, **{"va": "top", "fontsize": 9.6, "linespacing": 1.28, **k})
     T(.03, .975, "What the garden day will show", fontsize=18, fontweight="bold")
-    T(.03, .932, "Fill it in after 12 whole rounds in the same ground, never after day one. One pencil dot for every pull that counts, over its round. Stopped at the limit: an arrow up.")
+    T(.03, .932, "Fill it in after 12 whole rounds in the same ground, not after day one. One pencil dot for every pull that counts, over its round. Stopped at the limit: an arrow up.")
     T(.03, .908, "Grey = our guess for settled soil, made before any pull: line = best guess, field = likely range. Calculated, nobody has pulled one yet.")
     T(.745, .975, "Date: ______________  Soil: ______________", fontsize=9.6)
     a, b = fig.add_axes([.02, .325, .555, .555]), fig.add_axes([.595, .325, .39, .555]); panel(a, MAIN, range(1, 13), P); panel(b, LATER, range(16, 21), P)

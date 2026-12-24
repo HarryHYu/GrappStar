@@ -42,4 +42,4 @@ This builds on [paper/VENUES.md](paper/VENUES.md) (journals, AI rules, robotics 
 1. The 2027 dates of the two fairs are not out. If the state awards close earlier than 31 August, 18 July still leaves room, unless they move by more than six weeks.
 2. "Only work from 1 January counts" was the national fair's rule for 2026. For 2027 it is a guess.
 3. The state awards ask that the investigation began after 1 September. Whether they see the soil test as a new investigation is the adult's question to them.
-4. The three ways use the limits of the tests as they were written before: 5 of 10 at 150 g ([PLAN_YES](after_the_drill_test/PLAN_YES.md)), 2 of 3 screws at 2.5 kg ([TEST_SHEET](../next_version/set_before/TEST_SHEET.md)).
+4. The three ways use the limits of the tests as they were written before: 5 of 10 at 150 g ([PLAN_YES](after_the_drill_test/PLAN_YES.md)), the pass mark on the sheet of the first hour ([FIRST_HOUR](../next_version/set_before/machine/FIRST_HOUR.md); until 24 December: 2 of 3 screws at 2.5 kg).

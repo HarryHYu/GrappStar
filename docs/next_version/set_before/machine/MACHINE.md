@@ -4,7 +4,7 @@
 
 24 December 2026, first drawing, sums corrected the same day. **Everything is calculated or guessed. Nothing was printed or tried.**
 
-**The short truth:** pressed with the 0.9 kg a 3 kg rover can give, the screw stops about 4 cm deep in settled garden soil (3 to 4.5 in half of the cases) and holds what the rover needs in about 23 of 100. My older "46 of 100 all the way in" was wrong. In damp sand it works, in a dug bed about every second time. **What would change it most is a 6 mm hole made first** (section 6, on paper only). The first hour tests both.
+**The short truth:** pressed with the 0.9 kg a 3 kg rover can give, the screw stops about 4 cm deep in settled garden soil (3 to 4.5 in half of the cases) and holds what the rover needs in about 23 of 100. My older "46 of 100 all the way in" was wrong. In damp sand it works, in a dug bed about every second time. **What would change it most is a 6 mm hole made first** (section 6, on paper only). The first hour tests both. It asks for 2.5 kg, not 1.5: that is enough up to a wheel share of 0.5, and at 0.9 kg push only about 11 of 100 reach it.
 
 > **The garden test of the screw comes first** ([TEST_SHEET.md](../TEST_SHEET.md)). How well it holds was checked with pulls that others measured, how deep it gets was not. If the screw does not hold there, nobody needs this machine. Before the big parts there is also [FIRST_HOUR.md](FIRST_HOUR.md), one small print of about an hour.
 

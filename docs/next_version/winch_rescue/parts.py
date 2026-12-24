@@ -164,18 +164,18 @@ def sheet():
     d = tempfile.mkdtemp()
     K.sheet(os.path.join(d, "WINCH_RESCUE.pdf"), "Hand winch pulls a stuck cart", [
         ("p", "All calculated, nothing tried. You need: the winch of plate 1 with 3 m of line, the two new parts (winch_rescue_PLA, 1 h 55, 55 g), 7 screws M3 x 8, a pencil, a luggage scale, a glove, the printed test cart with bags of sand, 3 kg together."),
-        ("imgs", [(img("cart.jpg"), "The crank is on the left."), (img("pencil.jpg"), "The pencil, for a pause only.")], 112),
+        ("imgs", [(img("cart.jpg"), "The crank is on the left."), (img("pencil.jpg"), "The pencil, for a pause only.")], 92),
         ("n", ["**Build.** Foot to the winch's front wall, 2 screws from inside. Foot to the back of the cart, 4 screws. Short crank on, 1 screw. The line leaves at the BOTTOM of the drum, goes through the left window of the deck and out over the round lip under its front edge. Pen mark on the line 40 cm from its knot: the mark never leaves the drum.",
-               "**Anchor** 1.5 m in front, by hand: a stick 2 cm thick, 20 cm deep. Scale between line and anchor, cloth over the line.",
+               "**Anchor** 1.5 m in front, by hand: a stick 2 cm thick, 20 cm deep. Scale between line and anchor, cloth over the line. **Cart only 2.5 cm into the sand,** else the crank hits it. For your knuckles a groove under the handle, half a metre forward.",
                "**Two people, glasses on.** One cranks and presses the sand bags down with the other hand, straight down, never forward. The other one stands a step beside the line, reads the scale and calls every kilo. Nobody in front, behind the anchor or over the line.",
                "**Crank** slowly: down at the front, up at the back. For the first turn one finger on the orange collar until it takes the drum along, while the line is still LOOSE. Line tight: no finger near it."]),
         ("box", "**STOP at 5 kg on the scale.** Also when a rear wheel lifts, the anchor moves or plastic turns white. (Pull 0: stop at 2.5 kg.) "
                 "**There is no ratchet: never let go of a tight crank.** It spins back and hits. **A pause: only up to 3 kg.** Stop with the arm level to the back, the second person puts the pencil in, lower the crank on to it. Never let it run into the pencil, it snaps. It got away? Hand off, let it spin. "
                 "To end: pencil out, turn back by hand until the line is loose. **What gives way first** is the anchor or the cart: it tips at about 6 kg on hard ground."),
         ("t", [["Pull", "Wheels", "Anchor", "Highest kg", "Moved cm", "Slipped cm", "Gave way"],
-               ["0  line tied to the cart itself", "free", "none", "stop at 2.5", "", "", ""], ["1  on the floor", "free", "table leg", "", "", "", ""], *[[f"2  dug in to the axles, try {k}", "free", "stick", "", "", "", ""] for k in range(1, 6)],
-               ["3  dug in to the axles", "locked", "stick", "", "", "", ""], ["4  dug in to the axles", "free", "screw or scoop", "", "", "", ""]], [52, 15, 27, 22, 19, 21, 18]),
-        ("p", "**Pull 0:** the cart must stay, else your hand pushes it. **We expect** for 3 kg: wheels free 1.5 kg (0.6 to 3), locked 3.5 (2.4 to 7). **It works** when it comes out (40 cm) in 4 of 5 tries with free wheels and the anchor slipped less than 10 cm."),
+               ["0  line tied to the cart itself", "free", "none", "stop at 2.5", "", "", ""], ["1  on the floor", "free", "table leg", "", "", "", ""], *[[f"2  wheels 2.5 cm in sand, try {k}", "free", "stick", "", "", "", ""] for k in range(1, 6)],
+               ["3  wheels 2.5 cm in sand", "locked", "stick", "", "", "", ""], ["4  wheels 2.5 cm in sand", "free", "screw or scoop", "", "", "", ""]], [52, 15, 27, 22, 19, 21, 18]),
+        ("p", "**Pull 0:** the cart must stay, else your hand pushes it. **We expect** for 3 kg: wheels free 1 kg (0.3 to 2), locked 2.7 (2 to 4.5). **It works** when it comes out (40 cm) in 4 of 5 tries with free wheels and the anchor slipped less than 10 cm."),
     ])
     shutil.copy(os.path.join(d, "WINCH_RESCUE.pdf"), HERE)
 

@@ -1,9 +1,10 @@
 """From the table that the phone page saved to a finished table, figure and sentences. One command:
 
     python3 from_phone.py my_pulls.csv                     makes the folder my_pulls_ready with RESULT.html (open this one)
-    python3 from_phone.py my_pulls.csv --up my_pulls_up.csv      the pulls straight up as well
+    python3 from_phone.py my_pulls.csv my_pulls_up.csv GrappStar_tests_2026-12-28.txt      several files at once, in any order, with the names the phone gave them
     python3 from_phone.py my_pulls.csv --into-report       puts table and figure into docs/report/GrappStar_Report.md, too (real numbers only)
 
+It knows the files of both pages: the garden pulls (ENTER_PULLS.html) and the one text file of all other tests (testkit/enter.html, "Send all results").
 It never guesses a number. What it cannot read it leaves out, and it says so in plain words. Rules fixed before the first pull:
   * Two questions: long screw against thick stick (main), long screw against middle stick (control). Round by round, 95 % range, at least 5 rounds.
   * A stone, a jerk or something broken takes out that one pull. A round in which one of the two was stopped at its limit is not in the ratio, but it is counted aloud.
@@ -16,7 +17,7 @@ import argparse, base64, csv, glob, html, io, json, math, os, re, shutil, statis
 H = os.path.dirname(os.path.abspath(__file__)); K = os.path.dirname(H); REPO = os.path.abspath(os.path.join(H, *[".."] * 4)); sys.path.insert(0, K)
 import analyse as A
 THREE = ("thick stick", "long screw", "middle stick"); QUESTIONS = (("long screw", "thick stick"), ("long screw", "middle stick")); STOP, PLAN, DAY_TWO, ODD = 15.0, 12, 7, 2.5
-FAKE = re.compile(r"PRETEND|INVENTED|PRACTI[CS]E|MADE.?UP", re.I); MARK = ("### Garden test: the first real numbers", "*The garden numbers end here. The program from_phone.py wrote them, do not change them by hand.*")
+FAKE = re.compile(r"PRETEND|INVENTED|PRACTI[CS]E|MADE.?UP", re.I); KIT = re.compile(r'\{\s*"kit"\s*:\s*"grappstar_testkit"'); HEAD_114 = "**Results (table 11.4 of the test kit)**"; MARK = ("### Garden test: the first real numbers", "*The garden numbers end here. The program from_phone.py wrote them, do not change them by hand.*")
 NAMES = {"thick": "thick stick", "thick peg": "thick stick", "long": "long screw", "screw": None, "stick": None, "mid": "middle stick", "middle": "middle stick", "mid stick": "middle stick", "middle peg": "middle stick", "thin": "thin stick", "wide": "wide screw", "drill": "dart's drill"}
 ENDS = {"out": "out", "limit": "limit", "broke": "broke", "broken": "broke", "stone": "stone", "jerk": "stone", "slipped": "stone", "stopped": "limit"}
 class Stop(Exception): pass
@@ -269,11 +270,58 @@ def run(fn, up=None, out=None, report=False, root=REPO, two=None):
     open(os.path.join(out, pre + "RESULT.html"), "w", encoding="utf-8").write(f"""<!DOCTYPE html><meta charset=utf-8><meta name=viewport content="width=device-width"><title>{pre}Garden test</title><style>body{{font:16px/1.4 Arial,sans-serif;max-width:60em;margin:1em auto;padding:0 1em;color:#111}}table{{border-collapse:collapse;margin:.8em 0;font-size:.92em}}td,th{{border:1px solid #888;padding:.25em .5em;text-align:left}}img{{max-width:100%}}.p{{background:#c1121f;color:#fff;padding:.5em;font-weight:bold}}</style>{'<p class=p>PRETEND: made-up numbers, nothing was measured</p>' if fake else ''}
 <h1>Garden test</h1><p><b>{E(tag(head))}</b></p><img alt="figure" src="data:image/png;base64,{im}"><h2>What was left out or changed</h2>{L([tag(x) for x in said] or [tag('Nothing. Every line was used as it is.')])}{tb}<h2>You may write</h2><p>Check that every word is true for your day.</p>{L([tag(x) for x in S + ([upline] if upline else [])], 'ol')}<h2>Never write</h2>{L(NEVER[kind], 'ol')}""")
     return dict(out=out, fake=fake, kind=kind, Q=Q, said=said, may=S, text="\n".join(t))
+def table_114(text):
+    """the lines of the results table, wherever it stands"""
+    L = text.splitlines(); k = next((i for i, l in enumerate(L) if l.startswith("| No. | Mean or count |")), None)
+    if k is None: raise Stop("I cannot find the results table (11.4). Nothing was changed.")
+    e = k
+    while e < len(L) and L[e].startswith("|"): e += 1
+    return L, k, e
+def run_kit(fn, out=None, report=False, root=REPO):
+    """the text file with all other tests, through testkit/analyse.py, unchanged"""
+    import tempfile; text = open(fn, encoding="utf-8-sig", errors="replace").read(); sys.path.insert(0, os.path.join(REPO, "testkit")); import importlib.util
+    if "kit_analyse" not in sys.modules: sp = importlib.util.spec_from_file_location("kit_analyse", os.path.join(REPO, "testkit/analyse.py")); m = importlib.util.module_from_spec(sp); sys.modules["kit_analyse"] = m; sp.loader.exec_module(m)
+    T = sys.modules["kit_analyse"]
+    with tempfile.TemporaryDirectory() as d:
+        shutil.copy(fn, os.path.join(d, os.path.splitext(os.path.basename(fn))[0] + ".txt")); ids = lambda t: set(re.findall(r'"row_id"\s*:\s*"([^"]+)"', t)); mine = ids(text); ours = set().union(*(ids(open(x, encoding="utf-8").read()) for x in glob.glob(os.path.join(H, "pretend", "*.txt")))); fake = bool(FAKE.search(text) or FAKE.search(os.path.basename(fn)) or len(mine & ours) > .5 * len(mine) > 0); pre = "PRETEND_" if fake else ""
+        if fake and report: raise Stop("These numbers are made up (PRETEND). They do not go into the report.")
+        out = out or os.path.join(os.path.dirname(os.path.abspath(fn)), pre + os.path.splitext(os.path.basename(fn))[0].replace("PRETEND_", "") + "_ready"); buf = io.StringIO()
+        import contextlib
+        with contextlib.redirect_stdout(buf): T.main(["--data", d, "--out", out])
+    res = os.path.join(out, "RESULTS.md"); t = open(res, encoding="utf-8").read(); notes = json.load(open(os.path.join(out, "results.json"), encoding="utf-8"))["notes"]; used = int(re.match(r"(\d+) tries used", buf.getvalue())[1])
+    if not used: raise Stop("This text file holds no usable try. " + " ".join(notes))
+    if fake:
+        for f in [f for f in os.listdir(out) if not f.startswith(pre)]:
+            if f.endswith(".png"): stamp(os.path.join(out, f)); t = t.replace(f"({f})", f"({pre}{f})")
+            os.replace(os.path.join(out, f), os.path.join(out, pre + f))
+        open(os.path.join(out, pre + "RESULTS.md"), "w", encoding="utf-8").write("**PRETEND: made-up numbers, nothing was measured**\n\n" + t)
+    elif report:
+        f = os.path.join(root, "docs/report/GrappStar_Report.md"); L, a, b = table_114(open(f, encoding="utf-8").read()); N, c, d = table_114(t); old = {l.split("|")[1].strip(): l for l in L[a:b]}; new = {l.split("|")[1].strip(): l for l in N[c:d]}
+        if list(old) != list(new): raise Stop("The results table of the report has other lines than the one of the test kit. Nothing was changed.")
+        rows = [new[k] if new[k].replace("|", "").strip() != k else old[k] for k in old]; open(f, "w", encoding="utf-8").write("\n".join(L[:a] + rows + L[b:]) + "\n")      # a line without new numbers stays as it was
+    return dict(out=out, fake=fake, used=used, notes=notes, text="\n".join(["PRETEND: " * fake + buf.getvalue().splitlines()[0], *["- " + n for n in notes]]))
+def sort_files(files):
+    """what each file is, seen by what stands in it, not by its name"""
+    o = dict(level=None, up=None, kit=[], sand=[])
+    for f in files:
+        t = open(f, encoding="utf-8-sig", errors="replace").read()
+        if KIT.search(t): o["kit"].append(f); continue
+        if re.search(r"^[^\n]*,\s*cart (locked|free|turned)\s*,", t, re.M | re.I) and not re.search(r"^[^\n]*,\s*(thick stick|long screw)\s*,", t, re.M | re.I): o["sand"].append(f); continue
+        k = "up" if re.search(r"_up\b", os.path.basename(f)) else "level"
+        if o[k]: raise Stop(f"Two files with the same kind of garden pulls: {os.path.basename(o[k])} and {os.path.basename(f)}. Give me only the newest one, the page keeps all pulls in it.")
+        o[k] = f
+    return o
 def main():
-    a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter); a.add_argument("table"); a.add_argument("--up"); a.add_argument("--out"); a.add_argument("--day-two-from", type=int); a.add_argument("--into-report", action="store_true"); o = a.parse_args()
-    try: r = run(o.table, o.up, o.out, o.into_report, two=o.day_two_from)
+    a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter); a.add_argument("files", nargs="+"); a.add_argument("--up"); a.add_argument("--out"); a.add_argument("--day-two-from", type=int); a.add_argument("--into-report", action="store_true"); o = a.parse_args()
+    try:
+        F = sort_files(o.files); up = o.up or F["up"]
+        if F["sand"]: print(f"{os.path.basename(F['sand'][0])} is the sand test. It has its own program: python3 docs/next_version/which_ground/sand_short.py {F['sand'][0]}\n")
+        if up and not F["level"]: raise Stop("These are only the pulls straight up. Please give me the table of the level pulls (my_pulls.csv) as well.")
+        for f in F["kit"]:
+            r = run_kit(f, o.out and os.path.join(o.out, "other_tests"), o.into_report); print(r["text"]); print("\nOpen this: " + glob.glob(os.path.join(r["out"], "*RESULTS.md"))[0] + "\n")
+        if F["kit"] and not F["level"]: print("The garden pulls with sticks and screws are not in this file. They are typed into the other page, ENTER_PULLS.html: save its table and give it to me too.")
+        if F["level"]: r = run(F["level"], up, o.out, o.into_report, two=o.day_two_from); print(r["text"]); print("\nOpen this: " + glob.glob(os.path.join(r["out"], "*RESULT.html"))[0])
     except Stop as e: sys.exit(str(e))
     except FileNotFoundError as e: sys.exit(f"I cannot find the file {e.filename}.")
-    print(r["text"]); print(f"\nOpen this: {glob.glob(os.path.join(r['out'], '*RESULT.html'))[0]}")
-    if o.into_report: print("Table and figure stand in docs/report/GrappStar_Report.md now, before Appendix D. Make its PDF: python docs/report/make_report.py --pdf-only")
+    if o.into_report and (F["kit"] or F["level"]): print("The numbers stand in docs/report/GrappStar_Report.md now, before Appendix D. Make its PDF: python docs/report/make_report.py --pdf-only")
 if __name__ == "__main__": main()

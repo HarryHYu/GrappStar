@@ -86,6 +86,25 @@ def test_rubbish_stops_in_plain_words(tmp_path):
     f = tmp_path / "x.csv"; f.write_text("hello"); r = subprocess.run([sys.executable, H + "/from_phone.py", str(f)], capture_output=True, text=True); assert r.returncode and "Traceback" not in r.stderr and "Please save the table" in r.stderr
 def test_pasted_text_with_the_pulls_straight_up(tmp_path):
     up = "\nstraight up:\nsoil,round,piece,kg_first_5cm,kg_60_to_120cm,end,note\n" + "\n".join(L(r, p, k) for r in (13, 14, 15) for p, k in (("thick stick", 1.1), ("long screw", 3))) + "\n"; r = go(tmp_path, Y + up); assert "Straight up the long screw held more than the thick stick in 3 of 3 rounds." in r["text"]; assert r["Q"][0]["ratio"] == go(tmp_path, Y)["Q"][0]["ratio"]
+KIT = glob.glob(H + "/pretend/PRETEND_GrappStar_tests_*.txt")[0]
+def play(*a): return subprocess.run([sys.executable, H + "/from_phone.py", *map(str, a)], capture_output=True, text=True)
+def test_the_text_file_of_the_other_page(tmp_path):
+    """written by the real page (make_pretend_kit.js), with the name the page gives it"""
+    import shutil; f = tmp_path / os.path.basename(KIT).replace("PRETEND_", ""); assert re.fullmatch(r"GrappStar_tests_\d{4}-\d\d-\d\d\.txt", f.name); shutil.copy(KIT, f); r = play(f); assert not r.returncode, r.stderr
+    assert "PRETEND: 10 tries used" in r.stdout and "ENTER_PULLS.html" in r.stdout; o = tmp_path / ("PRETEND_" + f.stem + "_ready"); n = os.listdir(o); assert "PRETEND_RESULTS.md" in n and "PRETEND_T9_stick.png" in n and all(x.startswith("PRETEND_") for x in n); t = (o / "PRETEND_RESULTS.md").read_text(); assert "(PRETEND_T9_stick.png)" in t and t.startswith("**PRETEND")
+    f.write_text(re.sub("PRETEND|MADE UP", "", f.read_text())); assert F.run_kit(str(f), str(tmp_path / "x"))["fake"]
+    with pytest.raises(F.Stop, match="made up"): F.run_kit(str(f), str(tmp_path / "x"), True, str(tmp_path))
+def test_all_files_at_once_in_any_order(tmp_path):
+    sand = tmp_path / "sand_short.csv"; sand.write_text("soil,round,piece,kg_first_5cm,kg_60_to_120cm,end,note\ndry sand,1,cart locked,5,4,out,PRETEND\n"); up = tmp_path / "my_pulls_up.csv"; up.write_text("soil,round,piece,kg_first_5cm,kg_60_to_120cm,end,note\n" + L(13, "thick stick", 1) + "\n" + L(13, "long screw", 3) + "\n"); g = tmp_path / "my_pulls.csv"; g.write_text(Y)
+    r = play(up, sand, KIT, g, "--out", tmp_path / "o"); assert not r.returncode, r.stderr; assert "in 1 of 1 rounds" in r.stdout and "sand_short.py" in r.stdout and "10 tries used" in r.stdout and "clearly more than a stick as thick" in r.stdout
+    r = play(up); assert r.returncode and "only the pulls straight up" in r.stderr; h = tmp_path / "my_pulls (1).csv"; h.write_text(Y); r = play(g, h); assert r.returncode and "only the newest one" in r.stderr; r = play(tmp_path / "nothing.csv"); assert "cannot find the file" in r.stderr
+def test_real_numbers_of_the_other_page_fill_the_results_table(tmp_path):
+    """the made-up tables of the test kit without their mark, in the form of the phone's text file, into a copy of the report"""
+    import csv; rows = {}
+    for f in glob.glob(F.REPO + "/testkit/tests/made_up/*.csv"): rows[re.search(r"_([TS]\d)_", f)[1]] = [{k: re.sub("MADE UP", "", v or "") for k, v in r.items() if k} for r in csv.DictReader(l for l in open(f, encoding="utf-8-sig") if not l.startswith("#"))]
+    f = tmp_path / "GrappStar_tests_2026-12-30.txt"; f.write_text("Some words of the page.\n\n" + json.dumps(dict(kit="grappstar_testkit", rows=rows)), encoding="utf-8")
+    d = tmp_path / "docs/report"; d.mkdir(parents=True); p = d / "GrappStar_Report.md"; rep = open(F.REPO + "/docs/report/GrappStar_Report.md", encoding="utf-8").read(); p.write_text(rep, encoding="utf-8"); r = F.run_kit(str(f), str(tmp_path / "o"), True, str(tmp_path)); assert not r["fake"] and r["used"] > 100
+    a, b = rep.splitlines(), p.read_text(encoding="utf-8").splitlines(); assert len(a) == len(b); new = [y for x, y in zip(a, b) if x != y]; assert len(new) >= 10 and all(re.match(r"\| \d+[a-h]? \| \S", y) for y in new) and any("n = 10" in y for y in new)
 def test_sentences_page():
     from pypdf import PdfReader; import make_sentences as M; p = PdfReader(H + "/SENTENCES.pdf").pages; assert len(p) == 1; t = re.sub(r"\s+", " ", p[0].extract_text())
     for k, (_, _, m) in M.MAY.items(): assert len(m) == 5 and len(F.NEVER[k]) == 5

@@ -372,6 +372,9 @@ def auto_guesses(P, S5, more=()):
     was = [l for l in open(P.hand, encoding="utf-8").read().splitlines() if l.strip() and "by after_a_test" not in l] if os.path.exists(P.hand) else ["id,value,tries,note"]; have = {l.split(",")[0] for l in was}; new = [f"{k},{round(v, 2):g},{n},by after_a_test" for k, (v, n) in o.items() if k not in have]
     if new or len(was) > 1: open(P.hand, "w", encoding="utf-8").write("\n".join(was + new) + "\n")
     elif os.path.exists(P.hand): os.remove(P.hand)
+def flat_push():
+    """the push for the ten flat tries behind door YES, as the sheet says it today"""
+    return re.search(r"10 FLAT WITH (\d+) g", open(os.path.join(CODE, "docs/next_version/drill_bite/BITE_TEST.md"), encoding="utf-8").read())[1]
 def drill_guesses(P, rows):
     """page 4 typed by hand: its values for the list of guesses, by the same filter that the list has for the test kit"""
     o = {}
@@ -438,7 +441,7 @@ def facts(P, day):
     if use("S2") or drill or bad("S2"):
         A = [dict(r, way=r.get("turned", "right")) for r in use("S2")] + drill; Q = M.bite(A, T); s = Q["sentence"]; plan = next((p for p in ("YES", "HALF", "NO") if f"Plan {p}" in s), None)
         def line(g, p, l, way="right"): v = [max(r.get(m) or 0 for m in ("mm10", "mm20", "mm40")) for r in A if (r["ground"], r["push_g"], r["lean_deg"], r["way"] or "right", r.get("part", "first")) == (g, p, l, way, "first")]; return f"{sum(x > 20 for x in v)} of {len(v)} (middle {st.median(v):.0f} mm)" if v else "not tried"
-        nxt = dict(YES="Ten more tries leaning 45 degrees with 150 g, and ten flat with only 70 g. Under 5 of 10 on one line means Plan HALF. Everything else stands in PLAN_YES.pdf.", HALF="Print the four drill ends (1.9 hours). Do the garden mornings as planned. Everything else stands in PLAN_HALF.pdf.", NO="First check: two dents turn right, one dent turns left. Is the point whole? Then try the other drill in a second place. If it stays a no, PLAN_NO.pdf says what comes.").get(plan, "Finish the lines that are missing, then give me the new file. Until then there is no plan.")
+        nxt = dict(YES=f"Ten more tries leaning 45 degrees with 150 g, and ten flat with only {flat_push()} g. Under 5 of 10 on one line means Plan HALF. Everything else stands in PLAN_YES.pdf.", HALF="Print the four drill ends (1.9 hours). Do the garden mornings as planned. Everything else stands in PLAN_HALF.pdf.", NO="First check: two dents turn right, one dent turns left. Is the point whole? Then try the other drill in a second place. If it stays a no, PLAN_NO.pdf says what comes.").get(plan, "Finish the lines that are missing, then give me the new file. Until then there is no plan.")
         def told(g, p, l, way, text):
             v = [max(q.get(m) or 0 for m in ("mm10", "mm20", "mm40")) for q in A if (q["ground"], q["push_g"], q["lean_deg"], q["way"] or "right", q.get("part", "first")) == (g, p, l, way, "first")]
             return [f"{text}: deeper than 2 cm in {sum(x > 20 for x in v)} of {len(v)} tries, middle one {st.median(v):.0f} mm."] if v else []

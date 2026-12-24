@@ -1,0 +1,13 @@
+throw of a point mass on a 1 mm line, underarm, let go at 0.8 m, 35 degrees up (throw.py gives 27):
+  104 g: 5 m/s 2.5 m, 6 m/s 3.3 m, 7 m/s 4.2 m, 8 m/s 5.1 m, 9 m/s 6.0 m, 10 m/s 7.0 m
+  140 g: 5 m/s 2.7 m, 6 m/s 3.5 m, 7 m/s 4.4 m, 8 m/s 5.4 m, 9 m/s 6.4 m, 10 m/s 7.5 m
+one blade, hoop weighs 140 g
+  friction 0.4, tumbling 2 rad/s: lands 5.6 m, stops 6.7 m; right way up 62, upside down 21, on its side 17; on its nose after 0.25 / 0.5 / 1 / 2 m of pulling: 72 / 80 / 81 / 82; leans sideways by 50 degrees, over 30 in 82
+  friction 0.4, tumbling 10 rad/s: lands 5.3 m, stops 6.8 m; right way up 52, upside down 19, on its side 29; on its nose after 0.25 / 0.5 / 1 / 2 m of pulling: 70 / 82 / 83 / 83; leans sideways by 50 degrees, over 30 in 83
+  friction 0.6, tumbling 2 rad/s: lands 5.6 m, stops 6.2 m; right way up 70, upside down 15, on its side 15; on its nose after 0.25 / 0.5 / 1 / 2 m of pulling: 78 / 89 / 89 / 89; leans sideways by 52 degrees, over 30 in 89
+  friction 0.6, tumbling 10 rad/s: lands 5.3 m, stops 6.3 m; right way up 63, upside down 20, on its side 17; on its nose after 0.25 / 0.5 / 1 / 2 m of pulling: 75 / 84 / 86 / 86; leans sideways by 52 degrees, over 30 in 86
+two blades, no hoop weighs 150 g
+  friction 0.4, tumbling 2 rad/s: lands 5.6 m, stops 6.8 m; right way up 51, upside down 40, on its side 9; on its nose after 0.25 / 0.5 / 1 / 2 m of pulling: 23 / 23 / 23 / 23; leans sideways by 50 degrees, over 30 in 23
+  friction 0.4, tumbling 10 rad/s: lands 5.3 m, stops 6.8 m; right way up 54, upside down 35, on its side 11; on its nose after 0.25 / 0.5 / 1 / 2 m of pulling: 29 / 29 / 29 / 29; leans sideways by 50 degrees, over 30 in 29
+  friction 0.6, tumbling 2 rad/s: lands 5.6 m, stops 6.5 m; right way up 40, upside down 46, on its side 14; on its nose after 0.25 / 0.5 / 1 / 2 m of pulling: 87 / 100 / 100 / 100; leans sideways by 51 degrees, over 30 in 100
+  friction 0.6, tumbling 10 rad/s: lands 5.3 m, stops 6.3 m; right way up 39, upside down 44, on its side 17; on its nose after 0.25 / 0.5 / 1 / 2 m of pulling: 74 / 96 / 96 / 97; leans sideways by 51 degrees, over 30 in 97

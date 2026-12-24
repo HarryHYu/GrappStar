@@ -1,6 +1,6 @@
 # All guesses before the first test
 
-24 December 2026. **Nothing has been tested.** This folder holds every guess that stands on a test sheet, so that the sums can be judged afterwards. **240 guesses from 28 sheets,** and five older guesses that were replaced.
+24 December 2026. **Nothing has been tested.** This folder holds every guess that stands on a test sheet, so that the sums can be judged afterwards. **247 guesses from 30 sheets,** and five older guesses that were replaced.
 
 **Student, do this once, before the first test:** print [PREDICTIONS.pdf](PREDICTIONS.pdf), read it, sign it with date and time. 5 minutes. **One minute more makes it stronger:** take a photo of the signed page.
 
@@ -24,7 +24,7 @@ One line for each guess: the day it was fixed, the sheet, the question in plain 
 
 - **Two teams disagree? Both lines stay,** marked A and B or sum 1 and sum 2. For the dart in soil there are even three.
 - **"How sure" is new.** No sheet had it. One judgement, by the team that knows all the sums, given on 24 December before any test. On average 60 %.
-- **Some sheets had only a best guess.** Then the range was set on 24 December, also before any test. The column `range_from` says "today" there. 31 lines.
+- **Some sheets had only a best guess.** Then the range was set on 24 December, also before any test. The column `range_from` says "today" there. 34 lines.
 - **`reading`:** so much a ruler or a scale can be off. A value that close to the edge still counts as right.
 
 **Not in the list,** because no result could prove them wrong: "0 to 3 of 3" on the drill sheet (four lines), and shares of 100 gardens, which one garden cannot test. Also not: the drill ends test, "pull it there", the button test, the weekend test.

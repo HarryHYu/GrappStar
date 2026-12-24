@@ -453,6 +453,15 @@ PLAIN = [("The files: 4h and 3d; the black parts of the motor side are 2e and 5e
          ("did in stages 3 and 4", "did in BOOK_1"), ("This stage joins", "This part joins"), ("In this stage only", "On this sheet only"), ("In this stage", "On this sheet"), ("This stage shows", "This part shows"),
          ("**No spring on the plain plastic parts.**", "**No spring on the plain plastic parts. Look for the small sunk S** on the sled, the yoke, all four spring pins, the gear axle, the launch sleeve and the winch shaft: **no S, no spring.** (The two keys and the collar have no room for one.)"),
          ("this stage works without the line", "this part works without the line"), ("from stage 2", "from part A"), ("Winch gear from stage 3", "Winch gear")]
+# less to measure, nothing to buy (his rules): a bank card is 0.76 mm thick (ISO 7810), five are 3.8 mm; half its long side is 43 mm; the long side of an A4 sheet is 29.7 cm
+EASY = {"2_motor": [("cut 40 mm long", "cut 4 cm long: half the long side of a bank card"),
+                    ("perhaps a drill with a 2.5 mm bit", "perhaps a drill with a 2.5 mm bit (none: buy nothing, and tell us if the second pin of the wheel is loose)"),
+                    ("between 0.3 and 1 mm", "you feel it, but it is not more than a bank card is thick")],
+        "4_launcher": [("A luggage scale that goes to 15 kg,", "A luggage scale that goes to 15 kg (none: the stick that shows kilos, PULL_WITHOUT_A_SCALE, and pull 1 kg more each time),"),
+                       ("a tape measure,", "a tape measure (none: a cord with a knot after every long side of an A4 sheet, that is 30 cm),"),
+                       ("up to 4 mm at the start", "up to 4 mm at the start (five bank cards on each other)"), ("It gives more than 4 mm:", "It gives more:"),
+                       ("less than 1 mm", "less than a bank card is thick")],
+        "5_all_together": [("9 m (not more:", "9 m, about ten big steps (not more:")]}
 # these files are printed in another order than the stages: the big deck tile comes last (tools/book_of_plates.py), so step 3 needs a second stand
 STAND = [("The big deck tile alone, without the small one, is your stand. Slide the foot of the right side plate (1, the one with the big SQUARE hole) back under the bridge on the tile until it stops, lower its front: "
           "the foot drops behind the low step. 1 screw at the front of the foot, and the plate stands by itself.",
@@ -475,6 +484,9 @@ def _stage_md(name, title):
     assert name.startswith(("0", "1")) or s.count(WHICH[1]) == 1, (name, "the line which set to follow has changed")
     s = s.replace(WHICH[1] + "\n\n", "")
     for a, b in PLAIN:
+        s = s.replace(a, b)
+    for a, b in EASY.get(name, ()):
+        assert s.count(a) == 1, (name, "a place with something to measure has changed", a)
         s = s.replace(a, b)
     if name == "5_all_together":                             # the emergency list: the whole of it on one page
         h = "\n## It is drawn and the motor does not run any more\n"

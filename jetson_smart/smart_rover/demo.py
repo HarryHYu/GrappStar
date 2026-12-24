@@ -57,7 +57,7 @@ PLAIN = {"too dark or nothing to see": "too dark, or no pattern: switch a light 
 class Demo:
     """One picture in, one finished screen out. No window and no camera in here, so it can be tested."""
 
-    percent = True
+    percent = arrows = True
 
     def __init__(self, height=.20, pitch=20.0):
         self.height, self.pitch = height, pitch
@@ -103,13 +103,17 @@ class Demo:
     def key(self, k):
         pass
 
+    def end(self):
+        """lines to print when the show is over"""
+        return []
+
     def draw(self, img, m, p):
         out = np.zeros((H, W, 3), np.uint8)
         r = max(W / img.shape[1], (H - BAND) / img.shape[0])
         big = cv2.resize(img, None, fx=r, fy=r)
         x0, y0 = (big.shape[1] - W) // 2, (big.shape[0] - (H - BAND)) // 2
         out[:H - BAND] = big[y0:y0 + H - BAND, x0:x0 + W]
-        tr = self.eye.track if m.ok else None
+        tr = self.eye.track if m.ok and self.arrows else None
         if tr is not None:
             k = big.shape[1] / self.eye.cam.calib_size[0]
             for u, v, ground in zip(*tr):
@@ -398,14 +402,25 @@ NAME = "GrappStar desk demo"
 
 
 def main(argv=None, show="demo"):
-    p = argparse.ArgumentParser(prog="python3 -m smart_rover " + show, description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    from . import watch
+    is_watch = show == "watch"
+    p = argparse.ArgumentParser(prog="python3 -m smart_rover " + show, description=watch.__doc__ if is_watch else __doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--camera", help="number of the camera, or a video file (default: the first one that gives a picture)")
-    p.add_argument("--height", type=float, default=.20, help="lens above the blanket, m")
-    p.add_argument("--pitch", type=float, default=20, help="camera looks down by this many degrees")
+    p.add_argument("--height", type=float, default=.40 if is_watch else .20, help="lens above the ground, m")
+    p.add_argument("--pitch", type=float, default=15 if is_watch else 20, help="camera looks down by this many degrees")
     p.add_argument("--window", action="store_true", help="a window, not the whole screen")
     p.add_argument("--save", help="also write the screen into this video file (.mp4)")
     p.add_argument("--seconds", type=float, default=1e9, help=argparse.SUPPRESS)
+    if is_watch:
+        p.add_argument("--read", nargs="+", metavar="FILE", help="read notes of earlier walks, no camera needed")
+        p.add_argument("--speed", type=float, default=.2, help="walking speed, m/s")
+        p.add_argument("--quiet", action="store_true", help="no clicks from the speaker")
     a = p.parse_args(argv)
+    if is_watch and not .02 <= a.speed <= 1:
+        print("--speed must be 0.02 to 1 (metres each second).")
+        return 2
+    if is_watch and a.read:
+        return watch.read(a.read, a.speed)
     if a.camera is not None and number(a.camera) is None:
         if not os.path.isfile(a.camera):
             print(f"I find no video file {a.camera}. Look at its name, or leave out --camera.")
@@ -426,7 +441,15 @@ def main(argv=None, show="demo"):
     cv2.resizeWindow(NAME, W, H)
     full = not a.window
     cv2.setWindowProperty(NAME, cv2.WND_PROP_FULLSCREEN, cv2.WINDOW_FULLSCREEN if full else cv2.WINDOW_NORMAL)
-    src, demo, last, t0, film, said = Source(a.camera), {"rescue": Rescue, "probe": ProbeShow}.get(show, Demo)(a.height, a.pitch), 0, time.time(), None, ""
+    is_film = a.camera is not None and number(a.camera) is None
+    if is_watch:
+        demo = watch.Watch(a.height, a.pitch, a.speed, a.camera if is_film else "")
+        tick = None if is_film or a.quiet else watch.Ticker(a.speed)
+        if demo.log.problem:
+            print(demo.log.problem)
+    else:
+        demo, tick = {"rescue": Rescue, "probe": ProbeShow}.get(show, Demo)(a.height, a.pitch), None
+    src, last, t0, film, said = Source(a.camera), 0, time.time(), None, ""
     fresh = time.time()
     screen = message("ONE MOMENT", ["looking for the camera"], BLUE)
     try:
@@ -436,7 +459,7 @@ def main(argv=None, show="demo"):
                 last, fresh = n, time.time()
                 screen = demo.step(img, t)
                 if src.note:
-                    words(screen, src.note, 30, 50 if show == "demo" else 130, 28, (0, 225, 255))
+                    words(screen, src.note, 30, 50 if show in ("demo", "watch") else 130, 28, (0, 225, 255))
                 word = demo.word
             elif src.state == "ended":
                 break
@@ -470,6 +493,12 @@ def main(argv=None, show="demo"):
                 demo.key("again")
             if k == ord("s"):
                 demo.key("stop")
+            if k in (ord("1"), ord("2"), ord("3")):
+                demo.key(chr(k))
+            if tick is not None and time.time() - t0 > 2 and not tick.playing():
+                print("No sound comes out. Walk by the yellow dot on the screen: one blink = one second.")
+                tick.stop()
+                tick = None
             if k == ord("f"):
                 full = not full
                 cv2.setWindowProperty(NAME, cv2.WND_PROP_FULLSCREEN, cv2.WINDOW_FULLSCREEN if full else cv2.WINDOW_NORMAL)
@@ -477,6 +506,10 @@ def main(argv=None, show="demo"):
         print("Stopped.")
     finally:
         src.stop = True
+        if tick is not None:
+            tick.stop()
+        for line in demo.end():
+            print(line, flush=True)
         src.thread.join(2)
         if film is not None:
             film.release()

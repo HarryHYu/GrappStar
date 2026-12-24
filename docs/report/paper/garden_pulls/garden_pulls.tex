@@ -9,9 +9,9 @@
 \newcommand{\nUse}{\gap{pulls}}\newcommand{\nFull}{\gap{rounds}}\newcommand{\nLim}{\gap{pulls}}\newcommand{\nOut}{\gap{pulls}}\newcommand{\soil}{\gap{soil}}
 \newcommand{\rThick}{\gap{ratio}}\newcommand{\cThick}{\gap{range}}\newcommand{\nThick}{\gap{rounds}}\newcommand{\sThick}{\gap{clear or not}}
 \newcommand{\rMid}{\gap{ratio}}\newcommand{\cMid}{\gap{range}}\newcommand{\nMid}{\gap{rounds}}\newcommand{\sMid}{\gap{clear or not}}
-\newcommand{\rScat}{\gap{scatter}}\newcommand{\kind}{none}
-\newcommand{\tabmiddle}{Thick stick & 6.1 (1.5 to 11) & & \\ Long screw & 6.1 (1.1 to 11) & & \\ Middle stick & 5.0 (1.2 to 9.4) & & \\}
-\newcommand{\tabrounds}{1 & & & \\ 2 & & & \\ 3 & & & \\ 4 & & & \\ 5 & & & \\ 6 & & & \\\midrule 7 & & & \\ 8 & & & \\ 9 & & & \\ 10 & & & \\ 11 & & & \\ 12 & & & \\}
+\newcommand{\step}{\gap{1 or 2}}\newcommand{\rScat}{\gap{scatter}}\newcommand{\kind}{none}
+\newcommand{\tabmiddle}{Thick stick & 6.1 (1.5 to 11) & & & \\ Long screw & 6.1 (1.1 to 11) & & & \\ Middle stick & 5.0 (1.2 to 9.4) & & & \\}
+\newcommand{\tabrounds}{1 & & & \\ 2 & & & \\ 3 & & & \\ 4 & & & \\ 5 & & & \\ 6 & & & \\\midrule 7 & & & \\ 8 & & & \\ 9 & & & \\ 10 & & & \\ 11 & & & \\ 12 & & & \\\midrule 41 to 48 & \multicolumn{3}{l}{only if step 1 does not decide} \\}
 \newif\iffilled\IfFileExists{\resultsdir/numbers.tex}{\filledtrue\input{\resultsdir/numbers.tex}}{}
 % a paragraph of the discussion: all of them in the empty paper, only the right one in the filled paper
 \newcommand{\this}{}\newcommand{\branch}[3]{\renewcommand{\this}{#1}\ifx\kind\this #3\par\else\iffilled\else\textbf{#2} \emph{#3}\par\fi\fi}
@@ -22,7 +22,7 @@
 \noindent\fcolorbox[HTML]{B00020}{FFF5F5}{\parbox{0.95\linewidth}{\small\textbf{\iffilled Filled by the program, not finished.\else Registered plan. Nothing has been pulled.\fi} Red text marks what is missing. This text was drafted by an AI tool. It must not be handed in like this: the student reads the sources, does the test and writes every sentence new.\\[2pt] Fixed on: \rule{2.1cm}{.4pt} \ Signed, student: \rule{2.1cm}{.4pt}\\[2pt] Seen by, adult: \rule{2.1cm}{.4pt} \ Dice: \rule{2.4cm}{.4pt}}}\vspace{4pt}
 
 \begin{abstract}
-A small robot that is stuck in soft ground could pull itself out if a pin in the ground held its rope. The rope pulls level. Then it is an open question what counts on a printed ground screw: its whole width, or only its core. This is the plan of a small test in one garden. A screw 25\,mm wide with a core of 18\,mm will be pulled level beside a plain stick 25\,mm wide and a plain stick 18\,mm wide, all 80\,mm deep. Twelve rounds of three pulls are planned on two mornings, 36 pulls in all, in an order thrown with a die. A person who does not know the piece will read the scale from film and decide which pulls count. A classic formula gives the narrow stick about 0.83 of the pull of the wide one. That is a small difference, and twelve rounds may not be enough to see it. We will report both ratios with their 95\,\% ranges, whatever they are.
+A small robot that is stuck in soft ground could pull itself out if a pin in the ground held its rope. The rope pulls level. Then it is an open question what counts on a printed ground screw: its whole width, or only its core. This is the plan of a small test in one garden. A screw 25\,mm wide with a core of 18\,mm will be pulled level beside a plain stick 25\,mm wide and a plain stick 18\,mm wide, all 80\,mm deep. Twelve rounds of three pulls are planned on two mornings, in an order thrown with a die. Only if they do not decide, eight more rounds follow on one more day, and then the test ends. A person who does not know the piece will read the scale from film and decide which pulls count. A classic formula gives the narrow stick about 0.83 of the pull of the wide one. That is a small difference, and even twenty rounds may not be enough to see it. We will report both ratios with their 97\,\% ranges, whatever they are.
 \iffilled{} The screw, turned in, held \rThick{} times the pull of the wide stick (\cThick, \nThick{} rounds) and \rMid{} times that of the narrow one (\cMid, \nMid{} rounds), both hammered in.\else{} \todo{after the test, and only then: one sentence with the two ratios, their ranges and the number of rounds}\fi
 \end{abstract}
 
@@ -59,41 +59,44 @@ Three answers are possible. (A) The soil between the threads moves with the scre
 
 \textbf{One pull.} The sticks are hammered in with a block of wood. The screw is turned in clockwise and never turned back. A loop of cord lies in the groove 5\,mm above the ground. A luggage scale is pulled level along a board, 1\,cm every 2 seconds. The result is the highest number in the first 5\,cm. We stop at 15\,kg.
 
-\textbf{Rounds.} One round is each piece once, in an order thrown with a die, every pull in fresh ground 40\,cm from any hole. Rounds 1 to 6 are pulled on day one, 7 to 12 on day two. A round is never split between two days. In rounds 11 and 12 the thick stick is also pulled once out of a hole that the screw has made. Two such pulls show only a very large effect, so they are only described.
+\textbf{Rounds.} One round is each piece once, in an order thrown with a die, every pull in fresh ground 40\,cm from any hole. Rounds 1 to 6 are pulled on day one, 7 to 12 on day two. A round is never split between two days. If step 1 of the analysis does not decide, rounds 41 to 48 are pulled on one more day, on fresh ground beside the first, by the same rules. In rounds 11 and 12 the thick stick is also pulled once out of a hole that the screw has made. Two such pulls show only a very large effect, so they are only described.
 
 \textbf{Who decides.} The film shows the scale and a slip with a number, not the piece. A person without the form reads all films in the order of the slips and writes down the kilos, and ``counts'', ``jerk'' or ``stone''. Only then is the form opened. Nobody takes a pull out because its number looks odd. After a stone, a jerk or something broken the round is done again with a new number, and both are reported.
 
 \textbf{Scale.} Two litres of water must show about 2.0\,kg before, between and after. \gap{the three readings}
 
 \section{The analysis, fixed in advance}
-For every round we take $\ln(\text{screw}/\text{stick})$, once for each stick. From the mean $m$ and the standard deviation $s$ of $n$ rounds, the ratio is $e^{m}$ and its 95\,\% range $e^{m\pm t\,s/\sqrt n}$, with $t=2.201$ for 12 rounds. Under 5 rounds there is no verdict. A round in which one of the two pieces reached 15\,kg is not in that ratio, but it is counted aloud. ``Clearly more'' means that the whole range lies above 1, ``clearly less'' that it lies below 1.
+For every round we take $\ln(\text{screw}/\text{stick})$, once for each stick. From the mean $m$ and the standard deviation $s$ of $n$ rounds, the ratio is $e^{m}$ and its 97\,\% range $e^{m\pm t\,s/\sqrt n}$, with $t=2.491$ for 12 rounds and $2.346$ for 20. Under 5 rounds there is no verdict. A round in which one of the two pieces reached 15\,kg is not in that ratio, but it is counted aloud. ``Clearly more'' means that the whole range lies above 1, ``clearly less'' that it lies below 1.
+
+
+\textbf{Step 1,} after 12 rounds: is the answer yes, no or between? Then the test is finished. \textbf{Step 2,} only if it is ``not decided'': eight more rounds, and the same sum once more over all 20. That is the last answer, also if it is ``not decided''. Nobody pulls a round after that. Whoever looks twice is fooled more often by luck. With 95\,\% ranges two equal pieces would look different in 8 of 100 gardens. With 97\,\% it is 5: a wrong yes in 2 or 3, a wrong no in 2 or 3.
 \begin{itemize}
 \item \textbf{Clear yes:} the screw holds clearly more than the middle stick. The thread adds something to the core.
 \item \textbf{Clear no:} it holds clearly less than the thick stick, and not clearly more than the middle one.
 \item \textbf{Between:} clearly more than the middle stick and clearly less than the thick one.
-\item \textbf{Muddle:} anything else.
+\item \textbf{Not decided:} anything else.
 \end{itemize}
-If the answer hangs on one number that lies 2.5 times above or below its neighbours, it counts as a muddle. We never write that two pieces hold ``the same''. The program was written and tried with invented numbers before the test. Anything found by looking around later is called ``found afterwards''.
+If the answer hangs on one number that lies 2.5 times above or below its neighbours, it counts as not decided. We never write that two pieces hold ``the same''. The program was written and tried with invented numbers before the test. Anything found by looking around later is called ``found afterwards''.
 
-\textbf{What 12 rounds can show.} Table~\ref{tab:power} comes from invented gardens. \textbf{A muddle is the most likely single answer as soon as one pull scatters by 28\,\% or more.} We still do 12 rounds and not more, because 36 pulls are what two people can do well on two mornings. No rounds are added after a look at the numbers.
+\textbf{What the two steps can show.} Table~\ref{tab:power} comes from invented gardens. \textbf{If one pull scatters by 28\,\%, half of the gardens still end undecided,} and at 40\,\% about 7 of 10. We stop at 20 rounds all the same: 60 pulls are what two people can do well on three mornings.
 
-\begin{table}[t]\centering\caption{Of 100 invented gardens with 12 rounds: how often the right answer comes, and how often a muddle.}\label{tab:power}\small
+\begin{table}[t]\centering\caption{Of 100 invented gardens, both steps together. (A) or (B) is true, with our calculated difference of 1.21.}\label{tab:power}\small
 \begin{tabular}{@{}lccc@{}}\toprule Scatter of one pull & 20\,\% & 28\,\% & 40\,\%\\\midrule
-Ratio known to a factor of & 1.20 & 1.29 & 1.43\\ (A) or (B) is true: right answer & 56 & 33 & 18\\ (A) or (B) is true: muddle & 41 & 65 & 79\\ Screw 1.5 times the thick stick: yes & 100 & 100 & 91\\ Rounds for 80 right answers & 20 & 36 & 72\\\bottomrule\end{tabular}\end{table}
+Right answer & 76 & 47 & 26\\ Not decided at the end & 22 & 50 & 71\\ Need step 2 & 52 & 74 & 85\\ Found in 80 of 100 gardens: & 1.22 & 1.32 & 1.49\\[-1pt] \quad a ratio of at least & & & \\ Ratio known after 20 rounds & 1.16 & 1.23 & 1.35\\[-1pt] \quad to a factor of & & & \\\bottomrule\end{tabular}\end{table}
 
 \section{Results}
-\nUse{} pulls were used, from \nFull{} rounds with all three pieces, in \soil. Left out: \nOut. Stopped at 15\,kg: \nLim. Single pulls of the thick stick scattered by \rScat{} within a day. Table~\ref{tab:rounds} and Fig.~\ref{fig:all} show every pull.
+\nUse{} pulls were used, from \nFull{} rounds with all three pieces, in \soil. Left out: \nOut. Stopped at 15\,kg: \nLim. The answer came after step \step. Single pulls of the thick stick scattered by \rScat{} within a day. Table~\ref{tab:rounds} and Fig.~\ref{fig:all} show every pull.
 
 \begin{table}[t]\centering\caption{Middle pull in kg. Guess: calculated before the test, for settled soil.}\label{tab:middle}\small
-\begin{tabular}{@{}lccc@{}}\toprule Piece & Our guess & Day one & Day two\\\midrule \tabmiddle\bottomrule\end{tabular}\end{table}
+\begin{tabular}{@{}lcccc@{}}\toprule Piece & Our guess & Day one & Day two & Step 2\\\midrule \tabmiddle\bottomrule\end{tabular}\end{table}
 
 \begin{table}[t]\centering\caption{Every pull in kg. L = stopped at 15\,kg, x = left out.}\label{tab:rounds}\small
 \begin{tabular}{@{}lp{1.5cm}p{1.5cm}p{1.6cm}@{}}\toprule Round & Thick stick & Long screw & Middle stick\\\midrule \tabrounds\bottomrule\end{tabular}\end{table}
 
 \begin{figure*}[t]\centering\iffilled\includegraphics[width=0.95\textwidth]{\resultsdir/figure.png}\else\fcolorbox[HTML]{B00020}{FFFFFF}{\parbox[c][2.6cm][c]{0.93\textwidth}{\centering\gap{figure, drawn by the fixed program}}}\fi
-\caption{Left: every pull. Right: the long screw against the two sticks, with the 95\,\% range. Grey: calculated before the test.}\label{fig:all}\end{figure*}
+\caption{Left: every pull. Right: the long screw against the two sticks, with the 97\,\% range. Grey: calculated before the test.}\label{fig:all}\end{figure*}
 
-\textbf{Screw and thick stick.} The long screw, turned in, held \rThick{} times as much as the thick stick, hammered in (95\,\% range \cThick, \nThick{} rounds): \sThick.
+\textbf{Screw and thick stick.} The long screw, turned in, held \rThick{} times as much as the thick stick, hammered in (97\,\% range \cThick, \nThick{} rounds): \sThick.
 
 \textbf{Screw and middle stick.} It held \rMid{} times as much as the middle stick, hammered in (\cMid, \nMid{} rounds): \sMid.
 
@@ -102,12 +105,12 @@ Ratio known to a factor of & 1.20 & 1.29 & 1.43\\ (A) or (B) is true: right answ
 \branch{yes}{If clear yes.}{In this garden the screw held more than a stick as thick as its core. So something around the core adds hold, also in a level pull. It may be the thread, or the way in: the screw was turned in and the sticks were hammered in, and this test cannot separate the two. The comparison with the thick stick says how much of the full width is reached. A next test would press the narrow stick into a hole made by a screw.}
 \branch{no}{If clear no.}{In this garden the screw held less than a plain stick as wide as itself. For a rope that pulls level, a thread then costs hold instead of adding it. The screw keeps one advantage that we did not measure here: a motor can turn it in and out. Who wants the most hold for a given hole should hammer in a plain stick.}
 \branch{between}{If between.}{The screw held more than its core alone and less than a stick of its full width. So a part of the thread counts. Give the two ranges and no rule.}
-\branch{muddle}{If muddle.}{We could not tell the screw from one of the two sticks. This is not a proof that they are equal. The ranges say what is ruled out. A screw that holds 1.5 times as much as the thick stick would have shown itself in 9 of 10 such tests or more, if one pull scatters by 40\,\% or less. Table~\ref{tab:power} says how many rounds a next test needs. The larger plan with ten strips exists~\cite{bigplan}.}
+\branch{muddle}{If not decided.}{We could not tell the screw from one of the two sticks. This is not a proof that they are equal. The ranges say what is ruled out. A screw that holds 1.5 times as much as the thick stick would have shown itself in nearly every such garden, if one pull scatters by 40\,\% or less. Table~\ref{tab:power} says how large a difference our 20 rounds could find. No round is added now. The larger plan with ten strips exists~\cite{bigplan}.}
 
 \textbf{Against our sums.} \todo{after the test: which of the kilos in Table~\ref{tab:middle} lie outside the calculated range? Which of the two formulas is closer? Say it also if both are wrong}
 
 \section{Limits}
-One garden, two mornings, one size, one depth. The sticks were hammered in and the screw was turned in, so a difference is a difference between \emph{anchors as they are used}, not between shapes. The person who pulls sees the piece; only the reading is blind. The pieces are plastic. A luggage scale is slow, and the pull is one slow pull, not a jerk. Three pieces give two comparisons from the same screw, so the two answers hang together. The soil values in our sums are guesses. Nothing here is a result for sand, for a slope, for the Moon, or for a robot. \gap{what went wrong on the day}
+One garden, two or three mornings, one size, one depth. The sticks were hammered in and the screw was turned in, so a difference is a difference between \emph{anchors as they are used}, not between shapes. The person who pulls sees the piece; only the reading is blind. The pieces are plastic. A luggage scale is slow, and the pull is one slow pull, not a jerk. Three pieces give two comparisons from the same screw, so the two answers hang together. The soil values in our sums are guesses. Nothing here is a result for sand, for a slope, for the Moon, or for a robot. \gap{what went wrong on the day}
 
 \section{Safety and ethics}
 Everybody wears glasses. Nobody stands in line with the cord, and nobody wraps it round a hand. An adult is there for pulls over 5\,kg and has asked about cables and pipes. All holes are filled. No people or animals are studied. \todo{true? change it if not}

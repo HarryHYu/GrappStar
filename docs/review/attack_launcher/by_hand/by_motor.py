@@ -113,8 +113,7 @@ def mistakes():
 
 
 def fat():
-    say("\n== every outline d mm too wide a side (print pose, 0.4 mm layers): overlap in mm3 of parts that must go together. Under 1 = goes ==")
-    A = B
+    say("\n== every outline d mm too wide a side (print pose, 0.6 mm layers): overlap in mm3 of parts that must go together. Under 1 = goes ==")
     from tools import stages as S
     a = S.asm(P)
     pt = {n: np.asarray(p.print_tf, float) for n, p in a.parts.items()}
@@ -125,7 +124,7 @@ def fat():
             return m.sol["home"][n]
         q = prim.place(s, pt[n])
         b = box(q)
-        out, dz = [], 0.4
+        out, dz = [], 0.6
         for i in range(int(np.ceil((b[1][2] - b[0][2]) / dz))):
             cs = q.slice(b[0][2] + (i + 0.5) * dz).offset(d)
             if not cs.is_empty():
@@ -143,6 +142,7 @@ def fat():
     g = lambda n, d: cache.setdefault((n, d), fatp(n, d) if n not in ("motor_white_wheel", "motor_wheel_pin") else m.sol["home"][n])
     say(" " * 40 + "".join(f"{d:9.2f}" for d in ds))
     for t, n, ot in PAIR:
+        cache.clear()                                  # the grown solids are big: keep no more than one row of them
         # each part may shift 0.3 along its shaft: faces that only touch are no fit
         r = []
         for d in ds:

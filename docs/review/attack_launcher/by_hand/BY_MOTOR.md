@@ -36,9 +36,10 @@ Every outline too wide by so much on each side (MEASURED in the drawing, no real
 | ring on disc, shaft on ring | goes | goes | tight |
 | shaft in cover and plate, gears on their posts, long bar, main gear and its shaft, winch gear | goes | goes | **sticks** |
 | small gear on the shaft | goes | just | **sticks** |
+| teeth of the three gears and the winch gear | goes, the last pair just | **rubs** | rubs |
 | hole for the filament (1.75) | 2.1 | 2.0 | 1.9 |
 
-So up to 0.10 all goes together. Plate 1 of BOOK_1 finds a worse printer long before, with the two numbers for it.
+So up to 0.10 all goes together, but the row of gears is the first to rub. The sheet has the way out: "file the teeth lightly where they shine", then ten full turns. Plate 1 of BOOK_1 finds a worse printer long before, with the two numbers for it.
 
 ## Tired hands
 

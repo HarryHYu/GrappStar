@@ -114,7 +114,7 @@ def t1():
     s.poly(*s.turned(47, 49.7, 45, [(0, -1.8), (7, -1.8), (7, 1.8), (0, 1.8)]), fill="1")
     s.arrow((58, 60.7), (53, 55.7), w=0.6)
     s.text(55, 52, "push 20, 150"); s.text(55, 48.4, "or 300 g")
-    s.text(55, 43.4, "lean 45 degrees,"); s.text(55, 39.8, "later also 25")
+    s.text(55, 43.4, "lean 45 degrees,"); s.text(55, 39.8, "later also 20")
     s.text(1, 28.5, "The whole dart", bold=True)
     s.ground(2, 80, 11)
     s.dart(57, 14.2, 0, 1.25, drills=True)

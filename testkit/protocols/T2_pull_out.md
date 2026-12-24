@@ -11,19 +11,19 @@
 - luggage scale checked with T0 (its number must not freeze while you pull)
 - a stick with a mark at 40 cm, a strong stake, 7 m of cord
 - tape measure, 2 boxes, bright tape
-- to compare: the printed plough (`docs/next_version/tests`), filled with coins and paper to the weight of the dart, 5 g apart at most. Dry sand: also the middle scoop (`anchor_c`), as it is, about 70 g
+- to compare: the printed plough (`docs/next_version/tests`), filled with coins and paper to the weight of the dart, 5 g apart at most. Dry sand: also the light scoop (`anchor_c`), as it is, about 70 g
 
 ## Safety
 - **Both arms fully down on their stops before anybody pulls harder than half a kilo.** Else the pull lands on the small gear of the arm motor. If that breaks, the dart cannot let go.
-- Nobody in line with the rope: the anchor can fly back. Glasses, gloves. Plug out before you touch a drill.
+- Nobody in line with the rope: it can fly back. Glasses. Gloves only when no drill turns. Plug out first.
 
 ## Do it
 1. Once: the line pull test, run sheet section 9 (4 kg for PLA). Each day: 5 stick pulls (T9) before and after.
 2. Dart: drill it in, with the pull that worked best in T1. Measure how deep. **Both arms fully down on their stops?** The page says "pods down". If not: no pull, write "arms not down", RELEASE, fresh spot.
-3. Plough or scoop: flat, point towards the scale. Plough arm always in the same hole (25, or your best one). It only skates? Write both numbers, that counts too.
+3. Plough or scoop: flat, point towards the scale. Plough arm always in the same hole (25, or your best one). It only skates? Write both numbers, that counts too. **Light scoop: never over 5 kg.**
 4. Rope to the scale, hook at the 40 cm mark, 4 m from the anchor. Cord from the scale round the stake, which stands 2 m behind the scale. Pull from 3 m to the side.
 5. Rope just tight. Fold a flag of tape on it, a hand before the hook. Tape measure on the boxes beside the rope, **0 at the flag**. Film scale, flag and tape measure in one picture, from the side.
-6. Pull slowly, half a kilo more each second, in sand only 0.1 kg. No jerks. It moves? Do not stop yet. Go on slowly, 120 cm in a minute.
+6. Pull slowly, half a kilo more each second, in sand only 0.1 kg. No jerks. It moves? Go on to 120 cm, 1 cm a second.
 7. Stop at 120 cm, at your limit, when it comes out, or when the dart's nose is up over 15 degrees.
 8. Press RELEASE. Does it come out by itself? Then a fresh spot, half a metre from every old track.
 9. **Main row:** 10 pulls with each anchor in each soil, same day. The page or a lot picks the next.

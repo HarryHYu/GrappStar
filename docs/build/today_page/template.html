@@ -23,7 +23,7 @@ details{border-top:1px solid var(--line)}summary{padding:13px 0;min-height:48px;
 .faults{display:grid;gap:8px}.faults button{text-align:left}.faults .d{background:var(--red);border-color:var(--red);color:#fff;font-weight:600}
 .red h3{margin-top:6px}.red{background:var(--red);color:#fff;border-radius:14px;padding:16px}.ans{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}.ans .w{grid-column:1/3}
 .tick{font-size:16px;min-height:44px;padding:6px 12px}.warn{border:2px solid var(--or);border-radius:12px;padding:10px 14px;margin:12px 0;font-size:16px}
-</style></head><body>
+</style></head><body><p id="copy_note" style="margin:0;padding:14px 16px;border-bottom:3px solid #b3261e;background:#fff;color:#111;font:700 18px/1.4 Arial,Helvetica,sans-serif">This copy may not work here. Use the link from the chat, or a laptop.</p><script>/* a page whose program runs needs no such sentence. In the file preview of an iPhone no program runs, so it stays. Source: scripts/copy_note.html */document.getElementById("copy_note").remove()</script>
 <header><h1 id="day">Today</h1><p class="dim" id="count"></p><button id="broke">Something broke</button><div id="old"></div></header>
 <main><section id="do"><h2 style="margin-top:14px">What can I do now?</h2><div class="seg" id="seg" role="group" aria-label="How much time do you have"></div><div id="list" aria-live="polite"></div></section>
 <section id="print"><h2>What do I print next?</h2><div id="plates"></div></section>
@@ -31,7 +31,7 @@ details{border-top:1px solid var(--line)}summary{padding:13px 0;min-height:48px;
 <section><h2>What is due when?</h2><div id="dates"></div></section>
 <section id="help"><h2 id="hh">Something broke?</h2><div id="walk"></div></section></main>
 <footer class="dim"><h2>About this page</h2><p id="foot"></p><p id="keep"></p><button class="tick" id="clear">Take all ticks away</button></footer>
-<noscript><p class="warn">This page needs JavaScript. Without it: open envelope 1, sheet 2.</p></noscript>
+<p class="warn" id="nojs">No list here? Open envelope 1, sheet 2.</p>
 <script type="application/json" id="data">/*DATA*/</script>
 <script>
 "use strict";(function(){
@@ -41,7 +41,7 @@ function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 function el(t,c,h){var e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e}
 function btn(c,t,f){var b=el("button",c,t);b.type="button";b.onclick=f;return b}
 function img(p,a){var i=el("img");i.src=p[0];i.width=p[1];i.height=p[2];i.alt=a;return i}
-function link(t,p){var a=el("a","",t);a.href=D.base+p;a.target="_blank";a.rel="noopener";return a}
+function link(t,p){var a=el("a","",t);a.href=p.indexOf("://")>0?p:D.base+p;a.target="_blank";a.rel="noopener";return a}
 function hm(m){return m<100?m+" minutes":Math.floor(m/60)+" h "+("0"+m%60).slice(-2)}
 var TZ="Australia/Sydney";function sy(d,o){o.timeZone=TZ;try{return new Intl.DateTimeFormat("en-AU",o).format(d)}catch(e){delete o.timeZone;return new Intl.DateTimeFormat("en-AU",o).format(d)}}
 function clock(d){return sy(d,{hour:"numeric",minute:"2-digit",hour12:true}).replace(/\u202f/g," ")}function hour(d){return +sy(d,{hour:"2-digit",hourCycle:"h23"}).replace(/\D/g,"")}
@@ -49,7 +49,7 @@ function ymd(d){var p=sy(d,{year:"numeric",month:"2-digit",day:"2-digit"}).split
 function days(a,b){return Math.round(ymd(b)-ymd(a))}function when(n){return n==0?"today":n==1?"tomorrow":"in "+n+" days"}
 var T={};D.tasks.forEach(function(t){T["t:"+t.id]=t});T["t:drill"]=D.drill;D.prints.forEach(function(p){T["p:"+p.id]=p});
 function done(k){return k=="t:drill"?!!S.door:!!S[k]}
-function fits(t){return(!t.door||t.door.indexOf(S.door)>=0)&&(!t.after||new Date()>=new Date(D.dates.filter(function(d){return d.id==t.after})[0].at))}
+function fits(t){return!(t.hide&&done(t.hide))&&(!t.door||t.door.indexOf(S.door)>=0)&&(!t.after||new Date()>=new Date(D.dates.filter(function(d){return d.id==t.after})[0].at))}
 function missing(t){return(t.needs||[]).filter(function(k){return!done(k)})}
 function put(k,v){if(v)S[k]=1;else delete S[k];save();draw()}
 function body(t){var o=el("div");if(t.pic)o.append(img(t.pic,"Picture: "+t.t));var u=el("ul");t.do.forEach(function(x){u.append(el("li","",x))});o.append(u);var s=el("div","sheets");t.sheets.forEach(function(x){s.append(link(x[0],x[1]))});o.append(s);return o}
@@ -108,6 +108,6 @@ function walk(j){
 $("broke").onclick=function(){way=[];walk(1)};
 $("clear").onclick=function(){if(this.dataset.sure){S={};save();delete this.dataset.sure;this.textContent="Take all ticks away";draw();scrollTo(0,0)}else{this.dataset.sure=1;this.textContent="Sure? Tap again"}};
 function draw(){drawDates();drawDo();drawPrint()}
-draw();walk();document.addEventListener("visibilitychange",function(){if(!document.hidden){drawDates();drawPrint()}});
+draw();walk();$("nojs").remove();document.addEventListener("visibilitychange",function(){if(!document.hidden){drawDates();drawPrint()}});
 })();
 </script></body></html>

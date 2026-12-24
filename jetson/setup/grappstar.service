@@ -2,7 +2,7 @@
 #
 # setup/install.sh --service fills in @USER@ and @JETSON_DIR@ and installs this
 # file as /etc/systemd/system/grappstar.service. To do it by hand, replace them
-# (for example harry and /home/harry/GrappStar/jetson), then:
+# (for example ann, and the full path of GrappStar/jetson), then:
 #   sudo cp grappstar.service /etc/systemd/system/
 #   sudo systemctl daemon-reload
 #   sudo systemctl enable --now grappstar

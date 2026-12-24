@@ -77,14 +77,15 @@ by the 3S LiPo on XT60 lead #1 (10 A fuse). There are no cells in the dart yet: 
    about 6 or 30.
 1. Meter the supply. Open dart, plug in: from the MP1584's IN+ pad (red probe) to its IN- pad (black), both at the front of the upper deck. Closed dart,
    before you put the plug in: pin 3 to pin 1 of the charge socket (red lead in the V socket of the meter; then the cap back on). Compare with
-   `rail` on the page: within 0.15 V (the INA219 reads after its shunt, so `rail` can be a few tens of mV lower). Write
-   both down.
+   `rail` on the page: within 0.15 V (the INA219 reads after its shunt, so `rail` can be a few tens of mV lower). **Closed dart, or whenever you metered
+   before the plug went in: `rail` may be up to 0.2 V lower** (the video and the computer draw from the cells then; calculated, `firmware/dart/power/POWER.md`).
+   0.3 V or more lower: a weak contact. Write both down.
 2. With nothing running, `current` reads 0 to 5 mA (the INA219 sees the motor rail only).
    When a motor runs (step 3) the current must read **positive**. A negative current means INA219 VIN+ and VIN- are
    swapped: the firmware then treats the sensor as failed (`INA219 MISSING`). Battery unplugged and swap them.
 3. Press `i` on the page: it prints rail, current, and the peak since the last `i`.
 4. Battery state: the third status line shows `battery ok 7.xx V`. That number is the resting voltage
-   with no motor running; it should match the meter within 0.15 V.
+   with no motor running; it should match the meter within 0.15 V (metered before the plug went in: 0.2 V).
 
 Pass: INA219 ok, rail agrees with the meter. If `INA219 MISSING`: battery unplugged, check D4/D5 and 3V3/GND to the
 INA219. Then, with the plug out, plug in USB: Serial Monitor `z` must list 0x40.

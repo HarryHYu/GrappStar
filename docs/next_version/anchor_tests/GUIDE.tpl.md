@@ -35,7 +35,7 @@ Luggage scale, two phones (one films, one ticks), power bank. **Cord: your 1 mm 
 | Full of roots. The thumb only makes a dent | firm lawn |
 | Only a fingernail marks it, or it is full of stones | do not test here |
 
-**Jar test** (start first): fill a third of the jar with soil, add water to three quarters and a drop of washing-up liquid. Shake for 3 minutes, put it down. Mark the height after 1 minute (that is the sand) and after 2 days (that is all). Write both on the form.
+**Jar test** (start first): fill a third of the jar with soil, add water to three quarters and a drop of washing-up liquid. Shake for 3 minutes, put it down. Mark the height after 1 minute (that is the sand) and after 2 days (that is all). Write both on the form. **Each morning also one closed jar of soil from beside the patch,** five presses of the thin rod, weight of a litre (GARDEN_DAY).
 
 **Photos:** the place; the cut soil with a ruler; the jar; each piece in the ground and its hole, ruler beside it, for the first two rounds; anything that broke.
 
@@ -43,7 +43,7 @@ Luggage scale, two phones (one films, one ticks), power bank. **Cord: your 1 mm 
 
 ## 4. How to pull
 
-**Sticks and screws.** Push a stick in by hand until it stands upright, then hammer it down to the ring, wood on top. Turn the screws clockwise with the screwdriver through the head, until a pencil just fits under the head (7 mm). Do not wobble or turn back.
+**Sticks and screws.** Push a stick in by hand until it stands upright, then hammer it down to the ring, wood on top. Soft wood, never steel. Turn the screws clockwise with the screwdriver through the head, until a pencil just fits under the head (7 mm). Do not wobble or turn back.
 
 <img src="img/how_upright.png" width="228" alt="A screw in the ground, the cord in its groove, the scale on a board">
 
@@ -57,7 +57,7 @@ Luggage scale, two phones (one films, one ticks), power bank. **Cord: your 1 mm 
 
 **The same speed every time.** Turn on a ticking clock app (60 ticks a minute). Slide the scale along the board, **one centimetre every two ticks**. For the ploughs one centimetre every tick. Never jerk.
 
-**Reading the number.** Film the scale, the ruler and a slip with the number of the pull, **not the piece**: who reads the film sees no form and does not know which one it is. Before that one practice pull that does not count, with the piece in the picture. **Two numbers for every piece:** the highest one in the first 5 cm of way, and the highest one between 60 and 120 cm. A stick or screw has come out long before that: then the second number is 0. Take them from the film, the scale's hold function can lock too early.
+**Reading the number.** Film the scale, the ruler and a slip with the number of the pull, **not the piece**: who reads the film sees no form and does not know which one it is. Before that one practice pull that does not count, with the piece in the picture. **Two numbers for every piece:** the highest one in the first 5 cm of way, and the highest one between 60 and 120 cm, on the ruler, from where 0.0 ends. A stick or screw has come out long before that: then the second number is 0. Take them from the film, the scale's hold function can lock too early.
 
 ## 5. In which order, and how many
 
@@ -65,7 +65,7 @@ Luggage scale, two phones (one films, one ticks), power bank. **Cord: your 1 mm 
 - **Rounds 1 to 12: thick stick, long screw, middle stick.** 36 pulls on two mornings: rounds 1 to 6 on day one, 7 to 12 on day two, about 1.5 hours of pulling each (a guess: 4 to 5 minutes a pull). **Never split a round.** Summer: done by 10. Step by step: GARDEN_DAY.pdf. Question: does the thread count, or only the core?
 - **In the last two rounds (11 and 12) one pull more, "stick in screw hole":** turn the long screw into fresh ground and out again, press the thick stick into that hole, pull.
 - Rounds 13 to 15, if you want them: thick stick and long screw **straight up**, cord through the hole in the head. The screw must win here. A **second form, "straight up" at the top**.
-- **After round 12 the program works out the 97 % range of both ratios.** Yes, no or between: finished. **Rounds 41 to 48, only if the program says "not decided" after round 12: thick stick, long screw, middle stick,** 24 pulls on a third morning. Fresh ground beside the first patch, order from the die, the same reader without the form. After round 48 nobody pulls another one.
+- **After round 12 the program works out the 97 % range of both ratios.** Yes, no or between: finished. **Not decided and under half way = stop, answer: no clear difference in this ground. From half way on: rounds 41 to 48, thick stick, long screw, middle stick,** 24 pulls on a third morning. The phone page says which. Fresh ground beside the first patch, order from the die, the same reader without the form. After round 48 nobody pulls another one.
 - **Hours left? Rounds 16 to 25: long screw, wide screw, thin stick, dart's drill.** 40 pulls. Question: does the long screw hold more than the wide one? Same front, but 8 cm deep against 5.5. **Stop thin stick and drill both at 5 kg**, else the drill can only lose. Only two hours? Rounds 16 to 20, 20 pulls. Decide that before you start.
 - **Have a steel tent peg or a big nail at home (4 to 8 mm thick)?** Hammer it in 8 cm deep, upright, once in each of rounds 16 to 20. Cord right at the ground, **stop at 6 kg**, more can bend it. **Later, rounds 26 to 30 or more:** plate and ploughs, best in sand.
 - Stone, or a piece broke: the **whole round** again, new number. Keep both, the film reader decides.
@@ -102,7 +102,7 @@ Luggage scale, two phones (one films, one ticks), power bank. **Cord: your 1 mm 
 - The long screw clearly beats the thick stick. The sums say that a thread is worth at most its full width against a level pull. **Clearly under the thick stick and level with the middle one: then only the core counts.** The same question for the dart's drill and the thin stick.
 - The plate holds less than the thick stick. The sums say about 4 to 6 times more, because it cannot tip over. Do not change the prediction afterwards.
 
-**What the rounds can show.** Road posts pulled twice in the same soil by others differed so much that one pull scatters by 28 %. Both steps together (12 rounds, 8 more if needed) find the calculated difference of 1.21 in 76 / 47 / 26 of 100 gardens if one pull scatters by 20 / 28 / 40 %. In 22 / 50 / 71 the answer stays "not decided". The third morning is needed in 52 / 74 / 85. The smallest difference found in 80 of 100 gardens is 1.22 / 1.32 / 1.49 times. Whoever looks twice is fooled more often by luck. So the range is 97 %, not 95 %: over both steps two equal pieces look different in 5 of 100 gardens, a wrong yes in 2 or 3. Fewer than 5 rounds: no verdict.
+**What the rounds can show.** Road posts pulled twice in the same soil by others differed so much that one pull scatters by 28 %. Both steps together (12 rounds, 8 more from half way on) find the calculated difference of 1.21 in 74 / 46 / 25 of 100 gardens if one pull scatters by 20 / 28 / 40 %. In 24 / 52 / 73 the answer stays "not decided". The third morning is needed in 42 / 48 / 43. The smallest difference found in 80 of 100 gardens is 1.23 / 1.33 / 1.51 times. Whoever looks twice is fooled more often by luck. So the range is 97 %, not 95 %: over both steps two equal pieces look different in 5 of 100 gardens, a wrong yes in 2 or 3. Fewer than 5 rounds: no verdict.
 
 ## 8. From the form to the chart
 

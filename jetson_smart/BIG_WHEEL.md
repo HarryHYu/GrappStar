@@ -1,6 +1,6 @@
 # A study: one printed wheel, 15 cm high and 5 cm wide
 
-**Do not print this yet.** First `WHEEL_CHECK.md` must say GO, and one number is missing. So there is no print file here. 24 December 2026. Drawn and sliced on the computer, nothing printed.
+**Do not print this yet.** By the corrected sum (`WHICH_WHEEL.md`) ribs and 5 cm of width already do most of it, at 9.5 cm height. So first `WHEEL_CHECK.md`, then a ribbed ring for the wheels you have ([RIBS.md](../docs/next_version/wheels_first/RIBS.md)). This big one is only for steeper sand, and one number is missing. So there is no print file here. 24 December 2026. Drawn and sliced on the computer, nothing printed.
 
 **The one number to measure: how thick is the rover's axle, in millimetres, where the wheel sits?** We know nothing about it, not even if it is round. If it has a flat side, draw it.
 
@@ -15,7 +15,7 @@
 
 **What it costs the rover**
 
-- **Weight:** half a kilogram more, minus the old wheels. A 3 kg rover becomes 3.5 kg. By our rule that changes nothing in sand (still under 1 of 100 crossings with help). In a loose garden bed about 11 in place of 8.
+- **Weight:** half a kilogram more, minus the old wheels. A 3 kg rover becomes 3.5 kg. By our rule that changes nothing in sand (still under 1 of 100 crossings with help). In a loose garden bed about 6 in place of 4.
 - **Turning force:** each motor must give up to **0.33 N m** (3 kg rover) or **0.54 N m** (5 kg). That is 1.6 times as much as with 9.5 cm wheels. **If the motor can't, it stands still and gets hot.** Nobody knows the rover's motors yet.
 - **Speed:** with the same motor 1.6 times as fast as on 9.5 cm wheels. On sand that is a disadvantage: drive slower.
 - **Room:** 15 cm of height and 5 cm of width at each wheel, also when it steers. The rover stands higher and tips more easily.

@@ -1,4 +1,4 @@
-"""Fit allowances for the Bambu X2D (0.4 nozzle). One place to tune after Harry prints the fit coupon.
+"""Fit allowances for the Bambu X2D (0.4 nozzle). One place to tune after the builder prints the fit coupon.
 
 D53 (22 Dec 2026): opened up after the dart's first real print ("our intricate parts are barely fitting"): the values
 below that say A SIDE are the fit table of base/spec/ASSUMPTIONS.md and of the stage 1 coupon (three sizes of each fit).

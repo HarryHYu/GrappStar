@@ -340,7 +340,7 @@ def test_no_sheet_twice_and_not_too_many():
             for i in keep:
                 assert (f[1], i) not in seen, (f[1], "page", i + 1, "lies in envelope", seen[(f[1], i)], "and", e)
                 seen[(f[1], i)] = e
-    assert count["1"] <= 12 and count["2"] <= 16 and count["3"] <= 20, count
+    assert count["1"] <= 13 and count["2"] <= 16 and count["3"] <= 27, count      # 27: four of them are the pictures of the supports
 
 
 def test_envelope_1_is_the_first_three_days_and_nothing_else():
@@ -434,9 +434,9 @@ def test_the_folder_is_up_to_date():
     for i, s in enumerate(MS.SETS):
         d = os.path.join(MS.OUT, s["folder"])
         files = s["files"]
-        want = [("", None)] + [(MS.name(j, f, len(files)), f) for j, f in enumerate(files, 1)]
+        want = [("", None)] + [(MS.name(j, f, MS.wide(s)), f) for j, f in enumerate(files, 1)]
         have = {os.path.relpath(os.path.join(a, q), d) for a, _, c in os.walk(d) for q in c}
-        assert have == {MS.first(i, len(files))} | {w for w, f in want if f}, say + s["folder"]
+        assert have == {MS.first(i, MS.wide(s))} | {w for w, f in want if f}, say + s["folder"]
         for w, f in want:
             if not f or f[1].endswith(".md"):
                 continue

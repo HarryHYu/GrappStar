@@ -1,6 +1,6 @@
 """Launcher + aim kinematics and sizing (worker cad-launch). Pure numpy, no CAD.
 
-Design: Harry's v10 launcher (originals/handover_launcher_v10.md) sized to the real dart (KEDGE v30).
+Design: the builder's v10 launcher (originals/handover_launcher_v10.md) sized to the real dart (KEDGE v30).
 - Rail pivots on the main axis. Drive gear (sprag #1 inside) on the axis turns the big gear, which rides on the rail
   on its own pin and meshes the rack under the carriage. One big gear turn = cock + fire + reset.
 - Aim: v10 crank-rocker scaled by AIM_K (pitch table identical to v10), driven only by backward wiper turns through a
@@ -32,7 +32,7 @@ DEFAULTS = dict(
     z_drive=26,             # drive gear on the main axis (holds sprag #1, 47 OD)
     face=12.0,              # gear face width
     # aim
-    aim_k=0.6,              # scale of Harry's v10 crank-rocker (full-scale v10 numbers below)
+    aim_k=0.6,              # scale of the builder's v10 crank-rocker (full-scale v10 numbers below)
     aim_rot=-90.0,           # deg, whole crank-rocker rotated about the pivot (pitch table unchanged)
     worm_wheel_z=20,        # crank gear = worm wheel teeth
     worm_starts=1,

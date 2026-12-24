@@ -1,4 +1,4 @@
-"""Makes today.html: one phone page, works offline, everything inside.   python3 make.py [--base URL OUT.html]
+"""Makes today.html: one phone page, works offline, everything inside.   python3 make.py [--base URL OUT.html [--help-page LINK]]
 Without --base the links to the sheets are relative (the file lies in the repository). With it they start with URL, for a copy that lies somewhere else.
 Read by this program, never typed: names, minutes, grams and pictures of the prints, the numbers of the sheets in docs/student, the answers of the help page.
 The sentences are in facts.py, each with the words of its paper; the program stops when a paper no longer says them. Only dates.json is typed."""
@@ -118,7 +118,9 @@ def build_page(pictures=True):
 def main():
     base, out = (sys.argv[2].rstrip("/") + "/", sys.argv[3]) if "--base" in sys.argv else ("../../../", H + "/today.html")
     d = build_page(); d["made"] = subprocess.run(["git", "-C", R, "log", "-1", "--format=%cI"], capture_output=True, text=True, check=True).stdout.strip(); d["base"] = base
+    if "--help-page" in sys.argv: d["helppage"] = sys.argv[sys.argv.index("--help-page") + 1]   # the help page online: on GitHub a phone shows only its source text
     t = open(H + "/template.html", encoding="utf-8").read(); need(t.count("/*DATA*/") == 1, "template.html without /*DATA*/")
+    note = H + "/../../../scripts/copy_note.html"; need(not os.path.exists(note) or open(note, encoding="utf-8").read().strip() in t, "template.html: take the sentence of scripts/copy_note.html again")
     t = t.replace("/*DATA*/", json.dumps(d, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")); open(out, "w", encoding="utf-8").write(t)
     print(f"{len(d['tasks']) + 1} things to do, {len(d['prints'])} prints, {len(d['wait'])} not yet, {len(d['help']['first'])} faults with {len(d['help']['nodes'])} pages, {len(t.encode()) / 1e6:.2f} MB: {out}"); need(len(t.encode()) < 1.5e6, "over 1.5 MB")
 if __name__ == "__main__": main()

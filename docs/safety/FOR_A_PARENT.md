@@ -18,7 +18,7 @@
 | **Sat 26, Sun 27 Dec** | The same drill in a bed one spade deep. A thin rod, 10 cm deep | shows the spot. **byda.com.au not looked at? Only a bucket** |
 | **Mon 28, Tue 29 Dec,** from 6:00 | Garden: 18 pulls a morning with a cord and a luggage scale, up to 15 kg. Glasses on, nobody in line with the cord, a towel over it | **there all the time, 3 hours.** Evening: somebody reads the films, 45 minutes |
 | **Sat 2 Jan,** 2 hours | The dart is put together, with a knife and a 220 °C iron | at home while the iron is on |
-| **Sun 10 Jan,** from 6:00 | Sand: a stuck cart, 20 pulls, also up to 15 kg, the same rules. No dry sand near? Day off | **there all the time, 3.5 hours** |
+| **Sun 10 Jan,** from 6:00 | Sand: a stuck cart, 18 pulls, also up to 15 kg, the same rules. No dry sand near? Day off | **there all the time, 3.5 hours** |
 | **24, 26, 27, 28, 29 Dec, 2, 7, 8 Jan** | The printer runs, 1 to 6 hours. Big prints start at 7 in the morning | knows that it runs. **Somebody is at home and awake until it ends.** Smoke alarm in the room. Fire: out, 000 |
 | **Extra, only if you like** | A small screw in the garden, 1 hour. Two evenings with solder and the first big battery, 3 hours each. A small motor with that battery, 30 minutes | **only with you in the room.** Read the battery card first |
 

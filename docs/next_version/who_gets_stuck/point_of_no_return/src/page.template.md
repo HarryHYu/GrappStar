@@ -4,13 +4,22 @@
 
 ## 1. The answer in short
 
-- **We do not know the number yet, but by our sums it is about one turn or less, not ten.** For a motor that can push 0.3 times the weight:
+- **We do not know the number. By our sums it lies between a tenth of a turn and several turns. So stop at once, do not count.** For a motor that can push 0.3 times the weight:
 
 | Wheel | Point of no return, best guess of sum 2 | Range of sum 2 | Sum 1 |
 |---|---|---|---|
 | **Smooth** (like the printed cart) | **{{NRs}} turns** | {{NRRs}} | under {{S1MAX}} turns, so at once |
 | **Ribbed or rough** (like most rovers) | **{{NRr}} turns** | {{NRRr}} | at once |
 
+- **It hangs most on how hard the motor pushes,** and 0.3 is only our guess. Sum 2, cart wheel, best guess:
+
+| The motor pushes, share of the weight | 0.2 | **0.3** | 0.4 | 0.5 |
+|---|---|---|---|---|
+| Smooth wheel, turns | 0.3 | **1.3** | 3.7 | 8 |
+| Ribbed wheel, turns | 0.04 | **0.2** | 0.5 | 1.1 |
+
+- **So measure the push of your motor, best on the same day:** luggage scale tied *behind* the rover, wheels turning slowly on smooth, undug sand. Only with a rover that may get sand, never the good one: sand ruins its motors. On a hard floor it pushes more than on sand, so that number is too kind.
+- *Changed on 24 December, before any test: this page said "about one turn or less". Another session worked it out again and showed that this number hangs on one guess.*
 - **The two sums do not agree.** Sum 1 looks at the hardest moment on the way out, sum 2 spreads the work over the way. The truth should lie between them. That is why the test is worth doing.
 - **Ribs dig much faster than smooth wheels.** This is the surest result, because it is in the measurements. A smooth wheel at 90 % slip had sunk only 7.5 mm. A ribbed one at 80 % slip had sunk 44 mm (bigger wheel and more load, but the same trend in all sources).
 - **A real small rover stopped for good after about 3.5 turns** on loose poppy seeds, and it slipped from the first moment (measured by others, turns calculated by me from their graph).

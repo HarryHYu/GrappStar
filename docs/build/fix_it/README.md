@@ -1,17 +1,44 @@
 # What is wrong? The help page for the first tests
 
-Open **`fix_it.html`** in the browser of the phone. One file, works without internet, remembers the place.
+Open **`fix_it.html`** in the browser. **On an iPhone open it from a website, or use a laptop:** the preview of saved files there runs no programs (read, not tried by us). One file, works without internet, remembers the place.
 
 | File | What |
 |---|---|
 | `fix_it.html` | the page. Made by `build.py`, do not edit |
-| `tree_a.py`, `tree_b.py`, `tree_c.py` (small tests), `tree_d.py` (the plastic dart in one evening, small screw, tonight's print), `tree_e.py` (electronics evenings), `tree_f.py` (hand winch on the cart, two sand mornings), `tree_g.py` (one motor on a cable, print doctor), `tree_h.py` (small pieces of dart round 11) | the questions and answers, each with its source |
+| `tree_a.py`, `tree_b.py`, `tree_c.py` (small tests), `tree_d.py` (the plastic dart in one evening, small screw, tonight's print), `tree_e.py` (electronics evenings), `tree_f.py` (hand winch on the cart, two sand mornings), `tree_g.py` (one motor on a cable, print doctor), `tree_h.py` (small pieces of dart round 11), `tree_i.py` (wire check, first battery minutes, driving webcam) | the questions and answers, each with its source |
 | `page.html` | look and buttons |
 | `build.py` | `python3 build.py` makes page and `SOURCES.md`; `--pics` draws the pictures again (needs Pillow, pdftotext, pdfimages, node with Playwright, and the branch `helper/brief` fetched) |
 | `test_tree.js` | `node test_tree.js` walks every way: no dead ends, no circles, pictures there, a red page before every danger |
+| `test_slow.js` | how long a slow phone on a slow line waits until **Danger now** works |
+| `test_nojs.js` | where no program runs (file preview of an iPhone): the danger words and "This copy may not work here" are visible |
 | `test_page.js` | `node test_page.js 360` presses every button in a phone sized browser |
 | `find_words.py` | other words for the faults ("thing snapped"), for the search box |
 | `search_cases.json`, `test_search.js` | `node test_search.js --list`: 214 sentences as somebody would type them, is a right page among the first three hits? `fresh`, `fresh2`, `fresh3`, `fresh4` were written by helpers who had not seen our words. Right before the repair: 34 of 40, 13 of 24 (then came the groups of equal words), 33 of 40, 24 of 30 |
 | `SOURCES.md` | file and line for every answer, and which words are our own |
 | `NO_ANSWER.md` | faults without an answer in our papers |
 | `shots/` | sixteen photos of the page |
+
+## Can a stranger find it? (24 December 2026)
+
+Six fresh helpers (language programs, no people) got 60 faults described like a photo, without our words. They saw only the page in front of them and tapped. The 60 right end pages were drawn by chance before.
+
+| | Before the repair (faults 1 to 30) | After it (faults 31 to 60, other faults) |
+|---|---|---|
+| Reached the intended page | 28 of 30 | 30 of 30 |
+| Ended on another page | 2 | 0 |
+| Gave up, dead end | 0 | 0 |
+| Went back at least once | 12 of 30 | 2 of 30 |
+| Taps, middle value | 5 | 4 |
+
+**Read it with care.** The two groups had different faults. The first helpers often sent many taps in one go, without reading each page; the second ones did it less. So a part of the 12 may be their haste and not our menus. One of the 2 was missing in the automatic count and was found by reading the helper's report. A person with cold hands and a fault in front of them will do worse. **No student has tried it yet.**
+
+The most important find of round one: "the lid does not go down" said "turn it by hand" without asking if a motor is inside. Now it asks. Of round two: a loaded launcher with loose loops on its drum was sent to "empty it with one shot". No sheet says that this is safe. Now: nobody touches it, ask for help. The repairs after round two are in `tree_j.py` and **no walk has tested them.**
+
+## How long until the first tap works? (`test_slow.js`, a simulated phone, not a real one)
+
+| Reception | Danger now | What to do in a fire | Small tests | All pictures |
+|---|---|---|---|---|
+| 1.6 Mbit/s | 0.6 to 0.9 s | 0.7 to 1.0 s | 2.5 s | 24 s |
+| 0.4 Mbit/s | 1.5 s | 1.6 s | 9.7 s | later |
+
+Before, everything waited 24 s at 1.6 Mbit/s. **No reception:** a page that is already open keeps working. Loading it again fails. Keep the tab open before you go into the garden, or take a laptop with the file.

@@ -48,6 +48,29 @@ Small numbers: three readers each, one invented hand, and set 2 is not the same 
 
 **One fresh reader** with only the page, on the pounds evening: 1.4 minutes, 18 of 18 numbers right, one message with two questions. One of them was not on the page: were the numbers perhaps changed to kg already? It is there now, with six smaller repairs. That last version was not played again.
 
+## The evening after the first sand morning, played with invented photos
+
+`make_photos.py FOLDER --sand clear` (or `no_easier`, `trap`) draws four photos of the long page "Sand test, morning 1", 18 pulls, and a message.
+
+| Morning | What the command says |
+|---|---|
+| Clear | locked 1.0, free 0.5, turned 0.3 times its weight, each with our guess beside it, ready for the letter. The scoop morning stays |
+| Turned wheels no easier | 0.7 times: a light anchor is most likely not worth building. No scoop is printed |
+| Trap: damp below 5 cm, helper's push forgotten, one round not whole, 16 kg over the stop, scale in pounds | no result, no number for the letter, the whole morning again on dry sand |
+
+| What went wrong before | Now |
+|---|---|
+| Three whole rounds of six already gave the middle of each kind, and so the comparison | nothing before the sixth round, neither in the report nor in the list of our guesses |
+| **The helper's push was missing: 0.7 kg were added, and nobody was told that it is a guess** | said each time, and the number is "NOT READY" for the letter. It can still be measured at home |
+| Damp sand counted as dry sand | the line "dry and loose down to". Under 18 cm: no result |
+| 17 kg were taken although the page says stop at 15 | asked back |
+| The locked pull of a round without a free one fell out without a word | it is counted and the missing pull is named |
+| "Times its weight" was worked out nowhere | "Numbers for the letter", only complete ones say measured |
+
+**One fresh reader** with only the page, on the trap evening: 1.2 minutes, all 30 boxes right, five questions in one message, no trap taken. They found one more hidden guess (the push, in the damp case) and unclear places. Repaired after that, not played again.
+
+**Wishes for the sand page:** a box "Cart and load ____ kg" (all "times its weight" hang on it), "Dry down to ____ cm" beside "loose down to", "2 litres show ____ kg / lb", and more than 3 mm between the two strokes in "how it ended": a ring that touches a stroke looks like a b for broke.
+
 ## Boxes that make reading hard: a list for the owners of the pages
 
 ![Four places where the form itself causes the trouble](narrow_boxes.png)

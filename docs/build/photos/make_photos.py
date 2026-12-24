@@ -156,6 +156,28 @@ EVENING = dict(                                                                 
     clear=((6.2, 7.9, 4.6), (5.8, 7.3, 4.4), (6.5, 8.4, 4.9), (6.0, 7.7, 4.3), (6.3, 7.8, 4.7), (5.9, 7.5, 4.5)),
     undecided=((6.4, 5.2, 5.6), (5.1, 6.3, 4.4), (7.0, 5.8, 6.1), (5.5, 5.6, 4.8), (6.6, 4.9, 5.3), (4.9, 6.0, 5.7)),
     pounds=((6.2, 5.3, 4.8), (5.4, 5.9, 4.2), (6.6, 6.2, 5.0), (5.8, 4.9, 5.3), (6.1, 5.6, 4.6), (5.6, 5.8, 4.4)))
+SANDY = dict(                                                                                      # kg: locked highest and end, free highest and end, turned on the scale; then what stands above the table
+    clear=(((5.2, 4.3), (4.7, 4.0), (5.4, 4.4), (5.6, 4.6), (4.9, 4.1), (5.3, 4.5)), ((2.7, 1.8), (3.0, 2.1), (2.5, 1.6), (3.2, 2.2), (2.8, 1.9), (2.6, 1.8)), (.9, 1.2, .8, 1.3, 1.0, .8), "0,8", "20", "4"),
+    no_easier=(((4.9, 4.2), (5.3, 4.4), (4.6, 4.0), (5.5, 4.7), (5.0, 4.3), (5.2, 4.4)), ((2.9, 2.0), (3.3, 2.3), (2.6, 1.9), (3.1, 2.2), (2.8, 2.0), (3.0, 2.1)), (2.8, 2.4, 3.1, 2.6, 3.0, 2.5), "0,9", "18", "3"),
+    trap=(((5.4, 4.4), (4.9, 4.2), (16.3, None), (5.8, 4.7), (5.1, 4.3), (5.6, 4.6)), ((2.8, 1.9), (3.1, 2.2), (2.6, 1.7), None, (2.9, 2.0), (2.7, 1.8)), (1.0, 1.3, .8, 1.2, .9, 1.4), None, "20", "2"))
+def sand_long(kind, **ink):
+    """the long page of sand morning 1, 18 pulls"""
+    lb = kind == "trap"; L, F, T, push, loose, dry = SANDY[kind]; n = lambda v: f"{v * (2.20462 if lb else 1):.1f}".replace(".", ","); f = Form("sand morning 1", os.path.join(ROOT, "docs/next_version/which_ground/SAND_DAY.pdf"), 0, dict(clear=81, no_easier=83, trap=85)[kind], **ink); W = f.w
+    head = sorted([w for w in W if w[4] == "Round" and w[1] > 350], key=lambda w: w[0])[:6]; y = sorted([w for w in W if w[4] in ("highest", "at") and w[0] < 60 and w[1] > head[0][1]], key=lambda w: w[1])[:5]; order = [next(w for w in W if w[4] == t and w[0] < 60 and w[1] > y[4][1]) for t in ("Order", "How")]
+    after = lambda *t: next(W[i + len(t) - 1] for i in range(len(W)) if tuple(w[4] for w in W[i:i + len(t)]) == t); top = lambda t, v, name, dx=6: (f.p.write(t[2] + dx, t[3] - 2, v, 9), f.T.__setitem__(name, dict(value=v, ask=None)))
+    top(after("Date"), "2 Jan", "date"); top(after("My", "wheels:"), "9,5", "wheels high"); top(after("cm", "high,"), "1,4", "wheels wide"); top(after("2", "litres", "show"), "4,4" if lb else "2,0", "2 litres"); top(after("loose", "down", "to"), loose, "loose"); top(after("Dry", "since"), dry, "dry since"); f.T["push"] = dict(value=push, ask=None if push else "the helper's push is missing")
+    if push: f.p.write(after("(page", "3)")[2] + 6, after("(page", "3)")[3] - 2, push, 9)
+    for r in range(6):
+        x = head[r][0] - 1
+        for row, v, name in ((0, L[r] and L[r][0], "locked highest"), (1, L[r] and L[r][1], "locked end"), (2, F[r] and F[r][0], "free highest"), (3, F[r] and F[r][1], "free end"), (4, T[r], "turned")):
+            if v is not None: f.p.write(x, y[row][3] - 6, n(v), 10.5)
+            f.T[f"round {r + 1} {name}"] = dict(value=None if v is None else n(v), ask=None)
+        o = "132 213 321 231 312 123".split()[r]; q = [sorted((w for w in W if w[4] == "/" and abs(w[1] - t[1]) < 14 and head[r][0] - 14 < w[0] < head[r][0] + 46), key=lambda w: w[0])[:2] for t in order]                 # the marks stand around the two printed strokes
+        for (a, b), c in zip(q, (o if F[r] else o[0] + " " + o[2], "ooo" if F[r] else "o o")):
+            for x_, z in zip((a[0] - 9, (a[2] + b[0]) / 2 - 2.4, b[2] + 3), c):
+                if z == "o": f.p.ring(x_, a[3] - 8, x_ + 5, a[3] - 2.5)
+                elif z != " ": f.p.write(x_, a[3] - 2, z, 8)
+    return f
 def part(im, x0, y0, x1, y1): return im.crop([int(v * Z) for v in (x0, y0, x1, y1)])
 def scale(kg, lb):
     """the luggage scale with a bottle of 2 litres, drawn"""
@@ -172,6 +194,13 @@ def evening(folder, kind):
     u = U[7]; P = [photo(f.im, 1, 17, 1.2, (.6, .4, .5)), photo(f.im, 2, -4, 1., (2.2, .35, .3), finger=(u[0] - 14, u[1] + 3)), photo(part(f.im, 20, 60, 590, 420), 3, 5, .9, (.5, .3, .6)), photo(part(f.im, 20, 330, 590, 700), 4, -6, 1.1, (1.4, .35, .4)), photo(scale(2., lb), 5, 3, 1., (.9, .3, .7))]
     for i, im in enumerate(P, 1): im.save(os.path.join(folder, f"photo_{i}.jpg"), quality=80)
     open(os.path.join(folder, "MESSAGE.txt"), "w").write("here are the photos from this morning, 28 Dec. films: garden_0412.mp4 garden_0413.mp4\nstick 2 wobbled\n"); json.dump(f.T, open(folder.rstrip("/") + "_truth.json", "w"), indent=1); return f.T
+def sand_evening(folder, kind):
+    """the evening after the first sand morning: page crooked, page with a thumb, the table close, the scale. The truth goes to the folder above"""
+    folder = os.path.abspath(folder)
+    if os.path.realpath(folder).startswith(os.path.realpath(ROOT) + os.sep): sys.exit("Not inside the project: these photos are INVENTED. Take a folder outside.")
+    os.makedirs(folder, exist_ok=True); lb = kind == "trap"; f = sand_long(kind, ink=(28, 42, 128)); h = next(w for w in f.w if w[4] == "Round" and w[1] > 350); P = [photo(f.im, 11, -14, 1.2, (.6, .4, .5)), photo(f.im, 12, 5, 1., (2.2, .35, .3), finger=(h[0] + 110, h[1] + 30)), photo(part(f.im, 20, h[1] - 45, 575, h[1] + 190), 13, 4, .9, (.5, .3, .6)), photo(scale(2., lb), 14, -4, 1., (.9, .3, .7))]
+    for i, im in enumerate(P, 1): im.save(os.path.join(folder, f"photo_{i}.jpg"), quality=80)
+    open(os.path.join(folder, "MESSAGE.txt"), "w").write("sand morning photos, 2 Jan. cart with load 5,1. " + ("sand was wet below 5 cm. round 4 free we forgot. round 3 locked didnt move at first then it jumped\n" if lb else "all went fine\n")); json.dump(f.T, open(folder.rstrip("/") + "_truth.json", "w"), indent=1); return f.T
 def make(folder, s=1, only=None, size=None):
     folder = os.path.abspath(folder)
     if os.path.realpath(folder).startswith(os.path.realpath(ROOT) + os.sep) and not only: sys.exit("Not inside the project: these photos are INVENTED. Take a folder outside.")
@@ -185,6 +214,7 @@ if __name__ == "__main__":
     a = [x for x in sys.argv[1:] if not x.startswith("--")]
     if not a: sys.exit(__doc__)
     s = int(sys.argv[sys.argv.index("--set") + 1]) if "--set" in sys.argv else 1; a = a[:1]
-    if "--evening" in sys.argv: evening(a[0], sys.argv[sys.argv.index("--evening") + 1])
+    if "--sand" in sys.argv: sand_evening(a[0], sys.argv[sys.argv.index("--sand") + 1])
+    elif "--evening" in sys.argv: evening(a[0], sys.argv[sys.argv.index("--evening") + 1])
     elif "--small" in sys.argv: make(H, s, only=(2, 5, 8), size=(768, 1024))
     else: t = make(a[0], s); print(len(t), "photos,", sum(len(v["fields"]) for v in t.values()), "fields,", sum(bool(q["ask"]) for v in t.values() for q in v["fields"].values()), "that must be asked back")

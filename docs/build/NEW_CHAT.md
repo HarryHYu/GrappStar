@@ -45,7 +45,7 @@ You can not see what was done at home. Not in `--state`? Ask: "What did you fini
 
 | The student sends | You open |
 |---|---|
-| any sentence, question or number | **`docs/build/answers/ANSWERS.md`. Read it whole before your first answer** (about 78 kB, in parts): rules, days, about 100 kinds of message |
+| any sentence, question or number | **`docs/build/answers/ANSWERS.md`. Read it whole before your first answer** (13 kB): rules, danger, days, and the list of about 130 kinds of message. Then open only the file of the line that fits |
 | a photo of a filled page | `docs/build/WHEN_A_PHOTO_COMES.md`. About 2 of 100 boxes are read wrong without a doubt: read every number back before you keep it |
 | a number in passing, in the middle of a grumble | keep it first: `python3 scripts/after_a_test.py --said "TEXT"`, then answer |
 | a file or copied text of a phone page | `python3 scripts/after_a_test.py FILE`, then send its first three lines |

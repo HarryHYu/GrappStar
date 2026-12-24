@@ -12,7 +12,13 @@ CASES = json.load(open(H + "/cases.json", encoding="utf-8"))
 
 def test_quotes_files_and_prediction_lines():
     b = make.faults(); assert not b, "\n".join(b)
-def test_the_page_is_new(): assert open(H + "/ANSWERS.md", encoding="utf-8").read() == make.text(), "run python3 make.py"
+def test_the_pages_are_new():
+    P = make.pages(); assert all(os.path.exists(f"{H}/{n}") and open(f"{H}/{n}", encoding="utf-8").read() == x for n, x in P.items()), "run python3 make.py"; assert {f for f in os.listdir(H) if f.endswith(".md")} == set(P) | {"README.md"}
+def test_one_short_page_first():
+    """danger stands in the first page in full, every line is in its list and in one file only, and the list stays short"""
+    P = make.pages(); first = P["ANSWERS.md"]; assert len(first.encode()) < 16000 and len("\n\n".join(make.index(1))) < 6000
+    for r in ROWS: assert first.count(f"**{r['id']}** ") == 1 and sum(f"| **{r['id']}** " in x for x in P.values()) == 1, r["id"]; assert not r["id"].startswith("danger") or f"| **{r['id']}** " in first
+    new = dict(ROWS[-1], id="brand_new", group="A group nobody knows yet"); assert make.file_of(new) == "talk" and make.file_of(dict(new, id="garden_new")) == "garden"
 def test_a_changed_paper_is_noticed():
     r = dict(ROWS[0], src=[(ROWS[0]["src"][0][0], "Do touch it.")]); assert any("does not say" in x for x in make.faults([r]))
 @pytest.mark.parametrize("k", [k for k in CASES if k != "note"])

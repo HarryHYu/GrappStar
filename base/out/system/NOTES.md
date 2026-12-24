@@ -2,6 +2,8 @@
 
 Page: `base/out/system/sim.html`, built by `python -m tools.system_sim --shots` (from `base/`; the D51 build is forced). Built 2026-12-23 00:23 from base/cad/parts and spec/params.py at 2788d94 with uncommitted changes in base/cad/parts/launch_dart_v37_solid.npz, base/cad/parts/steps_d54.py, base/cad/parts/winch.py, base/spec/BASE_PROGRESS.md, base/spec/D51.md, base/spec/DECISIONS.md, base/spec/params.py (the base was being made more compact while this ran), kedge/out37 and the D51 landing pick in base/out/system/landing (tools/system_landing.py; render/motion/motion.json only for the carriage stroke shape). Rerun `python -m tools.system_landing --node-path <rapier dir>` when the launch or the dart changes, then `python -m tools.system_sim --shots`: every number below is recomputed.
 
+**The page and these notes can differ.** While the landing here was found with older, stronger springs, the page shows the mission with today's springs (tools/mission_page_springs.py, called at the end of this program). The numbers below belong to the older landing until tools/system_landing.py has found a new one.
+
 ## How the page is put together
 
 - Base: the D51 Assembly (frame, drum, launch, winch) for parts, meshes, joints and kin(); the mission order and state keys from the D51 TIMELINE, driven at real-time motor speeds (wiper 45 rpm no load, 15 N m stall; the D52 winch drum 1.5 x wiper, the collar in or out in 29.3 wiper deg, the sleeve's 36 deg of play; line counted on the drum pack radius). The rover is not modelled: during the tow the whole base slides along x.

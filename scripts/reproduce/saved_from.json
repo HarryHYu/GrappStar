@@ -405,7 +405,7 @@
 }
 },
 "base/physics: python3 kick.py": {
-"seconds": 121,
+"seconds": 77,
 "saved": [
 "base/out/d51/physics/kick.json"
 ],
@@ -461,7 +461,7 @@
 "base/tools/params.py": "841d5244638a2452",
 "base/tools/params_stub.py": "6fdc8bb699a930fd",
 "base/tools/stage_kit.py": "3fa75f6e1413ce6c",
-"base/tools/stages.py": "d7f3cab2213f72ea",
+"base/tools/stages.py": "f6d8fc8484d84603",
 "base/tools/timeline.py": "f9e2de331d6477ef"
 }
 },

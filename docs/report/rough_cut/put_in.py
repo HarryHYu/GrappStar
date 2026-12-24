@@ -4,6 +4,7 @@
     python3 docs/report/rough_cut/put_in.py FOLDER
 
 FOLDER   all your clips together, named by the letter of the shot: A.mov, D_take2.mp4, k 3.MOV. Any size, sideways or upright.
+         Names of the phone work too, if a .txt file in FOLDER says which is which, one line for each:  IMG_1234.MOV = D take 2
          A still picture works too, for example N.png, the card with the names.
          The text you copied from the page shots.html, saved as a .txt file: it says which take is good.
          voice_long.m4a and voice_short.m4a: you speak the text of NARRATION.pdf, one recording for each film, started together with the film.
@@ -14,7 +15,9 @@ WORDS.txt is made in FOLDER by the first run: there you fill the gaps like [meas
 
 The films come out in docs/report/rough_cut/my_films, each with its subtitles (.srt) and with SAY_....txt, what is said at which second. The film before is kept beside them. If something is wrong, the last good film stays as it is.
 Your clips are only read, never changed, and nothing goes to the internet. Needs ffmpeg and Pillow (Mac: brew install ffmpeg, pip3 install pillow)."""
+import io
 import json
+import math
 import os
 import re
 import shutil
@@ -30,7 +33,7 @@ except ImportError as e:
     sys.exit(f"Stop: {e.name} is missing. Type: pip3 install pillow")
 
 H = os.path.dirname(os.path.abspath(__file__)); OUT = H + "/my_films"; NAME = dict(long="my_film_4_minutes.mp4", short="my_film_55_seconds.mp4")
-KEYS = [*r.SHOT, *r.EXTRA]; LET = {chr(65 + i): k for i, k in enumerate(KEYS)}; PIC = (".png", ".jpg", ".jpeg")
+KEYS = [*r.SHOT, *r.EXTRA]; LET = {chr(65 + i): k for i, k in enumerate(KEYS)}; PIC = (".png", ".jpg", ".jpeg", ".heic", ".heif")
 EXT = PIC + (".mov", ".mp4", ".m4v", ".mkv", ".webm", ".avi", ".3gp")
 BOX = (1920, 910)                                      # the picture ends above the words, so that no ruler and no scale is hidden
 LOUD = -18.0
@@ -38,9 +41,9 @@ LOUD = -18.0
 
 def name_of(fn):
     """'D_take2.mov' -> ('D', 2, 0). Not one of ours: None"""
-    s = os.path.splitext(fn)[0].strip(); t = re.search(r"[ _-]*turn[ _-]*(90|180|270)", s, re.I); turn = int(t[1]) if t else 0
+    s = re.sub(r"\[[^]]*\]|[^\x20-\x7e]", " ", os.path.splitext(fn)[0]).strip(); s = re.sub(r"(?<=\d)\s*\(\d+\)$", "", s); t = re.search(r"[ _-]*turn[ _-]*(90|180|270)", s, re.I); turn = int(t[1]) if t else 0
     s = s[:t.start()] + s[t.end():] if t else s
-    m = re.fullmatch(r"(?:shot[ _-]*)?([A-Ra-r])(?:[ _-]*\(?(?:take|t)?[ _-]*(\d{1,2})\)?)?", s, re.I); return (m[1].upper(), int(m[2]) if m[2] else None, turn) if m else None
+    s = s.strip(); m = re.fullmatch(r"(?:shot[ _-]*)?([A-Ra-r])(?:[ _-]*\(?(?:take|t)?[ _-]*(\d{1,2})\)?)?", s, re.I); return (m[1].upper(), int(m[2]) if m[2] else None, turn) if m else None
 
 
 def voice_of(f):
@@ -58,35 +61,73 @@ def marks(folder):
     return out, seen
 
 
+def called(folder):
+    """lines like  IMG_1234.MOV = D take 2  in a .txt file: a phone gives its own names"""
+    out = {}
+    for f in sorted(os.listdir(folder)):
+        if f.lower().endswith(".txt") and f != "WORDS.txt" and not f.startswith("."):
+            for l in open(os.path.join(folder, f), encoding="utf-8-sig", errors="replace").read().splitlines():
+                m = re.fullmatch(r"\s*(\S.*?)\s*=\s*([A-R])(?:[ ,]+(?:take[ ]*)?(\d{1,2}))?[ .]*", l, re.I)
+                if m: q = (m[2].upper(), int(m[3]) if m[3] else None, 0); out[m[1].lower()] = q; out[os.path.splitext(m[1].lower())[0]] = q
+    return out
+
+
 def second(note):
     m = re.search(r"\bfrom\s+(?:second\s+)?(?:(\d{1,2}):)?(\d{1,3}(?:\.\d+)?)\b", note, re.I); return int(m[1] or 0) * 60 + float(m[2]) if m else None
 
 
+def photo(fn):
+    """a still picture, turned the right way and in the colours of a normal screen; None if it cannot be read"""
+    from PIL import Image, ImageCms, ImageOps
+    try: import pillow_heif; pillow_heif.register_heif_opener()
+    except ImportError: pass
+    with tempfile.TemporaryDirectory() as t:
+        try:
+            if fn.lower().endswith((".heic", ".heif")) and ".heic" not in Image.registered_extensions() and shutil.which("sips"):      # a Mac can do it by itself
+                subprocess.run(["sips", "-s", "format", "jpeg", fn, "--out", t + "/a.jpg"], capture_output=True); fn = t + "/a.jpg"
+            im = Image.open(fn); icc = im.info.get("icc_profile"); im = ImageOps.exif_transpose(im).convert("RGB")
+        except (OSError, ValueError, SyntaxError): return None
+        if icc:
+            try: im = ImageCms.profileToProfile(im, ImageCms.ImageCmsProfile(io.BytesIO(icc)), ImageCms.createProfile("sRGB"))
+            except (ImageCms.PyCMSError, OSError): pass
+        im.thumbnail((3840, 3840)); return im
+
+
+def broken(fn):
+    """why a file cannot be used and what to do, in one sentence"""
+    if not os.path.getsize(fn): return "the file is empty, it did not arrive. Send it again."
+    if fn.lower().endswith((".heic", ".heif")): return "I cannot read this photo. Make a screenshot of it on the phone and send that."
+    return "I cannot open it, it was probably cut off on the way. Send it again."
+
+
 def probe(fn):
+    if fn.lower().endswith(PIC): return dict(d=1e6, sound=False, trc="", idx=0, still=True) if photo(fn) else None
     p = subprocess.run(["ffprobe", "-v", "error", "-show_format", "-show_streams", "-of", "json", fn], capture_output=True, text=True)
     try: j = json.loads(p.stdout)
     except ValueError: return None
-    if fn.lower().endswith(PIC): return dict(d=1e6, sound=False, trc="", idx=0, still=True) if any(s.get("width") for s in j.get("streams", [])) else None
     v = [s for s in j.get("streams", []) if s["codec_type"] == "video" and s.get("width") and not s.get("disposition", {}).get("attached_pic")]
     try: d = float(v[0].get("duration") or j["format"]["duration"])
     except (IndexError, KeyError, ValueError): return None
-    return dict(d=d, sound=any(s["codec_type"] == "audio" for s in j["streams"]), trc=v[0].get("color_transfer", ""), idx=v[0]["index"]) if d >= 0.5 else None
+    l = subprocess.run(["ffprobe", "-v", "quiet", "-select_streams", str(v[0]["index"]), "-show_entries", "packet=pts_time", "-of", "csv=p=0", fn], capture_output=True, text=True).stdout.replace(",", " ").split()
+    real = max([float(q) for q in l if q != "N/A"], default=0) - float(v[0].get("start_time") or 0)      # a film that was cut off on the way still says its old length
+    cut = real < d - 1.5; d = real if cut else d
+    return dict(d=d, cut=cut, sound=any(s["codec_type"] == "audio" for s in j["streams"]), trc=v[0].get("color_transfer", ""), idx=v[0]["index"]) if d >= 0.5 else None
 
 
 def choose(folder):
     """-> chosen {letter: dict}, what to tell"""
-    mk, text = marks(folder); have, say = {}, []
+    mk, text = marks(folder); names = called(folder); have, say = {}, []
     for f in sorted(os.listdir(folder)):
         if f.startswith(".") or not os.path.isfile(os.path.join(folder, f)): continue
         if not f.lower().endswith(EXT):
             if not f.lower().endswith(".txt") and not voice_of(f): say.append(f"{f}: not a film, left out.")
             continue
         if voice_of(f): continue
-        n = name_of(f)
+        n = names.get(f.lower()) or names.get(os.path.splitext(f)[0].lower()) or name_of(f)
         if not n: say.append(f"{f}: I do not know which shot this is. Name it by its letter, for example D_take2.mov."); continue
         p = probe(os.path.join(folder, f))
-        if not p: say.append(f"{f}: cannot be opened as a film or is shorter than half a second, left out."); continue
-        have.setdefault(n[0], []).append(dict(file=f, path=os.path.join(folder, f), take=n[1], turn=n[2], **p))
+        if not p: say.append(f"{f}: " + broken(os.path.join(folder, f))); continue
+        have.setdefault(n[0], []).append(dict(file=f, path=os.path.abspath(os.path.join(folder, f)), take=n[1], turn=n[2], **p))
     if not text: say.append("No text from the page shots.html found: I took the highest take of each shot.")
     out = {}
     for k, c in sorted(have.items()):
@@ -96,6 +137,7 @@ def choose(folder):
         if not good:
             top = max(x["take"] or 0 for x in c); pick = [x for x in c if (x["take"] or 0) == top]
             if text: say.append(f"Shot {k}: no take is marked good, I took {pick[-1]['file']}.")
+            if not text and len(c) > 1 and len(pick) == 1: say.append(f"Shot {k}: there are {len(c)} clips, I took {pick[0]['file']}. If another one is better, take this one out of the folder.")
         if len(pick) > 1: say.append(f"Shot {k}: two files with the same take, I took {pick[-1]['file']}.")
         x = pick[-1]; t = re.search(r"\bturn\s*(90|180|270)\b", note, re.I); x["turn"] = int(t[1]) if t else x["turn"]; x["from"] = second(note); out[k] = x
     return out, say
@@ -104,37 +146,53 @@ def choose(folder):
 def need(key): return max(s[2] for cut in (r.long_cut(r.EXTRA), *map(r.short_cut, r.OPENING)) for _, p in cut for s in p if s[0] == r.C and s[1] == key)
 
 
-def filters():
-    t = subprocess.run(["ffmpeg", "-hide_banner", "-filters"], capture_output=True, text=True).stdout; return "zscale" in t and "tonemap" in t
+def table(trc, fn, n=33):
+    """HDR of a phone -> colours of a normal screen, as a table that every ffmpeg can read (many have no filter for it).
+    By the formulas of BT.2100; white of a screen is 203 cd/m2 (BT.2408). Up to 0.75 of white nothing changes, everything brighter is pressed together softly"""
+    def light(e):                                      # signal -> cd/m2 of a screen of 1000 cd/m2
+        if trc == "smpte2084": q = [x ** (1 / 78.84375) for x in e]; return [10000 * (max(x - 0.8359375, 0) / (18.8515625 - 18.6875 * x)) ** (1 / 0.1593017578125) for x in q]
+        s = [x * x / 3 if x <= 0.5 else (math.exp((x - 0.55991073) / 0.17883277) + 0.28466892) / 12 for x in e]; y = 0.2627 * s[0] + 0.6780 * s[1] + 0.0593 * s[2]; return [1000 * y ** 0.2 * x for x in s]
+    top = 1000 / 203; k = 0.75; l = [f"LUT_3D_SIZE {n}"]
+    for b in range(n):
+        for g in range(n):
+            for r_ in range(n):
+                R, G, B = (x / 203 for x in light([r_ / (n - 1), g / (n - 1), b / (n - 1)]))
+                c = [max(0, x) for x in (1.6605 * R - 0.5876 * G - 0.0728 * B, -0.1246 * R + 1.1329 * G - 0.0083 * B, -0.0182 * R - 0.1006 * G + 1.1187 * B)]; m = max(c)
+                if m > k: u = (m - k) / (1 - k); w = (top - k) / (1 - k); c = [x / m * min(1, k + (1 - k) * u * (1 + u / w ** 2) / (1 + u)) for x in c]      # the brightest light becomes 1
+                l.append(" ".join(f"{x ** (1 / 2.4):.5f}" for x in c))
+    open(fn, "w").write("\n".join(l) + "\n"); return fn
 
 
 def r_loud(fn, extra): return cf.loud(fn, extra)
 
 
-def ready(k, x, tmp, tone):
+def ready(k, x, tmp):
     """one clip -> 1920 x 1080, 24 pictures a second, the right length, even sound"""
     n = need(LET[k]); say = []; st = 0.0 if x.get("still") else x["from"]
     if st is not None and st > x["d"] - 0.5: say.append(f"Shot {k}: the clip is only {x['d']:.0f} s long, 'from {st:g}' is behind its end. I took the end of it."); st = None; end = True
     else: end = False
     if st is None: st = max(0.0, min(3.0, x["d"] - n)) if not end else max(0.0, x["d"] - n)
     left = x["d"] - st
-    if left < n - 0.1: say.append(f"Shot {k}: only {left:.1f} s of {n} s. The last picture stands still for the rest. Better film it again, longer.")
+    if x.get("cut"): say.append(f"Shot {k}: {x['file']} stops at second {x['d']:.0f}, the rest did not arrive. Send it again.")
+    if left < n - 0.1: say.append(f"Shot {k}: only {left:.1f} s of {n} s. The last picture stands still for the rest. Film it again, longer.")
     turn = {0: "", 90: "transpose=1,", 180: "hflip,vflip,", 270: "transpose=2,"}[x["turn"]]
-    hdr = "zscale=t=linear:npl=100,format=gbrpf32le,tonemap=hable:desat=0,zscale=p=bt709:t=bt709:m=bt709:r=tv," if x["trc"] in ("arib-std-b67", "smpte2084") and tone else ""
-    vf = (f"[0:{x['idx']}]{hdr}{turn}fps={r.FPS},scale=iw*sar:ih,setsar=1,scale={BOX[0]}:{BOX[1]}:force_original_aspect_ratio=decrease:force_divisible_by=2,format=yuv420p,"
+    src = x["path"]
+    if x.get("still"): src = f"{tmp}/{k}.png"; photo(x["path"]).save(src)
+    hdr = f"scale=in_color_matrix=bt2020,format=gbrp10le,lut3d=file={os.path.basename(table(x['trc'], f'{tmp}/{k}.cube'))}:interp=tetrahedral," if x["trc"] in ("arib-std-b67", "smpte2084") else ""
+    vf = (f"[0:{x['idx']}]{hdr}{turn}fps={r.FPS},scale=iw*sar:ih,setsar=1,scale={BOX[0]}:{BOX[1]}:force_original_aspect_ratio=decrease:force_divisible_by=2:out_color_matrix=bt709:out_range=tv,format=yuv420p,"
           f"pad={r.W}:{r.HH}:(ow-iw)/2:({BOX[1]}-ih)/2:color=0x303030,tpad=stop_mode=clone:stop_duration={n}[v]")
     gain = 0.0
     if x["sound"]:
         i, _ = r_loud(x["path"], ["-ss", str(st), "-t", str(n)])
         if i is not None and i > -50: gain = max(-24.0, min(24.0, LOUD - i))      # quieter than that is only hiss: leave it
-        else: say.append(f"Shot {k}: hardly any sound in the clip.")
+        else: say.append(f"Shot {k}: hardly any sound in the clip. You can leave it so, your voice comes over it.")
         af = f"[0:a:0]aresample=48000:async=1:first_pts=0,aformat=channel_layouts=stereo,volume={gain:.1f}dB,alimiter=limit=0.7:level=false,apad[a]"
-    else: af = "anullsrc=r=48000:cl=stereo[a]"; say += [] if x.get("still") else [f"Shot {k}: the clip has no sound."]
+    else: af = "anullsrc=r=48000:cl=stereo[a]"; say += [] if x.get("still") else [f"Shot {k}: the clip has no sound. You can leave it so, your voice comes over it."]
     out = f"{tmp}/{k}.mkv"
-    p = subprocess.run(["ffmpeg", "-v", "error", "-y", *(["-loop", "1", "-framerate", str(r.FPS)] if x.get("still") else ["-ss", f"{st:.3f}"]), "-i", x["path"], "-filter_complex", vf + ";" + af, "-map", "[v]", "-map", "[a]", "-frames:v", str(n * r.FPS), "-t", str(n), "-map_metadata", "-1",
-                        "-c:v", "libx264", "-preset", "veryfast", "-crf", "17", "-pix_fmt", "yuv420p", "-c:a", "pcm_s16le", "-fflags", "+bitexact", out], capture_output=True, text=True)
+    p = subprocess.run(["ffmpeg", "-v", "error", "-y", *(["-loop", "1", "-framerate", str(r.FPS)] if x.get("still") else ["-ss", f"{st:.3f}"]), "-i", src, "-filter_complex", vf + ";" + af, "-map", "[v]", "-map", "[a]", "-frames:v", str(n * r.FPS), "-t", str(n), "-map_metadata", "-1",
+                        "-c:v", "libx264", "-preset", "veryfast", "-crf", "17", "-pix_fmt", "yuv420p", "-c:a", "pcm_s16le", "-fflags", "+bitexact", out], capture_output=True, text=True, cwd=tmp)
     q = probe(out) if p.returncode == 0 and os.path.exists(out) else None
-    if not q or q["d"] < n - 0.2: return None, [f"Shot {k}: {x['file']} breaks off when it is read. The card stays."]
+    if not q or q["d"] < n - 0.2: return None, [f"Shot {k}: {x['file']} breaks off in the middle, it was probably cut off on the way. Send it again."]
     say.insert(0, f"Shot {k}: {x['file']}, from second {st:g}, {n} s."); return out, say
 
 
@@ -217,10 +275,10 @@ def main(folder):
     for k in [k for k in pick if LET[k] in out]: say.append(f"Shot {k}: you left it out, so {pick.pop(k)['file']} is not used.")
     [print(t) for t in say]
     if not pick: print("\nNo clip I can use in this folder. " + kept); return 1
-    parts = OUT + "/parts"; os.makedirs(parts, exist_ok=True); r.CACHE = parts; tone = filters(); used = []
+    parts = OUT + "/parts"; os.makedirs(parts, exist_ok=True); r.CACHE = parts; used = []
     with tempfile.TemporaryDirectory(dir=OUT) as tmp:
         for k, x in pick.items():
-            f, t = ready(k, x, tmp, tone); [print(q) for q in t]
+            f, t = ready(k, x, tmp); [print(q) for q in t]
             if f: r.FILM[LET[k]] = f; used.append(k)
         if not used: print("\nNot one clip could be read to its end. " + kept); return 1
         keys = [LET[k] for k in used]; begin = read_words(folder).get("opening", "rover").lower()

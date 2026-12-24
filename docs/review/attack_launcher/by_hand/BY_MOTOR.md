@@ -62,3 +62,15 @@ Whole launcher 57 screws. Brass, all new each time: 27 and 13 for the dart = 40,
 1. **Black plastic.** File c (123 g with its start) fits on the first roll after the launcher by hand, 89 g are left. **File 6 (121 g) does not.** So the motor side can do tests 1 to 3 on this roll, test 4 with a spring waits. The numbers of the joint would allow plain cover, disc and ring; they were kept black because of the heat, and nobody has measured that. I did not change the rule.
 2. Is the second pin there and firm, how do the old screws look, how deep is the wheel: only the photos tell.
 3. The electronics steps were read only for hands and screws, no wire and no program was checked.
+
+## A plastic strip as a thermometer on the cover? Dropped
+
+The idea: a thin plain strip across two supports on the closed cover sags when it gets hot, so it would show whether plain cover, disc and ring are enough. **It would always stay straight, and that would look like a yes.** CALCULATED with the guesses of [MOTOR_PLATE](../MOTOR_PLATE.md) (`../evidence/strip_on_cover.py`), warmer than the air:
+
+| | Metal under the cover | Outside of the cover, at most in the 90 minutes after |
+|---|---|---|
+| Test 3, five draws with rubber bands | 15 (12 to 22) | **4** (2 to 10) |
+| Five shots, two springs | 33 (25 to 48) | 9 (4 to 20) |
+| Ten shots without a rest, three springs | 72 (54 to 106) | 21 (9 to 49) |
+
+The cover is 25 mm thick, so its outside says little about the disc inside. And tests 2 and 3 hardly load the motor. What costs nothing instead: the plain parts come out anyway when the black ones go in, so the last page now says: look at them, bent, shiny or a wider slot, photo. That shows wear, it does not prove that plain is enough. The rule stays: black before the first spring with the motor. **And the last row says: never ten shots without a rest,** whatever the plastic. The sheet (page 11) now asks for 30 minutes of rest after 5 shots with springs.

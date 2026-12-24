@@ -654,6 +654,21 @@ plays.forEach(p => p.addEventListener('click', () => { if (playing) stop(); else
 $('[data-again]', film).addEventListener('click', () => { stop(); scrollTo({ top: 0, behavior: 'instant' }); measure(); play(true); });
 for (const ev of ['wheel', 'touchstart', 'keydown']) addEventListener(ev, e => { if (e.key === 'Escape' || !e.target.closest?.('[data-play],[data-again]')) stop(); }, { passive: true });
 
+// The two grounds of the drilling chapter: the scene, the finished picture and the words change together.
+const bed = $('#drill', film), soils = $$('[data-ground]', bed);
+let soil = 'dug';
+const ground = k => {
+  soil = k;
+  soils.forEach(b => b.setAttribute('aria-pressed', b.dataset.ground === k));
+  $$('[data-for]', bed).forEach(d => { d.hidden = d.dataset.for !== k; });
+  const src = k === 'dug' ? 'media/film-drill.webp' : 'media/film-drill-settled.webp', i = chaps.indexOf(bed), still = $('.still', bed);
+  still.src = src;
+  still.alt = k === 'dug' ? 'Computer picture: two drills screwed all the way into a bare, freshly dug bed' : 'Computer picture: the dart stands on its nose and its two drills with its tail up, only the points are in the soil';
+  if (shown[i]) shown[i].src = src;
+  stage?.ground(k);
+};
+soils.forEach(b => b.addEventListener('click', () => { stop(); ground(b.dataset.ground); }));
+
 // What the scene says about each picture: the pull in the rope for the needle, the moment of the shot for the sound.
 const hum = sound($('.hear', film));
 const frame = f => {
@@ -684,6 +699,7 @@ else {
     stage = await startStage(canvas, { fail: flat, early: true, onFrame: frame, onLabel: names,
       onProgress: p => { film.style.setProperty('--l', p); say.textContent = `The 3D film is loading: ${Math.round(p * 100)} %`; } });
     if (!stage) return;
+    stage.ground(soil);
     measure();
     update();
     stage.whole.then(() => { whole = true; film.classList.add('whole'); live(); update(); }, flat);

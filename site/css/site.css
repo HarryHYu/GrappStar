@@ -166,6 +166,7 @@ caption{text-align:left;color:var(--dim);padding-bottom:14px}
 .first .state{margin-top:14px;color:var(--bone2)}
 .cap .fact{margin-top:14px;padding-top:14px;border-top:2px solid var(--rope);font-weight:700}
 .cap .why{color:var(--bone2);font-size:15px;margin-top:8px}
+.cap .pick{margin-top:12px;text-shadow:none}.cap .pick button{pointer-events:auto}
 .cap:not(.first){text-shadow:0 1px 10px #120b07b3}
 .chaps>li:last-child{position:relative}
 .end{position:absolute;left:0;right:0;bottom:clamp(28px,7vh,64px);display:flex;justify-content:center;gap:14px;opacity:var(--o,1);pointer-events:auto}.end .btn.line{background:#120b0780}

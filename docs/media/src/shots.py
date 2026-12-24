@@ -10,7 +10,7 @@ from mission import DATA
 NEAR = 1105.0                                                   # mm: the launcher stands this much nearer than in the mission data (range 4.83 m with the newest springs, base/out/d51/physics)
 GZ = -173.0                                                     # the ground in the base's frame (mm)
 SHOTS = {}
-EV = dict(hero=0.9, hero_tall=0.9, drills=0.9, launcher=0.5, launcher_tall=0.5, launcher_motor=0.5, winch=0.5, flight=0.6, dart_exploded=0.05, dart_cut=0.35, dart_cutout=0.2, launcher_cutout=0.1, rover_hero=0.6, rover_shot=0.6, cart_sand=0.0, cart_sand_tall=0.0, drill_macro=0.8, launcher_night=0.3, table_test=0.0, table_test_tall=0.0)      # exposure in stops
+EV = dict(hero=0.9, hero_tall=0.9, drills=0.9, launcher=0.5, launcher_tall=0.5, launcher_motor=0.5, winch=0.5, flight=0.6, dart_exploded=0.05, dart_cut=0.35, dart_cutout=0.2, launcher_cutout=0.1, rover_hero=0.6, rover_shot=0.6, cart_sand=0.0, cart_sand_tall=0.0, drill_macro=0.8, launcher_night=0.3, table_test=0.0, table_test_tall=0.0, drill_tip=1.2, drill_tip_tall=1.2)      # exposure in stops
 OPT = {}
 
 
@@ -459,6 +459,38 @@ def drill_macro():
     for z in range(6): vv, ff = E.ico(3, 240 + z, 0.24, 0.72); src.append(D.obj("t", D.mesh("t", vv, ff, sm, smooth=0), "ENV")); src[-1].data.shade_smooth()
     if len(i): E.scatter("bits", src, v[i] + n[i] * sz[:, None] * 0.5, r.uniform(0, 6.283, (len(i), 3)), sz, r.integers(0, 6, len(i)))
     p = c + u * o("up", 11.0) / 1000 * np.array([1, 1, 1]); print("drill goes in at", c.round(4), "way up", u.round(2), "crumbs on it", len(i)); E.sun_sky(o("az", 236.0), o("el", 14.0), o("sun", 4.4), 1.0); E.camera(tuple(p + np.array(o("cam", (-0.030, -0.160, 0.050)))), tuple(p + np.array(o("off", (0.0, 0.0, 0.002)))), o("lens", 90.0), o("f", 11.0), focus=tuple(p + np.array([0, -0.004, 0])))
+
+
+@shot
+def drill_tip():
+    """the sharp end of one drill from very near: the first two turns of its thread in the crumbs, spoil riding up on the thread (left drill, left-hand thread, turning anticlockwise
+    seen towards the tip: check_drill_hand.py). The light of the hero"""
+    G.OPT["bevel_samples"] = 6; w, d, X, j, t = anchored()
+    def under(deg): a, b = drill_line(d, X, "L", deg); return -b[2] / ((a - b)[2] / np.linalg.norm(a - b))                              # mm of the drill's axis under the ground
+    q = np.linspace(2.0, 49.75, 960); pod = float(q[np.argmin([abs(under(g) - o("in", -9.0)) for g in q])]); d.pose(leg=j["dart_leg"], podL=pod, podR=pod, augL=o("turn", -40.0), augR=-o("turn", -40.0), root=X)
+    a, b = drill_line(d, X, "L", pod); u = (a - b) / np.linalg.norm(a - b); c = np.array([b[0] / 1000, b[1] / 1000, 0.0])                        # c: the ground under the point
+    f = E.Field(3, near=(0.14, 0.12), step=0.0005, heaps=[(c[0], c[1], 0.011, o("heap", 0.0012))], flat=[(-0.085, 0.045, -0.013, 0.013, -0.0012, 0.03)]); f.build(far=40.0)
+    f.crumbs(110000, R=0.28, smin=0.00035, smax=0.0028, clear=[(-0.075, 0.07, -0.016, 0.016)], stones=220, straws=120); meadow2(f, 0.36, track=(0.03, 0.42)); d.set_dirt(0.10, 0.0, {k: 0.7 for k in ("drill_leg_L_auger", "drill_leg_R_auger")})
+    r = np.random.default_rng(6); bpy.context.view_layer.update(); A = d.O["drill_leg_L_auger"]; k = len(A.data.polygons); cen = np.empty(k * 3, np.float32); A.data.polygons.foreach_get("center", cen); nor = np.empty(k * 3, np.float32); A.data.polygons.foreach_get("normal", nor); area = np.empty(k, np.float32); A.data.polygons.foreach_get("area", area)
+    Q = np.array(A.matrix_world); cen = cen.reshape(-1, 3) @ Q[:3, :3].T + Q[:3, 3]; nor = nor.reshape(-1, 3) @ Q[:3, :3].T; along = (cen - b / 1000) @ u                                  # the faces of the thread that look back up the drill carry the soil
+    ok = np.flatnonzero((nor @ u > 0.30) & (nor[:, 2] > 0.25) & (cen[:, 2] > 0.0) & (along < 0.050)); wt = area[ok] * np.exp(-cen[ok, 2] / 0.011); i = r.choice(ok, int(o("bits", 800.0)), p=wt / wt.sum())
+    sz = 0.00014 + 0.00062 * r.random(len(i)) ** 2.5; pts = cen[i] + r.normal(0, 0.00025, (len(i), 3)) * [1, 1, 0.2] + nor[i] * sz[:, None] * 0.6; src = []; sm = E.soil_mat("crumb4", True)
+    for z in range(6): vv, ff = E.ico(3, 240 + z, 0.24, 0.72); src.append(D.obj("t", D.mesh("t", vv, ff, sm, smooth=0), "ENV")); src[-1].data.shade_smooth()
+    E.scatter("bits", src, pts, r.uniform(0, 6.283, (len(i), 3)), sz, r.integers(0, 6, len(i)))
+    n = int(o("spoil", 1100.0)); th = r.uniform(0, 6.283, n); rad = 0.0032 + 0.0085 * r.random(n) ** 1.6; x, y = c[0] + rad * np.cos(th), c[1] + rad * np.sin(th); sz = 0.0003 + 0.0012 * r.random(n) ** 3      # thrown out round the hole
+    E.scatter("spoil", [D.obj("u", D.mesh("u", *E.ico(3, 260 + z, 0.24, 0.72), sm, smooth=0), "ENV") for z in range(6)], np.c_[x, y, f.z(x, y, False) + sz * r.uniform(0.1, 0.6, n)], r.uniform(0, 6.283, (n, 3)) * [0.3, 0.3, 1], sz, r.integers(0, 6, n))
+    n = int(o("mound", 1500.0)); sa = r.uniform(9.0, 34.0, n); side = r.normal(2.5, 4.5, n); axis = b[None] + u[None] * sa[:, None]; x, y = axis[:, 0] / 1000 + 0 * sa, (axis[:, 1] + side) / 1000; z0 = f.z(x, y, False); sz = 0.0005 + 0.0014 * r.random(n) ** 2.5
+    top = np.maximum(z0, np.where(side > 1.0, axis[:, 2] / 1000 - 0.002, z0 + 0.0015)); h = z0 + (top - z0) * r.random(n) ** 1.7 * np.exp(-((side - 3.0) / 8.0) ** 2)                 # soil heaped against the first two turns, lower on the side of the camera
+    E.scatter("mound", [D.obj("m", D.mesh("m", *E.ico(3, 280 + z, 0.24, 0.72), sm, smooth=0), "ENV") for z in range(6)], np.c_[x, y, h], r.uniform(0, 6.283, (n, 3)), sz, r.integers(0, 6, n))
+    p = b + u * o("up", 13.0) / 1000 * 1000; p = p / 1000; print("pod", round(pod, 1), "hole", c.round(4), "way up", u.round(2), "crumbs on the thread", len(i))
+    E.sun_sky(o("az", 218.0), o("el", 15.0), o("sun", 4.4), o("sky", 1.0)); E.camera(tuple(p + np.array(o("cam", (-0.022, -0.150, 0.084)))), tuple(p + np.array(o("off", (0.0, 0.0, 0.0)))), o("lens", 82.0), o("f", 11.0), focus=tuple(p + np.array([0, -0.006, 0])))
+
+
+@shot
+def drill_tip_tall():
+    """the same upright: more of the drill above the tip"""
+    for k, v in (("up", "21"), ("lens", "80"), ("cam", "-0.030,-0.150,0.095")): OPT.setdefault(k, v)
+    drill_tip()
 
 
 @shot

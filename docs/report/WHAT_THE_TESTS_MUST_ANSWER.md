@@ -8,7 +8,7 @@ Our guesses are calculated. Nothing has been tested.
 
 | Question | Test that answers it | What we say before |
 |---|---|---|
-| Do the drills get in with the push that the dart really has? | One drill by hand (`BITE_TEST`): first 150 g, on the second day **ten flat tries with 50 g**. At the start the dart has only 26 g, or about 50 with its leg out in front | past 2 cm in 15 to 24 of 100 settled soils, all the way in 0 to 1. The ten with 50 g: rather no |
+| Do the drills get in with the push that the dart really has? | One drill by hand (`BITE_TEST`): first 150 g, on the second day **ten flat tries with 50 g**. At the start the dart has only 26 g, or about 50 with its leg out in front | In settled, moist garden soil the black dart gets past 2 cm in roughly 10 to 30 of 100 places by three sums, in lawns in 4 to 11, in dry ground hardly ever, and all the way in in 0 or 1. Nothing is tested. (Leg out. As the program is today: 2 to 8.) The ten with 50 g: rather no |
 | How hard does the dart hold at the depth it reaches? | Pull test T2, with the depth written down at every pull | 2 or 10 N in settled soil, by two sums. 38 N only all the way in |
 | How sticky is the soil, and does drilling make it weaker? | Block pull (`is_it_normal/BLOCK_PULL.pdf`), beside the garden pulls. For the drilling part: the thick stick in a screw hole, garden rounds 11 and 12 | 3 to 8 kPa in settled soil. Half of it left after drilling (a guess) |
 | Do our sums for sticks and screws fit a real garden? | Garden pulls, 12 rounds on two mornings | thick stick 6.1 kg (1.5 to 11) |
@@ -20,6 +20,12 @@ Our guesses are calculated. Nothing has been tested.
 | Does the dart get upright on a real slope? | T3, board and doormat, dart on its side | 10 of 10, in a simulation in which the drills bite easily |
 | How hard can the winch really pull? | T6, winch against a luggage scale, **on a dummy post, before any tow** | the program stops at 50 N. Without it, by our guess of the motor, about 170 N, or less if the filament fuse breaks first (149 N with a full drum, 201 with an empty one) |
 | Does the hold fall when the rover comes near and the line gets steep? | T2, five more pulls with the line 28 degrees up | only 6 % less, by our sum |
+| Does a turned in screw differ from a tapped in peg because of the thread, or because of the way in? | Not in the plan: it would need pegs turned into a hole | we cannot say |
+| How much does one strip of garden differ from the next for the same pin? | The strips of the screw and peg test | 5 to 25 %, a guess |
+| What is lost at the thread guide of the table cart? | Pull a known weight over the guide | a factor 1.3, a guess |
+| Does pulling the pins out of a sunk cart disturb the sand? | Not in the plan: a free cart sunk without pins beside one with | not checked |
+| Do the results hold in a second soil, or at another depth? | A second garden, longer pins | not tested, one of each |
+| What do the launcher and the dart really weigh? | Kitchen scale | about 6 kg and 253 g, from the drawings |
 
 **What these tests cannot say:** anything about 100 soils. One garden speaks for one garden, one beach for one beach.
 

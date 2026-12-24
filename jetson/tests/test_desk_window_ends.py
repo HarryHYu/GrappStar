@@ -100,3 +100,11 @@ def test_missing_part_is_one_sentence(monkeypatch, capsys):
     monkeypatch.setitem(sys.modules, "tkinter", types.ModuleType("tkinter"))
     assert cli.main(["desk"]) == 1
     assert "sudo apt install python3-tk python3-pil" in capsys.readouterr().out
+
+
+def test_the_picture_does_not_push_its_own_frame_bigger():
+    """A label with a border asks for more than its picture: the next picture filled that too, and the window grew by 2 pixels with every frame."""
+    import re
+    src = open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "grappstar", "desk.py"), encoding="utf-8").read()
+    lab = re.findall(r"self\.img_\w+ = tk\.Label\(([^)]*)\)", src)
+    assert len(lab) == 2 and all(f"{k}=0" in x for x in lab for k in ("bd", "highlightthickness", "padx", "pady"))

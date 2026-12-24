@@ -12,6 +12,7 @@
 | fill.py | after the test: `python3 fill.py my_pulls.csv` fills the gaps, tables and figure from the table of the phone page, and keeps the one paragraph of the discussion that fits |
 | [WORTH_A_THIRD_MORNING.md](WORTH_A_THIRD_MORNING.md) | undecided after 12 rounds: go on, or use the morning for something else? With the odds. The half way rule comes from here |
 | two_steps.py, two_steps.txt | the rule, its two marks, and what it can find |
+| eight_whole.py, eight_whole.txt | why 8 whole rounds of 12 are enough, on invented gardens |
 | test_fill.py | checks the filler with invented tables, and that this plan says the same as the garden sheets |
 | garden_pulls.tex, make_paper.sh | the text, and how to make the PDF |
 
@@ -32,7 +33,19 @@ The table is read and cleaned, and the figure drawn, by the program of the garde
 
 *Added on 24 December 2026, before any pull. Before, step 2 always followed when step 1 did not decide.* For the middle stick we expect a product of **0.92 (0.66 to 1.24)**, calculated from invented gardens, and we are 70 % sure of the range.
 
-The eight extra rounds are numbered 41 to 48. Same pieces, same garden, fresh ground, order from the die, the same blind reader.
+**Bad films.** The answer comes after 12 rounds, not earlier. At least 8 of them whole. Whole = all three pulls count. Fewer than 8: a third morning. Fixed on 24 December 2026, before any pull, and tried on 300 000 invented gardens of each kind (`eight_whole.py`, `eight_whole.txt`), 97 % range, both looks:
+
+| Of 100 invented gardens, a wrong clear answer (scatter 20 / 28 / 40 %) | all 12 whole | 8 to 11 whole, bad by chance | 8 to 11 whole, bad more often at high pulls |
+|---|---|---|---|
+| Both pieces equal | 4.7 | 4.8 | 4.8 |
+| One holds 1.2 times as much | 0.00 / 0.02 / 0.08 | 0.01 / 0.04 / 0.16 | 0.00 / 0.03 / 0.15 |
+| One holds 1.5 times as much | 0.00 | 0.00 | 0.00 |
+
+So 8 is not worse than 12 for equal pieces (the 0.1 is about what the dice give). At 1.2 it is a little worse, by less than 2 in 1000. The price is another one: a true difference is found less often. At 1.2 and 28 % scatter in 29 of 100 with 8 whole rounds, in 42 with 12. Down to 6 the numbers look the same, but then only 22 of 100 would find it, so we stay at 8.
+
+**One thing the rule cannot mend:** if only the high pulls of ONE piece get lost (a jerk, just when the screw lets go), equal pieces look different in 8 to 10 of 100 gardens. That is so with any number of rounds, and a round done again does not help. What helps: the reader does not know which piece it was, and we write down which films were lost.
+
+The eight extra rounds are numbered 41 to 48. Same pieces, same garden, fresh ground, the printed order, the same blind reader.
 
 **Why 97 % and not 95?** Whoever looks twice is fooled more often by luck. With 95 % at both looks two equal pieces would look different in 8 of 100 gardens. With 97 % it is at most 5: a wrong yes in 2 or 3, a wrong no in 2 or 3. Stopping early can only take such cases away. Calculated in two ways (`two_steps.py`).
 

@@ -142,3 +142,42 @@ def test_the_show_on_the_table(pull_back, end):
     assert 6 < off < 7.6 and d.motors.v == 0
     d.key("again")
     assert d.word == "PUSH ME"
+
+
+def blind_push(good, eye=False, real=False, yes=lambda t: False):
+    """drives 6 s, then the ground stands still until the wheels go off; from there good(seconds since the stop) says if the camera sees"""
+    class Eye:
+        def remember(self, p):
+            self.p = p
+
+        def way(self, p):
+            return None if not self.p else 0.0
+
+    class M(B.PretendMotors):
+        pass
+    M.real = real
+    m, off = M(), None
+    bo = B.BackOut(m, eye=Eye() if eye else None)
+    for i in range(200):
+        t = i / 10
+        ok = off is None or good(t - off)
+        s = bo.update(t, .2, 0.0, Motion(.2 if t < 6 else 0.0, sigma_v=.02, ok=ok), yes(t))
+        off = t if off is None and s.state == B.STOPPED else off
+    return s, m
+
+
+@pytest.mark.parametrize("name,good,kw", [
+    ("blind from the stop on", lambda s: False, {}),
+    ("only one look, then blind", lambda s: s <= .1, {}),
+    ("blind in the moment of the push", lambda s: s < .8, {}),
+    ("a person says yes, but the camera is covered", lambda s: s < 2, dict(real=True, yes=lambda t: t > 9.5)),
+    ("still pictures wanted, none came", lambda s: True, dict(eye=True))])
+def test_no_push_while_nothing_measures_the_way(name, good, kw):
+    s, m = blind_push(good, **kw)
+    assert min(v for v, _ in m.log) == 0.0, (name, m.log)                 # never backwards, not even once
+    assert s.v == 0 and s.state == B.GAVE_UP and "can't see" in s.say
+
+
+def test_a_short_blind_moment_only_makes_it_wait():
+    s, m = blind_push(lambda s: not .7 < s < 1.3)
+    assert s.state == B.GAVE_UP and s.pushes == 2 and "Call a person" in s.say

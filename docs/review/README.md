@@ -1,8 +1,8 @@
 # What checkers found wrong
 
-- **What lies here:** reports of checks, mostly made by the same AI tool that made the drawings, so they can share its blind spots.
+- **What lies here:** reports of checks, mostly made by the same AI tool that made the drawings, so they can share its blind spots. The "readers", "beginners" and "referees" were played by it too. They checked drawings, programs and papers: no real machine was tested.
 - **What is old:** each report shows the state of its day. **Most of what they found is repaired since**, so take no number from here.
-- **Where to begin:** with [the physics worked out a second time](second_sums.md). It found that the springs were counted too strong.
+- **Where to begin:** with [the physics worked out a second time](second_sums.md). It found that the springs were counted too strong, by the maker's own numbers. That is repaired.
 
 **Does the physics hold?**
 
@@ -22,11 +22,15 @@
 - [Two things that look alike and must not be exchanged](attack_dart11/LOOK_ALIKES.md)
 - [Attack on the launcher and its winch](attack_launcher/ATTACK_LAUNCHER.md)
 - [Second attack on the launcher: motor side, jammed winch, hand shot, a day in the garden](attack_launcher/ATTACK_LAUNCHER_2.md)
+- [Which launcher parts must be black? The launcher side's answer to the one roll proposal](attack_launcher/WHICH_BLACK_ANSWER.md)
+- [One part is 0.3 mm too tight: does BOOK 1 stop him in time?](attack_launcher/ONE_PART_TOO_TIGHT.md)
+- [The plain motor plate beside the warm wiper motor](attack_launcher/MOTOR_PLATE.md)
 - [Attack on the new keys and the brake](attack_launcher/ATTACK_FIX.md)
 - [What the student holds next: Book 1 and envelope 1](attack_launcher/ATTACK_BOOK_1.md)
 - [The launcher by hand with bad prints and tired hands: the worst ten](attack_launcher/WORST_TEN_BOOK_1.md)
 - [The evening the springs go on, and the winch evening: what lets go, which way it flies, the worst ten](attack_launcher/WORST_TEN_SPRINGS.md)
 - [Sizes nobody has measured, and which print plate waits for them](attack_launcher/UNMEASURED.md)
+- [Do the launcher's books ask for buying, glue or measuring?](attack_launcher/BUY_GLUE_MEASURE.md)
 - [Plan for the attack on dart round 11](attack_launcher/PLAN_DART11.md)
 - [Can a student really build the launcher with two hands?](buildable.md)
 
@@ -62,6 +66,8 @@
 - [Wednesday 30 December at the kitchen table, played by three readers](attack_beginner/THE_SALT_EVENING.md)
 - [Does it decide anything? The plan until 15 January, way "only Diamond"](attack_beginner/DOES_IT_DECIDE.md)
 - [The sand morning, played by a careful and a lazy reader](attack_beginner/THE_SAND_MORNING.md)
+- [The garden mornings, played by a careful and a lazy reader; minutes of the thin folder](attack_beginner/THE_GARDEN_MORNINGS.md)
+- [Only Diamond, two weeks played day by day, with hours](attack_beginner/ONLY_DIAMOND.md)
 - [The smallest set of sheets](attack_beginner/SHEETS.md)
 - [Envelopes 1 to 6: what went out, and where every safety sentence stands now](attack_beginner/ENVELOPES_CUT.md)
 - [Papers that contradicted each other](attack_beginner/WHICH_PAPER_COUNTS.md)
@@ -75,6 +81,7 @@
 - [Page check: dart and launcher papers](page_check/DART_AND_LAUNCHER.md)
 - [Envelopes 4, 5 and 6 read as one pile (24 December)](page_check/ENVELOPES_4_5_6.md)
 - [The day after a failure: three role-play readers](page_check/FAILURE_DAY.md)
+- [The website, walked by four strangers](website_strangers/STRANGERS.md)
 - [docs/student/1_NOW_the_first_week read as one pile (10 files, 15 pages)](page_check/FIRST_WEEK_PILE.md)
 - [Four new papers, read as a 17 year old who has not followed the project](page_check/FOUR_NEW_PAPERS.md)
 - [Page check of the PDFs in docs/next_version](page_check/NEXT_VERSION.md)

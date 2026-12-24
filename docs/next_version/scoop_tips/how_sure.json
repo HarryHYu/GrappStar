@@ -1,0 +1,107 @@
+{
+ "as on the page": [
+  100,
+  99,
+  86
+ ],
+ "laid up to 10 degrees off": [
+  92,
+  99,
+  53
+ ],
+ "laid up to 15 degrees off": [
+  75,
+  99,
+  37
+ ],
+ "edge 0.4 mm (blobs, worn)": [
+  94,
+  99,
+  10
+ ],
+ "edge 0.5 mm (old file)": [
+  23,
+  100,
+  0
+ ],
+ "sand 1.5 times as firm": [
+  92,
+  100,
+  12
+ ],
+ "sand twice as firm (not loosened)": [
+  64,
+  100,
+  0
+ ],
+ "surface twice as hard for the edge": [
+  0,
+  100,
+  0
+ ],
+ "half as firm": [
+  59,
+  58,
+  85
+ ],
+ "more friction, 0.45 to 0.65": [
+  100,
+  100,
+  50
+ ],
+ "less friction, 0.25 to 0.45": [
+  94,
+  91,
+  95
+ ],
+ "10 g less weight at the nose": [
+  99,
+  99,
+  61
+ ],
+ "pulled at 5 cm/s": [
+  91,
+  99,
+  73
+ ],
+ "pressing down twice as strong": [
+  99,
+  96,
+  98
+ ],
+ "nose pressed 20 mm in": [
+  100,
+  99,
+  77
+ ],
+ "nose pressed 30 mm in": [
+  100,
+  99,
+  89
+ ],
+ "TOGETHER: 10 degrees, edge 0.4": [
+  61,
+  99,
+  5
+ ],
+ "TOGETHER: 10 degrees, 1.5 times as firm": [
+  59,
+  100,
+  6
+ ],
+ "TOGETHER: 10 degrees, edge 0.4, 1.5 times as firm": [
+  15,
+  95,
+  0
+ ],
+ "TOGETHER, the same, 120 g of coins on the blade": [
+  78,
+  100,
+  49
+ ],
+ "TOGETHER, the same, nose pressed 30 mm in": [
+  59,
+  100,
+  1
+ ]
+}

@@ -12,7 +12,7 @@ import time
 import cv2
 
 from .demo import AMBER, BAND, BLUE, GREEN, GREY, H, RED, W, Demo, words
-from .ruler import FOLDER, Ruler
+from .ruler import FOLDER, Ruler, save_table
 
 COLS = ["day", "clock", "run", "round", "turns", "wheel_cm", "came_cm", "slip_percent", "first_stuck_turn", "saw_percent", "counts"]
 TURNS, LEAD, TAIL = 8, 3.0, 1.0                            # turns of one run; seconds before the first click and after the last one
@@ -28,6 +28,7 @@ class Slip(Ruler):
     arrows = True
 
     def __init__(self, height=.20, pitch=20.0, turn=7.5, factor=1.0, beat=4.0, name="1", folder=FOLDER, sound=True):
+        self.hand, self.bumps = False, []
         self.turn, self.factor, self.beat, self.sound, self.tick = turn, factor, beat, sound, None
         self.now = self.wheel = self.cm = 0.0
         self.live = None
@@ -44,10 +45,19 @@ class Slip(Ruler):
         super().reset()
         self.quiet()
         if lost:
-            self.say = ("ONCE MORE", "the camera was away. Cart back, then SPACE")
+            self.say = ("ONCE MORE", "the camera was away. " + ("Books to line 1" if self.hand else "Cart back") + ", then SPACE")
 
     def ready(self):
+        if self.hand:
+            self.say = ("BOOKS TO LINE 1, SPACE", f"run {len(self.bumps) + 1} of 3. After SPACE it counts 3 seconds, then it clicks once a second")
+            return
         self.say = ("CART BACK, SPACE", f"round {self.name}. One turn of the stick = {self.turn:g} cm. Another round: keys 1 to 4")
+
+    def by_hand(self):
+        """The 15 minutes with books: the clicks pretend to be the wheel, a hand pushes the books 30 cm and lets go."""
+        self.hand, self.turn, self.name = True, 7.5, SHOW
+        self.ready()
+        return self
 
     def begin(self):
         self.state, self.now, self.cm, self.wheel, self.blind, self.live, self.first = "push", -LEAD, 0.0, 0.0, 0.0, None, None
@@ -62,7 +72,7 @@ class Slip(Ruler):
                 from .watch import Ticker
                 self.tick = Ticker(1 / self.beat, 1)       # a high click each turn, a low one in between
             if self.now < 0:
-                self.say = (f"READY {int(-self.now) + 1}", "at the first high click begin: a quarter turn for each click")
+                self.say = (f"READY {int(-self.now) + 1}", "at the first click begin: push evenly, 2 cm a second, up to line 2" if self.hand else "at the first high click begin: a quarter turn for each click")
             elif self.now >= TURNS * self.beat + TAIL:
                 self.finish()
             else:
@@ -85,6 +95,11 @@ class Slip(Ruler):
                     self.say = (f"SLIP {max(0, min(100, self.live)):.0f} %  {word}", f"turn {int(self.now / self.beat) + 1} of {TURNS}. " + ("I look at the last two turns" if self.name != SHOW else f"The last two turns: wheel {b[0] - a[0]:.0f} cm, cart {abs(b[1] - a[1]):.0f} cm"))
                 else:
                     self.say = ("TURN", f"turn {int(self.now / self.beat) + 1} of {TURNS}, a quarter for each click")
+            if self.hand and 0 <= self.now < TURNS * self.beat + TAIL and self.state == "push":
+                n = int(self.now * 4 / self.beat) + 1      # clicks heard
+                big = "PUSH" if self.say[0] == "TURN" else ("DONE: STUCK" if self.first else "DONE") if self.say[0] == "STOP TURNING" else self.say[0]
+                self.say = (big, f"click {n} of 32: push evenly, the green bar as long as the white one" if n <= 14 else f"click {min(n, 32)} of 32: LINE 2? HANDS OFF. The clicks go on alone" if n <= 18
+                            else f"click {min(n, 32)} of 32: hands off. " + ("STUCK has come" if self.first else "Now STUCK must come"))
         self.judged = self.word
 
     def finish(self, counts="yes"):
@@ -98,7 +113,15 @@ class Slip(Ruler):
         self.rows.append(r)
         self.write()
         if counts == "no":
-            self.say = ("DOES NOT COUNT", "Cart back, then SPACE")
+            self.say = ("DOES NOT COUNT", ("Books to line 1" if self.hand else "Cart back") + ", then SPACE")
+            return
+        if self.hand:
+            early = self.first is not None and self.first < 3.5      # before click 14 the hand still pushed
+            blind = float(r["saw_percent"]) < 80                 # a camera that sees nothing says STUCK too
+            self.bumps.append(self.first is not None and not early and not blind)
+            k, n = sum(self.bumps[-3:]), len(self.bumps)
+            self.last = self.say = (f"GOOD: {k} OF {min(3, n)}", ("The camera did not see the ground: more light. " if blind else "STUCK came too early, while you pushed. " if early else "" if self.first else "STUCK did not come. ") + ("Books to line 1, then SPACE for the next run" if n < 3 else "Three runs are done. Write it on the page. Key q ends"))
+            print(f"run {n}: STUCK {'came at click %.0f' % (4 * self.first) if self.first else 'did not come'}, the camera saw {r['came_cm']} cm", flush=True)
             return
         self.last = (f"CART CAME {r['came_cm']} CM", f"the wheel turned {r['wheel_cm']} cm: slip {r['slip_percent']} % over the whole run. Write it down. Then cart back, SPACE")
         self.say = self.last
@@ -110,10 +133,7 @@ class Slip(Ruler):
     def write(self):
         try:
             os.makedirs(self.folder, exist_ok=True)
-            with open(self.file, "w", newline="", encoding="utf-8") as f:
-                w = csv.DictWriter(f, COLS)
-                w.writeheader()
-                w.writerows(self.rows)
+            save_table(self.file, COLS, self.rows)
         except OSError:
             self.problem = "I can't write the table. The paper is enough, go on."
 
@@ -123,7 +143,7 @@ class Slip(Ruler):
                 self.state, self.say = "wait", self.last
             elif self.state == "wait" and self.last_t is not None:
                 self.begin()
-        elif k in tuple("1234") and self.state == "wait":
+        elif k in tuple("1234") and self.state == "wait" and not self.hand:
             self.name = k
             self.ready()
         elif k == "undo" and self.state == "push":
@@ -140,7 +160,7 @@ class Slip(Ruler):
         words(out, big, 40, H - 82, 125)
         words(out, small, 44, H - 26, 26)
         full = self.turn * TURNS * 1.1
-        for i, (name, cm, col) in enumerate((("WHEEL TURNED", self.wheel, (255, 255, 255)), ("CART CAME", self.cm, (120, 235, 120)))):
+        for i, (name, cm, col) in enumerate((("CLICKS SAY" if self.hand else "WHEEL TURNED", self.wheel, (255, 255, 255)), ("BOOKS CAME" if self.hand else "CART CAME", self.cm, (120, 235, 120)))):
             y = 14 + 62 * i
             cv2.rectangle(out, (20, y), (W - 20, y + 54), (25, 25, 25), -1)
             if i and self.name != SHOW and self.state != "wait":

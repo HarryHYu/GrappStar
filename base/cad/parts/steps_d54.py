@@ -37,7 +37,7 @@ def build_steps(P, play=36.0, clutch=29.3, ratio=1.5):
                   "the bearing's outside is the right one. Key into the gear's pocket from inside, then the bearing over it, slot over the nose. Each bearing grips in one direction only, so test it before you go on. Look at the open side with "
                   "the bearing and hold the gear still. DRIVE GEAR: the inner ring must grip when you turn it clockwise and slip when you "
                   "turn it back. BIG GEAR (its bearing also faces you): the inner ring must slip clockwise and grip counter-clockwise. "
-                  "Wrong way round? Pull the bearing out and put it in the other way up.",
+                  "Wrong way round? Drive gear: push it out from behind with your thumbs. Big gear: push it out from behind with a pencil through its two holes, a little at each in turn. Then the other way up.",
              parts=["launch_big_gear", "launch_backstop", "launch_drive_gear", "launch_sprag", "launch_key_backstop", "launch_key_sprag"]),
         dict(stage=111, title="Rail pieces onto the right side plate",
              text="Right side plate, inner face up. Lay the rear rail on it, then the front rail: the square lugs drop into the square "

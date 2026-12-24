@@ -75,8 +75,9 @@ def test_all_keys_through_the_window(monkeypatch, tmp_path, capsys):
     r = np.random.default_rng(0)
     w = demo.cv2.VideoWriter(str(tmp_path / "f.mp4"), demo.cv2.VideoWriter_fourcc(*"mp4v"), 30, (640, 360))
     base = r.integers(0, 255, (360, 640, 3), dtype=np.uint8)
-    for _ in range(300):
-        w.write(np.clip(base.astype(int) + r.integers(-3, 4, base.shape), 0, 255).astype(np.uint8))
+    ten = [np.clip(base.astype(int) + r.integers(-3, 4, base.shape), 0, 255).astype(np.uint8) for _ in range(10)]
+    for i in range(1200):                                        # 40 s: on a busy computer 10 s were over before the last key
+        w.write(ten[i % 10])
     w.release()
     assert demo.main(["--camera", str(tmp_path / "f.mp4")], show="ruler") == 0
     f = os.listdir(tmp_path / "eye_test")
@@ -111,3 +112,17 @@ def test_reading_takes_the_last_day(monkeypatch, tmp_path, capsys):
 def test_a_wrong_table_is_one_sentence(bad, word):
     with pytest.raises(eye_read.Bad, match=word):
         eye_read.check(bad)
+
+
+def test_a_full_disk_or_a_power_cut_costs_no_old_push(tmp_path, monkeypatch):
+    """The whole table is written after every push. It was emptied first: a full disk then took all pushes of the evening."""
+    from smart_rover import ruler
+    p = str(tmp_path / "t.csv")
+    ruler.save_table(p, ["a"], [{"a": 1}, {"a": 2}])
+
+    def full(fd):
+        raise OSError(28, "No space left on device")
+    monkeypatch.setattr(ruler.os, "fsync", full)
+    with pytest.raises(OSError):
+        ruler.save_table(p, ["a"], [{"a": 1}, {"a": 2}, {"a": 3}])
+    assert [r["a"] for r in csv.DictReader(open(p))] == ["1", "2"]

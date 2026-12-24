@@ -121,6 +121,7 @@ function cleanRow(t, raw) {
     } else if (c.type === "number" || c.type === "whole") {
       const x = num(v);
       if (isNaN(x)) bad.push(c.label + ": not a number");
+      else if (c.gap && x > 0 && x < c.gap) bad.push(c.label + ": " + v + " is not possible");
       else if (("min" in c && x < c.min) || ("max" in c && x > c.max)) bad.push(c.label + ": " + v + " is not possible");
       else q[k] = x;
     } else if (c.type === "pick") {
@@ -404,22 +405,53 @@ function doS1(rows) {
 const deepest = q => Math.max(...["mm10", "mm20", "mm40"].map(k => num(q[k]) || 0));
 /* yes: past 2 cm and still going. no: under 1 cm after 40 turns. between: everything else */
 const biteOf = q => deepest(q) > P.SMALL.bite_yes_mm && q.going === "yes" ? "yes" : num(q.mm40) !== null && deepest(q) < P.SMALL.bite_no_mm ? "no" : "between";
+/* the drill again (thin folder pages 5 and 6): which lines the door of the first tries asks for, and one sentence about what they said. [ground, push, lean, turned, how many] */
+const MOIST = ["moist", "soaked", "watered"];
+const LOWEST = [["ordinary", 150, 45], ["ordinary", 150, 20], ["bed", 150, 45], ["bed", 150, 20], ["ordinary", 300, 45], ["bed", 300, 45], ["ordinary", 1000, 45], ["bed", 1000, 45]];
+function secondVisit(door, L) {
+  const S = P.SMALL, ten = S.again_n, five = Math.floor(S.again_n / 2), half = S.again_share, got = (g, p, l, w) => L["repeat " + [g, p, l].join("|") + (w || "")];
+  if (door === "yes") {
+    const need = [["ordinary", 150, 45, "right", ten], ["ordinary", 50, 20, "right", ten]], q = got("ordinary", 50, 20), r = got("ordinary", 90, 20);
+    if (q && q.n >= ten && q.yes / q.n < half) need.push(["ordinary", 90, 20, "right", ten]);
+    return [need, r ? "Flat with 90 g it went in " + r.yes + " of " + r.n + " times" + (r.n < ten ? "." : r.yes / r.n >= half ? ": a springy rope could be enough at the start." : ": a springy rope would not be enough either.") : ""];
+  }
+  if (door === "hand") {
+    const need = [["ordinary", 150, 45, "right", five], ["ordinary", 150, 45, "wrong", five]], q = got("ordinary", 150, 45), r = got("ordinary", 150, 45, "|wrong"); if (!q || !r || Math.min(q.n, r.n) < five) return [need, ""];
+    const a = q.deep.median, b = r.deep.median; return [need, "Right way " + even(a) + " mm, wrong way " + even(b) + " mm, the middle of five: " + (a - b >= S.wrong_mm ? "this time the thread does it." : "again your hand does it, not the thread.") + " It stays door HALF."];
+  }
+  if (door === "no") {
+    const need = [["ordinary", 1000, 45, "right", five], ["bed", 1000, 45, "right", five]], q = [got("ordinary", 1000, 45), got("bed", 1000, 45)].filter(Boolean), n = q.reduce((a, x) => a + x.n, 0), up = q.reduce((a, x) => a + x.n - x.no, 0);
+    return [need, !q.length ? "" : "The other drill got to 1 cm in " + up + " of " + n + " tries." + (up ? " So it is door HALF." : q.length === 2 && Math.min(...q.map(x => x.n)) >= five ? " It stays door NO." : "")];
+  }
+  if (door === "half") {                                                /* the lowest push that said yes, in the ground where it said yes. No yes at all: 1 kg in the bed */
+    const [g, p, l] = LOWEST.filter(k => (L["first " + k.join("|")] || {}).yes)[0] || ["bed", 1000, 45], q = got(g, p, l);
+    return [[[g, p, l, "right", ten]], q ? "The lowest push again, " + (g === "ordinary" ? "ordinary ground" : "dug bed") + ", " + (p === 1000 ? "1 kg" : p + " g") + (l === 20 ? ", flat" : "") + ": it went in " + q.yes + " of " + q.n + " times." + (q.n >= ten ? " It stays door HALF." : "") : ""];
+  }
+  return [[], ""];
+}
+/* whole numbers like Python: an exact half goes to the even one */
+const even = x => { const f = Math.floor(x); return String(x - f === 0.5 ? (f % 2 ? f + 1 : f) : Math.round(x)); };
 function doS2(rows) {
-  const S = P.SMALL, out = { lines: [], door: "few", road: "", again: "", start: "", thread: "" }, L = {}, r = use(rows);
+  const S = P.SMALL, out = { lines: [], door: "few", road: "", again: "", start: "", thread: "", need: [], more: "" }, L = {}, r = use(rows);
   if (!r.length) return out;
   groups(r.map(q => Object.assign({ turned: "right" }, q)), "part", "ground", "push_g", "lean_deg", "turned").forEach(([[part, ground, push, lean, turned], g]) => {
-    const b = g.map(biteOf), key = [ground, push.toFixed(0), lean.toFixed(0)].concat(turned === "wrong" ? ["wrong"] : []).join("|"), l = { part, ground, push, lean, turned, n: g.length, yes: b.filter(x => x === "yes").length, no: b.filter(x => x === "no").length, deep: size(g.map(deepest)), want: S.bite[key] || null, guess: firstGuess(g) };
+    const b = g.map(biteOf), key = [ground, push.toFixed(0), lean.toFixed(0)].concat(turned === "wrong" ? ["wrong"] : []).join("|"), l = { part, ground, push, lean, turned, n: g.length, yes: b.filter(x => x === "yes").length, no: b.filter(x => x === "no").length, moist: g.filter(q => MOIST.includes(q.wet)).length, dry: g.filter(q => q.wet === "dry").length, deep: size(g.map(deepest)), pull: g.filter(q => "pull_kg" in q).map(q => q.pull_kg), want: S.bite[key] || null, guess: firstGuess(g) };
     L[part + " " + key] = l; out.lines.push(l);
   });
   const done = k => !!L[k] && L[k].n >= S.few, good = k => done(k) && L[k].yes / L[k].n >= S.bite_share, [a, b, c, d, e, f] = ["ordinary|150|45", "ordinary|150|20", "ordinary|1000|45", "bed|1000|45", "bed|150|45", "bed|150|20"].map(k => "first " + k);
   const yes = good(a) && good(b), missed = [a, b].some(k => done(k) && !good(k)), never = [c, d].every(k => done(k) && L[k].no === L[k].n), some = [c, d].some(k => L[k] && L[k].no < L[k].n);
   out.door = yes && never ? "check" : yes ? "yes" : never ? "no" : missed && some ? "half" : "few";
+  /* no door NO from dry ground alone: on one of the two grounds the tries with 1 kg have to be in moist or watered ground. Nobody wrote it down: ask */
+  if (out.door === "no" && ![c, d].some(k => L[k].moist >= S.few)) out.door = [c, d].every(k => L[k].dry >= S.few) ? "dry" : "ask";
   const w = "first ordinary|150|45|wrong";                              /* a yes counts only if the thread did it: 1 cm deeper than turned the wrong way */
   if (done(a) && done(w)) out.thread = L[a].deep.median - L[w].deep.median >= S.wrong_mm ? "pulls" : "hand";
   if (out.door === "yes" && out.thread !== "pulls") out.door = out.thread === "hand" ? "hand" : "few";
+  if (["half", "hand"].includes(out.door) && ![a, b, c, w].every(done)) out.door = "few";      /* page 5 asks YES, NO, then: a line of ordinary ground still empty: no door yet, do it first */
   const ten = ["ordinary|150|45", "ordinary|50|20", "ordinary|70|20", "ordinary|150|20"].map(k => L["repeat " + k]), full = ten.filter(q => q && q.n >= S.again_n);   /* flat with 50 g is what the dart has at the start, leg out. Flat with 70 or 150 g, the older sheets, can still say no, no longer yes */
   if (full.includes(ten[1])) out.start = ten[1].yes / ten[1].n >= S.again_share ? "possible" : "missing"; else if (full.includes(ten[2]) && ten[2].yes / ten[2].n < S.again_share) out.start = "missing";
   if (full.some(q => q.yes / q.n < S.again_share)) out.again = "fell"; else if (full.includes(ten[0]) && full.includes(ten[1])) out.again = "held";
+  [out.need, out.more] = secondVisit(out.door, L);
+  if (out.door === "no" && ["repeat ordinary|1000|45", "repeat bed|1000|45"].some(k => L[k] && L[k].no < L[k].n)) out.door = "half";      /* the other drill: one try that gets to 1 cm makes it HALF */
   if (out.door === "yes" && out.again === "fell") out.door = "half";
   if (out.door === "half") out.road = good(e) && good(f) ? "A" : [e, f].some(k => done(k) && !good(k)) ? "B" : "open";
   return out;
@@ -485,7 +517,7 @@ function wholeRounds(g, rows, key) {
 }
 function doS8(rows) {
   const S = P.SMALL, g = use(rows), five = wholeRounds(g, rows, "way_cm").slice(0, S.rib_n), n = five.length, wins = five.filter(p => p.ribs > p.smooth).length, side = k => ({ size: n ? size(five.map(p => p[k])) : null, guess: firstGuess(g.filter(q => q.wheels === k)) }), smooth = side("smooth"), ribs = side("ribs");
-  return { n, wins, date: g.length ? dates(g) : "", smooth, ribs, verdict: n < S.rib_sign ? "few" : Math.min(smooth.size.median, ribs.size.median) >= S.rib_easy_cm ? "easy" : wins === n ? n >= S.rib_n ? "helps" : "sign" : 2 * wins <= n ? "wrong" : "open" };
+  return { n, wins, date: g.length ? dates(g) : "", smooth, ribs, verdict: n < S.rib_sign ? "few" : Math.min(smooth.size.median, ribs.size.median) >= S.rib_easy_cm ? "easy" : n < S.rib_n ? "few" : wins === n ? "helps" : 2 * wins <= n ? "wrong" : "open" };
 }
 /* does the small scoop bite? Line A decides, then B, then C. A line is over at 8 bitten (more tries cannot undo it) or at 3 misses (8 of 10 cannot be reached) */
 function biteWords(start, yes, no) {

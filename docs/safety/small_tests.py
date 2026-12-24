@@ -31,6 +31,7 @@ def rows():
     fork, rods = find(g, r"Pull level, 1 cm every 2 seconds\. Stop at ([\d.]+) kg"), find(g, r"Then you may pull to ([\d.]+) kg")
     cart, two, scoop, flat = find(s, r"stop at ([\d.]+) kg for the cart \(([\d.]+) kg for the 2 kg cart[^)]*\), ([\d.]+) kg for the scoop \([^)]*\), ([\d.]+) kg for the flat plough")
     turned = find(s, r"Stop at ([\d.]+) kg, because the helper is near")
+    wood = find(s, r"one pull with a plain stick, .*?Stop at ([\d.]+) kg")
     short, long = find(k, r"Pull with ([\d.]+) kg at most, with the long point ([\d.]+) kg")
     push = find(d, r"Never push harder than ([\d.]+) kg")
     out = find("drill_bite/PULL_IT_THERE.md", r"Stop at ([\d.]+) kg,")
@@ -38,9 +39,9 @@ def rows():
          ("Garden, thick stick, both big screws, plate, ploughs", f"**{' or '.join(top)} kg**", "**not small:** piece or cord flies, you fall backwards"),
          ("Garden, thin stick and dart's drill", f"**{small} kg**, drill without a nail **{nail} kg**", "the piece snaps, a splinter"),
          ("Garden, the two fork screws", f"**{fork} kg**, with steel rods **{rods} kg**", "the same"),
-         ("Ten centimetre screw", f"**{short} kg**, long point **{long} kg**", "the same, and hair or a finger at the turning screw"),
+         ("Small red screw (10 cm)", f"**{long} kg**, later, short point on the TEST_SHEET: **{short} kg**", "the same, and hair or a finger at the turning screw"),
          ("Sand, cart", f"**{cart} kg**, 2 kg cart **{two} kg**, a helper turns the wheels: **{turned} kg**", "**not small:** cord flies, you fall backwards"),
-         ("Sand, scoop and the small 15 g plough", f"scoop **{scoop} kg**, plough **{flat} kg**", "the scoop jumps out of the sand toward you"),
+         ("Sand, scoop, stick, small plough", f"scoop **{scoop} kg**, plough **{flat} kg**, stick **{wood} kg**", "scoop or stick jumps toward you"),
          ("Kitchen table", "grams only", "salt in the eyes")]
     if os.path.exists(os.path.join(N, "test_cart/BUILD_SHEET.md")):
         c = "test_cart/BUILD_SHEET.md"

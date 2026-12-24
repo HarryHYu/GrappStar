@@ -1,4 +1,26 @@
 {
+ "limits": {
+  "garden_kg": [
+   0,
+   20
+  ],
+  "round": [
+   1,
+   99
+  ],
+  "sand_kg": [
+   0,
+   20
+  ],
+  "helper_push": [
+   0,
+   3
+  ],
+  "scoop_kg": [
+   0,
+   20
+  ]
+ },
  "sand": {
   "one": [
    "locked",
@@ -37,6 +59,28 @@
     "locked"
    ]
   ],
+  "order2": [
+   [
+    "one scoop",
+    "cart locked"
+   ],
+   [
+    "cart locked",
+    "one scoop"
+   ],
+   [
+    "cart locked",
+    "one scoop"
+   ],
+   [
+    "one scoop",
+    "cart locked"
+   ],
+   [
+    "one scoop",
+    "cart locked"
+   ]
+  ],
   "rounds": 6,
   "two": [
    7,
@@ -48,6 +92,68 @@
    "turned": "1.0 (0 to 3.5)",
    "scoop": "5.5"
   }
+ },
+ "garden": {
+  "1": [
+   "thick stick",
+   "long screw",
+   "middle stick"
+  ],
+  "2": [
+   "long screw",
+   "middle stick",
+   "thick stick"
+  ],
+  "3": [
+   "middle stick",
+   "thick stick",
+   "long screw"
+  ],
+  "4": [
+   "thick stick",
+   "middle stick",
+   "long screw"
+  ],
+  "5": [
+   "long screw",
+   "thick stick",
+   "middle stick"
+  ],
+  "6": [
+   "middle stick",
+   "long screw",
+   "thick stick"
+  ],
+  "7": [
+   "thick stick",
+   "long screw",
+   "middle stick"
+  ],
+  "8": [
+   "long screw",
+   "middle stick",
+   "thick stick"
+  ],
+  "9": [
+   "middle stick",
+   "thick stick",
+   "long screw"
+  ],
+  "10": [
+   "thick stick",
+   "middle stick",
+   "long screw"
+  ],
+  "11": [
+   "long screw",
+   "thick stick",
+   "middle stick"
+  ],
+  "12": [
+   "middle stick",
+   "long screw",
+   "thick stick"
+  ]
  },
  "all": {
   "thick stick": "thick_stick",

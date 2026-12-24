@@ -54,18 +54,20 @@ CALCULATED, strict sum, dry sand, slides in x of 100. The hold counts only when 
 **The small scoop,** print 13c, `small_scoop_sharp_PLA.3mf` (42 minutes, 5 g, edge about 0.36 mm, no filing). **You need:** a tin, 30 x 14 x 5 cm inside, 4.5 cm of dry table salt or dry sand in it. Smooth thread, a round smooth pencil or stick taped across the rim (or the printed guide), a paper cup, kitchen scale, a die, coins, a stool with a towel. **Damp or lumpy salt says yes too easily:** spread it out to dry first, and look for a damp crust on top. Glasses on, no salt in the eyes. **Cup and salt together weigh 50 g.** Tape the tin to the table.
 
 1. Thread through the hole at the line end, over the stick, about 30 cm in all, a loop at its other end for the cup. Stir and smooth the salt before every drop.
-2. A die says which side looks **down** when you let go: 1 nose, 2 flat blade, 3 hoop, 4 left side, 5 right side, 6 rear edge. Let it fall **from 30 cm above the salt,** close to the wall far from the stick.
+2. A die says which side looks **down** when you let go: 1 nose, 2 flat blade, 3 hoop, 4 left side, 5 right side, 6 rear edge. Let it fall **from 30 cm above the salt,** close to the wall far from the stick. **Leave it as it lies,** also on its side: that is the test.
 3. Pull the thread down with two fingers, slowly, until the **scoop** has moved **10 cm,** or stops by itself.
 4. **Hang the cup on the loop, well above the stool. Let go gently, wait until it hangs still for a moment, and make a pen mark on the thread at the stick. Count slowly to ten.**
 
 > **Bitten = the mark has moved less than a finger's width (1 cm), and stands still after the ten seconds.** Still creeping: not bitten. It does not matter how the scoop looks, also on its side. Only upside down, hoop below, is never a bite. The cup runs away at once: not bitten. **In doubt: not bitten.**
+
+**Laid down by hand (B and C):** at the far wall, on nose and line end, **nose toward the stick,** both sides equally high, nose 5 mm in. **It falls back when you let go. So keep one finger on the line end, draw the thread with the other hand, and let go only when the scoop moves.** It fell over before the thread was tight: set it down again, does not count. After that every try counts, also when it tips onto its side.
 
 It hits a wall, misses the tin, or its nose touches the wall by the stick: again, does not count. Write **1** for bitten, **U** for upside down, **S** for slid.
 
 | | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | Bites |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | **A.** From 30 cm | | | | | | | | | | | ___ |
-| **B.** Set down by hand at the far wall, blade below, nose 5 mm in, then steps 3 and 4 | | | | | | | | | | | ___ |
+| **B.** Laid down by hand (see above), then steps 3 and 4 | | | | | | | | | | | ___ |
 | **C.** Like B, 8 g of coins taped on top of the blade, behind the edges, same left and right | | | | | | | | | | | ___ |
 | **E.** From 30 cm again, with the coins: only if A failed | | | | | | | | | | | ___ |
 
@@ -86,6 +88,15 @@ It hits a wall, misses the tin, or its nose touches the wall by the stick: again
 **Why the cup** (changed on 24 December, before any drop). The first rule was "nose and both front edges under the salt". Two fresh readers judged twelve described ends with it. They said the same in 11, but were less than 80 percent sure in about half: is a heap "under"? A dusting? Half an edge? When does one look? The cup asks only one thing. **Two other fresh readers judged twelve ends with the cup rule: the same in 12 of 12,** and only two of the ends made them unsure. All four read and imagined, nobody dropped anything.
 
 **Why 50 g** (CALCULATED, [hold10.txt](../scoop_drop/hold10.txt)): the guide eats some, about 25 to 38 g arrive. One sum gives a bitten scoop 84 to 96 g after 10 cm in salt, 98 to 112 g in sand. One that only slides holds 4 to 12 g with its little heap. **200 g would pull out every good one too.**
+
+**Row B is the test at home of "laid by hand it digs in"** (added on 24 December, before any drop; the printed sheet stays as it is).
+
+- The sum for the big one says [10 to 100 of 100, we plan with 85](../scoop_tips/THROWN.md#laid-by-hand-how-sure-is-that). For the small one in salt the same sum says: **row B 9 of 10 (6 to 10), row C 10 of 10 (8 to 10)**.
+- **Row B was 8 of 10 (5 to 10) until 24 December, changed before any try,** because the sheet now says how it is laid. The older sum let go of the scoop ([how_sure_small.txt](../scoop_tips/how_sure_small.txt)). Without coins it then falls back in salt too, line end about 3 cm up. Bitten, of 100 salts: **held until the thread is tight 100, let go 86. In salt twice as firm: held 100, let go only 35,** there it rolls onto its side ([fall_back_small.txt](../scoop_grains/fall_back_small.txt)). I say 9 and not 10, because the sum knows no fingers. With 8 g of coins it is 100 both ways.
+- **Ten tries are enough to tell 86 from 50:** a scoop that bites 50 of 100 times gets 8 of 10 only in 5 of 100 tests, one that bites 86 of 100 times in 84 (CALCULATED). It can not tell 86 from 70: that one still passes in 38.
+- **The tin is big enough:** the sand it pushes reaches 1.9 times its depth in front and 1.2 times to each side. For a nose 18 to 29 mm deep that is 3.5 to 5.5 cm in front and 2 to 3.5 cm beside it. Smaller than 30 x 14 x 5 cm: the walls help it ([TABLE_TEST](../table_test/TABLE_TEST.md)).
+- **Salt or dry sand, not rice:** a grain of rice is far too big for this piece. Not a milk carton or a tin instead of the print: a carton gets soft and its edge is another one, a cut tin cuts hands.
+- **It can not show** what decides most for the big one: a hard surface against the front edge. Loose salt has none.
 
 **What a small one tells about a big one**
 

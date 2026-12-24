@@ -7,13 +7,35 @@ measured.csv is for tests without a file of their own:  id,value,tries,note     
 Writes RESULT.md, result.csv, result.png.  It only reads the guesses, it never changes them."""
 import csv, math, os, re, statistics as st, sys
 H = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(H+"/../../.."); sys.path[:0] = [H, ROOT+"/testkit"]
-import collect
+sys.path.append(ROOT+"/docs/next_version/anchor_tests"); import garden_analyse as garden, collect, number_limits as limits
+THREE, PLAN, CART = ("thick stick", "long screw", "middle stick"), 12, ("cart locked", "cart free", "cart turned")
+def whole_cart(t, sel, what):
+    """the cart in the sand: only its own whole rounds, not the locked cart beside the scoop and not what was left of a spoiled round"""
+    if "one scoop" in sel.values() or "cart half speed" in sel.values() or what.startswith("half"): return t
+    ok = lambda r: (r["end"] or "").strip().lower() in ("out", "limit"); by = {}; [by.setdefault(r["round"], {}).setdefault(r["piece"].strip().lower(), []).append(ok(r)) for r in t if (r["end"] or "").strip()]
+    cart = {n: {k: any(v) for k, v in q.items() if k in CART} for n, q in by.items() if "one scoop" not in q and set(q) & {"cart free", "cart turned"}}; kinds = {k for q in cart.values() for k in q}
+    return [r for r in t if r["piece"].strip().lower() not in CART or r["round"] in cart and all(cart[r["round"]].get(k) for k in kinds)]
+def early(t, src, pieces, soil, over=False):
+    """before the planned number of rounds nothing is compared: 12 pulled in the same garden ground, at least 8 of them whole, 6 with the cart in the sand (5 when the morning was over, line "# ended: dry sand"), 5 with the scoop"""
+    ok = lambda r: (r["end"] or "").strip().lower() in ("out", "limit"); P = [dict(round=int(r["round"]), piece=r["piece"].strip().lower(), end=(r["end"] or "").strip().lower()) for r in t if (r["round"] or "").strip().isdigit() and (soil is None or r["soil"].strip().lower() == soil) and (r["end"] or "").strip()]
+    if src == "garden": return bool(set(pieces) & set(THREE)) and bool(garden.early(P))
+    if not set(pieces) <= {*CART, "one scoop"}: return False
+    kinds = {"one scoop", "cart locked"} if "one scoop" in pieces else {p["piece"] for p in P} & set(CART); there = [{p["round"] for p in P if p["piece"] == k and ok(p)} for k in kinds]; return not there or len(set.intersection(*there)) < (5 if "one scoop" in pieces or over else 6)
 F = lambda s: float(s) if s not in ("", None) else None
 n3 = lambda x: "-" if x is None else f"{x:.3g}" if abs(x) < 1000 else f"{x:.0f}"
 def rows_of(p): return list(csv.DictReader(l for l in open(p, encoding="utf-8-sig") if l.strip() and not l.startswith("#")))
 def num(s):
     try: return float((s or "").replace(",", "."))
     except ValueError: return None
+UNIT = {g["id"]: (g["unit"], F(g["low"]), F(g["high"])) for g in csv.DictReader(open(H+"/predictions.csv", encoding="utf-8"))}
+def cannot(id, t):
+    """what is wrong with a number typed into measured.csv, or "". The table check has its own limits; all others: the unit of the guess"""
+    if id in ("TABLE-bag-back", "TABLE-bag-out", "TABLE-back", "TABLE-out"): return limits.why("table_g", t)
+    unit, lo, _ = UNIT.get(id, ("", None, None)); v = limits.number(t, signed=lo is None or lo < 0); n = re.fullmatch(r"of (\d+)", unit or "")
+    if v is None: return f"'{t}' is not a number that can be here"
+    if unit in ("g", "mm") and 0 < v < 1 and not (lo and lo < 1): return f"{t} {unit} cannot be, is it kg or cm?"
+    if n and v > int(n[1]): return f"{t} {unit} cannot be"
+    return f"{t} cannot be, 0 = no, 1 = yes" if unit == "yes or no" and v not in (0, 1) else ""
 def pulls(rows, col, piece, soil=None):
     """[(round, kg, stopped at the limit)]"""
     return [(r["round"], num(r[col]), (r["end"] or "").strip().lower() == "limit") for r in rows if r["piece"].strip().lower() == piece and (soil is None or r["soil"].strip().lower() == soil) and num(r[col]) is not None and (r["end"] or "").strip().lower() not in ("broke", "stone")]
@@ -29,9 +51,15 @@ class Data:
         for nm, at in (("my_pulls.csv", "garden"), ("sand_short.csv", "sand")):
             p = folder+"/"+nm
             if os.path.exists(p): setattr(s, at, rows_of(p)); s.pretend |= "PRETEND" in open(p, encoding="utf-8-sig").read()
-        p = folder+"/sand_short.csv"; m = re.search(r"helper_push_kg=\s*([\d.,]+)", open(p, encoding="utf-8-sig").read()) if os.path.exists(p) else None; s.push = num(m[1].rstrip(",.")) if m else .7
+        p = folder+"/sand_short.csv"; m = re.search(r"helper_push_kg=\s*([\d.,]+)", open(p, encoding="utf-8-sig").read()) if os.path.exists(p) else None; s.over = os.path.exists(p) and bool(re.search(r"^#\s*ended:\s*dry sand", open(p, encoding="utf-8-sig").read(), re.M | re.I)); s.push = num(m[1].rstrip(",.")) if m else .7
         p = folder+"/measured.csv"
-        if os.path.exists(p): s.hand = {r["id"].strip(): r for r in rows_of(p) if num(r["value"]) is not None}; s.pretend |= "PRETEND" in open(p, encoding="utf-8-sig").read()
+        if os.path.exists(p):
+            s.hand = {}
+            for r in rows_of(p):
+                if not (r["value"] or "").strip(): continue
+                if w := cannot(r["id"].strip(), r["value"]): s.notes.append(f"measured.csv, {r['id'].strip()}: {w}. Left out, look at the paper again.")
+                else: s.hand[r["id"].strip()] = r
+            s.pretend |= "PRETEND" in open(p, encoding="utf-8-sig").read()
     def get(s, r):
         """middle value, 'at least'?, number of tries for one guess"""
         if r["id"] in s.hand: q = s.hand[r["id"]]; return num(q["value"]), (q.get("note") or "").lower().startswith("at least"), int(num(q.get("tries")) or 1)
@@ -40,6 +68,9 @@ class Data:
         if src in ("garden", "sand"):
             t = s.garden if src == "garden" else s.sand; soil = sel.get("soil")
             if not t: return None, False, 0
+            if src == "sand" and soil is None: t = whole_cart(t, sel, what)
+            pieces = [sel[k] for k in ("piece", "a", "b") if k in sel] or ["cart turned"] + ["cart free"]*(what == "free by turned"); mine = [r for r in t if r["piece"].strip().lower() in pieces and (soil is None or r["soil"].strip().lower() == soil)]
+            if mine and early(t, src, pieces, soil, s.over): return None, False, len({r["round"] for r in mine})
             by = lambda c, p: pulls(t, c, p, soil); A, B = "kg_first_5cm", "kg_60_to_120cm"
             if what in ("first", "second", "late"): return middle([(x, l) for _, x, l in by(A if what == "first" else B, sel["piece"])])
             if what == "turned": return middle([(x+s.push, l) for _, x, l in by(A, "cart turned")])
@@ -59,7 +90,7 @@ class Data:
 def judge(r, x, least, k):
     """what we say about one guess: word, how many times over or under the edge"""
     lo, hi, e = F(r["low"]), F(r["high"]), F(r["reading"]) or 0
-    if x is None: return "not measured", None
+    if x is None: return ("too few rounds" if k else "not measured"), None
     if k < int(r["tries"]): return "too few tries", None
     if x > hi+e: return "outside, more", x/hi if hi > 0 else None
     if least: return "stopped too early to say", None
@@ -101,13 +132,13 @@ def report(o, data, bad):
     say("# How good were our guesses?\n")
     if data.pretend: say("> **PRETEND. These numbers are invented to try the program. Nobody has measured them.**\n")
     if bad: say("> **Careful: the list of guesses is not as it was fixed.** "+" ".join(b+"." for b in bad[:5])+"\n")
-    if not j: say(f"No guess can be judged yet. {sum(q['word'] == 'too few tries' for q in o)} have too few tries."); return "\n".join(T)
+    if not j: say(f"No guess can be judged yet. {sum(q['word'] in ('too few tries', 'too few rounds') for q in o)} have too few tries or rounds."); return "\n".join(T)
     lines, j = j, once(j)
     got, said = 100*st.mean(q["ok"] for q in j), st.mean(F(q["chance"]) for q in j); sh = {}; [sh.setdefault(q["sheet"], []).append(q) for q in j]; vote = (100*st.mean(st.mean(q["ok"] for q in v) for v in sh.values()), st.mean(st.mean(F(q["chance"]) for q in v) for v in sh.values())); nar = [q for q in j if not wide(q)]
     say(f"**{sum(q['ok'] for q in j)} of {len(j)} questions: our guess was right. That is {got:.0f} of 100. Before the tests we said {said:.0f} of 100.** \"Right\" means that the measured middle lies in the range we wrote down."+(f" We had {len(lines)} guesses for these {len(j)} questions. Two guesses about the same pulls count as one question, and as right only when both were right." if len(lines) > len(j) else "")+"\n")
     d = vote[0]-vote[1]; say(f"- **Every sheet counted once** (many lines of one sheet come from one garden, so they are right or wrong together): {vote[0]:.0f} of 100, we said {vote[1]:.0f}. "+("That is about as sure as we should have been." if abs(d) < 12 else "**We were too sure.** Our ranges should have been wider." if d < 0 else "**We were not sure enough.** Our ranges could have been narrower.")+(f" With only {len(sh)} sheets this can still be luck." if len(sh) < 8 else ""))
     if len(nar) < len(j) and nar: say(f"- {len(j)-len(nar)} of these ranges were so wide (10 times or more from end to end) that being right there is easy. Without them: {100*st.mean(q['ok'] for q in nar):.0f} of 100, we said {st.mean(F(q['chance']) for q in nar):.0f}.")
-    c = {w: sum(q["word"] == w for q in o) for w in ("not measured", "too few tries", "stopped too early to say")}; say(f"- Not judged: {c['not measured']} not measured, {c['too few tries']} with too few tries, {c['stopped too early to say']} where you stopped at the limit before the pull could show who is right.\n")
+    c = {w: sum(q["word"] == w for q in o) for w in ("not measured", "too few tries", "too few rounds", "stopped too early to say")}; say(f"- Not judged: {c['not measured']} not measured, {c['too few tries']} with too few tries, " + (f"{c['too few rounds']} where the planned rounds are not all done, so nobody looks yet, " if c["too few rounds"] else "") + f"{c['stopped too early to say']} where you stopped at the limit before the pull could show who is right.\n")
     say("![Picture](result.png)\n\n## Which sum was too kind, which too dark?\n\n*Too kind = the real thing was worse for us than the sum said.*\n\n| Sum | Lines | Right | |\n|---|---|---|---|"); pr = {}; [pr.setdefault(q["program"], []).append(q) for q in lines]
     for k, v in sorted(pr.items(), key=lambda t: st.mean(q["ok"] for q in t[1])): t = [q["tilt"] for q in v if q["tilt"]]; say(f"| {k} | {len(v)} | {sum(q['ok'] for q in v)} | {program_word(t)[0] if t else 'can only be right or wrong'} |")
     tw = twins(o)
@@ -136,6 +167,7 @@ def picture(o, fn, pretend):
     ax.set_xlim(-.58, 1.58); ax.set_ylim(len(names)-.4, -.6); ax.set_yticks([]); ax.set_xticks([0, 1], ["low end of\nour range", "high end of\nour range"]); ax.tick_params(length=0)
     for s in ax.spines.values(): s.set_visible(False)
     ax.set_title(("PRETEND numbers. " if pretend else "")+"Blue dot: right. Brown cross: wrong, too low on the left, too high on the right", fontsize=12, loc="left", x=-.25); fig.savefig(fn, bbox_inches="tight", facecolor="white"); plt.close(fig)
+    if pretend and fn.lower().endswith(".png"): __import__("sys").path.insert(0, __import__("os").path.join(__import__("os").path.dirname(__import__("os").path.abspath(__file__)), "../../../testkit")); from stamp import stamp; stamp(fn, "PRETEND")
 def main(a):
     opt = lambda k, d: a[a.index(k)+1] if k in a else d
     fo = opt("--data", None); out = opt("--out", H); os.makedirs(out, exist_ok=True); data = Data((fo+"/testkit" if fo else ROOT+"/testkit/data"), fo or H); o = score(data); bad = collect.wrong(); t = report(o, data, bad)

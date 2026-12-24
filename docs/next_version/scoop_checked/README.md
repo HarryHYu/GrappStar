@@ -12,7 +12,7 @@
 4. **If the hold is 30 % less, about half of the 32 survive: 17 of 100.** "No machine" goes from 58 to 73.
 5. **What the test on morning 2 can say.** It pulls the 140 g scoop. A yes counts for this scoop laid out by hand. For the lighter one (104 g) that would be thrown it is a good sign, not a proof: right in 83 to 96 of 100 by three sums, and throwing and landing are not in them. (The first version said 63.)
 
-**Decided on 24 December: morning 2 keeps the 140 g scoop,** because the first use is [laid out by hand before the crossing](../use_the_scoop/USE_THE_SCOOP.md). **The 104 g one is the next test, only if morning 2 says yes:** 3.6 h, 90 g of plastic, pass mark 2.5 kg, stop at 4 kg.
+**Decided on 24 December: morning 2 keeps the 140 g scoop,** because the first use is [laid out by hand before the crossing](../use_the_scoop/USE_THE_SCOOP.md). ~~The 104 g one is the next test~~ **Changed the same day, before any pull:** after a yes comes the same 140 g scoop with its coins in sand that was not loosened. Laid by hand, the 104 g one needs 80 g of coins and is then heavier than the big one without ([COINS](../scoop_tips/COINS.md)). Its old numbers, if somebody pulls it: 3.6 h, 90 g of plastic, pass mark 2.5 kg, stop at 4 kg.
 
 ## The three sums
 
@@ -42,6 +42,8 @@ Highest pull so far, N, middle and 10 to 90 %. Filed edge, line level.
 | 104 g, blind | 1.0 | 1.0 | **0.9** |
 
 So up to 10 degrees nothing is lost, at 20 degrees 10 to 30 %. A line 12 cm above the ground is at 10 degrees when the scoop is 70 cm away.
+
+> **Added on 24 December:** the sums had to foresee 25 lines that others measured ([exam](../../../kedge/soil/SOIL_CHECK.md), part 7b). Pulled level they are rather too low than too high, so the hold stays. **Pulled steeply up, sum C is 2 to 4 times too hopeful: do not trust the table above beyond 10 degrees, keep the line low.**
 
 ## The front edge, by the second sum
 

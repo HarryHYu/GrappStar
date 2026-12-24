@@ -97,11 +97,13 @@ Its relative: `dpkg was interrupted, you must manually run 'sudo dpkg --configur
 
 The first own measurement: [EYE_TEST.pdf](EYE_TEST.pdf), 40 minutes, nothing to solder or to buy. He sends one sentence and a photo. Never ask him to repeat a push because its number looks odd.
 
-Only after his first numbers: [EYE_MEANS.pdf](EYE_MEANS.pdf) says what the numbers are good for (three rows, first that fits), then the second evening [SLIP_EVENING.pdf](SLIP_EVENING.pdf): a stick turns, the cart stands, the screen says STUCK. Two people, 2 hours. His factor is 30 divided by the middle number of round 1.
+Only after his first numbers: [EYE_MEANS.pdf](EYE_MEANS.pdf) says what the numbers are good for (three rows, first that fits) and gives the one next step: 15 minutes, alone, the books still on the table (`start.py slip --hand`: push to line 2, hands off, STUCK must come). Only when that works, the second evening [SLIP_EVENING.pdf](SLIP_EVENING.pdf): a stick turns, the cart stands, the screen says STUCK. Two people, 2 hours. His factor is 30 divided by the middle number of round 1.
 
 ## It is none of these
 
 - `Something went wrong that I did not expect (...)`: **Next:** `cat ~/smart_rover_problem.txt` and a photo of it. The last line says what broke. That is a fault of ours: tell the project's assistant, do not let him try things.
+- **The power was off in the middle:** the long line of step 2 again, then GO check. It may say `... was cut off in the middle. I write it again.` or `The power was off, or something was broken off here. I begin again with git's own notes (the old ones: ...). Your files stay.` That is the repair, not a fault. A folder `GrappStar_git` or `GrappStar_yours` beside it: leave it. Work that he or a Claude saved with git commit is in `GrappStar_git`.
+- `STOP: the disk is full (... MB free, I need 60). Nothing of yours is lost.` **Next:** old films onto a USB stick, then the same line again.
 - `No space left on device`: **Next:** `df -h ~` and a photo. Delete nothing before somebody has looked.
 - **The thin blue line at the top of the monitor:** cause unknown, we found no confirmed cure. Can he read everything? Go on. Otherwise: cable in at both ends, another cable, another monitor.
 - **Same message three times:** stop for today, collect photos. Say so kindly: that is a result too.

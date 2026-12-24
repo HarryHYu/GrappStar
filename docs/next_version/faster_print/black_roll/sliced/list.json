@@ -1,0 +1,112 @@
+{
+ "piece": {
+  "file": "docs/next_version/faster_print/black/FIRST_BLACK_PIECE_PPACF_with_brim.3mf",
+  "sha256": "817bec4fa790df0dd6582629684da3d3767dcc883b3712781c2c75a023ed5ecb",
+  "program": "02.09.02.65",
+  "infill": "100%",
+  "parts": 9.8,
+  "supports": 0.0,
+  "rim": 0.2,
+  "start_and_end": 0.0
+ },
+ "go1": {
+  "file": "kedge/pack_v39/WAIT_for_the_five_sizes/ready/round11_black_1_leg_and_small_pieces_PPA-CF.3mf",
+  "sha256": "ebbeded44b26afb61e29d340ce1d0ab1d3c94d7df919e565a0a4d0eb85eb9c88",
+  "program": "02.09.02.65",
+  "infill": "100%",
+  "parts": 7.9,
+  "supports": 0.2,
+  "rim": 0.3,
+  "start_and_end": 0.0
+ },
+ "go2": {
+  "file": "kedge/pack_v39/WAIT_for_the_five_sizes/ready/round11_black_2_arms_caps_trays_PPA-CF.3mf",
+  "sha256": "6e34c660cb8bb9ac21574c3932167a79693eb329338aa6251eaa5ee7896110ff",
+  "program": "02.09.02.65",
+  "infill": "100%",
+  "parts": 22.4,
+  "supports": 0.6,
+  "rim": 0.0,
+  "start_and_end": 0.0
+ },
+ "body": {
+  "file": "kedge/pack_v39/WAIT_for_the_five_sizes/ready/LAST_only_when_1_and_2_fit/round11_black_3_LAST_the_body_PPA-CF.3mf",
+  "sha256": "7ea595a4edffa2486937ad8eea37b1db211340527cafb97019221ad77fd5d623",
+  "program": "02.09.02.65",
+  "infill": "100%",
+  "parts": 44.9,
+  "supports": 4.7,
+  "rim": 0.1,
+  "start_and_end": 0.0
+ },
+ "drills": {
+  "file": "kedge/pack_v39/WAIT_for_the_five_sizes/ready/round11_drills_PPA-CF.3mf",
+  "sha256": "60c03ba5990329d9c72c6c6f3f25ec6151c90446d0e6687bcc2579817e3f34ae",
+  "program": "02.09.02.65",
+  "infill": "100%",
+  "parts": 12.6,
+  "supports": 0.1,
+  "rim": 0.1,
+  "start_and_end": 0.0
+ },
+ "fit": {
+  "file": "base/stages/1_fit_test/1b_fit_test_PPACF.3mf",
+  "sha256": "7b21ef224f32d008ee286e6e71825ada917cbb23ebb5c7500e48335fe2dca0ab",
+  "program": "02.09.02.65",
+  "infill": "100%",
+  "parts": 42.4,
+  "supports": 0.0,
+  "rim": 0.9,
+  "start_and_end": 0.0
+ },
+ "sled": {
+  "file": "base/print_sets/ready/5_launcher_strong_parts_PPACF_a_sled_and_small_parts.3mf",
+  "sha256": "9a2e5d3b51b7f6f3d80b6e854e92c67146f7785f77c7fb34ee6e60b5e2d2f2f1",
+  "program": "02.09.02.65",
+  "infill": "100%",
+  "parts": 116.9,
+  "supports": 0.0,
+  "rim": 2.3,
+  "start_and_end": 0.0
+ },
+ "yoke": {
+  "file": "base/print_sets/ready/5_launcher_strong_parts_PPACF_b1_yoke_and_sleeve.3mf",
+  "sha256": "942b520f1ced08eb6ea8af79c1bbe53cdb0ea6af9ec032fd514e2c7720ddba73",
+  "program": "02.09.02.65",
+  "infill": "100%",
+  "parts": 127.8,
+  "supports": 0.0,
+  "rim": 1.1,
+  "start_and_end": 0.0
+ },
+ "shaft": {
+  "file": "base/print_sets/ready/5_launcher_strong_parts_PPACF_b2_winch_shaft_and_collar.3mf",
+  "sha256": "2214c3f93f80f16cd0b42aacd53cae1ba96224ef71a9332917a8c9a48ed32e56",
+  "program": "02.09.02.65",
+  "infill": "100%",
+  "parts": 89.6,
+  "supports": 0.0,
+  "rim": 0.4,
+  "start_and_end": 0.0
+ },
+ "motor": {
+  "file": "base/print_sets/ready/5_launcher_strong_parts_PPACF_c_motor_side.3mf",
+  "sha256": "74267e904011c2f077781a1d1fb262f51aa13aa847efb21bd7d63fb76ef51426",
+  "program": "02.09.02.65",
+  "infill": "100%",
+  "parts": 118.5,
+  "supports": 0.0,
+  "rim": 1.2,
+  "start_and_end": 0.0
+ },
+ "wiper": {
+  "file": "base/print_sets/ready/6_motor_strong_parts_PPACF.3mf",
+  "sha256": "cac87c7f4df6cf32328c0332f82ee3c6110228a1a2a5c28c23ed1390103b360d",
+  "program": "02.09.02.65",
+  "infill": "100%",
+  "parts": 117.9,
+  "supports": 0.0,
+  "rim": 0.0,
+  "start_and_end": 0.0
+ }
+}

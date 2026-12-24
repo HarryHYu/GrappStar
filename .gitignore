@@ -38,3 +38,5 @@ kedge/out38/drill_leg_?_auger.step
 
 # backups of scripts/after_a_test.py, only for --undo
 docs/report/measured/undo/
+# made by scripts/run_all_checks.sh
+.reproduce/

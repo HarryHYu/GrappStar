@@ -12,9 +12,9 @@
 
 **Why a stick tips.** You pull at the top, the soil pushes lower down. That turns the stick, like a lever. Most of the soil's strength is used against the turning, and only a part against the pull. So keep the cord low: a pull higher up tips it sooner.
 
-**What the plough does differently.** It is three times as wide, so it pushes a bigger lump. And its foot lies on the ground in front, so it cannot tip over so easily. A real plough anchor on a ship also digs itself deeper when it is pulled. Whether this small one does that, nobody has tried.
+**What the plough does differently.** It is three times as wide, so it pushes a bigger lump. And its foot lies on the ground in front, so it should not tip over so easily. A real plough anchor on a ship also digs itself deeper when it is pulled. Whether this small one does that, nobody has tried.
 
-**What the screw does.** Pulled straight up, a screw holds much better than a stick, because the soil sits on its thread. Pulled sideways, it is not much more than a thick stick, and the turning has loosened the soil. Pulling straight up is a good extra test, with the same stop at 5 kg. Stand beside it, glasses on, face and body never above it: it comes out with a jump.
+**What the screw does.** Pulled straight up, a screw should hold much better than a stick, because the soil sits on its thread. Pulled sideways, it should not be much more than a thick stick, and the turning has loosened the soil. Pulling straight up is a good extra test, with the same stop at 5 kg. Stand beside it, glasses on, face and body never above it: it comes out with a jump.
 
 **Leaning or upright?** Many campers lean their pegs away from the tent. For a level pull our two formulas disagree: one says the leaning stick holds half as much, because it lifts the soil in front more easily, the other sees no difference. An [article on tent pegs](https://backpackinglight.com/how-do-tent-stakes-interact-with-soils-to-create-holding-power/) argues for nearly upright, and says that no single angle is best for every peg and soil. Your class can find out for your bed.
 
@@ -22,6 +22,6 @@
 
 **How sure are the sums?** The formulas were made for posts and ploughs, not for a 1 cm stick. For posts of the same proportions they were right within about 40 percent. The soil itself is the bigger doubt, so the ranges on the teacher page are wide. If your numbers fall outside, trust your numbers and tell us.
 
-**Where the question comes from.** A stuck robot can pull itself out with an anchor and a line, if the ground holds. How hard will it hold? Nobody can see that. You have to pull.
+**Where the question comes from.** A stuck robot could pull itself out with an anchor and a line, if the ground held. How hard will it hold? Nobody can see that. You have to pull.
 
 Sources: the soil check of this project (kedge/soil/SOIL_CHECK.md, sections 3 and 7) with links to the published tests. The sums for these anchors: docs/classpack/sums/predict.py.

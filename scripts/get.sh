@@ -19,16 +19,72 @@ MAC="docs/student docs/build docs/safety docs/next_version docs/learn docs/repor
 say() { printf '%s\n' "$*"; }
 stop() { printf '\nSTOP: %s\n' "$*"; exit 1; }
 
+# a full disk looks like a broken line or a broken folder. Ask before either is blamed
+room() {
+  local mb; mb="$(df -Pk "$dir" 2>/dev/null | awk 'NR==2 { print int($4 / 1024) }')"
+  [ -n "$mb" ] && [ "$mb" -lt 60 ] || return 0
+  stop "the disk is full ($mb MB free, I need 60). Nothing of yours is lost. Your old recordings lie in $dir/jetson/runs and in Videos: move them to a USB stick. Then the same line again."
+}
+
 # a step that needs the internet: five tries, each one goes on with what is already there
 try() {
   local n
   for n in 1 2 3 4 5; do
     "$@" && return 0
+    room
+    # the internet is there and it fails twice: then the folder itself is broken, for example by a power cut
+    [ "$n" = 2 ] && ( cd / && g ls-remote -q "$url" "refs/heads/$branch" ) >/dev/null 2>&1 && mend
     [ "$n" = 5 ] && break
     say "   The line broke. Try $((n + 1)) of 5 in $((n * 5)) seconds."
     sleep $((n * 5))
   done
   stop "no luck after 5 tries. Is the internet on? Then type the same line again, it goes on from here. If it stops again, send a photo of these lines."
+}
+
+# git's own notes in the folder are broken (the power went off while they were written). They go beside the folder, git begins again, all files
+# stay where they are: what is not the project's own is copied aside as always (keep_yours), recordings and settings are not touched
+mend() {
+  local to was
+  [ -z "$mended" ] || stop "the folder $dir is broken, and I cannot repair it. Send a photo of these lines."
+  mended=yes; to="$(free git)"; was="$(cat "$dir/.git/get_done" 2>/dev/null)"
+  say "   The power was off, or something was broken off here. I begin again with git's own notes (the old ones: $to). Your files stay."
+  cd "$dir" && mv .git "$to" && git init -q . && : >.git/get_not_done || stop "I cannot repair the folder $dir."
+  printf '%s\n' "$was" >.git/get_done
+  main "$kind"
+  exit
+}
+mended=""
+
+# after a power cut a file can be empty or end in the middle, although git believes that it is written.
+# Is file $1 only the beginning of the project's file $2, or that and zeros behind it? $n: how much of it is there
+part_of() {
+  [ -f "$1" ] && git cat-file -e "$2" 2>/dev/null || return 1
+  n="$(tr -d '\000' <"$1" | wc -c | tr -d ' ')"
+  [ "$n" -lt "$(git cat-file -s "$2")" ] && git cat-file blob "$2" | head -c "$n" >.git/get_part && tr -d '\000' <"$1" | cmp -s - .git/get_part
+}
+
+# such files are written again; a copy goes aside, in case somebody shortened it himself
+cut_files() {
+  local f n=0 to=""
+  git -c core.quotePath=false diff-files --name-only --diff-filter=M | while IFS= read -r f; do
+    part_of "$f" ":$f" || continue
+    if [ "$n" -gt 0 ]; then
+      [ -n "$to" ] || to="$(free yours)"
+      mkdir -p "$to/$(dirname "$f")" && cp -p "$f" "$to/$f" || continue
+    fi
+    rm -f "$f"
+    say "   $f was cut off in the middle. I write it again."
+  done
+  rm -f .git/get_part
+}
+
+# is this file, as it lies here, the one of the newest state, or the beginning of it? Then a git pull that was broken off wrote it, and
+# nobody's work is in it
+newest() { local n; [ "$(git hash-object --no-filters "$1" 2>/dev/null)" = "$(git rev-parse -q --verify "$ref:$1" 2>/dev/null)" ] || part_of "$1" "$ref:$1"; }
+only_newest() {
+  local f
+  git -c core.quotePath=false diff-files --name-only --diff-filter=M | while IFS= read -r f; do newest "$f" || { echo no; break; }; done | grep -q no && return 1
+  return 0
 }
 
 g() { git -c http.lowSpeedLimit=1000 -c http.lowSpeedTime=40 "$@"; }
@@ -75,6 +131,7 @@ own_files() {
 keep_yours() {
   local to n=0 p
   to="$(free yours)"
+  [ -z "$old" ] || git cat-file -e "$old^{tree}" 2>/dev/null || g fetch -q --no-tags --depth 1 --filter=blob:none origin "$old" 2>/dev/null
   for p in "$ref" HEAD "$old"; do [ -n "$p" ] && git ls-tree -r "$p" 2>/dev/null; done | cut -c 13-52 >.git/get_known
   git -c core.quotePath=false ls-tree -r --name-only "$ref" -- $folders | while IFS= read -r p; do [ -f "$p" ] && [ -s "$p" ] && printf '%s\n' "$p"; done >.git/get_here
   git hash-object --no-filters --stdin-paths <.git/get_here | paste - .git/get_here | awk 'NR==FNR { k[$1]; next } !($1 in k)' .git/get_known - | cut -c 42- >.git/get_yours
@@ -109,6 +166,9 @@ docs/student|All sheets, in envelopes
 EOF
 }
 
+# writes one of git's settings, and only when it is not there yet: a file that nobody writes cannot be broken by a power cut
+setting() { [ "$(git config "$1")" = "$2" ] || git config "$1" "$2"; }
+
 # which folders are on the disk
 cone() {
   [ "$(git config core.sparseCheckout)" = true ] && [ "$(git sparse-checkout list 2>/dev/null | sort)" = "$(printf '%s\n' "$@" | sort)" ] && return 0
@@ -118,8 +178,8 @@ cone() {
 }
 
 main() {
-  local kind="${1:-}" folders
-  local url branch ref f new old        # dir is not local: the last line of the program needs it when it stops
+  local folders ref f new old        # not local: dir (the last line of the program needs it when it stops), kind, url and branch (mend begins again)
+  kind="${1:-}"
   case "$kind" in
     jetson) folders="$JETSON" ;;
     mac) folders="$MAC" ;;
@@ -142,6 +202,7 @@ main() {
   local aside=""
   if [ -e "$dir/.git" ] && [ ! -e "$dir/.git/get_not_done" ] && [ -n "$(inside "$dir")$(git -C "$dir" rev-parse -q --verify HEAD)" ]; then
     if [ -z "$(git -C "$dir" ls-files | head -n 1)" ] || ! git -C "$dir" rev-parse -q --verify HEAD >/dev/null || { [ "$(git -C "$dir" config core.sparseCheckout)" != true ] && [ "$(git -C "$dir" ls-files -d | grep -c .)" -gt 100 ]; }; then
+      [ -e "$dir/.git/get_done" ] && [ -z "$mended" ] && mend          # this program was done here before: only git's notes are broken
       aside="$(free old)"
       mv "$dir" "$aside" || stop "I cannot rename the folder $dir."
       say "An older try was not finished. It now lies in $aside. Nothing in it was changed. Do not delete it: your own files are in there."
@@ -150,6 +211,7 @@ main() {
   fi
 
   mkdir -p "$dir" && cd "$dir" || stop "I cannot make the folder $dir."
+  room
   [ -e .git ] || git init -q . || stop "git could not start in $dir."
   [ "$(cd "$(git rev-parse --show-toplevel)" && pwd -P)" = "$(pwd -P)" ] || stop "$dir lies inside another project."
 
@@ -157,21 +219,26 @@ main() {
   local pid died=no
   if [ -e .git/get_pid ]; then
     pid="$(cat .git/get_pid)"
-    if [ -n "$pid" ] && [ "$pid" != $$ ] && ps -p "$pid" -o args= 2>/dev/null | grep -q bash; then
+    if [ -n "$pid" ] && [ "$pid" != $$ ] && ps -p "$pid" -o args= 2>/dev/null | grep -q -e "bash.* $kind" -e "get\.sh"; then      # not every bash: after a restart the same number can be a Terminal
       stop "this line is already running in another window. Wait until that one is done."
     fi
     died=yes
   fi
+  for f in $folders; do [ ! -d "$f" ] || find "$f" -name __pycache__ -type d -prune -exec rm -rf {} + ; done    # Python makes them again, and a half written one stops it
   if [ $died = yes ] || ! pgrep -x git >/dev/null 2>&1; then
     rm -f .git/*.lock .git/info/*.lock ".git/refs/heads/$branch.lock" ".git/refs/remotes/origin/$branch.lock" .git/objects/pack/tmp_*
   fi
   echo $$ >.git/get_pid
   trap 'rm -f "$dir/.git/get_pid"' EXIT
 
+  # this program was done here before, and now git's settings are gone
+  [ -e .git/get_done ] && [ ! -e .git/get_not_done ] && [ -z "$mended" ] && [ -z "$(git config core.sparseCheckout)" ] && mend
   git remote get-url origin >/dev/null 2>&1 || git remote add origin "$url"
-  git config lfs.fetchexclude '*'            # the very big old files stay out
+  setting lfs.fetchexclude '*'            # the very big old files stay out
 
-  git config gc.auto 0
+  setting gc.auto 0
+  setting fetch.unpackLimit 1             # what git writes is on the disk before it goes on: a power cut must not leave empty files behind
+  setting core.fsync all                  # (a git older than 2.36 does not know this word and does nothing)
   ref="refs/remotes/origin/$branch"
 
   say "1 of 3  The list of the newest files ..."
@@ -187,7 +254,8 @@ main() {
     folders=""
   fi
   [ $new = yes ] && : >.git/get_not_done
-  git config remote.origin.fetch "+refs/heads/$branch:$ref"
+  [ $new = yes ] || cut_files
+  setting remote.origin.fetch "+refs/heads/$branch:$ref"
   old="$(cat .git/get_done 2>/dev/null)"      # the state this program wrote last time; the same now: no work of your own is in it
   if [ $new = yes ] || { [ -n "$folders" ] && [ "$(git rev-parse HEAD)" = "$old" ]; }; then
     try g fetch -q --no-tags --depth 1 --filter=blob:none origin "+refs/heads/$branch:$ref"
@@ -210,18 +278,26 @@ main() {
       if [ "$(git rev-parse HEAD)" = "$old" ]; then
         # git would write over a file of yours that has the name of a new one
         for f in $(git diff --name-only --no-renames --diff-filter=A HEAD "$ref" -- $folders | tr ' ' '?'); do
+          [ -e "$f" ] && newest "$f" && rm -f "$f"
           [ -e "$f" ] && mine "your own file $f has the name of a new file of the project."
         done
         # nothing changed here: then a break in the middle of writing can be repaired by writing all of it again
-        [ -n "$folders" ] && git diff --quiet HEAD -- 2>/dev/null && : >.git/get_not_done
-        GIT_LFS_SKIP_SMUDGE=1 g reset -q --keep "$ref"
+        if [ -n "$folders" ] && git diff --quiet HEAD -- 2>/dev/null; then
+          : >.git/get_not_done; sync
+          GIT_LFS_SKIP_SMUDGE=1 g reset -q --keep "$ref"
+        elif [ -n "$folders" ] && only_newest; then            # a git pull was broken off here
+          : >.git/get_not_done; sync
+          git update-ref "refs/heads/$branch" "$ref" && try fresh
+        else
+          GIT_LFS_SKIP_SMUDGE=1 g reset -q --keep "$ref"
+        fi
       else
         # work was committed here and the newest state does not have it
         git merge-base --is-ancestor HEAD "$ref" 2>/dev/null || git merge-base --is-ancestor "$ref" HEAD 2>/dev/null || mine "somebody saved own work in this folder (git commit), and there are newer files too."
         GIT_LFS_SKIP_SMUDGE=1 g merge -q --ff-only "$ref"
       fi || {
-        [ -e .git/get_not_done ] && stop "the line broke. Type the same line again, it goes on from here."
-        mine "a file was changed here, and the newest files touch it too."
+        [ -e .git/get_not_done ] || mine "a file was changed here, and the newest files touch it too."
+        git update-ref "refs/heads/$branch" "$ref" && try fresh
       }
     fi
     for f in $folders; do
@@ -241,6 +317,7 @@ main() {
       [ -e "$f" ] || { mkdir -p "$(dirname "$f")"; cp -p "$aside/$f" "$f" && say "   Your $f came along."; }
     done
   fi
+  sync                                         # really on the disk, and only then the mark goes away
   rm -f .git/get_not_done .git/get_packet
   say ""
   say "DONE. Everything is in $dir, state of $(git log -1 --format=%cd --date=format:'%d %B %Y, %H:%M')."

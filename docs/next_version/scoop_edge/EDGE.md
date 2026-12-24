@@ -13,7 +13,7 @@
 |---|---|---|---|
 | **`small_scoop_sharp_PLA.3mf`**, for the drop test in the tray | 42 min, 5 g | 0.36 mm | small scoop of the salt cart (`wheel_test`, no longer in the zip) |
 | **`middle_scoop_sharp_PLA.3mf`**, the 140 g one for the sand morning | 4.4 h, 118 g | **0.32 mm** | `middle_scoop_PLA.3mf` |
-| `light_scoop_104g_sharp_PLA.3mf`, only after the big one held | 3.7 h, 89 g | **0.32 mm** | `scoop_5kg_rover_PLA.3mf` |
+| `light_scoop_104g_sharp_PLA.3mf`, not in the plan any more | 3.7 h, 89 g | **0.32 mm** | `scoop_5kg_rover_PLA.3mf` |
 
 **The table test keeps the old small scoop.** Its guesses were made for the thick edge. The shapes alone are there as `.stl`.
 
@@ -46,6 +46,16 @@
 - **The photo.** Hold a stack of **3 sheets of copy paper** beside the edge, end on, and take a close photo with the phone. Zoom in. **Edge as thin as the stack, or a bit more: good. Nearly twice as thick: the old scoop, file it. A new one: do not file, tell us.** (Copy paper is about 0.1 mm: a pack of 500 is about 5 cm high.)
 - **The lamp.** Turn the edge under a lamp. A thick edge shows a bright line all the way along. A thin one shows almost none.
 - **Not the soap.** 0.3 and 0.5 mm look nearly the same in soap.
+
+## What does a real printer make of it, and should he sharpen it?
+
+*Added on 24 December.*
+
+- **The 0.32 mm is read from the print path** for the X2D with its 0.4 nozzle and this file. **What really comes out nobody has measured,** and we found no published measurement for a single line of 0.35 mm. If the line gets 0.05 mm wider: about 0.37. A blob: 0.4 and more.
+- **That difference counts only without coins:** by the strict sum the 140 g scoop holds in 86 of 100 with 0.32 mm, 40 with 0.36, 10 with 0.40. **With 120 g of coins on the blade it is 100 with all three** ([COINS](../scoop_tips/COINS.md)). So the coins replace the file.
+- **New scoop: do not sharpen.** A few strokes round the edge easily, and then no two scoops are alike.
+- **Only if the photo shows more than 4 sheets of paper and you want to pull without coins:** the steps for the old scoop above, 10 strokes on each side, then a new photo. About two minutes (a guess). Write "sanded" on the form. Try it on the small scoop first.
+- **How do you see that it is sharp enough? Only the photo beside 3 sheets of paper.** No thumbnail, no finger: they can not tell 0.3 from 0.4 mm, and a thin edge scratches. Cutting paper with it says nothing either, a soft edge of 0.3 mm does not cut.
 
 ## How long does it last?
 

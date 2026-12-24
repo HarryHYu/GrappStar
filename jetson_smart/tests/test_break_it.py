@@ -297,8 +297,7 @@ def test_wrong_word_and_wrong_numbers():
 
 @pytest.mark.parametrize("after", [0.0, .15, .6])
 def test_ctrl_c(after):
-    code = ("import sys\nprint('go', flush=True)\nfrom smart_rover.__main__ import main\nimport smart_rover.__main__ as m\n"
-            "import threading\nsys.exit(main(['check']))")
+    code = "import runpy, sys\nsys.argv = ['start.py', 'check']\nprint('go', flush=True)\nrunpy.run_path('start.py', run_name='__main__')"      # what the student types
     p = subprocess.Popen([sys.executable, "-c", code], cwd=HERE, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
     p.stdout.readline()
     time.sleep(.1 + after)

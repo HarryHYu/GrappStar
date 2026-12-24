@@ -3237,105 +3237,6 @@
    }
   }
  },
- "5_launcher_strong_parts_PPACF_b_tall_parts.3mf": {
-  "min": 627,
-  "g": 219.91,
-  "plastic": "Generic PPA-CF",
-  "brim": true,
-  "warnings": [],
-  "height_after": {
-   "20": 0.2,
-   "60": 1.8,
-   "120": 4.8,
-   "240": 11.4
-  },
-  "parts": {
-   "winch_collar": {
-    "whole_min": 353,
-    "high": 23.0,
-    "foot": [
-     44.2,
-     44.2
-    ],
-    "foot_mm2": 1106,
-    "feet": 1,
-    "smallest_foot_mm2": 1106.1,
-    "top_moves_mm": 0,
-    "first_layer_line": 0.5,
-    "size": [
-     46,
-     46,
-     23
-    ],
-    "g": 26.3,
-    "support_g": 0,
-    "g_at_half": 22.4
-   },
-   "launch_sleeve": {
-    "whole_min": 571,
-    "high": 106.5,
-    "foot": [
-     48.0,
-     48.0
-    ],
-    "foot_mm2": 1304,
-    "feet": 1,
-    "smallest_foot_mm2": 1304.0,
-    "top_moves_mm": 0.01,
-    "first_layer_line": 0.5,
-    "size": [
-     48,
-     48,
-     106
-    ],
-    "g": 55.0,
-    "support_g": 0,
-    "g_at_half": 18.2
-   },
-   "launch_carriage_yoke": {
-    "whole_min": 623,
-    "high": 140.0,
-    "foot": [
-     108.1,
-     138.1
-    ],
-    "foot_mm2": 4106,
-    "feet": 1,
-    "smallest_foot_mm2": 4105.7,
-    "top_moves_mm": 0.07,
-    "first_layer_line": 0.5,
-    "size": [
-     108,
-     138,
-     140
-    ],
-    "g": 72.8,
-    "support_g": 0,
-    "g_at_half": 51.5
-   },
-   "winch_shaft": {
-    "whole_min": 626,
-    "high": 144.5,
-    "foot": [
-     26.0,
-     26.0
-    ],
-    "foot_mm2": 531,
-    "feet": 1,
-    "smallest_foot_mm2": 530.7,
-    "top_moves_mm": 0.05,
-    "first_layer_line": 0.5,
-    "size": [
-     34,
-     34,
-     144
-    ],
-    "g": 64.2,
-    "support_g": 0,
-    "g_at_half": 11.6
-   }
-  }
- },
  "5_launcher_strong_parts_PPACF_c_motor_side.3mf": {
   "min": 341,
   "g": 119.74,
@@ -3432,6 +3333,120 @@
     "g": 38.9,
     "support_g": 0,
     "g_at_half": 5.9
+   }
+  }
+ },
+ "5_launcher_strong_parts_PPACF_b1_yoke_and_sleeve.3mf": {
+  "min": 390,
+  "g": 128.93,
+  "plastic": "Generic PPA-CF",
+  "brim": true,
+  "warnings": [],
+  "height_after": {
+   "20": 0.2,
+   "60": 2.6,
+   "120": 6.8,
+   "240": 22.4
+  },
+  "parts": {
+   "launch_sleeve": {
+    "whole_min": 363,
+    "high": 106.5,
+    "foot": [
+     48.0,
+     48.0
+    ],
+    "foot_mm2": 1304,
+    "feet": 1,
+    "smallest_foot_mm2": 1304.0,
+    "top_moves_mm": 0.01,
+    "first_layer_line": 0.5,
+    "size": [
+     48,
+     48,
+     106
+    ],
+    "g": 55.0,
+    "support_g": 0,
+    "g_at_half": 16.6
+   },
+   "launch_carriage_yoke": {
+    "whole_min": 389,
+    "high": 140.0,
+    "foot": [
+     108.1,
+     138.1
+    ],
+    "foot_mm2": 4106,
+    "feet": 1,
+    "smallest_foot_mm2": 4105.7,
+    "top_moves_mm": 0.07,
+    "first_layer_line": 0.5,
+    "size": [
+     108,
+     138,
+     140
+    ],
+    "g": 72.8,
+    "support_g": 0,
+    "g_at_half": 43.6
+   }
+  }
+ },
+ "5_launcher_strong_parts_PPACF_b2_winch_shaft_and_collar.3mf": {
+  "min": 251,
+  "g": 90.04,
+  "plastic": "Generic PPA-CF",
+  "brim": true,
+  "warnings": [],
+  "height_after": {
+   "20": 0.4,
+   "60": 8.2,
+   "120": 19.2,
+   "240": 130.2
+  },
+  "parts": {
+   "winch_collar": {
+    "whole_min": 130,
+    "high": 23.0,
+    "foot": [
+     44.2,
+     44.2
+    ],
+    "foot_mm2": 1195,
+    "feet": 1,
+    "smallest_foot_mm2": 1195.1,
+    "top_moves_mm": 0,
+    "first_layer_line": 0.5,
+    "size": [
+     46,
+     46,
+     23
+    ],
+    "g": 26.5,
+    "support_g": 0,
+    "g_at_half": 26.1
+   },
+   "winch_shaft": {
+    "whole_min": 251,
+    "high": 144.5,
+    "foot": [
+     26.0,
+     26.0
+    ],
+    "foot_mm2": 531,
+    "feet": 1,
+    "smallest_foot_mm2": 530.7,
+    "top_moves_mm": 0.05,
+    "first_layer_line": 0.5,
+    "size": [
+     34,
+     34,
+     144
+    ],
+    "g": 63.1,
+    "support_g": 0,
+    "g_at_half": 15.0
    }
   }
  }

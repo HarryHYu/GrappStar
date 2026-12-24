@@ -52,7 +52,7 @@ def words():
         lead="First: one printed drill in the garden, 20 minutes, by hand. Then start a print.",
         lead2=f"First read sheet 3, the safety card, and sign sheet 4. No battery, no springs, no soldering. **The launcher waits: {where('3')}.**",
         jobs=[("Now: does one drill bite?", ("bite.png", "Which way to turn the drill"),
-               ["Take one of the two big pointed screws of the plastic dart you printed, a kitchen scale, cardboard, a ruler, a phone. **Where? An adult shows a spot without cables or pipes, or use a bucket of garden soil.**",
+               ["Take one of the two big pointed screws of the plastic dart you printed, a kitchen scale, cardboard, a ruler, a phone. **Where? An adult shows a spot without cables or pipes, or use a bucket of garden soil. No cable plans yet: at 5 cm stop, that is enough and a yes.**",
                 "Point on the ground, drill leaning about 45 degrees. Push a little (150 g) and turn slowly, up to 40 turns (two dents on the thick end: turn right, one: left). Film it. **Past 2 cm and still going: ONE yes of 3.** Never push harder than 1 kg. Sheets 5 and 6."]),
               ("Print the garden plate", ("garden_pieces.png", "The nine pieces for the garden test"),
                [f"File: `{first['file']}` in `docs/next_version/faster_print/Print_these_next.zip` (sheet 9). PLA, {hm(first['minutes'])}, {first['grams']:.0f} g. **Open as project**, change nothing, slice, print.",
@@ -84,7 +84,7 @@ def words():
                [f"First: `base/print_sets/ready/{PLATE_A}.3mf`, about {tg(ra)}. Then `{PLATE_B}.3mf`, about {tg(rb)}. **Open as project**, change nothing, slice.",
                 "PLA. **Stop only when it is more than a quarter off,** then send a photo. (Roll says Bambu PLA Basic? Choose that: up to a third less time.) Is there 100 g more than that on the roll? Print.", f"**{RULE}**"]),
               ("The day after: the winch in your hand", ("winch_test.jpg", "The finished winch lifts a bottle. That is the goal"),
-               ["Let the plate get cold. Open `BOOK_1_launcher_by_hand` at page 4: clean, check, build, test. You turn a crank and the drum turns along. Turn back, and the drum is free."])],
+               ["Let the plate get cold. Take the sheet `The_winch_evening`: clean, build, try, first pull. You turn a crank and the drum turns along. Turn back, and the drum is free."])],
         done=["Keys printed", "All three good", "Winch, both prints"],
         end=["**Then stop.** Before both hand-ins only the keys, your hands stay with the tests. Plates 2 to 7 come after the winch. No spring goes on: first the police answer in writing, and an adult is there."],
         small="Times and weights are calculated. The pictures are drawn by a computer.")
@@ -102,7 +102,7 @@ def md(d):
     return "\n".join(o)
 
 
-CSS = """@page{size:A4;margin:10mm 14mm}*{box-sizing:border-box}body{font:11pt/1.28 "Liberation Sans",Arial,sans-serif;color:#000;margin:0}
+CSS = """@page{size:A4;margin:10mm 14mm}*{box-sizing:border-box}body{font:11pt/1.26 "Liberation Sans",Arial,sans-serif;color:#000;margin:0}
 h1{font-size:22pt;line-height:1.15;margin:0 0 2mm}.lead{font-size:13.5pt;font-weight:bold;margin:0 0 1mm}.l2{font-size:12pt;margin:0 0 3mm}
 .s{display:grid;grid-template-columns:1fr 56mm;gap:5mm;border-top:1.5pt solid #000;padding:2.4mm 0}.w{grid-template-columns:1fr}.big{grid-template-columns:1fr 78mm}
 h2{font-size:14pt;margin:0 0 1mm}p,ol{margin:0 0 1.4mm}ol{padding-left:5.5mm}.s img{width:100%;max-height:36mm;object-fit:contain;align-self:center}.big img{max-height:75mm}

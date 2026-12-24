@@ -80,7 +80,7 @@ much. After five pulls with the stick and five with the dart in the same soil yo
    pods down, drills in; pull the line gently as in test 1c if that worked better) until both drills stop. Check that both augers
    are in about 40 mm.
 2b. **Does the tail point to the pull, within about 20 degrees?** A rope 30 degrees to the side leaves only 57 to 65 % of the hold (calculated, docs/review/attack_dart). Write the angle down with every pull.
-2a. **Look at both arms from the side: are they all the way down, resting on their printed stops?** The web page must say `ANCHORED` and `arms on their stops`. If it said that the
+2a. **Look at both arms from the side: are they all the way down, resting on their printed stops?** The web page must say `ANCHORED`, `ARMS DOWN, NOT PULLED YET` and `arms on their stops`. With `NOT SURE it is in the ground`: not harder than 0.5 kg. With `NOT IN the ground`: no pull, RELEASE, new spot. If it said that the
    drills stopped early, or the arms look half way, do not pull harder than 0.5 kg. Then the pull lands on the small gear of the
    arm motor and can break it, and the dart cannot let go any more. Fold it up and try a softer or wetter spot.
 3. In a row: dart, line, scale, a second cord. Lead the cord round a strong stake 2 m behind the scale, the scale 4 m from the dart (not more than about 30 degrees to the side: before the drills hold, a sideways pull of 0.3 kg can roll the dart), and pull it from 3 m
@@ -90,7 +90,7 @@ much. After five pulls with the stick and five with the dart in the same soil yo
 ## Pull
 
 4. Start the phone video. Pull slowly and steadily, so the reading climbs about 5 N (0.5 kg) a second. Do not jerk.
-4b. **Does only one drill hold?** After the drilling and with the power loop plug out: tape a thin straight stick, 40 cm, on the dart's back beside the leg, end level with the tail (not before: the tail lifts while it drills). Push a peg into the ground 3 cm beside its tip; closer, the tip leans on it and shows nothing. Film the gap, nobody kneels there while the rope is tight. **Stop for 2 seconds at 1.5 kg (dry sand 0.5 kg) and measure how far the tip went sideways.**
+4b. **Does only one drill hold?** After the drilling and with the power loop plug out: tape a thin straight stick, 40 cm, on the dart's back beside the leg, end level with the tail (not before: the tail lifts while it drills). Push a peg into the ground 3 cm beside its tip; closer, the tip leans on it and shows nothing. Film it from the front, along the stick: the tip also rises about 2 cm, and from the side that looks like a move to the side. **After 1.5 kg let the rope go slack and look at the film before you pull harder.** Nobody kneels there while the rope is tight. **Stop for 2 seconds at 1.5 kg (dry sand 0.5 kg) and measure how far the tip went sideways.**
    Under 1 cm: go on. **Over 1 cm: only one drill holds, the one the tip moved away from. Do not pull harder,** write it down, new spot. One drill alone at 4 kg can break its thin sleeve (simulated and calculated, `round11/ONE_DRILL_ALONE.md`).
 5. Watch the dart's nose. Stop at the first of these and note the scale reading (most scales hold the peak):
    - the dart slides back (the tail moves toward you). **It may slide 3 to 5 cm once, with one small jerk, before it holds** (simulated): note the scale, then go on pulling. Slides on, or slides a second time: stop, or
@@ -109,7 +109,7 @@ much. After five pulls with the stick and five with the dart in the same soil yo
 - Take the lowest peak in a soil and set the reel's tension limit to about 80 percent of it (reel firmware: `l<N>`,
   for example `l30` for 30 N). Over the D51 base's 50 N cap there is nothing to change.
 - If the result is below the range in the table, look at the stick test first: is the soil just weak? If the stick was near its middle value
-  and the dart was far below its own, check how deep the drills went (about 46 mm is all the way) and send the video.
+  and the dart was far below its own, check how deep the drills went (about 50 mm is all the way, 46 mm for the plastic dart) and send the video.
 - 35 N or more in a dug bed, or 16 N or more in dry sand: the calculation is too careful. Good news, write it down.
 - If anything on the pods cracked or a cap loosened, stop and send photos before pulling again.
 

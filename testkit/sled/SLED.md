@@ -4,7 +4,7 @@ The rover is not ready. A plain board with the launcher on it can do its job in 
 
 **Know this first**
 
-- **The empty sled weighs about 8.7 kg:** launcher with battery 6.3, board 2.2, clamp and cord 0.2. So 10 and 15 kg can be tried. A stuck vehicle of 5 kg cannot, because the launcher alone is heavier. The 5 kg are a box that the winch pulls (step 4).
+- **The empty sled weighs about 8.7 kg:** launcher with battery 6.4, board 2.2, clamp and cord 0.2. So 10 and 15 kg can be tried. A stuck vehicle of 5 kg cannot, because the launcher alone is heavier. The 5 kg are a box that the winch pulls (step 4).
 - **What counts is not the weight but the pull it needs.** 10 kg on a board on grass need about 52 N (36 to 74). The dart holds about 38 N in settled moist soil. So the plain board will most likely NOT come free. On wheels the same 10 kg need about 15 N (8 to 26).
 - **Without springs, or with one, the program stops the winch early:** at about 14 N with the dart 2 m away, 16 N at 3 m, 18 N at 4.5 m. So the whole test (step 6) has to be on wheels.
 

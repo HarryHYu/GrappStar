@@ -293,3 +293,12 @@ e6d227a9720b TABLE-back
 3757c8668988 AGAIN-flat-50-B
 f01ef8484ae5 AGAIN-flat-50-start
 c3c750bdf301 AGAIN-flat-90-second
+d88f5414beb1 HOLE-pairs
+8b2d30801c36 SAND-stick
+efa94071155a DIGIN-3D-B
+1afd3f4b9c88 DIGIN-3D-C
+d88f5414beb1 HOLE-pairs
+8b2d30801c36 SAND-stick
+ac80c1fd5b53 SAND-scoop-coins
+78a21d203771 SAND-scoop-no-coins
+6183f29e4ca7 DIGIN-3D-B-2

@@ -38,3 +38,50 @@ If the factor really is 4, the formula gets 5.8. If helpers push harder than we 
 ## Two pages for the sand, and still 12
 
 Page 11 was the four drill ends. They decide nothing before the hand-in (DOES_IT_DECIDE), and their long sheet has its own form (envelope 2, sheet 10). **Lost:** the short version of that form. Eleven pages would be possible, but then the sand page has letters under 12 points and none of the repairs above. Letters outdoors are 12 points or more now, `make.py` stops if not. The new pages were not played again.
+
+## Played a second time, with the new pages 11 and 12
+
+24 December 2026, two other fresh readers, invented numbers. Minutes are GUESSED by the readers.
+
+| | careful | lazy |
+|---|---|---|
+| evening | 125 min | 80 min, no helper, no dry run |
+| morning | 5 h 15 | 4 h 30 |
+| printed order | worked | worked |
+| machine | 2.7 kg, too close to call | 2.0 kg, "possible", but on a guessed push |
+
+**What tripped them, and what is different now:** the sticks must stand at 10 o'clock before the wheels are locked (now a step on both pages). The morning ran past 10 o'clock (now: at 10 finish the round and stop, the missing rounds on the next dry morning). The practice pull is now a turned one. A guessed push must carry the word "guess" into the answer. "Too close to call" is now said to be the answer. The push table has a column for D 1.5. It already goes half way to our guess of 0.7 (see TURNED_DECIDES.md), and says "again" where the helper pushes the cart. The boxes stand in the order of pulling. Without spokes the wheels cost about an hour more, so page 11 says: best with spokes, or the printed cart.
+
+**Not solved:** 18 pulls in 4 hours will be tight. The pages changed after this second play and nobody has played them again.
+
+## Played a third time: three places, three fresh readers
+
+24 December 2026, on paper, invented kilos. All minutes are GUESSED by the readers, nobody was in the sand.
+
+| | windy beach, people, dogs | river sand 3 x 4 m | the adult comes an hour late |
+|---|---|---|---|
+| whole rounds | 5 | 4 (room for 4, time for 5) | 4 |
+| answer | too close to call | none, and strictly no pull: nobody had the owner's yes | none |
+| one round | 33 to 43 min | about 34 min | 25 to 30 min |
+| where it goes | turning over sand, sticks on and off | the same | the same, and one round done again for a forgotten pin |
+
+**Six rounds fit in nobody's morning.** Five is the likely number. The rule "five count" was there already, so it stays.
+
+| What went wrong | What is different now |
+|---|---|
+| Turned pull: one hand too many. The helper should hold the ruler and both sticks, and the sticks fall when the pins come out | ruler filmed first and laid down, the helper holds both cross sticks, only then the pins come out |
+| Turned pull: for 4 seconds nobody watches the cord | **not solved.** Both look round before the count. With two people it stays so |
+| Dogs, children, strangers: only "strangers: stop" | nobody within 10 steps (GUESSED), else no pull. In a pull: Stop, cord slack, wait |
+| Is a stopped pull, or a forgotten pin, a new round? One reader lost 17 minutes and with them the fifth round | only this pull again, if it is seen at once. **My decision, made before any pull.** Stone or broken: the whole round, as before |
+| Helper late: is a small pull alone allowed? | alone no digging and no pull |
+| Owner's yes and cables asked on the evening of a holiday | "days before" on page 11, "ask its owner" on page 1, 30 December. Beach: ask the council, or look at the sign at the entrance |
+| No word about the size of the place, or about using a lane twice | 4 m long, lanes 40 cm from middle to middle, an old lane turned over again counts (the long sheet always said "fresh or freshly loosened") |
+| "Next dry morning": from the start or go on? | go on with the next round (as in SAND_ANSWERS) |
+| Middle one of five rounds, and "5 of 6" with five | the third, and all five (as in the long sheet) |
+| The packing list stood on the page for the morning, without pins, bottles, string, scissors, hats, plasters | on page 11, "Pack tonight", complete |
+| Form in plastic: a pencil does not write on it. Wind takes it | form clipped on a board, the other pages in plastic |
+| Wind takes the towel | knot it loosely |
+| Scale shows the highest number only for seconds | say it aloud, the helper writes, the film hears it |
+| Jar without a name, hot car, pins left in the sand | step 7, "Home" |
+
+Every reader found the strong tape unused. It stays: it is there for a pin that breaks. Page 10 disturbed nobody and is unchanged. **Lost for this:** page 11 has smaller letters (10.6 points instead of 11.5). It is read at the table. The new pages were not played again.

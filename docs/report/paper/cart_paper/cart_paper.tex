@@ -11,23 +11,23 @@
 \newif\iffilled\IfFileExists{\resultsdir/numbers.tex}{\filledtrue\input{\resultsdir/numbers.tex}}{}
 \newcommand{\fig}[3]{\iffilled\includegraphics[width=#2]{\resultsdir/#1.pdf}\else\fcolorbox[HTML]{B00020}{FFFFFF}{\parbox[c][#3][c]{0.93\linewidth}{\centering\gap{\detokenize{#1}, drawn by cart.py}}}\fi}
 \begin{document}
-\title{How Hard Must You Pull a Small Wheeled Cart out of Dry Sand, Wheels Locked and Free?}
+\title{How Hard Must You Pull a Small Wheeled Cart out of Loose Dry Grains, Wheels Locked and Free?}
 \author{\IEEEauthorblockN{\todo{name}}\IEEEauthorblockA{\todo{school}}}
 \maketitle
 \noindent\fcolorbox[HTML]{B00020}{FFF5F5}{\parbox{0.95\linewidth}{\small\textbf{Empty paper.} Nothing has been measured. Red text marks what is missing. This text was drafted by an AI tool. It must not be handed in like this: the student reads the sources, does the test and writes every sentence new.}}\vspace{4pt}
 
 \begin{abstract}
-A small robot whose wheels have dug themselves into dry sand must be pulled out by a rope. How strong the rope and its anchor must be depends on the pull at the start. This is the plan of a test of that pull. Two small carts, one of 185\,g in table salt and one of 5\,kg in dry sand, will be sunk to the middle of their axles and pulled out level, with the wheels locked and with the wheels free to turn. There will be eight rounds at the table and six outside, each with one locked and one free pull in an order drawn by lot, 28 pulls in all. The number of rounds, the rules and our guesses were fixed before the first pull. We will report the highest pull as a share of the weight of the cart, and the ratio between locked and free, each with a 95\,\% range. All pulls will be published, whatever they show.
+A small robot whose wheels have dug themselves into dry sand must be pulled out by a rope. How strong the rope and its anchor must be depends on the pull at the start. This is the plan of a test of that pull. Two small carts, one of 185\,g in table salt and one of 5\,kg in dry sand, will be sunk to the middle of their axles and pulled out level, with the wheels locked and with the wheels free to turn. There will be eight rounds at the table and six outside, each with one locked and one free pull, 28 pulls in all, not counting those with wheels turned by a helper. The order is drawn by lot at the table, and printed and balanced outside. The number of rounds, the rules and our guesses were fixed before the first pull and are dated in the project's history. We will report the highest pull as a share of the weight of the cart, and the ratio between locked and free, each with a 95\,\% range. All pulls will be published, whatever they show.
 \iffilled{} Locked, the carts needed \rBlkT{} and \rBlkO{} times their weight, free \rFreT{} and \rFreO{}. The ratios were \rRatT{} and \rRatO.\else{} \todo{after the test, and only then: two sentences with the four shares and the two ratios}\fi
 \end{abstract}
 
 \section{The question}
 Wheels need the ground to push against. In loose sand they can dig themselves in, and then something else must pull. For a small robot that something is weak: a light anchor, a thin rope, or a second small robot. So its designer must know how hard the pull is, and what makes it smaller.
 
-A robot with geared motors knows two states: its wheels are locked when the motors have no power, or it drives them. It never rolls freely. We still test free wheels, because they are the simplest case between the two: nothing brakes them and nothing drives them, and everybody can repeat it. Driven wheels depend on how fast they turn, and that needs its own test. So locked is the case of a dead robot, and free shows how much of the pull comes only from the locking. We ask: \textbf{how many times its own weight does it take to start a small cart that stands in dry sand up to its axles, with wheels locked and with wheels free?}
+A robot with geared motors knows two states: its wheels are locked when the motors have no power, or it drives them. It never rolls freely. We still test free wheels, because they are the simplest case between the two: nothing brakes them and nothing drives them, and everybody can repeat it. Driven wheels depend on how fast they turn, and that needs its own test. So a locked cart comes closest to a dead robot, though it has no motors and is sunk by hand, and free shows how much of the pull comes from the locking, for these carts and this way of sinking. We ask: \textbf{how many times its own weight does it take to start a small cart that stands in dry sand up to its axles, with wheels locked and with wheels free?}
 
 \section{Who gets stuck}
-An earlier reading of 25 public reports of stuck robots counted 3 in loose soil, 5 in mud and 9 on hard things such as rails and pipes~\cite{cases}. So the case tested here is one of several. It matters for sand, dunes and the ground on the Moon and Mars.
+An earlier reading of 25 public reports of stuck robots counted 3 in loose soil, 5 in mud and 9 on hard things such as rails and pipes; the other 8 were on snow or ice, under water, on the sea floor, among plants, or not said~\cite{cases}. So the case tested here is one of several. It may matter for sand, dunes and the ground on the Moon and Mars.
 
 \section{What others measured}
 \textbf{Locked wheels.} Single locked wheels of 0.17 to 0.35\,m were dragged through dry sand in a laboratory. The pull grew as the wheel sank, and lay near the load on the wheel, at 0.84 to 0.97 of it when read off the figures~\cite{fujiwara}. The wheels began on the surface, not dug in. \todo{Before anything else: read the later study by the same authors on wheels that sink deep, J. Terramech. 94, 2021, doi:10.1016/j.jterra.2020.11.004. We know only its title and summary. It may already answer half of our question. Cite it here only after reading}
@@ -41,15 +41,15 @@ An earlier reading of 25 public reports of stuck robots counted 3 in loose soil,
 We did not find a test that pulls the same small cart, dug in to its axles, with locked and with free wheels. We searched in English only, and some reports were closed to us. \todo{search again before you write this sentence}
 
 \section{Our sums, and where they were wrong}
-We guess the pull with a sum that adds up the push of the sand on small pieces of the wheel rim. \textbf{It failed its first check:} for the locked wheel of a laboratory it gave 2 to 2.7 times too little. So our guesses in Table~\ref{tab:res} are part sum, part judgement, with wide ranges. For the narrow wheels of the 5\,kg cart in very soft sand the sum sees no difference at all between locked and free.
+We guess the pull with a sum that adds up the push of the sand on small pieces of the wheel rim. \textbf{It failed its first check:} for the locked wheel of a laboratory it gave 2 to 2.7 times too little~\cite{fujiwara}. So our guesses in Table~\ref{tab:res} are part sum, part judgement, with wide ranges. For the narrow wheels of the 5\,kg cart in very soft sand the sum sees no difference at all between locked and free, so our guess of a difference there is judgement alone.
 
-\textbf{Why a small cart can stand for a bigger one.} In dry grains the push grows with depth times area, so forces grow with the third power of size. 5\,kg on wheels of 12\,cm become $5\,\mathrm{kg}\times(4/12)^3 = 185$\,g on wheels of 4\,cm. What does not shrink is the grain. Our 5\,kg cart has other wheels (9.5 by 1.4\,cm, smooth) than this rule wants. So the two carts are two separate tests, and not a test of the rule.
+\textbf{A small cart beside a bigger one.} If the grains are small beside the wheel, the push grows with depth times area, so forces grow with the third power of size. A rover of 5\,kg on wheels 12\,cm high then becomes a model of $5\,\mathrm{kg}\times(4/12)^3 = 185$\,g on wheels 4\,cm high. What does not shrink is the grain. Our 5\,kg cart has other wheels (9.5\,cm high, 1.4\,cm wide, smooth) than this rule wants, and the two are pulled in different ways. So they are two separate tests, not a test of the rule, and their numbers are not compared with each other.
 
 \begin{figure*}[t]\centering\includegraphics[width=0.97\textwidth]{fig_setup.pdf}
-\caption{One round is these two pulls, in an order drawn by lot. The wheels are always locked while the cart is pushed in, so that both kinds get the same bed. Drawing to scale for the 5\,kg cart, no data.}\label{fig:setup}\end{figure*}
+\caption{One round is these two pulls, in an order fixed before the test. The wheels are always locked while the cart is pushed in, so that both kinds are sunk in the same way; whether pulling the pins disturbs the bed is not checked. Drawing to scale for the 5\,kg cart (wheels 9.5\,cm high), no data.}\label{fig:setup}\end{figure*}
 
 \section{The test}
-\textbf{Carts.} Table: 185\,g, wheels 4 by 1.8\,cm with ribs. Outside: 5\,kg with load, wheels 9.5 by 1.4\,cm, smooth, axles 19.6\,cm apart. Both are printed. \gap{weights, wheel sizes, pull of each cart on a bare table with free wheels}
+\textbf{Carts.} Table: 185\,g, wheels 4\,cm high and 1.8\,cm wide, with ribs. Outside: 5\,kg with load, wheels 9.5\,cm high and 1.4\,cm wide, smooth, axles 19.6\,cm apart. Both are made by 3D printing. \gap{weights, wheel sizes, pull of each cart on a bare table with free wheels}
 
 \textbf{Ground.} Table salt, 4.5\,cm deep in a tin of at least 30 by 14\,cm, and dry loose sand at least 18\,cm deep. Before each pull the ground is stirred or dug and smoothed. \gap{grain size, density in g/mL, water in \%, slope of a poured heap}
 
@@ -59,14 +59,14 @@ We guess the pull with a sum that adds up the push of the sand on small pieces o
 
 \textbf{Lot and number.} Each round has one locked and one free pull. At the table, eight rounds: a program drew which comes first, four times each way. Outside, six rounds, because every pull needs a lane of freshly dug sand, and more do not fit into a morning. A third kind of pull, wheels turned by a helper, stands in the same rounds and is not part of the main claim: hands are not a motor. The order is printed on the sheet, and the rounds mirror each other in pairs.
 
-\textbf{What the rounds can show.} Eight rounds see a true factor of 2 in 93\,\% of cases if equal pulls scatter by 30\,\%, a factor of 1.6 in 63\,\%, and 1.3 in only 21\,\%. \textbf{Six rounds see a factor of 2 in 76\,\%, 1.6 in only 42\,\% and 1.3 in 14\,\%} (paired $t$ test, 2.5\,\%, calculated in two ways; at 5\,\%, when the table was clear, six rounds see the factor 2 in 89\,\%). So ``not decided'' outside would say little. No rounds are added after a look at the numbers.
+\textbf{What the rounds can show.} Eight rounds see a true factor of 2 in 93\,\% of cases if equal pulls scatter by 30\,\%, a factor of 1.6 in 63\,\%, and 1.3 in only 21\,\% (the 30\,\% is our guess). \textbf{Six rounds see a factor of 2 in 76\,\%, 1.6 in only 42\,\% and 1.3 in 14\,\%} (paired $t$ test, 2.5\,\%, calculated in two ways; at 5\,\%, when the table was clear, six rounds see the factor 2 in 89\,\%). So ``not decided'' outside would say little: the outside test is a first look. No rounds are added after a look at the numbers.
 
 \textbf{Analysis.} For each round we take $d=\ln(\text{locked}/\text{free})$. From the mean $m$ and the standard deviation $s$ of the $n$ values, the ratio is $e^{m}$ and its 95\,\% range $e^{m\pm t\,s/\sqrt n}$, with $t=2.365$ for eight rounds and $2.571$ for six. The shares get their range in the same way. A paired $t$ test at 5\,\% over both carts, with the correction of Holm, decides if locked and free differ. If two or more rounds of a cart end at the limit, only the count of rounds decides, and the ratio is called ``at least''. With both carts pulled, six rounds can never decide that way. A round is left out only for a stone, a slipped thread, a broken part or a wheel at the wall, written down before the number is read, and it is done again.
 
 \textbf{Reading.} Outside, a second person who does not know the kind reads the highest number from a film that shows only the scale.
 
 \section{Results}
-\begin{table}[t]\centering\caption{Highest pull divided by the weight of the cart. Guess: fixed before the test. Measured: geometric mean (95\,\% range).}\label{tab:res}\small
+\begin{table}[t]\centering\caption{Highest pull divided by the weight of the cart. Guess: best value and the range we would not be surprised by, fixed before the test. Measured: geometric mean (95\,\% range).}\label{tab:res}\small
 \resizebox{\linewidth}{!}{\begin{tabular}{@{}lll@{}}\toprule & Our guess & Measured\\\midrule
 Table, 185\,g, locked & 1.4 (0.9 to 2.5) & \rBlkT\\ Table, 185\,g, free & 0.7 (0.3 to 1.3) & \rFreT\\ Table, locked / free & 2.0 (1.2 to 3.5) & \rRatT\\\midrule
 Outside, 5\,kg, locked & 1.0 (0.7 to 1.9) & \rBlkO\\ Outside, 5\,kg, free & 0.55 (0.25 to 1.1) & \rFreO\\ Outside, locked / free & 1.8 (1.1 to 3.2) & \rRatO\\\bottomrule\end{tabular}}\end{table}
@@ -83,14 +83,14 @@ Whole rounds: \nT{} at the table, \nO{} outside. Pulls that ended at the limit: 
 \section{What it means}
 \todo{Write this only after the test. Keep the paragraph that fits and delete the others.}
 
-\emph{Free needed clearly less:} give the ratio with its range. For these two carts, letting the wheels roll is worth as much as an anchor that many times stronger.
+\emph{Free needed clearly less:} give the ratio with its range. For these two carts, locking the wheels costs that factor in pull. No anchor is tested here, and a robot's wheels do not roll this freely.
 
 \emph{Not decided:} say so. Give the range, and say which factors it still allows.
 
-\emph{Free needed as much or more:} the wheels ploughed, turning or not. Then our guess was wrong, and a light anchor has a harder job than we thought.
+\emph{Free needed as much or more:} then our guess was wrong, or six rounds were too few to see the difference. Why, this test would not show.
 
 \section{Limits}
-Two carts, one salt, one sand, level ground, dry weather. The carts have different wheels, so a difference between them has more than one possible cause. Free is not driven: a motor that turns the wheels slowly may lower the pull further, or dig. The thread at the table climbs by 5 to 8 degrees and lifts the cart a little, more when locked. The person who pulls sees the pins. The cart was pushed in by hand, which is not how a robot digs itself in: spinning wheels leave a hole behind and a heap in front. \gap{what went wrong on the day}
+The pulls with wheels turned by a helper have no row in Table~\ref{tab:res}; our guess for them, 1.7\,kg (0.7 to 4.2) for the 5\,kg cart, is on the sand day sheet. That sheet also keeps an older, wider range for the locked cart, 4 to 11.5\,kg; both were written before any pull. Two carts, one salt, one sand, level ground, dry weather. The carts have different wheels, so a difference between them has more than one possible cause. Free is not driven: a motor that turns the wheels slowly may lower the pull further, or dig. The thread at the table climbs by 5 to 8 degrees and lifts the cart a little, more when locked. The person who pulls sees the pins. The cart was pushed in by hand, which is not how a robot digs itself in: spinning wheels leave a hole behind and a heap in front. \gap{what went wrong on the day}
 
 \section*{Data and program}
 \todo{link to all pulls, films, plan, drawings of the carts and program, with date}

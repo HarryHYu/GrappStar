@@ -57,7 +57,7 @@ ST = {k: i + 1 for i, k in enumerate(["contacts", "tabs", "legn20", "deployn20",
 E += [p("The dart, round %s: build day run sheet" % R.rnd(PK) if TEN else "KEDGE dart v37: build day run sheet", H1)] + ([box(f"<b>{R.WARN_DRILLS}</b><br/><b>{R.WARN_WAIT}</b>")] if TEN else [])
 E += [
       p(f"Dart: one PPA-CF frame carries every load; translucent PETG covers slide on from the tail; TPU nose. 160 mm long, {2 * 32.4:.1f} mm wide with the pods folded. "
-        f"Mass about {fo['mass_g']:.0f} g with the bought parts, no putty (everything printed at 100 %). Righting leg 0 to {P['LEG_DEG']:.0f}°, drill pods 0 to {P['DEPLOY_DEG']}°. "
+        f"Mass about {int(fo['mass_g'] + .5)} g with the bought parts, no putty (everything printed at 100 %). Righting leg 0 to {P['LEG_DEG']:.0f}°, drill pods 0 to {P['DEPLOY_DEG']}°. "
         + (R.new(PK) + " " if TEN else "v37 was made after your first test print: more clearance everywhere, the line round a post printed in the frame (threaded from outside through a U tunnel), the motors held by screws or their shafts, "
         "trays that seat firmly without a click, a nose that snaps on, no glue anywhere, and everything comes apart again (section 5). ") + "Every part was checked on the 3D model "
         "(nothing touches, the pods, the leg and the drill leads swing clear at 1° steps, the hard stops catch them, every slide in this sheet's order goes in and out clear). <b>Nothing of this version is tested yet: every number here is calculated.</b>"),
@@ -133,18 +133,21 @@ if TEN:                                                             # the fit te
          p("<b>Cleaning:</b> pull supports off sideways from thin edges, never lever against a thin wall. Pull them out of the inside of the body in pieces and scrape the undersides of the long lips smooth until a tray slides under them. "
            "Clean the underside of the arm's tube and the groove round it. Cut the brim of both covers flush all round. The points of the drills are sharp: keep your fingers away.")]
 E += [p("1. Print the real parts (after the test dart fits and its answers are in)", H2),
-      p("All the PPA-CF parts are one plate. " + ("Never printed PPA-CF before? Print the small first black piece (FIRST_BLACK_PIECE_PPACF_with_brim, 44 minutes, 10 g, folder docs/next_version/faster_print/black; its page is BLACK_PLASTIC). Dry the roll at 110 to 120 °C for 12 hours on the heatbed, never in a kitchen oven." if R.elf(PK) else "Never printed PPA-CF before? Print one hinge cap alone first to check the settings.") + " Dry the PPA-CF (it takes up water) and use a hardened nozzle. "
+      *([p("<b>The black parts come in three goes, in this order. The next go only when the one before fits.</b> A wrong size then costs 8 g, not 81. <b>" + R.MUST_BLACK + "</b> The plain dart you have is the gauge. "), tbl([["Go", "File", "Parts", "Grams, hours", "Next go only when"]] + [[str(i), g[0].replace("_", " "), g[5], "%.0f g, %d h %02d" % (g[3], int(g[4] + 1 / 120), round(g[4] * 60) % 60), g[6]] for i, g in enumerate(R.GOES, 1)], [9, 38, 48, 22, 52]), p("Go 1: " + R.TINY[0].lower() + R.TINY[1:] + " Something does not fit: stop, file nothing, send the size. Then the drawing is changed before the body is printed. More than a day between two goes: dry the roll again. The body lies in its own folder inside ready, " + R.LAST.replace("_", " ") + ".")] if R.elf(PK) else []),
+      p(("" if R.elf(PK) else "All the PPA-CF parts are one plate. ") + ("Never printed PPA-CF before? Print the small first black piece (FIRST_BLACK_PIECE_PPACF_with_brim, 44 minutes, 10 g, folder docs/next_version/faster_print/black; its page is BLACK_PLASTIC). Dry the roll at 110 to 120 °C for 12 hours on the heatbed, never in a kitchen oven." if R.elf(PK) else "Never printed PPA-CF before? Print one hinge cap alone first to check the settings.") + " Dry the PPA-CF (it takes up water) and use a hardened nozzle. "
         "Every part at 100 % infill, all materials. Hours are estimates; the slicer decides. Print from the 3MF / STL files: they carry the "
         "0.6 chamfers on every outer edge; the STEP files are the CAD solids without those chamfers.")]
 rows = [["File", "Material", "Parts", "Grams", "Hours (est.)"]]
 order = ["0_PLA_fit_coupon", "0b_TPU_fit_coupon_rings", "A_PPA-CF_real", "C_PETG_case", "D_TPU_nose_clamps", "E_PLA_augers"] + (["K_PLA_key"] if R.elf(PK) else [])
 for k in order:
     if k not in PR["plates"] or (TEN and k[0] == "0"): continue
-    v = PR["plates"][k]; rows.append([(R.files(PK).get(k, files(PK)[k] + " (same as before)") if TEN else files(PK)[k]).replace("_", " "), v["material"], ", ".join(dict.fromkeys(R.SAY[q] for q in v["parts"]) if TEN else v["parts"]) if not k.startswith("0") else "%d test pieces" % len(v["parts"]), "%.0f" % v["grams"], "%.1f" % v["est_hours"]])
+    v = PR["plates"][k]
+    if k[0] == "A" and R.elf(PK): rows += [[g[0].replace("_", " "), v["material"], g[5], "%.0f" % g[3], "%.1f" % g[4]] for g in R.GOES]; continue
+    rows.append([(R.files(PK).get(k, files(PK)[k] + " (same as before)") if TEN else files(PK)[k]).replace("_", " "), v["material"], ", ".join(dict.fromkeys(R.SAY[q] for q in v["parts"]) if TEN else v["parts"]) if not k.startswith("0") else "%d test pieces" % len(v["parts"]), "%.0f" % v["grams"], "%.1f" % v["est_hours"]])
 if TEN and not R.elf(PK): rows.append(["on key x3 PLA", "PLA", "the printed key of the loop plug, step 4.%d (three on the plate, one is needed). The file and how to print it (FIX_SHEET.pdf): folder docs/review/attack_wiring/plug_key" % ST["jst"], "", ""])
 S_ = [r for r in rows[1:] if r[3] and "test pieces" not in r[2]]; rows.append(["", "", "Total" if TEN else "Total (without the fit test)", "%d" % sum(int(r[3]) for r in S_), "%.1f" % sum(float(r[4]) for r in S_)])      # the sum of the rows above it
 E += [tbl(rows, [42, 16, 79, 13, 19])]
-E += [p("The plate of the real black parts and the test build also carry two SPARE leg couplers (all four are the same part). How each part lies on the bed (every part has a flat face on the bed; the layer directions were chosen for the loads):", B)]
+E += [ p(("The first black go" if R.elf(PK) else "The plate of the real black parts") + " and the test build also carry two SPARE leg couplers (all four are the same part). How each part lies on the bed (every part has a flat face on the bed; the layer directions were chosen for the loads):", B)]
 ori = [["Part", "Lies on the bed", "Supports"]]
 txt = {"frame": "belly down on the keel strip (layers flat: the tow and the rail bending run in the layers)",
        "tail_plate": "flat on its inner face, the pusher face up", "deck": "flat", "deck2": "flat",

@@ -12,7 +12,7 @@ BRIM = {n: 8 for n in ("frame", "cover_top", "cover_belly", "righting_leg", "dri
 TOOLS = ["nut_gauge_L", "nut_gauge_R", "insert_wrench", "paperclip_former", "line_threader_1", "line_threader_2", "tray_rack_1", "tray_rack_2", "motor_gauge"]
 load = lambda n: trimesh.load(f"{PK}/coupon/coupon_{n}.stl" if n in TOOLS else f"{PK}/{n.replace('_spare_1', '_L').replace('_spare_2', '_L') if 'spare' in n else n}.stl", force="mesh")
 # [part, x, y] = where its front left corner stands on the bed (0, 0 = the bed's front left corner)
-ROWS = json.load(open("one_plate37.json"))
+ROWS = json.load(open("round11/one_plate39.json" if "39" in PK else "one_plate37.json"))       # round 11: longer arms, wider drills
 BED, EDGE, FREE = 256.0, 6.0, (30.0, 30.0)
 MS, box = {}, {}
 def plastic(n, m):

@@ -12,27 +12,27 @@
  "kick_steps": 180,
  "deploy_steps": 51,
  "auger_depth_mm": {
-  "drill_leg_L_auger": 49.6,
-  "drill_leg_R_auger": 49.6
+  "drill_leg_L_auger": 49.2,
+  "drill_leg_R_auger": 49.2
  },
  "pod_clear_mm": {
-  "drill_leg_L": 6.89,
-  "drill_leg_R": 6.89
+  "drill_leg_L": 1.13,
+  "drill_leg_R": 1.13
  },
- "motor_end_above_ground_mm": 1.05,
+ "motor_end_above_ground_mm": 2.09,
  "foot_housing_clear_mm": null,
  "folded_bbox": [
   -0.0,
-  -32.4,
+  -33.5,
   -21.0,
   167.2,
-  32.4,
+  33.5,
   22.0
  ],
- "printed_cm3": 100.14,
- "printed_g_solid_PLA": 120.8,
+ "printed_cm3": 104.34,
+ "printed_g_solid_PLA": 125.8,
  "printed_g_by_material": {
-  "PPA-CF": 94.8,
+  "PPA-CF": 99.9,
   "PETG": 15.5,
   "TPU": 10.0,
   "PLA": 0.4
@@ -96,10 +96,10 @@
  "launcher_zones": {
   "folded_bbox": [
    -0.0,
-   -32.4,
+   -33.5,
    -21.0,
    167.2,
-   32.4,
+   33.5,
    22.0
   ],
   "stop_spring_zone_|y|>25_z<-0.6": {},
@@ -123,11 +123,11 @@
    "ok": true
   }
  },
- "mass_g": 252.5,
+ "mass_g": 257.6,
  "cg_folded_mm": [
-  81.72,
-  0.09,
-  1.15
+  81.69,
+  0.08,
+  1.46
  ],
  "note": "v37: check37.py (exact meshes: static, pods and leg at 1 deg, hard stops, insertion slides, launcher zones); printed_g_solid_PLA holds the printed mass (PPA-CF / PETG / TPU solid, PLA too: everything at 100 % infill)"
 }

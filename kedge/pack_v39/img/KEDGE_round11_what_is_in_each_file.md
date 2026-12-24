@@ -22,7 +22,7 @@ One picture for each print file of the dart, seen from the front of the printer.
 
 ## round11 drills black PPA-CF or PLA
 
-![The two new drills, only for the new body. One file for both plastics: **black PPA-CF for everything that pulls**, PLA only to try them dry or up to 4 kg of pull. **PPA-CF or PLA**, tree supports, build plate only, Don't support bridges on, 5 mm brim, 1 h 00, 14 g.](../pictures/2_dart_drills_black_PPA-CF_or_PLA.jpg "60 mm")
+![The two new drills, only for the new body. One file for both plastics: **black PPA-CF for everything that pulls**, PLA only to try them dry or up to 4 kg of pull. **PPA-CF or PLA**, tree supports, build plate only, Don't support bridges on, 5 mm brim, 1 h 05, 18 g.](../pictures/2_dart_drills_black_PPA-CF_or_PLA.jpg "61 mm")
 
 ## round11 key PLA
 
@@ -34,11 +34,11 @@ One picture for each print file of the dart, seen from the front of the printer.
 
 ## 3 dart test build PLA
 
-![The whole dart with the new body and the new drills in cheap PLA. You do not have to print it: it is there if you want to try the new shapes in plastic first. **Never a battery cell in it, although it looks like the real one.** The orange parts need a brim. **PLA**, tree supports, build plate only, 8 mm brim on the six orange parts, 9 h 20, 145 g.](../pictures/3_dart_test_build_PLA.jpg "148 mm")
+![The whole dart with the new body and the new drills in cheap PLA. You do not have to print it: it is there if you want to try the new shapes in plastic first. **Never a battery cell in it, although it looks like the real one.** The orange parts need a brim. **PLA**, tree supports, build plate only, 8 mm brim on the six orange parts, 9 h 30, 151 g.](../pictures/3_dart_test_build_PLA.jpg "148 mm")
 
 ## round11 black 1 leg and small pieces PPA-CF
 
-![**Go 1 of 3:** the leg, four six-sided pieces, two round shafts. **Go on only when** a black six-sided piece goes into the black leg by thumb, and both black shafts turn in the plain dart. Not? Stop, send the size. **The four tiny six-sided pieces have no brim: watch the first layers, two are spares.** **PPA-CF**, tree supports, build plate only, 8 mm brim, dry filament, all inside the file in the folder ready, 50 min, 8 g.](../pictures/round11_black_1_leg_and_small_pieces_PPA-CF.jpg "120 mm")
+![**Go 1 of 3:** the leg, four six-sided pieces, two round shafts. **Go on only when** a black six-sided piece goes into the black leg by thumb, and both black shafts turn in the plain dart. Not? Stop, send the size. **The four tiny six-sided pieces have no brim: watch the first layers, two are spares.** **PPA-CF**, tree supports, build plate only, 8 mm brim, dry filament, all inside the file in the folder ready, 50 min, 8 g.](../pictures/round11_black_1_leg_and_small_pieces_PPA-CF.jpg "118 mm")
 
 ## round11 black 2 arms caps trays PPA-CF
 

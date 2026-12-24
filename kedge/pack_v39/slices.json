@@ -18,8 +18,8 @@
   "errors": []
  },
  "A_PPA-CF_real": {
-  "time_h": 6.58,
-  "grams": 98.6,
+  "time_h": 6.72,
+  "grams": 100.5,
   "supports": true,
   "errors": []
  },
@@ -36,14 +36,14 @@
   "errors": []
  },
  "E_PLA_augers": {
-  "time_h": 1.06,
-  "grams": 14.3,
+  "time_h": 1.1,
+  "grams": 18.3,
   "supports": true,
   "errors": []
  },
  "E_PLA_augers in PPA-CF": {
-  "time_h": 1.06,
-  "grams": 13.9,
+  "time_h": 1.11,
+  "grams": 17.7,
   "supports": true,
   "errors": []
  },
@@ -54,8 +54,8 @@
   "errors": []
  },
  "T_PLA_test_build": {
-  "time_h": 9.39,
-  "grams": 144.7,
+  "time_h": 9.57,
+  "grams": 150.8,
   "supports": true,
   "errors": []
  }

@@ -25,7 +25,7 @@ Our guesses are calculated. Nothing has been tested.
 | What is lost at the thread guide of the table cart? | Pull a known weight over the guide | a factor 1.3, a guess |
 | Does pulling the pins out of a sunk cart disturb the sand? | Not in the plan: a free cart sunk without pins beside one with | not checked |
 | Do the results hold in a second soil, or at another depth? | A second garden, longer pins | not tested, one of each |
-| What do the launcher and the dart really weigh? | Kitchen scale | about 6 kg and 253 g, from the drawings |
+| What do the launcher and the dart really weigh? | Kitchen scale | about 6 kg and 258 g, from the drawings |
 
 **What these tests cannot say:** anything about 100 soils. One garden speaks for one garden, one beach for one beach.
 

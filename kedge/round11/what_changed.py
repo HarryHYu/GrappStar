@@ -66,7 +66,7 @@ if __name__ == "__main__":
     txt(14, y, 182, ["*What is different, old on the left, new on the right"], 11); y -= 4
     def row(a, b, y, w1, T, gap=4):
         e = min(pic(a, 14, y, w1), pic(b, 14 + w1 + gap, y, w1)); f = txt(14 + 2 * w1 + 2 * gap + 2, y - 3, 182 - 2 * w1 - 2 * gap - 2, T); return min(e, f) - 3.5
-    y = row("d1", "d2", y, 50, ["*Drills", "The thread is thinner (13 mm across, it was 16), and they are 4 mm longer. Black plastic for real pulls."])
+    y = row("d1", "d2", y, 50, ["*Drills", "The thread is thinner (13 mm across, it was 16), and they are 4 mm longer. Their thick end is thicker, and two long tongues of the arm now reach into it, beside the motor. Black plastic for real pulls."])
     c.setFont("B", 9); c.drawString(14 * mm, (y - 1) * mm, "Body, the battery bay, cut down the middle. The nose is on the left. Above old, below new"); y = pic("b1", 14, y - 3, 105) - 2; e = pic("b2", 14, y, 105)
     f = txt(124, y + 21, 72, ["The front cell (green) now stands against a hard wall, and the spring sits in a round pocket in that wall. Behind the rear plate a soft bridge (blue) pushes both cells forward. So a hard landing should not open the contact.", "A thin soft ring (blue) lies over the button end of each cell."]); y = min(e, f) - 4
     y = row("t1", "t2", y, 26, ["*Tail cover", "One more slot beside the small socket. The key of the ON plug needs it: so the plug fits only where it belongs.", "*Small changes you hardly see", "Slopes on the two rear corners of the body, so you need not file them. A little more room for the covers, the lower tray and the leg's six-sided holes. Higher ceilings over the motors: less support to pick out."])

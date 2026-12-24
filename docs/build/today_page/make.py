@@ -65,7 +65,7 @@ def prints():
             need(re.sub(r"\s", "", t_[1:]) in re.sub(r"\s", "", subprocess.run(["pdftotext", "-raw", f"{R}/{FP}PRINT_THESE_NEXT.pdf", "-"], capture_output=True, text=True).stdout), f"the print page does not know: {t_}")
             why = " ".join(p["folder"].split("/")[1:] or [p["folder"]]).replace("_", " ")
             o.append(dict(id=k, tag=p["tag"], file=p["file"], path=FP + "print_these_next/" + (p["folder"] + "/" if p["folder"] else "") + p["file"], t=t_[0].upper() + t_[1:], say=say, min=p["minutes"], g=round(p["grams"]), pl={"PLA": "normal plastic (PLA)", "TPU": "soft plastic (TPU)"}.get(p["plastic"], "black plastic, dried first"),
-                          wait=w[4].format(bearing=10) if w[4] and "police" in w[4] else why[:1].upper() + why[1:], dir=p["folder"], pic=shrink(Image.open(I[i]), 300, 52)))
+                          wait=(w[4].format(bearing=10) if w[4] and "police" in w[4] else why[:1].upper() + why[1:]).replace("after the police have answered", "after a yes from the police"), dir=p["folder"], pic=shrink(Image.open(I[i]), 300, 52)))
     return o
 
 def shapes(f):
@@ -88,7 +88,7 @@ def newest(p):
     return dict(path=f"{NOW}/round11_try_today_{k[1]}.3mf", file=f"round11_try_today_{k[1]}.3mf", min=int(m[1]), g=int(m[2]), newer=1)
 
 def help_():
-    import tree_k as t; N = t.N; F = {f[1] for f in t.FAULTS}; red = {n["go"]: i for i, n in N.items() if n["k"] == "s"}; menu = {}; o, q, E = {}, [], []
+    import tree_l as t; N = t.N; F = {f[1] for f in t.FAULTS}; red = {n["go"]: i for i, n in N.items() if n["k"] == "s"}; menu = {}; o, q, E = {}, [], []
     for i, n in N.items():                                          # a danger is reached through the red page of its own menu
         if n["k"] == "m":
             for x in n["items"]:

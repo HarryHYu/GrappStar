@@ -113,7 +113,7 @@ Needed pull (N), dart 4 m away, the wheels roll but give no push. A star: it tip
 | 15 kg | 20 | 69 | 92* | 135* | 205* |
 
 - **More weight doesn't help against tipping before moving.** Both grow with weight. Only the drag counts. On the level the limit is a drag of 0.25.
-- **Gears that hold the wheels still are much worse.** *Corrected on 24 December 2026, it was 0.6 and 71 N.* One locked wheel in dry sand on level ground needed 0.84 to 0.97 times its weight ([measured by others, 2020](https://link.springer.com/article/10.1186/s40648-020-00183-0)). For the 5 kg rover with the launcher that is about 104 to 122 N (calculated), and more if it is dug in. It tips. A worm gear motor without power is a locked wheel, a motor that can be turned by hand rolls. So never winch with wheels that stand still by themselves.
+- **Gears that hold the wheels still are much worse.** *Corrected on 24 December 2026, it was 0.6 and 71 N.* One locked wheel in dry sand on level ground needed 0.84 to 0.97 times its weight ([measured by others, 2020](https://link.springer.com/article/10.1186/s40648-020-00183-0)), in two other laboratories 0.5 to 0.8 ([list](../report/pull_to_weight/pull_to_weight.csv)). For the 5 kg rover with the launcher that is about 62 to 122 N (calculated), and we guess more if it is dug in. It tips either way. A worm gear motor without power is a locked wheel, a motor that can be turned by hand rolls. So never winch with wheels that stand still by themselves.
 
 Heaviest whole machine, launcher included, that the dart can move with freely rolling wheels if tipping is prevented (kg):
 

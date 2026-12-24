@@ -4,13 +4,13 @@ Writes beside the table: my_pulls_slide.png, my_pulls_A4.png, my_pulls_phone.png
 Reading, sums and rules come from ../analyse.py, unchanged. The predictions come from the prediction files beside it, made before any pull."""
 import argparse, json, os, statistics as st, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.dirname(HERE))
-from garden_analyse import ALL, G, PIECES, SOILS, PAIRS, MAIN, SCOOPS, ENOUGH, PLANNED, compare, early, ended, rounds_words, level, next_step, two_steps, prediction, read, report
+from garden_analyse import hour, ALL, G, PIECES, SOILS, PAIRS, MAIN, SCOOPS, ENOUGH, PLANNED, compare, early, ended, rounds_words, level, next_step, two_steps, prediction, read, report
 P = prediction(); ASK_FIRST = (1, 0, 2, 3, 4, 5); f2 = lambda x: f"{x:.2f}"
 good = lambda p: p["end"] in ("out", "limit")
 
 
 def model(pulls, invented, soil, pair=None, stopped=()):
-    here = [p for p in pulls if p["soil"] == soil]
+    here = [p for p in pulls if p["soil"] == soil]; here = [p for p in here if p not in hour(here)] or here
     if e := early(here, soil in stopped):                    # before 12 rounds, 8 of them whole: how many pulls, and nothing that shows a tendency
         n = {x: sum(p["piece"] == x and good(p) for p in here) for x in ALL}; k = ", ".join(f"{x} {v}" for x, v in n.items() if v)
         return dict(invented=invented, soil=soil, early=True, pair=list(pair or PAIRS[ASK_FIRST[0]]), rows=[], ratio=None, rounds=0, line=e, sentences=[f"In {soil}, pulled level: {e}", f"Pulls kept: {k or 'none'}."])

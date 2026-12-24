@@ -7,12 +7,13 @@
 | You want | Open |
 |---|---|
 | today's sheet | [TODAY.pdf](TODAY.pdf), later [TODAY_2.pdf](TODAY_2.pdf) |
+| you begin on 27 December or later, or have little time: what still fits | [STARTED_LATE](started_late/STARTED_LATE.md), one page to print: [PDF](started_late/STARTED_LATE.pdf) |
 | the thin folder: the few pages you really need | [thin](thin/README.md). How sheets are named for the student: [ENVELOPE_WORDS](ENVELOPE_WORDS.md) |
 | what you have at home already | [HAVE_IT](HAVE_IT/README.md) |
 | which sheets left the student folder and who says it now | [DIET](DIET.md) |
-| the plastic dart in one evening | [DART_ONE_EVENING.pdf](dart_one_evening/DART_ONE_EVENING.pdf), then [SECOND_EVENING.pdf](dart_one_evening/SECOND_EVENING.pdf). [Played through once](dart_one_evening/REHEARSAL.md) |
+| the plastic dart in one evening | [DART_ONE_EVENING.pdf](dart_one_evening/DART_ONE_EVENING.pdf), then [SECOND_EVENING.pdf](dart_one_evening/SECOND_EVENING.pdf). Somebody else takes it in the hand: [SHOW_IT.pdf](dart_one_evening/SHOW_IT.pdf), half a page. Does the leg tip it over, without a motor: [LEG_TABLE.pdf](one_motor/leg_table/LEG_TABLE.pdf), one page. [Played through once](dart_one_evening/REHEARSAL.md) |
 | before a paper goes to a judge: which sentences may say that something works | [HONEST_WORDS](HONEST_WORDS.md), checked by `test_honest_words.py` |
-| the launcher's winch, two days | [WINCH_EVENING.pdf](winch_evening/WINCH_EVENING.pdf), only after the police have answered, first the [page for a parent](../safety/WINCH_FOR_A_PARENT.pdf) |
+| the launcher's winch, two days | [WINCH_EVENING.pdf](winch_evening/WINCH_EVENING.pdf), only after a yes from the police, first the [page for a parent](../safety/WINCH_FOR_A_PARENT.pdf) |
 | the black dart | [evening by evening](black_dart_evenings/README.md) |
 | one motor on a cable | [one_motor](one_motor/README.md) |
 | wires | [ELECTRONICS_BUILD.md](ELECTRONICS_BUILD.md). The launcher's on the screen: [wire_guide_launcher.html](wire_guide_launcher.html). Its motor's thick wires: [MOTOR_LEAD.pdf](MOTOR_LEAD.pdf). First [practise joints](practice_joints/README.md), [flags for the wires](wire_flags/README.md), [electronics evenings](ELECTRONICS_BENCH.pdf) |

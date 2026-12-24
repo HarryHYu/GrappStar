@@ -1,0 +1,31 @@
+thread at 90 degrees: lever 12 mm, at most 11.8 N with coins, 5.7 N bare; its length from the leg's end to the nose edge 153 mm
+thread at 120 degrees: lever 24 mm, at most 6.0 N with coins, 2.9 N bare; its length from the leg's end to the nose edge 144 mm
+thread at 135 degrees: lever 28 mm, at most 5.0 N with coins, 2.4 N bare; its length from the leg's end to the nose edge 137 mm
+thread at 165 degrees: lever 33 mm, at most 4.3 N with coins, 2.1 N bare; its length from the leg's end to the nose edge 121 mm
+plastic dart, no motors: 124 g, middle of the weight 81 mm behind the nose end. Coins to stand for the rest: 128 g at 83 mm
+  on its back, leg's end on the scale, nose end on a book: bare 57 g = 0.069 N m at the shaft = a bag of 70 g on the 10 cm arm of ONE_MOTOR step 0; coins 1 cm too far back +0 g; slopes 10 / 15 degrees, tail downhill 59 / 60 g
+  on its back, leg's end on the scale, nose end on a book: coins 118 g = 0.142 N m at the shaft = a bag of 145 g on the 10 cm arm of ONE_MOTOR step 0; coins 1 cm too far back +9 g; slopes 10 / 15 degrees, tail downhill 123 / 124 g
+coins 0 g at 83 mm, laid down turned 5 degrees from its back, grip 0.2
+    60: no (-0.6)  90: no (-0.0)  105: no (+0.1)  110: no (+0.2)  115: BELLY  120: BELLY  125: BELLY  130: BELLY  135: BELLY  150: BELLY  165: BELLY  178: BELLY
+coins 0 g at 83 mm, laid down turned 5 degrees from its back, grip 0.6
+    60: no (-0.6)  90: no (-0.0)  105: no (+0.1)  110: no (+0.2)  115: BELLY  120: BELLY  125: BELLY  130: BELLY  135: BELLY  150: BELLY  165: BELLY  178: BELLY
+coins 128 g at 83 mm, laid down turned 5 degrees from its back, grip 0.2
+    60: no (-0.6)  90: BELLY  105: BELLY  110: BELLY  115: BELLY  120: BELLY  125: BELLY  130: BELLY  135: BELLY  150: BELLY  165: BELLY  178: BELLY
+coins 128 g at 83 mm, laid down turned 5 degrees from its back, grip 0.6
+    60: no (-0.6)  90: BELLY  105: BELLY  110: BELLY  115: BELLY  120: BELLY  125: BELLY  130: BELLY  135: BELLY  150: BELLY  165: BELLY  178: BELLY
+coins 128 g at 68 mm, laid down turned 5 degrees from its back
+    105: BELLY  115: BELLY  120: BELLY  125: BELLY  135: BELLY  165: BELLY
+coins 128 g at 98 mm, laid down turned 5 degrees from its back
+    105: BELLY  115: BELLY  120: BELLY  125: BELLY  135: BELLY  165: BELLY
+coins 128 g at 83 mm, laid down turned 5 degrees from its back, slope -15
+    90: BELLY  105: BELLY  115: BELLY  125: BELLY  135: BELLY  150: BELLY  165: BELLY
+coins 128 g at 83 mm, laid down turned 5 degrees from its back, slope -10
+    90: BELLY  105: BELLY  115: BELLY  125: BELLY  135: BELLY  150: BELLY  165: BELLY
+coins 128 g at 83 mm, laid down turned 5 degrees from its back, slope 10
+    90: no (-0.0)  105: no (+0.1)  115: BELLY  125: BELLY  135: BELLY  150: BELLY  165: BELLY
+coins 128 g at 83 mm, laid down turned 5 degrees from its back, slope 15
+    90: no (-0.1)  105: no (+0.1)  115: no (+0.3)  125: BELLY  135: BELLY  150: BELLY  165: BELLY
+coins 128 g at 83 mm, laid down turned 90 degrees from its back
+    1: BELLY  90: BELLY  178: BELLY
+coins 128 g at 83 mm, laid down turned -90 degrees from its back
+    1: BELLY  90: BELLY  178: BELLY

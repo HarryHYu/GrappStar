@@ -73,7 +73,7 @@ def words():
     t1, g1 = f"{10 * round(f['time_h'] * 6)} minutes", f"{f['grams']:.0f} g"
     two = dict(
         title="The launcher starts: 50 minutes first",
-        lead="Only when the police have answered in writing and both competitions are handed in. First a very small print, then the winch, two big ones.",
+        lead="Only after a written yes from the police and when both competitions are handed in. First a very small print, then the winch, two big ones.",
         lead2=f"Drill test said NO? Then not yet: read your plan, {where('2')}. **Launcher files from before 24 December (evening) are wrong: throw them away.**",
         jobs=[("First: try the keys", ("try_keys.jpg", "The four pieces of the key test"),
                [f"File: `base/print_sets/ready/{KEYS}.3mf`. Drag it into Bambu Studio, **Open as project**, change nothing, slice, print. PLA, about **{t1} and {g1}**.",
@@ -86,7 +86,7 @@ def words():
               ("The day after: the winch in your hand", ("winch_test.jpg", "The finished winch lifts a bottle. That is the goal"),
                ["Let the plate get cold. Take the sheet `The_winch_evening`: clean, build, try, first pull. You turn a crank and the drum turns along. Turn back, and the drum is free."])],
         done=["Keys printed", "All three good", "Winch, both prints"],
-        end=["**Then stop.** Nothing on this page is printed before both hand-ins **and the written answer of the police,** also not the keys. No spring goes on before BOOK_1 says so, and an adult is there."],
+        end=["**Then stop.** Nothing on this page is printed before both hand-ins **and a written yes from the police,** also not the keys. No spring goes on before BOOK_1 says so, and an adult is there."],
         small="Times and weights are calculated. The pictures are drawn by a computer.")
     return {"TODAY": now, "TODAY_2": two}
 

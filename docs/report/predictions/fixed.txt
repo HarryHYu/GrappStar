@@ -302,3 +302,7 @@ d88f5414beb1 HOLE-pairs
 ac80c1fd5b53 SAND-scoop-coins
 78a21d203771 SAND-scoop-no-coins
 6183f29e4ca7 DIGIN-3D-B-2
+58a8d7da53ed SAND-locked-2
+4622fb2fc38a SAND-locked-end-2
+8ff66362f390 SAND-locked_by_free-2
+a14fe418a1cf SAND-scoop_by_locked-2

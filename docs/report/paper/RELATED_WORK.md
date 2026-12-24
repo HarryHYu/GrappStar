@@ -96,7 +96,7 @@ Both were seen only as a summary. Read them in full, with help for the Chinese, 
 
 | # | Source | Opened | What they measured |
 |---|---|---|---|
-| 37 | Fujiwara and others 2020, [Locked wheels in dry sand](https://www.springerprofessional.de/estimation-of-resistance-force-at-steady-state-sinkage-for-cylin/18527786) | text | Single locked wheels of 17 to 35 cm: 0.84 to 0.97 of the load on them, read off the figures |
+| 37 | Fujiwara and others 2020, [Locked wheels in dry sand](https://www.springerprofessional.de/estimation-of-resistance-force-at-steady-state-sinkage-for-cylin/18527786) | text | Single locked wheels of 17 to 35 cm: 0.84 to 0.97 of the load on them, read off the figures. Two other laboratories: 0.71 to 0.82 and 0.51 to 0.68 ([lines 10 and 11](../pull_to_weight/README.md)) |
 
 The sources about carts and wheels, and those we could not open, stand in CART_PAPER_PROTOCOL.md.
 

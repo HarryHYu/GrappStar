@@ -1,0 +1,36 @@
+
+SUM A, 160 gardens. True doors: {'YES': 42, 'HALF': 118, 'NO': 0}
+  the hand really pushes, g            75   100   125   150   175   200   250   300
+  true HALF looks like YES, of 100      0     0     0     0     7    15    27    37
+  true YES looks like HALF, of 100     48    36    19     0     0     0     0     0
+  door YES, of 100 gardens             14    17    21    26    31    38    46    54
+  old guess, scale once                                          true HALF looks YES   8 | true YES looks HALF  11 | wrong door, all   9 | a wrong YES still YES after page 6:   0
+  old guess, scale before every try                              true HALF looks YES   6 | true YES looks HALF   5 | wrong door, all   5 | a wrong YES still YES after page 6:   0
+  PUBLISHED hand, scale before every try (the page now)          true HALF looks YES  17 | true YES looks HALF   4 | wrong door, all  13 | a wrong YES still YES after page 6:   4
+  half of that error                                             true HALF looks YES  11 | true YES looks HALF   2 | wrong door, all   8 | a wrong YES still YES after page 6:   0
+  published, aims at 115 instead of 150                          true HALF looks YES   7 | true YES looks HALF   7 | wrong door, all   7 | a wrong YES still YES after page 6:   0
+  published, presses again AFTER the try, counts 120 to 180      true HALF looks YES   4 | true YES looks HALF   6 | wrong door, all   5 | a wrong YES still YES after page 6:   0 | tries again 41 %
+  published, AFTER: again only a yes over 180, a no under 120    true HALF looks YES   4 | true YES looks HALF   7 | wrong door, all   5 | a wrong YES still YES after page 6:   0 | tries again 17 %
+    the same, and he learns nothing from it                      true HALF looks YES   8 | true YES looks HALF   8 | wrong door, all   8 | a wrong YES still YES after page 6:   0 | tries again 25 %
+    the same, and the pressing after is off by 25 %              true HALF looks YES   6 | true YES looks HALF   9 | wrong door, all   7 | a wrong YES still YES after page 6:   0 | tries again 19 %
+  published, a mark on something springy                         true HALF looks YES   7 | true YES looks HALF   2 | wrong door, all   6 | a wrong YES still YES after page 6:   0
+  soil box on the scale, looks while turning                     true HALF looks YES   3 | true YES looks HALF   3 | wrong door, all   3 | a wrong YES still YES after page 6:   0
+  a bottle or weight presses, no memory                          true HALF looks YES   1 | true YES looks HALF   5 | wrong door, all   2 | a wrong YES still YES after page 6:   0
+
+SUM B, 160 gardens. True doors: {'YES': 89, 'HALF': 71, 'NO': 0}
+  the hand really pushes, g            75   100   125   150   175   200   250   300
+  true HALF looks like YES, of 100      0     0     0     0    14    23    41    55
+  true YES looks like HALF, of 100     45    31    11     0     0     0     0     0
+  door YES, of 100 gardens             31    38    49    56    62    66    74    80
+  old guess, scale once                                          true HALF looks YES  10 | true YES looks HALF   7 | wrong door, all   9 | a wrong YES still YES after page 6:   0
+  old guess, scale before every try                              true HALF looks YES   7 | true YES looks HALF   6 | wrong door, all   6 | a wrong YES still YES after page 6:   0
+  PUBLISHED hand, scale before every try (the page now)          true HALF looks YES  26 | true YES looks HALF   3 | wrong door, all  13 | a wrong YES still YES after page 6:   5
+  half of that error                                             true HALF looks YES  17 | true YES looks HALF   1 | wrong door, all   8 | a wrong YES still YES after page 6:   2
+  published, aims at 115 instead of 150                          true HALF looks YES   8 | true YES looks HALF  10 | wrong door, all   9 | a wrong YES still YES after page 6:   0
+  published, presses again AFTER the try, counts 120 to 180      true HALF looks YES   8 | true YES looks HALF   4 | wrong door, all   5 | a wrong YES still YES after page 6:   0 | tries again 41 %
+  published, AFTER: again only a yes over 180, a no under 120    true HALF looks YES   8 | true YES looks HALF   5 | wrong door, all   7 | a wrong YES still YES after page 6:   0 | tries again 23 %
+    the same, and he learns nothing from it                      true HALF looks YES  12 | true YES looks HALF   4 | wrong door, all   8 | a wrong YES still YES after page 6:   0 | tries again 36 %
+    the same, and the pressing after is off by 25 %              true HALF looks YES   8 | true YES looks HALF   5 | wrong door, all   6 | a wrong YES still YES after page 6:   0 | tries again 25 %
+  published, a mark on something springy                         true HALF looks YES   9 | true YES looks HALF   0 | wrong door, all   4 | a wrong YES still YES after page 6:   0
+  soil box on the scale, looks while turning                     true HALF looks YES   6 | true YES looks HALF   2 | wrong door, all   4 | a wrong YES still YES after page 6:   0
+  a bottle or weight presses, no memory                          true HALF looks YES   3 | true YES looks HALF   2 | wrong door, all   2 | a wrong YES still YES after page 6:   0

@@ -10,6 +10,7 @@
 | [SOURCES.md](SOURCES.md) | the 12 papers, and what was really read of each |
 | [WHERE_TO_SEND.md](WHERE_TO_SEND.md) | where it fits, what they say about AI and about authors under 18, cost, time |
 | fill.py | after the test: `python3 fill.py my_pulls.csv` fills the gaps, tables and figure from the table of the phone page, and keeps the one paragraph of the discussion that fits |
+| [WORTH_A_THIRD_MORNING.md](WORTH_A_THIRD_MORNING.md) | undecided after 12 rounds: go on, or use the morning for something else? With the odds. **It proposes a stricter rule, not decided yet** |
 | two_steps.py, two_steps.txt | the rule, its two marks, and what it can find |
 | test_fill.py | checks the filler with invented tables, and that this plan says the same as the garden sheets |
 | garden_pulls.tex, make_paper.sh | the text, and how to make the PDF |

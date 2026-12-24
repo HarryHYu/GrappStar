@@ -231,3 +231,5 @@ b1ed7a429147 WINCH-speed
 35514effac79 SPRING-stiff
 54acbbc6a0eb SPRING-long
 da29f0333e28 ONEMOTOR-seconds-2
+6a875ab743d3 TWOWEIGHTS-ratio
+005ee4ce61ca TWOWEIGHTS-cup

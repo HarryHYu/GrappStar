@@ -1,5 +1,5 @@
 """Do all five places say the same about a NO in dry ground?   python check_five.py [folder of the repository]
-Names every place where a word is missing. When all five are in, it becomes a test (test_five.py)."""
+Names every place where a word is missing. The test is test_five.py."""
 import os, re, sys; sys.dont_write_bytecode = True
 RT = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 and os.path.isdir(sys.argv[1]) else os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../.."))
 RULE, SAY = "NO counts only if the drill was also tried in moist or watered ground", "Too dry to say. Water one spot (one can, two evenings before) and try again"

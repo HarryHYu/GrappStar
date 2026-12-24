@@ -14,6 +14,16 @@ The page: [WHICH_WAY.pdf](WHICH_WAY.pdf), one A4.
 
 **What is different from the sheet you have:** there "set a screw first" won with 41 of 100. Now it gets 10, the scoop is in front of it, and "no machine" is in front of both.
 
+**What would change our mind** (3 kg rover, of 100, from `break_it.txt`; the pull is that of the 5 kg cart with turned wheels):
+
+- **No machine, 58, falls to 39** if the cart needs under 0.75 kg on sand morning 1 (0.15 of its weight), **rises to 98** if turned wheels need as much as blocked ones.
+- **No machine falls to 34** if the scoop holds in every sand, and twice what we think (morning 2 stops at 7 kg, so it can only say "at least"), **rises to 90** if it never holds.
+- **Scoop, 32: 46 or 2** by the same pull on morning 1, **56 or 0** by its own pulls on morning 2.
+- **Small screw, 10: 68** if it holds 2.5 kg pressed with 0.9 kg wherever it is tried in the first hour, **0** if nowhere.
+- **Small screw 15 or 1** by the pull on morning 1. These are the ends. A result between them moves the numbers less, and one place is not every place.
+
+**Standing beside a stuck rover?** One card for the pocket, two on a page: [STUCK_CARD.pdf](STUCK_CARD.pdf), why it says so: [stuck_card](stuck_card/README.md).
+
 **The whole January played on paper:** [JANUARY.md](JANUARY.md). Sand before garden answers "which machine" in 59 of 100 months, the order of the calendar in 33.
 
 **Do not trust it yet.** [BREAK_IT.md](BREAK_IT.md): the five sentences it stands on, and the cheapest look that proves each one false.

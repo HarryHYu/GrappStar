@@ -10,7 +10,7 @@ No battery, no springs, no soldering. **The launcher waits: envelope 3.**
 
 Take one printed drill of the dart, a ruler, a phone. No motor.
 
-Point on the ground, drill leaning about 45 degrees. Push a little (150 g, learn it on the kitchen scale) and turn slowly, up to 40 turns (two dents: right, one dent: left). Film it with the ruler beside it. **Past 2 cm and still going: yes.** Never push harder than 1 kg.
+Point on the ground, drill leaning about 45 degrees. Push a little (150 g, learn it on the kitchen scale) and turn slowly, up to 40 turns (two dents: right, one dent: left). Film it with the ruler beside it. **Past 2 cm and still going: ONE yes of 3.** Never push harder than 1 kg.
 
 The sheet with the table: `docs/next_version/drill_bite/BITE_TEST.pdf`
 
@@ -22,7 +22,7 @@ File: `docs/next_version/anchor_tests/GARDEN_PULL_TEST_plate_PLA.3mf`
 
 Drag it into Bambu Studio, **Open as project**, change nothing, slice, print. Every setting is inside (plain PLA, layers 0.28 mm, 4 walls, inside 100 %, brim 5 mm, no supports).
 
-About **5 h 30 and 211 g**. More than a quarter off? Stop, send a photo.
+About **5 h 40 and 205 g**. More than a quarter off? Stop, send a photo.
 
 ### 3. While it prints: one photo, five things, one ruler
 

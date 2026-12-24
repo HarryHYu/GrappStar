@@ -5,6 +5,7 @@
     python3 from_phone.py my_pulls.csv --into-report       puts table and figure into docs/report/GrappStar_Report.md, too (real numbers only)
 
 It knows the files of both pages: the garden pulls (ENTER_PULLS.html) and the one text file of all other tests (testkit/enter.html, "Send all results").
+For every small test it says ONE sentence, what it means and what you do next, by the rule on that test's own sheet (small_tests.py). Tests without a box on the phone: copy a table from paper/, fill it in, give it to me.
 It never guesses a number. What it cannot read it leaves out, and it says so in plain words. Rules fixed before the first pull:
   * Two questions: long screw against thick stick (main), long screw against middle stick (control). Round by round, 95 % range, at least 5 rounds.
   * A stone, a jerk or something broken takes out that one pull. A round in which one of the two was stopped at its limit is not in the ratio, but it is counted aloud.
@@ -277,11 +278,9 @@ def table_114(text):
     e = k
     while e < len(L) and L[e].startswith("|"): e += 1
     return L, k, e
-def run_kit(fn, out=None, report=False, root=REPO):
+def run_kit(fn, out=None, report=False, root=REPO, drill=()):
     """the text file with all other tests, through testkit/analyse.py, unchanged"""
-    import tempfile; text = open(fn, encoding="utf-8-sig", errors="replace").read(); sys.path.insert(0, os.path.join(REPO, "testkit")); import importlib.util
-    if "kit_analyse" not in sys.modules: sp = importlib.util.spec_from_file_location("kit_analyse", os.path.join(REPO, "testkit/analyse.py")); m = importlib.util.module_from_spec(sp); sys.modules["kit_analyse"] = m; sp.loader.exec_module(m)
-    T = sys.modules["kit_analyse"]
+    import tempfile; text = open(fn, encoding="utf-8-sig", errors="replace").read(); T = kit_program()
     with tempfile.TemporaryDirectory() as d:
         shutil.copy(fn, os.path.join(d, os.path.splitext(os.path.basename(fn))[0] + ".txt")); ids = lambda t: set(re.findall(r'"row_id"\s*:\s*"([^"]+)"', t)); mine = ids(text); ours = set().union(*(ids(open(x, encoding="utf-8").read()) for x in glob.glob(os.path.join(H, "pretend", "*.txt")))); fake = bool(FAKE.search(text) or FAKE.search(os.path.basename(fn)) or len(mine & ours) > .5 * len(mine) > 0); pre = "PRETEND_" if fake else ""
         if fake and report: raise Stop("These numbers are made up (PRETEND). They do not go into the report.")
@@ -299,13 +298,28 @@ def run_kit(fn, out=None, report=False, root=REPO):
         f = os.path.join(root, "docs/report/GrappStar_Report.md"); L, a, b = table_114(open(f, encoding="utf-8").read()); N, c, d = table_114(t); old = {l.split("|")[1].strip(): l for l in L[a:b]}; new = {l.split("|")[1].strip(): l for l in N[c:d]}
         if list(old) != list(new): raise Stop("The results table of the report has other lines than the one of the test kit. Nothing was changed.")
         rows = [new[k] if new[k].replace("|", "").strip() != k else old[k] for k in old]; open(f, "w", encoding="utf-8").write("\n".join(L[:a] + rows + L[b:]) + "\n")      # a line without new numbers stays as it was
-    return dict(out=out, fake=fake, used=used, notes=notes, text="\n".join(["PRETEND: " * fake + buf.getvalue().splitlines()[0], *["- " + n for n in notes]]))
+    M = small_tests(); R = json.load(open(os.path.join(out, pre + "results.json"), encoding="utf-8"))["results"]
+    with tempfile.TemporaryDirectory() as d: shutil.copy(fn, os.path.join(d, "GrappStar.txt")); rows = T.read_all(d)[0]
+    return dict(out=out, fake=fake, used=used, notes=notes, small=M.from_kit(R, rows, T, drill), has_drill=bool(rows.get("S2")), text="\n".join(["PRETEND: " * fake + buf.getvalue().splitlines()[0], *["- " + n for n in notes]]))
+def small_tests():
+    import small_tests as M; return M
+def kit_program():
+    import importlib.util
+    if "kit_analyse" not in sys.modules: sp = importlib.util.spec_from_file_location("kit_analyse", os.path.join(REPO, "testkit/analyse.py")); m = importlib.util.module_from_spec(sp); sys.modules["kit_analyse"] = m; sp.loader.exec_module(m)
+    return sys.modules["kit_analyse"]
+def say_small(done, out):
+    """done: [(answers, made up?)]. One page with one sentence for every test"""
+    fake = any(f for _, f in done); A_ = [dict(a, fake=f) for q, f in done for a in q]; E = html.escape; pre = "PRETEND_" if fake else ""; tag = lambda a, s: ("PRETEND: " if a["fake"] else "") + s; os.makedirs(out, exist_ok=True)
+    t = "\n\n".join(f"{a['test'].upper()}\n  {tag(a, a['sentence'])}" + "".join(f"\n  - {tag(a, x)}" for x in a["notes"]) + "".join(f"\n  Rule: {x}" for x in a["rules"]) for a in A_); f = os.path.join(out, pre + "SMALL_TESTS.html")
+    open(f, "w", encoding="utf-8").write(f"""<!DOCTYPE html><meta charset=utf-8><meta name=viewport content="width=device-width"><title>{pre}Small tests</title><style>body{{font:16px/1.4 Arial,sans-serif;max-width:46em;margin:1em auto;padding:0 1em}}h2{{margin:1.2em 0 .1em;font-size:1.1em}}.s{{font-size:1.2em;font-weight:bold;margin:.2em 0}}.r{{color:#555;font-size:.85em}}.p{{background:#c1121f;color:#fff;padding:.5em;font-weight:bold}}</style>{'<p class=p>PRETEND: made-up numbers, nothing was measured</p>' if fake else ''}<h1>What the small tests mean</h1>""" + "".join(f"<h2>{E(a['test'])}</h2><p class=s>{E(tag(a, a['sentence']))}</p><ul>{''.join(f'<li>{E(tag(a, x))}</li>' for x in a['notes'])}</ul>{''.join(f'<p class=r>Rule on the sheet: {E(x)}</p>' for x in a['rules'])}" for a in A_))
+    return t, f
 def sort_files(files):
     """what each file is, seen by what stands in it, not by its name"""
-    o = dict(level=None, up=None, kit=[], sand=[])
+    o = dict(level=None, up=None, kit=[], sand=[], small=[])
     for f in files:
         t = open(f, encoding="utf-8-sig", errors="replace").read()
         if KIT.search(t): o["kit"].append(f); continue
+        if small_tests().kind(t): o["small"].append(f); continue
         if re.search(r"^[^\n]*,\s*cart (locked|free|turned)\s*,", t, re.M | re.I) and not re.search(r"^[^\n]*,\s*(thick stick|long screw)\s*,", t, re.M | re.I): o["sand"].append(f); continue
         k = "up" if re.search(r"_up\b", os.path.basename(f)) else "level"
         if o[k]: raise Stop(f"Two files with the same kind of garden pulls: {os.path.basename(o[k])} and {os.path.basename(f)}. Give me only the newest one, the page keeps all pulls in it.")
@@ -315,13 +329,20 @@ def main():
     a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter); a.add_argument("files", nargs="+"); a.add_argument("--up"); a.add_argument("--out"); a.add_argument("--day-two-from", type=int); a.add_argument("--into-report", action="store_true"); o = a.parse_args()
     try:
         F = sort_files(o.files); up = o.up or F["up"]
-        if F["sand"]: print(f"{os.path.basename(F['sand'][0])} is the sand test. It has its own program: python3 docs/next_version/which_ground/sand_short.py {F['sand'][0]}\n")
+        done, M = [], small_tests(); made = lambda f: bool(FAKE.search(open(f, encoding="utf-8-sig", errors="replace").read()) or FAKE.search(os.path.basename(f)))
         if up and not F["level"]: raise Stop("These are only the pulls straight up. Please give me the table of the level pulls (my_pulls.csv) as well.")
+        dr = [f for f in F["small"] if M.kind(open(f, encoding="utf-8-sig").read()) == "drill"]; more = [r for f in dr for r in M.table(open(f, encoding="utf-8-sig").read())[1]]      # drill tries on paper join the ones on the phone
         for f in F["kit"]:
-            r = run_kit(f, o.out and os.path.join(o.out, "other_tests"), o.into_report); print(r["text"]); print("\nOpen this: " + glob.glob(os.path.join(r["out"], "*RESULTS.md"))[0] + "\n")
+            r = run_kit(f, o.out and os.path.join(o.out, "other_tests"), o.into_report, drill=more); joined = more and r["has_drill"]; F["small"] = [x for x in F["small"] if not (joined and x in dr)]; r["fake"] = r["fake"] or bool(joined) and any(map(made, dr)); print(r["text"]); print("\nAll numbers of this file: " + glob.glob(os.path.join(r["out"], "*RESULTS.md"))[0] + "\n"); done.append((r["small"], r["fake"]))
+        for f in F["sand"] + F["small"]:
+            try: done.append((M.sand(f) if f in F["sand"] else M.from_paper(open(f, encoding="utf-8-sig").read(), kit_program()), made(f)))
+            except M.Bad as e: raise Stop(f"{os.path.basename(f)}: {e}")
+        if any(q for q, _ in done):
+            t, page = say_small(done, o.out or os.path.join(os.path.dirname(os.path.abspath(o.files[0])), "small_tests_ready")); print(t); print("\nOpen this: " + page + "\n")
         if F["kit"] and not F["level"]: print("The garden pulls with sticks and screws are not in this file. They are typed into the other page, ENTER_PULLS.html: save its table and give it to me too.")
         if F["level"]: r = run(F["level"], up, o.out, o.into_report, two=o.day_two_from); print(r["text"]); print("\nOpen this: " + glob.glob(os.path.join(r["out"], "*RESULT.html"))[0])
     except Stop as e: sys.exit(str(e))
     except FileNotFoundError as e: sys.exit(f"I cannot find the file {e.filename}.")
+    if o.into_report and (F["sand"] or F["small"]): print("The small tests from paper and the sand day have no line in the report's tables. Their sentences stand only on the page above.")
     if o.into_report and (F["kit"] or F["level"]): print("The numbers stand in docs/report/GrappStar_Report.md now, before Appendix D. Make its PDF: python docs/report/make_report.py --pdf-only")
 if __name__ == "__main__": main()

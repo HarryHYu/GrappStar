@@ -129,6 +129,7 @@ All the base's guesses: [`base/spec/ASSUMPTIONS.md`](../../base/spec/ASSUMPTIONS
 | **Building it step by step in 3D**, dart and launcher, 69 steps, made for the phone next to you on the table | [open it](https://claude.ai/artifact/MuPtm1Wj6R8qgop6avRWrA) |
 | **Three small electronics evenings** without dart and launcher: camera, small board, first solder joints | [`ELECTRONICS_BENCH.pdf`](ELECTRONICS_BENCH.pdf), also in envelope 4 |
 | Practise first: solder joints, meter, wires, on the screen | [open it](https://claude.ai/artifact/9Y5CgCco9NP8KcFaSdmUcc) |
+| **Practise with the real iron, on the board that is already dead:** 8 joints, then the three that go wrong most often. Before the first dart board | [`PRACTICE_JOINTS.pdf`](practice_joints/PRACTICE_JOINTS.pdf), 2 pages |
 | Wire the dart, one wire a page, with a test for each | [open it](https://claude.ai/artifact/FuGN2Fn2k51Vdsd3LozFMX) |
 | Wire the launcher, the same way | [open it](https://claude.ai/artifact/RuB2cGGjK6ikA7UkaSpUuk) |
 | Garden test day: stopwatch, keypad and result picture | [open it](https://claude.ai/artifact/QGF86sda5SYdfYjXH2otcT) |

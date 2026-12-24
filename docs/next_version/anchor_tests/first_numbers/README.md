@@ -10,14 +10,15 @@ It says what it left out and why, and for each small test **one sentence: what i
 |---|---|---|
 | Garden pulls, both mornings | phone page `../results/ENTER_PULLS.html` | `my_pulls.csv` |
 | Sand day | the same page, "sand test" | `sand_short.csv` |
-| Drill by hand | phone page `testkit/enter.html` | the one text file. **The tries turned the wrong way have no box there:** `paper/drill.csv` |
+| Drill by hand | phone page `testkit/enter.html` | the one text file. `paper/drill.csv` is only for tries you wrote on paper |
 | Kitchen table with the scoops | `testkit/enter.html` | the one text file |
 | Hand winch and stuck cart | `testkit/enter.html` | the one text file |
-| First hour with the small screw, 12 tries | no box on a phone page | `paper/first_hour.csv` |
+| First hour with the small screw, 12 tries | `testkit/enter.html` | the one text file (or `paper/first_hour.csv`) |
 | Three screws by hand (only if the first hour was unclear) | `testkit/enter.html` | the one text file |
-| Scoop dropped from 1 m | no box | `paper/drops.csv` |
+| Scoop dropped from 1 m | `testkit/enter.html` | the one text file (or `paper/drops.csv`) |
 | Big scoop, five pulls | no box | `paper/scoop_pulls.csv` |
-| Wheel test, table and outside | no box | `paper/wheel.csv` |
+| Wheel test at the table | `testkit/enter.html` | the one text file (or `paper/wheel.csv`) |
+| Wheel test outside | no box | `paper/wheel.csv` |
 
 The tables in `paper/` are empty forms: copy one, fill it in with any spreadsheet, save it as CSV.
 

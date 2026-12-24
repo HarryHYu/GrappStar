@@ -23,7 +23,7 @@ Modelled, in the order the signal meets them:
 7. The capture dongle: YUYV 4:2:2 (colour at half the horizontal resolution) or MJPG (JPEG blocks).
 
 The numbers are typical for a 25 mW FPV link at a few metres and a 1200TVL class camera. They are not measured on
-Harry's parts: record real clips and compare (README section "Re-learn on your own footage").
+The builder's parts: record real clips and compare (README section "Re-learn on your own footage").
 """
 from __future__ import annotations
 

@@ -5,7 +5,7 @@ State 24 December 2026. **Until today the warning had seen only made-up dig-ins.
 ## In short
 
 1. **Unchanged, it warned in time in 7 of 18 real dig-ins,** and never at all in 7. False alarms: 27 in 583 minutes of driving. That is with perfect sight and known wheel speed.
-2. **With real pictures: 1 of 8.** The camera part is the weakest link.
+2. **With real pictures: 1 of 8.** The camera part is the weakest link. One fault in it is repaired now. It gives fewer wrong speeds, but **still 1 of 8**.
 3. **One improvement, a memory for "normal":** 10 of 18. On the part I did not tune on: 3 of 5 in place of 2. That is too few to prove anything. It helps only if the wheel speed is **measured**. With the webcam alone: 2 of 5 as before.
 4. **Real dig-ins are fast:** half of them took under 2.6 seconds from the first slip to the stop.
 5. **Best next step: measure wheel speed and motor current.** Not a better camera program.
@@ -31,9 +31,24 @@ State 24 December 2026. **Until today the warning had seen only made-up dig-ins.
 
 ## With real pictures
 
-Eight dig-ins, 469 pictures, about 5 a second. **With the wheel speed known: 1 in time, 7 never. With only the orders known: none in time, 1 too late, 7 never.** Motion was seen in 24 to 59 of 60 pictures.
+**First look, before the repair:** eight dig-ins, 469 pictures, about 5 a second. **With the wheel speed known: 1 in time, 7 never. With only the orders known: none in time, 1 too late, 7 never.** Motion was seen in 24 to 59 of 60 pictures.
 - **Fresh snow has no pattern.** "Too few points on the ground" was the usual reason.
-- **On hills it takes far trees for ground.** The robot tilts, the trees slip under the line where the program expects flat ground, and they hardly move. So it said 0 to 0.2 m/s where 0.5 to 1.6 were true (three cases looked at). **A small rover on a slope will have this too. Not repaired yet.**
+- **On hills it takes far trees for ground.** The robot tilts, the trees slip under the line where the program expects flat ground, and they hardly move. So it said 0 to 0.2 m/s where 0.5 to 1.6 were true (three cases looked at). **A small rover on a slope will have this too.**
+
+**The repair.** Now only the lowest third of the picture counts as ground, with more contrast and more points there. Chosen on 3 dig-ins, then judged once on 8 others (3 of them new):
+
+| | Chosen on: before, now | **Never used: before, now** |
+|---|---|---|
+| Pictures | 175 | 391 |
+| Said a speed | 116, 107 | 248, **194** |
+| Of these right | 42 %, 84 % | 76 %, **95 %** |
+| Far too slow, while driving | 57, 14 of 111 | 33, **2** of 272 |
+| Warned in time, wheel speed known | 0, 1 of 3 | 1, **1 of 8** |
+| Warned in time, webcam alone | 0, 1 of 3 | 0, **0 of 8** |
+
+- **It lies less and says "I can't see" more often. It does not warn more often.** One more warning came, 0.7 s too late.
+- On our other real videos and made-up clips nothing got worse.
+- Tried and not taken: the lower half (18 % far too slow in place of 7), only ground close to the camera (24 to 43 %), guessing the slope from the picture (77 %, worse than before).
 
 ## Fast dig-ins: can the motor current see them sooner?
 
@@ -49,7 +64,7 @@ Eight dig-ins, 469 pictures, about 5 a second. **With the wheel speed known: 1 i
 
 - **Current alone is useless:** every hill and every start raises it.
 - **As a second witness it is good.** It takes away three of four false alarms.
-- **"The wheels turn and I don't move" is the best sign.** It needs a wheel sensor. Current read faster than once a second may do better; this data can't show it.
+- **"The wheels turn and I don't move" is the best sign.** It needs a wheel sensor: `WHEEL_COUNT.md` shows how without buying. Current read faster than once a second may do better; this data can't show it.
 - **In under 1 second nobody warns in time.** Then only driving slowly helps.
 
 ## Honest
@@ -81,4 +96,4 @@ It should say DIGGING IN before the car stands. Write down the seconds, also whe
 
 ## Do it again
 
-`tools/fetch_slip.py FOLDER` (160 MB, `--pictures` 1.4 GB more), then `tools/real_slip.py FOLDER`. Numbers in `results/real_slip.json`. The data itself is not in this project.
+`tools/fetch_slip.py FOLDER` (160 MB, `--pictures` 1.9 GB more), then `tools/real_slip.py FOLDER`. Numbers in `results/real_slip.json`. The data itself is not in this project.

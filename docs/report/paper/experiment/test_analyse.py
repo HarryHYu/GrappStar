@@ -1,10 +1,16 @@
-"""Does the analysis give back what was put in? 200 invented experiments for each true ratio, plus the guards. About 1 minute: python3 test_analyse.py"""
+"""Does the analysis give back what was put in? 200 invented experiments for each true ratio, plus the guards. About 1 minute: python3 test_analyse.py   (or pytest, from anywhere)"""
 import csv, json, os, shutil, subprocess, sys, tempfile
 import numpy as np
 from multiprocessing import Pool
-import analyse, simulate
-from draw import plan
-CO = json.load(open(os.path.join(analyse.HERE, "predictions.json")))["core_over_out"]
+HERE = os.path.dirname(os.path.abspath(__file__))
+if "pytest" in sys.modules:       # other folders have an analyse.py and a draw.py too, and pytest would mix them up: run this file by itself
+    if HERE in sys.path: sys.path.remove(HERE)
+    def test_the_analysis_gives_back_what_was_put_in():
+        r = subprocess.run([sys.executable, os.path.join(HERE, "test_analyse.py")], cwd=HERE, capture_output=True, text=True); assert r.returncode == 0, r.stdout + r.stderr
+else:
+    import analyse, simulate
+    from draw import plan
+    CO = json.load(open(os.path.join(analyse.HERE, "predictions.json")))["core_over_out"]
 def one(a):
     ratio, seed = a
     with tempfile.TemporaryDirectory() as d: simulate.make(ratio, seed, d); l = analyse.run(d, None); v, k, _ = analyse.spread(d)
@@ -21,7 +27,7 @@ if __name__ == "__main__":
     for s in range(1, 15):
         for k, n in (("dug", 5), ("left", 7)): h = [p for p in P if p["strip"] == s and p["state"] == k]; assert len(h) == n == len({p["spot"] for p in h}) == len({(p["direction"], p["shape"], p["width_mm"]) for p in h})
     with tempfile.TemporaryDirectory() as d:
-        simulate.make(out=d); go = lambda: subprocess.run([sys.executable, "analyse.py", d, os.path.join(d, "o")], capture_output=True, text=True)
+        simulate.make(out=d); go = lambda: subprocess.run([sys.executable, "analyse.py", d, os.path.join(d, "o")], capture_output=True, text=True, cwd=analyse.HERE)
         shutil.copy(d + "/INVENTED_plan.csv", d + "/plan.csv"); assert "Stop" in go().stderr                       # real beside invented
         for n in ("plan", "reader", "soil", "scale"): os.replace(f"{d}/INVENTED_{n}.csv", f"{d}/{n}.csv")
         assert "INVENTED stands inside" in go().stderr                                                              # renamed files

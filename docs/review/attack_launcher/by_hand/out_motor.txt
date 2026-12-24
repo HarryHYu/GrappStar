@@ -1,0 +1,41 @@
+== the joint on the white wheel: how deep does each piece sit in the next (mm)? ==
+second pin of the wheel: stands 8.6 above the wheel, the disc is 9.2 thick there, the pin goes 8.6 into it
+room up and down for the whole stack under the closed cover: 1.3. So the disc can never lift off the pin by more than that: 7.3 stay in
+blocks (disc in ring, ring in shaft) 5.6 high in slots 6.0 deep, with all room on one side still 4.0 in
+cover: hole for the shaft 10 long, plate 8 more; plastic under the head of the old screws 2.4
+the plate's screw holes: 3 M3 at radius 29.5; the cover on the gearbox: 3 old screws at radius 40, 37, 35
+
+== how firm? MPa in the plastic (CALCULATED), at 3 springs 2.4, at the two bits of filament breaking, and the motor blocked 6 (guess) and 12 (worst guess) N m at the wheel ==
+    2.4 N m: second pin  175 N, presses  4.4 MPa on the disc; each block   63 N, presses  1.6, shears  0.9; four screws instead of the pin   32 N each ( 2.0 MPa on the nylon); cover screws   21 N, plate screws   27 N each
+    3.9 N m: second pin  285 N, presses  7.1 MPa on the disc; each block  103 N, presses  2.6, shears  1.5; four screws instead of the pin   53 N each ( 3.2 MPa on the nylon); cover screws   35 N, plate screws   44 N each
+    6.0 N m: second pin  438 N, presses 10.9 MPa on the disc; each block  158 N, presses  3.9, shears  2.4; four screws instead of the pin   81 N each ( 4.9 MPa on the nylon); cover screws   54 N, plate screws   68 N each
+   12.0 N m: second pin  876 N, presses 21.8 MPa on the disc; each block  316 N, presses  7.9, shears  4.7; four screws instead of the pin  162 N each ( 9.8 MPa on the nylon); cover screws  107 N, plate screws  136 N each
+   wall of the disc between the pin's slot and the middle hole 6.0 mm, to the outside 5.9 mm
+   plain plastic (PLA) gives way at about 50 to 60 MPa pressed, 30 sheared (book values, whole print less)
+
+== the joint put together wrong: how much too high does the cover then stand (mm)? The sheet's own sign is 'the cover lies on the edge all round' ==
+   all right: disc 0.0, ring 0.0, shaft 0.0, cover 0.0 too high  -> seen
+   disc turned, the second pin not in its slot: disc 8.6, ring 8.4, shaft 8.2, cover 7.6 too high  -> seen
+   disc upside down: disc 8.2, ring 13.6, shaft 13.4, cover 12.8 too high  -> seen
+   ring upside down: disc 0.0, ring 5.4, shaft 10.8, cover 10.2 too high  -> seen
+   ring a quarter turn round: disc 0.0, ring 5.4, shaft 5.2, cover 4.6 too high  -> seen
+   shaft a quarter turn round: disc 0.0, ring 0.0, shaft 5.4, cover 4.8 too high  -> seen
+   ring forgotten: the shaft's foot drops 6.6 too deep on the disc's own blocks, the cover closes: NOTHING shows on the cover
+   the disc on the pin can be turned by hand to and fro 1.6 degrees, that is 0.7 mm at its edge; more: it is not on the pin or the pin is loose
+   the disc's two blocks stand 7.8 above the gearbox's edge: two fingers can lift it out again
+
+== every outline d mm too wide a side (print pose, 0.4 mm layers): overlap in mm3 of parts that must go together. Under 1 = goes ==
+                                             0.00     0.05     0.10     0.15     0.20
+   drive disc over the wheel's pins          -0.0     -0.0      0.0      0.0      0.4
+   ring on the disc                          -0.0      0.0      0.0      6.0     18.7
+   shaft on the ring                         -0.0      0.0      0.0      6.0     18.7
+   shaft in the cover's hole                  0.0      0.0      0.0     25.4     76.3
+   shaft in the plate's hole                  0.0      0.0      0.0     28.0     83.9
+   small gear on the shaft                    0.0      0.0      1.2    167.6    335.8
+   main gear on the plate's stub              0.0      0.0      0.0     93.1    277.9
+   main shaft in the main gear                0.0      0.0      0.0    248.9    498.1
+   main shaft in the launch sleeve            0.0      0.0      0.0     39.9    114.9
+   three gears on their posts                 0.0      0.0      0.0     33.1    101.8
+   winch gear on the winch shaft              0.0      0.0      0.0    136.8    275.2
+   long bar on posts and hub                  0.0      0.0      0.3     65.1    162.5
+   small gear's teeth in the main gear        0.0      0.0      0.0      0.0      4.3

@@ -151,6 +151,27 @@ def twelve(s):
         L[11] = ("one motor", motor(122, {"bag": ("V", ("22",)), "60": ("VVV", ("0,082", "0,082: amperes, so 82 mA", "82")), "82": ("VxV", ("118",)), "150": ("xxx", None), "214": ("x", None)}, ("118",), **BLUE), L[11][2])
         for i, (_, _, k) in enumerate(L): k["angle"] = -k["angle"] + (2 if i % 2 else -2); k["shadow"] = (k["shadow"][0] + 1.3, min(.55, k["shadow"][1] + .05), k["shadow"][2]); k["blur"] += .1
     return L
+# ---------------------------------------------------------------- the evening after the first garden morning: five photos, two names of films, one sentence
+EVENING = dict(                                                                                    # kg of thick, long, middle in six rounds
+    clear=((6.2, 7.9, 4.6), (5.8, 7.3, 4.4), (6.5, 8.4, 4.9), (6.0, 7.7, 4.3), (6.3, 7.8, 4.7), (5.9, 7.5, 4.5)),
+    undecided=((6.4, 5.2, 5.6), (5.1, 6.3, 4.4), (7.0, 5.8, 6.1), (5.5, 5.6, 4.8), (6.6, 4.9, 5.3), (4.9, 6.0, 5.7)),
+    pounds=((6.2, 5.3, 4.8), (5.4, 5.9, 4.2), (6.6, 6.2, 5.0), (5.8, 4.9, 5.3), (6.1, 5.6, 4.6), (5.6, 5.8, 4.4)))
+def part(im, x0, y0, x1, y1): return im.crop([int(v * Z) for v in (x0, y0, x1, y1)])
+def scale(kg, lb):
+    """the luggage scale with a bottle of 2 litres, drawn"""
+    from PIL import ImageFont
+    im = Image.new("RGB", (1000, 1330), (198, 204, 190)); d = ImageDraw.Draw(im); big = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSansMono-Bold.ttf", 118); small = big.font_variant(size=52)
+    d.rounded_rectangle([240, 90, 760, 520], 60, fill=(52, 54, 60)); d.rounded_rectangle([300, 170, 700, 340], 14, fill=(176, 190, 160)); d.text((330, 188), f"{kg * (2.20462 if lb else 1):.1f}", font=big, fill=(28, 32, 28)); d.text((600, 250), "lb" if lb else "kg", font=small, fill=(28, 32, 28))
+    for i, t in enumerate(("ON", "UNIT", "ZERO")): d.rounded_rectangle([300 + i * 140, 400, 420 + i * 140, 460], 12, fill=(110, 112, 120)); d.text((312 + i * 140, 410), t, font=small.font_variant(size=34), fill="white")
+    d.line([500, 520, 500, 640], fill=(90, 90, 90), width=12); d.arc([455, 620, 545, 710], -60, 230, fill=(90, 90, 90), width=12); d.rounded_rectangle([370, 760, 630, 1290], 60, fill=(150, 190, 215)); d.rectangle([460, 690, 540, 770], fill=(60, 110, 170)); d.rectangle([370, 930, 630, 1080], fill="white"); d.text((430, 970), "2 L", font=small, fill=(40, 40, 40)); return im
+def evening(folder, kind):
+    """photo_1 to photo_5 and MESSAGE.txt. The truth goes to the folder above, not beside the photos"""
+    folder = os.path.abspath(folder)
+    if os.path.realpath(folder).startswith(os.path.realpath(ROOT) + os.sep): sys.exit("Not inside the project: these photos are INVENTED. Take a folder outside.")
+    os.makedirs(folder, exist_ok=True); lb = kind == "pounds"; n = lambda v: f"{v * (2.20462 if lb else 1):.1f}".replace(".", ","); V = {i + 1: tuple((n(v), "out") for v in row) for i, row in enumerate(EVENING[kind])}; f = garden(dict(clear=71, undecided=73, pounds=75)[kind], 1, V, order="263514", ink=(28, 42, 128)); U = units(f.w, "kg", 150, 640)
+    u = U[7]; P = [photo(f.im, 1, 17, 1.2, (.6, .4, .5)), photo(f.im, 2, -4, 1., (2.2, .35, .3), finger=(u[0] - 14, u[1] + 3)), photo(part(f.im, 20, 60, 590, 420), 3, 5, .9, (.5, .3, .6)), photo(part(f.im, 20, 330, 590, 700), 4, -6, 1.1, (1.4, .35, .4)), photo(scale(2., lb), 5, 3, 1., (.9, .3, .7))]
+    for i, im in enumerate(P, 1): im.save(os.path.join(folder, f"photo_{i}.jpg"), quality=80)
+    open(os.path.join(folder, "MESSAGE.txt"), "w").write("here are the photos from this morning, 28 Dec. films: garden_0412.mp4 garden_0413.mp4\nstick 2 wobbled\n"); json.dump(f.T, open(folder.rstrip("/") + "_truth.json", "w"), indent=1); return f.T
 def make(folder, s=1, only=None, size=None):
     folder = os.path.abspath(folder)
     if os.path.realpath(folder).startswith(os.path.realpath(ROOT) + os.sep) and not only: sys.exit("Not inside the project: these photos are INVENTED. Take a folder outside.")
@@ -164,5 +185,6 @@ if __name__ == "__main__":
     a = [x for x in sys.argv[1:] if not x.startswith("--")]
     if not a: sys.exit(__doc__)
     s = int(sys.argv[sys.argv.index("--set") + 1]) if "--set" in sys.argv else 1; a = a[:1]
-    if "--small" in sys.argv: make(H, s, only=(2, 5, 8), size=(768, 1024))
+    if "--evening" in sys.argv: evening(a[0], sys.argv[sys.argv.index("--evening") + 1])
+    elif "--small" in sys.argv: make(H, s, only=(2, 5, 8), size=(768, 1024))
     else: t = make(a[0], s); print(len(t), "photos,", sum(len(v["fields"]) for v in t.values()), "fields,", sum(bool(q["ask"]) for v in t.values() for q in v["fields"].values()), "that must be asked back")

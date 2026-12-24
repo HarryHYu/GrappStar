@@ -18,10 +18,10 @@
 | Only with hours left over | garden pull test, rounds 16 to 20: 20 pulls, 1.5 h | `01b_garden_other_six`, 2 h 56, and `PULL_FORM` page 2 |
 | After both hand-ins, not in the calendar | In this order. 1. One drill with its motor, T1 part A (shot 2). 2. The plastic dart turns over with one motor on a cable (ONE_MOTOR). **No battery cell ever goes into the plastic dart**. 3. The black dart, evening by evening (envelope 6, sheet 1) | battery card read, an adult beside you |
 
-| Print next | Not yet, and what it waits for |
+| Print next | Do NOT print, and what it waits for |
 |---|---|
-| on free days, start at 7 in the morning, somebody at home and awake: the key test (50 minutes), then the two winch prints (4 h 23 and 6 h 37). **Only print. You build the winch after Conrad is handed in** | **launcher plates 2 to 7:** Conrad is handed in. 61 h of printing. You build them after Diamond. No spring before the police answer |
-| the dart's soft parts (nose, battery clamps), 40 min: any time later, nothing waits for them | **the strong black dart parts:** the drill has got in with its motor (T1 part A), the plastic dart has turned over with one motor (ONE_MOTOR), and your five measurements are there |
+| on free days, start at 7 in the morning, somebody at home and awake: the key test (50 minutes), then the two winch prints (4 h 23 and 6 h 37). **Only print. You build the winch after Conrad is handed in** | **launcher plates 2 to 7 before Conrad is handed in:** 61 h of printing. You build them after Diamond. No spring before the police answer |
+| the dart's soft parts (nose, battery clamps), 40 min: any time later, nothing waits for them | **the strong black dart parts:** first the drill has got in with its motor (T1 part A), the plastic dart has turned over with one motor (ONE_MOTOR), and your five measurements are there |
 
 **You want the whole dart now?** By our own guess the black dart gets up by itself at the end of January at the earliest, more likely in March, after about 25 hours of your work. Nothing you start before both hand-ins makes it ready for a film. It only takes hours from the tests that count.
 

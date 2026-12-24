@@ -41,9 +41,9 @@ Part sum, part judgement: for a laboratory's locked wheel our sum gave 2 to 2.7 
 
 Everything else is as on WHEEL_TEST_SHEET.pdf.
 
-## 4. Order
+## 4. Order by lot
 
-One **round** is one locked and one free pull. **Table:** one after the other. A program drew which comes first, four times each way, and the order stands on the sheet. **Outside:** the rounds are the ones of the sand day, morning 1. A third kind, wheels turned by a helper, is pulled in the same round and is not in the main claim. **The order of the three is printed on the sheet,** the same for everybody: locked first in rounds 1, 4 and 5, free first in 2, 3 and 6. It is balanced, not drawn by lot (changed on 24 December, before any pull). A spoiled round is done again as a whole. If sand dries or your arm gets tired, both kinds suffer alike.
+One **round** is one locked and one free pull. **Table:** one after the other. A program drew which comes first, four times each way, and the order stands on the sheet. **Outside:** the rounds are the ones of the sand day, morning 1. A third kind, wheels turned by a helper, is pulled in the same round and is not in the main claim. The order of the three is printed on the sheet, the rounds mirror each other in pairs (locked comes before free in 3 of 6). A spoiled round is done again as a whole. If sand dries or your arm gets tired, both kinds suffer alike.
 
 ## 5. How many pulls
 

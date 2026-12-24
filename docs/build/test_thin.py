@@ -71,12 +71,12 @@ def test_the_short_forms_are_enough_for_the_programs(tmp_path):
 
 
 def test_the_table_for_the_helpers_push(m):
-    """page 11, SAND_DAY page 3 and scripts/after_a_test.py give the same number: half way between 4 x (S - D) / D and 0.7, halved once. Grey where the dry run alone is over 1.3"""
-    X = load("after_a_test_push", R + "/scripts/after_a_test.py"); b = pages.PAGES[10]["body"]; t = b[b.index("S minus D<th>"):b.index("</table>", b.index("S minus D<th>"))]; D = [float(x) for x in re.findall(r"<th>D ~([\d.]+)~", t)]; rows = re.findall(r"<tr><th>~([\d.]+)~((?:<td[^>]*>~[\d.]+~)+)", t); assert len(D) == 8 and len(rows) == 6
+    """page 11, SAND_DAY page 3 and scripts/after_a_test.py give the same number: half way between 4 x (S - D) / D and 0.7, halved once. No number, only "again", where the dry run alone is over 1.3"""
+    X = load("after_a_test_push", R + "/scripts/after_a_test.py"); b = pages.PAGES[10]["body"]; t = b[b.index("S minus D<th>"):b.index("</table>", b.index("S minus D<th>"))]; D = [float(x) for x in re.findall(r"<th>D ~([\d.]+)~", t)]; rows = re.findall(r"<tr><th>~([\d.]+)~((?:<td[^>]*>~?[\w.]+~?)+)", t); assert len(D) == 8 and len(rows) == 6
     for x, c in rows:
-        for d, (g, v) in zip(D, re.findall(r"<td([^>]*)>~([\d.]+)~", c)): own = 4 * float(x) / d; assert abs(float(v) - (own + .7) / 2) < .0501 and float(v) == X.halfway(own) and bool(g) == (own > 1.3 + 1e-9), (x, d, v)
+        for d, v in zip(D, re.findall(r"<td[^>]*>~?([\w.]+)~?", c), strict=True): own = 4 * float(x) / d; assert v == "again" if own > 1.3 + 1e-9 else abs(float(v) - (own + .7) / 2) < .0501 and float(v) == X.halfway(own), (x, d, v)
     import pypdf; PR = load("push_rule_thin", R + "/docs/next_version/which_ground/push_rule.py"); p3 = pypdf.PdfReader(R + "/docs/next_version/which_ground/SAND_DAY.pdf").pages[2].extract_text()
-    for x in PR.XS: assert f"{float(x):.1f} " + " ".join(PR.push(x, d) for d in PR.DS) in re.sub(r"\s+", " ", p3), x
+    for x in PR.XS: assert f"{float(x):.1f} " + " ".join(PR.box(x, d) for d in PR.DS) in re.sub(r"\s+", " ", p3), x
 
 
 def test_the_garden_order_is_printed_once_and_the_same():
@@ -89,7 +89,8 @@ def test_one_printed_order_in_every_sand_paper():
     O = load("sand_order", R + "/docs/next_version/which_ground/sand_short.py").ORDER; rd = lambda f: open(R + "/" + f, encoding="utf-8").read(); say = lambda i: ", ".join(O[i])
     assert ["".join(x) for x in zip(*[re.findall(r"<b>([LFT])</b> <i>", l) for l in pages.PAGES[11]["body"].split("<tr>") if " pull<td" in l])] == [O[i] for i in range(1, 7)] and sum(O[i].index("L") < O[i].index("F") for i in range(1, 7)) == 3
     assert list(pages.ORD2) == [O[i] for i in range(7, 12)]
-    assert dict((int(a), b) for a, b in re.findall(r'(\d+): "([LFTSC]+)"', re.search(r"ORDER = \{.*?\}", rd("docs/next_version/anchor_tests/results/app.js"))[0])) == O
+    import json; Z = json.loads(rd("docs/next_version/anchor_tests/results/pieces.json"))["sand"]; W = dict(L="locked", F="free", T="turned", S="one scoop", C="cart locked"); assert Z["order"] == [[W[c] for c in O[i]] for i in range(1, 7)] and Z["order2"] == [[W[c] for c in O[i]] for i in range(7, 12)]
+    assert all(f"Round {i}: {say(i)}." in rd("docs/next_version/which_ground/SAND_DAY.md") for i in O)
     import subprocess
     t = subprocess.check_output(["pdftotext", "-layout", R + "/docs/next_version/which_ground/SAND_DAY.pdf", "-"], text=True); L = [re.findall(r"[LFTSC](?:, [LFTSC])+", l) for l in t.splitlines()]; assert [say(i) for i in range(1, 7)] in L and [say(i) for i in range(7, 12)] in L
     for f in ("docs/next_version/which_ground/SAND_DAY.md", "docs/next_version/test_days/SAND_DAY_PLAN.md", "docs/report/paper/CART_PAPER_PROTOCOL.md"): assert not re.search(r"order (?:of the three )?(?:comes )?from (?:a|the) cup|Toss a coin", rd(f).split("## 3")[0]), f

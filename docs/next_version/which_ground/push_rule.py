@@ -11,6 +11,7 @@ def push(x, d):
     """the number for the form, as text with one decimal, a five goes up"""
     n = int((own(x, d) + GUESS) / 2 * 10 + F(1, 2)); return f"{n // 10}.{n % 10}"
 def practise(x, d): return own(x, d) > LIMIT
+def box(x, d): return "again" if practise(x, d) else push(x, d)          # what the papers print: no number where the helper pushes the cart
 if __name__ == "__main__":
     assert push("0.3", "1.5") == "0.8" and own("0.3", "1.5") == F("0.8") and push(0, "1.0") == "0.4" and practise("0.4", "1.2") and not practise("0.3", "1.0")
     print("S - D  " + "".join(f"{d:>7s}" for d in DS)); [print(f"{x:5s}  " + "".join(f"{push(x, d) + ('*' if practise(x, d) else ' '):>7s}" for d in DS)) for x in XS]; print("* = practise again")

@@ -19,7 +19,7 @@
 
 **What decides**
 
-- **Depth decides, not thickness.** 2 cm stick in dry sand: 8 cm deep 0.3 kg, 20 cm deep 2.4, 30 cm deep 6.2 (C).
+- **Depth decides, not thickness.** 2 cm stick in dry sand: 8 cm deep 0.4 kg, 20 cm deep 2.4, 30 cm deep 6.2 (C).
 - **Rope at the ground.** Tied 10 cm higher, about a third is lost (C).
 - **Upright, not leaning.** One pull each in sandy ground: a 30 cm spike held 35 kg upright and 29 kg leaning, pulled at a slant ([a peg seller, 2022](https://groundgrabba.com.au/blogs/news/are-tent-pegs-or-stakes-supposed-to-be-vertical-or-angled-in-the-ground), M).
 - **It works from the first centimetre and does not mind how it lands.** That is its real advantage over the scoop.
@@ -30,6 +30,8 @@
 - The rover needs a winch and a low rope, and it must let the rope out all the way. Our winch stops at about 4 kg.
 - **If the person can stay, the stake is not needed.** Holding the rope is stronger: [never let go of the rope](../next_version/rope_from_the_start/README.md). The stake is only for the time when the person goes away.
 
+**Could the rover set it by itself?** A thin steel peg with a small hammer, on paper: [BY_ITSELF](stake/BY_ITSELF.md).
+
 ## What others measured
 
 | What | Ground | Pull | Source |
@@ -39,7 +41,7 @@
 | Tent peg, thin tube, 23 cm, level, 6 pulls | "sandy" / loamy soil | 11 / 25 kg | [2024](https://backpackinglight.com/how-do-tent-stakes-interact-with-soils-to-create-holding-power/), read earlier by another team of ours |
 | Steel peg 18 cm, 3 mm, straight **up**, middle of 5 | loose topsoil / clay | 9 / 33 kg | [a tent seller, 2023](https://www.seasonstouringproducts.com/news/carport-tent-wind-damage-what-47-anchor-system-failures-taught-us-over-3-years-of-field-returns/). It also says about 6 kg in dry dune sand, without a method. We do not use that one |
 
-**This changed our number.** For the 18 lines in dry sand at 14 to 25 cm, our own formula was too kind: measured is 0.7 of it in the middle (0.3 to 1.9). So the table has 2.4 kg and not 3.4. Two more pages with pulls in dry and wet sand refused us or were gone.
+**This changed our number.** For 24 published lines in dry sand at 14 to 50 cm our own formula was too kind: measured is 0.7 of it in the middle (0.35 to 1.9). So the table has 2.4 kg and not 3.4, and the formula itself was changed ([SOIL_CHECK](../../kedge/soil/SOIL_CHECK.md), part 7). With it 22 of the 24 lie inside our range. Two more pages with pulls in dry and wet sand refused us or were gone.
 
 ## The one pull that would show it: under 5 minutes, no new sheet
 

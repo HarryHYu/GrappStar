@@ -42,6 +42,15 @@
 | Dug bed | 16 / 45 | 31 / 69 | 40 / 82 | **54 / 88** | 71 / 96 |
 | Firm lawn | 5 / 18 | 9 / 21 | 13 / 23 | **20 / 25** | 30 / 33 |
 
+**The test follows the dart as it can be built today: 50 g, flat** (leg out, rope loose, `tricks/how_many_grams.py`). 40 turns by hand, past 2 cm in x of 100 gardens, first / second sum:
+
+| | 50 g, leg | 70 g, rope 1 N | 90 g, both |
+|---|---|---|---|
+| Settled soil, all gardens | 5 / 29 | 8 / 36 | 16 / 43 |
+| Settled soil, only gardens with a yes at 150 g | **17 / 47** | 26 / 58 | 55 / 69 |
+| Dug bed, only with a yes at 150 g | **40 / 73** | 55 / 85 | 71 / 92 |
+| Lawn, only with a yes at 150 g | **18 / 71** | 31 / 76 | 49 / 78 |
+
 So it helps a lot in a dug bed. In settled soil and lawn it stays more no than yes.
 
 **Check it on a table first, 15 minutes, no soil, no motor:** [TABLE_CHECK](TABLE_CHECK.md), with the plastic dart. We expect 95 g on the scale with the leg back and 180 g with the leg out.
@@ -56,7 +65,7 @@ So it helps a lot in a dug bed. In settled soil and lawn it stays more no than y
 6. **Does it slide?** Not by shaking (the drills shake it all the time) and not by heading (it slides straight). The sign is: 4 cm of rope came in, and the tail sank less than 2 degrees. When it drills well, 4 cm of rope mean about 8 degrees. The dart reports the tilt, the rover knows the rope.
 7. It slides: stop the winch, drills go on for 20 s with the leg only. Still nothing: drills off, one new try 10 cm nearer, at most three tries.
 8. Turned by more than 10 degrees to one side: only one drill holds. Stop the rope (GUESSED).
-9. **Leg back at a tilt of 16 degrees** (3 cm in): from there the nose touches the ground again and the leg hangs in the air. Drills off for these 4 s, then on. The leg must be back before "tail is down" can count.
+9. **Leg back when the tail has sunk 5 degrees** since step 3 (on level ground from 21 to 16, 3 cm in): from there the nose touches the ground again and the leg hangs in the air. Drills off for these 4 s, then on. The leg must be back before "tail is down" can count.
 10. Nose up by more than 35 degrees: rope loose at once, drills go on. It sits on its tail.
 
 **Can the winch hold 1 N? Not by feeling.** 1 N changes its current by 0.06 A, and that current jumps by 0.2 to 0.3 A by itself. One step winds in 10 mm, and a tight rope 5 m long needs under 1 mm to go from 0.5 to 1 N. So each step pulls until the dart slides, at 1.0 to 1.7 N. The rope's own weight gives only about 0.1 N (GUESSED 0.6 g for each metre). **As it is built today: rope loose, leg only, 47 g.**

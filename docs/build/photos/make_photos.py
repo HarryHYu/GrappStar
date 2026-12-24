@@ -104,7 +104,8 @@ def sand(seed, V, **ink):
             text, end, *how = v
             if how and how[0] == "fixed": f.fixed(key + " kg", u, how[1], text)
             else: f.put(key + " kg", u, text, how[1] if len(how) > 1 else None, how[0] if how else None)
-            f.T[key + " end"] = dict(value=end, ask=None)          # no words to ring any more: 15 kg is the stop number
+            f.T[key + " end"] = dict(value=end, ask=None)
+            if end == "limit": f.p.write(c[2] + 6, c[3] - 11, "limit", 7)
     return f
 def salt(seed, V=None, drops=None, **ink):
     """V: 16 numbers for the table of the long sheet "Wheel test 1". drops: up to three lines of Y and N for page 9"""

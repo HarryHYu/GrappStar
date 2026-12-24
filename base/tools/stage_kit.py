@@ -464,7 +464,7 @@ def sheet_md(fn, title, blocks):
 
 def sheet(fn, title, blocks):
     """Plain black PDF. blocks: ("h", text) heading, ("p", text), ("n", [texts]) numbered, ("b", [texts]) bullets,
-    ("img", path, width mm[, caption]), ("t", rows, widths) table, ("pb",) page break, ("box", text) framed warning."""
+    ("img", path, width mm[, caption]), ("t", rows, widths[, size of the letters]) table, ("pb",) page break, ("box", text) framed warning."""
     from reportlab.lib import colors
     from reportlab.lib.styles import ParagraphStyle
     from reportlab.lib.units import mm
@@ -505,7 +505,7 @@ def sheet(fn, title, blocks):
                        style=TableStyle([("LEFTPADDING", (0, 0), (-1, -1), 1), ("RIGHTPADDING", (0, 0), (-1, -1), 3), ("VALIGN", (0, 0), (-1, -1), "TOP"), ("NOSPLIT", (0, 0), (-1, -1))]))]
         elif k == "t":
             rows = [[c.replace("**", "").replace("`", "") if isinstance(c, str) else c for c in row] for row in b[1]]     # no marks in cells
-            x = [tbl(rows, b[2], 9.5), Spacer(1, 7)]
+            x = [tbl(rows, b[2], b[3] if len(b) > 3 else 9.5), Spacer(1, 7)]
         elif k == "box":
             x = [Table([[Paragraph(esc(b[1]), st["B"])]], colWidths=[174 * mm], style=TableStyle([("BOX", (0, 0), (-1, -1), 1.2, colors.black),
                  ("LEFTPADDING", (0, 0), (-1, -1), 6), ("BOTTOMPADDING", (0, 0), (-1, -1), 5)])), Spacer(1, 7)]

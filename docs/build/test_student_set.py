@@ -143,7 +143,7 @@ def test_time_and_weight_of_every_plate():
 
 # (what, pattern with the numbers in brackets, how many sheets must say it). All sheets have to say the same.
 SAME = [
-    ("screws of the whole launcher", r"(?:launcher needs|whole launcher[^.]{0,40}?:) (\d\d)(?: screws)?", 2),
+    ("screws of the whole launcher", r"(?:launcher needs|whole launcher[^.]{0,40}?:|launcher with its motor side:) (\d\d)(?: screws)?", 2),
     ("inserts of the launcher", r"(?:Inserts: |57 screws, )(\d\d)(?: for the launcher| inserts)", 2),
     ("free zone, length", r"(\d\d) m long(?:,| and) 10 m wide", 4),
     ("weight on the deck for 1, 2, 3 springs", r"(?:at least|[Ww]eight on the deck:) (\d) ?(?:kg for one spring)?, (\d) ?(?:kg for two)?, (\d) kg for (?:three|1, 2, 3)", 2),
@@ -161,8 +161,8 @@ SAME = [
     ("stick, how thick", r"round (?:wooden )?stick,? (?:best )?(\d\d) mm thick", 2),
     ("jog that frees the drum", r"(?:\"ms\":|forward )(\d{3})(?: ms|\})", 2),
     ("supply board for one drill", r"board,? set to (\d\.\d) V", 2),
-    ("iron for plain plastic", r"[Ii]ron at (?:about )?(\d{3}) C(?: for PLA|, slowly| \(280)", 3),
-    ("iron for black plastic", r"(\d{3}) C for the black p", 3),
+    ("iron for plain plastic", r"[Ii]ron at (?:about )?(\d{3}) (?:° ?)?C(?: for PLA|, slowly| \(280)", 3),
+    ("iron for black plastic", r"(\d{3}) (?:° ?)?C for the black p", 3),
     ("first plate, wood screws", r"(\d\d) wood screws 3 (?:x|mm)", 3),
     ("emergency number", r"[Cc](?:ALL|all) (\d{3})", 2),
 ]
@@ -209,7 +209,7 @@ def test_a_sled_that_hangs_on_the_line():
     """No button helps (simulated, docs/review/attack_launcher/ATTACK_LAUNCHER_2.md, part 1). One adult cuts the line from behind, and only when the dart still lies in it."""
     for f in (MOTOR, CARD_E):
         t = text(f)
-        assert "hard like a guitar string" in t and "It shoots at that moment" in t and "do not cut" in t, f
+        assert "hard like a guitar string" in t and "It shoots at that moment" in t and "do not cut" in t.lower(), f
     for f in (MOTOR, CARD_M):
         assert re.search(r"press no button any more, not `?clear`?, not `?cock`?, not `?fire", text(f)), f
     for f in SHEETS:

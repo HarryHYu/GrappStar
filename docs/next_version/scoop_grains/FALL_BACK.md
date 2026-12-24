@@ -36,6 +36,19 @@ With the hand 15 cm high the picture is the same ([fall_back.txt](fall_back.txt)
 - **Coins further forward:** in the middle of the blade it still falls back (balance point 19 mm behind the nose, line end 5 cm up). Let go with all three bad it holds in 86 / 100 / 56. That is better than at the bar, but there nothing stops the coins from sliding. So the coins stay at the bar.
 - **A helper who holds it** works as well, but then two people are needed.
 
+## The small scoop in salt
+
+It falls back too: balance point 7 mm behind the nose, line end about 3 cm up (5.3 g, no coins). Bitten, of 100 salts, nose 5 mm in ([fall_back_small.txt](fall_back_small.txt)):
+
+| | Held until the thread is tight | Let go for 3 seconds |
+|---|---|---|
+| Loose salt | **100** | 86 |
+| Loose, up to 10 degrees off | **100** | 79 |
+| Salt twice as firm | **100** | **35,** there it rolls onto its side |
+| The same three with 8 g of coins | 100 | 100 |
+
+So in row B of the [ten drops](../which_way/DOES_IT_DIG_IN.md) the hand could decide between print and do not print, not the scoop. The sheet now says: finger on the line end until the scoop moves. Row A, dropped, stays as it is: there it lies as it falls.
+
 ## Not sure
 
 The sum knows only flat sand and an exact pose. It leaves out the finger itself, and a cord that jerks. **It is quick to see for yourself:** set it down, let go, and look whether the line end rises.

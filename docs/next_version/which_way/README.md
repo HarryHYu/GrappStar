@@ -73,6 +73,8 @@ The pull includes 0.45 kg of machine on top. The small winch gives 21 N, the lig
 
 **What do the wheels do while the winch pulls?** That moves the answer most. The test, with the numbers written down before: [WHEELS_WHILE_PULLING.md](WHEELS_WHILE_PULLING.md). **For which job is the dart the best answer of all?** For pulling: none that we found. [WHERE_THE_DART.md](WHERE_THE_DART.md).
 
+**Is the scoop really that good?** Checked by a blind second sum: [scoop_checked](../scoop_checked/README.md). When it digs in, 30 N is fair. Whether it digs in is open. With 30 % less hold only 17 of the 32 are left.
+
 **The whole sum in words:** [RULES.md](RULES.md). A second program, written blind from it, gives the same shares within 1.
 
 *From here on: the first three versions, with their old numbers. The wheel, screw and rover values below are replaced by RULES.md.*

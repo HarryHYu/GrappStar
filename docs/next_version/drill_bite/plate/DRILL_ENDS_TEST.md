@@ -25,14 +25,16 @@ The second file, `DRILL_ENDS_2_real_hub_PLA.3mf` (1.4 hours, 29 g), holds the sa
 4. **One round = every end once.** Draw the order from a cup, new for each round. 5 rounds on **ordinary ground first**, it tells the most. Then 5 in the bed. New spot each time, 10 cm away. Film from the side with a ruler.
 5. Still time? A new form with 300 g, and one with 1 kg. Little time? Leave LIPS out, it is the gamble.
 
-**What we expect:** share of tries that get past 2 cm, in %. From the lowest sum of the drill team to the highest of a second team. They disagree that much, so **your test decides**. All calculated, before any try.
+**What we expect:** in how many of 100 gardens the end gets past 2 cm in 40 turns, first / second team's sum. Worked out again on 24 December with turning tests by others. **All calculated, before any try. Your test decides.**
 
 | End | Ordinary ground 150 g | 300 g | 1 kg | Bed 150 g | 300 g | 1 kg |
 |---|---|---|---|---|---|---|
-| TODAY | 0 to 62 | 0 to 89 | 32 to 100 | 0 to 98 | 8 to 100 | 95 to 100 |
-| THIN | 0 to 80 | 2 to 98 | 83 to 100 | 5 to 100 | 57 to 100 | 100 |
-| LIPS | 0 to 67 | 0 to 96 | 78 to 100 | 2 to 100 | 53 to 100 | 100 |
-| WIRE | 0 to 83 | 2 to 99 | 87 to 100 | 7 to 100 | 60 to 100 | 100 |
+| TODAY | 29 / 50 | 63 / 84 | 96 / 99 | 72 / 93 | 91 / 99 | 100 / 100 |
+| THIN | 47 / 72 | 79 / 95 | 100 / 100 | 84 / 98 | 98 / 99 | 100 / 100 |
+| LIPS | 12 / 34 | 71 / 79 | 100 / 100 | 81 / 89 | 96 / 98 | 100 / 100 |
+| WIRE | 45 / 80 | 79 / 98 | 100 / 100 | 84 / 99 | 98 / 100 | 100 / 100 |
+
+One garden is one soil: expect nearly all 5 tries yes, or nearly all no. **THIN and WIRE should beat TODAY at 150 g in ordinary ground, LIPS should not:** its blunt middle must be pressed in first.
 
 <div class="pb"></div>
 

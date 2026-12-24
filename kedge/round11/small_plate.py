@@ -4,7 +4,8 @@ import os, sys, json, itertools, numpy as np, trimesh, manifold3d as m3
 from multiprocessing import Pool
 H = os.path.dirname(os.path.abspath(__file__)); K = os.path.dirname(H); sys.path.insert(0, K); os.chdir(K)
 from round11 import shapes as S
-OUT = H + "/small"; O9 = K + "/out37"
+NEW = len(sys.argv) > 1 and sys.argv[1].startswith("out") and sys.argv[1] != "out37"           # "out39": the same checks against the new dart itself, nothing written but the report
+O9 = K + "/" + (sys.argv[1] if NEW else "out37"); OUT = O9 + "/key" if NEW else H + "/small"
 def tm(s, n):
     from build123d import export_stl
     f = f"{OUT}/_{n}_{os.getpid()}.stl"; export_stl(s, f, tolerance=.02, angular_tolerance=.15); m = trimesh.load(f, process=True); os.remove(f); m.merge_vertices(); return m
@@ -40,12 +41,12 @@ if __name__ == "__main__":
     bxs, q = S.test_box(); xf = q["xr"] + .8
     key = tm(S.key(), "k"); key.export(OUT + "/_key_dart.stl"); loop = back(m3.Manifold.batch_boolean([mf(tm(s, "l")) for s in S.plug_loop().solids()], m3.OpType.Add)); loop.export(OUT + "/_loop_dart.stl")
     cover = back(part("tail_plate") - mf(tm(S.cover_cut(155, 161), "c"))); cover.export(OUT + "/_cover_dart.stl")
-    P = dict(battery_box=tm(bxs, "b"), soft_bridge=tm(S.bridge(xf), "br"), soft_washer=tm(S.disc(q["tip"] - S.BTN), "d"), camera_dummy=tm(S.lens_dummy(), "du"), on_key=key, tail_cover=cover)
+    P = dict(battery_box=tm(bxs, "b"), soft_bridge=tm(S.bridge(xf), "br"), soft_ring=tm(S.disc(q["tip"] - S.BTN), "d"), camera_dummy=tm(S.lens_dummy(), "du"), on_key=key, tail_cover=cover)
     for n, m in P.items(): assert m.is_watertight and m.body_count == 1, (n, m.is_watertight, m.body_count)
     # ---- in the box: cell, washer, plate, bridge as squeezed, spring
     cell = m3.Manifold.cylinder(36.15, 9.33, 9.33, 96).rotate((0, 90, 0)).translate((q["xs"], 0, S.ZC)) + m3.Manifold.cylinder(.72, 3, 3, 64).rotate((0, 90, 0)).translate((q["xs"] + 36.15, 0, S.ZC))
     xb = xf - (S.BR["leg"] - S.SQ + S.BR["leaf"] + S.BR["ridge"]); plate = m3.Manifold.cylinder(S.PLATE_T, 4.5, 4.5, 64).rotate((0, 90, 0)).translate((xb - S.PLATE_T, 0, S.ZC))
-    brs = mf(tm(S.bridge(xf, S.SQ), "bs")); wash = mf(P["soft_washer"]); B = mf(P["battery_box"]); I = dict(cell=cell, plate=plate, bridge=brs, washer=wash, box=B)
+    brs = mf(tm(S.bridge(xf, S.SQ), "bs")); wash = mf(P["soft_ring"]); B = mf(P["battery_box"]); I = dict(cell=cell, plate=plate, bridge=brs, washer=wash, box=B)
     R["battery box, overlaps mm3 (all 0 wanted)"] = {f"{a} | {b}": vol(I[a], I[b]) for a, b in itertools.combinations(I, 2) if vol(I[a], I[b]) > .01}
     R["least air mm: plate to the cell without its button"] = gap(plate, m3.Manifold.cylinder(36.15, 9.33, 9.33, 96).rotate((0, 90, 0)).translate((q["xs"], 0, S.ZC)))
     R["cell and washer from above, pushed 0.4 to the tail, box only"] = max(vol((cell + wash).translate((.4, 0, float(h))), B) for h in np.arange(0, 22, .5))
@@ -53,7 +54,7 @@ if __name__ == "__main__":
     fr, S2, S3 = part("frame"), sockets(2), sockets(3); ke, lo, co = mf(key), mf(loop), mf(cover); O = dict(cover=co, frame=fr, belly=part("cover_belly"), rope=part("tow_line"), on_socket=S2, charge_socket=S3, plug_and_loop=lo)
     R["key seated: overlap mm3 / least air mm"] = {n: [vol(ke, o), gap(ke, o)] for n, o in O.items()}
     R["key + plug pulled straight out: worst overlap mm3"] = max(vol((ke + lo).translate((float(d), 0, 0)), co + fr + S3 + O["rope"]) for d in np.arange(.25, 14, .25))
-    R["new cover: overlaps with the round 9 dart mm3"] = {n: v for n in ("frame", "cover_belly", "cover_top", "deck", "deck2", "righting_leg", "tow_line") if (v := vol(co, part(n))) > .05}
+    R["tail cover: overlaps with the dart mm3"] = {n: v for n in ("frame", "cover_belly", "cover_top", "deck", "deck2", "righting_leg", "tow_line") if (v := vol(co, part(n))) > .05}
     # ---- dummy in the nose and the body of round 9
     du = mf(P["camera_dummy"]); R["camera dummy: overlap mm3 / least air mm"] = {n: [vol(du, part(n)), gap(du, part(n))] for n in ("nose", "frame")}
     R["camera dummy: can move to the front / to the back mm"] = [next(float(d) for d in np.arange(0, 4, .05) if vol(du.translate((s * float(d), 0, 0)), part("nose") + part("frame")) > .3) for s in (-1, 1)]
@@ -63,12 +64,16 @@ if __name__ == "__main__":
             for k, v in r.items(): a = LA.setdefault(k, [0., 9.]); LA[k] = [max(a[0], v[0]), min(a[1], v[1])]
         R["key + plug against the launcher in all its positions: worst overlap mm3 / least air mm (0.2 = the plug itself, as before)"] = LA
     for (c, t), w in zip(J, W): R[f"wrong socket, {'turned over' if t else 'upright'}, tail cover {'on' if c else 'off'}: stops mm before it is in (4.95 = does not enter at all)"] = w
+    if NEW: P = {}
     # ---- lay them down as they print
     T = trimesh.transformations.rotation_matrix; X, Y = [1, 0, 0], [0, 1, 0]
-    TURN = dict(battery_box=None, soft_bridge=None, soft_washer=T(np.pi / 2, Y), camera_dummy=T(np.pi / 2, Y) @ np.eye(4), on_key=None, tail_cover=T(-np.pi / 2, Y))
+    TURN = dict(battery_box=None, soft_bridge=None, soft_ring=T(np.pi / 2, Y), camera_dummy=T(np.pi / 2, Y) @ np.eye(4), on_key=None, tail_cover=T(-np.pi / 2, Y))
     TURN["camera_dummy"] = T(-np.pi / 2, Y) @ np.diag([1, 1, 1, 1.]); TURN["camera_dummy"] = T(np.pi / 2, Y)
     for n, m in P.items():
         m = m.copy(); 
         if TURN[n] is not None: m.apply_transform(TURN[n])
         m.apply_translation(-m.bounds[0]); m.export(f"{OUT}/{n}.stl"); bed = float(m.area_faces[(m.face_normals[:, 2] < -.999) & (m.triangles_center[:, 2] < .02)].sum()); R.setdefault("pieces: size mm, volume cm3, area on the bed mm2", {})[n] = [m.extents.round(1).tolist(), round(m.volume / 1000, 2), round(bed)]
     json.dump(R, open(OUT + "/checks.json", "w"), indent=1); print(json.dumps(R, indent=1))
+    bad = list(R["battery box, overlaps mm3 (all 0 wanted)"]) + [k for k, v in R["key seated: overlap mm3 / least air mm"].items() if v[0] > .02] + list(R["tail cover: overlaps with the dart mm3"]) + [k for k, v in R["camera dummy: overlap mm3 / least air mm"].items() if v[0] > .02]
+    bad += [k for k, v in R.items() if k.startswith("wrong socket") and v < 4.5] + [k for v in [R[next(k for k in R if "against the launcher" in k)]] for k, q in v.items() if q[0] > .02 or q[1] < .15]
+    print("KEY AND SMALL PIECES", "CLEAN" if not bad else "NOT CLEAN %s" % bad); sys.exit(1 if bad else 0)

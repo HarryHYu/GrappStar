@@ -26,8 +26,28 @@ def test_missing_include_gives_placeholder():
 
 
 def test_dart_printlist_lists_plates():
+    """the dart's files are those of its newest print folder, with the warning that the strong black body waits for the measurements"""
     out = mg.printlist_dart()
-    assert "4_dart_real_black_parts" in out and "3_dart_soft_parts_TPU" in out and ".3mf" in out
+    for must in ("round10_strong_black_parts", "3_dart_soft_parts_TPU", ".3mf", "not yet"):
+        assert must in out, must
+    assert "4_dart_real_black_parts" not in out, "the file of the round before"
+
+
+def test_parts_section_has_no_codes():
+    t = re.search(r"(?ms)^# 3\. .*?(?=^# 4\. )", mg.build_markdown())[0]
+    assert not re.findall(r"\(D\d+\)|\bm2\.5\b|FOLLOWS", t)
+
+
+def test_protocol_has_the_close_tow_numbers_of_the_program():
+    """PROTOCOL.md gives the cap by the length of the line; about 0.3 m of the line lies inside the launcher"""
+    t = open(os.path.join(mg.ROOT, "firmware/base/PROTOCOL.md"), encoding="utf-8").read()
+    p = re.search(r"\*\*Close-tow cap\.\*\*.*?(?=\n- )", t, re.S)[0]
+    m = re.search(r"(\d+) N with `line_m` unknown", p)
+    assert int(m[1]) == round(mg.tow_cap(3, None))
+    pairs = re.findall(r"(\d+) N (?:at|from) ([\d.]+) m\b", p)
+    assert len(pairs) >= 5
+    for n, line in pairs:
+        assert abs(int(n) - mg.tow_cap(3, float(line) - 0.3)) <= 1.0, (n, line)
 
 
 def test_full_build_has_every_section_and_no_em_dash():
@@ -110,3 +130,24 @@ def test_a_table_with_links_stays_on_the_paper(tmp_path):
     width = float(re.search(r'<page width="([\d.]+)"', box)[1])
     x = [(float(a), float(b)) for a, b in re.findall(r'<word xMin="(-?[\d.]+)".*?xMax="(-?[\d.]+)"', box)]
     assert len(x) > 8 and min(a for a, _ in x) > 40 and max(b for _, b in x) < width - 40
+
+
+def _words(md, tmp_path):
+    import subprocess
+    out = str(tmp_path / "t.pdf")
+    mg.build_pdf(md, out=out, doc_title="t")
+    box = subprocess.run(["pdftotext", "-bbox", out, "-"], capture_output=True, text=True).stdout
+    return float(re.search(r'<page width="([\d.]+)"', box)[1]), [(*map(float, q[:4]), q[4]) for q in re.findall(r'<word xMin="(-?[\d.]+)" yMin="(-?[\d.]+)" xMax="(-?[\d.]+)" yMax="(-?[\d.]+)">(.*?)</word>', box)]
+
+
+def test_a_long_command_in_a_table_stays_on_the_paper(tmp_path):
+    cmd = '{"id":1,"cmd":"reel","until":"tension","duty":0.27,"max_n":10,"until_line_m":0.5,"slack_m":1.5}'
+    width, w = _words(f"# T\n\n| Step | Type | You see |\n|---|---|---|\n| 1 | `{cmd}` | the line goes tight and the motor stops |\n", tmp_path)
+    assert min(q[0] for q in w) > 40 and max(q[2] for q in w) < width - 40
+    assert '{"id":1,' in " ".join(q[4] for q in w).replace("&quot;", '"')
+
+
+def test_rows_to_write_in_are_high_enough_for_a_pen(tmp_path):
+    _, w = _words("# T\n\n| Date | Distance |\n|---|---|\n| | |\n| | |\n| | |\n\nafterword\n", tmp_path)
+    y = {q[4]: q[1] for q in w}
+    assert y["afterword"] - y["Distance"] > 3 * 18, y

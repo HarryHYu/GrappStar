@@ -210,7 +210,7 @@ By our sums the shot does little: a wheel hops about 1 cm at most on level groun
 | wheels locked | 31 (18 to 59) | 118 (78 to 206) |
 | wheels turning slowly | 6 (0 to 16) | 29 (0 to 78) |
 
-That is more than for the one measured wheel, because wheels dug in to the axles also push a wall of sand (calculated). The launcher's own mass comes on top. So our sums say [S43]:
+If the two other laboratories fit better, the low ends for locked wheels are 10 and 49 N. The middle is more than for the measured wheels, because wheels dug in to the axles also push a wall of sand (calculated). The launcher's own mass comes on top. So our sums say [S43]:
 
 1. **Turn the wheels slowly, or it does not work.** With locked wheels every machine we have drawn fails in sand.
 2. **The present launcher probably cannot free a small rover from sand.** With its 6 kg on top, rovers of 3, 5 and 10 kg tip first, unless turning wheels need less than 0.25 of the weight. A better anchor does not change that.

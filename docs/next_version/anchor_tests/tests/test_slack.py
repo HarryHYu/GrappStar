@@ -33,5 +33,6 @@ def test_extra_rounds_clash_with_nothing():
 
 
 def test_half_a_page():
-    import pymupdf
-    d = pymupdf.open(os.path.join(H, "ONE_OR_TWO.pdf")); assert len(d) == 1 and max(b[3] for b in d[0].get_text("blocks")) < d[0].rect.height / 2 and all(f"slip {n}" in d[0].get_text() for n in range(201, 215))
+    import subprocess
+    x = subprocess.run(["pdftotext", "-bbox", os.path.join(H, "ONE_OR_TWO.pdf"), "-"], capture_output=True, text=True, check=True).stdout; h = [float(v) for v in re.findall(r'<page [^>]*height="([\d.]+)"', x)]; w = re.findall(r'yMax="([\d.]+)">([^<]*)</word>', x); t = " ".join(v for _, v in w)
+    assert len(h) == 1 and max(float(y) for y, _ in w) < h[0] / 2 and all(f"slip {n}" in t for n in range(201, 215))

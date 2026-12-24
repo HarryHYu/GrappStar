@@ -8,15 +8,15 @@ import sys
 import rough_cut as r
 
 H = os.path.dirname(os.path.abspath(__file__)); PACE, GAP, HEAD = 140 / 60, 0.35, 0.3
-SAY = {"[day]": 3, "[number]": 2, "[your next test]": 3, "[your words]": 6, "[why, 5 words]": 5, "[names]": 5}      # how many words such a gap needs when it is spoken
+SAY = {"[day]": 3, "[what is different]": 5, "[number]": 2, "[your next test]": 3, "[your words]": 6, "[why, 5 words]": 5, "[names]": 5}      # how many words such a gap needs when it is spoken
 LONG = {"1.rover_hero": "Rovers get stuck in soft ground. Nobody can push them.", "1.c_flight2": "Our idea is a small anchor on a rope.", "1.e_drills": "It drills in, a winch pulls. This is simulated.",
         "2.hand": "This is our model, the dart. It is sixteen centimetres long. It is a plain plastic test print from our own printer.",
         "2.k_glass": "This is an animation of the inside: two batteries, a small computer and four motors.",
         "2.leg": "The dart can land on its back. Then this leg turns it over. Here I move it by hand, no motor is running.",
         "2.m_glass_launcher": "This animation shows the launcher. Springs throw the dart, a winch winds in the rope.",
         "2.parts": "These parts are real, filmed on [day]. The rest is still a drawing.",
-        "3.drill150": "Does the drill pull itself in? I push with only one hundred and fifty grams.", "3.drill1kg": "Now the same drill with one kilogram, in a fresh spot.",
-        "3.t1": "With the small push: [number] millimetres. With the big push: [number] millimetres.",
+        "3.drill150": "Does the drill pull itself in? I push with only one hundred and fifty grams.", "3.drill1kg": "Now the same drill [what is different], in a fresh spot.",
+        "3.t1": "With the small push: [number] millimetres. The second way: [number] millimetres.",
         "3.setup": "How much does the soil hold? We pulled [number] shapes. We wrote down our guess before the first pull.",
         "3.pull": "I pull slowly until the ground lets go. The highest number on the scale counts. I film every pull, also the bad ones. This one is from [day].",
         "3.t2": "For the long screw we calculated six point one kilos. We measured [number] kilos, on [day].",
@@ -73,6 +73,7 @@ def main():
     md = ["# What you say in the two films", "", "**The student rewrites this in their own words.** The competitions want the student's own work. This text only shows what fits and what may be said.", "",
           "Speak slowly, about 140 words a minute. Start each sentence at its second. A gap like [day] gets a number or a day from your own form. No number yet? Leave the sentence out.", "",
           "**The last words are yours.** Ask yourself: What do we not know yet? Which test answers it, and what will we see if we are wrong? Only a test you really plan. Your door (YES, HALF or NO) names it: a drill that did not bite is not followed by \"the whole anchor in soil\".", "",
+          "**What is true behind your door.** YES: \"One drill, turned by hand, went in __ of 10 times.\" Not: \"The anchor works.\" HALF: \"It went in here, __ of __ times, and not there, __ of __.\" Always both. Not: \"It goes in\", not: \"It does not go in.\" NO: \"It did not go in, 0 of __ times.\" Not: \"We changed it.\"", "",
           "These seconds are for the rough films. With your clips in it a film can get longer: then take the seconds from SAY_long.txt and SAY_short.txt, they come with every new film.", "",
           "**Only what is proved:** \"calculated\" for a sum, \"simulated\" or \"animation\" for a computer film, \"filmed on [day]\" for your own shot. Is one of these sentences no longer true on the day? Change it: nothing has been fired, no rover was pulled free, the whole dart was never tested in soil.", ""]
     for name, cut, words in (("The long film, {}", r.long_cut(), LONG), ("The short film, {}", r.short_cut(), SHORT)):

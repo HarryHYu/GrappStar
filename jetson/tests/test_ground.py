@@ -131,3 +131,11 @@ def test_a_sound_anchor_is_as_before(make):
     assert m.state == "DONE", m.error
     assert not texts(r, "pull gently") and ("CHECK", "reel", 15.0) in pulls(r)
     assert max(n for s, c, n in pulls(r) if s == "TOW") > 20
+
+
+@pytest.mark.parametrize("note, top", [("", 40.0), ("yes", 40.0), ("2027-01-10 3", 40.0), ("2027-13-01 6", 40.0), ("2027-01-10 4.5", 44.1),
+                                       ("2027-01-10 6", 50.0)])
+def test_one_pull_limit_of_4_kg_unless_the_drills_are_proven(note, top):
+    from grappstar.mission import MissionConfig, pull_ceiling_n
+    assert MissionConfig().drills_proven == ""                       # off as delivered
+    assert pull_ceiling_n(MissionConfig(drills_proven=note)) == top

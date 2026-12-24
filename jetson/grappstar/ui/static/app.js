@@ -27,7 +27,7 @@ const BASE_FIELDS = [["state", "State"], ["launcher", "Launcher"], ["phase", "Sh
 const DART_FIELDS = [["phase", "Phase"], ["seq", "Sequence"], ["rail_V", "Battery V"], ["current_mA", "Current mA"],
   ["armed", "Armed"], ["landed", "Landed"], ["arms_on_stops", "Arms all the way down"], ["ground", "In the ground"],
   ["ground_why", "Why not sure or not in"], ["leg_front", "Leg out first"], ["rest_s", "Motors rest s"],
-  ["restarted_in_flight", "Restarted in flight"], ["event", "Last event"]];
+  ["restarted_in_flight", "Restarted in flight"], ["link_stopped", "Stopped, heard nothing, in"], ["event", "Last event"]];
 // dart keys: 2/@ drive the righting leg (the old kick channel); no foot (the dart refuses 4/$)
 const DART_KEYS = [["1", "pods down"], ["!", "pods up"], ["2", "leg out"], ["@", "leg back"],
   ["3", "drills in"], ["#", "drills out"]];
@@ -245,6 +245,7 @@ function renderConfig(cfg) {
   }
   if (typeof cfg.drag_in === "boolean" && document.activeElement !== $("in-dragin")) $("in-dragin").checked = cfg.drag_in;
   if (cfg.phone_gone && document.activeElement !== $("in-gone")) $("in-gone").value = cfg.phone_gone;
+  $("in-tow").max = cfg.pull_ceiling_n || 40;
   $("cfg-info").textContent = "Now: the line pulls with " + fmt(cfg.pull_max_n) + " N at most (tow limit " + fmt(cfg.tow_limit_n) + " N), the shot lands about " + num(cfg.expected_m, 1) +
     " m out (" + (cfg.range_m ? "measured" : "computed for " + num(cfg.springs, 0) + " springs, not measured yet") + ").";
   const warn = [];

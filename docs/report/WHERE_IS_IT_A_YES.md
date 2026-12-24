@@ -1,6 +1,6 @@
 # Where would it be a yes? A small corner
 
-**On Earth the yes corner is small, and our machine of today is not in it.** It weighs 6.6 kg, and in dry sand its dart holds about 6 N. By our guess that is clearly enough for 0.8 kg in all, so not even for the launcher itself. Its rope also leaves so high up that a 5 kg rover would tip over at about 27 N.
+**On Earth the yes corner is small, and our machine of today is not in it.** It weighs 6.6 kg, and in dry sand its dart holds about 6 N. By our guess that is clearly enough for 0.8 kg in all, so not even for the launcher itself. Its rope also leaves so high up that a 5 kg rover would tip over at about 27 N; with two wooden sticks under it, each with a flat shoe on its end, at about 69 N ([LOW_ROPE.md](../rover/LOW_ROPE.md), C, if the shoes do not sink in). The sticks only stop the tipping, the dart does not hold more with them.
 
 **If** some anchor held 40 N on level loose sand, that would clearly be enough only up to 5 kg if the wheels still turn, and up to about 1.4 kg if they are dead. That is **everything that moves**, launcher included. With the reserve of 1.5 that our other sums ask for: 3.4 kg and 0.9 kg.
 

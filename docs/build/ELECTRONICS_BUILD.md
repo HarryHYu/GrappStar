@@ -14,7 +14,7 @@ two small motors only and **never a battery cell**. The slot in the tail cover i
 Electronics only. The printed parts have their own guides (`base/stages/` for the base, the run sheet in `kedge/pack_v38` for the dart).
 Where a step depends on a printed part, it names the page.
 
-State of the sources (24 Dec 2026): dart firmware v5.1 (`firmware/dart`), dart CAD v37, print round 10 (`kedge/pack_v38`), base spec
+State of the sources (24 Dec 2026): dart firmware v5.2 (`firmware/dart`), dart CAD v37, print round 10 (`kedge/pack_v38`), base spec
 `base/spec/D51.md` with decisions up to D59, base firmware `firmware/base`, Jetson software as in
 `jetson/README.md`. Every pin and voltage here was checked against the firmware source. Section 8 lists every place
 where the documents disagree and which one this guide follows.
@@ -483,7 +483,7 @@ Each step starts POWER OFF (section 2 rule 1). "Check" lines must all pass befor
 - Check: every reading above as stated; INA219 says R100; you know which pad is SLP on each driver.
 
 **D2. Flash the bare XIAO (USB only, nothing soldered to it).** Section 4.7. Click the FPC antenna on first.
-- Check: Serial Monitor shows `KEDGE v5.1 (v37) ready.` (a higher number is fine); `z` finds `0 device(s)`;
+- Check: Serial Monitor shows `KEDGE v5.2 (v37) ready.` (a higher number is fine); `z` finds `0 device(s)`;
   your phone sees the WiFi network `KEDGE`. This proves the XIAO, the cable and the IDE before any soldering. Unplug
   USB.
 
@@ -718,7 +718,7 @@ Upload over USB:
 3. Upload. Wait for "Hard resetting via RTS pin".
    No port, or the upload fails: hold the XIAO's **B** (boot) button, tap **R** (reset), release B, upload again, then
    tap R once.
-4. Tools > Serial Monitor, 115200 baud, "No line ending". Expect `KEDGE v5.1 (v37) ready. 1/! pods down/up  2/@ leg out/back  3/# drills in/out`. Type `z`, Enter: on a wired dart `0x40` and `0x4a` (or `0x4b`).
+4. Tools > Serial Monitor, 115200 baud, "No line ending". Expect `KEDGE v5.2 (v37) ready. 1/! pods down/up  2/@ leg out/back  3/# drills in/out`. Type `z`, Enter: on a wired dart `0x40` and `0x4a` (or `0x4b`).
    Blank monitor: right port, 115200, tap R.
 
 Upload over WiFi (OTA, no need to open anything): USB out, loop plug in, join `KEDGE` (password

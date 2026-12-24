@@ -24,7 +24,7 @@ def check(X):
             elif not build.find(p, q): bad.append(f"{x.get('t')}: {p} does not say: {q}")
     need(not bad, "\n".join(bad))
 
-def shrink(im, size, q=58):
+def shrink(im, size, q=50):
     im = im.convert("RGBA"); w = Image.new("RGBA", im.size, "white"); w.alpha_composite(im); im = w.convert("RGB")
     bb = ImageChops.difference(im, Image.new("RGB", im.size, "white")).point(lambda v: 255 if v > 14 else 0).getbbox()
     if bb: im = im.crop((max(0, bb[0] - 8), max(0, bb[1] - 8), min(im.width, bb[2] + 8), min(im.height, bb[3] + 8)))
@@ -65,7 +65,7 @@ def prints():
             need(re.sub(r"\s", "", t_[1:]) in re.sub(r"\s", "", subprocess.run(["pdftotext", "-raw", f"{R}/{FP}PRINT_THESE_NEXT.pdf", "-"], capture_output=True, text=True).stdout), f"the print page does not know: {t_}")
             why = p["folder"].split("/")[-1].replace("_", " ")
             o.append(dict(id=k, tag=p["tag"], file=p["file"], path=FP + "print_these_next/" + (p["folder"] + "/" if p["folder"] else "") + p["file"], t=t_[0].upper() + t_[1:], say=say, min=p["minutes"], g=round(p["grams"]), pl={"PLA": "normal plastic (PLA)", "TPU": "soft plastic (TPU)"}.get(p["plastic"], "black plastic, dried first"),
-                          wait=why[:1].upper() + why[1:], dir=p["folder"], pic=shrink(Image.open(I[i + 1]), 300, 62)))
+                          wait=why[:1].upper() + why[1:], dir=p["folder"], pic=shrink(Image.open(I[i + 1]), 300, 52)))
     return o
 
 def shapes(f):
@@ -125,7 +125,7 @@ def _page(pictures=True):
     if not pictures: pic = lambda f, size=0: used.setdefault(f, hashlib.sha256(open(f"{R}/{f}", "rb").read()).hexdigest()[:16]) and ["", 1, 1]; shrink = lambda *a, **k: ["", 1, 1]
     try:
         C = facts.CARDS; need({x["id"] for x in [facts.DRILL, *facts.TASKS]} == set(C), "facts.CARDS and the jobs are not the same"); need(all(c.get(k) for c in C.values() for k in ("take", "stop", "put")), "a job without take, stop or put"); need(set(facts.LINE) == set(C), "facts.LINE and the jobs are not the same")
-        check([dict(t=k, src=c["src"]) for k, c in C.items()] + [dict(t="chat", src=facts.CHAT[1]), dict(t="out", src=facts.OUT[1]), dict(t="am", src=facts.AM[1]), dict(t="the one line", src=facts.LINE_SRC), dict(t="cart", src=facts.CART_SRC), dict(t="first", src=facts.FIRST[1]), dict(t="send", src=facts.FIN_SEND[1]), *(dict(t="finished " + k, src=n["src"]) for k, n in facts.FIN.items()), *(dict(t=f"answer {k} {x['t'] if 't' in x else ''}", src=x["src"]) for k, n in facts.ASK.items() for x in [n, *n["a"]]), dict(t="only ribs", src=facts.RIBS["src"]), dict(t="after a no", src=facts.NO["src"]), dict(t="how to print", src=facts.PRINTHOW[1]), dict(t="plans", src=facts.PLANS[1]), dict(t="water", src=facts.WATER[1]), dict(t="no plans", src=facts.NOPLANS[1]), dict(t="kilos", src=facts.KILOS[1]), dict(t="spares", src=facts.SPARES["src"])]); check([facts.DRILL, *facts.DOORS, *facts.TASKS, *facts.NOT_YET, dict(t="outside", src=facts.OUTSIDE)]); old = dart_prints()
+        check([dict(t=k, src=c["src"]) for k, c in C.items()] + [dict(t="chat", src=facts.CHAT[1]), dict(t="out", src=facts.OUT[1]), dict(t="am", src=facts.AM[1]), dict(t="the one line", src=facts.LINE_SRC), dict(t="cart", src=facts.CART_SRC), dict(t="first", src=facts.FIRST[1]), dict(t="late", src=facts.LATE[1]), dict(t="roll", src=facts.ROLL[1]), dict(t="send", src=facts.FIN_SEND[1]), *(dict(t="finished " + k, src=n["src"]) for k, n in facts.FIN.items()), *(dict(t=f"answer {k} {x['t'] if 't' in x else ''}", src=x["src"]) for k, n in facts.ASK.items() for x in [n, *n["a"]]), dict(t="only ribs", src=facts.RIBS["src"]), dict(t="after a no", src=facts.NO["src"]), dict(t="how to print", src=facts.PRINTHOW[1]), dict(t="plans", src=facts.PLANS[1]), dict(t="water", src=facts.WATER[1]), dict(t="no plans", src=facts.NOPLANS[1]), dict(t="kilos", src=facts.KILOS[1]), dict(t="spares", src=facts.SPARES["src"])]); check([facts.DRILL, *facts.DOORS, *facts.TASKS, *facts.NOT_YET, dict(t="outside", src=facts.OUTSIDE)]); old = dart_prints()
         J = json.load(open(H + "/dates.json")); D = J["dates"]; check([dict(t=p["job"], src=[(dict(thin=facts.TH, diamond=facts.OD)[p["paper"]], p["q"])]) for p in J["plan"] if p["paper"]]); need({p["job"] for p in J["plan"]} <= set(C), "dates.json plans a job that is not there"); film = open(f"{R}/docs/report/FILMING_PLAN_2.md", encoding="utf-8").read()
         for d in D: need(not d["paper"] or d["paper"] in film, f"FILMING_PLAN_2.md does not say: {d['paper']}")
         P = prints(); Z = set(subprocess.run(["unzip", "-Z1", f"{R}/{FP}First_week.zip"], capture_output=True, text=True, check=True).stdout.split("\n")); [p.update(first=1) for p in P if any(z.endswith("/" + p["file"]) for z in Z)]; need({c["id"] for c in facts.CART} <= {p["id"] for p in P}, "a print of the sand days is gone from the print list"); need({p["id"] for p in P if "sand" in (p["wait"] or "")} <= {c["id"] for c in facts.CART}, "a new print for the sand days: say in facts.CART when it is due"); [p.update(newest(p)) for p in P if p["id"] in old]; ids = {p["id"] for p in P}; X = []
@@ -135,9 +135,13 @@ def _page(pictures=True):
             l = facts.LINE[x["id"]]; y["stop1"], y["put1"] = l[:2]; y["sheets"] = [[f"Thin folder, page {l[2]}", f"{facts.FOLDER}#page={l[2]}"]] * bool(l[2]) + ([["The page Only Diamond", facts.OD]] if x["id"] == "sand2" else []) + [sheet(x[k]) for k in ("sheet3", "sheet", "sheet2") if x.get(k)]; y["sheets"] = [q for n, q in enumerate(y["sheets"]) if q[1] not in [z[1] for z in y["sheets"][:n]]]
             if x.get("pic"): y["pic"] = pic(x["pic"])
             X.append(y)
-        return dict(drill=X[0], tasks=X[1:], doors=[{**{k: v for k, v in d.items() if k != "src"}, "plan": sheet(d["plan"])} for d in facts.DOORS], first=facts.FIRST[0], chat=facts.CHAT[0], out=facts.OUT[0], am=facts.AM[0], spot=facts.SPOT, pages=dict(pull="docs/next_version/anchor_tests/results/ENTER_PULLS.html", measure="testkit/enter.html"), prints=P, wait=[{k: v for k, v in n.items() if k != "src"} for n in facts.NOT_YET],
+        return dict(drill=X[0], tasks=X[1:], doors=[{**{k: v for k, v in d.items() if k != "src"}, "plan": sheet(d["plan"])} for d in facts.DOORS], first=facts.FIRST[0], late=facts.LATE[0], askplans=facts.ASKPLANS, roll=facts.ROLL[0], chat=facts.CHAT[0], out=facts.OUT[0], am=facts.AM[0], spot=facts.SPOT, pages=dict(pull="docs/next_version/anchor_tests/results/ENTER_PULLS.html", measure="testkit/enter.html"), prints=P, wait=[{k: v for k, v in n.items() if k != "src"} for n in facts.NOT_YET],
                     dates=[{k: v for k, v in d.items() if k != "paper"} for d in D], plan=[{k: v for k, v in p.items() if k in ("job", "days", "way")} for p in J["plan"]], fin={k: {a: b for a, b in n.items() if a != "src"} for k, n in facts.FIN.items()}, send=facts.FIN_SEND[0], ask={k: dict(q=n["q"], look=n["look"], a=[{a: b for a, b in x.items() if a != "src"} for x in n["a"]]) for k, n in facts.ASK.items()}, printhow=facts.PRINTHOW[0], plans=facts.PLANS[0], water=facts.WATER[0], shallow=facts.NOPLANS[0], kilos=facts.KILOS[0], toodry=facts.TOODRY, spares={k: v for k, v in facts.SPARES.items() if k != "src"}, zips=[FP + "First_week.zip", FP + "Print_these_next.zip"], no={k: v for k, v in facts.NO.items() if k != "src"}, ribs={k: v for k, v in facts.RIBS.items() if k != "src"}, cart=facts.CART, news=news(), help=help_(), how="base/print_sets/ready/HOW_TO_OPEN_AND_PRINT.pdf", helppage="docs/build/fix_it/fix_it.html", used=dict(sorted(used.items())))
     finally: pic, shrink = keep
+
+def with_remember(t):
+    """the part for a phone that has forgotten everything: remember.js without its long comments"""
+    need(t.count("/*REMEMBER*/") == 1, "template.html without /*REMEMBER*/"); return t.replace("/*REMEMBER*/", re.sub(r"(?ms)^/\*.*?\*/\n", "", open(H + "/remember.js", encoding="utf-8").read()).strip())
 
 def main():
     base, out = (sys.argv[2].rstrip("/") + "/", sys.argv[3]) if "--base" in sys.argv else ("../../../", H + "/today.html")
@@ -145,7 +149,7 @@ def main():
     if "--help-page" in sys.argv: d["helppage"] = sys.argv[sys.argv.index("--help-page") + 1]   # the help page online: on GitHub a phone shows only its source text
     # on GitHub a phone shows only the source text of a page: without a link the page is named, not linked
     for k in d["pages"]: d["pages"][k] = sys.argv[sys.argv.index(f"--{k}-page") + 1] if f"--{k}-page" in sys.argv else d["pages"][k] if base.startswith("..") else ""
-    t = open(H + "/template.html", encoding="utf-8").read(); need(t.count("/*DATA*/") == 1, "template.html without /*DATA*/")
+    t = with_remember(open(H + "/template.html", encoding="utf-8").read()); need(t.count("/*DATA*/") == 1, "template.html without /*DATA*/")
     note = H + "/../../../scripts/copy_note.html"; need(not os.path.exists(note) or open(note, encoding="utf-8").read().strip() in t, "template.html: take the sentence of scripts/copy_note.html again")
     t = t.replace("/*DATA*/", json.dumps(d, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")); open(out, "w", encoding="utf-8").write(t)
     print(f"{len(d['tasks']) + 1} things to do, {len(d['prints'])} prints, {len(d['wait'])} not yet, {len(d['help']['first'])} faults with {len(d['help']['nodes'])} pages, {len(t.encode()) / 1e6:.2f} MB: {out}"); need(len(t.encode()) < 4e5, "over 0.4 MB")

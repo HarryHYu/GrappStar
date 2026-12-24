@@ -9,7 +9,7 @@
  "W1_300_15": 53,
  "W1_400_3": 30,
  "W1_400_5": 37,
- "W1_400_10": 54,
+ "W1_400_10": 55,
  "W1_400_15": 72,
  "W2_3_0": {
   "tip": 22,
@@ -25,7 +25,7 @@
  },
  "W2_3_20": {
   "tip": 32,
-  "firm": "39*",
+  "firm": "40*",
   "loose sand": "58*",
   "half dug in": "88*"
  },
@@ -39,24 +39,24 @@
   "tip": 33,
   "firm": "30",
   "loose sand": "53*",
-  "half dug in": "90*"
+  "half dug in": "91*"
  },
  "W2_5_20": {
-  "tip": 38,
+  "tip": 39,
   "firm": "48*",
   "loose sand": "71*",
-  "half dug in": "107*"
+  "half dug in": "108*"
  },
  "W2_10_0": {
   "tip": 40,
   "firm": "16",
-  "loose sand": "49*",
-  "half dug in": "103*"
+  "loose sand": "50*",
+  "half dug in": "104*"
  },
  "W2_10_10": {
   "tip": 48,
   "firm": "44",
-  "loose sand": "77*",
+  "loose sand": "78*",
   "half dug in": "132*"
  },
  "W2_10_20": {

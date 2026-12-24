@@ -11,6 +11,8 @@
 | `news.json` | "New since you were here", by hand: date, one sentence, a sheet. At most the three newest are shown, nothing on the first visit, gone after "Seen" |
 | `make.py` | reads names, minutes, grams and pictures of the prints from `print_these_next`, sheet numbers from `docs/student`, short answers from `docs/build/fix_it` |
 | `template.html` | the page itself |
+| `remember.js` | what the page does when the phone has forgotten everything; `make.py` puts it in |
+| `lose_test.js` | tab closed, site data gone, two tabs, inside another page, newer page, two phones, a code in pieces |
 | `test_today_page.py` | fails when a fact, a print, a sheet number, a picture or the help page is newer than the page |
 | `test_page.js` | the page in a browser: 390 and 320 px, dark and light, contrast, ticks, dates, every answer of the short help |
 
@@ -89,3 +91,17 @@ A new fresh reader (a program) opened the page 20 times. Nothing outside was off
 
 A fresh reader (a program) who reads two lines, "don't wanna measure", is away for two days and has a parent only at weekends. After the choice Conrad was named only in the closed list of dates. Worst finds: four lazy "Yes" gave "It went in", because an honest "I did not measure" was missing; the page had ticked the safety page by itself; on 13 January "10 to 20 minutes" said "look for screws". Now: "I did not measure that" and "Not sent yet" are answers, no tick that nobody made, **what counts today stands above the question for the time** (on the day of handing in: "TODAY, nothing else counts"), two or more days away are said once without blame, the depth without cable plans stands in the red line, "Another job" stays in view, the film card begins with "Say only what you did and measured". Not walked again. A false "Yes" is still possible: the photo of page 4 is the only check.
 
+
+### One big line first, and a start after New Year (24 December, night)
+
+**First screen.** Old: four things in one box above the question Conrad or Diamond. New: one big line with one button, the rest behind "Then". Both were photographed at 390 x 760. Kept: the new one, because the only job that nobody can make up for later (the plans take days) can be read alone. The order: the cable request, the print (after 7 pm print 02), the mail to Conrad, then what counts today. The next one comes when the button is tapped.
+
+**Late start.** Only Diamond, opened on 31 December or later, nothing done: the page says that starting late is fine, what the film needs (drill test, dart, film) and what falls away (sand, scoop, small red screw, second garden morning, all prints but 01a). The garden stays until 10 January if the plans come. "Show me everything" and the way back are there. `LATE` in `facts.py`.
+
+**Two fresh readers** (programs, no people), 14 openings each: an impatient one from 24 December, and one who opened it first on 2 January with nothing done. The late one knew the first job after one tap (80 to 90 seconds of reading) and had by 13 January a drill result, the dart and garden numbers: an honest film is possible, not proved. The impatient one had a film without numbers. Their worst finds, all repaired: "the garden falls away" after a garden morning that was done; the plans were asked for only behind the time buttons; "STOP: Only 5 cm deep. Push 1 kg" read as "push"; the empty lines of the drill stood before the film until 12 January; the dart did not say glasses; the print of yesterday came as new; "Diamond ends in 2 days" where the hand-in is today.
+
+**The late start once more, after the repairs** (a fresh program): an honest entry came out, handed in on 12 January, with the drill numbers, the dart and the garden kilos. It still found: no word on the phone what the five shots are (now listed), "films you already have" when there are none, the drill offered again although only "Sent" was not tapped, the big line below the text about the late start (now on top). These last repairs were not walked. Open: the page does not name the place where Diamond is handed in, because no paper here does.
+
+### When the phone has forgotten everything (24 December, night)
+
+Inside another page (the Claude app, a chat) an iPhone throws the ticks away when the app is closed; tried with WebKitGTK, not on an iPhone. A forgotten page looked like the first day: it offered print 01a and the drill test again and asked for the request a second time. Now, from 25 December: **no tick at all here? Then one question first, "What is done already?"**, and nothing else is offered before the answer. Three ways: nothing yet; a list, the last days first (a tick takes along what it needs: the second garden morning also ticks the first, its print and the cable plans); **the code**, one line with all ticks that a person can read too: `TODAY PAGE 2026-12-29: way both; drill half hand; done adult plans; printed ...; end e6u`. The last three signs show if a piece is missing. The answer of the drill test asks to be copied until it is. Two phones: the ticks are put together, two different answers of the drill test are asked. Not kept: which news was seen, the half pages of the help. No student has tried it.

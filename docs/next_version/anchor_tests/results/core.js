@@ -28,20 +28,21 @@ function splitCsv(text) {
     else if (x === '"' && c === "") q = true; else if (x === ",") { row.push(c); c = ""; } else if (x === "\n") { row.push(c); rows.push(row); row = []; c = ""; } else c += x; }
   if (c !== "" || row.length) { row.push(c); rows.push(row); } return rows;
 }
-const number = s => /^\d*[.,]?\d+$|^\d+[.,]$/.test(s) ? parseFloat(s.replace(",", ".")) : NaN;
+const LIM = SET.limits, within = (k, v) => v >= LIM[k][0] && v <= LIM[k][1], between = k => `${LIM[k][0]} and ${LIM[k][1]}`;      // what is possible at all: ../limits.json, the same for paper, phone and laptop
+const number = s => /^\+?\d*[.,]?\d+$|^\+?\d+[.,]$/.test(s) ? parseFloat(s.replace(",", ".")) : NaN;
 // one pull as typed (all texts) -> what is wrong with it, or null. before = the pulls that stand above it
 function wrong(r, before) {
   if (!(r.soil in SOILS)) return `soil '${r.soil}' is not one of: ${Object.keys(SOILS).join(", ")}`;
   if (!(r.piece in ALL)) return `piece '${r.piece}' is not one of: ${Object.keys(PIECES).join(", ")}`;
   if (!ENDS.includes(r.end)) return `end '${r.end}' is not one of: ${ENDS.join(", ")}`;
   const v = {};
-  for (const [k, c] of [["first", "kg_first_5cm"], ["late", "kg_60_to_120cm"]]) { v[k] = r[c] ? number(r[c]) : null; if (Number.isNaN(v[k])) return `'${r[c]}' is not a number`; if (v[k] !== null && !(v[k] >= 0 && v[k] <= 20)) return "kg must be between 0 and 20"; }
+  for (const [k, c] of [["first", "kg_first_5cm"], ["late", "kg_60_to_120cm"]]) { v[k] = r[c] ? number(r[c]) : null; if (Number.isNaN(v[k])) return `'${r[c]}' is not a number`; if (v[k] !== null && !within("garden_kg", v[k])) return "kg must be between " + between("garden_kg"); }
   if (good(r)) {
     if (v.first === null) return "the number for the first 5 cm is missing";
     if (!late(r.piece) && v.first === 0) return "kg must be over 0";
     if (late(r.piece) && v.late === null) { if (r.end === "limit") v.late = v.first; else return "a plough needs the number for 60 to 120 cm (0 if it came out before)"; }
   }
-  if (!/^[+-]?\d+$/.test(r.round)) return "the round must be a whole number";
+  if (!/^\d+$/.test(r.round)) return "the round must be a whole number"; if (!within("round", +r.round)) return "the round must be between " + between("round");
   const rnd = parseInt(r.round, 10); if (good(r) && before.some(p => p.round === rnd && p.soil === r.soil && p.piece === r.piece && good(p))) return `${r.piece} is there twice in round ${rnd}`;
   r.ok = {round: rnd, soil: r.soil, piece: r.piece, kg: late(r.piece) ? v.late : v.first, first: v.first, late: v.late, end: r.end, note: r.note}; return null;
 }
@@ -178,4 +179,4 @@ function svg(M, size) {
   if (M.invented) o.push(`<text x="${W / 2}" y="${(y0 + y1) / 2}" font-size="${F * 3.4}" fill="#8c1d18" fill-opacity=".2" font-weight="700" text-anchor="middle" transform="rotate(-18 ${W / 2} ${(y0 + y1) / 2})">INVENTED</text>`);
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" font-family="Arial, Liberation Sans, sans-serif" role="img" aria-label="${esc(M.line)}">${o.join("")}</svg>`;
 }
-if (typeof module !== "undefined") module.exports = {read, writeCsv, report, model, compare, svg, wrong, wholeRounds, roundsWords, early, upLine, soilsOf, f2, PAIRS, axisEnd, ticks};
+if (typeof module !== "undefined") module.exports = {number, within, between, LIM, good, ENDS, read, writeCsv, report, model, compare, svg, wrong, wholeRounds, roundsWords, early, upLine, soilsOf, f2, PAIRS, axisEnd, ticks};

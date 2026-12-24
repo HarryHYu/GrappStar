@@ -3,6 +3,7 @@ Every sentence follows a rule that stands on the test's own sheet. RULES holds t
 Tests without a box on a phone page have a table in paper/, to copy and fill in: drill.csv, first_hour.csv, drops.csv, scoop_pulls.csv, wheel.csv."""
 import csv, os, re, statistics as st, sys
 H = os.path.dirname(os.path.abspath(__file__)); N = os.path.abspath(os.path.join(H, "..", "..")); REPO = os.path.abspath(os.path.join(N, "..", ".."))
+sys.path.append(os.path.dirname(H)); import number_limits as limits          # what is possible at all: ../limits.json, the same for paper, phone and laptop
 BITE, YES, HALF, NO, HOUR, SET, TABLE, WHEEL, WHEELMD, SCOOP, SAND, WINCH = "docs/next_version/drill_bite/BITE_TEST.md", *(f"docs/report/after_the_drill_test/PLAN_{x}.md" for x in ("YES", "HALF", "NO")), "docs/next_version/set_before/machine/FIRST_HOUR.md", "docs/next_version/set_before/TEST_SHEET.md", "docs/next_version/table_test/TABLE_TEST_SHEET.pdf", "docs/next_version/wheel_test/WHEEL_TEST_SHEET.pdf", "docs/next_version/wheel_test/WHEEL_TEST.md", "docs/next_version/one_scoop/TEST_SHEET.pdf", "docs/next_version/which_ground/SAND_DAY.md", "docs/next_version/winch_rescue/WINCH_RESCUE.pdf"
 RIBS, DIGS = "docs/next_version/wheels_first/rib_ring/RIB_RING.pdf", "docs/next_version/which_way/DOES_IT_DIG_IN.md"
 RULES = dict(
@@ -196,11 +197,12 @@ def kind(text):
 def table(text):
     """(kind, rows, what was left out). A line with a wrong word stops the reading of that line only, and is named"""
     k = kind(text); L = [(i, x) for i, x in enumerate(text.replace("\ufeff", "").splitlines(), 1) if x.strip() and not x.startswith("#")]; d = max(",;\t", key=L[0][1].count); head = [x.strip().lower() for x in next(csv.reader([L[0][1]], delimiter=d))]; out, said = [], []
-    def num(r, c, empty=False, lo=0, hi=1e9):
-        t = r.get(c, "").strip().rstrip("+").replace(",", ".")
+    def num(r, c, empty=False, lo=0, hi=1e9, key=None):
+        t = r.get(c, "").strip().rstrip("+"); v = limits.number(t)
         if not t and empty: return None
-        try: v = float(t)
-        except ValueError: raise Bad(f"{c}: \"{r.get(c, '')}\" is not a number")
+        if not t: raise Bad(f"{c}: \"\" is not a number")
+        if key and (w := limits.why(key, t)): raise Bad(f"{c}: {w}")
+        if v is None: raise Bad(f"{c}: \"{r.get(c, '')}\" is not a number")
         if not lo <= v <= hi: raise Bad(f"{c}: {t} cannot be")
         return v
     def word(r, c, *w):
@@ -215,22 +217,22 @@ def table(text):
             if len(c) > len(head) and any(c[len(head):]): raise Bad("too many commas, perhaps a comma as decimal point. Write points")
             if "left out" in note or (k == "drill" and "stone" in note): said.append(f"Line {i}: left out, as the note says ({r['note']})."); continue      # the drill sheet: "Stone hit? Do that try again."
             if k == "drill":
-                q = dict(ground=word(r, "ground", "ordinary", "bed"), push_g=num(r, "push_g"), lean_deg=num(r, "lean_deg", hi=90), way=word(r, "way", "right", "wrong", ""), part=word(r, "part", "first", "repeat", "") or "first", going=word(r, "going", "yes", "no", ""), wet={"wet": "soaked"}.get(r.get("wet", "").strip().lower(), "") or word(r, "wet", "dry", "moist", "soaked", "watered", ""))
-                if q["push_g"] not in (50, 70, 90, 150, 300, 1000) or q["lean_deg"] not in (20, 45): raise Bad("the push is 50, 70, 90, 150, 300 or 1000 g, the drill leans 45 or 20 degrees")
-                q.update({m: v for m in ("mm10", "mm20", "mm40") for v in [num(r, m, True, hi=110)] if v is not None}); m = [q[a] for a in ("mm10", "mm20", "mm40") if a in q]
+                q = dict(ground=word(r, "ground", "ordinary", "bed"), push_g=num(r, "push_g", key="drill_push_g"), lean_deg=num(r, "lean_deg", key="drill_lean"), way=word(r, "way", "right", "wrong", ""), part=word(r, "part", "first", "repeat", "") or "first", going=word(r, "going", "yes", "no", ""), wet={"wet": "soaked"}.get(r.get("wet", "").strip().lower(), "") or word(r, "wet", "dry", "moist", "soaked", "watered", ""))
+                if q["push_g"] not in (50, 70, 90, 150, 300, 1000) or q["lean_deg"] not in (20, 45): said.append(f"Line {i}: {q['push_g']:g} g at {q['lean_deg']:g} degrees is not a line of the sheet (50, 70, 90, 150, 300 or 1000 g, 45 or 20 degrees). It is kept, but no door uses it.")
+                q.update({m: v for m in ("mm10", "mm20", "mm40") for v in [num(r, m, True, key="drill_mm")] if v is not None}); m = [q[a] for a in ("mm10", "mm20", "mm40") if a in q]
                 if not m or m != sorted(m): raise Bad("the depths are missing, or it got less deep")
                 if max(m) > 20 and not q["going"]: raise Bad("past 2 cm, but it does not say if it was still going")
             elif k == "first_hour":
-                p = num(r, "press_kg"); q = {"press_g": round(p * 1000), "hole": word(r, "hole", "yes", "no", "") == "yes", "depth_cm": num(r, "depth_cm", True, hi=11), "turning_g": num(r, "turning_g", True), "line": word(r, "line", "loose", "wound", ""), "key": word(r, "key", "off", "stuck", ""), "peak_kg": num(r, "peak_kg", hi=20)}
-                if (q["press_g"], q["hole"]) not in ((600, False), (900, False), (1500, False), (900, True)): raise Bad("pressed with 0.6, 0.9 or 1.5 kg, and the hole only with 0.9")
+                p = num(r, "press_kg", key="hour_push_kg"); q = {"press_g": round(p * 1000), "hole": word(r, "hole", "yes", "no", "") == "yes", "depth_cm": num(r, "depth_cm", True, key="hour_depth_cm"), "turning_g": num(r, "turning_g", True, key="hour_turn_g"), "line": word(r, "line", "loose", "wound", ""), "key": word(r, "key", "off", "stuck", ""), "peak_kg": num(r, "peak_kg", key="hour_kg")}
+                if (q["press_g"], q["hole"]) not in ((600, False), (900, False), (1500, False), (900, True)): said.append(f"Line {i}: {p:g} kg{' with the hole' if q['hole'] else ''} is not a line of the sheet (0.6, 0.9 or 1.5 kg, and the hole only with 0.9). It is kept, but no rule uses it.")
             elif k == "drops": q = dict(yes=word(r, "nose_down", "yes", "no") == "yes")
             elif k == "scoop_pulls":
-                e = word(r, "end", "out", "limit", "broke", "stone"); q = dict(end=e, late=None if e in ("broke", "stone") else num(r, "dry_sand_kg_60_to_120cm", hi=20))
+                e = word(r, "end", "out", "limit", "broke", "stone"); q = dict(end=e, late=None if e in ("broke", "stone") else num(r, "dry_sand_kg_60_to_120cm", key="scoop_kg"))
                 if q["late"] is None: said.append(f"Line {i}: left out, {'something broke' if e == 'broke' else 'a stone'}."); continue
             else:
-                w = word(r, "where", "table", "outside"); lim = w == "table" and any("over" in r.get(a, "").lower() for a in ("blocked", "turning"))
+                w = word(r, "where", "table", "outside"); key = "wheel_cup_g" if w == "table" else "sand_kg"; lim = w == "table" and any("over" in r.get(a, "").lower() for a in ("blocked", "turning"))
                 if lim: said.append(f"Line {i}: over 650 g in one of the two. The round is left out of the division, please tell the chat."); continue
-                q = dict(where=w, blocked=num(r, "blocked"), turning=num(r, "turning", lo=.001), weight=num(r, "cart_weight", True, lo=.1) or (240 if w == "table" else None))
+                q = dict(where=w, blocked=num(r, "blocked", key=key), turning=num(r, "turning", lo=.001, key=key), weight=num(r, "cart_weight", True, lo=.1) or (240 if w == "table" else None))
                 if q["weight"] is None: raise Bad("outside the weight of the cart with its load is needed")
             out.append(q)
         except Bad as e: said.append(f"Line {i}: {e}. Left out.")

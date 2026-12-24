@@ -10,7 +10,7 @@ from mission import DATA
 NEAR = 1105.0                                                   # mm: the launcher stands this much nearer than in the mission data (range 4.83 m with the newest springs, base/out/d51/physics)
 GZ = -173.0                                                     # the ground in the base's frame (mm)
 SHOTS = {}
-EV = dict(hero=0.9, hero_tall=0.9, drills=0.9, launcher=0.5, launcher_motor=0.5, winch=0.5, flight=0.6, dart_exploded=0.05, dart_cut=0.35, dart_cutout=0.2, launcher_cutout=0.1, rover_hero=0.6, rover_shot=0.6, drill_macro=0.8, launcher_night=0.3, garden_pull=0.45)      # exposure in stops
+EV = dict(hero=0.9, hero_tall=0.9, drills=0.9, launcher=0.5, launcher_motor=0.5, winch=0.5, flight=0.6, dart_exploded=0.05, dart_cut=0.35, dart_cutout=0.2, launcher_cutout=0.1, rover_hero=0.6, rover_shot=0.6, drill_macro=0.8, launcher_night=0.3, garden_pull=0.45, garden_pull_tall=0.45)      # exposure in stops
 OPT = {}
 
 
@@ -346,13 +346,25 @@ def twig(x, y, seed):
     m = G.plain("bark", "#5a4330", 0.85, 0.2, tex=8.0, bev=0.0); D.obj("twig", D.mesh("twig", v * D.MM, f, m, smooth=50), "BASE"); D.obj("twig", D.mesh("twig", v2 * D.MM, f2, m, smooth=50), "BASE")
 
 
+def slip_with_pencil(at, yaw):
+    """a slip of paper, one corner bent up, a pencil lying on its flat part"""
+    u, v = np.meshgrid(np.linspace(-32, 32, 49), np.linspace(-22, 22, 33)); z = 0.5 + 9.0 * np.clip((u / 32 + v / 22 - 0.55) / 1.45, 0, 1) ** 1.6 + 0.35 * np.sin(u / 19 + 1) ** 2 * np.clip(v / 22, 0, 1)
+    V = np.c_[u.ravel(), v.ravel(), z.ravel()]; i = (np.arange(32)[:, None] * 49 + np.arange(48)[None]).ravel(); F = [[a, a + 1, a + 50, a + 49] for a in i]
+    paper = G.plain("paper", (0.50, 0.46, 0.36, 1), 0.85, 0.15, tex=6.0, bev=0.0); objs = [D.obj("slip", D.mesh("slip", V * D.MM, F, paper, smooth=60), "BASE")]
+    a, b = np.array([-27.0, -4.0, 4.2]), np.array([22.0, -15.0, 4.2]); d = (b - a) / np.linalg.norm(b - a)          # six sides, 3.7 to a corner: it lies on a flat
+    v_, f_ = D.tube(np.array([a, (a + b) / 2, b]), 3.9, 6); lac = G.plain("lacquer", "#c89b12", 0.28, 0.5, coat=0.5); objs.append(D.obj("pencil", D.mesh("pencil", v_ * D.MM, f_, lac, smooth=0), "BASE"))
+    k = D.Build(); k.cyl(tuple(b), tuple(b + d * 9), 3.5, G.plain("cedar", "#c9966a", 0.7, tex=3.0), r2=1.1); k.cyl(tuple(b + d * 9), tuple(b + d * 12), 1.1, G.plain("graphite", (0.03, 0.03, 0.033, 1), 0.35, metal_=0.6), r2=0.15); k.cyl(tuple(a - d * 0.3), tuple(a + d * 0.3), 3.5, G.plain("cedar", "#c9966a", 0.7, tex=3.0)); k.cyl(tuple(a - d * 0.45), tuple(a + d * 0.1), 1.1, G.plain("graphite", (0.03, 0.03, 0.033, 1), 0.35, metal_=0.6)); objs.append(k.make("pencil_tip", "BASE"))
+    for q in objs: q.matrix_world = Matrix.Translation(at) @ Matrix.Rotation(yaw, 4, "Z")
+
+
 @shot
 def garden_pull():
     """the first real test, set up: one screw in settled soil, the cord level to a luggage scale on a board; two more pieces behind at their twigs. All mm."""
+    tall = bool(OPT.get("tall")); p1, p2 = ((0.735, 0.060), (0.800, -0.062)) if tall else ((0.150, 0.215), (0.345, 0.205))
     BT, HZ = 8.0, 10.8; CZ = 5.0; kx, hx = 13.0, 276.0                                    # board top, height of the hook's wire, of the cord at the screw; knots
     cz = lambda x: CZ + (HZ - CZ) * np.clip((np.asarray(x, float) - kx) / (hx - kx), 0, 1)
     blue = G.pla("pla_blue", "#2f5f9e", 0.42); stl_piece("long_screw", blue, 0, 0, o("yaw", 0.5))
-    sticks = (("thick_stick", blue, (0.150, 0.215), 0.2), ("middle_stick", G.pla("pla_grey", "#73767b", 0.42), (0.345, 0.205), -0.4))
+    sticks = (("thick_stick", blue, p1, 0.2), ("middle_stick", G.pla("pla_grey", "#73767b", 0.42), p2, -0.4))
     for k, (nm, m, (x, y), yaw) in enumerate(sticks): stl_piece(nm, m, x, y, yaw); twig(x - 0.040, y + 0.012, 31 + k)
     cap = D.Build()                                                                             # the names and stop numbers in the heads are covered: a number would be read as a result
     for x, y, rad, m in ((0, 0, 11.4, blue), (sticks[0][2][0] * 1000, sticks[0][2][1] * 1000, 10.9, blue), (sticks[1][2][0] * 1000, sticks[1][2][1] * 1000, 8.4, sticks[1][1])): cap.cyl((x, y, 20.7), (x, y, 21.53), rad, m, seg=96)
@@ -384,15 +396,23 @@ def garden_pull():
     tape = G.plain("tape", "#b8a47e", 0.28, coat=0.4, tex=2.0)
     for x in (303, 590): r.box((x, ry0 - 5, BT + 1.29), (x + 19, ry1 + 5, BT + 1.5), tape, 0.05, 1); r.box((x, ry0 - 5, BT), (x + 19, ry0 - 0.05, BT + 0.25), tape, 0.05, 1); r.box((x, ry1 + 0.05, BT), (x + 19, ry1 + 5, BT + 0.25), tape, 0.05, 1)
     r.make("ruler", "BASE")
-    pa = D.Build(); pa.box((-30, -21, 0.0), (30, 21, 0.4), G.plain("paper", (0.78, 0.76, 0.70, 1), 0.75, 0.2, tex=3.0, bev=0.0), 0.05, 1); slip = pa.make("slip", "BASE"); slip.location = (0.262, -0.108, 0.0009); slip.rotation_euler = (0, 0, 0.28)
+    sx, sy = (0.222, -0.068) if tall else (0.262, -0.108)
+    slip_with_pencil((sx, sy, 0.0014 if tall else 0.0004), 0.28)
     towel(108.0, 182.0, 78.0, cz)
     # ground, loose soil, grass, morning sun
-    f = Settled(11, near=(0.42, 0.36), step=0.0011, rough=0.9); f.work = [(-0.035, 0.30, -0.02, 0.02, 0.12), (-0.02, 0.02, -0.025, 0.025, 0.04), (0.095, 0.195, -0.085, 0.085, 0.08), (0.25, 0.65, -0.065, 0.06, 0.1), (0.22, 0.31, -0.14, -0.08, 0.02), (0.13, 0.17, 0.20, 0.23, 0.1), (0.325, 0.365, 0.19, 0.22, 0.1)]; f.build()
-    clear = [(-0.02, 0.29, -0.012, 0.012), (0.095, 0.195, -0.088, 0.088), (0.245, 0.66, -0.066, 0.06), (0.222, 0.302, -0.14, -0.076)] + [(x - 0.016, x + 0.016, y - 0.016, y + 0.016) for _, _, (x, y), _ in sticks]
+    f = Settled(11, near=(1.0 if tall else 0.42, 0.36), step=0.0011, rough=0.9); f.work = [(-0.035, 0.30, -0.02, 0.02, 0.12), (-0.02, 0.02, -0.025, 0.025, 0.04), (0.095, 0.195, -0.085, 0.085, 0.08), (0.25, 0.65, -0.065, 0.06, 0.1), (sx - 0.04, sx + 0.045, sy - 0.032, sy + 0.028, 0.02)] + [(x - 0.02, x + 0.02, y - 0.015, y + 0.015, 0.1) for x, y in (p1, p2)]; f.build()
+    clear = [(-0.02, 0.29, -0.012, 0.012), (0.095, 0.195, -0.088, 0.088), (0.245, 0.66, -0.066, 0.06), (sx - 0.04, sx + 0.04, sy - 0.032, sy + 0.032)] + [(x - 0.016, x + 0.016, y - 0.016, y + 0.016) for _, _, (x, y), _ in sticks]
     f.crumbs(int(o("crumbs", 60000)), R=0.75, smin=0.0006, smax=0.0050, clear=clear, stones=420, straws=380)
-    def tufts(x, y): n_ = f._s(f.a2, x * 7, y * 7, 0.02); d = np.maximum(y - 0.30, x - 0.75); return np.clip(d / 0.12 + 0.35 * n_, 0, 1) * 0.9
+    def tufts(x, y): n_ = f._s(f.a2, x * 7, y * 7, 0.02); d = np.maximum(np.abs(y) - 0.30, x - (0.82 if tall else 0.75)); return np.clip(d / 0.12 + 0.35 * n_, 0, 1) * 0.9
     f.grass(2600, (-0.9, 1.7, -0.3, 1.5), tufts, 0.040, 30, 21, "grass_near"); f.grass(11000, (-6, 6, -6, 6), lambda x, y: (np.hypot(x, y) > 1.5) * 0.85, 0.055, 26, 22, "grass_mid", 0.7, 1.4, 0.03, 0.0024); E.far_grass(13.0); E.horizon(h=8.5)
-    E.sun_sky(o("az", 215.0), o("el", 21.0), o("sun", 4.2), o("sky", 1.1)); E.camera(o("cam", (-0.135, -0.355, 0.215)), o("tgt", (0.190, 0.012, 0.0)), o("lens", 40.0), o("f", 7.0), focus=o("focus", (0.08, 0.0, 0.012)))
+    E.sun_sky(o("az", 215.0), o("el", 21.0), o("sun", 4.2), o("sky", 1.1)); cam, tgt, lens = ((-0.215, -0.105, 0.185), (0.205, -0.006, 0.0), 45.0) if tall else ((-0.135, -0.355, 0.215), (0.190, 0.012, 0.0), 40.0)
+    E.camera(o("cam", cam), o("tgt", tgt), o("lens", lens), o("f", 22.0 if tall else 16.0), focus=o("focus", (0.195 if tall else 0.230, -0.004, 0.012)))
+
+
+@shot
+def garden_pull_tall():
+    """the same set up, upright: the screw in front, the cord running back to the scale"""
+    OPT["tall"] = "1"; garden_pull()
 
 
 def main():

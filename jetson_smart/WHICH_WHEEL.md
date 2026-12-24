@@ -49,6 +49,6 @@
 |---|---|---|---|---|
 | Our guess, cup in g | 2 | 6 | 10 | **12** |
 
-Three rounds, order from a hat. **We are wrong if** two wheels side by side don't pull clearly more than one, or if tape pulls as much as matches. The narrow wheels are `docs/next_version/test_cart/cart_2_wheels_PLA.3mf`: with 3 kg that cart should be hard to pull in loose sand even with free wheels.
+**The page for it, with form and pass rule: `WHEEL_CHECK.pdf`.** What a big wheel would weigh and cost: `BIG_WHEEL.md`. The narrow wheels are `docs/next_version/test_cart/cart_2_wheels_PLA.3mf`: with 3 kg that cart should be hard to pull in loose sand even with free wheels.
 
 Again: `python3 -m smart_rover.sim.which_wheel`, results in `results/which_wheel.json`.

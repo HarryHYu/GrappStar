@@ -52,7 +52,7 @@ def words():
         lead="First: one printed drill in the garden, 20 minutes, by hand. Then start a print.",
         lead2=f"First read sheet 3, the safety card, and sign sheet 4. No battery, no springs, no soldering. **The launcher waits: {where('3')}.**",
         jobs=[("Now: does one drill bite?", ("bite.png", "Which way to turn the drill"),
-               ["Take one of the two big pointed screws of the plastic dart you printed, a kitchen scale, cardboard, a ruler, a phone. **Where? An adult shows a spot without cables or pipes, or use a bucket of garden soil.**",
+               ["Take one of the two big pointed screws of the plastic dart you printed, a kitchen scale, cardboard, a ruler, a phone. **Where? An adult shows a spot without cables or pipes, or use a bucket of garden soil. No cable plans yet: at 5 cm stop, that is enough and a yes.**",
                 "Point on the ground, drill leaning about 45 degrees. Push a little (150 g) and turn slowly, up to 40 turns (two dents on the thick end: turn right, one: left). Film it. **Past 2 cm and still going: ONE yes of 3.** Never push harder than 1 kg. Sheets 5 and 6."]),
               ("Print the garden plate", ("garden_pieces.png", "The nine pieces for the garden test"),
                [f"File: `{first['file']}` in `docs/next_version/faster_print/Print_these_next.zip` (sheet 9). PLA, {hm(first['minutes'])}, {first['grams']:.0f} g. **Open as project**, change nothing, slice, print.",
@@ -102,7 +102,7 @@ def md(d):
     return "\n".join(o)
 
 
-CSS = """@page{size:A4;margin:10mm 14mm}*{box-sizing:border-box}body{font:11pt/1.28 "Liberation Sans",Arial,sans-serif;color:#000;margin:0}
+CSS = """@page{size:A4;margin:10mm 14mm}*{box-sizing:border-box}body{font:11pt/1.26 "Liberation Sans",Arial,sans-serif;color:#000;margin:0}
 h1{font-size:22pt;line-height:1.15;margin:0 0 2mm}.lead{font-size:13.5pt;font-weight:bold;margin:0 0 1mm}.l2{font-size:12pt;margin:0 0 3mm}
 .s{display:grid;grid-template-columns:1fr 56mm;gap:5mm;border-top:1.5pt solid #000;padding:2.4mm 0}.w{grid-template-columns:1fr}.big{grid-template-columns:1fr 78mm}
 h2{font-size:14pt;margin:0 0 1mm}p,ol{margin:0 0 1.4mm}ol{padding-left:5.5mm}.s img{width:100%;max-height:36mm;object-fit:contain;align-self:center}.big img{max-height:75mm}

@@ -35,8 +35,8 @@ def bite(rows, T):
         if a is None: return one(name, "The drill goes in at 150 g, but the depth after 40 turns is missing, so I cannot compare it with the wrong way: go on to 40 turns in every try.", "bite_yes", "bite_way", notes=notes)
         if a - b < 10: return one(name, f"Your hand pushed it in, not the thread (right way {a:.0f} mm, wrong way {b:.0f} mm): this is no yes, take Plan HALF.", "bite_way", "bite_half", notes=notes)
         notes.append(f"After 40 turns, middle of three: right way {a:.0f} mm, wrong way {b:.0f} mm.")
-    if door == "yes": return one(name, "The drill gets into your ground with the push the dart has: Plan YES. " + ("The ten more tries held, go on with the plan." if o["again"] == "held" else "Next, ten more tries at 45 degrees with 150 g and ten flat with only 50 g."), "bite_yes", "bite_way", "bite_ten", notes=notes)
-    if o["again"] == "fell" and o.get("start") == "missing": return one(name, "The push is missing at the start: flat with 50 g, which is about what the dart has there, it went in less than 5 of 10 times. Plan HALF.", "bite_five", "bite_start", notes=notes)
+    if door == "yes": return one(name, "The drill gets into your ground with 150 g, more than the dart has at the start: Plan YES. " + ("The ten more tries held, go on with the plan." if o["again"] == "held" else "Next, ten more tries at 45 degrees with 150 g and ten flat with only 50 g."), "bite_yes", "bite_way", "bite_ten", notes=notes)
+    if o["again"] == "fell" and o.get("start") == "missing": return one(name, "The push is missing at the start: flat with 50 g, the most the dart can have there, with its leg out in front, it went in less than 5 of 10 times. Plan HALF.", "bite_five", "bite_start", notes=notes)
     if o["again"] == "fell": return one(name, "In the ten more tries it went in less than 5 times on one of the two lines: Plan HALF.", "bite_five", notes=notes)
     if door == "half": return one(name, "The thread works, but the push of the dart is not enough here: Plan HALF" + {"A": ", road A.", "B": ", road B.", "open": ". Finish the dug bed, it decides between road A and B." if any(q["ground"] == "bed" for q in o["lines"]) else "."}.get(o["road"], "."), "bite_half", notes=notes)
     if door == "dry": return one(name, "Too dry to say. Water one spot (one can, two evenings before) and try again. 1 kg did not get this drill in, but both grounds were dry, and that is no door NO.", "bite_no", notes=notes)
@@ -161,12 +161,16 @@ def winch(a):
     if n < 5: return one(name, f"{n} of 5 pulls with free wheels are done: go on to five.", "winch")
     if a["verdict"] == "works": return one(name, f"The winch pulled the cart out in {k} of {n} tries with free wheels: it works.", "winch")
     return one(name, f"The cart came out in only {k} of {n} tries with free wheels: that is under 4 of 5, so it does not count as working.", "winch")
+def cart_words(n, stopped):
+    """the cart in the sand has 6 planned rounds. Exactly 5 count only when somebody wrote that the morning is over (the line "# ended: dry sand"), never because it looks good. "" = there may be an answer"""
+    from garden_analyse import rounds_words
+    return "" if n >= 6 or n == 5 and stopped else "5 of 6 rounds. Is the morning over (10 o'clock, rain, something broke)? Then this counts. Not over: do round 6." if n == 5 else rounds_words(n, 6, stopped)
 def sand(fn, wheel_cm="printed"):
     sys.path.insert(0, os.path.join(N, "which_ground")); import sand_short as W
     try: rows = W.read(fn)
     except ValueError as e: raise Bad(f"The sand table: {e}")
     sys.path.insert(0, os.path.join(N, "anchor_tests")); from garden_analyse import rounds_words, ended
-    o, stopped = [], "dry sand" in ended(fn); wait = lambda n, planned: rounds_words(n, planned, stopped)      # before the planned number only this sentence: no middle, no list of ratios
+    o, stopped = [], "dry sand" in ended(fn); wait = lambda n, planned: cart_words(n, stopped) if planned == 6 else rounds_words(n, planned, stopped)      # before the planned number only this sentence: no middle, no list of ratios
     for a, b, name, need in (("cart locked", "cart free", "Sand day: free wheels", 1.5), ("cart free", "cart turned", "Sand day: turned against free wheels", 1.5), ("one scoop", "cart free", "Sand day: the scoop against the cart with free wheels", 1.5), ("one scoop", "cart locked", "Sand day: the scoop against the cart with locked wheels", 1.5)):
         v, lost = W.ratio(rows, a, b); w = sum(x > 1 for x in v); m = st.median(v) if v else 0; notes = [f"{a} / {b}, round by round: {', '.join(f'{x:.1f}' for x in v)}."] * bool(v) + [f"{lost} rounds ended at a limit and are not in here."] * bool(lost); wheels = a == "cart locked"; slow = b == "cart turned"; R = ("sand_free", "sand_freeno") if wheels else ("sand_slow", "sand_free") if slow else ("sand_scoop",)
         if not v and not lost: continue
@@ -174,7 +178,7 @@ def sand(fn, wheel_cm="printed"):
         s = f"Only {len(v)} usable rounds of 5: no answer yet." if len(v) < 5 else (f"Wheels that turn help as much as an anchor {'twice as strong' if m >= 2 else 'half as strong again'}: \"let the wheels turn\" becomes the first rule of every rescue." if wheels else "Wheels that are turned slowly come out easier than wheels that only roll." if slow else f"Yes: the scoop holds clearly more than this cart needs.") if w >= W.enough(len(v)) and m >= need else ("Free wheels do not help, and we were wrong." if wheels else "Turning the wheels slowly does not help more than letting them roll." if slow else "No: the scoop does not hold more than this cart needs.") if w <= 2 else "In between: a little better, not enough to rely on."
         o.append(one(name, s, *R, notes=notes))
     t = [p["kg"] for p in rows if p["piece"] == "cart turned"]
-    if t and len(t) < 6: o.append(one("Sand day: wheels turned by a helper", wait(len(t), 6), "sand_turn"))
+    if t and wait(len(t), 6): o.append(one("Sand day: wheels turned by a helper", wait(len(t), 6), "sand_turn"))
     elif t: m = st.median(t); o.append(one("Sand day: wheels turned by a helper", f"Middle {m:.1f} kg, between 2.1 and 2.9: too close to call." if 2.1 <= m <= 2.9 else f"Middle {m:.1f} kg, under 2.5: the door to a machine for a 3 kg rover stays open." if m < 2.5 else f"Middle {m:.1f} kg, over 2.5: that door is closed.", "sand_turn", notes=["The helper's own push is added."]))
     A, B = ({p["round"]: p for p in rows if p["piece"] == n} for n in ("cart half speed", "cart turned")); v = [max(A[r]["kg"] - W.HOLD, 0) / B[r]["kg"] for r in A if r in B and B[r]["end"] == "out" and B[r]["kg"] > 0]
     if v and len(v) < 5: o.append(one("Sand day: wheels turned too slowly", wait(len(v), 5), "sand_half"))

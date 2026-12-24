@@ -1,12 +1,12 @@
 # Sand test
 
-**Do the short one, on two mornings:** [SAND_DAY.pdf](SAND_DAY.pdf), page 1 the first morning (cart), page 2 what the answers mean, page 3 how to turn the wheels by hand, page 4 boxes for sums and spare rounds, page 5 the second morning (scoop). Only 40 minutes at the beach: [SAND_40_MINUTES.pdf](SAND_40_MINUTES.pdf). The long test is on no calendar: [LONG_TEST.pdf](LONG_TEST.pdf). Everything so far is calculated, nobody has pulled any of this.
+**Do the short one, on two mornings:** [SAND_DAY.pdf](SAND_DAY.pdf), page 1 the first morning (cart), page 2 what the answers mean, page 3 how to turn the wheels by hand, page 4 boxes for sums and spare rounds, page 5 the second morning (scoop). Little time at the beach, about 50 minutes: [SAND_40_MINUTES.pdf](SAND_40_MINUTES.pdf). The long test is on no calendar: [LONG_TEST.pdf](LONG_TEST.pdf). Everything so far is calculated, nobody has pulled any of this.
 
 # Page one: 18 pulls with the cart, 10 with the scoop, on two mornings
 
 | | What | Pulls | Time, guessed |
 |---|---|---|---|
-| **Morning 1** | only the cart: locked, free, turned | 6 rounds of 3 = 18 | 3 to 4 hours, stop at 10:00 |
+| **Morning 1** | only the cart: locked, free, turned | 6 rounds of 3 = 18 | 3 to 4 hours, last pull at 10:00 |
 | **Morning 2** | the scoop, and the locked cart once in every round as yardstick. Then the ribs, if the rings are printed | 5 rounds of 2 = 10, then 5 pairs of short drives | up to 4.5 hours |
 
 > **Changed on 24 December 2026, before any pull:** one morning became two. **Why the locked cart comes again on morning 2:** the scoop is compared with the cart round by round, in the same sand. Another day has other sand.
@@ -56,7 +56,7 @@
 - The end value for locked wheels is the best known number here: it comes from the measured wheel. **The numbers for free wheels are only my judgement.** Nobody we know has measured it.
 - **We expect** with the printed cart: free wheels need a bit more than half (locked divided by free 1.8). The scoop about ties with locked wheels (1.1) and wins with free wheels (2.0).
 
-**On the sand:** the place, safety and care rules are the ones of the long version (sections 2 and 4). In short: ask the owner, look for glass, an adult is there, glasses on, nobody in line with the cord.
+**On the sand:** the place, safety and care rules are the ones of the long version (sections 2 and 4). In short: ask the owner. **No pipe, no cable where we dig: the owner or byda.com.au says so. No answer yet: no pulls.** Look for glass, an adult is there, glasses on, nobody in line with the cord.
 
 **Printed pieces lie in the shade under a light towel, never on the sand, never in a closed bag. Before each pull hold the piece in your hand: it feels warm? Back into the shade until it does not. In every break take the bottles off the cart. Last pull at 10.** Nothing printed, no battery in a closed car. Why: at 40 degrees printed PLA has lost 25 to 40 % of its strength (measured by others), and a dark piece on dry sand gets there between 9 and 11 (calculated, paper PLA_IN_THE_SUN, folder faster_print/sun).
 
@@ -103,7 +103,8 @@
 **What the numbers decide** (highest pulls, divided round by round):
 - **Locked divided by free:** over 1 in at least 5 of 6 rounds and 1.5 or more in the middle one = turning wheels help as much as an anchor half as strong again. Then "let the wheels turn" becomes the first rule of every rescue. 2 or more: as much as one twice as strong. (The mark was 2 until 24 December, before any pull. Our own guess is 1.8. The first rule would have called that a yes in only 25 of 100 mornings, today's rule does in 78.) Over 1 in 2 rounds or fewer = it does not help, and we were wrong.
 - **Free divided by turned** (the helper's push added): the same rule. Yes = wheels that a motor turns slowly come out easier than wheels that only roll. We expect 1.6 (0.8 to 3.2), a judgement, and see it in only about 61 of 100 mornings.
-- **Only 5 rounds can be used** (one ended at the limit)? Then all 5 must be over 1. Fewer than 5: no answer.
+- **Only 5 of the 6 can be divided** (one ended at the limit: it counts as pulled)? Then all 5 must be over 1.
+- **Cart: Six are planned. Five count if the morning ended before the sixth** (10 o'clock, rain, something broke), never because it already looks clear. Four or fewer: no answer, the rounds are kept. **Scoop: all five.** (Made clear on 24 December, before any pull.)
 - **Scoop divided by locked, both on morning 2:** yes = over 1 in all 5 and 1.5 or more in the middle one. No = over 1 in 2 or fewer. In between: just about.
 - **Half speed divided by turned, on that other day, 5 rounds** (both up to 4 cm, corrected for the hands): over 1 in all 5 and 1.5 or more in the middle one = the wheels must run faster than the line comes in. Over 1 in 2 or fewer = it does not matter. We expect 1.8, and with that five rounds say a clear yes in only 5 to 8 of 10 cases.
 - **End value of the locked cart under 0.7 times its weight** (3.5 kg): then the laboratory number does not fit your sand.
@@ -150,7 +151,7 @@ Tie one cord from both low front holes to one point 50 cm ahead: there the scale
 ## 2. Which place
 
 - **A beach above the tide line** (best: loose and firm sand lie side by side), **a sand volleyball court** or **a big sandpit**. Dry sand at least 18 cm deep: dig one hole and look.
-- **Ask who owns it, and ask for a yes.** Not in dunes with plants, not where animals nest, not where others play or lie. Early in the morning is empty and cool.
+- **Ask who owns it, and ask for a yes. No pipe, no cable where we dig: the owner or byda.com.au says so. No answer yet: no pulls.** Not in dunes with plants, not where animals nest, not where others play or lie. Early in the morning is empty and cool.
 - Rake through every lane with a stick first: **no glass, no wire.** Fill every hole and pick up every piece of plastic at the end.
 - Not in rain, storm or strong wind. Stay away from the water. Shade and a drink after every round.
 

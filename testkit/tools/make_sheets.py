@@ -249,13 +249,14 @@ def build_pdf(docs, path, title, st):
     c.setSubject("")
     for tid, d in docs:
         for side, story in (("front: what to do", front(d, tid, st)), ("back: the table", back(d, tid, st))):
-            f = Frame(14 * mm, 12 * mm, 182 * mm, 275 * mm, leftPadding=0, rightPadding=0, topPadding=0, bottomPadding=0)
+            low, high = (10, 280) if tid in ("T1", "T9") else (12, 275)          # these two carry the most words
+            f = Frame(14 * mm, low * mm, 182 * mm, high * mm, leftPadding=0, rightPadding=0, topPadding=0, bottomPadding=0)
             f.addFromList(story, c)
             if story:
                 raise SystemExit(f"{tid} {side}: does not fit on one page, {len(story)} blocks left. Shorten the words or lower a row height.")
             c.setFont("Sans", 7.6)
             c.drawString(14 * mm, 7 * mm, f"{tid}, {side}" + (". What \u201cthe model says\u201d is worked out, not measured." if side[0] == "f" else ". Write every try, also the bad ones."))
-            c.drawRightString(196 * mm, 7 * mm, f"free on this page: {f._y / mm - 12:.0f} mm" if os.environ.get("SHOW_FREE") else "GrappStar test kit")
+            c.drawRightString(196 * mm, 7 * mm, f"free on this page: {f._y / mm - low:.0f} mm" if os.environ.get("SHOW_FREE") else "GrappStar test kit")
             c.showPage()
     c.save()
 

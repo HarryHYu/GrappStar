@@ -53,6 +53,10 @@ T = dict(
             note="Only to pull a cart out of sand? A strong stick, turned in the line, does it without 11 hours of printing.",
             black="winch shaft, collar and the two keys"),
     soft=dict(title="The soft parts: the winch is complete", screws=2, inserts=0,
+              # the winch alone, no spring: docs/review/attack_launcher/by_hand/BY_WINCH.md
+              bench="<h2>The winch alone on the table: no spring, no motor</h2><p><b>Take:</b> winch and soft fingers, <b>4 small screws</b> in all, hex key, 5 m of line, vaseline, scissors, a board of real wood and 2 wood screws (or strong string), books, towel, 2 litre bottle, luggage scale. Not needed: steel bearing, keys, drive gear, brass, soldering iron. Only the winch now? Open the soft file, delete the two bumpers: about half an hour, not 4 hours.</p>"
+                    "<p><b>First pull with the luggage scale,</b> after test 3 on the right page:</p><ol><li>Two layers of sticky tape over the board's far edge, where the line runs: bare wood brakes the line.</li><li>Tie the line to the scale's handle, hang the bottle on its hook. A towel under both.</li>"
+                    "<li>Lift it a hand high and hold still. The scale says <b>about 2 kg</b>. Then lift slowly, three times: write the highest number.</li><li><b>Never hook the scale to something that can't move,</b> a table leg or a door: a small turn of the crank makes 5 kg and more, and the wood screws come out. On this board nothing heavier than the bottle.</li></ol>",
               clean=["In the folder Print these next the file is called 09_soft_bumpers.", "No brim on this plate. Pull off thin strings.", "The long flat side of the two soft fingers must be smooth."],
               check=[("Squeeze a bumper flat, let go.", "Round again at once.", "It cracks or stays flat: dry the roll, print again."),
                      ("Bend a soft finger a little, half a finger wide, ten times.", "It comes back every time.", "The same."),
@@ -252,7 +256,7 @@ def plates():
         ck = "".join(f"<tr><td><i class=k></i></td><td>{x(fill(a))}</td><td><b>{x(fill(b)).replace('<b>', '').replace('</b>', '')}</b></td><td>{x(fill(c))}</td></tr>" for a, b, c in t["check"])
         pages.append(("l", f"<h1>{i}. {t['title']}</h1><p>" + "<br>".join(f"<span class=f>{n}</span>, {A._hm(q['time_h'])}, {q['grams']:.0f} g" for n, q in r[k]) + f"</p><div class=two>{two}</div>"
                       "<h2>Clean</h2><ul>" + "".join(f"<li>{x(fill(q))}</li>" for q in t["clean"]) + "</ul>"
-                      f"<h2>Check</h2><table class=c><tr><td></td><td>Do</td><td><b>Must</b></td><td>If not</td></tr>{ck}</table>"))
+                      f"<h2>Check</h2><table class=c><tr><td></td><td>Do</td><td><b>Must</b></td><td>If not</td></tr>{ck}</table>" + t.get("bench", "")))
         need = [f"<b>{t['screws']} screw{'s' * (t['screws'] != 1)}</b>"] * bool(t["screws"]) + [f"<b>{t['inserts']} inserts</b>"] * bool(t["inserts"])
         top = STAGE("3_winch_by_hand", "explode.jpg") if k == "soft" else P("b", k)
         extra = [dict(key=os.path.join(os.path.dirname(BASE), "docs", "build", "today", "keys.jpg"), bench=STAGE("3_winch_by_hand", "bench.jpg"), mark=STAGE("4_launcher", "mark.jpg"), feet=STAGE("4_launcher", "feet.jpg"))[q] for q in t.get("pics", [])]

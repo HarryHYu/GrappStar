@@ -15,7 +15,7 @@
 
 **After each of them: "So the anchor does not work yet. Now we measure why. We build nothing on it."**
 
-**What is true now, if it was not your hand.** The thread works, the push is missing. At the start the dart can give about 50 g on each drill, with its leg out in front (calculated). Do not say the 38 N any more. A yes in the dug bed is a yes for dug soil only.
+**What is true now, if it was not your hand.** The thread works, the push is missing. At the start the dart gives each drill about 25 g today, about 50 g at best, with its leg out in front (calculated). Do not say the 38 N any more. A yes in the dug bed is a yes for dug soil only.
 
 | In the calendar | What you do behind this door | Have ready |
 |---|---|---|

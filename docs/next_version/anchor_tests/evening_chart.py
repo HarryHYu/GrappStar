@@ -1,4 +1,4 @@
-"""EVENING_CHART.pdf: one A4 page to fill in with a pencil on the evening of a garden day. Our guesses (prediction.json) stand behind it in light grey.  python evening_chart.py"""
+"""EVENING_CHART.pdf: one A4 page to fill in with a pencil after 12 whole rounds in the same ground, never after day one. Our guesses (prediction.json) stand behind it in light grey.  python evening_chart.py"""
 import json, os
 import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt; from matplotlib.patches import Rectangle
 H = os.path.dirname(os.path.abspath(__file__)); G = 9.81; plt.rcParams.update({"font.family": "Liberation Sans", "pdf.fonttype": 42})
@@ -20,18 +20,18 @@ def panel(ax, pieces, rounds, P):
 def main():
     P = json.load(open(H + "/prediction.json")); fig = plt.figure(figsize=(11.69, 8.27)); T = lambda x, y, t, **k: fig.text(x, y, t, **{"va": "top", "fontsize": 9.6, "linespacing": 1.28, **k})
     T(.03, .975, "What the garden day will show", fontsize=18, fontweight="bold")
-    T(.03, .932, "First somebody without the form reads the films. Then one pencil dot for every pull that counts: over its round, at its kilos. Stopped at the limit: a small arrow up.")
+    T(.03, .932, "Fill it in after 12 whole rounds in the same ground, not after day one. One pencil dot for every pull that counts, over its round. Stopped at the limit: an arrow up.")
     T(.03, .908, "Grey = our guess for settled soil, made before any pull: line = best guess, field = likely range. Calculated, nobody has pulled one yet.")
     T(.745, .975, "Date: ______________  Soil: ______________", fontsize=9.6)
     a, b = fig.add_axes([.02, .325, .555, .555]), fig.add_axes([.595, .325, .39, .555]); panel(a, MAIN, range(1, 13), P); panel(b, LATER, range(16, 21), P)
     a.text(-1.3, TOP + .3, "kg", fontsize=9.5, va="bottom"); b.text(12.4, -.75, "later day, tent peg only if you have one", ha="center", va="top", fontsize=8)
     T(.03, .305, "Read it in three minutes", fontsize=12.5, fontweight="bold")
-    T(.03, .275, "1. Middle line. Count the dots of a piece from below. The one in the middle is its middle\n    (6 dots: between the 3rd and the 4th). Draw a short line there.\n"
+    T(.03, .275, "1. Middle line. Count the dots of a piece from below. The one in the middle is its middle\n    (12 dots: between the 6th and the 7th). Draw a short line there.\n"
       "2. Our sums. Middle line outside the grey field: our sums are wrong. That is a good result too.\n"
       "3. The question. Go round by round and count:")
     y = .178
     for t in ("Long screw higher than the THICK stick in ____ of ____ rounds", "Long screw higher than the MIDDLE stick in ____ of ____ rounds", "Thick stick higher than the MIDDLE stick in ____ of ____ rounds"): T(.05, y, t, fontsize=10.5); y -= .034
-    T(.03, .07, "Clearly higher: 6 of 6 rounds after day one, 10 or more of 12 after day two. Clearly lower: 0 of 6, or 2 or fewer\nof 12. Luck alone does that in about 1 of 30 tests. Both stopped at the limit: leave this round out.")
+    T(.03, .07, "After day one: no answer, only how many rounds are whole: ____ of 12. After 12: clearly higher\n= 10 or more of 12, clearly lower = 2 or fewer. Luck alone does that in about 1 of 25 tests.\nBoth stopped at the limit: leave this round out.")
     T(.60, .305, "What it means", fontsize=12.5, fontweight="bold")
     T(.60, .275, "Clearly higher than the middle stick: a screw, turned in, holds more than\na stick as thick as its core, hammered in. Lower than the thick stick: less\nthan a stick of its full width.\nNothing clear: write “not decided”, never “the same”. This is a first\nlook. The page decides after round 12: finished, stop, or 8 more rounds.")
     T(.60, .174, "Not settled soil? Draw our best guess in yourself (kg):", fontweight="bold")

@@ -51,7 +51,7 @@ md = f"""# Pull it there: what does the drill hold where it stopped?
 - **5 cm deep, over 2 kg:** the dart should hold 4 kg or more there. The soil is good enough, only the depth is the problem.
 - **Much more than our table:** our sums are too strict. Good news, write it down just the same.
 
-**Careful.** Glasses on, face not behind the cord: it can jump. Not where cables or pipes lie. **Does the drill break?** At 3 kg the plastic carries about {st[50]:.0f} MPa at 5 cm depth, {st[30]:.0f} at 3 cm and {st[20]:.0f} at 2 cm, there only in the thin point. Plain PLA should part at about 25 (a guess; one study found only 5). So the thick part should hold, **the thin point may snap: look at it after each pull.** Cord higher than the ground bends the drill more.
+**Careful.** Glasses on, face not behind the cord: it can jump. No cable plans yet: not deeper than 5 cm. **Does the drill break?** At 3 kg the plastic carries about {st[50]:.0f} MPa at 5 cm depth, {st[30]:.0f} at 3 cm and {st[20]:.0f} at 2 cm, there only in the thin point. Plain PLA should part at about 25 (a guess; one study found only 5). So the thick part should hold, **the thin point may snap: look at it after each pull.** Cord higher than the ground bends the drill more.
 """
 if __name__ == "__main__":
     picture(); open(D + "/PULL_IT_THERE.md", "w").write(md); import sheet

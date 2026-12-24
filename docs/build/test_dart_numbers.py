@@ -15,6 +15,19 @@ def test_no_other_paper_says_something_else():
     assert not D.stray()
 
 
+
+def test_50_g_is_the_push_only_with_the_leg_out():
+    """about 25 g today, about 50 g at best, with its leg out in front: that part of the dart's program is still switched off"""
+    assert not D.best_without_leg()
+
+
+def test_the_old_sentences_are_found():
+    for old in ("150 g is more than the dart has at the start (about 50 g).", "At the start the dart has only about 50 g for each drill.", "The dart itself has only about 50 g on each drill.", "10 flat, only 50 g, as the dart starts", "flat with 50 g, which is about what the dart has there"):
+        assert D.no_leg(old), old
+    for good in ("At the start the dart gives each drill about 25 g today, about 50 g at best, with its leg out in front (calculated).", "Block on top, 50 g of coins in it.", "10 flat tries with only 50 g, learn that on the scale."): assert not D.no_leg(good), good
+    assert D.fits("push", "25", (dict(push=(D.PLAS["push"] + D.NEW["push"]) / 2),)) and D.half_up(D.PLAS["push_leg"] / 10) == D.half_up(D.NEW["push_leg"] / 10) == 5          # "about 25" stands for both darts, "about 50" too
+
+
 def test_the_table_is_the_newest():
     assert open(os.path.join(D.ROOT, D.OUT), encoding="utf-8").read() == D.page(), "run docs/build/dart_numbers.py"
 

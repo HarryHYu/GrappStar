@@ -139,7 +139,15 @@ On 24 December 2026, invented data only: about 25 made-up mornings straight thro
 - A second ground starts at round 1 again on the phone page: the file could not be read. It gets round numbers of its own now, and guesses for one ground no longer stand beside pulls of the other.
 - "slip 7" in a note became "the cord slipped off". "A helper turned them with sticks" stood there without a helper.
 
-The photos were not read again after the repairs.
+**Once more after the repairs, the same day.** The same made-up mornings again, now with the rule "no answer before the planned rounds" (12 in one garden ground, 6 with the cart, 5 with the scoop): no crash, no early answer. New photos of one garden page, one sand page in pounds and three drill pages went to a new reader, a language program that knew nothing: every kilo of the garden and the sand page was read right. What they still found, repaired with tests:
+
+- Scale in pounds, two numbers in one box line: only the first was changed to kg, the number "at the end" was not.
+- 35.9 kg on the page: the message spoke of a scoop that was not there. Now it asks for the letters beside the number.
+- After "too dry to say" the table for the watered spot had 20 wrong lines. Now `--empty drill_watered` has the three right ones.
+- Damp sand does not count, but the program still asked for push and weight.
+- "Look twice" named the middle of the other pulls before round 6.
+
+These last repairs were tried with tables, not with photos again.
 
 ## Boxes that make reading hard: a list for the owners of the pages
 

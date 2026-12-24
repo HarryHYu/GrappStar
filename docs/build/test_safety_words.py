@@ -14,13 +14,13 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), 
 N, B, D = "docs/next_version/", "docs/build/", "docs/safety/"
 HOUR, SET, NAIL = N + "set_before/machine/FIRST_HOUR.pdf", N + "set_before/TEST_SHEET.pdf", N + "soil_hardness/NAIL_TEST.pdf"
 BOOK, BLACK, BENCH, BUNDLE = "base/print_sets/BOOK_1_launcher_by_hand.pdf", B + "black_dart_evenings/BLACK_DART_EVENINGS.pdf", B + "ELECTRONICS_BENCH.pdf", N + "faster_print/print_these_next/00_READ_THIS_FIRST.pdf"
-AWAKE, BYDA, SUN = r"awake until it ends", r"An adult has opened byda\.com\.au and shows the spot, 1 m away", r"6 to 10 in the morning or after 4"
+AWAKE, BYDA, SUN = r"awake until it ends", r"The cable plans are there \(byda\.com\.au\) and an adult shows the spot, 1 m away", r"6 to 10 in the morning or after 4"
 # paper, words that must stand there, words that must not come back
 RULES = {
     "1 nobody sleeps while it prints": [(BOOK, AWAKE, r"plate a night|night \d"), (B + "TODAY_2.pdf", AWAKE, r"That night"), (B + "START_HERE.pdf", r"nobody sleeps while it prints", r"first night"),
                                         (D + "FOR_A_PARENT.pdf", AWAKE, None), (N + "faster_print/BLACK_PLASTIC.pdf", r"at home and awake", None)],
     "1b the print bundle": [(BUNDLE, AWAKE, r"Runs all night")],
-    "2 a battery that swells: hands off": [(D + "EMERGENCY_CARD.md", r"hisses, swells, smokes or burns\W+Do not touch it", None), (BENCH, r"do not touch it", r"Puffed up: outside")],
+    "2 a battery that swells: hands off": [(D + "EMERGENCY_CARD.md", r"swells, hisses, smells, smokes or burns\W+Do not touch it", None), (BENCH, r"do not touch it", r"Puffed up: outside")],
     "3 the parent knows where a battery is": [(D + "FOR_A_PARENT.pdf", r"only with you in the room", r"no battery in use")],
     "4 no cell in the plastic dart": [(BLACK, r"Never a battery cell in the plastic dart", r"one battery cell, meter"), ("kedge/pack_v39/print_now/TRY_TODAY_small_plate.pdf", r"NO REAL CELL", None),
                                     ("kedge/pack_v39/print_now/TRY_TODAY_small_plate.pdf", r"plastic dart, also with the new cover on", None), ("kedge/pack_v39/KEDGE_round11_run_sheet.pdf", r"Never a battery cell in a plastic \(PLA\) body", None),

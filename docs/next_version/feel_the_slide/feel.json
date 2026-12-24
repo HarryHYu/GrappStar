@@ -1,0 +1,202 @@
+{
+ "today": {
+  "line": 1.0,
+  "false": 3.8,
+  "creeps": {
+   "in_time": 3.2,
+   "median_s": null
+  },
+  "jerks": {
+   "in_time": 3.6999999999999997,
+   "median_s": null
+  },
+  "tips": {
+   "in_time": 86.5,
+   "median_s": 1.37
+  },
+  "turns": {
+   "in_time": 2.8000000000000003,
+   "median_s": null
+  }
+ },
+ "rule": {
+  "line": 1.0,
+  "false": 0.3,
+  "creeps": {
+   "in_time": 0.1,
+   "median_s": null
+  },
+  "jerks": {
+   "in_time": 0.0,
+   "median_s": null
+  },
+  "tips": {
+   "in_time": 80.10000000000001,
+   "median_s": 1.9
+  },
+  "turns": {
+   "in_time": 85.5,
+   "median_s": 1.675
+  }
+ },
+ "tilt": {
+  "line": 10.336548082084796,
+  "false": 0.7000000000000001,
+  "creeps": {
+   "in_time": 0.8,
+   "median_s": null
+  },
+  "jerks": {
+   "in_time": 0.8999999999999999,
+   "median_s": null
+  },
+  "tips": {
+   "in_time": 36.4,
+   "median_s": 3.9850000000000003
+  },
+  "turns": {
+   "in_time": 0.2,
+   "median_s": null
+  }
+ },
+ "vtilt": {
+  "line": 4.382196128039121,
+  "false": 0.8,
+  "creeps": {
+   "in_time": 0.1,
+   "median_s": null
+  },
+  "jerks": {
+   "in_time": 0.3,
+   "median_s": null
+  },
+  "tips": {
+   "in_time": 82.39999999999999,
+   "median_s": 1.665
+  },
+  "turns": {
+   "in_time": 0.1,
+   "median_s": null
+  }
+ },
+ "size": {
+  "line": 0.043183692636855744,
+  "false": 1.0999999999999999,
+  "creeps": {
+   "in_time": 0.5,
+   "median_s": null
+  },
+  "jerks": {
+   "in_time": 0.8999999999999999,
+   "median_s": null
+  },
+  "tips": {
+   "in_time": 0.4,
+   "median_s": null
+  },
+  "turns": {
+   "in_time": 0.3,
+   "median_s": null
+  }
+ },
+ "head": {
+  "line": 4.267120728186179,
+  "false": 1.3,
+  "creeps": {
+   "in_time": 0.0,
+   "median_s": null
+  },
+  "jerks": {
+   "in_time": 0.1,
+   "median_s": null
+  },
+  "tips": {
+   "in_time": 0.0,
+   "median_s": null
+  },
+  "turns": {
+   "in_time": 92.5,
+   "median_s": 1.285
+  }
+ },
+ "tilt3": {
+  "line": 4.443233878181235,
+  "false": 0.6,
+  "creeps": {
+   "in_time": 0.0,
+   "median_s": null
+  },
+  "jerks": {
+   "in_time": 0.0,
+   "median_s": null
+  },
+  "tips": {
+   "in_time": 81.2,
+   "median_s": 1.7275
+  },
+  "turns": {
+   "in_time": 0.0,
+   "median_s": null
+  }
+ },
+ "head3": {
+  "line": 4.286378448128129,
+  "false": 0.5,
+  "creeps": {
+   "in_time": 0.1,
+   "median_s": null
+  },
+  "jerks": {
+   "in_time": 0.0,
+   "median_s": null
+  },
+  "tips": {
+   "in_time": 0.1,
+   "median_s": null
+  },
+  "turns": {
+   "in_time": 92.10000000000001,
+   "median_s": 1.2974999999999999
+  }
+ },
+ "shake": {
+  "line": 1.2419591305301239,
+  "false": 0.8,
+  "creeps": {
+   "in_time": 0.7000000000000001,
+   "median_s": null
+  },
+  "jerks": {
+   "in_time": 1.3,
+   "median_s": null
+  },
+  "tips": {
+   "in_time": 0.8999999999999999,
+   "median_s": null
+  },
+  "turns": {
+   "in_time": 1.0,
+   "median_s": null
+  }
+ },
+ "speed": {
+  "line": 346.1195437504302,
+  "false": 0.8999999999999999,
+  "creeps": {
+   "in_time": 0.2,
+   "median_s": null
+  },
+  "jerks": {
+   "in_time": 0.3,
+   "median_s": null
+  },
+  "tips": {
+   "in_time": 0.0,
+   "median_s": null
+  },
+  "turns": {
+   "in_time": 0.2,
+   "median_s": null
+  }
+ }
+}

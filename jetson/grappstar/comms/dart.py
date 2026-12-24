@@ -10,7 +10,7 @@ The dart is a WiFi access point "KEDGE" at 192.168.4.1. Endpoints:
   GET /arm?on=1&auto=0        arm the landing detector (auto=0: log only)
   GET /flightlog              {"hz", "t_launch_ms", "t_land_ms", "samples": [[t_ms, qw, qx, qy, qz, ax, ay, az], ...]}
 
-Keys (fw v5.0): 1/! pods down/up, 2/@ righting leg out/fold (the old kick channel), 3/# drills in/out, A arm auto-anchor on
+Keys (fw v5.1): 1/! pods down/up, 2/@ righting leg out/fold (the old kick channel), 3/# drills in/out, A arm auto-anchor on
 landing. No foot: 4/$ are refused "no foot on this dart".
 
 Older firmware (no phase field) still works: phase is derived from seq, armed and landed.

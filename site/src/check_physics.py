@@ -197,7 +197,7 @@ page = page[page.index('What we test first'):page.index('Three years, if the soi
 if os.path.exists(DOCS + '/next_version/which_ground/careful.txt'): NEXT += [('are about 0.6. If that is right', 'report/HOW_HARD_SOURCES.md', r'0\.57 \(one jerk on a car that drove along\) and 0\.6 \(army rule, tracks up to the hub in mud')]
 if 'Thrown scoop, 104 g' in read('NUMBERS.md'):                          # comes with helper/attack-dart; after that the condition can go
     TH = 'next_version/scoop_tips/THROWN.md'
-    NEXT += [('the light scoop holds after only 12 to 17 of 100 throws', TH, r'\*\*12 to 17 of 100 throws\*\*'), ('about 10 of 100 missions would free the rover', TH, r'\*\*9 to 13\*\* free the rover'), ('it digs in at least 86 times of 100', TH, 'in 86 to 100 of 100')]
+    NEXT += [('the light scoop holds after only 12 to 17 of 100 throws', TH, r'\*\*12 to 17 of 100 throws\*\*'), ('about 10 of 100 missions would free the rover', TH, r'\*\*9 to 13\*\* free the rover'), ('it digs in 10 to 100 times of 100, we plan with 85', TH, 'in 10 to 100 of 100, we plan with 85')]
 wrong = []
 for words, file, there in NEXT:
     if words not in page: wrong.append('not on the page: ' + words)

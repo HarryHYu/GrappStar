@@ -1,7 +1,7 @@
 """GUIDE.tpl.md + prediction.json + checks.json -> GARDEN_PULL_TEST.md, .pdf and PULL_FORM.pdf.  python make_guide.py"""
 import json, os, subprocess, tempfile
 HERE = os.path.dirname(os.path.abspath(__file__)); G = 9.81
-from analyse import EXTRAS, PIECES, SOILS
+from garden_analyse import EXTRAS, PIECES, SOILS
 CSS = """@page{size:A4;margin:10mm 13mm}body{font:9.2pt/1.27 "Liberation Sans",Arial,sans-serif;color:#000;margin:0}h1{font-size:18pt;margin:0 0 3pt}h2{font-size:12.5pt;margin:8pt 0 2pt;break-after:avoid}
 p{margin:3pt 0}ul,ol{margin:3pt 0;padding-left:15pt}li{margin:1.6pt 0}table{border-collapse:collapse;margin:4pt 0;font-size:8.6pt;line-height:1.25;width:100%}td,th{border:.5pt solid #888;padding:2pt 4pt;text-align:left;vertical-align:top}th{background:#eee}
 img{display:block;margin:3pt auto;max-width:100%}tr{break-inside:avoid}.pb{break-before:page}"""

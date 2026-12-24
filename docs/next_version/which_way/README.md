@@ -2,7 +2,7 @@
 
 **For a 3 kg rover most likely none: 58 of 100 imagined places. A scoop comes next with 32, but if it holds 30 % less than we think only 17 of them are left. The small screw has 10.** Nothing has been tested.
 
-> **Corrected on 24 December: all 32 are a scoop that a hand lays down. None of them is thrown any more.** The program splits them by the letter to the police, 16 and 16, and took a thrown scoop to be as good as a laid one. The [newest sum](../scoop_tips/THROWN.md) says: laid down by hand it holds in 86 to 100 of 100, the light one to be thrown after only 12 to 17 of 100 throws. **In every table below add "thrown" and "laid out": the sum is "laid out".**
+> **Corrected on 24 December: all 32 are a scoop that a hand lays down. None of them is thrown any more.** The program splits them by the letter to the police, 16 and 16, and took a thrown scoop to be as good as a laid one. The [newest sum](../scoop_tips/THROWN.md) says: laid down by hand it holds in 10 to 100 of 100, we plan with 85 ([why so wide](../scoop_tips/THROWN.md#laid-by-hand-how-sure-is-that)), the light one to be thrown after only 12 to 17 of 100 throws. **In every table below add "thrown" and "laid out": the sum is "laid out".**
 
 The page: [WHICH_WAY.pdf](WHICH_WAY.pdf), one A4.
 

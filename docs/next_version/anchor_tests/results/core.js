@@ -68,8 +68,8 @@ const T_MAIN = ["thick stick", "long screw", "middle stick"];
 function wholeRounds(pulls) {                                     // one ground, rounds 1 to 40 -> [whole, spoiled, gap]. Counted, not read off the highest number. See whole_rounds() in ../garden_analyse.py
   let Q = pulls.filter(p => T_MAIN.includes(p.piece)); const K = new Set(Q.map(p => p.piece)), main = K.has("long screw") && K.size > 1; Q = (main ? Q : pulls).filter(p => p.round <= STEP1); if (!Q.length) return [0, 0, 0];
   const R = new Map(); Q.forEach(p => { if (!R.has(p.round)) R.set(p.round, {}); const o = R.get(p.round); o[p.piece] = o[p.piece] || good(p); });
-  const kept = [...R.values()].filter(o => Object.values(o).every(Boolean)), need = Math.min(2, new Set(Q.map(p => p.piece)).size);
-  return [kept.filter(o => Object.keys(o).length >= need && (!main || "long screw" in o)).length, R.size - kept.length, Math.max(Math.min(...R.keys()) - 1, 0)];
+  const kept = [...R.values()].filter(o => Object.values(o).every(Boolean)), need = Math.min(2, new Set(Q.map(p => p.piece)).size), going = main ? [...R.keys()].sort((a, b) => a - b).slice(-4).flatMap(r => Object.keys(R.get(r))) : [];   // a stick seen in the last four rounds is still in the test
+  return [kept.filter(o => Object.keys(o).length >= need && (!main || "long screw" in o) && going.every(n => n in o)).length, R.size - kept.length, Math.max(Math.min(...R.keys()) - 1, 0)];
 }
 function roundsWords(whole, planned = PLANNED, ended = false, spoiled = 0, gap = 0) {
   if (whole >= planned) return ""; if (ended) return `Ended after ${whole} of ${planned}: no answer, ${whole} round${whole === 1 ? "" : "s"} kept.`;

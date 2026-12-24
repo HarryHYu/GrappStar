@@ -85,3 +85,7 @@ A new fresh reader (a program) opened the page 20 times. Nothing outside was off
 
 `node test_page.js days` (about six minutes, not in the GitHub test) reads every offer of these ten days (three hours, three sizes, five kinds of days, about 3700 offers) and checks that nothing forbidden, nothing done and nothing twice is there. That is the program's check, no reader has walked the repaired page.
 
+### An impatient reader, only Diamond, two days away (24 December, night)
+
+A fresh reader (a program) who reads two lines, "don't wanna measure", is away for two days and has a parent only at weekends. After the choice Conrad was named only in the closed list of dates. Worst finds: four lazy "Yes" gave "It went in", because an honest "I did not measure" was missing; the page had ticked the safety page by itself; on 13 January "10 to 20 minutes" said "look for screws". Now: "I did not measure that" and "Not sent yet" are answers, no tick that nobody made, **what counts today stands above the question for the time** (on the day of handing in: "TODAY, nothing else counts"), two or more days away are said once without blame, the depth without cable plans stands in the red line, "Another job" stays in view, the film card begins with "Say only what you did and measured". Not walked again. A false "Yes" is still possible: the photo of page 4 is the only check.
+

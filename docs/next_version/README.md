@@ -68,6 +68,7 @@ States: *idea* = text and sums. *Drawn* = the shape exists. *Printable* = a prin
 | What do the sand answers mean, and what next? | [SAND_ANSWERS](which_ground/SAND_ANSWERS.md) | one page, examples invented | after each sand morning |
 | Will the pull with turned wheels give the right answer? | [TURNED_DECIDES](which_ground/TURNED_DECIDES.md) | played 20,000 times, guesses | half way for the helper's push, decided |
 | Smaller scoops, scoops that may land? | [SMALLEST](one_scoop/SMALLEST.md), [NOSE](one_scoop/NOSE.md) | printable | nothing yet |
+| Does the scoop fall back when I let it go? | [FALL_BACK](scoop_grains/FALL_BACK.md) | yes, calculated | draw the first 10 cm by hand, sand morning 2 |
 | Does the scoop dig in, grain by grain? | [SCOOP_GRAINS](scoop_grains/SCOOP_GRAINS.md) | sum failed its check, stopped before our scoop | nothing: the pull on sand morning 2 decides |
 | Was the grain sum wrong because of our own program? | [SECOND_PROGRAM](scoop_grains/SECOND_PROGRAM.md) | no: a second program misses by the same 46 %. Round balls with one friction number are the reason | nothing |
 | My small rover may get stuck. What should I do? | [DECIDE](which_way/DECIDE.md), one page with seven questions: [PDF](which_way/DECIDE.pdf) | ready, calculated and guessed | read it once. It says which test would change which answer |
@@ -108,6 +109,7 @@ States: *idea* = text and sums. *Drawn* = the shape exists. *Printable* = a prin
 | The first black print | [BLACK_PLASTIC](faster_print/BLACK_PLASTIC.md) | printable, 44 min | later (folder `5_LATER_springs_and_shots`) |
 | Which launcher parts must be black, is one roll enough? | [WHICH_BLACK](faster_print/black_roll/WHICH_BLACK.md), the dart: [BLACK_ROLL](../../kedge/round11/BLACK_ROLL.md) | answered: all black. Calculated | before the first black launcher print |
 | Do printed pieces get weak in the January sun? | [PLA_IN_THE_SUN](faster_print/sun/PLA_IN_THE_SUN.md) | calculated, strength measured by others | before a sand or garden day |
+| Does every piece lie ready the evening before, also when a print fails? | [TEN_DAYS](faster_print/ten_days/TEN_DAYS.md): 24 December to 2 January, hour by hour, grams left on the roll | played on paper, nothing printed | before the first print |
 | What if a long launcher print fails, and is there enough plastic? | [PRINT_DOCTOR](faster_print/doctor/PRINT_DOCTOR.pdf), six long plates cut into smaller prints; the reasons: [DOCTOR](faster_print/doctor/DOCTOR.md) | printable, not printed yet | later, with the launcher (from folder `3_NEXT_dart_and_winch` on) |
 | Does anybody need this? | [CASES](who_gets_stuck/CASES.md): 25 stuck robots, only 3 in loose soil. One page: [WHO_GETS_STUCK](who_gets_stuck/WHO_GETS_STUCK.pdf) | read from public pages | nothing. Read before you talk to judges |
 | What would have helped these 25 robots? | [WHAT_WOULD_HELP](who_gets_stuck/what_would_help/WHAT_WOULD_HELP.md) | one person's judgement | nothing. A question to think about, not a plan |

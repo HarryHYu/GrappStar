@@ -1,7 +1,9 @@
 /* The page itself: keeping, screens, charts, copying. The sums stand in enter_sums.js, the words in enter_words.js. */
 const KEY = "grappstar_testkit_1", $ = id => document.getElementById(id), $app = $("app"), $act = $("act"), $bar = $("bar");
-const empty = () => ({ rows: {}, same: {}, part: {}, plan: {}, ticks: {}, ready: {}, soils: [], jar: {}, draft: null, drafts: {}, gone: {}, half: {}, who: "" });
-let data = empty(), pdata = null, real = null, canStore = false, at = { s: "home" }, just = null, touched = new Set();      /* touched: tries that are new or changed since the last copy */
+const empty = () => ({ rows: {}, same: {}, part: {}, plan: {}, ticks: {}, ready: {}, soils: [], jar: {}, draft: null, drafts: {}, gone: {}, half: {}, out: {}, who: "" });
+let data = empty(), pdata = null, real = null, canStore = false, at = { s: "home" }, just = null;
+/* touched: tries that are new or changed since the last copy. Which version of a try has left the phone stands in data.out, so it is still known after the page was loaded again */
+const version = r => 1000 * fixes(r) + filled(r), touched = { get size() { return Object.values(data.rows).flat().filter(r => !(data.out[r.row_id] >= version(r))).length; }, clear() { Object.values(data.rows).flat().forEach(r => { data.out[r.row_id] = version(r); }); save(); } };
 
 /* ---- where are we? In a frame no download, no file picker and no sharing can be trusted, so they are not offered there */
 const FRAMED = (() => { try { return window.self !== window.top || (/^http/.test(location.protocol) && window.origin === "null"); } catch (e) { return true; } })();
@@ -55,7 +57,7 @@ function absorb(me, d) {
     const have = new Map((me.rows[t] = me.rows[t] || []).map(r => [r.row_id, r]));
     d.rows[t].forEach(r => { if (!r.row_id) r.row_id = newId(); const m = have.get(r.row_id); if (!m) { me.rows[t].push(r); have.set(r.row_id, r); } else if (fixes(r) > fixes(m) || (fixes(r) === fixes(m) && filled(r) > filled(m))) Object.assign(m, r); });
   });
-  Object.assign(me.gone, d.gone);
+  Object.assign(me.gone, d.gone); Object.entries(d.out || {}).forEach(([k, v]) => { if (!(me.out[k] >= v)) me.out[k] = v; });
   const old = d.draft && !d.draft.did ? Object.assign(d.draft, { did: "old" + (d.draft.v && d.draft.v.nr) }) : null;                  /* from the page before 24 December */
   Object.entries(Object.assign({}, d.drafts, old && { [old.did]: old })).forEach(([k, x]) => { if (!me.drafts[k] || (x.t || 0) > (me.drafts[k].t || 0)) { if (me.draft && me.draft.did === k) { if (at.s !== "try") Object.assign(me.draft, x); } else me.drafts[k] = x; } });      /* never under the finger: a question that is on the screen stays */
   Object.keys(me.gone).forEach(k => { delete me.drafts[k]; });
@@ -82,10 +84,10 @@ function load() {
   KEPT = keepTwice(KEY, t => {                                         /* the second copy knows more than this visit saw */
     let d = null; try { d = JSON.parse(t); } catch (e) { return; } const mine = practice() ? real.data : data; absorb(mine, d);
     if (!practice()) { if (!data.draft && at.s !== "try") data.draft = newest(); if (at.s === "home" || at.s === "sheet") render(true); }
-  }, ok => { if (ok === canStore) return; canStore = ok; if (at.s === "home") render(true); }, (mine, theirs) => JSON.stringify(absorb(JSON.parse(mine), JSON.parse(theirs))));
+  }, ok => { if (ok === canStore) return; canStore = ok; if (["home", "test", "sheet", "copy"].includes(at.s)) render(true); else strip(); }, (mine, theirs) => JSON.stringify(absorb(JSON.parse(mine), JSON.parse(theirs))));
   try { window.localStorage.setItem(KEY + "_try", "1"); window.localStorage.removeItem(KEY + "_try"); canStore = true; } catch (e) { canStore = false; }
   absorb(data, readStore()); data.draft = newest();
-  try { const p = JSON.parse(window.localStorage.getItem(PKEY) || "null"); if (p && Date.now() - p.t < 108e5) { real = { data, touched }; data = pdata = absorb(empty(), p.d); data.draft = newest(); touched = new Set(); } else window.localStorage.removeItem(PKEY); } catch (e) { /* no practice open */ }
+  try { const p = JSON.parse(window.localStorage.getItem(PKEY) || "null"); if (p && Date.now() - p.t < 108e5) { real = { data }; data = pdata = absorb(empty(), p.d); data.draft = newest(); } else window.localStorage.removeItem(PKEY); } catch (e) { /* no practice open */ }
 }
 function save() {
   const d = data.draft; if (d) { if (!d.did) d.did = newId(); d.t = Date.now(); data.drafts[d.did] = d; }
@@ -543,7 +545,7 @@ const JUDGE = {
     const line_ = b.lines.filter(l => fitsRow("S2", part, l.set, last))[0], goal = part === "repeat" ? (line_ ? line_.goal : 10) : 3, ours = w => part === "repeat" ? Math.round(goal * w[0] / 3) + " to " + Math.round(goal * w[1] / 3) + " of " + goal : w[0] + " to " + w[1] + " of 3";
     const bed = o.lines.some(z => z.ground === "bed"), road = !bed ? "" : { A: " Take road A: in the dug bed it goes in at 150 g.", B: " Take road B.", open: " Road A or B? Finish the dug bed at 150 g, also flat." }[o.road] || "", said = { yes: "Yes: past 2 cm and still going.", no: "No: under 1 cm after 40 turns.", between: "In between: " + deepest(last) + " mm." }[biteOf(last)];
     /* no door yet: say how far it is, or that the bed comes next */
-    const early = () => part === "repeat" ? "These ten decide nothing without the first twelve tries." : needBed(g) ? "No door yet. Not even 1 kg went in, so now the dug bed, on another day: one spade deep, or a bucket of loose soil." : b.goal - b.left + " of " + b.goal + " tries. Too early for a door.";
+    const early = () => part === "repeat" ? "These ten decide nothing without the first twelve tries." : needBed(g) ? "No door yet. Not even 1 kg went in, so now the dug bed, on another day: one spade deep, or a bucket of loose soil." : b.goal - b.left + " of " + b.goal + " tries. Too early for a door." + (l => l.length ? " Still open: " + l.join(", ") + "." : "")(b.lines.filter(l => l.set.ground === "ordinary" && !l.set.wet && l.done.length < 3).map(l => l.label.replace("Ordinary ground, ", "") + (l.done.length ? " (" + l.done.length + " of 3)" : " (empty)")));
     const out = { n: g.length, more: [], stop: [], facts: [], verdict: "", say: (line_ ? line_.label : "Other settings") + ". " + said + " So far " + q.yes + " of " + q.n + " went in. " + (q.want ? (q.guess !== null && q.want[0] === 0 && q.want[1] === 3 ? "You guessed " + q.guess + " of " + goal + ". Our sums cannot say it: anything from none to all." : guessWords(q.guess, ours(q.want), "of " + goal)) : q.guess !== null ? "You guessed " + q.guess + " of " + goal + ". We have no number for this one." : ""),
       big: o.again === "fell" && o.start === "missing" ? "The push is missing at the start: flat with 50 g it went in under 5 of 10 times. So it is door HALF. Page 5 of the thin folder says what comes now." + road : o.again === "fell" ? "Under 5 of 10. So it is door HALF. Page 5 of the thin folder says what comes now." + road : o.again === "held" && o.door === "yes" ? "Door YES, and it held ten times. Page 5 of the thin folder says what comes now." : (o.door === "few" ? early() : DOORS[o.door]) + road, row: [(o.door === "few" || o.door === "ask" ? "No door yet" : o.door === "dry" ? "Too dry to say" : o.door === "check" ? "Look again" : o.door === "hand" ? "Door HALF, perhaps the hand did it" : "Door " + o.door.toUpperCase()) + ", " + b.lines.map(l => l.done.filter(r => biteOf(r) === "yes").length).reduce((x, y) => x + y, 0) + " of " + g.length + " tries went in", ""] };
     { const z = o.lines.filter(z => z.part === part && z.want && z.guess !== null && z.ground === "ordinary" && z.push === 150 && z.lean === 45)[0]; out.row[1] = z ? "150 g: " + ours(z.want) : "see the test"; }
@@ -852,7 +854,7 @@ function render(keep) {
   document.body.classList.toggle("practice", practice());
   $app.textContent = ""; $act.textContent = ""; $bar.textContent = "";
   const y = window.scrollY;
-  SCREENS[at.s](); screenNo++; stayAwake();
+  SCREENS[at.s](); strip(); screenNo++; stayAwake();
   if (at.s === "try" && data.draft && !data.draft.cards && data.draft.i < flowOf(data.draft).length && !(flowOf(data.draft)[data.draft.i].num === "guess")) $app.append(btn("This try is spoiled", () => { at = { s: "spoil", id: at.id, part: at.part, half: true, from: "try" }; render(); }, { "class": "link", id: "spoilnow" }));
   if (at.s === "try" && data.draft && data.draft.i > 0 && $act.querySelector("#go,#save")) $act.firstChild.prepend(btn("", () => $("back").click(), { "class": "side", id: "back2", "aria-label": "Back" }, icon("back")));      /* for the thumb */
   if (!keep) window.scrollTo(0, 0); else window.scrollTo(0, y);
@@ -877,18 +879,33 @@ const tell = s => { $("live").textContent = ""; setTimeout(() => { $("live").tex
 
 function notKept() {
   if (canStore || practice()) return null;
-  return el("p", { "class": "stop look", id: "notkept", text: "This page cannot keep anything here. When you close it, the numbers are gone. Copy them before you close it" + (touched.size ? ": " + plural(touched.size, "tries") + " not copied yet." : ".") });
+  return el("p", { "class": "stop look", id: "notkept", text: "THIS PLACE CANNOT KEEP YOUR NUMBERS. When you close the page, they are gone. Copy them before you close it" + (touched.size ? ": " + plural(touched.size, "tries") + " not copied yet." : ".") });
+}
+/* on the screens of one try there is only room for one line */
+function strip() { const s = $("strip"); if (s) s.remove(); if (!canStore && !practice() && !$("notkept")) $bar.append(el("p", { id: "strip", role: "alert", text: "NOT KEPT. Copy before you close." })); }
+const FIRST = "Write every number on the paper form first. This page is only the second copy.";
+/* a page inside another page (the Claude app, a chat): Safari and every browser on an iPhone throw its numbers away when the app is closed. Tried on 24 December with WebKitGTK: 0 of 1 left, opened directly 1 of 1 */
+const WHERE = () => FRAMED ? "This place may forget all numbers as soon as the app or the browser is closed. Copy everything after every round." : "They live only in this browser on this phone. A private window forgets them when you close it, and some phones empty the browser after a week without a visit. The Claude app and the browser do not know each other's numbers: always open the page in the same place.";
+/* everything as text, in sight: the text stays on the screen, so that it can also be marked by hand */
+function copyBlock() {
+  if (practice() || !touched.size) return null;
+  const told = el("p", { id: "alltold", role: "status", style: "font-weight:700" }), b = btn("Copy everything as text: " + plural(touched.size, "tries") + " not copied yet", () => {
+    let a = $("alltext"); if (!a) { a = el("textarea", { id: "alltext", readonly: true, "aria-label": "Everything as text", style: "height:140px" }); told.after(a); } a.value = allText();
+    copyText(a, ok => { if (ok) touched.clear(); told.textContent = ok ? "Copied. Paste it into a chat or a mail to yourself, now." : "Copying is not allowed here. Press long on the text below and choose Copy."; if (ok) b.textContent = "Copy everything as text once more"; });
+  }, { id: "copyall", style: "text-align:center;font-weight:700" });
+  return el("div", { "class": "grp" }, b, told);
 }
 const SCREENS = {
   home() {
     bar("Garden tests", { top: true });
     const n = total(), A = ana(), T2 = board2(), done2 = T2.reduce((a, s) => a + s.b.done, 0), goal2 = T2.reduce((a, s) => a + s.b.goal, 0);
-    put(notKept());
-    if (canStore && !practice() && n) put(el("p", { "class": "look", id: "tonight", text: "These numbers live only on this phone. A private window forgets them when you close it, and some phones empty the browser after some days. Press Copy tonight" + (touched.size ? ": " + plural(touched.size, "tries") + " not copied yet." : ".") }));
-    if (/^http/.test(location.protocol) && !FRAMED) put(el("p", { "class": "sm", id: "nonet", text: "No net in the garden? Open this page at home and leave it open. Loading it again needs the net. Your numbers stay on the phone." }));
+    put(el("p", { id: "paperfirst", style: "font-weight:700", text: FIRST }), notKept());
+    if (canStore && !practice() && n) put(el("p", { "class": "look", id: "tonight", text: (touched.size ? plural(touched.size, "tries") + " not copied yet. " : "All copied. ") + WHERE() + (FRAMED ? "" : " Copy them tonight.") }));
+    if (/^http/.test(location.protocol) && !FRAMED) put(el("p", { "class": "sm", id: "nonet", text: "No net in the garden? Open this page at home and leave it open. Loading it again needs the net." }));
     if (n && !practice()) { const told = el("p", { id: "outtold", role: "status", style: "font-weight:700" }); put(btn(OUT[howOut()], () => allOut(told), { id: "allout", style: "text-align:center;font-weight:700" }), told); }
     put(el("h1", { text: n ? plural(n, "tries") + " measured." : practice() ? "Practice as much as you like." : "Nothing is measured yet. Your number is what is missing." }));
     { const all = Object.keys(TESTS).flatMap(k => rows(k).map(r => [r.entered || "", k, r])), z = all.sort((a, b) => a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0).pop(); if (z && z[0] && z[1] !== "T7" && !practice()) put(el("p", { "class": "sm", id: "lastsaved", text: "Last one saved: " + TESTS[z[1]].name + ", " + titleOf(z[1], z[2].part || "", z[2]) + ", " + z[0].slice(11) + "." })); }
+    if (!n && !practice()) put(el("p", { "class": "sm", id: "gone", text: "Did you have numbers here before? Then this browser has forgotten them, or you opened another place: the Claude app and the browser do not know each other's numbers. Nothing is lost if you copied them or have the paper." }), btn("Bring my numbers back", () => { at = { s: "copy", bring: true }; render(); const e = $("readin"); if (e) e.scrollIntoView(); }, { id: "bring", style: "text-align:center;font-weight:700" }));
     const d = data.draft;
     if (d && TESTS[d.id]) put(btn("Go on with your " + one(cfg(d.id, d.part).unit) + ": " + TESTS[d.id].name, () => go("try", { id: d.id, part: d.part }), { "class": "main", id: "resume", style: "flex:none" }));
     else if (!n && !practice()) put(el("p", { text: "The sums say what should happen. Nobody has pulled yet. A stick, a luggage scale and half an hour are enough for the first result." }), btn("Begin with the stick test", () => open("T9"), { "class": "main", id: "first", style: "flex:none" }));
@@ -898,7 +915,7 @@ const SCREENS = {
     put(more("What this page does with your numbers", false,
       el("p", { text: "The predictions were worked out and written down before the first pull. Nobody can change them here." }),
       el("p", { text: "Every try stays. A spoiled one gets a reason and is not counted, but it stays in the list. A typing mistake can be put right, and the old number stays beside the new one." }),
-      el("p", { text: "Nothing is sent anywhere. " + (canStore ? "The numbers live only in this browser on this phone. A private window forgets them when you close it, and some phones empty the browser after some days. So copy everything every evening." : "This page cannot keep them, so copy them.") }),
+      el("p", { text: "Nothing is sent anywhere. " + (canStore ? WHERE() + " " + FIRST : "This page cannot keep them, so copy them.") }),
       practice() ? null : btn("Practice first, with invented numbers", startPractice, { id: "practice", style: "text-align:center;font-weight:700" })));
     nav("home");
   },
@@ -917,6 +934,7 @@ const SCREENS = {
     if (j) {
       const wasJust = just && b.mine.filter(r => r.row_id === just)[0];
       put(el("div", { "class": "grp", id: "result" }, wasJust ? el("p", { "class": "sm", id: "saved" }, "Saved. ", el("b", { text: titleOf(id, part, wasJust) })) : null, j.big ? el("h1", { "class": "big", id: "verdict", text: j.big }) : null, el(j.big ? "p" : "h1", { "class": j.big ? null : "big", id: "say", text: j.say }), j.both ? el("p", { id: "both", text: j.both }) : null));
+      put(copyBlock());
       put(stops(j.stop, !halted(id, part, b)));
       const few = b.lines.length < 3; if (few) put(rings(id, part, b, { next }));
       if (j.draw) put(j.draw());
@@ -986,7 +1004,7 @@ const SCREENS = {
     const note = w => { (data.ticks[id + part + " stop"] = data.ticks[id + part + " stop"] || []).push({ when: now(), row: h.r.row_id, ticks: [h.why, w] }); save(); };
     bar(TESTS[id].name);
     put(el("h1", { text: "Stop first" }), stops([h.why]), el("p", { text: "After a repair the count starts again, because the thing you test is not the same any more. The tries so far stay in the list." }),
-      el("div", { "class": "pick low" }, btn("Repaired. Start a new count", () => { const w = "Before the repair on " + nice(today()) + ". The count started again"; b.mine.filter(r => r.left_out !== "yes" && (id !== "T2" || r.anchor === h.r.anchor)).forEach(r => { log(r, "left_out", "yes"); r.why_left_out = w; r.spoiled_when = "after"; touched.add(r.row_id); }); note("Repaired, new count."); at = { s: "test", id, part }; render(); }, { id: "newcount" }),
+      el("div", { "class": "pick low" }, btn("Repaired. Start a new count", () => { const w = "Before the repair on " + nice(today()) + ". The count started again"; b.mine.filter(r => r.left_out !== "yes" && (id !== "T2" || r.anchor === h.r.anchor)).forEach(r => { log(r, "left_out", "yes"); r.why_left_out = w; r.spoiled_when = "after"; }); note("Repaired, new count."); at = { s: "test", id, part }; render(); }, { id: "newcount" }),
         btn("Nothing had to be repaired. Go on", () => { note("Nothing had to be repaired."); begin(id, part); }, { id: "goon" }), btn("Stop for today", () => { at = { s: "home" }; render(); }, { id: "enough" })));
   },
   gate() {
@@ -1240,9 +1258,9 @@ function commit(d, r) {
   if (data.gone[d.did]) { id = data.gone[d.did]; data.draft = null; tell("This try was already saved on the other open page."); return id; }
   if (d.rowId) { const q = rows(d.id).filter(x => x.row_id === d.rowId)[0]; d.cards.forEach(n => log(q, n, r[n])); if (r.odd_ok) q.odd_ok = "yes"; id = d.rowId; }
   else { r.row_id = id = newId(); r.entered = now(); r.changed = ""; if (!d.cards) data.who = r.who || ""; rows(d.id).push(r); }
-  closeDraft(id); touched.add(id); save(); tell("Saved."); return id;
+  closeDraft(id); save(); tell("Saved."); return id;
 }
-const keep = r => { touched.add(r.row_id); save(); };
+const keep = r => { save(); };
 /* the log of a try in plain words */
 const changes = (id, r) => r.changed.split("; ").map(s => { const m = /^(\S+ \S+) (\w+) was (.*)$/.exec(s), c = m && col(test(id), m[2]); return !c ? s : nice(m[1]) + ", " + m[1].slice(11) + ": " + (m[2] === "left_out" ? (m[3] === "no" ? "marked as spoiled" : "counted again. It had been spoiled" + m[3].slice(3)) : (SHORTL[id + m[2]] || SHORTL[m[2]] || c.label.split(":")[0]) + " was " + say(c, m[3]) + (c.unit ? " " + c.unit : "")); });
 /* a number is put right: the old one stays beside it. Filling an empty field is no change */
@@ -1432,10 +1450,10 @@ function copyScreen() {
     put(el("p", { "class": "sm", text: "On the laptop put it into the folder testkit/data and run analyse.py. It works out the same sums again. Check code " }, el("b", { "class": "code", text: checkCode(data.rows) })));
   }
   const paste = el("textarea", { id: "paste", "aria-label": "Saved text", style: "height:120px", placeholder: "", spellcheck: "false" }), told2 = el("p", { id: "told2", role: "status", style: "font-weight:700" }), pick = el("input", { type: "file", accept: ".json,application/json,text/plain", id: "load", hidden: true });
-  const done = s => { const x = readIn(s); told2.textContent = x === null ? (/^soil,round,piece/m.test(s) ? "These are the numbers of the other page, the Garden pull test. Read them in there: Paste numbers back in." : "This is not a text of this page.") : plural(x.n, "tries") + " read in" + (x.old ? ", " + x.old + " were here already" : "") + "."; paste.value = ""; if (x && x.n) { const t = told2.textContent; render(true); $("told2").textContent = t; $("readin").open = true; } };
+  const done = s => { const x = readIn(s); told2.textContent = x === null ? (/^soil,round,piece/m.test(s) ? "These are the numbers of the other page, the Garden pull test. Read them in there: Paste numbers back in." : "This is not a text of this page.") : plural(x.n, "tries") + " read in" + (x.old ? ", " + x.old + " were here already" : "") + (x.fixed ? ", " + x.fixed + " put right" : "") + "."; paste.value = ""; if (x && (x.n || x.fixed)) { const t = told2.textContent; render(true); $("told2").textContent = t; $("readin").open = true; } };
   paste.addEventListener("paste", e => { const s = e.clipboardData && e.clipboardData.getData("text"); if (s && readable(s)) { e.preventDefault(); done(s); } });
   pick.addEventListener("change", () => { if (!pick.files[0]) return; const r = new FileReader(); r.onload = () => done(r.result); r.readAsText(pick.files[0]); });
-  put(el("details", { id: "readin", open: !n && !canStore }, el("summary", { text: "Bring numbers back in" }), el("div", { "class": "d" }, el("p", { text: "Paste the text of \"Everything\" from another day or another phone. Nothing that is here gets lost." }), paste, btn("Read this text in", () => done(paste.value), { id: "readgo", style: "text-align:center;font-weight:700" }), FRAMED ? null : [pick, btn("Choose a file", () => pick.click(), { id: "choose", style: "text-align:center;font-weight:700" })], told2)));
+  put(el("details", { id: "readin", open: !n && !canStore || !!at.bring }, el("summary", { text: "Bring numbers back in" }), el("div", { "class": "d" }, el("p", { text: "Paste the text of \"Everything\" from another day or another phone. Nothing that is here gets lost." }), paste, btn("Read this text in", () => done(paste.value), { id: "readgo", style: "text-align:center;font-weight:700" }), FRAMED ? null : [pick, btn("Choose a file", () => pick.click(), { id: "choose", style: "text-align:center;font-weight:700" })], told2)));
   nav("copy");
 }
 function canShare() { try { return !!(navigator.canShare && navigator.canShare({ files: [new File(["x"], "x.txt", { type: "text/plain" })] })); } catch (e) { return false; } }
@@ -1464,21 +1482,22 @@ function findKit(s) {
 const readable = s => !!findKit(s);
 function readIn(s) {
   const d = findKit(s); if (!d) return null;
-  let n = 0, old = 0;
+  let n = 0, old = 0, fixed = 0;
   SCHEMA.tests.forEach(t => {
-    const have = new Set(rows(t.id).map(r => r.row_id)), ok = (t.parts.length ? ["part"] : []).concat(t.columns.map(c => c.name)), sig = r => ok.map(k => r[k] || "").join("|"), sigs = new Set(rows(t.id).map(sig));
+    const have = new Map(rows(t.id).map(r => [r.row_id, r])), ok = (t.parts.length ? ["part"] : []).concat(t.columns.map(c => c.name)), sig = r => ok.map(k => r[k] || "").join("|"), sigs = new Set(rows(t.id).map(sig));
     (Array.isArray((d.rows || {})[t.id]) ? d.rows[t.id] : []).forEach(q => {
       if (!q || typeof q !== "object") return;
       if (/^practice/.test(q.row_id || "")) return;                    /* never */
       const c = {}; ok.forEach(k => { if (q[k] !== undefined && q[k] !== null) c[k] = String(q[k]); });
-      if ((c.row_id && have.has(c.row_id)) || (!c.row_id && sigs.has(sig(c)))) { old++; return; }
+      const m = c.row_id && have.get(c.row_id); if (m && fixes(c) > fixes(m)) { Object.assign(m, c); fixed++; return; }      /* put right on the other phone */
+      if (m || (!c.row_id && sigs.has(sig(c)))) { old++; return; }
       if (!c.row_id) c.row_id = newId();
       rows(t.id).push(c); n++;
     });
   });
   ["plan", "ticks"].forEach(k => { if (d[k] && typeof d[k] === "object") Object.keys(d[k]).forEach(x => { if (!data[k][x] && Array.isArray(k === "plan" ? d[k][x].order : d[k][x])) data[k][x] = d[k][x]; }); });
   (Array.isArray(d.soils) ? d.soils : []).forEach(x => { if (x && SOIL_SHORT[x.kind] && !data.soils.some(y => y.no === String(x.no) && y.kind === x.kind)) data.soils.push({ no: String(x.no), kind: x.kind, place: String(x.place || "") }); });
-  save(); return { n, old };
+  save(); return { n, old, fixed };
 }
 
 /* ---- the whole sheet, from protocols/*.md */
@@ -1498,8 +1517,8 @@ function wordsOf(md, id) {
 }
 
 /* ---- practice: its own numbers, only in memory, no way out */
-function startPractice() { real = { data, touched }; data = pdata = empty(); touched = new Set(); save(); at = { s: "home" }; render(); }
-function endPractice() { if (!real) return; ({ data, touched } = real); real = null; try { window.localStorage.removeItem(PKEY); } catch (e) { /* nothing there */ } absorb(data, readStore()); if (!data.draft) data.draft = newest(); at = { s: "home" }; render(); }
+function startPractice() { real = { data }; data = pdata = empty(); save(); at = { s: "home" }; render(); }
+function endPractice() { if (!real) return; ({ data } = real); real = null; try { window.localStorage.removeItem(PKEY); } catch (e) { /* nothing there */ } absorb(data, readStore()); if (!data.draft) data.draft = newest(); at = { s: "home" }; render(); }
 $("endpractice").addEventListener("click", endPractice);
 function inventRest(id, part) {
   if (!practice()) return;

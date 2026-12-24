@@ -597,6 +597,9 @@ def do_s2(rows):
         out["thread"] = "pulls" if L[a]["deep"]["median"] - L[w]["deep"]["median"] >= S["wrong_mm"] else "hand"
     if out["door"] == "yes" and out["thread"] != "pulls":
         out["door"] = "hand" if out["thread"] == "hand" else "few"
+    # page 5 of the thin folder asks in this order: YES, NO, "a line of ordinary ground still empty: no door yet, do it first", else HALF. All four lines, three tries each
+    if out["door"] in ("half", "hand") and not all(done(k) for k in (a, b, c, w)):
+        out["door"] = "few"
     # behind door YES: leaning with 150 g, flat with 50 g, which is what the dart has at the start with its leg out (drill_bite/MORE_PUSH.md). Ten flat ones with 70 or 150 g, the older sheets, can still say no, but no longer yes
     x = [L.get(("repeat", k)) for k in ("ordinary|150|45", "ordinary|50|20", "ordinary|70|20", "ordinary|150|20")]
     full = [q for q in x if q and q["n"] >= S["again_n"]]

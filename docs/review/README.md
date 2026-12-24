@@ -1,8 +1,8 @@
 # What checkers found wrong
 
-- **What lies here:** reports of checks, mostly made by the same AI tool that made the drawings, so they can share its blind spots.
+- **What lies here:** reports of checks, mostly made by the same AI tool that made the drawings, so they can share its blind spots. The "readers", "beginners" and "referees" were played by it too. They checked drawings, programs and papers: no real machine was tested.
 - **What is old:** each report shows the state of its day. **Most of what they found is repaired since**, so take no number from here.
-- **Where to begin:** with [the physics worked out a second time](second_sums.md). It found that the springs were counted too strong.
+- **Where to begin:** with [the physics worked out a second time](second_sums.md). It found that the springs were counted too strong, by the maker's own numbers. That is repaired.
 
 **Does the physics hold?**
 
@@ -67,6 +67,7 @@
 - [Does it decide anything? The plan until 15 January, way "only Diamond"](attack_beginner/DOES_IT_DECIDE.md)
 - [The sand morning, played by a careful and a lazy reader](attack_beginner/THE_SAND_MORNING.md)
 - [The garden mornings, played by a careful and a lazy reader; minutes of the thin folder](attack_beginner/THE_GARDEN_MORNINGS.md)
+- [Only Diamond, two weeks played day by day, with hours](attack_beginner/ONLY_DIAMOND.md)
 - [The smallest set of sheets](attack_beginner/SHEETS.md)
 - [Envelopes 1 to 6: what went out, and where every safety sentence stands now](attack_beginner/ENVELOPES_CUT.md)
 - [Papers that contradicted each other](attack_beginner/WHICH_PAPER_COUNTS.md)

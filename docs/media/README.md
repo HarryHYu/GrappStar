@@ -117,6 +117,13 @@ The glass in k_glass is only a way to look inside: the real shell is black plast
 
 `src/export_scoop.py` writes `src/data/scoop_cut.npz` (about 20 minutes on four cores); the farm only reads that file.
 
+**s_lay_scoop: what is calculated and what is drawn.** Not tried yet. Dry sand only. Storyboard: `film/sheets/s_lay_scoop_story.jpg`; the film itself is being rendered.
+
+* What it shows: the 140 g scoop with its coins is set down on nose and line end. The finger goes away and it leans back: this is what goes wrong. The finger brings it down again and stays on the line end while the cord draws 10 cm, low. Then the finger goes away, the cord pulls and the scoop digs itself in.
+* Calculated, leaning back and the first 10 cm: the same sum as `docs/next_version/scoop_grains/FALL_BACK.md`, the middle one of its 100 loosened sands by the pull at the end, set down exactly straight. The line end comes to stand 85 mm up. **In the sum the fall takes about a quarter of a second; the film shows it about six times slower.** New here is the finger as a soft stop on top of the line end (`src/export_lay.py`): it has to hold about 70 g for a moment.
+* Calculated, the pull after that: the path of o_scoop_cut (`src/data/scoop_cut.npz`), another sum. After the 10 cm the two sums differ by 4 degrees and 5 mm in the depth of the nose; the film goes softly from one to the other. It stops at 50 N, with the nose about 8 cm deep. That the scoop really holds nobody has tried; what is said about the two sums under o_scoop_cut counts here too.
+* Drawn, not calculated: the gloves, how the finger brings the scoop down again, the loose cord, and all the sand. The heap, the track and the groove of the cord follow a simple rule (the blade lifts what lies on it, sand slides where it is steeper than 33 degrees). Do not read numbers off them. The cord is drawn thicker than it is.
+
 **p_drill_cut: what is calculated and what is drawn.** No drill of this dart has been in soil.
 
 * The dart is its CAD files. The arms go to 49.75 degrees, the drills turn 7.7 times, the tips end about 46 mm deep: from the calculation of the whole mission. The dart lies level here; there it leans by 4 degrees.

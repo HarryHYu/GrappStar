@@ -12,7 +12,7 @@ FR = os.environ.get("GS_FRAMES") or os.path.join(os.path.expanduser("~"), "gs_re
 FPS = 24
 FILMS = {}
 heaps = []                                                    # where the ground itself changes
-EV = dict(turn_dart=0.0, turn_launcher=0.0, a_draw=0.5, b_shot=0.5, c_flight=0.6, b_shot2=0.5, c_flight2=0.6, j_gears=0.9, k_glass=0.0, m_glass_launcher=0.2, g_home3=0.9, e_drills2=0.9, d_righting2=0.9, a_draw2=0.5, o_scoop_cut=0.4, p_drill_cut=0.7, r_two_grounds=0.7, r_two_grounds_tall=0.7)
+EV = dict(s_lay_scoop=0.25, s_lay_scoop_tall=0.25, turn_dart=0.0, turn_launcher=0.0, a_draw=0.5, b_shot=0.5, c_flight=0.6, b_shot2=0.5, c_flight2=0.6, j_gears=0.9, k_glass=0.0, m_glass_launcher=0.2, g_home3=0.9, e_drills2=0.9, d_righting2=0.9, a_draw2=0.5, o_scoop_cut=0.4, p_drill_cut=0.7, r_two_grounds=0.7, r_two_grounds_tall=0.7)
 POSTER = dict(turn_dart=0, turn_launcher=0, a_draw=150, b_shot=100, c_flight=60, d_righting=120, e_drills=150, f_pull=120, g_home=60, h_build_dart=165, i_build_launcher=280, j_gears=96, k_glass=70, m_glass_launcher=72, f_pull2=110, g_home2=120, g_home3=88, e_drills2=110, d_righting2=96, a_draw2=120, b_shot2=100, c_flight2=60, h_build_dart2=165, i_build_launcher2=280, o_scoop_cut=108, p_drill_cut=132, r_two_grounds=184, r_two_grounds_tall=184)                                                   # which frame is shown before the film runs (else the middle one)
 OPT = S.OPT
 
@@ -789,6 +789,20 @@ def r_two_grounds_tall():
     return r_two_grounds()
 
 
+@film(14.0)
+def s_lay_scoop():
+    """how the scoop is laid on dry sand: set down on nose and line end; let go it leans back; laid again with a finger on the line end while the cord draws 10 cm; then it is pulled and digs in"""
+    import layscoop as L
+    return L.scene(False, cam_key, OPT)
+
+
+@film(14.0)
+def s_lay_scoop_tall():
+    """the same for a phone held upright, 1080 x 1920"""
+    import layscoop as L
+    return L.scene(True, cam_key, OPT)
+
+
 def halves(fr, i, o, w, h):
     """one picture out of two: the same camera on two grounds, a thin dark line between them; side by side, or in a tall picture one above the other (loose soil on top)"""
     from PIL import Image
@@ -905,7 +919,7 @@ def main():
             at = y + 1
         if at != n: sys.exit(f"frames {at}..{n - 1} of {a[1]} are missing")
         print("all", n, "frames are there"); return
-    pos = [q for q in a[1:] if "=" not in q]; w, h, spp = (int(pos[0]), int(pos[1]), int(pos[2])) if len(pos) >= 3 else (1280, 720, 18) if name == 'q_garden_round' else (*((1080, 1920) if name.endswith('_tall') else (1920, 1080)), 12 if name == 'turn_launcher' else 24 if name.startswith('turn') or name == 'c_flight2' else 9 if name in ('o_scoop_cut', 'p_drill_cut', 'r_two_grounds', 'r_two_grounds_tall') else 18)
+    pos = [q for q in a[1:] if "=" not in q]; w, h, spp = (int(pos[0]), int(pos[1]), int(pos[2])) if len(pos) >= 3 else (1280, 720, 18) if name == 'q_garden_round' else (*((1080, 1920) if name.endswith('_tall') else (1920, 1080)), 12 if name == 'turn_launcher' else 24 if name.startswith('turn') or name == 'c_flight2' else 9 if name in ('o_scoop_cut', 'p_drill_cut', 'r_two_grounds', 'r_two_grounds_tall', 's_lay_scoop', 's_lay_scoop_tall') else 18)
     for q in a[1:]:
         if "=" in q: k, v = q.split("=", 1); OPT[k] = v
     f, n, blur, still = FILMS[name]; two = still == "halves"; still = None if two else still; out = OPT.get("dir") or os.path.join(FR, name); os.makedirs(out, exist_ok=True); fl = [int(x) for x in OPT["frames"].split(",")] if "frames" in OPT else list(range(int(OPT.get("from", 0)), min(n, int(OPT.get("to", n - 1)) + 1))); todo = [i for i in fl if not os.path.exists(f"{out}/{i:04d}.png")]

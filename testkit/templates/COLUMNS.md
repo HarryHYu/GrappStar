@@ -534,7 +534,7 @@ Words like `slid` have to be typed as they stand here.
 | `date` * | Date |  | 2026-12-28 |
 | `place` | Place |  | words |
 | `material` * | What is in the tin? |  | `salt` table salt, `sand` dry sand, `sugar` |
-| `start` * | How it starts |  | `air30` A. dropped from 30 cm, `hand` B. laid down by hand, `coins` C. by hand, 8 g of coins on top, `air100` dropped from 1 m, not asked any more |
+| `start` * | How it starts |  | `air30` A. dropped from 30 cm, `hand` B. laid down by hand, `coins` C. by hand, 8 g of coins on top, `coins30` E. dropped from 30 cm with the coins, only if A failed, `air100` dropped from 1 m, not asked any more |
 | `nr` * | Number of this try |  | 1 to 999 |
 | `guess` * | Your own guess, how many of 10 | bites | 0 to 10 |
 | `bite` * | Bitten? |  | `yes` yes: mark under 1 cm, stands still, not on its hoop, `upside` no: it lies on its hoop, `slid` no: it slid, still creeps, or in doubt |

@@ -71,16 +71,21 @@ function goesOn(t, m) {                                           // not decided
   if (a !== null) w.push(`long screw / middle stick: ${f2(m.ratio)} x ${f2(m.low)} = ${f3(a)}, ${a >= 1 ? "1 or more" : "under 1"}`); if (b !== null) w.push(`long screw / thick stick: ${f2(t.ratio)} x ${f2(t.high)} = ${f3(b)}, ${b <= 1 ? "1 or less" : "over 1"}`);
   return [a !== null && a >= 1 || b !== null && b <= 1, w.join("; ")];
 }
-const ANSWER = {yes: "the long screw held clearly more than the middle stick.", no: "the long screw held clearly less than the thick stick.", between: "the long screw held more than the middle stick and less than the thick stick."};
+const ANSWER = {yes: "The screw thread helps.", no: "Take the thick stick, not the screw.", between: "The screw thread helps, but a thick stick holds more."};
+const bothOf = P => TWO_STEPS.map(q => compare(P, ...q.split("/"), false));
+function held(c, n) { const p = Math.floor((c.ratio - 1) * 100 + 0.5); return `${p > 0 ? `about ${p} % more than` : p < 0 ? `about ${-p} % less than` : "as much as"} the ${n} (${p >= 0 ? "higher" : "lower"} in ${p >= 0 ? c.wins : c.below} of ${c.rounds} rounds)`; }
+function answer(k, P) { const [t, m] = bothOf(P); if (k === "yes" && (t.low ?? 0) > 1) return `Use the long screw. It held ${held(m, "middle stick")} and ${held(t, "thick stick")}.`; const L = [[m, "middle stick", ["yes", "between", ""]], [t, "thick stick", ["no", "between", ""]]].filter(([c, , w]) => w.includes(k) && "ratio" in c); return (k ? ANSWER[k] + " " : "") + (L.length ? `The long screw held ${L.map(([c, n]) => held(c, n)).join(" and ")}.` : "") + (k || !L.length ? "" : " "); }
+const sums = P => { const [t, m] = bothOf(P); return [[m, "middle stick"], [t, "thick stick"]].filter(([c]) => "ratio" in c).map(([c, n]) => `long screw / ${n}: ${f2(c.ratio)} times, true value between ${f2(c.low)} and ${f2(c.high)} (97 of 100)`).join("; ") || "too few usable rounds"; };
 function nextStep(pulls) {
   const main = pulls.filter(p => ["thick stick", "long screw", "middle stick"].includes(p.piece)), kinds = new Set(main.filter(p => p.round <= 15).map(p => p.piece)); if (!kinds.has("long screw") || kinds.size < 2) return null;
-  const first = main.filter(p => p.round <= STEP1), top = Math.max(...first.filter(p => p.round <= 15).map(p => p.round)), two = P => TWO_STEPS.map(q => compare(P, ...q.split("/"), false)), found = P => { const [t, m] = two(P), less = (t.high ?? 9) < 1, more = (m.low ?? 0) > 1; return less && more ? "between" : more ? "yes" : less ? "no" : ""; };
-  if (top < 12) return `Next: round ${top} of 12. The answer counts after round 12: go on, also if it looks clear now.`;
-  if (found(first)) return `Next: nothing. 12 rounds gave the answer: ${ANSWER[found(first)]} Finished.`;
+  const first = main.filter(p => p.round <= STEP1), two = P => TWO_STEPS.map(q => compare(P, ...q.split("/"), false)), found = P => { const [t, m] = two(P), less = (t.high ?? 9) < 1, more = (m.low ?? 0) > 1; return less && more ? "between" : more ? "yes" : less ? "no" : ""; };
+  const kept = new Set(first.filter(good).map(p => p.round + p.piece)), here = new Set(first.map(p => p.round)), lost = new Set(first.filter(p => !kept.has(p.round + p.piece)).map(p => p.round)).size, whole = [...here].filter(r => kept.has(r + "long screw") && (kept.has(r + "thick stick") || kept.has(r + "middle stick")) && !first.some(p => p.round === r && !kept.has(r + p.piece))).length, gap = Math.min(...here) - 1;      // rounds are counted, not read off the highest number: a spoiled one is done again, and a second phone has only its own
+  if (whole < 12 && first.length === main.length) return `Go on: ${whole} of 12 rounds are whole${lost ? `, ${lost} spoiled` : ""}.${gap === 1 ? " Round 1 is" : gap > 1 ? ` Rounds 1 to ${gap} are` : ""}${gap > 0 ? " missing here: on another phone, or typed as another ground?" : ""} The answer comes after 12, also if it looks clear now.`;
+  if (found(first)) return `${answer(found(first), first)} Finished after 12 rounds, no more pulls needed.\nWhy: ${sums(first)}.`;
   const [on, w] = goesOn(...two(first)), more = new Set(main.filter(p => p.round > STEP1 && good(p)).map(p => p.round)).size;
-  if (!on) return `Next: stop. Not decided and under half way (${w || "too few usable rounds"}). The answer: no clear difference in this ground.`;
-  if (more < 8) return `Next: 8 more rounds on another day, numbers 41 to 48 (${more} done). Not decided, but half way or more (${w}).`;
-  return `Next: nothing. This was the last look: ${found(main) ? ANSWER[found(main)] : "not decided. That is an answer too."}`;
+  if (!on) return `No clear winner in this ground. ${answer("", first)}Stop here, more rounds would hardly change it.\nWhy: not decided and under half way. ${w || "Too few usable rounds"}.`;
+  if (more < 8) return `Not clear yet, but close: 8 more rounds on another day, numbers 41 to 48 (${more} done).\nWhy: not decided, but half way or more. ${w}.`;
+  return `${found(main) ? answer(found(main), main) : "No clear winner in this ground, also after 20 rounds. That is an answer too. " + answer("", main).trim()} Finished, this was the last look.\nWhy: ${sums(main)}.`;
 }
 function compare(pulls, a, b, steps = true) {
   if (steps && level(a, b) === 97) pulls = twoSteps(pulls)[0];
@@ -88,7 +93,7 @@ function compare(pulls, a, b, steps = true) {
   const ok = R.filter(r => A.get(r).end === "out" && B.get(r).end === "out" && Math.max(A.get(r).kg, B.get(r).kg) < top && A.get(r).kg > 0 && B.get(r).kg > 0), lost = R.length - ok.length;
   if (ok.length < ENOUGH) return {rounds: ok.length, lost};
   const d = ok.map(r => Math.log(A.get(r).kg / B.get(r).kg)), n = d.length, m = d.reduce((x, y) => x + y, 0) / n, s = Math.sqrt(d.reduce((x, y) => x + (y - m) ** 2, 0) / (n - 1)), w = (level(a, b) === 97 ? T985 : T975)[Math.min(n - 1, 30)] * s / Math.sqrt(n);
-  return {rounds: n, lost, ratio: Math.exp(m), low: Math.exp(m - w), high: Math.exp(m + w), scatter: s / Math.SQRT2};
+  return {rounds: n, lost, wins: d.filter(x => x > 0).length, below: d.filter(x => x < 0).length, ratio: Math.exp(m), low: Math.exp(m - w), high: Math.exp(m + w), scatter: s / Math.SQRT2};
 }
 const soilsOf = pulls => Object.keys(SOILS).filter(s => pulls.some(p => p.soil === s));
 function report(pulls, P, invented) {
@@ -102,7 +107,7 @@ function report(pulls, P, invented) {
       if (scoop(n) && g.length) o.push(`    ${n}, every pull in kg: ${k.sort((x, y) => x - y).map(f2).join(", ")}. It digs in or it skates: if these fall into two groups, the middle one says little.`); }
     for (const a of ["flat plough", "folded plough"]) for (const b of ["long screw", "plate"]) { const X = [a, b].map(n => here.filter(p => p.piece === n && good(p))); if (Math.min(X[0].length, X[1].length) < ENOUGH) continue; const m = (x, k) => f2(median(x.map(p => p[k] || 0)));
       o.push(`  ${a} against ${b}, both numbers: first 5 cm ${m(X[0], "first")} against ${m(X[1], "first")} kg, after 60 cm ${m(X[0], "late")} against ${m(X[1], "late")} kg (0 = it had come out). Say both, never only one.`); }
-    if (nextStep(here)) o.push("  " + nextStep(here));
+    if (nextStep(here)) o.push("  " + nextStep(here).replace("\n", "\n  "));
     if (twoSteps(here)[1]) o.push("  Rounds 1 to 12 had ended the test. The rounds from 41 on are not used for the long screw against the two sticks.");
     for (const [a, b] of PAIRS) { const c = compare(here, a, b); if (!("ratio" in c)) continue; const q = P.ratios[`${PIECES[a]}/${PIECES[b]}`][SOILS[s]];
       o.push(`  ${a} / ${b}: ${f2(c.ratio)} times (true value between ${f2(c.low)} and ${f2(c.high)}, ${c.rounds} rounds), ${c.low > 1 || c.high < 1 ? "a clear difference" : "no clear difference (not a proof that they are equal)"}. Predicted ${f2(q.best)} (${f2(q.low)} to ${f2(q.high)}): ${c.low > q.high || c.high < q.low ? "SUMS WRONG here" : "fits"}.` + (c.lost ? ` ${c.lost} rounds ended at a limit and are missing here: look at them by hand.` : "")); }

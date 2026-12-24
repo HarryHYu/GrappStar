@@ -6,12 +6,12 @@
     python3 cart.py empty                 writes my_pulls.csv with empty boxes and, for the table, the drawn order
     python3 cart.py analyse FILE OUT      figures, numbers.tex and RESULTS.txt from a table of pulls
 A FILE with PRETEND in its name, or with the word in its notes, gets the word PRETEND on every figure and beside every number.
-Columns: cart, round, place (at the table 1 or 2, outside 1 to 3 as drawn from the cup), kind (blocked, free), peak, end, weight (same unit as peak), thread (what the guide eats, 1 outside), limit (1 = stopped at the limit), left_out (reason or empty), note"""
+Columns: cart, round, place (at the table 1 or 2, outside 1 to 3 in the printed order), kind (blocked, free), peak, end, weight (same unit as peak), thread (what the guide eats, 1 outside), limit (1 = stopped at the limit), left_out (reason or empty), note"""
 import csv, itertools, math, os, sys
 import numpy as np
 from scipy import stats
 H = os.path.dirname(os.path.abspath(__file__))
-ROUNDS = {"table": 8, "outdoor": 6}; ORDER = {"table": "FFFBBFBB", "outdoor": None}         # which kind comes first, as drawn on the test sheet. Outside the order of each round comes from a cup on the day (SAND_DAY, page 1), and place is 1 to 3: a third kind, wheels turned by a helper, is pulled in the same rounds
+ROUNDS = {"table": 8, "outdoor": 6}; ORDER = {"table": "FFFBBFBB", "outdoor": None}         # which kind comes first, as drawn on the test sheet. Outside the order of each round is printed (SAND_DAY, page 1: LFT TFL FLT TLF LFT TFL), and place is 1 to 3: a third kind, wheels turned by a helper, is pulled in the same rounds
 GUESS = {("table", "blocked"): (1.4, .9, 2.5), ("table", "free"): (.7, .3, 1.3), ("table", "ratio"): (2., 1.2, 3.5), ("outdoor", "blocked"): (1., .7, 1.9), ("outdoor", "free"): (.55, .25, 1.1), ("outdoor", "ratio"): (1.8, 1.1, 3.2)}
 WEIGHT, THREAD, NAME = {"table": 185., "outdoor": 5.}, {"table": 1.3, "outdoor": 1.}, {"table": "Table, 185 g, salt", "outdoor": "Outside, 5 kg, sand"}
 COLS = "cart,round,place,kind,peak,end,weight,thread,limit,left_out,note".split(",")
@@ -81,6 +81,7 @@ def figures(R, out, fake):
             for x in np.linspace(.3, .78, 1 if fig.get_figwidth() < 4 else 2): fig.text(x if fig.get_figwidth() > 4 else .64, .55, "PRETEND", fontsize=30, color="#B00020", alpha=.28, rotation=18, ha="center", va="center", weight="bold")
             fig.text(.995, .995, "PRETEND DATA. Nobody pulled this.", color="#B00020", ha="right", va="top", fontsize=8, weight="bold")
         for e in ("pdf", "png"): fig.savefig(os.path.join(out, f"{n}.{e}"), dpi=200)
+        if fake: __import__("sys").path.insert(0, __import__("os").path.join(__import__("os").path.dirname(__import__("os").path.abspath(__file__)), "../../../../testkit")); from stamp import stamp; stamp(os.path.join(out, f"{n}.png"), "PRETEND")
         plt.close(fig)
     def log(ax, t, y=True): a = ax.yaxis if y else ax.xaxis; (ax.set_yscale if y else ax.set_xscale)("log"); a.set_major_locator(FixedLocator(t)); a.set_minor_locator(NullLocator()); a.set_major_formatter(FuncFormatter(lambda v, _: f"{v:g}"))
     C = [c for c in R if "ratio" in R[c]]

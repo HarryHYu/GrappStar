@@ -28,7 +28,7 @@ Measured in the meshes of the drawing (geom.py).
 | Drill thread outside, core | 16.0 mm, 9.6 falling to 5.8 mm |
 | Thread pitch, point | 12 mm, last 14 mm taper to a 0.6 mm point |
 | Arm angle fully out | 49.75 degrees below level, tips lean back toward the rover |
-| Drill length in the soil, depth of the tip | 61 mm, 46 mm |
+| Drill length in the soil, depth of the tip | 61 mm, 46 mm (round 11: 65 mm, 50 mm, not summed again; deeper holds a little more) |
 | Distance between the two drills | 46 mm |
 | Rope leaves the dart | 18 mm above the ground, 3 to 8 degrees upward |
 | Drill motor | stall 0.13 to 0.18 N m (worked out from current, never measured), 100 turns a minute at 12 V |
@@ -199,20 +199,22 @@ Write the prediction down before pulling. Pull slowly, note the peak.
 
 | Ground | Stick 20 mm, 100 deep: best (range) | 200 deep | 300 deep | Stick 10 mm, 50 deep | Dart divided by the 100 deep stick |
 |---|---|---|---|---|---|
-| Dry sand | 7 N (3 to 16) | 34 (15 to 65) | 87 (38 to 150) | 0.9 (0.4 to 3) | 0.9 (0.25 to 1.5) |
+| Dry sand | 7 N (3 to 16) | **24 (10 to 65)** | **61 (27 to 150)** | 0.9 (0.4 to 3) | 0.9 (0.25 to 1.5) |
 | Damp sand | 33 N (9 to 63) | 105 (29 to 195) | 210 (60 to 390) | 8 (1.6 to 15) | 0.4 (0.25 to 1.5) |
 | Dug bed | 31 N (9 to 55) | 85 (26 to 155) | 155 (50 to 280) | 7.5 (1.9 to 14) | 0.55 (0.25 to 1.5) |
 | Settled loam | 90 N (21 to 165) | 250 (57 to 460) | 450 (105 to 830) | 22 (5 to 41) | 0.4 (0.25 to 1.5) |
 | Firm lawn | 230 N (45 to 420) | 650 (115 to 1190) | 1160 (210 to 2150) | 58 (11 to 105) | drills stop early, no prediction |
 
-**One method for all upright sticks** (stick.py): a stiff free stick with the soil pressure of Brinch Hansen (1961). Best = middle soil of the class. Dry sand: 1.5 times that, because the formula is low there. High end = 1.3 times Hansen in the strong soil of the class (90 %). Low end = Broms in the middle soil.
+*Changed once more on 24 December 2026, before any pull: dry sand, 200 and 300 deep. Before: 34 (15 to 65) and 87 (38 to 150). 24 published lines, sticks and bars 14 to 50 cm deep in dry sand ([Christensen 1961](https://www.geo.dk/media/1390/geodgibulletinno12.pdf), [Jugdernamjil 2021](https://cot.unhas.ac.id/journals/index.php/ialt_lti/article/download/1074/855)), lie at 0.7 of our old best guess in the middle. With the new one 22 of the 24 lie inside our range. Loose sand holds 0.5 to 1.4 of it, dense sand 0.9 to 2.8. The 100 deep stick stays: no published pull there speaks against it.*
+
+**One method for all upright sticks** (stick.py): a stiff free stick with the soil pressure of Brinch Hansen (1961). Best = middle soil of the class. Dry sand: 1.5 times that down to 10 cm, because the formula is low there, and 1.05 times from 14 cm on. High end = 1.3 times Hansen in the strong soil of the class (90 %). Low end = Broms in the middle soil.
 
 Why Hansen and not Broms:
 
 - **The 20 concrete posts in section 3.5** have the same proportions as our stick (5 to 6 times as deep as thick), stand in soils with cohesion 7 to 19 kPa and friction 30 to 40 degrees, and were pulled in under 25 minutes. My script gives the report's own Hansen sums again within 2 %. (It says 8 or 9 inches thick, not which site has which. I took what fits its sums: 9 at the last two.) Measured / Hansen: 0.82, 0.85, 1.04, 1.37, 1.00. Measured / Broms: 2.9 to 3.5. The report advises 0.85 times Hansen for safe design. For a best guess I use 1.
 - Broms does not let friction help the cohesion. That is right for soaked clay pulled fast, not for garden loam.
 - Finite elements for an upright 50 mm blade in c 10 kPa soil give 660 N ([Chi and Kushwaha 1989](https://library.csbe-scgab.ca/docs/journal/31/31_2_135_ocr.pdf)): 0.78 of Hansen, 3.1 of Broms.
-- Road posts 178 mm thick ([report 405-1](https://library.ctr.utexas.edu/hostedPDFs/tti/405-1.pdf), [343-1](https://library.ctr.utexas.edu/hostedPDFs/tti/343-1.pdf)): measured / Hansen 0.7 to 2.1 in wet clay, 1.4 to 2.2 in crushed stone. Rods in glass beads: 1.0 to 1.6. So dry ground gets the factor 1.5.
+- Road posts 178 mm thick ([report 405-1](https://library.ctr.utexas.edu/hostedPDFs/tti/405-1.pdf), [343-1](https://library.ctr.utexas.edu/hostedPDFs/tti/343-1.pdf)): measured / Hansen 0.7 to 2.1 in wet clay, 1.4 to 2.2 in crushed stone. Rods in glass beads: 1.0 to 1.6. So dry ground gets the factor 1.5, but only down to 10 cm (see the change above).
 
 The low end is unlikely. I keep it for two reasons: the top 10 cm of a garden can be dry, cracked or loose, and I found no published pulls of a 10 to 20 mm stick with the soil values beside them.
 
@@ -243,6 +245,40 @@ Also note how deep it goes before it stops. Prediction: all the way in the bed, 
 | Dry sand | 3 to 14 N (0.3 to 1.4 kg) | 17 N | 16 N or more: the project is right |
 
 The nose should rise 5 to 15 degrees before the dart lets go. If the dart slides back flat, my picture of the failure is wrong.
+
+## 7b. The same exam for the scoop
+
+24 December 2026. The stick's formula was too hopeful in dry sand (part 7). Is the scoop's too? **For a level pull: no. The pulls of others give no reason to lower the 5.5 kg (3 to 7) of the 140 g scoop. For a line that pulls steeply upward: yes, one of the two sums is 2 to 4 times too hopeful.** None of our scoops has been pulled.
+
+Two sums stand behind the scoop's hold: [sum C](../../docs/next_version/anchor_c/dragsim.py) and [sum A](../../docs/next_version/anchor_a/sums/dragsim.py). Both had to foresee 25 lines from 5 sources, all in dry sand or dry grains ([scoop_exam.py](scoop_exam.py), [scoop_exam.txt](scoop_exam.txt)). 20 of them neither sum had seen before. **Number = our sum divided by what was measured. Over 1: too hopeful.**
+
+| What others pulled | Measured | Sum C | Sum A |
+|---|---|---|---|
+| Upright steel plate, 30 mm wide, 1 to 4 cm deep, dry sand, 4 lines ([thesis on wheel lugs](https://ritsumei.repo.nii.ac.jp/record/10657/files/k_%201021.pdf)) | 0.6 to 6.5 N | 0.4 to 0.8 | 0.1 to 0.2 |
+| Upright plate 38 x 25 mm, 5 cm deep, poppy seeds and glass beads, 5 lines ([2013](https://arxiv.org/pdf/1303.7065)) | 3.5 to 8.9 N | 1.2 to 2.4 | 0.15 to 0.8 |
+| **The same plate, 28 degrees, nose down, like our blade,** 5 lines | 2.5 to 6.3 N | **0.4 to 0.85** | **0.1 to 0.6** |
+| **Small fixed anchor,** blade 152 x 152 mm, buried 15 and 23 cm, loose dry sand, 2 lines ([thesis 2014](https://digitalcommons.uri.edu/theses/365), table 14) | 272 and 945 N | **1.5 and 0.7** | **0.8 and 0.35** |
+| Buried plates 15 and 30 cm wide, pulled steeply **up** (40 degrees off straight up), 4 lines (same thesis, table 13) | 102 to 621 N | **2.5 to 4.6** | 0.6 to 1.8 |
+| Thrown plough, 250 g ([2025](https://aschepelmann.github.io/papers/ICRA2025.pdf)), its size read off a photo | 75 N | 1.1 | 0.9, fitted to it |
+| Ship anchor model, blade 71 x 90 mm, 4 lines ([2025](https://ora.ox.ac.uk/objects/uuid:13903c6f-a7af-4752-ad0c-89a6278d114f/files/snp193c81n)) | 22 to 27 N | 0.9 to 1.55, fitted to it | 1.0 to 1.35, fitted to it |
+
+**Marks**
+
+| Only what the sum had not seen | Within 1.5 times | Within 2 times | Middle |
+|---|---|---|---|
+| Sum C, pulled level, 16 lines | 8 | 12 | 0.8 |
+| Sum A, pulled level, 16 lines | 3 | 5 | 0.3 |
+| Sum C, pulled up, 4 lines | 0 | 0 | 3.1 |
+| Sum A, pulled up, 4 lines | 2 | 4 | 1.0 |
+
+- **Neither sum is good on small plates, but level they err on the careful side.** Sum A does not know that sand also pushes from beside a narrow plate, so it is far too low there. On whole anchors, which is what the scoop is, 13 of 14 answers lie within 2 times, but 9 of those 14 come from tests that a sum was fitted to.
+- **The loose sand of the 2014 thesis has an unusually high friction, 42 to 43 degrees.** With the 33 degrees that we would have taken, sum C gives 0.9 and 0.45 for the small anchor and still 1.7 to 3.0 for the plates pulled up.
+- **What stays:** 5.5 kg (3 to 7) and the pass mark 4.3 kg on sand morning 2. A sum that errs by 1.5 times gives 3.7 to 8 kg, nearly the range that stands on the sheet. We also do not raise it.
+- **The 2.1 and 2.9 kg on sand morning 1 have nothing to do with the scoop.** They are the border for the cart with turned wheels.
+- **Be careful with one table:** [the scoop checked](../../docs/next_version/scoop_checked/README.md) says that a line 10 degrees up costs nothing and 20 degrees costs 10 to 30 %. That comes from sum C and from a third sum. Sum C is too hopeful when plates are pulled steeply up. So keep the line low.
+- **Not examined: how often it digs in when laid by hand.** The old "86 to 100 of 100" is now [10 to 100, we plan with 85](../../docs/next_version/scoop_tips/THROWN.md). We found no published count for so light a blade. The plough went under in 20 of 20 pulls and the ship anchor model dug in in all four sands, but they weigh 2 and 5 times as much for each cm2 of blade. Only the sand can say this.
+- **Weak points of this exam:** seeds and glass beads are not sand. For the 38 x 25 mm plate we used the smooth curve that its authors laid through their measurements, not the single points. The thesis gives one pull for each line. A third sum (83 N for the 140 g scoop) was not examined.
+- **Left out:** a flat blade in sand made like Moon soil ([2021](https://arxiv.org/pdf/2111.01523)): forces are shown, but we did not find its width.
 
 ## 8. Errors in the existing model
 

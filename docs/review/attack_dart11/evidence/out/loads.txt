@@ -6,6 +6,7 @@ ROPE PULL AT WHICH EACH PLACE REACHES ITS LIMIT, N on the rope, both drills hold
    arm's stop horn, PLA                                         104  /     52
    rope post, black, ends free to turn                          124  /    124
    rope post, PLA                                                93  /     93
+   (sleeve: the dart team's own sum is lower and counts: 40 to 57 / 20 to 29 N, kedge/round11/checks/SLEEVE_OWN.md)
    the program stops the winch at 40 N, never over 50; without it: pull_chain.py. The sheets allow 40 N on PLA, 80 N on black
 
 WHAT 4 kg ON THE PLASTIC DART SAY ABOUT 8 kg ON THE BLACK ONE

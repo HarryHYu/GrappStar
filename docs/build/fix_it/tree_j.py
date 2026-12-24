@@ -74,3 +74,37 @@ item("m_print", "The print stopped half way, or in the night", "s_plate", "rp_st
 item("m_sprt", "The print stopped half way, or in the night", "s_plate", "rp_stop", None, False)
 # the drills turn the wrong way: one tap from the list of the dart, not hidden behind wires and battery
 item("m_mech", "The drills screw out, not in", "d15b", "m_wrong2", 1)
+
+# the day after a failure (three tired readers of another team): the drill's no, and a part that broke while its supports came off
+E("sd_no", "This is a NO. That is a result", [
+    "The number counts. Write the mm, also 0. Photo of the page into the chat.",
+    "Look once. Two dents: turn right. One dent: turn left. Turned the other way, or the point broken? Then nothing is decided yet.", "All the ground dry, also the bed? <b>Too dry to say. Water one spot (one can, two evenings before) and try again.</b>",
+    "Enough for today. Another day: <b>the other drill, a second place, 1 kg, 5 tries.</b> Page 6 of the thin folder.",
+    "Never push harder than 1 kg to get a yes. Print no strong black parts and no launcher now."],
+    [("EW", "In mm along the drill. Not in at all is 0."), ("PN", "right way round (two dents: right, one dent: left)? Point not broken? Then the other drill, in a second place."), ("PN", "**At 1 kg: 5 tries beside the bed, 5 in it.**"), ("DG", "Too dry to say. Water one spot (one can, two evenings before) and try again."), ("BI", "Never push harder than 1 kg."), ("PN", "**the strong black dart parts**"), ("PN", "**all launcher plates, also the key test:**")], risk="dig", kind="ok", pic="d_bite", still="sd1")
+N["sd_no"].update(ol="Written down. Back to the start", sl="Check it step by step")
+item("m_sdrill", "The drill did not go in at all", "d_bite", "sd_no", 1)
+N["gbt3"].update(still="ask", ol="Understood. Back to the start", sl="We did all that")
+E("sup_br", "That happens. Keep both bits", [
+    "<b>A thin tongue</b> of the lid or a tray: tape it, build on.",
+    "<b>Body, arm, leg, shaft, cap or drill:</b> it carries load. Do not glue it, print that one again. The files lie in the print folder, in <b>spare_dart_pieces</b>.",
+    "Look at the sheet <b>00_THIS_BROKE</b> there first: most breaks need no new print.",
+    "Next time: glasses on, pull the support sideways, in small pieces."],
+    [("ON", "tape over the lid, build on"), ("PH", "If something snaps, keep the piece and photograph the broken face."), ("RF", "most breaks need no new print."), ("PH", "its wide ends are only 2 mm thick, snap supports off sideways")], pic="d16", still="ev_k")
+N["sup_br"].update(sl="Which part was it?")
+item("m_print", "It broke when I took the supports off", "d16", "sup_br", 3)
+N["ev_k"]["t"] = "What broke?"
+
+# six days with only the phone page: two accidents that had no page
+E("no_scale", "What works without a scale", [
+    "<b>Kitchen scale broken:</b> no drill, no nail. Without it nobody knows the push.",
+    "<b>Luggage scale broken:</b> build one from a round stick, thread and water bottles. Sheet <b>PULL_WITHOUT_A_SCALE</b>, in First_week.zip, folder sheets. It needs a kitchen scale and an hour.",
+    "Both broken: today a print, photos, or put the plastic dart together."],
+    [("BI", "one drill, a kitchen scale"), ("PWS", "Pull on the middle of a stick and it bends"), ("PWS", "30 minutes to build, 30 to mark.")], pic="s_screw", still="ask")
+E("no_adult", "Stop now. No pull and no dig without the adult", [
+    "Cord slack, then off. Hands away. A piece in the ground stays there.",
+    "Write down what you have and <b>stopped</b> beside the round.",
+    "Another day, with the adult: the <b>whole round</b> again, new number. Both rounds stay on paper."],
+    [("GY", "**Only one person came?** No pulls today."), ("GY", "do the whole round again with a new number. **Both rounds go to the reader.**")], kind="stop", pic="s_cord", still="ask")
+item("m_small", "The scale is broken", "s_screw", "no_scale")
+item("m_small", "The adult has to go", "s_cord", "no_adult")

@@ -43,11 +43,13 @@ Every building step as a picture. **Orange and yellow** is what goes in now, the
 
 **If a part stops:** push with your thumbs only, never with a hammer. Take it out again, look for the shiny spot, file a little there, try again. The table "Too tight or too loose?" in the cleaning sheet of the first plastic dart (KEDGE_v37_after_the_print) says where to file. **Screws:** stop as soon as the part lies flat. A screw must never pull a part into its place.
 
+**The black dart is first built DRY as well, exactly like this,** with the two card rolls and the rope. In that state come the bucket for each drill, the 8 kg on the rope and the first drops (run sheet section 9, page FIRST_DROPS). Then it comes apart once, and the third build starts.
+
 ## What is what
 
 ![The big plate, seen from the front of the printer. The six-sided pieces are all the same, two are spares. In the first build the only small tool you need is the small round post (step 18).](../../out39/review/build/names.jpg "150 mm")
 
-**Third build: the parts come from five smaller files.** The black parts, the covers and the drills look as above. New, and only for the third build:
+**Third build: the parts come from smaller files, the black ones in three goes, the body last.** The black parts, the covers and the drills look as above. New, and only for the third build:
 
 | ![](../pictures/3_dart_soft_parts_TPU.jpg "85 mm") | ![](../pictures/3_dart_key_of_the_ON_plug_PLA.jpg "85 mm") |
 |---|---|
@@ -61,7 +63,7 @@ Every building step as a picture. **Orange and yellow** is what goes in now, the
 |---|---|
 | Nose pointing at you, tubes away from you. The arm's flat finger hangs down on the side of the body. | One small dimple is left, two are right. The threads also lean the other way. |
 
-Arms and caps are mirror images: a left one does not fit on the right. **The drills are mirror images too, but a drill fits on the wrong arm and nothing stops you:** count the small dimples. Write L and R on all of them with a pen now. The two round shafts are the same part, and so are the six-sided pieces.
+Arms and caps are mirror images: a left one does not fit on the right. **The drills are mirror images too, but a drill fits on the wrong arm and nothing stops you:** count the small dimples. The new drills also have an L or an R sunk into the cone, and 11 on the other side: 11 means only for this body. The new arms have 11 on the head too. Write L and R on all of them with a pen now. The two round shafts are the same part, and so are the six-sided pieces.
 
 ## 0  Five brass inserts (first and third build)
 
@@ -145,7 +147,7 @@ No picture: this is soldering, the run sheet and the wiring guide show it. The t
 |---|---|
 | First build: empty | Third build: with the boards on |
 
-The small corner marks look up, the broad tongue of the lower tray points to the nose. First build: slide in the lower tray first, under the lower pair of lips, then the upper tray, under the upper pair. The upper one has two long thin ears: they point to the tail (it goes in the wrong way round too). It jams at the very end: that is right, it is a wedge. **Right when** the small tongues of both trays stand about 1.5 mm out of the tail. If not, scrape the undersides of the lips again. Do not push on the thin tongues, push beside them.
+The small corner marks and the arrow look up, the arrow points to the nose, the broad tongue of the lower tray points to the nose. First build: slide in the lower tray first, under the lower pair of lips, then the upper tray, under the upper pair. The upper one has two long thin ears: they point to the tail (it goes in the wrong way round too). It jams at the very end: that is right, it is a wedge. **Right when** the small tongues of both trays stand about 1.5 mm out of the tail. If not, scrape the undersides of the lips again. Do not push on the thin tongues, push beside them.
 
 Third build: both together, wired. First the cap on the 3-pin socket, tape over the battery board's pads, and a layer of Kapton tape over the wires that lie on the cells. Never push hard.
 

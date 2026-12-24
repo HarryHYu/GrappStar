@@ -39,7 +39,7 @@ SHAPES = {   # name: (how it is made, corners expected, width / height expected)
 
 
 def one(fn, letter="E", tmp=None, note="", **k):
-    x = dict(file=os.path.basename(fn), path=str(fn), take=None, turn=k.get("turn", 0), **p.probe(str(fn))); x["from"] = p.second(note); return p.ready(letter, x, str(tmp), p.filters())
+    x = dict(file=os.path.basename(fn), path=str(fn), take=None, turn=k.get("turn", 0), **p.probe(str(fn))); x["from"] = p.second(note); return p.ready(letter, x, str(tmp))
 
 
 @pytest.fixture(scope="module")
@@ -127,9 +127,9 @@ def test_left_out(quick, capsys):
     code, t = go("leave out = \n"); assert code == 0 and "'parts'" in f("long") and "Left out" not in t                                          # an empty line changes nothing
     code, t = go("leave out = c and F\n"); say = (out / "SAY_long.txt").read_text(); assert code == 0 and "C.mp4 is not used" in t and "Left out, with their words: C, F." in t and "\n  C " not in t and "\n  F " not in t
     for a in ("launcher parts", "how many"): assert a not in f("long")
-    assert "These parts are real" not in say and "shapes" not in say and "I pull slowly" in say and "[number] kilos, on [day]" in say
+    assert "only the parts in the clip" not in say and "Shapes" not in say and "Pulled slowly" in say and "[number] kg, on [day]" in say
     old = f("long"); code, t = go("leave out = CFG\n"); assert code == 1 and "opening = hand" in t and "last good film" in t and f("long") == old          # the short film: too many computer pictures
-    code, t = go("Leave_out = C, F, G\nopening = hand\n"); assert code == 0 and "Long screw" not in f("long") and "It held" not in f("short") and "kilos" not in (out / "SAY_short.txt").read_text() and "measured [number] kilos" not in (out / "SAY_long.txt").read_text()
+    code, t = go("Leave_out = C, F, G\nopening = hand\n"); assert code == 0 and "Long screw" not in f("long") and "It held" not in f("short") and "kg, on" not in (out / "SAY_short.txt").read_text() and "Measured: [number] kg" not in (out / "SAY_long.txt").read_text()
     code, t = go("leave out = B C D E F G I\nopening = hand\n"); assert code == 1 and "at least 3:00" in t and "seconds are missing" in t and "G (26 s, one whole pull" in t
     code, t = go("leave out = A, M, N, O, S, C\n"); assert code == 0 and "A stays" in t and "M stays" in t and "N stays" in t and "O only comes in" in t and "do not know S" in t and "'hand'" in f("long")
 
@@ -165,7 +165,7 @@ def test_check_finds_what_is_wrong(tmp_path):
     assert any(h == cf.BAD and "length" in t for h, t in cf.measure(str(a), "long"))
 
 
-def test_spoken_text_fits():
+def test_facts_and_questions_no_text_to_read_aloud():
     for cut, w in ((r.long_cut(), na.LONG), (r.short_cut(), na.SHORT)):
         q = na.plan(cut, w); assert all(a[0] + a[1] <= b[0] for a, b in zip(q, q[1:]))
-    with pytest.raises(AssertionError): na.plan(r.short_cut(), {**na.SHORT, "2.hand": "word " * 30 + "."})
+    with pytest.raises(AssertionError): na.plan(r.short_cut(), {**na.SHORT, "2.hand": ("We have built an anchor.", "What is it?")})

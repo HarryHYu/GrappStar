@@ -7,15 +7,16 @@ label,.lab{display:block;font-weight:700;margin:14px 0 5px}input,select,textarea
 input.big{font-size:30px;font-weight:700;height:66px}button{cursor:pointer;font-weight:700}button.main{background:#111;color:#fff;font-size:22px;min-height:64px;margin-top:16px}
 .row{display:flex;flex-wrap:wrap;gap:8px}.row>*{flex:1 1 130px;width:auto}.row>button[aria-pressed=true]{background:#111;color:#fff}
 button:focus-visible,input:focus-visible,select:focus-visible{outline:4px solid #111;outline-offset:2px}
-.msg{border:3px solid #111;border-radius:8px;padding:10px 12px;margin:12px 0;font-weight:700}.msg.bad{border-color:#8c1d18;color:#8c1d18}.small{font-size:16px;color:#333}
+.msg{border:3px solid #111;border-radius:8px;padding:10px 12px;margin:12px 0;font-weight:700}.msg.loud{font-size:23px;line-height:1.3}.msg.bad{border-color:#8c1d18;color:#8c1d18}.small{font-size:16px;color:#333}
 #inv{background:#8c1d18;color:#fff;font-weight:700;text-align:center;padding:10px;border-radius:8px;margin-bottom:10px}
-table{border-collapse:collapse;width:100%;font-size:16px;table-layout:fixed}td{overflow-wrap:anywhere}th:nth-child(1){width:15%}th:nth-child(3){width:21%}th:nth-child(4){width:14%}th:last-child{width:92px}td,th{border-bottom:1px solid #bbb;text-align:left;padding:4px}td button{min-height:50px;padding:4px 6px;font-size:15px;width:78px;margin:5px 0}details{margin-top:8px}#setup{border-top:3px solid #111;margin-top:16px}#lastpull,#next{scroll-margin-top:8px}#chart svg{width:100%;height:auto;border:1px solid #bbb}ol{padding-left:24px}li{margin:8px 0}[hidden]{display:none!important}
+table{border-collapse:collapse;width:100%;font-size:16px;table-layout:fixed}td{overflow-wrap:anywhere}th:nth-child(1){width:15%}th:nth-child(3){width:21%}th:nth-child(4){width:14%}th:last-child{width:92px}td,th{border-bottom:1px solid #bbb;text-align:left;padding:4px}td button{min-height:50px;padding:4px 6px;font-size:15px;width:78px;margin:5px 0}details{margin-top:8px}#sheetin table{font-size:18px}#sheetin th,#sheetin td{padding:3px;width:auto;border:0}#sheetin tr>:first-child{width:34px;font-weight:700}#sheetin input{padding:4px;text-align:center;font-weight:700;min-width:0}#sheetin input.odd{border:4px solid #8c1d18}#sheetin input:disabled{border-style:dashed;color:#111;opacity:1}#setup{border-top:3px solid #111;margin-top:16px}#lastpull,#next{scroll-margin-top:8px}#chart svg{width:100%;height:auto;border:1px solid #bbb}ol{padding-left:24px}li{margin:8px 0}[hidden]{display:none!important}
 </style></head><body>
 <!--COPY NOTE-->
 <div id="inv" hidden>PRACTICE. INVENTED DATA, NOT A MEASUREMENT</div>
 <h1>Garden pull test</h1>
 <p class="small">Here: thick stick, long screw, middle stick, and the cart in the sand. The drill by hand, the small screw and the kitchen table are on the other page: <a id="door" href="https://claude.ai/artifact/QGF86sda5SYdfYjXH2otcT" target="_blank" rel="noopener">Garden test day</a></p>
-<p class="small" id="store" role="status"></p><button id="allout0" hidden></button><div id="twice" class="msg bad" role="status" hidden></div>
+<p><b>Write every number on the paper form first. This page is only the second copy.</b></p>
+<p class="small" id="store" role="status"></p><button type="button" id="bring" hidden>Bring my numbers back</button><button id="allout0" hidden></button><div id="twice" class="msg bad" role="status" hidden></div>
 <details id="setup" open><summary id="setupsum">Test, soil, pieces</summary><div class="lab">Which test</div><div class="row" id="way"></div>
 <div id="garden"><div class="lab">Soil</div><div class="row" id="soil"></div>
 <div class="lab">Pieces in your rounds</div><div class="row" id="set"></div><p class="small">The garden days: first morning rounds 1 to 6, second morning rounds 7 to 12, with thick stick, long screw and middle stick. In rounds 11 and 12 one pull more, stick in screw hole. After that, not tired? Rounds 13 to 15 straight up. Never split a round. The kilos come from the film: the highest in the first 5 cm on the ruler. The number on the slip tells you on the form which round and piece it was. After round 12 this page says under the picture: finished, stop, or 8 more rounds. For the 8 more type 41 as the round once, the page counts on from there.</p></div>
@@ -27,8 +28,10 @@ table{border-collapse:collapse;width:100%;font-size:16px;table-layout:fixed}td{o
 </details>
 <div id="half"></div>
 <p id="lastpull" class="msg" role="status" hidden></p>
+<div id="copybox" hidden><button type="button" id="copyall"></button><p id="alltold" role="status" style="font-weight:700"></p><textarea id="alltext" rows="5" readonly hidden aria-label="Everything as text"></textarea></div>
+<p id="overWord" class="msg" hidden></p><button type="button" id="over" hidden></button>
 <h2 id="next"></h2>
-<p class="small" id="newphone">Pulled some rounds already, on another phone or on paper? Then type the next round number, not 1.</p>
+<p class="small" id="newphone"></p><div id="oneground" class="msg" hidden></div>
 <form id="f" autocomplete="off" novalidate>
 <div id="whichBox"><div class="lab" id="whichl"></div><div class="row" id="which"></div></div>
 <div class="row"><div><label for="round">Round</label><input id="round" inputmode="numeric"></div><div><label for="piece">Piece</label><select id="piece"></select></div></div>
@@ -41,15 +44,16 @@ table{border-collapse:collapse;width:100%;font-size:16px;table-layout:fixed}td{o
 <button type="button" id="ground" style="margin-top:8px">Soil of this morning, once a day</button><div id="groundBox" hidden><label for="g1">Label on the closed jar</label><input id="g1" autocomplete="off"><label for="g2">Thin rod: mm thick, then five times the kg at 60 mm</label><input id="g2" autocomplete="off"><label for="g3">Weight of a litre in g, loose / cut out</label><input id="g3" autocomplete="off"><p class="small">It is written into the note of this pull.</p></div>
 <details id="odd"><summary>Stone, jerk, rain, or it only turned?</summary><p class="small">Cord slipped off, a jerk, the scale went off, or stopped by rain: tap stone and write the word in the note. Type the kilos all the same if you saw them: the result is checked with and without these pulls. The screw only turned on the spot? That is a result: pull it there, tap <b>out</b>, and write it in the note.</p></details>
 </form>
+<details id="sheet"><summary>Type a whole paper sheet in</summary><div id="sheetin"></div></details>
 <h2>Garden result</h2>
 <div class="row"><div><label for="rs">Soil</label><select id="rs"></select></div><div><label for="rp">Compare</label><select id="rp"></select></div></div>
-<div id="res"><div id="chart" style="margin-top:12px"></div><p id="nextstep" class="msg"></p><ol id="say"></ol><p id="up"></p><div class="row"><button id="p_slide">Picture for a slide</button><button id="p_A4">Picture for A4</button><button id="p_phone">Picture for a phone</button><button id="c_say">Copy the sentences</button></div></div>
+<div id="res"><div id="chart" style="margin-top:12px"></div><p id="nextstep" class="msg"></p><button type="button" id="halt" hidden></button><details id="nextwhy" hidden><summary>Why?</summary><p id="whytext" class="small"></p></details><ol id="say"></ol><p id="up"></p><div class="row"><button id="p_slide">Picture for a slide</button><button id="p_A4">Picture for A4</button><button id="p_phone">Picture for a phone</button><button id="c_say">Copy the sentences</button></div></div>
 <h2>Your table</h2>
 <button id="allout" class="main" hidden></button><p id="told" role="status" style="font-weight:700"></p>
 <p id="count"></p><div class="row"><button id="csv">Save the table</button><button id="csvup">Save the straight up table</button><button id="csvsand">Save the sand table</button><button id="copy">Copy the table</button><button id="load">Read a saved table</button></div><input type="file" id="file" accept=".csv,.txt,text/csv,text/plain" hidden>
 <textarea id="text" rows="6" readonly hidden aria-label="The table as text"></textarea>
-<details><summary>Paste numbers back in</summary><p class="small">Paste the text of "all results" from another phone or another day. Nothing that is here gets lost.</p><textarea id="paste" rows="4" aria-label="Saved text"></textarea><button id="readgo" type="button">Read this text in</button></details>
-<p class="small">Every pull stays in, also a bad one: call it stone or broke. Then do the whole round again with the next new round number: after round 6 comes 7, and the second morning starts one later.</p>
+<details id="pastebox"><summary>Paste numbers back in</summary><p class="small">Paste the text of "all results" from another phone or another day. Nothing that is here gets lost.</p><textarea id="paste" rows="4" aria-label="Saved text"></textarea><button id="readgo" type="button">Read this text in</button></details>
+<p class="small">Every pull stays in, also a bad one: call it stone or broke. Then do the whole round again with the next new round number: after round 6 comes 7, and the second morning starts one later. Page 8 of the thin folder is different: there the round "again" keeps its old number, and day two stays 7 to 12. Type the number that stands on your form.</p>
 <table><thead><tr><th>Round</th><th>Piece</th><th>kg</th><th>End</th><th></th></tr></thead><tbody id="list"></tbody></table>
 <h2>Details</h2><p class="small">The full report, word for word as from analyse.py:</p><pre id="rep" style="white-space:pre-wrap;font:15px/1.45 Arial,sans-serif"></pre>
 <button id="practice">Practise with invented numbers</button>

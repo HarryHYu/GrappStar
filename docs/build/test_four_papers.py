@@ -37,7 +37,7 @@ SHARED = [
     ("push in the first hour for a rover of 3, 2, 5 kg, g", (900, 600, 1500), 0, [(HOUR, rf"until it shows {X} g\. That is all a 3 kg rover can give\. A 2 kg rover: {X} g\. A 5 kg rover: {X} g")]),
     ("guess, depth of the small screw, cm", (2, 4), 0, [(SHORT, rf"gets it only {X} to {X} centimetres deep"), (SHORT, rf"How deep\? {X} to {X} cm"), (WAY, rf"We guess {X} to {X} cm"), (REPORT, rf"gets it only {X} to {X} cm into settled soil")]),
     ("print of the screws of the test sheet, g", (33,), 0, [(SCREW, rf"by_hand_PLA\.3mf \(1\.2 hours, {X} g")]),
-    ("print of the screw of the first hour, minutes, g", (46, 21), 0, [(PRINT, rf"One small screw and a key .{{0,60}}?{X} minutes, {X} g"), (HOUR, rf"plate_PLA\.3mf, {X} minutes, {X} g"), (WAY, rf"Print {X} min, {X} g")]),
+    ("print of the screw of the first hour, minutes, g", (46, 21), 0, [(PRINT, rf"One small screw and a key .{{0,60}}?{X} minutes, {X} g"), (HOUR, rf"small_screw_and_key\.3mf, {X} minutes, {X} g"), (WAY, rf"Print {X} min, {X} g")]),
     ("push in the first hour, g, like a rover of kg", (900, 3), 0, [(HOUR, rf"until it shows {X} g\. That is all a {X} kg rover can give")]),
     ("print of the garden pieces, g", (205,), 1, [(PRINT, rf"Both files together 5\.8 hours, {X} g"), (GARDEN, rf"about 5\.7 hours and {X} g")]),
     ("print of the garden pieces, hours", (5.65,), .1, [(GARDEN, rf"about {X} hours and 205 g")]),          # one plate, rim 5 mm: 205 g. The two halves in the zip have a rim of 8 mm: 206 g

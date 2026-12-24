@@ -67,7 +67,9 @@ MAX_BODY = 64 * 1024
 DEFAULT_MAX_FPS = 12.0
 KEEPALIVE_S = 2.0           # resend the last frame this often when nothing new arrives (detects dead clients)
 SAFETY_ACTIONS = ("stop", "estop", "dart_stop")   # always accepted from a same-origin page (no token)
+MOVING_ACTIONS = ("start", "recover", "answer", "cock", "retrieve", "jog", "dart_key")      # who presses one of these must stay in sight
 TOKEN_HEADER = "X-GrappStar-Token"
+PAGE_HEADER = "X-GrappStar-Page"
 TOKEN_META_RE = re.compile(rb'<meta name="grappstar-token" content="[^"]*">')
 NAME_RE = re.compile(r"^[A-Za-z0-9_][A-Za-z0-9_.\-]{0,63}$")
 
@@ -186,6 +188,7 @@ class Handler(BaseHTTPRequestHandler):
     server: UIServer
     protocol_version = "HTTP/1.1"
     server_version = "GrappStarUI/1.0"
+    timeout = 30        # s without a byte: a phone that was locked or left the WiFi must not keep a thread and a file for ever
 
     # ---- plumbing -------------------------------------------------------------------------------
     def log_message(self, fmt, *args):     # quiet: no per-request lines
@@ -207,7 +210,8 @@ class Handler(BaseHTTPRequestHandler):
             self.send_header(k, v)
         self.end_headers()
         if self.command != "HEAD":
-            self.wfile.write(body)
+            for i in range(0, len(body), 65536):       # in pieces: `timeout` counts for each one, not for a whole long file
+                self.wfile.write(body[i:i + 65536])
 
     def _json(self, code: int, obj: Any, headers: Optional[dict] = None):
         self._send(code, to_json(obj), "application/json", headers)
@@ -271,7 +275,7 @@ class Handler(BaseHTTPRequestHandler):
             if path.startswith("/static/"):
                 return self._static(path[len("/static/"):])
             if path == "/api/status":
-                return self._status()
+                return self._status(query)
             if path == "/api/log":
                 return self._artifact("mission.jsonl", attachment=True)
             if path.startswith("/artifact/"):
@@ -310,7 +314,14 @@ class Handler(BaseHTTPRequestHandler):
             return self._text(404, "not found")
         return self._file(full)
 
-    def _status(self):
+    def _page_id(self, given) -> str:
+        """Each open page gives itself a number. Without one its address counts."""
+        return given if given and re.fullmatch(r"[A-Za-z0-9]{1,40}", given) else "ip " + str(self.client_address[0])
+
+    def _status(self, query=None):
+        q = query or {}
+        if hasattr(self.app, "page_seen"):
+            self.app.page_seen(self._page_id(q.get("page", [""])[0]), q.get("seen", ["1"])[0] != "0")
         try:
             st = self.app.status()
         except Exception as e:
@@ -525,8 +536,15 @@ class Handler(BaseHTTPRequestHandler):
         else:
             args = {}
         name = m.group(1)
+        before = getattr(self.app, "operator", None)
+        if name in MOVING_ACTIONS and hasattr(self.app, "page_seen"):
+            page = self._page_id(self.headers.get(PAGE_HEADER))
+            self.app.page_seen(page)
+            self.app.operator = page            # from now on this page has to stay (App.operator_gone)
         try:
             res = self.app.action(name, args)
+            if name in MOVING_ACTIONS and isinstance(res, dict) and res.get("ok") is False and hasattr(self.app, "operator"):
+                self.app.operator = before      # refused: it has not taken over
         except Exception as e:
             log.exception("action %s failed", name)
             return self._json(500, {"ok": False, "msg": f"{name} failed: {type(e).__name__}: {e}"})

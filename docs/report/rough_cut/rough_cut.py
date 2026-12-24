@@ -54,66 +54,66 @@ EXTRA = dict(
 A, P, C, T = "film", "picture", "card", "text"
 LONG = [
     ("The problem", [
-        (P, "rover_hero.jpg", 5, "A rover can get stuck in soft ground. Nobody can push it."),
-        (A, "c_flight2", 0, 5, "Our idea: it throws a small anchor on a rope."),
-        (A, "e_drills", 1, 5, "The anchor drills itself in. Then a winch pulls.")]),
-    ("What we built", [
-        (T, 3, "What we built"),
-        (C, "hand", 12, "This is our model of the anchor, a plain plastic test print. We call it the dart. It is 16 cm long."),
+        (P, "rover_hero.jpg", 5, "The problem: stuck in soft ground, and nobody there to push"),
+        (A, "c_flight2", 0, 5, "The idea: a small anchor, thrown on a rope"),
+        (A, "e_drills2", 0, 5, "It should drill in, then a winch should pull")]),
+    ("What is printed, what is drawn", [
+        (T, 3, "What is printed, what is drawn"),
+        (C, "hand", 12, "The dart, a model of the anchor: a plain plastic test print, 16 cm long"),
         (A, "k_glass", 0, 8, "Planned inside: two batteries, a small computer, four motors."),
-        (C, "leg", 12, "It can land on its back. Then the leg turns it over. Here we move it by hand."),
-        (A, "m_glass_launcher", 0, 8, "The launcher: springs throw the dart, the winch winds the rope in."),
-        (C, "parts", 8, "These launcher parts are printed. The rest is still a drawing.")]),
+        (C, "leg", 12, "Landed on its back? The leg should turn it over. Here it is moved by hand."),
+        (A, "m_glass_launcher", 0, 8, "The launcher, a drawing: springs should throw, a winch should pull"),
+        (C, "parts", 8, "Printed launcher parts. The rest is still a drawing.")]),
     ("What we measured", [
         (T, 3, "What we measured"),
-        (C, "drill150", 8, "Does the drill pull itself in? First with 150 grams of push."),
-        (C, "drill1kg", 8, "The same drill, now with [1 kilogram, or 150 g in dug soil]."),
+        (C, "drill150", 8, "Question: does the drill pull itself in? Push: 150 grams"),
+        (C, "drill1kg", 8, "The same drill, now with [1 kilogram, or 150 g in dug soil]"),
         (T, 7, "At 150 g: [mm deep, measured on ...]\n[Shot E, how]: [mm deep, measured on ...]"),
-        (C, "setup", 10, "How much does the soil hold? We pulled [how many] shapes. We wrote down our guess first."),
-        (C, "pull", 16, "We pull slowly until the ground lets go. The number that counts is the highest one on the scale. Every pull counts, also the bad ones."),
+        (C, "setup", 10, "Question: how much does the soil hold? Shapes pulled: [how many]. The guess was written down first."),
+        (C, "pull", 16, "Pulled slowly until the ground lets go. The highest number on the scale counts, bad pulls too."),
         (T, 10, "Long screw, settled soil\nour guess, calculated: 6.1 kg, from 1.1 to 11 kg\nmeasured: [measured on ...]"),
-        (C, "rod", 8, "How hard is the soil? A thin rod and a kitchen scale tell us.")]),
+        (C, "rod", 8, "How hard is the soil? A thin rod on a kitchen scale")]),
     ("What failed", [
         (T, 3, "What failed"),
-        (C, "fail", 15, "This went wrong. [Say in your own words what you expected and what happened.]"),
+        (C, "fail", 15, "This went wrong: [say in your own words what you expected and what happened]"),
         (T, 10, "Why? [the reason, with a number measured on ...]\nWhat we changed: [only if it is changed]")]),
     ("What comes next", [
         (T, 3, "What comes next"),
-        (P, "next_ways.jpg", 7, "Three ideas for the next version. None of them is built."),
-        (C, "next", 10, "The next test is on [day]. The ground decides, not the computer.")]),
+        (P, "next_ways.jpg", 7, "Three ideas for the next version, only drawings"),
+        (C, "next", 10, "The next test: [day]")]),
     ("Who did what", [
         (T, 3, "Who did what"),
-        (C, "print", 10, "We set the goals, made the choices, printed the parts and built them."),
-        (C, "measure", 10, "We did the tests and wrote down every number."),
-        (T, 12, "An AI tool made most of the drawings, programs, sums and these computer films.\nWe found mistakes in its work: [your example]"),
-        (C, "talk", 14, "What does not work yet: nothing has been fired. No rover has been pulled free. The whole dart has not been tested in soil."),
+        (C, "print", 10, "By hand: printing, cleaning and fitting the parts"),
+        (C, "measure", 10, "By hand: the tests, and every number on the form"),
+        (T, 12, "An AI tool made most of the drawings, programs, sums and these computer films.\nMistakes found in its work: [your example]"),
+        (C, "talk", 14, "Not done yet: nothing fired, no rover pulled free, the whole dart not tested in soil"),
         (T, 7, "GrappStar\nNext: [your next test]")]),
 ]
 MAP = "what_works.png"                                 # "what works for which rover", drawn by somebody else: comes in when it lies in docs/media
 OPTIONAL = [                                           # (chapter, clips it needs, parts); they go to the end of the chapter
-    ("What we measured", ("table",), [(C, "table", 10, "A small scoop in a tin of salt. A cup of 50 g pulls at it. Does it hold?"), (T, 7, "Small scoop: held in [number] of 10 tries, [day]\nour guess before: 6 of 10")]),
-    ("What we measured", ("locked", "free"), [(C, "locked", 8, "A stuck cart in dry sand. Its wheels are locked."), (C, "free", 8, "The same cart, dug in just as deep. Now the wheels can turn."), (T, 7, "Locked: [highest kg, measured on ...]\nFree: [highest kg, measured on ...]")]),
-    ("What we measured", ("scoop",), [(C, "scoop", 8, "This scoop is one idea for the next anchor. Does it dig in?")]),
+    ("What we measured", ("table",), [(C, "table", 10, "A small scoop in a tin of salt, pulled by a cup of 50 g. Does it hold?"), (T, 7, "Small scoop: held in [number] of 10 tries, [day]\nour guess before: 6 of 10")]),
+    ("What we measured", ("locked", "free"), [(C, "locked", 8, "A stuck cart in dry sand, wheels locked"), (C, "free", 8, "The same cart, dug in just as deep, wheels free"), (T, 7, "Locked: [highest kg, measured on ...]\nFree: [highest kg, measured on ...]")]),
+    ("What we measured", ("scoop",), [(C, "scoop", 8, "One idea for the next anchor: a scoop. Does it dig in?")]),
 ]
-RED = "g_home3" if os.path.exists(MED + "film/g_home3.mp4") else None      # the stuck rover, when it is ready
-STUCK = (A, RED, 0, 4, "A rover can get stuck. Nobody can push it.") if RED else (P, "rover_hero.jpg", 4, "A rover can get stuck. Nobody can push it.")
-THROW = (A, "c_flight2", 0.5, 4, "GrappStar throws an anchor on a rope.")
-MODEL, LEG = (C, "hand", 6, "Our model of the anchor, for rovers where nobody can go."), (C, "leg", 6, "It can land wrong. The leg turns it over, here by hand.")
+RED = "stuck_rover" if os.path.exists(MED + "film/stuck_rover.mp4") else None      # if somebody makes one. g_home3 is the way home of the dart, no rover is stuck in it
+STUCK = (A, RED, 0, 4, "Stuck, and nobody there to push") if RED else (P, "rover_hero.jpg", 4, "Stuck, and nobody there to push")
+THROW = (A, "c_flight2", 0.5, 4, "The idea: an anchor, thrown on a rope")
+MODEL, LEG = (C, "hand", 6, "A model of the anchor, for rovers where nobody can go"), (C, "leg", 6, "Landed wrong? The leg should turn it over. Here by hand.")
 OPENING = dict(                                        # three ways to begin the short film, 8 seconds each: (parts, the reason, what comes at 0:13)
-    rover=([STUCK, THROW], "Problem first, answer second. Weak: it begins with a computer picture, and this rover is not really stuck yet. A film of a stuck one is being made and takes this place.", MODEL),
-    hand=([(C, "hand", 4, "This is an anchor for stuck rovers."), THROW], "A real thing in a real hand. It shows at once that something was built. Our pick, as soon as shot A is filmed. Weak: the problem is only one word.", LEG),
+    rover=([STUCK, THROW], "Problem first, answer second. Weak: it begins with a computer picture, and this rover is not really stuck. We have no film of a stuck one.", MODEL),
+    hand=([(C, "hand", 4, "A model of an anchor for stuck rovers"), THROW], "A real thing in a real hand. It shows at once that something was built. Our pick, as soon as shot A is filmed. Weak: the problem is only one word.", LEG),
     words=([(T, 4, "A rover is stuck.\nWho pulls it out?"), THROW], "A question makes people wait for the answer, also without sound. Weak: four seconds without a picture.", MODEL))
 SHORT_REST = [
-    ("What we measured", [(C, "drill150", 8, "Does the drill pull itself into real soil? We tried it by hand."), (C, "pull", 7, "How much does the soil hold? We pull until it lets go."),
+    ("What we measured", [(C, "drill150", 8, "Question: does the drill pull itself into real soil? By hand"), (C, "pull", 7, "Question: how much does the soil hold?"),
                           (T, 4, "It held [measured on ...]\nOur guess was [...] kg")]),
-    ("What failed", [(C, "fail", 5, "This went wrong, and we learned [why].")]),
+    ("What failed", [(C, "fail", 5, "This went wrong: [why]")]),
     ("What comes next", [(T, 4, "Nothing fired yet.\nNext: [your next test]")]),
-    ("Who did what", [(T, 4, "We print and test.\nAn AI tool drew and calculated."), (C, "names", 4, "The team: [names of the members]")]),
+    ("Who did what", [(T, 4, "By hand: printing, tests.\nAI tool: drawings, sums."), (C, "names", 4, "The team: [names of the members]")]),
 ]
 
 
 def short_cut(opening="rover"):
-    o, _, model = OPENING[opening]; return [("The problem", [*o, (A, "e_drills", 1.5, 5, "It drills in. A winch pulls the rover out.")]), ("What we built", [model])] + [(t, list(p)) for t, p in SHORT_REST]
+    o, _, model = OPENING[opening]; return [("The problem", [*o, (A, "e_drills2", 0, 5, "It should drill in, and a winch should pull")]), ("What is printed, what is drawn", [model])] + [(t, list(p)) for t, p in SHORT_REST]
 
 
 def long_cut(clips=()):

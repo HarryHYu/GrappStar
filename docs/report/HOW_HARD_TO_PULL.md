@@ -24,7 +24,7 @@ Another weight? 3 kg: about 1 or 2 kg turning, 4.5 kg not turning. 10 kg: 3 or 6
 
 # And what does that mean for a machine that pulls?
 
-**Ours of today frees nothing in dry sand.** It weighs 6.6 kg and its dart holds about 0.6 kg on the scale, enough for 0.8 kg in all. It must move itself too. A 5 kg rover would also tip over its nose at 2.7 kg of pull, because the rope leaves so high up. Two wooden sticks with flat shoes under it stop that, by our sums: 4 kg would then be allowed ([LOW_ROPE.md](../rover/LOW_ROPE.md)). They do not make the dart hold more.
+**By our sums ours of today frees nothing in dry sand.** As drawn it weighs 6.6 kg, and its dart should hold about 0.6 kg on the scale, enough for 0.8 kg in all. It must move itself too. A 5 kg rover would also tip over its nose at 2.7 kg of pull, because the rope would leave so high up. Two wooden sticks with flat shoes under it stop that, by our sums: 4 kg would then be allowed ([LOW_ROPE.md](../rover/LOW_ROPE.md)). They do not make the dart hold more.
 
 ![Map: which pull is enough for which mass](where_is_it_a_yes/map_short.png)
 
@@ -40,7 +40,7 @@ Another weight? 3 kg: about 1 or 2 kg turning, 4.5 kg not turning. 10 kg: 3 or 6
 
 The dart counts with our best guess for its hold, the plough with its weakest pull, and our winch would have to pull harder than today to use the plough. No reserve is in it. With half as much again to be safe, take two thirds of each. On Mars and the Moon the rover is lighter, but in loose ground the anchor holds less too. The whole map: [HOW_HARD_SOURCES.md](HOW_HARD_SOURCES.md).
 
-**Our decision page ([DECIDE](../next_version/which_way/DECIDE.md): what to do with a small rover that may get stuck) now shows two readings.** Of 100 imagined places with a 3 kg rover, none of our small machines helps in 58 (middle guess, there about 0.4 of the weight) or in 80 (careful). **Our first test in sand is there to show which:** a 5 kg cart, its wheels turned by a helper, six pulls. Under 2.5 kg in the middle, the helper's push added: it leans to our guess. Over it: to the careful one. Between 2.1 and 2.9 it is too close to call.
+**Our decision page ([DECIDE](../next_version/which_way/DECIDE.md): what to do with a small rover that may get stuck) now shows two readings.** Of 100 imagined places with a 3 kg rover, none of our small machines helps in 58 (middle guess, there about 0.4 of the weight) or in 80 (careful). **Our first test in sand is there to show which:** a 5 kg cart, its wheels turned by a helper, six pulls. Add the helper's push and take the middle pull. Under 2.5 kg: it leans to our guess. Over 2.5 kg: to the careful one. Between 2.1 and 2.9 it is too close to call.
 
 **Questions**
 

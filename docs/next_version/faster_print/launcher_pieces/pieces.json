@@ -26,7 +26,7 @@
      17.6
     ]
    },
-   "high_at_stop": 7.8,
+   "high_at_stop": 8.0,
    "missing": [
     "bearing_key_1",
     "bearing_key_2",
@@ -48,7 +48,7 @@
      13.6
     ],
     "bearing_key_2": [
-     40,
+     39,
      13.6
     ],
     "winch_bushing": [
@@ -101,7 +101,7 @@
     "hand_crank",
     "winch_frame"
    ],
-   "again": 339
+   "again": 340
   },
   {
    "plate": "2_launcher_soft_parts_TPU.3mf",
@@ -138,9 +138,9 @@
   {
    "plate": "1_launcher_by_hand_PLA_6a_sled_and_axles.3mf",
    "label": "by hand 6a sled and axles",
-   "sign": "9bf243d466c053dc49ff8b979d9aa6d9d109a85f42848325d6be6b8c7e1c6dcf",
+   "sign": "76aefd45e7b3e9599d811b822a3a1670383cde73b3f8fe414449c62ba5f9a6d9",
    "plastic": "PLA",
-   "minutes": 378,
+   "minutes": 379,
    "grams": 202.9,
    "whole": {
     "crank_extension": [
@@ -167,7 +167,7 @@
     "launch_gear_stub",
     "launch_sleeve"
    ],
-   "again": 378
+   "again": 379
   },
   {
    "plate": "1_launcher_by_hand_PLA_6b_big_gear.3mf",
@@ -370,7 +370,7 @@
    "label": "by hand 2",
    "sign": "995998f81a2c76d3264b608db2d7f2adb7d0d085df3fb3a6ba776a8ead7c5734",
    "plastic": "PLA",
-   "minutes": 693,
+   "minutes": 692,
    "grams": 551.9,
    "whole": {
     "frame_deck_1": [
@@ -382,14 +382,14 @@
    "missing": [
     "frame_deck_1"
    ],
-   "again": 693
+   "again": 692
   },
   {
    "plate": "3_launcher_motor_side_PLA_2_of_4_with_brim.3mf",
    "label": "motor side 2",
    "sign": "6d8c285447c201eee6b6192f6b99d4c0c378565bf8f7af3e789c38e25c8b3078",
    "plastic": "PLA",
-   "minutes": 458,
+   "minutes": 457,
    "grams": 313.3,
    "whole": {
     "lever_3": [
@@ -411,14 +411,14 @@
     "motor_shaft",
     "winch_bracket"
    ],
-   "again": 458
+   "again": 457
   },
   {
    "plate": "3_launcher_motor_side_PLA_4a_gears_and_main_shaft.3mf",
    "label": "motor side 4a gears and main shaft",
    "sign": "eadf680c03f5ff8c6907055e08969f3aede65bcd9f48ceaeebbe1b0c944ca207",
    "plastic": "PLA",
-   "minutes": 296,
+   "minutes": 297,
    "grams": 163.1,
    "whole": {
     "drum_shaft": [
@@ -426,7 +426,7 @@
      97.0
     ],
     "frame_ebay_esp_clamp": [
-     29,
+     30,
      4.0
     ],
     "winch_gear": [
@@ -456,7 +456,7 @@
    "label": "motor side 4b electronics box",
    "sign": "314736c9acc94741c8e9d020ea49d666590d5393f4a8fdfe4978d7e9bd72b974",
    "plastic": "PLA",
-   "minutes": 277,
+   "minutes": 278,
    "grams": 169.6,
    "whole": {
     "frame_ebay": [
@@ -468,7 +468,7 @@
    "missing": [
     "frame_ebay"
    ],
-   "again": 277
+   "again": 278
   },
   {
    "plate": "3_launcher_motor_side_PLA_1_of_4_with_brim.3mf",
@@ -539,7 +539,7 @@
    "label": "after motor photos PLA",
    "sign": "0f6efe3a25b2622ee5ee1be9335a936f7c8024d7756e38f512375253fb289953",
    "plastic": "PLA",
-   "minutes": 325,
+   "minutes": 326,
    "grams": 206.5,
    "whole": {
     "check_sheet": [
@@ -555,7 +555,7 @@
      25.6
     ],
     "motor_disc": [
-     80,
+     79,
      14.8
     ],
     "motor_puck": [
@@ -588,10 +588,10 @@
   {
    "plate": "5_launcher_strong_parts_PPACF_a_sled_and_small_parts.3mf",
    "label": "strong parts black a sled and small parts",
-   "sign": "94a07aa5554c29b7a52851bfd1e0874278f24b905dde8cbbf8df7ae9b13a0411",
+   "sign": "1b6927fd2433ddfa924bc4dcd19c3dd9d9cfac1ec256e0507edffab39fe3ba1b",
    "plastic": "PPA-CF",
-   "minutes": 374,
-   "grams": 119.3,
+   "minutes": 377,
+   "grams": 119.2,
    "whole": {
     "bearing_key_1": [
      46,
@@ -631,26 +631,42 @@
     "launch_carriage",
     "launch_gear_stub"
    ],
-   "again": 336
+   "again": 337
   },
   {
-   "plate": "5_launcher_strong_parts_PPACF_b_tall_parts.3mf",
-   "label": "strong parts black b tall parts",
-   "sign": "d6877286c6d24ca8a044c7cc5b55fa6ac08670d7c51395f66d0cdc3789ad5154",
+   "plate": "5_launcher_strong_parts_PPACF_b1_yoke_and_sleeve.3mf",
+   "label": "strong parts black b1 yoke and sleeve",
+   "sign": "5309d1079c7c2c74b4bf95b66fa4604843388ba187fe44c4ba5c39441bc72475",
    "plastic": "PPA-CF",
-   "minutes": 625,
-   "grams": 219.0,
+   "minutes": 390,
+   "grams": 128.9,
    "whole": {
     "launch_carriage_yoke": [
      100,
      140.0
     ],
     "launch_sleeve": [
-     92,
+     94,
      106.4
-    ],
+    ]
+   },
+   "high_at_stop": 21.2,
+   "missing": [
+    "launch_carriage_yoke",
+    "launch_sleeve"
+   ],
+   "again": 390
+  },
+  {
+   "plate": "5_launcher_strong_parts_PPACF_b2_winch_shaft_and_collar.3mf",
+   "label": "strong parts black b2 winch shaft and collar",
+   "sign": "cdd20bf15b26f6ba7ae9d5fd0e3dca4a39d3add936782f66b33888b7c027516e",
+   "plastic": "PPA-CF",
+   "minutes": 251,
+   "grams": 90.0,
+   "whole": {
     "winch_collar": [
-     57,
+     52,
      23.0
     ],
     "winch_shaft": [
@@ -658,18 +674,16 @@
      144.4
     ]
    },
-   "high_at_stop": 30.6,
+   "high_at_stop": 39.4,
    "missing": [
-    "launch_carriage_yoke",
-    "launch_sleeve",
     "winch_shaft"
    ],
-   "again": 554
+   "again": 180
   },
   {
    "plate": "5_launcher_strong_parts_PPACF_c_motor_side.3mf",
    "label": "strong parts black c motor side",
-   "sign": "ca83415927ad9ac470e928d6540d019bb4ead5665e2dce5c8ae136473158ab7d",
+   "sign": "a50f6b81cddb5ba8b78ccd3784cdb4f48439fd0fdc91690a91e7429ac972cfd9",
    "plastic": "PPA-CF",
    "minutes": 341,
    "grams": 119.7,
@@ -703,7 +717,7 @@
   {
    "plate": "6_motor_strong_parts_PPACF.3mf",
    "label": "6 motor strong parts black",
-   "sign": "23cab5b17e880dbc90b4224dd072a80070c98830db22313cd3e1d40386846dcc",
+   "sign": "858a898af1c35ec8e3a6916693e026efcfba5c7e2308e8dd8aa6d108660c54b0",
    "plastic": "PPA-CF",
    "minutes": 318,
    "grams": 118.0,
@@ -860,7 +874,7 @@
    "grams": 30.3
   },
   "winch_bracket": {
-   "minutes": 399,
+   "minutes": 398,
    "grams": 278.4
   },
   "drum_shaft": {
@@ -880,7 +894,7 @@
    "grams": 43.0
   },
   "frame_ebay": {
-   "minutes": 277,
+   "minutes": 278,
    "grams": 169.6
   },
   "frame_ebay_lid": {

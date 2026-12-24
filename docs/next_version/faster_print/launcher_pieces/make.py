@@ -5,7 +5,7 @@ Names, plates, minutes, heights: from base/tools/print_only.py and the program's
 import sys, os, re, io, json, base64, subprocess, tempfile; H = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(H + "/../../../.."); sys.path[:0] = [H + "/../supports", ROOT + "/base"]
 import numpy as np, draw as D; from tools import print_only as O, ready_to_print as R; from sign import sign
 PDF, STOP = H + "/LAUNCHER_PIECES.pdf", 60
-ORDER = ["0_try", "PLA_1a", "PLA_1b", "2_launcher_soft", "hand_PLA_6a", "hand_PLA_6b", "hand_PLA_4_", "hand_PLA_3_", "hand_PLA_7a", "hand_PLA_7b", "hand_PLA_5a", "hand_PLA_5b", "hand_PLA_5c", "hand_PLA_2_", "side_PLA_2_", "side_PLA_4a", "side_PLA_4b", "side_PLA_1_", "side_PLA_3_", "4_launcher", "PPACF_a", "PPACF_b", "PPACF_c", "6_motor"]          # as in BOOK_1, then the motor side, then black
+ORDER = ["0_try", "PLA_1a", "PLA_1b", "2_launcher_soft", "hand_PLA_6a", "hand_PLA_6b", "hand_PLA_4_", "hand_PLA_3_", "hand_PLA_7a", "hand_PLA_7b", "hand_PLA_5a", "hand_PLA_5b", "hand_PLA_5c", "hand_PLA_2_", "side_PLA_2_", "side_PLA_4a", "side_PLA_4b", "side_PLA_1_", "side_PLA_3_", "4_launcher", "PPACF_a", "PPACF_b1", "PPACF_b2", "PPACF_c", "6_motor"]          # as in BOOK_1, then the motor side, then black
 again = "Print it again."
 BROKEN = {"bearing_key": "Lost or broken: " + again, "soft_finger": "Torn: " + again, "bumper": "Torn or flat: " + again + " No shot without it.", "hand_crank": "Handle off: " + again, "spring_pin": "Never a nail or a cracked pin. " + again,
  "safety_bar": "Never tape it. " + again, "dummy_dart": "A chip is fine, go on. Cracked: print again.", "frame_deck_2": "A chipped edge: go on. A hook or bridge off: print again.", "frame_deck_1": "A chipped edge: go on. A hook or bridge off: print again.",

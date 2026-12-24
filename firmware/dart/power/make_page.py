@@ -47,7 +47,7 @@ PAGE = f"""<h1>The first ten minutes with a battery</h1>
       ["<b>0 mA, no motor turns</b>", "a motor wire is off, or its board sleeps", "wires 23, 24, 39 to 42"])}
 <h2>When to pull the plug</h2>
 <ul><li><b>At once:</b> a board, wire or motor gets hot. A motor runs on after STOP. Or you are not sure: pulling it breaks nothing.</li>
-<li><b>Not when a cell is hot, hisses or smells.</b> Then nobody reaches for the plug: everybody out, 000.</li></ul>
+<li><b>Not when a cell is hot, swells, hisses, smells or smokes.</b> Then nobody reaches for the plug: everybody out, door closed, 000.</li></ul>
 <p><b>A cell got warm:</b> {said(34, "Only warm")} <b>Taking them out:</b> {said(28, "Cells out only")}</p>"""
 
 

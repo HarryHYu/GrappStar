@@ -105,11 +105,49 @@ A fresh reader played a tired student and wrote 100 words from the page alone, o
 
 ## The evening of the sand morning as a whole, and odd numbers
 
-**One half page:** [SAND_EVENING.pdf](../../next_version/which_ground/SAND_EVENING.pdf), sheet, films, logbook, answer, last look. One fresh reader, a language program that played a tired student, went through it with a good, a bad and a damp morning (all INVENTED). They guessed **45 minutes instead of 25.** Where they stuck: the phone was on the cable when the page wanted photos; the result could come before the logbook was written; "guessed, measured" did not say which number; choosing three films out of 18 took 12 minutes. Repaired: photos first, "wait until I write ready", one named number, the three films on another day. That is about 25 by the same guesses. The new version was not played again, and a damp morning gives three lines but no page.
+**One half page:** [SAND_EVENING.pdf](../../next_version/which_ground/SAND_EVENING.pdf), sheet, films, logbook, answer, last look. One fresh reader, a language program that played a tired student, went through it with a good, a bad and a damp morning (all INVENTED). They guessed **45 minutes instead of 25.** Where they stuck: the phone was on the cable when the page wanted photos; the result could come before the logbook was written; "guessed, measured" did not say which number; choosing three films out of 18 took 12 minutes. Repaired: photos first, "wait until I write ready", one named number, the three films on another day. That is about 25 by the same guesses. A second fresh reader played the repaired page, good and bad: **26 and 27 minutes, 31 and 32 with reading the long page** (all guesses). So the long page now waits until the next day, and the chat's number says that the helper's push is in it. After that not played again.
+
+**The first tests, the drill and the ten drops,** need no evening page: page 1 of the thin folder says "photo into the chat", page 5 names the door. The command adds four lines, about 10 minutes. Found on the way and repaired: after a YES it asked for ten flat tries with 150 g, the page says 70; it said "we had written down no guess" although our two sums had guesses, and it did not see the student's own guess on page 4.
 
 **Odd numbers are named and stay in.** Six invented tables: a pull almost three times the others, one far too small, wheels that came free, a scale that jumped. The command says "LOOK TWICE", what to look for in the film, and whether the answer changes without that round. A round that ended with "broke" or "stone" is not divided, but its kilos stand on the page.
 
 **Guessed, measured, inside?** Every test on the page of facts now ends with such a table, filled by the command.
+
+## The first test, the whole chain, rehearsed
+
+`make_photos.py FOLDER --drill` draws page 4 of three invented students: a clear yes, a clear no on two days, and one who forgot the flat line. A fresh reader (a language program) played the chat with the guide, a stand-in project and the command, on 24 December 2026. All 42 depths and 9 kilos were read right, one message with questions for two of them. **Where the chain broke, repaired with tests:**
+
+- One line of ordinary ground empty: the program said Plan HALF, page 5 says "no door yet". Now it says which line is missing.
+- The second visit (page 6) had no table, and giving it was refused. Now `--empty drill_again`, and both visits stay side by side.
+- After HALF the program sent the student to the four drill ends and forgot the ten tries before them.
+- After a NO it asked for dents and point again, although the student had answered.
+- "We said 9 (4 to 61) mm, you measured 3. That fits." Now it says: within what a ruler can read.
+- Bucket, second day and notes were lost on the logbook page.
+- The nail on page 6: the guide did not say which program reads it.
+
+The program was tried again after that, the photos were not read again.
+
+## The second and third test, garden pulls and sand morning 1, rehearsed
+
+On 24 December 2026, invented data only: about 25 made-up mornings straight through the command, and three photos (one garden page taken twice, one sand page) read by one fresh reader, a language program. **Silent mistakes, now stopped or said aloud, each with a test:**
+
+- One garden page typed as day one and once more as day two: "12 rounds, the screw held clearly more, finished", from 6 rounds. The same in the sand: "more in 12 of 12 rounds".
+- "6 of 12 rounds" when only one of them was whole. Now whole rounds are counted, also beside every answer.
+- A round done again on the second morning threw out six good pulls.
+- The scale came back in pounds in the middle: nobody noticed. Now it asks, `17.2 lb` may stand in a box, and no kilo goes into the letter before that.
+- The helper's push or the weight of the cart, measured a day later: "I have these numbers already", and the number was lost.
+- A second ground starts at round 1 again on the phone page: the file could not be read. It gets round numbers of its own now, and guesses for one ground no longer stand beside pulls of the other.
+- "slip 7" in a note became "the cord slipped off". "A helper turned them with sticks" stood there without a helper.
+
+**Once more after the repairs, the same day.** The same made-up mornings again, now with the rule "no answer before the planned rounds" (12 in one garden ground, 6 with the cart, 5 with the scoop): no crash, no early answer. New photos of one garden page, one sand page in pounds and three drill pages went to a new reader, a language program that knew nothing: every kilo of the garden and the sand page was read right. What they still found, repaired with tests:
+
+- Scale in pounds, two numbers in one box line: only the first was changed to kg, the number "at the end" was not.
+- 35.9 kg on the page: the message spoke of a scoop that was not there. Now it asks for the letters beside the number.
+- After "too dry to say" the table for the watered spot had 20 wrong lines. Now `--empty drill_watered` has the three right ones.
+- Damp sand does not count, but the program still asked for push and weight.
+- "Look twice" named the middle of the other pulls before round 6.
+
+These last repairs were tried with tables, not with photos again.
 
 ## Boxes that make reading hard: a list for the owners of the pages
 

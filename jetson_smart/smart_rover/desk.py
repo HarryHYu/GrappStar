@@ -53,6 +53,31 @@ def panel(img, lines, h=150):
 WHITE, RED, GREEN, YELLOW = (240, 240, 240), (90, 90, 255), (120, 230, 120), (80, 220, 250)
 
 
+KEEP = 600                                               # pictures of one run on the disk: the last ten minutes, about 400 MB. Without a limit two hours were 4.5 GB
+
+
+class Folder:
+    """Writes one picture after the other and takes away its own oldest ones. Pictures that were there before are never touched."""
+
+    def __init__(self, path, keep=KEEP):
+        self.path, self.keep, self.mine, self.told = path, keep, collections.deque(), False
+
+    def add(self, name, img):
+        f = os.path.join(self.path, name)
+        cv2.imwrite(os.path.join(self.path, "newest.jpg"), img)
+        if not cv2.imwrite(f, img):
+            return
+        self.mine.append(f)
+        if len(self.mine) > self.keep:
+            if not self.told:
+                print(f"I keep only the last {self.keep // 60} minutes of pictures in {self.path}.", flush=True)
+                self.told = True
+            try:
+                os.remove(self.mine.popleft())
+            except OSError:
+                pass
+
+
 def frames(a):
     if a.pictures:
         for i, f in enumerate(sorted(glob.glob(os.path.join(a.pictures, "*.jpg")))):
@@ -94,6 +119,7 @@ def main(argv=None):
     p.add_argument("--seconds", type=float, default=1e9)
     a = p.parse_args(argv)
     os.makedirs(a.out, exist_ok=True)
+    folder = Folder(a.out)
     eye = judge = finder = None
     last, look_t, S, m, used, way, drive = 0.0, -9.0, None, None, 0.0, 0.0, collections.deque(maxlen=40)
     took = []
@@ -125,8 +151,7 @@ def main(argv=None):
                 (f"camera moves {m.v:+.2f} m/s, turns {np.degrees(m.yaw):+.0f} deg/s" if m.ok else f"camera motion: {m.why}", WHITE),
                 (f"stuck? {100 * ans.p:.0f} %  {ans.state} {ans.kind}  {ans.why}", RED if ans.state == "stuck" else WHITE),
                 (S.text, GREEN if S.spot else YELLOW)], 190)
-            cv2.imwrite(os.path.join(a.out, "newest.jpg"), out)
-            cv2.imwrite(os.path.join(a.out, f"{t:08.1f}.jpg"), out)
+            folder.add(f"{t:08.1f}.jpg", out)
             print(f"{t:6.1f} s  motion {1000 * np.median(took):.0f} ms, spot {1000 * spot_s:.0f} ms | stuck {ans.p:.2f} {ans.state} | {S.text}", flush=True)
             if a.show:
                 cv2.imshow("smart rover, desk test (q ends)", out)

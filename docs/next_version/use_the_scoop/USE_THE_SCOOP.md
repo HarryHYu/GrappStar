@@ -15,6 +15,8 @@ This is not a new machine. It is a way to use the scoop of the [sand day](../whi
 | **140 g with coins, the one of the sand day** | **94 / 100** | 20 / 38 cm | 22 / 45 cm |
 | 104 g with coins | 89 / 55 | 27 / 37 cm | 34 / 42 cm |
 
+**New on 24 December: put 120 g of coins on its blade as well,** 60 g on each side of the arm, against the rear bar ([COINS](../scoop_tips/COINS.md)). About 260 g then. The table above was counted without them; by the newer 3D sum they make it bite more surely and change the pull by at most 6 %.
+
 **So take the bigger one.** Nobody throws it and the rover does not carry it, so its weight costs nothing. It is printed for the sand day anyway.
 
 **2. The line must stay flat.** After that hand pull, first team's sum, middle of the sands (a 3 kg rover needs 17 N if its wheels need half of the weight):
@@ -42,7 +44,7 @@ This is not a new machine. It is a way to use the scoop of the [sand day](../whi
 
 ## Before you go
 
-**Print:** first `small_scoop_sharp_PLA.3mf` (42 minutes) and its [ten drops](../which_way/DOES_IT_DIG_IN.pdf). 8 of 10 bite: then `middle_scoop_sharp_PLA.3mf` (4.4 hours), both in the folder [scoop_edge](../scoop_edge/EDGE.md). **Nothing to file,** only knock off the blobs. The front edge should be about as thick as three sheets of paper. Do not make the middle rib thinner: it carries the nose. By our strictest sum the old 0.5 mm edge slides on top in 62 of 100 sands, the new one of 0.32 mm in 3.
+**Print:** first `small_scoop_sharp_PLA.3mf` (42 minutes) and its [ten drops](../which_way/DOES_IT_DIG_IN.pdf). 8 of 10 bite: then `middle_scoop_sharp_PLA.3mf` (4.4 hours), both in the folder [scoop_edge](../scoop_edge/EDGE.md). **Nothing to file,** only pull off threads and blobs. The front edge should be about as thick as three sheets of paper. Do not make the middle rib thinner: it carries the nose. By our strictest sum the old 0.5 mm edge slides on top in 62 of 100 sands, the new one of 0.32 mm in 3.
 
 ## What could be wrong
 

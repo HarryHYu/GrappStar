@@ -9,8 +9,8 @@ const run=async(name,w,h,frame,shots)=>{const p=await b.newPage({viewport:{width
  const shot=async n=>shots&&p.screenshot({path:`${S}t_${name}_${n}.png`});
  ok(!await vis('#bite')&&!await vis('#gauge')&&!await vis('.haul'),name+' start hidden');
  await f.locator('.throw').click();await p.waitForTimeout(1700);await shot('a');await f.locator('.haul').waitFor({state:'visible',timeout:15000});await p.waitForTimeout(700);await shot('b');ok(await f.evaluate(()=>document.querySelector('#bite .has').getBoundingClientRect().bottom<innerHeight),name+' meter in view');
- ok(await vis('#bite')&&!await vis('#gauge'),name+' landed');const t=await txt('.verdict');ok(/Open question/.test(t)&&!/hold|get out/.test(t),t);
- for(const [s,pull] of [['loam',0],['loam',3],['bed',0],['bed',3],['damp',2],['sand',2.5],['sand',0],['hard',2]]){await f.locator('#g-'+s).evaluate(e=>e.click());await f.locator('#k-rope').evaluate((e,v)=>{e.value=v;e.dispatchEvent(new Event('input',{bubbles:true}))},pull);if(shots)console.log(name,s,pull,'|',await txt('.verdict'),'|',(await txt('#bite')).replace(/\s+/g,' '));
+ ok(await vis('#bite')&&!await vis('#gauge'),name+' landed');const t=await txt('.verdict');ok(/probably stays out/.test(t)&&/9 to 21 of 100/.test(t)&&!/hold|get out/.test(t),t);
+ for(const [s,pull] of [['loam','out'],['loam','back'],['bed','out'],['bed','back'],['damp','out'],['damp','back'],['sand','out'],['hard','back']]){await f.locator('#g-'+s).evaluate(e=>e.click());await f.locator('#leg-'+pull).evaluate(e=>e.click());if(shots)console.log(name,s,pull,'|',await txt('.verdict'),'|',(await txt('#bite')).replace(/\s+/g,' '));
   const o=await f.evaluate(()=>document.documentElement.scrollWidth-innerWidth);ok(o<=0,name+' overflow '+o)}
  await shot('c');await f.locator('#g-loam').evaluate(e=>e.click());await f.locator('.haul').click();await f.locator('#gauge').waitFor({state:'visible',timeout:15000});await shot('d');ok(/If the drills are in/.test(await txt('.verdict')),'prefix');if(shots)console.log(await txt('.verdict'));
  await f.locator('#g-hard').evaluate(e=>e.click());if(shots)console.log(await txt('.verdict'));

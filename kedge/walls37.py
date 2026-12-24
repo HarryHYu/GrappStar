@@ -6,7 +6,7 @@ only counts as THIN when it lies more than D/2 from the opened part: that flags 
 not ordinary corners. Rules (Harry 20 Dec): D 1.2 everywhere; the per-part table also reports the 1.6 and 2.0 openings for the PPA-CF
 load paths and the handled tabs. Writes OUT/walls37.json: per part and rule, the thin volume (mm3), its deepest point and the boxes of
 its clusters (where to look)."""
-import sys, json, math, numpy as np, trimesh
+import os, sys, json, math, numpy as np, trimesh
 from scipy import ndimage as ndi
 import manifold3d as m3
 from matplotlib.path import Path as MPath
@@ -96,16 +96,35 @@ def tiles_report(m, pitch, rules, tile=16.0):
         A = agg[D]; A["thin_mm3"] = round(A["thin_mm3"], 3); A["clusters"] = sorted(A["clusters"], key=lambda c: -c["mm3"])[:14]
     return agg
 
-res = {}
-only = sys.argv[3].split(",") if len(sys.argv) > 3 else None
-for p in J["parts"]:
-    n = p["name"]
-    if not p["printable"] or n.endswith("_R") or (only and n not in only): continue
-    z = np.load(f"{OUT}/{n}.npz"); m = trimesh.Trimesh(z["v"], z["f"], process=True)
-    rules = [1.2] + ([1.6] if p.get("material") == "PPA-CF" else []) + [2.0]
-    res[n] = dict(material=p.get("material"), vol_mm3=round(float(m.volume), 1), pitch=PITCH)
-    for D, r_ in tiles_report(m, PITCH, rules).items():
-        res[n]["D%.1f" % D] = r_
-    r12 = res[n]["D1.2"]
-    print("%-20s %-6s thin<1.2: %7.3f mm3  deepest %s  %s" % (n, p.get("material"), r12["thin_mm3"], r12["deepest"], [c["box"] for c in r12["clusters"][:3]]), flush=True)
-json.dump(res, open(f"{OUT}/walls37.json", "w"), indent=1)
+def part_mesh(n): z = np.load(f"{OUT}/{n}.npz"); return trimesh.Trimesh(z["v"], z["f"], process=True)
+def tiles_of(m, tile=16.0): x0, x1 = m.bounds[0][0], m.bounds[1][0]; return [(a, b) for a, b in zip(list(np.arange(x0, x1, tile)), list(np.arange(x0, x1, tile))[1:] + [x1]) if b - a > 1e-6]
+def one_tile(j):
+    """WALL_JOBS > 1: one x tile of one part, exactly as tiles_report cuts it (the same calculation, only shared out over processes)"""
+    n, rules, a_, b_, many = j; m = part_mesh(n); box = trimesh.creation.box(bounds=[[a_ - 3.0, m.bounds[0][1] - 1, m.bounds[0][2] - 1], [b_ + 3.0, m.bounds[1][1] + 1, m.bounds[1][2] + 1]])
+    mk = lambda q: m3.Manifold(m3.Mesh(vert_properties=np.asarray(q.vertices, np.float32), tri_verts=np.asarray(q.faces, np.uint32))); o = (mk(m) ^ mk(box)).to_mesh()
+    if len(o.tri_verts) == 0: return n, {}
+    G, lo = voxels(trimesh.Trimesh(np.asarray(o.vert_properties)[:, :3], np.asarray(o.tri_verts), process=True), PITCH)
+    return n, {D: thin_report(G, lo, PITCH, D, keep=(a_, b_) if many else None) for D in rules}
+def pooled(jobs):
+    from concurrent.futures import ProcessPoolExecutor          # (a killed worker stops it with an error; a Pool would wait for ever)
+    T = [(n, r, a, b, len(tl) > 1) for n, r in jobs for tl in [tiles_of(part_mesh(n))] for a, b in tl]; T.sort(key=lambda t: t[0] != "frame"); R = {n: {D: dict(thin_mm3=0.0, deepest=None, clusters=[]) for D in r} for n, r in jobs}
+    with ProcessPoolExecutor(int(os.environ["WALL_JOBS"])) as p:
+        for n, r in p.map(one_tile, T):
+            for D, q in r.items():
+                A = R[n][D]; A["thin_mm3"] += q["thin_mm3"]; A["clusters"] += q["clusters"]
+                if q["deepest"] and (A["deepest"] is None or q["deepest"][3] > A["deepest"][3]): A["deepest"] = q["deepest"]
+    for r in R.values():
+        for A in r.values(): A["thin_mm3"] = round(A["thin_mm3"], 3); A["clusters"] = sorted(A["clusters"], key=lambda c: -c["mm3"])[:14]
+    return R
+
+if __name__ == "__main__":
+    res = {}
+    only = sys.argv[3].split(",") if len(sys.argv) > 3 else None
+    L = [(p["name"], [1.2] + ([1.6] if p.get("material") == "PPA-CF" else []) + [2.0]) for p in J["parts"] if p["printable"] and not p["name"].endswith("_R") and not (only and p["name"] not in only)]
+    MATP = {p["name"]: p.get("material") for p in J["parts"]}; ALL = pooled(L) if int(os.environ.get("WALL_JOBS", "1")) > 1 else None
+    for n, rules in L:
+        m = part_mesh(n); res[n] = dict(material=MATP[n], vol_mm3=round(float(m.volume), 1), pitch=PITCH)
+        for D, r_ in (ALL[n] if ALL else tiles_report(m, PITCH, rules)).items(): res[n]["D%.1f" % D] = r_
+        r12 = res[n]["D1.2"]
+        print("%-20s %-6s thin<1.2: %7.3f mm3  deepest %s  %s" % (n, MATP[n], r12["thin_mm3"], r12["deepest"], [[float(v) for v in c["box"]] for c in r12["clusters"][:3]]), flush=True)
+    json.dump(res, open(f"{OUT}/walls37.json", "w"), indent=1, default=float)

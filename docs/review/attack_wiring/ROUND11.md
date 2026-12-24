@@ -4,7 +4,7 @@
 
 ## Findings, worst first
 
-1. **MUST. The guides still build round 10's battery bay.** EB D6 and D12, WIRING.md and the wire guide do not know the soft bridge, the soft rings and the new key. Who follows them leaves out the bridge, and round 11's contact then has nothing that presses it. The wire guide also names my older key, which does not belong to this tail cover. Repair: when round 11 is released, take its run sheet's words (`round37.py`, RUN11) into EB D6.1, D12.2, D12.4 and into `wireguide37.py`. **Until then: no cells, no round 11 frame wiring.**
+1. **MUST, now prepared on this branch (see "The papers for round 11"). The guides still build round 10's battery bay.** EB D6 and D12, WIRING.md and the wire guide do not know the soft bridge, the soft rings and the new key. Who follows them leaves out the bridge, and round 11's contact then has nothing that presses it. The wire guide also names my older key, which does not belong to this tail cover. Repair: when round 11 is released, take its run sheet's words (`round37.py`, RUN11) into EB D6.1, D12.2, D12.4 and into `wireguide37.py`. **Until then: no cells, no round 11 frame wiring.**
 2. **MUST, told to the round 11 team. The solder picture crashes, and the chain does not stop.** `boards37.py` ends with NameError for round 11, so picture, wire guide and cutting sheet are missing. A one line repair was tried and works.
 3. **SHOULD. A turned round battery lead was found by nothing** when the 5 volt board is set for the first time (D3, D4). It kills the board at once. Repaired in EB D3: measure the lead alone first.
 4. **SHOULD. The flat WiFi antenna stands under 1 mm (0.8, C) from pads D0 to D5.** The iron melts it. Repaired in EB D8: it goes to its place after those six joints.
@@ -67,6 +67,21 @@ A model of an iron (6 mm barrel, 20 mm handle) was aimed at each pad on the deck
 
 ## Checked and right
 Pins and pads of all lists. Lengths. All wires through the new body. Solder joint of wire 2 lies outside the cell's edge (11.0 mm from the middle, the cell ends at 9.3, C), so it does not hold the cells apart. Tape rings (0.13) plus soft ring (0.4) are 0.53 thick, the button 0.72 (M): 0.19 mm left for the contact (C). With thick black tape in two layers nothing would be left: **one layer only.**
+
+## The papers for round 11 (prepared, not released)
+The first question "which body do you have?" now stands in front: ELECTRONICS_BUILD 4.0, WIRING.md, and the first page of both wire guides, with a picture. The sign from outside is the slot beside the narrow socket. Plastic body: the two small motors only, never a cell. New body: the old steps, plus N6, N7, N12 and N17 in section 4.12.
+
+**Why not the trays for the plastic body:** eight wires (9, 10, 18, 19, 25, 27, 29, 31) run through the windows of the upper tray. The boards cannot move to new trays without unsoldering.
+
+**My own guide, attacked once,** read as somebody who solders for the second time. Repaired:
+1. The ON plug had three names. Now said once, in 4.0.
+2. The key needs a joint nobody had described: cut the loop, lead it round the bar, solder, heat shrink.
+3. "Push the cells and watch the volts" needs three hands beside live pins. Now for two people, or left out.
+4. The motor test showed a smooth round shaft turning for one second. Now with a pen dot.
+5. Wire lengths for the plastic body's four wires stood 20 pages away. Now in the step.
+6. No step said how long it takes. The table in 4.0 B adds up to about 17 hours (**all guesses**: about 5 minutes a joint, with cutting, labels and test). The cells are live from D12, so D12 to D15 want three hours in one go.
+
+Still weak: the student changes between four papers (guide, run sheet, picture sheet, card). The wire guide on the phone is the best single path; the others are for looking things up.
 
 ## Not checked
 Round 11's unfinished checks. How far wires already laid hide a pad. The battery board (no data sheet). Whether the bridge's push survives cold and months. Card 6: the real value of a good board is unknown, 1 000 ohms is a guess on the safe side.

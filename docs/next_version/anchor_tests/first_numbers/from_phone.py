@@ -27,7 +27,7 @@ class Stop(Exception): pass
 
 def why(t):
     """the phone page has only the button "stone" for a pull that does not count; the note says what it really was"""
-    for w, s in (("jerk", "it was called a jerk."), ("slip", "the cord slipped off."), ("rain", "it was stopped by rain."), ("spot", "the screw turned on the spot.")):
+    for w, s in (("jerk", "it was called a jerk."), ("slip", "the cord slipped off."), ("rain", "it was stopped by rain.")):
         if w in t.lower(): return s
     return "it was called a stone."
 def rows_of(text):
@@ -81,6 +81,7 @@ def clean(text, up=False):
             said.append(f"{who}: no known soil written. I took {soils[0]}, as in all other lines."); soil = soils[0]
         if end is None: said.append(f'{who}: it does not say how the pull ended (out, limit, broke or stone). Left out.'); continue
         p = dict(line=i, soil=soil, round=int(r["round"]), piece=piece, end=end, note=r.get("note", ""), kg=None)
+        if end == "stone" and "spot" in p["note"].lower(): end = p["end"] = "out"; said.append(f"{who}: the screw turned on the spot. That is a result, so it counts.")
         if end in ("broke", "stone"): p["typed"] = kilos(r["kg_first_5cm"])[0] if r["kg_first_5cm"] else None; said.append(f"{who}: left out, " + ("something broke." if end == "broke" else why(r["end"] + " " + p["note"]))); P.append(p); continue
         v, w = kilos(r["kg_first_5cm"]) if r["kg_first_5cm"] else (None, "the kilos are missing")
         if w: said.append(f"{who}: {w}." + ("" if v else " Left out."))
@@ -325,7 +326,7 @@ def sort_files(files):
         t = open(f, encoding="utf-8-sig", errors="replace").read()
         if KIT.search(t): o["kit"].append(f); continue
         if small_tests().kind(t): o["small"].append(f); continue
-        if re.search(r"^[^\n]*,\s*cart (locked|free|turned)\s*,", t, re.M | re.I) and not re.search(r"^[^\n]*,\s*(thick stick|long screw)\s*,", t, re.M | re.I): o["sand"].append(f); continue
+        if re.search(r"^[^\n]*,\s*cart (locked|free|turned|half speed)\s*,", t, re.M | re.I) and not re.search(r"^[^\n]*,\s*(thick stick|long screw)\s*,", t, re.M | re.I): o["sand"].append(f); continue
         k = "up" if re.search(r"_up\b", os.path.basename(f)) else "level"
         if o[k]: raise Stop(f"Two files with the same kind of garden pulls: {os.path.basename(o[k])} and {os.path.basename(f)}. Give me only the newest one, the page keeps all pulls in it.")
         o[k] = f

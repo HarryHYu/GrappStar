@@ -83,7 +83,7 @@ COND = '<p class="sm">Date: __________ &nbsp; Time: ______ to ______ &nbsp; Plac
 E = "&nbsp;"
 def drill():
     g = lambda a: "10: %s 20: %s 40:" % (E * 6, E * 6)
-    exp = [("Dug bed", "150 g", "0 to 3"), ("", "300 g", "0 to 3"), ("", "1 kg", "1 to 3"), ("", "150 g, lying flat, 20 degrees", "0 to 3"), ("Ordinary ground, not dug", "150 g", "0 to 2"), ("", "150 g, turned the WRONG way", "0"), ("", "1 kg", "0 to 3"), ("", "150 g, lying flat, 20 degrees", "0 to 2")]
+    exp = [("Dug bed", "150 g", "0 to 3"), ("", "300 g", "2 to 3"), ("", "1 kg", "2 to 3"), ("", "150 g, lying flat, 20 degrees", "0 to 3"), ("Ordinary ground, not dug", "150 g", "0 to 3"), ("", "150 g, turned the WRONG way", "0"), ("", "1 kg", "2 to 3"), ("", "150 g, lying flat, 20 degrees", "0 to 3")]
     return page("Test 1: one drill, turned by hand", before("Does the drill pull itself into the ground, and how much push does it need?", "At 150 g it goes in: dug bed ___ of 3, ordinary ground ___ of 3. Because:")
       + COND % "Drill with 1 or 2 dents: ____ &nbsp; Point whole? ____"
       + '<p class="sm"><b>How:</b> learn the push on a kitchen scale. Drill leaning 45 degrees, or 20 where it says flat. Always the same push, up to 40 turns. New spot each time, 10 cm away. Write the depth in mm along the drill after 10, 20 and 40 turns. <b>Yes</b> = past 20 mm and still going: circle it. <b>No</b> = under 10 mm after 40 turns. A yes counts only if the right way gets 1 cm deeper than the wrong way. Stone hit: note it, do that try again. Never push harder than 1 kg.</p>'

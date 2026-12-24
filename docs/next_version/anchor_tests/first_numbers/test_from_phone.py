@@ -68,6 +68,8 @@ def test_stone_jerk_and_broken(tmp_path):
     t = change(Y, 8, "middle stick", L(8, "middle stick", "", "broke"))
     for i in range(9, 14): t = change(t, i, "middle stick", None)
     r = go(tmp_path, t); said(r, "round 8, middle stick): left out, something broke", "The middle stick has no line in rounds 9, 10, 11, 12, 13"); assert r["Q"][1]["rounds"] == 7 and r["Q"][0]["rounds"] == 12
+def test_turning_on_the_spot_is_a_result(tmp_path):
+    r = go(tmp_path, change(Y, 6, "long screw", L(6, "long screw", 1.1, "stone", note="PRETEND turns on the spot"))); said(r, "That is a result, so it counts"); assert r["Q"][0]["rounds"] == 12
 def test_rain_and_another_soil_on_day_two(tmp_path):
     said(go(tmp_path, PRE["muddle"]), "Rain is noted in rounds 7, 8", "The ground changed between the days", "Day two begins at round 7")
     t = "\n".join(re.sub(r"^settled soil,(\d+)", lambda m: ("dug bed," if int(m[1]) > 6 else "settled soil,") + m[1], l) for l in Y.splitlines()); r = go(tmp_path, t); said(r, "Day one was settled soil, day two dug bed"); assert r["Q"][1]["rounds"] == 13 and "in dug bed" in r["may"][3]

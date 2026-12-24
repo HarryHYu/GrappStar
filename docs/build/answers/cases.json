@@ -285,5 +285,15 @@
 ["t was 2.3 w the push added thats under 2.5 so its possible lets go", ["sand_turned"]],
 ["r1 5 2 4 r2 6 3 2 did i write em right", ["sand_backwards", "sand_locked"]],
 ["skipped conrad, only diamond now. got half on the drill, can i print the 4 ends today", ["ends_needed"]],
-["its 11 at night and it wants a parent to sign smth. mums asleep can i just", ["hand_in"]]]
+["its 11 at night and it wants a parent to sign smth. mums asleep can i just", ["hand_in"]]],
+"pieces10": [["prints done!! got weird hairs everywhere is that ok",["piece_good"]],
+["the screw is kinda rough on one side of the thread",["piece_good"]],
+["there is a seam running down the stick",["piece_good"]],
+["i can see a gap between two layers half way up",["piece_line"]],
+["stick has a crack going round it can i superglue it",["piece_line"]],
+["the hole for the screwdriver is blocked with plastic",["head_hole"]],
+["do i tie the rope through the hole on top",["head_hole"]],
+["i think they are hollow they weigh nothing",["piece_hollow"]],
+["thick stick floats lol",["piece_hollow"]],
+["heres a pic of the finished plate",["piece_good"]]]
 }

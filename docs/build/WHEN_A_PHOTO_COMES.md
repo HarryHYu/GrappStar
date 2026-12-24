@@ -1,6 +1,6 @@
 # When a photo of a filled page comes
 
-For the AI session that gets it. The student only sends the photo. You read, ask once, type, run one command, and tell.
+For the AI session that gets it. The student only sends the photo. You read, ask once, type, run one command, and tell. **A photo of a print, on the plate or in the hand, has no numbers: go to 10.**
 
 **1. Which page?** Title and page number say it. The pages: `docs/build/thin/THIN_FOLDER.pdf`, the motor: `docs/build/one_motor/ONE_MOTOR.pdf`.
 
@@ -83,6 +83,21 @@ The last line only when every answer is in. A test that is not finished may be g
 - **Round 1 is finished? Now send him one more page,** not sooner: `docs/build/EYE_MEANS.pdf` (what his numbers are good for: tell him his row). **The one next step is its part 2:** 15 minutes, alone, the books still on the table: `start.py slip --hand`, push to line 2, hands off. STUCK in 3 of 3: then send `docs/build/SLIP_EVENING.pdf` (two people, 2 hours, good for the film). Less than 3 of 3: look at his table first (folder eye_test, slip_...csv, round 4). Row C: not this, first more light and the coin again.
 
 **9. "Slip, live" (SLIP_EVENING)** works the same way: first ask for `start.py slip --read`. Only the column "Ruler, cm" stands nowhere but on the paper: add a column `ruler_cm` to his table, then `python3 jetson_smart/smart_rover/slip_read.py FILE`. The ruler numbers must be read as in 2 to 4.
+
+**10. A photo of the printed plate or of the pieces.** Nothing to type, no command. The page behind it: `docs/next_version/faster_print/good_piece/GOOD_PIECE.pdf` (what is normal, where to press). Look in this order and stop at the first fault that costs a new print:
+
+1. **Which file, and is it over?** Three upright pieces, 10 cm high, thick end on the plate: 01a. A red screw lying and a key: 02. A thin white frame with holes, one side open: 03. Lower than that: the print is not over or it stopped, nothing of 01a is whole then. Still printing or hot: nobody reaches in.
+2. **Is every piece there, upright and straight?** One lies or is missing: the others may be good, print only that one.
+3. **A step sideways,** in all pieces at the same height. Print again, never pull a piece with a step.
+4. **A line, gap or white line AROUND a piece,** first about in the middle: there the pull bends it most. Drawn lines are no fault: one ring just beside the groove on both sticks, a second one near the point of the thick stick. One line that runs ALONG the piece is normal.
+5. **The hole in the head,** near the plate: open, light behind it? It is for the screwdriver, the cord lies in the groove. The hole has a pointed end, that is drawn.
+6. **The long screw:** does the thread run on without a gap, is the point there? Only the tip gone: file it sharp and write it down.
+7. **02:** does the slot of the key look open, is the thin tip of the screw there? **03:** corners flat, holes open.
+8. **Leave it:** hairs, a rough underside, the thin rim, a foot that is a little bent, a blob on the tip.
+
+**One question at most, the first that fits:** a place looks doubtful: "One more photo of this place, from the side, with a lamp from the side?" Not sure which file: "Which file is it?" Else, for 01a and 02: "What did Bambu Studio say, how many grams?" (01a 110, 02 21 is right, 01a about 40 or 02 about 11 is nearly hollow). They do not know: no second question, the pot of water on the page answers it.
+
+**Then three lines:** what you see, what to do, the question. **A photo never proves a piece good.** It does not show the back, a hollow inside, or layers that hold badly. So never "it is good", but "I see no fault. Now press each piece, ten seconds, as on the page." Send the page. The three to look for on the evening before the garden: a line around, the hole in the head closed, nearly hollow. No photo of a real print has come yet, this list is not tried.
 
 **Never:** repair a number, or leave one out because it looks odd. Write why something happened, what the student felt or learned, or one sentence of a competition text. Say "it works" or "the first". Put a name, a face or an address into the project.
 

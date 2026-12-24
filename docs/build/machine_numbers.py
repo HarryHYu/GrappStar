@@ -42,8 +42,8 @@ NUMBERS = [
     ("Stands up on smooth ground, up to 15 degrees", "1409 of 1410 landings", "simulated", "kedge/sim_righting/ground_check/REPORT.md", r"1409 of 1410 simulated landings", D),
     ("Pull that tips a 5 kg rover, wheels 30 cm apart", "about 27 N", C, FIT, r"5 kg rover with 30 cm wheel base tips forward at about 27 N", D),
     ("The rope leaves the rover", "55 cm above the ground", C + ", the rover's height is guessed", FIT, r"The rope pulls 55 cm above the ground", D),
-    ("Pull for a rover dug in to its axles, wheels dead", "1.3 times its weight (0.8 to 2.3)", C + " from guesses", "docs/report/PULL_TO_WEIGHT.md", r"Ours is 0\.8 to 2\.3, middle 1\.3 \(5 kg rover\)", "24 Dec 2026"),
-    ("The same, wheels turning slowly", "0.3 times its weight (0 to 0.8)", C + " from guesses", "docs/report/PULL_TO_WEIGHT.md", r"Ours is 0 to 0\.8, middle 0\.3", "24 Dec 2026"),
+    ("Pull for a rover dug in to its axles, wheels dead", "1.3 times its weight (0.8 to 2.3)", C + " from guesses", "docs/report/HOW_HARD_SOURCES.md", r"Ours is 0\.8 to 2\.3, middle 1\.3 \(5 kg rover\)", "24 Dec 2026"),
+    ("The same, wheels turning slowly", "0.3 times its weight (0 to 0.8)", C + " from guesses", "docs/report/HOW_HARD_SOURCES.md", r"Ours is 0 to 0\.8, middle 0\.3", "24 Dec 2026"),
     ("Plough of a university team, dry sand", "75 N (58 to 90)", M, "README.md", r"\*\*measured\*\* 75 N on average \(five level pulls, 58 to 90 N", "2025"),
 ]
 

@@ -15,6 +15,6 @@
 | Which small papers could come out of it? | [paper](paper/README.md): [plan](paper/PLAN.md), [question](paper/QUESTION.md), [rules fixed before](paper/PREREGISTRATION.md), [one morning](paper/ONE_MORNING.md), [for the teacher](paper/TEACHER.md), [garden pulls](paper/garden_pulls/README.md) |
 | How was it worked, with an AI tool? | [HOW_WE_WORKED.md](how_we_worked/HOW_WE_WORKED.md), [LOGBOOK.md](logbook/LOGBOOK.md) |
 | The year 2027 | [YEAR_2027.pdf](YEAR_2027.pdf), how it was made: [README](YEAR_2027_README.md) |
-| How hard do anchors of others hold for their weight? | [PULL_TO_WEIGHT.md](PULL_TO_WEIGHT.md) |
+| Two older pages, now short, that point to the sheet above | [PULL_TO_WEIGHT.md](PULL_TO_WEIGHT.md), [WHERE_IS_IT_A_YES.md](WHERE_IS_IT_A_YES.md) |
 | Which sentences did strangers stumble over? | [STRANGER_SENTENCES.md](STRANGER_SENTENCES.md) |
 | The film | [FILMING_PLAN_2.md](FILMING_PLAN_2.md), a first cut: [rough_cut](rough_cut) |

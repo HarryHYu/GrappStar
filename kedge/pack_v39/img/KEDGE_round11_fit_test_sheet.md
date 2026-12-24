@@ -8,10 +8,13 @@ This is the first dart print. It is one plate of small test pieces. You push the
 |---|---|---|---|
 | 1_dart_fit_test_PLA.3mf | PLA | 0.2 mm layers, 100 % infill, tree supports, build plate only | about 3 h 30 min, 68 g |
 | 1_dart_fit_test_soft_pieces_TPU.3mf | TPU (the rubbery one) | 0.2 mm layers, 100 % infill, no supports, slow | about 15 min, 3 g |
+| 1_dart_fit_test_socket_piece_only_PLA.3mf | PLA | 0.2 mm layers, 100 % infill, no supports. **Only if you printed the fit test before 23 December:** test M was too small then | about 5 min, 1 g |
 
 **How to read it.** Almost every test has three sizes. The size is the number of little notches cut in the edge: one is tight, two is what the dart uses now, three is loose. Write down 1, 2 or 3 for each letter. If none is good, write what is wrong (too tight at 3, too loose at 1). Do not file or sand anything: too tight is a result too.
 
-![The plate as it lies on the printer, seen from above. Orange pieces are the ones you push into the others. Keep the tools in a bag, they are used when the dart is built (names on the last page).](../../out39/review/fit/plate0.jpg "172 mm")
+![](../../out39/review/fit/N.jpg "80 mm")
+
+![The plate as it lies on the printer, seen from above. Orange pieces are the ones you push into the others. Keep the tools in a bag, they are used when the dart is built (names on the last page).](../../out39/review/fit/plate0.jpg "142 mm")
 
 ## L. Do this one first: does the motor fit?
 
@@ -25,13 +28,13 @@ Take one of the two right-angle motors (the shaft comes out of both sides of the
 
 1. **A.** The thick orange pin in the three big round holes, the six sided pin in the three holes with a pointed roof. **Good:** turns easily, no wobble you can feel.
 2. **B.** The thick pin in the three big holes with one flat side (short plate), the six sided pin in the three six sided holes. **Good:** slides in by hand and cannot turn.
-3. **C.** First hold one brass insert to a ruler: how wide across, how long? Write both down (I assumed 4 mm wide, 5 mm long). Then melt an insert into each of the three small holes of the long bar and of the short plate (soldering iron at about 220 C for this PLA, slowly, until it is level). Then drive an M3 x 8 screw in. **Good:** the insert sits straight and does not turn with the screw.
+3. **C.** First hold one brass insert to a ruler: how wide across, how long? Write both down (I assumed 4 mm wide, 5 mm long). Then melt an insert into each of the three small holes of the long bar and of the short plate (soldering iron at about 220 °C for this PLA, slowly, until it is level). **The iron burns: hold only its handle, put it back in its stand, open a window.** Then drive an M3 x 8 screw in. **Good:** the insert sits straight and does not turn with the screw.
 
 ## D: the block and a drill motor
 
 ![](../../out39/review/fit/D.jpg "150 mm")
 
-**Good:** the block drops into the pocket without rattling. The drill motor (the straight one with the long thread) slides into the tube by hand, back end first, and has no play.
+**Good:** the block drops into the pocket without rattling. The drill motor (the straight one with the long thread) slides into the tube by hand, back end first, and does not wiggle in it.
 
 ## E: the strip and the hook
 
@@ -43,7 +46,7 @@ Take one of the two right-angle motors (the shaft comes out of both sides of the
 
 ![](../../out39/review/fit/JK.jpg "120 mm")
 
-1. **J.** Push the shaft of a right-angle motor into the three small holes (turn the flat side of the shaft to the flat side of the hole). **Good:** goes on by hand, no turning play, comes off by hand.
+1. **J.** Push the shaft of a right-angle motor into the three small holes (turn the flat side of the shaft to the flat side of the hole). **Good:** goes on by hand, does not wiggle when you turn it, comes off by hand.
 2. **K.** Pull the two wires of a drill motor through the three upright slots, one wire above the other. **Good:** they come through with a firm pull and stay where they are when you wave them about.
 
 ## H and M: things that must hold by themselves

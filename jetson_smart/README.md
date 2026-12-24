@@ -7,7 +7,9 @@ It looks, counts and suggests. It can't throw, pull or drive, and it never ran o
 | You want to | Read |
 |---|---|
 | see something in 5 minutes, with a webcam on the table | [HOW_TO.md](HOW_TO.md) |
+| **keep a film of the moment when it got stuck** (this works on real recordings) | [BLACK_BOX.md](BLACK_BOX.md) |
 | know what it can and can't do | [SMART_ROVER.md](SMART_ROVER.md) |
+| know how long the wheels may spin before you go back | [HOW_LONG_SPIN.pdf](HOW_LONG_SPIN.pdf) |
 | know how good the warning is | [REAL_SLIP.md](REAL_SLIP.md), then [WEBCAM_ALONE.md](WEBCAM_ALONE.md) |
 | count wheel turns without buying anything | [WHEEL_COUNT.pdf](WHEEL_COUNT.pdf) |
 | choose a wheel for sand | [WHICH_WHEEL.md](WHICH_WHEEL.md), [WHEEL_CHECK.pdf](WHEEL_CHECK.pdf), [BIG_WHEEL.md](BIG_WHEEL.md) |

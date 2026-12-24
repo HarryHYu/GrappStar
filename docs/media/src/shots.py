@@ -10,7 +10,7 @@ from mission import DATA
 NEAR = 1105.0                                                   # mm: the launcher stands this much nearer than in the mission data (range 4.83 m with the newest springs, base/out/d51/physics)
 GZ = -173.0                                                     # the ground in the base's frame (mm)
 SHOTS = {}
-EV = dict(hero=0.9, hero_tall=0.9, drills=0.9, launcher=0.5, launcher_motor=0.5, winch=0.5, flight=0.6, dart_exploded=0.05, dart_cut=0.35, dart_cutout=0.2, launcher_cutout=0.1, rover_hero=0.6, rover_shot=0.6, drill_macro=0.8, launcher_night=0.3, table_test=0.0, table_test_tall=0.0)      # exposure in stops
+EV = dict(hero=0.9, hero_tall=0.9, drills=0.9, launcher=0.5, launcher_tall=0.5, launcher_motor=0.5, winch=0.5, flight=0.6, dart_exploded=0.05, dart_cut=0.35, dart_cutout=0.2, launcher_cutout=0.1, rover_hero=0.6, rover_shot=0.6, drill_macro=0.8, launcher_night=0.3, table_test=0.0, table_test_tall=0.0)      # exposure in stops
 OPT = {}
 
 
@@ -88,9 +88,14 @@ def meadow(f, clear=0.42, dense=1.0, film=False, track=None, trees=8.5):
 
 @shot
 def hero():
-    w, d, X, j, t = anchored(); f, en = field_anchor(d, X, j["dart_pod_L"]); f.crumbs(int(o("crumbs", 60000)), R=0.62, clear=[(-0.075, 0.07, -0.016, 0.016)], track=(0.0, 0.35, 26000)); meadow(f, clear=o("clear", 0.36), track=(0.03, 0.42)); rope_far(w, t, 700.0, grow=0.55); L = launcher_at(w, t)
+    """the dart in the soil, the line, the launcher on its stand-in rover far behind; real trees in the haze like the films"""
+    import outside2 as O2
+    G.rope(col=CORD); w, d, X, j, t = anchored(); f, en = field_anchor(d, X, j["dart_pod_L"], more=O2.NOSE); f.crumbs(int(o("crumbs", 60000)), R=0.62, clear=[(-0.075, 0.07, -0.016, 0.016)], track=(0.0, 0.35, 26000)); O2.nose_clods(f)
+    x = float(w.m.joints(t)["rover"]); xm = float(w.p((x, 0, 0))[0]); py = float(w.p((0, O2.MIDY, 0))[1]); O2.soft_ground(f, xm, py, xm + 0.092, xm - 1.1, xm + 1.35); meadow2(f, o("clear", 0.36), track=(0.03, 0.42), h=o("trees", 11.0))
+    L = D.Launcher(DATA); J = w.m.joints(t); J.pop("rover"); L.set(J, off=w.p((x, 0, O2.LIFT))); rv = O2.Rover(); rv.set(np.array([x, 0, GZ]) - w.o, 0.0)
     d.set_dirt(0.14, 0.0, {k: 0.6 for k in ("drill_leg_L_auger", "drill_leg_R_auger")}); E.sun_sky(o("az", 218.0), o("el", 15.0), o("sun", 4.4), o("sky", 1.0))
-    cam = o("cam", (0.453, -0.211, 0.098)); tg = o("tgt", (-0.027, -0.073, 0.048)); E.camera(cam, tg, o("lens", 50.0), o("f", 16.0), focus=o("focus", (0.03, -0.018, 0.045)))
+    cam = o("cam", (0.453, -0.211, 0.098)); tg = o("tgt", (-0.027, -0.073, 0.048)); cam = E.camera(cam, tg, o("lens", 50.0), o("f", 16.0), focus=o("focus", (0.03, -0.018, 0.045)))
+    q = w.p(O2.rope_up(w.m, t)); q = np.array([a for i, a in enumerate(q) if i == 0 or np.linalg.norm(a - q[i - 1]) > 0.05]); O2.Line2(cam, px=o("linepx", 3.4), thin=1.0).set(q)
 
 
 @shot
@@ -116,7 +121,16 @@ def launcher_field(t, seed=5, hb=22.0, crumbs=42000, **kw):
 
 @shot
 def launcher():
-    w = World(); t = w.m.ev["fire0"] - 0.05; w, L, d, f = launcher_field(t); meadow(f, clear=0.60, dense=1.8); E.sun_sky(o("az", 312.0), o("el", 16.0), o("sun", 4.0), 1.0); E.camera(o("cam", (-1.10, -0.68, 0.345)), o("tgt", (0.0, -0.005, 0.222)), o("lens", 53.0), o("f", 7.0), focus=o("focus", (-0.12, -0.08, 0.2)))
+    w = World(); t = w.m.ev["fire0"] - 0.05; w, L, d, f = launcher_field(t); meadow2(f, 0.60, dense=1.8, h=o("trees", 9.5))
+    for v in bpy.data.objects["grass_near"].data.vertices:
+        if math.dist(v.co[:2], (-0.161, -0.020)) < 0.004: v.co.x -= 0.049; v.co.y += 0.011                    # one tuft stood over the plate's front edge: 5 cm aside
+    E.sun_sky(o("az", 312.0), o("el", 16.0), o("sun", 4.0), 1.0); E.camera(o("cam", (-1.10, -0.68, 0.345)), o("tgt", (0.0, -0.005, 0.222)), o("lens", 53.0), o("f", 7.0), focus=o("focus", (-0.12, -0.08, 0.2)))
+
+
+@shot
+def launcher_tall():
+    """upright, for a phone: the same view, the launcher in the lower half, sky for words above"""
+    OPT.setdefault("lens", "52"); launcher(); c = bpy.context.scene.camera.data; c.shift_x, c.shift_y = o("shiftx", 0.074), o("shifty", 0.16)
 
 
 @shot

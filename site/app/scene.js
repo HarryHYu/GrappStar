@@ -4730,7 +4730,7 @@ class Film {
     if (s >= 3.80 && s < 4.90) for (let m = 1; m < 5; m++) f.labels.push({ id: 'm' + m, text: m + ' m', along: [V(.105 + m, .02, -.75), V(.105 + m, .02, -6.8)] });
     add('pipe', 'half pipe', this.baseW(190, 140, 190, 'launch_carriage'), 1.55, 2.0);
     add('rope', 'rope', this.dartW(175, 0, 0), 1.62, 2.0);
-    add('gear', 'big gear with a gap', this.baseW(84, 131, -15), 2.42, 3.02);
+    add('gear', 'big gear', this.baseW(84, 131, -15), 2.42, 3.02);
     add('gap', 'the gap: no teeth', this.baseW(107, 129.5, -15), 3.15, 3.46);
     add('spr', 'springs', this.baseW(110, s < 2.34 ? 78 : 187, 160), 2.02, 3.0);
     add('sled', 'sled', this.baseW(150, 131, 170, 'launch_carriage'), 2.05, 3.0);
@@ -6264,7 +6264,7 @@ class Stage {
   roomAt(s) {
     const L = this.rooms; if (!L) return [0, 0, this.w, this.h];                                        // [free part of the first chapter, of the others, of a picture without words, of the last one]
     const c = Math.min(CHAPTERS.length - 1, Math.floor(s)), u = s - c, [i, o] = this.text[c], k = (c ? ease((u - i + .09) / .09) : 1) * (1 - ease((u - o) / .10));
-    const free = L[2] || L[1], end = L[3] && c === CHAPTERS.length - 1 ? ease((u - .70) / .16) : 0;
+    const free = (c && L[2]) || L[1], end = L[3] && c === CHAPTERS.length - 1 ? ease((u - .70) / .16) : 0;
     return free.map((x, n) => lerp(lerp(x, L[c ? 1 : 0][n], k), L[3] ? L[3][n] : x, end));
   }
   sunBox(ctr, R, dir) {

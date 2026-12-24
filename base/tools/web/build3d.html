@@ -11,49 +11,54 @@ html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,"Helvetica Neue",Arial,sans-serif;overflow:hidden}
 main{height:100%;display:grid;grid-template-rows:auto minmax(0,1fr) minmax(0,38%) auto}
 nav{display:flex;gap:4px;overflow-x:auto;padding:max(6px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) 6px max(10px,env(safe-area-inset-left));background:var(--mat2);scrollbar-width:none}
-nav button{flex:none;min-height:44px;padding:0 13px;border:0;border-radius:9px;background:none;color:#cfe3e7;font:600 15px/1 inherit;font-family:inherit;cursor:pointer}
+nav button{flex:none;min-height:44px;padding:0 13px;border:0;border-radius:9px;background:none;color:#cfe3e7;font-weight:600;font-size:16px;line-height:1;font-family:inherit;cursor:pointer}
 nav button[aria-current=true]{background:#fff;color:#0b4250}
-nav small{font-weight:500;font-size:13px;opacity:.8;margin-left:5px;font-variant-numeric:tabular-nums}
+nav small{font-weight:500;font-size:16px;opacity:.8;margin-left:5px;font-variant-numeric:tabular-nums}
 #view{position:relative;background:var(--mat);overflow:hidden}
 #view canvas{position:absolute;inset:0;touch-action:none;display:block}
 #tags{position:absolute;inset:0;pointer-events:none}
-#tags span{position:absolute;left:0;top:0;padding:3px 9px;border-radius:7px;background:var(--hot);color:#231400;font-size:14px;font-weight:650;line-height:1.25;white-space:nowrap}
+#tags span{position:absolute;left:0;top:0;padding:3px 9px;border-radius:7px;background:var(--hot);color:#231400;font-size:16px;font-weight:650;line-height:1.25;white-space:nowrap}
 #tags i{position:absolute;left:0;top:0;height:1.5px;background:var(--hot);transform-origin:0 50%}
-#tip{position:absolute;left:12px;bottom:12px;padding:5px 11px;border-radius:7px;background:#fffffff2;color:#0c2229;font-weight:600;font-size:14px;pointer-events:none}
+#tip{position:absolute;left:12px;bottom:64px;padding:5px 11px;border-radius:7px;background:#fffffff2;color:#0c2229;font-weight:600;font-size:16px;pointer-events:none}
 #play{position:absolute;right:12px;bottom:12px;display:flex;gap:8px;align-items:center}
-#play button{min-width:44px;min-height:44px;padding:0 14px;border-radius:10px;border:0;background:#ffffff24;color:#fff;font:600 15px/1 inherit;font-family:inherit;cursor:pointer}
+#play button{min-width:44px;min-height:44px;padding:0 14px;border-radius:10px;border:0;background:#0b4250d9;box-shadow:inset 0 0 0 1.5px #ffffff8c;color:#fff;font-weight:600;font-size:16px;line-height:1;font-family:inherit;cursor:pointer}
+[hidden]{display:none!important}
 #load{position:absolute;inset:0;display:grid;place-content:center;color:#fff;font-weight:600;text-align:center;background:var(--mat);padding:20px}
 article{overflow-y:auto;padding:14px max(16px,env(safe-area-inset-right)) 18px max(16px,env(safe-area-inset-left));-webkit-overflow-scrolling:touch}
 article h1{font-size:23px;line-height:1.14;font-weight:700;font-stretch:104%;margin:0 0 7px;text-wrap:balance}
 article p{margin:0 0 10px;max-width:62ch}
 article ul,article ol{margin:6px 0 8px;padding-left:20px}
 article li{margin:2px 0}
-.need{border-top:1px solid var(--line);padding-top:10px;margin-top:12px;color:var(--soft);font-size:15px}
+.need{border-top:1px solid var(--line);padding-top:10px;margin-top:12px;color:var(--soft);font-size:16px}
 .need b{color:var(--ink)}
 .stop h1{color:var(--stop)}
 .stop .txt{background:var(--stopbg);padding:11px 13px;border-radius:10px}
 footer{display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:center;padding:8px max(12px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));border-top:1px solid var(--line)}
-footer button{min-height:48px;padding:0 18px;border-radius:11px;border:1px solid var(--line);background:none;color:var(--ink);font:650 16px/1 inherit;font-family:inherit;cursor:pointer}
+footer button{min-height:48px;padding:0 18px;border-radius:11px;border:1px solid var(--line);background:none;color:var(--ink);font-weight:650;font-size:16px;line-height:1;font-family:inherit;cursor:pointer}
 #next{background:var(--btn);border-color:var(--btn);color:#fff}
 button:disabled{opacity:.35;cursor:default}
 button:focus-visible,input:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
-#mid{display:grid;gap:3px;justify-items:center;font-size:14px;color:var(--soft)}
-#dots{display:flex;gap:3px;width:100%;max-width:340px}
-#dots button{flex:1;min-height:22px;padding:0;border:0;border-radius:0;background:none;position:relative}
-#dots button::after{content:"";position:absolute;left:0;right:0;top:8px;height:6px;border-radius:3px;background:var(--line)}
-#dots button.d::after{background:var(--btn)}
-#dots button[aria-current=true]::after{top:5px;height:12px;background:var(--hot)}
+#mid{display:grid;justify-items:center;font-size:16px;line-height:1.2;color:var(--soft)}
+#step{-webkit-appearance:none;appearance:none;width:100%;max-width:340px;height:44px;margin:0;background:none;cursor:pointer;touch-action:pan-y;--d:0%}
+#step::-webkit-slider-runnable-track{height:8px;border-radius:4px;background:linear-gradient(90deg,var(--btn) var(--d),var(--line) var(--d))}
+#step::-moz-range-track{height:8px;border-radius:4px;background:linear-gradient(90deg,var(--btn) var(--d),var(--line) var(--d))}
+#step::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;margin-top:-10px;border-radius:50%;border:3px solid var(--bg);background:var(--hot);box-shadow:0 0 0 1px var(--soft)}
+#step::-moz-range-thumb{width:24px;height:24px;border-radius:50%;border:3px solid var(--bg);background:var(--hot);box-shadow:0 0 0 1px var(--soft)}
+@media(max-width:430px){footer{grid-template-columns:1fr 1fr;gap:4px 8px}#mid{grid-area:1/1/2/3;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center}#step{max-width:none}main{grid-template-rows:auto minmax(0,1fr) minmax(0,33%) auto}}
 @media(min-width:860px){main{grid-template-columns:minmax(0,1fr) 390px;grid-template-rows:auto minmax(0,1fr) auto}nav{grid-column:1/-1}#view{grid-row:2/4}article{grid-column:2;padding:24px 24px}article h1{font-size:28px}footer{grid-column:2}}
 @media(max-height:560px) and (max-width:859px){main{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto}nav{grid-column:1/-1}#view{grid-row:2/4}article,footer{grid-column:2}}
 </style></head><body>
+<!--COPY NOTE-->
 <main>
 <nav id="chs" aria-label="Chapters"></nav>
-<section id="view" aria-label="3D model, turn it with a finger"><div id="tags"></div><div id="tip" hidden></div><div id="play"><button id="again" type="button">Show again</button></div><div id="load">Loading the model</div></section>
+<section id="view" aria-label="3D model, turn it with a finger"><div id="tags"></div><div id="tip" hidden></div><div id="play"><button id="whole" type="button" hidden>Turn back</button><button id="again" type="button">Show again</button></div><div id="load">Loading the model</div></section>
 <article id="card"><h1 id="ttl">Build it in 3D</h1><div id="txt" class="txt"><p>Every step on a model you can turn with a finger. The orange parts are the new ones.</p></div><div id="need" class="need" hidden></div></article>
-<footer><button id="prev" type="button">Back</button><div id="mid"><span id="cnt"></span><div id="dots"></div></div><button id="next" type="button">Next</button></footer>
+<footer><button id="prev" type="button">Back</button><div id="mid"><span id="cnt"></span><input id="step" type="range" min="1" max="2" value="1" aria-label="Go to a step"></div><button id="next" type="button">Next</button></footer>
 </main>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>const no3D = () => { document.getElementById("load").textContent = "The 3D did not load. It needs the internet. Use the link from the chat, or a laptop."; };</script>
+<script onerror="no3D()" src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script onerror="no3D()" src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
 <script>/*DATA*/</script>
 <script>/*APP*/</script>
+<!--SHAPES-->
 </body></html>

@@ -4,7 +4,7 @@ this program looks for them and stops when a paper no longer says so."""
 import base64, io, json, os, re, subprocess, sys
 from PIL import Image, ImageChops
 H = os.path.dirname(os.path.abspath(__file__)); R = os.path.abspath(H + "/../../.."); sys.path.insert(0, H)
-F = dict(HC="firmware/dart/harness_check/HARNESS_CHECK.pdf", HL="firmware/dart/harness_check/harness_check/check_logic.h", FB="firmware/dart/power/FIRST_TEN_MINUTES.pdf", PW="firmware/dart/power/POWER.md", WP="docs/review/attack_smart_rover/WEBCAM_PAGE.md",
+F = dict(HC="firmware/dart/harness_check/HARNESS_CHECK.pdf", HL="firmware/dart/harness_check/harness_check/check_logic.h", FB="firmware/dart/power/FIRST_TEN_MINUTES.pdf", PW="firmware/dart/power/POWER.md", EDGE="docs/next_version/scoop_edge/EDGE.md", WP="docs/review/attack_smart_rover/WEBCAM_PAGE.md",
          FHP="docs/next_version/set_before/machine/FIRST_HOUR.pdf", TY="kedge/pack_v39/print_now/TRY_TODAY_small_plate.pdf", WC="kedge/pack_v39/KEDGE_round11_what_changed.pdf",
          O1="docs/build/one_motor/ONE_MOTOR.pdf", O2="docs/build/one_motor/README.md", PD="docs/next_version/faster_print/doctor/PRINT_DOCTOR.pdf",
          WR="docs/next_version/winch_rescue/WINCH_RESCUE.pdf", WQ="docs/next_version/winch_rescue/README.md", HA="docs/next_version/winch_rescue/HANDS.md", AW="docs/review/attack_winch_rescue/ATTACK_WINCH_RESCUE.md",
@@ -111,6 +111,8 @@ def main():
         for g in [x["go"] for x in n["items"]] if n["k"] == "m" else [n[a] for a in ("yes", "no", "dk", "go", "still") if n.get(a)]:
             if g not in first and first[i] < DEEP: first[g] = first[i] + 1; q.append(g)
     N0 = {i: N[i] for i in ["home", *first]}; z = {n.get("pic") for n in N0.values()} | {x["pic"] for n in N0.values() for x in n.get("items", [])}
+    note = H + "/../../../scripts/copy_note.html"         # the sentence that all phone pages share
+    if os.path.exists(note) and open(note, encoding="utf-8").read().strip() not in open(H + "/page.html", encoding="utf-8").read(): raise SystemExit("page.html: take the sentence of scripts/copy_note.html again")
     t = open(H + "/page.html", encoding="utf-8").read().replace("/*FIRST*/", js(dict(start="home", danger="danger", size={k: size[k] for k in sorted(z - {None})}, nodes=N0))).replace("/*TREE*/", js(dict(start="home", danger="danger", faults=faults(N, FA), same=same(), size=size, nodes=N))).replace("/*PICS*/", js(P))
     open(H + "/fix_it.html", "w", encoding="utf-8").write(t)
     # which questions belong to which fault: the first menu entry that leads there

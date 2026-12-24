@@ -2,7 +2,7 @@
 
 24 December 2026. Everything is CALCULATED, nothing was printed or loaded. Same strict numbers as the launcher team: plain plastic at 100 % holds 35 MPa along the layers, 15 across, 7.5 when layers slide on each other. We ask 1.5 times. Sums: `which_black.py`, results in `checks/which_black.txt`.
 
-**Answer: nothing changes, the dart stays black. But print it in three goes, not one: then a wrong size costs 8 g, not 81.** Three parts would hold in plain plastic by the numbers (about 9 g together). That is not worth a mixed dart: the black roll has 276 g to spare.
+**Answer: nothing changes, the dart stays black. But print it in three goes, not one: then a wrong size costs 8 g, not 81.** Three parts would hold in plain plastic by the numbers (about 9 g together). That is not worth a mixed dart: the black roll has 275 g to spare.
 
 ## Part by part
 

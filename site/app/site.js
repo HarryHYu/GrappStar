@@ -219,12 +219,12 @@ bench($('.bench'), 'dart');
     $('#r-motor').textContent = old ? (F * .9 / 49).toFixed(1) + ' N m' : '0.00 N m';
     $('#r-motor').parentElement.classList.toggle('bad', old && F * .9 / 49 > .21);
     say.textContent = old
-      ? F * .9 / 49 > .21 ? 'In the old layout the tips pointed the other way. The pull folded the arms shut, against a motor that can only give 0.21 N m. That design was dropped.' : 'In the old layout the tips pointed the other way, so nothing but the small arm motor kept the drills down.'
+      ? F * .9 / 49 > .21 ? 'In the old layout the tips pointed the other way. By our sums the pull would have folded the arms shut, against a motor that can only give 0.21 N m. That design was dropped.' : 'In the old layout the tips pointed the other way, so nothing but the small arm motor kept the drills down.'
       : F === 0 ? 'No pull. The arms rest on their stops.'
       : F < 3 ? 'Every ground in our sums should hold this.'
-      : F <= 14 ? 'In dry sand the dart lets go somewhere here, at 3 to 14 N. Best guess 6.'
-      : F < 20 ? 'Dry sand has let go. Settled garden soil should hold.'
-      : F <= 40 ? 'Settled, moist garden soil lets go somewhere between 20 and 60 N. Best guess 38, the weight of about 4 kg.'
+      : F <= 14 ? 'In dry sand the dart should let go somewhere here, at 3 to 14 N. Best guess 6.'
+      : F < 20 ? 'By our sums dry sand has let go. Settled garden soil should hold, if the drills are in.'
+      : F <= 40 ? 'Settled, moist garden soil should let go somewhere between 20 and 60 N. Best guess 38, the weight of about 4 kg.'
       : F <= 60 ? 'The program aims at 40 N, and at 50 N at most. A short, stiff rope can overshoot by 10 to 18 N. A good soil might still hold here.'
       : F < 75 ? 'Settled garden soil and sand have let go in every one of our sums, and the dart plows through. Only firm lawn should hold 59 to 115 N, if the drills get all the way in.'
       : 'The frame is designed for this pull. The soil gives way long before the plastic does, by the calculation.';
@@ -399,7 +399,7 @@ for (const table of $$('table.open')) {
 });
 grappstar.def('js/data-sheets.js', (__out, __use, __load, fetch) => { 'use strict';
 // Made by src/build.py: the pages of the paper sheets, width and height in pixels.
-__out.default = {"know-your-machine":{"title":"Know your machine","pages":[[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500]],"from":"9fc3b35dcf13"},"test-sheets":{"title":"Test sheets","pages":[[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500]],"from":"bc17567580c0"},"mounting-sheet":{"title":"The launcher on the rover","pages":[[1060,1500],[1060,1500]],"from":"0bf88ceb823f"},"test-day-card":{"title":"Test day card","pages":[[1061,1500]],"from":"5a4b383ad1e7"},"table-test":{"title":"Does the small scoop bite?","pages":[[1060,1500]],"from":"9e309cd58592"},"hazards":{"title":"What can go wrong","pages":[[1725,1220],[1725,1220],[1725,1220],[1725,1220],[1725,1220]],"from":"10ac00307b75"},"wheels-in-sand":{"title":"Small wheels in dry sand","pages":[[1060,1500]],"from":"7d3018e25105"},"how-hard":{"title":"How hard must I pull?","pages":[[1060,1500],[1060,1500]],"from":"c72e7b47996d"},"is-it-normal":{"title":"Is my number normal?","pages":[[1060,1500]],"from":"8fe676a0071b"}};
+__out.default = {"know-your-machine":{"title":"Know your machine","pages":[[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500]],"from":"9fc3b35dcf13"},"test-sheets":{"title":"Test sheets","pages":[[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500]],"from":"1d0ddf8b7d98"},"mounting-sheet":{"title":"The launcher on the rover","pages":[[1060,1500],[1060,1500]],"from":"0bf88ceb823f"},"test-day-card":{"title":"Test day card","pages":[[1061,1500]],"from":"5a4b383ad1e7"},"table-test":{"title":"Does the small scoop bite?","pages":[[1060,1500]],"from":"9e309cd58592"},"hazards":{"title":"What can go wrong","pages":[[1725,1220],[1725,1220],[1725,1220],[1725,1220],[1725,1220]],"from":"10ac00307b75"},"wheels-in-sand":{"title":"Small wheels in dry sand","pages":[[1060,1500]],"from":"7d3018e25105"},"how-hard":{"title":"How hard must I pull?","pages":[[1060,1500],[1060,1500]],"from":"c72e7b47996d"},"is-it-normal":{"title":"Is my number normal?","pages":[[1060,1500]],"from":"8fe676a0071b"}};
 });
 grappstar.def('js/data-throws.js', (__out, __use, __load, fetch) => { 'use strict';
 // Made with physics.js: 1, 2 and 3 springs, rail at 34 degrees. p = path of the dart, f = the rope every 0.04 s, all in metres.
@@ -1245,10 +1245,10 @@ const { holds } = __use('js/holds.js');
 holds($('#holds'), { rival: true });
 
 const story = {
-  v29: ['Version 29, November', 'A kick leg planted a third drill ahead of the nose. The dart could not lie on its belly by itself, and the drills had to sweep sideways through the soil. No small motor can do that.'],
+  v29: ['Version 29, November', 'A kick leg planted a third drill ahead of the nose. The dart could not lie on its belly by itself, and the drills had to sweep sideways through the soil. By our sums no small motor can do that.'],
   v32: ['Version 32', 'The motors moved into thick, hollow drills. So thick that they might never have unscrewed again.'],
   v33: ['Version 33', 'Slim, pointed drills. Still no way to stand up after a landing on the back.'],
-  v34: ['Version 34', 'The long leg arrived, and one motor fell away. But the tips pointed forward, so the pull folded the arms shut: about 0.9 N m against a motor that gives 0.21.'],
+  v34: ['Version 34', 'The long leg arrived, and one motor fell away. But the tips pointed forward, so by our sums the pull would have folded the arms shut: about 0.9 N m against a motor that gives 0.21.'],
   v35: ['Version 35', 'The arms turned round, tips back like a tent peg. The most important step of all. The shell of two halves still carried the load.'],
   v36: ['Version 36, December', 'One frame for all forces, longer stops. The first one printed at full size. It showed nine things that felt wrong in the hand.'],
   v37: ['Version 37, now', 'All nine answered in the drawing, not yet on a print. The rope runs round a post, five screws hold everything. The plastic test build is on the printer.'],

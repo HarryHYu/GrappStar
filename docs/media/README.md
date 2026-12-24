@@ -24,6 +24,11 @@ The launcher changed a little while the pictures were being made. i_build_launch
 | sticks.jpg, sticks_tall.jpg | Two sticks with printed shoes in front of the wheels: they hold the rover when its own winch pulls hard on a high rope. Drawn, **not built, not tested**. |
 | scoop_beach.jpg | The small test cart on a beach, its cord on the 140 g scoop laid in the sand by hand. Posed by hand, not calculated; **not built, not tested**. |
 | winch_bench.jpg | The hand winch on the workbench, the cord goes to a luggage scale. Drawn, **not built, not tested**. |
+| winch_bench_tall.jpg | The same winch, upright for a phone. Drawn, **not built, not tested**. |
+| scoop_beach_tall.jpg | The cart and the scoop on the beach, upright for a phone. Posed by hand, not calculated; **not built, not tested**. |
+| first_drop.jpg | The dart hangs nose down on its cord over a dug bed, drills taped to the body, just before a drop from the hand. Drawn, **not dropped yet**. The plastic test dart has other colours. |
+| two_mornings.jpg, two_mornings_tall.jpg | The table before the garden test: empty form, pencil, luggage scale, water, the thick, the screw and the long stick. Drawn, **nothing pulled yet**. |
+| first_week.jpg | The three pieces of the first garden print on the printer's plate, tipped over, rims still on. Drawn, **not printed yet**. |
 | garden_pull.jpg, garden_pull_tall.jpg | A garden pull: stick, cord, scale. Drawn, the scale's display is blank on purpose. |
 | table_test.jpg, table_test_tall.jpg | The small cart in a tin of salt, a paper cup pulls it. |
 | dart_exploded.jpg | The dart taken apart. The wires are left out. |

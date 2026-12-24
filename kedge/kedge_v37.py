@@ -24,6 +24,7 @@ import trimesh
 import manifold3d as m3
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from round11 import shapes as R11              # round 11: battery seat and soft bridge, soft rings, key for the ON plug, camera dummy (the same shapes as the small test plate)
+from round11 import marks as MK            # small sunk marks on parts that look alike
 
 OUT = sys.argv[1] if len(sys.argv) > 1 else "out36"
 os.makedirs(OUT, exist_ok=True)
@@ -1774,7 +1775,7 @@ def build_deck():
     d1 = d1 - bx(D1_NOTCH[0], X_TP + 5, -30, -D1_NOTCH[1], -5, 5)                             # round 7: the right tail corner (wires 47, 48)
     for s in (1, -1):
         d1 = d1 - deck_window(DECK_WIN, s, -5, 5)                                         # wire windows (round 5: none under a board)
-    return safe_sub(d1, board_marks(("vtx", "ina219", "bno085"), DECK1), "deck 1 board marks")
+    return safe_sub(safe_sub(d1, board_marks(("vtx", "ina219", "bno085"), DECK1), "deck 1 board marks"), MK.arrow(72.0, DECK1), "deck 1 arrow")
 
 def build_cell_pad(s, xm):
     """v37 TPU cell clamp (one per cell, the builder: batteries must not rattle): a base 1.0 thick under deck 1 beside the rail, between two
@@ -1807,7 +1808,7 @@ def build_deck2():
     for w in (DECK_WIN, DECK2_WIN2):
         for s in (1, -1):
             d2 = d2 - deck_window(w, s, 5, 15)                                                # wire windows (inside the ledges; round 5: 2.4 wide)
-    return safe_sub(d2, board_marks(("mp1584", "drv8833_1", "drv8833_2", "xiao"), DECK2), "deck 2 board marks")
+    return safe_sub(safe_sub(d2, board_marks(("mp1584", "drv8833_1", "drv8833_2", "xiao"), DECK2), "deck 2 board marks"), MK.arrow(66.0, DECK2), "deck 2 arrow")
 
 MARK_D, MARK_W, MARK_L = 0.3, 0.5, 3.0
 def board_marks(names, z):
@@ -1943,6 +1944,7 @@ def taper_auger(lefthand):
     for k_ in range(1 if lefthand else 2):                   # round 8: ONE dimple = LEFT, TWO = RIGHT (as the nut gauges' notches); Ø3 x 0.45 in the hub's outside
         rs_ = (1.5 ** 2 + 0.45 ** 2) / 0.9
         au = au - m3.Manifold.sphere(rs_, 48).translate([0.0, HUB_D / 2 + rs_ - 0.45, S0 + 12.0 + 5.0 * k_])
+    au = MK.drill(au, r_body, lefthand)                      # round 11: L or R beside the dimples and 11 opposite, on the cone (3 to 4 mm of plastic there, the sleeve has only 1.2)
     assert str(au.status()).endswith("NoError"), au.status()
     m = tm_of(au); m.apply_transform(Z2X); return m
 
@@ -2012,7 +2014,7 @@ def poly_tube(pts, r, sections=12):
     o = M.to_mesh(); return trimesh.Trimesh(np.asarray(o.vert_properties)[:, :3], np.asarray(o.tri_verts), process=False)   # round 4: process=True merged float32 vertices and broke short tubes (not a volume)
 
 def drill(prefix, side, color):
-    arm = build_arm(side)
+    arm = safe_sub(build_arm(side), MK.arm(side), "11 on the arm")
     pos = (DX, side * Y_C, DZ)
     add(prefix, arm, "legs", color, pos=pos, axis="y", deg=(0, P["DEPLOY_DEG"]), sgn=1, joint="deploy", material="PPA-CF", print_dir="y",
         explode=(0, side * 44, 0),

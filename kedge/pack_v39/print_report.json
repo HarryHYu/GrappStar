@@ -469,7 +469,7 @@
   "drill_leg_L": {
    "material": "PPA-CF",
    "grams": 4.3,
-   "volume_cm3": 3.63,
+   "volume_cm3": 3.62,
    "size_mm": [
     34.0,
     27.2,
@@ -477,19 +477,19 @@
    ],
    "est_hours": 0.39,
    "bed_contact_mm2": 140.0,
-   "overhang_mm2": 342.0,
+   "overhang_mm2": 345.0,
    "plate_reachable_mm2": 210.0,
-   "inside_bridges_mm2": 132.0,
+   "inside_bridges_mm2": 135.0,
    "inside_unsupported_mm2": 0.0,
    "inside_unsupported_at": [],
-   "supports": "tree supports, BUILD PLATE ONLY, under 210 mm2; inside: 132 mm2 of short bridges and ledges the printer spans",
+   "supports": "tree supports, BUILD PLATE ONLY, under 210 mm2; inside: 135 mm2 of short bridges and ledges the printer spans",
    "orient": "on the head's inner (horn side) face, flat on the bed (v37: v36 stood it on the round shoulder, 2 mm2 of bed contact, the head on supports): layers in the swing plane, so the horn, head and neck loads are in the layers; small tree supports under the bushing's underside only",
    "brim_mm": 0
   },
   "drill_leg_L_auger": {
    "material": "PPA-CF",
    "grams": 6.9,
-   "volume_cm3": 5.75,
+   "volume_cm3": 5.74,
    "size_mm": [
     18.7,
     18.7,
@@ -497,9 +497,9 @@
    ],
    "est_hours": 1.0,
    "bed_contact_mm2": 31.0,
-   "overhang_mm2": 2.0,
+   "overhang_mm2": 5.0,
    "plate_reachable_mm2": 0.0,
-   "inside_bridges_mm2": 0.0,
+   "inside_bridges_mm2": 3.0,
    "inside_unsupported_mm2": 2.0,
    "inside_unsupported_at": [
     [
@@ -513,14 +513,14 @@
      2.6
     ]
    ],
-   "supports": "none",
+   "supports": "none; inside: 3 mm2 of short bridges and ledges the printer spans",
    "orient": "standing on its base (point up), brim 5 mm",
    "brim_mm": 5
   },
   "drill_leg_R": {
    "material": "PPA-CF",
    "grams": 4.3,
-   "volume_cm3": 3.63,
+   "volume_cm3": 3.62,
    "size_mm": [
     34.0,
     27.2,
@@ -528,19 +528,19 @@
    ],
    "est_hours": 0.39,
    "bed_contact_mm2": 140.0,
-   "overhang_mm2": 342.0,
+   "overhang_mm2": 345.0,
    "plate_reachable_mm2": 210.0,
-   "inside_bridges_mm2": 132.0,
+   "inside_bridges_mm2": 135.0,
    "inside_unsupported_mm2": 0.0,
    "inside_unsupported_at": [],
-   "supports": "tree supports, BUILD PLATE ONLY, under 210 mm2; inside: 132 mm2 of short bridges and ledges the printer spans",
+   "supports": "tree supports, BUILD PLATE ONLY, under 210 mm2; inside: 135 mm2 of short bridges and ledges the printer spans",
    "orient": "on the head's inner (horn side) face, flat on the bed (v37: v36 stood it on the round shoulder, 2 mm2 of bed contact, the head on supports): layers in the swing plane, so the horn, head and neck loads are in the layers; small tree supports under the bushing's underside only",
    "brim_mm": 0
   },
   "drill_leg_R_auger": {
    "material": "PPA-CF",
    "grams": 6.9,
-   "volume_cm3": 5.77,
+   "volume_cm3": 5.76,
    "size_mm": [
     18.7,
     18.7,
@@ -548,9 +548,9 @@
    ],
    "est_hours": 1.0,
    "bed_contact_mm2": 31.0,
-   "overhang_mm2": 2.0,
+   "overhang_mm2": 6.0,
    "plate_reachable_mm2": 0.0,
-   "inside_bridges_mm2": 0.0,
+   "inside_bridges_mm2": 4.0,
    "inside_unsupported_mm2": 2.0,
    "inside_unsupported_at": [
     [
@@ -564,7 +564,7 @@
      2.6
     ]
    ],
-   "supports": "none",
+   "supports": "none; inside: 4 mm2 of short bridges and ledges the printer spans",
    "orient": "standing on its base (point up), brim 5 mm",
    "brim_mm": 5
   },

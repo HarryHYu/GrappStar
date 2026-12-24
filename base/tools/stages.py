@@ -966,7 +966,7 @@ def stage5():
                "Extension onto the six sided end on the left, with its screw. Crank on, handle to the front, **without its screw**. Something must lie in the half pipe: dart or dummy.",
                "Everybody behind the launcher. Bar out. (The yoke leans on the bar? Push the crank first until it comes off, keep pushing, then the bar out.) Push the handle down: it shoots. **Not shot? Read step 9 before you touch the handle again.**",
                "Not shot yet? **Never bring the handle up again:** that locks the drum, and the shot then throws the crank round. Pull the crank off, put it on again with the handle to the front, push down."]),
-        ("p", "**The line is hard.** No button helps. The bits of filament and the crank stay as they are. One question after the other, from the top:"),
+        ("p", "**The line is hard.** No button helps. The bits of filament and the crank stay as they are. **Line, winch, gears and motor hold the springs now: if one gives way it shoots by itself, at any moment.** So: everybody else back, nobody in front, the adult behind the board, glasses on, near only to do the next step. One question after the other, from the top:"),
         ("t", [["Question", "Yes", "No"],
                ["A  Does the dart or the dummy still lie in the half pipe?", "go to B", "Do not cut. Everybody out, ask for help in the chat."],
                ["B  Is the red bar in?", "go to C", "go to D"],

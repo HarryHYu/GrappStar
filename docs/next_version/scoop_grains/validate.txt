@@ -1,0 +1,13 @@
+# friction 0.10 (measured on these balls), balls free to turn
+  down: 0.157 N/cm3 (slope alone 0.137), measured 0.293
+  drag upright: up +0.005 back 0.076, measured +0.006 and 0.069
+  drag 30 nose up: up +0.082 back 0.072, measured +0.099 and 0.073
+  drag 30 nose down: up -0.021 back 0.044, measured -0.022 and 0.033
+# friction 0.20, free to turn
+  down: 0.254 N/cm3 (slope alone 0.224), measured 0.293
+  drag upright: up +0.009 back 0.103, measured +0.006 and 0.069
+# friction 0.10, balls do not turn (recipe of the published model)
+  down: 0.325 N/cm3 (slope alone 0.251), measured 0.293
+  drag upright: up +0.024 back 0.138, measured +0.006 and 0.069
+# friction 0.50 and rolling 0.05 (gives the slope of 21 degrees)
+  down: 0.623 N/cm3 (slope alone 0.450), measured 0.293

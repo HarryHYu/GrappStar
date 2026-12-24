@@ -24,6 +24,7 @@ D = dict(
     sand=WF.W.SAND if hasattr(WF.W, "SAND") else WW.SAND, fits=FITS, grip=list(WW.GRIP), brake=dict(dry=WW.GROUND["dry sand"][0], damp=WW.GROUND["damp sand"][0], bed=WW.GROUND["loose bed"][0]),
     ribs_measured=min(M["Tohoku 2012", 150, 100, 5]-M["Tohoku 2012", 150, 100, 0], M["Harbin 2013", 315, 165, 10]-M["Harbin 2013", 315, 165, 0]),
     drag=list(sig["drag"].default), own=list(sig["own"].default), roll=list(DIG.ROLL), dead=[[m, *v] for m, v in PULL.DEAD.items()],
+    careful=says("docs/report/PULL_TO_WEIGHT.md", r"\| ([\d.]+) \(1 minus 40 %\)")[0],
     small=TREE.IN["top_screw"][0], winch=TREE.IN["screw_winch"][0]/G, launcher=says("docs/next_version/which_way/WHERE_THE_DART.md", r"everything on the rover ([\d.]+) kg")[0], hand=says("docs/safety/SMALL_TESTS_CARD.md", r"Sand, cart \| (\d+) kg")[0],
     none=[[int(k.split()[1]), v[3]] for k, v in json.load(open(N+"/which_way/one_rule.json")).items() if k.startswith("rover")],
     ways=dict(

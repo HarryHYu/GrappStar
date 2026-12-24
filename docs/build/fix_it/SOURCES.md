@@ -1576,7 +1576,7 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 |  |  | docs/safety/SMALL_TESTS_CARD.md:6 | Glasses on. Nobody in line with a tight cord. |
 |  |  | docs/safety/SMALL_TESTS_CARD.md:13 | **No nylon, no elastic:** |
 |  |  | docs/safety/SMALL_TESTS_CARD.md:37 | Hang a small towel over the middle of the cord |
-| `ss_s` | Red page: Cord slack first. Then ask | docs/next_version/test_days/SAND_DAY_PLAN.md:52 | **Glasses on, both. Nobody in line with the cord. Never wrap it round a hand. |
+| `ss_s` | Red page: Cord slack first. Then ask | docs/next_version/test_days/SAND_DAY_PLAN.md:52 | **Glasses on, both. Nobody in line with the cord, others 3 m away. Never wrap it round a hand. |
 |  |  | docs/safety/SMALL_TESTS_CARD.md:15 | before 10 or after 4 |
 |  |  | docs/safety/SMALL_TESTS_CARD.md:48 | **Confused, or cannot go on: 000** |
 | `sd_deep` | Answer: Past 2 cm and still going is a yes | docs/next_version/drill_bite/BITE_TEST.md:19 | **YES** = past **2 cm** and still going. Go on to 40 turns all the same. |

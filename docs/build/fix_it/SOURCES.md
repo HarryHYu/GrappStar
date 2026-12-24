@@ -1748,8 +1748,8 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 |  |  | jetson_smart/WEBCAM_ALONE.md:80 | for only **4 cm of rim** |
 | `sc_dig` | Answer: Normal when you slow down | jetson_smart/DESK_PLAN.md:29 | first **DIGGING IN** (orange), then **STUCK** after about 2 to 4 s |
 |  |  | jetson_smart/WEBCAM_ALONE.md:52 | expect a false warning every two minutes or so |
-| `sc_ck` | Answer: Let it check itself | jetson_smart/smart_rover/check.py:96 | NOT READY yet. Look at the line%s with NO: %s |
-|  |  | jetson_smart/smart_rover/check.py:108 | One moment, this takes about 5 seconds. |
+| `sc_ck` | Answer: Let it check itself | jetson_smart/smart_rover/check.py:120 | NOT READY yet. Look at the line%s with NO: %s |
+|  |  | jetson_smart/smart_rover/check.py:132 | One moment, this takes about 5 seconds. |
 |  |  | jetson_smart/DESK_PLAN.md:44 | type it on the Jetson's own screen, not over ssh |
 |  |  | jetson_smart/start.py:1 | start.py demo     (or: check) |
 | `sc_end` | Answer: Photo of the screen. Enough for today | docs/build/ELECTRONICS_BENCH.pdf page 2 | Or when the same fault comes back three times: photo of the |

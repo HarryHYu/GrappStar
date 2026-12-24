@@ -1,7 +1,7 @@
 import numpy as np
 import pytest
 
-from smart_rover.camera_motion import Motion, MotionEye
+from smart_rover.camera_motion import Motion, MotionEye, rays, solve
 from smart_rover.sim import stuck_trials
 from smart_rover.sim.scene import Scene, rover_camera
 from smart_rover.stuck import StuckJudge
@@ -111,3 +111,25 @@ def test_many_situations():
     a, b = o["smart"]["found, camera working"].split(" of ")
     assert int(a) >= .97 * int(b)
     assert o["smart"]["moving trials with a false alarm"] <= 1
+
+
+def test_far_trees_on_a_slope_are_not_ground():
+    """the rover tilts, trees slip under the calculated horizon and stand still in the picture: they must not vote about the way"""
+    cam = rover_camera(w=640, h=480)
+    r = np.random.default_rng(3)
+    R, C = cam.rotation(), np.array([0, 0, cam.height_m])
+    def see(P, y):                                               # ground points (x right, y forward) from a camera y metres further on
+        q = (np.c_[P, np.zeros(len(P))] - C - (0, y, 0)) @ R
+        return np.c_[cam.fx * q[:, 0] / q[:, 2] + cam.cx, cam.fy * q[:, 1] / q[:, 2] + cam.cy]
+    P = np.c_[r.uniform(-.4, .4, 4000), r.uniform(.05, 3, 4000)]
+    a = see(P, 0)
+    near = (a[:, 1] > 340) & (a[:, 1] < 470) & (a[:, 0] > 5) & (a[:, 0] < 635)
+    P = P[near][:60]
+    dz = rays(cam, np.c_[np.full(480, 320.0), np.arange(480.0)]) @ R[2]
+    top = int(np.argmax(dz < -0.05))                             # first line that the program takes for ground
+    assert len(P) == 60 and top < 280
+    trees = np.c_[r.uniform(5, 635, 200), r.uniform(top, 310, 200)]
+    A, B = np.r_[see(P, 0), trees], np.r_[see(P, .04), trees]
+    old, new = solve(cam, A, B), solve(cam, A, B, low=320)
+    assert abs(old[0][0]) < .01                                  # as it was: "we stand still"
+    assert abs(new[0][0] - .04) < .004 and not new[2][60:].any()

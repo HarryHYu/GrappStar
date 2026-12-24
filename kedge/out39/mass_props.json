@@ -28,15 +28,15 @@
  "ballast_g": 0.0,
  "totals": {
   "folded": {
-   "mass_g": 252.5,
+   "mass_g": 252.6,
    "cg_mm": [
-    81.73,
+    81.72,
     0.08,
     1.16
    ]
   },
   "deployed": {
-   "mass_g": 252.5,
+   "mass_g": 252.6,
    "cg_mm": [
     79.82,
     0.08,
@@ -44,15 +44,15 @@
    ]
   },
   "leg_out": {
-   "mass_g": 252.5,
+   "mass_g": 252.6,
    "cg_mm": [
-    79.8,
+    79.79,
     0.08,
-    1.06
+    1.05
    ]
   }
  },
- "printed_g": 120.7,
+ "printed_g": 120.8,
  "printed_by_material": {
   "PPA-CF": 94.9,
   "PETG": 15.5,
@@ -1165,6 +1165,89 @@
       -47.8,
       -0.0,
       4151.5
+     ]
+    ]
+   }
+  },
+  "spring_collar": {
+   "printable": true,
+   "group": "hull",
+   "parent": null,
+   "root": "spring_collar",
+   "material": "TPU",
+   "volume_mm3": 59.5,
+   "area_mm2": 197.7,
+   "watertight": true,
+   "printed_g": 0.07,
+   "folded": {
+    "centroid_mm": [
+     60.55,
+     1.74,
+     -7.52
+    ],
+    "inertia_unit_density_mm5": [
+     [
+      1377.2,
+      -0.0,
+      0.0
+     ],
+     [
+      -0.0,
+      472.3,
+      -129.3
+     ],
+     [
+      0.0,
+      -129.3,
+      911.3
+     ]
+    ]
+   },
+   "deployed": {
+    "centroid_mm": [
+     60.55,
+     1.74,
+     -7.52
+    ],
+    "inertia_unit_density_mm5": [
+     [
+      1377.2,
+      -0.0,
+      0.0
+     ],
+     [
+      -0.0,
+      472.3,
+      -129.3
+     ],
+     [
+      0.0,
+      -129.3,
+      911.3
+     ]
+    ]
+   },
+   "leg_out": {
+    "centroid_mm": [
+     60.55,
+     1.74,
+     -7.52
+    ],
+    "inertia_unit_density_mm5": [
+     [
+      1377.2,
+      -0.0,
+      0.0
+     ],
+     [
+      -0.0,
+      472.3,
+      -129.3
+     ],
+     [
+      0.0,
+      -129.3,
+      911.3
      ]
     ]
    }
@@ -4744,79 +4827,79 @@
    "parent": null,
    "root": "contacts_front_spring",
    "material": null,
-   "volume_mm3": 221.2,
-   "area_mm2": 225.5,
+   "volume_mm3": 185.4,
+   "area_mm2": 215.5,
    "watertight": true,
    "bought_g": 0.5,
    "folded": {
     "centroid_mm": [
-     59.25,
+     59.0,
      0.0,
      -9.0
     ],
     "inertia_unit_density_mm5": [
      [
-      2237.4,
+      1744.9,
       -0.0,
       0.0
      ],
      [
       -0.0,
-      1341.9,
+      1021.2,
       -0.0
      ],
      [
       0.0,
       -0.0,
-      1341.9
+      1021.2
      ]
     ]
    },
    "deployed": {
     "centroid_mm": [
-     59.25,
+     59.0,
      0.0,
      -9.0
     ],
     "inertia_unit_density_mm5": [
      [
-      2237.4,
+      1744.9,
       -0.0,
       0.0
      ],
      [
       -0.0,
-      1341.9,
+      1021.2,
       -0.0
      ],
      [
       0.0,
       -0.0,
-      1341.9
+      1021.2
      ]
     ]
    },
    "leg_out": {
     "centroid_mm": [
-     59.25,
+     59.0,
      0.0,
      -9.0
     ],
     "inertia_unit_density_mm5": [
      [
-      2237.4,
+      1744.9,
       -0.0,
       0.0
      ],
      [
       -0.0,
-      1341.9,
+      1021.2,
       -0.0
      ],
      [
       0.0,
       -0.0,
-      1341.9
+      1021.2
      ]
     ]
    }

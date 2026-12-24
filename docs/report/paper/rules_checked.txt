@@ -12,18 +12,28 @@ Scoop dropped: 8 of 10; 6 or 7, then ten more, 15 of 20                        0
 Hand winch: 4 of 5                                                             3       19       53       74       92
 
 DIVIDED TESTS. Of 100 times: yes / in between / no, at a scatter of 20 | 30 | 40 %
-Sand day, all 5 rounds over 1 and the middle one 1.5 or more
+Sand morning 1, cart: 5 of 6 rounds over 1 and the middle one 1.5 or more
+   true ratio 1.0 (no difference)                     0 / 66 / 34 | 1 / 64 / 34 | 3 / 62 / 34
+   true ratio 1.1 (our guess, scoop / locked)         1 / 85 / 14 | 4 / 76 / 19 | 7 / 70 / 23
+   true ratio 1.5                                     50 / 50 / 0 | 45 / 54 / 1 | 40 / 57 / 3
+   true ratio 1.6 (our guess, free / turned)          69 / 31 / 0 | 59 / 41 / 0 | 50 / 48 / 2
+   true ratio 1.8 (our guess, locked / free)          92 / 8 / 0 | 79 / 21 / 0 | 67 / 32 / 1
+   true ratio 2.0                                     99 / 1 / 0 | 91 / 9 / 0 | 80 / 20 / 0
+   true ratio 2.9 (our guess, locked / turned)        100 / 0 / 0 | 100 / 0 / 0 | 98 / 2 / 0
+Sand morning 2, scoop: all 5 rounds over 1 and the middle one 1.5 or more
    true ratio 1.0 (no difference)                     0 / 50 / 50 | 1 / 49 / 50 | 1 / 49 / 50
    true ratio 1.1 (our guess, scoop / locked)         1 / 73 / 26 | 2 / 64 / 34 | 3 / 59 / 38
    true ratio 1.5                                     39 / 61 / 0 | 27 / 69 / 4 | 20 / 71 / 9
-   true ratio 1.8 (our guess, locked / free, half speed) 82 / 18 / 0 | 57 / 43 / 1 | 39 / 58 / 3
+   true ratio 1.6 (our guess, free / turned)          56 / 44 / 0 | 37 / 61 / 2 | 26 / 68 / 6
+   true ratio 1.8 (our guess, locked / free)          82 / 18 / 0 | 57 / 43 / 1 | 39 / 58 / 3
    true ratio 2.0                                     94 / 6 / 0 | 72 / 28 / 0 | 52 / 47 / 1
    true ratio 2.9 (our guess, locked / turned)        100 / 0 / 0 | 97 / 3 / 0 | 85 / 15 / 0
 Until 24 December, locked / free: all 5 and the middle one 2 or more
    true ratio 1.0 (no difference)                     0 / 50 / 50 | 0 / 50 / 50 | 0 / 50 / 50
    true ratio 1.1 (our guess, scoop / locked)         0 / 74 / 26 | 0 / 66 / 34 | 1 / 62 / 38
    true ratio 1.5                                     2 / 97 / 0 | 6 / 90 / 4 | 8 / 83 / 9
-   true ratio 1.8 (our guess, locked / free, half speed) 23 / 77 / 0 | 25 / 74 / 1 | 22 / 75 / 3
+   true ratio 1.6 (our guess, free / turned)          6 / 94 / 0 | 11 / 87 / 2 | 12 / 82 / 6
+   true ratio 1.8 (our guess, locked / free)          23 / 77 / 0 | 25 / 74 / 1 | 22 / 75 / 3
    true ratio 2.0                                     49 / 51 / 0 | 42 / 58 / 0 | 34 / 65 / 1
    true ratio 2.9 (our guess, locked / turned)        99 / 1 / 0 | 92 / 8 / 0 | 78 / 22 / 0
 Wheel test, 7 of 8 rounds and the middle one 1.2 or more. No = not shown
@@ -33,10 +43,10 @@ Wheel test, 7 of 8 rounds and the middle one 1.2 or more. No = not shown
    true ratio 1.8                                     99 / 1 | 86 / 14 | 65 / 35
    true ratio 2.0                                     100 / 0 | 94 / 6 | 78 / 22
 Turned wheels, door at 2.5 kg: open (under 2.1) / too close / closed (over 2.9)
-   true 1.7 kg (our guess)                       90 / 10 / 0 | 85 / 15 / 0 | 80 / 19 / 1
-   true 2.5 kg (exactly the door)                13 / 72 / 15 | 18 / 60 / 21 | 23 / 50 / 26
-   true 3.3 kg                                   0 / 17 / 83 | 1 / 22 / 77 | 3 / 25 / 72
-   true 4.0 kg                                   0 / 1 / 99 | 0 / 4 / 96 | 0 / 8 / 92
+   true 1.7 kg (our guess)                       91 / 9 / 0 | 86 / 14 / 0 | 82 / 18 / 1
+   true 2.5 kg (exactly the door)                11 / 76 / 13 | 16 / 65 / 19 | 20 / 55 / 25
+   true 3.3 kg                                   0 / 14 / 86 | 1 / 20 / 80 | 2 / 23 / 75
+   true 4.0 kg                                   0 / 0 / 100 | 0 / 2 / 98 | 0 / 5 / 95
 Big scoop, average of 5 pulls 4.3 kg or more
    true 2.5 kg                                   0 | 0 | 0
    true 3.4 kg (the older scoop)                 1 | 7 | 15

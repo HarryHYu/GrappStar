@@ -1,8 +1,8 @@
 """Landing zone verdict from the dart nose camera.
 
 After landing, the dart nose camera (analog Caddx Ant, 720x480 after capture, noisy) looks
-at the patch it landed on from very close. The question (Harry: "tell solid bedrock shelves
-from bottomless dust traps") is whether the dart can anchor there: a kick leg plants a foot
+at the patch it landed on from very close. The question (the builder's wish: to tell solid
+rock from deep loose dust) is whether the dart can anchor there: a kick leg plants a foot
 auger, then two drill augers (16 to 17 mm diameter, 70 mm long) screw into the ground and
 the rover winches itself towards the dart.
 
@@ -56,7 +56,7 @@ cut in AND hold when the rover pulls:
 - vegetation 55: roots add holding but the cover can hide rock, water or loose ground,
   so on its own it is UNSURE.
 - sand_dust 25: low shear strength, threads pull out, and the dart may sink. This is the
-  "bottomless dust trap" in Harry's description.
+  "bottomless dust trap" in the builder's description.
 - bedrock 15: a solid shelf is great for a drilled expansion bolt but 16 to 17 mm by
   70 mm screw augers cannot penetrate it. Visible cracks raise it to 30 (an auger might
   wedge in a crack) but it stays NO_GO and the reasons say so.
@@ -697,7 +697,7 @@ def learn_prototypes(texture_seeds: Sequence[int] = LEARN_TEXTURE_SEEDS,
                      real_weight: int = 3, real_lens=None) -> dict:
     """Learn the classifier constants (see the comment above _PROTOTYPES_JSON). Deterministic.
 
-    real_dir: Harry's labelled real landing pictures (see real_samples), added real_weight times each.
+    real_dir: the builder's labelled real landing pictures (see real_samples), added real_weight times each.
     real_lens: the dart lens (vision.lens.DartLens) to rectify them with, like run_post_flight does."""
     tasks_t = [(c, int(s)) for c in CLASSES for s in texture_seeds]
     tasks_f = [(c, int(s), tuple(sz), int(frames_per_flight)) for c in CLASSES for s in flight_seeds
@@ -810,7 +810,7 @@ def _ood_d2(z: np.ndarray, p: dict) -> float:
 
 
 def site_prototypes_path() -> str:
-    """jetson/calib/terrain_prototypes.json: constants re-learned on Harry's own footage (learn terrain)."""
+    """jetson/calib/terrain_prototypes.json: constants re-learned on the builder's own footage (learn terrain)."""
     import os
     return os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "calib",
                                          "terrain_prototypes.json"))

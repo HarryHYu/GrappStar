@@ -8,7 +8,7 @@
 
 | In the calendar | What you do behind this door | Have ready |
 |---|---|---|
-| The drill again | 10 tries at 45 degrees and 10 flat, 150 g; rod test on the same spots (NAIL_TEST) | a nail 4 mm thick, point filed flat; board. Print spare stick and spare screw, not the four drill ends |
+| The drill again | 10 tries at 45 degrees and 10 flat, 150 g; rod test on the same spots (NAIL_TEST). **After the first 5 leaning tries each time once only pressed, not turned** (last page of `BITE_TEST`, 6 minutes) | a nail 4 mm thick, point filed flat; board. Print spare stick and spare screw, not the four drill ends |
 | Garden, first morning | garden pull test, rounds 1 to 6: 18 pulls. Do not skip it: your drill goes in, this test says what the ground can hold | garden plate, spares |
 | Garden, second morning | garden pull test, rounds 7 to 12: 18 pulls, 1.5 h. Rain: one day later | second form |
 | The small screw | as the sheet says. It is the other way to hold a rover | envelope 1, sheet 10 |
@@ -20,12 +20,12 @@
 
 | Print next | Do NOT print, and what it waits for |
 |---|---|
-| on free days, start at 7 in the morning, somebody at home and awake: the key test (50 minutes), then the two winch prints (4 h 23 and 6 h 37). **Only print. You build the winch after Conrad is handed in** | **launcher plates 2 to 7 before Conrad is handed in:** 61 h of printing. You build them after Diamond. No spring before the police answer |
-| the dart's soft parts (nose, battery clamps), 40 min: any time later, nothing waits for them | **the strong black dart parts:** first the drill has got in with its motor (T1 part A), the plastic dart has turned over with one motor (ONE_MOTOR), and your five measurements are there |
+| on free days, start at 7 in the morning, somebody at home and awake: the key test (50 minutes). After both hand-ins the two winch prints (4 h 23 and 6 h 37) | **launcher plates 2 to 7 before Conrad is handed in:** 61 h of printing. You build them after Diamond. No spring before the police answer |
+| the dart's soft parts (nose, battery clamps), 40 min: any time later, nothing waits for them | **the strong black dart parts:** first the drill has got in with its motor (T1 part A), the plastic dart has turned over with one motor (ONE_MOTOR), and your three photos of the dart evening are there (you measure nothing; only if a photo is not enough we ask for one size at a time) |
 
 **You want the whole dart now?** By our own guess the black dart gets up by itself at the end of January at the earliest, more likely in March, after about 25 hours of your work. Nothing you start before both hand-ins makes it ready for a film. It only takes hours from the tests that count.
 
-**The story.** Conrad: "Two calculations disagreed about our drill. So we asked the soil. With 150 grams it went in __ of __ times. How much it holds: __." Diamond: "We were not sure that the drill goes in. In our soil it did, __ of __ times." Never "the anchor works": one drill in a hand is not an anchor.
+**For the competitions, in your own words.** The facts you now have: how often it went in, with how much push, how much it held. Ask yourself: what did we not know before, and what did the soil answer? Never "the anchor works": one drill in a hand is not an anchor.
 
 **The film** needs no motor: shots A to N are enough. Shot C shows only what is really printed, the four keys are enough. Shot I, your best failure: a stone, a broken piece, a wrong guess. None at all? Leave it out and say so.
 

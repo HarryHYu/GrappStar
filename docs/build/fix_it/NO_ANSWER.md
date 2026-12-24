@@ -51,6 +51,7 @@ Found while writing `fix_it.html`. On each of these the page says so and ends wi
 | Screw turns on the spot in soft ground (`sp_t4`, `fs_sp`) | why. Our guess: the soil in the thread turns along. Decided: it is a result and counts |
 | One red lamp on the small board (`ee_red`) | what the lamp means. No paper of ours names it, the page says so |
 | How far the luggage scale goes (`ss_max`) | nobody has read its label |
+| Launcher loaded and a loop of rope hangs over the drum's rim (`L9_f`) | if it may be shot like that. The sheets only say: lay the loop back by hand before winding in, plug out. Decided: no shot, no hand, ask for help |
 
 ## Places where our papers contradict each other or the program
 

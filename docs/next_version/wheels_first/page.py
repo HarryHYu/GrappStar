@@ -11,7 +11,7 @@ for a, rib, rows, t in ((ax[0], .04, [r for r in NEW if r[3] and r[3]/r[1] < .06
     for s in ("top", "right"): a.spines[s].set_visible(False)
 ax[0].set_ylabel("push / weight"); ax[1].legend(frameon=False, loc="upper right", fontsize=9); f.tight_layout(); f.savefig(H+"/wheels_first.png", dpi=200)
 import markdown; T = open(H+"/WHEELS_FIRST.md", encoding="utf-8").read(); cut = lambda a, b: T[T.index(a):T.index(b)]
-tab = cut("| 3 kg, dry sand", "Gentle and steeper"); test = cut("1. Take the plain wheel P.", "**The part about width")
+tab = cut("| 3 kg, dry sand", "Gentle and steeper"); import re; test = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", cut("1. Take the plain wheel P.", "**The part about ribs"))
 M = f"""# Good wheels first: does it stand?
 
 **On paper, yes. Nothing was tested by us.** 24 December 2026. The long page with all sources: WHEELS_FIRST.md

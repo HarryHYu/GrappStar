@@ -15,6 +15,8 @@ SHEETS = {
     'test-day-card': ('docs/safety/TEST_DAY_CARD_HAND.pdf', 'Test day card', 'day'),
     'table-test': ('docs/next_version/table_test/TABLE_TEST_SHEET.pdf', 'Kitchen table test', 'weekend'),
     'hazards': ('docs/safety/HAZARD_ANALYSIS.pdf', 'What can go wrong', 'hazard'),
+    'wheels-in-sand': ('docs/next_version/wheels_first/one_page/WHEELS_IN_SAND.pdf', 'Small wheels in dry sand', ''),      # no small picture: a link in the text opens it
+    'is-it-normal': ('docs/report/is_it_normal/IS_IT_NORMAL.pdf', 'Is my number normal?', ''),
 }
 LONG, QUALITY, STACK = 1500, 52, 4                                                  # height of an upright page in pixels, WebP quality
 
@@ -29,7 +31,7 @@ def sheet_pages():
         if not os.path.exists(ROOT + pdf):                                # the site alone, without the project round it
             new[name] = was; continue
         mark = hashlib.sha256(open(ROOT + pdf, 'rb').read()).hexdigest()[:12]
-        if was.get('from') == mark and len(made) == -(-len(was['pages']) // STACK) and os.path.exists(f'{S}media/paper-{thumb}.webp'):
+        if was.get('from') == mark and len(made) == -(-len(was['pages']) // STACK) and (not thumb or os.path.exists(f'{S}media/paper-{thumb}.webp')):
             new[name] = dict(was, title=title); continue
         from PIL import Image
         for f in made: os.remove(f)
@@ -39,7 +41,7 @@ def sheet_pages():
             for i, f in enumerate(sorted(glob.glob(tmp + '/p*.png'))):
                 im = Image.open(f).convert('RGB')
                 k = LONG / im.height if im.height >= im.width else LONG * 1.15 / im.width   # a sheet that lies on its side
-                if i == 0:
+                if i == 0 and thumb:
                     t = max(424 / im.width, 600 / im.height)              # the small picture shows its left part
                     im.resize((round(im.width * t), round(im.height * t)), Image.LANCZOS).crop((0, 0, 424, 600)).save(f'{S}media/paper-{thumb}.webp', quality=80, method=6)
                 im = im.resize((round(im.width * k), round(im.height * k)), Image.LANCZOS)
@@ -59,7 +61,7 @@ SHEET = sheet_pages()
 bundle.write()
 NAV=[('dart','Dart'),('launcher','Launcher'),('proof','Proof'),('why','Why'),('build','Build'),('next','Next'),('try','Try it')]
 FLOW=[('index','Home',''),('dart','The dart','160 mm long, 255 g, and it has to stand up by itself.'),('launcher','The launcher','One motor draws, fires and winds in.'),('proof','What is proven','What was checked, what broke, and what nobody has tested yet.'),
-('why','Who needs it','The problem, the people who have it, and who came close before.'),('build','Build it','The print files in order, the price of the parts, the safety limits.'),('next','What comes next','Six tests, three ways to do better, and the small tests that decide.'),('try','Try the numbers','Would any of this help your robot? Weight, ground and slope, and an honest answer.')]
+('why','Who needs it','The problem, the people who have it, and who came close before.'),('build','Build it','The print files in order, the price of the parts, the safety limits.'),('next','What comes next','Four small tests first, then the machine, and three ways to do better.'),('try','Try the numbers','Would any of this help your robot? Weight, ground and slope, and an honest answer.')]
 have=lambda f: os.path.exists(S+f)
 FACT=dict(re.findall(r'^(\w+) = (.*?)\s*$',open(f'{W}/facts.txt').read(),re.M))
 FILMS=['cut15','cut60','a_draw','b_shot','c_flight','d_righting','e_drills','f_pull','g_home','h_build_dart','i_build_launcher']                # what the page Films can show
@@ -71,6 +73,7 @@ film_there=lambda n: have(f'media/films/{n}.mp4')
 #   <!--loop NAME once-->                               one that does not run in a circle: it stops on its last picture for a while
 #   <!--parts dart|ids of the main ones-->              the buttons with the names of all parts, from scene/src/pieces.js
 #   <!--pic file|alt|caption-->                         a picture
+#   <!--shot file|alt|id|viewBox|what it shows-->       a picture, or until it is there the drawing with this id (js/next-page.js)
 #   <!--if NAME NAME ...--> text <!--fi-->              text for when one of these films is there; <!--unless ...--> for the opposite
 #   {{better.webp,older.webp}} the first that exists    {{=name}} a number out of facts.txt
 def poster(n): return next((f'media/films/{n}.{e}' for e in ('jpg','webp') if have(f'media/films/{n}.{e}')),'')
@@ -80,17 +83,20 @@ def size(f):                                                              # of a
 def pic(m):
     f,alt,cap=m.group(1).split('|')
     return f'<figure class="late"><img src="{f}" alt="{alt}" width="{size(f)[0]}" height="{size(f)[1]}" loading="lazy" decoding="async"><figcaption>{cap}</figcaption></figure>' if have(f) else ''
+def shot(m):                                                              # a picture, or the drawing with this id until the picture is there
+    f,alt,i,box,salt=m.group(1).split('|')
+    return pic(re.match('(.*)',f'{f}|{alt}|Computer picture, not a photograph. Nobody has done this test yet.')) if have(f) else f'<svg class="draw" id="{i}" viewBox="{box}" role="img" aria-label="{salt}"></svg>'
 def film(m):
     n,alt,note=(m.group(1).split('|')+['',''])[:3]
     if not film_there(n): return ''
     once='' if n in ('cut15','cut60') else ' loop'
-    return (f'<figure class="late reel"><video data-play data-poster="{poster(n)}"{f' poster="{poster(n)}"' if n=='cut15' else ''} muted{once} playsinline controls preload="none" width="1280" height="720" aria-label="{alt}">'
-            f'<source src="media/films/{n}.mp4" type="video/mp4"></video><figcaption><b>Computer picture, calculated, not filmed.</b> <span class="dim">{note}</span></figcaption></figure>')
+    return (f'<figure class="late reel"><video data-play{'="ask"' if n=='cut60' else ''} data-poster="{poster(n)}"{f' poster="{poster(n)}"' if n=='cut15' else ''} muted{once} playsinline controls preload="none" width="1280" height="720" aria-label="{alt}">'
+            f'<source src="media/films/{n}.mp4" type="video/mp4"></video><figcaption><b>Computer picture from a calculation. Not filmed, not a test.</b> <span class="dim">{note}</span></figcaption></figure>')
 def wide(m):
     n,alt,title,text=(m.group(1).split('|')+['',''])[:4]
     if not film_there(n): return ''
     return (f'<section class="wide plastic"><video data-play data-poster="{poster(n)}" muted loop playsinline controls preload="none" width="1280" height="720" aria-label="{alt}"><source src="media/films/{n}.mp4" type="video/mp4"></video>'
-            f'<div class="say3"><h2>{title}</h2><p>{text} <span class="dim">Computer picture, calculated, not filmed.</span></p></div></section>')
+            f'<div class="say3"><h2>{title}</h2><p>{text} <span class="dim">Computer picture from a calculation. Not filmed, not a test.</span></p></div></section>')
 def parts(m):
     of,main=m.group(1).split('|'); main=main.split()
     js=lambda t: re.sub(r"\\(.)",r"\1",t)
@@ -106,7 +112,7 @@ if any(map(film_there,FILMS)):
     NAV.insert(2,('films','Films')); FLOW.insert(3,('films','Watch it work','Every step of a mission as a short film, made by the computer.'))
 def quiet(html):
     """What a visitor without JavaScript gets: the film's picture as a link to it, a sentence for each empty drawing, no dead controls."""
-    html=re.sub(r'(<video data-play data-poster="([^"]+)"[^>]*aria-label="([^"]*)"[^>]*>\s*<source src="([^"]+)"[^>]*></video>)',r'\1<noscript><a href="\4"><img src="\2" alt="Play the film: \3" width="1280" height="720" loading="lazy" style="width:100%"></a></noscript>',html)
+    html=re.sub(r'(<video data-play(?:="ask")? data-poster="([^"]+)"[^>]*aria-label="([^"]*)"[^>]*>\s*<source src="([^"]+)"[^>]*></video>)',r'\1<noscript><a href="\4"><img src="\2" alt="Play the film: \3" width="1280" height="720" loading="lazy" style="width:100%"></a></noscript>',html)
     html=re.sub(r'(<svg class="draw[^>]*aria-label="([^"]*)"[^>]*></svg>)',r'\1<noscript><p class="capn">This drawing needs JavaScript. It shows: \2</p></noscript>',html)
     soils=re.findall(r"\bname: '([^']+)'[^}]*?\blo: ([\d.]+)[^}]*?\bhold: ([\d.]+)[^}]*?\bhi: ([\d.]+)",open(S+'js/physics.js').read())
     html=re.sub(r'(<div class="holds[^>]*id="holds">)</div>',lambda m:m.group(1)+'<noscript><ul>'+''.join(f'<li>{n}: about {b} N, somewhere between {a} and {c}</li>' for n,a,b,c in soils if float(b))+'</ul></noscript></div>',html) if soils else html
@@ -115,7 +121,7 @@ def page(name):
     src=open(f'{W}/pages/{name}.html').read()
     meta=dict(re.findall(r'^@(\w+) (.*)$',src,re.M)); body=re.sub(r'^@\w+ .*\n','',src,flags=re.M)
     body=re.sub(r'<!--(if|unless) ([\w -]+?)-->(.*?)<!--fi-->',lambda m:m.group(3) if any(map(film_there,m.group(2).split()))==(m.group(1)=='if') else '',body,flags=re.S)
-    body=re.sub(r'<!--pic (.*?)-->',pic,body); body=re.sub(r'<!--film (.*?)-->',film,body); body=re.sub(r'<!--loop ([\w-]+)( once)?-->',loop,body); body=re.sub(r'<!--wide (.*?)-->',wide,body); body=re.sub(r'<!--parts (.*?)-->',parts,body)
+    body=re.sub(r'<!--pic (.*?)-->',pic,body); body=re.sub(r'<!--shot (.*?)-->',shot,body); body=re.sub(r'<!--film (.*?)-->',film,body); body=re.sub(r'<!--loop ([\w-]+)( once)?-->',loop,body); body=re.sub(r'<!--wide (.*?)-->',wide,body); body=re.sub(r'<!--parts (.*?)-->',parts,body)
     body=re.sub(r'\{\{=(\w+)\}\}',lambda m:FACT[m.group(1)],body)
     body=re.sub(r'\{\{(.*?)\}\}',lambda m:next((f for f in m.group(1).split(',') if have(f)),m.group(1).split(',')[-1]),body)
     body=tables.fill(body)

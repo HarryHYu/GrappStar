@@ -89,7 +89,7 @@ def test_learn_extract_and_terrain_from_labelled_pictures(runs, monkeypatch, tmp
     lab = tmp_path / "labelled"
     n = learn.extract([d for d, _ in runs], str(lab), n=3)
     assert n >= 6 and len(os.listdir(lab / "_unsorted")) == n
-    # Harry sorts them: all three runs landed on hard ground
+    # the builder sorts them: all three runs landed on hard ground
     for f in os.listdir(lab / "_unsorted"):
         os.replace(lab / "_unsorted" / f, lab / "hard_ground" / f)
     # and adds a few sand pictures from elsewhere

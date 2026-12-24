@@ -1,0 +1,8 @@
+collar turned 0 deg about its screw: overlap with the frame 0.0 mm3; reaches the drum or collar: 356.7
+collar turned 45 deg about its screw: overlap with the frame 253.5 mm3; reaches the drum or collar: 0.0
+collar turned 90 deg about its screw: overlap with the frame 140.4 mm3; reaches the drum or collar: 0.0
+collar turned 180 deg about its screw: overlap with the frame 912.9 mm3; reaches the drum or collar: 0.0
+drum turned 0 deg about its screw: overlap with the frame 0.0 mm3; reaches the drum or collar: 54.0
+drum turned 45 deg about its screw: overlap with the frame 22.0 mm3; reaches the drum or collar: 4.7
+drum turned 90 deg about its screw: overlap with the frame 28.1 mm3; reaches the drum or collar: 0.0
+drum turned 180 deg about its screw: overlap with the frame 590.1 mm3; reaches the drum or collar: 0.0

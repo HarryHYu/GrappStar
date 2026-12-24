@@ -1,0 +1,13 @@
+old, 0.5: a push square to the blade right at the rim breaks off 1 mm at about 5.1 N (25 MPa across the layers, 2 mm wide)
+     5.3 g falls from 1 m, rim first, on the corner of a stone: 0.05 J, dent about 1.2 mm deep (plastic gives way at 60 MPa, all of the energy goes into the rim)
+   104.0 g falls from 1 m, rim first, on the corner of a stone: 1.02 J, dent about 4.3 mm deep (plastic gives way at 60 MPa, all of the energy goes into the rim)
+   140.0 g falls from 1 m, rim first, on the corner of a stone: 1.37 J, dent about 4.9 mm deep (plastic gives way at 60 MPa, all of the energy goes into the rim)
+new, 0.32: a push square to the blade right at the rim breaks off 1 mm at about 3.1 N (25 MPa across the layers, 2 mm wide)
+     5.3 g falls from 1 m, rim first, on the corner of a stone: 0.05 J, dent about 1.4 mm deep (plastic gives way at 60 MPa, all of the energy goes into the rim)
+   104.0 g falls from 1 m, rim first, on the corner of a stone: 1.02 J, dent about 4.7 mm deep (plastic gives way at 60 MPa, all of the energy goes into the rim)
+   140.0 g falls from 1 m, rim first, on the corner of a stone: 1.37 J, dent about 5.3 mm deep (plastic gives way at 60 MPa, all of the energy goes into the rim)
+
+Wear in clean sand, 20 throws of 0.66 m = 13 m, 266 mm of rim, edge pressure 0.1 to 0.25 MPa. How fast sand takes PLA off is GUESSED, 0.0001 to 0.1 mm3 for each N and m
+   0.0001: rim goes back 0.0002 mm, thickness 0.32 -> 0.32 mm
+   0.01: rim goes back 0.0238 mm, thickness 0.32 -> 0.33 mm
+   0.1: rim goes back 0.2376 mm, thickness 0.32 -> 0.39 mm

@@ -210,12 +210,12 @@ NEXT = [
     ('55 N, somewhere between 30 and 90', ONE, 'best guess 55 N, range 30 to 90 N'), ('0.87, 0.62 and 0.39 of the weight', SYS, r'now the winch is the limit \| 0\.87 / 0\.62 / 0\.39'), ('60 to 120 cm to reach its highest pull', ONE, 'between 60 and 120 cm'),
     ('held 75 N, measured', ONE, r'Rival, measured: 75 N'), ('It needs 0.5 to 0.6 m to climb out', LL, r'0\.5 to 0\.6 m are needed'), ('0.5 to 0.6 m to climb out of its own hole', SYS, r'Only out of its own hole \(0\.6 m\)'), 
     ('A second team found mistakes in this drawing', LL, r'An attack by another team.* found real faults'), ('The hooks are mended on paper', LL, 'Hooks did not snap in, they stopped the sled'), ('the way the line is laid is changed on paper', LL, r'straight over the peak of the scoop'),
-    ('a small cart of 185 g', WHEEL, r'\*\*185 g\*\*'), ('eight times with blocked wheels', WHEEL, 'Eight rounds, each with one blocked and one turning pull'), ('5.0 kg blocked', WHEEL, r'= 5\.0 kg'), ('2.8 kg free', WHEEL, r'= 2\.8 kg'),
+    ('A cart of 185 g', WHEEL, r'\*\*185 g\*\*'), ('Eight times with blocked wheels, eight times with wheels that turn', WHEEL, 'eight rounds, each with one blocked and one turning pull'), ('Wheels blocked 5 kg 4 to 11.5', WHEEL, r'= 5\.0 kg'), ('Wheels turn freely 2.8 kg 1.3 to 5.5', WHEEL, r'= 2\.8 kg'),
     ('more than 0.8 times the weight', SYS, 'more than 0.8 times the weight, stop both ways for sand'),
     ('Dragged 120 cm', CART, 'Pull 120 cm'), ('holds 2.5 kg in 8 of 10 pulls after 66 cm', FAR, 'the scoop holds 2.5 kg in 8 of 10 pulls after 66 cm'), ('under 0.35 of the weight', FAR, 'Wheel share under 0.35 in the test'), ('not the next machine to build', FAR, 'no thrown scoop as the next machine'), ('under 4.3 kg', ONE, 'under 4.3 kg in dry sand'), ('a set of about 2 kg', SYS, r'goal is 2 kg and 150 N'),
     ('a 25 cm screw and a plough of 500 g', NV, 'Print a 25 cm screw')]
 page = re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', open(SITE + '/next.html', encoding='utf8').read().replace('&nbsp;', ' ')))
-page = page[page.index('How late is too late?'):page.index('Three years, if the soil agrees')]
+page = page[page.index('What we test first'):page.index('Three years, if the soil agrees')]
 wrong = []
 for words, file, there in NEXT:
     if words not in page: wrong.append('not on the page: ' + words)

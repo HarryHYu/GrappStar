@@ -1,0 +1,30 @@
+2 kg, rubbing 0.15 (G): torque 0.48 N m, hand on the long crank (110 mm) 4 N, on the short one (60 mm) 8 N
+2 kg, rubbing 0.3 (G): torque 0.51 N m, hand on the long crank (110 mm) 5 N, on the short one (60 mm) 9 N
+   collar's teeth, 3 of 6 carry: 8 N each, root across the layers 0.7 MPa, factor 21 of 15
+   collar's teeth, 1 of 6 carry: 25 N each, root across the layers 2.1 MPa, factor 7 of 15
+   shaft 19.8 mm: twist 0.3 MPa across the layers, factor 28; six sides of the crank, 6 edges, press 0.4 MPa or less
+   frame on the board's end: line 44.6 mm above the board's upper edge, screws only 8.5 mm below it: each wood screw is pulled with 51 N
+   the same frame on the rescue foot (its own two screws 9.5 mm over the deck, line at the BOTTOM of the drum, 14 mm over the deck): 11 N each
+5 kg, rubbing 0.15 (G): torque 1.20 N m, hand on the long crank (110 mm) 11 N, on the short one (60 mm) 20 N
+5 kg, rubbing 0.3 (G): torque 1.29 N m, hand on the long crank (110 mm) 12 N, on the short one (60 mm) 21 N
+   collar's teeth, 3 of 6 carry: 21 N each, root across the layers 1.8 MPa, factor 9 of 15
+   collar's teeth, 1 of 6 carry: 62 N each, root across the layers 5.3 MPa, factor 3 of 15
+   shaft 19.8 mm: twist 0.8 MPa across the layers, factor 11; six sides of the crank, 6 edges, press 1.0 MPa or less
+   frame on the board's end: line 44.6 mm above the board's upper edge, screws only 8.5 mm below it: each wood screw is pulled with 129 N
+   the same frame on the rescue foot (its own two screws 9.5 mm over the deck, line at the BOTTOM of the drum, 14 mm over the deck): 27 N each
+wood screw 3 x 20 with 17 mm in END grain of soft wood: holds about 100 to 250 N (G); in the end of chipboard or MDF less, it splits
+crank: hand pushes 10 N at a handle 75 mm outside the hub: it wants to tilt off the six sides, only 12 mm long. The tongue holds it along the shaft, the screw too
+
+THE CRANK'S TONGUE (D70), 2.2 x 12 mm, PLA along the layers, stiffness 3,000 MPa (G)
+   nose out by 0.85: 13 N, bending 25 MPa of 40; pushing it on takes about 31 N
+   nose out by 1.15: 17 N, bending 33 MPa of 40; pushing it on takes about 42 N
+   nose out by 0.95: 14 N, bending 27 MPa of 40; pushing it on takes about 35 N
+   pulled off without lifting the tongue: the nose stands behind an edge 0.85 mm high (0.55 at worst), 5 mm wide; it shears at about 270 N, or the edge slips off earlier (G)
+   shaft at the groove, 14.5 mm thick: twist at 5 kg 2.0 MPa, with a sharp edge x 1.5: 5.2 of 15 across the layers, factor 2.9
+   coarse screw: 10 mm of the collar in it when it is out (was 18), 15 when it winds (was 18): pressure on the flanks x 1.2, factor stays over 20
+
+STICK, WINCH OR HAND, 5 kg on the line, 40 cm of way (times G)
+   winch, long crank                                                                  hand    11 N, turns for 40 cm 2.8, printing 11 h of printing + 1 h building
+   winch on the cart, short crank                                                     hand    20 N, turns for 40 cm 2.8, printing 11 h + 2 h, and the cart 8 h
+   stick 25 mm thick standing upright, line round it, second stick 30 cm as lever     hand     2 N, turns for 40 cm 4.9, printing 0, two sticks from the garden
+   hand on the luggage scale                                                          hand    49 N, turns for 40 cm , printing 0

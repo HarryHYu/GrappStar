@@ -67,11 +67,42 @@ def test_nothing_in_the_small_zip_names_a_file_that_is_not_in_it(tmp_path):
     assert len(T) == 6 and names_missing(T, s) == {}
     assert names_missing({"x": "Take 05_drill_guide.3mf or STRIP.pdf"}, s) == {"x": ["05_drill_guide.3mf", "STRIP.pdf"]}          # the test can see
     page = T[B.PAGE].lower(); assert not [w for w in ("scoop", " ribs", "sand", "black") if w in page], "the first week needs none of these"
-    (tmp_path / "a.pdf").write_bytes(b[B.PAGE]); t = subprocess.run(["pdftotext", str(tmp_path / "a.pdf"), "-"], capture_output=True, text=True, check=True).stdout; assert "for later" in t[:120] and "First_week.zip" in t[:200]
+    (tmp_path / "a.pdf").write_bytes(b[B.PAGE]); t = subprocess.run(["pdftotext", str(tmp_path / "a.pdf"), "-"], capture_output=True, text=True, check=True).stdout; assert "Later.zip" in t[:220] and "Which print is next?" in t
+
+
+def words(f, *a): return " ".join(subprocess.run(["pdftotext", "-raw", *a, f, "-"], capture_output=True, text=True, check=True).stdout.split())
 
 
 def test_every_launcher_print_waits_for_the_police():
-    """09, 11a and 11b are launcher parts. 10, the key test, is not decided"""
-    (tmp := os.path.join(B.OUT, B.PAGE)); t = " ".join(subprocess.run(["pdftotext", "-raw", "-f", "2", "-l", "2", tmp, "-"], capture_output=True, text=True, check=True).stdout.split())
-    for a, b in (("09_soft_bumpers.3mf", "11a_winch"), ("11a_winch_turning_parts.3mf", "11b_winch")): assert "Only after the police have answered" in t[t.index(a):t.index(b, t.index(a))], a
-    assert "After 11a" in t[t.index("11b_winch_frame_and_crank.3mf"):]
+    """10, 09, 11a and 11b are launcher parts"""
+    t = words(os.path.join(B.OUT, B.PAGE_LATER))
+    for a, b in (("10_bearing_pieces.3mf", "09_soft"), ("09_soft_bumpers.3mf", "11a_winch"), ("11a_winch_turning_parts.3mf", "11b_winch")): assert "Only after the police have answered" in t[t.index(a):t.index(b, t.index(a))], a
+    assert "After 11a" in t[t.index("11b_winch_frame_and_crank.3mf"):] and "Why?" in t[:80]
+
+
+def test_two_big_zips_and_nothing_that_waits_in_the_first():
+    import zipfile
+    P = json.load(open(os.path.join(B.OUT, "list.json")))["plates"]; a, b = (zipfile.ZipFile(z).namelist() for z in (B.ZIP, B.ZIP_LATER)); base = os.path.basename
+    late = {p["file"] for p in P if B.group(p) == 2}; assert {base(n) for n in b if n.endswith(".3mf")} == late and not late & {base(n) for n in a} and not {base(n) for n in a} & {base(n) for n in b}
+    assert late == {"13e_ribs_for_the_cart.3mf", "06_small_dart_plate_hard.3mf", "07_small_dart_plate_soft.3mf", "08_soft_nose_of_the_dart.3mf", "09_soft_bumpers.3mf", "10_bearing_pieces.3mf", "11a_winch_turning_parts.3mf", "11b_winch_frame_and_crank.3mf", "14_first_black_piece.3mf"}
+    assert {n[7:] for n, _, _ in B.everything(P) if n.startswith("sheets/") and B.is_late(n)} == set(B.LATE)
+
+
+def next_print(done, conrad, drill="", sand=False, drops=False):
+    """page 1, read as it says: from the top, the first line that fits and has no tick"""
+    import re
+    t = words(os.path.join(B.OUT, B.PAGE), "-f", "1", "-l", "1"); a, b = t.split("You hand in for Conrad too"); b, c = b.split("Only Diamond:"); done = list(done)
+    for f in re.findall(r"(\w+)\.3mf", a) + re.findall(r"(\w+)\.3mf", b if conrad else c):
+        k = f.split("_")[0]
+        if k in done: done.remove(k); continue
+        if k == "12" and drill not in ("HALF", "NO") or k in ("13a", "13b", "13c") and not sand or k == "13d" and not drops: continue
+        return k
+
+
+def test_page_1_leads_to_the_right_file():
+    """the parent's two cases, and what must never come out"""
+    assert next_print([], True) == "01a" and next_print(["01a"], True) == "02" and next_print(["01a", "02"], True) == "01a"          # 26 December
+    first = ["01a", "02", "01a", "03"]
+    assert next_print(first + ["13c"], False, "HALF", sand=True) == "13a" and next_print(first + ["13c", "13a", "13b"], False, "HALF", sand=True, drops=True) == "13d" and next_print(first + ["13c", "13a", "13b"], False, "HALF", sand=True) is None          # 5 January, only Diamond
+    assert next_print(first, True, "YES") is None and next_print(first, True, "HALF") == "12" and next_print(first, False, "NO") is None
+    t = words(os.path.join(B.OUT, B.PAGE), "-f", "1", "-l", "1"); assert not [p["file"] for p in json.load(open(os.path.join(B.OUT, "list.json")))["plates"] if B.group(p) == 2 and p["file"] in t] and len(t.split()) < 290          # a minute on a phone

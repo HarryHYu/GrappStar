@@ -145,7 +145,7 @@ class Repo:
             return "BROKEN"
         if any(c in p for c in "*?["):
             return "OK" if self.glob(p) else "BROKEN"
-        if p in self.fset or p in self.dirs:
+        if p in self.fset or p in self.dirs or p + ".3mf" in self.fset:          # a print file may be named without its ending
             return "OK"
         return "UNTRACKED" if os.path.exists(os.path.join(self.root, p)) else "BROKEN"
 

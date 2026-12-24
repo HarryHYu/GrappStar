@@ -33,20 +33,21 @@ Rule: LOCKED divided by FREE over 1 in all rounds (six rounds: one may miss), an
 
 **Here six rounds are worth it.** Five are not better than four, because five allow no miss and six allow one. Never stop because it looks clear: who looks after rounds 4, 5 and 6 and stops at the first yes is wrong in 2.4 of 100.
 
-## 3. What each of the 18 pulls adds
+## 3. What each kind of pull adds
 
 | Kind | For the machine | For "free wheels help" | Else |
 |---|---|---|---|
-| **6 TURNED** | everything. Pulls 4, 5 and 6 add 0.3, 0.1 and 0.3 right answers of 100 | nothing | |
-| **6 LOCKED** | **nothing** | half of it | shows that the cart was really stuck (we guess 5 kg, 4 to 11.5) |
-| **6 FREE** | **nothing** | the other half | |
+| **TURNED** | everything. Pulls 4, 5 and 6 add 0.3, 0.1 and 0.3 right answers of 100 | nothing | |
+| **LOCKED** | **nothing** | half of it | shows that the cart was really stuck (we guess 5 kg, 4 to 11.5) |
+| **FREE** | **nothing** | the other half | |
 
 **LOCKED divided by TURNED decides nothing.** It says yes in 97 to 100 of 100 mornings if our guess is true, and no plan changes with it.
 
-## So, if the morning is short
+## What was decided from this (24 December, before any pull)
 
-- **Only the machine:** four TURNED, and one or two LOCKED to show that the cart was stuck. That is 5 or 6 pulls, not 18.
-- **Both questions:** all three kinds, six rounds planned, four count.
-- Which of the two it is, is written down **before** the first pull.
+- **A round is now LOCKED and TURNED, 12 pulls and not 18.** Order: LT, TL, TL, LT, LT, TL. The sticks stay on all morning. Six rounds planned, four count.
+- **FREE: three pulls at the end, if there is time. Only a hint.** Three pulls that do not stand in the rounds cannot answer part 2: even three full rounds would miss a true yes in about 4 of 10 mornings.
+- By another helper's guessed clock 99 of 100 mornings get four rounds done, 87 if the helper comes an hour late.
+- **The price:** "do free wheels help?" gets no answer on this morning. Who wants it needs six rounds with FREE in each, on another day.
 
 **What this does not know:** all pulls come from our guesses. If pulls in real sand scatter much more than 35 %, or drift through the morning, four are worth less than here.

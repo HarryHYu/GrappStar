@@ -22,11 +22,12 @@ sh scripts/run_all_checks.sh
 
 If git says that `git lfs` is missing: put `GIT_LFS_SKIP_SMUDGE=1` in front of each git command. Those big files are not needed.
 
-It took 28 minutes on 4 cores of 2.1 GHz, and about 2 minutes more the first time, for the packages. At the end a table stands on the screen and in `.reproduce/RESULT.md`.
+It took 27 to 35 minutes in three runs on 4 cores of 2.1 GHz, and about 2 minutes more the first time, for the packages. At the end a table stands on the screen and in `.reproduce/RESULT.md`.
 
 | Only a part, or more | |
 |---|---|
-| `sh scripts/run_all_checks.sh all` | also calculations that no number of the reports hangs on, long tests of old drawing tools, and tests of our web pages. Those need `playwright` with its Chromium |
+| `sh scripts/run_all_checks.sh more pages` | only the rest: 85 calculations that no number of the reports hangs on or that take long, long tests of old drawing tools, and 19 tests of our pages in a browser. Those need `playwright` with its Chromium. 38 minutes |
+| `sh scripts/run_all_checks.sh all` | everything together, a little over an hour (the two parts were timed one after the other, never as one) |
 | `sh scripts/run_all_checks.sh sums` | the calculations and the numbers of the reports |
 | `sh scripts/run_all_checks.sh tests` | the tests of the programs |
 | `sh scripts/run_all_checks.sh kedge/soil` | every line of `scripts/reproduce/jobs.txt` with these words |
@@ -38,20 +39,25 @@ It installs its packages into `.reproduce/`, not into your computer. It works on
 
 - A saved result and the new one are compared number by number. The last printed digit may move by one, large numbers by one in a thousand. Another processor rounds in another way.
 - Then the sentences of the reports are built again out of the **new** results and must stand in the report word for word (`scripts/reproduce/ledger.py`).
-- Every number that no program makes again goes on a list with its source: `.reproduce/NOT_REMADE.md`, a copy is [scripts/reproduce/NOT_REMADE.md](scripts/reproduce/NOT_REMADE.md). Such numbers were measured by others, counted while reading, guessed, chosen, or read off a drawing.
+- Every number that no program makes again goes on a list with its source: `.reproduce/NOT_REMADE.md`, a copy is [scripts/reproduce/NOT_REMADE.md](scripts/reproduce/NOT_REMADE.md). Such numbers were measured by others, counted while reading, guessed, chosen, or read off a drawing. The program opens each named file and looks for the number. Where it can not find it, or finds it only by accident, `found_by_eye.txt` says where it is.
+- On 24 December 80 of these numbers were drawn by lot (seed 20261224) and looked up by eye. 14 had a wrong or useless source and 1 was out of date in the report itself. So the whole list was gone through and written new.
 
 ## What came out on 24 December 2026
 
-234 jobs. 77 calculations gave the saved numbers, 28 have nothing saved to compare with, 1 gave another number (the landing in the table below), 1 could not run. 127 tests, 7 of them failed at the first go: two were too slow beside the other jobs, two missed a new page that was not yet stored in git, one needed a package that is not on the list, and two saw a print file while a calculation was writing it. The causes are repaired. All seven pass when run again; the whole check was not run a second time.
+**In a fresh copy from GitHub:** 236 jobs. 75 calculations gave the saved numbers, 28 have nothing saved to compare with, 1 gave another number (one landing on a 12 degree slope, see below), 3 could not run (two need a slicer, one needs OpenCV). 125 tests passed and 4 failed. Two of these needed files that the short copy did not have, one asked for a sum to be run again after a drawing file had changed (same numbers), and one compared a page of ours with an older table. All four are repaired and pass one by one, in the short copy too.
 
-In the long report, the short report and the papers 103 pieces of text were built again out of new results. These did not come out the same:
+**In the full project, on a second machine:** 234 jobs. 77 calculations gave the saved numbers, 28 have nothing saved to compare with, 1 gave another number (the landing in the table below), 1 could not run. 127 tests, 7 of them failed at the first go: two were too slow beside the other jobs, two missed a new page that was not yet stored in git, one needed a package that is not on the list, and two saw a print file while a calculation was writing it. The causes are repaired. All seven pass when run again; the whole check was not run a second time.
 
-| It says | The program says now | Why |
+In the long report, the short report and the papers the pieces of text that hang on a sum were built again out of new results. In the first run some did not come out the same. The reports are corrected since then, and in the last run all 102 pieces agreed:
+
+| It said | The program says now | Why |
 |---|---|---|
 | upright after 1409 of 1410 landings (short report: 639 of 640 on slopes) | 1410 of 1410 (640 of 640) | one landing on a 12 degree slope slides away on one computer and stands on another. Such a landing hangs on the last digits |
 | rover program: 579 fast and 29 slow tests; dart program: 416 checks | 701 and 32; 430 | tests were added later, all pass |
 
 **A saved result older than its program** is found by a test now: `docs/build/test_saved_results.py`. For 115 calculations `scripts/reproduce/saved_from.json` remembers from which files the result was made. When one of them is changed, the calculation is run again, and other numbers turn the test red. `python3 scripts/reproduce/fresh.py changed` shows them, with `--take` it saves them. Then every paper that says the old numbers has to be corrected. On 24 December the sums of the shot on the rover (`docs/rover/sums`) and `base/out/d51/physics/motor_chain.json` were behind, from the time before the springs became weaker, and were made again. Three outputs under `docs/next_version/set_before` are still behind and are not watched.
+
+With the words `more pages`, in one go: 85 calculations and long tests and 20 tests in a browser. 57 gave the saved numbers, 14 have nothing to compare with, 5 gave other numbers (the old files named above, and 8 of the 272 numbers for a warped part), 29 tests ran and 4 of them failed. Two of these four needed a folder that the short copy did not have, one can only run after another test, and one had not followed a change of its page. All four are repaired and pass.
 
 ## What can not run here
 

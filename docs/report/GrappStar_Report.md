@@ -163,7 +163,7 @@ This is the largest doubt. Only the weight of the dart pushes a drill, and along
 | damp sand | 100 % | 69 % | 93 % | 29 % |
 | dry sand | 100 % | 46 % | 100 % | 31 % |
 
-Before that they said 0 and 50 % for settled loam. A turning cone kept 10 to 50 % of its push in those tests. Nobody we found has measured a small turning screw in garden soil. If loam behaves like stiff clay, 62 to 72 of 100 pass 2 cm. **Read the table as an opinion with a sum behind it, not as a chance.** Every holding force in this report is true only if the drills get in, **and the 38 N need both drills about 5 cm deep. In settled soil only 1 and 8 of 100 get there, by the two sums.** One change of the program is worth trying, by our sums: a **steady** pull on the line instead of pulses. 1 N as soon as the arms are down, 2 N only when the drills are 2 cm in. Earlier, 2 N can drag the dart away [S49]. Turning longer helps little.
+Before that they said 0 and 50 % for settled loam. A turning cone kept 10 to 50 % of its push in those tests. Nobody we found has measured a small turning screw in garden soil. If loam behaves like stiff clay, 62 to 72 of 100 pass 2 cm. **Read the table as an opinion with a sum behind it, not as a chance.** Every holding force in this report is true only if the drills get in, **and the 38 N are for drills about 5 cm deep. In settled soil only 1 and 8 of 100 get that deep, by the two sums. Where they really stop, the middle hold is only 2 and 10 N, and 8 and 6 of 100 soils hold 38 N. If the top 2 cm are firm and not loose, 14 and 42 of 100 [S51].** One change of the program is worth trying, by our sums: a **steady** pull on the line instead of pulses. 1 N as soon as the arms are down, 2 N only when the drills are 2 cm in. Earlier, 2 N can drag the dart away [S49]. Turning longer helps little.
 
 ### 7.4 How hard does the dart hold?
 
@@ -478,6 +478,7 @@ Paths start at the top of the project folder. S29 is a private note of the team 
 | S48 | `jetson_smart/WEBCAM_ALONE.md` | early warning with the camera alone, simulated |
 | S49 | `docs/next_version/drill_bite/timeline/LIFE_OF_THE_HOLE.md`, `docs/next_version/drill_bite/tricks/THREE_TRICKS.md` | the drill hole second by second, tricks for the drills |
 | S50 | `docs/next_version/drill_bite/turning/TURNING.md` | how much turning helps, measured by others; the corrected depths |
+| S51 | `docs/next_version/drill_bite/hold_there/HOLD_THERE.md` | the hold at the depth really reached, beside a peg, the small screw and the scoop |
 | S51 | `docs/next_version/which_way/README.md` | which machine is worth building, by our guesses |
 
 ## Appendix E. References

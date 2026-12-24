@@ -99,31 +99,41 @@ def c(s):
 
 
 CHECKED = rows(["Evening", "What was tried on another computer, without your parts", "What only you can find out"],
-               ["A", "The camera window and the phone page opened and stayed up with no dart and no launcher; a drawn moving picture stood in for the webcam. The 49 tests of the "
-                "pushing game passed. The camera window with your webcam already ran on your Jetson on 11 December.", "the pushing game with a real webcam"],
-               ["B", "The dart program was built for this very board: no error, no warning, 32 % of its memory. The same program ran on a PC as a board with no sensors. "
-                "The WiFi answers on page 3 are copied from there, the cable answers are read from the program.", "the newest program on the real board (an older one ran on it on 12 December)"],
+               ["A", "Every line of page 2 was typed on a fresh copy, with a made-up film in place of the webcam. 165 tests of the small programs passed with Python 3.10, as on the Jetson. "
+                "The camera window with your webcam already ran on your Jetson on 11 December.", "the game with a real webcam"],
+               ["B", "The dart program was built for this very board: no error, no warning. The same program ran on a PC as a board with no sensors: "
+                "the WiFi answers on page 3 are copied from there, the cable answers are read from the program.", "the newest program on the real board (an older one ran on it on 12 December)"],
                ["C", "Nothing. Only read and compared with the wiring guide.", "all of it"])
 
 P1 = f"""<h1>Three electronics evenings</h1>
-<p class="big">No dart, no launcher. Start with A. Each evening is finished by itself, and you can stop after any of them.</p>
-{rows(["", "Evening", "You need", "Solder", "Battery", "Time (a guess)", "At the end"],
-      ["<b>A</b>", "<b>The camera</b>, page 2", "Jetson, webcam", "no", "no", "1 hour", "the Jetson tells if the camera really moves"],
-      ["<b>B</b>", "<b>The small board</b>, page 3", "A, one small board, USB cable, phone, Mac", "no", "no", "1 to 2 hours", "Jetson and phone talk to the board by WiFi"],
-      ["<b>C</b>", "<b>The soldering</b>, page 4", "iron, one converter, one spare motor, meter", "yes", "yes, with fuse", "2 to 3 hours", "a motor turns through your own solder joints"])}
-<p><b>Afterwards: evening D</b>, the motor that stops by itself. It has its own page, <code>EVENING_D.pdf</code> in the folder <code>firmware/set_before</code>.</p>
+<p class="big">No dart, no launcher. Start with A. You can stop after any of them.</p>
+{rows(["", "Evening", "You need", "Solder", "Battery", "Time, guessed", "At the end"],
+      ["<b>A</b>", "<b>The camera</b>, page 2", "Jetson, webcam", "no", "no", "1 hour", "the Jetson tells if the camera moves"],
+      ["<b>B</b>", "<b>The small board</b>, page 3", "A, one small board, USB cable, phone, Mac", "no", "no", "1 to 2 hours", "Jetson and phone talk to the board"],
+      ["<b>C</b>", "<b>The soldering</b>, page 4", "iron, one converter, one spare motor, meter", "yes", "yes, with fuse", "2 to 3 hours", "a motor turns through your joints"])}
+<p><b>Afterwards: evening D</b>, the motor that stops by itself. Its page: <code>firmware/set_before/EVENING_D.pdf</code>.</p>
+<h2>First, once: the newest files (Jetson on the home WiFi)</h2>
+<p>{c("Lines like this")} go into the Terminal, on the Jetson's own monitor. One line, Enter, wait until the {c("$")} comes back. Line 2 can take long.</p>
+<pre>cd ~/GrappStar
+git pull
+ls jetson_smart/start.py</pre>
+<p><b>Good:</b> after line 2 a list of file names, or <i>Already up to date</i>. After line 3 <i>jetson_smart/start.py</i>.</p>
+{rows(["You see", "Do this"],
+      ["<b>Could not resolve host</b>", "No internet. Join the home WiFi, then line 2 again. No WiFi today: steps 1 and 2 of evening A work without it."],
+      ["<b>certificate verification failed</b>", "The Jetson's clock is wrong. On the WiFi it sets itself in a few minutes. Then line 2 again."],
+      ["<b>would be overwritten by merge</b>", f"A file was changed here. Type {c('git stash')}, then line 2 again."],
+      ["<b>no tracking information</b>", c("git pull origin dart-v1")],
+      ["<b>something else</b>, or it says No such file", "Photo of the screen, send it. Go on with evening A, steps 1 and 2."])}
 <h2>Rules for all three</h2>
 <ul>
 <li><b>Hands off wires while there is power.</b> USB cable or battery out, then change something.</li>
 <li><b>Never USB and battery on the same board.</b> In evening B there is no battery on the table. In evening C there is no computer board on the table.</li>
-<li>Small boards never lie on metal, on tin foil or on other boards. Wood or paper is good.</li>
+<li>Small boards lie on wood or paper, never on metal, tin foil or other boards.</li>
 <li><b>Something smells, smokes, or gets too hot to touch within one minute:</b> pull the plug, wait, take a photo, stop for today.</li>
 <li>Evening C: an adult is in the room. Safety glasses on. Window open.</li>
 </ul>
 <h2>Good to know before you type</h2>
 <ul>
-<li>Lines in {c("this type")} are typed into the Jetson's Terminal, on its own monitor, then Enter.</li>
-<li>Get the newest files once, while the Jetson is on the home WiFi: {c("cd ~/GrappStar && git pull")}</li>
 <li>Red words like BASE NOT CONNECTED are <b>right</b> in these evenings: the launcher is not there. <b>Press none of the mission buttons.</b></li>
 <li>{c("Ctrl")} and {c("C")} together end a program.</li>
 </ul>
@@ -135,35 +145,36 @@ P1 = f"""<h1>Three electronics evenings</h1>
 <p>Something else on the screen than on the sheet? Photo of the screen. That helps more than a second try.</p>"""
 
 P2 = f"""<h1>A. The camera: only the Jetson and the webcam</h1>
-{fetch((JETSON, "Jetson Orin Nano", "with its power plug, monitor, mouse and keyboard"), (WEBCAM, "RAZER", "the webcam, on its USB cable"),
+{fetch((JETSON, "Jetson Orin Nano", "with plug, monitor, mouse, keyboard"), (WEBCAM, "RAZER", "the webcam, on its USB cable"),
        (CLOTH, "no name", "a cloth with a pattern, a few books"), (PHONE_A, "your phone", "on the home WiFi"))}
 <h2>1. Does the Jetson see the camera? (10 minutes)</h2>
 <p>Webcam into a USB socket of the Jetson. Then:</p>
 <pre>cd ~/GrappStar/jetson
 python3 setup/check_env.py
 python3 -m grappstar cameras</pre>
-<p><b>Good:</b> <i>No problems found</i>, and then at least one line that begins with {c("/dev/video")} and shows the camera's name. One webcam can give two lines. That is normal.</p>
+<p><b>Good:</b> <i>No problems found</i>, and then at least one line that begins with {c("/dev/video")} and shows the camera's name. One webcam can give two lines. That is normal.
+A line with {c("WARNING")} says itself what to type (that needs internet).</p>
 <h2>2. The live picture (15 minutes)</h2>
 <pre>python3 -m grappstar desk</pre>
-<p><b>Good:</b> a window opens. At the top left your webcam's picture moves, with a number and "fps" above it. The lower picture stays empty. BASE and DART say NOT CONNECTED in red.
-At the bottom stands an address for the phone. Type it into the phone's browser: the same picture there. Then close the window.</p>
+<p><b>Good:</b> a window opens. At the top left your webcam's picture moves, with a number and "fps" above it. The lower picture says NO VIDEO. BASE and DART say NOT CONNECTED in red.
+At the bottom stands an address for the phone. Type it into the phone's browser: the same picture there. Then close the window with the x in its corner.</p>
 <h2>3. The game: does it really move? (30 minutes)</h2>
 {SETUP}
 <p>The program <b>pretends</b> that the rover's wheels turn. The camera then decides if the rover moves. Lens 20 cm above the cloth, looking a little down. The cloth fills at least the lower half of the picture. Light on.</p>
 <pre>cd ~/GrappStar/jetson_smart
 python3 -m smart_rover demo</pre>
-{rows(["You do", "It should say", "Right, out of 10 tries"], ["nothing, for 3 seconds", "<b>STUCK</b>, red", ""], ["push the books slowly forward, about a hand's width each second", "<b>MOVING</b>, green", ""],
+{rows(["You do", "It should say", "Right, out of 10 tries"], ["nothing, for 3 seconds", "<b>STUCK</b>, red", ""], ["push the books slowly forward, about a hand's width each second", "<b>MOVING</b>, green", ""], ["stop pushing", "first <b>DIGGING IN</b>, orange, then <b>STUCK</b> after 2 to 4 s", ""],
       ["hold your hand over the lens", "<b>CANNOT TELL</b>, grey", ""])}
-<p>The key {c("q")} ends it. Want a film? Say in it: "The wheels are only pretended. The camera is real."</p>
+<p>The picture fills the screen. At first it says LOOK, blue. To end it: click into the picture, press {c("q")}. Want a film? Say in it: "The wheels are only pretended. The camera is real."</p>
 <h2>4. Another day: when do you press? (no rover)</h2>
-<p>Somebody else lays ten patches in the garden and films them by day with a phone on a stick, 40 cm up, walking 1 metre in 5 seconds. You have not seen the garden. Watch the film once and press the space bar when you would set a screw:
-{c("python3 ~/GrappStar/jetson_smart/start.py watch --camera film.mp4")} All steps: {c("jetson_smart/PRESS_TEST.md")}. Tried only with made-up films.</p>
+<p>Somebody else films ten patches in the garden, you have not seen them (all steps: {c("jetson_smart/PRESS_TEST.md")}). Put the film into your home folder. Watch it once and press the space bar when you would set a screw:
+{c("python3 ~/GrappStar/jetson_smart/start.py watch --camera ~/film.mp4")} Tried only with made-up films.</p>
 <h2>The three most likely faults</h2>
 {rows(["You see", "Do this"],
       ["<b>no cameras found</b>, or NO CAMERA", "Plug out, count to 5, into another USB socket. Straight into the Jetson, not through a hub. Then try again."],
-      ["<b>a black or torn picture</b>, or the camera is busy", f"Close every other camera program. Then<br>{c('python3 -m grappstar desk --rover-fourcc YUYV --rover-size 640x480')}"],
-      ["<b>the window opens, but not your webcam's picture</b>", f"Take the /dev/video number from step 1: {c('python3 -m grappstar desk --rover-cam /dev/video0')}<br>In the game: {c('python3 -m smart_rover demo --camera 0')} (or 1, 2)"])}
-<p class="stop"><b>Stop when</b> the three rows of the game are filled in. Or when the same fault comes back three times: photo of the screen, enough for today.</p>"""
+      ["<b>a black or torn picture</b>, or CAMERA BUSY", f"Close every other camera program, also the window of step 2. Still black in step 2:<br>{c('python3 -m grappstar desk --rover-fourcc YUYV --rover-size 640x480')}"],
+      ["<b>NO VIDEO at the top</b>, or not your webcam's picture", f"Take the /dev/video number from step 1: {c('python3 -m grappstar desk --rover-cam /dev/video0')}<br>In the game: {c('python3 -m smart_rover demo --camera 0')} (or 1, 2)"])}
+<p class="stop"><b>Stop when</b> the four rows of the game are filled in. Or when the same fault comes back three times: photo of the screen, enough for today.</p>"""
 
 P3 = f"""<h1>B. The small board: one USB cable, nothing soldered</h1>
 {fetch((XIAO, "XIAO ESP32S3", "thumbnail size. Take the one without wires on it"), (USBC, "no name", "USB-C cable that carries <b>data</b>, not only for charging"),
@@ -231,12 +242,12 @@ Iron on wire and ring, count 1, solder in, count 2, solder away, iron away. <b>G
 CSS = """@page{size:A4;margin:0}*{box-sizing:border-box}body{margin:0;font-family:'Liberation Sans';color:#000;background:#fff}
 .page{width:210mm;height:297mm;padding:9mm 12mm 11mm;position:relative;page-break-after:always;overflow:hidden;font-size:var(--f);line-height:1.27}.page:last-child{page-break-after:auto}
 h1{font-size:19pt;margin:0 0 2mm;line-height:1.1}h2{font-size:1.18em;margin:var(--g) 0 .7mm;border-top:.35mm solid #000;padding-top:.8mm}p{margin:.7mm 0}.big{font-size:1.15em}ul{margin:.5mm 0;padding-left:5mm}li{margin:.5mm 0}
-table{border-collapse:collapse;width:100%;margin:1mm 0}td,th{border:.25mm solid #000;padding:.55mm 1.4mm;text-align:left;vertical-align:top}th{font-weight:bold}.fill td{height:10mm}
+table{border-collapse:collapse;width:100%;margin:1mm 0}td,th{border:.25mm solid #000;padding:.55mm 1.4mm;text-align:left;vertical-align:top}th{font-weight:bold}.fill td{height:5.5mm}
 code{white-space:nowrap}pre,code{font-family:'Liberation Mono';font-size:.94em}pre{margin:.8mm 0;padding:.8mm 2mm;border-left:1mm solid #000;line-height:1.3}
 .fetch{display:flex;justify-content:space-between;gap:1.5mm;margin:1mm 0}.fetch div{flex:1;text-align:center;font-size:.86em;line-height:1.15}.fetch>div>b,.fetch>div>span{display:block}.pic{width:100%;max-height:var(--p);font-family:'Liberation Sans'}
 .wide{width:100%;height:33mm;font-family:'Liberation Sans'}.stop{border:.7mm solid #000;padding:1.2mm 2mm;margin-top:1.5mm}.foot{position:absolute;bottom:5mm;left:12mm;right:12mm;font-size:8pt;display:flex;justify-content:space-between}"""
 
-LOOK = [("10.3pt", "2.7mm", "17mm"), ("9.4pt", "1.4mm", "13mm"), ("9.8pt", "2.2mm", "15mm"), ("9.2pt", "1.3mm", "12.5mm")]
+LOOK = [("9.2pt", "1mm", "17mm"), ("9.1pt", "1mm", "11.5mm"), ("9.8pt", "2.2mm", "15mm"), ("9.2pt", "1.3mm", "12.5mm")]
 
 
 def build():

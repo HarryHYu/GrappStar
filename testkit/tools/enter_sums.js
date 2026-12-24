@@ -477,9 +477,28 @@ function doS7(rows) {
       verdict: r8.length < S.wheel_n ? over.length && full.length >= S.wheel_n ? "over" : "few" : m < S.wheel_low ? "low" : wins >= S.wheel_clear ? m >= S.wheel_two ? "two" : "helps" : m <= S.wheel_more && full.length < 2 * S.wheel_n ? "more" : "open" };
   });
 }
+/* the ribs: whole pairs, like the wheel test */
+function wholeRounds(g, rows, key) {
+  const bad = new Set(rows.filter(q => q.left_out === "yes").map(q => q.round)), by = new Map(); g.forEach(q => { if (!by.has(q.round)) by.set(q.round, {}); by.get(q.round)[q.wheels] = q[key]; });
+  return [...by.keys()].sort((a, b) => a - b).filter(r => Object.keys(by.get(r)).length === 2 && !bad.has(r)).map(r => by.get(r));
+}
+function doS8(rows) {
+  const S = P.SMALL, g = use(rows), five = wholeRounds(g, rows, "way_cm").slice(0, S.rib_n), n = five.length, wins = five.filter(p => p.ribs > p.smooth).length, side = k => ({ size: n ? size(five.map(p => p[k])) : null, guess: firstGuess(g.filter(q => q.wheels === k)) }), smooth = side("smooth"), ribs = side("ribs");
+  return { n, wins, date: g.length ? dates(g) : "", smooth, ribs, verdict: n < S.rib_sign ? "few" : Math.min(smooth.size.median, ribs.size.median) >= S.rib_easy_cm ? "easy" : wins === n ? n >= S.rib_n ? "helps" : "sign" : 2 * wins <= n ? "wrong" : "open" };
+}
+/* does the small scoop bite? Row A decides, then B, then C */
+function doS9(rows) {
+  const S = P.SMALL;
+  return groups(use(rows), "material").map(([[mat], g]) => {
+    const L = {}; groups(g, "start").forEach(([[k], h]) => { h = h.slice().sort((a, b) => (a.nr || 0) - (b.nr || 0)); const ten = h.slice(0, S.bite_n); L[k] = { start: k, n: h.length, yes: ten.filter(q => q.bite === "yes").length, upside: ten.filter(q => q.bite === "upside").length, guess: firstGuess(h) }; });
+    let next = "few", row = "air30";
+    for (const [k, yes] of [["air30", "strong"], ["hand", "lies"], ["coins", "weak"]]) { row = k; if (!L[k] || L[k].n < S.bite_n) { next = "few"; break; } next = L[k].yes >= S.bite_pass ? yes : "no"; if (next !== "no") break; }
+    return { material: mat, date: dates(g), lines: Object.keys(L).sort().map(k => L[k]), next, row };
+  });
+}
 function analyseRows(rows) {
   const c = clean(rows), r = c.rows, T0 = doT0(r.T0), T5 = doT5(r.T5, T0), T9 = doT9(r.T9, T0);
-  return { R: { T0, T1: doT1(r.T1), T2: doT2(r.T2, T0, T9), T3: doT3(r.T3), T4: doT4(r.T4, T5), T5, T6: doT6(r.T6, T0), T7: doT7(r.T7), T8: doT8(r.T8), T9, S1: doS1(r.S1), S2: doS2(r.S2), S3: doS3(r.S3, T0), S4: doS4(r.S4, T0), S5: doS5(r.S5, T0), S6: doS6(r.S6), S7: doS7(r.S7) }, rows: r, bad: c.bad, madeUp: c.madeUp };
+  return { R: { T0, T1: doT1(r.T1), T2: doT2(r.T2, T0, T9), T3: doT3(r.T3), T4: doT4(r.T4, T5), T5, T6: doT6(r.T6, T0), T7: doT7(r.T7), T8: doT8(r.T8), T9, S1: doS1(r.S1), S2: doS2(r.S2), S3: doS3(r.S3, T0), S4: doS4(r.S4, T0), S5: doS5(r.S5, T0), S6: doS6(r.S6), S7: doS7(r.S7), S8: doS8(r.S8), S9: doS9(r.S9) }, rows: r, bad: c.bad, madeUp: c.madeUp };
 }
 
 /* the answers of a day, one word each, to compare them with and without the spoiled tries. The same names as conclude() in analyse.py */
@@ -491,6 +510,8 @@ function conclude(R) {
   R.S5.forEach(a => { o[["S5", a.soil_no, a.soil, "next"].join("|")] = a.next === "ten" ? "few" : a.next; });
   if (R.S6.n) o["S6|drops"] = R.S6.verdict;
   R.S7.forEach(a => { o[["S7", a.material, "wheels"].join("|")] = a.verdict; });
+  if (R.S8.n) o["S8|ribs"] = R.S8.verdict;
+  R.S9.forEach(a => { o[["S9", a.material, "bites"].join("|")] = a.next; });
   R.S4.forEach(a => { o[["S4", a.soil_no, a.soil, "works"].join("|")] = a.verdict; });
   R.T9.forEach(a => { o[["T9", a.soil_no, a.soil, "stick"].join("|")] = side(a.verdict || ""); });
   R.T2.groups.forEach(g => { if (g.rope === "low rope" && g.want && g.leg === "on") o[["T2", g.soil_no, g.soil, "dart"].join("|")] = side(g.want.verdict); });

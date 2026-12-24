@@ -4,6 +4,7 @@
     python3 scripts/after_a_test.py FILE            the file that the phone page saved, or a filled table. Several files at once are fine
     python3 scripts/after_a_test.py --undo          takes the last run back
     python3 scripts/after_a_test.py --look FILE     only says the sentences, writes nothing
+    python3 scripts/after_a_test.py --state         where are we? What is measured, what we heard, what comes next. Writes nothing
 
 It sees by itself what is in the file. For every test it says five plain sentences: what I got, what came out, what it means, what we guessed before, what comes next.
 Then it keeps the file in its place, writes the facts into the report, the plan and a page of facts for the logbook, and compares with our guesses.
@@ -921,10 +922,27 @@ def undo(root):
     P = Places(root); pulls = sha(P.garden); N_ = sorted(int(x) for x in os.listdir(P.undo) if x.isdigit()) if os.path.isdir(P.undo) else []
     if not N_: raise Stop("There is nothing to take back.")
     n = back(P, os.path.join(P.undo, str(N_[-1]))); return f"Taken back: {', '.join(n) or 'the last run'}. Everything is as it was before. Your own file is untouched." + (" Did you draw the page \"Is my number normal?\" already? Then draw it once more: " + NORMAL + "." if sha(P.garden) != pulls else "") + (f" {len(N_) - 1} older run{'s' if len(N_) > 2 else ''} could be taken back too." if len(N_) > 1 else "")
+JOBS = dict(mail="mail to the Conrad organiser", drill="drill by hand", screw="small red screw", again="drill again, nail, which door", garden1="garden, first morning", garden2="garden, second morning", drops="ten drops of the small scoop", ends="four drill ends (HALF or NO)", dart="put the plastic dart together", cfilm="film, cut, online after a parent's yes", go="Conrad, go or no go", chand="hand in Conrad", sand1="sand, first morning", film="film, text, hand in Diamond", sand2="sand, second morning")
+def state(root, today=None):
+    """what a new chat has to know first. Only what is written down: a job without numbers may be done, nobody told"""
+    import datetime, json; now = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=11))); d = today or now.strftime("%Y-%m-%d"); f = os.path.join(root, "docs/report/measured/FACTS.md"); o = [f"STATE on {d}, Sydney time", "", "MEASURED"]
+    if os.path.exists(f):
+        s = open(f, encoding="utf-8").read(); a = s.split("## Never write")[0]; T = [x for x in re.split(r"^## ", a, flags=re.M)[1:]]
+        for x in T: L = x.strip().split("\n"); o += ["- " + L[0]] + ["    " + l.replace("**", "") for l in L[1:] if l.startswith("- ") and not l.startswith("- **Do not write")][:4]
+        m = re.search(r"## The plan now\n\n(.+)", s); o += ["- " + re.sub(r" ?\[Open it\]\((.*?)\)", "", m.group(1)).replace("**", "")] if m else []; o += ["All of it, with what may be said: docs/report/measured/FACTS.md"]
+    else: o += ["- Nothing. No result file has been kept here. A test may be done all the same: ask."]
+    n = os.path.join(root, "docs/build/NEW_CHAT.md"); s = open(n, encoding="utf-8").read() if os.path.exists(n) else ""; H = re.findall(r"^\| (\d\d? \w+ \d{4}) \| (.+?) \|$", s, flags=re.M); o += ["", "HEARD (the list at the end of docs/build/NEW_CHAT.md)"] + [f"- {a}: {b}" for a, b in H]
+    D = json.load(open(os.path.join(root, "docs/build/today_page/dates.json"), encoding="utf-8")); P = [p for p in D["plan"] if p.get("way") != "diamond"]; o += ["", "THE PLAN (thin folder, page 1; only Diamond: its own page). Days move, ask what was done"]
+    late = [p for p in P if p["days"][1] < d]; here = [p for p in P if p["days"][0] <= d <= p["days"][1]]; soon = [p for p in P if p["days"][0] > d][:3]; say = lambda L: "; ".join(f"{JOBS[p['job']]} ({p['days'][0][8:]}.{p['days'][0][5:7]}.)" for p in L) or "nothing"
+    o += ["- should be over: " + say(late), "- today: " + say(here), "- next: " + say(soon)] + [f"- {x['t']}: {x['at'][:10]} at {x['at'][11:16]}" + (" (over)" if x["at"][:16] < (d + "T" + now.strftime("%H:%M")) else "") for x in D["dates"]]
+    g = lambda *a: subprocess.run(["git", "-C", root, *a], capture_output=True, text=True).stdout.strip(); b, n = g("rev-parse", "--abbrev-ref", "HEAD"), g("rev-list", "--count", "HEAD..origin/dart-v1")
+    o += ["", f"THIS COPY: branch {b or 'unknown'}" + (f", {n} changes of dart-v1 are missing here: git fetch origin dart-v1 && git merge FETCH_HEAD" if n not in ("", "0") else ", nothing of the last fetched dart-v1 is missing" if n else ", dart-v1 not fetched: git fetch origin dart-v1:refs/remotes/origin/dart-v1")]
+    return "\n".join(o)
 def main(argv=None):
-    a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter); a.add_argument("files", nargs="*"); a.add_argument("--undo", action="store_true"); a.add_argument("--look", action="store_true"); a.add_argument("--replace", action="store_true"); a.add_argument("--pdf", action="store_true"); a.add_argument("--day"); a.add_argument("--ground"); a.add_argument("--empty", choices=sorted(EMPTY)); a.add_argument("--root", default=CODE, help=argparse.SUPPRESS); o = a.parse_args(argv)
+    a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter); a.add_argument("files", nargs="*"); a.add_argument("--undo", action="store_true"); a.add_argument("--look", action="store_true"); a.add_argument("--state", action="store_true"); a.add_argument("--replace", action="store_true"); a.add_argument("--pdf", action="store_true"); a.add_argument("--day"); a.add_argument("--ground"); a.add_argument("--empty", choices=sorted(EMPTY)); a.add_argument("--root", default=CODE, help=argparse.SUPPRESS); o = a.parse_args(argv)
     try:
         if o.undo: print(undo(o.root) + ("" if o.pdf else " The PDF of the report was made with --pdf? Then once more: python3 docs/report/make_report.py --pdf-only")); return 0
+        if o.state: print(state(os.path.abspath(o.root))); return 0
         if o.empty: print(EMPTY[o.empty], end=""); return 0
         if not o.files: print(__doc__); return 2
         print(run(o.files, os.path.abspath(o.root), o.look, o.replace, o.day, o.ground))

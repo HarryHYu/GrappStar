@@ -47,6 +47,12 @@ python3 ~/GrappStar/jetson_smart/start.py rescue
 python3 ~/GrappStar/jetson_smart/start.py probe
 ```
 
+**8. A person with one button.** When would *you* set a screw? The test with a film of the garden is in `PRESS_TEST.md`.
+
+```bash
+python3 ~/GrappStar/jetson_smart/start.py watch
+```
+
 **If something is wrong,** the program says so in one sentence and what to do. Special cases:
 
 The webcam has another number (try 0, 1, 2):

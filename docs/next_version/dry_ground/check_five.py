@@ -4,7 +4,7 @@ import os, re, sys; sys.dont_write_bytecode = True
 RT = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 and os.path.isdir(sys.argv[1]) else os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../.."))
 RULE, SAY = "NO counts only if the drill was also tried in moist or watered ground", "Too dry to say. Water one spot (one can, two evenings before) and try again"
 R = lambda f: open(os.path.join(RT, f), encoding="utf-8").read()
-flat = lambda t: " ".join(re.sub(r"<[^>]+>|\*\*|~", "", t.replace("&nbsp;", " ").replace("\\n", " ")).split()).lower()
+flat = lambda t: " ".join(re.sub(r"</?(?:b|i|u|br|p|td|th|tr|li|small)\b[^<>]{0,60}>|\*\*|~", "", t.replace("&nbsp;", " ").replace("\\n", " ")).split()).lower()
 def page5(): t = R("docs/build/thin/pages.py"); i = t.index('P("Which door?'); return t[i:t.index("\nP(", i + 5)] if "\nP(" in t[i + 5:] else t[i:]
 PLACES = {"drill form": (lambda: R("docs/next_version/drill_bite/BITE_TEST.md"), (RULE, SAY)), "sheet of the three doors": (lambda: R("docs/report/after_the_drill_test/make_plans.py"), (RULE, SAY)), "thin folder, page 5": (page5, (RULE, SAY)),
           "after_a_test.py": (lambda: R("scripts/after_a_test.py") + R("docs/next_version/anchor_tests/first_numbers/small_tests.py"), (SAY,)), "phone page": (lambda: R("docs/build/today_page/facts.py"), (SAY,)), "test kit page": (lambda: R("testkit/tools/enter_app.js"), (SAY,))}

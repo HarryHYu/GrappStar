@@ -1,0 +1,39 @@
+test                                               minutes  changes of 100  changes an hour   decision  [without the test]
+NEW: plain stick beside the cart, one pull              10            33             1.98    stick is enough for this cart? [yes] C, G
+Motor of the leg, step 0                                15            35             1.40    cut and solder it, 3 to 4 h? [yes] G
+Drill, page 6, door YES or NO                           60            64             0.64    stay at the door, or go to HALF [stay] C
+Webcam ruler, rounds 1 and 5                            40            35             0.53    use the webcam for slip? [yes] G
+Small cart in salt (wheel test)                         80            44             0.33    a machine, or none [none] C
+Scoop in salt, line B                                   50            27             0.33    print the big scoop, 4.4 h? [print] C, G
+Drill, page 4, first visit                              90            37             0.25    door YES, HALF or NO [HALF] C
+Wiper motor on the scale                                30            12             0.23    three springs, or two [three] G
+First drops of the black dart                           45            15             0.20    go on to shots, or print again [go on] G
+Small red screw, first hour and ten more                73            17             0.14    a machine, or none [none] C
+Dry run with the sticks, D and S                        45            10             0.14    the word on page 12, against writing 0.7 [0.7] C
+Sand morning 2: big scoop                              240            53             0.13    a machine, or none [none] C
+Sand morning 1: six TURNED, two LOCKED                 285            59             0.13    a machine, or none [none] C
+Ribs on the cart, five pairs                            60            10             0.10    ribs on the real wheels? [yes] C, G
+Broomstick evening                                     120            20             0.10    show it in a film? [yes] G
+Springs with water bottles                              75             5             0.04    throw one spring away? [no] G
+Scoop in salt, line A                                   45             2             0.03    print the big scoop, 4.4 h? [print] C, G
+Garden, two mornings                                   540            19             0.02    next anchor: thread or plain stick [plain stick] C
+Drill, page 6, door HALF                                40             0             0.00    none: it stays HALF whatever comes [HALF] rule
+Nail or rod                                             45             0             0.00    none: 'the drill decides, the rod says why' [] rule
+Scoop in salt, line C (only after a no in B)            35             0             0.00    none: a weak yes prints only if the printer is idle [] rule
+
+MACHINE QUESTION, of 100. 1.5 times enough: screw 18, scoop 50, neither 47. Right answers today (none) / after
+   sand morning 1                47 /  77   changes  59
+   small screw                   47 /  49   changes  17
+   big scoop                     47 /  66   changes  53
+   table cart in salt            47 /  61   changes  44
+   cart and screw                47 /  78   changes  59
+   cart and scoop                47 /  76   changes  31
+   all three                     47 /  78   changes  36
+
+DRILL. Doors of 100: YES 36, HALF 63, NO 1. Page 6 moves the door: YES to HALF 64 of 100, NO to HALF 26. Over all doors 23
+   leaning and WRONG way first (6 tries), flat only if 2 of 3 leaning went in, 1 kg only if no try with 150 g got to 1 cm: 8.3 tries and not 12. A try with 150 g got to 1 cm, but none of three with 1 kg: 0.0 of 100. Dug bed needed in 3
+SALT. 8 or more in A 14, in B 73, in C 96. A yes and B no: 2
+RIBS farther in 5 of 5: 72, in 2 or fewer: 10
+PLAIN STICK, 1 pull: enough in 68 of 100, we say no in 33, right in 90. With the cart alone and our guess of 2.4 kg: 78. Turned wheels need, middle: 1.7 kg
+PLAIN STICK, 3 pulls: enough in 68 of 100, we say no in 33, right in 92. With the cart alone and our guess of 2.4 kg: 78. Turned wheels need, middle: 1.7 kg
+   if the stick really holds 0.7 / 1.4 times our guess, one pull: we say no in 45 / 23 of 100

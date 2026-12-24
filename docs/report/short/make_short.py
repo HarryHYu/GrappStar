@@ -15,7 +15,7 @@ def facts():
     f["loam"], f["sand"] = (g(SOIL, rf"\| {k} \| \*\*(\d+) N\*\* \| (\d+) to (\d+) N") for k in ("Settled moist loam", "Dry sand"))
     f["stake"], f["stake_loam"], f["plough"] = A["Tent stake, sandy soil"], A["Tent stake, loam"], A["Thrown plough"]
     # what the cart needs, in kg on the scale, best, lowest, highest: the numbers of the sheet that is taken to the sand
-    f["locked"], f["free"] = g(SAND, r"\*\*locked\*\*, printed cart [^|]*\| \*\*(\d) \((\d) to (\d+\.\d)\)"), g(SAND, r"Wheels \*\*free\*\* \| \*\*(\d\.\d) \((\d\.\d) to (\d\.\d)\)")
+    f["locked"], f["free"] = g(SAND, r"\*\*locked\*\*, printed cart [^|]*\| \*\*([\d.]+) \(([\d.]+) to ([\d.]+)\)"), g(SAND, r"Wheels \*\*free\*\* \| \*\*(\d\.\d) \((\d\.\d) to (\d\.\d)\)")
     f["turned"], f["scoop140"] = g(SAND, r"with the push added \*\*(\d\.\d) kg \((\d\.\d) to (\d\.\d)\)"), g(SAND, r"\| Scoop, 60 to 120 cm \| \*\*(\d\.\d) ")
     f["way"] = json.load(open(P("docs/next_version/which_way/one_rule.json")))
     f["scoop"] = g(SYS, r"I take \*\*about (\d+) N\. The whole range is (\d+) to (\d+):\*\*"); f["d"] = d; return f
@@ -28,7 +28,7 @@ def check(md):
            f"store {d['at_34']['energy_j']:.1f} joules, not {g(SUM2, r'Energy, one / three springs .*? 6.0 / (.{4}) J')}", f"should fly {d['at_34']['range_m']:.1f} metres, not {g(SUM2, r'Distance, stated springs [^/]*/[^/]*/ (.{3}) m')}",
            f"only after {old[0]} of {old[1]} landings", f"Now it is {old[2]} or {old[3]} of {old[3]}", {.75: "one of four landings still fails"}[int(bump[0]) / int(bump[1])],
            f"it held **{float(f['plough']['force_N']):.0f} N** on average", f"tent stake of {1000 * float(f['stake']['own_mass_kg']):.0f} grams", f"held **{float(f['stake']['force_N']):.0f} N** in sandy soil and {float(f['stake_loam']['force_N']):.0f} N",
-           "%s to %s of it" % g("docs/next_version/which_ground/WHICH_GROUND.md", r"needed (0\.84) to (0\.97) times|(?:cost\*? )(\d+) to (\d+) %")[:2] if re.search(r"needed 0\.84 to 0\.97 times", T("docs/next_version/which_ground/WHICH_GROUND.md")) else "%s to %s of it" % g("docs/next_version/which_ground/SAND_DAY.md", r"needed (0\.84) to (0\.97) times"),
+           "0.84 to 0.97 of its weight" if re.search(r"0\.84 to 0\.97", T(HALF := "docs/next_version/which_ground/locked_from_half.txt")) else "?", "Two others: %.1f to %.1f" % (float(g(HALF, r"Jia 2024, 25 cm +(0\.\d\d) to")), float(g(HALF, r"Ding 2013, 31 cm +0\.\d\d to (0\.\d\d)"))),
            f"We read {g(CASES, r'^# Who has the problem. (.d+) robots'.replace('.d+', chr(92) + 'd+'))} public reports. Only {g(CASES, r'loose soil . (.d+) .'.replace('.d+', chr(92) + 'd+'))} of those", "Our anchor would have helped none of the 25" if "None of the 25 fits our anchor" in T(CASES) else "?",
            f"it should hold about {f['scoop'][0]} N", "a tenth of a turn of its wheels" if "between a tenth of a turn and several turns" in T("docs/next_version/who_gets_stuck/point_of_no_return/POINT_OF_NO_RETURN.md") else "?", f"locked wheels | {float(f["locked"][0]):.1f} kilograms ({G * float(f["locked"][0]):.0f} N) |", f"wheels free | {f['free'][0]} kilograms |", f"turns the wheels | {f['turned'][0]} kilograms |", f"in the same sand | {f['scoop140']} kilograms |",
            f"gets it only {shallow} centimetres deep", f"| {shallow} cm |", f"robot can, {push} kilograms", f"In {w[3]:.0f} of 100 imagined places no machine of ours is worth building, in {w[1] + w[2]:.0f} it is the scoop, in {w[0]:.0f} the screw",
@@ -42,8 +42,8 @@ def figure():
     import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt; from matplotlib import font_manager as fm
     for n in ("Regular", "Bold"): fm.fontManager.addfont(f"/usr/share/fonts/truetype/liberation/LiberationSans-{n}.ttf")
     plt.rcParams.update({"font.family": "Liberation Sans", "font.size": 10.5}); f = facts(); v = lambda t: [float(x) for x in t]
-    rows = [("NEEDED", None, 0), ("wheels locked", [G * x for x in v(f["locked"])], 0), ("wheels free", [G * x for x in v(f["free"])], 0), ("wheels turned slowly", [G * x for x in v(f["turned"])], 0), ("HOLDS", None, 0), ("our dart", v(f["sand"]), 0), ("our light scoop, if it digs in", v(f["scoop"]), 0),
-            ("plough thrown by others", [float(f["plough"][k]) for k in ("force_N", "low_N", "high_N")], 1), ("tent stake, by hand, 23 cm deep", [float(f["stake"]["force_N"])] * 3, 1)]
+    rows = [("NEEDED", None, 0), ("wheels locked", [G * x for x in v(f["locked"])], 0), ("wheels free", [G * x for x in v(f["free"])], 0), ("wheels turned slowly", [G * x for x in v(f["turned"])], 0), ("HOLDS", None, 0), ("our dart, if its drills get in", v(f["sand"]), 0), ("our light scoop, if it digs in", v(f["scoop"]), 0),
+            ("plough of others, dragged", [float(f["plough"][k]) for k in ("force_N", "low_N", "high_N")], 1), ("tent stake, by hand, 23 cm deep", [float(f["stake"]["force_N"])] * 3, 1)]
     fig, a = plt.subplots(figsize=(6.9, 3.0)); y = 0
     for n, q, m in rows:
         if q is None: a.text(-2, y, n, fontweight="bold", ha="right", va="center"); y -= .85; continue
@@ -90,7 +90,7 @@ def pdf(md):
     out = os.path.join(H, "SHORT_REPORT.pdf"); SimpleDocTemplate(out, pagesize=A4, leftMargin=20 * mm, rightMargin=20 * mm, topMargin=17 * mm, bottomMargin=17 * mm, title="What gets a small stuck robot out of sand?", author="", creator="").build(st, onFirstPage=foot, onLaterPages=foot)
     from pypdf import PdfReader; n = len(PdfReader(out).pages); print(f"wrote {os.path.relpath(out, ROOT)}, {n} pages"); return n == 4
 def build(draw=True):
-    md = open(os.path.join(H, "SHORT_REPORT.md"), encoding="utf-8").read(); plain = re.sub(r"^@@STUDENT.*$", "", md, flags=re.M)
+    md = re.sub(r"(?m)^<!--.*?-->\n", "", open(os.path.join(H, "SHORT_REPORT.md"), encoding="utf-8").read()); plain = re.sub(r"^@@STUDENT.*$", "", md, flags=re.M)
     if "\u2014" in md or re.search(r"\b(I|my|me)\b", plain.replace('"I am crooked"', "")): print("ERROR: a long dash, or I and my outside the student's parts"); return False
     if draw: figure(); pictures()
     return check(md) & pdf(md)

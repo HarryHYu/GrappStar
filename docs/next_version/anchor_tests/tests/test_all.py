@@ -137,6 +137,25 @@ def test_scoops(tmp_path, n):
     A.chart(p, Q9, str(tmp_path / "c.png"), False); assert (tmp_path / "c.png").stat().st_size > 5000
     with pytest.raises(ValueError, match="60 to 120"): A.read(table(tmp_path, [f"dry sand,1,{n},0.1,,out,"]))
 
+def test_the_one_hour_test_stands_alone(tmp_path):
+    """pulls 81 to 87 of the thick stick, ONE_HOUR.md: same words on the phone page, never a part of the twelve rounds, the limits are the ones of the sum"""
+    import subprocess, one_hour as H
+    core = os.path.join(os.path.dirname(A.__file__), "results/core.js"); J = lambda f, w: subprocess.run(["node", "-e", f"const c=require(process.argv[1]),fs=require('fs'),r=c.read(fs.readFileSync(process.argv[2],'utf8'));process.stdout.write(String({w}))", core, str(f)], capture_output=True, text=True, check=True).stdout
+    row = lambda s, i, k, e="out": f"{s},{i},thick stick,{k},,{e},"
+    for s, K, w in (("settled soil", (5.9, 7.1, 4.4, 6.6, 2.8), "all over 2.7 kg. Nearer to our high sum (6.4 kg)"), ("settled soil", (1.2, 2.1, 2.7, 1.9, 1.4, .9), "none over 2.7 kg. Nearer to our low sum (1.6 kg)"), ("firm lawn", (9, 12, 6.1, 15, 8), "4 over 6.4 kg, 1 not. Not decided"), ("dug bed", (2, 2, 2, 2), "under 5 there is no answer"), ("dry sand", (.4,) * 5, "no limit for dry sand")):
+        f = table(tmp_path, [row(s, 81 + i, k) for i, k in enumerate(K)] + [row(s, 90, "", "stone")]); p = A.read(f)[0]; assert w in A.early(p) and A.early(p) == J(f, "c.early(r.pulls)") and A.next_step(p) is None and A.chart(p, P, str(tmp_path / "x.png"), False) is False
+        t = A.report(p, P, False); assert w in t and "12 rounds" not in t and t == J(f, f"c.report(r.pulls, {json.dumps(P)}, false)")
+    T3 = (("thick stick", 5), ("long screw", 9), ("middle stick", 3)); L = [f"settled soil,{i},{n},{k + i / 50},,out," for i in range(1, 13) for n, k in T3]; a, b = A.read(table(tmp_path, L))[0], A.read(table(tmp_path, L + [row("settled soil", 81 + i, 1.) for i in range(7)]))[0]
+    ra, rb = A.report(a, P, False), A.report(b, P, False); assert "One hour test, 7 pulls" in rb and "\n".join(l for l in rb.splitlines() if "One hour" not in l) == ra
+    for s, (lim, hi, lo) in A.HOUR_LIMIT.items(): k_ = A.SOILS[s]; h, l = H.sums(k_); assert abs(H.limit(k_) / lim - 1) < .06 and abs(float(np_median(h)) / hi - 1) < .06 and abs(float(np_median(l)) / lo - 1) < .06
+def np_median(v): import statistics; return statistics.median(float(x) for x in v)
+def test_nobody_looks_while_round_twelve_is_typed(tmp_path):
+    """found on 24 December by a player: two rounds spoiled, and the page gave the verdict with the first pull of round 12. The phone page counts the same"""
+    import subprocess, json; T3 = ("thick stick", "long screw", "middle stick"); row = lambda i, n, e="out": f"dug bed,{i},{n},{'' if e == 'stone' else 5 + i / 50},,{e},"
+    L = [row(i, n, "stone" if i in (2, 5) and n == "long screw" else "out") for i in range(1, 12) for n in T3]; seen = []
+    for n in T3:
+        L.append(row(12, n)); f = table(tmp_path, L); py = A.early(A.read(f)[0]); js = subprocess.run(["node", "-e", "const c=require(process.argv[1]),r=c.read(require('fs').readFileSync(process.argv[2],'utf8'));process.stdout.write(c.early(r.pulls))", os.path.join(os.path.dirname(A.__file__), "results/core.js"), str(f)], capture_output=True, text=True, check=True).stdout; assert py == js; seen.append(py)
+    assert "11 of 12 rounds, go on" in seen[0] and "11 of 12 rounds, go on" in seen[1] and seen[2] == ""
 def test_a_film_nobody_has_is_a_missing_pull(tmp_path):
     """found on 24 December by a reader who played both mornings: two empty lines for the thinner stick, and the program said "Finished, no clear winner" without its main comparison"""
     L = lambda gone: [f"dug bed,{i},{n},{k + i / 50},,out," for i in range(1, 13) for n, k in (("thick stick", 5), ("long screw", 9), ("middle stick", 3)) if (i, n) not in gone]
@@ -156,3 +175,8 @@ def test_no_answer_before_twelve_whole_rounds(tmp_path):
     t, p, f = say(R("dug bed", 1, 11) + R("dug bed", 12, 12, "limit"), "# ended: dug bed\n"); assert "Finished after 12 rounds" in t and "Ended" not in t and A.whole_rounds(p)[0] == 12 and A.chart(p, P, str(tmp_path / "yes.png"), False) is True
     assert A.rounds_words(4, 6) == "4 of 6 rounds, go on, the answer comes after round 6." and A.rounds_words(6, 6) == "" == A.rounds_words(13)
     t = say([f"dry sand,{i},one scoop,1,{i},out," for i in (7, 8, 9, 10)])[0]; assert "4 of 5 rounds, go on, the answer comes after round 5." in t
+def test_one_term_makes_the_low_sum_low():
+    """two_sums.py: only the cohesion factor, and the tines of others that fit the low sum"""
+    import two_sums as T
+    low, high, one, weight = (T.stick(T.terms(a, b), 15) for a, b in (("low", "low"), ("high", "high"), ("low", "high"), ("high", "low"))); assert high > 3 * low and abs(one / high - 1) < .05 and abs(weight / low - 1) < .1
+    for w, m in T.TINE["newton"].items(): assert .8 < m[1] / T.tine(w, "broms") < 1.4 and m[2] / T.tine(w, "hansen") < .4

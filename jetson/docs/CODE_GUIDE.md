@@ -383,7 +383,7 @@ Full contract: [`firmware/base/PROTOCOL.md`](../../firmware/base/PROTOCOL.md). J
 
 ### 7.2 Dart: contract C2 (comms/dart.py)
 
-Full contract: [`firmware/dart/API.md`](../../firmware/dart/API.md) (firmware `kedge-dart-v4.9`, dart v37).
+Full contract: [`firmware/dart/API.md`](../../firmware/dart/API.md) (firmware `kedge-dart-v5.1`, dart v37).
 
 - **Link**: the dart is a WiFi access point, SSID `KEDGE`, password `grappstar`, `http://192.168.4.1`, plain HTTP GET.
   It serves one request at a time: 1 s timeouts, never poll `/status` faster than 5 Hz in total (the client spaces

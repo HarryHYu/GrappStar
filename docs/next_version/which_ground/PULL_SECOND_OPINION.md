@@ -22,7 +22,9 @@
 |---|---|---|
 | One **locked** wheel, 17 cm, 24.5 N, dragged through loose silica sand ([Sensors 2020, figure 20](https://www.mdpi.com/1424-8220/20/16/4434/pdf)) | **22 N (19 to 25)**, when it had sunk 33 mm. Read off the figure | **0.9 times its weight**, and that was much shallower than the axle |
 | A car bogged on purpose, from their page (I could not open it) | 0.57 times its weight | one jerk with a stretchy rope, mass guessed. Whether its own wheels helped is not known |
-| Test vehicle of 400 kg, sunk to its hubs in a very light powder ([push-pull driving](https://www-robotics.jpl.nasa.gov/media/documents/JoT%20final%20-%20push-pull%20locomotion%20for%20extrication.pdf)) | got out **by itself**, by moving some wheels while the others stood | what the wheels do can matter more than the pull |
+| Test vehicle of 400 kg, sunk to its hubs in a very light powder ([push-pull driving](https://ntrs.nasa.gov/citations/20150000897)) | got out **by itself**, by moving some wheels while the others stood | what the wheels do can matter more than the pull |
+
+*Added on 24 December:* two other laboratories needed 0.71 to 0.82 and 0.51 to 0.68 for a locked wheel ([table](../../report/pull_to_weight/README.md)). My low end of 0.8 is too sure, 0.5 is possible. The numbers below stay as they were fixed.
 
 I found **no** measured pull for a small rover sunk to its axles. This is the gap that the first beach test must close.
 

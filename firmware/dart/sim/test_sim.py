@@ -131,7 +131,7 @@ class SimTest(unittest.TestCase):
         s = self.get_status()
         for k in STATUS_FIELDS:
             self.assertIn(k, s)
-        self.assertTrue(s["fw"].startswith("kedge-dart-v4"))
+        self.assertTrue(s["fw"].startswith("kedge-dart-v5"))
         self.assertEqual(s["phase"], "IDLE")
         self.assertIsNone(s["fault"])
         self.assertEqual(s["seq"], "idle")
@@ -560,6 +560,22 @@ class SimTest(unittest.TestCase):
         finally:
             self.sim_set(bus_stuck=0)
         self.wait_for(lambda s: s["ina_ok"] and s["imu_ok"], 5.0, "both sensors back", poll=0.2)
+
+    def test_190_v51_a_step_stops_when_nothing_is_heard(self):
+        self.get("/stop"); self.sim_set(kick_pos=0, deploy_pos=0, pose=0, ground=1e9)
+        self.assertEqual(self.get("/auto")[0], 200)
+        for _ in range(10):
+            time.sleep(0.4)
+            self.assertIsNone(self.get_status()["link_stopped"])
+        time.sleep(4.0)                                   # nobody asks
+        s = self.get_status()
+        self.assertEqual(s["seq"], "aborted", s)
+        self.assertIn(s["link_stopped"], ("deploy + drills", "drills finishing"))
+        self.assertTrue(all(v == 0 for v in s["motors"].values()), s)
+        self.assertEqual(self.get("/release")[0], 200)     # goes on only when asked
+        self.wait_for(lambda s: s["seq"] == "released", 60, "released")
+        self.assertIsNone(self.get_status()["link_stopped"])
+        self.sim_set(ground=-1)
 
     def test_19_arms_on_stops(self):
         """arms_on_stops: null after a restart or a hand move, true after a clean anchor, false once the arms are folded."""

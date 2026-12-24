@@ -4,6 +4,8 @@
 
 **Nothing has been measured, so this abstract is a plan.** It has no word that sounds like a result. Hand it in like this only where a plan is welcome.
 
+**Note on one fact, for the students.** The frame says "A thrown plough of 250 g held 75 N". In [the paper](https://doi.org/10.1109/ICRA55743.2025.11128100) the plough is made for throwing, but this number came from pulls: it was dragged 60 cm through dry beach sand, then pulled on for up to 60 cm more, and the highest force counts. Say it in your own words. More: [OTHERS_WORK](../../../report/OTHERS_WORK.md).
+
 ---
 
 **Title:** Does a thread help? A plan to pull a printed screw and a plain stick level out of garden soil
@@ -24,7 +26,7 @@ The question, the number of rounds and our guess are fixed before the first pull
 
 ## After the test, and only then
 
-Fill the gaps from the page ENTER_PULLS.html or from `results.py`, never from memory. **No gap may be filled with a calculated or invented number.** Under 5 rounds: do not hand in a result. Change "will be" to what was really done, take "A plan to" out of the title, and put this in place of the last paragraph:
+Fill the gaps from the page ENTER_PULLS.html or from `results.py`, never from memory. **No gap may be filled with a calculated or invented number.** Before all 12 rounds are pulled, or with fewer than 8 whole, there is no answer yet (the rule of the garden sheet): hand in the plan. Change "will be" to what was really done, take "A plan to" out of the title, and put this in place of the last paragraph:
 
 > The middle pull was [STICK, kg] for the stick and [SCREW, kg] for the screw. Round by round, the screw held [RATIO] times as much (97 % range [LOW] to [HIGH], [NUMBER] rounds). [NUMBER] rounds reached the stop limit and are not in this ratio. Our sum had said 1.00 (0.63 to 1.15). Pulled straight up, the screw held more in [NUMBER] of [NUMBER] rounds. [CHOOSE ONE: "This is a clear difference." / "This is no clear difference, which does not prove that both are equal."] The test covers one garden, one day and one size. It gives no number for a complete anchor.
 

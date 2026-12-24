@@ -372,7 +372,7 @@ static std::priority_queue<Act, std::vector<Act>, ActCmp> ACTS; static long ACTS
 static int apiPhase() {                                // API.md "Phases" table, first match wins
   if (K.fault) return P_FAULT;
   if (K.seq >= R_DRILL && K.seq <= R_KICK) return P_RELEASING;
-  if (K.seq >= RT_LEG_OUT && K.seq <= D_AFTER) return P_ANCHORING;
+  if ((K.seq >= RT_LEG_OUT && K.seq <= D_AFTER) || (K.seq >= D_LEG_OUT && K.seq <= D_LEG_BACK)) return P_ANCHORING;
   if (K.flight.flying()) return P_FLIGHT;
   if (K.seq == DONE) return P_ANCHORED;
   bool motor = false; for (int m = 0; m < NMOT; m++) if (K.dir[m]) motor = true;
@@ -929,7 +929,7 @@ static void scriptStep() {
 // ------------------------------------------------------------------------------------------------------- episode
 static void randomPlant(bool nominal) {
   P = Plant();
-  P.vbat = (float)(nominal ? R.r(6.6, 8.4) : R.r(6.2, 8.4));
+  P.vbat = (float)(nominal ? R.r(7.0, 8.4) : R.r(6.2, 8.4));   // v5.0: arming needs 7.0 V
   P.rint = (float)R.r(0.05, 0.2);
   P.noise = (float)R.r(0, 15);
   P.readFail = nominal ? (R.p(0.5) ? 0 : R.r(0, 0.01)) : (R.p(0.4) ? 0 : R.r(0, 0.05));

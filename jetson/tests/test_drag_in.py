@@ -230,3 +230,12 @@ def test_stop_ends_it_with_one_stop(make):
     time.sleep(0.3)
     cmds = [c["cmd"] for c in r.mb.received]
     assert r.mb.state == "IDLE" and "creep" not in cmds[cmds.index("stop"):]
+
+
+def test_no_wind_in_with_the_leg_out_first(make):
+    """Dart 5.0 with the switch on: the rope stays loose while the drills go in."""
+    r = make(loose_m=0.2)
+    r.md.leg_front = True
+    m = r.run(90)
+    assert m.state == "DONE", (m.error, r.answers[-3:])
+    assert not [s for s in r.sent if s[3] and s[2] == "ANCHOR"]

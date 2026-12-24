@@ -550,7 +550,7 @@ const QUESTIONS = [
     q: 'A university plough held 75 newtons in dry sand. Why do you not use theirs?',
     nudge: 'Say first where they are better. Then: what does a plough have to do before it holds?',
     pts: ['In dry sand you should use theirs. 75 N measured against 6 N calculated.',
-      'A plough has to be dragged first, about 60 cm. Ours is meant to go straight down.',
+      'They dragged that plough 60 cm first, it was not thrown. Ours is meant to go straight down.',
       'Ours is meant to let go on command, by turning the drills back.',
       'In moist, firm soil nobody has compared the two, as far as we know.',
       'The fair test: same weight, same soil, same day. Each one gets its best pull, dragged up to 120 cm. If the plough wins in settled garden soil, we use a plough.'],
@@ -680,7 +680,7 @@ const QUESTIONS = [
     q: 'Are you the first to do this?',
     nudge: 'One word first. Then name the work that comes closest.',
     pts: ['No.',
-      'In 2025 a university team with NASA showed a rover that throws an anchor and pulls itself along. They measured it.',
+      'In 2025 a university team with NASA showed a rover that throws an anchor and pulls itself up a slope. They built and tested it.',
       'An older patent application describes a thrown anchor that turns upright and drills in.',
       'Ours puts things together: it screws in, screws out again, and one motor does all the work on the rover.',
       'We searched the web. That is not a professional search.'],
@@ -1503,6 +1503,7 @@ function askPage(q) {
       h('h2', 'Then they ask: ' + q.f[0]), h('p', 'Say your answer out loud again.'), h('button.b', { onclick: e => { follow.hidden = false; e.target.hidden = true; } }, 'Check my answer'), follow,
       h('div.trap', h('b', 'The trap. '), q.trap),
       h('p.quiet', typeof q.read === 'number' ? `To read again: part ${q.read} of the study guide.` : `To read again: ${q.read}.`),
+      /university/.test(q.q + q.pts) ? h('p.quiet', 'The university team of 2025: ', h('a', { href: 'https://doi.org/10.1109/ICRA55743.2025.11128100', rel: 'noopener', style: 'display:inline-block;padding:13px 0' }, 'their paper, ICRA 2025, pages 13443 to 13449'), '.') : null,
       h('h2', 'When should it come back?'), chips, next].filter(Boolean);
   };
   const left = h('div.stack', h('p.who', q.who), h('h1', q.q), nudge, tools, own, open);

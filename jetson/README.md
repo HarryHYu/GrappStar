@@ -337,7 +337,7 @@ python3 -m grappstar dart release           # release sequence
 python3 -m grappstar dart flightlog         # download the last flight log
 ```
 
-Dart keys (firmware v4.9): `1` pods down, `!` pods up, `2` righting leg out (over the nose), `@` leg back (fold), `3` drills in,
+Dart keys (firmware v5.1): `1` pods down, `!` pods up, `2` righting leg out (over the nose), `@` leg back (fold), `3` drills in,
 `#` drills out. Quote the symbols in the shell, e.g. `dart key '!' --hold 1.0`. `4` and `$` do nothing: `no foot on this dart`.
 
 ### Tell the Jetson how the IMU sits in the dart
@@ -547,7 +547,8 @@ What is on the page (layout may differ a little from this list):
   tells you how far to turn and drive the rover so that the target sits there. A typed distance is measured from the ground under the
   front of the rail; a tapped target gets the camera offset by itself. After the first shots measure the real landing distance with
   a tape and enter it under **Landing distance m, measured**: from then on that number counts.
-- **Tow limit** at the dart (1 to 50 N).
+- **Tow limit** at the dart: 4 kg (40 N) at most, the same as the hand pull. More (50 N) only after the drills are proven:
+  `serve --drills-proven "DAY KG"`, off as delivered.
 - **Tipping pull, measured**: the pull that just lifts the rover's rear wheels (tipping test, section 9). The line never pulls with more
   than two thirds of it. While it is 0 (not tested), 15 N is the most, and the page says that the tipping test is missing.
 - **Wind the line in gently while the dart drills in** (on by default): while the dart reports that it is drilling, the base takes in the

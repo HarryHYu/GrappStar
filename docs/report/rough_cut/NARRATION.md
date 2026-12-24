@@ -23,7 +23,7 @@ These seconds are for the rough films. With your clips in it a film can get long
 | 0:30.3 | 17 words | Drawn: two batteries, a small computer, four motors. They are not in the plastic dart. | What should go inside, and why? | computer animation |
 | 0:38.3 | 26 words | It may land on its back. The leg should turn it over. In the clip a hand moves it, no motor runs. | What does your hand show here, and what not? | your shot B |
 | 0:50.3 | 17 words | Drawn: springs should throw the dart, a winch should wind in the rope. Nothing was fired. | How should it work? | computer animation |
-| 0:58.3 | 17 words | Printed: only the parts in the clip, filmed on [day]. The rest is a drawing. | Which part is it, and what should it do? | your shot C |
+| 0:58.3 | 17 words | Printed so far: the dart and these test pieces, filmed on [day]. The launcher is a drawing. | Which piece is it, and what will it tell you? | your shot C |
 | 1:09.3 | 17 words | Push: 150 g. By the sums the dart itself has only 26 g, about 50 g with its leg out in front. | What do you want to know here? | your shot D |
 | 1:17.3 | 17 words | The same drill in a fresh spot. Changed: [what is different]. | What did you change, and why? | your shot E |
 | 1:25.3 | 14 words | Measured on [day]: [number] mm with the small push, [number] mm the second way. | What does the difference tell you? | text on the screen |

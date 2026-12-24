@@ -162,8 +162,8 @@ def test_recover_button_and_offer():
     assert re.search(r'pick\(base, "seated"\) === false', JS) and re.search(r'ph === "COCKED"', JS)   # dart out or drawn
 
 
-def test_tow_limit_max_50():
-    """D51: the tow limit is the tension at the dart, capped at 50 N (the firmware refuses more)."""
+def test_tow_limit_is_4_kg():
+    """One limit at the dart while the drills are in the ground: 4 kg (40 N)."""
     m = re.search(r'<label>([^<]*)<input[^>]*data-key="tow_limit_n"[^>]*>', HTML)
-    assert m and "50" in m.group(1)
-    assert 'max="50"' in m.group(0)
+    assert m and "40 N" in m.group(1) and "4 kg" in m.group(1)
+    assert 'max="40"' in m.group(0)

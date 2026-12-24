@@ -34,7 +34,7 @@ CHANGE, CHANGED = "docs/report/WHAT_WOULD_CHANGE_THE_ANSWER.md", "docs/report/wh
 
 FACTS = [
     # name, value(s), unit, places
-    ("Stop: plastic (PLA) dart", (4,), "kg", [(T2, rf"\*\*Its limit is {X} kg\.\*\*"), (T2P, rf"{X} kg on PLA"), (KIT, rf"PLA dart: never over {X} kg"), (DP, rf"the stop is {X} kg, on a PLA frame and on the black one"), (WORDS, rf"PLA dart: never over {X} kg"), (REP, rf"\(PLA\) may be pulled with {X} kg, about 39 N")]),
+    ("Stop: plastic (PLA) dart", (4,), "kg", [(T2, rf"\*\*Its limit is {X} kg\.\*\*"), (T2P, rf"{X} kg on PLA"), (KIT, rf"PLA dart: never over {X} kg"), (DP, rf"the stop is {X} kg, on a PLA frame and on the black one"), (WORDS, rf"PLA dart: never over {X} kg"), (REP, rf"\(PLA\) may be pulled with {X} kg \(40 N\)")]),
     ("Stop: strong black dart, drills in the ground", (4,), "kg", [(T2, rf"{X} kg on the strong dart"), (T2P, rf"{X} kg on the strong dart"), (KIT, rf"Strong dart: never over {X} kg"), (DP, rf"the scale reaches \*\*{X} kg"), (WORDS, rf"Strong black dart: never over {X} kg"), ("kedge/round37.py", rf"With the drills in the ground the stop is {X} kg"), (N + "faster_print/black/BLACK_CARD.pdf", rf"Drills in the ground: {X} kg"), ("kedge/round11/first_pull/FIRST_REAL_PULL.pdf", rf"Never more than {X} kg")]),
     ("Stick on the dart's back: one drill holds alone, tip sideways over", (1,), "cm", [(T2, rf"tip more than {X} cm to the side"), (T2P, rf"tip more than {X} cm to the side"), (DP, rf"\*\*Over {X} cm: only one drill holds"), (WORDS, rf"over {X} cm to the side"), ("kedge/round11/ONE_DRILL_ALONE.md", rf"\*\*Limit: {X} cm"), ("kedge/round11/first_pull/FIRST_REAL_PULL.pdf", rf"Tip more than {X} cm to the side")]),
     ("Stop while the dart's arms are not down on their stops", (0.5,), "kg", [(T1, r"nobody pulls harder than (half a) kilo"), (T2, r"anybody pulls harder than (half a) kilo"), (KIT, r"anybody pulls harder than (half a) kilo"), (WORDS, r"anybody pulls harder than (half a) kilo"), (DP, rf"do not pull harder than {X} kg")]),
@@ -88,7 +88,7 @@ FACTS = [
     ("Stop: thick stick in a screw hole", (15,), "kg", [(FORM, r"in a screw hole \((\d+) kg\)"), (N + "anchor_tests/results/core.js", r'"stick in screw hole": (\d+)')]),
     ("Morning with the two pulls in a screw hole, and short afternoon together", (58,), "pulls", [(NO, r"the garden pull test, (\d+) pulls"), (NO, r"the (\d+) pulls carry the story"), (D + "THREE_DOORS.pdf", r"up to (\d+) pulls")]),
     ("Pulls with the dart and with the plough in each soil", (10,), "", [(T2, r"\*\*Main row:\*\* (\d+) pulls"), (DP, r"Repeat (\d+) times in new spots"), (WORDS, r"(\d+) pulls with each in every soil"), (REP, r"up to 120 cm \| (\d+) \|")]),
-    ("Sand test, short, morning 1: rounds, pulls", (6, 18), "", [(SAND, r"Page one: (\d+) pulls"), (SAND, r"(\d+) rounds of 3 = (\d+)")]),
+    ("Sand test, short, morning 1: rounds, pulls", (8, 6, 6), "", [(SAND, r"Page one: (\d+) pulls"), (SAND, r"(\d+) rounds of 1 = (\d+)")]),
 
     ("Garden plate at 15 % inside: hours, weight", (4.0, 132), "h, g", [(GT, rf"that is \*\*{X} hours and {X} g\*\*\. The stop"), (GP, rf"that is {X} hours and {X} g\. The stop"), (MORN, rf"{X} hours, {X} g\. You need only")]),
     ("Plate of the one scoop: hours, weight", (4.4, 118), "h, g", [(ONEP, rf"middle_scoop_sharp_PLA\.3mf, {X} hours, {X} g"), (SAND, rf"middle_scoop_sharp_PLA\.3mf`, {X} hours, \*\*{X} g"), (ONE, rf"scoop_edge/EDGE\.md\), {X} hours, {X} g"), (HALF, rf"middle_scoop_sharp_PLA\.3mf` \(folder scoop_edge\), {X} h, {X} g"), (NO, rf"middle_scoop_sharp_PLA\.3mf` \(folder scoop_edge\), {X} h, {X} g")]),
@@ -141,7 +141,7 @@ OPEN = [
 ORDER = [
     ("One free hour", "1. the drill test by hand, 20 minutes (`BITE_TEST.pdf`). 2. the rod on the same spot, 30 minutes (`NAIL_TEST.pdf`): it says why. 3. start the garden plate and the soil jar, 10 minutes"),
     ("One free afternoon", "1. the drill test, if it is not done. 2. garden test, rounds 1 to 6: thick stick, long screw, middle stick, 18 pulls. Rounds 7 to 12 on the next free afternoon. In summer do it in the early morning instead"),
-    ("One free day", "1. drill test and rod in both grounds. 2. garden test, rounds 1 to 6, early in the morning. Rounds 7 to 12 the next day, 16 to 25 later: tired arms spoil them. 3. only with dry sand in reach: the short sand test, 18 pulls, about 3.5 hours, so on its own day. Without sand: plate and ploughs in a bed dug that day"),
+    ("One free day", "1. drill test and rod in both grounds. 2. garden test, rounds 1 to 6, early in the morning. Rounds 7 to 12 the next day, 16 to 25 later: tired arms spoil them. 3. only with dry sand in reach: the short sand test, 8 pulls, about 3 hours, so on its own day. Without sand: plate and ploughs in a bed dug that day"),
 ]
 
 

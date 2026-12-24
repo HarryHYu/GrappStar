@@ -74,8 +74,8 @@ def test_act_set_range_and_drag_in():
     assert not a.act_set("drag_n", 0.3)["ok"]            # gone with the payout brake
 
 
-def test_act_set_caps_tensions_at_50_n():
-    """Tow cap at the dart 50 N (the firmware refuses more)."""
+def test_act_set_caps_tensions_at_4_kg():
+    """One limit at the dart, 4 kg (40 N); 50 N only with the drills proven."""
     class Cfg:
         class mission:
             tow_limit_n = 40.0
@@ -83,10 +83,12 @@ def test_act_set_caps_tensions_at_50_n():
     a.cfg = Cfg()
     a.target = None
     a._busy = lambda: False
-    assert a.act_set("tow_limit_n", 50)["ok"] and a.cfg.mission.tow_limit_n == 50.0
-    r = a.act_set("tow_limit_n", 51)
-    assert not r["ok"] and "1 to 50" in r["msg"]
-    assert not a.act_set("check_n", 55)["ok"]
+    assert a.act_set("tow_limit_n", 40)["ok"] and a.cfg.mission.tow_limit_n == 40.0
+    r = a.act_set("tow_limit_n", 41)
+    assert not r["ok"] and "1 to 40" in r["msg"] and "4 kg (40 N)" in r["msg"]
+    assert not a.act_set("check_n", 45)["ok"]
+    a.cfg.mission.drills_proven = "2027-01-10 5.5"
+    assert a.act_set("tow_limit_n", 50)["ok"] and not a.act_set("tow_limit_n", 51)["ok"]
 
 
 def test_an_old_launcher_program_is_named_on_the_page():

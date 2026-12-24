@@ -23,6 +23,7 @@
 // Safety (trip, stall, deadman timers, sequences, flight detection) and all I2C (except the z scan) run in their own FreeRTOS task every
 // 5 ms under a task watchdog, so a slow web client or a stuck Serial port cannot stop the motors from being stopped.
 // Wireless upload: Arduino IDE > Port > network port "kedge" while joined to KEDGE.
+#include <Preferences.h>
 #include <Wire.h>
 #include <WiFi.h>
 #include <WebServer.h>
@@ -70,6 +71,16 @@ float quat[4] = {1, 0, 0, 0}, accV[3] = {0, 0, 9.81f};
 uint32_t lastImuMs = 0, lastImuRetry = 0, imuNow = 0;   // imuNow: the tick's time, used for every IMU event
 WebServer web(80);
 kedge::Kedge K;
+// v5.0: kept over a restart. The drill motors' rest in flash (also over a pulled plug: it then starts where it was); "launch seen"
+// in RTC memory, which keeps through a short restart only, so a check word says whether it can be believed
+#ifndef RTC_NOINIT_ATTR
+#define RTC_NOINIT_ATTR
+#endif
+RTC_NOINIT_ATTR uint32_t flightNote;
+const uint32_t FLIGHT_NOTE = 0x464C5947;
+Preferences prefs;
+void hwSaveRest(uint32_t ms) { prefs.putUInt("rest", ms); }
+void hwNoteFlight(bool flying) { flightNote = flying ? FLIGHT_NOTE : 0; }
 volatile float railCache = -1;
 volatile bool linkLostFlag = false;
 volatile uint32_t loopBeat = 0; volatile bool otaActive = false;   // web loop heartbeat (watched by the safety task)
@@ -209,7 +220,7 @@ const char* handleKey(char c, uint32_t runMs) {
               xSemaphoreTake(mtx, portMAX_DELAY); K.peakMa = 0; xSemaphoreGive(mtx); return nullptr;
     case 'b': say(K.imuOk ? "roll " + String(roll, 1) + "  pitch " + String(pitch, 1) + "  |a| " + String(K.accG, 2) + " g" : String("BNO085 not found or silent")); return nullptr;
     case 'z': xSemaphoreTake(mtx, portMAX_DELAY); K.stop(millis()); xSemaphoreGive(mtx); scanI2C(); return nullptr;   // motors stopped first
-    case 'p': { char b[1400]; xSemaphoreTake(mtx, portMAX_DELAY); K.status(b, sizeof b, roll, pitch, millis(), railCache, resetName); xSemaphoreGive(mtx); say(b); return nullptr; }
+    case 'p': { char b[1600]; xSemaphoreTake(mtx, portMAX_DELAY); K.status(b, sizeof b, roll, pitch, millis(), railCache, resetName); xSemaphoreGive(mtx); say(b); return nullptr; }
     case 'f': { xSemaphoreTake(mtx, portMAX_DELAY); int n = K.log.count; bool fr = K.log.frozen; uint32_t tl = K.flight.tLaunch, td = K.flight.tLand; bool la = K.flight.launched, ld = K.landed; xSemaphoreGive(mtx);
                 say("flight log: " + String(n) + " samples, " + (fr ? "frozen" : "live") + (la ? ", launch " + String(tl) + " ms" : String("")) + (ld ? ", landed " + String(td) + " ms" : String("")) + ". Full log: GET /flightlog");
                 return nullptr; }
@@ -301,13 +312,18 @@ for(const [v,n] of [['1','video on'],['0','video off']]){const x=document.create
 let heard=Date.now(),polling=0,last='';   // no answer for 2 s: say so, never show old lines as if they were live
 setInterval(()=>{const q=(Date.now()-heard)/1000;if(q>2)S.textContent=`NO ANSWER for ${q.toFixed(0)} s: is this device still on the WiFi KEDGE? The lines below are OLD.\n`+last;
 if(polling)return;polling=1;const ac=new AbortController();const to=setTimeout(()=>ac.abort(),1500);
-fetch('/status',{signal:ac.signal}).then(r=>r.json()).then(j=>{heard=Date.now();S.textContent=last=`${j.phase}${j.fault?' '+j.fault:''}   ${j.seq}${j.moving?'   ANCHOR MOVING':''}\nrail ${j.rail_V} V  ${j.current_mA} mA (peak ${j.peak_mA})  roll ${j.roll}  pitch ${j.pitch}  ${j.accel_g} g\nINA219 ${j.ina_ok?'ok':'MISSING'}  BNO085 ${j.imu_ok?'ok':'MISSING'}  ${j.armed?'ARMED':''}\nbattery ${j.batt} ${j.batt_V} V  ${j.orient} (tilt ${j.tilt_deg})${j.phase==='ANCHORED'?'\n'+({in:'ARMS DOWN, NOT PULLED YET (looks in)',not_sure:'NOT SURE it is in the ground: '+j.ground_why,not_in:'NOT IN the ground: '+j.ground_why}[j.ground]||'ground not known')+'\narms '+(j.arms_on_stops?'on their stops':'NOT on their stops, or not known: pull gently'):''}  video ${j.video?'on':'off'}${j.warnings.length?'\nWARNING '+j.warnings.join(', '):''}\nlast: ${j.event}`}).catch(()=>{}).finally(()=>{clearTimeout(to);polling=0})},400);
+fetch('/status',{signal:ac.signal}).then(r=>r.json()).then(j=>{heard=Date.now();S.textContent=last=`${j.phase}${j.fault?' '+j.fault:''}   ${j.seq}${j.leg_front?'\ndrills: LEG OUT IN FRONT first':'\ndrills: leg folded (as before)'}${j.rest_s?'\nDRILL MOTORS RESTING: '+j.rest_s+' s':''}${j.link_stopped?'\nSTOPPED, heard nothing for 3 s, in: '+j.link_stopped+'. Press AUTO or RELEASE to go on.':''}${j.restarted_in_flight?'\nRESTARTED IN FLIGHT: look, then STOP, RELEASE, AUTO':''}${j.moving?'   ANCHOR MOVING':''}\nrail ${j.rail_V} V  ${j.current_mA} mA (peak ${j.peak_mA})  roll ${j.roll}  pitch ${j.pitch}  ${j.accel_g} g\nINA219 ${j.ina_ok?'ok':'MISSING'}  BNO085 ${j.imu_ok?'ok':'MISSING'}  ${j.armed?'ARMED':''}\nbattery ${j.batt} ${j.batt_V} V  ${j.orient} (tilt ${j.tilt_deg})${j.phase==='ANCHORED'?'\n'+({in:'ARMS DOWN, NOT PULLED YET (looks in)',not_sure:'NOT SURE it is in the ground: '+j.ground_why,not_in:'NOT IN the ground: '+j.ground_why}[j.ground]||'ground not known')+'\narms '+(j.arms_on_stops?'on their stops':'NOT on their stops, or not known: pull gently'):''}  video ${j.video?'on':'off'}${j.warnings.length?'\nWARNING '+j.warnings.join(', '):''}\nlast: ${j.event}`}).catch(()=>{}).finally(()=>{clearTimeout(to);polling=0})},400);
 </script></body></html>)HTML";
 
 void sendResult(const char* why) {
   if (why) { String head = String("refused: ") + why + "\n"; web.send(409, "text/plain", reply.startsWith(head) ? reply : head + reply); }   // the refusal once
   else web.send(200, "text/plain", reply);
 }
+
+// v5.1: every WiFi request says "somebody is there"; a request that STARTS a step makes the step depend on that
+static void hear() { xSemaphoreTake(mtx, portMAX_DELAY); K.heard(millis()); xSemaphoreGive(mtx); }
+static bool stepRunning() { xSemaphoreTake(mtx, portMAX_DELAY); bool r = K.seqRunning(); xSemaphoreGive(mtx); return r; }
+static void watchIfNew(bool before) { xSemaphoreTake(mtx, portMAX_DELAY); if (!before) K.watchLink(millis()); xSemaphoreGive(mtx); }
 
 void handleFlightlog() {                               // streamed from a snapshot so the tick task is held for microseconds only
   // while sending (about 0.3 s, longer on a weak link) the server cannot take /stop, so refuse while anything moves
@@ -344,7 +360,8 @@ void setup() {
   for (int m = 0; m < kedge::NMOT; m++) { pwmAttach(PINS[m].gpioA, 2 * m); pwmAttach(PINS[m].gpioB, 2 * m + 1); hwSetMotor(m, 0, 0); }
   pinMode(kedge::PIN_VIDEO_GPIO, OUTPUT); hwVideo(true);   // video on (does nothing when the optional switch is not fitted)
   mtx = xSemaphoreCreateMutex();
-  K.io = {hwSetMotor, hwCurrent, hwRail, hwLog, hwVideo};
+  prefs.begin("kedge", false);
+  K.io = {hwSetMotor, hwCurrent, hwRail, hwLog, hwVideo, hwSaveRest, hwNoteFlight};
   int rf = resetFault();
   Serial.begin(115200);
 #if ARDUINO_USB_CDC_ON_BOOT
@@ -361,13 +378,14 @@ void setup() {
   if (bnoPresent) { sh2_setSensorCallback(imuEvent, nullptr); enableImuReports(); }
   else Serial.println("BNO085 not found: no attitude, no flight log, arming refused");
   K.imuOk = bnoPresent; lastImuMs = millis();
-  K.boot(rf, millis(), esp_reset_reason() == ESP_RST_POWERON);   // only a power-on means "legs stowed"
+  bool wasFlying = esp_reset_reason() != ESP_RST_POWERON && flightNote == FLIGHT_NOTE;
+  K.boot(rf, millis(), esp_reset_reason() == ESP_RST_POWERON, wasFlying, prefs.getUInt("rest", 0));   // only a power-on means "legs stowed"
   Serial.printf("reset reason: %s\n", resetName);
   WiFi.mode(WIFI_AP);
   WiFi.softAP("KEDGE", "grappstar");
   WiFi.onEvent([](WiFiEvent_t, WiFiEventInfo_t) { linkLostFlag = true; }, ARDUINO_EVENT_WIFI_AP_STADISCONNECTED);
-  web.on("/", []() { web.send_P(200, "text/html", PAGE); });
-  web.on("/key", []() {
+  web.on("/", []() { hear(); web.send_P(200, "text/html", PAGE); });
+  web.on("/key", []() { hear();
     reply = "";
     String c = web.arg("c"); long ms = web.hasArg("ms") ? web.arg("ms").toInt() : K.tu.wifiDeadmanMs;
     // each open page numbers its requests (n) and has its own id (p); a run key sent before that page's STOP is dropped.
@@ -388,36 +406,46 @@ void setup() {
     if ((c == " " || c == "s") && web.arg("keep") == "1") {   // key release on the page: stop manual motors only
       xSemaphoreTake(mtx, portMAX_DELAY); K.keyRelease(millis()); xSemaphoreGive(mtx); drainLog(); sendResult(nullptr); return;
     }
-    sendResult(handleKey(c[0], (uint32_t)ms));
+    bool before = stepRunning(); const char* why = handleKey(c[0], (uint32_t)ms);
+    if (!why && (c == "a" || c == "r")) watchIfNew(before);
+    sendResult(why);
   });
-  web.on("/stop", []() {
+  web.on("/stop", []() { hear();
     reply = "";
     if (web.hasArg("disarm") && web.arg("disarm") == "0") { xSemaphoreTake(mtx, portMAX_DELAY); K.stop(millis(), false); xSemaphoreGive(mtx); drainLog(); sendResult(nullptr); }
     else sendResult(handleKey(' ', 0));
   });
-  web.on("/auto", []() {
+  web.on("/auto", []() { hear();
     reply = "";
     if (web.arg("force") == "1") {                     // try even when the IMU says the dart is not upright
+      bool before = stepRunning();
       xSemaphoreTake(mtx, portMAX_DELAY); const char* why = K.startAuto(millis(), true); xSemaphoreGive(mtx);
+      if (!why) watchIfNew(before);
       drainLog(); sendResult(why); return;
     }
-    sendResult(handleKey('a', 0));
+    bool before = stepRunning(); const char* why = handleKey('a', 0);
+    if (!why) watchIfNew(before);
+    sendResult(why);
   });
-  web.on("/video", []() {                              // optional camera + VTX power switch on D10: on=1 / on=0
+  web.on("/video", []() { hear();                              // optional camera + VTX power switch on D10: on=1 / on=0
     reply = ""; if (!web.hasArg("on")) { web.send(400, "text/plain", "missing on\n"); return; }
     bool on = web.arg("on") != "0";
     xSemaphoreTake(mtx, portMAX_DELAY); K.setVideo(on, "by request"); xSemaphoreGive(mtx);
     drainLog(); sendResult(nullptr);
   });
-  web.on("/release", []() { reply = ""; sendResult(handleKey('r', 0)); });
-  web.on("/arm", []() {
+  web.on("/release", []() { hear();
+    reply = ""; bool before = stepRunning(); const char* why = handleKey('r', 0);
+    if (!why) watchIfNew(before);
+    sendResult(why);
+  });
+  web.on("/arm", []() { hear();
     reply = ""; bool on = !web.hasArg("on") || web.arg("on") != "0"; bool withAuto = !web.hasArg("auto") || web.arg("auto") != "0";
     xSemaphoreTake(mtx, portMAX_DELAY); const char* why = K.arm(on, withAuto, millis()); xSemaphoreGive(mtx);
     drainLog(); sendResult(why);
   });
-  web.on("/status", []() { char b[1400]; xSemaphoreTake(mtx, portMAX_DELAY); K.status(b, sizeof b, roll, pitch, millis(), railCache, resetName); xSemaphoreGive(mtx); web.send(200, "application/json", b); });
-  web.on("/flightlog", handleFlightlog);
-  web.onNotFound([]() { web.send(404, "text/plain", "not found\n"); });
+  web.on("/status", []() { hear(); char b[1600]; xSemaphoreTake(mtx, portMAX_DELAY); K.status(b, sizeof b, roll, pitch, millis(), railCache, resetName); xSemaphoreGive(mtx); web.send(200, "application/json", b); });
+  web.on("/flightlog", []() { hear(); handleFlightlog(); });
+  web.onNotFound([]() { hear(); web.send(404, "text/plain", "not found\n"); });
   web.begin();
   ArduinoOTA.setHostname("kedge");
   ArduinoOTA.onStart([]() { otaActive = true; xSemaphoreTake(mtx, portMAX_DELAY); K.stop(millis()); xSemaphoreGive(mtx); });   // abort any sequence and disarm

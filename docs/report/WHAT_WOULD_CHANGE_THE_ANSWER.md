@@ -54,6 +54,7 @@ So one good result is enough to change our answer: the report's first page would
 - **The pass marks are ours.** A result just above or just below one says little.
 - **One garden and one sandbox are one place.** A screw that passes in your garden is an answer for your garden, not for every garden.
 - **Our guess for turning wheels may be too kind.** Numbers that other people found suggest about 3 kg for this cart, not 1.7. So do not be surprised if A is not good.
+- **A cart with locked wheels does not decide anything here.** But how hard locked wheels drag stands behind the 58. Three laboratories measured 0.5 to 0.97 of the weight for one wheel. If a rover sunk to its axles drags no more than that, 46 of 100 places end with none. If it drags as much as we guess for our cart, 58, with our guess of this morning 64 ([sum](../next_version/which_ground/locked_from_half.txt)).
 - The drill test of our thrown anchor is not here: it does not change any of these numbers.
 
 The numbers come from the sum behind the answer (`docs/next_version/which_way`): `python3 docs/report/what_would_change.py`.

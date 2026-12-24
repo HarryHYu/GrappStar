@@ -1,4 +1,4 @@
-# KEDGE dart bench test (firmware v4.9, dart v37)
+# KEDGE dart bench test (firmware v5.1, dart v37)
 
 Goal: every motor turns the right way and stops on its own, both sensors work, the current limits are real numbers, the
 dart rights itself from its back and its sides, and one full anchor and release runs on soil. About 1 hour.
@@ -18,10 +18,10 @@ Monitor, **115200 baud**, "No line ending". Type a letter and press Enter.
 
 | Check | Do | Good (bare board) | If not |
 |---|---|---|---|
-| Is it alive, and which version? | type `h` | two lines of keys, the first starting `KEDGE v4.9 (v37) ready.` | silent: other port, 115200, tap the tiny R button. An older number: flash again |
+| Is it alive, and which version? | type `h` | two lines of keys, the first starting `KEDGE v5.1 (v37) ready.` | silent: other port, 115200, tap the tiny R button. An older number: flash again |
 | What does it feel? | type `z` | `0 device(s). Expect 0x40 ...`, then `stop` (it stops the motors before it looks) | a wired dart shows `0x40` and `0x4a` or `0x4b` |
 | Does it answer stop? | type `s` | `stop` | |
-| Does the page open? | phone: WiFi `KEDGE`, password `grappstar` ("no internet" is normal), open `http://192.168.4.1` | heading `KEDGE dart v4.9 (v37)`; `IDLE`, `INA219 MISSING`, `BNO085 MISSING` (`rail -1.00 V` and `battery unknown` are normal here) | antenna not clicked on; turn mobile data off |
+| Does the page open? | phone: WiFi `KEDGE`, password `grappstar` ("no internet" is normal), open `http://192.168.4.1` | heading `KEDGE dart v5.1 (v37)`; `IDLE`, `INA219 MISSING`, `BNO085 MISSING` (`rail -1.00 V` and `battery unknown` are normal here) | antenna not clicked on; turn mobile data off |
 | Does the phone's STOP arrive? | press **STOP** on the page | a **new** line `stop` comes in the Serial Monitor | |
 
 On a bare board the line `I2C bus stuck: recovered (9 clocks, Wire restart)` comes again every few seconds. That is right: it looks
@@ -320,7 +320,7 @@ The four-motor arrays are in the order {deploy, leg (the `KICK` channel), drills
 | `legStallMs` | how long the leg may push at its stall | 3000 |
 | `drillPairStallMa` | the drill pair stall itself (step 4.2); the deploy guard is 67 % of it (`drillGuardFrac`) | 700 |
 | `imuUpAxis`, `imuNoseAxis` | from step 7 (1 = x, 2 = y, 3 = z, minus for a minus axis) | 3, 0 (0 = nose not known: tilt check only) |
-| `battLowV`, `battCritV` | leave unless the BMS cuts out earlier than 6.4 V at rest | 6.8, 6.4 |
+| `battLowV`, `battCritV` | leave unless the BMS cuts out earlier than 6.6 V at rest | 6.8, 6.6 |
 
 The PC tests use a motor model with the old bench stall currents (pods and leg 185 mA, drills 700: `Plant` in
 `test/test_logic.cpp`, and the `kStall`, `dStall`, `drStall` ranges in `test/fuzz_logic.cpp`). If a stall you

@@ -312,10 +312,10 @@ ok:   impact landing on its back: auto on landing starts and rights it first (le
 ok:   ...righted and anchored (no foot)
 ok:   6.7 V at rest: battery low warning, /auto still runs
 ok:   6.3 V at rest: battery critical, /auto refused 'battery low'
-ok:   battery critical switches the video off
+ok:   a battery under 6.8 V switches the video off
 ok:   battery critical: /release still runs
 ok:   hysteresis: 6.45 V after critical stays critical (0.1 V)
-ok:   6.6 V after critical: low
+ok:   6.75 V after critical: low
 ok:   7.4 V: ok again
 ok:   a sag while a motor runs is not counted as the resting battery
 ok:   rail 0 V (plug out, USB only): batt none
@@ -396,7 +396,7 @@ ok:   after a pod roll from 30 deg the pods hold the tail up: not read as a slop
 ok:   after a pod roll from 90 deg the pods hold the tail up: not read as a slope, the drills go on until it is down (49 mm in)
 
 == v4.3 (dart v34): righting first, then pods + drills; no foot, no kick
-ok:   fw version kedge-dart-v4.9
+ok:   fw version kedge-dart-v5.1
 ok:   righting uses the study sim's policy numbers: belly down under 15 deg, 6 moves, flip until under 60 deg + 0.6 s, pods roll to under 10 deg
 ok:   belly up: /auto starts a leg flip (seq 'righting: leg out')
        1705 ms  righting 1: leg flip (tilt 175 deg)
@@ -510,7 +510,50 @@ ok:   in the ground, then it tilts under the pull: not sure any more
 ok:   tail up after a pod roll and nothing else wrong: not sure (it may be the slope)
 ok:   tail up after a pod roll and the drills stopped early: not in
 ok:   after a release: ground null again
+
+== v5.0: the leg out in front (switch, off by default)
+ok:   the switch is off as the program stands
+ok:   switch off: the leg never moves, the anchor of 4.9
+     level: leg back at a tail of 20.3 deg, auto: anchored, holding (worms self-lock)
+ok:   level: leg out once, never together with the drills, folded at the end
+ok:   ...back when the tail has sunk about 5 degrees, then drilled in: in
+ok:   the tail never sinks: leg back after 90 s, never 'in'
+ok:   a hole under the leg: back at once, goes on as before
+ok:   a stone under the leg (15 deg): it goes on
+ok:   a stone that would tip the dart (22 deg): leg back at once
+ok:   the swing is blocked half way: back, a warning, no fault
+ok:   the leg jams on the way back: a warning and not sure
+ok:   STOP in step 14: all off; the next /auto folds the leg first
+ok:   STOP in step 15: all off; the next /auto folds the leg first
+ok:   STOP in step 16: all off; the next /auto folds the leg first
+ok:   STOP in step 17: all off; the next /auto folds the leg first
+ok:   after a long try: /auto refused while the drill motors rest
+ok:   ...ten minutes later it starts again
+ok:   the rest survives a restart
+ok:   no rest stored: starts
+
+== v5.0: restarted in flight is only told
+ok:   after a restart in flight: told, not armed, nothing moves
+ok:   STOP keeps the note
+ok:   RELEASE clears it
+ok:   a normal start: false
+
+== v5.0: battery limits
+ok:   6.9 V: arming with auto refused (7.0)
+ok:   ...log-only arm allowed
+ok:   6.5 V: /auto refused, video off
+ok:   ...release runs
+
+== v5.1: a STOP must be able to reach a running step (the WiFi is away)
+     13 steps cut off, slowest stop 3005 ms after the last word
+ok:   link away in every step: motors off within 3 s of the last word, none later
+ok:   ...nothing moves by itself after it, and AUTO / RELEASE goes on when asked
+ok:   a step from the USB console or the landing runs on without WiFi
+ok:   asked every 0.4 s: no stop
+ok:   gaps of 2.9 s: no stop
+ok:   3 s of silence: stopped, and the status says in which step
+ok:   STOP clears the note
 longest event: "auto: anchored, but the tail is up (28 deg): drills not all in"
 ok:   every event line fits the sketch's queue (63 characters)
 
-430 checks, ALL PASS
+463 checks, ALL PASS

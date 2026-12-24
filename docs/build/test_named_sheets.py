@@ -1,4 +1,4 @@
-"""Every sheet that a paper of the student names must lie in one of his two zips or in docs/student.   python3 -m pytest -q docs/build/test_named_sheets.py
+"""Every sheet that a paper of the student names must lie in one of his zips or in docs/student.   python3 -m pytest -q docs/build/test_named_sheets.py
 
 It reads every PDF the student holds and looks up each name of a paper of this project, with or without .pdf, also "sheet Test cart" and T0 to T9. A sheet that he holds under another name
 counts as held. Fails? Three ways out: put the sheet into SHEETS of faster_print/print_these_next.py (needed on a test day), take the name out of the paper, or write it into NOT_IN_HAND with the reason."""
@@ -21,11 +21,11 @@ import make_student_set as MS  # noqa: E402
 PROJECT = "a later evening at the table with the computer beside it, the paper names its folder in the project"
 BLACK = "only with the black dart: its papers come with its print files"
 NOT_IN_HAND = {
-    "BENCH_TEST": PROJECT, "CALIBRATION": PROJECT, "ELECTRONICS_BUILD": PROJECT, "WIRING": PROJECT, "README": PROJECT, "EVENING_D": PROJECT, "PRESS_TEST": PROJECT, "2_motor": PROJECT,
+    "BENCH_TEST": PROJECT, "CALIBRATION": PROJECT, "ELECTRONICS_BUILD": PROJECT, "WIRING": PROJECT, "README": PROJECT, "PRESS_TEST": PROJECT, "2_motor": PROJECT,
     "HOW_TO_OPEN_AND_PRINT": "lies beside the launcher's print files, base/print_sets/ready",
     "BLACK_CARD": "for the evening when the black roll is dried, the paper names its folder",
     "KEDGE_v37_build_in_pictures": "only more about a step of the dart evening, the paper names its folder",
-    "KEDGE_round11_build_in_pictures": BLACK, "KEDGE_round11_what_is_in_each_file": BLACK, "HARNESS_CHECK": BLACK, "T3_righting": BLACK,
+    "KEDGE_round11_build_in_pictures": BLACK, "KEDGE_round11_what_is_in_each_file": BLACK, "HARNESS_CHECK": BLACK, "FIRST_TEN_SECONDS": BLACK, "T3_righting": BLACK,
     "ENTER_PULLS": "the phone page Garden pull test, its link is in the calendar page",
     "TEST_SHEET": "a later test, the short point of the small red screw; its first hour is the sheet Small_screw, which he holds",
     "WHICH_WAY": "why the scoop is tested, nothing to do in it", "START_HERE": "named only as a paper that was corrected",
@@ -46,7 +46,7 @@ def read(q):
 def hand():
     """{place: pages} of every PDF that the student holds"""
     o = {}
-    for z in ("First_week", "Print_these_next"):
+    for z in ("First_week", "Print_these_next", "Later"):
         with zipfile.ZipFile(os.path.join(ROOT, "docs/next_version/faster_print", z + ".zip")) as q:
             o.update({z + "/" + n.split("/", 1)[1]: read(io.BytesIO(q.read(n))) for n in q.namelist() if n.endswith(".pdf")})
     for d, _, fs in os.walk(os.path.join(ROOT, "docs/student")):
@@ -115,6 +115,6 @@ def test_it_finds_a_sheet_that_is_missing():
     assert "PREDICTIONS" in a and "WHICH_WAY" in a and any(n.startswith("T5_") for n in a) and not {"SAND_EVENING", "Test_cart"} & set(a) and ("SAND_DAY", 3) in b
 
 
-def test_no_sheet_lies_twice_in_the_big_zip():
-    p = [flat(" ".join(t)) for h, t in hand().items() if h.startswith("Print_these_next/")]
+def test_no_sheet_lies_twice_in_the_two_big_zips():
+    p = [flat(" ".join(t)) for h, t in hand().items() if h.startswith(("Print_these_next/", "Later/"))]
     assert len(p) == len(set(p))

@@ -6,6 +6,9 @@
 
 ![Two sticks on one cord](img/two_on_one_cord.png)
 
+![Two printed sticks in a row in the grass on one cord, a gloved hand pulls at a luggage scale](../../../docs/media/two_sticks.jpg)
+*Computer picture, not a photograph. Two sticks on one cord. Nobody has pulled yet.*
+
 1. Hammer **both** in, down to the ring, 25 cm apart, exactly in line with the pull. Only then tie.
 2. Cord round the back one, pull it straight, two turns round the front one, on to the scale. **The cord between them tight:** pushed with a finger in the middle it moves 1 cm at most. Why: [SLACK](SLACK.md).
 3. Pull level. **Stop at the number of one piece, 15 kg, also with two.** Above 5 kg an adult is there.

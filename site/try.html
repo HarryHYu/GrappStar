@@ -12,14 +12,14 @@
 <link rel="stylesheet" href="css/edges.css">
 <link rel="stylesheet" href="css/site.css">
 <noscript><style>.ask .tell,.ask .knobs,.ask .because,.toy .field,.toy .knobs,.toy #bite{display:none!important}</style></noscript>
-<noscript><style>video[data-play],svg.draw:empty,body:not(.p-try) label.c,body:not(.p-try) .seg,.bench .open,.bench .told,.bench .pick,.again,.arrows,.stage,.pick.big{display:none!important}</style></noscript>
+<noscript><style>video[data-play],svg.draw:empty,body:not(.p-try) label.c,body:not(.p-try) .seg,.bench .open,.bench .told,.bench .pick,.again,.arrows,.stage,.pick.big,.cap .pick{display:none!important}[data-for][hidden]{display:block!important}</style></noscript>
 </head>
 <body class="p-try" data-kg="6" data-ready="6.6">
 <a class="skip" href="#main">Skip to the text</a>
 <header class="bar">
   <a class="name" href="index.html">GrappStar</a>
   <button class="menu" type="button" aria-expanded="false" aria-controls="nav" onclick="var n=document.getElementById('nav'),o=n.classList.toggle('open');this.setAttribute('aria-expanded',o);this.textContent=o?'Close':'Menu'">Menu</button>
-  <nav id="nav" aria-label="Pages"><ul><li><a href="dart.html">Dart</a></li><li><a href="launcher.html">Launcher</a></li><li><a href="films.html">Films</a></li><li><a href="proof.html">Proof</a></li><li><a href="why.html">Why</a></li><li><a href="build.html">Build</a></li><li><a href="next.html">Next</a></li><li><a href="try.html" aria-current="page">Try it</a></li></ul></nav>
+  <nav id="nav" aria-label="Pages"><ul><li><a href="dart.html">Dart</a></li><li><a href="launcher.html">Launcher</a></li><li><a href="films.html">Films</a></li><li><a href="proof.html">Proven?</a></li><li><a href="why.html">Why</a></li><li><a href="build.html">Build</a></li><li><a href="next.html">Next</a></li><li><a href="try.html" aria-current="page">Try it</a></li></ul></nav>
   <div class="tow" aria-hidden="true"></div>
 </header>
 <main id="main">
@@ -27,7 +27,7 @@
   <div class="in"><div class="head" style="margin-bottom:22px"><h1>Will an anchor free my rover?</h1>
     <p class="lead">Tell us how it is stuck, and we say what our sums say. Often that is: no machine needed, or nobody knows. Everything is calculated or guessed. We have measured nothing.</p>
     <div class="howhard"><h2>"My rover weighs 5 kg and sits in dry sand to the axles. How hard must I pull?"</h2>
-      <p>Its wheels turn: <b>about 1.5 kg on a luggage scale, careful 3 kg.</b> They do not turn: <b>about 6.5 kg.</b> It could be anything from 0 to 4 kg, or from 4 to 11.5.</p>
+      <p>Its wheels turn: <b>about 1.5 kg on a luggage scale, careful 3 kg.</b> They do not turn: <b>about 6.5 kg.</b> It could be anything from 0 to 4 kg, or from 2.5 to 11.5.</p>
       <p><b>A guess, nobody we found has measured it.</b> <a href="#sheet-how-hard">Where the numbers come from, two pages</a></p></div>
     <noscript><div id="plain"><h2 style="margin-top:34px">This page calculates, so it needs JavaScript</h2><p class="lead" style="margin:14px 0">Here is its answer for one rover: 3 kg, four smooth wheels, sunk to their middle in dry sand.</p>
       <ul class="rows lead"><li><b>Can somebody walk to it?</b> Then no machine is needed. Stop the wheels, then one short, slow try straight back. Still stuck: lift it out or pull by hand.</li>
@@ -48,7 +48,7 @@
       <div><h2>Pull against hold, calculated</h2><p class="small dim">Striped: the pull it needs. Solid: what the help gives, the line is the best guess. Good is when the solid bar lies right of the striped one. If they overlap, nobody knows.</p><div id="r-ways"></div></div></div>
     <p class="small dim" id="r-note" style="margin-top:26px;max-width:52em"></p>
     <p style="margin-top:18px;max-width:44em"><b>Not stuck yet?</b> Stop at the first slip and drive back the way you came. <a href="wheels-in-sand.html">Will it get stuck in dry sand at all?</a> A small calculator for your wheels, from tests that others published.</p>
-    <figure class="late"><img src="media/photo-ribs.webp" alt="Two wheels in sand: on the left a smooth black wheel that has dug itself in up to its axle, with a heap behind it. On the right the same wheel with an orange ring of ribs, which leaves a track" width="1240" height="698" loading="lazy" decoding="async"><figcaption>A smooth wheel digs itself in, one with ribs leaves a track. This is how we imagine it, not tested.</figcaption></figure>
+    <figure class="late"><img src="media/photo-ribs.webp" alt="Two wheels in sand: on the left a smooth black wheel that has dug itself in up to its axle, with a heap behind it. On the right the same wheel with an orange ring of ribs, which leaves a track" width="1240" height="698" loading="lazy" decoding="async"><figcaption>A smooth wheel digs itself in, one with ribs leaves a track. Computer picture: this is how we imagine it, not tested.</figcaption></figure>
   </div>
 </section>
 
@@ -106,8 +106,8 @@
   <a class="nextup" href="index.html"><span class="dim">Back to the beginning.</span><b>Home</b></a>
   <div class="hole" aria-hidden="true"></div>
   <div class="cols">
-    <div class="small dim m"><p>State of 24 December 2026. No complete machine exists yet, nothing of this version has been fired, and no drill of it has been in soil. Hollow figures on this site are calculated, solid ones are real.</p><p>Pictures are rendered from the drawings. Built with the help of AI.</p></div>
-    <ul class="small"><li><a href="dart.html">Dart</a></li><li><a href="launcher.html">Launcher</a></li><li><a href="films.html">Films</a></li><li><a href="proof.html">Proof</a></li></ul>
+    <div class="small dim m"><p>State of 24 December 2026. No complete machine exists yet, nothing has ever been fired, and no drill has been in soil. Hollow figures on this site are calculated, solid ones are real.</p><p>Pictures are rendered from the drawings. An AI tool made most of the drawings, the programs and the sums.</p></div>
+    <ul class="small"><li><a href="dart.html">Dart</a></li><li><a href="launcher.html">Launcher</a></li><li><a href="films.html">Films</a></li><li><a href="proof.html">Proven?</a></li></ul>
     <ul class="small"><li><a href="why.html">Why</a></li><li><a href="build.html">Build</a></li><li><a href="next.html">Next</a></li><li><a href="try.html">Try it</a></li><li><a href="proof.html#made">How it was made</a></li><li><a href="story.html">How it got here</a></li><li><a href="data.html">Open data</a></li></ul>
   </div>
 </footer>

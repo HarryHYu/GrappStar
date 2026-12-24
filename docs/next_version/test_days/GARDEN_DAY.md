@@ -10,11 +10,11 @@
 
 - [ ] **Print:** the file `01a_garden_first_three.3mf`, 2 h 52, 110 g: **thick stick, long screw** and the grey **middle stick**, as thick as the core of the screw. **Print it a second time:** these are your spares, **without spares one crack ends the day.** Cut off the brim.
 - [ ] **Cables and pipes:** an adult gets the plans (byda.com.au) and shows the place, 1 m away from every likely line.
+- [ ] **Is the ground dry 8 cm down? Water it two evenings before:** 30 litres on each square metre, in three goes, an hour apart. The field with its edge is about 6 square metres: a hose, or 17 cans. An adult looks up the water rules first. On the morning cut one hole beside the field: dark and moist down to 15 cm? Go. Else no pulls: 10 litres more, wait a day. **Watered is its own ground:** both mornings the same, and write "watered" on the form.
 - [ ] **Ask an adult for the whole morning,** and one more person for 45 minutes in the evening, to read the films. No adult: no pulls.
 
 ## The evening before
 
-- [ ] **Water the ground** if it is dry: 10 litres a square metre, so 9 watering cans for 3 x 3 m.
 - [ ] **Throw the die** eight times, once for each round and two in reserve: 1 = thick, long, middle; 2 = thick, middle, long; 3 = long, thick, middle; 4 = long, middle, thick; 5 = middle, thick, long; 6 = middle, long, thick. Write the order small beside each round on the form.
 - [ ] **Slips:** write 1 to 30 big on 30 slips, and P for practice. Day two goes on with the next free number and needs about 20 more: never the same number twice.
 - [ ] **Phones:** charge both and the power bank. 5 GB free on the one that films. On the other a ticking clock app (60 ticks a minute), try it, screen set to stay on.
@@ -68,6 +68,6 @@
 
 - **One pull: at 15 kg** (sticks and screw), when plastic cracks or turns white, when the cord frays.
 - **The day:** after the rounds of that day, good or bad. Finish the round you have begun. **Stop at once, also in the middle of a round:** in a thunderstorm or rain, when a piece breaks and no spare is left, when somebody is hurt, dizzy or too tired, or when strangers or children walk in. Fewer than 5 rounds: no result.
-- **After rain** the ground is another ground. Wait until it feels like before (thumb test), then begin with a whole new round and write "last rain" on a new form.
+- **After rain** the ground is another ground. Wait until it feels like before (thumb test), then begin with a whole new round and fill in the water line on a new form.
 - Broke, stopped (rain), cord slipped off, or perhaps a stone: write that word down, photo of the hole, do the whole round again with a new number. **Both rounds go to the reader.** A jerk you felt yourself: the same. Never leave a pull out because its number looks odd.
 - **Glasses on, both. Nobody in line with the cord, nobody leans over the piece. Never wrap the cord round a hand. Hammer: nobody else within reach.** Who films stands beside the cord, everybody else 3 m away.

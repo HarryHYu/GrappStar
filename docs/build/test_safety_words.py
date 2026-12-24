@@ -3,6 +3,7 @@
 This test stops when a loser comes back or a winner goes. It reads the sources and, where the student holds it, the finished page.
 
     python3 -m pytest -q docs/build/test_safety_words.py"""
+import glob
 import os
 import re
 import subprocess
@@ -41,14 +42,38 @@ RULES = {
     "B37 the charge clips": [(B + "ELECTRONICS_BUILD.pdf", r"both clips taped down on wood, 10 cm apart", None)],
     "B39 drilling on the rover": [("docs/rover/MOUNTING_SHEET.pdf", r"Battery off the rover before you drill or screw", None)],
 }
-# the owner of the paper has the sentence. When it stands there this test says XPASS: then take the line out
+# the owner of a paper has the sentence, it does not stand there yet: rule -> file. XPASS: repaired, take the line out
 WAIT = {}
+
+# A battery beside metal. A page that names a cell or a pack within 90 letters of a probe, a clip, a bare wire, a spring or a tool must carry one of these sentences.
+CELL, PACK = r"\b(battery cells?|round cells?|cells?|18350)\b", r"\b(battery|batteries|flat pack|LiPo|XT60)\b"
+METAL = r"\b(probes?|clips?|bare (wires?|ends?|metal|legs?)|battery springs?|spring|screwdrivers?|tweezers|pliers|paperclips?|wire ends?)\b"
+SAFE_CELL = (r"never a real battery cell|no real cell|no cell in it|never (use )?a battery cell|no battery cell|not today:[^.]*battery cells|no metal tool|"
+             r"loop plug (still )?out|with no fuse|wooden stick")
+SAFE_PACK = SAFE_CELL + r"|(battery|plug) (still )?out|no battery\b|battery (unplugged|card)|yellow plug|through (its|a|the) (10 A )?fuse|fuse stays|no bare metal"
+# long books and lists of parts: the sentence once in the paper, not on every page. All other papers: on the page itself
+BOOKS = ("ELECTRONICS_BUILD.pdf", "GrappStar_Build_Guide.pdf", "KEDGE_round11_run_sheet.pdf")
+EXCUSED = {"KEDGE_round11_what_changed.pdf": "a picture of old and new, nothing to do by hand", "KEDGE_round11_wire_cutting_sheet.pdf": "lengths of wires, no battery on the table"}
+PAPERS = ["docs/student/**/*.pdf", "kedge/pack_v39/**/*.pdf", "docs/build/**/*.pdf", "firmware/**/*.pdf", "jetson_smart/*.pdf", N + "**/*.pdf", "docs/safety/*.pdf", "docs/rover/*.pdf",
+          "docs/report/after_the_drill_test/*.pdf", "base/print_sets/*.pdf", "testkit/**/*.pdf"]
 
 
 def words(f):
     f = os.path.join(ROOT, f)
     t = subprocess.run(["pdftotext", f, "-"], capture_output=True, text=True, check=True).stdout if f.endswith(".pdf") else open(f, encoding="utf-8").read()
-    return re.sub(r"[\s|*]+", " ", t)
+    return re.sub(r"[ \t\n\r|*]+", " ", t)
+
+
+def battery_beside_metal(pages, book=False):
+    """[(page, what is missing, the words)]"""
+    bad, whole = [], " ".join(pages)
+    for i, t in enumerate(pages, 1):
+        for what, name, safe in (("cell", CELL, SAFE_CELL), ("pack", PACK, SAFE_PACK)):
+            near = [t[max(0, m.start() - 90):m.end() + 90] for m in re.finditer(name, t, re.I)]
+            near = [q for q in near if re.search(METAL, q, re.I)]
+            if near and not re.search(safe, whole if book else t, re.I):
+                bad.append((i, f"names a {what} beside metal and has no safe sentence", near[0]))
+    return bad
 
 
 @pytest.mark.parametrize("rule", [pytest.param(r, marks=[pytest.mark.xfail(strict=True, reason=f"waits for {WAIT[r]}, repaired? Take it out of WAIT")] if r in WAIT else []) for r in RULES])
@@ -57,4 +82,19 @@ def test_one_sentence_wins(rule):
     for f, must, never in RULES[rule]:
         t = words(f)
         bad += [f"{f}: does not say '{must}'"] * (not re.search(must, t, re.I)) + [f"{f}: says again '{never}'"] * bool(never and re.search(never, t, re.I))
+    assert not bad, "\n".join(bad)
+
+
+def test_the_bad_page_of_24_december_is_caught():
+    """The page that reached the student: a bare cell in an open box, meter tips beside it."""
+    page = ("The open box for ONE battery cell, with the soft bridge. Hard? Push the cell down, pull the strip out. your meter (volts, one probe on the spring, one on the plate) never drops. "
+            "Never let one piece of metal touch spring and plate together. It covers the rim, because the rim is minus.")
+    assert battery_beside_metal([page])
+    assert not battery_beside_metal([page + " NO REAL CELL in this open box."])
+
+
+def test_every_battery_beside_metal_has_its_sentence():
+    files = sorted({os.path.relpath(f, ROOT) for p in PAPERS for f in glob.glob(os.path.join(ROOT, p), recursive=True)})
+    assert len(files) > 100
+    bad = [f"{f} page {i}: {what}: ...{q}..." for f in files if os.path.basename(f) not in EXCUSED for i, what, q in battery_beside_metal(words(f).split("\f"), os.path.basename(f) in BOOKS)]
     assert not bad, "\n".join(bad)

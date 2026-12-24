@@ -29,6 +29,8 @@ YES, HALF, NO = D + "PLAN_YES.md", D + "PLAN_HALF.md", D + "PLAN_NO.md"
 TODAY, TODAYP, START = "docs/build/TODAY.md", "docs/build/TODAY.pdf", "docs/build/START_HERE.md"
 PS, P1 = N + "anchor_tests/prediction_scoop.json", N + "anchor_tests/prediction_one_scoop.json"
 X = r"([\d.]+)"
+SHORT, DARTPAPER = "docs/report/short/SHORT_REPORT.md", "docs/report/paper/paper/paper.tex"
+CHANGE, CHANGED = "docs/report/WHAT_WOULD_CHANGE_THE_ANSWER.md", "docs/report/what_would_change.txt"
 
 FACTS = [
     # name, value(s), unit, places
@@ -101,6 +103,14 @@ FACTS = [
     ("Measured by others: the 2025 plough, average, lowest, highest", (75, 58, 90), "N", [("README.md", rf"{X} N on average \(five level pulls, {X} to {X} N"), (ONE, rf"Rival, measured: {X} N \({X} to {X}\)"), (REP, rf"{X} N on average, {X} to {X} N")]),
     ("One scoop is dead: under, on average in dry sand", (4.3,), "kg", [(ONEP, rf"Under {X} kg on average"), (ONE, rf"averages under {X} kg in dry sand")]),
     ("One scoop is dead: nose down in so many of 10 drops or fewer", (5,), "", [(ONEP, r"(\d+) or fewer: dead"), (ONE, r"nose is down in (\d+) or fewer of 10")]),
+    # the numbers the long report, the short report, the dart paper and WHAT_WOULD_CHANGE_THE_ANSWER share
+    ("Dart hold at the depth the drills reach by themselves, settled soil, two sums", (2, 10), "N", [(REP, r"the middle hold in settled soil is only (\d+) or (\d+) N"), (REP, r"middle hold is only (\d+) and (\d+) N"), (SHORT, r"At the depth they reach by themselves: (\d+) or (\d+) N"), (DARTPAPER, r"middle hold is only (\d+) or (\d+)\\,N")]),
+    ("Dart hold with the drills all the way in: settled soil, dry sand (calculated)", (38, 6), "N", [(REP, r"\*\*(\d+) N and (\d+) N\*\*"), (SHORT, r"about (\d+) N in settled garden soil, and only about (\d+) N in dry sand"), (DARTPAPER, r"about (\d+)\\,N in settled garden soil \(20 to 60\) and about (\d+)\\,N in dry sand")]),
+    ("Imagined places, 3 kg rover: no machine, scoop, small screw", (58, 32, 10), "of 100", [(REP, r"In (\d+) of 100 imagined places no machine of ours is worth building, in (\d+) it is a scoop that a person lays out by hand before the crossing, and in (\d+) a small screw"), (SHORT, r"In (\d+) of 100 imagined places no machine of ours is worth building, in (\d+) it is the scoop, in (\d+) the screw"), (CHANGE, r"(\d+) of 100 imagined places end with none, (\d+) with a scoop laid out by hand, (\d+) with a small screw")]),
+    ("What turns the answer: turned cart under", (2.15,), "kg", [(CHANGE, r"the pull is under ([\d.]+) kg"), (CHANGED, r"turned cart needs less than: ([\d.]+) kg")]),
+    ("What turns the answer: scoop holds at least", (4.4,), "kg", [(CHANGE, r"it holds ([\d.]+) kg or more"), (CHANGED, r"scoop holds at least: ([\d.]+) kg")]),
+    ("Small screw passes: screw, none", (68, 32), "of 100", [(CHANGE, r"Set a small screw before the crossing: (\d+) of 100\. None: (\d+)\."), (CHANGED, r"screw passes\s+(\d+) / +0 / +(\d+)")]),
+    ("Small screw fails: none, scoop", (63, 37), "of 100", [(CHANGE, r"none in (\d+), the scoop in (\d+)\."), (CHANGE, r"It fails:\*\* none in (\d+), the scoop in (\d+)")]),
 ]
 
 # sentences of older rules that must not come back: pattern, why

@@ -125,7 +125,7 @@ States: *idea* = text and sums. *Drawn* = the shape exists. *Printable* = a prin
 | What comes after January? | [YEAR_2027](../report/YEAR_2027.pdf) | read and guessed | nothing now |
 | Who did what, and when? | [LOGBOOK](../report/logbook/LOGBOOK.md), a draft | ten open questions | answer [QUESTIONS](../report/logbook/QUESTIONS.md), 20 minutes, no hurry |
 | How did we work, student and AI tools? | [HOW_WE_WORKED](../report/how_we_worked/HOW_WE_WORKED.md) | draft | later: check that it is true |
-| What is the first piece of the launcher that he can really build? | [WINCH_EVENING](../build/winch_evening/WINCH_EVENING.pdf), two pages: the winch alone, from the prints to the first pull. Built on paper: [BY_WINCH](../review/attack_launcher/by_hand/BY_WINCH.md) | ready to print, calculated, never built | after 15 January, no spring, no motor: folder `3_NEXT_dart_and_winch`, sheet 7b |
+| What is the first piece of the launcher that he can really build? | [WINCH_EVENING](../build/winch_evening/WINCH_EVENING.pdf), two pages, two days: build the winch, then lift a bottle. A parent reads one page first: [WINCH_FOR_A_PARENT](../safety/WINCH_FOR_A_PARENT.pdf). Built on paper: [BY_WINCH](../review/attack_launcher/by_hand/BY_WINCH.md) | ready to print, calculated, never built | after 15 January, no spring, no motor: folder `3_NEXT_dart_and_winch`, sheets 7b and 7c |
 | How is the strong black dart built, evening by evening? | [BLACK_DART_EVENINGS](../build/black_dart_evenings/README.md) | nothing printed yet | nothing yet: first the plastic dart |
 | The report | [GrappStar_Report](../report/GrappStar_Report.md) | draft | later: say it in your own words |
 | A paper for scientists | [paper](../report/paper/README.md) | draft | nothing |

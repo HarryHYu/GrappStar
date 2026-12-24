@@ -74,7 +74,8 @@ function wholeRounds(pulls) {                                     // one ground,
 function begun(pulls) {                                           // [how many of the 12 planned rounds were pulled, all of them?, whole rounds for the stick that has the fewest]. See begun() in ../garden_analyse.py
   const Q = pulls.filter(p => T_MAIN.includes(p.piece) && p.round <= STEP1), D = n => new Set(Q.filter(p => p.piece === n && good(p)).map(p => p.round)), L = D("long screw"), T = ["thick stick", "middle stick"].filter(n => D(n).size); if (!L.size || !T.length) return [0, false, 0];
   const R = [...new Set(Q.map(p => p.round))].sort((a, b) => a - b), end = R.slice(-4), late = new Set(Q.filter(p => end.includes(p.round)).map(p => p.piece)), k = T.filter(n => late.has(n)).map(n => [...D(n)].filter(r => L.has(r)).length);
-  const N = R.filter(r => r < R[0] + PLANNED), n = N.length + Math.min(N[N.length - 1] - N[0] + 1 - N.length, R.length - N.length); return [n, n >= PLANNED, k.length ? Math.min(...k) : 0];
+  const N = R.filter(r => r < R[0] + PLANNED), last = Q.filter(p => p.round === N[N.length - 1]); let n = N.length + Math.min(N[N.length - 1] - N[0] + 1 - N.length, R.length - N.length); if (n === PLANNED && last.every(good) && ![...late].every(x => last.some(p => p.piece === x))) n--;          // the first pull of round 12 is typed, the others are not: nobody looks yet
+  return [n, n >= PLANNED, k.length ? Math.min(...k) : 0];
 }
 function roundsWords(whole, planned = PLANNED, ended = false, spoiled = 0, gap = 0) {
   if (whole >= planned) return ""; if (ended) return `Ended after ${whole} of ${planned}: no answer, ${whole} round${whole === 1 ? "" : "s"} kept.`;
@@ -131,7 +132,7 @@ function report(pulls, P, invented, stopped = []) {
     if (nextStep(here)) o.push("  " + nextStep(here).replace("\n", "\n  "));
     if (twoSteps(here)[1]) o.push("  Rounds 1 to 12 had ended the test. The rounds from 41 on are not used for the long screw against the two sticks.");
     for (const [a, b] of PAIRS) { const c = compare(here, a, b); if (!("ratio" in c)) continue; const q = P.ratios[`${PIECES[a]}/${PIECES[b]}`][SOILS[s]];
-      o.push(`  ${a} / ${b}: ${f2(c.ratio)} times (true value between ${f2(c.low)} and ${f2(c.high)}, ${c.rounds} rounds), ${c.low > 1 || c.high < 1 ? "a clear difference" : "no clear difference (not a proof that they are equal)"}. Predicted ${f2(q.best)} (${f2(q.low)} to ${f2(q.high)}): ${c.low > q.high || c.high < q.low ? "SUMS WRONG here" : "fits"}.` + (c.lost ? ` ${c.lost} rounds ended at a limit and are missing here: look at them by hand.` : "")); }
+      o.push(`  ${a} / ${b}: ${f2(c.ratio)} times (true value between ${f2(c.low)} and ${f2(c.high)}, ${c.rounds} rounds), ${c.low > 1 || c.high < 1 ? "a clear difference" : "no clear difference (not a proof that they are equal)"}. Predicted ${f2(q.best)} (${f2(q.low)} to ${f2(q.high)}): ${c.low > q.high || c.high < q.low ? "SUMS WRONG here" : c.ratio >= q.low && c.ratio <= q.high ? "fits" : "our guess was wrong, but the two ranges still touch"}.` + (c.lost ? ` ${c.lost} rounds ended at a limit and are missing here: look at them by hand.` : "")); }
   }
   return o.join("\n").trim();
 }

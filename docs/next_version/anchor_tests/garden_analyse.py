@@ -51,6 +51,7 @@ def begun(pulls):
     P = [p for p in pulls if p["piece"] in MAIN3 and p["round"] <= STEP1]; D = {n: {p["round"] for p in P if p["piece"] == n and p["end"] in ("out", "limit")} for n in MAIN3}; R = sorted({p["round"] for p in P})
     if not D["long screw"] or not (D["thick stick"] or D["middle stick"]): return 0, False, 0
     late = {p["piece"] for p in P if p["round"] in R[-4:]}; k = [len(D["long screw"] & D[n]) for n in ("thick stick", "middle stick") if D[n] and n in late]; N = [r for r in R if r < R[0] + PLANNED]; n = len(N) + min(N[-1] - N[0] + 1 - len(N), len(R) - len(N))
+    last = [p for p in P if p["round"] == N[-1]]; n -= n == PLANNED and not late <= {p["piece"] for p in last} and all(p["end"] in ("out", "limit") for p in last)          # the first pull of round 12 is typed, the others are not: nobody looks yet
     return n, n >= PLANNED, min(k, default=0)
 def rounds_words(whole, planned=PLANNED, ended=False, spoiled=0, gap=0):
     """the one sentence before the planned number of rounds, the same on every page and in every program. Empty when the number is reached"""
@@ -173,7 +174,7 @@ def report(pulls, P, invented, stopped=()):
             c = compare(here, a, b)
             if "ratio" not in c: continue
             q = P["ratios"][f"{PIECES[a]}/{PIECES[b]}"][SOILS[s]]; clear = "a clear difference" if c["low"] > 1 or c["high"] < 1 else "no clear difference (not a proof that they are equal)"
-            fits = "SUMS WRONG here" if c["low"] > q["high"] or c["high"] < q["low"] else "fits"
+            fits = "SUMS WRONG here" if c["low"] > q["high"] or c["high"] < q["low"] else "fits" if q["low"] <= c["ratio"] <= q["high"] else "our guess was wrong, but the two ranges still touch"
             o.append(f"  {a} / {b}: {c['ratio']:.2f} times (true value between {c['low']:.2f} and {c['high']:.2f}, {c['rounds']} rounds), {clear}. Predicted {q['best']:.2f} ({q['low']:.2f} to {q['high']:.2f}): {fits}." +
                      (f" {c['lost']} rounds ended at a limit and are missing here: look at them by hand." if c["lost"] else ""))
     return "\n".join(o).strip()

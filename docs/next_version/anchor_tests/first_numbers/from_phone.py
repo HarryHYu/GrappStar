@@ -41,7 +41,7 @@ def answer_ground(text, say):
 
 def why(t):
     """the phone page has only the button "stone" for a pull that does not count; the note says what it really was"""
-    for w, s in (("jerk", "it was called a jerk."), ("slip", "the cord slipped off."), ("rain", "it was stopped by rain.")):
+    for w, s in (("jerk", "it was called a jerk."), ("no film", "there is no film of it."), ("battery", "the phone stopped filming."), ("slipped", "the cord slipped off."), ("slip off", "the cord slipped off."), ("rain", "it was stopped by rain.")):
         if w in t.lower(): return s
     return "it was called a stone."
 def rows_of(text):

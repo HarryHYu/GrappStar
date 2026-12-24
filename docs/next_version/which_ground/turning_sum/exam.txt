@@ -1,0 +1,50 @@
+A two wheeled test cart, Toyoura sand, 11.6 / 20.2 / 32.7 cm
+  Sutoh, Yusa, Nagatani, Yoshida: Traveling Performance Evaluation for Planetary Rovers on Weak Soil, figure 8, tables 1 and 2
+  wheel 11.6 cm, slip +0.20: measured +0.07 of the load, sum +0.08, old sum +0.05   depth  47 mm
+  wheel 11.6 cm, slip +0.30: measured +0.10 of the load, sum +0.08, old sum +0.08   depth  53 mm
+  wheel 11.6 cm, slip +0.47: measured +0.14 of the load, sum +0.07, old sum +0.12   depth  59 mm
+  wheel 11.6 cm, slip +0.61: measured +0.17 of the load, sum +0.06, old sum +0.14   depth  60 mm
+  wheel 11.6 cm, slip +0.74: measured +0.21 of the load, sum +0.05, old sum +0.15   depth  60 mm
+  wheel 20.2 cm, slip +0.17: measured +0.17 of the load, sum +0.15, old sum +0.12   depth  36 mm
+  wheel 20.2 cm, slip +0.23: measured +0.21 of the load, sum +0.18, old sum +0.15   depth  39 mm
+  wheel 20.2 cm, slip +0.32: measured +0.24 of the load, sum +0.21, old sum +0.19   depth  42 mm
+  wheel 20.2 cm, slip +0.50: measured +0.28 of the load, sum +0.24, old sum +0.24   depth  47 mm
+  wheel 20.2 cm, slip +0.60: measured +0.31 of the load, sum +0.25, old sum +0.27   depth  48 mm
+  wheel 20.2 cm, slip +0.73: measured +0.34 of the load, sum +0.26, old sum +0.29   depth  49 mm
+  wheel 32.7 cm, slip +0.15: measured +0.28 of the load, sum +0.20, old sum +0.17   depth  29 mm
+  wheel 32.7 cm, slip +0.22: measured +0.31 of the load, sum +0.24, old sum +0.21   depth  31 mm
+  wheel 32.7 cm, slip +0.32: measured +0.34 of the load, sum +0.30, old sum +0.27   depth  35 mm
+  middle error 19 %, worst 78 %: PASS   (old sum, only shown: 22 %)
+
+B smooth wheel 26 cm, builder's sand
+  arXiv 1901.10667, figures 11 and 12, tables 1 and 2
+  wheel 26.0 cm, slip -0.30: measured -0.29 of the load, sum -0.66, old sum -0.55   depth  14 mm   (not in the mark)
+  wheel 26.0 cm, slip -0.50: measured -0.39 of the load, sum -0.93, old sum -0.79   depth  16 mm   (not in the mark)
+  wheel 26.0 cm, slip -0.70: measured -0.46 of the load, sum -1.06, old sum -0.93   depth  17 mm   (not in the mark)
+  wheel 26.0 cm, slip +0.30: measured +0.14 of the load, sum +0.40, old sum +0.32   depth  14 mm, measured 18
+  wheel 26.0 cm, slip +0.50: measured +0.17 of the load, sum +0.52, old sum +0.43   depth  16 mm, measured 21
+  wheel 26.0 cm, slip +0.70: measured +0.19 of the load, sum +0.57, old sum +0.50   depth  17 mm, measured 29
+  middle error 195 %, worst 205 %: FAIL   (old sum, only shown: 155 %)
+
+C smooth wheel 31 cm, soft test sand
+  Ding and others, IROS 2013, figure 5, wheel Wh34
+  wheel 31.5 cm, slip -0.20: measured -0.26 of the load, sum -0.47, old sum -0.42   depth  12 mm   (not in the mark)
+  wheel 31.5 cm, slip -0.40: measured -0.40 of the load, sum -0.73, old sum -0.65   depth  15 mm   (not in the mark)
+  wheel 31.5 cm, slip -0.60: measured -0.57 of the load, sum -0.84, old sum -0.76   depth  17 mm   (not in the mark)
+  wheel 31.5 cm, slip +0.20: measured +0.19 of the load, sum +0.29, old sum +0.25   depth  12 mm, measured 9.5
+  wheel 31.5 cm, slip +0.30: measured +0.19 of the load, sum +0.37, old sum +0.33   depth  14 mm
+  wheel 31.5 cm, slip +0.40: measured +0.19 of the load, sum +0.41, old sum +0.38   depth  15 mm, measured 15.4
+  wheel 31.5 cm, slip +0.50: measured +0.19 of the load, sum +0.44, old sum +0.41   depth  16 mm
+  wheel 31.5 cm, slip +0.60: measured +0.19 of the load, sum +0.45, old sum +0.44   depth  17 mm, measured 17.6
+  middle error 121 %, worst 142 %: FAIL   (old sum, only shown: 101 %)
+
+D wheel 20 cm with 2 cm ribs, Toyoura sand
+  Space Science Reviews 2025, s11214-025-01164-8, figure 5a
+  wheel 20.0 cm, slip +0.18: measured +0.30 of the load, sum +0.20, old sum +0.16   depth  39 mm
+  wheel 20.0 cm, slip +0.29: measured +0.32 of the load, sum +0.23, old sum +0.20   depth  42 mm
+  wheel 20.0 cm, slip +0.39: measured +0.36 of the load, sum +0.25, old sum +0.24   depth  45 mm
+  wheel 20.0 cm, slip +0.49: measured +0.40 of the load, sum +0.26, old sum +0.26   depth  47 mm
+  wheel 20.0 cm, slip +0.59: measured +0.52 of the load, sum +0.27, old sum +0.28   depth  48 mm
+  middle error 34 %, worst 49 %: FAIL   (old sum, only shown: 36 %)
+
+RESULT: 1 of 4 laboratories. The mark was 3. FAILED

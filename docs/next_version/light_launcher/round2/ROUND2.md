@@ -8,7 +8,7 @@
 
 ## Does it fit my rover?
 
-**How far must it throw, and is it worth building at all? [HOW_FAR.md](HOW_FAR.md).** Short: 3.0 m if it is built, but not as the next machine. Whether a screw set before the crossing is better is open, the hand test decides.
+**How far must it throw, and is it worth building at all? [HOW_FAR.md](HOW_FAR.md).** Short: 3.0 m if it is built, but not as the next machine: **by the newest sum the scoop holds after only 12 to 17 of 100 throws.** Whether a screw set before the crossing is better is open, the hand test decides.
 
 | | **Drawn here** | Short one | Long one |
 |---|---|---|---|

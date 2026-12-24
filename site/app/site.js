@@ -1,4 +1,4 @@
-// Made by site/src/bundle.py. Change the sources in js/ and scene/ and run site/src/build.py.
+// Made by site/src/bundle.py. Change the sources in js/ and site_sources/scene/ and run site/src/build.py.
 (() => {
   const here = new URL('.', document.currentScript.src).href, first = document.currentScript.dataset.run, defs = {}, made = {}, asked = {}, pieces = {};
   const G = self.grappstar = {
@@ -313,7 +313,7 @@ __out.default = [[140,13.0],[-45,5.0],[-66,4.8],[31,3.5],[-103,5.0],[80,8.9],[-1
 });
 grappstar.def('js/data-page.js', (__out, __use, __load, fetch) => { 'use strict';
 // The open data page. The tables stand in the page already; this sorts and filters them, opens a line,
-// and draws both figures out of the same text that can be downloaded.
+// and draws the figures out of the same text that can be downloaded.
 const { $, $$ } = __use('js/site.js');
 const { readCSV } = __use('js/csv.js');
 
@@ -332,7 +332,7 @@ for (const table of $$('table.open')) {
     knob.addEventListener('click', () => knob.setAttribute('aria-expanded', String(b.classList.toggle('on'))));
   }
   const order = () => {
-    const key = b => b.dataset[by], n = ['n', 'kg', 'force', 'times'].includes(by);
+    const key = b => b.dataset[by], n = ['n', 'kg', 'force', 'times', 'share'].includes(by);
     rows.sort((a, b) => {
       const x = key(a), y = key(b), own = a.classList.contains('ours') - b.classList.contains('ours');
       if (own) return own;                                           // calculated ones never mix with measured ones
@@ -350,7 +350,7 @@ for (const table of $$('table.open')) {
   };
   $$('thead th[data-by]', table).forEach(t => {
     const k = document.createElement('button'); k.type = 'button'; k.textContent = t.textContent; t.replaceChildren(k);
-    k.addEventListener('click', () => { up = by === t.dataset.by ? !up : !['kg', 'force', 'times'].includes(t.dataset.by); by = t.dataset.by; order(); });
+    k.addEventListener('click', () => { up = by === t.dataset.by ? !up : !['kg', 'force', 'times', 'share'].includes(t.dataset.by); by = t.dataset.by; order(); });
   });
   tools.addEventListener('input', sift);
   sift();
@@ -399,7 +399,7 @@ for (const table of $$('table.open')) {
 });
 grappstar.def('js/data-sheets.js', (__out, __use, __load, fetch) => { 'use strict';
 // Made by src/build.py: the pages of the paper sheets, width and height in pixels.
-__out.default = {"know-your-machine":{"title":"Know your machine","pages":[[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500]],"from":"4287fe7a58f6"},"test-sheets":{"title":"Test sheets","pages":[[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500]],"from":"c2c9b948d766"},"mounting-sheet":{"title":"The launcher on the rover","pages":[[1060,1500],[1060,1500]],"from":"0bf88ceb823f"},"test-day-card":{"title":"Test day card","pages":[[1061,1500]],"from":"285e1b7cab15"},"table-test":{"title":"Does the small scoop bite?","pages":[[1060,1500]],"from":"71eb0b9a338f"},"hazards":{"title":"What can go wrong","pages":[[1725,1220],[1725,1220],[1725,1220],[1725,1220],[1725,1220]],"from":"3b65e0dac6d5"},"wheels-in-sand":{"title":"Small wheels in dry sand","pages":[[1060,1500]],"from":"7d3018e25105"},"is-it-normal":{"title":"Is my number normal?","pages":[[1060,1500]],"from":"8fe676a0071b"}};
+__out.default = {"know-your-machine":{"title":"Know your machine","pages":[[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500]],"from":"4287fe7a58f6"},"test-sheets":{"title":"Test sheets","pages":[[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500]],"from":"c2c9b948d766"},"mounting-sheet":{"title":"The launcher on the rover","pages":[[1060,1500],[1060,1500]],"from":"0bf88ceb823f"},"test-day-card":{"title":"Test day card","pages":[[1061,1500]],"from":"5a4b383ad1e7"},"table-test":{"title":"Does the small scoop bite?","pages":[[1060,1500]],"from":"71eb0b9a338f"},"hazards":{"title":"What can go wrong","pages":[[1725,1220],[1725,1220],[1725,1220],[1725,1220],[1725,1220]],"from":"10ac00307b75"},"wheels-in-sand":{"title":"Small wheels in dry sand","pages":[[1060,1500]],"from":"7d3018e25105"},"how-hard":{"title":"How hard must I pull?","pages":[[1060,1500],[1060,1500]],"from":"117b46f2cace"},"is-it-normal":{"title":"Is my number normal?","pages":[[1060,1500]],"from":"8fe676a0071b"}};
 });
 grappstar.def('js/data-throws.js', (__out, __use, __load, fetch) => { 'use strict';
 // Made with physics.js: 1, 2 and 3 springs, rail at 34 degrees. p = path of the dart, f = the rope every 0.04 s, all in metres.

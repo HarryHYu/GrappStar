@@ -2,11 +2,11 @@
 
 > **PRETEND. These numbers are invented to try the program. Nobody has measured them.**
 
-**58 of 72 guesses were right: 81 of 100. Before the tests we said 61 of 100.** "Right" means that the measured middle lies in the range we wrote down.
+**62 of 77 guesses were right: 81 of 100. Before the tests we said 60 of 100.** "Right" means that the measured middle lies in the range we wrote down.
 
-- **Every sheet counted once** (many lines of one sheet come from one garden, so they are right or wrong together): 88 of 100, we said 62. **We were not sure enough.** Our ranges could have been narrower.
-- 7 of these ranges were so wide (10 times or more from end to end) that being right there is easy. Without them: 78 of 100, we said 59.
-- Not judged: 170 not measured, 0 with too few tries, 0 where you stopped at the limit before the pull could show who is right.
+- **Every sheet counted once** (many lines of one sheet come from one garden, so they are right or wrong together): 87 of 100, we said 62. **We were not sure enough.** Our ranges could have been narrower.
+- 9 of these ranges were so wide (10 times or more from end to end) that being right there is easy. Without them: 78 of 100, we said 59.
+- Not judged: 173 not measured, 0 with too few tries, 0 where you stopped at the limit before the pull could show who is right.
 
 ![Picture](result.png)
 
@@ -20,6 +20,7 @@
 | drill sum B | 5 | 1 | **too kind:** things were 2.7 times worse than it said |
 | both drill sums | 3 | 2 | **too kind:** things were 1.7 times worse than it said (only 2 lines, says little) |
 | dart motor sum | 6 | 4 | about right |
+| wheel rule | 4 | 3 | **too kind:** things were 1.2 times worse than it said |
 | drill sum A | 5 | 4 | **too kind:** things were 2.1 times worse than it said |
 | screw sum | 7 | 6 | about right |
 | stick formula | 6 | 6 | **too dark:** things were 1.3 times better than it said |
@@ -28,12 +29,12 @@
 | scoop sums | 2 | 2 | **too kind:** things were 1.5 times worse than it said (only 2 lines, says little) |
 | cart sum, second | 3 | 3 | about right (only 2 lines, says little) |
 | wheel model | 3 | 3 | about right (only 2 lines, says little) |
-| wheel rule | 4 | 4 | about right |
 | digging sums | 1 | 1 | **too dark:** things were 1.3 times better than it said (only 1 line, says little) |
 | digging sum 1 | 5 | 5 | about right |
 | landing simulation | 1 | 1 | **too kind:** things were 1.4 times worse than it said (only 1 line, says little) |
 | launcher sum | 3 | 3 | can only be right or wrong |
-| judgement, two sums disagree | 2 | 2 | about right (only 2 lines, says little) |
+| wheel rule, new | 5 | 5 | about right |
+| judgement, two sums disagree | 2 | 2 | **too kind:** things were 1.2 times worse than it said (only 2 lines, says little) |
 
 **Where two sums disagreed:** drill sum: the first was nearer 2 times, the second 0 times. digging sum: the first was nearer 5 times, the second 0 times.
 
@@ -53,6 +54,7 @@
 | 2 kg cart, two wheels turned 0 times on the spot, pulled back: highest pull? Sum 2 (TURN_TEST) | 0.1 to 0.4 kg | **0.7** | 1.7 times the top end |
 | One drill by hand, leaning 45 degrees, bed dug that day, push 300 g, 40 turns: how deep? Sum B (EXPECT) | 61 to 61 mm | **36** | 1.7 times under the low end |
 | 2 kg cart, two wheels turned 1 times on the spot, pulled back: highest pull? Sum 2 (TURN_TEST) | 0.2 to 0.8 kg | **1.3** | 1.6 times the top end |
+| Kitchen table: in how many of 5 rounds does the WIDE wheel come farther than the plain one? (WHEEL_CHECK) | 3 to 5 of 5 | **2** | 1.5 times under the low end |
 | One drill by hand, leaning 45 degrees, ordinary garden ground, push 150 g, 40 turns: how deep? Sum B (EXPECT) | 10 to 61 mm | **7** | 1.4 times under the low end |
 | Red screw with a 6 mm hole knocked in first, 0.9 kg: how deep? (FIRST_HOUR) | 8 to 10 cm | **7.39** | 1.1 times under the low end |
 
@@ -126,11 +128,16 @@
 | SHOT-far-2-yes | 2.55 to 3.91 m | 2.79 | 6 | right |
 | SHOT-far-3-yes | 3.53 to 5.4 m | 3.6 | 6 | right |
 | ONEMOTOR-seconds-2 | 4 to 5 s | 8.89 | 3 | **wrong** |
-| WHEELCHECK-wide-2 | 3 to 5 of 5 | 4 | 5 | right |
-| WHEELCHECK-cup-2 | 5 to 16 g | 12.6 | 1 | right |
-| DIGIN-cup-2 | 5 to 16 g | 11.9 | 1 | right |
+| RIBS-farther | 5 to 6 of 6 | 6 | 6 | right |
+| RIBS-taped | 0 to 12 cm | 6.32 | 6 | right |
+| WHEELCHECK-wide-2 | 3 to 5 of 5 | 2 | 5 | **wrong** |
+| WHEELCHECK-cup-2 | 5 to 16 g | 11.2 | 1 | right |
+| DIGIN-cup-2 | 5 to 16 g | 8.8 | 1 | right |
 | SAND-free_by_turned | 0.8 to 3.2 times | 1.94 | 6 | right |
-| DIGIN-SCOOP-30cm | 2 to 9 of 10 | 5 | 10 | right |
-| DIGIN-SCOOP-1m | 2 to 9 of 10 | 6 | 10 | right |
+| DIGIN-SCOOP-30cm | 2 to 9 of 10 | 6 | 10 | right |
+| DIGIN-SCOOP-1m | 2 to 9 of 10 | 4 | 10 | right |
+| RIBS-smooth | 0 to 4 cm | 1.41 | 5 | right |
+| RIBS-ring | 6 to 10 cm | 6.27 | 5 | right |
+| RIBS-pairs | 5 to 5 of 5 | 5 | 5 | right |
 
 **What this cannot say:** one garden, one sand, one pair of hands. A wrong guess is a result, not a failure. Write down what we should change in the sum, and why.

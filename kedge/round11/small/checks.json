@@ -7,6 +7,10 @@
   0.0
  ],
  "printed cell from above, pushed 0.4 to the tail": 0.0,
+ "cell backwards: least way from metal in the collar's hole to the rim, mm": 0.46,
+ "cell backwards WITHOUT the collar: spring 9 mm wide on the rim, overlap when it presses 0.1 mm, mm3": 2.515,
+ "collar from above into the box, overlap mm3": 0.0,
+ "collar in the box, least air mm": 0.2,
  "least air mm: plate to the cell without its button": 0.72,
  "cell and washer from above, pushed 0.4 to the tail, box only": 0.0,
  "key seated: overlap mm3 / least air mm": {
@@ -113,6 +117,15 @@
    ],
    2.06,
    86
+  ],
+  "spring_collar": [
+   [
+    9.9,
+    13.3,
+    0.8
+   ],
+   0.06,
+   74
   ],
   "on_key": [
    [

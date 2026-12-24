@@ -4,7 +4,7 @@
 
 ![Sketch](nail_test.png)
 
-**You need:** a steel rod 8 mm thick, about 20 cm long, flat or blunt end. **None at home?** A long nail about 4 mm thick, point filed flat, does it alone. Rings of tape on it, 30, 60 and 100 mm from the end. Then a piece of board with a hole half way through that fits the rod, kitchen scale up to 5 kg, luggage scale, ruler, pen. Weigh scale and board together first: **own weight ______ g**.
+**You need:** a steel rod 8 mm thick, about 20 cm long, flat or blunt end. **None at home?** A long nail about 4 mm thick, point filed flat, does it alone. No nail: a steel knitting needle or tent peg, end filed flat, 3 to 8 mm thick. Rings of tape on it, 30, 60 and 100 mm from the end. Then a piece of board with a hole half way through that fits the rod, kitchen scale up to 5 kg, luggage scale (none: leave step 4 out and write "no pull"), ruler, pen. Weigh scale and board together first: **own weight ______ g**.
 
 **Safety:** nothing under your hand but the scale. Glasses on. Stop at 4.5 kg. No cable, no pipe: An adult has opened byda.com.au and shows the spot, 1 m away from any likely line. Glove on the hand that keeps the rod straight, low at the ground. It bends? New nail. 6 to 10 in the morning or after 4, hat, water.
 
@@ -14,7 +14,7 @@
 4. At 3 of the 10 spots: hang the luggage scale on the rod and pull it straight out. Read it at 100, 60 and 30 mm. That is only the rubbing.
 5. 10 spots, 20 cm apart, where the dart will be used. A stone or root: write it down, take a new spot. Do it again after rain or after a dry week.
 
-**Reading to hardness:** kg = scale + own weight - rubbing. MPa = kg x 0.195 with an 8 mm rod, kg x 0.78 with a 4 mm rod.
+**Reading to hardness:** kg = scale + own weight - rubbing. MPa = kg x 0.195 with an 8 mm rod, kg x 0.78 with a 4 mm rod. Another rod: kg x 64, divided twice by its thickness in mm, then read it as an 8 mm rod.
 
 **What it means** (kg after that sum, middle of your 10 spots; calculated, not tested)
 

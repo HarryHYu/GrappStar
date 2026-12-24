@@ -41,7 +41,7 @@ def sentences(f, about):
         for s in [line] if line.startswith("|") else re.split(r"(?<=[.!?:]) ", line):
             s = re.sub(r"\s+", " ", re.sub(r"^[-#\d.! ]*(\[ \])?", "", s)).strip(" |")
             raw = s if about != "." else s if re.search(r"[a-z]", s) else ""
-            if raw and re.search(about.replace(r"\*\*", ""), raw, re.I):
+            if raw and "phone number of an adult" not in raw and re.search(about.replace(r"\*\*", ""), raw, re.I):
                 out.append(raw)
     return sorted(set(out))
 

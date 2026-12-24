@@ -97,7 +97,7 @@ def scoop_tin(x, y):
     t = v[f]; n = np.cross(t[:, 1] - t[:, 0], t[:, 2] - t[:, 0]); area = np.linalg.norm(n, axis=1); n /= np.maximum(area[:, None], 1e-9)
     keys = {}
     for q, a in zip(np.round(n, 2), area): keys[tuple(q)] = keys.get(tuple(q), 0) + a
-    flat = np.array(max(keys, key=keys.get)); X = max(DT.rests(v), key=lambda q: (q[2] @ flat)[2])[2]; print("scoop: flat of the blade looks up by", round(float((X @ flat)[2]), 2)); X = long_along_y(v, X); M4, size = placed(v, X, x - 40, y, 43.6, yaw=-62); mesh_obj("scoop", v, f, pla("boxscoop", "#ff6a13"), M4, coll="DART"); SIZES["scoop"] = size; SIZES["tin"] = np.array([L, W, H])
+    flat = np.array(max(keys, key=keys.get)); X = max(DT.rests(v), key=lambda q: (q[2] @ flat)[2])[2]; print("scoop: flat of the blade looks up by", round(float((X @ flat)[2]), 2)); X = long_along_y(v, X); M4, size = placed(v, X, x - 40, y, 45.4, yaw=-62); mesh_obj("scoop", v, f, pla("boxscoop", "#ff6a13"), M4, coll="DART"); SIZES["scoop"] = size; SIZES["tin"] = np.array([L, W, H])
 
 
 # ------------------------------------------------------------------------------------------------ the test cart
@@ -242,6 +242,8 @@ def main():
             if lo.min() < 0.01 or hi.max() > 0.99: print("at the edge:", a, lo.round(3), hi.round(3))
             for b in keys[i + 1:]:
                 if len(T_[a].overlap(T_[b])): print("overlap:", a, b)
+    if "border" in OPT:                                          # only this part (x0,x1,y0,y1 from the lower left), the rest stays empty
+        r = bpy.context.scene.render; r.use_border = True; r.use_crop_to_border = False; r.border_min_x, r.border_max_x, r.border_min_y, r.border_max_y = [float(x) for x in OPT["border"].split(",")]
     R.render(out)
 
 

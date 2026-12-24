@@ -66,7 +66,8 @@ def _stamp():
     import hashlib
     import inspect
     h = hashlib.sha256()
-    for f in sorted(glob.glob(os.path.join(BASE, "cad", "**", "*.py"), recursive=True) + glob.glob(os.path.join(BASE, "spec", "*.py")) + glob.glob(os.path.join(BASE, "spec", "*.json"))):
+    for f in sorted(glob.glob(os.path.join(BASE, "cad", "**", "*.py"), recursive=True) + glob.glob(os.path.join(BASE, "spec", "*.py")) + glob.glob(os.path.join(BASE, "spec", "*.json"))
+                    + [q for q in [os.environ.get("GRAPPSTAR_MOTOR")] if q]):
         h.update(open(f, "rb").read())
     h.update((inspect.getsource(_items) + repr((SAME, MOTOR, AFTER, STAY_PLA, NEED_BRIM))).encode())          # which part belongs to which set
     return h.hexdigest()[:16]
@@ -360,6 +361,10 @@ def plan(only=None, tries=None):
 
 def make(only=None):
     """Pack, write, check that nothing touches and nothing is missing, slice for real, draw."""
+    if not only or set(only) & {"motor", "motor_strong"}:
+        from cad.parts import motor as MO
+        from tools import stages as S
+        MO.must_fit(S._P())
     os.makedirs(os.path.join(OUT, "pictures"), exist_ok=True)
     fn = os.path.join(OUT, "sets.json")
     res = json.load(open(fn)) if os.path.exists(fn) else {}
@@ -450,7 +455,11 @@ def howto():
     pic = lambda f: os.path.join(OUT, "pictures", f.replace(".3mf", ".jpg"))
     for g in GUIDES:
         n = [r for k in g["sets"] for r in res[k]]
-        md = [f"# {g['title']}", "", g["about"], "", "**Print the files in the folder \"ready\":** they open in Bambu Studio with every setting inside. The sheet HOW_TO_OPEN_AND_PRINT shows how.", "", f"**{RULE}**", "",
+        about = g["about"]
+        if P.MOTOR.get("measured"):                       # the photos are in: the sheet must not say "guess" any more
+            a, b = about.index(" waits for the photos"), about.index(" The rest can be")
+            about = about[:a] + " is made for your motor now. Print it only when the check sheet, printed alone, fitted on the gearbox.**" + about[b:]
+        md = [f"# {g['title']}", "", about, "", "**Print the files in the folder \"ready\":** they open in Bambu Studio with every setting inside. The sheet HOW_TO_OPEN_AND_PRINT shows how.", "", f"**{RULE}**", "",
               "**The best order is 2, 4a, 4b, 1, 3.** The pictures show the whole plates: 4a and 4b together are plate 4. What to clean and try after every plate is on AFTER_EACH_PLATE_motor_side. \"Send\" and \"send a photo\" always mean: in the chat.", "",
               "| File | Plastic | Time | Weight |", "|---|---|---|---|"]
         for r in n:

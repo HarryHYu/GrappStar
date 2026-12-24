@@ -35,5 +35,10 @@ def test_step_two_is_used_only_when_step_one_does_not_decide():
     def pulls(rounds, screw): return [dict(round=k, piece=n, kg=v * math.exp(.1 * r.gauss(0, 1)), end="out") for k in rounds for n, v in (("thick stick", 6.), ("long screw", screw), ("middle stick", 5.))]
     a, b = list(range(1, 13)), list(range(41, 49)); clear = fill.steps(F, pulls(a, 9.) + pulls(b, 1.)); assert clear[1:3] == ("yes", 1) and len(clear[3]) == 36
     x = fill.steps(F, pulls(a, 5.5)); y = fill.steps(F, pulls(a, 5.45)); g = [dict(p) for p in pulls(a, 5.)]; [p.update(kg=p["kg"] * (1.6 if p["round"] % 2 else .625)) for p in g if p["piece"] == "long screw"]; z = fill.steps(F, g + pulls(b, 5.)); assert x[2] == y[2] == 1 and z[2] == 2 and len(z[3]) == 60
+def test_worth_a_third_morning():
+    import third_morning as W; M = open(os.path.join(H, "WORTH_A_THIRD_MORNING.md"), encoding="utf-8").read(); o = W.odds()
+    for sd in W.SCATTER: assert f"| {100*sd:.0f} % | {o['whole width counts', sd][0]:.0f}" in M and f"| {o['half way', sd][0]:.0f} |" in M
+    b = W.table(); under, over = b[:2], b[2:]; c = lambda v: sum(a * d for *_, a, d in v) / sum(a for *_, a, _ in v); assert f"**{c(under):.0f} of 100**" in M and f"**{c(over):.0f} of 100**" in M and f"| {sum(a for *_, a, _ in under):.0f} |" in M
+    r = [(5.2, 5.), (5.9, 5.), (5.0, 5.2), (5.8, 5.)]; q = TS.ratio_range(r); n = TS.nearness((1., .9, 1.1), q); assert 0 < n < 1 and q[1] < 1; assert TS.nearness((1.1, .9, 1.3), (.9, .8, 1.01)) == 0
 def test_no_invented_number_is_in_the_paper():
     pypdf = pytest.importorskip("pypdf"); t = " ".join(p.extract_text() for p in pypdf.PdfReader(os.path.join(H, "garden_pulls.pdf")).pages); assert "PRETEND" not in t and "[MEASURE" in t and "Nothing has been pulled" in t

@@ -54,7 +54,7 @@ The last number changed our view. A robot whose wheels are locked is very hard t
 
 By everything we know today, in this order:
 
-1. **Good wheels.** By our sums 3 kilograms on ribbed wheels, 15 centimetres high and 5 wide, need help in at most about 1 of 100 crossings of dry sand, on our narrow cart wheels in 89.
+1. **Good wheels.** By our sums 3 kilograms on ribbed wheels, 15 centimetres high and 5 wide, need help in at most about 1 of 100 crossings of dry sand, on our narrow, smooth cart wheels in about half.
 2. **Stop early.** A robot that notices that its wheels turn but it does not move can drive back. By our sums it has only about one turn of its wheels to notice.
 3. **A person,** wherever a person can walk. Nothing we drew beats that.
 4. **Slowly turning wheels and a light pull together.** The pull could come from a scoop, a small shovel that digs itself in when the line pulls. One of 104 grams can be thrown. By our sums it holds about 30 N, but in some sands nearly nothing.

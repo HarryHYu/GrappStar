@@ -36,7 +36,7 @@ The knot at the scale's handle, how the string holds instead of the wood screws,
 
 ## The page and its fresh reader
 
-[WINCH_EVENING](../../../build/winch_evening/WINCH_EVENING.pdf), two pages, in a shorter order than BOOK_1: line and soft fingers first, so nothing comes apart again (MEASURED free, lines p.7.4a and b in `out.txt`). A fresh reader (a program, no person) built it on paper from the page alone. **First answer: no,** it stopped at three places. All twelve findings are repaired, not read a second time:
+[WINCH_EVENING](../../../build/winch_evening/WINCH_EVENING.pdf), two pages, in a shorter order than BOOK_1: line and soft fingers first, so nothing comes apart again (MEASURED free, lines p.7.4a and b in `out.txt`). A fresh reader (a program, no person) built it on paper from the page alone. **First answer: no,** it stopped at three places. All twelve findings are repaired:
 
 | Worst first | Repair |
 |---|---|
@@ -49,3 +49,7 @@ The knot at the scale's handle, how the string holds instead of the wood screws,
 | Crank off, but how; screwdriver too thick; which wall; which way to turn the shaft | said |
 
 I found one more myself: my first picture had the winch in the air beside the table. It stands on the table.
+
+**A second fresh reader** (also a program) read the repaired page. **Again: no,** it would build the winch, but stop at the board and before letting the bottle down. Ten findings, all repaired, not read a third time. The worst: a board 12 cm wide, flush with the winch at the table's edge, **is missed by the rear wood screw.** The hole is 136 mm behind the frame's front (MEASURED, y -91 and +44.7). So a narrow board lies 3 cm back; BOOK_1 page 6 says it too. The others: against which end the winch stands; crank right does not drop the bottle, the pull keeps the teeth in (by the drawing, not tried); bottle down before a finger goes near; a helper while winding; small holes for the soft fingers; shaft out for the vaseline; lift again each of the ten times; clockwise seen from where.
+
+**The line on the drum:** [LINE_ON_DRUM](LINE_ON_DRUM.md).

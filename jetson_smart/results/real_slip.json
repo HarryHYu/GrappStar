@@ -1,0 +1,966 @@
+{
+ "all: as it was, wheel speed known": {
+  "dig-ins": 18,
+  "up to 1 s": {
+   "runs": 2,
+   "before the stop": 0,
+   "at least 1 s before": 0,
+   "after the stop": 0,
+   "never": 2
+  },
+  "1 to 2 s": {
+   "runs": 4,
+   "before the stop": 0,
+   "at least 1 s before": 0,
+   "after the stop": 2,
+   "never": 2
+  },
+  "2 to 4 s": {
+   "runs": 8,
+   "before the stop": 4,
+   "at least 1 s before": 3,
+   "after the stop": 2,
+   "never": 2
+  },
+  "over 4 s": {
+   "runs": 4,
+   "before the stop": 3,
+   "at least 1 s before": 3,
+   "after the stop": 0,
+   "never": 1
+  },
+  "all": {
+   "runs": 18,
+   "before the stop": 7,
+   "at least 1 s before": 6,
+   "after the stop": 4,
+   "never": 7
+  },
+  "cried wolf": 27,
+  "a real slip but not stuck": 35,
+  "km": 45.3,
+  "minutes": 583,
+  "wolf in 10 minutes": 0.46
+ },
+ "all: as it was, only the order known": {
+  "dig-ins": 18,
+  "up to 1 s": {
+   "runs": 2,
+   "before the stop": 0,
+   "at least 1 s before": 0,
+   "after the stop": 0,
+   "never": 2
+  },
+  "1 to 2 s": {
+   "runs": 4,
+   "before the stop": 1,
+   "at least 1 s before": 0,
+   "after the stop": 1,
+   "never": 2
+  },
+  "2 to 4 s": {
+   "runs": 8,
+   "before the stop": 2,
+   "at least 1 s before": 2,
+   "after the stop": 3,
+   "never": 3
+  },
+  "over 4 s": {
+   "runs": 4,
+   "before the stop": 4,
+   "at least 1 s before": 4,
+   "after the stop": 0,
+   "never": 0
+  },
+  "all": {
+   "runs": 18,
+   "before the stop": 7,
+   "at least 1 s before": 6,
+   "after the stop": 4,
+   "never": 7
+  },
+  "cried wolf": 71,
+  "a real slip but not stuck": 63,
+  "km": 45.3,
+  "minutes": 583,
+  "wolf in 10 minutes": 1.22
+ },
+ "all: with memory, wheel speed known": {
+  "dig-ins": 18,
+  "up to 1 s": {
+   "runs": 2,
+   "before the stop": 0,
+   "at least 1 s before": 0,
+   "after the stop": 0,
+   "never": 2
+  },
+  "1 to 2 s": {
+   "runs": 4,
+   "before the stop": 3,
+   "at least 1 s before": 1,
+   "after the stop": 1,
+   "never": 0
+  },
+  "2 to 4 s": {
+   "runs": 8,
+   "before the stop": 4,
+   "at least 1 s before": 3,
+   "after the stop": 2,
+   "never": 2
+  },
+  "over 4 s": {
+   "runs": 4,
+   "before the stop": 3,
+   "at least 1 s before": 3,
+   "after the stop": 0,
+   "never": 1
+  },
+  "all": {
+   "runs": 18,
+   "before the stop": 10,
+   "at least 1 s before": 7,
+   "after the stop": 3,
+   "never": 5
+  },
+  "cried wolf": 30,
+  "a real slip but not stuck": 38,
+  "km": 45.3,
+  "minutes": 583,
+  "wolf in 10 minutes": 0.51
+ },
+ "all: with memory, only the order known": {
+  "dig-ins": 18,
+  "up to 1 s": {
+   "runs": 2,
+   "before the stop": 0,
+   "at least 1 s before": 0,
+   "after the stop": 0,
+   "never": 2
+  },
+  "1 to 2 s": {
+   "runs": 4,
+   "before the stop": 2,
+   "at least 1 s before": 0,
+   "after the stop": 1,
+   "never": 1
+  },
+  "2 to 4 s": {
+   "runs": 8,
+   "before the stop": 3,
+   "at least 1 s before": 3,
+   "after the stop": 3,
+   "never": 2
+  },
+  "over 4 s": {
+   "runs": 4,
+   "before the stop": 4,
+   "at least 1 s before": 4,
+   "after the stop": 0,
+   "never": 0
+  },
+  "all": {
+   "runs": 18,
+   "before the stop": 9,
+   "at least 1 s before": 7,
+   "after the stop": 4,
+   "never": 5
+  },
+  "cried wolf": 78,
+  "a real slip but not stuck": 64,
+  "km": 45.3,
+  "minutes": 583,
+  "wolf in 10 minutes": 1.34
+ },
+ "all: current 1.5 times the usual, alone": {
+  "dig-ins": 18,
+  "up to 1 s": {
+   "runs": 2,
+   "before the stop": 0,
+   "at least 1 s before": 0,
+   "after the stop": 2,
+   "never": 0
+  },
+  "1 to 2 s": {
+   "runs": 4,
+   "before the stop": 1,
+   "at least 1 s before": 0,
+   "after the stop": 0,
+   "never": 3
+  },
+  "2 to 4 s": {
+   "runs": 8,
+   "before the stop": 4,
+   "at least 1 s before": 4,
+   "after the stop": 2,
+   "never": 2
+  },
+  "over 4 s": {
+   "runs": 4,
+   "before the stop": 2,
+   "at least 1 s before": 2,
+   "after the stop": 0,
+   "never": 2
+  },
+  "all": {
+   "runs": 18,
+   "before the stop": 7,
+   "at least 1 s before": 6,
+   "after the stop": 4,
+   "never": 7
+  },
+  "cried wolf": 2210,
+  "a real slip but not stuck": 114,
+  "km": 45.3,
+  "minutes": 583,
+  "wolf in 10 minutes": 37.94
+ },
+ "all: half of the way lost, alone": {
+  "dig-ins": 18,
+  "up to 1 s": {
+   "runs": 2,
+   "before the stop": 0,
+   "at least 1 s before": 0,
+   "after the stop": 2,
+   "never": 0
+  },
+  "1 to 2 s": {
+   "runs": 4,
+   "before the stop": 4,
+   "at least 1 s before": 2,
+   "after the stop": 0,
+   "never": 0
+  },
+  "2 to 4 s": {
+   "runs": 8,
+   "before the stop": 7,
+   "at least 1 s before": 5,
+   "after the stop": 1,
+   "never": 0
+  },
+  "over 4 s": {
+   "runs": 4,
+   "before the stop": 4,
+   "at least 1 s before": 4,
+   "after the stop": 0,
+   "never": 0
+  },
+  "all": {
+   "runs": 18,
+   "before the stop": 15,
+   "at least 1 s before": 11,
+   "after the stop": 3,
+   "never": 0
+  },
+  "cried wolf": 237,
+  "a real slip but not stuck": 240,
+  "km": 45.3,
+  "minutes": 583,
+  "wolf in 10 minutes": 4.07
+ },
+ "all: half lost AND current 1.3 times the usual": {
+  "dig-ins": 18,
+  "up to 1 s": {
+   "runs": 2,
+   "before the stop": 0,
+   "at least 1 s before": 0,
+   "after the stop": 1,
+   "never": 1
+  },
+  "1 to 2 s": {
+   "runs": 4,
+   "before the stop": 3,
+   "at least 1 s before": 1,
+   "after the stop": 0,
+   "never": 1
+  },
+  "2 to 4 s": {
+   "runs": 8,
+   "before the stop": 6,
+   "at least 1 s before": 5,
+   "after the stop": 1,
+   "never": 1
+  },
+  "over 4 s": {
+   "runs": 4,
+   "before the stop": 3,
+   "at least 1 s before": 3,
+   "after the stop": 0,
+   "never": 1
+  },
+  "all": {
+   "runs": 18,
+   "before the stop": 12,
+   "at least 1 s before": 9,
+   "after the stop": 2,
+   "never": 4
+  },
+  "cried wolf": 60,
+  "a real slip but not stuck": 144,
+  "km": 45.3,
+  "minutes": 583,
+  "wolf in 10 minutes": 1.03
+ },
+ "November to January: as it was, wheel speed known": {
+  "dig-ins": 13,
+  "up to 1 s": {
+   "runs": 1,
+   "before the stop": 0,
+   "at least 1 s before": 0,
+   "after the stop": 0,
+   "never": 1
+  },
+  "1 to 2 s": {
+   "runs": 3,
+   "before the stop": 0,
+   "at least 1 s before": 0,
+   "after the stop": 2,
+   "never": 1
+  },
+  "2 to 4 s": {
+   "runs": 7,
+   "before the stop": 4,
+   "at least 1 s before": 3,
+   "after the stop": 2,
+   "never": 1
+  },
+  "over 4 s": {
+   "runs": 2,
+   "before the stop": 1,
+   "at least 1 s before": 1,
+   "after the stop": 0,
+   "never": 1
+  },
+  "all": {
+   "runs": 13,
+   "before the stop": 5,
+   "at least 1 s before": 4,
+   "after the stop": 4,
+   "never": 4
+  },
+  "cried wolf": 5,
+  "a real slip but not stuck": 27,
+  "km": 10.9,
+  "minutes": 160,
+  "wolf in 10 minutes": 0.31
+ },
+ "November to January: as it was, only the order known": {
+  "dig-ins": 13,
+  "up to 1 s": {
+   "runs": 1,
+   "before the stop": 0,
+   "at least 1 s before": 0,
+   "after the stop": 0,
+   "never": 1
+  },
+  "1 to 2 s": {
+   "runs": 3,
+   "before the stop": 1,
+   "at least 1 s before": 0,
+   "after the stop": 1,
+   "never": 1
+  },
+  "2 to 4 s": {
+   "runs": 7,
+   "before the stop": 2,
+   "at least 1 s before": 2,
+   "after the stop": 2,
+   "never": 3
+  },
+  "over 4 s": {
+   "runs": 2,
+   "before the stop": 2,
+   "at least 1 s before": 2,
+   "after the stop": 0,
+   "never": 0
+  },
+  "all": {
+   "runs": 13,
+   "before the stop": 5,
+   "at least 1 s before": 4,
+   "after the stop": 3,
+   "never": 5
+  },
+  "cried wolf": 23,
+  "a real slip but not stuck": 41,
+  "km": 10.9,
+  "minutes": 160,
+  "wolf in 10 minutes": 1.44
+ },
+ "November to January: with memory, wheel speed known": {
+  "dig-ins": 13,
+  "up to 1 s": {
+   "runs": 1,
+   "before the stop": 0,
+   "at least 1 s before": 0,
+   "after the stop": 0,
+   "never": 1
+  },
+  "1 to 2 s": {
+   "runs": 3,
+   "before the stop": 2,
+   "at least 1 s before": 0,
+   "after the stop": 1,
+   "never": 0
+  },
+  "2 to 4 s": {
+   "runs": 7,
+   "before the stop": 4,
+   "at least 1 s before": 3,
+   "after the stop": 2,
+   "never": 1
+  },
+  "over 4 s": {
+   "runs": 2,
+   "before the stop": 1,
+   "at least 1 s before": 1,
+   "after the stop": 0,
+   "never": 1
+  },
+  "all": {
+   "runs": 13,
+   "before the stop": 7,
+   "at least 1 s before": 4,
+   "after the stop": 3,
+   "never": 3
+  },
+  "cried wolf": 6,
+  "a real slip but not stuck": 29,
+  "km": 10.9,
+  "minutes": 160,
+  "wolf in 10 minutes": 0.38
+ },
+ "November to January: with memory, only the order known": {
+  "dig-ins": 13,
+  "up to 1 s": {
+   "runs": 1,
+   "before the stop": 0,
+   "at least 1 s before": 0,
+   "after the stop": 0,
+   "never": 1
+  },
+  "1 to 2 s": {
+   "runs": 3,
+   "before the stop": 2,
+   "at least 1 s before": 0,
+   "after the stop": 1,
+   "never": 0
+  },
+  "2 to 4 s": {
+   "runs": 7,
+   "before the stop": 3,
+   "at least 1 s before": 3,
+   "after the stop": 2,
+   "never": 2
+  },
+  "over 4 s": {
+   "runs": 2,
+   "before the stop": 2,
+   "at least 1 s before": 2,
+   "after the stop": 0,
+   "never": 0
+  },
+  "all": {
+   "runs": 13,
+   "before the stop": 7,
+   "at least 1 s before": 5,
+   "after the stop": 3,
+   "never": 3
+  },
+  "cried wolf": 23,
+  "a real slip but not stuck": 41,
+  "km": 10.9,
+  "minutes": 160,
+  "wolf in 10 minutes": 1.44
+ },
+ "November to January: current 1.5 times the usual, alone": {
+  "dig-ins": 13,
+  "up to 1 s": {
+   "runs": 1,
+   "before the stop": 0,
+   "at least 1 s before": 0,
+   "after the stop": 1,
+   "never": 0
+  },
+  "1 to 2 s": {
+   "runs": 3,
+   "before the stop": 1,
+   "at least 1 s before": 0,
+   "after the stop": 0,
+   "never": 2
+  },
+  "2 to 4 s": {
+   "runs": 7,
+   "before the stop": 4,
+   "at least 1 s before": 4,
+   "after the stop": 1,
+   "never": 2
+  },
+  "over 4 s": {
+   "runs": 2,
+   "before the stop": 1,
+   "at least 1 s before": 1,
+   "after the stop": 0,
+   "never": 1
+  },
+  "all": {
+   "runs": 13,
+   "before the stop": 6,
+   "at least 1 s before": 5,
+   "after the stop": 2,
+   "never": 5
+  },
+  "cried wolf": 516,
+  "a real slip but not stuck": 76,
+  "km": 10.9,
+  "minutes": 160,
+  "wolf in 10 minutes": 32.26
+ },
+ "November to January: half of the way lost, alone": {
+  "dig-ins": 13,
+  "up to 1 s": {
+   "runs": 1,
+   "before the stop": 0,
+   "at least 1 s before": 0,
+   "after the stop": 1,
+   "never": 0
+  },
+  "1 to 2 s": {
+   "runs": 3,
+   "before the stop": 3,
+   "at least 1 s before": 1,
+   "after the stop": 0,
+   "never": 0
+  },
+  "2 to 4 s": {
+   "runs": 7,
+   "before the stop": 6,
+   "at least 1 s before": 4,
+   "after the stop": 1,
+   "never": 0
+  },
+  "over 4 s": {
+   "runs": 2,
+   "before the stop": 2,
+   "at least 1 s before": 2,
+   "after the stop": 0,
+   "never": 0
+  },
+  "all": {
+   "runs": 13,
+   "before the stop": 11,
+   "at least 1 s before": 7,
+   "after the stop": 2,
+   "never": 0
+  },
+  "cried wolf": 117,
+  "a real slip but not stuck": 165,
+  "km": 10.9,
+  "minutes": 160,
+  "wolf in 10 minutes": 7.31
+ },
+ "November to January: half lost AND current 1.3 times the usual": {
+  "dig-ins": 13,
+  "up to 1 s": {
+   "runs": 1,
+   "before the stop": 0,
+   "at least 1 s before": 0,
+   "after the stop": 1,
+   "never": 0
+  },
+  "1 to 2 s": {
+   "runs": 3,
+   "before the stop": 2,
+   "at least 1 s before": 0,
+   "after the stop": 0,
+   "never": 1
+  },
+  "2 to 4 s": {
+   "runs": 7,
+   "before the stop": 5,
+   "at least 1 s before": 4,
+   "after the stop": 1,
+   "never": 1
+  },
+  "over 4 s": {
+   "runs": 2,
+   "before the stop": 1,
+   "at least 1 s before": 1,
+   "after the stop": 0,
+   "never": 1
+  },
+  "all": {
+   "runs": 13,
+   "before the stop": 8,
+   "at least 1 s before": 5,
+   "after the stop": 2,
+   "never": 3
+  },
+  "cried wolf": 32,
+  "a real slip but not stuck": 93,
+  "km": 10.9,
+  "minutes": 160,
+  "wolf in 10 minutes": 2.0
+ },
+ "March to November, never tuned on: as it was, wheel speed known": {
+  "dig-ins": 5,
+  "up to 1 s": {
+   "runs": 1,
+   "before the stop": 0,
+   "at least 1 s before": 0,
+   "after the stop": 0,
+   "never": 1
+  },
+  "1 to 2 s": {
+   "runs": 1,
+   "before the stop": 0,
+   "at least 1 s before": 0,
+   "after the stop": 0,
+   "never": 1
+  },
+  "2 to 4 s": {
+   "runs": 1,
+   "before the stop": 0,
+   "at least 1 s before": 0,
+   "after the stop": 0,
+   "never": 1
+  },
+  "over 4 s": {
+   "runs": 2,
+   "before the stop": 2,
+   "at least 1 s before": 2,
+   "after the stop": 0,
+   "never": 0
+  },
+  "all": {
+   "runs": 5,
+   "before the stop": 2,
+   "at least 1 s before": 2,
+   "after the stop": 0,
+   "never": 3
+  },
+  "cried wolf": 22,
+  "a real slip but not stuck": 8,
+  "km": 34.4,
+  "minutes": 423,
+  "wolf in 10 minutes": 0.52
+ },
+ "March to November, never tuned on: as it was, only the order known": {
+  "dig-ins": 5,
+  "up to 1 s": {
+   "runs": 1,
+   "before the stop": 0,
+   "at least 1 s before": 0,
+   "after the stop": 0,
+   "never": 1
+  },
+  "1 to 2 s": {
+   "runs": 1,
+   "before the stop": 0,
+   "at least 1 s before": 0,
+   "after the stop": 0,
+   "never": 1
+  },
+  "2 to 4 s": {
+   "runs": 1,
+   "before the stop": 0,
+   "at least 1 s before": 0,
+   "after the stop": 1,
+   "never": 0
+  },
+  "over 4 s": {
+   "runs": 2,
+   "before the stop": 2,
+   "at least 1 s before": 2,
+   "after the stop": 0,
+   "never": 0
+  },
+  "all": {
+   "runs": 5,
+   "before the stop": 2,
+   "at least 1 s before": 2,
+   "after the stop": 1,
+   "never": 2
+  },
+  "cried wolf": 48,
+  "a real slip but not stuck": 22,
+  "km": 34.4,
+  "minutes": 423,
+  "wolf in 10 minutes": 1.14
+ },
+ "March to November, never tuned on: with memory, wheel speed known": {
+  "dig-ins": 5,
+  "up to 1 s": {
+   "runs": 1,
+   "before the stop": 0,
+   "at least 1 s before": 0,
+   "after the stop": 0,
+   "never": 1
+  },
+  "1 to 2 s": {
+   "runs": 1,
+   "before the stop": 1,
+   "at least 1 s before": 1,
+   "after the stop": 0,
+   "never": 0
+  },
+  "2 to 4 s": {
+   "runs": 1,
+   "before the stop": 0,
+   "at least 1 s before": 0,
+   "after the stop": 0,
+   "never": 1
+  },
+  "over 4 s": {
+   "runs": 2,
+   "before the stop": 2,
+   "at least 1 s before": 2,
+   "after the stop": 0,
+   "never": 0
+  },
+  "all": {
+   "runs": 5,
+   "before the stop": 3,
+   "at least 1 s before": 3,
+   "after the stop": 0,
+   "never": 2
+  },
+  "cried wolf": 24,
+  "a real slip but not stuck": 9,
+  "km": 34.4,
+  "minutes": 423,
+  "wolf in 10 minutes": 0.57
+ },
+ "March to November, never tuned on: with memory, only the order known": {
+  "dig-ins": 5,
+  "up to 1 s": {
+   "runs": 1,
+   "before the stop": 0,
+   "at least 1 s before": 0,
+   "after the stop": 0,
+   "never": 1
+  },
+  "1 to 2 s": {
+   "runs": 1,
+   "before the stop": 0,
+   "at least 1 s before": 0,
+   "after the stop": 0,
+   "never": 1
+  },
+  "2 to 4 s": {
+   "runs": 1,
+   "before the stop": 0,
+   "at least 1 s before": 0,
+   "after the stop": 1,
+   "never": 0
+  },
+  "over 4 s": {
+   "runs": 2,
+   "before the stop": 2,
+   "at least 1 s before": 2,
+   "after the stop": 0,
+   "never": 0
+  },
+  "all": {
+   "runs": 5,
+   "before the stop": 2,
+   "at least 1 s before": 2,
+   "after the stop": 1,
+   "never": 2
+  },
+  "cried wolf": 55,
+  "a real slip but not stuck": 23,
+  "km": 34.4,
+  "minutes": 423,
+  "wolf in 10 minutes": 1.3
+ },
+ "March to November, never tuned on: current 1.5 times the usual, alone": {
+  "dig-ins": 5,
+  "up to 1 s": {
+   "runs": 1,
+   "before the stop": 0,
+   "at least 1 s before": 0,
+   "after the stop": 1,
+   "never": 0
+  },
+  "1 to 2 s": {
+   "runs": 1,
+   "before the stop": 0,
+   "at least 1 s before": 0,
+   "after the stop": 0,
+   "never": 1
+  },
+  "2 to 4 s": {
+   "runs": 1,
+   "before the stop": 0,
+   "at least 1 s before": 0,
+   "after the stop": 1,
+   "never": 0
+  },
+  "over 4 s": {
+   "runs": 2,
+   "before the stop": 1,
+   "at least 1 s before": 1,
+   "after the stop": 0,
+   "never": 1
+  },
+  "all": {
+   "runs": 5,
+   "before the stop": 1,
+   "at least 1 s before": 1,
+   "after the stop": 2,
+   "never": 2
+  },
+  "cried wolf": 1694,
+  "a real slip but not stuck": 38,
+  "km": 34.4,
+  "minutes": 423,
+  "wolf in 10 minutes": 40.09
+ },
+ "March to November, never tuned on: half of the way lost, alone": {
+  "dig-ins": 5,
+  "up to 1 s": {
+   "runs": 1,
+   "before the stop": 0,
+   "at least 1 s before": 0,
+   "after the stop": 1,
+   "never": 0
+  },
+  "1 to 2 s": {
+   "runs": 1,
+   "before the stop": 1,
+   "at least 1 s before": 1,
+   "after the stop": 0,
+   "never": 0
+  },
+  "2 to 4 s": {
+   "runs": 1,
+   "before the stop": 1,
+   "at least 1 s before": 1,
+   "after the stop": 0,
+   "never": 0
+  },
+  "over 4 s": {
+   "runs": 2,
+   "before the stop": 2,
+   "at least 1 s before": 2,
+   "after the stop": 0,
+   "never": 0
+  },
+  "all": {
+   "runs": 5,
+   "before the stop": 4,
+   "at least 1 s before": 4,
+   "after the stop": 1,
+   "never": 0
+  },
+  "cried wolf": 120,
+  "a real slip but not stuck": 75,
+  "km": 34.4,
+  "minutes": 423,
+  "wolf in 10 minutes": 2.84
+ },
+ "March to November, never tuned on: half lost AND current 1.3 times the usual": {
+  "dig-ins": 5,
+  "up to 1 s": {
+   "runs": 1,
+   "before the stop": 0,
+   "at least 1 s before": 0,
+   "after the stop": 0,
+   "never": 1
+  },
+  "1 to 2 s": {
+   "runs": 1,
+   "before the stop": 1,
+   "at least 1 s before": 1,
+   "after the stop": 0,
+   "never": 0
+  },
+  "2 to 4 s": {
+   "runs": 1,
+   "before the stop": 1,
+   "at least 1 s before": 1,
+   "after the stop": 0,
+   "never": 0
+  },
+  "over 4 s": {
+   "runs": 2,
+   "before the stop": 2,
+   "at least 1 s before": 2,
+   "after the stop": 0,
+   "never": 0
+  },
+  "all": {
+   "runs": 5,
+   "before the stop": 4,
+   "at least 1 s before": 4,
+   "after the stop": 0,
+   "never": 1
+  },
+  "cried wolf": 28,
+  "a real slip but not stuck": 51,
+  "km": 34.4,
+  "minutes": 423,
+  "wolf in 10 minutes": 0.66
+ },
+ "real pictures": [
+  {
+   "drive": "magenta_2024-11-28-12-31",
+   "pictures": 60,
+   "motion seen in": 24,
+   "its speed / true speed": 0.4,
+   "warned, seconds before the stop": {}
+  },
+  {
+   "drive": "magenta_2025-01-10-11-05",
+   "pictures": 57,
+   "motion seen in": 33,
+   "its speed / true speed": 0.71,
+   "warned, seconds before the stop": {}
+  },
+  {
+   "drive": "magenta_2025-01-10-11-05",
+   "pictures": 57,
+   "motion seen in": 48,
+   "its speed / true speed": 0.89,
+   "warned, seconds before the stop": {}
+  },
+  {
+   "drive": "magenta_2025-01-30-15-03",
+   "pictures": 56,
+   "motion seen in": 45,
+   "its speed / true speed": 0.12,
+   "warned, seconds before the stop": {}
+  },
+  {
+   "drive": "magenta_2025-01-30-15-03",
+   "pictures": 59,
+   "motion seen in": 39,
+   "its speed / true speed": 0.14,
+   "warned, seconds before the stop": {}
+  },
+  {
+   "drive": "magenta_2025-03-14-10-27",
+   "pictures": 60,
+   "motion seen in": 32,
+   "its speed / true speed": 0.11,
+   "warned, seconds before the stop": {}
+  },
+  {
+   "drive": "orange_2025-03-14-09-07",
+   "pictures": 60,
+   "motion seen in": 59,
+   "its speed / true speed": 0.62,
+   "warned, seconds before the stop": {
+    "wheel speed known": 2.3,
+    "only the order known": -1.3
+   }
+  },
+  {
+   "drive": "yellow_2024-11-28-09-44",
+   "pictures": 60,
+   "motion seen in": 43,
+   "its speed / true speed": 0.9,
+   "warned, seconds before the stop": {}
+  }
+ ]
+}

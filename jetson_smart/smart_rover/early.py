@@ -31,6 +31,7 @@ class EarlyConfig:
     settle_s: float = 1.0            # after a new order (start, stop, turn) nothing is said
     min_speed: float = .05
     clear: float = .25               # the warning goes off when less than this is lost,
+    memory_s: float = 30.0           # remember what is usual for so long (seconds of driving), also after a new order. 0 = begin anew each time
     longest_s: float = 4.0           # or after this long: by then the rover is stuck (the other judge says so) or drives in a new way
 
 
@@ -53,6 +54,8 @@ class DigInWatch:
         self.q = {False: deque(), True: deque()}                 # looks while going straight / while turning
         self.ref, self.t_new, self.since, self.warn = (0.0, 0.0), None, None, False
         self.usual, self.t_warn = None, 0.0                      # the usual way as it was before the warning
+        self.moved = 0                                           # looks since the last new order in which it really came along
+        self.old = {False: deque(), True: deque()}               # (time, way for each turn of the wheel) of normal driving: the memory
 
     def update(self, t: float, order_v: float, order_w: float, motion: Optional[Motion], wheel_v: Optional[float] = None,
                wheel_w: Optional[float] = None) -> Early:
@@ -62,7 +65,7 @@ class DigInWatch:
         size = math.hypot(v, b * w)
         dv = math.hypot(v - self.ref[0], b * (w - self.ref[1]))
         if self.t_new is None or dv > .3 * max(size, math.hypot(self.ref[0], b * self.ref[1]), c.min_speed):
-            self.ref, self.t_new, self.since = (v, w), t, None
+            self.ref, self.t_new, self.since, self.moved = (v, w), t, None, 0
         if size < c.min_speed:
             self.warn = False
             return Early(False, why="the wheels are not asked to turn")
@@ -87,14 +90,23 @@ class DigInWatch:
             if lost < c.clear or t - self.t_warn > c.longest_s:
                 self.warn, self.since = False, None
                 q.clear()                                        # the bad seconds must not count as usual
+                if lost >= c.clear:                              # it did not come back to the old way: forget that one
+                    self.old[turn].clear()
             return Early(self.warn, lost)
-        if not past or span < c.need_s or len(past) < 6:
+        old = self.old[turn]
+        self.moved += bool(old) and r > .6 * _mid([x for _, x in old])
+        if self.moved >= 3 and c.memory_s and (not past or span < c.need_s or len(past) < 6) and len(old) >= 30:
+            past = [x for _, x in old]
+        elif not past or span < c.need_s or len(past) < 6:
+            self._keep(turn, t, r)
             return Early(False, why="I must see it drive for some seconds first")          # stuck from the start: that is for the other judge
         usual = _mid(past)
         noise = 1.48 * _mid([abs(x - usual) for x in past]) + .03
         if usual < .1:                                           # it hardly moved before either: that is for the other judge
             return Early(self.warn, why="it did not move before")
         lost = 1 - fast / usual
+        if lost < c.clear:
+            self._keep(turn, t, r)
         unsure = noise / usual / math.sqrt(len(now))
         grow = False
         m = [x for s, x in q if t - 2 * c.now_s < s <= t - c.now_s]
@@ -113,3 +125,11 @@ class DigInWatch:
         else:
             self.since = None
         return Early(self.warn, lost)
+
+    def _keep(self, turn, t, r):
+        """into the memory: only driving that was not already slipping"""
+        if self.c.memory_s:
+            old = self.old[turn]
+            old.append((t, r))
+            while len(old) > 10 * self.c.memory_s:                  # about 10 looks each second
+                old.popleft()

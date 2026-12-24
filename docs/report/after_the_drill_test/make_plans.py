@@ -59,8 +59,8 @@ def three_doors():
     y = text("Three tries are few. So do it again another day, then choose your door. **A no counts only when a bed, dug that day, said no too.** The calendar's day counts.", 415, y, PW - 415 - m, 11.5, gap=6)
     text("**Test not done when you have to choose? Take the middle door, road B,** and do the test in the first dry hour.", 415, y, PW - 415 - m, 11.5)
     gap = 14; w = (PW - 2 * m - 2 * gap) / 3; top, bot = PH - 240, 26
-    doors = [("YES", "It goes in at 150 g in ordinary ground, also held flat.", H + "/img/dart.png", None, "the dart's soft parts, 40 min",
-              "The two garden mornings. After both hand-ins: one drill with its motor, then the plastic dart with one motor on a cable.", "PLAN_YES"),
+    doors = [("YES", "It goes in at 150 g in ordinary ground, also held flat. Not when turned the wrong way.", H + "/img/dart.png", None, "spares for the garden, 2 h 51",
+              "The two garden mornings. No motor, no battery before both hand-ins.", "PLAN_YES"),
              ("HALF", "Only with more push, or only in a bed dug today.", R + "/docs/next_version/drill_bite/tips.png", (150, 60, 1235, 630), "four drill ends, 1.9 h. Road B, with dry sand in reach: first the salt test, 3.4 h",
               "Measure why with the rod. Then try four ends side by side.", "PLAN_HALF"),
              ("NO", "Not even at 1 kg, also not in the bed. Check first: turned the right way?", R + "/docs/next_version/anchor_tests/img/pieces.png", None, "four drill ends, 1.9 h. With dry sand in reach: first the salt test, 3.4 h",

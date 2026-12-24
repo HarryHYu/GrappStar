@@ -82,10 +82,10 @@ def words():
               ("The next two mornings: the winch", ("first_plate.jpg", f"The {count} parts of the first plate"),
                [f"First: `base/print_sets/ready/{PLATE_A}.3mf`, about {tg(ra)}. Then `{PLATE_B}.3mf`, about {tg(rb)}. **Open as project**, change nothing, slice.",
                 "PLA. **Stop only when it is more than a quarter off,** then send a photo. (Roll says Bambu PLA Basic? Choose that: up to a third less time.) Is there 100 g more than that on the roll? Print.", f"**{RULE}**"]),
-              ("The day after: the winch in your hand", ("winch_test.jpg", "The finished winch lifts a bottle. That is the goal"),
+              ("After Conrad is handed in: the winch in your hand", ("winch_test.jpg", "The finished winch lifts a bottle. That is the goal"),
                ["Let the plate get cold. Open `BOOK_1_launcher_by_hand` at page 4: clean, check, build, test. You turn a crank and the drum turns along. Turn back, and the drum is free."])],
         done=["Keys printed", "All three good", "Winch, both prints"],
-        end=["**Then stop.** The book says which plate is next. No spring goes on: first the police answer in writing, and an adult is there."],
+        end=["**Then stop.** Before Conrad is handed in you only print, your hands stay with the tests. Plates 2 to 7 wait until then. No spring goes on: first the police answer in writing, and an adult is there."],
         small="Times and weights are calculated. The pictures are drawn by a computer.")
     return {"TODAY": now, "TODAY_2": two}
 

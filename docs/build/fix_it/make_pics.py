@@ -18,8 +18,11 @@ P = {
     "w_winch": ("A8", 0), "w_brake": ("A13", 0), "w_gears": ("A16", 0), "w_bottle": ("A10", 0), "l_whole": ("A25", 0), "l_rear": ("A22", 0), "l_motor": ("A38", 0), "l_stand": ("M9", 0),
     "l_bar": ("H14", (.3, 0, 1, 1)), "l_mark": ("H13", 0), "l_spring": ("H15", 0), "l_feet": ("H12", 0), "l_lever": ("M10", 0), "l_unit": ("M11", 0), "l_box": ("M13", 0), "l_left": ("M12", 0), "l_right": ("M8", 0),
     "l_motorparts": ("M5", 0), "l_blackset": ("base/stages/4_launcher/img/4h_moving_final.jpg", 0), "l_who": ("docs/safety/img/who_stands_where.png", 0),
-    "l_tape": ("base/stages/4_launcher/img/tape.jpg", 0), "d_bite": ("docs/next_version/drill_bite/img/bite.png", 0),
+    "l_tape": ("base/stages/4_launcher/img/tape.jpg", 0), "s_pieces": ("docs/next_version/anchor_tests/img/pieces.png", 0), "s_screw": ("docs/next_version/anchor_tests/img/how_upright.png", 0), "s_plough": ("docs/next_version/anchor_tests/img/how_plough.png", 0), "s_plate": ("docs/next_version/anchor_tests/img/plate.png", 0),
+    "s_cord": ("docs/next_version/test_days/img/cord.png", 0), "s_table": ("docs/next_version/table_test/img/setup.png", 0), "s_wheel": ("docs/next_version/wheel_test/img/setup.png", 0), "s_cart": ("docs/next_version/test_cart/img/cart.png", 0), "s_lock": ("docs/next_version/test_cart/img/steps.png", 0),
+    "s_scoop": ("docs/next_version/one_scoop/img/scoop.png", 0), "s_game": ("E-page", 0), "d_bite": ("docs/next_version/drill_bite/img/bite.png", 0),
 }
+GAME = (.25, .425, .67, .537)
 def main():
     with tempfile.TemporaryDirectory() as t:
         for k, f in PDF.items():
@@ -28,7 +31,9 @@ def main():
                 g = f"{t}/{k}.pdf"; open(g, "wb").write(subprocess.run(["git", "-C", R, "show", f"{OLD}:{f}"], capture_output=True, check=True).stdout)
             subprocess.run(["pdfimages", "-png", g, f"{t}/{k}"], check=True)
         for n, (f, c) in P.items():
-            p = f"{R}/{f}" if "/" in f else f"{t}/{f[0]}-{int(f[1:]):03d}.png"
+            if f == "E-page":            # the drawing of the pushing game, page 2 of the bench sheet
+                subprocess.run(["pdftoppm", "-r", "150", "-f", "2", "-l", "2", "-png", "-singlefile", f"{R}/docs/build/ELECTRONICS_BENCH.pdf", f"{t}/E-page"], check=True); f, c = f"{t}/E-page.png", GAME
+            p = f if f.startswith(t) else f"{R}/{f}" if "/" in f else f"{t}/{f[0]}-{int(f[1:]):03d}.png"
             m = Image.open(p).convert("RGBA"); b = Image.new("RGBA", m.size, "white"); b.alpha_composite(m); m = b.convert("RGB")
             if c: m = m.crop((int(c[0] * m.width), int(c[1] * m.height), int(c[2] * m.width), int(c[3] * m.height)))
             m.thumbnail((900, 900)); m.save(f"{OUT}/{n}.jpg", quality=62, optimize=True, progressive=True)

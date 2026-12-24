@@ -1,15 +1,15 @@
 // The same reading, the same sums and the same words as ../analyse.py and results.py. test_results.py holds them against each other.
 // Changed a rule in analyse.py? Change it here too: the test finds every difference.
 const G = 9.81, ENOUGH = 5;
-const PIECES = {"thick stick": "thick_stick", "long screw": "long_screw", "wide screw": "wide_screw", "thin stick": "thin_stick", "dart's drill": "dart_drill", "plate": "plate", "flat plough": "flat_plough", "folded plough": "folded_plough"};
+const PIECES = {"thick stick": "thick_stick", "long screw": "long_screw", "wide screw": "wide_screw", "middle stick": "middle_stick", "thin stick": "thin_stick", "dart's drill": "dart_drill", "plate": "plate", "flat plough": "flat_plough", "folded plough": "folded_plough"};
 // more pieces of other teams (scoops: they dig in or skate) and their stop numbers come from ../analyse.py and its prediction files, through build.py
 const SET = typeof PAGE_SET !== "undefined" ? PAGE_SET : JSON.parse(require("fs").readFileSync(__dirname + "/pieces.json"));
 const ALL = SET.all, scoop = n => n in SET.scoops;
 const SOILS = {"dry sand": "sand_dry", "damp sand": "sand_damp", "dug bed": "bed_dug", "settled soil": "loam_settled", "firm lawn": "lawn_hard"};
 const ENDS = ["out", "limit", "broke", "stone"], COLUMNS = ["soil", "round", "piece", "kg_first_5cm", "kg_60_to_120cm", "end", "note"];
-const PAIRS = [["long screw", "wide screw"], ["long screw", "thick stick"], ["dart's drill", "thin stick"], ["thick stick", "thin stick"]];
-const ASK_FIRST = [1, 0, 2, 3];                      // which pair the picture and the sentences speak of, if you choose none
-const STOP = {"thick stick": 15, "long screw": 15, "wide screw": 15, "thin stick": 5, "dart's drill": 5, "plate": 15, "flat plough": 15, "folded plough": 15, ...SET.scoops};
+const PAIRS = [["long screw", "wide screw"], ["long screw", "thick stick"], ["dart's drill", "thin stick"], ["thick stick", "thin stick"], ["long screw", "middle stick"], ["thick stick", "middle stick"]];
+const ASK_FIRST = [1, 0, 2, 3, 4, 5];                      // which pair the picture and the sentences speak of, if you choose none
+const STOP = {"thick stick": 15, "long screw": 15, "wide screw": 15, "middle stick": 15, "thin stick": 5, "dart's drill": 5, "plate": 15, "flat plough": 15, "folded plough": 15, "tent peg": 6, "stick in screw hole": 15, ...SET.scoops};
 const SAME_STOP = {"dart's drill/thin stick": 5};
 const late = n => SET.late.includes(n);
 const T975 = [0, 12.71, 4.303, 3.182, 2.776, 2.571, 2.447, 2.365, 2.306, 2.262, 2.228, 2.201, 2.179, 2.160, 2.145, 2.131, 2.120, 2.110, 2.101, 2.093, 2.086, 2.080, 2.074, 2.069, 2.064, 2.060, 2.056, 2.052, 2.048, 2.045, 2.042];

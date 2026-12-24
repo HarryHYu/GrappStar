@@ -94,4 +94,4 @@ The same for all four throws, only the numbers change. **The present draft descr
 - Wheel share over 0.7: drop it, whatever the throw. It might still work for 3 kg, but without any reserve.
 - The scoop's nose breaks in the drop test from 2.5 m on loose sand: drop it, or go back to 2.1 m for rovers up to 3 kg.
 
-**Sums:** `how_far.py`, results `how_far.txt`. **Signed:** light launcher team, yes. System team: yes, with its three corrections, which are in. It looks at the corrected table once more.
+**Sums:** `how_far.py`, results `how_far.txt`. **Signed:** light launcher team, yes. System team: yes, with its three corrections, which are in.

@@ -14,7 +14,7 @@ Number 3 says more about this project. Number 1 can be done **now**, with five p
 
 **The honest control for number 3: a plain tent stake, hammered in by hand.** One of 14 g held 243 N, pulled level in loam at 23 cm depth (measured by others, `anchors_table.csv`). That is more than anything we have drawn. Pull one beside the dart and the plough, in the same soil, and show it in the same picture. It cannot fly or set itself, so it is not a rival. It shows how far a small anchor still is from simple.
 
-**Fair rule for number 3:** the plough is dragged 60 cm to bury it, then measured over the next 60 cm, as its makers did. The dart is pulled until it lets go. Compare the highest pull of each, and say beside it how much line each one costs. The sheet T2 on this branch still stops at 60 cm. Correct it before the first pull.
+**Fair rule for number 3:** the plough is dragged 60 cm to bury it, then measured over the next 60 cm, as its makers did. The dart is pulled until it lets go. Compare the highest pull of each, and say beside it how much line each one costs. Sheet T2 has this rule since 24 December (stop at 120 cm).
 
 ## Why number 1
 

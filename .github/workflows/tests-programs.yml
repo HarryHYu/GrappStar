@@ -87,6 +87,7 @@ jobs:
     timeout-minutes: 15
     strategy:
       fail-fast: false
+      max-parallel: 3      # GitHub gives about 20 machines at once: leave some for the short tests
       matrix:
         include:
           - name: missions

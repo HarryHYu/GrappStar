@@ -194,7 +194,7 @@ def scene(tall, cam_key, OPT):
         k = lambda n, dflt: tuple(float(q) for q in OPT[n].split(",")) if n in OPT else dflt
         if s < T["b"]: v = s / T["b"]; pos, tgt, lens = ((1.30 - 0.05 * v, -0.52, 0.42), (0.27, 0.0, 0.10), 36) if not tall else ((1.42 - 0.05 * v, -0.56, 0.80), (0.29, 0.0, 0.16), 38)
         elif s < T["c"]: v = (s - T["b"]) / (T["c"] - T["b"]); pos, tgt, lens = ((-0.08 - 0.06 * v, -0.82, 0.30), (0.02 - 0.04 * v, -0.07, 0.10), 45) if not tall else ((-0.10 - 0.06 * v, -0.86, 0.46), (0.02 - 0.04 * v, -0.07, 0.13), 38)
-        elif s < T["near"]: v = between(s, T["c"], T["near"]); pos, tgt, lens = ((0.42 - 0.03 * v, -1.42, 0.50), (0.33, 0.0, 0.13), 37) if not tall else ((1.18 - 0.04 * v, -1.02, 0.92), (0.31, 0.0, 0.20), 40)
+        elif s < T["near"]: v = between(s, T["c"], T["near"]); pos, tgt, lens = ((0.40 - 0.03 * v, -1.48, 0.52), (0.285, 0.0, 0.14), 35) if not tall else ((1.24 - 0.04 * v, -1.08, 0.98), (0.36, 0.0, 0.20), 36)
         elif s < T["d"]: v = between(s, T["near"], T["stop"]); pos, tgt, lens = ((-0.30 + 0.03 * v, -0.56, 0.17), (-0.02 + 0.03 * v, -0.08, 0.075), 42) if not tall else ((-0.32 + 0.03 * v, -0.62, 0.27), (0.0 + 0.03 * v, -0.08, 0.13), 38)
         else: v = (s - T["d"]) / (T["end"] - T["d"]); pos, tgt, lens = ((-0.44 + 0.03 * v, -0.62, 0.30), (0.03, -0.04, 0.10), 42) if not tall else ((-0.50 + 0.03 * v, -0.66, 0.46), (0.04, -0.03, 0.15), 38)
         cam_key(cam, k("cam", pos), k("tgt", tgt), float(OPT.get("lens", lens)), k("focus", (tgt[0], -0.10, 0.08)))

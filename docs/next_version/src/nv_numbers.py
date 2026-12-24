@@ -187,7 +187,7 @@ for nm, L in (("winch", WINCH), ("elec", ELEC), ("throw", THROW), ("mast", MAST)
 KG = {k: grp(v) / 1e3 for k, v in SETS.items()}; KG["now"] = 6.25
 for k in SETS: say("kg_" + k, KG[k], f"kg; with 20 % reserve {1.2*KG[k]:.2f}")
 say("wide_screw_g", round(math.pi * 25 * 330 * 7.85e-3) + 90, "g, the wide screw, carried instead of the narrow one")
-say("now_plastic_share", 3.87 / 6.25 * 100, "% of the present set is printed plastic"); say("present_J_per_kg", 18.1 / 6.0, "J of throw per kg of launcher"); say("new_J_per_kg", 18.1 / ((grp(WINCH) + grp(ELEC) + grp(THROW)) / 1e3), "the same, light thrower with winch"); say("paper_J_per_kg", U25 / .543, "the same, 2025 launcher")
+say("now_plastic_share", 3.91 / 6.29 * 100, "% of the present set is printed plastic"); say("present_J_per_kg", 18.1 / 6.0, "J of throw per kg of launcher"); say("new_J_per_kg", 18.1 / ((grp(WINCH) + grp(ELEC) + grp(THROW)) / 1e3), "the same, light thrower with winch"); say("paper_J_per_kg", U25 / .543, "the same, 2025 launcher")
 print("\n== 11. the matrix")
 W = dict(hold=25, proof=20, stuck=15, simple=15, weight=10, law=10, back=5)
 GOAL = 150

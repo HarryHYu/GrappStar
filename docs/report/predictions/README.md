@@ -10,6 +10,8 @@
 
 ## After a test
 
+**`python3 scripts/after_a_test.py FILE` does steps 1 to 3 for you.** By hand:
+
 1. Your files go where they always go: `testkit/data` for the test kit. Garden pulls (`my_pulls.csv`) and sand test (`sand_short.csv`) go into this folder.
 2. All other tests: write `measured.csv` here, one line for each guess: `id,value,tries,note`. The ids stand in [predictions.csv](predictions.csv). Stopped at the limit? The note begins with `at least`.
 3. `python docs/report/predictions/score.py`. It writes `RESULT.md` and a picture: how often we were right against how sure we said we were, and which sum was too kind or too dark.

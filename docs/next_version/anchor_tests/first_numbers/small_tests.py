@@ -201,6 +201,13 @@ def from_kit(R, rows, T, drill=()):
     """R, rows: results and good lines of testkit/analyse.py. drill: more tries from paper, for example the ones turned the wrong way"""
     o = [cup(a) for a in R["S1"]]; r2 = [r for r in rows.get("S2", []) if r.get("left_out") != "yes"]
     if r2: o.append(bite([dict(r, way=r.get("turned", "right")) for r in r2] + list(drill), T))
+    use = lambda k: [r for r in rows.get(k, []) if r.get("left_out") != "yes"]; t0 = R.get("T0") or {}
+    for no in sorted({r["soil_no"] for r in use("S5")}):                                       # the first hour typed on the phone: the same rule as the paper table
+        g = sorted((r for r in use("S5") if r["soil_no"] == no), key=lambda r: r.get("nr", 0)); o.append(first_hour([dict(press_g=round(r["press_kg"] * 1000), hole=r["hole"] == "yes", depth_cm=r["depth_cm"], turning_g=r.get("turning_g"), line=r["line"], key=r["key"], peak_kg=T.right_kg(t0, r["peak_kg"])) for r in g]))
+    if use("S6"): o.append(drops([dict(yes=r["nose"] == "yes") for r in sorted(use("S6"), key=lambda r: r.get("nr", 0))]))
+    for a in R.get("S7", []):
+        by = {}; [by.setdefault(r["round"], {}).__setitem__(r["wheels"], r) for r in use("S7") if r["material"] == a["material"]]; full = [by[k] for k in sorted(by) if len(by[k]) == 2]
+        if full: o.append(wheel([dict(blocked=x["blocked"]["cup_g"], turning=x["turning"]["cup_g"], weight=T.SMALL["wheel_g"] * (x["turning"].get("friction_g", T.SMALL["wheel_thread_g"]) / 50) ** .5) for x in full], "table"))
     return o + [set_before(a) for a in R["S3"]] + [winch(a) for a in R["S4"]]
 def write_paper():
     P = lambda n: open(os.path.join(H, "paper", n + ".csv"), "w", encoding="utf-8")

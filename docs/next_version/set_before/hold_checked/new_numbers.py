@@ -1,7 +1,8 @@
 """New hold of the 11.5 x 100 mm screw with the checked formula.  python new_numbers.py
 hold = 1.1 x Brinch Hansen (x/ 1.25, from cases.py: 1.12 x/ 1.29 in soil that sticks and rubs, 1.08 x/ 1.12 in sand)  x thread factor 0.85 (0.7 to 1; a twisted bar held 0.54 to 0.92 of a pipe, our core
 is 8.4 of 11.5 mm)  with the top 0 to 20 mm of soil lost (GUESSED: dry, cracked).  Dry sand x 1.2 more, as the thin pipes showed.
-Stickiness of settled soil: half of the cases the project's 3 to 8 kPa, half the 10 to 17 kPa MEASURED in the plough layer of seven Danish fields, moist (Schjonning 1991, table 4). Soaked: half (tent stake study).
+Stickiness: THE SAME drawn soil for depth and hold (soil_hardness/model.py: settled soil 3 to 40 kPa, middle 11; seven Danish fields measured 10 to 17). The first version drew half of the
+soils anew for the hold, so that depth and hold stood on different soils; found by another team of this project. Soaked: half (tent stake study).
 Depth reached: ../machine/holds.py, unchanged."""
 import os, sys, math, json, numpy as np
 H = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [H+'/../machine', H+'/../../../../kedge/soil']; sys.dont_write_bytecode = True
@@ -16,7 +17,7 @@ def one(a):
     for w in (0, 1, 2):
         d = go((nm, taper, round(lift(m)*2/3, 2), STOP, .009, .3, w))[1]
         for s, q in zip(S, d):
-            c = s['c']; c = float(r.uniform(9.7e3, 16.8e3)) if nm == 'settled loam' and r.random() < .5 else c
+            c = s['c']
             x = (c, s['phi'], s['g'], 1.1*math.exp(.22*r.standard_normal())*(1.2 if nm == 'dry sand' else 1), float(r.uniform(.7, 1)), float(r.uniform(0, .02))); L = q[0]/1e3
             o.append((q[0], hold(L, *x), hold(L, *x, neck=False), hold(.1, *x), hold(L, *x, wet=.5), *x))
     return a, np.array(o)
@@ -31,6 +32,7 @@ if __name__ == '__main__':
                 v = R[nm, t, m]; need = [100*np.mean(v[:, 1] >= 1.5*s*(m+EXTRA)*G) for s in (.3, .5)]; out[f'{nm} {t} {m}'] = [float(np.percentile(v[:, i], q)) for i in (1, 2) for q in (10, 50, 90)]+[float(100*np.mean(v[:, 1] >= 25)), float(100*np.mean(v[:, 2] >= 25))]
                 print(f"  {NAMES[nm]:20s} {'short' if t == 48 else 'long '} point {m} kg: {np.median(v[:, 0]):3.0f} mm deep | neck {f(v[:, 1])} | ground {f(v[:, 2])} | 25 N or more: neck {100*np.mean(v[:, 1] >= 25):3.0f} %, ground {100*np.mean(v[:, 2] >= 25):3.0f} % | 1.5 x need at wheel share 0.3 / 0.5: {need[0]:3.0f} / {need[1]:3.0f} % | soaked {f(v[:, 4])}")
     print('all the way in, 100 mm:', {NAMES[n]: f(R[n, 48, 3][:, 3]) for n in NAMES})
+    q = np.vstack([R['settled loam', t, m] for t in (48, 68) for m in ROV]); w = q[q[:, 0] > 98]; print(f'settled soil, only the cases in which the motor gets it all the way in ({100*len(w)/len(q):.0f} of 100): {f(w[:, 2])} N, line at the ground; 25 N or more in {100*np.mean(w[:, 2] >= 25):.0f} of 100, 49 N or more in {100*np.mean(w[:, 2] >= 49):.0f}')
     json.dump(out, open(H+'/new_numbers.json', 'w'), indent=0)
     # which ONE garden measurement narrows the band most: settled soil, short point, 3 kg, line at the neck
     v = np.vstack([R['settled loam', 48, m] for m in ROV]); r = np.random.default_rng(3); v = np.repeat(v, 12, axis=0); n = len(v); h = np.maximum(v[:, 1], .5); L = v[:, 0]; z = lambda s: np.exp(s*r.standard_normal(n)); y = np.log(h)

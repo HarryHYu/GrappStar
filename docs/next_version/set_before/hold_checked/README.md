@@ -6,8 +6,8 @@
 
 1. **The friendly formula is the right one. The low one is wrong for garden soil.** In soil that both sticks and rubs, the measured force was **1.1 times** the high formula and **3.9 times** the low one. The low formula does not let rubbing help the sticking. It should not be used for the screw any more.
 2. **The band between our two formulas shrinks from about 5 times to about 1.8 times** (0.8 to 1.5 of the high formula, 80 of 100 cases).
-3. **All the way in, settled soil: about 97 N (46 to 168).** The plastic screw may only be pulled with 5 kg, 49 N. So then the plastic is the limit, not the soil.
-4. **What is left open is the depth, not the hold.** With a small rover the screw often stops early. Then it holds anything from nothing to 130 N.
+3. **All the way in, settled soil: about 82 N (42 to 181),** if a hand crank forces it down everywhere. Where the motor alone gets it all the way in, 75 (39 to 131) N: there the soil is on the soft side, and it still holds 2.5 kg in 99 of 100 cases. The plastic screw may only be pulled with 5 kg, 49 N. So then the plastic is the limit, not the soil.
+4. **What is left open is the depth, not the hold.** With a small rover the screw often stops early. Then it holds anything from nothing to about 120 N.
 5. **Dry sand stays hopeless: 5 N (3 to 10).** Soaked ground: about half of everything.
 
 ![Measured against calculated](measured.png)
@@ -32,7 +32,7 @@
 | Wooden stakes 35 x 22 mm, 30 cm deep, dry sandy clay loam, pulled 45 degrees **up** | 2390 N (scatter 903). Driven in at a slant: half or less | the high formula needs a stickiness of 16 to 23 kPa for that, possible in dry clay loam. The low one 86 to 126 | [Smiley and others 2003](https://auf.isa-arbor.com/content/isa/29/5/295.full.pdf), all read |
 | Steel tent stakes 25 mm, about 1 m deep, 7 sites | 45 degrees up: 688 to 2514 lb. 60 degrees up: 24 to 81 % less | the ground makes 4 times, a steep line costs a lot | [rental association 2025](https://cloud.ararental.org/Portals/0/XF/Education/Marketing/Safe%20Tenting%20Standard%20Microsite%20Assets/TentStakeStudyGuidanceDocument.pdf), all read |
 | Pocket guide for the same stakes | two thirds of the depth holds 0.54. Soaked ground holds half | the high formula gives 0.53 to 0.56 for the depth | [guide](https://hse.kaust.edu.sa/wp-content/uploads/2024/08/staking-pocket-guide.pdf), all read |
-| Stickiness of the plough layer in **seven Danish fields**, measured outdoors, moist | 9.7 to 16.8 kPa, friction 34 to 46 degrees | our "settled soil" had 3 to 8 kPa: rather too weak | [Schjonning 1991](https://dcapub.au.dk/pub/S_beretning_2176_1991.pdf), summary and tables 4 and 6 read |
+| Stickiness of the plough layer in **seven Danish fields**, measured outdoors, moist | 9.7 to 16.8 kPa, friction 34 to 46 degrees | the soils drawn in our depth model fit: 4 to 28 kPa, middle 11. The older class in `kedge/soil/stick.py`, 3 to 8, is rather too weak | [Schjonning 1991](https://dcapub.au.dk/pub/S_beretning_2176_1991.pdf), summary and tables 4 and 6 read |
 
 **Not opened, because the site refuses programs or asked for a check:** Springer (finned piles, 72 screw piles), ISSMGE library, Army report on aircraft anchors, a Michigan thesis on anchors, eScholarship, Backpackinglight, Groundgrabba, MDPI, Forest Service, Durham, Saskatchewan. I found **no** pull of a small screw with a thread in garden soil with the soil values beside it.
 
@@ -45,7 +45,7 @@
 | Correction of the formula | 1.1, times or divided by 1.25. In dry sand 1.3 | measured, table above |
 | Thread | 0.85 (0.7 to 1) of the outside width | guess between the twisted bar and our thicker core (8.4 of 11.5 mm) |
 | Top layer that holds nothing | 0 to 20 mm | guess: dry, cracked |
-| Stickiness, settled soil | half of the cases 3 to 8 kPa, half 10 to 17 | our old values, and the Danish fields |
+| Stickiness, settled soil | 4 to 28 kPa, middle 11, **the same drawn soil for depth and hold** | `soil_hardness/model.py`; the Danish fields lie in the middle of it |
 | Line above the ground | the full sum in `stick.py` | measured: 225 instead of 50 mm up left 0.67 (25 cm deep) and 0.74 (50 cm). The sum says 0.59 and 0.72: a little too careful |
 
 **The short lever formula of the machine's drawing** (`machine/holds.py`) is fine: 1 to 4 points under the full sum. **Putting the line on a ring at the ground is a big gain:** at 6 cm depth 90 % of the hold is left instead of 48.
@@ -56,11 +56,11 @@ Settled garden soil, motor, two thirds of the push. Line at the ground (ring, or
 
 | Rover | Point | Depth reached, middle | Hold | Holds 2.5 kg |
 |---|---|---|---|---|
-| 2 kg | short / long | 37 / 64 mm | 18 (0 to 131) / 42 (3 to 135) | 46 / 60 of 100 |
-| 3 kg | short / long | 71 / 90 mm | 46 (3 to 119) / 65 (9 to 132) | 61 / 73 |
-| 5 kg | short / long | 90 / 100 mm | 61 (11 to 141) / 81 (24 to 146) | 76 / **89** |
+| 2 kg | short / long | 37 / 64 mm | 19 (0 to 116) / 42 (2 to 121) | 46 / 57 of 100 |
+| 3 kg | short / long | 71 / 90 mm | 39 (2 to 117) / 60 (6 to 130) | 61 / 73 |
+| 5 kg | short / long | 90 / 100 mm | 60 (7 to 127) / 73 (17 to 139) | 77 / **86** |
 
-With the line at the neck of the screw 3 to 9 fewer of 100 pass (5 kg: 69 and 83). Dug bed: 22 to 28 N, about half pass. Damp sand: 34 to 38 N, two of three pass. Dry sand: none. All rows: [new_numbers.txt](new_numbers.txt).
+With the line at the neck of the screw 3 to 8 fewer of 100 pass (5 kg: 71 and 80). Dug bed: 22 to 28 N, about half pass. Damp sand: 34 to 38 N, two of three pass. Dry sand: none. All rows: [new_numbers.txt](new_numbers.txt).
 
 **Over 49 N does not help:** there the PLA screw is at its limit.
 
@@ -70,10 +70,10 @@ Band = how many times the upper end lies above the lower one, settled soil, all 
 
 | After | Band |
 |---|---|
-| nothing | 200 times: from nearly 0 to 130 N |
+| nothing | 200 times: from nearly 0 to 120 N |
 | **pulling the screw itself at the depth it reached, 3 times** | **1.6** |
-| only reading how deep it goes, 3 times | 4.7 |
-| pulling a plain 10 mm stick, 10 cm deep | 120 |
+| only reading how deep it goes, 3 times | 5.9 |
+| pulling a plain 10 mm stick, 10 cm deep | 115 |
 | measuring the stickiness of the soil | 160 |
 
 **So: part 1 of the [test sheet](../TEST_SHEET.md), as it is.** Press with 1.5 kg, turn it in by hand, read the depth, pull it there. If there is time for only one number: **the depth.** A stick, a jar or more reading cannot replace it.
@@ -90,6 +90,7 @@ Band = how many times the upper end lies above the lower one, settled soil, all 
 - The best test for our question, the tines, was *pushed along* in a soil bin, not pulled over. The shafts were pulled over, but are 20 times as thick. Nothing measured has both our size and our way of pulling in such soil.
 - The faster tines gave more (1.5 and 2.0). The three slow ones: 0.99, 1.00, 1.06.
 - Danish fields are not this garden.
+- **Corrected the same night:** the first version drew half of the soils anew for the hold, so depth and hold stood on different soils. Another team of this project found it. Pass rates changed by 3 of 100 at most, "all the way in" fell from 97 to 82 N.
 - My guess before the search (`my_guess_before.txt`): 0.8 of the high formula, 0.4 to 1.5. The result is better than I thought.
 
 **Files:** `cases.py` (all cases, both formulas), `new_numbers.py`, `cross_check.py`, `lever_check.py`, `picture.py`, results in the `.txt` files.

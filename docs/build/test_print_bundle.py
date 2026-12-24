@@ -76,9 +76,11 @@ def words(f, *a): return " ".join(subprocess.run(["pdftotext", "-raw", *a, f, "-
 
 def test_every_launcher_print_waits_for_the_police():
     """10, 09, 11a and 11b are launcher parts"""
-    t = words(os.path.join(B.OUT, B.PAGE_LATER))
-    for a, b in (("10_bearing_pieces.3mf", "09_soft"), ("09_soft_bumpers.3mf", "11a_winch"), ("11a_winch_turning_parts.3mf", "11b_winch")): assert "Only after the police have answered" in t[t.index(a):t.index(b, t.index(a))], a
-    assert "After 11a" in t[t.index("11b_winch_frame_and_crank.3mf"):] and "Why?" in t[:80]
+    said = {os.path.join(B.H, "PRINT_THESE_NEXT.pdf"): "Only after a yes from the police", os.path.join(B.OUT, B.PAGE_LATER): "Only after the police have answered" if B.LATER_STAYS else "Only after a yes from the police"}
+    for f, say in said.items():
+        t = words(f); t = t[t.index("Later: nothing in here"):]
+        for a, b in (("10_bearing_pieces.3mf", "09_soft"), ("09_soft_bumpers.3mf", "11a_winch"), ("11a_winch_turning_parts.3mf", "11b_winch")): assert say in t[t.index(a):t.index(b, t.index(a))], a
+        assert "After 11a" in t[t.index("11b_winch_frame_and_crank.3mf"):] and "Why?" in t[:80]
 
 
 def test_two_big_zips_and_nothing_that_waits_in_the_first():

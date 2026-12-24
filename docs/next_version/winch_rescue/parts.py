@@ -36,6 +36,7 @@ DECK_Y = tuple(-(h + SHIFT) for h in DECK_H)           # the same in the foot's 
 AHEAD, ON_CART = 42.0, tf.T(-42.0, -SHIFT, 0.0)        # the winch's front wall stands 42 behind the cart's middle
 ARM, PEN_R, PEN_D = 60.0, 38.0, 8.5
 WIDE = fits.M3_HEAD_WIDE_D
+HEX_PLAY = 0.35                            # a side, crank on the winch's shaft, which is 16.8 across flats (the launcher's own end is 17.0). The long crank has 17.4: 0.30 here
 
 
 def turned():
@@ -68,7 +69,7 @@ def foot():
 
 def crank():
     """As launch_d54.crank_solid, short, and with the pencil hole. Local: axis z, arm along x, handle up."""
-    af, hub = D.HAND_HEX[2] + 2 * fits.SLIDE, 17.0
+    af, hub = W.HEX_AF + 2 * HEX_PLAY, 17.0
     a = unary_union([Point(0, 0).buffer(hub, 64), LineString([(0, 0), (ARM, 0)]).buffer(8.5, 32), Point(ARM, 0).buffer(10.5, 48)])
     c = prim.extrude(prim.shapely_cs(a.buffer(-5.0, 16).buffer(10.0, 16).buffer(-5.0, 16)), D.CRANK_T)
     rc = af / math.sqrt(3)
@@ -164,7 +165,7 @@ def sheet():
     K.sheet(os.path.join(d, "WINCH_RESCUE.pdf"), "Hand winch pulls a stuck cart", [
         ("p", "All calculated, nothing tried. You need: the winch of plate 1 with 3 m of line, the two new parts (winch_rescue_PLA, 1 h 55, 55 g), 7 screws M3 x 8, a pencil, a luggage scale, a glove, the printed test cart with bags of sand, 3 kg together."),
         ("imgs", [(img("cart.jpg"), "The crank is on the left."), (img("pencil.jpg"), "The pencil, for a pause only.")], 112),
-        ("n", ["**Build.** Foot to the winch's front wall, 2 screws from inside. Foot to the back of the cart, 4 screws. Short crank on, 1 screw. The line leaves at the BOTTOM of the drum, goes through the left window of the deck and out over the round lip under its front edge.",
+        ("n", ["**Build.** Foot to the winch's front wall, 2 screws from inside. Foot to the back of the cart, 4 screws. Short crank on, 1 screw. The line leaves at the BOTTOM of the drum, goes through the left window of the deck and out over the round lip under its front edge. Pen mark on the line 40 cm from its knot: the mark never leaves the drum.",
                "**Anchor** 1.5 m in front, by hand: a stick 2 cm thick, 20 cm deep. Scale between line and anchor, cloth over the line.",
                "**Two people, glasses on.** One cranks and presses the sand bags down with the other hand, straight down, never forward. The other one stands a step beside the line, reads the scale and calls every kilo. Nobody in front, behind the anchor or over the line.",
                "**Crank** slowly: down at the front, up at the back. For the first turn one finger on the orange collar until it takes the drum along, while the line is still LOOSE. Line tight: no finger near it."]),

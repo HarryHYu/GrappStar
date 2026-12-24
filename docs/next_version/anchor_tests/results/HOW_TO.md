@@ -9,7 +9,7 @@ You come in with a filled form. **Nothing here has been measured yet. The exampl
 5. Rounds 13 to 15: tap **straight up**. They get their own table.
 6. **Save the table** when you are done, and send it to yourself. At the top the page says how many pulls are kept. Read it before you close the page. It keeps them in two places of the browser, but a phone can be lost. Open the page only once at a time.
 
-**The short sand test** (cart with locked wheels, cart with free wheels, one scoop): tap **sand test**. For a cart type the highest kg and the kg at the end, for the scoop the highest from 60 to 120 cm. **Save the sand table** gives `sand_short.csv` for the program `sand_short.py` in `which_ground`. It never mixes with the garden table, and this page works out nothing from it.
+**The short sand test** (cart with locked wheels, with free wheels, with wheels turned by a helper, one scoop): tap **sand test**. For a cart type the highest kg and the kg at the end, for the scoop the highest from 60 to 120 cm. For **cart turned** there is only one number, the highest on the scale, and you stop at 6 kg because the helper is near. Type the helper's push from the dry run once: it is saved in a line above the table. Left empty, the program takes our guess, 0.7 kg. **Save the sand table** gives `sand_short.csv` for the program `sand_short.py` in `which_ground`. It never mixes with the garden table, and this page works out nothing from it.
 
 Try **Practise with invented numbers** first. Your own numbers are not touched.
 

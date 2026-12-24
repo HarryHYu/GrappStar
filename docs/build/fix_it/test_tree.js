@@ -38,7 +38,7 @@ ok(N.lb1.yes == 'lbp' && N.lbp.yes == 'lbp1' && ['no', 'dk'].every(a => N.lbp[a]
 for (const [i, n] of Object.entries(N)) ok(!/(^|[(:.] ?)let go of the crank/i.test((n.do || []).join(' ')), `${i}: tells somebody to let go of the crank`);
 // the start asks for the day, four doors, and every small test hangs behind the first one
 ok(N.home.t == 'What are you doing today?' && N.home.items.length == 4 && N.home.items[0].go == 'm_small', 'start: four doors, small tests first');
-for (const m of ['m_sdrill', 'm_spull', 'm_ssand', 'm_stab', 'm_sprt', 'm_scam', 'm_eve', 'm_ee','m_winch','m_om','m_r11']) ok(N[m] && T.faults.filter(x => N[m].items.some(y => y.go == x.go && y.t == x.t)).length >= 4, `${m}: fewer than four faults`);
+for (const m of ['m_sdrill', 'm_spull', 'm_ssand', 'm_stab', 'm_sprt', 'm_scam', 'm_eve', 'm_ee','m_winch','m_om','m_r11','m_hc','m_fb','m_wd']) ok(N[m] && T.faults.filter(x => N[m].items.some(y => y.go == x.go && y.t == x.t)).length >= 4, `${m}: fewer than four faults`);
 for (const x of T.faults) ok(N[x.go], 'fault without a page: ' + x.t); ok(new Set(T.faults.map(x => x.t)).size >= 40, 'fewer than 40 faults');
 ok(fs.statSync(f).size < 8e6, 'over 8 MB'); const bare = H.replace(/id="(tree|pics)">[\s\S]*?<\/script>/g, ''); ok(!/<(link|iframe|img[^>]+src="http|script[^>]+src)/i.test(bare) && !/(src|href)=["']?(https?:)?\/\//i.test(H), 'outside link'); ok(!/fetch\(|XMLHttp|import\(/.test(bare), 'loads something');
 stop();

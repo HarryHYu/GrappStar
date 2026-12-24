@@ -16,7 +16,7 @@ st = {L: J["stress"]["3"][str(L)][0] for L in (20, 30, 50)}
 row = lambda a: f"| {a} | | | tilted / came out / still in | |"
 md = f"""# Pull it there: what does the drill hold where it stopped?
 
-**The back side of the drill test, about 10 more minutes (a guess). Do it in the same garden visit.** We found nobody who has measured this for a small drill. **You need:** the drill, the luggage scale, 1 m of cord that does not stretch, ruler, phone, glasses.
+**The back side of the drill test, about 10 more minutes (a guess). Do it in the same garden visit.** We found nobody who has measured this for a small drill. **You need:** the drill, the luggage scale, 1 m of cord that does not stretch, ruler, phone, glasses. **No luggage scale?** The thin stick of PULL_WITHOUT_A_SCALE, folder docs/build/HAVE_IT. Not built yet? Do the drill test without this page.
 
 ![Cord, drill and scale](pull_there/pull.png)
 

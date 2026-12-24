@@ -45,7 +45,7 @@ if __name__ == "__main__":
     lab(16, 257.5, "battery spring", 18.5, 249); lab(56, 257.5, "soft bridge", 71, 238); lab(14, 178.6, "nose end: hard wall", 19.4, 184); lab(52, 178.6, "bridge, squeezed", 68, 189)
     txt(88, 257.5, 108, ["*NO REAL CELL in this open box. A bare cell can short here: the spring or a slipped tool touches its button and its rim together. It turns red hot in seconds. No dummy printed? Leave part 1 out.",
       "Why the box: at a landing the cells flew off their rear contact. Now the cell sits against a hard wall at the nose end, and the soft bridge pushes the metal plate after it, so the contact stays closed.",
-      "1. Battery spring into the round hole. Bridge into the pocket at the other end, its two legs to the wall.", "2. Flat metal plate on the bridge, between its raised edges.", "3. A soft ring on the dummy's button.",
+      "1. Battery spring into the round hole (none? any spring from a dead torch will do for this try). Bridge into the pocket at the other end, its two legs to the wall.", "2. Flat metal plate on the bridge, between its raised edges. None? A piece of card.", "3. A soft ring on the dummy's button.",
       "4. The dummy's button end first: push against the plate, then press the flat end down in front of the spring.",
       "5. Out again: push it up with a finger through the window in the floor.",
       "*Right when", "a. the flat end touches the wall. A gap? Tell me how wide it is.", "b. you push the dummy 0.5 mm to the button end and it comes back by itself, ten times out of ten. Loose? A slip of card under the bridge's two legs, then tell me."], 8.8, 3.85)

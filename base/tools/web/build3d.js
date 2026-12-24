@@ -119,14 +119,14 @@ function goal() {                                  // everything that is there, 
 }
 function place(o) {
   orb = o; cam.position.set(o.t.x + o.r * Math.cos(o.el) * Math.cos(o.az), o.t.y + o.r * Math.cos(o.el) * Math.sin(o.az), o.t.z + o.r * Math.sin(o.el));
-  cam.near = Math.max(1, o.r / 60); cam.far = o.r * 30; cam.updateProjectionMatrix(); ctl.target.copy(o.t); ctl.update(); light(); needs = true;
+  cam.near = Math.max(1, o.r / 60); cam.far = o.r * 30; cam.updateProjectionMatrix(); ctl.target.copy(o.t); mine = true; ctl.update(); mine = false; light(); needs = true;
 }
 function light() { const r = orb.r; va.copy(cam.position).sub(ctl.target).normalize(); vb.set(0, 0, 1).cross(va).normalize();
   key.position.copy(ctl.target).addScaledVector(va, r).addScaledVector(vb, -r * .7); key.position.z += r * 1.1; key.target.position.copy(ctl.target);
   fill.position.copy(ctl.target).addScaledVector(va, r).addScaledVector(vb, r * 1.2); fill.target.position.copy(ctl.target); }
-let touched = false;
-ctl.addEventListener('start', () => { touched = true; fly = null; });
-ctl.addEventListener('change', () => { if (orb && !fly) { va.copy(cam.position).sub(ctl.target); orb = { t: ctl.target.clone(), r: va.length(), az: Math.atan2(va.y, va.x), el: Math.asin(va.z / va.length()) }; light(); } needs = true; });
+let touched = false, mine = false;                  // touched: a finger has turned or moved it. mine: the page itself moves the camera
+ctl.addEventListener('start', () => { fly = null; });
+ctl.addEventListener('change', () => { if (orb && !fly && !mine) { va.copy(cam.position).sub(ctl.target); orb = { t: ctl.target.clone(), r: va.length(), az: Math.atan2(va.y, va.x), el: Math.asin(va.z / va.length()) }; light(); touched = true; $('whole').hidden = false; } needs = true; });
 
 // ---- a step
 let done = {};
@@ -168,14 +168,24 @@ function keepTwice(KEY, better, state, both) {
 const take = t => { try { const o = JSON.parse(t) || {}; for (const k in o) done[k] = Math.max(done[k] || 0, +o[k] || 0); } catch (e) {} };
 const KEPT = keepTwice('b3d', t => { take(t); if (S) { words(); save(); } }, () => {}); take(KEPT.read());
 const save = () => KEPT.write(JSON.stringify(done));
+// The shapes come after the words (tools/build3d.py puts them behind this program). A step whose shapes are not there yet shows its words and waits.
+let hold = true, shown = -1;
+const there = () => [...here, ...fresh].every(i => !D.items[i] || D.mesh[D.items[i].g]) && !(S.anim && !S.anim.m);
+const loading = on => { hold = on; $('load').hidden = !on; $('play').hidden = on; };
+window.B3DMORE = () => { if (hold && S && shown >= 0 && there()) show(ci, si, true); };
 function show(c, s, quiet) {
-  const same = c === ci && S; ci = c; si = Math.max(0, Math.min(D.ch[c].steps.length - 1, s)); S = chapter().steps[si];
-  here = [...present(chapter(), si)]; fresh = new Set((S.new || []).flatMap(g => g.i));
+  const same = shown === c && S; ci = c; si = Math.max(0, Math.min(D.ch[c].steps.length - 1, s)); S = chapter().steps[si];
+  here = [...present(chapter(), si)]; fresh = new Set((S.new || []).flatMap(g => g.i)); running = false; fly = null; shown = c;
+  if (!there()) { loading(true); $('tags').innerHTML = ''; tags = []; words(); mark(quiet); return; }
+  loading(false);
   for (const id of [...here, ...fresh]) item(id);
   for (const id in T) { const t = T[id], vis = fresh.has(id) || here.includes(id), hot = fresh.has(id); t.m.visible = vis; const m = t.m.material; m.color.copy(hot ? HOT.clone().lerp(t.col, .18) : t.col); }
-  words(); const g = goal(); tagsMake(); touched = false;
+  words(); const g = goal(); tagsMake(); touched = false; $('whole').hidden = true;
   if (!same || still || !orb || window.B3D_SHOT) { place(g); fly = null; } else { let d = g.az - orb.az; while (d > Math.PI) d -= 2 * Math.PI; while (d < -Math.PI) d += 2 * Math.PI; fly = { a: orb, b: { ...g, az: orb.az + d }, t: performance.now() }; }
-  start(); done[chapter().id] = Math.max(done[chapter().id] || 0, si); save();
+  start(); mark(quiet);
+}
+function mark(quiet) {
+  done[chapter().id] = Math.max(done[chapter().id] || 0, si); save();
   if (!quiet) { const h = '#' + chapter().id + '-' + (si + 1); if (location.hash !== h) try { history.replaceState(null, '', h); } catch (e) {} }
   $('card').scrollTop = 0;
 }
@@ -192,16 +202,17 @@ function words() {
   $('need').hidden = si > 0; if (!si) $('need').innerHTML = '<b>' + c.t + '.</b> ' + c.s + '<ul>' + c.need.map(x => '<li>' + x + '</li>').join('') + '</ul>';
   $('cnt').textContent = 'Step ' + (si + 1) + ' of ' + c.steps.length;
   $('chs').innerHTML = D.ch.map((q, i) => '<button type="button" data-c="' + i + '" aria-current="' + (i === ci) + '">' + q.t + '<small>' + q.steps.length + '</small></button>').join('');
-  $('dots').innerHTML = c.steps.map((q, i) => '<button type="button" data-s="' + i + '" class="' + (i <= (done[c.id] ?? -1) ? 'd' : '') + '" aria-current="' + (i === si) + '" aria-label="Step ' + (i + 1) + ': ' + q.t.replace(/"/g, '') + '"></button>').join('');
+  const st = $('step'), n = c.steps.length; st.max = n; st.value = si + 1; st.style.setProperty('--d', Math.max(0, (done[c.id] ?? 0) / Math.max(1, n - 1) * 100) + '%'); st.setAttribute('aria-valuetext', 'Step ' + (si + 1) + ' of ' + n + ': ' + S.t);
   const last = si === c.steps.length - 1, nx = D.ch[ci + 1];
   $('prev').disabled = si === 0 && ci === 0; $('next').disabled = last && !nx; $('next').textContent = last && nx ? nx.t : 'Next';
   const cur = $('chs').children[ci]; if (cur) $('chs').scrollLeft = cur.offsetLeft - 40;
 }
 $('chs').onclick = e => { const b = e.target.closest('button'); if (b) { const c = +b.dataset.c; show(c, c === ci ? 0 : Math.min(done[D.ch[c].id] || 0, D.ch[c].steps.length - 1)); } };
-$('dots').onclick = e => { const b = e.target.closest('button'); if (b) show(ci, +b.dataset.s); };
+$('step').oninput = e => { const i = +e.target.value - 1; if (i !== si) show(ci, i); };
+$('whole').onclick = () => { if (hold) return; touched = false; $('whole').hidden = true; const p = prog, g = goal(); pose(p); if (still) place(g); else { let d = g.az - orb.az; while (d > Math.PI) d -= 2 * Math.PI; while (d < -Math.PI) d += 2 * Math.PI; fly = { a: orb, b: { ...g, az: orb.az + d }, t: performance.now() }; } };      // back to the view of the step
 const step = d => { const n = si + d; if (n < 0) { if (ci) show(ci - 1, D.ch[ci - 1].steps.length - 1); } else if (n >= chapter().steps.length) { if (D.ch[ci + 1]) show(ci + 1, 0); } else show(ci, n); };
 $('next').onclick = () => step(1); $('prev').onclick = () => step(-1);
-addEventListener('keydown', e => { if (e.key === 'ArrowRight') step(1); else if (e.key === 'ArrowLeft') step(-1); });
+addEventListener('keydown', e => { if (e.target.id === 'step') return; if (e.key === 'ArrowRight') step(1); else if (e.key === 'ArrowLeft') step(-1); });
 
 // ---- names of the new parts, beside them
 function tagsMake() { $('tags').innerHTML = ''; tags = S.anim && !(S.new || []).length ? [] : (S.new || []).filter(g => g.l).map(g => { const l = document.createElement('i'), s = document.createElement('span'); s.textContent = g.l; $('tags').append(l, s); return { g, l, s, w: 0 }; }); tags.forEach(t => { t.w = t.s.offsetWidth; t.h = t.s.offsetHeight; }); }
@@ -232,18 +243,18 @@ R.domElement.addEventListener('pointerup', e => {
   if (hit) { tip.textContent = D.items[hit.object.userData.id].n; tipT = setTimeout(() => { tip.hidden = true; }, 3500); }
 });
 
-function size() { const w = box.clientWidth, h = box.clientHeight; if (!w || !h) return; R.setSize(w, h, false); R.domElement.style.width = w + 'px'; R.domElement.style.height = h + 'px'; cam.aspect = w / h; cam.updateProjectionMatrix(); if (S && !touched) { const p = prog; place(goal()); pose(p); } needs = true; }
+function size() { const w = box.clientWidth, h = box.clientHeight; if (!w || !h) return; R.setSize(w, h, false); R.domElement.style.width = w + 'px'; R.domElement.style.height = h + 'px'; cam.aspect = w / h; cam.updateProjectionMatrix(); if (S && !hold && !touched) { const p = prog; place(goal()); pose(p); } needs = true; }
 function tick(now) {
   if (fly) { const u = ease((now - fly.t) / 650), a = fly.a, b = fly.b, l = (x, y) => x + (y - x) * u, end = u >= 1; const o = { t: a.t.clone().lerp(b.t, u), r: l(a.r, b.r), az: l(a.az, b.az), el: l(a.el, b.el) }; place(o); if (end) fly = null; }
   if (running) { const p = Math.max(0, Math.min(1, (now - t0) / dur)); pose(p); if (p >= 1) running = false; }
-  if (needs) { needs = false; R.render(scene, cam); tagsPlace(); }
+  if (needs && !hold) { needs = false; R.render(scene, cam); tagsPlace(); }
   requestAnimationFrame(tick);
 }
 function fromHash() { const m = /^#([a-z]+)-(\d+)$/.exec(location.hash); if (!m) return null; const c = D.ch.findIndex(q => q.id === m[1]); return c < 0 ? null : [c, +m[2] - 1]; }
 addEventListener('hashchange', () => { const h = fromHash(); if (h) show(...h, true); });
 requestAnimationFrame(() => setTimeout(() => {
   const h = fromHash() || [0, Math.min(done[D.ch[0].id] || 0, D.ch[0].steps.length - 1)];
-  size(); show(...h, true); size(); new ResizeObserver(size).observe(box); $('load').remove(); requestAnimationFrame(tick);
+  size(); show(...h, true); size(); new ResizeObserver(size).observe(box); requestAnimationFrame(tick);
   window.B3DAPI = { show: (c, s) => show(c, s), pose, orbit: () => orb, info: () => ({ ci, si, here: here.length, fresh: fresh.size }), n: D.ch.map(c => c.steps.length), draw: () => { R.render(scene, cam); tagsPlace(); },
     seen: () => {                                  // for the test: how far the new parts reach, apart and in place, in parts of the picture (inside = -1 .. 1), and how big they are
       const out = [1e9, -1e9, 1e9, -1e9];

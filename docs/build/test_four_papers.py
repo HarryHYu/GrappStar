@@ -22,7 +22,7 @@ SHARED = [
     ("of 100 places: the screw", (10,), 0, [(SHORT, rf"the scoop, in {X} the screw"), (REPORT, rf"laid out by hand, and in {X} the screw"), (WORK, rf"it is last \({X}\)"), (WAY, rf"Set a screw first {X} of 100")]),
     ("of 100 places: the scoop, thrown and laid out together", (32,), 0, [(SHORT, rf"in {X} it is the scoop"), (REPORT, rf"in {X} it is the scoop")]),
     ("of 100 places: the scoop, each way", (16,), 0, [(WAY, rf"Throw a scoop {X}"), (WAY, rf"no launcher\) {X}")]),
-    ("weight of the test cart, kg", (5,), 0, [(SHORT, rf"A cart of {X} kilograms, sunk in dry sand"), (WAY, rf"Cart of {X} kg, 5 rounds"), (SAND, rf"\*\*Prediction in kg, {X} kg cart")]),
+    ("weight of the test cart, kg", (5,), 0, [(SHORT, rf"A cart of {X} kilograms, sunk in dry sand"), (WAY, rf"Cart of {X} kg, 6 rounds"), (SAND, rf"\*\*Prediction in kg, {X} kg cart")]),
     ("guess, cart with locked wheels, kg", (5,), 0, [(SHORT, rf"locked wheels {X} kilograms"), (SAND, rf"\*\*locked\*\*, printed cart [^|]*\| \*\*{X} \(")]),
     ("guess, cart with free wheels, kg", (2.8,), 0, [(WHEEL, rf"Turning freely \|[^|]*\|[^|]*= {X} kg"), (WHEELP, rf"turning {X} \(1\.3 to 5\.5\)"), (SHORT, rf"wheels free {X} kilograms"), (SAND, rf"Wheels \*\*free\*\* \| \*\*{X} \("), (SANDP, rf"Free,? highest(?: / / / / /)? ?{X} \(1\.3 to 5\.5\)")]),
     ("pulls measured by others that check our formula", (66,), 0, [(HOLD, rf"44 cases \({X} pulls\)"), (CLASS, rf"checked against {X} pulls measured by others"), (WORK, rf"compared with {X} pulls that others had measured")]),

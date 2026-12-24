@@ -3,6 +3,7 @@ the published page. Every step shows what is already there, the new parts slide 
 the machine where a step is a test.
 
     GRAPPSTAR_BUILD=D51 ../kedge/.venv/bin/python -m tools.build3d [OUT.html]
+    ... -m tools.build3d --look [OUT.html]     only buttons, words or looks have changed: takes the model out of the finished file
 
 Shapes: the launcher from the CAD (tools.assembly), the dart from kedge/out37. The words are here, in the same order as the
 sheets of tools/stages.py and kedge/buildsheet37.py; when a step changes there, change it here (tests/test_build3d.py compares the
@@ -15,6 +16,7 @@ import hashlib
 import json
 import math
 import os
+import re
 import sys
 import tempfile
 
@@ -290,10 +292,41 @@ def page(data, out):
     web = os.path.join(BASE, "tools", "web")
     t = open(os.path.join(web, "build3d.html")).read()
     js = open(os.path.join(web, "build3d.js")).read()
-    s = t.replace("/*DATA*/", "window.B3D=" + json.dumps(data, separators=(",", ":")) + ";").replace("/*APP*/", js)
+    note = open(os.path.join(os.path.dirname(BASE), "scripts", "copy_note.html")).read().strip()
+    # words and buttons first, so that they work within seconds on a slow line; then the shapes in the order in which the steps need them, then the moving tests
+    J = lambda x: json.dumps(x, separators=(",", ":"))
+    order, seen, moves = [], set(), []
+    for c, q in enumerate(data["ch"]):
+        for k, st in enumerate(q["steps"]):
+            ids = list(st.get("on", [])) + [i for g in st.get("new", []) for i in g["i"]] + list(st.get("only") or [])
+            for i in ids:
+                g = data["items"][i]["g"]
+                if g not in seen: seen.add(g); order.append(f"B3D.mesh[{g}]={J(data['mesh'][g])};")
+            if st.get("anim"): order.append(f"B3D.ch[{c}].steps[{k}].anim.m={J(st['anim']['m'])};")
+    order += [f"B3D.mesh[{g}]={J(m)};" for g, m in enumerate(data["mesh"]) if g not in seen]
+    bare = dict(data, mesh=[], ch=[dict(q, steps=[dict(st, anim=dict(st["anim"], m=None)) if st.get("anim") else st for st in q["steps"]]) for q in data["ch"]])
+    shapes, now = [], ""
+    for x in order:                                                    # pieces of about 200 kB: each one can be used as soon as it is there
+        now += x
+        if len(now) > 200_000: shapes.append(now); now = ""
+    tags = "\n".join(f"<script>{x}B3DMORE()</script>" for x in shapes + [now])
+    s = t.replace("<!--COPY NOTE-->", note).replace("/*DATA*/", "window.B3D=" + J(bare) + ";").replace("/*APP*/", js).replace("<!--SHAPES-->", tags)
     with open(out, "w") as f:
         f.write(s)
     return len(s)
+
+
+def data_of(s):
+    """The model out of a finished page, whatever order it stands in there."""
+    read, i = json.JSONDecoder().raw_decode, s.index("window.B3D=") + len("window.B3D=")
+    d, i = read(s, i)
+    d["mesh"] = dict(enumerate(d["mesh"]))
+    for m in re.finditer(r"(?:<script>|;)B3D\.(?:mesh\[(\d+)\]|ch\[(\d+)\]\.steps\[(\d+)\]\.anim\.m)=", s[i:]):
+        x = read(s, i + m.end())[0]
+        if m[1]: d["mesh"][int(m[1])] = x
+        else: d["ch"][int(m[2])]["steps"][int(m[3])]["anim"]["m"] = x
+    d["mesh"] = [d["mesh"][k] for k in range(len(d["mesh"]))]
+    return d
 
 
 def build():
@@ -312,6 +345,10 @@ def build():
 
 def main(argv=None):
     a = argv if argv is not None else sys.argv[1:]
+    if a[:1] == ["--look"]:                                            # only the page round the model has changed: keep the model of the finished file, to the letter
+        out = a[1] if a[1:] else os.path.join(BASE, "print_sets", "BUILD_IN_3D.html")
+        print(out, page(data_of(open(out).read()), out))
+        return
     out = a[0] if a else os.path.join(BASE, "print_sets", "BUILD_IN_3D.html")
     data, L = build()
     size = page(data, out)

@@ -1,5 +1,5 @@
 drum: 5 m of 1 mm line need 8 layers, outside 12.7 mm (flange 12.2)
-pull at the line, motor stopped at 0.13 N m, losses in rollers and bearings 25 %: 0.0 m wound 16 N, 0.5 m wound 14 N, 1.1 m wound 12 N, 1.7 m wound 11 N, 2.4 m wound 10 N, 3.2 m wound 9 N, 4.1 m wound 9 N, 5.0 m wound 8 N, 6.0 m wound 7 N
+pull at the line, motor stopped at 0.13 N m, losses in rollers and bearings 33 %: 0.0 m wound 14 N, 0.5 m wound 12 N, 1.1 m wound 11 N, 1.7 m wound 10 N, 2.4 m wound 9 N, 3.2 m wound 8 N, 4.1 m wound 8 N, 5.0 m wound 7 N, 6.0 m wound 7 N
 time to wind 1 m at 60 turns a minute, small drum: 26 s
 2 kg: need 7 N at a wheel share of 0.3, 12 at 0.5.  Pulled backward, line 134 mm high, 14 cm behind the rear wheels: tips at 18 N level, 16 N with the line 10 deg down
 3 kg: need 10 N at a wheel share of 0.3, 17 at 0.5.  Pulled backward, line 134 mm high, 14 cm behind the rear wheels: tips at 31 N level, 27 N with the line 10 deg down

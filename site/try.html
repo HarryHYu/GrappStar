@@ -11,7 +11,7 @@
 <link rel="stylesheet" href="css/fonts.css">
 <link rel="stylesheet" href="css/edges.css">
 <link rel="stylesheet" href="css/site.css">
-
+<noscript><style>.ask .tell,.ask .knobs,.ask .because,.toy .field,.toy .knobs,.toy #bite{display:none!important}</style></noscript>
 <noscript><style>video[data-play],svg.draw:empty,body:not(.p-try) label.c,body:not(.p-try) .seg,.bench .open,.bench .told,.bench .pick,.again,.arrows,.stage,.pick.big{display:none!important}</style></noscript>
 </head>
 <body class="p-try" data-kg="6" data-ready="6.6">
@@ -25,7 +25,12 @@
 <main id="main">
 <section class="band sky ask" id="ask">
   <div class="in"><div class="head" style="margin-bottom:22px"><h1>Would any of this help my robot?</h1>
-    <p class="lead">Tell us about your robot, and we say honestly what our sums say. Everything is calculated. Nothing on this page has been built or tested, except today's launcher in parts.</p></div></div>
+    <p class="lead">Tell us about your robot, and we say honestly what our sums say. Everything is calculated. Nothing on this page has been built or tested, except today's launcher in parts.</p>
+    <noscript><div id="plain"><h2 style="margin-top:34px">This page calculates, so it needs JavaScript</h2><p class="lead" style="margin:14px 0">Here are its three answers for one robot: 3 kg, dry sand, level ground, wheels that turn slowly.</p>
+      <ul class="rows lead"><li><b>Stuck now?</b> On paper, yes: throw a scoop with the light launcher. It works while the pull stays under 0.53 of the weight. We would still not build this next.</li>
+      <li><b>Starts to slip?</b> Stop now, and drive back the way you came.</li>
+      <li><b>Not yet?</b> First: stop at the first slip and drive back. Besides that, on paper: lay out a scoop by hand before you drive in. It works while the pull stays under 0.62 of the weight.</li></ul>
+      <p style="margin-top:16px"><a href="next.html#who">More numbers are on the page What comes next</a></p></div></noscript></div></div>
   <div class="tell"><svg class="draw" id="r-pic" viewBox="0 0 720 270" role="img" aria-label="Your robot"></svg><noscript><p class="capn">This drawing needs JavaScript. It shows: Your robot</p></noscript><p id="r-say" aria-live="polite"></p></div>
   <div class="in">
     <div class="knobs">
@@ -98,7 +103,7 @@
   <div class="cols">
     <div class="small dim m"><p>State of 23 December 2026. No complete machine exists yet, nothing of this version has been fired, and no drill of it has been in soil. Hollow figures on this site are calculated, solid ones are real.</p><p>Pictures are rendered from the drawings. Built with the help of AI.</p></div>
     <ul class="small"><li><a href="dart.html">Dart</a></li><li><a href="launcher.html">Launcher</a></li><li><a href="films.html">Films</a></li><li><a href="proof.html">Proof</a></li></ul>
-    <ul class="small"><li><a href="why.html">Why</a></li><li><a href="build.html">Build</a></li><li><a href="next.html">Next</a></li><li><a href="try.html">Try it</a></li><li><a href="proof.html#made">How it was made</a></li><li><a href="story.html">How it got here</a></li></ul>
+    <ul class="small"><li><a href="why.html">Why</a></li><li><a href="build.html">Build</a></li><li><a href="next.html">Next</a></li><li><a href="try.html">Try it</a></li><li><a href="proof.html#made">How it was made</a></li><li><a href="story.html">How it got here</a></li><li><a href="data.html">Open data</a></li></ul>
   </div>
 </footer>
 <script src="app/site.js" data-run="js/try.js" defer onerror="document.documentElement.className='broken'"></script>

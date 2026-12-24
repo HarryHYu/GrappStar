@@ -1,8 +1,6 @@
 #!/usr/bin/env python3
 """PLAN_YES.md, PLAN_HALF.md, PLAN_NO.md -> one page PDF each.   kedge/.venv/bin/python docs/report/after_the_drill_test/make_plans.py
-Checks the calendars: every day from 24 December to 15 January once, nothing on 25 and 26 December, at most 2 hours
-in December, 4 on 2 to 7 and 10 to 13 January, 1 on the other days. Then it draws THREE_DOORS.pdf."""
-import datetime as dt
+Checks that no plan has days of its own: the calendar's day counts. Then it draws THREE_DOORS.pdf."""
 import os
 import re
 import sys
@@ -13,35 +11,28 @@ import make_pdf as M                                   # noqa: E402
 from reportlab.platypus import Paragraph, SimpleDocTemplate, Table     # noqa: E402
 from pypdf import PdfReader                            # noqa: E402
 
-MON = dict(Dec=(2026, 12), Jan=(2027, 1))
-
-
-def calendar(txt):
-    day, total = dt.date(2026, 12, 24), 0.0
-    for a, b, mon, h in re.findall(r"^\| (\d+)(?: to (\d+))? (Dec|Jan) \|.*?\| ([\d.]+) \|[^|]*\|$", txt, flags=re.M):
-        for d in range(int(a), int(b or a) + 1):
-            assert dt.date(*MON[mon], d) == day, (day, a, b, mon)
-            most = 2 if mon == "Dec" else 4 if d in (2, 3, 4, 5, 6, 7, 10, 11, 12, 13) else 1
-            assert float(h) <= most and not (mon == "Dec" and d in (25, 26) and float(h)), (day, h)
-            total += float(h); day += dt.timedelta(1)
-    assert day == dt.date(2027, 1, 16), day
-    return total
+def no_days(n, txt):
+    """The days stand in the calendar only. A plan names the step of the calendar, not the date."""
+    assert "The calendar's day counts." in txt, n
+    left = re.findall(r"\b\d+ (?:to \d+ )?(?:Dec|Jan)\w*", txt.replace("**Changed on 24 December:**", "")); assert not left, (n, left)
+    rows = re.findall(r"^\| (?!In the calendar|---)([^|]+) \| [^|]+ \|[^|]*\|$", txt[txt.index("| In the calendar |"):], flags=re.M)
+    assert rows[:3] == ["The drill again", "Garden, first morning", "Garden, second morning"], (n, rows)
 
 
 M.fonts(); W = M.A4[0] - 24 * M.mm
 for n in ("YES", "HALF", "NO"):
-    txt = open(f"{H}/PLAN_{n}.md", encoding="utf-8").read(); assert "\u2014" not in txt; hours = calendar(txt); out = f"{H}/PLAN_{n}.pdf"
+    txt = open(f"{H}/PLAN_{n}.md", encoding="utf-8").read(); assert "\u2014" not in txt; no_days(n, txt); out = f"{H}/PLAN_{n}.pdf"
     for M.FS in (10.8, 10.5, 10.2, 9.9, 9.6, 9.4, 9.2, 9.0, 8.8, 8.6, 8.4, 8.2):            # the largest letters that fit on one page
         head, *body = txt.split("\n")
         st = [Paragraph(M.inline(head[2:]), M.style("h1", fontName="Sans-Bold", fontSize=15, leading=18, spaceAfter=4))] + M.blocks(body, W)
         for x in st:
-            if isinstance(x, Table) and x._cellvalues[0][0].text == "Day": x._argW = x._colWidths = [62, W - 62 - 36 - 108, 36, 108]
+            if isinstance(x, Table) and x._cellvalues[0][0].text == "In the calendar": x._argW = x._colWidths = [112, W - 112 - 118, 118]
             elif isinstance(x, Table): x._argW = x._colWidths = [W / 2, W / 2]
         def foot(c, d): c.setFont("Sans", 7.5); c.drawRightString(M.A4[0] - 12 * M.mm, 5 * M.mm, "Calculated and planned, 24 December 2026. Print times are from a slicing program.")
         SimpleDocTemplate(out, pagesize=M.A4, leftMargin=12 * M.mm, rightMargin=12 * M.mm, topMargin=8 * M.mm, bottomMargin=9 * M.mm, title=f"Plan {n}", author="", invariant=1).build(st, onFirstPage=foot, onLaterPages=foot)
         if len(PdfReader(out).pages) == 1: break
     else: sys.exit(f"PLAN_{n} does not fit on one page")
-    print(f"PLAN_{n}: one page, letters {M.FS}, {hours:g} hours in all")
+    print(f"PLAN_{n}: one page, letters {M.FS}")
 
 
 # ---- the overview: one picture, three doors
@@ -65,11 +56,11 @@ def three_doors():
     pic(R + "/docs/next_version/drill_bite/img/bite.png", m, PH - 208, 370, 158)
     y = text("Turn one drill into the ground: 150 g, 300 g, 1 kg.", 415, PH - 56, PW - 415 - m, 13, True, 6)
     y = text("Sheet: BITE_TEST. **Yes** = past 2 cm and still going. **No** = under 1 cm after 40 turns.", 415, y, PW - 415 - m, 11.5, gap=6)
-    y = text("Three tries are few. So repeat on 27 December, then choose your door.", 415, y, PW - 415 - m, 11.5, gap=6)
-    text("**Test not done by 27 December? Take the middle door, road B,** and do the test in the first dry hour.", 415, y, PW - 415 - m, 11.5)
+    y = text("Three tries are few. So do it again another day, then choose your door. The calendar's day counts.", 415, y, PW - 415 - m, 11.5, gap=6)
+    text("**Test not done when you have to choose? Take the middle door, road B,** and do the test in the first dry hour.", 415, y, PW - 415 - m, 11.5)
     gap = 14; w = (PW - 2 * m - 2 * gap) / 3; top, bot = PH - 240, 26
     doors = [("YES", "It goes in at 150 g in ordinary ground, also held flat.", H + "/img/dart.png", None, "the dart's soft parts, 40 min",
-              "Test one drill with its motor. Then wire the dart. In the garden on 5 January.", "PLAN_YES"),
+              "The two garden mornings. After both hand-ins: one drill with its motor, then wire the dart.", "PLAN_YES"),
              ("HALF", "Only with more push, or only in a bed dug today.", R + "/docs/next_version/drill_bite/tips.png", (150, 60, 1235, 630), "four drill ends, 1.9 h. Road B, with dry sand in reach: also the scoop, 4.4 h",
               "Measure why with the rod. Then try four ends side by side.", "PLAN_HALF"),
              ("NO", "Not even at 1 kg, also not in the bed. Check first: turned the right way?", R + "/docs/next_version/anchor_tests/img/pieces.png", None, "four drill ends, 1.9 h. With dry sand in reach: also the scoop, 4.4 h",
@@ -83,7 +74,7 @@ def three_doors():
         t = min(t, top - 66); pic(fn, x + 8, t - 134, w - 16, 130, crop); t -= 144
         t = text("**Print next:** " + prints + ".", x + 10, t, w - 20, 11.5, gap=5); t = text("**Do:** " + do, x + 10, t, w - 20, 11.5, gap=5)
         t = text("Read: " + page, x + 10, t, w - 20, 11.5, True); assert t > bot, (name, t)
-    c.setFont("Sans-Bold", 10.5); c.drawString(m, 11, "Behind every door: garden plate first, no strong black dart parts. Launcher before 8 January: YES and HALF only the key test and plate 1, NO nothing.")
+    c.setFont("Sans-Bold", 10.5); c.drawString(m, 11, "Behind every door: garden plate first, no strong black dart parts. Launcher before Conrad is handed in: YES and HALF only the key test and plate 1, NO nothing.")
     c.save(); assert len(PdfReader(out).pages) == 1; print("THREE_DOORS: one page")
 
 

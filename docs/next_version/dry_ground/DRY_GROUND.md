@@ -17,6 +17,16 @@
 
 **The worst trap: the door NO.** "Under 1 cm even with 1 kg" in bone dry ground, and in a dry bed, would close the dart's road because of the weather. **A no in dry ground is a no for dry ground only.** Before door NO the drill gets its tries in moist or watered ground too.
 
+### The rule, decided on 24 December. The same words in five places
+
+> **NO counts only if the drill was also tried in moist or watered ground.**
+> **Too dry to say. Water one spot (one can, two evenings before) and try again.**
+
+- **For whom:** all six tries with 1 kg stayed under 1 cm (three in ordinary ground, three in the bed or bucket). At least one of the two lines must have been moist, wet or watered. Both dry: no door, the second sentence.
+- **Nobody wrote if it was dry or moist?** No door either: ask first. A yes, and the plan HALF, need nothing new.
+- **A yes on a watered spot** is a yes for watered ground, and the word stays in the sentence.
+- **The five places:** drill form (`BITE_TEST`, `THREE_DOORS`), thin folder page 5, `scripts/after_a_test.py`, the phone page (`today_page`), the test kit page (`enter.html` and `analyse.py`). `check_five.py` compares them.
+
 ## 2. Water: how much, how long, how deep
 
 | Soil | 10 litres on a square metre reach | 30 litres reach | Goes in, once the top is wet |

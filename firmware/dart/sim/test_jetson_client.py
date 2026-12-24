@@ -76,7 +76,7 @@ class JetsonClientTest(unittest.TestCase):
     def test_01_status_phase_clock(self):
         s = self.d.status()
         self.assertEqual(s["phase"], "IDLE")
-        self.assertTrue(s["fw"].startswith("kedge-dart-v4"), s["fw"])
+        self.assertTrue(s["fw"].startswith("kedge-dart-v5"), s["fw"])
         self.assertEqual(s["warnings"], [])
         self.assertIsNotNone(self.d.clock_offset())
         self.assertTrue(self.d.link()["connected"])

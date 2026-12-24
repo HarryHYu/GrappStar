@@ -1,4 +1,4 @@
-# KEDGE dart HTTP API (contract C2, firmware kedge-dart-v4.9, dart v37)
+# KEDGE dart HTTP API (contract C2, firmware kedge-dart-v5.0, dart v37)
 
 In one paragraph: the dart has three motor channels: the pods (`deploy`), the righting leg (`kick`, the name of an older
 part that used the same channel) and the drills. There is no foot: `motors.foot` is always 0 and keys `4` / `$` are
@@ -46,11 +46,11 @@ in `/status`). To line it up with the Jetson clock, read `t_ms` from `/status`.
 JSON, always 200. Example (written by the host test to `test/out/status_anchoring.json`):
 
 ```json
-{"fw":"kedge-dart-v4.9","t_ms":5535,"phase":"ANCHORING","fault":null,"rail_V":7.60,"current_mA":24,"peak_mA":24,
+{"fw":"kedge-dart-v5.0","t_ms":5535,"phase":"ANCHORING","fault":null,"rail_V":7.60,"current_mA":24,"peak_mA":24,
  "speed":255,"motors":{"deploy":1,"kick":0,"drills":0,"foot":0},"seq":"deploy + drills","armed":false,
  "auto_on_landing":true,"landed":true,"roll":1.5,"pitch":-3.2,"accel_g":1.01,"peak_g":8.00,"ina_ok":true,"imu_ok":true,
  "t_launch_ms":3000,"t_land_ms":4010,"log_frozen":false,"reset":"poweron","arms_on_stops":false,"warnings":[],"video":true,"batt":"ok",
- "batt_V":7.60,"orient":"upright","tilt_deg":0,"roll_g":0,"pitch_g":0,"soil_mA":-1,"moving":false,"ground":null,"ground_why":"","event":"auto: upright (tilt 0 deg), deploy with drills spinning"}
+ "batt_V":7.60,"orient":"upright","tilt_deg":0,"roll_g":0,"pitch_g":0,"soil_mA":-1,"moving":false,"ground":null,"ground_why":"","leg_front":false,"rest_s":0,"restarted_in_flight":false,"event":"auto: upright (tilt 0 deg), deploy with drills spinning"}
 ```
 
 | Field | Type | Meaning |
@@ -78,13 +78,16 @@ JSON, always 200. Example (written by the host test to `test/out/status_anchorin
 | `arms_on_stops` | bool or null | are the drill arms down on their printed stops? `true`: the anchor pushed them down until the motor stalled where the count expects the stop. `false`: folded, on the way, or stopped before the end. `null`: not known (after every restart, after the arms were moved by hand, or when the count cannot tell). It stays through `/stop` and with time, until the arms move again. Only with `true` may the cable pull hard: with `false`, `null` or without the field a pull loads the small gear of the arm motor instead of the printed stops. There is no sensor on the arms: in soil that holds them in the last fifth of the swing, `true` can be said from about 40 of the 49.75 deg |
 | `warnings` | array of strings | what went less than perfectly in the last `/auto` or `/release`, empty when clean: `drills_stalled` (stone or full depth), `pods_time_limit` (it is not sure that the arms are on their stops: firm soil, a time limit, no stall seen, or a count that cannot tell; after `/release`: look whether the arms are up), `depth_limited` (v4.2: the deploy guard stopped the pods part way, firm soil or a stone), `tail_up` (v4.5: the drills are finished but the tail is still in the air, so the screws are not all the way in). `ANCHORED` with warnings may be a weak anchor. `ANCHORED` without `pods_time_limit` and `depth_limited` always has `arms_on_stops` true. `drills_free` (v4.9: the drills turned as if there was nothing to bite, although nothing else warned). **`ANCHORED` does not say that the dart is in the ground: see `ground`.** (`foot_stalled`, `kick_plant_time_limit`, `kick_already_down` belong to v4.2 and are never set any more) |
 | `video` | bool | v4.1: camera + VTX power wanted on (the optional switch on D10; without it the video is always on) |
-| `batt` | string | v4.1: battery at rest (no motor for 1 s): `ok`, `low` (under 6.8 V: about 10 % left), `critical` (under 6.4 V: `/auto` refused, video switched off, `/release` and keys still work), `none` (rail under 3 V: plug out), `unknown` (no reading yet). 0.1 V hysteresis |
+| `batt` | string | v4.1: battery at rest (no motor for 1 s): `ok`, `low` (under 6.8 V: about 10 % left), `critical` (under 6.6 V: `/auto` refused, video switched off, `/release` and keys still work), `none` (rail under 3 V: plug out), `unknown` (no reading yet). 0.1 V hysteresis |
 | `batt_V` | number | v4.1: the resting battery voltage behind `batt` (-1 before the first reading) |
 | `orient` | string | v4.1: from the BNO085 accelerometer while still: `upright`, `leaning` (roll 10 to 60 deg), `side`, `inverted`, `nose_down`, `nose_up`, `unknown` (IMU silent or moving). Until the nose axis is set (`imuNoseAxis`, BENCH_TEST step 7) only `upright` / `side` / `inverted` from the tilt (70 / 120 deg). Report only: the v4.3 righting decides on `tilt_deg` |
 | `tilt_deg` | number | v4.1: angle between the dart's up axis and straight up (0 when `orient` is unknown). v4.3: `/auto` rights the dart first when this is 15 or more |
 | `roll_g`, `pitch_g` | number | v4.1: body roll and nose pitch from gravity (0 until the nose axis is set) |
 | `ground` | string or null | v4.9, only while `ANCHORED` (else null): `"in"`, `"not_sure"` or `"not_in"`. `in` only when all of this holds: the tail is down (attitude known), the drills were under a load like soil (from `soilInMa` 250 mA to the depth guard) for at least `soilInMs` 1.5 s, the arms are on their stops, no drill stall, no depth limit, not forced, the dart turned by no more than `turnMaxDeg` 15 deg between the arms going down and the end of drilling, and nothing has moved it since. `in` means **arms down, not pulled yet** (`ground_why` says so): drills only 14 to 20 mm deep with the arms down look the same to the dart, only a pull that holds shows the rest. Arms pushed out by hand (key `1`) and not folded again are never taken for surely down. `not_in`: the drills turned free, or the tail is still up (after a righting roll only with a second sign: depth limit, drill stall or arms not down; else `not_sure`, the tail test cannot tell on a slope). The two limits are **guesses** until a drill has turned in real soil. The motion sensor cannot see a tip that slides over flat ground: the drill current is the proof against that |
 | `ground_why` | string | the reason for `not_sure` or `not_in` in plain words; for `in`: `arms down, not pulled yet` |
+| `leg_front` | bool | v5.0: the switch "leg out in front before the drills finish" (`KEDGE_LEG_FRONT` in `kedge_logic.h`, **off** as delivered; see below) |
+| `rest_s` | int | v5.0: seconds the drill motors still have to rest after a long drilling with the leg out; `/auto` answers 409 `motors hot ...` until then. Kept over a restart |
+| `restarted_in_flight` | bool | v5.0: the dart restarted while it flew. Only told: it is not armed and no motor moves. Look, then STOP, RELEASE, AUTO. `/auto`, `/release` and `/arm` clear it |
 | `soil_mA` | number | v4.1: highest drill-pair current read alone while the augers were in soil in the last `/auto` (at 8.0 V; -1 = none). dart-physics: about 160 sand, 640 loam (7.4 V) |
 | `moving` | bool | v4.1: while `ANCHORED`: the dart tilted over 2 deg from where it anchored, or \|a\| off 1 g by 0.15 g, for 200 ms (the anchor is moving under the tow: stop the tow). Event `anchor moving` on each start |
 | `event` | string | last event line |
@@ -292,7 +295,7 @@ event `pods held in soil, milling up`) and only give `PODS_JAM` after 5 s withou
 - Arming clears a latched fault. Key `A` toggles: when disarmed it arms with `auto=1`.
 - Refused while `ANCHORED` (`anchored: release first`), and whenever the kick or the pods are known to be more than
   10 % out (`legs out: release first`, for example after an aborted anchor or a hand move), without the BNO085 (`no IMU`), with `auto=1` and no INA219, while a sequence runs, in `FLIGHT`, and with
-  `auto=1` when the rail is under 6.6 V at rest, including 0 V with the plug out (`battery low`; a log-only arm is
+  `auto=1` when the rail is under 7.0 V at rest, including 0 V with the plug out (`battery low`; a log-only arm is
   still allowed).
 - An arm expires after 15 min without a launch (event `arm expired`).
 - Idempotent: use this instead of the `A` toggle. Arm right before the shot, because `/stop` disarms.
@@ -414,6 +417,18 @@ dart goes from `FLIGHT` straight to `ANCHORING`. A client waiting for `ANCHORED`
   foul the tether, and the landing detector starts the sequence itself on landing. If detection fails, the 15 s timeout
   ends FLIGHT, and `/stop` ends it at once.
 - Manual keys and `/release` are refused during FLIGHT for the same reason.
+
+## Changes from v4.9 to v5.0 (24 Dec 2026, for client authors)
+
+- `fw` is `kedge-dart-v5.0`: a client that compares with `startswith("kedge-dart-v4")` no longer matches.
+- New status fields `leg_front`, `rest_s`, `restarted_in_flight` (above).
+- Battery: arming with auto on landing is refused under 7.0 V (was 6.6), `/auto` under 6.6 V (was 6.4), the video goes off
+  under 6.8 V (was 6.4). `/release` is always allowed.
+- Only with the switch on: after the arms are on their stops the leg swings out in front (`seq` `leg out in front: swinging`,
+  `settling`, `drilling`, `leg back`), the drills turn up to 90 s, the leg comes back when the tail has sunk 5 degrees (or has
+  risen and come down 2 degrees again, or time is over, or anything is doubtful), then the drills finish. A client must keep the
+  rope loose meanwhile. New warnings `leg_no_sink`, `leg_blocked`, `leg_jam` (with the first and last, `ground` is not `in`).
+  After more than 30 s of drilling in such a try: 10 minutes of rest.
 
 ## Changes from v4.8 to v4.9 (24 Dec 2026, for client authors)
 

@@ -34,4 +34,4 @@ The push matters less: twice the 47 g gives 14 instead of 7. The motor hardly ma
 **`BITE_TEST` already has it**, on the second drill day behind the door YES. That order is right: if none of the three leaning tries with 150 g says yes, the dart gets past 2 cm in about 1 of 100 such gardens, and the 50 g tries can be saved.
 **One thing to add:** write moist or dry and the days since rain beside the 50 g line too. A yes after rain says nothing about a dry week.
 
-Files: `chance.py` (my sum), `compare.py` (after reading theirs). Sources for the hardness: the Milan paper read in full; other parks and pastures (0.8 to over 3 MPa in the top 5 cm) only from search results, not checked in the papers.
+Files: `chance.py` (my sum), `compare.py` (after reading theirs). Sources for the hardness: the table and the results of the Milan paper, read in the paper itself, not all of it; other parks and pastures (0.8 to over 3 MPa in the top 5 cm) only from search results, not checked in the papers.

@@ -68,3 +68,10 @@ def test_nothing_in_the_small_zip_names_a_file_that_is_not_in_it(tmp_path):
     assert names_missing({"x": "Take 05_drill_guide.3mf or STRIP.pdf"}, s) == {"x": ["05_drill_guide.3mf", "STRIP.pdf"]}          # the test can see
     page = T[B.PAGE].lower(); assert not [w for w in ("scoop", " ribs", "sand", "black") if w in page], "the first week needs none of these"
     (tmp_path / "a.pdf").write_bytes(b[B.PAGE]); t = subprocess.run(["pdftotext", str(tmp_path / "a.pdf"), "-"], capture_output=True, text=True, check=True).stdout; assert "for later" in t[:120] and "First_week.zip" in t[:200]
+
+
+def test_every_launcher_print_waits_for_the_police():
+    """10, 09, 11a and 11b are launcher parts"""
+    (tmp := os.path.join(B.OUT, B.PAGE)); t = " ".join(subprocess.run(["pdftotext", "-raw", "-f", "2", "-l", "2", tmp, "-"], capture_output=True, text=True, check=True).stdout.split())
+    for a, b in (("10_bearing_pieces.3mf", "09_soft"), ("09_soft_bumpers.3mf", "11a_winch"), ("11a_winch_turning_parts.3mf", "11b_winch")): assert "Only after the police have answered" in t[t.index(a):t.index(b, t.index(a))], a
+    assert "After 11a" in t[t.index("11b_winch_frame_and_crank.3mf"):]

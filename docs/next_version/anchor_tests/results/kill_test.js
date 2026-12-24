@@ -14,12 +14,12 @@ let checks = 0; const is = (a, b, w) => { checks++; assert.deepStrictEqual(a, b,
 
   /* ---- 1. every key and every tap, killed at 20 random ones. The pieces come in any order */
   for (const way of ["garden", "sand", "practice"]) {
-    const c = await ctx(); let p = await open(c), n = 0, kills = 0; const at = new Set(), want = []; while (at.size < 20) at.add(2 + rnd(way === "garden" ? 110 : 60));
+    const c = await ctx(); let p = await open(c), n = 0, kills = 0; const at = new Set(), want = []; while (at.size < 20) at.add(2 + rnd(way === "garden" ? 110 : way === "sand" ? 40 : 60));
     const after = async () => { n++; if (!at.has(n)) return; await settle(p); const was = await form(p); p = await kill(c, p); kills++; is(JSON.parse(await form(p)), JSON.parse(was), way + ": something is missing after press " + n); };
     const type = async (q, s) => { for (const k of s) { await p.locator(q).press("End"); await p.locator(q).pressSequentially(k); await after(); } };
     if (way === "practice") await p.tap("#practice"); if (way === "sand") { await tapT(p, "#way", "sand test"); await type("#push", "0.9"); }
     const K = way === "sand" ? ["cart locked", "cart turned"] : way === "garden" ? ["thick stick", "long screw", "middle stick"] : ["thick stick", "long screw"], first = way === "practice" ? 13 : 1;
-    for (let i = first; i < first + (way === "practice" ? 8 : 6); i++) { const L = [...K]; for (let q = L.length - 1; q > 0; q--) { const w = rnd(q + 1); [L[q], L[w]] = [L[w], L[q]]; }
+    for (let i = first; i < first + (way === "practice" ? 8 : 6); i++) { const L = way === "sand" && i > 1 && i < 6 ? [K[1]] : [...K]; for (let q = L.length - 1; q > 0; q--) { const w = rnd(q + 1); [L[q], L[w]] = [L[w], L[q]]; }
       for (const x of L) { if (await p.isVisible("#whichBox")) { await p.locator("#which button", { hasText: x }).tap(); await after(); } is(await p.inputValue("#piece"), x); is(await p.inputValue("#round"), String(i));
         const kg = "5." + (10 + rnd(89)), half = /half/.test(x), sand = way === "sand"; await type("#kg", kg); if (sand && x !== "cart turned") await type("#late", half ? "5.99" : "2.1"); if (kg < "5.4") { await tapT(p, "#end", "limit"); await after(); await tapT(p, "#end", "out"); await after(); } if (kg > "5.8") await type("#note", "ok");
         await p.tap("#save"); if (/Press save again/.test(await p.textContent("#msg"))) await p.tap("#save"); want.push([i, x, kg, !sand ? "0" : x === "cart turned" ? "" : half ? "5.99" : "2.1", "out"].join(" ")); await after(); } }

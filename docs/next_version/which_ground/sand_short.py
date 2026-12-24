@@ -72,10 +72,10 @@ def enough(n):
     return n if n < 6 else n-1
 OLD_ORDER = {1: "LFT", 2: "TFL", 3: "FLT", 4: "TLF", 5: "LFT", 6: "TFL"}          # page 12 until the morning of 24 December, FREE in every round
 def plan(there):
-    """which kinds make a round of the first morning whole. there = {piece: rounds}. TURNED alone: LOCKED in rounds 1 and 6 only is the first and the last pull, free wheels in rounds 1 to 3 only are the extra pulls at the end. Older tables with LOCKED or FREE in other rounds too, or without TURNED, keep their own rule"""
+    """which kinds make a round of the first morning whole. there = {piece: rounds}. TURNED alone: LOCKED in one or two rounds only is the first and the last pull, free wheels in rounds 1 to 3 only are the extra pulls at the end. Older tables with LOCKED or FREE in other rounds too, or without TURNED, keep their own rule"""
     k = [n for n in PIECES[:3] if there.get(n)]
     if "cart turned" not in k: return k
-    at = lambda n: {int(r) for r in there.get(n, ())}; return [n for n in k if not (n == "cart free" and at(n) <= {1, 2, 3} or n == "cart locked" and at(n) <= {1, 6} and at("cart free") <= {1, 2, 3})]
+    at = lambda n: {int(r) for r in there.get(n, ())}; return [n for n in k if not (n == "cart free" and at(n) <= {1, 2, 3} or n == "cart locked" and len(at(n)) < 3 and at("cart free") <= {1, 2, 3})]
 STUCK = 2.1          # kg. A LOCKED pull under this: the cart was hardly stuck, the morning says nothing about the machine (a guess, the same number as in SAND_40_MINUTES)
 CART4 = 4                                       # so many whole rounds of the cart count when the morning ended before the sixth: four_rounds.py
 def says(v, yes, need, least=5):

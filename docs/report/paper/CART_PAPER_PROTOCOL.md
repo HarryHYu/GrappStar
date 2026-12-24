@@ -47,7 +47,7 @@ One **round** is one locked and one free pull. **Table:** one after the other. A
 
 ## 5. How many pulls
 
-> **Changed a second time on 24 December 2026, before any pull: the outside part is on no calendar any more.** Sand morning 1 now has rounds of locked and turned wheels. Free wheels come only as three pulls at the end, if there is time. That is no result here (under five rounds). So this paper stands on the table cart alone, or needs a sand morning of its own with locked and free in six rounds. What this page says about "outside" is for that morning.
+> **Changed a second time on 24 December 2026, before any pull: the outside part is on no calendar any more.** Sand morning 1 now has rounds of turned wheels only, and two locked pulls. Free wheels come only as three pulls at the end, if there is time. That is no result here (under five rounds). So this paper stands on the table cart alone, or needs a sand morning of its own with locked and free in six rounds. What this page says about "outside" is for that morning.
 
 > **Changed on 24 December 2026, before any pull:** outside 6 rounds instead of 8. Every pull needs 60 to 90 litres of sand dug loose, and the sand day has 6 rounds of three kinds, 18 pulls.
 

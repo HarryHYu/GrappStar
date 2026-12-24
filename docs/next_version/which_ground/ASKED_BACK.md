@@ -1,6 +1,6 @@
 # Ten questions somebody from field robotics would ask back
 
-After reading one page with the 18 pulls of sand morning 1, as it was planned until the evening of 24 December (now 12 pulls, locked and turned, free wheels only at the end). Written on 24 December 2026 by an AI tool that played such a reader. **Nobody was asked, and nobody has pulled anything yet.** For the student: answer in your own words, and "we don't know" is a good answer.
+After reading one page with the 18 pulls of sand morning 1, as it was planned until the evening of 24 December (now 8 pulls: six turned, locked first and last, free wheels only at the end). Written on 24 December 2026 by an AI tool that played such a reader. **Nobody was asked, and nobody has pulled anything yet.** For the student: answer in your own words, and "we don't know" is a good answer.
 
 | | The question | What our folder says | Still open |
 |---|---|---|---|

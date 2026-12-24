@@ -177,7 +177,7 @@ def sand(fn, wheel_cm="printed"):
         v, lost = W.ratio(rows, a, b); w = sum(x > 1 for x in v); m = st.median(v) if v else 0; notes = [f"{a} / {b}, round by round: {', '.join(f'{x:.1f}' for x in v)}."] * bool(v) + [f"{lost} rounds ended at a limit and are not in here."] * bool(lost); wheels = a == "cart locked"; slow = b == "cart turned"; R = ("sand_free", "sand_freeno") if wheels else ("sand_slow", "sand_free") if slow else ("sand_scoop",)
         if not v and not lost: continue
         if extra and b == "cart free":
-            if wheels: o.append(one(name, f"{len(v) + lost} pulls with free wheels at the end: a hint for the report, no yes and no no.", *R, notes=notes))
+            if wheels: o.append(one(name, f"{len(there['cart free'])} pulls with free wheels at the end: a hint for the report, no yes and no no.", *R, notes=notes))
             continue
         if extra and a == "cart free": continue
         if e := wait(len(v) + lost, 5 if a == "one scoop" else 6): o.append(one(name, e, *R)); continue

@@ -26,7 +26,7 @@ class Data:
         for k in d["cut_n"]: m = Image.new("1", tuple(int(v) for v in sz)); ImageDraw.Draw(m).polygon([tuple(v) for v in ((d["cut"][o:o + k] - s.lo) / s.px)], fill=1); im ^= np.asarray(m); o += k
         s.im = im
 
-        L = s.grains(s.last) - s.pose(s.last)[:2]; c, q = math.cos(s.P[-1, 3]), math.sin(s.P[-1, 3]); u, v = L[:, 0] * c + L[:, 1] * q, -L[:, 0] * q + L[:, 1] * c; s.wedge = np.clip(d["wedge"] / 200.0, 0, 1) ** 2 * ss(-0.020, 0.004, u) * ss(-0.002, 0.001, np.where(u > 0.115, 1.0, v))          # the sand that goes along with the blade in the last centimetre, above and in front of it (not what falls in behind)
+        L = s.grains(s.last) - s.pose(s.last)[:2]; c, q = math.cos(s.P[-1, 3]), math.sin(s.P[-1, 3]); u, v = L[:, 0] * c + L[:, 1] * q, -L[:, 0] * q + L[:, 1] * c; s.wedge = ss(0.44, 0.52, d["wedge"] / 200.0) * ss(-0.001, 0.001, u) * ss(-0.002, 0.001, np.where(u > 0.115, 1.0, v))          # the sand that goes along with the blade in the last centimetre, above and in front of it (not what falls in behind)
 
     def pose(s, p): return [float(np.interp(p, s.P[:, 0], s.P[:, k])) for k in (1, 2, 3, 4, 5)]              # x, z, angle, force, angle of the line
 

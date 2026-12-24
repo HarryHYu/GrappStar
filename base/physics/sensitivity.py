@@ -1,5 +1,5 @@
 """Range sensitivity: change one uncertain input at a time (low / high) and rerun launch + flight at one pitch.
-Tells Harry which measurement matters most. Writes base/out/physics/sensitivity.json.
+Tells the builder which measurement matters most. Writes base/out/physics/sensitivity.json.
 
 python sensitivity.py [--pitch 35] [--brake 0.75]
 """

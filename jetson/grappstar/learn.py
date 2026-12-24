@@ -1,4 +1,4 @@
-"""Re-learn the vision thresholds on Harry's own footage (README section "Re-learn on your own footage").
+"""Re-learn the vision thresholds on the builder's own footage (README section "Re-learn on your own footage").
 
 Everything the dart vision decides was tuned on synthetic flights. Real footage will differ. These commands
 measure the real numbers from recorded runs and write them where the software reads them at start:
@@ -246,7 +246,7 @@ def _real_accuracy(real: Dict[str, list]) -> Optional[float]:
 
 
 def terrain_learn(real_dir: str, write: bool = True, jobs: int = 4, quick: bool = False) -> dict:
-    """Re-learn the terrain classifier with Harry's labelled pictures added (counted 3 times each) to the
+    """Re-learn the terrain classifier with the builder's labelled pictures added (counted 3 times each) to the
     synthetic training set. Prints the accuracy on the real pictures before and after. Writes
     jetson/calib/terrain_prototypes.json, which analyze_landing prefers over the built-in constants."""
     from .vision import terrain

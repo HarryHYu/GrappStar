@@ -1,7 +1,7 @@
 """Wiper motor model and its separately printed adapter plate + saddle (frame subsystem, private helper).
 
 The motor is NOT measured yet. Every motor number lives in WIPER_DEFAULT below and is overridden by any non-None key
-of params.WIPER, so Harry edits only params.py and reprints frame_motor_adapter (and frame_motor_saddle).
+of params.WIPER, so the builder edits only params.py and reprints frame_motor_adapter (and frame_motor_saddle).
 
 Motor mount frame ("M frame"): origin on the output shaft axis in the plane of the mount boss faces, +Z along the
 output shaft (out of the gearbox), +X along the gearbox long axis towards the motor can, +Y = Z x X.
@@ -18,7 +18,7 @@ from shapely.ops import unary_union
 from cad.lib import prim, tf, fits
 from . import _frame_util as U
 
-# Typical 12 V car wiper motor (assumed until Harry measures; see frame_NOTES.md, "what to measure").
+# Typical 12 V car wiper motor (assumed until the builder measures; see frame_NOTES.md, "what to measure").
 WIPER_DEFAULT = dict(
     shaft_d=10.0,            # output shaft diameter
     shaft_flat=8.0,          # across the two flats

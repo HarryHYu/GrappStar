@@ -6,20 +6,20 @@ Our early warning is worth something only if digging in takes long enough. **Nob
 
 ![One wheel in the salt tin](pictures/7_dig_in.png)
 
-**You need:** from the [wheel test](../docs/next_version/wheel_test/WHEEL_TEST.md): one 4 cm wheel, tin with salt, guide, thread, paper cup, coins. **The board and motor of evening D** (`firmware/set_before/EVENING_D.pdf`), finished and tried: the cork comes off, the wheel goes on. Also: 2 nuts M3, a 30 cm ruler, tape, kitchen scale, `DIG_IN_DOTS.pdf` printed at 100 %.
+**You need:** from the [wheel test](../docs/next_version/wheel_test/WHEEL_TEST.md): one 4 cm wheel, tin with salt, guide, thread, paper cup, coins. **The board and motor of evening D** (`firmware/set_before/EVENING_D.pdf`), finished and tried: the cork comes off, the wheel goes on. Also: 2 nuts M3, a 30 cm ruler, a pencil, an eraser, tape, kitchen scale, `DIG_IN_DOTS.pdf` printed at 100 %.
 
 **Safety:** the motor runs at 8 V from the board of evening D, **never straight from the battery. An adult is there. Battery out before a hand goes to the wheel.** Glasses on. Keep salt away from the boards: on a book beside the tin, not over it, the battery on another chair. Hair tied back. Battery card first.
 
 **Build, 10 minutes**
 
 1. Wheel on the end of the motor's threaded shaft, one nut on each side, the deep hole towards you. The shaft must not stick out. Glue the paper with the blue and red dot flat on it.
-2. Tape the motor across under the end of the ruler. The other end of the ruler lies on the rim of the tin. **Wheel on the scale, ruler end held as high as the rim: tape coins on until it shows 47 g.** That is one wheel of a 3 kg rover, made small (calculated).
+2. Tape the motor across under the end of the ruler. The other end of the ruler lies on the rim of the tin. **Now it would tip over sideways.** So tape a pencil across on top, with a bit of eraser under it: one end right above the wheel, not touching it, the other end just resting on the side rim. The coins go on the pencil, right above the wheel. **Wheel on the scale, both other ends held as high as the rim: 47 g.** That is one wheel of a 3 kg rover, made small (calculated).
 3. Two green dots level on the side of the tin. Phone on something firm, 40 cm away, at the height of the wheel. Slow motion, lamp on. Nothing else red, blue or green in the picture.
 
 **Film, 15 minutes.** Before each run: stir the salt loose, smooth it, wheel at the back wall.
 
 4. Battery in last. In the window of evening D press **wheel**, then HOLD **forward**. Let go: it stops. Wrong way round? Use the other button. The turns there stay at 0.0, the film counts them. "It turned too hard": something rubs. Battery out, look.
-5. Thread from the motor over the guide to the empty cup, hold **forward**. Rolls through to the end? 2 g of salt more. **Find the cup with which it just digs itself in.** We guess 6 g, cup included. Write the grams: ______
+5. Thread from the motor over the guide to the empty cup, hold **forward**. Rolls through to the end? 2 g of salt more. **Find the cup with which it just digs itself in.** We guess about 10 g, cup included. Write the grams: ______
 6. With this cup: **three films.** Run it until the wheel has turned on the spot for about 2 turns. Then three films with 4 g more.
 7. **Does it come back?** Film again. Let go as soon as it slows down. Stop the film. Battery out, cup off, hands away, battery in, press wheel, HOLD **back**: does it come 5 cm back? Three tries, yes or no: ______ The film tells how many turns it had slipped.
 

@@ -32,7 +32,7 @@ SHOT = dict(
     leg=("the leg turns the dart over, moved by hand", "short grass or towel", "on a stand", "as high as the dart, 80 cm to the side", "whole dart, your hand, card MOVED BY HAND", "YES, if it is cleaned and put together dry", "leg"),
     parts=("launcher parts that are really printed by then", "table", "helper holds it", "from above, 60 cm", "only real parts, card with the date", "no, print the repaired parts first", "parts"),
     drill150=("drill turned into the ground by hand, push 150 g", "garden, not dug", "on a stand, helper starts it", "level with the ground, 40 cm to the side", "drill, ruler standing beside it, card with date, soil and push", "YES", "drill"),
-    drill1kg=("the same drill, the same way, push 1 kg", "garden, not dug", "on a stand, helper starts it", "level with the ground, 40 cm to the side", "drill, ruler, card with the new push", "YES", "drill"),
+    drill1kg=("the same drill, 1 kg. Door HALF: the way that worked", "garden, not dug", "on a stand, helper starts it", "level with the ground, 40 cm to the side", "drill, ruler, card with the new push", "YES", "drill"),
     setup=("garden pull test: a piece goes into the soil", "garden", "on a stand", "1 m to the side, 30 cm high", "piece, hammer or screwdriver, card with its name", "no, the plate prints 5 h. Practice pull", "setup"),
     pull=("one whole pull, no cut, until it lets go", "garden", "on a stand, helper starts it", "1 m to the side, 30 cm high, not in line with the cord", "number on the scale, centimetre marks, piece, date", "no, the plate prints 5 h. Practice pull", "pull"),
     rod=("thin rod pressed into the soil with the kitchen scale", "same spot as the drill", "on a stand", "level with the ground, 50 cm to the side", "rod with its rings, number on the scale", "YES, if you have the 8 mm rod", "rod"),
@@ -67,9 +67,9 @@ LONG = [
     ("What we measured", [
         (T, 3, "What we measured"),
         (C, "drill150", 8, "Does the drill pull itself in? First with 150 grams of push."),
-        (C, "drill1kg", 8, "The same drill with 1 kilogram."),
-        (T, 7, "At 150 g: [mm deep, measured on ...]\nAt 1 kg: [mm deep, measured on ...]"),
-        (C, "setup", 10, "How much does the soil hold? We made five shapes and wrote down our guess first."),
+        (C, "drill1kg", 8, "The same drill, now with [1 kilogram, or 150 g in dug soil]."),
+        (T, 7, "At 150 g: [mm deep, measured on ...]\n[Shot E, how]: [mm deep, measured on ...]"),
+        (C, "setup", 10, "How much does the soil hold? We pulled [how many] shapes. We wrote down our guess first."),
         (C, "pull", 16, "We pull slowly until the ground lets go. The number that counts is the highest one on the scale. Every pull counts, also the bad ones."),
         (T, 10, "Long screw, settled soil\nour guess, calculated: 6.1 kg, from 1.1 to 11 kg\nmeasured: [measured on ...]"),
         (C, "rod", 8, "How hard is the soil? A thin rod and a kitchen scale tell us.")]),
@@ -87,7 +87,7 @@ LONG = [
         (C, "measure", 10, "We did the tests and wrote down every number."),
         (T, 12, "An AI tool made most of the drawings, programs, sums and these computer films.\nWe found mistakes in its work: [your example]"),
         (C, "talk", 14, "What does not work yet: nothing has been fired. No rover has been pulled free. The whole dart has not been tested in soil."),
-        (T, 7, "GrappStar\nDesigned and calculated. Now we measure.")]),
+        (T, 7, "GrappStar\nNext: [your next test]")]),
 ]
 MAP = "what_works.png"                                 # "what works for which rover", drawn by somebody else: comes in when it lies in docs/media
 OPTIONAL = [                                           # (chapter, clips it needs, parts); they go to the end of the chapter
@@ -107,7 +107,7 @@ SHORT_REST = [
     ("What we measured", [(C, "drill150", 8, "Does the drill pull itself into real soil? We tried it by hand."), (C, "pull", 7, "How much does the soil hold? We pull until it lets go."),
                           (T, 4, "It held [measured on ...]\nOur guess was [...] kg")]),
     ("What failed", [(C, "fail", 5, "This went wrong, and we learned [why].")]),
-    ("What comes next", [(T, 4, "Nothing fired yet.\nNext: the whole anchor in soil.")]),
+    ("What comes next", [(T, 4, "Nothing fired yet.\nNext: [your next test]")]),
     ("Who did what", [(T, 4, "We print and test.\nAn AI tool drew and calculated."), (C, "names", 4, "The team: [names of the members]")]),
 ]
 
@@ -125,13 +125,30 @@ def long_cut(clips=()):
     return out
 
 
+TEXTS = {}                                             # (chapter, text) -> its number, so that a name stays the same when a part before it is left out
+for _cut in (LONG, SHORT_REST):
+    for _t, _p in _cut:
+        for _s in [s for s in _p if s[0] == T and s[2] != _t]: TEXTS[_t, _s[2]] = 1 + sum(k[0] == _t and k[1] in [s[2] for s in _p if s[0] == T] for k in TEXTS)
+MUST = dict(hand="the rules want to see a model", talk="the rules want to hear what does not work yet", names="the rules want the names of the members")
+WITH = dict(pull=("Long screw, ", "It held "), fail=("Why? ",))      # the texts that tell the result of a shot go with it
+
+
+def leave_out(cut, keys):
+    """the film without these shots: the picture, its sentence, the text with its result, and a chapter that is empty then. The voice text is made from the same list"""
+    gone = tuple(w for k in keys for w in WITH.get(k, ())) + (("At 150 g: ",) if {"drill150", "drill1kg"} <= set(keys) else ()); out = []
+    for t, p in cut:
+        p = [s for s in p if not (s[0] == C and s[1] in keys or s[0] == T and gone and s[2].startswith(gone))]
+        if any(not (s[0] == T and s[2] == t) for s in p): out.append((t, p))
+    return out
+
+
 def sid(cut):
-    """a name for every part that stays the same when other parts come in: chapter number + clip, or + t1, t2 for texts"""
+    """a name for every part that stays the same when other parts come in or go out: chapter number + clip, or + t1, t2 for texts"""
     out = []; ch = {t: i for i, (t, _) in enumerate(LONG, 1)}
     for t, p in cut:
         n = 0
         for s in p:
-            if s[0] == T and cap(s) != t: n += 1
+            if s[0] == T and cap(s) != t: n = TEXTS.get((t, cap(s)), n + 1)
             x = ("title" if cap(s) == t else f"t{n}") if s[0] == T else os.path.splitext(s[1])[0]
             if s[0] == T and n and any(s[1:] == q[1:] or q[0] == T and s[1] == q[1] and cap(q).split(":")[0] == cap(s).split(":")[0] for _, _, z in OPTIONAL for q in z): x = "x_" + cap(s).split(":")[0].split()[0].lower()
             out.append(f"{ch[t]}.{x}")
@@ -139,15 +156,29 @@ def sid(cut):
     return out
 
 
-LIMIT = dict(long=(None, 180, 298), short=(55, 0, 58))  # wanted, shortest and longest we allow; the rules are 300 and 60 (project notes; check the official pages)
+LIMIT = dict(long=(180, 298), short=(30, 58))           # shortest and longest we allow; the rules are 300 and 60 (project notes; check the official pages)
 
 
 def dur(s): return s[3] if s[0] == A else s[1] if s[0] == T else s[2]
 def cap(s): return s[2] if s[0] == T else s[-1]
 
 
+def seconds(cut): return sum(dur(s) for _, p in cut for s in p)
+
+
+def too_much(name, cut, whole):
+    """in plain words, what is wrong with the length after shots were left out; [] = all good. whole: the same film with nothing left out"""
+    t, (lo, hi) = seconds(cut), LIMIT[name]; pc = sum(dur(s) for _, p in cut for s in p if s[0] in (A, P)); have = {s[1] for _, p in cut for s in p if s[0] == C}; out = []; say = lambda x: f"{int(x) // 60}:{int(x) % 60:02d}"
+    back = [f"{chr(65 + list(SHOT).index(k))} ({n} s, {SHOT[k][0]})" for k in SHOT for n in [seconds(whole) - seconds(leave_out(whole, [k]))] if n and k not in have]
+    if t < lo: out.append(f"The {name} film would be {say(t)}, it must be at least {say(lo)}. {lo - t} seconds are missing.")
+    if t > hi: out.append(f"The {name} film would be {say(t)}, it may be {say(hi)} at most.")
+    if pc > t / 4: out.append(f"The {name} film would be mostly computer pictures: {pc} of {t} seconds. A quarter is the most we allow. " + ("Write opening = hand, that begins with the real dart." if name == "short" and any(s[1] == "rover_hero.jpg" or s[1] == RED for s in cut[0][1]) else "It needs more real shots."))
+    if out and back: out.append("Film one of these after all, and take its letter out of the line: " + "; ".join(back) + ".")
+    return out
+
+
 def check(name, cut):
-    t = sum(dur(s) for _, p in cut for s in p); want, lo, hi = LIMIT[name]; assert want in (None, t) and lo <= t <= hi, (name, t)
+    t = seconds(cut); lo, hi = LIMIT[name]; assert lo <= t <= hi, (name, t)
     for _, p in cut:
         for s in p:
             n = len(cap(s).replace("\n", " ").split()); assert n <= WPS * dur(s), (name, cap(s), n, "words in", dur(s))
@@ -417,7 +448,7 @@ def shot_list():
           Paragraph("The letters are the ones on the cards in <b>rough_cut_4_minutes.mp4</b> and <b>rough_cut_55_seconds.mp4</b>. Green = you can film it today with what is printed. Film every shot at least twice as long as it is in the film. Phone sideways, no zoom. Card with the date in the first 3 seconds. <b>The same list for the phone, with a countdown and ticks:</b> docs/report/rough_cut/shots.html (one file, works without internet). <b>Send me the clips and the text from that page in the chat, the film comes back.</b>", p), t,
           Paragraph("<b>Never in the picture:</b> school name or shirt, street, house number, letters, faces without a yes. <b>Glasses on</b> for every pull. Nobody in line with the cord. No battery and no springs in any of these shots. "
                     "<b>F and G are the practice pull before round 1, it does not count.</b> In the pulls that count the piece must not be in the picture: only the scale and the slip with the number. "
-                    "<b>[measured on ...]</b> in the films is a gap: only a number from your own form goes in, with its date. All words are a draft, the competition wants your own. O to R come into the long film by themselves when the clip is there.", M.style("q", fontSize=9.2, leading=11.4, spaceBefore=6, spaceAfter=0))]
+                    "<b>[measured on ...]</b> in the films is a gap: only a number from your own form goes in, with its date. All words are a draft, the competition wants your own. O to R come into the long film by themselves when the clip is there. <b>A shot you can not film (C behind door NO, F and G after a week of rain)? Send me the line: leave out = C.</b> A, M and N must stay.", M.style("q", fontSize=9.2, leading=11.4, spaceBefore=6, spaceAfter=0))]
     out = H + "/SHOT_LIST.pdf"; SimpleDocTemplate(out, pagesize=PG, leftMargin=24, rightMargin=24, topMargin=18, bottomMargin=14, title="Shot list", author="", invariant=1).build(st)
     n = len(PdfReader(out).pages); print("SHOT_LIST.pdf", n, "page"); assert n == 1
 

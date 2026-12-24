@@ -2,7 +2,7 @@
 
 [`today.html`](today.html): one phone page, everything inside, works offline and without storage. What can I do with ten minutes, two hours, a whole day? What do I print next? What must wait? What is due when? Something broke?
 
-**Never change today.html by hand.** `python3 make.py` makes it again. A copy that lies somewhere else needs full links to the sheets: `python3 make.py --base URL OUT.html`, URL = the address of the top folder of this repository.
+**Never change today.html by hand.** `python3 make.py` makes it again. A copy that lies somewhere else needs full links to the sheets: `python3 make.py --base URL FILE`, URL = the address of the top folder of this repository.
 
 | File | What |
 |---|---|

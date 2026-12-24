@@ -1,9 +1,9 @@
 """Motors: both N20 gearmotor types (models + mounts) and the car wiper motor interface (plate, coupler, envelope).
 
-N20 numbers from Harry's calipers (kedge/CLAUDE.md section 2). Not measured, assumed (marked _ASSUMED below):
+N20 numbers from the builder's calipers (kedge/CLAUDE.md section 2). Not measured, assumed (marked _ASSUMED below):
 worm output shaft position inside the box and its D flat, straight gearbox length, face holes and face boss.
 Wiper motor: NOT measured yet. Every WIPER_* default is a placeholder typical of a car wiper motor; pass the real
-numbers once Harry calipers it.
+numbers once the builder calipers it.
 """
 import math
 

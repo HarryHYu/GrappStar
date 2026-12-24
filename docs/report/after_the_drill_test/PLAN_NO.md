@@ -8,7 +8,7 @@
 
 | In the calendar | What you do behind this door | Have ready |
 |---|---|---|
-| The drill again | First check: right way round (two dents: right, one dent: left)? Point not broken? Then the other drill, in a second place. Dig a bed there, one spade deep: **only when the cable plans are there and an adult shows the place.** No plans yet? A bucket of loose garden soil is your bed. **At 1 kg: 5 tries beside the bed, 5 in it.** Then the rod test there (NAIL_TEST). Now choose your door | spade; a nail 4 mm thick, point filed flat; board. Then print: four drill ends, 1.9 h |
+| The drill again | First check: right way round (two dents: right, one dent: left)? Point not broken? Then the other drill, in a second place. Dig a bed there, one spade deep: **only when the cable plans are there and an adult shows the place.** No plans yet? A bucket of loose garden soil is your bed. **At 1 kg: 5 tries beside the bed, 5 in it.** Then the rod test there (NAIL_TEST). Beside the 5 tries in the bed: 5 times only press, do not turn (last page of `BITE_TEST`, 6 minutes). Now choose your door | spade; a nail 4 mm thick, point filed flat; board. Then print: four drill ends, 1.9 h |
 | Garden, first morning | garden pull test, rounds 1 to 6: 18 pulls. Your ground is hard: water it the evening before. The thumb makes no dent, only a fingernail does? Take another place, softer, and write that down | garden plate, spare stick and spare screw |
 | Garden, second morning | garden pull test, rounds 7 to 12: 18 pulls, 1.5 h. Rain: one day later | second form |
 | The small screw | all 12 tries. The last three make a hole first: perhaps that is what your ground needs (a guess) | envelope 1, sheet 10 |
@@ -26,7 +26,7 @@
 
 **The story.** Conrad: "Our drill did not go in, 0 of __ times. We measured why. So we stopped building it and pulled __ shapes out of the ground. The best held __ kilos." Diamond: "Our first anchor failed in real soil. We measured why. Now the ground decides about the next one." Not "we changed it" before something new has held.
 
-**The film.** You already have the best part: the drill that stopped is shots D, E and I. Shot H: the rod on the scale beside that drill. Shot J: the four new ends. **Shot C asks for printed launcher parts. You have none: leave it out.** Write "door NO" when you send the clips. Then shot C goes, and the last words of the short film change: they still promise the whole anchor in soil.
+**The film.** You already have the best part: the drill that stopped is shots D, E and I. Shot H: the rod on the scale beside that drill. Shot J: the four new ends. **Shot C asks for printed launcher parts. You have none: leave it out.** Write "leave out = C" when you send the clips: it goes, with its sentence. Both films end with a gap for your next test, in your own words.
 
 **Where the sheets are.** Rod test (NAIL_TEST): sheet 5 here. Garden pull test: sheets 6 to 9 here. Safety card for all of them: envelope 1, sheet 3. New drill ends: sheet 10 here. Salt test: sheet 11 here. Sand test: envelope 3, sheets 8 and 9. Dart dry and leg by hand: envelope 3, sheets 1 and 2. Envelopes 4 to 6 stay closed until an anchor has held in your ground. Print files: `Print_these_next.zip`. **The dates are in your calendar page: https://claude.ai/artifact/KvsHZYmqf85m4P4q1DJeeL . The calendar's day counts.** No calendar at hand? The order in the table holds, the small screw goes into any free hour, the sand comes last.
 

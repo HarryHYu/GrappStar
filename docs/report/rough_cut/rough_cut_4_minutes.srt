@@ -58,115 +58,119 @@ Does the drill pull itself in? First with
 
 13
 00:01:17,000 --> 00:01:24,960
-The same drill with 1 kilogram.
+The same drill, now with [1 kilogram, or
+150 g in dug soil].
 
 14
 00:01:25,000 --> 00:01:31,960
-At 150 g: [mm deep, measured on ...] At 1
-kg: [mm deep, measured on ...]
+At 150 g: [mm deep, measured on ...] [Shot
+E, how]: [mm deep, measured on ...]
 
 15
-00:01:32,000 --> 00:01:41,960
-How much does the soil hold? We made five
-shapes and wrote down our guess first.
+00:01:32,000 --> 00:01:37,592
+How much does the soil hold? We pulled
+[how many]
 
 16
+00:01:37,632 --> 00:01:41,960
+shapes. We wrote down our guess first.
+
+17
 00:01:42,000 --> 00:01:50,381
 We pull slowly until the ground lets go.
 The number that counts is the
 
-17
+18
 00:01:50,421 --> 00:01:57,960
 highest one on the scale. Every pull
 counts, also the bad ones.
 
-18
+19
 00:01:58,000 --> 00:02:03,060
 Long screw, settled soil our guess,
 calculated: 6.1
 
-19
+20
 00:02:03,100 --> 00:02:07,960
 kg, from 1.1 to 11 kg measured: [measured
 on ...]
 
-20
+21
 00:02:08,000 --> 00:02:15,960
 How hard is the soil? A thin rod and a
 kitchen scale tell us.
 
-21
+22
 00:02:16,000 --> 00:02:18,960
 What failed
 
-22
+23
 00:02:19,000 --> 00:02:33,960
 This went wrong. [Say in your own words
 what you expected and what happened.]
 
-23
+24
 00:02:34,000 --> 00:02:39,415
 Why? [the reason, with a number measured
 on ...]
 
-24
+25
 00:02:39,455 --> 00:02:43,960
 What we changed: [only if it is changed]
 
-25
+26
 00:02:44,000 --> 00:02:46,960
 What comes next
 
-26
+27
 00:02:47,000 --> 00:02:54,960
 What works for which rover, in dry sand?
 This map is calculated, not tested.
 
-27
+28
 00:02:55,000 --> 00:03:01,960
 Three ideas for the next version. None of
 them is built.
 
-28
+29
 00:03:02,000 --> 00:03:11,960
 The next test is on [day]. The ground
 decides, not the computer.
 
-29
+30
 00:03:12,000 --> 00:03:14,960
 Who did what
 
-30
+31
 00:03:15,000 --> 00:03:24,960
 We set the goals, made the choices,
 printed the parts and built them.
 
-31
+32
 00:03:25,000 --> 00:03:34,960
 We did the tests and wrote down every
 number.
 
-32
+33
 00:03:35,000 --> 00:03:41,009
 An AI tool made most of the drawings,
 programs, sums and these
 
-33
+34
 00:03:41,049 --> 00:03:46,960
 computer films. We found mistakes in its
 work: [your example]
 
-34
+35
 00:03:47,000 --> 00:03:54,481
 What does not work yet: nothing has been
 fired. No rover has been
 
-35
+36
 00:03:54,521 --> 00:04:00,960
 pulled free. The whole dart has not been
 tested in soil.
 
-36
+37
 00:04:01,000 --> 00:04:07,960
-GrappStar Designed and calculated. Now we
-measure.
+GrappStar Next: [your next test]

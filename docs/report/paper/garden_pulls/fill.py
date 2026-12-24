@@ -2,7 +2,7 @@
     python3 fill.py my_pulls.csv         folder "real" and garden_pulls_filled.pdf
     python3 fill.py PRETEND_table.csv    invented numbers: folder "pretend", PRETEND_do_not_keep.pdf, every number marked. Git ignores both
 Reading and cleaning of the table and the figure come from docs/next_version/anchor_tests/first_numbers/from_phone.py. The ranges (97 %) and the two steps come from two_steps.py here.
-Rounds 41 and higher are step 2. If step 1 decided, they are not used, and the program says so.
+Rounds 41 and higher are step 2. If step 1 decided, or came less than half way, they are not used, and the program says so.
 Then it is still not a paper: the red parts are yours, and every sentence has to be written new.  Needs numpy, scipy, matplotlib, Pillow, LaTeX."""
 import json, math, os, shutil, statistics as st, subprocess, sys
 H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, H); import two_steps as TS; FIRST = os.environ.get("FIRST_NUMBERS") or os.path.join(H, *[".."] * 3, "next_version", "anchor_tests", "first_numbers")
@@ -21,8 +21,12 @@ def both(F, good):
 def steps(F, good):
     """(comparisons, answer, step, pulls that were used)"""
     first = [p for p in good if p["round"] <= STEP2]; Q, kind = both(F, first)
+    if kind == "muddle":
+        t, m = ((q["ratio"], q["low"], q["high"]) if "ratio" in q else None for q in Q); on = TS.goes_on(t, m)
+        print("Not decided after step 1. " + "; ".join(([f"Middle stick: {m[0]:.2f} x {m[1]:.2f} = {m[0] * m[1]:.2f} (1 or more = half way)"] if m else []) + ([f"thick stick: {t[0]:.2f} x {t[2]:.2f} = {t[0] * t[2]:.2f} (1 or less = half way)"] if t else [])) + (". At least half way: pull rounds 41 to 48." if on else ". Under half way: stop. No clear difference in this ground."))
+        if not on: kind = "stop"
     if kind != "muddle" or len(first) == len(good):
-        if len(first) < len(good): print("Step 1 had decided. The rounds from 41 on are not used.")
+        if len(first) < len(good): print("Step 1 had ended the test. The rounds from 41 on are not used.")
         return Q, kind, 1, first
     Q, kind = both(F, good); return Q, kind, 2, good
 def numbers(table):

@@ -456,7 +456,7 @@ function foot(hole, dart) {
     hole.innerHTML = `<svg width="${w}" height="${h}" aria-hidden="true">${s.back}<path d="M0 ${h}V${g}L${top}V${h}Z" fill="var(--loam)"/>${s.over || ''}${s.front}
       <path d="M0 ${h}V${h - 26}Q${w * .25} ${h - 50} ${w * .5} ${h - 24}T${w} ${h - 34}V${h}Z" fill="var(--top)"/></svg>`;
   };
-  new ResizeObserver(put).observe(hole);
+  new ResizeObserver(() => requestAnimationFrame(put)).observe(hole);
 }
 Object.assign(__out, { foot });
 });
@@ -649,7 +649,7 @@ else {
   measure();
   update();
   addEventListener('scroll', ask, { passive: true });
-  new ResizeObserver(() => { measure(); ask(); }).observe(document.body);
+  new ResizeObserver(() => requestAnimationFrame(() => { measure(); ask(); })).observe(document.body);
   // the picture first, then the film: the scene starts to load when the page itself is complete
   const free = l => gauge.classList.contains('on') && l.x > gauge.offsetLeft - 130 && l.x < gauge.offsetLeft + gauge.offsetWidth && l.y < gauge.offsetTop + gauge.offsetHeight + 14 ? false       // not under the needle
     : l.id !== 'rover' && place - now < PLAN[Math.max(0, now)].text[1] && place - now > PLAN[Math.max(0, now)].text[0] - .04
@@ -1748,7 +1748,7 @@ function throwsChart(svg) {
     };
     requestAnimationFrame(step);
   };
-  const ro = new ResizeObserver(draw); ro.observe(svg);
+  const ro = new ResizeObserver(() => requestAnimationFrame(draw)); ro.observe(svg);
   if (!calm) whenNear(svg, () => { if (!started) { started = true; setTimeout(fly, 300); } }, '-25%');
   return { fly };
 }

@@ -50,7 +50,7 @@ the findings (their numbers come from earlier parameter sets). Every number is r
 - Muzzle speed needed (best pitch, 0.75 N brake): 10 m needs 12.0 m/s (20 J in the dart, ~32 J stored at 64 %),
   15 m needs 15.0 m/s (31 J, ~49 J stored), 20 m needs 17.6 m/s (43 J, ~67 J stored). Two of these springs store at
   most ~16 J at their wire limit.
-- Ask: (a) set the mission range to 4 to 5 m with these springs, or (b) Harry finds more/stronger springs (energy scales
+- Ask: (a) set the mission range to 4 to 5 m with these springs, or (b) the builder finds more/stronger springs (energy scales
   with spring count: 4 of these springs at 280 mm store ~27 J, roughly 8 to 9 m). Spec should say which.
 - Pulley ratio does NOT add energy (it trades force for stroke). 1:1 is best on a short rail; 2:1 only helps the stop
   and spring surge, and loses to the extra friction of the doubled stroke.

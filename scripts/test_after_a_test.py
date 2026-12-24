@@ -128,7 +128,7 @@ def test_the_paper_tables(tmp_path):
     m = lambda t, ma=96: look(tmp_path, fill("motor", past_level=["yes", "yes yes yes", t, "yes no no", "no"], ma=[24, 71, ma, 161, ""]))
     assert "GO. The stop number is 96 mA" in m("yes yes yes") and "GO. The stop" in m("yes yes no yes yes yes") and "Not decided" in m("yes no yes yes yes") and "STOP. Try the other" in m("yes no no") and "STOP. Try the other" in m("yes yes no yes no yes") and "there is no stop number" in m("yes yes yes", "")
     assert "8 of 8 rounds" in look(tmp_path, fill("salt", blocked=[340, 372, 325, 350, 310, 330, 365, 298], turning=[165, 180, 142, 160, 155, 171, 188, 149]))
-    s = look(tmp_path, fill("sand", kg_first_5cm=[5.2, 2.6] * 6, end=["out"] * 12)); assert "12 pulls, 6 whole rounds" in s and "Turned wheels were not pulled." in s
+    s = look(tmp_path, fill("sand", kg_first_5cm=[5.2, 2.6, ""] * 6, end=["out", "out", ""] * 6)); assert "12 pulls, 6 whole rounds" in s and "Turned wheels were not pulled." in s
     d = look(tmp_path, fill("drill", mm40=[34, 28, 31, 6, 4, 5, 58, 60, 55, 24, 12, 26], going=y * 3 + n * 3 + y * 4 + n + y, pull_kg=[.8, 1.1, .9, "", "", "", 1.6, 1.4, 1.9])); assert "Plan YES" in d and "it held 0.8, 1.1, 0.9 kg (150 g)" in d
 def test_a_round_done_again_counts_once(tmp_path):
     t = fill("garden", kg_first_5cm=[6.4, 5.2, 4.8] * 2 + [5.9, "", 4.4] + [6.4, 5.2, 4.8] * 3, end=["out"] * 7 + ["other"] + ["out"] * 10) + "settled soil,3,thick stick,6.2,,out,again\nsettled soil,3,long screw,5.6,,out,again\nsettled soil,3,middle stick,4.7,,out,again\n"
@@ -144,7 +144,7 @@ def test_day_two_comes_on_a_second_photo(root, tmp_path):
     assert "12 tries" in X.run([give(tmp_path, "c.csv", fill("drill", mm40=y, going=g))], root) and "21 tries" in X.run([give(tmp_path, "d.csv", fill("drill", mm40=y + [30] * 9, going=g + ["yes"] * 9))], root)
 def test_an_empty_box_gives_no_result(tmp_path):
     s = look(tmp_path, fill("salt", blocked=[340, 372, "", 350, 310, 330, 365, 298], turning=[165, 180, 142, 160, 155, 171, 188, 149])); assert "7 of 8 rounds" in s and "No result yet" in s and "really help" not in s and "the box blocked is empty" in s
-    s = look(tmp_path, fill("sand", kg_first_5cm=[5.2, ""] + [5.2, 2.6] * 5, end=["out"] * 12)); assert "Round 1, cart free: no number" in s and "11 pulls, 5 whole rounds" in s and "times its weight" not in s
+    s = look(tmp_path, fill("sand", kg_first_5cm=[5.2, "", ""] + [5.2, 2.6, ""] * 5, end=["out", "out", ""] * 6)); assert "Round 1, cart free: no number" in s and "11 pulls, 5 whole rounds" in s and "times its weight" not in s
 def test_the_page_for_the_photo_names_every_table():
     t = open(REAL + "/docs/build/WHEN_A_PHOTO_COMES.md", encoding="utf-8").read(); assert all(f"`{n}`" in t for n in X.EMPTY)
 def test_the_photo_maker_keeps_its_photos_out_of_the_project(tmp_path):
@@ -221,3 +221,18 @@ def test_a_verdict_carries_its_limit(root, tmp_path):
     """two tired writers slipped where a verdict stood alone (docs/build/photos/README.md)"""
     n = ["no"]; go(root, give(tmp_path, "a.csv", fill("drill", mm40=[3, 4, 3, 3, 2, 3, 6, 8, 7, 2, 3, 4, 6, 5, 7, 8, 9, 8, 5, 6, 5], going=n * 21)), "--day", "2026-12-26"); go(root, give(tmp_path, "b.csv", beach(T=[2.8, 2.4, 3.1, 2.6, 3.0, 2.5])), "--day", "2027-01-02"); f = open(root + "/docs/report/measured/FACTS.md").read(); top = f[:f.index("# The details")]
     assert "**Plan NO.** One drill, turned by hand" in top and "The dart itself was not tried" in top and "needed MORE pull than free wheels in 6 of 6 rounds" in top and "about 34 N" in top and "hold about 30 N at best (calculated" in top and "{" not in top and "We have not answered it" in top
+def test_page_12_with_turned_wheels(root, tmp_path):
+    """one number for each pull, and the helper's push in the date line"""
+    t = fill("sand", kg_first_5cm=[x for r in zip(CART["L"], CART["F"], CART["T"]) for x in r], end=["out"] * 18, note=["", "", "slow"]); 
+    for a, b in (("# two litres showed: ", "2.0"), ("# helper_push_kg=", "0,8"), ("# cart and load kg: ", "5,1"), ("# dry and loose down to cm: ", "20")): assert t.count(a + "\n") == 1; t = t.replace(a + "\n", a + b + "\n")
+    c, o = go(root, give(tmp_path, "a.csv", t), "--day", "2027-01-02"); assert c == 0 and "together 1.75" in o and "less than half" in o and "round 1: marked \"slow\"" in o and "Wheels turned by a helper with sticks, only the first 4 cm: 1.8 kg" in o
+def slip(day="2026-12-29", held=("5",) * 3, ruler=""):
+    """a table of the slip evening, as jetson_smart/smart_rover/slip.py writes it"""
+    L = [("1", 60, 58, 3, "")] * 3 + [("2", 60, 1, 98, x) for x in held] + [("3", 60, 31, 48, "6")] * 3; return "day,clock,run,round,turns,wheel_cm,came_cm,slip_percent,first_stuck_turn,counts" + (",ruler_cm" if ruler else "") + "\n" + "".join(f"{day},19:{i:02d}:00,{i},{r},8,{w},{c},{p},{f},yes" + (f",{ruler}" if ruler else "") + "\n" for i, (r, w, c, p, f) in enumerate(L, 1))
+def test_the_slip_evening(root, tmp_path):
+    """docs/build/SLIP_EVENING.pdf: the rules are those of slip_read.py"""
+    before = own(root); c, t = go(root, give(tmp_path, "slip_a.csv", slip())); f = open(root + "/docs/report/measured/FACTS.md").read(); top = f[:f.index("# The details")]; m = open(root + "/docs/report/predictions/measured.csv").read()
+    assert c == 0 and "said STUCK in 3 of 3 runs" in t and "29 December 2026" in t and "Send a photo of the paper" in t and "the program was told how far it turned" in top and "it works on sand" in top and "SLIP-held,3,3" in m and "SLIP-ruler" not in m
+    assert "already have other numbers" in stop(root, give(tmp_path, "slip_a.csv", slip(ruler="57"))) and "needs its day" in stop(root, give(tmp_path, "slip_c.csv", slip(day="29 Dec"))); c, t = go(root, give(tmp_path, "slip_a.csv", slip(ruler="57")), "--replace"); assert c == 0 and "All rounds are done" in t and "SLIP-ruler" in open(root + "/docs/report/predictions/measured.csv").read()
+    s = X.run([give(tmp_path, "slip_d.csv", slip(day="2026-12-30", held=()))], root, look=True); assert "Not finished: 3 of 3 free runs and 0 of 3" in s and "Do not tap Done" in s
+    [go(root, "--undo") for _ in range(2)]; assert own(root) == before

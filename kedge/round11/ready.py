@@ -11,7 +11,7 @@ JOBS = [J(W + "round11_strong_black_parts_PPA-CF.3mf", "PPA-CF", ["frame", "righ
         J(N + "round11_soft_parts_TPU.3mf", "TPU", ["contact_bridge", "cell_ring_*", "camera_dummy"], brim_mm=3.0, centre=True, out=N + "ready"), J(N + "round11_key_PLA.3mf", "PLA", centre=True, out=N + "ready"),
         J(N + "round11_try_today_hard_pieces_PLA.3mf", "PLA", out=N + "ready"), J(N + "round11_try_today_soft_pieces_TPU.3mf", "TPU", "plate", brim_mm=3.0, out=N + "ready")]
 if __name__ == "__main__":
-    ok = True
+    ok = True; JOBS = [j for j in JOBS if len(sys.argv) < 2 or sys.argv[1] in j.file]          # a word from the file name: only that one
     for j in JOBS:
         if j.file.startswith(TMP): shutil.copy(os.path.join(T.REPO, W, "round11_drills_black_PPA-CF_or_PLA.3mf"), j.file)
     for j in JOBS:

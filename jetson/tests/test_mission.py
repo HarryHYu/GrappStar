@@ -220,7 +220,8 @@ def test_anchor_slips_on_check(tmp_path):
         m = r.run(90)
         s = r.steps()
         assert "CHECK" in s and "TOW" not in s
-        assert m.state == "DONE"
+        assert m.state == "ABORTED" and "reshoot limit" in m.error     # never DONE: nothing ever held
+        assert "ground here is probably too hard" in m.error and s.count("FIRE") == 4
         assert r.base.tel["sw"].get("S")
     finally:
         r.close()
@@ -400,7 +401,7 @@ def test_tow_max_n_follows_the_close_tow_cap(tmp_path):
     infos = []
     log = type("L", (), {"info": lambda self, m, **k: infos.append(m), "warn": lambda *a, **k: None,
                          "write": lambda *a, **k: None})()
-    dart = type("D", (), {"status": lambda self: {"phase": "ANCHORED", "arms_on_stops": True}})()
+    dart = type("D", (), {"status": lambda self: {"phase": "ANCHORED", "arms_on_stops": True, "ground": "in"}})()
     m = Mission(B(), dart, {}, None, log, analyse=lambda *a, **k: {})
     m.cfg.tip_pull_n = 75.0         # a rover that stands firmly
     assert m.tow_max_n(40) == 22.4 == m.shot["tow_capped_n"]

@@ -206,6 +206,7 @@ bl = ([("box", R.WARN_DRILLS + " " + R.WARN_WAIT),
  ("p", "**Skip today:** 1, 2, 5, 6, 7, 8, 10, 11, 12 and 21. **How to take it apart again** is after step 22."),
  ("p", "**If a part stops:** push with your thumbs only, never with a hammer. Take it out again, look for the shiny spot, file a little there, try again. The table \"Too tight or too loose?\" in the cleaning sheet" + (" of the first plastic dart (KEDGE_v37_after_the_print)" if TEN else "") + " says where to file. "
        "**Screws:** stop as soon as the part lies flat. A screw must never pull a part into its place."),
+ *([("p", "**The black dart is first built DRY as well, exactly like this,** with the two card rolls and the rope. In that state come the bucket for each drill, the 8 kg on the rope and the first drops (run sheet section 9, page FIRST_DROPS). Then it comes apart once, and the third build starts.")] if ELF else []),
  ("h", "What is what"),
  ("img", P["names"], 150, "The big plate, seen from the front of the printer. The six-sided pieces are all the same, two are spares. In the first build the only small tool you need is the small round post (step 18)."),
  *([("p", "**Third build: the parts come from five smaller files.** The black parts, the covers and the drills look as above. New, and only for the third build:"),

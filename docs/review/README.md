@@ -75,6 +75,7 @@
 - [Page check of docs/build/*.pdf (without GrappStar_Build_Guide.pdf)](page_check/BUILD.md)
 - [Page check: dart and launcher papers](page_check/DART_AND_LAUNCHER.md)
 - [Envelopes 4, 5 and 6 read as one pile (24 December)](page_check/ENVELOPES_4_5_6.md)
+- [The day after a failure: three role-play readers](page_check/FAILURE_DAY.md)
 - [docs/student/1_NOW_the_first_week read as one pile (10 files, 15 pages)](page_check/FIRST_WEEK_PILE.md)
 - [Four new papers, read as a 17 year old who has not followed the project](page_check/FOUR_NEW_PAPERS.md)
 - [Page check of the PDFs in docs/next_version](page_check/NEXT_VERSION.md)

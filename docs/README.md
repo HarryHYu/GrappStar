@@ -19,7 +19,7 @@
 - [What comes next](next_version/README.md): which paper counts for which question
 - [Everything about results and reports](report/README.md): plans, guesses before the tests, logbook, papers
 - [What checkers found wrong](review/README.md)
-- [All building papers](build/README.md), and [the envelopes to print](student/README.md)
+- [All building papers](build/README.md), and [the folders of sheets to print](student/README.md)
 - [Safety cards and forms](safety), [the launcher on the rover](rover/ROVER_FIT.md)
 - [Pictures and films](media/README.md)
 - [Is there a business in it?](business/AFTER_THE_FINDINGS.md) Short answer: sell nothing, publish

@@ -180,4 +180,4 @@ def test_the_room_on_the_phone_and_the_evening_rule():
     import phone_space as ps, subprocess
     assert ps.gb("1080p") == (1.1, 4.7) and ps.gb("4K") == (3.1, 12.6) and ps.FREE >= 2 * ps.gb("1080p")[1] > 5 / 2
     t = " ".join(subprocess.run(["pdftotext", os.path.join(os.path.dirname(os.path.abspath(p.__file__)), "PHONE_TO_FILM.pdf"), "-"], capture_output=True, text=True).stdout.split())
-    for w in ("1080p at 30", "Not 4K.", "10 GB free", "1 to 5 GB, in 4K 3 to 13 GB", "The numbers as text into the chat", "Delete nothing before that."): assert w in t, w
+    for w in ("1080p at 30", "Not 4K.", "10 GB free", "1 to 5 GB, in 4K 3 to 13 GB", "The numbers as text into the chat", "Delete nothing on the phone before the Sunday copy"): assert w in t, w

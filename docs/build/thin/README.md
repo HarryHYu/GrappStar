@@ -89,3 +89,19 @@ Played again afterwards, once with both competitions and once with only Diamond:
 ## Only Diamond
 
 [ONLY_DIAMOND.pdf](ONLY_DIAMOND.pdf): one sheet, two sides. The front lies on page 1, the back is the second sand morning. The test pages fit unchanged. What did not fit: sand on 2 or 3 and on 9 or 10 January instead of once, so the cart is printed on 30 and 31 December and the big scoop before the second morning, and the short form for that morning was missing.
+
+## One page each: fresh readers with nothing else (24 December, night)
+
+Seven fresh programs, no people, each saw a picture of one page (2, 3, 4, 5, 7, 8, 10) and knew nothing of the project. Pages 4, 7 and 8 went to three new readers after the repair. A page read alone is a hard test: "page 8", "slip" and "01a" stand on other pages.
+
+| Page | What went wrong | Changed |
+|---|---|---|
+| 2 | cart "15 kg. 6 kg": one would pull to 15 while the helper turns the wheels | two lines, one stop number each; "after 4" is now "in the afternoon" |
+| 3 | would book the garden mornings without the cable plans; did not know what Conrad and Diamond are; the battery box sounded as if it always smokes | "Only when the cable plans have come"; "Two competitions"; "If it ever swells" |
+| 4 | "stop at 5 cm" stood after the step with the 40 turns; nobody knew what to write then; one screw on the table, but "take the other"; lots and film named after the tries | the stop is in the step itself, with "write 50, tick going"; the spare is on the list; lots and film come before the try |
+| 5 | all five made up results led to the right door; "a yes" was not explained, "do the bed" did not say water it | both said. "None: it stays NO" |
+| 7 | **glasses came after the hammering, 15 kg after the pull**; "6 rounds" and "rounds 11 and 12" on one line | both are in their step now; "Missing rounds" for "Rest"; pencil on the list |
+| 8 | words under each pull: nobody said to circle one; only the bad pull would be done again; which stick goes into the hole | "circle one word a pull", "redo all three", "thick stick", "How: page 7" |
+| 10 | inserts melted in before the photo that needs them; bent paperclip taken for a cleaning tool; no word when to go on after step 1 | "before you melt an insert", "it holds the drill", "Go on when page 1 says so" |
+
+After the repair the new readers got the 5 cm, the glasses, the 15 kg, the slip numbers and the three repeats right. Not walked again: the last words on these three pages, and pages 2, 3, 5, 10. A cord from the cupboard: only how far it stretches and how it looks, nobody knows how much it holds (page 2). The picture on page 4 says 150 g or 1 kg now. Then four more readers looked only for contradictions on pages 2, 3, 5 and 10: page 3 named other work for 26 December than page 1, not the evening before the sand, and one day too few for the dart. Repaired.

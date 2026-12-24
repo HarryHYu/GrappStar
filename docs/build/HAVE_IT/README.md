@@ -1,5 +1,8 @@
 # Have it?
 
+![Everything for the small tests on one table: cart, white card with the motor, forms, glasses, plastic dart, three garden pieces, small screw, scoop in a tray, luggage scale](../../media/what_is_in_the_box.jpg)
+*Computer picture, not a photograph. What the small tests by hand need, at true size.*
+
 `HAVE_IT.pdf`, two sides, made by `make_page.py`: 21 things that no paper of the project calls certain. Drawings in true size. The student looks for them, puts them beside the page and sends one photo. When the photo is there, write the answer here and take the thing off the page.
 
 **Counted as certain, so not on the page:** motors, small boards, converters, cells, chargers, big battery and its two fused wires, 1 mm line, 40 inserts, camera and video sender (`kedge/CLAUDE.md` part 3, `base/spec/D51.md` part 8, `docs/LOG.md`). The inserts are drawn only because their width is not known.

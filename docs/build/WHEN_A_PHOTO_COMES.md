@@ -9,11 +9,12 @@ For the AI session that gets it. The student only sends the photo. You read, ask
 | 4, drill by hand | `drill` | 0 to 110 mm, 0 to 3 kg |
 | 6, the drill again | `drill_again`, only these lines, the first visit stays. After "too dry to say": `drill_watered` | the same |
 | 6, the nail | the program of the sheet: `docs/next_version/soil_hardness/predict.py`, table like `nail_readings_example.csv` there. It needs scipy. **Page 6 has the weight of scale and board in kg, the table wants grams (`own_g`). The program judges the whole dart, all the way in: do not answer the single drill with it. For the drill the sum on page 6 counts, and the drill decides, the rod says why** | 0 to 4.5 kg |
+| "The first hour", the small red screw, front and back | `small_screw`. The ground on the page must be settled, not dug: a dug bed or sand is another test, then say so and do not send it through the door | 0 to 11 cm, 0 to 3 kg and "3+", turning 0 to 500 g |
 | 8, garden form | `garden`, day two `garden_two` | 0 to 15 kg |
 | 9, does the small scoop bite | `drops` | Y, N or empty. A line that ends at 8 Y or at 3 N is finished |
 | "Wheel test 1", the small cart in salt | `salt` | 5 to 650 g |
-| 12, sand morning | `sand` | locked, free 0 to 15 kg, turned 0 to 6 |
-| "Sand test, morning 1", 18 pulls, with turned wheels | `sand_long` | cart 0 to 15 kg, turned 0 to 6 |
+| 12, sand morning: L first, six T, L last, one S (wooden stick) | `sand`. An older print with three pulls in a round: `sand_old` | locked, free 0 to 15 kg, turned and stick 0 to 6 |
+| "Sand test, morning 1", 8 pulls and the stick | `sand_long`. An older print, 18 pulls: `sand_long_old` | cart 0 to 15 kg, turned 0 to 6 |
 | Second sand morning, the scoop | `scoop_morning` | scoop 0 to 7 kg, cart 0 to 15 |
 | One motor, step 0 | `motor` | 10 to 400 mA |
 | "How well does the webcam see?" (EYE_TEST) | `eye`, see 8 | -5 to 60 cm, light 0 to 255 |

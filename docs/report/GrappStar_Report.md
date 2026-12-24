@@ -2,7 +2,7 @@
 
 Engineering report. A design study of a small rover recovery system, before field tests. State of 24 December 2026.
 
-> **Read this first.** No complete system has been built. No shot has been fired with the present design. No drill of the dart has been in soil. So every number for distance, turning upright and holding force in this report comes from a calculation or a simulation. Section 10 lists the few things that were built and measured. Most of the drawings, sums and texts were made by an AI tool under the direction of one student (section 14). This is a draft: two gaps marked [GAP] wait for the student's photos and own words.
+> **Read this first.** No complete system has been built. No shot has ever been fired. No drill of the dart has been in soil. So every number for distance, turning upright and holding force in this report comes from a calculation or a simulation. Section 10 lists the few things that were built and measured. Most of the drawings, sums and texts were made by an AI tool under the direction of one student (section 14). This is a draft: two gaps marked [GAP] wait for the student's photos and own words.
 
 <!-- contents -->
 
@@ -24,7 +24,7 @@ Engineering report. A design study of a small rover recovery system, before fiel
 | Does the rover stay on its wheels? | a 5 kg rover would tip onto its nose at 27 N | the line would leave 55 cm above the ground |
 | Do our guesses fit pulls that others measured? | for our test sticks in dry sand yes | settled soil hardly tested, firm lawn and damp sand do not fit, the dart was not compared (section 7.5) |
 
-**Where our own reviewers proved us wrong.** Our springs were counted too strong. Our holding force was an input, not a result. Our number for the pull that a stuck rover needs was too low by half, by our newer sums. Section 6 tells the rest, because it is the most useful part of the report.
+**Where further runs of the AI tool found mistakes.** Our springs were counted too strong. Our holding force was an input, not a result. Our number for the pull that a stuck rover needs was too low by half, by our newer sums. Section 6 tells the rest, because it is the most useful part of the report.
 
 **What it means.** As drawn, the present machine would weigh about 6 kg and pull from too high up. By our own sums it probably cannot free a small rover from sand. It is a test bench for the idea, not a rescue tool. A plain tent stake of 14 g, set by hand 23 cm deep, held 243 N in loam in a test by others [R28]. That is more than any anchor we have drawn.
 
@@ -117,7 +117,7 @@ On 23 and 24 December several further runs of the AI tool were told to attack th
 | The drills go in | **open, mostly no in settled soil.** In settled, moist garden soil the black dart gets past 2 cm in roughly 10 to 30 of 100 places by three sums, in lawns in 4 to 11, in dry ground hardly ever, and all the way in in 0 or 1. Nothing is tested. (With the leg out in front and the rope loose. With a gentle steady pull on the rope two of the sums give a little more, but the winch cannot pull so gently.) First they said 0 and 50 | real garden soil, measured by others, is 2 to 5 times as hard as we had guessed [S32] [S33]. Then we used turning tests by others [S50] | the first 2 cm decide everything |
 | It turns upright in all 170 runs | on slopes of 10 to 15 degrees only 414 of 880, with program 4.7 | a simulation with the dart's real program on slopes and rough ground [S35] | flat ground proves little |
 | The drills need 5.5 s | 9 to 15 s, a careful guess | the motor's speed was the one at 12 V, the dart has 7.4 V [S38] | |
-| A stuck 10 kg rover needs 56 N | **about 118 N with locked wheels,** about 30 N if they turn slowly | two teams found the same mistake: the old number came from one car pulled out with a jerk [S34] | the wheels matter more than the anchor |
+| A stuck 10 kg rover needs 56 N | **about 118 N with locked wheels,** about 30 N if they turn slowly | two separate runs of the AI tool found the same mistake: the old number came from one car pulled out with a jerk [S34] | the wheels matter more than the anchor |
 | Turning wheels save 40 % | withdrawn | the source says it for tracks and says that it does not hold for wheels | read the sentence after the one you like |
 | Our drills are tested against a plough, stop at 60 cm | both up to 120 cm, best pull of each | the rivals began to measure only after 60 cm [R1] [S39] | our rule had nearly decided the result |
 | The launcher's program passed all its tests | with one sticking contact 112 of 610 draws ended in a shot nobody had ordered. None in 2,440 after the repair | a reviewer wrote a second model of the machine [S40] | the same head wrote program and tests |
@@ -240,7 +240,7 @@ One program runs in the launcher, one in the dart, one on a small computer on th
 | The same against a second model of the machine, with sticking contacts, power cuts and swapped wires | no shot nobody ordered in 2,440 draws, before the repair 112 in 610 |
 | Dart program 4.8 | more than 400 checks, all pass |
 | Rover program | more than 700 tests, all pass |
-| Whole missions with all three (launcher 3.0.8, dart 4.7) | 23 of 23 |
+| Whole missions with all three (launcher 3.0.8, dart 5.0) | 23 of 23 |
 
 The same tool wrote programs and tests. When the program was told the wrong number of springs, 2 of 300 simulated launchers let go during the draw. So nobody may stand in front, whatever the program says. **No present version has ever run on a real board, and no motor has been moved by one.** The picture program was tried on real recordings of another robot, and mostly warned too late or never (section 1).
 

@@ -38,6 +38,7 @@ stop at 60 cm|Printed plough => MEASURED by others (60 cm) and OUR RULE (120 cm)
 Hold in dry sand|How hard in dry sand => MEASURED by others (plough), and our range for the dart @ docs/report/paper/anchors_table.csv docs/report/paper/RELATED_WORK.md kedge/soil/SOIL_CHECK.md
 plough on a line|17 degree slope|launcher and winch|How that number|In dry beach sand|The plough was measured|Anchor \| plough => MEASURED by others: R1; about 6 kg and 4 motors: our drawing @ docs/report/paper/anchors_table.csv docs/report/paper/RELATED_WORK.md docs/next_version/CHECK.md docs/next_version/light_launcher/LIGHT_LAUNCHER.md kedge/CLAUDE.md
 tent stake => MEASURED by others: R28 @ docs/report/paper/anchors_table.csv
+Three laboratories measured => MEASURED by others: R26, R29, R30 @ docs/report/pull_to_weight/pull_to_weight.csv
 two other laboratories => MEASURED by others: R29, R30 @ docs/report/pull_to_weight/pull_to_weight.csv
 Two other laboratories => MEASURED by others: R29, R30 @ docs/report/pull_to_weight/pull_to_weight.csv
 0\.84 (?:to|and) 0\.97|0\.84 to 0\.97 of it => MEASURED by others: R26 @ docs/next_version/which_ground/WHICH_GROUND.md

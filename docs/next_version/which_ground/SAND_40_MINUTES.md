@@ -2,7 +2,7 @@
 
 **This gives a hint, never an answer.** For the answer you need morning 1 (thin folder, page 12). **Calculated and guessed, nobody has pulled.** The question: is a machine that pulls out a stuck 3 kg rover still possible? We ask it with a 5 kg cart whose wheels a helper turns slowly. **Time: 40 minutes for the pulls, 10 for the rest (a guess).** Wheels without spokes need tape and much longer: not today.
 
-**Where this page and pages 11 or 12 differ, today this page wins:** TURNED comes first, the sticks stay on, all pulls are 4 cm long, and no middle number is taken.
+**Where this page and pages 11 or 12 differ, today this page wins:** TURNED comes first, all pulls are 4 cm long, and no middle number is taken.
 
 ## Some days before
 
@@ -13,7 +13,7 @@
 ## At the beach, between 6 and 10 in the morning
 
 1. **Not at 35 °C or more, in rain, wind or thunder.** Look for glass. Dig one hole: dry sand 18 cm deep? No: another place or another day.
-2. **Five pulls: TURNED, LOCKED, TURNED, LOCKED, TURNED.** Each in fresh sand, loosened 20 cm deep, 40 cm beside the last hole. Sticks to 10 o'clock, pins in, dig in to the axles. TURNED: pins out just before the pull. LOCKED: pins stay in, the helper lets go of the sticks. Film: ruler beside a front wheel for 3 seconds, then the scale.
+2. **Five pulls: TURNED, LOCKED, TURNED, LOCKED, TURNED.** Each in fresh sand, loosened 20 cm deep, 40 cm beside the last hole. TURNED: sticks to 10 o'clock, pins in, dig in to the axles, pins out just before the pull. LOCKED: sticks at 11, pins in their holes, dig in, the helper lets go of the sticks. Film: ruler beside a front wheel for 3 seconds, then the scale.
 3. **You count aloud "one, two, three, four", and pull 1 cm with each number.** TURNED: the helper brings the sticks to 2 o'clock in the same time. Write the highest kg.
 4. **Stop: turned at 6 kg, locked at 15 kg,** or when the rear wheels lift, something cracks or the cord frays, or somebody shouts stop. At a stop number write it and "limit": the pull counts.
 5. **Glasses on. Towel over the cord. Nobody in line with it:** you stand beside it, the helper kneels behind the cart, to one side. Never wrap it round a hand. All others 3 m away. The cart feels warm? Into the shade.

@@ -8,6 +8,9 @@ The page: [WHICH_WAY.pdf](WHICH_WAY.pdf), one A4.
 
 ![Which way](which_way.png)
 
+![Two rovers stuck in sand: one pulls on a scoop, one on a wooden stick](../../../docs/media/two_ways.jpg)
+*Computer picture, not a photograph. A scoop laid down by hand, still without its coins, or a plain wooden stick. Nobody has pulled yet.*
+
 **Nothing has been tested. The shares are our guesses pushed through a sum, no chances measured in the world.** They are good for one thing: to see which test is worth doing first.
 
 **A stranger with a small rover?** One page, seven questions: [DECIDE.pdf](DECIDE.pdf), sources in [DECIDE.md](DECIDE.md).

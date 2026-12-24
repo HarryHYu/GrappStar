@@ -57,7 +57,7 @@ def words():
                [f"File: `{first['file']}` in `docs/next_version/faster_print/Print_these_next.zip` (sheet 9). PLA, {hm(first['minutes'])}, {first['grams']:.0f} g. **Open as project**, change nothing, slice, print.",
                 f"Next: the same file once more, spares for the garden. Then `{zipped[SCREW]}`, {small} minutes: its test, sheet 10, is for a free hour. `{rest['file']}` can wait."]),
               ("While it prints: one photo, five things, one ruler", ("five_things.svg", "Five things and a ruler on white paper"),
-               [["White paper on the table. Lay on it: the steel ring bearing, two screws, two brass inserts, the small computer board, the motor driver.",
+               [["White paper on the table. Lay on it: the steel ring bearing, two screws, two brass inserts, the small computer board, the motor driver. **One is missing? Photo without it, and write which.**",
                  "Put a ruler beside them.", "Phone straight above, 40 cm high. One photo. You measure nothing."]]),
               ("After the plate: white card, four motor photos", ("motor_in_card.jpg", "The motor lies in the card"),
                [f"File: `{zipped[CARD]}` in the same zip. White PLA, 1 hour. More: sheet 7.", ["Unplug the wiper motor. Steel cover off, keep its screws. Wipe the grease off the top edge and off the white wheel.",

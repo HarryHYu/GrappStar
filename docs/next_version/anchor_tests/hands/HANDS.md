@@ -27,7 +27,9 @@
 
 ## 2. Does the screwdriver round off the head?
 
-**No, it can not.** In the garden pieces it goes **across** through a 9 mm hole and works as a lever. At 1 N m it presses the hole with 3.5 MPa of 50.
+**Corrected on 24 December, second sum ([WAY_OUT.md](WAY_OUT.md)): it does not round off the hole, but it can crack the thin wall beside it: at about 3.9 N m on the screws, 1.8 on the middle stick, 1.0 on the thin stick. The 17 in the table is only the shaft.**
+
+**Rounded off: no, it can not.** In the garden pieces it goes **across** through a 9 mm hole and works as a lever. At 1 N m it presses the hole with 3.5 MPa of 50.
 
 | | Turning needed, settled soil | Lawn | Twists off at |
 |---|---|---|---|

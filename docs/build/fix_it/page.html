@@ -25,24 +25,28 @@ ol{list-style:none;counter-reset:n;display:flex;flex-direction:column;gap:10px}o
 .note{border-left:6px solid #000;padding:4px 0 4px 10px;font-size:17px}.way{font-size:15px;border-top:1px solid #000;padding-top:8px}.way summary{min-height:44px;cursor:pointer;font-weight:bold;line-height:44px}.way li{padding:4px 0}
 #zoom{position:fixed;inset:0;z-index:9;background:#fff;display:none;flex-direction:column}#zoom.on{display:flex}#zoom .z{flex:1;overflow:auto;-webkit-overflow-scrolling:touch}#zoom img{display:block}#zoom button{min-height:60px;margin:8px;font-weight:bold}
 </style></head><body>
+<p id="copy_note" style="margin:0;padding:14px 16px;border-bottom:3px solid #b3261e;background:#fff;color:#111;font:700 18px/1.4 Arial,Helvetica,sans-serif">This copy may not work here. Use the link from the chat, or a laptop.</p><script>/* a page whose program runs needs no such sentence. In the file preview of an iPhone no program runs, so it stays. Source: scripts/copy_note.html */document.getElementById("copy_note").remove()</script>
 <header><div class="bar"><button id="back">Back</button><button id="first">Start</button><button id="dang">Danger now</button></div></header>
 <main id="m" aria-live="polite"></main>
-<noscript><p style="padding:12px;font-size:20px"><b>This page needs JavaScript.</b> On an iPhone open it from a website, or use a laptop: the file preview runs no programs. Danger: smoke or fire from a battery: everybody out, call 000. Launcher drawn: nobody in front, everybody behind, pull the yellow plug.</p></noscript>
+<p id="nojs" style="max-width:720px;margin:auto;padding:12px;font-size:20px"><b>Danger:</b> smoke or fire from a battery: everybody out, call 000. Launcher drawn: nobody in front, everybody behind, pull the yellow plug.</p>
 <div id="zoom" role="dialog" aria-label="Picture, large"><div class="z"><img id="zi" alt=""></div><button id="zx">Close the picture</button></div>
-<script type="application/json" id="tree">/*TREE*/</script>
+<script type="application/json" id="tree0">/*FIRST*/</script>
 <script>
 "use strict";(function(){
-var J=function(i){return JSON.parse(document.getElementById(i).textContent)},T=J("tree"),P=null,wait=[],N=T.nodes,$=function(i){return document.getElementById(i)},KEY="fix_it_1",way=[[T.start,""]];
+var J=function(i){return JSON.parse(document.getElementById(i).textContent)},T=J("tree0"),full=false,P=null,wait=[],N=T.nodes,$=function(i){return document.getElementById(i)},KEY="fix_it_1",way=[[T.start,""]];
 /* the way so far: [[page, the answer that led to it], ...]. Kept in the browser, and in the address as a second place */
-function ok(w){return Array.isArray(w)&&w.length&&w.length<200&&w[0][0]==T.start&&w.every(function(x){return Array.isArray(x)&&Object.prototype.hasOwnProperty.call(N,x[0])&&typeof x[1]=="string"})}
+function ok(w){return Array.isArray(w)&&w.length&&w.length<200&&w[0][0]==T.start&&w.every(function(x){return Array.isArray(x)&&typeof x[0]=="string"&&(!full||Object.prototype.hasOwnProperty.call(N,x[0]))&&typeof x[1]=="string"})}
 try{var s=JSON.parse(localStorage.getItem(KEY));if(ok(s))way=s}catch(e){}
-if(way.length==1&&location.hash.length>1){var h=location.hash.slice(1);if(Object.prototype.hasOwnProperty.call(N,h)&&h!=T.start)way.push([h,""])}
+if(way.length==1&&location.hash.length>1){var h=location.hash.slice(1);if((!full||Object.prototype.hasOwnProperty.call(N,h))&&h!=T.start)way.push([h,""])}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(way))}catch(e){}try{history.replaceState(null,"","#"+way[way.length-1][0])}catch(e){}}
 function go(i,a){if(way[way.length-1][0]==i)return;way.push([i,a||""]);show()}
 function el(t,c,h){var e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e}
 function btn(c,t,f){var b=el("button",c,t);b.onclick=f;return b}
 function text(h){var d=el("div","",h);return d.textContent}
 function img(k,alt){var i=el("img");i.width=T.size[k][0];i.height=T.size[k][1];i.alt=alt;i.dataset.pic=k;if(P)i.src=P[k][0];else wait.push(i);return i}
+/* first the start page and all danger pages (tree0), then the program, then the other pages, last the pictures */
+function more(){if(full||!$("tree"))return;T=J("tree");N=T.nodes;full=true;IDX=null;var w=way;if(!ok(way))way=[[T.start,""]];if(w!=way||$("m").dataset.wait)show();else if($("find")&&$("find").value)$("find").oninput()}
+window.fixit={more:more,pics:function(){pics()}};
 /* the pictures stand behind the program: on a slow line every button works long before they are here */
 function pics(){if(P||!$("pics"))return;P=J("pics");wait.forEach(function(i){i.src=P[i.dataset.pic][0]});wait=[]}
 function fig(k,alt){var b=btn("fig","",function(){if(!P)return;$("zi").src=P[k][0];$("zi").alt=alt;$("zi").style.width=Math.max(P[k][1]*1.25,innerWidth*1.9)+"px";$("zoom").className="on";$("zx").focus()});b.append(img(k,alt));b.append(el("small","","Tap to make it bigger"));b.setAttribute("aria-label","Picture: "+alt+". Tap to make it bigger");return b}
@@ -67,10 +71,10 @@ function search(s){if(!IDX)index();var Q=words(s),R=[],raw=" "+norm(s).join(" ")
 var want="";
 function open(f){want=f.go;go(f.via||f.go,f.t);if(!f.via)want=""}
 function finder(m){var d=el("div","find"),l=el("label","","Or type what you see"),i=el("input"),o=el("div","menu"),n=el("small");l.htmlFor=i.id="find";i.type="search";i.autocomplete="off";i.setAttribute("autocapitalize","off");i.enterKeyHint="search";i.placeholder="it only spins";o.id="hits";o.setAttribute("aria-live","polite");
- i.oninput=function(){o.innerHTML="";n.textContent="";if(i.value.trim().length<2)return;var R=search(i.value);R.forEach(function(f){var b=btn("","",function(){open(f)}),s=el("span","");s.append(el("div","",f.t),el("small","",f.m));b.dataset.go=f.go;b.append(s);o.append(b)});n.textContent=R.length?"":"Nothing found. Try one other word, or use the buttons. Danger: the red button."};
+ i.oninput=function(){o.innerHTML="";n.textContent="";if(i.value.trim().length<2)return;if(!full){n.textContent="One moment, the list is still coming.";return}var R=search(i.value);R.forEach(function(f){var b=btn("","",function(){open(f)}),s=el("span","");s.append(el("div","",f.t),el("small","",f.m));b.dataset.go=f.go;b.append(s);o.append(b)});n.textContent=R.length?"":"Nothing found. Try one other word, or use the buttons. Danger: the red button."};
  d.append(l,i,o,n);m.append(d)}
 function show(){
- var i=way[way.length-1][0],n=N[i],m=$("m"),last=way[way.length-1];m.innerHTML="";m.dataset.page=i;$("back").disabled=way.length<2;$("first").disabled=false;
+ var i=way[way.length-1][0],n=N[i],m=$("m"),last=way[way.length-1];m.innerHTML="";m.dataset.page=i;delete m.dataset.wait;if(!n){m.dataset.wait=1;m.append(el("h1","","One moment"),el("p","","The other pages are still coming. <b>Danger now</b> works already."));$("back").disabled=way.length<2;return}$("back").disabled=way.length<2;$("first").disabled=false;
  if(last[1])m.append(el("div","crumb","You said: "+last[1]));
  if(n.k=="m"){m.append(el("h1","",n.t));if(n.note)m.append(el("p","note",n.note));var g=el("div","menu");n.items.forEach(function(x,j){var b=btn("","",function(){go(x.go,x.t)});b.dataset.e=j;var s=el("span","im");if(x.pic)s.append(img(x.pic,""));b.append(s);b.append(el("span","",x.t));g.append(b)});m.append(g)}
  if(n.k=="q"){if(n.st)m.append(el("div","st",ST[n.st]));m.append(el("h1","",n.q));var l=el("div","look");n.look.forEach(function(t){l.append(el("p","",t))});m.append(l);
@@ -90,7 +94,8 @@ function back(){if($("zoom").className)return shut();if(way.length>1){way.pop();
 function shut(){$("zoom").className="";$("zi").removeAttribute("src")}
 $("back").onclick=back;$("first").onclick=function(){way=[[T.start,""]];show()};$("dang").onclick=function(){go(T.danger,"Danger now")};$("zx").onclick=shut;
 document.addEventListener("keydown",function(e){if(e.key=="Escape"&&$("zoom").className)shut()});
-show();if(document.readyState=="loading")document.addEventListener("DOMContentLoaded",pics);else pics()})();
+show();$("nojs").remove()})();
 </script>
-<script type="application/json" id="pics">/*PICS*/</script>
+<script type="application/json" id="tree">/*TREE*/</script><script>fixit.more()</script>
+<script type="application/json" id="pics">/*PICS*/</script><script>fixit.pics()</script>
 </body></html>

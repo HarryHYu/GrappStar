@@ -24,9 +24,9 @@
   "leg_coupler_R_up": {},
   "cap_R": {},
   "contact_spring_in": {},
-  "contact_bridge_up": {},
-  "cell_1_up": {},
-  "jst_charge": {},
+  "contact_bridge_in": {},
+  "cell_2_up": {},
+  "jst_loop": {},
   "leg_handle_L_cap": {},
   "leg_handle_L_countersunk": {},
   "leg_handle_R_cap": {},
@@ -41,8 +41,9 @@
   "cap_L": {},
   "drill_leg_R": {},
   "contact_spring_up": {},
-  "cell_2_back": {},
-  "camera_dummy_out": {},
+  "contact_bridge_up": {},
+  "cell_1_up": {},
+  "jst_charge": {},
   "hatch_fwd": {},
   "deck2": {},
   "cell_pad_1_up": {},
@@ -52,9 +53,9 @@
   "leg_coupler_R_out": {},
   "drill_leg_L": {},
   "jst_plug": {},
-  "contact_bridge_in": {},
-  "cell_2_up": {},
-  "jst_loop": {}
+  "spring_collar_up": {},
+  "cell_2_back": {},
+  "camera_dummy_out": {}
  },
  "zones": {
   "folded_bbox": [
@@ -142,5 +143,5 @@
  },
  "stops_ok": true,
  "step_deg": 1.0,
- "seconds": 1327.1
+ "seconds": 1278.8
 }

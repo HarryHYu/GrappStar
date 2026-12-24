@@ -7,7 +7,7 @@ M = f"""# Ribs for the wheels you already have
 **On paper the cheapest help in dry sand. Nothing was printed or tested by us.** 24 December 2026. Sources and the long text: RIBS.md
 
 - **Print a ring with 24 ribs, 5 % of the wheel's height,** as wide as the wheel or wider. Glue it on. No printer: glue on 24 match sticks.
-- **Few ribs can be worse than none** (measured by others: 6 ribs slipped more than a smooth wheel).
+- **A few ribs bring little** (measured by others, slope of 12 degrees: smooth 84 % slip, 6 ribs 75, 24 ribs 34).
 - The rover needs 1 cm more room at every wheel, and motors that can turn harder. **Not for sand steeper than 10 to 15 degrees.** Once a ribbed wheel slips, it digs in faster: stop early.
 
 <div class=two><div>

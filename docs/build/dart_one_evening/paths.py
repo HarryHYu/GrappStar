@@ -28,6 +28,16 @@ if __name__ == "__main__":
     say("SHEET: leg down, arms and caps on", way(["righting_leg"], closed+arm("L")+arm("R")+["cap_L", "cap_R"], (0, 0, 1), 40)); say("PAGE: leg down, no arms, no caps", way(["righting_leg"], closed, (0, 0, 1), 40))
     for s, y in (("L", 1), ("R", -1)):
         say(f"PAGE: arm {s} on, leg already lies there", way(arm(s), closed+["righting_leg"], (0, y, 0), 30)); say(f"six-sided piece {s}, arm on", way([f"leg_coupler_{s}"], closed+["righting_leg"]+arm(s), (0, y, 0), 30)); say(f"cap {s}", way([f"cap_{s}"], closed+["righting_leg", f"leg_coupler_{s}"]+arm(s), (0, y, 0), 20))
+    one = ["frame"]; say("ONE HOUR: leg down, only the body", way(["righting_leg"], one, (0, 0, 1), 40)); s6 = ["leg_coupler_L", "leg_coupler_R"]
+    for s, y in (("L", 1), ("R", -1)): say(f"ONE HOUR: six-sided piece {s}", way([f"leg_coupler_{s}"], one+["righting_leg"], (0, y, 0), 30)); say(f"ONE HOUR: cap {s}", way([f"cap_{s}"], one+["righting_leg"]+s6, (0, y, 0), 20))
+    F = [(n, m_(M(n))) for n in one+["cap_L", "cap_R"]]; w = {}; ax = M(s6[0]).bounds.mean(0)
+    for a in range(0, 181, 5):
+        for n in ["righting_leg"]+s6:
+            m = M(n); m.apply_transform(trimesh.transformations.rotation_matrix(math.radians(-a), [0, 1, 0], [ax[0], 0, ax[2]]))
+            for k, b in F:
+                v = float((m_(m)^b).volume())
+                if v > .05: w[f"{n} / {k} at {a} degrees"] = (round(v, 1), 0)
+    say("ONE HOUR: leg swings from the back to straight out in front, 0 to 180 degrees", w)
     c = M("coupler_L").bounds; k = M("leg_coupler_L").bounds; f = M("frame").bounds
     o.append(f"round shaft: from y {c[0][1]:.1f} to {c[1][1]:.1f}, six-sided piece from {k[0][1]:.1f} to {k[1][1]:.1f}; a card roll 10.4 thick ends at 5.2")
     for n in ("frame", "cover_top", "cover_belly", "deck", "deck2", "hatch", "righting_leg", "leg_carrier", "cap_L", "coupler_L", "leg_coupler_L", "tail_plate", "drill_leg_L", "drill_leg_L_auger"): o.append(f"{n:18} {np.round(M(n).extents, 1)}")

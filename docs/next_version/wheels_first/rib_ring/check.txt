@@ -1,0 +1,27 @@
+1. EVERY SIZE CLOSED? one body, no hole in the skin, pieces and wheel do not cut into each other (mm3, skin of the round shapes left out)
+   216 rings, 0 bad. The way for the screw driver is free in all others
+
+2. THE CART RING ON THE CART: overlap in mm3 with everything near it, in 24 positions of the wheel; the gap in the ring stands over the thick spoke
+   flat side to the cart :  {'wheel': 0.0, 'deck': 0, 'axle': 0, 'pin': 0, 'pin going in': 0} free between ring and deck 1.3 mm
+   flat side to the outside:  {'wheel': 0.0, 'deck': 58.8, 'axle': 0, 'pin': 0, 'pin going in': 50.0} free between ring and deck -0.6 mm
+
+3. DOES IT HOLD? 5 kg rover. One rib stands on a stone with its whole wheel load; worst: only two wheels carry and it comes down with a bump of 3
+   wheel load standing 12 N, worst 74 N. PLA 50 MPa along the layers, all bending here is along them. Times = how many times more it holds
+   cart   ring_95x14_hard    rib  1.9 / 11.4 MPa (times 4.4); rib beside the driver's way, 7.2 mm left: 23.5 (times 2.1); ring over a hollow 34.2 (times 1.5)
+          screw holds 3.8 mm in the plastic: about 322 N, pulled by 100. Plastic under the head 15 MPa. Grip on the wheel 188 N, a quarter left after months 47 N. A 5 kg rover pushes with 5 N a wheel, worst 29
+   small  ring_65x26_soft    rib  1.9 / 11.4 MPa (times 4.4); rib beside the driver's way, 13.3 mm left: 12.8 (times 3.9); ring over a hollow 10.8 (times 4.6)
+          screw holds 3.4 mm in the plastic: about 288 N, pulled by 100. Plastic under the head 14 MPa. Grip on the wheel 188 N, a quarter left after months 47 N. A 5 kg rover pushes with 5 N a wheel, worst 29
+   middle ring_100x40_hard   rib  1.9 / 11.4 MPa (times 4.4); rib beside the driver's way, 8.0 mm left: 21.2 (times 2.4); ring over a hollow 19.9 (times 2.5)
+          screw holds 3.8 mm in the plastic: about 322 N, pulled by 100. Plastic under the head 14 MPa. Grip on the wheel 377 N, a quarter left after months 94 N. A 5 kg rover pushes with 5 N a wheel, worst 29
+   big    ring_150x50_soft   rib  2.1 / 12.8 MPa (times 3.9); rib beside the driver's way, 11.0 mm left: 23.3 (times 2.1); ring over a hollow 19.7 (times 2.5)
+          screw holds 3.4 mm in the plastic: about 288 N, pulled by 100. Plastic under the head 14 MPa. Grip on the wheel 377 N, a quarter left after months 94 N. A 5 kg rover pushes with 5 N a wheel, worst 29
+
+4. WHAT IT COSTS, 3 kg rover
+   cart    119 g for four wheels (4 % of 3 kg). Rover 7.4 mm higher; motor must turn 16 % harder for the same push and drives 16 % faster. Hard floor: hops 0.5 mm between ribs, screw blocks stand out 0.1 mm, about 14 knocks a second at 0.2 m/s
+          turning on the spot in dry sand: ribs run along their own length, the sand pushes on the ring's side: 0.3 N smooth, 0.9 N with ring (sunk 15 mm). Rubbing under the wheel, both: 4.4 N
+   small   178 g for four wheels (6 % of 3 kg). Rover 7.1 mm higher; motor must turn 22 % harder for the same push and drives 22 % faster. Hard floor: hops 0.4 mm between ribs, screw blocks stand out 0.1 mm, about 19 knocks a second at 0.2 m/s
+          turning on the spot in dry sand: ribs run along their own length, the sand pushes on the ring's side: 0.2 N smooth, 0.7 N with ring (sunk 15 mm). Rubbing under the wheel, both: 4.4 N
+   middle  294 g for four wheels (10 % of 3 kg). Rover 7.4 mm higher; motor must turn 15 % harder for the same push and drives 15 % faster. Hard floor: hops 0.5 mm between ribs, screw blocks stand out 0.1 mm, about 13 knocks a second at 0.2 m/s
+          turning on the spot in dry sand: ribs run along their own length, the sand pushes on the ring's side: 0.3 N smooth, 0.9 N with ring (sunk 15 mm). Rubbing under the wheel, both: 4.4 N
+   big     596 g for four wheels (20 % of 3 kg). Rover 9.2 mm higher; motor must turn 12 % harder for the same push and drives 12 % faster. Hard floor: hops 0.9 mm between ribs, about 9 knocks a second at 0.2 m/s
+          turning on the spot in dry sand: ribs run along their own length, the sand pushes on the ring's side: 0.4 N smooth, 1.4 N with ring (sunk 15 mm). Rubbing under the wheel, both: 4.4 N

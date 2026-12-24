@@ -1,0 +1,9 @@
+bearing_key_1        closed True  volume file     459.3  drawing     459.3  surface     455.2     455.2 SAME
+winch_shaft          closed True  volume file   56563.2  drawing   56563.2  surface   12169.2   12169.2 SAME
+winch_drum           closed True  volume file   32570.4  drawing   32570.4  surface   16161.7   16161.7 SAME
+winch_collar         closed True  volume file   23562.2  drawing   23562.2  surface    7411.0    7411.0 SAME
+winch_bushing        closed True  volume file    6044.4  drawing    6044.4  surface    4406.6    4406.6 SAME
+bearing_key_2        closed True  volume file     459.3  drawing     459.3  surface     455.2     455.2 SAME
+hand_crank           closed True  volume file   55798.7  drawing   55798.7  surface   18704.0   18704.0 SAME
+winch_frame          closed True  volume file  100438.7  drawing  100438.7  surface   39683.3   39683.3 SAME
+launch_drive_gear    closed True  volume file   21519.8  drawing   21519.8  surface   12619.0   12619.0 SAME

@@ -68,6 +68,9 @@ CLUTCH_DEG = TRAVEL / LEAD * 360.0 / RATIO   # main shaft deg to screw the colla
 PLAY_DEG = 36.0               # lost motion in the launch sleeve hex ring (params cock_steps.play_deg)
 SHAFT_R = 9.9                 # d19.8 journals
 FAR_R = 13.0                  # d26 far journal
+COLLAR_LIP = 2.4              # D70: the collar's smooth end is closed down to this ring, so the coarse screw can only come in from the side with the teeth:
+                              # turned round, the collar does not go onto the shaft at all
+HOOK_Z, HOOK_R = 27.0, 7.25   # D70: a groove round the six sides (from z 27 on, down to r 7.25). The crank's tongue clicks into it
 HEX_AF = 16.8                 # gear end: a hex, the same as on the launch sleeve (the hand crank fits both)
 SHOULDER_R = 17.0
 BUSH = fits.RUN               # radial running clearance of the plain bushings (the fit table)
@@ -95,7 +98,7 @@ def Y_(P):
     y["stop"] = y["c_out"] - COLLAR_L                           # collar -y face when out
     y["mid"] = (y["stop"] - 0.3 - 6.0, y["stop"] - 0.3)         # mid cheek: its +y face is the collar's out-stop
     y["gear_cheek"] = (GEAR_Y[1] + 1.0, GEAR_Y[1] + 7.0)
-    y["thread"] = (y["stop"] + 0.5, y["c_in"] + 0.5)
+    y["thread"] = (y["stop"] + TRAVEL + COLLAR_LIP + 0.4, y["c_in"] + 0.5)      # D70: it starts later, so the collar's lip never reaches it, also when the collar is in the drum
     y["shoulder"] = (y["hub_far"] + 0.5, y["hub_far"] + 4.5)
     y["cone"] = (y["shoulder"][1], y["shoulder"][1] + (SHOULDER_R - FAR_R))
     y["far"] = (y["cone"][1] + 1.0, y["cone"][1] + 7.0)          # far cheek (the bushing ring in its d35 bore)
@@ -206,12 +209,18 @@ def shaft_solid(P):
          cyl(SHOULDER_R, y["cone"][1] - y["cone"][0], z=y["cone"][0], r2=FAR_R),
          cyl(FAR_R, y["shaft_end"] - y["cone"][1] + 0.01, z=y["cone"][1] - 0.01)]
     sh = prim.union(s) - prim.chamfer_ring(HEX_AF / 2 + 1.0, 10.0, 1.2, z=e, top=False)
-    return prim.tidy(sh - prim.cylY((fits.M3_TAP_D + fits.HOLE_HORIZ_EXTRA) / 2, -30, 30, x=0.0, z=GEAR_SCR_Y))
+    # D70: the groove for the crank's tongue: steep on the side of the shaft's end (it holds), 45 deg on the other (it slides in, and prints)
+    sh = sh - prim.revolve_pts([(HOOK_R, HOOK_Z + 0.3), (12.0, HOOK_Z - 0.26), (12.0, HOOK_Z + 6.65), (HOOK_R, HOOK_Z + 1.9)])
+    from cad.lib import fasteners as FF
+    for k in range(6):                                                    # D70: a screw hole in every one of the six sides (it was one straight through, two of six)
+        sh = sh - prim.place(FF.m3_tap(5.6, horizontal=True), tf.mul(tf.T(0, 0, GEAR_SCR_Y), tf.Rz(30.0 + 60.0 * k), tf.T(HEX_AF / 2, 0, 0), tf.Ry(90)))
+    return prim.tidy(sh)
 
 
 GEAR_HUB_Y0 = 20.0            # the winch gear's hub reaches here (motor side). D59: it runs in the bar over the three posts (y 28.6 to 35.6), so the
                               # bar keeps the gears' distance and not the rail, which rocks a little on its lugs
 GEAR_SCR_Y = 24.0             # one M3 x 8 from the side through the hub into the shaft's six sided end (it was a bit of filament)
+CRANK_FACE = GEAR_SCR_Y + 6.0      # D70: here stands the hand crank's inner face, its tongue in the groove, its screw hole (6 mm further out) over one of the six holes
 
 
 HUB_RO = 15.0
@@ -234,7 +243,7 @@ def collar_solid(P):
     y = N(P)["y"]
     z0, z1 = y["c_in"] - COLLAR_L, y["c_in"]
     c = cyl(COLLAR_R, COLLAR_L, z=z0) + _dogs(z1 - 0.01, z1 + DOG_H, 0.0)
-    c = c - thread_solid(z0 - 1.0, z1 + DOG_H + 1.0, hole=True)
+    c = c - thread_solid(z0 + COLLAR_LIP, z1 + DOG_H + 1.0, hole=True) - cyl(R_MIN + THREAD_CR, COLLAR_LIP + 1.01, z=z0 - 1.0)
     c = c - prim.chamfer_ring(COLLAR_R + 0.01, 1.0, 1.0, z=z0, top=False)
     return c
 
@@ -304,7 +313,7 @@ def bushing_solid(P):
     in) and carries the d26 end of the shaft; its flange has a peg for the wall and takes one M3 x 8."""
     y = N(P)["y"]
     f0, f1 = y["far"]
-    b = cyl(17.5 - fits.SLIDE, f1 - f0, z=f0) + cyl(24.0, 3.0, z=f1)
+    b = cyl(17.5 - BUSH_RING, f1 - f0, z=f0) + cyl(24.0, 3.0, z=f1)
     b = b - cyl(FAR_R + BUSH, 20.0, z=f0 - 1.0)
     for a in BUSH_SCREW_DEG:
         b = b - cyl(1.7, 4.0, x=20.2 * math.cos(math.radians(a)), y=20.2 * math.sin(math.radians(a)), z=f1 - 1.0)
@@ -312,6 +321,7 @@ def bushing_solid(P):
     return b + cyl(1.8, 2.8, x=20.4 * math.cos(a), y=20.4 * math.sin(a), z=f1 - 2.5, r2=2.2) + cyl(2.2, 1.0, x=20.4 * math.cos(a), y=20.4 * math.sin(a), z=f1)
 
 
+BUSH_RING = 0.30              # D70: room of its ring in the wall, each side (was 0.20 and the tightest joint of the winch); screw and peg hold it in the middle
 BUSH_SCREW_DEG = (0.0,)
 BUSH_PEG_DEG = 180.0
 

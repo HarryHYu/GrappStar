@@ -284,7 +284,7 @@ about 700 mA stall. Everything together stays under 2 A; the firmware trips at 2
 | HIBATT IMR 18350 | 2 | each 3.0 to 4.2 V on the meter as you find it (lower: do not use it). All battery numbers: table in 4.1. Bare metal beside the button: do not use it. The re-taped one goes in at the back |
 | JST-XH 2-pin socket + shorting plug; JST-XH 3-pin socket | 1 each | the shorting plug is the ON switch. Paint it and its 2-pin socket the same bright colour (nail varnish, pen) |
 | Schottky diode 1N5817 or SS14 | 1 | the stripe end is the cathode |
-| Electrolytic capacitor 470 to 1000 uF, 10 V or more: the largest you have that fits its cup (8 mm x 12 mm) | 1 | long leg +, striped side - |
+| Electrolytic capacitor 470 to 1000 uF, 6.3 V or more, 8 mm thick, at most 12 mm tall: of those you have, the one with the most uF that fits its cup | 1 | long leg +, striped side - |
 | Battery spring, flat AA-holder plate, thin metal strip | 1 each | front spring B-, rear plate B+, BM strip between the cells |
 | Caddx Ant camera | 1 | red +, black -, yellow video |
 | HGLRC Zeus nano VTX + BetaFPV u.FL 5.8 GHz antenna | 1 + 1 | **check the VTX label or listing accepts 5 V input** (every doc assumes 5 V). Set to 25 mW in step D11 |
@@ -761,7 +761,7 @@ leg on, no lid, no covers**: nothing touches the motor shafts. The two drill mot
    `0x4a` (or `0x4b`). Unplug USB.
 3. DC volts, loop pin 1 to MP1584 IN-: 7.4 to 8.4 V, positive (0 V: wake the battery board, section 4.11). Loop pin 2 to MP1584 IN-: 0 V.
 4. **Insert the power loop plug** (hold the white socket). Nothing moves, nothing gets warm in 30 s.
-5. Page: `IDLE`, `INA219 ok`, `BNO085 ok`, rail matches the metered pack voltage within 0.15 V, `battery ok 7.xx V`.
+5. Page: `IDLE`, `INA219 ok`, `BNO085 ok`, rail is 0 to 0.2 V lower than the volts of point 3 (you metered without a load; 0.3 V or more: a weak contact), `battery ok 7.xx V`.
 6. Go on with the direction test (section 4.9), a finger on top of the deploy motor.
 7. Power off: pull the loop plug, a finger on the white socket.
 
@@ -818,8 +818,6 @@ Charging:
 4. Stay nearby. When it finishes: stop the B6, **the lead out of the dart FIRST**, then the clips. Cap back on the charge
    socket: its pins are the bare cells with no fuse.
 
-The two crocodile clips lie on wood, taped down 10 cm apart, before the lead goes into the dart.
-
 Alternative: cells out as in D12, then the XTAR MC2, button to its plus sign.
 
 ### 4.11 Troubleshooting
@@ -850,7 +848,7 @@ Alternative: cells out as in D12, then the XTAR MC2, button to its plus sign.
 ### 4.12 For the NEW BODY (round 11): the steps that are different
 
 Only for the body with the slot in its tail cover (4.0). All other steps stay as they are. What is new: the cells stand against a hard wall at the nose end, a **soft
-bridge** behind the rear plate pushes the plate after them, a **soft ring** covers the minus rim of each cell, and the ON plug has a **key**. All of it is calculated,
+bridge** behind the rear plate pushes the plate after them, a **soft ring** covers the minus rim of each cell, a **soft collar** sits over the battery spring, and the ON plug has a **key**. All of it is calculated,
 nothing is tested yet.
 
 **Wires.** Two lengths are different from the table in 4.4. A wire 3 that is already cut to 70 mm may be used.
@@ -863,7 +861,9 @@ nothing is tested yet.
 **N6. With step D6.** Instead of its point 1:
 1. Wire 1 (black, 40 mm) on the spring's plate, wire 2 (white) on the outer end of the thin strip's tab, wire 3 (red, 65 mm) on the top edge of the flat rear plate, leaving to the left.
    **Wire 3: solder only the first 3 mm.** Solder that creeps up makes the wire a stiff bar, and this plate has to move.
-2. The spring goes from above into the round pocket in the front wall, its flat side first, its wire up and out to the LEFT.
+2. The spring goes from above into the round pocket in the front wall, its flat side first, its wire up and out to the LEFT. **The soft collar goes over
+   its thin end first:** the end stands through the 6 mm hole, the higher side of the collar points up, its longer corner to the LEFT. Never leave it out: without tape, ring and collar a cell
+   put in backwards shorts on this spring, and nothing switches that off. The spring's end does not fit through the hole? Stop and ask, do not cut the collar.
 3. The soft bridge goes into the pocket in the rear wall: its two legs to the wall, the open side of its raised edge up. The flat plate lies on it, between the raised edges.
 4. Leave wire 3 a **loose bow** beside the rear wall. Check: push the plate 1 mm to the tail with a fingernail and let go. It comes back by itself, the wire does not hold it.
 5. 1 to B-, 2 to BM, 3 to B+, then go on with point 2 of D6.
@@ -883,8 +883,7 @@ Do the USB test at the end of D8 before you go on: both sensors must answer.
    a shoehorn: cell down, strip out. No metal tool, no foil, no tweezers in the battery bay.
 5. The two soft clamps.
 - Check: push both cells 0.5 mm to the tail with a plastic stick and let go. **They come back by themselves**, ten times. They stay away or rattle: cells out, a slip of card (0.3 to 0.5 mm)
-  under the bridge's two legs, again. Then the volts of D12. With a second person: one holds the probes in the wide socket (pins 3 and 1), one pushes. The volts
-  must not go away while you push. Alone: leave this out, never hold two probes and a stick at once.
+  under the bridge's two legs, again. Only look and feel here: no meter and no metal while you push. Then the volts of D12, hands off the cells.
 
 **N17. With step D17.** The key goes into its own socket only with the tail cover on: its finger needs the slot. Key in: the dart is ON and the charge socket is covered. Key out: the cap goes on
 the charge socket. First throws: the soft dummy in the camera's place, not the camera.
@@ -958,7 +957,8 @@ The pins and resistors here are the ones of `firmware/base/WIRING.md`. If the tw
 ### 5.4 Wiring table
 
 The IDs are those of `docs/build/SYSTEM_ELECTRICAL.md` section 3 (P = power, L = logic, S = USB). "Measure" means: hold the wire along its
-way in the built base, add 50 mm, cut.
+way in the built base, add 50 mm, cut. **Paper flags for both ends of every wire, to print:** `docs/build/wire_flags/FLAGS_launcher.pdf` (the dart's: `FLAGS_dart.pdf`,
+evenings C and D: `FLAGS_evenings.pdf`).
 
 | ID | From | To | Colour | Gauge | Length | Note |
 |---|---|---|---|---|---|---|
@@ -976,9 +976,9 @@ way in the built base, add 50 mm, cut.
 | L1-9 | hole board GND | ESP32 GND | black | 26 AWG | short | |
 | L6-1 | BTS7960 B+ screw: 100 k soldered right at the screw, heat shrunk | hole board, GPIO2 node | pink or red/white | 26 AWG | about 150 mm | the long wire carries only the divided voltage |
 | L6-2 | hole board, GPIO2 node (22 k to GND, optional 100 nF) | ESP32 GPIO2 | pink or red/white | 26 AWG | short | 12.6 V reads 2.27 V |
-| L4-1 | SW_HOME: right lever at the front of the rail | ESP32 GPIO21 and GND | two wires | 26 AWG | 500 mm, plus the 100 mm of the plug half | bare end once round each contact screw, under the head. Calculated from the drawings: down the side plate and over the deck to the computer board it is about 550 mm |
-| L4-2 | SW_SEATED: left lever at the front of the rail | ESP32 GPIO41 and GND | two wires | 26 AWG | 500 mm, plus the plug half | the same |
-| L4-3 | SW_INDEX: lever on the gear stand | ESP32 GPIO40 and GND | two wires | 26 AWG | 400 mm, plus the plug half | the same. Put the wires in before the lever goes on |
+| L4-1 | SW_HOME: right lever at the front of the rail | ESP32 GPIO21 and GND | white to the pin, black to GND | 26 AWG | 500 mm, plus the 100 mm of the plug half | bare end once round each contact screw, under the head. Calculated from the drawings: down the side plate and over the deck to the computer board it is about 550 mm |
+| L4-2 | SW_SEATED: left lever at the front of the rail | ESP32 GPIO41 and GND | white to the pin, black to GND | 26 AWG | 500 mm, plus the plug half | the same |
+| L4-3 | SW_INDEX: lever on the gear stand | ESP32 GPIO40 and GND | white to the pin, black to GND | 26 AWG | 400 mm, plus the plug half | the same. Put the wires in before the lever goes on |
 | S1 | ESP32 socket marked USB | Jetson USB-A | | USB data cable | | not the socket marked UART |
 
 14 AWG carries what the motor takes when it is blocked (12 A by the present guess, the 20 A fuse ends it); the signal wires carry

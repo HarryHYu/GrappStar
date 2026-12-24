@@ -13,7 +13,7 @@
 | Free (in the plan) | nothing, pins out | nearly as fast | 2.8 (1.3 to 5.5) |
 | **Turned** (in the plan, fast) | tops from 10 to 2 o'clock while the cart is pulled **4 cm in 4 seconds** | 2.5 times as fast | **1.7** (0.7 to 4.2), helper's push added |
 
-- Once per round, five rounds, order from the cup.
+- **Changed on 24 December, before any pull:** half speed is no longer part of sand morning 1. It waits for another day, together with turned wheels: once per round, five rounds, order from the cup.
 - **Half speed is compared with "turned" only by its first 4 cm.** A pull still rises on a longer way.
 - **At half speed the sand turns the wheels on, so the helper must hold the sticks back.** That puts about 0.3 kg too much on the scale (0 to 0.5, calculated once). We take off 0.5, the careful side.
 - **Pull 1 cm a second in every kind,** wheels sunk to the axles, fresh sand, stop at 6 kg while the helper is near. Film the tops of the sticks and the ruler in one picture: the film shows which speed it really was.
@@ -24,8 +24,8 @@ Divide round by round.
 
 | | Yes | No |
 |---|---|---|
-| **Turning helps:** locked / turned | over 1 in all 5 rounds, middle one 1.5 or more | over 1 in 2 rounds or fewer |
-| **They must turn faster than the line:** half speed / turned, both up to 4 cm | the same | the same |
+| **Turning helps:** locked / turned (sand morning 1) | over 1 in at least 5 of 6 rounds, middle one 1.5 or more | over 1 in 2 rounds or fewer |
+| **They must turn faster than the line:** half speed / turned, both up to 4 cm (another day) | over 1 in all 5 rounds, middle one 1.5 or more | the same |
 
 If two equal pulls differ by 20 to 30 %, five rounds see the first of our guessed differences (2.9 times) in 97 to 100 of 100 cases, the second (1.8 times) in only 53 to 79. If there is no difference at all, a false yes comes in 1 of 100. In between means "not settled", not "no". **What it cannot show:** whether half speed is better than locked. 4.5 and 5.0 look the same with five rounds.
 

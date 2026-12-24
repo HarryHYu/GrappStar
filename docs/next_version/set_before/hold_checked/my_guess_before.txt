@@ -1,0 +1,5 @@
+Written 24 December 2026, before the first search and before any new measurement was read.
+Question: 11.5 x 100 mm screw, level pull at the ground, settled garden soil. High formula (Hansen) 61 N, low formula (Broms) 13 N.
+My guess: in soil that sticks, small sticks hold 0.4 to 1.5 of the high formula, middle 0.8. The low one is too low by 3 to 5 times.
+In dry sand: 1 to 2 times the high formula. Half way in with the line above the ground: the lever costs what plain statics says.
+The thread adds under 20 %. The biggest unknown is not the formula but the stickiness c of the garden: I expect that to stay a factor of 2 each way.

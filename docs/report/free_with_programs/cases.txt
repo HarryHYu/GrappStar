@@ -1,0 +1,44 @@
+1. firm ground
+     0.0 s  go          driving
+
+2. digs in, comes out backwards
+     0.0 s  go          driving
+     9.3 s  stop        You are beginning to dig in. I have switched the wheels off.
+    10.3 s  creep back  I push slowly back, the way I came.
+    11.3 s  stop        Wheels off. Did I come?
+    12.0 s  ...         9 more pushes back, a look after each
+    27.0 s  stop        I came back one rover length. Choose another way.
+
+3. digs in, does not come out
+     0.0 s  go          driving
+     9.3 s  stop        You are beginning to dig in. I have switched the wheels off.
+    10.3 s  creep back  I push slowly back, the way I came.
+    11.3 s  stop        Wheels off. Did I come?
+    12.0 s  creep back  I push slowly back, the way I came.
+    13.0 s  stop        Wheels off. Did I come?
+    13.7 s  give up     2 pushes for nothing. The wheels stay off. Call a person: rope, hand or spade.
+
+4. short bump, 0.2 s
+     0.0 s  go          driving
+
+5. bump, 0.5 s: false alarm
+     0.0 s  go          driving
+     8.2 s  stop        You are beginning to dig in. I have switched the wheels off.
+     9.2 s  creep back  I push slowly back, the way I came.
+    10.2 s  stop        Wheels off. Did I come?
+    10.8 s  ...         9 more pushes back, a look after each
+    25.8 s  stop        I came back one rover length. Choose another way.
+
+200 runs each, with a current meter:
+firm ground                      wheels off in   0 of 200, end: go 200
+digs in, comes out backwards     wheels off in 200 of 200, 1.2 s after it began (longest 1.4), end: came back 200
+digs in, does not come out       wheels off in 200 of 200, 1.2 s after it began (longest 1.4), end: give up 200
+short bump, 0.2 s                wheels off in   0 of 200, end: go 200
+bump, 0.5 s: false alarm         wheels off in 200 of 200, 0.2 s after it began (longest 0.2), end: came back 200
+
+200 runs each, without:
+firm ground                      wheels off in   0 of 200, end: go 200
+digs in, comes out backwards     wheels off in 200 of 200, 1.2 s after it began (longest 1.4), end: came back 199, give up 1
+digs in, does not come out       wheels off in 200 of 200, 1.2 s after it began (longest 1.4), end: give up 200
+short bump, 0.2 s                wheels off in   0 of 200, end: go 200
+bump, 0.5 s: false alarm         wheels off in 200 of 200, 0.2 s after it began (longest 0.2), end: came back 199, give up 1

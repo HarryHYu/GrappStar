@@ -49,14 +49,14 @@ Places 6 to 10 of `docs/review/attack_launcher/PLAN_DART11.md` (drill sleeve, ro
 | **MUST 2** | **Every old plastic part fits into the black dart** (14 of 14 kinds). A grey arm, cap or six-sided piece holds about half | colour only; nothing if the normal plastic is black too | **done:** box at the start of the run sheet: old dart and spares away, or OLD by white pen |
 | **SHOULD 3** | **The plastic dart can make the black one look better than it is.** See the table below | no | **done:** one line on the second evening's sheet and on the motor sheet |
 | **SHOULD 4** | **The rope stops the dart in flight** (knot, loop on the drum). CALCULATED, rope stiffness GUESSED: 150 to 450 N. The post reaches its limit at 124 N | maybe a crack inside the tail that nobody sees; next time the dart flies on without a rope | **done:** after a jerk look at the post, pull test again before the next shot |
-| **SHOULD 5** | **The drill's sleeve over the paperclip is the first thing to break.** Rope pull at its limit: 64 N if both drills hold, **32 N if one holds alone**. Sheets allow up to 80 N | white line at the ring | **done:** written at the bucket test, write down the last good weight. In soft soil the ground lets go before that (38 N in settled soil, CALCULATED); in hard soil with one drill it does not |
+| **SHOULD 5** | **The drill's sleeve is the first thing to break, at the end of the arm's neck, 17 mm from its open end.** Rope pull at its limit: 40 to 57 N if both drills hold, **20 to 29 N if one holds alone**; good layers break at 60 to 88 and 30 to 44 N. *Two sums, the lower one counts:* mine said 64 and 32 N and the ring over the paperclip; the dart team's (`kedge/round11/checks/SLEEVE_OWN.md`) has the same stress for the same side force, but a leaning drill gets up to 1.31 times its share of the rope. Decided: no thicker sleeve, it is the fuse (5 g), rope 40 N at most, people to the side | white line all round, 17 mm from the open end | **done:** written at the bucket test, write down the last good weight. In soft soil the ground lets go before that (38 N in settled soil, CALCULATED); in hard soil with one drill it does not |
 | NICE 6 | Upper tray goes in four ways, lower one upside down, belly cover back to front | ears or tongues at the wrong end | **done** in the sheets; arrows for the next drawing |
 
 ## Part by part
 
 | Part | Built wrong, how | What breaks first (CALCULATED) | Is it said before the hand does it? |
 |---|---|---|---|
-| Drill sleeve and paperclip | clip only 10 mm in; support in the groove; jumbo clip (does not fit) | sleeve ring, 32 to 64 N of rope. Clip 10 of 40 mm in: straight pull still holds, but it can walk out | yes: "until it stops, 40 mm", "pull it hard, it moves 0.5 mm" |
+| Drill sleeve and paperclip | clip only 10 mm in; support in the groove; jumbo clip (does not fit) | sleeve at the end of the arm's neck, 20 to 57 N of rope. Clip 10 of 40 mm in: straight pull still holds, but it can walk out | yes: "until it stops, 40 mm", "pull it hard, it moves 0.5 mm" |
 | Rope post and tunnel | rope can not miss the post, there is only one way through; knot slips (GUESSED, thin slippery rope) | post 124 N black, 93 N plastic | yes: extra knot at the end, pull test 80 N. Jerk was missing |
 | Arms and stop | round shaft with its flat down: lid does not go down. Wrong arm: 139 mm3 in the way. A 1 mm stone on the stop: 4 degrees less | stop horn 208 N black, 104 N plastic: never first | yes |
 | Leg and its ring | six-sided piece turned round or not far enough: cap stays off the body. One forgotten: the other carries double and turns on its shaft | six-sided piece on the motor's shaft: 0.38 N m a side with rubbing, 0.18 without, 0.31 is asked. Wanted: it is the fuse, two spares | yes, both; leg check with 250 g on the bench |
@@ -82,3 +82,32 @@ Hinge caps, arms, holder, leg and nose on the wrong side or turned: 31 to 1,108 
 ## For the owner of the shapes
 
 Marks as listed at the end of `LOOK_ALIKES.md`. A thicker ring over the paperclip is not asked for: from 0.75 to 0.90 mm it gains only 3 % (`kedge/round11/checks/ring_wall.txt`).
+
+---
+
+# Third part: the program fails and the winch pulls on
+
+24 December 2026. **"The winch stalls at about 75 N" was wrong** and is corrected everywhere it stood. 75 N is what the winch parts are drawn for. The rope test of 80 N stays: the post is not made for more. All numbers CALCULATED (`evidence/out/pull_chain.txt`), the motor GUESSED (6 N m, 4.5 to 12), nothing measured.
+
+**How hard can it pull?** With the program: 40 N, never over 50. Without it: about 175 N with a full drum (131 to 350), 236 N with a nearly empty one (177 to 472). But there is a fuse already: **two bits of plain filament in the small gear cut at 104 to 149 N (full drum), 141 to 202 N (nearly empty).** So about 200 N is the most, as long as filament is in there and not a screw or a nail.
+
+| What gives, lowest first | At, N in the rope | What happens |
+|---|---|---|
+| Soil lets go | 3 to 14 dry sand, 10 to 28 dug bed, 20 to 60 settled | the whole dart comes back along the rope: 1.7 m/s from 40 N, 2.6 from 60 N |
+| Rover tips onto its nose (30 cm between axles, level) | 22 / 27 / 40 / 53 for 3 / 5 / 10 / 15 kg | falls forward in 5 to 8 seconds, rope goes slack |
+| Drill's sleeve, 17 mm from its open end (two sums, the lower one counts) | limit 20 to 29 if one drill holds alone, 40 to 57 with both; good layers break at 30 to 44 and 60 to 88 | drill stays in the ground, **the dart flies back without it**, 3 to 4 m/s |
+| **Two bits of filament** | **104 to 202** | drum turns free, rope goes slack, nothing flies |
+| Rope post in the dart | 124 to 250 | the dart stays, the bare rope end whips back |
+| Arms' stop 208, knot in the rope 270 to 330 (GUESSED), winch's gears about 390, frame screws 560, motor plate over 700 | | never, the filament goes first |
+
+**Is the first thing that breaks harmless?**
+- In nearly every real case nothing breaks: the soil lets go or the rover tips first. The dart then flies back at 40 to 60 N, program or not. The rule for that is there: 3 m to the side, glasses.
+- Only with a root or stone, a rover that can not tip and a dead program does a part break, and it is the **sleeve, not the post**. The dart comes back a little faster (3 to 4 m/s, 1 to 2 J), at the same people, who stand at the side anyway.
+- A post already cracked by a jerk can go earlier. So: pull test again after every jerk (in the run sheet).
+
+**A cheap change? No.**
+- *A printed link that breaks at 70 N:* not worth it. The soil lets go below 60 N and the sleeve breaks before 70 N anyway, a link breaking at 70 N throws the rope end just as the sleeve does, and it is one more part to forget.
+- *One bit of filament in place of two* costs nothing and would cut at 52 to 100 N, before the post and where the sleeve goes too. **I advise against it:** it holds the draw of one spring (2.2 times), of two hardly (1.1), of three not (0.7). Forgotten before a day with more springs it cuts in the middle of a draw, and then a half loaded launcher stands there. That is worse than what it cures.
+- **What must stay: filament, plain PLA, two bits. Never a screw or a nail.** It is already in the building sheets.
+
+**Added to the papers that speak of pulling** (run sheet, pull test, motor card, safety chapter, mounting sheet): the first real pull is on a strong post with the luggage scale, never on the dart, nobody in line with the rope.

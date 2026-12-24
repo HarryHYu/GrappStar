@@ -16,7 +16,10 @@ Six long launcher plates were cut into smaller prints. **No shape changed, and e
 | 3_launcher_motor_side_PLA_4_of_4_with_brim, 9 h 28 | 3_launcher_motor_side_PLA_4a_gears_and_main_shaft | 4 h 56 | 163 g | drum_shaft, winch_gear, winch_idler_1, winch_idler_3, frame_ebay_esp_clamp |
 |  | 3_launcher_motor_side_PLA_4b_electronics_box | 4 h 37 | 170 g | frame_ebay |
 | 5_launcher_strong_parts_PPACF_with_brim, 21 h 48 | 5_launcher_strong_parts_PPACF_a_sled_and_small_parts | 6 h 14 | 119 g | launch_carriage, launch_gear_stub, spring_pin_1, spring_pin_2, spring_pin_3, spring_pin_4, bearing_key_1, bearing_key_2 |
-|  | 5_launcher_strong_parts_PPACF_b_tall_parts | 10 h 27 | 220 g | launch_carriage_yoke, launch_sleeve, winch_shaft, winch_collar |
+|  | 5_launcher_strong_parts_PPACF_b1_yoke_and_sleeve | 6 h 30 | 129 g | launch_carriage_yoke, launch_sleeve |
+|  | 5_launcher_strong_parts_PPACF_b2_winch_shaft_and_collar | 4 h 11 | 90 g | winch_shaft, winch_collar |
 |  | 5_launcher_strong_parts_PPACF_c_motor_side | 5 h 41 | 120 g | drum_shaft, motor_shaft, motor_pinion, winch_gear |
 
 `5_launcher_strong_parts_PPACF_c_motor_side` is **not needed before the first spring**. All other launcher files keep their names.
+
+Until the afternoon of 24 December b1 and b2 were one file, 5_launcher_strong_parts_PPACF_b_tall_parts. Two goes, so that one failed print does not cost more than the black roll can give.

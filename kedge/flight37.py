@@ -1,7 +1,7 @@
 """KEDGE v37 flight check: flight35.py's model (strip aero, planar pitch and yaw; v37 line tied round the frame's tie bar (round 3), out of the tail cover's window at x 160,
 z from parts.json TIE line_z, -3.0 in round 3) on the folded out37 geometry (100 % infill masses), at the D51 launch from base (base/out/system/system.json checks.separation: v0 9.422 m/s,
 tip-off 11.9 deg let in over 0.15 s, 34 deg rail), line drag 1.5 N (expected payout drag) and 0.25 N (worst case, the lowest).
-Round 7: the present base (D55) shoots at 4.24 / 6.83 / 8.16 m/s with 1 / 2 / 3 springs (base/spec/D51.md): these are what is checked now, with the old
+Round 7: the base of that day (D55) was counted at 4.24 / 6.83 / 8.16 m/s (too strong: today 3.8 / 6.0 / 7.2) with 1 / 2 / 3 springs (base/spec/D51.md): these are what is checked now, with the old
 9.42 as the fastest case. The dart leaves the half pipe nose first and gravity turns it nose DOWN by about 1 rad/s (3 springs) to 2 rad/s (1 spring), under 1 deg.
 Disturbances: flight35's (5 deg + 1 rad/s, cradle tip-off 0.4 rad/s) plus the base tip-off as an attitude (+-11.9 deg), as a rate
 (11.9 deg over 0.15 s = +-1.38 rad/s) and the attitude together with 1 rad/s. v36 (out36) at the same inputs for reference.

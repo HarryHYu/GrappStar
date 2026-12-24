@@ -18,9 +18,9 @@ python3 kedge/round11/five_sizes.py pin=5.60 shaft=8.90 cover=26.30 tray=22.12 b
 |---|---|
 | **ASK THE STUDENT FIRST** | send the words it prints, nothing else. The student measured again and the number stays? Add the word `sure` |
 | **STOP** | the printer is too far off. Do not start the chain. Send the words |
-| **GO ON** and a line `export KOV_FIT=...` | copy that line, step 2 |
+| **GO ON** and two lines `export KOV_FIT=...`, `export FIVE_SIZES=...` | copy both, step 2. Without the second one the last step stops |
 
-Do not use `fits_from_test.py` alone. It takes a missing number for a perfect one, and "AT ITS LIMIT" there comes already with a normal printer (0.1 mm) and does not tell whether the parts still go in.
+`fits_from_test.py` asks the same questions since 24 December (a missing number, a swapped pair, a comma do not get through any more).
 
 **No caliper?** A ruler reads to 0.3 mm, the table reacts to 0.03. Do not type ruler numbers. Ask by feel (numbers 2 to 5 of `SECOND_EVENING.pdf`) and set by hand:
 
@@ -40,36 +40,47 @@ These steps are a judgement, not a sum.
 git clone --shared . /SOME/SCRATCH/dart_new && cd /SOME/SCRATCH/dart_new
 python3 -m venv kedge/.venv && kedge/.venv/bin/pip install -r kedge/requirements.txt mujoco numba
 apt-get install -y prusa-slicer
-mkdir -p /SOME/SCRATCH/nm && (cd /SOME/SCRATCH/nm && npm init -y && npm i @dimforge/rapier3d-compat@0.14.0)
-ln -sfn /SOME/SCRATCH/nm/node_modules kedge/sim_righting/v37_check/node_modules
+(cd kedge/sim_righting/v37_check && npm ci)
 export NODE_PATH=$(npm root -g)
 ```
 
-- **Exactly 0.14.0.** The link in the repository points to a folder that is gone. With the newest version (0.21.0) the *unchanged* dart rights itself in only 166 of 170 runs instead of 170, and it looks like a fault of the new sizes.
+- `npm ci` takes exactly `@dimforge/rapier3d-compat` 0.14.0 from the npm registry (version and checksum stand in `package-lock.json` in that folder). Check: `node -e "import('@dimforge/rapier3d-compat').then(async m => { await m.default.init(); console.log(m.default.version()) })"` in the same folder says `0.14.0`. The simulation refuses any other version: with 0.21.0 the *unchanged* dart gets up in only 166 of 170 runs.
 - Bambu Studio is wanted for the last look at the files: set `BAMBU_STUDIO` as in `base/tools/ready_to_print.py`. Without it step 6 writes the files and says NOT OPENED.
 
 ## 3. The chain
 
 ```
-export KOV_FIT='{"cover_side": 0.25, "deck1_side": 0.25, "leg_hex": 0.09}'      # the line from step 1
-for k in 1 2 3 5 6 4 7; do kedge/round11/run_all39.sh $k $k || break; done
+export KOV_FIT='{"cover_side": 0.25, "deck1_side": 0.25, "leg_hex": 0.09}'      # the two lines from step 1
+export FIVE_SIZES='pin=5.6 shaft=8.9 cover=26.3 tray=22.12 body=22.2 filed=0.1'
+for k in 1 2 3 5 6 4 7 8; do kedge/round11/run_all39.sh $k $k || break; done
 ```
 
-Keep `KOV_FIT` set in the same window for all steps. Minutes with two chains side by side on 4 processors:
+Keep both set in the same window for all steps. Minutes with two chains side by side on 4 processors:
 
 | Step | Minutes | Good when |
 |---|---|---|
 | 1 CAD | 6.5 | no `WARNING`, `parts: 69` in `out39.gen.log` |
 | 2 drills, needle, key | 2.5 | `touches in 0 of 18 turns` twice, needle `CLEAR` |
-| 3 parts against each other, launcher, righting | 25 | `CHECK CLEAN`, `FITS`. **Then read `out39.righting.log` yourself: 80/80, 20/20, 20/20, 10/10, 40/40.** The script does not stop when one is missing |
+| 3 parts against each other, launcher, righting | 25 | `CHECK CLEAN`, `FITS`. righting 80/80, 20/20, 20/20, 10/10, 40/40 (step 8 checks it) |
 | 5 wires | 2 | `WIRE PATHS OK`, `WIRE ROOM OK` |
 | 6 print files, sheets | 6 | `PLATE MESHES WHOLE`, `SLICES OK`, seven to nine lines with `OK` |
 | 4 strength, walls | 16, alone (up to 12 GB) | `ALL STEP VALID` |
 | 7 pictures | 2 | `hardware: ... OK` |
+| **8 the last word** | 0 | `NOTHING STOPS THIS`. It says in words how much air is left on each side, how strong the leg's ring is, and what to change |
 
 **Did the sizes really arrive?** `python3 -c "import json; print(json.load(open('kedge/out39/parts.json'))['P']['FIT'])"` must show your numbers. The covers must be 26.30 minus twice `cover_side` wide.
 
-**Look at one strength number yourself:** in `phys39/calc37.json` under "leg drive chain", link "4 cheek ring", `SF_70pc`: 1.61 in the drawing, 1.56 with a normal printer. Under 1.4: ask the dart session before anything is printed. No step stops for it. It falls when `leg_hex` grows.
+**Step 8 stops. What then?**
+
+| It says | Change | Run again |
+|---|---|---|
+| a cover or the lower tray does not go in | the FIT value and the number it names. Over the limit: not the drawing, the printer first | 1 to 8 |
+| upper tray does not go in | there is no FIT value for it. Dart session | |
+| the leg's ring is too weak | `leg_hex` to 0.10 at most. What is still tight is filed. The ring is only this weak if the black plastic prints true to size: a printer that closes the hole again makes it stronger | 1 to 8 |
+| results older than the drawing | nothing | 3 and 4, then 8 |
+| not upright in all runs | version 0.14.0? Else dart session | 3, 8 |
+
+How weak badly sticking layers make the black dart: `checks/layers.txt`. Which pulls find that out, in which order: run sheet, section 9, steps 5 and 6.
 
 **These lines are not faults:** the known ceiling warning in one arm's motor tube; the note about wire 9; `divide by zero` from trimesh; "nose first False" at 4.24 m/s.
 
@@ -86,22 +97,22 @@ Keep `KOV_FIT` set in the same window for all steps. Minutes with two chains sid
 | Righting, version 0.14.0 | 170 of 170 | 170 of 170 |
 | Print files | closed meshes, opened in Bambu Studio | the same |
 | Weight | 252.4 g (was 252.5) | 252.1 g |
-| Strength | the leg's piece turns a little more in its hole; nothing else over 4 % | **the leg gets weaker at its hole:** safety 1.23 instead of 1.61 with 70 % of the load on one side (1.72 instead of 2.26 with equal load). The piece turns 12 degrees in its hole instead of 5. Hinge caps: 9 mm3 thinner than 1.2 mm, was 0. **The chain still ends green** |
+| Strength | the leg's piece turns a little more in its hole; nothing else over 4 % | **the leg gets weaker at its hole:** safety 1.23 instead of 1.61 with 70 % of the load on one side (1.72 instead of 2.26 with equal load). The piece turns 12 degrees in its hole instead of 5. Hinge caps: 9 mm3 thinner than 1.2 mm, was 0. **Steps 1 to 7 still end green, step 8 stops** (added after the rehearsal) |
 | Picture book, screws | word for word the same: 5 screws, 7 inserts, 2 nuts, 4 paperclips | the same |
 
-**Green does not mean it fits.** The checks look at the drawing. They were green for the fat printer too, whose tray would jam. Only the sum in step 1 knows the printer.
+**Green does not mean it fits.** Steps 1 to 7 look at the drawing. They were green for the fat printer too, whose tray would jam. Only step 8 knows the printer.
 
-**Black is not grey.** The numbers come from PLA. Black nylon comes out a little different. So the first black print is the small one (the leg's piece and the leg's end), tried by hand, before the big plate.
+**Black is not grey.** The numbers come from PLA. Black nylon comes out a little different. So the first black print is the small one (the leg's piece and the leg's end), tried by hand. **Three ready files, in this order: leg with small pieces, small parts, body last** (`GOES` in `kedge/round37.py`, cut out by `ready.py`).
 
 ## 5. Bring it home
 
 1. Ask the owner of the dart's files (dart session) to take the numbers into the `FIT` table of `kedge_v37.py`. Not `KOV_FIT` for ever: the next one who runs the chain would lose them.
-2. Copy only `pack_v39` back. **The new files have the same names as the old ones.** Take the old folder `WAIT_for_the_five_sizes` away and give the new one a name with the date, for example `PRINT_black_with_your_sizes_2027_01_20`. One wrong file costs 6.5 hours of printing.
+2. Copy only `pack_v39` back. **The new files have the same names as the old ones.** Take the old folder `WAIT_for_the_five_sizes` away and give the new one a name with the date, for example `PRINT_black_with_your_sizes_2027_01_20`. One wrong body costs 3 h 34 of printing and 50 g.
 3. Write the five numbers, the gaps and the date into a text file beside them.
 4. Tell the owners of `docs/student` which file is new.
 
 ## 6. What to answer the student
 
-> "Thank you, your numbers are good. Your printer makes the plastic about __ mm too wide. That is normal. I made the covers __ mm and the tray __ mm narrower. Now print only the small black piece first (45 minutes, dry roll). Does the small six-sided piece go into the leg by thumb? Yes: then the big black plate. No: tell me, do not file the black plastic yet."
+> "Thank you, your numbers are good. Your printer makes the plastic about __ mm too wide. That is normal. I made the covers __ mm and the tray __ mm narrower. Now print only the first black file, the leg with the small pieces (51 minutes, dry roll). Does a small six-sided piece go into the leg by thumb, and do the two round shafts turn in the plastic dart? Yes: then the second file. Everything in it fits too? Then the body. No: tell me, do not file the black plastic yet."
 
 Not before the hand-ins, and only when the other two gates are open (drill in the soil, `BLACK_DART_EVENINGS`).

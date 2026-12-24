@@ -37,12 +37,12 @@ bench($('.bench'), 'dart');
     $('#r-motor').textContent = old ? (F * .9 / 49).toFixed(1) + ' N m' : '0.00 N m';
     $('#r-motor').parentElement.classList.toggle('bad', old && F * .9 / 49 > .21);
     say.textContent = old
-      ? F * .9 / 49 > .21 ? 'In the old layout the tips pointed the other way. The pull folded the arms shut, against a motor that can only give 0.21 N m. That design was dropped.' : 'In the old layout the tips pointed the other way, so nothing but the small arm motor kept the drills down.'
+      ? F * .9 / 49 > .21 ? 'In the old layout the tips pointed the other way. By our sums the pull would have folded the arms shut, against a motor that can only give 0.21 N m. That design was dropped.' : 'In the old layout the tips pointed the other way, so nothing but the small arm motor kept the drills down.'
       : F === 0 ? 'No pull. The arms rest on their stops.'
       : F < 3 ? 'Every ground in our sums should hold this.'
-      : F <= 14 ? 'In dry sand the dart lets go somewhere here, at 3 to 14 N. Best guess 6.'
-      : F < 20 ? 'Dry sand has let go. Settled garden soil should hold.'
-      : F <= 40 ? 'Settled, moist garden soil lets go somewhere between 20 and 60 N. Best guess 38, the weight of about 4 kg.'
+      : F <= 14 ? 'In dry sand the dart should let go somewhere here, at 3 to 14 N. Best guess 6.'
+      : F < 20 ? 'By our sums dry sand has let go. Settled garden soil should hold, if the drills are in.'
+      : F <= 40 ? 'Settled, moist garden soil should let go somewhere between 20 and 60 N. Best guess 38, the weight of about 4 kg.'
       : F <= 60 ? 'The program aims at 40 N, and at 50 N at most. A short, stiff rope can overshoot by 10 to 18 N. A good soil might still hold here.'
       : F < 75 ? 'Settled garden soil and sand have let go in every one of our sums, and the dart plows through. Only firm lawn should hold 59 to 115 N, if the drills get all the way in.'
       : 'The frame is designed for this pull. The soil gives way long before the plastic does, by the calculation.';

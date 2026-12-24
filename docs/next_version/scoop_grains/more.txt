@@ -1,0 +1,9 @@
+seed_4: 57094 balls, packed 0.621, down 0.160, measured 0.293
+seed_5: 57063 balls, packed 0.620, down 0.158, measured 0.293
+seed_3: 57074 balls, packed 0.621, down 0.159, measured 0.293
+seed_2: 57084 balls, packed 0.621, down 0.159, measured 0.293
+four packings: 0.159 0.159 0.160 0.158 spread 0 %
+deep: 85565 balls, packed 0.626, down 0.164, measured 0.293
+fine: 57057 balls, packed 0.621, down 0.160, measured 0.293
+wide: 228228 balls, packed 0.621, down 0.168, measured 0.293
+tilted, friction 0.10, closely packed: runs from 10.2, slows down again below 13.0 degrees

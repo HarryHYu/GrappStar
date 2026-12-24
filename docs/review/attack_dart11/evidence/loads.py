@@ -7,7 +7,8 @@ horn, post = 28.8/75, 12.1/75
 for nm, a, lim, one in (("drill's sleeve over the wire groove, black, new (0.75)", ring11, 20, 2), ("the same, new drill printed in PLA", ring11, 15, 2), ("the same, OLD drill in PLA (0.61)", ring9, 15, 2),
                         ("arm's stop horn, black", horn, 80, 2), ("arm's stop horn, PLA", horn, 40, 2), ("rope post, black, ends free to turn", post, 20, 1), ("rope post, PLA", post, 15, 1)):
     print(f"   {nm:58s} {lim/a:5.0f}  /  {lim/a/one:5.0f}")
-print("   the winch stalls at about 75 N; the sheets allow 40 N on PLA, 80 N on black\n")
+print("   (sleeve: the dart team's own sum is lower and counts: 40 to 57 / 20 to 29 N, kedge/round11/checks/SLEEVE_OWN.md)")
+print("   the program stops the winch at 40 N, never over 50; without it: pull_chain.py. The sheets allow 40 N on PLA, 80 N on black\n")
 print("WHAT 4 kg ON THE PLASTIC DART SAY ABOUT 8 kg ON THE BLACK ONE")
 print(f"   rope post: 40 N use {post*40/15*100:.0f} % of the PLA's limit, 80 N use {post*80/20*100:.0f} % of the black one's. To say the same the plastic post would have to hold {post*80/20*15/post:.0f} N")
 print(f"   sleeve: old PLA at 40 N {ring9*40/15*100:.0f} %, black at 80 N {ring11*80/20*100:.0f} %")

@@ -10,7 +10,7 @@ from mission import DATA
 NEAR = 1105.0                                                   # mm: the launcher stands this much nearer than in the mission data (range 4.83 m with the newest springs, base/out/d51/physics)
 GZ = -173.0                                                     # the ground in the base's frame (mm)
 SHOTS = {}
-EV = dict(hero=0.9, hero_tall=0.9, drills=0.9, launcher=0.5, launcher_tall=0.5, launcher_motor=0.5, winch=0.5, flight=0.6, flight_tall=0.6, dart_exploded=0.05, dart_cut=0.35, dart_cutout=0.2, launcher_cutout=0.1, rover_hero=0.6, rover_shot=0.6, cart_sand=0.0, cart_sand_tall=0.0, drill_macro=0.8, launcher_night=0.3, table_test=0.0, table_test_tall=0.0)      # exposure in stops
+EV = dict(hero=0.9, hero_tall=0.9, drills=0.9, launcher=0.5, launcher_tall=0.5, launcher_motor=0.5, winch=0.5, flight=0.6, dart_exploded=0.05, dart_cut=0.35, dart_cutout=0.2, launcher_cutout=0.1, rover_hero=0.6, rover_shot=0.6, cart_sand=0.0, cart_sand_tall=0.0, drill_macro=0.8, launcher_night=0.3, sticks=0.8, sticks_tall=0.8, table_test=0.0, table_test_tall=0.0)      # exposure in stops
 OPT = {}
 
 
@@ -505,7 +505,7 @@ def cart(mats):
         v = v @ X[:3, :3].T + X[:3, 3]; me = D.mesh(name, v * D.MM, f, mat, smooth=35); return D.obj(name, me, "CART", root)
     def mx(r, t=(0, 0, 0)): X = np.eye(4); X[:3, :3] = r; X[:3, 3] = t; return X
     v, f = stl("deck"); v = v * [1, -1, -1]; v += [-116.0, -(v[:, 1].max() + v[:, 1].min()) / 2, 60.0 - v[:, 2].max()]; add("deck", v, f, mats[0], np.eye(4))
-    W, A, P = stl("wheel"), stl("axle"), stl("pin"); w = W[0] - [47.5, 47.5, 0]; a = A[0] @ np.array([[0, 0, 1], [0, 1, 0], [-1, 0, 0]], float).T; a += [4.6 - a[:, 0].max(), -(a[:, 1].max() + a[:, 1].min()) / 2, -4.5 - a[:, 2].min()]; p = P[0] + [-9.0, -4.0, -PS / 2]
+    W, A, P = stl("wheel"), stl("axle"), stl("pin"); w = W[0] - [47.5, 47.5, 0]; a = A[0] @ np.array([[0, 0, -1], [0, 1, 0], [1, 0, 0]], float).T + [4.6, -10.0, -4.5]; p = P[0] + [-9.0, -4.9, -PS / 2]                                                 # its rounded shaft (radius 4.9) is the lowest point as printed
     for sx in (-1, 1):
         for sy in (-1, 1):
             r = np.array([[1, 0, 0], [0, 0, -1], [0, 1, 0]] if sy > 0 else [[1, 0, 0], [0, 0, 1], [0, -1, 0]], float); X = mx(r)
@@ -562,7 +562,7 @@ def bottle(c, turn, water, cap, pet):
     lathe("cap", [145, 146, 160, 161.5, 162], [15.4, 15.9, 15.9, 14.8, 13.0], cap, c, wob=lambda xs, a, rr: rr + 0.35 * (np.cos(40 * a) > 0.2) * ((xs > 148) & (xs < 159)), seg=240)
 
 
-def cord(name, pts, r, mat, col="CART"):
+def braid(name, pts, r, mat, col="CART"):
     p = D.resample(D.smooth_path(np.asarray(pts, float), 8), 0.8); v, f = D.tube(p, r, 10); return D.obj(name, D.mesh(name, v * D.MM, f, mat, smooth=80), col)
 
 
@@ -584,8 +584,8 @@ def tie(x, z0, centres, mat, knot_side):
     if up[0, 0] > up[-1, 0]: up = up[::-1]
     line = [(x, -62, z0 - 14), (x, -67, z0 - 2)] + [(x, a_, b_) for a_, b_ in up] + [(x, 67, z0 - 2), (x, 62, z0 - 14)]
     p = D.resample(np.array(line, float), 3.0); v, f = D.tube(p, 1.1, 10); D.obj("tie", D.mesh("tie", v * D.MM, f, mat, smooth=80), "CART")
-    s = knot_side; k = np.array([x, s * 80.0, 84.0]); t = np.linspace(0, 4 * math.pi, 60); cord("knot", k + np.stack([2.6 * np.sin(t), s * (1.6 + 1.4 * np.cos(1.5 * t)), 2.6 * np.cos(t)], 1), 1.15, mat)
-    cord("tail", [k + [1, s * 2, -1], k + [6, s * 6, -10], k + [8, s * 7, -24], k + [6, s * 5, -34]], 1.0, mat); cord("tail", [k + [-1, s * 2, -1], k + [-8, s * 5, -8], k + [-13, s * 6, -17]], 1.0, mat)
+    s = knot_side; k = np.array([x, s * 80.0, 84.0]); t = np.linspace(0, 4 * math.pi, 60); braid("knot", k + np.stack([2.6 * np.sin(t), s * (1.6 + 1.4 * np.cos(1.5 * t)), 2.6 * np.cos(t)], 1), 1.15, mat)
+    braid("tail", [k + [1, s * 2, -1], k + [6, s * 6, -10], k + [8, s * 7, -24], k + [6, s * 5, -34]], 1.0, mat); braid("tail", [k + [-1, s * 2, -1], k + [-8, s * 5, -8], k + [-13, s * 6, -17]], 1.0, mat)
 
 
 def sand_mat(name="sand", grain=False):
@@ -665,9 +665,9 @@ def board_scale(eye_z):
     b = D.Build(); b.cyl((sx0 - 10, cy, hz), (sx0 + 2, cy, hz), 4.2, steel); b.make("shank", "CART")
     a = np.linspace(0, 2 * math.pi, 48); ring = np.stack([sx0 - 17 + 8 * np.cos(a), cy + 8 * np.sin(a), hz + 0 * a], 1); v, f = D.tube(ring, 2.0, 12); D.obj("ring", D.mesh("ring", v * D.MM, f, steel, smooth=80), "CART")
     web = G.plain("strap", (0.015, 0.016, 0.018, 1), 0.8, 0.2, tex=1.6, sheen=0.3)                                                               # its own strap, held by a screw in the board
-    for dy in (-9.0, 9.0): cord("strap", [(sx0 + 108, cy + dy * 0.5, hz), (sx0 + 135, cy + dy, z + 6), (sx0 + 165, cy + dy * 0.7, z + 2.6), (sx0 + 196, cy + dy * 0.15, z + 3.0)], 2.4, web)
+    for dy in (-9.0, 9.0): braid("strap", [(sx0 + 108, cy + dy * 0.5, hz), (sx0 + 135, cy + dy, z + 6), (sx0 + 165, cy + dy * 0.7, z + 2.6), (sx0 + 196, cy + dy * 0.15, z + 3.0)], 2.4, web)
     b = D.Build(); b.cyl((sx0 + 198, cy, z - 1), (sx0 + 198, cy, z + 9), 3.0, steel); b.cyl((sx0 + 198, cy, z + 8), (sx0 + 198, cy, z + 11.5), 7.0, steel); b.make("screw", "CART")
-    for y in (y0 + 24.0, y1 - 20.0): cord("peg", [(x0 - 7, y, top - 55), (x0 - 3.6, y, top - 12), (x0 - 3.4, y, top + 16), (x0 - 4.6, y, top + 25), (x0 - 9, y, top + 30), (x0 - 16, y, top + 28), (x0 - 18, y, top + 21)], 3.6, M("zinc"))
+    for y in (y0 + 24.0, y1 - 20.0): braid("peg", [(x0 - 7, y, top - 55), (x0 - 3.6, y, top - 12), (x0 - 3.4, y, top + 16), (x0 - 4.6, y, top + 25), (x0 - 9, y, top + 30), (x0 - 16, y, top + 28), (x0 - 18, y, top + 21)], 3.6, M("zinc"))
     v, f = E.ico(5, 923, 0.17, 0.9, 1.4); v = v * [33.0, 47.0, 28.0]; v[:, 2] = np.maximum(v[:, 2], -13.0); v += [x1 - 28.0, (y0 + y1) / 2 + 4, top + 4.0 - v[:, 2].min()]; q = D.obj("stone", D.mesh("stone", v * D.MM, f, E.stone_mat(), smooth=60), "CART")
     return np.array([sx0 - 25.0, cy, hz])
 
@@ -683,12 +683,12 @@ def cart_sand():
     for i, ((cy, cz), dx) in enumerate(zip(centres, (2.0, -5.0, -1.0))): bottle(np.array([dx - 6.0, cy, cz]), i * 1.9, water, cap, pet)
     string = G.rope("twine", "#e3d6b4"); [tie(t, 60.0, centres, string, -1) for t in TIES]
     line = G.rope("pullcord", "#e8641a"); end = board_scale(50.0)
-    cord("eye", [(122.0, 0, 50.0), (115.0, -7.0, 50.0), (106.0, -6.2, 50.0), (106.0, 0, 50.0), (106.0, 6.2, 50.0), (115.0, 7.0, 50.0), (122.0, 0, 50.0)], 1.25, line)
+    braid("eye", [(122.0, 0, 50.0), (115.0, -7.0, 50.0), (106.0, -6.2, 50.0), (106.0, 0, 50.0), (106.0, 6.2, 50.0), (115.0, 7.0, 50.0), (122.0, 0, 50.0)], 1.25, line)
     def knot(p, turn):
-        t = np.linspace(0, 6 * math.pi, 90); cord("knot", p + np.stack([(t / (6 * math.pi) - 0.5) * 7, 2.5 * np.cos(t + turn), 2.5 * np.sin(t + turn)], 1), 1.25, line)
-    A = np.array([123.0, 0, 50.0]); B = end; u = np.linspace(0, 1, 9)[:, None]; cord("pull", A + u * (B - A), 1.25, line)
+        t = np.linspace(0, 6 * math.pi, 90); braid("knot", p + np.stack([(t / (6 * math.pi) - 0.5) * 7, 2.5 * np.cos(t + turn), 2.5 * np.sin(t + turn)], 1), 1.25, line)
+    A = np.array([123.0, 0, 50.0]); B = end; u = np.linspace(0, 1, 9)[:, None]; braid("pull", A + u * (B - A), 1.25, line)
     knot(A + [2.0, 0, 0], 0.0); knot(B - [5.0, 0, 0], 1.7)
-    cord("tail", [A + [3, -2, 0], A + [8, -9, -3], A + [12, -17, -6]], 1.1, line); cord("tail", [B + [-6, -2, 0], B + [-13, -10, -5], B + [-15, -20, -10]], 1.1, line)
+    braid("tail", [A + [3, -2, 0], A + [8, -9, -3], A + [12, -17, -6]], 1.1, line); braid("tail", [B + [-6, -2, 0], B + [-13, -10, -5], B + [-15, -20, -10]], 1.1, line)
     sd = Sand(); sd.build(); sd.grains()
     E.sun_sky(o("az", 318.0), o("el", 13.0), o("sun", 4.6), o("sky", 0.9))
     c = bpy.context.scene.cycles; c.max_bounces, c.transmission_bounces, c.glossy_bounces = 14, 14, 8
@@ -700,6 +700,67 @@ def cart_sand_tall():
     """the same test upright, for a phone: from behind the cart, the cord leading away to the scale, the cart in the lower third"""
     for k, v in (("cam", "-0.90,-0.67,0.62"), ("tgt", "0.095,0.001,0.289"), ("lens", "43"), ("focus", "0.0,-0.09,0.10")): OPT.setdefault(k, v)
     cart_sand()
+
+
+def cord_loop(name, pts, mat_, r=1.5):
+    """a closed loop of tying cord through the points (mm)"""
+    q = np.asarray(pts, float); q = D.resample(np.vstack([q, q[:1]]), 2.0); v, f = D.tube(q, r, 7); return D.obj(name, D.mesh(name, v * 0.001, f, mat_, smooth=60), "BASE")
+
+
+@shot
+def sticks():
+    """why the rover does not fall on its nose (docs/rover/LOW_ROPE.md): two sticks ahead of the front wheels, each on a flat shoe (base/cad/parts/stick_shoe.py), the line tight, the rear wheels 3 cm up"""
+    import outside2 as O2
+    w = World(); t = o("t", w.m.ev["tension40"]); G.rope(col=CORD); w = World(-66.0, 144.5, GZ - O2.LIFT); L = D.Launcher(DATA); J = w.m.joints(t); J.pop("rover"); L.set(J, off=w.p((0, 0, 0))); rv = O2.Rover(); rv.set(np.array([66.0, -144.5, 0.0]), 0.0)
+    px, py = 0.066, (O2.MIDY - 144.5) / 1000; front = px + 0.092; f = E.Field(5, near=(0.55, 0.55), step=0.002); f.build(); f.crumbs(52000, R=1.0, smax=0.011, stones=900, straws=600); O2.soft_ground(f, px, py, front, px - 1.1, px + 1.35, step=0.003, clods=14000)
+    ax, mid = front * 1000, py * 1000; wb = O2.AXLES[2] - O2.AXLES[0]; th = math.degrees(math.asin(o("lift", 30.0) / wb))      # the rover tips about its front wheels until the rear ones are 3 cm up
+    TIP = T((ax, 0, 0)) @ Rot((0, 1, 0), th) @ T((-ax, 0, 0)); tip = lambda q: (np.c_[np.atleast_2d(q), np.ones(len(np.atleast_2d(q)))] @ TIP.T)[:, :3]
+    car = bpy.data.objects.new("carrier", None); D.coll("BASE").objects.link(car); car.matrix_basis = D.mat(TIP); L.root.parent = car; rv.root.parent = car
+    Z = np.load(os.path.join(HERE, "data", "stick_shoe.npz")); sole_l, sole_w, floor, tilt, chan_l, h1, h2 = [float(a) for a in Z["info"]]
+    def grain(name, along):                                            # the grain runs along the stick
+        n = G.N(name); p = n.vm("MULTIPLY", n.mm(), along); g = n.remap(n.noise(p, 0.22, 4.0, 0.6), 0.40, 0.62, 0.0, 1.0, smooth=True); return n.finish(n.bsdf(base=n.mix(g, srgb("#c49a62"), srgb("#8b6337")), rough=0.68, spec=0.25, normal=n.bump(g, 0.0002, 1.0)))
+    wood, cross = grain("stick_wood", (0.06, 1.0, 1.0)), grain("cross_wood", (1.0, 0.06, 1.0))
+    xr = (ax - wb) / 1000; near = lambda x, y: np.clip((x - (xr - 0.16)) / 0.06, 0, 1) * np.clip((0.04 - x) / 0.06, 0, 1) * np.clip((y - (py - 0.50)) / 0.08, 0, 1) * np.clip((py - 0.16 - y) / 0.04, 0, 1)      # beside the rear wheels, towards the camera: flatter and with fewer loose clods, so that the gap under them can be seen
+    for nm in ("ground", "ground2", "crumbs", "clods", "clods2", "stones", "straw"):
+        ob = bpy.data.objects.get(nm)
+        if ob is None: continue
+        v = np.empty(len(ob.data.vertices) * 3, np.float32); ob.data.vertices.foreach_get("co", v); v = v.reshape(-1, 3); k = near(v[:, 0], v[:, 1])
+        if nm.startswith("ground"): v[:, 2] -= k * np.clip(v[:, 2] + 0.007, 0, None) * o("flat", 0.85); ob.data.vertices.foreach_set("co", v.ravel())
+        else:
+            at = ob.data.attributes["scl"]; q = np.empty(len(v), np.float32); at.data.foreach_get("value", q); at.data.foreach_set("value", (q * (1 - 0.7 * k)).astype(np.float32)); v[:, 2] -= k * np.clip(v[:, 2] + 0.006, 0, None) * o("flat", 0.85); ob.data.vertices.foreach_set("co", v.ravel())
+        ob.data.update()
+    orange = G.pla("shoe_orange", "#ff6a13", 0.42); twine = G.plain("twine", (0.36, 0.27, 0.15, 1), 0.9, 0.15)
+    heel = ax + o("reach", 200.0) - sole_l / 2; ys = [mid - o("side", 280.0), mid + o("side", 280.0)]; S_ = T((chan_l, 0, floor + 0.2)) @ Rot((0, 1, 0), tilt) @ T((-chan_l, 0, 0)); back = o("back", 45.0) - heel      # the stick in the shoe's frame; it reaches back to x = 45 in the scene
+    axis = lambda x: (S_ @ [x, 0, 11.0, 1])[:3]                       # the middle of the stick at the shoe's x
+    zs = []
+    for y in ys:
+        gx, gy = np.meshgrid(np.linspace(heel, heel + sole_l, 30), np.linspace(y - sole_w / 2, y + sole_w / 2, 24)); h = O2.track_z(f, gx / 1000, gy / 1000, px, py, front) * 1000; z = float(np.median(h)) - o("press", 0.5); zs.append(z)      # pressed a little into the loose soil
+        M_ = T((heel, y, z)); me = D.mesh("shoe", Z["v"] * 0.001, Z["f"], orange, smooth=30); D.obj("shoe", me, "BASE", matrix=M_)
+        b = D.Build(); b.box((back, -11, 0), (chan_l - 3.0, 11, 22), wood, 1.6, 3); so = b.make("stick", "BASE"); so.matrix_basis = D.mat(M_ @ S_)
+        for k, hx in enumerate((h1, h2)):
+            top = axis(hx)[2] + 12.5
+            for n, dx in enumerate((-4.5, -1.5, 1.5, 4.5)):
+                q = [(hx + dx, -19.6, 8.0), (hx + dx, -19.6, top - 6.0), (hx + dx, -12.5, top), (hx + dx, 12.5, top), (hx + dx, 19.6, top - 6.0), (hx + dx, 19.6, 8.0), (hx + dx, 0, 8.0)]; cord_loop(f"tie_shoe{k}{n}", np.array(q) + [heel, y, z], twine)
+    zm = float(np.mean(zs)); rail = lambda x: float(np.interp(x, [-268, -88, 92], [110, 86, 110])) - O2.SINK
+    for name, x, over, ylash in (("bar_rear", 68.0, rail(68.0 - 66.0), 153.0), ("bar_front", 256.0, 98.0 - O2.SINK, 100.0)):      # two cross sticks on top of the long ones, tied up to the rover
+        a = axis(x - heel); zb = zm + a[2] + 11.0; b = D.Build(); b.box((x - 11, ys[0] - 24, zb), (x + 11, ys[1] + 24, zb + 22), cross, 1.6, 3); b.make(name, "BASE")
+        top = tip([(x, 0, over)])[0][2] + 6.0
+        for s_ in (-1, 1):
+            y = mid + s_ * ylash
+            for n, dy in enumerate((-5.0, -1.7, 1.7, 5.0)): cord_loop(f"{name}{s_}{n}", [(x - 13, y + dy, zb - 1.5), (x + 13, y + dy, zb - 1.5), (x + 13, y + dy, zb + 23), (x + 8, y + dy, top), (x - 8, y + dy, top), (x - 13, y + dy, zb + 23)], twine)
+        for y0 in ys:                                                  # and the two sticks lashed to each other where they cross
+            for n, dx in enumerate((-4.0, 0.0, 4.0)): cord_loop(f"x_{name}{int(y0)}{n}", [(x + dx, y0 - 13, zb - 23), (x + dx, y0 + 13, zb - 23), (x + dx, y0 + 13, zb + 24), (x + dx, y0 - 13, zb + 24)], twine)
+    q = tip(w.p(w.m.rope(t))[:34]); lip = q[-1]; far = np.array([lip[0] + o("range", 3900.0), lip[1], 2.0]); line = np.vstack([q, lip + (far - lip) * np.linspace(0.004, 1, 400)[:, None]]); line = np.array([a for i, a in enumerate(line) if i == 0 or np.linalg.norm(a - line[i - 1]) > 0.05])
+    print("tilt %.1f deg, soles at %s mm, line leaves the rail at %.0f mm over the ground" % (th, np.round(zs, 1), lip[2]))
+    meadow2(f, o("clear", 1.45), 1.8); E.sun_sky(o("az", 218.0), o("el", 15.0), o("sun", 4.4), o("sky", 1.0))
+    cam = E.camera(o("cam", (0.62, -1.75, 0.14)), o("tgt", (0.16, -0.08, 0.235)), o("lens", 50.0), o("f", 7.0), focus=o("focus", (0.30, -0.35, 0.05))); O2.Line2(cam, px=o("linepx", 3.4), thin=1.0).set(line)
+
+
+@shot
+def sticks_tall():
+    """the same for a phone: 1080 x 1920"""
+    for k, v in (("cam", "0.50,-2.25,0.22"), ("tgt", "0.072,-0.08,0.36"), ("lens", "54"), ("clear", "2.5")): OPT.setdefault(k, v)
+    sticks()
 
 
 def main():

@@ -10,7 +10,7 @@
 4. Pull **level, low and slowly,** about 5 seconds. Film the scale. Write the **highest** number.
 5. **Stop at 3 kg,** or when the drill has moved 2 cm. Write what happened. Then a new spot.
 
-**Time left?** Do the same after the 3 tries with 1 kg. There the drill should sit deeper, and that tells the most.
+**Did it stop before 5 cm at 150 g? Then this is not extra:** do the same after the 3 tries with 1 kg. There the drill should sit deeper, and that tells the most.
 
 | Try | Depth, mm | Highest, kg | What happened | Point whole? |
 |---|---|---|---|---|
@@ -39,4 +39,4 @@
 - **5 cm deep, over 2 kg:** the dart should hold 4 kg or more there. The soil is good enough, only the depth is the problem.
 - **Much more than our table:** our sums are too strict. Good news, write it down just the same.
 
-**Careful.** Glasses on, face not behind the cord: it can jump. Not where cables or pipes lie. **Does the drill break?** At 3 kg the plastic carries about 4 MPa at 5 cm depth, 7 at 3 cm and 14 at 2 cm, there only in the thin point. Plain PLA should part at about 25 (a guess; one study found only 5). So the thick part should hold, **the thin point may snap: look at it after each pull.** Cord higher than the ground bends the drill more.
+**Careful.** Glasses on, face not behind the cord: it can jump. No cable plans yet: not deeper than 5 cm. **Does the drill break?** At 3 kg the plastic carries about 4 MPa at 5 cm depth, 7 at 3 cm and 14 at 2 cm, there only in the thin point. Plain PLA should part at about 25 (a guess; one study found only 5). So the thick part should hold, **the thin point may snap: look at it after each pull.** Cord higher than the ground bends the drill more.

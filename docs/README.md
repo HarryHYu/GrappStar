@@ -1,19 +1,27 @@
 # The papers
 
-- **What lies here:** every paper of the project: the report, building sheets, safety cards, tests, studies. **Nothing in them was tested on the finished machine**, the numbers are calculated.
-- **What is old:** `README_dec2026_old.md`, `README_sep2026.md` and the first part of `LOG.md`. They describe older machines.
-- **Where to begin:** with the summary of the [report](report/GrappStar_Report.md), five minutes.
+**Nothing here was tested on the finished machine. Every number is calculated, unless it says "measured".**
 
-| You want to | Open |
+| You are | Open this one file |
 |---|---|
-| know the whole project, with sources | [report](report/GrappStar_Report.md) |
-| hear the best argument against it | [the argument](learn/AGAINST.md) |
-| understand every sum by hand | [the machine explained](learn/KNOW_YOUR_MACHINE.md) |
-| know if it is dangerous | [safety/FOR_A_PARENT.md](safety/FOR_A_PARENT.md) |
-| build it (for the student) | [build/START_HERE.md](build/START_HERE.md), and the envelopes in [student](student) |
-| see what comes next | [next_version/README.md](next_version/README.md) |
-| read what checkers found wrong | [review](review), for example [the physics worked out a second time](review/second_sums.md) |
-| know if the rover falls over | [rover/ROVER_FIT.md](rover/ROVER_FIT.md) |
-| teach a lesson with it | [classpack/README.md](classpack/README.md) |
-| see pictures and films, and how they are made | [media/README.md](media/README.md) |
-| see what changed when | [LOG.md](LOG.md), newest at the bottom. Records of the computer checks: [test_runs](test_runs) |
+| a judge | [the short report](report/short/SHORT_REPORT.md), 8 minutes |
+| a robot or soil researcher | [the full report](report/GrappStar_Report.md), with sources and sums |
+| a parent | [is it dangerous?](safety/FOR_A_PARENT.md), 4 minutes |
+| a teacher | [a lesson about soil and anchors](classpack/README.md) |
+| a rover club, your rover gets stuck | [wheels in sand, one page](next_version/wheels_first/one_page/WHEELS_IN_SAND.pdf) |
+| the builder | [start here](build/START_HERE.md) |
+
+**Everything else, only if you want to know more:**
+
+- [All numbers of the machine in one list](NUMBERS.md), and [those of the tests](build/TEST_NUMBERS.md)
+- [The best argument against it](learn/AGAINST.md), and [every sum done by hand](learn/KNOW_YOUR_MACHINE.md)
+- [A practice page for questions](learn/practice/index.html): download it, open it in a browser
+- [What comes next](next_version/README.md): which paper counts for which question
+- [Everything about results and reports](report/README.md): plans, guesses before the tests, logbook, papers
+- [What checkers found wrong](review/README.md)
+- [All building papers](build/README.md), and [the folders of sheets to print](student/README.md)
+- [Safety cards and forms](safety), [the launcher on the rover](rover/ROVER_FIT.md)
+- [Pictures and films](media/README.md)
+- [Is there a business in it?](business/AFTER_THE_FINDINGS.md) Short answer: sell nothing, publish
+- [What changed when](LOG.md), newest at the bottom, and [records of the computer checks](test_runs)
+- Old, do not build from them: [front page of early December](README_dec2026_old.md), [front page of September](README_sep2026.md)

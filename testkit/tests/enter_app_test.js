@@ -36,6 +36,7 @@ async function pull(f, p) {
   if (p.anchor === "dart") await number(f, "120");
   await f.tap("#go");                                                  /* the pull is over */
   await f.tap(`[data-v=${p.end}]`);
+  if (p.anchor === "dart") await number(f, "3");                      /* the stick's tip */
   if (p.end !== "moved_120") await number(f, p.slide);
   await number(f, p.n2);
   if (p.slide > 50) { if (p.n1) await number(f, p.n1); else await f.tap("#go"); }
@@ -85,7 +86,7 @@ async function against(f, p, tag) {
   for (const soil of [1, 2]) {
     if (soil === 1) await f.tap("#go"); else { await f.tap("details:last-child summary"); await f.tap("#othersoil"); }
     if (soil === 1 && await has(f, "[data-soil='1']")) await f.tap("[data-soil='1']"); else { if (await has(f, "#newsoil")) await f.tap("#newsoil"); await f.tap(soil === 1 ? "[data-kind=bed_dug]" : "[data-kind=loam_settled]"); }
-    if (soil === 1) { await fits(f, "T2 setup"); await f.tap("#go"); assert(await has(f, "#box_limit_kg"), "goes on without knowing which dart it is"); if (tag) await shot(p, tag + "_T2_setup"); await f.tap("#box_limit_kg button"); await f.tap("#go");
+    if (soil === 1) { await fits(f, "T2 setup"); await f.tap("#go"); assert(await has(f, "#box_limit_kg"), "goes on without the limit"); if (tag) await shot(p, tag + "_T2_setup"); await f.tap("#box_limit_kg button"); await f.tap("#go");
       await fits(f, "T2 gate"); await f.tap("#go", { force: true }); assert(await has(f, ".ticks"), "goes on without the ticks"); if (tag) await shot(p, tag + "_T2_gate"); for (const b of await f.$$(".ticks input")) await b.tap(); await f.tap("#go"); }
     order[soil] = [];
     for (let i = 0; i < 20; i++) {
@@ -96,7 +97,7 @@ async function against(f, p, tag) {
       await pull(f, q); await fits(f, "T2 check"); if (i === 1 && tag) await shot(p, tag + "_T2_check" + soil);
       await f.tap("#save"); await fits(f, "T2 result " + soil + "/" + i);
       if (tag && (i === 0 || i === 6 || i === 19)) await shot(p, tag + "_T2_soil" + soil + "_after" + (i + 1), i === 19);
-      if (i === 12) assert(/so far|too early/i.test(await text(f, "#versus")), "names a winner before all pulls are done");
+      if (i === 12) assert(/^Dart against plough: 13 of 20 pulls, go on, the answer comes after pull 20\.$/.test(await text(f, "#versus")) && !(await has(f, "svg[aria-label^='Pulls of']")), "names a winner before all pulls are done");
     }
     for (let b = 0; b < 20; b += 4) assert.strictEqual(order[soil].slice(b, b + 4).filter(a => a === "dart").length, 2, "a block of four is not two and two");
     assert(/number 1 is still missing for 1 pull|number 1 still/i.test(await text(f, "#app")) || soil === 2, "the missing number 1 is not shown");

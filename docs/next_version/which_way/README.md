@@ -2,6 +2,8 @@
 
 **For a 3 kg rover most likely none: 58 of 100 imagined places. A scoop comes next with 32, but if it holds 30 % less than we think only 17 of them are left. The small screw has 10.** Nothing has been tested.
 
+> **Corrected on 24 December: all 32 are a scoop that a hand lays down. None of them is thrown any more.** The program splits them by the letter to the police, 16 and 16, and took a thrown scoop to be as good as a laid one. The [newest sum](../scoop_tips/THROWN.md) says: laid down by hand it holds in 10 to 100 of 100, we plan with 85 ([why so wide](../scoop_tips/THROWN.md#laid-by-hand-how-sure-is-that)), the light one to be thrown after only 12 to 17 of 100 throws. **In every table below add "thrown" and "laid out": the sum is "laid out".**
+
 The page: [WHICH_WAY.pdf](WHICH_WAY.pdf), one A4.
 
 ![Which way](which_way.png)
@@ -37,8 +39,8 @@ The page: [WHICH_WAY.pdf](WHICH_WAY.pdf), one A4.
 | Of 100 imagined places | Old sheet | This morning, version 4 | **Now, version 5** |
 |---|---|---|---|
 | Screw, set before the crossing | 41 | 10 | **10** |
-| Scoop, thrown after getting stuck | 10 | 18 | **16** |
-| Scoop, laid out by hand before | 10 | 18 | **16** |
+| Scoop, thrown after getting stuck | 10 | 18 | **0** (first 16, corrected the same day) |
+| Scoop, laid out by hand before | 10 | 18 | **32** (first 16) |
 | No machine | 39 | 54 | **58** |
 
 **One hand test, one pass rule** (agreed with the owner of the sheet, 24 December). Test 1 is the **first hour**: print file `02_small_screw_and_key`, sheet `Small_screw.pdf`, [the page](../set_before/machine/FIRST_HOUR.md). Settled soil, level ground, pressed as hard as the rover can, pulled at the depth reached:
@@ -51,7 +53,7 @@ The page: [WHICH_WAY.pdf](WHICH_WAY.pdf), one A4.
 
 The kilos are one and a half times (reserve 1.5) the pull of rover plus 0.45 kg of machine, if its turning wheels need up to half of the weight. By our sums a 3 kg rover passes the first three in 20 of 100 places and the ten as well in 15. **Pulls between 1.5 and 2.5 kg: the wheel test decides,** 1.5 is enough only up to 0.3 of the weight. The older sheet with three screws, bottle and motor is only for an unclear result.
 
-1. **No machine wins, and the order below it has turned round.** Which half of the scoop's 32 may be thrown depends only on the letter.
+1. **No machine wins, and the order below it has turned round.** The scoop's 32 are all laid out by hand (corrected on 24 December, see the top).
 2. **Two reasons.** Turning leaves about half of the push (45 to 64 %), not almost nothing. And a 3 kg rover can press with 0.9 kg, not with the 1.5 kg of the first test sheet. With 1.5 kg the screw would get 27.
 3. **New in version 5: the wheels.** My guess is replaced by limits that others measured: [WHEELS_MEASURED.md](WHEELS_MEASURED.md). "No machine" goes from 54 to 58. **It depends most on what the wheels do while the winch pulls: 98 if they are blocked, 39 to 41 if they turn.** So let them turn a little faster than the line comes in.
 4. **The better formula for the hold does not save the screw.** It holds well where it is deep, but it does not get deep.

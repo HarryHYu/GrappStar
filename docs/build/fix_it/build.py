@@ -4,7 +4,8 @@ this program looks for them and stops when a paper no longer says so."""
 import base64, io, json, os, re, subprocess, sys
 from PIL import Image, ImageChops
 H = os.path.dirname(os.path.abspath(__file__)); R = os.path.abspath(H + "/../../.."); sys.path.insert(0, H)
-F = dict(HC="firmware/dart/harness_check/HARNESS_CHECK.pdf", HL="firmware/dart/harness_check/harness_check/check_logic.h", FB="firmware/dart/power/FIRST_TEN_MINUTES.pdf", PW="firmware/dart/power/POWER.md", EDGE="docs/next_version/scoop_edge/EDGE.md", WP="docs/review/attack_smart_rover/WEBCAM_PAGE.md",
+DG = "docs/next_version/dry_ground/DRY_GROUND.md"
+F = dict(CO="docs/next_version/scoop_tips/COINS.md", DG=DG, PWS="docs/next_version/faster_print/print_these_next/sheets/PULL_WITHOUT_A_SCALE.pdf", MP="docs/next_version/drill_bite/MORE_PUSH.md", SFW="docs/safety/SAFE_THIS_WEEK.md", LK="docs/review/attack_dart11/LOOK_ALIKES.md", HC="firmware/dart/harness_check/HARNESS_CHECK.pdf", HL="firmware/dart/harness_check/harness_check/check_logic.h", FB="firmware/dart/power/FIRST_TEN_MINUTES.pdf", PW="firmware/dart/power/POWER.md", EDGE="docs/next_version/scoop_edge/EDGE.md", WP="docs/review/attack_smart_rover/WEBCAM_PAGE.md",
          FHP="docs/next_version/set_before/machine/FIRST_HOUR.pdf", TY="kedge/pack_v39/print_now/TRY_TODAY_small_plate.pdf", WC="kedge/pack_v39/KEDGE_round11_what_changed.pdf",
          O1="docs/build/one_motor/ONE_MOTOR.pdf", O2="docs/build/one_motor/README.md", PD="docs/next_version/faster_print/doctor/PRINT_DOCTOR.pdf",
          WR="docs/next_version/winch_rescue/WINCH_RESCUE.pdf", WQ="docs/next_version/winch_rescue/README.md", HA="docs/next_version/winch_rescue/HANDS.md", AW="docs/review/attack_winch_rescue/ATTACK_WINCH_RESCUE.md",
@@ -49,8 +50,7 @@ def pic(n):
     m = Image.open(p).convert("RGB"); bb = ImageChops.difference(m, Image.new("RGB", m.size, "white")).point(lambda v: 255 if v > 12 else 0).getbbox()
     if bb: m = m.crop((max(0, bb[0] - 8), max(0, bb[1] - 8), min(m.width, bb[2] + 8), min(m.height, bb[3] + 8)))
     b = io.BytesIO()
-    if p.endswith("png"): m.thumbnail((640, 640), Image.LANCZOS); m.quantize(40).save(b, "PNG", optimize=True); t = "png"
-    else: m.thumbnail((760, 760), Image.LANCZOS); m.save(b, "JPEG", quality=58, optimize=True, progressive=True); t = "jpeg"
+    k = 640 if p.endswith("png") else 720; m.thumbnail((k, k), Image.LANCZOS); m.save(b, "WEBP", quality=50, method=6); t = "webp"         # a third smaller than JPEG and PNG; the today page uses it too
     return [f"data:image/{t};base64," + base64.b64encode(b.getvalue()).decode(), m.width, m.height]
 
 sys.path.insert(0, R + "/jetson")

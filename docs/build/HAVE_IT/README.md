@@ -6,7 +6,7 @@
 
 **Why some doubt:** screws "not counted yet", springs "2 for certain, a 3rd perhaps" (`base/spec/ASSUMPTIONS.md`); battery board, video receiver and video stick only "ordered" (`kedge/CLAUDE.md`); soft plastic "no TPU in hand" in an early decision (D26), later files need it; the black roll "nobody told us your roll" (`BLACK_PLASTIC.md`). The bearings are "in hand" in one paper and "not there yet?" in another. All others: no paper says anything.
 
-**Sheets of envelopes 1 to 3 that assumed a thing without saying so,** repaired at their source on 24 December 2026:
+**Sheets of folders 1 to 3 that assumed a thing without saying so,** repaired at their source on 24 December 2026:
 
 | Sheet | Assumed | Now says |
 |---|---|---|

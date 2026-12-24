@@ -7,7 +7,14 @@ measured.csv is for tests without a file of their own:  id,value,tries,note     
 Writes RESULT.md, result.csv, result.png.  It only reads the guesses, it never changes them."""
 import csv, math, os, re, statistics as st, sys
 H = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(H+"/../../.."); sys.path[:0] = [H, ROOT+"/testkit"]
-import collect
+sys.path.append(ROOT+"/docs/next_version/anchor_tests"); import garden_analyse as garden, collect
+THREE, PLAN, CART = ("thick stick", "long screw", "middle stick"), 12, ("cart locked", "cart free", "cart turned")
+def early(t, src, pieces, soil, over=False):
+    """before the planned number of whole rounds nothing is compared: 12 in the same garden ground, 6 with the cart in the sand (5 when the morning was over, line "# ended: dry sand"), 5 with the scoop"""
+    ok = lambda r: (r["end"] or "").strip().lower() in ("out", "limit"); P = [dict(round=int(r["round"]), piece=r["piece"].strip().lower(), end=(r["end"] or "").strip().lower()) for r in t if (r["round"] or "").strip().isdigit() and (soil is None or r["soil"].strip().lower() == soil) and (r["end"] or "").strip()]
+    if src == "garden": return bool(set(pieces) & set(THREE)) and garden.whole_rounds(P)[0] < PLAN
+    if not set(pieces) <= {*CART, "one scoop"}: return False
+    kinds = {"one scoop", "cart locked"} if "one scoop" in pieces else {p["piece"] for p in P} & set(CART); there = [{p["round"] for p in P if p["piece"] == k and ok(p)} for k in kinds]; return not there or len(set.intersection(*there)) < (5 if "one scoop" in pieces or over else 6)
 F = lambda s: float(s) if s not in ("", None) else None
 n3 = lambda x: "-" if x is None else f"{x:.3g}" if abs(x) < 1000 else f"{x:.0f}"
 def rows_of(p): return list(csv.DictReader(l for l in open(p, encoding="utf-8-sig") if l.strip() and not l.startswith("#")))
@@ -29,7 +36,7 @@ class Data:
         for nm, at in (("my_pulls.csv", "garden"), ("sand_short.csv", "sand")):
             p = folder+"/"+nm
             if os.path.exists(p): setattr(s, at, rows_of(p)); s.pretend |= "PRETEND" in open(p, encoding="utf-8-sig").read()
-        p = folder+"/sand_short.csv"; m = re.search(r"helper_push_kg=\s*([\d.,]+)", open(p, encoding="utf-8-sig").read()) if os.path.exists(p) else None; s.push = num(m[1].rstrip(",.")) if m else .7
+        p = folder+"/sand_short.csv"; m = re.search(r"helper_push_kg=\s*([\d.,]+)", open(p, encoding="utf-8-sig").read()) if os.path.exists(p) else None; s.over = os.path.exists(p) and bool(re.search(r"^#\s*ended:\s*dry sand", open(p, encoding="utf-8-sig").read(), re.M | re.I)); s.push = num(m[1].rstrip(",.")) if m else .7
         p = folder+"/measured.csv"
         if os.path.exists(p): s.hand = {r["id"].strip(): r for r in rows_of(p) if num(r["value"]) is not None}; s.pretend |= "PRETEND" in open(p, encoding="utf-8-sig").read()
     def get(s, r):
@@ -40,13 +47,17 @@ class Data:
         if src in ("garden", "sand"):
             t = s.garden if src == "garden" else s.sand; soil = sel.get("soil")
             if not t: return None, False, 0
+            pieces = [sel[k] for k in ("piece", "a", "b") if k in sel] or ["cart turned"] + ["cart free"]*(what == "free by turned"); mine = [r for r in t if r["piece"].strip().lower() in pieces and (soil is None or r["soil"].strip().lower() == soil)]
+            if mine and early(t, src, pieces, soil, s.over): return None, False, len({r["round"] for r in mine})
             by = lambda c, p: pulls(t, c, p, soil); A, B = "kg_first_5cm", "kg_60_to_120cm"
             if what in ("first", "second", "late"): return middle([(x, l) for _, x, l in by(A if what == "first" else B, sel["piece"])])
             if what == "turned": return middle([(x+s.push, l) for _, x, l in by(A, "cart turned")])
             if what == "ratio": c = lambda p: B if "scoop" in p or "plough" in p else A; a, b, off = by(c(sel["a"]), sel["a"]), by(c(sel["b"]), sel["b"]), (0, 0)
             elif what == "free by turned": a, b, off = by(A, "cart free"), by(A, "cart turned"), (0, s.push)
             else: a, b, off = by(A, "cart half speed"), by(A, "cart turned"), (-.5, s.push)
-            b = {k: (x, l) for k, x, l in b}; return middle([((x+off[0])/(b[k][0]+off[1]), False) for k, x, l in a if k in b and not l and not b[k][1] and b[k][0]+off[1] > 0])
+            b = {k: (x, l) for k, x, l in b}; v = [(x+off[0])/(b[k][0]+off[1]) for k, x, l in a if k in b and not l and not b[k][1] and b[k][0]+off[1] > 0]
+            if src == "garden" and what == "ratio" and v and min(v) > 0: return math.exp(st.mean(map(math.log, v))), False, len(v)        # the same middle as the garden program: its 97 % range belongs to it. The sand sheet says "the middle one", so there it stays the middle round
+            return middle([(x, False) for x in v])
         rows = [q for q in s.kit.get(src, []) if q["left_out"] != "yes"]
         for k, v in sel.items(): rows = [q for q in rows if str(q.get(k, "right" if k == "turned" else "")) in (v, v+".0")]
         if src == "T5": return next(((g["size"]["mean"], False, g["size"]["n"]) for g in s.analyse.do_t5(rows, s.t0)["groups"]), (None, False, 0)) if rows else (None, False, 0)
@@ -57,7 +68,7 @@ class Data:
 def judge(r, x, least, k):
     """what we say about one guess: word, how many times over or under the edge"""
     lo, hi, e = F(r["low"]), F(r["high"]), F(r["reading"]) or 0
-    if x is None: return "not measured", None
+    if x is None: return ("too few rounds" if k else "not measured"), None
     if k < int(r["tries"]): return "too few tries", None
     if x > hi+e: return "outside, more", x/hi if hi > 0 else None
     if least: return "stopped too early to say", None
@@ -88,25 +99,32 @@ def twins(o):
     for k, v in d.items():
         if len(v) == 2 and v["A"]["best"] != v["B"]["best"]: a, b = (abs(math.log((q["value"]+.05*F(q["high"]))/(F(q["best"])+.05*F(q["high"])))) for q in (v["A"], v["B"])); kind = v["A"]["program"].replace("sum A", "sum").replace("sum 1", "sum"); r.setdefault(kind, [0, 0])[a > b] += 1
     return r
+def question(q):
+    """two guesses about the same pulls are one question"""
+    return q["read"] or re.sub(r"-(A|B|sum1|sum2)$", "", q["id"])
+def once(j):
+    """every question counted once: right only when all our guesses about it were right, as sure as the least sure of them"""
+    d = {}; [d.setdefault(question(q), []).append(q) for q in j]; return [dict(v[0], ok=all(q["ok"] for q in v), chance=min(F(q["chance"]) for q in v), several=len(v)) for v in d.values()]
 def report(o, data, bad):
     j = [q for q in o if q["judged"]]; T = []; say = T.append
     say("# How good were our guesses?\n")
     if data.pretend: say("> **PRETEND. These numbers are invented to try the program. Nobody has measured them.**\n")
     if bad: say("> **Careful: the list of guesses is not as it was fixed.** "+" ".join(b+"." for b in bad[:5])+"\n")
-    if not j: say(f"No guess can be judged yet. {sum(q['word'] == 'too few tries' for q in o)} have too few tries."); return "\n".join(T)
+    if not j: say(f"No guess can be judged yet. {sum(q['word'] in ('too few tries', 'too few rounds') for q in o)} have too few tries or rounds."); return "\n".join(T)
+    lines, j = j, once(j)
     got, said = 100*st.mean(q["ok"] for q in j), st.mean(F(q["chance"]) for q in j); sh = {}; [sh.setdefault(q["sheet"], []).append(q) for q in j]; vote = (100*st.mean(st.mean(q["ok"] for q in v) for v in sh.values()), st.mean(st.mean(F(q["chance"]) for q in v) for v in sh.values())); nar = [q for q in j if not wide(q)]
-    say(f"**{sum(q['ok'] for q in j)} of {len(j)} guesses were right: {got:.0f} of 100. Before the tests we said {said:.0f} of 100.** \"Right\" means that the measured middle lies in the range we wrote down.\n")
+    say(f"**{sum(q['ok'] for q in j)} of {len(j)} questions: our guess was right. That is {got:.0f} of 100. Before the tests we said {said:.0f} of 100.** \"Right\" means that the measured middle lies in the range we wrote down."+(f" We had {len(lines)} guesses for these {len(j)} questions. Two guesses about the same pulls count as one question, and as right only when both were right." if len(lines) > len(j) else "")+"\n")
     d = vote[0]-vote[1]; say(f"- **Every sheet counted once** (many lines of one sheet come from one garden, so they are right or wrong together): {vote[0]:.0f} of 100, we said {vote[1]:.0f}. "+("That is about as sure as we should have been." if abs(d) < 12 else "**We were too sure.** Our ranges should have been wider." if d < 0 else "**We were not sure enough.** Our ranges could have been narrower.")+(f" With only {len(sh)} sheets this can still be luck." if len(sh) < 8 else ""))
     if len(nar) < len(j) and nar: say(f"- {len(j)-len(nar)} of these ranges were so wide (10 times or more from end to end) that being right there is easy. Without them: {100*st.mean(q['ok'] for q in nar):.0f} of 100, we said {st.mean(F(q['chance']) for q in nar):.0f}.")
-    c = {w: sum(q["word"] == w for q in o) for w in ("not measured", "too few tries", "stopped too early to say")}; say(f"- Not judged: {c['not measured']} not measured, {c['too few tries']} with too few tries, {c['stopped too early to say']} where you stopped at the limit before the pull could show who is right.\n")
-    say("![Picture](result.png)\n\n## Which sum was too kind, which too dark?\n\n*Too kind = the real thing was worse for us than the sum said.*\n\n| Sum | Lines | Right | |\n|---|---|---|---|"); pr = {}; [pr.setdefault(q["program"], []).append(q) for q in j]
+    c = {w: sum(q["word"] == w for q in o) for w in ("not measured", "too few tries", "too few rounds", "stopped too early to say")}; say(f"- Not judged: {c['not measured']} not measured, {c['too few tries']} with too few tries, " + (f"{c['too few rounds']} where the planned rounds are not all done, so nobody looks yet, " if c["too few rounds"] else "") + f"{c['stopped too early to say']} where you stopped at the limit before the pull could show who is right.\n")
+    say("![Picture](result.png)\n\n## Which sum was too kind, which too dark?\n\n*Too kind = the real thing was worse for us than the sum said.*\n\n| Sum | Lines | Right | |\n|---|---|---|---|"); pr = {}; [pr.setdefault(q["program"], []).append(q) for q in lines]
     for k, v in sorted(pr.items(), key=lambda t: st.mean(q["ok"] for q in t[1])): t = [q["tilt"] for q in v if q["tilt"]]; say(f"| {k} | {len(v)} | {sum(q['ok'] for q in v)} | {program_word(t)[0] if t else 'can only be right or wrong'} |")
     tw = twins(o)
     if tw: say("\n**Where two sums disagreed:** "+" ".join(f"{k}: the first was nearer {a} times, the second {b} times." for k, (a, b) in tw.items()))
-    say("\n## The guesses that were wrong, worst first\n"); w = sorted([q for q in j if not q["ok"]], key=lambda q: -abs(math.log(q["times"])) if q["times"] and q["times"] > 0 else -9)
+    say("\n## The guesses that were wrong, worst first\n"); w = sorted([q for q in lines if not q["ok"]], key=lambda q: -abs(math.log(q["times"])) if q["times"] and q["times"] > 0 else -9)
     say("| | We said | Measured | How far out |\n|---|---|---|---|" if w else "None.")
     for q in w: t = q["times"]; say(f"| {q['question']} ({q['sheet']}) | {n3(F(q['low']))} to {n3(F(q['high']))} {q['unit']} | **{n3(q['value'])}** | "+("over the top" if t is None and "more" in q["word"] else "under the bottom" if not t else f"{t:.1f} times the top end" if t > 1 else f"{1/t:.1f} times under the low end")+" |")
-    say("\n## All that were judged\n\n| Guess | Range | Measured | Tries | |\n|---|---|---|---|---|"); [say(f"| {q['id']} | {n3(F(q['low']))} to {n3(F(q['high']))} {q['unit']} | {n3(q['value'])} | {q['n']} | {'right' if q['ok'] else '**wrong**'} |") for q in j]
+    say("\n## All that were judged\n\n| Guess | Range | Measured | Tries | |\n|---|---|---|---|---|"); [say(f"| {q['id']} | {n3(F(q['low']))} to {n3(F(q['high']))} {q['unit']} | {n3(q['value'])} | {q['n']} | {'right' if q['ok'] else '**wrong**'} |") for q in lines]
     say("\n**What this cannot say:** one garden, one sand, one pair of hands. A wrong guess is a result, not a failure. Write down what we should change in the sum, and why."); return "\n".join(T)+"\n"
 def picture(o, fn, pretend):
     import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt; plt.rcParams.update({"font.family": ["Liberation Sans", "DejaVu Sans"], "font.size": 12})
@@ -127,6 +145,7 @@ def picture(o, fn, pretend):
     ax.set_xlim(-.58, 1.58); ax.set_ylim(len(names)-.4, -.6); ax.set_yticks([]); ax.set_xticks([0, 1], ["low end of\nour range", "high end of\nour range"]); ax.tick_params(length=0)
     for s in ax.spines.values(): s.set_visible(False)
     ax.set_title(("PRETEND numbers. " if pretend else "")+"Blue dot: right. Brown cross: wrong, too low on the left, too high on the right", fontsize=12, loc="left", x=-.25); fig.savefig(fn, bbox_inches="tight", facecolor="white"); plt.close(fig)
+    if pretend and fn.lower().endswith(".png"): __import__("sys").path.insert(0, __import__("os").path.join(__import__("os").path.dirname(__import__("os").path.abspath(__file__)), "../../../testkit")); from stamp import stamp; stamp(fn, "PRETEND")
 def main(a):
     opt = lambda k, d: a[a.index(k)+1] if k in a else d
     fo = opt("--data", None); out = opt("--out", H); os.makedirs(out, exist_ok=True); data = Data((fo+"/testkit" if fo else ROOT+"/testkit/data"), fo or H); o = score(data); bad = collect.wrong(); t = report(o, data, bad)

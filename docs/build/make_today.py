@@ -15,7 +15,8 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
-sys.path.insert(0, os.path.join(ROOT, "base"))
+sys.path[:0] = [os.path.join(ROOT, "base"), HERE]
+from make_student_set import where          # noqa: E402   how a sheet is named: folder and file
 from tools.ready_to_print import RULE          # noqa: E402   the rule for every print, the same words on all sheets
 PLATE = "1_launcher_by_hand_PLA_1_of_7_with_brim"
 CARD = "base/stages/0_measuring_card/measuring_card.3mf"
@@ -49,9 +50,9 @@ def words():
     now = dict(
         title="Today: one drill, one print, five photos",
         lead="First: one printed drill in the garden, 20 minutes, by hand. Then start a print.",
-        lead2="First read sheet 3, the safety card, and sign sheet 4. No battery, no springs, no soldering. **The launcher waits: envelope 3.**",
+        lead2=f"First read sheet 3, the safety card, and sign sheet 4. No battery, no springs, no soldering. **The launcher waits: {where('3')}.**",
         jobs=[("Now: does one drill bite?", ("bite.png", "Which way to turn the drill"),
-               ["Take one of the two big pointed screws of the plastic dart you printed, a kitchen scale, cardboard, a ruler, a phone. **Where? An adult shows a spot without cables or pipes, or use a bucket of garden soil.**",
+               ["Take one of the two big pointed screws of the plastic dart you printed, a kitchen scale, cardboard, a ruler, a phone. **Where? An adult shows a spot without cables or pipes, or use a bucket of garden soil. No cable plans yet: at 5 cm stop, that is enough and a yes.**",
                 "Point on the ground, drill leaning about 45 degrees. Push a little (150 g) and turn slowly, up to 40 turns (two dents on the thick end: turn right, one: left). Film it. **Past 2 cm and still going: ONE yes of 3.** Never push harder than 1 kg. Sheets 5 and 6."]),
               ("Print the garden plate", ("garden_pieces.png", "The nine pieces for the garden test"),
                [f"File: `{first['file']}` in `docs/next_version/faster_print/Print_these_next.zip` (sheet 9). PLA, {hm(first['minutes'])}, {first['grams']:.0f} g. **Open as project**, change nothing, slice, print.",
@@ -66,14 +67,14 @@ def words():
                  "Then steel cover and screws in the card, the fourth photo, from above. If the white wheel lifts out easily, a fifth: the wheel upside down in the card."]])],
         done=["Drill test", "Garden plate", "Photo of five things", "White card", "Four photos"],
         end=["**Send the film and all photos in the chat. Then stop.** Job 4 can wait until tomorrow.",
-             "Drill test done? Envelope 2 says how it goes on. For an adult today: sheets 1 and 8."],
+             f"Drill test done? Your plan: {where('2')}. For an adult today: sheets 1 and 8."],
         small="Printing times are calculated. The pictures are drawn by a computer.")
     f = json.load(open(os.path.join(ROOT, "base/print_sets/ready/ready.json"), encoding="utf-8"))[KEYS + ".3mf"]
     t1, g1 = f"{10 * round(f['time_h'] * 6)} minutes", f"{f['grams']:.0f} g"
     two = dict(
         title="The launcher starts: 50 minutes first",
         lead="When the printer is free, after the garden plate. A very small print. The winch, two big prints, waits until both competitions are handed in.",
-        lead2="Drill test said NO? Then not yet: read your plan in envelope 2. **Launcher files from before 24 December (evening) are wrong: throw them away.**",
+        lead2=f"Drill test said NO? Then not yet: read your plan, {where('2')}. **Launcher files from before 24 December (evening) are wrong: throw them away.**",
         jobs=[("First: try the keys", ("try_keys.jpg", "The four pieces of the key test"),
                [f"File: `base/print_sets/ready/{KEYS}.3mf`. Drag it into Bambu Studio, **Open as project**, change nothing, slice, print. PLA, about **{t1} and {g1}**.",
                 "Then the sheet `Try_the_keys` with one steel bearing (47 mm wide, 20 mm hole). **All three good? Go on.** Not: stop, send a photo."]),
@@ -101,7 +102,7 @@ def md(d):
     return "\n".join(o)
 
 
-CSS = """@page{size:A4;margin:10mm 14mm}*{box-sizing:border-box}body{font:11pt/1.28 "Liberation Sans",Arial,sans-serif;color:#000;margin:0}
+CSS = """@page{size:A4;margin:10mm 14mm}*{box-sizing:border-box}body{font:11pt/1.26 "Liberation Sans",Arial,sans-serif;color:#000;margin:0}
 h1{font-size:22pt;line-height:1.15;margin:0 0 2mm}.lead{font-size:13.5pt;font-weight:bold;margin:0 0 1mm}.l2{font-size:12pt;margin:0 0 3mm}
 .s{display:grid;grid-template-columns:1fr 56mm;gap:5mm;border-top:1.5pt solid #000;padding:2.4mm 0}.w{grid-template-columns:1fr}.big{grid-template-columns:1fr 78mm}
 h2{font-size:14pt;margin:0 0 1mm}p,ol{margin:0 0 1.4mm}ol{padding-left:5.5mm}.s img{width:100%;max-height:36mm;object-fit:contain;align-self:center}.big img{max-height:75mm}

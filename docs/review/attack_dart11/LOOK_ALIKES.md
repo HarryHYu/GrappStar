@@ -24,11 +24,32 @@
 | 16 | Soft collar / soft ring | no, other size (13 and 18 mm) | seen at once | size | none |
 | 17 | Key with crossbar / older small key with a thin tongue | the old one does not hold this plug right | charge socket not covered | crossbar | throw the old one away |
 | 18 | Small driver board 1 / 2 | the same board | wires on the wrong one: wrong motor turns | place on the tray | tape "1" and "2" |
-| 19 | Left side plate / right side plate of the launcher | not tried here | axle does not go in | right: one big **square** hole; left: two round ones | L and R in the drawing |
-| 20 | Plain ring / ring with a nose | not tried here | gear too loose or stiff | the nose, 2 mm | none |
+| 19 | Left side plate / right side plate of the launcher | **no, turned any way: 3500 mm³ and more in the way (MEASURED**, `../attack_launcher/wrong_way`) | axle does not go in, plate does not lie flat | right: one big **square** hole; left: two round ones | none needed |
+| 20 | Plain ring / ring with a nose | **ring with a nose on the axle: no, 870 mm³ in the way. Plain ring on the sleeve: yes, 0 (MEASURED)** | the ring with a nose is left over, so he sees it. Nose outward: 640 mm³, the left plate stays off | the nose, 2 mm | none |
 | 21 | Thick red wires B+ and M+, thick black B- and M- | yes | battery on the driver's output: can kill it | paper flags (`docs/build/wire_flags`) | flags on before the first screw |
 | 22 | Long launcher plate / its two or three smaller prints | the same parts | printed twice, 11 hours lost | names 1a, 1b | none |
 | 23 | New files with your five sizes / the old ones with the same names | yes | 6.5 hours of the wrong print | none | date in the folder's name (`WHEN_THE_FIVE_SIZES_COME`) |
 | 24 | Lead with the 10 A fuse / lead with the 20 A fuse | same yellow plug | thin wires behind a big fuse | number on the fuse | tape "10 A" and "20 A" |
 
-**For the next drawing, in this order:** TEST in the plastic tail cover (1), DUMMY on the dummy (3), S on the black launcher parts (5), L and R on the drills (7), 11 on new drills and arms (8, 9), arrow on both trays and in the belly cover (12, 13). All 0.3 to 0.45 deep, on faces that carry nothing: not in the groove of the drill, not on the ring over it, not at the corner of the yoke.
+## The marks are drawn (24 December 2026, later the same day)
+
+![All marks](marks.png)
+
+| Mark | Where | Deep | Plastic left behind |
+|---|---|---|---|
+| **TEST** | tail cover of the small plate, and of the plastic build `3_dart_test_build_PLA` | 0.6 (dart team) and 0.4 | over 2 mm |
+| **DUMMY** | side of the printed battery | 0.4 | solid |
+| **S** | black sled, yoke, four spring pins, gear axle, launch sleeve, winch shaft, main shaft, motor shaft, small gear, motor cover | 0.4 | over 1.0 mm all round, checked by the program each time |
+| **L, R** | new drills, on the cone above the dimples | 0.4 | 2.5 to 4 mm |
+| **11** | new drills on the other side of the cone; new arms on the head | 0.4 | over 1.3 mm |
+| **Arrow to the nose** | both trays, under the first board: seen while the tray is empty | **0.2** | 1.0 mm |
+| **Arrow to the front** | launcher's sled, plain and black (it goes in backward too) | 0.4 | over 1.0 mm |
+
+**Not marked, and why:**
+- **Belly cover:** 1.2 mm thick, a mark would leave less than 1.0. The sheet says it: the end from the printer's bed stays at the tail.
+- **Two bearing keys, winch collar, winch gear, motor disc and ring (black):** every face that is big enough touches something. Black is their only sign: pen.
+- **Drive gear:** the plain face runs against a ring. Its sign: the wide opening with the bearing looks to the right plate.
+- **Soft finger of the drum:** not done, the launcher team's proposal is open. A word in BOOK_1 is needed with it.
+- **The launcher's stage files** (`base/stages`, 3d, 4h, 2e, 5e) have no S. The student prints from `print_sets`.
+
+**Nothing moved and nothing was added:** each part lies where it lay, only the marks are missing from it (MEASURED). The files already printed or printing (01a, 02, 03, the plastic dart) are untouched. Weakest by the S: 2.5 % less bending strength of the yoke at that place, 1.3 % of the sled (CALCULATED).

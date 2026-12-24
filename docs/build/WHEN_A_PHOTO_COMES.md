@@ -14,7 +14,7 @@ For the AI session that gets it. The student only sends the photo. You read, ask
 | "Sand test, morning 1", 18 pulls, with turned wheels | `sand_long` | cart 0 to 15 kg, turned 0 to 6 |
 | Second sand morning, the scoop | `scoop_morning` | scoop 0 to 7 kg, cart 0 to 15 |
 | One motor, step 0 | `motor` | 10 to 400 mA |
-| "How well does the webcam see?" (EYE_TEST) | its own, see 8 | -5 to 60 cm, light 0 to 255 |
+| "How well does the webcam see?" (EYE_TEST) | see 8 first; then `eye`, better with the table from the folder eye_test | -5 to 60 cm, light 0 to 255 |
 
 **2. Read twice.** Turn the picture straight, cut it into strips, enlarge. Write down every box, an empty one as "empty". Then read all again from new, larger cuts, last box first. Say what you see, not what you remember. Compare the two lists, and each number with the other tries in its row and with its tick. Several photos of one page: take each box from the photo that shows it best, a thumb on one is no reason to ask.
 

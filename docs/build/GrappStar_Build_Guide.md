@@ -4,7 +4,7 @@ One guide from parts to first mission: print, wire, flash, calibrate, test. Ever
 wiring step starts with the battery unplugged.
 
 
-Built 2026-12-24 16:27 Sydney time from commit `502561cd`.
+Built 2026-12-24 16:42 Sydney time from commit `d2c9913f`.
 
 
 How to use it: read section 1 and 2 first, then work through the "Order of work" list in section 1. Where a section
@@ -19,7 +19,7 @@ guide after any change, from the repo folder: `kedge/.venv/bin/python docs/build
 
 *A visitor? This page is for the student who builds it. Yours is the [front page](../../README.md).*
 
-**Today: open [`docs/student`](../student), in it folder `1_NOW_the_first_three_days`, file `02_TODAY` ([the same page](TODAY.pdf)). All sheets you need lie in that folder. This page is for looking things up.**
+**Today: open [`docs/student`](../student) and print `0_THE_THIN_FOLDER.pdf`, 12 pages. Page 1 says what comes today. Want to know more? Folder `1_NOW_the_first_three_days`. This page is for looking things up.**
 
 **Get the files, one line.** On the Mac, in the Terminal (about 280 MB, 2 minutes on a line of 20 Mbit per second):
 
@@ -36,6 +36,8 @@ wget -nv -O- https://raw.githubusercontent.com/HarryHYu/GrappStar/dart-v1/script
 Wait for the word DONE. The files are then in the folder `GrappStar` in your home folder. **The internet broke, or you closed the window? Type the same line again**, it goes on where it stopped. **Newest files later? The same line again.** It overwrites nothing that you changed.
 
 **Which plate may be printed?**
+
+**Until 28 December this small one is enough: [`First_week.zip`](../next_version/faster_print/First_week.zip)**, three prints and their sheets.
 
 **The easy way: one folder with the next prints in order, plain names, every setting inside:** [`Print_these_next.zip`](../next_version/faster_print/Print_these_next.zip). The page in front shows each one with time and weight. What must wait lies in the folder "wait", with the reason in its name.
 

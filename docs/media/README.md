@@ -93,7 +93,8 @@ The glass in k_glass is only a way to look inside: the real shell is black plast
 **p_drill_cut: what is calculated and what is drawn.** No drill of this dart has been in soil.
 
 * The dart is its CAD files. The arms go to 49.75 degrees, the drills turn 7.7 times, the tips end about 46 mm deep: from the calculation of the whole mission. The dart lies level here; there it leans by 4 degrees.
-* The film shows **freshly dug garden soil**, because by our sums the drills only get all the way in reliably there. In settled soil they pass the first 2 cm in only about 15 to 25 of 100 cases.
+* The film shows **freshly dug garden soil** and a try that goes well. By our newest sums (`docs/next_version/drill_bite/turning/TURNING.md`) the drills get all the way in in only about 13 to 21 of 100 such beds, and past 2 cm in 39 to 81. In settled soil they pass 2 cm in 15 to 24 of 100 and get all the way in in 0 to 1. (Corrected on 24 December: this page first said "reliably", from an older sum that only looked at the motors.)
+* Those newest sums also say that the arms first push the tail up, and that it sinks back while the drills go in. This film follows the older calculation of the whole mission, where the dart lies flat all the time.
 * The tinted wedge is the one of the holding sum (`kedge/soil/soil.py`: stickiness 2 kPa, friction 28 degrees, 13 kN/m3; both drills push out one wedge together): it slips at 56 degrees and comes out 31 mm in front of the tips. For such soil the sum gives about 17 N, likely 10 to 28 N. The sum counts this soil as whole; in the film one sees that the drills have cut through part of it. What that costs nobody has worked out.
 * The dart does not move when the line gets tight: the film shows a pull the soil can still hold.
 * Drawn, not calculated: the layers, stones and roots, how the soil is loosened and comes up a few millimetres, and the crumbs on the thread. The line is drawn 1.3 times as thick as it is.

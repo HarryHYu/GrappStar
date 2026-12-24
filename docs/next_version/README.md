@@ -39,6 +39,7 @@ States: *idea* = text and sums. *Drawn* = the shape exists. *Printable* = a prin
 | What do I do with my hands in the first round? | [STRIP](anchor_tests/strip/STRIP.pdf), 12 pictures on one page | ready | take it into the garden with GARDEN_DAY |
 | Which drill end bites better? | [DRILL_ENDS_TEST](drill_bite/plate/DRILL_ENDS_TEST.md) | printable, 1.9 h | only after HALF or NO (folder `2_AFTER_THE_DRILL_TEST`) |
 | What does the drill test decide? | [THREE_DOORS](../report/after_the_drill_test/THREE_DOORS.pdf) and one of three plans | ready | **read after the drill test** (folder `2_AFTER_THE_DRILL_TEST`) |
+| Only one garden morning, only the drill, or nothing tested: what can I say then? | [LESS](../report/after_the_drill_test/LESS.pdf), two pages | ready | only if it comes to that, before you write or film |
 
 ## Then: the next anchor
 

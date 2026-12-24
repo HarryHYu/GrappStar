@@ -11,13 +11,13 @@
 <img src="img/plate.png" width="215" align="right" style="float:right;margin:0 0 4pt 8pt" alt="The plate">
 
 - File: **GARDEN_PULL_TEST_plate_PLA.3mf**. One plate. Everything already stands the right way, do not turn it.
-- **Every setting is inside the file.** Drag it into Bambu Studio, choose **Open as project**, change nothing. Slice: it should say about **5.5 hours and 211 g** (from another slicing program).
-- Inside are: plain PLA, 0.4 nozzle, layers **0.28 mm**, **4 walls**, 100 % full, **brim 5 mm**, **no supports**.
-- Faster: set the inside to **15 % grid** for all pieces, that is **4.0 hours and 132 g**. The stop numbers stay the same, they count only the outer walls. Never mix solid and light pieces in one test.
+- **Every setting is inside the file.** Drag it into Bambu Studio, choose **Open as project**, change nothing. Slice: it should say about **5.7 hours and 205 g**.
+- Inside are: plain PLA, 0.4 nozzle, layers **0.28 mm**, **4 walls**, 100 % full, **brim 5 mm**, **no supports**, textured plate (another plate? choose yours).
+- Full is stronger, so better (calculated). Faster: **15 % grid** for all pieces, that is **4.0 hours and 132 g**. The stop numbers stay the same. Never mix the two in one test.
 - **Print thick stick and long screw a second time.** Without spares one crack ends the day.
 - Cut off the brim, and the thin foot under the folded plough.
-- The number on each piece is where you **stop pulling** (thin stick: already at 5 kg, see section 5). Calculated, nobody has broken one yet.
-- **The dart's drill needs a nail inside:** 3 mm thick, 75 mm long. Turn the drill in first, then push the nail into the hole in the head. Without a nail stop at 1.5 kg.
+- **Name and stop number stand in the end of each stick and screw** (MID = middle stick), on plate and ploughs only the number. There you **stop pulling**. Calculated, nobody has broken one yet.
+- **The dart's drill needs a nail inside:** 3 mm thick, 75 mm long. Turn the drill in with two fingers, then push the nail into the hole in the head. Without a nail stop at 1.5 kg.
 
 ## 2. You need
 
@@ -77,7 +77,7 @@ Luggage scale, two phones (one films, one ticks), power bank. **Cord: your 1 mm 
 - **Glasses on, for everyone.** Towel over the middle of the cord. A piece or a cord that lets go flies along the line. Nobody stands or kneels in line with it: pull from the side of the board. Nobody leans over the piece.
 - Never wrap the cord round your hand. Hold the scale's handle, gloves on.
 - One foot forward, one back, nothing behind you. Pull with the arms, not with your whole weight. Feet away from spade and hammer. The points are sharp. Fill all holes.
-- **Stop the pull** at the number on the piece, when plastic cracks or turns white, or when the cord frays. Write "limit" or "broke". Stop the day in a thunderstorm or when rain starts: that is a new soil.
+- **Stop the pull** at the number on the piece, when plastic cracks or turns white, or when the cord frays. Write "limit" or "broke". **After every pull wipe the piece and look 3 to 4 cm under the ring: a white line means do not use it again.** Thunderstorm or rain: stop the day.
 
 <div class="pb"></div>
 
@@ -114,12 +114,12 @@ Luggage scale, two phones (one films, one ticks), power bank. **Cord: your 1 mm 
 | **long screw** / middle stick | **1.3** (0.8 to 1.6) | **1.2** (0.7 to 1.6) | **1.2** (0.8 to 1.5) | **1.2** (0.8 to 1.5) | **1.2** (0.7 to 1.5) |
 | **thick stick** / middle stick | **1.3** (1.1 to 1.6) | **1.2** (1.0 to 1.6) | **1.2** (1.1 to 1.5) | **1.2** (1.0 to 1.5) | **1.2** (1.0 to 1.5) |
 
-**Two methods.** For everything that stands upright: Brinch Hansen (1961) gives the best guess, Broms gives the low end. They differ by up to 4 times in soil that sticks together, and your thick stick can tell which one is right: in settled soil about 6 kg speaks for the first, about 1.5 kg for the second. The plate: a wedge of soil in front of it for the best guess, Broms for the low end. The ploughs: the same wedge, and in dry sand a scaled down pull of a 250 g plough by others (75 N). How deep a plough digs is only a guess, so its numbers are the weakest here.
+**Two methods.** For everything that stands upright: Brinch Hansen (1961) gives the best guess, Broms gives the low end. They differ by up to 4 times in soil that sticks together, and your thick stick can tell which one is right: in settled soil about 6 kg speaks for the first, about 1.5 kg for the second. The plate: a wedge of soil, or Broms for the low end. The ploughs: the same wedge, and in dry sand a scaled down pull of a 250 g plough by others (75 N). How deep a plough digs is only a guess, so its numbers are the weakest here.
 
 **What would prove the sums wrong**
 
 - The middle one of at least 5 pulls lies outside the range in the first table.
-- The long screw divided by the wide screw comes out clearly under 1.1 in moist soil. Then depth does not pay the way we think.
+- The long screw divided by the wide screw comes out clearly under 1.1 in moist soil.
 - The long screw clearly beats the thick stick. The sums say that a thread is worth at most its full width against a level pull. **Clearly under the thick stick and level with the middle one: then only the core counts.** The same question for the dart's drill and the thin stick.
 - The plate holds less than the thick stick. The sums say about 4 to 6 times more, because it cannot tip over. Do not change the prediction afterwards.
 
@@ -127,9 +127,11 @@ Luggage scale, two phones (one films, one ticks), power bank. **Cord: your 1 mm 
 
 ## 8. From the form to the chart
 
-1. Type the form into a copy of `empty_table.csv` (any spreadsheet, save as CSV). Fill in the column `soil` with your soil. Leave unused lines empty.
+1. Type the form into a copy of `empty_table.csv` (any spreadsheet, save as CSV). Fill in the column `soil` with your soil.
 2. Run `python3 analyse.py my_pulls.csv`. It needs Python with matplotlib.
 3. You get a chart with prediction and pulls side by side, and a text that says for every piece "inside the predicted range" or "SUMS WRONG". `img/example_INVENTED.png` shows an example with **invented** numbers.
+
+**No computer? EVENING_CHART.pdf:** one page, a pencil dot for every pull, our guesses behind it in grey.
 
 **What this test does not tell:** what the whole dart holds, what a bigger anchor holds, or what happens in another garden. 
 

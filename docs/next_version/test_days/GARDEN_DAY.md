@@ -4,7 +4,7 @@
 
 ## The evening before
 
-- [ ] **Print:** garden plate, 5.5 h solid (4.0 h with 15 % inside). You need the **thick stick**, the **long screw** and the grey **middle stick**, as thick as the core of the screw. Print the first two a second time (about 1.2 h): **without spares one crack ends the day.** Cut off the brim.
+- [ ] **Print:** garden plate, 5.7 h solid (4.0 h with 15 % inside). You need the **thick stick**, the **long screw** and the grey **middle stick**, as thick as the core of the screw. Print the first two a second time (about 1.2 h): **without spares one crack ends the day.** Cut off the brim.
 - [ ] **Cables and pipes, some days before:** an adult gets the plans (byda.com.au) and shows the place, 1 m away from every likely line.
 - [ ] **Water the ground** if it is dry: 10 litres a square metre, so 9 watering cans for 3 x 3 m.
 - [ ] **Throw the die** once for each round: 1 = thick, long, middle; 2 = thick, middle, long; 3 = long, thick, middle; 4 = long, middle, thick; 5 = middle, thick, long; 6 = middle, long, thick. Write the order on the form.

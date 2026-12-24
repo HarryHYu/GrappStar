@@ -15,12 +15,14 @@ from .evening import WHEEL, Guess, course
 
 WAYS = (("never", "Never set a screw"), ("again", "One screw, the rover drives back and takes it out itself"),
         ("moved", "One screw, a person takes it out and brings it, every 4 m"), ("leave", "A new screw every 4 m, a person loads it and collects all at the end"),
-        ("line", "One screw, 20 m of line"), ("press", "Only when the person presses"))
+        ("hand", "A new screw every 4 m, a person screws it in by hand and collects all at the end"), ("line", "One screw, 20 m of line"), ("press", "Only when the person presses"))
 
 
 @dataclass
 class G:
-    good: float = .67                    # a screw in settled soil holds: between the two formulas of MACHINE.md (0.78 and 0.56)
+    good: float = .23                    # share of settled soils in which a screw set by a 3 kg rover holds (holds.txt, corrected 24 December)
+    good_hand: float = .89               # the same when a person presses with 4 kg: all the way in 89 of 100, then it holds (holds.txt)
+    hand_s: float = 60.0                 # a person kneels down, screws it in, pulls once, hooks the line in
     test_misses: float = .2              # the rover's own test pull lets a bad screw pass
     try_s: float = 60.0                  # stop, in (16 s), test, let go, lift: told by the machine's designer, calculated and guessed
     out_s: float = 30.0                  # stand over it, catch the head, 14 turns out
@@ -52,22 +54,25 @@ def evening(patches, way, wheel, r, e: Guess, g: G, line_m=20.0, width=13):
     out = dict(stuck=0, lost=0.0, used=0, left=0, tries=0, extra_m=0.0)
     soft = lambda x: any(p["at"] <= x <= p["at"] + p["long"] for p in patches)             # noqa: E731
     have = {"again": 1, "moved": 1, "line": 1 + g.spare, "never": 0}.get(way, 99)
-    anchor = None
+    anchor, soil, tired = None, bool(r.random() < (g.good_hand if way == "hand" else g.good)), False      # one soil all evening: another spot is no new chance
 
     def put(x):
         """tries until the test pull is passed, three spots at most"""
-        nonlocal anchor, have
+        nonlocal anchor, have, tired
         anchor = None
+        if tired:
+            return
         for _ in range(3):
             if have < 1:
                 return
-            out["lost"] += g.try_s
+            out["lost"] += g.hand_s if way == "hand" else g.try_s
             out["tries"] += 1
-            ok = bool(r.random() < g.good) and not soft(x)
+            ok = soil and not soft(x)
             if ok or r.random() < g.test_misses:
                 anchor, have = (x, ok), have - 1
                 out["used"] += 1
                 return
+        tired = True                                             # three times nothing: nobody goes on trying
 
     def cross(p, reach):
         if not p["trap"]:
@@ -81,7 +86,7 @@ def evening(patches, way, wheel, r, e: Guess, g: G, line_m=20.0, width=13):
             out["stuck"] += 1
             out["lost"] += e.rescue_s
 
-    if way in ("again", "leave", "moved"):
+    if way in ("again", "leave", "hand", "moved"):
         for i in range(int(e.course_m / e.line_m)):
             a = i * e.line_m
             put(a)
@@ -105,7 +110,7 @@ def evening(patches, way, wheel, r, e: Guess, g: G, line_m=20.0, width=13):
                 else:
                     out["left"] += 1
         out["left"] = min(1, out["used"]) if way == "moved" else out["left"]
-        if way == "leave":
+        if way in ("leave", "hand"):
             out["left"] = out["used"]
     elif way == "line":
         put(0.0)
@@ -138,7 +143,7 @@ def play(e=Guess(), g=G(), again=20, courses=100, **kw):
                                   "screws used": round(float(a["used"].mean()), 1), "enough for 95 of 100 evenings": int(np.percentile(a["used"], 95)),
                                   "left in the ground": round(float(a["left"].mean()), 1), "minutes for a person to fetch them": round(float(a["left"].mean()) * g.person_out_s / 60, 1),
                                   # screw motor 3 W for 30 s each time in and up, again to take it out; 10 N over the extra way at 30 % efficiency
-                                  "battery, Wh": round(float((a["lost"] * g.electronics_w + a["tries"] * 90 + (a["used"] * 45 if w == "again" else 0) + a["extra_m"] * 10 / .3).mean()) / 3600, 1)}
+                                  "battery, Wh": round(float((a["lost"] * g.electronics_w + a["tries"] * (0 if w == "hand" else 90) + (a["used"] * 45 if w == "again" else 0) + a["extra_m"] * 10 / .3).mean()) / 3600, 1)}
     return T
 
 
@@ -150,8 +155,8 @@ def main():
     T = {"as guessed": play(width=52)}
     for n, kw in {"small drum of the first drawing": dict(width=13), "winch strong enough everywhere": dict(g=replace(G(), needs_n=0)),
                   "line never caught": dict(g=replace(G(), caught=0, needs_n=0)), "rover always finds the screw": dict(g=replace(G(), finds=1.0)),
-                  "own track is safe": dict(g=replace(G(), sinks_again=0.0)), "every screw holds": dict(g=replace(G(), good=1.0)),
-                  "one screw in three holds": dict(g=replace(G(), good=.33)), "patches look like the rest": dict(e=replace(Guess(), looks=(0, 0, 1)))}.items():
+                  "own track is safe": dict(g=replace(G(), sinks_again=0.0)), "every screw holds": dict(g=replace(G(), good=1.0, good_hand=1.0)), "damp sand": dict(g=replace(G(), good=.94, good_hand=.98)), "dug bed": dict(g=replace(G(), good=.56, good_hand=.95)),
+                  "by hand it holds in half of the soils": dict(g=replace(G(), good_hand=.5)), "patches look like the rest": dict(e=replace(Guess(), looks=(0, 0, 1)))}.items():
         T[n] = play(again=10, **{"width": 52, **kw})
     print(*next(iter(T["as guessed"].values())), sep=" | ")
     for n, t in T.items():

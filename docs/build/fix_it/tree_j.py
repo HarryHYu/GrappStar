@@ -48,3 +48,15 @@ item("m_laun", "The rope is caught on a root or a stone", "t_field", "gr_s")
 N["pw1y"]["do"][2] = "Dummy dart too light: print it again, else the distances are wrong. A launcher part too light: do not use it, print it again."
 # the student's morning page shows this page for a burning printer too
 N["x_fire"]["do"][1] = "<b>Call 000.</b> Say what burns: a lithium battery, or the 3D printer."
+
+# two things that look alike: only the six dangerous pairs of the list, on one page
+E("alike", "Two things look alike: mark these six today", [
+    "<b>Plastic body or strong black body?</b> All parts fit both. Battery cells go only into the strong black one. Write TEST on the plastic one.",
+    "<b>Socket with 2 pins or 3 pins?</b> The ON plug goes only into the one with 2. Bright paint on the plug and on that socket.",
+    "<b>Dummy battery or real cell?</b> Same size. The dummy is printed and light, 10 g. Write DUMMY on it. No real cell in the open box.",
+    "<b>Two small voltage converters.</b> One gives 8.0 volts, the one for the dart 5.04. Tape on both, with the number. 8 volts kill the small computer.",
+    "<b>Launcher parts, plain or strong black?</b> Plain ones can break with the first spring. A big S by pen on each black one.",
+    "<b>Charger: LiPo 3S or LiIo 2S?</b> Flat pack: LiPo 3S. Round cells: LiIo 2S. The wrong one can start a fire. A second person reads it aloud."],
+    [("LK", "**Plastic dart body / strong black body**"), ("LK", "every part of one fits the other"), ("LK", "**ON plug's socket (2 pins) / charge socket (3 pins)**"), ("LK", "dummy is printed plastic, light (10 g)"), ("LK", "**Small converter set to 8.0 V / the dart's one set to 5.04 V**"), ("LK", "8 V on the 5 V line kills the small computer"), ("LK", "plain yoke at its limit already with one spring: can break while drawn"), ("LK", "pen: a big S on each black one."), ("LK", "round cells overcharged, fire"), ("LK", "read aloud by the second person")])
+item("m_dart", "Two things look alike: which is which?", "d_lr", "alike")
+item("m_lr", "Two things look alike: which is which?", "d_lr", "alike", None, False)

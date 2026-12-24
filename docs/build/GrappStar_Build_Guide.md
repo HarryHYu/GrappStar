@@ -4,7 +4,7 @@ One guide from parts to first mission: print, wire, flash, calibrate, test. Ever
 wiring step starts with the battery unplugged.
 
 
-Built 2026-12-24 14:48 Sydney time from commit `4aaea512`.
+Built 2026-12-24 14:48 Sydney time from commit `6047d3d3`.
 
 
 How to use it: read section 1 and 2 first, then work through the "Order of work" list in section 1. Where a section
@@ -1485,7 +1485,8 @@ shafts, the two drill motors not connected yet (they come with step 4.15). (The 
 screw turns anticlockwise, the RIGHT screw clockwise**. Then both pull themselves into the ground. Each motor drives its
 screw directly, so the screw turns the way its motor does.
 
-- Both wrong: battery unplugged, swap the two thin wires at DRV#2 AIN1 and AIN2 (37, 38). Check again.
+- Both wrong: **first count the dimples** on the drills, one = left, two = right. A drill fits on the wrong arm too. Exchanged: change the drills, touch no wire.
+- Both wrong and the dimples right: battery unplugged, swap the two thin wires at DRV#2 AIN1 and AIN2 (37, 38). Check again.
 - Only one wrong: battery unplugged, swap that drill's own two wires at AOUT1 / AOUT2.
 
 The other two motors, seen from the LEFT: key `1` turns the deploy stub **anticlockwise** (the drills swing down), key

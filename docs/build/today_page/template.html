@@ -54,6 +54,11 @@ function clock(d){return sy(d,{hour:"numeric",minute:"2-digit",hour12:true}).rep
 function ymd(d){var p=sy(d,{year:"numeric",month:"2-digit",day:"2-digit"}).split("/");return Date.UTC(+p[2],p[1]-1,+p[0])/864e5}
 function days(a,b){return Math.round(ymd(b)-ymd(a))}function when(n){return n==0?"today":n==1?"tomorrow":"in "+n+" days"}
 var T={};D.tasks.forEach(function(t){T["t:"+t.id]=t});T["t:drill"]=D.drill;D.prints.forEach(function(p){T["p:"+p.id]=p});
+/* answers after a test (drops, sand1): S["a:"+job]. The scoop falls away when one of them says so: then its prints, the drops and the scoop part of the second sand morning go */
+function ans(j){return D.ask[j].a.filter(function(x){return x.k==S["a:"+j]})[0]}
+function noscoop(){return Object.keys(D.ask).some(function(j){var x=ans(j);return x&&x.scoop===0})}
+function open1(){return Object.keys(D.ask).filter(function(j){return S["t:"+j]&&!ans(j)})}
+var FULL=null;function shape(){var t=T["t:sand2"];if(!FULL)FULL=Object.assign({},t);Object.keys(FULL).forEach(function(k){t[k]=FULL[k]});if(noscoop()){Object.assign(t,D.ribs);t.sheets=FULL.sheets.filter(function(x){return!/Diamond|Sand_/.test(x[0]+x[1])})}}
 function done(k){return k=="t:drill"?!!S.door:!!S[k]}
 function fits(t){return!(t.hide&&done(t.hide))&&(!t.door||t.door.indexOf(S.door)>=0)&&(!t.after||new Date()>=new Date(D.dates.filter(function(d){return d.id==t.after})[0].at))}
 function missing(t){return(t.needs||[]).filter(function(k){return!done(k)})}
@@ -71,7 +76,7 @@ function plan(t){var n=iso(new Date());return D.plan.some(function(p){return p.j
 function starts(t){var n=iso(new Date()),L=D.plan.filter(function(p){return p.job==t.id&&mine(p)});return!L.length||L.some(function(p){return p.days[0]<=n})}
 /* why not now: "" = now is fine */
 function notnow(t){var h=hour(new Date());if(inside&&(t.am||t.out&&!t.bucket))return"Outside. You said: only inside today.";if(t.am)return h>=4&&h<8?"":D.am;if(t.out&&!t.bucket)return h>=6&&h<10||h>=16&&h<20?"":D.out;return""}
-function open_(t){if(!mine(t)||done("t:"+t.id)||t.until&&new Date()>=dat(t.until))return false;if(t.id=="film")return which()=="diamond"?starts(t):new Date()>=dat("conrad");if(t.id=="drill")return!S.door;if(t.id=="sign"&&S.door)return false;return fits(t)&&(!t.start||starts(t))}
+function open_(t){if(!mine(t)||done("t:"+t.id)||t.until&&new Date()>=dat(t.until))return false;if(t.id=="film")return which()=="diamond"?starts(t):new Date()>=dat("conrad");if(t.id=="drill")return!S.door;if(t.id=="drops"&&noscoop())return false;if(t.id=="sign"&&S.door)return false;return fits(t)&&(!t.start||starts(t))}
 function jobs(){
  var k=DAY.indexOf(size),L=[D.drill].concat(D.tasks).filter(open_).filter(function(t){return DAY.indexOf(t.size)<=k}),now=[],late=[],shut=[];
  function here(t){return t.size==size||t.also==size}
@@ -92,7 +97,15 @@ function job(t){
  var s=el("div","sheets");t.sheets.forEach(function(x){s.append(link(x[0],x[1]))});if(/chat/.test(t.put1))s.append(el("p","dim",D.chat));c.append(s);
  if(t.broke){var b=btn("oops","Something broke",function(){fault(t)});c.append(b)}
  if(t.id=="drill"&&S.part)c.insertBefore(el("p","warn",S.part=="partbed"?"<b>Go on:</b> only the lines of loose soil on page 4 are missing. A bucket under a roof will do.":"<b>Go on:</b> only the empty lines of page 4 are missing."),c.children[2]);
- var f=el("div","foot");f.append(el("p","stop1","STOP: "+t.stop1),el("p","put1","<b>Write down:</b> "+t.put1),t.id=="drill"?btn("done","Finished, or stopping for today",function(){fin=["a"];drawDo();top_()}):btn("done","Done",function(){if(!jump)at=0;jump=null;put("t:"+t.id,1);top_()}));c.append(f);return c}
+ var f=el("div","foot");f.append(el("p","stop1","STOP: "+t.stop1),el("p","put1","<b>Write down:</b> "+t.put1),t.id=="drill"?btn("done","Finished, or stopping for today",function(){fin=["a"];drawDo();top_()}):btn("done","Done",function(){if(D.ask[t.id]){asking=t.id;picked=null;drawDo();top_();return}if(!jump)at=0;jump=null;put("t:"+t.id,1);top_()}));c.append(f);return c}
+/* the answer of a test: one question, then what it means */
+var asking=null,picked=null;
+function askcard(){var j=asking,n=D.ask[j],c=el("div","card top");c.dataset.ask=j;
+ function out(){asking=picked=null}
+ if(!picked){c.append(el("span","chip g",T["t:"+j].t),el("h3","big",n.q),el("p","",n.look));var o=el("div","doors");n.a.forEach(function(x){var b=btn("",x.t,function(){picked=x;drawDo();top_()});b.dataset.k=x.k;b.setAttribute("aria-pressed",S["a:"+j]==x.k);o.append(b)});c.append(o)}
+ else{c.dataset.said=picked.k;c.append(el("h3","big",picked.t));picked.say.forEach(function(x){c.append(el("p","",x))});if(!picked.open)c.append(el("p","","<b>Send into the chat:</b> a photo of the page with the numbers. Empty boxes are fine."));
+  c.append(btn("done",picked.open?"Back to the jobs":"Sent. What comes next?",function(){if(picked.open){delete S["t:"+j];delete S["a:"+j]}else{S["t:"+j]=1;S["a:"+j]=picked.k}out();jump=null;at=0;save();draw();top_()}))}
+ var b=btn("tick","Back",function(){if(picked)picked=null;else out();drawDo();top_()});b.style.marginTop="12px";c.append(b);return c}
 /* Finished? The rule of page 5, one question at a time. Then what it means, what to send, what comes next */
 var fin=null;
 function finish(){var i=fin[fin.length-1],n=D.fin[i],c=el("div","card top");c.dataset.fin=i;
@@ -107,11 +120,12 @@ function top_(){(document.querySelector("#list .first1")||document.querySelector
 function doors(){var o=el("div","doors");D.doors.forEach(function(d){var b=btn("",d.t,function(){S.door=d.id;S.why=d.id;delete S.part;at=0;save();draw();top_()});b.append(el("small","",d.say));b.setAttribute("aria-pressed",S.door==d.id);b.dataset.door=d.id;o.append(b)});return o}
 function drawDo(){
  var g=$("seg"),l=$("list");g.innerHTML="";l.innerHTML="";g.className=size?"seg":"seg open";drawWay();
- SIZE.forEach(function(x){var b=btn("",x[1],function(){size=x[0];at=0;jump=null;fin=null;drawDo();top_()});b.setAttribute("aria-pressed",size==x[0]);b.dataset.size=x[0];g.append(b)});
+ SIZE.forEach(function(x){var b=btn("",x[1],function(){size=x[0];at=0;jump=null;fin=asking=picked=null;drawDo();top_()});b.setAttribute("aria-pressed",size==x[0]);b.dataset.size=x[0];g.append(b)});
  if(!size){l.append(el("p","dim","Tap one. You get one job."));return}
  var J=jobs();if(at>=J.now.length)at=0;var t=jump?T["t:"+jump]:J.now[at];cur=t;
  var i=btn("tick","Rain, or 35 degrees: only inside",function(){inside=!inside;at=0;drawDo()});i.id="inside";i.setAttribute("aria-pressed",inside);
- if(fin){l.append(finish());return}
+ if(fin){l.append(finish());return}if(asking){l.append(askcard());return}
+ open1().forEach(function(j){var b=btn("first1","<b>One answer is missing:</b> "+T["t:"+j].t,function(){asking=j;drawDo();top_()});b.dataset.missing=j;l.append(b)});
  if(S.door){var d=D.doors.filter(function(d){return d.id==S.door})[0],p=el("p","dim","The drill test: <b>"+d.t.toLowerCase()+"</b>. ");p.append(link("Your plan: "+d.plan[0].split(":")[0].toLowerCase(),d.plan[1]));p.id="plan";l.append(p)}
  var M=T["t:mail"];if(size!="10"&&open_(M)&&jump!="mail"){var m=btn("first1","<b>First, ten minutes:</b> "+M.t,function(){jump="mail";drawDo();top_()});m.append(el("small","","STOP: "+M.stop1));m.dataset.jump="mail";l.append(m)}
  if(t){if(!jump&&t.size!=size&&t.also!=size&&!plan(t))l.append(el("p","dim","Nothing of that length fits now. This one is shorter:"));l.append(job(t))}else l.append(el("p","card","Nothing left here for now. Resting is fine too."));
@@ -128,27 +142,29 @@ function drawDays(){var o=$("days"),n=iso(new Date());o.innerHTML="";D.plan.filt
 /* new since the last visit: only what stands in news.json, at most three, nothing on the first visit. "Seen" takes it away */
 function drawNews(){var o=$("news"),first=!Object.keys(S).length,L=D.news.filter(function(n){return!S.seen||new Date(n.at)>new Date(S.seen)});o.innerHTML="";if(first&&D.news.length){S.seen=D.news[0].at;save();return}if(!L.length)return;
  var d=el("div","warn");d.append(el("b","","New since you were here"));L.forEach(function(n){var p=el("p","",n.t+" ");if(n.link)p.append(link(n.link[0],n.link[1]));d.append(p)});var b=btn("tick","Seen",function(){S.seen=D.news[0].at;save();drawNews()});b.id="seen";d.append(b);o.append(d)}
+function re(j){asking=j;picked=null;fin=null;size=size||"2h";drawDo();top_()}
 function drawDid(){
  var F=D.tasks.filter(function(t){return done("t:"+t.id)}),o=$("dones");o.innerHTML="";$("ndid").textContent=(F.length+(S.door?1:0))+" jobs, "+D.prints.filter(function(p){return done("p:"+p.id)}).length+" prints";
  if(S.door){o.append(el("p","","<b>The drill test.</b> Your answer, tap another one to change it:"),doors());o.append(btn("tick","The test was not done",function(){delete S.door;delete S.why;save();draw()}))}
- F.forEach(function(t){var p=el("p","","\u2713 "+t.t+" ");p.append(btn("tick","Take the tick away",function(){put("t:"+t.id,0)}));o.append(p)});if(!F.length&&!S.door)o.append(el("p","dim","Nothing yet."))}
+ F.forEach(function(t){var p=el("p","","\u2713 "+t.t+" ");if(D.ask[t.id])p.append(el("span","dim","Your answer: "+(ans(t.id)||{t:"missing"}).t+". "),btn("tick","Change the answer",function(){re(t.id)})," ");p.append(btn("tick","Take the tick away",function(){delete S["a:"+t.id];put("t:"+t.id,0)}));o.append(p)});if(!F.length&&!S.door)o.append(el("p","dim","Nothing yet."))}
 function isLate(p){var n=new Date(),e=new Date(+n+p.min*6e4),h=hour(e);return h>=22||h<6||hour(n)<6||days(n,e)>0}
 function ready(p){var e=new Date(+new Date()+p.min*6e4),late=isLate(p);return"Started now it is ready about <b>"+clock(e)+"</b>."+(late?" <b>Not now:</b> start it at 7 in the morning. Somebody is at home and awake until it ends.":"")}
 function launcher(p){return/bearing_pieces|soft_bumpers/.test(p.id)}
 function now(p){if(done("p:"+p.id))return false;if(p.id=="four_drill_ends")return S.door=="half"||S.door=="no";if(launcher(p)&&S.door=="no")return false;return!p.wait}
 function how(p){var o=el("div");o.append(el("p","",p.say),el("p","","<b>"+hm(p.min)+"</b>, "+p.g+" g, "+p.pl),el("p","",ready(p)));var s=el("div","sheets");if(p.newer)o.append(el("p","warn","Take this file, not the one in the print folder: a printed dummy battery or another piece is new in it."));s.append(link("The file: "+p.file,p.path));o.append(s,btn("done","Printed",function(){put("p:"+p.id,1)}));return o}
+function gone(p){return/_scoop_sharp$/.test(p.id)&&noscoop()}
 /* the prints of the sand days, each in its time */
-function sandprints(){return D.cart.filter(function(x){x.p=D.prints.filter(function(p){return p.id==x.id})[0];return!done("p:"+x.id)&&iso(new Date())>=x.start[which()]&&!done("t:"+x.job)&&(!x.need||done("t:"+x.need))})}
+function sandprints(){return D.cart.filter(function(x){x.p=D.prints.filter(function(p){return p.id==x.id})[0];return!done("p:"+x.id)&&iso(new Date())>=x.start[which()]&&!done("t:"+x.job)&&(!x.need||ans(x.need))&&!gone(x.p)})}
 function queue(){var A=D.prints.filter(now),e=A.filter(function(p){return p.id=="four_drill_ends"});if(e.length)A=e.concat(A.filter(function(p){return p!=e[0]}));/* print 04 is for a free evening: last */var f=A.filter(function(p){return p.id=="wheels_and_scoops"});return A.filter(function(p){return p.id!="wheels_and_scoops"}).concat(f)}
 function drawPrint(){
  var o=$("plates"),A=queue();o.innerHTML="";
- var K=sandprints(),toy=K.some(function(x){return x.job=="sand1"});if(K.length){var kd=el("details");kd.id="cart";kd.open=true;kd.append(el("summary","",toy?"No pram or toy with four wheels for the sand? Then the cart first, two days":"For the sand test"));K.forEach(function(x){var p=x.p;kd.append(el("p","","<b>"+x.t+"</b>, "+hm(p.min)+", "+p.g+" g"+(p.min>150?", from 7 in the morning":"")+". "+x.say));var s=el("div","sheets");s.append(link("The file: "+p.file,p.path));var b=btn("tick","Printed",function(){put("p:"+p.id,1)});b.dataset.printed=p.id;kd.append(s,b)});o.append(kd)}
+ var K=sandprints(),toy=K.some(function(x){return x.job=="sand1"});if(K.length){var kd=el("details");kd.id="cart";kd.open=true;kd.append(el("summary","",toy?"No pram or toy with four wheels for the sand? Then the cart first, two days":"For the sand test"));K.forEach(function(x){var p=x.p;kd.append(el("p","","<b>"+x.t+"</b>, "+hm(p.min)+", "+p.g+" g"+(p.min>150?", from 7 in the morning":"")+". "+(x.need&&ans(x.need).k=="c"?"<b>"+ans(x.need).say[0]+"</b>":x.say)));var s=el("div","sheets");s.append(link("The file: "+p.file,p.path));var b=btn("tick","Printed",function(){put("p:"+p.id,1)});b.dataset.printed=p.id;kd.append(s,b)});o.append(kd)}
 var ok=A.filter(function(p){return!isLate(p)}),night=A.length&&isLate(A[0]);if(night&&ok.length){A=[ok[0]].concat(A.filter(function(p){return p!=ok[0]}));o.append(el("p","dim","It is late: the longer prints start tomorrow at 7. This one is still ready before 10 pm."))}$("pnext").textContent=(toy?"No pram for the sand? The cart, two days. Else: ":"")+(A.length?(night&&!ok.length?"Not now, at 7 in the morning: ":"")+A[0].t+", "+hm(A[0].min):"All done for now");
  if(A.length){var p=A.shift(),c=el("div","card top");c.dataset.print=p.id;c.append(el("span","chip","Print this"),el("h3","",p.t),img(p.pic,"Picture: "+p.t),how(p));var s=el("div","sheets");s.append(link("How: Open as project, change nothing, slice, print. One page shows it",D.how));c.append(s,el("p","dim","Time or grams more than a quarter off? Stop, send a photo. The printer runs only while somebody is at home and awake."));o.append(c)}
  else o.append(el("p","card","All prints for now are done."));
  function row(p,f){var d=el("details"),s=el("summary"),r=el("span","row"),x=el("span","",p.t);x.append(el("small","",f));r.append(img(p.pic,""),x);s.append(r);d.append(s);return d}
  A.forEach(function(p){var d=row(p,hm(p.min)+", "+p.pl);d.dataset.print=p.id;d.append(how(p));o.append(d)});
- var W=D.prints.filter(function(p){return!done("p:"+p.id)&&!now(p)&&!K.some(function(x){return x.id==p.id})});
+ var W=D.prints.filter(function(p){return!done("p:"+p.id)&&!now(p)&&!gone(p)&&!K.some(function(x){return x.id==p.id})});
  if(W.length){var w=el("details");w.id="waits";w.append(el("summary","","These prints wait: "+W.length));W.forEach(function(p){var d=row(p,launcher(p)&&!p.wait?"Not after your answer. The launcher waits until the anchor works":p.wait);d.append(el("p","",p.say),el("p","","<b>"+hm(p.min)+"</b>, "+p.g+" g, "+p.pl));w.append(d)});o.append(w)}
  var F=D.prints.filter(function(p){return done("p:"+p.id)});
  if(F.length){var f=el("details");f.append(el("summary","","Printed: "+F.length));F.forEach(function(p){var q=el("p","",p.t+" ");q.append(btn("tick","Not printed",function(){put("p:"+p.id,0)}));f.append(q)});o.append(f)}}
@@ -176,7 +192,7 @@ function walk(j){
  if(j){$("help").hidden=false;$("help").scrollIntoView({block:"start"})}}
 $("broke").onclick=function(){fault(size?cur:null)};
 $("clear").onclick=function(){if(this.dataset.sure){S={};save();delete this.dataset.sure;this.textContent="Take all ticks away";draw();scrollTo(0,0)}else{this.dataset.sure=1;this.textContent="Sure? Tap again"}};
-function draw(){drawDates();drawDo();drawPrint();drawDid();drawDays();drawNews()}
+function draw(){shape();drawDates();drawDo();drawPrint();drawDid();drawDays();drawNews()}
 draw();walk();$("nojs").remove();document.addEventListener("visibilitychange",function(){if(!document.hidden){drawDates();drawPrint();drawDo();drawDays()}});
 })();
 </script></body></html>

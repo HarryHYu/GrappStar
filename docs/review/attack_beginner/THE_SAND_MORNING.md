@@ -116,3 +116,19 @@ CALCULATED from guesses, nobody has pulled ([four_rounds.py](../../next_version/
 - **Weak point:** the minutes are guesses of three readers, and at 40 % difference between equal pulls the wrong yes with four rounds is 3 of 100.
 
 **Four seconds without eyes on the cord:** the film shows cart, cord and scale, and "a jerk or a crack: stop at once" stands in the step.
+
+## Pages 11 and 12 as they were sent, played by three more readers
+
+24 December 2026, on paper, kilos invented (truth of the invented day: middle T 1.2, push 0.8, together 2.0). Minutes and effects in kg are GUESSED by the readers. **Pages not changed, they are frozen.** Only what changes the verdict or hurts:
+
+| What | Who | Effect | Fewest words |
+|---|---|---|---|
+| **"Middle one = the two in the middle": of the row on paper, or by size?** In the row it was 1.3 + 0.8 = 2.1, "too close", not 2.0, "possible". The same on page 11: D 1.4, S 1.9, "again" | one had to guess, one took it right | 0.1 kg here, any size on another day | "Sort by size first." |
+| **The scale is on lb in the morning.** Page 11 finds it, page 12 lets one circle "lb" and go on | could happen to all three | 1.2 reads 2.6, with the push 3.4: "none". Whoever types the 2 litres into the chat is saved, by hand nobody is | "4.4? Change to kg." |
+| **The student pulls before the helper turns** | could happen | the scale keeps the peak, up to a locked pull | "Both start on one." |
+| **The helper leans or pushes without noticing** | happened to the new helper, twice | 0.3 to 1 kg too low, towards a false "possible" | "Felt a push? Say so, again." |
+| **A helper who was not at the practice** | all of the third play | the push on the page is another person's | "New helper: push 0.7 and guess", it stands only on page 11 |
+| **Face over the sticks, hands at "Stop"** stand only on the adult's sheet | happened to the new helper | a stick in the face | "Helper: face away from the sticks. Stop: hands off." |
+| Tape instead of pins: page 12 speaks only of pins | the toy truck | one wheel stays locked, T too high | "Tape: count four open." |
+
+Two came to 2.0 kg, "possible", the third could not finish the sum without a push. Everything ended between 9:40 and 9:45. Fine: the push table, the stop numbers, lb on page 11, the time.

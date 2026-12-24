@@ -121,11 +121,11 @@ def test_every_empty_table_is_known_and_empty(tmp_path):
 def test_the_paper_tables(tmp_path):
     y = ["yes"]; n = ["no"]
     d = lambda *l: look(tmp_path, fill("drops", **{c: y * a + n * b for c, (a, b) in zip(("dropped", "set_by_hand", "by_hand_coins"), l)})); yes = "Yes: the big scoop may be printed"
-    assert yes in d((8, 2)) and "8 of 8 so far, that is enough. Yes" in d((8, 0)) and "Not decided: dropped, 7 bitten, 0 misses. Go on" in d((7, 0)) and "8 bitten, 2 misses" not in d((8, 2)) and "3 misses, 8 of 10 cannot be reached. Now line B, laid down by hand" in d((6, 3))
-    assert "Not decided: laid down by hand, 7 bitten, 2 misses" in d((0, 3), (7, 2)) and yes in d((0, 3), (8, 1)) and "Now line C" in d((7, 3), (7, 3)) and "8 of 9 so far, that is enough. A weak yes" in d((7, 3), (0, 3), (8, 1)) and "No: do not print the big scoop. Also with coins 3 misses" in d((0, 3), (0, 3), (5, 3))
-    assert "Now line C" in look(tmp_path, "drop,dropped,set_by_hand,note\n" + "1,no,no,\n" * 3)                    # the older table with two lines
+    assert yes in d((0, 0), (8, 2)) and "8 of 8 so far, that is enough. Yes" in d((0, 0), (8, 0)) and "Not decided: laid down by hand, 7 bitten, 0 misses. Go on" in d((0, 0), (7, 0)) and "No: do not print the big scoop. Laid down by hand 3 misses, 8 of 10 cannot be reached" in d((0, 0), (6, 3))
+    assert "Not decided: line B is missing, laid down by hand" in d((8, 2)) and yes in d((0, 3), (8, 1)) and "No: do not print" in d((8, 0), (7, 3), (8, 1))          # A and C never decide
+    assert "No: do not print" in look(tmp_path, "drop,dropped,set_by_hand,note\n" + "1,no,no,\n" * 3)                    # the older table with two lines
     e = lambda a="", b="", c="": look(tmp_path, fill("drops", dropped=list(a), set_by_hand=list(b), by_hand_coins=list(c)))
-    assert yes in e("YNYYNYYYYY") and yes in e("NNYN", "YYYYNYYYY") and "A weak yes" in e("NNN", "NYNN", "YYYYYYYY") and "No: do not print" in e("NNN", "NYNN", "NNYN") and "5 bitten, 2 misses" in e("YNYYNYY") and "line B, laid down by hand" in e("NNYN") and "line B, laid down by hand, try 1. Go on until 8 Y or 3 N" in e("NNYN")
+    assert yes in e("", "YNYYNYYYYY") and yes in e("NNYN", "YYYYNYYYY") and "No: do not print" in e("NNN", "NYNN", "YYYYYYYY") and "5 bitten, 2 misses" in e("", "YNYYNYY") and "line B, laid down by hand, try 1. Go on until 8 Y or 3 N" in e("NNYN") and "The others are for fun" in e("NNYN")
     m = lambda t, ma=96: look(tmp_path, fill("motor", past_level=["yes", "yes yes yes", t, "yes no no", "no"], ma=[24, 71, ma, 161, ""]))
     assert "GO. The stop number is 96 mA" in m("yes yes yes") and "GO. The stop" in m("yes yes no yes yes yes") and "Not decided" in m("yes no yes yes yes") and "STOP. Try the other" in m("yes no no") and "STOP. Try the other" in m("yes yes no yes no yes") and "there is no stop number" in m("yes yes yes", "")
     assert "8 of 8 rounds" in look(tmp_path, fill("salt", blocked=[340, 372, 325, 350, 310, 330, 365, 298], turning=[165, 180, 142, 160, 155, 171, 188, 149]))
@@ -291,7 +291,7 @@ def test_the_evening_of_the_first_tests(tmp_path):
     t = look(tmp_path, d([34, 28, 31, 6, 4, 5, 58, 60, 55, 24, 27, 22, 40, 44, 38, 61, 61, 61, 30, 33, 29], ["yes"] * 3 + ["no"] * 3 + ["yes"] * 15))
     g = re.search(r"10 FLAT WITH (\d+) g", open(REAL + "/docs/next_version/drill_bite/BITE_TEST.md").read())[1]; assert set(re.findall(r"ten flat with only (\d+) g", t)) == {g} and "ten flat, 150 g" not in t and "TONIGHT" in t        # the sheet, the older program and this one say the same push and "That is enough for today" in t
     assert "Your own guess on the page: 2 of 3 go in at 150 g. Past 2 cm it was 3 of 3." in t and "written down no guess" not in t and "we said 9 (4 to 61) mm, you measured 31" in t
-    t = look(tmp_path, fill("drops", dropped=list("YNYYYYNYYY"))); assert "10 tries" in t and "Nothing to print today" in t and "TONIGHT" in t
+    t = look(tmp_path, fill("drops", set_by_hand=list("YNYYYYNYYY"))); assert "10 tries" in t and "Nothing to print today" in t and "TONIGHT" in t
     t = look(tmp_path, fill("drops", dropped=list("NNYN"), set_by_hand=list("NYNN"), by_hand_coins=list("YNNN"))); assert "Next: Do not print the big scoop." in t
 def test_a_guessed_push_is_not_a_measured_one(tmp_path):
     t = look(tmp_path, beach(helper_push_kg="0.7 guess")); assert "GUESSED, not measured" in t and "The helper's push was not measured" in t
@@ -461,8 +461,8 @@ def test_the_sand_evenings_typed_on_the_phone_page(tmp_path):
     (a, b), r = play("void_one", "void_two"); assert "5.3 kg (wheels locked), 1.8 kg" in a and b.startswith("Sand morning 2, the scoop: 10 pulls in 5 rounds") and "stays in the race" in b
     h = open(r + "/docs/report/measured/LOGBOOK_FACTS.html").read(); assert "cart, 2 January 2027<" in h and "scoop, 9 January 2027<" in h and "fell over" in h                                # the first morning keeps its own day
 def test_the_ten_drops_go_on_another_evening(root, tmp_path):
-    f = lambda a, b="": fill("drops", dropped=[*a, *[""] * (10 - len(a))], set_by_hand=[*b, *[""] * (10 - len(b))]); G = lambda t, *k: go(root, give(tmp_path, "d.csv", t), "--day", "2026-12-27", *k)
-    c, o = G(f("nyn")); assert c == 0 and "Next: line A, dropped, try 4. Go on until 8 Y or 3 N" in o; c, o = G(f("nynn")); assert c == 0 and "line B, laid down by hand, try 1" in o; c, o = G(f("nynn", "yyyyyyyy")); assert c == 0 and "that is enough. Yes" in o
+    f = lambda b, a="": fill("drops", dropped=[*a, *[""] * (10 - len(a))], set_by_hand=[*b, *[""] * (10 - len(b))]); G = lambda t, *k: go(root, give(tmp_path, "d.csv", t), "--day", "2026-12-27", *k)
+    c, o = G(f("", "nynn")); assert c == 0 and "line B, laid down by hand, try 1" in o; c, o = G(f("nyn", "nynn")); assert c == 0 and "Next: line B, laid down by hand, try 4. Go on until 8 Y or 3 N" in o; c, o = G(f("nynyyyyyyy", "nynn")); assert c == 0 and "8 of 10. Yes" in o
     c, o = G(f("yynn", "yyyyyyyy")); assert c and "with other numbers" in o
 def test_the_strip_is_read_against_the_slip_numbers(root, tmp_path):
     """no sum finds two swapped slips, two people do: kilos by slip number, as on the strip, no piece named"""
@@ -519,3 +519,9 @@ def test_the_empty_tables_go_as_the_boxes_go(tmp_path):
     boxes = [(W[a], int(b), int(c)) for a, b, c in re.findall(r"(THICK|LONG|MIDDLE)\s+no\. (\d+)/(\d+)", P[7])]; assert len(boxes) == 18
     for name, k, more in (("garden", 1, 0), ("garden_two", 2, 6)): T_ = [l.split(",") for l in X.EMPTY[name].splitlines() if l.startswith("settled")]; assert [(c[2], int(c[6][4:])) for c in T_] == [(b[0], b[k]) for b in sorted(boxes, key=lambda b: b[1])] and [int(c[1]) for c in T_] == [r + more for r in range(1, 7) for _ in range(3)]
     m = re.search(r"^\s*pull\s+L\s+((?:T\s+){6})L\s*$", P[11], re.M); o = ["L", *m[1].split(), "L"]; assert re.search(r"at the end\s+S\s", P[11]); T_ = [l.split(",")[2][5].upper() for l in X.EMPTY["sand"].splitlines() if l.startswith("dry sand")]; assert T_ == o and len(T_) == 8
+def test_the_state_for_a_new_chat(root, tmp_path):
+    """--state says nothing is measured, then the drill and its plan, never writes, and the page for a new chat stays short and without a person"""
+    before = own(root); s = X.state(root, "2026-12-27"); assert "- Nothing. No result file" in s and "drill again" in s.split("- today: ")[1].split("\n")[0] and "2027-01-15 at 09:00" in s and own(root) == before
+    assert go(root, give(tmp_path, *I.one("drill", "yes", mark="")))[0] == 0; s = X.state(root, "2027-01-16"); assert "- Nothing" not in s and "The drill by hand" in s and "Plan YES" in s and s.count("(over)") == 3
+    t = open(REAL + "/docs/build/NEW_CHAT.md", encoding="utf-8").read(); assert len(t) < 9000 and "- 24 Dec 2026: " in s and "@" not in t and not re.search(r"\bHarry\b", t) and "docs/build/NEW_CHAT.md" in open(REAL + "/CLAUDE.md").read()
+    for f in re.findall(r"`((?:docs|scripts)/[^` ]+)`", t): assert os.path.exists(REAL + "/" + f), f

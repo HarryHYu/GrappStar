@@ -43,7 +43,7 @@ def rows():
     """name, page, minutes, decision, what we do today, changes of 100, kind, before 15 January?"""
     r = []; add = lambda *x: r.append(x); M = lambda **o: machine(**o)[0]
     k = 1 + O["needs ten"].mean(); add("Small red screw, first hour and ten more", "sheet Small_screw", 60 * k, "a machine, or none", "none", M(screw=SCREW), "C")
-    add("Sand morning 1: TURNED and LOCKED", "11, 12", 330, "a machine, or none", "none", M(cart=CART), "C")
+    add("Sand morning 1: six TURNED, two LOCKED", "11, 12", 285, "a machine, or none", "none", M(cart=CART), "C")
     add("Sand morning 2: big scoop", "sand sheet", 240, "a machine, or none", "none", M(scoop=SCOOP), "C")
     add("Drill, page 4, first visit", "4, 5", 90, "door YES, HALF or NO", "HALF", pc(~HALF), "C")
     add("Drill, page 6, door YES or NO", "6", 60, "stay at the door, or go to HALF", "stay", pc(again[~HALF]), "C")

@@ -3,7 +3,7 @@ CALCULATED on the drawings; nothing printed.   kedge/.venv/bin/python kedge/roun
 import os, sys, json, itertools, numpy as np, trimesh, manifold3d as m3
 from multiprocessing import Pool
 H = os.path.dirname(os.path.abspath(__file__)); K = os.path.dirname(H); sys.path.insert(0, K); os.chdir(K)
-from round11 import shapes as S
+from round11 import shapes as S, marks as MK
 NEW = len(sys.argv) > 1 and sys.argv[1].startswith("out") and sys.argv[1] != "out37"           # "out39": the same checks against the new dart itself, nothing written but the report
 O9 = K + "/" + (sys.argv[1] if NEW else "out37"); OUT = O9 + "/key" if NEW else H + "/small"
 def tm(s, n):
@@ -43,7 +43,7 @@ if __name__ == "__main__":
     cover = back(part("tail_plate") - mf(tm(S.cover_cut(155, 161), "c")) - m3.Manifold.batch_boolean([mf(tm(s, "t")) for s in S.test_mark(float(part("tail_plate").bounding_box()[3])).solids()], m3.OpType.Add)); cover.export(OUT + "/_cover_dart.stl")
     P = dict(battery_box=tm(bxs, "b"), soft_bridge=tm(S.bridge(xf), "br"), soft_ring=tm(S.disc(q["tip"] - S.BTN), "d"), camera_dummy=tm(S.lens_dummy(), "du"), spring_collar=tm(S.collar(q["xs"]), "co"), on_key=key, tail_cover=cover)
     # a printed cell for all tries: no bare battery near a meter or a probe. Stands on its flat end, both edges a little bevelled; 36.87 long over the button like the real one
-    lat = [(0, 0), (8.9, 0), (9.3, .4), (9.3, 35.75), (8.9, 36.15), (3, 36.15), (3, 36.87), (0, 36.87)]; P["dummy_cell"] = back(m3.Manifold.revolve(m3.CrossSection([lat]), 128))
+    lat = [(0, 0), (8.9, 0), (9.3, .4), (9.3, 35.75), (8.9, 36.15), (3, 36.15), (3, 36.87), (0, 36.87)]; P["dummy_cell"] = back(MK.dummy(m3.Manifold.revolve(m3.CrossSection([lat]), 128)))
     for n, m in P.items(): assert m.is_watertight and m.body_count == 1, (n, m.is_watertight, m.body_count)
     # ---- in the box: cell, washer, plate, bridge as squeezed, spring
     cell = m3.Manifold.cylinder(36.15, 9.33, 9.33, 96).rotate((0, 90, 0)).translate((q["xs"], 0, S.ZC)) + m3.Manifold.cylinder(.72, 3, 3, 64).rotate((0, 90, 0)).translate((q["xs"] + 36.15, 0, S.ZC))

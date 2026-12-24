@@ -15,8 +15,18 @@ load = lambda n: trimesh.load(f"{PK}/coupon/coupon_{n}.stl" if n in TOOLS else f
 ROWS = json.load(open("one_plate37.json"))
 BED, EDGE, FREE = 256.0, 6.0, (30.0, 30.0)
 MS, box = {}, {}
+def plastic(n, m):
+    """the plastic test build's own tail cover says TEST (round 11): it has the slot of the real one"""
+    if n != "tail_plate" or os.path.basename(os.path.abspath(PK)) != "pack_v39": return m
+    from round11 import marks as MK
+    import manifold3d as m3, numpy as np
+    c = (m.bounds[0] + m.bounds[1]) / 2; z = float(m.bounds[1][2]); q = m3.Manifold(m3.Mesh(np.asarray(m.vertices, np.float32), np.asarray(m.faces, np.uint32)))
+    # the same place as on the small plate: as it lies on the bed, its outer face up, the dart's up looks to -x
+    s = MK.prism(MK.word("TEST", 6.0, 1.1), z - MK.DEEP, z + 1).rotate([0, 0, 90]).translate([float(m.bounds[0][0]) + 14.75, float(c[1]), 0.0]); o = q - s
+    assert abs(q.volume() - o.volume() - MK.word("TEST", 6.0, 1.1).area * MK.DEEP) < 1.0, (q.volume() - o.volume(), "TEST does not lie whole on the cover")
+    o = o.to_mesh(); return trimesh.Trimesh(np.asarray(o.vert_properties)[:, :3], np.asarray(o.tri_verts))
 for n, x, y in ROWS:
-    m = load(n); m.apply_translation([x - m.bounds[0][0], y - m.bounds[0][1], -m.bounds[0][2]]); MS[n] = m
+    m = plastic(n, load(n)); m.apply_translation([x - m.bounds[0][0], y - m.bounds[0][1], -m.bounds[0][2]]); MS[n] = m
     b = BRIM.get(n, 0); box[n] = (x - b, y - b, x + m.extents[0] + b, y + m.extents[1] + b)
 bad = []
 for n, q in box.items():

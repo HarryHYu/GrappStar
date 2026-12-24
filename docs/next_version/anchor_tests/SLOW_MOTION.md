@@ -80,7 +80,7 @@
 | 20 places marked, but practice, 18 pulls and one round again need 22 | "Marks 30 places with twigs: 5 rows of 6" |
 | "Works backwards", but the puller would stand on fresh ground | "Board and puller stay outside, at the near edge. Walks round the field, never through it." |
 | Cord 2 m in one picture, 1 m in the other | 2 m in both |
-| "One foot forward", but the scale lies on the ground | "One knee down beside the board, not behind it." |
+| "One foot forward", but the scale lies on the ground | "One knee down beside the board, never behind it, head not over the cord." |
 | The scale that switches itself off: nowhere | "The scale is on and shows 0.0." and its own line under "When something goes wrong" |
 | Dirty hands and phones: nowhere | "The student has the soil hands. The helper has the clean hands." |
 | One phone, one person, too late: nowhere | three lines under "When something goes wrong" |
@@ -97,7 +97,7 @@
 | Envelope 1 | It holds no garden sheet, but the evening list begins some days before | On the cover: "Garden test soon? Read the sheet Garden day step by step in envelope 2 two days before." |
 | Envelope 2, cover | Says nowhere how the garden page gets on the phone. The sheets only name a file in a folder | "The page for your garden numbers: open this link on the phone: ..." |
 | Phone page for the small tests | Says the garden has "its own page", without a link | a link to that page |
-| Safety card, "During", 2 | "Scale in a gloved hand beside your body ... One foot back". In the garden the scale slides on a board on the ground | "Garden: the scale lies on the board, one knee down beside it, never behind it." |
+| Safety card, "During", 2 | "Scale in a gloved hand beside your body ... One foot back". In the garden the scale slides on a board on the ground | "Garden: the scale lies on the board, one knee down beside it, never behind it." (judged and taken over by the safety team) |
 | Filming plan 2, garden shot | "one plate, about 5.7 hours" | "file 01a twice, 2.9 hours each" |
 | Calendar | Not looked at here, only its place is named. The day needs an evening before (1.5 h) and an evening after (45 min, third person) | "Evening before: page 1 of the garden day, 1.5 hours. Evening after: read the films, 45 minutes, a third person." |
 

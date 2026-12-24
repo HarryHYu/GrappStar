@@ -28,7 +28,7 @@ Two versions. **Do the short one, on two mornings. The long one is for another d
 
 **First the small one: `../scoop_edge/small_scoop_sharp_PLA.3mf`, 42 minutes. Ten drops from 30 cm into salt or dry sand, [one page](../which_way/DOES_IT_DIG_IN.pdf). 8 of 10 bite, or as that page says: then the big one.**
 
-**The big one:** `../scoop_edge/middle_scoop_sharp_PLA.3mf`, 4.4 hours, **118 g**, about 140 g with coins. Its edge should come out thin enough, about 0.32 mm: no filing, only knock off the blobs, five light strokes on each side. Check: about as thick as [three sheets of paper](../scoop_edge/EDGE.md). Do not make the middle rib thinner: it carries the nose. (Changed on 24 December: before, this was the file `middle_scoop_PLA.3mf`, and you had to file.) Tape on 10 g of coins near the nose and 5 g on each side of the line end. **Does Bambu Studio say about 71 g? Then it is the old file. Do not print it:** its arm breaks when the cord pulls from the side (calculated by its team). The strong one is the file in that folder now. The `quick_scoop` (27 g) is only for the question how a scoop lands, not for this.
+**The big one:** `../scoop_edge/middle_scoop_sharp_PLA.3mf`, 4.4 hours, **118 g**, about 140 g with coins. Its edge should come out thin enough, about 0.32 mm: only pull off loose threads and blobs with scissors or tweezers. No filing, no sandpaper, no finger along the edge. Check: about as thick as [three sheets of paper](../scoop_edge/EDGE.md). Do not make the middle rib thinner: it carries the nose. (Changed on 24 December: before, this was the file `middle_scoop_PLA.3mf`, and you had to file.) Tape on 10 g of coins near the nose and 5 g on each side of the line end. **Does Bambu Studio say about 71 g? Then it is the old file. Do not print it:** its arm breaks when the cord pulls from the side (calculated by its team). The strong one is the file in that folder now. The `quick_scoop` (27 g) is only for the question how a scoop lands, not for this.
 
 **The cart comes from the house:**
 
@@ -130,7 +130,7 @@ Two versions. **Do the short one, on two mornings. The long one is for another d
 | `../scoop_edge/middle_scoop_sharp_PLA.3mf`, the one scoop, the same as on page one | as it is, no supports | 4.4 h, 118 g |
 | `stl/sand_day_plate.stl`: two cart sides and the flat plough | PLA, 0.28 mm layers, 3 walls, 10 % grid, brim 3 mm, no supports. Do not turn it | about 3.3 h, 142 g |
 
-Times are from slicing programs. The second is scaled from another program, at worst 4.4 h. Knock the blobs off the scoop's front edges. Tape on 10 g of coins near the nose and 5 g on each side of the line end.
+Times are from slicing programs. The second is scaled from another program, at worst 4.4 h. Pull threads and blobs off the scoop's front edges, no filing. Tape on 10 g of coins near the nose and 5 g on each side of the line end.
 
 **The cart:** lay a board or a flat box (about 25 x 30 cm) on the two sides, 20 cm apart. Tie cord through the three holes in each beam and round the board, tight. The wheels are fixed on purpose: a stuck rover with its motors off does not roll. ![The cart](img/cart.png)
 

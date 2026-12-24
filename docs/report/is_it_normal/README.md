@@ -15,7 +15,7 @@ After two garden mornings there are about 36 pulls. This folder shows them besid
 | outliers.py, make_block.py | the sums and the page of the block pull |
 | collect.py | how the table was put together. Its three hand read tables are not kept here |
 
-**After a test:** `python3 scripts/after_a_test.py FILE`. It draws the picture into the folder of the measured facts: only after 12 whole rounds (before that no picture, whoever looks early is fooled by luck), with the middle pull of each piece. The page to print with your pulls: `python3 docs/report/is_it_normal/make_page.py`, only after round 12. Invented numbers get a red stamp and never replace the real files.
+**After a test:** `python3 scripts/after_a_test.py FILE`. It draws the picture into the folder of the measured facts: only after 12 rounds, at least 8 of them whole (before that no picture, whoever looks early is fooled by luck), with the middle pull of each piece. The page to print with your pulls: `python3 docs/report/is_it_normal/make_page.py`, only after round 12. Invented numbers get a red stamp and never replace the real files.
 
 ![Where would our numbers land?](where_numbers_land.png)
 

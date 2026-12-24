@@ -4,7 +4,7 @@ One guide from parts to first mission: print, wire, flash, calibrate, test. Ever
 wiring step starts with the battery unplugged.
 
 
-Built 2026-12-24 14:11 Sydney time from commit `dd49e7d2`.
+Built 2026-12-24 14:14 Sydney time from commit `68d1dc7f`.
 
 
 How to use it: read section 1 and 2 first, then work through the "Order of work" list in section 1. Where a section
@@ -18,20 +18,6 @@ guide after any change, from the repo folder: `kedge/.venv/bin/python docs/build
 ## Start here
 
 **Today: open the folder [`docs/student`](../student), in it envelope 1, and read sheet 2, [`TODAY`](TODAY.pdf). All sheets you need lie in that folder. This page is for looking things up.**
-
-**Get the files, one line.** On the Mac, in the Terminal (about 280 MB, 2 minutes on a line of 20 Mbit per second):
-
-```
-curl -fsSL https://raw.githubusercontent.com/HarryHYu/GrappStar/dart-v1/scripts/get.sh | bash -s mac
-```
-
-On the Jetson, in its Terminal (about 10 MB):
-
-```
-wget -nv -O- https://raw.githubusercontent.com/HarryHYu/GrappStar/dart-v1/scripts/get.sh | bash -s jetson
-```
-
-Wait for the word DONE. The files are then in the folder `GrappStar` in your home folder. **The internet broke, or you closed the window? Type the same line again**, it goes on where it stopped. **Newest files later? The same line again.** It overwrites nothing that you changed.
 
 **Which plate may be printed?**
 
@@ -216,8 +202,8 @@ With fewer springs: about 3.5 m with two and 1.7 m with one. On the floor it fli
 
 `docs/build/START_HERE.pdf` is the shorter version of this list: what to print now, what must wait. When the two differ, it is right. Dart and base do not wait for each other before step 9.
 
-0. Get the files onto the Mac, in the Terminal. The same line again after a break, and for newer files:
-   `curl -fsSL https://raw.githubusercontent.com/HarryHYu/GrappStar/dart-v1/scripts/get.sh | bash -s mac`
+0. Get the files onto the Mac (Terminal; if macOS asks to install the command line developer tools for `git`, say Install and run the command again):
+   `cd ~ && GIT_LFS_SKIP_SMUDGE=1 git clone -b dart-v1 https://github.com/HarryHYu/GrappStar.git` (skips the 145 MB photo PDF). `git pull` updates it.
 1. The measuring card (base stage 0) and the base's fit test (stage 1). The dart's fit test only if parts of the plastic dart did not fit. Send the answers and the photos.
 2. Flash both boards on USB, no battery (section 8).
 3. Dart: print, wire and build it by its run sheet (sections 6 and 7), then its bench test (section 11).
@@ -1320,8 +1306,8 @@ This sheet is the pin map and the checks. The soldering itself, joint by joint w
 through the dart, number 16 is the diode's own lead at the XIAO. The wire numbers below are its numbers. All are fitted on the first build; only the
 camera's three (20 to 22) may stay out.
 
-**Which body?** Look at the round tail cover from behind, belly down. **No slot** right of the narrow socket: the PLASTIC TEST BODY. It gets the two small motors only and
-**never a battery cell** (`docs/build/ELECTRONICS_BUILD.md` 4.0 A). **A slot** there: the NEW BODY (round 11). This sheet is for it, with the changes in ELECTRONICS_BUILD 4.12.
+**Which body?** Only the **strong black body** (file `round11_strong_black_parts_PPA-CF`) is the NEW BODY (round 11). Any other plastic is the PLASTIC TEST BODY, also with a slot in its tail cover (the small plate has such a cover). It gets the two small motors only and
+**never a battery cell** (`docs/build/ELECTRONICS_BUILD.md` 4.0 A). This sheet is for it, with the changes in ELECTRONICS_BUILD 4.12.
 For the new body: wire 1 is 40 mm and wire 3 is 65 mm long. The rear plate lies on a soft bridge and must be free to move 1 mm, so wire 3 gets a loose bow and
 solder on its first 3 mm only. A soft ring lies over each cell's rim, on top of the Kapton. A soft collar sits over the battery spring. The ON plug sits in the key with the crossbar.
 
@@ -2528,12 +2514,15 @@ Two things learned in August that this kit works around:
 On the Jetson:
 
 ```bash
-wget -nv -O- https://raw.githubusercontent.com/HarryHYu/GrappStar/dart-v1/scripts/get.sh | bash -s jetson
-cd ~/GrappStar/jetson
+cd ~
+GIT_LFS_SKIP_SMUDGE=1 git clone <address of this project> GrappStar
+cd GrappStar
+git checkout dart-v1
+cd jetson
 ```
 
-- The first line gets only what the Jetson needs, about 10 MB (the whole project is more than 6 GB). Wait for the word DONE.
-- After a break: the same line again, it goes on where it stopped. To update later: the same line again.
+- `GIT_LFS_SKIP_SMUDGE=1` skips the big caliper photo PDF (145 MB). The Jetson does not need it.
+- To update later: `cd ~/GrappStar && git pull`.
 
 ### 9.2 Install
 

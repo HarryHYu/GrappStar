@@ -33,7 +33,8 @@ A line round an upright stick, turned with a second stick (a Spanish windlass), 
 - **BOOK_1:** pages 4, 5 and 7 have new pictures and words.
 
 **What you should know:**
-- **On the launcher's extension the tongue stays bent** (0.95 mm, 27 MPa), because the extension has no groove. It will get a little tired there. The screw holds the crank on, as before. A groove in the extension would cure it: your decision, it is not a part of the hand winch.
+- **On the launcher's extension the tongue stays bent** (0.95 mm, 27 MPa), because the extension has no groove. It will get a little tired there. The screw holds the crank on, as before.
+  **A groove in the extension was asked for and is not done, because it is worse than the fault.** On the winch the crank carries 1.2 N m, on the launcher with three springs 4.0 N m (36 N at the handle). CALCULATED, twist across the layers, 15 MPa: six sides as today factor 2.1; groove all round 1.3; pockets in two flats 1.3; one pocket 1.4, all before the sharp edge is counted. If the extension breaks, the springs are drawn and fall back onto the backstop. A tired tongue only means printing a new crank. Repair: BOOK_1 says "crank off when you put it away".
 - **The tongue is the one new thing that can break,** if somebody bends its end by force. Then the screw still holds the crank.
 - The model outputs in `base/out/d51` (assembly page, STEP files, audit) still show the old winch: `run_all.sh d51` has to run on the other machine.
 - **The short crank of `winch_rescue`** has no tongue, and its drawing stands 2 mm too far in for the shaft's holes. Its team knows.

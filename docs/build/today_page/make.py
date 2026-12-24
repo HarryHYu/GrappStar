@@ -69,11 +69,19 @@ def shapes(f):
     z = zipfile.ZipFile(f); return sum((re.findall(r"<vertex ", z.read(n).decode()) for n in z.namelist() if n.endswith(".model")), [])
 def dart_prints():
     """the dart team's folder print_now holds nothing that the print list does not know"""
-    known = {"round11_key_PLA.3mf", "round11_soft_parts_TPU.3mf", "round11_try_today_hard_pieces_PLA.3mf", "round11_try_today_soft_pieces_TPU.3mf"}          # key and soft parts are inside prints 6, 7 and 8
+    known = {"round11_dummy_cell_alone_PLA.3mf", "round11_key_PLA.3mf", "round11_soft_parts_TPU.3mf", "round11_try_today_hard_pieces_PLA.3mf", "round11_try_today_soft_pieces_TPU.3mf"}          # key and soft parts are inside prints 6, 7 and 8
     new = {os.path.basename(f) for f in glob.glob(f"{R}/{NOW}/*.3mf")} - known; need(not new, f"new in {NOW}, not on the page yet: {sorted(new)}")
     P = {re.sub(r"^\d+[ab]?_|\.3mf$", "", p["file"]): p["file"] for p in json.load(open(f"{R}/{FP}print_these_next/list.json"))["plates"]}
+    old = []
     for a, b in (("small_dart_plate_hard", "round11_try_today_hard_pieces_PLA"), ("small_dart_plate_soft", "round11_try_today_soft_pieces_TPU")):
-        need(len(shapes(f"{R}/{FP}print_these_next/{P[a]}")) == len(shapes(f"{R}/{NOW}/{b}.3mf")), f"{b} has other pieces than the print list")
+        if len(shapes(f"{R}/{FP}print_these_next/{P[a]}")) != len(shapes(f"{R}/{NOW}/{b}.3mf")): old.append(a)
+    return old          # these files of the print list have other pieces than the dart team's newest: the page says so
+
+def newest(p):
+    """the dart team's newer file in place of the one in the print list, with the minutes and grams of its own sheet"""
+    k = ("PLA", "hard_pieces_PLA") if "hard" in p["id"] else ("TPU", "soft_pieces_TPU"); t = " ".join(subprocess.run(["pdftotext", "-raw", f"{R}/{os.path.dirname(NOW)}/TRY_TODAY_small_plate.pdf", "-"], capture_output=True, text=True, check=True).stdout.split())
+    m = re.search(rf"\({k[0]}, (?:about )?(\d+) minutes, (\d+) g\)", t); need(m, "TRY_TODAY_small_plate.pdf: no time for " + k[1])
+    return dict(path=f"{NOW}/round11_try_today_{k[1]}.3mf", file=f"round11_try_today_{k[1]}.3mf", min=int(m[1]), g=int(m[2]), newer=1)
 
 def help_():
     import tree_g as t; N = t.N; F = {f[1] for f in t.FAULTS}; red = {n["go"]: i for i, n in N.items() if n["k"] == "s"}; menu = {x["go"]: i for i, n in N.items() if n["k"] == "m" for x in n["items"]}; o, q, E = {}, [], []
@@ -93,10 +101,10 @@ def build_page(pictures=True):
     keep = pic, shrink
     if not pictures: pic = lambda f, size=0: used.setdefault(f, hashlib.sha256(open(f"{R}/{f}", "rb").read()).hexdigest()[:16]) and ["", 1, 1]; shrink = lambda *a, **k: ["", 1, 1]
     try:
-        check([facts.DRILL, *facts.DOORS, *facts.TASKS, *facts.NOT_YET, dict(t="outside", src=facts.OUTSIDE)]); dart_prints()
+        check([facts.DRILL, *facts.DOORS, *facts.TASKS, *facts.NOT_YET, dict(t="outside", src=facts.OUTSIDE)]); old = dart_prints()
         D = json.load(open(H + "/dates.json"))["dates"]; film = open(f"{R}/docs/report/FILMING_PLAN_2.md", encoding="utf-8").read()
         for d in D: need(not d["paper"] or d["paper"] in film, f"FILMING_PLAN_2.md does not say: {d['paper']}")
-        P = prints(); ids = {p["id"] for p in P}; X = []
+        P = prints(); [p.update(newest(p)) for p in P if p["id"] in old]; ids = {p["id"] for p in P}; X = []
         for x in [facts.DRILL, *facts.TASKS]:
             y = {k: v for k, v in x.items() if k not in ("src", "sheet", "sheet2", "pic")}
             y["needs"] = [n if n[0] == "t" else "p:" + next((i for i in ids if n[2:] in i), "") for n in x.get("needs", [])]; need("p:" not in y["needs"], f"{x['t']}: its print is gone")

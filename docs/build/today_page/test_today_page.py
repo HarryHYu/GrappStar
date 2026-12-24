@@ -31,3 +31,6 @@ def test_a_changed_paper_is_noticed(monkeypatch):
 def test_a_new_dart_print_is_noticed(monkeypatch):
     real = make.glob.glob; monkeypatch.setattr(make.glob, "glob", lambda p: real(p) + (["x/new_piece.3mf"] if "print_now" in p else []))
     with pytest.raises(SystemExit, match="new_piece"): make.dart_prints()
+def test_a_print_with_new_pieces_takes_the_newer_file():
+    P = {p["id"]: p for p in D["prints"]}; old = make.dart_prints()
+    for k in ("small_dart_plate_hard", "small_dart_plate_soft"): assert bool(P[k].get("newer")) == (k in old) and os.path.exists(f"{make.R}/{P[k]['path']}")

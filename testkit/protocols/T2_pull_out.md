@@ -23,7 +23,7 @@
 3. Plough or scoop: flat, point towards the scale. Plough arm always in the same hole (25, or your best one). It only skates? That counts too. **The scoop: same limit as the dart, never over 7 kg.**
 4. Rope to the scale, hook at the 40 cm mark, 4 m from the anchor. Cord from the scale round the stake, 2 m behind the scale. Pull from 3 m to the side.
 5. Rope just tight. Fold a flag of tape on it, a hand before the hook. Tape measure on the boxes beside the rope, **0 at the flag**. Film all three in one picture, from the side.
-6. **Dart: thin stick taped on its back, beside the leg, one end level with the tail. A peg 3 cm beside its tip. First 1.5 kg (dry sand 0.5), 2 seconds.** Tip more than 1 cm to the side: one drill alone. Stop, circle "broke", note "one drill".
+6. **Dart: thin stick taped on its back, beside the leg, one end level with the tail. A peg 3 cm beside its tip. First 1.5 kg (dry sand 0.5), 2 seconds, slack.** Look from the front, along the stick: tip more than 1 cm to the side, one drill alone. Stop, circle "broke", note "one drill".
 7. Pull slowly, half a kilo more each second, in sand only 0.1 kg. No jerks. It moves? Go on, 1 cm a second. Stop at 120 cm, at your limit, when it is out, or the dart's nose is up over 15 degrees.
 8. Press RELEASE. Does it come out by itself? Then a fresh spot, half a metre from every old track.
 9. **Main row:** 10 pulls with each anchor in each soil, same day. The page picks the next, or a hat.

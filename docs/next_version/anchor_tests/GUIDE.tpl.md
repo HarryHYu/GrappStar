@@ -10,20 +10,19 @@
 
 <img src="img/plate.png" width="215" align="right" style="float:right;margin:0 0 4pt 8pt" alt="The plate">
 
-- File: **GARDEN_PULL_TEST_plate_PLA.3mf**. One plate. Everything already stands the right way, do not turn it.
-- **Every setting is inside the file.** Drag it into Bambu Studio, choose **Open as project**, change nothing. Slice: it should say about **{{HSOLID}} hours and {{GSOLID}} g**.
+- **First: 01a_garden_first_three.3mf** (thick stick, long screw, middle stick), about **2.9 hours, 110 g**. It is all you need for both garden mornings. **Print it twice:** without spares one crack ends the day.
+- **Later: 01b_garden_other_six.3mf**, about **2.9 hours, 95 g**. All in one instead: GARDEN_PULL_TEST_plate_PLA.3mf (picture), it should say about **{{HSOLID}} hours and {{GSOLID}} g**.
+- **Every setting is inside.** Drag the file into Bambu Studio, choose **Open as project**, change nothing, turn nothing.
 - Inside are: plain PLA, 0.4 nozzle, layers **0.28 mm**, **4 walls**, 100 % full, **brim 5 mm**, **no supports**, textured plate (another plate? choose yours).
-- Full is stronger, so better (calculated). Faster: **15 % grid** for all pieces, that is **{{HOURS}} hours and {{GRAMS}} g**. The stop numbers stay the same. Never mix the two in one test.
-- **Print thick stick and long screw a second time.** Without spares one crack ends the day.
-- Cut off the brim, and the thin foot under the folded plough.
-- **Name and stop number stand in the end of each stick and screw** (MID = middle stick), on plate and ploughs only the number. There you **stop pulling**. Calculated, nobody has broken one yet.
+- Faster, but weaker: **15 % grid** for all nine pieces, that is **{{HOURS}} hours and {{GRAMS}} g**. The stop numbers stay the same. Never mix the two in one test.
+- Cut off the brim, and the thin foot under the folded plough. **Name and stop number stand in the end of each stick and screw** (MID = middle stick), on plate and ploughs only the number. There you **stop pulling**. All calculated.
 - **The dart's drill needs a nail inside:** 3 mm thick, 75 mm long. Turn the drill in with two fingers, then push the nail into the hole in the head. Without a nail stop at 1.5 kg.
 
 ## 2. You need
 
-Luggage scale, two phones (one films, one ticks), power bank. **Cord: your 1 mm line, or a cord of which 2 m get less than 2 cm longer at 5 kg. No nylon, no elastic**, they store a dangerous jump. How to make the loops: picture in GARDEN_DAY.pdf. A small towel to hang over the cord. Screwdriver up to 8 mm thick as a handle, hammer, block of wood, spade, old knife, ruler, board with a mark every centimetre, nail 3 x 75 mm, twigs to mark holes and lanes, tall jar, 2 litres of water and a bag, slips, cup, die, tape, pens, pencil, the form. Safety glasses, gloves, closed shoes, hat, drinking water.
+Luggage scale, two phones (one films, one ticks), power bank. **Cord: your 1 mm line, or a cord of which 2 m get less than 2 cm longer at 5 kg. No nylon, no elastic**, they store a dangerous jump. Loops: picture in GARDEN_DAY.pdf. Small towel for the cord. Screwdriver up to 8 mm thick as a handle, hammer, block of wood, spade, old knife, ruler, board with a mark every centimetre, nail 3 x 75 mm, 30 twigs, old cloth, tall jar, 2 litres of water and a bag, slips, cup, die, tape, pens, pencil, the form. Safety glasses, gloves, closed shoes, hat, drinking water.
 
-**Check the scale:** hang up 2 litres of water in a bag, it should show about 2.0 kg. Lift the bag a little: the number must fall. It stays? Switch the hold function off. Then lay the scale flat and set it to zero.
+**Check the scale:** hang up 2 litres of water in a bag, it should show about 2.0 kg. Lift the bag a little: the number must fall. It stays? Switch the hold function off. Then lay the scale flat and set it to zero. **It must show 0.0 before every pull,** most switch themselves off.
 
 ## 3. Which soil is it?
 
@@ -38,7 +37,7 @@ Luggage scale, two phones (one films, one ticks), power bank. **Cord: your 1 mm 
 
 **Jar test** (start first): fill a third of the jar with soil, add water to three quarters and a drop of washing-up liquid. Shake for 3 minutes, put it down. Mark the height after 1 minute (that is the sand) and after 2 days (that is all). Write both on the form.
 
-**Photos to take:** the whole place; the cut soil with a ruler; the jar; each piece in the ground before the pull; the hole after it, ruler beside it, for the first two rounds; anything that broke.
+**Photos:** the place; the cut soil with a ruler; the jar; each piece in the ground and its hole, ruler beside it, for the first two rounds; anything that broke.
 
 <div class="pb"></div>
 
@@ -58,13 +57,13 @@ Luggage scale, two phones (one films, one ticks), power bank. **Cord: your 1 mm 
 
 **The same speed every time.** Turn on a ticking clock app (60 ticks a minute). Slide the scale along the board, **one centimetre every two ticks**. For the ploughs one centimetre every tick. Never jerk.
 
-**Reading the number.** Film the scale and a slip with the number of the pull, **not the piece**: who reads the film sees no form and does not know which one it is. Before that one practice pull that does not count, with the piece in the picture. **Two numbers for every piece:** the highest one in the first 5 cm of way, and the highest one between 60 and 120 cm. A stick or screw has come out long before that: then the second number is 0. Take them from the film, the scale's hold function can lock too early.
+**Reading the number.** Film the scale, the ruler and a slip with the number of the pull, **not the piece**: who reads the film sees no form and does not know which one it is. Before that one practice pull that does not count, with the piece in the picture. **Two numbers for every piece:** the highest one in the first 5 cm of way, and the highest one between 60 and 120 cm. A stick or screw has come out long before that: then the second number is 0. Take them from the film, the scale's hold function can lock too early.
 
 ## 5. In which order, and how many
 
 - **One round = every piece of that list once**, all in the same corner of the garden, in an order drawn by lot, so drying soil or tired arms help no piece. Rounds 1 to 12 with a die: 1 = thick, long, middle; 2 = thick, middle, long; 3 = long, thick, middle; 4 = long, middle, thick; 5 = middle, thick, long; 6 = middle, long, thick. Later rounds: names on slips, from a cup. Always **fresh ground**, 40 cm from any hole and footprint.
 - **Rounds 1 to 12: thick stick, long screw, middle stick.** 36 pulls on two mornings: rounds 1 to 6 on day one, 7 to 12 on day two, about 1.5 hours of pulling each (a guess: 4 to 5 minutes a pull). **Never split a round.** Summer: done by 10. Step by step: GARDEN_DAY.pdf. Question: does the thread count, or only the core?
-- **In rounds 11 and 12 one pull more, "stick in screw hole":** turn the long screw into fresh ground and out again, press the thick stick into that hole, pull.
+- **In the last two rounds (11 and 12) one pull more, "stick in screw hole":** turn the long screw into fresh ground and out again, press the thick stick into that hole, pull.
 - Rounds 13 to 15, if you want them: thick stick and long screw **straight up**, cord through the hole in the head. The screw must win here. A **second form, "straight up" at the top**.
 - **A third day, rounds 16 to 25: long screw, wide screw, thin stick, dart's drill.** 40 pulls. Question: does the long screw hold more than the wide one? Same front, but 8 cm deep against 5.5. **Stop thin stick and drill both at 5 kg**, else the drill can only lose. Only two hours? Rounds 16 to 20, 20 pulls. Decide that before you start.
 - **Have a steel tent peg or a big nail at home (4 to 8 mm thick)?** Hammer it in 8 cm deep, upright, once in each of rounds 16 to 20. Cord right at the ground, **stop at 6 kg**, more can bend it. No peg? Leave it out.
@@ -76,7 +75,7 @@ Luggage scale, two phones (one films, one ticks), power bank. **Cord: your 1 mm 
 - **Before the day an adult gets the plans of cables and pipes (byda.com.au), asks whose ground it is and shows the place.** An adult is there for every pull above 5 kg.
 - **Glasses on, for everyone.** Towel over the middle of the cord. A piece or a cord that lets go flies along the line. Nobody stands or kneels in line with it: pull from the side of the board. Nobody leans over the piece.
 - Never wrap the cord round your hand. Hold the scale's handle, gloves on.
-- One foot forward, one back, nothing behind you. Pull with the arms, not your weight. Feet away from the spade. Fill all holes.
+- One knee down beside the board, never behind it, nothing behind you. Pull with the arms, not your weight. Feet away from the spade. Fill all holes.
 - **Stop the pull** at the number on the piece, when plastic cracks or turns white, or when the cord frays. Write "limit" or "broke". **After every pull wipe the piece and look 3 to 4 cm under the ring: a white line means do not use it again.** Rain or thunder: stop the day.
 
 <div class="pb"></div>

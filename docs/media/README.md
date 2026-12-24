@@ -53,13 +53,14 @@ The launcher changed a little while the pictures were being made. i_build_launch
 | j_gears.mp4 | The catch from close up. The near side plate, the motor and the winch are taken away and the near wall of the rail is cut open. The big gear pulls the toothed bar under the sled. One part of its front ring has no teeth: when that part comes round to the bar, nothing holds the sled any more and the springs pull it forward into the two soft bumpers | drawing about 2 times slower, without the pauses of the motor; the shot about 30 times slower |
 | k_glass.mp4 | The dart turns and its shell becomes clear like glass. Inside are the two batteries, the circuit boards with their wires and the four motors. Then the leg swings over, the arms go down and the drills make one turn. At the end the shell comes back. The first and the last picture fit together, so it can run in a circle | leg and arms faster than in reality, drills about as fast as when they drill |
 | m_glass_launcher.mp4 | The launcher turns and its plates, its rail and the gear stand become clear like glass. The motor turns the gears, the big gear pulls the sled back and lets it go, the dart flies off. Then the motor turns the other way: now the two gears of the sled stand still (a one-way bearing slips) and the winch pulls the line and the dart back in. At the end the plates come back. The first and the last picture nearly fit together (only the two drills jump by 20 degrees), so it can run in a circle | drawing much faster and without the pauses of the motor, the shot about 10 times slower, winding in much shorter: the drum turns about 5 times here, more often in reality; between the shot and the winding in there is a jump in time: the dart is left out for half a second and the line is only blended from flying to hanging. In about 30 pictures the line was cleaned or faded by hand, because the calculated line folded over itself and later swept past the camera. The springs, the gears and the times come from the calculation, slowed down |
+| o_scoop_cut.mp4 | The scoop in dry sand, cut open from the side. The line pulls it to the left; it tips, bites, digs itself in, pushes sand up in front of it and then stands still. At the end the sand that holds it glows a little. Text: "The harder the line pulls, the deeper the scoop digs. Simulated, dry sand only, not tested." | 7 seconds. The calculation has no real time: it only knows the way of the pull, 50 cm here |
 | cut60.mp4 | About one minute out of all films, with short lines of text and a card at the end that says what is calculated and not tested | as in each film |
 | cut15.mp4 | 15 seconds out of the films above, with the words "Designed and simulated. Nothing has been fired yet." at the end | as in each film |
 | loop_dart.mp4, loop_dart_small.mp4 | One full turn of the dart, made small for the top of a web page (1920 and 1080 wide). The end leads into the start | |
 | loop_shot.mp4, loop_shot_small.mp4 | The shot and the flight as a loop; the end fades into the start. Only there if it was made | as in b_shot and c_flight |
 | turn_dart.mp4, turn_launcher.mp4 | One full turn, for a loop | |
 
-The lists in `src/cut15.py`, `src/cut60.py` and `src/loop.py` are already those of the coming second cut, made of the films with a 2 and g_home3. The finished cut15, cut60 and loop_shot of 23 December, evening, are still the first cut, made of the films without a 2.
+The lists in `src/cut15.py` and `src/cut60.py` are already those of the next cut, made only of the films with a 2 and g_home3; in cut15 the landing comes in three short pieces. As long as a_draw2, d_righting2 or e_drills2 is not finished, both scripts stop without changing anything, and the finished cut15 and cut60 are still made with a_draw, d_righting and e_drills. `src/loop.py` too takes the films with a 2; the finished loop_shot of 23 December is still made of b_shot and c_flight.
 
 In the newer versions (names with a 2 or a 3) the line is orange and drawn thicker than it is, so that you can see it against the sky at any distance. The real line is 1 mm thick. The trees, the soil and the wheel tracks are made up.
 
@@ -77,12 +78,24 @@ In j_gears the front ring of the big gear and the toothed bar have a lamp of the
 
 The glass in k_glass is only a way to look inside: the real shell is black plastic with clear covers, the drills and the nose are orange plastic. Every part is in its place from the CAD files, the wires as in dart_cut.jpg. The dart floats in this film; in reality it never does.
 
+**o_scoop_cut: what is calculated and what is drawn.** Nothing of it has been tried in real sand.
+
+* The shape is the project's own file: `docs/next_version/one_scoop/scoop_cad.py`, middle size, about 140 g with its coins, the one that is laid down by hand and never thrown. The sand in front of its middle is taken away so that you can see inside; the scoop itself is whole. It would not stand out of the sand like that.
+* Depth, tilt and force against the way come from the pull calculation `docs/next_version/anchor_c/dragsim.py`, with the edge filed to 0.3 mm. Of the 100 dry sands in `one_scoop/predict.py` the film takes number 35, the middle one by its highest pull (61 N between 60 and 120 cm). In 8 of these 100 sands the scoop does not dig in. The film stops the pull at 50 N, after 50 cm of way; the nose is then about 8 cm deep.
+* **The project has two pull calculations and they do not agree.** For the first drawing of this scoop they gave 44 N and 77 N, for an older, flatter one they were 3 to 13 times apart (`ONE_SCOOP.md`, section 2). The other one draws a different path. So the film shows one possible way, not what will happen.
+* In the calculation the scoop does not stop by itself: from about 30 cm on it gets only a little deeper, and it stops because the pull is no longer raised.
+* The moving sand is a second, small calculation (`src/export_scoop.py`): dry sand in a flat slice, pushed by the blade along that path. Sand cannot run off to the sides in it, so its heap is too high; it is drawn 30 % lower. It is there for the picture and gives no numbers. The glow marks the sand in front of and above the blade that moves along with it in the last centimetre.
+* Made up: the layers and their colours, the size of the grains (about 1.3 mm), the ground behind the cut, how the line lies at the beginning. The line is drawn 2.6 times as thick as it is and in one straight piece.
+
+`src/export_scoop.py` writes `src/data/scoop_cut.npz` (about 20 minutes on four cores); the farm only reads that file.
+
 ## Sound
 
 The farm makes the films without sound. `src/sound.py` computes the sound and puts it into a finished film:
 
     kedge/.venv/bin/python docs/media/src/sound.py add b_shot      one film (add all: every film that is there)
     kedge/.venv/bin/python docs/media/src/sound.py add f_pull2     a second version of a film: made like the first, with its own times from films.py
+    kedge/.venv/bin/python docs/media/src/sound.py add o_scoop_cut  the scoop in dry sand: its times come from its own recipe, the note of the line from the calculated force
     kedge/.venv/bin/python docs/media/src/sound.py page            the shot in real time for the home page: site/media/sound/shot.mp3 and shot.ogg
     kedge/.venv/bin/python docs/media/src/sound.py check           measures all tracks
     kedge/.venv/bin/python docs/media/src/sound.py look b_shot     draws the sound over the picture numbers

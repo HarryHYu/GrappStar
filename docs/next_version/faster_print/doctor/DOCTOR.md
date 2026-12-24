@@ -12,7 +12,7 @@ The page for the student is [PRINT_DOCTOR.pdf](PRINT_DOCTOR.pdf). This is what s
 
 ## Which plates were cut
 
-`split.py` cuts six plates into 14 prints, in [plates](plates). **Every part keeps its place on the bed and its shape,** so nothing new can touch and the pictures in the books stay true. All 14 pass the project's strict check with no fault.
+The table `CUT` in `base/tools/ready_to_print.py` cuts six plates into 14 prints, in [base/print_sets/ready](../../../../base/print_sets/ready). The long plates lie in the folder `long_plates_only_if_you_want` there; which file came from which: [OLD_AND_NEW_NAMES.md](../../../../base/print_sets/ready/OLD_AND_NEW_NAMES.md). **Every part keeps its place on the bed and its shape,** so nothing new can touch and the pictures in the books stay true. All 14 pass the project's strict check with no fault.
 
 | Plate | Before | After | Longest single print |
 |---|---|---|---|
@@ -27,7 +27,7 @@ The page for the student is [PRINT_DOCTOR.pdf](PRINT_DOCTOR.pdf). This is what s
 
 **Not cut:** by hand 2 is one single piece. By hand 3 and 4 and motor side 1 to 3 are one big piece and a few small ones, all under 9 hours: a cut saves nothing.
 
-These cuts replace the plates F1, F2 and F3 of [FASTER.md](../FASTER.md). F1 is the same print as 7a. The files in `base/print_sets/ready` are unchanged, and the books still name those. **To decide:** should the books name the smaller prints?
+These cuts replace the plates F1, F2 and F3 of [FASTER.md](../FASTER.md). F1 is the same print as 7a. BOOK_1, BOOK_3, HOW_TO_BUILD_2, HOW_TO_OPEN_AND_PRINT, START_HERE and TODAY_2 name the smaller prints.
 
 ## Plan for the dart's black plate of round 11 (no files, it still waits)
 

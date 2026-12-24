@@ -136,6 +136,7 @@ def window(board):
     held(4, 2, "4 HOLD: lift", "lift")
     held(4, 3, "5 HOLD: wind", "wind")
     word(5, 1, "off", "off")
+    word(5, 2, "table, no counter", "nocount")
     root.bind("<FocusOut>", lambda e: hold.up())
 
     seen = [None]

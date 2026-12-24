@@ -2,8 +2,8 @@
     python scoop_edge.py OUT.png W H SAMPLES [key=value ...]        (cam=x,y,z tgt=x,y,z lens= f= az= el= sun= ev= threads=)
     wide:  python scoop_edge.py wide.png 3840 2160 128
     tall:  python scoop_edge.py tall.png 2160 3840 128
-The scoop is the printed file docs/next_version/scoop_edge/middle_scoop_sharp.stl, the cord's angle as in beach.py (data/scoop_cut.npz). No coins: the print
-has no holder for them (SAND_DAY.md tapes 10 g near the nose and 5 g on each side of the line end; THROWN.md's 120 g on the blade are an extra, also taped).
+The scoop is the printed file docs/next_version/scoop_edge/middle_scoop_sharp.stl, the cord's angle as in beach.py (data/scoop_cut.npz). Coins as in scoop_tips/COINS.md: 120 g on top of the blade, 60 g on each
+side of the arm in stacks of two against the bar at the rear edge, a strip of tape over them; the small ones near the nose and at the line end stay.
 DRAWN, NOT TESTED: how the scoop sits, the sand in front of it and on the blade, every grain and lump. Nothing was printed or pulled; do not read numbers off this picture.
 Metres. The pull goes toward -x, the nose stands at x = 0."""
 import os, sys, math, time
@@ -67,8 +67,8 @@ def on_blade():
             v = s * hw; hit = tree.ray_cast((u - B.HINGE, v, 12.0), (0.0, 0.0, -1.0))[0]
             if hit is None or hit[2] > 4.0: continue                                         # not on the flat face (rib, arm, hoop)
             w = world([u - B.HINGE, v, 0])[0]; lump = float(noise._s(noise.b, w[0] * 1.7, w[1] * 1.7, noise.dx)); ragged = float(noise._s(noise.a, w[0] * 3, w[1] * 3, noise.dx))
-            back = (u - (u0 - 12)) / (30.0 + 9.0 * ragged if u < u0 - 12 else 30.0)
-            t = 15.0 * math.exp(-back * back * 1.6) * max(0.0, 1 - abs(s) ** 2.4) ** 0.6 * (1 + 0.28 * lump) - 1.2 + 0.5 * ragged
+            back = (u - (u0 - 10)) / (33.0 + 9.0 * ragged if u < u0 - 10 else 30.0)
+            t = 19.0 * math.exp(-back * back * 1.6) * max(0.0, 1 - abs(s) ** 2.4) ** 0.6 * (1 + 0.28 * lump) * float(ss(75.0, 83.0, u)) - 1.2 + 0.5 * ragged          # the coins behind stay clear
             ok[i, j] = True; thick[i, j] = t; P[i, j] = (u - B.HINGE, v, hit[2] + max(t, -0.8))
     q = world(P.reshape(-1, 3)); idx = np.arange(nu * nv).reshape(nu, nv); faces = []
     for i in range(nu - 1):
@@ -96,8 +96,43 @@ def grains(heap):
     n = 30000; i = r.integers(0, len(heap), n); sz = size(n, 0.0002, 0.00075, 3.2); place("on_heap", heap[i] + r.normal(0, 0.0009, (n, 3)) + np.c_[np.zeros(n), np.zeros(n), sz * 0.3], sz, pal, 2)
 
 
+STACKS = ((20.3, 46.8), (20.3, 21.2), (42.3, 32.8), (65.0, 21.2))            # middle of each stack of two on one side: mm from the rear edge, mm from the middle (coins.png)
+CR, CT = 12.0, 2.4                                                              # coins: radius and thickness, mm
+
+
+def blade_coins(tree, coin):
+    """the 120 g on the blade, the same left and right, and the tape flat over them"""
+    r = np.random.default_rng(9); out = []; k = 72; a = np.arange(k) * 2 * math.pi / k
+    def face(x, v):
+        h = tree.ray_cast((x, v, 3.6), (0.0, 0.0, -1.0))[0]; return float(h[2]) if h is not None and h[2] < 1.5 else 0.0
+    tm = N("tape"); tape = tm.finish(tm.bsdf(base=(0.55, 0.42, 0.22, 1), rough=0.16, spec=0.6, alpha=0.55))
+    for side in (1, -1):
+        tops = []
+        for u, v in STACKS:
+            x, y = u - B.HINGE, side * v; z = max(face(x, y), face(x + 6, y), face(x - 4, y))
+            for n in range(2):
+                dx, dy = r.normal(0, 0.45, 2); rings = ((CR - 0.5, 0.0), (CR, 0.4), (CR, CT - 0.4), (CR - 0.5, CT), (CR - 1.6, CT), (CR - 2.0, CT - 0.2))
+                P = np.array([(x + dx + q * math.cos(t), y + dy + q * math.sin(t), z + n * CT + h) for q, h in rings for t in a])
+                F = [[j * k + i, j * k + (i + 1) % k, (j + 1) * k + (i + 1) % k, (j + 1) * k + i] for j in range(len(rings) - 1) for i in range(k)] + [[(len(rings) - 1) * k + i for i in range(k)], list(range(k))[::-1]]
+                out.append(obj("stack", mesh("stack", world(P), F, coin, smooth=30), "SCOOP"))
+            tops.append((x, y, z + 2 * CT))
+        for i0, i1 in ((0, 1), (1, 2), (2, 3)):                                  # the strip goes from stack to stack
+            (x0, y0, z0), (x1, y1, z1) = tops[i0], tops[i1]; d = np.array([x1 - x0, y1 - y0]); L = np.linalg.norm(d); d /= L; w = np.array([-d[1], d[0]])
+            ts = np.linspace(-13.0 if i0 == 0 else 0.0, L + (13.0 if i1 == 3 else 0.0), 40); P = []
+            for t in ts:
+                q = min(max(t / L, 0.0), 1.0); zz = z0 + (z1 - z0) * q + 0.35 + 0.1 * i0
+                zz -= max(0.0, max(-t, t - L) - CR + 1.0) * 1.6
+                for e in (-7.5, 0.0, 7.5): P.append((x0 + d[0] * t + w[0] * e, y0 + d[1] * t + w[1] * e, zz))
+            F = [[i * 3 + j, i * 3 + j + 1, i * 3 + j + 4, i * 3 + j + 3] for i in range(len(ts) - 1) for j in range(2)]
+            out.append(obj("tape", mesh("tape", world(np.array(P)), F, tape, smooth=40), "SCOOP"))
+    return out
+
+
 def scoop_and_cord():
     V, f = B.scoop_mesh(); a = math.radians(14.0); parts = [obj("scoop", mesh("scoop", world(V), f, G.tpu("scoop", "#ff6a13"), smooth=30), "SCOOP")]
+    cv, cf = B.data.d["coins_v"].astype(float), B.data.d["coins_f"]; coin = G.metal("coin", (0.78, 0.60, 0.34, 1), 0.34, 0.2, (0, 0, 0), dirt=False, scale=0.1)        # the small ones: near the nose and at the line end
+    for side in (1, -1): parts.append(obj("coins", mesh("coins", world(cv * [1, side, 1]), cf if side < 0 else cf[:, ::-1], coin, smooth=30), "SCOOP"))
+    parts += blade_coins(BVHTree.FromPolygons(V.tolist(), f.tolist()), coin)
     for q in parts: q["print_up"] = (-math.cos(a), 0.0, math.sin(a)); q["dirt"] = 0.0; q["dirt_z"] = -1.0
     m = G.rope("cord", B.CORD); P = EYE + Q * np.linspace(0.006, 1.6, 600)[:, None]; D.line_obj("rope", P * 1000, "SCOOP", 1.5, m=m)
     w = 0.0052; pts = ((0, 0), (0, -w), (0.0035, -w - 0.0003), (0.0065, -w * 0.7), (0.009, 0), (0.0065, w * 0.7), (0.0035, w + 0.0003), (0, w), (0, 0)); D.line_obj("loop", D.smooth_path(np.array([EYE + Q * x + np.array([0, 1.0, 0]) * y for x, y in pts]) * 1000, 6), "SCOOP", 1.35, m=m)

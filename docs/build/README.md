@@ -7,6 +7,7 @@
 | You want | Open |
 |---|---|
 | today's sheet | [TODAY.pdf](TODAY.pdf), later [TODAY_2.pdf](TODAY_2.pdf) |
+| you begin on 27 December or later, or have little time: what still fits | [STARTED_LATE](started_late/STARTED_LATE.md), one page to print: [PDF](started_late/STARTED_LATE.pdf) |
 | the thin folder: the few pages you really need | [thin](thin/README.md). How sheets are named for the student: [ENVELOPE_WORDS](ENVELOPE_WORDS.md) |
 | what you have at home already | [HAVE_IT](HAVE_IT/README.md) |
 | which sheets left the student folder and who says it now | [DIET](DIET.md) |

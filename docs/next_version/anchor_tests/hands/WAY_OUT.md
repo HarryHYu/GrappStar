@@ -9,7 +9,7 @@
 | Piece | Safe way out, in this order |
 |---|---|
 | **Thick stick, middle stick, thin stick** | Cord off. Push the head round in a circle. Lift straight up, both hands on the screwdriver through the head. **Do not twist** |
-| **Long screw, wide screw** | Cord off. Push the head round in a circle. Turn back (anticlockwise) with two fingers of each hand. Too stiff? Lift like a stick |
+| **Long screw, wide screw** | Cord off. Turn back (anticlockwise) with two fingers of each hand. Too stiff? Push the head round in a circle, then turn again. Still stiff? Lift like a stick |
 | **Dart's drill** | Cord off, nail out first. Turn back with two fingers only. Too stiff? Lift |
 | **Plate** | Push the spade into the old cut and lift the plate with it. Never pull it up by the cord |
 | **Ploughs** | Cord off. Lift at the arm |

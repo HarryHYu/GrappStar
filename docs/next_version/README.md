@@ -19,6 +19,7 @@ States: *idea* = text and sums. *Drawn* = the shape exists. *Printable* = a prin
 | Does a drill hold at the depth it reached? | [PULL_IT_THERE](drill_bite/PULL_IT_THERE.md) (**test, together with the drill test,** envelope 1), sums in [HOLD_THERE](drill_bite/hold_there/HOLD_THERE.md) | sums | nothing |
 | What happens in the hole, second by second? | [LIFE_OF_THE_HOLE](drill_bite/timeline/LIFE_OF_THE_HOLE.md). It corrects THREE_TRICKS: a steady rope helps more than turning longer | idea | nothing |
 | Which garden piece breaks first, and how do I see it? | [HANDS](anchor_tests/hands/HANDS.md) | calculated | nothing. The stops on the pieces count |
+| How do I get a piece out that still holds? | [WAY_OUT](anchor_tests/hands/WAY_OUT.md) | calculated, not tried | nothing. The order stands on GARDEN_DAY and in the 12 pictures |
 | How much does turning help in real earth? | [TURNING](drill_bite/turning/TURNING.md) | sums and other people's measurements | nothing |
 | How much does the dart hold at the depth it reaches, beside a peg and a scoop? | [HOLD_THERE](drill_bite/hold_there/HOLD_THERE.md) | sums and other people's measurements | nothing |
 | How do I see on the evening what came out? | [EVENING_CHART](anchor_tests/EVENING_CHART.pdf), a page for a pencil | ready | fill in after each garden morning (envelope 2) |

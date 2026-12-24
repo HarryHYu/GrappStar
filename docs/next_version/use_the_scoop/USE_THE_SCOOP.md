@@ -38,6 +38,10 @@ This is not a new machine. It is a way to use the scoop of the [sand day](../whi
 - **Wheels a little faster than the line:** measured by others, `../which_way/WHEELS_MEASURED.md`. Turning too slowly they need 0.27 to 0.37 of the weight, a little faster they help.
 - **45 degrees and all times are guesses.**
 
+## Before you go
+
+File both front edges thin, and also the front end of the thick middle rib under the nose. By one sum only ([scoop_checked](../scoop_checked/README.md)), that decides whether the scoop digs in or slides on top.
+
 ## What could be wrong
 
 1. **The sand under the scoop must be loose too.** If only the soft place is loose and the ground before it is firm, the scoop slides on top. Then this does not work at all.

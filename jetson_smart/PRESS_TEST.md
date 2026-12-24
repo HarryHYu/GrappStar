@@ -17,8 +17,10 @@
 
 ## Presser: watch the film, once only
 
+The second person puts the film into the Jetson's home folder and calls it film.mp4.
+
 ```bash
-python3 ~/GrappStar/jetson_smart/start.py watch --camera film.mp4
+python3 ~/GrappStar/jetson_smart/start.py watch --camera ~/film.mp4
 ```
 
 **SPACE** when you would set a screw: soft ground is coming. Don't press "to be safe", that counts against you. **s** if you think you are stuck. The bar shows the way since the last screw.

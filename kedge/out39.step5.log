@@ -1,0 +1,71 @@
+[23:59] 5 wires
+48 wires; total mm by gauge/colour: {'22 AWG black': 145, '22 AWG red': 390, '24 AWG black': 110, '24 AWG orange': 140, '26 AWG black': 400, '26 AWG orange': 130, '26 AWG red': 360, '26 AWG white': 170, '28 AWG black': 1170, '28 AWG blue': 140, '28 AWG green': 140, '28 AWG grey': 245, '28 AWG orange': 235, '28 AWG purple': 245, '28 AWG red': 795, '28 AWG red/white': 285, '28 AWG yellow': 125}
+WIRE PATHS OK: every wire gets through at its own thickness, all 47 at once 
+wrote out39/review/boards.png
+WIRE ROOM OK | min free/need 4.0
+[00:04] 6 print files and sheets
+coupon_bar_A_B_C         10439.2 mm3  wt=True  [123.5   8.   14. ]
+coupon_bar_B_C_vertical   3794.4 mm3  wt=True  [62. 14.  6.]
+coupon_bar_D_well         3749.8 mm3  wt=True  [52.5 17.   6. ]
+coupon_bar_D_can_tube     3438.4 mm3  wt=True  [50.  10.  13.5]
+coupon_bar_E_tray         1984.6 mm3  wt=True  [60. 14.  6.]
+coupon_bar_E_hook         1575.8 mm3  wt=True  [50.  12.   5.2]
+coupon_F_spigot_1         1068.2 mm3  wt=True  [38. 38.  5.]
+coupon_F_tpu_ring_1        893.3 mm3  wt=True  [41. 41.  5.]
+coupon_F_spigot_2         1030.6 mm3  wt=True  [38. 38.  5.]
+coupon_F_tpu_ring_2        934.3 mm3  wt=True  [41. 41.  5.]
+coupon_F_spigot_3          984.8 mm3  wt=True  [38. 38.  5.]
+coupon_F_tpu_ring_3        982.9 mm3  wt=True  [41. 41.  5.]
+coupon_G_stub_1           1693.7 mm3  wt=True  [10.  18.9 17.9]
+coupon_G_ring_1            344.6 mm3  wt=True  [18.7 18.7  6. ]
+coupon_G_stub_2           1687.5 mm3  wt=True  [10.  18.9 17.9]
+coupon_G_ring_2            343.4 mm3  wt=True  [18.7 18.7  6. ]
+coupon_bar_H_press        4121.4 mm3  wt=True  [55.5 10.   9. ]
+coupon_bar_M_socket        995.8 mm3  wt=True  [25.5  7.6 10. ]
+coupon_nut_gauge_L        1078.9 mm3  wt=True  [25.  10.   6.4]
+coupon_nut_gauge_R        1639.5 mm3  wt=True  [25.  10.   7.5]
+coupon_insert_wrench      1089.2 mm3  wt=True  [26.  9.  5.]
+coupon_line_threader_1      24.0 mm3  wt=True  [8.3 8.5 1.4]
+coupon_line_threader_2      24.0 mm3  wt=True  [8.3 8.5 1.4]
+coupon_paperclip_former    699.4 mm3  wt=True  [14. 14. 11.]
+coupon_bar_J_snug         1564.6 mm3  wt=True  [27.  8.  8.]
+coupon_wall_K_lead_grip    632.2 mm3  wt=True  [26.  8.  9.]
+coupon_motor_gauge        2667.6 mm3  wt=True  [15.8 13.8 35. ]
+coupon_tray_rack_1        1243.2 mm3  wt=True  [28.2 13.2 10. ]
+coupon_tray_rack_2        1243.2 mm3  wt=True  [28.2 13.2 10. ]
+coupon_pin_D9              870.9 mm3  wt=True  [ 9.   8.5 14. ]
+coupon_pin_D6              362.0 mm3  wt=True  [ 6.  14.   5.5]
+coupon_plug_12x10          960.0 mm3  wt=True  [12. 10.  8.]
+coupon_strip_1p2           288.0 mm3  wt=True  [40.   6.   1.2]
+coupon_hook                461.4 mm3  wt=True  [13.2  8.8 12. ]
+/home/user/GrappStar/kedge/.venv/lib/python3.13/site-packages/trimesh/triangles.py:550: RuntimeWarning: divide by zero encountered in divide
+  inverse_denominator = 1.0 / (dot00 * dot11 - dot01 * dot01)
+/home/user/GrappStar/kedge/.venv/lib/python3.13/site-packages/trimesh/triangles.py:555: RuntimeWarning: invalid value encountered in subtract
+  barycentric[:, 0] = 1 - barycentric[:, 1] - barycentric[:, 2]
+ONE PLATE 30 parts, 236 x 201 x 136 mm on a 256 bed, 125 g
+PLATE MESHES WHOLE
+0c_PLA_socket_test          0.11 h    1.2 g  supports False  []
+0b_TPU_fit_coupon_rings     0.26 h    3.3 g  supports False  []
+C_PETG_case                 1.64 h   15.5 g  supports True  []
+D_TPU_nose_clamps           0.94 h   10.2 g  supports False  []
+0_PLA_fit_coupon            3.52 h   67.5 g  supports True  []
+K_PLA_key                   0.05 h    0.4 g  supports False  []
+E_PLA_augers                1.05 h   14.3 g  supports True  []
+A_PPA-CF_real               6.57 h   98.6 g  supports True  []
+E_PLA_augers in PPA-CF      1.05 h   13.9 g  supports True  []
+T_PLA_test_build            9.35 h  144.8 g  supports True  []
+SLICES OK
+wrote pack_v39/KEDGE_round11_fit_test_sheet.pdf
+wrote pack_v39/KEDGE_round11_what_is_in_each_file.pdf
+wrote pack_v39/KEDGE_round11_build_in_pictures.pdf
+Traceback (most recent call last):
+  File "/home/user/GrappStar/kedge/audit37.py", line 5, in <module>
+    C = json.load(open(OUT + '/check37.json')); M = json.load(open(OUT + '/mass_props.json'))
+                  ~~~~^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'out39/check37.json'
+Traceback (most recent call last):
+  File "/home/user/GrappStar/kedge/runsheet37.py", line 21, in <module>
+    J = json.load(open(OUT + "/parts.json")); P = J["P"]; C = json.load(open(OUT + "/check37.json")); MP = json.load(open(OUT + "/mass_props.json"))
+                                                                        ~~~~^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'out39/check37.json'
+[00:12] STOPPED: words or hardware

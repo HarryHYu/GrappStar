@@ -33,7 +33,7 @@
   ]
  },
  "key + plug pulled straight out: worst overlap mm3": 0.0,
- "new cover: overlaps with the round 9 dart mm3": {},
+ "tail cover: overlaps with the dart mm3": {},
  "camera dummy: overlap mm3 / least air mm": {
   "nose": [
    0.0,
@@ -89,7 +89,7 @@
    0.29,
    31
   ],
-  "soft_washer": [
+  "soft_ring": [
    [
     18.2,
     18.2,

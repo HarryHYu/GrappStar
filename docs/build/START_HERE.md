@@ -6,7 +6,7 @@
 
 **The easy way: one folder with the next prints in order, plain names, every setting inside:** [`Print_these_next.zip`](../next_version/faster_print/Print_these_next.zip). The page in front shows each one with time and weight. What must wait lies in the folder "wait", with the reason in its name.
 
-**For every print: Start a print at 7:00 in the morning. Nobody sleeps while it runs. A smoke alarm is in the room and an adult knows about it.**
+**For every print: the printer runs only while somebody is at home and awake. Big plates start at 7 in the morning. Smoke alarm in the room. An adult knows about it.**
 
 | Plate | Now? |
 |---|---|

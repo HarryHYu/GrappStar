@@ -105,8 +105,8 @@ CUT = {
 TABLE += [Job(j.file, j.plastic, j.brim, only=ps, name=n + ".3mf") for j in TABLE for n, ps in CUT.get(os.path.basename(j.file)[:-4], [])]
 
 
-# The rule for every print, word for word the same on all sheets (safety team, 24 Dec 2026)
-RULE = "Start a print at 7:00 in the morning. Nobody sleeps while it runs. A smoke alarm is in the room and an adult knows about it."
+# The rule for every print, word for word rule 2 of docs/safety/SAFE_THIS_WEEK.md, and that an adult knows
+RULE = "The printer runs only while somebody is at home and awake. Big plates start at 7 in the morning. Smoke alarm in the room. An adult knows about it."
 
 
 def prints(plate):
@@ -703,12 +703,12 @@ def sheet():
                  "Plate: **Textured PEI Plate**, or yours. **The PLA roll says Bambu PLA Basic?** Choose that instead of Generic PLA: up to a third less time, the same weight.",
                  "**Slice.** Press **Slice plate**. Time and weight must be close to the table. If not: close without saving, open the file again.",
                  "**Print.** Press **Print plate**, choose the printer, click the filament and pick the slot or spool with the right plastic. It must feed the **main nozzle**. Send."]),
-          ("t", rows, [16, 98, 19, 20, 19]),
+          ("t", rows, [16, 98, 19, 20, 19], 8.5),
           ("p", "**Print in the order of the first column.** Before all: **0_try_the_keys_first** (50 min). **BOOK_1_launcher_by_hand** shows what to do after every plate."),
           ("p", "**A yellow note that is fine:** \"launch_carriage has floating cantilever\". Any other note about a part that floats: do not print, send a photo of the screen."),
-          ("b", ["**Soft TPU:** not through the AMS, it is too soft: spool outside, main nozzle. The roll must be dry.",
+          ("b", ["**Soft TPU:** not through the AMS, it is too soft: spool outside, main nozzle. The roll must be dry. (The AMS is the box that feeds the rolls.)",
                  "**Black PPA-CF:** only with a **hardened** nozzle, it grinds soft ones away. Not through the AMS, it breaks in the tube: spool outside, main nozzle. Dry the roll first, keep door and lid closed. "
-                 "**Dry: 12 h on the heatbed at 110 to 120 C**, not the kitchen oven. Thin coat of **glue stick** on the plate. First print the small piece of the page BLACK_PLASTIC. "
+                 "**Dry: 12 h on the heatbed at 110 to 120 °C**, not the kitchen oven. Thin coat of **glue stick** on the plate. First print the small piece of the page docs/next_version/faster_print/BLACK_PLASTIC.pdf. "
                  "The program shows a note that this plastic is brittle: that is normal.",
                  "**The program says the file is from a newer version:** update Bambu Studio first. "
                  f"(Checked: {next(iter(D.values())).get('program', '')}.) Nothing is printed yet."])]

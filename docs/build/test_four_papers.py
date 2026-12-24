@@ -39,8 +39,8 @@ SHARED = [
     ("print of the screws of the test sheet, g", (33,), 0, [(SCREW, rf"by_hand_PLA\.3mf \(1\.2 hours, {X} g")]),
     ("print of the screw of the first hour, minutes, g", (46, 21), 0, [(PRINT, rf"One small screw and a key .{{0,60}}? {X} minutes, {X} g"), (HOUR, rf"plate_PLA\.3mf, {X} minutes, {X} g"), (WAY, rf"Print {X} min, {X} g")]),
     ("push in the first hour, g, like a rover of kg", (900, 3), 0, [(HOUR, rf"until it shows {X} g\. That is all a {X} kg rover can give")]),
-    ("print of the garden pieces, g", (205,), 0, [(PRINT, rf"Both files together 5\.8 hours, {X} g"), (GARDEN, rf"about 5\.7 hours and {X} g")]),
-    ("print of the garden pieces, hours", (5.65,), .1, [(GARDEN, rf"about {X} hours and 205 g")]),
+    ("print of the garden pieces, g", (205,), 1, [(PRINT, rf"Both files together 5\.8 hours, {X} g"), (GARDEN, rf"about 5\.7 hours and {X} g")]),
+    ("print of the garden pieces, hours", (5.65,), .1, [(GARDEN, rf"about {X} hours and 205 g")]),          # one plate, rim 5 mm: 205 g. The two halves in the zip have a rim of 8 mm: 206 g
 ]
 
 
@@ -67,7 +67,7 @@ def test_the_two_scoops_add_up():
     assert 99 <= sum(v["of 100 places: " + k] for k in ("no machine", "the screw", "the scoop, thrown and laid out together")) <= 101      # rounded
 
 
-@pytest.mark.parametrize("paper, a, b", [(SHORT, "In 58 of 100", "In 39 of 100"), (WAY, "Scoop under 4.3 kg", "Scoop under 3.4 kg"), (SHORT, "wheels free 2.8 kilograms", "wheels free 2.5 kilograms"), (SHORT, "gets it only 2 to 4", "gets it only 4 to 10"), (PRINT, "5.8 hours, 205 g", "5.8 hours, 132 g")])
+@pytest.mark.parametrize("paper, a, b", [(SHORT, "In 58 of 100", "In 39 of 100"), (WAY, "Scoop under 4.3 kg", "Scoop under 3.4 kg"), (SHORT, "wheels free 2.8 kilograms", "wheels free 2.5 kilograms"), (SHORT, "gets it only 2 to 4", "gets it only 4 to 10"), (PRINT, "5.8 hours, 206 g", "5.8 hours, 132 g")])
 def test_a_wrong_number_is_seen(paper, a, b):
     assert a in same.text(paper), (paper, a)
     assert any(paper in q for q in wrong(lambda f: same.text(f).replace(a, b) if f == paper else same.text(f)))

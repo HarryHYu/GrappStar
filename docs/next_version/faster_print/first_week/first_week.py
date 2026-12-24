@@ -8,7 +8,7 @@ def swap(t, L):
     return t
 DRILL = [(r"\*\*Want it steadier\?\*\*[^\n]*\n", ""), (r"\*\*`PULL_IT_THERE\.pdf`\*\*", "**page 2 of this sheet**"), (r"Sign `EXPECT\.pdf` first", "Read and sign page 3 first")]
 PULL = [(r" The thin stick of PULL_WITHOUT_A_SCALE, folder docs/build/HAVE_IT\.", " The thin stick of the sheet PULL_WITHOUT_A_SCALE.")]
-EXPECT = [(r"`BITE_TEST\.pdf`", "page 1")]
+EXPECT = [(r"\(`BITE_TEST\.pdf`; 90 turns only in its last row\)", "(page 1; the 90 turns are not in this test)"), (r"## Push 150 g, like the dart with a gentle pull on the rope", "## Push 150 g, more than the dart has at the start")]
 GARDEN = [(r"Write on the garden test form \([^)]*\), one sheet each day\.", "Write on the form, page 3. Print page 3 twice, one for each morning."), (r"( The first round in pictures: STRIP\.pdf\.| Only if you like pictures better: \S*STRIP\.pdf\.)", ""), (r" It is the file `ENTER_PULLS\.html`\.", ""),
           (r"PULL_WITHOUT_A_SCALE, folder docs/build/HAVE_IT", "sheet PULL_WITHOUT_A_SCALE"), (r"\*\*safety card\*\* \([^)]*\)", "**safety card**"), (r"\(rod test sheet\)", "(a peg or needle, 3 to 8 mm thick)")]
 def join(out, *f): subprocess.run(["pdfunite", *f, out], check=True)

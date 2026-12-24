@@ -33,7 +33,7 @@
 
 Turning twice as hard changes little: the rover lifts first anyway.
 
-**Does it hold then?** Share of cases that hold 1.5 times what the rover needs, wheel share 0.3 (pull divided by weight, **not measured yet**). Second number: the middle hold.
+**Does it hold then?** Share of cases that hold 1.5 times what the rover needs, wheel share 0.3 (pull divided by weight, **not measured yet**). Second number: the middle hold. **At the careful 0.6** (two numbers of others, [PULL_TO_WEIGHT](../../../report/PULL_TO_WEIGHT.md)) a 3 kg rover has 8 of 100 in settled soil and not 23, 37 in a dug bed and not 56, 69 in damp sand and not 94 ([careful.txt](../../which_ground/careful.txt)).
 
 | | Settled soil | Dug bed | Damp sand | Lawn | Dry sand |
 |---|---|---|---|---|---|
@@ -66,9 +66,10 @@ The system team checked the formula with 66 pulls that others measured (`../hold
 | | 2 kg | 3 kg | 5 kg |
 |---|---|---|---|
 | Needed at wheel share 0.3 / 0.5 | 7 / 12 N | 10 / 17 N | 16 / 27 N |
+| Needed at the careful 0.6 | 14 N | 20 N | 32 N |
 | Rover tips backward at | 16 N | 27 N | 52 N |
 
-**So it is a machine for a rover of 2 to 3 kg** on the level, with the wheels helping. 5 kg is too much for this motor. Blocked wheels: no. The drum holds 4 m of line, so **4 m of crossing at most.**
+**So it is a machine for a rover of 2 to 3 kg** on the level, with the wheels helping. At the careful 0.6 the 14 N are just enough for 2 kg, without line on the drum, and not for 3 kg. 5 kg is too much for this motor. Blocked wheels: no. The drum holds 4 m of line, so **4 m of crossing at most.**
 
 ## 3. The parts
 

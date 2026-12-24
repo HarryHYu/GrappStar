@@ -30,6 +30,8 @@ This is not a new machine. It is a way to use the scoop of the [sand day](../whi
 
 **3. 2.5 kg is the same number as for the small screw:** 3 kg rover and 0.45 kg of winch, wheels need half of the weight, 1.5 times in reserve. For a 2 kg rover 1.8 kg. The wheel test may change it.
 
+**4. Set it down straight.** By a sum in 3D it digs in from a straight start, but tipped by 15 degrees or more it may slide away on its side ([TIPS](../scoop_tips/TIPS.md)). So: both sides equally high, nose pressed 2 to 3 cm into the sand. It lies on its side after the pull: lay it again.
+
 ## Where the other numbers come from
 
 - **2.2 m before the soft place:** it slides up to 0.45 m (9 of 10), I allow 0.7. Then 0.8 m rest, 0.35 m of rover and 0.35 m of air: 1.5 m.

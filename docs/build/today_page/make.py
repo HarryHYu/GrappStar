@@ -65,7 +65,7 @@ def prints():
             need(re.sub(r"\s", "", t_[1:]) in re.sub(r"\s", "", subprocess.run(["pdftotext", "-raw", f"{R}/{FP}PRINT_THESE_NEXT.pdf", "-"], capture_output=True, text=True).stdout), f"the print page does not know: {t_}")
             why = " ".join(p["folder"].split("/")[1:] or [p["folder"]]).replace("_", " ")
             o.append(dict(id=k, tag=p["tag"], file=p["file"], path=FP + "print_these_next/" + (p["folder"] + "/" if p["folder"] else "") + p["file"], t=t_[0].upper() + t_[1:], say=say, min=p["minutes"], g=round(p["grams"]), pl={"PLA": "normal plastic (PLA)", "TPU": "soft plastic (TPU)"}.get(p["plastic"], "black plastic, dried first"),
-                          wait=w[4].format(bearing=10) if w[4] and "police" in w[4] else why[:1].upper() + why[1:], dir=p["folder"], pic=shrink(Image.open(I[i]), 300, 52)))
+                          wait=(w[4].format(bearing=10) if w[4] and "police" in w[4] else why[:1].upper() + why[1:]).replace("after the police have answered", "after a yes from the police"), dir=p["folder"], pic=shrink(Image.open(I[i]), 300, 52)))
     return o
 
 def shapes(f):

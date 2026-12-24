@@ -51,7 +51,7 @@
 | scoop_beach | yes | nowhere: the cart is empty and the scoop has no coins, so it does not show today's test |
 | two_mornings | yes | nowhere yet: fits a page about the garden mornings that has room |
 | winch_bench | yes | nowhere: the crank was drawn anew on 24 December, please check the picture before use |
-| winch_evening | yes | nowhere: the winch waits for the answer of the police |
+| winch_evening | yes | nowhere: the winch waits for a yes from the police |
 
 **Does every place say that it is drawn?** Yes for the website (a line under the picture, or in the line of the page's first picture), the front page, the short report and the pages that got a picture today. The practice page says it too. **The fix-it page does not:** it shows hero, drills and rover_hero without a word (its owner has been told).
 

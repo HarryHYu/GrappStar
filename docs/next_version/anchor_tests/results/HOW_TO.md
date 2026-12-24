@@ -8,6 +8,7 @@ You come in with a filled form. **Nothing here has been measured yet. The exampl
    **Soil of this morning, once a day:** tap that button under the note of the first pull and fill in three boxes: jar label, five rod numbers, weight of a litre. They go into the note.
 4. It stops impossible numbers. It asks once about strange ones, for example 40 instead of 4.0.
 5. After round 12 the page says in a box under the picture what is next: finished, stop, or 8 more rounds. It shows the two small sums behind it. For the 8 more type 41 as the round, the page goes on to 48 by itself.
+   Only one hour, only the thick stick (page ONE_HOUR)? Tap **Only one hour**: pulls 81 to 87, a test of its own.
    Rounds 13 to 15: tap **straight up**. They get their own table.
 6. **Send all results** (or **Save all results as a file**) when you are done: one tap, one text file with everything. Send it to yourself. At the top the page says how many pulls are kept, and how many have not left the phone yet. Every key is kept at once: the phone may lock, the browser may throw the page away, the page may be open twice. A pull that was typed only half waits for you. Still, a phone can be lost.
 7. Something typed wrong? **Change** it: the old number stays visible beside it and in the note. **Remove** is only for a line typed by mistake.

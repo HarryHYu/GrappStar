@@ -1,6 +1,6 @@
 # Does one drill pull itself into the ground?
 
-**About 20 minutes (a guess) for ordinary ground, the first four lines. One printed drill of the dart, your fingers, no motor, no wires.** **Two teams of sums disagree about the first 2 cm. You decide it.**
+**About 20 minutes (a guess) for ordinary ground, the first four lines. One printed drill, your fingers, no motor.** **You have the thin folder? Its table is enough.** **Two teams of sums disagree about the first 2 cm. You decide it.**
 
 **You need:** one drill, a kitchen scale, a thick piece of cardboard, a ruler, a phone, somebody to film. **Where? An adult shows a spot without cables or pipes, or use a bucket of garden soil. No cable plans yet: at 5 cm stop, that is enough and a yes.**
 

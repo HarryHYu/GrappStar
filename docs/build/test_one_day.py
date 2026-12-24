@@ -21,10 +21,12 @@ FOLDER, DIAMOND, PHONE, HELP = B + "thin/THIN_FOLDER.pdf", B + "thin/ONLY_DIAMON
 GARDEN, PLAN, SAND, PARENT = N + "test_days/GARDEN_DAY.pdf", N + "test_days/SAND_DAY_PLAN.pdf", N + "which_ground/SAND_DAY.pdf", "docs/safety/FOR_A_PARENT.md"
 WEEK, SHORT, LONG = N + "faster_print/First_week.zip!", N + "which_ground/SAND_40_MINUTES.pdf", N + "which_ground/SAND_DAY.md"
 FIRST, PULL, SCREW = WEEK + "00_READ_THIS_FIRST.pdf", WEEK + "sheets/Garden_pull.pdf", WEEK + "sheets/Small_screw.pdf"
+SALT = N + "which_way/DOES_IT_DIG_IN.pdf"
 X = r"(\d+(?:[.:]\d+)?)"
 WORDS = {"an hour and a half": "1.5", "1 hour and a half": "1.5", "1.5 hours": "1.5"}
 
 DAYS = {
+    "today, print 01a: hours and minutes": [(FOLDER, r"01a, garden pieces, (\d h \d+)"), (PHONE, r"Print 01a, three garden pieces\..{0,6}?(\d h \d+)"), (HELP, r"Garden file 01a \(three pieces\): (\d h \d+)"), (FIRST, r"172 minutes \((\d h \d+)\)")],
     "26 Dec, the small red screw: hours": [(FOLDER, r"small red screw, (an hour and a half)"), (PHONE, r"how deep, how hard\?.{0,80}?(an hour and a half)"), (PARENT, r"small red screw, (1\.5 hours)"), (FIRST, r"by hand, (an hour and a half)"), (SCREW, r"for each try: about (an hour and a half)")],
     "26 Dec, the small red screw: stop, kg": [(FOLDER, rf"Small red screw {X} kg"), (PHONE, rf"Stop at {X} kg, the plastic can snap"), (HELP, rf"Never pull more than {X} kg: the plastic"), (SCREW, rf"Stop at {X} kg\. The plastic can snap")],
     "water, two evenings before the garden: litres a square metre": [(FOLDER, rf"dry ground\? {X} litres a square metre"), (PHONE, rf"{X} litres on each square metre, in three goes"), (GARDEN, rf"two evenings before: {X} litres a square metre"), (PULL, rf"two evenings before: {X} litres a square metre")],
@@ -35,7 +37,7 @@ DAYS = {
     "garden: no new round after": [(FOLDER, rf"After {X} no new round"), (PHONE, rf"After {X} no new round"), (HELP, rf"After {X} no new round"), (GARDEN, rf"It is {X}\? Start no new round"), (PULL, rf"It is {X}\? Start no new round")],
     "garden, the evening: minutes for the films": [(FOLDER, rf"The evening, about {X} minutes"), (FOLDER, rf"one more person, {X} minutes, reads"), (GARDEN, rf"The evening, about {X} minutes"), (PARENT, rf"Evening: films, {X} minutes")],
     "garden: the answer comes after rounds": [(FOLDER, rf"answer comes after {X} rounds"), (GARDEN, rf"answer comes after {X} rounds"), (PULL, rf"answer comes after {X} rounds")],
-    "30 Dec, salt: Y in line B for the big scoop": [(FOLDER, rf"{X} or more Y"), (PHONE, rf"{X} Y in line B: you are done"), (HELP, rf"{X} or more Y: print the big scoop")],
+    "30 Dec, salt: Y in line B for the big scoop": [(FOLDER, rf"{X} or more Y"), (PHONE, rf"{X} Y in line B: you are done"), (HELP, rf"{X} or more Y: print the big scoop"), (SALT, rf"B: {X} or more: print the big one, after both competitions")],
     "sand, the evening before: hours": [(FOLDER, rf"About {X} hours with packing"), (FOLDER, rf"the evening before, about {X} hours"), (SAND, rf"practise with the sticks, with packing about {X} hours"), (PARENT, rf"and {X} the evening before")],
     "sand morning: hours": [(FOLDER, rf"up there all the time, about {X} hours|there all the time, about {X} hours\. And"), (PHONE, rf"about {X} hours, start at 6:00, at 10"), (PLAN, rf"about {X} hours on morning 1"), (SAND, rf"About {X} hours \(a guess\), be there"), (PARENT, rf"there all the time, {X} hours, as the helper"), (LONG, rf"about {X} hours, no new round after")],
     "sand: no new round after": [(FOLDER, rf"No new round after {X}"), (PHONE, rf"after round 6, good or bad\. No new round after {X}"), (PLAN, rf"no new round after {X}"), (SAND, rf"no new round after {X}"), (LONG, rf"no new round after {X}")],

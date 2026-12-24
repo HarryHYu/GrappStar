@@ -1716,10 +1716,10 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 | `sr_time` | Question: Is it more than a quarter away from the sheet? | docs/next_version/faster_print/PRINT_THESE_NEXT.pdf page 2 | Time or grams more than a quarter off? Stop, send a photo. |
 |  |  | docs/next_version/faster_print/PRINT_THESE_NEXT.pdf page 1 | about 2.9 hours, 110 g of PLA |
 |  |  | docs/next_version/faster_print/PRINT_THESE_NEXT.pdf page 2 | 178 minutes (2 h 58), 95 g, PLA |
-|  |  | docs/next_version/faster_print/PRINT_THESE_NEXT.pdf page 2 | up to a third less time, the same grams |
+|  |  | docs/next_version/faster_print/PRINT_THESE_NEXT.pdf page 2 | up to a third less time |
 | `sr_timey` | Answer: Do not print yet | base/print_sets/ready/HOW_TO_OPEN_AND_PRINT.pdf page 1 | If not: close without saving, open the file again. |
 |  |  | docs/next_version/faster_print/PRINT_THESE_NEXT.pdf page 2 | Time or grams more than a quarter off? Stop, send a photo. |
-| `sr_timen` | Answer: Close enough. Print | docs/next_version/faster_print/PRINT_THESE_NEXT.pdf page 2 | Times are calculated, none of these plates has been printed yet. |
+| `sr_timen` | Answer: Close enough. Print | docs/next_version/faster_print/PRINT_THESE_NEXT.pdf page 2 | Times are calculated, nothing here has been printed yet. |
 | `sc_no` | Answer: Plug out, other socket, other programs closed | docs/build/ELECTRONICS_BENCH.pdf page 2 | Plug out, count to 5, into another USB socket. Straight into the Jetson, not through a hub. |
 |  |  | jetson_smart/smart_rover/demo.py:314 | CAMERA BUSY |
 |  |  | jetson_smart/DESK_PLAN.md:7 | Close the operator page if it is open. |

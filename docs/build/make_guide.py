@@ -730,7 +730,7 @@ def build_pdf(md, out=None, doc_title=TITLE):
                 story.append(p)
             i += 1
             continue
-        if s == "@@toc":
+        if s in ("@@toc", "<!-- contents -->"):          # the second one is not seen on GitHub
             flush()
             story.append(toc)
             i += 1

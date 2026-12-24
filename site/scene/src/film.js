@@ -212,7 +212,7 @@ export class Film {
       const q = new Quaternion().setFromAxisAngle(V(0, 0, 1), Math.PI + yaw).multiply(new Quaternion().setFromAxisAngle(V(1, 0, 0), -.34 + .17 * Math.sin(clock * .61 + 1) + .5 * u * (c === 0 ? 1 : 1))).multiply(new Quaternion().setFromAxisAngle(V(0, 1, 0), .10 + .04 * Math.sin(clock * .9)));
       const mid = V(760, 140, 300), p = V(-80, 0, 0).applyQuaternion(q).add(mid);
       p.z += 6 * Math.sin(clock * .785 + .4); p.lerp(home, k); q.slerp(this.seat.q, k); pose.dart = { p, q };
-      pose.values = { dart_auger_R: 360 * s5(.35, 1.75, clock), dart_auger_L: 360 * s5(4.6, 6.2, clock % 8) };
+      pose.values = { dart_auger_R: 360 * s5(.35, 1.75, clock), dart_auger_L: -360 * s5(4.6, 6.2, clock % 8) };
       // the wheels turn and find nothing to hold on to: the rover sinks in, the soil flies
       const d = this.dug = ss(.52, 1.0, s); f.rover.dug = lerp(.30, 1, d); f.rover.y = .014 * (1 - d); f.rover.spin = stage.wheel || 0; R.lift += 14 * (1 - d);
       if (s > .50 && s < 1.12) f.fx.spray = { t: stage.stilling || stage.reduced ? 3.3 : stage.clock, amt: this.digging(s), x: 0 };

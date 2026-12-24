@@ -1,6 +1,6 @@
 # What gets a small stuck robot out of sand?
 
-*A project about an anchor that a robot can throw, and about finding out where our own sums were wrong. December 2026. One plastic dart was printed. Nothing has been tried in soil or sand yet. The pictures are made by a computer.*
+*A project about an anchor that a robot can throw, and about finding out where our own sums were wrong. December 2026. Two plastic darts were printed, one is put together. Nothing has been tried in soil or sand yet. The pictures are made by a computer.*
 
 Sand is a trap for wheels. A car driver who is stuck gets out, hammers something into the ground, hooks a rope to it and winds the car free. A robot on Mars has nobody who can get out. In 2009 the Mars robot Spirit broke into soft sand and never left it. Its twin Opportunity needed more than five weeks to climb out of one small dune.
 
@@ -66,14 +66,14 @@ By everything we know today, in this order:
 
 ## What will be measured in January
 
-No more drawing until these boxes are full. Our guess stands beside each box, written down before the test, so that nobody can change it afterwards. If turned wheels still need half the weight of the cart, no light anchor will save a small robot from sand, and we will say so. If the scoop of 140 grams holds less than 4.3 kilograms, scoops are out. If the screw does not hold 2.5 kilograms where it stops, the screw is out. All of these would be results.
+No more drawing until these boxes are full. Our guess stands beside each box, written down before the test, so that nobody can change it afterwards. If turned wheels still need half the weight of the cart, no light anchor will save a small robot from sand, and we will say so. If the heavier scoop holds less than 4.3 kilograms, scoops are out. If the screw does not hold 2.5 kilograms where it stops, the screw is out. All of these would be results.
 
 ![The cart for the sand, a computer picture. The red pins lock the wheels.](pic_cart.jpg "right")
 
 | Test | Our guess | Measured | Date |
 |---|---|---|---|
 | **One drill of the dart, turned into the garden by hand,** pushed with 150 grams. Does it pull itself in? | 0 to 3 of 3 tries | ____ of ____ | |
-| **The small screw, turned in by hand,** pushed like a 3 kilogram robot can, 0.9 kilograms. How deep, and what does it hold there? | 2 to 4 cm | ____ cm ____ kg | |
+| **The small screw, turned in by hand,** pushed like a 3 kilogram robot can, 0.9 kilograms. What does it hold then? How deep? | 2 to 4 cm | ____ cm ____ kg | |
 | **A printed stick, 2.5 cm thick, 8 cm deep in garden soil.** Pull it out sideways, middle of 12 tries | 6.1 kilograms | ____ kg | |
 | **A cart of 5 kilograms, sunk in dry sand.** Pull with locked wheels | 5.0 kilograms (49 N) | ____ kg | |
 | The same cart, wheels free | 2.8 kilograms | ____ kg | |

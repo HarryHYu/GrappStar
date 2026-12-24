@@ -48,4 +48,4 @@ Our guesses are calculated. Nothing has been tested.
 ## Two things decided afterwards
 
 1. **The first drill visit stays at 150 g:** a no there saves everything else. Behind a yes the second visit now asks for the start: ten flat tries with 70 g (`BITE_TEST`, last page).
-2. **The run sheet of the dart gives "the winch stalls at about 75 N" as the reason for the rope test of 80 N.** The test itself is still sensible, the post is not made for more. But the reason is wrong: only the program keeps the pull low. Another session repairs it in the dart's papers.
+2. **The run sheet of the dart gives "the winch stalls at about 75 N" as the reason for the rope test of 80 N.** The test itself is still sensible, the post is not made for more. But the reason is wrong: only the program keeps the pull low. *Repaired in the run sheet on 24 December.*

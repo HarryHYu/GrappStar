@@ -1,5 +1,35 @@
-{"note": "New since you were here. Written by hand, newest first: at = when it went online (Sydney time), t = one short sentence, link = a sheet (a piece of its file name in docs/student, or a path) or null. The page shows at most the three newest that the phone has not seen, and nothing on the first visit.",
+{
+ "note": "New since you were here. Written by hand, newest first: at = when it went online (Sydney time), t = one short sentence, link = a sheet (a piece of its file name in docs/student, or a path) or null. The page shows at most the three newest that the phone has not seen, and nothing on the first visit.",
  "news": [
-  {"at": "2026-12-24T14:10+11:00", "t": "The sand has a second morning. Ten small drops in the kitchen come before it.", "link": "Ten_drops"},
-  {"at": "2026-12-24T14:05+11:00", "t": "Before the dart evening: this sheet shows how the supports come off.", "link": "Take_the_supports_off"},
-  {"at": "2026-12-24T13:50+11:00", "t": "You can choose now: Conrad too, or only Diamond.", "link": null}]}
+  {
+   "at": "2026-12-24T14:45+11:00",
+   "t": "Batteries only in the strong black body: new sheet.",
+   "link": "Small_dart_plate"
+  },
+  {
+   "at": "2026-12-24T14:44+11:00",
+   "t": "The salt evening is shorter: only ten drops.",
+   "link": "Ten_drops"
+  },
+  {
+   "at": "2026-12-24T14:43+11:00",
+   "t": "The Jetson files now load in seconds.",
+   "link": null
+  },
+  {
+   "at": "2026-12-24T14:10+11:00",
+   "t": "The sand has a second morning. Ten small drops in the kitchen come before it.",
+   "link": "Ten_drops"
+  },
+  {
+   "at": "2026-12-24T14:05+11:00",
+   "t": "Before the dart evening: this sheet shows how the supports come off.",
+   "link": "Take_the_supports_off"
+  },
+  {
+   "at": "2026-12-24T13:50+11:00",
+   "t": "You can choose now: Conrad too, or only Diamond.",
+   "link": null
+  }
+ ]
+}

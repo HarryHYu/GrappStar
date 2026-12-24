@@ -33,4 +33,4 @@ A small rover without motors for the sand test. Four wheels turn easily, and a p
 
 **Pull it.** Tie the cord into the hole under the front edge. Pull level. **5 kg cart, dug in to the axles: Stop at 15 kg on the scale.** Else stop earlier, or it tips forward and the bottles fall: on hard ground at 3.5 kg (2 kg cart), 5.5 (3 kg), 9 (5 kg). The 2 kg cart in sand: 6 kg. Always stop when plastic cracks. Glasses on, nobody in line with the cord. Do not drop the loaded cart: the thin wheel rims break first.
 
-**In the sun:** cart in the shade under a light towel, never on the sand, never in a closed bag. It feels warm in your hand? Back into the shade. Every break: bottles off. Last pull at 10. Nothing printed, no battery in a closed car.
+**In the sun:** cart in the shade under a light towel, never on the sand, never in a closed bag. It feels warm in your hand? Back into the shade. Every break: bottles off. No new round after 9:30, at 10 finish the round and stop. Nothing printed, no battery in a closed car.

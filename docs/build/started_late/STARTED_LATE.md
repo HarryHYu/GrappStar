@@ -12,7 +12,7 @@ Any day is a good day to begin. **First, on every line:** an adult asks for cabl
 | **Only two free mornings** | First: page 4, ordinary ground, film two tries. Second: write, open the account, hand in the same day. **Rule: no third thing.** About 6 hours. | all else | nothing | Diamond, small: one test, one clip |
 | **Only one free hour** | Drill done, plans there: loose page "One hour". **Rule: one piece.** | garden | 01a | One small test more |
 | **No adult is free in the morning** | Drill and red screw after 4 pm, with an adult. **Rule: no adult, no garden and no sand.** | garden, sand | 02 | Diamond with two tests |
-| **No cable plans yet** | Drill to 5 cm: past 2 cm and still going = it goes in. Sand, if its owner says yes and says: no pipe. **Rule: nothing deeper than 5 cm.** | red screw, garden | 02, for later | Diamond with one test or two |
+| **No cable plans yet** | Drill to 5 cm: past 2 cm and still going = it goes in. The dart, film, text. **Rule: nothing deeper than 5 cm.** | red screw, garden, sand | 02, for later | Diamond with one test |
 | **The printer is broken** | Drill and dart are printed already. Take the supports off. Sand with a toy cart needs no print. **Rule: do what needs no print, do not wait.** | red screw, garden, big scoop | nothing | Diamond with one test or two |
 
 - **Sand is still on your line?** Ask its owner on your first day. **No luggage scale?** Leave the kg boxes empty.

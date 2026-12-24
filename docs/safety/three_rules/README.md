@@ -4,7 +4,7 @@
 
 | Rule | The words |
 |---|---|
-| Cable plans | A drill by hand: "No cable plans yet: at 5 cm stop, that is enough and a yes." Everything deeper: "The cable plans are there (byda.com.au) and an adult shows the spot." Sand: "the owner or byda.com.au says so. No answer yet: no pulls." |
+| Cable plans | A drill by hand: "No cable plans yet: at 5 cm stop, that is enough and a yes." Everything deeper: "The cable plans are there (byda.com.au) and an adult shows the spot." Sand: "the plans (byda.com.au) say so. No answer yet: no pulls." |
 | Stop numbers | drill, push 1 kg. Small red screw 3 kg. Scoop 7 kg. Garden pieces 15 kg. Over 5 kg an adult is there |
 | Battery | swells, hisses, smells or smokes: do not touch it, everybody out, door closed, 000 |
 

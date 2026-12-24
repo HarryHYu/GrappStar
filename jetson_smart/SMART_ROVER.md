@@ -92,8 +92,8 @@ Not tested: speed on the Jetson. On a rented computer one look at the motion tak
 
 ```bash
 cd jetson_smart
-python3 -m pytest                          # 170 tests, about two minutes
-python3 -m smart_rover demo                # also: check, rescue, probe, watch, digin. See HOW_TO.md
+python3 -m pytest                          # 184 tests, about two minutes
+python3 -m smart_rover demo                # also: check, box, rescue, probe, watch, digin. See HOW_TO.md
 python3 -m smart_rover.sim.compare         # section 5
 python3 -m smart_rover.sim.stuck_trials    # section 2
 python3 -m smart_rover.sim.spot_trials     # section 3, some minutes

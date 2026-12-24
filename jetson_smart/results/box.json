@@ -1,0 +1,132 @@
+{
+ "all: told to go back": {
+  "dig-ins": 18,
+  "all of it in a film": 17,
+  "films": 131,
+  "films with a real loss (half of the way, 0.5 s)": 100,
+  "minutes": 635.8,
+  "minutes filmed": 49.0
+ },
+ "all: stands still 3 s": {
+  "dig-ins": 18,
+  "all of it in a film": 0,
+  "films": 12,
+  "films with a real loss (half of the way, 0.5 s)": 0,
+  "minutes": 635.8,
+  "minutes filmed": 6.5
+ },
+ "November to January: told to go back": {
+  "dig-ins": 13,
+  "all of it in a film": 12,
+  "films": 76,
+  "films with a real loss (half of the way, 0.5 s)": 67,
+  "minutes": 184.3,
+  "minutes filmed": 25.5
+ },
+ "November to January: stands still 3 s": {
+  "dig-ins": 13,
+  "all of it in a film": 0,
+  "films": 1,
+  "films with a real loss (half of the way, 0.5 s)": 0,
+  "minutes": 184.3,
+  "minutes filmed": 0.6
+ },
+ "March to November: told to go back": {
+  "dig-ins": 5,
+  "all of it in a film": 5,
+  "films": 55,
+  "films with a real loss (half of the way, 0.5 s)": 33,
+  "minutes": 451.5,
+  "minutes filmed": 23.6
+ },
+ "March to November: stands still 3 s": {
+  "dig-ins": 5,
+  "all of it in a film": 0,
+  "films": 11,
+  "films with a real loss (half of the way, 0.5 s)": 0,
+  "minutes": 451.5,
+  "minutes filmed": 5.9
+ },
+ "pictures: blue_2025-03-10-16-59_1741640472.4": {
+  "pictures": 34,
+  "seconds with pictures": 6.7,
+  "after the stop": 1.4,
+  "films, seconds": []
+ },
+ "pictures: magenta_2024-11-28-12-31_1732815538.7": {
+  "pictures": 60,
+  "seconds with pictures": 11.9,
+  "after the stop": 2.9,
+  "films, seconds": [
+   11.9
+  ]
+ },
+ "pictures: magenta_2025-01-10-11-05_1736525467.0": {
+  "pictures": 57,
+  "seconds with pictures": 11.7,
+  "after the stop": 2.8,
+  "films, seconds": []
+ },
+ "pictures: magenta_2025-01-10-11-05_1736525730.5": {
+  "pictures": 57,
+  "seconds with pictures": 11.9,
+  "after the stop": 2.9,
+  "films, seconds": [
+   11.9
+  ]
+ },
+ "pictures: magenta_2025-01-30-15-03_1738267875.6": {
+  "pictures": 56,
+  "seconds with pictures": 11.8,
+  "after the stop": 2.8,
+  "films, seconds": [
+   11.9
+  ]
+ },
+ "pictures: magenta_2025-01-30-15-03_1738268115.8": {
+  "pictures": 59,
+  "seconds with pictures": 11.9,
+  "after the stop": 2.9,
+  "films, seconds": [
+   12.0
+  ]
+ },
+ "pictures: magenta_2025-03-14-10-27_1741963006.5": {
+  "pictures": 60,
+  "seconds with pictures": 11.8,
+  "after the stop": 2.9,
+  "films, seconds": [
+   11.9
+  ]
+ },
+ "pictures: magenta_2025-10-14-14-15_1760466209.5": {
+  "pictures": 34,
+  "seconds with pictures": 6.6,
+  "after the stop": 1.3,
+  "films, seconds": [
+   6.7
+  ]
+ },
+ "pictures: magenta_2025-11-03-20-32_1762220393.5": {
+  "pictures": 29,
+  "seconds with pictures": 5.7,
+  "after the stop": 1.2,
+  "films, seconds": [
+   5.8
+  ]
+ },
+ "pictures: orange_2025-03-14-09-07_1741958748.5": {
+  "pictures": 60,
+  "seconds with pictures": 11.8,
+  "after the stop": 2.9,
+  "films, seconds": []
+ },
+ "pictures: yellow_2024-11-28-09-44_1732807050.7": {
+  "pictures": 60,
+  "seconds with pictures": 11.8,
+  "after the stop": 2.9,
+  "films, seconds": [
+   11.9
+  ]
+ }
+}

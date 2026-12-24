@@ -207,7 +207,7 @@ without unsoldering them. You can do steps D1 to D4 at any time: they are done o
 You need the helper converter at 8.0 V (D3) and about 1.5 hours (a guess). Nothing of this goes to waste: the motors with their wires move to the new body.
 
 1. **Step D5** for the two small motors: tabs, wires, one second of running each. Four pieces of the thinnest wire (28 AWG): 39 red 110 mm, 40 black 125 mm, 41 red 175 mm, 42 black 185 mm.
-2. Both motors into the body (run sheet steps 4.3 and 4.4; 4.3 also shortens the leg motor's shaft). A pen dot on the end of each shaft, so that you see it turn. Their four wires come out at the front on the right. **Nothing on the motor shafts:** no arms, no leg, no round shafts.
+2. Both motors into the body (run sheet steps 4.3 and 4.4; 4.3 also shortens the leg motor's shaft). A pen dot on the end of each shaft, so that you see it turn. Their four wires come out at the front on the right. **Nothing on the motor shafts:** no arms, no leg, no round shafts. The one exception is the sheet `docs/build/one_motor/ONE_MOTOR.pdf`: there the leg alone lifts the plastic dart, fed by a cable, no cell.
 3. A finger on top of the motor that lowers the drills: nothing holds it down yet.
 4. Which way do they turn? Helper converter, big battery out. Red clip on the motor's RED wire, black clip on its BLACK wire. Battery in for **one second**, battery out.
    Look from the dart's LEFT side (nose to your right):

@@ -442,7 +442,7 @@ def main(argv=None, show="demo"):
     p.add_argument("--height", type=float, default=.40 if is_watch else .20, help="lens above the ground, m")
     p.add_argument("--pitch", type=float, default=15 if is_watch else 20, help="camera looks down by this many degrees")
     p.add_argument("--window", action="store_true", help="a window, not the whole screen")
-    p.add_argument("--save", help="also write the screen into this video file (.mp4)")
+    p.add_argument("--save", help="also write the screen into this video file (.mp4 or .avi; only an .avi can still be opened after a power cut)")
     p.add_argument("--seconds", type=float, default=1e9, help=argparse.SUPPRESS)
     if is_watch:
         p.add_argument("--read", nargs="+", metavar="FILE", help="read notes of earlier walks, no camera needed")
@@ -542,7 +542,7 @@ def main(argv=None, show="demo"):
                 said = word
             if a.save:
                 if film is None:
-                    film, due = cv2.VideoWriter(a.save, cv2.VideoWriter_fourcc(*"mp4v"), 15, (W, H)), time.monotonic()
+                    film, due = cv2.VideoWriter(a.save, cv2.VideoWriter_fourcc(*("MJPG" if a.save.lower().endswith(".avi") else "mp4v")), 15, (W, H)), time.monotonic()
                     if not film.isOpened():
                         print(f"I can't write the film {a.save}. I go on without it.")
                         a.save, film = None, None

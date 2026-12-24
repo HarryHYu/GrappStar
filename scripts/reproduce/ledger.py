@@ -42,12 +42,9 @@ def claims(F):
         return [f"{x[0]}, {x[1]} and {x[2]} m with 1, 2 and 3 springs", *(f"| {i + 1} | {v[i]} m/s | {x[i]} m | {t[i]} s | {g[i]} g |" for i in range(3)), f"falls from {r['0.25']:.1f} to {r['1.5']:.1f} m",
                 f"Each spring gives {a[0]['at_34']['energy_j']:.1f} J, three give {h['spring_j']:.1f} J. About {h['lost_j'] - .001:.1f} J go into friction", f"The rest moves {h['moving_g']:.0f} g", f"That gives {v[2]} m/s, and the dart carries {ke:.1f} J",
                 f"{h['spring_j']:.2f} J - {h['lost_j']:.2f} J of losses = {move:.2f} J. They move {h['moving_g'] / 1000:.3f} kg: root of (2 x {move:.2f} / {h['moving_g'] / 1000:.3f}) = {h['v_mps']:.2f} m/s. The full model gives {d['at_34']['v_muzzle']:.2f}",
-                f"the dart flies {h['range_no_drag_m']:.1f} m in", f"pulls at the line with {d['spin_up']['drag_n']:.2f} N", f"The full model gives {x[2]}. So the missing metre", f"Three drawn springs hold {h['spring_j']:.1f} J, and the dart flies with about {ke:.1f} J",
-                f"hits its bumpers with about {round(d['stop']['peak_force_n'], -2):.0f} N, perhaps more than {d['stop']['stiffest_tpu']['peak_n'] // 100 * 100:.0f}", f"gives {reel['k_n_per_a_full']:.1f} N for each ampere, 50 N at {reel['tow_50n']['full']['current_a']:.1f} A",
+                f"the dart flies {h['range_no_drag_m']:.1f} m in", f"pulls at the line with {d['spin_up']['drag_n']:.2f} N", f"The full model gives {x[2]}.", f"Three drawn springs hold {h['spring_j']:.1f} J, and the dart flies with about {ke:.1f} J",
+                f"hits its bumpers with about {round(d['stop']['peak_force_n'], -2):.0f} N, perhaps more than {d['stop']['stiffest_tpu']['peak_n'] // 100 * 100:.0f}", f"gives {reel['k_n_per_a_full']:.1f} N for each ampere above 1.5 A, 50 N at {reel['tow_50n']['full']['current_a']:.1f} A",
                 f"| {reel['k_n_per_a_full']:.1f} N per ampere |", f"| {a[1]['at_34']['energy_j'] + 1e-6:.1f} J for 2 springs", f"| {', '.join(v)} m/s |", f"| {', '.join(x)} m; from the floor", f"{h['spring_j']:.1f} J and {x[2]} m"]
-
-    def springs():
-        return [f"Other springs that still fit the maker's limits give {F.find('scripts_reproduce_spring_range.py.printed', r'three springs: ([^\n]*) m')} m"]
 
     def land():
         n = [re.findall(r"^smooth ground, this part: (\d+) of (\d+)", F.text(f"scripts_reproduce_landings.py_{i}_4.printed"), re.M) for i in range(4)]; good, all_ = (sum(int(p[0][k]) for p in n) for k in (0, 1))
@@ -60,16 +57,16 @@ def claims(F):
             sec = t.split("== " + key)[1].split("\n==")[0]; q = [re.search(rf"{w}\s+90 s, rope[^|]*\|\s*(\d+) % \|\s*(\d+) %", sec).groups() for w in ("first", "second")]; o.append(f"| {name} | {q[0][0]} % | {q[0][1]} % | {q[1][0]} % | {q[1][1]} % |")
             if key == "settled loam":
                 s = q
-        return o + [f"{s[0][0]} to {s[1][0]} of 100 soils by two sums", f"past 2 cm in {s[0][0]} and {s[1][0]} of 100 soils by two sums", f"1 to 2 N: {s[0][0]} and {s[1][0]} %"]
+        return o + [f"past 2 cm in {s[0][0]} to {s[1][0]} of 100 soils, all the way in {s[0][1]} to {s[1][1]}, by two sums", f"past 2 cm in {s[0][0]} and {s[1][0]} of 100 soils by two sums", f"past 2 cm: {s[0][0]} and {s[1][0]} %"]
 
     def hold():
         q = [F.find("kedge/soil/ranges.py.printed", rf"{k}\s+10/50/90 %: \[[\d.]+, ([\d.]+),") for k in ("settled moist loam", "dry firm sand", "dug loose bed")]; q = [f"{float(x):.0f}" for x in q]
-        return [f"about {q[0]} N, 20 to 60 N is likely", f"about {q[1]} N, 3 to 14 N is likely", f"{q[0]} N and {q[1]} N, with wide ranges", f"| {q[0]} N, likely 20 to 60 N (dug bed {q[2]} N) |", f"| {q[1]} N, likely 3 to 14 N |"]
+        return [f"about {q[0]} N, 20 to 60 N is likely", f"about {q[1]} N, 3 to 14 N is likely", f"{q[0]} N and {q[1]} N, with wide ranges", f"{q[0]} N, likely 20 to 60 N, all the way in", f"| {q[1]} N, likely 3 to 14 N |"]
 
     def there():
         t = F.text(D + "hold_there/hold.txt").split("== settled loam")[1].split("\n==")[0]
         q = [re.search(rf"where the dart stops, {w}\s+sum: .*?holds ([\d.]+) .*?38 N in (\d+) %; with a firm top .*?38 N in (\d+) %", t).groups() for w in ("first", "second")]
-        return [f"the middle hold is only {float(q[0][0]):.0f} and {float(q[1][0]):.0f} N, and {q[0][1]} and {q[1][1]} of 100 soils hold 38 N", f"{q[0][2]} and {q[1][2]} of 100 [S52]", f"only {float(q[0][0]):.0f} or {float(q[1][0]):.0f} N, by two sums"]
+        return [f"the middle hold is only {float(q[0][0]):.0f} and {float(q[1][0]):.0f} N, and {q[0][1]} and {q[1][1]} of 100 soils hold 38 N", f"{float(q[0][0]):.0f} or {float(q[1][0]):.0f} N at the depth the drills reach, by two sums", f"{float(q[0][0]):.0f} or {float(q[1][0]):.0f} N at the depth reached"]
 
     def tips():
         t = F.json("docs/rover/sums/tipover.json"); q = {k: f"{t[f'{k}_300']['steps']['0'][0]:.0f}" for k in (3, 5, 10, 15)}
@@ -94,7 +91,7 @@ def claims(F):
     def wheels():
         t = F.text(W + "wheels_first/wheels_first.txt"); q = lambda k: float(re.search(rf"^{k}\s+new log\s+\[([\d.]+)", t.split("4. HELP NEEDED")[1], re.M)[1])  # noqa: E731
         n, b = q("narrow, smooth"), max(q("big and wide, low ribs"), float(re.search(r"^big and wide, low ribs\s+new log\s+\[[\d.]+, ([\d.]+)", t.split("4. HELP NEEDED")[1], re.M)[1]))
-        return ["at most about 1 of 100 crossings, on the narrow smooth wheels of our cart in about half of them (42 to 84)" if 45 <= n <= 55 and b <= 1.5 else f"{b} and {n} of 100"]
+        return ["at most about 1 of 100 gentle crossings, on the narrow smooth wheels of our cart in about half of them (42 to 84)" if 45 <= n <= 55 and b <= 1.5 else f"{b} and {n} of 100"]
 
     def dig():
         t = F.text(W + "who_gets_stuck/point_of_no_return/src/dig.txt"); q = [float(x) for a in re.findall(r"no return \(0\.3 x weight\): sum 1 \[([^\]]*)\] sum 2 \[([^\]]*)\]", t) for s in a for x in s.split(",") if re.match(r"^\s*[\d.]+$", x)]
@@ -102,11 +99,11 @@ def claims(F):
 
     def tries():
         t = F.text("docs/review/peer_review/sums/power.txt"); a = re.search(r"\n\s+30 %\s+(\d+) %\s+(\d+) %\s+(\d+) %", t).groups(); f = re.search(r"0 of 10 -> true rate up to (\d+) %; .*? 15 (\d+) %", t).groups()
-        return [f"a factor of 1.5 in {a[1]} % of cases, 25 % more in only {a[0]} %", f"0 of 10 still allows a true rate of {f[0]} %", "from 85 % takes about 15 tries each" if int(f[1]) >= 75 else "more than 15 tries"]
+        return [f"a factor of 1.5 in {a[1]} % of cases, 25 % more in only {a[0]} %", f"0 of 10 still allows a true rate of {f[0]} %"]
 
     def redo():
         t = F.text("docs/review/peer_review/sums/redo.txt"); a = re.search(r"mine 5 s if every turn bites; 9 to 15 s means only (\d+) to (\d+) %", t).groups(); s = re.search(r"at 14\.7 mm \| [^|]*\| mine (\d+) N", t)[1]; h = float(re.search(r"stop at 39 N on the PLA frame: (\d+) %", t)[1])
-        return [f"only {a[0]} to {a[1]} % of each turn counts", f"2.89 / 0.0147 = {s} N", "about half of all gardens would end at the stop" if 40 <= h <= 60 else f"{h} % of all gardens"]
+        return [f"only {a[0]} to {a[1]} % of each turn counts", f"2.89 / 0.0147 = {s} N", "about half of all gardens would show only" if 40 <= h <= 60 else f"{h} % of all gardens"]
 
     def old_law():
         t = F.text("docs/review/second_sums/a_out.txt") + F.text("docs/review/second_sums/e_out.txt"); n = re.search(r"\(302 mm, 38\.4 N\): stated ([\d.]+) N", t)[1]; return [f"gave {n} N at 302 millimetres"]
@@ -128,11 +125,11 @@ def claims(F):
         def mid(name, cracked):
             a = re.search(rf"^\s+{name}\s+[\d.]+ .*?\|\s+[\d.]+\s+([\d.]+)", t, re.M)[1]; b = re.search(rf"flanks cracked: {cracked}\s+[\d.]+\s+([\d.]+)", t)[1]; return (round(float(a)) + round(float(b))) / 2
         q = [mid(k, k) for k in ("settled", "dug bed", "damp sand", "dry sand")]
-        return [f"{up(q[0])} N instead of 38, {up(q[1])} instead of 17, {up(q[2])} instead of 14 and {q[3]:.1f} instead of 6"]
+        return [f"{up(q[0])} N instead of 38 and {q[3]:.1f} instead of 6"]
 
-    def crossings():
-        t = F.text(W + "which_way/wheels_new_fit.txt"); n = re.search(r"^\s+narrow, smooth .*\|\s*[\d.]+ \|\s*([\d.]+)\s*$", t, re.M)[1]; b = re.search(r"^\s+big and wide, low ribs .*\|\s*[\d.]+ \|\s*([\d.]+)\s*$", t, re.M)[1]
-        return [f"in about {float(n) - .01:.0f} on narrow smooth wheels, in {'under 1' if float(b) < 1 else b} on ribbed ones 5 cm wide"]
+    def edge():
+        a = F.find(W + "scoop_checked/bite.txt", r"light 104 g   as printed, 0\.5 mm\s+strict\s+(\d+)"); b = F.find(W + "scoop_edge/blunt.txt", r"light 104 g   edge 0\.32 mm:\s+(\d+)")
+        return [f"slides in {a} of 100 dry sands with an edge of 0.5 mm and in {b} with the new one"]
 
     def wedge():
         q = [float(x) for x in F.find("kedge/soil/dart_hold.py.printed", r"wedge   drill friction 18\.8 deg:([^\n]*)").split()][:4]; return [f"it gives {min(q):.0f} to {max(q):.0f} N"]
@@ -172,7 +169,7 @@ def claims(F):
         q = [m for m in log("systest/harness.py", r"=== \w+: (PASS|FAIL)")]
         if len(q) < 23 or not all(q):
             raise NotRun("the missions")
-        return [f"| {sum(m[-1] == 'PASS' for m in q)} of {len(q)} |", f"{sum(m[-1] == 'PASS' for m in q)} of {len(q)} in software"]
+        return [f"(launcher 3.0.8, dart 4.7) | {sum(m[-1] == 'PASS' for m in q)} of {len(q)} |", f"{sum(m[-1] == 'PASS' for m in q)} of {len(q)} in software"]
 
     def slopes():
         n = [[int(x) for x in m] for m in re.findall(r"^(?:DIFFERS )?v48_(?:slope|thrown)_\w+?_(?:10|12|15)_\d+: (\d+) of (\d+)", F.text("scripts_reproduce_landings.py_*_4.printed"), re.M)]
@@ -188,7 +185,7 @@ def claims(F):
     def short_hold():
         q = [f"{float(F.find('kedge/soil/ranges.py.printed', rf'{k}' + r'\s+10/50/90 %: \[[\d.]+, ([\d.]+),')):.0f}" for k in ("settled moist loam", "dry firm sand")]
         return [f"about {q[0]} N in settled garden soil, and only about {q[1]} N in dry sand"]
-    return [(R, f) for f in (throw, springs, land, bite, hold, there, tips, need, which, light, wheels, dig, tries, redo, strong, mass, program, second, crossings, wedge, shallow, guesses, dart_program, base_program, rover_program, missions)] + [(S, f) for f in (short, short_hold, old_law, slopes)]
+    return [(R, f) for f in (throw, land, bite, hold, there, tips, need, which, light, wheels, dig, tries, redo, strong, mass, program, second, edge, wedge, shallow, guesses, dart_program, base_program, rover_program, missions)] + [(S, f) for f in (short, short_hold, old_law, slopes)]
 
 
 SKIP = re.compile(r"\[[SR]\d+\]|\]\([^)]*\)|`[^`]*`|https?://\S+|\b(?:v|D|M|A)\d+(?: x \d+)?\b|(?:[Ss]ections?|[Ff]igures?|[Aa]ppendix|table|[Tt]est|program|versions?|round|S|page) \d[\d.]*(?:[a-z]\b)?(?:(?:,| and| to) \d[\d.]*)*|\b\d+ (?:November|December|January)(?: \d{4})?|\b(?:19|20)\d\d\b|^\d+\. |3D|\b\d+[a-z]{1,2} to \d+[a-z]{1,2}\b")
@@ -231,13 +228,21 @@ def rest(md, covered):
     return out
 
 
+def compare(q, md):
+    """same: it stands there word for word. differs: the same words with another number. reworded: neither, somebody has to look and change claims() above"""
+    if q in md:
+        return "same", q
+    n = r"(?:\d[\d.,]*\d|\d)"; m = re.search(n.join(re.escape(x) for x in re.split(n, q)), md)
+    return ("differs", m[0]) if m else ("reworded", "")
+
+
 def check(root, out, remade=()):
     F = Fresh(out); res = []; covered = {R: [], S: []}
     for f, make in claims(F):
         md = flat(open(os.path.join(root, f), encoding="utf8").read())
         try:
             for q in make():
-                ok = flat(q) in md; res.append(("same" if ok else "differs", f, "the report has no such words" if not ok else q, q)); covered[f].append(flat(q))
+                state, says = compare(flat(q), md); res.append((state, f, says, q)); covered[f] += [says] if state in ("same", "differs") else []
         except NotRun as x:
             res.append(("not run", f, make.__name__, str(x)))
         except (AttributeError, TypeError, ValueError, IndexError, KeyError) as x:                # the program prints something else than it did when this list was written
@@ -275,7 +280,7 @@ if __name__ == "__main__":
     for r in a:
         if r[0] != "same" or "-v" in sys.argv:
             print(*r, sep=" | ")
-    print({k: sum(r[0] == k for r in a) for k in ("same", "differs", "not run")}, {f: sum(len(x[2]) for x in v) for f, v in n.items()})
+    print({k: sum(r[0] == k for r in a) for k in ("same", "differs", "reworded", "not run")}, {f: sum(len(x[2]) for x in v) for f, v in n.items()})
     if "-r" in sys.argv:
         for f, v in n.items():
             for x in v:

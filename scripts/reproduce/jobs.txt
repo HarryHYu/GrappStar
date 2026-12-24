@@ -5,7 +5,6 @@
 
 # ---- the launcher: throw, winch, strength (report, sections 5 and 7.1)
 sums  |  470 | - | base/physics | {sums} d51.py | -
-sums  |  230 | - | . | {sums} scripts/reproduce/spring_range.py | -
 sums  |  230 | - | base/physics | {sums} motor_chain.py | -
 sums  |  230 | - | base/physics | {sums} holds.py | -
 sums  |  230 | - | base/physics | {sums} backstop.py | -
@@ -171,6 +170,18 @@ sums  |  240 | - | docs/next_version/light_launcher/src | {sums} weigh_present.p
 sums  |  350 | - | jetson_smart | {rover} -m smart_rover.sim.early_trials | results/early.json
 sums  |  240 | - | docs/report/predictions | {sums} collect.py | -
 sums  |  270 | g++ bash | . | T=t1_home_sticks.cpp bash docs/review/firmware_base_tests/run.sh | -
+sums  |  400 | - | docs/next_version/scoop_edge | {sums} blunt.py | blunt.txt
+sums  |  240 | - | docs/next_version/scoop_edge | {sums} lip.py | lip.txt
+sums  |  400 | - | docs/next_version/scoop_drop | {sums} by_hand.py | by_hand.txt
+sums  |  300 | - | docs/next_version/scoop_drop | {sums} hold10.py | hold10.txt
+sums  |  240 | - | docs/next_version/scoop_checked | {sums} bite.py | bite.txt
+sums  |  260 | - | docs/next_version/drill_bite/turning | {sums} start70.py | start70.txt
+sums  |  260 | - | docs/next_version/which_ground | {sums} careful.py | careful.txt
+sums  |  240 | - | docs/next_version/proof_holes | {sums} luck.py | luck.txt
+sums  |  240 | - | docs/next_version/wheels_first/rib_ring | {sums} no_printer.py | no_printer.txt
+sums  |  240 | - | docs/report/is_it_normal | {sums} outliers.py | -
+more  |  300 | - | docs/next_version/scoop_checked | {sums} edge_check.py | edge_check.txt
+more  |  240 | - | docs/next_version/rope_from_the_start | {sums} sums.py | sums.txt
 # ---- do the sentences of the reports still agree with the files they name?
 tests |  100 | - | . | {sums} -c "import sys; sys.path.insert(0, 'docs/report'); import make_report as m; sys.exit(not m.check_numbers())" | -
 tests |  100 | - | . | {sums} -c "import sys; sys.path.insert(0, 'docs/report/short'); import make_short as m; sys.exit(not m.check(open('docs/report/short/SHORT_REPORT.md', encoding='utf8').read()))" | -

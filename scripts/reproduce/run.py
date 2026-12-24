@@ -265,7 +265,8 @@ def main():
              ("passed", "tests passed"), ("failed", "**failed**"), ("can not run here", "can not run here"))))
     if claims:
         bad = [c for c in claims if c[0] == "differs"]; L.append(f"\n## Numbers of the reports\n\n{sum(c[0] == 'same' for c in claims)} sentences agree with the fresh results, {len(bad)} do not, "
-                 f"{sum(c[0] == 'not run' for c in claims)} could not be checked because their job did not run.\n")
+                 f"{sum(c[0] == 'not run' for c in claims)} could not be checked because their job did not run"
+                 + (f". In {sum(c[0] == 'reworded' for c in claims)} the words of the report are new, somebody has to change scripts/reproduce/ledger.py: " + "; ".join(c[3] for c in claims if c[0] == "reworded") if any(c[0] == "reworded" for c in claims) else "") + ".\n")
         L += ["| Report | It says | The program says now |\n|---|---|---|"] + [f"| {c[1]} | {c[2]} | {c[3]} |" for c in bad] if bad else []
         L.append(f"\nNumbers that no program here makes again, each with its source: {', '.join(f'{sum(len(x[2]) for x in v)} in {os.path.basename(f)}' for f, v in left.items())}. The list: .reproduce/NOT_REMADE.md\n")
         open(os.path.join(OUT, "NOT_REMADE.md"), "w", encoding="utf8").write(ledger.page(left))

@@ -47,7 +47,6 @@ In the long report, the short report and the papers 105 pieces of text were buil
 | It says | The program says now | Why |
 |---|---|---|
 | upright after 1409 of 1410 landings (short report: 639 of 640 on slopes) | 1410 of 1410 (640 of 640) | one landing on a 12 degree slope slides away on one computer and stands on another. Such a landing hangs on the last digits |
-| other springs give 4.4 to 5.2 m | 4.4 to 5.1 m | no program printed this number. `scripts/reproduce/spring_range.py` now does |
 | rover program: 579 fast and 29 slow tests | 698 and 32 | tests were added later |
 | whole missions: 23 of 23 | 22 of 23 | in `power_fire` the played person answers "the sled is at the front" to a question that is newer than the test, while the launcher is still drawn. The program stops, as it should. The test needs a new answer |
 | each arm stop takes about 197 N | 197 or 198 N | the program throws random points into the contact and does not fix the start |

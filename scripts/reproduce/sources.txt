@@ -8,6 +8,12 @@ paper: .*(?:0\.\d+\\|cm\}|toprule|\d \d\d\d\d\b.*doi) => A SIZE OF A PICTURE OR 
 paper: => PLAN of the test, fixed before it
 ____ => GUESS written down before the test (S54)
 friction 0\.30 => GUESS or data sheet, an input of the sums (S12)
+dig-ins took under 2\.6|works in made-up clips => MADE by jetson_smart/tools/real_slip.py out of 45 km of recordings by others, not in the project (S55)
+with 28 degrees of friction|rising by 6 degrees|falls by only 6 %|once, with a jerk => MADE by kedge/soil/dart_hold.py (runs here) with other values put in by hand, or by the landing simulation (S30, S56)
+126 pulls => COUNTED while reading: S57 (docs/report/is_it_normal/pulls_of_others.csv)
+We count 15|lies between 40 and 74|only 17 of its 32|A printed ring of ribs => MADE by docs/next_version/which_way and wheels_first, they run here; taken out of their tables by hand (S51, S58, S59)
+a smooth wheel lost 84 % => MEASURED by others: S59
+Garden pulls\. => PLAN of a test (S60)
 Read this first|Main question|Rules\.|Fix the number|\(5 to 8 sentences\) => A RULE OR A NAME, no result
 148 of 150 => MADE by jetson_smart/smart_rover/sim/slip_clips.py, needs free ground photos that are not in the project (S48)
 real pictures the warning|true speed it was 7 of 18 => MADE by jetson_smart/tools/real_slip.py out of 45 km of recordings by others, not in the project (S55)
@@ -36,7 +42,7 @@ at most 2 more soils|62 to 72|1 and 8 of 100|0\.2 N, the weight|1\.3 to 1\.8 N|M
 deep|drills about 5 cm => DRAWING, or a depth chosen for the sum (S3, S52)
 0\.3|0 to 0\.8|judged|0\.7 times => GUESS, the team's judgement (S34, S43)
 factor of about 1\.5 in loam => GUESS, judged from the comparison in S30
-4\.4 to 5\.2 => **no program found**; docs/learn/judges names it as calculated, the sum behind it is not in the project
+
 6 N m, 4\.5 to 12|taken as 6 N m|friction 0\.30|assumed 0\.5 N|stickiness 3 to 8 => GUESS or data sheet, an input of the sums (S12, S30)
 F = 4\.0 N|24 to 265|302 millimetres, and no harder => DATA SHEET of the spring maker, and the law fitted to it (S38)
 \(6\.7 \+ 34\.2\)|In 0\.92 s|0\.92 s\.|On 255 g|5\.1 turns|60 turns a minute|We write 9|14\.7 mm|9 to 15 s => SUM TO DO BY HAND, written out in the report; 9 to 15 s is a guess
@@ -65,3 +71,11 @@ Program 4|program 4\.7|landings after|Simulated landings|slopes of up to|lie loo
 within 5 m|50 kg rover|4 small motors|2 or 3 kg tips|at most 0\.8 kg|must be light => JUDGEMENT drawn from the sums (S43)
 Does it turn upright|At 75 N each stop|Ground \| First sum|Pull in N, rover dug|For c 5 kPa|Launcher program 3|Rover program|same slopes => the slope, load or size put into the sum; the answer is checked
 On 23 and 24 December => A DATE
+rovers of 3, 5 and 10 kg tip first => MADE by docs/next_version/system_sum and docs/next_version/which_ground/careful.py, they run here; taken out of their tables by hand (S31, S43)
+more than 90 of 100 soils => MADE by docs/next_version/drill_bite/hold_there/hold.py, runs here: 8 and 6 of 100 hold 38 N, so more than 90 do not
+So do 15|Our shares => A CHOICE, or a word about how to read the report
+Line post in the tail => the limits: base/spec/D51.md and S56; the factors are checked
+The brake on the drum pulls => SUM TO DO BY HAND, written out in the report
+96 pulls => COUNTED while reading: S57 (docs/report/is_it_normal/pulls_of_others.csv)
+6 bring little => MEASURED by others: S59
+other people's films => MADE by jetson_smart/tools/real_slip.py out of 45 km of recordings by others, not in the project (S55)

@@ -12,6 +12,7 @@
 | Dry sand | **6 N** | 3 to 14 N | 17 N | 2 to 3 times too high |
 | Damp sand | **14 N** | 8 to 25 N | not given | the project's 17 N fits this, not dry sand |
 
+- **"Project says" is the project before this check.** Since then all pages use the best estimates of this table.
 - The project's 49 N and 17 N are not results. They are inputs. The simulation caps each drill at 25 N in loam and 7 N in sand, and two drills plus belly friction give the answer back. The project report says this itself in section 7.5. I found no source for the 25 and the 7.
 - The project's own older pile model, with its third drill in front switched off, gives 7 N in dry sand and 29 N in loam (kedge/out31/phys31/anchor.json, `F_without_foot_N`). That dart had thinner drills (13 mm), so it is only a hint, but it is close to my numbers and not to 17 and 49.
 - With the project's own loam (cohesion 5 kPa, friction angle 28 degrees) my method gives 30 to 43 N. So the 49 N is not absurd. It is about 25 percent high for that soil, and the soil itself is the bigger doubt.

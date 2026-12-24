@@ -1,5 +1,7 @@
 # Start here
 
+*A visitor? This page is for the student who builds it. Yours is the [front page](../../README.md).*
+
 **Today: open the folder [`docs/student`](../student), in it envelope 1, and read sheet 2, [`TODAY`](TODAY.pdf). All sheets you need lie in that folder. This page is for looking things up.**
 
 **Get the files, one line.** On the Mac, in the Terminal (about 280 MB, 2 minutes on a line of 20 Mbit per second):

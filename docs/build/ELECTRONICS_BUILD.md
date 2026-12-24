@@ -335,7 +335,7 @@ VIN+ to VIN-; WiFi access point `KEDGE`, password `grappstar`, address 192.168.4
 |---|---|---|
 | `1` pods down | seen from the dart's LEFT side (nose to your right), the deploy N20 stub turns **ANTICLOCKWISE**, and the pods swing the drills from lying back along the flanks to pointing down and aft | swap wires 39 and 40 at DRV#1 AOUT1 / AOUT2 |
 | `2` leg out | seen from the LEFT, the leg N20 stub turns **CLOCKWISE**: the leg lifts off the tail and swings over the nose | swap wires 41 and 42 at DRV#1 BOUT1 / BOUT2 |
-| `3` drills in | both augers screw in. Seen from the arm (motor) end looking toward the tip: **LEFT auger (left-hand flights) ANTICLOCKWISE, RIGHT auger (right-hand flights) CLOCKWISE**. | both wrong: swap wires 37 and 38 at DRV#2 AIN1 / AIN2. Only one wrong: swap that drill's own two leads on AOUT1 / AOUT2 |
+| `3` drills in | both augers screw in. Seen from the arm (motor) end looking toward the tip: **LEFT auger (left-hand flights) ANTICLOCKWISE, RIGHT auger (right-hand flights) CLOCKWISE**. | **both wrong: first count the dimples** (one = left drill, two = right: a drill fits on the wrong arm too). Exchanged: change the drills, no wire. Dimples right: swap wires 37 and 38 at DRV#2 AIN1 / AIN2. Only one wrong: swap that drill's own two leads on AOUT1 / AOUT2 |
 
 The direction is set by the leads, not in the firmware (`PINS[DEPLOY]` sign stays +1): the key 1 check above decides.
 

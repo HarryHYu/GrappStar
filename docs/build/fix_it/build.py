@@ -88,7 +88,7 @@ def same():
 
 def main():
     if "--pics" in sys.argv: subprocess.run([sys.executable, H + "/make_pics.py"], check=True); subprocess.run(["node", H + "/make_pics.js"], check=True)
-    import tree_i; N, FA = tree_i.N, tree_i.FAULTS
+    import tree_j; N, FA = tree_j.N, tree_j.FAULTS
     bad, src = [], {}
     for i, n in N.items():
         if n["k"] == "m": continue

@@ -2,7 +2,7 @@
 
 Made by `build.py`: it looks for the quoted words in the paper and stops when they are gone. Line = line of the text file, page = page of the sheet.
 
-1044 pages: 43 choices, 351 questions, 89 red pages, 561 answers. 296 fault buttons.
+1046 pages: 43 choices, 353 questions, 89 red pages, 561 answers. 300 fault buttons.
 
 All numbers in these papers are CALCULATED or taken from data sheets unless the paper says measured. Nothing here has been tried on a finished machine.
 
@@ -109,7 +109,7 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 | It shoots too short or too far (Launcher: what is wrong?) | `L13` |
 | The launcher jumps at the shot, or rocks (Launcher: what is wrong?) | `L14` |
 | Something cracked or turned white (Launcher: what is wrong?) | `L15` |
-| The computer does not find the launcher over USB (Launcher: motor, wires, screen) | `bu1` |
+| The computer does not find the launcher, or its text window stays empty (Launcher: motor, wires, screen) | `bu1` |
 | The motor hums or does not turn (Launcher: motor, wires, screen) | `B2` |
 | The motor turns the wrong way (Launcher: motor, wires, screen) | `B3` |
 | The motor turns one way only (Launcher: motor, wires, screen) | `B4` |
@@ -119,8 +119,8 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 | The motor twitches when the computer starts (Launcher: motor, wires, screen) | `B8` |
 | The small computer restarts when the motor starts (Launcher: motor, wires, screen) | `B9` |
 | A green lever does not show on the screen (Launcher: motor, wires, screen) | `B10` |
-| The launcher refuses: a word in capitals (Launcher: motor, wires, screen) | `m_ref` |
-| The launcher stopped with FAULT (Launcher: motor, wires, screen) | `m_flt` |
+| It refuses a command and shows a word in capitals (Launcher: motor, wires, screen) | `m_ref` |
+| It stopped and shows a word in capitals (DART_STUCK, STALL ...) (Launcher: motor, wires, screen) | `m_flt` |
 | NOT_SEATED or SPRINGS_NEED_DART (The launcher refuses. Which word?) | `v_seat_s` |
 | NO_POWER (The launcher refuses. Which word?) | `V2` |
 | CURRENT_SENSOR (The launcher refuses. Which word?) | `V3` |
@@ -206,10 +206,10 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 | A cap, a tongue or another part broke (The plastic dart tonight: what is wrong?) | `ev_k` |
 | Are left and right swapped? (The plastic dart tonight: what is wrong?) | `ev_l1` |
 | The paperclip will not go into the drill (The plastic dart tonight: what is wrong?) | `ev_c1` |
-| The leg jams or will not swing (The plastic dart tonight: what is wrong?) | `ev_g1` |
+| The leg jams or will not swing (The plastic dart tonight: what is wrong?) | `ev_g0` |
 | A part stops or is too tight (The plastic dart tonight: what is wrong?) | `ev_t1` |
 | A drill catches at the corner of the body (The plastic dart tonight: what is wrong?) | `ev_e1` |
-| The lid will not go down (The plastic dart tonight: what is wrong?) | `ev_d1` |
+| The lid will not go down (The plastic dart tonight: what is wrong?) | `ev_d0` |
 | A round shaft falls out (The plastic dart tonight: what is wrong?) | `ev_r1` |
 | The screw goes no deeper (The small screw: what happens?) | `fs_d1` |
 | The small screw only turns on the spot (The small screw: what happens?) | `fs_sp` |
@@ -323,6 +323,10 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 | The speed on the screen is wrong (Webcam on the driving rover: what do you see?) | `wd_sp` |
 | Where do I put the webcam on the rover? (Webcam on the driving rover: what do you see?) | `wd_mt` |
 | It fails the two minute test before the drive (Webcam on the driving rover: what do you see?) | `wd_test` |
+| The thin rim (brim) does not come off (What is wrong with the print?) | `sr_brim` |
+| Launcher: the steel ring does not go in (What is wrong with the print?) | `pg3` |
+| An arm wobbles sideways on its shaft (Dart: what is stuck, loose or wobbles?) | `e2_ar` |
+| A drill comes off its arm (The plastic dart tonight: what is wrong?) | `mo1` |
 
 ## Page by page
 
@@ -2167,3 +2171,5 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 |  |  | docs/review/attack_smart_rover/WEBCAM_PAGE.md:7 | at 25 cm and 30 degrees the program was blind half of the time |
 | `wd_test` | Answer: Do not trust it today | docs/review/attack_smart_rover/WEBCAM_PAGE.md:15 | Drive 20 seconds on firm ground: the screen must say **MOVING** all the time. |
 |  |  | docs/review/attack_smart_rover/WEBCAM_PAGE.md:16 | Do not trust it today. |
+| `ev_d0` | Question: Is a motor already inside the dart? | kedge/pack_v39/img/KEDGE_round11_build_in_pictures.md:243 | **Do not swing them by hand any more, that breaks the gears.** |
+| `ev_g0` | Question: Is a motor already inside the dart? | kedge/pack_v39/img/KEDGE_round11_build_in_pictures.md:243 | **Do not swing them by hand any more, that breaks the gears.** |

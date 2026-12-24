@@ -7,7 +7,7 @@
 It knows the files of both pages: the garden pulls (ENTER_PULLS.html) and the one text file of all other tests (testkit/enter.html, "Send all results").
 For every small test it says ONE sentence, what it means and what you do next, by the rule on that test's own sheet (small_tests.py). Tests without a box on the phone: copy a table from paper/, fill it in, give it to me.
 It never guesses a number. What it cannot read it leaves out, and it says so in plain words. Rules fixed before the first pull:
-  * Two questions: long screw against thick stick (main), long screw against middle stick (control). Round by round, 97 % range, at least 5 rounds.
+  * Two questions: long screw against thick stick (main), long screw against middle stick (control). Round by round, 97 % range, 12 whole rounds.
   * No answer before 12 whole rounds in the same ground: until then only how many rounds there are, no kilos, no comparison, no picture. The line "# ended: settled soil" above the table: nobody goes on there, no answer, the pulls are kept.
   * Two steps. After 12 rounds: yes, no or between = finished. "Not decided" and under half way = stop, no clear difference in this ground. Half way or more = 8 more rounds on another day, rounds 41 to 48, and the same range once more from all of them. That is the last answer. Rounds up to 40 are step 1. Whoever looks twice is fooled more often by luck, so the range is 97 %, not 95 %.
   * A stone, a jerk or something broken takes out that one pull. A round in which one of the two was stopped at its limit is not in the ratio, but it is counted aloud.

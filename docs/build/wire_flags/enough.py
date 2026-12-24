@@ -55,8 +55,8 @@ def table():
 
 T = lambda awg, amp: f"{heat(awg, amp):.0f}"
 RULES = [["Thickness", "10 turns", "Where", "Why, in five words", "Instead"],
-         ["<b>14 AWG</b>", 14, "launcher: driver to big motor", "12 A blocked, 20 A fuse", "2.5 mm² cable. <b>Never thinner</b>"],
-         ["<b>22 AWG</b>", 22, "evenings C, D; dart 1, 3, 7, 8, 12", "carries all current, 2 A", "20 to 24. Not thinner"],
+         ["<b>14 AWG</b>", 14, "launcher: driver to big motor", "12 A blocked, 20 A fuse", "2.5 mm² loudspeaker cable. <b>Never thinner</b>"],
+         ["<b>22 AWG</b>", 22, "evening C; dart 1, 3, 7, 8, 12", "carries all current, 2 A", "20 to 24. Not thinner"],
          ["<b>24 AWG</b>", 24, "dart 15, 16, 17", "5 volts for the computer", "22 or 26"],
          ["<b>26 AWG</b>", 26, "dart 2, 4 to 6, 9 to 11, 13, 14, 18, 19; D-6, 7", "motors or cells, 2 A", "24. Not thinner"],
          ["<b>26 AWG</b>", 26, "launcher, thin wires", "only signals, long, strong enough", "22 to 28"],
@@ -68,26 +68,26 @@ def page():
     return f"""<h1>Is there enough wire?</h1>
 <p>Lay your wire beside a tape measure. Not all jobs come at once: wire of evenings C and D can be used again later. Dart: the new body.</p>
 {rows(*table())}
-<p><b>Evening D: cut D-8 first, one piece of 3.76 m, exactly 28 AWG, no scrap:</b> its resistance measures the current. Launcher: the lead from the battery is made already, you make only the two wires from driver to big motor. The colour of each number stands on its flag, look there first.</p>
+<p><b>Evening D: cut D-8 (green) first, one piece of 3.76 m, exactly 28 AWG, no scrap:</b> its resistance measures the current. Launcher: the lead from the battery is made already, you make only the two wires from driver to big motor. The colour of each number stands on its flag, look there first.</p>
 <h2>How thick, and why. A smaller number is a thicker wire</h2>
 {rows(*turns)}
-<p><b>Kitchen test, no battery:</b> bare 5 cm, twist it, wind it 10 times round a pencil lead or a nail, turns side by side, and measure the 10 turns with a ruler. The table says how long they are, about. 20 AWG: {10 * BUNDLE(20):.0f} mm, 18: {10 * BUNDLE(18):.0f}, 16: {10 * BUNDLE(16):.0f}. Between two numbers: count it as the thinner wire. Or a wire stripper: the notch that takes the skin and no copper has the number.</p>
+<p><b>Kitchen test, no battery:</b> bare 15 cm of a leftover, twist it, wind it 10 times round a nail of 2 mm or thinner, turns side by side, and measure the 10 turns with a ruler. The table says how long they are, about. 20 AWG: {10 * BUNDLE(20):.0f} mm, 18: {10 * BUNDLE(18):.0f}, 16: {10 * BUNDLE(16):.0f}. Between two numbers: count it as the thinner wire. Or a wire stripper: the notch that takes the skin and no copper has the number.</p>
 <h2>A colour is missing</h2>
 <ul><li><b>Red is only plus, black is only minus. Never exchange these two,</b> never use one of them for anything else. No red or black left: another colour with red or black tape at <b>both</b> ends.</li>
 <li>Another colour is fine, another place never. One may stand in for the other: white, yellow, green, blue, purple, grey, orange, red/white. <b>Write the new colour on both flags</b> first, then solder. Two wires beside each other get two colours.</li></ul>
 <h2>Leftovers</h2>
 {rows(["Old thing", "Usual inside", "Good for", "Never for"],
       ["servo lead", "26, thick ones 22", "all 26 in the dart, launcher's thin wires, D-6, D-7", "big motor"],
-      ["USB cable", "green, white 28. Red, black 24 to 28", "signals, practice. Red and black after the kitchen test", "big motor. Dart 39 to 46"],
+      ["USB cable", "green, white 28. Red, black 24 to 28", "signals, practice. Red and black also carry 2 A if the kitchen test says 24 or thicker", "big motor. Dart 39 to 46"],
       ["network cable", "24, eight wires", "practice; launcher's thin wires, if it has many fine strands", "one stiff strand: anything that moves or lies in the dart"],
       ["loudspeaker cable", "0.75 to 2.5 mm²", "<b>2.5 mm², if red under a scratch:</b> the big motor. Mark plus", "0.75 and 1.5 mm² at the big motor"],
-      ["mains cable", "do not cut", "nothing", "<b>everything</b>"])}
-<p>Scratch one bare strand hard with a knife. Red below the silver: copper, good. <b>Silver all the way through: aluminium.</b> It breaks and does not take solder: throw it out.</p>
+      ["mains cable", "do not cut, leave it whole", "nothing", "<b>everything</b>"])}
+<p>Loose cable only, in no socket. Lay one bare strand on wood and scratch it hard with a knife, away from your fingers. Red below the silver: copper, good. <b>Silver all the way through: aluminium.</b> It breaks and does not take solder: throw it out.</p>
 <h2>Too thin for the motor? It gets warm</h2>
 {rows(["After 10 seconds, at most", "14 AWG", "16 (1.5 mm²)", "18 (0.75 mm²)", "22", "26", "28"],
       ["launcher's motor blocked, 12 A", *(f"{T(a, 12)} °C more" if heat(a, 12) < 150 else "<b>melts its skin</b>" for a in (14, 16, 18, 22, 26, 28))],
       ["dart, everything together, 2 A", *(f"{T(a, 2)} °C more" for a in (14, 16, 18, 22, 26, 28))])}
-<p>Calculated, not measured, for no warmth lost. The fuse lets 20 A through for a long time: so <b>1.5 mm² gets too hot at the big motor, only 14 AWG or 2.5 mm² may go there.</b> <b>Never join the two sides of a battery with a wire to try it:</b> that is a short. The honest test comes by itself: motor runs 10 seconds, battery out, feel along the wires. Warmer than lukewarm: stop, thicker wire.</p>"""
+<p>Calculated, not measured, for no warmth lost. The fuse lets 20 A through for a long time: so <b>1.5 mm² gets too hot at the big motor, only 14 AWG or 2.5 mm² may go there.</b> <b>Never join the two sides of a battery with a wire to try it:</b> that is a short. The honest test comes by itself: motor runs free for 10 seconds, battery out, feel along the wires. <b>Never hold or block the motor for a test.</b> A smell or smoke: battery out at once. A cool wire is no proof: the thickness decides. Warmer than lukewarm: stop, thicker wire.</p>"""
 
 
 def build():

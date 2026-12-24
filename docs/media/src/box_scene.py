@@ -203,11 +203,11 @@ def window_light():
 def scene(upright):
     room(); window_light()
     if not upright:
-        cart(-312, 150, -24); motor_card(-12, 168); top = forms(256, 128, -9)
+        cart(-312, 150, -24); motor_card(-18, 168); top = forms(244, 128, -9)
         dart(-335, -130, 28); garden(-160, -128); screw_and_key(-62, -128); scoop_tin(150, -138)
-        pen("pen1", 244, 100, top, 62, "#1f4e8c"); pen("pen2", 272, 92, top, 74, "#232428")
-        luggage_scale(372, -128, -8); DT.glasses(474, 118, 0)
-        E.camera((0.000, -0.800, 0.960), (0.012, -0.004, 0.0), lens=43.0, fstop=16.0, focus=(0.0, -0.08, 0.02))
+        pen("pen1", 232, 100, top, 62, "#1f4e8c"); pen("pen2", 260, 92, top, 74, "#232428")
+        luggage_scale(372, -128, -8); DT.glasses(466, 118, 0)
+        E.camera((0.000, -0.800, 0.960), (0.012, -0.004, 0.0), lens=40.8, fstop=16.0, focus=(0.0, -0.08, 0.02))
     else:
         cart(-112, 372, -22); motor_card(-130, 108); top = forms(146, 250, -6)
         dart(-168, -148, 60); garden(-18, -140); screw_and_key(86, -138); luggage_scale(186, -132, -6)

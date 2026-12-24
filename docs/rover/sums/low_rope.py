@@ -74,7 +74,7 @@ def main():
         r["friction"][str(mu)] = dict(at_the_dart_of_40_now=40 / now, at_the_dart_of_40_hook=40 / hook, winch_for_40_at_the_dart_hook=40 * hook,
                                       sled_pushed_back_at={str(n): dict(now=n * PRE / push_now, hook=n * PRE / push_hook) for n in (1, 2, 3)})
     r["on_sticks_n"] = {str(m): {str(p): on_sticks(m, p) for p in (27, 40, 50)} for m in (3, 5, 10)}
-    r["sand_carries_n"] = {"bare stick end 20 x 40": sand(20, 40), "bare stick end 20 x 100": sand(20, 100), "shoe 70 x 90": sand(70, 90)}
+    r["sand_carries_n"] = {"bare stick end 20 x 40": sand(20, 40), "bare stick end 20 x 100": sand(20, 100), "board 70 x 90": sand(70, 90), "printed shoe 60 x 78": sand(60, 78)}
     r["allowed_two_thirds_n"] = {m: {k: min(40.0, 2 / 3 * v) for k, v in q.items()} for m, q in r["tips_at_n"].items()}
     # 40 N and 50 N, 5 kg, all of it on ONE stick 22 x 22 mm, 300 mm from its last knot: bending in the wood (pine breaks at about 40 N/mm2 along the grain)
     r["stick_bending_n_mm2"] = {str(p): on_sticks(5, p) * 300 / (22 ** 3 / 6) for p in (40, 50)}

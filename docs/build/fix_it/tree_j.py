@@ -74,3 +74,23 @@ item("m_print", "The print stopped half way, or in the night", "s_plate", "rp_st
 item("m_sprt", "The print stopped half way, or in the night", "s_plate", "rp_stop", None, False)
 # the drills turn the wrong way: one tap from the list of the dart, not hidden behind wires and battery
 item("m_mech", "The drills screw out, not in", "d15b", "m_wrong2", 1)
+
+# the day after a failure (three tired readers of another team): the drill's no, and a part that broke while its supports came off
+E("sd_no", "This is a NO. It is a result, not a mistake", [
+    "The number counts. Write the mm, also 0. Photo of the page into the chat.",
+    "Look once: is the point whole? Two dents: turned right? One dent: left?",
+    "Enough for today. Another day: <b>the other drill, a second place, 1 kg, 5 tries.</b> Page 6 of the thin folder.",
+    "Never push harder than 1 kg to get a yes. Print no strong black parts and no launcher now."],
+    [("EW", "In mm along the drill. Not in at all is 0."), ("PN", "right way round (two dents: right, one dent: left)? Point not broken? Then the other drill, in a second place."), ("PN", "**At 1 kg: 5 tries beside the bed, 5 in it.**"), ("BI", "Never push harder than 1 kg."), ("PN", "**the strong black dart parts**"), ("PN", "**all launcher plates, also the key test:**")], risk="dig", kind="ok", pic="d_bite", still="sd1")
+N["sd_no"].update(ol="Written down. Back to the start", sl="Check it step by step")
+item("m_sdrill", "It did not go in at all", "d_bite", "sd_no", 1)
+N["gbt3"].update(still="sd_no", sl="What next")
+E("sup_br", "That happens. Keep both bits", [
+    "<b>A thin tongue</b> of the lid or a tray: tape it, build on.",
+    "<b>Body, arm, leg, shaft, cap or drill:</b> it carries load. Do not glue it, print that one again. The files lie in the print folder, in <b>spare_dart_pieces</b>.",
+    "Look at the sheet <b>00_THIS_BROKE</b> there first: most breaks need no new print.",
+    "Next time: glasses on, pull the support sideways, in small pieces."],
+    [("ON", "tape over the lid, build on"), ("PH", "If something snaps, keep the piece and photograph the broken face."), ("RF", "most breaks need no new print."), ("PH", "its wide ends are only 2 mm thick, snap supports off sideways")], pic="d16", still="ev_k")
+N["sup_br"].update(sl="Which part was it?")
+item("m_print", "It broke when I took the supports off", "d16", "sup_br", 3)
+N["ev_k"]["t"] = "What broke?"

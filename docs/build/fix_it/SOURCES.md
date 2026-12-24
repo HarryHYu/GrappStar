@@ -2,7 +2,7 @@
 
 Made by `build.py`: it looks for the quoted words in the paper and stops when they are gone. Line = line of the text file, page = page of the sheet.
 
-1051 pages: 43 choices, 354 questions, 89 red pages, 565 answers. 306 fault buttons.
+1053 pages: 43 choices, 354 questions, 89 red pages, 567 answers. 308 fault buttons.
 
 All numbers in these papers are CALCULATED or taken from data sheets unless the paper says measured. Nothing here has been tried on a finished machine.
 
@@ -333,6 +333,8 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 | Two things look alike: which is which? (The dart: what is wrong?) | `alike` |
 | The print stopped half way, or in the night (What is wrong with the print?) | `rp_stop` |
 | The drills screw out, not in (Dart: what is stuck, loose or wobbles?) | `m_wrong2` |
+| It did not go in at all (The drill by hand: what happens?) | `sd_no` |
+| It broke when I took the supports off (What is wrong with the print?) | `sup_br` |
 
 ## Page by page
 
@@ -1488,6 +1490,7 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 | `gb3n` | Answer: The ground is too hard for this dart | branch helper/brief: NUMBERS.md:11 | \| Hard dry ground, gravel \| no value \| \| the drills stop part way or do not bite \| |
 |  |  | firmware/dart/BENCH_TEST.md:254 | Release and try again on softer |
 | `gb4` | Answer: Pull gently while the drills turn | kedge/DART_PULLTEST.md:26 | 200 to 300 g on the luggage scale |
+|  |  | git:origin/helper/anchor-tests:docs/next_version/drill_bite/MORE_PUSH.md:5 | More than about 1 N of rope helps only after the points are 1 cm in; before that the dart slides. |
 |  |  | firmware/dart/BENCH_TEST.md:253 | drags the dart out of its holes instead |
 |  |  | testkit/protocols/T1_drill_bite.md:47 | 5 misses in a row at 300 g in a dug bed: keep the film. |
 | `gbt0` | Answer: One drill, your fingers, a kitchen scale | docs/next_version/drill_bite/BITE_TEST.md:11 | **two = turn right, one = turn left**, seen from the thick end |
@@ -1723,7 +1726,7 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 | `sr_time` | Question: Is it more than a quarter away from the sheet? | docs/next_version/faster_print/PRINT_THESE_NEXT.pdf page 2 | Time or grams more than a quarter off? Stop, send a photo. |
 |  |  | docs/next_version/faster_print/PRINT_THESE_NEXT.pdf page 1 | about 2.9 hours, 110 g of PLA |
 |  |  | docs/next_version/faster_print/PRINT_THESE_NEXT.pdf page 2 | 178 minutes (2 h 58), 95 g, PLA |
-|  |  | docs/next_version/faster_print/PRINT_THESE_NEXT.pdf page 2 | Choose that: up to a third less time is then right. |
+|  |  | docs/next_version/faster_print/PRINT_THESE_NEXT.pdf page 2 | Choose that: up to a third less time |
 | `sr_timey` | Answer: Do not print yet | base/print_sets/ready/HOW_TO_OPEN_AND_PRINT.pdf page 1 | If not: close without saving, open the file again. |
 |  |  | docs/next_version/faster_print/PRINT_THESE_NEXT.pdf page 2 | Time or grams more than a quarter off? Stop, send a photo. |
 | `sr_timen` | Answer: Close enough. Print | docs/next_version/faster_print/PRINT_THESE_NEXT.pdf page 2 | Times are calculated, nothing here has been printed yet. |
@@ -1753,7 +1756,7 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 |  |  | jetson_smart/DESK_PLAN.md:44 | type it on the Jetson's own screen, not over ssh |
 |  |  | jetson_smart/start.py:1 | start.py demo     (or: check) |
 | `sc_end` | Answer: Photo of the screen. Enough for today | docs/build/ELECTRONICS_BENCH.pdf page 2 | Or when the same fault comes back three times: photo of the |
-|  |  | jetson_smart/smart_rover/__main__.py:134 | smart_rover_problem.txt |
+|  |  | jetson_smart/smart_rover/__main__.py:135 | smart_rover_problem.txt |
 | `ev_s1` | Question: Can you see the floor of the deep square hole near the nose? | docs/build/dart_one_evening/DART_ONE_EVENING.pdf page 2 | the deep hole goes 38 mm down |
 |  |  | docs/build/dart_one_evening/REHEARSAL.md:12 | Support sits 38 mm deep in a hole of 15 x 19 mm and 27 mm deep in each drill |
 | `ev_s1n` | Answer: Pull it out in small pieces | docs/build/dart_one_evening/DART_ONE_EVENING.pdf page 2 | Glasses on. Cut away from the hand that |
@@ -2204,3 +2207,13 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 |  |  | docs/next_version/faster_print/print_these_next/00_READ_THIS_FIRST.pdf page 3 | The small plate is whole after 45 |
 |  |  | docs/next_version/faster_print/print_these_next/00_READ_THIS_FIRST.pdf page 3 | Print only what is missing: open the file again, click each piece you do not need, press Delete, slice. |
 |  |  | docs/safety/SAFE_THIS_WEEK.md:9 | **Somebody is at home and awake until the print ends.** Big plates start at 7 in the morning. |
+| `sd_no` | Answer: This is a NO. It is a result, not a mistake | testkit/tools/enter_words.js:303 | In mm along the drill. Not in at all is 0. |
+|  |  | docs/report/after_the_drill_test/PLAN_NO.md:11 | right way round (two dents: right, one dent: left)? Point not broken? Then the other drill, in a second place. |
+|  |  | docs/report/after_the_drill_test/PLAN_NO.md:11 | **At 1 kg: 5 tries beside the bed, 5 in it.** |
+|  |  | docs/next_version/drill_bite/BITE_TEST.md:39 | Never push harder than 1 kg. |
+|  |  | docs/report/after_the_drill_test/PLAN_NO.md:22 | **the strong black dart parts** |
+|  |  | docs/report/after_the_drill_test/PLAN_NO.md:23 | **all launcher plates, also the key test:** |
+| `sup_br` | Answer: That happens. Keep both bits | docs/build/dart_one_evening/DART_ONE_EVENING.pdf page 2 | tape over the lid, build on |
+|  |  | kedge/pack_v37/KEDGE_v37_after_the_print.pdf page 5 | If something snaps, keep the piece and photograph the broken face. |
+|  |  | docs/next_version/faster_print/print_these_next/00_READ_THIS_FIRST.pdf page 3 | most breaks need no new print. |
+|  |  | kedge/pack_v37/KEDGE_v37_after_the_print.pdf page 2 | its wide ends are only 2 mm thick, snap supports off sideways |

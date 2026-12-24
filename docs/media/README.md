@@ -1,6 +1,6 @@
 # Pictures and films
 
-Everything in this folder is a **computer picture of the design, not a photo**. The shapes are the real CAD files of the dart and the launcher that are in this repository (the same files the parts are printed from). Nothing of this version has been fired or tested in soil yet. The movements come from calculations, not from measurements.
+Everything in this folder is a **computer picture of the design, not a photo**. The shapes are the real CAD files of the dart and the launcher that are in this repository (the same files the parts are printed from). Nothing has ever been fired or tested in soil. The movements come from calculations, not from measurements.
 
 **Using one of these pictures or films somewhere else? Take these words with it: "Computer picture, not a photo. Nothing has been tested."** For a film: "Computer animation from our own calculation, not filmed." The tables below say what a picture shows, not what has happened.
 
@@ -11,6 +11,8 @@ What we chose ourselves: the colours, how shiny the plastic is, the soil, the gr
 The launcher changed a little while the pictures were being made. turn_launcher shows it as drawn on 24 December 2026; i_build_launcher2, j_gears and m_glass_launcher show the shapes of 23 December. In the older pictures and films the corner of the side plates, the two bridges on the deck, the sled's cross piece and the floor of the winch still have their earlier shape; the differences are a few millimetres.
 
 ## Pictures
+
+Which one stands where, and which are used by nothing: [WHERE_THEY_BELONG.md](WHERE_THEY_BELONG.md).
 
 | File | What it shows |
 |---|---|
@@ -56,7 +58,7 @@ The launcher changed a little while the pictures were being made. turn_launcher 
 | dart_cut.jpg | The dart cut open along the middle. The orange faces are where the shell is cut; the parts inside are whole. The drill on the near side is left out. The wires follow the paths worked out in the drawing: 47 of the 48; one very short one is missing. |
 | rover_hero.jpg | The loaded launcher on a stand-in rover, on a gentle slope of 8 degrees in low sun. The rover is not our design. |
 | rover_shot.jpg | The calculated shot, 0.03 seconds after the dart has left the launcher, the line behind it. Seen from low beside the stand-in rover. The line is drawn thicker than it is. A clump of leaves floating above the trees was painted out by hand. |
-| drill_macro.jpg | How it should look: one drill of the dart going into loose soil, from very near. The part you see is about 7 cm wide. The crumbs on the thread are put there by us for the picture; nobody has drilled into soil with this version yet. |
+| drill_macro.jpg | How it should look: one drill of the dart going into loose soil, from very near. The part you see is about 7 cm wide. The crumbs on the thread are put there by us for the picture; nobody has drilled into soil yet. |
 | launcher_night.jpg | The launcher alone in the dark, lit from behind. |
 | launcher_studio.jpg | The launcher alone. |
 | cart_sand.jpg, cart_sand_tall.jpg | The test cart with water bottles, sunk to its axles in dry sand, a luggage scale on its cord. Drawn, **nothing pulled yet**. |

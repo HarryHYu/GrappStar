@@ -6,6 +6,9 @@
 
 ![Where the coins go](coins.png)
 
+![The big orange scoop on a table with coins taped on, beside a kitchen scale, tape and scissors](../../../docs/media/coins_on_the_scoop.jpg)
+*Computer picture, not a photograph. The big scoop with its coins on the table. It is not printed yet.*
+
 1. Kitchen scale: two heaps of 60 g **with the same coins in both.** Any coins you have.
 2. Stacks of two. The first ones against the rear bar, the others in front of them, close to the arm. Mirror the other side.
 3. Tape over them, flat and tight. **No tape and no coin at the two front edges.**

@@ -1,5 +1,8 @@
 # Sand test
 
+![One finger holds the line end of the scoop down in the sand, the other hand draws the line](../../../docs/media/finger_on_line_end.jpg)
+*Computer picture, not a photograph. The second morning: one finger on the line end until the scoop moves. The scoop is not printed yet.*
+
 **Do the short one, on two mornings:** [SAND_DAY.pdf](SAND_DAY.pdf), page 1 the first morning (cart), page 2 what the answers mean, page 3 how to turn the wheels by hand, page 4 boxes for sums and spare rounds, page 5 the second morning (scoop). Little time at the beach, about 50 minutes: [SAND_40_MINUTES.pdf](SAND_40_MINUTES.pdf). The long test is on no calendar: [LONG_TEST.pdf](LONG_TEST.pdf). Everything so far is calculated, nobody has pulled any of this.
 
 # Page one: 8 pulls with the cart, 10 with the scoop, on two mornings

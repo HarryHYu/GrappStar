@@ -23,6 +23,9 @@ def prediction():
     for n, f in SCOOPS.items(): P["pieces"][ALL[n]] = {SOILS[s]: dict(zip(("best", "low", "high"), (x * G for x in v))) for s, v in json.load(open(f"{HERE}/{f}"))["from_60_to_120cm"].items()}
     return P
 T975 = [0, 12.71, 4.303, 3.182, 2.776, 2.571, 2.447, 2.365, 2.306, 2.262, 2.228, 2.201, 2.179, 2.160, 2.145, 2.131, 2.120, 2.110, 2.101, 2.093, 2.086, 2.080, 2.074, 2.069, 2.064, 2.060, 2.056, 2.052, 2.048, 2.045, 2.042]
+T985 = [0, 21.205, 5.643, 3.896, 3.298, 3.003, 2.829, 2.715, 2.634, 2.574, 2.527, 2.491, 2.461, 2.436, 2.415, 2.397, 2.382, 2.368, 2.356, 2.346, 2.336, 2.328, 2.320, 2.313, 2.307, 2.301, 2.296, 2.291, 2.286, 2.282, 2.278]      # 97 % range
+TWO_STEPS, STEP1 = (("long screw", "thick stick"), ("long screw", "middle stick")), 40      # these two are looked at twice: after 12 rounds, and once more with rounds 41 to 48 if the first look decided nothing. So 97 %, not 95 % (docs/report/paper/garden_pulls/two_steps.py)
+level = lambda a, b: 97 if (a, b) in TWO_STEPS else 95
 SAME_STOP = {("dart's drill", "thin stick"): 5.0}          # both stop here: with 8 and 5 kg the drill could only lose
 ENOUGH = 5                                                  # fewer pulls than this: no verdict
 
@@ -67,12 +70,18 @@ def verdict(good, q):
     return "SUMS WRONG: holds less than predicted" if m < lo else "inside the predicted range"
 
 
-def compare(pulls, a, b):
-    """A / B, round by round in the same soil: mean ratio and the range in which the true one lies with 95 % (t test on the logs)"""
+def two_steps(pulls):
+    """(the pulls that count for the two questions, was step 2 left out?). If rounds 1 to 40 alone say yes, no or between, the rounds from 41 on are not used"""
+    first = [p for p in pulls if p["round"] <= STEP1]
+    if len(first) == len(pulls): return pulls, False
+    t, m = (compare(first, *q) for q in TWO_STEPS); done = m.get("low", 0) > 1 or t.get("high", 9) < 1; return (first if done else pulls), done
+def compare(pulls, a, b, steps=True):
+    """A / B, round by round in the same soil: mean ratio and the range in which the true one lies with 97 % (the two questions) or 95 % (all other pairs), t test on the logs"""
+    if steps and (a, b) in TWO_STEPS: pulls = two_steps(pulls)[0]
     A, B = ({p["round"]: p for p in pulls if p["piece"] == n and p["end"] in ("out", "limit")} for n in (a, b)); R = sorted(set(A) & set(B))
     top = SAME_STOP.get((a, b), 99); ok = [r for r in R if A[r]["end"] == B[r]["end"] == "out" and max(A[r]["kg"], B[r]["kg"]) < top and A[r]["kg"] > 0 and B[r]["kg"] > 0]; lost = len(R) - len(ok)
     if len(ok) < ENOUGH: return dict(rounds=len(ok), lost=lost)
-    d = [math.log(A[r]["kg"] / B[r]["kg"]) for r in ok]; n = len(d); m, s = st.mean(d), st.stdev(d); w = T975[min(n - 1, 30)] * s / math.sqrt(n)
+    d = [math.log(A[r]["kg"] / B[r]["kg"]) for r in ok]; n = len(d); m, s = st.mean(d), st.stdev(d); w = (T985 if (a, b) in TWO_STEPS else T975)[min(n - 1, 30)] * s / math.sqrt(n)
     return dict(rounds=n, lost=lost, ratio=math.exp(m), low=math.exp(m - w), high=math.exp(m + w), scatter=s / math.sqrt(2))
 
 
@@ -93,6 +102,7 @@ def report(pulls, P, invented):
                 if min(map(len, X)) < ENOUGH: continue
                 m = lambda x, k: f"{st.median(p[k] or 0 for p in x):.2f}"
                 o.append(f"  {a} against {b}, both numbers: first 5 cm {m(X[0], 'first')} against {m(X[1], 'first')} kg, after 60 cm {m(X[0], 'late')} against {m(X[1], 'late')} kg (0 = it had come out). Say both, never only one.")
+        if two_steps(here)[1]: o.append("  Rounds 1 to 12 had decided. The rounds from 41 on are not used for the long screw against the two sticks.")
         for a, b in PAIRS:
             c = compare(here, a, b)
             if "ratio" not in c: continue

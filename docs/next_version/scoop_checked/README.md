@@ -50,7 +50,7 @@ So up to 10 degrees nothing is lost, at 20 degrees 10 to 30 %. A line 12 cm abov
 | 104 g slides on top, of 100 dry sands | 0 | **4** | 50 | 78 | 100 |
 | 140 g | 0 | **0** | 32 | 62 | 95 |
 
-**So file it, measure it, and look again after every pull.** PLA wears. Both front edges and the 10 mm wide tip, from below. **Do not thin the middle rib:** it carries the nose when it lands, and by this sum thinning it brings nothing.
+**So file it, measure it, and look again after every pull.** PLA wears. The makers of the scoop add (sum by hand): a stone at the very tip breaks a 0.3 mm edge at about 12 N, a 0.2 mm one at 8. **So 0.3 mm yes, 0.2 mm no.** A chipped tip is a blunt tip: file again. Both front edges and the 10 mm wide tip, from below. **Do not thin the middle rib:** it carries the nose when it lands, and by this sum thinning it brings nothing.
 
 ## Do not believe the second sum too much either
 

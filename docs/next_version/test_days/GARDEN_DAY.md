@@ -14,7 +14,7 @@
 - [ ] **Slips:** write 1 to 30 big on 30 slips, and P for practice. Day two goes on with the next free number and needs about 20 more: never the same number twice.
 - [ ] **Phones:** charge both and the power bank. 5 GB free on the one that films. On the other a ticking clock app (60 ticks a minute), try it, screen set to stay on.
 - [ ] **Phone page:** open `ENTER_PULLS.html` once on the phone or laptop you will type on. Nothing happens? Take the other one.
-- [ ] **Try the scale:** hang up a bottle, then lift it a little. The number must fall again. It stays? Switch the hold function off. Leave it lying: after how many minutes does it switch itself off? New battery in it?
+- [ ] **Try the scale:** hang up a bottle, then lift it a little. The number must fall again. It stays? Switch the hold function off. Leave it lying: after how many minutes does it switch itself off? New battery in it? Nothing printed and nothing with a battery stays in a closed car.
 - [ ] **Make the cord** (picture): 2 m, a loop in each end. Make two. Tape a ruler on the board.
 
 ![Cord, no knot to untie](img/cord.png)
@@ -59,7 +59,8 @@
 
 - **One pull: at 15 kg** (sticks and screw), when plastic cracks or turns white, when the cord frays.
 - **The day:** after the rounds of that day, good or bad. Finish the round you have begun. **Stop at once, also in the middle of a round:** in a thunderstorm or rain, when a piece breaks and no spare is left, when somebody is hurt, dizzy or too tired, or when strangers or children walk in. Fewer than 5 rounds: no result.
+- **The whole test:** after 12 rounds the program works out the 97 % range of both ratios. If the answer is yes, no or between: finished. If it is "not decided": 8 more rounds on another day, rounds 41 to 48, the same range once more from all 20. That is the last answer, also if it is still "not decided". Never stop before round 12 because it looks clear.
 - **After rain** the ground is another ground. Wait until it feels like before (thumb test), then begin with a whole new round and write "last rain" on a new form.
 - Broke, stopped (rain), cord slipped off, or perhaps a stone: write that word down, photo of the hole, do the whole round again with a new number. **Both rounds go to the reader.** Never leave a pull out because its number looks odd.
 - **Glasses on, both. Nobody in line with the cord, nobody leans over the piece. Never wrap the cord round a hand. Hammer: nobody else within reach.** Who films stands beside the cord, everybody else 3 m away.
-- Not today: wide screw, thin stick, drill, plate, ploughs. They come on a third day.
+- Not today: wide screw, thin stick, drill, plate, ploughs. They come on a later day.

@@ -7,7 +7,8 @@
 It knows the files of both pages: the garden pulls (ENTER_PULLS.html) and the one text file of all other tests (testkit/enter.html, "Send all results").
 For every small test it says ONE sentence, what it means and what you do next, by the rule on that test's own sheet (small_tests.py). Tests without a box on the phone: copy a table from paper/, fill it in, give it to me.
 It never guesses a number. What it cannot read it leaves out, and it says so in plain words. Rules fixed before the first pull:
-  * Two questions: long screw against thick stick (main), long screw against middle stick (control). Round by round, 95 % range, at least 5 rounds.
+  * Two questions: long screw against thick stick (main), long screw against middle stick (control). Round by round, 97 % range, at least 5 rounds.
+  * Two steps. After 12 rounds: yes, no or between = finished. "Not decided" = 8 more rounds on another day, rounds 41 to 48, and the same range once more from all of them. That is the last answer. Rounds up to 40 are step 1. Whoever looks twice is fooled more often by luck, so the range is 97 %, not 95 %.
   * A stone, a jerk or something broken takes out that one pull. A round in which one of the two was stopped at its limit is not in the ratio, but it is counted aloud.
   * Two days or two soils are fine for the ratio, because every round was pulled in one go. The kilos are given for each day alone.
   * Day two begins where the phone page says (it writes down when each round was typed), else at round 7. Other day: --day-two-from 8
@@ -18,7 +19,7 @@ Needs numpy, scipy, matplotlib, Pillow."""
 import argparse, base64, csv, glob, html, io, json, math, os, re, shutil, statistics as st, subprocess, sys
 H = os.path.dirname(os.path.abspath(__file__)); K = os.path.dirname(H); REPO = os.path.abspath(os.path.join(H, *[".."] * 4)); sys.path.insert(0, K)
 import analyse as A
-THREE = ("thick stick", "long screw", "middle stick"); QUESTIONS = (("long screw", "thick stick"), ("long screw", "middle stick")); STOP, PLAN, DAY_TWO, ODD = 15.0, 12, 7, 2.5
+THREE = ("thick stick", "long screw", "middle stick"); QUESTIONS = (("long screw", "thick stick"), ("long screw", "middle stick")); STOP, PLAN, DAY_TWO, ODD, STEP1, LAST = 15.0, 12, 7, 2.5, A.STEP1, 48
 FAKE = re.compile(r"PRETEND|INVENTED|PRACTI[CS]E|MADE.?UP", re.I); KIT = re.compile(r'\{\s*"kit"\s*:\s*"grappstar_testkit"'); HEAD_114 = "**Results (table 11.4 of the test kit)**"; MARK = ("### Garden test: the first real numbers", "*The garden numbers end here. The program from_phone.py wrote them, do not change them by hand.*")
 NAMES = {"thick": "thick stick", "thick peg": "thick stick", "long": "long screw", "screw": None, "stick": None, "mid": "middle stick", "middle": "middle stick", "mid stick": "middle stick", "middle peg": "middle stick", "thin": "thin stick", "wide": "wide screw", "drill": "dart's drill"}
 ENDS = {"out": "out", "limit": "limit", "broke": "broke", "broken": "broke", "stone": "stone", "jerk": "stone", "slipped": "stone", "stopped": "limit"}
@@ -105,9 +106,9 @@ def clean(text, up=False):
     good = [p for p in P if p["kg"]]
     if up: return good, P, said
     for q in odd(good): said.append(f"Look again: round {q['round']}, {q['piece']}, {q['kg']:.2f} kg is far from the other pulls of this piece (middle {q['other']:.2f} kg)." + (f" In newtons it would fit: {q['kg']:.2f} N are {q['kg'] / A.G:.2f} kg." if q["newton"] else "") + " It stays in, I do not take out numbers because they look odd.")
-    main = [p for p in P if p["piece"] in THREE]; last = max([PLAN] + [p["round"] for p in main]) if main else PLAN
+    main = [p for p in P if p["piece"] in THREE]; last = max([PLAN] + [p["round"] for p in main if p["round"] <= STEP1]); plan = [*range(1, last + 1), *range(STEP1 + 1, max([STEP1] + [p["round"] for p in main]) + 1)]
     for n in THREE:
-        no = [r for r in range(1, last + 1) if not any(p["round"] == r and p["piece"] == n for p in main)]
+        no = [r for r in plan if not any(p["round"] == r and p["piece"] == n for p in main)]
         if no and any(p["piece"] == n for p in main): said.append(f"The {n} has no line in round{'s' if len(no) > 1 else ''} {', '.join(map(str, no))}. {'These rounds do' if len(no) > 1 else 'This round does'} not count for the {n}.")
         if not any(p["piece"] == n for p in main): said.append(f"There is no pull of the {n} at all.")
     other = sorted({p["piece"] for p in good} - set(THREE))
@@ -119,11 +120,11 @@ def clean(text, up=False):
     elif all(m) and not 1 / 1.5 < m[1] / m[0] < 1.5: said.append(f"The ground changed between the days: the thick stick held {m[0]:.2f} kg on day one and {m[1]:.2f} kg on day two. The ratios use both days, the kilos stand for each day alone.")
     return good, P, said
 TWO = [DAY_TWO]                                                    # the first round of day two in this table
-def day(p): return 1 if p["round"] < TWO[0] else 2
+def day(p): return 3 if p["round"] > STEP1 else 1 if p["round"] < TWO[0] else 2
 def day_two(text, told):
     """(first round of day two, sentence)"""
     if told: return told, f"Day two begins at round {told}, as you told me."
-    m = re.search(r"^#\s*typed on (.*)$", text, re.M); D = sorted((d, sorted(map(int, r.split()))) for d, r in re.findall(r"(\d{4}-\d\d-\d\d) rounds ([\d ]+)", m[1])) if m else []
+    m = re.search(r"^#\s*typed on (.*)$", text, re.M); D = sorted((d, sorted(x for x in map(int, r.split()) if x <= STEP1)) for d, r in re.findall(r"(\d{4}-\d\d-\d\d) rounds ([\d ]+)", m[1])) if m else []; D = [x for x in D if x[1]]
     if len(D) == 2 and max(D[0][1]) < min(D[1][1]): return min(D[1][1]), f"Day two begins at round {min(D[1][1])}: that is when the page was first used on the second day."
     return DAY_TWO, f"I count from round {DAY_TWO} on as day two. Was it another round? Start me again with --day-two-from and its number."
 def middle(good, n, d=None): v = [p["kg"] for p in good if p["piece"] == n and (d is None or day(p) == d)]; return st.median(v) if v else None
@@ -136,7 +137,7 @@ def odd(good):
     return o
 
 
-def one(good, a, b): return A.compare([dict(p) for p in good], a, b)
+def one(good, a, b): return A.compare([dict(p) for p in good], a, b, steps=False)
 def word(c): return "few" if "ratio" not in c else "more" if c["low"] > 1 else "less" if c["high"] < 1 else "open"
 def answer(good, P=()):
     """both questions, once with everything and once without the odd numbers; the garden is one of: yes, no, between, muddle"""
@@ -149,6 +150,15 @@ def answer(good, P=()):
         if w != "few" and q["says"] in ("more", "less", "open") and w != q["says"]: q["says"] = "spoiled"
     t, m = Q[0]["says"], Q[1]["says"]
     return Q, "between" if (t, m) == ("less", "more") else "yes" if m == "more" else "no" if t == "less" else "muddle"
+def decide(good, P):
+    """the two steps: (questions, garden, step, the pulls that were used, all lines that were used, what to say about it)"""
+    up_to = lambda v: [p for p in v if p["round"] <= STEP1]; main = [p for p in P if p["piece"] in THREE]; more = sorted({p["round"] for p in main if p["round"] > STEP1}); top = max([p["round"] for p in main if p["round"] <= STEP1] or [0]); Q, kind = answer(up_to(good), up_to(P))
+    if kind != "muddle" or not more: 
+        said = [f"There are only {top} rounds so far. The answer counts after round {PLAN}: go on, also if it looks clear now."] if top < PLAN else []
+        if more: said.append(f"The first {PLAN} rounds had decided. The rounds from {STEP1 + 1} on are not used: nobody pulls on until the answer looks better.")
+        return Q, kind, 1, up_to(good), up_to(P), said
+    Q, kind = answer(good, P); n = len({p["round"] for p in good if p["round"] > STEP1 and p["piece"] in THREE})
+    return Q, kind, 2, good, P, [f"The first {PLAN} rounds did not decide, so the rounds from {STEP1 + 1} on count too."] + ([f"Only {n} of the 8 more rounds are there. This is not the last answer: go on to round {LAST}."] if n < 8 else [])
 SAYS = dict(more="clearly more", less="clearly less", open="not decided", few="fewer than 5 rounds, no verdict", shaky="not decided, because the answer hangs on one odd number", spoiled="not decided, because the pulls that were left out would change the answer")
 
 
@@ -158,11 +168,11 @@ def sentences(good, P, Q):
     def ask(c, what):
         if "ratio" not in c: return f"For the long screw against the {c['b']} we have {c['rounds']} usable rounds. That is too few for an answer."
         tail = {"more": "That is a clear difference.", "less": "That is a clear difference.", "open": "So we could not decide which one holds more.", "shaky": "This hangs on one odd number, so we call it not decided.", "spoiled": "With the pulls that we left out the answer would be another one, so we call it not decided."}[c["says"]]
-        return f"The long screw, turned in, held {c['ratio']:.2f} times as much as {what}, hammered in (95 % range {c['low']:.2f} to {c['high']:.2f}, {c['rounds']} rounds). {tail}"
+        return f"The long screw, turned in, held {c['ratio']:.2f} times as much as {what}, hammered in (97 % range {c['low']:.2f} to {c['high']:.2f}, {c['rounds']} rounds). {tail}"
     pr = A.prediction()["pieces"]; k = []
-    for d in (1, 2):
+    for d in (1, 2, 3):
         v = middle(good, "long screw", d); s = sorted({p["soil"] for p in good if day(p) == d and p["piece"] == "long screw"})
-        if v and len(s) == 1 and sum(day(p) == d and p["piece"] == "long screw" for p in good) >= A.ENOUGH: b = pr["long_screw"][A.SOILS[s[0]]]; lo, hi = b["low"] / A.G, b["high"] / A.G; k.append(f"{v:.1f} kg on day {'one' if d == 1 else 'two'} in {s[0]} (calculated before: {b['best'] / A.G:.1f}, range {lo:.1f} to {hi:.1f}: {'inside' if lo <= v <= hi else 'our sums were wrong'})")
+        if v and len(s) == 1 and sum(day(p) == d and p["piece"] == "long screw" for p in good) >= A.ENOUGH: b = pr["long_screw"][A.SOILS[s[0]]]; lo, hi = b["low"] / A.G, b["high"] / A.G; k.append(f"{v:.1f} kg on day {('one', 'two', 'three')[d - 1]} in {s[0]} (calculated before: {b['best'] / A.G:.1f}, range {lo:.1f} to {hi:.1f}: {'inside' if lo <= v <= hi else 'our sums were wrong'})")
     left = sum(p["piece"] in THREE and not p["kg"] for p in P); lim = sum(p["end"] == "limit" for p in ok)
     return [f"In one garden we pulled three printed pieces level out of the ground, {len(ok)} usable pulls, {full} rounds with all three pieces.", ask(q, "a stick as wide as the whole screw"), ask(m, "a stick as thick as its core"),
             "The middle pull of the long screw was " + " and ".join(k) + "." if k else "For a middle pull of the long screw we have fewer than 5 pulls on each day.",
@@ -172,18 +182,19 @@ NEVER = json.load(open(os.path.join(H, "never.json"), encoding="utf-8"))
 
 def figure(good, P, Q, fn):
     import logging, matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt; logging.getLogger("matplotlib.font_manager").setLevel(logging.ERROR)
-    plt.rcParams["font.family"] = ["Liberation Sans", "Arial", "DejaVu Sans"]; C = {"thick stick": ("#2a78d6", "s"), "long screw": ("#d1601f", "o"), "middle stick": ("#5b5b5b", "D")}; SOFT = "#555555"; last = max([PLAN] + [p["round"] for p in P])
+    plt.rcParams["font.family"] = ["Liberation Sans", "Arial", "DejaVu Sans"]; C = {"thick stick": ("#2a78d6", "s"), "long screw": ("#d1601f", "o"), "middle stick": ("#5b5b5b", "D")}; SOFT = "#555555"; R3 = [p["round"] for p in P if p["round"] > STEP1 and p["piece"] in THREE]; last = max([PLAN] + [p["round"] for p in P if p["round"] <= STEP1 and p["piece"] in THREE]); end = last + (max(R3) - STEP1 if R3 else 0); at = lambda r: r if r <= STEP1 else last + r - STEP1
     f, (a, b) = plt.subplots(1, 2, figsize=(10, 4.1), gridspec_kw=dict(width_ratios=[1.75, 1])); top = max([p["kg"] for p in good if p["piece"] in THREE] or [1]) * 1.12
     a.axvspan(TWO[0] - .5, last + .5, color="#f3f2ee", zorder=0); a.text(TWO[0] - .6, top * .985, "day one", ha="right", va="top", color=SOFT, fontsize=9.5); a.text(TWO[0] - .4, top * .985, "day two", ha="left", va="top", color=SOFT, fontsize=9.5)
+    if R3: a.axvspan(last + .5, end + .5, color="#e4e2db", zorder=0); a.text(last + .6, top * .985, "day three", ha="left", va="top", color=SOFT, fontsize=9.5)
     for j, n in enumerate(THREE):
-        c, m = C[n]; X = lambda p: p["round"] + .22 * (j - 1)
+        c, m = C[n]; X = lambda p: at(p["round"]) + .22 * (j - 1)
         for e in ("out", "limit"):
             v = [p for p in good if p["piece"] == n and p["end"] == e]; a.scatter([X(p) for p in v], [p["kg"] for p in v], s=42, marker=m if e == "out" else "^", facecolor=c if e == "out" else "white", edgecolor=c if e == "limit" else "white", linewidth=1.6 if e == "limit" else .7, zorder=3, label=n if e == "out" else None)
         v = [p for p in P if p["piece"] == n and not p["kg"]]; a.scatter([X(p) for p in v], [top * .018] * len(v), s=38, marker="x", color=c, linewidth=1.5, zorder=3, clip_on=False)
-        for d, (x0, x1) in ((1, (.5, TWO[0] - .5)), (2, (TWO[0] - .5, last + .5))):
+        for d, (x0, x1) in ((1, (.5, TWO[0] - .5)), (2, (TWO[0] - .5, last + .5)), *([(3, (last + .5, end + .5))] if R3 else [])):
             k = middle(good, n, d)
             if k: a.plot([x0, x1], [k, k], color=c, lw=1.2, alpha=.75, zorder=1)
-    a.set_xlim(.5, last + .5); a.set_ylim(0, top); a.set_xticks(range(1, last + 1)); a.set_xlabel("round", color=SOFT); a.set_ylabel("highest pull in the first 5 cm, kg", color=SOFT); a.set_title("Every pull. Line = middle of the day", loc="left", fontsize=11, fontweight="bold")
+    a.set_xlim(.5, end + .5); a.set_ylim(0, top); a.set_xticks(range(1, end + 1), [str(r if r <= last else STEP1 + r - last) for r in range(1, end + 1)], fontsize=8 if R3 else None); a.set_xlabel("round", color=SOFT); a.set_ylabel("highest pull in the first 5 cm, kg", color=SOFT); a.set_title("Every pull. Line = middle of the day", loc="left", fontsize=11, fontweight="bold")
     from matplotlib.lines import Line2D
     HA = [Line2D([], [], color=C[n][0], marker=C[n][1], lw=0, ms=6.5, label=n) for n in THREE]
     if any(p["end"] == "limit" for p in good): HA.append(Line2D([], [], color=SOFT, marker="^", mfc="white", lw=0, ms=7, label="stopped at 15 kg"))
@@ -207,9 +218,9 @@ def stamp(fn):
 
 
 def table(good, P, Q):
-    o = ["| Piece | Usable pulls | Middle, day one | Middle, day two | Lowest to highest | Stopped at 15 kg | Left out |", "|---|---|---|---|---|---|---|"]; k = lambda v: f"{v:.2f} kg" if v else "none"
-    for n in THREE: g = [p for p in good if p["piece"] == n]; o.append(f"| {n} | {len(g)} | {k(middle(good, n, 1))} | {k(middle(good, n, 2))} | " + (f"{min(p['kg'] for p in g):.2f} to {max(p['kg'] for p in g):.2f} kg" if g else "none") + f" | {sum(p['end'] == 'limit' for p in g)} | {sum(p['piece'] == n and not p['kg'] for p in P)} |")
-    o += ["", "| Comparison, round by round | Times as much | 95 % range | Rounds | Lost at the stop | Answer |", "|---|---|---|---|---|---|"]
+    D = (1, 2, 3) if any(day(p) == 3 for p in good) else (1, 2); o = ["| Piece | Usable pulls | " + " | ".join("Middle, day " + ("one", "two", "three")[d - 1] for d in D) + " | Lowest to highest | Stopped at 15 kg | Left out |", "|---" * (5 + len(D)) + "|"]; k = lambda v: f"{v:.2f} kg" if v else "none"
+    for n in THREE: g = [p for p in good if p["piece"] == n]; o.append(f"| {n} | {len(g)} | " + " | ".join(k(middle(good, n, d)) for d in D) + " | " + (f"{min(p['kg'] for p in g):.2f} to {max(p['kg'] for p in g):.2f} kg" if g else "none") + f" | {sum(p['end'] == 'limit' for p in g)} | {sum(p['piece'] == n and not p['kg'] for p in P)} |")
+    o += ["", "| Comparison, round by round | Times as much | 97 % range | Rounds | Lost at the stop | Answer |", "|---|---|---|---|---|---|"]
     for q in Q: o.append(f"| {q['a']} / {q['b']} | " + (f"{q['ratio']:.2f} | {q['low']:.2f} to {q['high']:.2f}" if "ratio" in q else "no number | no range") + f" | {q['rounds']} | {q['lost']} | {SAYS[q['says']]} |")
     return "\n".join(o)
 
@@ -262,21 +273,21 @@ def run(fn, up=None, out=None, report=False, root=REPO, two=None):
             if fake: h.write("# PRETEND, INVENTED DATA, NOT A MEASUREMENT\n")
             w = csv.writer(h); w.writerow("soil,round,piece,kg_first_5cm,kg_60_to_120cm,end,note".split(",")); [w.writerow([p["soil"], p["round"], p["piece"], f"{p['kg']:.3f}", 0 if p["end"] == "out" else "", p["end"], ("PRETEND " if fake else "") + p["note"]]) for p in rows]
         return f
-    level = save(good, "clean_table.csv"); upf = save(ug, "clean_table_up.csv") if ug else None; A.read(level)
-    Q, kind = answer(good, P); S = sentences(good, P, Q); T = table(good, P, Q); u = {}
+    Q, kind, step, good, P, words = decide(good, P); said += words; level = save(good, "clean_table.csv"); upf = save(ug, "clean_table_up.csv") if ug else None; A.read(level)
+    S = sentences(good, P, Q); T = table(good, P, Q); u = {}
     for p in ug: u.setdefault(p["round"], {})[p["piece"]] = p["kg"]
     u = [v for v in u.values() if "long screw" in v and "thick stick" in v]; upline = f"Straight up the long screw held more than the thick stick in {sum(v['long screw'] > v['thick stick'] for v in u)} of {len(u)} rounds." if u else ""
     fig = os.path.join(out, pre + "figure.png"); figure(good, P, Q, fig); fake and stamp(fig); pt = paper(level, upf, out, fake)
     if not fake and report: into_report(T, S, out, root)
-    head = dict(yes="The screw held clearly more than a stick as thick as its core.", no="The screw held clearly less than a stick of its full width, and not clearly more than one as thick as its core.", between="The screw held more than its core alone, but less than a stick of its full width.", muddle="Not decided. That is a result too: these pulls cannot tell the pieces apart.")[kind]
+    head = dict(yes="The screw held clearly more than a stick as thick as its core.", no="The screw held clearly less than a stick of its full width, and not clearly more than one as thick as its core.", between="The screw held more than its core alone, but less than a stick of its full width.", muddle="Not decided. " + ("That was the last look. It is a result too: these pulls cannot tell the pieces apart." if step == 2 else f"After round {PLAN} that means: 8 more rounds on another day, numbers {STEP1 + 1} to {LAST}, then once more. That is then the last answer."))[kind]
     tag = (lambda s: "PRETEND: " + s) if fake else (lambda s: s)
-    t = [tag(head), "", "WHAT WAS LEFT OUT OR CHANGED", *(["- " + tag(x) for x in said] or ["- " + tag("Nothing. Every line was used as it is.")]), "", "YOU MAY WRITE (check that every word is true for your day)", *[f"{i}. {tag(x)}" for i, x in enumerate(S, 1)], *([tag(upline)] if upline else []), "", "NEVER WRITE", *[f"{i}. {x}" for i, x in enumerate(NEVER[kind], 1)], "", "THE PAPER'S PROGRAM SAYS", tag(pt)]
+    t = [tag(head), "", "WHAT WAS LEFT OUT OR CHANGED", *(["- " + tag(x) for x in said] or ["- " + tag("Nothing. Every line was used as it is.")]), "", "YOU MAY WRITE (check that every word is true for your day)", *[f"{i}. {tag(x)}" for i, x in enumerate(S, 1)], *([tag(upline)] if upline else []), "", "NEVER WRITE", *[f"{i}. {x}" for i, x in enumerate(NEVER[kind], 1)], "", "THE OLDER PROGRAM OF THE PAPER SAYS (it may still use 95 %, the answer that counts is the one above)", tag(pt)]
     open(os.path.join(out, pre + "result.txt"), "w", encoding="utf-8").write("\n".join(t) + "\n"); open(os.path.join(out, pre + "table.md"), "w", encoding="utf-8").write(("**PRETEND: made-up numbers, nothing was measured**\n\n" if fake else "") + T + "\n")
-    json.dump(dict(pretend=fake, garden=kind, questions=Q, said=said, may=S), open(os.path.join(out, pre + "result.json"), "w"), indent=1)
+    json.dump(dict(pretend=fake, garden=kind, step=step, questions=Q, said=said, may=S), open(os.path.join(out, pre + "result.json"), "w"), indent=1)
     E = html.escape; tb = "".join("<table>" + "".join("<tr>" + "".join(f"<{'th' if i == 0 else 'td'}>{E(c.strip())}</{'th' if i == 0 else 'td'}>" for c in l.strip("|").split("|")) + "</tr>" for i, l in enumerate(x for x in b.splitlines() if not x.startswith("|---"))) + "</table>" for b in T.split("\n\n")); im = base64.b64encode(open(fig, "rb").read()).decode(); L = lambda x, k="ul": f"<{k}>" + "".join(f"<li>{E(y)}</li>" for y in x) + f"</{k}>"
     open(os.path.join(out, pre + "RESULT.html"), "w", encoding="utf-8").write(f"""<!DOCTYPE html><meta charset=utf-8><meta name=viewport content="width=device-width"><title>{pre}Garden test</title><style>body{{font:16px/1.4 Arial,sans-serif;max-width:60em;margin:1em auto;padding:0 1em;color:#111}}table{{border-collapse:collapse;margin:.8em 0;font-size:.92em}}td,th{{border:1px solid #888;padding:.25em .5em;text-align:left}}img{{max-width:100%}}.p{{background:#c1121f;color:#fff;padding:.5em;font-weight:bold}}</style>{'<p class=p>PRETEND: made-up numbers, nothing was measured</p>' if fake else ''}
 <h1>Garden test</h1><p><b>{E(tag(head))}</b></p><img alt="figure" src="data:image/png;base64,{im}"><h2>What was left out or changed</h2>{L([tag(x) for x in said] or [tag('Nothing. Every line was used as it is.')])}{tb}<h2>You may write</h2><p>Check that every word is true for your day.</p>{L([tag(x) for x in S + ([upline] if upline else [])], 'ol')}<h2>Never write</h2>{L(NEVER[kind], 'ol')}""")
-    return dict(out=out, fake=fake, kind=kind, Q=Q, said=said, may=S, text="\n".join(t))
+    return dict(out=out, fake=fake, kind=kind, step=step, Q=Q, said=said, may=S, text="\n".join(t))
 def table_114(text):
     """the lines of the results table, wherever it stands"""
     L = text.splitlines(); k = next((i for i, l in enumerate(L) if l.startswith("| No. | Mean or count |")), None)

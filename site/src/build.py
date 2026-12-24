@@ -116,7 +116,7 @@ def film(m):
 def wide(m):
     n,alt,title,text=(m.group(1).split('|')+['',''])[:4]
     if not film_there(n): return ''
-    return (f'<section class="wide plastic"><video data-play data-poster="{poster(n)}" muted loop playsinline controls preload="none" width="1280" height="720" aria-label="{alt}"><source src="media/films/{n}.mp4" type="video/mp4"></video>'
+    return (f'<section class="wide plastic"><video data-play data-poster="{poster(n)}"{f' poster="{poster(n)}"' if n=='k_glass' else ''} muted loop playsinline controls preload="none" width="1280" height="720" aria-label="{alt}"><source src="media/films/{n}.mp4" type="video/mp4"></video>'
             f'<div class="say3"><h2>{title}</h2><p>{text} <span class="dim">{made(n)}</span></p></div></section>')
 def parts(m):
     of,main=m.group(1).split('|'); main=main.split()
@@ -170,7 +170,7 @@ def page(name):
 <a class="skip" href="#main">Skip to the text</a>
 <header class="bar">
   <a class="name" href="index.html"{cur('index')}>GrappStar</a>
-  <button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+  <button class="menu" type="button" aria-expanded="false" aria-controls="nav" onclick="var n=document.getElementById('nav'),o=n.classList.toggle('open');this.setAttribute('aria-expanded',o);this.textContent=o?'Close':'Menu'">Menu</button>
   <nav id="nav" aria-label="Pages"><ul>{nav}</ul></nav>
   <div class="tow" aria-hidden="true"></div>
 </header>

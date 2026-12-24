@@ -10,7 +10,7 @@ from mission import DATA
 NEAR = 1105.0                                                   # mm: the launcher stands this much nearer than in the mission data (range 4.83 m with the newest springs, base/out/d51/physics)
 GZ = -173.0                                                     # the ground in the base's frame (mm)
 SHOTS = {}
-EV = dict(hero=0.9, hero_tall=0.9, drills=0.9, launcher=0.5, launcher_tall=0.5, launcher_motor=0.5, winch=0.5, flight=0.6, dart_exploded=0.05, dart_cut=0.35, dart_cutout=0.2, launcher_cutout=0.1, rover_hero=0.6, rover_shot=0.6, cart_sand=0.0, cart_sand_tall=0.0, drill_macro=0.8, launcher_night=0.3, sticks=0.8, sticks_tall=0.8, table_test=0.0, table_test_tall=0.0)      # exposure in stops
+EV = dict(hero=0.9, hero_tall=0.9, drills=0.9, launcher=0.5, launcher_tall=0.5, launcher_motor=0.5, winch=0.5, flight=0.6, dart_exploded=0.05, dart_cut=0.35, dart_cutout=0.2, launcher_cutout=0.1, rover_hero=0.6, rover_shot=0.6, cart_sand=0.0, cart_sand_tall=0.0, one_hole=0.55, drill_macro=0.8, launcher_night=0.3, sticks=0.8, sticks_tall=0.8, table_test=0.0, table_test_tall=0.0)      # exposure in stops
 OPT = {}
 
 
@@ -743,6 +743,52 @@ def sticks_tall():
     """the same for a phone: 1080 x 1920"""
     for k, v in (("cam", "0.50,-2.25,0.22"), ("tgt", "0.072,-0.08,0.36"), ("lens", "54"), ("clear", "2.5")): OPT.setdefault(k, v)
     sticks()
+
+
+# ------------------------------------------------------------------------------------------------ one hole: the drill point, the pencil, a hole 1 cm deep
+HOLE = [(0.008, -0.002), (0.062, 0.008)]                         # the empty hole and the one the second drill stands in (m)
+HOLE_R, HOLE_DEEP = 0.0064, 0.0105
+
+
+def auger(name, X, mat):
+    """the printed drill of the dart's left leg (mm; its axis along x, the point at x = 102.6), moved by X"""
+    d = np.load(os.path.join(D.REPO, "kedge", "out37", "drill_leg_L_auger.npz")); v, f = D.weld(d["v"].astype(float), d["f"]); v = v @ X[:3, :3].T + X[:3, 3]
+    q = D.obj(name, D.mesh(name, v * D.MM, f, mat, smooth=35), "DART"); q["print_up"] = [float(x) for x in X[:3, :3] @ [1.0, 0, 0]]; q["dirt"] = 0.10; q["dirt_z"] = 0.0; return q
+
+
+@shot
+def one_hole():
+    """the point of one drill over the soil of a lawn, beside it a pencil and a hole 1 cm deep; a second drill stands in such a hole"""
+    f = E.Field(int(o("seed", 3)), near=(0.22, 0.16), step=0.0006, rough=0.35, flat=[(-0.135, 0.105, -0.05, 0.035, 0.0, 0.035)]); f.build(far=40.0)
+    g_ = bpy.data.objects["ground"]; n = len(g_.data.vertices); v = np.empty(n * 3, np.float32); g_.data.vertices.foreach_get("co", v); v = v.reshape(-1, 3); wet = np.empty(n, np.float32); g_.data.attributes["moist"].data.foreach_get("value", wet)
+    for x, y in HOLE:                                                                                  # pushed in with the pencil: straight walls, a round floor, darker inside
+        d = np.hypot(v[:, 0] - x, v[:, 1] - y); u = np.clip((HOLE_R * 1.12 - d) / 0.0016, 0, 1); z0 = float(f.z(x + HOLE_R * 1.6, y)); v[:, 2] = np.where(u > 0, np.minimum(v[:, 2], z0 - HOLE_DEEP * u), v[:, 2]); wet = np.maximum(wet, u.astype(np.float32))
+    g_.data.vertices.foreach_set("co", v.ravel()); g_.data.attributes["moist"].data.foreach_set("value", wet); g_.data.update()
+    f.crumbs(42000, R=0.34, smin=0.0005, smax=0.0036, p=3.0, clear=[(-0.125, -0.012, -0.015, 0.015), (-0.052, 0.110, -0.047, -0.017)], stones=60, straws=260)
+    def empty(name, keep_out):                                                                        # nothing lies in the holes
+        q = bpy.data.objects.get(name)
+        if not q: return
+        for v in q.data.vertices:
+            for x, y in HOLE:
+                if math.hypot(v.co.x - x, v.co.y - y) < keep_out: v.co.z -= 1.0
+    empty("crumbs", HOLE_R + 0.0022); empty("stones", HOLE_R + 0.008); empty("straw", HOLE_R + 0.016)
+    r = np.random.default_rng(8); sm = E.soil_mat("crumbr", True); src = []
+    for i in range(8): v, g = E.ico(3, 610 + i, 0.24, 0.72); src.append(D.obj("r", D.mesh("r", v, g, sm, smooth=0), "ENV")); src[-1].data.shade_smooth()
+    k = 170; P = []                                                                                    # the little rim of soil that came out of each hole
+    for x, y in HOLE:
+        a = r.uniform(0, 6.283, k); d = HOLE_R + 0.0012 + np.abs(r.normal(0, 0.0024, k)); P.append(np.c_[x + d * np.cos(a), y + d * np.sin(a)])
+    P = np.vstack(P); sz = 0.0004 + 0.0012 * r.random(len(P)) ** 3; E.scatter("rim", src, np.c_[P, f.z(P[:, 0], P[:, 1]) + sz * 0.2], r.uniform(0, 6.283, (len(P), 3)), sz, r.integers(0, 8, len(P)))
+    def lawn(x, y):
+        q = np.hypot(x / 0.15, (y + 0.004) / 0.072); return np.clip((q - 1.0 + 0.30 * f._s(f.a2, x * 25, y * 25, 0.02)) / 0.22, 0, 1)
+    f.grass(2600, (-0.55, 0.55, -0.42, 0.6), lawn, 0.022, 30, 31, "lawn", 0.6, 1.25, 0.011, 0.0017); f.grass(5200, (-1.6, 1.6, 0.55, 2.2), lambda x, y: 0.9 + 0 * x, 0.028, 24, 32, "lawn_far", 0.7, 1.3, 0.03, 0.0026)
+    f.grass(170, (-0.15, 0.15, -0.07, 0.065), lambda x, y: np.where((np.abs(y + 0.008) > 0.042) | (x > 0.115), 0.5, 0.04), 0.013, 6, 33, "lawn_thin", 0.5, 1.1, 0.004, 0.0013); E.far_grass(2.1)
+    mat = G.pla("drill", "#ff6a13", 0.34)
+    auger("drill_lying", T((-118.0, 1.0, 9.0)) @ Rot((0, 0, 1), o("lie", -3.0)) @ T((-8.7, 0, 0)), mat)
+    tip = np.array([HOLE[1][0] * 1000, HOLE[1][1] * 1000, -9.0]); auger("drill_standing", T(tip) @ Rot((0, 1, 0), o("lean", -5.0)) @ Rot((0, 1, 0), 90.0) @ Rot((1, 0, 0), o("spin", 40.0)) @ T((-102.63, 0, 0)), mat)
+    paint = G.plain("pencil", "#e2b020", 0.28, coat=0.5); wood = G.plain("pencilwood", "#d2a875", 0.6, tex=1.2); lead = G.plain("graphite", (0.06, 0.062, 0.066, 1), 0.3, metal_=0.8)
+    parts = [lathe("pencil", [0, 0.6, 128], [3.6, 4.0, 4.0], paint, np.zeros(3), seg=6), lathe("sharpened", [127.0, 129.0, 141.5], [3.45, 3.5, 1.15], wood, np.zeros(3), seg=60, wob=lambda xs, a, rr: rr + 0.12 * np.sin(6 * a) * (xs < 130)), lathe("point", [141.4, 146.6], [1.16, 0.18], lead, np.zeros(3), seg=40)]
+    for q in parts: q.location = (o("px", -0.044), o("py", -0.036), float(f.z(0.02, -0.031)) + 0.0047); q.rotation_euler = (0, 0, math.radians(o("pa", 8.0)))
+    E.sun_sky(o("az", 232.0), o("el", 24.0), o("sun", 4.4), o("sky", 1.0)); E.camera(o("cam", (-0.012, -0.44, 0.335)), o("tgt", (-0.012, 0.0, 0.022)), o("lens", 80.0), o("f", 10.0), focus=o("focus", (0.0, -0.008, 0.012)))
 
 
 def main():

@@ -57,7 +57,7 @@ P("Start here: all you need until ~15~ January", """
 <p><b>Garden not possible?</b> It needs cable plans, an adult all morning, no rain, under [[hot]] °C. <b>Take the next morning that has all four, also ~1~ to ~3~ January. It comes first,</b> the dart waits. <b>Any free hour:</b> print ~03~, white card, [[m03]] min, then four photos of the motor (page ~10~).</p>
 <p><b>Look for these at home now:</b> file, hammer, old screwdriver, spade, luggage scale and spare battery, glasses for everyone, two phones, watering can or hose, cord (page ~2~), a steel rod [[rod]] mm thick (or a nail [[nail]] mm). <b>Can wait:</b> [[salt]] kg of salt, a tin [[tl]] x [[tw]] x [[td]] cm, a die, [[wirem]] mm steel wire. No luggage scale: sheet PULL_WITHOUT_A_SCALE in First_week.zip.</p>
 <p><b>Write</b> = what we asked, the number, what we do not know. <b>After each test: photo of the filled page into the chat.</b> <b>Film:</b> each page says which shot (a letter). Phone sideways, on a stand, date card first. Film day: <b>A</b> the dart in your hand, <b>C</b> the garden pieces in one row, <b>M</b> you say what does not work yet, <b>N</b> your names. <b>Never in the picture:</b> school, street, faces without a yes.</p>
-<p class=w>Not now, whatever happens: no motor with a battery, no battery in the dart, no spring, no black parts.</p>""", "the phone page, the help page, the two zips")
+<p class=w>Not now, whatever happens: no motor with a battery, no battery in the dart, no spring, no black parts.</p>""", "the phone page, the help page, the zips")
 
 P("Safe: read once, lies there on every test day", """
 <table class=two>
@@ -278,7 +278,7 @@ P("Second sand morning: does the scoop hold more than the stuck cart?", """
 <li>Stone, or something broke: the whole round again. After five rounds stop, good or bad. Fill all holes.</ol>
 <table class="form big"><tr><th>highest kg""" + "".join(f"<th>round ~{i}~" for i in range(7, 12)) + "".join(f"<tr><th>{e} pull" + "".join(f"<td><b>{dict(S='SCOOP', C='CART')[o[k]]}</b><br><i></i> kg<br>out limit" for o in ORD2) for k, e in enumerate(("first", "second"))) + """</table>
 <p><b>What it says:</b> scoop, middle one of five, [[race]] kg or more: it stays in the race for a ~3~ kg rover. Under [[race]] kg: no scoop. Film every pull for the numbers, it is not in the short film.</p>
-<p><b>Ribs on the wheels:</b> not before the hand-in. On ~23~ January: sheet Ribs_for_the_wheels in Print_these_next.zip, print ~rib_cart_4_wheels_PLA~ before, [[ribh]] h, it takes [[ribscrews]] screws.</p>""", "the project, docs/student, folder 3, files 8 and 9")
+<p><b>Ribs on the wheels:</b> not before the hand-in. On ~23~ January: sheet Ribs_for_the_wheels in Later.zip, print ~rib_cart_4_wheels_PLA~ before, [[ribh]] h, it takes [[ribscrews]] screws.</p>""", "the project, docs/student, folder 3, files 8 and 9")
 ONLY, PAGES = PAGES, ONLY
 
 RULES = [                                               # page, words on the thin page, long sheet, its words

@@ -12,7 +12,7 @@
 | 1, page 3 | nothing about missing things | Buy nothing, glue nothing. No board or screws: page 19. Else, or no full roll: photo, wait |
 | 1, page 3; motor sheet, page 9 | 9 m of line | about ten big steps |
 | 1, page 6 | bend by 5 mm | half a finger wide |
-| 1, page 7 | pocket 5.6 mm wide; 1 m of line | the pocket is small; one big step |
+| 1, page 7 | pocket 5.6 mm wide; 1 m of line | no number; one big step |
 | 1, page 8 | gap of more than half a millimetre | paper folded twice (4 layers) goes in. Drawn: 0.1 mm a side, 0.2 in depth |
 | 3, page 1 | luggage scale to 15 kg | none: the stick that shows kilos, 1 kg more each time (it can be 1.2 kg wrong at 15) |
 | 3, page 1 | tape measure | none: a cord with a knot every long side of an A4 sheet |

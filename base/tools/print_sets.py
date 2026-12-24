@@ -441,7 +441,7 @@ def make(only=None):
 
 
 # ------------------------------------------------------------------------------------------------ one sheet per set, without the plate codes of the stages
-PLAIN = [("The files: 4h and 3d; the black parts of the motor side are 2e and 5e, for later.", "The files: 5_launcher_strong_parts_PPACF_a_sled_and_small_parts and 5_launcher_strong_parts_PPACF_b_tall_parts. The third black file, c_motor_side, is for the motor: **not needed before the first spring**."),
+PLAIN = [("The files: 4h and 3d; the black parts of the motor side are 2e and 5e, for later.", "Three files, in this order: 5_launcher_strong_parts_PPACF_a_sled_and_small_parts, then 5_launcher_strong_parts_PPACF_b1_yoke_and_sleeve, last 5_launcher_strong_parts_PPACF_b2_winch_shaft_and_collar. The fourth, c_motor_side, is for the motor: **not needed before the first spring**. File 6 (disc, ring, cover) comes last of all."),
          ("The numbers are used in the steps; the letters below only show where each part lies on its plate.", "The numbers are used in the steps."),
          ("| 1 (right) | PPA-CF (4h) |", "| 1 (right) | the strong black parts |"), ("| 2 | PPA-CF (4h) |", "| 2 | the strong black parts |"),
          ("| 3, if you have a third one | PPA-CF (4h) |", "| 3, if you have a third one | the strong black parts |"),
@@ -465,7 +465,7 @@ EASY = {"2_motor": [("cut 40 mm long", "cut 4 cm long: half the long side of a b
 # these files are printed in another order than the stages: the big deck tile comes last (tools/book_of_plates.py), so step 3 needs a second stand
 STAND = [("The big deck tile alone, without the small one, is your stand. Slide the foot of the right side plate (1, the one with the big SQUARE hole) back under the bridge on the tile until it stops, lower its front: "
           "the foot drops behind the low step. 1 screw at the front of the foot, and the plate stands by itself.",
-          "The right side plate (1, the one with the big SQUARE hole) needs a stand: the big deck tile or two equal piles of heavy books. **Books:** the plate stands upright between the two piles. "
+          "The right side plate (1, the one with the big SQUARE hole) needs a stand: the big deck tile or two piles of heavy books. **Books:** the plate stands upright between the two piles, right up to 14 cm high, left only 8 cm: the gears pass over it. The left pile goes away before the left plate comes. "
           "**Tile:** alone, without the small one. Slide the foot of the plate back under the bridge on the tile until it stops, lower its front: the foot drops behind the low step. 1 screw at the front of the foot, and the plate stands by itself."),
          ("Now take the screw out of the foot, slide the launcher forward and lift it off the tile: it stands on its own two feet.",
           "Now it stands on its own two feet: take the books away, or take the screw out of the foot, slide the launcher forward and lift it off the tile.")]

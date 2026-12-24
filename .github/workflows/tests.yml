@@ -131,6 +131,7 @@ jobs:
           sparse-checkout: |
             /*
             !/*/
+            /docs/report/free_with_programs/
             /jetson/
             /jetson_smart/
             /scripts/

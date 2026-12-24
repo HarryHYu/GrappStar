@@ -54,12 +54,18 @@ def _text(v) -> bool:
     return isinstance(v, str) and bool(v.strip())
 
 
+def _proven(v) -> bool:
+    from .mission import proven
+    return proven(v) is not None
+
+
 # what a value in settings.json must look like, and the words for the page when it does not
 SETTING_OK = {
     "rover_size": (_good_size, 'like "1280x720"'), "dart_size": (_good_size, 'like "720x480"'),
     "fourcc": (lambda v: v in ("YUYV", "MJPG"), "YUYV or MJPG"), "rover_fourcc": (lambda v: v in ("YUYV", "MJPG"), "YUYV or MJPG"),
     "deinterlace": (lambda v: v in ("none", "bob", "blend", "linear"), "none, bob, blend or linear"),
-    "tow_limit": (_between(1, 50), "1 to 50 (N)"),
+    "tow_limit": (_between(1, 50), "1 to 40 (N), 50 with drills_proven"),
+    "drills_proven": (lambda v: v == "" or _proven(v), 'like "2027-01-10 5.2" (day, kilos on the luggage scale), or ""'),
     "tip_pull_n": (lambda v: _between(0, 200)(v) and not 0 < float(v) < 5, "5 to 200 (N, a scale in kg: times 10), or 0 = not tested"),
     "range_m": (lambda v: _between(0, 12)(v) and not 0 < float(v) < 1, "0 or 1 to 12 (metres)"),
     "deck_height": (_between(0, 1.0), "0 to 1 (metres, so 15 cm is 0.15)"),
@@ -128,7 +134,14 @@ def cmd_serve(a) -> int:
     if a.range_m and not 1.0 <= a.range_m <= 12.0:
         print(f"--range-m {a.range_m}: must be 1 to 12 m, or 0 for the computed distance")
         return 2
-    cfg.mission.tow_limit_n = a.tow_limit
+    from .mission import proven, pull_ceiling_n
+    if a.drills_proven and proven(a.drills_proven) is None:
+        print(f'--drills-proven {a.drills_proven!r}: must be the day and the kilos held, like "2027-01-10 5.2" (4 kg or more)')
+        return 2
+    cfg.mission.drills_proven = a.drills_proven
+    cfg.mission.tow_limit_n = min(a.tow_limit, pull_ceiling_n(cfg.mission))
+    if cfg.mission.tow_limit_n < a.tow_limit:
+        print(f"tow limit {a.tow_limit:g} N: 4 kg (40 N) is the most until the drills are proven (--drills-proven). Using {cfg.mission.tow_limit_n:g} N.")
     cfg.mission.tip_pull_n = float(a.tip_pull_n)
     cfg.mission.range_m = a.range_m
     cfg.mission.drag_in = not a.no_drag_in
@@ -554,7 +567,9 @@ def main(argv=None) -> int:
     s.add_argument("--calib", default=DEFAULT_CALIB)
     s.add_argument("--model", help="ONNX terrain classifier (optional)")
     s.add_argument("--ballistics", help="shot table (default base/out/d51/physics/d51_physics.json)")
-    s.add_argument("--tow-limit", type=float, default=40.0, help="tow tension limit, N")
+    s.add_argument("--tow-limit", type=float, default=40.0, help="tow tension limit, N: 40 (4 kg) at most")
+    s.add_argument("--drills-proven", default="", help='off by default. "DAY KG", like "2027-01-10 5.2": the drills held KG on the '
+                   "luggage scale that day; then the tow limit may be up to that, 50 N at most")
     s.add_argument("--tip-pull-n", type=float, default=0.0, help="tipping test by hand: the pull that just lifts the rover's rear "
                    "wheels, N. The line never pulls with more than two thirds of it; 0 = not tested, then 15 N at most")
     s.add_argument("--range-m", type=float, default=0.0,

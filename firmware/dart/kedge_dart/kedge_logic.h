@@ -51,7 +51,7 @@ namespace kedge {
 
 // THE number of this program, written here and nowhere else in the code. docs/build/test_dart_version.py goes red when a paper or a
 // page that tells somebody what to expect names another one
-#define KEDGE_FW_NUMBER "5.0"
+#define KEDGE_FW_NUMBER "5.1"
 // THE LEG OUT IN FRONT (v5.0), a switch that is OFF. Set it to 1 and flash again only after BOTH: the 10 minute table test in
 // kedge/round11/LEG_HOLD.md (the worm does not creep) AND a yes in docs/next_version/drill_bite/TABLE_CHECK.md
 #ifndef KEDGE_LEG_FRONT
@@ -122,6 +122,7 @@ struct Tuning {
   // Tail down = tilt under tailDownDeg (or under the tilt at the start of the step, on a slope) for tailHoldMs
   // tailHoldMs (v4.9, was 500): a dart that the rope tips back onto its tail reads flat for about 0.6 s on the way (calculated),
   // and 500 ms took that for "the tail is down"
+  uint32_t linkQuietMs = 3000;     // v5.1: a step started over WiFi stops when nothing at all was heard for this long
   uint32_t drillAfterMs = 5000, drillAfterMaxMs = 25000, tailHoldMs = 2000; float tailDownDeg = 5;
   uint32_t drillSpinMs = 250;                           // the pods wait this long after their lead while the drills spin up
   uint32_t drillLeadMs = 6000;                          // release: drills unscrew alone this long first (going in took them 5 s or more)
@@ -726,10 +727,26 @@ struct Kedge {
     else ev("boot, motors off");
   }
 
+  // v5.1: a STOP must be able to reach a running step. The sketch calls heard() for every WiFi request and watchLink() when a
+  // request started a step (not the USB console, not the anchor on landing: those run without a link on purpose)
+  void heard(uint32_t now) { lastHeard = now; }
+  void watchLink(uint32_t now) { if (seqRunning()) { linkWatch = true; lastHeard = now; } }
+  bool linkWatch = false; uint32_t lastHeard = 0; const char* linkStopped = nullptr;
+  void linkCheck(uint32_t now) {
+    if (!linkWatch) return;
+    if (!seqRunning()) { linkWatch = false; return; }
+    if ((int32_t)(now - lastHeard) <= (int32_t)tu.linkQuietMs) return;
+    const char* step = seqName(seq);
+    stop(now, false);                 // motors off; the worm gears hold the leg and the arms where they are
+    linkStopped = step;
+    snprintf(linkMsg, sizeof linkMsg, "no WiFi %lu s: stopped in %s", (unsigned long)(tu.linkQuietMs / 1000), step); ev(linkMsg);
+  }
+  char linkMsg[64] = "";
+
   // returns nullptr when accepted, else the reason
   // disarm=false (GET /stop?disarm=0) stops the motors but keeps the landing detector armed and flight tracking going
   const char* stop(uint32_t now, bool disarm = true) {
-    bool wasSeq = seqRunning();
+    bool wasSeq = seqRunning(); linkWatch = false; linkStopped = nullptr;
     if (seq == D_DEPLOY) { millDurMs = now - seqT0; millEndT = now; }   // heat bookkeeping (hotMillMs)
     // explicit STOP: a key that any client is still repeating (running, in a deadman gap, or refused while a sequence
     // ran) cannot restart its motor until it has been released
@@ -765,7 +782,7 @@ struct Kedge {
     if (armed) { armed = false; ev("auto: disarmed first (the launch was not seen)"); }
     stopAll(now); pairReset(now); fault = F_NONE; armed = false; warn = 0; drillsStalled = false;
     millPause = milled = rocking = false; rocks = 0; soilMa = -1; guardHits = 0; guardOn = false;
-    rightN = rightInv = rightSide = 0; forceAnchor = force; rollUp = 0; ground = G_NONE; groundWhy = ""; legTry = false; legDrillUsed = 0; forget();
+    rightN = rightInv = rightSide = 0; forceAnchor = force; rollUp = 0; ground = G_NONE; groundWhy = ""; legTry = false; legDrillUsed = 0; forget(); linkWatch = false; linkStopped = nullptr;
     rollOut = !deployKnown || deployPos > 0.05f * tu.podsTravelMs;   // pods left out (a stopped anchor): folded before a righting move
     seqStart = now; peakMa = 0;
     if (!legFolded()) { startLegFold(now, "auto: leg to its fold stop first"); return nullptr; }   // the pods never deploy with the leg out
@@ -909,7 +926,7 @@ struct Kedge {
     if (releasing()) return nullptr;                  // already running
     if (seqRunning()) return "busy";
     if (!inaOk) return "no current sensor";
-    stopAll(now); pairReset(now); fault = F_NONE; armed = false; warn = 0; millPause = milled = rocking = false; rocks = 0; forceAnchor = false; legTry = false; forget();
+    stopAll(now); pairReset(now); fault = F_NONE; armed = false; warn = 0; millPause = milled = rocking = false; rocks = 0; forceAnchor = false; legTry = false; forget(); linkWatch = false; linkStopped = nullptr;
     seq = R_DRILL; seqT0 = seqStart = now; peakMa = 0; drive(DRILLS, -1, tu.drillLeadMs, now); ev("release: drills out");
     return nullptr;
   }
@@ -1029,6 +1046,7 @@ struct Kedge {
   }
 
   void tick(uint32_t now) {
+    linkCheck(now);
     log.poll(now);
     if (armed || flight.flying()) handleFlight(flight.poll(now), now);
 
@@ -1398,14 +1416,15 @@ struct Kedge {
     return snprintf(buf, n, "{\"fw\":\"%s\",\"t_ms\":%lu,\"phase\":\"%s\",\"fault\":%s%s%s,\"rail_V\":%.2f,\"current_mA\":%.0f,\"peak_mA\":%.0f,\"speed\":%d,"
                     "\"motors\":{\"deploy\":%d,\"kick\":%d,\"drills\":%d,\"foot\":%d},\"seq\":\"%s\",\"armed\":%s,\"auto_on_landing\":%s,\"landed\":%s,"
                     "\"roll\":%.1f,\"pitch\":%.1f,\"accel_g\":%.2f,\"peak_g\":%.2f,\"ina_ok\":%s,\"imu_ok\":%s,\"t_launch_ms\":%s,\"t_land_ms\":%s,\"log_frozen\":%s,"
-                    "\"reset\":\"%s\",\"arms_on_stops\":%s,\"warnings\":[%s],\"video\":%s,\"batt\":\"%s\",\"batt_V\":%.2f,\"orient\":\"%s\",\"tilt_deg\":%.0f,\"roll_g\":%.0f,\"pitch_g\":%.0f,\"soil_mA\":%.0f,\"moving\":%s,\"ground\":%s,\"ground_why\":\"%s\",\"leg_front\":%s,\"rest_s\":%lu,\"restarted_in_flight\":%s,\"event\":\"%s\"}",
+                    "\"reset\":\"%s\",\"arms_on_stops\":%s,\"warnings\":[%s],\"video\":%s,\"batt\":\"%s\",\"batt_V\":%.2f,\"orient\":\"%s\",\"tilt_deg\":%.0f,\"roll_g\":%.0f,\"pitch_g\":%.0f,\"soil_mA\":%.0f,\"moving\":%s,\"ground\":%s,\"ground_why\":\"%s\",\"leg_front\":%s,\"rest_s\":%lu,\"restarted_in_flight\":%s,\"link_stopped\":%s%s%s,\"event\":\"%s\"}",
                     FW_VERSION, (unsigned long)now, phaseName(phase()), fault ? "\"" : "", fault ? faultName(fault) : "null", fault ? "\"" : "",
                     fin(railV >= 0 ? railV : (io.rail_V ? io.rail_V() : -1.f)), fin(lastMa), fin(peakMa), spd, dir[0], dir[1], dir[2], dir[3], seqName(seq),
                     armed ? "true" : "false", autoOnLanding ? "true" : "false", landed ? "true" : "false", fin(roll), fin(pitch), fin(accG), fin(peakG),
                     inaOk ? "true" : "false", imuOk ? "true" : "false", tl, td, log.frozen ? "true" : "false", reset, armsOnStops < 0 ? "null" : armsOnStops ? "true" : "false", wl,
                     video ? "true" : "false", battName(batt), fin(battV), orientName(orient(now)), orient(now) == O_UNKNOWN ? 0.f : fin(tiltDeg()), fin(rg), fin(pg), fin(soilMa), moving ? "true" : "false",
                     groundName(seq == DONE ? ground : G_NONE), seq == DONE ? groundWhy : "",
-                    tu.legFront ? "true" : "false", (unsigned long)((restLeftMs + 999) / 1000), restartedInFlight ? "true" : "false", lastEvent);
+                    tu.legFront ? "true" : "false", (unsigned long)((restLeftMs + 999) / 1000), restartedInFlight ? "true" : "false",
+                    linkStopped ? "\"" : "", linkStopped ? linkStopped : "null", linkStopped ? "\"" : "", lastEvent);
   }
 };
 

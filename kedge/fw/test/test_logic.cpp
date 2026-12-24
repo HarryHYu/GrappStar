@@ -934,7 +934,7 @@ int main() {
 
   // ===================================================================================================== v4.3 (dart v34)
   section("v4.3 (dart v34): righting first, then pods + drills; no foot, no kick");
-  CHECK(std::string(FW_VERSION) == "kedge-dart-v5.0", "fw version kedge-dart-v5.0");
+  CHECK(std::string(FW_VERSION) == "kedge-dart-v5.1", "fw version kedge-dart-v5.1");
   { Tuning t; CHECK(t.rightedMaxDeg == 15 && t.rightTries == 6 && t.legOverDeg == 60 && t.legOverMs == 600 && t.rollLevelDeg == 10 && t.rightInvDeg == 110,
           "righting uses the study sim's policy numbers: belly down under 15 deg, 6 moves, flip until under 60 deg + 0.6 s, pods roll to under 10 deg"); }
   // runs an /auto to its end and records what moved when
@@ -1204,6 +1204,36 @@ int main() {
   section("v5.0: battery limits");
   { fresh(); P.railV = 6.9f; run(20); CHECK(K.arm(true, true, NOW) != nullptr, "6.9 V: arming with auto refused (7.0)"); CHECK(K.arm(true, false, NOW) == nullptr, "...log-only arm allowed"); }
   { fresh(); P.railV = 6.5f; run(1500); const char* r = K.startAuto(NOW); CHECK(r && std::string(r).find("battery low") == 0 && !K.video, "6.5 V: /auto refused, video off"); CHECK(!K.startRelease(NOW), "...release runs"); }
+
+  section("v5.1: a STOP must be able to reach a running step (the WiFi is away)");
+  { struct Case { int step; int setup; } cases[] = {{RT_LEG_OUT, 1}, {RT_LEG_BACK, 1}, {RT_SETTLE, 1}, {RT_PODS, 2}, {RT_PODS_BACK, 3}, {D_DEPLOY, 0}, {D_AFTER, 0},
+                                                 {D_LEG_OUT, 4}, {D_LEG_SET, 4}, {D_LEG_DRILL, 4}, {D_LEG_BACK, 4}, {R_DRILL, 5}, {R_PODS, 5}};
+    int n = 0, reached = 0, late = 0, again = 0; uint32_t worst = 0;
+    for (auto c : cases) {
+      fresh(); P.ground = true; P.biteAt = 15000;
+      if (c.setup == 1) { P.pose(170, 1); } if (c.setup == 2) { P.pose(40, 1); } if (c.setup == 3) { P.pose(40, 1); P.rollStuck = true; }
+      if (c.setup == 4) K.tu.legFront = true;
+      run(4000);
+      if (c.setup == 5) { K.startAuto(NOW); run(60000); K.startRelease(NOW); } else K.startAuto(NOW);
+      K.watchLink(NOW); n++;
+      uint32_t t0 = NOW; while (K.seq != c.step && NOW - t0 < 150000 && K.seqRunning()) { run(5); if (NOW % 400 == 0) K.heard(NOW); }
+      if (K.seq != c.step) { printf("     step %d not reached (%s)\n", c.step, K.lastEvent); continue; }
+      reached++; uint32_t quiet = NOW; K.heard(NOW);
+      while (!(allOff() && !K.seqRunning()) && NOW - quiet < 20000) run(5);
+      uint32_t took = NOW - quiet; if (took > worst) worst = took; if (took > K.tu.linkQuietMs + 10) late++;
+      bool named = K.linkStopped != nullptr || took < K.tu.linkQuietMs;   // a short step may end by itself first
+      int kickAt = (int)P.kick; run(20000); bool stays = allOff() && (int)P.kick == kickAt;
+      P.rollStuck = false; K.heard(NOW); const char* why = c.setup == 5 ? K.startRelease(NOW) : K.startAuto(NOW); run(150000);
+      if (named && stays && !why && K.fault == F_NONE) again++; else printf("     step %d: named %d stays %d refused %s fault %s\n", c.step, named, stays, why ? why : "-", faultName(K.fault));
+    }
+    printf("     %d steps cut off, slowest stop %u ms after the last word\n", reached, (unsigned)worst);
+    CHECK(reached == n && late == 0, "link away in every step: motors off within 3 s of the last word, none later");
+    CHECK(again == n, "...nothing moves by itself after it, and AUTO / RELEASE goes on when asked"); }
+  { fresh(); P.ground = true; P.biteAt = 0xFFFFFFFF; K.startAuto(NOW); run(10000); CHECK(K.seqRunning() && !K.linkStopped, "a step from the USB console or the landing runs on without WiFi"); }
+  { fresh(); P.ground = true; P.biteAt = 0xFFFFFFFF; K.startAuto(NOW); K.watchLink(NOW); for (int i = 0; i < 25; i++) { run(400); K.heard(NOW); }
+    CHECK(!K.linkStopped, "asked every 0.4 s: no stop");
+    run(2900); K.heard(NOW); run(2900); CHECK(!K.linkStopped, "gaps of 2.9 s: no stop"); run(400); CHECK(K.linkStopped && allOff() && statusJson().find("\"link_stopped\":\"") != std::string::npos, "3 s of silence: stopped, and the status says in which step");
+    K.stop(NOW); CHECK(!K.linkStopped && statusJson().find("\"link_stopped\":null") != std::string::npos, "STOP clears the note"); }
 
   printf("longest event: \"%s\"\n", LONGEST.c_str()); CHECK(LONGEST.size() <= 63, "every event line fits the sketch's queue (63 characters)");
   printf("\n%d checks, %s\n", checks, fails ? "FAILURES" : "ALL PASS");

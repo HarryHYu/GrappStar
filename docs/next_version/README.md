@@ -26,6 +26,7 @@ States: *idea* = text and sums. *Drawn* = the shape exists. *Printable* = a prin
 | Does a second, independent sum say the same about the drills? | [SECOND_CHANCE](drill_bite/second_chance/SECOND_CHANCE.md) | calculated, nothing tested | nothing now; write moist or dry and the days since rain beside the drill test |
 | Does a drill hold at the depth it reached? | [PULL_IT_THERE](drill_bite/PULL_IT_THERE.md) (**test, together with the drill test,** folder `1_NOW_the_first_three_days`), sums in [HOLD_THERE](drill_bite/hold_there/HOLD_THERE.md) | sums | nothing |
 | What happens in the hole, second by second? | [LIFE_OF_THE_HOLE](drill_bite/timeline/LIFE_OF_THE_HOLE.md). It corrects THREE_TRICKS: a steady rope helps more than turning longer | idea | nothing |
+| Can the dart feel that it slides? | [FEEL](feel_the_slide/FEEL.md): not when it slides flat, yes when it tips or turns. A rule as a patch, switch off | calculated | nothing now; ten minutes with the bare board before anybody switches it on |
 | Which garden piece breaks first, and how do I see it? | [HANDS](anchor_tests/hands/HANDS.md) | calculated | nothing. The stops on the pieces count |
 | How do I get a piece out that still holds? | [WAY_OUT](anchor_tests/hands/WAY_OUT.md) | calculated, not tried | nothing. The order stands on GARDEN_DAY and in the 12 pictures |
 | How much does turning help in real earth? | [TURNING](drill_bite/turning/TURNING.md) | sums and other people's measurements | nothing |

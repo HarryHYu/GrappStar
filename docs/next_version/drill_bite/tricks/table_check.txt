@@ -1,0 +1,7 @@
+plastic parts and screws 121 g by the drawing, taken as 125; middle of the weight 79 mm from the nose end
+bag   0 g, leg back: scale 52 g, 90 % of 300 tries with small errors 48 to 57; dart leans 26 deg, drill 24 deg to the ground; along each drill 10 g
+bag   0 g, leg OUT : scale 90 g, 90 % of 300 tries with small errors 84 to 97; dart leans 21 deg, drill 29 deg to the ground; along each drill 22 g
+   leg out divided by leg back: 1.73 (1.65 to 1.81)
+bag 130 g, leg back: scale 95 g, 90 % of 300 tries with small errors 86 to 107; dart leans 26 deg, drill 24 deg to the ground; along each drill 19 g
+bag 130 g, leg OUT : scale 182 g, 90 % of 300 tries with small errors 175 to 190; dart leans 21 deg, drill 29 deg to the ground; along each drill 44 g
+   leg out divided by leg back: 1.89 (1.72 to 2.11)

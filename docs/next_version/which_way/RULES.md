@@ -15,6 +15,6 @@ So that anybody can write it again without seeing our program. No results here. 
 2. **Sand day, wheels.** The door is 0.49 of the weight for a 2 and a 3 kg rover. For heavier ones 25 N / 1.5 / 9.81 / (rover + 0.45 kg). Two numbers are measured: *free* = the drag, *turned* = the pull needed with turning wheels. Each gets a scatter of 0.20 (one sand against another) and one of 0.30 / root 8 (eight pulls), drawn afresh. On *turned* add the helper's error: 0.05 times a normal random number. **If both are over the door: "no machine", stop.**
 3. **Sand day, scoop.** The 140 g scoop holds 1.7 times the 104 g one. Middle of five pulls, scatter 0.30 each, then one scatter of 0.20 for the sand. Passed from 43 N.
 4. **If test 1 was passed, the three and the ten: "screw", stop.**
-5. If the scoop passed: letter yes = **"thrown scoop"**, letter no = **"scoop laid out by hand"**. Else **"no machine"**.
+5. If the scoop passed: letter yes = **"thrown scoop"**, letter no = **"scoop laid out by hand"**. Else **"no machine"**. *(Added after the run, 24 December: read both as "laid out by hand". A thrown scoop holds too seldom, [THROWN](../scoop_tips/THROWN.md). No share of screw or "no machine" moves.)*
 
 **Strong enough in truth:** the pull needed times 9.81 times (rover + top) is not more than the hold and not more than the winch. Screw: column "long, rover" of its own weight, top 0.45 kg, winch 21 N. Scoop: its hold from step 3, top 0.87 kg, winch 30 N.

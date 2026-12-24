@@ -1,6 +1,6 @@
 """Screws, inserts and the hand crank of the launcher with their places, out of the building page (base/tools/build3d.py), for export.py.
 
-    cd base; GRAPPSTAR_BUILD=D51 ../kedge/.venv/bin/python -W ignore ../site/scene/tools/launcher_items.py OUT.json"""
+    cd base; GRAPPSTAR_BUILD=D51 ../kedge/.venv/bin/python -W ignore ../site_sources/scene/tools/launcher_items.py OUT.json"""
 import json
 import os
 import sys

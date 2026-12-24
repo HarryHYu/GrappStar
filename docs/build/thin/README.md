@@ -42,7 +42,7 @@ The same thing said in how many of the 29 long sheets, and on how many thin page
 | Drill by hand | mm after 10 and after 20 turns, moist or dry, what happened at the pull, point whole | mm at 40 turns, "going", kg where it is pulled |
 | Garden | place, jar (two numbers), speed, thumb test in words, kg of the 2 litres | slip number, kg, how it ended, order, soil, last rain |
 | Rod in the soil | the ring at 100 mm, the place | 30 and 60 mm at 10 spots, own weight, pulled out at 3 spots |
-| Four drill ends | order in the round, 10 and 20 turns, the whole second table for the bed | mm at 40 turns |
+| Four drill ends | the whole short page, since 24 December: envelope 2, sheet 10 has the form | nothing |
 | Cart in salt | all of it: no later step uses it | nothing |
 | Small scoops | all pulls with grams, the drops from 1 m | ten drops, and if needed ten and ten by hand: Y or N |
 | Sand | kg at the end, place, sand depth, dry days | highest kg, how it ended, wheels, weight |
@@ -88,4 +88,4 @@ Played again afterwards, once with both competitions and once with only Diamond:
 
 ## Only Diamond
 
-[ONLY_DIAMOND.pdf](ONLY_DIAMOND.pdf): one page to lay on page 1. The test pages fit unchanged. What did not fit: sand on 2 or 3 and on 9 or 10 January instead of once, so the cart is printed on 30 and 31 December and the big scoop before the second morning, and the short form for that morning was missing.
+[ONLY_DIAMOND.pdf](ONLY_DIAMOND.pdf): one sheet, two sides. The front lies on page 1, the back is the second sand morning. The test pages fit unchanged. What did not fit: sand on 2 or 3 and on 9 or 10 January instead of once, so the cart is printed on 30 and 31 December and the big scoop before the second morning, and the short form for that morning was missing.

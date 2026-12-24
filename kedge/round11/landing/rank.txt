@@ -1,0 +1,126 @@
+FRAME, MPa between the layers for each 100 N from the ground (whole part to worst corner): nose 1.6 to 2.7, tail 1.9 to 3.6, flank on the hinge cap 5.0 to 9.4, flank, drill leaning on the side wall 6.5 to 12.6, belly 1.6 to 2.7, back 2.4 to 3.4
+nose and tail with 15 % of the force sideways. The hardness is that of a thin probe, a long flat side feels less, perhaps a third (cohesion 2 to 20 kPa x 6 + the soil's own weight in the way): so a range
+
+THE FRAME.  speed into the ground: 1.5 = topples over, 3.1 = fall from 0.5 m, 4.4 = 1 m, 5 = throw of 7 m/s at 45 degrees, 6.5 = steep throw, 8 = the most. Flat sides: low end = a third of the hardness, whole part; high end = all of it, worst corner. Then: does it crack?
+  nose  dug bed       1.5 m/s     79 to    79 N    32 to   32 g  stops in   4 to   4 mm    1.2 to   2.2 MPa  ok
+  nose  dug bed       3.1 m/s    138 to   138 N    56 to   56 g  stops in  13 to  13 mm    2.2 to   3.8 MPa  ok
+  nose  dug bed       4.4 m/s    188 to   188 N    76 to   76 g  stops in  21 to  21 mm    3.0 to   5.1 MPa  ok
+  nose  dug bed       5.0 m/s    188 to   188 N    76 to   76 g  stops in  25 to  25 mm    3.0 to   5.1 MPa  ok
+  nose  dug bed       6.5 m/s    262 to   262 N   106 to  106 g  stops in  34 to  34 mm    4.1 to   7.2 MPa  ok
+  nose  dug bed       8.0 m/s    275 to   275 N   111 to  111 g  stops in  45 to  45 mm    4.3 to   7.5 MPa  ok
+  nose  moist lawn    1.5 m/s    211 to   211 N    85 to   85 g  stops in   2 to   2 mm    3.3 to   5.8 MPa  ok
+  nose  moist lawn    3.1 m/s    281 to   281 N   113 to  113 g  stops in   5 to   5 mm    4.4 to   7.7 MPa  ok
+  nose  moist lawn    4.4 m/s    364 to   364 N   147 to  147 g  stops in   9 to   9 mm    5.7 to   9.9 MPa  ok
+  nose  moist lawn    5.0 m/s    408 to   408 N   165 to  165 g  stops in  11 to  11 mm    6.4 to  11.1 MPa  ok
+  nose  moist lawn    6.5 m/s    518 to   518 N   209 to  209 g  stops in  16 to  16 mm    8.2 to  14.2 MPa  bad layers: perhaps
+  nose  moist lawn    8.0 m/s    621 to   621 N   251 to  251 g  stops in  21 to  21 mm    9.8 to  17.0 MPa  bad layers: probably
+  nose  settled soil  1.5 m/s    396 to   396 N   160 to  160 g  stops in   1 to   1 mm    6.2 to  10.8 MPa  ok
+  nose  settled soil  3.1 m/s    474 to   474 N   191 to  191 g  stops in   3 to   3 mm    7.5 to  12.9 MPa  bad layers: perhaps
+  nose  settled soil  4.4 m/s    561 to   561 N   226 to  226 g  stops in   5 to   5 mm    8.8 to  15.3 MPa  bad layers: perhaps
+  nose  settled soil  5.0 m/s    611 to   611 N   247 to  247 g  stops in   7 to   7 mm    9.6 to  16.7 MPa  bad layers: probably
+  nose  settled soil  6.5 m/s    754 to   754 N   304 to  304 g  stops in  10 to  10 mm   11.9 to  20.6 MPa  bad layers: probably
+  nose  settled soil  8.0 m/s    909 to   909 N   367 to  367 g  stops in  13 to  13 mm   14.3 to  24.8 MPa  bad layers: probably
+  tail  dug bed       1.5 m/s     64 to   155 N    26 to   63 g  stops in   2 to   6 mm    1.2 to   5.5 MPa  ok
+  tail  dug bed       3.1 m/s     77 to   194 N    31 to   78 g  stops in   7 to  19 mm    1.5 to   6.9 MPa  ok
+  tail  dug bed       4.4 m/s     82 to   219 N    33 to   88 g  stops in  14 to  35 mm    1.6 to   7.8 MPa  ok
+  tail  dug bed       5.0 m/s     82 to   226 N    33 to   91 g  stops in  17 to  44 mm    1.6 to   8.0 MPa  ok
+  tail  dug bed       6.5 m/s     89 to   245 N    36 to   99 g  stops in  26 to  71 mm    1.7 to   8.7 MPa  ok
+  tail  dug bed       8.0 m/s     93 to   246 N    38 to   99 g  stops in  37 to 102 mm    1.8 to   8.7 MPa  ok
+  tail  moist lawn    1.5 m/s    165 to   446 N    67 to  180 g  stops in   1 to   2 mm    3.2 to  15.8 MPa  bad layers: perhaps
+  tail  moist lawn    3.1 m/s    215 to   533 N    87 to  215 g  stops in   3 to   7 mm    4.2 to  19.0 MPa  bad layers: perhaps
+  tail  moist lawn    4.4 m/s    235 to   634 N    95 to  256 g  stops in   5 to  12 mm    4.6 to  22.5 MPa  bad layers: perhaps
+  tail  moist lawn    5.0 m/s    249 to   640 N   101 to  258 g  stops in   6 to  15 mm    4.8 to  22.7 MPa  bad layers: perhaps
+  tail  moist lawn    6.5 m/s    270 to   658 N   109 to  266 g  stops in   9 to  24 mm    5.2 to  23.4 MPa  bad layers: perhaps
+  tail  moist lawn    8.0 m/s    273 to   726 N   110 to  293 g  stops in  13 to  34 mm    5.3 to  25.8 MPa  bad layers: perhaps
+  tail  settled soil  1.5 m/s    308 to   845 N   124 to  341 g  stops in   0 to   1 mm    6.0 to  30.0 MPa  bad layers: probably
+  tail  settled soil  3.1 m/s    378 to   950 N   152 to  383 g  stops in   1 to   4 mm    7.3 to  33.8 MPa  bad layers: probably
+  tail  settled soil  4.4 m/s    429 to  1071 N   173 to  432 g  stops in   3 to   7 mm    8.3 to  38.1 MPa  bad layers: probably
+  tail  settled soil  5.0 m/s    436 to  1120 N   176 to  452 g  stops in   3 to   8 mm    8.4 to  39.8 MPa  bad layers: probably
+  tail  settled soil  6.5 m/s    484 to  1272 N   195 to  514 g  stops in   5 to  13 mm    9.4 to  45.2 MPa  bad layers: probably
+  tail  settled soil  8.0 m/s    512 to  1295 N   207 to  523 g  stops in   7 to  19 mm    9.9 to  46.0 MPa  bad layers: probably
+  belly dug bed       1.5 m/s    151 to   320 N    61 to  129 g  stops in   1 to   3 mm    2.4 to   8.6 MPa  ok
+  belly dug bed       3.1 m/s    211 to   508 N    85 to  205 g  stops in   4 to   8 mm    3.4 to  13.6 MPa  bad layers: perhaps
+  belly dug bed       4.4 m/s    236 to   590 N    95 to  238 g  stops in   6 to  13 mm    3.7 to  15.8 MPa  bad layers: perhaps
+  belly dug bed       5.0 m/s    246 to   618 N    99 to  249 g  stops in   7 to  16 mm    3.9 to  16.6 MPa  bad layers: perhaps
+  belly dug bed       6.5 m/s    298 to   673 N   120 to  272 g  stops in  10 to  25 mm    4.7 to  18.0 MPa  bad layers: perhaps
+  belly dug bed       8.0 m/s    406 to   718 N   164 to  290 g  stops in  14 to  32 mm    6.5 to  19.3 MPa  bad layers: perhaps
+  belly moist lawn    1.5 m/s    343 to   710 N   138 to  286 g  stops in   1 to   1 mm    5.5 to  19.0 MPa  bad layers: perhaps
+  belly moist lawn    3.1 m/s    551 to  1138 N   222 to  459 g  stops in   2 to   3 mm    8.8 to  30.5 MPa  bad layers: probably
+  belly moist lawn    4.4 m/s    639 to  1432 N   258 to  578 g  stops in   3 to   5 mm   10.2 to  38.4 MPa  bad layers: probably
+  belly moist lawn    5.0 m/s    678 to  1544 N   273 to  623 g  stops in   3 to   6 mm   10.8 to  41.4 MPa  bad layers: probably
+  belly moist lawn    6.5 m/s    736 to  1844 N   297 to  744 g  stops in   4 to  10 mm   11.7 to  49.4 MPa  bad layers: probably
+  belly moist lawn    8.0 m/s    784 to  1968 N   316 to  794 g  stops in   6 to  13 mm   12.5 to  52.7 MPa  bad layers: probably
+  belly settled soil  1.5 m/s    543 to  1151 N   219 to  464 g  stops in   0 to   1 mm    8.6 to  30.8 MPa  bad layers: probably
+  belly settled soil  3.1 m/s    856 to  1802 N   345 to  727 g  stops in   1 to   2 mm   13.6 to  48.3 MPa  bad layers: probably
+  belly settled soil  4.4 m/s   1103 to  2276 N   445 to  918 g  stops in   2 to   3 mm   17.5 to  61.0 MPa  good layers too: probably
+  belly settled soil  5.0 m/s   1183 to  2476 N   477 to  999 g  stops in   2 to   4 mm   18.8 to  66.4 MPa  good layers too: probably
+  belly settled soil  6.5 m/s   1308 to  2934 N   528 to 1184 g  stops in   3 to   6 mm   20.8 to  78.6 MPa  good layers too: probably
+  belly settled soil  8.0 m/s   1402 to  3385 N   566 to 1366 g  stops in   4 to   8 mm   22.3 to  90.7 MPa  good layers too: probably
+  back  dug bed       1.5 m/s    174 to   359 N    70 to  145 g  stops in   2 to   4 mm    4.1 to  12.1 MPa  bad layers: perhaps
+  back  dug bed       3.1 m/s    315 to   581 N   127 to  235 g  stops in   4 to   7 mm    7.5 to  19.6 MPa  bad layers: probably
+  back  dug bed       4.4 m/s    365 to   834 N   147 to  337 g  stops in   6 to  11 mm    8.7 to  28.2 MPa  bad layers: probably
+  back  dug bed       5.0 m/s    375 to   897 N   151 to  362 g  stops in   7 to  13 mm    8.9 to  30.3 MPa  bad layers: probably
+  back  dug bed       6.5 m/s    406 to  1041 N   164 to  420 g  stops in   9 to  18 mm    9.7 to  35.1 MPa  bad layers: probably
+  back  dug bed       8.0 m/s    408 to  1108 N   165 to  447 g  stops in  12 to  25 mm    9.7 to  37.4 MPa  bad layers: probably
+  back  moist lawn    1.5 m/s    380 to   597 N   153 to  241 g  stops in   2 to   2 mm    9.1 to  20.2 MPa  bad layers: probably
+  back  moist lawn    3.1 m/s    619 to  1292 N   250 to  521 g  stops in   2 to   4 mm   14.8 to  43.6 MPa  bad layers: probably
+  back  moist lawn    4.4 m/s    869 to  1616 N   351 to  652 g  stops in   3 to   6 mm   20.7 to  54.6 MPa  good layers too: probably
+  back  moist lawn    5.0 m/s    962 to  1804 N   388 to  728 g  stops in   4 to   6 mm   22.9 to  60.9 MPa  good layers too: probably
+  back  moist lawn    6.5 m/s   1137 to  2300 N   459 to  928 g  stops in   5 to   8 mm   27.1 to  77.6 MPa  good layers too: probably
+  back  moist lawn    8.0 m/s   1216 to  2763 N   491 to 1115 g  stops in   6 to  11 mm   29.0 to  93.3 MPa  good layers too: probably
+  back  settled soil  1.5 m/s    538 to   946 N   217 to  382 g  stops in   1 to   2 mm   12.8 to  31.9 MPa  bad layers: probably
+  back  settled soil  3.1 m/s    977 to  2005 N   394 to  809 g  stops in   2 to   3 mm   23.3 to  67.7 MPa  good layers too: probably
+  back  settled soil  4.4 m/s   1239 to  2584 N   500 to 1043 g  stops in   2 to   4 mm   29.5 to  87.2 MPa  good layers too: probably
+  back  settled soil  5.0 m/s   1416 to  2843 N   571 to 1147 g  stops in   3 to   4 mm   33.7 to  96.0 MPa  good layers too: probably
+  back  settled soil  6.5 m/s   1842 to  3408 N   743 to 1376 g  stops in   3 to   6 mm   43.9 to 115.0 MPa  good layers too: probably
+  back  settled soil  8.0 m/s   2088 to  3874 N   843 to 1564 g  stops in   4 to   7 mm   49.8 to 130.8 MPa  good layers too: probably
+  flank dug bed       1.5 m/s     75 to   139 N    30 to   56 g  stops in   4 to   7 mm    4.6 to  16.1 MPa  bad layers: perhaps
+  flank dug bed       3.1 m/s    129 to   239 N    52 to   96 g  stops in   9 to  17 mm    5.0 to  28.5 MPa  bad layers: perhaps
+  flank dug bed       4.4 m/s    287 to   321 N   116 to  130 g  stops in  14 to  23 mm    5.1 to  28.5 MPa  bad layers: probably
+  flank dug bed       5.0 m/s    303 to   368 N   122 to  149 g  stops in  16 to  25 mm    5.1 to  29.3 MPa  bad layers: probably
+  flank dug bed       6.5 m/s    321 to   791 N   130 to  319 g  stops in  20 to  32 mm    5.1 to  29.6 MPa  bad layers: probably
+  flank dug bed       8.0 m/s    321 to   882 N   130 to  356 g  stops in  23 to  40 mm    5.1 to  30.1 MPa  bad layers: probably
+  flank moist lawn    1.5 m/s    145 to   202 N    59 to   82 g  stops in   2 to   4 mm    8.7 to  25.6 MPa  bad layers: probably
+  flank moist lawn    3.1 m/s    263 to   502 N   106 to  202 g  stops in   5 to   8 mm   16.1 to  58.4 MPa  good layers too: probably
+  flank moist lawn    4.4 m/s    334 to   709 N   135 to  286 g  stops in   7 to  13 mm   16.4 to  83.9 MPa  good layers too: probably
+  flank moist lawn    5.0 m/s    392 to   768 N   158 to  310 g  stops in   8 to  15 mm   16.8 to  91.3 MPa  good layers too: probably
+  flank moist lawn    6.5 m/s    745 to   811 N   300 to  327 g  stops in  10 to  19 mm   15.1 to  96.7 MPa  good layers too: probably
+  flank moist lawn    8.0 m/s    957 to  1068 N   386 to  431 g  stops in  13 to  22 mm   17.3 to  96.1 MPa  good layers too: probably
+  flank settled soil  1.5 m/s    158 to   325 N    64 to  131 g  stops in   1 to   3 mm   10.2 to  41.1 MPa  bad layers: probably
+  flank settled soil  3.1 m/s    414 to   638 N   167 to  257 g  stops in   3 to   6 mm   25.2 to  74.1 MPa  good layers too: probably
+  flank settled soil  4.4 m/s    525 to  1007 N   212 to  406 g  stops in   5 to   8 mm   32.3 to 117.2 MPa  good layers too: probably
+  flank settled soil  5.0 m/s    537 to  1148 N   217 to  463 g  stops in   5 to  10 mm   33.0 to 134.7 MPa  good layers too: probably
+  flank settled soil  6.5 m/s    707 to  1470 N   285 to  593 g  stops in   7 to  13 mm   32.8 to 174.5 MPa  good layers too: probably
+  flank settled soil  8.0 m/s    862 to  1593 N   348 to  643 g  stops in   9 to  17 mm   33.6 to 189.9 MPa  good layers too: probably
+
+THE DRILL, solid part behind the motor (9.6 mm thick, steel shaft inside carries a fifth), flank first, dart free to turn. 12 MPa at 1260 N mm, 30 at 3150
+  dug bed      3.1 m/s:   26 MPa (2737 N mm) | 4.4 m/s:   26 MPa (2768 N mm) | 5.0 m/s:   26 MPa (2770 N mm)   (less if it touches the side wall first)
+  moist lawn   3.1 m/s:   65 MPa (6866 N mm) | 4.4 m/s:   76 MPa (7960 N mm) | 5.0 m/s:   83 MPa (8744 N mm)   (less if it touches the side wall first)
+
+THE LEG'S RING when the dart tumbles at 6.8 m/s (240 simulated landings on hard flat ground, so rather too high): turning force at the leg, both sides
+  in 50 of 100 landings more than 0.24 N m: ring  7.6 MPa (70 % on one side; the small piece lets go at 0.38 N m)
+  in 25 of 100 landings more than 0.35 N m: ring 11.1 MPa (70 % on one side; the small piece lets go at 0.38 N m)
+  in 10 of 100 landings more than 0.45 N m: ring 14.4 MPa (70 % on one side; the small piece lets go at 0.38 N m)
+  in  5 of 100 landings more than 0.67 N m: ring 17.3 MPa (70 % on one side; the small piece lets go at 0.38 N m)
+  over 12 MPa in 20 of 100
+
+ARMS (from docs/review/attack_dart, not done again): normal throw 0.3 N m a side (0.1 to 0.9), flat landing 1.4 to 2.4; the thick round shaft slips on its motor at 0.47 to 0.98
+  round shaft at 0.3 N m: 2.1 MPa of shear partly between the layers, bad layers take about 7
+  round shaft at 0.98 N m: 6.8 MPa of shear partly between the layers, bad layers take about 7
+
+ROPE POST: feels nothing of the landing itself, only a rope that goes tight in flight (150 to 450 N, limit 124 N at 20 MPa, 74 N at 12: docs/review/attack_dart11)
+
+STONE. Nose first: the soft nose (5.4 cm3, 20 mm long, E 26 MPa) is squeezed: k about 350 N/mm
+  3.1 m/s:   922 N,  372 g, nose squeezed 2.6 mm, frame 15 to 25 MPa  bad layers: probably
+  4.4 m/s:  1308 N,  528 g, nose squeezed 3.7 mm, frame 21 to 36 MPa  bad layers: probably
+  5.0 m/s:  1487 N,  600 g, nose squeezed 4.2 mm, frame 23 to 41 MPa  good layers too: probably
+  6.5 m/s:  1933 N,  780 g, nose squeezed 5.5 mm, frame 30 to 53 MPa  good layers too: probably
+  8.0 m/s:  2379 N,  960 g, nose squeezed 6.8 mm, frame 37 to 65 MPa  good layers too: probably
+  flank or tail, no soft part between, stiffness 0.3 kN/mm (GUESSED): 3.1 m/s 853 N, 5.0 m/s 1376 N, 6.5 m/s 1789 N
+  flank or tail, no soft part between, stiffness 3.0 kN/mm (GUESSED): 3.1 m/s 2699 N, 5.0 m/s 4353 N, 6.5 m/s 5658 N
+
+THE PLASTIC DART (PLA, no wires, no cells: about 170 g; layers 15 MPa careful, one study measured 5 for standing prints), dug bed
+  3.1 m/s nose   114 to  114 N  1.8 to 3.1 MPa
+  3.1 m/s flank  107 to  225 N  4.9 to 26.7 MPa
+  4.4 m/s nose   159 to  159 N  2.5 to 4.3 MPa
+  4.4 m/s flank  243 to  242 N  4.8 to 28.9 MPa

@@ -13,6 +13,7 @@
 | [WORTH_A_THIRD_MORNING.md](WORTH_A_THIRD_MORNING.md) | undecided after 12 rounds: go on, or use the morning for something else? With the odds. The half way rule comes from here |
 | two_steps.py, two_steps.txt | the rule, its two marks, and what it can find |
 | eight_whole.py, eight_whole.txt | why 8 whole rounds of 12 are enough, on invented gardens |
+| whole_way.py, whole_way.txt | how often the verdict is true, through the real program, with the usual mishaps |
 | test_fill.py | checks the filler with invented tables, and that this plan says the same as the garden sheets |
 | garden_pulls.tex, make_paper.sh | the text, and how to make the PDF |
 
@@ -58,6 +59,8 @@ By our sums the wide stick holds only 1.21 times as much as the narrow one. So t
 | 20 % (our hope for one small patch) | 74 of 100 | 24 | 42 | 1.23 times |
 | 28 % (road posts, pulled by others) | 46 | 52 | 48 | 1.33 times |
 | 40 % (wooden stakes, pulled by others) | 25 | 73 | 43 | 1.51 times |
+
+**Those are gardens where nothing goes wrong.** With what does go wrong (12 of 100 pulls lost, rain between the days, two slips swapped in every second garden, one lost decimal point in 100) the right answer comes in only 47 / 28 / 13 of 100 at 20 / 28 / 40 % scatter, and 51 / 70 / 85 stay undecided. False sentences do not become more: at most 4 of 100 for pieces that differ as calculated (`whole_way.py`, `whole_way.txt`: 2000 invented gardens for each line, through the real program). If one piece really holds 1.4 times as much as the thick stick, or the other way round, a false sentence comes in under 1 of 100, and the right side is found in 91 (stick better) and 64 (screw better) of 100 at 28 %, rough 65 and 46. **One case is worse than 5:** if all three pieces held the same, one of the two sentences would be false in about 7 of 100. We do not expect that.
 
 **So plan the third morning from the start:** it is needed in 4 to 5 of 10 gardens. "Not decided" can still be printed: it says what is ruled out. A screw that is really 1.5 times better than the thick stick shows in 98 of 100 gardens. **After round 48 nobody pulls another one, however nearly good it looks.**
 

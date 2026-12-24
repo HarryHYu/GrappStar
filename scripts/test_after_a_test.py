@@ -212,7 +212,8 @@ def test_turned_is_the_round_locked_comes_first_and_last_free_is_extra(root, tmp
     assert "Ended after 3 of 6: no answer, 3 rounds kept." in look(tmp_path, shore(3, top=end)) and "3 of 6 rounds, go on" in look(tmp_path, shore(3))
     s = look(tmp_path, shore(skip=((4, "cart turned"),))); assert "round 4, turned" in s and "5 of 6 rounds. Is the morning over" in s
     s = look(tmp_path, shore(free=(2.7,))); assert "6 whole rounds" in s and "less than half: the door" in s                                    # one free pull spoils nothing
-    for t in (shore().replace("cart locked,5.3,", "cart locked,1.6,"), shore(skip=((1, "cart locked"), (6, "cart locked")))): s = look(tmp_path, t); assert "No answer about the machine" in s and "stays open" not in s and "half or more" not in s, s     # hardly stuck, or nobody knows
+    s = look(tmp_path, shore().replace("cart locked,5.3,", "cart locked,1.6,")); assert "stays open" in s and "NOT READY" not in s, s                    # a low locked pull is a result
+    s = look(tmp_path, shore(skip=((1, "cart locked"), (6, "cart locked")))); assert "stays open" in s and "No locked pull" in s, s
     c, t = go(root, give(tmp_path, "a.csv", shore(4, top=end)), "--day", "2027-01-02"); r = open(root + "/docs/report/predictions/RESULT.md").read(); assert c == 0 and re.search(r"\| SAND-turned \| 0.7 to 4.2 kg \| [\d.]+ \| 4 \| right", r), r
 def test_turned_wheels_are_no_easier(root, tmp_path):
     c, t = go(root, give(tmp_path, "a.csv", beach(T=[2.8, 2.4, 3.1, 2.6, 3.0, 2.5]))); assert c == 0 and "half or more: a light anchor is most likely not worth building" in t and "no scoop on sand morning 2, do not print it" in t
@@ -485,6 +486,11 @@ def test_a_line_above_the_table_may_come_later(root, tmp_path):
     G = lambda t: go(root, give(tmp_path, "s.csv", t), "--day", "2027-01-02"); c, o = G(beach(helper_push_kg="not measured", cart_and_load_kg="not measured")); assert "NOT READY: the cart was not weighed" in o and "only guessed" in o
     c, o = G(beach(helper_push_kg="1.0", cart_and_load_kg="5.6")); assert c == 0 and "helper's push of 1 kg" in o and "0.95 times its weight" in o and "NOT READY" not in o, o
     c, o = G(beach(helper_push_kg="0.6", cart_and_load_kg="5.6")); assert c and "I already have 1.0, the new table says 0.6" in o
+def test_the_logbook_page_shows_the_kilos_of_the_garden(root, tmp_path):
+    """found on 24 December by two players: the sheet on the phone page writes 0 for the kilos at 60 to 120 cm, and the logbook page showed that 0 for every pull. The slip check says what is not in it"""
+    t = "\n".join(re.sub(r"^((?:[^,]*,){4})[^,]*,", r"\g<1>0,", l) for l in pulled().splitlines()); t += "\n" + "\n".join(f"settled soil,16,{p},{k},0,out," for p, k in (("thick stick", 6.1), ("long screw", 7.7), ("middle stick", 4.8))) + "\nsettled soil,2,thick stick,,,stone,no film\n"
+    c, o = go(root, give(tmp_path, "g.csv", TOP + t), "--day", "2026-12-28"); h = open(root + "/docs/report/measured/LOGBOOK_FACTS.html").read(); assert c == 0, o
+    assert "<td>7.9</td>" in h and "<td>7.7</td>" in h and "<td>0</td>" not in h and "Not in this list: the rows \"again\"" in o and "there is no film of it" in o, o
 def test_two_grounds_stay_apart_everywhere(root, tmp_path):
     t = TOP + pulled() + pulled(7, .2) + pulled(13, -2.5, "dug bed"); c, o = go(root, give(tmp_path, "g.csv", t), "--day", "2026-12-30"); assert c and "--ground two" in o
     c, o = go(root, give(tmp_path, "g.csv", t), "--day", "2026-12-30", "--ground", "two"); m = root + "/docs/report/measured/"; f, h = open(m + "FACTS.md").read(), open(m + "LOGBOOK_FACTS.html").read(); assert c == 0 and "36 pulls count" in o and "only the ones from the settled soil" in f and "Dug bed" not in f and "13, dug bed" in h and "1, settled soil" in h

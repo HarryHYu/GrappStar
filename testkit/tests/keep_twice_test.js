@@ -7,7 +7,7 @@ const PAGES = [
   { file: "testkit/enter.html", key: "grappstar_testkit_1", n: 3, ready: () => typeof total === "function", type: p => p.evaluate(() => { rows("T9").push({ row_id: newId(), date: "2027-01-01", place: "MADE UP", soil_no: "1", soil_kind: "loam_settled", stick_mm: "20", deep_mm: "100", limit_kg: "20", nr: String(rows("T9").length + 1), peak_kg: "8.4", stopped_by: "tip", left_out: "no", note: "MADE UP" }); save(); }), count: t => ((t.rows || {}).T9 || []).length, seen: p => p.evaluate(() => total()) },
   { file: "docs/learn/judges/judges.html", key: "judge-practice-1", n: 3, type: p => p.evaluate(() => { const o = Object.keys(B.own)[0]; S.own[o] = (S.own[o] || "") + "x"; save(); }), count: t => Math.max(0, ...Object.values(t.own || {}).map(x => x.length)), seen: p => p.evaluate(() => Math.max(0, ...Object.values(S.own).map(x => x.length))) },
   { file: "docs/learn/practice/index.html", key: "grappstar.practice.1", n: 3, type: p => p.evaluate(() => { const q = QUESTIONS[0].id; rec(q).own += "x"; save(); }), count: t => Math.max(0, ...Object.values(t.q || {}).map(x => (x.own || "").length)), seen: p => p.evaluate(() => (S.q[QUESTIONS[0].id] || { own: "" }).own.length) },
-  ...["docs/build/wire_guide_launcher.html", "docs/student/4_LATER_motor_side/6_Wire_the_launcher.html", "kedge/pack_v37/wire_guide.html", "kedge/pack_v38/wire_guide.html"].map(f => Object.assign({ file: f }, wire)),
+  ...["docs/build/wire_guide_launcher.html", "docs/student/4_LATER_motor_side/7_Wire_the_launcher.html", "kedge/pack_v37/wire_guide.html", "kedge/pack_v38/wire_guide.html"].map(f => Object.assign({ file: f }, wire)),
   { file: "base/print_sets/BUILD_IN_3D.html", key: "b3d", n: 2, text: true },
 ];
 const slow = p => p.waitForTimeout(120);

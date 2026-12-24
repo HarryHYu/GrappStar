@@ -6,9 +6,9 @@
    "file": "01_garden_pieces.3mf",
    "folder": "",
    "source": "docs/next_version/anchor_tests/GARDEN_PULL_TEST_plate_PLA.3mf",
-   "source_sha256": "e798f22f731e0770957b5a261ce644a94de27de91d283ca2c0477f0caa501412",
-   "minutes": 337,
-   "grams": 204.9,
+   "source_sha256": "a3d69fe91d35854eb562766705c3c7f3fc8e8144f57c3d54a49007a06cc42838",
+   "minutes": 339,
+   "grams": 204.8,
    "parts": 9,
    "plastic": "PLA",
    "settings": {
@@ -22,7 +22,7 @@
     "enable_support": "0",
     "curr_bed_type": "Textured PEI Plate"
    },
-   "sha256": "e798f22f731e0770957b5a261ce644a94de27de91d283ca2c0477f0caa501412"
+   "sha256": "a3d69fe91d35854eb562766705c3c7f3fc8e8144f57c3d54a49007a06cc42838"
   },
   {
    "nr": 2,
@@ -114,7 +114,7 @@
     "enable_support": "0",
     "curr_bed_type": "Textured PEI Plate"
    },
-   "sha256": "a436a82aca121b8626318d7f48eb2a2e4ed8a678bfc767ef2542b6576b7c2592"
+   "sha256": "fc3d95f5a0f383e339ea66619d2fd3fa9e6fbe31dabd6a7021649026ef171b30"
   },
   {
    "nr": 6,
@@ -137,7 +137,7 @@
     "enable_support": "0",
     "curr_bed_type": "Textured PEI Plate"
    },
-   "sha256": "c3ad108bbc37de3607f29b0bade26f740891a37130288e7ccfc151da533d0f7c"
+   "sha256": "5f5a601ad8d28e96c9863df518cafc046be79b743dfaf15fd0c1cb00adf82d99"
   },
   {
    "nr": 7,
@@ -214,7 +214,7 @@
    "folder": "wait/only_when_the_four_bearing_pieces_fit",
    "source": "base/print_sets/ready/1_launcher_by_hand_PLA_1_of_7_with_brim.3mf",
    "source_sha256": "25218d6e4e878b5c6a79360f6c618a6c012692d4eb1f244dda30bd14d40f2777",
-   "minutes": 648,
+   "minutes": 647,
    "grams": 365.5,
    "parts": 9,
    "plastic": "PLA",
@@ -306,7 +306,7 @@
    "folder": "wait/only_after_the_black_roll_dried_12_hours",
    "source": "docs/next_version/faster_print/black/FIRST_BLACK_PIECE_PPACF_with_brim.3mf",
    "source_sha256": "817bec4fa790df0dd6582629684da3d3767dcc883b3712781c2c75a023ed5ecb",
-   "minutes": 43,
+   "minutes": 44,
    "grams": 10.0,
    "parts": 1,
    "plastic": "PPA-CF",

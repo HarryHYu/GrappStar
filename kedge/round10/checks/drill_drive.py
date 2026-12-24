@@ -4,7 +4,7 @@ def core(x,longer,d0=9.6,d1=6.0,xr=45.47,xt=88.63): return d0+(d1-d0)*(x-xr)/(xt
 for name,D,L in (("today",16.0,0.0),("next round",13.0,4.0)):
     tip=102.63+L; print(name)
     # bending of the bare drill: the ground's reaction in the middle of the buried part, 40 N on one drill pair -> 20 N a drill, 75 N -> 37.5
-    for F,what in ((20,"40 N on the dart"),(37.5,"75 N on the dart (winch stall)")):
+    for F,what in ((20,"40 N on the dart"),(37.5,"75 N on the dart (design pull)")):
         xs=(tip-60.7-L+tip)/2           # middle of the length in soil
         for x in (47.0,60.0): 
             d=core(x,L); I=math.pi/64*(d**4-3.1**4); M=F*(xs-x); s=M*d/2/I; ISt=math.pi/64*2.84**4; share=200*ISt/(200*ISt+2.3*I)

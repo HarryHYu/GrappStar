@@ -181,7 +181,7 @@ const TESTS = {
   /* ---- the small tests: columns in schema.json, predictions and limits in SMALL of analyse.py. The guess of the student comes before every kind of try */
   S1: {
     kilos: "Stop at 1 kg in the cup. It is over the towel, not over your feet.",
-    name: "Kitchen table test", q: "Which small anchor digs in?", now: "Possible today, when the small plate is printed.", time: "1 hour", unit: "pulls", mix: true,
+    name: "Kitchen table test", q: "Which small anchor digs in?", now: "Not needed for the big scoop: the ten drops decide that. Possible when the small plate is printed.", time: "1 hour", unit: "pulls", mix: true,
     setup: ["material", "tin_l", "tin_w", "tin_d", "friction_g"], setupHelp: "Measure the tin inside. Thread friction: one cup on each end of the thread, thread over the guide, 50 g in one. Fill the other until it sinks, then weigh it.",
     steps: ["Tin at the edge of the table, guide on its rim. Fill in the grains up to 5 mm under the rim. Tape marks for the start and for 20 cm.", "Before every pull: stir with the fork down to the bottom, smooth it, do not press or shake.", "Pour slowly into the cup, a teaspoon each second. Stop when the piece has moved 20 cm, or runs away.", "Weigh the full cup. Did it dig in, or did it slide on top?", "The page says which piece is next. 5 rounds."],
     safe: ["No salt in the eyes. The small edges are sharp. Do not eat the salt afterwards."],
@@ -315,7 +315,7 @@ const FIRST_RIBS = [0, 1, 0, 1, 0];                                       /* the
 const FIRST_TURN = [1, 1, 1, 0, 0, 1, 0, 0];                            /* drawn once, on the sheet: rounds that begin with turning wheels */
 const PULLS = ["../docs/next_version/anchor_tests/results/ENTER_PULLS.html", "https://claude.ai/artifact/2FV5dfQTLadQbFGZfgpnL3"];      /* the other page: beside this one in the folder, or on the phone */
 const SOON = [["Garden pull test", "Thick stick, long screw, middle stick: not on this page. They have their own page, it is called Garden pull test. First morning rounds 1 to 6, second morning 7 to 12, 90 minutes each. The days stand in your calendar.", PULLS], ["Test cart in the sand", "Type it into the page Garden pull test, under sand test. Not here, so that no number stands twice.", PULLS], ["These stay on paper", "How hard is the ground (the thin rod), pulling the drill where it stands, and the five pulls of the big scoop when they are not part of a sand morning. Take a photo of the sheet."]];      /* tests whose sheet is not fixed yet: [name, one line]. They show on the first page, and nothing can be typed in */
-const HOME = [["Small tests", ["S2", "S5", "S3", "S1", "S9", "S7", "S6", "S8", "S4"]], ["With things from the house", ["T9", "T7", "T0", "T8"]], ["With the dart", ["T1", "T2", "T3"]], ["With the launcher", ["T6", "T4", "T5"]]];
+const HOME = [["Small tests", ["S2", "S5", "S9", "S3", "S1", "S7", "S6", "S8", "S4"]], ["With things from the house", ["T9", "T7", "T0", "T8"]], ["With the dart", ["T1", "T2", "T3"]], ["With the launcher", ["T6", "T4", "T5"]]];
 /* when something goes wrong: one short rule each. The garden sheet and the help page use the same words */
 const TROUBLE = {
   slipped: "**The cord slips off:** press \"This try is spoiled\", reason \"slipped\". One more in its place. Both stay in the list.",

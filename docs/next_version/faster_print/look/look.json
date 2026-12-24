@@ -15,8 +15,8 @@
    {
     "name": "After 1 hour",
     "minute": 60,
-    "mm": 30.7,
-    "layer": 110,
+    "mm": 31.0,
+    "layer": 111,
     "layers": 363
    },
    {
@@ -38,7 +38,7 @@
  {
   "tag": "1b",
   "file": "01b_garden_other_six.3mf",
-  "sha256": "224362be76c707064a357d10b4d303b80478b89f5f1aa3a7a04f95f08b06be05",
+  "sha256": "09d786c7946e6067f510a9b2d27bc68f23db895d4f73942e2d05e5016288fb10",
   "first_line_min": 5,
   "states": [
    {
@@ -51,15 +51,15 @@
    {
     "name": "After 1 hour",
     "minute": 60,
-    "mm": 10.6,
-    "layer": 38,
+    "mm": 10.8,
+    "layer": 39,
     "layers": 308
    },
    {
     "name": "Half way",
     "minute": 89,
-    "mm": 26.8,
-    "layer": 96,
+    "mm": 27.1,
+    "layer": 97,
     "layers": 308
    },
    {
@@ -123,45 +123,9 @@
   ]
  },
  {
-  "tag": "4",
-  "file": "04_wheels_and_scoops.3mf",
-  "sha256": "99592e3d787db9bbf7f911aa646dcd216c7e5e9b88c23717be868200345f50ae",
-  "first_line_min": 5,
-  "states": [
-   {
-    "name": "After 20 minutes",
-    "minute": 20,
-    "mm": 0.4,
-    "layer": 2,
-    "layers": 334
-   },
-   {
-    "name": "After 1 hour",
-    "minute": 60,
-    "mm": 3.1,
-    "layer": 13,
-    "layers": 334
-   },
-   {
-    "name": "Half way",
-    "minute": 102,
-    "mm": 9.6,
-    "layer": 40,
-    "layers": 334
-   },
-   {
-    "name": "At the end",
-    "minute": 205,
-    "mm": 80.1,
-    "layer": 334,
-    "layers": 334
-   }
-  ]
- },
- {
   "tag": "5",
   "file": "05_drill_guide.3mf",
-  "sha256": "b8c321a9062cdc91dcd2b21d93f9fec0bbc19dbfed28c79d89497361b80f8178",
+  "sha256": "34ccbcb1b3bd6d1b2302b231e4d44159ae2afa7ebdeb831ee456227ed7076f84",
   "first_line_min": 5,
   "states": [
    {
@@ -197,7 +161,7 @@
  {
   "tag": "6",
   "file": "06_small_dart_plate_hard.3mf",
-  "sha256": "d069fb034feeeea0bea348c1fe0bbf76d7935e539bd13a638edda1a708f2c6d2",
+  "sha256": "7a8bd7c0eb4d7f8763ff7fe6b24804764a19960ed6faade8e960d3a8a06ccdab",
   "first_line_min": 5,
   "states": [
    {
@@ -271,13 +235,13 @@
   "tag": "9",
   "file": "09_soft_bumpers.3mf",
   "sha256": "e736410fc97261555e44d5b2e2c50aa9e7e3c9a0c625f188b80d77bd2230f321",
-  "first_line_min": 6,
+  "first_line_min": 5,
   "states": [
    {
     "name": "After 20 minutes",
     "minute": 20,
-    "mm": 1.2,
-    "layer": 6,
+    "mm": 1.4,
+    "layer": 7,
     "layers": 115
    },
    {
@@ -290,8 +254,8 @@
    {
     "name": "Half way",
     "minute": 118,
-    "mm": 9.6,
-    "layer": 48,
+    "mm": 9.8,
+    "layer": 49,
     "layers": 115
    },
    {
@@ -307,7 +271,7 @@
   "tag": "10",
   "file": "10_bearing_pieces.3mf",
   "sha256": "4c6c889855a9b796ac9b6f73d540f43bada0ec8cb0aeb233eaed5fa930f1f9ba",
-  "first_line_min": 6,
+  "first_line_min": 5,
   "states": [
    {
     "name": "After 20 minutes",

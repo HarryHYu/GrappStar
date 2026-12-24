@@ -48,4 +48,4 @@ Our guesses are calculated. Nothing has been tested.
 ## Two things that are not repaired here
 
 1. **The sheet of the first test still uses 150 g.** A row with 70 g on ordinary ground, three tries, would ask what the dart can do at the start. The owner of that sheet decides.
-2. **The run sheet of the dart gives "the winch stalls at about 75 N" as the reason for the rope test of 80 N.** The test itself is still sensible, the post is not made for more. But the reason is wrong: only the program keeps the pull low.
+2. **The run sheet of the dart gives "the winch stalls at about 75 N" as the reason for the rope test of 80 N.** The test itself is still sensible, the post is not made for more. But the reason is wrong: only the program keeps the pull low. *Repaired in the run sheet on 24 December.*

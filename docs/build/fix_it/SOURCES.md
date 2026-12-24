@@ -1656,7 +1656,7 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 | `sp_st` | Question: Are you sure that it is a stone or a root? | docs/safety/SMALL_TESTS_CARD.md:47 | **You hit something that is not a stone:** let go |
 | `sp_sty` | Answer: Write stone. The whole round again | docs/next_version/anchor_tests/GARDEN_PULL_TEST.md:71 | Stone, or a piece broke: the **whole round** again, new number. Keep both, the film reader decides. |
 |  |  | docs/report/paper/ONE_MORNING.md:12 | Write "out", "limit", "stone" or "broke" at once. |
-|  |  | docs/next_version/set_before/machine/FIRST_HOUR.md:19 | A stone counts as it is: the rover would have met it too. |
+|  |  | docs/next_version/set_before/machine/FIRST_HOUR.md:21 | A stone counts as it is: the rover would have met it too. |
 | `sp_two` | Answer: The reader decides, not the memory | docs/next_version/test_days/GARDEN_DAY.md:58 | **The reader: somebody without the form** reads all films, in the order of the slips, and writes for each: kg, and counts / jerk / stone. **Only then open the form.** |
 |  |  | docs/next_version/anchor_tests/GARDEN_PULL_TEST.md:60 | who reads the film sees no form and does not know which one it is |
 | `sp_rain` | Answer: Stop at once. Do this round again another day | docs/next_version/test_days/GARDEN_DAY.md:72 | **Stop at once, also in the middle of a round:** in a thunderstorm or rain |
@@ -1853,28 +1853,28 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 |  |  | docs/build/dart_one_evening/REHEARSAL.md:19 | the shafts until the caps are on |
 | `fs_s` | Red page: Hands off the line first. Then ask | docs/next_version/set_before/machine/FIRST_HOUR.md:13 | The cable plans are there (byda.com.au) and an adult shows the spot, 1 m away from any likely line. |
 |  |  | docs/next_version/set_before/machine/FIRST_HOUR.md:13 | glove on the hand that holds the rod. From 6 to 10 in the morning or after 4, hat, water. Nobody in line with the pull. **Stop at 3 kg:** the plastic can snap. |
-| `fs_d1` | Question: Did it stand still for two whole turns, with the push of this try? | docs/next_version/set_before/machine/FIRST_HOUR.md:22 | **Stop when it goes no deeper** in two turns, or when it is all the way in. |
-| `fs_dn` | Answer: Learn the push once more, then go on | docs/next_version/set_before/machine/FIRST_HOUR.md:15 | Do it again before each try. **Never press harder to get it in.** |
+| `fs_d1` | Question: Did it stand still for two whole turns, with the push of this try? | docs/next_version/set_before/machine/FIRST_HOUR.md:24 | **Stop when it goes no deeper** in two turns, or when it is all the way in. |
+| `fs_dn` | Answer: Learn the push once more, then go on | docs/next_version/set_before/machine/FIRST_HOUR.md:17 | Do it again before each try. **Never press harder to get it in.** |
 | `fs_d2` | Answer: This is what we expect. Measure the depth | docs/next_version/set_before/machine/FIRST_HOUR.md:7 | 0.6 kg goes 2.4 cm deep, 0.9 kg 3.6 cm, 1.5 kg 5.2 cm |
-|  |  | docs/next_version/set_before/machine/FIRST_HOUR.md:25 | **Pull at the depth it reached.** Scale into the line, level, slowly. |
-| `fs_sp` | Answer: That is a result. It counts | docs/next_version/set_before/machine/FIRST_HOUR.md:22 | **Stop when it goes no deeper** in two turns |
-|  |  | docs/next_version/set_before/machine/FIRST_HOUR.md:19 | Every stick is one try, in that order, and stays in the table. |
+|  |  | docs/next_version/set_before/machine/FIRST_HOUR.md:27 | **Pull at the depth it reached.** Scale into the line, level, slowly. |
+| `fs_sp` | Answer: That is a result. It counts | docs/next_version/set_before/machine/FIRST_HOUR.md:24 | **Stop when it goes no deeper** in two turns |
+|  |  | docs/next_version/set_before/machine/FIRST_HOUR.md:21 | Every stick is one try, in that order, and stays in the table. |
 | `fs_k` | Answer: Scrape the roof of the slot flat | docs/next_version/set_before/machine/FIRST_HOUR.md:9 | If not, scrape the roof of the slot flat with a knife. |
 |  |  | docs/next_version/set_before/machine/FIRST_HOUR.md:9 | Break the thin stand off the screw, file the point sharp. |
-| `fs_st` | Answer: Write stuck. That is a result | docs/next_version/set_before/machine/FIRST_HOUR.md:24 | **Let go:** pull the key gently toward its open side. Does it slide off by itself? |
-|  |  | docs/next_version/set_before/machine/FIRST_HOUR.md:62 | The key sticks or the line winds up more than once in 12 |
-| `fs_w` | Answer: Write wound up. Then make the loop looser | docs/next_version/set_before/machine/FIRST_HOUR.md:21 | a loop that turns easily but cannot slip over the head. Let the rest lie loose on the ground |
-|  |  | docs/next_version/set_before/machine/FIRST_HOUR.md:19 | stays in the table |
-| `fs_h` | Answer: Measure it: 200 g is the limit | docs/next_version/set_before/machine/FIRST_HOUR.md:23 | Hook the luggage scale into the hole at **one end** of the key, square to it. |
-|  |  | docs/next_version/set_before/machine/FIRST_HOUR.md:23 | **200 g is the limit:** |
-|  |  | docs/next_version/set_before/machine/FIRST_HOUR.md:63 | It needs more than 200 g to turn |
+| `fs_st` | Answer: Write stuck. That is a result | docs/next_version/set_before/machine/FIRST_HOUR.md:26 | **Let go:** pull the key gently toward its open side. Does it slide off by itself? |
+|  |  | docs/next_version/set_before/machine/FIRST_HOUR.md:64 | The key sticks or the line winds up more than once in 12 |
+| `fs_w` | Answer: Write wound up. Then make the loop looser | docs/next_version/set_before/machine/FIRST_HOUR.md:23 | a loop that turns easily but cannot slip over the head. Let the rest lie loose on the ground |
+|  |  | docs/next_version/set_before/machine/FIRST_HOUR.md:21 | stays in the table |
+| `fs_h` | Answer: Measure it: 200 g is the limit | docs/next_version/set_before/machine/FIRST_HOUR.md:25 | Hook the luggage scale into the hole at **one end** of the key, square to it. |
+|  |  | docs/next_version/set_before/machine/FIRST_HOUR.md:25 | **200 g is the limit:** |
+|  |  | docs/next_version/set_before/machine/FIRST_HOUR.md:65 | It needs more than 200 g to turn |
 | `fs_o` | Answer: Write the highest kg, also when it is small | docs/next_version/set_before/machine/FIRST_HOUR.md:7 | At 0.9 kg only about 1 of 10 holds 2.5 kg. |
-|  |  | docs/next_version/set_before/machine/FIRST_HOUR.md:51 | **Needed pull: 2.5 kg for a 3 kg rover, 1.8 kg for a 2 kg rover.** |
+|  |  | docs/next_version/set_before/machine/FIRST_HOUR.md:53 | **Needed pull: 2.5 kg for a 3 kg rover, 1.8 kg for a 2 kg rover.** |
 |  |  | docs/next_version/set_before/machine/FIRST_HOUR.md:7 | **With the hole:** nearly all the way in, and about 7 of 10 hold it. |
 | `fs_r` | Question: Are you sure that it is a stone or a root? | docs/safety/SMALL_TESTS_CARD.md:47 | **You hit something that is not a stone:** let go |
-| `fs_ry` | Answer: It counts as it is. Write stone beside it | docs/next_version/set_before/machine/FIRST_HOUR.md:19 | A stone counts as it is: the rover would have met it too. |
+| `fs_ry` | Answer: It counts as it is. Write stone beside it | docs/next_version/set_before/machine/FIRST_HOUR.md:21 | A stone counts as it is: the rover would have met it too. |
 |  |  | docs/next_version/anchor_tests/GARDEN_PULL_TEST.md:71 | Stone, or a piece broke: the **whole round** again, new number. |
-| `fs_b` | Answer: Stop. Do not pull this screw again | docs/next_version/set_before/machine/FIRST_HOUR.md:25 | At 3 kg stop and write "3+" |
+| `fs_b` | Answer: Stop. Do not pull this screw again | docs/next_version/set_before/machine/FIRST_HOUR.md:27 | At 3 kg stop and write "3+" |
 |  |  | docs/next_version/set_before/machine/FIRST_HOUR.md:9 | 46 minutes, 21 g |
 | `rp_rim` | Question: Is it still in the first 20 minutes? | docs/next_version/faster_print/print_these_next/00_READ_THIS_FIRST.pdf page 3 | Look after 20 minutes, after 1 hour, then every hour. |
 | `rp_rim1` | Answer: Stop, wash the plate, start again | docs/next_version/faster_print/print_these_next/00_READ_THIS_FIRST.pdf page 3 | wash the plate with dish |

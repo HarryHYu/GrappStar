@@ -18,13 +18,15 @@
 - 10 kg: a really strong bag, lift from the legs.
 
 ## Do it
-1. **Kitchen scale.** Put 1, 2, 3 and 4 packs on it. A pack is 1.00 kg plus about 0.01 kg of paper. Write what it shows.
-2. **Luggage scale.** Weigh bags of bottles on the kitchen scale: about 0.3, 1, 2, 3, 5 and 10 kg. Too heavy for the kitchen scale? Weigh the bottles one by one and add. That is the true mass. Hang each bag on the luggage scale, wait until it is still, write both numbers.
-3. Do the luggage scale a second time, from heavy to light. That makes 12 lines.
-4. **Phone.** Fix the tape to a wall, 0 at the floor. Hold the ball so that its lower edge is at exactly 100 cm. Film in slow motion from 2 m away, at half height, in bright light.
-5. Let go without a push. Five times.
-6. Step through the film picture by picture. Count from the picture where the lower edge passes 90 cm to the first picture where the ball touches the floor. A true 240 pictures a second gives 74. A true 120 gives 37.
-7. **Mass.** Weigh the dart as it flies: battery and nose in, no rope. Three times, take it off in between. The same for the dummy and for the plough of T2.
+1. **Does the luggage scale lie? Before every test day.** Hook empty: 0.0. One full 1.5 litre bottle: about 1.5. It shows 3.4? Pounds. 15? Newtons. Press the unit button.
+2. **A second full bottle beside it, scale still on:** about 3.1. It stays at 1.5? It locks, a pull would read too low: HOLD off, or another scale. Lift both: it must fall, seconds later is fine.
+3. **Wait until it goes dark:** ____ seconds. **Switch it on with the bottles hanging:** 0.0? It takes any pull for zero: always switch on with the cord slack.
+4. **Kitchen scale.** Put 1, 2, 3 and 4 packs on it. A pack is 1.00 kg plus about 0.01 kg of paper. Write what it shows.
+5. **Luggage scale.** Weigh bags of bottles on the kitchen scale: about 0.3, 1, 2, 3, 5 and 10 kg. Too heavy? Weigh the bottles one by one and add. That is the true mass. Hang each bag on the luggage scale, wait until it is still, write both numbers. Then again from heavy to light: 12 lines.
+6. **Phone.** Fix the tape to a wall, 0 at the floor. Hold the ball so that its lower edge is at exactly 100 cm. Film in slow motion from 2 m away, at half height, in bright light.
+7. Let go without a push. Five times.
+8. Step through the film picture by picture. Count from the picture where the lower edge passes 90 cm to the first picture where the ball touches the floor. A true 240 pictures a second gives 74. A true 120 gives 37.
+9. **Mass.** Weigh the dart as it flies: battery and nose in, no rope. Three times, take it off in between. The same for the dummy and for the plough of T2.
 
 ## How many, and why
 - 6 loads, up and down: this shows if the error grows with the load, and if the scale sticks.
@@ -33,14 +35,14 @@
 ## What spoils it
 - The bag swings, or your hand touches it.
 - The phone uses fewer pictures a second in dim light and does not say so.
-- You count from the moment of letting go. The first pictures look all the same, so always start at the 90 cm mark.
+- You count from letting go: those pictures look the same. Start at the 90 cm mark.
 
 ## Photos and film
 - One photo of each scale with a load on it.
 - Keep all five films of the ball.
 
 ## Stop when
-- The luggage scale is wrong by more than 0.1 kg at 2 kg: new battery, then again. Still wrong: use it, but do this whole page before and after the pull test. The program corrects the error.
+- More than 0.1 kg wrong at 2 kg: new battery, then again. Still wrong: use it, but do this page before and after the pull test. The program corrects it.
 
 <!-- below: made by tools/make_sheets.py, do not edit -->
 

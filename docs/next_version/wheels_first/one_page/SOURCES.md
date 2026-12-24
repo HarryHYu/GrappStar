@@ -1,6 +1,6 @@
 # Where every number of WHEELS_IN_SAND.pdf comes from
 
-For us, not for the reader. 24 December 2026. MEASURED = by others. CALCULATED = `sums.py`, output [sums.txt](sums.txt). GUESSED = nobody checked. **Nothing was tested by us.** Make the page again: edit `text.html`, then `python page.py`. `WHEELS_IN_SAND.html` is the same page for a browser.
+For us, not for the reader. 24 December 2026. MEASURED = by others. CALCULATED = `sums.py`, output [sums.txt](sums.txt). GUESSED = nobody checked. **Nothing was tested by us.** Make the page again: edit `text.html`, then `python sheet.py`. `WHEELS_IN_SAND.html` is the same page for a browser.
 
 | On the page | Kind | From |
 |---|---|---|
@@ -13,7 +13,7 @@ For us, not for the reader. 24 December 2026. MEASURED = by others. CALCULATED =
 | 24 ribs are enough | MEASURED twice | the same, and [Skonieczny 2012](https://publications.ri.cmu.edu/storage/publications/pub_files/2012/10/SkoniecznyIROS2012.pdf), figure 11: 24 enough for 10 and 13 mm ribs, **not for 6 mm ones on a 23 cm wheel (under 3 %), there 48 were better** |
 | 5 % high, cord half as much | GUESSED | [RIBS.md](../RIBS.md), [rib_ring](../rib_ring/README.md) |
 | 28 and 18 mm deep | MEASURED | Harbin 2013, figure 5a, at 60 % slip, read off |
-| A tenth of a turn | CALCULATED | [POINT_OF_NO_RETURN](../../who_gets_stuck/point_of_no_return/POINT_OF_NO_RETURN.md). Our two sums disagree, up to a few turns |
+| Before one full turn | CALCULATED | with ribs 0.1 to 0.2 turns, smooth 1 to 1.5, from under 0.1 to 6: [POINT_OF_NO_RETURN](../../who_gets_stuck/point_of_no_return/POINT_OF_NO_RETURN.md). Our two sums disagree, up to a few turns |
 | 18 times, 2.6 s, 17 and 15 | COUNTED by us in open recordings | [REAL_SLIP](../../../../jetson_smart/REAL_SLIP.md). Way back: true speed while the wheels turned backward, 10 s at most: over 0.5 m in 15 of 17 |
 | Over 0.13, 0.04 to 0.13 | CALCULATED | tangent of 7.5 and 2.5 degrees. Pull on the level = slope is only nearly the same: on a slope the weight moves to the rear wheels |
 | 3.5 degrees wrong at most | CALCULATED | largest error 0.060 on the wheels it was fitted to |
@@ -29,4 +29,8 @@ For us, not for the reader. 24 December 2026. MEASURED = by others. CALCULATED =
 | Judge | the table gives ribs more than the tests | said on the page: count on 5 |
 | Farmer | soft tyres are missing | named as not in it. No measurement looked for |
 
-The second version was not read by anybody fresh.
+**Second version, one fresh reader** (a language program playing a member of a school team, rover 2 kg, wheels 8 x 3 cm): found the right field in under a minute (5 degrees, with ribs 10) and knew the steps for tomorrow. Did not believe "a tenth of a turn": now "before one full turn". Changed too: a worked example (invented numbers), the stop rule in wheel heights, the board for 2 kg as well, "count on 5" says 5 more. The third version was not read by anybody fresh.
+
+## The calculator
+
+`WHEELS_IN_SAND_calculator.html`: one file, no internet. Made by `calculator.py` from `sums.py` and `calculator.template.html`. `test_calculator.py` compares it with all 48 fields of the sheet, and opens it 320 wide. "Could be anything from .. to ..": lowest and highest of four fits (with and without the narrow wheels), plus the largest error on the measured wheels.

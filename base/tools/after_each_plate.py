@@ -32,6 +32,7 @@ if BASE not in sys.path:
 from cad.lib import prim, tf                       # noqa: E402
 from tools import print_sets as PS                 # noqa: E402
 from tools import stage_kit as K                   # noqa: E402
+from tools.ready_to_print import RULE, prints      # noqa: E402
 
 OUT = os.path.join(PS.OUT, "AFTER_EACH_PLATE_motor_side.pdf")
 STAGES = os.path.join(BASE, "stages")
@@ -733,7 +734,7 @@ def markdown(pic):
         t, f, first[0] = TEXT[k], FILE[k], True
         full = k in hand
         md += ["@@pagebreak"] if full or k != "m4" else [""]
-        md += [f"## {nr[k]}. {t['title'][0].upper()}{t['title'][1:]}", "", f"File: **{f}**. {_hm(r[k]['time_h'])}, {r[k]['grams']:.0f} g.", ""]
+        md += [f"## {nr[k]}. {t['title'][0].upper()}{t['title'][1:]}", "", " ".join(f"File: **{n}**. {_hm(ready[n + '.3mf']['time_h'])}, {ready[n + '.3mf']['grams']:.0f} g." for n in prints(f)), ""]
         top, under, build = pic("top", k), pic("under", k), pic("build", k)
         if full:
             md += [f"| ![]({top} \"{t.get('w', 66)} mm\") | ![]({under or build} \"{t.get('w', 66) if under else 88} mm\") |", "|---|---|",
@@ -824,7 +825,7 @@ def main(again=None):
     md = md.replace("## 10. ", "@@pagebreak\n## 10. ", 1)
     assert not re.search(r"[Ss]heet [12]\b", md), re.findall(r".{40}[Ss]heet [12]\b.{20}", md)
     md = ("# The four plates of the motor side: clean, check, try\n\nOne after the other, when BOOK_1 is finished. The rules are the same as there: cold plate, brim (the thin rim) off, knife round the red edges, "
-          "the next plate only when all boxes are ticked. Stop means: a photo into the chat.\n\n") + md
+          "the next plate only when all boxes are ticked. Stop means: a photo into the chat.\n\n" f"**{RULE}**\n\n") + md
     assert "\u2014" not in md and "\u2013" not in md, "no long dashes"
     MG.build_pdf(md, OUT, "The four plates of the motor side")
     print("written:", OUT)

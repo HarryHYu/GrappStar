@@ -7,8 +7,8 @@ DATA = os.environ.get("GS_DATA") or os.path.join(os.path.dirname(os.path.abspath
 
 class Mission:
     def __init__(self, data=None, near=0.0):
-        """data: folder with mission.npz (export_mission.py cuts it out of the mission page's data)"""
-        z = np.load(os.path.join(data or DATA, "mission.npz")); i = json.loads(str(z["info"])); self.t = z["t"]; self.ev = i["events"]; self.phases = i["phases"]; n = len(self.t)
+        """data: folder with mission.npz (export_mission.py cuts it out of the mission page's data). GS_MISSION: another folder for the movement alone, data/springs is the one with today's springs"""
+        z = np.load(os.path.join(data or os.environ.get("GS_MISSION") or DATA, "mission.npz")); i = json.loads(str(z["info"])); self.t = z["t"]; self.ev = i["events"]; self.phases = i["phases"]; n = len(self.t)
         self.J = {k[2:]: (z[k].astype(float) if len(z[k]) == n else np.full(n, float(z[k][0]))) for k in z.files if k.startswith("j|")}; self.states = {k[2:]: z[k] for k in z.files if k.startswith("s|")}
         self.p = z["p"].astype(float); self.q = z["q"].astype(float); self.line = z["line"].astype(float)              # q: x y z w
         self._thread()

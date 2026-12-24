@@ -51,16 +51,20 @@ def begun(pulls):
     P = [p for p in pulls if p["piece"] in MAIN3 and p["round"] <= STEP1]; D = {n: {p["round"] for p in P if p["piece"] == n and p["end"] in ("out", "limit")} for n in MAIN3}; R = sorted({p["round"] for p in P})
     if not D["long screw"] or not (D["thick stick"] or D["middle stick"]): return 0, False, 0
     late = {p["piece"] for p in P if p["round"] in R[-4:]}; k = [len(D["long screw"] & D[n]) for n in ("thick stick", "middle stick") if D[n] and n in late]; N = [r for r in R if r < R[0] + PLANNED]; n = len(N) + min(N[-1] - N[0] + 1 - len(N), len(R) - len(N))
-    last = [p for p in P if p["round"] == N[-1]]; n -= n == PLANNED and not late <= {p["piece"] for p in last} and all(p["end"] in ("out", "limit") for p in last)          # the first pull of round 12 is typed, the others are not: nobody looks yet
     return n, n >= PLANNED, min(k, default=0)
 def rounds_words(whole, planned=PLANNED, ended=False, spoiled=0, gap=0):
     """the one sentence before the planned number of rounds, the same on every page and in every program. Empty when the number is reached"""
     if whole >= planned: return ""
     if ended: return f"Ended after {whole} of {planned}: no answer, {whole} round{'' if whole == 1 else 's'} kept."
     return f"{whole} of {planned} rounds, go on, the answer comes after round {planned}." + (f" {spoiled} spoiled." if spoiled else "") + (f" {'Round 1 is' if gap == 1 else f'Rounds 1 to {gap} are'} missing here: on another phone, or typed as another ground?" if gap else "")
+def typing(pulls):
+    """the first pull of round 12 is typed, the others are not: nobody looks yet. A spoiled round 12 is not typing: its other pulls were left out"""
+    P = [p for p in pulls if p["piece"] in MAIN3 and p["round"] <= STEP1]; R = sorted({p["round"] for p in P}); last = [p for p in P if p["round"] == R[0] + PLANNED - 1] if R else []
+    return bool(last) and all(p["end"] in ("out", "limit") for p in last) and not {p["piece"] for p in P if p["round"] in R[-4:]} <= {p["piece"] for p in last}
 def early(pulls, stopped=False, on=False):
     """the sentence for the pulls of ONE ground, or "" when there may be an answer: all 12 rounds pulled, at least NEED of them whole for each stick. on: the numbers of this ground just go on from another one"""
     w, s, g = whole_rounds(pulls); g = 0 if on else g; n, all12, k = begun(pulls)
+    if all12 and w < PLANNED and typing(pulls): n, all12 = n - 1, False
     if w >= PLANNED or all12 and k >= NEED: return ""
     if all12 and not stopped: return f"All {PLANNED} rounds are pulled, but only {k} are whole. At least {NEED} are needed: {NEED - k} more on a third morning, then the answer comes."
     return rounds_words(w if stopped else min(n or w, PLANNED - 1), PLANNED_SCOOP if pulls and all(p["piece"] in SCOOPS for p in pulls) else PLANNED, stopped, s, g)

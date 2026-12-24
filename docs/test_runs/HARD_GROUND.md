@@ -79,6 +79,9 @@ raised tail can also mean a slope, so some cases say `not_sure` here and `not_in
 
 They change how the dart drills or how the rover pulls. Somebody has to decide, best after a first try by hand.
 
+Since dart program 5.0: the leg out in front is built as a switch that is off, and the battery limits and the restart note are
+built. See `LEG_OUT_SWITCH.md`.
+
 | Proposal | Where |
 |---|---|
 | Rope 1 N steady while drilling, 2 N only later; give up a hole after 45 s without progress; cap 90 s; drag 10 cm and try again | `helper/anchor-b`, `docs/next_version/drill_bite/` |

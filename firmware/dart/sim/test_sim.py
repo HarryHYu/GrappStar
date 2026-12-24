@@ -131,7 +131,7 @@ class SimTest(unittest.TestCase):
         s = self.get_status()
         for k in STATUS_FIELDS:
             self.assertIn(k, s)
-        self.assertTrue(s["fw"].startswith("kedge-dart-v4"))
+        self.assertTrue(s["fw"].startswith("kedge-dart-v5"))
         self.assertEqual(s["phase"], "IDLE")
         self.assertIsNone(s["fault"])
         self.assertEqual(s["seq"], "idle")

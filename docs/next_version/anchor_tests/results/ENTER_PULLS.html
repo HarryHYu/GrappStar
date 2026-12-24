@@ -173,14 +173,17 @@ function wholeRounds(pulls) {                                     // one ground,
 function begun(pulls) {                                           // [how many of the 12 planned rounds were pulled, all of them?, whole rounds for the stick that has the fewest]. See begun() in ../garden_analyse.py
   const Q = pulls.filter(p => T_MAIN.includes(p.piece) && p.round <= STEP1), D = n => new Set(Q.filter(p => p.piece === n && good(p)).map(p => p.round)), L = D("long screw"), T = ["thick stick", "middle stick"].filter(n => D(n).size); if (!L.size || !T.length) return [0, false, 0];
   const R = [...new Set(Q.map(p => p.round))].sort((a, b) => a - b), end = R.slice(-4), late = new Set(Q.filter(p => end.includes(p.round)).map(p => p.piece)), k = T.filter(n => late.has(n)).map(n => [...D(n)].filter(r => L.has(r)).length);
-  const N = R.filter(r => r < R[0] + PLANNED), last = new Set(Q.filter(p => p.round === N[N.length - 1]).map(p => p.piece)); let n = N.length + Math.min(N[N.length - 1] - N[0] + 1 - N.length, R.length - N.length); if (n === PLANNED && ![...late].every(x => last.has(x))) n--;          // the first pull of round 12 is typed, the others are not: nobody looks yet
-  return [n, n >= PLANNED, k.length ? Math.min(...k) : 0];
+  const N = R.filter(r => r < R[0] + PLANNED), n = N.length + Math.min(N[N.length - 1] - N[0] + 1 - N.length, R.length - N.length); return [n, n >= PLANNED, k.length ? Math.min(...k) : 0];
 }
 function roundsWords(whole, planned = PLANNED, ended = false, spoiled = 0, gap = 0) {
   if (whole >= planned) return ""; if (ended) return `Ended after ${whole} of ${planned}: no answer, ${whole} round${whole === 1 ? "" : "s"} kept.`;
   return `${whole} of ${planned} rounds, go on, the answer comes after round ${planned}.` + (spoiled ? ` ${spoiled} spoiled.` : "") + (gap ? ` ${gap === 1 ? "Round 1 is" : `Rounds 1 to ${gap} are`} missing here: on another phone, or typed as another ground?` : "");
 }
-const early = (pulls, stopped = false) => { const [w, s, g] = wholeRounds(pulls), [n, all12, k] = begun(pulls); if (w >= PLANNED || all12 && k >= NEED) return "";
+function typing(pulls) {                                          // round 12 is half typed: nobody looks yet. See typing() in ../garden_analyse.py
+  const P = pulls.filter(p => T_MAIN.includes(p.piece) && p.round <= STEP1), R = [...new Set(P.map(p => p.round))].sort((a, b) => a - b), last = P.filter(p => p.round === R[0] + PLANNED - 1), end = R.slice(-4);
+  return last.length > 0 && last.every(good) && P.some(p => end.includes(p.round) && !last.some(q => q.piece === p.piece));
+}
+const early = (pulls, stopped = false) => { const [w, s, g] = wholeRounds(pulls), [n0, all0, k] = begun(pulls), half = all0 && w < PLANNED && typing(pulls), n = n0 - half, all12 = all0 && !half; if (w >= PLANNED || all12 && k >= NEED) return "";
   if (all12 && !stopped) return `All ${PLANNED} rounds are pulled, but only ${k} are whole. At least ${NEED} are needed: ${NEED - k} more on a third morning, then the answer comes.`;
   return roundsWords(stopped ? w : Math.min(n || w, PLANNED - 1), pulls.length && pulls.every(p => scoop(p.piece)) ? PLANNED_SCOOP : PLANNED, stopped, s, g); };
 function twoSteps(pulls) {

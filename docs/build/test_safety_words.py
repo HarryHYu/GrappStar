@@ -50,7 +50,7 @@ CELL, PACK = r"\b(battery cells?|round cells?|cells?|18350)\b", r"\b(battery|bat
 METAL = r"\b(probes?|clips?|bare (wires?|ends?|metal|legs?)|battery springs?|spring|screwdrivers?|tweezers|pliers|paperclips?|wire ends?)\b"
 SAFE_CELL = (r"never a real battery cell|no real cell|no cell in it|never (use )?a battery cell|no battery cell|not today:[^.]*battery cells|no metal tool|"
              r"loop plug (still )?out|with no fuse|wooden stick")
-SAFE_PACK = SAFE_CELL + r"|(battery|plug) (still )?out|no battery\b|battery (unplugged|card)|yellow plug|through (its|a|the) (10 A )?fuse|fuse stays|no bare metal"
+SAFE_PACK = SAFE_CELL + r"|(battery|plug) (still )?out|no battery\b|battery (unplugged|card)|yellow (battery )?plug|through (its|a|the) (10 A )?fuse|fuse stays|no bare metal"
 # long books and lists of parts: the sentence once in the paper, not on every page. All other papers: on the page itself
 BOOKS = ("ELECTRONICS_BUILD.pdf", "GrappStar_Build_Guide.pdf", "KEDGE_round11_run_sheet.pdf")
 EXCUSED = {"KEDGE_round11_what_changed.pdf": "a picture of old and new, nothing to do by hand", "KEDGE_round11_wire_cutting_sheet.pdf": "lengths of wires, no battery on the table"}

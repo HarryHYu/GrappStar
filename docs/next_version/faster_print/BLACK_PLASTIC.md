@@ -59,6 +59,8 @@ A little time, no plastic. "Generic PPA-CF" allows 6.5 mm³ a second, the maker'
 | Motor parts, file 6 | 5.3 h | 4.6 h | 118 |
 | Dart, round 10 (only to compare) | 5.5 h | 5.2 h | about 81 |
 
+**File 5 on one plate is too long for one waking day. Print the three parts a, b and c instead: 6.2, 10.5 and 5.7 hours, each on its own day, started at 7 in the morning.** The long plate stays in the folder only for comparing.
+
 So if the label says **Bambu PPA-CF**, choose that name for the filament: about 3.4 hours less for files 5 and 6 together. Otherwise leave it. The money goes in a failed plate: file 5 is 458 g on one plate. That is why the 10 g piece comes first.
 
 ## Corrected on 23 December

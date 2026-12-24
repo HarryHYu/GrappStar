@@ -10,7 +10,7 @@ SELDOM = r"6 to 21 of 100"
 @pytest.mark.parametrize("f,words", [
     ("docs/media/README.md", ["The good case, and an older dart", SELDOM, r"8\.1 m/s"]), ("README.md", ["seldom get so far", "The drill film shows the good case"]),
     ("site/films.html", ["show the good case", SELDOM, "version 37"]), ("site/dart.html", ["The good case, about twice", "the one in the pictures"]), ("site/proof.html", ["The good case"]),
-    ("site/index.html", ["The good case, both drills", "as in this picture: 0 or 1 of 100"]), ("base/out/system/sim.html", ["calculated, never tried", "older sum with stronger springs", "0 or 1 of 100 places"]),
+    ("site/index.html", ["The good case, both drills", "as in this picture: only about 6 to 21 of 100", "All the way in: 0 or 1", r'data-ground="settled"']), ("base/out/system/sim.html", ["calculated, never tried", r'"range_m":4\.6', "0 or 1 of 100 places"]),
     ("base/tools/web/system_app.js", ["calculated, never tried", "0 or 1 of 100 places"]), ("base/out/explainer/chain.html", ["should fly about 4\\.8 m, calculated"]), ("base/out/explainer/reel.html", ["9 m of line in"]), ("kedge/sim_righting/index.html", ["An older study"]), ("docs/report/GrappStar_Report.md", ["by our sums they seldom get so far"])])
 def test_the_line_is_there(f, words):
     t = re.sub(r"\s+", " ", read(f))

@@ -51,3 +51,11 @@ def test_worth_a_third_morning():
     r = [(5.2, 5.), (5.9, 5.), (5.0, 5.2), (5.8, 5.)]; q = TS.ratio_range(r); n = TS.nearness((1., .9, 1.1), q); assert 0 < n < 1 and q[1] < 1; assert TS.nearness((1.1, .9, 1.3), (.9, .8, 1.01)) == 0
 def test_no_invented_number_is_in_the_paper():
     pypdf = pytest.importorskip("pypdf"); t = " ".join(p.extract_text() for p in pypdf.PdfReader(os.path.join(H, "garden_pulls.pdf")).pages); assert "PRETEND" not in t and "[MEASURE" in t and "Nothing has been pulled" in t
+def test_no_answer_before_twelve_whole_rounds(tmp_path):
+    """9 whole rounds of 12: the phone page says nothing yet, so the paper says nothing either"""
+    if not os.path.exists(os.path.join(fill.FIRST, "from_phone.py")): pytest.skip("first_numbers is not here")
+    broke = {(4, "long screw"), (8, "thick stick"), (11, "middle stick")}; lines = ["soil,round,piece,kg_first_5cm,kg_60_to_120cm,end,note"]
+    lines += [f"settled soil,{r},{n},{v + .1 * (r % 3):.2f},0,{'broke' if (r, n) in broke else 'out'},INVENTED" for r in range(1, 13) for n, v in (("thick stick", 6.0), ("long screw", 6.6), ("middle stick", 4.6))]
+    f = tmp_path / "PRETEND_nine.csv"; f.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    with pytest.raises(SystemExit, match="No answer yet"):
+        fill.numbers(str(f))

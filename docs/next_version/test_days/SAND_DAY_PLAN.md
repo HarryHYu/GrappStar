@@ -4,17 +4,18 @@
 
 | | What | Needs |
 |---|---|---|
-| **Morning 1** | Only the cart: locked, free, turned. 6 rounds, **18 pulls** | the printed cart, or a pram or toy truck with 5 kg |
-| **Morning 2** | Scoop, and the locked cart as yardstick in every round: 5 rounds, **10 pulls**. Then the ribs, **5 pairs of short drives**, smooth against ribs | cart, scoop, 4 rib rings. One of them not printed? Do the other |
+| **Morning 1** | Only the cart: locked, free, **turned by the helper**. 6 rounds, **18 pulls**. Turned under half the weight, the helper's push added: a machine for a 3 kg rover stays possible. Half or more: none | the printed cart, or a pram or toy truck with 5 kg, 4 sticks, a helper |
+| Short form of morning 1, only in bad weather or when the sticks do not hold | locked and free, 6 rounds, **12 pulls**, about 40 minutes less. **Lost: the answer about the machine.** Kept: do free wheels help? | the same without sticks |
+| **Morning 2** | Scoop, and the locked cart as yardstick in every round: 5 rounds, **10 pulls**. Then the ribs, **5 pairs of short drives**, smooth against ribs. **Only Diamond: no ribs before the hand-in,** no step waits for them | cart, scoop, 4 rib rings. One of them not printed? Do the other |
 
 ## The days before
 
-- [ ] **Print:** cart deck 3.6 h, cart wheels 4.4 h (4 screws M3 x 8, `BUILD_SHEET.pdf`). Morning 2: **first `small_scoop_sharp`, 42 min, and its ten drops** (`DOES_IT_DIG_IN.pdf`), 8 of 10 bite: `middle_scoop_sharp`, 4.4 h. And the **cart ring** `rib_cart_4_wheels_PLA.3mf`, 4.0 h, 115 g, 8 screws: print before the second sand morning.
+- [ ] **Print:** cart deck 3.6 h, cart wheels 4.4 h (4 screws M3 x 8, `BUILD_SHEET.pdf`). Morning 2: **first `small_scoop_sharp`, 42 min, and its ten drops** (`DOES_IT_DIG_IN.pdf`), 8 of 10 bite: `middle_scoop_sharp`, 4.4 h. And the **cart ring** `rib_cart_4_wheels_PLA.3mf`, 4.0 h, 115 g, 8 screws: print before the second sand morning, only Diamond: after 15 January, for a later morning.
 - [ ] **Scoop:** knock blobs off the front edges. As thick as three sheets of paper? Tape on coins: 10 g near the nose, 5 g on each side of the line end.
 - [ ] **Load the cart on the floor** with three full 1.5 litre bottles, tie them down. Cart and load: **5 kg** on the scale. Try the four locking pins.
 - [ ] **Try the scale:** hang up a bottle, then lift it a little. **The number must fall again.** It stays? Switch the hold function off, else you cannot read the pull at the end.
 - [ ] **One pull on the kitchen floor, filmed. Stop at 9 kg:** on hard ground the cart tips forward at about 10. Can you read every number?
-- [ ] **Sticks for turning the wheels** (page 3 of `SAND_DAY.pdf`): 4 straight ones, **32 cm long, 1 cm thick**, 2 cross sticks 30 cm. Tie them on, then the dry run on a smooth floor.
+- [ ] **Sticks for turning the wheels** (page 3 of `SAND_DAY.pdf`): 4 straight ones, **32 cm long, 1 cm thick**, 2 cross sticks 30 cm. Tie them on, then the dry run on a smooth floor: D and S, three times each. **Write the helper's push on the form, page 1, before you drive.** No number there: the turned pulls say nothing about the machine.
 - [ ] **Ribs: 8 screws M3 x 8,** besides the 4 in the cart. From the bags of dart (only 5) and launcher, put them back. Fewer than 8: no ribs, half a ring falls off. **All four rings on once at home,** then off again.
 - [ ] **Charge** both phones and the power bank. 5 GB free. **Make the cord** (picture): 2 m, a loop in each end.
 - [ ] Ask who owns the place, get a yes. Dry sand: no rain for some days.

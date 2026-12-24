@@ -24,6 +24,7 @@
 - [Second attack on the launcher: motor side, jammed winch, hand shot, a day in the garden](attack_launcher/ATTACK_LAUNCHER_2.md)
 - [Attack on the new keys and the brake](attack_launcher/ATTACK_FIX.md)
 - [What the student holds next: Book 1 and envelope 1](attack_launcher/ATTACK_BOOK_1.md)
+- [The launcher by hand with bad prints and tired hands: the worst ten](attack_launcher/WORST_TEN_BOOK_1.md)
 - [Sizes nobody has measured, and which print plate waits for them](attack_launcher/UNMEASURED.md)
 - [Plan for the attack on dart round 11](attack_launcher/PLAN_DART11.md)
 - [Can a student really build the launcher with two hands?](buildable.md)

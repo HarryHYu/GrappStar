@@ -111,8 +111,8 @@ Read these before every session. They are short on purpose.
 6. **Fuses stay in.** The 3S LiPo can push over 100 A into a short. The 20 A (lead #2) and 10 A (lead #1) fuses and
    the 1 A RC832 fuse are never bypassed. Keep the unfused Y harness legs under 10 cm.
 7. **Cells and LiPo.** On an 18350 only the button is plus. The whole can is minus, up to the rim right round the button. No metal may touch both. Charge on a fire-safe surface,
-   never unattended, never overnight. A puffed, dented or hot pack or cell: stop, put it outside on concrete, then
-   recycle it.
+   never unattended, never overnight. **Hot, hissing, smelling, smoking or getting bigger: do not touch it, do not carry it, everybody out, door closed, 000.**
+   Only a pack or cell that is found puffed or dented **and cold** goes outside on concrete, then to recycling.
 8. **Soldering.** The iron is 350 C: always back in its stand. Where a joint gets heat shrink (3.1), it goes on the wire before you solder. Keep the
    iron off printed parts (PLA softens at about 60 C). Glasses on when you clip wire ends. Wash your hands after
    leaded solder. Ventilate.
@@ -625,11 +625,11 @@ and were powered once.
 - Check (DC volts): charge pin 3 (red probe) to pin 1: **7.4 to 8.4 V, positive** (under 7.4 V: charge first, section 4.10). Pin 2 to pin 1: 3.7 to 4.2 V (cell 1).
   Pin 3 to pin 2: 3.7 to 4.2 V (cell 2). Loop pin 1 to the free end of wire 12: the same as pin 3 to pin 1 (0 V: the BMS is asleep,
   section 4.11). Loop pin 2 to the free end of wire 12: **0 V**. A cell the wrong way round shows here, while you can still reach it.
-- Check (5 minutes): both cells stay cold. One gets warm: out with it at once, onto concrete.
+- Check (5 minutes): both cells stay cold. Only a little warm: out with it, wooden stick, onto concrete. Hot, hissing or smelling: do not touch it, everybody out, 000.
 
 **D13. Loop plug OUT, USB out. Decks into the frame, then the last joints (wires 8, 12, 39 to 42, 47, 48).** **The cells are in: the BMS and the 3-pin charge
 socket are LIVE, also with the loop plug out.** The cap stays on the 3-pin socket, tape over the BMS's pads. With the iron and with the probes touch only the pads
-named below. Lay the frame's own wires up over the front wall and forward, out of the way, 47 and 48 hanging out of the tail at
+named below. **Lay a piece of card over the cells while you solder and cut. Shake the dart out afterwards.** Lay the frame's own wires up over the front wall and forward, out of the way, 47 and 48 hanging out of the tail at
 the right. **One layer of Kapton over wires 3, 4 and 6 on the cells**, and a finger along the lower deck's underside: no sharp point.
 Both decks slide in from the tail together (run sheet step 4.9), never by force. Then charge pin 3 to pin 1 once more: the volts of D12, cells cold, cap back on. Then, on top of deck 2 (step 4.10; which way each wire lies: 4.4):
 1. 8 to MP1584 **IN+** (same pad as 9). 12 to MP1584 **IN-**.
@@ -654,7 +654,7 @@ or the charge socket.
 | DRV#1 VIN to GND, DRV#2 VIN to GND | no steady beep |
 | XIAO 5V to GND | chirp (the capacitor), then silence |
 | XIAO 3V3 to GND | no steady beep |
-| **DC volts:** loop pin 1 (red probe) to MP1584 IN- | the pack: 7.4 to 8.4 V, positive (it proves wire 12 too). 0 V: the battery board is asleep, wake it: loop plug OUT, USB out, touch a 1 k resistor for one second between charge socket pin 1 (B-) and MP1584 IN- (P-), then measure again (the charger on the 3-pin socket does not wake it: that socket sits on the cells' side) |
+| **DC volts:** loop pin 1 (red probe) to MP1584 IN- | the pack: 7.4 to 8.4 V, positive (it proves wire 12 too). 0 V: the battery board is asleep, wake it: loop plug OUT, USB out, tape over pins 2 and 3 of the charge socket, only the ends of the resistor's legs bare, touch a 1 k resistor for one second between charge socket pin 1 (B-) and MP1584 IN- (P-), then measure again (the charger on the 3-pin socket does not wake it: that socket sits on the cells' side) |
 | **DC volts:** loop pin 2 to MP1584 IN- | 0 V |
 
 **D15. First power in the dart, on its cells, and the direction test.** First measurements 11 and 12 of the card `BEFORE_THE_FIRST_BATTERY.pdf`: only with all twelve ticked does the ON plug go in. Then section 4.8, part B, then section 4.9, tests T1 to T6 without the drills (key `3` waits for D16). Everything is still
@@ -812,7 +812,11 @@ Charging:
 4. Stay nearby. When it finishes: stop the B6, **the lead out of the dart FIRST**, then the clips. Cap back on the charge
    socket: its pins are the bare cells with no fuse.
 
-Alternative: take the cells out (opening the dart) and charge them in the XTAR MC2.
+The two crocodile clips lie on wood, taped down 10 cm apart, before the lead goes into the dart.
+
+Alternative: take the cells out (opening the dart) and charge them in the XTAR MC2. Button to the plus sign of the charger. Look twice, then let go.
+
+**Cells out of the dart:** loop plug and USB out, rings and watch off. **Only a wooden stick and fingers, no metal tool in the bay.** Cell 2 first, tape over its button at once, then cell 1.
 
 ### 4.11 Troubleshooting
 
@@ -825,8 +829,8 @@ Alternative: take the cells out (opening the dart) and charge them in the XTAR M
 | `z` finds only 0x40 or only 0x4a | that board's four wires | beep wires 26, 28, 30, 32 (BNO085) or 25, 27, 29, 31 (INA219) |
 | Page: `INA219 MISSING` while `z` sees 0x40 | VIN+ and VIN- swapped (negative current) | swap wires 9 and 10 at the INA219 |
 | `current` reads about 10 times too high or low | INA219 shunt is not R100 | fit a board with R100 (the firmware assumes 0.1 ohm) |
-| Nothing powers on from the cells, but B+ to B- is right | BMS output off (asleep after the cells went in) or loop plug not making contact | meter P+ to P-; if 0 V, wake it: loop plug OUT, USB out, touch a 1 k resistor for one second between charge socket pin 1 (B-) and MP1584 IN- (P-; in step D12, before the decks are in, the free end of wire 12), then measure again (the charger on the 3-pin socket does not wake it: that socket sits on the cells' side); re-seat the plug |
-| Pack reads 0 V or one cell 0 V at the charge socket | a cell in backwards, a contact not touching | cells out; check the spring and plates, cell direction (base forward) |
+| Nothing powers on from the cells, but B+ to B- is right | BMS output off (asleep after the cells went in) or loop plug not making contact | meter P+ to P-; if 0 V, wake it: loop plug OUT, USB out, tape over pins 2 and 3 of the charge socket, heat shrink on the resistor's legs, only the ends bare, two people, touch a 1 k resistor for one second between charge socket pin 1 (B-) and MP1584 IN- (P-; in step D12, before the decks are in, the free end of wire 12), then measure again (the charger on the 3-pin socket does not wake it: that socket sits on the cells' side); re-seat the plug |
+| Pack reads 0 V or one cell 0 V at the charge socket | a cell in backwards, a contact not touching | cells out; check the spring and plates, cell direction (base forward). Out only with a wooden stick and fingers (4.10) |
 | XIAO resets when a motor starts | weak contact at the cells or the loop plug; capacitor missing | press the cells, check the plug; check the capacitor (47, 48) |
 | A motor does not run, others do | its two output wires, its input pair, or SLP not at 3.3 V | beep the pair; meter SLP to ground with power on: 3.3 V |
 | Neither DRV8833 runs any motor | SLP at 0 V, motor rail open (wire 10), or a missing driver GND (13, 14) | meter VM and SLP with power on |
@@ -869,10 +873,10 @@ Do the USB test at the end of D8 before you go on: both sensors must answer.
 **N12. With step D12.** Instead of its points 2 and 4:
 1. On each cell the ring of Kapton over the rim (D12, point 2). **On top of it the soft ring**, over the button: its corner up and to the LEFT. The button must stand a little above the ring: feel it
    with a fingernail. No Kapton? One layer of black electrical tape, never two: the button would disappear.
-2. Cell 1 (the better skin) from above, flat end to the nose. Push it forward until the flat end touches the hard wall round the spring.
+2. Cell 1 (the better skin) from above, flat end to the nose, to the spring. Always: the other way round the spring itself can short the cell. Push it forward until the flat end touches the hard wall round the spring.
 3. The thin strip with wire 2 behind its button, its tab up and to the left. The solder joint stays outside the cell's edge.
 4. Cell 2: push the rear plate back with the button, then press the front end down behind the strip. Hard to get in? A strip of clear plastic packaging in front of the plate works like
-   a shoehorn: cell down, strip out. No metal tool.
+   a shoehorn: cell down, strip out. No metal tool, no foil, no tweezers in the battery bay.
 5. The two soft clamps.
 - Check: push both cells 0.5 mm to the tail with a plastic stick and let go. **They come back by themselves**, ten times. They stay away or rattle: cells out, a slip of card (0.3 to 0.5 mm)
   under the bridge's two legs, again. Then the volts of D12. With a second person: one holds the probes in the wide socket (pins 3 and 1), one pushes. The volts

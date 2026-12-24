@@ -48,7 +48,7 @@ def page():
 <li>Bag of coins on the kitchen scale, <b>string included: 82 g</b>. Hang it in the end hole, 10 cm from the middle. It must swing free of table and wires.</li>
 <li>Phone films meter and arm together. Arm points <b>steeply down</b>, about 60 degrees. <b>Hold the black clip on its tab: it runs. Take it away: it stops,</b> and the arm stays where it is. Lift until the arm is above level, stop. For the next try let it down: battery out, swap the clips, battery in.</li>
 <li><b>Read the mA in the film, where the arm is level.</b> Not the jump at the start: it is always high.</li>
-<li><b>Stands still for one second: take the clip away.</b> That is the answer, not a fault.</li></ol></div>
+<li><b>Stands still for one second: take the clip away.</b> That is the answer, not a fault. <b>Finished? Battery out, the meter's red wire back to V at once.</b></li></ol></div>
 <table class=f><tr><th style="width:17%">Bag with string</th><th style="width:27%">What it stands for</th><th style="width:19%">Past level? 3 tries</th><th style="width:13%">mA when level</th><th>Our sum, mA</th></tr>
 {row('no bag', 'runs free', '', '', '20 to 27 (measured)')}{row('60 g', 'what the dart needs, 0.06 N m', '', '', '67, weak motor 115')}{row('<b>82 g</b>', '<b>the line: 0.08 N m</b>', '', '', '83, weak motor 149')}{row('150 g', 'a good reserve, 0.15 N m', '', '', '133, weak motor stands')}{row('214 g', "the drawing's number, 0.21 N m", '', '', 'stands still, about 180')}</table>
 <div class=s><b>GO: 82 g goes past level in 3 of 3 tries.</b> Its mA at level is <b>your stop number: ______ mA</b>. Go on to the other side.<br>

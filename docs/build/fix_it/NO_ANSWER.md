@@ -48,7 +48,8 @@ Found while writing `fix_it.html`. On each of these the page says so and ends wi
 
 | Fault | What is missing |
 |---|---|
-| Screw turns on the spot in soft ground (`sp_t4`) | why. Our guess: the soil in the thread turns along |
+| Screw turns on the spot in soft ground (`sp_t4`, `fs_sp`) | why. Our guess: the soil in the thread turns along. Decided: it is a result and counts |
+| One red lamp on the small board (`ee_red`) | what the lamp means. No paper of ours names it, the page says so |
 | How far the luggage scale goes (`ss_max`) | nobody has read its label |
 
 ## Places where our papers contradict each other or the program

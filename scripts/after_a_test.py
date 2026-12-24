@@ -14,7 +14,7 @@ Options: --replace   the new file counts, also where it has other numbers than t
          --pdf       makes the PDF of the report as well (some seconds)
          --day 2027-01-03   the day of the test, if the file does not know it
          --ground two       the garden table holds two grounds and it was really another one. A slip of the finger: --ground "settled soil"
-         --empty NAME       prints the empty table for a filled PAPER page (drill, garden, sand, sand_long, scoop_morning, salt, drops, motor). For a photo: docs/build/WHEN_A_PHOTO_COMES.md
+         --empty NAME       prints the empty table for a filled PAPER page (drill, small_screw, garden, sand, sand_long, scoop_morning, salt, drops, motor). For a photo: docs/build/WHEN_A_PHOTO_COMES.md
 Needs: python3 -m pip install numpy scipy matplotlib pillow"""
 import argparse, contextlib, csv, datetime, glob, hashlib, html, io, json, math, os, re, shutil, statistics as st, subprocess, sys, tempfile
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import logbook_facts
@@ -64,6 +64,7 @@ EMPTY = dict(
     garden_two=GARDEN_("two", 6, 18),
     sand="# Page 12, column by column, from top to bottom, as the boxes stand. One number each: the highest. Turned: from the scale, WITHOUT the helper's push, \"slow\" into the note. Short form without turned: those lines stay empty. end: out or limit\n# What did the scale show with 2 litres of water? 4.4 is pounds, also when kg is printed beside it\n# two litres showed: \n# the push below is the one from the page, half way between dry run and 0.7 already: added as it is. Better: type D and S of the dry run, then I work it out\n# dry run D and S kg: \n# helper_push_kg=\n# cart and load kg: \n# wheels cm high and wide: \n# dry and loose down to cm: \n" + PULLS + "".join(f"dry sand,{r},{dict(L='cart locked', F='cart free', T='cart turned')[c]},,,,\n" for r in range(1, 7) for c in ORDERS("docs/next_version/which_ground", "sand_short")[r]),
     sand_long="# Sand test, morning 1, the long page with 18 pulls. First number = highest, second = at the end. Turned: only the highest, from the scale, WITHOUT the helper's push. end: out, limit, broke or stone\n# What did the scale show with 2 litres of water? The printed kg beside the box proves nothing: 4.4 is pounds\n# two litres showed: \n# the push below is the one from the page, half way between dry run and 0.7 already: added as it is. Better: type D and S of the dry run, then I work it out\n# dry run D and S kg: \n# helper_push_kg=\n# cart and load kg: \n# wheels cm high and wide: \n# dry and loose down to cm: \n" + PULLS + "".join(f"dry sand,{r},{p},,,,\n" for r in range(1, 7) for p in ("cart locked", "cart free", "cart turned")),
+    small_screw=open(os.path.join(CODE, "docs/next_version/anchor_tests/first_numbers/paper/first_hour.csv"), encoding="utf-8").read(),
     scoop_morning="# Sand morning 2: the scoop and the locked cart. The scoop's kg (highest between 60 and 120 cm) go into the SECOND number, 0 = only slid on top. end: out, limit, broke or stone\n# two litres showed: \n# dry and loose down to cm: \n" + PULLS + "".join(f"dry sand,{r},{p},,,,\n" for r in range(7, 12) for p in ("one scoop", "cart locked")),
     salt="# The long sheet \"Wheel test 1, at the table\". Grams of the full cup. 240 = the cart with an 85 g cup in the thread check; 219 or 262 when that cup was 70 or 100 g\nwhere,round,blocked,turning,cart_weight,note\n" + "".join(f"table,{i},,,240,\n" for i in range(1, 9)),
     drops="# Page 9. Y = yes, N = no, empty = not done. A dropped, B laid down by hand, C by hand with coins\ndrop,dropped,set_by_hand,by_hand_coins,note\n" + "".join(f"{i},,,,\n" for i in range(1, 11)),
@@ -761,7 +762,7 @@ def allowed(q):
     if q.get("letter") and not q["open"]: return q["ready"], "; ".join(q["why_not"])
     if q["key"] == "sand1" and q["open"]: return [f"We measured {q['n'].split(',')[0]} of a stuck cart on {q['day']}."] + q.get("ready", []), q.get("notyet") or ("the number for turned wheels, and what it means for an anchor: the helper's push is only guessed" if q.get("letter") else "locked against free, or any \"times as much\": that comes after round 6")
     if q["open"]: return [], "a result of this test: it is not finished"
-    return [f"We measured this on {q['day']}: {q['out']}"], ""
+    return [f"We measured this on {q['day']}: {q['out']}"], "that the machine works, or how much the screw holds at most: a hand pressed and turned it, in one soil, and 3 kg is only where we stopped" if q["key"] == "hour" else ""
 def picture(P, L):
     """all pulls of the garden beside our guess and the pulls of others. No picture before round 12"""
     q = next((q for q in L if q["key"] == "garden"), None); f = os.path.join(P.out, "normal.png")

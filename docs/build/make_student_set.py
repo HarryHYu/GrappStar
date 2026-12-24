@@ -37,18 +37,21 @@ SETS = [
                 ("Garden_test", "docs/next_version/anchor_tests/GARDEN_PULL_TEST.pdf", ["7. The prediction", "9. One more hour"], "The form is sheet 7, the day step by step sheet 8, the chart for the evening sheet 9 (it also shows our guesses)."),
                 ("Garden_test_form", "docs/next_version/anchor_tests/PULL_FORM.pdf", ["Pull form 2: all other pieces"], "Print it twice: one for each morning. The other six pieces have their own form: PULL_FORM, page 2."), ("Garden_day_step_by_step", "docs/next_version/test_days/GARDEN_DAY.pdf"), ("Evening_chart_for_the_garden_test", "docs/next_version/anchor_tests/EVENING_CHART.pdf"),
                 ("Four_new_drill_ends", "docs/next_version/drill_bite/plate/DRILL_ENDS_TEST.pdf", [], "Door NO: start with 1 kg, never more. Door HALF: start with 150 g. Round 1 all under 1 cm? Then 300 g."),
-                ("Salt_test_before_the_big_scoop", "docs/next_version/table_test/TABLE_TEST_SHEET.pdf", [], "The file with wheels_and_scoops in its name (zip, 3.4 h, with a small cart) holds the same pieces.")],
+                ("Salt_test_before_the_big_scoop", "docs/next_version/table_test/TABLE_TEST_SHEET.pdf", [], "The file with wheels_and_scoops in its name (zip, 3.4 h, with a small cart) holds the same pieces."),
+                ("First_garden_round_in_pictures", "docs/next_version/anchor_tests/strip/STRIP.pdf", [], "Belongs to sheet 8.")],
          more="HALF or NO, print: the four_drill_ends (sheet 10). Dry sand in reach? First the salt test in a tin (sheet 11). The small scoop digs in: print middle_scoop_PLA, 119 g, 4.4 hours. It only slides: do not. The sand test is in envelope 3.",
          bad_week=[("Rain all week?", "The drill in a bucket of garden soil under a roof (it counts as a dug bed), salt test, dart by hand (envelope 3, sheet 1). First dry morning: garden test."),
                    ("Only two free hours this week?", "The drill, then the rod, then choose your door. Keep the garden morning whole, about 3 hours, for another day.")]),
-    dict(folder="3_NEXT_dart_and_winch", title="Envelope 3: the dart, the winch, the sand", any=True, when=["your plan says so (about 2 January)", "the printer has nothing to do: then only sheet 5, its first job, a print of 50 minutes"], pic="base/stages/3_winch_by_hand/img/bench.jpg",
+    dict(folder="3_NEXT_dart_and_winch", short_numbers=True, title="Envelope 3: the dart, the winch, the sand", any=True, when=["your plan says so (about 2 January)", "the printer has nothing to do: then only sheet 5, its first job, a print of 50 minutes"], pic="base/stages/3_winch_by_hand/img/bench.jpg",
          goal="At the end the plastic dart swings by hand, the winch turns with a crank, and you know how hard a stuck cart holds in sand.", not_yet="No battery, no springs, no motor. Never a battery cell in the plastic dart: both round cells stay in a plastic box, tape over each button, until envelope 6. The drill test said NO? Then leave sheets 5 to 7 alone.",
          files=[("The_dart_in_one_evening", "docs/build/dart_one_evening/DART_ONE_EVENING.pdf"), ("Dart_clean_and_try", K37 + "KEDGE_v37_after_the_print.pdf"), ("Second_evening_ask_the_dart", "docs/build/dart_one_evening/SECOND_EVENING.pdf"),
                 ("Small_dart_plate_only_if_the_printer_is_free", "kedge/pack_v39/print_now/TRY_TODAY_small_plate.pdf", [], "All four parts can be tried now: a printed dummy takes the place of the battery. Files: kedge/pack_v39/print_now"),
                 ("Start_the_launcher", "docs/build/TODAY_2.pdf"), ("Try_the_keys", PS + "TRY_THE_KEYS_FIRST.pdf"), ("BOOK_1_rules_and_plate_1", PS + "BOOK_1_launcher_by_hand.pdf", BOOK_REST, "Pages 1 to 5: the rules and plate 1. Pages 6 to 19 lie in envelope 4."),
                 ("Sand_test_two_mornings", "docs/next_version/which_ground/SAND_DAY.pdf", ["Second day: one morning on sand", "The long test: what the numbers mean"], "Morning 1: this page and the page on turning the wheels. Morning 2: the last page. The long test is left out."),
-                ("Sand_days_step_by_step", "docs/next_version/test_days/SAND_DAY_PLAN.pdf")],
-         more="Only with dry sand in reach: sheets 8 and 9, with the safety card (envelope 1, sheet 3)."),
+                ("Sand_days_step_by_step", "docs/next_version/test_days/SAND_DAY_PLAN.pdf"),
+                ("Take_the_supports_off_break_nothing", "docs/next_version/faster_print/supports/TAKE_THE_SUPPORTS_OFF.pdf", [], "Before sheet 1: red is support, blue is the piece, and where to hold each piece."),
+                ("Ribs_for_the_wheels", "docs/next_version/wheels_first/rib_ring/RIB_RING.pdf", [], "Second sand morning, after the scoop, in place of the winch.")],
+         more="Pieces not cleaned yet? Sheet 10 first, then sheet 1. Only with dry sand in reach: sheets 8 and 9, with the safety card (envelope 1, sheet 3). The second sand morning also needs sheet 11."),
     dict(folder="4_LATER_motor_side", title="Envelope 4: the launcher, then its motor", when=["plate 1 of BOOK_1 works in your hand", "your plan allows the next plates (after the first hand-in)"], pic="base/stages/2_motor/img/test.jpg",
          goal="At the end the launcher works by hand. Then the motor draws and lets go with two rubber bands.",
          not_yet="Sheets 2, 3 and 7 only when every box of BOOK_1 is ticked and the new motor parts are back. Any battery: read sheet 4 first, an adult is at home and awake. Stop after test 3. Tests 4 to 6 need springs: open envelope 5 first.",
@@ -69,6 +72,11 @@ SETS = [
 
 CSS = """@page{size:A4;margin:15mm 16mm}body{font:14pt/1.4 "Liberation Sans",Arial,sans-serif;color:#000;margin:0}h1{font-size:28pt;margin:0 0 4mm}h2{font-size:17pt;margin:6mm 0 2mm;border-top:1.5pt solid #000;padding-top:3mm}
 p{margin:0 0 2mm}.k{display:inline-block;width:5mm;height:5mm;border:1.4pt solid #000;margin-right:3mm;vertical-align:-.7mm}img{display:block;margin:4mm auto;max-width:100%;max-height:72mm}ol{margin:0;padding-left:8mm}li{margin:0 0 1.2mm}.w{border:2pt solid #000;padding:3mm 4mm}"""
+
+
+def wide(s):
+    """envelope 3 keeps its short numbers 1 to 9 (links on the phone pages point to them), also with sheets 10 and 11"""
+    return min(len(s["files"]), 9) if s.get("short_numbers") else len(s["files"])
 
 
 def name(i, f, n=0):
@@ -178,10 +186,10 @@ def main():
             os.makedirs(d)
             rows = []
             for j, f in enumerate(s["files"], 1):
-                n = copy(f, os.path.join(d, name(j, f, len(s["files"]))))
+                n = copy(f, os.path.join(d, name(j, f, wide(s))))
                 rows.append((f[0].replace("_", " "), say(n)))
                 total[s["folder"]] = total.get(s["folder"], 0) + n
-            cover(b, s, rows, os.path.join(d, first(i, len(s["files"]))))
+            cover(b, s, rows, os.path.join(d, first(i, wide(s))))
         b.close()
     shutil.copy(os.path.join(HERE, "thin", "THIN_FOLDER.pdf"), os.path.join(OUT, "0_THE_THIN_FOLDER.pdf")); shutil.copy(os.path.join(HERE, "thin", "ONLY_DIAMOND.pdf"), os.path.join(OUT, "0_ONLY_DIAMOND_one_more_page.pdf"))          # made by docs/build/thin/make.py
     lines = ["# The student's folder", "", "**Print `0_THE_THIN_FOLDER.pdf`: 12 pages, all you need until 15 January.** Only Diamond, not Conrad? One more page: `0_ONLY_DIAMOND_one_more_page.pdf`. The six envelopes are for whoever wants to know more. Open envelope 1 first, leave the others closed until their first page says so.", ""]

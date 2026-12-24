@@ -31,6 +31,7 @@ M("home", "What are you doing today?", [
     ("The dart: building it or testing it", "d_drills", "m_dart"),
     ("The launcher or the rover computer", "l_whole", "m_lr")])
 M("m_dart", "The dart: what is wrong?", [
+    ("Building the plastic dart in one evening, no motors", "v_12", "m_eve"),
     ("Light, WiFi, motors, battery", "b_boards", "m_elec"),
     ("Something is stuck, loose or wobbles", "d_drills", "m_mech"),
     ("Garden test: the dart did not do its job", "t_field", "m_gard")])
@@ -112,7 +113,7 @@ S("ld_in", "Red bar in, from the left", ["One adult goes, from behind, and stand
 S("ld_nobar", "No bar. No hand goes near the rail", ["No window is free: nobody touches the rail, the springs, the gears or the crank.", "Do not force the bar. Do not turn the crank to make room for it.", "Everybody stays 2 m away and behind."], "ld_motn",
     [("BB", "No window is free in front of the yoke: nobody goes near.** Do not force the bar, do not turn the crank for it.")], "spring", btn="Everybody stands back")
 Q("ld_mot", "Does the big motor still work?", ["No burnt smell, the 20 A fuse is whole, the screen still shows moving numbers.", "Turning by hand crank, without a motor? Then answer No."], "ld_shoot", "ld_hand", "ld_hand",
-    [("H2", "Try to find the fault. If the motor runs again: bar out, everybody away, shoot.")], pic="l_motor")
+    [("H2", "Try to find the fault. If the motor runs again")], pic="l_motor")
 Q("ld_motn", "Does the big motor still work?", ["No burnt smell, the 20 A fuse is whole, the screen still shows moving numbers.", "Turning by hand crank, without a motor? Then answer No.", "Without the red bar no hand may go near. Only the motor can empty it now."], "ld_shoot", "ask_s", "ask_s",
     [("H2", "No window is free there: no hand goes near. Everybody out, ask for help in the chat.")], pic="l_motor")
 E("ld_shoot", "Empty it with one shot, by motor", ["Look from 2 m: is the dart or the dummy in the launcher and tied to the rope? <b>Never shoot it empty.</b>", "The space in front is free: 20 m long, 10 m wide. Glasses on.",

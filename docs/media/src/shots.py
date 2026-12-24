@@ -10,7 +10,7 @@ from mission import DATA
 NEAR = 1105.0                                                   # mm: the launcher stands this much nearer than in the mission data (range 4.83 m with the newest springs, base/out/d51/physics)
 GZ = -173.0                                                     # the ground in the base's frame (mm)
 SHOTS = {}
-EV = dict(hero=0.9, hero_tall=0.9, drills=0.9, launcher=0.5, launcher_tall=0.5, launcher_motor=0.5, winch=0.5, flight=0.6, dart_exploded=0.05, dart_cut=0.35, dart_cutout=0.2, launcher_cutout=0.1, rover_hero=0.6, rover_shot=0.6, cart_sand=0.0, cart_sand_tall=0.0, drill_macro=0.8, launcher_night=0.3, sticks=0.8, sticks_tall=0.8, table_test=0.0, table_test_tall=0.0, drill_tip=1.2, drill_tip_tall=1.2)      # exposure in stops
+EV = dict(hero=0.9, hero_tall=0.9, drills=0.9, launcher=0.5, launcher_tall=0.5, launcher_motor=0.5, winch=0.5, flight=0.6, dart_exploded=0.05, dart_cut=0.35, dart_cutout=0.2, launcher_cutout=0.1, rover_hero=0.6, rover_shot=0.6, cart_sand=0.0, cart_sand_tall=0.0, drill_macro=0.8, launcher_night=0.3, sticks=0.8, sticks_tall=0.8, table_test=0.0, table_test_tall=0.0, drill_tip=1.2, drill_tip_tall=1.2, gear_disc=0.0, gear_disc_tall=0.0)      # exposure in stops
 OPT = {}
 
 
@@ -373,6 +373,64 @@ def table_test_tall():
     """the same table upright, for a phone: looked at more along the thread, the cart above, the cup below"""
     for k, v in (("cam", "0.50,-0.40,0.50"), ("tgt", "-0.085,-0.025,-0.035"), ("lens", "53"), ("scale", "-278,108"), ("spoon", "-24,-112")): OPT.setdefault(k, v)
     table_test()
+
+
+# ------------------------------------------------------------------------------------------------ the opened wiper motor on the bench
+@shot
+def gear_disc():
+    """the white wheel and the black disc: the opened wiper motor with the printed check sheet on its rim, the two steel pins of the white wheel, the disc that goes on it, a small screwdriver.
+    Frame: cad/parts/motor.py M (z = 0 on the gearbox rim). The motor's sizes are the guesses from photos (spec/params.py MOTOR); the wheel's teeth are only drawn here"""
+    mm = D.MM; Z = np.load(os.path.join(DATA, "base_mesh.npz")); RIM_C = np.array([-2.8, -1.5]); FLOOR = -38.5; CAN = math.radians(-117.1); u = np.array([math.cos(CAN), math.sin(CAN)])
+    def mesh_(name, key, m, shift=(0, 0, 0), up=(0, 0, 1), smooth=30):
+        v = Z[key + "|v"].astype(float) + shift; o_ = D.obj(name, D.mesh(name, v * mm, Z[key + "|f"].astype(np.int64), m, smooth=smooth), "ENV"); o_["print_up"] = up; o_["dirt"] = 0.0; o_["dirt_z"] = -1.0; return o_
+    # bench
+    b = D.Build(); b.box((-420, -520, FLOOR - 30), (520, 380, FLOOR), wood_mat(), 3.0, 3); b.make("bench", "ENV")
+    b = D.Build(); b.box((-3000, -900, -800), (2500, -860, 900), G.plain("wall_k", "#cdbb9f", 0.85, 0.2), 0.0); b.make("wall", "ENV")
+    # gearbox with its can; a boss under the gearbox rests on the bench
+    cast = G.metal("cast_m", (0.27, 0.28, 0.30, 1), 0.42, 2.0, (0, 0, 0), bev=0.0009, scale=0.12, dirt=False); can = G.metal("can_m", (0.34, 0.36, 0.38, 1), 0.34, 0.8, (0, 0, 1), bev=0.0008, scale=0.5, dirt=False)
+    v = Z["motor_gearbox|v"].astype(float); f = Z["motor_gearbox|f"].astype(np.int64); along = (v[f].mean(1)[:, :2] - RIM_C) @ u; D.obj("gearbox", D.mesh("gearbox", v * mm, f, [cast, can], (along > 40.0).astype(np.int32), smooth=35), "ENV")
+    b = D.Build(); b.cyl((RIM_C[0], RIM_C[1], FLOOR), (RIM_C[0], RIM_C[1], -23.9), 20.0, cast, seg=64); b.make("boss", "ENV")
+    # the white wheel: nylon, teeth set a little slanting as on a worm wheel
+    nylon = G.plain("nylon_w", (0.82, 0.81, 0.74, 1), 0.33, 0.5, bev=0.0003, tex=0.25); N_T, k = 44, 44 * 12
+    a = np.linspace(0, 2 * math.pi, k, endpoint=False); ph = (np.arange(k) % 12) / 12.0; rt = 25.3 + 2.2 * np.clip(1.6 - 3.6 * np.abs(ph - 0.5), 0, 1)
+    ring = lambda r, z, tw=0.0: np.c_[r * np.cos(a + tw), r * np.sin(a + tw), np.full(k, z)]; R = lambda q: np.full(k, q)
+    loft("wheel", [ring(R(3.1), -19.0), ring(rt - 0.5, -19.0), ring(rt, -18.4), ring(rt, -13.0, 0.022), ring(rt, -7.6, 0.044), ring(rt - 0.5, -7.0, 0.049), ring(R(23.6), -7.0), ring(R(23.0), -8.2), ring(R(19.6), -8.2), ring(R(19.0), -7.0), ring(R(5.2), -7.0), ring(R(4.6), -6.3), ring(R(3.1), -6.3)], nylon, loop=True, smooth=35)
+    steel = G.metal("pin_s", (0.72, 0.72, 0.74, 1), 0.2, 0.6, (0, 0, 1), bev=0.0004, scale=0.5, dirt=False)
+    mesh_("centre_pin", "motor_wheel_pin", steel)
+    b = D.Build(); b.cyl((13.7, 0, -7.2), (13.7, 0, 1.0), 2.75, steel, seg=40); b.cyl((13.7, 0, 1.0), (13.7, 0, 1.6), 2.75, steel, r2=2.15, seg=40); b.cyl((13.7, 0, -7.0), (13.7, 0, -6.2), 4.3, steel, seg=40); b.make("crank_pin", "ENV")
+    # the printed check sheet on the rim: outline of the cover, a hole 1 mm wider than the wheel, the ear holes, the notch towards the can
+    ears = [(-40.0, -3.1), (23.1, -28.3), (5.6, 34.8)]; th = np.linspace(0, 2 * math.pi, 240, endpoint=False); rr = np.linspace(20, 52, 1600); px, py = rr[None] * np.cos(th)[:, None], rr[None] * np.sin(th)[:, None]
+    inside = (np.hypot(px, py) < 37.5) | (np.hypot(px - RIM_C[0], py - RIM_C[1]) < 35.7)
+    for ex, ey in ears:
+        q = np.clip((px * ex + py * ey) / (ex * ex + ey * ey), 0, 1); inside |= np.hypot(px - q * ex, py - q * ey) < 8.0
+    rad = rr[inside.shape[1] - 1 - np.argmax(inside[:, ::-1], axis=1)]
+    for _ in range(3): rad = (np.roll(rad, 1) + 2 * rad + np.roll(rad, -1)) / 4
+    out = lambda z, d: np.c_[(rad - d) * np.cos(th), (rad - d) * np.sin(th), np.full(240, z)]; hole = lambda z, d: np.c_[(28.5 + d) * np.cos(th), (28.5 + d) * np.sin(th), np.full(240, z)]
+    card = loft("sheet", [hole(0.05, 0.0), out(0.05, 0.3), out(0.35, 0.0), out(1.35, 0.0), out(1.65, 0.3), hole(1.65, 0.3), hole(1.35, 0.0), hole(0.35, 0.0)], G.pla("sheet_white", "#e6e4de", 0.42), loop=True, smooth=0); card["print_up"] = (0.0, 0.0, 1.0)
+    for n_, (cx, cy, r_) in enumerate([(x, y, 1.9) for x, y in ears] + [(38.0 * u[0], 38.0 * u[1], 3.0)]):
+        b = D.Build(); b.cyl((cx, cy, -3), (cx, cy, 5), r_, G.pla("sheet_white", "#e6e4de", 0.42), seg=40); c_ = b.make("hole%d" % n_, "ENV"); c_.hide_render = True
+        md = card.modifiers.new("h%d" % n_, "BOOLEAN"); md.operation = "DIFFERENCE"; md.object = c_; md.solver = "EXACT"
+    # the black disc beside it, dogs up, as it comes off the printer
+    at = o("disc", (42.0, 62.0)); d_ = mesh_("disc", "motor_disc", G.ppacf(), (at[0], at[1], FLOOR + 7.0))
+    # a small screwdriver: its handle and its tip lie on the bench
+    p0 = np.array([*o("driver", (80.0, 6.0)), FLOOR + 7.6]); ang = math.radians(o("driver_a", 100.0)); w = np.array([math.cos(ang), math.sin(ang), 0]); grip = G.plain("grip", "#1d5a8c", 0.32, 0.5, coat=0.4); blk = M("black")
+    tip = p0 + w * 128.0; tip[2] = FLOOR + 1.8; e = p0 + w * 58.0; dz = lambda s_: p0 + w * s_ + [0, 0, (tip[2] - p0[2]) * s_ / 128.0]
+    b = D.Build(); b.cyl(dz(0), dz(4), 6.0, grip, r2=7.6, seg=8); b.cyl(dz(4), dz(36), 7.6, grip, seg=8); b.cyl(dz(36), dz(46), 7.6, blk, r2=5.2, seg=32); b.cyl(dz(46), dz(56), 5.2, grip, seg=32); b.cyl(dz(56), dz(120), 2.2, steel, seg=24); b.cyl(dz(120), dz(128), 2.2, steel, r2=1.0, seg=8); b.make("driver", "ENV")
+    # soft window light from the side
+    E.world((0.20, 0.165, 0.13), 1.0)
+    E.area("window", (-0.55, 0.45, 0.42), (0.0, 0.0, -0.02), (0.5, 0.65), o("key", 9.0), (1.0, 0.90, 0.75))
+    E.area("glint", (0.30, -0.55, 0.40), (0.0, 0.0, 0.0), 0.12, o("glint", 2.5), (0.9, 0.94, 1.0))
+    E.area("fill", (0.60, 0.40, 0.25), (0.0, 0.0, -0.02), 0.7, o("fill", 1.4), (0.85, 0.90, 1.0))
+    E.area("room", (0.0, 0.0, 1.2), (0.0, -0.3, 0.0), 1.2, o("room", 5.0), (1.0, 0.93, 0.83))
+    tg = np.array(o("tgt", (0.018, -0.008, -0.022))); az, el, dist = math.radians(o("az", 18.0)), math.radians(o("el", 50.0)), o("dist", 0.61)
+    E.camera(tuple(tg + dist * np.array([math.cos(el) * math.cos(az), math.cos(el) * math.sin(az), math.sin(el)])), tuple(tg), o("lens", 72.0), o("f", 8.0), focus=o("focus", (0.014, 0.0, -0.004)))
+
+
+@shot
+def gear_disc_tall():
+    """the same bench upright: the motor above, the disc and the screwdriver below"""
+    for k, v in (("az", "88"), ("disc", "24,66"), ("driver", "68,104"), ("driver_a", "184"), ("tgt", "-0.006,-0.014,-0.022"), ("dist", "0.70"), ("el", "52")): OPT.setdefault(k, v)
+    gear_disc()
 
 
 # ------------------------------------------------------------------------------------------------ cut open

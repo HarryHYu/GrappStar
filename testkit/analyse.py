@@ -555,6 +555,7 @@ def second_visit(door, L):
     return [], ""
 
 
+MOIST = ("moist", "soaked", "watered")
 LOWEST = [("ordinary", 150, 45), ("ordinary", 150, 20), ("bed", 150, 45), ("bed", 150, 20), ("ordinary", 300, 45), ("bed", 300, 45), ("ordinary", 1000, 45), ("bed", 1000, 45)]
 
 
@@ -568,7 +569,7 @@ def do_s2(rows):
     for (part, ground, push, lean, turned), g in groups(use(rows), "part", "ground", "push_g", "lean_deg", "turned").items():
         b, key = [bite_of(q) for q in g], f"{ground}|{push:.0f}|{lean:.0f}" + ("|wrong" if turned == "wrong" else "")
         w = S["bite"].get(key)
-        L[part, key] = dict(part=part, ground=ground, push=push, lean=lean, turned=turned, n=len(g), yes=b.count("yes"), no=b.count("no"), deep=size([max(q.get(k, 0) for k in ("mm10", "mm20", "mm40")) for q in g]), want=w,
+        L[part, key] = dict(part=part, ground=ground, push=push, lean=lean, turned=turned, n=len(g), yes=b.count("yes"), no=b.count("no"), moist=sum(q.get("wet") in MOIST for q in g), dry=sum(q.get("wet") == "dry" for q in g), deep=size([max(q.get(k, 0) for k in ("mm10", "mm20", "mm40")) for q in g]), want=w,
                             guess=next((q["guess"] for q in g if "guess" in q), None))
         out["lines"].append(L[part, key])
     done = lambda k: k in L and L[k]["n"] >= S["few"]
@@ -577,6 +578,9 @@ def do_s2(rows):
     yes, missed = good(a) and good(b), any(done(k) and not good(k) for k in (a, b))
     never, some = all(done(k) and L[k]["no"] == L[k]["n"] for k in (c, d)), any(k in L and L[k]["no"] < L[k]["n"] for k in (c, d))
     out["door"] = "check" if yes and never else "yes" if yes else "no" if never else "half" if missed and some else "few"
+    # no door NO from dry ground alone: on one of the two grounds the tries with 1 kg have to be in moist or watered ground. Nobody wrote it down: ask
+    if out["door"] == "no" and not any(L[k]["moist"] >= S["few"] for k in (c, d)):
+        out["door"] = "dry" if all(L[k]["dry"] >= S["few"] for k in (c, d)) else "ask"
     # a yes counts only if the thread did it: turned the right way the drill has to get 1 cm deeper than turned the wrong way (docs/next_version/proof_holes)
     w = ("first", "ordinary|150|45|wrong")
     if done(a) and done(w):
@@ -1241,7 +1245,7 @@ def compare_words(c):
 
 SHAPE = dict(scoop="scoop", plough="plough", plate="plate", block="block", small="small scoop", flat="flat scoop")
 SMALL_WORDS = dict(few="too few pulls", digs="digs in", weak="digs too little", slides="slides", held="held", passed="passed", failed="not passed", open="cannot be seen, this point may only be pulled to 3 kg")
-DOOR = dict(yes="Door YES, read PLAN_YES", half="Door HALF, read PLAN_HALF", no="Door NO, read PLAN_NO", few="too few tries for a door", hand="no door: turned the wrong way it went in nearly as deep, so the hand did it and not the thread", check="the numbers do not fit together: in at 150 g, but never at 1 kg. Look at the list again")
+DOOR = dict(dry="Too dry to say. Water one spot (one can, two evenings before) and try again", ask="no door yet: was the ground dry or moist? Write it down for the tries with 1 kg", yes="Door YES, read PLAN_YES", half="Door HALF, read PLAN_HALF", no="Door NO, read PLAN_NO", few="too few tries for a door", hand="no door: turned the wrong way it went in nearly as deep, so the hand did it and not the thread", check="the numbers do not fit together: in at 150 g, but never at 1 kg. Look at the list again")
 
 
 def small_report(R):

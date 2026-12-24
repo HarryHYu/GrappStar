@@ -405,6 +405,7 @@ const deepest = q => Math.max(...["mm10", "mm20", "mm40"].map(k => num(q[k]) || 
 /* yes: past 2 cm and still going. no: under 1 cm after 40 turns. between: everything else */
 const biteOf = q => deepest(q) > P.SMALL.bite_yes_mm && q.going === "yes" ? "yes" : num(q.mm40) !== null && deepest(q) < P.SMALL.bite_no_mm ? "no" : "between";
 /* the drill again (thin folder pages 5 and 6): which lines the door of the first tries asks for, and one sentence about what they said. [ground, push, lean, turned, how many] */
+const MOIST = ["moist", "soaked", "watered"];
 const LOWEST = [["ordinary", 150, 45], ["ordinary", 150, 20], ["bed", 150, 45], ["bed", 150, 20], ["ordinary", 300, 45], ["bed", 300, 45], ["ordinary", 1000, 45], ["bed", 1000, 45]];
 function secondVisit(door, L) {
   const S = P.SMALL, ten = S.again_n, five = Math.floor(S.again_n / 2), half = S.again_share, got = (g, p, l, w) => L["repeat " + [g, p, l].join("|") + (w || "")];
@@ -433,12 +434,14 @@ function doS2(rows) {
   const S = P.SMALL, out = { lines: [], door: "few", road: "", again: "", start: "", thread: "", need: [], more: "" }, L = {}, r = use(rows);
   if (!r.length) return out;
   groups(r.map(q => Object.assign({ turned: "right" }, q)), "part", "ground", "push_g", "lean_deg", "turned").forEach(([[part, ground, push, lean, turned], g]) => {
-    const b = g.map(biteOf), key = [ground, push.toFixed(0), lean.toFixed(0)].concat(turned === "wrong" ? ["wrong"] : []).join("|"), l = { part, ground, push, lean, turned, n: g.length, yes: b.filter(x => x === "yes").length, no: b.filter(x => x === "no").length, deep: size(g.map(deepest)), want: S.bite[key] || null, guess: firstGuess(g) };
+    const b = g.map(biteOf), key = [ground, push.toFixed(0), lean.toFixed(0)].concat(turned === "wrong" ? ["wrong"] : []).join("|"), l = { part, ground, push, lean, turned, n: g.length, yes: b.filter(x => x === "yes").length, no: b.filter(x => x === "no").length, moist: g.filter(q => MOIST.includes(q.wet)).length, dry: g.filter(q => q.wet === "dry").length, deep: size(g.map(deepest)), want: S.bite[key] || null, guess: firstGuess(g) };
     L[part + " " + key] = l; out.lines.push(l);
   });
   const done = k => !!L[k] && L[k].n >= S.few, good = k => done(k) && L[k].yes / L[k].n >= S.bite_share, [a, b, c, d, e, f] = ["ordinary|150|45", "ordinary|150|20", "ordinary|1000|45", "bed|1000|45", "bed|150|45", "bed|150|20"].map(k => "first " + k);
   const yes = good(a) && good(b), missed = [a, b].some(k => done(k) && !good(k)), never = [c, d].every(k => done(k) && L[k].no === L[k].n), some = [c, d].some(k => L[k] && L[k].no < L[k].n);
   out.door = yes && never ? "check" : yes ? "yes" : never ? "no" : missed && some ? "half" : "few";
+  /* no door NO from dry ground alone: on one of the two grounds the tries with 1 kg have to be in moist or watered ground. Nobody wrote it down: ask */
+  if (out.door === "no" && ![c, d].some(k => L[k].moist >= S.few)) out.door = [c, d].every(k => L[k].dry >= S.few) ? "dry" : "ask";
   const w = "first ordinary|150|45|wrong";                              /* a yes counts only if the thread did it: 1 cm deeper than turned the wrong way */
   if (done(a) && done(w)) out.thread = L[a].deep.median - L[w].deep.median >= S.wrong_mm ? "pulls" : "hand";
   if (out.door === "yes" && out.thread !== "pulls") out.door = out.thread === "hand" ? "hand" : "few";

@@ -396,7 +396,7 @@
    "columns": [
     {"name": "date", "label": "Date", "unit": "", "type": "date", "scope": "same", "required": true},
     {"name": "place", "label": "Place", "unit": "", "type": "text", "scope": "same", "help": "For example: back garden, bed by the fence. No street, no names."},
-    {"name": "wet", "label": "The ground today", "unit": "", "type": "pick", "scope": "same", "choices": [["dry", "dry"], ["moist", "moist"], ["soaked", "soaking wet"]]},
+    {"name": "wet", "label": "The ground today", "unit": "", "type": "pick", "scope": "same", "choices": [["dry", "dry"], ["moist", "moist"], ["soaked", "soaking wet"], ["watered", "watered by us, two evenings before"]]},
     {"name": "dents", "label": "Dents on the thick end", "unit": "", "type": "pick", "scope": "same", "choices": [["two", "two: turn right"], ["one", "one: turn left"]], "required": true},
     {"name": "ground", "label": "Which ground", "unit": "", "type": "pick", "scope": "same", "choices": [["bed", "bed, just dug"], ["ordinary", "ordinary ground: not dug, no thick grass"]], "required": true},
     {"name": "turned", "label": "Turned which way", "unit": "", "type": "pick", "scope": "same", "choices": [["right", "the way it bites, as the dents say"], ["wrong", "the wrong way, on purpose"]], "default": "right"},

@@ -206,13 +206,17 @@ function board(id, part, ctx) {
   const c = cfg(id, part), v = ctx || context(id, part), keys = contextKeys(id, part);
   const mine = rows(id).filter(r => (r.part || "") === (part || "") && keys.every(k => like(r[k], v[k])) && !(id === "T3" && r.how !== "placed"));
   const lines = (c.rows || []).filter(q => !q[3] || q[3] === v.soil_kind || (id[0] === "S" && extraLine(q, mine))).map(([label, set, goal]) => { const all = mine.filter(r => fitsRow(id, part, set, r) && lowRope(id, r)); return { label, set, goal: typeof goal === "function" ? goal(mine) : goal, all, done: all.filter(r => r.left_out !== "yes") }; });
+  if (id === "S2" && part === "first") { const w = lines.filter(l => l.set.wet)[0], k = lines.filter(l => l.set.ground === "ordinary" && l.set.push_g === "1000" && !l.set.wet)[0]; if (w && k) { const more = k.done.slice(3).filter(r => r.wet === "watered").map(r => r.row_id); w.done = k.done.filter(r => more.includes(r.row_id)); w.all = w.done; k.done = k.done.filter(r => !more.includes(r.row_id)); } }
   const goal = lines.reduce((a, l) => a + l.goal, 0), done = lines.reduce((a, l) => a + Math.min(l.goal, l.done.length), 0);
   return { lines, goal, done, left: goal - done, mine, v };
 }
 /* the drops of the small scoop: a line is over at 8 bitten or at 3 misses. The drops from 1 m are shown when there are some, never asked for */
 function biteGoal(start) { return mine => { const g = mine.filter(r => r.start === start && r.left_out !== "yes"), l = g.length ? (doS9(clean({ S9: g }).rows.S9)[0] || { lines: [] }).lines[0] : null; return start === "air100" || l && l.over ? g.length : P.SMALL.bite_n; }; }
 /* the drill by hand, page 4: the dug bed only if all three tries with 1 kg stayed under 1 cm, and nothing at 150 g said yes */
-function needBed(good) { const kg = good.filter(r => (r.part || "first") === "first" && r.ground === "ordinary" && num(r.push_g) === 1000 && like(r.lean_deg, 45) && r.turned !== "wrong"), l = doS2(clean({ S2: good }).rows.S2); return kg.length >= 3 && kg.every(r => biteOf(r) === "no") && ["few", "no"].includes(l.door); }
+function needBed(good) { const kg = good.filter(r => (r.part || "first") === "first" && r.ground === "ordinary" && num(r.push_g) === 1000 && like(r.lean_deg, 45) && r.turned !== "wrong"), l = doS2(clean({ S2: good }).rows.S2); return kg.length >= 3 && kg.every(r => biteOf(r) === "no") && ["few", "no", "dry", "ask"].includes(l.door); }
+/* too dry to say: three more with 1 kg in a watered spot. They follow the three dry ones of the same line */
+const kiloLine = good => good.filter(r => (r.part || "first") === "first" && r.ground === "ordinary" && num(r.push_g) === 1000 && like(r.lean_deg, 45) && r.turned !== "wrong");
+function wateredSpot(good) { const k = kiloLine(good); return k.length > 3 && k.slice(3).some(r => r.wet === "watered") || doS2(clean({ S2: good }).rows.S2).door === "dry"; }
 /* the drill again: what the door of the first tries asks for, from the same sums as analyse.py */
 function drillAgain() { return doS2(clean({ S2: rows("S2") }).rows.S2 || []).need; }
 function againGoal(k, mine) { const n = drillAgain().filter(q => q.slice(0, 4).join() === k.join())[0]; return n ? n[4] : mine.filter(r => r.left_out !== "yes" && r.ground === k[0] && like(r.push_g, k[1]) && like(r.lean_deg, k[2]) && (r.turned || "right") === k[3]).length; }
@@ -222,10 +226,11 @@ const ringText = (id, l) => { const n = l.done.length, y = l.done.filter(r => r.
 /* lines of the small tests that are there only when they are needed. Tries that are already there always show */
 function extraLine(q, mine) {
   const good = mine.filter(r => r.left_out !== "yes"), of = (k, w) => good.filter(r => r[k] === w && (k !== "shape" || r.extra !== "screw"));
-  if (mine.some(r => Object.keys(q[1]).every(k => like(r[k], q[1][k])))) return true;
+  if (q[3] !== "dry" && mine.some(r => Object.keys(q[1]).every(k => like(r[k], q[1][k])))) return true;
   if (q[3] === "second") return same("S1")._more === "yes";
   if (q[3] === "metre") return false;
   if (q[3] === "bed") return needBed(good);
+  if (q[3] === "dry") return wateredSpot(good);
   if (q[3] === "again2") return drillAgain().some(n => n[0] === q[1].ground && like(n[1], q[1].push_g) && like(n[2], q[1].lean_deg) && n[3] === q[1].turned);
   if (q[3] === "again") return same("S9")._more === "yes" && lineE(good);
   if (q[3] === "hand" || q[3] === "coins") return doS9(clean({ S9: good }).rows.S9).some(o => o.row === "coins" || o.row === q[3]);
@@ -499,7 +504,7 @@ const freshOf = q => !!(just && q.raw.row_id === just);
 
 /* the small tests: the own guess beside ours. Ours is shown only when there is an own one */
 const f0 = v => Math.round(v).toFixed(0), guessWords = (own, ours, unit) => own === null ? "Type your own guess, then you see ours." : "You guessed " + own + " " + unit + ". We had predicted " + ours + ".";
-const DOORS = { yes: "Door YES. The drill pulls itself in with 150 g. Page 5 of the thin folder says what comes now.", half: "Door HALF. It goes in, but only sometimes or with more push. Page 5 of the thin folder says what comes now.", no: "Door NO. Not even with 1 kg. First check: turned the right way? Point not broken? Then the other drill in a second place. Page 5 of the thin folder says what comes now.", check: "Look at the list again: it went in with 150 g, but never with 1 kg. That does not fit together.", few: "Too few tries for a door.", hand: "Door HALF. Turned the wrong way it went in nearly as deep, so perhaps your hand pushed it in, not the thread. The drill again, 150 g: 5 times the right way, 5 times the wrong way. Page 5 of the thin folder says what comes now." };
+const DOORS = { dry: "Too dry to say. Water one spot (one can, two evenings before) and try again.", ask: "No door yet. Was the ground dry or moist? Tap a try with 1 kg in the list below and put it right.", yes: "Door YES. The drill pulls itself in with 150 g. Page 5 of the thin folder says what comes now.", half: "Door HALF. It goes in, but only sometimes or with more push. Page 5 of the thin folder says what comes now.", no: "Door NO. Not even with 1 kg. First check: turned the right way? Point not broken? Then the other drill in a second place. Page 5 of the thin folder says what comes now.", check: "Look at the list again: it went in with 150 g, but never with 1 kg. That does not fit together.", few: "Too few tries for a door.", hand: "Door HALF. Turned the wrong way it went in nearly as deep, so perhaps your hand pushed it in, not the thread. The drill again, 150 g: 5 times the right way, 5 times the wrong way. Page 5 of the thin folder says what comes now." };
 
 /* every result has: say (the sentence), more (lines), draw (the chart), facts, stop, key (the short line of the table in the evidence sheet) */
 const JUDGE = {
@@ -536,7 +541,7 @@ const JUDGE = {
     /* no door yet: say how far it is, or that the bed comes next */
     const early = () => part === "repeat" ? "These ten decide nothing without the first twelve tries." : needBed(g) ? "No door yet. Not even 1 kg went in, so now the dug bed, on another day: one spade deep, or a bucket of loose soil." : b.goal - b.left + " of " + b.goal + " tries. Too early for a door.";
     const out = { n: g.length, more: [], stop: [], facts: [], verdict: "", say: (line_ ? line_.label : "Other settings") + ". " + said + " So far " + q.yes + " of " + q.n + " went in. " + (q.want ? (q.guess !== null && q.want[0] === 0 && q.want[1] === 3 ? "You guessed " + q.guess + " of " + goal + ". Our sums cannot say it: anything from none to all." : guessWords(q.guess, ours(q.want), "of " + goal)) : q.guess !== null ? "You guessed " + q.guess + " of " + goal + ". We have no number for this one." : ""),
-      big: o.again === "fell" && o.start === "missing" ? "The push is missing at the start: flat with 50 g it went in under 5 of 10 times. So it is door HALF. Page 5 of the thin folder says what comes now." + road : o.again === "fell" ? "Under 5 of 10. So it is door HALF. Page 5 of the thin folder says what comes now." + road : o.again === "held" && o.door === "yes" ? "Door YES, and it held ten times. Page 5 of the thin folder says what comes now." : (o.door === "few" ? early() : DOORS[o.door]) + road, row: [(o.door === "few" ? "No door yet" : o.door === "check" ? "Look again" : o.door === "hand" ? "Door HALF, perhaps the hand did it" : "Door " + o.door.toUpperCase()) + ", " + b.lines.map(l => l.done.filter(r => biteOf(r) === "yes").length).reduce((x, y) => x + y, 0) + " of " + g.length + " tries went in", ""] };
+      big: o.again === "fell" && o.start === "missing" ? "The push is missing at the start: flat with 50 g it went in under 5 of 10 times. So it is door HALF. Page 5 of the thin folder says what comes now." + road : o.again === "fell" ? "Under 5 of 10. So it is door HALF. Page 5 of the thin folder says what comes now." + road : o.again === "held" && o.door === "yes" ? "Door YES, and it held ten times. Page 5 of the thin folder says what comes now." : (o.door === "few" ? early() : DOORS[o.door]) + road, row: [(o.door === "few" || o.door === "ask" ? "No door yet" : o.door === "dry" ? "Too dry to say" : o.door === "check" ? "Look again" : o.door === "hand" ? "Door HALF, perhaps the hand did it" : "Door " + o.door.toUpperCase()) + ", " + b.lines.map(l => l.done.filter(r => biteOf(r) === "yes").length).reduce((x, y) => x + y, 0) + " of " + g.length + " tries went in", ""] };
     { const z = o.lines.filter(z => z.part === part && z.want && z.guess !== null && z.ground === "ordinary" && z.push === 150 && z.lean === 45)[0]; out.row[1] = z ? "150 g: " + ours(z.want) : "see the test"; }
     if (part === "repeat" && o.more) { if (o.again !== "held" && o.start !== "missing") out.big = o.more; else out.more.unshift(o.more); }
     if (part === "first" && last.turned !== "wrong" && num(last.lean_deg) === 45 && last.ground === "ordinary") out.more.push("Leave the drill in: page 4 also asks how many kg it holds here. Write them on the paper, this page has no box for them.");
@@ -1068,6 +1073,9 @@ function begin(id, part) {
   if (id === "T8") d.v.way = l.done.length === 1 ? "down" : "up";
   if (id === "T6" && part === "speed" && l.set._load === undefined) d.v._load = undefined;
   c.flow.forEach(s => { const n = s.num; if (typeof n === "string" && !(n in l.set)) d.v[n] = ""; });      /* every number is read anew */
+  if (id === "S2") {                                                    /* dry or moist: asked once a day for each ground, the bed is dug on another day */
+    const z = rows("S2").filter(r => r.ground === l.set.ground && r.date === today() && r.wet)[0]; d.v.wet = l.set.wet || (z ? z.wet : ""); d.v._wet = !!d.v.wet; if (d.v._wet && !l.set.wet) d.set.push("wet");
+  }
   d.v.nr = nextNr(t, part, d.v);
   if (id === "S7" || id === "S8") d.v.round = String(l.round);
   if (id[0] === "S" || id === "T2" || id === "T9") { const g = l.all.filter(r => r.guess)[0]; if (g) { d.v.guess = g.guess; d.v._guessed = true; d.set.push("guess"); } }      /* one own guess for each kind of try, typed before its first one */
@@ -1112,7 +1120,7 @@ function tryScreen() {
   }
   if (S.pick) {
     const k = col(t, S.pick), only = S.only && S.only(v), words = S.words ? S.words(v) : {};
-    put(el("h1", { text: S.q || k.label }), S.help ? el("p", { text: S.help }) : null, el("div", { "class": "pick low" }, (only || k.choices.map(x => x[0])).map(x => btn(words[x] || cap(say(k, x)), () => { v[S.pick] = x; if (S.pick === "stopped_by" && x === "moved_120" && !v.slide_mm) v.slide_mm = "1200"; else if (S.pick === "stopped_by" && x !== "moved_120" && v.slide_mm === "1200") v.slide_mm = ""; step(1); }, { "class": v[S.pick] === x ? "on" : null, "data-v": x }))));
+    put(el("h1", { text: (typeof S.q === "function" ? S.q(v) : S.q) || k.label }), S.help ? el("p", { text: S.help }) : null, el("div", { "class": "pick low" }, (only || k.choices.map(x => x[0])).map(x => btn(words[x] || cap(say(k, x)), () => { v[S.pick] = x; if (S.pick === "stopped_by" && x === "moved_120" && !v.slide_mm) v.slide_mm = "1200"; else if (S.pick === "stopped_by" && x !== "moved_120" && v.slide_mm === "1200") v.slide_mm = ""; step(1); }, { "class": v[S.pick] === x ? "on" : null, "data-v": x }))));
     if (S.skip) act(btn("Skip", () => { v[S.pick] = ""; step(1); }, { "class": "main", id: "skip" }));
     return;
   }

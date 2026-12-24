@@ -460,7 +460,7 @@ BLACK = """
 After test 3, before the first spring. File 5_launcher_strong_parts_PPACF_c_motor_side: winch gear, main shaft, motor shaft, small gear. File 6_motor_strong_parts_PPACF: cover, drive disc, loose ring. **Weigh the roll before each: 140 g for each file. Not enough: buy nothing, ask us, and no test 4.**
 
 1. Springs off, sled at the front, yellow plug out, big battery out. Take the motor's two wires off the driver. Jetson out, **then the third lever off (screw C): the motor unit does not come out past it.** 2 screws of the motor plate's foot, unit out to the right. Hold it, it falls over.
-2. Main shaft and main gear off by hand. The two bits of filament out, small gear off. Motor flat on the table, shaft up: 3 screws, plate off. The old cover screws out, cover straight up, then shaft, ring and disc. Two fingers lift the disc by its two blocks. (Is the disc screwed on? First its 4 screws.)
+2. Main shaft and main gear off by hand. The two bits of filament out, small gear off. Motor flat on the table, shaft up: 3 screws, plate off. The old cover screws out, cover straight up, then shaft, ring and disc. Two fingers lift the disc by its two blocks. **Look at the plain parts:** bent, shiny or a slot that got wider? Photo. (Is the disc screwed on? First its 4 screws.)
 3. The 3 brass inserts out of the plain cover: a screw half way in, the hot iron on the brass, pull the screw with pliers. Into the black cover with 280 °C.
 4. The black parts go on as in part A, steps 3 to 10. Then its test 1. Do not skip it.
 5. Winch gear: long bar off (2 screws), the three gears off, its own screw out. Black one on, all back as in "Gear stand", steps 3 to 5.
@@ -481,6 +481,7 @@ EASY = {"2_motor": [("cut 40 mm long", "cut 4 cm long: half the long side of a b
                        ("less than 1 mm: good.", "less than 1 mm: good. (A bank card is nearly as thick.)")],
         "5_all_together": [("9 m (not more: it would climb over the rim)", "9 m (not more: it would climb over the rim), about ten big steps"),
                              ("The strong black parts must be in before any spring goes on.", "The strong black parts must be in before any spring goes on: those of the launcher as BOOK_3 says, those of the motor side after test 3 (last page)."),
+                             ("Stop and send a photo when:", "**After 5 shots with springs the motor rests 30 minutes** (calculated: it warms by about 33 degrees and needs that long to lose two thirds). Stop and send a photo when:"),
                              ("**Before test 4:** same place,", "**Before test 4:** the strong black parts of the motor side are in (last page). Same place,"),
                              ("\n## Send back\n", BLACK + "\n## Send back\n")]}
 # these files are printed in another order than the stages: the big deck tile comes last (tools/book_of_plates.py), so step 3 needs a second stand

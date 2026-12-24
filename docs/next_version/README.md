@@ -42,6 +42,7 @@ States: *idea* = text and sums. *Drawn* = the shape exists. *Printable* = a prin
 | No toy cart at home for the sand test? | [BUILD_SHEET](test_cart/BUILD_SHEET.md), numbers in its [README](test_cart/README.md), in your hands: [HANDS](test_cart/HANDS.md) | printable, 8 h | print only if the sand day is fixed and no cart is there |
 | Where do rovers get stuck, how much pull? | [WHICH_GROUND](which_ground/WHICH_GROUND.md), checked in [PULL_SECOND_OPINION](which_ground/PULL_SECOND_OPINION.md) | sums and sources | nothing |
 | Smaller scoops, scoops that may land? | [SMALLEST](one_scoop/SMALLEST.md), [NOSE](one_scoop/NOSE.md) | printable | nothing yet |
+| Does the scoop fall back when I let it go? | [FALL_BACK](scoop_grains/FALL_BACK.md) | yes, calculated | draw the first 10 cm by hand, sand morning 2 |
 | Does the scoop dig in, grain by grain? | [SCOOP_GRAINS](scoop_grains/SCOOP_GRAINS.md) | sum failed its check, stopped before our scoop | nothing: the pull on sand morning 2 decides |
 | My small rover may get stuck. What should I do? | [DECIDE](which_way/DECIDE.md), one page with seven questions: [PDF](which_way/DECIDE.pdf) | ready, calculated and guessed | read it once. It says which test would change which answer |
 | How is the scoop used without any launcher? | [USE_THE_SCOOP](use_the_scoop/USE_THE_SCOOP.md), one page and a form | ready, calculated | nothing yet. Read it after the second sand morning |

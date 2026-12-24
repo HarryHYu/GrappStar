@@ -50,7 +50,7 @@ Only the black marks are measured, by other people. The white ones are our guess
 - In 2025 a university team working with NASA built a robot that throws a small plough [R1]. Dragged, not thrown, it held **75 N** on average (58 to 90) in dry sand. Our sums give our dart less.
 - A plain tent stake of 14 grams, set by hand, held **108 N** in sandy soil and 243 N in firmer garden soil (one article, means of 6 pulls [R28]). By our sums nothing we have drawn holds that much. But a person must push it in.
 - We put our guesses for sticks and screws beside 96 pulls that others measured. In dry sand and settled soil ours lie inside theirs; in lawn and damp sand they do not. Why: how well does soil stick to itself?
-- Others measured that a wheel which is locked and dragged through dry sand needs 0.84 to 0.97 of its weight as pull [R26]. Two others: 0.5 to 0.8 [R29, R30]. Sunk in, we guess about as much or more.
+- Others measured that a wheel which is locked and dragged through dry sand needs 0.84 to 0.97 of its weight as pull [R26]. Two others: 0.5 to 0.8 [R29, R30]. Sunk in, we guess as much or more.
 
 <!-- DECIDE (cart): you have now measured turned wheels on a dug-in cart, with a helper and not a motor. What does "May" become? -->
 The last number changed our view. By our sums a robot whose wheels are locked is very hard to free with anything we have drawn. If the wheels roll freely, it may need about two thirds as much, and if something turns them slowly while the rope pulls, less than half. **May**, because we found nobody who measured it on a robot that is dug in.

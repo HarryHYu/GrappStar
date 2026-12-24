@@ -1,12 +1,12 @@
 """Draws wedge.png: one drill of the dart from the side, to scale, with the wedge of soil of section 3.2 of SOIL_CHECK.md.  python wedge_sketch.py
-Every size stands in the table of section 2; the angle of the wedge comes out of soil.wedge()."""
+Every size stands in the table of section 2; the angle of the wedge comes out of wedge_check.any_slip(), for a drill that is a third as rough as the soil itself."""
 import os, sys, math
 import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
 H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, H)
-from soil import wedge
+from wedge_check import any_slip          # soil.wedge() stops looking at friction + slip angle = 89 degrees
 LEAN, LONG, DEEP, WIDE, APART, ROPE, UP = 49.75, 61, 46, 16, 46, 18, 6          # degrees, mm, mm, mm, mm, mm, degrees
 SOIL = dict(c=5000, phi=28, g=16000)
-one, _, ahead, slip = wedge(DEEP / 1000, WIDE / 1000, LEAN, SOIL["phi"], 0, SOIL["c"], SOIL["g"])
+one, _, _, slip = any_slip(DEEP / 1000, WIDE / 1000, LEAN, SOIL["phi"], SOIL["phi"] / 3, SOIL["c"], SOIL["g"]); ahead = DEEP / 1000 / math.tan(math.radians(slip))
 
 
 def draw():

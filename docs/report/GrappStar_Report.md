@@ -185,6 +185,17 @@ A drill that leans in the ground pushes a wedge of soil up and back. Its weight,
 
 A second set of sums by the same kind of tool gave 35 N instead of 38 and 4.5 instead of 6 [S38]. That checks the sums, not the soil. Harder ground is not always better: by our sums the drills stop part of the way in there. In the simulated tow the dart may also slide 3 to 5 cm once, with a jerk, before it holds [S56].
 
+**Dry or wet?** All numbers above are for *moist* soil, about a day or two after rain. The same two sums for other days [S52]:
+
+| Settled garden soil | All the way in, N | Gets past 2 cm, of 100 | Holds where it stops, N |
+|---|---|---|---|
+| after long rain | 25 (16 to 35) | 17 / 40 | 2 / 9 |
+| **moist, as above** | **38 (26 to 51)** | **14 / 24** | **2 / 5** |
+| some dry days | 47 (25 to 73) | 10 / 20 | 2 / 4 |
+| dry summer (guessed) | 107 (62 to 169) | 2 / 10 | 2 / 2 |
+
+Wet soil lets the drills in and holds less, dry soil would hold more and does not let them in. So the weather does not save the dart. How the stickiness changes was measured by others on seven ploughed fields, for the first three rows. That the hardness goes with it, and the whole last row, are guesses. **A correction came out of it:** the "10 N" of the second sum hung on only 80 drawn soils. With 800 the middle is about 5 N (between 1 and 48 in 8 of 10 soils). Read every "2 or 10 N" in this report as 2 or 5.
+
 ### 7.5 How our guesses compare with measured pulls of others
 
 We read 126 pulls of small things out of 12 open sources: sticks, pipes, blades, spikes, augers, root models. 96 of them, from 9 sources, can stand on one scale: force divided by the weight of the soil, the depth squared and the width [S57]. For soil that sticks this scale is rough.
@@ -383,7 +394,7 @@ The full rules are in `docs/safety`: hazard analysis, risk form and one page car
 
 **Pull for each ampere.** The winch motor is taken as 6 N m and 12 A when held, 1.5 A when free. Both are guesses for a wiper motor of this size. With gears, friction and a full drum this gives 16.6 N for each ampere above 1.5 A, 50 N at 4.5 A. A luggage scale must replace this number before the first tow.
 
-**Wedge of soil in front of one drill** (after McKyes and Ali 1977, written from memory by the tool and compared with published curves):
+**Wedge of soil in front of one drill** (McKyes and Ali 1977. The paper is closed to us. Its equations are printed in an open thesis, https://theses.hal.science/tel-00563690v1/file/ABO_ALKHEER.pdf, pages 15 and 16, and ours are the same):
 
 ```
 H = (W + C) / (cot(a + d) + cot(b + f))        largest level force of one drill
@@ -392,7 +403,7 @@ C = c z (1 + cot b cot(b + f)) (w + s)         stickiness on its base
 r = z (cot a + cot b)    s = z root(cot2 b + 2 cot a cot b)
 ```
 
-z depth 46 mm, w width 16 mm, a lean 50 degrees, d friction on the drill (0 in this example, 0 to 0.67 f in the 200 random soils), b the slip angle that gives the smallest H, c stickiness 3 to 8 kPa, f friction angle 27 to 33 degrees, g soil weight. The drills stand 46 mm apart, and where one shared wedge is weaker than two, it counts. The nose then tips up before both drills reach H, because the line pulls 18 mm above the ground and the drills hold below it. That last step needs the program: `kedge/soil/dart_hold.py`. For c 5 kPa and f 28 degrees it gives 30 to 41 N for the whole dart.
+z depth 46 mm, w width 16 mm, a lean 50 degrees, d friction on the drill (0 to 0.67 f), b the slip angle that gives the smallest H, c stickiness 3 to 8 kPa, f friction angle 27 to 33 degrees, g soil weight. The drills stand 46 mm apart, and where one shared wedge is weaker than two, it counts. The nose then tips up before both drills reach H, because the line pulls 18 mm above the ground and the drills hold below it. That last step needs the program: `kedge/soil/dart_hold.py`. For c 5 kPa and f 28 degrees it gives 30 to 43 N for the whole dart. Checked against six forces that others worked out with the paper's method (Chi and Kushwaha 1989): the paper's way gives four of them within 1 %, one within 7 %, and misses one, a flat and deep blade, by 40 %. Our program differed from the paper in one point: it looked for b only up to b + f = 89 degrees. For a smooth drill that is up to a third too much, for the 200 random soils it changes nothing: 38.5 N stays 38.5 N (`kedge/soil/wedge_check.txt`).
 
 ### Do it again yourself
 

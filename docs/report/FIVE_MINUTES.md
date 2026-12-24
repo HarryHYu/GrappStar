@@ -33,7 +33,7 @@
 | | Was it there? | Now |
 |---|---|---|
 | **A number with its spread:** hold against depth; pull needed for a stuck rover; force to turn a drill | yes, all three, but hidden | linked in the README's table |
-| **A drawing with sizes** | the tipping sketch was hidden. The drill and its wedge of soil had none | tipping sketch linked. New: [wedge.png](../../kedge/soil/wedge.png). **Still none of the whole dart or launcher with all sizes** |
+| **A drawing with sizes** | the tipping sketch was hidden. The drill and its wedge of soil had none | tipping sketch linked. New: [wedge.png](../../kedge/soil/wedge.png). And the whole dart: [DART_SIZES](../build/dart_drawing/DART_SIZES.pdf). **Still none of the launcher** |
 | **A photograph of the printed dart**, in a hand, with a ruler | **no** | the README shows three photos of bought parts and says that there is none of the dart |
 
 The list of what failed was found by all three, and they liked it: [section 6 of the report](GrappStar_Report.md#6-where-we-were-proved-wrong).
@@ -50,9 +50,9 @@ The list of what failed was found by all three, and they liked it: [section 6 of
 
 **For other helpers**
 
-- `docs/rover/ROVER_FIT.md` 5.3b guesses 0.4 of the weight for turning wheels half dug in, the report 0.3 for wheels dug in to the axles. The deeper case is the easier one there.
+- ~~ROVER_FIT 5.3b: 0.4 of the weight half dug in, the report 0.3 to the axles.~~ One number since: 0.3 (0 to 0.8).
 - `docs/next_version/moon_mars/MOON_MARS.md` says "nearly five weeks" for the rover in the dune of 2005, the website "more than five".
 - `kedge/pack_v37` opens as a bare list of files. A page explains them (`KEDGE_v37_what_is_in_each_file.pdf`), but the reader did not see it, and nothing says why some files lie in OLD_do_not_print.
-- How the hold changes when the soil dries or gets wet: nobody has worked it out. Nearly all of it is stickiness, so it may change a lot.
+- ~~How the hold changes when the soil dries or gets wet.~~ Worked out: [wet and dry](../next_version/drill_bite/hold_there/HOLD_THERE.md#wet-and-dry).
 - Hold and "does it get in" are worked out for two different darts, the plastic one and the black one.
-- The formula of the wedge was written from memory and never compared with the paper itself.
+- ~~The formula of the wedge was never compared with its paper.~~ Done with the equations and forces that others printed from it: [SOIL_CHECK](../../kedge/soil/SOIL_CHECK.md), 3.2.

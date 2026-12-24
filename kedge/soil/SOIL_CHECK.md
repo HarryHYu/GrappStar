@@ -35,7 +35,7 @@ Measured in the meshes of the drawing (geom.py).
 
 ![One drill from the side with its sizes, the wedge of soil it pushes up, and the rope](wedge.png)
 
-*Drawn to scale from the table, loam with cohesion 5 kPa and friction angle 28 degrees. The angle of the wedge is the one that gives the smallest force in 3.2. Calculated, not seen in soil.*
+*Drawn to scale from the table, loam with cohesion 5 kPa and friction angle 28 degrees, the drill a third as rough as the soil. The slip angle is the one that gives the smallest force. Calculated, not seen in soil.*
 
 ## 3. Holding force
 
@@ -45,7 +45,7 @@ The drills lean like a chisel. The rope pulls the dart back, and each drill push
 
 ### 3.2 Formulas
 
-Wedge in front of a narrow leaning blade, after [McKyes and Ali 1977](https://doi.org/10.1016/0022-4898(77)90001-5), written from memory and checked against published curves:
+Wedge in front of a narrow leaning blade, after [McKyes and Ali 1977](https://doi.org/10.1016/0022-4898(77)90001-5), written from memory. **Checked on 24 December:** the paper itself is closed to us, but its equations are printed in an [open thesis](https://theses.hal.science/tel-00563690v1/file/ABO_ALKHEER.pdf) (pages 15 and 16), and they are the same. [Six forces](https://library.csbe-scgab.ca/docs/journal/31/31_2_135_ocr.pdf) that others worked out with the paper's method: four within 1 %, one within 7 %. The sixth (blade at 45 degrees, 200 mm deep) misses by 40 %: there the slip angle runs into its end, as the authors say. **One difference:** `soil.py` looks for b only up to b + phi = 89 degrees. It matters only for a nearly smooth drill (one drill alone: 19.5 N, should be 12.4) and for smooth plates at 45 degrees (up to 10 % too much). In the 200 random soils of 3.4 no middle value moves by more than 0.1 N ([wedge_check.txt](wedge_check.txt)):
 
 ```
 H = (W + C) / ( cot(a + d) + cot(b + phi) )
@@ -85,6 +85,8 @@ The last three rows of formulas (cone, shallow anchor, Brinch Hansen) are textbo
 | Dug loose bed | 1 to 3 | 25 to 31 | 11 to 14 | 12 / 17 / 23 N |
 | Settled moist loam | 3 to 8 | 27 to 33 | 14 to 18 | 26 / 38 / 53 N |
 | Firm lawn, **if** fully drilled in | 8 to 18 | 28 to 35 | 15 to 18 | 59 / 85 / 115 N |
+
+**Moist means a day or two after rain.** After long rain 25 N, in a dry summer perhaps over 100, but then the drills do not get in: [wet and dry](../../docs/next_version/drill_bite/hold_there/wet_dry.txt).
 
 In loam the force follows cohesion almost one to one. In sand it follows depth. The ranges in section 1 are wider, because the formulas are not exact.
 

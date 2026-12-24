@@ -15,9 +15,25 @@
 | Damp sand | 2 / 2 | 2 / 9 | 6 / 12 | 10 / 14 | 61 / 54 mm | **14 (9 to 36) / 14 (9 to 38)** |
 | Dry sand | 2 / 1 | 2 / 2 | 2 / 5 | 4 / 8 | 54 / 54 mm | **5 (3 to 7) / 8 (7 to 9)** |
 
+- **Correction, later on 24 December: read the 10 N in settled soil as about 5.** The table was made with 80 drawn soils for each sum. With 800 the second sum gives 5.4 N (1 to 48) in settled soil. Its middle lies where the numbers are thin, so a few soils move it. All other middles of the last column stay within 2 N.
 - **The 2 N are only the weight.** While the drills are not deep, the tail stands up. A pull of 2 to 3 N tips the dart back onto its tail, whatever the soil.
 - **The loose top decides.** We count the top 0 to 2 cm as holding nothing (GUESSED, the same as for the small screw). If it is firm, settled soil gives 3 and 34 N instead of 2 and 10.
 - **38 N in settled soil:** 8 and 6 of 100 soils at the depth really reached. With a firm top 14 and 42. Yesterday we wrote 1 and 8, by counting only depths of 5 cm. Sticky soil can hold that much a bit earlier.
+
+## Wet and dry
+
+Settled garden soil, 800 drawn soils, first / second sum. `wet_dry.py`, output `wet_dry.txt`.
+
+| | Stickiness against moist soil | All the way in | Past 2 cm, of 100 | Stops at | Holds there |
+|---|---|---|---|---|---|
+| After long rain | 0.4 to 0.9 times, measured by others | 25 N (16 to 35) | 17 / 40 | 5 / 13 mm | 2 / 9 N |
+| Moist, all our other sums | 1 | 38 N (26 to 51) | 14 / 24 | 4 / 12 mm | 2 / 5 N |
+| Some dry days | 0.6 to 1.7 times, measured by others | 47 N (25 to 73) | 10 / 20 | 3 / 12 mm | 2 / 4 N |
+| Dry summer | 2 to 5 times, GUESSED | 107 N (62 to 169) | 2 / 10 | 3 / 9 mm | 2 / 2 N |
+
+- **Wet lets the drills in and holds less. Dry would hold more and keeps them out.** A pull test on a wet day tells nothing about a dry one: write down the last rain.
+- Measured by others: seven ploughed fields in Denmark, soil cut out undisturbed and drained to 30, 100 and 300 hPa of suction ([report of 1991](https://dcapub.au.dk/pub/S_beretning_2176_1991.pdf), appendix 12). We use only the ratios. In two of the seven the stickiness fell again when the soil dried.
+- Guessed: that the hardness goes with the stickiness (power 0.5 to 1), and the whole last row.
 
 ## The four, for each 100 g
 

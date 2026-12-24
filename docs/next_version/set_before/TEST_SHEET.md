@@ -14,7 +14,7 @@
 
 - 2 of 3 hold 2.5 kg: passed, print the slide. If not: the same with the long point. **If that fails too, stop here.**
 
-**Part 2, with the motor, 10 screws, new spot each time, 30 cm apart.**
+**Part 2, with the motor, 10 screws, new spot each time, 50 cm apart.**
 
 1. Slide on level ground, stone on the foot. Screw into the coupler, tighten its screw. Lower it until the point stands on the ground. Bottle on the tray. **Keep one hand loosely round the bottle, it tips easily.**
 2. Motor on, turning right. **Switch off at 0.25 A, when it stands still, or when the screw only digs a hole.** Plug out. Take out the coupler's lower screw, lift the slide away.

@@ -17,7 +17,7 @@
 
 ## Presser: watch the film, once only
 
-The second person puts the film into the Jetson's home folder and calls it `film.mp4`.
+The second person puts the film into the Jetson's home folder and calls it film.mp4.
 
 ```bash
 python3 ~/GrappStar/jetson_smart/start.py watch --camera ~/film.mp4

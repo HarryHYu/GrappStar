@@ -2,7 +2,7 @@
 
 Made by `build.py`: it looks for the quoted words in the paper and stops when they are gone. Line = line of the text file, page = page of the sheet.
 
-905 pages: 36 choices, 331 questions, 84 red pages, 454 answers. 201 fault buttons.
+972 pages: 38 choices, 345 questions, 86 red pages, 503 answers. 240 fault buttons.
 
 All numbers in these papers are CALCULATED or taken from data sheets unless the paper says measured. Nothing here has been tried on a finished machine.
 
@@ -228,6 +228,45 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 | The two drill points are not at the same height (The second evening: which answer is not good?) | `e2_pt` |
 | The whole dart weighs too little (The second evening: which answer is not good?) | `e2_wt` |
 | It cracks when we pull the rope (The second evening: which answer is not good?) | `e2_rp` |
+| Something got warm or smelled (Electronics evening: what do you see?) | `ee_hot` |
+| The computer shows no port for the small board (Electronics evening: what do you see?) | `ee_p1` |
+| Is this the wrong USB cable? (Electronics evening: what do you see?) | `ee_cab` |
+| Only one red lamp lights on the small board (Electronics evening: what do you see?) | `ee_red` |
+| The small board says MISSING or I2C bus stuck (Electronics evening: what do you see?) | `ee_mis` |
+| The meter shows 0 volts (Electronics evening: what do you see?) | `ee_v0` |
+| The meter shows a minus sign (Electronics evening: what do you see?) | `ee_min` |
+| It beeps where it should be silent (Electronics evening: what do you see?) | `ee_be` |
+| It is silent where it should beep (Electronics evening: what do you see?) | `ee_si` |
+| The battery will not charge (Electronics evening: what do you see?) | `sc1` |
+| The small screw does not give 8 volts (Electronics evening: what do you see?) | `ee_8` |
+| 8 volts are there, but the motor stands still (Electronics evening: what do you see?) | `ee_mot` |
+| The motor turns the other way (Electronics evening: what do you see?) | `ee_rev` |
+| The solder is dull, a ball, or comes off (Electronics evening: what do you see?) | `ee_sol` |
+| The fuse in the battery lead is blown (Electronics evening: what do you see?) | `ee_fu` |
+| The window says: no current (Electronics evening: what do you see?) | `ee_nc` |
+| The window says: no turn was counted (Electronics evening: what do you see?) | `ee_nt` |
+| It says too hard, but the motor is free (Electronics evening: what do you see?) | `ee_th` |
+| The motor turns on after I let go (Electronics evening: what do you see?) | `ee_on` |
+| The winch crank got away and spun back (Hand winch on the cart: what happens?) | `wi_go` |
+| The crank or my knuckles hit the sand (Hand winch on the cart: what happens?) | `wi_deep` |
+| How deep may the cart sit in the sand? (Hand winch on the cart: what happens?) | `wi_25` |
+| The scale shows 5 kg (Hand winch on the cart: what happens?) | `wi_5` |
+| I need a break and the line is tight (Hand winch on the cart: what happens?) | `wi_pau` |
+| The pencil snapped or slipped out (Hand winch on the cart: what happens?) | `wi_pen` |
+| The cart tips or a rear wheel lifts (Hand winch on the cart: what happens?) | `wi_tip` |
+| The anchor stick leans or slides (Hand winch on the cart: what happens?) | `wi_anc` |
+| The crank turns but the line does not come in (Hand winch on the cart: what happens?) | `wi_col` |
+| The line will not pull out of the drum (Hand winch on the cart: what happens?) | `wi_free` |
+| The line drags in the sand (Hand winch on the cart: what happens?) | `wi_low` |
+| Line tied to the cart itself, and the cart moves (Hand winch on the cart: what happens?) | `wi_0` |
+| The pen mark on the line comes off the drum (Hand winch on the cart: what happens?) | `wi_mark` |
+| The crank is loose or falls off (Hand winch on the cart: what happens?) | `wi_scr` |
+| Something on the winch or cart turned white or broke (Hand winch on the cart: what happens?) | `wi_wh` |
+| The cart does not come out (Hand winch on the cart: what happens?) | `wi_out` |
+| The crank on the little cart slipped or spins (Danger now) | `wi_s` |
+| What do we do on which morning? (Sand day: what happens?) | `ss_two` |
+| How does the half speed pull go? (Sand day: what happens?) | `ss_half` |
+| The scoop broke (Sand day: what happens?) | `ss_brk` |
 
 ## Page by page
 
@@ -271,7 +310,9 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 | `ld_nobar` | Red page: No bar. No hand goes near the rail | firmware/base/BENCH_TEST.md:60 | No window is free in front of the yoke: nobody goes near.** Do not force the bar, do not turn the crank for it. |
 | `ld_mot` | Question: Does the big motor still work? | base/print_sets/HOW_TO_BUILD_2_motor_side.pdf page 10 | Try to find the fault. If the motor runs again |
 | `ld_motn` | Question: Does the big motor still work? | base/print_sets/HOW_TO_BUILD_2_motor_side.pdf page 10 | No window is free there: no hand goes near. Everybody out, ask for help in the chat. |
-| `ld_shoot` | Answer: Empty it with one shot, by motor | firmware/base/BENCH_TEST.md:150 | Bar out, area clear, dart or dummy in the launcher and tied to the line. `clear`, `cock`. |
+| `ld_shoot` | Answer: Empty it with one shot, by motor | base/print_sets/HOW_TO_BUILD_2_motor_side.pdf page 10 | the rover computer is locked, and only its console opens it. Type two lines while the bar is still IN: i looked, the sled is on the gear, the line is soft, then i looked from 2 m, the red bar is in. Then bar out, everybody away, shoot. |
+|  |  | base/print_sets/HOW_TO_BUILD_2_motor_side.pdf page 10 | Never pull it out: leave it, everybody back, ask for help.) Nothing flew again: no second try with clear and cock. Plug out, wait 2 minutes, then feel the line again first, as in step 2. |
+|  |  | firmware/base/BENCH_TEST.md:150 | Bar out, area clear, dart or dummy in the launcher and tied to the line. `clear`, `cock`. |
 |  |  | docs/build/src/02_safety.md:56 | Never shoot an empty launcher with springs on. |
 |  |  | docs/safety/TEST_DAY_CARD_MOTOR.md:21 | sometimes up to 2 minutes |
 |  |  | docs/safety/TEST_DAY_CARD_HAND.md:23 | The yoke leans on the red bar? Never pull the bar out first. |
@@ -1489,7 +1530,8 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 | `sp_t3` | Question: Does your thumb go several cm into this ground? | docs/next_version/anchor_tests/GARDEN_PULL_TEST.md:37 | \| Only a fingernail marks it, or it is full of stones \| do not test here \| |
 | `sp_t3n` | Answer: Do not test here | docs/next_version/anchor_tests/GARDEN_PULL_TEST.md:37 | \| Only a fingernail marks it, or it is full of stones \| do not test here \| |
 |  |  | docs/next_version/test_days/GARDEN_DAY.md:9 | **Water the ground** if it is dry: 10 litres a square metre |
-| `sp_t4` | Answer: Nobody knows why. Stop and write to the chat | docs/next_version/anchor_tests/GARDEN_PULL_TEST.md:72 | Stone, or a piece broke: the **whole round** again, new number. Keep both, the film reader decides. |
+| `sp_t4` | Answer: That is a result. It counts | docs/next_version/anchor_tests/GARDEN_PULL_TEST.md:72 | Stone, or a piece broke: the **whole round** again, new number. Keep both, the film reader decides. |
+|  |  | docs/next_version/test_days/GARDEN_DAY.md:44 | Never leave a pull out because its number looks odd. |
 | `sp_cord` | Answer: Loop into the groove, then the whole round again | docs/report/paper/ONE_MORNING.md:11 | Cord in the groove, scale flat on the board. Pull **level**, 1 cm every 2 seconds. |
 |  |  | docs/next_version/test_days/GARDEN_DAY.md:44 | Broke, stopped (rain), cord slipped off, or perhaps a stone: write that word down, photo of the hole, do the whole round again with a new number. **Both rounds go to the reader.** |
 |  |  | docs/next_version/anchor_tests/GARDEN_PULL_TEST.md:80 | when the cord frays |
@@ -1609,32 +1651,32 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 |  |  | docs/next_version/faster_print/PRINT_THESE_NEXT.pdf page 2 | Time or grams more than a quarter off? Stop, send a photo. |
 | `sr_timen` | Answer: Close enough. Print | docs/next_version/faster_print/PRINT_THESE_NEXT.pdf page 2 | Times are calculated, none of these plates has been printed yet. |
 | `sc_no` | Answer: Plug out, other socket, other programs closed | docs/build/ELECTRONICS_BENCH.pdf page 2 | Plug out, count to 5, into another USB socket. Straight into the Jetson, not through a hub. |
-|  |  | jetson_smart/smart_rover/demo.py:305 | CAMERA BUSY |
+|  |  | jetson_smart/smart_rover/demo.py:300 | CAMERA BUSY |
 |  |  | jetson_smart/DESK_PLAN.md:7 | Close the operator page if it is open. |
-|  |  | jetson_smart/smart_rover/demo.py:301 | I keep looking. q ends. |
-| `sc_wr` | Answer: Tell it another camera number | jetson_smart/DESK_PLAN.md:41 | `python3 start.py demo --camera 1` (or 0, 2) |
+|  |  | jetson_smart/smart_rover/demo.py:296 | I keep looking. q ends. |
+| `sc_wr` | Answer: Tell it another camera number | jetson_smart/DESK_PLAN.md:39 | `python3 start.py demo --camera 1` (or 0, 2) |
 |  |  | docs/build/ELECTRONICS_BENCH.pdf page 2 | One webcam can give two lines. That is normal. |
 |  |  | docs/build/ELECTRONICS_BENCH.pdf page 2 | python3 -m grappstar cameras |
-| `sc_dk` | Answer: More light, a cloth with a pattern, lens down | jetson_smart/DESK_PLAN.md:42 | more light, a cloth with more pattern |
-|  |  | jetson_smart/smart_rover/demo.py:50 | too bright: turn the camera away from the window |
-|  |  | jetson_smart/smart_rover/demo.py:55 | something else is moving in the picture |
-|  |  | jetson_smart/DESK_PLAN.md:15 | lens **20 cm** above the blanket |
-| `sc_r1` | Question: Did the camera stand still at that moment? | jetson_smart/DESK_PLAN.md:27 | LOOK, then **STUCK** (red) after about 2 s |
-| `sc_r1y` | Answer: This is right. Red is no fault here | jetson_smart/DESK_PLAN.md:28 | push the book slowly and evenly forward, a hand's width each second |
-|  |  | jetson_smart/DESK_PLAN.md:36 | How often out of 10? |
-| `sc_r1n` | Answer: Push faster, or tilt the lens lower | jetson_smart/DESK_PLAN.md:43 | push faster, or tilt the camera lower. Other height? Add `--height 0.12` |
-|  |  | jetson_smart/DESK_PLAN.md:36 | did it ever say STUCK while you pushed? |
+| `sc_dk` | Answer: More light, a cloth with a pattern, lens down | jetson_smart/DESK_PLAN.md:40 | more light, a cloth with more pattern |
+|  |  | jetson_smart/smart_rover/demo.py:49 | too bright: turn the camera away from the window |
+|  |  | jetson_smart/smart_rover/demo.py:54 | something else is moving in the picture |
+|  |  | jetson_smart/DESK_PLAN.md:13 | lens **20 cm** above the blanket |
+| `sc_r1` | Question: Did the camera stand still at that moment? | jetson_smart/DESK_PLAN.md:25 | LOOK, then **STUCK** (red) after about 2 s |
+| `sc_r1y` | Answer: This is right. Red is no fault here | jetson_smart/DESK_PLAN.md:26 | push the book slowly and evenly forward, a hand's width each second |
+|  |  | jetson_smart/DESK_PLAN.md:34 | How often out of 10? |
+| `sc_r1n` | Answer: Push faster, or tilt the lens lower | jetson_smart/DESK_PLAN.md:41 | push faster, or tilt the camera lower. Other height? Add `--height 0.12` |
+|  |  | jetson_smart/DESK_PLAN.md:34 | did it ever say STUCK while you pushed? |
 | `sc_gu` | Answer: This is right when you did not pull it back | jetson_smart/WEBCAM_ALONE.md:85 | Pull it slowly back: FREE. Don't: GIVE UP. |
 |  |  | jetson_smart/WEBCAM_ALONE.md:78 | then off for good: "Call a person." |
 |  |  | jetson_smart/WEBCAM_ALONE.md:76 | for only **4 cm of rim** |
-| `sc_dig` | Answer: Normal when you slow down | jetson_smart/DESK_PLAN.md:29 | first **DIGGING IN** (orange), then **STUCK** after about 2 to 4 s |
+| `sc_dig` | Answer: Normal when you slow down | jetson_smart/DESK_PLAN.md:27 | first **DIGGING IN** (orange), then **STUCK** after about 2 to 4 s |
 |  |  | jetson_smart/WEBCAM_ALONE.md:48 | expect a false warning every two minutes or so |
 | `sc_ck` | Answer: Let it check itself | jetson_smart/smart_rover/check.py:96 | NOT READY yet. Look at the line%s with NO: %s |
-|  |  | jetson_smart/smart_rover/check.py:108 | One moment, this takes about 5 seconds. |
-|  |  | jetson_smart/DESK_PLAN.md:44 | type it on the Jetson's own screen, not over ssh |
+|  |  | jetson_smart/smart_rover/check.py:107 | One moment, this takes about 5 seconds. |
+|  |  | jetson_smart/DESK_PLAN.md:42 | type it on the Jetson's own screen, not over ssh |
 |  |  | jetson_smart/start.py:1 | start.py demo     (or: check) |
 | `sc_end` | Answer: Photo of the screen. Enough for today | docs/build/ELECTRONICS_BENCH.pdf page 2 | Or when the same fault comes back three times: photo of the |
-|  |  | jetson_smart/smart_rover/__main__.py:91 | smart_rover_problem.txt |
+|  |  | jetson_smart/smart_rover/__main__.py:88 | smart_rover_problem.txt |
 | `ev_s1` | Question: Can you see the floor of the deep square hole near the nose? | docs/build/dart_one_evening/DART_ONE_EVENING.pdf page 1 | the deep hole goes 38 mm down |
 |  |  | docs/build/dart_one_evening/REHEARSAL.md:12 | Support sits 38 mm deep in a hole of 15 x 19 mm and 27 mm deep in each drill |
 | `ev_s1n` | Answer: Pull it out in small pieces | docs/build/dart_one_evening/DART_ONE_EVENING.pdf page 1 | Glasses on. Pull all support out of the orange |
@@ -1767,3 +1809,150 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 |  |  | docs/build/dart_one_evening/SECOND_EVENING.pdf page 1 | under 110 g: gaps |
 | `e2_rp` | Answer: Stop at once. Write the kg | docs/build/dart_one_evening/SECOND_EVENING.pdf page 1 | back, slowly to 4 kg, not more. |
 |  |  | docs/build/dart_one_evening/SECOND_EVENING.pdf page 1 | thicker post for the rope |
+| `ee_s` | Red page: Battery out first. Then the USB cable | docs/build/ELECTRONICS_BENCH.pdf page 4 | Stop at once, battery out, when it smells or smokes |
+|  |  | firmware/set_before/EVENING_D.pdf page 1 | Battery out first, then USB. |
+| `ee_hot` | Question: Was it the big flat battery that got warm or thick? | docs/build/ELECTRONICS_BENCH.pdf page 4 | or when the battery is warm or puffed up. Puffed up: outside, on stone, tell the adult. |
+| `ee_hotb` | Answer: Outside, on stone. Tell the adult | docs/build/ELECTRONICS_BENCH.pdf page 4 | Puffed up: outside, on stone, tell the adult. |
+|  |  | docs/safety/BATTERY_CARD.md:43 | Do not charge it and do not use it. |
+|  |  | docs/safety/BATTERY_CARD.md:44 | Do not touch it. Everybody out, close the door, call 000. |
+| `ee_hotn` | Answer: Let it get cold. Find it before any power | docs/build/ELECTRONICS_BENCH.pdf page 4 | Stop at once, battery out, when it smells or smokes, when the converter is too hot to touch |
+|  |  | firmware/set_before/EVENING_D.pdf page 1 | Battery out at once when it smells, when the motor or the driver gets too hot to touch |
+| `ee_cab` | Answer: Try it with a phone | docs/build/ELECTRONICS_BUILD.md:805 | charge-only cable; XIAO not in boot mode |
+|  |  | docs/build/ELECTRONICS_BENCH.pdf page 3 | USB-C cable that carries |
+| `ee_p1` | Question: Did you test this cable with a phone? | docs/build/ELECTRONICS_BUILD.md:805 | charge-only cable; XIAO not in boot mode |
+|  |  | docs/build/ELECTRONICS_BENCH.pdf page 3 | USB-C cable that carries |
+| `ee_p2` | Question: Hold B, tap R, let go of B. Is there a port now? | firmware/dart/README.md:26 | No port, or an error: hold the tiny **B** button on the XIAO, tap **R**, let go of B |
+|  |  | docs/build/ELECTRONICS_BENCH.pdf page 3 | ls /dev/ttyACM* |
+| `ee_p2y` | Answer: Good. Load the program now | firmware/dart/README.md:26 | upload again, then tap R once |
+|  |  | docs/build/ELECTRONICS_BENCH.pdf page 3 | Good: Hard resetting via RTS pin. |
+| `ee_p2n` | Answer: Another socket, another board, another computer | firmware/dart/README.md:60 | another cable or socket |
+| `ee_red` | Answer: A lamp only says: there is power | firmware/set_before/EVENING_D.pdf page 1 | 5V and 3V3 of the XIAO stay empty. |
+| `ee_mis` | Answer: Right for a bare board | docs/build/ELECTRONICS_BENCH.pdf page 3 | Right for a bare board: it looks for its sensors |
+|  |  | docs/build/ELECTRONICS_BENCH.pdf page 3 | INA219 MISSING, BNO085 MISSING (the two sensors, right tonight) |
+| `ee_v0` | Question: Is the meter set to volts, with the red wire in the socket marked V? | docs/build/ELECTRONICS_BENCH.pdf page 4 | Meter on volts, red on E, black on F, nothing else there. |
+| `ee_v0n` | Answer: Set the meter first | docs/build/ELECTRONICS_BENCH.pdf page 4 | Meter on volts, red on E, black on F, nothing else there. |
+|  |  | docs/build/ELECTRONICS_BUILD.md:181 | volts chosen; one try on a loose battery |
+| `ee_v1` | Question: Clip the meter to A and B, battery in, read, battery out. Does it show 11 to 12.6? | docs/build/ELECTRONICS_BENCH.pdf page 4 | clip the meter to A and B, battery in, read, battery out. |
+|  |  | docs/build/ELECTRONICS_BENCH.pdf page 4 | 11.1 to 12.6, no |
+| `ee_v1y` | Answer: Then it is a joint at the small board | docs/build/ELECTRONICS_BENCH.pdf page 4 | 11 to 12? Then it is a joint at the converter. |
+|  |  | docs/build/ELECTRONICS_BENCH.pdf page 4 | Read the printed names, on your board they can sit in other corners than in the |
+| `ee_v1n` | Answer: A clip slipped, or the fuse is gone | docs/build/ELECTRONICS_BENCH.pdf page 4 | Nothing? A clip has slipped, or the fuse is gone |
+| `ee_min` | Answer: Red and black are swapped somewhere | docs/build/ELECTRONICS_BENCH.pdf page 4 | red and black are swapped somewhere. Follow each wire with the finger, A to E, B to F. |
+|  |  | docs/build/ELECTRONICS_BENCH.pdf page 4 | minus sign: the lead is turned |
+| `ee_be` | Question: All power out. Is it one short chirp and then silence? | docs/build/ELECTRONICS_BENCH.pdf page 4 | silent, or one short |
+|  |  | docs/build/ELECTRONICS_BENCH.pdf page 4 | a steady beep: solder touches |
+| `ee_bey` | Answer: That is right | docs/build/ELECTRONICS_BENCH.pdf page 4 | silent, or one short |
+| `ee_ben` | Answer: Something touches. No power until it is silent | docs/build/ELECTRONICS_BENCH.pdf page 4 | a steady beep: solder touches |
+|  |  | docs/build/ELECTRONICS_BENCH.pdf page 4 | where it should not |
+| `ee_si` | Answer: The joint is not through. Heat it again | docs/build/ELECTRONICS_BENCH.pdf page 4 | silent: joint not through, heat it |
+|  |  | docs/build/ELECTRONICS_BENCH.pdf page 4 | Iron on wire and ring, count 1, solder in, count 2, solder away, iron away. |
+| `ee_sol` | Answer: Good is shiny, like a small cone | docs/build/ELECTRONICS_BENCH.pdf page 4 | Good: shiny, like a small cone. Dull or like |
+|  |  | docs/build/ELECTRONICS_BENCH.pdf page 4 | Under 3 seconds each. Pull gently on each wire. |
+| `ee_8` | Question: Does the number change while you turn the small screw? | docs/build/ELECTRONICS_BENCH.pdf page 4 | Turn the small screw slowly until the meter says 8.0. It can take many turns, mostly to the left. |
+| `ee_8y` | Answer: Go on slowly to 8.0 | docs/build/ELECTRONICS_BENCH.pdf page 4 | Battery out. Write 8.0 V on tape and stick it on. |
+| `ee_8n` | Answer: Battery out. Do not use it above 10 volts | docs/build/ELECTRONICS_BENCH.pdf page 4 | when the meter will not go below |
+|  |  | docs/build/ELECTRONICS_BENCH.pdf page 4 | 10 V at E and F |
+| `ee_mot` | Question: Battery out, motor off the clips. Tips on its two tabs, meter on ohms: about 20 to 60? | docs/build/ELECTRONICS_BENCH.pdf page 4 | about 20 to 60 |
+|  |  | docs/build/ELECTRONICS_BENCH.pdf page 4 | are the clips on bare metal of the tabs? Ohms again (step 3). |
+| `ee_moty` | Answer: The motor is good. It is a clip | docs/build/ELECTRONICS_BENCH.pdf page 4 | Fingers away. Battery |
+|  |  | docs/build/ELECTRONICS_BENCH.pdf page 4 | in for one second, out. Good: the shaft turns slowly. |
+| `ee_motn` | Answer: Take another spare motor | docs/build/ELECTRONICS_BENCH.pdf page 4 | 0.0, or OL: another motor |
+|  |  | docs/build/ELECTRONICS_BENCH.pdf page 4 | Still nothing: another spare motor. |
+| `ee_rev` | Answer: Swap two wires. That is all | docs/build/ELECTRONICS_BENCH.pdf page 4 | Swap the two clips, again one second: it turns the other way. |
+|  |  | firmware/set_before/EVENING_D.pdf page 1 | other way round: battery out, swap wires 6 and 7. |
+| `ee_fu` | Answer: First find the short, then a new fuse | docs/build/ELECTRONICS_BENCH.pdf page 4 | (find the short before a new one goes in) |
+|  |  | firmware/base/BENCH_TEST.md:160 | never fit a bigger fuse |
+| `ee_nc` | Answer: Battery out. Three places to look | firmware/set_before/EVENING_D.pdf page 1 | battery empty, a clip off, wire 6 or 7 off, or the cut at AISEN is missing |
+|  |  | firmware/set_before/EVENING_D.pdf page 1 | 0.0: cut forgotten. OL: wire 8 is |
+| `ee_nt` | Answer: Bend the two spring wires and rub them bright | firmware/set_before/EVENING_D.pdf page 1 | spring wires do not touch, or are dirty: rub them bright |
+|  |  | firmware/set_before/EVENING_D.pdf page 1 | beeps twice a turn |
+| `ee_th` | Answer: Measure the long wire 8 | firmware/set_before/EVENING_D.pdf page 1 | wire 8 is too long or has a bad joint. Measure it again |
+|  |  | firmware/set_before/EVENING_D.pdf page 1 | 3.76 m of thin |
+| `ee_on` | Answer: Battery out at once. Not again tonight | firmware/set_before/EVENING_D.pdf page 1 | or when the motor turns on after you let go |
+|  |  | firmware/set_before/README.md:41 | pull the battery |
+| `wi_s` | Red page: Hold the crank. Turn slowly back until the line is loose | docs/next_version/winch_rescue/WINCH_RESCUE.pdf page 2 | never let go of a tight crank. It spins back and hits. |
+|  |  | docs/next_version/winch_rescue/WINCH_RESCUE.pdf page 1 | says LOOSE. Only now somebody goes to the |
+|  |  | docs/next_version/winch_rescue/WINCH_RESCUE.pdf page 2 | It got away? Hand off, let it spin. |
+|  |  | docs/next_version/winch_rescue/WINCH_RESCUE.pdf page 1 | Two people and an adult, glasses on. |
+| `wi_go` | Question: Look at the hand. Does every finger move, and is there no cut? | docs/review/attack_winch_rescue/ATTACK_WINCH_RESCUE.md:9 | That is about a hard slap with a wooden ruler. |
+|  |  | docs/next_version/winch_rescue/WINCH_RESCUE.pdf page 2 | never let go of a tight crank. It spins back and hits. |
+| `wi_goy` | Answer: Look at the crank, then do that pull again | docs/next_version/winch_rescue/HANDS.md:17 | \| Crank: handle, arm \| 25 / 19 \| 41 \| root of the handle \| white ring \| |
+|  |  | testkit/tools/enter_words.js:225 | "I let go of the crank" |
+| `wi_deep` | Question: Put the ruler at a wheel. Is it deeper than 2.5 cm in the sand? | docs/next_version/winch_rescue/WINCH_RESCUE.pdf page 1 | wiggles the cart 2.5 cm into the sand, no |
+|  |  | docs/next_version/winch_rescue/WINCH_RESCUE.pdf page 1 | measures with the ruler |
+| `wi_deepy` | Answer: Too deep. Lift it out, new sand, only 2.5 cm | docs/next_version/winch_rescue/WINCH_RESCUE.pdf page 1 | The crank or the knuckles hit the sand: the cart sits too |
+|  |  | docs/next_version/winch_rescue/WINCH_RESCUE.pdf page 1 | wiggles the cart 2.5 cm into the sand, no |
+|  |  | docs/next_version/winch_rescue/WINCH_RESCUE.pdf page 1 | deeper. Scoops a groove under the handle, |
+|  |  | docs/next_version/winch_rescue/HANDS.md:53 | So the cart may sink 2.5 cm at most, not to its axles. |
+| `wi_deepn` | Answer: Then the groove is missing or too short | docs/next_version/winch_rescue/WINCH_RESCUE.pdf page 1 | deeper. Scoops a groove under the handle, |
+|  |  | docs/next_version/winch_rescue/HANDS.md:53 | the handle comes down to 28 mm above the wheels' foot |
+| `wi_25` | Answer: With the winch: 2.5 cm, never to the axles | docs/next_version/winch_rescue/README.md:52 | the cart sinks only 2.5 cm, not to its axles. |
+|  |  | docs/next_version/winch_rescue/README.md:52 | the crank's handle dips 20 mm into the sand |
+|  |  | docs/next_version/which_ground/SAND_DAY.pdf page 5 | dug in to the axles, as on page 1 |
+| `wi_5` | Answer: Stop. That is a result | docs/next_version/winch_rescue/WINCH_RESCUE.pdf page 2 | STOP at 5 kg on the scale. |
+|  |  | docs/next_version/winch_rescue/WINCH_RESCUE.pdf page 2 | (Pull 0: 2.5 kg.) |
+|  |  | docs/next_version/winch_rescue/WINCH_RESCUE.pdf page 2 | it tips at about 6 kg on hard ground |
+|  |  | docs/safety/SMALL_TESTS_CARD.md:32 | \| Hand winch on a cart \| **5 kg** |
+|  |  | docs/safety/SMALL_TESTS_CARD.md:7 | Stopping is a result. |
+| `wi_pau` | Question: Does the scale show 3 kg or less? | docs/next_version/winch_rescue/WINCH_RESCUE.pdf page 2 | only up to 3 kg. Stop with the arm level to the back, the second person puts the pencil in |
+|  |  | docs/safety/SMALL_TESTS_CARD.md:32 | pencil holds the crank only up to **3 kg** |
+| `wi_pauy` | Answer: Arm level to the back, B brings the pencil | docs/next_version/winch_rescue/WINCH_RESCUE.pdf page 1 | holds the arm level to the back. |
+|  |  | docs/next_version/winch_rescue/WINCH_RESCUE.pdf page 1 | walks round behind A, pencil in, hand away. |
+|  |  | docs/next_version/winch_rescue/WINCH_RESCUE.pdf page 2 | Never let it run into the pencil, it snaps. |
+| `wi_paun` | Answer: No pencil. Turn back until the line is loose | docs/next_version/winch_rescue/WINCH_RESCUE.pdf page 1 | crank slowly back until the line is |
+|  |  | docs/next_version/winch_rescue/HANDS.md:11 | \| **Pencil** \| not allowed \| **4.6**, laid on slowly. |
+| `wi_pen` | Answer: The pencil is only for a pause, never a brake | docs/next_version/winch_rescue/HANDS.md:11 | A running crank snaps it at once |
+|  |  | docs/next_version/winch_rescue/HANDS.md:11 | wood creaks, pencil bends. Take a new one after every day |
+|  |  | docs/next_version/winch_rescue/README.md:23 | It meets the winch's wall only when the arm points level to the back |
+|  |  | docs/next_version/winch_rescue/WINCH_RESCUE.pdf page 2 | The pencil, for a pause only. |
+| `wi_tip` | Question: Are both bags tied on, with the heavy one at the back? | docs/next_version/winch_rescue/WINCH_RESCUE.pdf page 1 | Tie both bags, the |
+|  |  | docs/next_version/winch_rescue/WINCH_RESCUE.pdf page 1 | The front bag slides forward: 2 cm bring tipping down from 6.3 to 5 kg. |
+| `wi_tipy` | Answer: It lifted: this pull is over. Write lifts | docs/next_version/winch_rescue/WINCH_RESCUE.pdf page 2 | Also when a rear wheel lifts, the anchor moves or plastic turns white. |
+|  |  | docs/next_version/winch_rescue/WINCH_RESCUE.pdf page 2 | The line leaves at the BOTTOM of the drum |
+|  |  | docs/next_version/winch_rescue/WINCH_RESCUE.pdf page 1 | straight down |
+| `wi_tipn` | Answer: Tie them. Heavy one at the back | docs/next_version/winch_rescue/WINCH_RESCUE.pdf page 1 | Tie both bags, the |
+|  |  | docs/next_version/winch_rescue/WINCH_RESCUE.pdf page 2 | Never press the bags forward. |
+|  |  | testkit/tools/enter_words.js:223 | Cart, winch and sand bags: 3 kg together. |
+| `wi_anc` | Question: Is the stick 2 cm thick, 20 cm deep, and did it stand upright before the pull? | docs/next_version/winch_rescue/WINCH_RESCUE.pdf page 2 | a stick 2 cm thick, 20 cm deep. |
+|  |  | docs/next_version/winch_rescue/WINCH_RESCUE.pdf page 1 | hammers |
+| `wi_ancy` | Answer: Stop this try, measure how far it slipped | docs/next_version/winch_rescue/WINCH_RESCUE.pdf page 2 | the anchor moves or plastic turns white |
+|  |  | docs/next_version/winch_rescue/WINCH_RESCUE.pdf page 1 | in, or a second stick behind it |
+|  |  | docs/next_version/winch_rescue/WINCH_RESCUE.pdf page 2 | the anchor slipped less than 10 cm |
+| `wi_ancn` | Answer: Set it again in fresh sand | docs/next_version/winch_rescue/WINCH_RESCUE.pdf page 1 | presses the stick in until it stands, then |
+|  |  | docs/next_version/winch_rescue/WINCH_RESCUE.pdf page 1 | hands off, 1 m away, checks: upright? |
+|  |  | docs/next_version/winch_rescue/WINCH_RESCUE.pdf page 2 | a stick 2 cm thick, 20 cm deep. |
+| `wi_col` | Question: Line loose. One finger lightly on the orange collar: does the drum come along when you crank? | docs/next_version/winch_rescue/WINCH_RESCUE.pdf page 2 | Crank slowly: down at the front, up at the back. |
+|  |  | docs/next_version/winch_rescue/WINCH_RESCUE.pdf page 2 | The finger on the orange collar only until it takes |
+| `wi_coly` | Answer: Right. But finger off before the line is tight | docs/next_version/winch_rescue/WINCH_RESCUE.pdf page 2 | the drum along, while the line is still LOOSE. Line tight: no finger near it. |
+| `wi_coln` | Answer: The collar sticks. Clean it | docs/next_version/winch_rescue/HANDS.md:41 | must run down by its own weight. Else turn it to and fro with some candle wax |
+|  |  | docs/next_version/winch_rescue/HANDS.md:15 | the crank jumps, the drum stands |
+| `wi_free` | Answer: Turn the crank a bit backward. Then the drum is free | docs/next_version/winch_rescue/WINCH_RESCUE.pdf page 1 | turns the crank backward: the drum is free |
+|  |  | docs/next_version/winch_rescue/HANDS.md:44 | hold the shaft upright, collar and drum must slide by themselves. |
+|  |  | docs/next_version/winch_rescue/HANDS.md:40 | it must turn **by itself**. Else sand the shaft |
+| `wi_low` | Answer: Keep it out of the sand while it is loose | docs/next_version/winch_rescue/WINCH_RESCUE.pdf page 1 | keeps the line out of the sand, brushes it, lets |
+|  |  | docs/next_version/winch_rescue/WINCH_RESCUE.pdf page 1 | lays the lid |
+|  |  | docs/next_version/winch_rescue/WINCH_RESCUE.pdf page 1 | cloth over |
+| `wi_0` | Answer: Then your hand pushes the cart. Practise this | docs/next_version/winch_rescue/WINCH_RESCUE.pdf page 2 | Pull 0: the cart must stay, else your hand pushes it. |
+|  |  | docs/next_version/winch_rescue/WINCH_RESCUE.pdf page 2 | (Pull 0: 2.5 kg.) |
+|  |  | docs/next_version/winch_rescue/WINCH_RESCUE.pdf page 1 | straight down |
+| `wi_mark` | Answer: Stop. Too little line on the drum | docs/next_version/winch_rescue/WINCH_RESCUE.pdf page 2 | from its knot: the mark never leaves the drum. |
+|  |  | docs/next_version/winch_rescue/HANDS.md:25 | The drum has one sharp place: the 2 mm hole where the line goes in. |
+|  |  | docs/next_version/winch_rescue/WINCH_RESCUE.pdf page 2 | Anchor 1.5 m in front |
+| `wi_scr` | Answer: Tighten the one screw, not hard | docs/next_version/winch_rescue/HANDS.md:21 | it only keeps the crank from sliding off. |
+|  |  | docs/next_version/winch_rescue/HANDS.md:21 | Tighten, not harder than two fingers on a short key. |
+|  |  | docs/next_version/winch_rescue/WINCH_RESCUE.pdf page 2 | Short crank on, 1 screw. |
+| `wi_wh` | Answer: Stop. That part is finished | docs/next_version/winch_rescue/WINCH_RESCUE.pdf page 2 | plastic turns white. |
+|  |  | docs/next_version/winch_rescue/HANDS.md:50 | **Take the crank off when you carry the winch,** |
+|  |  | docs/next_version/winch_rescue/HANDS.md:14 | a gap opens at the front wall |
+|  |  | docs/next_version/winch_rescue/HANDS.md:12 | flat place, knocking when it rolls |
+| `wi_out` | Answer: Write it down. It counts | docs/next_version/winch_rescue/WINCH_RESCUE.pdf page 2 | Pull, wheels free |
+|  |  | docs/next_version/winch_rescue/WINCH_RESCUE.pdf page 2 | when it comes out (40 cm) in 4 of 5 tries and the anchor slipped less than 10 cm |
+| `ss_two` | Answer: First morning the cart, second the scoop and the winch | docs/next_version/test_days/SAND_DAY_PLAN.md:7 | \| **Morning 1** \| Only the cart: locked, free, turned, half speed. 5 rounds, **20 pulls** \| |
+|  |  | docs/next_version/test_days/SAND_DAY_PLAN.md:8 | 5 rounds, **10 pulls**. Then the winch, 5 tries |
+|  |  | docs/next_version/which_ground/SAND_DAY.pdf page 5 | Another morning has other sand |
+|  |  | docs/next_version/test_days/SAND_DAY_PLAN.md:8 | One of them not printed? Do the other |
+| `ss_half` | Answer: Half speed: 11 to 1 o'clock while the cart comes 10 cm | docs/next_version/which_ground/SAND_DAY.pdf page 1 | Count to ten: pull 10 cm, the helper brings the sticks only from 11 to 1 o'clock, evenly |
+|  |  | docs/next_version/which_ground/SAND_DAY.pdf page 1 | the highest up to 4 cm and the highest up to |
+|  |  | docs/next_version/test_days/SAND_DAY_PLAN.md:43 | **Half speed is its own kind:** |
+| `ss_brk` | Answer: Stop the scoop rounds. Go on with the winch | docs/next_version/test_days/SAND_DAY_PLAN.md:49 | **Scoop broken? Stop the rounds, go on with the winch.** |
+|  |  | docs/next_version/test_days/SAND_DAY_PLAN.md:48 | Fewer than 5 full rounds: no answer. |

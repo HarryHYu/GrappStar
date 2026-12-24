@@ -11,7 +11,7 @@ good = lambda p: p["end"] in ("out", "limit")
 
 def model(pulls, invented, soil, pair=None, stopped=()):
     here = [p for p in pulls if p["soil"] == soil]
-    if e := early(here, soil in stopped):                    # before 12 whole rounds: how many pulls, and nothing that shows a tendency
+    if e := early(here, soil in stopped):                    # before 12 rounds, 8 of them whole: how many pulls, and nothing that shows a tendency
         n = {x: sum(p["piece"] == x and good(p) for p in here) for x in ALL}; k = ", ".join(f"{x} {v}" for x, v in n.items() if v)
         return dict(invented=invented, soil=soil, early=True, pair=list(pair or PAIRS[ASK_FIRST[0]]), rows=[], ratio=None, rounds=0, line=e, sentences=[f"In {soil}, pulled level: {e}", f"Pulls kept: {k or 'none'}."])
     order = [PAIRS[i] for i in ASK_FIRST]

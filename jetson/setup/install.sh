@@ -63,7 +63,10 @@ ok "code folder: $JETSON_DIR"
 # ---------------------------------------------------------------------------
 if [ "$DO_APT" -eq 1 ]; then
     step "Installing system packages with apt (snap is broken on JetPack 6.2, so apt only)"
+    # the power went off, or somebody switched off, in the middle of an installation: finish that one first
+    sudo dpkg --configure -a || warn "an older installation could not be finished"
     sudo apt-get update
+    sudo apt-get install -y -f || warn "apt could not repair an older installation"
     # numpy from apt is 1.21.x: below 2, which is what we want.
     sudo apt-get install -y python3-pip python3-numpy python3-serial python3-pytest v4l-utils network-manager
     # the window on the Jetson's own screen (python3 -m grappstar desk)

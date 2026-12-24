@@ -17,6 +17,9 @@ def ratio_range(rounds, level=LEVEL):
 def answer(thick, middle):
     """(low, high) against the thick stick, (low, high) against the middle stick -> yes, no, between, not decided"""
     less, more = thick[1] < 1, middle[0] > 1; return "between" if less and more else "yes" if more else "no" if less else "not decided"
+def nearness(thick, middle):
+    """how near an undecided step 1 came: (ratio, low, high) against both sticks -> 0 not at all, 1 the range just touches 1. The better one of "less than thick" and "more than middle" """
+    way = lambda r, sign: sign * math.log(r[0]) / (math.log(r[2] / r[1]) / 2); return max(0., way(thick, -1), way(middle, 1))
 def play(screw, sd, level=LEVEL, tries=100000, seed=7, thick=THICK, second=True):
     """shares of 100 gardens: yes, no, between, not decided, and how many needed step 2"""
     r = np.random.default_rng(seed); x = r.standard_normal((tries, N2, 3)) * sd + np.log([thick, screw, 1.]); D = x[:, :, 1:2] - x[:, :, [0, 2]]

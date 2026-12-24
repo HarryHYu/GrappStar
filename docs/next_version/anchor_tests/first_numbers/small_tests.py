@@ -12,8 +12,8 @@ RULES = dict(
     set_short=(SET, "2 of 3 hold 2.5 kg: passed, print the slide. That is the mark for a 3 kg rover."), set_push=(SET, "0.6 kg for a 2 kg rover, 0.9 kg for 3 kg, 1.5 kg for 5 kg"), set_five=(SET, "A 5 kg rover would need 4 kg, and only the short point may be pulled that far."),
     cup_digs=(TABLE, "The shape works in loose dry grains."), cup_weak=(TABLE, "60 to 90 g: it works, but weaker than we think."), cup_slides=(TABLE, "Tape a small screw (0.6 g) to the line end and try 5 more"), cup_still=(TABLE, "Do not print it."), cup_dead=(TABLE, "It digs too little to be worth it. The idea is dead."),
     wheel_yes=(WHEEL, "Turning wheels really help."), wheel_no=(WHEEL, "Not shown. Either it helps little, or the pulls scatter too much."), wheel_two=(WHEEL, "First rule of every rescue."), wheel_low=(WHEEL, "Turning does not help much. We were wrong"), wheel_more=(WHEELMD, "do eight more rounds on another day"), wheel_over=(WHEEL, "Nothing drawn so far is enough."),
-    drops_dead=(SCOOP, "5 or fewer: dead."), drops_ten=(SCOOP, "6: do ten more."), drops_ok=(SCOOP, "Then, if it passes: middle_scoop_PLA.3mf"), pulls_dead=(SCOOP, "Under 4.3 kg on average: dead"),
-    sand_free=(SAND, "over 1 in all 5 rounds and 2 or more in the middle one"), sand_freeno=(SAND, "Over 1 in 2 rounds or fewer = it does not help, and we were wrong."), sand_scoop=(SAND, "yes = over 1 in all 5 and 1.5 or more in the middle one"), sand_half=(SAND, "over 1 in all 5 and 1.5 or more in the middle one = the wheels must run faster than the line comes in."), sand_turn=(SAND, "Between 2.1 and 2.9 it is too close to call."),
+    drops_dead=(SCOOP, "5 or fewer: dead."), drops_ten=(SCOOP, "6 or 7: ten more drops, and 15 of all 20 must be a yes. Fewer: dead."), drops_eight=(SCOOP, "8 or more: passed."), drops_ok=(SCOOP, "Then, if it passes: middle_scoop_PLA.3mf"), pulls_dead=(SCOOP, "Under 4.3 kg on average: dead"),
+    sand_free=(SAND, "over 1 in all 5 rounds and 1.5 or more in the middle one"), sand_freeno=(SAND, "Over 1 in 2 rounds or fewer = it does not help, and we were wrong."), sand_scoop=(SAND, "yes = over 1 in all 5 and 1.5 or more in the middle one"), sand_half=(SAND, "over 1 in all 5 and 1.5 or more in the middle one = the wheels must run faster than the line comes in."), sand_turn=(SAND, "Between 2.1 and 2.9 it is too close to call."),
     winch=(WINCH, "It works when it comes out (40 cm) in 4 of 5 tries and the anchor slipped less than 10 cm."))
 class Bad(Exception): pass
 def one(name, sentence, *rules, notes=()): return dict(test=name, sentence=sentence, rules=[f"{os.path.basename(RULES[r][0])}: \"{RULES[r][1]}\"" for r in rules], notes=list(notes))
@@ -90,8 +90,10 @@ def drops(rows):
     k, n = sum(r["yes"] for r in rows[:10]), len(rows[:10]); name = "The scoop dropped from 1 m"
     if n < 10: return one(name, f"{n} of 10 drops are done: go on to ten.", "drops_dead")
     if k <= 5: return one(name, f"The nose came down first in only {k} of 10: this scoop is dead, do not print the big one.", "drops_dead")
-    if k == 6: return one(name, "6 of 10: do ten more drops." if len(rows) < 20 else f"6 of the first ten and {sum(r['yes'] for r in rows[10:20])} of the second: the sheet does not say how many of the second ten are needed. Send both numbers to the chat.", "drops_ten")
-    return one(name, f"The nose came down first in {k} of 10: passed, print the big scoop for the pulls.", "drops_ok", "drops_dead")
+    if k <= 7:
+        if len(rows) < 20: return one(name, f"{k} of 10: " + ("do ten more drops, 15 of all 20 must be a yes." if len(rows) == 10 else f"go on, {len(rows) - 10} of the ten more drops are done."), "drops_ten")
+        a = sum(r["yes"] for r in rows[:20]); return one(name, f"The nose came down first in {a} of 20: " + ("passed, print the big scoop for the pulls." if a >= 15 else "15 were needed, this scoop is dead, do not print the big one."), "drops_ten", *(["drops_ok"] if a >= 15 else []))
+    return one(name, f"The nose came down first in {k} of 10: passed, print the big scoop for the pulls.", "drops_eight", "drops_ok")
 def scoop_pulls(rows):
     v = [r["late"] for r in rows]; name = "The big scoop pulled in dry sand"
     if len(v) < 5: return one(name, f"{len(v)} of 5 pulls are done: go on to five.", "pulls_dead")
@@ -121,10 +123,10 @@ def sand(fn, wheel_cm="printed"):
     try: rows = W.read(fn)
     except ValueError as e: raise Bad(f"The sand table: {e}")
     o = []
-    for a, b, name, need in (("cart locked", "cart free", "Sand day: free wheels", 2), ("one scoop", "cart free", "Sand day: the scoop against the cart with free wheels", 1.5), ("one scoop", "cart locked", "Sand day: the scoop against the cart with locked wheels", 1.5)):
-        v, lost = W.ratio(rows, a, b); w = sum(x > 1 for x in v); m = st.median(v) if v else 0; notes = [f"{a} / {b}, round by round: {', '.join(f'{x:.1f}' for x in v)}."] * bool(v) + [f"{lost} rounds ended at a limit and are not in here."] * bool(lost); R = ("sand_free", "sand_freeno") if need == 2 else ("sand_scoop",)
+    for a, b, name, need in (("cart locked", "cart free", "Sand day: free wheels", 1.5), ("one scoop", "cart free", "Sand day: the scoop against the cart with free wheels", 1.5), ("one scoop", "cart locked", "Sand day: the scoop against the cart with locked wheels", 1.5)):
+        v, lost = W.ratio(rows, a, b); w = sum(x > 1 for x in v); m = st.median(v) if v else 0; notes = [f"{a} / {b}, round by round: {', '.join(f'{x:.1f}' for x in v)}."] * bool(v) + [f"{lost} rounds ended at a limit and are not in here."] * bool(lost); wheels = a == "cart locked"; R = ("sand_free", "sand_freeno") if wheels else ("sand_scoop",)
         if not v and not lost: continue
-        s = f"Only {len(v)} usable rounds of 5: no answer yet." if len(v) < 5 else ("Wheels that turn help as much as an anchor twice as strong: \"let the wheels turn\" becomes the first rule of every rescue." if need == 2 else f"Yes: the scoop holds clearly more than this cart needs.") if w == len(v) and m >= need else ("Free wheels do not help, and we were wrong." if need == 2 else "No: the scoop does not hold more than this cart needs.") if w <= 2 else "In between: a little better, not enough to rely on."
+        s = f"Only {len(v)} usable rounds of 5: no answer yet." if len(v) < 5 else (f"Wheels that turn help as much as an anchor {'twice as strong' if m >= 2 else 'half as strong again'}: \"let the wheels turn\" becomes the first rule of every rescue." if wheels else f"Yes: the scoop holds clearly more than this cart needs.") if w == len(v) and m >= need else ("Free wheels do not help, and we were wrong." if wheels else "No: the scoop does not hold more than this cart needs.") if w <= 2 else "In between: a little better, not enough to rely on."
         o.append(one(name, s, *R, notes=notes))
     t = [p["kg"] for p in rows if p["piece"] == "cart turned"]
     if t: m = st.median(t); o.append(one("Sand day: wheels turned by a helper", f"Only {len(t)} of 5 pulls: no answer yet." if len(t) < 5 else f"Middle {m:.1f} kg, between 2.1 and 2.9: too close to call." if 2.1 <= m <= 2.9 else f"Middle {m:.1f} kg, under 2.5: the door to a machine for a 3 kg rover stays open." if m < 2.5 else f"Middle {m:.1f} kg, over 2.5: that door is closed.", "sand_turn", notes=["The helper's own push is added."]))

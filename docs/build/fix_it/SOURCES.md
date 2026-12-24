@@ -2,7 +2,7 @@
 
 Made by `build.py`: it looks for the quoted words in the paper and stops when they are gone. Line = line of the text file, page = page of the sheet.
 
-1046 pages: 43 choices, 353 questions, 89 red pages, 561 answers. 302 fault buttons.
+1048 pages: 43 choices, 354 questions, 89 red pages, 562 answers. 302 fault buttons.
 
 All numbers in these papers are CALCULATED or taken from data sheets unless the paper says measured. Nothing here has been tried on a finished machine.
 
@@ -175,7 +175,7 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 | It starts to rain in the middle of a round (Garden pulls: what happened?) | `sp_rain` |
 | The salt cakes together (Kitchen table: what happens?) | `st_salt` |
 | The small cart tips over or stands crooked (Kitchen table: what happens?) | `st_cart` |
-| The scoop only slides on top (Kitchen table: what happens?) | `st_sc1` |
+| The scoop only slides on top (Kitchen table: what happens?) | `st_dr` |
 | The cup or the thread sticks, or runs away (Kitchen table: what happens?) | `st_th` |
 | The sand is wet (Sand day: what happens?) | `ss_w1` |
 | Locked wheels turn when we pull (Sand day: what happens?) | `ss_l1` |
@@ -1645,6 +1645,9 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 |  |  | docs/next_version/wheel_test/WHEEL_TEST_SHEET.pdf page 1 | Wiggle it down sideways until the salt reaches the middle of the screw holes. |
 |  |  | docs/next_version/wheel_test/WHEEL_TEST_SHEET.pdf page 1 | Stop at 650 g in the cup |
 |  |  | docs/next_version/wheel_test/WHEEL_TEST_SHEET.pdf page 1 | Something went wrong (thread off, wheel hits the wall)? Do the whole round again. |
+| `st_dr` | Question: Are you doing the ten drops, line A, B or C? | docs/next_version/which_way/DOES_IT_DIG_IN.md:54 | Cup and salt together weigh 50 g |
+| `st_dry` | Answer: Write N and go on. That is a result | docs/next_version/which_way/DOES_IT_DIG_IN.md:61 | In doubt: not bitten. |
+|  |  | docs/next_version/which_way/DOES_IT_DIG_IN.md:74 | Fewer: do not print it. |
 | `st_sc1` | Question: Did you start with its nose 5 mm in the salt? | docs/next_version/table_test/TABLE_TEST_SHEET.pdf page 1 | Scoops and plough: nose 5 mm in the salt, line end on the salt. |
 | `st_sc1n` | Answer: Set the nose 5 mm in | docs/next_version/table_test/TABLE_TEST_SHEET.pdf page 1 | nose 5 mm in the salt, line end on the salt |
 |  |  | docs/next_version/table_test/TABLE_TEST_SHEET.pdf page 1 | Pour salt slowly into the cup, a teaspoon each second. |
@@ -1652,7 +1655,7 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 |  |  | docs/next_version/table_test/TABLE_TEST_SHEET.pdf page 1 | If it slides on top and never digs in, write S beside the number. |
 | `st_sc2n` | Answer: Too light to bite. Give it a small screw | docs/next_version/table_test/TABLE_TEST_SHEET.pdf page 1 | Too light to bite. Tape a small screw (0.6 g) to the line end and try 5 more |
 |  |  | docs/next_version/table_test/TABLE_TEST_SHEET.pdf page 1 | write S beside the number |
-| `st_sc3` | Answer: It still slides. This is an important result | docs/next_version/table_test/TABLE_TEST_SHEET.pdf page 1 | Still slides: the big one will most likely slide in loose sand too. Do not print it. |
+| `st_sc3` | Answer: It still slides. This is an important result | docs/next_version/table_test/TABLE_TEST_SHEET.pdf page 1 | Still slides: the big one will most likely slide in loose sand too. The ten drops decide, not this line. |
 |  |  | docs/next_version/table_test/TABLE_TEST.md:52 | Sum A says that in most kinds of loose salt it slides on top. |
 | `st_th` | Answer: Test the thread once | docs/next_version/table_test/TABLE_TEST_SHEET.pdf page 1 | 50 g in one. Fill the other until it sinks. |
 |  |  | docs/next_version/table_test/TABLE_TEST_SHEET.pdf page 1 | If it is over 110 g, take a smoother thread. |

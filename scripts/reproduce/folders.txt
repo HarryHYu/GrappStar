@@ -45,3 +45,16 @@
 /testkit/
 /render/motion/
 /base/pack/coupons/COUPON_TEST.pdf
+/kedge/pub33/index.html
+/kedge/pub33/parts.json
+/kedge/pub34/index.html
+/kedge/pub34/parts.json
+/kedge/pub35/index.html
+/kedge/pub35/parts.json
+/kedge/pub36/index.html
+/kedge/pub36/parts.json
+/kedge/pub37/index.html
+/kedge/pub37/parts.json
+/kedge/pub38/index.html
+/kedge/pub38/parts.json
+/kedge/viewer.html

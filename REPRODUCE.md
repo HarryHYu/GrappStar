@@ -44,7 +44,9 @@ It installs its packages into `.reproduce/`, not into your computer. It works on
 
 ## What came out on 24 December 2026
 
-The last run had 236 jobs. 75 calculations gave the saved numbers, 28 have nothing saved to compare with, 1 gave another number (one landing on a 12 degree slope, see below), 3 could not run (two need a slicer, one needs OpenCV). 125 tests passed and 4 failed. Two of these needed files that the short copy did not have, one asked for a sum to be run again after a drawing file had changed (same numbers), and one compared a page of ours with an older table. All four are repaired and pass one by one.
+**In a fresh copy from GitHub:** 236 jobs. 75 calculations gave the saved numbers, 28 have nothing saved to compare with, 1 gave another number (one landing on a 12 degree slope, see below), 3 could not run (two need a slicer, one needs OpenCV). 125 tests passed and 4 failed. Two of these needed files that the short copy did not have, one asked for a sum to be run again after a drawing file had changed (same numbers), and one compared a page of ours with an older table. All four are repaired and pass one by one.
+
+**In the full project, on a second machine:** 234 jobs. 77 calculations gave the saved numbers, 28 have nothing saved to compare with, 1 gave another number (the landing in the table below), 1 could not run. 127 tests, 7 of them failed at the first go: two were too slow beside the other jobs, two missed a new page that was not yet stored in git, one needed a package that is not on the list, and two saw a print file while a calculation was writing it. The causes are repaired. All seven pass when run again; the whole check was not run a second time.
 
 In the long report, the short report and the papers the pieces of text that hang on a sum were built again out of new results. In the first run some did not come out the same. The reports are corrected since then, and in the last run all 102 pieces agreed:
 

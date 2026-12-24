@@ -1,0 +1,27 @@
+DOOR (is a machine for a 3 kg rover possible?). Only the TURNED pulls enter its rule. Of 100 mornings, all truths we hold possible: right / wrong / too close
+   1 turned pulls: scatter 24 %:  80 /   3 /  17    scatter 35 %:  79 /   5 /  16
+   2 turned pulls: scatter 24 %:  81 /   2 /  17    scatter 35 %:  80 /   3 /  17
+   3 turned pulls: scatter 24 %:  81 /   2 /  17    scatter 35 %:  80 /   3 /  17
+   4 turned pulls: scatter 24 %:  81 /   1 /  17    scatter 35 %:  81 /   2 /  17
+   5 turned pulls: scatter 24 %:  81 /   1 /  17    scatter 35 %:  81 /   2 /  17
+   6 turned pulls: scatter 24 %:  82 /   1 /  17    scatter 35 %:  81 /   2 /  17
+   7 turned pulls: scatter 24 %:  81 /   1 /  18    scatter 35 %:  81 /   2 /  18
+   8 turned pulls: scatter 24 %:  82 /   1 /  17    scatter 35 %:  81 /   1 /  17
+   the same, says possible / too close / none, for one truth: 1.0 kg, 1.7 kg, 2.5 kg, 3.0 kg, 4.0 kg
+   3 turned pulls: 100/  0/  0    80/ 20/  0     8/ 67/ 25     0/ 31/ 69     0/  1/ 99
+   4 turned pulls: 100/  0/  0    81/ 19/  0     6/ 71/ 23     0/ 28/ 71     0/  0/100
+   5 turned pulls: 100/  0/  0    82/ 18/  0     6/ 72/ 22     0/ 29/ 71     0/  0/100
+   6 turned pulls: 100/  0/  0    82/ 18/  0     5/ 74/ 22     0/ 27/ 73     0/  0/100
+   one turned pull in seven reads 1.6 times too high: 2 pulls 80 / 3 / 17   3 pulls 80 / 2 / 17   4 pulls 80 / 2 / 18   5 pulls 80 / 2 / 18   6 pulls 81 / 2 / 17
+
+PAIRS. Of 100 mornings: yes missed although our guess is true / wrong yes. Scatter of one pull 30 %
+   locked / free   4 rounds:  39 / 1.6   5 rounds:  45 / 0.7   6 rounds:  22 / 1.3
+   locked / turned 4 rounds:   2 / 1.6   5 rounds:   3 / 0.7   6 rounds:   0 / 1.3
+   free / turned   4 rounds:  51 / 1.6   5 rounds:  58 / 0.7   6 rounds:  36 / 1.3
+   who looks after round 4, 5 and 6 and stops at the first yes: wrong yes 2.4
+
+WHAT EACH KIND OF PULL ADDS
+   turned: the door. Pull 4, 5 and 6 add 0.3, 0.1 and 0.3 right answers of 100
+   locked: nothing to the door, half of the pair locked / free
+   free: nothing to the door, the other half of that pair
+   six turned pulls without any scatter: 82 / 1 / 17: what is left is the helper's push

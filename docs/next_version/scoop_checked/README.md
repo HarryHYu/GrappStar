@@ -8,9 +8,9 @@
 2. **Whether it digs in at all is the open question.** It slides on top in 5 or 18 of 100 dry sands by the old sums, and in **47** by the blind one. How sharp the nose is decides.
 3. **In damp sand and in a dug bed do not count on it.** The blind sum: it never digs in. One old sum says so for about half of the cases, the other says it holds 20 N.
 4. **If the hold is 30 % less, about half of the 32 survive: 17 of 100.** "No machine" goes from 58 to 73.
-5. **The planned test pulls the wrong scoop.** It pulls the 140 g one, but the 104 g one is meant to be thrown. By the blind sum the big one slides in 10 of 100 sands, the light one in 47. Then a good result with the big one would be true for the light one in only 63 of 100 cases.
+5. **What the test on morning 2 can say.** It pulls the 140 g scoop. A yes counts for this scoop laid out by hand. It says little about the lighter one (104 g) that would be thrown: right in about 63 of 100 by one sum. By the blind sum the big one slides in 10 of 100 sands, the light one in 47.
 
-**So: on morning 2 pull the 104 g scoop itself.** It is also the smaller print (3.6 h, 90 g, instead of 4.4 h, 119 g). Pass mark 2.5 kg, stop at 4 kg. Then "yes" is right in about 99 of 100 cases, whichever of the three sums is true. This is a proposal, the sheet is not changed.
+**Decided on 24 December: morning 2 keeps the 140 g scoop,** because the first use is [laid out by hand before the crossing](../use_the_scoop/USE_THE_SCOOP.md), where weight costs nothing. **The 104 g one is the next test, only if morning 2 says yes.** Then: 3.6 h, 90 g of plastic, pass mark 2.5 kg, stop at 4 kg. With that test a "yes" for throwing is right in about 99 of 100 cases, whichever of the three sums is true.
 
 ## The three sums
 
@@ -46,7 +46,7 @@ So up to 10 degrees nothing is lost, at 20 degrees 10 to 30 %. A line 12 cm abov
 - **Its first run was useless:** no step found a balance. Its author mended the way it solves, not the physics. Both outputs are kept in `blind/`.
 - By hand, with the depth the program found: 34 N against its 39.
 
-**What this means for the print:** file not only the two edges, but also **the front end of the thick middle rib.** No sheet says that yet. That is calculated by one sum only.
+**What this means for the print:** file not only the two edges, but also **the front end of the thick middle rib.** Calculated by one sum only.
 
 ## How much of the 32 is left?
 
@@ -86,7 +86,9 @@ Sources of the measured ones: [anchors_table.csv](../../report/paper/anchors_tab
 
 ## What would settle it
 
-Five pulls of the 104 g scoop in dry sand, on morning 2. **Slides on top in 2 or more of 5: the blind sum is nearer. Never: the old ones.** The middle pull under 2.1 kg: the 30 % less has come true.
+**The 140 g scoop first,** laid by hand, morning 2. All three sums expect it to dig in, in 90 to 100 of 100 sands. **Slides on top in 2 or more of 5:** then all three are too kind, and the light one is dead too. The middle pull under 3.9 kg: the 30 % less has come true.
+
+**Then the 104 g one,** five pulls. Slides in 2 or more of 5: the blind sum is nearer. Never: the old ones.
 
 **Weak points of this check:** the words for the hardness of the ground can be read in two ways. Read the other way, the blind scoop hardly ever digs in (48 of 60 slide). And all three sums use the same published hardness of other people's soils.
 

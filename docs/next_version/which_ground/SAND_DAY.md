@@ -24,7 +24,7 @@ Two versions. **Do the short one, on two mornings. The long one is for another d
 
 > **Corrected on 24 December, before any pull.** The first version said that the cart needs 3.1 / 4.1 / 6.6 kg (wheels of 5 / 10 / 15 cm). **Withdrawn:** it rested on one car pulled out with a jerk. A laboratory dragged one locked wheel through dry sand and needed 0.84 to 0.97 times its weight [measured, paper](https://link.springer.com/article/10.1186/s40648-020-00183-0). So a cart with locked wheels needs more than I said, and it must be dragged further than 5 cm.
 
-**Print one piece:** `../one_scoop/middle_scoop_PLA.3mf`, 4.4 hours, **119 g**, about 140 g with coins. File both front edges thin from the lower side. Tape on 10 g of coins near the nose and 5 g on each side of the line end. **Does Bambu Studio say about 71 g? Then it is the old file. Do not print it:** its arm breaks when the cord pulls from the side (calculated by its team). The strong one is the file in that folder now. The `quick_scoop` (27 g) is only for the drop test, not for this.
+**Print one piece:** `../one_scoop/middle_scoop_PLA.3mf`, 4.4 hours, **119 g**, about 140 g with coins. File both front edges thin from the lower side, and the front end of the thick middle rib too (by one sum only, that decides whether it digs in). Tape on 10 g of coins near the nose and 5 g on each side of the line end. **Does Bambu Studio say about 71 g? Then it is the old file. Do not print it:** its arm breaks when the cord pulls from the side (calculated by its team). The strong one is the file in that folder now. The `quick_scoop` (27 g) is only for the drop test, not for this.
 
 **The cart comes from the house:**
 
@@ -101,6 +101,8 @@ Two versions. **Do the short one, on two mornings. The long one is for another d
 **Free is not the same as driven.** A rover turns its wheels with motors. That should help more than free wheels if they turn slowly, and it can dig the rover deeper if they spin. That is why the wheels are also turned by hand here, but only for the first 4 cm.
 
 **Time, guessed again on 24 December:** morning 1: 45 minutes to look for glass, check the scale and practise, 7 for each of 20 pulls, 10 for a break, 20 to tidy up: about 3 and a half hours. The first version said 50 minutes for 15 pulls. That forgot the digging: about 60 to 90 litres of sand are loosened for every pull.
+
+**What a good scoop on morning 2 means.** A yes counts for this scoop laid out by hand. It says little about the lighter one (104 g) that would be thrown: right in about 63 of 100 by one sum. So the 104 g scoop is the next test, and only if morning 2 says yes. Why: [scoop_checked](../scoop_checked/README.md).
 
 **What is lost against the long version:** you learn nothing about firm sand beside the trap, nothing about lighter or heavier carts, and you have no second anchor to compare with.
 

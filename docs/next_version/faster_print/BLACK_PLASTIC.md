@@ -18,7 +18,7 @@
 
 **The dart's older black files (round 10) hold no settings at all**, only shapes. Round 11 has three ready files with all settings inside: print only those. The same goes for the launcher's black fit test (1b). Opened as they are, they print with whatever was set last. Set in the ready files: tree supports from the build plate only, "Don't support bridges" on, 8 mm brim on frame and leg. That rule is fine: the longest bridge in the round 10 parts is 13 mm, the maker gives about 40 mm.
 
-**On one page to tick:** [BLACK_CARD.pdf](black/BLACK_CARD.pdf), top half: dry and keep the roll. Bottom half: the pulls before the first shot of the black dart.
+**On one page to tick:** [BLACK_CARD.pdf](black/BLACK_CARD.pdf), top half: dry and keep the roll. Bottom half: the pulls before the first shot of the black dart. **When to begin, why no oven, and what happens to an undried print:** [BLACK_DRYING.pdf](black/BLACK_DRYING.pdf). Read it two evenings before.
 
 ## 2. Get ready
 

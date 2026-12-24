@@ -31,7 +31,7 @@ States: *idea* = text and sums. *Drawn* = the shape exists. *Printable* = a prin
 | What makes stick and screw hold more surely, with nothing new? | [FREE_TRICKS](anchor_tests/FREE_TRICKS.md) | calculated, pair factors from others | after round 12: two on one cord, 25 cm apart |
 | Must the cord between two sticks be tight? Do two scoops help? | [SLACK](anchor_tests/SLACK.md) | calculated from guessed curves | tie after hammering, finger test |
 | Do two sticks really hold more than one? | [ONE_OR_TWO](anchor_tests/ONE_OR_TWO.md), [half a page to print](anchor_tests/ONE_OR_TWO.pdf) | ready | rounds 71 to 77, only after round 12 |
-| How do I see on the evening what came out? | [EVENING_CHART](anchor_tests/EVENING_CHART.pdf), a page for a pencil | ready | fill in after each garden morning (folder `2_AFTER_THE_DRILL_TEST`) |
+| How do I see on the evening what came out? | [EVENING_CHART](anchor_tests/EVENING_CHART.pdf), a page for a pencil | ready | fill in after 12 whole rounds, not after day one (folder `2_AFTER_THE_DRILL_TEST`) |
 | Which holes are left in our proofs? | [PROOF_HOLES](proof_holes/PROOF_HOLES.md) | list | nothing |
 | How does the whole garden day run, minute by minute? | [GARDEN_DAY](test_days/GARDEN_DAY.md) | ready | read it the evening before, both (folder `2_AFTER_THE_DRILL_TEST`) |
 | The garden has to wait. What can I test in a planter on the terrace? | [BUCKET_DAY](test_days/BUCKET_DAY.md), the sums: [bucket](test_days/bucket/README.md) | ready, nobody has done it | only if the garden has to wait. It does not replace a garden morning |
@@ -39,6 +39,7 @@ States: *idea* = text and sums. *Drawn* = the shape exists. *Printable* = a prin
 | What do I do with my hands in the first round? | [STRIP](anchor_tests/strip/STRIP.pdf), 12 pictures on one page | ready | take it into the garden with GARDEN_DAY |
 | Which drill end bites better? | [DRILL_ENDS_TEST](drill_bite/plate/DRILL_ENDS_TEST.md) | printable, 1.9 h | only after HALF or NO (folder `2_AFTER_THE_DRILL_TEST`) |
 | What does the drill test decide? | [THREE_DOORS](../report/after_the_drill_test/THREE_DOORS.pdf) and one of three plans | ready | **read after the drill test** (folder `2_AFTER_THE_DRILL_TEST`) |
+| Only one garden morning, only the drill, or nothing tested: what can I say then? | [LESS](../report/after_the_drill_test/LESS.pdf), two pages | ready | only if it comes to that, before you write or film |
 
 ## Then: the next anchor
 
@@ -68,6 +69,7 @@ States: *idea* = text and sums. *Drawn* = the shape exists. *Printable* = a prin
 | Will the pull with turned wheels give the right answer? | [TURNED_DECIDES](which_ground/TURNED_DECIDES.md) | played 20,000 times, guesses | half way for the helper's push, decided |
 | Smaller scoops, scoops that may land? | [SMALLEST](one_scoop/SMALLEST.md), [NOSE](one_scoop/NOSE.md) | printable | nothing yet |
 | Does the scoop dig in, grain by grain? | [SCOOP_GRAINS](scoop_grains/SCOOP_GRAINS.md) | sum failed its check, stopped before our scoop | nothing: the pull on sand morning 2 decides |
+| Was the grain sum wrong because of our own program? | [SECOND_PROGRAM](scoop_grains/SECOND_PROGRAM.md) | no: a second program misses by the same 46 %. Round balls with one friction number are the reason | nothing |
 | My small rover may get stuck. What should I do? | [DECIDE](which_way/DECIDE.md), one page with seven questions: [PDF](which_way/DECIDE.pdf) | ready, calculated and guessed | read it once. It says which test would change which answer |
 | How is the scoop used without any launcher? | [USE_THE_SCOOP](use_the_scoop/USE_THE_SCOOP.md), one page and a form | ready, calculated | nothing yet. Read it after the second sand morning |
 | Does a second, blind program agree on the scoop? | [SCOOP_IN_WORDS](scoop_checked/SCOOP_IN_WORDS.md), result in its [README](scoop_checked/README.md) | sums | nothing. Answer: about 30 N when it digs in, but it may only slide on top |

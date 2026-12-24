@@ -17,7 +17,7 @@ Engineering report. A design study of a small rover recovery system, before fiel
 | Question | The sums say | What speaks against it |
 |---|---|---|
 | How far does it fly? | 1.7, 3.5 and 4.8 m with 1, 2 and 3 springs | the springs were never weighed |
-| Does it turn upright? | on smooth ground, level or sloping by up to 15 degrees, in soil that lets the drills in: after 1409 of 1410 simulated landings | in the same simulation only 45 of 60 on bumps of 20 mm and 42 of 90 in furrows |
+| Does it turn upright? | on smooth ground, level or sloping by up to 15 degrees, in soil that lets the drills in: after 1409 or 1410 of 1410 simulated landings (one landing on a slope hangs on the last digits) | in the same simulation only 45 of 60 on bumps of 20 mm and 42 of 90 in furrows |
 | Do the drills get in? | In settled, moist garden soil the black dart gets past 2 cm in roughly 10 to 30 of 100 places by three sums, in lawns in 4 to 11, in dry ground hardly ever, and all the way in in 0 or 1. Nothing is tested. | nobody has tried one drill yet |
 | How hard in settled, moist garden soil? | **2 or 10 N** (newtons; 10 N is about the weight of a litre of water) at the depth the drills reach, by two sums (two separate calculations) [S52] | about 38 N, 20 to 60 N is likely, only if something presses them in all the way |
 | How hard in dry sand? | about 6 N, 3 to 14 N is likely, calculated, only if the drills get in | a plough of the same mass was **measured** at 75 N by others |
@@ -94,7 +94,7 @@ It shows that weight alone does not make an anchor, and that a stake set by hand
 
 **As drawn, one frame takes the force.** The line is tied round a post in the tail that is part of one single print, the frame, made of nylon with carbon fibre. The covers, the nose and the trays carry nothing. Five equal screws hold the dart together.
 
-**The arms rake back like a tent peg.** They swing down by 50 degrees, and the tips point back toward the rover. When the line pulls, the soil should press the arms further open, until each arm meets a hard stop in the frame. At 75 N each stop would take about 197 N. The arm motor should carry nothing then. This works only when the arms are all the way down. If the drills stop early in hard ground, a pull of about 10 N could already be too much for the small motor.
+**The arms rake back like a tent peg.** They swing down by 50 degrees, and the tips point back toward the rover. When the line pulls, the soil should press the arms further open, until each arm meets a hard stop in the frame. At 75 N each stop would take about 197 to 199 N. The arm motor should carry nothing then. This works only when the arms are all the way down. If the drills stop early in hard ground, a pull of about 10 N could already be too much for the small motor.
 
 **The drills are printed screws** with a motor inside, 16 mm wide, with a sharp point. They are drawn to reach 46.5 mm deep. In round 11 they are 4 mm longer and reach about 50 mm.
 
@@ -238,8 +238,8 @@ One program runs in the launcher, one in the dart, one on a small computer on th
 |---|---|
 | Launcher program 3.0.8, logic checks | 616 of 616 |
 | The same against a second model of the machine, with sticking contacts, power cuts and swapped wires | no shot nobody ordered in 2,440 draws, before the repair 112 in 610 |
-| Dart program 4.8 | 416 of 416 |
-| Rover program | 579 of 579 fast tests, 29 of 29 slow ones |
+| Dart program 4.8 | more than 400 checks, all pass |
+| Rover program | more than 700 tests, all pass |
 | Whole missions with all three (launcher 3.0.8, dart 4.7) | 23 of 23 |
 
 The same tool wrote programs and tests. When the program was told the wrong number of springs, 2 of 300 simulated launchers let go during the draw. So nobody may stand in front, whatever the program says. **No present version has ever run on a real board, and no motor has been moved by one.** The picture program was tried on real recordings of another robot, and mostly warned too late or never (section 1).
@@ -379,7 +379,7 @@ The full rules are in `docs/safety`: hazard analysis, risk form and one page car
 
 **Time to drill in.** The drill is 61 mm long in the soil, one turn is 12 mm, so 5.1 turns. At 7.4 V the free motor makes about 60 turns a minute: 5.1 s if every turn bites and nothing slows it. We write 9 to 15 s. That means that only 34 to 57 % of each turn counts. **This share is a guess,** no test stands behind it.
 
-**Force on an arm stop.** At 75 N each arm carries a moment of 2.89 N m. The finger sits 14.7 mm from the axle: 2.89 / 0.0147 = 197 N.
+**Force on an arm stop.** At 75 N each arm carries a moment of 2.89 N m. The finger sits 14.7 mm from the axle: 2.89 / 0.0147 = 197 to 199 N.
 
 **Pull for each ampere.** The winch motor is taken as 6 N m and 12 A when held, 1.5 A when free. Both are guesses for a wiper motor of this size. With gears, friction and a full drum this gives 16.6 N for each ampere above 1.5 A, 50 N at 4.5 A. A luggage scale must replace this number before the first tow.
 
@@ -393,6 +393,10 @@ r = z (cot a + cot b)    s = z root(cot2 b + 2 cot a cot b)
 ```
 
 z depth 46 mm, w width 16 mm, a lean 50 degrees, d friction on the drill (taken as 0), b the slip angle that gives the smallest H, c stickiness 3 to 8 kPa, f friction angle 27 to 33 degrees, g soil weight. The drills stand 46 mm apart, and where one shared wedge is weaker than two, it counts. The nose then tips up before both drills reach H, because the line pulls 18 mm above the ground and the drills hold below it. That last step needs the program: `kedge/soil/dart_hold.py`. For c 5 kPa and f 28 degrees it gives 30 to 41 N for the whole dart.
+
+### Do it again yourself
+
+One command runs the calculations behind these numbers again and the tests of the programs: `sh scripts/run_all_checks.sh`. `REPRODUCE.md`, at the top of the project, says what you need and how long it takes. It shows that the sums are what we say they are, not that they are true.
 
 ## Appendix C. Tables for the tests
 

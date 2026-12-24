@@ -7,13 +7,13 @@ FOLDER   all your clips together, named by the letter of the shot: A.mov, D_take
          Names of the phone work too, if a .txt file in FOLDER says which is which, one line for each:  IMG_1234.MOV = D take 2
          A still picture works too, for example N.png, the card with the names.
          The text you copied from the page shots.html, saved as a .txt file: it says which take is good.
-         voice_long.m4a and voice_short.m4a: you speak the text of NARRATION.pdf, one recording for each film, started together with the film.
+         voice_long.m4a and voice_short.m4a: you answer the questions of NARRATION.pdf in your own words, one recording for each film, started together with the film.
 In a note on that page:   from 12  (or from 0:12) = the good part starts at second 12.   turn 180 = the picture stands on its head (also 90 and 270).
          Without "from" the film takes the clip from second 3 on, after the date card.
 WORDS.txt is made in FOLDER by the first run: there you fill the gaps like [measured on ...] and choose the opening of the short film.
          leave out = C, F, G   in WORDS.txt: these shots go, with their sentence, their result and their voice text. The films stay inside the rules, or you are told what is missing.
 
-The films come out in docs/report/rough_cut/my_films, each with its subtitles (.srt) and with SAY_....txt, what is said at which second. The film before is kept beside them. If something is wrong, the last good film stays as it is.
+The films come out in docs/report/rough_cut/my_films, each with its subtitles (.srt) and with SAY_....txt, the facts and questions for each second. The film before is kept beside them. If something is wrong, the last good film stays as it is.
 Your clips are only read, never changed, and nothing goes to the internet. Needs ffmpeg and Pillow (Mac: brew install ffmpeg, pip3 install pillow)."""
 import io
 import json
@@ -309,7 +309,7 @@ def main(folder):
     else: print("No card is left.")
     if more: print("Extra, only if you do these tests: " + ", ".join(more) + ".")
     if left: print(f"{left} gaps in the words are still open, see WORDS.txt.")
-    if quiet: print("No voice yet in: " + ", ".join(quiet) + ". Speak the text of my_films/SAY_....txt in your own words and save it as " + " and ".join(f"voice_{q}.m4a" for q in quiet) + ".")
+    if quiet: print("No voice yet in: " + ", ".join(quiet) + ". Answer the questions of my_films/SAY_....txt in your own words and save it as " + " and ".join(f"voice_{q}.m4a" for q in quiet) + ".")
     print("Now watch both films to the end with sound. Does anybody say a name? Is a school, a street or a face in it that should not be?"); return 0
 
 

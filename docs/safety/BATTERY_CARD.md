@@ -41,6 +41,6 @@ Two kinds of lithium battery are in this project. Both can burn, also when nothi
 | | |
 |---|---|
 | **Swollen, dented, wet or run flat, but cold** | Do not charge it and do not use it. Tape the plugs. Keep it outside on concrete, away from the house. Take it to a battery drop-off that accepts damaged ones: call first. Never into any bin at home. |
-| **It smokes, hisses, gets hot or burns** | **Do not touch it. Everybody out, close the door, call 000.** Do not breathe the smoke. Do not try to put it out. |
+| **It swells, hisses, smells, smokes, gets hot or burns** | **Do not touch it. Everybody out, close the door, call 000.** Do not breathe the smoke. Do not try to put it out. |
 
 The volts and amps come from the building papers of this project. The rules about smoke, exits and never charging asleep follow the advice of Fire and Rescue NSW: fire.nsw.gov.au, search "battery".

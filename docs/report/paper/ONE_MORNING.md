@@ -45,7 +45,7 @@ Calculated by `one_morning.py plan` (invented experiments, and a formula as a se
 - So with a result of 1.00 you would write "0.78 to 1.29". **That rules out "the screw holds half as much again". It does not prove that both are the same.** Never write "no difference". Write "no clear difference" and the range.
 - It cannot tell 1.00 (the outside width counts) from 0.82 (only the core counts). That takes a third stick as thick as the core. It is on the plate (middle stick): pull it in rounds 1 to 12 too, as the garden guide says, and note it on the garden form. Decide before the first pull if you take it. It makes 12 pulls more, drawn by lot into the same rounds. The one sentence stays the screw against the thick stick. Even then 12 rounds find a difference that small only in about 1 of 3 tries (1 of 2 if your pulls scatter little).
 - It says nothing about other soils, other days, other sizes, or the dart.
-- Fewer than 12 rounds? With 8 the range is 1.38. Decide the number **before** you start. Do not stop because it looks good.
+- Fewer than 12 rounds? With 8 the range is 1.38. With 6 it is 1.52 ([plan LESS](../after_the_drill_test/LESS.md)). Decide the number **before** you start. Do not stop because it looks good.
 
 Calculated before the test, in settled soil: both pieces about 6 kg (stick 1.5 to 11 kg, screw 1.1 to 11 kg), ratio 1.0 (0.6 to 1.1). From `prediction.json` of the garden pull test. The plastic of the screw reaches its careful value of 15 MPa at 163 N, a little over the 15 kg stop.
 

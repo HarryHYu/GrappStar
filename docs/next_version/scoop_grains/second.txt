@@ -1,0 +1,3 @@
+LIGGGHTS friction 0.1 seed 1: down 0.159, measured 0.293
+LIGGGHTS friction 0.1 seed 1: drag 90: up +0.005 back 0.073, measured +0.006 0.069
+LIGGGHTS friction 0.1 seed 1: drag -30: up -0.020 back 0.043, measured -0.022 0.033

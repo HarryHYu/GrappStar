@@ -97,7 +97,7 @@ Luggage scale (none: PULL_WITHOUT_A_SCALE), two phones (one films, one ticks), p
 
 **What would prove the sums wrong**
 
-- The middle one of at least 5 pulls lies outside the range in the first table.
+- After 12 whole rounds the middle pull of a piece lies outside the range in the first table.
 - The long screw divided by the wide screw comes out clearly under 1.1 in moist soil.
 - The long screw clearly beats the thick stick. The sums say that a thread is worth at most its full width against a level pull. **Clearly under the thick stick and level with the middle one: then only the core counts.** The same question for the dart's drill and the thin stick.
 - The plate holds less than the thick stick. The sums say about 4 to 6 times more, because it cannot tip over. Do not change the prediction afterwards.

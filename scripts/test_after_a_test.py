@@ -260,3 +260,17 @@ def test_the_evening_of_the_first_tests(tmp_path):
 def test_a_guessed_push_is_not_a_measured_one(tmp_path):
     t = look(tmp_path, beach(helper_push_kg="0.7 guess")); assert "GUESSED, not measured" in t and "The helper's push was not measured" in t
     assert "GUESSED" not in look(tmp_path, beach())
+def test_the_push_goes_half_way(tmp_path):
+    """own number of the dry run, half way to 0.7, once; 2.1 and 2.9 belong to "too close" """
+    assert [X.halfway(x) for x in (.2, .7, 1.6)] == [.5, .7, 1.2]
+    said = lambda t: "possible" if "the door to a machine for a 3 kg rover stays open" in t else "too close" if "too close to call" in t else "none" if "not worth building" in t else "?"
+    want = {.2: ("possible", "too close", "too close"), .7: ("possible", "too close", "none"), 1.6: ("too close", "too close", "none")}
+    for own, W in want.items():
+        for t, w in zip((1.2, 1.7, 2.3), W):
+            D = 1.6; S = D + own * D / 4
+            ways = {"plain": beach(T=[t] * 6, helper_push_kg=f"{own} plain", cart_and_load_kg="5.0"), "halved": beach(T=[t] * 6, helper_push_kg=str(X.halfway(own)), cart_and_load_kg="5.0"), "D and S": beach(T=[t] * 6, helper_push_kg=str(X.halfway(own)), cart_and_load_kg="5.0").replace("# dry run D and S kg: ", f"# dry run D and S kg: {D} {S:.4f}")}
+            for name, x in ways.items():
+                o = look(tmp_path, x); assert said(o) == w, (own, t, name, o); assert f"helper's push of {X.halfway(own):g} kg" in o and "half way" in o, name; assert ("Practise the dry run" in o) == (own > 1.3), (own, name)
+    o = look(tmp_path, beach(T=[2.2] * 6, cart_and_load_kg="5.1", helper_push_kg="0.7")); assert said(o) == "too close"        # 2.9, and the cart is not exactly 5 kg
+    o = look(tmp_path, beach().replace("# dry run D and S kg: ", "# dry run D and S kg: 1.8 1.5")); assert "measure again" in o and "GUESSED, not measured" in o
+    o = look(tmp_path, beach(helper_push_kg="1.1").replace("# dry run D and S kg: ", "# dry run D and S kg: 1.5 1,8")); assert "helper's push of 0.8 kg" in o and "The page says 1.1" in o

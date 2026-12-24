@@ -23,7 +23,7 @@ for r in R:
     a.scatter(r["m"], r["F"], s=30, marker=mk, facecolor="white" if hol else I, edgecolor=c, lw=1.1, zorder=3)
 def t(n, x, y, s, ha="left", c=I): r = next(r for r in R if r["name"] == n); a.text(r["m"] * x, r["F"] * y, s, ha=ha, va="center", color=c, linespacing=1.05)
 t("Tent stake, loam", 1.13, 1.1, "tent stake,\nloam"); t("Tent stake, sandy soil", 1.13, 1, "tent stake,\nsandy soil"); t("Soft burrowing robot", .87, .9, "digging\nrobot, loose\ngrains", "right")
-t("Small screw auger", 1.15, .93, "small screw auger, tamped\ncrushed granite, 0.3 m deep"); t("Thrown plough", 1.17, .74, "thrown plough, dry sand"); t("Root-like device", 1.17, 1.02, "growing root,\nloose soil")
+t("Small screw auger", .87, 1.5, "small screw auger, tamped\ncrushed granite, 0.3 m deep", "right"); t("Thrown plough", 1.17, .74, "thrown plough, dry sand"); t("Root-like device", 1.17, 1.02, "growing root,\nloose soil")
 t("Hammered earth anchor (Duckbill 138)", .87, 1, "hammered earth anchor,\nclay, 3 m deep", "right"); t("Mantus dinghy", 1.17, 1, "dinghy anchor, soft mud"); t("Mantus 45", 1.2, .92, "boat anchor,\nsoft mud")
 for x, y, s, h in ((8.6, 1700, "5 boat anchors,\nsand, 2000", "right"), (7.3, 3.8e4, "4 light boat anchors,\nsand, 1990 (test run\nby their maker)", "right"), (27, 1.3e4, "6 boat anchors,\nsand, 1990", "left")): a.text(x, y, s, ha=h, va="center", color=I, linespacing=1.05)
 t("Our dart, loam", 1.15, .74, "our dart, loam", c=B); t("Our dart, dry sand", 1.15, 1, "our dart, dry sand", c=B); t("Our light scoop, dry sand", .87, .4, "our light scoop,\ndry sand", "right", B); t("Our screw fork, dry sand", 1, .5, "our screw fork,\ndry sand", "center", B)

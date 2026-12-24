@@ -1,6 +1,6 @@
 """One landing of the D51 search in which the dart comes to rest on its back and the leg turns it over (tools/mission.py films it).
 
-    cd base; ../kedge/.venv/bin/python -W ignore ../site/scene/tools/pick_leg.py SEARCH.json RUN_ID OUT_DIR NODE_MODULES
+    cd base; ../kedge/.venv/bin/python -W ignore ../site_sources/scene/tools/pick_leg.py SEARCH.json RUN_ID OUT_DIR NODE_MODULES
 
 The search is base/tools/system_landing.py (its own output folder, not base/out). Same steps as its last part, for a run of choice."""
 import json

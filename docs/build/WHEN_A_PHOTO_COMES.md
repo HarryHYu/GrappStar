@@ -8,7 +8,7 @@ For the AI session that gets it. The student only sends the photo. You read, ask
 |---|---|---|
 | 4, drill by hand | `drill` | 0 to 110 mm, 0 to 3 kg |
 | 8, garden form | `garden` | 0 to 15 kg |
-| 9, does the small scoop bite | `drops` | Y, N or empty |
+| 9, does the small scoop bite | `drops` | Y, N or empty. A line that ends at 8 Y or at 3 N is finished |
 | "Wheel test 1", the small cart in salt | `salt` | 5 to 650 g |
 | 12, sand morning, locked and free | `sand` | 0 to 15 kg |
 | "Sand test, morning 1", 18 pulls, with turned wheels | `sand_long` | cart 0 to 15 kg, turned 0 to 6 |

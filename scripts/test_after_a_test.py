@@ -119,8 +119,12 @@ def test_every_empty_table_is_known_and_empty(tmp_path):
         with pytest.raises(X.Stop): look(tmp_path, X.EMPTY[n])
 def test_the_paper_tables(tmp_path):
     y = ["yes"]; n = ["no"]
-    d = lambda a="", b="", c="": look(tmp_path, fill("drops", a_dropped=list(a), b_by_hand=list(b), c_coins=list(c))); yes = "Yes: the big scoop may be printed"
-    assert yes in d("YNYYNYYYYY") and yes in d("NYNN", "YYYYNYYYY") and "A weak yes" in d("NNN", "NYNN", "YYYYYYYY") and "No: do not print" in d("NNN", "NYNN", "NNYN") and "has 5 Y and 2 N" in d("YNYYNYY") and "line B, laid down by hand, comes next" in d("NNYN") and "No result yet" in d("NNYN")
+    d = lambda *l: look(tmp_path, fill("drops", **{c: y * a + n * b for c, (a, b) in zip(("dropped", "set_by_hand", "by_hand_coins"), l)})); yes = "Yes: the big scoop may be printed"
+    assert yes in d((8, 2)) and "8 of 8 so far, that is enough. Yes" in d((8, 0)) and "Not decided: dropped, 7 bitten, 0 misses. Go on" in d((7, 0)) and "8 bitten, 2 misses" not in d((8, 2)) and "3 misses, 8 of 10 cannot be reached. Now line B, laid down by hand" in d((6, 3))
+    assert "Not decided: laid down by hand, 7 bitten, 2 misses" in d((0, 3), (7, 2)) and yes in d((0, 3), (8, 1)) and "Now line C" in d((7, 3), (7, 3)) and "8 of 9 so far, that is enough. A weak yes" in d((7, 3), (0, 3), (8, 1)) and "No: do not print the big scoop. Also with coins 3 misses" in d((0, 3), (0, 3), (5, 3))
+    assert "Now line C" in look(tmp_path, "drop,dropped,set_by_hand,note\n" + "1,no,no,\n" * 3)                    # the older table with two lines
+    e = lambda a="", b="", c="": look(tmp_path, fill("drops", dropped=list(a), set_by_hand=list(b), by_hand_coins=list(c)))
+    assert yes in e("YNYYNYYYYY") and yes in e("NNYN", "YYYYNYYYY") and "A weak yes" in e("NNN", "NYNN", "YYYYYYYY") and "No: do not print" in e("NNN", "NYNN", "NNYN") and "5 bitten, 2 misses" in e("YNYYNYY") and "line B, laid down by hand" in e("NNYN") and "No result yet" in e("NNYN")
     m = lambda t, ma=96: look(tmp_path, fill("motor", past_level=["yes", "yes yes yes", t, "yes no no", "no"], ma=[24, 71, ma, 161, ""]))
     assert "GO. The stop number is 96 mA" in m("yes yes yes") and "GO. The stop" in m("yes yes no yes yes yes") and "Not decided" in m("yes no yes yes yes") and "STOP. Try the other" in m("yes no no") and "STOP. Try the other" in m("yes yes no yes no yes") and "there is no stop number" in m("yes yes yes", "")
     assert "8 of 8 rounds" in look(tmp_path, fill("salt", blocked=[340, 372, 325, 350, 310, 330, 365, 298], turning=[165, 180, 142, 160, 155, 171, 188, 149]))

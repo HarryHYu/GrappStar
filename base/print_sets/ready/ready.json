@@ -878,8 +878,8 @@
    "Detected missing Voronoi vertex, input polygons will be rotated back and forth."
   ],
   "moved_in_program_mm": 0.0,
-  "time_h": 10.62,
-  "grams": 355.45,
+  "time_h": 10.65,
+  "grams": 353.76,
   "filament": "PLA",
   "printer": "Bambu Lab X2D",
   "nozzle": "1",
@@ -900,7 +900,7 @@
   },
   "filled": {
    "crank_extension": 0.999,
-   "launch_big_gear": 1.007,
+   "launch_big_gear": 1.008,
    "launch_carriage": 0.988,
    "launch_gear_stub": 0.998,
    "launch_sleeve": 1.001
@@ -908,7 +908,7 @@
   "supports": {},
   "on_the_plate_mm2": {
    "crank_extension": 266.9,
-   "launch_big_gear": 5635.5,
+   "launch_big_gear": 5558.4,
    "launch_carriage": 1438.7,
    "launch_gear_stub": 2188.2,
    "launch_sleeve": 1074.5
@@ -954,8 +954,8 @@
   ],
   "bad": [],
   "prusaslicer": {
-   "time_h": 11.53,
-   "grams": 367.8
+   "time_h": 11.61,
+   "grams": 366.1
   }
  },
  "1_launcher_by_hand_PLA_6a_sled_and_axles.3mf": {
@@ -980,7 +980,7 @@
    "Detected missing Voronoi vertex, input polygons will be rotated back and forth."
   ],
   "moved_in_program_mm": 0.0,
-  "time_h": 6.3,
+  "time_h": 6.31,
   "grams": 202.92,
   "filament": "PLA",
   "printer": "Bambu Lab X2D",
@@ -1067,8 +1067,8 @@
   "warnings": [],
   "log": [],
   "moved_in_program_mm": 0.0,
-  "time_h": 4.39,
-  "grams": 152.53,
+  "time_h": 4.42,
+  "grams": 150.84,
   "filament": "PLA",
   "printer": "Bambu Lab X2D",
   "nozzle": "1",
@@ -1088,11 +1088,11 @@
    "curr_bed_type": "Textured PEI Plate"
   },
   "filled": {
-   "launch_big_gear": 1.007
+   "launch_big_gear": 1.008
   },
   "supports": {},
   "on_the_plate_mm2": {
-   "launch_big_gear": 5635.5
+   "launch_big_gear": 5558.4
   },
   "brim": {
    "launch_big_gear": {

@@ -76,7 +76,7 @@ T = dict(
                    ("Torch: look along the slot of both bearings.", "Plastic fills it from side to side.", "Paper folded twice (4 layers) goes in: no key, or the wrong nose."),
                    ("Extension onto the launch sleeve, crank onto the extension.", "On and off by hand.", "Clean the corners."),
                    ("Both gears flat on the table, teeth in teeth, once round.", "They rattle a tiny bit, nothing sticks.", "Look for brim between the teeth. Still sticks: stop.")],
-            build=["Look at the open side with the bearing, hold the gear still, turn the inner ring.", "**Drive gear: it grips clockwise.**", "**Big gear: it grips counter-clockwise.**", "Wrong way round? Drive gear: push the bearing out from behind with your thumbs. Big gear: nothing can push from behind. Knock it flat, open side down, on a folded towel until the bearing drops out. Turn it over, in again.",
+            build=["Look at the open side with the bearing, hold the gear still, turn the inner ring.", "**Drive gear: it grips clockwise.**", "**Big gear: it grips counter-clockwise.**", "Wrong way round? Drive gear: push the bearing out from behind with your thumbs. Big gear: push it out from behind with a pencil through its two holes, a little at each in turn. Turn it over, in again.",
                    "Launch sleeve into the bearing of the drive gear, its rib in the slot."],
             test=["Hold the drive gear, turn the crank.", "One way it takes the gear along, the other way it runs free.", "Never skip the grip test: nothing else tells you that a bearing is the wrong way round."],
             black="sled, gear axle, launch sleeve"),
@@ -224,7 +224,7 @@ def plates():
     pages = [("", f"<h1>The launcher by hand: plate by plate</h1><p>Eight plates. Some are cut into two or three smaller prints. When all prints of a plate are done: two pages, <b>clean and check</b> on the left, <b>build and test</b> on the right.</p>"
               f"<p class=w><b>{RP.RULE}</b></p>"
               "<p class=w><b>No spring goes on in this book. No motor, no battery.</b></p>"
-              "<p><b>Before plate 1:</b> 0_try_the_keys_first_PLA_with_brim, 50 minutes, 20 g. The keys fit? Then plate 1. How: TRY_THE_KEYS_FIRST.</p>"
+              "<p><b>Before plate 1:</b> 0_try_the_keys_first_PLA_with_brim, 50 minutes, 20 g. The keys fit, <b>and the police have answered?</b> Then plate 1.</p>"
               f"<table class=o><tr><th></th><th>No.</th><th>File, in the folder ready</th><th>Time</th><th>Weight</th><th>Page</th></tr>{row}</table>"
               f"<p style='margin-top:2.5mm'><b>Print in this order, not by the numbers in the names.</b> {hours:.0f} hours in all, no print longer than {math.ceil(longest)} hours. How to open a file: HOW_TO_OPEN_AND_PRINT. The program says another time or weight? <b>Stop only when it is more than a quarter off.</b></p>"
               "<p>The folder base/stages has the same launcher in many small files. <b>Follow this book.</b> Use the small files only to test one piece, or to print one part again.</p>"

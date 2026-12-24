@@ -337,7 +337,7 @@ python3 -m grappstar dart release           # release sequence
 python3 -m grappstar dart flightlog         # download the last flight log
 ```
 
-Dart keys (firmware v4.9): `1` pods down, `!` pods up, `2` righting leg out (over the nose), `@` leg back (fold), `3` drills in,
+Dart keys (firmware v5.0): `1` pods down, `!` pods up, `2` righting leg out (over the nose), `@` leg back (fold), `3` drills in,
 `#` drills out. Quote the symbols in the shell, e.g. `dart key '!' --hold 1.0`. `4` and `$` do nothing: `no foot on this dart`.
 
 ### Tell the Jetson how the IMU sits in the dart
@@ -575,6 +575,9 @@ What is on the page (layout may differ a little from this list):
   Calculated, without friction: a 5 kg rover on 20 degrees pulls with 17 N, a 15 kg rover with 50 N. The line holds only as well as the dart does, so nobody stands below the
   rover or beside the tight line. Block the wheels first, then go to the page. Release and Retrieve let the line go loose: never before the wheels are blocked.
 - **STOP on a bad line**: `jetson/STOP_TABLE.md` shows what still moved, and for how long, with late, doubled and lost messages.
+- **The power goes off in the middle:** the launcher stops by itself, and so does the page. Look at the launcher first, from 2 m: it counts as loaded. When the Jetson is on again,
+  type the line that fetches the programs once more (`scripts/get.sh jetson`, it repairs files that were half written), then start the page as always. After a shot that nobody
+  saw it stays locked until somebody has looked. Films and logs are on the disk up to about 5 seconds before the cut, and a film that was cut off can be played.
 - A film you started with **Record** ends by itself when less than 0.5 GB is free on the disk.
 
 Security note: the page needs no setup. The server puts a fresh session token into the page each time it

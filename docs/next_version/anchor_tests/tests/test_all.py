@@ -88,7 +88,7 @@ def test_every_stick_and_screw_carries_its_name_and_the_stop_of_the_form():
 def test_evening_chart(tmp_path):
     """one page, and it stands on the prediction"""
     from pypdf import PdfReader; p = PdfReader(K + "/EVENING_CHART.pdf").pages; assert len(p) == 1; t = p[0].extract_text()
-    for w in ("What the garden day will show", "stop 15", "stop 5", "stop 6", "MIDDLE", "10 or more of 12", "After day one: no answer"): assert w in t, w
+    for w in ("What the garden day will show", "stop 15", "stop 5", "stop 6", "MIDDLE", "in 10 of 12, 10 of 11, 9 of 10, 8 of 9 or 8 of 8", "After day one: no answer"): assert w in t, w
     assert "6 of 6" not in t
     import evening_chart as E
     for _, k, stop in E.MAIN + E.LATER: assert P["pieces"][k]["loam_settled"]["best"] / 9.81 < stop, k
@@ -141,8 +141,8 @@ def test_a_film_nobody_has_is_a_missing_pull(tmp_path):
     """found on 24 December by a reader who played both mornings: two empty lines for the thinner stick, and the program said "Finished, no clear winner" without its main comparison"""
     L = lambda gone: [f"dug bed,{i},{n},{k + i / 50},,out," for i in range(1, 13) for n, k in (("thick stick", 5), ("long screw", 9), ("middle stick", 3)) if (i, n) not in gone]
     say = lambda *r: (lambda p: (A.whole_rounds(p)[0], A.report(p, P, False)))(A.read(table(tmp_path, L({(i, "middle stick") for i in r})))[0])
-    n, t = say(7, 10); assert n == 10 and "10 of 12 rounds, go on" in t and "Finished" not in t and "winner" not in t
-    assert say(12)[0] == 11 and say(8, 9, 10, 11, 12)[0] == 12                 # five in a row at the end: that stick broke, the other two still answer
+    n, t = say(7, 10); assert n == 10 and "Finished after 12 rounds" in t and "in 10 of 10 rounds" in t          # ten whole rounds are enough, the main comparison is there
+    assert say(12)[0] == 11 and "Finished" in say(1, 2, 3, 4)[1]; t = say(1, 2, 3, 4, 5)[1]; assert "All 12 rounds are pulled, but only 7 are whole. At least 8 are needed: 1 more on a third morning, then the answer comes." in t and "times" not in t; assert say(8, 9, 10, 11, 12)[0] == 12                 # five in a row at the end: that stick broke, the other two still answer
 def test_no_answer_before_twelve_whole_rounds(tmp_path):
     """the words of the phone page and of all programs. Each ground counts alone, a round with a stone is not whole, a pull at the limit is"""
     row = lambda s, r, n, k, e="out": f"{s},{r},{n},{k if e != 'stone' else ''},,{e},"; T3 = (("thick stick", 5), ("long screw", 9), ("middle stick", 3)); R = lambda s, a, b, e="out": [row(s, i, n, k + i / 50, e) for i in range(a, b + 1) for n, k in T3]
@@ -150,7 +150,8 @@ def test_no_answer_before_twelve_whole_rounds(tmp_path):
     t, p, _ = say(R("dug bed", 1, 6)); assert t.endswith("\n  6 of 12 rounds, go on, the answer comes after round 12.") and "thick stick: 6 pulls kept." in t; assert not re.search(r" kg|times|range|WRONG|helps|middle \d", t); assert A.chart(p, P, str(tmp_path / "no.png"), False) is False and not (tmp_path / "no.png").exists() and A.whole_rounds(p) == (6, 0, 0)
     assert "\n  Ended after 6 of 12: no answer, 6 rounds kept." in say(R("dug bed", 1, 6), "# ended: Dug bed\n")[0] and "go on" in say(R("dug bed", 1, 6), "# ended: settled soil\n")[0] and "Ended after 1 of 12: no answer, 1 round kept." in say(R("dug bed", 1, 1), "# ended: dug bed\n")[0]
     t = say(R("dug bed", 1, 6) + R("settled soil", 7, 12))[0]; assert t.count("6 of 12 rounds, go on") == 2 and "Rounds 1 to 6 are missing here" in t and "Finished" not in t      # two grounds: each needs its own twelve
-    t = say(R("dug bed", 1, 11) + [row("dug bed", 12, "thick stick", 5), row("dug bed", 12, "long screw", 9, "stone")])[0]; assert "11 of 12 rounds, go on, the answer comes after round 12. 1 spoiled." in t
+    t = say(R("dug bed", 1, 11) + [row("dug bed", 12, "thick stick", 5), row("dug bed", 12, "long screw", 9, "stone")])[0]; assert "Finished after 12 rounds" in t          # all 12 pulled, 11 whole
+    t = say(R("dug bed", 1, 9) + [row("dug bed", 10, "thick stick", 5), row("dug bed", 10, "long screw", 9, "stone")] + R("dug bed", 16, 17))[0]; assert "10 of 12 rounds, go on, the answer comes after round 12. 1 spoiled." in t and "times" not in t          # two done again before round 11 and 12: nobody looks yet
     t = say(R("dug bed", 1, 11) + R("dug bed", 41, 48))[0]; assert "11 of 12" in t and "Finished" not in t
     t, p, f = say(R("dug bed", 1, 11) + R("dug bed", 12, 12, "limit"), "# ended: dug bed\n"); assert "Finished after 12 rounds" in t and "Ended" not in t and A.whole_rounds(p)[0] == 12 and A.chart(p, P, str(tmp_path / "yes.png"), False) is True
     assert A.rounds_words(4, 6) == "4 of 6 rounds, go on, the answer comes after round 6." and A.rounds_words(6, 6) == "" == A.rounds_words(13)

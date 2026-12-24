@@ -42,7 +42,7 @@
 **With 1 N on the rope as well it would be 87 g, but not by programs only.** The winch can not hold 1 N: one step pulls until the dart slides. It needs something springy in the rope. The idea is a household rubber band beside a loop of rope (GUESSED, nobody has tried it).
 
 **Rules for the leg, all calculated:**
-- Leg back at a tilt of 16 degrees, always before the tail is down. If the tail comes down on a leg that is still out, the drills screw the dart onto the leg's foot and can break it ([LEG_LONG_FOOT](leg_long/LEG_LONG_FOOT.md)).
+- Leg back when the tail has sunk 5 degrees since the leg went out (on level ground from 21 to 16), always before the tail is down. The change also holds on a slope, a fixed 16 does not. If the tail comes down on a leg that is still out, the drills screw the dart onto the leg's foot and can break it ([LEG_LONG_FOOT](leg_long/LEG_LONG_FOOT.md)).
 - Never 3 N on the rope at 2 cm: 2.2 N already tips the dart back.
 - With the rope slack or at 1 N the leg's six-sided piece is about 5 times strong enough, its ring 3.4 times, also with bad layers.
 

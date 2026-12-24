@@ -1,6 +1,6 @@
 # You begin later? What still fits
 
-Any day is a good day to begin. Find your line. Two lines fit? Do only what both allow.
+Any day is a good day to begin. Find your line. Your day is between two of them? Take the later one. Two lines fit? Do only what both allow.
 
 | You begin | Do this, in this order | Falls away | Print | Honest to hand in |
 |---|---|---|---|---|

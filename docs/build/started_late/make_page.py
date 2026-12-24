@@ -14,7 +14,7 @@ ROWS = [
     ("No adult is free in the morning", "Drill and red screw after 4 pm, with an adult. **Rule: no adult, no garden and no sand.**", "garden, sand", "02", "Diamond with two tests"),
     ("No cable plans came", "Drill, at most 5 cm deep: enough for a yes. Sand, if its owner says yes and says: no pipe. **Rule: nothing deeper than 5 cm.**", "red screw, garden", "nothing", "Diamond with one test or two"),
     ("The printer is broken", "Drill and dart are printed already. Sand with a toy cart needs no print. **Rule: do what needs no print, do not wait.**", "red screw, garden, big scoop", "nothing", "Diamond with one test or two")]
-TOP = "Any day is a good day to begin. Find your line. Two lines fit? Do only what both allow."
+TOP = "Any day is a good day to begin. Find your line. Your day is between two of them? Take the later one. Two lines fit? Do only what both allow."
 ALWAYS = ["**On your first day, whatever the date:** an adult sends the request at byda.com.au, you ask the owner of the sand.", "**On 11 January the tests stop.** Then film and text. Hand in Diamond on Wednesday 13 January. It ends on Friday 15, 9 in the morning.",
           "**Conrad** (hand in on 7 January) needs a clear yes about the AI tool by the 6th, two real tests and US$499. One is missing: only Diamond, it costs nothing.", "**Print names:** 01a = garden pieces, 2 h 52. 02 = small red screw and key, 46 minutes. Pages: the thin folder.", "**One test with all its tries, also the bad ones, is an honest entry.** Half a garden is no answer, only a list of pulls. What you may say after it: ask in the chat."]
 FOOT = "Hours and chances are calculated from guesses: 3 hours a day, a quarter lost to trouble. Nothing was measured."

@@ -5,7 +5,7 @@ out = {}
 for f in FILES:
     for n, v, t in R.read(path(f)):
         lo, hi = v.min(0), v.max(0); h = hi[2] - lo[2]
-        if h < 60: continue
+        if h < 50: continue
         T = trimesh.Trimesh(v, t, process=True); M = m3.Manifold(m3.Mesh(np.asarray(T.vertices, np.float32), np.asarray(T.faces, np.uint32))); dz, mv, worst = .5, 0., (0, 0)
         E = 4300. if "PPA" in f else 2500.
         for z in np.arange(dz / 2, h, dz):

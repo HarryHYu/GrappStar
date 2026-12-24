@@ -1,0 +1,11 @@
+12 rounds, of 100 invented gardens: yes / no / between / muddle
+scatter of one pull | range: found ratio times and divided by | full thread counts | half way | only the core counts | screw 1.5 times the thick stick
+15 % | 1.14 | 80 / 1 / 1 / 18 | 25 / 25 / 4 / 45 | 1 / 80 / 1 / 18 | 100 / 0 / 0 / 0
+20 % | 1.20 | 56 / 2 / 1 / 41 | 17 / 18 / 1 / 64 | 2 / 56 / 1 / 41 | 100 / 0 / 0 / 0
+28 % | 1.29 | 33 / 2 / 0 / 65 | 11 / 11 / 0 / 77 | 2 / 33 / 0 / 64 | 100 / 0 / 0 / 0
+40 % | 1.43 | 18 / 2 / 0 / 79 | 8 / 8 / 0 / 85 | 2 / 19 / 0 / 79 | 91 / 0 / 0 / 9
+rounds needed so that the right answer comes in 80 of 100 gardens (full thread counts):
+   scatter 15 %: 12
+   scatter 20 %: 20
+   scatter 28 %: 36
+   scatter 40 %: 72

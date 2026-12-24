@@ -2,7 +2,7 @@
 @desc A small dart on a rope and the launcher that throws it, meant to let a stuck rover pull itself out. Designed and simulated, first parts in print, not yet fired.
 @search The home page of GrappStar, a student engineering project: a rover throws an anchor dart on a rope, the dart screws itself into the ground and the rover winches itself out. Scrolling plays the whole mission as a 3D film. It looks like a cut through the ground, with low sun, soil and an orange rope. Also a product story page or an interactive explainer.
 @run js/home.js
-@head <noscript><style>.film{display:block!important;margin:0!important}.film>.stick{display:none!important}.film .still{display:block!important;width:100%}.film .chaps>li{height:auto!important;padding:0!important}.film .cap{position:static!important;max-width:none!important;margin:0!important;padding:26px 6vw 46px}.film .first{height:auto!important}.film .first .under{margin-top:26px}.film .end{display:none}.film [data-play]{display:none}</style></noscript>
+@head <noscript><style>.film{display:block!important;margin:0!important}.film>.stick{display:none!important}.film .still{display:block!important;width:100%}.film .chaps>li{height:auto!important;padding:0!important}.film .cap{position:static!important;max-width:none!important;margin:0!important;padding:26px 6vw 46px}.film .first{height:auto!important}.film .chaps>li:first-child .first{padding:26px 6vw 46px!important}.film .first .under{margin-top:26px}.film .end{display:none}.film [data-play]{display:none}</style></noscript>
 <section class="film" id="film" aria-label="The mission, step by step">
   <div class="stick">
     <picture><source media="(max-aspect-ratio:3/4)" srcset="media/film-hero-tall.webp" width="780" height="1688"><img class="poster" src="media/film-hero.webp" alt="" width="1920" height="1080" fetchpriority="high"></picture>
@@ -45,7 +45,7 @@
       <h2>Two drills swing down and screw in</h2>
       <p>They turn opposite ways, so their twist cancels. The winch pulls very gently meanwhile, because the tips bite better that way.</p>
       <p class="fact">Tips 46.5 mm deep in 9 to 15 seconds, calculated</p>
-      <p class="why">Whether they bite in real soil is the biggest open question of the project. Two independent sums give anything from 0 to 50 % for ordinary garden soil with a gentle pull. A ten minute test by hand decides it.</p></div></li>
+      <p class="why">Whether they bite in real soil is the biggest open question of the project. By two sums they start in only about 15 to 25 of 100 settled garden soils, with a gentle pull. A twenty minute test by hand decides it.</p></div></li>
     <li id="pull"><img class="still" src="media/film-pull.webp" alt="The rover on a slope, its rope tight to the dart in the ground further up" loading="lazy"><div class="cap">
       <h2>The winch pulls, the dart should hold</h2>
       <p>The harder the rope pulls, the harder the drill arms press on solid stops, like a tent peg that leans away from the tent.</p>

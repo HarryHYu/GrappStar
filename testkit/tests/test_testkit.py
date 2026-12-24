@@ -254,7 +254,7 @@ def test_dart_against_plough_for_both_numbers(made):
     assert c["sand_dry"][1]["more_n"]["diff"] > 0 > c["sand_dry"][2]["more_n"]["diff"]
     text = A.report(R, rows, notes, up, [])[0]
     for words in ("Number 2, up to 120 cm (main question 1): ", "Number 2, up to 120 cm (main question 2): the plough holds more", "Number 1, before 5 cm: the dart holds more", "What it means:", "What it does not mean:", "share the top place", "share the last place",
-                  "says nothing about the published plough", "Two main questions were chosen before the first pull", "**Main question 2 has no answer yet:** dry sand, dart against light scoop."):
+                  "says nothing about the published plough", "Two main questions were chosen before the first pull", "**Main question 2 has no answer yet:** dry sand, dart against one scoop."):
         assert words in text, words
     assert text.count("(main question 1)") == 1 and text.count("(main question 2)") == 1 and "Main question 1 has no answer yet" not in text
 
@@ -268,7 +268,7 @@ def test_the_second_main_question_dry_sand_with_the_scoop(tmp_path):
     c = {q["other"]: q["numbers"][1]["winner"] for q in R["T2"]["compare"]}
     assert not notes and c == {"plough": "other", "scoop": "dart"}
     assert text.count("(main question 2)") == 2 and "Main question 2 has no answer" not in text
-    assert "Main question 1 has no answer yet:** settled moist soil, dart against printed plough" in text and "Dart against light scoop" in text
+    assert "Main question 1 has no answer yet:** settled moist soil, dart against printed plough" in text and "Dart against one scoop" in text
     assert set(A.MAIN) == {("loam_settled", "low rope", "plough", 2), ("sand_dry", "low rope", "plough", 2), ("sand_dry", "low rope", "scoop", 2)}
     for t in (read("README.md"), read("protocols", "T2_pull_out.md")):
         assert "24 December 2026" in t and "whatever comes out" in t and "loose dry sand" in t
@@ -477,14 +477,32 @@ def bites(ground, push, lean, depths, part="first"):
 @pytest.mark.parametrize("a, flat, one, bed, door", [((30, 30, 3), (30, 30, 3), (30,) * 3, (30,) * 3, "yes"), ((30, 3, 3), (30,) * 3, (30,) * 3, (30,) * 3, "half"), ((3,) * 3, (3,) * 3, (3,) * 3, (3,) * 3, "no"),
                                                      ((3,) * 3, (3,) * 3, (3,) * 3, (3, 3, 10), "half"), ((3,) * 3, (3,) * 3, (3,) * 3, (3, 3), "few"), ((30,) * 3, (30,) * 2, (30,) * 3, (30,) * 3, "few"), ((30,) * 3, (30,) * 3, (3,) * 3, (3,) * 3, "check")])
 def test_the_three_doors(tmp_path, a, flat, one, bed, door):
-    assert small(tmp_path, "S2", bites("ordinary", 150, 45, a) + bites("ordinary", 150, 20, flat) + bites("ordinary", 1000, 45, one) + bites("bed", 1000, 45, bed))["door"] == door
+    assert small(tmp_path, "S2", [dict(q, turned="wrong") for q in bites("ordinary", 150, 45, (2, 3, 4))] + bites("ordinary", 150, 45, a) + bites("ordinary", 150, 20, flat) + bites("ordinary", 1000, 45, one) + bites("bed", 1000, 45, bed))["door"] == door
+
+
+@pytest.mark.parametrize("wrong, door", [((), "few"), ((25, 26, 27), "hand"), ((19, 20, 21), "yes"), ((3, 3), "few")])
+def test_a_yes_needs_the_thread_and_not_the_hand(tmp_path, wrong, door):
+    r = bites("ordinary", 150, 45, (30,) * 3) + bites("ordinary", 150, 20, (30,) * 3) + bites("ordinary", 1000, 45, (30,) * 3) + bites("bed", 1000, 45, (30,) * 3) + [dict(q, turned="wrong") for q in bites("ordinary", 150, 45, wrong)]
+    assert small(tmp_path, "S2", r)["door"] == door
+
+
+def test_spoiled_tries_are_counted_the_other_way_too(tmp_path):
+    ok, bad = cups("scoop", (150, 160, 170)), [dict(q, left_out="yes", why_left_out="x", spoiled_when="after") for q in cups("scoop", (5, 6, 7, 8), "slid")]
+    early = [dict(cups("scoop", ("",))[0], how="", left_out="yes", why_left_out="slipped", spoiled_when="before")]
+    small(tmp_path, "S1", ok + bad + early)
+    R, rows, notes, up = A.analyse(str(tmp_path))
+    assert R["ends"] == {"without": {"S1|salt|scoop|none": "digs"}, "with": {"S1|salt|scoop|none": "slides"}} and A.changed_by_spoiled(R["ends"]) == ["S1|salt|scoop|none"]
+    text = A.report(R, rows, notes, up, [])[0]
+    assert "**5 spoiled tries, 4 of them marked after the number was seen**" in text and "OPEN" in text and not any("NOT USED" in n for n in notes)
+    small(tmp_path, "S1", ok + early)
+    assert "No answer changes" in A.report(*A.analyse(str(tmp_path)), [])[0]
 
 
 def test_a_drill_that_stopped_past_2_cm_is_no_yes():
     assert [A.bite_of(q) for q in (dict(mm10=25.0, going="yes"), dict(mm10=25.0, going="no"), dict(mm10=20.0, mm20=20.0, mm40=20.0, going="yes"), dict(mm10=3.0), dict(mm10=3.0, mm20=4.0, mm40=9.0))] == ["yes", "between", "between", "between", "no"]
 
 
-@pytest.mark.parametrize("short, long, want", [((3, 3), (), "few"), ((3, 2.5, 1), (), "slide"), ((3, 2.4, 1), (), "long"), ((1, 1, 1), (3, 3, 1), "slide_long"), ((1, 1, 1), (3, 1, 1), "stop")])
+@pytest.mark.parametrize("short, long, want", [((3, 3), (), "few"), ((3, 2.5, 1), (), "slide"), ((3, 2.4, 1), (), "long"), ((1, 1, 1), (3, 3, 2.5), "slide_long"), ((1, 1, 1), (3, 3, 2.4), "stop")])
 def test_the_small_screw(tmp_path, short, long, want):
     rows = [dict(soil_no="1", soil_kind="loam_settled", tip=t, guess="3", depth_cm="8", stopped="stood", peak_kg=str(x), ended="moved") for t, l in (("short", short), ("long", long)) for x in l]
     assert small(tmp_path, "S3", rows)[0]["next"] == want
@@ -515,7 +533,12 @@ def test_small_predictions_are_those_of_the_sheets():
         assert list(A.SMALL["cup"][k]) == p[n]
     assert [A.SMALL["grains"][k] for k in ("sand", "sugar", "rice")] == [p["other_materials_times"][k] for k in ("dry sand", "sugar", "rice")]
     b = open(os.path.join(d, "drill_bite", "BITE_TEST.md"), encoding="utf-8").read()
-    assert [f"{x} to {y} of 3" for x, y in A.SMALL["bite"].values()] == re.findall(r"\| (\d to \d of 3) \|", b)
+    on_sheet = re.findall(r"\| (\d to \d of 3) \|", b)
+    assert b.index("| **Ordinary ground**") < b.index("| **Bed,**") and len(on_sheet) == 7          # the sheet starts with ordinary ground, the list in analyse.py with the bed
+    # since 24 December the sheet has three tries turned the WRONG way in place of ordinary ground at 300 g; analyse.py still knows that push, the phone page does not know the wrong way
+    assert re.search(r"\| 150 g, \*\*WRONG way\*\* \|.*\| 0 of 3 \|", b)
+    bite = [f"{x} to {y} of 3" for x, y in A.SMALL["bite"].values()]
+    assert bite[:4] + [bite[4]] + bite[6:] == on_sheet[3:] + on_sheet[:3]
 
 
 def test_committed_made_up_files_are_marked_and_fresh(made):

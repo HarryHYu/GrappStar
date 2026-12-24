@@ -25,20 +25,30 @@ def M(i, t, items, note=None):
     return put(i, dict(k="m", t=t, items=L, note=note))
 
 # ------------------------------------------------------------------------------------------------ start and danger
-M("home", "What is wrong?", [
-    ("A printed part is bad or does not fit", "k_brim", "m_print"),
-    ("Dart: light, WiFi, motors, battery", "b_boards", "m_elec"),
-    ("Dart: something is stuck, loose or wobbles", "d_drills", "m_mech"),
+M("home", "What are you doing today?", [
+    ("Small tests: drill, garden, table, sand, webcam", "s_pieces", "m_small"),
+    ("Printing: a part is bad or does not fit", "k_brim", "m_print"),
+    ("The dart: building it or testing it", "d_drills", "m_dart"),
+    ("The launcher or the rover computer", "l_whole", "m_lr")])
+M("m_dart", "The dart: what is wrong?", [
+    ("Building the plastic dart in one evening, no motors", "v_12", "m_eve"),
+    ("The second evening: ten small tries with it", "v_06", "m_ev2"),
+    ("Light, WiFi, motors, battery", "b_boards", "m_elec"),
+    ("Something is stuck, loose or wobbles", "d_drills", "m_mech"),
+    ("Garden test: the dart did not do its job", "t_field", "m_gard")])
+M("m_lr", "Launcher or rover computer: what is wrong?", [
     ("Launcher: sled, springs, gears, winch", "l_whole", "m_laun"),
     ("Launcher: motor, fuse, wires, words on the screen", "l_box", "m_base"),
-    ("Rover computer, WiFi link, camera", "t_rover", "m_jet"),
-    ("Garden test: the dart did not do its job", "t_field", "m_gard")])
+    ("Rover computer, WiFi link, camera", "t_rover", "m_jet")])
 
 M("danger", "Danger now", [
     ("*It smokes, hisses, swells or burns", "t_batt", "x_fire"),
     ("*The launcher is drawn and something is wrong", "l_bar", "x_drawn"),
     ("*The big motor does not stop, or starts by itself", "l_motor", "x_run"),
+    ("*I hold the hand crank and it does not turn light", "w_gears", "x_crank"),
+    ("*The hand crank slipped out of my hand", "w_gears", "x_slip"),
     ("*A finger, hair or cloth is caught", "w_gears", "x_caught"),
+    ("*We hit a pipe or a cable while digging", "t_field", "x_dig"),
     ("*Somebody is hurt", None, "x_hurt"),
     ("*A spring broke or came off", "l_spring", "x_spring"),
     ("*The rope is tight and the dart is stuck", "t_field", "x_rope")])
@@ -50,12 +60,22 @@ E("x_fire", "Do not touch it. Everybody out. Call 000", [
 S("x_drawn", "Everybody behind the launcher. Nobody in front", [
     "Nobody goes near. Nobody walks in front, also not later.", "Press STOP. Pull the yellow plug by its string.", "<b>After that: no button, no hand.</b> The screen can say READY although the sled only hangs on the line.",
     "It stays loaded without power. There is no way to let it down gently: only a shot empties it.", "An adult and one more person must be here. Never alone.", "Safety glasses on."],
-    "ld_line", [("TM", "The screen can say READY although the sled only hangs on the line."), ("CE", "Two people. Yellow plug out, everybody back, nobody in front."), ("SF", "A drawn launcher cannot be let down again."), ("TM", "Red bar in from the left, in the window just in front of the sled")], "spring", btn="Plug is out. We all stand behind", pic="l_who")
+    "ld_line", [("TM", "The screen can say READY although the sled only hangs on the line."), ("CE", "Two people. Yellow plug out, everybody back, nobody in front."), ("SF", "A drawn launcher cannot be let down again."), ("CE", "Red bar in from the left, in the window just in front of the sled")], "spring", btn="Plug is out. We all stand behind", pic="l_who")
 E("x_run", "Everybody back, behind the launcher, at once", [
     "If it turns forward it will shoot: after about 1 second when it is drawn, after about 7 seconds when the sled is at the front. Then again and again.",
     "Pull the string of the yellow plug.", "No string? Wait until it has <b>just shot</b>. Then go in from behind and pull the yellow plug.",
     "Do not use it again before the motor driver is changed or checked."],
     [("CE", "a drawn launcher after about 1 second, one with the sled at the front after about 7 seconds")], kind="stop", pic="l_who", still="x_drawn")
+S("x_crank", "Keep holding the crank. Do not bring it up", ["The brake does not hold. If you let go, the springs hit it about three times as hard as they pull.", "Everybody else behind you. Nobody in front.",
+    "Is the heavy crate on the board? Then <b>push on, over the top and right round, until it shoots.</b>", "No crate on it? Keep holding and call the adult. The crank can lift the launcher.", "Then look: the sled is at the front. Only now let go.", "Springs off. Glasses and glove on."],
+    "xk1", [("L4", "Keep holding, do not bring it up. Push on, over the top and right round, until it shoots (the heavy crate must be on the board for that), then springs off."), ("L4", "hit the brake about three times as hard as they pull")], "spring", btn="It has shot. The springs are off", pic="w_gears")
+S("x_slip", "Stay behind. Finish this shot with slow hands", ["The springs fell back a little and hit the brake hard. That is nearly all it can take.", "Nobody in front. The dummy still lies in it? Then finish the shot, slowly. Never let go again.", "The handle does not turn light? Go back and tap <b>I hold the hand crank and it does not turn light</b>.", "It has shot, the sled is at the front: springs off.", "Not sure if it can hold? Hands off, everybody back, ask for help."],
+    "xk1", [("L4", "Finish that shot with slow hands, springs off, take the gears out")], "spring", btn="It has shot. The springs are off", pic="w_gears")
+E("xk1", "No spring goes on before you have looked inside", ["Springs off, crank off. Take the gears out.", "Look with a torch: the teeth, the <b>two small keys</b>, and the rib of the gear's axle. White, bent or cracked: new part.", "Put it together again as on the building sheet. Then the pull test with 5, 10 and 15 kg (tap What next)."],
+    [("L4", "look at the teeth, the two keys and the axle's rib before you draw again")], risk="spring", pic="w_brake", kind="stop", still="lbp")
+N["xk1"].update(sl="What next")
+E("x_dig", "Let go. Everybody away. Tell an adult", ["Leave the tool where it is. Do not pull it out.", "Everybody away from the place.", "<b>Gas smell, sparks or a cut cable:</b> far away, call <b>000</b>.", "No more digging here today."],
+    [("SC", "let go, leave the tool where it is, everybody away, tell an adult. Gas smell, sparks or a cut cable: far away, **000**.")], kind="stop", still="x_hurt")
 E("x_caught", "Pull the yellow plug, then the battery", [
     "Never turn the motor to get free.", "<b>Sled at the front:</b> an adult pulls the two bits of filament out of the small gear. Now the gears turn by hand.",
     "Hair or cloth: cut it.", "<b>Sled not at the front:</b> leave the bits in, take nothing off the launcher, call 000."],
@@ -76,7 +96,7 @@ E("xs2", "Take all springs off. No more shots today", ["Yellow plug out. Glasses
     "Lay the springs side by side. Throw out every spring that is longer than the others.", "Put a loop of thin rope through each new spring, round both pins: it catches the pieces."],
     [("CE", "Throw out every spring that is longer than the others."), ("H2", "1 screw from above at each end, pull both pins out to the side"), ("B3", "if the steel ever breaks, the line catches the pieces")], pic="l_spring", kind="stop", risk="spring")
 E("x_rope", "Stop the motor. The rope stays tight without power", ["Press STOP.", "Nobody stands in line with the rope. The dart can fly back along it.", "Loosen the rope: drive the rover towards the dart, or press RELEASE on the dart's page.",
-    "Never cut it: the dart is out there, and the rope flies back at you."], [("CE", "Never cut it: the dart is OUT there, and the rope flies back at you."), ("CE", "Loosen it by driving the rover towards the dart or by releasing the dart in the app")], kind="stop", pic="t_field", still="g_norel")
+    "Never cut it: the dart is out there, and the rope flies back at you."], [("CE", "Never cut it: the dart is OUT there, and the rope flies back at you."), ("CE", "Loosen it by driving the rover towards the dart or press RELEASE on the dart's web page")], kind="stop", pic="t_field", still="g_norel")
 
 # drawn launcher: the one way out, shared by every launcher path. First of all: does the gear hold the sled, or only the line?
 Q("ld_line", "Does the line between drum and rail give way about 1 cm?", ["Only the adult, from behind, glasses on. One finger on the line, nothing else.", "<b>Yes:</b> it is soft. The gear holds the sled.", "<b>No:</b> it is hard like a guitar string. The sled hangs on the line.", "No line on it? Answer Yes. No adult there? Answer: I don't know."],
@@ -94,15 +114,21 @@ S("ld_in", "Red bar in, from the left", ["One adult goes, from behind, and stand
 S("ld_nobar", "No bar. No hand goes near the rail", ["No window is free: nobody touches the rail, the springs, the gears or the crank.", "Do not force the bar. Do not turn the crank to make room for it.", "Everybody stays 2 m away and behind."], "ld_motn",
     [("BB", "No window is free in front of the yoke: nobody goes near.** Do not force the bar, do not turn the crank for it.")], "spring", btn="Everybody stands back")
 Q("ld_mot", "Does the big motor still work?", ["No burnt smell, the 20 A fuse is whole, the screen still shows moving numbers.", "Turning by hand crank, without a motor? Then answer No."], "ld_shoot", "ld_hand", "ld_hand",
-    [("H2", "Try to find the fault. If the motor runs again: bar out, everybody away, shoot.")], pic="l_motor")
+    [("H2", "Try to find the fault. If the motor runs again")], pic="l_motor")
 Q("ld_motn", "Does the big motor still work?", ["No burnt smell, the 20 A fuse is whole, the screen still shows moving numbers.", "Turning by hand crank, without a motor? Then answer No.", "Without the red bar no hand may go near. Only the motor can empty it now."], "ld_shoot", "ask_s", "ask_s",
     [("H2", "No window is free there: no hand goes near. Everybody out, ask for help in the chat.")], pic="l_motor")
 E("ld_shoot", "Empty it with one shot, by motor", ["Look from 2 m: is the dart or the dummy in the launcher and tied to the rope? <b>Never shoot it empty.</b>", "The space in front is free: 20 m long, 10 m wide. Glasses on.",
-    "Everybody behind. Red bar out if it was in. The cross piece leans on it? <b>Never pull it out</b>: leave it, everybody back, ask for help.", "Yellow plug in. You had sent <code>fire</code> before? Then the rover computer asks what you saw. Type: <code>i looked, the sled is on the gear, the line is soft</code>", "Send <code>clear</code>, then <code>cock</code>. It goes on from where it stopped.",
+    "You had sent <code>fire</code> before? Then the rover computer is locked. With the red bar <b>in</b>, type there two lines: <code>i looked, the sled is on the gear, the line is soft</code> and then <code>i looked from 2 m, the red bar is in</code>. <b>No bar in? It stays locked:</b> everybody back, ask for help.",
+    "Everybody behind. Red bar out if it was in. The cross piece leans on it? <b>Never pull it out</b>: leave it, everybody back, ask for help.", "Yellow plug in. Send <code>clear</code>, then <code>cock</code>. It goes on from where it stopped.",
     "Send <code>arm</code>, then <code>fire</code> with the number. <code>arm</code> says NOT_SEATED? Look again that the dart is in, send <code>cal seated</code>, then <code>arm</code>.",
     "It flies after about 10 seconds, sometimes only after 2 minutes. Nobody moves until then.", "Nothing flew: <b>no second try with clear and cock.</b> Plug out, 2 minutes, then tap Nothing flew.", "It flew: pull the yellow plug, take the springs off, and choose your fault again."],
     [("BB", "Bar out, area clear, dart or dummy in the launcher and tied to the line. `clear`, `cock`."), ("SF", "Never shoot an empty launcher with springs on."), ("TM", "sometimes up to 2 minutes"), ("TH", "The yoke leans on the red bar? Never pull the bar out first."), ("TM", "20 m long, 10 m"), ("BB", "look from 2 m away that the dart is in and tied on, then `cal seated`")],
-    pic="l_who", kind="stop", still="ask_s", risk="spring")
+    pic="l_who", kind="stop", still="ld_again", risk="spring")
+Q("ld_again", "Plug out, 2 minutes over. Feel the rope again: does it give way about 1 cm?", ["The sled may hang on the rope now. So <b>feel the rope first</b>, before any crank.", "Only the adult, from behind, glasses on. One finger on the rope between drum and rail, nothing else.", "Hard like a guitar string: answer No.", "No adult there? Answer: I don't know."], "ld_bar2", "ld_hang", "ask_s",
+    [("SG", "feel the line again first, as in step 2."), ("CE", "The adult, from behind, one finger on the line between drum and rail:")], pic="l_who")
+Q("ld_bar2", "Is a window free in the rail, just in front of the cross piece?", ["Look from the side, 2 m away. Never step in front.", "You need the window <b>in front of</b> the cross piece, never one behind it."], "ld_in2", "ask_s", "ask_s", [("BB", "use the window just in front of the yoke, never one behind it.")], pic="l_bar")
+S("ld_in2", "Red bar in again, from the left", ["One adult goes, from behind, and stands on the left.", "Red bar from the left through both walls, just in front of the cross piece. Let go: it hooks itself in.", "Nobody in front, also now.", "Battery out."], "ld_hand",
+    [("SG", "It gives way: bar in again as in step 3, then go on with step 5."), ("L4", "it slides back 3 mm and its hook sits behind the far wall")], "spring", btn="The bar is in, battery is out", pic="l_mark")
 E("ld_hand", "Empty it with the hand crank. An adult does it", ["No adult here who can do it? Keep everybody out, somebody stays and watches, ask for help.", "Glasses on. <b>The red bar is in, the battery is out.</b>",
     "With a motor: tape off, two bits of filament out of the small gear. Push the plain end in with pliers, grip the melted head on the other side and pull. It may click once.",
     "With a motor: free the drum. Turn the small gear by hand about a quarter turn, the top of the big main gear moves to the <b>front</b>, until it stops. Never push past the stop. Pull lightly at the line: the drum must turn. It does not? No crank, everybody back, ask for help.",
@@ -300,17 +326,17 @@ RULE = ("WI", "Never have USB and the power loop plug in at the same time.")
 Q("dk1", "Is anything hot, or does it smell?", "Hold a finger near the boards and the battery, do not touch.", "sh1", "dk2", "sh1", [("WI", "Nothing moves, nothing gets")], pic="b_loopplug")
 Q("dk2", "Push the loop plug in once more. A light now?", ["USB cable out. Hold the white socket at the tail (left) with two fingers and push the loop plug in to the end.", "Look at the small computer: a tiny light."], "dk2e", "dk3", "dk3", [("EB", "the XIAO LED lights, nothing smells"), RULE], st=ON, pic="d5")
 E("dk2e", "The plug was not in all the way", ["It belongs into the white socket with <b>two</b> pins, tail, left. <b>Never into the one with three pins:</b> it would short a cell.", "Push it to the end every time. Until the tail cover is on, hold the socket with two fingers.", "It goes dark again when you shake it: the contact is weak. Measure as in the next question."], [("EB", "loop plug not making contact"), ("WI", "there: it would short a cell")], st=ON, pic="d5", still="dk3")
-Q("dk3", "Do the two battery cells together show 6.8 to 8.4 volts?", "The white socket with THREE pins at the tail, on the right. Pin 1 has a small triangle. Take the tape off, measure, put the tape back.", "dk4", "dk3n", "h_volt",
-    [("R10", "plus at pin 3 of the white 3-pin socket, minus at pin 1: 6.8 to 8.4 V")], st=OFF, m=("VOLT", "pin 3 of the 3-pin socket", "pin 1 of the 3-pin socket", "6.8 to 8.4 volts, no minus sign", "These pins are the bare cells. The two tips must never touch."), pic="b_chg31")
-Q("dk3n", "Does it show 0, or a minus sign?", "A number between 1 and 6.8 without a minus sign: answer No.", "dk3a", "dv_low", "ask", [("EB", "a cell in backwards, a contact not touching")], st=OFF, pic="b_chg31")
-E("dk3a", "A cell is the wrong way round or does not touch", ["Loop plug out, USB out. On a cell only the <b>button</b> is plus. The rim right round it is minus: a ring of Kapton tape must cover the rim.", "Front cell: flat end to the spring at the nose side. Then the thin metal strip. Rear cell: its button to the rear plate.", "Look at spring, strip and plate: do they touch the cells?", "Measure again: 6.8 to 8.4 volts."],
+Q("dk3", "Do the two battery cells together show 7.4 to 8.4 volts?", "The white socket with THREE pins at the tail, on the right. Pin 1 has a small triangle. Take the tape off, measure, put the tape back.", "dk4", "dk3n", "h_volt",
+    [("R10", "plus at pin 3 of the white 3-pin socket, minus at pin 1: 7.4 to 8.4 V")], st=OFF, m=("VOLT", "pin 3 of the 3-pin socket", "pin 1 of the 3-pin socket", "7.4 to 8.4 volts, no minus sign", "These pins are the bare cells. The two tips must never touch."), pic="b_chg31")
+Q("dk3n", "Does it show 0, or a minus sign?", "A number between 1 and 7.4 without a minus sign: answer No.", "dk3a", "dv_low", "ask", [("EB", "a cell in backwards, a contact not touching")], st=OFF, pic="b_chg31")
+E("dk3a", "A cell is the wrong way round or does not touch", ["Loop plug out, USB out. On a cell only the <b>button</b> is plus. The rim right round it is minus: a ring of Kapton tape must cover the rim.", "Front cell: flat end to the spring at the nose side. Then the thin metal strip. Rear cell: its button to the rear plate.", "Look at spring, strip and plate: do they touch the cells?", "Measure again: 7.4 to 8.4 volts."],
     [("EB", "cells out; check the spring and plates, cell direction (base forward)"), ("P10", "Cell 1 (front), flat end to the spring."), ("P10", "over the whole rim: the rim is minus")], pic="d8", st=OFF)
 Q("dk4", "Does the battery board give the same volts?", ["Top cover off. IN- is printed on the voltage converter (the board with the tiny brass screw, near the nose).", "Pin 1 of the white socket with TWO pins, tail, left side."], "dk5", "dk4n", "h_volt",
-    [("WI", "loop socket pin 1 (red probe) to MP1584 IN- (black): 6.8 to 8.4 V, no minus sign")], st=OFF, m=("VOLT", "pin 1 of the 2-pin socket", "IN- on the voltage converter", "6.8 to 8.4 volts", "0 volts: the battery board is asleep."), pic="b_loop_in")
-E("dk4n", "Wake the battery board", ["It goes to sleep when the cells go in. That is normal.", "Loop plug <b>out</b>, USB <b>out</b>.", "Hold a 1000 ohm resistor for <b>one second</b> between pin 1 of the 3-pin socket and IN- on the voltage converter.", "Measure again: 6.8 to 8.4 volts. The charger does not wake it.", "Still 0: look at the joints of the thick black wire 12 and the red wire 7."],
+    [("WI", "loop socket pin 1 (red probe) to MP1584 IN- (black): 7.4 to 8.4 V, no minus sign")], st=OFF, m=("VOLT", "pin 1 of the 2-pin socket", "IN- on the voltage converter", "7.4 to 8.4 volts", "0 volts: the battery board is asleep."), pic="b_loop_in")
+E("dk4n", "Wake the battery board", ["It goes to sleep when the cells go in. That is normal.", "Loop plug <b>out</b>, USB <b>out</b>.", "Hold a 1000 ohm resistor for <b>one second</b> between pin 1 of the 3-pin socket and IN- on the voltage converter.", "Measure again: 7.4 to 8.4 volts. The charger does not wake it.", "Still 0: look at the joints of the thick black wire 12 and the red wire 7."],
     [("R10", "Wake it with a 1 k resistor: hold it for one second between pin 1 of"), ("EB", "wake it: loop plug OUT, USB out")], pic="b_wake", st=OFF)
 Q("dk5", "Loop plug in. Does the voltage converter give 5 volts?", "Clip the tips on first, then push the loop plug in. Hands away.", "dk6", "dk5n", "h_volt", [("EB", "| MP1584 OUT+ | 5.00 to 5.08 V |")], st=ON, m=("VOLT", "OUT+ on the voltage converter", "OUT- on the voltage converter", "5.00 to 5.08 volts", ""), pic="b_mp_out")
-Q("dk5n", "Does the battery reach the converter?", "The same board, the other end.", "d51", "dk5e", "h_volt", [("EB", "| Loop pin 2 to MP1584 IN+ | beeps |")], st=ON, m=("VOLT", "IN+ on the voltage converter", "IN- on the voltage converter", "6.8 to 8.4 volts", ""), pic="b_mp_in")
+Q("dk5n", "Does the battery reach the converter?", "The same board, the other end.", "d51", "dk5e", "h_volt", [("EB", "| Loop pin 2 to MP1584 IN+ | beeps |")], st=ON, m=("VOLT", "IN+ on the voltage converter", "IN- on the voltage converter", "7.4 to 8.4 volts", ""), pic="b_mp_in")
 E("dk5e", "The thick red wire 8 or the loop plug", ["Loop plug out. Meter on beep: pin 2 of the 2-pin socket to IN+ on the converter must beep.", "No beep: solder wire 8 again at both ends.", "It beeps: the loop plug itself is broken. Its two contacts must beep to each other."],
     [("EB", "| Loop pin 2 to MP1584 IN+ | beeps |"), ("EB", "no beep with the shorting plug out, beep with it in")], pic="b_mp_in", st=OFF)
 Q("dk6", "Does the small computer get its volts?", "The pad marked 5V on the small computer (the thumbnail board with the USB socket, at the tail).", "dk6y", "dk6n", "h_volt", [("EB", "| XIAO 5V pin (after the diode) | 4.55 to 4.85 V |")], st=ON, m=("VOLT", "5V on the small computer", "IN- on the voltage converter", "4.55 to 4.85 volts", ""), pic="b_x5v")
@@ -318,7 +344,7 @@ E("dk6n", "The small diode or its wires", ["Loop plug out.", "The diode is the s
     [("EB", "red probe on MP1584 OUT+, black on XIAO 5V: 0.15 to 0.45 V"), ("WI", "stripe toward")], pic="b_x5v", st=OFF)
 E("dk6y", "It has power but no program, or it is broken", ["Loop plug <b>out</b>. Now the USB cable in, and load the program again.", "No light with the USB cable either: this small computer is broken. There is a spare one.", "Before you solder the spare in: find out why. The first one died because it was wired with the battery on."],
     [("RD", "this board is broken, use the other"), ("WI", "The first XIAO died from wiring with the battery live."), RULE], still="du1", st=USB)
-E("dv_low", "Charge the cells first", ["Loop plug out.", "Each cell must show 3.0 to 4.2 volts. A cell under 3.0 volts: do not use it any more.", "Charge them, then measure again: 6.8 to 8.4 volts together. Start work only above 7.4."],
+E("dv_low", "Charge the cells first", ["Loop plug out.", "Each cell must show 3.0 to 4.2 volts. A cell under 3.0 volts: do not use it any more.", "Charge them, then measure again: 7.4 to 8.4 volts together. Below 7.4: do not start."],
     [("EB", "each 3.0 to 4.2 V on the meter as you find it (lower: do not use it)"), ("WI", "Under 7.4 V: charge first.")], pic="b_chg31", st=OFF, still="sc1")
 
 Q("du1", "Is the loop plug out of the dart?", "Never both. Loop plug out before the USB cable goes in.", "du2", "du1n", "du1n", [RULE], st=USB, pic="d5")
@@ -399,7 +425,7 @@ Q("n0", "Does the page show a fault word in the first line?", "For example IDLE 
 E("n0y", "Press STOP first", ["A fault stays on until you press STOP.", "Write the word down, then choose <b>A fault word on the page</b>."], [("FM", "A fault stays on (phase `FAULT`, everything off, disarmed) until `/stop`")], still="m_word", st=ON)
 Q("n01", "Is the loop plug in, and the USB cable out?", "On the USB cable alone no motor can turn. That is on purpose.", "n02", "n01n", "n01n", [("RD", "Nothing can move on USB alone: the motors get power only from the battery side.")], st=ON, pic="d5")
 E("n01n", "USB out, loop plug in", "Then try the key again. Hands away from the drills.", [("RD", "Nothing can move on USB alone")], still="n02", st=ON)
-Q("n02", "Do the motor drivers get the battery?", "The two small driver boards on the upper tray. VIN is the second pad from the end with the two square pads, right row.", "n03", "n02n", "h_volt", [("EB", "| DRV#1 VIN, DRV#2 VIN (the motor rail, after the INA219) | 8.0 V")], st=ON, m=("VOLT", "VIN on the front motor driver", "GND beside it (square pad)", "6.8 to 8.4 volts", "The two pads are neighbours: do not slip."), pic="b_vin1")
+Q("n02", "Do the motor drivers get the battery?", "The two small driver boards on the upper tray. VIN is the second pad from the end with the two square pads, right row.", "n03", "n02n", "h_volt", [("EB", "| DRV#1 VIN, DRV#2 VIN (the motor rail, after the INA219) | 8.0 V")], st=ON, m=("VOLT", "VIN on the front motor driver", "GND beside it (square pad)", "7.4 to 8.4 volts", "The two pads are neighbours: do not slip."), pic="b_vin1")
 E("n02n", "Wire 9, 10 or 11 is open", ["Loop plug out.", "The way of the motor current: IN+ on the converter, wire 9, current sensor, wire 10, front driver, wire 11, rear driver.", "Meter on beep, one step after the other, from IN+ on. The first step without a beep is the bad wire."], [("EB", "| MP1584 IN+ to DRV#1 VIN | beeps (through wire 9, the shunt and wire 10); the same for DRV#2 VIN |")], pic="b_vin1", st=OFF)
 Q("n03", "Are the drivers awake?", "SLP must have 3.3 volts. It is the last but one pad in the left row.", "n04", "n03n", "h_volt", [("EB", "| XIAO 3V3, DRV#1 SLP, DRV#2 SLP | 3.25 to 3.35 V |")], st=ON, m=("VOLT", "SLP on the front motor driver", "GND (square pad, same row)", "3.25 to 3.35 volts", "Then the same on the rear driver."), pic="b_slp1")
 E("n03n", "Wire 23 or 24 is open", ["Loop plug out.", "Wire 23: from 3V3 on the small computer to SLP on the front driver. Wire 24: from there to SLP on the rear driver.", "On a purple board SLP is called EEP.", "Never put 3V3 on VCC or VIN: that destroys the small computer."], [("BT", "look at wires 23 and 24, then with power on SLP must read 3.3 V"), ("WI", "EEP = SLP")], pic="b_slp1", st=OFF)
@@ -489,13 +515,13 @@ Q("c22", "Is the program LiIo, BALANCE, 2S, 0.5 A?", "Read it on the screen, wor
 E("c22n", "Stop. Set the right program", ["Dart: <b>LiIo, BALANCE, 2S, 0.5 A</b>.", "The program for the flat pack (LiPo, 3S) would overcharge the round cells. They can burn.", "It is wrong and already running? Off at the wall, watch the cells from a distance for an hour."], [("EB", "Never the LiPo 3S program."), ("CB", "Look at the program twice: LiPo for the flat pack, LiIo for the round cells")], kind="stop", still="c23", risk="battery")
 Q("c23", "Does it show about 8.2 volts and stop?", "The big charger stops the round cells at 4.1 volts each.", "c23y", "c24", "c24", [("EB", "LiIo on the B6 stops at 4.1 V per")], risk="battery")
 E("c23y", "Finished. The dart is full", "8.2 volts is full on this charger. It is gentle on the cells.", [("EB", "cell (8.2 V): a little under full, gentle on the cells")], kind="ok", risk="battery")
-E("c24", "Measure the cells", ["Charger off, lead out of the dart. Loop plug out.", "3-pin socket: pin 2 to pin 1 is one cell, pin 3 to pin 2 the other. Each must show 3.4 to 4.2 volts.", "One cell 0 or much lower: a contact does not touch, or the cell is dead."], [("EB", "Pin 2 to pin 1: 3.4 to 4.2 V (cell 1)."), ("EB", "| Pack reads 0 V or one cell 0 V at the charge socket |")], pic="b_chg31", risk="battery")
+E("c24", "Measure the cells", ["Charger off, lead out of the dart. Loop plug out.", "3-pin socket: pin 2 to pin 1 is one cell, pin 3 to pin 2 the other. Each must show 3.7 to 4.2 volts.", "One cell 0 or much lower: a contact does not touch, or the cell is dead."], [("EB", "Pin 2 to pin 1: 3.7 to 4.2 V (cell 1)."), ("EB", "| Pack reads 0 V or one cell 0 V at the charge socket |")], pic="b_chg31", risk="battery")
 Q("c3", "Is the program LiPo, BALANCE, 3S, 5.2 A or less?", "Read it word by word. The small white plug of the pack is in as well.", "c32", "c3n", "c3n", [("CB", "LiPo, BALANCE, 3S, 5.2 A or less. White plug in as well")], pic="t_batt", risk="battery")
 E("c3n", "Stop. Set the right program", ["Flat pack: <b>LiPo, BALANCE, 3S, 5.2 A or less</b>, white plug in as well.", "Never the LiIo program for the round cells."], [("CB", "LiPo, BALANCE, 3S, 5.2 A or less. White plug in as well")], kind="stop", still="c32", risk="battery")
 Q("c32", "Is the whole pack at 9.0 volts or more?", "Pack alone, at rest. Meter at its yellow plug, the two metal tubes inside: + and - are printed on the plastic.", "c32y", "c32n", "h_volt", [("EB", "Under 9.0 V at rest: do not recharge it.")], m=("VOLT", "+ inside the yellow plug", "- inside the yellow plug", "9.0 to 12.6 volts", "The two tips must never touch: this pack can push over 100 A."), pic="t_batt", risk="battery")
 E("c32n", "It was run flat. Do not charge it", ["Under 9.0 volts at rest it stays as it is.", "Tape the plugs, keep it outside on concrete.", "Take it to a battery drop-off. Call first."], [("CB", "Swollen, dented, wet or run flat, but cold"), ("CB", "Do not charge it and do not use it.")], kind="stop", still="x_fire", risk="battery")
 E("c32y", "The pack is good. Plug everything in again", ["Thick plug and the small white plug, both to the end.", "Start again. 12.6 volts is full.", "The message comes again: write it down word by word. Our papers do not list the charger's messages; its booklet does."], [("CB", "| Full | 12.6 V | 8.2 to 8.4 V |")], risk="battery")
-Q("dv1", "Is the number between 6.8 and 8.4?", "Page, third line, no motor running. Or measure.", "dv2", "dv_low", "h_volt", [("RD", "a rail of 6.8 to 8.4 V")], st=OFF, m=("VOLT", "pin 3 of the 3-pin socket", "pin 1 of the 3-pin socket", "6.8 to 8.4 volts", ""), pic="b_chg31")
+Q("dv1", "Is the number between 7.4 and 8.4?", "Page, third line, no motor running. Or measure.", "dv2", "dv_low", "h_volt", [("RD", "a rail of 7.4 to 8.4 V")], st=OFF, m=("VOLT", "pin 3 of the 3-pin socket", "pin 1 of the 3-pin socket", "7.4 to 8.4 volts", ""), pic="b_chg31")
 Q("dv2", "Do page and meter agree within 0.15 volts?", "Measure IN+ to IN- on the voltage converter while the loop plug is in. Compare with <code>rail</code> on the page.", "dv2y", "dv2n", "h_volt", [("BT", "`rail` on the page: within 0.15 V")], st=ON, m=("VOLT", "IN+ on the voltage converter", "IN- on the voltage converter", "the same as the page, 0.15 volts more or less", ""), pic="b_mp_in")
 E("dv2y", "All is good", ["Under 7.4 volts: charge before you work.", "Under 6.8 the page says <code>low</code>, under 6.4 <code>critical</code> and AUTO is refused."], [("FM", "under 6.8 V `low`, under 6.4 V `critical`")], kind="ok", st=ON)
 E("dv2n", "A bad joint at wire 8, 9 or 10", ["Loop plug out.", "Heat these joints again: wire 8 and 9 at IN+ on the converter, 9 and 10 at the current sensor.", "Is the big resistor on the current sensor marked <b>R100</b>?"], [("EB", "more means a bad joint on wire 8, 9 or 10")], pic="b_mp_in", st=OFF)

@@ -29,12 +29,12 @@
   "digging in": {
    "1 to 2 s": {
     "runs": 71,
-    "warned before the stop": 26.0,
+    "warned before the stop": 59.0,
     "at least 2 s before": 0.0,
-    "seconds before the stop, median": 0.0,
-    "worst tenth": -0.2,
+    "seconds before the stop, median": 0.2,
+    "worst tenth": 0.0,
     "cm before the stop, median": 0.0,
-    "seconds before the word STUCK, median": 2.3
+    "seconds before the word STUCK, median": 2.5
    },
    "2 to 4 s": {
     "runs": 72,
@@ -47,7 +47,7 @@
    },
    "4 to 8 s": {
     "runs": 66,
-    "warned before the stop": 65.0,
+    "warned before the stop": 66.0,
     "at least 2 s before": 59.0,
     "seconds before the stop, median": 2.6,
     "worst tenth": 1.9,
@@ -56,10 +56,10 @@
    },
    "all": {
     "runs": 209,
-    "warned before the stop": 162.0,
+    "warned before the stop": 196.0,
     "at least 2 s before": 61.0,
     "seconds before the stop, median": 0.8,
-    "worst tenth": -0.1,
+    "worst tenth": 0.1,
     "cm before the stop, median": 2.0,
     "seconds before the word STUCK, median": 2.9
    },
@@ -96,12 +96,12 @@
   "digging in": {
    "1 to 2 s": {
     "runs": 71,
-    "warned before the stop": 27.0,
+    "warned before the stop": 59.0,
     "at least 2 s before": 0.0,
-    "seconds before the stop, median": 0.0,
-    "worst tenth": -0.2,
+    "seconds before the stop, median": 0.2,
+    "worst tenth": 0.0,
     "cm before the stop, median": 0.0,
-    "seconds before the word STUCK, median": 3.2
+    "seconds before the word STUCK, median": 3.4
    },
    "2 to 4 s": {
     "runs": 72,
@@ -110,11 +110,11 @@
     "seconds before the stop, median": 0.9,
     "worst tenth": 0.4,
     "cm before the stop, median": 2.0,
-    "seconds before the word STUCK, median": 3.7
+    "seconds before the word STUCK, median": 3.8
    },
    "4 to 8 s": {
     "runs": 66,
-    "warned before the stop": 65.0,
+    "warned before the stop": 66.0,
     "at least 2 s before": 58.0,
     "seconds before the stop, median": 2.6,
     "worst tenth": 1.9,
@@ -123,10 +123,10 @@
    },
    "all": {
     "runs": 209,
-    "warned before the stop": 163.0,
+    "warned before the stop": 196.0,
     "at least 2 s before": 60.0,
     "seconds before the stop, median": 0.8,
-    "worst tenth": -0.1,
+    "worst tenth": 0.1,
     "cm before the stop, median": 2.0,
     "seconds before the word STUCK, median": 3.7
    },

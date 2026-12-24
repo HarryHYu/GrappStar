@@ -104,7 +104,7 @@ shot("FG.jpg", [("s", vf(sp), GREY), ("t", vf(tr), YEL), ("g", vf(s1), GREY), ("
 # the sheet ------------------------------------------------------------------------------------------------------------------------------------
 g0, h0 = PR["0_PLA_fit_coupon"]["grams"], PR["0_PLA_fit_coupon"]["est_hours"]; g1, h1 = PR["0b_TPU_fit_coupon_rings"]["grams"], PR["0b_TPU_fit_coupon_rings"]["est_hours"]
 def tm(h): return "about %d min" % (round(h * 60 / 5) * 5) if h < 1 else "about %d h %02d min" % (int(h), round((h % 1) * 60 / 5) * 5 % 60) if round((h % 1) * 60 / 5) * 5 < 60 else "about %d h" % (int(h) + 1)
-bl = ([("box", "Round 10: this fit test is the same as in the last round. Printed and answered already? Then you do not need this sheet.")] if R.ten(PK) else []) + [
+bl = ([("box", "Round " + R.rnd(PK) + ": this fit test is the same as in the last round. Printed and answered already? Then you do not need this sheet.")] if R.ten(PK) else []) + [
  ("p", "This is the first dart print. It is one plate of small test pieces. You push them together (and your real motors into them) and write down which size "
        "feels right. The big dart parts are then made to fit your printer, so they do not have to be printed twice."),
  ("t", [["File", "Material", "Settings", "Time, weight"],

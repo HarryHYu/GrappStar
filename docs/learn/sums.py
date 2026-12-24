@@ -44,19 +44,19 @@ def work():
     say("simulation: energy", s34["energy_j"], "14.78 J")
 
     # 2 speed -------------------------------------------------------------------------------------------------
-    m = 0.255 + 0.147 + 0.053 + 0.029
+    m = round(d["cad"]["dart_kg"], 3) + round(d["cad"]["carriage_kg"], 3) + 0.053 + round(d["spin_up"]["mass_eff_g"] / 1000, 3)      # the same sled and drum as in the simulation
     loss = s34["hand_check"]["lost_j"]
     left = 14.8 - loss
     v = math.sqrt(2 * left / m)
-    say("moving mass", m, "0.484 kg")
-    say("loss (from the simulation's friction)", loss, "2.1 J")
-    say("energy left", left, "12.7 J")
-    say("speed", v, "7.23 m/s")
+    say("moving mass", m, "0.492 kg")
+    say("loss (from the simulation's friction)", loss, "2.15 J")
+    say("energy left", left, "12.65 J")
+    say("speed", v, "7.17 m/s")
     say("speed without any loss", math.sqrt(2 * 14.8 / m), "7.8 m/s")
     say("simulation: speed", s34["v_muzzle"], "7.24 m/s")
     say("energy in the dart", .5 * .255 * 7.24 ** 2, "6.7 J")
     say("share in the dart, percent", 100 * .5 * .255 * 7.24 ** 2 / 14.8, "45 %")
-    say("start push", 3 * F2 / m / G, "22 g")
+    say("start push", 3 * F2 / m / G, "21 g")
 
     # 3 throw -------------------------------------------------------------------------------------------------
     v0, h = 7.24, 0.47
@@ -204,7 +204,7 @@ def work():
     say("simulation: half the brake", s34["range_by_pad"]["0.25"], "5.2 m")
     say("simulation: three times the brake", s34["range_by_pad"]["1.5"], "3.6 m")
     say("strength at the main shaft when held still", 1.978 * 6, "11.9 N m")
-    say("speed in km/h", 7.23 * 3.6, "26 km/h")
+    say("speed in km/h", 7.17 * 3.6, "26 km/h")
     say("missing way of the teeth", 241 - 212, "29 mm")
     say("draw: way at the stop", c["travel_mm_at_cock_stop"], "233 mm")
 

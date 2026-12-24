@@ -1,0 +1,85 @@
+1. DRAG IN N at the rover. Best (low to high). Line slides along behind the rover, nobody brakes it.
+   1 mm Dyneema, 0.6 g/m
+      sand      10 m: 0.03 (0.02 to 0.05)   20 m: 0.06 (0.04 to 0.09)   50 m: 0.15 (0.09 to 0.24)
+      gravel    10 m: 0.04 (0.02 to 0.06)   20 m: 0.07 (0.04 to 0.12)   50 m: 0.18 (0.10 to 0.29)
+      grass     10 m: 0.05 (0.02 to 0.09)   20 m: 0.09 (0.05 to 0.18)   50 m: 0.24 (0.12 to 0.44)
+   kitchen string, brick line 1.5 to 2 mm, 1.7 g/m
+      sand      10 m: 0.08 (0.05 to 0.13)   20 m: 0.17 (0.10 to 0.27)   50 m: 0.42 (0.25 to 0.67)
+      gravel    10 m: 0.10 (0.06 to 0.17)   20 m: 0.20 (0.12 to 0.33)   50 m: 0.50 (0.29 to 0.83)
+      grass     10 m: 0.13 (0.07 to 0.25)   20 m: 0.27 (0.13 to 0.50)   50 m: 0.67 (0.33 to 1.25)
+   2 mm polyester cord, 3.2 g/m
+      sand      10 m: 0.16 (0.09 to 0.25)   20 m: 0.31 (0.19 to 0.50)   50 m: 0.78 (0.47 to 1.26)
+      gravel    10 m: 0.19 (0.11 to 0.31)   20 m: 0.38 (0.22 to 0.63)   50 m: 0.94 (0.55 to 1.57)
+      grass     10 m: 0.25 (0.13 to 0.47)   20 m: 0.50 (0.25 to 0.94)   50 m: 1.26 (0.63 to 2.35)
+   washing line 4 mm, 10.0 g/m
+      sand      10 m: 0.49 (0.29 to 0.78)   20 m: 0.98 (0.59 to 1.57)   50 m: 2.45 (1.47 to 3.92)
+      gravel    10 m: 0.59 (0.34 to 0.98)   20 m: 1.18 (0.69 to 1.96)   50 m: 2.94 (1.72 to 4.91)
+      grass     10 m: 0.78 (0.39 to 1.47)   20 m: 1.57 (0.78 to 2.94)   50 m: 3.92 (1.96 to 7.36)
+
+   One corner of 90 degrees multiplies what hangs behind it by 1.50 / 1.82 / 2.19 (low / best / high), two by 2.26 / 3.30 / 4.81 , three by 3.40 / 5.99 / 10.55
+   50 m on grass, corners 0 / 1 / 2 / 3:
+      1 mm Dyneema                            0.2 / 0.3 / 0.5 / 0.7 N;  with a hand that brakes with 1 N: 1.2 / 2.1 / 3.8 / 6.7
+      kitchen string, brick line 1.5 to 2 mm  0.7 / 0.9 / 1.4 / 2.0 N;  with a hand that brakes with 1 N: 1.7 / 2.8 / 4.7 / 8.0
+      2 mm polyester cord                     1.3 / 1.8 / 2.6 / 3.8 N;  with a hand that brakes with 1 N: 2.3 / 3.6 / 5.9 / 9.8
+      washing line 4 mm                       3.9 / 5.5 / 8.0 / 11.9 N;  with a hand that brakes with 1 N: 4.9 / 7.3 / 11.3 / 17.9
+
+   WHAT A ROVER CAN PULL on loose sand, N: 2 kg: 5 (4 to 7), 5 kg: 13 (10 to 17), 20 kg: 51 (39 to 69)
+   THE ROPE STOPS THE ROVER at this length in m, grass, hand brakes with 1 N. Best (bad case: high frictions, low grip). Corners 0 / 1 / 2 / 3
+      1 mm Dyneema                              2 kg: 871 (331) / 495 (123) / 188 (0) / 0 (0)
+      1 mm Dyneema                              5 kg: 2496 (998) / 1649 (540) / 985 (212) / 474 (0)
+      1 mm Dyneema                             20 kg: 10621 (4331) / 7419 (2628) / 4970 (1462) / 3158 (701)
+      kitchen string, brick line 1.5 to 2 mm    2 kg: 307 (117) / 175 (43) / 66 (0) / 0 (0)
+      kitchen string, brick line 1.5 to 2 mm    5 kg: 881 (352) / 582 (191) / 348 (75) / 167 (0)
+      kitchen string, brick line 1.5 to 2 mm   20 kg: 3749 (1529) / 2618 (928) / 1754 (516) / 1115 (247)
+      2 mm polyester cord                       2 kg: 163 (62) / 93 (23) / 35 (0) / 0 (0)
+      2 mm polyester cord                       5 kg: 468 (187) / 309 (101) / 185 (40) / 89 (0)
+      2 mm polyester cord                      20 kg: 1991 (812) / 1391 (493) / 932 (274) / 592 (131)
+      washing line 4 mm                         2 kg: 52 (20) / 30 (7) / 11 (0) / 0 (0)
+      washing line 4 mm                         5 kg: 150 (60) / 99 (32) / 59 (13) / 28 (0)
+      washing line 4 mm                        20 kg: 637 (260) / 445 (158) / 298 (88) / 189 (42)
+
+2. DRUM. 50 m of line. At the person: the rover drags. On the rover: line lies still, the rover carries it and pulls against the drum's brake (0.5 N).
+   1 mm Dyneema: on the rover 30 g of line plus a drum of 50 to 100 g (GUESSED); at the person, corners 0 / 1 / 2 / 3, brake 0.5 N: 0.7 / 1.2 / 2.1 / 3.7 N
+   kitchen string, brick line 1.5 to 2 mm: on the rover 85 g of line plus a drum of 50 to 100 g (GUESSED); at the person, corners 0 / 1 / 2 / 3, brake 0.5 N: 1.2 / 1.8 / 3.0 / 5.0 N
+   2 mm polyester cord: on the rover 160 g of line plus a drum of 50 to 100 g (GUESSED); at the person, corners 0 / 1 / 2 / 3, brake 0.5 N: 1.8 / 2.7 / 4.2 / 6.8 N
+   share of a 2 kg rover's pull taken by 20 m of string, corners 0 to 3, brake 0.5 N: 15 % / 25 % / 43 % / 75 %
+   THE RESCUE goes round the same corners. Hand pulls 100 N, the rover gets: 0 corners 100 N (100 to 100), 1 corners 55 N (46 to 66), 2 corners 30 N (21 to 44), 3 corners 17 N (9 to 29)
+   A winch ON the rover has it the other way round: the rover gets all of its pull, the far end feels only that smaller part.
+   Slack: a line laid in a quarter circle of 5 m radius is 0.78 m longer than the straight way. So much comes in before it pulls.
+
+3. LINE AND WHEELS on the test cart (wheels reach 145 mm from the middle, 105 mm to the side)
+   tied to the deck's edge              a tight line touches a wheel when the rover has turned 75 degrees
+   tied to the wide bar                 a tight line touches a wheel when the rover has turned 105 degrees
+   tail 20 cm longer than the wheels    a tight line touches a wheel when the rover has turned 152 degrees
+   tail 40 cm                           a tight line touches a wheel when the rover has turned 165 degrees
+   string held 5 cm high with 0.5 N: first touches the ground 1.7 m behind the rover (0.1 N: 0.8 m)
+   string held 30 cm high with 0.5 N: first touches the ground 4.2 m behind the rover (0.1 N: 1.9 m)
+   string held 50 cm high with 0.5 N: first touches the ground 5.5 m behind the rover (0.1 N: 2.4 m)
+   2 kg, axles 196 mm apart, tips backwards with a level pull at 5 cm: 38 N; at 50 cm: 3.8 N
+   5 kg, axles 196 mm apart, tips backwards with a level pull at 5 cm: 96 N; at 50 cm: 9.6 N
+   20 kg, axles 196 mm apart, tips backwards with a level pull at 5 cm: 385 N; at 50 cm: 38.5 N  (a rover of 20 kg is longer in truth and stands better)
+
+4. PERSON AND SAND BAG. Hand needed, N, best (low to high), with 0 / 1 / 2 corners at best friction
+    2 kg just slipping           2 (1 to 4)   corners: 2 / 4 / 6   bag that stays put on the ground if the rover winches itself, no corner: 0.4 kg
+    2 kg dug in, wheels turn     6 (0 to 16)   corners: 6 / 11 / 19   bag that stays put on the ground if the rover winches itself, no corner: 1.2 kg
+    2 kg dug in, wheels dead    31 (18 to 59)   corners: 31 / 56 / 102   bag that stays put on the ground if the rover winches itself, no corner: 6.3 kg
+    5 kg just slipping           5 (2 to 10)   corners: 5 / 9 / 16   bag that stays put on the ground if the rover winches itself, no corner: 1.0 kg
+    5 kg dug in, wheels turn    15 (0 to 39)   corners: 15 / 27 / 49   bag that stays put on the ground if the rover winches itself, no corner: 3.0 kg
+    5 kg dug in, wheels dead    64 (39 to 113)   corners: 64 / 116 / 210   bag that stays put on the ground if the rover winches itself, no corner: 13.0 kg
+   20 kg just slipping          20 (10 to 39)   corners: 20 / 36 / 65   bag that stays put on the ground if the rover winches itself, no corner: 4.0 kg
+   20 kg dug in, wheels turn    59 (0 to 157)   corners: 59 / 107 / 194   bag that stays put on the ground if the rover winches itself, no corner: 12.0 kg
+   20 kg dug in, wheels dead   211 (157 to 375)   corners: 211 / 383 / 695   bag that stays put on the ground if the rover winches itself, no corner: 43.0 kg
+   person of 50 kg, shoes 0.48 (MEASURED shoe on shop floor) : 235 N before the feet slide; wet grass 0.3 (GUESSED): 147 N
+   bag on the ground holds 0.5 of its weight (GUESSED): 3 kg 15 N, 5 kg 25 N, 10 kg 49 N
+   rover left to itself on a slope of 15 degrees, wheels free: bag on level ground at the top, kg: 2 kg rover 1.0, 5 kg rover 2.6, 20 kg rover 10.4
+   rover left to itself on a slope of 25 degrees, wheels free: bag on level ground at the top, kg: 2 kg rover 1.7, 5 kg rover 4.2, 20 kg rover 16.9
+   rover left to itself on a slope of 35 degrees, wheels free: bag on level ground at the top, kg: 2 kg rover 2.3, 5 kg rover 5.7, 20 kg rover 22.9
+   line laid once round a tree (360 degrees) before the bag: times 11 (5 to 23)
+
+6. GARDEN TEST, 20 m, toy car 0.7 kg (GUESSED), pulls 0.35 of its weight on short grass (GUESSED): 2.4 N
+   kitchen string, brick line 1.5 to 2 mm   corners 0: 0.27 N (0.13 to 0.50)  = 27 g of water;  car stops after 180 m
+   kitchen string, brick line 1.5 to 2 mm   corners 1: 0.38 N (0.17 to 0.80)  = 38 g of water;  car stops after 128 m
+   kitchen string, brick line 1.5 to 2 mm   corners 2: 0.54 N (0.21 to 1.33)  = 54 g of water;  car stops after 88 m
+   washing line 4 mm                        corners 0: 1.57 N (0.78 to 2.94)  = 157 g of water;  car stops after 31 m
+   washing line 4 mm                        corners 1: 2.21 N (0.98 to 4.70)  = 221 g of water;  car stops after 22 m
+   washing line 4 mm                        corners 2: 3.20 N (1.25 to 7.85)  = 320 g of water;  car stops after 15 m

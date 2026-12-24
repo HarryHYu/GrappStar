@@ -1,0 +1,21 @@
+base closed True tower closed True bodies 1 1
+goes   roller on its bush 
+goes   roller, bush and washer on the screw, from above 
+goes   its screw, screwdriver 
+goes   rover screw 14 above the foot, side -1, tower empty 
+goes   rover screw 27 above the foot, side -1, tower empty 
+goes   rover screw 67 above the foot, side -1, tower empty 
+goes   rover screw 14 above the foot, side +1, tower empty 
+goes   rover screw 27 above the foot, side +1, tower empty 
+goes   rover screw 67 above the foot, side +1, tower empty 
+goes   iron for its insert through the window 
+screw M3 x 8 through washer 0.8 and bush 3.5: 3.7 mm in the insert. Roller loss 13 % instead of 8 %
+motor box: lowest 62.5 above the tower's foot; lips from 50
+goes   cable, motor box 0 up, 20 mm of slack 
+goes   cable, motor box 16 up, 36 mm of slack 
+goes   cable, motor box 33 up, 51 mm of slack 
+goes   cable, motor box 49 up, 64 mm of slack 
+goes   cable, motor box 65 up, 57 mm of slack 
+goes   cable, motor box 81 up, 42 mm of slack 
+goes   cable, motor box 98 up, 26 mm of slack 
+goes   cable, motor box 114 up, 10 mm of slack 

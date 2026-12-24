@@ -43,6 +43,7 @@ jobs:
     timeout-minutes: 20
     strategy:
       fail-fast: false
+      max-parallel: 4      # GitHub gives about 20 machines at once: leave some for the short tests
       matrix:
         part: [1, 2, 3, 4, 5, 6, 7, 8]
     steps:
@@ -67,7 +68,12 @@ jobs:
           python3 -c "import sys; sys.path.insert(0, 'systest'); import harness; harness.build()"
           names=$(python3 systest/harness.py --list | cut -d' ' -f1 | awk -v p="$PART" 'NR % 8 == p % 8')
           test -n "$names"
-          play() { python3 systest/harness.py --scenario "$1" > "$RUNNER_TEMP/$1.log" 2>&1 && touch "$RUNNER_TEMP/$1.ok"; }
+          # After a shot that nobody saw the operator's program locks itself with a file, also for the next start. Each mission gets its own
+          # file, so a red mission does not stop the ones beside it.
+          play() {
+            rm -f "$RUNNER_TEMP/$1.lock"
+            GRAPPSTAR_SHOT_LOCK="$RUNNER_TEMP/$1.lock" python3 systest/harness.py --scenario "$1" > "$RUNNER_TEMP/$1.log" 2>&1 && touch "$RUNNER_TEMP/$1.ok"
+          }
           for m in $names; do play "$m" & sleep 5; done
           wait
           bad=0

@@ -14,7 +14,7 @@
 
 **What the plough does differently.** It is three times as wide, so it pushes a bigger lump. And its foot lies on the ground in front, so it cannot tip over so easily. A real plough anchor on a ship also digs itself deeper when it is pulled. Whether this small one does that, nobody has tried.
 
-**What the screw does.** Pulled straight up, a screw holds much better than a stick, because the soil sits on its thread. Pulled sideways, it is not much more than a thick stick, and the turning has loosened the soil. Pulling straight up is a good extra test, with the same stop at 5 kg.
+**What the screw does.** Pulled straight up, a screw holds much better than a stick, because the soil sits on its thread. Pulled sideways, it is not much more than a thick stick, and the turning has loosened the soil. Pulling straight up is a good extra test, with the same stop at 5 kg. Stand beside it, glasses on, face and body never above it: it comes out with a jump.
 
 **Leaning or upright?** Many campers lean their pegs away from the tent. For a level pull our two formulas disagree: one says the leaning stick holds half as much, because it lifts the soil in front more easily, the other sees no difference. An [article on tent pegs](https://backpackinglight.com/how-do-tent-stakes-interact-with-soils-to-create-holding-power/) argues for nearly upright, and says that no single angle is best for every peg and soil. Your class can find out for your bed.
 

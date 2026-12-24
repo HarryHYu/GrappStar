@@ -4,7 +4,7 @@
 
 **You need:** 3 to 5 people of 12 or older, one adult, one printed kit, two loops of cord 50 cm long (2 to 3 mm thick), a 5 kg spring scale or a luggage scale, a ruler, glasses for everybody, garden gloves, pencils, a phone for time and photos. Two of you: one leads, one only watches and writes.
 
-**The day before:** dig a patch of 1.2 x 1 m, 15 cm deep. Take out stones and roots. Water it a little until a ball of soil just holds. Rake it level and pat it with the flat hand. Damp sand works too. Not the lawn, not hard ground, not dry sand, no potting mix. Hang a full 1 litre bottle on the scale: it must show about 1.0 kg.
+**The day before:** an adult knows that no pipes or cables lie there. Not sure? Take a big box of soil. Dig a patch of 1.2 x 1 m, 15 cm deep. Take out stones and roots. Water it a little until a ball of soil just holds. Rake it level and pat it with the flat hand. Damp sand works too. Not the lawn, not hard ground, not dry sand, no potting mix. Hang a full 1 litre bottle on the scale: it must show about 1.0 kg.
 
 ![Stick, screw and plough in the ground, computer picture](img/in_the_ground.png "165 mm")
 

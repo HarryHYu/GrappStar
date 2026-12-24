@@ -464,7 +464,7 @@ def build_pdf(md, out=None, doc_title=TITLE):
         # never narrower than the longest word in the column (about 0.55 em per character at 8 pt)
         def wmin(c):
             words = [q for q in plain(c).split(" ") if q] or [""]
-            return max(len(w) for w in words) * (5.0 if "`" in c else 4.6) + 8
+            return max(max(len(w) * (5.0 if "`" in c else 4.6), pdfmetrics.stringWidth(w, "Sans-Bold", 8)) for w in words) + 8
         mins = [max(wmin(r[i]) for r in rows) for i in range(ncol)]
         tot = sum(lens)
         widths = [W * l / tot for l in lens]
@@ -525,6 +525,13 @@ def build_pdf(md, out=None, doc_title=TITLE):
             pic.keepWithNext = 1                   # heading, picture and caption stay together (one flat group: nested ones split again)
             return [pic, Paragraph(inline(caption), small) if caption else Spacer(1, 1), Spacer(1, 4)]
         maxh = 200 * mm
+        if re.search(r"electronics/\w+_[a-e]\.png$", path):
+            # a part of a wiring diagram (make_electronics.parts, 150 dpi, 14 pt letters): upright, letters never over 10.5 pt, caption kept with it
+            s = min(W / iw, 200 * mm / ih, 72 / 150 * 0.75)
+            pic = Image(full, width=iw * s, height=ih * s)
+            cap = Paragraph("<b>%s</b>" % inline(caption), body)
+            cap.keepWithNext = 1
+            return [cap, pic, Spacer(1, 8)]
         if iw > 1.6 * ih and iw > 1500:
             # wide diagram: turn it a quarter turn and give it a page of its own
             from PIL import Image as PILImage
@@ -765,9 +772,9 @@ On the Jetson, in `~/GrappStar/jetson`. One program on the base port at a time. 
 
 **Stop:** 1. `stop` or `estop` (or STOP on the operator page). 2. Pull lead #2's XT60 (motor off). 3. Main battery.
 Cutting power does NOT release a drawn launcher or a tight line, and there is no way to let it down: a drawn launcher is emptied by
-firing it. **Before walking up:** `stop`, lead #2 out, `phase` REST and `H` closed, line loose, dart IDLE or its loop
-plug out. Never fire without the dart and the tether. Stand beside, never in line with, a towing line. **Red safety bar:** in
-before anyone goes near a drawn launcher (into the window just in front of the yoke; none is free: nobody goes near), out before `fire`; it stops the sled, not the dart, so nobody in front.
+firing it. **Before walking up:** `stop`, lead #2 out, `phase` REST and `H` closed (the contact at the front of the rail is pressed), line loose, dart IDLE or its loop
+plug out. Never fire without the dart and the tether. Stand beside, never in line with, a towing line. **Red safety bar:** `stop`, lead #2 out, then the bar in
+before anyone goes near a drawn launcher (into the free window just in front of the sled, the part that slides and carries the dart; none is free: nobody goes near), out before `fire`; it stops the sled, not the dart, so nobody in front.
 
 ## Jetson
 
@@ -798,7 +805,7 @@ before anyone goes near a drawn launcher (into the window just in front of the y
 | `{"cmd":"retrieve","duty":0.3}` | reel in, then the slow approach until the dart seats (SW_SEATED) |
 | `{"cmd":"jog","dir":-1,"ms":300}` | short move; `dir` 1 forward (draws), -1 backward (winds), up to 1500 ms |
 | `{"cmd":"cal","what":"free"}` / `"current"` / `"seated"` | teach it: free running current, zero current, the dart is in (firmware/base/CALIBRATION.md) |
-| `{"cmd":"cal","what":"rest"}` | "the carriage is really at the front", after a wrong count |
+| `{"cmd":"cal","what":"rest"}` | "the sled is really at the front", after a wrong count |
 | `{"cmd":"set","key":"limit_n","val":40}` | set a stored value (here the tow limit); `get` reads it |
 
 ## Dart keys (WiFi KEDGE, password grappstar, http://192.168.4.1, or Serial 115200)
@@ -814,9 +821,14 @@ before anyone goes near a drawn launcher (into the window just in front of the y
 """
     start_md = open(os.path.join(HERE, "START_HERE.md"), encoding="utf-8").read()
     start_md = re.sub(r"\[(`[^`]+`)\]\((?!http)[^)]*\)", r"\1", start_md)          # links to files of the project: only the name on paper
-    codes = [(t, u) for t, u in re.findall(r"(?m)^\| \**([^|*]+?)\**(?:,[^|]*)? \| \[open it\]\((https?://[^)]+)\)", start_md) if t.startswith(("Building it", "Wire the", "Garden test"))]
-    assert len(codes) == 4, codes
-    start_md += "\n**Point the phone's camera at a square, it opens the page:**\n\n| " + " | ".join(f"![]({square_code(u)} \"26 mm\")" for _, u in codes) + " |\n|" + "---|" * 4 + "\n| " + " | ".join(t for t, _ in codes) + " |\n"
+    codes = [(re.split(r"[:,]", t)[0], u) for t, u in re.findall(r"(?m)^\| \**([^|*]+?)\**(?:,[^|]*)? \| \[open it\]\((https?://[^)]+)\)", start_md)]
+    assert len(codes) == start_md.count("| [open it](") >= 9, codes          # on paper nothing opens: every such row has its square
+    for i, (_, u) in enumerate(codes, 1):
+        start_md = start_md.replace(f"| [open it]({u})", f"| [open it]({u}), square {i}")
+    start_md += "\n**Point the phone's camera at a square, it opens the page:**\n"
+    for k in range(0, len(codes), 5):
+        row = codes[k:k + 5]
+        start_md += "\n| " + " | ".join(f"![]({square_code(u)} \"24 mm\")" for _, u in row) + " |\n|" + "---|" * len(row) + "\n| " + " | ".join(f"{k + i}. {t}" for i, (t, _) in enumerate(row, 1)) + " |\n"
     for name, md, title in (("START_HERE.pdf", start_md, "GrappStar: start here"),
                             ("Wiring_Cheat_Sheet_Base.pdf", base_md, "Base ESP32-S3 wiring"),
                             ("Wiring_Cheat_Sheet_Dart.pdf", dart_md, "Dart XIAO wiring"),

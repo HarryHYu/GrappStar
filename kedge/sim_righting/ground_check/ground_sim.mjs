@@ -234,7 +234,7 @@ export class GroundSim {
     const at = (s, th) => { const a = th * DEG, l = add(PIV, V(-TIPX * Math.cos(a), -TIPX * Math.sin(a), s * TIPZ)), P = this.pt(l); return P.y - Math.max(this.ground.h(P.x, P.z), this.stoneTop(P.x, P.z)); };
     R.reach = [-1, 1].map(s => { for (let th = Math.min(th0, 49.5); th <= 49.75; th += 0.25) if (at(s, th) <= 0.0005) return th; return null; });
     R.end = [-1, 1].map(s => at(s, 49.75) / MM); const f0 = R.reach.map(v => v ?? 99), first = Math.min(...f0); R.gap = first > 90 ? null : Math.max(0, at(f0[0] <= f0[1] ? 1 : -1, first) / MM);
-    this.fwEv = this.fw.ev.length; this.phase = 'drill'; this.tD = this.t; this.seq = 6; this.pods.dir = 1; this.leg.dir = 0; this.dr = [-1, 1].map(s => ({ s, on: false, A: null, stone: false })); this.quiet = 0;
+    this.fwEv = this.fw.ev.length; this.phase = 'drill'; this.g0 = this.gBody(); this.tD = this.t; this.seq = 6; this.pods.dir = 1; this.leg.dir = 0; this.dr = [-1, 1].map(s => ({ s, on: false, A: null, stone: false })); this.quiet = 0;
   }
   // ---- "if the drills bite": each screw that has reached soil pulls itself in along its own axis (at most Fs) and holds sideways (plastic); shows whether both get in, and how deep
   drills(dt) {
@@ -251,8 +251,9 @@ export class GroundSim {
   drillWatch(d5) {
     const v = len(this.hull.linvel()), w = len(this.hull.angvel()), t = this.t - this.tD, D = this.tips().map(P => (this.ground.h(P.x, P.z) - P.y) / MM); this.quiet = v < 0.004 && w < 0.05 && this.pods.th > 0.98 * this.pods.max ? this.quiet + d5 : 0;
     if (this.pods.th >= this.pods.max && this.pods.tauG > 0.15) this.pods.dir = 0;
-    if ((t > 1 && this.quiet > 0.5) || t > 14) { const R = this.res; R.depth = this.dr.map((d, i) => d.stone ? -1 : D[i]); R.stone = this.dr.some(d => d.stone); R.endTiltG = this.tiltG(); R.endTilt = this.tilt(); R.drillT = t; R.up = R.tiltG < 60 && R.endTiltG < 35; R.ok = R.up && Math.min(...R.depth) >= 25; this.finish(); }
+    if ((t > 1 && this.quiet > 0.5) || t > 14) { const R = this.res; R.depth = this.dr.map((d, i) => d.stone ? -1 : D[i]); R.stone = this.dr.some(d => d.stone); R.endTiltG = this.tiltG(); R.endTilt = this.tilt(); R.drillT = t; R.up = R.tiltG < 60 && R.endTiltG < 35; R.ok = R.up && Math.min(...R.depth) >= 25; R.turn = Math.acos(Math.min(1, dot(this.g0, this.gBody()))) / DEG; R.podEnd = this.pods.th / DEG; this.finish(); }
   }
+  gBody() { const q = this.hull.rotation(); return qrot({ x: -q.x, y: -q.y, z: -q.z, w: q.w }, this.up); }   // where up is, seen from the dart
   frame() { const h = this.hull, p = h.translation(), q = h.rotation(); return { t: +this.t.toFixed(3), p: [p.x, p.y, p.z], q: [q.x, q.y, q.z, q.w], pods: this.pods.th / DEG, leg: this.leg.th / DEG, seq: this.phase === 'land' ? 0 : this.seq, legT: this.leg.tauG, tilt: this.tilt() }; }
   free() { this.w.free(); }
 }

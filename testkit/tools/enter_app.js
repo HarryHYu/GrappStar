@@ -1,6 +1,6 @@
 /* The page itself: keeping, screens, charts, copying. The sums stand in enter_sums.js, the words in enter_words.js. */
 const KEY = "grappstar_testkit_1", $ = id => document.getElementById(id), $app = $("app"), $act = $("act"), $bar = $("bar");
-const empty = () => ({ rows: {}, same: {}, part: {}, plan: {}, ticks: {}, ready: {}, soils: [], jar: {}, draft: null, half: null, who: "" });
+const empty = () => ({ rows: {}, same: {}, part: {}, plan: {}, ticks: {}, ready: {}, soils: [], jar: {}, draft: null, drafts: {}, gone: {}, half: {}, who: "" });
 let data = empty(), pdata = null, real = null, canStore = false, at = { s: "home" }, just = null, touched = new Set();      /* touched: tries that are new or changed since the last copy */
 
 /* ---- where are we? In a frame no download, no file picker and no sharing can be trusted, so they are not offered there */
@@ -45,31 +45,65 @@ function keepTwice(KEY, better, state, both) {
 /* KEEP TWICE end */
 let KEPT = null;
 const readStore = () => { try { return JSON.parse(KEPT.read() || "null"); } catch (e) { return null; } };
-function take(d) {
-  if (d && typeof d === "object") Object.keys(data).forEach(k => { if (d[k]) data[k] = d[k]; });
-  SCHEMA.tests.forEach(t => (data.rows[t.id] || []).forEach(r => { if (!r.row_id) r.row_id = newId(); }));
-}
-/* a second open page may have added tries: none may vanish */
-function join(d) { if (d && d.rows) Object.keys(d.rows).forEach(t => { const have = new Set(rows(t).map(r => r.row_id)); d.rows[t].forEach(r => { if (r.row_id && !have.has(r.row_id)) rows(t).push(r); }); }); }
-function load() {
-  KEPT = keepTwice(KEY, t => {                                         /* the second copy knows more than this visit saw: put it in front, keep what was typed since */
-    let d = null; try { d = JSON.parse(t); } catch (e) { return; } const was = practice() ? real.data : data, mine = JSON.parse(JSON.stringify(was.rows)), p = practice(); if (p) data = real.data;
-    take(d); join({ rows: mine }); if (p) { real.data = data; data = pdata; } else if (at.s === "home" || at.s === "sheet") render(true);
-  }, ok => { if (ok === canStore) return; canStore = ok; if (at.s === "home") render(true); }, (mine, theirs) => {
-    const a = JSON.parse(mine), b = JSON.parse(theirs); Object.keys(b.rows || {}).forEach(t => { a.rows[t] = a.rows[t] || []; const have = new Set(a.rows[t].map(r => r.row_id)); b.rows[t].forEach(r => { if (r.row_id && !have.has(r.row_id)) a.rows[t].push(r); }); }); return JSON.stringify(a);
+/* two states of the same numbers become one: nothing may vanish. The rules give the same answer on both open pages.
+   A try that both know: the one that was put right more often. Half tries: every one that was not finished. */
+const filled = r => Object.keys(r).filter(k => r[k] !== "" && r[k] !== undefined && r[k] !== null).length, fixes = r => r.changed ? r.changed.split("; ").length : 0;
+function absorb(me, d) {
+  if (!d || typeof d !== "object") return me;
+  const E = empty(); Object.keys(E).forEach(k => { if (me[k] === undefined) me[k] = E[k]; });
+  Object.keys(d.rows || {}).forEach(t => {
+    const have = new Map((me.rows[t] = me.rows[t] || []).map(r => [r.row_id, r]));
+    d.rows[t].forEach(r => { if (!r.row_id) r.row_id = newId(); const m = have.get(r.row_id); if (!m) { me.rows[t].push(r); have.set(r.row_id, r); } else if (fixes(r) > fixes(m) || (fixes(r) === fixes(m) && filled(r) > filled(m))) Object.assign(m, r); });
   });
+  Object.assign(me.gone, d.gone);
+  const old = d.draft && !d.draft.did ? Object.assign(d.draft, { did: "old" + (d.draft.v && d.draft.v.nr) }) : null;                  /* from the page before 24 December */
+  Object.entries(Object.assign({}, d.drafts, old && { [old.did]: old })).forEach(([k, x]) => { if (!me.drafts[k] || (x.t || 0) > (me.drafts[k].t || 0)) { if (me.draft && me.draft.did === k) { if (at.s !== "try") Object.assign(me.draft, x); } else me.drafts[k] = x; } });      /* never under the finger: a question that is on the screen stays */
+  Object.keys(me.gone).forEach(k => { delete me.drafts[k]; });
+  Object.entries(d.half && !d.half.s ? d.half : {}).forEach(([k, x]) => { if (!me.half[k] || x.t > me.half[k].t) me.half[k] = x; });
+  Object.entries(d.plan || {}).forEach(([k, x]) => { const m = me.plan[k]; if (!m || JSON.stringify([x.drawn, x.order]) < JSON.stringify([m.drawn, m.order]) && x.names.length >= m.names.length || x.names.length > m.names.length) me.plan[k] = x; });
+  Object.entries(d.ticks || {}).forEach(([k, l]) => { const m = me.ticks[k] = me.ticks[k] || [], s = new Set(m.map(x => JSON.stringify(x))); l.forEach(x => { if (!s.has(JSON.stringify(x))) m.push(x); }); });
+  (d.soils || []).forEach(x => { if (!me.soils.some(y => y.no === x.no && y.kind === x.kind)) me.soils.push(x); });
+  const add = (m, x) => Object.keys(x || {}).forEach(k => { if (!(k in m)) m[k] = x[k]; });      /* in place: open screens hold on to these objects */
+  ["ready", "part", "jar"].forEach(k => add(me[k], d[k]));
+  Object.keys(d.same || {}).forEach(k => { add(me.same[k] = me.same[k] || {}, d.same[k]); });
+  me.who = me.who || d.who || "";
+  return me;
+}
+/* does the store lack something that this page knows? */
+function lacks(d) {
+  if (!d) return total() > 0;
+  return Object.keys(data.rows).some(t => { const m = new Map(((d.rows || {})[t] || []).map(r => [r.row_id, r])); return data.rows[t].some(r => { const x = m.get(r.row_id); return !x || fixes(r) > fixes(x); }); }) || Object.keys(data.drafts).some(k => !(d.drafts || {})[k]) || Object.keys(data.gone).some(k => !(d.gone || {})[k]);
+}
+const newest = () => Object.values(data.drafts).sort((a, b) => (b.t || 0) - (a.t || 0))[0] || null;
+/* the half try of this page is finished or thrown away */
+function closeDraft(id) { const d = data.draft; if (d) { data.gone[d.did] = id || 1; delete data.drafts[d.did]; } data.draft = null; }
+const PKEY = KEY + "_practice";
+function load() {
+  KEPT = keepTwice(KEY, t => {                                         /* the second copy knows more than this visit saw */
+    let d = null; try { d = JSON.parse(t); } catch (e) { return; } const mine = practice() ? real.data : data; absorb(mine, d);
+    if (!practice()) { if (!data.draft && at.s !== "try") data.draft = newest(); if (at.s === "home" || at.s === "sheet") render(true); }
+  }, ok => { if (ok === canStore) return; canStore = ok; if (at.s === "home") render(true); }, (mine, theirs) => JSON.stringify(absorb(JSON.parse(mine), JSON.parse(theirs))));
   try { window.localStorage.setItem(KEY + "_try", "1"); window.localStorage.removeItem(KEY + "_try"); canStore = true; } catch (e) { canStore = false; }
-  take(readStore());
+  absorb(data, readStore()); data.draft = newest();
+  try { const p = JSON.parse(window.localStorage.getItem(PKEY) || "null"); if (p && Date.now() - p.t < 108e5) { real = { data, touched }; data = pdata = absorb(empty(), p.d); data.draft = newest(); touched = new Set(); } else window.localStorage.removeItem(PKEY); } catch (e) { /* no practice open */ }
 }
-function save() { if (practice()) return; join(readStore()); KEPT.write(JSON.stringify(data)); }
+function save() {
+  const d = data.draft; if (d) { if (!d.did) d.did = newId(); d.t = Date.now(); data.drafts[d.did] = d; }
+  const text = () => JSON.stringify(Object.assign({}, data, { draft: null }));
+  if (practice()) { try { window.localStorage.setItem(PKEY, JSON.stringify({ t: Date.now(), d: JSON.parse(text()) })); } catch (e) { /* only in memory */ } return; }
+  absorb(data, readStore()); KEPT.write(text());
+}
 /* the phone is locked or another app comes up: keep also what is typed only half */
+const halfKey = () => [at.s, at.id, at.part || "", at.row || ""].join("|");
 function keepHalf() {
-  if (practice()) return;
   const v = at.s === "setup" ? at.v : at.s === "paper" && form ? form.v : null;
-  if (!v && !data.draft) return;
-  data.half = v ? { s: at.s, id: at.id, part: at.part || "", row: at.row || "", v } : null; save();
+  if (v) data.half[halfKey()] = { t: Date.now(), v };
+  if (v || (at.s === "try" && data.draft)) save();
 }
-function takeHalf() { const h = data.half; if (!h || h.s !== at.s || h.id !== at.id || h.part !== (at.part || "") || h.row !== (at.row || "")) return null; data.half = null; return h.v; }
+function takeHalf() { const h = data.half[halfKey()]; return h && h.v || null; }
+const dropHalf = k => { if (data.half[k]) data.half[k] = { t: Date.now(), v: null }; };
+/* every key and every press is kept at once: a phone that throws the page away does not ask */
+["input", "click"].forEach(w => document.addEventListener(w, () => { if (["try", "setup", "paper"].indexOf(at.s) >= 0) setTimeout(keepHalf, 0); }));
 document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") keepHalf(); });
 window.addEventListener("pagehide", keepHalf);
 /* a wet finger taps twice: the second tap must not press what the next screen shows at the same place. Test programs tap faster than any finger, for them it is off */
@@ -375,9 +409,9 @@ function cross(o) {
   ticks(my).forEach(v => { if (v <= my && v) g.push(svg("path", { d: `M${L} ${Y(v)}h-5`, stroke: INK, "stroke-width": 2 }), svg("text", { x: L - 8, y: Y(v) + 5, "text-anchor": "end" }, String(v))); });
   g.push(svg("path", { d: `M${L} 8V${B}H${W - 4}`, stroke: INK, "stroke-width": 2, fill: "none" }));
   const y0 = Math.max(0, o.a), x0 = (y0 - o.a) / o.b;
-  g.push(svg("path", { d: `M${X(x0)} ${Y(y0)}L${X(lx)} ${Y(o.a + o.b * lx)}`, stroke: "#777", "stroke-width": 7 }));
+  g.push(svg("path", { d: `M${X(x0)} ${Y(y0)}L${X(lx)} ${Y(o.a + o.b * lx)}`, stroke: "#595959", "stroke-width": 7 }));
   o.x.forEach((v, i) => g.push(svg("circle", { cx: X(v), cy: Y(o.y[i]), r: 6, fill: MARK, stroke: "#fff", "stroke-width": 1.5 })));
-  return el("div", { "class": "chart" }, el("p", { "class": "sm", text: o.ylab }), svg("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": o.aria }, g), el("p", { "class": "sm", style: "text-align:right", text: o.xlab }), el("p", { "class": "key" }, el("span", {}, svg("svg", { viewBox: "0 0 20 20" }, svg("circle", { cx: 10, cy: 10, r: 7, fill: MARK })), "measured"), el("span", {}, svg("svg", { viewBox: "0 0 20 20" }, svg("path", { d: "M0 10h20", stroke: "#777", "stroke-width": 7 })), "predicted")));
+  return el("div", { "class": "chart" }, el("p", { "class": "sm", text: o.ylab }), svg("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": o.aria }, g), el("p", { "class": "sm", style: "text-align:right", text: o.xlab }), el("p", { "class": "key" }, el("span", {}, svg("svg", { viewBox: "0 0 20 20" }, svg("circle", { cx: 10, cy: 10, r: 7, fill: MARK })), "measured"), el("span", {}, svg("svg", { viewBox: "0 0 20 20" }, svg("path", { d: "M0 10h20", stroke: "#595959", "stroke-width": 7 })), "predicted")));
 }
 
 /* ---- rings: one for every try that is planned */
@@ -472,7 +506,7 @@ const JUDGE = {
       big: o.again === "fell" ? "Under 5 of 10. So it is door HALF. Read PLAN_HALF." + road : o.again === "held" && o.door === "yes" ? "Door YES, and it held ten times. Read PLAN_YES." : DOORS[o.door] + road, row: [(o.door === "few" ? "No door yet" : o.door === "check" ? "Look again" : "Door " + o.door.toUpperCase()) + ", " + b.lines.map(l => l.done.filter(r => biteOf(r) === "yes").length).reduce((x, y) => x + y, 0) + " of " + g.length + " tries went in", ""] };
     { const z = o.lines.filter(z => z.part === part && z.want && z.guess !== null && z.ground === "ordinary" && z.push === 150 && z.lean === 45)[0]; out.row[1] = z ? "150 g: " + ours(z.want) : "see the test"; }
     if (o.door === "few") out.more.push("The door needs three tries each in ordinary ground at 150 g, at 45 degrees and flat, and at 1 kg in both grounds.");
-    if (o.door === "yes" && !o.again) out.more.push("Three tries are few. Repeat both lines at 150 g ten times on 27 December: choose \"Ten more\" at the top.");
+    if (o.door === "yes" && !o.again) out.more.push("Three tries are few. Repeat both lines at 150 g ten times when your calendar says \"The drill again\": choose \"Ten more\" at the top.");
     out.more.push("This does not say that the motor can do it, or how much the drill holds.");
     return out;
   },
@@ -744,10 +778,12 @@ const SCREENS = {
     put(notKept());
     if (canStore && !practice() && n) put(el("p", { "class": "look", id: "tonight", text: "These numbers live only on this phone. A private window forgets them when you close it, and some phones empty the browser after some days. Press Copy tonight" + (touched.size ? ": " + plural(touched.size, "tries") + " not copied yet." : ".") }));
     if (/^http/.test(location.protocol) && !FRAMED) put(el("p", { "class": "sm", id: "nonet", text: "No net in the garden? Open this page at home and leave it open. Loading it again needs the net. Your numbers stay on the phone." }));
+    if (n && !practice()) { const told = el("p", { id: "outtold", role: "status", style: "font-weight:700" }); put(btn(OUT[howOut()], () => allOut(told), { id: "allout", style: "text-align:center;font-weight:700" }), told); }
     put(el("h1", { text: n ? plural(n, "tries") + " measured." : practice() ? "Practice as much as you like." : "Nothing is measured yet. Your number is what is missing." }));
     const d = data.draft;
     if (d && TESTS[d.id]) put(btn("Go on with your " + one(cfg(d.id, d.part).unit) + ": " + TESTS[d.id].name, () => go("try", { id: d.id, part: d.part }), { "class": "main", id: "resume", style: "flex:none" }));
     else if (!n && !practice()) put(el("p", { text: "The sums say what should happen. Nobody has pulled yet. A stick, a luggage scale and half an hour are enough for the first result." }), btn("Begin with the stick test", () => open("T9"), { "class": "main", id: "first", style: "flex:none" }));
+    Object.values(data.drafts).filter(x => (!d || x.did !== d.did) && TESTS[x.id]).forEach(x => put(btn("Another half " + one(cfg(x.id, x.part).unit) + ": " + TESTS[x.id].name, () => { data.draft = x; go("try", { id: x.id, part: x.part }); }, { "data-draft": x.did, style: "text-align:center;font-weight:700" })));
     HOME.forEach(([title, ids], h) => put(el("section", { "class": "grp" }, el("h2", { text: title }), ids.indexOf("T2") >= 0 ? el("div", { "class": "grp", style: "margin:4px 0 8px" }, el("p", { "class": "big", text: done2 >= goal2 ? "All " + goal2 + " pulls with dart and plough are done." : done2 ? done2 + " of " + goal2 + " pulls are done. Does the dart hold more than a plough of the same weight?" : goal2 + " pulls decide: does the dart hold more than a plough of the same weight?" }), T2.map(s => el("div", { "class": "rings hero" }, el("h3", { text: s.name }), [...rings("T2", "", s.b, { hero: true }).childNodes], s.b.goal && s.b.left <= 0 ? el("p", { text: { dart: "The dart holds more.", other: "The plough holds more.", none: "No clear difference." }[winnerOf(A, s.b.v)] || "Too few pulls to tell." }) : null))) : null,
       el("ul", { "class": "list" }, ids.map(id => el("li", {}, btn("", () => open(id), { id: "go_" + id }, el("b", { text: TESTS[id].name }), el("span", { "class": "n", text: progress(id) }), el("span", { "class": "s", text: homeLine(id, A) })))), h ? null : SOON.map(([w, s]) => el("li", { "class": "soon" }, el("b", { text: w }), el("span", { "class": "s", text: s })))))));
     put(more("What this page does with your numbers", false,
@@ -795,6 +831,8 @@ const SCREENS = {
       known && (c.setup || T.setup) && b.mine.length ? more("Your settings", false, el("p", { text: settingsText(id, part, ctx) }), btn("Change the settings", () => go("setup", { id, part }), { id: "chset" })) : null,
       more("Whole sheet, paper, other settings", false, SHEET[id] ? btn("Read the whole sheet", () => go("words", { id, part }), { id: "whole" }) : el("p", { text: "The paper sheet: " + t.sheet.split("/").pop() }), btn("Type in from paper, or with other settings", () => { form = null; go("paper", { id, part }); }, { id: "paper" }), c.soil ? btn("Another soil", () => go("soil", { id, part }), { id: "othersoil" }) : null, (id === "T4" || id === "T5") && b.mine.length ? btn("Other springs, rope or dummy", () => go("setup", { id, part }), {}) : null)));
     if (known && halted(id, part, b)) return act(mainBtn("Stop first. What now?", () => go("halt", { id, part })));
+    const half = data.draft && data.draft.id === id && data.draft.part === part ? data.draft : null;
+    if (half) { put(btn("Throw the half " + one(c.unit) + " away", () => { closeDraft(); save(); render(); }, { id: "throwaway", "class": "link" })); return act(mainBtn("Go on with your half " + one(c.unit), () => go("try", { id, part }), { id: "go" })); }
     const label = !known || !b.mine.length ? "Start" : b.left > 0 ? "Next: " + nextName(id, part, b, next) : null;
     if (label) act(mainBtn(label, () => begin(id, part))); else act(mainBtn("Back to all tests", () => { at = { s: "home" }; render(); }));
   },
@@ -826,7 +864,7 @@ const SCREENS = {
       if (id === "T2" && !draft._limit && !data.ready[id]) bad.limit_kg = "x";
       if (Object.keys(bad).length || (Object.keys(odd).length && !at.res)) { at.res = { stop: bad, odd }; render(); const f = $app.querySelector(".bad") || $("box_limit_kg"); if (f) f.scrollIntoView({ block: "center" }); tell(bad.limit_kg === "x" ? "Which dart is it?" : "Look at the marked fields."); return; }
       (c.setup || []).forEach(n => { const k = col(t, n); s[n] = (k.type === "number" || k.type === "whole") && draft[n] ? String(num(draft[n])) : draft[n] || ""; });
-      data.ready[id + part] = now(); save(); begin(id, part);
+      data.ready[id + part] = now(); dropHalf(halfKey()); save(); begin(id, part);
     }));
   },
   halt() {
@@ -914,6 +952,7 @@ function begin(id, part) {
   if (c.soil && !(v.soil_no && v.soil_kind)) return go("soil", { id, part });
   if (c.setup && (!data.ready[id + part] || c.setup.some(n => col(t, n).required && !v[n]))) return go("setup", { id, part });
   if (c.gate && !(data.ticks[id + part] || []).some(k => k.when.slice(0, 10) === today())) return go("gate", { id, part });
+  if (data.draft && data.draft.id === id && data.draft.part === part && !data.draft.cards && contextKeys(id, part).every(k => like(data.draft.v[k], v[k]))) return go("try", { id, part });      /* a half try is finished first */
   const b = board(id, part), l = nextLine(id, part, b);
   if (halted(id, part, b)) return go("halt", { id, part });
   if (!l) { at = { s: "test", id, part }; return render(); }
@@ -933,7 +972,7 @@ function step(dir, first) {
   let i = d.i + dir;
   while (i >= 0 && i < f.length && f[i].when && !f[i].when(d.v)) i += dir;
   if (i < 0) return false;
-  d.i = i; d.warn = null; save();
+  d.i = i; d.far = Math.max(d.far || 0, i); d.warn = null; d.clock = null; save();
   if (first) go("try", { id: d.id, part: d.part }); else render();
   return true;
 }
@@ -942,8 +981,8 @@ function stepBack() { stopWatch(); return data.draft && data.draft.i > 0 && step
 /* ---- the try: one question a screen */
 let W = null;                                                          /* the running watch */
 function stopWatch() { if (W) { clearInterval(W.t); if (W.lock) try { W.lock.release(); } catch (e) { /* gone */ } W = null; } }
-function startClock(tick) {
-  stopWatch(); W = { t0: Date.now(), t: setInterval(() => { if (W) tick((Date.now() - W.t0) / 1000); }, 50) };
+function startClock(tick, t0) {
+  stopWatch(); W = { t0: t0 || Date.now(), t: setInterval(() => { if (W) tick((Date.now() - W.t0) / 1000); }, 50) };
   try { navigator.wakeLock.request("screen").then(l => { if (W) W.lock = l; else l.release(); }).catch(() => {}); } catch (e) { /* the screen may go dark */ }
 }
 let sound = true, audio = null;
@@ -954,7 +993,7 @@ function tryScreen() {
   if (!d) { at = { s: "home" }; return render(); }
   const f = flowOf(d), v = d.v, t = test(d.id), c = cfg(d.id, d.part), live = f.map((s, i) => i).filter(i => !f[i].when || f[i].when(v)), S = f[d.i];
   const dots = el("div", { id: "steps", role: "img", "aria-label": "Step " + (live.indexOf(d.i) + 1 || live.length + 1) + " of " + (live.length + 1) }, live.length < 9 ? live.map(i => el("i", { "class": i < d.i ? "on" : null })).concat(el("i")) : null);
-  bar(d.title ? d.title : d.cards ? "Soil " + v.soil_no : d.asked && /^spot/.test(d.asked) ? "Spot " + d.asked.slice(5) + (d.id === "T2" ? ", " + v.anchor : "") : TESTS[d.id].name, { right: dots, back: () => { if (!stepBack()) { data.draft = null; save(); up(); } } });
+  bar(d.title ? d.title : d.cards ? "Soil " + v.soil_no : d.asked && /^spot/.test(d.asked) ? "Spot " + d.asked.slice(5) + (d.id === "T2" ? ", " + v.anchor : "") : TESTS[d.id].name, { right: dots, back: () => { if (!stepBack()) { if (!d.far) closeDraft(); save(); up(); } } });
   if (!S) return checkScreen(d);
   if (S.do) return doScreen(d, S.do(v), S);
   if (S.gate) {
@@ -1007,11 +1046,13 @@ function watchBox(d, w) {
     act(el("div", { "class": "pick", style: "flex:1" }, ends.map(([text, set, f, on], i) => btn(text, () => {
       const s = String(Math.round(10 * sec) / 10); Object.keys(set).forEach(k => { v[k] = set[k]; }); if (f) v[f] = s;
       if (w.late && first && sec > w.late && d.id === "T1" && v.went_in === "yes") v.went_in = "no";
-      beep(660, 80); if (on === "on" && w.then) { save(); words.textContent = "Upright after " + s + " s. Now let it drill in."; stage(w.then, false); } else { stopWatch(); if (first) (w.then || []).forEach(e => Object.keys(e[1]).concat(e[2] || []).forEach(k => { v[k] = ""; })); step(1); }
+      beep(660, 80); if (on === "on" && w.then) { d.clock.then = true; save(); words.textContent = "Upright after " + s + " s. Now let it drill in."; stage(w.then, false); } else { stopWatch(); if (first) (w.then || []).forEach(e => Object.keys(e[1]).concat(e[2] || []).forEach(k => { v[k] = ""; })); step(1); }
     }, { "data-end": i, style: "text-align:center" }))));
   };
-  act(mainBtn(w.start, () => { startClock(s => { sec = s; big.firstChild.textContent = s.toFixed(1); if (w.late && s > w.late && !v._late && !v.upright) { v._late = 1; words.textContent = w.lateText; beep(330, 400); buzz(300); } }); delete v._late; stage(w.ends, true); }));
-  put(btn("No watch? Type it in", () => { stopWatch(); typeWatch(d, w); }, { "class": "link", id: "nowatch" }));
+  /* the clock counts from the time of the press, so it goes on while the screen is off, and also when the phone had thrown the page away */
+  const run = (t0, then) => { d.clock = { t0, then: !!then }; save(); startClock(s => { sec = s; big.firstChild.textContent = s.toFixed(1); if (w.late && s > w.late && !v._late && !v.upright) { v._late = 1; words.textContent = w.lateText; beep(330, 400); buzz(300); } }, t0); if (then) { words.textContent = "Upright after " + v.upright_s + " s. Now let it drill in."; stage(w.then, false); } else { delete v._late; stage(w.ends, true); } };
+  if (d.clock && Date.now() - d.clock.t0 < 216e5) run(d.clock.t0, d.clock.then); else act(mainBtn(w.start, () => run(Date.now())));
+  put(btn("No watch? Type it in", () => { stopWatch(); d.clock = null; typeWatch(d, w); }, { "class": "link", id: "nowatch" }));
 }
 function typeWatch(d, w) {                                             /* the same questions without the watch */
   const t = test(d.id), names = [...new Set(w.ends.concat(w.then || []).flatMap(e => Object.keys(e[1]).concat(e[2] || [])))];
@@ -1068,10 +1109,11 @@ function checkScreen(d) {
 }
 const SHORTL = { S4peak_kg: "Highest pull", cart_cm: "The cart moved", slip_cm: "The anchor slipped", gave: "What gave way", S3peak_kg: "Highest pull", S3depth_cm: "Depth", S3stopped: "Why it stopped", S3ended: "The pull ended", guess: "Your guess", cup_g: "Full cup", how: "What it did", mm10: "After 10 turns", mm20: "After 20 turns", mm40: "After 40 turns", going: "Still going", T6distance_cm: "Rope wound in", peak_kg: "Highest number", peak5_kg: "Number 1, before 5 cm", stopped_by: "How it ended", slide_mm: "Moved at the end", went_in: "Went in", seconds: "Time", depth_mm: "Depth", came_free: "Came out by itself", true_kg: "True mass", shown_kg: "The scale shows", upright: "Upright", upright_s: "Time until upright", anchored: "Drilled in", anchored_s: "Time until drilled in", distance_cm: "First touch", side_cm: "Beside the string", amps: "Current", shown_n: "On the screen", scale_kg: "On the scale", load_kg: "Load", creep_mm: "Crept back", tip: "The tip" };
 function commit(d, r) {
-  let id;
+  let id; absorb(data, practice() ? null : readStore());
+  if (data.gone[d.did]) { id = data.gone[d.did]; data.draft = null; tell("This try was already saved on the other open page."); return id; }
   if (d.rowId) { const q = rows(d.id).filter(x => x.row_id === d.rowId)[0]; d.cards.forEach(n => log(q, n, r[n])); if (r.odd_ok) q.odd_ok = "yes"; id = d.rowId; }
   else { r.row_id = id = newId(); r.entered = now(); r.changed = ""; if (!d.cards) data.who = r.who || ""; rows(d.id).push(r); }
-  data.draft = null; touched.add(id); save(); tell("Saved."); return id;
+  closeDraft(id); touched.add(id); save(); tell("Saved."); return id;
 }
 const keep = r => { touched.add(r.row_id); save(); };
 /* the log of a try in plain words */
@@ -1147,8 +1189,8 @@ function paperScreen() {
     if (nStop || (nOdd && !form.sure)) { form.res = x; form.sure = !nStop; form.note = ""; render(true); const f = $app.querySelector(".bad"); if (f) f.scrollIntoView({ block: "center" }); return; }
     const q = {}; if (t.parts.length) q.part = part;
     cols(t, part).forEach(c => { const s = String(v[c.name] || "").trim(); q[c.name] = (c.type === "number" || c.type === "whole") && s ? String(num(s)) : s; });
-    if (r) { cs.forEach(c => log(r, c.name, q[c.name])); if (nOdd) r.odd_ok = "yes"; keep(r); form = null; up(); return; }
-    Object.assign(q, { odd_ok: nOdd ? "yes" : "", row_id: newId(), entered: now(), asked: "", changed: "" }); rows(id).push(q); const s = same(id);
+    if (r) { cs.forEach(c => log(r, c.name, q[c.name])); if (nOdd) r.odd_ok = "yes"; dropHalf(halfKey()); keep(r); form = null; up(); return; }
+    dropHalf(halfKey()); Object.assign(q, { odd_ok: nOdd ? "yes" : "", row_id: newId(), entered: now(), asked: "", changed: "" }); rows(id).push(q); const s = same(id);
     t.columns.forEach(c => { if ((c.scope === "same" || c.keep) && c.name !== "date" && !(id === "T2" && (c.name === "anchor" || c.name === "leg"))) s[c.name] = q[c.name] || ""; }); keep(q);
     const nv = Object.assign({}, v); t.columns.forEach(c => { if (c.scope === "try" && !c.keep) nv[c.name] = c["default"] || ""; }); nv.nr = nextNr(t, part, nv); form = { v: nv, nr: false, note: "Saved: " + titleOf(id, part, q) + ". The next one, or back with the arrow." }; render();
   }, { id: "save" }));
@@ -1257,7 +1299,7 @@ function copyScreen() {
     const names = { json: "Everything", text: "Logbook text" };
     put(el("div", { "class": "f" }, el("label", { "for": "whatsel", text: "What" }), el("div", { "class": "in" }, (() => { const s = el("select", { id: "whatsel" }, el("option", { value: "json", text: "Everything, for the sums on the laptop (JSON)" }), el("option", { value: "text", text: "The results as text for the logbook" }), used.map(t => el("option", { value: t.id, text: TESTS[t.id].name + " as a table (CSV)" }))); s.value = k; s.addEventListener("change", () => { at = { s: "copy", what: s.value }; render(true); }); return s; })())),
       el("div", { "class": "row" }, btn("Copy", doCopy, { id: "copy", "class": "main", style: "flex:2 1 0" }), btn("Show as text", () => { area.hidden = !area.hidden; $("show").setAttribute("aria-expanded", String(!area.hidden)); if (!area.hidden) { area.focus(); area.setSelectionRange(0, area.value.length); } }, { id: "show", "aria-expanded": "false" })), told, area);
-    if (!FRAMED) put(el("div", { "class": "row" }, btn("Save as a file", () => { give(w[2](), area.value, w[3]); told.textContent = "Look in your downloads for " + w[2]() + "."; if (k === "json") touched.clear(); }, { id: "file" }), canShare() ? btn("Send", () => send(w[2](), area.value, w[3]), { id: "send" }) : null));
+    if (!FRAMED) put(el("div", { "class": "row" }, btn("Save as a file", () => { give(w[2](), area.value, w[3]); told.textContent = "Look in your downloads for " + w[2]() + "."; if (k === "json") touched.clear(); }, { id: "file" }), canShare() ? btn("Send everything", () => send(), { id: "send" }) : null));
     put(el("p", { "class": "sm", text: "On the laptop put it into the folder testkit/data and run analyse.py. It works out the same sums again. Check code " }, el("b", { "class": "code", text: checkCode(data.rows) })));
   }
   const paste = el("textarea", { id: "paste", "aria-label": "Saved text", style: "height:120px", placeholder: "", spellcheck: "false" }), told2 = el("p", { id: "told2", role: "status", style: "font-weight:700" }), pick = el("input", { type: "file", accept: ".json,application/json,text/plain", id: "load", hidden: true });
@@ -1267,9 +1309,21 @@ function copyScreen() {
   put(el("details", { id: "readin", open: !n && !canStore }, el("summary", { text: "Bring numbers back in" }), el("div", { "class": "d" }, el("p", { text: "Paste the text of \"Everything\" from another day or another phone. Nothing that is here gets lost." }), paste, btn("Read this text in", () => done(paste.value), { id: "readgo", style: "text-align:center;font-weight:700" }), FRAMED ? null : [pick, btn("Choose a file", () => pick.click(), { id: "choose", style: "text-align:center;font-weight:700" })], told2)));
   nav("copy");
 }
-function canShare() { try { return !!(navigator.canShare && navigator.canShare({ files: [new File(["x"], "x.json", { type: "application/json" })] })); } catch (e) { return false; } }
+function canShare() { try { return !!(navigator.canShare && navigator.canShare({ files: [new File(["x"], "x.txt", { type: "text/plain" })] })); } catch (e) { return false; } }
 function give(name, text, type) { const a = el("a", { href: URL.createObjectURL(new Blob([text], { type })), download: name }); document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 20000); }
-function send(name, text, type) { navigator.share({ files: [new File([text], name, { type })], title: name }).catch(() => {}); }
+/* one file with everything: first the results to read, below them the numbers for the program. As .txt, because phones do not pass .json on */
+const allName = () => "GrappStar_tests_" + today() + ".txt", allText = () => textSheet() + "\nFor the program, please do not change:\n\n" + everything();
+function send() { return navigator.share({ files: [new File([allText()], allName(), { type: "text/plain" })], title: allName() }).then(() => { touched.clear(); return "sent"; }, () => ""); }
+let SAVER = null;                                                      /* an artifact page may be allowed to hand out files */
+if (FRAMED) try { window.claude.use("downloads").then(x => { SAVER = x; if (x && at.s === "home") render(true); }, () => {}); } catch (e) { /* no such frame */ }
+const howOut = () => canShare() && !FRAMED ? "send" : !FRAMED || SAVER ? "file" : "copy", OUT = { send: "Send all results", file: "Save all results as a file", copy: "Copy all results" };
+function allOut(told) {
+  const how = howOut(), n = plural(total(), "tries"), done = s => { touched.clear(); told.textContent = s; };
+  if (how === "send") return send().then(x => { told.textContent = x ? "Handed over: " + n + ". Look if it has arrived." : "Not sent. Press again, or use Copy."; });
+  if (how === "file" && !FRAMED) { give(allName(), allText(), "text/plain"); return done("Look in your downloads for " + allName() + "."); }
+  if (how === "file") return SAVER.save({ filename: allName(), data: allText() }).then(() => done("Saved: " + allName() + "."), () => { told.textContent = "Not saved. Use Copy at the bottom."; });
+  const a = el("textarea", { readonly: true, "aria-label": "Everything" }); a.value = allText(); told.after(a); copyText(a, ok => { if (ok) { a.remove(); done("Copied: " + n + ". Paste it into the chat or a mail."); } else told.textContent = "Copying is not allowed here. Press on the text for a moment and choose Copy."; });
+}
 /* the text of "Everything", also when it comes back from a chat or a mail with words or a box of ``` round it */
 function findKit(s) {
   s = String(s); const ok = x => { try { const d = JSON.parse(x); return d && d.kit === "grappstar_testkit" && d.rows && typeof d.rows === "object" ? d : null; } catch (e) { return null; } };
@@ -1315,8 +1369,8 @@ function wordsOf(md, id) {
 }
 
 /* ---- practice: its own numbers, only in memory, no way out */
-function startPractice() { real = { data, touched }; data = pdata = empty(); touched = new Set(); at = { s: "home" }; render(); }
-function endPractice() { if (!real) return; ({ data, touched } = real); real = null; at = { s: "home" }; render(); }
+function startPractice() { real = { data, touched }; data = pdata = empty(); touched = new Set(); save(); at = { s: "home" }; render(); }
+function endPractice() { if (!real) return; ({ data, touched } = real); real = null; try { window.localStorage.removeItem(PKEY); } catch (e) { /* nothing there */ } absorb(data, readStore()); if (!data.draft) data.draft = newest(); at = { s: "home" }; render(); }
 $("endpractice").addEventListener("click", endPractice);
 function inventRest(id, part) {
   if (!practice()) return;
@@ -1330,5 +1384,5 @@ function inventRest(id, part) {
     rows(id).push(r);
   }
 }
-window.addEventListener("storage", e => { if (e.key === KEY && !practice()) { save(); if (at.s === "home" || at.s === "sheet") render(true); } });
+window.addEventListener("storage", e => { if (e.key === KEY && !practice()) { const d = readStore(); absorb(data, d); if (lacks(d)) save(); if (at.s === "home" || at.s === "sheet") render(true); } });
 load(); render();

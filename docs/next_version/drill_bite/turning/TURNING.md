@@ -26,20 +26,22 @@ Push left over = c + (1 - c) / (1 + k x u), where u = speed of the core's surfac
 
 ## Depth after 90 seconds, five soils
 
-CALCULATED, printed dart, rope 1 N then 2 N. Middle (8 of 10 soils), then how many of 100 soils pass 2 cm: slack for 25 s, slack for 90 s, with the rope for 90 s.
+CALCULATED, printed dart, rope 1 N, then 2 N once the tail has sunk 5 degrees and stood still for 5 s. Middle (8 of 10 soils), then how many of 100 soils pass 2 cm: slack for 25 s, slack for 90 s, with the rope for 90 s.
 
 | Ground | First team, mm | Pass 2 cm | Second team, mm | Pass 2 cm |
 |---|---|---|---|---|
-| Dry sand | 55 (32 to 61) | 95, 97, 99 | 54 (29 to 61) | 98, 99, 100 |
-| Damp sand | 61 (51 to 61) | 100, 100, 100 | 54 (25 to 61) | 56, 72, 91 |
-| Dug bed | **11 (4 to 57)** | 6, 15, 39 | **53 (12 to 56)** | 36, 48, 79 |
+| Dry sand | 55 (54 to 61) | 95, 97, 100 | 54 (47 to 61) | 98, 99, 100 |
+| Damp sand | 61 (51 to 61) | 100, 100, 100 | 54 (39 to 61) | 56, 72, 93 |
+| Dug bed | **11 (4 to 56)** | 6, 15, 39 | **54 (12 to 55)** | 36, 48, 81 |
 | Settled soil | **4 (3 to 27)** | 2, 3, 15 | **11 (6 to 32)** | 6, 14, 24 |
 | Firm lawn, hard soil | 3 (3 to 19) | 1, 4, 10 | 6 (3 to 17) | 2, 4, 6 |
 
+- **Pulling with 2 N from the start is worse than 1 N.** Settled soil: 6 and 25 of 100 against 15 and 26, dug bed 16 and 61 against 40 and 81, because the dart slides first (`expect.py`).
+- **Past 2 cm is not all the way in.** Fully in: settled soil 0 and 1 of 100, dug bed 21 and 13, damp sand 69 and 29, dry sand 46 and 31. The 38 N for settled soil are for a dart that is all the way in.
 - The two teams now use the **same** turning factor. What still differs is the pull of the thread and how hard and sticky the soil is.
 - **If loam behaves like the stiff clay** (c = 0.11), the drill gets 26 to 27 mm deep in settled soil and 62 to 72 of 100 pass 2 cm. So this number still decides a lot.
 - **The rope brings more than time,** but time is not worthless: up to 16 more in 100, in loose soil.
-- **New: dry sand.** 2 N slides the dart there in 56 to 60 of 100 cases. So: stay at 1 N, and go to 2 N only when the tail has stood still for 5 s. Then 5 to 8 slide, and no other soil loses anything.
+- **New: dry sand.** 2 N at 5 degrees, without the 5 s wait, slides the dart there in 56 to 60 of 100 cases. With the wait 5 to 8 slide, and no other soil loses anything.
 
 ## One cheap trick
 
@@ -82,5 +84,6 @@ u = speed of the surface / speed down. "Left" = push left over. Fitted = the pap
 - **Weakest point:** nobody measured a small spinning screw in garden soil. The loam band rests on two summaries and one test in which the cone only circled. That last test helped much less than our band says.
 - The bent tips stir the soil sideways. Our straight drill may gain less than they do.
 - Not opened, because the site refused: the university copy of the circling test (the free copy above was read instead), two papers on screw piles, one on a turning probe in loamy sand and silty clay loam. The full 1997 paper costs money. It would be the best one to have.
-- Files: `measurements.py` (picture), `turned.py` (depths), `checks.py` (hand test, softer soil, rope rule).
+- Files: `measurements.py` (picture), `turned.py` (depths), `expect.py` (fixed pulls and the hand test, read by the website), `checks.py` (softer soil, clay).
+- **Our predictions, fixed before the test: [EXPECT.pdf](../expect/EXPECT.pdf).**
 - **What would settle it:** the "Long turn" row of the hand test. Prediction there is corrected before any try: past 2 cm in ordinary ground after 40 / 90 turns, first team 21 / 28 %, second team 63 / 69 %.

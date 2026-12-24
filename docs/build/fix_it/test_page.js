@@ -29,10 +29,14 @@ const { chromium } = require('playwright'), path = require('path'), W = +process
     document.getElementById('first').click(); return { bad, press, pages, pics };
   });
   // it remembers where you were: press four times, close, open again
-  const e = r.bad, tap = s => p.click(s); await tap('#m [data-e="2"]'); await tap('#m [data-e="0"]'); await tap('#m [data-e="0"]'); await tap('#m [data-e="n"]'); const was = await p.getAttribute('#m', 'data-page'); const q = await c.newPage(); await q.goto(U);
+  const e = r.bad, tap = s => p.click(s); for (const g of ['m_dart', 'm_elec', 'dk1']) await tap(`#m [data-e="${await p.evaluate(g => JSON.parse(document.getElementById('tree').textContent).nodes[document.getElementById('m').dataset.page].items.findIndex(x => x.go == g), g)}"]`); await tap('#m [data-e="n"]'); const was = await p.getAttribute('#m', 'data-page'); const q = await c.newPage(); await q.goto(U);
   if (await q.getAttribute('#m', 'data-page') != was) e.push('does not remember the place'); await q.click('#back'); if (await q.getAttribute('#m', 'data-page') != 'dk1') e.push('does not remember the way'); 
   await q.evaluate(() => localStorage.setItem('fix_it_1', '[["home",""],["gone",""]]')); await q.goto('about:blank'); await q.goto(U); if (await q.getAttribute('#m', 'data-page') != 'home') e.push('an old place that is gone breaks the page');
   await q.click('#m [data-e="1"]'); await q.click('#m [data-e="0"]'); await q.click('.fig'); if (!(await q.isVisible('#zoom img'))) e.push('zoom'); await q.click('#zx'); if (await q.isVisible('#zoom')) e.push('zoom does not close');
+  // the search box: type, tap a hit; a dangerous one shows its red page first and then goes straight on
+  await q.click('#first'); await q.fill('#find', 'theres smoke'); if (await q.getAttribute('#hits button >> nth=0', 'data-go') != 'x_fire') e.push('search: smoke'); await q.click('#hits button >> nth=0'); if (await q.getAttribute('#m', 'data-page') != 'x_fire') e.push('search: the hit does not open');
+  await q.click('#first'); await q.fill('#find', 'string keeps coming off'); await q.click('#hits button[data-go="sp_cord"]'); if (await q.getAttribute('#m', 'data-page') != 'sp_s') e.push('search: no red page before a danger'); await q.click('#m [data-e="go"]'); if (await q.getAttribute('#m', 'data-page') != 'sp_cord') e.push('search: lost the way after the red page');
+  await q.click('#first'); await q.fill('#find', 'xqzv'); if (await q.locator('#hits button').count() || !(await q.innerText('.find > small')).includes('Nothing found')) e.push('search: nothing found is not said'); if (await q.evaluate(() => document.documentElement.scrollWidth > innerWidth)) e.push('search: too wide');
   e.push(...err, ...net.map(x => 'asked the internet: ' + x)); await b.close();
   if (e.length) { console.log([...new Set(e)].slice(0, 60).join('\n')); console.log(e.length + ' WRONG'); process.exit(1) }
   console.log(`${W} px: ${r.pages} pages seen, ${r.press} buttons pressed, ${r.pics} pictures opened, place remembered, nothing from the internet: ALL PASS`);

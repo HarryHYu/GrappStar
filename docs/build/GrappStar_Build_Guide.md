@@ -4,7 +4,7 @@ One guide from parts to first mission: print, wire, flash, calibrate, test. Ever
 wiring step starts with the battery unplugged.
 
 
-Built 2026-12-24 11:28 Sydney time from commit `c8a1ab7d`.
+Built 2026-12-24 11:52 Sydney time from commit `70951e66`.
 
 
 How to use it: read section 1 and 2 first, then work through the "Order of work" list in section 1. Where a section
@@ -17,7 +17,7 @@ guide after any change, from the repo folder: `kedge/.venv/bin/python docs/build
 
 ## Start here
 
-**Today: read only [`TODAY.pdf`](TODAY.pdf) and do what it says. All sheets you need lie in one folder, [`docs/student`](../student). This page is for looking things up.**
+**Today: open the folder [`docs/student`](../student), in it envelope 1, and read sheet 2, [`TODAY`](TODAY.pdf). All sheets you need lie in that folder. This page is for looking things up.**
 
 **Which plate may be printed?**
 
@@ -41,7 +41,7 @@ State of 24 December 2026. The big plate of the dart is printed. No machine part
 
 ### 1. Print these
 
-Look at the table above first: it says when. All files in the folder `ready` open the same way: drag the file into Bambu Studio, choose "Open as project", change nothing, slice, print. Every setting is inside. (Row 3 is the exception: choose printer X2D, 0.4 nozzle, white PLA, 0.2 mm yourself.) One page shows how: [`HOW_TO_OPEN_AND_PRINT.pdf`](../../base/print_sets/ready/HOW_TO_OPEN_AND_PRINT.pdf).
+Look at the table above first: it says when. All files in the folder `ready` open the same way: drag the file into Bambu Studio, choose "Open as project", change nothing, slice, print. Every setting is inside. (Row 3 lies in the folder `base/stages/0_measuring_card` and has no settings inside. Take the white card from the zip instead, it is the same card with every setting.) One page shows how: [`HOW_TO_OPEN_AND_PRINT.pdf`](../../base/print_sets/ready/HOW_TO_OPEN_AND_PRINT.pdf).
 
 | | File | Material | Weight | Time | What it is for |
 |---|---|---|---|---|---|
@@ -121,7 +121,7 @@ I guessed these because nobody has measured them. If one is wrong, only the part
 | Size of the wiper motor's gearbox and white wheel | 71.4 mm across, wheel 7 mm deep | the parts of files 7 and 9 that touch the motor | the photos |
 | Strength of the wiper motor | 6 N m, that is 4 kg on the scale | less than 2.2 kg on the scale: two springs instead of three | the scale test on the second building sheet |
 | Number and strength of the springs | 2 or 3, 4 N to open them and 11.4 N more per 10 cm | distance and pull: about 1.7, 3.5 or 4.8 m with 1, 2 or 3 springs | section 2, step 6 |
-| The drill tip bites in your soil at 150 g | open: two sums disagree | the drills, maybe the whole anchor | the 20 minute drill test |
+| The drill tip bites in your soil at 150 g | open: by two sums 3 or 6 tries of 10 in settled soil | the drills, maybe the whole anchor | the 20 minute drill test |
 | Size of the dart's small battery board | 40.8 x 8 x 2.1 mm, from the shop's page | its pocket in the frame | hold a ruler to it |
 | Size of the brass inserts | 4 mm wide, 5 mm long | all insert holes (one number each) | hold one to a ruler |
 | Where the thread stops on the drill motors | within 2.5 mm of the box | the nut's place | run sheet step 4.14 |
@@ -141,6 +141,7 @@ All the base's guesses: [`base/spec/ASSUMPTIONS.md`](../../base/spec/ASSUMPTIONS
 | Launcher: the same in 24 small files, one folder for each stage; a picture of every file: [`WHAT_IS_IN_EACH_FILE.pdf`](../../base/stages/WHAT_IS_IN_EACH_FILE.pdf) | [`base/stages`](../../base/stages) |
 | Wiring, with every wire's length and a picture of the pads | [`docs/build/ELECTRONICS_BUILD.pdf`](ELECTRONICS_BUILD.pdf); every dart wire at its true length, to cut on: [`KEDGE_round10_wire_cutting_sheet.pdf`](../../kedge/pack_v38/KEDGE_round10_wire_cutting_sheet.pdf) |
 | **Building it step by step in 3D**, dart and launcher, 69 steps, made for the phone next to you on the table | [open it](https://claude.ai/artifact/MuPtm1Wj6R8qgop6avRWrA) |
+| **Three small electronics evenings** without dart and launcher: camera, small board, first solder joints | [`ELECTRONICS_BENCH.pdf`](ELECTRONICS_BENCH.pdf), also in envelopes 3 and 4 |
 | Practise first: solder joints, meter, wires, on the screen | [open it](https://claude.ai/artifact/9Y5CgCco9NP8KcFaSdmUcc) |
 | Wire the dart, one wire a page, with a test for each | [open it](https://claude.ai/artifact/FuGN2Fn2k51Vdsd3LozFMX) |
 | Wire the launcher, the same way | [open it](https://claude.ai/artifact/RuB2cGGjK6ikA7UkaSpUuk) |
@@ -1165,11 +1166,11 @@ It happens: empty battery, broken wire, a fault, or no shot after `fire`. Mostly
 1. **First nobody touches anything: no button, no hand.** Then only with the adult, and only in this order. (Worked out and tried in the simulation, never on a real machine.) Yellow plug out, everybody back, nobody in front, glasses on, two people. Only the adult goes on, from behind.
 2. **Is the line hard like a guitar string?** The adult puts one finger on it from behind, between drum and rail. It gives way about 1 cm: normal, go to step 3. **It is hard: the sled hangs on the line, not on the gear.** No button helps, and filament and crank stay as they are. The dart still lies in the half pipe? **Is the red bar in? It must come out before the cut**, or the springs stay loaded. The yoke leans on the bar: never pull it, never cut, everybody back, ask for help. It does not lean on it: the adult takes the bar out from behind, on the left. Then the adult, glasses on, behind the board, cuts the line there, between drum and rail, from behind, with side cutters. **It shoots at that moment.** The dart is not in it any more: do not cut, everybody out, ask for help in the chat.
 3. The line gives way: red bar in from the left, into the window just in front of the yoke. No window is free there: no hand goes near. Everybody out, ask for help in the chat.
-4. Try to find the fault. If the motor runs again: bar out, everybody away, shoot. (The yoke leans on the bar? Never pull it out: leave it, everybody back, ask for help.) You had sent `fire` before? Then the rover computer asks what you saw, and only its console opens the lock. Type: `i looked, the sled is on the gear, the line is soft`. Nothing flew again: no second try with `clear` and `cock`. Plug out, wait 2 minutes, go on with step 5.
+4. Try to find the fault. If the motor runs again, and you had sent `fire` before: the rover computer is locked, and only its console opens it. Type two lines while the bar is still IN: `i looked, the sled is on the gear, the line is soft`, then `i looked from 2 m, the red bar is in`. Then bar out, everybody away, shoot. (The yoke leans on the bar? Never pull it out: leave it, everybody back, ask for help.) Nothing flew again: no second try with `clear` and `cock`. Plug out, wait 2 minutes, then **feel the line again first, as in step 2.** Hard: step 2, no crank. It gives way: bar in again as in step 3, then go on with step 5.
 5. If not: tape off, and the two bits of filament out of the small gear: push the plain end in with the pliers, the head comes out on the other side, grip it there and pull. No room on that side: cut the head off and pull the plain end. It may click once.
 6. **Free the drum.** Turn the small gear by hand, about a quarter turn, so that the top of the big main gear moves to the FRONT, until it stops. Never push on past the stop: behind it are the springs. Now pull lightly at the line between drum and rail: **the drum must turn.** It does not: no crank, everybody back, ask for help in the chat.
 7. Extension onto the six sided end on the left, with its screw. Crank on, handle to the front, **without its screw**. Something must lie in the half pipe: dart or dummy.
-8. Everybody behind the launcher. Bar out. (The yoke leans on the bar? Push the crank first until it comes off, keep pushing, then the bar out.) Push the handle down: it shoots.
+8. Everybody behind the launcher. Bar out. (The yoke leans on the bar? Push the crank first until it comes off, keep pushing, then the bar out.) Push the handle down: it shoots. **Not shot? Read step 9 before you touch the handle again.**
 9. Not shot yet? **Never bring the handle up again:** that locks the drum, and the shot then throws the crank round. Pull the crank off, put it on again with the handle to the front, push down.
 
 ### Taking apart

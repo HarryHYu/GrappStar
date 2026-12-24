@@ -212,7 +212,8 @@ def test_turned_is_the_round_locked_comes_first_and_last_free_is_extra(root, tmp
     assert "Ended after 3 of 6: no answer, 3 rounds kept." in look(tmp_path, shore(3, top=end)) and "3 of 6 rounds, go on" in look(tmp_path, shore(3))
     s = look(tmp_path, shore(skip=((4, "cart turned"),))); assert "round 4, turned" in s and "5 of 6 rounds. Is the morning over" in s
     s = look(tmp_path, shore(free=(2.7,))); assert "6 whole rounds" in s and "less than half: the door" in s                                    # one free pull spoils nothing
-    for t in (shore().replace("cart locked,5.3,", "cart locked,1.6,"), shore(skip=((1, "cart locked"), (6, "cart locked")))): s = look(tmp_path, t); assert "No answer about the machine" in s and "stays open" not in s and "half or more" not in s, s     # hardly stuck, or nobody knows
+    s = look(tmp_path, shore().replace("cart locked,5.3,", "cart locked,1.6,")); assert "stays open" in s and "NOT READY" not in s, s                    # a low locked pull is a result
+    s = look(tmp_path, shore(skip=((1, "cart locked"), (6, "cart locked")))); assert "stays open" in s and "No locked pull" in s, s
     c, t = go(root, give(tmp_path, "a.csv", shore(4, top=end)), "--day", "2027-01-02"); r = open(root + "/docs/report/predictions/RESULT.md").read(); assert c == 0 and re.search(r"\| SAND-turned \| 0.7 to 4.2 kg \| [\d.]+ \| 4 \| right", r), r
 def test_turned_wheels_are_no_easier(root, tmp_path):
     c, t = go(root, give(tmp_path, "a.csv", beach(T=[2.8, 2.4, 3.1, 2.6, 3.0, 2.5]))); assert c == 0 and "half or more: a light anchor is most likely not worth building" in t and "no scoop on sand morning 2, do not print it" in t

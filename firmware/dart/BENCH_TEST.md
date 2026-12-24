@@ -23,7 +23,7 @@ When to run each part:
 down in its pocket; the lid does that later. Hold the white socket at the tail with a finger when you pull its plug; the tail cover does that
 later. The USB plug goes straight into the XIAO, with the power loop plug out.
 
-You need: charged 18350 cells (XTAR MC2; the two together 6.8 to 8.4 V, under 7.4 V: charge first), multimeter, phone or laptop on WiFi `KEDGE`, a stopwatch, a tray or bucket
+You need: charged 18350 cells (XTAR MC2; the two together 7.4 to 8.4 V, under 7.4 V: charge first), multimeter, phone or laptop on WiFi `KEDGE`, a stopwatch, a tray or bucket
 of damp soil at least 10 cm deep, a folded towel, and this sheet to write numbers on.
 
 Directions used below (firmware convention, +1 in `/status` `motors`):
@@ -67,7 +67,7 @@ by the 3S LiPo on XT60 lead #1 (10 A fuse). There are no cells in the dart yet: 
 3. The u.FL antenna must be clicked onto the VTX before any power (a VTX without its antenna can burn out). Unplug USB.
    Then insert the power loop plug. Nothing moves, nothing gets warm in 30 s. If anything heats: pull the plug.
 4. Join `KEDGE`, open `http://192.168.4.1`. The status line must show `IDLE`, `INA219 ok`, `BNO085 ok`, and on the
-   third line `battery ok` (on the bench supply at 8.0 V too), rail 6.8 to 8.4 V. Under 7.4 V, or `battery low` or `critical`: charge the cells first.
+   third line `battery ok` (on the bench supply at 8.0 V too), rail 7.4 to 8.4 V. Under 7.4 V, or `battery low` or `critical`: charge the cells first.
 
 ## Step 1. Power and current sensor
 

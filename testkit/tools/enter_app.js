@@ -245,7 +245,7 @@ function check(t, part, r) {
   }
   if (t.id === "T0" && part === "scale" && v.true_kg !== null && v.shown_kg !== null && Math.abs(v.true_kg - v.shown_kg) > 0.1 + 0.1 * v.true_kg) odd.shown_kg = "Far away from the true mass. Look again.";
   if (t.id === "T1" && part === "dart" && r.went_in === "yes" && v.depth_mm !== null && v.depth_mm < 40) odd.depth_mm = "\u201cYes\u201d means 40 mm or more.";
-  if (t.id === "T1" && part === "hand" && r.went_in === "yes" && v.seconds > 5) odd.seconds = "\u201cYes\u201d means within 5 seconds.";
+  if (t.id === "T1" && part === "hand" && r.went_in === "yes" && v.seconds > 40) odd.seconds = "\u201cYes\u201d means within 40 seconds.";
   if (t.id === "T2") {
     if (r.stopped_by === "not_in" && (v.peak_kg || v.peak5_kg)) odd.peak_kg = "There was no pull when the drills never went in.";
     if (r.stopped_by === "arms_short" && v.peak_kg > 0.5) odd.peak_kg = "Never over 0.5 kg when the arms are not down: the pull lands on the small gear of the arm motor.";
@@ -487,7 +487,7 @@ const JUDGE = {
     if (!o.hand) out.more.push("The line was not yet tied to the cart itself. So nobody knows whether your hand pushes the cart.");
     if (last.kind !== "free") out.more.push("One try of this kind gives no verdict.");
     if (f) out.more.push("Came out means: moved 40 cm or more, and the anchor slipped less than 10 cm.");
-    if (last.kind === "locked" && num(last.peak_kg) >= S.winch_stop_kg.locked && num(last.cart_cm) < 1) out.more.push("Over 5.5 kg, did not move. That is a result.");
+    if (last.kind === "locked" && num(last.peak_kg) >= S.winch_stop_kg.locked && num(last.cart_cm) < 1) out.more.push("Over 5 kg, did not move. That is a result.");
     if (last.gave === "part") out.stop.push("A printed part gave way. Photo first. Do not wind on.");
     if (A.R.T0.luggage && A.R.T0.luggage.used) out.more.push(SCALE);
     return out;
@@ -572,7 +572,7 @@ const JUDGE = {
     if (!list.length) return null;
     const name = z => part === "hand" ? z.lean + " degrees, " + z.push + " g" : z.how === "slack" ? "Slack rope" : "Gentle pull", last = just && b.mine.filter(r => r.row_id === just)[0];
     const z = (last && list.filter(q => part === "hand" ? like(q.lean, last.lean_deg) && like(q.push, last.push_g) : q.how === (num(last.pull_g) < 50 ? "slack" : "gentle"))[0]) || list[list.length - 1];
-    const W = w => w[1] <= 0.1 ? "hardly ever, 0 to 10 of 100" : w[0] >= 0.8 ? "nearly always, 80 to 100 of 100" : Math.round(100 * w[0]) + " to " + Math.round(100 * w[1]) + " of 100", goal = part === "hand" ? 5 : 10, fit = z.want ? shareFits(z.went, z.want) : "";
+    const W = w => w[1] <= 0.1 ? "hardly ever, 0 to 10 of 100" : w[0] >= 0.8 ? "nearly always, 80 to 100 of 100" : Math.round(100 * w[0]) + " to " + Math.round(100 * w[1]) + " of 100", goal = part === "hand" ? 5 : 15, fit = z.want ? shareFits(z.went, z.want) : "";
     const out = { n: list.reduce((a, q) => a + q.went.n, 0), more: [], stop: [], verdict: fit, say: name(z) + ": " + z.went.k + " of " + z.went.n + " went in. " + (z.want ? "We had predicted " + W(z.want) + ". " + verdictWords(fit, z.went.n, z.went.n >= goal, "One try proves nothing yet.") : "There is no prediction for this ground."),
       draw: () => shares(list.map(q => ({ name: name(q), c: q.went, want: q.want }))), facts: [["Went in", z.went.k + " of " + z.went.n], z.s && ["Middle time", kgf(z.s.median), "s"], z.depth && ["Middle depth", z.depth.median.toFixed(0), "mm"]] };
     out.row = [list.map(q => (part === "hand" ? q.lean + "\u00b0 " + q.push + " g " : q.how + " ") + q.went.k + "/" + q.went.n).join(", "), list.some(q => q.want) ? list.filter(q => q.want).map(q => pct(q.want) + " %").join(", ") : "none"];

@@ -75,10 +75,10 @@ PAPER = {
     "T1": dict(same=["Date", "Place", "Soil number (T7)", "Which soil", "Weather"], tables=[
         dict(title="A. One drill in your hand. Did it bite? Seconds? How deep in the end?", head=["Drill, push", "1", "2", "3", "4", "5", "What the tip did"],
              w=[30, 24, 24, 24, 24, 24, 32], h=20, lead=17,
-             rows=rows(4, 7, ["45 degrees, 20 g", "45 degrees, 150 g", "45 degrees, 300 g", "25 degrees, 150 g"],
+             rows=rows(4, 7, ["45 degrees, 20 g", "45 degrees, 150 g", "45 degrees, 300 g", "20 degrees, 150 g"],
                        **{f"c{i}": YN + "\n......... s\n......... mm" for i in range(1, 6)})),
-        dict(title="B. The whole dart", head=["No.", "Pull on the rope (g, 0 = slack)", "Went in?", "Seconds", "Depth (mm)", "Crept back (mm)", "What the tips did, film, note"],
-             w=[9, 32, 19, 18, 18, 20, 66], h=7.2, rows=rows(20, 7, c2=YN))]),
+        dict(title="B. The whole dart. Pull in g, 0 = slack. Notes: on the other side, with the number", head=["No.", "Pull (g)", "Went in?", "Time (s)", "Deep (mm)", "Crept (mm)"] * 2,
+             w=[9, 15, 20, 15, 16, 16] * 2, h=9, rows=[[str(i + 1), "", YN, "", "", "", str(i + 16), "", YN, "", "", ""] for i in range(15)])]),
     # back: sections that stand above the table, because you need them while you fill it in. wide: the safety rules take the whole width
     "T2": dict(back=("Two numbers from every film", "How many, and why"), wide=True, same=["Date", "Place", "Soil number (T7)", "Which soil", "Anchor (dart / plough / scoop)", "Leg (on / off)", "Hook above ground (cm)", "Hook to anchor (cm)", "Limit (kg)"], tables=[
         dict(title="One line for each pull. Copy this page for each soil and each anchor.",

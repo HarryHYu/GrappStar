@@ -69,7 +69,7 @@ No text cut off, overlapping or running off a page. The named files I looked up 
 
 Every point was looked up in its source. **Repaired, except the lines below.** Each changed paper was made again.
 
-- **One order everywhere, with the motor:** STOP, yellow plug out with the string, look from behind, then (only if the sled is not at the front) emergency card box 4, then the red bar, then a hand. Changed: MOTOR card, risk form, T4, SLED step 7, bench test, build guide, commands sheet, report, one message of the rover program, the fix-it page's quotes. The emergency card and the building books already said it. The HAND card has no plug.
+- **One order everywhere, with the motor:** STOP, yellow plug out with the string, look from behind, then (only if the sled is not at the front) emergency card box 4, then the red bar, then a hand. Changed: MOTOR card, risk form, T4, SLED step 7, bench test, build guide, commands sheet, one message of the rover program, the fix-it page's quotes. The emergency card and the building books already said it. The HAND card has no plug.
 - **Mounting sheet, tipping test:** now without any spring. A tight cord holds the sled, as on the test sled.
 - **T9 stops at 15 kg now, not 20,** like the garden pulls. In hard lawn most pulls will end at the limit. The prediction is unchanged.
 
@@ -79,4 +79,4 @@ Not done, and why:
 - **Labels in the pictures of SLED:** still about 5.7 point. Larger pictures make a fourth page, and new pictures need the CAD program, which did not run here. Only "15 m" was changed to "20 m" in the picture of step 7.
 - **Labels in the drawings of the mounting sheet:** larger (about 6 point), not large.
 - **MOTOR card, diagram:** larger words, but not the full page width: the card has to stay on one page.
-- **Pull of the scoop in T2 ("about 70 g", folder anchor_c):** found on the way, not changed. The scoop of today is in `one_scoop` and weighs about 140 g with coins. That is part of a test plan that was fixed before the first pull, so somebody has to decide it.
+- **Report, section 13:** the long report was replaced meanwhile. The new one does not name the order any more, so nothing had to be changed there.

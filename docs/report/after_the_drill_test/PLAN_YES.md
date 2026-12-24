@@ -20,7 +20,7 @@
 | 24 Dec | drill test, film it (shot 0); photos. An adult sends the letter to the police | 1.5 | garden plate, about 5 h; then white card, 1 h |
 | 25 to 26 Dec | rest | 0 | |
 | 27 Dec | 10 tries at 45 degrees and 10 flat, 150 g; rod test on the same spots (NAIL_TEST) | 2 | soft parts, 40 min |
-| 28 Dec | garden pull test, rounds 1 to 15: 30 pulls (shot 1) | 2 | |
+| 28 Dec | garden pull test, rounds 1 to 12: 36 pulls (shot 1) | 2 | |
 | 29 Dec | **write:** Conrad, how it works, 1.25 h. Two wires on a drill motor, 0.75 h | 2 | |
 | 30 Dec | garden pull test, rounds 16 to 20: 20 pulls, type the numbers in | 2 | |
 | 31 Dec | **write:** how it works, again, 1 h. One drill with its motor, T1 part A (shot 2), 1 h | 2 | |

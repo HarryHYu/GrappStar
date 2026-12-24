@@ -15,6 +15,7 @@ States: *idea* = text and sums. *Drawn* = the shape exists. *Printable* = a prin
 | The ground is dry and hard: does the test still count? | [DRY_GROUND](dry_ground/DRY_GROUND.md) | sums and published tables | water one spot two evenings before, then test. Dry ground alone never counts as a no |
 | Which shape holds best in the garden? | [GARDEN_PULL_TEST](anchor_tests/GARDEN_PULL_TEST.md), phone page [HOW_TO](anchor_tests/results/HOW_TO.md) | printable, 5 h (solid) | **print and test** (print now, test on the day your plan names, folder `2_AFTER_THE_DRILL_TEST`) |
 | What is dangerous in the small tests, and all stop kilos? | [SMALL_TESTS_CARD](../safety/SMALL_TESTS_CARD.md) | ready | **read before the first pull** (folder `1_NOW_the_first_three_days`) |
+| Does a small test measure the thing or my hand? | [HAND_OR_THING](hand_or_thing/HAND_OR_THING.md) | calculated with guessed hands | nothing: the sentences are on the sheets |
 | How hard is the ground? | [NAIL_TEST](soil_hardness/NAIL_TEST.md), sums in [HARDNESS](soil_hardness/HARDNESS.md) | needs no print | **test** (folder `2_AFTER_THE_DRILL_TEST`) |
 | Can the program help the drills without a new part? | [THREE_TRICKS](drill_bite/tricks/THREE_TRICKS.md), sums in [DETAILS](drill_bite/tricks/DETAILS.md) | idea | nothing yet. Drill test first |
 | What would give the drills more push in the first 2 cm? | [MORE_PUSH](drill_bite/MORE_PUSH.md): every way in order, best one: leg out in front and 1 N on the rope | sums | [TABLE_CHECK](drill_bite/TABLE_CHECK.md), 15 minutes with the plastic dart |

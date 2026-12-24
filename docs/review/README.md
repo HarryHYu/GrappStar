@@ -24,6 +24,7 @@
 - [Second attack on the launcher: motor side, jammed winch, hand shot, a day in the garden](attack_launcher/ATTACK_LAUNCHER_2.md)
 - [Which launcher parts must be black? The launcher side's answer to the one roll proposal](attack_launcher/WHICH_BLACK_ANSWER.md)
 - [One part is 0.3 mm too tight: does BOOK 1 stop him in time?](attack_launcher/ONE_PART_TOO_TIGHT.md)
+- [The plain motor plate beside the warm wiper motor](attack_launcher/MOTOR_PLATE.md)
 - [Attack on the new keys and the brake](attack_launcher/ATTACK_FIX.md)
 - [What the student holds next: Book 1 and envelope 1](attack_launcher/ATTACK_BOOK_1.md)
 - [The launcher by hand with bad prints and tired hands: the worst ten](attack_launcher/WORST_TEN_BOOK_1.md)

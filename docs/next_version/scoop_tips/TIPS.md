@@ -56,7 +56,7 @@ Big scoop, 140 g with its coins. **Digs in, of 100,** started at 3 / 15 / 30 / 4
 ## How sure is this?
 
 - **What holds:** I changed the sand, the speed, the steps and the place of the hand ([doubt.txt](doubt.txt)). "Straight is good, tipped is bad, weight helps" stays each time, with two exceptions. **In very soft sand even the light scoop digs in from every start. In sand twice as firm it digs in for only 46 of 100 even when set straight. With 120 g of coins 100 of 100 when straight, but tipped still only 12 to 29. There only the V works.**
-- **A plough like the measured one** (250 g, V, heavy tip) digs in from every start in this sum. In the real test it did so in 20 of 20. That fits, but its shape was read off a photo.
+- **A plough like the measured one** (250 g, V, heavy tip) digs in from every start in this sum. In the real test it went under in 20 of 20 pulls; how it lay before is not written. That fits, but its shape was read off a photo.
 - **The sum holds too much:** about three times what our older sums say. So only compare its numbers with each other, never read them as kilos.
 - **How hard sand pushes** when something is pressed down, pushed level or lifted: ratio 1 to 0.37 to 0.25, MEASURED by others in [dry grains](https://arxiv.org/pdf/1303.7065). How I put them together for a tipped blade is my own choice.
 - **Left out:** the heap in front, the furrow, stones, damp sand, a crust that breaks, the cord cutting into the sand. Friction 0.35 to 0.55 is a guess.

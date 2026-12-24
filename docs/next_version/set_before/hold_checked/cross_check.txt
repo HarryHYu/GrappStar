@@ -1,0 +1,2 @@
+c 5 kPa: depth 610 against 914 mm: guide 0.54, high 0.53, low 0.50 | line 254 against 51 mm up: guide 0.92, high 0.78
+c 15 kPa: depth 610 against 914 mm: guide 0.54, high 0.56, low 0.53 | line 254 against 51 mm up: guide 0.92, high 0.78

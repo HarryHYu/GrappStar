@@ -38,7 +38,7 @@ if __name__ == "__main__":
         return y
     def lab(x, y, t, px, py): c.setLineWidth(.5); c.setFont("A", 8); w = pdfmetrics.stringWidth(t, "A", 8) / mm; c.drawString(x * mm, y * mm, t); c.line((x + (w + .8 if px > x + w else -.8 if px < x else w / 2)) * mm, (y + (1 if px > x + w or px < x else (-.8 if py < y else 3))) * mm, px * mm, py * mm); c.circle(px * mm, py * mm, .45 * mm, fill=1)
     txt(14, 285, 180, ["*Small plate: try it on your plastic test dart. No battery cell anywhere"], 14)
-    txt(14, 278, 184, ["Two files in the folder ready: hard pieces with the dummy cell (PLA, about 58 minutes, 23 g) and soft pieces (TPU, 24 minutes, 4 g). Open each as a project, change nothing: all settings are inside. No need to wait for your five measurements. All calculated, nothing printed yet: please write down what does not fit."])
+    txt(14, 278, 184, ["Two files in the print folder, 06 and 07: hard pieces with the dummy cell (PLA, about 58 minutes, 23 g) and soft pieces (TPU, 26 minutes, 4 g). Open each as a project, change nothing: all settings are inside. No need to wait for your five measurements. All calculated, nothing printed yet: please write down what does not fit."])
     c.setLineWidth(.4); [c.line(14 * mm, y * mm, 196 * mm, y * mm) for y in (267.5, 177, 109.5)]
     # 1
     txt(14, 262.5, 180, ["*1. The open box, with the soft bridge. Use the printed DUMMY, never a real battery cell"], 11); pic("a", 14, 256, 60); pic("b", 14, 206.5, 58)

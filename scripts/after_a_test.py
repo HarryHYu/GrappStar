@@ -45,11 +45,10 @@ EMPTY = dict(
     sand="# Page 12. end: out or limit\n# What did the scale show with 2 litres of water, with its unit? Like 2.0 kg\n# two litres showed: \n" + PULLS + "".join(f"dry sand,{r},{p},,,,\n" for r in range(1, 7) for p in ("cart locked", "cart free")),
     sand_long="# Sand test, morning 1, the long page with 18 pulls. First number = highest, second = at the end. Turned: only the highest, from the scale, WITHOUT the helper's push. end: out, limit, broke or stone\n# What did the scale show with 2 litres of water? The printed kg beside the box proves nothing: 4.4 is pounds\n# two litres showed: \n# helper_push_kg=\n# cart and load kg: \n# wheels cm high and wide: \n# dry and loose down to cm: \n" + PULLS + "".join(f"dry sand,{r},{p},,,,\n" for r in range(1, 7) for p in ("cart locked", "cart free", "cart turned")),
     scoop_morning="# Sand morning 2: the scoop and the locked cart. The scoop's kg (highest between 60 and 120 cm) go into the SECOND number, 0 = only slid on top. end: out, limit, broke or stone\n# two litres showed: \n" + PULLS + "".join(f"dry sand,{r},{p},,,,\n" for r in range(7, 12) for p in ("one scoop", "cart locked")),
-    salt="# Page 9, first table. Grams of the full cup. The cart of this page weighs 185 g\nwhere,round,blocked,turning,cart_weight,note\n" + "".join(f"table,{i},,,185,\n" for i in range(1, 9)),
-    scoop="# Page 9, the row \"Scoop, g\". S = it never dug in\npull,cup_g,note\n" + "".join(f"{i},,\n" for i in range(1, 6)),
-    drops="# Page 9, last table. yes = ticked (bitten), no = not ticked, empty = not done\ndrop,dropped,set_by_hand,note\n" + "".join(f"{i},,,\n" for i in range(1, 11)),
+    salt="# The long sheet \"Wheel test 1, at the table\". Grams of the full cup. 240 = the cart with an 85 g cup in the thread check; 219 or 262 when that cup was 70 or 100 g\nwhere,round,blocked,turning,cart_weight,note\n" + "".join(f"table,{i},,,240,\n" for i in range(1, 9)),
+    drops="# Page 9. Y = yes, N = no, empty = not done. A dropped, B laid down by hand, C by hand with coins\ntry,a_dropped,b_by_hand,c_coins,note\n" + "".join(f"{i},,,,\n" for i in range(1, 11)),
     motor="# One motor, step 0. past_level: one word for each try in its row, like: yes yes no\nbag_g,past_level,ma,note\n" + "".join(f"{g},,,\n" for g in (0, 60, 82, 150, 214)))
-OWN = dict(bites=("drop", "dropped", "set_by_hand"), scoop_salt=("pull", "cup_g"), motor=("bag_g", "past_level", "ma"))
+OWN = dict(bites=("try", "a_dropped", "b_by_hand", "c_coins"), motor=("bag_g", "past_level", "ma"))
 def paper_rows(text):
     """(names of the columns, [(line, row)]), comma or semicolon"""
     L = [(i, l) for i, l in enumerate(text.splitlines(), 1) if l.strip() and not l.lstrip().startswith("#")]
@@ -60,7 +59,7 @@ def paper_rows(text):
         if len(c) > len(head) and any(c[len(head):]): raise Stop(f"Line {i} has too many commas:\n    {l.strip()}\nWrite points in numbers (1.2, not 1,2), then give me the file again. Nothing was kept.")
         o.append((i, dict(zip(head, c + [""] * len(head)))))
     return head, o
-def own_kind(text): h = paper_rows(text.split("\n\n")[0] if "{" in text else text)[0] if re.search(r"cup_g|set_by_hand|past_level", text) else []; return next((k for k, c in OWN.items() if h[:len(c)] == list(c)), None)
+def own_kind(text): h = paper_rows(text.split("\n\n")[0] if "{" in text else text)[0] if re.search(r"b_by_hand|past_level", text) else []; return next((k for k, c in OWN.items() if h[:len(c)] == list(c)), None)
 def number(i, r, c, lo, hi, unit):
     """a number off a paper page, or None for an empty box. One that cannot be is asked back, never repaired"""
     t = r.get(c, "").replace(",", ".")
@@ -79,19 +78,16 @@ def own_test(kind, text):
     if not any(r.get(c) for _, r in R for c in OWN[kind][1:]): raise Stop("This is an empty table: there is no try in it.")
     page = lambda *x: [f'{"ONE_MOTOR.pdf" if kind == "motor" else "THIN_FOLDER.pdf, page 9"}: "{y}"' for y in x]; say = lambda n, s, rules, notes: dict(test=n, sentence=s, rules=page(*rules), notes=notes)
     if kind == "bites":
-        def ticks(c):
-            for i, r in R:
-                if r[c].lower() not in ("yes", "no", ""): raise Stop(f"Line {i}: \"{r[c]}\" must be yes, no or empty. Nothing was kept.")
-            return [r[c].lower() == "yes" for _, r in R if r[c]][:10]
-        a, b = ticks("dropped"), ticks("set_by_hand"); k, m = sum(a), sum(b); name = "The small sharp scoop, dropped into the tin"; out = [f"It had bitten in {k} of {len(a)} drops" + (f", and in {m} of {len(b)} when it was set down by hand." if b else ".")]; rule, more = "8 or more of 10: print the big scoop,", "Fewer: ten more, set down by hand, nose 5 mm in."
-        if len(a) < 10: return say(name, f"{len(a)} of 10 drops are done: go on to ten.", [rule], out)
-        if k >= 8 or len(b) == 10 and m >= 8: return say(name, "Yes: the big scoop may be printed, after both competitions.", [rule if k >= 8 else "8 or more now: print it too."], out)
-        if len(b) < 10: return say(name, "Not decided: " + (f"{len(b)} of the ten by hand are done, go on to ten." if b else "now ten more, set down by hand, nose 5 mm in."), [more], out)
-        return say(name, "No: do not print the big scoop, or try once more with the sheet about the bitten scoop (envelope 3, sheet 12).", ["Still fewer: envelope 3, sheet 12, or do not print it."], out)
-    if kind == "scoop_salt":
-        v = [(0 if r["cup_g"].strip().upper() == "S" else number(i, r, "cup_g", 1, 1000, "g")) for i, r in R if r["cup_g"]]; m = st.median(v) if v else 0; out = [f"The five pulls: {', '.join('slid' if x == 0 else f'{x:g} g' for x in v)}."]; rule = "With salt 90 to 220 g: it digs in."
-        if len(v) < 5: return say("The small scoop, pulled through salt", f"{len(v)} of 5 pulls are done: finish the five.", [rule], out)
-        return say("The small scoop, pulled through salt", "It slides on top." if m < 25 else "It digs in." if 90 <= m <= 220 else f"The middle one, {m:g} g, is {'more' if m > 220 else 'less'} than the page expects, and it has no rule for that. Tell the chat.", ["Under 25 g: it slides." if m < 25 else rule], out)
+        name, T_ = "Does the small scoop bite?", {}
+        for c, n in (("a_dropped", "A, dropped"), ("b_by_hand", "B, laid down by hand"), ("c_coins", "C, by hand with coins")):
+            v = [{"y": 1, "yes": 1, "n": 0, "no": 0}.get(r[c].lower()) if r[c] else "" for _, r in R]; v = [x for x in v if x != ""][:10]
+            if None in v: raise Stop("In the table of the drops every box is Y, N or empty. Nothing was kept.")
+            T_[c] = (n, sum(v), len(v), "yes" if sum(v) >= 8 else "no" if len(v) - sum(v) >= 3 else "open" if v else "")
+        a, b, c = (T_[k][3] for k in ("a_dropped", "b_by_hand", "c_coins")); out = [" ".join(f"{n}: {k} Y of {m}." for n, k, m, w in T_.values() if w)]; yes, no = "8 or more Y in A or in B: Print the big scoop", "Fewer than 8 in all three: Do not print it."
+        if a == "yes" or b == "yes": return say(name, "Yes: the big scoop may be printed, after both competitions. Only Diamond? That page names the days.", [yes], out)
+        if c == "yes" and a == b == "no": return say(name, "A weak yes: print the big scoop only if the printer has nothing else to do.", ["8 or more only in C: A weak yes."], out)
+        if a == b == c == "no": return say(name, "No: do not print the big scoop. That is a result too, it saves 4.4 hours and a morning.", [no], out)
+        k = "a_dropped" if a in ("", "open") else "b_by_hand" if b in ("", "open") else "c_coins"; return say(name, f"Not decided: line {T_[k][0]}, " + (f"has {T_[k][1]} Y and {T_[k][2] - T_[k][1]} N. Go on until 8 Y or 3 N." if T_[k][3] else "comes next. Go on until 8 Y or 3 N."), ["8 Y in the same line: stop, you are done. 3 N in the same line: go to the next line."], out)
     q = {r["bag_g"]: ([{"yes": 1, "y": 1, "no": 0, "n": 0}.get(x) for x in r["past_level"].lower().split()], number(i, r, "ma", 10, 400, "mA")) for i, r in R}
     if any(x is None for t, _ in q.values() for x in t): raise Stop("past_level must be yes or no for each try, like: yes yes no. Nothing was kept.")
     t, ma = q.get("82", ([], None)); a, b = t[:3], t[3:6]; go, name = "82 g goes past level in 3 of 3 tries.", "One motor, step 0"; out = ["Past level: " + ", ".join(f"{'no bag' if g == '0' else g + ' g'} {sum(x)} of {len(x)}" for g, (x, _) in q.items() if x) + "."] + ([f"{ma:g} mA at 82 g. By the formula of the page that is {12.6 / (ma - 23):.2f} N m."] if ma and ma > 30 else [])

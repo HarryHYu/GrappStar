@@ -119,9 +119,8 @@ def test_every_empty_table_is_known_and_empty(tmp_path):
         with pytest.raises(X.Stop): look(tmp_path, X.EMPTY[n])
 def test_the_paper_tables(tmp_path):
     y = ["yes"]; n = ["no"]
-    d = lambda a, b=0, c=0: look(tmp_path, fill("drops", dropped=y * a + n * (10 - a), set_by_hand=y * b + n * c)); yes = "Yes: the big scoop may be printed"
-    assert yes in d(8) and yes in d(7, 8, 2) and "now ten more, set down by hand" in d(7) and "9 of the ten by hand" in d(7, 8, 1) and "No: do not print" in d(3, 7, 3) and "9 of 10 drops" in look(tmp_path, fill("drops", dropped=y * 9))
-    assert "It digs in." in look(tmp_path, fill("scoop", cup_g=[120, 135, 118, "S", 127])) and "It slides" in look(tmp_path, fill("scoop", cup_g=["S", "S", 24, "S", 19]))
+    d = lambda a="", b="", c="": look(tmp_path, fill("drops", a_dropped=list(a), b_by_hand=list(b), c_coins=list(c))); yes = "Yes: the big scoop may be printed"
+    assert yes in d("YNYYNYYYYY") and yes in d("NYNN", "YYYYNYYYY") and "A weak yes" in d("NNN", "NYNN", "YYYYYYYY") and "No: do not print" in d("NNN", "NYNN", "NNYN") and "has 5 Y and 2 N" in d("YNYYNYY") and "line B, laid down by hand, comes next" in d("NNYN") and "No result yet" in d("NNYN")
     m = lambda t, ma=96: look(tmp_path, fill("motor", past_level=["yes", "yes yes yes", t, "yes no no", "no"], ma=[24, 71, ma, 161, ""]))
     assert "GO. The stop number is 96 mA" in m("yes yes yes") and "GO. The stop" in m("yes yes no yes yes yes") and "Not decided" in m("yes no yes yes yes") and "STOP. Try the other" in m("yes no no") and "STOP. Try the other" in m("yes yes no yes no yes") and "there is no stop number" in m("yes yes yes", "")
     assert "8 of 8 rounds" in look(tmp_path, fill("salt", blocked=[340, 372, 325, 350, 310, 330, 365, 298], turning=[165, 180, 142, 160, 155, 171, 188, 149]))

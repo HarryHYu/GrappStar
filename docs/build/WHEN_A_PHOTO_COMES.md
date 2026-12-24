@@ -8,7 +8,8 @@ For the AI session that gets it. The student only sends the photo. You read, ask
 |---|---|---|
 | 4, drill by hand | `drill` | 0 to 110 mm, 0 to 3 kg |
 | 8, garden form | `garden` | 0 to 15 kg |
-| 9, up to three tables: cart in salt, scoop pulls, drops | `salt`, `scoop`, `drops` | 5 to 650 g, up to 1000 g, tick or none |
+| 9, does the small scoop bite | `drops` | Y, N or empty |
+| "Wheel test 1", the small cart in salt | `salt` | 5 to 650 g |
 | 12, sand morning, locked and free | `sand` | 0 to 15 kg |
 | "Sand test, morning 1", 18 pulls, with turned wheels | `sand_long` | cart 0 to 15 kg, turned 0 to 6 |
 | Second sand morning, the scoop | `scoop_morning` | scoop 0 to 7 kg, cart 0 to 15 |
@@ -20,7 +21,7 @@ For the AI session that gets it. The student only sends the photo. You read, ask
 
 - **1 and 7.** In our rehearsal the only wrong numbers that slipped through were three 7s read as 1. Compare with a sure 7 and a sure 1 of the same hand (slip numbers, date). None on the page, or it fits neither? Ask, also if one of the two "makes more sense".
 - **The comma** hides in the foot of a digit or in the printed line. A trace of it is enough. No trace, and the number is ten times its neighbours: ask.
-- **S and 5** on page 9: compare. Not sure: ask.
+- **Y and N** on page 9: neither one nor the other, ask.
 
 **4. Ask back, never repair:** two readings that differ; anything under a finger or in a blot; an empty box beside a filled one (all kg boxes of page 4 empty: ask once if they pulled at all); a tick between two rows; a number that cannot be (52 kg for 5,2; 66 kg, perhaps newtons; 0,31 g; 0,096 mA).
 

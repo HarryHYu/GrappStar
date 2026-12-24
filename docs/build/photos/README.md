@@ -85,4 +85,6 @@ Small numbers: three readers each, one invented hand, and set 2 is not the same 
 | 6 | Thin folder, 12 | the "kg" of "Cart and load" falls into the next line | a shorter date line |
 | 7 | Thin folder, 8 and 12 | no place for what the scale shows with 2 litres | "2 litres showed ____ kg / lb" beside the date |
 
+**Repaired by the owners on the same day** (the picture shows the old pages): 14 mm lines and a printed point on page 4, wider lines on page 8, a date at each table, one row for "Cart and load", six boxes on the motor page. Page 9 is now only the drops, with Y and N. Still small: the six boxes of the motor page stand 2.8 mm apart. Still open: "2 litres showed".
+
 The forms of the test kit were looked at too: units and day are printed, the boxes are wide enough. Nothing changed there.

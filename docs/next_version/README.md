@@ -17,6 +17,7 @@ States: *idea* = text and sums. *Drawn* = the shape exists. *Printable* = a prin
 | How hard is the ground? | [NAIL_TEST](soil_hardness/NAIL_TEST.md), sums in [HARDNESS](soil_hardness/HARDNESS.md) | needs no print | **test** (folder `2_AFTER_THE_DRILL_TEST`) |
 | Can the program help the drills without a new part? | [THREE_TRICKS](drill_bite/tricks/THREE_TRICKS.md), sums in [DETAILS](drill_bite/tricks/DETAILS.md) | idea | nothing yet. Drill test first |
 | What would give the drills more push in the first 2 cm? | [MORE_PUSH](drill_bite/MORE_PUSH.md): every way in order, best one: leg out in front and 1 N on the rope | sums | [TABLE_CHECK](drill_bite/TABLE_CHECK.md), 15 minutes with the plastic dart |
+| How would the dart's program put the leg out in front first? | [LEG_OUT_PROGRAM](drill_bite/LEG_OUT_PROGRAM.md): order, currents, what if the leg finds no ground | written down, not coded | nothing |
 | Does a drill hold at the depth it reached? | [PULL_IT_THERE](drill_bite/PULL_IT_THERE.md) (**test, together with the drill test,** folder `1_NOW_the_first_three_days`), sums in [HOLD_THERE](drill_bite/hold_there/HOLD_THERE.md) | sums | nothing |
 | What happens in the hole, second by second? | [LIFE_OF_THE_HOLE](drill_bite/timeline/LIFE_OF_THE_HOLE.md). It corrects THREE_TRICKS: a steady rope helps more than turning longer | idea | nothing |
 | Which garden piece breaks first, and how do I see it? | [HANDS](anchor_tests/hands/HANDS.md) | calculated | nothing. The stops on the pieces count |
@@ -55,7 +56,7 @@ States: *idea* = text and sums. *Drawn* = the shape exists. *Printable* = a prin
 | In which order do the test mornings give an answer most often? | [JANUARY](which_way/JANUARY.md), one page | played 1,000 times, chances guessed | follows the calendar, sand early if the days are free |
 | Where do rovers get stuck, how much pull? | [WHICH_GROUND](which_ground/WHICH_GROUND.md), checked in [PULL_SECOND_OPINION](which_ground/PULL_SECOND_OPINION.md) | sums and sources | nothing |
 | Can a sum say the pull when the wheels turn? No, it failed its exam | [turning_sum](which_ground/turning_sum/README.md) | sums and sources | nothing |
-| Will the pull with turned wheels give the right answer? | [TURNED_DECIDES](which_ground/TURNED_DECIDES.md) | played 20,000 times, guesses | a proposal: half way for the helper's push |
+| Will the pull with turned wheels give the right answer? | [TURNED_DECIDES](which_ground/TURNED_DECIDES.md) | played 20,000 times, guesses | half way for the helper's push, decided |
 | Smaller scoops, scoops that may land? | [SMALLEST](one_scoop/SMALLEST.md), [NOSE](one_scoop/NOSE.md) | printable | nothing yet |
 | Does the scoop dig in, grain by grain? | [SCOOP_GRAINS](scoop_grains/SCOOP_GRAINS.md) | sum failed its check, stopped before our scoop | nothing: the pull on sand morning 2 decides |
 | My small rover may get stuck. What should I do? | [DECIDE](which_way/DECIDE.md), one page with seven questions: [PDF](which_way/DECIDE.pdf) | ready, calculated and guessed | read it once. It says which test would change which answer |
@@ -92,6 +93,7 @@ States: *idea* = text and sums. *Drawn* = the shape exists. *Printable* = a prin
 | Print today's launcher faster? | [FASTER](faster_print/FASTER.md): choose "Bambu PLA Basic" if the roll says so. The plates and their order stay as in [START_HERE](../build/START_HERE.md) | printable | nothing (it is in the sheets) |
 | Settings, time and weight of each print file? | [PRINT_THESE_NEXT](faster_print/PRINT_THESE_NEXT.pdf), all files in [one zip](faster_print/Print_these_next.zip), faults found in the files: [FINDINGS](faster_print/attack/FINDINGS.md). **When** to print what: the folders decide, not this page | printable | in folder `1_NOW_the_first_three_days`. First the garden pieces, then the white card. After that your plan decides |
 | The first black print | [BLACK_PLASTIC](faster_print/BLACK_PLASTIC.md) | printable, 44 min | later (folder `5_LATER_springs_and_shots`) |
+| Which launcher parts must be black, is one roll enough? | [WHICH_BLACK](faster_print/black_roll/WHICH_BLACK.md), the dart: [BLACK_ROLL](../../kedge/round11/BLACK_ROLL.md) | a proposal, calculated | before the first black launcher print |
 | What if a long launcher print fails, and is there enough plastic? | [PRINT_DOCTOR](faster_print/doctor/PRINT_DOCTOR.pdf), six long plates cut into smaller prints; the reasons: [DOCTOR](faster_print/doctor/DOCTOR.md) | printable, not printed yet | later, with the launcher (from folder `3_NEXT_dart_and_winch` on) |
 | Does anybody need this? | [CASES](who_gets_stuck/CASES.md): 25 stuck robots, only 3 in loose soil. One page: [WHO_GETS_STUCK](who_gets_stuck/WHO_GETS_STUCK.pdf) | read from public pages | nothing. Read before you talk to judges |
 | What would have helped these 25 robots? | [WHAT_WOULD_HELP](who_gets_stuck/what_would_help/WHAT_WOULD_HELP.md) | one person's judgement | nothing. A question to think about, not a plan |
@@ -117,6 +119,7 @@ Every sheet of the student's folder was asked: who holds it, when, and what happ
 
 | Sheet | Where | When you need it |
 |---|---|---|
+| The first week alone: three prints, their sheets, nothing else | [First_week.zip](faster_print/First_week.zip), its page: [FIRST_WEEK](faster_print/FIRST_WEEK.pdf). Its two joined sheets: [Drill_test](faster_print/first_week/Drill_test.pdf), [Garden_pull](faster_print/first_week/Garden_pull.pdf) | until 28 December |
 | All print files on one page, with time and weight | [PRINT_THESE_NEXT](faster_print/PRINT_THESE_NEXT.pdf), page 2, also in the zip | at the computer |
 | What a print looks like after 20 minutes, 1 hour, half way, at the end | [WHAT_IT_SHOULD_LOOK_LIKE](faster_print/look/WHAT_IT_SHOULD_LOOK_LIKE.pdf), also in the zip | next to the printer |
 | What to do when a print goes wrong | [PRINT_THESE_NEXT](faster_print/PRINT_THESE_NEXT.pdf), page 3, also in the zip | when a print looks odd |
@@ -129,6 +132,7 @@ Every sheet of the student's folder was asked: who holds it, when, and what happ
 | Garden test: all predictions, and what the numbers prove | [GARDEN_PULL_TEST](anchor_tests/GARDEN_PULL_TEST.pdf), page 3 | after the last garden morning |
 | Garden form for the other six pieces | [PULL_FORM](anchor_tests/PULL_FORM.pdf), page 2 | only for a third garden day |
 | One scoop, ten drops and five pulls | [TEST_SHEET](one_scoop/TEST_SHEET.pdf) | not for the sand mornings |
+| **Left the folder on 24 December, the diet:** TODAY, three doors, garden test, evening chart, first garden round in pictures, salt test for a free evening | [TODAY](../build/TODAY.pdf), [THREE_DOORS](../report/after_the_drill_test/THREE_DOORS.pdf), [GARDEN_PULL_TEST](anchor_tests/GARDEN_PULL_TEST.pdf), [EVENING_CHART](anchor_tests/EVENING_CHART.pdf), [STRIP](anchor_tests/strip/STRIP.pdf), [TABLE_TEST_SHEET](table_test/TABLE_TEST_SHEET.pdf) | you do not need them. Why, sheet by sheet: [DIET](../build/DIET.md) |
 | The dart, every building step as a picture | [KEDGE_v37_build_in_pictures](../../kedge/pack_v37/KEDGE_v37_build_in_pictures.pdf) | when a picture of DART_ONE_EVENING is not enough: same step numbers |
 | How to open a print file | [HOW_TO_OPEN_AND_PRINT](../../base/print_sets/ready/HOW_TO_OPEN_AND_PRINT.pdf) | at the computer |
 | Risk form for the small tests | [RISK_ASSESSMENT](../safety/RISK_ASSESSMENT.pdf), page 2 | for the adult, if somebody asks for it |

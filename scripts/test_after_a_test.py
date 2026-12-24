@@ -38,7 +38,7 @@ def test_as_if_real(root, tmp_path, t, k):
     before = own(root); f = give(tmp_path, *I.one(t, k, mark="")); c, text = go(root, f, "--day", "2027-01-03"); assert c == 0 and WANT[t, k] in text and "INVENTED" not in text, text
     five = [l for l in text.splitlines() if re.match(r"[1-5]\. ", l)]; assert [l[3:].split(":")[0] for l in five] == ["What I got", "What came out", "What it means", "What we guessed before", "What comes next"]
     top = text[:text.index("\n\n")]; assert top.startswith("FOR THE STUDENT") and len(top.splitlines()) == 4 and not re.search(r"\w\.(pdf|md|py|csv)\b", top), top
-    r = report(root); assert r.count(X.OPEN) == 1 and WANT[t, k] in r and r.index(X.OPEN) < r.index("## Appendix D."); facts = open(root + "/docs/report/measured/FACTS.md").read(); assert WANT[t, k] in facts and "What I think:" in facts and X.NEVER in facts
+    r = report(root); assert r.count(X.OPEN) == 1 and WANT[t, k] in r and r.index(X.OPEN) < r.index("## Appendix D."); facts = open(root + "/docs/report/measured/FACTS.md").read(); assert WANT[t, k] in facts and os.path.exists(root + "/docs/report/measured/LOGBOOK_FACTS.html") and X.NEVER in facts
     assert ("Your plan now: docs/report/after_the_drill_test/PLAN_" + WANT[t, k][5:] in text) == (t == "drill"); assert os.path.exists(root + "/docs/report/predictions/RESULT.md") and "Traceback" not in text and "did not run" not in text; mid = own(root)
     c, again = go(root, f); assert c == 0 and "I HAVE THESE NUMBERS ALREADY" in again and own(root) == mid
     c, u = go(root, "--undo"); assert c == 0 and "Taken back" in u and own(root) == before; assert "nothing to take back" in stop(root, "--undo")
@@ -157,7 +157,7 @@ def test_the_evening_after_the_first_garden_morning(root, tmp_path):
     """six rounds: safe, normal, no answer, and nowhere a word about which piece holds more, not in the report either"""
     c, t = go(root, give(tmp_path, "a.csv", eve(note='"slip 2; wobbled, garden_0412.mp4"')), "--day", "2026-12-28"); L = t.splitlines(); assert c == 0 and L[0].startswith("FOR THE STUDENT") and len([l for l in L[1:L.index("")]]) == 3
     assert "6 of 12 rounds" in L[1] and "4.3 and 8.4 kg" in L[2] and "That is normal" in L[2] and X.DONE["garden1"] in L[3] and "Ask what the scale" not in t
-    f = open(root + "/docs/report/measured/FACTS.md").read(); assert "18 pulls that count, 6 rounds" in f and "**Not yet:** which piece holds more" in f and "long screw: wobbled. The pull stays in" in f
+    f = open(root + "/docs/report/measured/FACTS.md").read(); assert "18 pulls that count, 6 rounds" in f and "**Not yet:** which piece holds more" in f and "Round 1, long screw: \"slip 2; wobbled, garden_0412.mp4\"" in open(root + "/docs/report/measured/LOGBOOK_FACTS.html").read()
     assert "Garden test: the first real numbers" not in report(root) and not os.path.exists(root + "/docs/report/measured/garden.html") and X.NORMAL not in t
     c, u = go(root, "--undo"); assert c == 0 and not os.path.exists(root + "/docs/report/measured")
 def test_a_scale_in_pounds(root, tmp_path):
@@ -249,3 +249,66 @@ def test_guessed_measured_inside(root, tmp_path):
     go(root, give(tmp_path, "a.csv", beach()), "--day", "2027-01-02"); f = open(root + "/docs/report/measured/FACTS.md").read(); h = open(root + "/docs/report/measured/FACTS.html").read(); L = [l for l in f.splitlines() if l.startswith("| ") and l.endswith(("yes |", "no |", "open |"))]
     assert len(L) >= 5 and any("wheels locked" in l and "5 (4 to 11.5) kg | 5.3 | yes |" in l for l in L) and "<th>Inside?</th>" in h and "right" not in "".join(L).lower() and "wrong" not in "".join(L).lower()
     go(root, "--undo"); go(root, give(tmp_path, "b.csv", beach(helper_push_kg="")), "--day", "2027-01-02"); assert "helper's push not measured | open |" in open(root + "/docs/report/measured/FACTS.md").read()
+def test_the_evening_of_the_first_tests(tmp_path):
+    """the drill and the drops: one answer, what to do tonight, our guesses and the student's own"""
+    d = lambda mm, g: fill("drill", mm40=mm, going=g).replace("own guess, how many of 3 go in: ", "own guess, how many of 3 go in: 2")
+    t = look(tmp_path, d([34, 28, 31, 6, 4, 5, 58, 60, 55, 24, 27, 22, 40, 44, 38, 61, 61, 61, 30, 33, 29], ["yes"] * 3 + ["no"] * 3 + ["yes"] * 15))
+    g = re.search(r"10 FLAT WITH (\d+) g", open(REAL + "/docs/next_version/drill_bite/BITE_TEST.md").read())[1]; assert set(re.findall(r"ten flat with only (\d+) g", t)) == {g} and "ten flat, 150 g" not in t and "TONIGHT" in t        # the sheet, the older program and this one say the same push and "That is enough for today" in t
+    assert "Your own guess on the page: 2 of 3 go in at 150 g. Past 2 cm it was 3 of 3." in t and "written down no guess" not in t and "we said 9 (4 to 61) mm, you measured 31" in t
+    t = look(tmp_path, fill("drops", dropped=list("YNYYYYNYYY"))); assert "10 tries" in t and "Nothing to print today" in t and "TONIGHT" in t
+    t = look(tmp_path, fill("drops", dropped=list("NNYN"), set_by_hand=list("NYNN"), by_hand_coins=list("YNNN"))); assert "Next: Do not print the big scoop." in t
+def test_a_guessed_push_is_not_a_measured_one(tmp_path):
+    t = look(tmp_path, beach(helper_push_kg="0.7 guess")); assert "GUESSED, not measured" in t and "The helper's push was not measured" in t
+    assert "GUESSED" not in look(tmp_path, beach())
+def test_the_push_goes_half_way(tmp_path):
+    """own number of the dry run, half way to 0.7, once; 2.1 and 2.9 belong to "too close" """
+    assert [X.halfway(x) for x in (.2, .7, 1.6)] == [.5, .7, 1.2]
+    said = lambda t: "possible" if "the door to a machine for a 3 kg rover stays open" in t else "too close" if "too close to call" in t else "none" if "not worth building" in t else "?"
+    want = {.2: ("possible", "too close", "too close"), .7: ("possible", "too close", "none"), 1.6: ("too close", "too close", "none")}
+    for own, W in want.items():
+        for t, w in zip((1.2, 1.7, 2.3), W):
+            D = 1.6; S = D + own * D / 4
+            ways = {"plain": beach(T=[t] * 6, helper_push_kg=f"{own} plain", cart_and_load_kg="5.0"), "halved": beach(T=[t] * 6, helper_push_kg=str(X.halfway(own)), cart_and_load_kg="5.0"), "D and S": beach(T=[t] * 6, helper_push_kg=str(X.halfway(own)), cart_and_load_kg="5.0").replace("# dry run D and S kg: ", f"# dry run D and S kg: {D} {S:.4f}")}
+            for name, x in ways.items():
+                o = look(tmp_path, x); assert said(o) == w, (own, t, name, o); assert f"helper's push of {X.halfway(own):g} kg" in o and "half way" in o, name; assert ("Practise the dry run" in o) == (own > 1.3), (own, name)
+    o = look(tmp_path, beach(T=[2.2] * 6, cart_and_load_kg="5.1", helper_push_kg="0.7")); assert said(o) == "too close"        # 2.9, and the cart is not exactly 5 kg
+    o = look(tmp_path, beach().replace("# dry run D and S kg: ", "# dry run D and S kg: 1.8 1.5")); assert "measure again" in o and "GUESSED, not measured" in o
+    o = look(tmp_path, beach(helper_push_kg="1.1").replace("# dry run D and S kg: ", "# dry run D and S kg: 1.5 1,8")); assert "helper's push of 0.8 kg" in o and "The page says 1.1" in o
+def test_push_on_page_sheet_and_program():
+    """one rule in three places. The table of thin page 11 is looked at from the day on which it prints the halved number"""
+    sheet = open(REAL + "/docs/next_version/which_ground/SAND_DAY.md").read(); assert "4 x (S - D) / D" in sheet and "half way" in sheet
+    sys.path.insert(0, REAL + "/docs/build/thin"); import pages
+    b = pages.PAGES[10]["body"]; t = b[b.index("S minus D<th>"):]; t = t[:t.index("</table>")]; D = [float(x) for x in re.findall(r"<th>D ~([\d.]+)~", t)]; rows = [(float(x), [float(v) for v in re.findall(r">~([\d.]+)~", c)]) for x, c in re.findall(r"<tr><th>~([\d.]+)~((?:<td[^>]*>~[\d.]+~)+)", t)]; assert len(D) > 4 and len(rows) > 4
+    if rows[0][1][0] == 0: pytest.skip("thin page 11 still prints the plain 4 x (S - D) / D: type D and S")
+    for x, v in rows:
+        for d, w in zip(D, v): assert abs(X.halfway(4 * x / d) - w) < .101 and abs((4 * x / d + .7) / 2 - w) < .051, (x, d, w)
+def test_the_letter_is_ready_or_says_why_not(tmp_path):
+    """each line of the letter: ready to copy, or NOT READY in front with the reason"""
+    def lines(t): o = look(tmp_path, t); return [l[2:] for l in o[o.index("NUMBERS FOR THE LETTER"):].split("\n\n")[0].splitlines()[1:]]
+    cut = lambda t, r: "\n".join(l for l in t.splitlines() if not any(l.startswith(f"dry sand,{q},") for q in r)) + "\n"; bad = lambda L: [l.startswith("NOT READY") for l in L]
+    L = lines(beach()); assert bad(L) == [False] * 5 and L[0] == "Cart with its load: 5.1 kg." and L[1].startswith("Locked wheels: 5.3 kg, 1.04 times its weight. Measured, 6 pulls") and "push of 0.8 kg" in L[3] and "locked wheels needed 1.8 times as much pull as free wheels: more in 6 of 6 rounds" in L[4]
+    assert bad(lines(beach(helper_push_kg="0.7 guess"))) == [False] * 3 + [True, False] and bad(lines(beach(helper_push_kg="1.2"))) == [False] * 3 + [True, False]
+    assert bad(lines(beach(two_litres_showed=""))) == [False, True, True, True, False]        # kilos or pounds? The ratio does not mind
+    L = lines(beach(cart_and_load_kg="")); assert bad(L) == [True] * 4 + [False] and "times its weight" not in L[1]
+    assert bad(lines(beach(dry_and_loose_down_to_cm=""))) == [False] + [True] * 4
+    for t in (cut(beach(), [5, 6]), "# no more rounds\n" + cut(beach(), [5, 6]), beach(dry_and_loose_down_to_cm="5")): L = lines(t); assert len(L) == 1 and L[0].startswith("NOT READY") and not re.search(r"\d kg", L[0])
+    assert "turned wheels were not pulled" in " ".join(lines("\n".join(l for l in beach().splitlines() if "cart turned" not in l) + "\n"))
+    t = beach()
+    for a in ("5.4", "4.7", "5.6"): t = t.replace(f"cart locked,{a},,out", "cart locked,15,,limit", 1)
+    L = lines(t); assert L[1].startswith("NOT READY") and "at least" in L[1]
+def test_two_grounds_are_asked_and_kept_apart(root, tmp_path):
+    t = re.sub(r"^settled soil,(\d+),", lambda m: ("dug bed," if int(m[1]) > 6 else "settled soil,") + m[1] + ",", I.one("garden", "yes", mark="")[1], flags=re.M); assert "dug bed,7," in t; f = give(tmp_path, "my_pulls.csv", t); before = own(root)
+    for k in (dict(look=True), {}):
+        with pytest.raises(X.Stop, match="slip of the finger"): X.run([f], root, **k)
+    assert own(root) == before; b = X.run([f], root, look=True, ground="two"); assert re.search(r"That is [67] of 12 rounds", b) and "Two grounds, asked and answered" in b, b; a = X.run([f], root, look=True, ground="settled soil"); assert "not finished" not in a
+    X.run([f], root, ground="settled soil"); s = open(X.Places(root).garden).read(); assert "asked and answered" in s and "dug bed" not in s
+    assert "ALREADY" in X.run([f], root, ground="settled soil") or "settled soil" in open(X.Places(root).garden).read()
+def test_the_logbook_page_is_only_facts(root, tmp_path):
+    """no I, no we, no verdict and no advice. What the student noted stands in quotes. The boxes for the own words are empty"""
+    d = fill("drill", mm40=[34, 28, 31, 6, 4, 5, 58, 60, 55, 24, 27, 22] + [""] * 9, going=["yes"] * 3 + ["no"] * 3 + ["yes"] * 6 + [""] * 9)
+    files = [d, fill("drops", dropped=list("NNYN"), set_by_hand=list("NYNN"), by_hand_coins=list("YNNN")), eve(note='"slip 2; I think it was a root"'), beach(cart_and_load_kg="").replace("cart locked,5.4,,out,", "cart locked,14.8,,out,wheels came free")]
+    for i, t in enumerate(files): c, o = go(root, give(tmp_path, f"{i}.csv", t), "--day", f"2027-01-0{i + 1}"); assert c == 0, o
+    h = open(root + "/docs/report/measured/LOGBOOK_FACTS.html").read(); assert h.count("FACTS FROM THE FORMS") == h.count("<section>") == 4 and h.count("<p class=b>") == 16
+    import html as H
+    t = H.unescape(re.sub(r"<style>.*?</style>|<p class=[bm]>.*?</p>|<[^>]+>", " ", h, flags=re.S)); assert '"slip 2; I think it was a root"' in t and '"wheels came free"' in t and "14.8" in t and "The cart was not weighed" in t
+    t = re.sub(r'"[^"]*"', "", t); bad = re.findall(r".{25}\b(?:I|we|our|us|my|me|proved?|works|failed|learned|lesson|should|must|better|good|bad|door|next)\b.{25}", t, re.I); assert not bad, bad

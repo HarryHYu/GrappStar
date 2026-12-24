@@ -32,7 +32,7 @@ The string rubs on the pen, so the anchor feels less than the bottle weighs. How
 
 **Pull on the anchor in kg = weight of the bottle in kg x edge number.** Example: the bottle weighs 0.80 kg, the edge number is 0.7. The anchor felt 0.56 kg.
 
-No scale for this? Then only compare. The edge takes the same share every time, so "the screw held 1.2 times as much as the stick" is still right.
+No scale for this? Then only compare. The edge should take the same share every time, so "the screw held 1.2 times as much as the stick" is still right.
 
 <!-- widths 22 11 11 11 11 11 11 12 -->
 | Bottle, grams | 1 | 2 | 3 | 4 | 5 | Middle | x edge number |

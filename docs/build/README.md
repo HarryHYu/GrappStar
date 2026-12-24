@@ -9,7 +9,9 @@
 | today's sheet | [TODAY.pdf](TODAY.pdf), later [TODAY_2.pdf](TODAY_2.pdf) |
 | the thin folder: the few pages you really need | [thin](thin/README.md). How sheets are named for the student: [ENVELOPE_WORDS](ENVELOPE_WORDS.md) |
 | what you have at home already | [HAVE_IT](HAVE_IT/README.md) |
+| which sheets left the student folder and who says it now | [DIET](DIET.md) |
 | the plastic dart in one evening | [DART_ONE_EVENING.pdf](dart_one_evening/DART_ONE_EVENING.pdf), then [SECOND_EVENING.pdf](dart_one_evening/SECOND_EVENING.pdf). [Played through once](dart_one_evening/REHEARSAL.md) |
+| before a paper goes to a judge: which sentences may say that something works | [HONEST_WORDS](HONEST_WORDS.md), checked by `test_honest_words.py` |
 | the black dart | [evening by evening](black_dart_evenings/README.md) |
 | one motor on a cable | [one_motor](one_motor/README.md) |
 | wires | [ELECTRONICS_BUILD.md](ELECTRONICS_BUILD.md). The launcher's on the screen: [wire_guide_launcher.html](wire_guide_launcher.html). Its motor's thick wires: [MOTOR_LEAD.pdf](MOTOR_LEAD.pdf). First [practise joints](practice_joints/README.md), [flags for the wires](wire_flags/README.md), [electronics evenings](ELECTRONICS_BENCH.pdf) |

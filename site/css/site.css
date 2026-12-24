@@ -750,3 +750,8 @@ table.guess{margin:18px 0 14px;font-size:16px}.guess caption{padding-bottom:4px}
 .sharebar{position:relative;display:block;height:14px;min-width:90px;background:color-mix(in srgb,currentColor 12%,transparent)}.sharebar::after{content:"";position:absolute;top:0;bottom:0;left:var(--a);width:max(5px,var(--b));background:var(--rope)}.sharebar.rule::after{background:repeating-linear-gradient(115deg,currentColor 0 2px,#0000 2px 5px);outline:1.5px solid currentColor}
 #t-pulls td.r{white-space:normal}
 .ask .late{max-width:620px;margin:18px 0 0}
+
+/* the toy: settings first in the page, the picture first on the screen. A setting reached by keyboard comes out from under the picture */
+.toy{display:flex;flex-direction:column}.toy>.in{order:0;width:100%}.toy>.field{order:1}.toy>.field~*,.toy>.in:has(.knobs){order:2}.toy .knobs input,.toy .knobs .seg{scroll-margin:min(520px,68vh) 0 20px}
+/* on a phone only the answer stays in sight, not the picture above it */
+@media(max-width:759px){.ask .tell{display:contents}.ask .tell svg{margin-inline:calc(var(--gut)*-1);width:calc(100% + 2*var(--gut));background:linear-gradient(var(--sky2),var(--sky3))}#r-say{position:sticky;top:62px;z-index:4;min-height:0;margin-inline:calc(var(--gut)*-1);font-size:16px;padding-block:8px}.ask .knobs input{scroll-margin:170px 0 20px}}

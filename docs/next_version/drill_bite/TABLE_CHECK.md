@@ -15,7 +15,7 @@
 | No bag, leg back | 52 g (45 to 62) | | | |
 | No bag, leg out | 90 g (78 to 102) | | | |
 
-**Leg out at least 1.5 times leg back: the leg idea lives. Under 1.2 times: forget it. Between: tie again, measure again.** We expect 1.9 with the bag.
+**Only the two lines WITH BAG decide.** Take the middle of the three tries in each line (not the average). Divide: leg out ______ g by leg back ______ g = ______. **1.5 or more: the leg idea lives. Under 1.2: forget it. Between: tie again, three new tries, once. Still between: count it as a no.** We expect 1.9. The two lines without the bag only check our drawing.
 
 **What it shows:** the scale feels both points together, straight down. One point has half of it. Along the drill it is less, because the drill lies flat: about 19 g with the leg back and 44 g with the leg out. The rope's part is not in this test. *Date: ____________ Dart alone on the scale: ______ g (we expect 125)*
 

@@ -145,6 +145,7 @@ def picture(o, fn, pretend):
     ax.set_xlim(-.58, 1.58); ax.set_ylim(len(names)-.4, -.6); ax.set_yticks([]); ax.set_xticks([0, 1], ["low end of\nour range", "high end of\nour range"]); ax.tick_params(length=0)
     for s in ax.spines.values(): s.set_visible(False)
     ax.set_title(("PRETEND numbers. " if pretend else "")+"Blue dot: right. Brown cross: wrong, too low on the left, too high on the right", fontsize=12, loc="left", x=-.25); fig.savefig(fn, bbox_inches="tight", facecolor="white"); plt.close(fig)
+    if pretend and fn.lower().endswith(".png"): __import__("sys").path.insert(0, __import__("os").path.join(__import__("os").path.dirname(__import__("os").path.abspath(__file__)), "../../../testkit")); from stamp import stamp; stamp(fn, "PRETEND")
 def main(a):
     opt = lambda k, d: a[a.index(k)+1] if k in a else d
     fo = opt("--data", None); out = opt("--out", H); os.makedirs(out, exist_ok=True); data = Data((fo+"/testkit" if fo else ROOT+"/testkit/data"), fo or H); o = score(data); bad = collect.wrong(); t = report(o, data, bad)

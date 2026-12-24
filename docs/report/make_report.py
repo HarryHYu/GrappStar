@@ -478,7 +478,7 @@ def build_figures():
     plt = mpl_setup()
     made += [chart_range(plt), chart_righting(plt), chart_soil(plt), chart_ground(plt)]
     made.append(copy_png("docs/report/paper/anchors.png", "fig15_anchors.png"))
-    made.append(copy_png("docs/next_version/system_sum/map/map.png", "fig17_map.png"))
+    made.append(copy_png("docs/next_version/system_sum/map/map_report.png", "fig17_map.png"))
     made.append(chart_pulls())
     if "--filming" in sys.argv:
         made.append(copy_pic("render/out/shots_sheet.png", "fig10_storyboard.jpg", crop=(0, 0, 1920, 540)))

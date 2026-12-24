@@ -173,7 +173,7 @@ def answer(good, P=()):
     return Q, "between" if (t, m) == ("less", "more") else "yes" if m == "more" else "no" if t == "less" else "muddle"
 def ended_in(text):
     """the grounds where nobody goes on: the line "# ended: settled soil" above the table"""
-    return {x.strip().lower() for x in re.findall(r"^#[ \t]*ended[ \t]*:[ \t]*(\S[^\n]*)$", text, re.M | re.I)}
+    return {x.strip().lower() for x in re.findall(r"^#[ \t]*ended[ \t]*:[ \t]*(\S[^\n]*)$", text, re.M | re.I)} | (set(A.SOILS) if re.search(r"^#[ \t]*no more rounds", text, re.M | re.I) else set())
 def running(P, ended=(), two=False):
     """the one sentence while a ground has fewer than 12 whole rounds, else nothing. The words and the counting stand in garden_analyse.py, the phone page has the same"""
     n, bad, gap = A.whole_rounds(P); return A.rounds_words(n, PLAN, bool(P) and P[0]["soil"] in ended, bad, 0 if two else gap)      # two grounds, asked and answered: the numbers just go on

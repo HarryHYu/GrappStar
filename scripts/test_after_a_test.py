@@ -398,6 +398,7 @@ def test_the_phone_page_starts_a_new_ground_at_round_one(root, tmp_path):
     G = lambda t, *a: go(root, give(tmp_path, "my_pulls.csv", t), "--day", "2026-12-30", *a); t = TOP + pulled() + pulled(7, .2) + pulled(1, -2.35, "dug bed")
     c, o = G(t); assert c and "rounds 1 to 12 in settled soil, rounds 21 to 26 in dug bed" in o
     c, o = G(t, "--ground", "two"); assert c == 0 and "36 pulls count, 12 rounds" in o and "I call them 21 to 26" in o, o
+    c, o = G(t + pulled(7, -2.15, "dug bed")); assert c == 0 and "36 pulls count, 12 rounds" in o and "slip of the finger" not in o, o; go(root, "--undo")                      # asked once
     c, o = G(t.replace(",6.2,", ",6.20,")); assert c == 0 and "36 pulls count" in o or "ALREADY" in o; assert len(re.findall("^dug bed,", open(X.Places(root).garden).read(), re.M)) == 18
 
 def test_letters_behind_a_number_and_reasons_of_the_form(root, tmp_path):

@@ -116,3 +116,38 @@ The sheet has two sides now, with larger letters. A fifth fresh reader played it
 - **Our old check, "lift the water a little, the number must fall", finds the lock but not the other two.** Pounds are seen only if somebody knows that 2 litres are 2.0. The zero under load is never seen.
 
 **From manuals, all opened:** one scale [waits until the number is steady, flashes and locks](https://cdn.shopify.com/s/files/1/0042/5164/8070/files/U3185_Luggage_Scale_Manual_-_English.pdf), and switches off after 1 to 2 minutes. Another [holds for 5 seconds and warns that lifting before 0.00 makes it wrong; it remembers the unit](https://cdn.shopify.com/s/files/1/1855/8507/files/GT2006.pdf). A third has [a lock mode, an open mode that keeps measuring, and one that locks within half a second](https://www.conair.com/on/demandware.static/-/Library-Sites-usConairShared/default/dw85d8da44/Instructional%20Booklets/TS601X.pdf). A fourth maker's page refused programs, so it was left alone. How a scale behaves in a slowly rising pull stands in none of them.
+
+## The finger that pushes 150 g
+
+24 December 2026. **Yes, the hand can choose the door, and it does so in one direction: a wrong YES. Page 6 takes most of them back.** CALCULATED in 160 imagined gardens for each of our two sums, A / B ([push_memory.txt](push_memory.txt)). Nothing was tried.
+
+**If the finger really pushes, all else perfect:**
+
+| Really, on the lines "150 g" | 75 g | 100 g | 125 g | 150 g | 175 g | 200 g | **250 g** | 300 g |
+|---|---|---|---|---|---|---|---|---|
+| A true HALF looks like YES, of 100 | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 | 7 / 14 | 15 / 23 | **27 / 41** | 37 / 55 |
+| A true YES looks like HALF, of 100 | 48 / 45 | 36 / 31 | 19 / 11 | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 |
+
+**How well do people repeat a small push? Measured by others, all pages opened:**
+
+- [40 adults, pinch, 10 % of their strength, about 4 to 5 N, repeated after 3 seconds with eyes shut](https://www.frontiersin.org/journals/human-neuroscience/articles/10.3389/fnhum.2022.990431/full): on average **39 % off, and too strong.** At 30 and 50 % of their strength only 14 %. Our 150 g is 1.5 N, smaller still.
+- [Dentists and students, aiming at 25 g on a kitchen scale they could not see](https://pmc.ncbi.nlm.nih.gov/articles/PMC4229682): with a plain probe the average was 17 to 68 g too much (95 % range), **with a probe that shows a mark at 25 g between 1 too little and 20 too much.** After 15 minutes the plain probe was still 9 to 46 g too strong.
+- [22 nurses, a push of 30 to 40 N held for a minute](https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0227805): in range 31 % of the time without looking, 86 % with a display. Without looking 6 to 8 N too strong.
+- [Two fingers holding a force without seeing it](https://www.purdue.edu/hhs/hk/Biomechanics-MotorBehavior/wp-content/uploads/2016/04/2015_UnintentionalChanges_ExpBrainRes.pdf): it drifts within about 15 seconds. Strong pushes sink, very weak ones creep up.
+
+**Not found:** 1.5 N repeated after 10 to 60 seconds, by a teenager, while turning something. Studies with such waits exist, but the pages refused programs. The summaries disagree: some say the spread grows with the wait, others see no change. So our hand below, 30 % too strong and 25 % up and down from try to try, is taken from the first study. That it holds at 150 g is GUESSED.
+
+| How the push is kept (how much each trick helps is GUESSED) | True HALF looks YES, A / B | True YES looks HALF, A / B |
+|---|---|---|
+| The hand we guessed before | 6 / 7 | 5 / 6 |
+| **Page 4 as it is, hand as published** | **17 / 26** | 4 / 3 |
+| Aims at 115 g instead of 150 | 7 / 8 | 7 / 10 |
+| **Presses the scale once more right after the try; a yes over 180 g or a not-yes under 120 g is done again** | **4 / 8** | 7 / 5 |
+| The same, but learns nothing from the number | 8 / 12 | 8 / 4 |
+| The same, but the pressing after is 25 % off | 6 / 8 | 9 / 5 |
+| A mark on something springy, seen while turning | 7 / 9 | 2 / 0 |
+| A box of soil on the scale, seen while turning | 3 / 6 | 3 / 2 |
+| A bottle or weight presses | 1 / 3 | 5 / 2 |
+
+- **Behind door YES stands page 6, and it catches them.** 5 of 10 leaning and 5 of 10 flat with 50 g: of 100 wrong YES 0 to 8 stay YES. Is the hand so bad that 50 g become 100: 14 to 20. Do they become 150: 62 ([push_page6.txt](push_page6.txt)). So the damage is a wrong sentence for one day, as long as page 6 is done.
+- **Old line above, "2 to 6 flips": too kind.** With the published hand it is 13 of 100 for both sums, nearly all a wrong YES.

@@ -29,8 +29,8 @@
   32.4,
   22.0
  ],
- "printed_cm3": 100.1,
- "printed_g_solid_PLA": 120.7,
+ "printed_cm3": 100.16,
+ "printed_g_solid_PLA": 120.8,
  "printed_g_by_material": {
   "PPA-CF": 94.9,
   "PETG": 15.5,
@@ -122,9 +122,9 @@
    "ok": true
   }
  },
- "mass_g": 252.5,
+ "mass_g": 252.6,
  "cg_folded_mm": [
-  81.73,
+  81.72,
   0.08,
   1.16
  ],

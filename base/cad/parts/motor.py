@@ -1,6 +1,6 @@
 """D53: the motor end of the base (subsystem "motor"): the real wiper motor, driven off its WHITE WORM WHEEL.
 
-What Harry has (HANDOVER, photos): a 12 V wiper motor with the gearbox opened and the oscillating linkage taken out. The
+What the builder has (HANDOVER, photos): a 12 V wiper motor with the gearbox opened and the oscillating linkage taken out. The
 old output shaft does not turn any more; the white (nylon) worm wheel on its own steel pin inside the gearbox does.
 
 The chain (nothing bought, every link printed):
@@ -18,7 +18,7 @@ The chain (nothing bought, every link printed):
 - motor_pinion slides on the shaft outside the plate and is held by 1 to 3 pieces of 1.75 mm PLA filament pushed
                straight through hub and shaft: these are the overload fuse (about 1.7 N m each, two for normal use).
 - motor_plate  one PLA print: the plate, its foot on the deck, the rib, and the d26 stub the main gear turns on.
-ONLY motor_cover and motor_disc depend on the motor's own numbers (params MOTOR; tools/measure_photo.py writes them).
+ONLY motor_cover and motor_disc depend on the motor's own numbers (params MOTOR; tools/measure_photo.py writes them, tools/motor_day.py does all the rest).
 
 Frames. M: params MOTOR frame: seen from above into the open gearbox, origin on the wheel's pin, z = 0 on the gearbox rim,
 +z out of the gearbox. World: x forward, y left, z up, origin on the main axis (along y); the motor plate is y -8..0 and
@@ -99,7 +99,7 @@ def cfg(P):
     a = math.radians(AXIS_DEG)
     m["xp"], m["zp"] = CD * math.cos(a), CD * math.sin(a)
     m["y_rim"] = PLATE_Y[0] - m["z_front"]
-    m["phi"] = -float(m["can_dir_deg"])                # turns the motor so that its can points to world -x (the rear)
+    m["phi"] = -float(m["can_dir_deg"]) + float(m.get("turn_deg", 0.0))      # turns the motor so that its can points to world -x (the rear)
     m["ears_m"] = [tuple(map(float, e)) for e in m["ears"]]
     return m
 
@@ -468,7 +468,7 @@ _PH = {}
 def phases(P):
     """Joint offsets at main shaft angle 0: the pinion's teeth in the 44T gear's gaps; the wheel follows the pinion (the
     disc's dogs in the puck's slots)."""
-    key = id(P)
+    key = (id(P), float(P.MOTOR["can_dir_deg"]), float(P.MOTOR.get("turn_deg", 0.0)))
     if key in _PH:
         return _PH[key]
     import winch as WI
@@ -557,6 +557,68 @@ def loose(P):
             ("motor_shear_pins", "motor_pinion", 0.3, "filament in its hole")]
 
 
+WHEEL_EDGE = 3.5                     # teeth (about 2.5) and 1 mm of nylon outside the disc's screws
+
+
+def limits(P):
+    """Every size of the motor that can make the printed parts impossible: dicts with name, have, need (mm), spare (mm, below 0: impossible) and what
+    it means in plain words. The printed joint (disc, ring, shaft foot: d 48) and the motor plate are the same for every motor, so these are real walls."""
+    m = cfg(P)
+    off = math.hypot(m["rim_dx"], m["rim_dy"])
+    out = []
+
+    def row(size, have, need, words, most=False):
+        out.append(dict(size=size, have=round(float(have), 2), need=round(float(need), 2), most=most, spare=round(float(need - have if most else have - need), 2), words=words))
+    row("rim_in_d", m["rim_in_d"], 2 * (R_J + 0.8 + off), "the opening of the gearbox: our drive disc (48 mm across) must go in")
+    if not m.get("crank"):
+        row("wheel_d", m["wheel_d"], 2 * (SCREW_R + 1.5 + WHEEL_EDGE), "the white wheel, across: four screws must find solid plastic inside its teeth")
+    if m["wheel_d"] / 2 > R_PKT - 1.0:
+        row("wheel_below_rim", m["wheel_below_rim"], 1.0, "how deep the white wheel lies under the edge: our cover must not rub on it")
+    if m.get("crank"):
+        w = m["crank_d"] / 2 + fits.STEEL
+        row("crank_r", m["crank_r"], 6.0, "how far the second steel pin stands from the middle")
+        row("crank_r", m["crank_r"], DOG_R0 + 6.0, "how far the second steel pin stands from the middle: its slot must stay inside the disc", most=True)
+        row("crank_d", w, m["crank_r"] - 1.5 - m["pin_d"] / 2 - fits.RUN - 1.2, "half the second steel pin with its play: a wall must stay between the two pins", most=True)
+        x, y = SCREW_R * math.cos(math.radians(45)), SCREW_R * math.sin(math.radians(45))
+        gap = Point(x, y).distance(sbox(m["crank_r"] - 1.5, -0.01, m["crank_r"] + 1.5, 0.01))
+        row("crank_d", w, gap - HEAD_CB / 2 - 1.0, "half the second steel pin with its play: a wall must stay to the screws of the disc", most=True)
+    reach = fits.M3_TAP_D / 2 if m["ears_fixed"] == "from below" else HEAD_D / 2
+    for k, (x, y, _d) in enumerate(m["ears_m"]):
+        row(f"ears[{k}]", math.hypot(x, y), R_PKT + 1.6 + reach, f"screw hole {k + 1}, how far it is from the steel pin in the middle: our cover is hollow nearer to it")
+    a = sorted(math.degrees(math.atan2(y, x)) % 360 for x, y, _ in m["ears_m"])
+    if a:
+        row("ears", max((q - p) % 360 or 360.0 for p, q in zip(a, a[1:] + a[:1])), 210.0, "the screw holes sit all on one side (widest gap in degrees): the cover would lift on the other", most=True)
+    return out
+
+
+def ears_free(P):
+    """mm between each cover screw and the nearest insert for the plate's screws (below 0: they meet; turning the motor helps, see turn())."""
+    m = cfg(P)
+    Mi = tf.inv(M_motor(P))
+    b = [tf.apply(Mi, np.array([[x, 0.0, z]]))[0] for x, z in bolt_xz(P)]
+    return min(math.hypot(p[0] - ex, p[1] - ey) - (HEAD_D / 2 + fits.M3_INSERT_D / 2 + 1.2) for p in b for ex, ey, _ in m["ears_m"])
+
+
+def turn(P, spare=0.8, most=60):
+    """The smallest turn of the motor (whole degrees) that keeps its cover screws clear of the plate's screws. The plate is printed already and stays. None: there is none."""
+    old = dict(P.MOTOR)
+    try:
+        for a in sorted(range(-most, most + 1), key=lambda q: (abs(q), -q)):
+            P.MOTOR = dict(old, turn_deg=float(a))
+            if ears_free(P) >= spare:
+                return float(a)
+    finally:
+        P.MOTOR = old
+    return None
+
+
+def must_fit(P):
+    """Stops everything before a print file is written when the motor can not take our parts. (tools/print_sets.py and tools/stages.py call it)"""
+    f = checks(P)
+    if f:
+        raise SystemExit("NOTHING PRINTED: this motor does not fit.\n  " + "\n  ".join(f) + "\n(python -m tools.motor_day says it in plain words and draws it)")
+
+
 def fit_checks(P):
     """Do cover and disc suit this gearbox? (These numbers change with the measured motor.)"""
     m = cfg(P)
@@ -586,6 +648,11 @@ def fit_checks(P):
             f.append("the disc is thinner than 3 mm over the wheel's raised middle: make it thicker (DISC_MIN)")
     if m["ears_fixed"] not in ("own", "m3", "from below"):
         f.append(f"ears_fixed {m['ears_fixed']!r} is not known")
+    for r in limits(P):
+        if r["spare"] < 0 and r["size"] != "rim_in_d":                                     # (that one has its own words above)
+            f.append(f"{r['size']} is {r['have']:g}, {'at most' if r['most'] else 'at least'} {r['need']:g} is needed: {r['words']}")
+    if ears_free(P) < 0:
+        f.append("a plate screw's insert meets a screw hole of the cover: turn the motor (turn_deg, tools/motor_day.py finds it), the plate is printed already")
     return f
 
 
@@ -594,22 +661,8 @@ def _pts(g):
 
 
 def checks(P, asm=None):
-    m = cfg(P)
-    f = []
-    for k, (x, y, d) in enumerate(m["ears_m"]):
-        r = math.hypot(x, y)
-        if r - HEAD_D / 2 < R_PKT + 1.6:
-            f.append(f"ear {k + 1} (r {r:.1f}) comes too close to the cover's pocket")
-    Mi = tf.inv(M_motor(P))
-    for (x, z) in bolt_xz(P):
-        p = tf.apply(Mi, np.array([[x, 0.0, z]]))[0]
-        for (ex, ey, _d) in m["ears_m"]:
-            if math.hypot(p[0] - ex, p[1] - ey) < HEAD_D / 2 + fits.M3_INSERT_D / 2 + 1.2:
-                f.append(f"a plate screw's insert meets the ear hole at ({ex:.0f}, {ey:.0f}): turn BOLT_A0")
-    if m.get("crank") and not (6.0 < m["crank_r"] < DOG_R0 + 6.0):
-        f.append(f"crank pin radius {m['crank_r']:.1f} outside the disc's slot range")
-    f += fit_checks(P)
-    return f + _gap_checks(P)
+    f = fit_checks(P)
+    return f + (_gap_checks(P) if not f else [])
 
 
 def drop(P):

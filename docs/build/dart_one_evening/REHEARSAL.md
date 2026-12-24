@@ -20,7 +20,53 @@
 
 **How tight?** Each part was moved 0.2 mm to the side, as a bad print would do. Free: holder, round shafts, leg (nearly). Touching: arm on its shaft, six-sided piece in the leg, edges of trays and covers, feet of the caps.
 
-Files: `paths.py` moves the parts, `pictures.py` draws, `make_page.py` makes the page.
+## Page 1: the dart that is really on the table
+
+Added on 24 December, after the drawing had moved on to rounds 10 and 11. The rehearsal was played again with the printed files (`kedge/pack_v37`, one plate, sent on 23 December 2026). Numbers: `old_new.py`, `old_new.txt`.
+
+- **The evening fits the printed dart.** All 19 pieces are the same shape as in its twelve pictures. Rounds 10 and 11 differ in ten of them: body (front battery wall, sloped rear corners, higher ceilings over the motors), both drills (thread 13 instead of 16 mm wide, 4 mm longer), both arms, leg (holes a little wider), lower tray, both long covers, tail cover (one more slot). Lid, holder, upper tray, caps, round shafts and six-sided pieces are the same. So a picture sheet of round 10 or 11 shows a wrong body, drill, tail cover, and soft pieces that are not on this plate.
+- **Do not mix.** A new drill on the old body touches the rear corner in 14 of 18 positions, the old one in 8.
+
+| What the page had left out | What happens | Now on page 1 |
+|---|---|---|
+| The six-sided piece has 0.02 mm of room in the leg, the tightest place of all, and met the leg only in step 11, inside the dart | it sticks where no finger gets at it | tried in the hand in step 2, photo 1 |
+| A right drill goes on a left arm without a mark | the threads turn the wrong way, seen weeks later | count the dents |
+| Each side has two holes for the brass, one stays empty | the cap never lies flat | the one nearer to the tail |
+| The six-sided piece goes in with either end first | the screw does not bite, it does not come out | small hole outside |
+| The lid carries support too, in a flat hollow of 5 x 18 mm, and has the two tongues that snapped last time | snaps in the hand | hold beside the spot |
+| How hard is too hard? | last time a piece snapped | 2 kg on the kitchen scale. A sum by hand: a lid tongue breaks at about 1 kg, the cap's finger at about 4.5 |
+| Nine tools lie on the plate | he looks for their place | a picture of all 30 pieces, grey: into a bag |
+
+**The three photos** (leg, corner, covers) stand where the drawing was changed without anyone having felt the old fit: the holes in the leg, the slope at the tail, the width of the covers. They do not replace the five sizes, but they come without measuring.
+
+**The step numbers stay 1 to 12:** the thin folder prints them too. Page 1 has ten boxes, 7 and 8, 10 and 11 stand together.
+
+Files: `front.py` draws page 1, `paths.py` moves the parts, `pictures.py` draws, `make_page.py` makes the page.
+
+## Three readers play the evening
+
+24 December. Three programs (not people) who had never seen the project got only DART_ONE_EVENING.pdf, TAKE_THE_SUPPORTS_OFF.pdf and a written description of the 30 pieces from the meshes and the sliced file, with two bad prints hidden in it: one six-sided piece 0.2 mm too thick, the top cover bent by 0.8 mm. They played move by move. **All of it is on paper: minutes and breakages are guesses. The repaired page was not played again.**
+
+| | Reader 1 | Reader 2 | Reader 3 |
+|---|---|---|---|
+| Minutes (the page said almost 3 hours) | 284 | 238 | 372 |
+| Broken | one belly tab | one belly tab, edge of the top cover, white line in a leg ear | nothing |
+
+| Hit by two or three | Now |
+|---|---|
+| The top cover stops half way and no line says why: all three left it out | "it is bent": press the middle flat, 2 kg at most, do not file |
+| "Push the piece in further" when the cap does not lie flat: force on a piece that is too thick | turn a little, take another one, never pliers. All four are tried in the hand in step 2 |
+| One drill stops 4 mm early on its arm | bits of support inside, said in step 2 |
+| Dents not found, drills swapped (noticed later) | where they are, lamp from the side |
+| Support is as grey as the piece, the pictures show it in colour | first line of step 1 |
+| How much to file? | 3 mm deep at the edge facing the nose, running out after 7 mm |
+| "Stand the dart on the table" with a loose leg | it stays on its belly |
+| The upper tray "jams", the wire has no shape, which of two side holes | tight for the last 5 mm, bent round a pen, the one nearer to the tail |
+| Far longer than 3 hours, much done twice | two evenings, 4 to 6 hours, stop after step 6 |
+
+- **The corner, CALCULATED on the printed shapes:** the thread catches in 8 of 18 drill positions. A slope 2 mm deep leaves 3 of 18, one 3 mm deep over 7 mm leaves none.
+- **Only one hour:** the leg needs no motor, no shaft and no brass to swing: the body itself carries the six-sided pieces. CALCULATED free from 0 to 180 degrees (`paths.txt`, "ONE HOUR"). That it takes an hour is a GUESS.
+- **TAKE_THE_SUPPORTS_OFF.pdf** was repaired by its own team after this: cut the sheet round every belly tab first, never lift. The rim of the covers goes before photo 3, because it hides the gap the photo should show (read from the drawing, not tried). Nobody has played the new version.
 
 ## The second evening
 

@@ -331,8 +331,8 @@
  "3": {
   "3a_frame_and_crank": {
    "material": "PLA",
-   "time_h": 5.82,
-   "grams": 195.5,
+   "time_h": 5.95,
+   "grams": 196.4,
    "infill": "100 %",
    "layer": "0.2 mm",
    "brim": false,
@@ -349,7 +349,7 @@
     {
      "name": "hand_crank",
      "qty": 1,
-     "volume_mm3": 55039.5,
+     "volume_mm3": 55798.7,
      "model": [
       "hand_crank"
      ]
@@ -358,8 +358,8 @@
   },
   "3b_winch_try": {
    "material": "PLA",
-   "time_h": 4.2,
-   "grams": 150.5,
+   "time_h": 4.19,
+   "grams": 149.4,
    "infill": "100 %",
    "layer": "0.2 mm",
    "brim": true,
@@ -368,7 +368,7 @@
     {
      "name": "winch_shaft",
      "qty": 1,
-     "volume_mm3": 57585.7,
+     "volume_mm3": 56563.2,
      "model": [
       "winch_shaft"
      ]
@@ -376,7 +376,7 @@
     {
      "name": "winch_collar",
      "qty": 1,
-     "volume_mm3": 23348.7,
+     "volume_mm3": 23562.2,
      "model": [
       "winch_collar"
      ]
@@ -392,7 +392,7 @@
     {
      "name": "winch_bushing",
      "qty": 1,
-     "volume_mm3": 6109.4,
+     "volume_mm3": 6044.4,
      "model": [
       "winch_bushing"
      ]
@@ -421,8 +421,8 @@
   },
   "3d_winch_final": {
    "material": "PPA-CF",
-   "time_h": 6.86,
-   "grams": 178.6,
+   "time_h": 6.84,
+   "grams": 177.6,
    "infill": "100 %",
    "layer": "0.2 mm",
    "brim": true,
@@ -431,7 +431,7 @@
     {
      "name": "winch_shaft",
      "qty": 1,
-     "volume_mm3": 57585.7,
+     "volume_mm3": 56563.2,
      "model": [
       "winch_shaft"
      ]
@@ -439,7 +439,7 @@
     {
      "name": "winch_collar",
      "qty": 1,
-     "volume_mm3": 23348.7,
+     "volume_mm3": 23562.2,
      "model": [
       "winch_collar"
      ]
@@ -455,7 +455,7 @@
     {
      "name": "winch_bushing",
      "qty": 1,
-     "volume_mm3": 6109.4,
+     "volume_mm3": 6044.4,
      "model": [
       "winch_bushing"
      ]

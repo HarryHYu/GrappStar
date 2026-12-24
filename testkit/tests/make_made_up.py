@@ -132,10 +132,31 @@ def main(out=OUT):
             add("S2", part="repeat", wet="moist", dents="two", ground=ground, push_g=150, lean_deg=lean, nr=i + 1, guess=5, mm10=5, mm20=12, mm40=26 if i < k else 13, going="yes" if i < k else "")
     for tip, l in (("short", ((6, "stood", 1.8, "moved"), (10, "in", 3.1, "moved"), (5, "hole", 0.9, "moved"))), ("long", ((10, "in", 3.0, "limit"), (9, "stood", 2.8, "moved"), (10, "in", 2.7, "snapped")))):
         for i, (d, w, kg_, e) in enumerate(l):
-            add("S3", soil_no=1, soil_kind="loam_settled", tip=tip, nr=i + 1, guess=4, depth_cm=d, stopped=w, peak_kg=kg_, ended=e)
+            add("S3", soil_no=1, soil_kind="loam_settled", rover_kg="3", tip=tip, nr=i + 1, guess=4, depth_cm=d, stopped=w, peak_kg=kg_, ended=e)
     for i, (k, kg_, cart, slip, w) in enumerate((("tied", 2.5, 0, 0, "nothing"), ("floor", 0.3, 60, 0, "nothing"), ("free", 1.9, 55, 2, "nothing"), ("free", 2.4, 48, 4, "nothing"), ("free", 1.6, 61, 1, "nothing"), ("free", 2.8, 44, 14, "anchor"),
                                                  ("free", 2.1, 50, 3, "nothing"), ("locked", 4.6, 12, 30, "anchor"), ("other", 0.5, 5, 40, "anchor"))):
         add("S4", soil_no=2, soil_kind="sand_dry", kind=k, nr=1 if k != "free" else i - 1, guess=2, peak_kg=kg_, cart_cm=cart, slip_cm=slip, gave=w)
+    # S5: 0.9 kg holds 2 of 3, ten more follow. S6: 7 of 10. S7: turning wheels help
+    hour = {("0.6", "no"): (2.1, (0.3, 0.6, 1.0)), ("0.9", "no"): (4.4, (2.6, 1.2, 2.9)), ("1.5", "no"): (6.0, (3.0, 2.2, 3.0)), ("0.9", "yes"): (9.5, (3.0, 2.8, 3.0))}
+    for i in range(12):
+        p, h = [("0.6", "no"), ("0.9", "no"), ("1.5", "no")][i % 3] if i < 9 else ("0.9", "yes")
+        n = i // 3 if i < 9 else i - 9
+        x = hour[p, h][1][n]
+        add("S5", soil_no=1, soil_kind="loam_settled", press_kg=p, hole=h, nr=n + 1, guess=5, depth_cm=round(hour[p, h][0] + 0.3 * n, 1), line="wound" if i == 4 else "loose", turning_g=60 + 15 * n, key="stuck" if i == 7 else "off", peak_kg=x, ended="limit" if x == 3 else "moved")
+    for i in range(4):
+        add("S5", soil_no=1, soil_kind="loam_settled", press_kg="0.9", hole="no", nr=i + 4, guess=5, depth_cm=4.1, line="loose", turning_g=80, key="off", peak_kg=(2.7, 1.9, 2.5, 3.0)[i], ended="limit" if i == 3 else "moved")
+    for i in range(10):
+        add("S6", ground="sand", nr=i + 1, guess=6, nose="no" if i in (1, 4, 8) else "yes")
+    for i in range(8):
+        for k, m in (("blocked", 330), ("turning", 160)):
+            add("S7", material="salt", friction_g=80, wheels=k, round=i + 1, nr=i + 1, guess=200, cup_g=round(m * (1 + 0.05 * ((3 * i) % 7 - 3))))
+    # S8: ribs farther in 5 of 5. S9: row A 6 of 10, row B 9 of 10
+    for i, (a, b) in enumerate(((2, 8), (3.5, 7), (0, 6.5), (1.5, 9), (2.5, 7.5))):
+        add("S8", wheels="smooth", round=i + 1, nr=i + 1, guess=3, way_cm=a)
+        add("S8", wheels="ribs", round=i + 1, nr=i + 1, guess=6, way_cm=b)
+    for k, no in (("air30", (1, 3, 6, 9)), ("hand", (4,))):
+        for i in range(10):
+            add("S9", material="salt", start=k, nr=i + 1, guess=5, bite="yes" if i not in no else "upside" if i == 3 else "slid")
     for t, rs in rows.items():
         names = (["part"] if sc[t]["parts"] else []) + [c["name"] for c in sc[t]["columns"]]
         with open(os.path.join(out, "MADE_UP_" + sc[t]["file"] + ".csv"), "w", newline="", encoding="utf-8") as f:

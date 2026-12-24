@@ -1353,17 +1353,44 @@ CRANK_PIN_Z = 6.0              # one M3 x 8 from the side goes through the hub i
 HAND_SCR_Y = 53.0              # and one through the extension's cup into the launch sleeve's hex
 
 
-def crank_solid(P=None):
-    """Hand crank (PLA, prints flat, handle up): fits the winch's hex end and, with the extension, the launch sleeve's."""
+CRANK_TONGUE = dict(y=(-11.7, -9.5), root=16.0, tip=-27.0, nose=(-5.0, 0.0), r=7.55, top=2.7, gap=2.8)
+
+
+def crank_tongue(bent=0.0):
+    """D70: the springy tongue beside the crank's hole (cutter, tongue). Its nose clicks into the groove round the winch shaft's six sides, so the crank
+    can not slide off even without its screw. To take it off: pull the round end of the tongue away from the hub. bent: the nose pushed out by so much."""
+    from shapely.geometry import Point, Polygon, box as sbox
+    from shapely.ops import unary_union
+    t = CRANK_TONGUE
+    (ya, yb), x1, x0 = t["y"], t["root"], t["tip"]
+    ln = x1 - 0.5 * sum(t["nose"])
+    sag = lambda x: 0.0 if x >= x1 else bent * min(((x1 - x) / ln) ** 2 * (3 - (x1 - x) / ln) / 2, 1.0) if x1 - x <= ln else bent * (1 + 1.5 * (x1 - x - ln) / ln)
+    xs = np.linspace(x1 + 1.0, x0, 30)
+    strip = Polygon([(x, yb - sag(x)) for x in xs] + [(x, ya - sag(x)) for x in xs[::-1]])
+    strip = unary_union([strip, Point(x0, 0.5 * (ya + yb) - 0.8 - sag(x0)).buffer(3.2, 32)])
+    cut = unary_union([sbox(-60.0, ya - t["gap"], x1 - 1.0, -8.0), Point(x1 - 1.0, 0.5 * (ya - t["gap"] + yb)).buffer(0.5 * (yb - ya + t["gap"]), 32), Point(x0, 0.5 * (ya + yb) - 0.8).buffer(6.5, 32)])
+    n0, n1 = t["nose"]
+    y_ = -yb                                                              # the nose from the side: (distance from the shaft's axis, height)
+    pr = [(y_ + 1.0, 0.0), (y_ - 0.35, 0.0), (t["r"], (y_ - 0.35 - t["r"]) / 1.25), (t["r"], t["top"] - 0.25), (t["r"] + 0.25, t["top"]), (y_ + 1.0, t["top"])]
+    nose = prim.place(prim.extrude(prim.poly_cs(pr), n1 - n0, z=0.0), np.array([[0, 0, 1, n0], [-1, 0, 0, -bent], [0, 1, 0, 0], [0, 0, 0, 1]], float))
+    return cut, prim.extrude(_cs(strip), CRANK_T), nose
+
+
+def crank_solid(P=None, bent=0.0):
+    """Hand crank (PLA, prints flat, handle up): fits the winch's hex end and, with the extension, the launch sleeve's (there the tongue stays bent, bent = 0.95)."""
     af = HAND_HEX[2] + 2 * fits.SLIDE
     from shapely.geometry import Point, LineString
     from shapely.ops import unary_union
     r = CRANK_R
     a = unary_union([Point(0, 0).buffer(20.0, 64), LineString([(0, 0), (r, 0)]).buffer(9.0, 32), Point(r, 0).buffer(13.0, 48)])
-    c = prim.extrude(_cs(a.buffer(-6.0, 16).buffer(12.0, 16).buffer(-6.0, 16)), CRANK_T)
+    from shapely.geometry import box as sbox
+    a = a.buffer(-6.0, 16).buffer(12.0, 16).buffer(-6.0, 16).union(sbox(4.0, -20.0, 25.0, -2.0).buffer(-3.0, 16).buffer(3.0, 16))      # D70: foot of the tongue
+    cut, tongue, nose = crank_tongue(bent)
+    c = prim.extrude(_cs(a), CRANK_T)
     rc = af / math.sqrt(3)
     c = c + prim.cyl(11.0, 72.0, x=r) + prim.cyl(11.0, 3.0, x=r, z=72.0 - 0.01, r2=8.0)
     c = c - _LA()._hex_prism(af, -1.0, CRANK_T + 1.0) - prim.cyl(rc + 0.8, 0.81, z=-0.01, r2=rc + 0.05) - prim.cyl(4.0, 90.0, x=r, z=3.0)
+    c = c - (prim.extrude(_cs(cut), CRANK_T + 2.0, z=-1.0) ^ prim.box(-60.0, 40.0, -40.0, -8.7, -2.0, CRANK_T + 2.0)) + tongue + nose
     return c - prim.place(FF.m3_counterbore(14.0, head_depth=20.0 - af / 2 - 3.0, head_d=fits.M3_HEAD_WIDE_D, horizontal=True), tf.mul(tf.T(0, 20.0, CRANK_PIN_Z), _z_to((0, 1, 0))))
 
 

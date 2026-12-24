@@ -33,7 +33,7 @@ def main():
     for t in ("Long screw higher than the THICK stick in ____ of ____ rounds", "Long screw higher than the MIDDLE stick in ____ of ____ rounds", "Thick stick higher than the MIDDLE stick in ____ of ____ rounds"): T(.05, y, t, fontsize=10.5); y -= .034
     T(.03, .07, "Clearly higher: 6 of 6 rounds after day one, 10 or more of 12 after day two. Clearly lower: 0 of 6, or 2 or fewer\nof 12. Luck alone does that in about 1 of 30 tests. Both stopped at the limit: leave this round out.")
     T(.60, .305, "What it means", fontsize=12.5, fontweight="bold")
-    T(.60, .275, "Clearly higher than the middle stick: a screw, turned in, holds more than\na stick as thick as its core, hammered in. Lower than the thick stick: less\nthan a stick of its full width.\nNothing clear: write “not decided”, never “the same”. This is a first\nlook. The program decides after round 12: finished, or rounds 41 to 48.")
+    T(.60, .275, "Clearly higher than the middle stick: a screw, turned in, holds more than\na stick as thick as its core, hammered in. Lower than the thick stick: less\nthan a stick of its full width.\nNothing clear: write “not decided”, never “the same”. This is a first\nlook. The page decides after round 12: finished, stop, or 8 more rounds.")
     T(.60, .174, "Not settled soil? Draw our best guess in yourself (kg):", fontweight="bold")
     N = [("", *[o[0] for o in OTHER])] + [(n, *[f"{P['pieces'][k][s]['best'] / G:.1f}" if P['pieces'][k][s]['best'] / G < 9.95 else f"{P['pieces'][k][s]['best'] / G:.0f}" for _, s in OTHER]) for n, k, _ in (*MAIN, *LATER[1:])]
     for i, r in enumerate(N):

@@ -1,4 +1,4 @@
-"""The whole launcher on as few plates as possible (24 Dec 2026, Harry: "i think we can fit everything onto one plate").
+"""The whole launcher on as few plates as possible (24 Dec 2026, the builder's wish).
 
 The stages (tools/stages.py) stay the way to TEST the machine step by step. This makes the same parts in the fewest files:
 
@@ -66,7 +66,8 @@ def _stamp():
     import hashlib
     import inspect
     h = hashlib.sha256()
-    for f in sorted(glob.glob(os.path.join(BASE, "cad", "**", "*.py"), recursive=True) + glob.glob(os.path.join(BASE, "spec", "*.py")) + glob.glob(os.path.join(BASE, "spec", "*.json"))):
+    for f in sorted(glob.glob(os.path.join(BASE, "cad", "**", "*.py"), recursive=True) + glob.glob(os.path.join(BASE, "spec", "*.py")) + glob.glob(os.path.join(BASE, "spec", "*.json"))
+                    + [q for q in [os.environ.get("GRAPPSTAR_MOTOR")] if q]):
         h.update(open(f, "rb").read())
     h.update((inspect.getsource(_items) + repr((SAME, MOTOR, AFTER, STAY_PLA, NEED_BRIM))).encode())          # which part belongs to which set
     return h.hexdigest()[:16]
@@ -360,6 +361,10 @@ def plan(only=None, tries=None):
 
 def make(only=None):
     """Pack, write, check that nothing touches and nothing is missing, slice for real, draw."""
+    if not only or set(only) & {"motor", "motor_strong"}:
+        from cad.parts import motor as MO
+        from tools import stages as S
+        MO.must_fit(S._P())
     os.makedirs(os.path.join(OUT, "pictures"), exist_ok=True)
     fn = os.path.join(OUT, "sets.json")
     res = json.load(open(fn)) if os.path.exists(fn) else {}
@@ -450,7 +455,11 @@ def howto():
     pic = lambda f: os.path.join(OUT, "pictures", f.replace(".3mf", ".jpg"))
     for g in GUIDES:
         n = [r for k in g["sets"] for r in res[k]]
-        md = [f"# {g['title']}", "", g["about"], "", "**Print the files in the folder \"ready\":** they open in Bambu Studio with every setting inside. The sheet HOW_TO_OPEN_AND_PRINT shows how.", "", f"**{RULE}**", "",
+        about = g["about"]
+        if P.MOTOR.get("measured"):                       # the photos are in: the sheet must not say "guess" any more
+            a, b = about.index(" waits for the photos"), about.index(" The rest can be")
+            about = about[:a] + " is made for your motor now. Print it only when the check sheet, printed alone, fitted on the gearbox.**" + about[b:]
+        md = [f"# {g['title']}", "", about, "", "**Print the files in the folder \"ready\":** they open in Bambu Studio with every setting inside. The sheet HOW_TO_OPEN_AND_PRINT shows how.", "", f"**{RULE}**", "",
               "**The best order is 2, 4a, 4b, 1, 3.** The pictures show the whole plates: 4a and 4b together are plate 4. What to clean and try after every plate is on AFTER_EACH_PLATE_motor_side. \"Send\" and \"send a photo\" always mean: in the chat.", "",
               "| File | Plastic | Time | Weight |", "|---|---|---|---|"]
         for r in n:
@@ -496,7 +505,7 @@ def try_keys():
     import tempfile
     d = tempfile.mkdtemp()
     K.sheet(os.path.join(d, "TRY_THE_KEYS_FIRST.pdf"), "Try the keys first: 50 minutes", [
-        ("p", "Print **0_try_the_keys_first_PLA_with_brim** (folder \"ready\", 50 minutes, 20 g) before the first long plate. You need one of the two steel one-way bearings. Take the brim (the thin rim) off all four pieces."),
+        ("p", "Print **0_try_the_keys_first_PLA_with_brim** (folder \"ready\", 50 minutes, 20 g) before the first long plate. You need one of the two steel one-way bearings (a heavy ring, 47 mm wide). **Not found? Do not print this and not plate 1: tell us.** Nothing in the house replaces it. Take the brim (the thin rim) off all four pieces."),
         ("n", ["**Key.** Hold the wide nose of a key to the slot on the outside of the bearing. It goes in: use that side. It does not: turn the key round, the narrow nose fits. Neither fits, or there is no slot: stop, send a photo with a ruler.",
                "**Ring.** Key into the pocket from inside, that nose to the middle. Push the bearing in with your thumbs, its slot over the nose. It goes in by hand, the last bit a little harder, and the bearing cannot turn in the ring.",
                "**Plug.** Push it into the hole of the bearing, its rib in the slot. By hand. Hold the ring and turn the plug: one way it slips, the other way it grips."]),
@@ -506,8 +515,35 @@ def try_keys():
     shutil.copy(os.path.join(d, "TRY_THE_KEYS_FIRST.pdf"), OUT)
 
 
+def first():
+    """Only the first plate (the hand winch) again, after a change of its parts (D70). It is packed on its own, so no other plate moves."""
+    nm, mat, brim, _ = SETS["hand"]
+    p, = pack([i for i in groups()["hand"] if i.name in FIRST["hand"]], brim, 12, nm, mat)
+    fn = os.path.join(OUT, "sets.json")
+    allsets = json.load(open(fn))
+    res = allsets["hand"][0]
+    p.name = res["file"][:-4]
+    assert p.with_brim and sorted(n for n, *_ in p.placed) == sorted(res["parts"]), (p.name, res)
+    for a in range(len(p.placed)):
+        for b in range(a):
+            assert p.placed[a][2].min_gap(p.placed[b][2], 12.0) > GAP + 2 * BRIM - 10.5, (p.placed[a][0], p.placed[b][0])
+    for _, it, _ in p.placed:
+        r = K.print_checks(it)
+        assert not r["fails"], (it.name, r["fails"])
+    f = K.write_plate(p, OUT)
+    sl = K.slice_3mf(f, p.material, "100 %", brim=BRIM)
+    assert sl["ok"] and not sl["warnings"], sl
+    res.update(time_h=sl["time_h"], grams=sl["grams"])
+    with open(fn, "w") as fh:
+        json.dump(allsets, fh, indent=1)
+    print("written:", f, sl["time_h"], "h", sl["grams"], "g")
+    picture(p, os.path.join(OUT, "pictures", p.name + ".jpg"))
+
+
 if __name__ == "__main__":
     a = sys.argv[1:]
+    if a[:1] == ["first"]:
+        sys.exit(first())
     if a[:1] == ["plan"]:
         plan(a[1:] or None)
     elif a[:1] == ["howto"]:

@@ -372,7 +372,7 @@ Words like `slid` have to be typed as they stand here.
 | `asked` | What the page had asked for (spot, load, line), the page writes this by itself |  | leave empty |
 | `changed` | What was put right later, with the old value, the page writes this by itself |  | leave empty |
 
-## S3 The small screw by hand: does it hold 2.5 kg?: `S3_small_screw.csv`
+## S3 Three small screws by hand: do they hold what your rover needs?: `S3_small_screw.csv`
 
 | Column | What | Unit | Allowed |
 |---|---|---|---|
@@ -380,6 +380,7 @@ Words like `slid` have to be typed as they stand here.
 | `place` | Place |  | words |
 | `soil_no` * | Soil number, the same number as in T7 |  | 1 to 99 |
 | `soil_kind` * | Which soil |  | `bed_dug` dug bed: loose, dug not long ago, `loam_settled` settled soil: moist, not dug for months, `sand_dry` dry sand: runs through the fingers, `sand_damp` damp sand: a ball of it holds, `lawn_hard` hard lawn: firm, full of roots, `ground_dry` dry hard ground or gravel, `other` other, see note |
+| `rover_kg` * | How heavy is your rover? |  | `2` 2 kg: press with 0.6 kg, `3` 3 kg: press with 0.9 kg, `5` 5 kg: press with 1.5 kg |
 | `tip` * | Which point |  | `short` short point, `long` long point |
 | `nr` * | Number of this try |  | 1 to 999 |
 | `guess` * | Your own guess | kg | 0 to 50 |
@@ -407,13 +408,136 @@ Words like `slid` have to be typed as they stand here.
 | `place` | Place |  | words |
 | `soil_no` * | Soil number, the same number as in T7 |  | 1 to 99 |
 | `soil_kind` * | Which soil |  | `bed_dug` dug bed: loose, dug not long ago, `loam_settled` settled soil: moist, not dug for months, `sand_dry` dry sand: runs through the fingers, `sand_damp` damp sand: a ball of it holds, `lawn_hard` hard lawn: firm, full of roots, `ground_dry` dry hard ground or gravel, `other` other, see note |
-| `kind` * | Which pull |  | `tied` 0. line tied to the cart itself, `floor` 1. on the floor, line to a table leg, `free` 2. dug in, wheels free, stick, `locked` 3. dug in, wheels locked, stick, `other` 4. dug in, wheels free, screw or scoop |
+| `kind` * | Which pull |  | `tied` 0. line tied to the cart itself, `floor` 1. on the floor, line to a table leg, `free` 2 to 6. wheels 2.5 cm in the sand, free, stick, `locked` older sheet: wheels locked, stick, `other` older sheet: wheels free, screw or scoop |
 | `nr` * | Number of this try |  | 1 to 999 |
 | `guess` * | Your own guess | kg | 0 to 50 |
 | `peak_kg` * | Highest pull | kg | 0 to 30 |
 | `cart_cm` * | The cart moved | cm | 0 to 300 |
 | `slip_cm` * | The anchor slipped | cm | 0 to 300 |
 | `gave` * | What gave way? |  | `nothing`, `anchor` the anchor, `wheel` a wheel lifted, `line` the line, `part` a printed part, `hand` my hand |
+| `film` | Name of the film or photo, only the name |  | words |
+| `note` | Note |  | words |
+| `left_out` | Leave this try out of the sums? |  | `no`, `yes` |
+| `why_left_out` | Why left out |  | words |
+| `spoiled_when` | Marked as spoiled before or after the number was seen, the page writes this by itself |  | leave empty |
+| `odd_ok` | Strange number, looked at twice, the page writes this by itself |  | leave empty |
+| `row_id` | the page writes this by itself |  | leave empty |
+| `who` | Initials of who typed it in |  | words |
+| `entered` | Day and time of typing in, the page writes this by itself |  | leave empty |
+| `asked` | What the page had asked for (spot, load, line), the page writes this by itself |  | leave empty |
+| `changed` | What was put right later, with the old value, the page writes this by itself |  | leave empty |
+
+## S5 The first hour: how deep does the small screw go, and does it hold?: `S5_first_hour.csv`
+
+| Column | What | Unit | Allowed |
+|---|---|---|---|
+| `date` * | Date |  | 2026-12-28 |
+| `place` | Place |  | words |
+| `soil_no` * | Soil number, the same number as in T7 |  | 1 to 99 |
+| `soil_kind` * | Which soil |  | `bed_dug` dug bed: loose, dug not long ago, `loam_settled` settled soil: moist, not dug for months, `sand_dry` dry sand: runs through the fingers, `sand_damp` damp sand: a ball of it holds, `lawn_hard` hard lawn: firm, full of roots, `ground_dry` dry hard ground or gravel, `other` other, see note |
+| `press_kg` * | Push of your hand | kg | 0 to 5 |
+| `hole` * | Hole made first? |  | `no`, `yes` yes, with the rod |
+| `nr` * | Number of this try |  | 1 to 999 |
+| `guess` * | Your own guess, how deep | cm | 0 to 15 |
+| `depth_cm` * | How deep it went | cm | 0 to 15 |
+| `line` * | The line |  | `loose` still loose, `wound` wound up |
+| `turning_g` * | Turning force at the end of the key | g | 0 to 5000 |
+| `key` * | The key |  | `off` slid off by itself, `stuck` |
+| `peak_kg` * | Highest pull | kg | 0 to 20 |
+| `ended` * | What ended the pull |  | `moved` it came out or moved, `limit` it held 3 kg, I stopped, `snapped` the screw snapped |
+| `film` | Name of the film or photo, only the name |  | words |
+| `note` | Note |  | words |
+| `left_out` | Leave this try out of the sums? |  | `no`, `yes` |
+| `why_left_out` | Why left out |  | words |
+| `spoiled_when` | Marked as spoiled before or after the number was seen, the page writes this by itself |  | leave empty |
+| `odd_ok` | Strange number, looked at twice, the page writes this by itself |  | leave empty |
+| `row_id` | the page writes this by itself |  | leave empty |
+| `who` | Initials of who typed it in |  | words |
+| `entered` | Day and time of typing in, the page writes this by itself |  | leave empty |
+| `asked` | What the page had asked for (spot, load, line), the page writes this by itself |  | leave empty |
+| `changed` | What was put right later, with the old value, the page writes this by itself |  | leave empty |
+
+## S6 Ten drops with the small scoop: does the nose come down first?: `S6_scoop_drops.csv`
+
+| Column | What | Unit | Allowed |
+|---|---|---|---|
+| `date` * | Date |  | 2026-12-28 |
+| `place` | Place |  | words |
+| `ground` * | Which ground |  | `sand` dry sand, `loose` soil, loosened 5 cm deep |
+| `nr` * | Number of this try |  | 1 to 999 |
+| `guess` * | Your own guess, how many of 10 | drops | 0 to 10 |
+| `nose` * | Nose on the ground, its screws up or sideways? |  | `yes`, `no` |
+| `film` | Name of the film or photo, only the name |  | words |
+| `note` | Note |  | words |
+| `left_out` | Leave this try out of the sums? |  | `no`, `yes` |
+| `why_left_out` | Why left out |  | words |
+| `spoiled_when` | Marked as spoiled before or after the number was seen, the page writes this by itself |  | leave empty |
+| `odd_ok` | Strange number, looked at twice, the page writes this by itself |  | leave empty |
+| `row_id` | the page writes this by itself |  | leave empty |
+| `who` | Initials of who typed it in |  | words |
+| `entered` | Day and time of typing in, the page writes this by itself |  | leave empty |
+| `asked` | What the page had asked for (spot, load, line), the page writes this by itself |  | leave empty |
+| `changed` | What was put right later, with the old value, the page writes this by itself |  | leave empty |
+
+## S7 Wheel test at the table: blocked or turning?: `S7_wheel_test.csv`
+
+| Column | What | Unit | Allowed |
+|---|---|---|---|
+| `date` * | Date |  | 2026-12-28 |
+| `place` | Place |  | words |
+| `material` * | What is in the tin? |  | `salt` table salt, `sand` dry sand, `sugar`, `rice` |
+| `friction_g` | Thread friction: the other cup when it sank, with 50 g in the first | g | 50 to 1000 |
+| `wheels` * | The wheels |  | `blocked` blocked, wires in, `turning` turning, wires out |
+| `round` * | Round |  | 1 to 99 |
+| `nr` * | Number of this try |  | 1 to 999 |
+| `guess` * | Your own guess | g | 0 to 5000 |
+| `cup_g` * | The full cup, cup included | g | 0 to 5000 |
+| `film` | Name of the film or photo, only the name |  | words |
+| `note` | Note |  | words |
+| `left_out` | Leave this try out of the sums? |  | `no`, `yes` |
+| `why_left_out` | Why left out |  | words |
+| `spoiled_when` | Marked as spoiled before or after the number was seen, the page writes this by itself |  | leave empty |
+| `odd_ok` | Strange number, looked at twice, the page writes this by itself |  | leave empty |
+| `row_id` | the page writes this by itself |  | leave empty |
+| `who` | Initials of who typed it in |  | words |
+| `entered` | Day and time of typing in, the page writes this by itself |  | leave empty |
+| `asked` | What the page had asked for (spot, load, line), the page writes this by itself |  | leave empty |
+| `changed` | What was put right later, with the old value, the page writes this by itself |  | leave empty |
+
+## S8 Ribs on the wheels: does the cart come farther?: `S8_ribs.csv`
+
+| Column | What | Unit | Allowed |
+|---|---|---|---|
+| `date` * | Date |  | 2026-12-28 |
+| `place` | Place |  | words |
+| `wheels` * | The wheels |  | `smooth`, `ribs` with ribs |
+| `round` * | Pair |  | 1 to 99 |
+| `nr` * | Number of this try |  | 1 to 999 |
+| `guess` * | Your own guess | cm | 0 to 50 |
+| `way_cm` * | How far the axle came | cm | 0 to 100 |
+| `film` | Name of the film or photo, only the name |  | words |
+| `note` | Note |  | words |
+| `left_out` | Leave this try out of the sums? |  | `no`, `yes` |
+| `why_left_out` | Why left out |  | words |
+| `spoiled_when` | Marked as spoiled before or after the number was seen, the page writes this by itself |  | leave empty |
+| `odd_ok` | Strange number, looked at twice, the page writes this by itself |  | leave empty |
+| `row_id` | the page writes this by itself |  | leave empty |
+| `who` | Initials of who typed it in |  | words |
+| `entered` | Day and time of typing in, the page writes this by itself |  | leave empty |
+| `asked` | What the page had asked for (spot, load, line), the page writes this by itself |  | leave empty |
+| `changed` | What was put right later, with the old value, the page writes this by itself |  | leave empty |
+
+## S9 Does the small scoop bite?: `S9_small_scoop_bites.csv`
+
+| Column | What | Unit | Allowed |
+|---|---|---|---|
+| `date` * | Date |  | 2026-12-28 |
+| `place` | Place |  | words |
+| `material` * | What is in the tin? |  | `salt` table salt, `sand` dry sand, `sugar`, `rice` |
+| `start` * | How it starts |  | `air30` A. dropped from 30 cm, `hand` B. set down by hand, `coins` C. by hand, 8 g of coins on top, `air100` D. dropped from 1 m |
+| `nr` * | Number of this try |  | 1 to 999 |
+| `guess` * | Your own guess, how many of 10 | bites | 0 to 10 |
+| `bite` * | Bitten? |  | `yes` bitten: the mark moved less than 1 cm, `upside` upside down, hoop below, `slid` it slid, or in doubt |
 | `film` | Name of the film or photo, only the name |  | words |
 | `note` | Note |  | words |
 | `left_out` | Leave this try out of the sums? |  | `no`, `yes` |

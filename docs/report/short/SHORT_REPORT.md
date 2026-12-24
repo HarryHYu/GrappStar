@@ -46,6 +46,7 @@ Some of the best numbers are not ours. They come from people who really pulled.
 
 - In 2025 a university team working with the space agency NASA threw a small plough from a robot. In dry beach sand it held **75 N** on average. Far better than our dart, and simpler.
 - A plain tent stake of 14 grams, set by hand, held **108 N** in sandy soil and 243 N in firmer garden soil. That is more than anything we have drawn. But it needs a person who pushes it in.
+- We put our guesses for sticks and screws beside 96 pulls that others measured. In dry sand and settled soil they fit. In lawn and damp sand they do not. Why: how well does the soil stick to itself?
 - A wheel that is locked and dragged through dry sand needs nearly its whole weight as pull: 0.84 to 0.97 of it.
 
 The last number changed our view. A robot whose wheels are locked is very hard to free, for any small anchor. If the wheels roll freely, it may need a bit more than half as much, and if something turns them slowly while the rope pulls, about a third. **May:** we found nobody who measured it on a robot that is dug in.
@@ -54,10 +55,10 @@ The last number changed our view. A robot whose wheels are locked is very hard t
 
 By everything we know today, in this order:
 
-1. **Good wheels.** By our sums 3 kilograms on ribbed wheels, 15 centimetres high and 5 wide, need help in at most about 1 of 100 crossings of dry sand, on narrow, smooth ones in about half.
-2. **Stop early.** A robot that notices that its wheels turn but it does not move can drive back. By our sums it has only about one turn of its wheels to notice.
+1. **Good wheels.** By our sums 3 kilograms on ribbed wheels, 15 centimetres high and 5 wide, need help in at most about 1 of 100 crossings of dry sand, on narrow, smooth ones in about half. Ribs do much of it, but it takes many: tests by others show that 6 bring little and 24 a lot.
+2. **Stop early.** By our sums it can be too late after a tenth of a turn of its wheels, or after a few. Our camera warning, tried on real films by others, came in time in 1 of 8 cases at best.
 3. **A person,** wherever a person can walk. Nothing we drew beats that.
-4. **Slowly turning wheels and a light pull together.** The pull could come from a scoop, a small shovel that digs itself in when the line pulls. One of 104 grams can be thrown. By our sums it holds about 30 N, but in some sands nearly nothing.
+4. **Slowly turning wheels and a light pull together.** The pull could come from a scoop, a small shovel that digs itself in. One of 104 grams can be thrown. By our sums it holds about 30 N, but only if so light a blade digs in at all. Nobody knows that yet.
 5. **A small screw, set before the crossing.** The robot turns it into firm ground, drives on, and winds itself back if it gets stuck. By our sums a robot of 3 kilograms gets it only 2 to 4 centimetres deep.
 6. **Not our present machine.** It weighs about 6 kilograms, and its line pulls so high up that a small robot would tip over.
 
@@ -73,6 +74,7 @@ No more drawing until these boxes are full. Our guess stands beside each box, wr
 |---|---|---|---|
 | **One drill of the dart, turned into the garden by hand,** pushed with 150 grams. Does it pull itself in? | 0 to 3 of 3 tries | ____ of ____ | |
 | **The small screw, turned in by hand,** pushed like a 3 kilogram robot can, 0.9 kilograms. How deep? | 2 to 4 cm | ____ cm | |
+| **A printed stick, 2.5 cm thick, 8 cm deep in garden soil.** Pull it out sideways, middle of 12 tries | 6.1 kilograms | ____ kg | |
 | **A cart of 5 kilograms, sunk in dry sand.** Pull with locked wheels | 5.0 kilograms | ____ kg | |
 | The same cart, wheels free | 2.8 kilograms | ____ kg | |
 | The same cart, a helper turns the wheels | 1.7 kilograms | ____ kg | |
@@ -82,4 +84,4 @@ No more drawing until these boxes are full. Our guess stands beside each box, wr
 
 @@STUDENT What did the tests show, and what will I do next? (after January; with photos)
 
-*How this was made: one student set the goals, made the decisions, and did the printing and building. An AI tool (Claude) made most of the drawings, programs and sums, and drafted this text. The student has to check it and write the marked parts. All numbers, their sources and nine more mistakes are in the long report.*
+*How this was made: one student set the goals, made the decisions, and did the printing and building. An AI tool (Claude) made most of the drawings, programs and sums, and drafted this text. The student has to check it. All sources and nine more mistakes are in the long report.*

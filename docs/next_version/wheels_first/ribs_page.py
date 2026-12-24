@@ -1,13 +1,13 @@
 """RIBS.pdf from RIBS.md, one A4.   python ribs_page.py"""
 import os, markdown; from playwright.sync_api import sync_playwright
 H = os.path.dirname(os.path.abspath(__file__)); T = open(H+"/RIBS.md", encoding="utf-8").read(); cut = lambda a, b: T[T.index(a):T.index(b)]
-tb = cut("| Wheel | Rib height", "- **As wide as"); rule = cut("| Wheel | 1.5 cm wide", "- **Trust the right"); test = cut("**The luggage scale is too", "**What it can see**").replace("[WHEEL_CHECK.md](../../../jetson_smart/WHEEL_CHECK.md)", "WHEEL_CHECK")
+tb = cut("| Wheel | Rib height", "- **As wide as"); rule = cut("| Wheel | 1.5 cm wide", "- **Trust the right"); test = cut("**The luggage scale is too", "**What it can see**").replace("[WHEEL_CHECK.md](../../../jetson_smart/WHEEL_CHECK.md)", "WHEEL_CHECK").replace("[DIG_IN.md](../../../jetson_smart/DIG_IN.md)", "DIG_IN")
 M = f"""# Ribs for the wheels you already have
 
 **On paper the cheapest help in dry sand. Nothing was printed or tested by us.** 24 December 2026. Sources and the long text: RIBS.md
 
 - **Print a ring with 24 ribs, 5 % of the wheel's height,** as wide as the wheel or wider. Glue it on. No printer: glue on 24 match sticks.
-- **Few ribs can be worse than none** (measured by others: 6 ribs slipped more than a smooth wheel).
+- **A few ribs bring little** (measured by others, slope of 12 degrees: smooth 84 % slip, 6 ribs 75, 24 ribs 34).
 - The rover needs 1 cm more room at every wheel, and motors that can turn harder. **Not for sand steeper than 10 to 15 degrees.** Once a ribbed wheel slips, it digs in faster: stop early.
 
 <div class=two><div>

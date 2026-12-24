@@ -20,9 +20,9 @@ def main():
         for r in range(1, 7): s = near(1, .15); [w.writerow(["settled soil", r, p, round(near(v*s, .12), 1), "", "out", T]) for p, v in (("thick stick", 8.5), ("long screw", 6.6), ("middle stick", 7.2))]
     with open(OUT+"/sand_short.csv", "w", newline="") as f:
         w = csv.writer(f, lineterminator="\n"); f.write("# PRETEND, invented by pretend.py\n# helper_push_kg=0.7\n"); w.writerow(head)
-        for r in range(1, 6): [w.writerow(["dry sand", r, p, a, b, e, T]) for p, a, b, e in (("cart locked", round(near(6), 1), 4.4, "out"), ("cart free", round(near(3.4), 1), 1.8, "out"), ("cart turned", round(near(.8), 1), "", "out"), ("cart half speed", round(near(3), 1), round(near(5.2), 1), "out"))]
-        for r in range(6, 11): [w.writerow(["dry sand", r, p, a, b, e, T]) for p, a, b, e in (("one scoop", .4, round(near(3.9), 1), "out"), ("cart locked", round(near(6), 1), 4.3, "out"))]
-    want = ("WHEEL-table-", "WHEELCHECK-", "DIGIN-", "ONEMOTOR-", "FIRSTHOUR-", "TURN-", "SCOOPDROP-", "HOOK-")
+        for r in range(1, 7): [w.writerow(["dry sand", r, p, a, b, e, T]) for p, a, b, e in (("cart locked", round(near(6), 1), 4.4, "out"), ("cart free", round(near(3.4), 1), 1.8, "out"), ("cart turned", round(near(.8), 1), "", "out"))]
+        for r in range(7, 12): [w.writerow(["dry sand", r, p, a, b, e, T]) for p, a, b, e in (("one scoop", .4, round(near(3.9), 1), "out"), ("cart locked", round(near(6), 1), 4.3, "out"))]
+    want = ("WHEEL-table-", "WHEELCHECK-", "DIGIN-", "ONEMOTOR-", "FIRSTHOUR-", "TURN-", "SCOOPDROP-", "HOOK-", "RIBS-")
     with open(OUT+"/measured.csv", "w", newline="") as f:
         w = csv.writer(f, lineterminator="\n"); w.writerow(["id", "value", "tries", "note"]); seen = {}
         L = collect.lines(); old = {r['replaces'] for r in L}

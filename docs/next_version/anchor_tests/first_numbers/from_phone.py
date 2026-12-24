@@ -8,7 +8,7 @@ It knows the files of both pages: the garden pulls (ENTER_PULLS.html) and the on
 For every small test it says ONE sentence, what it means and what you do next, by the rule on that test's own sheet (small_tests.py). Tests without a box on the phone: copy a table from paper/, fill it in, give it to me.
 It never guesses a number. What it cannot read it leaves out, and it says so in plain words. Rules fixed before the first pull:
   * Two questions: long screw against thick stick (main), long screw against middle stick (control). Round by round, 97 % range, at least 5 rounds.
-  * Two steps. After 12 rounds: yes, no or between = finished. "Not decided" = 8 more rounds on another day, rounds 41 to 48, and the same range once more from all of them. That is the last answer. Rounds up to 40 are step 1. Whoever looks twice is fooled more often by luck, so the range is 97 %, not 95 %.
+  * Two steps. After 12 rounds: yes, no or between = finished. "Not decided" and under half way = stop, no clear difference in this ground. Half way or more = 8 more rounds on another day, rounds 41 to 48, and the same range once more from all of them. That is the last answer. Rounds up to 40 are step 1. Whoever looks twice is fooled more often by luck, so the range is 97 %, not 95 %.
   * A stone, a jerk or something broken takes out that one pull. A round in which one of the two was stopped at its limit is not in the ratio, but it is counted aloud.
   * Two days or two soils are fine for the ratio, because every round was pulled in one go. The kilos are given for each day alone.
   * Day two begins where the phone page says (it writes down when each round was typed), else at round 7. Other day: --day-two-from 8
@@ -44,6 +44,7 @@ def rows_of(text):
         c = [x.strip() for x in next(csv.reader([l], delimiter=d))]
         if len(c) > len(head) and any(c[len(head):]):                # a comma as decimal point without quotes tears one number into two
             e, a, both = head.index("end"), head.index("kg_first_5cm"), []
+            if head[-1] == "note" and c[e].lower() in ENDS: out.append((i, dict(zip(head, c[:len(head) - 1] + [", ".join(c[len(head) - 1:])])), l)); continue      # the comma stands in the note, no number is torn
             for j in range(a, len(c) - 1):
                 if c[j].isdigit() and c[j + 1].isdigit():
                     t = c[:j] + [c[j] + "." + c[j + 1]] + c[j + 2:]
@@ -103,6 +104,9 @@ def clean(text, up=False):
             for p in two: p["kg"] = None; p["end"] = "twice"
         good = [p for p in here if p["kg"]]
         if len({p["soil"] for p in good}) > 1: said.append(f"Round {rnd}: two different soils in one round ({', '.join(sorted({p['soil'] for p in good}))}). The whole round is left out."); [p.update(kg=None, end="two soils") for p in good]
+    if not up:
+        soilv = [p for p in P if "SOIL VALUES:" in p["note"]]; [said.append(f"Soil, noted with round {p['round']}: {p['note'].split('SOIL VALUES:')[1].strip()}") for p in soilv]
+        if not soilv: said.append("No soil values are noted (closed jar, thin rod, weight of a litre). Without them nobody else can use these pulls. Do you have them on the form? Put them into the note of one pull.")
     good = [p for p in P if p["kg"]]
     if up: return good, P, said
     for q in odd(good): said.append(f"Look again: round {q['round']}, {q['piece']}, {q['kg']:.2f} kg is far from the other pulls of this piece (middle {q['other']:.2f} kg)." + (f" In newtons it would fit: {q['kg']:.2f} N are {q['kg'] / A.G:.2f} kg." if q["newton"] else "") + " It stays in, I do not take out numbers because they look odd.")
@@ -152,13 +156,14 @@ def answer(good, P=()):
     return Q, "between" if (t, m) == ("less", "more") else "yes" if m == "more" else "no" if t == "less" else "muddle"
 def decide(good, P):
     """the two steps: (questions, garden, step, the pulls that were used, all lines that were used, what to say about it)"""
-    up_to = lambda v: [p for p in v if p["round"] <= STEP1]; main = [p for p in P if p["piece"] in THREE]; more = sorted({p["round"] for p in main if p["round"] > STEP1}); top = max([p["round"] for p in main if p["round"] <= STEP1] or [0]); Q, kind = answer(up_to(good), up_to(P))
+    up_to = lambda v: [p for p in v if p["round"] <= STEP1]; main = [p for p in P if p["piece"] in THREE]; more = sorted({p["round"] for p in main if p["round"] > STEP1}); top = len({p["round"] for p in main if p["round"] <= STEP1}); Q, kind = answer(up_to(good), up_to(P)); said = [f"There are only {top} rounds so far. The answer counts after round {PLAN}: go on, also if it looks clear now."] if top < PLAN else []
+    if kind == "muddle" and top >= PLAN:
+        on, w = A.goes_on(*Q); said.append(f"Not decided after round {PLAN}. {w[:1].upper() + w[1:] or 'Too few usable rounds'}. " + ("Half way or more: 8 more rounds are worth it." if on else "Under half way: stop.")); kind = kind if on else "stop"
     if kind != "muddle" or not more: 
-        said = [f"There are only {top} rounds so far. The answer counts after round {PLAN}: go on, also if it looks clear now."] if top < PLAN else []
-        if more: said.append(f"The first {PLAN} rounds had decided. The rounds from {STEP1 + 1} on are not used: nobody pulls on until the answer looks better.")
+        if more: said.append(f"The first {PLAN} rounds had ended the test. The rounds from {STEP1 + 1} on are not used: nobody pulls on until the answer looks better.")
         return Q, kind, 1, up_to(good), up_to(P), said
     Q, kind = answer(good, P); n = len({p["round"] for p in good if p["round"] > STEP1 and p["piece"] in THREE})
-    return Q, kind, 2, good, P, [f"The first {PLAN} rounds did not decide, so the rounds from {STEP1 + 1} on count too."] + ([f"Only {n} of the 8 more rounds are there. This is not the last answer: go on to round {LAST}."] if n < 8 else [])
+    return Q, kind, 2, good, P, said + [f"The first {PLAN} rounds did not decide, so the rounds from {STEP1 + 1} on count too."] + ([f"Only {n} of the 8 more rounds are there. This is not the last answer: go on to round {LAST}."] if n < 8 else [])
 SAYS = dict(more="clearly more", less="clearly less", open="not decided", few="fewer than 5 rounds, no verdict", shaky="not decided, because the answer hangs on one odd number", spoiled="not decided, because the pulls that were left out would change the answer")
 
 
@@ -177,7 +182,7 @@ def sentences(good, P, Q):
     return [f"In one garden we pulled three printed pieces level out of the ground, {len(ok)} usable pulls, {full} rounds with all three pieces.", ask(q, "a stick as wide as the whole screw"), ask(m, "a stick as thick as its core"),
             "The middle pull of the long screw was " + " and ".join(k) + "." if k else "For a middle pull of the long screw we have fewer than 5 pulls on each day.",
             f"We left out {left} pull{'' if left == 1 else 's'} (stone, jerk, broken or unreadable), and {lim} ended at the 15 kg stop. The list is in the logbook."]
-NEVER = json.load(open(os.path.join(H, "never.json"), encoding="utf-8"))
+NEVER = json.load(open(os.path.join(H, "never.json"), encoding="utf-8")); NEVER["stop"] = NEVER["muddle"]
 
 
 def figure(good, P, Q, fn):
@@ -279,9 +284,9 @@ def run(fn, up=None, out=None, report=False, root=REPO, two=None):
     u = [v for v in u.values() if "long screw" in v and "thick stick" in v]; upline = f"Straight up the long screw held more than the thick stick in {sum(v['long screw'] > v['thick stick'] for v in u)} of {len(u)} rounds." if u else ""
     fig = os.path.join(out, pre + "figure.png"); figure(good, P, Q, fig); fake and stamp(fig); pt = paper(level, upf, out, fake)
     if not fake and report: into_report(T, S, out, root)
-    head = dict(yes="The screw held clearly more than a stick as thick as its core.", no="The screw held clearly less than a stick of its full width, and not clearly more than one as thick as its core.", between="The screw held more than its core alone, but less than a stick of its full width.", muddle="Not decided. " + ("That was the last look. It is a result too: these pulls cannot tell the pieces apart." if step == 2 else f"After round {PLAN} that means: 8 more rounds on another day, numbers {STEP1 + 1} to {LAST}, then once more. That is then the last answer."))[kind]
+    head = dict(yes="The screw held clearly more than a stick as thick as its core.", no="The screw held clearly less than a stick of its full width, and not clearly more than one as thick as its core.", between="The screw held more than its core alone, but less than a stick of its full width.", stop="Not decided, and under half way after round 12. Stop here. The answer: no clear difference in this ground.", muddle="Not decided. " + ("That was the last look. It is a result too: these pulls cannot tell the pieces apart." if step == 2 else f"After round {PLAN} that means: 8 more rounds on another day, numbers {STEP1 + 1} to {LAST}, then once more. That is then the last answer."))[kind]
     tag = (lambda s: "PRETEND: " + s) if fake else (lambda s: s)
-    t = [tag(head), "", "WHAT WAS LEFT OUT OR CHANGED", *(["- " + tag(x) for x in said] or ["- " + tag("Nothing. Every line was used as it is.")]), "", "YOU MAY WRITE (check that every word is true for your day)", *[f"{i}. {tag(x)}" for i, x in enumerate(S, 1)], *([tag(upline)] if upline else []), "", "NEVER WRITE", *[f"{i}. {x}" for i, x in enumerate(NEVER[kind], 1)], "", "THE OLDER PROGRAM OF THE PAPER SAYS (it may still use 95 %, the answer that counts is the one above)", tag(pt)]
+    t = [tag(head), "", "WHAT WAS LEFT OUT OR CHANGED", *(["- " + tag(x) for x in said] or ["- " + tag("Nothing. Every line was used as it is.")]), "", "YOU MAY WRITE (check that every word is true for your day)", *[f"{i}. {tag(x)}" for i, x in enumerate(S, 1)], *([tag(upline)] if upline else []), "", "NEVER WRITE", *[f"{i}. {x}" for i, x in enumerate(NEVER[kind], 1)], "", tag("Another plan of the paper, with only one look, is worked out in the folder for_the_paper.")]
     open(os.path.join(out, pre + "result.txt"), "w", encoding="utf-8").write("\n".join(t) + "\n"); open(os.path.join(out, pre + "table.md"), "w", encoding="utf-8").write(("**PRETEND: made-up numbers, nothing was measured**\n\n" if fake else "") + T + "\n")
     json.dump(dict(pretend=fake, garden=kind, step=step, questions=Q, said=said, may=S), open(os.path.join(out, pre + "result.json"), "w"), indent=1)
     E = html.escape; tb = "".join("<table>" + "".join("<tr>" + "".join(f"<{'th' if i == 0 else 'td'}>{E(c.strip())}</{'th' if i == 0 else 'td'}>" for c in l.strip("|").split("|")) + "</tr>" for i, l in enumerate(x for x in b.splitlines() if not x.startswith("|---"))) + "</table>" for b in T.split("\n\n")); im = base64.b64encode(open(fig, "rb").read()).decode(); L = lambda x, k="ul": f"<{k}>" + "".join(f"<li>{E(y)}</li>" for y in x) + f"</{k}>"
@@ -349,8 +354,9 @@ def main():
         done, M = [], small_tests(); made = lambda f: bool(FAKE.search(open(f, encoding="utf-8-sig", errors="replace").read()) or FAKE.search(os.path.basename(f)))
         if up and not F["level"]: raise Stop("These are only the pulls straight up. Please give me the table of the level pulls (my_pulls.csv) as well.")
         dr = [f for f in F["small"] if M.kind(open(f, encoding="utf-8-sig").read()) == "drill"]; more = [r for f in dr for r in M.table(open(f, encoding="utf-8-sig").read())[1]]      # drill tries on paper join the ones on the phone
+        r_kit = ""
         for f in F["kit"]:
-            r = run_kit(f, o.out and os.path.join(o.out, "other_tests"), o.into_report, drill=more); joined = more and r["has_drill"]; F["small"] = [x for x in F["small"] if not (joined and x in dr)]; r["fake"] = r["fake"] or bool(joined) and any(map(made, dr)); print(r["text"]); print("\nAll numbers of this file: " + glob.glob(os.path.join(r["out"], "*RESULTS.md"))[0] + "\n"); done.append((r["small"], r["fake"]))
+            r = run_kit(f, o.out and os.path.join(o.out, "other_tests"), o.into_report, drill=more); joined = more and r["has_drill"]; F["small"] = [x for x in F["small"] if not (joined and x in dr)]; r["fake"] = r["fake"] or bool(joined) and any(map(made, dr)); r_kit += r["text"]; print(r["text"]); print("\nAll numbers of this file: " + glob.glob(os.path.join(r["out"], "*RESULTS.md"))[0] + "\n"); done.append((r["small"], r["fake"]))
         for f in F["sand"] + F["small"]:
             try: done.append((M.sand(f) if f in F["sand"] else M.from_paper(open(f, encoding="utf-8-sig").read(), kit_program()), made(f)))
             except M.Bad as e: raise Stop(f"{os.path.basename(f)}: {e}")
@@ -361,5 +367,6 @@ def main():
     except Stop as e: sys.exit(str(e))
     except FileNotFoundError as e: sys.exit(f"I cannot find the file {e.filename}.")
     if o.into_report and (F["sand"] or F["small"]): print("The small tests from paper and the sand day have no line in the report's tables. Their sentences stand only on the page above.")
-    if o.into_report and (F["kit"] or F["level"]): print("The numbers stand in docs/report/GrappStar_Report.md now, before Appendix D. Make its PDF: python docs/report/make_report.py --pdf-only")
+    if o.into_report and F["kit"] and "Lines filled in table 11.4: none" in r_kit: print("Nothing was written into table 11.4 of the report: it has no line for these tests. python3 scripts/after_a_test.py FILE writes them into the report.")
+    if o.into_report and (F["kit"] and "Lines filled in table 11.4: none" not in r_kit or F["level"]): print("The numbers stand in docs/report/GrappStar_Report.md now, before Appendix D. Make its PDF: python docs/report/make_report.py --pdf-only")
 if __name__ == "__main__": main()

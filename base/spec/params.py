@@ -26,7 +26,7 @@ MATERIALS = dict(
     PPA_CF=dict(density=1.25, note="loaded gears, keyed shafts"),
 )
 
-# ------------------------------------------------------------------------------------------------ bought parts Harry has
+# ------------------------------------------------------------------------------------------------ bought parts the builder has
 WIPER = dict(                          # 12 V car wiper motor, self-locking worm. NOT MEASURED YET: keep interfaces parametric
     measured=False,
     n0_rpm=45.0, stall_nm=15.0, stall_a=18.0, free_a=1.5,
@@ -200,7 +200,7 @@ LAUNCH = dict(
     second_pair_provision=True, # D5
     spring_guard=True,          # D33: printed guard over both springs (hooks near their rating)
     stop=dict(travel_min=19.0, peak_force_max=300.0,
-              note="D6/D26: about 2.8 to 3.3 J per shot; a linear printed PLA flexure needs about 19 mm; TPU pads only if Harry gets TPU"),
+              note="D6/D26: about 2.8 to 3.3 J per shot; a linear printed PLA flexure needs about 19 mm; TPU pads only if the builder gets TPU"),
     carriage_mass_target_kg=0.060,
     sleeve=dict(od_at_sprag=20.0, key="integral rib 6 wide", wall_min=3.8, spigot_bore=12.35, y=(111.0, 193.0), note="D13, D23"),
     rail_walls_y=(112.0, 168.0), springs_y=(94.0, 186.0), cheeks_y=((123.0, 131.0), (159.5, 167.5)),
@@ -504,7 +504,7 @@ D51 = dict(
     footprint=dict(x=(-185.5, 53.5), y=(-83.0, 196.0)),       # D54 deck: 239 long (one tile), two tiles wide
 )
 # ------------------------------------------------------------------------------------------------ D53: the real wiper motor
-# D53 (22 Dec 2026): the wiper's own output shaft does not turn any more (Harry took the oscillating linkage out); the
+# D53 (22 Dec 2026): the wiper's own output shaft does not turn any more (the builder took the oscillating linkage out); the
 # white worm wheel inside the opened gearbox does. A printed cover replaces the steel one, a disc on the wheel drives a
 # printed shaft through a floating joint, and a 16T pinion on that shaft drives a 44T gear on the main shaft (2.75 : 1).
 # Every number of the motor is a guess from photos until spec/motor_measured.json exists (tools/measure_photo.py solve
@@ -522,12 +522,16 @@ MOTOR = dict(
     crank=True, crank_d=5.5, crank_r=13.7, crank_below_rim=-1.6,         # off-centre steel pin on the wheel (if still there)
     can_d=38.0, can_dir_deg=-117.1, can_offset=24.7, can_len=100.0,      # motor can: axis direction and offset from the pin
     box_depth=24.0,                                   # gearbox depth below the rim (picture only)
+    turn_deg=0.0,                                     # the motor turned a little about its wheel, so that its screw holes miss the plate's screws (tools/motor_day.py)
     cover_extra=0.4,                                  # the cover's hollow is that much deeper than the stack needs: thin rings take up what is too loose
     stall_nm=6.0, stall_range_nm=(4.5, 12.0),         # torque of the white wheel when held still: assumed, tested at stage 2
     n0_rpm=45.0, stall_a=12.0, free_a=1.5,            # speed of the wheel, currents (assumed)
     z_pinion=16, z_main=44, module=2.5, ratio=44.0 / 16.0,     # the drive from the motor unit to the main shaft
     shear_pins=2, shear_pin_nm=1.7,                   # pieces of 1.75 mm filament through pinion and shaft; torque each
 )
+MOTOR_GUESS = dict(MOTOR)                              # what everything printed before the photos was drawn from
+
+
 def motor_measured(base, d):
     """The guesses `base` with the measured numbers `d` (spec/motor_measured.json) in their place. A name that is not known stops
     everything: a measured size that is silently dropped gives a cover that does not close (that happened to hub_h)."""
@@ -545,7 +549,7 @@ def motor_measured(base, d):
     return m
 
 
-_mj = _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "motor_measured.json")
+_mj = _os.environ.get("GRAPPSTAR_MOTOR") or _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "motor_measured.json")      # the variable: a rehearsal
 if _os.path.exists(_mj):
     import json as _json
     with open(_mj) as _f:

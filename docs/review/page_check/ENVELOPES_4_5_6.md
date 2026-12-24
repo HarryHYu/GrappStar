@@ -19,6 +19,12 @@ Read: all 20 printed sheets of the three envelopes. Not read: the phone page "Wi
 * Cover 4 said "after the first hand-in"; page 5 of the thin folder says no motor, battery or winch before both. Now: both.
 * Sheets say HOW_TO_BUILD_2_motor_side and AFTER_EACH_PLATE: cover 4 now says these are sheets 3 and 2.
 
+## Repaired in a second round, by one sentence each
+
+* T2 now says it waits for the black dart (was point 2 below).
+* Cover 6 says where T0, T7, T9 and MOTOR_LEAD lie; they are still in no envelope, and the dart run sheet point 9 is not placed (point 1).
+* The rover sheet says 11 screws on top of the launcher's 57 (point 3); "Have it?" still counts 62.
+
 ## Open: steps that need something the student does not have
 
 1. 6/3 and 6/5 name sheets that are in no envelope: T0, T7, T9 (the stick test, "do first"), MOTOR_LEAD, dart run sheet point 9.

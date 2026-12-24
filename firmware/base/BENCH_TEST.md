@@ -59,7 +59,7 @@ send `cock` the launcher counts as loaded, and only a shot empties it.**
   (yoke 209 mm back or more), with one spring the front window (169 mm or more).
 - **No window is free in front of the yoke: nobody goes near.** Do not force the bar, do not turn the crank for it. Look from the side, 2 m away
   and behind the front end, or with the zoom of a phone.
-- **Bar in before anyone goes near a drawn launcher**, also just to look at the line. Whoever puts it in stands on the left, behind the front
+- **`stop`, yellow plug out, then the bar in, only then anyone goes near a drawn launcher**, also just to look at the line. Whoever puts it in stands on the left, behind the front
   end, and touches nothing else.
 - **Bar out before `fire`**, then everybody behind the launcher.
 - **Nobody in front, also not with the bar in:** it stops the carriage, not the dart.
@@ -113,9 +113,9 @@ For every shot:
 1. The left lever: `S` is off in `sw` while the launcher is empty. Dart or dummy in, tied to the line: `S` comes on. `S` always on: the lever is
    stuck, bend it free before anything else.
 2. `cock`, wait for `READY`.
-3. Look at the line, from 2 m away, or close up only with the **red safety bar in**: from the drum to the dart it must lie straight, not in
+3. Look at the line, from 2 m away, or with the zoom of a phone. Closer only with `stop`, yellow plug out and the **red safety bar in**: from the drum to the dart it must lie straight, not in
    loops. A loop at the shot can catch the dart.
-4. **Red safety bar out**, if it was in. Everybody behind the launcher, nobody in front.
+4. **Red safety bar out**, if it was in. Everybody behind the launcher, nobody in front. Only then the plug in again, if it was out.
 5. `arm`, `fire` with the number. After the shot wait for `RESET` before anyone goes near.
 
 | Springs | draw | highest `amps` in the draw (`peak_a` in `status`) | shot after `fire` | how far |
@@ -144,7 +144,7 @@ Then `set require_seated true` again.
 ## When something binds
 
 A draw stops with `STALL` or `OVERCURRENT`, or the 20 A fuse blows. **The launcher is loaded, also half drawn: hands off the hand crank and
-the gears.** Near the end of a draw a small turn of the crank lets the carriage go. If anyone has to go near: red safety bar in
+the gears.** Near the end of a draw a small turn of the crank lets the carriage go. If anyone has to go near: `stop`, yellow plug out, then the red safety bar in
 first, into the window just in front of the yoke. No window is free in front of it: hands off the rail and the springs.
 
 1. Bar out, area clear, dart or dummy in the launcher and tied to the line. `clear`, `cock`. It carries on: `arm`, `fire`, now it is empty.

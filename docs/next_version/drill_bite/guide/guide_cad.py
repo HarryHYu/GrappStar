@@ -84,3 +84,4 @@ if __name__ == "__main__":
     for n in N: s = C[n]; b = s.bounding_box(); Q.tm(s.translate((-b[0], -b[1], -b[2]))).export(f"{HERE}/stl/{n}.stl")
     q = R_.rotate((0, 0, best[1])) ^ drill("R"); o["where rod and drill overlap"] = [round(float(x), 1) for x in q.bounding_box()] if q.volume() > .02 else "nowhere"
     f = f"{HERE}/DRILL_GUIDE_PLA.3mf"; write_3mf({n: Q.tm(s) for n, s in C.items()}, f); o["bad edges"] = Q.bad_edges(f); o["slicer"] = Q.slice_it(f, brim=5, fill=100); json.dump(o, open(f"{HERE}/checks.json", "w"), indent=1); print(json.dumps(o, indent=1))
+    sys.path.insert(0, os.path.abspath(f"{HERE}/../../faster_print")); from settings_inside import add; add(f, layer=.28, brim=5)      # last: every setting inside the file

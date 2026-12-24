@@ -1,12 +1,14 @@
-"""The short sand test: one 5 kg cart from the house, wheels LOCKED and wheels FREE, and one scoop. 15 pulls.
+"""The short sand test: one 5 kg cart from the house, wheels LOCKED, wheels FREE and wheels TURNED by a helper with sticks, and one scoop. 20 pulls.
 python sand_short.py                          the prediction (prediction_sand_short.json, written once)
 python sand_short.py sand_short.csv           your numbers against it, printed cart (its wheels are read from ../test_cart/cart.json).  Makes sand_short.png       --selftest
 python sand_short.py sand_short.csv 10        the same for a cart from the house; 10 = its wheel size in cm
-Table: soil,round,piece,kg_first_5cm,kg_60_to_120cm,end,note.  Pieces: cart locked, cart free, one scoop.
+Table: soil,round,piece,kg_first_5cm,kg_60_to_120cm,end,note.  Pieces: cart locked, cart free, cart turned, one scoop.
+cart turned: first number = highest kg in the first 4 cm (0 is allowed), second number empty. The helper's own push from the dry run stands in a line above the table:  # helper_push_kg=0.7
+It is added to every cart turned, because the scale does not see it. Tables without cart turned still work.
 For the cart the first number is the HIGHEST pull and the second the pull AT THE END (40 cm). For the scoop the second number counts."""
 import csv, json, math, os, statistics as st, sys
 H = os.path.dirname(os.path.abspath(__file__)); F = os.path.join(H, "prediction_sand_short.json"); G = 9.81
-PIECES = ("cart locked", "cart free", "one scoop"); COL = "soil,round,piece,kg_first_5cm,kg_60_to_120cm,end,note".split(","); PRINTED = json.load(open(os.path.join(H, "../test_cart/cart.json"))); WIDTH = {5: 2.0, 10: 3.0, 15: 4.0}   # wheel widths in cm, GUESSED
+PUSH = .7; PIECES = ("cart locked", "cart free", "cart turned", "one scoop"); COL = "soil,round,piece,kg_first_5cm,kg_60_to_120cm,end,note".split(","); PRINTED = json.load(open(os.path.join(H, "../test_cart/cart.json"))); WIDTH = {5: 2.0, 10: 3.0, 15: 4.0}   # wheel widths in cm, GUESSED
 def wall(d_cm, b_cm, wheels=4):
     """kg of extra push for the sand in front of wheels dug in to the axle (textbook wedge, 3 wide)"""
     kp = math.tan(math.radians(45+17))**2; return wheels*3*.5*kp*15000*(d_cm/200)**2*(b_cm/100)/G
@@ -16,18 +18,25 @@ def locked(d_cm, b_cm, m):
 def prediction():
     P = {"note": "[best, low, high] in kg on the scale, dry loose sand, before any pull. 5 kg cart, 4 wheels, dug in to the axle", "made": "24 Dec 2026, third version",
          "withdrawn": "first version of 24 Dec, cart with locked wheels 5 / 10 / 15 cm: 3.1 / 4.1 / 6.6. Too low: it rested on one jerked car", "one scoop": [5.5, 3.0, 7.0], "scoop stop": 7, "changed": "scoop stop and upper end 8 -> 7 kg, for strength, before any pull",
-         "cart free": [2.5, 1.0, 5.0], "end locked": [4.5, 3.5, 6.0], "end free": [1.0, .3, 2.5], "free wheels": "judgement, no measurement"}
+         "cart free": [2.5, 1.0, 5.0], "end locked": [4.5, 3.5, 6.0], "end free": [1.0, .3, 2.5], "free wheels": "judgement, no measurement", "cart turned": [1.7, .7, 4.2], "helper push": PUSH, "turned": "added 23 Dec 2026, before any pull. With the helper's push added; on the scale 1.0 (0 to 3.5)"}
     for d, b in WIDTH.items(): P[f"cart locked {d} cm"] = [round(locked(d, b, 5), 1), 4.0, 11.5]
     d, b = PRINTED["wheel_cm"], PRINTED["wheel_width_cm"]; old, c = P["cart locked 10 cm"], [round(locked(d, b, 5), 1), 4.0, 11.5]; P["cart locked printed"] = c
     P["why two numbers"] = f"24 Dec 2026, before any pull: for {WIDTH[10]:g} cm wide wheels we said {old[0]} kg; the printed cart has {b:g} cm wide wheels, so the guess is about {c[0]} kg ({c[1]:g} to {c[2]:g})"
     f = P["cart free"]; s = P["one scoop"]; q = lambda a, b: [round(a[0]/b[0], 1), round(a[1]/b[2], 1), round(a[2]/b[1], 1)]
     P["locked / free"], P["scoop / locked"], P["scoop / free"] = q(c, f), q(s, c), q(s, f); return P
+def push(fn):
+    """kg the helper pushes himself, from the dry run; None = not written down"""
+    for l in open(fn, encoding="utf-8-sig"):
+        if l.startswith("#") and "helper_push_kg=" in l:
+            v = float(l.split("helper_push_kg=")[1].split()[0].strip(",").replace(",", "."))
+            if not 0 <= v <= 3: raise ValueError("helper_push_kg must be 0 to 3")
+            return v
 def read(fn):
-    rows = []
+    rows = []; extra = push(fn); extra = PUSH if extra is None else extra
     for i, r in enumerate(csv.DictReader(l for l in open(fn, encoding="utf-8-sig") if l.strip() and not l.startswith("#")), 2):
         r = {k: (r.get(k) or "").strip().lower() for k in COL}; bad = lambda w: ValueError(f"line {i}: {w}")
         if not (r["kg_first_5cm"] or r["kg_60_to_120cm"] or r["end"]): continue
-        if r["piece"] not in PIECES: raise bad("piece must be cart locked, cart free or one scoop")
+        if r["piece"] not in PIECES: raise bad("piece must be cart locked, cart free, cart turned or one scoop")
         if r["soil"] != "dry sand": raise bad("this test is for dry sand")
         if r["end"] not in ("out", "limit", "broke", "stone"): raise bad("end must be out, limit, broke or stone")
         if r["end"] in ("broke", "stone"): continue
@@ -35,8 +44,11 @@ def read(fn):
         try: a, b = n("kg_first_5cm"), n("kg_60_to_120cm")
         except ValueError: raise bad("not a number")
         kg = a if r["piece"] != "one scoop" else b if b is not None else a if r["end"] == "limit" else None
-        if kg is None or any(x is not None and not 0 <= x <= 20 for x in (a, b)) or (kg == 0 and r["piece"] != "one scoop"): raise bad("number missing or impossible (scoop skated: second number 0)")
+        if kg is None or any(x is not None and not 0 <= x <= 20 for x in (a, b)) or (kg == 0 and r["piece"] not in ("one scoop", "cart turned")): raise bad("number missing or impossible (scoop skated: second number 0)")
         if r["piece"] != "one scoop" and b is not None and b > a: raise bad("the end value cannot be higher than the highest value")
+        if r["piece"] == "cart turned":
+            if b is not None: raise bad("cart turned has only one number, the highest")
+            kg += extra
         if any(p["round"] == r["round"] and p["piece"] == r["piece"] for p in rows): raise bad("there twice in this round")
         rows.append(dict(round=r["round"], piece=r["piece"], kg=kg, end_kg=b, end=r["end"]))
     return rows
@@ -54,16 +66,18 @@ def report(rows, P, d):
         if v: m = st.median(v); o.append(f"{n}: middle {m:.1f} kg, {len(v)} pulls, predicted {q[0]} ({q[1]:g} to {q[2]:g})"+("" if len(v) < 5 or q[1] <= m <= q[2] else ": OUR SUMS ARE WRONG"))
         e = [p["end_kg"] for p in rows if p["piece"] == n and p["end_kg"] is not None]
         if e and n != "one scoop": o.append(f"   at the end of the way: middle {st.median(e):.1f} kg = {st.median(e)/5:.2f} times the weight of the cart")
+    t5 = [p["kg"] for p in rows if p["piece"] == "cart turned"]
+    if len(t5) >= 5: m = st.median(t5)/5; o.append(f"wheels turned by hand: {m:.2f} of the weight (helper's push added). "+("Under half: the door stays open for a 3 kg rover" if m < .5 else "Half or more: no machine of ours for a 3 kg rover")); v, lost = ratio(rows, "cart turned", "cart free"); o.append(f"cart turned / cart free: middle {st.median(v):.2f}, under 1 in {sum(x < 1 for x in v)} of {len(v)}. We expect 0.6 to 0.7") if v else None
     for a, b, t, k in (("cart locked", "cart free", "wheels that turn help at least as much as an anchor twice as strong", 2), ("one scoop", "cart locked", "the scoop frees it even with dead wheels", 1.5), ("one scoop", "cart free", "the scoop frees it with free wheels", 1.5)):
         v, lost = ratio(rows, a, b); o.append(f"{a} / {b}: {says(v, t, k)}"+(f" ({lost} rounds at the limit left out)" if lost else ""))
     return o
 def picture(rows, P, d, fn):
     import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
-    plt.rcParams.update({"font.size": 14, "font.family": ["Liberation Sans", "DejaVu Sans"]}); fig, ax = plt.subplots(figsize=(9, 3.6), dpi=150)
-    for y, (n, lab, b) in enumerate((("cart locked", "cart needs,\nwheels locked", P[KEY(d)]), ("cart free", "cart needs,\nwheels free", P["cart free"]), ("one scoop", "scoop holds", P["one scoop"]))):
+    plt.rcParams.update({"font.size": 14, "font.family": ["Liberation Sans", "DejaVu Sans"]}); fig, ax = plt.subplots(figsize=(9, 4.1), dpi=150)
+    for y, (n, lab, b) in enumerate((("cart locked", "cart needs,\nwheels locked", P[KEY(d)]), ("cart free", "cart needs,\nwheels free", P["cart free"]), ("cart turned", "cart needs,\nwheels turned", P["cart turned"]), ("one scoop", "scoop holds", P["one scoop"]))):
         ax.plot(b[1:], [y, y], color="#d5d3cc", lw=24, solid_capstyle="butt"); ax.plot([b[0]]*2, [y-.24, y+.24], color="#444", lw=2.5); v = [p["kg"] for p in rows if p["piece"] == n]
-        ax.plot(v, [y]*len(v), "o", color=("#c46a1f", "#c46a1f", "#1f6fc4")[y], ms=9); ax.text(-.2, y, lab, ha="right", va="center")
-    ax.set_yticks([]); ax.set_ylim(2.5, -.5); ax.set_xlim(0, 14); ax.set_xlabel("kg on the scale. Grey: predicted before, line: best guess"+(". Dots: pulls" if rows else ""))
+        ax.plot(v, [y]*len(v), "o", color=("#c46a1f", "#c46a1f", "#c46a1f", "#1f6fc4")[y], ms=9); ax.text(-.2, y, lab, ha="right", va="center")
+    ax.set_yticks([]); ax.set_ylim(3.5, -.5); ax.set_xlim(0, 14); ax.set_xlabel("kg on the scale. Grey: predicted before, line: best guess"+(". Dots: pulls" if rows else ""))
     for s in ("top", "right", "left"): ax.spines[s].set_visible(False)
     fig.tight_layout(); fig.savefig(fn); plt.close(fig)
 def selftest():
@@ -78,6 +92,12 @@ def selftest():
     for b in (ok+"dry sand,1,cart free,2,1,out,\n", ok+"dry sand,9,one scoop,1,,out,\n", ok+"dry sand,9,cart free,2,3,out,\n", ok+"dug bed,9,cart free,2,1,out,\n", ok+"dry sand,9,cart,2,1,out,\n"):
         try: go(b); raise SystemExit("a wrong table was taken")
         except ValueError: pass
+    new = "# helper_push_kg=0.5\n"; body = ok+"".join(f"dry sand,{r},cart turned,{k},,out,\n" for r, k in zip(range(1, 6), (0, .8, 1, 1.2, 3)))
+    with tempfile.NamedTemporaryFile("w", suffix=".csv", delete=False) as f: f.write(new+",".join(COL)+"\n"+body)
+    q = read(f.name); os.unlink(f.name); assert sorted(p["kg"] for p in q if p["piece"] == "cart turned") == [.5, 1.3, 1.5, 1.7, 3.5]; o = report(q, prediction(), "printed"); assert any("0.30 of the weight" in x and "stays open" in x for x in o), o
+    assert "OUR SUMS" not in " ".join(x for x in o if x.startswith("cart turned")); assert [p["kg"] for p in go(ok+"dry sand,1,cart turned,4,,out,\n") if p["piece"] == "cart turned"] == [4.7]
+    try: go(ok+"dry sand,1,cart turned,4,2,out,\n"); raise SystemExit("a wrong table was taken")
+    except ValueError: pass
     print("selftest ok")
 if __name__ == "__main__":
     if "--selftest" in sys.argv: selftest(); sys.exit()

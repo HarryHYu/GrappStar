@@ -464,7 +464,7 @@ def build_pdf(md, out=None, doc_title=TITLE):
         # never narrower than the longest word in the column (about 0.55 em per character at 8 pt)
         def wmin(c):
             words = [q for q in plain(c).split(" ") if q] or [""]
-            return max(len(w) for w in words) * (5.0 if "`" in c else 4.6) + 8
+            return max(max(len(w) * (5.0 if "`" in c else 4.6), pdfmetrics.stringWidth(w, "Sans-Bold", 8)) for w in words) + 8
         mins = [max(wmin(r[i]) for r in rows) for i in range(ncol)]
         tot = sum(lens)
         widths = [W * l / tot for l in lens]
@@ -525,6 +525,13 @@ def build_pdf(md, out=None, doc_title=TITLE):
             pic.keepWithNext = 1                   # heading, picture and caption stay together (one flat group: nested ones split again)
             return [pic, Paragraph(inline(caption), small) if caption else Spacer(1, 1), Spacer(1, 4)]
         maxh = 200 * mm
+        if re.search(r"electronics/\w+_[a-e]\.png$", path):
+            # a part of a wiring diagram (make_electronics.parts, 150 dpi, 14 pt letters): upright, letters never over 10.5 pt, caption kept with it
+            s = min(W / iw, 200 * mm / ih, 72 / 150 * 0.75)
+            pic = Image(full, width=iw * s, height=ih * s)
+            cap = Paragraph("<b>%s</b>" % inline(caption), body)
+            cap.keepWithNext = 1
+            return [cap, pic, Spacer(1, 8)]
         if iw > 1.6 * ih and iw > 1500:
             # wide diagram: turn it a quarter turn and give it a page of its own
             from PIL import Image as PILImage
@@ -766,7 +773,7 @@ On the Jetson, in `~/GrappStar/jetson`. One program on the base port at a time. 
 **Stop:** 1. `stop` or `estop` (or STOP on the operator page). 2. Pull lead #2's XT60 (motor off). 3. Main battery.
 Cutting power does NOT release a drawn launcher or a tight line, and there is no way to let it down: a drawn launcher is emptied by
 firing it. **Before walking up:** `stop`, lead #2 out, `phase` REST and `H` closed, line loose, dart IDLE or its loop
-plug out. Never fire without the dart and the tether. Stand beside, never in line with, a towing line. **Red safety bar:** in
+plug out. Never fire without the dart and the tether. Stand beside, never in line with, a towing line. **Red safety bar:** `stop`, lead #2 out, then the bar in
 before anyone goes near a drawn launcher (into the window just in front of the yoke; none is free: nobody goes near), out before `fire`; it stops the sled, not the dart, so nobody in front.
 
 ## Jetson

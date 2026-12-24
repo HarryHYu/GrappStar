@@ -254,7 +254,7 @@ def test_dart_against_plough_for_both_numbers(made):
     assert c["sand_dry"][1]["more_n"]["diff"] > 0 > c["sand_dry"][2]["more_n"]["diff"]
     text = A.report(R, rows, notes, up, [])[0]
     for words in ("Number 2, up to 120 cm (main question 1): ", "Number 2, up to 120 cm (main question 2): the plough holds more", "Number 1, before 5 cm: the dart holds more", "What it means:", "What it does not mean:", "share the top place", "share the last place",
-                  "says nothing about the published plough", "Two main questions were chosen before the first pull", "**Main question 2 has no answer yet:** dry sand, dart against light scoop."):
+                  "says nothing about the published plough", "Two main questions were chosen before the first pull", "**Main question 2 has no answer yet:** dry sand, dart against one scoop."):
         assert words in text, words
     assert text.count("(main question 1)") == 1 and text.count("(main question 2)") == 1 and "Main question 1 has no answer yet" not in text
 
@@ -268,7 +268,7 @@ def test_the_second_main_question_dry_sand_with_the_scoop(tmp_path):
     c = {q["other"]: q["numbers"][1]["winner"] for q in R["T2"]["compare"]}
     assert not notes and c == {"plough": "other", "scoop": "dart"}
     assert text.count("(main question 2)") == 2 and "Main question 2 has no answer" not in text
-    assert "Main question 1 has no answer yet:** settled moist soil, dart against printed plough" in text and "Dart against light scoop" in text
+    assert "Main question 1 has no answer yet:** settled moist soil, dart against printed plough" in text and "Dart against one scoop" in text
     assert set(A.MAIN) == {("loam_settled", "low rope", "plough", 2), ("sand_dry", "low rope", "plough", 2), ("sand_dry", "low rope", "scoop", 2)}
     for t in (read("README.md"), read("protocols", "T2_pull_out.md")):
         assert "24 December 2026" in t and "whatever comes out" in t and "loose dry sand" in t
@@ -515,7 +515,9 @@ def test_small_predictions_are_those_of_the_sheets():
         assert list(A.SMALL["cup"][k]) == p[n]
     assert [A.SMALL["grains"][k] for k in ("sand", "sugar", "rice")] == [p["other_materials_times"][k] for k in ("dry sand", "sugar", "rice")]
     b = open(os.path.join(d, "drill_bite", "BITE_TEST.md"), encoding="utf-8").read()
-    assert [f"{x} to {y} of 3" for x, y in A.SMALL["bite"].values()] == re.findall(r"\| (\d to \d of 3) \|", b)
+    on_sheet = re.findall(r"\| (\d to \d of 3) \|", b)
+    assert b.index("| **Ordinary ground**") < b.index("| **Bed,**") and len(on_sheet) == 8          # the sheet starts with ordinary ground, the list in analyse.py with the bed
+    assert [f"{x} to {y} of 3" for x, y in A.SMALL["bite"].values()] == on_sheet[4:] + on_sheet[:4]
 
 
 def test_committed_made_up_files_are_marked_and_fresh(made):

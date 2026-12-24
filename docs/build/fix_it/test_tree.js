@@ -33,6 +33,9 @@ for (const r of new Set(Object.values(N).map(n => n.risk).filter(Boolean))) {
   for (const i of ['ld_shoot', 'ld_hand', 'ld_cut', 'ld_bar', 'ld_hang']) ok(N[i] && !seen.has(i), `${i}: a way to the shot without looking at the rope`);
   ok(N.ld_line.no == 'ld_hang' && N.ld_line.dk == 'ask_s' && N.ld_hang.yes == 'ld_cut' && N.ld_hang.no == 'ask_s' && N.ld_hang.dk == 'ask_s', 'hard must lead to the cut only with the dart in it, not sure to asking');
   const cut = N.ld_cut.do, bar = cut.findIndex(x => /leans on the bar\? Never pull it, never cut/.test(x)), snip = cut.findIndex(x => /between drum and rail/.test(x)); ok(bar >= 0 && snip > bar, 'ld_cut: the rule for the red bar must stand before the cut') }
+// the brake: the 10 minute test only after the pull test, and nobody is told to let go of the crank
+ok(N.lb1.yes == 'lbp' && N.lbp.yes == 'lbp1' && ['no', 'dk'].every(a => N.lbp[a] != 'lbp1') && /5 kg.*10 kg.*15 kg/.test(N.lbp.look.join(' ')), 'the pull test must come before the 10 minute test');
+for (const [i, n] of Object.entries(N)) ok(!/(^|[(:.] ?)let go of the crank/i.test((n.do || []).join(' ')), `${i}: tells somebody to let go of the crank`);
 for (const x of T.faults) ok(N[x.go], 'fault without a page: ' + x.t); ok(new Set(T.faults.map(x => x.t)).size >= 40, 'fewer than 40 faults');
 ok(fs.statSync(f).size < 8e6, 'over 8 MB'); const bare = H.replace(/id="(tree|pics)">[\s\S]*?<\/script>/g, ''); ok(!/<(link|iframe|img[^>]+src="http|script[^>]+src)/i.test(bare) && !/(src|href)=["']?(https?:)?\/\//i.test(H), 'outside link'); ok(!/fetch\(|XMLHttp|import\(/.test(bare), 'loads something');
 stop();

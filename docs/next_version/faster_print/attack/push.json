@@ -166,5 +166,61 @@
    "high": 144,
    "moves_mm": 0.04
   }
+ },
+ "table_plate_common_PLA.3mf": {
+  "scoop": {
+   "high": 71,
+   "moves_mm": 0.89
+  },
+  "small_scoop": {
+   "high": 51,
+   "moves_mm": 1.06
+  },
+  "flat_scoop": {
+   "high": 67,
+   "moves_mm": 0.58
+  },
+  "plough": {
+   "high": 80,
+   "moves_mm": 4.66
+  }
+ },
+ "TABLE_TEST_plate_PLA.3mf": {
+  "screw": {
+   "high": 59,
+   "moves_mm": 1.91
+  }
+ },
+ "DRILL_GUIDE_PLA.3mf": {
+  "stand": {
+   "high": 84,
+   "moves_mm": 0.01
+  },
+  "rod": {
+   "high": 102,
+   "moves_mm": 0.13
+  }
+ },
+ "winch_rescue_PLA.3mf": {
+  "rescue_crank": {
+   "high": 50,
+   "moves_mm": 0.01
+  }
+ },
+ "DROP_TEST_plate_PLA.3mf": {
+  "body": {
+   "high": 90,
+   "moves_mm": 0.01
+  }
+ },
+ "WEEKEND_TEST_all_parts_PLA.3mf": {
+  "handle": {
+   "high": 54,
+   "moves_mm": 0.0
+  },
+  "plough": {
+   "high": 110,
+   "moves_mm": 0.03
+  }
  }
 }

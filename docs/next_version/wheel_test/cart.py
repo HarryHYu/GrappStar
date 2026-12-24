@@ -60,6 +60,7 @@ if __name__ == '__main__':
     if 'slice' in sys.argv:
         R = os.path.abspath(H+'/../../..'); sys.path.insert(0, R+'/base'); from tools import ready_to_print as T
         old = T.part_settings; T.part_settings = lambda job, n: dict(old(job, n), **({} if n.startswith('cart_') else {'sparse_infill_density': '100%', 'sparse_infill_pattern': 'zig-zag'}))      # scoops as strong as in their own file, only the cart is light
+        sys.path.insert(0, H+'/../table_test'); from pieces import prop; P = [(n, prop(m) if n == 'plough' else m) for n, m in P]; print('nearest boxes with the post at the plough', near(P))
         with tempfile.TemporaryDirectory(dir=R) as d:
             f = d+'/table_plate_common_PLA.3mf'; T.write(f, [(n, m.vertices, m.faces) for n, m in P], None)
             with zipfile.ZipFile(f, 'a') as z: z.writestr('Metadata/model_settings.config', '<config>'+''.join(f'<object id="{2*i+2}"><metadata key="name" value="{n}"/></object>' for i, (n, _) in enumerate(P))+'</config>')

@@ -1,0 +1,11 @@
+share of the hold left, line e above the ground: their formula / full sum settled soil (c 6, 30 deg) / dug bed (c 2, 28) / dry sand
+  100 mm deep, ring at the ground, 5 mm   0.93 / 0.94 / 0.94 / 0.94
+  100 mm deep, neck of the screw          0.92 / 0.93 / 0.93 / 0.93
+   80 mm deep, ring at the ground, 5 mm   0.92 / 0.92 / 0.92 / 0.93
+   80 mm deep, neck of the screw          0.67 / 0.69 / 0.69 / 0.71
+   60 mm deep, ring at the ground, 5 mm   0.89 / 0.90 / 0.90 / 0.91
+   60 mm deep, neck of the screw          0.46 / 0.48 / 0.48 / 0.51
+   40 mm deep, ring at the ground, 5 mm   0.85 / 0.86 / 0.86 / 0.87
+   40 mm deep, neck of the screw          0.28 / 0.30 / 0.30 / 0.32
+Christensen, 250 deep, 225 against 50 mm up: measured 0.67, their formula 0.54, full sum 0.59
+            500 deep, 225 against 50 mm up: measured 0.74, their formula 0.68, full sum 0.72

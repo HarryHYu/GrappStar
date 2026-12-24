@@ -35,6 +35,24 @@ python3 ~/GrappStar/jetson_smart/start.py demo
 
 `q` ends it. Ctrl+C works too.
 
+**6. And the motors?** The same show, with what the program would tell them (pretended). Push the camera, then shake it on the spot: it says **MOTORS OFF**. Then pull the camera slowly back.
+
+```bash
+python3 ~/GrappStar/jetson_smart/start.py rescue
+```
+
+**7. Is the ground firm enough?** A sheet of paper with a pattern (newspaper) and two lines 15 cm apart. It counts down, then push the camera from line to line in 4 s: **FIRM**. Next time push it only half as far: **SET ANCHOR**.
+
+```bash
+python3 ~/GrappStar/jetson_smart/start.py probe
+```
+
+**8. A person with one button.** When would *you* set a screw? The test with a film of the garden is in `PRESS_TEST.md`.
+
+```bash
+python3 ~/GrappStar/jetson_smart/start.py watch
+```
+
 **If something is wrong,** the program says so in one sentence and what to do. Special cases:
 
 The webcam has another number (try 0, 1, 2):

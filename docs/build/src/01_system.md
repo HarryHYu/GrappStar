@@ -30,15 +30,15 @@ turns upright and drills itself in while the base winds very gently; `tow` winds
 
 @ballistics
 
-With fewer springs: about 3.5 m with two and 1.7 m with one.
+With fewer springs: about 3.5 m with two and 1.7 m with one. On the floor it flies a little less: all distances stand in one table in section 12.
 
 ## Order of work
 
-`docs/build/START_HERE.pdf` is the same thing on two pages, with the files to print first.
+`docs/build/START_HERE.pdf` is the shorter version of this list: what to print now, what must wait. When the two differ, it is right. Dart and base do not wait for each other before step 9.
 
 0. Get the files onto the Mac (Terminal; if macOS asks to install the command line developer tools for `git`, say Install and run the command again):
    `cd ~ && GIT_LFS_SKIP_SMUDGE=1 git clone -b dart-v1 https://github.com/HarryHYu/GrappStar.git` (skips the 145 MB photo PDF). `git pull` updates it.
-1. The two fit tests (the dart's and the base's stage 1) and the measuring card (base stage 0). Send the answers and the photos.
+1. The measuring card (base stage 0) and the base's fit test (stage 1). The dart's fit test only if parts of the plastic dart did not fit. Send the answers and the photos.
 2. Flash both boards on USB, no battery (section 8).
 3. Dart: print, wire and build it by its run sheet (sections 6 and 7), then its bench test (section 11).
 4. Base stages 2 and 3 on the table: the motor with its test arm, then the winch turned by hand (section 5).
@@ -47,5 +47,3 @@ With fewer springs: about 3.5 m with two and 1.7 m with one.
 7. Base stage 5: everything together, with the motor and the electronics (sections 5, 7 and 11).
 8. Jetson on its own wall supply, then on the rover (section 9).
 9. First shots with the real dart, pulls, and the whole mission (section 12).
-
-Dart and base do not wait for each other before step 9.

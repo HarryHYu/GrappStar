@@ -19,6 +19,6 @@ if __name__ == "__main__":
     print("  " + ", ".join(f"{d:+d} mm: {3 * (98 - d) / 47:.1f}" for d in (-40, -20, 0, 20, 40)))
     print(f"  a loose bag or bottle starts to slide on a slope of {math.degrees(math.atan(.3)):.0f} degrees or when the cart jumps forward with 0.3 g")
     print("\nDUG IN TO THE AXLES: the sand stands 47.5 mm above the wheels' foot; the winch's line leaves the cart at 47 mm, the cord's eye is at 50, the deck's top at 60")
-    print("  so the winch's line would run IN the sand's surface, and the short crank would dip 20 mm into it (../rescue_day). With the winch: sink the cart 25 mm only")
+    print("  so the winch's line would run IN the sand's surface, and the short crank would dip 20 mm into it (../winch_rescue). With the winch: sink the cart 25 mm only")
     print("\nPLAY a side, mm: axle in the deck 0.30 (was 0.15), wheel on its axle 0.35, locking pin 0.35. Left when the printer is off by 0.2 / 0.3: 0.10 / 0, 0.15 / 0.05, 0.15 / 0.05")
     print(f"\nFALL from a table, 75 cm: empty cart {.311 * G * .75:.1f} J, with 3 kg {3 * G * .75:.0f} J. A rim breaks at about 126 N on one spot: a wheel is lost, also empty, on stone")

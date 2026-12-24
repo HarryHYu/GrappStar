@@ -1,0 +1,3 @@
+250 N, 4 to 5 ms: body   | pressed area mm2 | largest pull MPa (80 allowed in the layers) | across the layers MPa (20 allowed) | wall moves mm
+round 11, hard seat     |    113           |   3.6 |   2.3 | 0.012 
+round 10, pocket floor  |     74           |  19.6 |  15.3 | 0.094 

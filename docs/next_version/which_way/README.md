@@ -1,10 +1,16 @@
 # One machine worth building, or none?
 
+**For a 3 kg rover most likely none: 58 of 100 imagined places. A scoop comes next with 32, but if it holds 30 % less than we think only 17 of them are left. The small screw has 10.** Nothing has been tested.
+
 The page: [WHICH_WAY.pdf](WHICH_WAY.pdf), one A4.
 
 ![Which way](which_way.png)
 
 **Nothing has been tested. The shares are our guesses pushed through a sum, no chances measured in the world.** They are good for one thing: to see which test is worth doing first.
+
+**A stranger with a small rover?** One page, seven questions: [DECIDE.pdf](DECIDE.pdf), sources in [DECIDE.md](DECIDE.md).
+
+**Before any machine, look at the wheels.** On paper, a wheel 15 cm high and 5 cm wide with ribs makes the anchor nearly unnecessary in sand: a rover of 2 to 5 kg would need help in at most about 1 of 100 crossings, dry or damp. With a wheel of 9.5 x 5 cm and low ribs it is 6 of 100 for 3 kg in dry sand, with the narrow smooth wheel of our printed cart 89. The rule behind it fits ten wheels that two laboratories measured in dry sand, within 0.03 of the weight. **Its limits:** nothing was built or tried by us; how steep and soft a crossing is, was guessed; damp sand is represented by a sticky moon soil; for a loose garden bed nobody we found has measured anything, and there the sum still says 1 to 20 of 100; the narrow printed wheels lie outside all measured ones, so their number is stretched. Hidden holes, crust, mud, wet grass and dead motors are not in it: there an anchor or a person is still needed. ([WHICH_WHEEL.md](../../../jetson_smart/WHICH_WHEEL.md), by the smart rover team.) These crossings and the "imagined places" below are different things: do not add or compare them.
 
 **What is different from the sheet you have:** there "set a screw first" won with 41 of 100. Now it gets 10, the scoop is in front of it, and "no machine" is in front of both.
 
@@ -72,6 +78,8 @@ The pull includes 0.45 kg of machine on top. The small winch gives 21 N, the lig
 **Hole first?** The newest table of the machine team says: a 6 mm hole knocked in before, and the screw goes nearly all the way in. [I attacked it](../set_before/hold_checked/hole_attack.txt). In settled soil it survives: even if knocking takes away half of the soil's stickiness and the top centimetre carries nothing, 73 of 100 hold 2.5 kg (94 without the damage). In a dug bed it does not: 20 of 100. Stones are not in it. **And a small rover cannot knock a hole:** it takes a hammer, so a person sets this screw. The last three tries of the first hour show if it is true.
 
 **What do the wheels do while the winch pulls?** That moves the answer most. The test, with the numbers written down before: [WHEELS_WHILE_PULLING.md](WHEELS_WHILE_PULLING.md). **For which job is the dart the best answer of all?** For pulling: none that we found. [WHERE_THE_DART.md](WHERE_THE_DART.md).
+
+**Is the scoop really that good?** Checked by a blind second sum: [scoop_checked](../scoop_checked/README.md). When it digs in, 30 N is fair, perhaps low. Whether it digs in hangs on a front edge filed to 0.3 mm. With 30 % less hold only 17 of the 32 are left. **What the test on morning 2 means:** A yes counts for this scoop laid out by hand. For the lighter one (104 g) that would be thrown it is a good sign, not a proof: right in 83 to 96 of 100 by three sums, and throwing and landing are not in them.
 
 **The whole sum in words:** [RULES.md](RULES.md). A second program, written blind from it, gives the same shares within 1.
 

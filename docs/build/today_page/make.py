@@ -32,9 +32,12 @@ def shrink(im, size, q=66):
 def pic(f, size=520):
     d = open(f"{R}/{f}", "rb").read(); used[f] = hashlib.sha256(d).hexdigest()[:16]
     if f.endswith(".svg"):
-        with tempfile.TemporaryDirectory() as t:
+        c = f"{H}/svg_{os.path.basename(f)[:-4]}_{used[f][:8]}.png"          # drawn once by the browser and kept: GitHub's quick test has no browser. Another drawing has another name
+        if not os.path.exists(c):
             js = "const{chromium}=require('playwright');(async()=>{const b=await chromium.launch(),p=await b.newPage({viewport:{width:900,height:700}});await p.goto('file://'+process.argv[1]);await p.screenshot({path:process.argv[2]});await b.close()})()"
-            subprocess.run(["node", "-e", js, f"{R}/{f}", t + "/p.png"], check=True); return shrink(Image.open(t + "/p.png"), size)
+            for o in glob.glob(f"{H}/svg_{os.path.basename(f)[:-4]}_*.png"): os.remove(o)
+            subprocess.run(["node", "-e", js, f"{R}/{f}", c], check=True)
+        return shrink(Image.open(c), size)
     return shrink(Image.open(io.BytesIO(d)), size)
 
 def sheet(k):

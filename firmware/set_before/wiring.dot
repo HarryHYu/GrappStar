@@ -1,0 +1,42 @@
+// Wires of the screw motor. The table is in WIRING.md, test/check_wires.py compares the two and the pins of the program. dot -Tpng -Gdpi=150
+graph set_before {
+  graph [rankdir=LR, splines=true, nodesep=0.3, ranksep=0.75, bgcolor="white", pad=0.1];
+  node  [shape=plaintext, fontname="Liberation Sans", fontsize=14, fontcolor="black"];
+  edge  [fontname="Liberation Sans Bold", fontsize=14, fontcolor="black", penwidth=3.2];
+  conv [label=<<table border="1" cellborder="1" cellspacing="0" cellpadding="4">
+    <tr><td bgcolor="#eeeeee"><b>Converter, 8.0 V</b><br/>MP1584, from evening C<br/>IN: 3S battery, 10 A fuse</td></tr>
+    <tr><td port="p">OUT+ (end E)</td></tr><tr><td port="m">OUT- (end F)</td></tr></table>>];
+  xiao [label=<<table border="1" cellborder="1" cellspacing="0" cellpadding="4">
+    <tr><td bgcolor="#eeeeee"><b>XIAO ESP32S3</b><br/>power only from USB</td></tr>
+    <tr><td port="d8">D8</td></tr><tr><td port="d9">D9</td></tr><tr><td port="d0">D0</td></tr><tr><td port="d1">D1</td></tr><tr><td port="gnd">GND</td></tr>
+    <tr><td>5V, 3V3: EMPTY</td></tr></table>>];
+  drv [label=<<table border="1" cellborder="1" cellspacing="0" cellpadding="4">
+    <tr><td bgcolor="#eeeeee" colspan="2"><b>DRV8833</b>, the spare one</td></tr>
+    <tr><td port="vin">VIN</td><td port="ao1">AOUT1</td></tr>
+    <tr><td port="gnd">GND</td><td port="ao2">AOUT2</td></tr>
+    <tr><td port="ai1">AIN1</td><td port="sen">AISEN</td></tr>
+    <tr><td port="ai2">AIN2</td><td port="gnd2">GND, 2nd pad</td></tr>
+    <tr><td colspan="2">SLP, FLT, VMM, B side: empty</td></tr></table>>];
+  mot [label=<<table border="1" cellborder="1" cellspacing="0" cellpadding="4">
+    <tr><td bgcolor="#eeeeee"><b>Drill motor</b>, spare</td></tr><tr><td port="a">tab 1</td></tr><tr><td port="b">tab 2</td></tr></table>>];
+  coil [label=<<table border="1" cellborder="1" cellspacing="0" cellpadding="4">
+    <tr><td bgcolor="#eeeeee"><b>Long thin wire</b><br/>3.76 m = 0.8 ohm</td></tr><tr><td port="a">start</td></tr><tr><td port="b">end</td></tr></table>>];
+  res [label=<<table border="1" cellborder="1" cellspacing="0" cellpadding="4"><tr><td port="a"><b>10 k</b></td></tr></table>>];
+  con [label=<<table border="1" cellborder="1" cellspacing="0" cellpadding="4">
+    <tr><td bgcolor="#eeeeee"><b>Turn contact</b></td></tr><tr><td port="a">spring wire 1</td></tr><tr><td port="b">spring wire 2</td></tr></table>>];
+  {rank=same; conv; xiao;}
+  {rank=same; mot; coil; con;}
+  conv:p -- drv:vin [color="#d0312d", label=" 1 red "];
+  conv:m -- drv:gnd [color="#222222", label=" 2 black "];
+  xiao:d8 -- drv:ai1 [color="#8a3fd1", label=" 3 purple "];
+  xiao:d9 -- drv:ai2 [color="#888888", label=" 4 grey "];
+  xiao:gnd -- drv:gnd [color="#222222", label=" 5 black "];
+  drv:ao1 -- mot:a [color="#d0312d", label=" 6 red "];
+  drv:ao2 -- mot:b [color="#222222", label=" 7 black "];
+  drv:sen -- coil:a [color="#1e9e48", label=" 8 green "];
+  drv:gnd2 -- coil:b [color="#1e9e48", label=" 8 green "];
+  xiao:d0 -- res:a [color="#1f5fd0", label=" 9 blue "];
+  res:a -- coil:a [color="#1f5fd0", label=" 9 blue "];
+  xiao:d1 -- con:a [color="#d4b106", label=" 10 yellow "];
+  xiao:gnd -- con:b [color="#222222", label=" 11 black "];
+}

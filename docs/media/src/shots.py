@@ -10,7 +10,7 @@ from mission import DATA
 NEAR = 1105.0                                                   # mm: the launcher stands this much nearer than in the mission data (range 4.83 m with the newest springs, base/out/d51/physics)
 GZ = -173.0                                                     # the ground in the base's frame (mm)
 SHOTS = {}
-EV = dict(hero=0.9, hero_tall=0.9, drills=0.9, launcher=0.5, launcher_tall=0.5, launcher_motor=0.5, winch=0.5, flight=0.6, dart_exploded=0.05, dart_cut=0.35, dart_cutout=0.2, launcher_cutout=0.1, rover_hero=0.6, rover_shot=0.6, cart_sand=0.0, cart_sand_tall=0.0, one_hole=0.55, drill_macro=0.8, launcher_night=0.3, sticks=0.8, sticks_tall=0.8, table_test=0.0, table_test_tall=0.0)      # exposure in stops
+EV = dict(hero=0.9, hero_tall=0.9, drills=0.9, launcher=0.5, launcher_tall=0.5, launcher_motor=0.5, winch=0.5, flight=0.6, dart_exploded=0.05, dart_cut=0.35, dart_cutout=0.2, launcher_cutout=0.1, rover_hero=0.6, rover_shot=0.6, cart_sand=0.0, cart_sand_tall=0.0, scoop_salt=0.0, scoop_salt_tall=0.0, one_hole=0.55, drill_macro=0.8, launcher_night=0.3, sticks=0.8, sticks_tall=0.8, table_test=0.0, table_test_tall=0.0)      # exposure in stops
 OPT = {}
 
 
@@ -789,6 +789,104 @@ def one_hole():
     parts = [lathe("pencil", [0, 0.6, 128], [3.6, 4.0, 4.0], paint, np.zeros(3), seg=6), lathe("sharpened", [127.0, 129.0, 141.5], [3.45, 3.5, 1.15], wood, np.zeros(3), seg=60, wob=lambda xs, a, rr: rr + 0.12 * np.sin(6 * a) * (xs < 130)), lathe("point", [141.4, 146.6], [1.16, 0.18], lead, np.zeros(3), seg=40)]
     for q in parts: q.location = (o("px", -0.044), o("py", -0.036), float(f.z(0.02, -0.031)) + 0.0047); q.rotation_euler = (0, 0, math.radians(o("pa", 8.0)))
     E.sun_sky(o("az", 232.0), o("el", 24.0), o("sun", 4.4), o("sky", 1.0)); E.camera(o("cam", (-0.012, -0.44, 0.335)), o("tgt", (-0.012, 0.0, 0.022)), o("lens", 80.0), o("f", 10.0), focus=o("focus", (0.0, -0.008, 0.012)))
+
+
+# ------------------------------------------------------------------------------------------------ the small sharp scoop in a round tin of salt on the kitchen table
+SCOOP_M = np.array([[-0.241922, 0.0, 0.970296, 29.033503], [0.0, -1.0, 0.0, 128.0], [0.970296, 0.0, 0.241922, -115.516968], [0, 0, 0, 1]])      # the print file -> the scoop's own frame (nose +x, eye at 63.5, 0, 31.1)
+
+
+def beech(name, a="#b98a55", b="#d8ad78", c="#e8c596"):
+    n = N(name); p = n.mm(); q = n.sep(p); w = n.comb(n.mul(q[0], 0.035), n.add(q[1], n.mul(n.noise(p, 0.02, 3.0, 0.6), 22.0)), q[2]); g = n.noise(w, 0.3, 4.0, 0.62)
+    col = n.ramp(g, [(0.36, srgb(a)), (0.52, srgb(b)), (0.66, srgb(c))]); return n.finish(n.bsdf(base=col, rough=0.52, spec=0.35, normal=n.bump(n.noise(p, 1.6, 3.0, 0.7), 0.00012, 0.7, n.bevel(0.0012))))
+
+
+def table_salt(name, grain=False):
+    """white, a little light goes into it; single grains catch the sun"""
+    n = N(name); p = n.mm(); f = n.noise(p, 1.4, 3.0, 0.7); base = n.mix(f, srgb("#f4f3ef"), srgb("#fdfcf9"))
+    rough = n.add(0.015, n.mul(n.math("POWER", n.rnd(), 0.35), 0.55)) if grain else 0.5
+    return n.finish(n.bsdf(base=base, rough=rough, spec=0.8, coat=0.6 if grain else 0.0, coat_rough=0.03, sss=0.25, emit=(1.0, 0.98, 0.95, 1), emit_s=0.015, normal=None if grain else n.bump(n.noise(p, 2.2, 2.0, 0.6), 0.0005, 1.0)))
+
+
+def flat_spoon(at, ang, mat):
+    """a flat wooden spatula lying on the table (mm)"""
+    half = [(-128, 0), (-126, 6.5), (-118, 9), (-60, 7.5), (-5, 8.5), (12, 15), (30, 27), (52, 30), (88, 29), (96, 24), (98, 12), (98, 0)]
+    pts = half + [(x, -y) for x, y in half[::-1][1:-1]]; pts = D.smooth_path(np.array([[x, y, 0] for x, y in pts + pts[:1]], float), 5)[:-1, :2]
+    c, s_ = math.cos(math.radians(ang)), math.sin(math.radians(ang)); P = pts @ np.array([[c, s_], [-s_, c]]); mid = P.mean(0)
+    R_ = lambda k, z: np.c_[mid + (P - mid) * k + at, np.full(len(P), z)]
+    return loft("wood_spoon", [R_(0.975, 0.2), R_(1.0, 1.4), R_(1.0, 4.4), R_(0.975, 5.6)], mat, cap0=True, cap1=True, smooth=40)
+
+
+@shot
+def scoop_salt():
+    """the small sharp scoop half dug into salt in a round tin; its thin cord goes over the rim to a paper cup of coins"""
+    mm = D.MM; rng = np.random.default_rng(int(o("seed", 5))); R0, RIM, SALT = 90.0, 72.0, 60.0; XE = 93.6
+    # the table ends just beyond the tin, the room behind it
+    b = D.Build(); b.box((-900, -620, -28), (XE, 520, 0), wood_mat(), 2.0, 3); b.make("table", "ENV")
+    b = D.Build(); b.box((-3000, -2500, -760), (2500, 2500, -740), G.plain("floor_k", "#5a4636", 0.6), 0.0); b.box((-3000, 1000, -760), (2500, 1040, 1700), G.plain("wall_k", "#d6c6aa", 0.85, 0.2), 0.0)                  # no wall on the sun's side: it would shut the sun out
+    for y in (-520, 440): b.box((-60, y - 25, -740), (-10, y + 25, -28), G.plain("leg_k", "#6e4526", 0.45), 4.0)
+    b.make("room", "ENV")
+    # the tin: pressed bright metal, a rolled rim, a few faint ribs
+    tin = G.metal("cantin", (0.66, 0.66, 0.67, 1), 0.3, 0.7, (0, 0, 1), dirt=False); C = lambda r, z: circle((0, 0), r, z, 180)
+    wall = [C(R0 - 8, 1.4), C(R0 - 1.6, 2.2), C(R0, 5)] + [C(R0 + d, z) for z, d in ((17, 0), (19, -0.7), (21, 0), (27, 0), (29, -0.7), (31, 0), (RIM - 2.5, 0))] + [C(R0 - 0.7, RIM - 2.5), C(R0 - 0.7, 4), C(R0 - 3, 2.6), C(R0 - 9, 2.0)]
+    loft("tin", wall, tin, cap0=True, cap1=True, smooth=60)
+    loft("tin_rim", [C(R0 + 0.3 + 2.0 * math.cos(a), RIM - 1.6 + 2.2 * math.sin(a)) for a in np.linspace(0, 2 * math.pi, 16, endpoint=False)], tin, loop=True, smooth=80)
+    # the scoop: nose down, half under
+    a = np.fromfile(os.path.join(D.REPO, "docs/next_version/scoop_edge/small_scoop_sharp.stl"), dtype=np.dtype([("n", "<f4", 3), ("v", "<f4", (3, 3)), ("a", "<u2")]), offset=84); v, i = np.unique(a["v"].reshape(-1, 3).round(4), axis=0, return_inverse=True)
+    X = T((o("sx", -16.0), 0.0, o("sz", 56.0))) @ Rot((0, 0, 1), o("yaw", -7.0)) @ Rot((0, 1, 0), o("pitch", 15.0)) @ T((-30.0, 0, 0))
+    L = v.astype(float) @ SCOOP_M[:3, :3].T + SCOOP_M[:3, 3]; V = L @ X[:3, :3].T + X[:3, 3]
+    q = D.obj("scoop", D.mesh("scoop", V * mm, i.reshape(-1, 3), G.pla("scoop", "#ff6a13", 0.38), smooth=30), "ENV"); q["print_up"] = [float(x) for x in X[:3, :3] @ SCOOP_M[:3, :3] @ [0.0, 0, 1]]
+    eye = (X @ [63.5, 0.0, 31.1, 1.0])[:3]; yaw = math.radians(o("yaw", -7.0)); u_ = np.array([math.cos(yaw), math.sin(yaw)])
+    # salt: smoothed with the spoon, then the scoop dragged a little way through it
+    f = E.Field(4); wave = E.fft_noise(1024, 1024, 0.0005, 2.4, 0.008, 0.08, 19); fine = E.fft_noise(1024, 1024, 0.0005, 1.4, 0.0012, 0.006, 20)
+    sc = np.array([o("sx", -16.0), 0.0])
+    def zs(x, y):
+        u = (x - sc[0]) * u_[0] + (y - sc[1]) * u_[1]; w = -(x - sc[0]) * u_[1] + (y - sc[1]) * u_[0]; lump = f._s(fine, x * mm, y * mm, 0.0005)
+        stroke = 0.35 * np.sin((x * 0.42 + y * 0.91) / 3.1 + 2.0 * f._s(wave, x * mm * 0.5, y * mm * 0.5, 0.0005)) * np.clip(np.sin((x * 0.91 - y * 0.42) / 27.0) * 2, 0, 1)
+        z = SALT + 0.8 * f._s(wave, x * mm, y * mm, 0.0005) + 0.22 * lump + stroke
+        behind = np.clip((-u - 12) / 8, 0, 1) * np.clip((u + 66) / 18, 0, 1)                                  # the furrow where it came from, with a low ridge on both sides
+        z += behind * (-4.6 * np.exp(-(w / 17.0) ** 4) + 2.6 * np.exp(-((np.abs(w) - 24) / 5.0) ** 2)) * (1 + 0.18 * lump)
+        z += 5.5 * np.exp(-((u - 17) / 9.0) ** 2 - (w / 17.0) ** 2) * (1 + 0.2 * lump) + 2.0 * np.exp(-((u + 2) / 16.0) ** 2 - ((np.abs(w) - 23) / 5.0) ** 2)      # pushed up before the nose and along the sides
+        return z + 1.2 * np.clip((np.hypot(x, y) - (R0 - 10)) / 9, 0, 1)
+    nr, na = 260, 720; rr_ = (R0 - 0.9) * np.linspace(0, 1, nr)[1:, None]; aa = np.linspace(0, 2 * math.pi, na, endpoint=False)[None]; gx, gy = rr_ * np.cos(aa), rr_ * np.sin(aa); V2 = np.r_[[[0, 0, float(zs(np.float64(0), np.float64(0)))]], np.c_[gx.ravel(), gy.ravel(), zs(gx, gy).ravel()]]
+    n0 = np.arange(na); F = [[0, 1 + k, 1 + (k + 1) % na] for k in n0]; i_ = np.arange(nr - 2)[:, None] * na + 1; F += np.stack([i_ + n0, i_ + na + n0, i_ + na + (n0 + 1) % na, i_ + (n0 + 1) % na], -1).reshape(-1, 4).tolist()
+    D.obj("salt", D.mesh("salt", V2 * mm, F, table_salt("salt_w"), smooth=60), "ENV")
+    gm = table_salt("salt_wg", True)
+    k = 120000; th, rad = rng.uniform(0, 6.283, k), (R0 - 1.2) * np.sqrt(rng.random(k)); px, py = rad * np.cos(th), rad * np.sin(th); grains("in_tin", np.c_[px, py, zs(px, py) + 0.15], gm, size=(0.45, 0.9), seed=2)
+    k = 4200; px, py = rng.normal(sc[0] + 6, 24, k), rng.normal(0, 22, k); ok = np.hypot(px, py) < R0 - 3; px, py = px[ok], py[ok]; grains("crystals", np.c_[px, py, zs(px, py) + 0.35], gm, size=(0.8, 1.5), seed=6)
+    top = L[:, 2] < 0.3; B_ = L[top]; k = 420; u = rng.uniform(8, 36, k); w = rng.uniform(-1, 1, k) * 20 * (1 - u / 44); P3 = np.c_[u, w, np.full(k, 0.35)] @ X[:3, :3].T + X[:3, 3]; grains("on_blade", P3, gm, size=(0.3, 0.7), seed=8)
+    rimk = 260; th = rng.uniform(0, 6.283, rimk); grains("on_table", np.c_[np.r_[rng.normal(-55, 20, rimk)], np.r_[rng.normal(-118, 12, rimk)], np.full(rimk, 0.25)], gm, size=(0.3, 0.7), seed=9)
+    # the cord: from the eye over the rim and down to the cup
+    th_ = G.plain("thread", "#2b5fb0", 0.55, 0.35, bev=0.0)
+    end = np.array([XE + 1.2, eye[1] * 0.2 + (eye[1] + (R0 - eye[0]) * u_[1] / u_[0]) * 0.8]); over = [(R0 + 0.3 - 0.8, end[1], RIM + 1.2), (R0 + 0.8, end[1], RIM + 1.5), (R0 + 2.4, end[1], RIM + 0.2), (XE + 1.0, end[1], RIM - 6)]
+    apex = np.array([XE + 1.2, end[1], -22.0]); cord("cord", np.array([eye, *over, apex]), 0.62, th_)
+    b = D.Build(); b.ball(eye, 1.25, th_); b.ball(apex, 1.3, th_); b.make("knots", "ENV")
+    cc = np.array([apex[0], apex[1]]); top_, bot, rt, rb = -56.0, -142.0, 36.0, 25.0; paper = G.plain("paper", "#ece5d6", 0.78, 0.25, tex=1.0); rz = lambda z: rb + (rt - rb) * (z - bot) / (top_ - bot)
+    loft("cup", [circle(cc, rz(z) + dr, z) for z, dr in ((bot + 2, -2.5), (bot + 3, -0.7), (top_, -0.7), (top_, 0.0), (bot, 0.0), (bot, -2.5))], paper, cap0=True, smooth=40)
+    loft("lip", [circle(cc, rt + 0.2 + 1.5 * math.cos(a_), top_ + 1.5 * math.sin(a_)) for a_ in np.linspace(0, 2 * math.pi, 10, endpoint=False)], paper, loop=True, smooth=80)
+    for s_ in (-1, 1): hole = np.array([cc[0], cc[1] + s_ * (rz(top_ - 7) + 0.5), top_ - 7]); cord("bail", np.array([apex, hole, hole - [0, s_ * 2.8, 1.6]]), 0.55, th_)
+    coins = [M("brass"), M("zinc"), G.metal("copper", (0.72, 0.40, 0.24, 1), 0.34, 0.6, (0, 0, 0), scale=0.4)]
+    for k_ in range(150):
+        z = top_ - 48 + 40 * (k_ / 149) ** 1.0; rad = rng.random() ** 0.5 * (rz(z) - 13.0); a_ = rng.uniform(0, 6.283); r_ = rng.uniform(8.5, 12.0); nrm = np.array([rng.normal(0, 0.28), rng.normal(0, 0.28), 1.0]); nrm /= np.linalg.norm(nrm); c_ = np.array([cc[0] + rad * math.cos(a_), cc[1] + rad * math.sin(a_), z])
+        b = D.Build(); b.cyl(c_, c_ + nrm * 1.8, r_, coins[rng.integers(0, 3)], seg=40); b.make("coin", "ENV")
+    # the spatula beside the tin
+    flat_spoon(np.array(o("spoon", (-52.0, -128.0))), o("spa", 9.0), beech("beech"))
+    # light: the morning sun through a window with a cross bar, warm; the room fills the shadows
+    az, el = math.radians(o("az", 196.0)), math.radians(o("el", 29.0)); d_ = np.array([math.cos(az) * math.cos(el), math.sin(az) * math.cos(el), math.sin(el)]); sx_ = np.array([-math.sin(az), math.cos(az), 0]); sy_ = np.cross(d_, sx_); c_ = d_ * 1500 + [0, 0, 30]
+    blk = G.plain("blind", (0.0, 0.0, 0.0, 1), 1.0, 0.0)
+    def bar(u0, u1, v0, v1):
+        P = [c_ + sx_ * u + sy_ * v for u, v in ((u0, v0), (u1, v0), (u1, v1), (u0, v1))]; q = D.obj("winbar", D.mesh("winbar", np.array(P) * mm, [[0, 1, 2, 3]], blk, smooth=0), "ENV"); q.visible_camera = False; q.visible_glossy = False; q.visible_diffuse = False
+    for r_ in ((-900, -230, -600, 600), (250, 900, -600, 600), (-230, 250, 215, 600), (-230, 250, -600, -250), (108, 134, -250, 215), (-230, 250, 96, 120)): bar(*r_)                          # the two inner bars throw their shadows across the table, clear of the salt
+    E.world((0.42, 0.40, 0.37), o("sky", 0.8))
+    sun = bpy.data.lights.new("sun", "SUN"); sun.energy = o("sun", 4.2); sun.angle = math.radians(1.2); sun.color = (1.0, 0.84, 0.64); so = bpy.data.objects.new("sun", sun); bpy.context.scene.collection.objects.link(so); so.rotation_mode = "QUATERNION"; so.rotation_quaternion = (-Vector(d_)).to_track_quat("-Z", "Y")
+    E.area("pane", (-0.75, 0.25, 0.42), (0.0, 0.0, 0.03), (0.45, 0.55), o("key", 1.4), (0.90, 0.94, 1.0)); E.area("fill", (0.55, -0.55, 0.30), (0.0, 0.0, 0.0), 0.6, o("fill", 0.8), (1.0, 0.92, 0.82))
+    E.camera(o("cam", (0.335, -0.50, 0.415)), o("tgt", (0.022, -0.012, -0.010)), o("lens", 54.0), o("f", 6.3), focus=o("focus", (-0.005, -0.012, 0.064)))
+
+
+@shot
+def scoop_salt_tall():
+    """the same upright, for a phone: from further along the cord, the tin above, the cup below, the spoon in front"""
+    for k, v in (("cam", "0.46,-0.36,0.43"), ("tgt", "0.035,-0.012,-0.008"), ("lens", "58"), ("spoon", "4,-136"), ("spa", "38")): OPT.setdefault(k, v)
+    scoop_salt()
 
 
 def main():

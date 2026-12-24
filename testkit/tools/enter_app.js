@@ -109,7 +109,7 @@ window.addEventListener("pagehide", keepHalf);
 /* a wet finger taps twice: the second tap must not press what the next screen shows at the same place. Test programs tap faster than any finger, for them it is off */
 let tapGap = navigator.webdriver ? 0 : 400, lastTap = { t: 0, x: 0, y: 0, n: 0 }, screenNo = 0;
 document.addEventListener("click", e => {
-  const now_ = Date.now(), twice = e.detail > 0 && now_ - lastTap.t < tapGap && Math.abs(e.clientX - lastTap.x) < 40 && Math.abs(e.clientY - lastTap.y) < 40 && lastTap.n !== screenNo;
+  const now_ = Date.now(), twice = e.detail > 0 && now_ - lastTap.t < tapGap && Math.abs(e.clientX - lastTap.x) < 40 && Math.abs(e.clientY - lastTap.y) < 40 && (lastTap.n !== screenNo || now_ - lastTap.t < 130);      /* on the same screen, like a number key: only the bounce of a wet finger, nobody taps on purpose so fast */
   if (twice) { e.preventDefault(); e.stopPropagation(); return; }
   if (e.detail > 0) lastTap = { t: now_, x: e.clientX, y: e.clientY, n: screenNo };
 }, true);
@@ -499,7 +499,7 @@ const freshOf = q => !!(just && q.raw.row_id === just);
 
 /* the small tests: the own guess beside ours. Ours is shown only when there is an own one */
 const f0 = v => Math.round(v).toFixed(0), guessWords = (own, ours, unit) => own === null ? "Type your own guess, then you see ours." : "You guessed " + own + " " + unit + ". We had predicted " + ours + ".";
-const DOORS = { yes: "Door YES. The drill pulls itself in with 150 g. Read PLAN_YES.", half: "Door HALF. It goes in, but only sometimes or with more push. Read PLAN_HALF.", no: "Door NO. Not even with 1 kg. First check: turned the right way? Point not broken? Then the other drill in a second place. Read PLAN_NO.", check: "Look at the list again: it went in with 150 g, but never with 1 kg. That does not fit together.", few: "Too few tries for a door.", hand: "Door HALF. Turned the wrong way it went in nearly as deep, so perhaps your hand pushed it in, not the thread. The drill again, 150 g: 5 times the right way, 5 times the wrong way. Read PLAN_HALF." };
+const DOORS = { yes: "Door YES. The drill pulls itself in with 150 g. Page 5 of the thin folder says what comes now.", half: "Door HALF. It goes in, but only sometimes or with more push. Page 5 of the thin folder says what comes now.", no: "Door NO. Not even with 1 kg. First check: turned the right way? Point not broken? Then the other drill in a second place. Page 5 of the thin folder says what comes now.", check: "Look at the list again: it went in with 150 g, but never with 1 kg. That does not fit together.", few: "Too few tries for a door.", hand: "Door HALF. Turned the wrong way it went in nearly as deep, so perhaps your hand pushed it in, not the thread. The drill again, 150 g: 5 times the right way, 5 times the wrong way. Page 5 of the thin folder says what comes now." };
 
 /* every result has: say (the sentence), more (lines), draw (the chart), facts, stop, key (the short line of the table in the evidence sheet) */
 const JUDGE = {
@@ -535,10 +535,11 @@ const JUDGE = {
     const bed = o.lines.some(z => z.ground === "bed"), road = !bed ? "" : { A: " Take road A: in the dug bed it goes in at 150 g.", B: " Take road B.", open: " Road A or B? Finish the dug bed at 150 g, also flat." }[o.road] || "", said = { yes: "Yes: past 2 cm and still going.", no: "No: under 1 cm after 40 turns.", between: "In between: " + deepest(last) + " mm." }[biteOf(last)];
     /* no door yet: say how far it is, or that the bed comes next */
     const early = () => part === "repeat" ? "These ten decide nothing without the first twelve tries." : needBed(g) ? "No door yet. Not even 1 kg went in, so now the dug bed, on another day: one spade deep, or a bucket of loose soil." : b.goal - b.left + " of " + b.goal + " tries. Too early for a door.";
-    const out = { n: g.length, more: [], stop: [], facts: [], verdict: "", say: (line_ ? line_.label : "Other settings") + ". " + said + " So far " + q.yes + " of " + q.n + " went in. " + (q.want ? guessWords(q.guess, ours(q.want), "of " + goal) : q.guess !== null ? "You guessed " + q.guess + " of " + goal + ". We have no number for this one." : ""),
-      big: o.again === "fell" && o.start === "missing" ? "The push is missing at the start: flat with 50 g it went in under 5 of 10 times. So it is door HALF. Read PLAN_HALF." + road : o.again === "fell" ? "Under 5 of 10. So it is door HALF. Read PLAN_HALF." + road : o.again === "held" && o.door === "yes" ? "Door YES, and it held ten times. Read PLAN_YES." : (o.door === "few" ? early() : DOORS[o.door]) + road, row: [(o.door === "few" ? "No door yet" : o.door === "check" ? "Look again" : o.door === "hand" ? "Door HALF, perhaps the hand did it" : "Door " + o.door.toUpperCase()) + ", " + b.lines.map(l => l.done.filter(r => biteOf(r) === "yes").length).reduce((x, y) => x + y, 0) + " of " + g.length + " tries went in", ""] };
+    const out = { n: g.length, more: [], stop: [], facts: [], verdict: "", say: (line_ ? line_.label : "Other settings") + ". " + said + " So far " + q.yes + " of " + q.n + " went in. " + (q.want ? (q.guess !== null && q.want[0] === 0 && q.want[1] === 3 ? "You guessed " + q.guess + " of " + goal + ". Our sums cannot say it: anything from none to all." : guessWords(q.guess, ours(q.want), "of " + goal)) : q.guess !== null ? "You guessed " + q.guess + " of " + goal + ". We have no number for this one." : ""),
+      big: o.again === "fell" && o.start === "missing" ? "The push is missing at the start: flat with 50 g it went in under 5 of 10 times. So it is door HALF. Page 5 of the thin folder says what comes now." + road : o.again === "fell" ? "Under 5 of 10. So it is door HALF. Page 5 of the thin folder says what comes now." + road : o.again === "held" && o.door === "yes" ? "Door YES, and it held ten times. Page 5 of the thin folder says what comes now." : (o.door === "few" ? early() : DOORS[o.door]) + road, row: [(o.door === "few" ? "No door yet" : o.door === "check" ? "Look again" : o.door === "hand" ? "Door HALF, perhaps the hand did it" : "Door " + o.door.toUpperCase()) + ", " + b.lines.map(l => l.done.filter(r => biteOf(r) === "yes").length).reduce((x, y) => x + y, 0) + " of " + g.length + " tries went in", ""] };
     { const z = o.lines.filter(z => z.part === part && z.want && z.guess !== null && z.ground === "ordinary" && z.push === 150 && z.lean === 45)[0]; out.row[1] = z ? "150 g: " + ours(z.want) : "see the test"; }
     if (part === "repeat" && o.more) { if (o.again !== "held" && o.start !== "missing") out.big = o.more; else out.more.unshift(o.more); }
+    if (part === "first" && last.turned !== "wrong" && num(last.lean_deg) === 45 && last.ground === "ordinary") out.more.push("Leave the drill in: page 4 also asks how many kg it holds here. Write them on the paper, this page has no box for them.");
     if (o.door === "few") out.more.push("The door needs three tries each in ordinary ground: 150 g leaning, 150 g flat, 150 g the wrong way, and 1 kg. The dug bed only if every try with 1 kg stayed under 1 cm.");
     if (o.thread === "pulls") out.more.push("Turned the right way it gets at least 1 cm deeper than the wrong way. So the thread does it, not only your hand.");
     if (o.thread === "hand" && o.door !== "hand") out.more.push("Turned the wrong way it gets nearly as deep. The thread does not help yet.");
@@ -878,6 +879,7 @@ const SCREENS = {
     if (/^http/.test(location.protocol) && !FRAMED) put(el("p", { "class": "sm", id: "nonet", text: "No net in the garden? Open this page at home and leave it open. Loading it again needs the net. Your numbers stay on the phone." }));
     if (n && !practice()) { const told = el("p", { id: "outtold", role: "status", style: "font-weight:700" }); put(btn(OUT[howOut()], () => allOut(told), { id: "allout", style: "text-align:center;font-weight:700" }), told); }
     put(el("h1", { text: n ? plural(n, "tries") + " measured." : practice() ? "Practice as much as you like." : "Nothing is measured yet. Your number is what is missing." }));
+    { const all = Object.keys(TESTS).flatMap(k => rows(k).map(r => [r.entered || "", k, r])), z = all.sort((a, b) => a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0).pop(); if (z && z[0] && z[1] !== "T7" && !practice()) put(el("p", { "class": "sm", id: "lastsaved", text: "Last one saved: " + TESTS[z[1]].name + ", " + titleOf(z[1], z[2].part || "", z[2]) + ", " + z[0].slice(11) + "." })); }
     const d = data.draft;
     if (d && TESTS[d.id]) put(btn("Go on with your " + one(cfg(d.id, d.part).unit) + ": " + TESTS[d.id].name, () => go("try", { id: d.id, part: d.part }), { "class": "main", id: "resume", style: "flex:none" }));
     else if (!n && !practice()) put(el("p", { text: "The sums say what should happen. Nobody has pulled yet. A stick, a luggage scale and half an hour are enough for the first result." }), btn("Begin with the stick test", () => open("T9"), { "class": "main", id: "first", style: "flex:none" }));
@@ -993,7 +995,7 @@ const SCREENS = {
       el("div", { "class": "sheet" }, el("table", {}, cells.map(c => el("tr", {}, el("th", { scope: "row", style: "width:52%;font-weight:400", text: c.label.split(":")[0].split("(")[0] }), el("td", {}, el("b", { text: say(c, r[c.name]) + (c.unit ? " " + c.unit : "") })))))),
       el("p", { "class": "sm", text: (r.entered ? "Typed in " + nice(r.entered) + " at " + r.entered.slice(11) + "." : "Typed in with the older page.") + (r.asked ? " The page had asked for: " + r.asked + "." : "") }));
     if (r.changed) put(el("div", {}, el("b", { text: "Put right later" }), el("ul", { style: "padding-left:22px" }, changes(id, r).map(s => el("li", { text: s })))));
-    put(btn("Put a typing mistake right, or add film or note", () => { form = null; go("paper", { id, part, row: r.row_id, from: "row" }); }, { id: "fix" }), r.left_out === "yes" ? btn("It was not spoiled after all", () => { log(r, "left_out", "no"); r.why_left_out = ""; r.spoiled_when = ""; keep(r); render(); }, { id: "unspoil" }) : btn("This one was spoiled", () => go("spoil", { id, part, row: r.row_id }), { id: "spoil" }), el("p", { "class": "sm", text: "There is no way to delete a try. That is on purpose: a list without gaps is what makes it believable." }));
+    put(btn("Put a typing mistake right, or add film or note", () => { form = null; go("paper", { id, part, row: r.row_id, from: "row" }); }, { id: "fix" }), r.left_out === "yes" && r.spoiled_when === "before" ? null : r.left_out === "yes" ? btn("It was not spoiled after all", () => { log(r, "left_out", "no"); r.why_left_out = ""; r.spoiled_when = ""; keep(r); render(); }, { id: "unspoil" }) : btn("This one was spoiled", () => go("spoil", { id, part, row: r.row_id }), { id: "spoil" }), el("p", { "class": "sm", text: "There is no way to delete a try. That is on purpose: a list without gaps is what makes it believable." }));
     act(mainBtn("Back", up));
   },
   spoil() {
@@ -1002,7 +1004,7 @@ const SCREENS = {
     const done = why => { if (half) { const q = finished(half); Object.assign(q, { left_out: "yes", why_left_out: why, spoiled_when: resultSeen(half) ? "after" : "before" }); commit(half, q); } else { log(r, "left_out", "yes"); r.why_left_out = why; r.spoiled_when = "after"; keep(r); } at = { s: "test", id, part }; render(); tell("Marked as spoiled. It stays in the list."); };
     bar(TESTS[id].name);
     put(el("h1", { text: "What went wrong with the test?" }), el("p", {}, el("b", { text: "Only for a mistake in the test itself, never because the number looks bad." }), " The try stays in the list with its reason, and you do one more in its place. The page keeps if the number was seen already, and shows the result with and without the spoiled tries."),
-      el("div", { "class": "pick" }, (cfg(id, part).spoils || []).concat(SPOILS).map(w => btn(w, () => done(w), {}))),
+      el("div", { "class": "pick" }, (cfg(id, part).spoils || []).concat(id === "S2" || id === "S9" ? SPOILS.slice(1) : SPOILS).map(w => btn(w, () => done(w), {}))),
       el("div", { "class": "f" }, el("label", { "for": "why", text: "Something else" }), el("div", { "class": "in" }, own), btn("Mark it with this reason", () => { if (own.value.trim().length > 2) done(own.value.trim()); else { own.focus(); tell("Write the reason first."); } }, { id: "whygo", style: "text-align:center;font-weight:700" })));
   },
   paper: paperScreen,
@@ -1020,7 +1022,7 @@ function progress(id) {
   const T = TESTS[id];
   if (id === "T7") return rows(id).length ? plural(rows(id).length, "sheets") : "";
   let d = 0, g = 0;
-  (T.parts ? Object.keys(T.parts) : [""]).forEach(p => { const l = contexts(id, p); (l.length ? l.map(v => board(id, p, v)) : [board(id, p)]).forEach(b => { d += b.done; g += b.goal; }); });
+  (T.parts ? Object.keys(T.parts) : [""]).filter(p => !(id === "S2" && p === "repeat" && !rows(id).some(r => r.part === "repeat"))).forEach(p => { const l = contexts(id, p); (l.length ? l.map(v => board(id, p, v)) : [board(id, p)]).forEach(b => { d += b.done; g += b.goal; }); });
   if (id === "T2") g = Math.max(g, 40);
   return d ? d + " of " + g : "";
 }
@@ -1101,7 +1103,7 @@ function tryScreen() {
   if (!d) { at = { s: "home" }; return render(); }
   const f = flowOf(d), v = d.v, t = test(d.id), c = cfg(d.id, d.part), live = f.map((s, i) => i).filter(i => !f[i].when || f[i].when(v)), S = f[d.i];
   const dots = el("div", { id: "steps", role: "img", "aria-label": "Step " + (live.indexOf(d.i) + 1 || live.length + 1) + " of " + (live.length + 1) }, live.length < 9 ? live.map(i => el("i", { "class": i < d.i ? "on" : null })).concat(el("i")) : null);
-  bar(d.title ? d.title : d.cards ? "Soil " + v.soil_no : d.asked && /^spot/.test(d.asked) ? "Spot " + d.asked.slice(5) + (d.id === "T2" ? ", " + v.anchor : "") : TESTS[d.id].name, { right: dots, back: () => { if (!stepBack()) { if (!d.far) closeDraft(); save(); up(); } } });
+  bar(d.title ? d.title : d.cards ? "Soil " + v.soil_no : d.asked && /^spot/.test(d.asked) ? "Spot " + d.asked.slice(5) + (d.id === "T2" ? ", " + v.anchor : "") : S && !S.do && S.num !== "guess" && d.id[0] === "S" && v._label ? v._label.replace("Ordinary ground, ", "") : TESTS[d.id].name, { right: dots, back: () => { if (!stepBack()) { if (!d.far) closeDraft(); save(); up(); } } });
   if (!S) return checkScreen(d);
   if (S.do) return doScreen(d, S.do(v), S);
   if (S.gate) {
@@ -1175,14 +1177,15 @@ function numScreen(d, S) {
   inp.value = v[name] || "";
   const size_ = () => { const n = inp.value.length; inp.style.fontSize = n > 6 ? "52px" : n > 4 ? "64px" : ""; }, typed = () => { d.warn = null; msg.hidden = true; v[name] = inp.value.trim(); size_(); word(); };
   const press = k => { if (k === "del") inp.value = inp.value.slice(0, -1); else if (k === "sign") inp.value = inp.value.charAt(0) === "-" ? inp.value.slice(1) : "-" + inp.value; else if (inp.value.length < 8) { if (k === "." && /[.,]/.test(inp.value)) return; inp.value = (inp.value === "0" && k !== "." ? "" : inp.value) + (k === "." && !inp.value ? "0." : k); } typed(); inp.focus({ preventScroll: true }); };
+  const warn = s => { msg.textContent = s; msg.hidden = false; const k = document.querySelector(".keys"); if (k) k.scrollIntoView({ block: "end" }); };      /* the message must not push the keys under the black button */
   const neg = "min" in c && c.min < 0, dot = c.type === "number";
   const next = () => {
     const raw = inp.value.trim();
-    if (!raw) { if (S.skip) { v[name] = ""; return step(1); } msg.textContent = "Type the number first."; msg.hidden = false; return; }
+    if (!raw) { if (S.skip) { v[name] = ""; return step(1); } warn("Type the number first."); return; }
     const r = check(t, d.part, v), others = Object.keys(r.stop).filter(k => k !== name && v[k] && /^(peak|jar|f\d|dry|wet|tin)/.test(k) && r.stop[k])[0], bad = r.stop[name] || (others && r.stop[others]);
-    if (bad) { msg.textContent = bad; msg.hidden = false; return; }
+    if (bad) { warn(bad); return; }
     const odd = Object.keys(r.odd).filter(k => v[k] && col(t, k).scope === "try" && !col(t, k).keep && !((d.odd || {})[k] === v[k]))[0];
-    if (odd && d.warn !== raw) { d.warn = raw; msg.textContent = r.odd[odd] + " If it really is so, press again."; msg.hidden = false; word(); return; }
+    if (odd && d.warn !== raw) { d.warn = raw; warn(r.odd[odd] + " If it really is so, press again."); word(); return; }
     if (odd) (d.odd = d.odd || {})[odd] = v[odd] === raw ? String(num(raw)) : v[odd];
     v[name] = String(num(raw)); step(1);
   };

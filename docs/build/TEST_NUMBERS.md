@@ -16,9 +16,9 @@ Made by `docs/build/test_same_numbers.py` from its list. **Change nothing here b
 | Stop: strong black dart, drills in the ground | **4 kg** | T2_pull_out.md, T2_pull_out.pdf, testkit/README.md, DART_PULLTEST.md, enter_words.js, round37.py, BLACK_CARD.pdf, FIRST_REAL_PULL.pdf |
 | Stick on the dart's back: one drill holds alone, tip sideways over | **1 cm** | T2_pull_out.md, T2_pull_out.pdf, DART_PULLTEST.md, enter_words.js, ONE_DRILL_ALONE.md, FIRST_REAL_PULL.pdf |
 | Stop while the dart's arms are not down on their stops | **0.5 kg** | T1_drill_bite.md, T2_pull_out.md, testkit/README.md, enter_words.js, DART_PULLTEST.md |
-| Stop: light scoop | **5 kg** | prediction_scoop.json, anchor_c/TEST_SHEET.pdf, HOW_TO.md, LIGHT_SET.md, ONE_SCOOP.md |
-| Stop: one scoop | **7 kg** | prediction_one_scoop.json, T2_pull_out.md, T2_pull_out.pdf, testkit/README.md, enter_words.js, one_scoop/TEST_SHEET.pdf, HOW_TO.md, SAND_DAY.md, SAND_DAY.pdf, ONE_SCOOP.md, sand_short.py |
-| Stop: carts on sand | **15 kg** | SAND_DAY.md, SAND_DAY.pdf |
+| Stop: the OLD two-part scoop of anchor C, 59 g (not the 104 g one) | **5 kg** | prediction_scoop.json, anchor_c/TEST_SHEET.pdf, HOW_TO.md, LIGHT_SET.md, ONE_SCOOP.md |
+| Stop: one scoop | **7 kg** | prediction_one_scoop.json, T2_pull_out.md, T2_pull_out.pdf, testkit/README.md, enter_words.js, one_scoop/TEST_SHEET.pdf, HOW_TO.md, SAND_DAY.md, SAND_DAY.pdf, LONG_TEST.pdf, ONE_SCOOP.md, sand_short.py |
+| Stop: carts on sand | **15 kg** | SAND_DAY.md, LONG_TEST.pdf |
 | Stop: big garden pieces | **15 kg** | PULL_FORM.pdf, ONE_MORNING.md, core.js |
 | Stop: thin stick and dart's drill, both | **5 kg** | GARDEN_PULL_TEST.md, GARDEN_PULL_TEST.pdf, ONE_MORNING.md, core.js, garden_analyse.py |
 | Stop: dart's drill without its nail | **1.5 kg** | GARDEN_PULL_TEST.md, PULL_FORM.pdf |
@@ -30,7 +30,7 @@ Made by `docs/build/test_same_numbers.py` from its list. **Change nothing here b
 | Drill test, no: still under | **1 cm** | BITE_TEST.md, DRILL_ENDS_TEST.pdf, PLAN_NO.md, THREE_DOORS.pdf |
 | Drill test, turns by hand at most | **40 turns** | BITE_TEST.md, TODAY.md, TODAY.pdf, DRILL_ENDS_TEST.pdf, PLAN_NO.md, THREE_DOORS.pdf |
 | The same with the motor | **40 seconds** | T1_drill_bite.md, T1_drill_bite.pdf, enter_words.js, enter_app.js, TEST_PLAN.md, KEDGE_round10_run_sheet.pdf |
-| Push the dart can give one drill, tested first | **150 g** | BITE_TEST.md, TODAY.md, DRILL_ENDS_TEST.pdf, PLAN_YES.md |
+| First push on one drill by hand, more than the dart has at the start | **150 g** | BITE_TEST.md, TODAY.md, DRILL_ENDS_TEST.pdf, PLAN_YES.md |
 | Black dart past 2 cm: moist garden soil, lawns, all the way in (one sentence, the same words) | **10 / 30 / 4 / 11 / 0 / 1 of 100** | README.md, testkit/README.md, AGAINST.md, KNOW_YOUR_MACHINE.md, HARDNESS.md, WHAT_THE_TESTS_MUST_ANSWER.md, WHAT_IS_IT_FOR.md, WHICH_SUM_WINS.md, LEG_OUT_PROGRAM.md |
 | The first two sums alone, settled moist garden soil | **9 / 21 of 100** | WHAT_MAKES_A_YES.md, LEG_OUT_PROGRAM.md, HOW_WE_WORKED.md |
 | Black dart past 2 cm in a freshly dug bed | **31 / 71 of 100** | README.md, testkit/README.md, AGAINST.md, HARDNESS.md |
@@ -70,12 +70,19 @@ Made by `docs/build/test_same_numbers.py` from its list. **Change nothing here b
 | Garden plate full, 100 %: hours, weight | **5.7 / 205 h, g** | GARDEN_PULL_TEST.md, GARDEN_PULL_TEST.pdf |
 | Plate with four drill ends: hours, weight | **1.9 / 58 h, g** | PLAN_HALF.md, DRILL_ENDS_TEST.md |
 | Expected: light scoop in dry sand, best, lowest, highest | **3.4 / 0.6 / 5 kg** | prediction_scoop.json, anchor_c/TEST_SHEET.pdf |
-| Expected: one scoop in dry sand, best, lowest, highest until the stop | **5.5 / 3 / 7 kg** | testkit/README.md, prediction_one_scoop.json, SAND_DAY.md, SAND_DAY.pdf, one_scoop/TEST_SHEET.pdf |
+| Expected: one scoop in dry sand, best, lowest, highest until the stop | **5.5 / 3 / 7 kg** | testkit/README.md, prediction_one_scoop.json, SAND_DAY.md, LONG_TEST.pdf, one_scoop/TEST_SHEET.pdf |
 | Expected: dart in dry sand | **0.6 / 0.3 / 1.4 kg** | T2_pull_out.md, testkit/README.md |
 | Expected: dart in settled soil | **38 / 20 / 60 N** | testkit/README.md, analyse.py |
 | Measured by others: the 2025 plough, average, lowest, highest | **75 / 58 / 90 N** | README.md, ONE_SCOOP.md, GrappStar_Report.md |
 | One scoop is dead: under, on average in dry sand | **4.3 kg** | one_scoop/TEST_SHEET.pdf, ONE_SCOOP.md |
 | One scoop is dead: nose down in so many of 10 drops or fewer | **5** | one_scoop/TEST_SHEET.pdf, ONE_SCOOP.md |
+| Dart hold at the depth the drills reach by themselves, settled soil, two sums | **2 / 10 N** | GrappStar_Report.md, SHORT_REPORT.md, paper.tex |
+| Dart hold with the drills all the way in: settled soil, dry sand (calculated) | **38 / 6 N** | GrappStar_Report.md, SHORT_REPORT.md, paper.tex |
+| Imagined places, 3 kg rover: no machine, scoop, small screw | **58 / 32 / 10 of 100** | GrappStar_Report.md, SHORT_REPORT.md, WHAT_WOULD_CHANGE_THE_ANSWER.md |
+| What turns the answer: turned cart under | **2.15 kg** | WHAT_WOULD_CHANGE_THE_ANSWER.md, what_would_change.txt |
+| What turns the answer: scoop holds at least | **4.4 kg** | WHAT_WOULD_CHANGE_THE_ANSWER.md, what_would_change.txt |
+| Small screw passes: screw, none | **68 / 32 of 100** | WHAT_WOULD_CHANGE_THE_ANSWER.md, what_would_change.txt |
+| Small screw fails: none, scoop | **63 / 37 of 100** | WHAT_WOULD_CHANGE_THE_ANSWER.md |
 
 ## Different on purpose, or still to be decided
 
@@ -85,4 +92,4 @@ Made by `docs/build/test_same_numbers.py` from its list. **Change nothing here b
 | Flat plough: stop at 15 or 3 kg? | garden test 15 kg, sand test 3 kg | **15 kg for the garden plate, 3 kg for the sand plate.** Same shape, but the sand plate is printed with 3 walls and 10 % inside. Do not take that one to the garden. Expected in sand: under 1 kg, so 3 kg is never reached |
 | Speed: 1 cm every 2 seconds or half a kilo each second? | garden pieces: by way. Dart and wooden stick: by force | **Leave it.** The garden pieces sit on a marked board, the dart is pulled round a stake. Within one test all pieces are pulled the same way, and only those are compared |
 | How many pulls? | dart and plough 10, stick and screw 12, afternoon pieces 10 or 5, sand 5, screws set before 10, weekend stick 3 | **Leave it.** Fixed before each test for its own question. Under 5 no paper gives a verdict, except the weekend stick, which shows only a difference of 4 times |
-| Weight of the dart in the drop test | drop test 255 g, newest dart 252 g | **Leave 255 g.** 1 % is less than the ruler can see |
+| Weight of the dart in the drop test | drop test 255 g, newest dart 253 g | **Leave 255 g.** 1 % is less than the ruler can see |

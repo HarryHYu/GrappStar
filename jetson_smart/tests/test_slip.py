@@ -55,6 +55,41 @@ def test_table_stop_by_itself_and_undo(tmp_path):
     assert float(q[0]["first_stuck_turn"]) <= 2.1 and q[1]["first_stuck_turn"] == "" and "3 runs stand in" in s.end()[0]
 
 
+def test_by_hand_with_books_only(tmp_path):
+    """The 15 minutes after the ruler evening: no word about a cart or a stick, and it counts how often STUCK came."""
+    s, seen = Slip(folder=str(tmp_path), sound=False).by_hand(), []
+    for go in (.30, .30, 9):                                    # m that the hand pushes; the third time it never lets go
+        import numpy as np
+        s.key("4"), s.key("1")                                   # other rounds do not exist here
+        s.img, m, way = np.zeros((72, 128, 3), np.uint8), Still(), 0.0
+        s.last_t = 0.0
+        seen.append(s.say)
+        s.key("again")
+        for i in range(1, int((LEAD + 4 * TURNS + TAIL + 1) * 10)):
+            m.v = .01875 if s.now >= 0 and way < go else 0.0
+            way += m.v / 10
+            s.word = "MOVING"
+            s.after(i / 10, m)
+            seen.append(s.say)
+    big = [a for a, _ in seen]
+    assert "SLIP 0 %  ROLLS" in big and any(a.endswith("STUCK") for a in big) and "PUSH" in big and s.say[0] == "GOOD: 2 OF 3" and "did not come" in s.say[1]
+    assert not [x for x in seen for w in ("cart", "stick", "turn ", "ruler", "round") if w in (x[0] + x[1]).lower()]
+    assert [r["round"] for r in s.rows] == ["4"] * 3 and not slip_read.guesses(slip_read.check(s.rows))
+    assert 5 < float(s.rows[0]["first_stuck_turn"]) < 6.5
+
+
+def test_by_hand_too_early_is_not_good(tmp_path):
+    s = Slip(folder=str(tmp_path), sound=False).by_hand()
+    run(s, LEAD + 4 * TURNS + TAIL + 1)                          # the books never move: STUCK at turn 2
+    assert s.say[0] == "GOOD: 0 OF 1" and "too early" in s.say[1]
+    Still.ok = False
+    try:
+        run(s, LEAD + 4 * TURNS + TAIL + 1)
+    finally:
+        Still.ok = True
+    assert s.say[0] == "GOOD: 0 OF 2" and "more light" in s.say[1]
+
+
 def table(*q):
     return [dict(round=str(r), wheel_cm="60", came_cm=str(c), slip_percent=str(s), first_stuck_turn=f, ruler_cm=u, counts="yes") for r, c, s, f, u in q]
 

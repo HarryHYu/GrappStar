@@ -18,7 +18,7 @@
 | the Jetson for the first time | [JETSON_FIRST.pdf](JETSON_FIRST.pdf), then [how well its webcam sees](EYE_TEST.pdf), and only after this first measurement: [what it means, with the next 15 minutes](EYE_MEANS.pdf), and then a second evening, [slip, live](SLIP_EVENING.pdf) |
 | the first battery | not before every tick on [BEFORE_THE_FIRST_BATTERY.pdf](BEFORE_THE_FIRST_BATTERY.pdf) |
 | help when something is wrong | the help page [fix_it.html](fix_it/fix_it.html), download it and open it in a browser. How it is made: [README](fix_it/README.md) |
-| tests of the whole machine | [TEST_PLAN.md](TEST_PLAN.md), all numbers: [TEST_NUMBERS.md](TEST_NUMBERS.md) |
+| tests of the whole machine | [TEST_PLAN.md](TEST_PLAN.md), all numbers: [TEST_NUMBERS.md](TEST_NUMBERS.md), the dart: [DART_NUMBERS.md](DART_NUMBERS.md) |
 | what must be measured | [MEASURE_LIST.md](MEASURE_LIST.md), the form: [MEASURE_RESULTS.pdf](MEASURE_RESULTS.pdf) |
 | everything in one book, 104 pages | [GrappStar_Build_Guide.pdf](GrappStar_Build_Guide.pdf). Its text is made from `src`, START_HERE, TEST_PLAN, SYSTEM_ELECTRICAL and MEASURE_LIST: change those, not the book |
 

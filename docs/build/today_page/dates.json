@@ -160,7 +160,7 @@
    ],
    "way": "diamond",
    "paper": "diamond",
-   "q": "Sand, first morning. The dry day of the two."
+   "q": "Sand, first morning. The day with dry sand"
   },
   {
    "job": "dart",
@@ -176,11 +176,11 @@
    "job": "film",
    "days": [
     "2027-01-04",
-    "2027-01-08"
+    "2027-01-07"
    ],
    "way": "diamond",
    "paper": "diamond",
-   "q": "Film. Rest of the dart. Free days"
+   "q": "Film. Write. Cut the short film. Rest of the dart"
   },
   {
    "job": "sand2",
@@ -190,7 +190,7 @@
    ],
    "way": "diamond",
    "paper": "diamond",
-   "q": "Sand, second morning: the scoop"
+   "q": "Sand, second morning. Cart: not 6 whole rounds yet? The cart again"
   },
   {
    "job": "film",
@@ -200,7 +200,7 @@
    ],
    "way": "diamond",
    "paper": "diamond",
-   "q": "Write. Cut the short film, put it online"
+   "q": "With the parent's yes: put the film online"
   },
   {
    "job": "film",

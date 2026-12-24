@@ -61,11 +61,11 @@ def test_plain(m, f):
 def test_the_short_forms_are_enough_for_the_programs(tmp_path):
     """one number for each try is left. The programs must still give their answer"""
     sys.path[:0] = [R + "/testkit", R + "/docs/next_version/anchor_tests/first_numbers"]; import analyse as A, small_tests as S
-    row = lambda g, p, l, mm, go, way="right": dict(part="first", ground=g, push_g=p, lean_deg=l, way=way, mm10=None, mm20=None, mm40=mm, going=go)
+    row = lambda g, p, l, mm, go, way="right", wet="moist": dict(wet=wet, part="first", ground=g, push_g=p, lean_deg=l, way=way, mm10=None, mm20=None, mm40=mm, going=go)
     three = lambda *a, **k: [row(*a, **k)] * 3; clean = lambda rows: [{k: x for k, x in r.items() if x is not None} for r in rows]; say = lambda rows: S.bite(clean(rows), A)["sentence"]
     low = three("ordinary", 150, 45, 4, "no") + three("ordinary", 150, 20, 3, "no") + three("ordinary", 150, 45, 3, "no", way="wrong")
     assert "Plan YES" in say(three("ordinary", 150, 45, 41, "yes") + three("ordinary", 150, 20, 33, "yes") + three("ordinary", 150, 45, 4, "no", way="wrong") + three("ordinary", 1000, 45, 60, "yes"))
-    assert "Plan NO" in say(low + three("ordinary", 1000, 45, 8, "no") + three("bed", 1000, 45, 9, "no")) and "Plan HALF" in say(low + three("ordinary", 1000, 45, 30, "yes") + three("bed", 1000, 45, 60, "yes"))
+    assert "Plan NO" in say(low + three("ordinary", 1000, 45, 8, "no") + three("bed", 1000, 45, 9, "no")) and "Too dry to say" in say(low + three("ordinary", 1000, 45, 8, "no", wet="dry") + three("bed", 1000, 45, 9, "no", wet="dry")) and "Plan HALF" in say(low + three("ordinary", 1000, 45, 30, "yes") + three("bed", 1000, 45, 60, "yes"))
     assert "really help" in str(S.wheel([dict(blocked=340, turning=170, weight=240)] * 8, "table"))
     sand = load("sand_short_thin", R + "/docs/next_version/which_ground/sand_short.py"); f = tmp_path / "s.csv"; f.write_text(",".join(sand.COL) + "\n" + "".join(",".join(dict(round=str(i), soil="dry sand", piece=p, kg_first_5cm=k, end="out").get(c, "") for c in sand.COL) + "\n" for i in range(1, 6) for p, k in (("cart locked", "5.1"), ("cart free", "2.6")))); rows = sand.read(str(f)); assert len(rows) == 10 and "YES" in sand.says(sand.ratio(rows, "cart locked", "cart free")[0], "yes", 1.5)
 
@@ -77,6 +77,11 @@ def test_the_table_for_the_helpers_push(m):
         for d, v in zip(D, re.findall(r"<td[^>]*>~?([\w.]+)~?", c), strict=True): own = 4 * float(x) / d; assert v == "again" if own > 1.3 + 1e-9 else abs(float(v) - (own + .7) / 2) < .0501 and float(v) == X.halfway(own), (x, d, v)
     import pypdf; PR = load("push_rule_thin", R + "/docs/next_version/which_ground/push_rule.py"); p3 = pypdf.PdfReader(R + "/docs/next_version/which_ground/SAND_DAY.pdf").pages[2].extract_text()
     for x in PR.XS: assert f"{float(x):.1f} " + " ".join(PR.box(x, d) for d in PR.DS) in re.sub(r"\s+", " ", p3), x
+
+
+def test_the_sand_answers_page_says_what_the_program_says():
+    """the invented examples of SAND_ANSWERS, judged by the program for the real pulls, and still one page"""
+    import pypdf; d = R + "/docs/next_version/which_ground/"; load("sand_answers", d + "sand_answers.py").check(); assert len(pypdf.PdfReader(d + "SAND_ANSWERS.pdf").pages) == 1
 
 
 def test_the_garden_order_is_printed_once_and_the_same():
@@ -94,3 +99,13 @@ def test_one_printed_order_in_every_sand_paper():
     import subprocess
     t = subprocess.check_output(["pdftotext", "-layout", R + "/docs/next_version/which_ground/SAND_DAY.pdf", "-"], text=True); L = [re.findall(r"[LFTSC](?:, [LFTSC])+", l) for l in t.splitlines()]; assert [say(i) for i in range(1, 7)] in L and [say(i) for i in range(7, 12)] in L
     for f in ("docs/next_version/which_ground/SAND_DAY.md", "docs/next_version/test_days/SAND_DAY_PLAN.md", "docs/report/paper/CART_PAPER_PROTOCOL.md"): assert not re.search(r"order (?:of the three )?(?:comes )?from (?:a|the) cup|Toss a coin", rd(f).split("## 3")[0]), f
+
+
+def test_every_page_sends_him_only_to_papers_he_can_find():
+    """he holds the thin folder, the two zips, the phone page and the help page. Nobody gave him envelopes. A sheet that a page names lies in the zip it names, a file of the project in its folder"""
+    import glob, zipfile
+    Z = {n: {os.path.basename(x)[:-4] for x in zipfile.ZipFile(R + f"/docs/next_version/faster_print/{n}.zip").namelist() if "/sheets/" in x} for n in ("First_week", "Print_these_next")}
+    for i, p in enumerate(pages.PAGES + pages.ONLY, 1):
+        t = re.sub(r"<[^>]+>|~", "", p["body"] + " " + p["more"]); assert "nvelope" not in t, i
+        for s, z in re.findall(r"sheet (\w+) in (\w+)\.zip", t): assert s in Z[z], (i, s, z)
+        for a, b in re.findall(r"docs/student, folder (\d), files? (\d\d?)", t): assert glob.glob(R + f"/docs/student/{a}_*/{b}_*") + glob.glob(R + f"/docs/student/{a}_*/{int(b)}_*"), (i, a, b)

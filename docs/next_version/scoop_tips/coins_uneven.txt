@@ -1,0 +1,7 @@
+holds, of 100: loosened / skin, kind count / skin, strict count | middle pull against no coins, loosened
+   120 g at the rear bar, 62 left and 58 right | as on the page    99 /  98 / 100 | 0.94
+   120 g at the rear bar, 62 left and 58 right | edge 0.4         100 /  99 / 100 | 0.97
+   120 g at the rear bar, 62 left and 58 right | all three bad     92 / 100 /  72 | 1.17
+   120 g at the rear bar, 65 left and 55 right | as on the page    99 /  98 / 100 | 0.94
+   120 g at the rear bar, 65 left and 55 right | edge 0.4          99 /  99 / 100 | 0.92
+   120 g at the rear bar, 65 left and 55 right | all three bad     52 / 100 /  59 | 0.71

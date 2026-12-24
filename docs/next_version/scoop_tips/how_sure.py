@@ -1,4 +1,4 @@
-"""How far can "laid by hand it holds in 86 to 100 of 100" fall with inputs that are still fair?   python how_sure.py > how_sure.txt, how_sure.json     CALCULATED, tip3d.py
+"""How far can the old "laid by hand it holds in 86 to 100 of 100" fall with inputs that are still fair?   python how_sure.py > how_sure.txt, how_sure.json     CALCULATED, tip3d.py
 The 140 g scoop, 100 sands, 50 cm of pulling, up to 5 degrees off straight, as in holds.py. One input changed at a time, then several together.
 Holds = the nose is under (more than a third of the blade) and the line carries at least half of what the straight scoop carries in the middle in the same kind of sand with the old inputs (fixed, so that a change can not move its own goal)."""
 import json, os, sys, time; sys.dont_write_bytecode = True

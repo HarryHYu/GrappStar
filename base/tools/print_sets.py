@@ -441,7 +441,7 @@ def make(only=None):
 
 
 # ------------------------------------------------------------------------------------------------ one sheet per set, without the plate codes of the stages
-PLAIN = [("The files: 4h and 3d; the black parts of the motor side are 2e and 5e, for later.", "The files: 5_launcher_strong_parts_PPACF_a_sled_and_small_parts and 5_launcher_strong_parts_PPACF_b_tall_parts. The third black file, c_motor_side, is for the motor: **not needed before the first spring**."),
+PLAIN = [("The files: 4h and 3d; the black parts of the motor side are 2e and 5e, for later.", "Three files, in this order: 5_launcher_strong_parts_PPACF_a_sled_and_small_parts, then 5_launcher_strong_parts_PPACF_b1_yoke_and_sleeve, last 5_launcher_strong_parts_PPACF_b2_winch_shaft_and_collar. The fourth, c_motor_side, is for the motor: **not needed before the first spring**. File 6 (disc, ring, cover) comes last of all."),
          ("The numbers are used in the steps; the letters below only show where each part lies on its plate.", "The numbers are used in the steps."),
          ("| 1 (right) | PPA-CF (4h) |", "| 1 (right) | the strong black parts |"), ("| 2 | PPA-CF (4h) |", "| 2 | the strong black parts |"),
          ("| 3, if you have a third one | PPA-CF (4h) |", "| 3, if you have a third one | the strong black parts |"),
@@ -453,10 +453,41 @@ PLAIN = [("The files: 4h and 3d; the black parts of the motor side are 2e and 5e
          ("did in stages 3 and 4", "did in BOOK_1"), ("This stage joins", "This part joins"), ("In this stage only", "On this sheet only"), ("In this stage", "On this sheet"), ("This stage shows", "This part shows"),
          ("**No spring on the plain plastic parts.**", "**No spring on the plain plastic parts. Look for the small sunk S** on the sled, the yoke, all four spring pins, the gear axle, the launch sleeve and the winch shaft: **no S, no spring.** (The two keys and the collar have no room for one.)"),
          ("this stage works without the line", "this part works without the line"), ("from stage 2", "from part A"), ("Winch gear from stage 3", "Winch gear")]
+# less to measure, nothing to buy (his rules): a bank card is 0.76 mm thick (ISO 7810), five are 3.8 mm; half its long side is 43 mm; the long side of an A4 sheet is 29.7 cm
+BLACK = """
+## Changing the motor side to the strong black parts
+
+After test 3, before the first spring. File 5_launcher_strong_parts_PPACF_c_motor_side: winch gear, main shaft, motor shaft, small gear. File 6_motor_strong_parts_PPACF: cover, drive disc, loose ring. **Weigh the roll before each: 140 g for each file. Not enough: buy nothing, ask us, and no test 4.**
+
+1. Springs off, sled at the front, yellow plug out, big battery out. Take the motor's two wires off the driver. Jetson out, **then the third lever off (screw C): the motor unit does not come out past it.** 2 screws of the motor plate's foot, unit out to the right. Hold it, it falls over.
+2. Main shaft and main gear off by hand. The two bits of filament out, small gear off. Motor flat on the table, shaft up: 3 screws, plate off. The old cover screws out, cover straight up, then shaft, ring and disc. Two fingers lift the disc by its two blocks. **Look at the plain parts:** bent, shiny or a slot that got wider? Photo. (Is the disc screwed on? First its 4 screws.)
+3. The 3 brass inserts out of the plain cover: a screw half way in, the hot iron on the brass, pull the screw with pliers. Into the black cover with 280 °C.
+4. The black parts go on as in part A, steps 3 to 10. Then its test 1. Do not skip it.
+5. Winch gear: long bar off (2 screws), the three gears off, its own screw out. Black one on, all back as in "Gear stand", steps 3 to 5.
+6. Unit, lever and wires back, test 1 by hand, two new bits of filament, then tests 2 and 3 once more.
+"""
+EASY = {"2_motor": [("cut 40 mm long", "cut 4 cm long: half the long side of a bank card"),
+                    ("perhaps a drill with a 2.5 mm bit", "perhaps a drill with a 2.5 mm bit (none: buy nothing, and tell us if the second pin of the wheel is loose)"),
+                    ("between 0.3 and 1 mm", "you feel it, but it is not more than a bank card is thick"),
+                    # built once in the head: docs/review/attack_launcher/by_hand/BY_MOTOR.md
+                    ("Grease the teeth of the white wheel and the worm again.", "**Try it in your hands:** the shaft (4) must turn in the new cover and in the motor plate, the small gear must slide onto it. Stiff: cut off strings. Still stiff: stop, never press. Then grease the teeth of the white wheel and the worm again."),
+                    ("The disc must lie flat on the wheel.\n", "The disc must lie flat on the wheel, it must not rock. **See that it holds:** you see the second pin in its slot. Turn the disc by its two blocks: it gives less than 1 mm at its edge, then the wheel stops it. It gives more: the pin is loose, step 5.\n"),
+                    ("If it stands off, something under it is too high: stop and send a photo.", "It stands off by 4 mm or more: the ring or the shaft sits a quarter turn wrong, or the pin is not in its slot. **Never pull it down with the screws.** Still off: stop and send a photo."),
+                    ("The holes are deep, no finger gets in there:", "Each must go in at least 4 full turns (our cover is thicker than the steel one), else stop. The holes are 23 mm deep and 9 mm wide: a thin screwdriver or key goes in, a nut spanner does not, and no finger:"),
+                    ("More: take the cover off and put", "It moves by half a finger: the ring (3) is missing. A little too much: take the cover off and put")],
+        "4_launcher": [("A luggage scale that goes to 15 kg,", "A luggage scale that goes to 15 kg (none: the stick that shows kilos, PULL_WITHOUT_A_SCALE, and pull 1 kg more each time),"),
+                       ("a tape measure,", "a tape measure (none: a cord with a knot after every long side of an A4 sheet, that is 30 cm),"),
+                       ("up to 4 mm at the start", "up to 4 mm at the start (five bank cards on each other)"), ("It gives more than 4 mm:", "It gives more:"),
+                       ("less than 1 mm: good.", "less than 1 mm: good. (A bank card is nearly as thick.)")],
+        "5_all_together": [("9 m (not more: it would climb over the rim)", "9 m (not more: it would climb over the rim), about ten big steps"),
+                             ("The strong black parts must be in before any spring goes on.", "The strong black parts must be in before any spring goes on: those of the launcher as BOOK_3 says, those of the motor side after test 3 (last page)."),
+                             ("Stop and send a photo when:", "**After 5 shots with springs the motor rests 30 minutes** (calculated: it warms by about 33 degrees and needs that long to lose two thirds). Stop and send a photo when:"),
+                             ("**Before test 4:** same place,", "**Before test 4:** the strong black parts of the motor side are in (last page). Same place,"),
+                             ("\n## Send back\n", BLACK + "\n## Send back\n")]}
 # these files are printed in another order than the stages: the big deck tile comes last (tools/book_of_plates.py), so step 3 needs a second stand
 STAND = [("The big deck tile alone, without the small one, is your stand. Slide the foot of the right side plate (1, the one with the big SQUARE hole) back under the bridge on the tile until it stops, lower its front: "
           "the foot drops behind the low step. 1 screw at the front of the foot, and the plate stands by itself.",
-          "The right side plate (1, the one with the big SQUARE hole) needs a stand: the big deck tile or two equal piles of heavy books. **Books:** the plate stands upright between the two piles. "
+          "The right side plate (1, the one with the big SQUARE hole) needs a stand: the big deck tile or two piles of heavy books. **Books:** the plate stands upright between the two piles, right up to 14 cm high, left only 8 cm: the gears pass over it. The left pile goes away before the left plate comes. "
           "**Tile:** alone, without the small one. Slide the foot of the plate back under the bridge on the tile until it stops, lower its front: the foot drops behind the low step. 1 screw at the front of the foot, and the plate stands by itself."),
          ("Now take the screw out of the foot, slide the launcher forward and lift it off the tile: it stands on its own two feet.",
           "Now it stands on its own two feet: take the books away, or take the screw out of the foot, slide the launcher forward and lift it off the tile.")]
@@ -475,6 +506,9 @@ def _stage_md(name, title):
     assert name.startswith(("0", "1")) or s.count(WHICH[1]) == 1, (name, "the line which set to follow has changed")
     s = s.replace(WHICH[1] + "\n\n", "")
     for a, b in PLAIN:
+        s = s.replace(a, b)
+    for a, b in EASY.get(name, ()):
+        assert s.count(a) == 1, (name, "a place with something to measure has changed", a)
         s = s.replace(a, b)
     if name == "5_all_together":                             # the emergency list: the whole of it on one page
         h = "\n## It is drawn and the motor does not run any more\n"

@@ -7,7 +7,8 @@
 It knows the files of both pages: the garden pulls (ENTER_PULLS.html) and the one text file of all other tests (testkit/enter.html, "Send all results").
 For every small test it says ONE sentence, what it means and what you do next, by the rule on that test's own sheet (small_tests.py). Tests without a box on the phone: copy a table from paper/, fill it in, give it to me.
 It never guesses a number. What it cannot read it leaves out, and it says so in plain words. Rules fixed before the first pull:
-  * Two questions: long screw against thick stick (main), long screw against middle stick (control). Round by round, 97 % range, at least 5 rounds.
+  * Two questions: long screw against thick stick (main), long screw against middle stick (control). Round by round, 97 % range, 12 whole rounds.
+  * No answer before 12 whole rounds in the same ground: until then only how many rounds there are, no kilos, no comparison, no picture. The line "# ended: settled soil" above the table: nobody goes on there, no answer, the pulls are kept.
   * Two steps. After 12 rounds: yes, no or between = finished. "Not decided" and under half way = stop, no clear difference in this ground. Half way or more = 8 more rounds on another day, rounds 41 to 48, and the same range once more from all of them. That is the last answer. Rounds up to 40 are step 1. Whoever looks twice is fooled more often by luck, so the range is 97 %, not 95 %.
   * A stone, a jerk or something broken takes out that one pull. A round in which one of the two was stopped at its limit is not in the ratio, but it is counted aloud.
   * Two days are fine for the ratio, because every round was pulled in one go. The kilos are given for each day alone. Two grounds are not put together: the program asks if it was a slip of the finger (--ground).
@@ -19,7 +20,7 @@ Needs numpy, scipy, matplotlib, Pillow."""
 import argparse, base64, csv, glob, html, io, json, math, os, re, shutil, statistics as st, subprocess, sys
 H = os.path.dirname(os.path.abspath(__file__)); K = os.path.dirname(H); REPO = os.path.abspath(os.path.join(H, *[".."] * 4)); sys.path.insert(0, K)
 import garden_analyse as A
-THREE = ("thick stick", "long screw", "middle stick"); QUESTIONS = (("long screw", "thick stick"), ("long screw", "middle stick")); STOP, PLAN, DAY_TWO, ODD, STEP1, LAST = 15.0, 12, 7, 2.5, A.STEP1, 48
+THREE = ("thick stick", "long screw", "middle stick"); QUESTIONS = (("long screw", "thick stick"), ("long screw", "middle stick")); STOP, PLAN, DAY_TWO, ODD, STEP1, LAST = 15.0, A.PLANNED, 7, 2.5, A.STEP1, 48
 FAKE = re.compile(r"PRETEND|INVENTED|PRACTI[CS]E|MADE.?UP", re.I); KIT = re.compile(r'\{\s*"kit"\s*:\s*"grappstar_testkit"'); HEAD_114 = "**Results (table 11.4 of the test kit)**"; MARK = ("### Garden test: the first real numbers", "*The garden numbers end here. The program from_phone.py wrote them, do not change them by hand.*")
 NAMES = {"thick": "thick stick", "thick peg": "thick stick", "long": "long screw", "screw": None, "stick": None, "mid": "middle stick", "middle": "middle stick", "mid stick": "middle stick", "middle peg": "middle stick", "thin": "thin stick", "wide": "wide screw", "drill": "dart's drill"}
 ENDS = {"out": "out", "limit": "limit", "broke": "broke", "broken": "broke", "stone": "stone", "jerk": "stone", "slipped": "stone", "stopped": "limit"}
@@ -125,9 +126,9 @@ def clean(text, up=False):
     if len(G) > 1:                                                 # the plan: the same ground on both mornings. Each ground counts alone, rounds are only put together after a clear answer
         L = sorted(G, key=lambda s: (-len(G[s]), min(G[s]))); each = ", ".join(f"{spans(G[s])} in {s}" for s in sorted(G, key=lambda s: min(G[s])))
         if not re.search(r"^# grounds: two", text, re.M): raise Ask(f'There are two grounds in this table: {each}. Ask the person who pulled: was it really another ground, or a slip of the finger? Then start me again with one of these:\n    --ground two                 really another ground: each one counts alone\n' + "\n".join(f'    --ground "{s}"{" " * max(1, 18 - len(s))}a slip: every round was pulled in {s}' for s in L))
-        said.append(f"Two grounds, asked and answered: {each}. Each ground counts alone. This answer is about {L[0]}, {len(G[L[0]])} rounds; the others are not in it."); P = [p for p in P if p["soil"] == L[0]]; good = [p for p in good if p["soil"] == L[0]]
+        said.append(f"Two grounds, asked and answered: {each}. Each ground counts alone. This answer is about {L[0]}, {len(G[L[0]])} rounds; the others are not in it." + "".join(f" In {s}: {w}" for s in L[1:] for w in [running([p for p in P if p["soil"] == s], ended_in(text), True)] if w)); P = [p for p in P if p["soil"] == L[0]]; good = [p for p in good if p["soil"] == L[0]]
     for q in odd(good): said.append(f"Look again: round {q['round']}, {q['piece']}, {q['kg']:.2f} kg is far from the other pulls of this piece (middle {q['other']:.2f} kg)." + (f" In newtons it would fit: {q['kg']:.2f} N are {q['kg'] / A.G:.2f} kg." if q["newton"] else "") + " It stays in, I do not take out numbers because they look odd.")
-    main = [p for p in P if p["piece"] in THREE]; last = max([PLAN] + [p["round"] for p in main if p["round"] <= STEP1]); plan = [*range(1, last + 1), *range(STEP1 + 1, max([STEP1] + [p["round"] for p in main]) + 1)]
+    main = [p for p in P if p["piece"] in THREE]; last = max([0 if A.whole_rounds(main)[0] < PLAN else PLAN] + [p["round"] for p in main if p["round"] <= STEP1]); plan = [*range(1, last + 1), *range(STEP1 + 1, max([STEP1] + [p["round"] for p in main]) + 1)]
     for n in THREE:
         no = [r for r in plan if not any(p["round"] == r and p["piece"] == n for p in main)]
         if no and any(p["piece"] == n for p in main): said.append(f"The {n} has no line in round{'s' if len(no) > 1 else ''} {', '.join(map(str, no))}. {'These rounds do' if len(no) > 1 else 'This round does'} not count for the {n}.")
@@ -160,8 +161,8 @@ def odd(good):
 def one(good, a, b): return A.compare([dict(p) for p in good], a, b, steps=False)
 def word(c): return "few" if "ratio" not in c else "more" if c["low"] > 1 else "less" if c["high"] < 1 else "open"
 def answer(good, P=()):
-    """both questions, once with everything and once without the odd numbers; the garden is one of: yes, no, between, muddle"""
-    O = {(p["round"], p["piece"]) for p in odd(good)}; rest = [p for p in good if (p["round"], p["piece"]) not in O]; Q = []
+    """both questions, once with everything and once without the odd numbers (they leave the ratio, their round stays counted); the garden is one of: yes, no, between, muddle"""
+    O = {(p["round"], p["piece"]) for p in odd(good)}; rest = [dict(p, end="limit") if (p["round"], p["piece"]) in O else p for p in good]; Q = []
     for a, b in QUESTIONS:
         c = one(good, a, b); w = word(c); w2 = word(one(rest, a, b)); Q.append(dict(a=a, b=b, **c, says="shaky" if O and w != w2 and "few" not in (w,) else w))
     spoiled = [dict(p, kg=p["typed"], end="out") for p in P if p.get("typed") and p["piece"] in THREE]                # the pulls called stone, jerk, slipped or broke whose kilos were written down
@@ -170,17 +171,27 @@ def answer(good, P=()):
         if w != "few" and q["says"] in ("more", "less", "open") and w != q["says"]: q["says"] = "spoiled"
     t, m = Q[0]["says"], Q[1]["says"]
     return Q, "between" if (t, m) == ("less", "more") else "yes" if m == "more" else "no" if t == "less" else "muddle"
-def decide(good, P):
+def ended_in(text):
+    """the grounds where nobody goes on: the line "# ended: settled soil" above the table"""
+    return {x.strip().lower() for x in re.findall(r"^#[ \t]*ended[ \t]*:[ \t]*(\S[^\n]*)$", text, re.M | re.I)} | (set(A.SOILS) if re.search(r"^#[ \t]*no more rounds", text, re.M | re.I) else set())
+def running(P, ended=(), two=False):
+    """the one sentence while a ground has fewer than 12 whole rounds, else nothing. The words and the counting stand in garden_analyse.py, the phone page has the same"""
+    n, bad, gap = A.whole_rounds(P); return A.rounds_words(n, PLAN, bool(P) and P[0]["soil"] in ended, bad, 0 if two else gap)      # two grounds, asked and answered: the numbers just go on
+def decide(good, P, ended=(), two=False):
     """the two steps: (questions, garden, step, the pulls that were used, all lines that were used, what to say about it)"""
-    up_to = lambda v: [p for p in v if p["round"] <= STEP1]; main = [p for p in P if p["piece"] in THREE]; more = sorted({p["round"] for p in main if p["round"] > STEP1}); top = len({p["round"] for p in main if p["round"] <= STEP1}); Q, kind = answer(up_to(good), up_to(P)); said = [f"There are only {top} rounds so far. The answer counts after round {PLAN}: go on, also if it looks clear now."] if top < PLAN else []
-    if kind == "muddle" and top >= PLAN:
+    up_to = lambda v: [p for p in v if p["round"] <= STEP1]; main = [p for p in P if p["piece"] in THREE]; more = sorted({p["round"] for p in main if p["round"] > STEP1}); w = running(main, ended, two)
+    if w: return [dict(a=a, b=b, rounds=0, lost=0, says="early") for a, b in QUESTIONS], "early", 1, up_to(good), up_to(P), [w]          # nothing that shows a tendency
+    Q, kind = answer(up_to(good), up_to(P)); said = []
+    if kind == "muddle":
         on, w = A.goes_on(*Q); said.append(f"Not decided after round {PLAN}. {w[:1].upper() + w[1:] or 'Too few usable rounds'}. " + ("Half way or more: 8 more rounds are worth it." if on else "Under half way: stop.")); kind = kind if on else "stop"
     if kind != "muddle" or not more: 
         if more: said.append(f"The first {PLAN} rounds had ended the test. The rounds from {STEP1 + 1} on are not used: nobody pulls on until the answer looks better.")
         return Q, kind, 1, up_to(good), up_to(P), said
-    Q, kind = answer(good, P); n = len({p["round"] for p in good if p["round"] > STEP1 and p["piece"] in THREE})
-    return Q, kind, 2, good, P, said + [f"The first {PLAN} rounds did not decide, so the rounds from {STEP1 + 1} on count too."] + ([f"Only {n} of the 8 more rounds are there. This is not the last answer: go on to round {LAST}."] if n < 8 else [])
-SAYS = dict(more="clearly more", less="clearly less", open="not decided", few="fewer than 5 rounds, no verdict", shaky="not decided, because the answer hangs on one odd number", spoiled="not decided, because the pulls that were left out would change the answer")
+    n = len({p["round"] for p in good if p["round"] > STEP1 and p["piece"] in THREE})
+    if n < 8: return Q, kind, 1, up_to(good), up_to(P), said + [f"Only {n} of the 8 more rounds are there: go on to round {LAST}. They count when all 8 are done, this answer is still the one of the first {PLAN}."]
+    Q, kind = answer(good, P)
+    return Q, kind, 2, good, P, said + [f"The first {PLAN} rounds did not decide, so the rounds from {STEP1 + 1} on count too."]
+SAYS = dict(early=f"no answer before round {PLAN}", more="clearly more", less="clearly less", open="not decided", few="too few rounds with both pieces, no verdict", shaky="not decided, because the answer hangs on one odd number", spoiled="not decided, because the pulls that were left out would change the answer")
 
 
 def sentences(good, P, Q):
@@ -294,7 +305,15 @@ def run(fn, up=None, out=None, report=False, root=REPO, two=None, ground=None):
             if fake: h.write("# PRETEND, INVENTED DATA, NOT A MEASUREMENT\n")
             w = csv.writer(h); w.writerow("soil,round,piece,kg_first_5cm,kg_60_to_120cm,end,note".split(",")); [w.writerow([p["soil"], p["round"], p["piece"], f"{p['kg']:.3f}", 0 if p["end"] == "out" else "", p["end"], ("PRETEND " if fake else "") + p["note"]]) for p in rows]
         return f
-    Q, kind, step, good, P, words = decide(good, P); said += words; level = save(good, "clean_table.csv"); upf = save(ug, "clean_table_up.csv") if ug else None; A.read(level)
+    Q, kind, step, good, P, words = decide(good, P, ended_in(text), bool(re.search(r"^# grounds: two", text, re.M))); said += words
+    if kind == "early":                                              # before 12 whole rounds: how many pulls, and nothing else
+        if report: raise Stop(words[0] + " Nothing goes into the report before that.")
+        said = [re.sub(r" \(middle [\d.]+ kg\)", "", x) for x in said if x not in words and not x.startswith("The ground changed between")]; T = "| Piece | Pulls that count |\n|---|---|\n" + "\n".join(f"| {n} | {sum(p['piece'] == n for p in good)} |" for n in THREE); m = "**PRETEND: made-up numbers, nothing was measured**\n\n" if fake else ""; w = ("PRETEND: " if fake else "") + words[0]; E = html.escape; save(good, "clean_table.csv")
+        for f in glob.glob(os.path.join(out, "*figure.png")) + glob.glob(os.path.join(out, "*table.md")): os.remove(f)
+        open(os.path.join(out, pre + "table.md"), "w", encoding="utf-8").write(m + T + "\n"); t = "\n".join([w, "", "WHAT WAS LEFT OUT OR CHANGED", *[f"- {x}" for x in said], "", "Before that I show no kilos and no comparison: whoever looks early and stops when it looks good is fooled by luck.", "", T]); open(os.path.join(out, pre + "result.txt"), "w", encoding="utf-8").write(t + "\n"); S = [f"In one garden we pulled three printed pieces level out of the ground, {sum(p['piece'] in THREE for p in good)} usable pulls. {words[0]}"]
+        json.dump(dict(pretend=fake, garden=kind, step=1, questions=Q, said=said, may=S), open(os.path.join(out, pre + "result.json"), "w"), indent=1)
+        open(os.path.join(out, pre + "RESULT.html"), "w", encoding="utf-8").write(f"<!DOCTYPE html><meta charset=utf-8><meta name=viewport content=\"width=device-width\"><title>{pre}Garden test</title><style>body{{font:16px/1.4 Arial,sans-serif;max-width:60em;margin:1em auto;padding:0 1em;color:#111}}</style><h1>Garden test</h1><p><b>{E(w)}</b></p><ul>" + "".join(f"<li>{n}: {sum(p['piece'] == n for p in good)} pulls that count</li>" for n in THREE) + "</ul><h2>What was left out or changed</h2><ul>" + "".join(f"<li>{E(x)}</li>" for x in said) + "</ul>"); return dict(out=out, fake=fake, kind=kind, step=1, Q=Q, said=said, may=S, words=words[0], text=t)
+    level = save(good, "clean_table.csv"); upf = save(ug, "clean_table_up.csv") if ug else None; A.read(level)
     S = sentences(good, P, Q); T = table(good, P, Q); u = {}
     for p in ug: u.setdefault(p["round"], {})[p["piece"]] = p["kg"]
     u = [v for v in u.values() if "long screw" in v and "thick stick" in v]; upline = f"Straight up the long screw held more than the thick stick in {sum(v['long screw'] > v['thick stick'] for v in u)} of {len(u)} rounds." if u else ""

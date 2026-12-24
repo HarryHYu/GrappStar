@@ -1,0 +1,21 @@
+best moment of both / sum of both best holds: middle (unlucky 10 of 100 to lucky 10 of 100). 0.85 was guessed. One stick alone is about 0.5 to 0.6 here (the better of the two)
+                                   0 cm                0.1 cm                0.5 cm                  1 cm                  2 cm     one alone   way of the cord at the best hold of one, mm
+   dry sand         0.98 (0.96 to 0.99)   0.98 (0.96 to 0.99)   0.98 (0.94 to 0.99)   0.97 (0.92 to 0.99)   0.92 (0.86 to 0.95)          0.48   12 (7 to 18)
+   damp sand        0.98 (0.94 to 1.00)   0.98 (0.94 to 0.99)   0.98 (0.92 to 0.99)   0.95 (0.86 to 0.98)   0.89 (0.81 to 0.94)          0.48   10 (6 to 13)
+   dug bed          0.99 (0.98 to 1.00)   0.99 (0.98 to 1.00)   0.98 (0.96 to 0.99)   0.97 (0.94 to 0.99)   0.92 (0.87 to 0.94)          0.48   19 (15 to 23)
+   settled soil     0.98 (0.95 to 1.00)   0.98 (0.95 to 0.99)   0.97 (0.92 to 0.99)   0.95 (0.87 to 0.98)   0.88 (0.81 to 0.94)          0.48   14 (9 to 19)
+   firm lawn        0.97 (0.90 to 0.98)   0.96 (0.90 to 0.98)   0.93 (0.86 to 0.97)   0.90 (0.81 to 0.94)   0.83 (0.75 to 0.89)          0.48   10 (7 to 13)
+
+the hardest case: a stick that has given way soon holds nothing at all (rest 0), 10 of 100 unlucky: 
+   dry sand      0 cm 0.86, 0.1 cm 0.85, 0.5 cm 0.72, 1 cm 0.61, 2 cm 0.57
+   damp sand     0 cm 0.85, 0.1 cm 0.85, 0.5 cm 0.68, 1 cm 0.60, 2 cm 0.56
+   dug bed       0 cm 0.97, 0.1 cm 0.97, 0.5 cm 0.92, 1 cm 0.84, 2 cm 0.70
+   settled soil  0 cm 0.92, 0.1 cm 0.90, 0.5 cm 0.79, 1 cm 0.67, 2 cm 0.60
+   firm lawn     0 cm 0.83, 0.1 cm 0.81, 0.5 cm 0.72, 1 cm 0.63, 2 cm 0.57
+
+slack hidden in a cord 25 cm long that bows in the middle by: 0.5 cm = 0.3 mm, 1 cm = 1.1 mm, 2 cm = 4.3 mm, 3 cm = 9.6 mm
+best hold of one, kg, middle and unlucky: dry sand 0.4 / 0.2, damp sand 1.9 / 0.9, dug bed 1.7 / 0.8, settled soil 5.2 / 2.7, firm lawn 13.3 / 7.6   -> a pull of 2 kg before the test tears one stick out where that is under 2
+a stick is lost by 2 kg on it alone, of 100: dry sand 100, damp sand 72, dug bed 82, settled soil 0, firm lawn 0
+cord tied while the front stick still stands 5 cm too high: 5 mm of slack once it is in
+seven rounds: two win 6 or 7 by pure luck in 6 of 100, 7 in 1; if two really hold 1.7 times one, they win 6 or 7 in 87 of 100, and the range for the ratio is about 1.2 to 2.5
+two scoops 35 cm apart on two cords of 2 m: each is pulled 5.0 degrees sideways (40 cm: 5.7). A stick beside a scoop adds at most 8 %. If one scoop holds in 85 of 100 and the two are independent: at least one 98, both 72

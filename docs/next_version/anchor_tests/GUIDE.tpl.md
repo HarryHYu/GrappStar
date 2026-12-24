@@ -33,7 +33,7 @@ Luggage scale (none: PULL_WITHOUT_A_SCALE), two phones (one films, one ticks), p
 | Dug not long ago. The thumb goes in several cm, easily | dug bed |
 | Moist, not dug for months. The thumb goes in several cm with a good push | settled soil |
 | Full of roots. The thumb only makes a dent | firm lawn |
-| Only a fingernail marks it, or it is full of stones | do not test here |
+| Only a fingernail marks it, or it is full of stones | do not test here. Dry: GARDEN_DAY, water |
 
 **Jar test** (start first): fill a third of the jar with soil, add water to three quarters and a drop of washing-up liquid. Shake for 3 minutes, put it down. Mark the height after 1 minute (that is the sand) and after 2 days (that is all). Write both on the form. **Each morning also one closed jar of soil from beside the patch,** five presses of the thin rod, weight of a litre (GARDEN_DAY).
 
@@ -97,7 +97,7 @@ Luggage scale (none: PULL_WITHOUT_A_SCALE), two phones (one films, one ticks), p
 
 **What would prove the sums wrong**
 
-- The middle one of at least 5 pulls lies outside the range in the first table.
+- After 12 whole rounds the middle pull of a piece lies outside the range in the first table.
 - The long screw divided by the wide screw comes out clearly under 1.1 in moist soil.
 - The long screw clearly beats the thick stick. The sums say that a thread is worth at most its full width against a level pull. **Clearly under the thick stick and level with the middle one: then only the core counts.** The same question for the dart's drill and the thin stick.
 - The plate holds less than the thick stick. The sums say about 4 to 6 times more, because it cannot tip over. Do not change the prediction afterwards.

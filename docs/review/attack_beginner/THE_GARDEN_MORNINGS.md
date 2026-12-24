@@ -17,7 +17,7 @@
 | "The kilos stay empty" and "your guess first" were read too late | First words over the table, first words of the morning |
 | Who holds which phone? Who says what? The helper said the piece aloud, so the film reader knew it | "One pull" is five moves with a name before each: You, Helper. The helper says only the slip number |
 | The scale switched itself off before the pull | "Scale on last" |
-| Watered once, not before day two. Two different grounds, no box for it | "The same the evening before day two", and a box for the cans |
+| Watered once, not before day two. Two different grounds, no box for it | Two evenings before, 30 litres a square metre, day two the same one evening later (sums: `docs/next_version/dry_ground`), and a box for the litres |
 | Two fields of 5 x 6 places do not fit into the 3 x 3 m that the adult showed | 4 rows of 8. Day two: 4 rows behind them. Both together 2.8 x 2.8 m (calculated) |
 | A round broke off: do its good pulls count? Which order? | Stop at once, the whole round again, same order. Only the new three count. `scripts/after_a_test.py` did it like that already |
 | The film reader had no paper and did not know what a jerk is | A strip to cut off, with both words explained |
@@ -32,10 +32,41 @@ Each of the six possible orders comes once a morning. In rounds 1 to 3, and agai
 
 ## Not solved
 
-- Nobody has played the new pages yet.
 - If the helper leaves, the morning ends. The parent can step in, but then somebody else must read the films.
 - The person who pulls sees the piece. Only the reading is blind.
 
+## Played a second time, with the new pages 7 and 8
+
+24 December 2026, two other fresh readers, invented numbers, from Saturday afternoon to the last evening. Minutes are GUESSED by the readers. The careful one had a hose. The lazy one had two cans, and a hole that was still dry on Sunday.
+
+| | careful, hose | lazy, cans |
+|---|---|---|
+| water, both days together | 65 min | 70 min, and only two thirds of the litres |
+| day one / day two | to 9:15 / to 9:05 | to 9:35 / to 9:20 |
+| all 12 rounds, with two rounds again | yes | yes, one day later |
+| kilos of a counting round in a wrong box | none | none. One in a void round: two slips stuck together |
+
+**What tripped them, and what is different now**
+
+| What went wrong | Now |
+|---|---|
+| The strip had 2 empty lines, they needed 3 and 5. The parent wrote in the margin | A line for every slip, also 51 to 56, 61 to 66, 37 and 38 |
+| A round was done again, the old kilos stood there as if they counted | A box "void" beside each round, and the rule on the form itself |
+| The far row is over 1 m away. Both stepped or knelt on fresh places, one on the wet rows of day two | A path between the two fields, with a small picture. Pieces go in from the path (1 m wide since the third play) |
+| 6 square metres and 17 cans did not fit their 9 litre cans | 5 square metres (3.2 x 1.6 m, calculated) = 16 cans of 10 litres, said on the page |
+| The water rules stood on a page for Sunday, the water is on Saturday | Page 1: read page 7 on Saturday |
+| The hole came last, everything was packed already | The hole is first. "10 litres more on every square metre, dig again. Both days move." |
+| "Cord slipped" had no letter on the strip, "lost track" no word on the form | x on the strip, "lost track" under "other" |
+| "The program then says": which program? | "Send it: the chat works it out" |
+
+**Not solved:** without a hose the water is 34 walks with a can for two days. The lazy reader would not do all of it. Then the word on the form is the true number of litres, and the ground may still be hard below.
+
+## Played a third time, only pages 7 and 8
+
+One more fresh reader, 24 December 2026, invented numbers, three rounds done again. 12 whole rounds, **every kilo in its right box**, both mornings over before 9:15 (guessed). The void box, the slip numbers and the strip worked each time.
+
+The place did not: with a path of 60 cm the toes lay on day two's wet rows, and the water of two days needs more than 3 x 3 m. Now: **path 1 m from row to row, place 3.2 x 3.8 m, 3 m free on both sides** (calculated), the picture with these numbers stands on page 8. The rows "again" now say "round" and "piece" beside the lines. A round with j, s or x is not whole. Day two has no practice pull. After these last changes nobody has played it again.
+
 ## How long is the thin folder?
 
-`docs/build/thin/measure.py`: about 5,900 words, **about 41 minutes for all 12 pages** at 130 words a minute (words CALCULATED, speed GUESSED). The long sheets for the same days: 162 minutes. Page 1 now says which pages to read when: today 1, 2, 4, 10 (about 13 minutes), Sunday 27 December 5 to 8 (14), Tuesday 9 (4), Friday 8 January 11 and 12 (6). Page 3 is for a parent (3 to 4).
+`docs/build/thin/measure.py`: about 6,200 words, **about 43 minutes for all 12 pages** at 130 words a minute (words CALCULATED, speed GUESSED). The long sheets for the same days: 162 minutes. Page 1 now says which pages to read when: today 1, 2, 4, 10 (about 14 minutes), Saturday 7, Sunday 27 December 5, 6, 8 (15 together), Tuesday 9 (4), Friday 8 January 11 and 12 (6). Page 3 is for a parent (3 to 4).

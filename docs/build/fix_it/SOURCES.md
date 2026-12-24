@@ -1996,7 +1996,6 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 |  |  | docs/build/one_motor/ONE_MOTOR.pdf page 1 | two bare ends never touch |
 |  |  | docs/build/one_motor/ONE_MOTOR.pdf page 2 | The tail goes up and over the nose and lands on the other |
 | `om_hum` | Question: Dart test: is it the second time that it stood still or went over your stop number? | docs/build/one_motor/ONE_MOTOR.pdf page 2 | Let go at once when the leg stands still for one second, or the mA stay above your stop number for one second. |
-|  |  | docs/build/one_motor/ONE_MOTOR.pdf page 1 | That is the |
 |  |  | docs/build/one_motor/ONE_MOTOR.pdf page 2 | A blocked motor can round off the small six-sided piece. |
 | `om_hum1` | Answer: Find what holds the leg. Then one more try | docs/build/one_motor/ONE_MOTOR.pdf page 2 | tape both drills to the body, not over the leg |
 |  |  | docs/build/one_motor/ONE_MOTOR.pdf page 2 | Dart on its back on the floor, 40 cm free all round. |

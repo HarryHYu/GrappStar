@@ -41,7 +41,7 @@ Turning twice as hard changes little: the rover lifts first anyway.
 | 3 kg | 23, 7 N | 56, 20 N | 94, 45 N | 18, 7 N | **0**, 5 N |
 | 5 kg | 43, 19 N | 66, 33 N | 86, 48 N | 43, 20 N | **0**, 6 N |
 
-The system team checked the formula with 66 pulls that others measured (`../hold_checked`, helper/attack-dart 0f54c6e7). Our second, much lower formula did not fit and is gone. They found no measured pull of a small screw with a thread in garden soil. **Above 49 N the plastic can break first.**
+The system team checked the formula with 66 pulls that others measured (`../hold_checked`, helper/attack-dart 0f54c6e7). Our second, much lower formula did not fit them, so all holds here use the high one. **Later the same day a test was found that fits only the low one.** With it no screw of a 3 kg rover passes ([both ends](../../anchor_tests/LOW_END.md)). They found no measured pull of a small screw with a thread in garden soil. **Above 49 N the plastic can break first.**
 
 **Important: half way in is much worse than it looks,** and half way in is the usual case. The line then pulls above the ground and levers the screw out. Left of the hold: 92 % all the way in, 67 % at 8 cm, **46 % at 6 cm, 28 % at 4 cm.** So under 8 cm: screw it out and try another spot.
 

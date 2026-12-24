@@ -7,7 +7,7 @@
 | Your number | How you get it | Good if |
 |---|---|---|
 | **A. Cart** | [Sand morning 1](../next_version/which_ground/SAND_DAY.md): drag the 5 kg test cart (it stands in for the rover), sunk to its axles, while a helper turns its wheels. Take the middle of the six pulls from the sheet's table, which already counts the helper's own push | **under 2.5 kg** (our guess: 1.7) |
-| **B. Screw** | [First hour](../next_version/set_before/machine/FIRST_HOUR.md): the small screw in the garden | **2 of the first 3 hold 2.5 kg, then 8 of 10 new ones** (if fewer than 2 of the first 3 hold, it has failed and you need no ten; we guess this happens in about 15 of 100 gardens) |
+| **B. Screw** | [First hour](../next_version/set_before/machine/FIRST_HOUR.md): the small screw in the garden | **2 of the first 3 hold 2.5 kg, then 8 of 10 new ones** (if fewer than 2 of the first 3 hold, it has failed and you need no ten; we guess this happens in about 15 of 100 gardens, by our lower sum for the soil in at most 1) |
 | **C. Scoop** | [Sand morning 2](../next_version/which_ground/SAND_DAY.md): the heavier scoop, laid out by hand. The middle of the five rounds | **holds 4.4 kg or more** (our guess: 5.5) |
 
 **First check that you can read it at all.** Wait if a number is missing, or if a test stopped before all the rounds on its sheet were done. Wait too if it is close: the cart between 2.1 and 2.9 kg, or a scoop at 4.3 kg (its sheet's pass mark is 4.3, our computer sum's is 4.4). Do that test once more. Still close? Then write "too close to call". That is a result too.
@@ -54,6 +54,7 @@ So one good result is enough to change our answer: the report's first page would
 - **The pass marks are ours.** A result just above or just below one says little.
 - **One garden and one sandbox are one place.** A screw that passes in your garden is an answer for your garden, not for every garden.
 - **Our guess for turning wheels may be too kind.** Numbers that other people found suggest about 3 kg for this cart, not 1.7. So do not be surprised if A is not good.
+- **Two of our sums for the hold in soil do not agree.** The 58 / 32 / 10 use the high one. With the low one: none 63, scoop 37, screw 0 ([both ends](../next_version/anchor_tests/LOW_END.md)). "Most likely none" stands with both.
 - **A cart with locked wheels does not decide anything here.** But how hard locked wheels drag stands behind the 58. Three laboratories measured 0.5 to 0.97 of the weight for one wheel. If a rover sunk to its axles drags no more than that, 46 of 100 places end with none. If it drags as much as we guess for our cart, 58, with our guess of this morning 64 ([sum](../next_version/which_ground/locked_from_half.txt)).
 - The drill test of our thrown anchor is not here: it does not change any of these numbers.
 

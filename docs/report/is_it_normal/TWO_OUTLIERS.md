@@ -14,7 +14,7 @@ One thing changed at a time, everything else as in our guess (middle soil, so a 
 | friction 5 degrees less / more | 1.6 / 3.3 | 12 / 23 | our guess, inside the usual range |
 | top 2 cm hold nothing (dry crust) | 1.5 | 10.5 | guess. The sheet's best value has no crust |
 | smooth wedge in front of the stick | 1.8 | 13 | other formula, from textbooks |
-| friction does not help stickiness | 0.6 | 3.6 | our low sum. Pulls of others in such soil were 3 to 9 times stronger |
+| friction does not help stickiness | 0.6 | 3.6 | our low sum. Two tests of others in such soil were 3 to 9 times stronger, one fits it ([both ends](../../next_version/anchor_tests/LOW_END.md)) |
 | soil 10 % heavier | 2.3 | 16.6 | does not matter |
 | roots | not in the sum | not in the sum | no open source with a number for a lawn found |
 

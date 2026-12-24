@@ -2,7 +2,7 @@
 
 Read this page before a judge says it. **Every number of ours is calculated, nothing was tested.** It is for learning. The words you say must be your own.
 
-**Our own answer today: most likely, build none of these machines.** For a stuck rover of 3 kg no machine of ours is worth building in 58 of 100 imagined places. In 32 it is a scoop that a person lays down by hand before, in 10 a small screw. Nothing thrown is among them. These are guesses pushed through one sum ([which way](../next_version/which_way/README.md)). Broad wheels with ribs help more than any of them.
+**Our own answer today: most likely, build none of these machines.** For a stuck rover of 3 kg no machine of ours is worth building in 58 of 100 imagined places. In 32 it is a scoop that a person lays down by hand before, in 10 a small screw (in none by the lower of our two sums for soil). Nothing thrown is among them. These are guesses pushed through one sum ([which way](../next_version/which_way/README.md)). Broad wheels with ribs help more than any of them.
 
 ## Why it could be useless
 

@@ -356,9 +356,9 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 | I begin on 5 January (You begin later? Which line fits?) | `la_5` |
 | I begin on 8 January (You begin later? Which line fits?) | `la_8` |
 | Only two free mornings (You begin later? Which line fits?) | `la_two` |
-| No adult is free in the morning (You begin later? Which line fits?) | `la_adult` |
-| No cable plans came (You begin later? Which line fits?) | `la_plans` |
-| The printer is broken (You begin later? Which line fits?) | `la_print` |
+| Only one free hour (You begin later? Which line fits?) | `la_adult` |
+| No adult is free in the morning (You begin later? Which line fits?) | `la_plans` |
+| No cable plans came (You begin later? Which line fits?) | `la_print` |
 | I begin late, or have little time (Small tests: which one?) | `m_late` |
 
 ## Page by page
@@ -2290,9 +2290,9 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 |  |  | docs/build/started_late/STARTED_LATE.md:11 | Diamond with one test. About 73 of 100 get it done |
 | `la_two` | Answer: No third thing | docs/build/started_late/STARTED_LATE.md:12 | First: page 4, all lines, film two tries. Second: write, open the account, hand in. |
 |  |  | docs/build/started_late/STARTED_LATE.md:12 | Diamond, small: one test, one clip |
-| `la_adult` | Answer: No adult, no garden and no sand | docs/build/started_late/STARTED_LATE.md:13 | Drill and red screw after 4 pm, with an adult. |
+| `la_adult` | Answer: One piece | docs/build/started_late/STARTED_LATE.md:13 | Drill done, plans there: loose page "One hour". |
+|  |  | docs/build/started_late/STARTED_LATE.md:13 | One small test more |
+| `la_plans` | Answer: No adult, no garden and no sand | docs/build/started_late/STARTED_LATE.md:14 | Drill and red screw after 4 pm, with an adult. |
 |  |  | docs/build/started_late/STARTED_LATE.md:9 | Diamond with two tests |
-| `la_plans` | Answer: Nothing deeper than 5 cm | docs/build/started_late/STARTED_LATE.md:14 | Drill, at most 5 cm deep: enough for a yes. Sand, if its owner says yes and says: no pipe. |
-|  |  | docs/build/started_late/STARTED_LATE.md:10 | Diamond with one test or two |
-| `la_print` | Answer: Do what needs no print, do not wait | docs/build/started_late/STARTED_LATE.md:15 | Drill and dart are printed already. Sand with a toy cart needs no print. |
+| `la_print` | Answer: Nothing deeper than 5 cm | docs/build/started_late/STARTED_LATE.md:15 | Drill, at most 5 cm deep: enough for a yes. Sand, if its owner says yes and says: no pipe. |
 |  |  | docs/build/started_late/STARTED_LATE.md:10 | Diamond with one test or two |

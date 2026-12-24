@@ -67,7 +67,7 @@ By everything we know today, in this order:
 5. **A small screw, set before the crossing.** The robot sets it in firm ground, drives on, and should wind itself back if stuck. By our sums a robot of 3 kilograms gets it only 2 to 4 centimetres deep.
 6. **Not our present machine.** As drawn it would weigh about 6 kilograms, and its line would pull so high up that a small robot would tip over.
 
-**So the likeliest answer is: build none of them.** We put all our guesses for a robot of 3 kilograms into one sum. In 58 of 100 imagined places no machine of ours is worth building, in 32 it is the scoop, in 10 the screw (a "place" is one draw of all our guesses; "worth building": it would pass our test marks). Both must be set before it gets stuck. These are guesses: if the scoop holds 30 percent less, only 17 of its 32 are left. For heavier robots it looks worse.
+**So the likeliest answer is: build none of them.** We put all our guesses for a robot of 3 kilograms into one sum. In 58 of 100 imagined places no machine of ours is worth building, in 32 it is the scoop, in 10 the screw (a "place" is one draw of all our guesses; "worth building": it would pass our test marks). Both must be set before it gets stuck. These are guesses: if the scoop holds 30 percent less, only 17 of its 32 are left. By the lower of our two sums for soil the screw has 0. For heavier robots it looks worse.
 
 **Do it again yourself:** sh scripts/run_all_checks.sh in the project folder runs the sums again. It cannot show they are true.
 

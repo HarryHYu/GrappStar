@@ -47,6 +47,7 @@
 
 ## How sure
 
+- **The second sum and the peg use our high sum for the push of the soil.** With the low one the dart holds 3 N instead of 10 in settled soil and 15 instead of 18 in a dug bed, and the peg about 17 N instead of 102. The answer on top stays the same ([both ends](../../anchor_tests/LOW_END.md)).
 - First sum: balance of the whole dart. Second: each drill as a stick pushed along, limited by the thread being levered out. Depth and hold use the same drawn soil. `hold.py`, output `hold.txt`.
 - **Weakest points:** the loose top, and the tipping back: the drills turn in their holes, and we count the hole as unhurt. That is kind to the dart.
 - **What would settle it:** after the hand test, pull the drill level at the depth it reached, 3 times, with the luggage scale.

@@ -21,7 +21,7 @@ One page for the owner of a small rover: [DECIDE.pdf](DECIDE.pdf). 24 December 2
 | | about 30 N when it digs in | three sums agree within a factor of 1.6 | the same | |
 | | whether it digs in | with a front edge filed to 0.3 mm it slides in 4, 5 or 18 of 100 sands (104 g). As printed, 0.5 mm, in 78 by one sum. New files print it at about 0.32 mm: 10 | the same, [EDGE](../scoop_edge/EDGE.md) | drops of the small scoop |
 | | a 250 g plough of others held 75 N | measured by others | [paper](https://aschepelmann.github.io/papers/ICRA2025.pdf) | |
-| 6 Small screw, set before | 10 of 100 in settled soil, 18 in a dug bed, 3 kg rover | calculated twice, from guesses | [one_rule.txt](one_rule.txt) | [first hour](../set_before/machine/FIRST_HOUR.md) |
+| 6 Small screw, set before | 10 of 100 in settled soil, 18 in a dug bed, 3 kg rover. **Both 0 if our low sum for the soil is right** ([both ends](../anchor_tests/LOW_END.md)) | calculated twice, from guesses | [one_rule.txt](one_rule.txt) | [first hour](../set_before/machine/FIRST_HOUR.md) |
 | | turning leaves about half of the push | measured by others | [TURNING](../drill_bite/turning/TURNING.md) | |
 | 7 Everything else | no job where the dart is best for pulling | one list, one judge | [WHERE_THE_DART](WHERE_THE_DART.md) | |
 

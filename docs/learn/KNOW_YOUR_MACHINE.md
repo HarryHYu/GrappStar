@@ -401,7 +401,7 @@ The 49 N stood in the project's papers like a result. It was a guess that had go
 
 ### Most likely, none of them
 
-We put all our guesses for a stuck rover of 3 kg into one sum. In **58 of 100** imagined places no machine of ours is worth building. In 32 it is a scoop that a person lays down by hand before the crossing, in 10 a small screw that is also set before. **Nothing thrown is among them.** The same scoop thrown would free the rover in only 9 to 13 of 100 missions. Broad wheels with ribs help more than any of the machines. These are guesses, not measured chances. What could turn it round: how hard a dug in rover is to pull while its wheels turn slowly. We judge 0.3 of its weight (0 to 0.8). If it needs as much as with locked wheels, the 58 become 98.
+We put all our guesses for a stuck rover of 3 kg into one sum. In **58 of 100** imagined places no machine of ours is worth building. In 32 it is a scoop that a person lays down by hand before the crossing, in 10 a small screw that is also set before (in none, if the lower of our two sums for soil is right). **Nothing thrown is among them.** The same scoop thrown would free the rover in only 9 to 13 of 100 missions. Broad wheels with ribs help more than any of the machines. These are guesses, not measured chances. What could turn it round: how hard a dug in rover is to pull while its wheels turn slowly. We judge 0.3 of its weight (0 to 0.8). If it needs as much as with locked wheels, the 58 become 98.
 
 Two more rules for honest answers. **No answer before all rounds that were planned are done:** 12 in the garden, 6 with the cart in sand, 5 with the scoop. **The same sum on another computer proves the sum, not the machine.**
 

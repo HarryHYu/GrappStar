@@ -27,7 +27,7 @@ SETS = [
          files=[("For_a_parent", SAFE + "FOR_A_PARENT.pdf"), ("TODAY", "docs/build/TODAY.pdf"), ("Small_tests_card_read_before_you_pull", SAFE + "SMALL_TESTS_CARD.pdf"), ("Sign_this_before_the_drill_test", "docs/next_version/drill_bite/expect/EXPECT.pdf"),
                 ("Does_one_drill_bite", "docs/next_version/drill_bite/BITE_TEST.pdf", ["The same test with the printed guide", "With the guide: what changes"], "This page is enough. Pages 2 and 3, a printed guide, are left out here."), ("Pull_it_before_you_take_it_out", "docs/next_version/drill_bite/PULL_IT_THERE.pdf"), ("Photos_of_the_wiper_motor", "base/stages/0_measuring_card/0_measuring_card.pdf"),
                 ("For_an_adult_letter_to_the_police", SAFE + "LETTER_FIREARMS_REGISTRY.md"),
-                ("Tonight_print_this", "docs/next_version/faster_print/PRINT_THESE_NEXT.pdf", ["Print these next In this order", "If a print goes wrong"]),
+                ("Print_this_first", "docs/next_version/faster_print/PRINT_THESE_NEXT.pdf", ["Print these next In this order", "If a print goes wrong", "These wait They lie"]),
                 ("Small_screw_for_a_free_hour", "docs/next_version/set_before/machine/FIRST_HOUR.pdf")],
          more="Today: sheets 2 to 7. For an adult: sheets 1 and 8. The drill test is done? Open envelope 2, your plan is in there. It names the step for everything else, also for the garden test."),
     dict(folder="2_AFTER_THE_DRILL_TEST", title="Envelope 2: after the drill test", when=["the drill test (envelope 1, sheet 5) is done"], pic="docs/next_version/drill_bite/plate/ends.png",

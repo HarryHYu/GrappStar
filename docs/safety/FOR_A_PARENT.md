@@ -14,7 +14,7 @@ Everything here comes from the project's own papers. State of 24 December 2026.
 | **And the batteries?** | They come later. Lithium batteries can burn, also when nothing is switched on. Smoke or fire: everybody out, close the door, call 000. |
 | **Is it allowed?** | **We do not know.** It may count as a firearm or a weapon in New South Wales. An adult asks the police Firearms Registry in writing, also whether the parts may be made and kept at home. The letter is in this folder. No spring goes on before they have answered in writing and allow it. |
 | **What does it cost?** | All parts together about A$956 in shops, from our own price list. The papers do not say how much of that is already bought: ask. |
-| **How much time?** | The plans count 1 to 4 hours a day until the middle of January, with free days between. The launcher by hand alone is 76 hours of printing, and about 15 hours of work (a guess, 9 to 27). |
+| **How much time?** | The plans count 1 to 4 hours a day until the middle of January, with free days between. The launcher by hand alone is 77 hours of printing, and about 15 hours of work (a guess, 9 to 27). |
 
 ## What an adult must do, and when
 

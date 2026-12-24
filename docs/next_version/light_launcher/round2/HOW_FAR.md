@@ -6,7 +6,7 @@
 
 1. **As a help for real stuck rovers: no thrown scoop as the next machine; whether set-before is better is open, the hand test decides (System team, 24 December).** Setting a screw *before* the crossing is lighter, throws nothing, and can be tested by its own pull. But new sums say a 2 to 5 kg rover is mostly too light to push the screw into settled soil ([MACHINE.md](../../set_before/machine/MACHINE.md)). A person with a rope is better wherever a person can stand.
 2. **If the thrown scoop is still built, as the idea this project began with: 3.0 m.** It is the smallest throw that still leaves enough way when two things go wrong at once: a short throw and slow digging. More throw brings almost nothing. The new drawing is this one.
-3. **One number decides more than the throw:** how hard the stuck rover must be pulled, divided by its weight (the *wheel share*). Nobody has measured it. **So the wheel test comes first.**
+3. **One number decides more than the throw:** how hard the stuck rover must be pulled, divided by its weight (the *wheel share*). Nobody has measured it. Our middle guess is 0.3, two numbers of others say about 0.6 ([PULL_TO_WEIGHT](../../../report/PULL_TO_WEIGHT.md)). **So the wheel test comes first.**
 
 ## Four throws, same launcher, 104 g scoop
 
@@ -50,6 +50,9 @@ Of 100 sands and throws, both drag sums count half. The scoop drags until it hol
 | 0.3, 3 kg | 68 (61) | 84 (81) | **86 (86)** | 86 (86) |
 | 0.5, 3 kg | 54 (45) | 72 (57) | **81 (68)** | 81 (68) |
 | 0.5, 5 kg | 44 (27) | 51 (33) | **68 (47)** | 68 (48) |
+| **0.6, careful,** 3 kg | 51 (43) | 67 (49) | **77 (67)** | 77 (67) |
+
+At 0.6 a 5 kg rover needs 35 N. The winch gives 30, so it does not come out ([careful.txt](../../which_ground/careful.txt)). The 3.0 m stay the right throw.
 
 - **Counted once more on 24 December with a new sum for a steep line** (`steep.py`, `steep.txt`, first team's drag sum only). A dug-in scoop keeps its whole hold up to 12 degrees, 0.83 at 17, 0.66 at 22, 0.43 at 31, a quarter at 45. Our older numbers came from a lighter scoop: too strict for flat lines, too kind for steep ones. **No answer changes.** Most places move by 3 or less. The biggest changes: 5 kg at 0.5, 3.0 m, harsh: 45, not 35. 2 kg at 0.5, 2.1 m, harsh: 61, not 69. So 2.1 m looks a little worse than before, 3.0 m a little better. The table above keeps the old numbers.
 - **Nearer than 40 cm to the scoop the rover should never come:** there the line is steeper than 17 degrees.

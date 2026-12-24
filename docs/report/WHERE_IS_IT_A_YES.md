@@ -1,22 +1,26 @@
 # Where would it be a yes? A small corner
 
-**On Earth the yes corner is small, and our machine of today is not in it.** In loose dry sand, on level ground, a pull of 40 N is clearly enough only up to 5 kg if the wheels still turn, and up to about 1.4 kg if they are dead. That is **everything that moves**, launcher included. Our launcher alone has 6.6 kg, and in dry sand our dart holds about 6 N, not 40. Its rope also leaves so high up that a 5 kg rover would tip over at about 27 N.
+**On Earth the yes corner is small, and our machine of today is not in it.** It weighs 6.6 kg, and in dry sand its dart holds about 6 N. By our guess that is clearly enough for 0.8 kg in all, so not even for the launcher itself. Its rope also leaves so high up that a 5 kg rover would tip over at about 27 N.
+
+**If** some anchor held 40 N on level loose sand, that would clearly be enough only up to 5 kg if the wheels still turn, and up to about 1.4 kg if they are dead. That is **everything that moves**, launcher included. With the reserve of 1.5 that our other sums ask for: 3.4 kg and 0.9 kg.
+
+**"Clearly enough" means only: enough even at the high end of our guess.** If the guess is wrong, the map is wrong.
 
 **M** = measured or reported by others. **C** = calculated by us. **G** = guessed. The map is **C, mostly from G**: we found no measurement of how hard a dug in rover must be pulled. Nothing of ours has been tested.
 
 ![Map: which pull is clearly enough for which mass](where_is_it_a_yes/map.png)
 
-*Blue: enough even at the high end of our guess. Striped: inside the guess. Grey: not enough even at the low end. Each step to the right doubles the mass or more, so do not compare lengths. The scale starts at 0.5 kg. A to I are real rovers without a launcher (table below; F is too light for the picture). We used the same share of the weight on all three worlds: that is an assumption.*
+*Blue: enough even at the high end of our guess. Striped: inside the guess. Grey: not enough even at the low end. Each step to the right doubles the mass or more, so do not compare lengths. The scale starts at 0.5 kg. On level ground the stripes run on to the right because our low end is 0: a rover that nearly gets out alone. It does **not** mean that 10 N may free 50 kg. A to I are real rovers with a set of 0.8 kg on top (table below). We used the same share of the weight on all three worlds: that is an assumption.*
 
 ## (a) How light must launcher, winch and anchor be together?
 
-**This much may everything together weigh** on level loose ground, wheels turning, so that the pull is clearly enough. In brackets: if the middle of our guess is right. Subtract the rover, and what is left is for the set.
+**This much may everything together weigh** on level loose ground, wheels turning, so that the pull is clearly enough. In brackets: if the middle of our guess is right / if two numbers of others are, 0.6 of the weight ([why](PULL_TO_WEIGHT.md)). Subtract the rover, and what is left is for the set.
 
 | Pull | Earth, dry sand | Mars, loose drift | Moon, soft spot |
 |---|---|---|---|
-| **If** an anchor held 40 N, the limit in our program | 5.1 kg (14) | 13 kg (36) | 31 kg (82) |
-| Our dart | holds 6 N: 0.8 kg (2.0) | 3 to 4 N: 0.9 kg (2.3) | 2 to 3 N: 1.4 kg (3.8) |
-| Plough of the [2025 team](https://aschepelmann.github.io/papers/ICRA2025.pdf), 250 g | 58 to 90 N (M): 7.4 kg (20) | 30 to 44 N: 10 kg (27) | 20 to 26 N: 15 kg (40) |
+| **If** an anchor held 40 N, where our winch program stops | 5.1 kg (14 / 7) | 13 kg (36 / 18) | 31 kg (82 / 41) |
+| Our dart | holds 6 N: 0.8 kg (2.0 / 1.0) | 3 to 4 N: 0.9 kg (2.3 / 1.2) | 2 to 3 N: 1.4 kg (3.8 / 1.9) |
+| Plough of the [2025 team](https://aschepelmann.github.io/papers/ICRA2025.pdf), 250 g | 58 to 90 N (M): 7.4 kg (20 / 10) | 30 to 44 N: 10 kg (27 / 13) | 20 to 26 N: 15 kg (40 / 20) |
 
 All C from G, except the M. The kilograms are for the lowest of the holds. [Holds on Mars and Moon](../next_version/moon_mars/MOON_MARS.md): in stickier soil they are higher.
 
@@ -31,7 +35,7 @@ Level loose ground, wheels turning, **with a set of 0.8 kg on top** (C from G). 
 
 | | Rover | Mass (M) | Wheels (M) | Where it drove, and was it stuck? | 40 N | Plough |
 |---|---|---|---|---|---|---|
-| A | [Student rover for a dune contest](https://www.colorado.edu/center/spacegrant/media/1243) | 4.7 kg | 6 | **Yes, in tests on sand:** it dug itself into a hole when the motors were too weak (M) | perhaps | yes |
+| A | [Student rover for a dune contest](https://www.colorado.edu/center/spacegrant/media/1243) | 4.7 kg | 6 | **Yes, in tests on sand:** it dug itself into a hole when the motors were too weak (M) | perhaps | yes, but only if its wheels still turn. If its motors stood still: no |
 | B | [MoonRaker](https://ewh.ieee.org/conf/icra/2013/workshops/PlanetaryRovers/02-Yoshida/yoshida_abstract.pdf), test rover | 10 kg | 20 cm high | volcanoes in Japan and Hawaii. The source says nothing of being stuck | perhaps | perhaps |
 | C | [TerraSentia](https://abe.illinois.edu/node/112), farm robot | 24 pounds (10.9 kg) | not in our source | fields. [It can get stuck in muddy soil](https://ece.illinois.edu/newsroom/7612), so a person walks behind it (M) | mud is not on our map | the same |
 | D | [Big Wheel Rover](https://ewh.ieee.org/conf/icra/2011/workshops/SpaceRobotics/abstracts/Abstract_Yoshida.pdf) | about 15 kg | 2, 42 cm high, ribs | climbed 20 degrees of dry sand with little slip (M). The source says nothing of being stuck | perhaps | perhaps |
@@ -43,6 +47,7 @@ Level loose ground, wheels turning, **with a set of 0.8 kg on top** (C from G). 
 
 **"Just yes"** turns into "perhaps" if the high end of our guess is 1.0 times the weight and not 0.8.
 **What the table shows:** only A was both reported stuck in sand and light enough for a yes, and only with the anchor of another team. That was a test on Earth. G and H never drove, so they could not get stuck. Nine rovers that we picked are not a survey.
+**A tenth, the closest:** the 2025 team's own small rover stopped on a 17 degree slope of sand made like Moon soil, threw its plough and winched itself up (M). It was a slope in a laboratory, not a hole, and alone it managed 15 degrees. They do not give the rover's mass.
 
 ## Questions
 
@@ -51,4 +56,4 @@ Level loose ground, wheels turning, **with a set of 0.8 kg on top** (C from G). 
 3. What would an anchor have to hold, and how would you show it?
 4. Who has a rover in the blue part, and has it ever been stuck?
 
-*Sums: [map.py](where_is_it_a_yes/map.py), all numbers: [numbers.txt](where_is_it_a_yes/numbers.txt). The need comes from [WHICH_GROUND.md](../next_version/which_ground/WHICH_GROUND.md). No reserve is included: our other sums ask for 1.5 times the need. Not in the map: rope angle, tipping over, a throw that is too short. See also [What is it for?](WHAT_IS_IT_FOR.md)*
+*Sums: [map.py](where_is_it_a_yes/map.py), all numbers: [numbers.txt](where_is_it_a_yes/numbers.txt). The need comes from [WHICH_GROUND.md](../next_version/which_ground/WHICH_GROUND.md). No reserve is included. Not in the map: rope angle, tipping over, a throw that is too short. See also [What is it for?](WHAT_IS_IT_FOR.md)*

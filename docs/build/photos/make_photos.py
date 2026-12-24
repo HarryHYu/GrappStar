@@ -211,7 +211,7 @@ def make(folder, s=1, only=None, size=None):
     os.makedirs(folder, exist_ok=True); truth = {}
     for i, (kind, f, k) in enumerate(twelve(s), 1):
         if only and i not in only: continue
-        n = f"INVENTED_photo_{s}{i:02d}.jpg"; im = photo(f.im, 1000 * s + i, **k); im = im.resize(size, Image.LANCZOS) if size else im; ImageDraw.Draw(im).text((8, im.height - 14), "INVENTED", fill=(255, 255, 255)) if size else None; im.save(os.path.join(folder, n), quality=78); truth[n] = dict(form=kind, fields=f.T)
+        n = f"INVENTED_photo_{s}{i:02d}.jpg"; im = photo(f.im, 1000 * s + i, **k); im = im.resize(size, Image.LANCZOS) if size else im; ImageDraw.Draw(im).text((8, im.height - 14), "INVENTED", fill=(255, 255, 255)) if size else None; im.save(os.path.join(folder, n), quality=78); size and (sys.path.insert(0, os.path.join(ROOT, "testkit")), __import__("stamp").stamp(os.path.join(folder, n))); truth[n] = dict(form=kind, fields=f.T)
     if not only: json.dump(truth, open(os.path.join(folder, "truth.json"), "w"), indent=1)
     return truth
 if __name__ == "__main__":

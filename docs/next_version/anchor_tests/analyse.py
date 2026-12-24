@@ -164,6 +164,7 @@ def chart(pulls, P, fn, invented):
     fig.tight_layout(rect=(0, 0, 1, 1 - (.75 if invented else .4) / fig.get_figheight())); fig.legend(handles=H, loc="upper center", ncol=4, frameon=False, fontsize=9.5, bbox_to_anchor=(.5, 1 - (.32 if invented else 0) / fig.get_figheight()))
     if invented: fig.text(.5, 1 - .08 / fig.get_figheight(), "INVENTED DATA, NOT A MEASUREMENT", ha="center", va="top", fontsize=13, fontweight="bold", color="#b3261e")
     fig.savefig(fn, dpi=160, facecolor="white"); plt.close(fig)
+    if invented and fn.lower().endswith(".png"): __import__("sys").path.insert(0, __import__("os").path.join(__import__("os").path.dirname(__import__("os").path.abspath(__file__)), "../../../testkit")); from stamp import stamp; stamp(fn)
 
 
 def main(fn):

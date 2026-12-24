@@ -181,8 +181,11 @@ def scene(tall, cam_key, OPT):
         if s < T["cut"]: u = 0.0
         elif s < T["fell"]: u = 0.0 if s < T["lift"] else 0.25 * part(s, "lift", "fall") + 0.75 * between(s, T["fall"], T["fall"] + 0.9)
         elif s < T["laid"]: u = 1 - between(s, T["back"] - 0.55, T["press"])
-        else: u = 1.6 * between(s, T["off"], T["pull"])
-        fist.set(place(q, APEX) if s < T["cut"] else None); fin.set(None if u in (1.0, 1.6) else (e0 if T["lift"] < s < T["fell"] else top) + away * u, -14 * u)
+        else: u = (2.3 if tall else 1.6) * between(s, T["off"], T["pull"])
+        gone = u in (1.0, 1.6, 2.3)
+        if tall and T["lift"] < s < T["laid"]:                       # the tall picture shows more above: the hand goes further before it is out of it
+            more = between(s, T["fall"] + 0.3, T["fall"] + 1.3) if s < T["fell"] else 1 - between(s, T["fell"], T["back"] + 0.1); u += more; gone = more == 1.0
+        fist.set(place(q, APEX) if s < T["cut"] else None); fin.set(None if gone else (e0 if T["lift"] < s < T["fell"] else top) + away * u, -14 * min(u, 1.6))
         cord.set(q, tight, sand, e + q_ * 1.7)
         # the camera: near at first, then it goes along with the scoop
         v = part(s, "draw", "stop"); go = -(q[1] - s0[1]) * 0.90 if s > T["draw"] else 0.0; ahead = between(s, T['drawn'], T['stop']); tgt = np.array([-0.09 + go - (0.095 if tall else 0.075) * ahead, 0.0, 0.053 - 0.03 * v])

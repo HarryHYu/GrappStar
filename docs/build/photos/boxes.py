@@ -11,10 +11,10 @@ THIN, OUT = os.path.join(H, "..", "thin", "THIN_FOLDER.pdf"), os.path.join(H, "b
 # the words of the page in reading order, "_" is a blank line to write on: that is how the names are tied to the words
 LINE = "Date _ 2 litres showed _ kg / lb (circle it) Cart and load _ kg Dry down to _ cm Wheels _ cm high, _ cm wide"
 MACHINE = "T, middle one _ + helper's push _ = _ kg."
-TABLE = r"Highest kg, in this order first round 1 round 2 round 3 round 4 round 5 round 6 last pull ((?:[LFT] ){8})Extra, at the end F F F three pulls, FREE wheels"
+TABLE = r"Highest kg, in this order first round 1 round 2 round 3 round 4 round 5 round 6 last pull ((?:[LFT] ){8})Extra, at the end S one pull with the wooden stick, a hint"
 KIND = dict(L="locked", F="free", T="turned")                                       # the letter printed in front of each line of the table
 TOP, BOTTOM = ["date", "litres", "load", "dry", "high", "wide"], ["middle", "push", "sum"]
-EXTRA = [f"free.{r}" for r in (1, 2, 3)]                                               # the three pulls at the end
+EXTRA = ["stick"]                                                                    # one pull at the end
 NAMES = TOP + ["locked.1"] + [f"turned.{r}" for r in range(1, 7)] + ["locked.6"] + EXTRA + BOTTOM          # locked.1 is the first pull, locked.6 the last one
 
 
@@ -51,7 +51,7 @@ def boxes(pdf=THIN):
             raise Moved(f"page {n + 1} does not say in this order any more: {want}")
     t = re.search(TABLE, words)
     if not t:
-        raise Moved(f"the table on page {n + 1} is not one row of pulls and three F at the end any more")
+        raise Moved(f"the table on page {n + 1} is not one row of pulls and one S at the end any more")
     if t[1].split() != ["L", *"TTTTTT", "L"]:
         raise Moved(f"the pulls on page {n + 1} are not L, six times T, L: {t[1]}")
     names = NAMES
@@ -62,7 +62,7 @@ def boxes(pdf=THIN):
         else:
             rows.append([b])
     flat = [b for r in rows for b in sorted(r)]
-    if len(flat) != len(NAMES) or [len(r) for r in rows][-3:] != [8, 3, 3]:
+    if len(flat) != len(NAMES) or [len(r) for r in rows][-3:] != [8, 1, 3]:
         raise Moved(f"page {n + 1} has {len(flat)} blank lines, {len(NAMES)} have a name: {[len(r) for r in rows]}")
     B = dict(zip(names, flat))
     return {"p12." + k: [n + 1] + B[k] for k in NAMES}

@@ -47,4 +47,4 @@ def test_another_table_stops_it(monkeypatch):
     real = B.lines_and_words
     def swapped(a, b):
         monkeypatch.setattr(B, "lines_and_words", lambda p: (lambda f, w: (f, w.replace(a, b, 1)))(*real(p))); pytest.raises(B.Moved, B.boxes)
-    swapped("pull L T", "pull T L"); swapped("F F F three", "F F three"); swapped("round 6 last", "last round 6"); swapped("T, middle one", "L, middle one")
+    swapped("pull L T", "pull T L"); swapped("end S one", "end F one"); swapped("round 6 last", "last round 6"); swapped("T, middle one", "L, middle one")

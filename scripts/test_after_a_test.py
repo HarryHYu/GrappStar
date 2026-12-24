@@ -188,13 +188,13 @@ def test_the_first_sand_morning(root, tmp_path):
     for w in ("Locked wheels: 5.3 kg, 1.04 times its weight. Measured, 6 pulls. Guessed before: 5.0 kg, 1.00 times.", "Wheels that roll freely: 2.8 kg, 0.55 times", "Wheels turned by a helper with sticks, only the first 4 cm: 1.8 kg, 0.35 times its weight. Measured, 6 pulls, with the helper's own push of 0.8 kg added"): assert w in t and w in f, w
     assert "0.95 kg on the scale and the helper's push of 0.8 kg, together 1.75" in t and "less than half: the door" in t and "the scoop on sand morning 2" in t and "NOT READY" not in t
 def shore(rounds=6, free=(), top="", form="sand_long", skip=(), T=CART["T"], **head):
-    """sand morning 1 as it is printed since the evening of 24 December: TURNED in every round, LOCKED first and last, FREE wheels only at the end. beach() is the older page, it must still be read"""
+    """sand morning 1 as it is printed since the evening of 24 December: TURNED in every round, LOCKED first and last. beach() is the older page, it must still be read"""
     W = {"cart locked": CART["L"], "cart turned": T, "cart free": free}; o = []
-    for l in X.EMPTY[form].splitlines():
+    for l in X.EMPTY[form].splitlines() + [f"dry sand,{i + 1},cart free,,,," for i in range(len(free))]:
         c = l.split(",")
         if c[0] == "dry sand":
             r, v = int(c[1]), W[c[2]]
-            if r <= (rounds if c[2] != "cart free" else len(free)) and (r, c[2]) not in skip: c[3], c[5] = f"{v[r - 1]:.1f}", "out"
+            if (r <= rounds or c[2] == "cart free") and (r, c[2]) not in skip: c[3], c[5] = f"{v[r - 1]:.1f}", "out"
             l = ",".join(c)
         o.append(l)
     t = "\n".join(o) + "\n"; h = dict({"two litres showed": "2.0 kg", "helper_push_kg": "0.8", "cart and load kg": "5.1", "dry and loose down to cm": "20"}, **head)
@@ -205,9 +205,10 @@ def test_turned_is_the_round_locked_comes_first_and_last_free_is_extra(root, tmp
     for form in ("sand", "sand_long"):
         s = look(tmp_path, shore(form=form)); assert "8 pulls, 6 whole rounds" in s and "less than half: the door" in s and "1.8 kg (wheels turned" in s and "Locked wheels: 5.3 kg" in s and "NOT READY" not in s and "Round by round" not in s and "free" not in s.split("WHAT I DID")[0].lower() and ALL in s, s
         s = look(tmp_path, shore(form=form, free=(2.7, 3.0, 2.5))); assert "11 pulls, 6 whole rounds" in s and "3 pulls with free wheels at the end: a hint for the report, no yes and no no" in s and "Only a hint: pulled at the end" in s and "Extra, FREE wheels: 2.7, 3, 2.5" in s and "Round by round" not in s and "less than half: the door" in s, s
+    s = look(tmp_path, shore(**{"plain stick 20 cm deep, kg": "2.6"})); assert "plain wooden stick, 2 cm thick, 20 cm deep: 2.6 kg" in s and "a hint, no result" in s and "- S, wooden stick: 2.6" in s and "wooden stick" not in look(tmp_path, shore())
     for n in (4, 5):
         assert f"{n} of 6 rounds. Is the morning over" in look(tmp_path, shore(n)); s = look(tmp_path, shore(n, top=end)); assert f"What it means: {n} of 6 rounds, ended early: " in s and "stays open" in s and "Only one locked pull" in s, s
-    last = shore(4, top=end) + "dry sand,5,cart locked,4.9,,out,\n"; s = look(tmp_path, last.replace("dry sand,5,cart locked,,,,\n", "")); assert "4 of 6 rounds, ended early" in s and "stays open" in s, s                  # stopped early: the last locked pull comes then
+    last = shore(4, top=end) + "dry sand,5,cart locked,4.9,,out,\n"; s = look(tmp_path, last); assert "4 of 6 rounds, ended early" in s and "stays open" in s, s                  # stopped early: the last locked pull comes then
     assert "Ended after 3 of 6: no answer, 3 rounds kept." in look(tmp_path, shore(3, top=end)) and "3 of 6 rounds, go on" in look(tmp_path, shore(3))
     s = look(tmp_path, shore(skip=((4, "cart turned"),))); assert "round 4, turned" in s and "5 of 6 rounds. Is the morning over" in s
     s = look(tmp_path, shore(free=(2.7,))); assert "6 whole rounds" in s and "less than half: the door" in s                                    # one free pull spoils nothing
@@ -451,7 +452,7 @@ def test_the_sand_evenings_typed_on_the_phone_page(tmp_path):
         n[0] += 1; (tmp_path / str(n[0])).mkdir(); r = make(tmp_path / str(n[0])); o = []
         for f, d in zip(L, days): c, t = go(r, str(tmp_path / (f + ".txt")), "--day", d); assert c == code, t; o.append(t if code else "\n".join(t[t.index("FOR THE STUDENT"):].splitlines()[1:4]))
         return o, r
-    (a, b), _ = play("full", "full"); assert a == b and "It weighs 5.1 kg" in a and "stays open" in a
+    (a, b), _ = play("full", "full"); assert a == b and "It weighs 5.1 kg" in a and "stays open" in a and "# plain stick 20 cm deep, kg: 2.6" in open(tmp_path / "full.txt").read()
     (a,), _ = play("bare"); assert "No answer yet. Missing: what the scale showed" in a and "cart and load" in a and "how many cm deep" in a and "helper's push" in a and "Next, tonight" in a and "door" not in a and not re.search(r"\d kg", a)
     (a,), _ = play("hole"); assert "5 of 6 rounds" in a and "nothing in the table for round 4, turned" in a and "stays open" not in a
     (a,), _ = play("four_cm", code=1); assert "4 is the way in cm" in a
@@ -511,4 +512,4 @@ def test_the_empty_tables_go_as_the_boxes_go(tmp_path):
     subprocess.run(["pdftotext", "-layout", REAL + "/docs/build/thin/THIN_FOLDER.pdf", str(tmp_path / "t.txt")], check=True); P = open(tmp_path / "t.txt").read().split("\f"); W = dict(THICK="thick stick", LONG="long screw", MIDDLE="middle stick")
     boxes = [(W[a], int(b), int(c)) for a, b, c in re.findall(r"(THICK|LONG|MIDDLE)\s+no\. (\d+)/(\d+)", P[7])]; assert len(boxes) == 18
     for name, k, more in (("garden", 1, 0), ("garden_two", 2, 6)): T_ = [l.split(",") for l in X.EMPTY[name].splitlines() if l.startswith("settled")]; assert [(c[2], int(c[6][4:])) for c in T_] == [(b[0], b[k]) for b in sorted(boxes, key=lambda b: b[1])] and [int(c[1]) for c in T_] == [r + more for r in range(1, 7) for _ in range(3)]
-    m = re.search(r"^\s*pull\s+L\s+((?:T\s+){6})L\s*$", P[11], re.M); o = ["L", *m[1].split(), "L"]; assert re.search(r"at the end\s+F\s+F\s+F\s", P[11]); T_ = [l.split(",")[2][5].upper() for l in X.EMPTY["sand"].splitlines() if l.startswith("dry sand")]; assert T_ == o + ["F"] * 3 and len(T_) == 11
+    m = re.search(r"^\s*pull\s+L\s+((?:T\s+){6})L\s*$", P[11], re.M); o = ["L", *m[1].split(), "L"]; assert re.search(r"at the end\s+S\s", P[11]); T_ = [l.split(",")[2][5].upper() for l in X.EMPTY["sand"].splitlines() if l.startswith("dry sand")]; assert T_ == o and len(T_) == 8

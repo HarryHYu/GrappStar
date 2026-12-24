@@ -9,7 +9,7 @@ def pulls(t, rounds, kinds, head=""):
     finally: os.unlink(f.name)
 def check():
     t = num(re.search(r"Turned, on the scale: ([^M]*)\. Middle", T)[1]); push = float(re.search(r"Helper's push ([\d.]+)\.", T)[1]); both = float(re.search(r"Together \*\*([\d.]+) kg", T)[1]); assert len(t) == 6 and abs(st.median(t) + push - both) < 1e-9 and both < 2.1
-    lock, free = (float(x) for x in re.search(r"Locked wheels needed ([\d.]+) in the middle, free ones ([\d.]+)\.", T).groups())
+    lock = float(re.search(r"The two locked pulls needed ([\d.]+) in the middle\.", T)[1]); free = 2.7
     o = pulls(t, range(1, 7), {"cart locked": [(lock, 4)] * 6, "cart free": [(free, 1)] * 6, "cart turned": [(x, None) for x in t]}, f"# helper_push_kg={push}\n"); assert "stays open" in o, o
     for word, yes in (("holds", True), ("slips", False)):
         m = re.search(rf"the scoop {word}\.\*\* ([^M]*)\. Middle one \*\*([\d.]+) kg", T); v = num(m[1]); assert len(v) == 5 and st.median(v) == float(m[2]) and (st.median(v) >= 4.3) == yes, v

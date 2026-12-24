@@ -1,6 +1,6 @@
 """Six rounds in one sand morning: how many are really done, and what are 3, 4, 5 or 6 worth?   python four_rounds.py > four_rounds.txt   (fixed seed)
 CALCULATED from guesses, nobody has pulled. The minutes come from three readers who played the morning on paper (docs/review/attack_beginner/THE_SAND_MORNING.md).
-Clock: first round at 6:35 (guess, 6:25 to 6:50), one round 25 to 38 minutes (the readers: 27, 34, 35), one round in 8 is done again, break 10 minutes after the second round. No new round after 9:30. One pull = (round - 5 minutes for sticks on and off) / 3, 7 to 11 minutes, 2 more when the pins go out and the sticks from 11 to 10 o'clock. Only TURNED: LOCKED first, then six rounds of one pull, LOCKED last. The three FREE pulls at the end must begin before 9:30. Late helper: the first round starts one hour later.
+Clock: first round at 6:35 (guess, 6:25 to 6:50), one round 25 to 38 minutes (the readers: 27, 34, 35), one round in 8 is done again, break 10 minutes after the second round. No new round after 9:30. One pull = (round - 5 minutes for sticks on and off) / 3, 7 to 11 minutes, 2 more when the pins go out and the sticks from 11 to 10 o'clock. Only TURNED: LOCKED first, then six rounds of one pull, LOCKED last. The last column asks for three FREE pulls more, begun before 9:30 (not planned any more: one pull with a stick took their place, it is shorter). Late helper: the first round starts one hour later.
 Pulls: true kg x e^(scatter x normal random number), true kg and the helper's push as in morning_design.py and turned_decides.py. Ratio rule: over 1 in every round (one may go the other way when there are six) and the middle one 1.5 or more."""
 import random, sys, os
 import numpy as np
@@ -18,7 +18,7 @@ def machine(n, truth, sd):
     R = random.Random(7); v = [T.morning(R, truth, rounds=n, push="half", scatter=sd) for _ in range(20000)]
     return [100 * sum(f(x) for x in v) / len(v) for f in (lambda x: x < 2.1, lambda x: 2.1 <= x <= 2.9, lambda x: x > 2.9)]
 if __name__ == "__main__":
-    print("Of 100 mornings: at least so many whole rounds are done\n" + " " * 44 + "   3    4    5    6    and all three FREE pulls at the end")
+    print("Of 100 mornings: at least so many whole rounds are done\n" + " " * 44 + "   3    4    5    6    and time for three pulls more")
     for t, k in (("three pulls a round, the page until now", {}), ("the same, helper one hour late", dict(late=60)), ("two pulls a round (locked, turned)", dict(short=11)), ("the same, helper one hour late", dict(short=11, late=60)), ("one pull (turned), LOCKED first and last: now", dict(only=True)), ("the same, helper one hour late", dict(only=True, late=60))):
         print(f"{t:44s}" + "".join(f"{x:5.0f}" for x in clock(**k)))
     for sd in (.2, .3, .4):

@@ -20,14 +20,14 @@
 
 | Print next | Do NOT print, and what it waits for |
 |---|---|
-| on free days, start at 7 in the morning, somebody at home and awake: the key test (50 minutes). After both hand-ins the two winch prints (4 h 23 and 6 h 37) | **launcher plates 2 to 7 before Conrad is handed in:** 61 h of printing. You build them after Diamond. No spring before the police answer |
+| nothing new: only spares for the garden | **anything of the launcher before the police have answered**, also the small key test and the winch. Yes from the police, and both competitions handed in? First the key test (50 minutes), then the two winch prints (4 h 23 and 6 h 37), started at 7 in the morning. Plates 2 to 7 are another 61 h |
 | the dart's soft parts (nose, battery clamps), 40 min: any time later, nothing waits for them | **the strong black dart parts:** first the drill has got in with its motor (T1 part A), the plastic dart has turned over with one motor (ONE_MOTOR), and your three photos of the dart evening are there (you measure nothing; only if a photo is not enough we ask for one size at a time) |
 
 **You want the whole dart now?** By our own guess the black dart gets up by itself at the beginning of February at the earliest, more likely in March, after about 27 hours of your work. Nothing you start before both hand-ins makes it ready for a film. It only takes hours from the tests that count.
 
 **For the competitions, in your own words.** The facts you now have: how often it went in, with how much push, how much it held. Ask yourself: what did we not know before, and what did the soil answer? Never "the anchor works": one drill in a hand is not an anchor.
 
-**The film** needs no motor: shots A to N are enough. Shot C shows only what is really printed, the four keys are enough. Shot I, your best failure: a stone, a broken piece, a wrong guess. None at all? Leave it out and say so.
+**The film** needs no motor: shots A to N are enough. Shot C: the test pieces for the garden in one row, only what is really printed. Shot I, your best failure: a stone, a broken piece, a wrong guess. None at all? Leave it out and say so.
 
 **Where the sheets are.** Here: rod test `05_How_hard_is_the_ground`. Garden pull test `07_Garden_test_form` and `08_Garden_day_step_by_step`. Safety card for all of them: folder 1_NOW_the_first_three_days, file 03_Small_tests_card_read_before_you_pull. Sand test: folder 3_NEXT_dart_and_winch, file 8_Sand_test_two_mornings and 9_Sand_days_step_by_step. Dart dry and leg by hand: folder 3_NEXT_dart_and_winch, file 1_The_dart_in_one_evening. Drill with its motor (T1) and ONE_MOTOR: folder 6_LATER_the_real_dart_and_the_rover, file 3_One_drill_in_the_soil and 4_One_motor_turns_the_plastic_dart. **Any battery: first the battery card (folder 4_LATER_motor_side, file 4_Battery_card), an adult beside you. Never a battery cell in the plastic dart.** Print files: `Print_these_next.zip`. **The dates are in your calendar page: https://claude.ai/artifact/KvsHZYmqf85m4P4q1DJeeL . The calendar's day counts.** No calendar at hand? The order in the table holds.
 

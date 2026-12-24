@@ -174,7 +174,7 @@ SANDY = dict(                                                                   
     no_easier=(((4.9, 4.2), (5.3, 4.4), (4.6, 4.0), (5.5, 4.7), (5.0, 4.3), (5.2, 4.4)), ((2.9, 2.0), (3.3, 2.3), (2.6, 1.9), (3.1, 2.2), (2.8, 2.0), (3.0, 2.1)), (2.8, 2.4, 3.1, 2.6, 3.0, 2.5), "0,9", "18", "3"),
     trap=(((5.4, 4.4), (4.9, 4.2), (5.0, 4.2), (5.8, 4.7), (5.1, 4.3), (16.3, None)), ((2.8, 1.9), (3.1, 2.2), (2.6, 1.7), None, (2.9, 2.0), (2.7, 1.8)), (1.0, 1.3, .8, None, .9, 1.4), None, "20", "2"))
 def sand_long(kind, **ink):
-    """the long page of sand morning 1, 8 pulls and three extra"""
+    """the long page of sand morning 1, 8 pulls and the stick"""
     lb = kind == "trap"; L, F, T, push, loose, dry = SANDY[kind]; n = lambda v: f"{v * (2.20462 if lb else 1):.1f}".replace(".", ","); f = Form("sand morning 1", os.path.join(ROOT, "docs/next_version/which_ground/SAND_DAY.pdf"), 0, dict(clear=81, no_easier=83, trap=85)[kind], **ink); W = f.w
     head = sorted([w for w in W if w[4] == "Round" and w[1] > 350 and w[0] > 100 and W[W.index(w) + 1][4].isdigit()], key=lambda w: w[0])[:6]
     after = lambda *t: next(W[i + len(t) - 1] for i in range(len(W)) if tuple(w[4] for w in W[i:i + len(t)]) == t); top = lambda t, v, name, dx=6: (f.p.write(t[2] + dx, t[3] - 2, v, 9), f.T.__setitem__(name, dict(value=v, ask=None)))
@@ -190,12 +190,7 @@ def sand_long(kind, **ink):
         for x_, v, name in ((a[0] - 24, L[r] and L[r][0], "locked highest"), (a[2] + 4, L[r] and L[r][1], "locked end")):
             if v is not None: f.p.write(x_, a[3] - 1, n(v), 9.5)
             f.T[f"round {r + 1} {name}"] = dict(value=None if v is None else n(v), ask=None)
-    e = next(w for w in W if w[4] == "Extra," and w[0] < 60)                                                  # three pulls with free wheels at the end
-    for r in range(3):
-        a = next(w for w in W if w[4] == "/" and abs(w[1] - e[1]) < 16 and head[r][0] - 14 < w[0] < head[r][0] + 46)
-        for x_, v, name in ((a[0] - 24, F[r] and F[r][0], "free highest"), (a[2] + 4, F[r] and F[r][1], "free end")):
-            if v is not None: f.p.write(x_, a[3] - 1, n(v), 9.5)
-            f.T[f"extra {r + 1} {name}"] = dict(value=None if v is None else n(v), ask=None)
+    f.p.write(head[0][0] + 4, row("Extra,")[3] + 5, n(2.6), 10.5); f.T["stick"] = dict(value=n(2.6), ask=None)          # one pull with the wooden stick at the end
     return f
 def part(im, x0, y0, x1, y1): return im.crop([int(v * Z) for v in (x0, y0, x1, y1)])
 def scale(kg, lb):

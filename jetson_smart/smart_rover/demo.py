@@ -450,6 +450,7 @@ def main(argv=None, show="demo"):
         p.add_argument("--quiet", action="store_true", help="no clicks from the speaker")
     if show == "slip":
         p.add_argument("--turn", type=float, default=7.5, help="string for one full turn of the stick, cm: measure ten turns and divide by ten")
+        p.add_argument("--hand", action="store_true", help="only the books and two lines, no stick: your hand pushes 30 cm, then lets go")
         p.add_argument("--factor", type=float, default=1, help="30 divided by the middle number of round 1 of the ruler")
         p.add_argument("--read", nargs="*", metavar="FILE", help="read the tables of the last day, or these files. No camera needed")
     if show == "ruler":
@@ -501,6 +502,8 @@ def main(argv=None, show="demo"):
         from .slip import Slip
         more = {"way": a.way} if show == "ruler" else {"turn": a.turn, "factor": a.factor} if show == "slip" else {}
         demo, tick = {"rescue": Rescue, "probe": ProbeShow, "ruler": Ruler, "slip": Slip}.get(show, Demo)(a.height, a.pitch, **more), None
+        if show == "slip" and a.hand:
+            demo.by_hand()
     src, last, t0, film, said = Source(a.camera), 0, time.monotonic(), None, ""
     win = None
     fresh = time.monotonic()

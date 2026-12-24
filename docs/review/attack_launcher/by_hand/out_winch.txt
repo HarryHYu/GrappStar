@@ -1,0 +1,11 @@
+the bottle on the luggage scale, line over the board's far edge
+  rubbing 0.00 (a wheel, GUESSED): line at the winch 2.2 kg while lifting, each wood screw 67 N, hand on the crank 5 N
+  rubbing 0.15 (sticky tape over the edge, waxed line, GUESSED): line at the winch 2.8 kg while lifting, each wood screw 85 N, hand on the crank 6 N
+  rubbing 0.30 (bare wood, GUESSED): line at the winch 3.5 kg while lifting, each wood screw 108 N, hand on the crank 8 N
+wood screw 3 x 20 in the end of soft wood holds about 100 to 250 N (GUESSED), in the end of chipboard less
+the scale hooked to something that does not move instead of a bottle:
+  line, knots and hook give  3 mm: 2 kg are there after 8 degrees of the crank. A hand of 20 N makes 9 kg, each wood screw 281 N
+  line, knots and hook give  6 mm: 2 kg are there after 15 degrees of the crank. A hand of 20 N makes 9 kg, each wood screw 281 N
+  line, knots and hook give 10 mm: 2 kg are there after 26 degrees of the crank. A hand of 20 N makes 9 kg, each wood screw 281 N
+winch_finger_drum: 2.6 g of soft plastic if full
+winch_finger_collar: 2.6 g of soft plastic if full

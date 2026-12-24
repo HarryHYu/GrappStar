@@ -42,8 +42,8 @@ def claims(F):
         return [f"{x[0]}, {x[1]} and {x[2]} m with 1, 2 and 3 springs", *(f"| {i + 1} | {v[i]} m/s | {x[i]} m | {t[i]} s | {g[i]} g |" for i in range(3)), f"falls from {r['0.25']:.1f} to {r['1.5']:.1f} m",
                 f"Each spring gives {a[0]['at_34']['energy_j']:.1f} J, three give {h['spring_j']:.1f} J. About {h['lost_j'] - .001:.1f} J go into friction", f"The rest moves {h['moving_g']:.0f} g", f"That gives {v[2]} m/s, and the dart carries {ke:.1f} J",
                 f"{h['spring_j']:.2f} J - {h['lost_j']:.2f} J of losses = {move:.2f} J. They move {h['moving_g'] / 1000:.3f} kg: root of (2 x {move:.2f} / {h['moving_g'] / 1000:.3f}) = {h['v_mps']:.2f} m/s. The full model gives {d['at_34']['v_muzzle']:.2f}",
-                f"the dart flies {h['range_no_drag_m']:.1f} m in", f"pulls at the line with {d['spin_up']['drag_n']:.2f} N", f"The full model gives {x[2]}.", f"Three drawn springs hold {h['spring_j']:.1f} J, and the dart flies with about {ke:.1f} J",
-                f"hits its bumpers with about {round(d['stop']['peak_force_n'], -2):.0f} N, perhaps more than {d['stop']['stiffest_tpu']['peak_n'] // 100 * 100:.0f}", f"gives {reel['k_n_per_a_full']:.1f} N for each ampere above 1.5 A, 50 N at {reel['tow_50n']['full']['current_a']:.1f} A",
+                f"the dart flies {h['range_no_drag_m']:.1f} m in", f"pulls at the line with {d['spin_up']['drag_n']:.2f} N", f"The full model gives {x[2]}.", f"three drawn springs hold {h['spring_j']:.1f} J, and the dart flies with about {ke:.1f} J",
+                f"would hit its bumpers with about {round(d['stop']['peak_force_n'], -2):.0f} N, perhaps more than {d['stop']['stiffest_tpu']['peak_n'] // 100 * 100:.0f}", f"gives {reel['k_n_per_a_full']:.1f} N for each ampere above 1.5 A, 50 N at {reel['tow_50n']['full']['current_a']:.1f} A",
                 f"| {reel['k_n_per_a_full']:.1f} N per ampere |", f"| {a[1]['at_34']['energy_j'] + 1e-6:.1f} J for 2 springs", f"| {', '.join(v)} m/s |", f"| {', '.join(x)} m; from the floor", f"{h['spring_j']:.1f} J and {x[2]} m"]
 
     def land():
@@ -94,7 +94,7 @@ def claims(F):
 
     def light():
         m = F.find(W + "light_launcher/round2/how_far.txt", r"\n3\.0 \|[^\n]*\| \d+, (\d+)\s*\n"); g = [F.find(W + "system_sum/limits.txt", rf"light, short throw 2\.1 m\s+0 deg \|.*?{k} kg\s+([\d.]+) ") for k in (2, 3, 5)]
-        return [f"It weighs about {int(m) / 1000:.1f} kg and pulls 12 cm above the sand", f"need less than {g[0]}, {g[1]} or {g[2]} of the weight"]
+        return [f"It would weigh about {int(m) / 1000:.1f} kg and pull 12 cm above the sand", f"need less than {g[0]}, {g[1]} or {g[2]} of the weight"]
 
     def wheels():
         t = F.text(W + "wheels_first/wheels_first.txt"); q = lambda k: float(re.search(rf"^{k}\s+new log\s+\[([\d.]+)", t.split("4. HELP NEEDED")[1], re.M)[1])  # noqa: E731

@@ -143,6 +143,10 @@ class Copies:
         return now
 
 
+def is_test(j):
+    return j["kind"] in ("tests", "pages") or "-m pytest" in j["cmd"]
+
+
 def missing(j):
     """What this computer lacks for the job. The words after 'needs' are programs, or py:package, or file:path."""
     for w in j["needs"].split():
@@ -173,7 +177,7 @@ def run(j, copies, n):
             cmd = cmd.replace("{" + k + "}", os.path.join(OUT, d, "bin", "python"))
         env = dict(os.environ, GRAPPSTAR_BUILD="D51", OMP_NUM_THREADS="1", OPENBLAS_NUM_THREADS="1", NUMBA_NUM_THREADS="1", MPLBACKEND="Agg", PYTHONDONTWRITEBYTECODE="1", PYTHON_CPU_COUNT="2",
                    GIT_LFS_SKIP_SMUDGE="1", NODE_PATH=NODE, REPRODUCE_NODE=os.path.join(OUT, "node"), PATH=os.path.join(OUT, PYS["rover"] if "{rover}" in j["cmd"] else PYS["sums"], "bin") + os.pathsep + os.environ["PATH"])
-        if j["kind"] in ("tests", "pages") and "D51" not in j["compare"]:
+        if is_test(j) and "D51" not in j["compare"]:
             env.pop("GRAPPSTAR_BUILD")
         t = time.time(); log = os.path.join(OUT, "logs", f"{n:03d}{j.get('again', '')}.txt")
         with open(log, "w", encoding="utf8") as f:
@@ -191,10 +195,10 @@ def run(j, copies, n):
             r.update(state="can not run here", note=f"stopped after its {j['limit']} s")
         elif rc == 5 and "pytest" in cmd:
             r.update(state="can not run here", note="its test needs a package or program that is missing: " + (re.findall(r"SKIPPED.*?: (.*)", out) or [out.strip().split("\n")[-1]])[0][:120])
-        elif rc and not (rc == 3 and j["kind"] in ("sums", "more")):                # 3: the program itself says that its numbers differ from the saved ones
+        elif rc and not (rc == 3 and not is_test(j)):                # 3: the program itself says that its numbers differ from the saved ones
             text = TIMES.sub("\n", open(log, encoding="utf8").read()).strip().split("\n"); hint = [x for x in text if re.search(r"Error|FAIL|failed|error:", x)]
             r.update(state="failed", note=(hint or text)[-1].strip()[:150], which=re.findall(r"^FAILED (\S+::\S+)", "\n".join(text), re.M))
-        elif j["kind"] in ("tests", "pages"):
+        elif is_test(j):
             m = re.findall(r"\d+ passed[^\n]*|ALL PASS|\d+ of \d+ passed|\d+ checks[^\n]*|faults: \d+", out); r.update(state="passed", note=(m[-1] if m else "")[:90])
         else:
             now = snapshot(w); old = copies.first[w]; res = []; keep = {}
@@ -248,7 +252,7 @@ def main():
         parts = [ex.submit(go, heavy, n)] + ([ex.submit(go, light, more)] if light else [])
         for p in parts:
             p.result()
-    again = [r for r in R if r["state"] == "failed" and r["kind"] in ("tests", "pages")]                                # some tests race against a clock: once more with an idle computer
+    again = [r for r in R if r["state"] == "failed" and is_test(r)]                                # some tests race against a clock: once more with an idle computer
     for r in again:
         j = next(j for j in J if all(r[k] == j[k] for k in j)); one = r.get("which") and "-m pytest" in j["cmd"]
         q = run(dict(j, cmd=j["cmd"].split("-m pytest")[0] + "-m pytest -m '' " + " ".join(map(shlex.quote, r["which"])) if one else j["cmd"], title=j["cmd"], again="_again"), copies, order[id(j)])

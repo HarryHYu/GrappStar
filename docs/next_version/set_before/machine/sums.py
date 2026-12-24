@@ -3,7 +3,7 @@ import math, parts as P
 T, MU = .13, .3; W = 16.; r = [5.6+.5]; L = [0.]
 while L[-1] < 5000: L.append(L[-1]+2*math.pi*r[-1]*13); r.append(r[-1]+.87)
 roll = lambda F: 1-math.sqrt(2)*.25*1.5/7                                        # one roller, line bent 90 deg, on an M3 screw
-eff = roll(0)**2*.88                                                             # and the drum's bearings
+eff = .87**2*.88                                    # 13 % in each roller when it turns on a printed tube (another team; as drawn the screw clamps the roller), 12 % in the drum's bearings                                                             # and the drum's bearings
 print(f"drum: 5 m of 1 mm line need {len(L)-1} layers, outside {r[len(L)-2]+.5:.1f} mm (flange 12.2)"); print("pull at the line, motor stopped at 0.13 N m, losses in rollers and bearings", f"{100-100*eff:.0f} %:", ", ".join(f"{l/1000:.1f} m wound {T/a*1000*eff:.0f} N" for l, a in zip(L, r)))
 print("time to wind 1 m at 60 turns a minute, small drum:", round(1000/(2*math.pi*6.1)), "s")
 G = 9.81

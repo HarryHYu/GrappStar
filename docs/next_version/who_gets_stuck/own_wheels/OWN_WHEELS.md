@@ -131,7 +131,7 @@ Our program does not drive, a person does. So these are words for the driver, un
 
 **Why 4 cm:** with ribbed wheels the best guess for the point of no return is 0.1 to 0.2 turns, that is 3 to 6 cm of rim. Two failed tries use 8 cm and may already be too much. The numbers 4 cm, half and two tries are **my choice**, not measured.
 
-**Open for the detector:** can the camera see 2 cm of movement in one second? Its own page gives no number for that. If not, a mark on the ground or a look by the driver must do it.
+**Can the camera see it?** The detector team tried it (branch helper/smart-rover, `jetson_smart/smart_rover/backout.py`): in clean, made up clips on photos of real ground, 2 cm were read as 1.9 to 2.1 cm. They compare still pictures from before and after the push. **Not tried with a real camera.** A camera height that is 20 % wrong makes the way 20 % wrong. The camera can't see whether the belly lies on the sand or how deep the wheels are: a person must look before the first push.
 
 ## 7. Not opened, so not used
 

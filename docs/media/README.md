@@ -134,7 +134,7 @@ The glass in k_glass is only a way to look inside: the real shell is black plast
 * The pose is worked out from the depth: the arms swing to their stops, the dart stands on the edge of its nose and on its drills, so its tail goes up by about 26 degrees; the more of the drill is in, the lower it sinks. The drill goes only along itself and takes the dart with it.
 * Drawn: the drills turn about 11 times here, in reality more than 60 times in 80 seconds. Soil, grass, roots, stones, the crumbs and how high the soil comes up are made up.
 
-**Which way the drills turn.** The left drill has a left-hand thread, the right one a right-hand thread. The stored mission data turned both the wrong way round, as for an older dart. `src/mission.py` corrects this since 24 December, and `src/check_drill_hand.py` checks it against the drawings. Films made before that show the drills turning the wrong way.
+**Which way the drills turn.** The left drill has a left-hand thread, the right one a right-hand thread. The stored mission data turned both the wrong way round, as for an older dart. `src/mission.py` corrects this since 24 December, and `src/check_drill_hand.py` checks it against the drawings. Films made before that show the drills turning the wrong way. The table of all films and 3D pages, looked through one by one: [src/DRILL_DIRECTIONS.md](src/DRILL_DIRECTIONS.md).
 
 ## Sound
 

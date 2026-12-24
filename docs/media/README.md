@@ -28,7 +28,7 @@ The launcher changed a little while the pictures were being made. i_build_launch
 | winch_bench.jpg | The hand winch on the workbench, the cord goes to a luggage scale. Drawn, **not built, not tested**. |
 | winch_bench_tall.jpg | The same winch, upright for a phone. Drawn, **not built, not tested**. |
 | scoop_beach_tall.jpg | The cart and the scoop on the beach, upright for a phone. Posed by hand, not calculated; **not built, not tested**. |
-| first_drop.jpg | The dart hangs nose down on its cord over a dug bed, drills taped to the body, just before a drop from the hand. Drawn, **not dropped yet**. The plastic test dart has other colours. |
+| first_drop.jpg, first_drop_tall.jpg | The dart hangs nose down on its cord over a dug bed, drills taped to the body, just before a drop from the hand. Drawn, **not dropped yet**. The plastic test dart has other colours. |
 | two_mornings.jpg, two_mornings_tall.jpg | The table before the garden test: empty form, pencil, luggage scale, water, the thick, the screw and the long stick. Drawn, **nothing pulled yet**. |
 | two_ways.jpg | Two stuck rovers in the sand: one pulls on a scoop laid down by hand (still without its coins), one on a plain wooden stick. Drawn, **nothing pulled yet**. |
 | one_hole.jpg | The first drill test: two printed drills, a pencil and the 1 cm hole on settled garden soil. The standing one needs a hand in real life. Drawn, **not tried yet**. |

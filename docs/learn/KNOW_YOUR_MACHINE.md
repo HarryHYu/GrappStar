@@ -2,7 +2,7 @@
 
 A study guide for the student who builds GrappStar. When you have worked through it, you can explain every part and every number alone, with an empty table in front of you.
 
-![The three things the machine does. A drawing, not to scale.](fig/mission.png "160 mm")
+![The three things the machine does. A drawing, not to scale.](fig/mission.png "125 mm")
 
 ### How to use it
 
@@ -113,7 +113,7 @@ Soft rubber-like plastic. It takes the hit and protects the camera that looks ou
 
 A small computer board with WiFi, two motor drivers (each can run two motors both ways), a tilt sensor that feels which way is down, a current sensor, a small camera with its own video sender, two lithium cells and a converter that makes 5 V. **No wire runs along the line.** In a bench test the board became very hot after about 40 minutes, and nobody knows why yet.
 
-![The dart taken apart. The covers, the frame and trays, the two arms with their drills, the leg and the soft nose, pulled apart.](../report/fig/fig04_dart_exploded.jpg "96 mm")
+![The dart taken apart. The covers, the frame and trays, the two arms with their drills, the leg and the soft nose, pulled apart.](../report/fig/fig04_dart_exploded.jpg "84 mm")
 
 **Say it in one sentence**
 

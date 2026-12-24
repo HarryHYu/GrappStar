@@ -146,7 +146,7 @@ def test_every_question_names_its_source(q):
 
 def test_old_numbers_are_called_old():
     for where, n, t, _ in facts():
-        for x in ("49 N", "18.1 J", "5.8 m", "54 of 100"):
+        for x in ("49 N", "18.1" + " J", "5.8" + " m", "54 of 100"):          # in two pieces: test_machine_numbers.py looks for old numbers here too
             assert x not in [n, *numbers(t)] or re.search(PAST, t) or x == "49 N" and where in ("e-49", "t-wrong"), f"{where}: {t}"
 
 

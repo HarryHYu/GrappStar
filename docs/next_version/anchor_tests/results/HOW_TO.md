@@ -22,7 +22,7 @@ Try **Practise with invented numbers** first. Your own numbers are not touched.
 
 - **Grey band:** the prediction, made before any pull. **Dots:** one for each pull. **Open triangle:** you stopped at the limit. **Black line:** the middle pull.
 - **Three sentences:** what was seen, how sure, what it does not show. Use all three together.
-- **Before 12 whole rounds in the same ground there is no answer:** no middle line, no picture, only how many rounds are done.
+- **The answer comes after 12 rounds, not earlier. At least 8 of them whole.** All in the same ground. Before that: no middle line, no picture, only how many rounds are pulled. Fewer than 8 whole: a third morning.
 - **Do not stop early because it looks clear.** The answer counts after round 12, and once more after round 48 if you needed it. That is why the range for the long screw against the two sticks is a 97 % range.
 - The ratio is worked out round by round. So it is not exactly one middle divided by the other.
 - A round in which one piece reached its stop number is not in the ratio. The page says how many there were. Look at them by hand.

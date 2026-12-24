@@ -26,6 +26,7 @@ from .rover import OperatorRover, RoverDrive
 HERE = os.path.dirname(os.path.abspath(__file__))
 JETSON_DIR = os.path.dirname(HERE)
 log = logging.getLogger("grappstar.app")
+KEEP_S = 5.0            # s between two times that films and logs are pushed onto the disk
 GONE_S = 2.5            # s without a word from the page of the operator: it is gone (the page asks about 3 times a second)
 AFTER_STOP_S = 10.0     # s after a STOP in which a dart that works again is stopped again: a start command came late or twice
 GONE_TEXT = ("the phone that pressed the last button was gone (locked, no WiFi or battery), so all motors were stopped. The gearbox holds the line. "
@@ -476,6 +477,15 @@ class App:
 
     def watch_start(self) -> None:
         threading.Thread(target=self._watch, name="watch", daemon=True).start()
+
+        threading.Thread(target=self._keep, name="keep", daemon=True).start()
+
+    def _keep(self) -> None:
+        """Films and logs really onto the disk every 5 s: without it a power cut takes up to half a minute of them. Its own thread, a slow
+        disk holds up nobody else."""
+        while not self._watch_end.wait(KEEP_S):
+            if self._busy() or any(getattr(c, "status", dict)().get("recording") for c in self.cams.values()):
+                os.sync()
 
     def watch_stop(self) -> None:
         self._watch_end.set()

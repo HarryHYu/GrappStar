@@ -31,14 +31,14 @@
 | **G. Robots in mines** | A tracked robot sold for mapping mines | €52,936 to 60,241, seen only in a search extract | **No.** Hard floor, water, rails. We cannot test there |
 | **H. Teaching** | [Robot kit with open drawings](https://www.sparkfun.com/experiential-robotics-platform-xrp-kit.html). [Robot day for children](https://events.humanitix.com/robotics-and-coding-holiday-course). [Free soil lesson](https://www.teachengineering.org/activities/view/uof-2461-soil-mechanics-science-activity) | US$120. A$50 for half a day. Free | **The best of a weak list, and free.** It needs no rescue, no springs and no battery |
 | **I. Wide wheels** | [A pair, 13 x 5.9 cm](https://www.robotshop.com/products/all-terrain-robot-wheel-130-x-59-mm-pair), for robots of 3 to 10 kg | US$40 | **No.** For sale already |
-| **J. The findings themselves** | [A journal for research software](https://joss.theoj.org/about) takes no fee. It wants an open licence | free | **Yes, once something is measured.** Laboratories have measured wheels in sand. We did not find: the pull that frees a small rover sunk to its axles, and what a small drill holds where it stopped |
+| **J. The findings themselves** | [A journal for research software](https://joss.theoj.org/about) takes no fee. It wants an open licence | free | **Yes, once something is measured.** No idea here is new, two or three numbers [may be](../report/paper/IS_IT_NEW.md). We did not find: the pull that frees a small rover sunk to its axles, and a small screw against a plain stick |
 
 **Why the warning (A) is not the way out, although it helps most.** Noticing slip early would likely have helped in 6 of the 25 cases (all 3 in loose soil), maybe in 5 more. That beats eight other ideas, but one person judged. Look at the six: five are research teams, which mostly write their own programs (g). The sixth is a yard robot. Its [owner says](https://forum.yarbo.com/t/clearance-issues-self-recovery-unstuck-mechanism/1895) that it still gets stuck every day, but since an update from the maker it stops when it slips. None of the six looks like a buyer. Our own program is also not ready ([numbers](../../jetson_smart/WEBCAM_ALONE.md), simulated):
 
 - When the rover digs in slowly (4 to 8 s), it warned 2 s ahead in 58 of 66 runs. When it digs in fast (1 to 2 s), in **0 of 71**.
 - On rough ground it gives about 5 false alarms in 10 minutes.
 - It notices soft ground only when the wheels are in it.
-- By our sums about one turn of the wheel is already too much, and the two sums do not agree. It has never met a rover that was really stuck.
+- By our sums it is too late after a tenth of a turn of the wheel to several turns, and the two sums do not agree. It has never met a rover that was really stuck.
 
 ## 3. The cheapest test that shows nobody wants it
 

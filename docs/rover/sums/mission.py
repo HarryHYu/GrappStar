@@ -1,9 +1,9 @@
 """Where can it be pulled free from? Distance of the shot on slopes, how far the winch can pull, what the rope clears."""
-import json, math, numpy as np
+import json, math, os, numpy as np
 from model import *
 import pull as PU
 G0 = 9.81; th = math.radians(G["pitch"])
-D = json.load(open("/home/user/grappstar/base/out/d51/physics/d51_physics.json"))
+D = json.load(open(os.path.dirname(os.path.abspath(__file__)) + "/../../../base/out/d51/physics/d51_physics.json"))
 V = {1: D["one_spring"]["at_34"]["v_muzzle"], 2: D["two_springs"]["at_34"]["v_muzzle"], 3: D["at_34"]["v_muzzle"]}
 R0 = {1: D["one_spring"]["at_34"]["range_m"], 2: D["two_springs"]["at_34"]["range_m"], 3: D["at_34"]["range_m"]}      # with the line, on the rover
 # start: middle of the dart at the end of the push

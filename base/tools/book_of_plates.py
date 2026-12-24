@@ -35,7 +35,7 @@ STAGE = lambda s, n: os.path.join(BASE, "stages", s, "img", n)
 # For every plate: title, clean, check [(do, must, if not)], screws and inserts that go in for good, build, test, picture(s) of the test, what comes again in black.
 T = dict(
     p1=dict(title="The winch", screws=1, inserts=0,
-            clean=["Brim (the thin rim) off all {parts} parts, also between the gear teeth and off the two tiny keys. Do not lose the keys.", "Knife once round every red edge."],
+            clean=["In the folder Print these next the two files are called 11a and 11b.", "Brim (the thin rim) off all {parts} parts, also between the gear teeth and off the two tiny keys. Do not lose the keys.", "Knife once round every red edge."],
             check=[("All {parts} parts on the kitchen scale.", "About {grams} g.", "Under {less} g: not printed full. Stop."),
                    ("Drum over the upright shaft, then the round bearing plate.", "The drum slides down by itself. The plate turns freely.", "Scrape the red edges again. Still stuck: stop."),
                    ("Collar onto the coarse screw of the shaft.", "Runs with one finger, rattles a little.", "Cut off strings."),
@@ -44,25 +44,25 @@ T = dict(
                    ("Crank onto the six sided end.", "On and off by hand.", "Clean the corners of the hole.")],
             build=["**Small loose key.** Hold its wide nose to the slot outside on the steel bearing. It goes in: use that side. Not: turn the key round. Key into the pocket in the drive gear, from inside, that nose to the middle. Bearing in with your thumbs, slot over the nose.",
                    "Vaseline, very thin: on the coarse screw, **on the ring at its end**, on the round parts of the shaft.",
-                   "Drum and collar into the WIDE space of the frame, teeth to teeth. The drum beside the big round opening.",
-                   "Shaft through the big opening, six sided end first: through the drum, turn it into the collar, out on the other side.",
-                   "Round bearing plate over the thick end, peg into the small hole, **1 screw**.", "Crank on."],
+                   "Drum and collar from above into the WIDE space of the frame. The drum beside the big round opening. **The collar's six teeth look at the drum's.** The other way round the collar goes in too, and never works.",
+                   "Shaft through the big opening, six sided end first. Lift the drum with two fingers until the shaft slides through, turn it into the collar, out on the other side.",
+                   "Round bearing plate over the thick end, peg into the small hole, **1 screw**.", "Crank on, handle outward. For this test it holds by itself."],
             test=["Lay one finger lightly on the collar. Look at the crank from its side.", "**Counter-clockwise:** the collar walks into the drum, the drum turns along.", "**Clockwise:** it walks out, the drum is free.", "30 times. It must work every time.",
                   "**The two small keys** join the two steel bearings to their gears. One is in the drive gear now. Keep the other one for the big gear, plate 3."],
             pics=["key"],
             black="winch shaft, collar and the two keys"),
     soft=dict(title="The soft parts: the winch is complete", screws=2, inserts=0,
-              clean=["No brim on this plate. Pull off thin strings.", "The long flat side of the two soft fingers must be smooth."],
+              clean=["In the folder Print these next the file is called 09_soft_bumpers.", "No brim on this plate. Pull off thin strings.", "The long flat side of the two soft fingers must be smooth."],
               check=[("Squeeze a bumper flat, let go.", "Round again at once.", "It cracks or stays flat: dry the roll, print again."),
                      ("Bend a soft finger by 5 mm, ten times.", "It comes back every time.", "The same."),
                      ("A small screw through the hole in each foot.", "Goes through by hand.", "Turn it through once.")],
               build=["Take the round plate, the shaft, **the drum and the collar** out again. The frame is empty.", "The two soft fingers onto the front wall inside the frame, **1 screw each**. They are the same. Stick the screw on the hex key with a dab of vaseline.",
                      "End of the line from the drum's groove through the small hole into the big hole. **One** figure of eight, pull it tight, cut the end short, back into its pocket. The shaft must turn freely past it: the pocket is small, 5.6 mm wide.",
-                     "Put the winch together as before. **No vaseline where the soft fingers rub.**"],
+                     "Put the winch together as before. **No vaseline where the soft fingers rub.** Crank with **a screw from the side:** the shaft's end lies 1.5 mm inside the crank, then the two holes meet. No hole to see? Turn the crank to the next of the six sides: two of them fit."],
               test=["Free drum: 1 m of line on it, frame held up with the two-hole wall down. 120 g pulls the line off, 30 g does not.",
-                    "Wind on 5 m, glove on, turn beside turn.",
-                    "Screw the frame to a board, 12 cm wide or wider, crank past the edge. **Heavy books on the board.** The line leaves the TOP of the drum and runs over the board. Lift a full 2 litre bottle 20 cm, three times. **Feet away. Never let go of the crank.**",
-                    "**Ten times:** bottle down, crank clockwise a seventh of a turn, spin the drum. It must be free. If not: more vaseline on the ring at the end of the screw."],
+                    "Wind on 5 m, turn beside turn. Glove on the hand that guides the line, none at the crank.",
+                    "Board and winch flat on the table. **2 wood screws** through the wall with the two holes into the END of the board, crank past the side. **Heavy books on the board.** The crank's screw is in? The line leaves the TOP of the drum and runs over the board. Lift a full 2 litre bottle 20 cm, three times. **Feet away. Never let go of the crank.**",
+                    "**Ten times:** bottle down, crank clockwise a seventh of a turn, spin the drum. It must be free. If not: more vaseline on the ring at the end of the screw. Then the crank off: plate 3 needs it."],
               pics=["bench"], black=""),
     p6=dict(title="Big gear, sled and the brake", screws=0, inserts=0,
             clean=["Brim off, also between the teeth.", "The sled stood on one long edge: cut there along the whole length until your nail feels no step.", "Knife round the red edges."],
@@ -238,7 +238,7 @@ def plates():
         ("shaft in the round bearing plate", "turns freely, a light wobble", "shaft in round plate"), ("drum on the shaft", "slides by itself, wobbles clearly", "drum on shaft"), ("collar on the coarse screw", "runs easily and rattles", "collar on screw")))
     pages.append(("r", f"<h1>How it should feel</h1><p>Plate 1 has every kind of gap that the launcher uses. If plate 1 feels like this, the others will too.</p><table><tr><th>On plate 1</th><th>Feels like this</th><th>Drawn gap on each side</th></tr>{fit}</table>"
                   f"<h2>Put this on the table before plate 1</h2><ul><li>sharp knife, ruler, bank card, kitchen scale, vaseline, sticky tape, scissors</li><li><b>{ns} small screws</b> (M3 x 8) and the hex key that turns them</li><li><b>{ni} brass inserts</b> and the soldering iron (from plate 6 on)</li>"
-                  "<li>the two steel one-way bearings: rings, 47 mm wide, 20 mm hole</li><li>9 m of the dart's line</li><li>for plate 2: a board about 18 mm thick and 12 cm wide or wider, 2 wood screws, a full 2 litre bottle, a thick glove, two bags of rice, 30 g and 120 g</li>"
+                  "<li>the two steel one-way bearings: rings, 47 mm wide, 20 mm hole</li><li>9 m of the dart's line</li><li>for plate 2: a board about 18 mm thick and 12 cm wide or wider, 2 wood screws (or strong string through the two holes and round the board), a full 2 litre bottle, a thick glove, two bags of rice, 30 g and 120 g</li>"
                   "<li>for plate 6: heavy books</li><li>for plate 8: a board about 60 x 40 cm, 11 wood screws 3 x 20 mm, packing tape</li></ul>"
                   "<p class=w><b>Melt no brass insert in before the answer to your photo of the five things is there</b> (one photo with a ruler: a steel bearing, two screws, two brass inserts, the small computer board, the motor driver). About 4 mm wide is right. About 5 mm wide: melt nothing in.</p>"
                   "<p>Bearings not there yet? Do their checks later, but before you print plate 6.</p><p style='font-size:10pt'>All pictures are drawn by a computer. Times, weights and gaps are calculated. Nobody has printed these parts yet.</p>"))
@@ -254,7 +254,7 @@ def plates():
         top = STAGE("3_winch_by_hand", "explode.jpg") if k == "soft" else P("b", k)
         extra = [dict(key=os.path.join(os.path.dirname(BASE), "docs", "build", "today", "keys.jpg"), bench=STAGE("3_winch_by_hand", "bench.jpg"), mark=STAGE("4_launcher", "mark.jpg"), feet=STAGE("4_launcher", "feet.jpg"))[q] for q in t.get("pics", [])]
         tests = "<ol>" + "".join(f"<li>{x(fill(q))}</li>" for q in t["test"]) + "</ol>"
-        pages.append(("r", f"<h1>{i}. Build and test</h1>{img(top, 'big small' if k in ('p1', 'p5') else 'big')}<h2>Build{': ' + ', '.join(need) if need else ''}</h2><ol>" + "".join(f"<li>{x(fill(q))}</li>" for q in t["build"]) + "</ol>"
+        pages.append(("r", f"<h1>{i}. Build and test</h1>{img(top, 'big small' if k in ('p1', 'p5', 'soft') else 'big')}<h2>Build{': ' + ', '.join(need) if need else ''}</h2><ol>" + "".join(f"<li>{x(fill(q))}</li>" for q in t["build"]) + "</ol>"
                       f"<h2>Test</h2>" + (f"<div class=t2><div>{tests}</div>{img(extra[0])}</div>" if extra else tests)
                       + (f"<p style='margin-top:2mm;font-size:10.5pt'>Comes again in strong black plastic before the first spring: {t['black']}.</p>" if t["black"] else "")))
     assert not re.search("[\u2013\u2014]", "".join(b for _, b in pages)), "no long dashes"

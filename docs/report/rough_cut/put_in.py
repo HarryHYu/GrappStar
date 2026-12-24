@@ -178,6 +178,9 @@ def words(folder, cuts):
     """fills the gaps from WORDS.txt; new gaps are added at its end, nothing in it is ever changed; -> what to tell, how many are open"""
     fn = os.path.join(folder, "WORDS.txt"); g = gaps(cuts); say = []; got = read_words(folder); new = not os.path.exists(fn); old = "" if new else open(fn, encoding="utf-8-sig", errors="replace").read(); l = []
     if new: l += ["Write your own words behind the = sign. / starts a new line. Only numbers you measured, with the day. Empty: the gap stays.", "", "# how the short film begins: rover, hand or words, see OPENINGS.png", "opening = ", "",
+                   "# what is true? Door YES: one drill, turned by hand, went in __ of 10 times. Not: the anchor works",
+                   "# door HALF: it went in here, __ of __ times, and not there, __ of __. Always both. Shot E shows the way that worked: more push, or dug soil",
+                   "# door NO: it did not go in, 0 of __ times. Not: we changed it", "",
                    "# shots you can not film, for example: C, F. They go with their sentence. A, M and N must stay", "leave out = ", "",
                    "# your next test: what do we not know yet, and which test answers it? Only one you really plan. Your door (YES, HALF, NO) names it", ""]
     for key, nm, _, _, t, x in g:

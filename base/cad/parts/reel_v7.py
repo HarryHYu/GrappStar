@@ -1,4 +1,4 @@
-"""Harry's v7 capstan drum and wrap cup (originals/grappstar_reel_full_v7/full_v7.py) ported to manifold3d.
+"""The builder's v7 capstan drum and wrap cup (originals/grappstar_reel_full_v7/full_v7.py) ported to manifold3d.
 
 Helper of reel.py (worker cad-reel). Geometry follows v7 exactly where the line touches it; only the bores change:
 the drum is keyed on the 20 mm capstan tube C (integral key rib) instead of the 8 mm D axle, and the cup is keyed
@@ -9,7 +9,7 @@ Frames (both: axis +Z):
   drum: base flange back face at z = 0, body to z = 3 + DL.
   cup:  rim plane z = 0, face z = CUP_D, eyelet ring at +Y, groove running +theta (CCW about +Z) from the ring
         down to the rim (theta from +X toward +Y).
-D49 (the one change to Harry's cup): the ring hole is turned AXIAL, parallel to the cup axis at radius 26.0 (v7: tangential
+D49 (the one change to the builder's cup): the ring hole is turned AXIAL, parallel to the cup axis at radius 26.0 (v7: tangential
 at 24.5), on a lug in front of the face (z CUP_D .. CUP_D + 4); the groove starts at the face edge under the ring's rear
 mouth. The line runs straight through the ring along the cup axis direction at radius 26, 2 mm outside the cup wall.
 """
@@ -119,7 +119,7 @@ def _cone_along(r0, r1, p0, p1):
 
 def cup(k_d=10.0, bore_clear=0.3, flat=1.2):
     """Wrap cup (PLA), v7 geometry. Keyed D bore for K in the rear half (z 0 .. CUP_D/2), plain round bore at the
-    front (Harry: visible holes plain round, D flats hidden). Print open end down, ring up."""
+    front (the builder: visible holes plain round, D flats hidden). Print open end down, ring up."""
     rf = 1.0                                     # face edge round
     prof = [(0, 0), (CUP_OUT, 0)]
     for i in range(5):
@@ -150,7 +150,7 @@ def cup(k_d=10.0, bore_clear=0.3, flat=1.2):
     c0 = prim.cyl(RING_MOUTH_R, 0.61, y=RING_AT, z=z0 - 0.01, r2=RING_HOLE_R)
     c1 = prim.cyl(RING_HOLE_R, 0.61, y=RING_AT, z=z1 - 0.6, r2=RING_MOUTH_R)
     body = body - prim.union([hole, c0, c1])
-    # funnels at both groove ends, then the groove LAST (Harry's rule)
+    # funnels at both groove ends, then the groove LAST (the builder's rule)
     fun = []
     for th_deg, z, r0, r1 in ((TH_TOP, CUP_D, 1.6, 0.6), (TH_RIM, 0.0, 0.6, 1.8)):
         p, d = _helix_pt_dir(th_deg, z)

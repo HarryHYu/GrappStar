@@ -45,11 +45,14 @@ def test_drops():
 def test_scoop_pulls():
     s = lambda v, e="out": paper("scoop_pulls", [f"{i + 1},{x},{e}" for i, x in enumerate(v)])[0]["sentence"]; assert "dead" in s([4, 4, 4, 4, 5]) and "stays in the race" in s([4.3] * 5) and "go on to five" in s([5] * 4)
     r = paper("scoop_pulls", ["1,0,out", "2,0,out", "3,0,out", "4,7,limit", "5,7,limit"])[0]["sentence"]; assert "no rule for that" in r
+def test_wheel_outside_has_six_rounds():
+    s = lambda b, n=6: paper("wheel", [f"outside,{i + 1},{b[i % len(b)]},2.5,5" for i in range(n)])[0]["sentence"]
+    assert "twice as strong" in s([5]) and "half as strong again" in s([4]) and "In between" in s([3]) and "twice as strong" in s([5, 5, 5, 5, 5, 2]) and "In between" in s([5, 5, 2]) and "we were wrong" in s([2]) and "3 of 6" in s([5], 3) and "rule for 6" in s([5], 8)
 def test_wheel():
     s = lambda b, t=100, n=8, w="table", c=240: paper("wheel", [f"{w},{i + 1},{b[i % len(b)]},{t},{c}" for i in range(n)])[0]; assert "twice as strong" in s([200])["sentence"] and s([150])["sentence"] == "Turning wheels really help." and "does not help much" in s([110])["sentence"]
     assert "eight more rounds" in s([150, 150, 150, 80])["sentence"] and "Not shown: either" in s([300, 300, 300, 90])["sentence"] and "do all eight" in s([200], n=7)["sentence"]; assert "0.42" in " ".join(s([200])["notes"]) and "2 and 3 kg" in " ".join(s([200])["notes"])
     with pytest.raises(M.Bad): paper("wheel", ["outside,1,5,2.5,"])
-    two = paper("wheel", [f"table,{i},300,200,240" for i in range(1, 9)] + [f"outside,{i},5,1.5,5" for i in range(1, 9)]); assert len(two) == 2 and "believe the big one" in " ".join(two[1]["notes"])
+    two = paper("wheel", [f"table,{i},300,200,240" for i in range(1, 9)] + [f"outside,{i},5,1.5,5" for i in range(1, 7)]); assert len(two) == 2 and "believe the big one" in " ".join(two[1]["notes"])
 def test_sand(tmp_path):
     def s(lock, free, scoop, turn=None): f = tmp_path / "s.csv"; f.write_text("soil,round,piece,kg_first_5cm,kg_60_to_120cm,end,note\n" + "".join(f"dry sand,{i},cart locked,{lock},4,out,\ndry sand,{i},cart free,{free},1,out,\ndry sand,{i},one scoop,,{scoop},out,\n" + (f"dry sand,{i},cart turned,{turn},,out,\n" if turn is not None else "") for i in range(1, 6))); return {q["test"]: q["sentence"] for q in M.sand(str(f))}
     a = s(5, 2.4, 5.5, 1); assert "twice as strong" in a["Sand day: free wheels"] and "half as strong again" in s(5, 2.9, 5.5)["Sand day: free wheels"] and "In between" in s(5, 3.6, 5.5)["Sand day: free wheels"] and "first rule" in a["Sand day: free wheels"] and "clearly more" in a["Sand day: the scoop against the cart with free wheels"] and "In between" in a["Sand day: the scoop against the cart with locked wheels"] and "stays open" in a["Sand day: wheels turned by a helper"]

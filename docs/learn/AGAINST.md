@@ -2,6 +2,8 @@
 
 Read this page before a judge says it. **Every number of ours is calculated, nothing was tested.** It is for learning. The words you say must be your own.
 
+**Our own answer today: most likely, build none of these machines.** For a stuck rover of 3 kg no machine of ours is worth building in 58 of 100 imagined places. In 32 it is a scoop that a person lays down by hand before, in 10 a small screw. Nothing thrown is among them. These are guesses pushed through one sum ([which way](../next_version/which_way/README.md)). Broad wheels with ribs help more than any of them.
+
 ## Why it could be useless
 
 **Before everything else: the drills may not get in.** Calculated, never tested. The hold counts only if the drills get into the ground, and the first 2 cm are the open question. In settled, moist garden soil the black dart gets past 2 cm in roughly 10 to 30 of 100 places by three sums, in lawns in 4 to 11, in dry ground hardly ever, and all the way in in 0 or 1. Nothing is tested. In freshly dug beds it is 31 to 71 of 100, in damp sands 86 to 100, by two sums. All with the leg out in front and the rope loose. The program does not swing the leg out yet: with it as it is, 2 to 8 of 100 settled soils. The 38 N are for drills about 5 cm deep. Where they really stop, even with a gentle pull while drilling, only 6 to 8 of 100 settled soils hold that much, 14 to 42 if the top 2 cm are firm. (Corrected on 24 December with turning tests by others.) A twenty minute test by hand decides it.

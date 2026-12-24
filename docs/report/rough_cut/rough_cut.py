@@ -49,7 +49,7 @@ EXTRA = dict(
     locked=("stuck cart, wheels LOCKED, one whole pull", "dry sand", "helper walks beside it", "50 cm from the scale, not in line with the cord", "scale, wheels, ruler, slip with LOCKED, round and date", "no: cart, sand and an adult", "cart", 40),
     free=("the same cart, wheels FREE, one whole pull", "dry sand", "helper walks beside it", "50 cm from the scale, not in line with the cord", "scale, wheels, ruler, slip with FREE, round and date", "no: cart, sand and an adult", "cart", 40),
     scoop=("the scoop digs in, one whole pull of 120 cm", "dry sand", "helper walks beside it", "50 cm from the scale, not in line with the cord", "scoop, scale, ruler, smooth sand before, hole after, date", "no: scoop (4.4 h), sand and an adult", "scoop", 120),
-    table=("small scoop in a tin of salt, one whole pull", "kitchen table", "on a stand", "40 cm to the side, as high as the rim of the tin", "tin, small scoop, thread, cup, ruler, slip with the date", "no, the small plate prints 1.4 h", "salt", 30),
+    table=("small scoop in a tin of salt, one whole try", "kitchen table", "on a stand", "40 cm to the side, as high as the rim of the tin", "tin, small scoop, thread, cup, ruler, slip with the date", "no, the small scoop prints 42 minutes", "salt", 30),
 )
 A, P, C, T = "film", "picture", "card", "text"
 LONG = [
@@ -91,7 +91,7 @@ LONG = [
 ]
 MAP = "what_works.png"                                 # "what works for which rover", drawn by somebody else: comes in when it lies in docs/media
 OPTIONAL = [                                           # (chapter, clips it needs, parts); they go to the end of the chapter
-    ("What we measured", ("table",), [(C, "table", 10, "A small scoop in a tin of salt. We pour salt into the cup until the scoop has moved 20 cm."), (T, 7, "Small scoop: [grams, measured on ...]\nour guess, calculated: 160 g, from 90 to 220")]),
+    ("What we measured", ("table",), [(C, "table", 10, "A small scoop in a tin of salt. A cup of 50 g pulls at it. Does it hold?"), (T, 7, "Small scoop: held in [number] of 10 tries, [day]\nour guess before: 6 of 10")]),
     ("What we measured", ("locked", "free"), [(C, "locked", 8, "A stuck cart in dry sand. Its wheels are locked."), (C, "free", 8, "The same cart, dug in just as deep. Now the wheels can turn."), (T, 7, "Locked: [highest kg, measured on ...]\nFree: [highest kg, measured on ...]")]),
     ("What we measured", ("scoop",), [(C, "scoop", 8, "This scoop is one idea for the next anchor. Does it dig in?")]),
 ]

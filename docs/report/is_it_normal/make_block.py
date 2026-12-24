@@ -1,6 +1,6 @@
 """BLOCK_PULL.pdf: the small test for stickiness, one page.   python make_block.py   (needs Chromium)
 kg on the scale = (stickiness + 0.35 kPa of friction under a 3 cm high block) x 49 cm2 / 9.81. Rounded on the page to: kg x 2 = kPa"""
-import os; from playwright.sync_api import sync_playwright
+import os
 H = os.path.dirname(os.path.abspath(__file__)); AREA = .07 * .07
 def kg(kpa): return (kpa + .35) * 1e3 * AREA / 9.81
 CLASS = {"damp sand": (.5, 2), "dug bed": (1, 3), "settled soil": (3, 8), "firm lawn": (8, 18)}; STOP = 5.
@@ -31,5 +31,6 @@ def html():
 <table><tr><th style="width:17%">Soil</th><th style="width:31%">Our guess in kg</th><th>What the middle one says</th></tr>{r}</table>
 <p>The guesses for the sticks stay as they are, whatever comes out. This number helps to understand them.</p>"""
 if __name__ == "__main__":
+    from playwright.sync_api import sync_playwright                      # only here: the tests run without a browser
     with sync_playwright() as q: b = q.chromium.launch(executable_path="/opt/pw-browsers/chromium" if os.path.exists("/opt/pw-browsers/chromium") else None); p = b.new_page(); p.set_content(html()); p.pdf(path=H + "/BLOCK_PULL.pdf", prefer_css_page_size=True, print_background=True); b.close()
     import pypdf; print("pages", len(pypdf.PdfReader(H + "/BLOCK_PULL.pdf").pages)); print({s: guess(s) for s in CLASS})

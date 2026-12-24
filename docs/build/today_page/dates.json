@@ -75,22 +75,13 @@
    "q": "Garden, second morning."
   },
   {
-   "job": "salt",
+   "job": "drops",
    "days": [
     "2026-12-30",
     "2026-12-30"
    ],
    "paper": "thin",
-   "q": "Kitchen table, salt"
-  },
-  {
-   "job": "drops",
-   "days": [
-    "2026-12-30",
-    "2026-12-31"
-   ],
-   "paper": "diamond",
-   "q": "Salt, and the drops of the small scoop"
+   "q": "Kitchen table, scoop in salt"
   },
   {
    "job": "ends",
@@ -218,8 +209,8 @@
     "2027-01-23"
    ],
    "way": "both",
-   "paper": null,
-   "q": "given by the main session on 24 December 2026, in no paper yet"
+   "paper": "diamond",
+   "q": "Second sand morning"
   }
  ]
 }

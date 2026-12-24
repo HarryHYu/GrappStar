@@ -1,0 +1,24 @@
+ROPE PULL AT WHICH EACH PLACE REACHES ITS LIMIT, N on the rope, both drills holding / one drill holding alone
+   drill's sleeve over the wire groove, black, new (0.75)        64  /     32
+   the same, new drill printed in PLA                            48  /     24
+   the same, OLD drill in PLA (0.61)                             40  /     20
+   arm's stop horn, black                                       208  /    104
+   arm's stop horn, PLA                                         104  /     52
+   rope post, black, ends free to turn                          124  /    124
+   rope post, PLA                                                93  /     93
+   the program stops the winch at 40 N, never over 50; without it: pull_chain.py. The sheets allow 40 N on PLA, 80 N on black
+
+WHAT 4 kg ON THE PLASTIC DART SAY ABOUT 8 kg ON THE BLACK ONE
+   rope post: 40 N use 43 % of the PLA's limit, 80 N use 65 % of the black one's. To say the same the plastic post would have to hold 60 N
+   sleeve: old PLA at 40 N 99 %, black at 80 N 125 %
+   pull ALONG the drill (second evening, number 6), 2 kg: ring behind the groove 0.59 MPa across the layers. The real load is SIDEWAYS: 14.9 MPa at 4 kg of rope
+
+THE ROPE STOPS THE DART IN FLIGHT (a knot, a loop on the drum, the end of the rope)
+   4.2 m/s: after 2 m of rope 238 N, after 5 m of rope 151 N, after 8 m of rope 119 N   (post: limit black 124 N, PLA 93 N)
+   6.8 m/s: after 2 m of rope 384 N, after 5 m of rope 243 N, after 8 m of rope 192 N   (post: limit black 124 N, PLA 93 N)
+   8.2 m/s: after 2 m of rope 459 N, after 5 m of rope 290 N, after 8 m of rope 229 N   (post: limit black 124 N, PLA 93 N)
+   the soft drum finger brakes with a few newtons: no problem. Rope needed to stop 8.2 m/s gently, at 40 N: 211 mm of give
+
+LEG: links of the chain, black, the held peak (0.31 N m a side is asked): six sided piece on the steel shaft 0.38 N m with friction, 0.18 without; leg's ring factor 1.61 with 70 % on one side
+   in PLA half of it: the piece gives at about 0.19 with friction, 0.09 without. A rounded piece in plastic says nothing about the black one
+   one six sided piece forgotten: the other carries all, twice the load: it turns on its shaft at once in black too

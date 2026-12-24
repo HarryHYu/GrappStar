@@ -7,7 +7,8 @@
 | File | What |
 |---|---|
 | `facts.py` | the sentences (`TASKS` = the jobs, `CARDS` = take, stop, write down, adult), each with the exact words of its paper. The program stops when a paper no longer says them |
-| `dates.json` | the days of both ways (`plan`), each with the words of the thin folder (page 1) or of `ONLY_DIAMOND.pdf` (one day, 23 January, stands in no paper yet: `paper` is null), and the ends of the two competitions. **The only facts typed by hand:** the clock times stand in no paper of the repository, they come from the project's calendar page. The days are compared with `FILMING_PLAN_2.md` |
+| `dates.json` | the days of both ways (`plan`), each with the words of the thin folder (page 1) or of `ONLY_DIAMOND.pdf` (23 January stands on the page Only Diamond, second sand morning), and the ends of the two competitions. **The only facts typed by hand:** the clock times stand in no paper of the repository, they come from the project's calendar page. The days are compared with `FILMING_PLAN_2.md` |
+| `news.json` | "New since you were here", by hand: date, one sentence, a sheet. At most the three newest are shown, nothing on the first visit, gone after "Seen" |
 | `make.py` | reads names, minutes, grams and pictures of the prints from `print_these_next`, sheet numbers from `docs/student`, short answers from `docs/build/fix_it` |
 | `template.html` | the page itself |
 | `test_today_page.py` | fails when a fact, a print, a sheet number, a picture or the help page is newer than the page |
@@ -45,3 +46,15 @@ Days 24, 27, 30 December, 2 and 9 January, five with "only Diamond", five with C
 | Decided after, middle value | 107 s | 93 s |
 
 Several of them sent some taps without reading in between, so the times are too short rather than too long. They found: the drill job opened the help of the garden pieces (cord, screwdriver, turn right), the printer button and the print list named two prints, nobody was told how to do the ten drill tries, the printed cart needs two days before the sand and stood behind a fold. All repaired, **not walked again.** No student has tried the page.
+
+### The drill job to the end (24 December, later)
+
+Fifteen fresh strangers got a story, pages 2, 4, 5 and 6 of the thin folder and made up results. The right answers were fixed before.
+
+| | Three buttons (10 strangers) | Questions of page 5, one at a time (5 new ones, only the hard cases) |
+|---|---|---|
+| Right answer at "Finished?" | 8 of 10. One corrected itself, one kept "it did not go in" although the loose soil was missing | 5 of 5 |
+| Knew what to send and where | 8 of 10 (photo of page 4 and the film, into the chat; two did not know about the film) | 5 of 5 |
+| Read on the phone that nothing is lost | 0 of the 5 with "it did not go in" | 5 of 5 |
+
+Repaired on the way: "stop at 5 cm without cable plans" stood behind a tap; the nail was sent into a bucket; for "the wrong way round went as deep" the page named the wrong next test. `FIN` in `facts.py` holds the questions, `test_page.js` checks every way against the rule of page 5, written there a second time. The last small repairs (go on now, door names, pressed tries) were not walked. No student has tried the page.

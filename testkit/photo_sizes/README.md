@@ -10,6 +10,7 @@ The student measures nothing. They send photos, the assistant reads the sizes of
 | `photo.py` | the program: `clean`, `zoom`, `things`, `motor` |
 | `fake.py`, `bench.py` | draw photos with known sizes, measure them, write `results.json` (about 17 minutes) |
 | `make_pages.py` | both pages and RESULTS.md from `results.json` |
+| [the day the motor photos arrive](../motor_day/MOTOR_DAY.md) | one page: from the photos to the print files and the answer |
 | `test_photo_sizes.py` | hostile files, one scene of each kind, page against bench |
 
 Needs `pip install opencv-python-headless pillow numpy`, for the pages also playwright.

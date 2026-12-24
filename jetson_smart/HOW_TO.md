@@ -1,16 +1,18 @@
 # First result in 5 minutes
 
+**Never used the Jetson before? Take the printed page [JETSON_FIRST.pdf](../docs/build/JETSON_FIRST.pdf):** it says how to open the Terminal and what to do with every message.
+
 Only the Jetson, its monitor and the webcam. Type each box, then press Enter. It works from any folder and needs no internet after box 1.
 
 **1. Get the newest version.** One line at a time. The first time you need the internet for this, later you can skip it.
 
 ```bash
+wget -nv -O- https://raw.githubusercontent.com/HarryHYu/GrappStar/dart-v1/scripts/get.sh | bash -s jetson
 cd ~/GrappStar
-git pull
 ls jetson_smart/start.py
 ```
 
-Good: a list of file names or `Already up to date`, and at the end `jetson_smart/start.py`. Something else? Page 1 of `docs/build/ELECTRONICS_BENCH.pdf` says what to do.
+Good: the word `DONE`, and at the end `jetson_smart/start.py`. Something else? The table on `docs/build/JETSON_FIRST.pdf` says what to do.
 
 **2. What can this machine do?** Plug the webcam in first.
 
@@ -35,7 +37,7 @@ python3 ~/GrappStar/jetson_smart/start.py demo
 | leave the camera still | **STUCK**, after about 2 s |
 | push the book forward, a hand's width each second | **MOVING** |
 | stop | first **DIGGING IN** (orange), then **STUCK**, after 2 to 4 s |
-| cover the lens | **CANNOT TELL** |
+| cover the lens | **CANNOT TELL**. Always, with the lens free? More light, clean lens, a cloth with a pattern |
 
 To end it: click into the picture, then press `q`. Ctrl+C in the Terminal works too.
 

@@ -10,22 +10,22 @@ IN = os.path.join(os.path.dirname(os.path.dirname(HERE)), 'docs', 'media')
 # picture in docs/media : (name on the site, width, quality)
 PICTURES = {
     'hero': ('photo-hero', 1920, 80), 'hero_tall': ('photo-hero-tall', 1080, 78), 'dart_studio': ('photo-dart', 1920, 90), 'dart_cut': ('photo-cut', 1920, 86), 'flight': ('photo-flight', 1920, 82),
-    'launcher': ('photo-launcher', 1920, 80), 'launcher_night': ('photo-night', 1800, 84), 'rover_hero': ('photo-rover', 1920, 80), 'drill_macro': ('photo-earth', 1800, 80),
+    'launcher_tall': ('photo-launcher-tall', 1080, 80), 'dart_table': ('photo-parts', 1920, 82), 'launcher_night': ('photo-night', 1800, 84), 'rover_hero': ('photo-rover', 1920, 80), 'drill_macro': ('photo-earth', 1800, 80),
     'winch': ('photo-winch', 1600, 80), 'next_ways': ('next-ways', 1200, 84),
-    'garden_pull': ('first-garden', 1200, 78), 'table_test': ('first-table', 1200, 78), 'cart_sand': ('first-cart', 1200, 78),      # the first tests, page Next: a drawing stands there until they come
+    'garden_pull': ('first-garden', 1200, 78), 'cart_sand': ('first-cart', 1200, 78),      # the first tests, page Next: a drawing stands there until they come
 }
 # pictures without a background, cut to what is in them: they lie on any colour
 CUTOUTS = {'dart_cutout': ('cut-dart', 1400, 82)}
 # film : its pictures at 24 a second (docs/media/src/farm.sh list)
 FILMS = {'cut15': 360, 'cut60': 1584, 'turn_dart': 168, 'turn_launcher': 168, 'a_draw': 144, 'b_shot': 144, 'c_flight': 120, 'd_righting': 192, 'e_drills': 168, 'f_pull': 168, 'g_home': 180, 'h_build_dart': 240,
-         'i_build_launcher': 288, 'j_gears': 168, 'k_glass': 192, 'm_glass_launcher': 192}
+         'i_build_launcher': 288, 'j_gears': 168, 'k_glass': 192, 'm_glass_launcher': 192, 'o_scoop_cut': 144}
 # second versions (the launcher on a stand-in rover, finer ground): as soon as docs/media/film/NAME2.mp4 is there it takes the place of NAME
 # g_home2 (made again on 24 December) is not used: the dart is tiny in it and hardly anything moves for 5 s; g_home3 (close camera) takes its place
 SECOND = {n: n + '2' for n in ('a_draw', 'd_righting', 'e_drills', 'b_shot', 'c_flight', 'f_pull', 'h_build_dart', 'i_build_launcher') if os.path.exists(f'{IN}/film/{n}2.mp4')}
 if os.path.exists(f'{IN}/film/g_home3.mp4'): SECOND['g_home'] = 'g_home3'; FILMS['g_home'] = 192
 SHOWN = [n for n in FILMS if n not in ('turn_dart',)]       # turn_dart is only used as a head
 POSTER = {'d_righting': 120, 'g_home': 60 if 'g_home' not in SECOND else 150, 'h_build_dart': 239, 'i_build_launcher': 287, 'j_gears': 96, 'k_glass': 70, 'm_glass_launcher': 0}     # which picture stands there before the film runs
-LIMIT = 2_000_000                                     # bytes for one film
+LIMIT = 1_300_000                                     # bytes for one film
 # the moving head of a page: name on the site : (film, piece of its 1920 x 1080 picture (width, height, left, top) or None, does it run in a circle).
 # Makes films/NAME.mp4, films/NAME_small.mp4 for phones, and NAME.webp, a still of the picture on which the film ends (or begins, if it runs in a circle).
 HEADS = {                                              # those made of e_drills keep its first version: the second has a cut in it, and the words lie where its dart is
@@ -95,7 +95,7 @@ os.makedirs(f'{OUT}/films', exist_ok=True)
 for name in FILMS:
     src, b = source(name), f'{OUT}/films/{name}.mp4'
     if src and any(newer(f, b) for f in src) and name in SHOWN:
-        h264(src, "scale=960:-2" if name == 'cut60' else "scale=1280:-2", b, 2_900_000 if name == 'cut60' else LIMIT, sound=True)      # the long one a little smaller: a host advises to stay under 50 MB in all
+        h264(src, "scale=854:-2" if name == 'cut60' else "scale=1280:-2", b, 2_100_000 if name == 'cut60' else LIMIT, sound=True)      # the long one a little smaller: a host advises to stay under 50 MB in all
         j, k = f'{IN}/film/{SECOND.get(name, name)}.jpg', f'{OUT}/films/{name}.jpg'
         if name == 'turn_launcher':                                         # the launcher page shows media/launcher.webp first, so no still here (the site has a limit of 250 files)
             continue
@@ -114,7 +114,7 @@ for name, (film, box, circle) in HEADS.items():
         continue
     cut = 'crop=%d:%d:%d:%d,' % box if box else ''
     h264(src, cut + "scale=1600:-2", b, 2_300_000)
-    h264(src, cut + "scale=960:-2", b.replace('.mp4', '_small.mp4'), 800_000)
+    if name != 'head-launcher': h264(src, cut + "scale=960:-2", b.replace('.mp4', '_small.mp4'), 800_000)
     at, png = 0 if circle else FILMS[film] - 1, f'{OUT}/films/{name}.png'
     ffmpeg(src, f"{cut}select=eq(n\\,{at})", png, '-frames:v', '1')
     im = Image.open(png).convert('RGB')

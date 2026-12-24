@@ -1,4 +1,47 @@
-# System test report (23 Dec 2026)
+# System test report (24 Dec 2026)
+
+## Dart programs 5.0 and 4.9 against 4.7
+
+**5.0 (its new switch "leg out in front" is off): 23 of 23, and all missions went as with 4.9**, apart from the chance in `dart_drags20` below. With the switch on
+no whole mission was run here. The table [results/COMPARED.md](results/COMPARED.md) is 4.7 against 5.0. What follows was found with 4.9.
+
+Both ran on 24 December on one computer, each with the launcher's and rover's program of its own day: the rover's program of today refuses a
+full pull with an older dart, so the two must be loaded together. **23 of 23 passed with 4.9, twice, and 23 of 23 with 4.7. No mission became worse.**
+All of it is simulated. Where they differ, and why, read from the logs:
+
+| Mission | Different | Why | Real or chance |
+|---|---|---|---|
+| `power_fire` | the mission now ends locked, with the spring still drawn. Before it shot again | the rover's program, on purpose: nobody saw the shot, so a person looks. The test was rewritten with it | a decision, not better or worse |
+| `dart_never_anchors` | jammed drills: before, the test pull found it. Now the dart says "not sure" and nobody pulls until the second shot | dart 4.9 and the rover's program. The test was rewritten with it | better |
+| `dart_silent_drilling` | one shot instead of two, 2 minutes shorter | 4.7 ended with "the arms may have stopped half way", 4.9 with "arms down". The test freezes the pretend dart for 6 s, and a real dart that loses its radio goes on working. So this may be the test and not the dart | every run: 3 with 4.7, 4 with 4.9 |
+| `power_creep`, `power_tow` | half a minute longer | the rover's program makes weak pulls in many small steps now | the program, not the dart |
+| `usb_unplug_tow` | 40 N instead of 14 N | the moment when the cable comes out: when the winch was turning, the launcher forgets how much rope is out and pulls weakly | chance: 4.7 came to 40 N in 1 of 3 runs, 4.9 in 4 of 4 |
+| `dart_drags20` | one more "TOW failed" | see below | chance: 1 of 3 runs with 4.7, 2 of 4 with 4.9 |
+| `power_hold` | the launcher reports one stop less | the pulls are the same | not looked into |
+
+**Three weak places in both versions. The missions pass all the same.** Now each has a mission of its own that may fail, with the number it would have to
+be: [results/KNOWN_GAPS.md](results/KNOWN_GAPS.md), made by `known_gaps.py`. For the student: [docs/learn/NOT_YET.md](../docs/learn/NOT_YET.md).
+
+- **A dart that is dragged through the ground at 20 N is noticed only after 150 seconds,** when it has slid 2.4 m. *Corrected on 24 December: here stood
+  "two minutes". That was the clock of the test, in which the launcher runs at double speed.* The message does not say that the dart is coming.
+- **"Passed" does not mean "pulled hard".** After a power cut while the winch turns, the pull on the dart stays at 11 N or less, because nobody knows how much
+  rope is out (`power_creep`, `power_tow`). The dart comes home, a stuck rover may stay where it is.
+- **`brownout_tow` does not do what its name says:** the pretend person presses "Release the dart", not "Retry". Played with "Retry" in `known_sag`, the tow
+  goes on with 40 N. So the test is weak here, not the machine.
+
+## The same 23 with the launcher at its true speed
+
+The 23 missions run the launcher twice as fast as the dart and the rover, to save time. So a waiting time that is too short does not show. All 23 were played
+once more at true speed with dart program 5.0 (`python3 systest/again.py --real-time -n 4`, 40 minutes): **21 of 23 passed**
+([table](results/COMPARED_REAL_TIME.md)).
+
+- **The two that failed did so through clocks of the test, not of the machine.** `snag_retrieve`: the pretend person frees the rope after 8
+  seconds, and the launcher notices the snag after 8.4. Freed after 16 seconds it passes. `nogo_reshoot`: two shots need 650 seconds, the test stops after 600.
+  With more time it passes. Both were played again with only that number changed. The missions themselves were left as they are.
+- **One real find:** after a power cut in the wind-in the rover's program waits 60 seconds for a tight rope. At true speed that is too short for about 1 m of
+  loose rope. The person reads "the dart is not holding" although it holds. "Retry" helps (`power_creep`).
+
+What follows is the report of 23 December, with dart program 4.7.
 
 What it is: a whole GrappStar mission on a PC, without any hardware. The three programs are the real ones and talk over their
 real kind of link; only the machines around them are models. Older reports (D50 base, dart v34) are in git history.

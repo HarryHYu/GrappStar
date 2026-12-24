@@ -43,13 +43,17 @@ function go(i,a){if(way[way.length-1][0]==i)return;way.push([i,a||""]);show()}
 function el(t,c,h){var e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e}
 function btn(c,t,f){var b=el("button",c,t);b.onclick=f;return b}
 function text(h){var d=el("div","",h);return d.textContent}
-function img(k,alt){var i=el("img");i.width=T.size[k][0];i.height=T.size[k][1];i.alt=alt;i.dataset.pic=k;if(P)i.src=P[k][0];else wait.push(i);return i}
+/* a picture is a photo (WebP), or a drawing: every board is in the file once ("*"), a picture names its boards, the window on them and the pins on top */
+function src(k){var p=P[k][0],B=P["*"],x=0,o="";if(typeof p=="string"&&p.charAt(0)!="<")return p;if(typeof p!="string"){p.forEach(function(q){o+='<svg x="'+x+'" width="'+q[1]+'" height="'+q[2]+'" viewBox="'+q[3]+'" class="'+q[0].charAt(0)+'">'+B.v[q[0]]+q[4]+"</svg>"+(p.length>1?'<rect x="'+(x+.5)+'" y=".5" width="'+(q[1]-1)+'" height="'+(q[2]-1)+'" fill="none" stroke="#999"/>':"");x+=q[1]+6});
+ p='<svg xmlns="http://www.w3.org/2000/svg" width="'+P[k][1]+'" height="'+P[k][2]+'" viewBox="0 0 '+P[k][1]+" "+P[k][2]+'" font-family="Arial,Liberation Sans,sans-serif"><style>'+B.css+"</style>"+o+"</svg>"}
+ return P[k][0]="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(p)}
+function img(k,alt){var i=el("img");i.width=T.size[k][0];i.height=T.size[k][1];i.alt=alt;i.dataset.pic=k;if(P)i.src=src(k);else wait.push(i);return i}
 /* first the start page and all danger pages (tree0), then the program, then the other pages, last the pictures */
 function more(){if(full||!$("tree"))return;T=J("tree");N=T.nodes;full=true;IDX=null;var w=way;if(!ok(way))way=[[T.start,""]];if(w!=way||$("m").dataset.wait)show();else if($("find")&&$("find").value)$("find").oninput()}
 window.fixit={more:more,pics:function(){pics()}};
 /* the pictures stand behind the program: on a slow line every button works long before they are here */
-function pics(){if(P||!$("pics"))return;P=J("pics");wait.forEach(function(i){i.src=P[i.dataset.pic][0]});wait=[]}
-function fig(k,alt){var b=btn("fig","",function(){if(!P)return;$("zi").src=P[k][0];$("zi").alt=alt;$("zi").style.width=Math.max(P[k][1]*1.25,innerWidth*1.9)+"px";$("zoom").className="on";$("zx").focus()});b.append(img(k,alt));b.append(el("small","","Tap to make it bigger"));b.setAttribute("aria-label","Picture: "+alt+". Tap to make it bigger");return b}
+function pics(){if(P||!$("pics"))return;P=J("pics");wait.forEach(function(i){i.src=src(i.dataset.pic)});wait=[]}
+function fig(k,alt){var b=btn("fig","",function(){if(!P)return;$("zi").src=src(k);$("zi").alt=alt;$("zi").style.width=Math.max(P[k][1]*1.25,innerWidth*1.9)+"px";$("zoom").className="on";$("zx").focus()});b.append(img(k,alt));b.append(el("small","",(/^(t_field|t_rover|d_drills)$/.test(k)?"Computer picture, not a photo. ":"")+"Tap to make it bigger"));b.setAttribute("aria-label","Picture: "+alt+". Tap to make it bigger");return b}
 function list(a){var o=el("ol");a.forEach(function(t){o.append(el("li","",t))});return o}
 var ST={dart_off:"Dart: loop plug OUT, USB OUT",dart_on:"Dart: loop plug IN, USB OUT",dart_usb:"Dart: USB IN, loop plug OUT",base_off:"Launcher: battery OUT, USB OUT",base_usb:"Launcher: USB IN, battery OUT",base_on:"Launcher: USB IN, battery IN. Hands away"};
 var MT={VOLT:"Meter on volts: V with the straight line",OHM:"Meter on ohms: the sign &Omega;",BEEP:"Meter on beep: the sound waves"},TAG={fix:["","Do this"],ok:["ok","This is normal"],stop:["stop","Stop"],help:["","How to"]};
@@ -81,14 +85,14 @@ function show(){
   if(n.m){var d=el("div","met");d.append(el("div","h",MT[n.m[0]]),el("u","a"),el("div","",(n.m[0]=="VOLT"?"Red tip: ":"One tip: ")+"<b>"+n.m[1]+"</b>"),el("u","b"),el("div","",(n.m[0]=="VOLT"?"Black tip: ":"Other tip: ")+"<b>"+n.m[2]+"</b>"),el("div","must","Right is: <b>"+n.m[3]+"</b>"));if(n.m[4])d.append(el("div","nt",n.m[4]));m.append(d)}
   if(n.pic)m.append(fig(n.pic,text(n.q)));
   var a=el("div","ans");[["y","Yes",n.yes],["n","No",n.no],["d","I don't know",n.dk]].forEach(function(x){var b=btn(x[0],x[1],function(){go(x[2],x[1])});b.dataset.e=x[0];a.append(b)});m.append(a)}
- if(n.k=="s"){var r=el("div","redbox");r.append(el("div","stop","STOP. Make it safe first"),el("h1","",n.t),list(n.do));m.append(r);if(n.pic)m.append(fig(n.pic,text(n.t)));var b=btn("big go",n.btn,function(){var w=want;want="";go(w&&N[n.go].k=="m"&&N[n.go].items.some(function(x){return x.go==w})?w:n.go,n.btn)});b.dataset.e="go";m.append(b)}
+ if(n.k=="s"){var r=el("div","redbox");r.append(el("div","stop","STOP. Make it safe first"),el("h1","",n.t),list(n.do));m.append(r);var b=btn("big go",n.btn,function(){var w=want;want="";go(w&&N[n.go].k=="m"&&N[n.go].items.some(function(x){return x.go==w})?w:n.go,n.btn)});b.dataset.e="go";m.append(b);if(n.pic)m.append(fig(n.pic,text(n.t)))}/* the button before the picture: it was below the first screen */
  if(n.k=="e"){var t=TAG[n.kind];m.append(el("div","tag "+t[0],t[1]));if(n.st)m.append(el("div","st",ST[n.st]));m.append(el("h1","",n.t),list(n.do));if(n.pic)m.append(fig(n.pic,text(n.t)));
   if(n.kind=="help"){var hb=btn("big go","Back to the question",back);hb.dataset.e="back";m.append(hb)}else{var w=btn("big go",n.ol?n.ol:n.kind=="stop"?"Understood. Back to the start":"It works now",function(){way=[[T.start,""]];show()});w.dataset.e="ok";m.append(w)}
   if(n.still){var q=btn("big",n.sl?n.sl:n.kind=="help"?"I cannot measure this":n.kind=="stop"?"What next?":"Still wrong",function(){go(n.still,text(q.innerHTML))});q.dataset.e="still";m.append(q)}}
  if(n.send){var sd=el("details","way"),su=el("ul");sd.append(el("summary","","How do I send these words?"));sd.append(el("p","","Rover computer: <code>python3 -m grappstar base console</code>, then the word as it stands here, Enter. Arduino Serial Monitor (line ending Newline): the long line."));n.send.forEach(function(x){su.append(el("li","","<b>"+x[0]+"</b><br><code>"+x[1]+"</code>"+(x[0].slice(0,4)=="fire"?"<br>Put in the number that <b>arm</b> gave you.":"")))});sd.append(su);m.append(sd)}
  if(way.length>2){var y=el("details","way"),o=el("ul");y.append(el("summary","","My answers so far"));way.slice(1).forEach(function(x,j){o.append(el("li","",text(N[way[j][0]].q||N[way[j][0]].t)+(x[1]?" <b>"+x[1]+"</b>":"")))});y.append(o);m.append(y)}
  if(i==T.start)finder(m);
- if(i==T.start)m.append(el("p","crumb","Everything in here is calculated or taken from our papers. Nothing has been tried on a finished machine yet. If something looks different: stop and ask."));
+ if(i==T.start)m.append(el("p","crumb","All pictures of our machines are made by a computer. Everything in here is calculated or taken from our papers. Nothing has been tried on a finished machine yet. If something looks different: stop and ask."));
  save();window.scrollTo(0,0)}
 function back(){if($("zoom").className)return shut();if(way.length>1){way.pop();show()}}
 function shut(){$("zoom").className="";$("zi").removeAttribute("src")}

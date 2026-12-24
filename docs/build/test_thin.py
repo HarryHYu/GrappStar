@@ -92,19 +92,19 @@ def test_the_garden_order_is_printed_once_and_the_same():
 def test_one_printed_order_in_every_sand_paper():
     """nobody draws slips on the sand. The order stands in sand_short.py, all others say the same"""
     O = load("sand_order", R + "/docs/next_version/which_ground/sand_short.py").ORDER; rd = lambda f: open(R + "/" + f, encoding="utf-8").read(); say = lambda i: ", ".join(O[i])
-    assert ["".join(x) for x in zip(*[re.findall(r"<b>([LFT])</b> <i>", l) for l in pages.PAGES[11]["body"].split("<tr>") if " pull<td" in l])] == [O[i] for i in range(1, 7)] and sum(O[i].index("L") < O[i].index("F") for i in range(1, 7)) == 3
+    assert [re.findall(r"<b>([LFT])</b> <i>", l) for l in pages.PAGES[11]["body"].split("<tr>") if l.startswith("<th>pull<td")] == [list("".join(O[i] for i in range(1, 7)))] and "".join(O[i] for i in range(1, 7)) == "LTTTTTTL"          # one row of boxes, from left to right
     assert list(pages.ORD2) == [O[i] for i in range(7, 12)]
     import json; Z = json.loads(rd("docs/next_version/anchor_tests/results/pieces.json"))["sand"]; W = dict(L="locked", F="free", T="turned", S="one scoop", C="cart locked"); assert Z["order"] == [[W[c] for c in O[i]] for i in range(1, 7)] and Z["order2"] == [[W[c] for c in O[i]] for i in range(7, 12)]
     assert all(f"Round {i}: {say(i)}." in rd("docs/next_version/which_ground/SAND_DAY.md") for i in O)
     import subprocess
-    t = subprocess.check_output(["pdftotext", "-layout", R + "/docs/next_version/which_ground/SAND_DAY.pdf", "-"], text=True); L = [re.findall(r"[LFTSC](?:, [LFTSC])+", l) for l in t.splitlines()]; assert [say(i) for i in range(1, 7)] in L and [say(i) for i in range(7, 12)] in L
+    t = subprocess.check_output(["pdftotext", "-layout", R + "/docs/next_version/which_ground/SAND_DAY.pdf", "-"], text=True); L = [re.findall(r"[LFTSC](?:, [LFTSC])+", l) for l in t.splitlines()]; assert re.search(r"Order in the round\s+" + r"\s+".join(say(i) for i in range(1, 7)) + r"\s", t) and [say(i) for i in range(7, 12)] in L
     for f in ("docs/next_version/which_ground/SAND_DAY.md", "docs/next_version/test_days/SAND_DAY_PLAN.md", "docs/report/paper/CART_PAPER_PROTOCOL.md"): assert not re.search(r"order (?:of the three )?(?:comes )?from (?:a|the) cup|Toss a coin", rd(f).split("## 3")[0]), f
 
 
 def test_every_page_sends_him_only_to_papers_he_can_find():
-    """he holds the thin folder, the two zips, the phone page and the help page. Nobody gave him envelopes. A sheet that a page names lies in the zip it names, a file of the project in its folder"""
+    """he holds the thin folder, the zips, the phone page and the help page. Nobody gave him envelopes. A sheet that a page names lies in the zip it names, a file of the project in its folder"""
     import glob, zipfile
-    Z = {n: {os.path.basename(x)[:-4] for x in zipfile.ZipFile(R + f"/docs/next_version/faster_print/{n}.zip").namelist() if "/sheets/" in x} for n in ("First_week", "Print_these_next")}
+    Z = {n: {os.path.basename(x)[:-4] for x in zipfile.ZipFile(R + f"/docs/next_version/faster_print/{n}.zip").namelist() if "/sheets/" in x} for n in ("First_week", "Print_these_next", "Later")}
     for i, p in enumerate(pages.PAGES + pages.ONLY, 1):
         t = re.sub(r"<[^>]+>|~", "", p["body"] + " " + p["more"]); assert "nvelope" not in t, i
         for s, z in re.findall(r"sheet (\w+) in (\w+)\.zip", t): assert s in Z[z], (i, s, z)

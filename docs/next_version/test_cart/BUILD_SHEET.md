@@ -21,6 +21,7 @@ A small rover without motors for the sand test. Four wheels turn easily, and a p
 2. Turn the cart over. Put one screw into the small hole under each ear and turn it in until it stops. Stop there, do not force it. Spin each wheel: it must turn freely.
 3. **Lock:** turn the wheel until its slot points to the middle of the cart. Hold the pin with its lever to the middle and push it in as far as it goes.
 4. Turn the lever up. The pin now cannot fall out. **Unlock:** lever back to the middle, pull. A locked wheel may wiggle a little, no harm.
+5. **Apart again:** pins out. Cart over, the four screws out, pull each axle out at its thick head. Sand in there? Rinse with water first, never force it.
 
 **Load it on the floor,** not on a table. Lay the bottles along the cart and tie them down through the windows of the deck. Weigh the cart with its load, and add or pour out water until the scale is right.
 

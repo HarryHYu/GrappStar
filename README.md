@@ -12,6 +12,7 @@ turn itself upright and screw two drills into the ground. The rover should then 
 
 | You ask | Short answer |
 |---|---|
+| You are the AI in the student's chat, and a message or a photo came? | [How to answer, and what it means](docs/build/answers/ANSWERS.md), and [when a photo or a film comes](docs/build/WHEN_A_PHOTO_COMES.md). Before anything else here |
 | What was really measured? | Nothing of the present machine. Motor currents, a camera, cable and radio tests of bare boards: [section 10 of the report](docs/report/GrappStar_Report.md#10-what-was-really-built-and-measured) |
 | May I copy it, print it, use the code? | No, not yet: [no licence has been chosen](#licence). You may look |
 | Where are the drawings? | Dart: [print files](kedge/pack_v37), [source](kedge/kedge_v37.py). Launcher: [print files](base/print_sets/ready), [source](base/cad) |
@@ -20,6 +21,7 @@ turn itself upright and screw two drills into the ground. The rover should then 
 | My own rover gets stuck. What helps? | Mostly good wheels: [one page](docs/next_version/wheels_first/one_page/WHEELS_IN_SAND.pdf). Then [seven questions](docs/next_version/which_way/DECIDE.md) |
 | Can I teach a lesson with it? | Yes, a first draft, never tried: [class pack](docs/classpack/README.md) |
 | Is it dangerous? | Yes, once springs are on: [the page for a parent](docs/safety/FOR_A_PARENT.md) |
+| I am an AI assistant in a new chat about this project | Read [this page](docs/build/NEW_CHAT.md) first |
 | Whom do I ask, where do I report a mistake? | The tab **Issues** at the top of this project's page on GitHub. No other address is given here |
 
 Only five minutes? Read the summary of the [report](docs/report/GrappStar_Report.md).
@@ -27,6 +29,10 @@ Only five minutes? Read the summary of the [report](docs/report/GrappStar_Report
 ![The dart in the soil, its line tight, the launcher far behind it: a picture made by the computer, not a photograph](docs/media/hero.jpg)
 
 *Made by the computer from the real drawings, not a photograph. This is how the dart should hold, with both drills all the way in. By our sums they seldom get so far. The far part of the line is drawn thicker than it is.*
+
+![The same place, but the drills have only just bitten into the soil and the dart stands on them](docs/media/hero_settled.jpg)
+
+*The same picture as our sums expect it in settled garden soil: the points stop after about 1 cm, the dart stands on its drills and holds almost nothing. Whether that is true is the first thing we want to test.*
 
 ## How it should work
 
@@ -101,7 +107,7 @@ This project puts known ideas together in the drawing of a small printed machine
 - Nobody stands in front of the launcher, ever. Safety glasses for everybody from the moment a spring goes on. An adult is there for every shot. The real dart never flies without its line.
 - No pull with the winch on a rover before the tipping test on the [mounting sheet](docs/rover/MOUNTING_SHEET.pdf).
 - Once the springs are drawn there is no way back: only a shot empties the launcher.
-- **The law must be checked.** In some places a device that throws something with a spring can count as a weapon. Ask the responsible police office in writing before any spring goes on. We have not settled this ourselves.
+- **The law must be checked.** In some places a device that throws something with a spring can count as a weapon. First ask a lawyer or a free legal line, then the responsible police office in writing, before any spring goes on. We have not settled this ourselves.
 - Unplug the battery before you touch or move a wire. Never charge lithium cells without somebody in the room.
 - Read before the test day: test day cards for shots [by hand](docs/safety/TEST_DAY_CARD_HAND.md) and [with the motor](docs/safety/TEST_DAY_CARD_MOTOR.md), [emergency card](docs/safety/EMERGENCY_CARD.md), [battery card](docs/safety/BATTERY_CARD.md),
   [risk assessment](docs/safety/RISK_ASSESSMENT.md) (a draft that an adult has to check) and [what can go wrong inside the machine](docs/safety/HAZARD_ANALYSIS.md).
@@ -173,7 +179,7 @@ On Windows type `py` instead of `python3` and use the program Git Bash (not trie
 | Whole missions, all three programs together | `sh systest/batch.sh 2` | about 40 minutes |
 | All of these and the drawing tools | `scripts/check_all.sh` | about 75 minutes |
 
-The small copy from START_HERE (280 MB) was tried with the upper two rows and with the simulator; the last row needs the whole repository. They need Linux or a Mac with Python 3 and a C++ compiler (g++), and take longer on a busy computer. On 23 December 23 of 23 simulated missions passed. They ran with launcher program 3.0.8 and dart program 4.7. The dart has 4.9 now, so they must run again. A passed test shows that the programs do what
+The small copy from START_HERE (280 MB) was tried with the upper two rows and with the simulator; the last row needs the whole repository. They need Linux or a Mac with Python 3 and a C++ compiler (g++), and take longer on a busy computer. On 24 December 23 of 23 simulated missions passed, with launcher 3.0.8 and dart 5.0 ([table](systest/results/COMPARED.md)). New program: `python3 systest/again.py`. A passed test shows that the programs do what
 their tests ask. It does not show that the machine works.
 
 The drawings are programs too. `kedge/run_all37.sh` makes the dart again (about 65 minutes, up to 11 GB of memory), `bash base/run_all.sh d51` the launcher (about an hour). Both need the

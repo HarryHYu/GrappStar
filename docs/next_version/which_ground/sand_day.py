@@ -11,7 +11,7 @@ def need(m):
     return locked(7, 1.6, m)
 def prediction():
     P = {}
-    for m, lo, hi in zip(MASS, (.8, .8, .8), (3.0, 2.3, 2.1)): P[f"cart {m} kg"] = [round(need(m), 1), round(lo*m, 1), round(hi*m, 1)]
+    for m, lo, hi in zip(MASS, (.5, .5, .5), (3.0, 2.3, 2.1)): P[f"cart {m} kg"] = [round(need(m), 1), round(lo*m, 1), round(hi*m, 1)]
     s = json.load(open(os.path.join(H, "../one_scoop/prediction_one_scoop.json")))["from_60_to_120cm"]["dry sand"]
     q = json.load(open(os.path.join(H, "../anchor_tests/prediction.json")))["pieces"]["flat_plough"]["sand_dry"]
     P["one scoop"] = [min(x, 7.0) for x in s]; P["flat plough"] = [round(q[k]/G, 2) for k in ("best", "low", "high")]

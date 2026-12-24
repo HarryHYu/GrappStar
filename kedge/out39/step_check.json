@@ -100,28 +100,28 @@
  "drill_leg_L": {
   "valid": true,
   "solids": 1,
-  "volume_cm3": 3.639,
-  "stl_diff_pct": 0.06,
-  "chamfers_mm3": 12.68
+  "volume_cm3": 4.166,
+  "stl_diff_pct": 0.08,
+  "chamfers_mm3": 13.28
  },
  "drill_leg_L_auger": {
   "valid": true,
   "solids": 1,
-  "volume_cm3": 5.74,
+  "volume_cm3": 7.316,
   "stl_diff_pct": 0.0,
   "chamfers_mm3": 0.0
  },
  "drill_leg_R": {
   "valid": true,
   "solids": 1,
-  "volume_cm3": 3.639,
-  "stl_diff_pct": 0.06,
-  "chamfers_mm3": 12.68
+  "volume_cm3": 4.166,
+  "stl_diff_pct": 0.08,
+  "chamfers_mm3": 13.28
  },
  "drill_leg_R_auger": {
   "valid": true,
   "solids": 1,
-  "volume_cm3": 5.761,
+  "volume_cm3": 7.337,
   "stl_diff_pct": 0.0,
   "chamfers_mm3": 0.0
  },
@@ -130,7 +130,7 @@
   "solids": 1,
   "volume_cm3": 40.651,
   "stl_diff_pct": 0.02,
-  "chamfers_mm3": 108.31
+  "chamfers_mm3": 107.83
  },
  "hatch": {
   "valid": true,

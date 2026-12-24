@@ -8,7 +8,7 @@
 
 **What this page says**
 
-1. **One number decides, and nobody has measured it: the wheel share.** That is the pull that moves the stuck rover, divided by its weight. My judgement for wheels that turn slowly: 0.3 times the weight. That is judgement (0 to 0.8), no more. **Careful: 0.6,** two numbers of others ([PULL_TO_WEIGHT](../report/PULL_TO_WEIGHT.md)). For blocked wheels: 1.3 (0.8 to 2.3) at 5 kg, more for lighter ones.
+1. **One number decides, and nobody has measured it: the wheel share.** That is the pull that moves the stuck rover, divided by its weight. My judgement for wheels that turn slowly: 0.3 times the weight. That is judgement (0 to 0.8), no more. **Careful: 0.6,** two numbers of others ([PULL_TO_WEIGHT](../report/PULL_TO_WEIGHT.md)). For blocked wheels: 1.3 (0.5 to 2.3) at 5 kg, more for lighter ones.
 2. **With dead wheels every machine we have or have drawn fails,** for every rover size here.
 3. **The light launcher as it is drawn now can free 2 and 3 kg on level sand if the wheel share is under about 0.7 and 0.5.** At 5 kg it must be under 0.35: that is hardly more than my guess. **With the careful 0.6 only 2 kg is left.** **On 15 degrees uphill nothing drawn so far works with my 0.3.** Earlier I wrote "yes" there. That was wrong for the scoop that this launcher can throw.
 4. **It has little way.** It throws 2.1 m. 0.76 m are left for the rover in the middle case, **0.32 m after a short throw**, and about 0.5 m are needed. The longer launcher (3.6 m) has enough.

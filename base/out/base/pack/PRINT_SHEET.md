@@ -1,3 +1,5 @@
+**OLD, DO NOT PRINT. Base of 6 November 2026. Wrong heat for the black plastic. The base of today: base/print_sets.**
+
 # Print sheet
 
 Generated 2026-11-06 03:45. Bed 256 x 256 x 260 mm (Bambu X2D). Masses and times are rough estimates: walls and infill per material from the settings below, volume at a typical print rate plus 5 s per 0.2 mm layer, the layer time counted once per plate.

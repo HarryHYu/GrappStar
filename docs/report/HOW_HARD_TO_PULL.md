@@ -5,7 +5,7 @@
 | Wheels of the 5 kg rover | Best guess | Could be |
 |---|---|---|
 | **turn,** a little faster than you pull | **1.5 kg**, careful **3 kg** | 0 to 4 kg |
-| **do not turn** | **6.5 kg** | 4 to 11.5 kg |
+| **do not turn** | **6.5 kg** | 2.5 to 11.5 kg |
 
 Another weight? 3 kg: about 1 or 2 kg turning, 4.5 kg not turning. 10 kg: 3 or 6 kg turning, 12 kg not turning. Uphill comes on top: about a quarter of the weight at 15 degrees. All this is for four wheels, about 10 to 15 cm high. Bigger wheels or six wheels that do not turn need more.
 
@@ -14,7 +14,7 @@ Another weight? 3 kg: about 1 or 2 kg turning, 4.5 kg not turning. 10 kg: 3 or 6
 - **1.5 kg is the middle of our own guess** (0.3 of the weight). A single small wheel in a laboratory, not dug in, fits it.
 - **3 kg is the careful one** (0.6 of the weight). An army rule for vehicles on tracks says that, and a car pulled out of beach sand needed nearly the same share, 0.57. The army rule is for mud and says itself that it does not count for wheels, and the car was one single jerk. So 3 kg is our choice, no proof.
 - **Choose rope and scale for more than that:** 4 kg is still inside our guess for turning wheels, 11.5 kg for wheels that stand still. Wheels that turn slower than you pull brake: then rather 3.5 to 4.5 kg, guessed.
-- **For wheels that do not turn,** the army says 1 times the weight up to the middle of the wheel and 2 above it. One locked wheel, not deep, needed about 0.9, measured. We say 1.3.
+- **For wheels that do not turn,** the army says 1 times the weight up to the middle of the wheel and 2 above it. One locked wheel, not deep, needed 0.5 to 0.97, measured in three laboratories. We say 1.3.
 
 ![Chart: pull divided by weight, rules, measurements and our own guess](pull_to_weight/chart.png)
 

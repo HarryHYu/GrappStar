@@ -11,7 +11,7 @@ for (const [i, n] of Object.entries(N)) {
   if (n.k == 'e' || n.k == 's') ok(n.do?.length, `${i}: says nothing to do`);
   if (n.k == 'm') ok(n.items.length > 1, `${i}: nothing to choose`);
   if (n.m) { ok(['VOLT', 'OHM', 'BEEP'].includes(n.m[0]) && n.m.length == 5 && n.m[1] && n.m[2] && n.m[3], `${i}: meter box not complete`); ok(n.pic, `${i}: meter without a picture`); if (n.m[0] != 'VOLT') ok(/_off$/.test(n.st), `${i}: beep or ohms need the power off`) }
-  for (const p of [n.pic, ...(n.items || []).map(x => x.pic)]) if (p) ok(P[p] && P[p][0].length > 500 && P[p][1] > 40, `${i}: picture missing: ${p}`);
+  for (const p of [n.pic, ...(n.items || []).map(x => x.pic)]) if (p) ok(P[p] && (typeof P[p][0] == 'string' ? P[p][0].length > 500 : P[p][0].every(q => P['*'].v[q[0]] && q.length == 5)) && P[p][1] > 40, `${i}: picture missing: ${p}`);
   const t = JSON.stringify([n.q, n.t, n.look, n.do, n.m, n.note, n.items]); ok(!/[\u2013\u2014]/.test(t), `${i}: long dash`);
 }
 const stop = () => { if (bad.length) { console.log(bad.join('\n')); console.log(bad.length + ' WRONG'); process.exit(1) } }; stop();
@@ -42,4 +42,4 @@ for (const m of ['m_sdrill', 'm_spull', 'm_ssand', 'm_stab', 'm_sprt', 'm_scam',
 for (const x of T.faults) ok(N[x.go], 'fault without a page: ' + x.t); ok(new Set(T.faults.map(x => x.t)).size >= 40, 'fewer than 40 faults');
 ok(fs.statSync(f).size < 8e6, 'over 8 MB'); const bare = H.replace(/id="(tree|pics)">[\s\S]*?<\/script>/g, ''); ok(!/<(link|iframe|img[^>]+src="http|script[^>]+src)/i.test(bare) && !/(src|href)=["']?(https?:)?\/\//i.test(H), 'outside link'); ok(!/fetch\(|XMLHttp|import\(/.test(bare), 'loads something');
 stop();
-console.log(`${Object.keys(N).length} pages, ${new Set(T.faults.map(x => x.t)).size} different faults, ${cnt[T.start].toLocaleString('en')} ways from start to end (${ways.toLocaleString('en')} walked one by one), longest ${len[T.start]} steps, ${Object.keys(P).length} pictures, ${checks} checks: ALL PASS`);
+console.log(`${Object.keys(N).length} pages, ${new Set(T.faults.map(x => x.t)).size} different faults, ${cnt[T.start].toLocaleString('en')} ways from start to end (${ways.toLocaleString('en')} walked one by one), longest ${len[T.start]} steps, ${Object.keys(P).length - 1} pictures, ${checks} checks: ALL PASS`);

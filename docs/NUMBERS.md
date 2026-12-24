@@ -31,12 +31,13 @@ Made by `docs/build/machine_numbers.py`. **Change nothing here by hand.** Each n
 | Stands up on smooth ground, up to 15 degrees | **1409 or 1410 of 1410 landings** | simulated | [REPORT.md](../kedge/sim_righting/ground_check/REPORT.md) | 23 Dec 2026 |
 | Pull that tips a 5 kg rover, wheels 30 cm apart | **about 27 N** | calculated | [ROVER_FIT.md](rover/ROVER_FIT.md) | 23 Dec 2026 |
 | The rope leaves the rover | **55 cm above the ground** | calculated, the rover's height is guessed | [ROVER_FIT.md](rover/ROVER_FIT.md) | 23 Dec 2026 |
-| Pull for a rover dug in to its axles, wheels dead | **1.3 times its weight (0.8 to 2.3)** | calculated from guesses | [HOW_HARD_SOURCES.md](report/HOW_HARD_SOURCES.md) | 24 Dec 2026 |
+| Pull for a rover dug in to its axles, wheels dead | **1.3 times its weight (0.5 to 2.3)** | calculated from guesses | [HOW_HARD_SOURCES.md](report/HOW_HARD_SOURCES.md) | 24 Dec 2026 |
 | The same, wheels turning slowly | **0.3 times its weight (0 to 0.8)** | calculated from guesses | [HOW_HARD_SOURCES.md](report/HOW_HARD_SOURCES.md) | 24 Dec 2026 |
 | Thrown scoop, 104 g, dry sand: holds after | **12 to 17 of 100 throws** | calculated | [THROWN.md](next_version/scoop_tips/THROWN.md) | 24 Dec 2026 |
 | Scoop laid down by hand, 140 g, dry sand: holds | **10 to 100 of 100, we plan with 85** | calculated | [THROWN.md](next_version/scoop_tips/THROWN.md) | 24 Dec 2026 |
 | Missions with the thrown 104 g scoop, 3 kg rover | **9 to 13 of 100 free it** | calculated, two of the four factors guessed | [missions.txt](next_version/scoop_tips/missions.txt) | 24 Dec 2026 |
 | Of 100 imagined places, 3 kg rover | **no machine 58, scoop laid by hand 32, screw 10** | calculated from guesses | [README.md](next_version/which_way/README.md) | 24 Dec 2026 |
+| Whole missions with all three programs, dart program 5.0 | **23 of 23 pass: 22 to the end, 1 stops on purpose** | simulated, a pretend machine | [COMPARED.md](../systest/results/COMPARED.md) | 24 Dec 2026 |
 | Plough of a university team, dry sand | **75 N (58 to 90)** | measured by others | [README.md](../README.md) | 2025 |
 
 "Since" is the day the number came into that file in this form.

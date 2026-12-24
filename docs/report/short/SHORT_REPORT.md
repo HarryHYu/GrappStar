@@ -1,9 +1,11 @@
 # What gets a small stuck robot out of sand?
 
-*A project about an anchor that a robot can throw, and about finding out where our own sums were wrong. December 2026. Two plastic darts were printed, the parts of one were tried for fit. Nothing has been tried in soil or sand yet. The pictures are made by a computer.*
+<!-- DECIDE (any): the line under the title says nothing was tried. What was tried, on which day, in how many gardens and sandboxes? -->
+*A project about an anchor that a robot can throw, and about finding out where our own sums were wrong. December 2026. Two plastic darts were printed, the parts of one were tried for fit. Nothing has been tried in soil or sand yet. The pictures are made by a computer. An AI tool (Claude) made most drawings, the sums and this text. No expert has checked them.*
 
 Sand is a trap for wheels. A car driver who is stuck gets out, hammers something into the ground, hooks a rope to it and winds the car free. A robot on Mars has nobody who can get out. In 2009 the Mars robot Spirit broke into soft sand and never left it. Its twin Opportunity needed more than five weeks to climb out of one small dune.
 
+<!-- DECIDE (any): is today's answer still "probably not"? Which of your numbers speaks for it, which against it? -->
 So here is the question: **can a small robot carry its own anchor, throw it, and pull itself out?** Our answer today: **by our own sums, probably not.** Good wheels, stopping early and a person with a rope come first, and for a small rover the best machine may be none. We have not tested this yet. Here is how a project about an anchor came to argue against its own idea.
 
 ## What we drew
@@ -42,23 +44,26 @@ We read 25 public reports. Only 3 of those robots were in loose soil. Most hung 
 
 Only the black marks are measured, by other people. The white ones are our guesses.
 
+<!-- DECIDE (cart): the chart shows guesses. Where do your cart numbers lie against them, and will you add them as marks of their own? -->
 ![Needed: our test cart of 5 kilograms, sunk to its axles in level dry sand. Black marks: measured by others. White marks: our own guesses and sums, never tested. The bars show how far each number may be off. The light scoop here is not the heavier one of the table below.](fig_short.png "full")
 
-- In 2025 a university team working with the space agency NASA threw a small plough from a robot. In dry beach sand it held **75 N** on average (58 to 90). Our sums give our dart far less.
-- A plain tent stake of 14 grams, set by hand, held **108 N** in sandy soil and 243 N in firmer garden soil (one web article, means of 6 pulls). By our sums nothing we have drawn holds that much. But a person must push it in.
-- We put our guesses for sticks and screws beside 96 pulls that others measured. In dry sand and settled soil ours lie inside theirs; in lawn and damp sand they do not. Why: how well does the soil stick to itself?
-- Others measured that a wheel which is locked and dragged through dry sand needs nearly its whole weight as pull: 0.84 to 0.97 of it. Sunk in, we guess all of it or more.
+- In 2025 a university team working with NASA built a robot that throws a small plough [R1]. Dragged, not thrown, it held **75 N** on average (58 to 90) in dry sand. Our sums give our dart less.
+- A plain tent stake of 14 grams, set by hand, held **108 N** in sandy soil and 243 N in firmer garden soil (one article, means of 6 pulls [R28]). By our sums nothing we have drawn holds that much. But a person must push it in.
+- We put our guesses for sticks and screws beside 96 pulls that others measured. In dry sand and settled soil ours lie inside theirs; in lawn and damp sand they do not. Why: how well does soil stick to itself?
+- Others measured that a wheel which is locked and dragged through dry sand needs 0.84 to 0.97 of its weight as pull [R26]. Two others: 0.5 to 0.8 [R29, R30]. Sunk in, we guess about as much or more.
 
-The last number changed our view. By our sums a robot whose wheels are locked is very hard to free with anything we have drawn. If the wheels roll freely, it may need a bit more than half as much, and if something turns them slowly while the rope pulls, about a third. **May**, because we found nobody who measured it on a robot that is dug in.
+<!-- DECIDE (cart): you have now measured turned wheels on a dug-in cart, with a helper and not a motor. What does "May" become? -->
+The last number changed our view. By our sums a robot whose wheels are locked is very hard to free with anything we have drawn. If the wheels roll freely, it may need about two thirds as much, and if something turns them slowly while the rope pulls, less than half. **May**, because we found nobody who measured it on a robot that is dug in.
 
 ## So what gets it out?
 
 By everything we know today, in this order:
 
+<!-- DECIDE (scoop): your scoop was laid down and pulled by hand. What did it hold, and what does that not tell? -->
 1. **Good wheels.** By our sums a robot of 3 kilograms on ribbed wheels, 15 centimetres high and 5 wide, needs help in at most about 1 of 100 crossings of dry sand. On narrow, smooth wheels it needs help in about half of them. Ribs do much of it, but it takes many: tests by others show that 6 bring little and 24 a lot.
 2. **Stop early.** By our sums it can be too late after a tenth of a turn of its wheels, or after a few. We tried our camera warning on other people's films: it came in time in 1 of 8 cases at best.
 3. **A person,** wherever a person can walk. 
-4. **Slowly turning wheels and a light pull together.** The pull: a scoop, a small shovel that should dig in. Laid straight by hand, by our sums it then digs in and holds in 10 to 100 of 100 sands; we plan with 85 (71 to 100 with 120 g of coins taped on the blade). Thrown, by our sums, it holds only about 1 time in 7. When it digs in, it should hold about 30 N. Nobody has tested that yet.
+4. **Slowly turning wheels and a light pull together.** The pull: a scoop, a small shovel that should dig in. Laid straight by hand, by our sums it then digs in and holds in 10 to 100 of 100 sands; we plan with 85 (71 to 100 with 120 g of coins taped on the blade and a hand on it until the cord is tight). Thrown, by our sums, it holds only about 1 time in 7. When it digs in, it should hold about 30 N. Nobody has tested that yet.
 5. **A small screw, set before the crossing.** The robot sets it in firm ground, drives on, and should wind itself back if stuck. By our sums a robot of 3 kilograms gets it only 2 to 4 centimetres deep.
 6. **Not our present machine.** As drawn it would weigh about 6 kilograms, and its line would pull so high up that a small robot would tip over.
 
@@ -68,6 +73,7 @@ By everything we know today, in this order:
 
 ## What will be measured in January
 
+<!-- DECIDE (any): which boxes are filled, which stay empty and why (rain, too few rounds, no answer yet)? -->
 No more drawing until these boxes are full. Our guess stands beside each box, with its range, written down and dated before the test. Pulls are read in kilograms on a luggage scale: 1 kilogram is about 10 N. If turned wheels still need half the weight of the cart, we will say that no light anchor of ours saves a small robot from that sand. If the heavier scoop holds less than 4.3 kilograms, scoops are out. If the screw does not hold 2.5 kilograms where it stops, the screw is out. All of these would be results.
 
 ![The cart for the sand, a computer picture. Its wheels can be locked with pins.](pic_cart.jpg "right")
@@ -77,15 +83,16 @@ No more drawing until these boxes are full. Our guess stands beside each box, wi
 | **One drill of the dart, turned into the garden by hand,** pushed with 150 grams. Does it pull itself in? | 0 to 3 of 3 tries | ____ of ____ | |
 | **The small screw, turned in by hand,** pushed like a 3 kilogram robot can, 0.9 kilograms. What does it hold then? How deep? | 2 to 4 cm | ____ cm ____ kg | |
 | **A printed stick, 2.5 cm thick, 8 cm deep in garden soil.** Pull it out sideways, middle of 12 tries | 6.1 kilograms | ____ kg | |
-| **A cart of 5 kilograms, sunk in dry sand.** Pull with locked wheels | 5.0 kilograms (49 N) | ____ kg | |
+| **A cart of 5 kilograms, sunk in dry sand.** Pull with locked wheels | 4.3 kilograms (42 N) | ____ kg | |
 | The same cart, wheels free | 2.8 kilograms | ____ kg | |
 | The same cart, a helper turns the wheels | 1.7 kilograms | ____ kg | |
 | **A heavier scoop, 140 grams, laid out by hand** in the same sand | 5.5 kilograms | ____ kg | |
 
-Our ranges, in kilograms: stick 1.5 to 11; cart locked 4 to 11.5, free 1.3 to 5.5, turned 0.7 to 4.2; scoop 3 to 7. Screw: by our sums 1 in 10 holds 2.5 kg.
+Our ranges, in kilograms: stick 1.5 to 11; cart locked 2.5 to 11.5, free 1.3 to 5.5, turned 0.7 to 4.2; scoop 3 to 7. Screw: by our sums 1 in 10 holds 2.5 kg.
 
+<!-- DECIDE (any): what is the one thing now? Say it only as far as your numbers carry it. -->
 **If you remember one thing:** we wanted to build an anchor that frees a robot. Our own sums now say: good wheels first, stop early, and most likely no anchor.
 
 @@STUDENT What did the tests show, and what will I do next? (after January; with photos)
 
-*A student set the goals, decided, printed and built. An AI tool (Claude) made most drawings, sums and this text; the student must check it. Sources and nine more mistakes: long report.*
+*A student set the goals, decided, printed and built. An AI tool (Claude) made most drawings, sums and this text; the student must check it. Sources (R1 to R30) and nine more mistakes: long report.*

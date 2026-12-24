@@ -11,7 +11,13 @@
 | Can a second rover be the anchor? | [TWO_ROVERS.md](TWO_ROVERS.md) |
 | Is a stake set by hand before the drive enough? | [STAKE.md](STAKE.md) |
 | What must the tests answer? | [what only tests can say](WHAT_THE_TESTS_MUST_ANSWER.md) |
+| Garden or sand first? What does it cost the paper? | [SAND_FIRST.md](SAND_FIRST.md) |
+| How many hours does the plan cost until 15 January? | [PLAN_HOURS.md](PLAN_HOURS.md) |
+| Which planned test decides something, and which can be left out? | [WHAT_IS_EACH_TEST_WORTH.md](WHAT_IS_EACH_TEST_WORTH.md) |
 | What would change the answer "build none"? | [WHAT_WOULD_CHANGE_THE_ANSWER.md](WHAT_WOULD_CHANGE_THE_ANSWER.md) |
+| The January numbers are in: what now? | [AFTER_THE_NUMBERS.md](AFTER_THE_NUMBERS.md), and every sentence that will then be false: [NOTHING_YET.md](NOTHING_YET.md) |
+| Do our sources really say what we say? | [REFERENCES_CHECKED.md](REFERENCES_CHECKED.md) |
+| What we say about the work of others: exact, and one click from the source? | [OTHERS_WORK.md](OTHERS_WORK.md) |
 | What did we guess before the first test? | [predictions](predictions/README.md), and a guess about a calculation: [which sum wins](predictions/WHICH_SUM_WINS.md) |
 | What happens after the drill test? | [yes](after_the_drill_test/PLAN_YES.md), [half](after_the_drill_test/PLAN_HALF.md), [no](after_the_drill_test/PLAN_NO.md). Much less tested than planned, or nothing: [less](after_the_drill_test/LESS.md) |
 | Is a measured number normal? | [is_it_normal](is_it_normal/README.md) |

@@ -42,8 +42,8 @@ def claims(F):
         return [f"{x[0]}, {x[1]} and {x[2]} m with 1, 2 and 3 springs", *(f"| {i + 1} | {v[i]} m/s | {x[i]} m | {t[i]} s | {g[i]} g |" for i in range(3)), f"falls from {r['0.25']:.1f} to {r['1.5']:.1f} m",
                 f"Each spring gives {a[0]['at_34']['energy_j']:.1f} J, three give {h['spring_j']:.1f} J. About {h['lost_j'] - .001:.1f} J go into friction", f"The rest moves {h['moving_g']:.0f} g", f"That gives {v[2]} m/s, and the dart carries {ke:.1f} J",
                 f"{h['spring_j']:.2f} J - {h['lost_j']:.2f} J of losses = {move:.2f} J. They move {h['moving_g'] / 1000:.3f} kg: root of (2 x {move:.2f} / {h['moving_g'] / 1000:.3f}) = {h['v_mps']:.2f} m/s. The full model gives {d['at_34']['v_muzzle']:.2f}",
-                f"the dart flies {h['range_no_drag_m']:.1f} m in", f"pulls at the line with {d['spin_up']['drag_n']:.2f} N", f"The full model gives {x[2]}.", f"Three drawn springs hold {h['spring_j']:.1f} J, and the dart flies with about {ke:.1f} J",
-                f"hits its bumpers with about {round(d['stop']['peak_force_n'], -2):.0f} N, perhaps more than {d['stop']['stiffest_tpu']['peak_n'] // 100 * 100:.0f}", f"gives {reel['k_n_per_a_full']:.1f} N for each ampere above 1.5 A, 50 N at {reel['tow_50n']['full']['current_a']:.1f} A",
+                f"the dart flies {h['range_no_drag_m']:.1f} m in", f"pulls at the line with {d['spin_up']['drag_n']:.2f} N", f"The full model gives {x[2]}.", f"three drawn springs hold {h['spring_j']:.1f} J, and the dart flies with about {ke:.1f} J",
+                f"would hit its bumpers with about {round(d['stop']['peak_force_n'], -2):.0f} N, perhaps more than {d['stop']['stiffest_tpu']['peak_n'] // 100 * 100:.0f}", f"gives {reel['k_n_per_a_full']:.1f} N for each ampere above 1.5 A, 50 N at {reel['tow_50n']['full']['current_a']:.1f} A",
                 f"| {reel['k_n_per_a_full']:.1f} N per ampere |", f"| {a[1]['at_34']['energy_j'] + 1e-6:.1f} J for 2 springs", f"| {', '.join(v)} m/s |", f"| {', '.join(x)} m; from the floor", f"{h['spring_j']:.1f} J and {x[2]} m"]
 
     def land():
@@ -95,7 +95,7 @@ def claims(F):
 
     def light():
         m = F.find(W + "light_launcher/round2/how_far.txt", r"\n3\.0 \|[^\n]*\| \d+, (\d+)\s*\n"); g = [F.find(W + "system_sum/limits.txt", rf"light, short throw 2\.1 m\s+0 deg \|.*?{k} kg\s+([\d.]+) ") for k in (2, 3, 5)]
-        return [f"It weighs about {int(m) / 1000:.1f} kg and pulls 12 cm above the sand", f"need less than {g[0]}, {g[1]} or {g[2]} of the weight"]
+        return [f"It would weigh about {int(m) / 1000:.1f} kg and pull 12 cm above the sand", f"need less than {g[0]}, {g[1]} or {g[2]} of the weight"]
 
     def wheels():
         t = F.text(W + "wheels_first/wheels_first.txt"); q = lambda k: float(re.search(rf"^{k}\s+new log\s+\[([\d.]+)", t.split("4. HELP NEEDED")[1], re.M)[1])  # noqa: E731
@@ -177,7 +177,7 @@ def claims(F):
         q = [m for m in log("systest/harness.py", r"=== \w+: (PASS|FAIL)")]
         if len(q) < 23 or not all(q):
             raise NotRun("the missions")
-        return [f"(launcher 3.0.8, dart 4.7) | {sum(m[-1] == 'PASS' for m in q)} of {len(q)} |", f"{sum(m[-1] == 'PASS' for m in q)} of {len(q)} in software"]
+        return [f"(launcher 3.0.8, dart 5.0) | {sum(m[-1] == 'PASS' for m in q)} of {len(q)} |", f"{sum(m[-1] == 'PASS' for m in q)} of {len(q)} in software"]
 
     def slopes():
         n = [[int(x) for x in m] for m in re.findall(r"^(?:DIFFERS )?v48_(?:slope|thrown)_\w+?_(?:10|12|15)_\d+: (\d+) of (\d+)", F.text("scripts_reproduce_landings.py_*_4.printed"), re.M)]
@@ -200,13 +200,44 @@ SKIP = re.compile(r"\[[SR]\d+\]|\]\([^)]*\)|`[^`]*`|https?://\S+|\b(?:v|D|M|A)\d
 NUMBER = re.compile(r"(?<![\w.])\d[\d,]*(?:\.\d+)?(?![\w])")
 
 
-def source(sec, sentence, marks, f=""):
-    for l in open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "sources.txt"), encoding="utf8"):       # by hand: the first line that fits counts
+HERE = os.path.dirname(os.path.abspath(__file__))
+FILES = {}
+
+
+def read(root, name):
+    """the numbers that stand in a file (folder/*.md is allowed)"""
+    if name not in FILES:
+        hit = glob.glob(os.path.join(root, name)); FILES[name] = {w for h in hit for w in values(open(h, encoding="utf8", errors="ignore").read())} if hit else None
+    return FILES[name]
+
+
+def values(t):
+    t = re.sub(r"(?<=\d)[, ](?=\d\d\d(?!\d))", "", t.replace("\\,", "").replace("{,}", "")); return {f"{float(x):g}" for x in re.findall(r"(?<![\w.])\d+(?:\.\d+)?|(?<=[-_])\d+(?:\.\d+)?|(?<=\W)\.\d+", t)}
+
+
+def source(root, sec, sentence, f, numbers):
+    """(kind, files, numbers that do not stand in them)"""
+    name = {"paper.tex": "paper", "cart_paper.tex": "cart", "garden_pulls.tex": "garden"}.get(os.path.basename(f)); text = (f"paper: {name} " if name else "") + sec + " # " + sentence
+    for l in open(os.path.join(HERE, "sources.txt"), encoding="utf8"):       # by hand: the first line that fits counts
         if l.strip() and l[0] != "#":
-            words, why = l.rstrip("\n").split(" => ")
-            if re.search(words, ("paper: " if f.endswith(".tex") else "") + sec + " # " + sentence):
+            words, what = l.rstrip("\n").split(" => ", 1)
+            if re.search(words, text):
+                kind, _, files = what.partition(" @ "); files = files.split(); have = set()
+                for x in files:
+                    if read(root, x) is None:
+                        kind += f" (**{x} is not there**)"
+                    have |= read(root, x) or set()
+                return kind, files, [n for n in numbers if not values(n) <= have]
+    return "**no source found**", [], list(numbers)
+
+
+def by_eye(sentence, n):
+    """found_by_eye.txt: words of the sentence | number | where it is"""
+    for l in open(os.path.join(HERE, "found_by_eye.txt"), encoding="utf8"):
+        if l.strip() and l[0] != "#":
+            w, k, why = l.rstrip("\n").split(" | ", 2)
+            if n.strip(",") in k.split() and w in sentence:
                 return why
-    return marks or "**no source found**"
 
 
 def rest(md, covered):
@@ -270,17 +301,23 @@ def check(root, out, remade=()):
 
 def tex(t):
     t = re.sub(r"(?<!\\)%.*", "", t.split(r"\begin{document}")[-1].split(r"\begin{thebibliography}")[0]).replace("~", " ").replace("\\%", "%").replace("\\,", " ")
-    t = re.sub(r"\\(?:section|subsection)\*?\{([^}]*)\}", r"\n# \1\n", t); t = re.sub(r"\\(?:includegraphics|cite\w*|ref|label|vspace|hspace|bibliography\w*|setlength|input|url|href)\*?(?:\[[^\]]*\])?\{[^}]*\}(?:\{[^}]*\})?", " ", t)
+    t = re.sub(r"\\(?:section|subsection)\*?\{([^}]*)\}", r"\n\n# \1\n\n", t); t = re.sub(r"\\(?:includegraphics|cite\w*|ref|label|vspace|hspace|bibliography\w*|setlength|input|url|href)\*?(?:\[[^\]]*\])?\{[^}]*\}(?:\{[^}]*\})?", " ", t)
     t = re.sub(r"\\(?:begin|end)\{[^}]*\}(?:\[[^\]]*\]|\{[^}]*\})*|\\(?:rule|fig|parbox|resizebox|fcolorbox|adjincludegraphics)(?:\[[^\]]*\]|\{[^{}]*\})*|\d[\d.]*\\(?:line|text)width", " ", t)
     return re.sub(r"[ \t]+", " ", re.sub(r"(?<!\n)\n(?!\n|#)", " ", t))
 
 
-def page(left):
-    L = ["# Numbers that no program of scripts/run_all_checks.sh makes again\n\nMade by scripts/reproduce/ledger.py. S and R marks: appendix D and E of the report. Dates, headings, names of versions and numbers of sections are left out.\n"]
+def page(left, root):
+    total = found = eye = 0; body = []
     for f, v in left.items():
-        L.append(f"\n## {f}\n\n| Section | Numbers | Source | Where it stands |\n|---|---|---|---|")
-        L += [f"| {sec.replace('|', '/')[:32]} | {' '.join(n)} | {source(sec, s, m, f)} | {s.replace('|', '/').strip(' /')[:170]} |" for sec, s, n, m in v]
-    return "\n".join(L) + "\n"
+        body.append(f"\n## {f}\n\n| Section | Numbers | What kind | Where it stands | Sentence |\n|---|---|---|---|---|")
+        for sec, s, n, _ in v:
+            kind, files, miss = source(root, sec, s, f, n); notes = {x: by_eye(s, x) for x in n}; notes = {x: w for x, w in notes.items() if w or x in miss}; total += len(n); eye += sum(bool(x in notes and notes[x]) for x in n); found += sum(x not in notes for x in n)
+            why = "; ".join(f"{x}: {w}" if w else f"**{x}: not found**" for x, w in notes.items())
+            body.append(f"| {sec.replace('|', '/')[:32]} | {' '.join(n)} | {kind} | {', '.join(f'`{x}`' for x in files)}{'. ' + why if why else ''} | {s.replace('|', '/').strip(' /')[:170]} |")
+    head = ["# Numbers that no program of scripts/run_all_checks.sh makes again\n\nMade by scripts/reproduce/ledger.py out of sources.txt and found_by_eye.txt. Dates, headings, names of versions and numbers of sections are left out.\n",
+            f"{total} numbers. {found} stand in one of the named files, looked up by the program. {eye} were looked up by eye, with a note where they are. {total - found - eye} were not found.\n",
+            "The program only sees that the number stands somewhere in the file. A small number like 3 is easy to find by accident."]
+    return "\n".join(head + body) + "\n"
 
 
 if __name__ == "__main__":

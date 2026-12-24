@@ -137,6 +137,20 @@ def window(board):
     held(4, 3, "5 HOLD: wind", "wind")
     word(5, 1, "off", "off")
     word(5, 2, "table, no counter", "nocount")
+    tk.Label(root, text="Type, then Enter:", font=mid).grid(row=7, column=0, sticky="w")
+    box = tk.Entry(root, font=mid)
+    box.grid(row=7, column=1, columnspan=2, sticky="we", padx=4, pady=4)
+
+    def typed(_=None):
+        s = " ".join(box.get().lower().replace(",", ".").split())
+        hold.up()
+        if s.startswith("set "):
+            board.send(s)
+        else:
+            info.config(text="Only settings here, like: set ohm 0.60")
+        box.delete(0, "end")
+
+    box.bind("<Return>", typed)
     root.bind("<FocusOut>", lambda e: hold.up())
 
     seen = [None]
@@ -155,6 +169,8 @@ def window(board):
                 seen[0] = s["step"]
             elif ln.startswith("stopped: "):
                 info.config(text="Stopped: " + PLAIN.get(ln.split()[1], ln) + ln[ln.index(" after"):] if " after" in ln else ln)
+            elif ln.startswith("OK set "):
+                info.config(text="Taken: " + ln[3:] + ". Forgotten when the board loses its power.")
             elif ln.startswith("NO "):
                 if "let go of the button" not in ln or not info.cget("text").startswith("Stopped"):       # else it would wipe out why it stopped
                     info.config(text=ln[3:])

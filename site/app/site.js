@@ -399,7 +399,7 @@ for (const table of $$('table.open')) {
 });
 grappstar.def('js/data-sheets.js', (__out, __use, __load, fetch) => { 'use strict';
 // Made by src/build.py: the pages of the paper sheets, width and height in pixels.
-__out.default = {"know-your-machine":{"title":"Know your machine","pages":[[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500]],"from":"d219517ace32"},"test-sheets":{"title":"Test sheets","pages":[[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500]],"from":"74df0803273d"},"mounting-sheet":{"title":"The launcher on the rover","pages":[[1060,1500],[1060,1500]],"from":"0bf88ceb823f"},"test-day-card":{"title":"Test day card","pages":[[1061,1500]],"from":"5a4b383ad1e7"},"table-test":{"title":"Does the small scoop bite?","pages":[[1060,1500]],"from":"3b9dfbea1619"},"hazards":{"title":"What can go wrong","pages":[[1725,1220],[1725,1220],[1725,1220],[1725,1220],[1725,1220]],"from":"e76dde74e7ed"},"wheels-in-sand":{"title":"Small wheels in dry sand","pages":[[1060,1500]],"from":"7d3018e25105"},"how-hard":{"title":"How hard must I pull?","pages":[[1060,1500],[1060,1500]],"from":"daa5139c6c79"},"is-it-normal":{"title":"Is my number normal?","pages":[[1060,1500]],"from":"8fe676a0071b"}};
+__out.default = {"know-your-machine":{"title":"Know your machine","pages":[[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500]],"from":"17ff79d1c595"},"test-sheets":{"title":"Test sheets","pages":[[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500]],"from":"d37cb46c8ed9"},"mounting-sheet":{"title":"The launcher on the rover","pages":[[1060,1500],[1060,1500]],"from":"0bf88ceb823f"},"test-day-card":{"title":"Test day card","pages":[[1061,1500]],"from":"5a4b383ad1e7"},"table-test":{"title":"Does the small scoop bite?","pages":[[1060,1500]],"from":"260c43f7ff65"},"hazards":{"title":"What can go wrong","pages":[[1725,1220],[1725,1220],[1725,1220],[1725,1220],[1725,1220]],"from":"e76dde74e7ed"},"wheels-in-sand":{"title":"Small wheels in dry sand","pages":[[1060,1500]],"from":"7d3018e25105"},"how-hard":{"title":"How hard must I pull?","pages":[[1060,1500],[1060,1500]],"from":"5b32300b696d"},"is-it-normal":{"title":"Is my number normal?","pages":[[1060,1500]],"from":"8fe676a0071b"}};
 });
 grappstar.def('js/data-throws.js', (__out, __use, __load, fetch) => { 'use strict';
 // Made with physics.js: 1, 2 and 3 springs, rail at 34 degrees. p = path of the dart, f = the rope every 0.04 s, all in metres.
@@ -654,6 +654,21 @@ plays.forEach(p => p.addEventListener('click', () => { if (playing) stop(); else
 $('[data-again]', film).addEventListener('click', () => { stop(); scrollTo({ top: 0, behavior: 'instant' }); measure(); play(true); });
 for (const ev of ['wheel', 'touchstart', 'keydown']) addEventListener(ev, e => { if (e.key === 'Escape' || !e.target.closest?.('[data-play],[data-again]')) stop(); }, { passive: true });
 
+// The two grounds of the drilling chapter: the scene, the finished picture and the words change together.
+const bed = $('#drill', film), soils = $$('[data-ground]', bed);
+let soil = 'dug';
+const ground = k => {
+  soil = k;
+  soils.forEach(b => b.setAttribute('aria-pressed', b.dataset.ground === k));
+  $$('[data-for]', bed).forEach(d => { d.hidden = d.dataset.for !== k; });
+  const src = k === 'dug' ? 'media/film-drill.webp' : 'media/film-drill-settled.webp', i = chaps.indexOf(bed), still = $('.still', bed);
+  still.src = src;
+  still.alt = k === 'dug' ? 'Computer picture: two drills screwed all the way into a bare, freshly dug bed' : 'Computer picture: the dart stands on its nose and its two drills with its tail up, only the points are in the soil';
+  if (shown[i]) shown[i].src = src;
+  stage?.ground(k);
+};
+soils.forEach(b => b.addEventListener('click', () => { stop(); ground(b.dataset.ground); }));
+
 // What the scene says about each picture: the pull in the rope for the needle, the moment of the shot for the sound.
 const hum = sound($('.hear', film));
 const frame = f => {
@@ -684,6 +699,7 @@ else {
     stage = await startStage(canvas, { fail: flat, early: true, onFrame: frame, onLabel: names,
       onProgress: p => { film.style.setProperty('--l', p); say.textContent = `The 3D film is loading: ${Math.round(p * 100)} %`; } });
     if (!stage) return;
+    stage.ground(soil);
     measure();
     update();
     stage.whole.then(() => { whole = true; film.classList.add('whole'); live(); update(); }, flat);
@@ -698,6 +714,24 @@ else {
 }
 if (plays.some(p => p.dataset.early) && !film.classList.contains('flat')) play();
 plays.forEach(p => { p.onclick = null; });
+// "As long as a hand": the same scene in dug and in settled soil. The second picture loads when somebody goes near the buttons.
+const hand = $('#hand'), over = $('.over', hand), choice = $('.pick', hand);
+const fetchOver = () => { if (!over.getAttribute('src')) over.src = matchMedia('(max-width:640px)').matches ? over.dataset.tall : over.dataset.wide; return over.decode().catch(() => {}); };
+choice.hidden = false;
+over.hidden = false;
+over.setAttribute('aria-hidden', 'true');
+for (const ev of ['pointerenter', 'focusin']) choice.addEventListener(ev, fetchOver, { once: true });
+let wanted = 'dug';
+$$('button', choice).forEach(b => b.addEventListener('click', async () => {
+  const k = wanted = b.dataset.soil, settled = k === 'settled';
+  $$('button', choice).forEach(q => q.setAttribute('aria-pressed', q === b));
+  if (settled) await fetchOver();
+  if (wanted !== k) return;                                 // somebody was quicker than the picture
+  over.classList.toggle('on', settled);
+  over.setAttribute('aria-hidden', !settled);
+  $$('[data-made]', hand).forEach(p => { p.hidden = p.dataset.made !== k; });
+}));
+
 throwsChart($('.throws'));
 holds($('#holds'), { rival: true });
 });

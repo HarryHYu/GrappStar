@@ -5,14 +5,14 @@ import base64, io, json, os, re, subprocess, sys
 from PIL import Image, ImageChops
 H = os.path.dirname(os.path.abspath(__file__)); R = os.path.abspath(H + "/../../.."); sys.path.insert(0, H)
 DG = "docs/next_version/dry_ground/DRY_GROUND.md"
-F = dict(CO="docs/next_version/scoop_tips/COINS.md", DG=DG, PWS="docs/next_version/faster_print/print_these_next/sheets/PULL_WITHOUT_A_SCALE.pdf", MP="docs/next_version/drill_bite/MORE_PUSH.md", SFW="docs/safety/SAFE_THIS_WEEK.md", LK="docs/review/attack_dart11/LOOK_ALIKES.md", HC="firmware/dart/harness_check/HARNESS_CHECK.pdf", HL="firmware/dart/harness_check/harness_check/check_logic.h", FB="firmware/dart/power/FIRST_TEN_MINUTES.pdf", PW="firmware/dart/power/POWER.md", EDGE="docs/next_version/scoop_edge/EDGE.md", WP="docs/review/attack_smart_rover/WEBCAM_PAGE.md",
+F = dict(TF="docs/build/thin/THIN_FOLDER.pdf", KN="docs/build/fix_it/README.md", CN="scripts/copy_note.html", SI="testkit/tests/STORED_INPUT.md", RM="docs/build/today_page/remember.js", SUP="docs/next_version/faster_print/supports/TAKE_THE_SUPPORTS_OFF.pdf", CO="docs/next_version/scoop_tips/COINS.md", DG=DG, PWS="docs/next_version/faster_print/print_these_next/sheets/PULL_WITHOUT_A_SCALE.pdf", MP="docs/next_version/drill_bite/MORE_PUSH.md", SFW="docs/safety/SAFE_THIS_WEEK.md", LK="docs/review/attack_dart11/LOOK_ALIKES.md", HC="firmware/dart/harness_check/HARNESS_CHECK.pdf", HL="firmware/dart/harness_check/harness_check/check_logic.h", FB="firmware/dart/power/FIRST_TEN_MINUTES.pdf", PW="firmware/dart/power/POWER.md", EDGE="docs/next_version/scoop_edge/EDGE.md", WP="docs/review/attack_smart_rover/WEBCAM_PAGE.md",
          FHP="docs/next_version/set_before/machine/FIRST_HOUR.pdf", TY="kedge/pack_v39/print_now/TRY_TODAY_small_plate.pdf", WC="kedge/pack_v39/KEDGE_round11_what_changed.pdf",
          O1="docs/build/one_motor/ONE_MOTOR.pdf", O2="docs/build/one_motor/README.md", PD="docs/next_version/faster_print/doctor/PRINT_DOCTOR.pdf",
          WR="docs/next_version/winch_rescue/WINCH_RESCUE.pdf", WQ="docs/next_version/winch_rescue/README.md", HA="docs/next_version/winch_rescue/HANDS.md", AW="docs/review/attack_winch_rescue/ATTACK_WINCH_RESCUE.md",
          WI="firmware/dart/WIRING.md", BT="firmware/dart/BENCH_TEST.md", FM="firmware/dart/FAILURE_MODES.md", RD="firmware/dart/README.md", API="firmware/dart/API.md", KL="firmware/dart/kedge_dart/kedge_logic.h",
          BW="firmware/base/WIRING.md", BB="firmware/base/BENCH_TEST.md", BC="firmware/base/CALIBRATION.md", BP="firmware/base/PROTOCOL.md", BR="firmware/base/README.md", EB="docs/build/ELECTRONICS_BUILD.md", SH="docs/build/START_HERE.md",
          TS="docs/build/src/13_troubleshooting.md", PR="docs/build/src/04_printing.md", SF="docs/build/src/02_safety.md", CB="docs/safety/BATTERY_CARD.md", CE="docs/safety/EMERGENCY_CARD.md", TH="docs/safety/TEST_DAY_CARD_HAND.md", TM="docs/safety/TEST_DAY_CARD_MOTOR.md",
-         JR="jetson/README.md", DP="kedge/DART_PULLTEST.md", HG="docs/test_runs/HARD_GROUND.md", ED="firmware/set_before/EVENING_D.pdf", SBR="firmware/set_before/README.md", SG="base/tools/stages.py", LS="git:origin/helper/launcher-fix:docs/next_version/which_ground/SAND_DAY.pdf", LP="git:origin/helper/launcher-fix:docs/next_version/test_days/SAND_DAY_PLAN.md",
+         JR="jetson/README.md", SL="docs/build/started_late/STARTED_LATE.md", DP="kedge/DART_PULLTEST.md", HG="docs/test_runs/HARD_GROUND.md", ED="firmware/set_before/EVENING_D.pdf", SBR="firmware/set_before/README.md", SG="base/tools/stages.py", LS="git:origin/helper/launcher-fix:docs/next_version/which_ground/SAND_DAY.pdf", LP="git:origin/helper/launcher-fix:docs/next_version/test_days/SAND_DAY_PLAN.md",
          ON="docs/build/dart_one_evening/DART_ONE_EVENING.pdf", RE="docs/build/dart_one_evening/REHEARSAL.md", SE="docs/build/dart_one_evening/SECOND_EVENING.pdf", FH="docs/next_version/set_before/machine/FIRST_HOUR.md", RF="docs/next_version/faster_print/print_these_next/00_READ_THIS_FIRST.pdf",
          GT="docs/next_version/anchor_tests/GARDEN_PULL_TEST.md", EW="testkit/tools/enter_words.js", TR="docs/next_version/test_cart/README.md", HT="docs/next_version/anchor_tests/results/HOW_TO.md", GY="docs/next_version/test_days/GARDEN_DAY.md", SY="docs/next_version/test_days/SAND_DAY_PLAN.md", RH="docs/next_version/test_days/REHEARSAL.md", SS="docs/next_version/which_ground/SAND_DAY.pdf", SM="docs/next_version/which_ground/SAND_DAY.md", WH="docs/next_version/wheel_test/WHEEL_TEST_SHEET.pdf", DD="docs/next_version/which_way/DOES_IT_DIG_IN.md", TA="docs/next_version/table_test/TABLE_TEST_SHEET.pdf", TB="docs/next_version/table_test/TABLE_TEST.md", TC="docs/next_version/test_cart/BUILD_SHEET.pdf", DX="docs/next_version/drill_bite/plate/DRILL_ENDS_TEST.pdf", NP="docs/next_version/faster_print/PRINT_THESE_NEXT.pdf", BL="docs/next_version/faster_print/BLACK_PLASTIC.md", SC="docs/safety/SMALL_TESTS_CARD.md", EL="docs/build/ELECTRONICS_BENCH.pdf", OM="docs/report/paper/ONE_MORNING.md", PP="docs/report/paper/PLAN.md", DK="jetson_smart/DESK_PLAN.md", WB="jetson_smart/WEBCAM_ALONE.md", DM="jetson_smart/smart_rover/demo.py", CK="jetson_smart/smart_rover/check.py", MN="jetson_smart/smart_rover/__main__.py", ST="jetson_smart/start.py", BI="docs/next_version/drill_bite/BITE_TEST.md", PY="docs/report/after_the_drill_test/PLAN_YES.md", PA="docs/report/after_the_drill_test/PLAN_HALF.md", PN="docs/report/after_the_drill_test/PLAN_NO.md", L5="base/stages/5_all_together/img/5_all_together.md", GC="kedge/sim_righting/ground_check/REPORT.md", T1="testkit/protocols/T1_drill_bite.md", T2="testkit/protocols/T2_pull_out.md", T3="testkit/protocols/T3_righting.md", T6="testkit/protocols/T6_winch.md",
          P10="kedge/pack_v39/img/KEDGE_round11_build_in_pictures.md", FT="kedge/pack_v39/img/KEDGE_round11_fit_test_sheet.md", WT="kedge/pack_v39/wire_cut_list.csv", DE="base/spec/DECISIONS.md", NU="git:origin/helper/brief:NUMBERS.md",
@@ -44,13 +44,18 @@ def find(k, q):
         if i >= 0: return next(p for e, p in at if e > i)
     return None
 
+WIDE, QUAL = 540, 28          # a phone shows a picture 340 to 390 wide. Big enough for the small words in the pictures: looked at one by one
+DRAWN = json.load(open(H + "/boards.svg.json", encoding="utf-8"))          # made by make_pics.js: every board once, and the pins of each picture. 62 pictures in 80 kB, sharp at every size
 def pic(n):
+    if n in DRAWN["p"]:
+        d = DRAWN["p"][n]
+        return [d, 330, 184] if isinstance(d, str) else [d, sum(q[1] for q in d) + 6 * (len(d) - 1), max(q[2] for q in d)]
     p = next((f"{H}/pics/{n}.{e}" for e in ("jpg", "png") if os.path.exists(f"{H}/pics/{n}.{e}")), None)
     if not p: raise SystemExit("no picture: " + n)
     m = Image.open(p).convert("RGB"); bb = ImageChops.difference(m, Image.new("RGB", m.size, "white")).point(lambda v: 255 if v > 12 else 0).getbbox()
     if bb: m = m.crop((max(0, bb[0] - 8), max(0, bb[1] - 8), min(m.width, bb[2] + 8), min(m.height, bb[3] + 8)))
     b = io.BytesIO()
-    k = 640 if p.endswith("png") else 720; m.thumbnail((k, k), Image.LANCZOS); m.save(b, "WEBP", quality=50, method=6); t = "webp"         # a third smaller than JPEG and PNG; the today page uses it too
+    m.thumbnail((WIDE, WIDE), Image.LANCZOS); m.save(b, "WEBP", quality=QUAL, method=6); t = "webp"         # a third smaller than JPEG and PNG; the today page uses it too
     return [f"data:image/{t};base64," + base64.b64encode(b.getvalue()).decode(), m.width, m.height]
 
 sys.path.insert(0, R + "/jetson")
@@ -88,7 +93,7 @@ def same():
 
 def main():
     if "--pics" in sys.argv: subprocess.run([sys.executable, H + "/make_pics.py"], check=True); subprocess.run(["node", H + "/make_pics.js"], check=True)
-    import tree_j; N, FA = tree_j.N, tree_j.FAULTS
+    import tree_l; N, FA = tree_l.N, tree_l.FAULTS
     bad, src = [], {}
     for i, n in N.items():
         if n["k"] == "m": continue
@@ -103,9 +108,9 @@ def main():
         src[i] = o
     if bad: raise SystemExit("\n".join(bad) + f"\n{len(bad)} sources are wrong")
     used = sorted({n["pic"] for n in N.values() if n.get("pic")} | {x["pic"] for n in N.values() for x in n.get("items", []) if x["pic"]})
-    P = {k: pic(k) for k in used}
+    P = {k: pic(k) for k in used}; P["*"] = dict(css=DRAWN["css"], v=DRAWN["v"])
     js = lambda o: json.dumps(o, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
-    size = {k: v[1:] for k, v in P.items()}; first, q = {"danger": 0}, ["danger"]          # the start page and the danger pages, a few steps deep: they stand in front of everything else
+    size = {k: v[1:] for k, v in P.items() if k != "*"}; first, q = {"danger": 0}, ["danger"]          # the start page and the danger pages, a few steps deep: they stand in front of everything else
     while q:
         i = q.pop(0); n = N[i]
         for g in [x["go"] for x in n["items"]] if n["k"] == "m" else [n[a] for a in ("yes", "no", "dk", "go", "still") if n.get(a)]:
@@ -123,12 +128,12 @@ def main():
     M += ["## Our own words, not from a paper", "", "Said on the page, but in no paper of this project (general workshop knowledge, please check them once):", "",
           "- Meter ranges (20 volts, 200, 2000, 20 k, 200 k): the smallest range above the expected value.", "- Washing the printer's plate with water and dish soap. The papers only say: wash the plate.",
           "- Test a USB cable with a phone: does the computer show its files?", "- The three bank cards (3 x 0.76 mm = 2.3 mm) for the 2 mm rule.", "- On many chargers red means charging. The page says that our papers do not know this charger's lights.",
-          "- Curly quotes come from phones and text programs.", "- Small tests: hold the rim cutting knife away from the hand; let a piece get cold first; look for a HOLD button; write both numbers when two people disagree; a scale that ends early sets the stop number; nothing else may move in the webcam's picture (no hands, no cat).", "- Water hard ground and wait an hour.", "- The pencil test for hard ground.", "- Bend the battery spring a little longer when it does not press.", "- The second voltage converter may replace the first one after it is set to 5.04 volts.", "- Watch or keep cells outside for an hour after a wrong charge or when they warm up without a reason.", ""]
+          "- Curly quotes come from phones and text programs.", "- Small tests: hold the rim cutting knife away from the hand; let a piece get cold first; look for a HOLD button; write both numbers when two people disagree; a scale that ends early sets the stop number; nothing else may move in the webcam's picture (no hands, no cat).", "- Water hard ground and wait an hour.", "- The pencil test for hard ground.", "- 15 kg are 33 lb, 2 litres of water show about 4.4 lb (1 lb = 0.4536 kg). Many scales have a button for the unit.", "- How a zip is opened on Windows, Mac and phone.", "- The sentence for a neighbour.", "- A white page: wait, load again, another browser. Never clear the browser's data.", "- Bend the battery spring a little longer when it does not press.", "- The second voltage converter may replace the first one after it is set to 5.04 volts.", "- Watch or keep cells outside for an hour after a wrong charge or when they warm up without a reason.", ""]
     M += ["## The faults", "", "| Fault | First page |", "|---|---|"] + [f"| {a} ({m}) | `{g}` |" for a, g, m in FA] + ["", "## Page by page", "", "| Page | What it says | Source | Words in the source |", "|---|---|---|---|"]
     cell = lambda t: re.sub(r"<[^>]+>", "", t).replace("|", "\\|")
     for i, S in src.items():
         n = N[i]
         for j, (k, p, q) in enumerate(S): M.append(f"| {'`' + i + '`' if not j else ''} | {kind[n['k']] + ': ' + cell(n.get('q') or n['t']) if not j else ''} | {F[k].replace('git:origin/helper/brief:', 'branch helper/brief: ')}{':' + p[5:] if p.startswith('line') else ' ' + p} | {cell(q)} |")
     open(H + "/SOURCES.md", "w", encoding="utf-8").write("\n".join(M) + "\n")
-    print(f"{len(N)} pages, {len(FA)} faults, {len(P)} pictures, {sum(len(s) for s in src.values())} sources, {os.path.getsize(H + '/fix_it.html') / 1e6:.2f} MB")
+    print(f"{len(N)} pages, {len(FA)} faults, {len(used)} pictures, {sum(len(s) for s in src.values())} sources, {os.path.getsize(H + '/fix_it.html') / 1e6:.2f} MB")
 if __name__ == "__main__": main()

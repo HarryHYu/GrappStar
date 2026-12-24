@@ -1,6 +1,8 @@
 """Other words for the faults, as people type them. Used only by the search box.
 Key: the page a fault leads to, or (words of the button, page) when one page has several buttons. One entry = one thing somebody types."""
 WORDS = {
+    # late start
+    "m_late": ["starting late", "started late", "only two days left", "not much time", "what can i still do", "is it too late", "begin in january", "no time left"], "la_print": ["printer broken", "my printer is dead", "cant print anything"], "la_adult": ["no adult in the morning", "parents work in the morning"], "la_plans": ["no cable plans", "byda didnt answer"], "la_two": ["only two mornings"],
     # danger
     "x_fire": ["fire", "on fire", "smoke", "smoking", "burning smell", "flames", "battery exploded", "battery is fat", "battery puffed up", "battery hissing", "melting"],
     ("The launcher is drawn and something is wrong", "x_drawn"): ["launcher stuck loaded", "loaded and wont shoot", "spring still loaded", "cant unload it", "cocked and stuck"],
@@ -75,6 +77,12 @@ WORDS = {
     "sp_wh": ["it snapped does it count", "piece snapped in the pull", "plastic went white", "white mark", "stick cracked", "stick snapped", "piece broke while pulling", "starting to crack"], "sp_j1": ["number keeps changing", "number wont hold still", "number frozen", "scale stuck", "scale broken", "cant read the scale"], "sp_st": ["crunch", "pebble in front", "hit a rock", "hit something hard", "stones everywhere", "root in the way"],
     "sp_two": ["different numbers", "we dont agree", "he read something else", "which number is right"], "sp_rain": ["raining", "pissin down", "pissing down", "pouring", "bucketing down", "started raining", "ground got wet", "storm", "thunder"],
     "st_salt": ["salt clumps", "clumpy salt", "salt lumps", "salt hard", "salt sticking"], "st_cart": ["cart fell over", "wagon falls over", "toy cart crooked", "little cart tips", "cart wont stand"], "st_dr": ["scoop doesnt dig", "scoop slides", "scoop stays on top"], "st_th": ["thread stuck", "thread came off", "cup fell", "it went too fast"],
+    # three hurried readers, 24 December
+    "sd1": ["turns but does not go down", "just turns in the lawn", "keeps turning on the spot"],
+    "sp_lb": ["scale shows lb", "pounds not kg", "wrong unit", "lbs instead of kilos", "scale in pounds"], "sp_nof": ["cant see the scale in the video", "film no scale", "video doesnt show the number", "filmed the wrong thing", "number not in the film"],
+    "sp_half": ["half still in the ground", "piece stuck in the soil", "broken bit in the ground", "dig out the broken piece"], "nb": ["neighbour asks", "neighbor complains", "somebody watches", "stranger asks", "people ask questions"],
+    "f_zip": ["zip wont open", "cant unzip", "how do i unpack", "extract the files", "download is a zip", "zip file broken"], "f_white": ["white page", "page is empty", "blank page", "nothing loads", "jobs page white", "today page doesnt open", "page stays blank"],
+    "f_num": ["numbers are gone", "lost my numbers", "typed numbers disappeared", "page forgot everything", "results gone", "pull numbers gone"], "f_tick": ["ticks gone", "page starts from day one", "forgot what i did", "done jobs are back"],
     "ss_w1": ["sand too wet", "wet beach", "damp sand", "sand sticks together"], "ss_l1": ["wheels spin but should be locked", "lock doesnt hold", "pins fell out", "wheel lock broken"], "ss_max": ["scale maxed out", "too heavy for the scale", "scale at the limit", "cant pull any harder", "reached 15 kg"], "ss_tip": ["cart flips", "wagon falls over", "cart tipping", "bottles fell off", "cart fell over"], "ss_sl": ["scoop skims", "scoop doesnt dig in sand"],
     "sr_open": ["open as project", "import geometry", "which button in bambu", "bambu popup", "file wont open"], "sr_lay": ["wont stick", "not sticking", "first layer bad", "bed adhesion", "comes off the plate", "lines not sticking"], "sr_fall": ["plough fell", "tall piece fell over", "wobbly print"], "sr_brim": ["paper thin skirt wont come off", "skirt sticks", "cant get the edge off", "extra bit round the bottom", "skirt stuck", "remove the brim", "thin plastic round the edge"],
     "sr_time": ["takes way longer", "print takes too long", "wrong weight", "too many hours", "time different"],

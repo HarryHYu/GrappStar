@@ -1,6 +1,6 @@
 """IS_IT_NORMAL.pdf, one A4 page for the student.   python make_page.py [my_pulls.csv]   (needs Chromium)
 The kg in the table come from predictions.csv and from pulls_of_others.csv, through picture.py. Nothing is typed in by hand."""
-import base64, os, sys, picture as X; from playwright.sync_api import sync_playwright
+import base64, os, sys, picture as X
 H = os.path.dirname(os.path.abspath(__file__)); n = lambda v: f"{v:.1f}" if v < 10 else f"{v:.0f}"
 def rows():
     B, G = X.bands(), {(w, p, s): (b, lo, hi) for w, p, s, b, lo, hi in X.guesses()}; o = []
@@ -35,5 +35,6 @@ def html(png, own, fake):
 <div class=box><p style="margin:0"><b>Never cross out a number because it looks odd.</b> Write down what you found. Stone or slipped cord: the whole round again with a new number, and keep both. Scale check: 2 litres of water in a bag show about 2.0 kg.</p></div>"""
 if __name__ == "__main__":
     fn = sys.argv[1] if len(sys.argv) > 1 else X.PRED + "my_pulls.csv"; own, fake = X.mine(fn) if os.path.exists(fn) else ({}, False); D = os.path.dirname(os.path.abspath(fn)) + "/INVENTED_" if fake else H + "/"; tmp = D + "_level.png"; X.draw(own, fake, tmp, rows=1); out = D + "IS_IT_NORMAL.pdf"
+    from playwright.sync_api import sync_playwright                      # only here: the tests run without a browser
     with sync_playwright() as q: b = q.chromium.launch(executable_path="/opt/pw-browsers/chromium" if os.path.exists("/opt/pw-browsers/chromium") else None); p = b.new_page(); p.set_content(html(tmp, own, fake)); p.pdf(path=out, prefer_css_page_size=True, print_background=True); b.close()
     os.remove(tmp); import pypdf; print(out, "pages", len(pypdf.PdfReader(out).pages))

@@ -248,7 +248,7 @@ const TESTS = {
   },
   S6: {
     kilos: "No pull here. Never drop the big scoop, never throw one.",
-    name: "Ten drops of the small scoop", q: "Does its nose come down first?", now: "Possible when the small scoop is printed and there is dry or loose ground.", time: "10 minutes", unit: "drops",
+    name: "How does the scoop land?", q: "Ten drops from 1 m: does its nose come down first?", now: "Only for the question how it lands. Possible when the quick scoop is printed.", time: "10 minutes", unit: "drops",
     setup: ["ground"], setupHelp: "Tape 3 screws M3 x 8 flat on the blade near the nose, 3 more at the line end. Nose wrapped twice with tape.",
     steps: ["Only on dry sand, or on soil that you loosened 5 cm deep.", "Hold it at arm's length, 1 m above the ground, feet well back. Each time another way up. Let go, do not help it.", "Yes: the nose touches the ground, and the screws on the nose look up or sideways.", "Look at the front of the blade after every drop: a crack ends the test.", "8 or more of 10: passed. 5 or fewer: dead. 6 or 7: ten more, and 15 of all 20 must be a yes."],
     safe: ["Glasses on. Closed shoes, nobody else within 2 m."],
@@ -269,6 +269,29 @@ const TESTS = {
     flow: [{ num: "guess", q: v => ["Your own guess first", v._label + ": how many grams in the cup when the cart has moved 4 cm? Then you see ours."], when: v => !v._guessed },
       { do: v => ({ title: "Round " + v.round + ", " + v.wheels, lines: ["Stir, smooth. Wires in, set the cart down, wiggle it in to the middle of the screw holes.", v.wheels === "turning" ? "Now pull all four wires out, straight and gently." : "Leave the four wires in.", "Pour slowly, a teaspoon each second.", "Stop at 4 cm, or when it runs away."], stop: "Stop at 650 g in the cup.", done: "It is over" }) },
       { num: "cup_g", q: ["The full cup on the kitchen scale?", "With the cup. Stopped at 650? Type 650."] }]
+  },
+  S8: {
+    kilos: "No pull here. Nobody pulls on a cord, the helper only turns the wheels.",
+    name: "Ribs on the wheels", q: "Does the cart come farther with ribs?", now: "Second sand morning, after the scoop. Possible when the four rib rings are printed.", time: "half an hour", unit: "drives",
+    steps: ["Cart 3 kg, the four sticks tied on, pins out. All four rings need 8 screws, 2 in each: with fewer half a ring falls off.", "Smooth the loose sand, set the cart on it, put a stick in the sand beside the front axle.", "The helper turns all four wheels from 10 to 2 o'clock in 4 seconds. Measure how far the axle came, in cm.", "New place for every drive. Order: smooth, ribs, ribs, smooth, smooth, ribs, and so on. 5 pairs.", "Something went wrong? The whole pair again: the page asks for a new pair by itself."],
+    safe: ["Glasses on. An adult is there."],
+    spoils: ["The wheels were turned too fast or too slow", "A stick came off", "A ring was loose"],
+    rows: [["Smooth wheels", { wheels: "smooth" }, m => ribGoal(m, "smooth")], ["Ribs", { wheels: "ribs" }, m => ribGoal(m, "ribs")]],
+    flow: [{ num: "guess", q: v => ["Your own guess first", v._label + ": how many cm will the cart come? Then you see ours."], when: v => !v._guessed },
+      { do: v => ({ title: "Pair " + v.round + ", " + (v.wheels === "ribs" ? "with ribs" : "smooth"), lines: ["New place, smooth the sand, set the cart on it.", "A stick in the sand beside the front axle.", "Turn all four wheels from 10 to 2 o'clock in 4 seconds."], stop: "No cord, nobody pulls.", done: "The wheels were turned" }) },
+      { num: "way_cm", q: ["How far did the axle come?", "In cm, from the stick. 0 if it stood still."] }]
+  },
+  S9: {
+    kilos: "No pull with the scale here. Cup and salt together weigh 50 g.",
+    name: "Does the small scoop bite?", q: "8 of 10? Then print the big one.", now: "Possible when small_scoop_sharp is printed (42 minutes). After the kitchen table test, with its things.", time: "half an hour a row", unit: "tries",
+    setup: ["material"], setupHelp: "Tin with 4.5 cm of salt or dry sand, taped to the table. Guide on the rim, thread through the hole at the line end of the scoop, over the guide, a loop at its other end for the cup. Cup and salt together 50 g.",
+    steps: ["Stir and smooth before every try.", "Row A: a die says which side looks down: 1 nose, 2 flat blade, 3 hoop, 4 left side, 5 right side, 6 rear edge. Let it fall from 30 cm, close to the wall opposite the guide.", "Pull the thread down with two fingers, slowly, until the scoop has moved 10 cm or stops by itself.", "Hang the cup on the loop. Let go gently. A pen mark on the thread where it leaves the guide. Count slowly to ten.", "Bitten: the mark has moved less than a finger's width, 1 cm. Upside down with the hoop below is never a bite. In doubt: not bitten.", "Row A 8 or more: print the big one. Fewer: row B, set down by hand. Fewer than 8 again: row C, with coins. The page brings them by itself."],
+    safe: ["Glasses on, no salt in the eyes. The front edge is sharp."],
+    spoils: ["It hit a wall", "It missed the tin", "Its nose touched the wall by the guide", "I forgot to stir"],
+    rows: [["A. From 30 cm", { start: "air30" }, 10], ["B. Set down by hand", { start: "hand" }, 10, "hand"], ["C. By hand, 8 g of coins", { start: "coins" }, 10, "coins"], ["D. From 1 m", { start: "air100" }, 10, "metre"]],
+    flow: [{ num: "guess", q: v => ["Your own guess first", v._label.slice(3) + ": how many of 10 will bite? Then you see ours."], when: v => !v._guessed },
+      { do: v => ({ title: v._label + ", try " + v.nr, lines: ["Stir and smooth."].concat({ air30: ["Throw the die: that side looks down. Let it fall from 30 cm, at the wall opposite the guide."], air100: ["Throw the die: that side looks down. Let it fall from 1 m, at the wall opposite the guide."], hand: ["Set it down by hand at the far wall: blade below, nose 5 mm in."], coins: ["8 g of coins taped on top of the blade, behind the edges.", "Set it down by hand at the far wall: blade below, nose 5 mm in."] }[v.start], "Pull the thread slowly for 10 cm, or until it stops.", "Cup on the loop, let go gently, pen mark, count to ten."), stop: "The cup hangs over the towel, not over your feet.", done: "I counted to ten" }) },
+      { pick: "bite", q: "How far did the mark move?" }]
   }
 };
 {
@@ -286,11 +309,13 @@ const TESTS = {
 const hourGoal = (m, k) => { const o = doS5(clean({ S5: m }).rows.S5, LAST ? LAST.R.T0 : {})[0]; return o && o.more === k ? P.SMALL.hour_first + P.SMALL.hour_more : P.SMALL.hour_first; };
 /* the wheel test: whole rounds. A pull whose partner was spoiled is lost with it, so one more of its kind is needed */
 const wheelRounds = m => { const bad = new Set(m.filter(r => r.left_out === "yes").map(r => +r.round)), by = {}; m.filter(r => r.left_out !== "yes").forEach(r => { (by[+r.round] = by[+r.round] || {})[r.wheels] = 1; }); return { bad, by, lost: k => Object.keys(by).filter(r => bad.has(+r) && by[r][k]).length }; };
+const ribGoal = (m, k) => P.SMALL.rib_n + wheelRounds(m).lost(k);
 const wheelGoal = (m, k) => { const o = doS7(clean({ S7: m }).rows.S7)[0]; return (o && (o.verdict === "more" || o.rounds > P.SMALL.wheel_n && o.ratio.length && o.middle >= P.SMALL.wheel_low && o.middle <= P.SMALL.wheel_more && o.wins < P.SMALL.wheel_clear) ? 2 : 1) * P.SMALL.wheel_n + wheelRounds(m).lost(k); };
+const FIRST_RIBS = [0, 1, 0, 1, 0];                                       /* the sheet: smooth, ribs, ribs, smooth, smooth, ribs ... */
 const FIRST_TURN = [1, 1, 1, 0, 0, 1, 0, 0];                            /* drawn once, on the sheet: rounds that begin with turning wheels */
 const PULLS = ["../docs/next_version/anchor_tests/results/ENTER_PULLS.html", "https://claude.ai/artifact/2FV5dfQTLadQbFGZfgpnL3"];      /* the other page: beside this one in the folder, or on the phone */
 const SOON = [["Garden pull test", "Thick stick, long screw, middle stick: not on this page. They have their own page, it is called Garden pull test. First morning rounds 1 to 6, second morning 7 to 12, 90 minutes each. The days stand in your calendar.", PULLS], ["Test cart in the sand", "Type it into the page Garden pull test, under sand test. Not here, so that no number stands twice.", PULLS], ["These stay on paper", "How hard is the ground (the thin rod), pulling the drill where it stands, and the five pulls of the big scoop when they are not part of a sand morning. Take a photo of the sheet."]];      /* tests whose sheet is not fixed yet: [name, one line]. They show on the first page, and nothing can be typed in */
-const HOME = [["Small tests", ["S2", "S5", "S3", "S1", "S7", "S6", "S4"]], ["With things from the house", ["T9", "T7", "T0", "T8"]], ["With the dart", ["T1", "T2", "T3"]], ["With the launcher", ["T6", "T4", "T5"]]];
+const HOME = [["Small tests", ["S2", "S5", "S3", "S1", "S9", "S7", "S6", "S8", "S4"]], ["With things from the house", ["T9", "T7", "T0", "T8"]], ["With the dart", ["T1", "T2", "T3"]], ["With the launcher", ["T6", "T4", "T5"]]];
 /* when something goes wrong: one short rule each. The garden sheet and the help page use the same words */
 const TROUBLE = {
   slipped: "**The cord slips off:** press \"This try is spoiled\", reason \"slipped\". One more in its place. Both stay in the list.",
@@ -298,8 +323,8 @@ const TROUBLE = {
   rain: "**Rain in the middle of a round:** press \"This try is spoiled\", reason \"stopped, rain\". Another day the whole round again, as another soil: wet ground has its own number. Nothing is deleted.",
   spot: "**The screw turns on the spot:** that is a result, it counts. Choose \"it only dug a hole\", pull it there all the same. Photo of the depth, the thread and the hole."
 };
-const TROUBLE_AT = { S1: ["slipped", "numbers"], S2: ["numbers", "rain"], S3: ["slipped", "numbers", "rain", "spot"], S4: ["slipped", "numbers", "rain"], S5: ["numbers", "rain", "spot"], S7: ["slipped", "numbers"], T1: ["numbers", "rain"], T2: ["slipped", "numbers", "rain"], T9: ["slipped", "numbers", "rain"] };
+const TROUBLE_AT = { S1: ["slipped", "numbers"], S2: ["numbers", "rain"], S3: ["slipped", "numbers", "rain", "spot"], S4: ["slipped", "numbers", "rain"], S5: ["numbers", "rain", "spot"], S7: ["slipped", "numbers"], S8: ["numbers", "rain"], S9: ["numbers"], T1: ["numbers", "rain"], T2: ["slipped", "numbers", "rain"], T9: ["slipped", "numbers", "rain"] };
 /* what the answers are called, for "with and without the spoiled tries" */
-const END_WORDS = { go: "go on", cannot: "this rover cannot set it", hole: "hole first", nohole: "hole first is not worth it", drop: "drop the small screw", wheel: "wheel test first", mixed: "no rule", dead: "dead", again: "ten more", low: "turning does not help", helps: "turning helps", two: "turning helps a lot", more: "not shown, 8 more", over: "over 650 g", digs: "digs in", weak: "digs too little", slides: "slides", held: "held", yes: "door YES", no: "door NO", hand: "the hand did it, no door", check: "does not fit together", "half A": "door HALF, road A", "half B": "door HALF, road B", "half open": "door HALF", slide: "passed", slide_long: "passed with the long point", long: "short point not passed", stop: "both points failed", works: "it works", fails: "it does not work", open: "open", cure: "the hand pushes the cart",
+const END_WORDS = { sign: "a good sign", wrong: "not farther", easy: "too easy", strong: "a strong yes", lies: "yes, laid down by hand", weak: "a weak yes", go: "go on", cannot: "this rover cannot set it", hole: "hole first", nohole: "hole first is not worth it", drop: "drop the small screw", wheel: "wheel test first", mixed: "no rule", dead: "dead", again: "ten more", low: "turning does not help", helps: "turning helps", two: "turning helps a lot", more: "not shown, 8 more", over: "over 650 g", digs: "digs in", weak: "digs too little", slides: "slides", held: "held", yes: "door YES", no: "door NO", hand: "the hand did it, no door", check: "does not fit together", "half A": "door HALF, road A", "half B": "door HALF, road B", "half open": "door HALF", slide: "passed", slide_long: "passed with the long point", long: "short point not passed", stop: "both points failed", works: "it works", fails: "it does not work", open: "open", cure: "the hand pushes the cart",
   in: "the sum fits", out: "the sum is wrong", unclear: "not clear", limit: "held to the limit", dart: "the dart holds more", other: "the other one holds more", none: "no clear difference", few: "too few" };
 const SPOILS = ["Slipped: the cord came off", "Stopped, rain", "The scale froze or slipped", "Somebody touched it", "I typed the wrong try in"];

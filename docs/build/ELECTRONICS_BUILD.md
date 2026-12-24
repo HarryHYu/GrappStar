@@ -8,8 +8,8 @@ Step-by-step wiring, soldering, flashing, first power-on and bench tests for the
 3. **The rover side** (section 6): the Jetson Orin Nano, its power, the RC832 video receiver and USB capture for the
    dart camera, and the network links to the base and the dart.
 
-**Dart: which body do you have?** Look at its round tail cover from behind, belly down. **No slot** beside the narrow white socket: the plastic test body. It gets the
-two small motors only and **never a battery cell**. **A slot:** the new body (round 11). Picture and the way from there: section 4.0.
+**Dart: which body do you have?** Only the **strong black body** (printed from `round11_strong_black_parts_PPA-CF`) ever gets battery cells. Every other body is the plastic test body: it gets the
+two small motors only and **never a battery cell**. The slot in the tail cover is no proof: the small plate has a cover with a slot for the plastic body too. Section 4.0.
 
 Electronics only. The printed parts have their own guides (`base/stages/` for the base, the run sheet in `kedge/pack_v38` for the dart).
 Where a step depends on a printed part, it names the page.
@@ -187,15 +187,17 @@ round. "Seen from the LEFT" means the nose points to your right. Every document 
 
 ### 4.0 First question: which body do you have?
 
-Hold the round cover of the tail in front of you, belly down. Look to the right of the narrow white socket's opening.
+**First the plastic, then the slot.** Which file was the big body printed from? Only `round11_strong_black_parts_PPA-CF` (rough, black, PPA-CF) makes the body that may get cells. Then hold the round cover of the tail in front of you, belly down, and look to the right of the narrow white socket's opening.
+
+**A slot alone proves nothing:** the new cover from the small plate has it, and it fits on the plastic body. The file 3_dart_test_build_PLA has it too.
 
 ![Which body do you have](electronics/which_body.png)
 
 | You see | Your body | What you do now |
 |---|---|---|
-| **no slot** on the right | **PLASTIC TEST BODY** (the big plate you have printed) | only the motors: section **4.0 A**. **Never a battery cell in this body:** a hard landing opens its battery contact, and its cells do not go in from above without force |
-| **a slot** beside the narrow socket | **NEW BODY (round 11)** | everything: steps D1 to D17 in 4.6. Where you read "**NEW BODY**", do the step N in section **4.12** as well |
-| no tail cover yet, or not sure | stop | ask. Do not solder anything into a body before you know |
+| any plastic but the strong black one (PLA), **with or without a slot** | **PLASTIC TEST BODY** (the big plate you have printed) | only the motors: section **4.0 A**. **Never a battery cell in this body:** a hard landing opens its battery contact, and its cells do not go in from above without force |
+| the **strong black body** and **a slot** beside the narrow socket | **NEW BODY (round 11)** | everything: steps D1 to D17 in 4.6. Where you read "**NEW BODY**", do the step N in section **4.12** as well |
+| strong black but no slot, no tail cover yet, or not sure | stop | ask. Do not solder anything into a body before you know |
 
 **One thing, three names:** ON plug, loop plug, shorting plug. It is always the small white plug with 2 holes and a wire loop. It switches the dart on.
 

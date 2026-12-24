@@ -271,9 +271,9 @@
    "file": "11a_winch_turning_parts.3mf",
    "folder": "wait/only_when_the_four_bearing_pieces_fit",
    "source": "base/print_sets/ready/1_launcher_by_hand_PLA_1a_winch_turning_parts.3mf",
-   "source_sha256": "b6b6bf2d20974ad4081e7f6133df1c8c445ea29d3eb4db2d5fc4449a1990eef9",
-   "minutes": 262,
-   "grams": 147.6,
+   "source_sha256": "85db0d0108ac5f7bb7cb0b0dd987b3501b225abc6e27259500b61a0b11c7112d",
+   "minutes": 263,
+   "grams": 146.5,
    "parts": 6,
    "plastic": "PLA",
    "settings": {
@@ -287,7 +287,7 @@
     "enable_support": "0",
     "curr_bed_type": "Textured PEI Plate"
    },
-   "sha256": "b6b6bf2d20974ad4081e7f6133df1c8c445ea29d3eb4db2d5fc4449a1990eef9"
+   "sha256": "85db0d0108ac5f7bb7cb0b0dd987b3501b225abc6e27259500b61a0b11c7112d"
   },
   {
    "nr": 13,
@@ -295,9 +295,9 @@
    "file": "11b_winch_frame_and_crank.3mf",
    "folder": "wait/only_when_the_four_bearing_pieces_fit",
    "source": "base/print_sets/ready/1_launcher_by_hand_PLA_1b_winch_frame_and_crank.3mf",
-   "source_sha256": "0bf245dd1825c3543c7772de5ee527be41fd8030412cc58a5df3a52322e8dfd4",
-   "minutes": 397,
-   "grams": 218.0,
+   "source_sha256": "c6e64c4cb9136abac437cadb3ee664468c1c04cef427b44e7d98c6d4fb36969a",
+   "minutes": 402,
+   "grams": 219.0,
    "parts": 3,
    "plastic": "PLA",
    "settings": {
@@ -311,7 +311,7 @@
     "enable_support": "0",
     "curr_bed_type": "Textured PEI Plate"
    },
-   "sha256": "0bf245dd1825c3543c7772de5ee527be41fd8030412cc58a5df3a52322e8dfd4"
+   "sha256": "c6e64c4cb9136abac437cadb3ee664468c1c04cef427b44e7d98c6d4fb36969a"
   },
   {
    "nr": 14,

@@ -56,7 +56,7 @@ P = dict(
     HORN_RAY=233.0, HORN_R=18.5, HORN_Y1=18.8, HORN_XA=8.0, FLUG_R=9.6, FLUG_A=(118.0, 150.0),
     # drill motor  M: gearbox 11.95, 24.27 face to back, shaft 2.84 x 56.03
     MOTOR_W=12.0, MOTOR_H=10.0, MOTOR_L=24.27, DSHAFT_L=56.03, DSHAFT_D=2.84,
-    SLEEVE_BORE=16.3, SLEEVE_WALL=1.2, MOTOR_GB_L=9.0,
+    SLEEVE_BORE=16.3, SLEEVE_WALL=1.8, MOTOR_GB_L=9.0,
     FLIGHT_D=13.0, D_LONGER=4.0, D_PITCH=12.0, D_CORE0=9.6, D_CORE1=6.0, D_TAPER=14.0, D_TAPER_F=14.0, D_TIP_R=0.3, D_TIP_FLIGHT_H=1.2, D_FLIGHT_GAP=1.2,   # 20 Dec 2026 (the builder): SHARP point (Ø0.6); the full thread now runs down to where the point starts (D_TAPER_F 22 -> 14) and on down the point to 1.2 from the tip, 1.2 high there: getting the tip into the dirt is the hard part, once the first turn bites the screw pulls the pod in (replaces the v36 blunt dome r 2.6)
     D_LOAD_DEG=45.0, D_LEAD_DEG=30.0, D_LAND=0.6, D_SPINE_BORE=3.1, D_SPINE_WALL=0.8, D_NECK=9.0,   # v37 round 3: spine bore Ø3.1, a clearance bore (v37 Ø2.6 self-tapped the shaft's thread)
     NUT_AF=5.5, NUT_T=2.4, NUT_N=1, NUT_FLOAT=1.2, JAM_BORE=5.0, DTERM=1.2, POST_GAP=0.15, TAB_ROOM=0.9,   # v37 round 3: ONE M3 nut on the shaft drives a hex pocket with 1.2 of float each way, a brass insert screwed on behind it jams it (no buying: the builder has 2 nuts); round 4 (review N4): the motor 0.15 off its post (0.4 let it rattle about 1 mm with the hub's roof)
@@ -106,6 +106,9 @@ P.update(json.loads(os.environ.get("KOV", "{}")))
 P["KICK_DEG"] = P["LEG_DEG"]
 R, RB, W = P["R_OUT"], P["R_BAY"], P["WALL"]
 HUB_D = P["SLEEVE_BORE"] + 2 * P["SLEEVE_WALL"]
+HUB_FRAME = 18.7                                           # the drill's thick end that the FRAME makes room for (as printed in plastic): the case does not change with the thicker sleeve
+POD_OFF = P["POD_OFF"] = round((HUB_D - HUB_FRAME) / 2, 3)   # 24 Dec 2026, stronger socket (round11/socket): the drill's axis sits this much further OUT and UP on its arm, so the thicker sleeve stays as far from the rail and from the launcher as the thin one
+TONGUE = dict(reach=34.6, gap=0.2, half=5.07, ease=0.1, ease_from=27.0, h=5.0); P["TONGUE"] = TONGUE   # two tongues of the arm's neck run on beside the gearbox's flat sides, in the plane of the pull
 GROUND = -R
 assert FIT["cover_over"] <= 0.15 and FIT["deck1_side"] <= 0.25, "see the FIT table"
 L = P["L_HULL"]
@@ -555,8 +558,9 @@ LW_XC = sum(LW_XB) / 2
 LW_XH = (LW_XC - (LW_D + 0.45) / 2, LW_XC + (LW_D + 0.45) / 2)   # hub groove (0.125 wider each side: the hub's axial play)
 P.update(LOCK_WIRE=dict(d=LW_D, r_centre=round(LW_RC, 3), x=round(LW_XC, 3), bushing_groove=[round(LW_RB, 3), *[round(v, 3) for v in LW_XB]],
                         hub_groove=[round(LW_RH, 3), *[round(v, 3) for v in LW_XH]], hub_behind=round(LW_XH[0] - S0, 3)))
-XE0 = XS + 1.0
-XR = XE0 + P["D_NECK"]
+XE0 = XS + 5.6                                              # the full outside runs on over the roof cone (was XS + 1): the wall there carries the bending
+XR = XE0 + 5.0
+X_CONE, R_CONE = XS + 0.83, 2.5                             # where the 45 deg roof would meet the bore, and the radius that rounds that corner
 SPINE_END = SHAFT_END + 0.5
 _rc1, _rs = P["D_CORE1"] / 2, P["D_SPINE_BORE"] / 2 + P["D_SPINE_WALL"]
 XT0 = SPINE_END - (_rc1 - _rs) / (_rc1 - 0.3) * P["D_TAPER"] + P["D_LONGER"]       # taper start: the spine keeps its 0.8 wall at SPINE_END (round 3: the Ø3.1 bore puts the point 1.3 further out)
@@ -577,8 +581,8 @@ CPL_OUT = CAP_Y0 + 1.6                                     # coupler outer end (
 # mirrored). It stays 3.4+ from the coupler's D bore (v37's path broke into the bore over 4.5 mm and took 1 mm of its flat) and 1.2+
 # from the lock wire's groove and the bushing's outside (the hub runs over the bushing from x 8.7)
 ARM_LEAD_D = 2.8
-ARM_LEAD_IN, ARM_LEAD_OUT = (10.6, -3.5, 2.5), (6.2, -5.0, 7.1)
-ARM_LEAD_K = (8.0, -3.76, 3.30)   # round 3 (walls): the hole bends here, inside the thrust shoulder: straight, it came within 0.4..0.7 of the
+ARM_LEAD_IN, ARM_LEAD_OUT = (10.6, -3.5 + POD_OFF, 2.5 + POD_OFF), (6.2, -5.0 + POD_OFF, 7.1 + POD_OFF)
+ARM_LEAD_K = (8.0, -3.76 + POD_OFF, 3.30 + POD_OFF)   # round 3 (walls): the hole bends here, inside the thrust shoulder: straight, it came within 0.4..0.7 of the
                                   # bushing's outside at x 8.7..9.3 (where the hub runs); now 1.7 (it climbs inside the shoulder, r 9.35)
 
 def horn_profile_2d(with_horn=True):
@@ -617,13 +621,17 @@ def build_arm(side):
     hornp = horn_profile_2d(True) & sbox(-30, -30, ASH_X1, 30)
     hn = poly_prism(full, yh1 - 0.01, y1) + poly_prism(hornp, y0, yh1)
     hn = yfillet(hn, (y0, y1), 0.8, "arm faces")
+    out_ = Pos(0, POD_OFF, POD_OFF)                          # the drill's axis on the arm
+    flats = lambda x0_, x1_, g_: bx(x0_, x1_, -10, 10, -P["MOTOR_H"] / 2 - g_, P["MOTOR_H"] / 2 + g_)     # 24 Dec 2026: the motor sits a quarter turn further, its flat sides up and down (in the plane of the pull)
     shoulder = cylx(CORE_D, ASH_X1 - ASH_X0, ASH_X0)
-    under = Solid.make_cone(BUSH_D / 2, CORE_D / 2, (CORE_D - BUSH_D) / 2, Plane.YZ.offset(ASH_X0 - (CORE_D - BUSH_D) / 2))
+    under = Solid.make_cone(BUSH_D / 2, CORE_D / 2, 1.4, Plane.YZ.offset(ASH_X0 - 1.4))          # starts where the thin sleeve's did: the hinge cap ends 0.2 before it
     bush = cylx(BUSH_D, BUSH_X1 - ASH_X1 + 0.01, ASH_X1 - 0.01)
-    keel = bx(ASH_X1 - 0.2, BUSH_X1, -0.9, 0.9, -BUSH_D / 2 - 0.5, -BUSH_D / 2 + 1.2) & cylx(BUSH_D + 0.6, 40, ASH_X1 - 1)   # print keel (45 deg underside)
-    arm = hn + under + shoulder + bush
-    can_hole = cylx(P["MOTOR_W"] + 2 * FIT["drill_can"], BUSH_X1 - BW1 + 1, BW1) & bx(BW1 - 1, BUSH_X1 + 2, -P["MOTOR_H"] / 2 - FIT["drill_can"], P["MOTOR_H"] / 2 + FIT["drill_can"], -10, 10)
-    cuts = [D_bore_head(P["CPL_D"] + FIT["key"], y0 - 1, y1 + 1), can_hole]
+    tg_ = cylx(BUSH_D, TONGUE["ease_from"] - BUSH_X1 + 1.0, BUSH_X1 - 1.0) + Solid.make_cone(BUSH_D / 2, BUSH_D / 2 - TONGUE["ease"], TONGUE["reach"] - 0.6 - TONGUE["ease_from"], Plane.YZ.offset(TONGUE["ease_from"])) \
+        + Solid.make_cone(BUSH_D / 2 - TONGUE["ease"], BUSH_D / 2 - TONGUE["ease"] - 0.35, 0.6, Plane.YZ.offset(TONGUE["reach"] - 0.6))
+    tg_ = (tg_ & bx(BUSH_X1 - 1.0, 40, -TONGUE["half"], TONGUE["half"], -10, 10)) - flats(BUSH_X1 - 2.0, 40, TONGUE["gap"])
+    can_hole = cylx(P["MOTOR_W"] + 2 * FIT["drill_can"], BUSH_X1 - BW1 + 1, BW1) & flats(BW1 - 1, BUSH_X1 + 2, FIT["drill_can"])
+    arm = hn + out_ * (under + shoulder + bush - can_hole) + out_ * tg_
+    cuts = [D_bore_head(P["CPL_D"] + FIT["key"], y0 - 1, y1 + 1), out_ * can_hole]
     for c in cuts:
         arm = arm - c
     a_, k_, b_ = Vector(*ARM_LEAD_IN), Vector(*ARM_LEAD_K), Vector(*ARM_LEAD_OUT)            # v37 round 3: the motor lead hole (see ARM_LEAD_IN),
@@ -635,13 +643,10 @@ def build_arm(side):
     # round 6: the motor's back is not flat: a Ø4 x 1.0 bump stands in its middle (v37's Ø2 post would have pressed on it and pushed the
     # motor 1 mm forward). Now the bump itself is the stop: it lands on a Ø4.8 pad POST_GAP behind it, and the end wall round the pad is
     # TAB_ROOM deeper: 2.1 of room for the two solder tabs (at z +-3.65, trimmed and folded flat) and their leads
-    tr = cylx(P["MOTOR_W"] + 2 * FIT["drill_can"], P["TAB_ROOM"] + 0.02, BW1 - P["TAB_ROOM"]) & bx(BW1 - 3, BW1 + 2, -P["MOTOR_H"] / 2 - FIT["drill_can"], P["MOTOR_H"] / 2 + FIT["drill_can"], -10, 10)
-    rw_ = math.sqrt((P["MOTOR_W"] / 2 + FIT["drill_can"]) ** 2 - (P["MOTOR_H"] / 2 + FIT["drill_can"]) ** 2); ry_ = P["MOTOR_H"] / 2 + FIT["drill_can"]
-    arm = arm - prism_yz([(ry_ - 0.05, -rw_), (ry_, -rw_), (ry_ + 1.1, -rw_ + 1.1), (ry_ + 1.1, rw_ - 1.1), (ry_, rw_), (ry_ - 0.05, rw_)], LW_XB[1] + 1.5, BUSH_X1 + 1.0)   # the tube's
-    # ceiling as printed (a flat 6.8 wide, full of support) is raised 1.1 in the middle with 45 deg sides: what is left of the support there does not touch the motor
+    tr = cylx(P["MOTOR_W"] + 2 * FIT["drill_can"], P["TAB_ROOM"] + 0.02, BW1 - P["TAB_ROOM"]) & flats(BW1 - 3, BW1 + 2, FIT["drill_can"])      # (the flat ceiling that round 6 raised is gone: with the motor turned the ceiling as printed is an arch)
     pad_x = MB - P["N20_BUMP"][1] - P["POST_GAP"]
-    arm = arm - tr + cylx(4.8, pad_x - (BW1 - P["TAB_ROOM"]) + 0.01, BW1 - P["TAB_ROOM"] - 0.01)
-    arm = arm - (cylx(BUSH_D + 2.0, LW_XB[1] - LW_XB[0], LW_XB[0]) - cylx(2 * LW_RB, LW_XB[1] - LW_XB[0] + 2, LW_XB[0] - 1))   # lock wire groove
+    arm = arm - out_ * tr + out_ * cylx(4.8, pad_x - (BW1 - P["TAB_ROOM"]) + 0.01, BW1 - P["TAB_ROOM"] - 0.01)
+    arm = arm - out_ * (cylx(BUSH_D + 2.0, LW_XB[1] - LW_XB[0], LW_XB[0]) - cylx(2 * LW_RB, LW_XB[1] - LW_XB[0] + 2, LW_XB[0] - 1))   # lock wire groove
     if side < 0:
         arm = arm.mirror(Plane.XZ)
     return arm
@@ -916,7 +921,7 @@ def arm_carve(sg):
     out = []
     d_end = float(np.arange(0.0, P["DEPLOY_DEG"] + 0.01, 0.5)[-1])
     for horn, ya, yb in ((True, WY - 0.15, P["HORN_Y1"] + 0.2), (False, P["HORN_Y1"] + 0.19, CAP_Y0 + 0.5)):   # round 3 (final): the horn band
-        prof = horn_profile_2d(horn) | sbox(S0, -HUB_D / 2, S0 + 8.0, HUB_D / 2) | sbox(ASH_X0 - 1.2, -CORE_D / 2, ASH_X1, CORE_D / 2)   # 0.1 past the lower
+        prof = horn_profile_2d(horn) | sbox(S0, -HUB_FRAME / 2, S0 + 8.0, HUB_FRAME / 2) | sbox(ASH_X0 - 1.2, -HUB_FRAME / 2, ASH_X1, HUB_FRAME / 2)   # 0.1 past the lower
         sw = polar_sweep(prof, d_end, HH / 2 + 0.02)                                                                     # ends 0.2 past the horn (a 1.4 skin
         # stays outside it); at the front block's aft end (x >= 42.0) it cuts on through the skin: there the skin's aft edge round left a
         # 0.6 fin beside the horn's path (v37 round 3 first ran the whole band to +0.9: that left the skin 0.7 thick at x 39.8 to 42.6)
@@ -1929,7 +1934,7 @@ def taper_auger(lefthand):
     z0 = XE0 + (XR - XE0) * math.acos(2 * (rf - 0.5 - rc0) / (hr - rc0) - 1) / math.pi + P["D_LAND"]
     fl = buttress_flight(z0, zf1, P["D_PITCH"], r_body, r_out, P["D_LOAD_DEG"], P["D_LEAD_DEG"], P["D_LAND"], lefthand=lefthand)
     cav = revolve([(0.0, S0 - 1.0), (R_BORE + 0.35, S0 - 1.0), (R_BORE + 0.35, S0), (R_BORE, S0 + 0.7), (R_BORE, LW_XH[0]), (LW_RH, LW_XH[0]), (LW_RH, LW_XH[1]), (R_BORE, LW_XH[1] + LW_RH - R_BORE),   # (lock wire groove; its ceiling as printed is a 45 deg cone now: no support in it. The wire pulls on its other side)
-                   (R_BORE, X_ROOF0 - R_BORE + R_FLAT), (P["D_SPINE_BORE"] / 2, X_ROOF0 + R_FLAT - P["D_SPINE_BORE"] / 2),   # the roof over the gearbox: one 45 deg cone from the bore on (the flat ring asked for a tree of support 27 deep in the hub)
+                   *[(R_BORE - R_CONE * (1 - math.cos(a_)), X_CONE - R_CONE * math.tan(math.pi / 8) + R_CONE * math.sin(a_)) for a_ in np.linspace(0, math.pi / 4, 10)], (P["D_SPINE_BORE"] / 2, X_CONE + R_BORE - P["D_SPINE_BORE"] / 2),   # the roof over the gearbox: one 45 deg cone from the bore on (the flat ring asked for a tree of support 27 deep in the hub)
                    (P["D_SPINE_BORE"] / 2, SPINE_END), (0.0, SPINE_END + P["D_SPINE_BORE"] / 2)], 72)
     xna = X_NA if lefthand else X_NA_R                       # round 4: the right-hand auger's hex is RH_SHIFT longer (its insert sits behind the nut)
     hexp = m3.CrossSection.circle(HEX_R, 6).extrude(xna[1] - xna[0] + 0.5).translate([0, 0, xna[0] - 0.5])
@@ -2015,29 +2020,29 @@ def poly_tube(pts, r, sections=12):
 
 def drill(prefix, side, color):
     arm = safe_sub(build_arm(side), MK.arm(side), "11 on the arm")
-    pos = (DX, side * Y_C, DZ)
+    pos = (DX, side * Y_C, DZ); on_ = (0.0, side * POD_OFF, POD_OFF)
     add(prefix, arm, "legs", color, pos=pos, axis="y", deg=(0, P["DEPLOY_DEG"]), sgn=1, joint="deploy", material="PPA-CF", print_dir="y",
         explode=(0, side * 44, 0),
         orient="on the head's inner (horn side) face, flat on the bed (v37: v36 stood it on the round shoulder, 2 mm2 of bed contact, the head on supports): layers in the swing plane, so the horn, head and neck loads are in the layers; small tree supports under the bushing's underside only",
         note="Drill arm (PPA-CF): round head on the Ø9 D coupler between the rail journal and the cap (no glue: the cap retains it, the D flat keys it), keel HORN on the inner %.1f mm (its leading face is the deploy stop face, radial, %.0f mm long; bears on the lobe about 11 to 18.5 from the pivot), fold lug (fold stop), thrust shoulder, bushing that holds the drill gearmotor by its can; the motor leads leave by a Ø2.8 hole from behind the can to the shoulder's top (round 3)" % (P["HORN_Y1"] - POD_FACE, P["HORN_R"]))
     want_right = side < 0
     au = taper_auger(lefthand=not want_right)
-    add(prefix + "_auger", au, "legs", "#b23a48", parent=prefix, material="PPA-CF", print_dir="x", explode=(0, 0, 0),
+    add(prefix + "_auger", au, "legs", "#b23a48", pos=on_, parent=prefix, material="PPA-CF", print_dir="x", explode=(0, 0, 0),
         orient="standing on its base (point up), brim 5 mm",
         note="Tapered drill auger, %s-hand (v35 flights), SHARP point (Ø%.1f) with the thread running down the point to %.1f mm from the tip (the builder 20 Dec 2026: getting the tip into the dirt is the hard part; once the first turn bites, the screw pulls the pod in). Round 3: driven by one M3 nut (locked by a brass insert as a jam nut) in a hex pocket with %.1f of float each way, the shaft in a Ø%.1f clearance bore; lock wire hole mirrored per hand" % ("right" if want_right else "left", 2 * P["D_TIP_R"], P["D_FLIGHT_GAP"], P["NUT_FLOAT"], P["D_SPINE_BORE"]))
-    can = cylx(P["MOTOR_W"], GB0 - MB, MB) & bx(MB - 1, GB0 + 1, -P["MOTOR_H"] / 2, P["MOTOR_H"] / 2, -10, 10)
-    gbx = bx(GB0, XS, -P["MOTOR_H"] / 2, P["MOTOR_H"] / 2, -P["MOTOR_W"] / 2, P["MOTOR_W"] / 2)
-    add(prefix + "_motor", can + gbx, "electronics", "#6c757d", parent=prefix, printable=False, note="Drill gearmotor 12 x 10, gearbox 11.95, 24.27 face to back (measured)")
-    add(prefix + "_shaft", cylx(P["DSHAFT_D"], P["DSHAFT_L"], XS), "electronics", "#d0d4d8", parent=prefix, printable=False, note="M3 threaded motor shaft Ø2.84 x 56.03: the auger's steel spine")
+    can = cylx(P["MOTOR_W"], GB0 - MB, MB) & bx(MB - 1, GB0 + 1, -10, 10, -P["MOTOR_H"] / 2, P["MOTOR_H"] / 2)
+    gbx = bx(GB0, XS, -P["MOTOR_W"] / 2, P["MOTOR_W"] / 2, -P["MOTOR_H"] / 2, P["MOTOR_H"] / 2)
+    add(prefix + "_motor", can + gbx, "electronics", "#6c757d", pos=on_, parent=prefix, printable=False, note="Drill gearmotor 12 x 10, gearbox 11.95, 24.27 face to back (measured)")
+    add(prefix + "_shaft", cylx(P["DSHAFT_D"], P["DSHAFT_L"], XS), "electronics", "#d0d4d8", pos=on_, parent=prefix, printable=False, note="M3 threaded motor shaft Ø2.84 x 56.03: the auger's steel spine")
     nut = trimesh.creation.cylinder(radius=P["NUT_AF"] / math.sqrt(3), height=P["NUT_T"], sections=6); nut.apply_transform(RM(math.pi / 2, [0, 1, 0]))
     xn_ = X_NUT_R if want_right else X_NUT
     nut.apply_transform(TM([sum(xn_) / 2, 0, 0]))                                         # round 3: one nut, centred in the hex
     xj_ = X_JAM_GB if want_right else X_JAM_TIP                                           # and the brass insert jammed against it (side per hand)
     jam = tcylx(JAM_D, JAM_L - 0.02, xj_[0] + 0.01)
     nut = tD(tU([nut, jam]), [tcylx(2.9, 16, min(xj_[0], xn_[0]) - 1)])
-    add(prefix + "_nut", nut, "electronics", "#777", parent=prefix, printable=False, mass_g=0.5,
+    add(prefix + "_nut", nut, "electronics", "#777", pos=on_, parent=prefix, printable=False, mass_g=0.5,
         note="One M3 nut on the motor's threaded shaft (round 3), %.1f from the gearbox face (the nut gauge, %s side), with an M3 x 4 x 5 brass insert tightened against it as a jam nut (not heat-set; the coupon's insert wrench on its knurl, a 5.5 spanner on the nut), on its %s side so drilling in pushes the nut into it. The nut drives the auger's hex pocket with %.1f of float each way; the insert floats free and only locks the nut (no thrust through the gearbox)" % (NUT_SET_R if want_right else NUT_SET, "R" if want_right else "L", "gearbox" if want_right else "tip", P["NUT_FLOAT"]))
-    add(prefix + "_wire", lock_wire_mesh(right=want_right), "electronics", "#9aa0a6", parent=prefix, printable=False, mass_g=0.3,
+    add(prefix + "_wire", lock_wire_mesh(right=want_right), "electronics", "#9aa0a6", pos=on_, parent=prefix, printable=False, mass_g=0.3,
         note="Lock wire (v37 round 2, round 3 per hand): Ø%.1f steel (a standard paperclip, 0.9 to 1.0; jumbo clips 1.2+ do not fit), pre-curved on a Ø15 rod, tip rounded, pushed in through the one hole near the auger's base, about 300 deg round the channel AGAINST the drilling rotation (the drag pushes it in), its tail bent 30 deg into the tail slot (under the hub's outside). It keeps the auger on the arm when the screw pulls (more than 100 N), the auger still turns freely. Out: lift the tail, pull it with pliers" % LW_D)
     # round 3 (review B2): the motor leads as fitted (two Ø1.1 silicone leads): inside the arm (hole -> terminals), the free span from the
     # rail slot to the arm's hole (drawn as laid with the pod folded; check37 checks the span taut over the swing), and (frame side) the
@@ -2055,7 +2060,7 @@ def drill(prefix, side, color):
     t_a = np.array([0.0, sy * 0.309, 0.951])                                                # leaving the grip: up and out (72 deg; round 6: closer to the rail, the folded hub is 1.5 higher)
     for k_ in (-1, 1):
         ex_ = b_ + 1.2 * d_ + 0.6 * k_ * e_
-        loc = [ex_, b_ + 0.6 * k_ * e_, kk_ + 0.6 * k_ * e_, a_ + 0.6 * k_ * e_, np.array([10.6, -3.5 + 0.7 * k_, 1.2])]
+        loc = [ex_, b_ + 0.6 * k_ * e_, kk_ + 0.6 * k_ * e_, a_ + 0.6 * k_ * e_, np.array([10.6, -3.5 + POD_OFF + 0.7 * k_, 1.2 + POD_OFF])]
         arm_pts.append([np.array([p[0], sy * p[1], p[2]]) for p in loc])
         zl = zk + 0.6 * k_                                                                  # the two leads one above the other in the slot
         a_w = np.array([xk, sy * (WY + 0.1), zl])

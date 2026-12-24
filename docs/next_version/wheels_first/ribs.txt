@@ -1,0 +1,50 @@
+equation 4 against its own table (24, 29, 42): [23, 27, 42] 
+
+1. HOW MANY RIBS by equation 4, wheel sunk to a quarter of its radius
+  ribs 3 % of the diameter: slip 20 / 40 / 60 %: [57, 43, 29]
+  ribs 5 % of the diameter: slip 20 / 40 / 60 %: [35, 26, 18]
+  ribs 10 % of the diameter: slip 20 / 40 / 60 %: [18, 14, 9]
+
+2. HELP IN 100 CROSSINGS, dry sand, gentle (steeper). smooth -> ribs of 5 %. In brackets the lowest and highest of four fits
+  2 kg,  60 x 15 mm, load  6.18 | smooth  66 (66 to 96), steeper 64 | ribs  15 (15 to 76), steeper 24 | push -0.05 -> 0.12
+  2 kg,  60 x 30 mm, load  3.09 | smooth  50 (50 to 78), steeper 51 | ribs   6 (6 to 31), steeper 14 | push 0.00 -> 0.17
+  2 kg,  60 x 50 mm, load  1.85 | smooth  36 (32 to 53), steeper 39 | ribs   3 (2 to 8), steeper 8 | push 0.04 -> 0.21
+  2 kg,  80 x 15 mm, load  3.48 | smooth  51 (51 to 81), steeper 51 | ribs   7 (7 to 38), steeper 14 | push -0.01 -> 0.17
+  2 kg,  80 x 30 mm, load  1.74 | smooth  32 (28 to 47), steeper 35 | ribs   2 (1 to 7), steeper 7 | push 0.05 -> 0.22
+  2 kg,  80 x 50 mm, load  1.04 | smooth  20 (16 to 24), steeper 24 | ribs   1 (0 to 1), steeper 4 | push 0.09 -> 0.26
+  2 kg, 100 x 15 mm, load  2.22 | smooth  38 (35 to 60), steeper 39 | ribs   3 (3 to 14), steeper 8 | push 0.03 -> 0.20
+  2 kg, 100 x 30 mm, load  1.11 | smooth  21 (16 to 25), steeper 24 | ribs   1 (0 to 1), steeper 4 | push 0.08 -> 0.25
+  2 kg, 100 x 50 mm, load  0.67 | smooth  10 (8 to 10), steeper 14 | ribs   0 (0 to 0), steeper 2 | push 0.12 -> 0.29
+  2 kg, 120 x 15 mm, load  1.54 | smooth  27 (22 to 38), steeper 29 | ribs   1 (1 to 4), steeper 5 | push 0.05 -> 0.23
+  2 kg, 120 x 30 mm, load  0.77 | smooth  11 (10 to 13), steeper 15 | ribs   0 (0 to 0), steeper 2 | push 0.11 -> 0.28
+  2 kg, 120 x 50 mm, load  0.46 | smooth   4 (3 to 5), steeper 8 | ribs   0 (0 to 0), steeper 1 | push 0.15 -> 0.32
+  2 kg, 150 x 15 mm, load  0.99 | smooth  15 (12 to 18), steeper 18 | ribs   0 (0 to 1), steeper 2 | push 0.09 -> 0.26
+  2 kg, 150 x 30 mm, load  0.49 | smooth   4 (3 to 5), steeper 8 | ribs   0 (0 to 0), steeper 1 | push 0.14 -> 0.32
+  2 kg, 150 x 50 mm, load  0.30 | smooth   1 (0 to 2), steeper 3 | ribs   0 (0 to 0), steeper 0 | push 0.18 -> 0.36
+  3 kg,  60 x 15 mm, load  9.27 | smooth  74 (74 to 99), steeper 71 | ribs  22 (22 to 91), steeper 32 | push -0.09 -> 0.09
+  3 kg,  60 x 30 mm, load  4.63 | smooth  60 (60 to 91), steeper 60 | ribs  10 (10 to 58), steeper 19 | push -0.03 -> 0.14
+  3 kg,  60 x 50 mm, load  2.78 | smooth  47 (46 to 74), steeper 49 | ribs   5 (5 to 25), steeper 12 | push 0.01 -> 0.18
+  3 kg,  80 x 15 mm, load  5.21 | smooth  61 (61 to 92), steeper 59 | ribs  12 (12 to 65), steeper 20 | push -0.04 -> 0.13
+  3 kg,  80 x 30 mm, load  2.61 | smooth  43 (41 to 69), steeper 45 | ribs   5 (4 to 21), steeper 10 | push 0.01 -> 0.19
+  3 kg,  80 x 50 mm, load  1.56 | smooth  30 (25 to 41), steeper 33 | ribs   2 (1 to 5), steeper 6 | push 0.05 -> 0.23
+  3 kg, 100 x 15 mm, load  3.34 | smooth  48 (48 to 78), steeper 49 | ribs   6 (6 to 35), steeper 13 | push -0.01 -> 0.17
+  3 kg, 100 x 30 mm, load  1.67 | smooth  30 (26 to 43), steeper 32 | ribs   2 (1 to 6), steeper 6 | push 0.05 -> 0.22
+  3 kg, 100 x 50 mm, load  1.00 | smooth  18 (14 to 21), steeper 22 | ribs   0 (0 to 1), steeper 3 | push 0.09 -> 0.26
+  3 kg, 120 x 15 mm, load  2.32 | smooth  38 (34 to 60), steeper 38 | ribs   4 (3 to 15), steeper 8 | push 0.02 -> 0.20
+  3 kg, 120 x 30 mm, load  1.16 | smooth  20 (16 to 25), steeper 23 | ribs   1 (0 to 2), steeper 3 | push 0.08 -> 0.25
+  3 kg, 120 x 50 mm, load  0.70 | smooth  10 (8 to 10), steeper 13 | ribs   0 (0 to 0), steeper 2 | push 0.12 -> 0.29
+  3 kg, 150 x 15 mm, load  1.48 | smooth  24 (20 to 34), steeper 26 | ribs   1 (1 to 4), steeper 4 | push 0.06 -> 0.23
+  3 kg, 150 x 30 mm, load  0.74 | smooth  10 (8 to 10), steeper 13 | ribs   0 (0 to 0), steeper 2 | push 0.11 -> 0.29
+  3 kg, 150 x 50 mm, load  0.44 | smooth   4 (2 to 4), steeper 7 | ribs   0 (0 to 0), steeper 0 | push 0.15 -> 0.33
+
+3. THE TABLE TEST: 4 cm wheel, 170 g on it, taped smooth against its 0.8 mm ribs (2 %)
+  push / weight smooth, ribs: root, log [-0.031  0.077 -0.019  0.085]  without the narrow measured wheels [-0.166 -0.073 -0.064  0.028]
+  true difference (share of the weight), runs that scatter by 0.03: chance of 6 of 6 rounds, of 5 or more of 6
+   0.00 =  0.0 g     2 %    11 %
+   0.02 =  3.4 g    10 %    38 %
+   0.04 =  6.8 g    32 %    72 %
+   0.06 = 10.2 g    61 %    93 %
+   0.08 = 13.6 g    83 %    99 %
+   0.10 = 17.0 g    95 %   100 %
+
+4. THE TEST RING for the printed cart wheel, 95 x 14 mm: ribs 5.0 mm, 24 of them, 108.6 mm over the ribs, 13.5 g PLA full, gap between ribs 10.5 mm, watertight True

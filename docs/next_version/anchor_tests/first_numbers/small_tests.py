@@ -13,7 +13,7 @@ RULES = dict(
     cup_digs=(TABLE, "The shape works in loose dry grains."), cup_weak=(TABLE, "60 to 90 g: it works, but weaker than we think."), cup_slides=(TABLE, "Tape a small screw (0.6 g) to the line end and try 5 more"), cup_still=(TABLE, "Do not print it."), cup_dead=(TABLE, "It digs too little to be worth it. The idea is dead."),
     wheel_yes=(WHEEL, "Turning wheels really help."), wheel_no=(WHEEL, "Not shown. Either it helps little, or the pulls scatter too much."), wheel_two=(WHEEL, "First rule of every rescue."), wheel_low=(WHEEL, "Turning does not help much. We were wrong"), wheel_more=(WHEELMD, "do eight more rounds on another day"), wheel_over=(WHEEL, "Nothing drawn so far is enough."),
     drops_dead=(SCOOP, "5 or fewer: dead."), drops_ten=(SCOOP, "6 or 7: ten more drops, and 15 of all 20 must be a yes. Fewer: dead."), drops_eight=(SCOOP, "8 or more: passed."), drops_ok=(SCOOP, "Then, if it passes: middle_scoop_PLA.3mf"), pulls_dead=(SCOOP, "Under 4.3 kg on average: dead"),
-    sand_free=(SAND, "over 1 in all 5 rounds and 1.5 or more in the middle one"), sand_freeno=(SAND, "Over 1 in 2 rounds or fewer = it does not help, and we were wrong."), sand_scoop=(SAND, "yes = over 1 in all 5 and 1.5 or more in the middle one"), sand_turn=(SAND, "Between 2.1 and 2.9 it is too close to call."),
+    sand_free=(SAND, "over 1 in all 5 rounds and 1.5 or more in the middle one"), sand_freeno=(SAND, "Over 1 in 2 rounds or fewer = it does not help, and we were wrong."), sand_scoop=(SAND, "yes = over 1 in all 5 and 1.5 or more in the middle one"), sand_half=(SAND, "over 1 in all 5 and 1.5 or more in the middle one = the wheels must run faster than the line comes in."), sand_turn=(SAND, "Between 2.1 and 2.9 it is too close to call."),
     winch=(WINCH, "It works when it comes out (40 cm) in 4 of 5 tries and the anchor slipped less than 10 cm."))
 class Bad(Exception): pass
 def one(name, sentence, *rules, notes=()): return dict(test=name, sentence=sentence, rules=[f"{os.path.basename(RULES[r][0])}: \"{RULES[r][1]}\"" for r in rules], notes=list(notes))
@@ -23,9 +23,7 @@ def many(k, n, share=2 / 3): return n > 0 and k >= share * n - 1e-9
 # ------------------------------------------------------------------------------------------------ the drill by hand
 def bite(rows, T):
     """rows: ground, push_g, lean_deg, way (right, wrong or empty = not asked), mm10, mm20, mm40, going, part"""
-    good = [r for r in rows if r.get("way") != "wrong"]; wrong = [r for r in rows if r.get("way") == "wrong" and r["ground"] == "ordinary"]; o = T.do_s2([dict(r, left_out="", turned=r.get("way") or "right") for r in rows]); door = o["door"]; notes = []
-    in_at = lambda lean: any(q["part"] == "first" and q["ground"] == "ordinary" and q["push"] == 150 and q["lean"] == lean and q["turned"] == "right" and q["n"] >= 3 and many(q["yes"], q["n"]) for q in o["lines"])
-    if o["again"] != "fell" and (door == "hand" or door == "few" and in_at(45) and in_at(20) and not o["thread"]): door = "yes"                            # the test kit's program asks for the wrong way too: here each case gets its own sentence
+    good = [r for r in rows if r.get("way") != "wrong"]; wrong = [r for r in rows if r.get("way") == "wrong" and r["ground"] == "ordinary"]; o = T.do_s2([dict(r, left_out="", turned="right") for r in good] + [dict(part="first", ground="ordinary", push_g=150, lean_deg=45, mm40=0, left_out="", turned="wrong")] * 3); door = o["door"]; notes = []      # the door without the question of the wrong way, that one is asked below
     deep = lambda R: st.median(r["mm40"] for r in R) if len(R) >= 3 and all(r.get("mm40") is not None for r in R) else None
     a = deep([r for r in good if r["ground"] == "ordinary" and r["push_g"] == 150 and r["lean_deg"] == 45 and r.get("part") == "first"]); b = deep(wrong); name = "The drill by hand"
     if door == "yes":
@@ -137,6 +135,8 @@ def sand(fn, wheel_cm="printed"):
         o.append(one(name, s, *R, notes=notes))
     t = [p["kg"] for p in rows if p["piece"] == "cart turned"]
     if t: m = st.median(t); o.append(one("Sand day: wheels turned by a helper", f"Only {len(t)} of 5 pulls: no answer yet." if len(t) < 5 else f"Middle {m:.1f} kg, between 2.1 and 2.9: too close to call." if 2.1 <= m <= 2.9 else f"Middle {m:.1f} kg, under 2.5: the door to a machine for a 3 kg rover stays open." if m < 2.5 else f"Middle {m:.1f} kg, over 2.5: that door is closed.", "sand_turn", notes=["The helper's own push is added."]))
+    A, B = ({p["round"]: p for p in rows if p["piece"] == n} for n in ("cart half speed", "cart turned")); v = [max(A[r]["kg"] - W.HOLD, 0) / B[r]["kg"] for r in A if r in B and B[r]["end"] == "out" and B[r]["kg"] > 0]
+    if v: w = sum(x > 1 for x in v); m = st.median(v); o.append(one("Sand day: wheels turned too slowly", f"Only {len(v)} usable rounds of 5: no answer yet." if len(v) < 5 else "The wheels must run faster than the line comes in." if w == len(v) and m >= 1.5 else "It does not matter if the wheels run slower than the line comes in." if w <= 2 else "In between: a little better, not enough to rely on.", "sand_half", notes=[f"Half speed divided by turned, up to 4 cm, {W.HOLD} kg taken off for the hands: {', '.join(f'{x:.1f}' for x in v)}."]))
     if not rows: raise Bad("The sand table holds no pull that can be used.")
     if not o: o = [one("Sand day", "No round is complete yet: finish the five rounds before you read anything out of them.", "sand_free")]
     return o
@@ -200,7 +200,7 @@ def from_paper(text, T):
 def from_kit(R, rows, T, drill=()):
     """R, rows: results and good lines of testkit/analyse.py. drill: more tries from paper, for example the ones turned the wrong way"""
     o = [cup(a) for a in R["S1"]]; r2 = [r for r in rows.get("S2", []) if r.get("left_out") != "yes"]
-    if r2: o.append(bite([dict(r, way=r.get("way") or r.get("turned", "")) for r in r2] + list(drill), T))
+    if r2: o.append(bite([dict(r, way=r.get("turned", "right")) for r in r2] + list(drill), T))
     return o + [set_before(a) for a in R["S3"]] + [winch(a) for a in R["S4"]]
 def write_paper():
     P = lambda n: open(os.path.join(H, "paper", n + ".csv"), "w", encoding="utf-8")

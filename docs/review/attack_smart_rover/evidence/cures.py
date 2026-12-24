@@ -10,4 +10,4 @@ if __name__ == "__main__":
         if sys.argv[1:] and not any(a in c for a in sys.argv[1:]): continue
         J = [(c, s, None) for s in range(12)]+[(c, 500+s, (1.5, 3, 5, 7)[s % 4]) for s in range(24)]
         with mp.Pool(4) as q: R = q.map(h.one, J, chunksize=1)
-        json.dump(R, open(f"{h.H_}/out/cure_{c.replace(' ', '_').replace(',', '').replace('(', '').replace(')', '')}.json", "w")); print(c, "done", flush=True)
+        json.dump(R, open(f"{h.H_}/out/cure_{c.replace('m/s', 'm a second').replace(' ', '_').replace(',', '').replace('(', '').replace(')', '')}.json", "w")); print(c, "done", flush=True)

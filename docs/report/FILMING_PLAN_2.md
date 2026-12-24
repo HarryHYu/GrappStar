@@ -1,6 +1,8 @@
-# Filming plan 2: real shots, one phone, one helper, until 5 January
+# Filming plan 2: real shots, one phone, one helper
 
-This replaces FILMING_PLAN.md. State of 24 December 2026: the plastic dart is printed, nothing of the launcher is printed, no soil test is done, nothing has been fired. So the first film shows **real tests on the ground, not a mission**. The dates are guesses from the print times.
+**When? The calendar's day counts.** It says which film card belongs to which day. This plan only says how to film.
+
+This replaces FILMING_PLAN.md. State of 24 December 2026: the plastic dart is printed, nothing of the launcher is printed, no soil test is done, nothing has been fired. So the first film shows **real tests on the ground, not a mission**.
 
 **All spoken words in this plan are only a draft.** The competition wants the students' own words. Read a part once, put the paper away, say it your way. The words only show what fits into the time (2.4 words a second).
 
@@ -18,23 +20,23 @@ This replaces FILMING_PLAN.md. State of 24 December 2026: the plastic dart is pr
 
 ## The shots, in the order in which they become possible
 
-**0. The very first shot: one printed drill, turned into the soil by hand. Today.** Sheet: BITE_TEST. No motor, no battery. What comes after it: the folder after_the_drill_test, start with THREE_DOORS.
+**0. The very first shot: one printed drill, turned into the soil by hand.** Sheet: BITE_TEST. No motor, no battery. What comes after it: the folder after_the_drill_test, start with THREE_DOORS.
 
 - **Picture:** the plain plastic drill between two fingers, held at its thick end, leaning at 45 degrees on garden soil. Turn it the way it screws in, with a gentle push: 150 g, then 300 g, then 1 kg. Learn each push on the kitchen scale first. Up to 40 slow turns, then the same held flat (20 degrees).
 - **Phone:** on a stand, 40 cm to the side, close to the ground. About a minute a try, 3 tries for each push, fresh soil each time.
 - **Readable:** ruler upright beside the drill, push and soil on the card.
 - **Proves:** "In this soil, with this push, it goes in this deep." By hand only: the motor is shot 2.
-- **Failure:** it scratches, stops after a few millimetres, or falls over. At 150 g in settled soil one of our sums says never, the other says every second try. Nobody has tried it. Keep it: **this shot decides the story of the film**, see "Two stories".
+- **Failure:** it scratches, stops after a few millimetres, or falls over. At 150 g in settled soil one of our sums says about 3 tries of 10, the other about 6. Nobody has tried it. Keep it: **this shot decides the story of the film**, see "Two stories".
 
-**1. Garden pull test. On the day your plan names (28 or 30 December): one plate, about 5 hours (3.7 with a light inside).** Sheet: GARDEN_PULL_TEST.
+**1. Garden pull test. On the two garden mornings: one plate, about 5.7 hours of printing (4 with a light inside).** Sheet: GARDEN_PULL_TEST.
 
 - **Picture:** one printed piece in the soil, cord, scale on the board with centimetre marks. Pull until it lets go.
-- **Phone:** 1 m to the side, 30 cm high. Not behind the piece and not in line with the cord. 1 minute a pull. Film all 50, use 3.
+- **Phone:** 1 m to the side, 30 cm high. Not behind the piece and not in line with the cord. 1 minute a pull. Film all, use 3.
 - **Readable:** number on the scale, centimetre marks, name of the piece, date slip.
 - **Proves:** "This piece held this much, in this soil, on this day."
 - **Failure:** plastic breaks, or the piece slides out at once. Keep it: it shows where our sums are wrong. The written prediction goes into the same film.
 
-**2. One drill turns into soil. As soon as one drill motor has its two wires.** Sheet: testkit T1, part A.
+**2. One drill turns into soil, with its motor. After both hand-ins, not in the calendar.** Sheet: testkit T1, part A.
 
 - **Picture:** drill in the hand, leaning at 45 degrees, ruler beside it, garden bed.
 - **Phone:** 40 cm to the side, close to the ground. The helper may hold it, no gloves, hair back. 15 seconds a try, 5 tries for each push.
@@ -50,7 +52,7 @@ This replaces FILMING_PLAN.md. State of 24 December 2026: the plastic dart is pr
 - **Proves:** "The leg is long enough to turn the dart over." Not more.
 - **Failure:** it falls to the side, or a drill catches at the rear corner. Keep it: it shows what was filed or changed.
 
-**4. The dart stands up with its motor. Only when it is wired and steps 0 to 7 of its bench test are passed.** Sheet: testkit T3. Maybe early January.
+**4. The dart stands up with its motor. Only when it is wired and steps 0 to 7 of its bench test are passed. After both hand-ins, not in the calendar.** Sheet: testkit T3.
 
 - **Picture:** dart on its back, then on each side. AUTO is pressed, hands off, until it lies flat and drills.
 - **Phone:** 1 m to the side, low. Faces and hands stay away: the leg swings 12 cm out. Up to 60 seconds a try, 5 tries for each side.
@@ -58,7 +60,7 @@ This replaces FILMING_PLAN.md. State of 24 December 2026: the plastic dart is pr
 - **Proves:** "It got up by itself this many times out of this many, on this ground."
 - **Failure:** it lies there after 60 seconds, or the drills stop early. Do not help it. Keep it: a count without the bad tries is worth nothing.
 
-**5. The launcher draws, by hand, without springs. After about 76 hours of printing. The repaired launcher files are there since 24 December, but probably only after 8 January.** Building sheet stage 4, test 1.
+**5. The launcher draws, by hand, without springs. After about 76 hours of printing, so after both hand-ins.** Building sheet stage 4, test 1.
 
 - **Picture:** a finger holds the sliding part at the front. The crank turns, the gear takes it, it goes back, stops half way and stays, then comes free. Then the red bar goes in.
 - **Phone:** 1 m to the left side, as high as the rail. 40 seconds, 3 times.
@@ -75,7 +77,7 @@ This replaces FILMING_PLAN.md. State of 24 December 2026: the plastic dart is pr
 - **Failure:** the board does not move, or it tips early. We expect both on grass. Keep it: that is why the next version must be lighter.
 - **The cord that stands in for the springs comes off before anybody draws the launcher again.**
 
-**7. The first shot. NOT before the police registry has answered in writing and allows it.** Do not plan the film around it: it will most likely not happen by 5 January.
+**7. The first shot. NOT before the police registry has answered in writing and allows it.** Do not plan the film around it: it will not happen before both hand-ins.
 
 - **Also needed:** the signed risk form, the test day card read aloud, an adult, glasses, the strong black parts, the 10 minute brake test. One spring, dummy first.
 - **Picture:** launcher from the side, the box with the blanket, a tape on the ground. Calculated distance with one spring: about 1.6 m.
@@ -97,6 +99,8 @@ Allowed only for what cannot be filmed yet, never for something that failed. **L
 | h_build_dart, k_glass | the dart's parts, 8 to 10 s | what is inside |
 
 ## Cut A: Conrad, hand-in 8 January, 4 minutes 15
+
+**The film to cut is the rough cut of 4:00** (`rough_cut/`, words in NARRATION.pdf, shots A to N in SHOT_LIST.pdf). The table below is the older draft. Use it only for ideas. Days, safety and how to film stay as in this plan.
 
 **The rules, from the project's notes:** 3 to 5 minutes, not one second over 5:00. A model must be seen (a sketch counts; we show the plastic dart). Hand in a working YouTube or Vimeo link, public or unlisted, **and** the MP4 file under 800 MB. Say what does not work yet and what the AI tool did.
 
@@ -125,17 +129,17 @@ Computer picture: 18 of 255 seconds.
 
 Say "found out why" only with a measured number behind it, and "changed it" only when it is changed. Not yet? Then say: "We think it is because of __. Next we try __." Some tries go in and some do not? Then your plan after the drill test decides: plan YES tells A, plan HALF tells B, both with the count.
 
-**Only shots 0 to 3 are ready? Same times, change three parts:**
+**Only shots 0, 1 and 3 are ready? The calendar plans for exactly that. Same times, change three parts:**
 
 | Time | Picture | Draft words |
 |---|---|---|
 | 2:02 to 2:32 | shot 3, the card "moved by hand" in view all the time | "Third question: can it get up? It may land on its back. Here we move the leg by hand, there is no motor running. The leg is long enough to turn the dart onto its belly. That is all this film shows. If the motor can do it too, we do not know yet. That is our next test." |
 | 2:32 to 2:57 | whatever launcher parts are printed, in the hand; a_draw and b_shot for 12 s, labelled | "The launcher is still in the printer. These parts are done. The rest is a computer picture: a gear pulls the springs back, then the dart flies. We have not fired anything. First the police must answer our letter, and an adult must be there." |
-| 2:57 to 3:27 | shot 1: long screw and wide screw, side by side | "One more thing from the garden. These two screws show the soil the same front. One goes 8 centimetres deep, the other 5 and a half. We guessed that the deep one holds more. In our soil it held __ kilos, the other one __. So for the next drill we choose __." |
+| 2:57 to 3:27 | shot 1: long screw and wide screw, side by side. Only if both were pulled, else show thick stick and long screw and say your own words | "One more thing from the garden. These two screws show the soil the same front. One goes 8 centimetres deep, the other 5 and a half. We guessed that the deep one holds more. In our soil it held __ kilos, the other one __. So for the next drill we choose __." |
 
 Computer picture: 30 of 255 seconds.
 
-**Hand-in:** pictures ready on **5 January** at 3 pm, then cut, finished on 6. On 7 the helper watches it and checks: length under 5:00, file under 800 MB, link opens in a private window without a login. An adult puts it online.
+**Hand-in:** the calendar has a day to film, a day to cut and a day to put it online. Before you hand in, the helper watches it and checks: length under 5:00, file under 800 MB, link opens in a private window without a login. An adult puts it online.
 
 ## Cut B: Diamond, written round, 15 January, 55 seconds
 

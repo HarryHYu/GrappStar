@@ -36,6 +36,7 @@ every feature in that area is flush or recessed:
 | two M3 x 8 heads in Ø6.2 counterbores, a cap head 0.1 under the face (round 3; 0.2 proud met base's seat-switch rod and the yoke in launcher_fit) | y +-14.85, z +3.4 (outside |y| 11; base's seat-switch rod tip at |y| 15, z +1 lands partly on the cover's face below the counterbore) | y +-3.0, z -14 |
 | deck 2's two tongue slots, through (round 3: deck 2's seat varies with the print) | y +-8.55 to +-11.15, z 7.7 to 9.3 | pockets |
 | JST plug opening (round 8: ONE opening for both plugs, no web), open at the bottom into the r 6 roll; the plug's back 0.2 inside the face (x 159.8), its wire loop up to 6 behind the face at y 3.7 to 5.2, z -15.5 to -11.5 | y -7.05 to 7.05; z up to -9.4 on the left (2-pin), -6.9 on the right (3-pin) | beside the tie, higher |
+| round 11: the opening goes on to y 11.5 on the ON side (z under -12.65): the slot for the finger of the ON plug's KEY. The key (kedge/round11/shapes.py `key`) stays in while the dart is on: behind the face it fills x 160 to 165, y -6.6 to 9.2, z -15.9 to -12.95, the plug's wire loop to x 167.2 | inside the pusher's pocket: least air 0.29 (key), 0.2 (plug, as before) in all 767 launcher positions, dart at its TRUE place (DART_DX 0) | plug and loop only |
 
 ## 3. Tether exit (MOVED: the line is tied to the frame now)
 
@@ -63,4 +64,4 @@ launcher_fit.py against the current base (GRAPPSTAR_BUILD=D51, DART_DX -8, out37
   the yoke (3.3 mm3, the v36 case), so the tie stays 1.5 left of the centre line.
 - The only overlap left is the rope with base's own line model (launch_line_p, 8.0 mm3): the same line modelled twice.
 - launcher_fit.py leaves out the dart's own line part (tow_line): it is the rope, and the rope is checked as the rope.
-Base still needs the v36 change: pusher, yoke post and seat pushrod 8 mm aft (or the dart datum 8 mm forward).
+Base has made the v36 change (D54: the 160 long dart's tail face lies on the pusher). **Since round 11 launcher_fit.py runs with DART_DX=0**; rounds 9 and 10 were checked with -8, that is with 8 mm of air at the pusher.

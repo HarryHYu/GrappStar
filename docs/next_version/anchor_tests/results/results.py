@@ -5,7 +5,7 @@ Reading, sums and rules come from ../analyse.py, unchanged. The predictions come
 import argparse, json, os, statistics as st, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.dirname(HERE))
 from analyse import ALL, G, PIECES, SOILS, PAIRS, MAIN, SCOOPS, ENOUGH, compare, prediction, read, report
-P = prediction(); ASK_FIRST = (1, 0, 2, 3); f2 = lambda x: f"{x:.2f}"
+P = prediction(); ASK_FIRST = (1, 0, 2, 3, 4, 5); f2 = lambda x: f"{x:.2f}"
 good = lambda p: p["end"] in ("out", "limit")
 
 

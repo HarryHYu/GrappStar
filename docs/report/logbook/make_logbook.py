@@ -23,7 +23,7 @@ ASK = [
 ]
 HELP = [
  ("The student", "Goals, rules and choices. Buying, measuring, wiring, printing, putting together. Finding the faults of the first printed dart. The tests in soil and sand, when they are done."),
- ("An AI tool (Claude)", "Most drawings, all long programs, simulations and sums, most checks, and the first draft of this history. It made mistakes: entries 11, 27, 28, 33 and 35."),
+ ("An AI tool (Claude)", "Most drawings, all long programs, simulations and sums, most checks, and the first draft of this history. It made mistakes: entries 11, 28, 29, 34 and 36."),
  ("Other people", "To be filled in by the student (Q10): what they did, not their names."),
 ]
 RISK = [
@@ -60,7 +60,7 @@ open(H + "/QUESTIONS.md", "w").write("\n".join(q) + "\n")
 CSS = """@page{size:A4;margin:11mm 12mm 13mm}*{box-sizing:border-box}body{font:9.6pt/1.32 'Liberation Sans',Arial;color:#000;margin:0;padding-right:.4mm}
 h1{font-size:19pt;margin:0 0 2mm}h2{font-size:13pt;margin:5mm 0 1.5mm;break-after:avoid}h3{font-size:10.5pt;margin:3.5mm 0 1mm;break-after:avoid}
 p{margin:0 0 1.6mm}ul{margin:0 0 2mm;padding-left:5mm}li{margin-bottom:1.1mm}a{color:#000}
-table{border-collapse:collapse;width:100%;margin:0 0 2.5mm}td,th{border:.25mm solid #000;padding:.8mm 1.2mm;text-align:left;vertical-align:top}
+table{border-collapse:collapse;width:100%;margin:0 0 2.5mm}td,th{border:.25mm solid #000;padding:.55mm 1.2mm;text-align:left;vertical-align:top}
 th{font-weight:bold}thead{display:table-header-group}tr{break-inside:avoid}
 .hist{table-layout:fixed;font-size:8.2pt;line-height:1.25}.proof{font-size:7pt;overflow-wrap:anywhere}
 .pg{break-before:page;height:271mm;display:flex;flex-direction:column}.pg h2{margin-top:0}
@@ -83,12 +83,12 @@ COND = '<p class="sm">Date: __________ &nbsp; Time: ______ to ______ &nbsp; Plac
 E = "&nbsp;"
 def drill():
     g = lambda a: "10: %s 20: %s 40:" % (E * 6, E * 6)
-    exp = [("Dug bed", "150 g", "0 to 3"), ("", "300 g", "0 to 3"), ("", "1 kg", "1 to 3"), ("", "150 g, lying flat, 20 degrees", "0 to 3"), ("Ordinary ground, not dug", "150 g", "0 to 2"), ("", "300 g", "0 to 3"), ("", "1 kg", "0 to 3"), ("", "150 g, lying flat, 20 degrees", "0 to 2")]
+    exp = [("Dug bed", "150 g", "0 to 3"), ("", "300 g", "2 to 3"), ("", "1 kg", "2 to 3"), ("", "150 g, lying flat, 20 degrees", "0 to 3"), ("Ordinary ground, not dug", "150 g", "0 to 3"), ("", "150 g, turned the WRONG way", "0"), ("", "1 kg", "2 to 3"), ("", "150 g, lying flat, 20 degrees", "0 to 3")]
     return page("Test 1: one drill, turned by hand", before("Does the drill pull itself into the ground, and how much push does it need?", "At 150 g it goes in: dug bed ___ of 3, ordinary ground ___ of 3. Because:")
       + COND % "Drill with 1 or 2 dents: ____ &nbsp; Point whole? ____"
-      + '<p class="sm"><b>How:</b> learn the push on a kitchen scale. Drill leaning 45 degrees, or 20 where it says flat. Always the same push, up to 40 turns. New spot each time, 10 cm away. Write the depth in mm along the drill after 10, 20 and 40 turns. <b>Yes</b> = past 20 mm and still going: circle it. <b>No</b> = under 10 mm after 40 turns. Stone hit: note it, do that try again. Never push harder than 1 kg.</p>'
+      + '<p class="sm"><b>How:</b> learn the push on a kitchen scale. Drill leaning 45 degrees, or 20 where it says flat. Always the same push, up to 40 turns. New spot each time, 10 cm away. Write the depth in mm along the drill after 10, 20 and 40 turns. <b>Yes</b> = past 20 mm and still going: circle it. <b>No</b> = under 10 mm after 40 turns. A yes counts only if the right way gets 1 cm deeper than the wrong way. Stone hit: note it, do that try again. Never push harder than 1 kg.</p>'
       + table(["Ground", "Push", "Try 1, mm after turns", "Try 2", "Try 3"], [[a, b, g(0), g(0), g(0)] for a, b, c in exp], "fill sm", [15, 19, 22, 22, 22])
-      + '<div class="box"><b>Counted:</b> yes at 150 g: ___ of 12. &nbsp; Yes at 300 g: ___ of 6. &nbsp; Yes at 1 kg: ___ of 6.</div>' + box("Notes on the spot: every stone, slip, broken point, tries left out and why", 0, True) + '<p class="sm">Full guide: docs/next_version/drill_bite/BITE_TEST.pdf.</p>') + after("Test 1, drill by hand", '<p class="sm"><b>Calculated before any test, by an AI tool: how many of 3 tries go in.</b> Two sums that disagree, the range covers both. In the dart each drill gets about 150 g of push while the rope pulls gently.</p>' + table(["", "150 g", "300 g", "1 kg", "150 g, flat, 20 degrees"], [["Dug bed"] + [x[2] for x in exp[:4]], ["Ordinary ground"] + [x[2] for x in exp[4:]]], "sm"))
+      + '<div class="box"><b>Counted:</b> yes at 150 g: ___ of 12. &nbsp; Wrong way: ___ of 3. &nbsp; Yes at 300 g: ___ of 3. &nbsp; Yes at 1 kg: ___ of 6.</div>' + box("Notes on the spot: every stone, slip, broken point, tries left out and why", 0, True) + '<p class="sm">Full guide: docs/next_version/drill_bite/BITE_TEST.pdf.</p>') + after("Test 1, drill by hand", '<p class="sm"><b>Calculated before any test, by an AI tool: how many of 3 tries go in.</b> Two sums that disagree, the range covers both. In the dart each drill gets about 150 g of push while the rope pulls gently.</p>' + table(["", "150 g", "300 g", "1 kg", "150 g, flat, 20 degrees"], [["Dug bed"] + [x[2] for x in exp[:4]], ["Ordinary ground", exp[4][2], "not tried. Wrong way, 150 g: " + exp[5][2], exp[6][2], exp[7][2]]], "sm"))
 def garden():
     pr = [("thick stick", "0.4 (0.2 to 1.0)", "2.1 (0.6 to 4.1)", "2.0 (0.7 to 3.8)", "6.1 (1.5 to 11)", "15 (3.5 to 29)"), ("long screw", "0.4 (0.2 to 1.0)", "2.1 (0.4 to 4.1)", "2.0 (0.5 to 3.8)", "6.1 (1.1 to 11)", "15 (2.5 to 29)")]
     b = [[i, E, E, E, E, E] for i in range(1, 13)]

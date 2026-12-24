@@ -1,5 +1,7 @@
 # Do the drills get into the ground? A second opinion
 
+*Later, 24 December: the shares below are too kind for settled soil. With turning measured by others this way of counting gives 24 % and not 50 %, dug bed 81 %, damp sand 93 %: `docs/next_version/drill_bite/turning/TURNING.md`.*
+
 23 December 2026, round 10 shapes, 252 g. Checked claim: `docs/next_version/soil_hardness/HARDNESS.md` on branch `helper/anchor-b`. **Nothing was tested.** My estimate was fixed and committed before I opened that file; I knew only its headline.
 
 ## The answer

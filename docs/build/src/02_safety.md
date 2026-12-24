@@ -19,8 +19,8 @@ Read this before any hands-on step.
   concrete, then to battery recycling. Never puncture or short one.
 - 18350 cells: never let both cells touch metal at the same time. Charge out of the dart in the XTAR MC2, or through
   the tail balance socket with the loop plug out: on the B6 choose Li-ion (LiIo) 2S balance, 1.0 A or less (not the
-  LiPo 3S program). Check each cell's direction against the marks in the cell bay and meter the pack (7.2 to 8.4 V)
-  before the loop plug goes in. Look the cells over after a hard landing; a dented cell is scrapped.
+  LiPo 3S program). Step by step: `docs/build/ELECTRONICS_BUILD.pdf` section 4.10, and the `BATTERY_CARD.pdf` in `docs/safety`. Check each cell's
+  direction against the marks in the cell bay and meter the pack before the loop plug goes in: **7.4 to 8.4 V. Under 7.4 V: charge first.** (All battery numbers: one table, section 4.1 there.) Look the cells over after a hard landing; a dented cell is scrapped.
 - The dart's loop plug (2 pins) never goes into the charge socket (3 pins): that shorts a bare cell, and no fuse is in that path. Use it only in its
   printed key. With the key out, a cap sits on the charge socket.
 - Setting a buck on the live LiPo (dart step 3, base WIRING Part A): use clip leads or insulate every free lead end
@@ -33,16 +33,18 @@ Read this before any hands-on step.
 - The wiper motor is strong and holds by itself when it is off. Hands out of the gears, the winch and the rail
   while the battery is plugged in. The main shaft, the hand crank end and the winch gears turn whenever the motor turns and have no
   guard: keep fingers and loose clothing away, and take the hand crank off before the battery goes in.
-- **Stopping (the same everywhere):** 1. send `estop` or `stop` (both stop the motor).
-  2. If anything still moves, pull lead #2's XT60: the wiper loses power, the Jetson stays up. Keep that plug within
-  arm's reach whenever the base is powered; it is the physical kill switch. 3. Only then the main battery plug.
+- **Stopping (the same everywhere), in this order:**
+  1. Send `estop` or `stop` (both stop the motor).
+  2. Anything still moves: pull lead #2's XT60. The wiper loses power, the Jetson stays up. Keep that plug within arm's reach whenever the
+     base is powered: it is the physical kill switch.
+  3. Only then the main battery plug.
 - **Cutting power freezes stored energy, it does not release it.** The wiper worm self-locks and the big gear has a
   backstop, so a drawn spring and a line under tension stay loaded with the power off. The dart has its own battery.
 - **A drawn launcher cannot be let down again.** A one-way bearing stops the big gear turning back, so it is emptied only by
   firing it, tether tied on, area clear. Count it as loaded from the moment `cock` is sent, and as able to go off by itself while
-  it is being drawn: a wrong setting or a worn part could let go early. So clear the area before `cock`, not before `fire`. If the firmware cannot fire (a fault you cannot clear), unload by hand:
-  battery out (the gears hold the springs where they are), red safety bar in if it goes in, safety glasses on, and shoot it with the hand crank as
-  the last page of the sheet of base stage 5 says. Never take a spring off a drawn launcher.
+  it is being drawn: a wrong setting or a worn part could let go early. So clear the area before `cock`, not before `fire`. If the firmware cannot fire (a fault you cannot clear): yellow plug out (the gears
+  hold the springs where they are), nobody touches anything, then with the adult the steps in section 5 under **"It is drawn and the motor does not
+  run any more"** (they are on the sheet of base stage 5 too). They say when the red bar goes in, when the bits of filament come out and when the crank may be used. Never take a spring off a drawn launcher.
 - **Before you walk up to the base or the dart** (to measure a range, fetch the dart, or touch anything): `stop`;
   lead #2 out; telemetry shows `phase` `REST` and `H` (SW_HOME) closed in `sw`; the line is slack (no tension); the
   dart reads IDLE on the operator page, or its loop plug is out.
@@ -50,7 +52,7 @@ Read this before any hands-on step.
 - The launch springs store energy. Cocked carriage = loaded. Never put a hand in front of the rail or the carriage.
   There is no guard over the springs: the free zone is 20 m long and 10 m wide (15 m only in front of a solid end, see the test day card), and nobody is in it while the launcher is drawn, except the one person at the hand crank, with a thick board between the springs and the face, look at the loops of all springs every
   session, draw only as part of a shot. The springs are pulled close to their rated load at full draw (34 N of 38 N): a spring that stays
-  longer than the others is thrown away. **The red safety bar goes in before any hand comes near a drawn sled**, from
+  longer than the others is thrown away. **`stop` and the yellow plug (lead #2) out, then the red safety bar in, only then a hand comes near a drawn sled.** It goes in from
   the left through both walls of the rail, into the window just in front of the sled's cross piece (there are two windows: never one behind it).
   No window is free in front of it: nobody goes near. Out again before `fire`. Nobody in front, also not with the bar in: it stops the sled, not the dart.
 - **Never shoot an empty launcher with springs on.** Without a dart the rubber bumpers at the front would have to take 530 to 870 N; they are made for
@@ -61,7 +63,7 @@ Read this before any hands-on step.
 - Chock or brake the rover during every shot and every pull test. When the rover itself is to be pulled: wheels free and turning slowly, tipping test done before (`docs/rover/MOUNTING_SHEET.pdf`), one person watches the rear wheels. Strap the LiPo down under a cover on the rover.
 - **Picking up a landed dart:** send dart STOP, check it reads IDLE (an armed dart can start anchoring when moved),
   then pull its loop plug before you touch it.
-- The dart is about 255 g and leaves the rail at about 8 m/s with three springs: about 8 J, with sharp
+- The dart is about 255 g and leaves the rail at about 7 m/s with three springs. The safety papers reckon with 8 m/s, to be on the safe side: about 8 J, with sharp
   augers: enough to blind an eye. Safety glasses are for splinters, they do not stop the dart. Only distance does. From the first spring test on: safety glasses on, nobody in front of the rail or within 5 m to either side of the flight path,
   and the area in front clear for 20 m (15 m only in front of a solid end; it flies about 5 m, at most 7, and can bounce on).
 - Before every shot: look along the rail, call "firing" out loud, keep hands off the rail and carriage.

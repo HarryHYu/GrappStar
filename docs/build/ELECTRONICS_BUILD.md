@@ -8,8 +8,8 @@ Step-by-step wiring, soldering, flashing, first power-on and bench tests for the
 3. **The rover side** (section 6): the Jetson Orin Nano, its power, the RC832 video receiver and USB capture for the
    dart camera, and the network links to the base and the dart.
 
-**Dart: which body do you have?** The body printed so far is the plastic test body. It gets the two small motors only and **never a battery cell**, and the two
-trays are not wired for it. Picture and steps: section 4.0. The rest of section 4 waits for a newer body.
+**Dart: which body do you have?** Look at its round tail cover from behind, belly down. **No slot** beside the narrow white socket: the plastic test body. It gets the
+two small motors only and **never a battery cell**. **A slot:** the new body (round 11). Picture and the way from there: section 4.0.
 
 Electronics only. The printed parts have their own guides (`base/stages/` for the base, the run sheet in `kedge/pack_v38` for the dart).
 Where a step depends on a printed part, it names the page.
@@ -194,20 +194,20 @@ Hold the round cover of the tail in front of you, belly down. Look to the right 
 | You see | Your body | What you do now |
 |---|---|---|
 | **no slot** on the right | **PLASTIC TEST BODY** (the big plate you have printed) | only the motors: section **4.0 A**. **Never a battery cell in this body:** a hard landing opens its battery contact, and its cells do not go in from above without force |
-| **a slot** beside the narrow socket | a newer body | stop. Its guide is not ready yet. Ask |
+| **a slot** beside the narrow socket | **NEW BODY (round 11)** | everything: steps D1 to D17 in 4.6. Where you read "**NEW BODY**", do the step N in section **4.12** as well |
 | no tail cover yet, or not sure | stop | ask. Do not solder anything into a body before you know |
 
 **One thing, three names:** ON plug, loop plug, shorting plug. It is always the small white plug with 2 holes and a wire loop. It switches the dart on.
 
-**Do not wire the two trays for the plastic body.** Eight wires run through the windows of the upper tray. The boards could not move to newer trays
+**Do not wire the two trays for the plastic body.** Eight wires run through the windows of the upper tray. The boards could not move to the new trays
 without unsoldering them. You can do steps D1 to D4 at any time: they are done on the loose boards.
 
 #### 4.0 A. Plastic test body: the two small motors, without cells
 
-You need the helper converter at 8.0 V (D3) and about 1.5 hours (a guess). Nothing of this goes to waste: the motors with their wires move to the next body.
+You need the helper converter at 8.0 V (D3) and about 1.5 hours (a guess). Nothing of this goes to waste: the motors with their wires move to the new body.
 
 1. **Step D5** for the two small motors: tabs, wires, one second of running each. Four pieces of the thinnest wire (28 AWG): 39 red 110 mm, 40 black 125 mm, 41 red 175 mm, 42 black 185 mm.
-2. Both motors into the body (run sheet steps 4.3 and 4.4; 4.3 also shortens the leg motor's shaft). A pen dot on the end of each shaft, so that you see it turn. Their four wires come out at the front on the right. **Nothing on the motor shafts:** no arms, no leg, no round shafts.
+2. Both motors into the body (run sheet steps 4.3 and 4.4; 4.3 also shortens the leg motor's shaft). A pen dot on the end of each shaft, so that you see it turn. Their four wires come out at the front on the right. **Nothing on the motor shafts:** no arms, no leg, no round shafts. The one exception is the sheet `docs/build/one_motor/ONE_MOTOR.pdf`: there the leg alone lifts the plastic dart, fed by a cable, no cell.
 3. A finger on top of the motor that lowers the drills: nothing holds it down yet.
 4. Which way do they turn? Helper converter, big battery out. Red clip on the motor's RED wire, black clip on its BLACK wire. Battery in for **one second**, battery out.
    Look from the dart's LEFT side (nose to your right):
@@ -218,9 +218,25 @@ You need the helper converter at 8.0 V (D3) and about 1.5 hours (a guess). Nothi
 
 **Stop here.** No cells, no ON plug, no battery board in this body. Lid, covers and nose may go on to try the fit.
 
+#### 4.0 B. New body: plan your time
+
+All times are guesses for somebody who solders for the second time. Nobody has done it yet. Good places to stop are marked with *.
+
+| Step | About | Step | About |
+|---|---|---|---|
+| D1 parts check | 45 min | D9 thick wires of the trays | 75 min |
+| D2 program | 40 min | D10 meter check | 20 min |
+| D3, D4 set both converters * | 45 min | D11 first power on the table * | 40 min |
+| D5 motors * | 75 min | **D12 to D15 in one go:** cells, trays in, last joints, first power * | 3 h |
+| D6 with N6 frame * | 2 h | D16 drills * | 90 min |
+| D7 with N7 lower tray * | 100 min | D17 with N17 close it | 60 min |
+| D8 thin wires, USB test * | 2 h | **All together** | **about 17 h, seven or eight afternoons** |
+
+From D12 on the cells are live. So start D12 only when you have three hours. If you must stop: ON plug out, cap on the charge socket, tape on every bare end, the dart on tile or concrete.
+
 ### 4.1 How the dart is powered (read once)
 
-- Two 18350 cells in series (2S): 8.4 V full, about 7.4 V half full. **For this build the pack must read 6.8 to 8.4 V** (3.4 to 4.2 V a cell); **under 7.4 V: charge first**. Under 6.8 V the program says `battery low`. The front spring touches cell 1's base (B-), a
+- Two 18350 cells in series (2S): 8.4 V full, about 7.4 V half full. **Before it is used the pack must read 7.4 to 8.4 V** (3.7 to 4.2 V a cell); **under 7.4 V: charge first**. All battery numbers stand in the table below this list. The front spring touches cell 1's base (B-), a
   flat metal strip between the cells is the middle tap (BM), the rear plate touches cell 2's button (B+).
 - The OTOTEC 2S BMS watches both cells. Its P+ and P- are the protected output.
 - **The ON switch is the power loop.** BMS P+ goes to pin 1 of the 2-pin JST-XH socket at the tail, on the left.
@@ -240,6 +256,18 @@ You need the helper converter at 8.0 V (D3) and about 1.5 hours (a guess). Nothi
   on its own board (you check that with the meter in step D4). From **OUT-** the ground goes on to both DRV8833 (13, 14),
   the XIAO (17) and the VTX (19).
 
+**The battery numbers. One table, everything else points here** (thresholds of program v4.8 and of `docs/safety/BATTERY_CARD.md`):
+
+| When | One cell | Both together (the pack) | Then |
+|---|---|---|---|
+| a loose cell, as you find it | 3.0 to 4.2 V | | under 3.0 V: never charge or use it again |
+| fresh from the charger | 4.1 to 4.2 V | 8.2 to 8.4 V | both cells the same within 0.05 V |
+| **before the cells go in, and before you start any day** | **3.7 to 4.2 V** | **7.4 to 8.4 V** | **under 7.4 V: charge first** |
+| while you work, motors resting | 3.6 V | 7.2 V | stop and charge again |
+| the page says `battery low` | under 3.4 V | under 6.8 V | charge now. Under 6.6 V the dart refuses to arm |
+| the page says `critical` | under 3.2 V | under 6.4 V | the dart refuses to anchor and switches its video off |
+| never below, motors running | 3.0 V | 6.0 V | |
+
 Measured currents (v29 bench at 8 V): worm N20 20 to 27 mA free, about 180 mA stall; drill pair 60 to 70 mA free,
 about 700 mA stall. Everything together stays under 2 A; the firmware trips at 2000 mA.
 
@@ -253,7 +281,7 @@ about 700 mA stall. Everything together stays under 2 A; the firmware trips at 2
 | BNO085 (Adafruit) | 1 | VIN, GND, SDA, SCL only; leave INT, RST, PS0, PS1, DI empty |
 | MP1584 buck | 1 for the dart ("BUCK 5V") + 1 for the bench ("BUCK 8V") | label them now with tape, see section 8 item 8 |
 | OTOTEC 2S 8 A stick BMS | 1 | pads B-, BM, B+, P-, P+ |
-| HIBATT IMR 18350 | 2 | each 3.0 to 4.2 V on the meter as you find it (lower: do not use it). Bare metal beside the button: do not use it. The re-taped one goes in at the back |
+| HIBATT IMR 18350 | 2 | each 3.0 to 4.2 V on the meter as you find it (lower: do not use it). All battery numbers: table in 4.1. Bare metal beside the button: do not use it. The re-taped one goes in at the back |
 | JST-XH 2-pin socket + shorting plug; JST-XH 3-pin socket | 1 each | the shorting plug is the ON switch. Paint it and its 2-pin socket the same bright colour (nail varnish, pen) |
 | Schottky diode 1N5817 or SS14 | 1 | the stripe end is the cathode |
 | Electrolytic capacitor 470 to 1000 uF, 10 V or more: the largest you have that fits its cup (8 mm x 12 mm) | 1 | long leg +, striped side - |
@@ -401,9 +429,19 @@ and IN- pads, taken off before the decks go into the frame) and the **charge lea
 
 ### 4.5 Wiring diagram
 
-![KEDGE v37 dart wiring (numbers = cut list wires)](electronics/dart_v37.png)
+The number on a line is the wire's number in the table, the word is its colour. The parts are cut from one drawing; a board that has wires in two parts is shown in both, and each wire is drawn once.
 
-Source `docs/build/electronics/dart_v37.dot`; also as `dart_v37.svg` (zoomable). The run sheet
+![Part A: cells, battery board and the two white sockets](electronics/dart_v37_a.png)
+
+![Part B: motor supply and grounds](electronics/dart_v37_b.png)
+
+![Part C: 5 volts and video](electronics/dart_v37_c.png)
+
+![Part D: 3.3 volts and the two sensors](electronics/dart_v37_d.png)
+
+![Part E: orders to the motor drivers, and the motors](electronics/dart_v37_e.png)
+
+The whole drawing on one sheet, to zoom in on a screen: `docs/build/electronics/dart_v37.svg` (source `dart_v37.dot`). The run sheet
 `kedge/pack_v38/KEDGE_round10_run_sheet.pdf` has the mechanical steps.
 
 ### 4.6 Build order with checks
@@ -437,7 +475,7 @@ Each step starts POWER OFF (section 2 rule 1). "Check" lines must all pass befor
   supply: do not connect 3V3 to it (on a generic board with a solder bridge from SLP to VCC, open the bridge first; still less than 10 kilohm: use the third board).
   Not on beep: beep only finds a dead short. A Pololu board pulls SLP up on its own through a large resistor; wires 23 and 24 are still fitted.
 - Label the bucks with tape: **BUCK 5V** (goes in the dart) and **BUCK 8V** (bench supply).
-- Each 18350: 3.0 to 4.2 V on the meter. Charge both in the XTAR MC2 now, until they read the same within 0.05 V (they stay loose until step D12).
+- Each 18350: 3.0 to 4.2 V on the meter. Charge both in the XTAR MC2 now: 4.1 to 4.2 V each, the same within 0.05 V (they stay loose until step D12).
 - Schottky diode, loose, meter on diode test: red probe on the plain end (anode), black on the stripe (cathode): 0.15 to
   0.45 V; probes swapped: `OL`. Now you know which way it goes.
 - Check: every reading above as stated; INA219 says R100; you know which pad is SLP on each driver.
@@ -482,7 +520,7 @@ unplug the LiPo and take its input leads off lead #1 (the dart buck gets its inp
 - Check: every motor turns smoothly; ohms across each motor's leads or tabs: worm N20 roughly 20 to 60 ohm, a drill motor
   roughly 10 to 40 ohm (brushed motors vary with rotor position; never 0.0, never `OL`).
 
-**D6. POWER OFF. The frame's own wires: contacts, BMS, sockets, capacitor (wires 1 to 8, 12, 47, 48).** (**Plastic test body: not this step, see 4.0.**) No cell goes in here: the cells wait until D12, so
+**D6. POWER OFF. The frame's own wires: contacts, BMS, sockets, capacitor (wires 1 to 8, 12, 47, 48).** (**Plastic test body: not this step. NEW BODY: with step N6, section 4.12.**) No cell goes in here: the cells wait until D12, so
 nothing in the frame is live while you solder. A pad that takes two wires gets both at once.
 1. Contacts, run sheet step 4.1: 1 (black) on the front spring, 2 (white) on the outer end of the thin strip's tab (the strip sits between the cells;
    then **Kapton over the tab's face that will look at cell 1**), 3 (red) on the top edge of the rear plate, leaving flat to the left. Each goes out through the window in its wall to
@@ -532,7 +570,7 @@ frame does, 6.4 mm of air between them, and leave both hands free. Slide deck 1 
 near each end. Lay deck 2 with its boards taped on (the MP1584 in front with its input end forward, DRV#1, DRV#2, the XIAO at the
 tail with its USB socket pointing out) on the racks' upper ledges. Lead the wires up through deck 2's windows (4.4), close together, and
 solder from above. No wire longer than the list says: every spare loop has to fit between the decks.
-0. The flat WiFi antenna stays off its place beside the XIAO until D0 to D5 are soldered: its place is under 1 mm from those pads and the iron melts it.
+0. **The flat WiFi antenna stays off its place** beside the XIAO until D0 to D5 are soldered: its place is under 1 mm from those pads and the iron melts it.
 1. XIAO **3V3**: 23 and 25 together. XIAO **GND**: 17 and 27 together. D4: 29 (blue). D5: 31 (green).
 2. 23: to DRV#1 **SLP** (the pad you found in D1; never VIN or VMM), together with 24, which goes on to DRV#2 SLP. Both are fitted.
 3. 33 to 36: D0, D1, D2, D3 to DRV#1 AIN1, AIN2, BIN1, BIN2 (purple, grey, purple, grey).
@@ -573,7 +611,7 @@ Every line passes, or you do not go on. Look over every joint with the magnifier
 **D11. First power of the two decks alone, on the bench supply.** First measurements 1 to 8 of the card `BEFORE_THE_FIRST_BATTERY.pdf`, all ticked. Then section 4.8, part A, still in the racks. A mistake is easy to
 mend here, and only here you reach the video sender's button. Then LiPo out, clips off, and slide the racks off at the front end.
 
-**D12. Loop plug OUT, USB out, LiPo away. Now the cells, the two soft clamps and the voltage checks** (run sheet steps 4.7 and 4.8). (**Plastic test body: never.**) Only now: both decks are wired, metered
+**D12. Loop plug OUT, USB out, LiPo away. Now the cells, the two soft clamps and the voltage checks** (run sheet steps 4.7 and 4.8). (**Plastic test body: never. NEW BODY: with step N12, section 4.12.**) Only now: both decks are wired, metered
 and were powered once.
 1. First the beep check of D6 once more, still without cells: spring to charge pin 1, strip to pin 2, rear plate to pin 3, and no beep between the three pins.
    Then each cell in your hand, volts: these are measurements 9 and 10 of the card `BEFORE_THE_FIRST_BATTERY.pdf`.
@@ -584,8 +622,8 @@ and were powered once.
    then cell 2, button against the rear plate: it presses the strip against cell 1. Then the two soft clamps. Lay 3, 4, 6 and 8 back on top of the cells, along the walls, flat: the lower deck slides in right over them. **From here on the BMS and the pins of the
    charge socket are live, with the loop plug out too.** No beep test there any more, only volts.
 5. A strip of tape over the BMS's pads. Meter ready for live parts (3.2). Cap off the 3-pin socket for the check below, one probe after the other, then back on.
-- Check (DC volts): charge pin 3 (red probe) to pin 1: **6.8 to 8.4 V, positive** (under 7.4 V: charge first, section 4.10). Pin 2 to pin 1: 3.4 to 4.2 V (cell 1).
-  Pin 3 to pin 2: 3.4 to 4.2 V (cell 2). Loop pin 1 to the free end of wire 12: the same as pin 3 to pin 1 (0 V: the BMS is asleep,
+- Check (DC volts): charge pin 3 (red probe) to pin 1: **7.4 to 8.4 V, positive** (under 7.4 V: charge first, section 4.10). Pin 2 to pin 1: 3.7 to 4.2 V (cell 1).
+  Pin 3 to pin 2: 3.7 to 4.2 V (cell 2). Loop pin 1 to the free end of wire 12: the same as pin 3 to pin 1 (0 V: the BMS is asleep,
   section 4.11). Loop pin 2 to the free end of wire 12: **0 V**. A cell the wrong way round shows here, while you can still reach it.
 - Check (5 minutes): both cells stay cold. One gets warm: out with it at once, onto concrete.
 
@@ -616,15 +654,15 @@ or the charge socket.
 | DRV#1 VIN to GND, DRV#2 VIN to GND | no steady beep |
 | XIAO 5V to GND | chirp (the capacitor), then silence |
 | XIAO 3V3 to GND | no steady beep |
-| **DC volts:** loop pin 1 (red probe) to MP1584 IN- | the pack: 6.8 to 8.4 V, positive (it proves wire 12 too). 0 V: the battery board is asleep, wake it: loop plug OUT, USB out, touch a 1 k resistor for one second between charge socket pin 1 (B-) and MP1584 IN- (P-), then measure again (the charger on the 3-pin socket does not wake it: that socket sits on the cells' side) |
+| **DC volts:** loop pin 1 (red probe) to MP1584 IN- | the pack: 7.4 to 8.4 V, positive (it proves wire 12 too). 0 V: the battery board is asleep, wake it: loop plug OUT, USB out, touch a 1 k resistor for one second between charge socket pin 1 (B-) and MP1584 IN- (P-), then measure again (the charger on the 3-pin socket does not wake it: that socket sits on the cells' side) |
 | **DC volts:** loop pin 2 to MP1584 IN- | 0 V |
 
 **D15. First power in the dart, on its cells, and the direction test.** First measurements 11 and 12 of the card `BEFORE_THE_FIRST_BATTERY.pdf`: only with all twelve ticked does the ON plug go in. Then section 4.8, part B, then section 4.9, tests T1 to T6 without the drills (key `3` waits for D16). Everything is still
 open: **keep a finger on top of the deploy motor while it runs**, so it stays down in its pocket (the lid does that later), and
 **hold the white socket with two fingers when you pull its plug** (the tail cover does that later).
 
-**D16. POWER OFF, plug OUT. Stub flats, the two round shafts, the drills and their wires (43 to 46).**
-1. Set the flats of the motor stubs (run sheet step 4.12): key `1` or `!` in short taps until both deploy stubs' flat sides face straight UP, key `2`
+**D16. Stub flats, the two round shafts, the drills and their wires (43 to 46). Only step 1 has power, all others: ON plug OUT.**
+1. USB out, hands clear of the motors, **ON plug IN**, phone on the page. Set the flats of the motor stubs (run sheet step 4.12): key `1` or `!` in short taps until both deploy stubs' flat sides face straight UP, key `2`
    or `@` until the leg stubs' flat sides face about UP. Loop plug out. Then the two round shafts (step 4.13).
 2. On the table (step 4.14): thin 28 AWG silicone wire, at most 1.3 mm thick outside. Push the two wires down through the arm's hole, solder them
    to the drill motor's two tabs (red on the tab with the pen dot from D5), heat shrink on each. Mark both wires with a pen at the lengths the run sheet gives, and leave them long.
@@ -637,7 +675,7 @@ open: **keep a finger on top of the deploy motor while it runs**, so it stays do
   Ohms from AOUT1 to AOUT2: the two windings in parallel (roughly 5 to 20 ohm), never 0.0.
 - Then the plug in, hands clear of the drills, key `3` and `#`: the drills' part of section 4.9. Plug out again.
 
-**D17. Close it up.**
+**D17. Close it up.** (**NEW BODY: with step N17, section 4.12.**)
 1. Last USB flash if you want one, and confirm that OTA works (section 4.7). Later the USB-C socket is behind the
    tail cover's window: a slim plug fits with the cover on, otherwise take the cover off (two screws, the line untied).
 2. Then the run sheet's steps 4.16 to 4.22: lid, covers, line, tail cover, leg, nose, motion test. Look before each cover goes on: no wire where
@@ -715,7 +753,7 @@ leg on, no lid, no covers**: nothing touches the motor shafts. The two drill mot
 2. USB check: plug the USB cable straight into the XIAO (hold deck 2 with a finger while you push). If the computer reports a power problem or the port goes dead: unplug, wait 10 s, plug in again. The
    big capacitor is filling up; nothing is broken. Serial Monitor, `z`: `0x40` and
    `0x4a` (or `0x4b`). Unplug USB.
-3. DC volts, loop pin 1 to MP1584 IN-: 6.8 to 8.4 V, positive (0 V: wake the battery board, section 4.11). Loop pin 2 to MP1584 IN-: 0 V.
+3. DC volts, loop pin 1 to MP1584 IN-: 7.4 to 8.4 V, positive (0 V: wake the battery board, section 4.11). Loop pin 2 to MP1584 IN-: 0 V.
 4. **Insert the power loop plug** (hold the white socket). Nothing moves, nothing gets warm in 30 s.
 5. Page: `IDLE`, `INA219 ok`, `BNO085 ok`, rail matches the metered pack voltage within 0.15 V, `battery ok 7.xx V`.
 6. Go on with the direction test (section 4.9), a finger on top of the deploy motor.
@@ -730,7 +768,7 @@ their travel from power-on. Press `i` before each hold to reset the peak current
 
 | Test | When | How | Pass |
 |---|---|---|---|
-| T1 Power and current sensor (BT step 1) | open | meter MP1584 IN+ to IN-; compare `rail` on the page; idle `current`; run a motor | rail within 0.15 V of the meter (6.8 to 8.4 V on the cells); idle current 0 to 5 mA; current POSITIVE while a motor runs |
+| T1 Power and current sensor (BT step 1) | open | meter MP1584 IN+ to IN-; compare `rail` on the page; idle `current`; run a motor | rail within 0.15 V of the meter (7.4 to 8.4 V on charged cells); idle current 0 to 5 mA; current POSITIVE while a motor runs |
 | T2 BNO085 (BT step 2) | decks alone (part A) or open | key `b`; tilt the decks or the frame nose up, roll them | about 1.00 g at rest; roll or pitch changes about 90 degrees; belly down reads `upright` (tilt under 15) |
 | T3 Pods direction (BT step 3.1) | open, a finger on top of the deploy motor | marker dot on the stub; hold `1` for 1 s | stub ANTICLOCKWISE seen from the left; free current about 20 to 30 mA |
 | T4 Drills (BT step 4) | drills on (step D16), lid still off | hold `3` for 2 s, watch the threads | on both the ridges crawl from the tip toward the motor (from the motor end: LEFT anticlockwise, RIGHT clockwise); pair free 60 to 70 mA. Closed, later: a pencil on a flight raises the current |
@@ -797,9 +835,51 @@ Alternative: take the cells out (opening the dart) and charge them in the XTAR M
 | `rail` far from the meter | INA219 bus reads after the shunt: tens of mV low is normal; more means a bad joint on wire 8, 9 or 10 | reflow those joints |
 | No video on the RC832 | VTX antenna, channel, 5 V missing, camera yellow not on video in | meter VTX 5 V; re-check 20 to 22; step the RC832 channels |
 | VTX very hot | powered without its antenna, or set above 25 mW | antenna on; set 25 mW; let it cool before testing again |
-| `battery low` / `critical` | cells at 6.8 / 6.4 V at rest | charge (section 4.10) |
+| `battery low` / `critical` | cells under 6.8 / 6.4 V at rest (table in 4.1) | charge (section 4.10) |
 | WiFi `KEDGE` missing | XIAO not running, or its FPC antenna is off | check the XIAO LED, the antenna; USB serial output |
 | Motor or board gets hot at idle | a short, or 3V3 on a pad tied to VM | pull the plug; the checks of D10 and D14; D1 SLP check |
+
+### 4.12 For the NEW BODY (round 11): the steps that are different
+
+Only for the body with the slot in its tail cover (4.0). All other steps stay as they are. What is new: the cells stand against a hard wall at the nose end, a **soft
+bridge** behind the rear plate pushes the plate after them, a **soft ring** covers the minus rim of each cell, and the ON plug has a **key**. All of it is calculated,
+nothing is tested yet.
+
+**Wires.** Two lengths are different from the table in 4.4. A wire 3 that is already cut to 70 mm may be used.
+
+| # | Cut mm, new body | Why |
+|---|---|---|
+| 1 | 40 | the spring sits deeper in the wall |
+| 3 | 65 | the plate stands further forward |
+
+**N6. With step D6.** Instead of its point 1:
+1. Wire 1 (black, 40 mm) on the spring's plate, wire 2 (white) on the outer end of the thin strip's tab, wire 3 (red, 65 mm) on the top edge of the flat rear plate, leaving to the left.
+   **Wire 3: solder only the first 3 mm.** Solder that creeps up makes the wire a stiff bar, and this plate has to move.
+2. The spring goes from above into the round pocket in the front wall, its flat side first, its wire up and out to the LEFT.
+3. The soft bridge goes into the pocket in the rear wall: its two legs to the wall, the open side of its raised edge up. The flat plate lies on it, between the raised edges.
+4. Leave wire 3 a **loose bow** beside the rear wall. Check: push the plate 1 mm to the tail with a fingernail and let go. It comes back by itself, the wire does not hold it.
+5. 1 to B-, 2 to BM, 3 to B+, then go on with point 2 of D6.
+6. **The key.** Cut the ON plug's wire loop once in the middle. Lead one wire under the crossbar in the middle of the printed key, the other one over it. Heat shrink on, join both
+   behind the bar with solder, heat shrink over the joint. Now the key can not come off. No glue. Then the try at the
+   wide socket as in D6, with **this** key. The small older key with the thin tongue does not belong to this body.
+
+**N7. With step D7, before the upper tray goes on.** Pull every wire of the lower tray once, gently. Then the beep checks of D7 again. A broken wire down there costs 12 joints later.
+Do the USB test at the end of D8 before you go on: both sensors must answer.
+
+**N12. With step D12.** Instead of its points 2 and 4:
+1. On each cell the ring of Kapton over the rim (D12, point 2). **On top of it the soft ring**, over the button: its corner up and to the LEFT. The button must stand a little above the ring: feel it
+   with a fingernail. No Kapton? One layer of black electrical tape, never two: the button would disappear.
+2. Cell 1 (the better skin) from above, flat end to the nose. Push it forward until the flat end touches the hard wall round the spring.
+3. The thin strip with wire 2 behind its button, its tab up and to the left. The solder joint stays outside the cell's edge.
+4. Cell 2: push the rear plate back with the button, then press the front end down behind the strip. Hard to get in? A strip of clear plastic packaging in front of the plate works like
+   a shoehorn: cell down, strip out. No metal tool.
+5. The two soft clamps.
+- Check: push both cells 0.5 mm to the tail with a plastic stick and let go. **They come back by themselves**, ten times. They stay away or rattle: cells out, a slip of card (0.3 to 0.5 mm)
+  under the bridge's two legs, again. Then the volts of D12. With a second person: one holds the probes in the wide socket (pins 3 and 1), one pushes. The volts
+  must not go away while you push. Alone: leave this out, never hold two probes and a stick at once.
+
+**N17. With step D17.** The key goes into its own socket only with the tail cover on: its finger needs the slot. Key in: the dart is ON and the charge socket is covered. Key out: the cap goes on
+the charge socket. First throws: the soft dummy in the camera's place, not the camera.
 
 ## 5. Base station
 
@@ -898,9 +978,17 @@ milliamps.
 
 ### 5.5 Wiring diagram
 
-![Base station wiring](electronics/base_d51.png)
+The number on a line is the wire's number in the table, the word is its colour. The parts are cut from one drawing; a board that has wires in two parts is shown in both, and each wire is drawn once.
 
-Source `docs/build/electronics/base_d51.dot` (also `base_d51.svg`).
+![Part A: battery and motor, thick wires](electronics/base_d51_a.png)
+
+![Part B: motor driver to computer board, six jumper wires](electronics/base_d51_b.png)
+
+![Part C: the hole board](electronics/base_d51_c.png)
+
+![Part D: the three levers and the USB cable](electronics/base_d51_d.png)
+
+The whole drawing on one sheet, for a screen: `docs/build/electronics/base_d51.svg` (source `base_d51.dot`).
 
 ### 5.6 Build order with checks
 
@@ -1076,9 +1164,15 @@ The same runs, with the reasons, are in `docs/build/SYSTEM_ELECTRICAL.md` sectio
 
 ### 6.4 Wiring diagram
 
-![Rover side: power, video and networking](electronics/rover.png)
+The number on a line is the wire's number in the table, the word is its colour. The parts are cut from one drawing; a board that has wires in two parts is shown in both, and each wire is drawn once.
 
-Source `docs/build/electronics/rover.dot` (also `rover.svg`).
+![Part A: power](electronics/rover_a.png)
+
+![Part B: cables](electronics/rover_b.png)
+
+![Part C: radio and WiFi](electronics/rover_c.png)
+
+The whole drawing on one sheet, for a screen: `docs/build/electronics/rover.svg` (source `rover.dot`).
 
 ### 6.5 Build order with checks
 
@@ -1165,7 +1259,7 @@ python3 -m grappstar dart status
 | J2 Base link | `python3 -m grappstar base ping`, then `base console` | `"ok": true`; telemetry; `vbat` within 0.3 V of the meter |
 | J3 Dart link | dart on cells, `python3 -m grappstar dart status` (or `curl http://192.168.4.1/status`) | phase `IDLE`, fields present (BENCH_TEST step 11) |
 | J4 Dart video | power the dart (VTX antenna on); step the RC832 channels | a clean picture on the RC832 output; then on the operator page via the DIGITNOW |
-| J5 Range walk | carry the dart away slowly while watching `dart status` and the picture | both hold well beyond the longest shot (about 6 m with three springs); note the distance where either drops. **Then lay it on the ground at 10 m**, on its belly and on its back: both still hold. Do this before the first shot |
+| J5 Range walk | carry the dart away slowly while watching `dart status` and the picture | both hold well beyond the longest shot (about 4.8 m with three springs, worked out, not measured); note the distance where either drops. **Then lay it on the ground at 10 m**, on its belly and on its back: both still hold. Do this before the first shot |
 | J6 Brownout margin | draw the launcher with a low pack | the Jetson does not reboot; if it does, charge earlier (3.7 V per cell at rest) |
 | J7 Video latency | jetson/README section 12 step 1, after the first shots | `dart_video_latency_s` set from the measurement |
 

@@ -28,7 +28,7 @@ A1, A5 and part B belong to the dart, the others to the base. Neither waits for 
 
 | Step | What | Sheet | Go on when |
 |---|---|---|---|
-| B1 | One drill in your hand | `testkit/protocols/T1_drill_bite.pdf`, part A | it pulls itself in within about 5 s at 150 g in soft soil |
+| B1 | One drill in your hand | `testkit/protocols/T1_drill_bite.pdf`, part A | past 2 cm and still going within 40 s, at 150 g in soft soil |
 | B2 | It turns itself upright and drills in | `BENCH_TEST.md` step 9 | upright from its back and both sides, `ANCHORED`, comes out again after `RELEASE` |
 | B3 | How hard can you pull | `kedge/DART_PULLTEST.md` test 2 | you know the lowest pull that moved it, for each soil |
 

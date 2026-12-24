@@ -1,4 +1,4 @@
-// The Next page: three goals, the screw anchor that is set first, and the three small tests.
+// The Next page: the sinking wheel, three goals, the screw anchor that is set first, and the three small tests.
 import { SOILS, HELP } from './physics.js';
 import { $, $$, calm, dartSVG, whileSeen } from './site.js';
 import { machine, rover } from './rover.js';
@@ -78,7 +78,7 @@ const bottle = x => `<path d="M${x} 6l7-14v-9h12v9l7 14v52h-26z" fill="#9fb4bf"/
 const flight = Array.from({ length: 8 }, (_, i) => `M-38 ${120 + i * 26}l76-15v8l-76 15z`).join('');
 $('#g-turn').innerHTML = `${soil}<g transform="translate(150 0)"><path d="M-8 58h16V318L0 344l-8-26z" fill="var(--rope)"/><path d="${flight}" fill="var(--rope)"/>
   <path d="M-46 58h92v10h-92z" fill="#d8b27a"/>${bottle(-34)}${bottle(8)}</g>${pull(200, 82, 378)}
-  <g font-size="20"><text x="215" y="40">1.5 kg of water as push</text><text x="402" y="89">then pull, scale</text><text x="215" y="230">10 cm screw</text></g>`;
+  <g font-size="20"><text x="215" y="40">press as the rover can</text><text x="402" y="89">then pull, scale</text><text x="215" y="230">10 cm screw</text></g>`;
 
 // the scoop: it lies on the ground, is dragged to the left and goes down as it goes
 const share = (x, y, a, o) => `<path d="M0 0L36-54L142-114L168-80Z" transform="translate(${x} ${y}) rotate(${a})" fill="var(--rope)" opacity="${o}"/>`;
@@ -86,3 +86,54 @@ $('#g-plough').innerHTML = `${soil}<path d="M520 88Q400 120 250 330" fill="none"
   <path d="M345 246L262 92L120 84" fill="none" stroke="#d3bfa6" stroke-width="10" stroke-linejoin="round"/>${share(250, 330, 0, 1)}
   <path d="M120 84H34" stroke="var(--rope)" stroke-width="4"/><path d="M38 76l-16 8 16 8z" fill="var(--rope)"/>
   <g font-size="20"><text x="${slim ? 400 : 452}" y="282">digs itself in</text><text x="${slim ? 400 : 452}" y="${slim ? 320 : 308}">while it is dragged</text></g>`;
+
+
+// How late is too late? A wheel spins on the spot in dry sand. Depths in mm and turns come out of the report point_of_no_return, seconds out of WEBCAM_ALONE.md.
+// Written by  python3 site/src/check_physics.py --write.  z: for sum 1 and sum 2, for each n: lowest, best, highest. late: turns until it cannot back out
+// DIG-BEGIN
+const DIG = {n:[0,0.05,0.1,0.15,0.25,0.35,0.5,0.75,1,1.5,2,3,4,5],r:50.0,v:0.2,smooth:{z:[[[4.8,7.3,10.6],[5.6,8.1,11.4],[6.1,8.9,12.4],[6.5,9.4,13.1],[6.8,9.9,14.0],[7.1,10.3,14.5],[7.2,10.6,15.0],[7.4,10.9,15.4],[7.5,11.0,15.7],[7.6,11.2,16.0],[7.7,11.3,16.1],[7.7,11.4,16.3],[7.8,11.5,16.4],[7.8,11.5,16.4]],[[4.8,7.3,10.6],[4.9,7.5,11.1],[5.0,7.7,11.5],[5.1,7.9,12.0],[5.3,8.4,12.8],[5.5,8.8,13.6],[5.8,9.3,14.7],[6.2,10.2,16.4],[6.7,11.0,17.9],[7.4,12.5,20.6],[8.1,13.9,23.1],[9.4,16.2,27.4],[10.5,18.3,31.2],[11.5,20.3,34.6]]],late:[[0.01,0.01,0.01],[0.1,1.02,4.21]]},ribbed:{z:[[[4.8,7.3,10.6],[7.8,10.9,15.1],[9.7,13.6,18.5],[11.0,15.5,21.2],[12.8,18.1,25.1],[14.0,20.0,27.8],[15.2,21.8,30.7],[16.4,23.8,33.7],[17.1,25.0,35.7],[17.9,26.4,38.0],[18.4,27.2,39.3],[18.9,28.1,40.8],[19.2,28.6,41.6],[19.4,28.9,42.1]],[[4.8,7.3,10.6],[5.5,8.9,13.4],[6.1,10.2,15.8],[6.7,11.4,17.8],[7.6,13.5,21.3],[8.5,15.4,24.3],[9.7,17.8,28.3],[11.5,21.4,34.2],[13.1,24.5,39.5],[15.8,30.1,49.0],[18.3,35.0,52.5],[22.5,43.7,52.5],[26.3,51.9,52.5],[29.7,52.5,52.5]]],late:[[0.0,0.0,0.0],[0.02,0.14,0.63]]},cam:{fast:{runs:71,before:59,two:0,warn:0.2,stuck:3.2},mid:{runs:72,before:71,two:2,warn:0.9,stuck:2.9},slow:{runs:66,before:66,two:58,warn:2.6,stuck:2.4}}};
+// DIG-END
+{
+  const slider = $('#l-turn'), spin = $('#l-spin'), figs = $$('.spin figure'), when = $('.when'), of = n => $$(`input[name=${n}]`).find(i => i.checked).value;
+  const PER = DIG.v / (2 * Math.PI * DIG.r / 1000), A = +slider.min, Z = +slider.max, pc = n => ((Math.max(A, Math.min(Z, n)) - A) / (Z - A) * 100).toFixed(2) + '%';   // PER: turns in a second
+  const f1 = n => n.toFixed(1), few = n => n < .95 ? n.toFixed(2) : f1(n), turns = n => `${f1(n)} ${f1(n) === '1.0' ? 'turn' : 'turns'}`, sec = n => n < .05 ? 'just as the rover stops' : `${f1(n)} s before the rover stops`;
+  const depth = (t, n) => { let i = 1; while (i < DIG.n.length - 1 && DIG.n[i] < n) i++; const k = Math.max(0, (n - DIG.n[i - 1]) / (DIG.n[i] - DIG.n[i - 1])); return t[i - 1].map((a, j) => a + (t[i][j] - a) * k); };
+  const fate = (n, [lo, best, hi]) => n < 0 ? ['y', 'In time: the rover still creeps'] : n === 0 ? ['o', 'It has just stopped'] : n <= lo ? ['y', 'It can still back out'] : n <= best ? ['o', 'Perhaps it can still back out'] : n <= hi ? ['o', 'Probably too late'] : ['n', 'Too late'];
+  const R = DIG.r, ribs = Array.from({ length: 15 }, (_, i) => `<path transform="rotate(${i * 24})" d="M-1.500 ${-R}h3v9h-3z"/>`).join('');
+  for (const f of figs) $('svg', f).innerHTML = `<path d="M-110 0H110V66H-110Z" fill="var(--drift)"/><g class="w"><path d="M-5-125H5V0H-5Z" fill="var(--machine)"/><g class="t"></g></g><path d="M-110 0H110V66H-110Z" fill="var(--drift)" fill-opacity=".45"/><rect class="r" x="-110" width="220" fill="var(--rope)" fill-opacity=".5"/><path class="b" d="M-110 0H110" stroke="#1d140e" stroke-width="1.600"/>`;
+  const show = () => {
+    const n = +slider.value, kind = of('l-wheel'), d = DIG[kind];
+    figs.forEach((f, i) => {
+      const [lo, best, hi] = depth(d.z[i], Math.max(0, n)), [v, words] = fate(n, d.late[i]), c = $('.can', f);
+      $('.w', f).setAttribute('transform', `translate(0 ${(best - R).toFixed(1)})`); $('.t', f).setAttribute('transform', `rotate(${(n * 360).toFixed(0)})`);
+      $('.r', f).setAttribute('y', lo); $('.r', f).setAttribute('height', Math.max(.5, hi - lo)); $('.b', f).setAttribute('transform', `translate(0 ${best})`);
+      $('.deep', f).textContent = `${Math.round(best)} mm deep (${Math.round(lo)} to ${Math.round(hi)})`; c.textContent = words; c.dataset.v = v;
+    });
+    const text = n < 0 ? `${turns(-n)} before the rover stops` : n === 0 ? 'the rover stops here' : `${turns(n)} on the spot, ${f1(n / PER)} s`;
+    $('output[for=l-turn]').textContent = text; slider.setAttribute('aria-valuetext', text); when.style.setProperty('--at', pc(n));
+  };
+  const plan = () => {
+    const kind = of('l-wheel'), d = DIG[kind], c = DIG.cam[of('l-grow')], warn = -c.warn * PER, off = warn + PER, [, two] = d.late;
+    for (const f of figs) $('.t', f).innerHTML = `<circle r="${kind === 'ribbed' ? R - 7 : R}" fill="var(--tyre)"/>${kind === 'ribbed' ? `<g fill="var(--tyre)">${ribs}</g>` : ''}<circle r="31" fill="var(--machine)"/><path d="M0-29V29M-25-14L25 14M-25 14L25-14" stroke="var(--tyre)" stroke-width="5"/><circle r="7" fill="var(--tyre)"/>`;
+    const lane = (words, inner) => `<p>${words}</p><div class="lane2">${inner}</div>`, bar = (cls, a, b) => `<i class="${cls}" style="left:${pc(a)};width:calc(${pc(b)} - ${pc(a)})"></i>`, tick = (cls, a) => `<i class="${cls}" style="left:${pc(a)}"></i>`;
+    when.innerHTML = lane(`<b>The webcam warns</b> ${sec(c.warn)}. Bar: one second for a person to react, a guess. Second mark: it says STUCK, ${f1(c.stuck)} s after the stop.`, bar('hand', warn, off) + tick('mark', warn) + tick('mark late2', c.stuck * PER))
+      + lane(`<b>Too late by sum 1:</b> as good as at once.`, tick('mark no', Math.max(0, d.late[0][1])))
+      + lane(`<b>Too late by sum 2:</b> after about ${few(two[1])} turns, anything from ${few(two[0])} to ${few(two[2])}.`, bar('span', two[0], two[2]) + tick('mark no', two[1]))
+      + `<div class="lane2 axis" aria-hidden="true">${[-2, 0, 1, 2, 3, 4, 5].map(k => `<span style="left:${pc(k)}">${k === 0 ? 'stops' : k === -2 ? '-2 turns' : k}</span>`).join('')}</div>`;
+    const how = `In ${c.before} of ${c.runs} made-up runs the webcam warned before the stop, in ${c.two || 'none'} at least 2 seconds before.`;
+    $('#l-say').textContent = off <= 0 ? `If a person stops the wheels one second after the warning, the rover has not even come to a stop. That should be in time: both sums only begin when it stops. ${how}`
+      : `If a person stops the wheels one second after the warning, they have made ${few(off)} turns on the spot. By sum 1 that is too late. By sum 2 it is ${off <= two[0] ? 'in time' : off <= two[1] ? 'perhaps still in time' : off <= two[2] ? 'probably too late' : 'too late as well'}. ${how}`;
+    show();
+  };
+  let run = 0;
+  const halt = () => { cancelAnimationFrame(run); run = 0; spin.textContent = 'Spin it at real speed'; };
+  $('#late').addEventListener('input', e => { if (e.target === slider) { if (run) halt(); show(); } else plan(); });
+  spin.hidden = calm;
+  spin.addEventListener('click', () => {
+    if (run) return halt();
+    let last = 0, n = A; spin.textContent = 'Stop';
+    const step = now => { n += last ? Math.min(.1, (now - last) / 1000) * PER : 0; last = now; slider.value = n; show(); dispatchEvent(new Event('refill')); if (n < Z) run = requestAnimationFrame(step); else halt(); };
+    run = requestAnimationFrame(step);
+  });
+  plan();
+}

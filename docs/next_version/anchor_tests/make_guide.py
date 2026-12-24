@@ -1,33 +1,38 @@
 """GUIDE.tpl.md + prediction.json + checks.json -> GARDEN_PULL_TEST.md, .pdf and PULL_FORM.pdf.  python make_guide.py"""
 import json, os, subprocess, tempfile
 HERE = os.path.dirname(os.path.abspath(__file__)); G = 9.81
-from analyse import PIECES, SOILS
+from analyse import EXTRAS, PIECES, SOILS
 CSS = """@page{size:A4;margin:10mm 13mm}body{font:9.2pt/1.27 "Liberation Sans",Arial,sans-serif;color:#000;margin:0}h1{font-size:18pt;margin:0 0 3pt}h2{font-size:12.5pt;margin:8pt 0 2pt;break-after:avoid}
 p{margin:3pt 0}ul,ol{margin:3pt 0;padding-left:15pt}li{margin:1.6pt 0}table{border-collapse:collapse;margin:4pt 0;font-size:8.6pt;line-height:1.25;width:100%}td,th{border:.5pt solid #888;padding:2pt 4pt;text-align:left;vertical-align:top}th{background:#eee}
 img{display:block;margin:3pt auto;max-width:100%}tr{break-inside:avoid}.pb{break-before:page}"""
 def kg(n): x = n / G; return f"{x:.1f}" if x < 10 else f"{x:.0f}"
 def table():
     P = json.load(open(HERE + "/prediction.json"))["pieces"]; o = ["| Pull in kg | " + " | ".join(SOILS) + " |", "|---" * 6 + "|"]
-    for n, k in PIECES.items(): o.append(f"| **{n}** | " + " | ".join(f"**{kg(q['best'])}** ({kg(q['low'])} to {kg(q['high'])})" for q in (P[k][s] for s in SOILS.values())) + " |")
+    for n, k in {**PIECES, **EXTRAS}.items(): o.append(f"| **{n}** | " + " | ".join(f"**{kg(q['best'])}** ({kg(q['low'])} to {kg(q['high'])})" for q in (P[k][s] for s in SOILS.values())) + " |")
     return "\n".join(o)
 def ratio_table():
     P = json.load(open(HERE + "/prediction.json"))["ratios"]; o = ["| In the same soil | " + " | ".join(SOILS) + " |", "|---" * 6 + "|"]
     for r in P: a, b = r.split("/"); N = {v: k for k, v in PIECES.items()}; o.append(f"| **{N[a]}** / {N[b]} | " + " | ".join(f"**{P[r][s]['best']:.1f}** ({P[r][s]['low']:.1f} to {P[r][s]['high']:.1f})" for s in SOILS.values()) + " |")
     return "\n".join(o)
 def form():
-    c = "<td><span>no.</span><br><br><span>first 5 cm</span><br><br><span>60 to 120 cm</span><br><br><span>out&nbsp; limit&nbsp; broke&nbsp; stone</span></td>"; h = "".join(f"<th>{n}<br><small>stop at {k} kg</small></th>" for n, k in zip(PIECES, (15, 15, 15, 5, "5*", 15, 15, 15)))
-    return f"""<!DOCTYPE html><meta charset=utf-8><title>Pull form</title><style>{CSS} table{{table-layout:fixed}}td{{height:19.6mm;font-size:6.3pt;line-height:1.05;padding:1.5pt 3pt}}td span{{color:#555}}th{{font-size:8pt}}.r{{width:9mm;font-size:13pt;text-align:center;vertical-align:middle}}.l{{line-height:1.75;font-size:9pt}}</style>
-<h1 style="font-size:14pt">Pull form: one sheet for each soil and each day</h1><p class=l>Date ______________ Place ________________________ Last rain ______________ Speed: 1 cm every ______ s &nbsp; <br>Scale check: 2 litres of water shows ________ kg &nbsp;&nbsp;
-Soil (circle): &nbsp; dry sand &nbsp;/&nbsp; damp sand &nbsp;/&nbsp; dug bed &nbsp;/&nbsp; settled soil &nbsp;/&nbsp; firm lawn &nbsp;&nbsp;&nbsp; <br>Thumb test: ____________________________ &nbsp; Jar: sand ______ mm of ______ mm</p>
-<table><tr><th class=r style="font-size:7pt">round</th>{h}</tr>{"".join(f"<tr><td class=r></td>{c * 8}</tr>" for i in range(1, 11))}</table>
-<p style="font-size:8.3pt"><b>round</b> = write its number in the box. <b>no.</b> = which pull of the round it was (drawn by lot). <b>first 5 cm</b> = highest number in kg before the piece had moved 5 cm. <b>60 to 120 cm</b> = highest number after 60 cm of dragging; write 0 if it had come out by then. Then circle one: <b>out</b> = it gave way. <b>limit</b> = still held at the stop number. <b>broke</b> = the plastic or the cord broke. <b>stone</b> = hit a stone or root. After broke or stone do the whole round again, with a new number. Not pulled: cross the box out. * 5 kg only with the nail inside, 1.5 kg without.</p>"""
+    """page 1: the two mornings; page 2: all other pieces. Every line to write on is 7 mm high"""
+    C = lambda *w: "<td>" + "".join(f"<p class=w>{x}</p>" for x in w) + "</td>"; end = "<span>out&nbsp;&nbsp; limit&nbsp;&nbsp; broke<br>stone&nbsp;&nbsp; slipped</span>"; H = lambda P: "".join(f"<th>{n}<br><small>stop {k} kg</small></th>" for n, k in P); row = lambda c: f"<tr><td class=r></td>{c}</tr>"
+    main = (("thick stick", 15), ("long screw", 15), ("middle stick", 15), ("extra: stick in screw hole", 15)); more = (("long screw", 15), ("wide screw", 15), ("thin stick", 5), ("dart's drill", "5*"), ("plate", 15), ("flat plough", 15), ("folded plough", 15), ("tent peg", 6))
+    top = lambda t: f"""<h1 style="font-size:14pt">{t}</h1><p class=l>Date ______________ Place ______________________ Last rain ______________ Day one / day two / later<br>Scale check: 2 litres of water shows ________ kg &nbsp;&nbsp; Soil (circle): dry sand / damp sand / dug bed / settled soil / firm lawn<br>Thumb test: __________________________ &nbsp; Jar: sand ______ mm of ______ mm &nbsp; Speed: 1 cm every ______ s</p>"""
+    a = C("<span>no.</span>", "<span>kg, first 5 cm</span>", end); b = C("<span>no.</span>", "<span>first 5 cm</span>", "<span>60 to 120 cm</span>", end.replace("&nbsp;&nbsp; broke<br>stone&nbsp;&nbsp; slipped", "<br>broke&nbsp; stone<br>slipped")); r = "<th class=r style='font-size:7pt'>round</th>"
+    words = "<b>round</b> = write its number. <b>no.</b> = which pull of the round it was (drawn by lot). <b>first 5 cm</b> = highest kg before the piece had moved 5 cm. "; ends = "Circle one: <b>out</b> = it gave way. <b>limit</b> = still held at the stop number. <b>broke</b> = plastic or cord broke. <b>stone</b> = perhaps a stone or root. <b>slipped</b> = the cord slid off. Rain or a jerk: write the word. After broke, stone, slipped or rain do the whole round again with a new number, and keep both. "
+    return f"""<!DOCTYPE html><meta charset=utf-8><title>Pull form</title><style>{CSS} table{{table-layout:fixed}}td{{font-size:7pt;line-height:1.1;padding:0 3pt}}.w{{height:7mm;margin:0;border-bottom:.3pt solid #ccc;box-sizing:border-box;padding-top:1pt}}.w:last-child{{border:0;height:9.5mm}}td span{{color:#555}}th{{font-size:8.4pt}}.r{{width:11mm}}.l{{line-height:1.75;font-size:9pt}}.k{{font-size:8.6pt}}</style>
+{top("Pull form 1: the two mornings, one sheet each day")}<table><tr>{r}{H(main)}</tr>{"".join(row(a * 4) for _ in range(8))}</table>
+<p class=k>{words}{ends}Not pulled: cross the box out. The last column is only for rounds 11 and 12: thick stick in a screw hole (15 kg).</p><div class=pb></div>
+{top("Pull form 2: all other pieces, one sheet for each day")}<table><tr>{r}{H(more)}</tr>{"".join(row(b * 8) for _ in range(6))}</table>
+<p class=k>{words}<b>60 to 120 cm</b> = highest kg after 60 cm of dragging, 0 if it had come out by then. {ends}Not pulled: cross the box out. Steel tent peg (stop at 6 kg). * 5 kg only with the nail inside, 1.5 kg without.</p>"""
 def pdf(html, out):
     with tempfile.TemporaryDirectory() as d:
         f = d + "/a.html"; open(f, "w").write(html); subprocess.run(["google-chrome", "--headless", "--no-sandbox", "--disable-gpu", "--no-pdf-header-footer", "--print-to-pdf=" + out, f], capture_output=True, check=True)
     print(os.path.basename(out), subprocess.run(["pdfinfo", out], capture_output=True, text=True).stdout.split("Pages:")[1].split()[0], "pages")
 if __name__ == "__main__":
     c = json.load(open(HERE + "/checks.json")); t = open(HERE + "/GUIDE.tpl.md").read()
-    for a, b in dict(TABLE=table(), RATIOS=ratio_table(), HOURS=f"{c['slicer']['hours']:.1f}", GRAMS=f"{c['slicer']['grams']:.0f}", HSOLID=f"{c['slicer_solid']['hours']:.1f}", GSOLID=f"{c['slicer_solid']['grams']:.0f}", H2SOLID=f"{c['slicer_long_screws_solid']['hours']:.1f}", G2SOLID=f"{c['slicer_long_screws_solid']['grams']:.0f}", HOURS2=f"{c['slicer_long_screws']['hours']:.1f}", GRAMS2=f"{c['slicer_long_screws']['grams']:.0f}").items(): t = t.replace("{{" + a + "}}", b)
+    for a, b in dict(TABLE=table(), RATIOS=ratio_table(), HOURS=f"{c['slicer']['hours']:.1f}", GRAMS=f"{c['slicer']['grams']:.0f}", HSOLID=f"{c['bambu_studio']['hours']:.1f}", GSOLID=f"{c['bambu_studio']['grams']:.0f}", H2SOLID=f"{c['slicer_long_screws_solid']['hours']:.1f}", G2SOLID=f"{c['slicer_long_screws_solid']['grams']:.0f}", HOURS2=f"{c['slicer_long_screws']['hours']:.1f}", GRAMS2=f"{c['slicer_long_screws']['grams']:.0f}").items(): t = t.replace("{{" + a + "}}", b)
     open(HERE + "/GARDEN_PULL_TEST.md", "w").write(t)
     h = subprocess.run(["pandoc", "-f", "markdown-tex_math_dollars-citations-implicit_figures", "-t", "html"], input=t, capture_output=True, text=True, check=True).stdout.replace('src="img/', f'src="file://{HERE}/img/')
     import re; h = re.sub(r"<colgroup>.*?</colgroup>", "", h, flags=re.S)

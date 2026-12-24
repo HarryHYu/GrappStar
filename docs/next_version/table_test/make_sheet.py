@@ -3,7 +3,7 @@ import os; from playwright.sync_api import sync_playwright
 H=os.path.dirname(os.path.abspath(__file__)); C=('scoop','plough','plate','block','small scoop','flat scoop'); G=('160 (90 to 220)','155 (80 to 210)','240 (120 to 480)','30 (20 to 45)','65 (35 to 120)','110 (70 to 150)')
 rows=''.join(f"<tr><td>{i}</td>"+'<td></td>'*6+'</tr>' for i in range(1,6))
 h=f"""<!DOCTYPE html><meta charset=utf-8><title>Kitchen table test</title><style>@page{{size:A4;margin:7mm 11mm}}body{{font:8.7pt/1.2 "Liberation Sans",Arial,sans-serif;color:#000;margin:0}}h1{{font-size:16pt;margin:0}}h2{{font-size:11pt;margin:5pt 0 1pt}}p{{margin:2pt 0}}ol,ul{{margin:1pt 0;padding-left:15pt}}li{{margin:.6pt 0}}
-table{{border-collapse:collapse;width:99.7%;margin:3pt 0}}td,th{{border:.6pt solid #000;padding:1.2pt 4pt;font-size:8pt;text-align:left}}.f td{{height:13pt}}</style>
+table{{border-collapse:collapse;width:99.7%;margin:3pt 0}}td,th{{border:.6pt solid #000;padding:1.2pt 4pt;font-size:8pt;text-align:left}}.f td{{height:19.5pt}}</style>
 <h1>Kitchen table test: which small anchor digs in?</h1><p>One hour. Everything on this page is calculated, nobody has pulled one yet. Do not change our guesses afterwards.</p>
 <img src="file://{H}/img/pieces.png" style="width:100%"><img src="file://{H}/img/setup.png" style="width:58%;float:right;margin-left:6pt">
 <p><b>Print</b> table_test_plate_PLA.3mf, about 1.4 hours, 28 g. Cut the brims off.</p>

@@ -12,31 +12,38 @@
 
 **Turning: yes, easily.** The motor gives 0.13 N m, 0.36 when it stands still. The wheels hold 1.0 (2 kg rover), 1.6 (3 kg) and 3.2 N m (5 kg). It will not turn on the spot.
 
-**Pushing: just.** The screw stands 6 cm behind the rear wheels. Push too hard and the rear wheels lift.
+**Pushing: mostly no.** The screw stands 6 cm behind the rear wheels. Push too hard and the rear wheels lift.
 
 | Rover, with 0.45 kg of machine | Lifts itself at | I use two thirds | Dug bed: all the way in | Settled garden soil: all the way in | Settled soil, middle depth |
 |---|---|---|---|---|---|
-| **2 kg** | 9 N | 6 N | 78 of 100 | 36 of 100, **lifts itself first in 53** | 6 cm (3 to 10) |
-| **3 kg** | 14 N | 9 N | 89 | 46, lifts in 38 | 9 cm (5 to 10) |
-| **5 kg** | 22 N | 15 N | 96 | 51, lifts in 17 | 10 cm (6 to 10) |
+| **2 kg** | 9 N | 6 N | 26 of 100 | **1 of 100**, lifts itself first in 99 | 3 cm |
+| **3 kg** | 14 N | 9 N | 52 of 100 | **2 of 100**, lifts itself first in 96 | 4 cm |
+| **5 kg** | 22 N | 15 N | 78 of 100 | **5 of 100**, lifts itself first in 69 | 5 cm |
 
 **Nose 15 degrees down it lifts earlier:** 7, 11 and 19 N.
 
-**The biggest doubt: how hard does the soil turn?** Another team thinks up to twice as hard as I count. Then the screw gets all the way in far less often. The first hour measures it.
+**So: no in settled garden soil.** The rover lifts itself before the screw is in. A 3 kg rover gets it about 4 cm deep, and that holds enough only 23 times of 100. In damp sand it works. In a dug bed about every second time.
 
-**So: yes for 3 and 5 kg. For 2 kg only in soft ground.** That is why I drew the whole machine and not only the winding back.
+**My first numbers were too kind** (46 of 100 all the way in, 3 kg). One of my three ways of counting let the push shrink to almost nothing by turning. Tests that others measured say: half of it stays, 45 to 64 % (`docs/next_version/drill_bite/turning/TURNING.md`, branch helper/attack-dart). The system team found this, and counts the same with its own program.
+
+**What would help** (3 kg rover, settled soil, `holds.txt` part 5):
+
+- **A person sets it:** pressing with 4 kg brings it all the way in about 9 times of 10, and then it holds.
+- Soft or moist ground, a dug bed. A stronger motor does not help, the rover is too light.
+
+Turning twice as hard changes little: the rover lifts first anyway.
 
 **Does it hold then?** Share of cases that hold 1.5 times what the rover needs, wheel share 0.3 (pull divided by weight, **not measured yet**). Second number: the middle hold.
 
 | | Settled soil | Dug bed | Damp sand | Lawn | Dry sand |
 |---|---|---|---|---|---|
-| 2 kg | 66 of 100, 41 N | 84, 30 N | 98, 45 N | 61, 32 N | **0**, 5 N |
-| 3 kg | 77, 80 N | 88, 33 N | 95, 45 N | 80, 99 N | **0**, 5 N |
-| 5 kg | 85, 83 N | 82, 35 N | 89, 47 N | 89, 106 N | **0**, 6 N |
+| 2 kg | 10 of 100, 3 N | 40, 7 N | 92, 41 N | 6, 3 N | **0**, 4 N |
+| 3 kg | 23, 7 N | 56, 20 N | 94, 45 N | 18, 7 N | **0**, 5 N |
+| 5 kg | 43, 19 N | 66, 33 N | 86, 48 N | 43, 20 N | **0**, 6 N |
 
 The system team checked the formula with 66 pulls that others measured (`../hold_checked`, helper/attack-dart 0f54c6e7). Our second, much lower formula did not fit and is gone. They found no measured pull of a small screw with a thread in garden soil. **Above 49 N the plastic can break first.**
 
-**Important: half way in is much worse than it looks.** The line then pulls above the ground and levers the screw out. Left of the hold: 92 % all the way in, 67 % at 8 cm, **46 % at 6 cm, 28 % at 4 cm.** So under 8 cm: screw it out and try another spot.
+**Important: half way in is much worse than it looks,** and half way in is the usual case. The line then pulls above the ground and levers the screw out. Left of the hold: 92 % all the way in, 67 % at 8 cm, **46 % at 6 cm, 28 % at 4 cm.** So under 8 cm: screw it out and try another spot.
 
 ## 2. How one motor does everything
 
@@ -93,13 +100,13 @@ The system team checked the formula with 66 pulls that others measured (`../hold
 
 ## 5. What could kill the idea
 
-1. **The screw does not hold** in the garden test: under 1 kg in half of the pulls.
+1. **The rover is too light to push the screw in.** In settled soil the sums say so already. The first hour shows if they are right. **Or the screw does not hold** in the garden test: under 1 kg in half of the pulls.
 2. **The loop of line grips the turning neck** and winds itself round the spindle. The first hour shows it.
 3. **Soil jams the slot,** or the leaning screw does not let go. The first hour shows it too.
 4. **It is 35 cm tall.** On a 2 to 3 kg rover that is a mast: it can tip on a slope, and it hangs 1 cm above the ground when ready. A step or stone hits the point. Shorter means a shorter screw.
 5. **Nobody tells it when.** The rover must see the soft place *before* it, and must know if the screw held. Neither is solved here.
 6. **Dry sand all around.** The screw holds 5 N there. Then this machine is useless.
 
-**If 2, 3 or 4 kill it:** a person sets the same screw with the hand key and hooks the line in. Then only drum, motor box and a short tower stay. That is half the print, and the winding back is the same.
+**If 1, 2, 3 or 4 kill it:** a person sets the same screw with the hand key, pressing with about 4 kg, and hooks the line in. Then only drum, motor box and a short tower stay. That is half the print, and the winding back is the same.
 
 **Sums and drawing:** `holds.py` (section 1), `parts.py`, `check.py`, `sums.py`, `slice.py`, `render.py`.

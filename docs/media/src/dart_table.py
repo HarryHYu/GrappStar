@@ -55,7 +55,7 @@ class Piece:
 
 
 def pieces():
-    CF, CL = G.ppacf(), glass("petg_table", (0.62, 0.72, 0.80, 1), 0.16, 0.72); DR = G.pla("drill", "#ff6a13", 0.34); SOFT = G.tpu("soft", "#ff6a13"); P = Piece
+    CF, CL = G.ppacf(), clear_print(); DR = G.pla("drill", "#ff6a13", 0.34); SOFT = G.tpu("soft", "#ff6a13"); P = Piece
     # the order in which it is put together, left to right; the far row first
     far = [[P("frame", CF)], [P("drill_leg_L_auger", DR, flip=True)], [P("drill_leg_L", CF)], [P("drill_leg_R_auger", DR, flip=True)], [P("drill_leg_R", CF)],
            [P("leg_carrier", CF)], [P("coupler_L", CF)], [P("coupler_R", CF)], [P("deck", CF)], [P("deck2", CF)]]
@@ -64,13 +64,17 @@ def pieces():
     return far, near
 
 
-def row(groups, width, y, x0=0.0):
+def row(groups, width, y):
     """groups side by side over the width, pieces of one group one behind the other"""
-    w = [max(p.size[0] for p in g) for g in groups]; gap = (width - sum(w)) / max(1, len(groups) - 1); x = x0 - width / 2
+    w = [max(p.size[0] for p in g) for g in groups]; gap = (width - sum(w)) / max(1, len(groups) - 1); x = -width / 2; spots = []
     for g, wi in zip(groups, w):
         d = [p.size[1] for p in g]; yy = y + (sum(d) + 9 * (len(g) - 1)) / 2
-        for p, di in zip(g, d): p.put(x + wi / 2, yy - di / 2); yy -= di + 9
+        for p, di in zip(g, d):
+            p.put(x + wi / 2, yy - di / 2)
+            if max(p.size[:2]) < 32: spots.append((x + wi / 2, yy - di / 2, float(max(p.size[:2]))))
+            yy -= di + 9
         x += wi + gap
+    return spots
 
 
 # ------------------------------------------------------------------------------------------------ materials of the room
@@ -87,19 +91,32 @@ def paint(name, col, rough=0.7):
     n = N(name); g = n.noise(n.obj(), 260.0, 3.0, 0.6); return n.finish(n.bsdf(base=srgb(col), rough=rough, spec=0.3, normal=n.bump(g, 0.00012, 0.5)))
 
 
-def paper_mat():
-    n = N("paper"); p = n.obj(); g = n.noise(p, 900.0, 3.0, 0.7); b = n.noise(p, 14.0, 3.0, 0.6)
-    return n.finish(n.bsdf(base=n.mix(n.mul(b, 0.25), (0.60, 0.59, 0.56, 1), (0.52, 0.51, 0.49, 1)), rough=0.82, spec=0.2, normal=n.bump(g, 0.00006, 0.6)))
+def paper_mat(spots=()):
+    n = N("paper"); p = n.obj(); g = n.noise(p, 900.0, 3.0, 0.7); b = n.noise(p, 14.0, 3.0, 0.6); q = n.sep(p)
+    c = n.mix(n.mul(b, 0.25), (0.60, 0.59, 0.56, 1), (0.52, 0.51, 0.49, 1))
+    for x, y, size in spots:                                    # light that does not get under a small thing
+        dx, dy = n.sub(q[0], x * MM), n.sub(q[1], y * MM); d = n.math("SQRT", n.add(n.mul(dx, dx), n.mul(dy, dy)))
+        c = n.mix(n.remap(d, size * 0.30 * MM, (size * 0.60 + 6) * MM, 0.42, 0.0, smooth=True), c, (0.10, 0.09, 0.08, 1))
+    return n.finish(n.bsdf(base=c, rough=0.82, spec=0.2, normal=n.bump(g, 0.00006, 0.6)))
 
 
-def sky_mat():
-    """the evening outside: deep blue above, pale towards the ground"""
-    n = N("evening"); z = n.sep(n.obj())[2]; c = n.ramp(n.remap(z, 0.02, 0.15), [(0.0, srgb("#93a6c6")), (0.45, srgb("#4a6ca8")), (1.0, srgb("#223d70"))])
+def sky_mat(low):
+    """the evening outside: deep blue above, pale towards the ground; far trees, soft because they are far from the focus"""
+    n = N("evening"); q = n.sep(n.obj()); x, z = q[0], q[2]
+    c = n.ramp(n.remap(z, low, low + 0.085), [(0.0, srgb("#93a6c6")), (0.45, srgb("#4a6ca8")), (1.0, srgb("#223d70"))])
+    top = n.add(low - 0.004, n.mul(n.noise(n.comb(n.mul(x, 14.0), 0.0, 0.0), 1.0, 2.0, 0.5), 0.072))
+    c = n.mix(n.remap(n.sub(z, top), -0.022, 0.022, 1.0, 0.0, smooth=True), c, srgb("#22304e"))
     em = n.node("ShaderNodeEmission"); n.put(em.inputs[0], c); em.inputs[1].default_value = 1.15; return n.finish(em.outputs[0])
 
 
 def glass(name, col=(0.9, 0.95, 0.96, 1), rough=0.02, trans=1.0):
     n = N(name); return n.finish(n.bsdf(base=col, rough=rough, trans=trans, ior=1.5, spec=0.5))
+
+
+def clear_print():
+    n = N("petg_table"); w = n.node("ShaderNodeLayerWeight"); w.inputs["Blend"].default_value = 0.35; e = n.remap(w.outputs["Facing"], 0.25, 0.9, smooth=True)
+    c = n.mix(e, (0.62, 0.72, 0.80, 1), (0.20, 0.30, 0.42, 1))
+    return n.finish(n.bsdf(base=c, rough=0.14, trans=0.70, ior=1.5, spec=0.8))
 
 
 # ------------------------------------------------------------------------------------------------ helpers
@@ -121,19 +138,15 @@ def lathe(name, profile, m, seg=72, at=(0, 0, 0)):
 
 
 # ------------------------------------------------------------------------------------------------ the room
-def room(upright):
-    W = wood(); b = D.Build(); b.box((-900, -600, -32), (900, 520, 0), W, 4.0, 3); solid("table", b)
-    b = D.Build(); b.box((-258, -188, 0.02), (258, 188, PAPER), paper_mat(), 0.0); solid("paper", b)
-    wall = paint("wall", "#b9a68c"); white = paint("frame_white", "#d8d2c6", 0.4); Y = 640.0; L, Rr, z0, z1 = -250.0, 330.0, 45.0, 560.0
+def room(sheet, spots, low, back):
+    W = wood(); b = D.Build(); b.box((-900, -600, -32), (900, back, 0), W, 4.0, 3); solid("table", b)
+    (x0, x1), (y0, y1) = sheet; b = D.Build(); b.box((x0, y0, 0.02), (x1, y1, PAPER), paper_mat(spots), 0.0); solid("paper", b)
+    wall = paint("wall", "#b9a68c"); white = paint("frame_white", "#d8d2c6", 0.4); Y = 640.0; L, Rr, z0, z1 = -250.0, 330.0, 30.0, 560.0
     b = D.Build()
     for lo, hi in (((-1400, Y, -700), (L, Y + 40, 900)), ((Rr, Y, -700), (1400, Y + 40, 900)), ((L, Y, -700), (Rr, Y + 40, z0)), ((L, Y, z1), (Rr, Y + 40, 900))): b.box(lo, hi, wall, 0.0)
     solid("wall", b); b = D.Build()
     for lo, hi in (((L, Y - 6, z0), (L + 22, Y + 30, z1)), ((Rr - 22, Y - 6, z0), (Rr, Y + 30, z1)), ((L, Y - 28, z0 - 18), (Rr, Y + 30, z0 + 10)), ((L, Y - 6, z1 - 22), (Rr, Y + 30, z1)), ((30, Y + 8, z0), (48, Y + 26, z1))): b.box(lo, hi, white, 2.0)
-    solid("window", b); b = D.Build(); b.box((L - 200, Y + 230, -200), (Rr + 200, Y + 240, 800), sky_mat(), 0.0); solid("outside", b)
-    dark = G.plain("trees", "#1a2a44", 0.9, 0.1, tex=0.0, emit=0.12); r = np.random.default_rng(4); b = D.Build()
-    for x in np.arange(L - 80, Rr + 90, 11.0): b.ball((x + r.uniform(-5, 5), Y + 205 + r.uniform(-8, 8), z0 - 42 + r.uniform(-8, 20) + 14 * math.sin(x / 70.0)), r.uniform(12, 26), dark, (1, 0.3, 1))
-    solid("hedge", b)
-
+    solid("window", b); b = D.Build(); b.box((L - 200, Y + 230, -200), (Rr + 200, Y + 240, 800), sky_mat(low), 0.0); solid("outside", b)
 
 def mug(x, y):
     m = G.plain("mug", "#2f5d62", 0.18, 0.5, coat=0.4)
@@ -200,25 +213,29 @@ def tweezers(x, y, yaw):
 
 
 def glasses(x, y, yaw):
-    lens = glass("lens", (0.88, 0.94, 0.95, 1)); fr = G.plain("glassframe", "#2c2f34", 0.3); a = math.radians(yaw); c, s = math.cos(a), math.sin(a)
-    P = lambda u, v, z: (x + c * u - s * v, y + s * u + c * v, z); W = 72.0
-    bow = lambda u: -14.0 * (u / W) ** 2 * 2.0 + 14.0               # the front bends round the face
-    U = np.linspace(-W, W, 72); top = 44 - 3 * np.abs(U / W) ** 4; bot = 4.5 + 13 * np.exp(-(U / 11.0) ** 2) + 10 * np.abs(U / W) ** 6
-    V, F = [], []
-    for t in (0.0, 1.8):
-        for u, z0, z1 in zip(U, bot, top):
-            for k in range(9): V.append(P(u, bow(u) - t, z0 + (z1 - z0) * k / 8))
-    n, m9 = len(U), 9
-    for side in (0, 1):
-        o = side * n * m9
-        for i in range(n - 1):
-            for k in range(m9 - 1):
-                q = [o + i * m9 + k, o + (i + 1) * m9 + k, o + (i + 1) * m9 + k + 1, o + i * m9 + k + 1]; F.append(q if side == 0 else q[::-1])
-    b = D.Build(); b._add(V, F, lens); solid("glass_front", b)
-    tube_obj("glass_brow", [P(u, bow(u) - 0.9, z + 0.5) for u, z in zip(U[::5].tolist() + [W], top[::5].tolist() + [top[-1]])], 2.6, fr)
-    tube_obj("glass_low", [P(u, bow(u) - 0.9, z) for u, z in zip(U[::3].tolist() + [W], bot[::3].tolist() + [bot[-1]])], 1.0, fr)
+    """clear workshop glasses: one wrapped lens, side shields, the arms open"""
+    lens = glass("lens", (0.80, 0.90, 0.94, 1), 0.03, 0.93); edge = glass("lens_edge", (0.55, 0.72, 0.82, 1), 0.08, 0.75); fr = G.plain("glassframe", "#2c2f34", 0.3); arm = G.plain("glassarm", "#3d5a78", 0.35)
+    a = math.radians(yaw); c, s = math.cos(a), math.sin(a); P = lambda u, v, z: (x + c * u - s * v, y + s * u + c * v, z); W = 72.0
+    bow = lambda u: 20.0 - 34.0 * abs(u / W) ** 2.4              # the front wraps round the face
+    def sheet(name, pts_bot, pts_top, mat, t=2.0, k=9):
+        V, F = [], []; n = len(pts_bot)
+        for off in (0.0, t):
+            for p0, p1 in zip(pts_bot, pts_top):
+                for i in range(k): q = np.array(p0) + (np.array(p1) - np.array(p0)) * i / (k - 1); V.append(P(q[0], q[1] - off, q[2]))
+        for side in (0, 1):
+            o = side * n * k
+            for i in range(n - 1):
+                for j in range(k - 1):
+                    qd = [o + i * k + j, o + (i + 1) * k + j, o + (i + 1) * k + j + 1, o + i * k + j + 1]; F.append(qd if side == 0 else qd[::-1])
+        b = D.Build(); b._add(V, F, mat); solid(name, b)
+    U = np.linspace(-W, W, 72); top = 50 - 4 * np.abs(U / W) ** 4; bot = 5 + 16 * np.exp(-(U / 11.0) ** 2) + 8 * np.abs(U / W) ** 6
+    sheet("glass_front", [(u, bow(u), z) for u, z in zip(U, bot)], [(u, bow(u), z) for u, z in zip(U, top)], lens)
+    tube_obj("glass_brow", [P(u, bow(u) - 1.0, z + 1.0) for u, z in zip(U[::5].tolist() + [W], top[::5].tolist() + [top[-1]])], 3.4, fr)
+    tube_obj("glass_low", [P(u, bow(u) - 1.0, z) for u, z in zip(U[::3].tolist() + [W], bot[::3].tolist() + [bot[-1]])], 1.3, edge)
     for k in (1, -1):
-        tube_obj(f"temple{k}", [P(k * W, bow(W), 36), P(k * (W + 2), bow(W) + 30, 33), P(k * (W - 2), bow(W) + 90, 24), P(k * (W - 8), bow(W) + 120, 9), P(k * (W - 12), bow(W) + 132, 2.6)], [3.0, 2.8, 2.4, 2.4], fr)
+        sheet(f"shield{k}", [(k * W, bow(W), 13), (k * (W + 2), bow(W) - 20, 17), (k * (W + 3), bow(W) - 40, 28)], [(k * W, bow(W), 46), (k * (W + 2), bow(W) - 20, 45), (k * (W + 3), bow(W) - 40, 36)], edge, t=1.6)
+        tube_obj(f"shield_rim{k}", [P(k * (W + 3), bow(W) - 40, 36), P(k * (W + 3), bow(W) - 40, 28), P(k * (W + 2), bow(W) - 20, 17), P(k * W, bow(W), 13)], 1.2, fr)
+        tube_obj(f"temple{k}", [P(k * (W + 1), bow(W), 45), P(k * (W + 5), bow(W) - 45, 39), P(k * (W + 8), bow(W) - 95, 27), P(k * (W + 9), bow(W) - 122, 14), P(k * (W + 7), bow(W) - 140, 3.2)], [3.6, 3.4, 3.2, 3.2], arm)
 
 
 def phone(x, y):
@@ -238,24 +255,34 @@ def phone(x, y):
     b.cyl(c - up * 44, c - up * 38, 9.0, stand); solid("stand", b); slab("clamp", (-20, -6, -44), (20, 6, -36.5), stand, 1.5)
 
 
-def lights():
+def lights(clear):
     E.world((0.010, 0.016, 0.034), 1.0)
-    A = E.area; k = 1.0
-    A("lamp", (-0.78, -0.16, 0.58), (0.05, 0.02, 0.0), (0.20, 0.20), 8.5 * k, (1.0, 0.70, 0.42))
-    A("room", (0.25, -0.75, 0.95), (0.0, 0.0, 0.0), (0.9, 0.9), 2.6 * k, (1.0, 0.86, 0.70))
-    A("dusk", (0.10, 0.60, 0.42), (0.0, -0.05, 0.0), (0.50, 0.30), 2.2 * k, (0.45, 0.62, 1.0))
-    A("wall", (-0.85, 0.10, 0.45), (-0.35, 0.64, 0.12), (0.25, 0.25), 2.4 * k, (1.0, 0.66, 0.36))
+    A = E.area
+    A("lamp", (-0.78, -0.16, 0.52), (0.05, 0.02, 0.0), (0.18, 0.18), 8.5, (1.0, 0.70, 0.42))
+    A("room", (0.25, -0.75, 0.95), (0.0, 0.0, 0.0), (0.9, 0.9), 2.6, (1.0, 0.86, 0.70))
+    A("dusk", (0.10, 0.60, 0.42), (0.0, -0.05, 0.0), (0.50, 0.30), 2.2, (0.45, 0.62, 1.0))
+    A("wall", (-0.85, 0.10, 0.45), (-0.35, 0.64, 0.12), (0.25, 0.25), 2.4, (1.0, 0.66, 0.36))
+    ln = bpy.data.collections.new("clear_only")                  # an edge light that only the clear covers get
+    for o in clear: ln.objects.link(o)
+    c = np.mean([np.array(o.matrix_world.translation) for o in clear], axis=0)
+    for name, off in (("edge_back", (0.10, 0.30, 0.09)), ("edge_side", (0.32, 0.02, 0.07))):
+        A(name, tuple(c + off), tuple(c), (0.05, 0.30), 0.55, (0.75, 0.86, 1.0)); bpy.data.objects[name].light_linking.receiver_collection = ln
 
 
 def scene(upright):
-    far, near = pieces(); row(far, 450.0, 84.0); row(near, 440.0, -92.0)
-    room(upright); lights()
+    far, near = pieces()
     if not upright:
-        mug(-285, 355); phone(300, 250); iron(-352, 95); screws(286, 40); lid_with_inserts(312, -45); hex_key(276, -132); cutters(-274, -60, 66); tweezers(-316, -50, 80); glasses(-160, 262, 6)
-        E.camera((0.0, -0.74, 0.50), (0.0, 0.055, 0.0), lens=41.0, fstop=7.1, focus=(0.0, -0.03, 0.01), shift=(0.0, 0.07))
+        sheet = ((-242, 242), (-185, 185)); spots = row(far, 436.0, 84.0) + row(near, 424.0, -92.0)
     else:
-        mug(-170, 400); phone(175, 330); iron(-165, 275); glasses(35, 250, 8); screws(-205, -250); lid_with_inserts(-85, -262); hex_key(5, -262); cutters(175, -235, 8); tweezers(150, -288, -6)
-        E.camera((0.0, -0.95, 1.02), (0.0, 0.055, 0.0), lens=55.0, fstop=8.0, focus=(0.0, -0.03, 0.01), shift=(0.0, 0.02))
+        sheet = ((-128, 128), (-285, 290)); spots = row(far[:5], 222.0, 188.0) + row(far[5:], 210.0, 45.0) + row(near[:5], 222.0, -108.0) + row(near[5:], 214.0, -232.0)
+    names = {"hatch", "cover_belly", "cover_top"}; clear = [o for o in bpy.data.objects if o.name.split(".")[0] in names]
+    room(sheet, spots, -0.085 if upright else -0.038, 600 if upright else 520); lights(clear)
+    if not upright:
+        mug(-250, 375); phone(290, 195); iron(-330, 175); glasses(-95, 330, 8); cutters(-273, 8, 80); tweezers(-307, 14, 84); screws(264, 62); lid_with_inserts(283, -12); hex_key(246, -82)
+        E.camera((0.0, -0.751, 0.447), (0.0, 0.055, 0.0), lens=45.0, fstop=7.1, focus=(0.0, -0.03, 0.01), shift=(0.0, 0.066))
+    else:
+        screws(-178, 352); lid_with_inserts(-70, 360); hex_key(-8, 346); cutters(170, 356, 4); tweezers(130, 322, -5); glasses(-56, 540, 3); iron(-193, 488); mug(72, 502); phone(150, 432)
+        E.camera((0.0, -0.710, 0.643), (0.0, 0.056, 0.0), lens=52.0, fstop=7.1, focus=(0.0, -0.03, 0.01), shift=(0.0, 0.025))
     return far + near
 
 
@@ -265,6 +292,13 @@ def main():
         k, v = q.split("=", 1); OPT[k] = v
     G.OPT["bevel_samples"] = 4; R.clean(); R.setup(w, h, spp, threads=int(OPT.get("threads", os.cpu_count())), exposure=float(OPT.get("ev", 0.25)), noise=0.015)
     groups = scene(int(OPT.get("upright", 0)))
+    if "report" in OPT:
+        from bpy_extras.object_utils import world_to_camera_view as W2C
+        bpy.context.view_layer.update(); sc = bpy.context.scene
+        for o in sc.objects:
+            if o.type != "MESH" or o.name.startswith(("wall", "table", "outside", "window")): continue
+            q = np.array([W2C(sc, sc.camera, o.matrix_world @ Vector(c))[:2] for c in o.bound_box]); lo, hi = q.min(0), q.max(0)
+            if lo.min() < 0.01 or hi.max() > 0.99: print("at the edge:", o.name, lo.round(3), hi.round(3))
     if "report" in OPT:
         for g in groups:
             for p in g: print(f"{p.name:20} ways {p.ways:4d}  lies {p.size.round(1)}")

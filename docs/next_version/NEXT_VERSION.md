@@ -22,7 +22,7 @@
 - **Path B: throw a plough.** No motor, no battery in it. 0.5 kg, light thrower, 1.7 kg in all. In dry sand it is the best thing we know. In garden soil nobody knows.
 - **The points: 77 for the screw, 73 for the plough.** With only the one screw that is drawn it is 72. If the plough only skates in settled soil it gets 67. If saving a robot that is already stuck counts double, the plough leads. A gap this small says nothing.
 - **Both paths need the same low winch.** So nothing is lost by starting there.
-- **Added 23 December 2026: which first?** **Changed on 24 December: nobody can say yet, and most likely no machine.** On the 23rd this line said "path A in a small version, the screw set before the crossing". Today's sums for a 3 kg rover, of 100 imagined places: no machine 58, a scoop 32 (half of it only laid out by hand), the small screw 9. The small rover cannot press the screw deep enough into settled soil. Two cheap tests decide: the small screw by hand, and the sand day with turning wheels. Page: `which_way/`.
+- **Added 23 December 2026: which first?** **Changed on 24 December: nobody can say yet, and most likely no machine.** On the 23rd this line said "path A in a small version, the screw set before the crossing". Today's sums for a 3 kg rover, of 100 imagined places: no machine 58, a scoop 32 (half of it only laid out by hand), the small screw 10. The small rover cannot press the screw deep enough into settled soil. Two cheap tests decide: the small screw by hand (the first hour), and the sand day with turning wheels. Page: `which_way/`.
 - The present machine is the wrong road to 150 N. It is still the right thing to finish as a test bench. Section 6 says why.
 
 ## 2. What the job asks for

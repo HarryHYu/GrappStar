@@ -15,9 +15,11 @@ For the machine in [set_before](../../docs/next_version/set_before/machine/MACHI
 ## What it does
 
 1. `ready`, then **hold** "screw in": right until 14 turns or the limit. Then it stands.
-2. The screw's head is free: `letgo`. Under 10 turns it refuses (hold "out again", or `letgo anyway`).
+2. **Before `letgo`, a person looks:** do the rear wheels stand on the ground? How deep is the screw really? Then the rover pulls gently: does it hold? Only then `letgo`. Under 10 turns it refuses (hold "out again", or `letgo anyway`).
 3. **Hold** "lift": left until it is up again. It stands.
 4. Drive across. Stuck: **hold** "wind": left until the limit, or 60 turns.
+
+**14 turns do not mean 14 turns deep.** The program counts turns, it does not feel depth. In settled garden soil a 3 kg rover lifts *itself* when the screw is about 4 cm in (96 of 100 calculated cases, the drawing's team). The motor then turns on easily, the limit never comes, the count reaches 14, and the screw is still only about 4 cm in. No sensor sees this. Under 8 cm: hold "out again" and try another spot.
 
 "On the table" (`table`) only turns right or left while held, with the same limits.
 
@@ -41,5 +43,6 @@ For the machine in [set_before](../../docs/next_version/set_before/machine/MACHI
 ## Open
 
 - The pretended motor is only as good as its numbers: free and standing current were measured on a pair, speed and turning force never.
+- Nothing on the machine notices that the rover lifts itself: a person must look.
 - If the machine changes, `turns`, `min` and "lift" may change with it.
 - Sources: [driver chip](https://www.ti.com/lit/ds/symlink/drv8833.pdf) (10.8 V, 11.8 V, 0.2 V), [driver board](https://www.pololu.com/product/2130) (cut on the back).

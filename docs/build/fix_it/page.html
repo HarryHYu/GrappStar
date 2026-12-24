@@ -49,18 +49,18 @@ function list(a){var o=el("ol");a.forEach(function(t){o.append(el("li","",t))});
 var ST={dart_off:"Dart: loop plug OUT, USB OUT",dart_on:"Dart: loop plug IN, USB OUT",dart_usb:"Dart: USB IN, loop plug OUT",base_off:"Launcher: battery OUT, USB OUT",base_usb:"Launcher: USB IN, battery OUT",base_on:"Launcher: USB IN, battery IN. Hands away"};
 var MT={VOLT:"Meter on volts: V with the straight line",OHM:"Meter on ohms: the sign &Omega;",BEEP:"Meter on beep: the sound waves"},TAG={fix:["","Do this"],ok:["ok","This is normal"],stop:["stop","Stop"],help:["","How to"]};
 /*SEARCH*/
-var STOP=" a an the it its is are am was i we you my your our to of on in at and or but so do does did not just keep keeps really all too very this that thing something there theres be been has have had with for when while they them us me lol pls help way out up can will should get got gets than as if ".split(" ");
+var STOP=" a an the it its is are am was i we you my your our to of on in at and or but so do does did not wont cant doesnt dont didnt isnt couldnt just keep keeps really all too very this that thing things thingy something someone bit stuff af rly why what everything there theres be been has have had with for when while they them us me lol pls help way out up can will should get got gets than as if ".split(" ");
 function norm(s){return s.toLowerCase().replace(/<[^>]+>/g," ").replace(/['\u2019]/g,"").replace(/[^a-z0-9]+/g," ").trim().split(" ").filter(Boolean)}
-function stem(w){return w.length>5&&/ing$/.test(w)?w.slice(0,-3).replace(/(.)\1$/,"$1"):w.length>4&&/ed$/.test(w)?w.slice(0,-2).replace(/(.)\1$/,"$1"):w.length>3&&/[^s]s$/.test(w)?w.slice(0,-1):w}
+function stem(w){if(w.length>5&&/[^aeiou]in$/.test(w))w+="g";return w.length>5&&/ing$/.test(w)?w.slice(0,-3).replace(/(.)\1$/,"$1"):w.length>4&&/ed$/.test(w)?w.slice(0,-2).replace(/(.)\1$/,"$1"):w.length>3&&/[^s]s$/.test(w)?w.slice(0,-1):w}
 function near(a,b){/* one letter wrong, missing, too many or two swapped */if(Math.abs(a.length-b.length)>1||a.length<5)return false;var i=0,j=a.length-1,k=b.length-1;while(i<a.length&&a[i]==b[i])i++;while(j>=i&&k>=i&&a[j]==b[k]){j--;k--}return j-i<=0&&k-i<=0||j-i==1&&k-i==1&&a[i]==b[k]&&a[j]==b[i]}
 function words(s){return norm(s).map(stem).filter(function(w){return STOP.indexOf(w)<0})}
-var IDX=null;
-function index(){IDX={f:T.faults.map(function(f){return{f:f,t:words(f.t),r:(f.w||[]).map(function(s){return norm(s)}),w:(f.w||[]).map(words),m:words(f.m)}}),n:{}};IDX.f.forEach(function(x){var s={};x.t.concat.apply(x.t,x.w).forEach(function(w){s[w]=1});Object.keys(s).forEach(function(w){IDX.n[w]=(IDX.n[w]||0)+1})})}
+var IDX=null,SAME={};
+function index(){SAME={};(T.same||[]).forEach(function(l){l=l.map(stem);l.forEach(function(w){SAME[w]=(SAME[w]||[]).concat(l)})});IDX={f:T.faults.map(function(f){return{f:f,t:words(f.t),r:(f.w||[]).map(function(s){return norm(s)}),w:(f.w||[]).map(words),m:words(f.m)}}),n:{}};IDX.f.forEach(function(x){var s={};x.t.concat.apply(x.t,x.w).forEach(function(w){s[w]=1});Object.keys(s).forEach(function(w){IDX.n[w]=(IDX.n[w]||0)+1})})}
 function hit(q,L){var b=0;L.forEach(function(w){b=Math.max(b,w==q?1:q.length>3&&w.indexOf(q)==0||w.length>3&&q.indexOf(w)==0?.8:near(q,w)?.7:0)});return b}
-function search(s){if(!IDX)index();var Q=words(s),R=[],raw=" "+norm(s).join(" ")+" ";if(!Q.length)return R;IDX.f.forEach(function(x,i){var p=0;Q.forEach(function(q){var r=Math.log(1+IDX.f.length/(IDX.n[q]||1)),h=hit(q,x.t);x.w.forEach(function(l){h=Math.max(h,hit(q,l)*.95)});h=Math.max(h,.3*hit(q,x.m));p+=r*h});
+function search(s){if(!IDX)index();var Q=words(s),R=[],raw=" "+norm(s).join(" ")+" ";if(!Q.length)return R;IDX.f.forEach(function(x,i){var p=0,k0=0;Q.forEach(function(q){var r=Math.log(1+IDX.f.length/(IDX.n[q]||(SAME[q]?8:1))),h=hit(q,x.t);x.w.forEach(function(l){h=Math.max(h,hit(q,l)*.95)});if(h<.7)(SAME[q]||[]).forEach(function(s){if(x.t.indexOf(s)>=0)h=Math.max(h,.7);else if(x.w.some(function(l){return l.indexOf(s)>=0}))h=Math.max(h,.6)});h=Math.max(h,.3*hit(q,x.m));p+=r*h;if(h>=.9)k0=1});
  x.w.forEach(function(l){var k=l.filter(function(w){return hit(w,Q)>=.7}).length;if(l.length>1&&k==l.length)p+=2*l.length});
  x.r.forEach(function(l){if(l.length>1&&raw.indexOf(" "+l.join(" ")+" ")>=0)p+=1.5*l.length});
- if(p>1.2)R.push([p+(x.f.d?.4*p:0),i])});
+ if(p>1.2)R.push([p+(x.f.d&&k0?.4*p:0),i])});
  R.sort(function(a,b){return b[0]-a[0]||a[1]-b[1]});var seen={},o=[];R.forEach(function(r){var f=IDX.f[r[1]].f;if(!seen[f.go]){seen[f.go]=1;o.push(f)}});return o.slice(0,5)}
 /*END*/
 var want="";

@@ -53,3 +53,82 @@ Page 11 was the four drill ends. They decide nothing before the hand-in (DOES_IT
 **What tripped them, and what is different now:** the sticks must stand at 10 o'clock before the wheels are locked (now a step on both pages). The morning ran past 10 o'clock (now: at 10 finish the round and stop, the missing rounds on the next dry morning). The practice pull is now a turned one. A guessed push must carry the word "guess" into the answer. "Too close to call" is now said to be the answer. The push table has a column for D 1.5. It already goes half way to our guess of 0.7 (see TURNED_DECIDES.md), and says "again" where the helper pushes the cart. The boxes stand in the order of pulling. Without spokes the wheels cost about an hour more, so page 11 says: best with spokes, or the printed cart.
 
 **Not solved:** 18 pulls in 4 hours will be tight. The pages changed after this second play and nobody has played them again.
+
+## Played a third time: three places, three fresh readers
+
+24 December 2026, on paper, invented kilos. All minutes are GUESSED by the readers, nobody was in the sand.
+
+| | windy beach, people, dogs | river sand 3 x 4 m | the adult comes an hour late |
+|---|---|---|---|
+| whole rounds | 5 | 4 (room for 4, time for 5) | 4 |
+| answer | too close to call | none, and strictly no pull: nobody had the owner's yes | none |
+| one round | 33 to 43 min | about 34 min | 25 to 30 min |
+| where it goes | turning over sand, sticks on and off | the same | the same, and one round done again for a forgotten pin |
+
+**Six rounds fit in nobody's morning.** Five is the likely number. The rule "five count" was there already, so it stays.
+
+| What went wrong | What is different now |
+|---|---|
+| Turned pull: one hand too many. The helper should hold the ruler and both sticks, and the sticks fall when the pins come out | ruler filmed first and laid down, the helper holds both cross sticks, only then the pins come out |
+| Turned pull: for 4 seconds nobody watches the cord | **not solved.** Both look round before the count. With two people it stays so |
+| Dogs, children, strangers: only "strangers: stop" | nobody within 10 steps (GUESSED), else no pull. In a pull: Stop, cord slack, wait |
+| Is a stopped pull, or a forgotten pin, a new round? One reader lost 17 minutes and with them the fifth round | only this pull again, if it is seen at once. **My decision, made before any pull.** Stone or broken: the whole round, as before |
+| Helper late: is a small pull alone allowed? | alone no digging and no pull |
+| Owner's yes and cables asked on the evening of a holiday | "days before" on page 11, "ask its owner" on page 1, 30 December. Beach: ask the council, or look at the sign at the entrance |
+| No word about the size of the place, or about using a lane twice | 4 m long, lanes 40 cm from middle to middle, an old lane turned over again counts (the long sheet always said "fresh or freshly loosened") |
+| "Next dry morning": from the start or go on? | go on with the next round (as in SAND_ANSWERS) |
+| Middle one of five rounds, and "5 of 6" with five | the third, and all five (as in the long sheet) |
+| The packing list stood on the page for the morning, without pins, bottles, string, scissors, hats, plasters | on page 11, "Pack tonight", complete |
+| Form in plastic: a pencil does not write on it. Wind takes it | form clipped on a board, the other pages in plastic |
+| Wind takes the towel | knot it loosely |
+| Scale shows the highest number only for seconds | say it aloud, the helper writes, the film hears it |
+| Jar without a name, hot car, pins left in the sand | step 7, "Home" |
+
+Every reader found the strong tape unused. It stays: it is there for a pin that breaks. Page 10 disturbed nobody and is unchanged. **Lost for this:** page 11 has smaller letters (10.6 points instead of 11.5). It is read at the table. The new pages were not played again.
+
+## Is six rounds a wrong plan? Four are enough
+
+CALCULATED from guesses, nobody has pulled ([four_rounds.py](../../next_version/which_ground/four_rounds.py), [four_rounds.txt](../../next_version/which_ground/four_rounds.txt)). The minutes are those of the three readers.
+
+| Of 100 mornings, done are at least | 4 rounds | 5 | 6 |
+|---|---|---|---|
+| three pulls a round, as it was | 92 | 70 | 31 |
+| the same, helper one hour late | 44 | 5 | 0 |
+| two pulls a round, locked and turned | 99 | 97 | 89 |
+| the same, helper one hour late | 87 | 63 | 31 |
+| **only turned, locked first and last: the page now** | 100 | 100 | 100 |
+| **the same, helper one hour late** | 100 | 98 | 94 |
+
+| Two equal pulls differ by 30 % | 4 rounds | 5 | 6 |
+|---|---|---|---|
+| Machine, truth 1.7 kg (our guess): possible / too close / none | 79 / 21 / 0 | 80 / 20 / 0 | 80 / 20 / 0 |
+| Machine, truth 3.0 kg | 0 / 30 / 69 | 0 / 31 / 68 | 0 / 29 / 71 |
+| Locked : free, wrong yes / yes is missed | 1.6 / 39 | 0.7 / 45 | 1.3 / 22 |
+| Locked : turned, wrong yes / yes is missed | 1.9 / 3 | 0.9 / 3 | 1.7 / 0 |
+
+- **The machine does not need more rounds.** The doubt sits in the helper's push, the same in every round.
+- **So the rule is "four count" and no longer "five count",** as before only when the clock, rain or a broken part ended the morning. With four or five rounds all must be over 1. Six stay the goal, because the sixth halves the missed yes for free wheels.
+- **Which pull decides nothing about the machine?** LOCKED and FREE. **Both have left the rounds (decided by the parent session, 24 December, before any pull).** A round is one TURNED pull, the sticks stay on all morning. LOCKED stays as the first and the last pull: the two show if the sand changed. (I had also written "under 2.1 kg the cart was hardly stuck". That rule is gone: `helper/patent` calculated that it throws away 10 to 15 of 100 good mornings and does not catch the bad ones. The ruler in the film does.) At the end, if they are still fresh, comes one pull with a plain wooden stick (`docs/report/WHAT_IS_EACH_TEST_WORTH.md` says it tells more than three free pulls). 8 pulls and the stick, not 18. **Lost:** a yes or no to "do free wheels help?", "how many times easier", and the outside part of the cart paper.
+- **The pins stay in while you dig,** also for TURNED: without them the helper would have to hold the sticks all the time and could not dig.
+- **Sticks at 11 and at 10.** Found by the helper who checked the cart: with the stick tied along the thick spoke and leaning back, the pins miss their holes, and LOCKED could break a thin spoke. Now the stick is tied to the two thin spokes, pins first.
+- **A "no" with four rounds** for free wheels, on a day of its own: over 1 in 1 or fewer, not 2. Found by the owner of the sand papers: 2 of 4 would be a wrong no in 35 of 100 cases, not 7.
+- **The cart paper keeps its own rule:** under five rounds no result outside.
+- **Weak point:** the minutes are guesses of three readers, and at 40 % difference between equal pulls the wrong yes with four rounds is 3 of 100.
+
+**Four seconds without eyes on the cord:** the film shows cart, cord and scale, and "a jerk or a crack: stop at once" stands in the step.
+
+## Pages 11 and 12 as they were sent, played by three more readers
+
+24 December 2026, on paper, kilos invented (truth of the invented day: middle T 1.2, push 0.8, together 2.0). Minutes and effects in kg are GUESSED by the readers. **Pages not changed, they are frozen.** Only what changes the verdict or hurts:
+
+| What | Who | Effect | Fewest words |
+|---|---|---|---|
+| **"Middle one = the two in the middle": of the row on paper, or by size?** In the row it was 1.3 + 0.8 = 2.1, "too close", not 2.0, "possible". The same on page 11: D 1.4, S 1.9, "again" | one had to guess, one took it right | 0.1 kg here, any size on another day | "Sort by size first." |
+| **The scale is on lb in the morning.** Page 11 finds it, page 12 lets one circle "lb" and go on | could happen to all three | 1.2 reads 2.6, with the push 3.4: "none". Whoever types the 2 litres into the chat is saved, by hand nobody is | "4.4? Change to kg." |
+| **The student pulls before the helper turns** | could happen | the scale keeps the peak, up to a locked pull | "Both start on one." |
+| **The helper leans or pushes without noticing** | happened to the new helper, twice | 0.3 to 1 kg too low, towards a false "possible" | "Felt a push? Say so, again." |
+| **A helper who was not at the practice** | all of the third play | the push on the page is another person's | "New helper: push 0.7 and guess", it stands only on page 11 |
+| **Face over the sticks, hands at "Stop"** stand only on the adult's sheet | happened to the new helper | a stick in the face | "Helper: face away from the sticks. Stop: hands off." |
+| Tape instead of pins: page 12 speaks only of pins | the toy truck | one wheel stays locked, T too high | "Tape: count four open." |
+
+Two came to 2.0 kg, "possible", the third could not finish the sum without a push. Everything ended between 9:40 and 9:45. Fine: the push table, the stop numbers, lb on page 11, the time.

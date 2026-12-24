@@ -38,8 +38,8 @@ throw, a winch should pull
 
 9
 00:00:58,000 --> 00:01:05,960
-Printed launcher parts. The rest is still
-a drawing.
+Printed so far: the dart and these test
+pieces. The launcher is still a drawing.
 
 10
 00:01:06,000 --> 00:01:08,960

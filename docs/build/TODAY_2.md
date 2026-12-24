@@ -1,6 +1,6 @@
 # The launcher starts: 50 minutes first
 
-**When the printer is free, after the garden plate. A very small print. The winch, two big prints, waits until both competitions are handed in.**
+**Only after a written yes from the police and when both competitions are handed in. First a very small print, then the winch, two big ones.**
 
 Drill test said NO? Then not yet: read your plan, folder 2_AFTER_THE_DRILL_TEST. **Launcher files from before 24 December (evening) are wrong: throw them away.**
 
@@ -18,7 +18,7 @@ Then the sheet `Try_the_keys` with one steel bearing (47 mm wide, 20 mm hole). *
 
 Each one joins a steel bearing to its gear. Without it the gear does not turn along. One nose is wide, one is narrow: use the one that fits the slot. Tiny, so do not lose them.
 
-### 3. After both hand-ins, two mornings: the winch
+### 3. All three good? Then the winch
 
 ![The nine parts of the first plate](today/first_plate.jpg)
 
@@ -32,7 +32,7 @@ PLA. **Stop only when it is more than a quarter off,** then send a photo. (Roll 
 
 ![The finished winch lifts a bottle. That is the goal](today/winch_test.jpg)
 
-Let the plate get cold. Open `BOOK_1_launcher_by_hand` at page 4: clean, check, build, test. You turn a crank and the drum turns along. Turn back, and the drum is free.
+Let the plate get cold. Take the sheet `The_winch_evening`: clean, build, try, first pull. You turn a crank and the drum turns along. Turn back, and the drum is free.
 
 ### Done?
 
@@ -40,6 +40,6 @@ Let the plate get cold. Open `BOOK_1_launcher_by_hand` at page 4: clean, check, 
 - [ ] All three good
 - [ ] Winch, both prints
 
-**Then stop.** Before both hand-ins only the keys, your hands stay with the tests. Plates 2 to 7 come after the winch. No spring goes on: first the police answer in writing, and an adult is there.
+**Then stop.** Nothing on this page is printed before both hand-ins **and a written yes from the police,** also not the keys. No spring goes on before BOOK_1 says so, and an adult is there.
 
 Times and weights are calculated. The pictures are drawn by a computer.

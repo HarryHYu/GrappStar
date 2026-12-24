@@ -7,20 +7,35 @@ measured.csv is for tests without a file of their own:  id,value,tries,note     
 Writes RESULT.md, result.csv, result.png.  It only reads the guesses, it never changes them."""
 import csv, math, os, re, statistics as st, sys
 H = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(H+"/../../.."); sys.path[:0] = [H, ROOT+"/testkit"]
-sys.path.append(ROOT+"/docs/next_version/anchor_tests"); import garden_analyse as garden, collect
+sys.path.append(ROOT+"/docs/next_version/anchor_tests"); sys.path.append(ROOT+"/docs/next_version/which_ground"); import garden_analyse as garden, collect, sand_short, number_limits as limits
 THREE, PLAN, CART = ("thick stick", "long screw", "middle stick"), 12, ("cart locked", "cart free", "cart turned")
+def whole_cart(t, sel, what):
+    """the cart in the sand: only its own whole rounds, not the locked cart beside the scoop and not what was left of a spoiled round"""
+    if "one scoop" in sel.values() or "cart half speed" in sel.values() or what.startswith("half"): return t
+    ok = lambda r: (r["end"] or "").strip().lower() in ("out", "limit"); by = {}; [by.setdefault(r["round"], {}).setdefault(r["piece"].strip().lower(), []).append(ok(r)) for r in t if (r["end"] or "").strip()]
+    cart = {n: {k: any(v) for k, v in q.items() if k in CART} for n, q in by.items() if "one scoop" not in q and set(q) & {"cart free", "cart turned"}}; kinds = sand_short.plan({k: {n for n, q in cart.items() if k in q} for k in CART})          # three FREE pulls at the end are no part of a round
+    return [r for r in t if r["piece"].strip().lower() not in CART or r["piece"].strip().lower() == "cart free" and "cart free" not in kinds or r["round"] in cart and all(cart[r["round"]].get(k) for k in kinds)]
 def early(t, src, pieces, soil, over=False):
-    """before the planned number of whole rounds nothing is compared: 12 in the same garden ground, 6 with the cart in the sand (5 when the morning was over, line "# ended: dry sand"), 5 with the scoop"""
+    """before the planned number of rounds nothing is compared: 12 pulled in the same garden ground, at least 8 of them whole, 6 with the cart in the sand (4 when the morning was over, line "# ended: dry sand"), 5 with the scoop"""
     ok = lambda r: (r["end"] or "").strip().lower() in ("out", "limit"); P = [dict(round=int(r["round"]), piece=r["piece"].strip().lower(), end=(r["end"] or "").strip().lower()) for r in t if (r["round"] or "").strip().isdigit() and (soil is None or r["soil"].strip().lower() == soil) and (r["end"] or "").strip()]
-    if src == "garden": return bool(set(pieces) & set(THREE)) and garden.whole_rounds(P)[0] < PLAN
+    if src == "garden": return bool(set(pieces) & set(THREE)) and bool(garden.early(P))
     if not set(pieces) <= {*CART, "one scoop"}: return False
-    kinds = {"one scoop", "cart locked"} if "one scoop" in pieces else {p["piece"] for p in P} & set(CART); there = [{p["round"] for p in P if p["piece"] == k and ok(p)} for k in kinds]; return not there or len(set.intersection(*there)) < (5 if "one scoop" in pieces or over else 6)
+    kinds = {"one scoop", "cart locked"} if "one scoop" in pieces else set(sand_short.plan({k: {p["round"] for p in P if p["piece"] == k} for k in CART})); there = [{p["round"] for p in P if p["piece"] == k and ok(p)} for k in kinds]; return not there or len(set.intersection(*there)) < (5 if "one scoop" in pieces else 4 if over else 6)
 F = lambda s: float(s) if s not in ("", None) else None
 n3 = lambda x: "-" if x is None else f"{x:.3g}" if abs(x) < 1000 else f"{x:.0f}"
 def rows_of(p): return list(csv.DictReader(l for l in open(p, encoding="utf-8-sig") if l.strip() and not l.startswith("#")))
 def num(s):
     try: return float((s or "").replace(",", "."))
     except ValueError: return None
+UNIT = {g["id"]: (g["unit"], F(g["low"]), F(g["high"])) for g in csv.DictReader(open(H+"/predictions.csv", encoding="utf-8"))}
+def cannot(id, t):
+    """what is wrong with a number typed into measured.csv, or "". The table check has its own limits; all others: the unit of the guess"""
+    if id in ("TABLE-bag-back", "TABLE-bag-out", "TABLE-back", "TABLE-out"): return limits.why("table_g", t)
+    unit, lo, _ = UNIT.get(id, ("", None, None)); v = limits.number(t, signed=lo is None or lo < 0); n = re.fullmatch(r"of (\d+)", unit or "")
+    if v is None: return f"'{t}' is not a number that can be here"
+    if unit in ("g", "mm") and 0 < v < 1 and not (lo and lo < 1): return f"{t} {unit} cannot be, is it kg or cm?"
+    if n and v > int(n[1]): return f"{t} {unit} cannot be"
+    return f"{t} cannot be, 0 = no, 1 = yes" if unit == "yes or no" and v not in (0, 1) else ""
 def pulls(rows, col, piece, soil=None):
     """[(round, kg, stopped at the limit)]"""
     return [(r["round"], num(r[col]), (r["end"] or "").strip().lower() == "limit") for r in rows if r["piece"].strip().lower() == piece and (soil is None or r["soil"].strip().lower() == soil) and num(r[col]) is not None and (r["end"] or "").strip().lower() not in ("broke", "stone")]
@@ -38,7 +53,13 @@ class Data:
             if os.path.exists(p): setattr(s, at, rows_of(p)); s.pretend |= "PRETEND" in open(p, encoding="utf-8-sig").read()
         p = folder+"/sand_short.csv"; m = re.search(r"helper_push_kg=\s*([\d.,]+)", open(p, encoding="utf-8-sig").read()) if os.path.exists(p) else None; s.over = os.path.exists(p) and bool(re.search(r"^#\s*ended:\s*dry sand", open(p, encoding="utf-8-sig").read(), re.M | re.I)); s.push = num(m[1].rstrip(",.")) if m else .7
         p = folder+"/measured.csv"
-        if os.path.exists(p): s.hand = {r["id"].strip(): r for r in rows_of(p) if num(r["value"]) is not None}; s.pretend |= "PRETEND" in open(p, encoding="utf-8-sig").read()
+        if os.path.exists(p):
+            s.hand = {}
+            for r in rows_of(p):
+                if not (r["value"] or "").strip(): continue
+                if w := cannot(r["id"].strip(), r["value"]): s.notes.append(f"measured.csv, {r['id'].strip()}: {w}. Left out, look at the paper again.")
+                else: s.hand[r["id"].strip()] = r
+            s.pretend |= "PRETEND" in open(p, encoding="utf-8-sig").read()
     def get(s, r):
         """middle value, 'at least'?, number of tries for one guess"""
         if r["id"] in s.hand: q = s.hand[r["id"]]; return num(q["value"]), (q.get("note") or "").lower().startswith("at least"), int(num(q.get("tries")) or 1)
@@ -47,6 +68,7 @@ class Data:
         if src in ("garden", "sand"):
             t = s.garden if src == "garden" else s.sand; soil = sel.get("soil")
             if not t: return None, False, 0
+            if src == "sand" and soil is None: t = whole_cart(t, sel, what)
             pieces = [sel[k] for k in ("piece", "a", "b") if k in sel] or ["cart turned"] + ["cart free"]*(what == "free by turned"); mine = [r for r in t if r["piece"].strip().lower() in pieces and (soil is None or r["soil"].strip().lower() == soil)]
             if mine and early(t, src, pieces, soil, s.over): return None, False, len({r["round"] for r in mine})
             by = lambda c, p: pulls(t, c, p, soil); A, B = "kg_first_5cm", "kg_60_to_120cm"
@@ -87,7 +109,7 @@ def score(data):
     rows = collect.lines(); old = {r["replaces"] for r in rows if r["replaces"]}; o = []
     for r in rows:
         if r["id"] in old: continue
-        x, least, k = data.get(r); w, f = judge(r, x, least, k); o.append(dict(r, value=x, n=k, word=w, times=f, ok=w == "inside", judged=w == "inside" or w.startswith("outside"), tilt=tilt(r, x) if x is not None and w != "too few tries" and not least else None))
+        x, least, k = data.get(r); w, f = judge(dict(r, tries=min(int(r["tries"]), 4)) if data.over and r["id"].startswith("SAND-") and "scoop" not in r["id"] and "free" not in r["id"] else r, x, least, k); o.append(dict(r, value=x, n=k, word=w, times=f, ok=w == "inside", judged=w == "inside" or w.startswith("outside"), tilt=tilt(r, x) if x is not None and w != "too few tries" and not least else None))
     return o
 def twins(o):
     """two sums, same question: which one was nearer?"""

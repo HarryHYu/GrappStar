@@ -1,0 +1,24 @@
+
+== out37, only the printed parts (first and second build)
+          rope: pull pliers 1, lever driver 115
+          soft nose: pull pliers 9, lever driver 108
+          pod cap left (screw out): pull fingers 27, pull pliers 43, lever driver 87
+          six-sided piece left: lever driver 20
+          pod cap right (screw out): pull fingers 6, pull pliers 31, lever driver 81
+          six-sided piece right: push driver 38, lever driver 18
+          leg: lever driver 27
+          arm with its drill, left: pull fingers 31, pull pliers 76, lever driver 77
+          arm with its drill, right: push driver 2, pull fingers 37, pull pliers 82, lever driver 84
+          tail cover (2 screws out): push driver 14, pull fingers 1, pull pliers 4, lever driver 71
+          belly cover: push driver 92, pull fingers 1, pull pliers 3, lever driver 92
+          top cover: push driver 6, pull fingers 1, pull pliers 47, lever driver 176
+          leg motor's holder (screw out): lever driver 42
+          lid, 4 mm back, then up: push driver 26, pull pliers 54, lever driver 187
+          round shaft left: pull fingers 52, pull pliers 133, lever driver 179
+          round shaft right: push pencil 1, push driver 101, hook finger 80, pull fingers 46, pull pliers 104, lever driver 173
+          upper tray: hook finger 6, pull pliers 232, lever driver 200
+          lower tray: pull pliers 58, lever driver 200
+          soft clamp 1: hook finger 200, lever driver 200
+          soft clamp 2: hook finger 200, lever driver 200
+          drill off its arm, paperclip out: pull fingers 134, pull pliers 118, lever driver 119
+

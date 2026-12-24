@@ -23,6 +23,35 @@ Small numbers: three readers each, one invented hand, and set 2 is not the same 
 
 **The bigger find was behind the reading.** Without the page nobody could tell how a photo becomes a table. For three tables the command had no way in (scoop pulls, scoop drops, one motor), the kilos of the drill had no place, and the scoop's drops would have been judged by the rule of another test. Day two of the garden alone was called "finished". All repaired, with tests.
 
+## Six hands and bad photos, pages 4, 6, 8, 9, 11 and 12
+
+24 December 2026, everything INVENTED. `make_hands.py FOLDER --fonts FONTFOLDER --seed 1` fills the pages as they are now with six real handwriting fonts, shaken letter by letter, in pencil and pen, and photographs them badly: tilt, a hand's shadow, folds, a wet spot, blur, a small file. In them: crossed-out numbers, one digit over another, 1 like 7, 5 like 6, commas, empty boxes, a form and a strip that differ. Two examples: [pencil, tilted, shadow](INVENTED_hands_page_08.jpg), [pen, wet spot](INVENTED_hands_page_04.jpg).
+
+Fresh AI readers, three for each set, four photos each, never the truth:
+
+| | Set 1, guide as it was | Set 2, guide repaired |
+|---|---|---|
+| Boxes | 400 | 400 |
+| **Wrong in silence** | **8** | **0** |
+| of them a 5 read as 6 | 5 | |
+| of them beside a crossed-out or overwritten digit | 3 | |
+| 1 and 7 wrong in silence | 0 | 0 |
+| Asked | 30 (25 were read right) | 70 (48 were read right) |
+| New photo asked for | nobody was told to | 8 of 12, six of them still readable: that rule is clearer now |
+
+Ticks, rings, yes and no, Y and N, empty boxes: no mistake in either set. **Blur is worse than all the rest:** of the 35 wrong readings, asked or not, 24 come from the four blurred photos. Shadow, folds, wet spot, a small file: 11 on the other twenty photos.
+
+**What catches a wrong reading**
+
+| | Finds |
+|---|---|
+| reading every number back to the student, with the paper beside them | all, if they really look. Nobody has tried that with a real student |
+| sums on the page (how many Y, middle one, push table, form and strip) | found all planted misfits. On a blurred photo form and strip were misread alike |
+| the command, impossible values | 72 kg, 50 kg of cart, 200 cm dry, S smaller than D: stopped before too. **New: 340 mm, and 5.2 mm beside 48 and 55, are refused. One try or pull far from its neighbours is named** and stays in |
+| nothing but the paper | 35 for 36, 25 for 26: believable numbers |
+
+Small numbers, language programs as readers, fonts instead of a real hand, no real phone. Our closed 5 is on purpose nearly a 6: a person might miss it too. Set 2 had other numbers, so the two columns are not a clean comparison. The last changes of the guide were not tried again.
+
 ## The whole evening after the first garden morning, played with invented photos
 
 `make_photos.py FOLDER --evening clear` (or `undecided`, `pounds`) draws the five photos of one evening, one crooked, one with a thumb over a number, two close-ups and the scale with a bottle, and a message: two names of films and "stick 2 wobbled".
@@ -132,7 +161,7 @@ The program was tried again after that, the photos were not read again.
 On 24 December 2026, invented data only: about 25 made-up mornings straight through the command, and three photos (one garden page taken twice, one sand page) read by one fresh reader, a language program. **Silent mistakes, now stopped or said aloud, each with a test:**
 
 - One garden page typed as day one and once more as day two: "12 rounds, the screw held clearly more, finished", from 6 rounds. The same in the sand: "more in 12 of 12 rounds".
-- "6 of 12 rounds" when only one of them was whole. Now whole rounds are counted, also beside every answer.
+- "6 of 12 rounds" when only one of them was whole. Now the whole rounds stand beside every answer.
 - A round done again on the second morning threw out six good pulls.
 - The scale came back in pounds in the middle: nobody noticed. Now it asks, `17.2 lb` may stand in a box, and no kilo goes into the letter before that.
 - The helper's push or the weight of the cart, measured a day later: "I have these numbers already", and the number was lost.
@@ -159,6 +188,20 @@ These last repairs were tried with tables, not with photos again.
 - A number corrected on the phone was refused by the command. Now it is taken, the old one stands beside it.
 - The same file twice gave no next step. Now the three lines come once more.
 - **Two swapped slips: no sum finds them.** Tried with made-up gardens: at 28 % scatter an alarm finds about a quarter of them and rings falsely nearly as often. So the command prints the kilos by slip number, and two people read them against the strip.
+
+## The evenings of both sand mornings and of the ten drops
+
+Played the same way on 24 December 2026, invented numbers (sand_evening_test.js). **What broke, repaired with tests:**
+
+- A cart round done again was called round 7. That is the first round of the scoop morning: a good pull was refused there, and the first morning fell back to five rounds. Now it is 16 and up, for the scoop 21 and up.
+- **4 typed for every turned pull** (the way in cm) turned the answer about the machine round without a word. Now page and command ask.
+- The verdict came although nobody had written the unit of the scale, the weight of the cart or how deep the sand was dry. The phone page had no box for them. Now it has, and before that there is no answer, only what is missing tonight.
+- What was left of a spoiled round still counted for the middle one.
+- With the file of the second morning the first one got the second date too, and was told once more.
+- "Fell over" in the note of a scoop pull that counts: asked, was it before the cord was tight?
+- The ten drops on a second evening: the page with more in it was refused. Now it is taken, and "next" names line and try.
+
+Locked and free exchanged in one round changes little, five of six still decide. No sum says it surely, so the kilos come in the order of page 12 to read against the paper.
 
 ## Boxes that make reading hard: a list for the owners of the pages
 

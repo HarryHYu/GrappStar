@@ -9,10 +9,10 @@ OUT = os.path.join(os.path.dirname(HERE), 'media')
 IN = os.path.join(os.path.dirname(os.path.dirname(HERE)), 'docs', 'media')
 # picture in docs/media : (name on the site, width, quality)
 PICTURES = {
-    'hero': ('photo-hero', 2560, 78), 'hero_tall': ('photo-hero-tall', 1080, 78), 'dart_cut': ('photo-cut', 1920, 86), 'flight': ('photo-flight', 1920, 82),
+    'hero': ('photo-hero', 2560, 78), 'hero_tall': ('photo-hero-tall', 1080, 78), 'hero_settled': ('photo-hero-settled', 2560, 76), 'hero_settled_tall': ('photo-hero-settled-tall', 1080, 78), 'dart_cut': ('photo-cut', 1920, 86), 'flight': ('photo-flight', 1920, 82),
     'launcher_tall': ('photo-launcher-tall', 1080, 80), 'dart_table': ('photo-parts', 1920, 82), 'ribs': ('photo-ribs', 1240, 74), 'launcher_night': ('photo-night', 1800, 84), 'sticks': ('photo-sticks', 1920, 80), 'drill_tip': ('photo-earth', 1800, 80), 'scoop_edge': ('photo-scoop', 1600, 80),
     'winch': ('photo-winch', 1600, 80), 'next_ways': ('next-ways', 1200, 84),
-    'garden_pull': ('first-garden', 1200, 78), 'cart_sand': ('first-cart', 1200, 78),      # the first tests, page Next: a drawing stands there until they come
+    'garden_pull': ('first-garden', 1200, 78), 'scoop_salt': ('first-scoop', 1200, 78), 'cart_sand': ('first-cart', 1200, 78),      # the first tests, page Next: a drawing stands there until they come
 }
 # pictures without a background, cut to what is in them: they lie on any colour
 CUTOUTS = {'dart_cutout': ('cut-dart', 1400, 82)}

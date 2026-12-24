@@ -2,17 +2,22 @@
 The first seven columns are those of the sand test, docs/next_version/which_ground/sand_short.csv, so sand_short.py can read the same file. But it divides by 5 kg: for another rover use only the shares from here.
 cart locked = your rover, wheels do not turn: kg_first_5cm = HIGHEST kg, kg_60_to_120cm = kg AT THE END (40 cm). The names are old, the sand test has them too.
 cart turned = wheels turn: kg_first_5cm = highest kg in the first 4 cm, the second number stays empty.   A round with a stone or something broken does not count at all.   Damp sand is never mixed with dry."""
-import csv, statistics as st, sys
+import csv, re, statistics as st, sys
 DEAD = {2: (.9, 1.6, 3.0), 5: (.8, 1.3, 2.3), 10: (.8, 1.2, 2.1)}; TURN = "our guess 0.3 (0 to 0.8), careful 0.6"      # four wheels; the values of which_ground/pull.py, rounded
-def num(x): return float(x.replace(",", ".")) if x and x.strip() else None
+def num(x, lo=0, hi=20, what="kg on the scale"):
+    """None for an empty box. The limits stand in docs/next_version/anchor_tests/limits.json too, a test there holds both together"""
+    x = (x or "").strip().replace(",", ".")
+    if not x: return None
+    if not re.fullmatch(r"\+?(\d*\.?\d+|\d+\.)", x) or not lo <= float(x) <= hi: raise ValueError(f"{what}: {x} cannot be, a number from {lo:g} to {hi:g}")
+    return float(x)
 def read(fn):
     lines = [l for l in open(fn, encoding="utf-8-sig") if l.strip()]; push = 0.
     for l in lines:
-        if l.startswith("#") and "helper_push_kg=" in l: push = float(l.split("helper_push_kg=")[1].split()[0].strip(",;").replace(",", "."))
+        if l.startswith("#") and "helper_push_kg=" in l: push = num(l.split("helper_push_kg=")[1].split()[0].strip(",;"), 0, 3, "helper_push_kg") or 0.
     body = [l for l in lines if not l.startswith("#") and l.strip(" ,;\n\r")]; sep = ";" if body and body[0].count(";") > body[0].count(",") else ","
     out = []; mass = None; bad = set()
     for i, r in enumerate(csv.DictReader(body, delimiter=sep), 1):
-        r = {k: (v or "").strip() for k, v in r.items() if k}; kg = num(r["kg_first_5cm"]); mass = num(r.get("mass_kg")) or mass; piece, end, soil = r["piece"].lower(), r["end"].lower(), r["soil"].lower()
+        r = {k: (v or "").strip() for k, v in r.items() if k}; kg = num(r["kg_first_5cm"]); mass = num(r.get("mass_kg"), .2, 50, "mass_kg, the weight of the rover in kg") or mass; piece, end, soil = r["piece"].lower(), r["end"].lower(), r["soil"].lower()
         if end in ("broke", "stone"): bad.add((soil, r["round"])); continue
         if kg is None: continue
         if piece not in ("cart locked", "cart turned"): raise ValueError(f"line {i}: piece must be cart locked or cart turned")

@@ -1,0 +1,12 @@
+holds, of 100: loosened / skin, kind count / skin, strict count, with edge 0.32 mm | the same with edge 0.40 mm | middle pull in loosened sand against 'as it should be, no coins'
+   as it should be                               99 /  98 / 100 | 100 /  99 /  96 | 0.94
+   one heap 1 cm further out                     99 /  98 /  88 |  74 /  99 /  66 | 0.91
+   one stack lost before the pull                91 /  98 /  71 |  51 /  99 /  36 | 0.78
+   one whole heap lost after 5 cm                71 /  97 /  43 |  47 /  99 /  16 | 0.65
+   tape gone, all coins lost after 5 cm          99 /  98 /  86 |  99 /  99 /  11 | 0.91
+   cord 5 degrees sideways                       99 /  97 /  95 |  98 /  99 /  69 | 0.90
+   cord 10 degrees sideways                      99 /  97 /  62 |  54 /  99 /  27 | 0.84
+   cord 5 degrees up                             89 /  84 / 100 |  92 /  89 / 100 | 0.78
+   cord 10 degrees up                            69 /  68 / 100 |  72 /  69 / 100 | 0.63
+   cord 15 degrees up                            47 /  45 /  90 |  49 /  47 /  95 | 0.47
+   ripples 2 cm high, 15 cm long, across        100 /  96 /  99 |  98 /  98 /  95 | 0.93

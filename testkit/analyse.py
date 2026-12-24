@@ -306,6 +306,18 @@ def number(s):
     return float(s) if re.fullmatch(r"[+-]?(\d+(\.\d*)?|\.\d+)", s) else None
 
 
+def cell(c, v):
+    """(number, what is wrong with it). gap: a number between 0 and this can only be the wrong unit, 0.35 kg where grams are asked"""
+    x = number(v)
+    if x is None:
+        return None, f"is not a number: {v}"
+    if 0 < x < c.get("gap", 0):
+        return None, f"= {x:g} is not possible: it is asked in {c['unit']}, " + (f"{x:g} kg are {x * 1000:g} g" if c["unit"] == "g" else f"{x:g} cm are {x * 10:g} mm")
+    if not c.get("min", -1e99) <= x <= c.get("max", 1e99):
+        return None, f"= {x:g} is not possible ({c['min']:g} to {c['max']:g})"
+    return x, ""
+
+
 def read_csv(path):
     raw = open(path, encoding="utf-8-sig", errors="replace", newline="").read()
     first = raw.split("\n", 1)[0]
@@ -385,11 +397,9 @@ def read_all(folder):
                     if need and c["type"] != "hidden" and "may_miss" not in c and k not in ("nr", "date"):
                         bad.append(f"{k} is empty")
                 elif c["type"] in ("number", "whole"):
-                    x = number(v)
-                    if x is None:
-                        bad.append(f"{k} is not a number: {v}")
-                    elif not c.get("min", -1e99) <= x <= c.get("max", 1e99):
-                        bad.append(f"{k} = {x:g} is not possible ({c['min']:g} to {c['max']:g})")
+                    x, wrong = cell(c, v)
+                    if wrong:
+                        bad.append(f"{k} {wrong}")
                     else:
                         q[k] = x
                         if not c.get("usual_min", -1e99) <= x <= c.get("usual_max", 1e99) and not r.get("odd_ok"):
@@ -737,9 +747,9 @@ def bite_words(start, yes, no):
 
 
 def do_s9(rows):
-    """Does the small scoop bite? Line A decides, then B, then C (docs/next_version/which_way/DOES_IT_DIG_IN, thin folder page 9). A line is over as soon as
-    8 have bitten (more tries cannot undo it) or 3 have not (8 of 10 cannot be reached any more). D, from 1 m, is not asked any more and decides nothing.
-    E, dropped with the coins, only if A failed: does weight stop the tipping? It does not decide the print."""
+    """Does the small scoop bite? Since 24 December only line B, laid down by hand, decides (docs/next_version/which_way/DOES_IT_DIG_IN, thin folder page 9). A line is over as soon as
+    8 have bitten (more tries cannot undo it) or 3 have not (8 of 10 cannot be reached any more). A, dropped, and C, by hand with coins, are for fun. D, from 1 m, is not asked any more.
+    E, dropped with the coins, only if A failed: does weight stop the tipping? None of them decides the print."""
     S, out = SMALL, []
     for (mat,), g in groups(use(rows), "material").items():
         L = {}
@@ -748,17 +758,11 @@ def do_s9(rows):
             yes = sum(q["bite"] == "yes" for q in h[:S["bite_n"]])
             no = min(len(h), S["bite_n"]) - yes
             L[k] = dict(start=k, n=len(h), yes=yes, no=no, over=yes >= S["bite_pass"] or no > S["bite_n"] - S["bite_pass"], say=bite_words(k, yes, no), upside=sum(q["bite"] == "upside" for q in h[:S["bite_n"]]), guess=next((q["guess"] for q in h if "guess" in q), None))
-        o = dict(material=mat, date=dates(g), lines=[L[k] for k in sorted(L)], next="few", row="air30", tips="")
+        o = dict(material=mat, date=dates(g), lines=[L[k] for k in sorted(L)], next="few", row="hand", tips="")
         if "coins30" in L and L["coins30"]["over"]:
             o["tips"] = "yes" if L["coins30"]["yes"] >= S["bite_pass"] else "no"
-        for k, yes in (("air30", "strong"), ("hand", "lies"), ("coins", "weak")):
-            o["row"] = k
-            if k not in L or not L[k]["over"]:
-                o["next"] = "few"
-                break
-            o["next"] = yes if L[k]["yes"] >= S["bite_pass"] else "no"
-            if o["next"] != "no":
-                break
+        if "hand" in L and L["hand"]["over"]:
+            o["next"] = "strong" if L["hand"]["yes"] >= S["bite_pass"] else "no"
         out.append(o)
     return out
 
@@ -1293,7 +1297,7 @@ WHEELS = dict(few="Fewer than eight whole rounds yet.", over="Rounds with 650 g 
 RIBS = dict(helps="They help this cart.", wrong="Not farther: we were wrong.", easy="Both come 8 cm or more: too easy. Let the cart drag a full half litre bottle and start again.", open="Farther in most pairs, not in all. The sheet has no rule for that.")
 STARTS = dict(air30="A, from 30 cm", hand="B, set down by hand", coins="C, by hand with 8 g of coins", coins30="E, from 30 cm with 8 g of coins (does not decide the print)", air100="from 1 m (decides nothing)")
 TIPS = dict(yes="Weight stops the tipping: the big one gets 120 g of coins, flat on top of the blade, half on each side of the arm.", no="Weight alone does not stop the tipping.")
-BITES = dict(few="Not decided: the next line is not finished. It ends at 8 bites or at 3 misses.", strong="A strong yes: print the big one.", lies="It bites, it only does not land well. Print the big one.", weak="A weak yes: you may print the big one.", no="Do not print the big one.")
+BITES = dict(few="Not decided: line B, laid down by hand, is not finished. It ends at 8 bites or at 3 misses.", strong="Yes: print the big one.", no="Do not print the big one.")
 
 
 def winch_report(R):

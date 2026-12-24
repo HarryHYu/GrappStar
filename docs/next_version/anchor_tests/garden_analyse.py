@@ -2,6 +2,7 @@
 Reads a table like empty_table.csv, prints the results in words, writes my_pulls_chart.png and my_pulls_result.txt beside it.
 The prediction comes from prediction.json, made before any pull. Do not change that file afterwards."""
 import csv, json, math, os, re, statistics as st, sys
+sys.path.append(os.path.dirname(os.path.abspath(__file__))); import number_limits as limits          # what is possible at all: limits.json, the same for paper, phone and laptop
 HERE = os.path.dirname(os.path.abspath(__file__)); G = 9.81
 PIECES = {"thick stick": "thick_stick", "long screw": "long_screw", "wide screw": "wide_screw", "middle stick": "middle_stick", "thin stick": "thin_stick", "dart's drill": "dart_drill", "plate": "plate", "flat plough": "flat_plough", "folded plough": "folded_plough"}
 SOILS = {"dry sand": "sand_dry", "damp sand": "sand_damp", "dug bed": "bed_dug", "settled soil": "loam_settled", "firm lawn": "lawn_hard"}
@@ -28,9 +29,20 @@ TWO_STEPS, STEP1 = (("long screw", "thick stick"), ("long screw", "middle stick"
 level = lambda a, b: 97 if (a, b) in TWO_STEPS else 95
 SAME_STOP = {("dart's drill", "thin stick"): 5.0}          # both stop here: with 8 and 5 kg the drill could only lose
 ENOUGH = 5                                                  # fewer usable pulls than this: no verdict
-PLANNED = 12                                                # no answer before so many whole rounds in the same ground, each ground alone. Not a middle, not a ratio, not a picture: who sees a tendency stops too early
+PLANNED = 12                                                # no answer before so many rounds were pulled in the same ground, each ground alone. Not a middle, not a ratio, not a picture: who sees a tendency stops too early
+NEED = 8                                                    # so many of them must be whole for each stick: a bad film is seen only in the evening. Fewer: a third morning. Few whole rounds make the range wider by themselves, a wrong answer does not come more often: docs/report/paper/garden_pulls/eight_whole.py. Fixed on 24 December 2026, before any pull
 PLANNED_SCOOP = 5                                           # only scoops in this ground: the scoop morning has five rounds
 MAIN3 = ("thick stick", "long screw", "middle stick")
+HOUR, HOUR_LEAST = range(81, 96), 5                         # the one hour test, ONE_HOUR.md: only the thick stick, pulls 81 to 87. It never counts in the twelve rounds
+HOUR_LIMIT = {"dug bed": (1.0, 2.2, .7), "settled soil": (2.7, 6.4, 1.6), "firm lawn": (6.4, 16, 3.5)}      # kg: the limit between our two sums, the middle of the high one, of the low one (one_hour.py). Fixed on 24 December 2026, before any pull
+def hour(pulls): return [p for p in pulls if p["round"] in HOUR and p["piece"] == "thick stick"]
+def hour_words(pulls):
+    """the one sentence for the one hour test in one ground: all pulls on one side of the limit, or no answer"""
+    k = sorted(p["kg"] for p in pulls if p["end"] in ("out", "limit")); n = len(k); s = pulls[0]["soil"]
+    if n < HOUR_LEAST: return f"One hour test: {n} pull{'' if n == 1 else 's'} of the thick stick count{'s' if n == 1 else ''}, under {HOUR_LEAST} there is no answer."
+    if s not in HOUR_LIMIT: return f"One hour test: {n} pulls of the thick stick count. We have no limit for {s}, so no answer."
+    lim, hi, lo = HOUR_LIMIT[s]; up = sum(x > lim for x in k)
+    return f"One hour test, {n} pulls of the thick stick: " + (f"all over {lim:g} kg. Nearer to our high sum ({hi:g} kg) than to our low sum ({lo:g} kg)." if up == n else f"none over {lim:g} kg. Nearer to our low sum ({lo:g} kg) than to our high sum ({hi:g} kg)." if not up else f"{up} over {lim:g} kg, {n - up} not. Not decided which of our two sums is nearer.")
 
 
 def ended(fn):
@@ -43,14 +55,31 @@ def whole_rounds(pulls):
     if not P: return 0, 0, 0
     R = {}; [R.setdefault(p["round"], {}).setdefault(p["piece"], []).append(p["end"] in ("out", "limit")) for p in P]; lost = [r for r, q in R.items() if not all(any(v) for v in q.values())]; need = min(2, len({p["piece"] for p in P})); going = {n for r in sorted(R)[-4:] for n in R[r] if main}
     return sum(r not in lost and len(q) >= need and (not main or "long screw" in q and going <= set(q)) for r, q in R.items()), len(lost), max(min(R) - 1, 0)
+def begun(pulls):
+    """(how many of the 12 planned rounds were pulled, whole or not; are all of them pulled; whole rounds for the stick that has the fewest). ONE ground, rounds 1 to 40.
+    A round done again (16, 17) stands for a planned one that has no line at all, but only for one that is over: the twelfth must be there"""
+    P = [p for p in pulls if p["piece"] in MAIN3 and p["round"] <= STEP1]; D = {n: {p["round"] for p in P if p["piece"] == n and p["end"] in ("out", "limit")} for n in MAIN3}; R = sorted({p["round"] for p in P})
+    if not D["long screw"] or not (D["thick stick"] or D["middle stick"]): return 0, False, 0
+    late = {p["piece"] for p in P if p["round"] in R[-4:]}; k = [len(D["long screw"] & D[n]) for n in ("thick stick", "middle stick") if D[n] and n in late]; N = [r for r in R if r < R[0] + PLANNED]; n = len(N) + min(N[-1] - N[0] + 1 - len(N), len(R) - len(N))
+    return n, n >= PLANNED, min(k, default=0)
 def rounds_words(whole, planned=PLANNED, ended=False, spoiled=0, gap=0):
-    """the one sentence before the planned number of whole rounds, the same on every page and in every program. Empty when the number is reached"""
+    """the one sentence before the planned number of rounds, the same on every page and in every program. Empty when the number is reached"""
     if whole >= planned: return ""
     if ended: return f"Ended after {whole} of {planned}: no answer, {whole} round{'' if whole == 1 else 's'} kept."
     return f"{whole} of {planned} rounds, go on, the answer comes after round {planned}." + (f" {spoiled} spoiled." if spoiled else "") + (f" {'Round 1 is' if gap == 1 else f'Rounds 1 to {gap} are'} missing here: on another phone, or typed as another ground?" if gap else "")
-def early(pulls, stopped=False):
-    """the sentence for the pulls of ONE ground, or "" when there may be an answer"""
-    w, s, g = whole_rounds(pulls); return rounds_words(w, PLANNED_SCOOP if pulls and all(p["piece"] in SCOOPS for p in pulls) else PLANNED, stopped, s, g)
+def typing(pulls):
+    """the first pull of round 12 is typed, the others are not: nobody looks yet. A spoiled round 12 is not typing: its other pulls were left out"""
+    P = [p for p in pulls if p["piece"] in MAIN3 and p["round"] <= STEP1]; R = sorted({p["round"] for p in P}); last = [p for p in P if p["round"] == R[0] + PLANNED - 1] if R else []
+    return bool(last) and all(p["end"] in ("out", "limit") for p in last) and not {p["piece"] for p in P if p["round"] in R[-4:]} <= {p["piece"] for p in last}
+def early(pulls, stopped=False, on=False):
+    """the sentence for the pulls of ONE ground, or "" when there may be an answer: all 12 rounds pulled, at least NEED of them whole for each stick. on: the numbers of this ground just go on from another one"""
+    h = hour(pulls); pulls = [p for p in pulls if p not in h]
+    if h and not pulls: return hour_words(h)
+    w, s, g = whole_rounds(pulls); g = 0 if on else g; n, all12, k = begun(pulls)
+    if all12 and w < PLANNED and typing(pulls): n, all12 = n - 1, False
+    if w >= PLANNED or all12 and k >= NEED: return ""
+    if all12 and not stopped: return f"All {PLANNED} rounds are pulled, but only {k} are whole. At least {NEED} are needed: {NEED - k} more on a third morning, then the answer comes."
+    return rounds_words(w if stopped else min(n or w, PLANNED - 1), PLANNED_SCOOP if pulls and all(p["piece"] in SCOOPS for p in pulls) else PLANNED, stopped, s, g)
 
 
 def read(fn):
@@ -67,17 +96,16 @@ def read(fn):
         if end not in ENDS: bad(f"end '{end}' is not one of: {', '.join(ENDS)}")
         v = {}
         for k, c in (("first", "kg_first_5cm"), ("late", "kg_60_to_120cm")):
-            try: v[k] = float(r[c].replace(",", ".")) if r.get(c) else None
-            except ValueError: bad(f"'{r[c]}' is not a number")
-            if v[k] is not None and not 0 <= v[k] <= 20: bad("kg must be between 0 and 20")
+            v[k] = limits.number(r[c]) if r.get(c) else None
+            if r.get(c) and (w := limits.why("garden_kg", r[c])): bad(w)
         if end in ("out", "limit"):
             if v["first"] is None: bad("the number for the first 5 cm is missing")
             if MAIN[piece] == "first" and v["first"] == 0: bad("kg must be over 0")
             if MAIN[piece] == "late" and v["late"] is None:
                 if end == "limit": v["late"] = v["first"]          # held at the limit before it had gone 60 cm
                 else: bad("a plough needs the number for 60 to 120 cm (0 if it came out before)")
-        try: rnd = int(r.get("round", ""))
-        except ValueError: bad("the round must be a whole number")
+        if w := limits.why("round", r.get("round", "")) if r.get("round", "").isdigit() else "the round must be a whole number": bad(w)
+        rnd = int(r["round"])
         if any((rnd, soil, piece) == (p["round"], p["soil"], p["piece"]) and end in ("out", "limit") and p["end"] in ("out", "limit") for p in out): bad(f"{piece} is there twice in round {rnd}")
         out.append(dict(round=rnd, soil=soil, piece=piece, kg=v[MAIN[piece]], first=v["first"], late=v["late"], end=end, note=r.get("note", "")))
     return out, invented
@@ -104,7 +132,7 @@ def goes_on(t, m):
     return a is not None and a >= 1 or b is not None and b <= 1, "; ".join(w)
 def next_step(pulls, stopped=False):
     """the answer first, in plain words, then a second line with the sums ("Why: "). Go on, finished, stop, or eight more rounds. Nothing if the long screw was not pulled against a stick"""
-    main = [p for p in pulls if p["piece"] in ("thick stick", "long screw", "middle stick")]; kinds = {p["piece"] for p in main if p["round"] <= 15}
+    main = [p for p in pulls if p["piece"] in ("thick stick", "long screw", "middle stick")]; main = [p for p in main if p["round"] not in HOUR]; kinds = {p["piece"] for p in main if p["round"] <= 15}
     if "long screw" not in kinds or len(kinds) < 2: return None
     first = [p for p in main if p["round"] <= STEP1]; good = lambda P: ("between" if t.get("high", 9) < 1 < m.get("low", 0) else "yes" if m.get("low", 0) > 1 else "no" if t.get("high", 9) < 1 else "") if (t := compare(P, *TWO_STEPS[0], steps=False)) and (m := compare(P, *TWO_STEPS[1], steps=False)) else ""
     if early(pulls, stopped): return early(pulls, stopped)
@@ -129,7 +157,7 @@ def compare(pulls, a, b, steps=True):
     if steps and (a, b) in TWO_STEPS: pulls = two_steps(pulls)[0]
     A, B = ({p["round"]: p for p in pulls if p["piece"] == n and p["end"] in ("out", "limit")} for n in (a, b)); R = sorted(set(A) & set(B))
     top = SAME_STOP.get((a, b), 99); ok = [r for r in R if A[r]["end"] == B[r]["end"] == "out" and max(A[r]["kg"], B[r]["kg"]) < top and A[r]["kg"] > 0 and B[r]["kg"] > 0]; lost = len(R) - len(ok)
-    if len(R) < PLANNED or len(ok) < ENOUGH: return dict(rounds=len(ok), lost=lost)
+    if len(R) < PLANNED and not (len(R) >= NEED and {a, b} <= set(MAIN3) and begun(pulls)[1]) or len(ok) < ENOUGH: return dict(rounds=len(ok), lost=lost)
     d = [math.log(A[r]["kg"] / B[r]["kg"]) for r in ok]; n = len(d); m, s = st.mean(d), st.stdev(d); w = (T985 if (a, b) in TWO_STEPS else T975)[min(n - 1, 30)] * s / math.sqrt(n)
     return dict(rounds=n, lost=lost, wins=sum(x > 0 for x in d), below=sum(x < 0 for x in d), ratio=math.exp(m), low=math.exp(m - w), high=math.exp(m + w), scatter=s / math.sqrt(2))
 
@@ -137,7 +165,8 @@ def compare(pulls, a, b, steps=True):
 def report(pulls, P, invented, stopped=()):
     o = ["INVENTED DATA, NOT A MEASUREMENT"] if invented else []
     for s in [s for s in SOILS if any(p["soil"] == s for p in pulls)]:
-        o.append(f"\n{s.upper()}"); here = [p for p in pulls if p["soil"] == s]
+        o.append(f"\n{s.upper()}"); here = [p for p in pulls if p["soil"] == s]; h = hour(here)
+        if h and len(h) < len(here): here = [p for p in here if p not in h]; o.append("  " + hour_words(h) + " These pulls are not in the numbers below.")
         if e := early(here, s in stopped):
             for n in ALL:
                 k = [p["end"] in ("out", "limit") for p in here if p["piece"] == n]
@@ -162,15 +191,15 @@ def report(pulls, P, invented, stopped=()):
             c = compare(here, a, b)
             if "ratio" not in c: continue
             q = P["ratios"][f"{PIECES[a]}/{PIECES[b]}"][SOILS[s]]; clear = "a clear difference" if c["low"] > 1 or c["high"] < 1 else "no clear difference (not a proof that they are equal)"
-            fits = "SUMS WRONG here" if c["low"] > q["high"] or c["high"] < q["low"] else "fits"
+            fits = "SUMS WRONG here" if c["low"] > q["high"] or c["high"] < q["low"] else "fits" if q["low"] <= c["ratio"] <= q["high"] else "our guess was wrong, but the two ranges still touch"
             o.append(f"  {a} / {b}: {c['ratio']:.2f} times (true value between {c['low']:.2f} and {c['high']:.2f}, {c['rounds']} rounds), {clear}. Predicted {q['best']:.2f} ({q['low']:.2f} to {q['high']:.2f}): {fits}." +
                      (f" {c['lost']} rounds ended at a limit and are missing here: look at them by hand." if c["lost"] else ""))
     return "\n".join(o).strip()
 
 
 def chart(pulls, P, fn, invented):
-    """draws only the grounds that have their 12 whole rounds. None of them? Then no picture, and False"""
-    pulls = [p for p in pulls if not early([q for q in pulls if q["soil"] == p["soil"]])]
+    """draws only the grounds that may have an answer. None of them? Then no picture, and False"""
+    pulls = [p for p in pulls if p["round"] not in HOUR]; pulls = [p for p in pulls if not early([q for q in pulls if q["soil"] == p["soil"]])]
     if not pulls: return False
     import logging, matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt; logging.getLogger("matplotlib.font_manager").setLevel(logging.ERROR)      # a missing font is no reason to shout
     plt.rcParams["font.family"] = ["Liberation Sans", "Arial", "DejaVu Sans"]; S = [s for s in SOILS if any(p["soil"] == s for p in pulls)]; rows = {s: [n for n in ALL if any(p["soil"] == s and p["piece"] == n for p in pulls)] for s in S}
@@ -203,5 +232,5 @@ def main(fn):
     try: pulls, inv = read(fn)
     except ValueError as e: sys.exit(f"Please look at the table, {e}")
     if not pulls: sys.exit("The table is empty.")
-    t = report(pulls, P, inv, ended(fn)); print(t); b = os.path.splitext(fn)[0]; open(b + "_result.txt", "w").write(t + "\n"); print(f"\nChart: {b}_chart.png" if chart(pulls, P, b + "_chart.png", inv) else f"\nNo chart before {PLANNED} whole rounds in one ground.")
+    t = report(pulls, P, inv, ended(fn)); print(t); b = os.path.splitext(fn)[0]; open(b + "_result.txt", "w").write(t + "\n"); print(f"\nChart: {b}_chart.png" if chart(pulls, P, b + "_chart.png", inv) else f"\nNo chart before {PLANNED} rounds in one ground, at least {NEED} of them whole.")
 if __name__ == "__main__": main(sys.argv[1]) if len(sys.argv) == 2 else sys.exit(__doc__)

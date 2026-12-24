@@ -9,8 +9,8 @@
 | Paper | Times | What it says | Made by |
 |---|---|---|---|
 | `docs/build/TODAY_2.pdf` (= `5_Start_the_launcher`) | 1 | your plan in envelope 2 | `make_today.py` |
-| `7_BOOK_1_rules_and_plate_1.pdf` | 1 | pages 6 to 19 lie in envelope 4 | line on top, `make_student_set.py` |
-| `1_BOOK_1_plates_2_to_8.pdf` | 1 | rules: envelope 3, sheet 7 | the same |
+| `7_BOOK_1_the_rules.pdf` | 1 | pages 3 to 19 lie in envelope 4 | line on top, `make_student_set.py` |
+| `1_BOOK_1_plates_1_to_8.pdf` | 1 | rules: envelope 3, sheet 7 | the same |
 | cover of folder 3 | 3 | its own name, round cells until 6, safety card in 1 | the same |
 | cover of folder 4 | 3 | its own name, open 5 first, card also for 5 | the same |
 | cover of folder 5 | 2 | its own name, emergency card in 4 | the same |

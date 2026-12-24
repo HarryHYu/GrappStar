@@ -32,7 +32,7 @@
  "all 11|rope 40 N, 90 deg right": [
   9,
   16,
-  42
+  41
  ],
  "all 11|rope 50 N, 0 deg ": [
   22,
@@ -122,17 +122,17 @@
  "7 reachable|rope 40 N, 45 deg right": [
   20,
   16,
-  56
+  55
  ],
  "7 reachable|rope 40 N, 90 deg right": [
   12,
   18,
-  42
+  41
  ],
  "7 reachable|rope 50 N, 0 deg ": [
   36,
   11,
-  85
+  84
  ],
  "7 reachable|rope 50 N, 20 deg left": [
   34,
@@ -217,12 +217,12 @@
  "4 corners|rope 40 N, 45 deg right": [
   25,
   25,
-  40
+  39
  ],
  "4 corners|rope 40 N, 90 deg right": [
   18,
   25,
-  31
+  30
  ],
  "4 corners|rope 50 N, 0 deg ": [
   37,
@@ -252,7 +252,7 @@
  "4 corners|rope 50 N, 90 deg right": [
   26,
   32,
-  45
+  44
  ],
  "4 corners|the soft pins break, 149 N": [
   134,
@@ -332,22 +332,22 @@
  "4 round the bridges|rope 50 N, 45 deg left": [
   58,
   103,
-  139
+  138
  ],
  "4 round the bridges|rope 50 N, 90 deg left": [
-  76,
+  75,
   136,
   186
  ],
  "4 round the bridges|rope 50 N, 45 deg right": [
   34,
   102,
-  105
+  104
  ],
  "4 round the bridges|rope 50 N, 90 deg right": [
   16,
   136,
-  55
+  54
  ],
  "4 round the bridges|the soft pins break, 149 N": [
   208,
@@ -372,7 +372,7 @@
  "4 round the bridges|1 spring, 295 N": [
   215,
   63,
-  643
+  642
  ],
  "4 round the bridges|picked up by the rail with the rover hanging, 10 kg": [
   55,
@@ -412,7 +412,7 @@
  "6: corners and front|rope 40 N, 90 deg right": [
   15,
   19,
-  36
+  35
  ],
  "6: corners and front|rope 50 N, 0 deg ": [
   37,
@@ -442,7 +442,7 @@
  "6: corners and front|rope 50 N, 90 deg right": [
   21,
   23,
-  52
+  51
  ],
  "6: corners and front|the soft pins break, 149 N": [
   131,

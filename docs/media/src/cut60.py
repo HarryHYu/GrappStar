@@ -5,8 +5,8 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 HERE = os.path.dirname(os.path.abspath(__file__)); MEDIA = sys.argv[1] if len(sys.argv) > 1 else os.path.abspath(os.path.join(HERE, "..")); OUT = sys.argv[2] if len(sys.argv) > 2 else os.path.join(MEDIA, "film", "cut60.mp4"); FPS = 24
 # source: film or picture, first frame, frames, slower/faster (1 = as it is), lines of text
-CUTS = [("hero.jpg", 0, 120, 1, ("A robot on soft ground", "has nothing to hold on to.")),
-        ("h_build_dart2", 14, 222, 1, ("So we designed a dart that should hold on.", "All plastic parts are drawn for one hobby printer.")),
+CUTS = [("rover_hero.jpg", 0, 120, 1, ("A robot on soft ground has nothing to hold on to.", "Computer pictures. The robot is a stand-in.")),
+        ("h_build_dart2", 14, 222, 1, ("So we designed a dart that should hold on.", "Drawn for a hobby printer. Not built like this yet.")),
         ("i_build_launcher2", 50, 236, 1, ("And a launcher that should throw it", "and pull on its line. Drawn, not built.")),
         ("a_draw2", 4, 138, 1, ("The motor should draw the springs.", "Calculated: about 60 seconds, shown much faster.")),
         ("b_shot2", 6, 136, 1, ("The springs should throw the dart on its line.", "Calculated: 7.2 m/s, shown in slow motion.")),
@@ -14,12 +14,12 @@ CUTS = [("hero.jpg", 0, 120, 1, ("A robot on soft ground", "has nothing to hold 
         ("d_righting2", 2, 141, 1, ("If it lands on its back,", "a leg and both drill arms should turn it upright.")),
         ("e_drills2", 2, 141, 1, ("Two drills should swing down and dig in.", "Calculated: 9 to 15 seconds, if the soil lets them in. Shown faster.")),
         ("f_pull2", 3, 139, 1, ("Drilled all the way in, it would hold about 38 N.", "Calculated for settled soil. Most likely it stops far earlier. Never tested.")),
-        ("g_home3", 8, 182, 1, ("The drills should turn back and the line pull it home.", "Calculated: about 40 seconds, shown faster."))]
+        ("g_home3", 8, 182, 1, ("The drills should turn back and the line pull it home.", "Calculated: about 40 seconds from 2 m away, shown faster."))]
 # films that are not in this cut yet: their two lines of text, used the same way (first frame, frames, slower/faster, lines)
 MORE = {"o_scoop_cut": (0, 144, 1, ("In our sum the scoop digs deeper the harder the line pulls.", "Simulated, dry sand only, not tested.")),
         "p_drill_cut": (0, 144, 1, ("If the drills turn in, a whole wedge of soil has to give way.", "Calculated, a good case: 6 to 21 of 100 freshly dug beds. Not tested.")),
         "r_two_grounds": (0, 192, 1, ("The same dart on two grounds: in loose soil it goes in, in settled soil it stops near the top.", "By the kinder of our two sums. By the other it stops in loose soil too. Not tested."))}
-END, FADE, TOTAL = 112, 9, 1584; END_TEXT = ("GrappStar", "Computer pictures. Calculated, not yet tested in soil.")
+END, FADE, TOTAL = 112, 9, 1584; END_TEXT = ("GrappStar", "Computer pictures. Nothing has been fired, nothing tested in soil.")
 MISS = [c[0] for c in CUTS if not os.path.exists(os.path.join(MEDIA, c[0]) if c[0].endswith(".jpg") else os.path.join(MEDIA, "film", c[0] + ".mp4"))]
 if MISS: sys.exit("not joined yet: " + ", ".join(MISS) + ". The old film stays as it is.")
 font = lambda s: ImageFont.load_default(size=s)

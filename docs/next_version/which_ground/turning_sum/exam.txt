@@ -1,5 +1,5 @@
 A two wheeled test cart, Toyoura sand, 11.6 / 20.2 / 32.7 cm
-  Sutoh, Yusa, Nagatani, Yoshida: Traveling Performance Evaluation for Planetary Rovers on Weak Soil, figure 8, tables 1 and 2
+  Sutoh, Yusa, Nagatani, Yoshida: Traveling Performance Evaluation for Planetary Rovers on Weak Soil, 2010, https://k-nagatani.org/pdf/2010-iSAIRAS-STO-online.pdf, figure 8, tables 1 and 2
   wheel 11.6 cm, slip +0.20: measured +0.07 of the load, sum +0.08, old sum +0.05   depth  47 mm
   wheel 11.6 cm, slip +0.30: measured +0.10 of the load, sum +0.08, old sum +0.08   depth  53 mm
   wheel 11.6 cm, slip +0.47: measured +0.14 of the load, sum +0.07, old sum +0.12   depth  59 mm

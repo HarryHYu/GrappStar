@@ -1,8 +1,10 @@
 # Garden day
 
-**Question: does a printed screw, turned in, hold more than a stick, hammered in? Does its thread count, or only its core? 36 level pulls on two mornings, two people. Day one: rounds 1 to 6, 18 pulls. Day two: rounds 7 to 12, 18 pulls. About 1.5 hours of pulling each, about 2.5 to 3 with everything around it. Start at 6:00 in summer: out of the sun by 10.** All times are guesses, nobody has done it yet. Write on the garden test form (envelope 2), one sheet each day.
+**Question: does a printed screw, turned in, hold more than a stick, hammered in? Does its thread count, or only its core? 36 level pulls on two mornings, two people. Day one: rounds 1 to 6, 18 pulls. Day two: rounds 7 to 12, 18 pulls. About 1.5 hours of pulling each, about 2.5 to 3 with everything around it. Start at 6:00 in summer: out of the sun by 10.** All times are guesses, nobody has done it yet. Write on the garden test form (envelope 2), one sheet each day. The first round in pictures: STRIP.pdf.
 
 **This page is for the evening before, page 2 is for the garden. It takes about 1.5 hours, without the printing. Not done? Then not tomorrow: take the next free morning.**
+
+**The whole test:** after 12 rounds the program works out the 97 % range of both ratios. If the answer is yes, no or between: finished. Under half way after round 12 = stop, answer: no clear difference in this ground. From half way on: 8 more rounds on another day, rounds 41 to 48, the same range once more from all 20. That is the last answer, also if it is still "not decided". Never stop before round 12 because it looks clear.
 
 ## The evening before
 
@@ -23,7 +25,7 @@
 
 | For the pull | For the ground | To write and film | For you |
 |---|---|---|---|
-| both sticks, screw, spares, 2 cords (your 1 mm line, or a cord that hardly stretches: **no nylon, no elastic**), a small towel to hang over the cord, luggage scale, spare battery for it, board (60 cm or longer) with ruler, screwdriver up to 8 mm, hammer, block of wood, old cloth to wipe the pieces | spade, old knife, second ruler, a stick cut to 40 cm, tall jar with lid, washing-up liquid, 30 twigs, 2 litres of water in bottles, bag to hang them | form on a hard board, **safety card** (envelope 1, sheet 3), 2 pens, pencil, the slips, the die, tape, 2 phones, power bank, a stand or a full bottle to lean the phone on, **a plastic bag for phones, scale and form if it rains** | **safety glasses for everyone there**, gloves, closed shoes, hat, sun cream, drinking water, soap and water for the hands, plasters, phone number of an adult |
+| both sticks, screw, spares, 2 cords (your 1 mm line, or a cord that hardly stretches: **no nylon, no elastic**), a small towel to hang over the cord, luggage scale, spare battery for it, board (60 cm or longer) with ruler, screwdriver up to 8 mm, hammer, block of wood, old cloth to wipe the pieces | spade, old knife, second ruler, a stick cut to 40 cm, tall jar with lid, washing-up liquid, a second jar that closes, thin rod (rod test sheet), kitchen scale and a litre tin, 30 twigs, 2 litres of water in bottles, bag to hang them | form on a hard board, **safety card** (envelope 1, sheet 3), 2 pens, pencil, the slips, the die, tape, 2 phones, power bank, a stand or a full bottle to lean the phone on, **a plastic bag for phones, scale and form if it rains** | **safety glasses for everyone there**, gloves, closed shoes, hat, sun cream, drinking water, soap and water for the hands, plasters, phone number of an adult |
 
 <div style="page-break-before:always"></div>
 
@@ -34,15 +36,15 @@
 | Clock | Student | Helper (an adult) |
 |---|---|---|
 | **0:00** | Thumb test: goes in with a good push. All three pieces go 8 cm deep. | Day one: fills the jar: soil, water, a drop of washing-up liquid. Shakes 3 min, marks the sand after 1 min. Washes hands. |
-| **0:15** | Marks 30 places with twigs: 5 rows of 6, 40 cm apart, a field 2 m wide and 1.6 m deep. Begins with the far row. Board and puller stay outside, at the near edge. Walks round the field, never through it. Day two: the patch beside it. | Hangs up 2 litres, writes the kg on the form. Lays the scale flat, sets it to zero. Phone 1 on its stand, in flight mode. Phone 2 ticks 60 a minute. |
-| **0:35** | **Practice pull with the thick stick, does not count.** Push it in by hand until it stands, then hammer. | Films this one **with the piece in the picture**. Plays the film: can you read every number? The slip and the ruler too? |
-| **0:45** | **Three rounds** (9 pulls). Piece in, cord on, pull. | Slip into the picture, starts the film, says "limit" at 15 kg, writes how it ended. |
-| 1:30 | Break, drink. Hang up 2 litres again. | Films the hand that writes on the form, once |
+| **0:15** | Marks 30 places with short twigs, laid flat so that the cord passes over them: 5 rows of 6, 40 cm apart, a field 2 m wide and 1.6 m deep. Begins with the far row. Board and puller stay outside, at the near edge. Walks round the field, never through it. Day two: the patch beside it. | Hangs up 2 litres, writes the kg on the form. Lays the scale flat, sets it to zero. Phone 1 on its stand, in flight mode. Phone 2 ticks 60 a minute. |
+| **0:35** | **Practice pull with the thick stick, does not count,** at the last twig of the near row. Push it in by hand until it stands, then hammer. | Films this one **with the piece in the picture**. Plays the film: can you read every number? The slip and the ruler too? |
+| **0:45** | **Three rounds** (9 pulls). Piece in, cord on, pull. | Slip into the picture, starts the film, calls "STOP" at 15 kg, writes how it ended. Rounds 1 and 2: a photo of each piece in the ground and of its hole, ruler beside it. |
+| 1:30 | Break, drink. **Soil, 10 minutes, just beside the patch:** fill one closed jar from 8 cm down (label: date, place, depth). Press the thin rod in five times, kg at 60 mm. A kitchen scale is there? Weigh a litre, loose and cut out. | Writes the soil line on the form. Hangs up 2 litres again. |
 | **1:40** | **Three rounds** (9 pulls). Day two, rounds 11 and 12: one more pull each, thick stick in a hole made with the screw. | the same |
 | **2:25** | Fills all holes, counts the pieces. Day two, not tired? Rounds 13 to 15, thick stick and screw **straight up**, cord through the hole in the head, 25 minutes. | Films and writes, as before. |
 | **2:40** | Home. The jar stands 2 days, then mark the top. | Keeps all films. Lays the form away, see below. |
 
-**One pull, 4 to 5 minutes:** new place. Sticks: down to its ring. Screw: clockwise until a pencil fits under the head. Loop round the groove, towel over the middle of the cord, scale in the other loop, flat on the board, cord just slack. **The scale is on and shows 0.0.** One knee down beside the board, never behind it, head not over the cord. **Pull level, 1 cm every 2 ticks,** until it comes out. Helper writes: number of the slip, then out, limit, stone or broke. **The kilos stay empty until the evening.** Wipe the piece, look for a white line. **For the pulls that count, only the scale, the ruler and the slip are in the film, not the piece.**
+**One pull, 4 to 5 minutes:** new place. Sticks: down to the upper ring (the thick stick has a second line lower down, not that one). Screw: clockwise until a pencil fits under the head. Loop round the groove, towel over the middle of the cord, scale in the other loop, flat on the board, cord just slack. **The scale is on and shows 0.0.** One knee down beside the board, never behind it, head not over the cord. **Pull level, 1 cm every 2 ticks,** until it comes out. **Still in at 15 kg?** Cord off first, then twist it out with the screwdriver through the head (screw: anticlockwise). Helper writes: number of the slip, then out, limit, stone, slipped or broke. **The kilos stay empty until the evening.** Wipe the piece, look for a white line. **For the pulls that count, only the scale, the ruler and the slip are in the film, not the piece.**
 
 **The evening, about 45 minutes. The reader: somebody without the form** reads all films, in the order of the slips, and writes for each: kg, and counts / jerk / stone. **Only then open the form.** The kg is the highest number in the first 5 cm on the ruler, from where the scale leaves 0.0. The reader is not the helper, who saw it all. Copy the kilos to the same slip numbers on the form. What the reader calls a jerk or a stone does not count, nothing else is taken out. Then type all pulls into the phone page, **on the same day**. The chart is under the last pull.
 
@@ -59,8 +61,7 @@
 
 - **One pull: at 15 kg** (sticks and screw), when plastic cracks or turns white, when the cord frays.
 - **The day:** after the rounds of that day, good or bad. Finish the round you have begun. **Stop at once, also in the middle of a round:** in a thunderstorm or rain, when a piece breaks and no spare is left, when somebody is hurt, dizzy or too tired, or when strangers or children walk in. Fewer than 5 rounds: no result.
-- **The whole test:** after 12 rounds the program works out the 97 % range of both ratios. If the answer is yes, no or between: finished. If it is "not decided": 8 more rounds on another day, rounds 41 to 48, the same range once more from all 20. That is the last answer, also if it is still "not decided". Never stop before round 12 because it looks clear.
 - **After rain** the ground is another ground. Wait until it feels like before (thumb test), then begin with a whole new round and write "last rain" on a new form.
-- Broke, stopped (rain), cord slipped off, or perhaps a stone: write that word down, photo of the hole, do the whole round again with a new number. **Both rounds go to the reader.** Never leave a pull out because its number looks odd.
+- Broke, stopped (rain), cord slipped off, or perhaps a stone: write that word down, photo of the hole, do the whole round again with a new number. **Both rounds go to the reader.** A jerk you felt yourself: the same. Never leave a pull out because its number looks odd.
 - **Glasses on, both. Nobody in line with the cord, nobody leans over the piece. Never wrap the cord round a hand. Hammer: nobody else within reach.** Who films stands beside the cord, everybody else 3 m away.
 - Not today: wide screw, thin stick, drill, plate, ploughs. They come on a later day.

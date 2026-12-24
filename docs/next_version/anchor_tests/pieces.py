@@ -177,7 +177,7 @@ def one(s, layer=.2):
 
 
 PLACE = dict(thick_stick=(70, 170), long_screw=(108, 170), wide_screw=(151, 170), middle_stick=(191, 168), dart_drill=(80, 133), thin_stick=(112, 133), plate=(153, 118), flat_plough=(91, 38), folded_plough=(156, 50))
-FILE2 = "LONG_SCREW_TEST_plate_PLA.3mf"
+FILE2 = "do_not_print/LONG_SCREW_TEST_plate_PLA.3mf"          # too tall and thin to come out straight (faster_print/attack/push.py)
 FILE = "GARDEN_PULL_TEST_plate_PLA.3mf"
 def slice_it(fn, brim=5, walls=WALLS, fill=FILL):
     """PrusaSlicer with the project's own settings: hours, grams, warnings, supports"""

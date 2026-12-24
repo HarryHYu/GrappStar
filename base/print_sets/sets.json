@@ -189,8 +189,8 @@
    "file": "5_launcher_strong_parts_PPACF_with_brim.3mf",
    "material": "PPA-CF",
    "brim": true,
-   "time_h": 20.98,
-   "grams": 497.5,
+   "time_h": 21.0,
+   "grams": 497.6,
    "parts": [
     "bearing_key_1",
     "bearing_key_2",

@@ -515,7 +515,9 @@ def test_small_predictions_are_those_of_the_sheets():
         assert list(A.SMALL["cup"][k]) == p[n]
     assert [A.SMALL["grains"][k] for k in ("sand", "sugar", "rice")] == [p["other_materials_times"][k] for k in ("dry sand", "sugar", "rice")]
     b = open(os.path.join(d, "drill_bite", "BITE_TEST.md"), encoding="utf-8").read()
-    assert [f"{x} to {y} of 3" for x, y in A.SMALL["bite"].values()] == re.findall(r"\| (\d to \d of 3) \|", b)
+    on_sheet = re.findall(r"\| (\d to \d of 3) \|", b)
+    assert b.index("| **Ordinary ground**") < b.index("| **Bed,**") and len(on_sheet) == 8          # the sheet starts with ordinary ground, the list in analyse.py with the bed
+    assert [f"{x} to {y} of 3" for x, y in A.SMALL["bite"].values()] == on_sheet[4:] + on_sheet[:4]
 
 
 def test_committed_made_up_files_are_marked_and_fresh(made):

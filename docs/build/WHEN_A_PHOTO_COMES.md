@@ -9,6 +9,7 @@ For the AI session that gets it. The student only sends the photo. You read, ask
 | 4, drill by hand | `drill` | 0 to 110 mm, 0 to 3 kg |
 | 6, the drill again | `drill_again`, only these lines, the first visit stays. After "too dry to say": `drill_watered` | the same |
 | the nail, long sheet How_hard_is_the_ground (out of the plan since 24 December, page 6 has no boxes for it any more) | the program of the sheet: `docs/next_version/soil_hardness/predict.py`, table like `nail_readings_example.csv` there. It needs scipy. **The table wants the weight of scale and board in grams (`own_g`). The program judges the whole dart, all the way in: do not answer the single drill with it. For the drill the sum on the sheet counts, and the drill decides, the rod says why** | 0 to 4.5 kg |
+| "The first hour", the small red screw, front and back | `small_screw`. The ground on the page must be settled, not dug: a dug bed or sand is another test, then say so and do not send it through the door | 0 to 11 cm, 0 to 3 kg and "3+", turning 0 to 500 g |
 | 8, garden form | `garden`, day two `garden_two` | 0 to 15 kg |
 | 9, does the small scoop bite | `drops` | Y, N or empty. A line that ends at 8 Y or at 3 N is finished |
 | "Wheel test 1", the small cart in salt | `salt` | 5 to 650 g |
@@ -63,6 +64,7 @@ The last line only when every answer is in. A test that is not finished may be g
 
     python3 scripts/after_a_test.py --empty eye > typed.csv       fill in came_cm, word, light, day, then go on as in 5
 
+- **A photo of `start.py result`** (WEBCAM EVENING at the top) holds everything in one: sentences, every push and run, practice (does not count), notes. Read the numbers behind "all of round 1". The notes say which push was not 30 cm: name it beside the result, never drop it.
 - **"Slip, live" goes the same way:** `slip --read`, and the table that the program wrote (folder eye_test, slip_...csv). From the photo type only the ruler: a new last column `ruler_cm`. Without the table there is no result, the paper does not hold the slip.
 - **S or 5?** An S behind the number in rounds 2 and 3 means "thought STUCK": write STUCK into `word`, never a digit. In a hurried hand both look the same, so **count:** the program always gives **one** digit behind the point. 34.15 is 34.1 and S. Only one sign behind the point and it looks like S or 5 (25.5): always ask, "and did it say STUCK?"
 - **3 and 8, 4 and 6, 8 and 9** cost more questions in our trial than 1 and 7. No help from the other pushes here either.

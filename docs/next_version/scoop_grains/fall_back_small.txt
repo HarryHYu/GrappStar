@@ -1,0 +1,26 @@
+no coins: 5.3 g, balance point 7 mm behind the nose
+8 g of coins: 13.3 g, balance point 9 mm behind the nose
+no coins     | salt 1 times as firm, laid up to  5 degrees off, nose 0.5 mm in | held       | bitten 100, middle 169 g | before the pull: line end   2 mm up, on its side  4 degrees
+no coins     | salt 1 times as firm, laid up to  5 degrees off, nose 0.5 mm in | let go 3 s | bitten  99, middle 139 g | before the pull: line end  32 mm up, on its side  0 degrees
+no coins     | salt 1 times as firm, laid up to  5 degrees off, nose 5.0 mm in | held       | bitten 100, middle 187 g | before the pull: line end  -3 mm up, on its side  4 degrees
+no coins     | salt 1 times as firm, laid up to  5 degrees off, nose 5.0 mm in | let go 3 s | bitten  86, middle 111 g | before the pull: line end  32 mm up, on its side  0 degrees
+no coins     | salt 1 times as firm, laid up to 10 degrees off, nose 0.5 mm in | held       | bitten  98, middle 139 g | before the pull: line end   2 mm up, on its side  8 degrees
+no coins     | salt 1 times as firm, laid up to 10 degrees off, nose 0.5 mm in | let go 3 s | bitten  95, middle 131 g | before the pull: line end  32 mm up, on its side  0 degrees
+no coins     | salt 1 times as firm, laid up to 10 degrees off, nose 5.0 mm in | held       | bitten 100, middle 174 g | before the pull: line end  -3 mm up, on its side  8 degrees
+no coins     | salt 1 times as firm, laid up to 10 degrees off, nose 5.0 mm in | let go 3 s | bitten  79, middle 106 g | before the pull: line end  32 mm up, on its side  1 degrees
+no coins     | salt 2 times as firm, laid up to  5 degrees off, nose 0.5 mm in | held       | bitten 100, middle 214 g | before the pull: line end   2 mm up, on its side  4 degrees
+no coins     | salt 2 times as firm, laid up to  5 degrees off, nose 0.5 mm in | let go 3 s | bitten  66, middle 112 g | before the pull: line end  32 mm up, on its side  0 degrees
+no coins     | salt 2 times as firm, laid up to  5 degrees off, nose 5.0 mm in | held       | bitten 100, middle 287 g | before the pull: line end  -3 mm up, on its side  4 degrees
+no coins     | salt 2 times as firm, laid up to  5 degrees off, nose 5.0 mm in | let go 3 s | bitten  35, middle  79 g | before the pull: line end  -2 mm up, on its side 65 degrees
+8 g of coins | salt 1 times as firm, laid up to  5 degrees off, nose 0.5 mm in | held       | bitten 100, middle 219 g | before the pull: line end   2 mm up, on its side  4 degrees
+8 g of coins | salt 1 times as firm, laid up to  5 degrees off, nose 0.5 mm in | let go 3 s | bitten 100, middle 225 g | before the pull: line end  24 mm up, on its side  0 degrees
+8 g of coins | salt 1 times as firm, laid up to  5 degrees off, nose 5.0 mm in | held       | bitten 100, middle 225 g | before the pull: line end  -3 mm up, on its side  4 degrees
+8 g of coins | salt 1 times as firm, laid up to  5 degrees off, nose 5.0 mm in | let go 3 s | bitten 100, middle 217 g | before the pull: line end  26 mm up, on its side  0 degrees
+8 g of coins | salt 1 times as firm, laid up to 10 degrees off, nose 0.5 mm in | held       | bitten 100, middle 222 g | before the pull: line end   2 mm up, on its side  8 degrees
+8 g of coins | salt 1 times as firm, laid up to 10 degrees off, nose 0.5 mm in | let go 3 s | bitten 100, middle 226 g | before the pull: line end  23 mm up, on its side  1 degrees
+8 g of coins | salt 1 times as firm, laid up to 10 degrees off, nose 5.0 mm in | held       | bitten 100, middle 226 g | before the pull: line end  -3 mm up, on its side  8 degrees
+8 g of coins | salt 1 times as firm, laid up to 10 degrees off, nose 5.0 mm in | let go 3 s | bitten 100, middle 217 g | before the pull: line end  25 mm up, on its side  0 degrees
+8 g of coins | salt 2 times as firm, laid up to  5 degrees off, nose 0.5 mm in | held       | bitten 100, middle 335 g | before the pull: line end   2 mm up, on its side  4 degrees
+8 g of coins | salt 2 times as firm, laid up to  5 degrees off, nose 0.5 mm in | let go 3 s | bitten 100, middle 302 g | before the pull: line end  30 mm up, on its side  0 degrees
+8 g of coins | salt 2 times as firm, laid up to  5 degrees off, nose 5.0 mm in | held       | bitten 100, middle 365 g | before the pull: line end  -3 mm up, on its side  4 degrees
+8 g of coins | salt 2 times as firm, laid up to  5 degrees off, nose 5.0 mm in | let go 3 s | bitten 100, middle 288 g | before the pull: line end  31 mm up, on its side  0 degrees

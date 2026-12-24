@@ -137,6 +137,12 @@ def test_scoops(tmp_path, n):
     A.chart(p, Q9, str(tmp_path / "c.png"), False); assert (tmp_path / "c.png").stat().st_size > 5000
     with pytest.raises(ValueError, match="60 to 120"): A.read(table(tmp_path, [f"dry sand,1,{n},0.1,,out,"]))
 
+def test_a_film_nobody_has_is_a_missing_pull(tmp_path):
+    """found on 24 December by a reader who played both mornings: two empty lines for the thinner stick, and the program said "Finished, no clear winner" without its main comparison"""
+    L = lambda gone: [f"dug bed,{i},{n},{k + i / 50},,out," for i in range(1, 13) for n, k in (("thick stick", 5), ("long screw", 9), ("middle stick", 3)) if (i, n) not in gone]
+    say = lambda *r: (lambda p: (A.whole_rounds(p)[0], A.report(p, P, False)))(A.read(table(tmp_path, L({(i, "middle stick") for i in r})))[0])
+    n, t = say(7, 10); assert n == 10 and "10 of 12 rounds, go on" in t and "Finished" not in t and "winner" not in t
+    assert say(12)[0] == 11 and say(8, 9, 10, 11, 12)[0] == 12                 # five in a row at the end: that stick broke, the other two still answer
 def test_no_answer_before_twelve_whole_rounds(tmp_path):
     """the words of the phone page and of all programs. Each ground counts alone, a round with a stone is not whole, a pull at the limit is"""
     row = lambda s, r, n, k, e="out": f"{s},{r},{n},{k if e != 'stone' else ''},,{e},"; T3 = (("thick stick", 5), ("long screw", 9), ("middle stick", 3)); R = lambda s, a, b, e="out": [row(s, i, n, k + i / 50, e) for i in range(a, b + 1) for n, k in T3]

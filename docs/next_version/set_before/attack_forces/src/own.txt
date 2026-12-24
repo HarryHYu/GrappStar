@@ -1,0 +1,65 @@
+1. PUSH THAT LIFTS THE REAR WHEELS, N (middle of mass in the middle of the axles 0.5; 0.4 = further back; 0.6 = further front). Machine 0.33 kg extra, 60 mm behind the rear axle
+   2 kg axles 170 mm, nose down 15: best 8  (0.6: 6, 0.4: 10)
+   2 kg axles 170 mm, nose down 10: best 9  (0.6: 7, 0.4: 11)
+   2 kg axles 170 mm, nose level  0: best 10  (0.6: 9, 0.4: 12)
+   2 kg axles 170 mm, nose up 10: best 12  (0.6: 10, 0.4: 14)
+   2 kg axles 170 mm, nose up 15: best 12  (0.6: 10, 0.4: 14)
+   3 kg axles 250 mm, nose down 15: best 12  (0.6: 10, 0.4: 15)
+   3 kg axles 250 mm, nose down 10: best 13  (0.6: 11, 0.4: 16)
+   3 kg axles 250 mm, nose level  0: best 15  (0.6: 12, 0.4: 18)
+   3 kg axles 250 mm, nose up 10: best 16  (0.6: 13, 0.4: 19)
+   3 kg axles 250 mm, nose up 15: best 17  (0.6: 14, 0.4: 20)
+   5 kg axles 300 mm, nose down 15: best 20  (0.6: 15, 0.4: 24)
+   5 kg axles 300 mm, nose down 10: best 21  (0.6: 17, 0.4: 26)
+   5 kg axles 300 mm, nose level  0: best 24  (0.6: 19, 0.4: 28)
+   5 kg axles 300 mm, nose up 10: best 25  (0.6: 20, 0.4: 30)
+   5 kg axles 300 mm, nose up 15: best 26  (0.6: 21, 0.4: 31)
+
+2. PUSH AND TORQUE TO REACH 100 mm (middle; 10 to 90 of 100 draws). Soil classes are guesses, no measurement of ours
+   loose dry sand             push   4.7 (2.5 to 7.6) N   torque at the ground 0.018 (0.013 to 0.026) N m
+   dug garden bed             push   2.7 (0.2 to 8.6) N   torque at the ground 0.051 (0.033 to 0.075) N m
+   settled moist garden soil  push  14.5 (2.0 to 35.6) N   torque at the ground 0.257 (0.175 to 0.363) N m
+   firm lawn                  push  26.3 (5.9 to 61.7) N   torque at the ground 0.537 (0.371 to 0.741) N m
+   dry hard ground            push  66.3 (18.0 to 142.9) N   torque at the ground 1.121 (0.767 to 1.579) N m
+
+3. MOTOR 0.13 working, 0.36 N m stalled
+   nut, friction 0.2: 5 N push eats 0.023, 10 N push eats 0.047, 15 N push eats 0.070, 20 N push eats 0.093, 30 N push eats 0.140; push at which nothing of 0.13 is left 28 N, of 0.36 77 N; efficiency 27 %
+   nut, friction 0.3: 5 N push eats 0.032, 10 N push eats 0.064, 15 N push eats 0.097, 20 N push eats 0.129, 30 N push eats 0.193; push at which nothing of 0.13 is left 20 N, of 0.36 56 N; efficiency 20 %
+   nut, friction 0.45: 5 N push eats 0.046, 10 N push eats 0.092, 15 N push eats 0.138, 20 N push eats 0.184, 30 N push eats 0.276; push at which nothing of 0.13 is left 14 N, of 0.36 39 N; efficiency 14 %
+   reaches 100 mm, of 100 draws (rear wheels stay down AND torque enough):
+   loose dry sand             2 kg at 0.13: 99, 2 kg at 0.29: 99, 3 kg at 0.13: 100, 3 kg at 0.29: 100, 5 kg at 0.13: 100, 5 kg at 0.29: 100 | 3 kg stops because: lifts 0, motor 0.13 too weak 0
+   dug garden bed             2 kg at 0.13: 88, 2 kg at 0.29: 96, 3 kg at 0.13: 88, 3 kg at 0.29: 99, 5 kg at 0.13: 89, 5 kg at 0.29: 100 | 3 kg stops because: lifts 0, motor 0.13 too weak 10
+   settled moist garden soil  2 kg at 0.13: 0, 2 kg at 0.29: 26, 3 kg at 0.13: 0, 3 kg at 0.29: 28, 5 kg at 0.13: 0, 5 kg at 0.29: 29 | 3 kg stops because: lifts 49, motor 0.13 too weak 100
+   firm lawn                  2 kg at 0.13: 0, 2 kg at 0.29: 0, 3 kg at 0.13: 0, 3 kg at 0.29: 0, 5 kg at 0.13: 0, 5 kg at 0.29: 0 | 3 kg stops because: lifts 69, motor 0.13 too weak 100
+   dry hard ground            2 kg at 0.13: 0, 2 kg at 0.29: 0, 3 kg at 0.13: 0, 3 kg at 0.29: 0, 5 kg at 0.13: 0, 5 kg at 0.29: 0 | 3 kg stops because: lifts 95, motor 0.13 too weak 100
+   winding: pull after drum journal and two rollers (friction 0.3)
+     radius of the line on the drum 6.1 mm: 15 N working, 41 N stalled, line speed 41 mm/s at 64 turns a minute
+     radius of the line on the drum 9 mm: 11 N working, 29 N stalled, line speed 60 mm/s at 64 turns a minute
+     radius of the line on the drum 12 mm: 8 N working, 23 N stalled, line speed 80 mm/s at 64 turns a minute
+   5 m of 1 mm line: 8 layers on 13 mm width, outer radius 12.6 mm; flange 12.2 mm. Holds 4.8 m laid perfectly
+   heat at 0.13 N m: 147 mA, 64 turns a minute, 0.9 W lost, warms 10 g of metal by 0.21 degrees a second; 14 turns take 13 s
+   heat at 0.36 N m: 350 mA, 0 turns a minute, 4.2 W lost, warms 10 g of metal by 1.00 degrees a second; 14 turns take 0 s
+
+4. SLOT. Way out 14 mm. Play: neck 0.25 mm each side, T 0.3 each side, 0.6 in height
+   clean, unloaded                            0 deg off: 0 N; 30 deg off: 1 N; 45 deg off: 1 N; 60 deg off: 3 N;
+   screw still pressed with 8 N               0 deg off: 3 N; 30 deg off: 5 N; 45 deg off: 8 N; 60 deg off: 21 N;
+   same, motor still holds 0.03 N m twist     0 deg off: 6 N; 30 deg off: 10 N; 45 deg off: 15 N; 60 deg off: 42 N;
+   same, motor holds 0.13                     0 deg off: 17 N; 30 deg off: 26 N; 45 deg off: 41 N; 60 deg off: 112 N;
+   same as line 3, sand wedged 10 N           0 deg off: 16 N; 30 deg off: 25 N; 45 deg off: 39 N; 60 deg off: 107 N;
+   jams for ever when the slot is turned further than 68 degrees (friction 0.4), 59 degrees (sandy 0.6)
+   tilt the play allows: along the way out 4.6 across 2.6 neck 7.1 degrees
+   push of the rover (0.26 of its weight on sand, 0.5 on firm ground): {2: (5, 10), 3: (8, 15), 5: (13, 25)}
+   side force that tips the screw in the ground, load at the head: {'loose dry sand': 2, 'dug garden bed': 8, 'settled moist garden soil': 28, 'firm lawn': 59, 'dry hard ground': 141}
+   14 turns: an error of 1 % in the number of turns is 50 degrees; 0.1 s at 64 turns a minute is 38 degrees
+
+5. LINE AT THE NECK
+   loop on a round neck, friction 0.35: a tight line stands 1.5 mm beside the middle and then slips: no winding while the line is tight and free
+   loop caught (knot, sand, flat): 14 turns take 347 mm of line, and the line gets 14 twists
+   screw 110 mm above its end: line rises 13 degrees, at the edge of the spindle (10.2 mm) it is 1.5 mm up, room 4.5 mm above the neck's middle; line needed 83 mm
+   screw 55 mm above its end: line rises 42 degrees, at the edge of the spindle (10.2 mm) it is 6.1 mm up, room 4.5 mm above the neck's middle; line needed 109 mm
+   screw 0 mm above its end: line rises 58 degrees, at the edge of the spindle (10.2 mm) it is 10.7 mm up, room 4.5 mm above the neck's middle; line needed 151 mm
+
+6. WINDING WITH WHEELS
+   drum radius 6.1: 41 mm/s loaded, 59 mm/s nearly free. Wheel 80 mm: 9.8 turns a minute
+   drum radius 12: 80 mm/s loaded, 116 mm/s nearly free. Wheel 80 mm: 19.2 turns a minute
+   loose line made in 10 s if the wheels are 10 % faster than the line: 59 mm = 1.2 turns on the drum; 5 m need 79 s

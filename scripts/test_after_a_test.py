@@ -215,6 +215,15 @@ def test_turned_is_the_round_locked_comes_first_and_last_free_is_extra(root, tmp
     s = look(tmp_path, shore().replace("cart locked,5.3,", "cart locked,1.6,")); assert "stays open" in s and "NOT READY" not in s, s                    # a low locked pull is a result
     s = look(tmp_path, shore(skip=((1, "cart locked"), (6, "cart locked")))); assert "stays open" in s and "No locked pull" in s, s
     c, t = go(root, give(tmp_path, "a.csv", shore(4, top=end)), "--day", "2027-01-02"); r = open(root + "/docs/report/predictions/RESULT.md").read(); assert c == 0 and re.search(r"\| SAND-turned \| 0.7 to 4.2 kg \| [\d.]+ \| 4 \| right", r), r
+def test_the_wooden_stick_is_compared_with_our_guess(root, tmp_path):
+    K = "plain stick 20 cm deep, kg"; M_ = lambda: open(root + "/docs/report/predictions/measured.csv").read(); before = own(root)
+    c, o = go(root, give(tmp_path, "a.csv", shore(**{K: "2,6"})), "--day", "2027-01-02"); r = open(root + "/docs/report/predictions/RESULT.md").read(); assert c == 0 and "The wooden stick, one pull: we said 2.4 (1.1 to 6.6) kg, you measured 2.6. That fits." in o and "SAND-stick,2.6,1," in M_() and "| SAND-stick | 1.1 to 6.6 kg | 2.6 | 1 | right" in r, o
+    assert go(root, "--undo")[0] == 0 and own(root) == before
+    c, o = go(root, give(tmp_path, "b.csv", shore(**{K: "0.4"})), "--day", "2027-01-02"); assert c == 0 and "Our guess was wrong." in o; go(root, "--undo")
+    c, o = go(root, give(tmp_path, "c.csv", shore(**{K: "6"})), "--day", "2027-01-02"); assert c == 0 and "at least" in M_(), o; go(root, "--undo")
+    c, o = go(root, give(tmp_path, "d.csv", shore(**{K: "2.6", "dry and loose down to cm": "8"})), "--day", "2027-01-02"); assert c == 0 and "The wooden stick, one pull" not in o; go(root, "--undo")          # damp: another ground
+    lb = shore(**{K: "5.7", "two litres showed": "4.4 lb"}); lb = re.sub(r"(cart (?:locked|turned)),([\d.]+),", lambda m: f"{m[1]},{float(m[2]) * 2.20462:.1f},", lb); c, o = go(root, give(tmp_path, "e.csv", lb), "--day", "2027-01-02"); assert c == 0 and "20 cm deep: 2.59 kg" in o and "SAND-stick,2.59" in M_(), o                     # pounds are changed there too
+    assert "the page stops at 6" in stop(root, give(tmp_path, "f.csv", shore(**{K: "26"})))
 def test_turned_wheels_are_no_easier(root, tmp_path):
     c, t = go(root, give(tmp_path, "a.csv", beach(T=[2.8, 2.4, 3.1, 2.6, 3.0, 2.5]))); assert c == 0 and "half or more: a light anchor is most likely not worth building" in t and "no scoop on sand morning 2, do not print it" in t
     s = look(tmp_path, beach(T=[1.8, 1.9, 1.7, 1.8, 1.9, 1.7])); assert "too close to call" in s and "not worth" not in s

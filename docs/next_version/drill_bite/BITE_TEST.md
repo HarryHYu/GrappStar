@@ -29,7 +29,7 @@
 |  | 1 kg | <small>10:&emsp;&emsp;&ensp;20:&emsp;&emsp;&ensp;40:&emsp;&emsp;&ensp;</small> | <small>10:&emsp;&emsp;&ensp;20:&emsp;&emsp;&ensp;40:&emsp;&emsp;&ensp;</small> | <small>10:&emsp;&emsp;&ensp;20:&emsp;&emsp;&ensp;40:&emsp;&emsp;&ensp;</small> | 2 to 3 of 3 |
 |  | 150 g, **flat, 20°** | <small>10:&emsp;&emsp;&ensp;20:&emsp;&emsp;&ensp;40:&emsp;&emsp;&ensp;</small> | <small>10:&emsp;&emsp;&ensp;20:&emsp;&emsp;&ensp;40:&emsp;&emsp;&ensp;</small> | <small>10:&emsp;&emsp;&ensp;20:&emsp;&emsp;&ensp;40:&emsp;&emsp;&ensp;</small> | 0 to 3 of 3 |
 
-10, 20, 40 are the turns. "Ordinary" = not dug, no thick grass. Date, moist or dry: ________ Dents: ___ Broken? ___
+10, 20, 40 are the turns. "Ordinary" = not dug, no thick grass. Date ______ **Moist or dry** ______ **days since rain** ___ Dents ___ Broken? ___
 
 **What it means.** 150 g is more than the dart has at the start (about 50 g).
 
@@ -82,9 +82,7 @@
 
 Date, moist or dry: ______________________ How many days since rain: ______ Point broken? ____
 
-YES and NO mean the same as on page 1. Write the numbers as you read them, take off the start later at home.
-
-**The last line, "Long turn", asks if patience helps:** go on to 90 turns. 5 mm or more deeper between turn 40 and 90: the dart should simply drill longer. No change: it needs more push. *Written before any try: past 2 cm in 21 % of tries after 40 turns and 28 % after 90 (first team), or in 63 % and 69 % (second team). Corrected twice before any try; the first version said 0 and 0, or 62 and 76 %.*
+**The last line, "Long turn", asks if patience helps:** go on to 90 turns. 5 mm or more deeper between turn 40 and 90: the dart should simply drill longer. No change: it needs more push. *Written before any try: past 2 cm in 21 % of tries after 40 turns and 28 % after 90 (first team), or in 63 % and 69 % (second team).*
 
 **The second drill day, only behind door YES: 10 leaning with 150 g, 10 FLAT WITH 50 g.** By hand, a new spot each time. The dart starts nearly flat, and with its leg out in front and the rope loose it presses with **about 50 g on each drill.** That needs only programs. Learn 50 g on the scale first; 40 to 60 is good. **5 or more of 10 in the 50 g line: the start is possible. Fewer: Plan HALF, "the push is missing at the start", and ten more flat with 90 g in the last line: what a springy rope could add.** *Guess, before any try, for ground that said yes at 150 g: 7 mm (5 to 61) by the first sum, 17 mm (9 to 61) by the second. 5 of 10 in 17 or 47 of 100 such gardens. So we rather expect a no. Where 50 g fails, 90 g gets through in 46 or 42 of 100.*
 
@@ -95,8 +93,12 @@ YES and NO mean the same as on page 1. Write the numbers as you read them, take 
 | Leaning 45°, 150 g | | | | | | | | | | | |
 | **Flat 20°, 50 g** | | | | | | | | | | | |
 | Leaning, only pressed | | | | | | | | | | | |
+| Flat, 50 g, in a pencil hole | | | | | | | | | | | |
 | Only if 50 g failed: flat, 90 g | | | | | | | | | | | |
+
+**Moist or dry:** ____________ **Days since rain or watering:** ______
+
+**And 5 times in a pencil hole.** Beside each of the first 5 flat tries: press a pencil in as flat as the drill, 1 cm, take it out, drill in the hole, 50 g. 8 minutes more. **It helps if it ends at least 5 mm deeper in 4 of 5 pairs.** *Guess: 4 of 5 (3 to 5), and past 2 cm in 34 to 88 of 100 gardens, not 5 to 29.*
 
 **Turning helps if the turned one is at least 5 mm deeper in 5 of 5 pairs.** 4 of 5: probably. 3 or fewer: not shown. *Guess, before any try, ordinary ground, 150 g: only pressed 2 to 5 mm.*
 
-**Good to know.** Leaning, rubbing in the tube takes up to 6 % of the push. Flat tries: always by hand.

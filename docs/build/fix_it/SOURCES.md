@@ -2,7 +2,7 @@
 
 Made by `build.py`: it looks for the quoted words in the paper and stops when they are gone. Line = line of the text file, page = page of the sheet.
 
-1053 pages: 43 choices, 354 questions, 89 red pages, 567 answers. 308 fault buttons.
+1055 pages: 43 choices, 354 questions, 89 red pages, 569 answers. 310 fault buttons.
 
 All numbers in these papers are CALCULATED or taken from data sheets unless the paper says measured. Nothing here has been tried on a finished machine.
 
@@ -335,6 +335,8 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 | The drills screw out, not in (Dart: what is stuck, loose or wobbles?) | `m_wrong2` |
 | The drill did not go in at all (The drill by hand: what happens?) | `sd_no` |
 | It broke when I took the supports off (What is wrong with the print?) | `sup_br` |
+| The scale is broken (Small tests: which one?) | `no_scale` |
+| The adult has to go (Small tests: which one?) | `no_adult` |
 
 ## Page by page
 
@@ -902,7 +904,7 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 | `mh1` | Question: Hold the button pods up (key !) until the arms stop. Is it fully up now? | firmware/dart/FAILURE_MODES.md:19 | hold `!` until the pods stop |
 | `mh1y` | Answer: Good. It had only slipped a little | firmware/dart/FAILURE_MODES.md:19 | The count allows for it after the next release |
 | `mh1n` | Answer: Print the two thick round shafts again | firmware/dart/BENCH_TEST.md:170 | print the two couplers again |
-|  |  | firmware/dart/BENCH_TEST.md:166 | 1.5 g each to print again |
+|  |  | firmware/dart/BENCH_TEST.md:166 | 8 g and 51 minutes to print again |
 | `mr1` | Question: Is the dart in the ground with a tight rope? | docs/safety/EMERGENCY_CARD.md:21 | Never cut it: the dart is OUT there, and the rope flies back at you. |
 | `mr2` | Answer: Thread it round the post | kedge/pack_v39/img/KEDGE_round11_build_in_pictures.md:216 | Push the free end of the ring into the left hole and keep following the curve until it comes out on the right. |
 |  |  | kedge/pack_v39/img/KEDGE_round11_build_in_pictures.md:214 | You need thin rope, up to about 1.5 mm. |
@@ -1595,7 +1597,7 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 |  |  | docs/next_version/drill_bite/BITE_TEST.md:39 | Stone hit? Do that try again. |
 |  |  | docs/next_version/drill_bite/BITE_TEST.md:83 | Point broken? ____ |
 | `sd_cl` | Answer: Clean it before every try | docs/next_version/test_days/REHEARSAL.md:54 | take out and clean 0.7 |
-|  |  | docs/next_version/drill_bite/BITE_TEST.md:32 | Date, moist or dry: |
+|  |  | docs/next_version/drill_bite/BITE_TEST.md:83 | Date, moist or dry: |
 | `sp_t1` | Question: Is it a piece with a thread, a screw? | docs/next_version/anchor_tests/GARDEN_PULL_TEST.md:46 | **Sticks and screws.** Push a stick in by hand until it stands upright, then hammer it down to the ring, wood on top. |
 | `sp_t1n` | Answer: A stick is not turned. It is hammered in | docs/next_version/anchor_tests/GARDEN_PULL_TEST.md:46 | Push a stick in by hand until it stands upright, then hammer it down to the ring, wood on top. |
 |  |  | docs/safety/SMALL_TESTS_CARD.md:40 | first taps gentle, nobody within an arm and a hammer |
@@ -1604,7 +1606,7 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 |  |  | docs/next_version/anchor_tests/GARDEN_PULL_TEST.md:64 | Always **fresh ground**, 40 cm from any hole and footprint. |
 | `sp_t3` | Question: Does your thumb go several cm into this ground? | docs/next_version/anchor_tests/GARDEN_PULL_TEST.md:36 | \| Only a fingernail marks it, or it is full of stones \| do not test here \| |
 | `sp_t3n` | Answer: Do not test here | docs/next_version/anchor_tests/GARDEN_PULL_TEST.md:36 | \| Only a fingernail marks it, or it is full of stones \| do not test here \| |
-|  |  | docs/next_version/test_days/GARDEN_DAY.md:17 | **Water the ground** if it is dry: 10 litres a square metre |
+|  |  | git:origin/helper/anchor-a:docs/next_version/dry_ground/DRY_GROUND.md:42 | 30 litres on each square metre, in three goes of 10, one hour apart. |
 | `sp_t4` | Answer: That is a result. It counts | docs/next_version/anchor_tests/GARDEN_PULL_TEST.md:71 | Stone, or a piece broke: the **whole round** again, new number. Keep both, the film reader decides. |
 |  |  | docs/next_version/test_days/GARDEN_DAY.md:72 | Never leave a pull out because its number looks odd. |
 | `sp_cord` | Answer: Loop into the groove, then the whole round again | docs/report/paper/ONE_MORNING.md:11 | Cord in the groove, scale flat on the board. Pull **level**, 1 cm every 2 seconds. |
@@ -1642,7 +1644,7 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 | `sp_rain` | Answer: Stop at once. Do this round again another day | docs/next_version/test_days/GARDEN_DAY.md:70 | **Stop at once, also in the middle of a round:** in a thunderstorm or rain |
 |  |  | docs/next_version/test_days/GARDEN_DAY.md:72 | do the whole round again with a new number. **Both rounds go to the reader.** |
 |  |  | docs/next_version/test_days/GARDEN_DAY.md:3 | one sheet each day |
-|  |  | docs/next_version/test_days/GARDEN_DAY.md:46 | Day two: the patch beside it. |
+|  |  | docs/next_version/test_days/GARDEN_DAY.md:46 | Day two: 4 new rows behind the old ones |
 | `st_salt` | Answer: Stir it down to the bottom before every pull | docs/next_version/table_test/TABLE_TEST_SHEET.pdf page 1 | stir with the fork down to the bottom, smooth it with the ruler, do not press or shake |
 |  |  | docs/next_version/table_test/TABLE_TEST_SHEET.pdf page 1 | dry salt can stick together in damp air |
 |  |  | docs/next_version/table_test/TABLE_TEST_SHEET.pdf page 1 | Dry sand: guesses times 1.2. Sugar: times 0.77. |
@@ -2034,10 +2036,10 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 |  |  | docs/next_version/test_days/SAND_DAY_PLAN.md:9 | 5 rounds, **10 pulls**. Then the ribs, **5 pairs of short drives** |
 |  |  | docs/next_version/which_ground/SAND_DAY.pdf page 5 | Another morning has other sand |
 |  |  | docs/next_version/test_days/SAND_DAY_PLAN.md:9 | One of them not printed? Do the other |
-| `ss_half` | Answer: Half speed: 11 to 1 o'clock while the cart comes 10 cm | docs/next_version/which_ground/SAND_DAY.md:92 | **Half speed: for another day, not in the 18 pulls** |
-|  |  | docs/next_version/which_ground/SAND_DAY.md:92 | from 11 to 1 o'clock, while the cart is pulled 10 cm in 10 seconds |
-|  |  | docs/next_version/which_ground/SAND_DAY.md:93 | the highest up to 4 cm, and the highest up to 10 cm |
-|  |  | docs/next_version/which_ground/SAND_DAY.md:95 | Stop at 6 kg: write 6 |
+| `ss_half` | Answer: Half speed: 11 to 1 o'clock while the cart comes 10 cm | docs/next_version/which_ground/SAND_DAY.md:93 | **Half speed: for another day, not in the 18 pulls** |
+|  |  | docs/next_version/which_ground/SAND_DAY.md:93 | from 11 to 1 o'clock, while the cart is pulled 10 cm in 10 seconds |
+|  |  | docs/next_version/which_ground/SAND_DAY.md:94 | the highest up to 4 cm, and the highest up to 10 cm |
+|  |  | docs/next_version/which_ground/SAND_DAY.md:96 | Stop at 6 kg: write 6 |
 | `ss_brk` | Answer: Stop the scoop rounds. Go on with the ribs | docs/next_version/test_days/SAND_DAY_PLAN.md:52 | **Scoop broken? Stop the rounds, go on with the ribs.** |
 |  |  | docs/next_version/test_days/SAND_DAY_PLAN.md:51 | Fewer than 5 full rounds: no answer. |
 | `om_s` | Red page: Black clip away. Then the battery out | docs/build/one_motor/ONE_MOTOR.pdf page 2 | Take it away: it stops. |
@@ -2210,6 +2212,7 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 | `sd_no` | Answer: This is a NO. That is a result | testkit/tools/enter_words.js:304 | In mm along the drill. Not in at all is 0. |
 |  |  | docs/report/after_the_drill_test/PLAN_NO.md:11 | right way round (two dents: right, one dent: left)? Point not broken? Then the other drill, in a second place. |
 |  |  | docs/report/after_the_drill_test/PLAN_NO.md:11 | **At 1 kg: 5 tries beside the bed, 5 in it.** |
+|  |  | git:origin/helper/anchor-a:docs/next_version/dry_ground/DRY_GROUND.md:23 | Too dry to say. Water one spot (one can, two evenings before) and try again. |
 |  |  | docs/next_version/drill_bite/BITE_TEST.md:39 | Never push harder than 1 kg. |
 |  |  | docs/report/after_the_drill_test/PLAN_NO.md:22 | **the strong black dart parts** |
 |  |  | docs/report/after_the_drill_test/PLAN_NO.md:23 | **all launcher plates, also the key test:** |
@@ -2217,3 +2220,8 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 |  |  | kedge/pack_v37/KEDGE_v37_after_the_print.pdf page 5 | If something snaps, keep the piece and photograph the broken face. |
 |  |  | docs/next_version/faster_print/print_these_next/00_READ_THIS_FIRST.pdf page 3 | most breaks need no new print. |
 |  |  | kedge/pack_v37/KEDGE_v37_after_the_print.pdf page 2 | its wide ends are only 2 mm thick, snap supports off sideways |
+| `no_scale` | Answer: What works without a scale | docs/next_version/drill_bite/BITE_TEST.md:5 | one drill, a kitchen scale |
+|  |  | docs/next_version/faster_print/print_these_next/sheets/PULL_WITHOUT_A_SCALE.pdf page 1 | Pull on the middle of a stick and it bends |
+|  |  | docs/next_version/faster_print/print_these_next/sheets/PULL_WITHOUT_A_SCALE.pdf page 1 | 30 minutes to build, 30 to mark. |
+| `no_adult` | Answer: Stop now. No pull and no dig without the adult | docs/next_version/test_days/GARDEN_DAY.md:28 | **Only one person came?** No pulls today. |
+|  |  | docs/next_version/test_days/GARDEN_DAY.md:72 | do the whole round again with a new number. **Both rounds go to the reader.** |

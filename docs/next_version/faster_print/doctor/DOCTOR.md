@@ -31,6 +31,8 @@ These cuts replace the plates F1, F2 and F3 of [FASTER.md](../FASTER.md). F1 is 
 
 ## Plan for the dart's black plate of round 11 (no files, it still waits)
 
+**Done on 24 December 2026, in three prints:** leg with the tiny pieces, small parts, body last. Files and order: [WHICH_BLACK_DART](../../../../kedge/round11/WHICH_BLACK_DART.md). Point 2 (a brim for the tiny pieces) is not done: a brim leaves an edge just where they must slide in. Watch their first layers, two of the four are spares.
+
 Read from the round 10 plate (334 minutes, 81 g), the shapes of round 11 are not released.
 
 1. **Two prints: the small pieces first (about 30 g without rims), then the frame alone (45 g).** Today the frame is the last to finish and has 7.6 of its 45 g at half time, while 9 of the 16 pieces are whole. In the small print the fit of the couplers on the motors can be tried before the frame is printed.

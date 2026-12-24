@@ -38,11 +38,11 @@ After the scoop. Cart 3 kg, the four sticks tied on as in morning 1, pins out. G
 
 1. Smooth the loose sand, set the cart on it, put a stick in the sand beside the front axle.
 2. The helper turns all four wheels from **10 to 2 o'clock in 4 seconds.** Measure how far the axle came, in cm.
-3. New place. Order: **smooth, ribs, ribs, smooth, smooth, ribs** (then ribs, smooth, smooth, ribs if there is time).
+3. New place. Order: **smooth, ribs, ribs, smooth, smooth, ribs, ribs, smooth, smooth, ribs.** All five pairs, also when it looks clear early.
 
 | Pair | 1 | 2 | 3 | 4 | 5 |
 |---|---|---|---|---|---|
 | Smooth, cm | | | | | |
 | Ribs, cm | | | | | |
 
-**Our guess before any try:** smooth 0 to 4 cm, ribs 6 to 10. Without any slip it would be 10 and 11.5. **We expect ribs farther in 5 of 5.** If so, **they help this cart.** 3 of 3: a good sign, no proof. **Not farther: we were wrong.** Both come 8 cm or more: too easy, let the cart drag a full half litre bottle and start again.
+**Our guess before any try:** smooth 0 to 4 cm, ribs 6 to 10. Without any slip it would be 10 and 11.5. **We expect ribs farther in 5 of 5.** If so, **they help this cart.** Fewer than 5 pairs: no answer yet, go on. **Not farther: we were wrong.** Both come 8 cm or more: too easy, let the cart drag a full half litre bottle and start again.

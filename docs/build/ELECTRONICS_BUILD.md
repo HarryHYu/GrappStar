@@ -8,13 +8,13 @@ Step-by-step wiring, soldering, flashing, first power-on and bench tests for the
 3. **The rover side** (section 6): the Jetson Orin Nano, its power, the RC832 video receiver and USB capture for the
    dart camera, and the network links to the base and the dart.
 
-**Dart: which body do you have?** Only the **strong black body** (printed from `round11_strong_black_parts_PPA-CF`) ever gets battery cells. Every other body is the plastic test body: it gets the
+**Dart: which body do you have?** Only the **strong black body** (printed from `round11_black_3_LAST_the_body_PPA-CF`) ever gets battery cells. Every other body is the plastic test body: it gets the
 two small motors only and **never a battery cell**. The slot in the tail cover is no proof: the small plate has a cover with a slot for the plastic body too. Section 4.0.
 
 Electronics only. The printed parts have their own guides (`base/stages/` for the base, the run sheet in `kedge/pack_v38` for the dart).
 Where a step depends on a printed part, it names the page.
 
-State of the sources (24 Dec 2026): dart firmware v4.8 (`firmware/dart`), dart CAD v37, print round 10 (`kedge/pack_v38`), base spec
+State of the sources (24 Dec 2026): dart firmware v4.9 (`firmware/dart`), dart CAD v37, print round 10 (`kedge/pack_v38`), base spec
 `base/spec/D51.md` with decisions up to D59, base firmware `firmware/base`, Jetson software as in
 `jetson/README.md`. Every pin and voltage here was checked against the firmware source. Section 8 lists every place
 where the documents disagree and which one this guide follows.
@@ -187,7 +187,7 @@ round. "Seen from the LEFT" means the nose points to your right. Every document 
 
 ### 4.0 First question: which body do you have?
 
-**First the plastic, then the slot.** Which file was the big body printed from? Only `round11_strong_black_parts_PPA-CF` (rough, black, PPA-CF) makes the body that may get cells. Then hold the round cover of the tail in front of you, belly down, and look to the right of the narrow white socket's opening.
+**First the plastic, then the slot.** Which file was the big body printed from? Only `round11_black_3_LAST_the_body_PPA-CF` (rough, black, PPA-CF) makes the body that may get cells. Then hold the round cover of the tail in front of you, belly down, and look to the right of the narrow white socket's opening.
 
 **A slot alone proves nothing:** the new cover from the small plate has it, and it fits on the plastic body. The file 3_dart_test_build_PLA has it too.
 
@@ -335,7 +335,7 @@ VIN+ to VIN-; WiFi access point `KEDGE`, password `grappstar`, address 192.168.4
 |---|---|---|
 | `1` pods down | seen from the dart's LEFT side (nose to your right), the deploy N20 stub turns **ANTICLOCKWISE**, and the pods swing the drills from lying back along the flanks to pointing down and aft | swap wires 39 and 40 at DRV#1 AOUT1 / AOUT2 |
 | `2` leg out | seen from the LEFT, the leg N20 stub turns **CLOCKWISE**: the leg lifts off the tail and swings over the nose | swap wires 41 and 42 at DRV#1 BOUT1 / BOUT2 |
-| `3` drills in | both augers screw in. Seen from the arm (motor) end looking toward the tip: **LEFT auger (left-hand flights) ANTICLOCKWISE, RIGHT auger (right-hand flights) CLOCKWISE**. | both wrong: swap wires 37 and 38 at DRV#2 AIN1 / AIN2. Only one wrong: swap that drill's own two leads on AOUT1 / AOUT2 |
+| `3` drills in | both augers screw in. Seen from the arm (motor) end looking toward the tip: **LEFT auger (left-hand flights) ANTICLOCKWISE, RIGHT auger (right-hand flights) CLOCKWISE**. | **both wrong: first count the dimples** (one = left drill, two = right: a drill fits on the wrong arm too). Exchanged: change the drills, no wire. Dimples right: swap wires 37 and 38 at DRV#2 AIN1 / AIN2. Only one wrong: swap that drill's own two leads on AOUT1 / AOUT2 |
 
 The direction is set by the leads, not in the firmware (`PINS[DEPLOY]` sign stays +1): the key 1 check above decides.
 
@@ -483,7 +483,7 @@ Each step starts POWER OFF (section 2 rule 1). "Check" lines must all pass befor
 - Check: every reading above as stated; INA219 says R100; you know which pad is SLP on each driver.
 
 **D2. Flash the bare XIAO (USB only, nothing soldered to it).** Section 4.7. Click the FPC antenna on first.
-- Check: Serial Monitor shows `KEDGE v4.8 (v37) ready.` (a higher number is fine); `z` finds `0 device(s)`;
+- Check: Serial Monitor shows `KEDGE v4.9 (v37) ready.` (a higher number is fine); `z` finds `0 device(s)`;
   your phone sees the WiFi network `KEDGE`. This proves the XIAO, the cable and the IDE before any soldering. Unplug
   USB.
 
@@ -718,7 +718,7 @@ Upload over USB:
 3. Upload. Wait for "Hard resetting via RTS pin".
    No port, or the upload fails: hold the XIAO's **B** (boot) button, tap **R** (reset), release B, upload again, then
    tap R once.
-4. Tools > Serial Monitor, 115200 baud, "No line ending". Expect `KEDGE v4.8 (v37) ready. 1/! pods down/up  2/@ leg out/back  3/# drills in/out`. Type `z`, Enter: on a wired dart `0x40` and `0x4a` (or `0x4b`).
+4. Tools > Serial Monitor, 115200 baud, "No line ending". Expect `KEDGE v4.9 (v37) ready. 1/! pods down/up  2/@ leg out/back  3/# drills in/out`. Type `z`, Enter: on a wired dart `0x40` and `0x4a` (or `0x4b`).
    Blank monitor: right port, 115200, tap R.
 
 Upload over WiFi (OTA, no need to open anything): USB out, loop plug in, join `KEDGE` (password

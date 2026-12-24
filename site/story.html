@@ -18,7 +18,7 @@
 <a class="skip" href="#main">Skip to the text</a>
 <header class="bar">
   <a class="name" href="index.html">GrappStar</a>
-  <button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+  <button class="menu" type="button" aria-expanded="false" aria-controls="nav" onclick="var n=document.getElementById('nav'),o=n.classList.toggle('open');this.setAttribute('aria-expanded',o);this.textContent=o?'Close':'Menu'">Menu</button>
   <nav id="nav" aria-label="Pages"><ul><li><a href="dart.html">Dart</a></li><li><a href="launcher.html">Launcher</a></li><li><a href="films.html">Films</a></li><li><a href="proof.html">Proof</a></li><li><a href="why.html">Why</a></li><li><a href="build.html">Build</a></li><li><a href="next.html">Next</a></li><li><a href="try.html">Try it</a></li></ul></nav>
   <div class="tow" aria-hidden="true"></div>
 </header>
@@ -79,7 +79,7 @@
         <h3>The rope pulled the arms open</h3>
         <p><b>We had:</b> drill tips pointing forward.</p>
         <p><b>What showed the problem:</b> a sum. The pull took the arms off their stops: about 0.9 N m on a motor that drives 0.21.</p>
-        <p><b>What changed:</b> the arms turned round, tips raked back like a tent peg. The simulated hold went down a little, from 55 to about 49 N, but the load moved from a small gear to solid plastic.</p>
+        <p><b>What changed:</b> the arms turned round, tips raked back like a tent peg. The simulated hold went down a little, but the load moved from a small gear to solid plastic.</p>
         <p class="proof dim">Commit 34cfac8d</p>
       </li>
       <li data-v="36">
@@ -93,7 +93,7 @@
       <li data-v="36">
         <img class="inline" src="media/story-v36.webp" alt="Version 36: one black frame with clear covers" width="730" height="730" loading="lazy" decoding="async"><p class="when"><b>20 December</b><span class="tag real">Seen on a printed part</span></p>
         <h3>The first full size print</h3>
-        <p><b>We had:</b> version 36, printed in plain plastic and put together.</p>
+        <p><b>We had:</b> version 36, printed in plain plastic, parts tried for fit.</p>
         <p><b>What showed the problem:</b> building it. Small tabs snapped off, a motor holder printed badly and sat loose, joints barely fitted, nothing held the nose, the rope pulled on a removable end cap, and it was hard to open.</p>
         <p><b>What changed:</b> version 37: more play in every joint, screws where clicks were, the rope tied to the frame, small fit tests to print first. Not yet proven on a print.</p>
         <p class="proof dim">Commit 4128dcc7</p>

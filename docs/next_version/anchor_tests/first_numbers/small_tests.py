@@ -7,11 +7,11 @@ BITE, YES, HALF, NO, HOUR, SET, TABLE, WHEEL, WHEELMD, SCOOP, SAND, WINCH = "doc
 RIBS, DIGS = "docs/next_version/wheels_first/rib_ring/RIB_RING.pdf", "docs/next_version/which_way/DOES_IT_DIG_IN.md"
 RULES = dict(
     bite_yes=(YES, "at least 2 of 3 tries were a yes (past 2 cm and still going), and at least 2 of 3 on the \"flat\" line"), bite_way=(BITE, "A yes counts only if the right way got 1 cm deeper than the wrong way."),
-    bite_half=(HALF, "neither YES nor NO fits"), bite_no=(NO, "every try stayed under 1 cm after 40 turns, in ordinary ground and in the dug bed"), bite_ten=(YES, "Repeat both 10 times"), bite_five=(YES, "Under 5 of 10? Plan HALF."),
+    bite_half=(HALF, "neither YES nor NO fits"), bite_no=(NO, "every try stayed under 1 cm after 40 turns, in ordinary ground and in the dug bed"), bite_ten=(YES, "leaning with 150 g, **flat with only 50 g**"), bite_five=(YES, "Under 5 of 10? Plan HALF."), bite_start=(HALF, "The push is missing at the start."),
     hour_yes=(HOUR, "ten more sticks with that push. 8 of 10 hold it: go on. Fewer: a rover of that size cannot set this screw in this soil"), hour_two=(HOUR, "2 of 3 at 0.9 kg hold 2.5 kg (3 kg rover), or 2 of 3 at 0.6 kg hold 1.8 kg (2 kg rover)"), hour_no=(HOUR, "0 or 1 of 3, and most pulls at 0.9 kg under 1.5 kg"), hour_mid=(HOUR, "0 or 1 of 3, but most pulls at 0.9 kg lie between 1.5 and 2.5 kg"),
     hour_hole=(HOUR, "ten more with the hole. 8 of 10: \"hole first\" is worth a drawing"), hour_nohole=(HOUR, "drop the small screw, and this machine with it"), hour_key=(HOUR, "The key sticks or the line winds up more than once in 12"), hour_turn=(HOUR, "It needs more than 200 g to turn"), hour_stone=(HOUR, "A stone counts as it is"),
     set_short=(SET, "2 of 3 hold 2.5 kg: passed, print the slide. That is the mark for a 3 kg rover."), set_long=(SET, "If not: three more with the long point, and now all 3 must hold it, because it is a second chance."), set_push=(SET, "0.6 kg for a 2 kg rover, 0.9 kg for 3 kg, 1.5 kg for 5 kg"), set_five=(SET, "A 5 kg rover would need 4 kg, and only the short point may be pulled that far."),
-    cup_digs=(TABLE, "The shape works in loose dry grains."), cup_weak=(TABLE, "60 to 90 g: it works, but weaker than we think."), cup_slides=(TABLE, "Tape a small screw (0.6 g) to the line end and try 5 more"), cup_still=(TABLE, "Do not print it."), cup_dead=(TABLE, "It digs too little to be worth it. The idea is dead."),
+    cup_digs=(TABLE, "The shape works in loose dry grains."), cup_weak=(TABLE, "60 to 90 g: it works, but weaker than we think."), cup_slides=(TABLE, "Tape a small screw (0.6 g) to the line end and try 5 more"), cup_still=(TABLE, "The ten drops decide, not this line."), cup_dead=(TABLE, "It digs too little to be worth it. A bad sign. The ten drops decide."),
     wheel_yes=(WHEEL, "Turning wheels really help."), wheel_no=(WHEEL, "Not shown. Either it helps little, or the pulls scatter too much."), wheel_two=(WHEEL, "First rule of every rescue."), wheel_low=(WHEEL, "Turning does not help much. We were wrong"), wheel_more=(WHEELMD, "do eight more rounds on another day"), wheel_over=(WHEEL, "Nothing drawn so far is enough."),
     drops_dead=(SCOOP, "5 or fewer: dead."), drops_ten=(SCOOP, "6 or 7: ten more drops, and 15 of all 20 must be a yes. Fewer: dead."), drops_eight=(SCOOP, "8 or more: passed."), drops_ok=(SCOOP, "8 of 10 bite? Then: middle_scoop_sharp_PLA.3mf"), pulls_dead=(SCOOP, "Under 4.3 kg on average: dead"),
     sand_free=(SAND, "over 1 in at least 5 of 6 rounds and 1.5 or more in the middle one"), sand_freeno=(SAND, "Over 1 in 2 rounds or fewer = it does not help, and we were wrong."), sand_slow=(SAND, "Yes = wheels that a motor turns slowly come out easier than wheels that only roll."), sand_scoop=(SAND, "yes = over 1 in all 5 and 1.5 or more in the middle one"), sand_half=(SAND, "over 1 in all 5 and 1.5 or more in the middle one = the wheels must run faster than the line comes in."), sand_turn=(SAND, "Between 2.1 and 2.9 it is too close to call."),
@@ -29,17 +29,21 @@ def bite(rows, T):
     good = [r for r in rows if r.get("way") != "wrong"]; wrong = [r for r in rows if r.get("way") == "wrong" and r["ground"] == "ordinary"]; o = T.do_s2([dict(r, left_out="", turned="right") for r in good] + [dict(part="first", ground="ordinary", push_g=150, lean_deg=45, mm40=0, left_out="", turned="wrong")] * 3); door = o["door"]; notes = []      # the door without the question of the wrong way, that one is asked below
     deep = lambda R: st.median(r["mm40"] for r in R) if len(R) >= 3 and all(r.get("mm40") is not None for r in R) else None
     a = deep([r for r in good if r["ground"] == "ordinary" and r["push_g"] == 150 and r["lean_deg"] == 45 and r.get("part") == "first"]); b = deep(wrong); name = "The drill by hand"
+    again = T.do_s2([dict(r, left_out="", turned=r.get("way") or "right") for r in rows]).get("more", ""); notes += [again] if again else []                                    # the second visit, in the words of the test kit
     if door == "yes":
         if b is None: return one(name, "The drill goes in at 150 g, but this yes does not count yet: do the three tries turned the WRONG way, on ordinary ground with 150 g, and read again.", "bite_yes", "bite_way", notes=notes)
         if a is None: return one(name, "The drill goes in at 150 g, but the depth after 40 turns is missing, so I cannot compare it with the wrong way: go on to 40 turns in every try.", "bite_yes", "bite_way", notes=notes)
         if a - b < 10: return one(name, f"Your hand pushed it in, not the thread (right way {a:.0f} mm, wrong way {b:.0f} mm): this is no yes, take Plan HALF.", "bite_way", "bite_half", notes=notes)
         notes.append(f"After 40 turns, middle of three: right way {a:.0f} mm, wrong way {b:.0f} mm.")
-    if door == "yes": return one(name, "The drill gets into your ground with the push the dart has: Plan YES. " + ("The ten more tries held, go on with the plan." if o["again"] == "held" else "Next, ten more tries at 45 degrees and ten flat."), "bite_yes", "bite_way", "bite_ten", notes=notes)
+    if door == "yes": return one(name, "The drill gets into your ground with the push the dart has: Plan YES. " + ("The ten more tries held, go on with the plan." if o["again"] == "held" else "Next, ten more tries at 45 degrees with 150 g and ten flat with only 50 g."), "bite_yes", "bite_way", "bite_ten", notes=notes)
+    if o["again"] == "fell" and o.get("start") == "missing": return one(name, "The push is missing at the start: flat with 50 g, which is about what the dart has there, it went in less than 5 of 10 times. Plan HALF.", "bite_five", "bite_start", notes=notes)
     if o["again"] == "fell": return one(name, "In the ten more tries it went in less than 5 times on one of the two lines: Plan HALF.", "bite_five", notes=notes)
-    if door == "half": return one(name, "The thread works, but the push of the dart is not enough here: Plan HALF" + {"A": ", road A.", "B": ", road B.", "open": ". Do the dug bed next, it decides between road A and B."}.get(o["road"], "."), "bite_half", notes=notes)
+    if door == "half": return one(name, "The thread works, but the push of the dart is not enough here: Plan HALF" + {"A": ", road A.", "B": ", road B.", "open": ". Finish the dug bed, it decides between road A and B." if any(q["ground"] == "bed" for q in o["lines"]) else "."}.get(o["road"], "."), "bite_half", notes=notes)
+    if door == "dry": return one(name, "Too dry to say. Water one spot (one can, two evenings before) and try again. 1 kg did not get this drill in, but both grounds were dry, and that is no door NO.", "bite_no", notes=notes)
+    if door == "ask": return one(name, "Not decided: 1 kg did not get this drill in, but nobody wrote down if the ground was dry or moist. Ask the student. A NO counts only if the drill was also tried in moist or watered ground.", "bite_no", notes=notes)
     if door == "no": return one(name, "Not even 1 kg of push gets this drill in, also not in the dug bed: Plan NO. First check that you turned the right way and that the point is whole, then try the other drill in a second place.", "bite_no", notes=notes)
     if door == "check": return one(name, "These numbers do not fit together (in at 150 g, never at 1 kg): look at the lines again before you choose a plan.", "bite_yes", "bite_no", notes=notes)
-    return one(name, "Not enough tries for a plan yet: finish three tries on every line of ordinary ground, then the dug bed.", "bite_yes", "bite_no", notes=notes)
+    return one(name, "Not enough tries for a plan yet: finish three tries on every line of ordinary ground. The dug bed only if every try with 1 kg stayed under 1 cm.", "bite_yes", "bite_no", notes=notes)
 
 
 # ------------------------------------------------------------------------------------------------ the first hour with the small screw, 12 tries and ten more
@@ -88,9 +92,9 @@ def cup(a):
     g = s["size"]["median"] / f; notes.append(f"Middle pull of the scoop: {s['size']['median']:.0f} g in the cup.")
     if s["verdict"] == "slides":
         if not w or w["size"]["n"] < 5: return one(name, "The scoop slides on top, it is too light to bite: tape the small screw to its line end and try 5 more.", "cup_slides", notes=notes)
-        if w["verdict"] == "slides": return one(name, "It still slides with the screw: the big scoop will most likely slide in loose sand too, do not print it.", "cup_slides", "cup_still", notes=notes)
-        return one(name, "With the small screw it does not slide any more: the big scoop has coins there, so it may be printed.", "cup_slides", notes=notes)
-    if g < 60: return one(name, "The scoop is not clearly better than the block: it digs too little to be worth it, the idea is dead.", "cup_dead", notes=notes)
+        if w["verdict"] == "slides": return one(name, "It still slides with the screw: the big scoop will most likely slide in loose sand too. The ten drops decide, not this test.", "cup_slides", "cup_still", notes=notes)
+        return one(name, "With the small screw it does not slide any more: the big scoop has coins there. If it is printed, the ten drops decide.", "cup_slides", notes=notes)
+    if g < 60: return one(name, "The scoop is not clearly better than the block: it digs too little to be worth it. A bad sign, but the ten drops decide.", "cup_dead", notes=notes)
     if g < 90: return one(name, "The scoop digs in, but weaker than we thought.", "cup_digs", "cup_weak", notes=notes)
     return one(name, "The scoop digs in: the shape works in loose dry grains" + (f", and by our sum the big one holds about {g / 30:.0f} kg." if a["material"] != "rice" else "."), "cup_digs", notes=notes + (["Over 220 g: more than we thought. The sheet has no rule for that, tell the chat."] if g > 220 else []))
 def drops(rows):
@@ -111,17 +115,20 @@ def ribs(a):
     if a["verdict"] == "wrong": return one(name, f"With ribs the cart came farther in only {k} of {n} pairs: we were wrong.", "ribs_no", notes=notes)
     return one(name, f"With ribs the cart came farther in {k} of {n} pairs, not in all: the sheet has no rule for that, tell the chat.", "ribs_yes", notes=notes)
 def bites(a):
-    """the small scoop, does it bite: row A (dropped) decides, then B (by hand), then C (by hand, with coins). The verdict is the one of testkit/analyse.py"""
-    L = {q["start"]: q for q in a["lines"]}; name = f"Does the small scoop bite, {a['material']}"; way = dict(air30="dropped from 30 cm", hand="set down by hand", coins="set down by hand with 8 g of coins", air100="dropped from 1 m"); R = dict(air30="bites_a", hand="bites_b", coins="bites_c")[a["row"]]
-    notes = ["Bitten: " + ", ".join(f"{way[k]} {L[k]['yes']} of {min(L[k]['n'], 10)}" for k in way if k in L) + "."] + (["The drops from 1 m decide nothing."] if "air100" in L else [])
-    if a["next"] == "few": n = L.get(a["row"], {}).get("n", 0); return one(name, ("" if a["row"] == "air30" else "Not decided: ") + (f"{n} of 10 tries are done: " if n else "now ") + f"{'go on to ten' if n else 'ten tries'}, {way[a['row']]}.", dict(air30="bites_a", hand="bites_a", coins="bites_b")[a["row"]], notes=notes)
-    k = L[a["row"]]["yes"]
-    if a["next"] == "strong": return one(name, f"It bit in {k} of 10 drops: a strong yes, print the big scoop.", R, notes=notes)
-    if a["next"] == "lies": return one(name, f"Set down by hand it bit in {k} of 10: it bites, it only does not land well. Print the big scoop.", R, notes=notes)
-    if a["next"] == "weak": return one(name, f"With coins it bit in {k} of 10: a weak yes, you may print the big scoop.", R, notes=notes)
-    return one(name, f"Also with coins it bit in only {k} of 10: do not print the big scoop.", "bites_no", notes=notes)
+    """the small scoop, does it bite: line A (dropped) decides, then B (by hand), then C (by hand, with coins). A line is over at 8 bitten (more tries cannot undo it) or at 3 misses (8 of 10 cannot be reached). The verdict is the one of testkit/analyse.py"""
+    L = {q["start"]: q for q in a["lines"]}; name = f"Does the small scoop bite, {a['material']}"; way = dict(air30="dropped from 30 cm", hand="set down by hand", coins="set down by hand with 8 g of coins", coins30="dropped from 30 cm with the coins", air100="dropped from 1 m"); before = dict(hand="air30", coins="hand"); R = dict(air30="bites_a", hand="bites_b", coins="bites_c")[a["row"]]
+    of = lambda k: (L[k]["yes"], min(L[k]["n"], 10)); miss = lambda k: (lambda y, n: "1 miss" if n - y == 1 else f"{n - y} misses")(*of(k)); so_far = lambda k: "{} of {}".format(*of(k)) + (" so far, that is enough" if of(k)[1] < 10 else "")
+    notes = ["Bitten: " + ", ".join(f"{way[k]} {of(k)[0]} of {of(k)[1]}" for k in way if k in L) + "."] + (["The drops from 1 m decide nothing."] if "air100" in L else []) + ({"yes": ["Weight stops the tipping: the big one gets 120 g of coins, flat on top of the blade, half on each side of the arm."], "no": ["Weight alone does not stop the tipping."]}.get(a.get("tips"), []))
+    if a["next"] == "few":
+        k = a["row"]; r = dict(air30="bites_a", hand="bites_a", coins="bites_b")[k]
+        if k in L: return one(name, f"Not decided: {way[k]}, {of(k)[0]} bitten, {miss(k)}. Go on until 8 bites or 3 misses.", r, notes=notes)
+        return one(name, "Not decided: " + (f"{miss(before[k])}, 8 of 10 cannot be reached. Now" if before.get(k) in L else "first") + f" up to ten tries, {way[k]}.", r, notes=notes)
+    if a["next"] == "strong": return one(name, f"Dropped it bit in {so_far('air30')}: a strong yes, print the big scoop.", R, notes=notes)
+    if a["next"] == "lies": return one(name, f"Set down by hand it bit in {so_far('hand')}: it bites, it only does not land well. Print the big scoop.", R, notes=notes)
+    if a["next"] == "weak": return one(name, f"With coins it bit in {so_far('coins')}: a weak yes, you may print the big scoop.", R, notes=notes)
+    return one(name, f"Also with coins {miss('coins')}, 8 of 10 cannot be reached: do not print the big scoop.", "bites_no", notes=notes)
 def kit_guesses(R):
-    """S8 and S9 of the phone page for the list of guesses: {id: (value, tries)}. Only whole tests: five pairs, ten tries"""
+    """S8 and S9 of the phone page for the list of guesses: {id: (value, tries)}. Only whole tests: five pairs, ten tries. A line that stopped early at 8 bites or 3 misses has no "of 10", so it is not compared"""
     a, o = R.get("S8", {}), {}
     if a.get("n", 0) >= 5: o = {"RIBS-smooth": (a["smooth"]["size"]["median"], a["n"]), "RIBS-ring": (a["ribs"]["size"]["median"], a["n"]), "RIBS-pairs": (a["wins"], a["n"])}
     L = {q["start"]: q for q in next((b["lines"] for b in R.get("S9", [])), [])}
@@ -201,8 +208,8 @@ def table(text):
             if len(c) > len(head) and any(c[len(head):]): raise Bad("too many commas, perhaps a comma as decimal point. Write points")
             if "left out" in note or (k == "drill" and "stone" in note): said.append(f"Line {i}: left out, as the note says ({r['note']})."); continue      # the drill sheet: "Stone hit? Do that try again."
             if k == "drill":
-                q = dict(ground=word(r, "ground", "ordinary", "bed"), push_g=num(r, "push_g"), lean_deg=num(r, "lean_deg", hi=90), way=word(r, "way", "right", "wrong", ""), part=word(r, "part", "first", "repeat", "") or "first", going=word(r, "going", "yes", "no", ""))
-                if q["push_g"] not in (150, 300, 1000) or q["lean_deg"] not in (20, 45): raise Bad("the push is 150, 300 or 1000 g, the drill leans 45 or 20 degrees")
+                q = dict(ground=word(r, "ground", "ordinary", "bed"), push_g=num(r, "push_g"), lean_deg=num(r, "lean_deg", hi=90), way=word(r, "way", "right", "wrong", ""), part=word(r, "part", "first", "repeat", "") or "first", going=word(r, "going", "yes", "no", ""), wet={"wet": "soaked"}.get(r.get("wet", "").strip().lower(), "") or word(r, "wet", "dry", "moist", "soaked", "watered", ""))
+                if q["push_g"] not in (50, 70, 90, 150, 300, 1000) or q["lean_deg"] not in (20, 45): raise Bad("the push is 50, 70, 90, 150, 300 or 1000 g, the drill leans 45 or 20 degrees")
                 q.update({m: v for m in ("mm10", "mm20", "mm40") for v in [num(r, m, True, hi=110)] if v is not None}); m = [q[a] for a in ("mm10", "mm20", "mm40") if a in q]
                 if not m or m != sorted(m): raise Bad("the depths are missing, or it got less deep")
                 if max(m) > 20 and not q["going"]: raise Bad("past 2 cm, but it does not say if it was still going")
@@ -250,8 +257,8 @@ def from_kit(R, rows, T, drill=()):
 def write_paper():
     P = lambda n: open(os.path.join(H, "paper", n + ".csv"), "w", encoding="utf-8")
     with P("drill") as f:
-        f.write("# way: right or wrong. going: yes or no, was it still going deeper after 2 cm? part: first or repeat (the ten more). A stone: write it in the note, then do that try again.\npart,ground,push_g,lean_deg,way,mm10,mm20,mm40,going,note\n")
-        for g, p, l, w in (("ordinary", 150, 45, "right"), ("ordinary", 150, 45, "wrong"), ("ordinary", 1000, 45, "right"), ("ordinary", 150, 20, "right"), ("bed", 150, 45, "right"), ("bed", 300, 45, "right"), ("bed", 1000, 45, "right"), ("bed", 150, 20, "right")): f.write(f"first,{g},{p},{l},{w},,,,,\n" * 3)
+        f.write("# way: right or wrong. going: yes or no, was it still going deeper after 2 cm? part: first or repeat (the ten more: leaning with 150 g, flat with 50 g). A stone: write it in the note, then do that try again. wet, 8 cm deep: dry, moist, soaked (= wet) or watered. A NO needs moist, soaked or watered in one of the two grounds.\npart,ground,push_g,lean_deg,way,mm10,mm20,mm40,going,note,wet\n")
+        for g, p, l, w in (("ordinary", 150, 45, "right"), ("ordinary", 150, 45, "wrong"), ("ordinary", 1000, 45, "right"), ("ordinary", 150, 20, "right"), ("bed", 150, 45, "right"), ("bed", 300, 45, "right"), ("bed", 1000, 45, "right"), ("bed", 150, 20, "right")): f.write(f"first,{g},{p},{l},{w},,,,,,\n" * 3)
     with P("first_hour") as f: f.write("# line: loose or wound. key: off or stuck. 3+ = stopped at 3 kg. A stone counts as it is. Ten more tries: write them below, with the same push.\ntry,press_kg,hole,depth_cm,turning_g,line,key,peak_kg,note\n" + "".join(f"{i},{(.6, .9, 1.5)[(i - 1) % 3] if i < 10 else .9},{'yes' if i > 9 else 'no'},,,,,,\n" for i in range(1, 13)))
     with P("drops") as f: f.write("# yes = the nose touched the ground with the screws on the nose looking up or sideways\ndrop,nose_down,note\n" + "".join(f"{i},,\n" for i in range(1, 11)))
     with P("scoop_pulls") as f: f.write("# end: out, limit (7 kg), broke or stone\npull,first_5cm_kg,dry_sand_kg_60_to_120cm,end,note\n" + "".join(f"{i},,,,\n" for i in range(1, 6)))

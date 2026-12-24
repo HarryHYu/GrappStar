@@ -43,6 +43,8 @@ Highest pull so far, N, middle and 10 to 90 %. Filed edge, line level.
 
 So up to 10 degrees nothing is lost, at 20 degrees 10 to 30 %. A line 12 cm above the ground is at 10 degrees when the scoop is 70 cm away.
 
+> **Added on 24 December:** the sums had to foresee 25 lines that others measured ([exam](../../../kedge/soil/SOIL_CHECK.md), part 7b). Pulled level they are rather too low than too high, so the hold stays. **Pulled steeply up, sum C is 2 to 4 times too hopeful: do not trust the table above beyond 10 degrees, keep the line low.**
+
 ## The front edge, by the second sum
 
 | Edge | 0.2 mm | **0.3 mm** | 0.4 mm | 0.5 mm, as printed | 0.7 mm |
@@ -64,7 +66,7 @@ So up to 10 degrees nothing is lost, at 20 degrees 10 to 30 %. A line 12 cm abov
 
 3 kg rover, of 100 imagined places. Screw stays at 10.
 
-| Scoop | Thrown and laid out together | No machine |
+| Scoop | Laid out by hand (thrown is out, [THROWN](../scoop_tips/THROWN.md)) | No machine |
 |---|---|---|
 | **As it is, 30 N, slides in 15 of 100** | **31 to 32** | **58** |
 | **30 % less** | **17** | **73** |
@@ -86,7 +88,7 @@ So up to 10 degrees nothing is lost, at 20 degrees 10 to 30 %. A line 12 cm abov
 | Our dart, settled soil | 255 g | 38 N | 15 | thrown, drills, mostly not deep enough | calculated |
 | Small screw 10 cm, dry sand | about 10 g (guess) | 4 N | not fair | turned by hand | calculated |
 | Two screws on a fork, dry sand | 133 g | 6 N | 5 | drilled | calculated |
-| Stick 2 cm thick, 20 cm deep, dry sand | not weighed | 34 N | | hammered by a person | calculated |
+| Stick 2 cm thick, 20 cm deep, dry sand | not weighed | 24 N (before 24 December 34) | | hammered by a person | calculated |
 | Tent peg 23 cm, sandy soil | 14 g | 108 N | 770 | hammered by a person | **measured** |
 | Root-like device, loose dry soil, 45 cm deep | 300 g | 119 N upward | 40 | grows in, pump not counted | **measured** |
 | Digging soft robot, loose grains, 30 cm deep | 27 g | 35 N upward | 130 | digs, pump not counted | **measured** |

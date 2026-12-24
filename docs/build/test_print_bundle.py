@@ -23,12 +23,48 @@ def test_the_check_finds_a_wrong_number(monkeypatch):
     assert any("01a_" in q for q in B.quick())
 
 
-def test_what_must_wait_lies_in_the_wait_folder():
-    for p in json.load(open(os.path.join(B.OUT, "list.json")))["plates"]:
-        top = p["folder"].split("/")[0]
-        assert top in ("", "wait") and (top == "wait") == (p["nr"] > sum(not l[1] for l in B.L)), p["file"]
+def test_three_groups_in_this_order():
+    P = json.load(open(os.path.join(B.OUT, "list.json")))["plates"]; g = [B.group(p) for p in P]
+    assert g == sorted(g) and [p["tag"] for p in P if B.group(p) == 0] == ["1a", "2", "3"], "the first group is what the first two weeks need"
+    for p in P: assert p["folder"].split("/")[0] in ("", "wait", "after_15_January") and (B.group(p) != 1 or "/" in p["folder"]), p["file"]          # behind "wait" stands the result
+    assert not any("wheels_and_scoops" in p["file"] for p in P) and {"01a_garden_first_three.3mf", "01b_garden_other_six.3mf", "02_small_screw_and_key.3mf", "03_white_card.3mf"} <= {p["file"] for p in P}
+
+
+def test_every_file_opened_from_the_other_side():
+    """one closed body for each part, on the bed, right printer, plate and plastic, no support"""
+    for p in json.load(open(os.path.join(B.OUT, "list.json")))["plates"]: assert B.inside_faults(p)[0] == []
 
 
 def test_nobody_is_sent_to_the_long_screw_plate():
     ls = subprocess.run(["git", "-C", ROOT, "grep", "-l", "LONG_SCREW_TEST_plate", "--", "*.md", "*.html", "docs/build", "docs/student"], capture_output=True, text=True).stdout.split()
     assert [f for f in ls if "/attack/" not in f and f != "docs/build/test_print_bundle.py"] == []
+
+
+def small():
+    import zipfile
+    with zipfile.ZipFile(B.ZIP) as big, zipfile.ZipFile(B.ZIP_SMALL) as z: return {n[len(B.TOP_SMALL):]: z.read(n) for n in z.namelist()}, {n[len(B.TOP):]: big.read(n) for n in big.namelist()}
+
+
+def test_the_small_zip_is_a_true_part_of_the_big_one():
+    """same bytes; only the first page is its own. What lies in which zip stands in B.content()"""
+    s, b = small(); P = json.load(open(os.path.join(B.OUT, "list.json")))["plates"]
+    assert sorted(n for n in s if n.endswith(".3mf")) == ["01a_garden_first_three.3mf", "02_small_screw_and_key.3mf", "03_white_card.3mf"] and len(s) == 9
+    assert set(s) == {B.PAGE} | {a for a, _, q in B.content(P) if q} and set(b) == {B.PAGE} | {a for a, _, _ in B.content(P)}
+    assert [n for n in s if n != B.PAGE and s[n] != b.get(n)] == []
+
+
+def names_missing(texts, there):
+    """every word that looks like the name of a file, and is no file of the small zip"""
+    import re
+    stems = {os.path.splitext(os.path.basename(n))[0] for n in there}; w = re.compile(r"\b[A-Za-z0-9]+(?:_[A-Za-z0-9]+)+\b(?:\.\w+)?|\b\w+\.(?:pdf|md|py|3mf|html|csv|zip|stl)\b")
+    return {n: bad for n, t in texts.items() if (bad := sorted({q for q in w.findall(t) if os.path.splitext(q)[0] not in stems}))}
+
+
+def test_nothing_in_the_small_zip_names_a_file_that_is_not_in_it(tmp_path):
+    s, b = small(); T = {}
+    for n in s:
+        if n.endswith(".pdf"): (tmp_path / "a.pdf").write_bytes(s[n]); T[n] = subprocess.run(["pdftotext", str(tmp_path / "a.pdf"), "-"], capture_output=True, text=True, check=True).stdout
+    assert len(T) == 6 and names_missing(T, s) == {}
+    assert names_missing({"x": "Take 05_drill_guide.3mf or STRIP.pdf"}, s) == {"x": ["05_drill_guide.3mf", "STRIP.pdf"]}          # the test can see
+    page = T[B.PAGE].lower(); assert not [w for w in ("scoop", " ribs", "sand", "black") if w in page], "the first week needs none of these"
+    (tmp_path / "a.pdf").write_bytes(b[B.PAGE]); t = subprocess.run(["pdftotext", str(tmp_path / "a.pdf"), "-"], capture_output=True, text=True, check=True).stdout; assert "for later" in t[:120] and "First_week.zip" in t[:200]

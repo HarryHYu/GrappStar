@@ -12,11 +12,11 @@
 
 **2. Learn the push.** Cardboard on the scale, set it to zero. Press the point on it, upright, until it shows **150 g**. Then **300 g**, then **1 kg**. **Box of soil under 4 kg?** Turn with it on the scale, at zero: 105 g there is 150 g along the drill, 710 is 1 kg.
 
-**3. Try it.** Point on the ground, drill leaning about 45 degrees. Push along the drill and turn slowly, always with the same push, **up to 40 turns**. Write how deep the point is after **10, 20 and 40 turns**, in mm along the drill. New spot for every try, 10 cm from the last one. For the lines "flat" hold the drill much lower, about 20 degrees to the ground: so it lies in the real dart when it starts.
+**3. Try it.** Point on the ground, drill leaning about 45 degrees. Push along the drill and turn slowly, always with the same push, **up to 40 turns**. Write how deep the point is after **10, 20 and 40 turns**, in mm along the drill. New spot for every try, 10 cm from the last one. For the lines "flat" hold the drill much lower, about 20 degrees to the ground, as in the real dart.
 
 **4. Order.** Ordinary ground first, while your fingers are fresh. Draw lots which line comes next, also for the wrong way, rest when your fingers get tired. **The bed (dug that day, one spade deep) on another day,** but before you choose what to build next. **Film** every try from the side, with the ruler. Before you take the drill out: **`PULL_IT_THERE.pdf`**.
 
-**YES** = past **2 cm** and still going. Go on to 40 turns all the same. **NO** = still under **1 cm** after 40 turns. Anything between: only write the mm. Circle the tries that are a yes.
+**YES** = past **2 cm** and still going. Go on to 40 turns all the same. **NO** = still under **1 cm** after 40 turns. Anything between: only write the mm. Circle the tries that are a yes. **NO counts only if the drill was also tried in moist or watered ground.** Both grounds dry: **Too dry to say. Water one spot (one can, two evenings before) and try again.**
 
 | Ground | Push | Try 1, mm | Try 2, mm | Try 3, mm | We expect |
 |---|---|---|---|---|---|
@@ -29,14 +29,14 @@
 |  | 1 kg | <small>10:&emsp;&emsp;&ensp;20:&emsp;&emsp;&ensp;40:&emsp;&emsp;&ensp;</small> | <small>10:&emsp;&emsp;&ensp;20:&emsp;&emsp;&ensp;40:&emsp;&emsp;&ensp;</small> | <small>10:&emsp;&emsp;&ensp;20:&emsp;&emsp;&ensp;40:&emsp;&emsp;&ensp;</small> | 2 to 3 of 3 |
 |  | 150 g, **flat, 20°** | <small>10:&emsp;&emsp;&ensp;20:&emsp;&emsp;&ensp;40:&emsp;&emsp;&ensp;</small> | <small>10:&emsp;&emsp;&ensp;20:&emsp;&emsp;&ensp;40:&emsp;&emsp;&ensp;</small> | <small>10:&emsp;&emsp;&ensp;20:&emsp;&emsp;&ensp;40:&emsp;&emsp;&ensp;</small> | 0 to 3 of 3 |
 
-10, 20, 40 are the turns. "Ordinary" = not dug, no thick grass. Date, moist or dry: ________ Dents: ___ Broken? ___
+10, 20, 40 are the turns. "Ordinary" = not dug, no thick grass. Date ______ Dents ___ Broken? ___ **At 8 cm deep: dry / moist / wet** (bed or bucket: **dry / moist / wet**). **Water: none / rain ____ days ago / I watered.**
 
-**What it means.** 150 g is about the most the dart can give each drill, with a gentle pull on the rope.
+**What it means.** 150 g is more than the dart has at the start (about 50 g).
 
-- **Mostly yes at 150 g:** the drills can get in. **A yes counts only if the right way got 1 cm deeper than the wrong way.** Else your hand pushed it in, not the thread. (Dry sand: both go in.)
-- **Bed, yes only at 300 g:** a gamble. **Only at 1 kg:** the push is missing. **No even at 1 kg:** this tip does not work in this soil.
+- **Mostly yes at 150 g:** the thread works. **A yes counts only if the right way got 1 cm deeper than the wrong way.** Compare after 40 turns: the **middle** of the 3 tries in line 1 with the middle of the 3 WRONG ones. Else your hand pushed it in, not the thread. (Dry sand: both go in.)
+- **Bed, yes only at 300 g:** a gamble. **Only at 1 kg:** the push is missing. **No even at 1 kg:** wrong tip for this soil.
 
-**Careful:** glasses on, garden glove on the other hand, the point is sharp, keep the other hand out of its way. 6 to 10 in the morning or after 4, hat, water. Never push harder than 1 kg. Not where cables or pipes lie. Stone hit? Do that try again. *We expect: calculated. One garden is mostly all yes or all no. Sign `expect/EXPECT.pdf` first.*
+**Careful:** glasses on, garden glove on the other hand, the point is sharp, keep the other hand out of its way. 6 to 10 in the morning or after 4, hat, water. Never push harder than 1 kg. Not where cables or pipes lie. Stone hit? Do that try again. *We expect: calculated. One garden is mostly all yes or all no. Sign `EXPECT.pdf` first.*
 
 <div class="pb"></div>
 
@@ -46,7 +46,7 @@
 
 ![The guide upright and leaning](guide/guide.png)
 
-**Print** `guide/DRILL_GUIDE_PLA.3mf`: plain PLA, 0.28 mm layers, 100 % full, brim 5 mm, no supports, about 1.5 hours, 40 g. Two parts, already lying the right way round.
+**Print** `05_drill_guide.3mf` from the print folder: plain PLA, 0.28 mm layers, 100 % full, brim 8 mm, no supports, about 1.5 hours, 40 g. Two parts, already lying the right way round.
 
 **You also need:** the drill with **two** small dents (it turns right), a half litre bottle with its cap, two M3 x 8 screws, one brass insert, a new pencil, a kitchen scale.
 
@@ -65,7 +65,7 @@
 **These steps change, all others stay as on page 1:**
 
 - **Step 2, the push.** Put bottle, rod and drill **together** on the scale and add water until it shows the number in the column "Scale". For 1 kg fill the bottle with wet sand.
-- **Step 3, the try.** Set the stand down and let the point touch the ground. Read the number at the edge of the tube: that is your start (0 when 1 cm of the drill's thick end still shows). One hand holds the stand down by the TUBE, never on a leg: a leg breaks at about 1.5 kg (calculated). Two fingers of the other hand turn **at the cap**, without pushing. Read again after 10, 20 and 40 turns and take off the start.
+- **Step 3, the try.** Set the stand down and let the point touch the ground. Read the number at the edge of the tube: that is your start (0 when 1 cm of the drill's thick end still shows). One hand holds the stand down by the TUBE, never on a leg: a leg breaks at about 1.5 kg (calculated). Two fingers of the other hand turn **at the cap**, without pushing. Read again after 10, 20 and 40 turns (take off the start later at home).
 - **Leaning 45 degrees:** push the pencil through the side hole until **12.7 cm** stick out. Screw it fast with the second M3 x 8, gently. Tip the stand over onto two feet and the pencil. Here the start is about **20**, not 0. Stop when the number on the blue rod is 70 (5 cm deep). Not with 1 kg: it would fall over.
 
 | Ground | Stand | Scale | Push | Try 1, mm | Try 2, mm | Try 3, mm |
@@ -80,19 +80,25 @@
 |  | leaning | 212 g | 150 g | <small>start:&emsp;&ensp;10:&emsp;&ensp;20:&emsp;&ensp;40:&emsp;</small> | <small>start:&emsp;&ensp;10:&emsp;&ensp;20:&emsp;&ensp;40:&emsp;</small> | <small>start:&emsp;&ensp;10:&emsp;&ensp;20:&emsp;&ensp;40:&emsp;</small> |
 | **Long turn,** ordinary ground | upright | 150 g | 150 g | <small>start:&emsp;&ensp;40:&emsp;&ensp;60:&emsp;&ensp;90:&emsp;</small> | <small>start:&emsp;&ensp;40:&emsp;&ensp;60:&emsp;&ensp;90:&emsp;</small> | <small>start:&emsp;&ensp;40:&emsp;&ensp;60:&emsp;&ensp;90:&emsp;</small> |
 
-Date, moist or dry: ______________________ How many days since rain: ______ Point broken? ____
+Date ____________ Point broken? ____ **At 8 cm: dry / moist / wet. Water: none / rain ____ days ago / I watered**
 
-YES and NO mean the same as on page 1. Write the numbers as you read them, take off the start later at home.
+**The last line, "Long turn", asks if patience helps:** go on to 90 turns. 5 mm or more deeper between turn 40 and 90: the dart should simply drill longer. No change: it needs more push. *Written before any try: past 2 cm in 21 % of tries after 40 turns and 28 % after 90 (first team), or in 63 % and 69 % (second team).*
 
-**The last line, "Long turn", asks if patience helps:** go on to 90 turns. 5 mm or more deeper between turn 40 and 90: the dart should simply drill longer. No change: it needs more push. *Written before any try: past 2 cm in 21 % of tries after 40 turns and 28 % after 90 (first team), or in 63 % and 69 % (second team). Corrected twice before any try; the first version said 0 and 0, or 62 and 76 %.*
+**The second drill day, only behind door YES: 10 leaning with 150 g, 10 FLAT WITH 50 g.** By hand, a new spot each time. The dart starts nearly flat, and with its leg out in front and the rope loose it presses with **about 50 g on each drill.** That needs only programs. Learn 50 g on the scale first; 40 to 60 is good. **5 or more of 10 in the 50 g line: the start is possible. Fewer: Plan HALF, "the push is missing at the start", and ten more flat with 90 g in the last line: what a springy rope could add.** *Guess, before any try, for ground that said yes at 150 g: 7 mm (5 to 61) by the first sum, 17 mm (9 to 61) by the second. 5 of 10 in 17 or 47 of 100 such gardens. So we rather expect a no. Where 50 g fails, 90 g gets through in 46 or 42 of 100.*
 
-**The second drill day: 5 times only press.** Is it the turning, or just the push? After each of the first 5 leaning tries, 10 cm beside it: the same drill, the same push, the same lean, as long as the turning took (about 1 minute), but **do not turn.** Write the depth. All five together: 6 more minutes, a guess.
+**And 5 times only press.** Is it the turning, or just the push? After each of the first 5 leaning tries, 10 cm beside it: the same drill, push and lean, as long as the turning took (about 1 minute), but **do not turn.** Write the depth. All five together: 6 more minutes, a guess.
 
-| Pair | 1 | 2 | 3 | 4 | 5 |
-|---|---|---|---|---|---|
-| Turned 40 times, mm | | | | | |
-| Only pressed, mm | | | | | |
+| 40 turns, mm | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | Yes |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| Leaning 45°, 150 g | | | | | | | | | | | |
+| **Flat 20°, 50 g** | | | | | | | | | | | |
+| Leaning, only pressed | | | | | | | | | | | |
+| Flat, 50 g, in a pencil hole | | | | | | | | | | | |
+| Only if 50 g failed: flat, 90 g | | | | | | | | | | | |
+
+Second day, **at 8 cm: dry / moist / wet. Water: none / rain ____ days ago / I watered**
+
+**And 5 times in a pencil hole.** Beside each of the first 5 flat tries: press a pencil in as flat as the drill, 1 cm, take it out, drill in the hole, 50 g. 8 minutes more. **It helps if it ends at least 5 mm deeper in 4 of 5 pairs.** *Guess: 4 of 5 (3 to 5), and past 2 cm in 34 to 88 of 100 gardens, not 5 to 29.*
 
 **Turning helps if the turned one is at least 5 mm deeper in 5 of 5 pairs.** 4 of 5: probably. 3 or fewer: not shown. *Guess, before any try, ordinary ground, 150 g: only pressed 2 to 5 mm.*
 
-**Good to know.** The drill can still wobble about 2 degrees in the tube. Leaning, rubbing in the tube takes up to 6 % of the push. The dart itself starts even flatter, at about 20 to 24 degrees: the guide cannot do that, so keep the "flat" lines of page 1.

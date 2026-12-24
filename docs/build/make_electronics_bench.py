@@ -120,8 +120,8 @@ dart-v1/scripts/get.sh | bash -s jetson</pre>
 {rows(["You see", "Do this"],
       ["<b>unable to resolve host</b>", "No internet. Join the home WiFi, then the same again. No WiFi today: steps 1 and 2 of evening A work without it."],
       ["<b>cannot verify</b> ... <b>certificate</b>", "The Jetson's clock is wrong. On the WiFi it sets itself in a few minutes. Then the same again."],
-      ["<b>a file was changed here</b>", f"Type {c('cd ~/GrappStar && git stash')}, then the same again."],
-      ["<b>this folder is on another branch</b>, or it runs for more than 20 minutes", f"Your copy is an old one. {c('Ctrl')} and {c('C')}, then page 5, part 2."],
+      ["<b>a file was changed here</b>", "Type the line it names (it begins with mv), then the same again. Your folder goes aside, nothing is lost."],
+      ["<b>this folder is on another branch</b>, or it runs for more than 20 minutes", f"Your copy is an old one. {c('Ctrl')} and {c('C')}, then the line it names, or page 5, part 2."],
       ["<b>something else</b>", "Photo of the screen for whoever helps you. Go on with evening A, steps 1 and 2."])}
 <h2>Rules for all three</h2>
 <ul>
@@ -186,12 +186,12 @@ P3 = f"""<h1>B. The small board: one USB cable, nothing soldered</h1>
 <p>Pull the cable out of the Mac and put that end into the Jetson. On the Jetson, in the Terminal, the two lines. Then stay in the same window and press the keys, without Enter:</p>
 <pre>ls /dev/ttyACM*
 python3 -m serial.tools.miniterm /dev/ttyACM0 115200</pre>
-{rows(["Key", "It should answer"], [c("h"), "<i>KEDGE v4.8 (v37) ready.</i> and a list of keys (a higher number is fine)"], [c("z"), "<i>0 device(s). Expect 0x40 ...</i> Right: no sensor is connected"],
+{rows(["Key", "It should answer"], [c("h"), "<i>KEDGE v4.9 (v37) ready.</i> and a list of keys (a higher number is fine)"], [c("z"), "<i>0 device(s). Expect 0x40 ...</i> Right: no sensor is connected"],
       [c("4"), "<i>refused: no foot on this dart</i>"], ["none", "<i>I2C bus stuck: recovered</i> every 3 seconds. <b>Right</b> for a bare board: it looks for its sensors"])}
 <p>{c("Ctrl")} and {c("]")} together end it. Leave the cable in: it feeds the board. <b>Step 2 will not work, but the phone sees the WiFi KEDGE?</b> Then go on with step 3.</p>
 <h2>3. The phone (10 minutes)</h2>
 <p>WiFi <b>KEDGE</b>, password {c("grappstar")}. "No internet" is normal, stay on it. Open {c("http://192.168.4.1")}. <b>Good:</b> a dark page with buttons, <i>IDLE</i>, and <i>INA219 MISSING, BNO085 MISSING</i>
-(the two sensors, right tonight). Its heading says v4.6, also right. Hold <b>pods down</b> for a second and let go: the last line says <i>keys released, motors stopped</i>. Nothing turns: there is no motor.</p>
+(the two sensors, right tonight). Its heading says v4.9. Hold <b>pods down</b> for a second and let go: the last line says <i>keys released, motors stopped</i>. Nothing turns: there is no motor.</p>
 <h2>4. The Jetson by WiFi (20 minutes)</h2>
 <p>On the Jetson again. "The dart" is your small board, its cable in means "switched on". One line, look at the answer, then the next line:</p>
 <pre>cd ~/GrappStar/jetson
@@ -284,7 +284,7 @@ code{white-space:nowrap}pre,code{font-family:'Liberation Mono';font-size:.94em}p
 .fetch{display:flex;justify-content:space-between;gap:1.5mm;margin:1mm 0}.fetch div{flex:1;text-align:center;font-size:.86em;line-height:1.15}.fetch>div>b,.fetch>div>span{display:block}.pic{width:100%;max-height:var(--p);font-family:'Liberation Sans'}
 .wide{width:100%;height:33mm;font-family:'Liberation Sans'}.stop{border:.7mm solid #000;padding:1.2mm 2mm;margin-top:1.5mm}.foot{position:absolute;bottom:5mm;left:12mm;right:12mm;font-size:8pt;display:flex;justify-content:space-between}"""
 
-LOOK = [("9pt", ".8mm", "17mm"), ("8.9pt", ".7mm", "11mm"), ("9.2pt", "1.4mm", "13mm"), ("9.2pt", "1.3mm", "12.5mm"), ("9.4pt", "1.5mm", "12mm")]
+LOOK = [("8.9pt", ".7mm", "17mm"), ("8.9pt", ".7mm", "11mm"), ("9.2pt", "1.4mm", "13mm"), ("9.2pt", "1.3mm", "12.5mm"), ("9.4pt", "1.5mm", "12mm")]
 
 
 def build():

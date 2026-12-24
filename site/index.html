@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>GrappStar</title>
+<title>GrappStar, a student project: an anchor that a stuck rover throws for itself</title>
 <meta name="claude:search" content="The home page of GrappStar, a student engineering project: a rover throws an anchor dart on a rope, the dart screws itself into the ground and the rover winches itself out. Scrolling plays the whole mission as a 3D film. It looks like a cut through the ground, with low sun, soil and an orange rope. Also a product story page or an interactive explainer.">
-<meta name="description" content="A small dart on a rope and the launcher that throws it, meant to let a stuck rover pull itself out. Designed and simulated, first parts in print, not yet fired.">
+<meta name="description" content="A student project, nothing tested in soil yet: a small dart on a rope and the launcher that throws it, meant to let a stuck rover pull itself out. Drawn and simulated, first parts in print.">
 <meta name="theme-color" content="#141210">
 <link rel="icon" href="media/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="css/fonts.css">
@@ -18,7 +18,7 @@
 <a class="skip" href="#main">Skip to the text</a>
 <header class="bar">
   <a class="name" href="index.html" aria-current="page">GrappStar</a>
-  <button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+  <button class="menu" type="button" aria-expanded="false" aria-controls="nav" onclick="var n=document.getElementById('nav'),o=n.classList.toggle('open');this.setAttribute('aria-expanded',o);this.textContent=o?'Close':'Menu'">Menu</button>
   <nav id="nav" aria-label="Pages"><ul><li><a href="dart.html">Dart</a></li><li><a href="launcher.html">Launcher</a></li><li><a href="films.html">Films</a></li><li><a href="proof.html">Proof</a></li><li><a href="why.html">Why</a></li><li><a href="build.html">Build</a></li><li><a href="next.html">Next</a></li><li><a href="try.html">Try it</a></li></ul></nav>
   <div class="tow" aria-hidden="true"></div>
 </header>
@@ -37,10 +37,10 @@
   <ol class="chaps">
     <li id="start"><picture><source media="(max-aspect-ratio:3/4)" srcset="media/film-hero-tall.webp" width="780" height="1688"><img class="still" src="media/film-hero.webp" alt="The dart: a black tube as long as a hand, with two ground screws folded along its sides" width="1920" height="1080" fetchpriority="high"></picture><div class="cap first">
       <div><h1>The anchor a stuck rover throws for itself</h1>
-      <p class="state"><b>Only drawn and simulated.</b> Nothing has been thrown, drilled or pulled yet.</p></div>
+      <p class="state"><b>A student project, nothing tested in soil yet.</b> Only drawn and simulated.</p></div>
       <div class="under"><p class="lead">A driver with a stuck car walks out with a rope and an anchor. A robot has nobody who can. So our plan is a robot that throws a dart that screws itself into the ground, and then winches itself out.</p>
       <p class="lead new"><b>New, as far as we know:</b> a thrown anchor that screws itself in, lets go again and is wound home.</p>
-      <div><div class="links"><button class="btn hot" type="button" data-play>Play the film</button><a class="btn line" href="#ask">Will it hold?</a></div></div></div></div></li>
+      <div><div class="links"><button class="btn hot" type="button" data-play onclick="this.dataset.early=1;this.textContent='One moment'">Play the film</button><a class="btn line" href="#ask">Will it hold?</a></div></div></div></div></li>
     <li id="ask"><img class="still" src="media/photo-earth.webp" alt="Close up: an orange drill with crumbs of earth on its thread, its point in brown clods" loading="lazy"><div class="cap">
       <h2>Will it hold? Nobody knows yet</h2>
       <p>In our example a slipping 20 kg rover needs a pull of about 1.7 kg, dug in far more. By our sums the dart should hold about 4 kg in moist garden soil, but half a kilogram in dry sand. And only if the drills get in: in most settled soils they may not.</p>
@@ -57,27 +57,27 @@
       <p>Only a person gives the order. Machines can fail, so nobody ever stands in front.</p>
       <p class="fact">7.2 metres a second with three springs, calculated</p></div></li>
     <li id="flight"><img class="still" src="media/film-flight.webp" alt="The dart in the air with the rope behind it" loading="lazy"><div class="cap">
-      <h2>The rope keeps the nose forward</h2>
-      <p>Alone, the dart would tumble. The drum turns freely and the line pulls gently at the tail, like the tail of a kite.</p>
+      <h2>The rope should keep the nose forward</h2>
+      <p>Alone, the dart would tumble. The drum is meant to turn freely, so that the line pulls gently at the tail, like the tail of a kite.</p>
       <p class="fact">1.7, 3.5 or 4.8 metres with one, two or three springs, calculated</p></div></li>
     <li id="landing"><img class="still" src="media/film-landing.webp" alt="The dart on the ground, its leg swung out" loading="lazy"><div class="cap">
-      <h2>It lands any way up, then stands up</h2>
-      <p>A sensor feels how the dart lies. A long leg swings out, pushes against the ground and rolls it on to its belly.</p>
-      <p class="fact">In our computer simulation it stands up on smooth ground, level or sloping by up to 15 degrees</p>
+      <h2>In the simulation it stands up by itself</h2>
+      <p>A sensor should feel how the dart lies. Then a long leg should swing out, push against the ground and roll it on to its belly.</p>
+      <p class="fact">On smooth ground, level or sloping by up to 15 degrees</p>
       <p class="why">After 1409 of 1410 simulated landings. On clods, in furrows and on steep slopes it fails more often. Not tested with a real dart yet.</p></div></li>
     <li id="drill"><img class="still" src="media/film-drill.webp" alt="Two drills screwed into the soil" loading="lazy"><div class="cap">
-      <h2>Two drills swing down and screw in</h2>
-      <p>They turn opposite ways, so their twist cancels. The winch pulls very gently meanwhile, because the tips bite better that way.</p>
+      <h2>Two drills should screw it in</h2>
+      <p>They are to turn opposite ways, so that their twist cancels. Meanwhile the long leg should stand out in front, because that puts more weight on the tips.</p>
       <p class="fact">Tips 46.5 mm deep in 9 to 15 seconds, calculated</p>
-      <p class="why">Whether they bite in real soil is the biggest open question of the project. By two sums they start in only about 15 to 25 of 100 settled garden soils, with a gentle pull. A twenty minute test by hand decides it.</p></div></li>
+      <p class="why">Whether they bite in real soil is the biggest open question of the project. By three sums they get past 2 cm in only roughly 10 to 30 of 100 places in settled, moist garden soil, in 4 to 11 in lawns, in dry ground hardly ever. All the way in: 0 or 1 of 100. A twenty minute test by hand decides it.</p></div></li>
     <li id="pull"><img class="still" src="media/film-pull.webp" alt="The rover on a slope, its rope tight to the dart in the ground further up" loading="lazy"><div class="cap">
       <h2>The winch pulls, the dart should hold</h2>
-      <p>The harder the rope pulls, the harder the drill arms press on solid stops, like a tent peg that leans away from the tent.</p>
+      <p>The harder the rope pulls, the harder the drill arms should press on solid stops, like a tent peg that leans away from the tent.</p>
       <p class="fact">20 kg on a 15 degree slope, with wheels that manage only 10: about 1.7 kg of pull. Moist garden soil should hold about 4, somewhere between 2 and 6. Calculated, and only if the drills get in (open question)</p>
-      <p class="why">The rover is a stand-in. A light one would tip before the full pull. In loose sand with freely rolling wheels our own sums say no.</p></div></li>
+      <p class="why">The rover is a stand-in. By our sums a light one would tip before the full pull. In loose sand with freely rolling wheels our own sums say no.</p></div></li>
     <li id="home"><img class="still" src="media/film-home.webp" alt="The dart back in the launcher, the rover free, its tracks behind it" loading="lazy"><div class="cap">
-      <h2>Then the dart comes home</h2>
-      <p>The drills turn backward, the arms fold, and the drum winds the dart in, tail first, until it slides back into the launcher. Ready for the next throw.</p>
+      <h2>Then the dart should come home</h2>
+      <p>The plan: the drills turn backward, the arms fold, and the drum winds the dart in, tail first, until it slides back into the launcher.</p>
       <p class="fact">Five metres take about a minute and a half, calculated</p>
       <p class="why">Nobody has tried this last step with real parts.</p></div>
       <div class="end"><button class="btn line" type="button" data-again>Again</button><a class="btn hot" href="try.html">Try it yourself</a></div></li>
@@ -87,12 +87,12 @@
 <section class="shot low">
   <picture><source media="(max-width:640px)" srcset="media/photo-hero-tall.webp" width="1080" height="1920"><img src="media/photo-hero.webp" alt="The dart holds in dark, crumbly soil, both orange drills in the ground. A tight rope runs back to the blue launcher, far away and out of focus" width="1920" height="1080" loading="lazy"></picture>
   <div class="in"><h2>As long as a hand</h2>
-    <p class="lead">160 mm, 255 g by the drawing. It flies, stands up, screws itself in, holds, lets go and comes home.</p>
+    <p class="lead">160 mm, 255 g by the drawing. It is meant to fly, stand up, screw itself in, hold, let go and come home.</p>
     <p style="margin-top:18px"><a class="go" href="dart.html">Look inside the dart</a> <a class="go" href="films.html" style="margin-left:26px">See the films</a></p></div>
   <p class="made">Rendered from the drawings, not a photograph</p>
 </section>
 
-<section class="wide plastic"><video data-play data-poster="media/films/k_glass.jpg" muted loop playsinline controls preload="none" width="1280" height="720" aria-label="The dart turns and its shell becomes clear like glass: two battery cells, small boards and four motors inside, then the leg and the drill arms move"><source src="media/films/k_glass.mp4" type="video/mp4"></video><noscript><a href="media/films/k_glass.mp4"><img src="media/films/k_glass.jpg" alt="Play the film: The dart turns and its shell becomes clear like glass: two battery cells, small boards and four motors inside, then the leg and the drill arms move" width="1280" height="720" loading="lazy" style="width:100%"></a></noscript><div class="say3"><h2>Four motors fit in there</h2><p>Two turn the drills, one swings both arms down, one swings the leg. Round them sit two battery cells, a small computer, a motion sensor and a camera that looks out through the nose. In the film the leg and the arms move faster than calculated. <span class="dim">Computer picture from a calculation. Not filmed, not a test.</span></p></div></section>
+<section class="wide plastic"><video data-play data-poster="media/films/k_glass.jpg" poster="media/films/k_glass.jpg" muted loop playsinline controls preload="none" width="1280" height="720" aria-label="The dart turns and its shell becomes clear like glass: two battery cells, small boards and four motors inside, then the leg and the drill arms move"><source src="media/films/k_glass.mp4" type="video/mp4"></video><noscript><a href="media/films/k_glass.mp4"><img src="media/films/k_glass.jpg" alt="Play the film: The dart turns and its shell becomes clear like glass: two battery cells, small boards and four motors inside, then the leg and the drill arms move" width="1280" height="720" loading="lazy" style="width:100%"></a></noscript><div class="say3"><h2>Four motors fit in there</h2><p>Two turn the drills, one swings both arms down, one swings the leg. Round them sit two battery cells, a small computer, a motion sensor and a camera that looks out through the nose. In the film the leg and the arms move faster than calculated. <span class="dim">Computer picture from a calculation. Not filmed, not a test.</span></p></div></section>
 
 <section class="band sky" id="numbers">
   <div class="in">
@@ -110,9 +110,9 @@
     <div class="holds" id="holds"><noscript><ul><li>Settled, moist garden soil: about 38 N, somewhere between 20 and 60</li><li>Freshly dug garden bed: about 17 N, somewhere between 10 and 28</li><li>Damp sand: about 14 N, somewhere between 8 and 25</li><li>Dry sand: about 6 N, somewhere between 3 and 14</li></ul></noscript></div>
     <p class="capn" style="margin:18px 0 0"><b>Calculated, never tested. The hold counts only if the drills get into the ground,</b> and that is the open question. Hollow bars show how unsure we are, the tick is the best guess. In dry sand a simple plough is far better than our dart, once it has been dragged about 60 cm to dig itself in. In settled soil we do not know yet, and that is the experiment.</p>
     <div class="figs" style="margin-top:clamp(50px,6vw,90px)">
-      <div><div class="num calc"><span data-roll>23/23</span></div><p><b>Whole missions in the simulator</b>, with the real programs, power cuts, a jammed drill and a lost radio link.</p></div>
-      <div><div class="num"><span data-roll>22,000</span></div><p><b>Orders between the two computers</b> in ten minutes on the bench. No errors. Bare boards and an older program.</p></div>
-      <div><div class="num"><span data-roll>1</span></div><p><b>Full size dart printed and put together</b>, the version before this one. It showed nine things the computer had not. All are changed.</p></div>
+      <div><div class="num calc"><span>23/23</span></div><p><b>Whole missions in the simulator</b>, with the real programs, power cuts, a jammed drill and a lost radio link.</p></div>
+      <div><div class="num"><span>22,000</span></div><p><b>Orders between the two computers</b> in ten minutes on the bench. No errors. Bare boards and an older program.</p></div>
+      <div><div class="num"><span>1</span></div><p><b>Full size dart printed, parts tried for fit</b>, the version before this one. It showed nine things the computer had not. All are changed in the drawing, not yet proven on a print.</p></div>
     </div>
   </div>
 </section>
@@ -136,7 +136,7 @@
       <li><a href="launcher.html"><b>The launcher</b><span>One wiper motor, two jobs. Turn the gears yourself and watch the gap come round.</span></a></li>
       <li><a href="proof.html"><b>Proof</b><span>What was checked, what broke on the way, and the empty table that waits for the field.</span></a></li>
       <li><a href="build.html"><b>Build</b><span>Every print file in order, what the parts cost, and the rules that keep eyes and fingers whole.</span></a></li>
-      <li><a href="try.html"><b>Try it</b><span>Would any of this help your robot? Tell us its weight, its ground and the slope.</span></a></li>
+      <li><a href="try.html"><b>Try it</b><span>Will an anchor free your rover? Set its weight, its wheels and the ground, and see what our sums say.</span></a></li>
     </ul>
   </div>
 </section>

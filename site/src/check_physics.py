@@ -54,13 +54,21 @@ def row(text, head, file='a report'):
     for l in text.splitlines():
         if l.replace('*', '').startswith('| ' + head): return [c.strip(' *') for c in l.strip('| ').split('|')][1:]
     sys.exit(f'DIFFERENT: {file} has no row that begins with "{head}" any more. Look what it is called now, then change site/src/check_physics.py')
-second, expect = read('review/attack_dart/SOIL_SECOND_OPINION.md'), json.loads(read('next_version/drill_bite/turning/expect.json'))
-want = {k: {t: dict(need=[expect[f'dart|{name}|{w}|0|True']['need'][i] for i in (0, 2)], share=[expect[f'dart|{name}|{w}|{p}|True']['past20'] for p in range(4)]) for t, w in (('one', 'first'), ('two', 'second'))}
+D = 'next_version/drill_bite/'
+expect, legs, grams = json.loads(read(D + 'turning/expect.json')), read(D + 'tricks/leg_cases.txt'), read(D + 'tricks/more_push.txt')
+def leg_case(name, which, how):
+    m = re.search(rf'^{name} +{which} +leg {how}: +(\d+) / +(\d+)', legs, re.M)
+    if not m: sys.exit(f'DIFFERENT: leg_cases.txt has no line "{name} {which} leg {how}" any more. Look there, then change site/src/check_physics.py')
+    return [float(m[1]), float(m[2])]
+want = {k: {t: dict(need=[expect[f'dart|{name}|{w}|0|True']['need'][i] for i in (0, 2)], out=leg_case(name, w, 'OUT +90 s'), back=leg_case(name, w, 'back +25 s')) for t, w in (('one', 'first'), ('two', 'second'))}
         for k, name in dict(sand='dry sand', damp='damp sand', bed='dug bed', loam='settled loam').items()}
-push2 = [nums(c) for c in row(second, 'Along the drill, leg folded')]
+def newtons(line):
+    m = re.search(rf'^{line} +(\d+) +\d+ +(\d+)', grams, re.M)
+    if not m: sys.exit(f'DIFFERENT: more_push.txt has no line "{line}" any more')
+    return [float(m[1]) * .00981, float(m[2]) * .00981]
 JS = """import { BITE, PUSH, bite } from %s;
-const ends = {}; for (const soil of ['loam', 'bed', 'damp', 'sand', 'hard']) ends[soil] = [0, .5, 1, 1.5, 2, 2.5, 3].map(pull => bite({ soil, pull }).end);
-console.log(JSON.stringify({ BITE, PUSH, ends, at: [0, 1.96, 2.94].map(pull => bite({ soil: 'bed', pull }).push) }));""" % json.dumps('file://' + SITE + '/js/physics.js')
+const ends = {}; for (const soil of ['loam', 'bed', 'damp', 'sand', 'hard']) ends[soil] = ['out', 'back'].map(leg => bite({ soil, leg }).end);
+console.log(JSON.stringify({ BITE, PUSH, ends }));""" % json.dumps('file://' + SITE + '/js/physics.js')
 g = json.loads(subprocess.run(['node', '--input-type=module', '-e', JS], capture_output=True, text=True, check=True).stdout)
 bad, count = [], 0
 def same(what, a, b, tol):
@@ -71,14 +79,22 @@ def same(what, a, b, tol):
 for k, w in want.items():
     for t, n in (('one', 'first'), ('two', 'second')):
         same(f'{k} need, {n} sum', g['BITE'][k][t]['need'], w[t]['need'], 0.06)      # rounded to 0.1 N on the page
-        same(f'{k} share, {n} sum', g['BITE'][k][t]['share'], w[t]['share'], 0.6)
-same('push low', g['PUSH']['lo'], [v[0] for v in push2], 0)
-same('push high', g['PUSH']['hi'], [v[1] for v in push2], 0)
-for got, first in zip(g['at'], (0.2, 1.15, 1.6)):                          # the first report's own push must lie inside the band
-    count += 1
-    if not got[0] <= first <= got[1]: bad.append(f'push {first} of the first report is outside {got}')
+        for how in ('out', 'back'): same(f'{k} leg {how}, {n} sum', [g['BITE'][k][t][how][x] for x in ('past', 'all')], w[t][how], 0)
+for how, line in (('out', 'leg out in front of the nose'), ('back', 'now, slack rope')): same(f'push, leg {how}', g['PUSH'][how], newtons(line), 0.006)
+# the same numbers in the words of the pages
+third = read(D + 'second_chance/SECOND_CHANCE.md')
+m = re.search(r'In settled, moist garden soil the black dart gets past 2 cm in roughly (\d+ to \d+) of 100 places by three sums, in lawns in (\d+ to \d+), in dry ground hardly ever', third) or sys.exit('DIFFERENT: SECOND_CHANCE.md has no "Better sentence" like that any more. Look there, then change the pages and site/src/check_physics.py')
+soil3 = f'roughly {m[1]} of 100 places in settled, moist garden soil, in {m[2]} in lawns, in dry ground hardly ever'
+gentle = round(max(expect[f'dart|dug bed|{w}|1|True']['full'] for w in ('first', 'second')))
+own = nums(row(third, 'Settled garden soil, moist', 'SECOND_CHANCE.md')[1]); allbed = '%d to %d' % tuple(sorted(want['bed'][s]['out'][1] for s in ('one', 'two')))
+for page, words in {'index': [soil3], 'dart': [soil3, 'only {today} of 100 in settled, moist soil', '{bed} of 100, in damp sand {damp}', allbed + f' in a dug bed, up to {gentle} with a gentle pull'], 'proof': [soil3 + '. In a freshly dug bed {bed}, in damp sand {damp}'], 'build': [f'about {allbed.split()[0]} to {gentle} of 100 tries'],
+                    'try': ['A third sum, made later on its own, says %d to %d of 100 there, so all three together say roughly %s. In lawns it is %s' % (*own, m[1], m[2])]}.items():
+    text = open(f'{SITE}/src/build.py' if page == 'build' else f'{SITE}/src/pages/{page}.html', encoding='utf8').read(); sp = lambda k, how='out': '%d to %d' % tuple(sorted(want[k][s][how][0] for s in ('one', 'two')))
+    for w in words:
+        count += 1; w = w.format(loam=sp('loam'), bed=sp('bed'), damp=sp('damp'), today=sp('loam', 'back'))
+        if w not in text: bad.append(f'{page}.html does not say "{w}"')
 print(f'first 2 cm: {count} numbers compared with the sums, {len(bad)} different', *bad, sep='\n  ')
-for k, v in g['ends'].items(): print(f'  {k:5s} rope 0 to 3 N:', ' '.join(v))
+for k, v in g['ends'].items(): print(f'  {k:5s} leg out, leg folded:', ' '.join(v))
 ok = ok and not bad
 
 # ---- 6. scoops, screws and winches on the page Next: the numbers are written out of the reports and their programs, never typed
@@ -132,7 +148,7 @@ scoop=big, thrown=list(LS[1]),
     wiper=dict(mass=one(r'set about (\d\.\d) kg, (\d+) N\)', SM, 'what the set with the wiper motor weighs'), winch=one(r'set about (\d\.\d) kg, (\d+) N\)', SM, 'what the wiper winch pulls', 2)),
     screw=dict(loam=screw('settled garden soil'), bed=screw('dug bed'), damp=older_screw('damp sand')), lawnTurn=one(r'needs (0\.\d+) N m, twice', SM, 'what a lawn needs to turn the screw'),
     lift=one(r'one person for every (\d+) kg', '../site/src/pages/why.html', 'how much one person lifts'), slip=[round(x / 5 / 9.81, 2) for x in (slip5[1], slip5[0], slip5[2])], drive=one(r'pushed itself with (\d+) to 27 % of its weight', WW, 'what the wheels can give') / 100, cases=dict(all=sum(stuck25.values()), early=helps('Notice slipping early'), scoop=helps('Scoop'), second=helps('Second robot')), stuck=stuck25,
-    today=dict(mass=one(r'launcher_ready_kg = (\d\.\d)', '../site/src/facts.txt', 'the weight of the launcher'), line=one(r'line leaves (\d+) cm above the ground', 'report/GrappStar_Report.md', 'how high the line leaves today')),
+    today=dict(mass=one(r'launcher_ready_kg = (\d\.\d)', '../site/src/facts.txt', 'the weight of the launcher'), line=one(r'line (?:leaves|would leave) (\d+) cm above the ground', 'report/GrappStar_Report.md', 'how high the line leaves today')),
     second=[round(49 * x) for x in (.1, .2, .35)] if '= [5, 10, 17] N' in read('next_version/system_sum/compare.txt') else sys.exit('DIFFERENT: compare.txt has another second rover'))
 HELP['pass'] = HELP.pop('pass_')
 line_ = 'export const HELP = ' + json.dumps(HELP, separators=(',', ':')).replace('"', "'") + ';'
@@ -182,18 +198,22 @@ NEXT = [
     ('about 6 N there', 'report/GrappStar_Report.md', r'How hard in dry sand\? \| about 6 N'), ('even a rover of 2 kg would need 25 N', SUMS, r'today: launcher[^\n]*\n\s+0 deg turning 2 kg NO \(25 N'),
     ('0.8 kg at most', SYS, r'\*\*0\.8 kg at most\*\*'), ('For rovers up to 5 kg in sand', SYS, 'For rovers up to 5 kg on level sand'), ('A line at most 12 cm', SYS, r'\*\*12 cm at most\*\* above the sand'),
     ('55 cm above the ground', ROVER, '55 cm above the ground'), ('at about 27 N, one of 3 kg at 22', ROVER, r'\| 3 kg \| 14 \| 22 \|.*\n\| 5 kg \| 17 \| 27 \|'), ('holds 50 N in dry sand', SYS, r'\*\*50 N\*\* on level dry sand'),
-    ('With locked wheels every machine we have or have drawn fails', SYS, 'With dead wheels every machine we have or have drawn fails'), ('with half as much again in reserve', SYS, 'the anchor holds 1.5 times the need'),
-    ('For slowly turning wheels we guess 0.3', SYS, 'for wheels that turn slowly: 0.3 times the weight'), ('anything from 0 to 0.8', SYS, r'judgement \(0 to 0\.8\)'), ('It holds about 30 N, and anything from 0 to 55 is possible', SYS, r'about 30 N\. The whole range is 0 to 55'),
+    ('With locked wheels, by our sums, every machine we have drawn fails', SYS, 'With dead wheels every machine we have or have drawn fails'), ('with half as much again in reserve', SYS, 'the anchor holds 1.5 times the need'),
+    ('For slowly turning wheels we guess 0.3', SYS, 'for wheels that turn slowly: 0.3 times the weight'), ('anything from 0 to 0.8', SYS, r'judgement \(0 to 0\.8\)'), ('it should hold about 30 N, and anything from 0 to 55 is possible', SYS, r'about 30 N\. The whole range is 0 to 55'),
     ('a 10 cm screw', SET, '11.5 x 100 mm'), ('0.45 kg', SYS, r'0\.45 kg \(GUESSED\)'), ('only about 4 N', SYS, 'Screw in dry sand, 4 N'), ('one printed piece of 119 g, about 140 with coins', ONE, '119 g by the slicer, about 140 g with coins'),
     ('55 N, somewhere between 30 and 90', ONE, 'best guess 55 N, range 30 to 90 N'), ('0.87, 0.62 and 0.39 of the weight', SYS, r'now the winch is the limit \| 0\.87 / 0\.62 / 0\.39'), ('60 to 120 cm to reach its highest pull', ONE, 'between 60 and 120 cm'),
     ('held 75 N, measured', ONE, r'Rival, measured: 75 N'), ('It needs 0.5 to 0.6 m to climb out', LL, r'0\.5 to 0\.6 m are needed'), ('0.5 to 0.6 m to climb out of its own hole', SYS, r'Only out of its own hole \(0\.6 m\)'), 
     ('A second team found mistakes in this drawing', LL, r'An attack by another team.* found real faults'), ('The hooks are mended on paper', LL, 'Hooks did not snap in, they stopped the sled'), ('the way the line is laid is changed on paper', LL, r'straight over the peak of the scoop'),
-    ('A cart of 185 g', WHEEL, r'\*\*185 g\*\*'), ('Eight times with blocked wheels, eight times with wheels that turn', WHEEL, 'eight rounds, each with one blocked and one turning pull'), ('Wheels blocked 5 kg 4 to 11.5', WHEEL, r'= 5\.0 kg'), ('Wheels turn freely 2.8 kg 1.3 to 5.5', WHEEL, r'= 2\.8 kg'),
+    ('Under 8 of 10 each time, the big scoop is not printed', 'next_version/which_way/DOES_IT_DIG_IN.md', 'Fewer: do not print it'), ('Wheels blocked 5 kg 4 to 11.5', WHEEL, r'= 5\.0 kg'), ('Wheels turn freely 2.8 kg 1.3 to 5.5', WHEEL, r'= 2\.8 kg'),
     ('more than 0.8 times the weight', SYS, 'more than 0.8 times the weight, stop both ways for sand'),
     ('Dragged 120 cm', CART, 'Pull 120 cm'), ('holds 2.5 kg in 8 of 10 pulls after 66 cm', FAR, 'the scoop holds 2.5 kg in 8 of 10 pulls after 66 cm'), ('under 0.35 of the weight', FAR, 'Wheel share under 0.35 in the test'), ('not the next machine to build', FAR, 'no thrown scoop as the next machine'), ('under 4.3 kg', ONE, 'under 4.3 kg in dry sand'), ('a set of about 2 kg', SYS, r'goal is 2 kg and 150 N'),
     ('a 25 cm screw and a plough of 500 g', NV, 'Print a 25 cm screw')]
 page = re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', open(SITE + '/next.html', encoding='utf8').read().replace('&nbsp;', ' ')))
 page = page[page.index('What we test first'):page.index('Three years, if the soil agrees')]
+if os.path.exists(DOCS + '/next_version/which_ground/careful.txt'): NEXT += [('are about 0.6. If that is right', 'report/HOW_HARD_SOURCES.md', r'0\.57 \(one jerk on a car that drove along\) and 0\.6 \(army rule, tracks up to the hub in mud')]
+if 'Thrown scoop, 104 g' in read('NUMBERS.md'):                          # comes with helper/attack-dart; after that the condition can go
+    TH = 'next_version/scoop_tips/THROWN.md'
+    NEXT += [('the light scoop holds after only 12 to 17 of 100 throws', TH, r'\*\*12 to 17 of 100 throws\*\*'), ('about 10 of 100 missions would free the rover', TH, r'\*\*9 to 13\*\* free the rover'), ('it digs in 10 to 100 times of 100, we plan with 85', TH, 'in 10 to 100 of 100, we plan with 85')]
 wrong = []
 for words, file, there in NEXT:
     if words not in page: wrong.append('not on the page: ' + words)
@@ -216,7 +236,7 @@ for words in (f'{hand / 1000:.2f} kg as drawn', f'about {far:.1f} m far, somewhe
 R9 = [[nums(p) for p in c.replace('3+', '3').split(' / ')] for c in row(read(SHEET), '0.9 kg, by hand', SHEET)[:4]]
 W9 = [nums(row(read(WHY9), n, WHY9)[k])[0] for k in (0, 2) for n in ('Screw, set before', 'Scoop, thrown after', 'Scoop, laid out', 'No machine')]
 for words in (f'stops after about {R9[1][0][0]:g} cm and holds about {R9[2][0][0]:g} kg there, somewhere between {R9[2][0][1]:g} and {R9[2][0][2]:g}', f'With a longer point it is {R9[1][1][0]:g} cm and {R9[2][1][0]:g} kg',
-              f'In {W9[7]:.0f} of them the answer was that no machine is worth building, in {W9[5] + W9[6]:.0f} a scoop, and in {W9[4]:.0f} the screw', f'On 23 December the screw was still in front, with {W9[0]:.0f}'):
+              f'In {W9[7]:.0f} of them the answer was that no machine is worth building, in {W9[5] + W9[6]:.0f} a scoop that a person lays out by hand first, and in {W9[4]:.0f} the screw', f'On 23 December the screw was still in front, with {W9[0]:.0f}'):
     if words not in page: wrong.append(f'the screw or the decision changed in {SHEET} or {WHY9}. The page should now say: "{words}"')
 # who really gets stuck: the bars and the words
 whole = re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', open(SITE + '/next.html', encoding='utf8').read().replace('&nbsp;', ' ')))
@@ -247,8 +267,8 @@ raw = {n: H_.unescape(re.search(rf'id="raw-{n}"[^>]*>\n(.*?)</textarea>', pg, re
 seen = json.loads(subprocess.run(['node', '--input-type=module', '-e', f'import {{readCSV}} from "{DP}"; let t = ""; for await (const c of process.stdin) t += c; console.log(JSON.stringify(Object.values(JSON.parse(t)).map(readCSV)))'], input=json.dumps(raw), capture_output=True, text=True, check=True).stdout)
 cs = lambda f: list(csv8.DictReader(open(DOCS + '/' + f, encoding='utf8', newline='')))
 import csv as csv8  # noqa: E402
-S1, S2, S3 = cs('next_version/who_gets_stuck/cases.csv'), cs('next_version/who_gets_stuck/what_would_help/helps.csv'), cs('report/paper/anchors_table.csv')
-for (n, text), rows, src in zip(raw.items(), seen, (S1, S3), strict=True):
+S1, S2, S3, S4 = cs('next_version/who_gets_stuck/cases.csv'), cs('next_version/who_gets_stuck/what_would_help/helps.csv'), cs('report/paper/anchors_table.csv'), cs('report/pull_to_weight/pull_to_weight.csv')
+for (n, text), rows, src in zip(raw.items(), seen, (S1, S3, S4), strict=True):
     if text != open(f'{SITE}/data/{n}.csv', encoding='utf8').read(): bad8.append(f'{n}: the text in the page is not the file')
     if len(rows) != len(src) or any(q[k] != v for q, r in zip(rows, src) for k, v in r.items()): bad8.append(f'{n}: the file is not the list of the project, run build.py')
 for q, r in zip(seen[0], S2, strict=True):
@@ -267,19 +287,39 @@ for i, r in enumerate(S3):
     t, w = body8(f'anchor-{i + 1}')
     d = dict(re.findall(r'data-([a-z]+)="([^"]*)"', t))
     if any(x not in w for x in (r['name'], r['soil'], r['mass_as_printed'], r['note'].rstrip('.'))) or float(d['kg']) != float(r['own_mass_kg']) or float(d['force']) != float(r['force_N']) or d['state'] != r['state'] or (r['state'] == 'measured' and H_.escape(r['link']) not in t): bad8.append(f'{r["name"]} is not on the page as in the list')
+for r in S4:
+    t, w = body8('pull-' + r['no'])
+    want = [r[k] for k in ('name', 'share', 'share_as_printed', 'soil', 'depth_as_printed', 'mass_as_printed', 'how_measured', 'who', 'place_in_source', 'wheels')] + [r['note'].rstrip('.')] + ([f"{r['low_share']} to {r['high_share']}"] if r['low_share'] else [])
+    if any(x and x not in w for x in want) or any(H_.escape(u) not in t for u in r['link'].split(' ; ')) or f'data-state="{r["state"]}"' not in t or f'data-stuck="{r["stuck"]}"' not in t: bad8.append(f'pull {r["no"]} is not on the page as in the list')
+for w in (f'{len(S4)} lines, {sum(r["state"] == "measured" for r in S4)} of them measured', 'A collection, not a survey. None of it is from us, and none is a small dug in rover.', f'{sum(r["stuck"] == "yes" for r in S4)} are about something that was stuck'):
+    if w not in flat(pg): bad8.append('not on the data page: ' + w)
 n8 = [len(S1), sum(r['state'] == 'measured' for r in S3), sum(r['freed_group'].startswith('never') for r in S1), sum('not stated' in r['mass_kg'] for r in S1)]
 for w in (f'{n8[0]} public reports of robots that got stuck, and {n8[1]} anchors that somebody', f'{n8[2]} of the {n8[0]} were never recovered', f'{n8[3]} reports give no mass', 'A tent stake of 14 g held 243 N in loam, a thrown plough of 250 g held 75 N'):
     if w not in flat(pg) + pg: bad8.append('not on the data page: ' + w)
 g8 = {k: sum(r['ground_group'].startswith(k) for r in S1) for k in ('loose', 'hard', 'mud')}
 if f'We read {n8[0]} public reports of stuck robots. Only {g8["loose"]} of them were in loose soil. {g8["hard"]} were caught on hard things like rails, pipes and rubble, and {g8["mud"]} were in mud' not in flat(open(SITE + '/why.html', encoding='utf8').read()): bad8.append('why.html counts the stuck robots in another way')
-if len(re.findall('<tbody ', pg)) != len(S1) + len(S3): bad8.append('the page has another number of lines')
+if len(re.findall('<tbody ', pg)) != len(S1) + len(S3) + len(S4): bad8.append('the page has another number of lines')
 # "Try it": the page has the numbers and the sum of the project's own page, and its words for a browser without JavaScript say the same for 3 kg, 4 smooth wheels of 10 x 5 cm, sunk to their middle in dry sand
 own = re.search(r'const D = .*?(?=if \(typeof document)', read('next_version/which_way/anchor_page/WILL_AN_ANCHOR_HELP.html'), re.S)[0].strip()
 if own not in open(SITE + '/js/data-anchor.js', encoding='utf8').read(): bad8.append('js/data-anchor.js is not the sum of WILL_AN_ANCHOR_HELP.html any more, run build.py')
 plain = json.loads(subprocess.run(['node', '--input-type=module', '-e', f'import {{answer}} from "file://{SITE}/js/data-anchor.js"; const w = answer(3, 4, 100, 50, false, "half", "dry").ways; console.log(JSON.stringify(Object.fromEntries(Object.entries(w).map(([k, v]) => [k, v.says]))))'], capture_output=True, text=True, check=True).stdout)
 t8 = open(SITE + '/try.html', encoding='utf8').read(); t8 = flat(t8[t8.index('id="plain"'):t8.index('More numbers are on')])
 if plain != dict(friend='yes', ribs='open', scoop='open', screw='open', stick='open', dart='open') or 'Then no machine is needed' not in t8 or 'No anchor of ours is clearly enough. Whether the scoop, the screw, the stick or our dart would do it, nobody knows.' not in t8: bad8.append(f'Try it without JavaScript: the sum says {plain}')
-print(f'open data: {len(S1)} robots, {len(S3)} anchors, both files and the plain answer of Try it, {len(bad8)} different', *bad8, sep='\n  ')
+print(f'open data: {len(S1)} robots, {len(S3)} anchors, {len(S4)} pulls, the three files and the plain answer of Try it, {len(bad8)} different', *bad8, sep='\n  ')
 ok = ok and not bad8
+# ---- 9. "Where would it be a yes?" on the page Why: the shares, the gravity and the holds of docs/report/where_is_it_a_yes/map.py, and what WHAT_IS_IT_FOR.md counts
+sys.path.insert(0, DOCS + '/report/where_is_it_a_yes')
+import map as MP  # noqa: E402
+line9 = 'const YES = ' + f"{{ share: {json.dumps([int(x) if x == int(x) else x for x in MP.TURN])}, gravity: {{ {', '.join(f'{w}: {g}' for w, g in MP.G.items())} }}, dart: {{ {', '.join(f'{w}: {h[0]}' for w, h in MP.HOLD['our dart'].items())} }} }};"
+bad9 = [] if line9 in open(SITE + '/js/why-page.js', encoding='utf8').read() else [f'js/why-page.js must say: {line9}']
+if '**The count: nine times no, once not needed, twice it cannot be told. In none would our pull clearly have mattered.**' not in read('report/WHAT_IS_IT_FOR.md'): bad9.append('WHAT_IS_IT_FOR.md counts in another way')
+if 'Nine times no. Once it was not needed. Twice nobody can tell.' not in flat(open(SITE + '/why.html', encoding='utf8').read()): bad9.append('why.html does not give the count of the twelve machines')
+if not math.isclose(MP.limit(40, 9.81, 0, 2, True), 40 / 9.81 / MP.TURN[2], rel_tol=1e-6): bad9.append('map.py works in another way')
+hard, tryp = read('report/HOW_HARD_TO_PULL.md'), flat(open(SITE + '/try.html', encoding='utf8').read())
+if not re.search(r'\*\*1\.5 kg\*\*, careful \*\*3 kg\*\* \| 0 to 4 kg', hard) or not re.search(r'\*\*6\.5 kg\*\* \| 4 to 11\.5 kg', hard): bad9.append('HOW_HARD_TO_PULL.md has other numbers now, look at the top of try.html')
+if 'about 1.5 kg on a luggage scale, careful 3 kg.' not in tryp or 'A guess, nobody we found has measured it.' not in tryp: bad9.append('try.html does not say the first answer of HOW_HARD_TO_PULL.md')
+if '**On paper the stake wins in damp sand and in soil, clearly. In dry sand it does not: there it is about level with our light scoop' not in read('report/STAKE.md') or 'clearly wins on paper in damp sand and in soil. In dry sand it is about level with our light scoop.' not in flat(open(SITE + '/why.html', encoding='utf8').read()): bad9.append('STAKE.md and why.html do not say the same about the stake')
+print(f'where would it be a yes, and how hard must I pull: {len(bad9)} different', *bad9, sep='\n  ')
+ok = ok and not bad9
 print('all agree' if ok else 'DIFFERENT')
 sys.exit(not ok)

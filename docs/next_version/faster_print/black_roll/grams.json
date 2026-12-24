@@ -1,0 +1,132 @@
+{
+ "sled and small parts": {
+  "grams": 119.3,
+  "minutes": 374,
+  "parts": [
+   "launch_carriage",
+   "launch_gear_stub",
+   "spring_pin_1",
+   "spring_pin_2",
+   "spring_pin_3",
+   "spring_pin_4",
+   "bearing_key_1",
+   "bearing_key_2"
+  ]
+ },
+ "yoke and sleeve": {
+  "grams": 128.9,
+  "minutes": 390,
+  "parts": [
+   "launch_carriage_yoke",
+   "launch_sleeve"
+  ]
+ },
+ "main shaft and small motor gear": {
+  "grams": 61.1,
+  "minutes": 182,
+  "parts": [
+   "drum_shaft",
+   "motor_pinion"
+  ]
+ },
+ "main shaft, small motor gear, winch gear": {
+  "grams": 91.8,
+  "minutes": 269,
+  "parts": [
+   "drum_shaft",
+   "motor_pinion",
+   "winch_gear"
+  ]
+ },
+ "winch_shaft, black": {
+  "grams": 63.3,
+  "minutes": 179,
+  "parts": [
+   "winch_shaft"
+  ]
+ },
+ "winch_collar, black": {
+  "grams": 26.8,
+  "minutes": 88,
+  "parts": [
+   "winch_collar"
+  ]
+ },
+ "winch_gear, black": {
+  "grams": 30.6,
+  "minutes": 104,
+  "parts": [
+   "winch_gear"
+  ]
+ },
+ "motor_shaft, black": {
+  "grams": 28.0,
+  "minutes": 89,
+  "parts": [
+   "motor_shaft"
+  ]
+ },
+ "motor_cover, black": {
+  "grams": 88.1,
+  "minutes": 238,
+  "parts": [
+   "motor_cover"
+  ]
+ },
+ "motor_disc, black": {
+  "grams": 18.1,
+  "minutes": 67,
+  "parts": [
+   "motor_disc"
+  ]
+ },
+ "motor_puck, black": {
+  "grams": 11.8,
+  "minutes": 47,
+  "parts": [
+   "motor_puck"
+  ]
+ },
+ "drum_shaft, black": {
+  "grams": 39.0,
+  "minutes": 116,
+  "parts": [
+   "drum_shaft"
+  ]
+ },
+ "motor_pinion, black": {
+  "grams": 22.1,
+  "minutes": 82,
+  "parts": [
+   "motor_pinion"
+  ]
+ },
+ "launch_sleeve, black": {
+  "grams": 55.3,
+  "minutes": 161,
+  "parts": [
+   "launch_sleeve"
+  ]
+ },
+ "launch_carriage_yoke, black": {
+  "grams": 73.7,
+  "minutes": 244,
+  "parts": [
+   "launch_carriage_yoke"
+  ]
+ },
+ "launch_carriage, black": {
+  "grams": 59.0,
+  "minutes": 212,
+  "parts": [
+   "launch_carriage"
+  ]
+ },
+ "launch_gear_stub, black": {
+  "grams": 49.3,
+  "minutes": 141,
+  "parts": [
+   "launch_gear_stub"
+  ]
+ }
+}

@@ -32,6 +32,8 @@
 
 **"Now" in the print bundle, but nothing before 15 January uses it:** 05 drill guide 1.4 h (only HALF with "your hand did it"), 06 and 07 small dart plate 1.4 h, 08 soft nose 0.7 h, 09 soft bumpers 3.9 h. Together 7.4 h.
 
+> **Decided and carried out on 24 December:** everything under "Take out" and "Put in" below stands in the thin folder, the sand plan and the morning page. The small red screw is on 26 December. The table above describes the plan before that.
+
 ## Take out before the hand-in (way "only Diamond", door HALF)
 
 | Out | Where it stands | Hands | Printer |

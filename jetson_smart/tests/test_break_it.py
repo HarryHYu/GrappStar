@@ -352,3 +352,37 @@ def test_memory(tmp_path):
     f.write_text("MemTotal: 8388608 kB\nMemAvailable: 4194304 kB\n")
     assert check.memory_gb(str(f)) == (4.0, 8.0)
     assert check.memory_gb(str(tmp_path / "none")) is None
+
+
+def test_heat(monkeypatch, tmp_path, capsys):
+    def zones(**k):
+        for i, (n, t) in enumerate(k.items()):
+            d = tmp_path / f"thermal_zone{i}"
+            d.mkdir(exist_ok=True)
+            (d / "type").write_text(n.replace("_", "-") + "\n")
+            (d / "temp").write_text(t)
+        return check.chip_c(str(tmp_path))
+    assert check.chip_c(str(tmp_path / "none")) is None
+    assert zones(cpu_thermal="52000", tj_thermal="53500", cv0_thermal="", PMIC_Die="100000") == 53.5      # a sleeping part and the power chip do not count
+    for c, ok, word in ((53.5, True, "54 degrees"), (88.0, None, "nothing on it")):
+        monkeypatch.setattr(check, "chip_c", lambda: c)
+        monkeypatch.setattr(check, "look_ms", lambda: 20)
+        monkeypatch.setattr(demo, "screen_problem", lambda: None)
+        monkeypatch.setattr(demo, "found", lambda: [])
+        line = [q for q in check.report() if q[1] == "Speed"][0]
+        assert line[0] is ok and word in line[2]
+    monkeypatch.setattr(check, "chip_c", lambda: 97.0)
+    for f in ("namedWindow", "resizeWindow", "setWindowProperty", "imshow", "destroyAllWindows"):
+        monkeypatch.setattr(demo.cv2, f, lambda *a: None)
+    monkeypatch.setattr(demo.cv2, "waitKey", lambda n: time.sleep(.01) or -1)
+    demo.main(["--seconds", ".5"])
+    assert capsys.readouterr().out.count("The Jetson is hot: 97 degrees") == 1
+
+
+def test_the_desk_test_does_not_fill_the_disk(tmp_path, capsys):
+    from smart_rover.desk import Folder
+    (tmp_path / "old.jpg").write_bytes(b"his")
+    f = Folder(str(tmp_path), keep=3)
+    for i in range(8):
+        f.add(f"{i}.jpg", IMG)
+    assert sorted(os.listdir(tmp_path)) == ["5.jpg", "6.jpg", "7.jpg", "newest.jpg", "old.jpg"] and capsys.readouterr().out.count("I keep only") == 1

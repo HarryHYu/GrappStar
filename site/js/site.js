@@ -31,6 +31,7 @@ document.querySelectorAll('video[data-play]').forEach(v => {
 // the loop behind a page's head lies over the picture and shows itself once it runs
 const ready = fn => document.readyState === 'complete' ? fn() : addEventListener('load', fn, { once: true });      // the picture and the words first, then the film
 if (!still) ready(() => document.querySelectorAll('video[data-src]').forEach(v => {
+  if ('wide' in v.dataset && innerWidth <= 640) return;
   const hush = v.parentElement.querySelector('.hush');
   let held = false;
   v.addEventListener('playing', () => { v.classList.add('on'); hush.hidden = false; }, { once: true });
@@ -67,6 +68,7 @@ export function dartSVG({ arm = 49.75, leg = 0, body = 'currentColor', skin = bo
   sheets();
   const menu = $('.menu'), nav = $('.bar nav');
   if (menu) {
+    menu.onclick = null;                                             // until now a line in the page did this alone
     const set = o => { nav.classList.toggle('open', o); menu.setAttribute('aria-expanded', o); menu.textContent = o ? 'Close' : 'Menu'; };
     menu.addEventListener('click', () => set(!nav.classList.contains('open')));
     addEventListener('keydown', e => { if (e.key === 'Escape' && nav.classList.contains('open')) { set(false); menu.focus(); } });
@@ -83,23 +85,6 @@ export function dartSVG({ arm = 49.75, leg = 0, body = 'currentColor', skin = bo
     const put = () => { queued = false; const h = document.documentElement.scrollHeight - innerHeight; tow.style.setProperty('--p', h > 40 ? clamp(scrollY / h).toFixed(4) : 0); };
     const ask = () => { if (!queued) { queued = true; requestAnimationFrame(put); } };
     addEventListener('scroll', ask, { passive: true }); addEventListener('resize', ask); put();
-  }
-
-  // figures run up once and settle
-  const roll = el => {
-    const end = el.textContent, m = end.match(/^([^\d]*)([\d,]+(?:\.\d+)?)(.*)$/s); if (!m) return;
-    const dec = (m[2].split('.')[1] || '').length, val = +m[2].replace(/,/g, ''), t0 = performance.now(), len = 1100;
-    el.style.minWidth = el.offsetWidth + 'px'; el.style.display = 'inline-block';
-    const step = now => {
-      const t = clamp((now - t0) / len), s = 1 - (1 - t) ** 4;                 // never past the number: a figure that is too high for a moment is a wrong figure
-      el.textContent = t < 1 ? m[1] + (val * s).toLocaleString('en-AU', { minimumFractionDigits: dec, maximumFractionDigits: dec }) + m[3] : end;
-      if (t < 1) requestAnimationFrame(step);
-    };
-    requestAnimationFrame(step);
-  };
-  if (!calm) {
-    const io = new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting) { io.unobserve(e.target); roll(e.target); } }, { threshold: .8 });
-    $$('[data-roll]').forEach(e => io.observe(e));
   }
 
   // the filled part of a slider

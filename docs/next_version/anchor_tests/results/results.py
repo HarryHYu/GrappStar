@@ -4,7 +4,7 @@ Writes beside the table: my_pulls_slide.png, my_pulls_A4.png, my_pulls_phone.png
 Reading, sums and rules come from ../analyse.py, unchanged. The predictions come from the prediction files beside it, made before any pull."""
 import argparse, json, os, statistics as st, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.dirname(HERE))
-from analyse import ALL, G, PIECES, SOILS, PAIRS, MAIN, SCOOPS, ENOUGH, compare, level, next_step, two_steps, prediction, read, report
+from garden_analyse import ALL, G, PIECES, SOILS, PAIRS, MAIN, SCOOPS, ENOUGH, compare, level, next_step, two_steps, prediction, read, report
 P = prediction(); ASK_FIRST = (1, 0, 2, 3, 4, 5); f2 = lambda x: f"{x:.2f}"
 good = lambda p: p["end"] in ("out", "limit")
 
@@ -63,6 +63,7 @@ def picture(M, size, fn):
     T((X0 + X1) / 2, y1 + 2.5 * F, f"kg in the first 5 cm, ploughs{' and scoop' if any(r['piece'] in SCOOPS for r in M['rows']) else ''} after 60 cm of dragging" if any(MAIN[r["piece"]] == "late" for r in M["rows"]) else "highest pull in the first 5 cm, kg", "center", F * .85, SOFT); T(40, H - 1.1 * F, M["line"], fs=F * .84 if narrow else F, w="bold")
     if M["invented"]: T(W / 2, (y0 + y1) / 2, "INVENTED", "center", F * 3.4, "#b3261e", "bold", alpha=.2, rotation=18, zorder=9)
     f.savefig(fn, dpi=100, facecolor="white"); plt.close(f)
+    if M["invented"] and fn.lower().endswith(".png"): __import__("sys").path.insert(0, __import__("os").path.join(__import__("os").path.dirname(__import__("os").path.abspath(__file__)), "../../../../testkit")); from stamp import stamp; stamp(fn)
 
 
 def main():

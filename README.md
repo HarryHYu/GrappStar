@@ -3,7 +3,7 @@
 GrappStar is a student's design for a rover that is meant to pull itself out when its wheels spin. A launcher on the rover throws a small dart on a thin line; the dart should land,
 turn itself upright and screw two drills into the ground. The rover then winches itself toward the dart, the dart unscrews, and the line brings it home for the next throw.
 
-> **Honest state, 24 December 2026: nothing has been thrown, drilled or pulled yet.** Every number on this page is calculated. The launcher is not printed yet. A plastic test
+> **Honest state, 24 December 2026: nothing has been thrown, drilled or pulled yet.** Every number on this page is calculated ([the list](docs/NUMBERS.md)). The launcher is not printed yet. A plastic test
 > build of the dart is printed, but not put together. What is real so far: a plastic print of the dart before this one, motors running on a breadboard, and radio and cable tests of
 > the bare circuit boards.
 >
@@ -16,6 +16,8 @@ turn itself upright and screw two drills into the ground. The rover then winches
 | Where are the drawings? | Dart: [print files](kedge/pack_v37), [source](kedge/kedge_v37.py). Launcher: [print files](base/print_sets/ready), [source](base/cad) |
 | Can I run something? | Yes, a whole pretend mission on your own computer: [four lines](#try-it-without-any-hardware) |
 | Is there a test without the machine? | Yes, [a stick and a luggage scale](testkit/protocols/T9_stick.md) |
+| My own rover gets stuck. What helps? | Mostly good wheels: [one page](docs/next_version/wheels_first/one_page/WHEELS_IN_SAND.pdf). Then [seven questions](docs/next_version/which_way/DECIDE.md) |
+| Can I teach a lesson with it? | Yes, a first draft, never tried: [class pack](docs/classpack/README.md) |
 | Is it dangerous? | Yes, once springs are on: [the page for a parent](docs/safety/FOR_A_PARENT.md) |
 | Whom do I ask, where do I report a mistake? | The tab **Issues** at the top of this project's page on GitHub. No other address is given here |
 
@@ -71,7 +73,7 @@ None of these was measured on the present machine.
 | Pull limit in the program | 40 N normally, 50 N at most | set by us |
 | Pull that tips a 5 kg rover with a wheel base of 30 cm onto its nose | about 27 N | calculated |
 
-**First the drills must get in.** Calculated, never tested. The hold counts only if the drills get into the ground, and the first 2 cm are the open question: by two sums the drill passes them in about 15 to 25 of 100 settled garden soils with a gentle pull, in 40 to 80 of 100 freshly dug beds and in over 90 of 100 damp sands. The 38 N are for drills about 5 cm deep. Where they really stop, only 6 to 8 of 100 settled soils hold that much, 14 to 42 if the top 2 cm are firm. (Corrected on 24 December with turning tests by others.) A test of 20 minutes by hand decides it.
+**First the drills must get in.** Calculated, never tested. The hold counts only if the drills get into the ground, and the first 2 cm are the open question. In settled, moist garden soil the black dart gets past 2 cm in roughly 10 to 30 of 100 places by three sums, in lawns in 4 to 11, in dry ground hardly ever, and all the way in in 0 or 1. Nothing is tested. In freshly dug beds it is 31 to 71 of 100, in damp sands 86 to 100, by two sums. All with the leg out in front and the rope loose. The program does not swing the leg out yet: with it as it is, 2 to 8 of 100 settled soils. The 38 N are for drills about 5 cm deep. Where they really stop, even with a gentle pull while drilling, only 6 to 8 of 100 settled soils hold that much, 14 to 42 if the top 2 cm are firm. (Corrected on 24 December with turning tests by others.) A test of 20 minutes by hand decides it.
 
 **What the hold would mean.** On a 30 degree slope with wheels that roll freely but do not push, 38 N moves about 5 to 6 kg, rover and launcher together. The launcher alone weighs about that much.
 The line also pulls high up, 55 cm above the ground, so a light rover can fall onto its nose before the anchor lets go, and the program does not notice it

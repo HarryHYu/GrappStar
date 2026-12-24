@@ -711,6 +711,8 @@ def sheet():
                  "**Black PPA-CF:** only with a **hardened** nozzle, it grinds soft ones away. Not through the AMS, it breaks in the tube: spool outside, main nozzle. Dry the roll first, keep door and lid closed. "
                  "**Dry: 12 h on the heatbed at 110 to 120 °C**, not the kitchen oven. Thin coat of **glue stick** on the plate. First print the small piece of the page docs/next_version/faster_print/BLACK_PLASTIC.pdf. "
                  "The program shows a note that this plastic is brittle: that is normal.",
+                 "**A big S on every strong black piece,** with a light pen, as soon as it is clean. The plain one has the same shape and fits as well, but it can break under a spring. S = strong. No S: never with springs.",
+                 "**New dart files made with your five sizes** have the same names as the old ones. They come in a folder **with the date in its name**. No date: old, do not print.",
                  "**The program says the file is from a newer version:** update Bambu Studio first. "
                  f"(Checked: {next(iter(D.values())).get('program', '')}.) Nothing is printed yet."])]
     with tempfile.TemporaryDirectory() as d:

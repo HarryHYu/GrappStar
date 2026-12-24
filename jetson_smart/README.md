@@ -11,6 +11,8 @@ It looks, counts and suggests. It can't throw, pull or drive, and it never ran o
 | You want to | Read |
 |---|---|
 | see something in 5 minutes, with a webcam on the table | [HOW_TO.md](HOW_TO.md) |
+| measure something: how well does the webcam see? 40 minutes | [EYE_TEST.pdf](../docs/build/EYE_TEST.pdf) |
+| show slip live, with a broomstick and a string, for a film | [SLIP_EVENING.pdf](../docs/build/SLIP_EVENING.pdf) |
 | **keep a film of the moment when it got stuck** (this works on real recordings) | [BLACK_BOX.md](BLACK_BOX.md) |
 | know what it can and can't do | [SMART_ROVER.md](SMART_ROVER.md) |
 | know how long the wheels may spin before you go back | [HOW_LONG_SPIN.pdf](HOW_LONG_SPIN.pdf) |

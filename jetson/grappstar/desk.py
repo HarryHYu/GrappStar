@@ -148,12 +148,13 @@ class Desk:
         left.rowconfigure(3, weight=2)
         self.lab_rover = tk.Label(left, text="Rover camera (click to set the target)", bg=BG, fg=DIM, font=FONT, anchor="w")
         self.lab_rover.grid(row=0, column=0, sticky="ew")
-        self.img_rover = tk.Label(left, bg="black", cursor="crosshair")
+        self.img_rover = tk.Label(left, bg="black", cursor="crosshair", bd=0, highlightthickness=0, padx=0, pady=0)      # no border: with one
+        # the label asks for 2 pixels more than its picture, the next picture fills them, and the window grows with every frame
         self.img_rover.grid(row=1, column=0, sticky="nsew")
         self.img_rover.bind("<Button-1>", self.click_rover)
         self.lab_dart = tk.Label(left, text="Dart camera", bg=BG, fg=DIM, font=FONT, anchor="w")
         self.lab_dart.grid(row=2, column=0, sticky="ew", pady=(8, 0))
-        self.img_dart = tk.Label(left, bg="black")
+        self.img_dart = tk.Label(left, bg="black", bd=0, highlightthickness=0, padx=0, pady=0)
         self.img_dart.grid(row=3, column=0, sticky="nsew")
         self.feeds = {"rover": Feed(api, "rover"), "dart": Feed(api, "dart")}
         self.shown = {"rover": (-1, None), "dart": (-1, None)}
@@ -476,7 +477,8 @@ class Desk:
             lines = [f"phase {fmt(d.get('phase'))}   {fmt(d.get('seq'))}   armed {fmt(d.get('armed'))}",
                      f"battery {fmt(d.get('batt_V'))} V ({fmt(d.get('batt'))})   {fmt(d.get('orient'))}   "
                      f"tilt {fmt(d.get('tilt_deg'))} deg",
-                     f"fault {fmt(d.get('fault'))}   warnings {', '.join(d.get('warnings') or []) or '-'}"]
+                     f"fault {fmt(d.get('fault'))}   warnings {', '.join(d.get('warnings') or []) or '-'}",
+                     f"in the ground: {fmt(d.get('ground'))} {d.get('ground_why') or ''}"]
             self.dart.configure(text="\n".join(lines), fg=BAD if d.get("fault") else FG)
 
         log = "\n".join(st.get("log", [])[-40:])

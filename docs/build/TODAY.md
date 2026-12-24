@@ -2,7 +2,7 @@
 
 **First: one printed drill in the garden, 20 minutes, by hand. Then start a print.**
 
-First read sheet 3, the safety card, and sign sheet 4. No battery, no springs, no soldering. **The launcher waits: envelope 3.**
+First read sheet 3, the safety card, and sign sheet 4. No battery, no springs, no soldering. **The launcher waits: folder 3_NEXT_dart_and_winch.**
 
 ### 1. Now: does one drill bite?
 
@@ -49,6 +49,6 @@ File: `03_white_card.3mf` in the same zip. White PLA, 1 hour. More: sheet 7.
 
 **Send the film and all photos in the chat. Then stop.** Job 4 can wait until tomorrow.
 
-Drill test done? Envelope 2 says how it goes on. For an adult today: sheets 1 and 8.
+Drill test done? Your plan: folder 2_AFTER_THE_DRILL_TEST. For an adult today: sheets 1 and 8.
 
 Printing times are calculated. The pictures are drawn by a computer.

@@ -49,9 +49,9 @@ Then plug in and drop the dart nose first from 1 m onto a folded towel, five tim
 
 The run sheet (section 9, step 6) asks for **150 N (15 kg)** on the black body. The rope sits round a small printed post. The team's own sum gives at 75 N between 7.9 and 12.1 MPa across the layers, with 20 allowed. At 150 N that is **15.8 to 24.2 MPa** (CALCULATED, twice the team's number). So the test can start a crack that you cannot see, in the biggest part (48 g, 3.4 hours). Black nylon that has taken up water is weaker still.
 
-The program stops the winch at 50 N at most; the winch stalls at about 75 N.
+The program stops the winch at 50 N at most. *Corrected on 24 December: here stood "the winch stalls at about 75 N". Wrong: 75 N is what its parts are drawn for. By the motor guess it could pull about 170 N; two bits of filament in its small gear cut at about 100 to 200 N.*
 
-**Smallest repair.** Write **80 N (8 kg)** instead of 150 N in `kedge/runsheet37.py:290` and `kedge/DART_PULLTEST.md:83`. That is over the stall, and only 8.4 to 12.9 MPa.
+**Smallest repair.** Write **80 N (8 kg)** instead of 150 N in `kedge/runsheet37.py:290` and `kedge/DART_PULLTEST.md:83`. That is over everything the program allows, and only 8.4 to 12.9 MPa.
 
 **10 minute test.** Print only the tail 15 mm of the body in black nylon, thread the rope, pull with the luggage scale until it breaks. Over 25 kg: I am wrong.
 
@@ -83,12 +83,12 @@ Picture: `fig3_drill_ring.png`.
 |---|---|---|
 | 40 N | 26 MPa | 15 MPa |
 | 50 N | 30 MPa | 18 MPa |
-| 75 N (stall) | 40 MPa | 24 MPa |
+| 75 N (what the parts are drawn for) | 40 MPa | 24 MPa |
 | PLA takes about | 40 | 15 |
 
 CALCULATED with a 3D finite element model (`hub_ring.py`; a finer mesh changes it by under 5 %; the force pair agrees with a hand sum). What it does not have: the hole for the paperclip and shocks (worse), and the steel motor shaft, which touches the inside of the drill and takes maybe a third of the load (better). So the true margin is about 1 to 1.5, not the 3.8 in the old table. If the play prints as 0.35 instead of 0.2 the stress grows by a quarter. If it prints as 0.1 it falls by a fifth.
 
-**Smallest repair.** Print the two drills in the black nylon too (about 14 g, 1 hour). It is about twice as strong across the layers, and it does not go soft in a hot car, which PLA does from about 55 C. Until then: PLA drills only up to 40 N, and look for white lines at the ring after each session.
+**Smallest repair.** Print the two drills in the black nylon too (about 14 g, 1 hour). It is about twice as strong across the layers, and it does not go soft in a hot car, which PLA does from about 55 C. Until then: PLA drills only up to 40 N, and look for white lines after each session, 17 mm from the sleeve's open end first, then at the ring.
 
 **10 minute test.** One PLA drill on its arm, arm in a vice, a bucket on a string 78 mm from the hinge. 2 kg is a 40 N pull, 3.8 kg a 75 N pull. Ten times each. No crack at 3.8 kg: I am wrong.
 

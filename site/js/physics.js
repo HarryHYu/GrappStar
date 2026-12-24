@@ -188,26 +188,25 @@ export function programPull({ springs, dist, rail = 34 }) {
 }
 
 // Do the drills get into the ground at all? Two teams worked it out separately and do not agree. Nothing here is measured.
-// PUSH: what one drill has along its own length, in N, for a pull on the rope of 0, 1 and 3 N (second sum; the first says 0.2 and 1.6).
-// need: the push one drill needs for its first 2 cm in 90 seconds, in N, 8 of 10 soils. share: in how many of 100 such soils it gets past 2 cm, at a rope pull of `at` N.
-// Both sums are read from docs/next_version/drill_bite/turning/expect.json (corrected on 24 December: how much turning helps was measured by others).
-// A pull that drags the dart away counts as let go. That is why a harder pull does not help more.
-// Hard, dry ground counts as a no: in firm lawn both sums already say "mostly not" at every pull.
-export const PUSH = { at: [0, 1, 3], lo: [.17, .3, 1.3], hi: [.25, .7, 1.8] };
-export const AT = [0, 1, 2, 3];
+// PUSH: what one drill has along its own length while it goes in, in N, with a loose rope (docs/next_version/drill_bite/tricks/more_push.txt).
+// need: the push one drill needs for its first 2 cm in 90 seconds, in N, 8 of 10 soils (docs/next_version/drill_bite/turning/expect.json).
+// past, all: in how many of 100 such soils the whole dart gets past 2 cm, and all the way in (docs/next_version/drill_bite/tricks/leg_cases.txt).
+// out = the long leg stands out in front, 90 seconds: the plan. back = the leg folded, 25 seconds: the dart's program as it is today.
+// A gentle pull of 1 to 2 N would help a little more, but the winch cannot pull so gently. So the page does not offer it.
+// Hard, dry ground counts as a no: in firm lawn both sums already say "mostly not".
+export const PUSH = { out: [0.44, 0.49], back: [0.23, 0.29] };
 export const BITE = {
-  loam: { one: { need: [0.8, 7.1], share: [3, 15, 6, 3] }, two: { need: [0.1, 3.1], share: [16, 26, 25, 16] } },
-  bed:  { one: { need: [0.3, 2.9], share: [15, 40, 16, 15] }, two: { need: [0, 1], share: [46, 81, 61, 46] } },
-  damp: { one: { need: [0, 0], share: [100, 100, 100, 100] }, two: { need: [0, 0.7], share: [71, 94, 71, 71] } },
-  sand: { one: { need: [0, 0.2], share: [97, 100, 97, 97] }, two: { need: [0, 0.2], share: [99, 100, 99, 99] } },
+  loam: { one: { need: [0.8, 7.1], out: { past: 9, all: 0 }, back: { past: 2, all: 0 } }, two: { need: [0.1, 3.1], out: { past: 21, all: 1 }, back: { past: 8, all: 1 } } },
+  bed:  { one: { need: [0.3, 2.9], out: { past: 31, all: 17 }, back: { past: 6, all: 4 } }, two: { need: [0, 1], out: { past: 71, all: 6 }, back: { past: 36, all: 6 } } },
+  damp: { one: { need: [0, 0], out: { past: 100, all: 63 }, back: { past: 100, all: 64 } }, two: { need: [0, 0.7], out: { past: 86, all: 22 }, back: { past: 59, all: 22 } } },
+  sand: { one: { need: [0, 0.2], out: { past: 99, all: 33 }, back: { past: 95, all: 34 } }, two: { need: [0, 0.2], out: { past: 100, all: 15 }, back: { past: 98, all: 15 } } },
 };
-const along = (x, xs, ys) => { let i = 1; while (i < xs.length - 1 && x > xs[i]) i++; const t = Math.max(0, Math.min(1, (x - xs[i - 1]) / (xs[i] - xs[i - 1]))); return ys[i - 1] + (ys[i] - ys[i - 1]) * t; };
-export const YES = 50, NO = 20;                              // both sums at least YES: it probably gets in. Both at most NO: it probably stays out. Our choice.
-export function bite({ soil, pull }) {
-  const push = [along(pull, PUSH.at, PUSH.lo), along(pull, PUSH.at, PUSH.hi)], b = BITE[soil];
+export const YES = 50, NO = 25;                              // both sums at least YES: it probably gets in. Both under NO: it probably stays out. Our choice.
+export function bite({ soil, leg }) {
+  const push = PUSH[leg], b = BITE[soil];
   if (!b) return { push, end: 'out' };
-  const one = along(pull, AT, b.one.share), two = along(pull, AT, b.two.share);
-  return { push, one: { need: b.one.need, share: one }, two: { need: b.two.need, share: two }, end: Math.min(one, two) >= YES ? 'in' : Math.max(one, two) <= NO ? 'out' : 'open' };
+  const [one, two] = [b.one, b.two].map(s => ({ need: s.need, ...s[leg] })), lo = Math.min(one.past, two.past), hi = Math.max(one.past, two.past);
+  return { push, one, two, lo, hi, end: lo >= YES ? 'in' : hi < NO ? 'out' : 'open' };
 }
 
 // ---------- What the page Next says about scoops, screws and winches. (The question "Will an anchor free my rover?" has its own numbers: js/data-anchor.js.) The numbers in HELP are written by  python3 site/src/check_physics.py --write

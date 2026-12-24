@@ -24,7 +24,7 @@
 ## Where the pull comes from
 
 - **Locked wheel, MEASURED by others:** a wheel of 2.5 kg (24.5 N), 17 cm across, was towed through loose silica sand. It needed about 24 N once it had sunk 4 cm [1]. I read that off their figure 10. So 0.9 to 1.0 times its weight is right.
-- **Wheels that turn slowly: 0.3 times the weight is a judgement, not a measurement** (`../which_ground/PULL_SECOND_OPINION.md`, range 0 to 0.8). At 0.8 the need with safety is 35 N for 3 kg and 59 N for 5 kg. Then the 3 kg rover needs the 93 g scoop, and even that is barely enough. For 5 kg not even the 141 g one is safe.
+- **Wheels that turn slowly: 0.3 times the weight is a judgement, not a measurement** (`../which_ground/PULL_SECOND_OPINION.md`, range 0 to 0.8). Careful: 0.6, two numbers of others ([PULL_TO_WEIGHT](../../report/PULL_TO_WEIGHT.md)). At 0.8 the need with safety is 35 N for 3 kg and 59 N for 5 kg. Then the 3 kg rover needs the 93 g scoop, and even that is barely enough. For 5 kg not even the 141 g one is safe.
 - **Locked wheels, with safety 1.5:** 40 N for 3 kg (the 141 g scoop, probably), 66 N for 5 kg (none of ours).
 - **So the wheels matter more than the scoop.** Turning them slowly saves more than any anchor we can print.
 

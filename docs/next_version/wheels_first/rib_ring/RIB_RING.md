@@ -15,9 +15,9 @@
 | Wheel 1 | | | | |
 | Wheel 2 | | | | |
 
-**Our cart's wheels** come from `cart_2_wheels_PLA.3mf` (not the little wheels of plate 04 for the salt tray). Their ring is `rib_cart_4_wheels_PLA.3mf`: 4.0 h, 115 g.
+**Our cart's wheels** are print 13b in the print folder (not the little wheels of plate 04 for the salt tray). Their ring is print 13e, made from `rib_cart_4_wheels_PLA.3mf`: 4.0 h, 115 g.
 
-The four ready files fit only their own sizes (table in `README.md`). For yours: `python3 plate.py HEIGHT WIDTH soft` (or `hard`). **Print one ring first,** try it, then the others: delete the other rings in Bambu Studio before you slice.
+The four ready files fit only their own sizes. Another wheel? Write its height, its width and soft or hard into the chat, then we make the file (with Python: `plate.py HEIGHT WIDTH soft`). **Print one ring first,** try it, then the others: delete the other rings in Bambu Studio before you slice.
 
 ## No printer? Cord, about 20 minutes
 
@@ -34,7 +34,7 @@ The four ready files fit only their own sizes (table in `README.md`). For yours:
 
 ## 3. Does it help? Our cart, second sand morning, in place of the winch
 
-After the scoop. Cart 3 kg, the four sticks tied on as in morning 1, pins out. Glasses on. No cord, nobody pulls.
+After the scoop. Cart 3 kg, the four sticks tied on as in morning 1, pins out. Glasses on. No cord, nobody pulls. **Rings in the shade under a light towel until you need them,** never on the sand, never in a closed bag. A ring feels warm in your hand? Back into the shade. In every break take the bottles off the cart. Last drive at 10. Nothing printed, no battery in a closed car.
 
 1. Smooth the loose sand, set the cart on it, put a stick in the sand beside the front axle.
 2. The helper turns all four wheels from **10 to 2 o'clock in 4 seconds.** Measure how far the axle came, in cm.

@@ -478,7 +478,7 @@ def build_figures():
     plt = mpl_setup()
     made += [chart_range(plt), chart_righting(plt), chart_soil(plt), chart_ground(plt)]
     made.append(copy_png("docs/report/paper/anchors.png", "fig15_anchors.png"))
-    made.append(copy_png("docs/next_version/system_sum/map/map.png", "fig17_map.png"))
+    made.append(copy_png("docs/next_version/system_sum/map/map_report.png", "fig17_map.png"))
     made.append(chart_pulls())
     if "--filming" in sys.argv:
         made.append(copy_pic("render/out/shots_sheet.png", "fig10_storyboard.jpg", crop=(0, 0, 1920, 540)))
@@ -553,7 +553,7 @@ def check_numbers():
            "it slides in %s of 100 dry sands with an edge of 0.5 mm" % g("docs/next_version/which_way/DOES_IT_DIG_IN.md", r"As printed, edge 0\.5 mm \| (\d+) "), "in %s with the new one of 0.32 mm" % g("docs/next_version/which_way/DOES_IT_DIG_IN.md", r"Edge 0\.32 mm, new print file\*\* \| \*\*(\d+)\*\*"),
            "in time in %s cases when the wheel speed was known, and in %s with the webcam alone" % g("jetson_smart/REAL_SLIP.md", r"Warned in time, wheel speed known \| [^|]*\| 1, \*\*(\d of \d)\*\* \|\n\| Warned in time, webcam alone \| [^|]*\| 0, \*\*(\d of \d)"),
            "the middle hold is only %s and %s N" % g(HOLD, r"Settled soil \|.*?\*\*(\d+) \(2 to 26\) / (\d+) \("), f"| about {sum(r['time_h'] for r in plates):.0f} h |", f"| about {sum(r['grams'] for r in plates) / 1000:.1f} kg |",
-           "12 rounds, 36 pulls" if "36 pulls on two mornings" in T("docs/next_version/anchor_tests/GARDEN_PULL_TEST.md") else "?", "Our own rope test will pull 80 N, not 150" if "Rope test 80 N instead of 150 N" in T("docs/test_runs/2026-12-24_dart_round11.md") else "?"]
+           "12 rounds, 36 pulls" if "36 pulls on two mornings" in T("docs/next_version/anchor_tests/GARDEN_PULL_TEST.md") else "?", "Our rope test will pull 80 N, not 150" if "Rope test 80 N instead of 150 N" in T("docs/test_runs/2026-12-24_dart_round11.md") else "?"]
     say = new + [f"| How far does it fly? | {x[0]}, {x[1]} and {x[2]} m with 1, 2 and 3 springs |", *(f"| {k + 1} | {v[k]} m/s | {x[k]} m | {tt[k]} s |" for k in range(3)), f"falls from {pad[0]} to {pad[1]} m",
            f"three give {h['spring_j']:.1f} J", f"moves {h['moving_g']:.0f} g", f"= {h['v_mps']} m/s. The full model gives {a[2]['v_muzzle']:.2f}", f"flies {h['range_no_drag_m']:.1f} m in {(h['v_mps'] * 0.5592 + (( h['v_mps'] * 0.5592) ** 2 + 2 * 9.81 * 0.47) ** 0.5) / 9.81:.2f} s", f"pulls at the line with {d['spin_up']['drag_n']} N",
            f"the dart carries {d['dart_kg'] * a[2]['v_muzzle'] ** 2 / 2:.1f} J", f"gives {reel['k_n_per_a_full']:.1f} N for each ampere above 1.5 A, 50 N at {reel['tow_50n']['full']['current_a']:.1f} A", f"about {round(d['stop']['peak_force_n'], -2):.0f} N, perhaps more than {round(d['stop']['stiffest_tpu']['peak_n'], -2):.0f}",

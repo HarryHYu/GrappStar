@@ -1,0 +1,63 @@
+along one drill, g            at 0   10   20 mm   mean  gained | drill leans | arm motor N m of 0.21 | tips back at N | who must change
+now, slack rope                          23    26    30      26     +0 |   24 | 0.10 | 2.0 | -
+rope 1 N                                 64    66    68      66    +40 |   24 | 0.15 | 2.0 | rover
+rope 2 N                                137   137   136     137   +111 |   24 | 0.21 | 2.0 | rover
+rope 3 N                                182   183   184     183   +157 |   24 | 0.20 | 2.0 NOSE LIFTS | rover
+rope 5 N                                268   267   265     267   +241 |   24 | 0.17 | 2.0 NOSE LIFTS | rover
+arms wait at 30 deg, rope 0 N            21    23    26      23     -3 |   21 | 0.11 | 4.0 | dart
+arms wait at 30 deg, rope 1 N            47    48    50      48    +23 |   21 | 0.13 | 4.0 | dart + rover
+arms wait at 30 deg, rope 2 N           105   104   103     104    +78 |   21 | 0.15 | 4.0 | dart + rover
+arms wait at 30 deg, rope 3 N           163   160   156     160   +134 |   21 | 0.16 | 4.0 | dart + rover
+arms wait at 40 deg, rope 0 N            23    25    28      25     -1 |   23 | 0.11 | 2.7 | dart
+arms wait at 40 deg, rope 1 N            56    57    59      57    +32 |   23 | 0.14 | 2.7 | dart + rover
+arms wait at 40 deg, rope 2 N           121   120   119     120    +94 |   23 | 0.18 | 2.7 | dart + rover
+arms wait at 40 deg, rope 3 N           181   182   179     181   +155 |   23 | 0.20 | 2.7 NOSE LIFTS | dart + rover
+tail sitting                             73    98   122      98    +72 |   99 | 0.02 | 0.0 | dart + rover
+leg out in front of the nose             45    47    50      47    +21 |   29 | 0.17 | 2.0 | dart
+leg out, rope 1 N                        87    87    88      87    +62 |   29 | 0.18 | 2.0 | dart + rover
+leg out, rope 2 N                       143   142   141     142   +116 |   29 | 0.20 | 2.0 | dart + rover
+50 g more in the nose                    21    24    27      24     -2 |   24 | 0.09 | 2.8 | shape
+50 g more between the arms               27    31    35      31     +5 |   24 | 0.12 | 2.4 | shape
+50 g more at the tail end                33    38    43      38    +12 |   24 | 0.15 | 2.0 | shape
+100 g more in the nose                   19    22    25      22     -4 |   24 | 0.09 | 3.7 | shape
+100 g more between the arms              31    36    41      36    +10 |   24 | 0.14 | 2.8 | shape
+100 g more at the tail end               44    49    56      50    +24 |   24 | 0.20 | 2.0 | shape
+100 g more in the nose, rope 1 N         33    36    39      36    +10 |   24 | 0.14 | 3.7 | shape
+100 g more at the tail end, rope 1 N     85    91    97      91    +65 |   24 | 0.25 | 2.0 | shape
+arms stop at 55 deg                      28    31    30      30     +4 |   25 | 0.12 | 1.8 | shape
+arms stop at 55 deg, rope 1 N            73    76    73      74    +48 |   25 | 0.17 | 1.8 | shape
+arms stop at 60 deg                      29    33    37      33     +7 |   27 | 0.12 | 1.6 | shape
+arms stop at 60 deg, rope 1 N            78    81    83      81    +55 |   27 | 0.17 | 1.6 | shape
+arms stop at 70 deg                      30    34    39      34     +8 |   29 | 0.11 | 1.3 | shape
+arms stop at 70 deg, rope 1 N            87    91    95      91    +65 |   29 | 0.18 | 1.3 | shape
+arms 10 mm nearer to the nose            26    25    29      26     +0 |   22 | 0.13 | 1.7 | shape
+rope 1 N, 0 deg up instead of 8          68    70    73      70    +45 |   24 | 0.17 | 2.0 | rover
+rope 1 N, 20 deg up instead of 8         55    56    58      56    +30 |   24 | 0.13 | 2.0 | rover
+
+the rope and sliding. mu GUESSED: {'grass': (0.3, 0.6), 'soil': (0.4, 0.8), 'sand': (0.3, 0.6)}
+grass  slides at, middle (10 to 90 %):  points 0 mm in 1.1 (0.8 to 1.3) N | points 5 mm in 2.1 (1.6 to 4.0) N | points 10 mm in 4.3 (3.0 to 10.7) N | points 20 mm in 11.4 (7.4 to 32.1) N
+        points  0 mm in: does not slide in 1 N 63, 2 N 0, 3 N 0, 5 N 0 of 100
+        points  5 mm in: does not slide in 1 N 100, 2 N 58, 3 N 23, 5 N 2 of 100
+        points 10 mm in: does not slide in 1 N 100, 2 N 100, 3 N 91, 5 N 38 of 100
+        points 20 mm in: does not slide in 1 N 100, 2 N 100, 3 N 100, 5 N 100 of 100
+soil   slides at, middle (10 to 90 %):  points 0 mm in 1.4 (1.1 to 1.7) N | points 5 mm in 2.0 (1.5 to 3.4) N | points 10 mm in 2.9 (2.2 to 7.9) N | points 20 mm in 6.1 (4.0 to 22.4) N
+        points  0 mm in: does not slide in 1 N 97, 2 N 0, 3 N 0, 5 N 0 of 100
+        points  5 mm in: does not slide in 1 N 100, 2 N 48, 3 N 15, 5 N 1 of 100
+        points 10 mm in: does not slide in 1 N 100, 2 N 94, 3 N 46, 5 N 29 of 100
+        points 20 mm in: does not slide in 1 N 100, 2 N 100, 3 N 100, 5 N 71 of 100
+sand   slides at, middle (10 to 90 %):  points 0 mm in 1.1 (0.8 to 1.3) N | points 5 mm in 1.1 (0.8 to 1.3) N | points 10 mm in 1.1 (0.9 to 1.4) N | points 20 mm in 1.3 (1.1 to 1.6) N
+        points  0 mm in: does not slide in 1 N 63, 2 N 0, 3 N 0, 5 N 0 of 100
+        points  5 mm in: does not slide in 1 N 66, 2 N 0, 3 N 0, 5 N 0 of 100
+        points 10 mm in: does not slide in 1 N 72, 2 N 0, 3 N 0, 5 N 0 of 100
+        points 20 mm in: does not slide in 1 N 98, 2 N 0, 3 N 0, 5 N 0 of 100
+
+what grams buy: one drill lying at 24 deg, 90 turns, past 2 cm in x of 100 soils (first / second sum)
+settled loam 20 g 3/27  26 g 4/29  33 g 5/31  47 g 9/36  66 g 16/41  87 g 23/48  100 g 25/51  137 g 34/62  183 g 45/76  267 g 63/89  | upright 98 g 22/48
+dug bed      20 g 9/41  26 g 16/45  33 g 21/56  47 g 31/69  66 g 40/82  87 g 54/88  100 g 62/90  137 g 71/96  183 g 81/99  267 g 89/99  | upright 98 g 55/88
+firm lawn    20 g 2/18  26 g 5/18  33 g 6/19  47 g 9/21  66 g 13/23  87 g 20/25  100 g 22/26  137 g 30/33  183 g 36/36  267 g 48/45  | upright 98 g 19/24
+
+leg out, second way: down on each point by levers 0.92 N, by the work of the weight when the points sink a hair 0.92 N; the leg's end is 125 mm from its axle, the leg motor carries 0.08 N m
+100 g at the tail end, second way: levers 1.05 N, work 1.05 N
+arms stop at 60 deg, second way: levers 0.64 N, work 0.64 N
+jerk: dart at 4.0 cm/s holds 0.20 mJ; stopped over 5 mm that is 2 g on each drill, once
+jerk: dart at 6.5 cm/s holds 0.54 mJ; stopped over 5 mm that is 5 g on each drill, once

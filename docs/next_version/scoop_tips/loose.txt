@@ -1,0 +1,13 @@
+starts at 3, 15, 30, 45, 60 degrees; 'digs in' = nose more than a third of the blade deep between 30 and 60 cm of way, not on its back
+as it is                         stirred    digs in, of 100: 100  42  12   0   0   of them upright: 100   0   0   0   0   rests at 65, ends at nan degrees; hold from 3 degrees 1.00, from 60 0.04
+arm 20 % longer                  stirred    digs in, of 100: 100  58  12   0   0   of them upright: 100   0   0   0   0   rests at 60, ends at nan degrees; hold from 3 degrees 0.98, from 60 0.02
+blade 20 % wider                 stirred    digs in, of 100: 100  71  46  21  17   of them upright: 100  17   0   0   0   rests at 60, ends at 42 degrees; hold from 3 degrees 1.16, from 60 0.02  (balance error 1.02)
+20 g more at the nose            stirred    digs in, of 100: 100 100  46  29  17   of them upright: 100  21   0   0   0   rests at 63, ends at 40 degrees; hold from 3 degrees 1.01, from 60 0.02
+40 g more at the nose            stirred    digs in, of 100: 100 100 100  88  71   of them upright: 100  54   0   0   0   rests at 59, ends at 33 degrees; hold from 3 degrees 1.02, from 60 0.70
+V, sides 20 degrees up           stirred    digs in, of 100: 100 100 100 100 100   of them upright:  42   0   0   0   0   rests at 65, ends at 56 degrees; hold from 3 degrees 0.80, from 60 0.68
+V 20 up + 20 g nose              stirred    digs in, of 100: 100 100 100 100 100   of them upright:  71   0   0   0   0   rests at 62, ends at 51 degrees; hold from 3 degrees 0.82, from 60 0.73  (balance error 0.70)
+V 20 up + 40 g nose              stirred    digs in, of 100: 100 100 100 100 100   of them upright: 100   8   0   0   0   rests at 59, ends at 46 degrees; hold from 3 degrees 0.82, from 60 0.77
+80 g more at the nose            stirred    digs in, of 100: 100 100 100 100 100   of them upright: 100 100  54  33  21   rests at 51, ends at 24 degrees; hold from 3 degrees 1.03, from 60 0.99
+V 15 up + arm longer + 40 g nose stirred    digs in, of 100: 100 100 100 100 100   of them upright: 100  42   0   0   0   rests at 55, ends at 39 degrees; hold from 3 degrees 0.77, from 60 0.75
+80 g of coins on the middle of the blade stirred    digs in, of 100: 100 100 100 100 100   of them upright: 100  29   8   0   0   rests at 58, ends at 32 degrees; hold from 3 degrees 1.01, from 60 0.94
+120 g of coins on the middle of the blade stirred    digs in, of 100: 100 100 100 100 100   of them upright: 100  42  38  12   0   rests at 54, ends at 26 degrees; hold from 3 degrees 1.02, from 60 0.99

@@ -1,0 +1,61 @@
+                                             right part | wrong part, smallest overlap mm3, turned, moved
+left hinge cap on the right side                -0.00  |     31.14   (0, 90, 180)  [-0.45 -0.45  0.45]
+right hinge cap on the left side                -0.00  |     31.14   (0, 90, 180)  [-0.45  0.45  0.45]
+left arm on the right side                       0.00  |    139.01   (0, 0, 0)  [ 0.15 -0.38  0.  ]
+LEFT DRILL ON THE RIGHT ARM                      0.00  |      0.00   (0, 0, 0)  [0. 0. 0.]
+RIGHT DRILL ON THE LEFT ARM                      0.00  |      4.09   (0, 180, 180)  [0.38 0.   0.  ]
+round shaft, wrong side                          1.51  |      1.51   (0, 0, 180)  [0. 0. 0.]
+lower tray where the upper one belongs           0.00  |      0.00   (0, 0, 0)  [0. 0. 0.]
+upper tray where the lower one belongs           0.00  |      0.00   (0, 0, 180)  [0. 0. 0.]
+belly cover on top                               0.00  |  does not even have the size
+top cover on the belly                           0.00  |  does not even have the size
+OLD hinge cap in the NEW dart                   -0.00  |     -0.00   (0, 0, 0)  [0. 0. 0.]
+OLD arm in the NEW dart                          0.00  |      0.00   (0, 0, 0)  [0. 0. 0.]
+OLD drill in the NEW dart                        0.00  |      0.00   (0, 0, 0)  [0. 0. 0.]
+OLD round shaft in the NEW dart                  1.51  |      1.51   (0, 0, 0)  [0. 0. 0.]
+OLD six sided piece in the NEW dart              0.00  |      0.00   (0, 0, 0)  [0. 0. 0.]
+OLD lower tray in the NEW dart                   0.00  |      0.00   (0, 0, 0)  [0.   0.05 0.  ]
+OLD upper tray in the NEW dart                   0.00  |      0.00   (0, 0, 0)  [0. 0. 0.]
+OLD top cover in the NEW dart                    0.00  |     -0.00   (0, 0, 0)  [0. 0. 0.]
+OLD belly cover in the NEW dart                  0.00  |      0.00   (0, 0, 0)  [0.  0.1 0. ]
+OLD tail cover in the NEW dart                  -0.00  |     -0.00   (0, 0, 0)  [0. 0. 0.]
+OLD lid in the NEW dart                          0.00  |      0.00   (0, 0, 0)  [0. 0. 0.]
+OLD leg in the NEW dart                          0.00  |      0.00   (0, 0, 0)  [0. 0. 0.]
+OLD holder of the leg motor in the NEW dart      0.00  |      0.00   (0, 0, 0)  [0. 0. 0.]
+OLD soft nose in the NEW dart                   -0.00  |     -0.00   (0, 0, 0)  [0. 0. 0.]
+NEW hinge cap in the OLD dart                   -0.00  |     -0.00   (0, 0, 0)  [0. 0. 0.]
+NEW arm in the OLD dart                          0.00  |      0.00   (0, 0, 0)  [0. 0. 0.]
+NEW drill in the OLD dart                        0.00  |      0.00   (0, 90, 0)  [0. 0. 0.]
+NEW round shaft in the OLD dart                  1.51  |      1.51   (0, 0, 0)  [0. 0. 0.]
+NEW six sided piece in the OLD dart              0.00  |      0.00   (0, 0, 0)  [0. 0. 0.]
+NEW lower tray in the OLD dart                   0.00  |      0.00   (0, 0, 0)  [ 0.   -0.05  0.  ]
+NEW upper tray in the OLD dart                   0.00  |      0.00   (0, 0, 0)  [0. 0. 0.]
+NEW top cover in the OLD dart                   -0.00  |      0.00   (0, 0, 0)  [ 0.  -0.1  0. ]
+NEW belly cover in the OLD dart                  0.00  |      0.00   (0, 0, 0)  [ 0.  -0.1  0. ]
+NEW tail cover in the OLD dart                  -0.00  |     -0.00   (0, 0, 0)  [ 0.  0. -0.]
+NEW lid in the OLD dart                          0.00  |      0.00   (0, 0, 0)  [0. 0. 0.]
+NEW leg in the OLD dart                          0.00  |      0.00   (0, 0, 0)  [0. 0. 0.]
+NEW holder of the leg motor in the OLD dart      0.00  |      0.00   (0, 0, 0)  [0. 0. 0.]
+NEW soft nose in the OLD dart                   -0.00  |     -0.00   (0, 0, 0)  [0. 0. 0.]
+
+What is different, old (out37) to new (out39): volume mm3, what only the old has, what only the new has
+frame                  40833.7   40535.2     615.64   317.14
+cap_L                   1115.0    1115.0       0.00     0.00
+cap_R                   1115.0    1115.0       0.00     0.00
+drill_leg_L             3710.9    3627.5      83.45     0.00
+drill_leg_R             3710.9    3627.5      83.45     0.00
+drill_leg_L_auger       6826.5    5748.2    1674.88   596.65
+drill_leg_R_auger       6849.7    5771.5    1674.88   596.65
+coupler_L               1262.6    1262.6       0.00     0.00
+coupler_R               1262.6    1262.6       0.00     0.00
+leg_coupler_L            119.4     119.4       0.00     0.00
+deck                    2535.6    2524.2      11.47     0.00
+deck2                   2422.0    2422.0       0.00     0.00
+cover_top               5317.9    5296.5      23.15     1.69
+cover_belly             6438.9    6406.8      34.90     2.85
+tail_plate              3532.3    3463.0      69.45     0.19
+hatch                    486.2     486.2       0.00     0.00
+righting_leg            4104.2    4102.2       2.01     0.02
+leg_carrier             2231.1    2231.1       0.00     0.00
+nose                    5355.5    5355.5       0.00     0.00
+cell_pad_1               187.5     187.5       0.00     0.00

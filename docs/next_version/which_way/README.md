@@ -1,5 +1,7 @@
 # One machine worth building, or none?
 
+**For a 3 kg rover most likely none: 58 of 100 imagined places. A scoop comes next with 32, but if it holds 30 % less than we think only 17 of them are left. The small screw has 10.** Nothing has been tested.
+
 The page: [WHICH_WAY.pdf](WHICH_WAY.pdf), one A4.
 
 ![Which way](which_way.png)
@@ -73,7 +75,7 @@ The pull includes 0.45 kg of machine on top. The small winch gives 21 N, the lig
 
 **What do the wheels do while the winch pulls?** That moves the answer most. The test, with the numbers written down before: [WHEELS_WHILE_PULLING.md](WHEELS_WHILE_PULLING.md). **For which job is the dart the best answer of all?** For pulling: none that we found. [WHERE_THE_DART.md](WHERE_THE_DART.md).
 
-**Is the scoop really that good?** Checked by a blind second sum: [scoop_checked](../scoop_checked/README.md). When it digs in, 30 N is fair. Whether it digs in is open. With 30 % less hold only 17 of the 32 are left.
+**Is the scoop really that good?** Checked by a blind second sum: [scoop_checked](../scoop_checked/README.md). When it digs in, 30 N is fair. Whether it digs in is open. With 30 % less hold only 17 of the 32 are left. **What the test on morning 2 means:** A yes counts for this scoop laid out by hand. It says little about the lighter one (104 g) that would be thrown: right in about 63 of 100 by one sum.
 
 **The whole sum in words:** [RULES.md](RULES.md). A second program, written blind from it, gives the same shares within 1.
 

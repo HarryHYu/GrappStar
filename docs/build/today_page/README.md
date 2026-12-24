@@ -18,3 +18,18 @@
 **What decides which job comes.** The size, then the clock (garden and sand mornings only from 4 to 8, other outside jobs from 6 to 10 and 16 to 20, a drill in a bucket of soil always), then the button "only inside". A job that needs an adult the whole time shows no steps before somebody says "Yes, and stays". After Conrad the Diamond film comes first; only a garden or sand morning goes before it, and not in the last three days.
 
 Chosen here, not from a paper: which job counts as ten minutes, two hours or a day, and the order inside. "Late" means a print that would end after 10 pm: the safety sheet wants somebody awake. The page warns when it is more than two days old. The answer of the drill test changes which jobs and prints are shown.
+
+## Does a stranger start the right job? (24 December 2026)
+
+Fresh helpers (language programs, no people) played the student with only this page on a simulated phone. The days and the right answers were written down before anybody walked. Time = all words on the screen at 4 words a second, plus 1.5 s for each tap. Five days: 26 December with 20 minutes, 28 December 5:45 with a friend but no adult, 31 December tired, 2 January rain, 9 January after Conrad.
+
+| | Before | After repair 1, same days | After repair 1, five new days | After repair 2, same days |
+|---|---|---|---|---|
+| Right job | 4 of 5 | 5 of 5 | 5 of 5 | 5 of 5 |
+| **Decided within 30 s** | **0 of 5** | **0 of 5** | **0 of 5** | **0 of 5** |
+| Decided after, middle value | 148 s | 69 s | 138 s | 161 s |
+| Right job on the screen after the first tap or before it | 3 of 5 | 4 of 5 | 3 of 5 | 4 of 5 |
+
+**The 30 seconds are not reached.** After the first tap the job and its whole first screen are read in about 40 to 50 s; many then look at other jobs before they decide. The 161 s hold two students who did or read other small jobs first. What did get better: 14 of 15 could say what to take, when to stop and where the result goes, for the job they chose (the one with a print found nothing to write down). Before, one of five could.
+
+Five students for each number is little, and a person reads differently. **No student has tried it.** Changes after the last walk (red button always in view, new names of the time buttons, the dart's three photos) were not walked again.

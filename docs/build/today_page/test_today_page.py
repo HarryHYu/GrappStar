@@ -20,7 +20,7 @@ def test_the_page_was_made_from_this_template():
     t = open(H + "/template.html", encoding="utf-8").read().split("/*DATA*/"); assert PAGE.startswith(t[0]) and PAGE.endswith(t[1])
 def test_small_offline_no_names():
     assert len(PAGE.encode()) < 4e5 and D["base"] == "../../../"
-    DATA = re.sub(r"data:image/webp;base64,[\w+/=]+", "", PAGE).lower(); assert "@" not in DATA.split("</style>")[1]
+    DATA = re.sub(r"data:image/webp;base64,[\w+/=]+", "", PAGE).lower(); assert not re.search(r"\w@\w", DATA)
     for w in ("http:", "https:", "github", "claude.ai", "\u2013", "\u2014"): assert w not in DATA, w
 def test_dates():
     A = [datetime.datetime.fromisoformat(d["at"]) for d in D["dates"]]; assert A == sorted(A) and all(a.utcoffset() == datetime.timedelta(hours=11) for a in A)

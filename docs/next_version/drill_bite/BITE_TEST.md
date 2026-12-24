@@ -37,7 +37,7 @@ The small numbers 10, 20, 40 are the turns. "Ordinary ground" = not dug, no thic
 - **Yes only at 300 g:** a gamble. **Only at 1 kg:** the push is missing, we need another tip or more push.
 - **No even at 1 kg:** this tip does not work in this soil.
 
-**Careful:** the point is sharp, keep the other hand out of its way. Never push harder than 1 kg. Not where cables or pipes lie. Stone hit? Do that try again. *Expected numbers: range of both teams, calculated or judged, not measured.*
+**Careful:** the point is sharp, keep the other hand out of its way. Never push harder than 1 kg. Not where cables or pipes lie. Stone hit? Do that try again. *Expected: range of both teams, calculated or judged. Exact numbers, to sign before you start: `expect/EXPECT.pdf`.*
 
 <div class="pb"></div>
 

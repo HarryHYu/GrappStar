@@ -22,17 +22,17 @@ def tab(so, kind, sec, c, k):
         if not sec: F[i] += ((q * dE)[:, None] * Rl(np.outer(np.maximum(D9["o"][m], 1), X), c, k)).sum(0)
     return F
 def one(a):
-    F, (Fc, Fe, G, T, H), mu, (tend, rope) = a; f = lambda A, x: float(np.interp(x, LG, A)); L = 0.; t = T_TOUCH; p = 0.; low = 0; slid = False; tr = [(0., 0.)]; why = "time is up"; E = 0.; hold = None
+    F, (Fc, Fe, G, T, H), mu, (tend, rope) = a; f = lambda A, x: float(np.interp(x, LG, A)); L = 0.; t = T_TOUCH; p = 0.; low = 0; slid = False; tr = [(0., 0., IFREE)]; why = "time is up"; E = 0.; hold = None
     while t < T_DOWN + tend:
-        if rope and t >= 4.: p = 2. if f(TILT, 0) - f(TILT, L) >= 5. else 1.
+        if rope and t >= 4.: p = 2. if p == 2. or (f(TILT, 0) - f(TILT, L) >= 5. and len(tr) > 20 and f(TILT, tr[-20][1]) - f(TILT, L) < 1.) else 1.      # 1 N; 2 N when the tail has sunk 5 degrees and then stood still for 5 s
         slid = slid or p > (mu * W + 2 * f(H, L)) / (math.cos(R(8)) + mu * math.sin(R(8))); pe = 0. if slid else p
         have = f(POSE[pe][0], L) + f(G, L); i = min(int(L), len(LG) - 2); w = L - i; row = F[i] * (1 - w) + F[i + 1] * w; tq = f(T, L); n = N0 * max(0, 1 - tq / TS); ok = np.nonzero(row <= have)[0]
         v = 0. if not len(ok) else math.pi * n / X[ok[0]]; push = row[ok[0]] if len(ok) else have; tt = tq + max(0, push) * PITCH / 2 / math.pi
-        E += (IFREE + (ISTALL - IFREE) * min(1, tt / TS)) * VOLT / 8 / 1e3 * VOLT * DT / 3600
+        I = (IFREE + (ISTALL - IFREE) * min(1, tt / TS)) * VOLT / 8; E += I / 1e3 * VOLT * DT / 3600
         if tt > GUARD * TS: why = "turning force"; break
-        L = min(LEND, L + v * DT * 1e3 / 1e3 * 1); t += DT; tr.append((t, L)); low = low + DT if f(TILT, L) < 5 else 0
+        L = min(LEND, L + v * DT * 1e3 / 1e3 * 1); t += DT; tr.append((t, L, I)); low = low + DT if f(TILT, L) < 5 else 0
         if (low >= .5 and t >= T_DOWN + 5) or L >= LEND: why = "in"; break
-    return tr, why, slid
+    return tr, why, slid, E
 CASE = {"25 s, slack": (25., False), "90 s, slack": (90., False), "90 s, rope": (90., True)}
 def job(a):
     g, who, fix = a; rng = np.random.default_rng(11); out = {k: [] for k in CASE}; sec = who == "second"
@@ -58,3 +58,12 @@ if __name__ == "__main__":
                 O = res[g, w, None][n]; e = np.array([o[0][-1][1] for o in O]); q = np.percentile(e, (10, 50, 90)); b = [float(np.median([o[0][-1][1] for o in res[g, w, f][n]])) for f in (0, 1)]; d = dict(q=q.tolist(), ends=b, past20=float((e >= 20).mean()), full=float((e >= 55).mean()), guard=float(np.mean([o[1] == "turning force" for o in O])), slid=float(np.mean([o[2] for o in O]))); J[f"{g}|{w}|{n}"] = d
                 print(f"  {w:7s}{n:12s} {q[1]:3.0f} ({q[0]:.0f} to {q[2]:.0f}) | {100*d['past20']:3.0f} % | {100*d['full']:3.0f} % | {100*d['guard']:3.0f} % | {100*d['slid']:3.0f} %   [{b[0]:.0f} / {b[1]:.0f}]")
     json.dump(J, open(os.path.join(HERE, "turned.json"), "w"))
+    # the same runs second by second, for the picture of ../timeline (fig.py)
+    old = json.load(open(os.path.join(HERE, "../timeline/life.json"))); tg = np.arange(0, 95, .5); M = dict(t=tg.tolist(), hold=old["hold"], data={})
+    for g in ("dug bed", "settled loam", "damp sand"):
+        Ls, v = old["hold"][g]; mid = [x[1] for x in v]
+        for w in ("first", "second"):
+            for n in CASE:
+                O = res[g, w, None][n]; col = lambda k, **a: np.array([np.interp(tg, [x[0] for x in o[0]], [x[k] for x in o[0]], **a) for o in O]); D = col(1); on = np.array([o[0][-1][0] for o in O]); I = np.nanpercentile(np.where(tg[None] <= on[:, None], col(2), np.nan), (10, 50, 90), axis=0); q = np.percentile(D, (10, 50, 90), axis=0); e = D[:, -1]
+                M["data"][f"{g}|{w}|{n}"] = dict(q=q.round(1).tolist(), I=np.nan_to_num(I).round().tolist(), on=float(np.median(on)), E=[1000 * float(np.median([o[3] for o in O])), 1000 * float(max(o[3] for o in O))], past20=float((e >= 20).mean()), full=float((e >= 55).mean()), slid=float(np.mean([o[2] for o in O])), guard=float(np.mean([o[1] == "turning force" for o in O])), hold=[float(np.mean(np.interp(e, Ls, mid, left=0) >= F)) for F in (10, 20, 38)])
+    json.dump(M, open(os.path.join(HERE, "../timeline/measured.json"), "w"))

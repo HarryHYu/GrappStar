@@ -40,7 +40,7 @@
   <div class="in">
     <div id="bite" hidden>
       <div>
-        <label class="c" for="k-rope"><span>Rope pulls while it drills <output class="v" for="k-rope"></output></span><input id="k-rope" type="range" min="0" max="3" step="0.5" value="2"></label>
+        <label class="c" for="k-rope"><span>Rope pulls while it drills <output class="v" for="k-rope"></output></span><input id="k-rope" type="range" min="0" max="3" step="0.5" value="1"></label>
         <div class="push"></div>
       </div>
       <div class="fate"></div>
@@ -67,13 +67,13 @@
       <p><b>The pull</b> is what the rope must carry to move the rover slowly:</p>
       <p class="formula">pull = mass x 9.81 x (sin slope + 0.2 x cos slope)</p>
       <p>minus whatever the wheels still manage. The 0.2 is a guess for wheels that roll freely through soft ground. Wheels held still by their gears need four to five times as much drag in dry sand.</p>
-      <p><b>The first 2 cm</b> decide whether there is any hold at all. No motor pushes the drills in. The dart's own weight gives each one 0.2 N, a soft pull on the rope up to about 1.8. The slider ends at 3 N, because then the nose starts to lift. Two sums made separately say what the ground needs. They agree on the push a drill has, but not on how much the turning helps. The first counts both drills all the way in, the second one drill past 2 cm, so the tens are not quite the same thing. They are middle values, and the second sum's own range is wide: for settled garden soil at 3 N, anything from 5 to 85 in 100.</p>
+      <p><b>The first 2 cm</b> decide whether there is any hold at all. No motor pushes the drills in. The dart's own weight gives each one 0.2 N, a soft pull on the rope up to about 1.8. The slider ends at 3 N, because then the nose starts to lift. Two sums made separately say what the ground needs. Since 24 December both use what other people measured about turning tips, and both count the same thing: a drill past 2 cm after 90 seconds. They still disagree about the soil itself. Past 2 cm is only the start: in settled garden soil the drills hardly ever get all the way in. Pull harder than about 1 N and the dart often slides away before it has bitten.</p>
       <p>We say "probably gets in" if both sums give at least 5 of 10, and "probably stays out" if both give 2 or less. Everything else is an open question. A twenty minute test by hand decides it.</p>
       <p><b>The hold</b> is a range for each kind of ground, from a sum with a wedge of soil in front of two leaning drills. It ran with 200 random soils of each kind. <b>It counts only if the drills get into the ground,</b> so it stays hidden until you press "If it gets in: pull". This is the weakest part of the whole model. Only a luggage scale in the garden can settle it.</p>
       <p><b>The tipping</b> was found only on 23 December. The rope leaves the launcher 55 cm above the ground, so it also pulls the rover on to its nose. For a rover of 5 kg with the launcher on top that happens at about 27 N, for 10 kg at about 40. The sum here takes wheels 30 cm apart, front to back. A longer rover stands better, and two wooden sticks 20 cm ahead of the front wheels more than double the limit.</p>
       <p>The launcher weighs {{=launcher_weight}} empty and {{=launcher_ready}} with battery and dart, so the slider starts at 7.</p>
       <p><b>The program sets a limit too.</b> With the dart 2 m away it pulls with 40 N on three springs, 27 on two and 14 on one, because a steep rope would push the sled off its stop. On request it aims at 50 N at most. A short, stiff rope can overshoot by 10 to 18 N. Turning the wheels slowly helps. How much, we will measure.</p>
-      <p class="small dim">The throw is a copy of the project's Python model, line by line. 24 throws, six pull limits and twelve tipping cases were compared with the project's own sums, and they agree. The numbers for the first 2 cm are read out of both soil reports and compared too.</p>
+      <p class="small dim">The throw is a copy of the project's Python model, line by line. 24 throws, six pull limits and twelve tipping cases were compared with the project's own sums, and they agree. The numbers for the first 2 cm are read out of both sums and compared too.</p>
     </div>
   </div>
 </section>

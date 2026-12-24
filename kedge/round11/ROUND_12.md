@@ -46,7 +46,7 @@
 - Never 3 N on the rope at 2 cm: 2.2 N already tips the dart back.
 - With the rope slack or at 1 N the leg's six-sided piece is about 5 times strong enough, its ring 3.4 times, also with bad layers.
 
-**First 15 minutes with a kitchen scale and the plastic dart,** no soil, no motor (the garden team's sheet TABLE_CHECK, today still on its branch `helper/anchor-tests`): arms down, both points on the scale, about 95 g. With the leg out about 180 g. If the second number is not clearly higher, forget the leg.
+**First 15 minutes with a kitchen scale and the plastic dart,** no soil, no motor (the garden team's sheet TABLE_CHECK, today still on its branch `helper/anchor-tests`): a bag of 130 g on its back stands in for motors and battery, arms tied down, both points on the scale: about 95 g. With the leg out about 180 g. At least 1.5 times as much: go on. Under 1.2 times: forget the leg.
 
 ## Order
 

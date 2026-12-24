@@ -80,6 +80,20 @@ Before step 2 or 3 the old darts belong in one zip in a safe place. "Made again 
 | 39 | 37.3 | `kedge/dist_v34/KEDGE_v34_build_pack.zip` | `kedge/make_dist.sh` |
 | 40 | 36.6 | `kedge/dist_v32/KEDGE_v32_build_pack.zip` | `kedge/make_dist.sh` |
 
+## The ten biggest: who makes them, who reads them
+
+Searched on 24 December 2026 in all programs, papers and pages (grep). They are only four different drawings and one zip. Copies in `dist_v..`, `out..` and `pack_v..` are the same byte for byte, checked by their checksums. The drill of v34 also lies a third time in `pack_v34`, places 8 and 11.
+
+| Files | Written by | Read today by |
+|---|---|---|
+| 2 and 4: the two drills of v37 in `out37` | `kedge/kedge_v37.py`, started by `run_all37.sh` | `stepcheck37.py`, which tests all drawings of `out37`, and `make_dist37.sh`, which copies them. Both run only when v37 is made again. No paper, page or test names them |
+| 1 and 3: the same two in `dist_v37` | `make_dist37.sh` copies them out of `out37` | only `make_dist37.sh` itself, for its two zips |
+| 5: `KEDGE_v37_build_pack.zip` | `make_dist37.sh` | nobody. No paper, page or program names the file |
+| 7 and 10: the two drills of v34 in `out34` | `kedge/kedge_v34.py`, started by `run_all.sh` | only `pack.py`, which copies them to `pack_v34`. Other files of `out34` are still read: `base/cad/parts/launch_dartmesh.py` takes its shapes, `docs/report/make_report.py` a picture |
+| 6 and 9: the same two in `dist_v34` | `make_dist.sh` copies them out of `pack_v34` | only `make_dist.sh` itself, for its zips |
+
+So taking out whole old folders would break at least two programs. Taking out only these ten files breaks nothing that runs today; whoever makes v34 or v37 again starts with the first program and gets them anew.
+
 ## The 40 files that take the most room in the history
 
 "Room" is what one version of the file takes there. The same name comes more than once: these are different versions. Git may pack them a little differently next time.

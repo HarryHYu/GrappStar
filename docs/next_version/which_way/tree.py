@@ -26,6 +26,7 @@ def world(n=N, seed=7, kg=3., wheels='guess', drag=(.12, .97), own=(.09, .35), *
     if wheels == 'measured':   # WHEELS_MEASURED.md: whole drag of a dug-in rover between shallow rolling and blocked, minus what turning wheels push by themselves
         u = np.random.default_rng(seed+900); o = u.uniform(*own, n); lo = np.maximum(drag[0], o); w['free'] = lo+(drag[1]-lo)*u.random(n); w['driven'] = np.maximum(w['free']-o, 1e-3)   # a stuck rover drags with more than its wheels push, otherwise it is not stuck
     if wheels == 'blocked': u = np.random.default_rng(seed+900); w['free'] = w['driven'] = u.uniform(.71, .97, n)
+    if wheels == 'careful': u = np.random.default_rng(seed+900); w['driven'] = .6*np.exp(.2*u.standard_normal(n)); w['free'] = np.maximum(w['driven'], .97*u.random(n)**.5)   # 24 Dec 2026: 0.57 (a car jerked out, driver drove) and 0.6 (army rule for tracks), docs/report/PULL_TO_WEIGHT.md. Spread 0.2: G. A second look, not the main sum
     if wheels == 'dragged along': u = np.random.default_rng(seed+900); w['free'] = u.uniform(*drag, n); w['driven'] = u.uniform(.27, .37, n)
     k = r.random(n) < v['kind']; w['kind'] = k; w['screw'] = np.where(k, v['screw_kind'], v['screw_harsh'])*np.exp(v['screw_sd']*r.standard_normal(n))
     sk = r.random(n) < v['skate']; w['skate'] = sk; w['scoop'] = np.where(sk, 3., v['scoop']*np.exp(v['scoop_sd']*r.standard_normal(n))); need = lambda top: w['driven']*G*(kg+top)
@@ -71,6 +72,7 @@ if __name__ == '__main__':
     for nm, ch in V:
         x, c = run(world(60000, 8, **ch)); f = [100*np.mean(x == 'BUILD: screw set first'), 100*np.mean(x == 'BUILD: thrown scoop'), 100*np.mean(x == 'scoop holds, may not be thrown: lay it out first')]; f.append(100-sum(f)); S.append((nm, f)); print(f'  {nm:38s} '+' / '.join(f'{y:3.0f}' for y in f)+f' | {c[:, 0].mean():.1f}')
     x, c = run(w, dict(GATE, cart=.7)); print('  wheel gate 0.7 (2 kg rover)', {k: round(100*np.mean(x == k)) for k in sorted(set(x))}); json.dump(dict(ends=out, info={k: [I[k]/H0, COST[k][0]] for k in I}, sens=S, bits=H0, hours=C[:, 0].mean()), open(H+'/tree.json', 'w'), indent=0)
+    W = world(wheels='careful'); x, c = run(W); no = np.array([y.startswith('none') for y in x]); print('  CAREFUL, driven wheels need about 0.6 of the weight: strong enough: screw %.0f %%, scoop %.0f %%; no machine %.0f %%' % (100*W['T_screw'].mean(), 100*W['T_scoop'].mean(), 100*no.mean()))
     print('\nBIGGER ROVER: the same two machines. Doors for the wheel share from the same hold: 25 N / 1.5 / weight')
     for kg in (2., 3., 5., 10., 20.):
         W = world(100000, 9, kg=kg); g = dict(GATE, cart=25/1.5/G/(kg+.45)); x, c = run(W, g); y = [100*np.mean(x == k) for k in ('BUILD: screw set first', 'BUILD: thrown scoop', 'scoop holds, may not be thrown: lay it out first')]; print(f"  {kg:4.0f} kg: door at {g['cart']:.2f} | strong enough: screw {100*W['T_screw'].mean():.0f} %, scoop {100*W['T_scoop'].mean():.0f} % | ends screw / thrown / laid / none "+' / '.join(f'{k:.0f}' for k in y+[100-sum(y)])+f" | pull needed, middle {np.median(W['driven'])*G*(kg+.45):.0f} N, winch 21")

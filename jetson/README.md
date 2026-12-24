@@ -574,7 +574,7 @@ What is on the page (layout may differ a little from this list):
 - **On a slope the rover then hangs on the line.** Stopping does not let go: the motor is off and the gearbox holds (firmware/base/PROTOCOL.md; not tried on a real slope).
   Calculated, without friction: a 5 kg rover on 20 degrees pulls with 17 N, a 15 kg rover with 50 N. The line holds only as well as the dart does, so nobody stands below the
   rover or beside the tight line. Block the wheels first, then go to the page. Release and Retrieve let the line go loose: never before the wheels are blocked.
-- **STOP on a bad line**: [STOP_TABLE.md](STOP_TABLE.md) shows what still moved, and for how long, with late, doubled and lost messages.
+- **STOP on a bad line**: `jetson/STOP_TABLE.md` shows what still moved, and for how long, with late, doubled and lost messages.
 - A film you started with **Record** ends by itself when less than 0.5 GB is free on the disk.
 
 Security note: the page needs no setup. The server puts a fresh session token into the page each time it

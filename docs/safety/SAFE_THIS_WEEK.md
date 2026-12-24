@@ -7,7 +7,7 @@ For garden, printer and kitchen table, until 15 January. No springs, no shooting
 |---|---|---|
 | **1** | **Never alone.** Somebody is near and knows what you do. Phone with you. | Small accidents get big when nobody comes. |
 | **2** | **The printer runs only while somebody is at home and awake.** Big plates start at 7 in the morning. Smoke alarm in the room. | A fire at night is noticed too late. |
-| **3** | **Before rod, nail or stick go into the ground:** an adult has the plans (byda.com.au) and shows the spot, 1 m from every likely line. The drill test (5 cm): an adult shows the spot, or use a bucket of soil. | Cables and pipes in a garden can lie shallow, and the plans may not show them. |
+| **3** | **Before rod, nail or stick go into the ground:** an adult opens byda.com.au and shows the spot, 1 m from every likely line. The drill test (5 cm): an adult shows the spot, or use a bucket of soil. | Cables and pipes in a garden can lie shallow. |
 | **4** | **Glasses on** when you pull, hammer, cut, clip wire, solder. | A splinter is faster than your eyelid. |
 | **5** | **Pulling: nobody in line with the cord.** Scale beside your hip, one foot back, nothing behind you. Never the cord round a hand. Never across a path. | What lets go flies along the cord, and you fall backwards. |
 | **6** | **Stop at the kilos on the sheet.** Over 5 kg: an adult is there, towel over the cord. Your 1 mm line, never nylon. | Plastic snaps without a warning, and nylon throws it much harder. |

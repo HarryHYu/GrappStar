@@ -29,9 +29,9 @@ def mine(fn):
         for p in F.clean(text, way == "up")[0] if text and text.strip() else (): 
             if p["piece"] in SIZE: o.setdefault((way, p["piece"], p["soil"]), []).append(p["kg"])
     return {k: (st.median(v), len(v)) for k, v in o.items()}, fake
-def draw(own, fake, fn, rows=2):
-    """rows=1: only the level pulls, for the student page"""
-    O, G = others(), guesses(); f, A = plt.subplots(rows, 2, figsize=(12.4, 10.2 if rows == 2 else 5.5), squeeze=False); used = {}
+def draw(own, fake, fn, rows=2, report=False):
+    """rows=1: only the level pulls, for the student page; report: smaller sheet with bigger letters, no title, for the long report"""
+    O, G = others(), guesses(); f, A = plt.subplots(rows, 2, figsize=(9.4, 4.7) if report else (12.4, 10.2 if rows == 2 else 5.5), squeeze=False); used = {}
     for a, (way, title, soils) in zip(A.ravel(), PANEL):
         for r in O:
             if r["direction"] == way and r["soil_class"] in soils: m, n = MARK[r["who"]]; used[r["who"]] = 1; a.scatter([r["x"]], [r["y"]], marker=m, s=46 if m != "*" else 90, facecolor=GREY if m == "x" else "none" if r["at_least"] else GREY, edgecolor=GREY if r["at_least"] else "white" if m != "x" else None, linewidth=1.3 if r["at_least"] or m == "x" else .6, zorder=3)
@@ -41,15 +41,15 @@ def draw(own, fake, fn, rows=2):
             x = SIZE[p][1] / SIZE[p][0]; q = {"damp sand": .965, "settled soil": 1.04}.get(s, 1.); y0, y1, yb = (max(scaled(v, p, s), .05) for v in (lo, hi, b)); a.add_patch(Rectangle((x * q / 1.03, y0), x * q * .06, y1 - y0, fc=BOX, ec=BLUE, lw=1, hatch="///" if s == "damp sand" else None, zorder=2)); a.scatter([x * q], [yb], s=60, facecolor="white", edgecolor=BLUE, linewidth=1.8, zorder=5)
             if s != "damp sand":                                                                                                 # the name stands below, each at its own height, with a thin line up to its box
                 foot = min(scaled(l, p2, s2) for w2, p2, s2, _, l, _ in G if w2 == way and p2 == p and (s2 == "dry sand") == (s == "dry sand") and s2 not in ("dug bed", "firm lawn")); yt = foot * {"wide screw": .72, "thick stick": .75, "middle stick": .45, "thin stick": {"dry sand": .12, "settled soil": .215}.get(s, .2)}[p]
-                a.plot([x, x], [yt * 1.12, foot * .96], color=SOFT, lw=.8, zorder=1); a.text(x, yt, p, ha="center", va="top", fontsize=9.5, color=INK, zorder=6, bbox=dict(fc="white", ec="none", pad=1))
+                a.plot([x, x], [yt * 1.12, foot * .96], color=SOFT, lw=.8, zorder=1); a.text(x, yt, p, ha="center", va="top", fontsize=9.5, color=INK, zorder=6, bbox=dict(fc="white", ec="none", pad=.5 if report else 1))
         for (w, p, s), (kg, n) in own.items():
             if w == way and (s == "dry sand") == (soils[0] == "dry sand"): a.scatter([SIZE[p][1] / SIZE[p][0]], [scaled(kg, p, s)], s=120, facecolor=BLUE, edgecolor="white", linewidth=1.5, zorder=7)
-        a.set_xscale("log"); a.set_yscale("log"); a.set_xlim(.35, 45); a.set_ylim(.1, 250); a.set_xticks([.5, 1, 2, 5, 10, 20], ["0.5", "1", "2", "5", "10", "20"]); a.set_yticks([.1, 1, 10, 100], ["0.1", "1", "10", "100"]); a.minorticks_off(); a.grid(color="#e6e4de", lw=.8, zorder=0); a.set_axisbelow(True); a.spines[["top", "right"]].set_visible(False); a.tick_params(colors=SOFT)
+        a.set_xscale("log"); a.set_yscale("log"); a.set_xlim(.35, 45); a.set_ylim(.055 if report else .1, 250); a.set_xticks([.5, 1, 2, 5, 10, 20], ["0.5", "1", "2", "5", "10", "20"]); a.set_yticks([.1, 1, 10, 100], ["0.1", "1", "10", "100"]); a.minorticks_off(); a.grid(color="#e6e4de", lw=.8, zorder=0); a.set_axisbelow(True); a.spines[["top", "right"]].set_visible(False); a.tick_params(colors=SOFT)
         a.set_title(f"Pulled {'level' if way == 'level' else 'straight up'}, {title}", loc="left", fontsize=12, fontweight="bold", color=INK)
     for a in A[-1]: a.set_xlabel("how slim: depth divided by width", color=SOFT)
     for a in A[:, 0]: a.set_ylabel("strength on the common scale", color=SOFT)
-    h = [Line2D([], [], color=GREY, marker=MARK[k][0], lw=0, ms=7, mfc="none" if "held" in MARK[k][1] and k[0] == "S" and k != "Swick" else GREY, label=MARK[k][1]) for k in MARK if k in used] + [plt.Rectangle((0, 0), 1, 1, fc=BOX, ec=BLUE, label="our guess, dry sand or settled soil" if rows == 1 else "our guess, dry sand, settled soil, bucket"), plt.Rectangle((0, 0), 1, 1, fc=BOX, ec=BLUE, hatch="///", label="our guess, damp sand"), Line2D([], [], color=BLUE, marker="o", mfc="white", lw=0, ms=8, mew=1.8, label="best guess: your middle pull goes near here"), Line2D([], [], color=BLUE, marker="o", lw=0, ms=10, label="your middle pull" if own else "your middle pull (none yet)")]
-    f.legend(handles=h, loc="lower center", ncol=4, frameon=False, fontsize=10); f.suptitle("Grey: pulls that others measured. Blue: our guesses, nothing of ours is measured yet" if not own else "Grey: pulls that others measured. Blue boxes: our guesses. Blue dots: your middle pulls", x=.065, y=.985, ha="left", fontsize=14, fontweight="bold"); f.tight_layout(rect=(0, .1 if rows == 2 else .18, 1, 1), h_pad=2)
+    h = [Line2D([], [], color=GREY, marker=MARK[k][0], lw=0, ms=7, mfc="none" if "held" in MARK[k][1] and k[0] == "S" and k != "Swick" else GREY, label=MARK[k][1]) for k in MARK if k in used] + [plt.Rectangle((0, 0), 1, 1, fc=BOX, ec=BLUE, label="our guess, dry sand or settled soil" if rows == 1 else "our guess, dry sand, settled soil, bucket"), plt.Rectangle((0, 0), 1, 1, fc=BOX, ec=BLUE, hatch="///", label="our guess, damp sand"), Line2D([], [], color=BLUE, marker="o", mfc="white", lw=0, ms=8, mew=1.8, label="our best guess" if report else "best guess: your middle pull goes near here"), Line2D([], [], color=BLUE, marker="o", lw=0, ms=10, label="our middle pull, measured" if report else "your middle pull" if own else "your middle pull (none yet)")][:None if own or not report else -1]
+    f.legend(handles=h, loc="lower center", ncol=3 if report else 4, frameon=False, fontsize=10); report or f.suptitle("Grey: pulls that others measured. Blue: our guesses, nothing of ours is measured yet" if not own else "Grey: pulls that others measured. Blue boxes: our guesses. Blue dots: your middle pulls", x=.065, y=.985, ha="left", fontsize=14, fontweight="bold"); f.tight_layout(rect=(0, .1 if rows == 2 else .22 if report else .18, 1, 1), h_pad=2)
     if fake: f.text(.5, .5, "INVENTED NUMBERS", fontsize=60, color="#c1121f", alpha=.25, ha="center", va="center", rotation=25)
     f.savefig(fn, dpi=150); plt.close(f)
 def bands():

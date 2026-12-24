@@ -498,6 +498,14 @@ def test_spoiled_tries_are_counted_the_other_way_too(tmp_path):
     assert "No answer changes" in A.report(*A.analyse(str(tmp_path)), [])[0]
 
 
+def test_a_spoiled_pull_without_a_number_that_needs_none(tmp_path):
+    """the drill never went in: no kilos, and that is a whole result. It has to count when the spoiled ones are counted too"""
+    r = [dict(anchor="dart", leg="on", soil_no="1", soil_kind="bed_dug", rope_height_cm="40", rope_dist_cm="400", limit_kg="4", nr=str(i), stopped_by="not_in", left_out="yes" if i > 2 else "no", why_left_out="x") for i in range(1, 6)]
+    small(tmp_path, "T2", r)
+    rows = A.read_all(str(tmp_path))[0]["T2"]
+    assert len(rows) == 5 and not any(q.get("incomplete") for q in rows)
+
+
 def test_a_drill_that_stopped_past_2_cm_is_no_yes():
     assert [A.bite_of(q) for q in (dict(mm10=25.0, going="yes"), dict(mm10=25.0, going="no"), dict(mm10=20.0, mm20=20.0, mm40=20.0, going="yes"), dict(mm10=3.0), dict(mm10=3.0, mm20=4.0, mm40=9.0))] == ["yes", "between", "between", "between", "no"]
 
@@ -542,6 +550,18 @@ def test_twenty_drops(tmp_path, a, b, want):
     assert small(tmp_path, "S6", [dict(ground="sand", nr=str(i + 1), guess="6", nose="yes" if i < a or 10 <= i < 10 + b else "no") for i in range(20)])["verdict"] == want
 
 
+@pytest.mark.parametrize("pairs, want", [([(1, 8)] * 2, "few"), ([(1, 8)] * 3, "sign"), ([(1, 8)] * 5, "helps"), ([(8, 1)] * 3 + [(1, 8)] * 2, "wrong"), ([(1, 8)] * 4 + [(5, 5)], "open"), ([(9, 11)] * 5, "easy"), ([(1, 8)] * 5 + [(9, 1)] * 5, "helps")])
+def test_ribs(tmp_path, pairs, want):
+    rows = [dict(wheels=k, round=str(i + 1), nr=str(i + 1), guess="3", way_cm=str(x)) for i, p in enumerate(pairs) for k, x in zip(("smooth", "ribs"), p)]
+    assert small(tmp_path, "S8", rows)["verdict"] == want
+
+
+@pytest.mark.parametrize("k, want", [(dict(air30=8), "strong"), (dict(air30=7), "few"), (dict(air30=7, hand=8), "lies"), (dict(air30=7, hand=7), "few"), (dict(air30=7, hand=7, coins=8), "weak"), (dict(air30=7, hand=7, coins=7), "no"), (dict(hand=10), "few"), (dict(air100=10), "few")])
+def test_does_the_small_scoop_bite(tmp_path, k, want):
+    rows = [dict(material="salt", start=s, nr=str(i + 1), guess="5", bite="yes" if i < n else "slid") for s, n in k.items() for i in range(10)]
+    assert small(tmp_path, "S9", rows)[0]["next"] == want
+
+
 def test_a_spoiled_pull_takes_its_whole_round_with_it(tmp_path):
     rows = [dict(material="salt", wheels=k, round=str(i), nr=str(i), guess="9", cup_g="200" if k == "blocked" else "100") for i in range(1, 9) for k in ("turning", "blocked")]
     rows[0].update(left_out="yes", why_left_out="x", spoiled_when="after")
@@ -556,12 +576,12 @@ def test_the_winch_rescue(tmp_path, tied, free, want):
 
 
 def test_the_text_comes_back_from_a_chat(tmp_path):
-    kit = dict(kit="grappstar_testkit", rows=dict(S1=[dict(r, row_id=str(i), note='a "{" in it') for i, r in enumerate(cups("scoop", (150, 160, 170)))], S9=[dict(nr="1")]))
+    kit = dict(kit="grappstar_testkit", rows=dict(S1=[dict(r, row_id=str(i), note='a "{" in it') for i, r in enumerate(cups("scoop", (150, 160, 170)))], S99=[dict(nr="1")]))
     kit["check"] = A.check_code(kit["rows"])
     put(tmp_path, "chat.txt", "Hello {you}, my numbers:\n```json\n" + json.dumps(kit, indent=1) + "\n```\nIs that good?")
     put(tmp_path, "words.txt", "no numbers here")
     R, rows, notes, _ = A.analyse(str(tmp_path))
-    assert R["S1"][0]["shapes"][0]["verdict"] == "digs" and not any("check code" in n for n in notes) and any("S9" in n and "NOT READ" in n for n in notes)
+    assert R["S1"][0]["shapes"][0]["verdict"] == "digs" and not any("check code" in n for n in notes) and any("S99" in n and "NOT READ" in n for n in notes)
 
 
 def test_small_predictions_are_those_of_the_sheets():
@@ -583,13 +603,17 @@ def test_small_predictions_are_those_of_the_sheets():
     assert all(f"{k[:3]} kg {v} cm" in h.replace("goes ", "").replace(" deep", "") for k, v in A.SMALL["hour_depth_cm"].items() if v) and "2 of 3** at 0.9 kg hold **2.5 kg**" in h and "8 of 10 hold it: go on" in h and "Stop at 3 kg" in h and "200 g is the limit" in h
     s = open(os.path.join(d, "set_before", "TEST_SHEET.md"), encoding="utf-8").read()
     assert "0.6 kg for a 2 kg rover, 0.9 kg for 3 kg, 1.5 kg for 5 kg" in s and "For 2 kg it is 1.8 kg. A 5 kg rover would need 4 kg" in s and "2.5 kg: passed" in s and "0.4 (0 to 1.5) / 0.9 (0.2 to 3+)" in s and "1.0 (0.2 to 5) / 2.4 (0.6 to 3+)" in s
+    r = open(os.path.join(d, "wheels_first", "rib_ring", "RIB_RING.md"), encoding="utf-8").read()
+    assert "smooth 0 to 4 cm, ribs 6 to 10" in r and "3 of 3: a good sign, no proof" in r and "Both come 8 cm or more: too easy" in r and "We expect ribs farther in 5 of 5" in r
+    w = open(os.path.join(d, "which_way", "DOES_IT_DIG_IN.md"), encoding="utf-8").read().replace("*", "")
+    assert "6 of 10 from 30 cm (2 to 9)" in w and "A: 8 or more: print the big one" in w
     q = open(os.path.join(d, "one_scoop", "make_sheet.py"), encoding="utf-8").read()
     assert "7 of 10" in q and "8 or more: passed. 5 or fewer: dead.</b> 6 or 7: ten more drops, and 15 of all 20 must be a yes. Fewer: dead." in q
 
 
 def test_committed_made_up_files_are_marked_and_fresh(made):
     names = sorted(os.listdir(os.path.join(HERE, "made_up")))
-    assert len(names) == 17 and all(n.startswith("MADE_UP_") for n in names)
+    assert len(names) == 19 and all(n.startswith("MADE_UP_") for n in names)
     for n in names:
         assert read("tests", "made_up", n) == open(os.path.join(made[0], n), encoding="utf-8").read()
         assert all("MADE UP" in l for l in read("tests", "made_up", n).splitlines()[1:])

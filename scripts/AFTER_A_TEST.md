@@ -15,6 +15,8 @@ FILE is what the phone page saved ("Send all results" or "Save the table"), with
 | Garden pulls: is my number normal? | At its end it names two more commands. They draw your middle pulls beside pulls that others measured. It does not run them, because `--undo` could not take them back |
 | The PDF of the report too | `--pdf` |
 
+**The numbers come as a photo of a filled page?** First [WHEN_A_PHOTO_COMES.md](../docs/build/WHEN_A_PHOTO_COMES.md): how to read it, what to ask back, and `--empty drill`, the empty table for each paper page.
+
 **Afterwards open** the page FACTS.html. The command says where it lies. On it: the plan now, the sentences, the lines for the logbook, and three questions for you.
 
 ## What it must never write

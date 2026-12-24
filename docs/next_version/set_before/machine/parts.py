@@ -98,7 +98,7 @@ def finger():
     z = C0+O_FL; b = add(box(-16.2, -10.6, -5, 5, z-.1+0, z+6.9), box(-16.2, -14.2, -5, 5, z-5, z+1), box(-16.2, -11.7, -5, 5, z-5.4, z-.4)); return cut(b, hole(FREE, (-20, 0, z+3.4), (-9, 0, z+3.4)))
 def key():
     """for the hand: the same T slot as in the spindle, with a wide handle"""
-    z = C0; b = add(cyl(RR+1.4, z, z+14), trimesh.convex.convex_hull(np.vstack([cyl(6, z, z+9, x).vertices for x in (-38, 38)]))); return cut(b, box(-TW-.3, TW+.3, -30, F+.3, z+3.5, z+9.1), box(-F-.25, F+.25, -30, F+.3, z-1, z+4))
+    z = C0; b = add(cyl(RR+1.4, z, z+14), trimesh.convex.convex_hull(np.vstack([cyl(6, z, z+9, x).vertices for x in (-38, 38)]))); return cut(b, box(-TW-.3, TW+.3, -30, F+.3, z+3.5, z+9.1), box(-F-.25, F+.25, -30, F+.3, z-1, z+4), cyl(1.8, z-1, z+10, 38), cyl(1.8, z-1, z+10, -38), box(-30, 30, -30, -math.sqrt((RR+1.4)**2-(TW+.3)**2), z-1, z+20))          # mouth cut straight, so that the slot's roof is a bridge from leg to leg; two small holes for the luggage scale
 def up(m, d): m = m.copy(); m.apply_translation((0, 0, d)); return m
 def motor(d=0): return up(add(box(-6, 6, -5, 5, C0+O_MF, C0+O_MF+K.MB[2]), cyl(K.SHAFT_D/2, C0+O_MF-K.SHAFT_L, C0+O_MF+1)), d)
 def rollers(): return to_y(roller(), RAX, 3.3-RL_W, DLINE-6), to_y(roller(), RBX+4, 5.1-RL_W, RBZ+3)

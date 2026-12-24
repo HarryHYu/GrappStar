@@ -217,6 +217,23 @@ def tel_line(t: dict) -> str:
     return "TEL " + "  ".join(f"{k}={t.get(k)}" for k in keys if k in t) + f"  sw={sw}"
 
 
+def pulls_rope(o: dict) -> bool:
+    """Does this command wind the rope in?"""
+    return o.get("cmd") in ("tow", "reel", "retrieve", "creep") or o.get("cmd") == "jog" and o.get("dir") == -1
+
+
+def rope_asked(what: str) -> bool:
+    """Before a single command that pulls: one question to the person at the keyboard. A script is not asked."""
+    if not sys.stdin.isatty():
+        return True
+    try:
+        input(f"{what}: Everybody 2 m away from the rope? Enter = yes, Ctrl+C = no ")
+        return True
+    except (KeyboardInterrupt, EOFError):
+        print("\nnot sent")
+        return False
+
+
 def base_console(c, inp, out, tel_every: float = 0.5) -> int:
     """One connection: prints telemetry (every tel_every s) and every event, and sends what is typed. "quit" ends.
     After a fire without a seen shot it refuses everything that moves or clears until a person says what they saw (comms/shot_lock.py)."""
@@ -265,7 +282,7 @@ def base_console(c, inp, out, tel_every: float = 0.5) -> int:
             obj = obj or parse_console_line(line)
             if obj is None:
                 continue
-            if pull["ask"] and not lock.why and (obj["cmd"] in ("tow", "reel", "retrieve", "creep") or obj["cmd"] == "jog" and obj.get("dir") == -1):
+            if pull["ask"] and not lock.why and pulls_rope(obj):
                 pull["cmd"] = obj
                 print("NOT SENT YET.", ROPE_Q, "Type  pull  or  wait", file=out, flush=True)
                 continue
@@ -313,6 +330,14 @@ def cmd_base(a) -> int:
     from .comms.base import BaseTimeout, base_fw_text
     from .comms.console_words import check
     from .comms.shot_lock import Locked, ShotLock
+    if a.what == "cmd" and a.args:              # a wrong word: say so before anything else
+        try:
+            obj = check(json.loads(a.args[0])) if a.args[0].lstrip().startswith("{") else parse_console_line(" ".join(a.args))
+        except ValueError as e:
+            print("not sent:", e)
+            return 2
+    if pulls_rope(obj if a.what == "cmd" and a.args else {"cmd": a.what}) and not rope_asked(a.what):
+        return 1
     c = _base_client(a)
     try:
         lock = ShotLock(c)
@@ -349,7 +374,6 @@ def cmd_base(a) -> int:
         if a.what == "cmd":
             if not a.args:
                 raise ValueError('base cmd needs a command, like  base cmd cal seated')
-            obj = check(json.loads(a.args[0])) if a.args[0].lstrip().startswith("{") else parse_console_line(" ".join(a.args))
             name = obj.pop("cmd")
             obj.pop("id", None)
             r = lock.cmd(name, check=False, timeout=a.timeout, **obj)

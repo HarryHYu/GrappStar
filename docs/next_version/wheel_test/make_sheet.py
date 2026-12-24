@@ -6,7 +6,7 @@ h = f"""<!DOCTYPE html><meta charset=utf-8><title>Wheel test</title><style>@page
 table{{border-collapse:collapse;width:99.7%;margin:3pt 0}}td,th{{border:.6pt solid #000;padding:1.2pt 4pt;font-size:8.2pt;text-align:left}}.f td{{height:12.5pt}}</style>
 <h1>Wheel test 1, at the table: blocked or turning?</h1><p>One hour, 16 pulls. Everything on this page is calculated, nobody has pulled it yet. Do not change our guesses afterwards.</p>
 <img src="file://{H}/img/cart.png" style="width:78%;display:block"><img src="file://{H}/img/setup.png" style="width:54%;float:right;margin-left:6pt">
-<p><b>Print</b> table_plate_common_PLA.3mf: 3.2 hours, 79 g. It holds the seven pieces of the scoop test <b>and</b> this cart. No supports. Cut the brims off the scoops.</p>
+<p><b>Print</b> table_plate_common_PLA.3mf: 3.4 hours, 82 g. It holds the seven pieces of the scoop test <b>and</b> this cart. No supports. Cut the brims off the scoops. Snap the thin post off the plough's long arm, file the three stubs flat.</p>
 <p><b>You need:</b> tin, salt, guide, thread, cup, scale, fork and ruler of the scoop test (inside at least 30 x 14 x 5 cm). And: 4 screws M3 x 8, 4 pieces of paperclip wire 5 cm long, about 130 g of coins, tape.</p>
 <p><b>Safety:</b> glasses on, wire ends are sharp, no salt in the eyes. Do not eat the salt afterwards.</p>
 <h2>Build</h2><ol><li>Screw the wheels on, the small hole toward the frame, until they just turn freely. Bend each wire into an L.</li><li>Tape coins on the middle until the cart weighs <b>185 g</b> without the wires.</li>

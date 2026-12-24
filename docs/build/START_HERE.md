@@ -8,7 +8,7 @@
 
 | Plate | Now? |
 |---|---|
-| garden test plate, [`GARDEN_PULL_TEST_plate_PLA.3mf`](../next_version/anchor_tests/GARDEN_PULL_TEST_plate_PLA.3mf) | **yes, first** (about 5 h) |
+| garden pieces, the first three: `01a_garden_first_three.3mf` in the zip above (2 h 51, 110 g). Then the other six, `01b_garden_other_six.3mf` | **yes, first** |
 | white card, dart's soft parts, launcher's soft parts | yes |
 | the key test, [`0_try_the_keys_first_PLA_with_brim.3mf`](../../base/print_sets/ready/0_try_the_keys_first_PLA_with_brim.3mf) | **yes, the first launcher print** (50 minutes, 20 g), not after a NO in the drill test. With its sheet [`TRY_THE_KEYS_FIRST.pdf`](../../base/print_sets/TRY_THE_KEYS_FIRST.pdf) |
 | by hand 1 of 7 | when the keys fit |

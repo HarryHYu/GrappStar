@@ -12,14 +12,14 @@ import test_same_numbers as same
 
 N = "docs/next_version/"
 SHORT, WAY, PRINT, GARDEN = "docs/report/short/SHORT_REPORT.pdf", N + "which_way/WHICH_WAY.pdf", N + "faster_print/PRINT_THESE_NEXT.pdf", N + "anchor_tests/GARDEN_PULL_TEST.pdf"
-SAND, SCREW, SCOOP, HOUR, WHEEL, WHEELP, REPORT, SANDP, HOLD, CLASS, WORK = N + "which_ground/SAND_DAY.md", N + "set_before/TEST_SHEET.pdf", N + "one_scoop/ONE_SCOOP.md", N + "set_before/machine/FIRST_HOUR.pdf", N + "wheel_test/WHEEL_TEST.md", N + "wheel_test/WHEEL_TEST_SHEET.pdf", "docs/report/GrappStar_Report.pdf", N + "which_ground/SAND_DAY.pdf", N + "set_before/hold_checked/README.md", "docs/classpack/README.md", "docs/report/how_we_worked/HOW_WE_WORKED.pdf"
+SAND, SCREW, SCOOP, HOUR, WHEEL, WHEELP, REPORT, SANDP, HOLD, CLASS, WORK, HOURMD = N + "which_ground/SAND_DAY.md", N + "set_before/TEST_SHEET.pdf", N + "one_scoop/ONE_SCOOP.md", N + "set_before/machine/FIRST_HOUR.pdf", N + "wheel_test/WHEEL_TEST.md", N + "wheel_test/WHEEL_TEST_SHEET.pdf", "docs/report/GrappStar_Report.pdf", N + "which_ground/SAND_DAY.pdf", N + "set_before/hold_checked/README.md", "docs/classpack/README.md", "docs/report/how_we_worked/HOW_WE_WORKED.pdf", N + "set_before/machine/FIRST_HOUR.md"
 X = r"(\d+(?:\.\d+)?)"
 
 # what, the number, how far a rounded one may be off, who says it (one group of the pattern is one number)
 SHARED = [
     ("the rover all this is counted for, kg", (3,), 0, [(SHORT, rf"all our guesses for a robot of {X} kilograms"), (WAY, rf"By our guesses, for a {X} kg rover")]),
     ("of 100 places: no machine", (58,), 0, [(SHORT, rf"In {X} of 100 imagined places no machine"), (WAY, rf"No machine {X}(?: |$)"), (REPORT, rf"In {X} of 100 imagined places no machine"), (WORK, rf"the likeliest answer \({X}\)")]),
-    ("of 100 places: the screw", (9,), 0, [(SHORT, rf"the scoop, in {X} the screw"), (REPORT, rf"laid out by hand, and in {X} the screw"), (WORK, rf"it is last \({X}\)"), (WAY, rf"Set a screw first {X} of 100")]),
+    ("of 100 places: the screw", (10,), 0, [(SHORT, rf"the scoop, in {X} the screw"), (REPORT, rf"laid out by hand, and in {X} the screw"), (WORK, rf"it is last \({X}\)"), (WAY, rf"Set a screw first {X} of 100")]),
     ("of 100 places: the scoop, thrown and laid out together", (32,), 0, [(SHORT, rf"in {X} it is the scoop"), (REPORT, rf"in {X} it is the scoop")]),
     ("of 100 places: the scoop, each way", (16,), 0, [(WAY, rf"Throw a scoop {X}"), (WAY, rf"no launcher\) {X}")]),
     ("weight of the test cart, kg", (5,), 0, [(SHORT, rf"A cart of {X} kilograms, sunk in dry sand"), (WAY, rf"Cart of {X} kg, 5 rounds"), (SAND, rf"\*\*Prediction in kg, {X} kg cart")]),
@@ -30,13 +30,14 @@ SHARED = [
     ("guess, scoop laid out by hand, kg", (5.5,), 0, [(SHORT, rf"same sand {X} kilograms"), (SAND, rf"Scoop, 60 to 120 cm \| \*\*{X} \(")]),
     ("door: turned wheels must need less, kg (half of the cart)", (2.5,), 0, [(WAY, rf"under half the weight: {X} kg"), (SAND, rf"\*\*under {X} kg = the door to a machine for a 3 kg rover")]),
     ("door: the scoop holds at least, kg", (4.3,), 0, [(SHORT, rf"scoop holds less than {X} kilograms"), (WAY, rf"Scoop under {X} kg"), (SCOOP, rf"averages under {X} kg in dry sand")]),
-    ("door: the small screw holds, kg", (2.5,), 0, [(SHORT, rf"screw does not hold {X} kilograms"), (WAY, rf"2 of 3 hold {X} kg"), (SCREW, rf"2 of 3 hold {X} kg: passed"), (SCREW, rf"all 3 must hold {X} kg")]),
+    ("door: the small screw holds, kg", (2.5,), 0, [(SHORT, rf"screw does not hold {X} kilograms"), (WAY, rf"2 of 3 hold {X} kg"), (SCREW, rf"2 of 3 hold {X} kg: passed")]),
+    ("mark for the small screw, rover of 3 and 2 kg, kg", (2.5, 1.8), 0, [(SCREW, rf"2 of 3 hold {X} kg: passed[^.]*\. That is the mark for a 3 kg rover\. For 2 kg it is {X} kg"), (HOURMD, rf"Needed pull: {X} kg for a 3 kg rover, {X} kg for a 2 kg rover")]),
     ("push on the screw like a rover of 3 kg, kg", (.9,), 0, [(SHORT, rf"robot can, {X} kilograms"), (WAY, rf"rover, {X} for 3 kg")]),
     ("push on the screw for a rover of 2, 3, 5 kg, kg", (.6, .9, 1.5), 0, [(WAY, rf"{X} kg for a 2 kg rover, {X} for 3 kg, {X} for 5 kg"), (SCREW, rf"{X} kg for a 2 kg rover, {X} kg for 3 kg, {X} kg for 5 kg")]),
     ("push in the first hour for a rover of 3, 2, 5 kg, g", (900, 600, 1500), 0, [(HOUR, rf"until it shows {X} g\. That is all a 3 kg rover can give\. A 2 kg rover: {X} g\. A 5 kg rover: {X} g")]),
     ("guess, depth of the small screw, cm", (2, 4), 0, [(SHORT, rf"gets it only {X} to {X} centimetres deep"), (SHORT, rf"How deep\? {X} to {X} cm"), (WAY, rf"We guess {X} to {X} cm"), (REPORT, rf"gets it only {X} to {X} cm into settled soil")]),
-    ("print of the screws of the test sheet, g", (33,), 0, [(WAY, rf"Print 1\.2 h, {X} g"), (SCREW, rf"by_hand_PLA\.3mf \(1\.2 hours, {X} g")]),
-    ("print of the screw of the first hour, minutes, g", (46, 21), 0, [(PRINT, rf"One small screw and a key .{{0,60}}? {X} minutes, {X} g"), (HOUR, rf"plate_PLA\.3mf, {X} minutes, {X} g")]),
+    ("print of the screws of the test sheet, g", (33,), 0, [(SCREW, rf"by_hand_PLA\.3mf \(1\.2 hours, {X} g")]),
+    ("print of the screw of the first hour, minutes, g", (46, 21), 0, [(PRINT, rf"One small screw and a key .{{0,60}}? {X} minutes, {X} g"), (HOUR, rf"plate_PLA\.3mf, {X} minutes, {X} g"), (WAY, rf"Print {X} min, {X} g")]),
     ("push in the first hour, g, like a rover of kg", (900, 3), 0, [(HOUR, rf"until it shows {X} g\. That is all a {X} kg rover can give")]),
     ("print of the garden pieces, g", (205,), 0, [(PRINT, rf"Both files together 5\.8 hours, {X} g"), (GARDEN, rf"about 5\.7 hours and {X} g")]),
     ("print of the garden pieces, hours", (5.65,), .1, [(GARDEN, rf"about {X} hours and 205 g")]),

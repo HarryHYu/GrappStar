@@ -16,7 +16,7 @@
 | Day (if it moves: the calendar page) | What happens | The adult |
 |---|---|---|
 | **Thu 24 Dec, after 4** | One plastic drill, turned by hand, up to 2 hours with film and form | shows the spot. **No plans yet: 5 cm at most** |
-| **Sat 26 Dec** | The small red screw, 1 hour. Only with the plans: a rod goes 10 cm deep | **there all the time** |
+| **Sat 26 Dec** | The small red screw, 1 hour. Only with the plans: a rod goes 10 cm deep. Evening: water a dry garden | **there all the time.** Water rules? |
 | **Sun 27 Dec** | The drill again, in a bed one spade deep | shows the spot. **No plans yet? Only a bucket** |
 | **Mon 28, Tue 29 Dec,** from 6:00 | Garden: 18 pulls a morning with a cord and a luggage scale, up to 15 kg. Glasses on, nobody in line with the cord, a towel over it | **there all the time, 3 hours.** Evening: somebody reads the films, 60 minutes |
 | **Sat 2 Jan,** 2 hours | The dart is put together, with a knife and a 220 °C iron | at home while the iron is on |

@@ -137,8 +137,9 @@ def test_time_and_weight_of_every_plate():
                 bad.append((f, stem, h, mi, g))
     assert seen >= 25 and not bad, (seen, bad)
     t = text("docs/build/TODAY_2.pdf")
-    r = ready["1_launcher_by_hand_PLA_1_of_7_with_brim.3mf"]
-    assert hm(r["time_h"]) in t and f"{r['grams']:.0f} g" in t
+    for p in ("1a_winch_turning_parts", "1b_winch_frame_and_crank"):
+        r = ready[f"1_launcher_by_hand_PLA_{p}.3mf"]
+        assert hm(r["time_h"]) in t and f"{r['grams']:.0f} g" in t
 
 
 # (what, pattern with the numbers in brackets, how many sheets must say it). All sheets have to say the same.
@@ -323,7 +324,7 @@ def test_the_launcher_starts_with_the_small_print():
     f = json.load(open(R("base/print_sets/ready/ready.json"), encoding="utf-8"))["0_try_the_keys_first_PLA_with_brim.3mf"]
     for n in (t, text("docs/build/START_HERE.md"), b1, text("base/print_sets/TRY_THE_KEYS_FIRST.pdf")):
         assert f"{10 * round(f['time_h'] * 6)} minutes" in n and f"{f['grams']:.0f} g" in n and "0_try_the_keys_first" in n
-    assert t.index("0_try_the_keys_first") < t.index("1_launcher_by_hand_PLA_1_of_7") and "two small keys" in t and "two small keys" in b1
+    assert t.index("0_try_the_keys_first") < t.index("1_launcher_by_hand_PLA_1a_winch_turning_parts") and "two small keys" in t and "two small keys" in b1
     for w in ("the two small keys", "20 good shots", "Never let go of the crank", "5 kg before you use one spring, 10 kg before two, 15 kg before three", "the police have answered in writing"):
         assert w in b3, w
     hand = text("docs/safety/TEST_DAY_CARD_HAND.pdf")

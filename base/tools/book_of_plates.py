@@ -15,6 +15,7 @@ from __future__ import annotations
 import base64
 import html
 import json
+import math
 import os
 import re
 import sys
@@ -25,11 +26,11 @@ if BASE not in sys.path:
 
 from tools import after_each_plate as A            # noqa: E402
 from tools import print_sets as PS                 # noqa: E402
+from tools import ready_to_print as RP             # noqa: E402
 
 BOOK, SPRINGS = (os.path.join(PS.OUT, n) for n in ("BOOK_1_launcher_by_hand.pdf", "BOOK_3_springs_and_shots.pdf"))
 HAND = [k for k, _ in A.ORDER][:8]
 STAGE = lambda s, n: os.path.join(BASE, "stages", s, "img", n)
-NIGHT = dict(p1="night 1", soft="day 1", p6="night 2", p4="day 2", p3="night 3", p7="night 4", p5="night 5", p2="night 6")
 
 # For every plate: title, clean, check [(do, must, if not)], screws and inserts that go in for good, build, test, picture(s) of the test, what comes again in black.
 T = dict(
@@ -155,7 +156,7 @@ def numbers():
     whole = 5 * round(0.98 * sum(A.model()["A"][re.sub(r"^(bearing_key)_\d$", r"\1", nm)].volume() for nm in A.NEEDS["p1"]) * 1.24e-3 / 5)
     num = {k: f"{v:.2f} mm" for k, v in A.WANT.items()}
     num.update(grams=str(whole), less=str(10 * int(whole * 0.085)), parts="zero one two three four five six seven eight nine ten eleven twelve".split()[ready[A.FILE["p1"] + ".3mf"]["parts"]])
-    return num, {k: ready[A.FILE[k] + ".3mf"] for k in HAND}, s, i
+    return num, {k: [(n, ready[n + ".3mf"]) for n in RP.prints(A.FILE[k])] for k in HAND}, s, i          # every plate: the one, two or three files it is printed as
 
 
 CSS = """@page{size:A4;margin:0}*{box-sizing:border-box}body{font:12pt/1.32 "Liberation Sans",Arial,sans-serif;color:#000;margin:0}
@@ -165,7 +166,8 @@ CSS = """@page{size:A4;margin:0}*{box-sizing:border-box}body{font:12pt/1.32 "Lib
 ol,ul{margin:0;padding-left:6.5mm}li{margin:0 0 1.3mm}.two{display:grid;grid-template-columns:1fr 1fr;gap:5mm;align-items:end}.two img{width:100%;max-height:84mm;object-fit:contain}.two p{font-size:10pt;text-align:center;margin:1mm 0 0}
 .big{display:block;margin:0 auto;max-width:100%;max-height:106mm;object-fit:contain}.small{max-height:76mm}.t2{display:grid;grid-template-columns:1fr 84mm;gap:5mm;align-items:start}.t2 img{width:100%;max-height:70mm;object-fit:contain}
 table{border-collapse:collapse;width:100%}td,th{border:.8pt solid #000;padding:1.3mm 1.8mm;vertical-align:top;text-align:left}.c{font-size:11pt;line-height:1.25}.c td:first-child{width:7mm;padding:1.6mm}
-.k{display:inline-block;width:4mm;height:4mm;border:1.3pt solid #000}.w{border:2pt solid #000;padding:2.4mm 3mm;margin:2.5mm 0}.s{display:flex;gap:3mm}.s div{flex:1;text-align:center;font-size:10pt}.s img{width:100%;height:32mm;object-fit:contain}
+.k{display:inline-block;width:4mm;height:4mm;border:1.3pt solid #000}.w{border:2pt solid #000;padding:2.4mm 3mm;margin:2.5mm 0}.s{display:flex;gap:3mm}.s div{flex:1;text-align:center;font-size:10pt}.s img{width:100%;height:27mm;object-fit:contain}
+.o td,.o th{padding:.45mm 1.6mm;font-size:10.5pt;line-height:1.2}.o .k{width:3.2mm;height:3.2mm}
 .first{display:flex;gap:6mm;font-size:12pt;margin:0 0 2mm}.first b{white-space:nowrap}"""
 
 
@@ -210,14 +212,16 @@ def plates():
     d = A.pictures()
     fill = lambda t: re.sub(r"\{([^}]+)\}", lambda m: num[m.group(1)], t)
     P = lambda kind, k: os.path.join(d, f"{kind}_{k}.jpg")
-    hours = sum(q["time_h"] for q in r.values())
-    row = "".join(f"<tr><td><i class=k></i></td><td><b>{i}</b></td><td>{html.escape(A.FILE[k])}</td><td>{A._hm(r[k]['time_h'])}</td><td>{r[k]['grams']:.0f} g</td><td>{2 * i + 2}</td></tr>" for i, k in enumerate(HAND, 1))
+    hours, longest = sum(q["time_h"] for f in r.values() for _, q in f), max(q["time_h"] for f in r.values() for _, q in f)
+    assert longest < 12, ("a print of more than 12 hours", longest)
+    row = "".join(f"<tr><td><i class=k></i></td><td><b>{i if not j else ''}</b></td><td>{html.escape(n)}</td><td>{A._hm(q['time_h'])}</td><td>{q['grams']:.0f} g</td><td>{2 * i + 2 if not j else ''}</td></tr>" for i, k in enumerate(HAND, 1) for j, (n, q) in enumerate(r[k]))
     small = [("p1", 1), ("p6", 3), ("p4", 4), ("p7", 6), ("p5", 7)]
-    pages = [("", f"<h1>The launcher by hand: plate by plate</h1><p>One plate a night. Then two pages: <b>clean and check</b> on the left, <b>build and test</b> on the right.</p>"
+    pages = [("", f"<h1>The launcher by hand: plate by plate</h1><p>Eight plates. Some are cut into two or three smaller prints. When all prints of a plate are done: two pages, <b>clean and check</b> on the left, <b>build and test</b> on the right.</p>"
+              f"<p class=w><b>{RP.RULE}</b></p>"
               "<p class=w><b>No spring goes on in this book. No motor, no battery.</b></p>"
               "<p><b>Before plate 1:</b> 0_try_the_keys_first_PLA_with_brim, 50 minutes, 20 g. The keys fit? Then plate 1. How: TRY_THE_KEYS_FIRST.</p>"
-              f"<table><tr><th></th><th>No.</th><th>File, in the folder ready</th><th>Time</th><th>Weight</th><th>Page</th></tr>{row}</table>"
-              f"<p style='margin-top:2.5mm'><b>Print in this order, not by the numbers in the names.</b> {hours:.0f} hours in all. How to open a file: HOW_TO_OPEN_AND_PRINT. The program says another time or weight? <b>Stop only when it is more than a quarter off.</b></p>"
+              f"<table class=o><tr><th></th><th>No.</th><th>File, in the folder ready</th><th>Time</th><th>Weight</th><th>Page</th></tr>{row}</table>"
+              f"<p style='margin-top:2.5mm'><b>Print in this order, not by the numbers in the names.</b> {hours:.0f} hours in all, no print longer than {math.ceil(longest)} hours. How to open a file: HOW_TO_OPEN_AND_PRINT. The program says another time or weight? <b>Stop only when it is more than a quarter off.</b></p>"
               "<p><b>Before each plate:</b> is there more plastic on the roll than the weight in the table, plus 100 g? No: take a full roll. Look at the print after one hour.</p>"
               "<div class=s style='margin:3mm 0'>" + "".join(f"<div>{img(P('n', k))}after plate {i}</div>" for k, i in small) + "</div>"
               "<h2>Three rules</h2><ol><li>The next plate starts only when all boxes of the last one are ticked.</li><li><b>Stop</b> means: do not print on. Photo of the two parts with a ruler beside them, into the chat.</li>"
@@ -242,7 +246,7 @@ def plates():
         under = os.path.exists(P("u", k))
         two = f"<div><p style='margin:0'>{img(P('t', k))}</p><p>From above</p></div>" + (f"<div><p style='margin:0'>{img(P('u', k))}</p><p>Turned over. " + ("Sand: skirt. " if "brim" in A.FILE[k] else "") + "Red: knife</p></div>" if under else "<div></div>")
         ck = "".join(f"<tr><td><i class=k></i></td><td>{x(fill(a))}</td><td><b>{x(fill(b)).replace('<b>', '').replace('</b>', '')}</b></td><td>{x(fill(c))}</td></tr>" for a, b, c in t["check"])
-        pages.append(("l", f"<h1>{i}. {t['title']}</h1><p><span class=f>{A.FILE[k]}</span><br>{A._hm(r[k]['time_h'])}, {r[k]['grams']:.0f} g, {NIGHT[k]}</p><div class=two>{two}</div>"
+        pages.append(("l", f"<h1>{i}. {t['title']}</h1><p>" + "<br>".join(f"<span class=f>{n}</span>, {A._hm(q['time_h'])}, {q['grams']:.0f} g" for n, q in r[k]) + f"</p><div class=two>{two}</div>"
                       "<h2>Clean</h2><ul>" + "".join(f"<li>{x(fill(q))}</li>" for q in t["clean"]) + "</ul>"
                       f"<h2>Check</h2><table class=c><tr><td></td><td>Do</td><td><b>Must</b></td><td>If not</td></tr>{ck}</table>"))
         need = [f"<b>{t['screws']} screw{'s' * (t['screws'] != 1)}</b>"] * bool(t["screws"]) + [f"<b>{t['inserts']} inserts</b>"] * bool(t["inserts"])
@@ -277,6 +281,11 @@ def springs():
     sec["Changing to the strong black parts"] = sec["Changing to the strong black parts"].rstrip() + f"\n\n{tape}\n\n![{pic.group(1)[0].upper() + pic.group(1)[1:]}{pic.group(2)}\n"
     for h in ("Changing to the strong black parts", "The first spring", "The 10 minute test, once, before the first shot", "A shot", "A day in the garden", "Send back"):
         t = sec[h]
+        if h.startswith("Changing"):
+            a, b = "the gear axle, ", "(the shafts and gears of the motor side are on the same plates: keep those for later)"
+            assert t.count(b) == 1, "the text about the black parts has changed"
+            f = RP.prints("5_launcher_strong_parts_PPACF_with_brim")
+            t = t.replace(b, f"(files {f[0]} and {f[1]}. The third file, {f[2].replace(f[0][:f[0].index('_a_')], '...')}, is for the motor: **not needed before the first spring**)")
         md += (["@@pagebreak"] if h.startswith(("The 10 minute", "A shot", "A day in")) else []) + [t.replace("put on new tape (step 4)", "put on new tape (part Changing to the strong black parts)").replace("in the reverse order of the steps", "in the reverse order of BOOK_1").replace("Do tests 1 and 2 of the winch and test 1 of the launcher once more", "Do all tests of BOOK_1 once more"), ""]
     t = "\n".join(md)
     t = re.sub(r"\n\| 1  ?(sled|ten turns|backstop|red bar)[^\n]*", "", t)            # these results belong to BOOK_1

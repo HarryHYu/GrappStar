@@ -434,6 +434,7 @@ def howto():
     import make_guide as MG
     from cad.parts import hardware as HW
     from spec import params as P
+    from tools.ready_to_print import RULE, prints
     res = json.load(open(os.path.join(OUT, "sets.json")))
     f = os.path.join(OUT, "ready", "ready.json")
     ready = json.load(open(f)) if os.path.exists(f) else {}
@@ -441,13 +442,14 @@ def howto():
     pic = lambda f: os.path.join(OUT, "pictures", f.replace(".3mf", ".jpg"))
     for g in GUIDES:
         n = [r for k in g["sets"] for r in res[k]]
-        md = [f"# {g['title']}", "", g["about"], "", "**Print the files in the folder \"ready\":** they open in Bambu Studio with every setting inside. The sheet HOW_TO_OPEN_AND_PRINT shows how.", "",
-              "**The best order is 2, 4, 1, 3.** What to clean and try after every plate is on AFTER_EACH_PLATE_motor_side. \"Send\" and \"send a photo\" always mean: in the chat.", "",
+        md = [f"# {g['title']}", "", g["about"], "", "**Print the files in the folder \"ready\":** they open in Bambu Studio with every setting inside. The sheet HOW_TO_OPEN_AND_PRINT shows how.", "", f"**{RULE}**", "",
+              "**The best order is 2, 4a, 4b, 1, 3.** The pictures show the whole plates: 4a and 4b together are plate 4. What to clean and try after every plate is on AFTER_EACH_PLATE_motor_side. \"Send\" and \"send a photo\" always mean: in the chat.", "",
               "| File | Plastic | Time | Weight |", "|---|---|---|---|"]
         for r in n:
-            b = ready.get(r["file"], r)                       # what the real Bambu Studio says, else the old slicer
-            m = 5 * round(b["time_h"] * 12)
-            md.append(f"| {r['file'].replace('.3mf', '')} | {r['material']} | {m // 60} h {m % 60:02d} | {b['grams']:.0f} g |")
+            for q in prints(r["file"][:-4]):                      # a long plate is printed as two or three smaller files
+                b = ready.get(q + ".3mf", r)                      # what the real Bambu Studio says, else the old slicer
+                m = 5 * round(b["time_h"] * 12)
+                md.append(f"| {q} | {r['material']} | {m // 60} h {m % 60:02d} | {b['grams']:.0f} g |")
         ns, ni = (sum(by[k][w] for k, *_ in g["stages"]) for w in ("screws", "inserts"))
         md += ["", f"Count first: **{ns} screws M3 x 8 and {ni} brass inserts** for this sheet. (The whole launcher with its motor side: {tot['screws']} screws, {tot['inserts'] - HW.COUPON_INSERTS} inserts.)", "",
                "Do not scale or turn anything. If one part comes out bad, print only that one again: delete the others in the slicer.", ""]

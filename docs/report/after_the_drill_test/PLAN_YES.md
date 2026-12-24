@@ -1,6 +1,6 @@
 # Plan YES: the drill pulls itself in
 
-**When? The calendar's day counts.** This plan has no days of its own. It only says what this door changes in the calendar. Writing, both films and handing in are the same behind all three doors and stand only there.
+**The dates are in your calendar page: https://claude.ai/artifact/KvsHZYmqf85m4P4q1DJeeL . Print it from there, 2 pages, and lay it on top. The calendar's day counts.** No calendar at hand? The order always holds: drill test, the drill again with the rod test, choose your door, garden first morning, garden second morning, four drill ends, clean the plastic dart, salt test, sand day. Writing and films in between. This plan has no days of its own. It only says what this door changes in the calendar. Writing, both films and handing in are the same behind all three doors and stand only there.
 
 **Test not done when the calendar says "choose your door" (rain, frost, no time)? Take Plan HALF, road B, and do the test in the first dry hour.**
 

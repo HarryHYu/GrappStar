@@ -44,7 +44,7 @@ Luggage scale, two phones (one films, one ticks), power bank. **Cord: your 1 mm 
 
 ## 4. How to pull
 
-**Sticks and screws.** Push a stick in by hand until it stands alone, upright. Then hammer it down to the ring mark, wood on top. Turn the screws clockwise with the screwdriver through the head, until a pencil just fits under the head (7 mm). Do not wobble or turn back.
+**Sticks and screws.** Push a stick in by hand until it stands upright, then hammer it down to the ring, wood on top. Turn the screws clockwise with the screwdriver through the head, until a pencil just fits under the head (7 mm). Do not wobble or turn back.
 
 <img src="img/how_upright.png" width="270" alt="A screw in the ground, the cord in its groove, the scale on a board">
 
@@ -58,7 +58,7 @@ Luggage scale, two phones (one films, one ticks), power bank. **Cord: your 1 mm 
 
 **The same speed every time.** Turn on a ticking clock app (60 ticks a minute). Slide the scale along the board, **one centimetre every two ticks**. For the ploughs one centimetre every tick. Never jerk.
 
-**Reading the number.** Film the scale and a slip with the number of the pull, **not the piece**: who reads the film must not know which one it is. Before that one practice pull that does not count, with the piece in the picture. **Two numbers for every piece:** the highest one in the first 5 cm of way, and the highest one between 60 and 120 cm. A stick or screw has come out long before that: then the second number is 0. Take them from the film, the scale's hold function often locks too early.
+**Reading the number.** Film the scale and a slip with the number of the pull, **not the piece**: who reads the film sees no form and does not know which one it is. Before that one practice pull that does not count, with the piece in the picture. **Two numbers for every piece:** the highest one in the first 5 cm of way, and the highest one between 60 and 120 cm. A stick or screw has come out long before that: then the second number is 0. Take them from the film, the scale's hold function often locks too early.
 
 ## 5. In which order, and how many
 
@@ -69,14 +69,14 @@ Luggage scale, two phones (one films, one ticks), power bank. **Cord: your 1 mm 
 - **A third day, rounds 16 to 25: long screw, wide screw, thin stick, dart's drill.** 40 pulls. Question: does the long screw hold more than the wide one? Same front, but 8 cm deep against 5.5. **Stop thin stick and drill both at 5 kg**, else the drill can only lose. Only two hours? Rounds 16 to 20, 20 pulls. Decide that before you start.
 - **Have a steel tent peg or a big nail at home (4 to 8 mm thick)?** Hammer it in 8 cm deep, upright, once in each of rounds 16 to 20. Cord right at the ground, **stop at 6 kg**, more can bend it. No peg? Leave it out.
 - **Later, rounds 26 to 30 or more:** plate and ploughs, best in sand.
-- Stone or broken piece: the **whole round** again, new ground, new round number.
+- Stone, or a piece broke: the **whole round** again, new number. Keep both, the film reader decides.
 
 ## 6. Safety, and when to stop
 
 - **Before the day an adult gets the plans of cables and pipes (byda.com.au), asks whose ground it is and shows the place.** An adult is there for every pull above 5 kg.
 - **Glasses on, for everyone.** Towel over the middle of the cord. A piece or a cord that lets go flies along the line. Nobody stands or kneels in line with it: pull from the side of the board. Nobody leans over the piece.
 - Never wrap the cord round your hand. Hold the scale's handle, gloves on.
-- One foot forward, one back, nothing behind you. Pull with the arms, not your weight. Feet away from spade and hammer. Fill all holes.
+- One foot forward, one back, nothing behind you. Pull with the arms, not your weight. Feet away from the spade. Fill all holes.
 - **Stop the pull** at the number on the piece, when plastic cracks or turns white, or when the cord frays. Write "limit" or "broke". **After every pull wipe the piece and look 3 to 4 cm under the ring: a white line means do not use it again.** Rain or thunder: stop the day.
 
 <div class="pb"></div>

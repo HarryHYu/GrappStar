@@ -2,7 +2,7 @@
 
 24 December 2026. **Calculated** (`hands.py`, `hands.txt`), nothing printed or tried. "Times" = how many times the load it should hold. Guessed: PLA breaks at 25 MPa across the layers and 50 along them, the pencil's wood at 40. 15 %: only the four walls carry.
 
-**Answer: at 5 kg no printed part of the winch is near its end, not even at 15 %.** Before that the cart tips (6.2 kg) or the anchor moves. What really goes wrong is something else: the pencil, a crank and axles that do not go on, and a fall.
+**Answer: at 5 kg no printed part of the winch is near its end, not even at 15 %.** Before that the cart tips (6.2 kg) or the anchor moves. What really goes wrong is something else: the pencil, axles that do not go in, and a fall.
 
 ## 1. What fails first
 
@@ -32,10 +32,12 @@ Play on each side as drawn, and what is left when the printer is off by 0.2 / 0.
 
 | | Drawn | Left | |
 |---|---|---|---|
-| **Short crank on the shaft** | 0.20, **now 0.35** | 0.15 / 0.05 | **repaired.** Before it stuck at 0.2. Same clearance to the cart, print file made again |
+| Short crank on the shaft | 0.30, now 0.35 | 0.15 / 0.05 | a little more room, it would have stuck at 0.3. Print file made again. **Corrected:** the first version of this page said 0.20 before. Wrong: the winch's shaft is 16.8 mm across, not 17.0 (measured in the print files) |
+| Long crank on the same shaft | 0.30 | 0.10 / 0 | good enough |
+| Long crank on the launcher's end or on its extension | 0.20 | 0 / no | not needed for the winch. If it sticks: a few strokes of sandpaper on the six sides |
 | **Cart: axle in the ears of the deck** | **0.15** | **does not go in** / no | **not repaired, not my file.** 0.30 would do. The screw holds the axle, so more play costs nothing. Until then: round file |
 | Round bearing plate in the big wall | 0.20 | 0 / no | sand its rim. It stands still, so firm is allowed |
-| Shaft in the walls, drum on the shaft | 0.25 | 0.05 / no | it must turn **by itself**. Else sand the shaft |
+| Shaft in the walls (drum on it: 0.30) | 0.25 | 0.05 / no | it must turn **by itself**. Else sand the shaft |
 | Collar on its coarse thread | 0.30 | 0.10 / 0 | must run down by its own weight. Else turn it to and fro with some candle wax |
 | Wheels, locking pins | 0.35 | 0.15 / 0.05 | good |
 

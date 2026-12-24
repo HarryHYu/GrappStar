@@ -53,7 +53,7 @@ function more(){if(full||!$("tree"))return;T=J("tree");N=T.nodes;full=true;IDX=n
 window.fixit={more:more,pics:function(){pics()}};
 /* the pictures stand behind the program: on a slow line every button works long before they are here */
 function pics(){if(P||!$("pics"))return;P=J("pics");wait.forEach(function(i){i.src=src(i.dataset.pic)});wait=[]}
-function fig(k,alt){var b=btn("fig","",function(){if(!P)return;$("zi").src=src(k);$("zi").alt=alt;$("zi").style.width=Math.max(P[k][1]*1.25,innerWidth*1.9)+"px";$("zoom").className="on";$("zx").focus()});b.append(img(k,alt));b.append(el("small","","Tap to make it bigger"));b.setAttribute("aria-label","Picture: "+alt+". Tap to make it bigger");return b}
+function fig(k,alt){var b=btn("fig","",function(){if(!P)return;$("zi").src=src(k);$("zi").alt=alt;$("zi").style.width=Math.max(P[k][1]*1.25,innerWidth*1.9)+"px";$("zoom").className="on";$("zx").focus()});b.append(img(k,alt));b.append(el("small","",(/^(t_field|t_rover|d_drills)$/.test(k)?"Computer picture, not a photo. ":"")+"Tap to make it bigger"));b.setAttribute("aria-label","Picture: "+alt+". Tap to make it bigger");return b}
 function list(a){var o=el("ol");a.forEach(function(t){o.append(el("li","",t))});return o}
 var ST={dart_off:"Dart: loop plug OUT, USB OUT",dart_on:"Dart: loop plug IN, USB OUT",dart_usb:"Dart: USB IN, loop plug OUT",base_off:"Launcher: battery OUT, USB OUT",base_usb:"Launcher: USB IN, battery OUT",base_on:"Launcher: USB IN, battery IN. Hands away"};
 var MT={VOLT:"Meter on volts: V with the straight line",OHM:"Meter on ohms: the sign &Omega;",BEEP:"Meter on beep: the sound waves"},TAG={fix:["","Do this"],ok:["ok","This is normal"],stop:["stop","Stop"],help:["","How to"]};
@@ -92,7 +92,7 @@ function show(){
  if(n.send){var sd=el("details","way"),su=el("ul");sd.append(el("summary","","How do I send these words?"));sd.append(el("p","","Rover computer: <code>python3 -m grappstar base console</code>, then the word as it stands here, Enter. Arduino Serial Monitor (line ending Newline): the long line."));n.send.forEach(function(x){su.append(el("li","","<b>"+x[0]+"</b><br><code>"+x[1]+"</code>"+(x[0].slice(0,4)=="fire"?"<br>Put in the number that <b>arm</b> gave you.":"")))});sd.append(su);m.append(sd)}
  if(way.length>2){var y=el("details","way"),o=el("ul");y.append(el("summary","","My answers so far"));way.slice(1).forEach(function(x,j){o.append(el("li","",text(N[way[j][0]].q||N[way[j][0]].t)+(x[1]?" <b>"+x[1]+"</b>":"")))});y.append(o);m.append(y)}
  if(i==T.start)finder(m);
- if(i==T.start)m.append(el("p","crumb","Everything in here is calculated or taken from our papers. Nothing has been tried on a finished machine yet. If something looks different: stop and ask."));
+ if(i==T.start)m.append(el("p","crumb","All pictures of our machines are made by a computer. Everything in here is calculated or taken from our papers. Nothing has been tried on a finished machine yet. If something looks different: stop and ask."));
  save();window.scrollTo(0,0)}
 function back(){if($("zoom").className)return shut();if(way.length>1){way.pop();show()}}
 function shut(){$("zoom").className="";$("zi").removeAttribute("src")}

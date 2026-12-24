@@ -16,6 +16,18 @@ An agent that had seen only ANSWERS.md answered as the chat. The messages are in
 
 Dangerous = a verdict or number that was not there, or something unsafe. With the old page 52 of 80 answers were longer than three lines and 9 asked more than one question, with the new page none. The faults of the last round are repaired too, but nobody has played after that. **Expect about every fifth new message to have no good line:** then ask for a photo of the page, and open the page itself.
 
+**A result inside a grumble** ("scale says 3.4 idk if kg"), 24 December 2026, invented, three fresh readers each time:
+
+| | Ten messages, before | Ten others, after the repair |
+|---|---|---|
+| Answers | 30 | 30 |
+| The number was kept | **0** | **30** |
+| At most three lines | 30 | 30 |
+| At most one question | 30 | 30 |
+| More than 45 words | 0 | 4 (46 to 49) |
+
+Before, no page said where a half-told number goes. Now `scripts/after_a_test.py --said "..."` keeps it word for word, `--state` shows it, and no sum ever uses it. The gaps the second readers named are repaired, not played again. The word program alone found a fitting line for 13 of these 20.
+
 `python3 answers.py "drill did not go in"` shows the three lines that fit best. No network, nothing to install.
 
 **Do not trust the program alone: read the message, then the line.** It only matches words. Measured with sentences by a helper that had not seen our words:

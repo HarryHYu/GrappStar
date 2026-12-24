@@ -4,13 +4,13 @@
    python print_these_next.py check     opens every file of the folder with the real program and compares minutes and grams with the PAGE: more than 2 percent off = stop
 BAMBU_STUDIO, BAMBU_WORK as in make_plates.py; a Chromium called google-chrome for the page. Minutes, grams and numbers of parts are read from the files, nothing is typed."""
 import sys, os, json, base64, hashlib, re, shutil, subprocess, tempfile, zipfile
-H = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [H, os.path.join(H, "attack")]
-import attack as A; from attack import R, ROOT; from settings_inside import add
+H = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [H, os.path.join(H, "attack"), os.path.join(H, "supports")]
+import attack as A; from attack import R, ROOT; from settings_inside import add; from sign import sign
 import numpy as np
 OUT = os.path.join(H, "print_these_next"); PAGE = "00_READ_THIS_FIRST.pdf"; ZIP = os.path.join(H, "Print_these_next.zip")
 N, RD, DART = "docs/next_version/", "base/print_sets/ready/", "kedge/pack_v39/print_now/ready/"
 IN = "Open as project, change nothing. "
-KEYS_FIT, DRY = "wait/only_when_the_four_bearing_pieces_fit", "wait/only_after_the_black_roll_dried_12_hours"
+SAND, KEYS_FIT, DRY = "wait/only_with_dry_sand_in_reach", "wait/only_when_the_four_bearing_pieces_fit", "wait/only_after_the_black_roll_dried_12_hours"
 # Not in the list: the two older ground screws (set_before_1_by_hand). The small screw with its key asks the same with less plastic and has a page of its own.
 # plain name, folder, source, title, when, what it is, look at these three, when it is done, settings to put in (None: the file has its own)
 GP = N + "anchor_tests/GARDEN_PULL_TEST_plate_PLA.3mf"; THREE = "#thick_stick,long_screw,middle_stick"; SIX = "#wide_screw,thin_stick,dart_drill,plate,flat_plough,folded_plough"          # behind the #: only these pieces of the file, each where it stands
@@ -28,7 +28,11 @@ L = [("garden_first_three", "", GP + THREE, "{n} pieces for the garden", "Now, f
      ("winch_turning_parts", KEYS_FIT, RD + "1_launcher_by_hand_PLA_1a_winch_turning_parts.3mf", "Winch, {n} turning parts", "Wait until number {bearing} fits", "Shaft, rope drum, collar, round plate and two small keys.", "Drum over the shaft: it slides down by itself. The collar runs on the coarse screw with one finger. If not, do not print 11b, write in the chat.", None),
      ("winch_frame_and_crank", KEYS_FIT, RD + "1_launcher_by_hand_PLA_1b_winch_frame_and_crank.3mf", "Winch, frame and crank", "After 11a, on a day under 30 degrees", "Frame, hand crank and a gear. Then the winch can be built: BOOK 1.", "Weigh all nine clean parts of 11a and 11b together: a little less than both numbers, the brim is off. Much less: stop and write in the chat.", None),
      ("four_drill_ends", "wait/only_if_the_drill_did_not_bite", N + "drill_bite/plate/DRILL_ENDS_1_with_knob_PLA.3mf", "Four drill ends", "Only if the drill did not bite", "Four different points to turn into the ground by hand, and a small winding tool.", "Points sharp, screws straight. The thin one bends most: look at its top end.", None),
-     ("small_scoop", "wait/only_for_a_day_on_dry_sand", N + "one_scoop/quick_scoop_PLA.3mf", "Small scoop", "Only for a day on dry sand", "A small anchor for ten drops from 1 m. Never throw it.", "Look at it in the last 20 minutes. No crack where arm and blade meet. Do not file.", None),
+     ("cart_deck", SAND, N + "test_cart/cart_1_deck_PLA.3mf", "Test cart, the deck", "For the first sand morning", "A small rover without a motor. It gets stuck in dry sand, you pull it out.", "Flat, no corner up. It needs 4 screws M3 x 8.", None),
+     ("cart_wheels", SAND, N + "test_cart/cart_2_wheels_PLA.3mf", "Test cart, wheels and axles", "Right after 13a", "Four wheels, four axles, four pins that lock the wheels.", "An axle slides through a wheel and the wheel turns freely. How to build it: the sheet of the sand test.", None),
+     ("small_scoop_sharp", SAND, N + "scoop_edge/small_scoop_sharp_PLA.3mf", "Small sharp scoop", "After the salt test with number 4", "For the drops in a tray of sand. Its edge is thinner than the one in number 4: no filing.", "Five light strokes with fine sandpaper on each side. Do not bend the edge, do not run a finger along it.", None),
+     ("big_scoop_sharp", SAND, N + "scoop_edge/middle_scoop_sharp_PLA.3mf", "Big sharp scoop", "Only if the small scoop dug in", "For the second sand morning. It only slid? Then do not print this one.", "Five light strokes with fine sandpaper. Never drop it, never throw it. No crack where arm and blade meet.", None),
+     ("ribs_for_the_cart", SAND, N + "wheels_first/rib_ring/rib_cart_4_wheels_PLA.3mf", "Ribs for the cart's wheels", "Before the second sand morning", "Rings with ribs, two halves for each wheel. Do ribs keep a wheel from getting stuck?", "The halves close round a wheel of 13b with 8 screws M3 x 8. Sheet Ribs for the wheels, envelope 3.", None),
      ("first_black_piece", DRY, N + "faster_print/black/FIRST_BLACK_PIECE_PPACF_with_brim.3mf", "First black piece", "Before any other black part", "A short plug. It shows whether the roll is dry and the bearing fits.", "No popping while it prints. Layers hold, the plug goes into the bearing by hand.", None)]
 # Pieces that get a wider brim here than in their source file (why: risks/PRINT_RISKS.md). Only the brim, no shape and no place
 BRIM = dict(wheels_and_scoops=(8, "scoop small_scoop flat_scoop plough"), small_dart_plate_hard=(5, "on_key_2 dummy_cell_4"), small_dart_plate_soft=(5, "soft_bridge_1 soft_bridge_2"))
@@ -42,9 +46,12 @@ def wider(f, mm, names):
 sha = lambda f: hashlib.sha256(open(f, "rb").read()).hexdigest()
 WORD = "zero one two three four five six seven eight nine ten eleven twelve".split()
 SHEETS = [("Small_dart_plate.pdf", "kedge/pack_v39/print_now/TRY_TODAY_small_plate.pdf"), ("Small_screw.pdf", N + "set_before/machine/FIRST_HOUR.pdf"), ("Wheel_test_do_this_first.pdf", N + "wheel_test/WHEEL_TEST_SHEET.pdf"), ("Scoop_test.pdf", N + "table_test/TABLE_TEST_SHEET.pdf"), ("What_it_should_look_like.pdf", N + "faster_print/look/WHAT_IT_SHOULD_LOOK_LIKE.pdf")]          # the kitchen test is in none of the student's envelopes
-TAG = "1a 1b 2 3 4 5 6 7 8 9 10 11a 11b 12 13 14".split()          # the garden plate and the winch come in two halves
+def spares():
+    """the folder spare_dart_pieces: made by spares/make.py, one page and the ready files, not in the order list"""
+    d = os.path.join(H, "spares"); return [("spare_dart_pieces/00_THIS_BROKE.pdf", d + "/SPARE_PIECES.pdf")] + [("spare_dart_pieces/" + q["file"], f"{d}/ready/{q['file']}") for q in json.load(open(d + "/spares.json"))["files"]]
+TAG = "1a 1b 2 3 4 5 6 7 8 9 10 11a 11b 12 13a 13b 13c 13d 13e 14".split()          # the garden plate and the winch come in two halves
 assert len(TAG) == len(L)
-def name(t, k): return ("0" + t if len(t.rstrip("ab")) == 1 else t) + f"_{k}.3mf"
+def name(t, k): return ("0" + t if len(t.rstrip("abcde")) == 1 else t) + f"_{k}.3mf"
 def pieces(src): f, _, q = src.partition("#"); return [p for p in R.read(os.path.join(ROOT, f)) if not q or p[0] in q.split(",")]
 def file(p): return os.path.join(OUT, p["folder"], p["file"])
 def opened(f):
@@ -75,7 +82,12 @@ WRONG = f"""<h1>If a print goes wrong</h1><p class=t style="border:1.5pt solid #
 <p class=t><b>Skip</b> means: stop one piece, the others go on. Look for "Skip Objects" on the printer's screen or in the phone app. We could not check it on your printer. Not there? Pause and ask in the chat.</p>
 <p class=t><b>Print only what is missing:</b> open the file again, click each piece you do not need, press Delete, slice. One piece of 01a takes 1 h to 1 h 20. All three are ready only in the last minutes: a print that stops before leaves nothing whole.</p>
 <p class=t><b>File 01b, six pieces:</b> the same signs. The dart's drill and the thin stick fall most easily. Stopped early? The small plate is whole after 45 minutes, the flat plough after 2 hours, the other four in the last ten minutes. The first garden day does not need any of them.</p>
-<p class=t><b>The other files:</b> the same five signs. Up to 90 minutes: just print it again. Longer: print the failed piece alone. Fine hairs on the soft plastic are normal.</p>"""
+<p class=t><b>The other files:</b> the same five signs. Up to 90 minutes: just print it again. Longer: print the failed piece alone. Fine hairs on the soft plastic are normal.</p>
+<p class=t><b>A piece of the plastic dart broke?</b> Look in the folder <b>spare_dart_pieces</b>, at 00_THIS_BROKE first: most breaks need no new print.</p>"""
+def order(P):
+    """the one list of what comes when; hours of everything in 'now' from the slicer's minutes"""
+    now = [p for p in P if not p["folder"] and p["tag"] != "1b"]; h = (sum(p["minutes"] for p in now) + P[0]["minutes"]) / 60; m = {p["tag"]: p["minutes"] / 60 for p in P}
+    return f'''<div class=o><h2>The order</h2><p><b>Now, {h:.0f} hours together:</b> 1a, 1a once more, then 2 to 10 as they stand here. The soft roll goes in once, for 7, 8 and 9.</p><p><b>Only after a result:</b></p><ul><li><b>1b</b>: two garden days are done, you want a third</li><li><b>11a, 11b</b> ({m["11a"] + m["11b"]:.0f} h): the pieces of 10 fit the bearing</li><li><b>12</b>: the drill did not bite</li><li><b>13a, 13b</b> ({m["13a"] + m["13b"]:.0f} h): you can get to dry sand</li><li><b>13c</b>: the salt test with 4 is done. It dug in? <b>13d</b></li><li><b>13e</b>: the first sand morning is done</li><li><b>14</b>: the black roll dried for 12 hours</li></ul></div>'''
 def pages(P):
     """page 1 in the shape of a phone: tonight's print in five lines. Then one sheet with the prints for now, one page about failed prints, one sheet with those that wait"""
     c = cards(P); a, b = P[0], P[1]; h = '<!DOCTYPE html><meta charset=utf-8><title>Print these next</title><style>*{box-sizing:border-box;margin:0}body{font-family:"Liberation Sans",Arial;color:#000}'
@@ -84,17 +96,18 @@ def pages(P):
 <p><b>Which:</b> <span class=f>{a["file"]}</span></p><p><b>How long:</b> about {a["minutes"] / 60:.1f} hours, {a["grams"]:.0f} g of PLA.</p><p><b>What for:</b> {WORD[a["parts"]]} pieces to put into the ground and pull out with a luggage scale. Enough for the first garden day.</p>
 <p><b>How:</b> on the computer, unzip, drag the file into Bambu Studio, choose <b>Open as project</b>, change nothing, slice, print.</p><p><b>Room hotter than 30 degrees?</b> Front door open, top glass off. (Only the black roll wants both closed.)</p><p><b>Stop</b> and send a photo when time or grams are more than a quarter off. Something looks wrong later? <b>If a print goes wrong</b> is page 3 of this paper in the zip.</p>
 <p class=s><b>{R.RULE}</b></p><p class=s style="border:0;padding:0">After it: <b>the same file once more</b> (spares), then <b>{P[2]["file"]}</b>. {b["file"]} can wait. The next pages show all the others. The folder <b>wait</b> really waits.</p>'''
-    A4 = h + '''@page{size:A4;margin:9mm 9mm 7mm}body{font-size:8.4pt;line-height:1.25}h1{font-size:16pt}.t{font-size:9pt;margin:1mm 0 2mm}.g{display:grid;grid-template-columns:1fr 1fr;gap:0 5mm}.c{display:grid;grid-template-columns:29mm 1fr;gap:2mm;border-top:.8pt solid #000;padding:1.5mm 0;break-inside:avoid;min-height:%s}.c img{width:29mm}h2{font-size:10.2pt;line-height:1.1}.w{font-size:8.8pt}.n{font-weight:bold;font-size:8.8pt;margin-bottom:.5mm}.f{font:6.2pt "Liberation Mono",monospace;margin-top:.5mm}</style>'''
+    A4 = h + '''@page{size:A4;margin:9mm 9mm 7mm}body{font-size:8.4pt;line-height:1.25}h1{font-size:16pt}.t{font-size:9pt;margin:1mm 0 2mm}.g{display:grid;grid-template-columns:1fr 1fr;gap:0 5mm}.c{display:grid;grid-template-columns:29mm 1fr;gap:2mm;border-top:.8pt solid #000;padding:1.5mm 0;break-inside:avoid;min-height:%s}.c img{width:29mm}h2{font-size:10.2pt;line-height:1.1}.w{font-size:8.8pt}.o{border:1.2pt solid #000;padding:1.5mm 2.5mm;margin-top:1.5mm}.o ul{padding-left:4mm}.n{font-weight:bold;font-size:8.8pt;margin-bottom:.5mm}.f{font:6.2pt "Liberation Mono",monospace;margin-top:.5mm}</style>'''
     now = f'''<h1>Print these next</h1><p class=t>In this order, all from this folder. Drag a file into Bambu Studio, choose <b>Open as project</b>, change nothing, slice, print. Every setting is inside. Do not press Arrange or Auto orient, no plate needs supports. Main nozzle: the left one. Which roll? The file cannot know: read the label. <b>Time or grams more than a quarter off? Stop, send a photo.</b> The label of the PLA roll says Bambu PLA Basic? Choose that: up to a third less time, the same grams. Times are calculated, none of these plates has been printed yet.</p>'''
     wait = "<h1>These wait</h1><p class=t>They lie in the folder <b>wait</b>. The name of each folder inside it says what they wait for. Opened and printed like the others.</p>"
     assert P[0]["source_sha256"] == WRONG_FOR, "the garden plate has changed: slice it, look at every time in WRONG again, then set WRONG_FOR to its new sha256"
     T = "<style>table{border-collapse:collapse;width:100%;margin:1mm 0 2mm}td,th{border:.6pt solid #000;padding:.8mm 1.3mm;text-align:left;vertical-align:top;font-size:8.4pt}th{background:#eee}td:first-child{width:27mm}</style>"
-    return [phone, A4.replace("%s", "42.4mm").replace("font-size:8.4pt;line-height:1.25", "font-size:8pt;line-height:1.2") + now + f"<div class=g>{c[False]}</div>", A4.replace("%s", "49mm")  + T + WRONG, A4.replace("%s", "49mm") + wait + f"<div class=g>{c[True]}</div>"]
+    return [phone, A4.replace("%s", "42.4mm").replace("font-size:8.4pt;line-height:1.25", "font-size:8pt;line-height:1.2") + now + f"<div class=g>{c[False]}{order(P)}</div>", A4.replace("%s", "49mm")  + T + WRONG, A4.replace("%s", "44mm") + wait + f"<div class=g>{c[True]}</div>"]
 
 def make():
+    old = {}
     if os.path.isdir(OUT):                       # throw away only what this program made: files named in its own list
         for p in json.load(open(OUT + "/list.json"))["plates"] if os.path.exists(OUT + "/list.json") else []:
-            if os.path.exists(file(p)): os.remove(file(p))
+            if os.path.exists(file(p)): old[file(p)] = (sign(file(p)), open(file(p), "rb").read()); os.remove(file(p))
     P = []
     for i, (k, folder, src, *_, put) in enumerate(L, 1):
         src_file = os.path.join(ROOT, src.split("#")[0]); p = dict(nr=i, tag=TAG[i - 1], file=name(TAG[i - 1], k), folder=folder, source=src, source_sha256=sha(src_file)); os.makedirs(os.path.join(OUT, folder), exist_ok=True)
@@ -102,6 +115,7 @@ def make():
         else: shutil.copyfile(src_file, file(p))
         if put and ("#" in src or A.inside(file(p)) is None or put.get("again")): add(file(p), **{a: b for a, b in put.items() if a != "again"})          # a source that has its own settings by now is left as it is
         if k in BRIM: wider(file(p), *BRIM[k])
+        if file(p) in old and old[file(p)][0] == sign(file(p)): open(file(p), "wb").write(old[file(p)][1])          # the program gives new random ID numbers every time: nothing else new, then the old file stays
         P.append(p)
     from concurrent.futures import ProcessPoolExecutor
     with ProcessPoolExecutor(3) as ex:
@@ -121,12 +135,12 @@ def paper(P):
     os.makedirs(OUT + "/sheets", exist_ok=True); [shutil.copyfile(os.path.join(ROOT, f), f"{OUT}/sheets/{n}") for n, f in SHEETS]
     shutil.copyfile(f"{OUT}/{PAGE}", H + "/PRINT_THESE_NEXT.pdf")
     with zipfile.ZipFile(ZIP, "w", zipfile.ZIP_DEFLATED) as z:
-        for a, f in [(PAGE, f"{OUT}/{PAGE}")] + [("sheets/" + n, f"{OUT}/sheets/{n}") for n, _ in SHEETS] + [(os.path.join(p["folder"], p["file"]), file(p)) for p in P]: z.writestr(zipfile.ZipInfo("Print these next/" + a, (2026, 12, 24, 0, 0, 0)), open(f, "rb").read(), zipfile.ZIP_DEFLATED)
+        for a, f in [(PAGE, f"{OUT}/{PAGE}")] + [("sheets/" + n, f"{OUT}/sheets/{n}") for n, _ in SHEETS] + [(os.path.join(p["folder"], p["file"]), file(p)) for p in P] + spares(): z.writestr(zipfile.ZipInfo("Print these next/" + a, (2026, 12, 24, 0, 0, 0)), open(f, "rb").read(), zipfile.ZIP_DEFLATED)
 
 def said():
     """minutes and grams of every plate as the page says them, read out of the PDF"""
     t = re.sub(r"\s+", " ", subprocess.run(["pdftotext", "-raw", f"{OUT}/{PAGE}", "-"], capture_output=True, text=True, check=True).stdout)
-    return {n: (int(m), int(g)) for n, m, g in re.findall(r"(?<![\d.])(\d{1,2}[ab]?)\. [A-Z][^.]*?(?:\. [A-Z][^.]*?)? (\d+) minutes(?: \(\d+ h \d\d\))?, (\d+) g,", t)}
+    return {n: (int(m), int(g)) for n, m, g in re.findall(r"(?<![\d.])(\d{1,2}[a-e]?)\. [A-Z][^.]*?(?:\. [A-Z][^.]*?)? (\d+) minutes(?: \(\d+ h \d\d\))?, (\d+) g,", t)}
 
 def quick():
     """without the real program: folder, list, page and zip belong together, nothing is older than its source. Returns the faults"""
@@ -134,7 +148,9 @@ def quick():
     if sorted(S) != sorted(TAG): bad.append(f"the page names plates {sorted(S)}")
     drawn = {q["tag"]: q["sha256"] for q in json.load(open(H + "/look/look.json"))}; bad += [p["file"] + ": the pictures of look/ are older, run look/make.py, then page" for p in P if not p["folder"] and drawn.get(p["tag"]) != p["sha256"]]
     with zipfile.ZipFile(ZIP) as z:
-        if len(z.namelist()) != len(P) + 1 + len(SHEETS): bad.append("the zip has another number of files")
+        if len(z.namelist()) != len(P) + 1 + len(SHEETS) + len(spares()): bad.append("the zip has another number of files")
+        for n, q in spares():
+            if z.read("Print these next/" + n) != open(q, "rb").read(): bad.append(n + ": the spare piece has changed, run page again")
         for n, q in SHEETS:
             if z.read("Print these next/sheets/" + n) != open(os.path.join(ROOT, q), "rb").read(): bad.append(n + ": the sheet has changed, run make again")
         for p in P:

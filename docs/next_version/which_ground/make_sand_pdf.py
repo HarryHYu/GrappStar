@@ -70,7 +70,7 @@ LONG = f"""<h1>Second day: one morning on sand (the long test, not "morning 2")<
 <li><b>The same two on the firm sand.</b> Film scale and marks, take the numbers from the film. Before you start: 2 litres of water must show about 2.0 kg.</li></ol>
 <p style="margin-top:5px">Date ______________ Place ____________________________ Loose sand goes down to ______ cm. The firm sand is: trodden / damp / crusted</p>
 <table class=big><tr><th class=l>Highest pull in kg</th>{R}<th>our guess</th></tr>
-{row("Cart 2 kg, loose", "2.1 (1.6 to 6)")}{row("Cart 5 kg, loose", "4.8 (4 to 11.5)")}{row("Cart 10 kg, loose", "9.3 (8 to 21)")}
+{row("Cart 2 kg, loose", "1.8 (1 to 6)")}{row("Cart 5 kg, loose", "4.1 (2.5 to 11.5)")}{row("Cart 10 kg, loose", "7.9 (5 to 21)")}
 {row("Scoop, loose, first 5 cm", "0.3 (0.2 to 0.8)")}{row("<b>Scoop, loose, 60 to 120 cm</b>", "<b>5.5 (3 to 7)</b>")}{row("Plough, loose, first 5 cm", "")}{row("<b>Plough, loose, 60 to 120 cm</b>", "<b>0.4 (0 to 1)</b>")}
 {row("Scoop, firm, first 5 cm", "", " class=f")}{row("<b>Scoop, firm, 60 to 120 cm</b>", "nobody knows", " class=f")}{row("Plough, firm, first 5 cm", "", " class=f")}{row("<b>Plough, firm, 60 to 120 cm</b>", "nobody knows", " class=f")}
 {row("Limit, stone, broke, skated? Which?", "")}</table>

@@ -32,7 +32,7 @@ def stick(sx, deg, side, off=10.5, thick=10., low=40, high=280):
 def turned_wheel(sx, deg):
     m = place(wheel(), sx, 1); m.apply_translation((-sx*XA, 0, -R)); m.apply_transform(trimesh.transformations.rotation_matrix(math.radians(deg), [0, 1, 0])); m.apply_translation((sx*XA, 0, R)); return m
 if __name__ == "__main__":
-    print("A. WHAT BREAKS FIRST: kg on the scale, solid print. Stop 15 kg locked, 6 kg turned; we expect 5.0 kg locked (4 to 11.5)")
+    print("A. WHAT BREAKS FIRST: kg on the scale, solid print. Stop 15 kg locked, 6 kg turned; we expect 4.3 kg locked (2.5 to 11.5)")
     print(f"{'':52s} one wheel holds all            two share      four share\n{'':52s} new, cold / tired / tired, 40 deg")
     for n, s in one_wheel(): a = breaks(s); print(f"  {n:50s} {a:5.0f} / {a*TIRED:4.0f} / {a*TIRED*WARM:4.0f} {'':14s} {2*a*TIRED:4.0f} {'':10s} {4*a*TIRED:4.0f}")
     a = breaks(EYE); print(f"  {'eye for the cord (all wheels)':50s} {a:5.0f} / {a*TIRED:4.0f} / {a*TIRED*WARM:4.0f}")

@@ -19,16 +19,17 @@ def wall(d_cm, b_cm, wheels=4):
     """kg of extra push for the sand in front of wheels dug in to the axle (textbook wedge, 3 wide)"""
     kp = math.tan(math.radians(45+17))**2; return wheels*3*.5*kp*15000*(d_cm/200)**2*(b_cm/100)/G
 def locked(d_cm, b_cm, m):
-    """best guess, highest pull.  0.9 x weight: MEASURED for one locked wheel, 2 to 4.5 cm deep (Fujiwara 2020). It already holds some of the wall, so only half of the wall is added"""
-    return .9*m+wall(d_cm, b_cm)/2
+    """best guess, highest pull.  0.76 x weight: mean of three laboratories, one locked wheel each, 2 to 4.5 cm deep, 0.90 / 0.77 / 0.61 (locked_from_half.py; until 24 Dec 2026 only the first, 0.9). It already holds some of the wall, so only half of the wall is added"""
+    return .76*m+wall(d_cm, b_cm)/2
 def prediction():
-    P = {"note": "[best, low, high] in kg on the scale, dry loose sand, before any pull. 5 kg cart, 4 wheels, dug in to the axle", "made": "24 Dec 2026, third version",
+    P = {"note": "[best, low, high] in kg on the scale, dry loose sand, before any pull. 5 kg cart, 4 wheels, dug in to the axle", "made": "24 Dec 2026, fourth version, before any pull",
          "withdrawn": "first version of 24 Dec, cart with locked wheels 5 / 10 / 15 cm: 3.1 / 4.1 / 6.6. Too low: it rested on one jerked car", "one scoop": [5.5, 3.0, 7.0], "scoop stop": 7, "changed": "scoop stop and upper end 8 -> 7 kg, for strength, before any pull",
-         "cart free": [2.8, 1.3, 5.5], "cart free, first guess": [2.5, 1.0, 5.0], "end locked": [4.5, 3.5, 6.0], "end free": [2.0, .5, 4.0], "why free changed": "24 Dec 2026, before any pull: the newer sum of ../wheel_test/predict.txt is for the printed cart", "free wheels": "judgement, no measurement", "cart turned": [1.7, .7, 4.2], "helper push": PUSH, "turned": "added 23 Dec 2026, before any pull. With the helper's push added; on the scale 1.0 (0 to 3.5)",
+         "cart free": [2.8, 1.3, 5.5], "cart free, first guess": [2.5, 1.0, 5.0], "end locked": [3.8, 2.5, 6.0], "end free": [2.0, .5, 4.0], "why free changed": "24 Dec 2026, before any pull: the newer sum of ../wheel_test/predict.txt is for the printed cart", "free wheels": "judgement, no measurement", "cart turned": [1.7, .7, 4.2], "helper push": PUSH, "turned": "added 23 Dec 2026, before any pull. With the helper's push added; on the scale 1.0 (0 to 3.5)",
          "cart half speed": [3.5, 2.0, 7.0], "half speed to 10 cm": [4.5, 2.5, 8.0], "half speed": "added 24 Dec 2026, before any pull. On the scale, highest up to 4 cm and up to 10 cm. The hands hold back: about 0.3 kg too much (0 to 0.5)", "half speed / turned": 1.8}
-    for d, b in WIDTH.items(): P[f"cart locked {d} cm"] = [round(locked(d, b, 5), 1), 4.0, 11.5]
-    d, b = PRINTED["wheel_cm"], PRINTED["wheel_width_cm"]; old, c = P["cart locked 10 cm"], [round(locked(d, b, 5), 1), 4.0, 11.5]; P["cart locked printed"] = c
+    for d, b in WIDTH.items(): P[f"cart locked {d} cm"] = [round(locked(d, b, 5), 1), 2.5, 11.5]
+    d, b = PRINTED["wheel_cm"], PRINTED["wheel_width_cm"]; old, c = P["cart locked 10 cm"], [round(locked(d, b, 5), 1), 2.5, 11.5]; P["cart locked printed"] = c
     P["why two numbers"] = f"24 Dec 2026, before any pull: for {WIDTH[10]:g} cm wide wheels we said {old[0]} kg; the printed cart has {b:g} cm wide wheels, so the guess is about {c[0]} kg ({c[1]:g} to {c[2]:g})"
+    P["why locked changed"] = "24 Dec 2026, before any pull and before anybody signed: until then 5.0 and 5.7 (4 to 11.5), end 4.5 (3.5 to 6), from one laboratory (0.84 to 0.97 of the weight). Two others measured 0.71 to 0.82 and 0.51 to 0.68: ../../report/pull_to_weight, locked_from_half.py"
     f = P["cart free"]; s = P["one scoop"]; q = lambda a, b: [round(a[0]/b[0], 1), round(a[1]/b[2], 1), round(a[2]/b[1], 1)]
     P["locked / free"], P["scoop / locked"], P["scoop / free"] = q(c, f), q(s, c), q(s, f); return P
 def push(fn):

@@ -6,7 +6,7 @@ The sheet itself: [HOW_HARD_TO_PULL.md](HOW_HARD_TO_PULL.md). Here are all numbe
 
 **Does our range hold?**
 
-- **Wheels dead, dug in to the axles: it fits the rules of thumb, but no measurement tests it.** Ours is 0.8 to 2.3, middle 1.3 (5 kg rover). The army says 1 up to the hub and 2 above it, a winch maker 1.25 for dead wheels in soft sand. Everything measured is 1.07 or less, but there the wheels sat shallow or nobody says how deep.
+- **Wheels dead, dug in to the axles: it fits the rules of thumb, but no measurement tests it.** Ours is 0.5 to 2.3, middle 1.3 (5 kg rover; the low end was 0.8 until the evening of 24 December, rows 9 to 11). The army says 1 up to the hub and 2 above it, a winch maker 1.25 for dead wheels in soft sand. Everything measured is 1.07 or less, but there the wheels sat shallow or nobody says how deep.
 - **Wheels turning slowly: open, the evidence points both ways.** Ours is 0 to 0.8, middle 0.3. Above our middle lie 0.57 (one jerk on a car that drove along) and 0.6 (army rule, tracks up to the hub in mud, **not for wheels**. Deeper it would be 1.2, outside our range). For one small wheel in a laboratory, not dug in, 0.27 to 0.37 and less. **So we say 0.3 and beside it "careful: 0.6".** The 0.6 is our choice, no proof.
 - **Wheels rolling freely: weak, but nothing clear against it.** Ours is 0.25 to 1.1, middle 0.55 (5 kg cart). Two rules for wheels that can roll give 0.5 and 1. If the army's 2 for "over the hub" also counts for wheels that roll, we are too kind there.
 
@@ -55,7 +55,7 @@ All on level ground, as far as the source says. **Slope** comes on top: the winc
 
 ## 3. If somebody asks for the best published value
 
-- **Measured, small and close to ours: about 0.9 times the weight** (0.78 to 1.07), one locked wheel in dry sand, not deep (row 9).
+- **Measured, small and close to ours: 0.5 to 0.97 times the weight,** one locked wheel, not deep, three laboratories: about 0.9, 0.77 and 0.6 (rows 9 to 11).
 - **Rule of thumb: 1 times the weight** up to the hub, 2 above it (rows 1 and 2). The army of 1962 stayed at 1 up to the top of the wheels.
 - **Measured on a whole stuck vehicle in sand: 0.8, and 0.57 with its own drive,** single jerks by a car magazine, not a laboratory (rows 7 and 12).
 - **A whole small rover, dug in, with a measured pull: we found none.** A slow pull on a dug in vehicle while its wheels turn slowly: none for any size.

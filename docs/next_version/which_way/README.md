@@ -18,7 +18,7 @@ The page: [WHICH_WAY.pdf](WHICH_WAY.pdf), one A4.
 
 **What would change our mind** (3 kg rover, of 100, from `break_it.txt`; the pull is that of the 5 kg cart with turned wheels):
 
-- **No machine, 58, falls to 39** if the cart needs under 0.75 kg on sand morning 1 (0.15 of its weight), **rises to 98** if turned wheels need as much as blocked ones.
+- **No machine, 58, falls to 39** if the cart needs under 0.75 kg on sand morning 1 (0.15 of its weight), **rises to 89 or 98** if turned wheels need as much as blocked ones.
 - **No machine falls to 34** if the scoop holds in every sand, and twice what we think (morning 2 stops at 7 kg, so it can only say "at least"), **rises to 90** if it never holds.
 - **Scoop, 32: 46 or 2** by the same pull on morning 1, **56 or 0** by its own pulls on morning 2.
 - **Small screw, 10: 68** if it holds 2.5 kg pressed with 0.9 kg wherever it is tried in the first hour, **0** if nowhere.
@@ -55,7 +55,7 @@ The kilos are one and a half times (reserve 1.5) the pull of rover plus 0.45 kg 
 
 1. **No machine wins, and the order below it has turned round.** The scoop's 32 are all laid out by hand (corrected on 24 December, see the top).
 2. **Two reasons.** Turning leaves about half of the push (45 to 64 %), not almost nothing. And a 3 kg rover can press with 0.9 kg, not with the 1.5 kg of the first test sheet. With 1.5 kg the screw would get 27.
-3. **New in version 5: the wheels.** My guess is replaced by limits that others measured: [WHEELS_MEASURED.md](WHEELS_MEASURED.md). "No machine" goes from 54 to 58. **It depends most on what the wheels do while the winch pulls: 98 if they are blocked, 39 to 41 if they turn.** So let them turn a little faster than the line comes in.
+3. **New in version 5: the wheels.** My guess is replaced by limits that others measured: [WHEELS_MEASURED.md](WHEELS_MEASURED.md). "No machine" goes from 54 to 58. **It depends most on what the wheels do while the winch pulls: 89 to 98 if they are blocked, 39 to 41 if they turn.** So let them turn a little faster than the line comes in.
 4. **The better formula for the hold does not save the screw.** It holds well where it is deep, but it does not get deep.
 5. **The order of the tests stays.** The first hour is the cheapest door: 13 % of the doubt. The sand day takes away 40 % in 6 hours.
 6. **In 38 of the 58 "no machine" places one would have been just strong enough,** nearly always the scoop. The doors are strict on purpose.

@@ -55,7 +55,7 @@ def words():
                 "Point on the ground, drill leaning about 45 degrees. Push a little (150 g) and turn slowly, up to 40 turns (two dents on the thick end: turn right, one: left). Film it. **Past 2 cm and still going: ONE yes of 3.** Never push harder than 1 kg. Sheets 5 and 6."]),
               ("Print the garden plate", ("garden_pieces.png", "The nine pieces for the garden test"),
                [f"File: `{first['file']}` in `docs/next_version/faster_print/Print_these_next.zip` (sheet 9). PLA, {hm(first['minutes'])}, {first['grams']:.0f} g. **Open as project**, change nothing, slice, print.",
-                f"Next: `{rest['file']}`, {hm(rest['minutes'])}. Then `{zipped[SCREW]}`, {small} minutes: its test, sheet 10, is for a free hour."]),
+                f"Next: the same file once more, spares for the garden. Then `{zipped[SCREW]}`, {small} minutes: its test, sheet 10, is for a free hour. `{rest['file']}` can wait."]),
               ("While it prints: one photo, five things, one ruler", ("five_things.svg", "Five things and a ruler on white paper"),
                [["White paper on the table. Lay on it: the steel ring bearing, two screws, two brass inserts, the small computer board, the motor driver.",
                  "Put a ruler beside them.", "Phone straight above, 40 cm high. One photo. You measure nothing."]]),

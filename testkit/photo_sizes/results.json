@@ -1,0 +1,1792 @@
+{
+ "scenes": 24,
+ "things": {
+  "60 cm, zoom 2x, soft light": {
+   "height known": {
+    "bearing_od": {
+     "p95": 0.295,
+     "mean": -0.078,
+     "worst": 0.33,
+     "said": 0.374,
+     "inside": 1.0,
+     "n": 24
+    },
+    "bearing_hole": {
+     "p95": 0.091,
+     "mean": 0.034,
+     "worst": 0.395,
+     "said": 0.366,
+     "inside": 0.958,
+     "n": 24
+    },
+    "insert_standing_d": {
+     "p95": 0.501,
+     "mean": 0.122,
+     "worst": 0.579,
+     "said": 0.476,
+     "inside": 0.917,
+     "n": 24
+    },
+    "insert_lying_l": {
+     "p95": 0.429,
+     "mean": 0.197,
+     "worst": 0.537,
+     "said": 0.447,
+     "inside": 0.958,
+     "n": 24
+    },
+    "insert_lying_d": {
+     "p95": 0.214,
+     "mean": 0.118,
+     "worst": 0.409,
+     "said": 0.447,
+     "inside": 1.0,
+     "n": 24
+    },
+    "screw_all": {
+     "p95": 0.365,
+     "mean": 0.192,
+     "worst": 0.435,
+     "said": 0.447,
+     "inside": 1.0,
+     "n": 24
+    },
+    "screw_head": {
+     "p95": 0.12,
+     "mean": 0.087,
+     "worst": 0.13,
+     "said": 0.447,
+     "inside": 1.0,
+     "n": 24
+    },
+    "board_w": {
+     "p95": 0.247,
+     "mean": 0.136,
+     "worst": 0.272,
+     "said": 0.448,
+     "inside": 1.0,
+     "n": 24
+    },
+    "board_l": {
+     "p95": 0.154,
+     "mean": 0.096,
+     "worst": 0.191,
+     "said": 0.448,
+     "inside": 1.0,
+     "n": 24
+    }
+   },
+   "height forgotten": {
+    "bearing_od": {
+     "p95": 1.331,
+     "mean": 0.962,
+     "worst": 1.387,
+     "said": 0.374,
+     "inside": 0.0,
+     "n": 24
+    },
+    "bearing_hole": {
+     "p95": 0.898,
+     "mean": 0.536,
+     "worst": 1.014,
+     "said": 0.366,
+     "inside": 0.0,
+     "n": 24
+    },
+    "insert_standing_d": {
+     "p95": 0.566,
+     "mean": 0.263,
+     "worst": 0.594,
+     "said": 0.476,
+     "inside": 0.875,
+     "n": 24
+    },
+    "insert_lying_l": {
+     "p95": 0.616,
+     "mean": 0.272,
+     "worst": 0.726,
+     "said": 0.447,
+     "inside": 0.833,
+     "n": 24
+    },
+    "insert_lying_d": {
+     "p95": 0.238,
+     "mean": 0.135,
+     "worst": 0.283,
+     "said": 0.447,
+     "inside": 1.0,
+     "n": 24
+    },
+    "screw_all": {
+     "p95": 0.478,
+     "mean": 0.285,
+     "worst": 0.56,
+     "said": 0.447,
+     "inside": 0.917,
+     "n": 24
+    },
+    "screw_head": {
+     "p95": 0.162,
+     "mean": 0.095,
+     "worst": 0.319,
+     "said": 0.447,
+     "inside": 1.0,
+     "n": 24
+    },
+    "board_w": {
+     "p95": 0.278,
+     "mean": 0.192,
+     "worst": 0.3,
+     "said": 0.448,
+     "inside": 1.0,
+     "n": 24
+    },
+    "board_l": {
+     "p95": 0.197,
+     "mean": 0.128,
+     "worst": 0.206,
+     "said": 0.448,
+     "inside": 1.0,
+     "n": 24
+    }
+   },
+   "lens number lost": {
+    "bearing_od": {
+     "p95": 1.399,
+     "mean": -1.116,
+     "worst": 1.487,
+     "said": 1.594,
+     "inside": 1.0,
+     "n": 24
+    },
+    "bearing_hole": {
+     "p95": 0.469,
+     "mean": -0.361,
+     "worst": 0.475,
+     "said": 0.752,
+     "inside": 1.0,
+     "n": 24
+    },
+    "insert_standing_d": {
+     "p95": 0.304,
+     "mean": 0.09,
+     "worst": 0.456,
+     "said": 0.483,
+     "inside": 1.0,
+     "n": 24
+    },
+    "insert_lying_l": {
+     "p95": 0.434,
+     "mean": 0.18,
+     "worst": 0.541,
+     "said": 0.452,
+     "inside": 0.958,
+     "n": 24
+    },
+    "insert_lying_d": {
+     "p95": 0.268,
+     "mean": 0.088,
+     "worst": 0.384,
+     "said": 0.451,
+     "inside": 1.0,
+     "n": 24
+    },
+    "screw_all": {
+     "p95": 0.384,
+     "mean": 0.155,
+     "worst": 0.474,
+     "said": 0.478,
+     "inside": 0.958,
+     "n": 24
+    },
+    "screw_head": {
+     "p95": 0.1,
+     "mean": 0.07,
+     "worst": 0.112,
+     "said": 0.454,
+     "inside": 1.0,
+     "n": 24
+    },
+    "board_w": {
+     "p95": 0.279,
+     "mean": 0.12,
+     "worst": 0.35,
+     "said": 0.517,
+     "inside": 1.0,
+     "n": 24
+    },
+    "board_l": {
+     "p95": 0.16,
+     "mean": 0.089,
+     "worst": 0.169,
+     "said": 0.498,
+     "inside": 1.0,
+     "n": 24
+    }
+   }
+  },
+  "60 cm, zoom 2x, one lamp": {
+   "height known": {
+    "bearing_od": {
+     "p95": 0.404,
+     "mean": -0.238,
+     "worst": 0.585,
+     "said": 0.374,
+     "inside": 0.917,
+     "n": 24
+    },
+    "bearing_hole": {
+     "p95": 0.091,
+     "mean": 0.034,
+     "worst": 0.395,
+     "said": 0.366,
+     "inside": 0.958,
+     "n": 24
+    },
+    "insert_standing_d": {
+     "p95": 0.482,
+     "mean": 0.088,
+     "worst": 0.492,
+     "said": 0.476,
+     "inside": 0.875,
+     "n": 24
+    },
+    "insert_lying_l": {
+     "p95": 0.569,
+     "mean": 0.146,
+     "worst": 0.584,
+     "said": 0.447,
+     "inside": 0.875,
+     "n": 24
+    },
+    "insert_lying_d": {
+     "p95": 0.359,
+     "mean": 0.127,
+     "worst": 0.414,
+     "said": 0.447,
+     "inside": 1.0,
+     "n": 24
+    },
+    "screw_all": {
+     "p95": 0.403,
+     "mean": 0.217,
+     "worst": 0.464,
+     "said": 0.447,
+     "inside": 0.958,
+     "n": 24
+    },
+    "screw_head": {
+     "p95": 0.135,
+     "mean": 0.105,
+     "worst": 0.14,
+     "said": 0.447,
+     "inside": 1.0,
+     "n": 24
+    },
+    "board_w": {
+     "p95": 0.272,
+     "mean": 0.16,
+     "worst": 0.29,
+     "said": 0.448,
+     "inside": 1.0,
+     "n": 24
+    },
+    "board_l": {
+     "p95": 0.205,
+     "mean": 0.113,
+     "worst": 0.308,
+     "said": 0.448,
+     "inside": 1.0,
+     "n": 24
+    }
+   },
+   "height forgotten": {
+    "bearing_od": {
+     "p95": 1.168,
+     "mean": 0.866,
+     "worst": 1.31,
+     "said": 0.374,
+     "inside": 0.042,
+     "n": 24
+    },
+    "bearing_hole": {
+     "p95": 0.898,
+     "mean": 0.536,
+     "worst": 1.014,
+     "said": 0.366,
+     "inside": 0.0,
+     "n": 24
+    },
+    "insert_standing_d": {
+     "p95": 0.59,
+     "mean": 0.223,
+     "worst": 0.638,
+     "said": 0.476,
+     "inside": 0.708,
+     "n": 24
+    },
+    "insert_lying_l": {
+     "p95": 0.698,
+     "mean": 0.184,
+     "worst": 0.755,
+     "said": 0.447,
+     "inside": 0.875,
+     "n": 24
+    },
+    "insert_lying_d": {
+     "p95": 0.315,
+     "mean": 0.14,
+     "worst": 0.359,
+     "said": 0.447,
+     "inside": 1.0,
+     "n": 24
+    },
+    "screw_all": {
+     "p95": 0.516,
+     "mean": 0.291,
+     "worst": 0.576,
+     "said": 0.447,
+     "inside": 0.875,
+     "n": 24
+    },
+    "screw_head": {
+     "p95": 0.182,
+     "mean": 0.132,
+     "worst": 0.186,
+     "said": 0.447,
+     "inside": 1.0,
+     "n": 24
+    },
+    "board_w": {
+     "p95": 0.294,
+     "mean": 0.211,
+     "worst": 0.296,
+     "said": 0.448,
+     "inside": 1.0,
+     "n": 24
+    },
+    "board_l": {
+     "p95": 0.248,
+     "mean": 0.166,
+     "worst": 0.262,
+     "said": 0.448,
+     "inside": 1.0,
+     "n": 24
+    }
+   },
+   "lens number lost": {
+    "bearing_od": {
+     "p95": 1.508,
+     "mean": -1.275,
+     "worst": 1.738,
+     "said": 1.586,
+     "inside": 0.958,
+     "n": 24
+    },
+    "bearing_hole": {
+     "p95": 0.469,
+     "mean": -0.361,
+     "worst": 0.475,
+     "said": 0.752,
+     "inside": 1.0,
+     "n": 24
+    },
+    "insert_standing_d": {
+     "p95": 0.41,
+     "mean": 0.044,
+     "worst": 0.424,
+     "said": 0.484,
+     "inside": 1.0,
+     "n": 24
+    },
+    "insert_lying_l": {
+     "p95": 0.452,
+     "mean": 0.121,
+     "worst": 0.476,
+     "said": 0.453,
+     "inside": 0.958,
+     "n": 24
+    },
+    "insert_lying_d": {
+     "p95": 0.313,
+     "mean": 0.074,
+     "worst": 0.417,
+     "said": 0.452,
+     "inside": 1.0,
+     "n": 24
+    },
+    "screw_all": {
+     "p95": 0.408,
+     "mean": 0.164,
+     "worst": 0.5,
+     "said": 0.478,
+     "inside": 0.958,
+     "n": 24
+    },
+    "screw_head": {
+     "p95": 0.124,
+     "mean": 0.089,
+     "worst": 0.134,
+     "said": 0.455,
+     "inside": 1.0,
+     "n": 24
+    },
+    "board_w": {
+     "p95": 0.299,
+     "mean": 0.144,
+     "worst": 0.338,
+     "said": 0.517,
+     "inside": 1.0,
+     "n": 24
+    },
+    "board_l": {
+     "p95": 0.211,
+     "mean": 0.121,
+     "worst": 0.216,
+     "said": 0.499,
+     "inside": 1.0,
+     "n": 24
+    }
+   }
+  },
+  "40 cm, no zoom, one lamp": {
+   "height known": {
+    "bearing_od": {
+     "p95": 0.375,
+     "mean": -0.208,
+     "worst": 0.481,
+     "said": 0.4,
+     "inside": 0.958,
+     "n": 24
+    },
+    "bearing_hole": {
+     "p95": 0.304,
+     "mean": 0.049,
+     "worst": 0.539,
+     "said": 0.391,
+     "inside": 0.958,
+     "n": 24
+    },
+    "insert_standing_d": {
+     "p95": 0.647,
+     "mean": 0.091,
+     "worst": 0.711,
+     "said": 0.496,
+     "inside": 0.583,
+     "n": 24
+    },
+    "insert_lying_l": {
+     "p95": 0.621,
+     "mean": 0.127,
+     "worst": 0.771,
+     "said": 0.467,
+     "inside": 0.792,
+     "n": 24
+    },
+    "insert_lying_d": {
+     "p95": 0.441,
+     "mean": 0.161,
+     "worst": 0.532,
+     "said": 0.467,
+     "inside": 0.958,
+     "n": 24
+    },
+    "screw_all": {
+     "p95": 0.498,
+     "mean": 0.249,
+     "worst": 0.63,
+     "said": 0.467,
+     "inside": 0.875,
+     "n": 24
+    },
+    "screw_head": {
+     "p95": 0.339,
+     "mean": 0.076,
+     "worst": 0.38,
+     "said": 0.467,
+     "inside": 1.0,
+     "n": 24
+    },
+    "board_w": {
+     "p95": 0.358,
+     "mean": 0.21,
+     "worst": 0.372,
+     "said": 0.469,
+     "inside": 1.0,
+     "n": 24
+    },
+    "board_l": {
+     "p95": 0.39,
+     "mean": 0.079,
+     "worst": 0.403,
+     "said": 0.468,
+     "inside": 1.0,
+     "n": 24
+    }
+   },
+   "height forgotten": {
+    "bearing_od": {
+     "p95": 1.649,
+     "mean": 1.457,
+     "worst": 2.012,
+     "said": 0.4,
+     "inside": 0.0,
+     "n": 24
+    },
+    "bearing_hole": {
+     "p95": 1.284,
+     "mean": 0.816,
+     "worst": 1.379,
+     "said": 0.391,
+     "inside": 0.0,
+     "n": 24
+    },
+    "insert_standing_d": {
+     "p95": 0.812,
+     "mean": 0.263,
+     "worst": 0.91,
+     "said": 0.495,
+     "inside": 0.583,
+     "n": 24
+    },
+    "insert_lying_l": {
+     "p95": 0.435,
+     "mean": 0.069,
+     "worst": 0.85,
+     "said": 0.467,
+     "inside": 0.958,
+     "n": 24
+    },
+    "insert_lying_d": {
+     "p95": 0.561,
+     "mean": 0.212,
+     "worst": 0.569,
+     "said": 0.467,
+     "inside": 0.792,
+     "n": 24
+    },
+    "screw_all": {
+     "p95": 0.661,
+     "mean": 0.336,
+     "worst": 0.692,
+     "said": 0.467,
+     "inside": 0.75,
+     "n": 24
+    },
+    "screw_head": {
+     "p95": 0.323,
+     "mean": 0.092,
+     "worst": 0.881,
+     "said": 0.467,
+     "inside": 0.958,
+     "n": 24
+    },
+    "board_w": {
+     "p95": 0.395,
+     "mean": 0.237,
+     "worst": 0.424,
+     "said": 0.469,
+     "inside": 1.0,
+     "n": 24
+    },
+    "board_l": {
+     "p95": 0.329,
+     "mean": 0.23,
+     "worst": 0.357,
+     "said": 0.468,
+     "inside": 1.0,
+     "n": 24
+    }
+   },
+   "lens number lost": {
+    "bearing_od": {
+     "p95": 0.491,
+     "mean": -0.18,
+     "worst": 0.692,
+     "said": 1.36,
+     "inside": 1.0,
+     "n": 24
+    },
+    "bearing_hole": {
+     "p95": 0.559,
+     "mean": 0.104,
+     "worst": 0.694,
+     "said": 0.679,
+     "inside": 1.0,
+     "n": 24
+    },
+    "insert_standing_d": {
+     "p95": 0.499,
+     "mean": 0.161,
+     "worst": 0.561,
+     "said": 0.501,
+     "inside": 0.917,
+     "n": 24
+    },
+    "insert_lying_l": {
+     "p95": 0.644,
+     "mean": 0.018,
+     "worst": 0.706,
+     "said": 0.471,
+     "inside": 0.833,
+     "n": 24
+    },
+    "insert_lying_d": {
+     "p95": 0.472,
+     "mean": 0.092,
+     "worst": 0.536,
+     "said": 0.47,
+     "inside": 0.917,
+     "n": 24
+    },
+    "screw_all": {
+     "p95": 0.402,
+     "mean": 0.146,
+     "worst": 0.462,
+     "said": 0.491,
+     "inside": 1.0,
+     "n": 24
+    },
+    "screw_head": {
+     "p95": 0.268,
+     "mean": 0.092,
+     "worst": 0.423,
+     "said": 0.473,
+     "inside": 1.0,
+     "n": 24
+    },
+    "board_w": {
+     "p95": 0.39,
+     "mean": 0.177,
+     "worst": 0.467,
+     "said": 0.529,
+     "inside": 1.0,
+     "n": 24
+    },
+    "board_l": {
+     "p95": 0.284,
+     "mean": 0.084,
+     "worst": 0.382,
+     "said": 0.511,
+     "inside": 1.0,
+     "n": 24
+    }
+   }
+  },
+  "26 cm, no zoom, one lamp": {
+   "height known": {
+    "bearing_od": {
+     "p95": 0.395,
+     "mean": -0.298,
+     "worst": 0.476,
+     "said": 0.375,
+     "inside": 0.833,
+     "n": 24
+    },
+    "bearing_hole": {
+     "p95": 0.065,
+     "mean": -0.024,
+     "worst": 0.087,
+     "said": 0.359,
+     "inside": 1.0,
+     "n": 24
+    },
+    "insert_standing_d": {
+     "p95": 0.248,
+     "mean": -0.021,
+     "worst": 0.471,
+     "said": 0.47,
+     "inside": 0.958,
+     "n": 24
+    },
+    "insert_lying_l": {
+     "p95": 0.529,
+     "mean": 0.104,
+     "worst": 0.554,
+     "said": 0.441,
+     "inside": 0.833,
+     "n": 24
+    },
+    "insert_lying_d": {
+     "p95": 0.344,
+     "mean": 0.144,
+     "worst": 0.384,
+     "said": 0.441,
+     "inside": 1.0,
+     "n": 24
+    },
+    "screw_all": {
+     "p95": 0.381,
+     "mean": 0.226,
+     "worst": 0.385,
+     "said": 0.441,
+     "inside": 1.0,
+     "n": 24
+    },
+    "screw_head": {
+     "p95": 0.144,
+     "mean": 0.1,
+     "worst": 0.145,
+     "said": 0.441,
+     "inside": 1.0,
+     "n": 24
+    },
+    "board_w": {
+     "p95": 0.331,
+     "mean": 0.207,
+     "worst": 0.365,
+     "said": 0.444,
+     "inside": 1.0,
+     "n": 24
+    },
+    "board_l": {
+     "p95": 0.228,
+     "mean": 0.13,
+     "worst": 0.241,
+     "said": 0.443,
+     "inside": 1.0,
+     "n": 24
+    }
+   },
+   "height forgotten": {
+    "bearing_od": {
+     "p95": 2.542,
+     "mean": 2.393,
+     "worst": 3.089,
+     "said": 0.377,
+     "inside": 0.0,
+     "n": 24
+    },
+    "bearing_hole": {
+     "p95": 1.204,
+     "mean": 1.142,
+     "worst": 1.699,
+     "said": 0.36,
+     "inside": 0.0,
+     "n": 24
+    },
+    "insert_standing_d": {
+     "p95": 0.456,
+     "mean": 0.133,
+     "worst": 0.676,
+     "said": 0.47,
+     "inside": 0.958,
+     "n": 24
+    },
+    "insert_lying_l": {
+     "p95": 0.521,
+     "mean": 0.167,
+     "worst": 0.671,
+     "said": 0.441,
+     "inside": 0.917,
+     "n": 24
+    },
+    "insert_lying_d": {
+     "p95": 0.321,
+     "mean": 0.133,
+     "worst": 0.332,
+     "said": 0.441,
+     "inside": 1.0,
+     "n": 24
+    },
+    "screw_all": {
+     "p95": 0.713,
+     "mean": 0.413,
+     "worst": 0.742,
+     "said": 0.441,
+     "inside": 0.625,
+     "n": 24
+    },
+    "screw_head": {
+     "p95": 0.207,
+     "mean": 0.162,
+     "worst": 0.227,
+     "said": 0.441,
+     "inside": 1.0,
+     "n": 24
+    },
+    "board_w": {
+     "p95": 0.497,
+     "mean": 0.33,
+     "worst": 0.508,
+     "said": 0.444,
+     "inside": 0.833,
+     "n": 24
+    },
+    "board_l": {
+     "p95": 0.295,
+     "mean": 0.211,
+     "worst": 0.305,
+     "said": 0.443,
+     "inside": 1.0,
+     "n": 24
+    }
+   },
+   "lens number lost": {
+    "bearing_od": {
+     "p95": 0.48,
+     "mean": -0.32,
+     "worst": 0.506,
+     "said": 1.791,
+     "inside": 1.0,
+     "n": 24
+    },
+    "bearing_hole": {
+     "p95": 0.318,
+     "mean": 0.014,
+     "worst": 0.557,
+     "said": 0.826,
+     "inside": 1.0,
+     "n": 24
+    },
+    "insert_standing_d": {
+     "p95": 0.37,
+     "mean": -0.019,
+     "worst": 0.439,
+     "said": 0.478,
+     "inside": 1.0,
+     "n": 24
+    },
+    "insert_lying_l": {
+     "p95": 0.51,
+     "mean": 0.104,
+     "worst": 0.69,
+     "said": 0.447,
+     "inside": 0.875,
+     "n": 24
+    },
+    "insert_lying_d": {
+     "p95": 0.278,
+     "mean": 0.072,
+     "worst": 0.305,
+     "said": 0.446,
+     "inside": 1.0,
+     "n": 24
+    },
+    "screw_all": {
+     "p95": 0.612,
+     "mean": 0.27,
+     "worst": 0.787,
+     "said": 0.476,
+     "inside": 0.875,
+     "n": 24
+    },
+    "screw_head": {
+     "p95": 0.142,
+     "mean": 0.097,
+     "worst": 0.16,
+     "said": 0.449,
+     "inside": 1.0,
+     "n": 24
+    },
+    "board_w": {
+     "p95": 0.389,
+     "mean": 0.223,
+     "worst": 0.41,
+     "said": 0.515,
+     "inside": 1.0,
+     "n": 24
+    },
+    "board_l": {
+     "p95": 0.211,
+     "mean": 0.127,
+     "worst": 0.242,
+     "said": 0.496,
+     "inside": 1.0,
+     "n": 24
+    }
+   }
+  },
+  "60 cm, zoom 2x, leaning 15 to 30, one lamp": {
+   "height known": {
+    "bearing_od": {
+     "p95": 0.388,
+     "mean": -0.295,
+     "worst": 0.389,
+     "said": 0.651,
+     "inside": 1.0,
+     "n": 24
+    },
+    "bearing_hole": {
+     "p95": 0.088,
+     "mean": 0.012,
+     "worst": 0.677,
+     "said": 0.646,
+     "inside": 0.958,
+     "n": 24
+    },
+    "insert_standing_d": {
+     "p95": 0.386,
+     "mean": -0.107,
+     "worst": 0.487,
+     "said": 0.715,
+     "inside": 1.0,
+     "n": 24
+    },
+    "insert_lying_l": {
+     "p95": 0.674,
+     "mean": 0.014,
+     "worst": 0.779,
+     "said": 0.695,
+     "inside": 0.917,
+     "n": 24
+    },
+    "insert_lying_d": {
+     "p95": 0.759,
+     "mean": 0.253,
+     "worst": 0.895,
+     "said": 0.695,
+     "inside": 0.958,
+     "n": 24
+    },
+    "screw_all": {
+     "p95": 0.852,
+     "mean": 0.319,
+     "worst": 0.882,
+     "said": 0.696,
+     "inside": 0.792,
+     "n": 24
+    },
+    "screw_head": {
+     "p95": 0.735,
+     "mean": 0.276,
+     "worst": 0.79,
+     "said": 0.695,
+     "inside": 1.0,
+     "n": 24
+    },
+    "board_w": {
+     "p95": 0.41,
+     "mean": 0.151,
+     "worst": 0.698,
+     "said": 0.696,
+     "inside": 1.0,
+     "n": 24
+    },
+    "board_l": {
+     "p95": 0.497,
+     "mean": 0.218,
+     "worst": 0.534,
+     "said": 0.696,
+     "inside": 1.0,
+     "n": 24
+    }
+   },
+   "height forgotten": {
+    "bearing_od": {
+     "p95": 1.027,
+     "mean": 0.901,
+     "worst": 1.033,
+     "said": 0.645,
+     "inside": 0.0,
+     "n": 24
+    },
+    "bearing_hole": {
+     "p95": 0.923,
+     "mean": 0.557,
+     "worst": 1.332,
+     "said": 0.641,
+     "inside": 0.833,
+     "n": 24
+    },
+    "insert_standing_d": {
+     "p95": 0.405,
+     "mean": -0.044,
+     "worst": 0.581,
+     "said": 0.709,
+     "inside": 1.0,
+     "n": 24
+    },
+    "insert_lying_l": {
+     "p95": 0.695,
+     "mean": 0.147,
+     "worst": 0.837,
+     "said": 0.69,
+     "inside": 0.917,
+     "n": 24
+    },
+    "insert_lying_d": {
+     "p95": 0.617,
+     "mean": 0.244,
+     "worst": 0.637,
+     "said": 0.69,
+     "inside": 1.0,
+     "n": 24
+    },
+    "screw_all": {
+     "p95": 0.791,
+     "mean": 0.18,
+     "worst": 1.009,
+     "said": 0.69,
+     "inside": 0.917,
+     "n": 24
+    },
+    "screw_head": {
+     "p95": 0.581,
+     "mean": 0.248,
+     "worst": 0.635,
+     "said": 0.69,
+     "inside": 1.0,
+     "n": 24
+    },
+    "board_w": {
+     "p95": 0.615,
+     "mean": 0.281,
+     "worst": 0.777,
+     "said": 0.691,
+     "inside": 0.958,
+     "n": 24
+    },
+    "board_l": {
+     "p95": 0.48,
+     "mean": 0.206,
+     "worst": 0.561,
+     "said": 0.691,
+     "inside": 1.0,
+     "n": 24
+    }
+   },
+   "lens number lost": {
+    "bearing_od": {
+     "p95": 2.085,
+     "mean": -1.131,
+     "worst": 2.498,
+     "said": 1.607,
+     "inside": 0.5,
+     "n": 24
+    },
+    "bearing_hole": {
+     "p95": 1.253,
+     "mean": -0.31,
+     "worst": 1.462,
+     "said": 0.79,
+     "inside": 0.792,
+     "n": 24
+    },
+    "insert_standing_d": {
+     "p95": 0.475,
+     "mean": -0.131,
+     "worst": 0.539,
+     "said": 0.533,
+     "inside": 0.958,
+     "n": 24
+    },
+    "insert_lying_l": {
+     "p95": 0.537,
+     "mean": -0.092,
+     "worst": 0.851,
+     "said": 0.507,
+     "inside": 0.833,
+     "n": 24
+    },
+    "insert_lying_d": {
+     "p95": 0.716,
+     "mean": 0.159,
+     "worst": 1.063,
+     "said": 0.507,
+     "inside": 0.833,
+     "n": 24
+    },
+    "screw_all": {
+     "p95": 0.67,
+     "mean": 0.047,
+     "worst": 0.742,
+     "said": 0.534,
+     "inside": 0.833,
+     "n": 24
+    },
+    "screw_head": {
+     "p95": 0.425,
+     "mean": 0.2,
+     "worst": 0.451,
+     "said": 0.51,
+     "inside": 1.0,
+     "n": 24
+    },
+    "board_w": {
+     "p95": 0.738,
+     "mean": 0.226,
+     "worst": 1.022,
+     "said": 0.564,
+     "inside": 0.875,
+     "n": 24
+    },
+    "board_l": {
+     "p95": 1.38,
+     "mean": 0.141,
+     "worst": 1.911,
+     "said": 0.551,
+     "inside": 0.458,
+     "n": 24
+    }
+   }
+  },
+  "60 cm, zoom 2x, soft light, made small by a chat (1600 pixels)": {
+   "height known": {
+    "bearing_od": {
+     "p95": 0.454,
+     "mean": -0.013,
+     "worst": 0.468,
+     "said": 0.515,
+     "inside": 1.0,
+     "n": 24
+    },
+    "bearing_hole": {
+     "p95": 0.263,
+     "mean": 0.07,
+     "worst": 0.29,
+     "said": 0.512,
+     "inside": 1.0,
+     "n": 24
+    },
+    "insert_standing_d": {
+     "p95": 0.965,
+     "mean": -0.171,
+     "worst": 1.201,
+     "said": 0.595,
+     "inside": 0.75,
+     "n": 24
+    },
+    "insert_lying_l": {
+     "p95": 0.658,
+     "mean": 0.314,
+     "worst": 0.73,
+     "said": 0.57,
+     "inside": 0.833,
+     "n": 24
+    },
+    "insert_lying_d": {
+     "p95": 0.33,
+     "mean": 0.181,
+     "worst": 0.471,
+     "said": 0.57,
+     "inside": 1.0,
+     "n": 24
+    },
+    "screw_all": {
+     "p95": 0.439,
+     "mean": 0.256,
+     "worst": 0.6,
+     "said": 0.57,
+     "inside": 0.958,
+     "n": 24
+    },
+    "screw_head": {
+     "p95": 0.154,
+     "mean": 0.119,
+     "worst": 0.185,
+     "said": 0.57,
+     "inside": 1.0,
+     "n": 24
+    },
+    "board_w": {
+     "p95": 0.263,
+     "mean": 0.183,
+     "worst": 0.285,
+     "said": 0.571,
+     "inside": 1.0,
+     "n": 24
+    },
+    "board_l": {
+     "p95": 0.217,
+     "mean": 0.124,
+     "worst": 0.246,
+     "said": 0.571,
+     "inside": 1.0,
+     "n": 24
+    }
+   },
+   "height forgotten": {
+    "bearing_od": {
+     "p95": 1.516,
+     "mean": 1.042,
+     "worst": 1.591,
+     "said": 0.516,
+     "inside": 0.0,
+     "n": 24
+    },
+    "bearing_hole": {
+     "p95": 0.848,
+     "mean": 0.57,
+     "worst": 1.171,
+     "said": 0.51,
+     "inside": 0.333,
+     "n": 24
+    },
+    "insert_standing_d": {
+     "p95": 0.801,
+     "mean": -0.015,
+     "worst": 0.84,
+     "said": 0.594,
+     "inside": 0.75,
+     "n": 24
+    },
+    "insert_lying_l": {
+     "p95": 0.72,
+     "mean": 0.327,
+     "worst": 0.854,
+     "said": 0.57,
+     "inside": 0.833,
+     "n": 24
+    },
+    "insert_lying_d": {
+     "p95": 0.319,
+     "mean": 0.242,
+     "worst": 0.366,
+     "said": 0.57,
+     "inside": 1.0,
+     "n": 24
+    },
+    "screw_all": {
+     "p95": 0.491,
+     "mean": 0.302,
+     "worst": 0.596,
+     "said": 0.57,
+     "inside": 0.958,
+     "n": 24
+    },
+    "screw_head": {
+     "p95": 0.185,
+     "mean": 0.147,
+     "worst": 0.2,
+     "said": 0.57,
+     "inside": 1.0,
+     "n": 24
+    },
+    "board_w": {
+     "p95": 0.31,
+     "mean": 0.218,
+     "worst": 0.381,
+     "said": 0.571,
+     "inside": 1.0,
+     "n": 24
+    },
+    "board_l": {
+     "p95": 0.237,
+     "mean": 0.153,
+     "worst": 0.345,
+     "said": 0.571,
+     "inside": 1.0,
+     "n": 24
+    }
+   },
+   "lens number lost": {
+    "bearing_od": {
+     "p95": 1.352,
+     "mean": -1.037,
+     "worst": 1.539,
+     "said": 1.633,
+     "inside": 1.0,
+     "n": 24
+    },
+    "bearing_hole": {
+     "p95": 0.482,
+     "mean": -0.364,
+     "worst": 1.365,
+     "said": 0.831,
+     "inside": 0.958,
+     "n": 24
+    },
+    "insert_standing_d": {
+     "p95": 0.916,
+     "mean": -0.143,
+     "worst": 1.225,
+     "said": 0.602,
+     "inside": 0.833,
+     "n": 24
+    },
+    "insert_lying_l": {
+     "p95": 0.74,
+     "mean": 0.293,
+     "worst": 0.899,
+     "said": 0.575,
+     "inside": 0.875,
+     "n": 24
+    },
+    "insert_lying_d": {
+     "p95": 0.318,
+     "mean": 0.198,
+     "worst": 0.417,
+     "said": 0.574,
+     "inside": 1.0,
+     "n": 24
+    },
+    "screw_all": {
+     "p95": 0.413,
+     "mean": 0.219,
+     "worst": 0.503,
+     "said": 0.595,
+     "inside": 1.0,
+     "n": 24
+    },
+    "screw_head": {
+     "p95": 0.14,
+     "mean": 0.102,
+     "worst": 0.146,
+     "said": 0.577,
+     "inside": 1.0,
+     "n": 24
+    },
+    "board_w": {
+     "p95": 0.304,
+     "mean": 0.176,
+     "worst": 0.364,
+     "said": 0.625,
+     "inside": 1.0,
+     "n": 24
+    },
+    "board_l": {
+     "p95": 0.182,
+     "mean": 0.101,
+     "worst": 0.187,
+     "said": 0.609,
+     "inside": 1.0,
+     "n": 24
+    }
+   }
+  }
+ },
+ "motor": {
+  "3 photos, 60 cm, zoom 2x": {
+   "rim across": {
+    "p95": 0.26,
+    "mean": -0.175,
+    "worst": 0.269,
+    "said": 0.357,
+    "inside": 1.0,
+    "n": 24
+   },
+   "rim place from the pin": {
+    "p95": 0.059,
+    "mean": 0.031,
+    "worst": 0.078,
+    "said": 0.23,
+    "inside": 1.0,
+    "n": 24
+   },
+   "ear1 across": {
+    "p95": 0.042,
+    "mean": 0.032,
+    "worst": 0.05,
+    "said": 0.251,
+    "inside": 1.0,
+    "n": 24
+   },
+   "ear1 place from the pin": {
+    "p95": 0.141,
+    "mean": 0.073,
+    "worst": 0.155,
+    "said": 0.23,
+    "inside": 1.0,
+    "n": 24
+   },
+   "ear1 depth under the rim": {
+    "p95": 0.243,
+    "mean": -0.18,
+    "worst": 0.302,
+    "said": 0.301,
+    "inside": 0.958,
+    "n": 24
+   },
+   "ear2 across": {
+    "p95": 0.105,
+    "mean": 0.049,
+    "worst": 0.11,
+    "said": 0.251,
+    "inside": 1.0,
+    "n": 24
+   },
+   "ear2 place from the pin": {
+    "p95": 0.187,
+    "mean": 0.098,
+    "worst": 0.219,
+    "said": 0.23,
+    "inside": 1.0,
+    "n": 24
+   },
+   "ear2 depth under the rim": {
+    "p95": 0.149,
+    "mean": -0.05,
+    "worst": 0.195,
+    "said": 0.301,
+    "inside": 1.0,
+    "n": 24
+   },
+   "ear3 across": {
+    "p95": 0.048,
+    "mean": 0.034,
+    "worst": 0.052,
+    "said": 0.25,
+    "inside": 1.0,
+    "n": 24
+   },
+   "ear3 place from the pin": {
+    "p95": 0.119,
+    "mean": 0.067,
+    "worst": 0.162,
+    "said": 0.23,
+    "inside": 1.0,
+    "n": 24
+   },
+   "ear3 depth under the rim": {
+    "p95": 0.211,
+    "mean": -0.111,
+    "worst": 0.224,
+    "said": 0.3,
+    "inside": 1.0,
+    "n": 24
+   },
+   "wheel across": {
+    "p95": 0.157,
+    "mean": -0.006,
+    "worst": 0.17,
+    "said": 0.359,
+    "inside": 1.0,
+    "n": 24
+   },
+   "wheel place from the pin": {
+    "p95": 0.173,
+    "mean": 0.094,
+    "worst": 0.201,
+    "said": 0.23,
+    "inside": 1.0,
+    "n": 24
+   },
+   "wheel depth under the rim": {
+    "p95": 0.214,
+    "mean": 0.007,
+    "worst": 0.256,
+    "said": 0.3,
+    "inside": 1.0,
+    "n": 24
+   },
+   "pin across": {
+    "p95": 0.176,
+    "mean": 0.043,
+    "worst": 0.243,
+    "said": 0.251,
+    "inside": 1.0,
+    "n": 24
+   },
+   "pin depth under the rim": {
+    "p95": 0.123,
+    "mean": -0.033,
+    "worst": 0.152,
+    "said": 0.3,
+    "inside": 1.0,
+    "n": 24
+   }
+  },
+  "3 photos, 40 cm, no zoom": {
+   "rim across": {
+    "p95": 0.296,
+    "mean": -0.191,
+    "worst": 0.305,
+    "said": 0.357,
+    "inside": 1.0,
+    "n": 24
+   },
+   "rim place from the pin": {
+    "p95": 0.088,
+    "mean": 0.044,
+    "worst": 0.094,
+    "said": 0.231,
+    "inside": 1.0,
+    "n": 24
+   },
+   "ear1 across": {
+    "p95": 0.045,
+    "mean": 0.03,
+    "worst": 0.052,
+    "said": 0.251,
+    "inside": 1.0,
+    "n": 24
+   },
+   "ear1 place from the pin": {
+    "p95": 0.153,
+    "mean": 0.084,
+    "worst": 0.171,
+    "said": 0.231,
+    "inside": 1.0,
+    "n": 24
+   },
+   "ear1 depth under the rim": {
+    "p95": 0.227,
+    "mean": -0.16,
+    "worst": 0.232,
+    "said": 0.301,
+    "inside": 1.0,
+    "n": 24
+   },
+   "ear2 across": {
+    "p95": 0.114,
+    "mean": 0.053,
+    "worst": 0.156,
+    "said": 0.251,
+    "inside": 1.0,
+    "n": 24
+   },
+   "ear2 place from the pin": {
+    "p95": 0.204,
+    "mean": 0.116,
+    "worst": 0.225,
+    "said": 0.231,
+    "inside": 1.0,
+    "n": 24
+   },
+   "ear2 depth under the rim": {
+    "p95": 0.195,
+    "mean": -0.081,
+    "worst": 0.281,
+    "said": 0.301,
+    "inside": 1.0,
+    "n": 24
+   },
+   "ear3 across": {
+    "p95": 0.055,
+    "mean": 0.034,
+    "worst": 0.065,
+    "said": 0.251,
+    "inside": 1.0,
+    "n": 24
+   },
+   "ear3 place from the pin": {
+    "p95": 0.119,
+    "mean": 0.065,
+    "worst": 0.134,
+    "said": 0.231,
+    "inside": 1.0,
+    "n": 24
+   },
+   "ear3 depth under the rim": {
+    "p95": 0.178,
+    "mean": -0.108,
+    "worst": 0.21,
+    "said": 0.301,
+    "inside": 1.0,
+    "n": 24
+   },
+   "wheel across": {
+    "p95": 0.135,
+    "mean": -0.017,
+    "worst": 0.254,
+    "said": 0.359,
+    "inside": 1.0,
+    "n": 24
+   },
+   "wheel place from the pin": {
+    "p95": 0.231,
+    "mean": 0.124,
+    "worst": 0.301,
+    "said": 0.231,
+    "inside": 0.917,
+    "n": 24
+   },
+   "wheel depth under the rim": {
+    "p95": 0.202,
+    "mean": -0.037,
+    "worst": 0.216,
+    "said": 0.3,
+    "inside": 1.0,
+    "n": 24
+   },
+   "pin across": {
+    "p95": 0.255,
+    "mean": 0.105,
+    "worst": 0.279,
+    "said": 0.251,
+    "inside": 0.917,
+    "n": 24
+   },
+   "pin depth under the rim": {
+    "p95": 0.137,
+    "mean": -0.013,
+    "worst": 0.158,
+    "said": 0.3,
+    "inside": 1.0,
+    "n": 24
+   }
+  },
+  "only the one from above, 60 cm, zoom 2x": {
+   "rim across": {
+    "p95": 0.518,
+    "mean": 0.342,
+    "worst": 0.575,
+    "said": 1.158,
+    "inside": 1.0,
+    "n": 24
+   },
+   "rim place from the pin": {
+    "p95": 0.622,
+    "mean": 0.318,
+    "worst": 0.745,
+    "said": 0.588,
+    "inside": 0.958,
+    "n": 24
+   },
+   "ear1 across": {
+    "p95": 0.062,
+    "mean": 0.048,
+    "worst": 0.065,
+    "said": 0.256,
+    "inside": 1.0,
+    "n": 24
+   },
+   "ear1 place from the pin": {
+    "p95": 0.901,
+    "mean": 0.525,
+    "worst": 0.996,
+    "said": 0.889,
+    "inside": 1.0,
+    "n": 24
+   },
+   "ear2 across": {
+    "p95": 0.068,
+    "mean": 0.05,
+    "worst": 0.081,
+    "said": 0.256,
+    "inside": 1.0,
+    "n": 24
+   },
+   "ear2 place from the pin": {
+    "p95": 0.932,
+    "mean": 0.598,
+    "worst": 1.01,
+    "said": 1.052,
+    "inside": 1.0,
+    "n": 24
+   },
+   "ear3 across": {
+    "p95": 0.067,
+    "mean": 0.047,
+    "worst": 0.07,
+    "said": 0.256,
+    "inside": 1.0,
+    "n": 24
+   },
+   "ear3 place from the pin": {
+    "p95": 0.507,
+    "mean": 0.304,
+    "worst": 0.55,
+    "said": 0.455,
+    "inside": 0.875,
+    "n": 24
+   },
+   "wheel across": {
+    "p95": 0.446,
+    "mean": -0.349,
+    "worst": 0.459,
+    "said": 0.908,
+    "inside": 1.0,
+    "n": 24
+   },
+   "wheel place from the pin": {
+    "p95": 0.367,
+    "mean": 0.163,
+    "worst": 0.431,
+    "said": 0.573,
+    "inside": 1.0,
+    "n": 24
+   },
+   "pin across": {
+    "p95": 0.395,
+    "mean": 0.298,
+    "worst": 0.404,
+    "said": 0.27,
+    "inside": 0.417,
+    "n": 24
+   }
+  },
+  "only the one from above, 40 cm, no zoom": {
+   "rim across": {
+    "p95": 0.47,
+    "mean": 0.127,
+    "worst": 0.512,
+    "said": 1.702,
+    "inside": 1.0,
+    "n": 24
+   },
+   "rim place from the pin": {
+    "p95": 0.785,
+    "mean": 0.428,
+    "worst": 0.85,
+    "said": 0.743,
+    "inside": 1.0,
+    "n": 24
+   },
+   "ear1 across": {
+    "p95": 0.075,
+    "mean": 0.04,
+    "worst": 0.077,
+    "said": 0.263,
+    "inside": 1.0,
+    "n": 24
+   },
+   "ear1 place from the pin": {
+    "p95": 0.951,
+    "mean": 0.589,
+    "worst": 0.962,
+    "said": 1.28,
+    "inside": 1.0,
+    "n": 24
+   },
+   "ear2 across": {
+    "p95": 0.068,
+    "mean": 0.034,
+    "worst": 0.076,
+    "said": 0.263,
+    "inside": 1.0,
+    "n": 24
+   },
+   "ear2 place from the pin": {
+    "p95": 0.868,
+    "mean": 0.628,
+    "worst": 1.067,
+    "said": 1.525,
+    "inside": 1.0,
+    "n": 24
+   },
+   "ear3 across": {
+    "p95": 0.069,
+    "mean": 0.035,
+    "worst": 0.077,
+    "said": 0.263,
+    "inside": 1.0,
+    "n": 24
+   },
+   "ear3 place from the pin": {
+    "p95": 0.762,
+    "mean": 0.362,
+    "worst": 0.91,
+    "said": 0.496,
+    "inside": 0.75,
+    "n": 24
+   },
+   "wheel across": {
+    "p95": 1.15,
+    "mean": -0.916,
+    "worst": 1.175,
+    "said": 1.303,
+    "inside": 1.0,
+    "n": 24
+   },
+   "wheel place from the pin": {
+    "p95": 0.504,
+    "mean": 0.186,
+    "worst": 0.531,
+    "said": 0.703,
+    "inside": 1.0,
+    "n": 24
+   },
+   "pin across": {
+    "p95": 0.451,
+    "mean": 0.364,
+    "worst": 0.721,
+    "said": 0.294,
+    "inside": 0.125,
+    "n": 24
+   }
+  }
+ },
+ "failed": {}
+}

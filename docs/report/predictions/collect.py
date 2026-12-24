@@ -107,6 +107,8 @@ add("TWOWEIGHTS-cup-2", "WHEELS_FIRST", "1", "The small wheel with 170 g on it: 
 RB = N+"wheels_first/RIBS.md"; s = "P goes farther in 6 of 6 (5 to 6), T comes less than 5 cm (0 to 12)"
 add("RIBS-farther", "RIBS", "1", "Small wheel with 170 g on it, in the tray: in how many of 6 rounds does the ribbed one come farther than the taped one?", "rounds", "of 6", 6, 5, 6, 60, "wheel rule, new", RB, s, tries=6)
 add("RIBS-taped", "RIBS", "1", "The taped wheel with 170 g on it: how far does it come in 5 seconds?", "middle of 6 runs", "cm", 5, 0, 12, 60, "wheel rule, new", RB, s, "neither", err=.5, tries=6)
+DG = N+"which_way/DOES_IT_DIG_IN.md"; s = "6 of 10 from 30 cm (2 to 9), 6 of 10 from 1 m (2 to 9)"
+for h, c in (("30cm", "30 cm"), ("1m", "1 m")): add(f"DIGIN-SCOOP-{h}", "DOES_IT_DIG_IN", "1", f"Small scoop dropped from {c} into the tray, then 10 cm of line pulled: how often does it bite?", "bites", "of 10", 6, 2, 9, 65, "judgement, two sums disagree", DG, s, tries=10)
 TU, WO = N+"who_gets_stuck/point_of_no_return/TURN_TEST.pdf", N+"who_gets_stuck/own_wheels/WAY_OUT_TEST.pdf"
 for t, a, b in ((0, 1, .2), (.25, 1.5, .3), (.5, 1.5, .3), (1, 1.6, .4), (2, 1.6, .4)):
     for s, v, c in ((1, a, 40), (2, b, 45)): add(f"TURN-{g(t)}-sum{s}", "TURN_TEST", "1", f"2 kg cart, two wheels turned {g(t)} times on the spot, pulled back: highest pull? Sum {s}", "middle of 3 pulls", "kg", v, v/2, v*2, c, f"digging sum {s}", TU, f"{g(t)} {a:.1f} {b:.1f}", "less", "sheet, factor 2", .05)
@@ -118,6 +120,10 @@ for so, i, c in (("dug bed", 0, 55), ("settled soil", 1, 55), ("under grass", 2,
 for p, b, l, h, sn in (("barbs", 13, 7, 19, "| 10 mm, barbs | **5** (3 to 12) | **13** (7 to 19) |"), ("blade", 11, 6, 17, "| blade | **5** (3 to 11) | **11** (6 to 17) |")): add(f"DROP-bank-{p}", "DROP_TEST", "form", f"Spike with {p} on the bank, settled soil: how hard can you pull?", "middle of 5 pulls", "N", b, l, h, 50, "drop sum", DT, sn, err=1, tries=5)
 add("SCOOPDROP-nose", "TEST_SHEET one scoop", "1", "Small scoop dropped from 1 m: how many of 10 land nose down?", "drops", "of 10", 7, 5, 9, 65, "landing simulation", N+"one_scoop/TEST_SHEET.pdf", "Our guess: 7 of 10", rng="today", tries=10)
 add("HOOK-hits", "ROPE_HOOK", "1", "Hook on a 2 m stick, hung on the bar by a person: how many of 10 tries hit?", "tries", "of 10", 8, 5, 9, 70, "judgement", N+"rope_hook/README.md", "| Person, stick 2 m | 8 (5 to 9) |", tries=10)
+# ------------------------------------------------ bucket day
+BD = N+"test_days/BUCKET_DAY.md"; s = "| **Our guess** | **1.3** (0.7 to 2.3) | **1.7** (0.8 to 2.7) | **0.9** (0.5 to 1.7) | 1.2 times (0.9 to 1.9) | 1.7 times (1.2 to 2.6) |"
+for n, b, l, h, c in (("thick stick", 1.3, .7, 2.3, 60), ("long screw", 1.7, .8, 2.7, 60), ("middle stick", .9, .5, 1.7, 60)): add(f"BUCKET-{n}".replace(" ", "_"), "BUCKET_DAY", "1", f"Planter with filled and tamped garden soil: how hard can you pull the {n} straight up?", "middle of 6 pulls", "kg", b, l, h, c, "sticking sum", BD, s, err=.1, tries=6)
+for n, b, l, h, c in (("thick stick", 1.2, .9, 1.9, 55), ("middle stick", 1.7, 1.2, 2.6, 60)): add(f"BUCKET-long_screw_by_{n}".replace(" ", "_"), "BUCKET_DAY", "1", f"The same, straight up: how many times does the long screw hold what the {n} holds?", "one divided by the other, round by round, middle", "times", b, l, h, c, "sticking sum", BD, s, "neither", err=0, tries=6)
 # ------------------------------------------------ one motor
 O = "docs/build/one_motor/ONE_MOTOR.pdf"; p = "dart motor sum"
 add("ONEMOTOR-82g", "ONE_MOTOR", "1", "Leg motor lifts 82 g at 10 cm past level: how many of 3 tries?", "tries", "of 3", 3, 3, 3, 65, p, O, "GO: 82 g goes past level in 3 of 3 tries", rng="today, from the pass mark")
@@ -145,6 +151,9 @@ add("DART-upright-seconds", "T3_righting", "1", "The same: seconds until it is u
 add("WINCH-speed", "T6_winch", "B", "Launcher's winch: how fast does the line come in without a load?", "one metre of line, film", "cm/s", 6, 5.1, 6.9, 45, "launcher sum", A, "winch_cm_s=(5.1, 6.9)", "neither", "sheet, best = middle", .2)
 SP = "k_n_mm=0.114, f0_n=4.0, free_mm=165.1"
 add("SPRING-stiff", "T8_springs", "1", "Launcher spring: how many N for each mm longer?", "middle of the springs", "N/mm", .114, .103, .125, 75, "maker's list", A, SP, "neither", "today, 10 %", 0, 3); add("SPRING-long", "T8_springs", "1", "Launcher spring: how long without a load?", "middle of the springs", "mm", 165.1, 162, 168, 85, "maker's list", A, SP, "neither", "today, 3 mm", .5, 3)
+RR = N+"wheels_first/rib_ring/RIB_RING.md"; s = "smooth 0 to 4 cm, ribs 6 to 10"
+for id, q, b, l, h, c in (("smooth", "smooth wheels", 2, 0, 4, 50), ("ring", "with the printed ribs", 8, 6, 10, 45)): add(f"RIBS-{id}", "RIB_RING", "1", f"Test cart, 3 kg, on loose dry sand, its wheels turned by sticks from 10 to 2 o'clock, {q}: how far does it come?", "middle of 5 drives", "cm", b, l, h, c, "wheel rule, new", RR, s, "neither" if id == "smooth" else "more", "sheet, best = middle", .3, 5)
+add("RIBS-pairs", "RIB_RING", "1", "The same cart, smooth against ribs: in how many of 5 pairs do the ribs bring it farther?", "pairs", "of 5", 5, 5, 5, 70, "wheel rule, new", RR, "We expect ribs farther in 5 of 5", "more", "sheet", 0, 5)
 # ================================================================================================
 @functools.lru_cache(None)
 def text(f):

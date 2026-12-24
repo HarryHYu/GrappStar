@@ -1,17 +1,23 @@
 # GrappStar
 
-GrappStar is a design for a rover that can pull itself out when its wheels spin. A launcher on the rover throws a small dart on a thin line; the dart should land,
+GrappStar is a student's design for a rover that is meant to pull itself out when its wheels spin. A launcher on the rover throws a small dart on a thin line; the dart should land,
 turn itself upright and screw two drills into the ground. The rover then winches itself toward the dart, the dart unscrews, and the line brings it home for the next throw.
+
+> **Honest state, 24 December 2026: nothing has been thrown, drilled or pulled yet.** Every number on this page is calculated. The launcher is not printed yet. A plastic test
+> build of the dart is printed, but not put together. What is real so far: a plastic print of the dart before this one, motors running on a breadboard, and radio and cable tests of
+> the bare circuit boards.
+>
+> **What our own sums say today:** the present machine cannot free a small rover from sand. It is a test bench for the idea, not a rescue tool ([the report, first page](docs/report/GrappStar_Report.md)).
+
+**Short of time?** One minute: the pictures and films on this page. Five minutes: the summary of the [report](docs/report/GrappStar_Report.md). Worried about safety: [the page for a parent](docs/safety/FOR_A_PARENT.md). Want to build it: read [Safety](#safety) and [Licence](#licence) first.
 
 ![The launcher with the dart in place, a picture made by the computer from the drawings, not a photograph](docs/media/hero.jpg)
 
 *Made by the computer from the real drawings, not a photograph. The rail stands at 34 degrees. One car wiper motor does all the work.*
 
-> **Honest state, 24 December 2026: nothing has been fired or tested in soil yet.** Every number on this page is calculated. The launcher is not printed yet. A plastic test
-> build of the dart is printed, but not put together. What is real so far: a plastic print of the dart before this one, motors running on a breadboard, and radio and cable tests of
-> the bare circuit boards.
+## How it should work
 
-## How it works
+None of these five steps has been done with real parts.
 
 1. **Draw.** The wiper motor turns forward and pulls a sled back against one, two or three springs, in small steps.
 2. **Throw.** A person gives the order. A gear comes to a gap without teeth, the sled is free, and the springs throw the dart. The line runs out behind it.
@@ -25,6 +31,16 @@ turn itself upright and screw two drills into the ground. The rover then winches
 
 ![The three positions of the dart: folded as it flies, the leg turns it upright, drills down.](docs/report/fig/fig03_dart_steps.jpg)
 
+## Films
+
+Computer pictures from the drawings, not camera films. The movements are calculated, and in real soil they may not happen.
+
+| Turning upright | Drilling in |
+|---|---|
+| [![A computer picture of the dart turning itself upright](docs/media/film/d_righting2.jpg)](docs/media/film/d_righting2.mp4) | [![A computer picture of the dart with its drills going into the soil](docs/media/film/e_drills2.jpg)](docs/media/film/e_drills2.mp4) |
+
+Click a picture for its film (6 seconds). The whole story in about a minute: [cut60.mp4](docs/media/film/cut60.mp4) (15 MB).
+
 ## The numbers
 
 None of these was measured on the present machine.
@@ -37,7 +53,7 @@ None of these was measured on the present machine.
 | Energy with 3 springs | about 14.8 J in the springs, 6.7 J in the dart at 7.2 m/s | calculated |
 | Turns itself upright | on smooth ground, level or sloping by up to 15 degrees: after 1409 of 1410 landings. On 20 degrees: 207 of 240. On clods, in furrows and against walls it fails more often | simulated with dart program 4.8, not tested with a real dart yet |
 | Time to drill in | 9 to 15 seconds | calculated |
-| Hold in settled, moist garden soil | about 38 N (4 kg on a luggage scale), likely 20 to 60 N | calculated, only if the drills get in (open question) |
+| Hold in settled, moist garden soil | about 38 N (4 kg on a luggage scale), likely 20 to 60 N, **only with the drills all the way in**. At the depth they are expected to reach: 2 or 10 N | calculated by two sums, never tested |
 | Hold in a freshly dug garden bed | about 17 N, likely 10 to 28 N | calculated, only if the drills get in (open question) |
 | Hold in damp sand | about 14 N, likely 8 to 25 N | calculated, only if the drills get in (open question) |
 | Hold in dry sand | about 6 N, likely 3 to 14 N | calculated, only if the drills get in (open question) |
@@ -96,12 +112,14 @@ This project puts known ideas together in a small printed machine whose anchor s
 | [jetson](jetson) | the program of the rover's computer: cameras, aiming, the mission, the web page for the operator |
 | [systest](systest) | plays whole missions with all three programs against simulated machines |
 | [render](render) | an animation of an older version, made in November |
-| [review](review), [knowledge](knowledge), [originals](originals) | history: old reviews, plans and source files. They describe older machines and older hopes, not this one |
+| `review`, `knowledge`, `originals` | history: old reviews, plans and source files. They describe older machines and older hopes, not this one |
 
 **About the numbers in the names.** The present dart is v37. The present launcher is D65: that is the number of the latest change of its shape. Its idea (one motor, and the direction picks the job)
 is decision D51, so its files still carry "d51" in their names. What changed when: [docs/LOG.md](docs/LOG.md).
 
 ## Build it
+
+**Read this first:** no licence has been chosen, so you may look but not copy or build from these files yet (see [Licence](#licence)). And the law on spring launchers is not settled (see [Safety](#safety)).
 
 You need a 3D printer with a bed of 256 mm, PLA, PPA-CF, PETG and TPU, a 12 V car wiper motor, pull springs, two one-way bearings and hobby electronics. The parts are worth about
 A$956 in shops (our own price list of December 2026, not published). One kind of screw is used everywhere: M3 x 8.

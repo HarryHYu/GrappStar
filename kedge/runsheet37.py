@@ -175,7 +175,7 @@ bought = [["Part", "Qty", "Note"],
           ["M3 x 8 screws", "%d" % HW["M3 x 8 screw"], "the only screws (table below); every seat takes a cap head or a countersunk one (countersunk is neater on the pod caps: 0.45 under the face, a cap head stands 1.75 proud there)"],
           ["Battery spring, contact plate, BM strip", "1 each", "the spring in the round pocket in the front wall, the plate on the soft bridge at the rear wall, the strip between the cells (no glue)" if R.elf(PK) else "they drop into U rims on the bulkheads (no glue)"],
           ["JST-XH 2-pin socket + shorting plug, JST-XH 3-pin socket", "1 + 1, 1", "in pockets in the tail bay floor, the side with the two slots toward the MIDDLE of the dart; the tail cover's lip holds them in"],
-          ["Schottky 1N5817 or SS14; electrolytic 470 to 1000 uF, 10 V or more (Ø8 x 12)", "1, 1", "the capacitor presses into its cup in the tail bay"],
+          ["Schottky 1N5817 or SS14; electrolytic 470 to 1000 uF, 6.3 V or more (Ø8 x 12)", "1, 1", "the capacitor presses into its cup in the tail bay"],
           ["Tow line: thin braided Dyneema, about 1 mm thick", "1 m to build and test", "for the shots the end of the launcher's long rope takes its place. Round the post in the frame's tie block (a U tunnel), threaded through the tail cover's window (step 4.%d)" % ST["line"]],
           ["Caddx Ant, Zeus VTX, u.FL antenna", "1 each", "fit them. Only the camera's three wires (20 to 22) may stay out on the first build"],
           ["Wire 22/24/26/28 AWG (thin 28 AWG silicone, at most 1.3 thick outside, for all four motors' leads), heat shrink", "", "cut list in section 7. No glue and no threadlocker anywhere in " + ("the dart" if TEN else "v37")]]

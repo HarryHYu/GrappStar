@@ -31,6 +31,10 @@ The **two scoops** have their own plates and sheets. Like a plough each needs tw
 
 ## From the saved table to the finished result, one command
 
+**After a real test: `python3 scripts/after_a_test.py FILE`,** from the top folder of the project. It takes the file with the name the phone gave it, says five plain sentences for each test, keeps the file and writes the report table, the plan and lines for your logbook. `--undo` takes it back. [What it does](../../../../scripts/AFTER_A_TEST.md).
+
+Only the garden result, without keeping anything:
+
 `python3 ../first_numbers/from_phone.py my_pulls.csv` says in plain words what it left out, and makes the table, the figure and the sentences you may write. Open the RESULT.html it names. You may give it several files at once, in any order and with the names the phone gave them: the pulls straight up, and the one text file of all other tests (the button **Send all results** of `testkit/enter.html`). For the small tests it says one sentence each, what it means and what you do next: `../first_numbers/README.md`. The sentences for each kind of garden, and the ones never to write: `../first_numbers/SENTENCES.pdf`.
 
 ## On a laptop

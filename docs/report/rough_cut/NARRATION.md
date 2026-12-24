@@ -6,13 +6,15 @@ Speak slowly, about 140 words a minute. Start each sentence at its second. A gap
 
 **The last words are yours.** Ask yourself: What do we not know yet? Which test answers it, and what will we see if we are wrong? Only a test you really plan. Your door (YES, HALF or NO) names it: a drill that did not bite is not followed by "the whole anchor in soil".
 
+**What is true behind your door.** YES: "One drill, turned by hand, went in __ of 10 times." Not: "The anchor works." HALF: "It went in here, __ of __ times, and not there, __ of __." Always both. Not: "It goes in", not: "It does not go in." NO: "It did not go in, 0 of __ times." Not: "We changed it."
+
 These seconds are for the rough films. With your clips in it a film can get longer: then take the seconds from SAY_long.txt and SAY_short.txt, they come with every new film.
 
 **Only what is proved:** "calculated" for a sum, "simulated" or "animation" for a computer film, "filmed on [day]" for your own shot. Is one of these sentences no longer true on the day? Change it: nothing has been fired, no rover was pulled free, the whole dart was never tested in soil.
 
 ## The long film, 4:08
 
-418 words, 179 of 248 seconds are spoken.
+419 words, 180 of 248 seconds are spoken.
 
 | Start | What you say | What is seen |
 |---|---|---|
@@ -34,9 +36,9 @@ These seconds are for the rough films. With your clips in it a film can get long
 | 1:02.5 | The rest is still a drawing. | your shot C |
 | 1:09.3 | Does the drill pull itself in? | your shot D |
 | 1:12.2 | I push with only one hundred and fifty grams. | your shot D |
-| 1:17.3 | Now the same drill with one kilogram, in a fresh spot. | your shot E |
+| 1:17.3 | Now the same drill [what is different], in a fresh spot. | your shot E |
 | 1:25.3 | With the small push: [number] millimetres. | text on the screen |
-| 1:28.6 | With the big push: [number] millimetres. | text on the screen |
+| 1:28.6 | The second way: [number] millimetres. | text on the screen |
 | 1:32.3 | How much does the soil hold? | your shot F |
 | 1:35.2 | We pulled [number] shapes. | your shot F |
 | 1:37.7 | We wrote down our guess before the first pull. | your shot F |

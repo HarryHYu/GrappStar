@@ -6,7 +6,7 @@
 
 - **Every sheet counted once** (many lines of one sheet come from one garden, so they are right or wrong together): 83 of 100, we said 62. **We were not sure enough.** Our ranges could have been narrower.
 - 7 of these ranges were so wide (10 times or more from end to end) that being right there is easy. Without them: 74 of 100, we said 59.
-- Not judged: 163 not measured, 0 with too few tries, 0 where you stopped at the limit before the pull could show who is right.
+- Not judged: 167 not measured, 0 with too few tries, 0 where you stopped at the limit before the pull could show who is right.
 
 ![Picture](result.png)
 

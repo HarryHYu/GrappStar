@@ -58,12 +58,13 @@ Does the drill pull itself in? First with
 
 13
 00:01:17,000 --> 00:01:24,960
-The same drill with 1 kilogram.
+The same drill, now with [1 kilogram, or
+150 g in dug soil].
 
 14
 00:01:25,000 --> 00:01:31,960
-At 150 g: [mm deep, measured on ...] At 1
-kg: [mm deep, measured on ...]
+At 150 g: [mm deep, measured on ...] [Shot
+E, how]: [mm deep, measured on ...]
 
 15
 00:01:32,000 --> 00:01:37,592

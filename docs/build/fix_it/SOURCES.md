@@ -1457,7 +1457,7 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 | `gbt0` | Answer: One drill, your fingers, a kitchen scale | docs/next_version/drill_bite/BITE_TEST.md:11 | **two = turn right, one = turn left**, seen from the thick end |
 |  |  | docs/next_version/drill_bite/BITE_TEST.md:39 | Never push harder than 1 kg. Not where cables or pipes lie. |
 |  |  | docs/next_version/drill_bite/BITE_TEST.md:15 | turn slowly, always with the same push, **up to 40 turns** |
-| `gbt1` | Answer: Yes: the drill pulls itself in | docs/report/after_the_drill_test/PLAN_YES.md:7 | **This is your plan if** at **150 g on ordinary ground** at least 2 of 3 tries were a yes |
+| `gbt1` | Answer: Yes: the drill pulls itself in | docs/report/after_the_drill_test/PLAN_YES.md:5 | **This is your plan if** at **150 g on ordinary ground** at least 2 of 3 tries were a yes |
 | `gbt2` | Answer: Half: the thread works, the push is missing | docs/report/after_the_drill_test/PLAN_HALF.md:9 | The thread works, the push is missing. The dart can give about 160 g on each drill (calculated). |
 |  |  | docs/report/after_the_drill_test/PLAN_HALF.md:15 | **four drill ends:** `DRILL_ENDS_1_with_knob_PLA.3mf` |
 | `gbt3` | Answer: No: do not believe it yet | docs/report/after_the_drill_test/PLAN_NO.md:11 | right way round (two dents: right, one dent: left)? Point not broken? Then the other drill, in a second place. |
@@ -1658,14 +1658,14 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 | `sr_open` | Answer: Choose Open as project | base/print_sets/ready/HOW_TO_OPEN_AND_PRINT.pdf page 1 | Never "Import geometry only": that throws the settings away. |
 |  |  | base/print_sets/ready/HOW_TO_OPEN_AND_PRINT.pdf page 1 | Do not press Arrange or Auto orient, do not sync the filaments. |
 |  |  | base/print_sets/ready/HOW_TO_OPEN_AND_PRINT.pdf page 1 | The PLA roll says Bambu PLA Basic? |
-| `sr_lay` | Question: Is it already the second try with a washed plate? | docs/next_version/faster_print/BLACK_PLASTIC.md:34 | a line that does not stick or gets dragged along, gaps between lines, a corner or the brim that lifts |
-| `sr_lay1` | Answer: Stop, wash the plate, print again | docs/next_version/faster_print/BLACK_PLASTIC.md:34 | Stop at once, wash, glue again. |
+| `sr_lay` | Question: Is it already the second try with a washed plate? | docs/next_version/faster_print/BLACK_PLASTIC.md:35 | a line that does not stick or gets dragged along, gaps between lines, a corner or the brim that lifts |
+| `sr_lay1` | Answer: Stop, wash the plate, print again | docs/next_version/faster_print/BLACK_PLASTIC.md:35 | Stop at once, wash, glue again. |
 |  |  | base/print_sets/ready/HOW_TO_OPEN_AND_PRINT.pdf page 2 | Thin coat of glue stick on the plate. |
 |  |  | base/print_sets/BOOK_1_launcher_by_hand.pdf page 8 | Wash the plate |
 | `sr_lay2` | Answer: Look at roll, plate and nozzle | base/print_sets/ready/HOW_TO_OPEN_AND_PRINT.pdf page 1 | It must feed the main nozzle. |
 |  |  | base/print_sets/ready/HOW_TO_OPEN_AND_PRINT.pdf page 1 | Textured PEI Plate, or yours |
 |  |  | base/print_sets/ready/HOW_TO_OPEN_AND_PRINT.pdf page 2 | The roll must be dry. |
-| `sr_fall` | Question: Are the other pieces on the plate good? | docs/next_version/faster_print/PRINT_THESE_NEXT.pdf page 2 | All stand straight, no layer splits |
+| `sr_fall` | Question: Are the other pieces on the plate good? | docs/next_version/faster_print/PRINT_THESE_NEXT.pdf page 2 | All straight, no layer splits |
 | `sr_fall1` | Answer: Keep them. You do not need the plough yet | docs/next_version/anchor_tests/GARDEN_PULL_TEST.md:70 | **Later, rounds 26 to 30 or more:** plate and ploughs, best in sand. |
 |  |  | docs/next_version/anchor_tests/GARDEN_PULL_TEST.md:16 | **brim 5 mm**, **no supports** |
 |  |  | docs/next_version/anchor_tests/GARDEN_PULL_TEST.md:17 | Never mix the two in one test. |
@@ -1679,7 +1679,7 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 |  |  | docs/next_version/test_days/SAND_DAY_PLAN.md:13 | file both front edges thin from below |
 | `sr_time` | Question: Is it more than a quarter away from the sheet? | docs/next_version/faster_print/PRINT_THESE_NEXT.pdf page 2 | Time or grams more than a quarter off? Stop, send a photo. |
 |  |  | docs/next_version/faster_print/PRINT_THESE_NEXT.pdf page 1 | about 2.9 hours, 110 g of PLA |
-|  |  | docs/next_version/faster_print/PRINT_THESE_NEXT.pdf page 2 | 176 minutes (2 h 56), 95 g, PLA |
+|  |  | docs/next_version/faster_print/PRINT_THESE_NEXT.pdf page 2 | 178 minutes (2 h 58), 95 g, PLA |
 |  |  | docs/next_version/faster_print/PRINT_THESE_NEXT.pdf page 2 | up to a third less time, the same grams |
 | `sr_timey` | Answer: Do not print yet | base/print_sets/ready/HOW_TO_OPEN_AND_PRINT.pdf page 1 | If not: close without saving, open the file again. |
 |  |  | docs/next_version/faster_print/PRINT_THESE_NEXT.pdf page 2 | Time or grams more than a quarter off? Stop, send a photo. |
@@ -1700,11 +1700,11 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 |  |  | jetson_smart/DESK_PLAN.md:36 | How often out of 10? |
 | `sc_r1n` | Answer: Push faster, or tilt the lens lower | jetson_smart/DESK_PLAN.md:43 | push faster, or tilt the camera lower. Other height? Add `--height 0.12` |
 |  |  | jetson_smart/DESK_PLAN.md:36 | did it ever say STUCK while you pushed? |
-| `sc_gu` | Answer: This is right when you did not pull it back | jetson_smart/WEBCAM_ALONE.md:85 | Pull it slowly back: FREE. Don't: GIVE UP. |
-|  |  | jetson_smart/WEBCAM_ALONE.md:78 | then off for good: "Call a person." |
-|  |  | jetson_smart/WEBCAM_ALONE.md:76 | for only **4 cm of rim** |
+| `sc_gu` | Answer: This is right when you did not pull it back | jetson_smart/WEBCAM_ALONE.md:87 | Pull it slowly back: FREE. Don't: GIVE UP. |
+|  |  | jetson_smart/WEBCAM_ALONE.md:80 | then off for good: "Call a person." |
+|  |  | jetson_smart/WEBCAM_ALONE.md:78 | for only **4 cm of rim** |
 | `sc_dig` | Answer: Normal when you slow down | jetson_smart/DESK_PLAN.md:29 | first **DIGGING IN** (orange), then **STUCK** after about 2 to 4 s |
-|  |  | jetson_smart/WEBCAM_ALONE.md:48 | expect a false warning every two minutes or so |
+|  |  | jetson_smart/WEBCAM_ALONE.md:50 | expect a false warning every two minutes or so |
 | `sc_ck` | Answer: Let it check itself | jetson_smart/smart_rover/check.py:96 | NOT READY yet. Look at the line%s with NO: %s |
 |  |  | jetson_smart/smart_rover/check.py:108 | One moment, this takes about 5 seconds. |
 |  |  | jetson_smart/DESK_PLAN.md:44 | type it on the Jetson's own screen, not over ssh |
@@ -1806,7 +1806,7 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 |  |  | docs/next_version/anchor_tests/GARDEN_PULL_TEST.md:71 | Stone, or a piece broke: the **whole round** again, new number. |
 | `fs_b` | Answer: Stop. Do not pull this screw again | docs/next_version/set_before/machine/FIRST_HOUR.md:21 | At 3 kg stop and write "3+". |
 |  |  | docs/next_version/set_before/machine/FIRST_HOUR.md:7 | `FIRST_HOUR_plate_PLA.3mf`, 46 minutes, 21 g |
-| `rp_rim` | Question: Is it still in the first 20 minutes? | docs/next_version/faster_print/print_these_next/00_READ_THIS_FIRST.pdf page 3 | Look three times: after 20 minutes, after 1 hour, at the end (2 h 50). |
+| `rp_rim` | Question: Is it still in the first 20 minutes? | docs/next_version/faster_print/print_these_next/00_READ_THIS_FIRST.pdf page 3 | Look after 20 minutes, after 1 hour, then every hour. |
 | `rp_rim1` | Answer: Stop, wash the plate, start again | docs/next_version/faster_print/print_these_next/00_READ_THIS_FIRST.pdf page 3 | wash the plate with dish |
 |  |  | docs/next_version/faster_print/print_these_next/00_READ_THIS_FIRST.pdf page 3 | soap, dry it, start again. |
 | `rp_rim2` | Question: Does the piece still stand firm? | docs/next_version/faster_print/print_these_next/00_READ_THIS_FIRST.pdf page 3 | The piece stands firm? Let it run. |
@@ -1815,7 +1815,7 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 | `rp_skip` | Answer: Skip this one piece, the others go on | docs/next_version/faster_print/print_these_next/00_READ_THIS_FIRST.pdf page 3 | Skip means: stop one piece, the others go on. Look for "Skip Objects" on the printer's screen or in the phone app. |
 |  |  | docs/next_version/faster_print/print_these_next/00_READ_THIS_FIRST.pdf page 3 | Print only what is missing: open the file again, click each piece you do not need, press Delete, slice. |
 |  |  | docs/next_version/faster_print/print_these_next/00_READ_THIS_FIRST.pdf page 3 | The first garden day does not need any of them. |
-| `rp_sp` | Question: Do the threads come from one piece only? | docs/next_version/faster_print/print_these_next/00_READ_THIS_FIRST.pdf page 3 | Pause, wait until the head stands still. |
+| `rp_sp` | Question: Do the threads come from one piece only? | docs/next_version/faster_print/print_these_next/00_READ_THIS_FIRST.pdf page 3 | Pause, wait until the head stands still, away from the threads. |
 |  |  | docs/next_version/faster_print/print_these_next/00_READ_THIS_FIRST.pdf page 3 | Fine hairs on the soft |
 | `rp_sp1` | Answer: Threads out with tweezers, skip that piece | docs/next_version/faster_print/print_these_next/00_READ_THIS_FIRST.pdf page 3 | Pieces without threads are good. |
 | `rp_sp2` | Answer: Stop the print | docs/next_version/faster_print/print_these_next/00_READ_THIS_FIRST.pdf page 3 | clean the plate, start |
@@ -2057,7 +2057,7 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 |  |  | docs/next_version/which_ground/SAND_DAY.pdf page 1 | s = stone |
 | `r1_cell` | Answer: No. Never a real cell in the open box | kedge/pack_v39/print_now/TRY_TODAY_small_plate.pdf page 1 | NO REAL CELL in this open box. |
 |  |  | kedge/pack_v39/print_now/TRY_TODAY_small_plate.pdf page 1 | No dummy printed? Leave part 1 out. |
-|  |  | docs/report/after_the_drill_test/PLAN_YES.md:30 | No battery cell ever goes into the plastic dart |
+|  |  | docs/report/after_the_drill_test/PLAN_YES.md:19 | No battery cell ever goes into the plastic dart |
 | `r1_gap` | Answer: Push once more, then measure the gap | kedge/pack_v39/print_now/TRY_TODAY_small_plate.pdf page 1 | the flat end touches the wall. A gap? Tell me how wide it is. |
 |  |  | kedge/pack_v39/print_now/TRY_TODAY_small_plate.pdf page 1 | end, its two legs to the wall. |
 | `r1_spr` | Answer: A slip of card under the two legs of the soft bridge | kedge/pack_v39/print_now/TRY_TODAY_small_plate.pdf page 1 | you push the dummy 0.5 mm to the button end and it comes back by |

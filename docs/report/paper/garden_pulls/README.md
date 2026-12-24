@@ -10,32 +10,43 @@
 | [SOURCES.md](SOURCES.md) | the 12 papers, and what was really read of each |
 | [WHERE_TO_SEND.md](WHERE_TO_SEND.md) | where it fits, what they say about AI and about authors under 18, cost, time |
 | fill.py | after the test: `python3 fill.py my_pulls.csv` fills the gaps, tables and figure from the table of the phone page, and keeps the one paragraph of the discussion that fits |
-| [WORTH_A_THIRD_MORNING.md](WORTH_A_THIRD_MORNING.md) | undecided after 12 rounds: go on, or use the morning for something else? With the odds. **It proposes a stricter rule, not decided yet** |
+| [WORTH_A_THIRD_MORNING.md](WORTH_A_THIRD_MORNING.md) | undecided after 12 rounds: go on, or use the morning for something else? With the odds. The half way rule comes from here |
 | two_steps.py, two_steps.txt | the rule, its two marks, and what it can find |
 | test_fill.py | checks the filler with invented tables, and that this plan says the same as the garden sheets |
 | garden_pulls.tex, make_paper.sh | the text, and how to make the PDF |
 
 The table is read and cleaned, and the figure drawn, by the program of the garden team, `docs/next_version/anchor_tests/first_numbers`. The ranges and the two steps come from `two_steps.py`.
 
-## The rule in two sentences
+## The rule in three sentences
 
-> **After 12 rounds the program works out the 97 % range of both ratios, and if the answer is yes, no or between, we are finished. If it is "not decided", we pull 8 more rounds on another day, work out the same range once more from all 20, and write down that answer, also if it is still "not decided".**
+> **After 12 rounds the program works out the 97 % range of both ratios, and if the answer is yes, no or between, we are finished. Under half way after round 12 = stop, answer: no clear difference in this ground. From half way on we pull 8 more rounds on another day, work out the same range once more from all 20, and write down that answer, also if it is still "not decided".**
+
+**What is "half way"? You can check it with two numbers on the page.** The program multiplies:
+
+| | Multiply | Half way or more if it is |
+|---|---|---|
+| Screw against **middle** stick | the ratio x the **low** end of its range | **1 or more** |
+| Screw against **thick** stick | the ratio x the **high** end of its range | **1 or less** |
+
+**One of the two is enough.** Example with made up numbers: middle stick 1.20 (0.90 to 1.60): 1.20 x 0.90 = 1.08, that is over 1, so go on. Middle stick 1.10 (0.80 to 1.51): 0.88, and thick stick 0.95 (0.70 to 1.29): 1.23. Both miss, so stop. *Very close to 1? The program decides, it has more digits.*
+
+*Added on 24 December 2026, before any pull. Before, step 2 always followed when step 1 did not decide.* For the middle stick we expect a product of **0.92 (0.66 to 1.24)**, calculated from invented gardens, and we are 70 % sure of the range.
 
 The eight extra rounds are numbered 41 to 48. Same pieces, same garden, fresh ground, order from the die, the same blind reader.
 
-**Why 97 % and not 95?** Whoever looks twice is fooled more often by luck. With 95 % at both looks two equal pieces would look different in 8 of 100 gardens. With 97 % it is 5: a wrong yes in 2 or 3, a wrong no in 2 or 3. Calculated in two ways (`two_steps.py`).
+**Why 97 % and not 95?** Whoever looks twice is fooled more often by luck. With 95 % at both looks two equal pieces would look different in 8 of 100 gardens. With 97 % it is at most 5: a wrong yes in 2 or 3, a wrong no in 2 or 3. Stopping early can only take such cases away. Calculated in two ways (`two_steps.py`).
 
 ## Before you sign: be ready for "not decided"
 
 By our sums the wide stick holds only 1.21 times as much as the narrow one. So the test looks for a small step.
 
-| One pull scatters by | Right answer | Not decided after both steps | Gardens that need step 2 | Smallest difference found in 80 of 100 gardens |
+| One pull scatters by | Right answer | Not decided at the end | Gardens that need step 2 | Smallest difference found in 80 of 100 gardens |
 |---|---|---|---|---|
-| 20 % (our hope for one small patch) | 76 of 100 | 22 | 52 | 1.22 times |
-| 28 % (road posts, pulled by others) | 47 | 50 | 74 | 1.32 times |
-| 40 % (wooden stakes, pulled by others) | 26 | 71 | 85 | 1.49 times |
+| 20 % (our hope for one small patch) | 74 of 100 | 24 | 42 | 1.23 times |
+| 28 % (road posts, pulled by others) | 46 | 52 | 48 | 1.33 times |
+| 40 % (wooden stakes, pulled by others) | 25 | 73 | 43 | 1.51 times |
 
-**So plan the third morning from the start:** it is needed in half of all gardens or more. "Not decided" can still be printed: it says what is ruled out. A screw that is really 1.5 times better than the thick stick shows in 99 of 100 gardens. **After round 48 nobody pulls another one, however nearly good it looks.**
+**So plan the third morning from the start:** it is needed in 4 to 5 of 10 gardens. "Not decided" can still be printed: it says what is ruled out. A screw that is really 1.5 times better than the thick stick shows in 98 of 100 gardens. **After round 48 nobody pulls another one, however nearly good it looks.**
 
 ## What makes or breaks it
 

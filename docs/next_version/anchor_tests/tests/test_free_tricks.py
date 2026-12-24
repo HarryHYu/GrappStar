@@ -1,5 +1,5 @@
 """FREE_TRICKS.md says what free_tricks.py calculates.   python -m pytest docs/next_version/anchor_tests/tests/test_free_tricks.py"""
-import json, os, re, sys
+import subprocess, json, os, re, sys
 import pytest
 H = os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."); sys.path.insert(0, H)
 import free_tricks as F, howmany
@@ -37,4 +37,4 @@ def test_program_gives_the_file():
     assert float(F.np.percentile(o, 10)) == pytest.approx(x["one"]) and float(F.np.percentile(t, 10)) == pytest.approx(x["two"])
 
 
-def test_plain_page(): assert "\u2014" not in T and "Not in rounds 1 to 12" in T and "We have pulled nothing yet" in T and not [p for p in re.findall(r"\]\(([^)h][^)]*)\)", T) if not os.path.exists(os.path.join(H, p)) and not ("docs/media/" in p and not os.path.isdir(os.path.join(H, "../../media")))]          # GitHub's own test copy comes without the pictures
+def test_plain_page(): assert "\u2014" not in T and "Not in rounds 1 to 12" in T and "We have pulled nothing yet" in T and not [p for p in re.findall(r"\]\(([^)h][^)]*)\)", T) if not os.path.exists(os.path.join(H, p)) and not subprocess.run(["git", "-C", H, "ls-files", p], capture_output=True, text=True).stdout]          # GitHub's own test copy comes without the pictures, but git knows them

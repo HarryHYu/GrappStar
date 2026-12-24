@@ -480,6 +480,13 @@ def test_the_three_doors(tmp_path, a, flat, one, bed, door):
     assert small(tmp_path, "S2", [dict(q, turned="wrong") for q in bites("ordinary", 150, 45, (2, 3, 4))] + bites("ordinary", 150, 45, a) + bites("ordinary", 150, 20, flat) + bites("ordinary", 1000, 45, one) + bites("bed", 1000, 45, bed))["door"] == door
 
 
+def test_no_door_while_a_line_of_ordinary_ground_is_open(tmp_path):
+    """page 5 of the thin folder: a line of ordinary ground still empty, no door yet, do it first"""
+    L = {"150": bites("ordinary", 150, 45, (30,) * 3), "flat": bites("ordinary", 150, 20, (30,) * 3), "kilo": bites("ordinary", 1000, 45, (30,) * 3), "wrong": [dict(q, turned="wrong") for q in bites("ordinary", 150, 45, (3,) * 3)]}
+    assert small(tmp_path, "S2", sum(L.values(), []))["door"] == "yes"
+    for k in L: assert small(tmp_path, "S2", sum((v[:2] if n == k else v for n, v in L.items()), []))["door"] == "few", k
+
+
 @pytest.mark.parametrize("ordinary, bed, door", [("dry", "dry", "dry"), ("", "", "ask"), ("dry", "moist", "no"), ("watered", "dry", "no")])
 def test_no_door_no_from_dry_ground_alone(tmp_path, ordinary, bed, door):
     r = [dict(q, turned="wrong") for q in bites("ordinary", 150, 45, (2, 3, 4))] + [q for push, lean in ((150, 45), (150, 20), (1000, 45)) for q in bites("ordinary", push, lean, (3,) * 3, wet=ordinary)]

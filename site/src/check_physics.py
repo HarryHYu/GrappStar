@@ -82,8 +82,13 @@ for k, w in want.items():
         for how in ('out', 'back'): same(f'{k} leg {how}, {n} sum', [g['BITE'][k][t][how][x] for x in ('past', 'all')], w[t][how], 0)
 for how, line in (('out', 'leg out in front of the nose'), ('back', 'now, slack rope')): same(f'push, leg {how}', g['PUSH'][how], newtons(line), 0.006)
 # the same numbers in the words of the pages
-for page, words in {'index': ['{loam} of 100 places in settled garden soil'], 'dart': ['{loam} of 100 places there', "in {today} with today's program", '{bed} of 100, in damp sand {damp}'], 'proof': ['{loam} of 100 places in settled garden soil, {bed} in a freshly dug bed, {damp} in damp sand']}.items():
-    text = open(f'{SITE}/src/pages/{page}.html', encoding='utf8').read(); sp = lambda k, how='out': '%d to %d' % tuple(sorted(want[k][s][how][0] for s in ('one', 'two')))
+third = read(D + 'second_chance/SECOND_CHANCE.md')
+m = re.search(r'In settled, moist garden soil the black dart gets past 2 cm in roughly (\d+ to \d+) of 100 places by three sums, in lawns in (\d+ to \d+), in dry ground hardly ever', third) or sys.exit('DIFFERENT: SECOND_CHANCE.md has no "Better sentence" like that any more. Look there, then change the pages and site/src/check_physics.py')
+soil3 = f'roughly {m[1]} of 100 places in settled, moist garden soil, in {m[2]} in lawns, in dry ground hardly ever'
+own = nums(row(third, 'Settled garden soil, moist', 'SECOND_CHANCE.md')[1]); allbed = '%d to %d' % tuple(sorted(want['bed'][s]['out'][1] for s in ('one', 'two')))
+for page, words in {'index': [soil3], 'dart': [soil3, 'only {today} of 100 in settled, moist soil', '{bed} of 100, in damp sand {damp}', allbed + ' in a dug bed'], 'proof': [soil3 + '. In a freshly dug bed {bed}, in damp sand {damp}'], 'build': [f'only about {allbed} of 100 places'],
+                    'try': ['A third sum, made later on its own, says %d to %d of 100 there, so all three together say roughly %s. In lawns it is %s' % (*own, m[1], m[2])]}.items():
+    text = open(f'{SITE}/src/build.py' if page == 'build' else f'{SITE}/src/pages/{page}.html', encoding='utf8').read(); sp = lambda k, how='out': '%d to %d' % tuple(sorted(want[k][s][how][0] for s in ('one', 'two')))
     for w in words:
         count += 1; w = w.format(loam=sp('loam'), bed=sp('bed'), damp=sp('damp'), today=sp('loam', 'back'))
         if w not in text: bad.append(f'{page}.html does not say "{w}"')

@@ -105,7 +105,8 @@ def pic(m):
 def shot(m):                                                              # a picture, or the drawing with this id until the picture is there
     f,alt,i,box,salt=m.group(1).split('|')
     return pic(re.match('(.*)',f'{f}|{alt}|Computer picture, not a photograph. Nobody has done this test yet.')) if have(f) else f'<svg class="draw" id="{i}" viewBox="{box}" role="img" aria-label="{salt}"></svg>'
-MADE={'o_scoop_cut':'Animation from our own calculation, not a test. No second calculation has checked it.'}          # what stands under a film; all others:
+MADE={'o_scoop_cut':'Animation from our own calculation, not a test. No second calculation has checked it.',
+      'p_drill_cut':'Animation from our own calculation, not a test. It shows a good case: in loose, freshly dug soil the drills get all the way in in only about 6 to 17 of 100 places.'}          # what stands under a film; all others:
 made=lambda n: MADE.get(n,'Computer picture from a calculation. Not filmed, not a test.')
 def film(m):
     n,alt,note=(m.group(1).split('|')+['',''])[:3]

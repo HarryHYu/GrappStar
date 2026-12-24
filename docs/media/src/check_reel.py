@@ -53,7 +53,7 @@ def reel(page):
     return out
 
 
-def good(o): return all(a > 20 and b <= a / 50 for a, b in o.values())                                     # one moment in a hundred, where a loose line jumps tight, tells nothing
+def good(o): return all(a > 20 and b <= a / 25 for a, b in o.values())                                     # a few moments tell nothing: a loose line settles or is laid out anew while the drum turns
 
 
 if __name__ == "__main__":

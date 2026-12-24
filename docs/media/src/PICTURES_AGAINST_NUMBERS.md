@@ -24,7 +24,7 @@ What was seen most often:
 | `r_two_grounds` | left the drill goes in, right it stops near the top | the kinder of our two sums | yes |
 | `o_scoop_cut` | the scoop digs itself in; the line is one straight piece | laid by hand, not thrown. Our two sums do not agree, the straight line is drawn | yes |
 | `cut15` | a whole mission in which everything works | seldom, see 1 | end card: yes. Good case: now on the website |
-| `cut60` | the same. It begins with a dart that holds, under the words "has nothing to hold on to" | picture and words do not fit | "Most likely it stops far earlier": yes. First picture: on the list below |
+| `cut60` | the same. It begins with the launcher on the stand-in rover | until 24 December it began with a dart that holds, under the words "has nothing to hold on to" | yes, new cut made |
 | `h_build_dart2`, `k_glass`, `loop_dart`, `turn_dart` | the dart of version 37 | see 2 | now: README, website |
 | `i_build_launcher2`, `j_gears`, `m_glass_launcher` | the launcher as drawn on 23 December | drawn, not built; a few parts are newer now | yes |
 | `turn_launcher` | the launcher as drawn on 24 December | drawn, not built | yes |
@@ -54,8 +54,8 @@ What was seen most often:
 
 | File | What one sees | What is true | Line |
 |---|---|---|---|
-| Website, moving scene | both drills all the way in, under grass, "46.5 mm, calculated"; the rover climbs a slope of 15 degrees | 0 or 1 of 100; in lawns they get past 2 cm in only 4 to 11 | the numbers: yes. "As in this picture": now |
-| `base/out/system/sim.html`, whole mission | the dart flies 5.7 m at 8.1 m/s, holds, and the winch pulls with 16 cm a second | 4.8 m, 7.2 m/s, 5 to 7 cm a second, holds seldom | now, in the title and in the words of each step. **This was the most misleading page** |
+| Website, moving scene | a button shows two grounds: in a bare, freshly dug bed both drills go all the way in, in settled soil the points stop after about 1 cm and the dart stands with its tail up. Later the rover climbs a slope of 15 degrees | 6 to 21 of 100, and 0 or 1 of 100. The settled soil stops the drill at 5 or 13 mm, by two sums | yes, both beside the button |
+| `base/out/system/sim.html`, whole mission | the dart flies 4.6 m at 7.3 m/s, holds, and the winch pulls with 15 cm a second | flight: today's springs since 24 December (before: 5.7 m, 8.1 m/s). The winch should wind 5 to 7 cm a second, holds seldom | now, in the title and in the words of each step |
 | `kedge/sim_righting/index.html` | buttons "7 N" and "25 N per drill" | typed in by us, taken back since. Today 6 and 38 N for both drills together | now |
 | Build it in 3D | the plastic dart and the launcher | the dart is the one that is printed in plastic, so version 37 is right | not needed |
 | Pages about the whole chain, the reel and the parts (`base/out/explainer`) | the words said "flies about 6 m" and "12 m of line" | 4.8 m and 9 m | now |
@@ -63,11 +63,11 @@ What was seen most often:
 
 ## What needs a new picture, most misleading first
 
-1. **First picture of `cut60`**: a holding dart under "has nothing to hold on to". Only a new cut: in `cut60.py` change `("hero.jpg", 0, 120, ...` to `("rover_hero.jpg", 0, 120, ...`.
-2. **Hero picture**: the first thing everybody sees is the rare good case. A second one with the drills only 1 to 2 cm in and the tail up would be the honest twin (`shots.py`, `hero`; the pose is in `twogrounds.py`).
-3. **Website scene, drilling**: grass grows on the cut soil, and lawn is where the drills get in least. Bare dug soil there.
-4. **Mission data with today's springs**: `docs/media/src/data` and `base/out/system` still hold the flight with 8.1 m/s. After that `b_shot2` and the mission page can be made again.
-5. **`f_pull2`**: 11 cm a second instead of 5 to 7. Show less way in the same time (`way = 420.0` in `films.py`).
-6. **The dart of round 11** in all pictures. Not before its black parts have their last sizes, or it has to be done twice.
+1. **Hero picture**: the first thing everybody sees is the rare good case. A second one with the drills only 1 to 2 cm in and the tail up would be the honest twin (`shots.py`, `hero`; the pose is in `twogrounds.py`).
+2. **The shot with today's springs**: the data is ready (`src/data/springs`), `farm.sh` takes it by itself. To make again: `b_shot2` (144 pictures), `j_gears` (168), `m_glass_launcher` (192) and the still `rover_shot.jpg`: 504 pictures and one still. After that the sound of the three films, `cut15`, `cut60` and the copies on the website. All other films stay: they do not show the shot, or already have today's flight (`c_flight2`).
+3. **`f_pull2`**: 11 cm a second instead of 5 to 7. Show less way in the same time (`way = 420.0` in `films.py`).
+4. **The dart of round 11** in all pictures. Not before its black parts have their last sizes, or it has to be done twice.
+
+Done on 24 December: the first picture of `cut60`, bare soil and the two grounds in the website's scene, the flight on the mission page (`base/tools/mission_page_springs.py`).
 
 Not looked at one by one: pictures inside the building and test papers, old packs in `kedge`, `base/stages`, `originals`.

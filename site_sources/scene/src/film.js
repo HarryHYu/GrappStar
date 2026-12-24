@@ -218,6 +218,7 @@ export class Film {
       if (s > .50 && s < 1.12) f.fx.spray = { t: stage.stilling || stage.reduced ? 3.3 : stage.clock, amt: this.digging(s), x: 0 };
     }
     R.pose(pose); f.rover.x = R.joints[0].val / 1000;
+    const hard = c === 6 ? (1 - (this.dug1 ?? 1)) * ss(6.02, 6.12, s) : 0; f.dug = 1 - hard; if (hard) this.standing(f, pose, hard);
     if (s < 2) f.rope = this.slack(stage, s);
     if (s >= 7.42 && s < 8) f.tilt = TILT;
     if (s >= 7 && s < 7.42) f.rope = this.tighten(s, clock);
@@ -241,7 +242,7 @@ export class Film {
       if (t > e.impact) { f.fx.scuff = new Vector4(h.x - .01, Math.max(x1 - .06, h.x), (z0 + S1.z) / 2, k); f.dust = .34 * ss(0, .4, t - e.impact); }
       if (t > e.impact && t < e.impact + 2.6 && c === 5) { const A = V(h.x, .004, h.z), B = V(end - .02, .004, S1.z); f.fx.splash = { t: t - e.impact, from: A, to: B }; f.fx.dust = { t: t - e.impact, from: A, to: B, amt: .42, size: .045 }; }
     }
-    if (t > e.righted - .5) { f.fx.bed = this.bed; f.fx.bedW = ss(e.righted - .5, e.deploy0 - 1, t); }
+    if (t > e.righted - .5) { f.fx.bed = this.bed; f.fx.bedW = ss(e.righted - .5, e.deploy0 - 1, t) * (1 - (f.up || 0)); }
     if (c >= 6 && t >= e.drills0 - .4) this.drills(f, s, c, u, t);
     if (c === 7) f.dustL = .06;
     f.groundAt = f.cam.look; f.shadowAt = f.cam.look;
@@ -287,8 +288,8 @@ export class Film {
     }
     const N = E.L.ent.z > E.R.ent.z ? 'L' : 'R', F = N === 'L' ? 'R' : 'L', out = c === 8 ? ss(0, .24, u) : 0;
     const grow = c === 6 ? ss(.25, 1, spin) : 1;
-    f.fx.mound = [N, F].map(n => new Vector4(E[n].ent.x, E[n].ent.z, .021, (.0075 * grow + (c === 8 ? .001 : 0)) * (t > e.drills0 ? 1 : 0)));
-    if (this.held && c > 6) f.fx.mound = this.held; else if (c === 6 && spin >= .98) this.held = f.fx.mound;
+    f.fx.mound = [N, F].map(n => new Vector4(E[n].ent.x, E[n].ent.z, .021, (.0075 * grow * (.25 + .75 * f.dug) + (c === 8 ? .001 : 0)) * (t > e.drills0 ? 1 : 0)));
+    if (this.held && c > 6) f.fx.mound = this.held; else if (c === 6 && spin >= .98 && f.dug === 1) this.held = f.fx.mound;
     if (c === 6) {
       f.fx.spoil = { t: t - e.drills0, end: e.anchored - e.drills0, e: [N, F].map(n => new Vector4(E[n].ent.x, E[n].ent.y + .002, E[n].ent.z, E[n].L)), ax: E[N].ax };
       const k = ss(.14, .34, u) * (1 - ss(.93, 1, u)), far = ss(.60, .72, u), z = lerp(.62, lerp(E[N].ent.z, E[F].ent.z, far), k), W = far < .5 ? N : F, on = k > .98 && (far < .02 || far > .98) ? 1 : 0;           // the cut goes to the drill in front, then on to the one behind: then both are to be seen
@@ -297,9 +298,21 @@ export class Film {
     }
   }
 
-  // a drawn line where the tips are to arrive, 46.5 mm under the ground
+  // Settled soil lets only the points in (CALCULATED, docs/next_version/drill_bite/hold_there: it stops at 5 or 13 mm along the drill, by two sums).
+  // The arms go on to their stops all the same, so the dart stands up on its nose and on its two drills and lifts its tail
+  standing(f, pose, k) {
+    const R = this.R, d = R.dart, D = .0078, root = R.joints[R.dartRoot].world.clone(), P = V(22, 0, -21).applyMatrix4(root), ax = V(0, 1, 0).transformDirection(root), tips = ['L', 'R'].map(n => V(103, 0, 0).applyMatrix4(R.joints[R.byName['dart_pod_' + n]].world)), was = V(166, 0, 0).applyMatrix4(root);
+    const turn = a => new Quaternion().setFromAxisAngle(ax, -a), deep = a => { const q = turn(a); return tips.reduce((m, p) => m - (p.clone().sub(P).applyQuaternion(q).add(P).z - GZ) / 2000, 0); };
+    if (deep(0) <= D) return; let lo = 0, hi = .9; for (let i = 0; i < 24; i++) { const m = (lo + hi) / 2; if (deep(m) > D) lo = m; else hi = m; }
+    const q = turn(lo * k); f.up = Math.min(1, lo * k / .06); pose.dart = { p: d.p.clone().sub(P).applyQuaternion(q).add(P), q: q.clone().multiply(d.q) }; R.pose(pose);
+    const n = R.lineN, p = this.ropeUp ||= new Float32Array(n * 3), go = V(166, 0, 0).applyMatrix4(R.joints[R.dartRoot].world).sub(was); R.line(R.now, p); const e = 3 * n - 3, x = p[e], y = p[e + 1];
+    for (let i = 0; i < n; i++) { const w = 1 - ss(0, 420, Math.hypot(p[3 * i] - x, p[3 * i + 1] - y)); p[3 * i] += go.x * w; p[3 * i + 1] += go.y * w; p[3 * i + 2] += go.z * w * w; }
+    f.rope = { n, p };                                                                                    // the last piece of the rope goes up with the tail
+  }
+
+  // a drawn line where the tips are to arrive: 46.5 mm under the ground in a dug bed, about 1 cm in settled soil
   depthLine(f, u, z, x) {
-    const k = ss(.40, .50, u) * (1 - ss(.88, .92, u)); if (k <= 0) return; const y = -.0465, q = (a, b) => V(x + a, b, z + .0012), x0 = .062, x1 = lerp(x0, -.062, k), D = []; for (let a = x0; a > x1; a -= .009) D.push([q(a, y), q(Math.max(a - .0055, x1), y)]);
+    const k = ss(.40, .50, u) * (1 - ss(.88, .92, u)); if (k <= 0) return; const y = -lerp(.0078, .0465, f.dug), q = (a, b) => V(x + a, b, z + .0012), x0 = .062, x1 = lerp(x0, -.062, k), D = []; for (let a = x0; a > x1; a -= .009) D.push([q(a, y), q(Math.max(a - .0055, x1), y)]);
     f.mark = [...D, [q(x0 + .008, y), q(x0 + .008, -.001)], [q(x0 + .002, -.001), q(x0 + .014, -.001)], [q(x0 + .002, y), q(x0 + .014, y)]]; f.deep = q(x0 + .008, y * .55);
   }
 
@@ -352,7 +365,7 @@ export class Film {
     add('leg', 'turning leg', this.toW(V(100, 0, 15).applyMatrix4(this.R.joints[this.R.byName.dart_leg].world)), c === 5 && t > this.ev.righting0 + .3 ? 5 : 9, 5.62);
     if (c === 5) for (const n of 'LR') if (this.R.joints[this.R.byName['dart_pod_' + n]].val > 4 && t < this.ev.righted + 1) add('roll', 'drill arm', this.toW(V(60, 0, 0).applyMatrix4(this.R.joints[this.R.byName['dart_pod_' + n]].world)), 5.6, 5.9);
     const pod = ['L', 'R'].map(n => q => this.toW(V(q, 0, 0).applyMatrix4(this.R.joints[this.R.byName['dart_pod_' + n]].world))).sort((a, b) => b(20).z - a(20).z)[0];                    // the arm on the side of the camera
-    if (f.deep) add('deep', '46.5 mm, calculated', f.deep, 6.40, 6.90);
+    if (f.deep) add(...(f.dug > .5 ? ['deep', '46.5 mm, calculated'] : ['deep1', 'about 1 cm, calculated']), f.deep, 6.40, 6.90);
     add('arm', 'drill arm', pod(20), 6.08, 6.5);
     add('screw', 'ground screw', pod(80), 6.45, 6.95);
     add('collar', 'sliding collar', this.baseW(-227, 100, -84, 'winch_collar'), 7.04, 7.40);

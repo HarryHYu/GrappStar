@@ -524,7 +524,7 @@ def _stage_md(name, title):
 
 
 GUIDES = [dict(out="HOW_TO_BUILD_2_motor_side.pdf", title="The motor side: print it, build it, try it", foot="The motor side", sets=("drive", "motor"),
-               about="Do this when the launcher works by hand. **The file with \"after motor photos\" in its name waits for the photos of your motor:** the new cover, the drive disc, the loose ring and the check sheet in it are still drawn from guesses. The rest can be printed at any time.",
+               about="Do this when the launcher works by hand, **so only after the police have answered.** **The file with \"after motor photos\" in its name waits for the photos of your motor:** the new cover, the drive disc, the loose ring and the check sheet in it are still drawn from guesses. The rest can be printed at any time.",
                stages=((2, "2_motor", "Part A: the motor on the table"), (5, "5_all_together", "Part B: everything together")))]
 
 
@@ -588,11 +588,17 @@ def try_keys():
     Image.open(os.path.join(OUT, "pictures", p.name + ".jpg")).crop((380, 420, 1120, 1060)).save(crop, quality=90)
     key = os.path.join(OUT, "pictures", "try_the_keys_noses.jpg")
     S._key_picture(key)
+    try_keys_sheet()
+
+
+def try_keys_sheet():
+    """only the paper TRY_THE_KEYS_FIRST.pdf, from the pictures that are there"""
     import shutil
     import tempfile
+    crop, key = (os.path.join(OUT, "pictures", f"try_the_keys_{n}.jpg") for n in ("parts", "noses"))
     d = tempfile.mkdtemp()
     K.sheet(os.path.join(d, "TRY_THE_KEYS_FIRST.pdf"), "Try the keys first: 50 minutes", [
-        ("p", "Print **0_try_the_keys_first_PLA_with_brim** (folder \"ready\", 50 minutes, 20 g) before the first long plate. You need one of the two steel one-way bearings (a heavy ring, 47 mm wide). **Not found? Do not print this and not plate 1: tell us.** Nothing in the house replaces it. Take the brim (the thin rim) off all four pieces."),
+        ("p", "**Only after the police have answered the letter:** two of the four pieces are real parts of the launcher. Print **0_try_the_keys_first_PLA_with_brim** (folder \"ready\", 50 minutes, 20 g) before the first long plate. You need one of the two steel one-way bearings (a heavy ring, 47 mm wide). **Not found? Do not print this and not plate 1: tell us.** Nothing in the house replaces it. Take the brim (the thin rim) off all four pieces."),
         ("n", ["**Key.** Hold the wide nose of a key to the slot on the outside of the bearing. It goes in: use that side. It does not: turn the key round, the narrow nose fits. Neither fits, or there is no slot: stop, send a photo with a ruler.",
                "**Ring.** Key into the pocket from inside, that nose to the middle. Push the bearing in with your thumbs, its slot over the nose. It goes in by hand, the last bit a little harder, and the bearing cannot turn in the ring.",
                "**Plug.** Push it into the hole of the bearing, its rib in the slot. By hand. Hold the ring and turn the plug: one way it slips, the other way it grips."]),

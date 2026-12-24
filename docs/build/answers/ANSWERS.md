@@ -18,7 +18,7 @@
 | **danger_wires**<br>"two wires touched and sparked"<br>"wire is smoking"<br>"smells burnt when i plug it in" | A short circuit. Thin wires get hot at once, the fuse is too big for them. | Is the battery itself cold, flat and quiet? | Answer at once: pull the yellow plug if nobody has to touch anything hot, then hands off, window open, stop for today. The battery itself hot, thick or smoking: the line above.<br>[ONE_MOTOR.pdf](../one_motor/ONE_MOTOR.pdf), [fix_it.html](../fix_it/fix_it.html), [BATTERY_CARD.md](../../safety/BATTERY_CARD.md) | no line | Do not send a repair in the same message. |
 | **danger_hurt**<br>"i cut myself"<br>"got something in my eye"<br>"he is hurt" | Somebody is hurt. | Is an adult with you now? | Send the lines for a cut, a burn or an eye from the safety page. Something in the eye: do not rub, hospital. The test is over for today.<br>[SAFE_THIS_WEEK.md](../../safety/SAFE_THIS_WEEK.md) | no line | Do not go on with the test in the same message. |
 
-## Envelope 1: one drill, turned by hand
+## Folder 1: one drill, turned by hand
 
 | May say | Means | Ask back | Next, and what to send | Fills | Do NOT conclude |
 |---|---|---|---|---|---|
@@ -31,7 +31,7 @@
 | **drill_broke**<br>"the tip snapped off"<br>"drill is broken"<br>"point bent" | The try does not count as a no. The point is thin plastic. | Did it hit a stone, and after how many turns? | The other drill, in a second place (it turns the other way). Dig the piece out, it is sharp. Write it down, with a photo.<br>[BITE_TEST.md](../../next_version/drill_bite/BITE_TEST.md), [fix_it.html](../fix_it/fix_it.html) | no line | Not a no of the ground. |
 | **pull_there**<br>"pulled it out at 0.8 kg where it stopped"<br>"it came out with nothing"<br>"drill held 2 kilos" | What ONE drill holds at the depth it reached. The dart should hold 2 to 6 times that at 5 cm (calculated). | How deep was it, in mm, and which ground? | Look the number up in the table of the sheet, by depth and ground. Under 2 cm deep the scale hardly moves: right.<br>[PULL_IT_THERE.md](../../next_version/drill_bite/PULL_IT_THERE.md) | no line | Not in the list of predictions. Not: the dart holds this. Much more than the table is good news, our sums are then too strict. |
 
-## Envelope 1: the small red screw
+## Folder 1: the small red screw
 
 | May say | Means | Ask back | Next, and what to send | Fills | Do NOT conclude |
 |---|---|---|---|---|---|
@@ -43,7 +43,7 @@
 | **screw_key**<br>"the key wont come off"<br>"line wound round the screw"<br>"key is stuck on the head" | Letting go is a question of its own. More than once in 12: not good enough yet. | How many times in how many tries? | Go on, write it in the column. More than once: send it, the key gets redrawn.<br>[FIRST_HOUR.md](../../next_version/set_before/machine/FIRST_HOUR.md) | no line | It does not make the pull of that try wrong. |
 | **screw_hard**<br>"screw is really hard to turn"<br>"needs 250 g to turn"<br>"cant turn it anymore" | Over 200 g at the end of the key the motor would be too weak: a person sets the screw. | The highest grams at the end of the key, and at which depth? | Write it down, go on.<br>[FIRST_HOUR.md](../../next_version/set_before/machine/FIRST_HOUR.md) | `FIRSTHOUR-turning` | It is not measured without the scale square to the key. |
 
-## Envelope 1: photos, papers, prints
+## Folder 1: photos, papers, prints
 
 | May say | Means | Ask back | Next, and what to send | Fills | Do NOT conclude |
 |---|---|---|---|---|---|
@@ -55,7 +55,7 @@
 | **police**<br>"the police answered"<br>"mum got a letter back"<br>"still no answer from the police" | Springs wait for a written yes. Nothing else does. | What exactly does the letter say, word for word? | Yes in writing: the risk form comes next, not a spring. No, or conditions: read them with the adult, nothing with springs. No answer: go on with all other tests.<br>[RISK_ASSESSMENT.md](../../safety/RISK_ASSESSMENT.md), [FOR_A_PARENT.md](../../safety/FOR_A_PARENT.md) | no line | Do not read a yes into it. This is no legal advice. |
 | **print_failed**<br>"the print failed"<br>"spaghetti on the plate"<br>"one stick fell over" | Often some pieces are still good. | Which file, after how long, and a photo of the plate? | Page 3 of the print sheet, then the help page. Print only the missing piece.<br>[PRINT_THESE_NEXT.pdf](../../next_version/faster_print/PRINT_THESE_NEXT.pdf), [fix_it.html](../fix_it/fix_it.html) | no line | Do not change settings. |
 
-## Envelope 2: rod, garden, drill ends, salt
+## Folder 2: rod, garden, drill ends, salt
 
 | May say | Means | Ask back | Next, and what to send | Fills | Do NOT conclude |
 |---|---|---|---|---|---|
@@ -69,14 +69,14 @@
 | **ends_good**<br>"the thin one goes in"<br>"wire end went deepest"<br>"one of the new points works" | One of the four ends is better. THIN and WIRE should beat TODAY at 150 g. | How deep after 40 turns for all four, same push, how many rounds? | 5 rounds, order from a cup. A yes at 1 kg only: then 5 tries with 150 g, the dart has no more.<br>[DRILL_ENDS_TEST.pdf](../../next_version/drill_bite/plate/DRILL_ENDS_TEST.pdf), [PLAN_NO.md](../../report/after_the_drill_test/PLAN_NO.md) | no line | Not in the list of predictions. Not "we changed it" before it has held. One soil says nearly all yes or all no. |
 | **ends_none**<br>"none of the four go in"<br>"all four new tips failed"<br>"new points are rubbish too" | The ground is too hard for every drill of this size. | Was that with 1 kg? | Write it, it is an answer. The garden pulls carry the story now.<br>[PLAN_NO.md](../../report/after_the_drill_test/PLAN_NO.md), [DRILL_ENDS_TEST.pdf](../../next_version/drill_bite/plate/DRILL_ENDS_TEST.pdf) | no line | Not one more drawing of a drill for this ground. |
 | **salt_digs**<br>"scoop digs in, 150 g of salt"<br>"little scoop works in the salt"<br>"the scoop went under" | 60 g or more, clearly above the block: the shape works in loose dry grains. Grams divided by 30 is our kg for the big one. | The middle grams of 5 rounds, and those of the block? | Dry sand in reach: print the small sharp scoop (42 min) and drop it ten times. 8 of 10 bite: print the big one (4.4 h). No dry sand: leave it.<br>[TABLE_TEST_SHEET.pdf](../../next_version/table_test/TABLE_TEST_SHEET.pdf), [DOES_IT_DIG_IN.pdf](../../next_version/which_way/DOES_IT_DIG_IN.pdf), [middle_scoop_sharp_PLA.3mf](../../next_version/scoop_edge/middle_scoop_sharp_PLA.3mf) | `TABLE-scoop`<br>`TABLE-block`<br>`TABLE-small`<br>`TABLE-flat` | Not for garden soil, damp sand or a landing. The real kg only to about half or double. |
-| **salt_slides**<br>"scoop slides on the salt"<br>"scoop just skates on top"<br>"20 g and it slid" | Too light to bite, under 25 g. | Kitchen salt, or the big scoop on sand? | Do the ten drops with the small sharp scoop (envelope 3, sheet 12). They decide about the big one.<br>[TABLE_TEST_SHEET.pdf](../../next_version/table_test/TABLE_TEST_SHEET.pdf) | `TABLE-scoop` | Not a mistake of the student: one of our two sums says exactly this. |
+| **salt_slides**<br>"scoop slides on the salt"<br>"scoop just skates on top"<br>"20 g and it slid" | Too light to bite, under 25 g. | Kitchen salt, or the big scoop on sand? | Do the ten drops with the small sharp scoop (folder 3_NEXT_dart_and_winch, file 12). They decide about the big one.<br>[TABLE_TEST_SHEET.pdf](../../next_version/table_test/TABLE_TEST_SHEET.pdf) | `TABLE-scoop` | Not a mistake of the student: one of our two sums says exactly this. |
 | **drops_ten**<br>"8 of 10 drops bit"<br>"scoop bit 5 times in line A, 9 in line B"<br>"none of the three lines got 8" | The ten drops decide one thing: is the big scoop printed? 8 Y in line A or B: yes. 8 only in line C, with coins: a weak yes. Fewer than 8 in all three: no. | How many Y in line A, in B and in C? | 8 Y in one line: stop, done. 3 N in one line: the next line. A or B: print middle_scoop_sharp, 4.4 h, on its day. Only C: only if the printer has nothing else to do. All three no: the scoop falls away, no big scoop is printed, the ribs on the wheels stay. On the morning page: tap Done, then the line.<br>[THIN_FOLDER.pdf](../thin/THIN_FOLDER.pdf), [DOES_IT_DIG_IN.pdf](../../next_version/which_way/DOES_IT_DIG_IN.pdf), [middle_scoop_sharp_PLA.3mf](../../next_version/scoop_edge/middle_scoop_sharp_PLA.3mf) | no line | Three times no is no failure: it saves 4.4 hours and a morning. A yes says nothing about how many kilos it holds, or about landing after a throw. |
 | **salt_other**<br>"the plough won"<br>"plate held the most"<br>"all of them about the same" | Plate highest: expected, it was buried by hand. Plough more than 1.3 times the scoop: its shape is better. | The middle grams of scoop, plough, plate and block? | Send the table. Plough clearly better: the scoop team copies it.<br>[TABLE_TEST_SHEET.pdf](../../next_version/table_test/TABLE_TEST_SHEET.pdf) | `TABLE-plough`<br>`TABLE-plate`<br>`TABLE-block` | The plate says nothing about digging in. |
 | **wheels_help**<br>"cart comes out way easier when wheels turn"<br>"blocked 350 turning 160"<br>"wheels turning wins 8 of 8" | Blocked higher in 7 or 8 of 8 rounds and the middle ratio 1.2 or more: turning wheels really help. | Blocked and turning, the middle grams of 8 rounds? | Send the 16 numbers. Next: sand morning 1 with 5 kg.<br>[WHEEL_TEST_SHEET.pdf](../../next_version/wheel_test/WHEEL_TEST_SHEET.pdf), [SAND_DAY.pdf](../../next_version/which_ground/SAND_DAY.pdf) | `WHEEL-table-locked`<br>`WHEEL-table-turning`<br>`WHEEL-table-ratio` | Not for wheels that a motor turns. Not calculated up when the big test differs more than 2 times. |
 | **wheels_same**<br>"blocked or not makes no difference"<br>"cart same both ways"<br>"turning only won 5 times" | 6 or fewer of 8: not shown. Under 1.2: turning does not help much, we were wrong. | Did you pull the four wires out before each turning pull? | Send the numbers, the system page gets new ones. Then the sand test still decides.<br>[WHEEL_TEST_SHEET.pdf](../../next_version/wheel_test/WHEEL_TEST_SHEET.pdf) | `WHEEL-table-ratio` | "Not shown" is not "no". |
 | **wheels_spoiled**<br>"salt in the wheels, they dont turn"<br>"cup was full at 650 and it didnt move"<br>"thread came off" | Jammed wheels spoil a turning pull. 650 g in the cup is the stop: write "over 650", that is a result. | Was it the turning or the blocked pulls, and which rounds? | Jammed: blow the salt out, the whole round again. Over 650: next pull.<br>[WHEEL_TEST_SHEET.pdf](../../next_version/wheel_test/WHEEL_TEST_SHEET.pdf), [fix_it.html](../fix_it/fix_it.html) | `WHEEL-table-locked`<br>`WHEEL-table-turning` | Do not count a turning pull with jammed wheels as turning. |
 
-## Envelope 3: plastic dart, keys and winch, sand
+## Folder 3: plastic dart, keys and winch, sand
 
 | May say | Means | Ask back | Next, and what to send | Fills | Do NOT conclude |
 |---|---|---|---|---|---|
@@ -96,7 +96,7 @@
 | **rescue**<br>"the winch pulled the cart out"<br>"out 4 of 5 times with the crank"<br>"stick came out before the cart" | It works when the cart comes out 40 cm in 4 of 5 tries and the anchor slipped less than 10 cm. | Highest kilos, centimetres moved and slipped for all five? | Send the table. Nothing gets built or cut after it.<br>[WINCH_RESCUE.pdf](../../next_version/winch_rescue/WINCH_RESCUE.pdf), [fix_it.html](../fix_it/fix_it.html) | `WINCH-free`<br>`WINCH-works` | A soft rule: a wrong yes in 19 of 100. A person cranked and held the cart: no rover freed itself. |
 | **crank_deep**<br>"crank hits the sand"<br>"my knuckles scrape the ground"<br>"cart sits too deep" | The cart is deeper than 2.5 cm. With the winch it never goes in to its axles. | How deep, with the ruler? | New sand, 2.5 cm, a groove under the handle half a metre forward. This try does not count.<br>[WINCH_RESCUE.pdf](../../next_version/winch_rescue/WINCH_RESCUE.pdf), [fix_it.html](../fix_it/fix_it.html) | no line | The phone page may still say "to the axles": the sheet counts. |
 
-## Sooner than planned: the leg motor (envelope 6)
+## Sooner than planned: the leg motor (folder 6)
 
 | May say | Means | Ask back | Next, and what to send | Fills | Do NOT conclude |
 |---|---|---|---|---|---|

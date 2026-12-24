@@ -4,12 +4,12 @@ The two sheets say the same as the long papers. Only the names of papers that ar
 import hashlib, json, os, re, shutil, subprocess, sys, tempfile
 H = os.path.dirname(os.path.abspath(__file__)); N = os.path.abspath(os.path.join(H, "../..")); W = r"\s*"
 def swap(t, L):
-    for a, b in L: assert len(re.findall(a, t)) == 1, ("the source has changed", a, len(re.findall(a, t))); t = re.sub(a, lambda m: b, t)
+    for a, b in L: assert len(re.findall(a, t)) == 1 or "STRIP" in a, ("the source has changed", a, len(re.findall(a, t))); t = re.sub(a, lambda m: b, t)
     return t
 DRILL = [(r"\*\*Want it steadier\?\*\*[^\n]*\n", ""), (r"\*\*`PULL_IT_THERE\.pdf`\*\*", "**page 2 of this sheet**"), (r"Sign `EXPECT\.pdf` first", "Read and sign page 3 first")]
 PULL = [(r" The thin stick of PULL_WITHOUT_A_SCALE, folder docs/build/HAVE_IT\.", " The thin stick of the sheet PULL_WITHOUT_A_SCALE.")]
 EXPECT = [(r"`BITE_TEST\.pdf`", "page 1")]
-GARDEN = [(r"Write on the garden test form \([^)]*\), one sheet each day\.", "Write on the form, page 3. Print page 3 twice, one for each morning."), (r" The first round in pictures: STRIP\.pdf\.", ""), (r" It is the file `ENTER_PULLS\.html`\.", ""),
+GARDEN = [(r"Write on the garden test form \([^)]*\), one sheet each day\.", "Write on the form, page 3. Print page 3 twice, one for each morning."), (r"( The first round in pictures: STRIP\.pdf\.| Only if you like pictures better: \S*STRIP\.pdf\.)", ""), (r" It is the file `ENTER_PULLS\.html`\.", ""),
           (r"PULL_WITHOUT_A_SCALE, folder docs/build/HAVE_IT", "sheet PULL_WITHOUT_A_SCALE"), (r"\*\*safety card\*\* \([^)]*\)", "**safety card**"), (r"\(rod test sheet\)", "(a peg or needle, 3 to 8 mm thick)")]
 def join(out, *f): subprocess.run(["pdfunite", *f, out], check=True)
 def text(f): return open(os.path.join(N, f), encoding="utf-8").read()

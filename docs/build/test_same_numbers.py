@@ -202,7 +202,7 @@ def test_no_old_rule_is_left():
 def test_the_student_holds_the_same_sheets():
     """the copies in docs/student: the pages with a limit on them"""
     d = os.path.join(ROOT, S)
-    want = {"Garden_test.pdf": r"both at 5 kg", "Does_one_drill_bite.pdf": r"past 2 cm and still going", "Pull_the_dart_out.pdf": r"The scoop: same limit as the dart, never over 7 kg", "One_drill_in_the_soil.pdf": r"within 40 seconds", "Sand_test_two_mornings.pdf": r"Stop at 7 kg", "Sand_days_step_by_step.pdf": r"scoop at 7 kg"}
+    want = {"Small_tests_card_read_before_you_pull.pdf": r"5 kg, drill without a nail 1\.5 kg", "Does_one_drill_bite.pdf": r"past 2 cm and still going", "Pull_the_dart_out.pdf": r"The scoop: same limit as the dart, never over 7 kg", "One_drill_in_the_soil.pdf": r"within 40 seconds", "Sand_test_two_mornings.pdf": r"Stop at 7 kg", "Sand_days_step_by_step.pdf": r"scoop at 7 kg"}
     have = [os.path.relpath(os.path.join(a, q), ROOT) for a, _, c in os.walk(d) for q in c if q.endswith(".pdf")]
     for w, p in want.items():
         f = [q for q in have if q.endswith(w)]

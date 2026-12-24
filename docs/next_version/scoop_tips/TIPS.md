@@ -6,7 +6,7 @@
 
 1. **Set down straight, it digs in and stays straight,** except in very firm sand. So the sand morning is not in much danger, as long as the lane is loosened and both sides are equally high.
 2. **Tipped by 15 degrees or more, it often does not dig in.** It lies on one edge and slides away on its side, in some kinds of sand always. When it falls, it nearly always comes to lie tipped, about 60 degrees.
-3. **Weight on the blade is the cheapest cure:** about 120 g of coins, taped flat on top, half on each side of the arm. It costs no hold and no print. Not needed when a hand sets the scoop down straight in loose sand. Our big scoop is light for its blade, 1.1 g for each cm2. The plough of others that went under in 20 of 20 pulls has 2.2.
+3. **Weight on the blade is the cheapest cure:** about 120 g of coins, taped flat on top, half on each side of the arm. It costs no hold and no print. Exactly where, with a picture: [COINS](COINS.md). Not needed when a hand sets the scoop down straight in loose sand. Our big scoop is light for its blade, 1.1 g for each cm2. The plough of others that went under in 20 of 20 pulls has 2.2.
 4. **A flat V is even better against tipping, but we do not draw it now.** It holds about 15 to 20 % less, and as a small one in salt it does worse than the old shape. So the kitchen table could not check it.
 5. **The kitchen table can check the coins:** rows A and E of the [ten drops](../which_way/DOES_IT_DIG_IN.md). The sum says 1 of 10 without coins, 10 of 10 with 8 g.
 

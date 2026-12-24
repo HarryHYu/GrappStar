@@ -4,7 +4,7 @@ One guide from parts to first mission: print, wire, flash, calibrate, test. Ever
 wiring step starts with the battery unplugged.
 
 
-Built 2026-12-24 16:37 Sydney time from commit `f8b2a178`.
+Built 2026-12-24 16:44 Sydney time from commit `f1b099ce`.
 
 
 How to use it: read section 1 and 2 first, then work through the "Order of work" list in section 1. Where a section
@@ -36,6 +36,8 @@ wget -nv -O- https://raw.githubusercontent.com/HarryHYu/GrappStar/dart-v1/script
 Wait for the word DONE. The files are then in the folder `GrappStar` in your home folder. **The internet broke, or you closed the window? Type the same line again**, it goes on where it stopped. **Newest files later? The same line again.** It overwrites nothing that you changed.
 
 **Which plate may be printed?**
+
+**Until 28 December this small one is enough: [`First_week.zip`](../next_version/faster_print/First_week.zip)**, three prints and their sheets.
 
 **The easy way: one folder with the next prints in order, plain names, every setting inside:** [`Print_these_next.zip`](../next_version/faster_print/Print_these_next.zip). The page in front shows each one with time and weight. What must wait lies in the folder "wait", with the reason in its name.
 

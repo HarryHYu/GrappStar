@@ -862,7 +862,7 @@ def main():
             at = y + 1
         if at != n: sys.exit(f"frames {at}..{n - 1} of {a[1]} are missing")
         print("all", n, "frames are there"); return
-    pos = [q for q in a[1:] if "=" not in q]; w, h, spp = (int(pos[0]), int(pos[1]), int(pos[2])) if len(pos) >= 3 else (1920, 1080, 24 if name.startswith('turn') or name == 'c_flight2' else 9 if name == 'o_scoop_cut' else 18)
+    pos = [q for q in a[1:] if "=" not in q]; w, h, spp = (int(pos[0]), int(pos[1]), int(pos[2])) if len(pos) >= 3 else (1280, 720, 18) if name == 'q_garden_round' else (1920, 1080, 24 if name.startswith('turn') or name == 'c_flight2' else 9 if name == 'o_scoop_cut' else 18)
     for q in a[1:]:
         if "=" in q: k, v = q.split("=", 1); OPT[k] = v
     f, n, blur, still = FILMS[name]; out = OPT.get("dir") or os.path.join(FR, name); os.makedirs(out, exist_ok=True); fl = [int(x) for x in OPT["frames"].split(",")] if "frames" in OPT else list(range(int(OPT.get("from", 0)), min(n, int(OPT.get("to", n - 1)) + 1))); todo = [i for i in fl if not os.path.exists(f"{out}/{i:04d}.png")]
@@ -892,4 +892,5 @@ def main():
         c1 = os.times(); print(f"  processor {c1.user + c1.system - c0.user - c0.system:.0f} s", flush=True)
 
 
+import film_q; film_q.register(globals())                             # q_garden_round, the instruction film of one garden pull
 if __name__ == "__main__": main()

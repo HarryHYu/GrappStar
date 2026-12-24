@@ -322,5 +322,22 @@
 ["do i tie the rope through the hole on top",["head_hole"]],
 ["i think they are hollow they weigh nothing",["piece_hollow"]],
 ["thick stick floats lol",["piece_hollow"]],
-["heres a pic of the finished plate",["piece_good"]]]
+["heres a pic of the finished plate",["piece_good"]]],
+"the first evening, played on 24 December": [
+["it went in lol", ["first_page4"]],
+["didn't work", ["first_no"]],
+["Didn’t work", ["first_no"]],
+["do i really have to do this", ["first_must"]],
+["here is a video", ["first_film"]],
+["heres the vid", ["first_film"]],
+["photo is black", ["first_dark"]],
+["nah didnt go", ["first_no"]],
+["is all this even needed", ["first_must"]],
+["filmed it", ["first_film"]],
+["nope", ["first_no"]],
+["it went in", ["drill_yes", "first_page4"]],
+["it worked", ["drill_yes", "first_page4"]],
+["it doesnt go in", ["drill_no"]],
+["not going in", ["drill_no"]],
+["cant be bothered", ["first_must"]]]
 }

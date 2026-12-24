@@ -4,7 +4,7 @@ One guide from parts to first mission: print, wire, flash, calibrate, test. Ever
 wiring step starts with the battery unplugged.
 
 
-Built 2026-12-24 23:07 Sydney time from commit `54e890a8e`.
+Built 2026-12-24 23:08 Sydney time from commit `4fa1a90aa`.
 
 
 How to use it: read section 1 and 2 first, then work through the "Order of work" list in section 1. Where a section
@@ -47,8 +47,8 @@ Wait for the word DONE. The files are then in the folder `GrappStar` in your hom
 |---|---|
 | garden pieces, the first three: `01a_garden_first_three.3mf` in the zip above (2 h 52, 110 g). Then the other six, `01b_garden_other_six.3mf` | **yes, first** |
 | white card, dart's soft parts | yes |
-| the key test, [`0_try_the_keys_first_PLA_with_brim.3mf`](../../base/print_sets/ready/0_try_the_keys_first_PLA_with_brim.3mf) | **only after the police have answered** and both competitions are handed in. Then it is the first launcher print (50 minutes, 20 g), not after a NO in the drill test. With its sheet [`TRY_THE_KEYS_FIRST.pdf`](../../base/print_sets/TRY_THE_KEYS_FIRST.pdf) |
-| launcher's soft parts, and by hand 1a and 1b, the winch | **only after the police have answered** and both competitions are handed in, then after the key test, when the keys fit |
+| the key test, [`0_try_the_keys_first_PLA_with_brim.3mf`](../../base/print_sets/ready/0_try_the_keys_first_PLA_with_brim.3mf) | **only after a yes from the police** and both competitions are handed in. Then it is the first launcher print (50 minutes, 20 g), not after a NO in the drill test. With its sheet [`TRY_THE_KEYS_FIRST.pdf`](../../base/print_sets/TRY_THE_KEYS_FIRST.pdf) |
+| launcher's soft parts, and by hand 1a and 1b, the winch | **only after a yes from the police** and both competitions are handed in, then after the key test, when the keys fit |
 | all other files "by hand" | only after all checks of the winch are good, after the answer to the photo of the five things, and when your plan after the drill test allows it (now: after 8 January) |
 | motor side, four plates | after BOOK_1, and after the answer to the photo of the five things |
 | the fit test, [`1a`](../../base/stages/1_fit_test/1a_fit_test_PLA.3mf) (4 h 20, 124 g) and 1b (black) | before the first black launcher part. Sooner if plate 1 is too tight |
@@ -56,7 +56,7 @@ Wait for the word DONE. The files are then in the folder `GrappStar` in your hom
 | black file 5c | later, with the motor. **Not needed before the first spring** |
 | after motor photos, black file 6 | wait for the photos of the motor |
 
-[`TODAY_2.pdf`](TODAY_2.pdf) starts the launcher, only after the police have answered: first the key test, then the winch in two prints. **Files of the launcher from before 24 December 2026 (evening) do not fit the steel bearings: throw them away.** What you do before 8 January stands in your plan after the drill test (folder `2_AFTER_THE_DRILL_TEST`).
+[`TODAY_2.pdf`](TODAY_2.pdf) starts the launcher, only after a yes from the police: first the key test, then the winch in two prints. **Files of the launcher from before 24 December 2026 (evening) do not fit the steel bearings: throw them away.** What you do before 8 January stands in your plan after the drill test (folder `2_AFTER_THE_DRILL_TEST`).
 
 State of 24 December 2026. The big plate of the dart is printed. No machine part has to be bought. The short version of this page, with ticks and pictures for the phone: [GrappStar today](https://claude.ai/artifact/S2bbqVftDPjXAJat3d7cAq).
 
@@ -103,7 +103,7 @@ tube and the groove round it (the paperclip runs there). Trim the brim of both c
 4. **Take the supports off and put the dart together** in plastic, without the electronics first: [`KEDGE_v37_after_the_print.pdf`](../../kedge/pack_v37/KEDGE_v37_after_the_print.pdf) shows what to clean, five things to measure and the dry build. Does the right-angle motor (its two metal tabs cut and folded first) drop into its place and hang on its shaft?
 5. **Count your M3 x 8 screws.** The launcher needs 57 (3 more if the old screws of the wiper motor's cover are gone), the dart 5. 11 more screws if the rover's plate is plastic or thin metal. Inserts: 19 for the launcher, 7 for the dart, 1 more if you print the launcher's small fit test. Parts you print a second
    time in strong plastic need their inserts again (7 for the launcher, 5 for the dart): take them out of the PLA parts or use new ones, your 40 are enough. **Send the photo of the five things** (TODAY, job 3) before you melt any insert in. About 4 mm wide is right. About 5 mm wide: melt nothing in.
-6. **Springs:** count them, then an adult keeps them, in their bag, apart from everything else. **Hang nothing on them before the police have answered.** After that, safety glasses on: measure one from hook to hook, then with 1, 2 and 3 kg of water bottles.
+6. **Springs:** count them, then an adult keeps them, in their bag, apart from everything else. **Hang nothing on them before a yes from the police.** After that, safety glasses on: measure one from hook to hook, then with 1, 2 and 3 kg of water bottles.
 7. **Real numbers without any launcher:** [`testkit/README.md`](../../testkit/README.md). Three tests work with things from the house: how right is the scale, what soil is it, how strong is it today. The lists are on the sheets. Start the soil jar first, it stands for 2 days; the oven only with an adult. The stick shows which soil is stronger and by how much, it does not say what the dart will hold.
 8. If there is time, flash both small boards on the USB cable, no battery: [`firmware/dart/README.md`](../../firmware/dart/README.md) and [`firmware/base/README.md`](../../firmware/base/README.md), parts A to C.
    The dart's board got very hot on USB last time. Most of that is normal: with its WiFi on all the time it runs at 50 to 60 C. Too hot to touch within ONE minute is not normal: unplug it, use the spare, and do the small test in [`firmware/dart/README.md`](../../firmware/dart/README.md), "Is this board too hot?".

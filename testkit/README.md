@@ -27,7 +27,7 @@ In this order. The times are guesses, nobody has done the tests yet.
 | Test | Question | Time | Possible now? |
 |---|---|---|---|
 | [T0](protocols/T0_check_tools.md) | Are scale and phone right? | 1 hour | **yes, today** |
-| [T8](protocols/T8_springs.md) | How stiff are the springs? | 1.5 hours | **yes, when the springs are in your hand** |
+| [T8](protocols/T8_springs.md) | How stiff are the springs? | 1.5 hours | **no, only after the police have answered** |
 | [T7](protocols/T7_soil.md) | What soil is it? | 1 hour a soil, the jar stands 2 days | **yes, today** |
 | [T9](protocols/T9_stick.md) | How strong is the soil? A stick and a scale | half an hour a soil | **yes, today** |
 | [T1](protocols/T1_drill_bite.md) part A | Does one drill bite? | 45 minutes a soil | when a drill sits on its motor and arm, and the small supply board is set to 8.0 V |
@@ -120,7 +120,7 @@ Files from the old sheet have one number only. The program still reads them. Tha
 ## A weekend without the dart (possible now)
 
 1. **Friday evening:** jars for two or three soils (T7), scale and phone (T0).
-2. **Saturday:** T9 and the rest of T7 in every soil you have. A drill on its motor, and the supply board set to 8.0 V? Then T1 part A beside it. Springs there? T8.
+2. **Saturday:** T9 and the rest of T7 in every soil you have. A drill on its motor, and the supply board set to 8.0 V? Then T1 part A beside it.
 3. **Sunday:** T9 once more in the same soils, that shows how much a day changes. Read the jars. Type in, run the program.
 
 Then you have measured soils, and you know which one is strongest. Put these files into the project before the first pull with the dart. The date then shows that the prediction came first.
@@ -136,7 +136,7 @@ Too much for one weekend? Leave out the side rows of T2 first, then T3. Never do
 ## Safety that counts for every test
 
 - **Both arms of the dart fully down on their stops before anybody pulls harder than half a kilo.** Else the pull lands on the small gear of the arm motor.
-- The scoop: the same limit as the dart, and never over 7 kg, also when the strong dart gets 8.
+- The scoop: the same limit as the dart, and never over 7 kg.
 - PLA dart: never over 4 kg. Strong dart: never over 4 kg too, with its drills in the ground: the drill's sleeve is thin. The plough gets the same limit as the dart.
 - Never stand in line with a rope that is pulled. In T2 the cord goes round a stake and you pull from the side. Glasses for springs and sticks.
 - No spring on the launcher before the written answer about the law and an adult beside you.

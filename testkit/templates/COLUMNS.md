@@ -42,12 +42,12 @@ Words like `slid` have to be typed as they stand here.
 | `soil_no` * | Soil number, the same number as in T7 |  | 1 to 99 |
 | `soil_kind` * | Which soil |  | `bed_dug` dug bed: loose, dug not long ago, `loam_settled` settled soil: moist, not dug for months, `sand_dry` dry sand: runs through the fingers, `sand_damp` damp sand: a ball of it holds, `lawn_hard` hard lawn: firm, full of roots, `ground_dry` dry hard ground or gravel, `other` other, see note |
 | `lean_deg` * | Drill against the ground, 0 is flat (only for hand) | deg | 0 to 90 |
-| `push_g` * | Push of your hand (only for hand) | g | 0 to 3000 |
+| `push_g` * | Push of your hand (only for hand) | g | 5 to 3000 |
 | `pull_g` * | Pull on the rope, 0 is slack (only for dart) | g | 0 to 4000 |
 | `nr` * | Number of this try |  | 1 to 999 |
 | `went_in` * | Did it go in? |  | `yes`, `no` |
 | `seconds` | Seconds until it went in, or until you gave up | s | 0 to 300 |
-| `depth_mm` | How deep, along the drill | mm | 0 to 150 |
+| `depth_mm` | How deep, along the drill | mm | 0 to 110 |
 | `tip` | What the tip did |  | `bites`, `wanders`, `digs` only digs a hole |
 | `creep_mm` | The dart crept back (only for dart) | mm | 0 to 1000 |
 | `film` | Name of the film or photo, only the name |  | words |
@@ -258,12 +258,12 @@ Words like `slid` have to be typed as they stand here.
 |---|---|---|---|
 | `date` * | Date |  | 2026-12-28 |
 | `place` | Place |  | words |
-| `kg1` * | Load 1 | kg | 0 to 4 |
-| `kg2` * | Load 2 | kg | 0 to 4 |
-| `kg3` * | Load 3 | kg | 0 to 4 |
-| `kg4` | Load 4 | kg | 0 to 4 |
-| `kg5` | Load 5 | kg | 0 to 4 |
-| `kg6` | Load 6 | kg | 0 to 4 |
+| `kg1` * | Load 1 | kg | 0.1 to 4 |
+| `kg2` * | Load 2 | kg | 0.1 to 4 |
+| `kg3` * | Load 3 | kg | 0.1 to 4 |
+| `kg4` | Load 4 | kg | 0.1 to 4 |
+| `kg5` | Load 5 | kg | 0.1 to 4 |
+| `kg6` | Load 6 | kg | 0.1 to 4 |
 | `nr` * | Number of this try |  | 1 to 999 |
 | `spring` * | Spring number (mark each with a dot of paint) |  | 1 to 9 |
 | `way` * | This run |  | `up` from light to heavy, `down` from heavy to light |
@@ -413,7 +413,7 @@ Words like `slid` have to be typed as they stand here.
 | `kind` * | Which pull |  | `tied` 0. line tied to the cart itself, `floor` 1. on the floor, line to a table leg, `free` 2 to 6. wheels 2.5 cm in the sand, free, stick, `locked` older sheet: wheels locked, stick, `other` older sheet: wheels free, screw or scoop |
 | `nr` * | Number of this try |  | 1 to 999 |
 | `guess` * | Your own guess | kg | 0 to 50 |
-| `peak_kg` * | Highest pull | kg | 0 to 30 |
+| `peak_kg` * | Highest pull | kg | 0 to 20 |
 | `cart_cm` * | The cart moved | cm | 0 to 300 |
 | `slip_cm` * | The anchor slipped | cm | 0 to 300 |
 | `gave` * | What gave way? |  | `nothing`, `anchor` the anchor, `wheel` a wheel lifted, `line` the line, `part` a printed part, `hand` my hand |

@@ -21,6 +21,7 @@
 - [Attack on dart round 11: soft collar, hard seat, soft bridge, key of the ON plug](attack_dart11/ATTACK_DART11.md)
 - [Two things that look alike and must not be exchanged](attack_dart11/LOOK_ALIKES.md)
 - [How does it all come apart again? Every joint of the launcher and the dart, with the tool](take_apart/TAKE_APART.md)
+- [Is the black dart still strong when it is damp or hot?](dart11/DRY_WET_HOT.md)
 - [Attack on the launcher and its winch](attack_launcher/ATTACK_LAUNCHER.md)
 - [Second attack on the launcher: motor side, jammed winch, hand shot, a day in the garden](attack_launcher/ATTACK_LAUNCHER_2.md)
 - [Which launcher parts must be black? The launcher side's answer to the one roll proposal](attack_launcher/WHICH_BLACK_ANSWER.md)

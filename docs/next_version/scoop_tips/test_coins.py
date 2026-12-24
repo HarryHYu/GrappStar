@@ -46,3 +46,9 @@ def test_coins_page_held_and_let_go():
         k = {"as it should be": "as on the page", "edge 0.4 mm": "edge 0.4"}.get(c[0], c[0]) if len(c) == 4 else ""
         if f"104 g + 80 g of coins at the rear bar | {k} | held" in L: assert c[2:] == [L[f"104 g + 80 g of coins at the rear bar | {k} | {h}"] for h in ("held", "let go")]; n += 1
     assert n == 9 + 6 and "65 / 100 / 46 let go, 86 / 100 / 71 held" in C and "60 / 99 / 50 let go, 100 / 99 / 100 held" in C and "25 / 96 / 19 let go, 75 / 100 / 63 held" in C
+
+
+def test_attack_let_go():
+    G = {m[1]: ([int(x) for x in m[2].split("/")], [int(x) for x in m[3].split("/")]) for l in rd("coins_attack_let_go.txt").splitlines()[1:] for m in [re.match(r"\s+(.*?)\s{2,}([\d /]+)\|([\d /]+)\|", l)]}; s = lambda v: " / ".join(map(str, v)); assert len(G) == 11
+    assert f"one heap lost {s(G['one whole heap lost after 5 cm'][0])}, cord 10 degrees sideways {s(G['cord 10 degrees sideways'][0])}, 10 degrees upwards {s(G['cord 10 degrees up'][0])}" in T and f"further out, {s(G['one heap 1 cm further out'][1])}" in T
+    assert {k for k in G if min(G[k][0]) < 70} == {k for k in G if min(OUT[k][0]) < 70} and {k for k in G if min(G[k][1]) < 70} - {k for k in G if min(OUT[k][1]) < 70} == {"one heap 1 cm further out"}

@@ -221,7 +221,7 @@ Seen from above, cut open, the nose is at the top of the picture. **The dart's l
 
 The two deep round pockets for the screw heads are outside, the big opening is at the bottom. Rope in? Both ends go through the slot in the middle first. The small tongues of the trays go into the cover. Two screws. **Right when** it lies flat all round. If not, a tray or a cover is not pushed in all the way.
 
-Then tie the rope to itself close behind the dart, with a loop knot that does not slip (a bowline). On the test dart pull no more than 4 kg.
+Then tie the rope to itself close behind the dart, with a loop knot that does not slip (a bowline). On the test dart pull no more than 4 kg. **The black dart gets weaker when it is warm or damp. Keep it in the shade and in a closed box, never in a car. Warmer than your hand, or a month in the open? Then pull 2 kg at most, not 4.**
 
 ![Third build: the ON plug sits in its key. The key goes in only with the tail cover on.](../../out39/review/build/19k.jpg "100 mm")
 

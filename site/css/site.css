@@ -166,6 +166,7 @@ caption{text-align:left;color:var(--dim);padding-bottom:14px}
 .first .state{margin-top:14px;color:var(--bone2)}
 .cap .fact{margin-top:14px;padding-top:14px;border-top:2px solid var(--rope);font-weight:700}
 .cap .why{color:var(--bone2);font-size:15px;margin-top:8px}
+.cap .pick{margin-top:12px;text-shadow:none}.cap .pick button{pointer-events:auto}
 .cap:not(.first){text-shadow:0 1px 10px #120b07b3}
 .chaps>li:last-child{position:relative}
 .end{position:absolute;left:0;right:0;bottom:clamp(28px,7vh,64px);display:flex;justify-content:center;gap:14px;opacity:var(--o,1);pointer-events:auto}.end .btn.line{background:#120b0780}
@@ -578,6 +579,7 @@ p,li,dd,td,figcaption{text-wrap:pretty}
 .shot.right .in>*{max-width:min(24em,35vw)}.shot.right h1{max-width:min(9em,42vw)}
 .shot.right::after{background:linear-gradient(90deg,#030000d9,#040000bb 30%,#0b000063 48%,#0d090b00 62%)}
 /* the loop behind a head, over its picture */
+.shot .over{opacity:0;transition:opacity .9s}.shot .over.on{opacity:1}.shot .over[hidden]{display:none}#hand .pick{margin-top:22px}#hand .pick button[aria-pressed=false]{background:#2c2622e6}@media(prefers-reduced-motion:reduce){.shot .over{transition:none}}
 .shot .bg{opacity:0;transition:opacity 1s}.shot .bg.on{opacity:1}
 .hush{position:absolute;right:var(--gut);bottom:62px;min-height:44px}
 /* the films */

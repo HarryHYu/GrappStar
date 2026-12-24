@@ -32,7 +32,7 @@ function answer(D, b, ribs, kg) {
     tested: D >= 100 && D <= 330 && kg >= 1.5 && kg <= 8.2 && L >= t[0] && L <= t[1] };
 }
 if (typeof document !== "undefined") {
-  const $ = i => document.getElementById(i), num = i => { const s = $(i).value.trim().replace(",", "."); return /^\d*\.?\d+$|^\d+\.$/.test(s) ? parseFloat(s) : NaN; };
+  const $ = i => document.getElementById(i), num = i => { const s = $(i).value.trim().replace(",", "."); return /^\+?(\d*\.?\d+|\d+\.)$/.test(s) ? parseFloat(s) : NaN; };
   const show = () => {
     const D = num("d"), b = num("w"), m = num("m"), k = num("k"), o = $("out"), bad = (t) => { o.className = "n"; o.textContent = t; };
     if (!(D >= 4 && D <= 40)) return bad("Wheel height: a number from 4 to 40 cm.");

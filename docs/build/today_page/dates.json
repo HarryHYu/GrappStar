@@ -21,12 +21,12 @@
    "id": "diamond",
    "t": "Diamond ends",
    "at": "2027-01-15T09:00+11:00",
-   "say": "In the morning! Hand in two days earlier. Take a screenshot.",
+   "say": "In the morning! Hand in two days earlier, on the competition's own page, in your team's account. At the end it must say SUBMITTED.",
    "paper": "## Cut B: Diamond, written round, 15 January",
    "handin": "2027-01-13"
   }
  ],
- "plan_note": "The days of the thin folder, page 1 (paper thin), and of ONLY_DIAMOND.pdf (paper diamond), with the words that stand beside the day. way: both = Conrad too, diamond = only Diamond, none = both ways. The calendar page counts if it says another day.",
+ "plan_note": "The days of the thin folder, page 1 (paper thin), and of ONLY_DIAMOND.pdf (paper diamond), with the words that stand beside the day. way: both = Conrad too, diamond = only Diamond, none = both ways. The calendar page counts if it says another day. paper null: the word of the project of 24 December, see README.md, in no paper yet.",
  "plan": [
   {
    "job": "mail",
@@ -54,7 +54,7 @@
     "2026-12-26"
    ],
    "paper": "thin",
-   "q": "The small red screw, one hour"
+   "q": "The small red screw, an hour and a half"
   },
   {
    "job": "again",
@@ -221,6 +221,14 @@
    "way": "both",
    "paper": "diamond",
    "q": "Second sand morning"
+  },
+  {
+   "job": "account",
+   "days": [
+    "2027-01-04",
+    "2027-01-10"
+   ],
+   "paper": null
   }
  ]
 }

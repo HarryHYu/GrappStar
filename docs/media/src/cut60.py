@@ -5,7 +5,7 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 HERE = os.path.dirname(os.path.abspath(__file__)); MEDIA = sys.argv[1] if len(sys.argv) > 1 else os.path.abspath(os.path.join(HERE, "..")); OUT = sys.argv[2] if len(sys.argv) > 2 else os.path.join(MEDIA, "film", "cut60.mp4"); FPS = 24
 # source: film or picture, first frame, frames, slower/faster (1 = as it is), lines of text
-CUTS = [("hero.jpg", 0, 120, 1, ("A robot on soft ground", "has nothing to hold on to.")),
+CUTS = [("rover_hero.jpg", 0, 120, 1, ("A robot on soft ground", "has nothing to hold on to.")),
         ("h_build_dart2", 14, 222, 1, ("So we designed a dart that should hold on.", "All plastic parts are drawn for one hobby printer.")),
         ("i_build_launcher2", 50, 236, 1, ("And a launcher that should throw it", "and pull on its line. Drawn, not built.")),
         ("a_draw2", 4, 138, 1, ("The motor should draw the springs.", "Calculated: about 60 seconds, shown much faster.")),

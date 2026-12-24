@@ -112,3 +112,54 @@ def test_reading_takes_the_last_day(monkeypatch, tmp_path, capsys):
 def test_a_wrong_table_is_one_sentence(bad, word):
     with pytest.raises(eye_read.Bad, match=word):
         eye_read.check(bad)
+
+
+def test_a_full_disk_or_a_power_cut_costs_no_old_push(tmp_path, monkeypatch):
+    """The whole table is written after every push. It was emptied first: a full disk then took all pushes of the evening."""
+    from smart_rover import ruler
+    p = str(tmp_path / "t.csv")
+    ruler.save_table(p, ["a"], [{"a": 1}, {"a": 2}])
+
+    def full(fd):
+        raise OSError(28, "No space left on device")
+    monkeypatch.setattr(ruler.os, "fsync", full)
+    with pytest.raises(OSError):
+        ruler.save_table(p, ["a"], [{"a": 1}, {"a": 2}, {"a": 3}])
+    assert [r["a"] for r in csv.DictReader(open(p))] == ["1", "2"]
+
+
+def test_a_practice_push_shows_its_number_and_never_counts(tmp_path):
+    r = Ruler(folder=str(tmp_path))
+    r.last_t = 0.0
+    r.key("0")
+    assert r.say[0] == "PRACTICE, SPACE"
+    r.word, r.img = "MOVING", IMG
+    r.key("again")
+    for i in range(1, 51):
+        r.after(i / 10, Motion(.06, ok=True))
+    r.key("again")
+    assert r.say[0] == "PRACTICE: 30.0 CM" and [q["counts"] for q in r.rows] == ["no"]
+    r.key("1")
+    assert "round 1, push 1" in r.say[1] and not eye_read.check(r.rows)
+
+
+def test_it_says_when_a_round_is_done(tmp_path):
+    r = Ruler(folder=str(tmp_path))
+    r.last_t, r.word, r.img, said = 0.0, "MOVING", IMG, []
+    for _ in range(5):
+        r.key("again")
+        for i in range(1, 51):
+            r.after(i / 10, Motion(.06, ok=True))
+        r.last_t = 0.0
+        r.key("again")
+        said.append(r.say[1])
+    assert "Push 1 of 5. Line 1, SPACE" in said[0] and "ROUND 1 IS DONE. Next: key 5" in said[4]
+
+
+def test_after_ctrl_c_it_goes_on_counting(tmp_path):
+    from smart_rover import ruler
+    a = Ruler(folder=str(tmp_path))
+    a.rows = [dict(round="1", counts="yes"), dict(round="1", counts="no"), dict(round="1", counts="yes"), dict(round="5", counts="yes")]
+    a.write()
+    b = Ruler(folder=str(tmp_path))
+    assert b.earlier == {"1": 2, "5": 1} and "round 1, push 3" in b.say[1] and not b.rows and ruler.pushes_today(str(tmp_path / "no")) == {}

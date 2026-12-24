@@ -28,6 +28,10 @@ Only five minutes? Read the summary of the [report](docs/report/GrappStar_Report
 
 *Made by the computer from the real drawings, not a photograph. This is how the dart should hold, with both drills all the way in. By our sums they seldom get so far. The far part of the line is drawn thicker than it is.*
 
+![The same place, but the drills have only just bitten into the soil and the dart stands on them](docs/media/hero_settled.jpg)
+
+*The same picture as our sums expect it in settled garden soil: the points stop after about 1 cm, the dart stands on its drills and holds almost nothing. Whether that is true is the first thing we want to test.*
+
 ## How it should work
 
 None of these five steps has been done with real parts.

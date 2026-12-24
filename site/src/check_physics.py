@@ -54,13 +54,21 @@ def row(text, head, file='a report'):
     for l in text.splitlines():
         if l.replace('*', '').startswith('| ' + head): return [c.strip(' *') for c in l.strip('| ').split('|')][1:]
     sys.exit(f'DIFFERENT: {file} has no row that begins with "{head}" any more. Look what it is called now, then change site/src/check_physics.py')
-second, expect = read('review/attack_dart/SOIL_SECOND_OPINION.md'), json.loads(read('next_version/drill_bite/turning/expect.json'))
-want = {k: {t: dict(need=[expect[f'dart|{name}|{w}|0|True']['need'][i] for i in (0, 2)], share=[expect[f'dart|{name}|{w}|{p}|True']['past20'] for p in range(4)]) for t, w in (('one', 'first'), ('two', 'second'))}
+D = 'next_version/drill_bite/'
+expect, legs, grams = json.loads(read(D + 'turning/expect.json')), read(D + 'tricks/leg_cases.txt'), read(D + 'tricks/more_push.txt')
+def leg_case(name, which, how):
+    m = re.search(rf'^{name} +{which} +leg {how}: +(\d+) / +(\d+)', legs, re.M)
+    if not m: sys.exit(f'DIFFERENT: leg_cases.txt has no line "{name} {which} leg {how}" any more. Look there, then change site/src/check_physics.py')
+    return [float(m[1]), float(m[2])]
+want = {k: {t: dict(need=[expect[f'dart|{name}|{w}|0|True']['need'][i] for i in (0, 2)], out=leg_case(name, w, 'OUT +90 s'), back=leg_case(name, w, 'back +25 s')) for t, w in (('one', 'first'), ('two', 'second'))}
         for k, name in dict(sand='dry sand', damp='damp sand', bed='dug bed', loam='settled loam').items()}
-push2 = [nums(c) for c in row(second, 'Along the drill, leg folded')]
+def newtons(line):
+    m = re.search(rf'^{line} +(\d+) +\d+ +(\d+)', grams, re.M)
+    if not m: sys.exit(f'DIFFERENT: more_push.txt has no line "{line}" any more')
+    return [float(m[1]) * .00981, float(m[2]) * .00981]
 JS = """import { BITE, PUSH, bite } from %s;
-const ends = {}; for (const soil of ['loam', 'bed', 'damp', 'sand', 'hard']) ends[soil] = [0, .5, 1, 1.5, 2, 2.5, 3].map(pull => bite({ soil, pull }).end);
-console.log(JSON.stringify({ BITE, PUSH, ends, at: [0, 1.96, 2.94].map(pull => bite({ soil: 'bed', pull }).push) }));""" % json.dumps('file://' + SITE + '/js/physics.js')
+const ends = {}; for (const soil of ['loam', 'bed', 'damp', 'sand', 'hard']) ends[soil] = ['out', 'back'].map(leg => bite({ soil, leg }).end);
+console.log(JSON.stringify({ BITE, PUSH, ends }));""" % json.dumps('file://' + SITE + '/js/physics.js')
 g = json.loads(subprocess.run(['node', '--input-type=module', '-e', JS], capture_output=True, text=True, check=True).stdout)
 bad, count = [], 0
 def same(what, a, b, tol):
@@ -71,14 +79,22 @@ def same(what, a, b, tol):
 for k, w in want.items():
     for t, n in (('one', 'first'), ('two', 'second')):
         same(f'{k} need, {n} sum', g['BITE'][k][t]['need'], w[t]['need'], 0.06)      # rounded to 0.1 N on the page
-        same(f'{k} share, {n} sum', g['BITE'][k][t]['share'], w[t]['share'], 0.6)
-same('push low', g['PUSH']['lo'], [v[0] for v in push2], 0)
-same('push high', g['PUSH']['hi'], [v[1] for v in push2], 0)
-for got, first in zip(g['at'], (0.2, 1.15, 1.6)):                          # the first report's own push must lie inside the band
-    count += 1
-    if not got[0] <= first <= got[1]: bad.append(f'push {first} of the first report is outside {got}')
+        for how in ('out', 'back'): same(f'{k} leg {how}, {n} sum', [g['BITE'][k][t][how][x] for x in ('past', 'all')], w[t][how], 0)
+for how, line in (('out', 'leg out in front of the nose'), ('back', 'now, slack rope')): same(f'push, leg {how}', g['PUSH'][how], newtons(line), 0.006)
+# the same numbers in the words of the pages
+third = read(D + 'second_chance/SECOND_CHANCE.md')
+m = re.search(r'In settled, moist garden soil the black dart gets past 2 cm in roughly (\d+ to \d+) of 100 places by three sums, in lawns in (\d+ to \d+), in dry ground hardly ever', third) or sys.exit('DIFFERENT: SECOND_CHANCE.md has no "Better sentence" like that any more. Look there, then change the pages and site/src/check_physics.py')
+soil3 = f'roughly {m[1]} of 100 places in settled, moist garden soil, in {m[2]} in lawns, in dry ground hardly ever'
+gentle = round(max(expect[f'dart|dug bed|{w}|1|True']['full'] for w in ('first', 'second')))
+own = nums(row(third, 'Settled garden soil, moist', 'SECOND_CHANCE.md')[1]); allbed = '%d to %d' % tuple(sorted(want['bed'][s]['out'][1] for s in ('one', 'two')))
+for page, words in {'index': [soil3], 'dart': [soil3, 'only {today} of 100 in settled, moist soil', '{bed} of 100, in damp sand {damp}', allbed + f' in a dug bed, up to {gentle} with a gentle pull'], 'proof': [soil3 + '. In a freshly dug bed {bed}, in damp sand {damp}'], 'build': [f'about {allbed.split()[0]} to {gentle} of 100 tries'],
+                    'try': ['A third sum, made later on its own, says %d to %d of 100 there, so all three together say roughly %s. In lawns it is %s' % (*own, m[1], m[2])]}.items():
+    text = open(f'{SITE}/src/build.py' if page == 'build' else f'{SITE}/src/pages/{page}.html', encoding='utf8').read(); sp = lambda k, how='out': '%d to %d' % tuple(sorted(want[k][s][how][0] for s in ('one', 'two')))
+    for w in words:
+        count += 1; w = w.format(loam=sp('loam'), bed=sp('bed'), damp=sp('damp'), today=sp('loam', 'back'))
+        if w not in text: bad.append(f'{page}.html does not say "{w}"')
 print(f'first 2 cm: {count} numbers compared with the sums, {len(bad)} different', *bad, sep='\n  ')
-for k, v in g['ends'].items(): print(f'  {k:5s} rope 0 to 3 N:', ' '.join(v))
+for k, v in g['ends'].items(): print(f'  {k:5s} leg out, leg folded:', ' '.join(v))
 ok = ok and not bad
 
 # ---- 6. scoops, screws and winches on the page Next: the numbers are written out of the reports and their programs, never typed

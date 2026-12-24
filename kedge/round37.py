@@ -43,9 +43,17 @@ PICTURES = [
 NEW11 = ("New in round 11: the battery cells sit against a hard wall at the nose end, and a <b>soft bridge</b> behind the rear metal plate pushes it after them, so a landing can not open the contact. A <b>soft ring</b> on each cell's button covers its rim, and a <b>soft collar</b> over the battery spring lets only the spring's thin end through: a cell put in backwards can not short on the spring. "
          "The ON plug has a <b>key</b> that fits only its own socket and covers the charge socket. A <b>soft dummy</b> closes the camera's place for the first throws. The drills are printed in the black plastic too, their sleeve has a bevel inside. The tail cover has a slot beside the 2-pin socket. All calculated, nothing tested.")
 PRINT_11 = {"A_PPA-CF_real": "round11_strong_black_parts_PPA-CF", "C_PETG_case": "round11_covers_PETG", "D_TPU_nose_clamps": "round11_soft_parts_TPU", "E_PLA_augers": "round11_drills_black_PPA-CF_or_PLA", "K_PLA_key": "round11_key_PLA"}
+SOURCE = "source_shapes_do_not_print"                              # round 11: the 16 black shapes on one plate, no settings. ready.py cuts the three goes out of it; nobody prints it
+LAST = "LAST_only_when_1_and_2_fit"                                # the body's own folder inside WAIT/ready
+# The black parts are printed in three goes, each only after the one before fits: file, its folder in WAIT, parts, grams and hours (Bambu Studio 02.09.02.65, 24 December 2026; ready.py compares), what it is, what must fit before the next
+GOES = [("round11_black_1_leg_and_small_pieces_PPA-CF", "ready", ["righting_leg", "leg_coupler_L", "leg_coupler_R", "leg_coupler_spare_1", "leg_coupler_spare_2", "coupler_L", "coupler_R"], 8.4, .85, "the leg, four six-sided pieces, two round shafts", "a black six-sided piece goes into the black leg by thumb, and both black shafts turn in the plain dart"),
+        ("round11_black_2_arms_caps_trays_PPA-CF", "ready", ["drill_leg_L", "drill_leg_R", "cap_L", "cap_R", "deck", "deck2", "tail_plate", "leg_carrier"], 23.0, 1.72, "both arms, both hinge caps, both trays, the tail cover, the leg motor's holder", "each of them goes into the plain dart by thumb"),
+        ("round11_black_3_LAST_the_body_PPA-CF", "ready/" + LAST, ["frame"], 49.7, 3.56, "the body", "")]
+MUST_BLACK = "The try must be black, plain comes out in another size."
 PULL80 = "80 N (8 kg) on the PPA-CF frame; hold 5 s. Glasses on, nobody in line with the rope, a towel over it. This is the test of how well the black layers stick: the post sees up to 13 MPa between its layers here. Good layers hold 20 or more, badly dried ones perhaps 12. It may give way: better here than at the first shot. Why not more: the post is not made for more. At 150 N it would see up to 24 MPa, 20 is allowed (calculated). The winch itself could pull harder: only its program stops it, at 40 N, never over 50 N. <b>8 kg only here:</b> a hand holds the body, the rope pulls on its post, the drills carry nothing. With the drills in the ground the stop is 4 kg, their sleeve is thinner."
 FIRST11 = "<b>IN THIS ORDER, all before the first shot:</b> peel test of the small black piece. Then with the dart built DRY, no motor, wire or cell in it: each drill with the bucket (3.0 kg, below; have a second drill printed first), the line (8 kg, a hand holds the body, step 6), the first drops (docs/build/first_drops/FIRST_DROPS.pdf). Last, with the motors in and the leg on, this leg check (0.25 kg). One gives way: stop, photo, dry the roll, print that part again. The leg check shows only about a third of the worst load a leg can get when the dart rocks back on it: so look at the leg's slots with a torch after every landing too, a white line means a new leg. "      # the order of the pulls, in front of the leg check
 RUN11 = [
+    ("TWO dimples is the RIGHT one (thread like a normal screw).", "TWO dimples is the RIGHT one (thread like a normal screw). L or R also stands on the cone. No 11 on the other side of the cone: an old drill, it does not belong here."),
     # 24 December: the look BEFORE the cut stands in the same step as the cut
     ("BOTH small right-angle motors, their back ends first (this is what makes them fit):", "<b>Look first: each motor has turned for one second</b> (ELECTRONICS_BUILD, D5), and a pen dot marks the tab of its old red wire. Then BOTH small right-angle motors, their back ends first (this is what makes them fit):"),
     ("Leg motor: trim its two shaft ends", "<b>This cut can not be undone. Look first: this motor turned, it hung right in the gauge (step 4.2), and it is the LEG motor. Tape round the shaft of the other one: it is never cut.</b> Pen marks, measure twice. Leg motor: trim its two shaft ends"),
@@ -87,6 +95,8 @@ def safe(pk, t):
         for a, b in q: t = t.replace(a, b)
     return t
 PICTURES11 = [
+    ("count the small dimples.", "count the small dimples. The new drills also have an L or an R sunk into the cone, and 11 on the other side: 11 means only for this body. The new arms have 11 on the head too."),
+    ("The small corner marks look up,", "The small corner marks and the arrow look up, the arrow points to the nose,"),
     ("The upper one jams at the very end: that is right, it is a wedge.", "The upper one has two long thin ears: they point to the tail (it goes in the wrong way round too). It jams at the very end: that is right, it is a wedge."),
     ("**7:** first a ring of Kapton tape", "**Only in the strong black body, never a battery cell in a plastic (PLA) one.** **7:** first a ring of Kapton tape"),
     ("The spring goes to the front, the flat plate to the back, each drops into its rim from above.", "The spring goes into the round pocket in the front wall, the soft collar over its thin end. The soft bridge goes into the pocket in the rear wall, legs to the wall, and the flat plate lies on it, between its raised edges."),
@@ -121,7 +131,7 @@ def ten(pk): return elf(pk) or os.path.basename(os.path.abspath(pk)) == "pack_v3
 def rnd(pk): return "11" if elf(pk) else "10"
 def new(pk): return NEW11 + " Since round 10: " + NEW.replace("New in round 10: ", "") if elf(pk) else NEW
 def files(pk): return PRINT_11 if elf(pk) else PRINT_NOW
-def place(pk, key): return "print_now" if elf(pk) and key[0] in "DK" else WAIT                        # round 11: the soft parts and the key do not wait for the five sizes
+def place(pk, key): return SOURCE if elf(pk) and key[0] == "A" else "print_now" if elf(pk) and key[0] in "DK" else WAIT                        # round 11: the soft parts and the key do not wait for the five sizes
 def run_words(pk): return RUN11 if elf(pk) else []
 def picture_words(pk): return [(a, b.replace("<b>", "**").replace("</b>", "**")) for a, b in PICTURES11] if elf(pk) else []
 def name(pk, stem): return ("KEDGE_round%s_" % rnd(pk) if ten(pk) else "KEDGE_v37_") + stem                     # a sheet's name without .pdf

@@ -35,6 +35,7 @@ for id, q, k, b, l, h, c, sn in (("wrongway", "ordinary ground, 150 g, WRONG way
 s = "**Turning helps if the turned one is at least 5 mm deeper in 5 of 5 pairs.**"; s2 = "only pressed 2 to 5 mm"
 for x, b, l, h, c in (("A", 2, 2, 3, 55), ("B", 5, 4, 8, 60)): add(f"PRESSONLY-depth-{x}", "BITE_TEST", "3", f"One drill by hand, ordinary ground, 150 g, leaning 45 degrees, only pressed, NOT turned: how deep? Sum {x}", "middle depth of 5 tries", "mm", b, l, h, c, f"drill sum {x}", B, s2, "neither", "today", 1, 5)
 add("PRESSONLY-pairs", "BITE_TEST", "3", "The same: in how many of 5 pairs is the turned drill at least 5 mm deeper than the pressed one?", "pairs", "of 5", 5, 3, 5, 65, "both drill sums", B, s, "more", "today", 0, 5)
+add("HOLE-pairs", "BITE_TEST", "3", "One drill, flat, 50 g, 40 turns: in how many of 5 pairs does it end at least 5 mm deeper in a pencil hole of 1 cm than beside it?", "pairs", "of 5", 4, 3, 5, 65, "both drill sums", B, "4 of 5 (3 to 5)", "more", tries=5)
 TC = N+"drill_bite/TABLE_CHECK.md"
 for id, q, b, l, h, sn in (("bag-back", "with a bag of 130 g, leg back", 95, 80, 115, "| With bag, leg back | 95 g (80 to 115) |"), ("bag-out", "with a bag of 130 g, leg out in front", 180, 160, 200, "**180 g (160 to 200)**"),
                            ("back", "without the bag, leg back", 52, 45, 62, "| No bag, leg back | 52 g (45 to 62) |"), ("out", "without the bag, leg out in front", 90, 78, 102, "| No bag, leg out | 90 g (78 to 102) |")):
@@ -80,6 +81,7 @@ sand("turned", "1", "Stuck 5 kg cart, wheels turned by a helper, helper's push a
 sand("half-4cm", "1", "The same cart at half speed: highest pull up to 4 cm?", "middle of 5 pulls", "kg", 3.5, 2, 7, 60, "judgement", "up to 4 cm **3.5 kg (2 to 7)**", rd="sand|first|piece=cart half speed")
 sand("half-10cm", "1", "The same cart at half speed: highest pull up to 10 cm?", "middle of 5 pulls", "kg", 4.5, 2.5, 8, 60, "judgement", "up to 10 cm **4.5 kg (2.5 to 8)**", rd="sand|second|piece=cart half speed")
 sand("scoop", "5", "The 140 g scoop laid by hand, dry sand, 60 to 120 cm of pulling: highest pull?", "middle of 5 pulls, stopped at 7", "kg", 5.5, 3, 7, 60, "scoop sums", "| Scoop, 60 to 120 cm | **5.5 (3 to 7)** |", "more", rd="sand|second|piece=one scoop")
+sand("stick", "5", "Wooden stick 2 cm thick, upright, 20 cm deep in loosened dry sand, cord at the ground: highest pull in the first 5 cm?", "one pull, stopped at 6", "kg", 2.4, 1.1, 6.6, 70, "stake sum", "We guess **2.4 kg (1.1 to 6.6)**", "more", tries=1)
 sand("half by turned", "1", "How many times more does half speed need than turned wheels?", "round by round, middle, 0.5 kg taken off", "times", 1.8, 1, 4, 65, "judgement", "We expect 1.8, and with that five rounds", "neither", "sand|half by turned|", "today", err=0)
 J = N+"which_ground/prediction_sand_short.json"
 sand("locked by free", "1", "How many times more do locked wheels need than free ones?", "round by round, middle", "times", 1.8, .7, 8.8, 90, "cart sum", '"locked / free": [ 1.8, 0.7, 8.8 ]', "neither", "sand|ratio|a=cart locked;b=cart free", f=J, err=0)

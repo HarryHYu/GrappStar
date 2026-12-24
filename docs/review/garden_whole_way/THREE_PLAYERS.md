@@ -9,7 +9,7 @@
 | Found (97 % range) | 1.31 (1.06 to 1.61), 1.76 (1.44 to 2.16) | 0.96 (0.76 to 1.20), 1.14 (0.86 to 1.51) | 0.80 (0.67 to 0.96), 1.10 (0.87 to 1.40) |
 | Verdict | the screw holds clearly more than both: **true** | no clear difference: **not false, the small step of 1.21 was not found** | clearly less than the thick stick: **true** |
 | Minutes (their guess): morning one, two | 185, 165 | 205, 200 | 195, 220 |
-| Evening one, two (page 8 says 60) | 77, 75 | 75, 85 | 65, 75 |
+| Evening one, two (page 8 said 60, now 75) | 77, 75 | 75, 85 | 65, 75 |
 
 ## Does the verdict match the truth as often as the paper says?
 
@@ -39,8 +39,8 @@ So "at most 5 of 100 false" holds, but not if all three were the same. The paper
 
 ## Not repaired
 
-- Two slips swapped **in the garden** cannot be found by anybody later. In the sums above they are in every second garden, and false answers do not become more.
-- Rain between the mornings: page 7 and 8 do not say if the ground is still the same. GARDEN_DAY says wait until it feels as before. The comparison is made inside each round, so a weaker second day does not make it false.
+- Repaired afterwards: two slips swapped **in the garden**. T, L or M stands on the back of each slip, and the helper compares it with the piece before the film. Sums: `docs/report/paper/garden_pulls/swap_and_rain.txt`.
+- Repaired afterwards: rain between the mornings. Page 8 says "Rain between is fine, shiny soil is not." The same file has the sums.
 - A garden of 3.5 x 5 m: page 7 asks for two such places.
 - One phone, one person: page 7 says "alone: no pulls today". An adult who only watches is not enough, somebody must film and read the slip numbers.
 - A day two needs up to four rows "again", page 8 has two. Only 8 whole rounds are needed, so nothing is lost.

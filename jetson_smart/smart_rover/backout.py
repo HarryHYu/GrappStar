@@ -35,6 +35,59 @@ class Rule:
         return self.back_speed
 
 
+class Probe:
+    """Try the ground before going on: roll slowly forward, compare the way made with the way asked, roll back. It stops at once when 3 cm of
+    way are missing, because with ribbed wheels the probe itself could dig the rover in."""
+
+    def __init__(self, motors, length_m=.15, missing_m=.03, speed=.04, scale=1.0):
+        """scale: way made / way asked on firm ground, from a probe there; it takes out a wrong camera height and a wrong motor speed"""
+        self.motors, self.long, self.miss, self.v, self.scale = motors, length_m, missing_m, speed, scale
+        self.state, self.t, self.asked, self.came, self.blind, self.result = "ready", None, 0.0, 0.0, 0.0, None
+
+    def start(self):
+        self.state, self.t, self.asked, self.came, self.blind, self.result = "forward", None, 0.0, 0.0, 0.0, None
+
+    def stop(self):
+        self.motors.order(0.0, 0.0)
+        self.state = "ready"
+
+    def _end(self, result):
+        self.motors.order(0.0, 0.0)
+        self.state, self.result, self.back = "looking", result, 0.0
+        self.t_end = self.t
+
+    @property
+    def missing(self):
+        return self.asked - self.came / self.scale
+
+    def update(self, t, motion):
+        """returns "firm", "soft" or "blind" once, when it knows"""
+        dt = 0.0 if self.t is None else min(max(t - self.t, 0.0), .5)
+        self.t, ok = t, motion is not None and motion.ok
+        if self.state == "forward":
+            self.asked += getattr(self.motors, "v", 0.0) * dt
+            self.came += motion.v * dt if ok else 0.0
+            self.blind = 0.0 if ok else self.blind + dt
+            self.motors.order(self.v, 0.0)
+            if self.blind > .5:
+                self._end("blind")
+            elif self.missing >= self.miss:
+                self._end("soft")
+            elif self.asked >= self.long:
+                self._end("firm")
+            return self.result
+        if self.state == "looking" and t - self.t_end > .6:
+            self.state = "back" if self.result != "blind" else "done"
+        if self.state == "back":
+            self.back += abs(getattr(self.motors, "v", 0.0)) * dt
+            if self.back >= max(.02, self.came / self.scale):
+                self.motors.order(0.0, 0.0)
+                self.state = "done"
+            else:
+                self.motors.order(-self.v, 0.0)
+        return None
+
+
 class Motors:
     """The only way out of this file. A real rover needs its own class with order(); real = True makes the program ask before it backs off."""
     real = False

@@ -1,0 +1,36 @@
+{
+ "used to choose": {
+  "ground changes": 59,
+  "seen": 44,
+  "seen, from or to grass": "41 of 50",
+  "seen, no grass": "3 of 9",
+  "ground stays": 294,
+  "false alarm": 15,
+  "false alarm by ground": {
+   "grass": "8 of 50",
+   "gravel": "1 of 56",
+   "paving": "4 of 65",
+   "sand": "0 of 54",
+   "soil": "2 of 69"
+  },
+  "at 10 % false alarms it would see %": 85,
+  "at 25 % false alarms it would see %": 92
+ },
+ "only counted": {
+  "ground changes": 63,
+  "seen": 52,
+  "seen, from or to grass": "50 of 56",
+  "seen, no grass": "2 of 7",
+  "ground stays": 287,
+  "false alarm": 13,
+  "false alarm by ground": {
+   "grass": "5 of 70",
+   "gravel": "3 of 45",
+   "paving": "2 of 55",
+   "sand": "2 of 66",
+   "soil": "1 of 51"
+  },
+  "at 10 % false alarms it would see %": 87,
+  "at 25 % false alarms it would see %": 95
+ }
+}

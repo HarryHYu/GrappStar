@@ -30,8 +30,8 @@ We build no toy and sell nothing, so the product rules may not apply. They still
 | Today's dart, soft nose | 255 g, 7.2 m/s | 6.6 J | 4.2 cm2 (from the drawing) | 1.6 J/cm2 | 6 times over |
 | Today's dart, tumbling, one drill point | same | 6.6 J | about 0.01 (guess) | about 660 | far over |
 | Fork, two points | 133 g, 8 m/s | 4.3 J | about 0.02 (guess) | about 210 | far over |
-| Scoop, tip as printed | 121 g, 7 m/s | 3.0 J | 0.02 (team C, from its drawing) | about 150 | far over |
-| Scoop, tip filed sharp | same | 3.0 J | 0.008 (team C) | about 370 | far over |
+| Scoop, tip as printed | 121 g, 7 m/s | 3.0 J | 0.02 (the group that drew the scoop) | about 150 | far over |
+| Scoop, tip filed sharp | same | 3.0 J | 0.008 (the same group) | about 370 | far over |
 | Spike with a wedge edge (drop test) | 255 g, 7.2 m/s | 6.6 J | 0.10 | 66 | far over |
 | The same with a flat soft cap, 40 mm | same | 6.6 J | 12.6 | 0.5 | 2 times over |
 
@@ -40,7 +40,7 @@ We build no toy and sell nothing, so the product rules may not apply. They still
 ## 4. Three rules for the design
 
 1. **No bare point in front in flight.** Points stay folded back or behind a soft, wide nose. If a point must lead (fork, scoop, spike), it wears a soft cap of at least 40 mm for every throw that does not test digging. A cap that the ground pushes back would also be pushed back by a body, so it is no protection for people.
-2. **The least energy that does the job.** Start with one spring. Example, calculated by the fork's team: one spring instead of two gives 2.9 J instead of 4.3 J, and it still lands 27 mm deep in settled loam instead of 32. Lighter before faster. No throw with more than 6.8 J without a new risk form.
+2. **The least energy that does the job.** Start with one spring. Example, calculated by the group that drew the fork: one spring instead of two gives 2.9 J instead of 4.3 J, and it still lands 27 mm deep in settled loam instead of 32. Lighter before faster. No new idea with more than 6.8 J (two springs, likely sum) without a new risk form. The form for today's dart goes up to 8.5 J, the careful sum for three springs.
 3. **It must fly nose first or not at all.** Show it with a capped or blunt dummy of the same weight, 10 throws of 10, before the first throw with a bare point.
 
 ## 5. Three rules for the test day, besides the 20 x 10 m zone

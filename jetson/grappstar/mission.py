@@ -647,7 +647,7 @@ class Mission:
         if not kind:
             return
         if kind == "wires":
-            raise Aborted(f"{text} Nobody in front of the rail, red safety bar in. Switch the motor power off and swap the two motor "
+            raise Aborted(f"{text} Nobody in front of the rail. Yellow plug out, then the red safety bar in. Then swap the two motor "
                           "wires. Then press Recover dart")
         gone = kind != "front"
         drawn = "Dart is still in it" if gone else "It is drawn"
@@ -1053,7 +1053,7 @@ class Mission:
             self.ask(SEATED_Q, ["Dart is in and tied on", "Abort"], danger=True)
             self.go.cal_seated()
         while True:
-            self.ask(f"FIRE? The dart lands about {self.expected_range():.1f} m out. Go near only with the red safety bar in. "
+            self.ask(f"FIRE? The dart lands about {self.expected_range():.1f} m out. Go near only with the yellow plug out and the red safety bar in. "
                      "Look from 2 m away and check:\n1. RED BAR OUT\n2. area clear\n3. tether on, line free\n"
                      "4. everyone behind the launcher", ["Fire", "Abort"], danger=True)
             try:

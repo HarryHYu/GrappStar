@@ -1,6 +1,6 @@
 # The water bottle instead of a scale
 
-For pulls that are too small for a scale: the sticks and the screw, up to about 1 kg. Also for a classroom without a garden bed. First draft, not tried yet.
+For pulls that are too small for a scale: the sticks and the screw, up to 1.5 kg. Also for a classroom without a garden bed. First draft, not tried yet.
 
 ![A tray of soil, a string over the edge, a bottle that is filled slowly](img/bottle.png "176 mm")
 
@@ -26,7 +26,7 @@ For pulls that are too small for a scale: the sticks and the screw, up to about 
 
 The string rubs on the pen, so the anchor feels less than the bottle weighs. How much less? Measure it once:
 
-- Take the string off the anchor and tie it to a scale that lies on the soil. Hang the full bottle on the other end.
+- Take the string off the anchor and tie it to a scale that lies on the soil. One person holds the scale firmly down. Then hang the full bottle on the other end.
 - Let the bottle sink slowly, a few centimetres, and read the scale while it moves.
 - **Edge number = reading / weight of the bottle.** Expect 0.6 to 0.9.
 

@@ -26,11 +26,11 @@
 4. 5 tries for each push, each in a fresh spot 10 cm away. Then 5 more at 20 degrees with 150 g, nearly flat as in the real dart. Then the next soil.
 5. **B. The whole dart.** Belly down, rope slack, press AUTO. Write the depth of the less deep drill, the seconds, and how far the dart crept back. **Yes** means: both drills 40 mm deep, tail flat, both arms down on their stops, the page says ANCHORED.
 6. The same with a gentle pull: stand 1 m behind the dart, hold the scale low, keep it at 200 to 300 g all the time.
-7. 10 tries slack and 10 with the pull in each soil. Throw a coin for which comes next. Always a fresh spot, half a metre away.
+7. 15 tries slack and 15 with the pull in each soil. Throw a coin for which comes next. Always a fresh spot, half a metre away.
 
 ## How many, and why
 - 5 a push in part A only finds the push that works. Our sums disagree: at 150 g none to 6 of 10 in moist lawn, none to all in a dug bed, never in dry hard ground.
-- Part B: 10 of 10 means a true rate of 72 to 100 %.
+- Part B: 15 of 15 means a true rate of 80 to 100 %.
 
 ## What spoils it
 - You push harder when it does not bite.
@@ -61,29 +61,24 @@ Same for all lines: Date: ______, Place: ______, Soil number (T7): ______, Which
 | 45 degrees, 300 g | yes / no ......... s ......... mm | yes / no ......... s ......... mm | yes / no ......... s ......... mm | yes / no ......... s ......... mm | yes / no ......... s ......... mm |   |
 | 20 degrees, 150 g | yes / no ......... s ......... mm | yes / no ......... s ......... mm | yes / no ......... s ......... mm | yes / no ......... s ......... mm | yes / no ......... s ......... mm |   |
 
-**B. The whole dart**
+**B. The whole dart. Pull in g, 0 = slack. Notes: on the other side, with the number**
 
-| No. | Pull on the rope (g, 0 = slack) | Went in? | Seconds | Depth (mm) | Crept back (mm) | What the tips did, film, note |
-|---|---|---|---|---|---|---|
-| 1 |   | yes / no |   |   |   |   |
-| 2 |   | yes / no |   |   |   |   |
-| 3 |   | yes / no |   |   |   |   |
-| 4 |   | yes / no |   |   |   |   |
-| 5 |   | yes / no |   |   |   |   |
-| 6 |   | yes / no |   |   |   |   |
-| 7 |   | yes / no |   |   |   |   |
-| 8 |   | yes / no |   |   |   |   |
-| 9 |   | yes / no |   |   |   |   |
-| 10 |   | yes / no |   |   |   |   |
-| 11 |   | yes / no |   |   |   |   |
-| 12 |   | yes / no |   |   |   |   |
-| 13 |   | yes / no |   |   |   |   |
-| 14 |   | yes / no |   |   |   |   |
-| 15 |   | yes / no |   |   |   |   |
-| 16 |   | yes / no |   |   |   |   |
-| 17 |   | yes / no |   |   |   |   |
-| 18 |   | yes / no |   |   |   |   |
-| 19 |   | yes / no |   |   |   |   |
-| 20 |   | yes / no |   |   |   |   |
+| No. | Pull (g) | Went in? | Time (s) | Deep (mm) | Crept (mm) | No. | Pull (g) | Went in? | Time (s) | Deep (mm) | Crept (mm) |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| 1 |   | yes / no |   |   |   | 16 |   | yes / no |   |   |   |
+| 2 |   | yes / no |   |   |   | 17 |   | yes / no |   |   |   |
+| 3 |   | yes / no |   |   |   | 18 |   | yes / no |   |   |   |
+| 4 |   | yes / no |   |   |   | 19 |   | yes / no |   |   |   |
+| 5 |   | yes / no |   |   |   | 20 |   | yes / no |   |   |   |
+| 6 |   | yes / no |   |   |   | 21 |   | yes / no |   |   |   |
+| 7 |   | yes / no |   |   |   | 22 |   | yes / no |   |   |   |
+| 8 |   | yes / no |   |   |   | 23 |   | yes / no |   |   |   |
+| 9 |   | yes / no |   |   |   | 24 |   | yes / no |   |   |   |
+| 10 |   | yes / no |   |   |   | 25 |   | yes / no |   |   |   |
+| 11 |   | yes / no |   |   |   | 26 |   | yes / no |   |   |   |
+| 12 |   | yes / no |   |   |   | 27 |   | yes / no |   |   |   |
+| 13 |   | yes / no |   |   |   | 28 |   | yes / no |   |   |   |
+| 14 |   | yes / no |   |   |   | 29 |   | yes / no |   |   |   |
+| 15 |   | yes / no |   |   |   | 30 |   | yes / no |   |   |   |
 
 Type the numbers into `enter.html`, or into a copy of `templates/T1_drill_bite.csv`.

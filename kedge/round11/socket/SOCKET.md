@@ -1,6 +1,6 @@
 # A stronger socket for the dart's drills
 
-24 December 2026. **CALCULATED, nothing printed, nothing pulled.** Drawn in `kedge/kedge_v37.py`, sums in `socket_fe.py` and `socket_fe.txt`. The strong black parts are **not to be printed yet**: they wait for the five sizes.
+**FINISHED as a drawing.** 24 December 2026. **CALCULATED, nothing printed, nothing pulled.** Drawn in `kedge/kedge_v37.py`, sums in `socket_fe.py` and `socket_fe.txt`. The strong black parts are **not to be printed yet**: they wait for the five sizes.
 
 **Answer: yes, it works without a bigger case. One drill alone at 40 N of rope now has 2.1 to 2.7 times (before: 0.8 to 1.1). Both drills: 3 to 3.8 times, damp 2.4, at 50 degrees 2.1. The dart weighs 258 g instead of 253 g.**
 

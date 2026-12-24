@@ -2,7 +2,7 @@
 
 24 December 2026. Everything is CALCULATED, nothing was printed or loaded. Same strict numbers as the launcher team: plain plastic at 100 % holds 35 MPa along the layers, 15 across, 7.5 when layers slide on each other. We ask 1.5 times. Sums: `which_black.py`, results in `checks/which_black.txt`.
 
-**Answer: nothing changes, the dart stays black. But print it in three goes, not one: then a wrong size costs 8 g, not 81.** Three parts would hold in plain plastic by the numbers (about 9 g together). That is not worth a mixed dart: the black roll has 275 g to spare.
+**Answer: nothing changes, the dart stays black. But print it in three goes, not one: then a wrong size costs 8 g, not 83.** Three parts would hold in plain plastic by the numbers (about 9 g together). That is not worth a mixed dart: the black roll has 275 g to spare.
 
 ## Part by part
 
@@ -11,8 +11,8 @@
 | Part | Black, g | Rope, 4 kg in the ground | Hard landing | Warm shed, 35 degrees | Plain? | When it breaks, whose hand is near? |
 |---|---|---|---|---|---|---|
 | **Body** | 50 | rope's post 2.4. **At the 8 kg test: 1.18** | nose on a lawn **1.35**, flank on a dug bed **0.5** | holds the battery cells | **No** | 8 kg test: the hand that holds the body. Landing: nobody, but the next hand picks up cracked cells |
-| **Arms** | 9 | 2.3, **one drill alone 1.16** | not summed | **the drill's motor sits inside: up to 45 degrees warmer after 150 s of drilling** | **No** | nobody, all stand 2 m to the side |
-| **Drills** | 13 | **1.5 to 1.9, one alone 1.1 to 1.4** (new, stronger drill; the printed one 0.75 to 1.15) | black holds | the same motor | **No** | the same. The dart then flies back |
+| **Arms** | 10 | 2.3, **one drill alone 1.16** | not summed | **the drill's motor sits inside: up to 45 degrees warmer after 150 s of drilling** | **No** | nobody, all stand 2 m to the side |
+| **Drills** | 16 | **1.5 to 1.9, one alone 1.1 to 1.4** (new, stronger drill; the printed one 0.75 to 1.15) | black holds | the same motor | **No** | the same. The dart then flies back |
 | **Leg** | 5 | no load | rocks back on it: **0.8.** Motor alone: 3.3 | brief | **No** | nobody. The dart stays lying |
 | **Six-sided pieces** | 0.6 | no load | **0.3 to 0.5** (black 0.8 to 1.2, made to give first) | brief | **No** | nobody |
 | **Round shafts** | 3 | 11 | **twist 0.86** | near the arm motor | **No** | nobody |
@@ -33,9 +33,9 @@ New black parts fit into the plain dart that is already printed, and old ones in
 | Go | Parts | Grams | Printer | What it tells |
 |---|---|---|---|---|
 | 1 | leg, four six-sided pieces, two round shafts | **8.4** | 0 h 51 | Does a black piece go into the black leg by thumb? Do black shafts turn in the plain dart? |
-| 2 | arms, caps, trays, tail cover, motor holder | 23.0 | 1 h 43 | Do they go into the plain body? |
+| 2 | arms, caps, trays, tail cover, motor holder | 24.4 | 1 h 49 | Do they go into the plain body? |
 | 3 | body | 49.7 | 3 h 34 | |
-| | together | 81.1 | 6 h 08, in one go 5 h 33 | about 6 g more for two more starts (GUESSED) |
+| | together | 82.5 | 6 h 14 | about 6 g more for two more starts (GUESSED) |
 
 **Three ready files** in `pack_v39/WAIT_for_the_five_sizes/ready`, with all settings inside, opened and sliced in the real Bambu Studio: `round11_black_1_leg_and_small_pieces`, `round11_black_2_arms_caps_trays`, and in a folder of its own, `LAST_only_when_1_and_2_fit`, `round11_black_3_LAST_the_body`. The old file with everything on one plate is now only the source of the shapes (`source_shapes_do_not_print`).
 **One go does not fit? Stop, send the size.** The numbers in the drawing are changed before go 3, so the body is printed once.

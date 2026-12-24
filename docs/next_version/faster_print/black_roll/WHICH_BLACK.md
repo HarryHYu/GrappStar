@@ -45,7 +45,7 @@ In the order of printing. A print fails once, at its very end, and nothing of it
 | Launcher, motor side | 123 g | 659 g, 81 g left | the launcher by hand is done, this waits |
 | Three parts on the wiper motor | 121 g | 780 g, 40 g short | the launcher by hand is done, this waits |
 
-**No single failed print empties the roll any more.** The worst one is yoke and sleeve: 71 g are left then, and everything for the launcher by hand is there. That is so because the four tall parts are two files since 24 December: b1, yoke and sleeve, then b2, winch shaft and collar. As one file (222 g) a failure would have left the launcher by hand 7 g short.
+**No single failed print empties the roll any more.** The worst one is yoke and sleeve: 71 g are left then, and everything for the launcher by hand is there. That is so because the four tall parts are two files since 24 December: b1, yoke and sleeve, then b2, winch shaft and collar. As one file (222 g) a failure would have left the launcher by hand 16 g short.
 
 1. **Keep the order of the table:** first b1, then b2, both after the sled plate. The motor side comes only after them.
 2. **Weigh the roll before every print.**

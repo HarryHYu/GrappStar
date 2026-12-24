@@ -4,7 +4,7 @@ One guide from parts to first mission: print, wire, flash, calibrate, test. Ever
 wiring step starts with the battery unplugged.
 
 
-Built 2026-12-24 23:47 Sydney time from commit `5ab91a28f`.
+Built 2026-12-25 07:50 Sydney time from commit `4bd69b3f4`.
 
 
 How to use it: read section 1 and 2 first, then work through the "Order of work" list in section 1. Where a section
@@ -543,10 +543,10 @@ What is in them (look up the size or the supports of one part here, nothing to s
 | righting_leg | PPA-CF | 130 x 36 x 12 | 4.9 | tree, build plate only, brim 5 mm |
 | leg_coupler_L | PPA-CF | 6 x 6 x 6 | 0.1 | none |
 | leg_coupler_R | PPA-CF | 6 x 6 x 6 | 0.1 | none |
-| drill_leg_L | PPA-CF | 34 x 27 x 19 | 4.3 | tree, build plate only |
-| drill_leg_L_auger | PPA-CF | 19 x 19 x 98 | 6.9 | none, brim 5 mm |
-| drill_leg_R | PPA-CF | 34 x 27 x 19 | 4.3 | tree, build plate only |
-| drill_leg_R_auger | PPA-CF | 19 x 19 x 98 | 6.9 | none, brim 5 mm |
+| drill_leg_L | PPA-CF | 42 x 28 x 20 | 5.0 | tree, build plate only |
+| drill_leg_L_auger | PPA-CF | 20 x 20 x 98 | 8.8 | none, brim 5 mm |
+| drill_leg_R | PPA-CF | 42 x 28 x 20 | 5.0 | tree, build plate only |
+| drill_leg_R_auger | PPA-CF | 20 x 20 x 98 | 8.8 | none, brim 5 mm |
 | coupler_L | PPA-CF | 9 x 22 x 8 | 1.5 | none |
 | coupler_R | PPA-CF | 9 x 22 x 8 | 1.5 | none |
 

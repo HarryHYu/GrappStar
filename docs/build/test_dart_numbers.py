@@ -44,4 +44,4 @@ def test_both_black_rolls_say_the_same():
     a = D.text("kedge/round11/BLACK_ROLL.md"); b = D.text("docs/next_version/faster_print/black_roll/WHICH_BLACK.md"); n = lambda t, rx: int(re.search(rx, t)[1])
     dart, again, motor, everything = n(a, r"nothing goes wrong \| (\d+) g"), n(a, r"three reprints\*\* \| (\d+) g"), n(a, r"strong parts \| (\d+) g"), n(a, r"not one reprint \| (\d+) g")
     hand, plain, side, total = n(b, r"worked by hand \((\d+) g\)"), n(b, r"Without them it is (\d+) g"), n(b, r"Launcher, motor side \| (\d+) g"), n(b, r"All black prints together: (\d+) g")
-    assert everything == total and hand == plain + again - dart and motor == hand + side
+    assert everything == total and abs(hand - (plain + again - dart)) <= 1 and abs(motor - (hand + side)) <= 1

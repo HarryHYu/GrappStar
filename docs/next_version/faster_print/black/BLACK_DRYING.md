@@ -34,7 +34,7 @@
 | Part | Load between its layers | Dry, 30 | Badly dried, 12 |
 |---|---|---|---|
 | Leg of the dart, its ring, in the worst landing | about 17 | holds, 1.8 times | **breaks** |
-| Drill's sleeve, 4 kg on the rope | 8 to 10, one drill alone 11 to 14 | holds, 3 times, alone 2.1 | just holds with both, 1.2 times. **One alone can break** |
+| Drill's sleeve, 4 kg on the rope | 8 to 14 | holds, 2.1 to 3.8 times | **can break, if one drill holds alone** |
 | Winch shaft, its six-sided end, strongest planned pull | 2.2, sliding | holds, 7 times | holds, 2.8 times |
 | The same, when the safety pins should break | 7.2, sliding | holds, 2.1 times | **the shaft breaks, not the pins** |
 

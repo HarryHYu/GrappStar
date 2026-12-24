@@ -15,9 +15,9 @@ the KEDGE v35 dart and the D51 MVP base (fixed 34 deg rail, spincast reel).
 
 - **Never fire without the tether attached** (decision D11). This includes dry shots with a dummy dart.
 - **Keep clear of the line.** Stand beside the line, never in line with it, never step over a taut line. Nobody and no
-  camera operator in front of the rail. Launch area clear for 30 m downrange.
-- **Safety glasses** for everyone within 5 m of the base from stage 5 on (springs fitted).
-- **Nobody within 1 m beside the rail while it is cocked.** D51 has no spring guard and no de-cock: a cocked
+  camera operator in front of the rail. Free zone 20 m long and 10 m wide.
+- **Safety glasses** for everybody there, from the first spring on.
+- **Everybody 3 m behind the rail while it is cocked, only one person at the crank, behind a board.** D51 has no spring guard and no de-cock: a cocked
   launcher is emptied only by firing it with the tether attached.
 - Battery unplugged before any wire moves. `estop`, then lead #2's XT60, then the battery, before walking up to the
   base or the dart (build guide section 2). Cutting power does not release a drawn spring or a taut line.
@@ -208,7 +208,7 @@ Day before:
       bench tow.
 
 On the day:
-- [ ] Safety glasses on from the moment the springs go on. Nobody within 1 m beside the rail while cocked.
+- [ ] Safety glasses on from the moment the springs go on. Everybody 3 m behind the rail while cocked, only one person at the crank.
 - [ ] Tether tied to the dummy for every shot with springs.
 - [ ] CAM C close-up and CAM S slow motion locked off before cocking; telemetry screen recording.
 - [ ] BB1 to BB9 in order; note the cock current peak, the peel weight and the scale reading at LIMIT.
@@ -232,7 +232,7 @@ On site, before the first shot:
       from 2 to 6 m; scale stick under the line at the muzzle.
 - [ ] Place CAM A, CAM S, CAM D, CAM B and the high view as in section 3. Chalk the tripod feet.
 - [ ] Lock exposure and focus on each phone; test-record 10 s from each and play it back.
-- [ ] Clear the area: 30 m downrange, nobody in front of the rail, everyone beside the line.
+- [ ] Clear the area: 20 m long and 10 m wide, nobody in it, everybody 3 m behind the rail.
 - [ ] Preflight on the operator page; `require_seated` true; tow limit set by the stage 8 rule (never over 40 N for
       the first field tows).
 

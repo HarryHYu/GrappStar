@@ -63,7 +63,7 @@ class Suggestion:
             return "NO SUGGESTION: " + "; ".join(self.refused)
         return (f"SUGGESTION, a person decides: {self.range_m:.1f} m ahead, {self.ground}, slope about {self.slope_deg:.0f} degrees, "
                 f"{self.springs} spring{'s' if self.springs > 1 else ''}. {self.move} I am {100 * self.sure:.0f} % sure. "
-                "Look yourself: nobody in the zone of 15 x 10 m, also beside and behind.")
+                "Look yourself: nobody in the zone of 20 x 10 m, also beside and behind.")
 
 
 def ground_kind(img: np.ndarray) -> np.ndarray:

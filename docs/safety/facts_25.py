@@ -60,8 +60,7 @@ QUOTES = re.compile(r"(^|/)test_[^/]*\.py$|^docs/build/machine_numbers\.py$|^doc
 ROPE, ZONE, HOT, DART = FACTS[18][0], FACTS[19][0], FACTS[1][0], FACTS[13][0]
 WAIT = {(ROPE, "jetson/README.md"): "rover program", (ROPE, "jetson/grappstar/cli.py"): "rover program", (ROPE, "jetson/grappstar/desk.py"): "rover program", (ROPE, "jetson/grappstar/mission.py"): "rover program",
         (ROPE, "jetson/grappstar/ui/static/index.html"): "rover program", (ROPE, B + "GrappStar_Build_Guide.md"): "follows the rover program", (ROPE, B + "GrappStar_Build_Guide.pdf"): "follows the rover program",
-        (ZONE, "jetson_smart/SMART_ROVER.md"): "smart rover", (ZONE, "jetson_smart/smart_rover/anchor_spot.py"): "smart rover",
-        (ZONE, "docs/report/FILMING_PLAN.md"): "reports", (ZONE, "docs/report/FILMING_PLAN.pdf"): "reports", (HOT, "base/tools/pack.py"): "launcher prints", (DART, "testkit/README.md"): "test kit"}
+        (HOT, "base/tools/pack.py"): "launcher prints"}
 
 
 def flat(t):
@@ -162,9 +161,14 @@ def table():
     L += [f"- {n}: `{k}` ({len(v)})" for (n, k), v in sorted(d.items())]
     L += ["", "## Print projects without any settings", "", f"{len(bare)} print files hold only shapes. They print with whatever was set last. {len(bare) - len(now)} lie in old folders. These do not. This list does not say that a file may be printed now:", ""]
     twin = lambda f: next((x for x, c in ps.items() if c and x != f and os.path.basename(x) == os.path.basename(f) and os.path.dirname(x).startswith(os.path.dirname(f))), None)
-    L += [f"- `{f}`" + (f": same name, with settings: `{twin(f)}`" if twin(f) else ": no file of the same name with settings") for f in now]
-    L += ["", "## Pictures", "", "No program here reads words inside a picture. On 24 December a helper looked at 155 pictures by eye: test sheets, class pack, electronics, today page, safety, test kit. No old value was seen in them. "
-          "Not looked at: the other pictures, about 620, most of them drawings of parts, the fix-it page and the reports."]
+    L += [f"- `{f[:-4]}`" + (f": same name, with settings: `{twin(f)[:-4]}`" if twin(f) else ": no file of the same name with settings") for f in now]
+    L += ["", "## Pictures", "", "No program here reads words inside a picture. On 24 December a helper looked by eye at:", "",
+          "- 155 pictures in the test, class pack, electronics, today, safety and test kit folders;",
+          "- the 211 different pictures inside 68 PDFs: thin folder, student folder, both reports, Know your machine, hazard analysis, the teacher's page and how hard to pull;",
+          "- the 71 pictures of the site. The site's pictures of whole sheets were compared by program: all nine come from the PDFs of today.", "",
+          "No old value of the 25 facts and no old part was seen that is not marked as old. Two small differences in pictures, not dangerous, the zone stays the same: "
+          "one spring throws 1.7 m in the report and 1.6 m on the test sheets; without a line 5.6 m in Know your machine and 5.5 m in the report.", "",
+          "Not looked at: the rest, for example the drawings of the fix-it page and of the step sheets, and the frames of the films."]
     return "\n".join(L) + "\n"
 
 

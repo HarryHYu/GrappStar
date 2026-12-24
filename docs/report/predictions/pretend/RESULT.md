@@ -88,15 +88,15 @@
 | FIRSTHOUR-hole-depth | 8 to 10 cm | 8.8 | 3 | right |
 | FIRSTHOUR-hole-holds | 2 to 3 of 3 | 0 | 3 | **wrong** |
 | FIRSTHOUR-turning | 0 to 100 g | 42.3 | 3 | right |
-| SAND-locked | 4 to 11.5 kg | 6.2 | 11 | right |
-| SAND-locked-end | 3.5 to 6 kg | 4.4 | 11 | right |
+| SAND-locked | 4 to 11.5 kg | 6.45 | 6 | right |
+| SAND-locked-end | 3.5 to 6 kg | 4.4 | 6 | right |
 | SAND-free | 1.3 to 5.5 kg | 3.1 | 6 | right |
 | SAND-free-end | 0.5 to 4 kg | 1.8 | 6 | right |
 | SAND-turned | 0.7 to 4.2 kg | 1.45 | 6 | right |
 | SAND-locked_by_free | 0.7 to 8.8 times | 2.08 | 6 | right |
 | SAND-scoop_by_locked | 0.3 to 1.8 times | 0.741 | 5 | right |
-| WHEEL5-locked | 3.5 to 9.5 kg | 6.2 | 11 | right |
-| WHEEL5-locked-end | 3 to 6 kg | 4.4 | 11 | right |
+| WHEEL5-locked | 3.5 to 9.5 kg | 6.45 | 6 | right |
+| WHEEL5-locked-end | 3 to 6 kg | 4.4 | 6 | right |
 | WHEEL5-free-old | 1 to 5 kg | 3.1 | 6 | right |
 | WHEEL5-locked_by_free | 1.1 to 3.2 times | 2.08 | 6 | right |
 | WHEEL-table-locked | 215 to 600 g | 266 | 8 | right |

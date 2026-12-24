@@ -519,3 +519,9 @@ def test_the_empty_tables_go_as_the_boxes_go(tmp_path):
     boxes = [(W[a], int(b), int(c)) for a, b, c in re.findall(r"(THICK|LONG|MIDDLE)\s+no\. (\d+)/(\d+)", P[7])]; assert len(boxes) == 18
     for name, k, more in (("garden", 1, 0), ("garden_two", 2, 6)): T_ = [l.split(",") for l in X.EMPTY[name].splitlines() if l.startswith("settled")]; assert [(c[2], int(c[6][4:])) for c in T_] == [(b[0], b[k]) for b in sorted(boxes, key=lambda b: b[1])] and [int(c[1]) for c in T_] == [r + more for r in range(1, 7) for _ in range(3)]
     m = re.search(r"^\s*pull\s+L\s+((?:T\s+){6})L\s*$", P[11], re.M); o = ["L", *m[1].split(), "L"]; assert re.search(r"at the end\s+S\s", P[11]); T_ = [l.split(",")[2][5].upper() for l in X.EMPTY["sand"].splitlines() if l.startswith("dry sand")]; assert T_ == o and len(T_) == 8
+def test_the_state_for_a_new_chat(root, tmp_path):
+    """--state says nothing is measured, then the drill and its plan, never writes, and the page for a new chat stays short and without a person"""
+    before = own(root); s = X.state(root, "2026-12-27"); assert "- Nothing. No result file" in s and "drill again" in s.split("- today: ")[1].split("\n")[0] and "2027-01-15 at 09:00" in s and own(root) == before
+    assert go(root, give(tmp_path, *I.one("drill", "yes", mark="")))[0] == 0; s = X.state(root, "2027-01-16"); assert "- Nothing" not in s and "The drill by hand" in s and "Plan YES" in s and s.count("(over)") == 3
+    t = open(REAL + "/docs/build/NEW_CHAT.md", encoding="utf-8").read(); assert len(t) < 9000 and "- 24 Dec 2026: " in s and "@" not in t and not re.search(r"\bHarry\b", t) and "docs/build/NEW_CHAT.md" in open(REAL + "/CLAUDE.md").read()
+    for f in re.findall(r"`((?:docs|scripts)/[^` ]+)`", t): assert os.path.exists(REAL + "/" + f), f

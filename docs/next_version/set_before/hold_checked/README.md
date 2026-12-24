@@ -2,12 +2,14 @@
 
 24 December 2026. We still have not pulled anything ourselves. Here both of our formulas are run on 44 cases (66 pulls) that **others measured**.
 
+> **Corrected on 24 December, second time: the hold stands, the depth does not.** The depths here still used our "kind" way of turning the screw in. Tests by others refute it ([TURNING.md](../../drill_bite/turning/TURNING.md)): a turning tip in soil keeps 13 to 50 % of the push. With that the screw of a 3 kg rover stops after 26 mm (short point) or 36 mm (long) in settled soil, and gets all the way in only in 0 to 2 of 100 cases, not 43. The table "New numbers for the rovers" is replaced. The formula, its correction and "all the way in it holds" are not touched.
+
 ## The answer
 
 1. **The friendly formula is the right one. The low one is wrong for garden soil.** In soil that both sticks and rubs, the measured force was **1.1 times** the high formula and **3.9 times** the low one. The low formula does not let rubbing help the sticking. It should not be used for the screw any more.
 2. **The band between our two formulas shrinks from about 5 times to about 1.8 times** (0.8 to 1.5 of the high formula, 80 of 100 cases).
-3. **All the way in, settled soil: about 82 N (42 to 181),** if a hand crank forces it down everywhere. Where the motor alone gets it all the way in, 75 (39 to 131) N: there the soil is on the soft side, and it still holds 2.5 kg in 99 of 100 cases. The plastic screw may only be pulled with 5 kg, 49 N. So then the plastic is the limit, not the soil.
-4. **What is left open is the depth, not the hold.** With a small rover the screw often stops early. Then it holds anything from nothing to about 120 N.
+3. **All the way in, settled soil: about 82 N (42 to 181),** if a hand crank forces it down everywhere. Where it gets all the way in, it holds 2.5 kg in 96 or more of 100 cases. But that is rare in settled soil. The plastic screw may only be pulled with 5 kg, 49 N. So then the plastic is the limit, not the soil.
+4. **What is left open is the depth, not the hold.** With a small rover the screw mostly stops early. Then it holds almost nothing.
 5. **Dry sand stays hopeless: 5 N (3 to 10).** Soaked ground: about half of everything.
 
 ![Measured against calculated](measured.png)
@@ -52,21 +54,27 @@
 
 ## New numbers for the rovers
 
-Settled garden soil, motor, two thirds of the push. Line at the ground (ring, or cord tied there), in N, middle (10 to 90 of 100 cases). Need: 7 / 10 / 16 N at a wheel share of 0.3.
+Settled garden soil, turning factor as measured by others, never over 49 N (plastic). From [places.txt](../../which_way/places.txt), 2880 imagined cases. Line at the screw's neck, as in the first drawing of the machine.
 
-| Rover | Point | Depth reached, middle | Hold | Holds 2.5 kg |
-|---|---|---|---|---|
-| 2 kg | short / long | 37 / 64 mm | 19 (0 to 116) / 42 (2 to 121) | 46 / 57 of 100 |
-| 3 kg | short / long | 71 / 90 mm | 39 (2 to 117) / 60 (6 to 130) | 61 / 73 |
-| 5 kg | short / long | 90 / 100 mm | 60 (7 to 127) / 73 (17 to 139) | 77 / **86** |
+| Who presses | How hard | Point | Depth, middle (10 to 90 of 100) | Hold, middle | Holds 2.5 kg |
+|---|---|---|---|---|---|
+| 2 kg rover | 0.6 kg | short / long | 18 (12 to 26) / 26 (16 to 40) mm | 0 / 1 N | 0 / 3 of 100 |
+| 3 kg rover | 0.9 kg | short / long | 26 (18 to 36) / 36 (24 to 56) mm | 1 / 3 N | 1 / 7 |
+| 5 kg rover | 1.5 kg | short / long | 36 (26 to 54) / 52 (36 to 78) mm | 4 / 11 N | 8 / 26 |
+| By hand, cord at the ground | 0.9 kg | short / long | 26 / 36 mm | 4 / 9 N | 4 / 19 |
+| By hand, cord at the ground | 1.5 kg | short / long | 36 / 52 mm | 10 / 24 N | 21 / 48 |
 
-With the line at the neck of the screw 3 to 8 fewer of 100 pass (5 kg: 71 and 80). Dug bed: 22 to 28 N, about half pass. Damp sand: 34 to 38 N, two of three pass. Dry sand: none. All rows: [new_numbers.txt](new_numbers.txt).
+**The test sheet presses with 1.5 kg. That is a 5 kg rover.** Where that test holds 2.5 kg (long point), the machine of a 3 kg rover holds it in only 16 of 100 cases. So press only as hard as your own rover can.
+
+Dug bed, 3 kg rover: 25 / 31 of 100 hold 2.5 kg, 5 kg rover 47 / 51.
 
 **Over 49 N does not help:** there the PLA screw is at its limit.
 
 ## Which ONE measurement helps most?
 
 Band = how many times the upper end lies above the lower one, settled soil, all three rovers mixed.
+
+*Worked out with the older depths. The order was checked again with the new ones in [today.txt](../../which_way/today.txt): pulling the screw at the depth it reached stays first, the depth alone second.*
 
 | After | Band |
 |---|---|
@@ -76,11 +84,11 @@ Band = how many times the upper end lies above the lower one, settled soil, all 
 | pulling a plain 10 mm stick, 10 cm deep | 115 |
 | measuring the stickiness of the soil | 160 |
 
-**So: part 1 of the [test sheet](../TEST_SHEET.md), as it is.** Press with 1.5 kg, turn it in by hand, read the depth, pull it there. If there is time for only one number: **the depth.** A stick, a jar or more reading cannot replace it.
+**So: part 1 of the [test sheet](../TEST_SHEET.md), as it is.** Press only as hard as your rover can (0.6 kg for 2 kg, 0.9 for 3, 1.5 for 5), turn it in by hand, read the depth, pull it there. If there is time for only one number: **the depth.** A stick, a jar or more reading cannot replace it.
 
 ## What to change
 
-- **Set-before stays the way to try first.** Its open question is now smaller and clearer: does it get in?
+- **Set-before is no longer ahead** ([which way](../../which_way/README.md)): for a small rover in settled soil the screw mostly does not get deep enough. The hand test costs one hour and says it for sure.
 - **Long point and line at the ground** are worth more than any other change.
 - In `kedge/soil` and `set_before` the low formula should only stay as "for soaked clay pulled fast". There both formulas give the same anyway.
 - The harsh case of SYSTEM_SUM (15 N) is not dead. It never came from the formula, but from soil that does not stick and a loose top. Dry, crumbly ground can be like that.

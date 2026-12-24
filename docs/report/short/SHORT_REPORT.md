@@ -68,7 +68,7 @@ By everything we know today, in this order:
 
 No more drawing until these boxes are full. Our guess stands beside each box, written down before the test, so that nobody can change it afterwards. If turned wheels still need half the weight of the cart, no light anchor will save a small robot from sand, and we will say so. If the heavier scoop holds less than 4.3 kilograms, scoops are out. If the screw does not hold 2.5 kilograms where it stops, the screw is out. All of these would be results.
 
-![The cart for the sand, a computer picture. The red pins lock the wheels.](pic_cart.jpg "right")
+![The cart for the sand, a computer picture. Pins lock the wheels.](pic_cart.jpg "right")
 
 | Test | Our guess | Measured | Date |
 |---|---|---|---|

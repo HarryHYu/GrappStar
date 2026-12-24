@@ -111,7 +111,7 @@ Soft rubber-like plastic. It takes the hit and protects the camera that looks ou
 
 A small computer board with WiFi, two motor drivers (each can run two motors both ways), a tilt sensor that feels which way is down, a current sensor, a small camera with its own video sender, two lithium cells and a converter that makes 5 V. **No wire runs along the line.** In a bench test the board became very hot after about 40 minutes, and nobody knows why yet.
 
-![The dart taken apart. Grey: frame and trays. Red: drills on their arms. Orange: leg and soft nose. Pale blue: covers.](../report/fig/fig04_dart_exploded.jpg "96 mm")
+![The dart taken apart. The covers, the frame and trays, the two arms with their drills, the leg and the soft nose, pulled apart.](../report/fig/fig04_dart_exploded.jpg "96 mm")
 
 **Say it in one sentence**
 
@@ -123,7 +123,7 @@ A small computer board with WiFi, two motor drivers (each can run two motors bot
 
 # 3. The launcher
 
-![The launcher with the dart in place. Green: the two side plates that carry everything.](../report/fig/fig02_launcher.jpg "106 mm")
+![The launcher with the dart in place. The two tall side plates carry everything.](../report/fig/fig02_launcher.jpg "106 mm")
 
 ### Springs, rail and sled
 
@@ -174,7 +174,7 @@ It goes through a window in both walls of the rail, just in front of the drawn y
 
 # 4. One motor, two directions
 
-![Orange is the way that does the work. The direction of the motor alone decides.](fig/two_ways.png "138 mm")
+![The strongly drawn boxes do the work, the pale ones do nothing. The direction of the motor alone decides.](fig/two_ways.png "138 mm")
 
 **What it does.** The motor is a 12 V wiper motor from a car. Gears with 16 and 44 teeth make it slower and stronger. They turn the main shaft, a six sided bar. Two things sit on it.
 
@@ -203,7 +203,7 @@ It goes through a window in both walls of the rail, just in front of the drawn y
 
 # 5. The computers and the radio
 
-![Three computers. Orange boxes think, dashed lines are radio.](fig/talk.png "168 mm")
+![Three computers. The shaded boxes think, dashed lines are radio.](fig/talk.png "168 mm")
 
 **What they do.** Three computers share the work, and each one keeps itself safe.
 

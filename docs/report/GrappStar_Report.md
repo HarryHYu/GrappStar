@@ -70,7 +70,7 @@ What may be claimed today is narrow: *we combine a thrown, self righting, self d
 
 **How does a small anchor compare at all?** Figure 1 shows forces that others measured, against the mass of the part in the ground.
 
-![Figure 1. Force held against own mass. Filled: measured by others, in different soils and depths. Hollow: our designs, calculated, never tested. Grey lines: equal force for each kilogram. Table with all sources: docs/report/paper/anchors_table.csv.](fig/fig15_anchors.png "136 mm")
+![Figure 1. Force held against own mass. Filled: measured by others, in different soils and depths. Hollow: our designs, calculated, never tested. Grey lines: equal force for each kilogram. Table with all sources: docs/report/paper/anchors_table.csv.](fig/fig15_anchors.png "170 mm")
 
 It shows that weight alone does not make an anchor, and that a stake set by hand beats all our drawings. It does **not** show which shape is best: soil, depth and direction change from point to point. A stake needs somebody who pushes it in. That push is what a light thrown thing does not have.
 
@@ -90,7 +90,7 @@ It shows that weight alone does not make an anchor, and that a stake set by hand
 
 | ![Stop](fig/fig05b_stop.jpg "66 mm") | ![Dart](fig/fig04_dart_exploded.jpg "66 mm") |
 |---|---|
-| **Figure 3a.** Cut through one drill arm in its working position. The finger on the arm lies on a step in the frame. The tow presses it there. | **Figure 3b.** The dart taken apart. Grey is the frame, red are the arms with their drills, orange are leg and nose. |
+| **Figure 3a.** Cut through one drill arm in its working position. The finger on the arm lies on a step in the frame. The tow presses it there. | **Figure 3b.** The dart taken apart. The frame, the two arms with their drills, the leg and the nose, pulled apart. |
 
 **As drawn, one frame takes the force.** The line is tied round a post in the tail that is part of one single print, the frame, made of nylon with carbon fibre. The covers, the nose and the trays carry nothing. Five equal screws hold the dart together.
 
@@ -100,7 +100,7 @@ It shows that weight alone does not make an anchor, and that a stake set by hand
 
 ## 5. The launcher
 
-![Figure 4. The launcher with the dart in place, from its CAD model. Green are the two side plates. The rail stands at 34 degrees, always.](fig/fig02_launcher.jpg "88 mm")
+![Figure 4. The launcher with the dart in place, from its CAD model. The two tall side plates carry it. The rail stands at 34 degrees, always.](fig/fig02_launcher.jpg "104 mm")
 
 One car wiper motor does everything. Turned forward, a one-way bearing grips and the big gear draws the sled. Turned backward, that bearing slips and the winch winds. Without current the motor's worm gear should hold. The gap in the big gear is the trigger. If something jams, two bits of printer filament should break first.
 
@@ -143,13 +143,13 @@ Each spring gives 4.9 J, three give 14.8 J. About 2.1 J go into friction. The re
 | 2 | 6.0 m/s | 3.5 m | 0.77 s | 15 g |
 | 3 | 7.2 m/s | 4.8 m | 0.88 s | 21 g |
 
-![Figure 5. Calculated distance against the angle of the rail. The bars show what happens when the soft finger brakes the drum less (0.25 N) or more (1.5 N) than the assumed 0.5 N.](fig/fig09_range.png "118 mm")
+![Figure 5. Calculated distance against the angle of the rail. The bars show what happens when the soft finger brakes the drum less (0.25 N) or more (1.5 N) than the assumed 0.5 N.](fig/fig09_range.png "168 mm")
 
 Between the lightest and the hardest brake the distance falls from 5.2 to 3.6 m.
 
 ### 7.2 Turning upright
 
-![Figure 6. Simulated landings after which the dart stood upright with both drills at least 25 mm deep, on the same ground with the old and the new dart program. Not tested with a real dart.](fig/fig16_ground.png "128 mm")
+![Figure 6. Simulated landings after which the dart stood upright with both drills at least 25 mm deep, on the same ground with the old and the new dart program. Not tested with a real dart.](fig/fig16_ground.png "170 mm")
 
 Program 4.7 compared its tilt with level ground. On a slope it did not see that the dart stood, pushed on and threw it over again. Program 4.8 looks at how far the dart has turned. Now smooth slopes of up to 15 degrees work in the simulation. Bumps and furrows do not, because one drill hangs over a hollow. There 4.8 also takes a crooked dart for upright more often: 56 of 580 landings on rough ground, before 2 (the figure shows three of the seven kinds). How the drills bite is a generous guess here, so this says nothing about section 7.3. The line must lie loose: with 2 N of pull it fails. The real count will probably be lower.
 
@@ -171,7 +171,7 @@ Nobody we found has measured a small turning screw in garden soil. **Read the ta
 
 A drill that leans in the ground pushes a wedge of soil up and back. Its weight, stickiness and friction give the force. Then the whole dart is balanced: weight, belly, tail, both drills and the line, for 200 random soils of each kind [S30]. In garden soil nearly all of the hold is stickiness: with 28 degrees of friction our sum gives 4 N without any, 26 N with 3 kPa and 61 N with 8. The line is taken as rising by 6 degrees. At 28 degrees, with the rover 1 m away, the hold falls by only 6 %.
 
-![Figure 7. Calculated pull at which the dart starts to move, drills all the way in. The plough was measured by others (R1), as the highest force after 60 cm of dragging, so the two are not made in the same way.](fig/fig11_soil.png "112 mm")
+![Figure 7. Calculated pull at which the dart starts to move, drills all the way in. The plough was measured by others (R1), as the highest force after 60 cm of dragging, so the two are not made in the same way.](fig/fig11_soil.png "168 mm")
 
 A second set of sums by the same kind of tool gave 35 N instead of 38 and 4.5 instead of 6 [S38]. That checks the sums, not the soil. Harder ground is not always better: there the drills stop part of the way in. In the simulated tow the dart may also slide 3 to 5 cm once, with a jerk, before it holds [S56].
 
@@ -179,7 +179,7 @@ A second set of sums by the same kind of tool gave 35 N instead of 38 and 4.5 in
 
 We read 126 pulls of small things out of 12 open sources: sticks, pipes, blades, spikes, augers, root models. 96 of them, from 9 sources, can stand on one scale: force divided by the weight of the soil, the depth squared and the width [S57]. For soil that sticks this scale is rough.
 
-![Figure 8. Level pulls. Grey: measured by others. Blue: our calculated guesses for the garden pieces. Nothing of ours is measured yet. Open triangles still held when the test stopped.](fig/fig18_pulls.png "150 mm")
+![Figure 8. Level pulls. Small marks: measured by others. Rings on bars: our calculated guesses for the garden pieces. Nothing of ours is measured yet. Open triangles still held when the test stopped.](fig/fig18_pulls.png "150 mm")
 
 - **Dry sand and settled soil:** our best guesses lie inside what others measured. But for level pulls in sticky soil there are only two sources, and neither used garden soil.
 - **Firm lawn** (not drawn) lies above everything measured in soil that sticks. **Damp sand** lies far below its only source, a leaning spike with a helper spike.
@@ -207,7 +207,7 @@ That is more than for the one measured wheel, because wheels dug in to the axles
 3. **The next machine must be light and pull low:** at most 0.8 kg for a rover of up to 5 kg, the line 12 cm above the sand or lower.
 4. **All of this hangs on the judged 0.3.** The sand test comes first.
 
-![Figure 9. What gets a small rover out of dry, loose sand, by our sums. Only the darkest field rests on a measurement, and that one by others. Dashed fields rest on the judged number for turning wheels.](fig/fig17_map.png "120 mm")
+![Figure 9. What gets a small rover out of dry, loose sand, by our sums. Only the darkest field rests on a measurement, and that one by others. Dashed fields rest on the judged number for turning wheels.](fig/fig17_map.png "170 mm")
 
 Two next machines are drawn, none is built.
 
@@ -349,7 +349,7 @@ The full rules are in `docs/safety`: hazard analysis, risk form and one page car
 | Launcher D51 to D59, December | fixed rail, the motor's direction picks the job | important parts hung on bits of filament, gears bound |
 | Launcher D65, now, with small changes up to D69 | stronger plates after stress sums, room for every screw | too heavy, pulls too high (section 8) |
 
-![Figure A1. OLD dart versions, for history only. None of these is the present design.](fig/fig12_old_darts.jpg "82 mm")
+![Figure A1. OLD dart versions, for history only. None of these is the present design.](fig/fig12_old_darts.jpg "150 mm")
 
 ## Appendix B. The models, and sums to do again
 

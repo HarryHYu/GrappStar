@@ -6,7 +6,7 @@ H = os.path.dirname(os.path.abspath(__file__)); N = os.path.abspath(os.path.join
 def swap(t, L):
     for a, b in L: assert len(re.findall(a, t)) == 1 or "STRIP" in a, ("the source has changed", a, len(re.findall(a, t))); t = re.sub(a, lambda m: b, t)
     return t
-DRILL = [(r"\*\*Want it steadier\?\*\*[^\n]*\n", ""), (r"\*\*`PULL_IT_THERE\.pdf`\*\*", "**page 2 of this sheet**"), (r"Sign `EXPECT\.pdf` first", "Read and sign page 3 first")]
+DRILL = [(r"Circle the tries that are a yes\. \*\*NO counts", "Circle the tries that are a yes.\n\n**NO counts"), (r" \*\*Two teams of sums disagree about the first 2 cm\. You decide it\.\*\*", ""), (r"\*\*Want it steadier\?\*\*[^\n]*\n", ""), (r"\*\*`PULL_IT_THERE\.pdf`\*\*", "**page 2 of this sheet**"), (r"Sign `EXPECT\.pdf` first", "Read and sign page 3 first")]
 PULL = [(r" The thin stick of PULL_WITHOUT_A_SCALE, folder docs/build/HAVE_IT\.", " The thin stick of the sheet PULL_WITHOUT_A_SCALE.")]
 EXPECT = [(r"\(`BITE_TEST\.pdf`; 90 turns only in its last row\)", "(page 1; the 90 turns are not in this test)"), (r"## Push 150 g, like the dart with a gentle pull on the rope", "## Push 150 g, more than the dart has at the start")]
 GARDEN = [(r"Write on the garden test form \([^)]*\), one sheet each day\.", "Write on the form, page 3. Print page 3 twice, one for each morning."), (r"( The first round in pictures: STRIP\.pdf\.| Only if you like pictures better: \S*STRIP\.pdf\.)", ""), (r" It is the file `ENTER_PULLS\.html`\.", ""),
@@ -20,16 +20,24 @@ def sheets():
         css = sheet.CSS; sheet.HERE = d
         one = text("drill_bite/BITE_TEST.md").split('<div class="pb">')[0]
         # letters and margins as in the long papers, written behind the shared style: a change of that style can not make a page run over unseen
-        for n, t, c in (("a", swap(one, DRILL), css),
+        for n, t, c in (("a", swap(one, DRILL), css + "@page{margin:9mm 12mm}"),
                         ("b", swap(text("drill_bite/PULL_IT_THERE.md"), PULL), css + 'body{font-size:9.6pt;line-height:1.25}td{height:15pt}img[src*="pull.png"]{width:70%}'),
                         ("c", swap(text("drill_bite/expect/EXPECT.md"), EXPECT), css + "@page{margin:10mm 14mm}body{font-size:9.2pt;line-height:1.22}td{height:11pt}td,th{padding:1.6pt 5pt}")):
-            open(f"{d}/{n}.md", "w", encoding="utf-8").write(t.replace("](pull_there/", f"]({d}/pull_there/")); sheet.CSS = c; sheet.pdf(n); assert pages(f"{d}/{n}.pdf") == 1, (n, "runs over")
+            open(f"{d}/{n}.md", "w", encoding="utf-8").write(t.replace("](pull_there/", f"]({d}/pull_there/")); 
+            for size in ([11., 10.8, 10.6, 10.4, 10.2, 10., 9.8] if n == "a" else [0]):          # page 1 is read in the garden: the largest letters that still fit on one page
+                sheet.CSS = c + (f"body{{font-size:{size}pt}}" if size else ""); sheet.pdf(n)
+                if pages(f"{d}/{n}.pdf") == 1: break
+            assert pages(f"{d}/{n}.pdf") == 1, (n, "runs over")
         join(H + "/Drill_test.pdf", *[f"{d}/{n}.pdf" for n in "abc"])
     with tempfile.TemporaryDirectory() as d:
         for q in os.listdir(N + "/test_days"):
             if not q.startswith("GARDEN_DAY") and q != "make_pdf.py": os.symlink(f"{N}/test_days/{q}", f"{d}/{q}")
         t = re.sub(r"(\]\(|src=\")\.\./", lambda m: m[1] + N + "/", swap(text("test_days/GARDEN_DAY.md"), GARDEN))
-        shutil.copy(N + "/test_days/make_pdf.py", d); open(d + "/GARDEN_DAY.md", "w", encoding="utf-8").write(t); subprocess.run([sys.executable, d + "/make_pdf.py", "GARDEN_DAY"], check=True); assert pages(d + "/GARDEN_DAY.pdf") == 2, "the garden day runs over"
+        shutil.copy(N + "/test_days/make_pdf.py", d)
+        for size in (11., 10.8, 10.6, 10.4, 10.2, 10., 9.8, 9.6, 9.4, 9.2):          # the same for the evening page; behind the page break everything stays as it was
+            open(d + "/GARDEN_DAY.md", "w", encoding="utf-8").write(t + f'\n\n<style>body{{font-size:{size}pt}}div[style*="page-break"]~*{{font-size:9.2pt}}div[style*="page-break"]~h2{{font-size:11.5pt}}div[style*="page-break"]~table td,div[style*="page-break"]~table th{{font-size:8.7pt}}</style>\n'); subprocess.run([sys.executable, d + "/make_pdf.py", "GARDEN_DAY"], check=True)
+            if pages(d + "/GARDEN_DAY.pdf") == 2: print("garden day, page 1:", size, "pt"); break
+        assert pages(d + "/GARDEN_DAY.pdf") == 2, "the garden day runs over"
         subprocess.run(["pdfseparate", "-f", "1", "-l", "1", N + "/anchor_tests/PULL_FORM.pdf", d + "/form.pdf"], check=True); join(H + "/Garden_pull.pdf", d + "/GARDEN_DAY.pdf", d + "/form.pdf")
 def sources(): return {f: hashlib.sha256(open(os.path.join(N, f), "rb").read()).hexdigest() for f in ("drill_bite/BITE_TEST.md", "drill_bite/PULL_IT_THERE.md", "drill_bite/expect/EXPECT.md", "test_days/GARDEN_DAY.md", "test_days/make_pdf.py", "anchor_tests/PULL_FORM.pdf")}
 def pages(f): return int(re.search(r"Pages:\s+(\d+)", subprocess.run(["pdfinfo", f], capture_output=True, text=True, check=True).stdout)[1])

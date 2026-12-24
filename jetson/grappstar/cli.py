@@ -227,7 +227,7 @@ def rope_asked(what: str) -> bool:
     if not sys.stdin.isatty():
         return True
     try:
-        input(f"{what}: Everybody 2 m away from the rope? Enter = yes, Ctrl+C = no ")
+        input(f"{what}: Everybody 3 m away from the rope, to the side? Enter = yes, Ctrl+C = no ")
         return True
     except (KeyboardInterrupt, EOFError):
         print("\nnot sent")

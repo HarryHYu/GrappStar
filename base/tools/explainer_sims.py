@@ -597,7 +597,7 @@ def page_chain(K):
         fire_take_up=("Shot, part 2: the line is made tight", "The drum takes up the last loose bit.", -1),
         fire_unclutch=("Shot, part 3 (motor forward)", "The play: the collar moves out, the drum is free and the soft finger keeps the line tight.", 1),
         fire=("The shot", "The last tooth leaves the sled, the springs throw it, the yoke hits the soft rings and the dart flies on. The free drum spins up with it.", 1),
-        flight=("Flight (motor off)", f"With three springs the dart flies about {fl['range_m']:.0f} m. The free drum pays out, braked lightly by the soft finger.", 0),
+        flight=("Flight (motor off)", f"With three springs the dart should fly about {fl['range_m']:.1f} m, calculated, never tried. The free drum pays out, braked lightly by the soft finger.", 0),
         anchor=("Anchor (motor off)", "The dart lands, stands up and screws its two drills into the ground.", 0),
         tow_clutch=("Tow: the drum locks (motor backward)", "The collar goes into the drum's teeth.", -1),
         tow=("Tow (motor backward)", "The drum winds in. The dart holds in the ground, so the line pulls the rover toward the dart. When the motor stops, the worm keeps the line tight.", -1),

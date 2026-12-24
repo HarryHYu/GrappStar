@@ -1,0 +1,4 @@
+140 g, let go 1 degrees off straight: leans 0 degrees, nose 3 mm up; after 30 cm of pulling leans 0 degrees, nose 0 mm up
+140 g, let go 5 degrees off straight: leans 0 degrees, nose 3 mm up; after 30 cm of pulling leans 50 degrees, nose 2 mm up
+small, 5 g, let go 1 degrees off straight: leans 0 degrees, nose 2 mm up; after 30 cm of pulling leans 51 degrees, nose 2 mm up
+small, 5 g, let go 5 degrees off straight: leans 0 degrees, nose 2 mm up; after 30 cm of pulling leans 50 degrees, nose 2 mm up

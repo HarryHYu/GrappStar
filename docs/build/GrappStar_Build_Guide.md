@@ -4,7 +4,7 @@ One guide from parts to first mission: print, wire, flash, calibrate, test. Ever
 wiring step starts with the battery unplugged.
 
 
-Built 2026-12-24 13:51 Sydney time from commit `2aaf7677`.
+Built 2026-12-24 14:01 Sydney time from commit `7b8b465b`.
 
 
 How to use it: read section 1 and 2 first, then work through the "Order of work" list in section 1. Where a section
@@ -538,10 +538,10 @@ files of `base/stages` below are for testing one piece at a time, or for printin
 | 2 motor | `2c_check_sheet.3mf` | PLA | 10 min | 4 g | after the photos of the motor |
 | 2 motor | `2d_cover_and_disc.3mf` | PLA | 3 h 10 | 118 g | after the photos of the motor |
 | 2 motor | `2e_final_set.3mf` | PPA-CF | 6 h 55 | 180 g | when the PLA set of stage 2 fits |
-| 3 winch by hand | `3a_frame_and_crank.3mf` | PLA | 5 h 50 | 196 g |  |
-| 3 winch by hand | `3b_winch_try.3mf` | PLA, brim 5 mm | 4 h 15 | 150 g | for the first tests of stage 3 |
+| 3 winch by hand | `3a_frame_and_crank.3mf` | PLA | 6 h | 196 g |  |
+| 3 winch by hand | `3b_winch_try.3mf` | PLA, brim 5 mm | 4 h 15 | 149 g | for the first tests of stage 3 |
 | 3 winch by hand | `3c_soft_fingers.3mf` | TPU | 30 min | 5 g |  |
-| 3 winch by hand | `3d_winch_final.3mf` | PPA-CF, brim 5 mm | 6 h 55 | 179 g | when the PLA set of stage 3 works |
+| 3 winch by hand | `3d_winch_final.3mf` | PPA-CF, brim 5 mm | 6 h 55 | 178 g | when the PLA set of stage 3 works |
 | 4 launcher | `4a_deck_big.3mf` | PLA | 10 h 15 | 564 g |  |
 | 4 launcher | `4b_rails.3mf` | PLA, brim 5 mm | 18 h 05 | 559 g |  |
 | 4 launcher | `4c_deck_small_and_tools.3mf` | PLA | 10 h 55 | 499 g |  |
@@ -556,7 +556,7 @@ files of `base/stages` below are for testing one piece at a time, or for printin
 | 5 all together | `5d_box.3mf` | PLA | 5 h 30 | 173 g |  |
 | 5 all together | `5e_main_shaft.3mf` | PPA-CF, brim 5 mm | 1 h 35 | 42 g |  |
 
-All stages together: PLA 4.4 kg in 116 h, PPA-CF 895 g in 37 h, TPU 51 g in 4 h.
+All stages together: PLA 4.4 kg in 116 h, PPA-CF 894 g in 37 h, TPU 51 g in 4 h.
 
 
 If one part breaks or gets lost: every part of the finished base alone, already lying the right way round, is in
@@ -825,10 +825,10 @@ The winch pulls the line in and also has to let it go in an instant when the dar
 
 | File | Material | What is on it | Settings | Time, weight |
 |---|---|---|---|---|
-| 3a_frame_and_crank.3mf | PLA | A = the hand crank; B = the frame with three walls | 0.2 mm, 100 % infill, no support | 5 h 50 min, 196 g |
-| 3b_winch_try.3mf | PLA | A = the round bearing plate; B = the collar with six teeth; C = the drum; D = the shaft with the coarse screw | 0.2 mm, 100 % infill, no support, brim 5 mm | 4 h 15 min, 150 g |
+| 3a_frame_and_crank.3mf | PLA | A = the hand crank; B = the frame with three walls | 0.2 mm, 100 % infill, no support | 6 h, 196 g |
+| 3b_winch_try.3mf | PLA | A = the round bearing plate; B = the collar with six teeth; C = the drum; D = the shaft with the coarse screw | 0.2 mm, 100 % infill, no support, brim 5 mm | 4 h 15 min, 149 g |
 | 3c_soft_fingers.3mf | TPU | A = the soft rubbing fingers (x2) | 0.2 mm, 100 % infill, no support | 30 min, 5 g |
-| 3d_winch_final.3mf | PPA-CF | A = the round bearing plate; B = the collar with six teeth; C = the drum; D = the winch gear (for stage 5); E = the shaft with the coarse screw | 0.2 mm, 100 % infill, no support, brim 5 mm | 6 h 55 min, 179 g |
+| 3d_winch_final.3mf | PPA-CF | A = the round bearing plate; B = the collar with six teeth; C = the drum; D = the winch gear (for stage 5); E = the shaft with the coarse screw | 0.2 mm, 100 % infill, no support, brim 5 mm | 6 h 55 min, 178 g |
 
 Print 3a, 3b and 3c first and do all the tests with them. 3a and 3c are final parts. When everything works, print 3d (the same parts in PPA-CF, dry the filament first) and do tests 1 and 2 once more with them: these are the ones that stay in the machine.
 
@@ -856,7 +856,7 @@ Print 3a, 3b and 3c first and do all the tests with them. 3a and 3c are final pa
 4. Hold the drum and the collar (4) side by side in the WIDE space of the frame, teeth to teeth: the drum next to the wall with the big round opening, the collar on the side where the crank will be. (The narrow space between the other two walls stays empty.)
 5. Push the shaft (5) in through the big round opening, six sided end first: through the drum, then turn it so that the collar climbs onto the coarse screw, then through both walls until the six sided end sticks out on the other side.
 6. Round bearing plate (6) over the thick end of the shaft, its small peg into the hole in the wall, 1 screw M3 x 8 straight into the plastic. Stop when the head touches.
-7. Hand crank (7) onto the six sided end. Turn it slowly: nothing may scrape.
+7. Push the hand crank (7), handle outward, onto the six sided end until its tongue clicks: any of the six sides. Off again: pull the round end of the tongue away from the crank. Turn it slowly: nothing may scrape.
 
 ### Test 1: in and out
 
@@ -1980,7 +1980,7 @@ Why it is laid out this way:
 | S4 | Jetson USB-A | Kiyo X | | its own USB plug | |
 | L1 | ESP32 pins | BTS7960 RPWM, LPWM, R_EN, L_EN, IS, VCC, GND | 26 to 28 AWG | Dupont jumpers | Pins in firmware/base/WIRING.md (GPIO 4, 5, 6, 7, IS on 1) |
 | L4 | ESP32 pins | SW_HOME (GPIO21), SW_SEATED (GPIO41), SW_INDEX (GPIO40) | 26 AWG twisted pair | plug at the ESP32; at the contact the bare end goes once round the screw, under its head | One wire to the pin, the other to GND |
-| L6 | BTS7960 B+ | ESP32 battery pin through the 100 k / 22 k divider | 26 AWG | solder the 100 k resistor right at the B+ screw (in heat shrink), so the long wire only carries the divided voltage; the 22 k goes from the pin to GND at the ESP32 | 12.6 V reads 2.27 V at the pin |
+| L6 | BTS7960 B+ | ESP32 battery pin through the 100 k / 22 k divider | 26 AWG | solder the 100 k resistor right at the B+ screw (in heat shrink), so the long wire only carries the divided voltage; the 22 k sits on the small hole board, from the row of GPIO2 to the row of GND | 12.6 V reads 2.27 V at the pin |
 
 Gauges assume runs under 0.5 m. 14 AWG carries what the motor takes when it is blocked (12 A by the present guess, the 20 A fuse ends it); 18 AWG is fine for the Jetson (about 2.5 A at
 10 V); 22 AWG is fine for the RC832 (about 0.2 A).

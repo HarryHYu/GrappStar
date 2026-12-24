@@ -11,12 +11,12 @@ for r in R:
     if r["force_as_printed"].endswith(" lb"):
         q = [float(x) for x in r["force_as_printed"][:-3].split(",")]; assert abs(F / (sum(q) / len(q) * LB * g) - 1) < .001, r["name"]
     assert r["lo"] <= F <= r["hi"], r["name"]
-plt.rcParams.update({"font.size": 7.3, "font.family": "sans-serif", "pdf.fonttype": 42}); f, a = plt.subplots(figsize=(7, 4.1)); X, Y = (.008, 95), (2.4, 2e5)
+plt.rcParams.update({"font.size": 7.6, "font.family": "sans-serif", "pdf.fonttype": 42}); f, a = plt.subplots(figsize=(7, 4.1)); X, Y = (.008, 95), (2.4, 2e5)
 a.set_xscale("log"); a.set_yscale("log"); a.set_xlim(*X); a.set_ylim(*Y); f.subplots_adjust(left=.098, right=.995, top=.985, bottom=.1)
 ang = np.degrees(np.arctan2(*(a.transData.transform((1, 1)) - a.transData.transform((.1, .1)))[::-1]))
 for k in (100, 1000, 10000):
     a.plot(X, [k * x for x in X], color=G, lw=.8, zorder=0); x = {100: 1.9, 1000: .37, 10000: .036}[k]
-    a.text(x, k * x * 1.13, f"{k:,} N for each kg".replace(",", " "), rotation=ang, rotation_mode="anchor", color=I2, fontsize=6.5)
+    a.text(x, k * x * 1.13, f"{k:,} N for each kg".replace(",", " "), rotation=ang, rotation_mode="anchor", color=I2, fontsize=7.4)
 for r in R:
     c = B if r["state"] == "calculated" else I; mk = "^" if r["direction"] == "up" else "o"; hol = r["state"] == "calculated"
     if r["hi"] > r["lo"]: a.plot([r["m"]] * 2, [r["lo"], r["hi"]], color=c, lw=.8, ls=(0, (2, 1.5)) if hol else "-", zorder=2, alpha=1 if r["kind"] != "boat anchor" else .35)

@@ -12,7 +12,7 @@ TOP = ("**First one practice pull:** thick stick, twig P, slip P. It does not co
        "For each piece do picture 5 **or** 6, then 7 to 11, at a new twig, with a new slip: 1, 2, 3.")
 END = ("**Stone, broke, slipped, a jerk, scale off?** The whole round again, new twigs, new slips. Never split a round. **Stop the day:** rain, thunder, somebody hurt, dizzy or too tired, strangers or children near. **No adult, no pull.** More: the sheet Garden day step by step. Planned, nobody has done it yet.")
 CAP = ["**Some days before.** An adult looks up pipes and cables (byda.com.au), then shows the spot.",
-       "**Two evenings before.** Dry 8 cm down? Water it: 30 litres a square metre, 17 cans or a hose.",
+       "**Two evenings before.** Dry 8 cm down? Water it: 30 litres a square metre, 16 cans or a hose.",
        "**32 short twigs, flat, 40 cm apart.** Take one away: the piece goes in right there. Begin in the far row. Walk round the field.",
        "**Glasses on, everybody.** Closed shoes. Student: gloves, soil hands. Adult: clean hands, for phones, slips, pen.",
        "**Only the sticks:** push in, then tap on soft wood **down to the upper ring.** Nobody else near. **A clack?** Stop, look: crack or white line at the hole = broke.",
@@ -47,7 +47,7 @@ def p1(a):
 def p2(a):
     soil(a, 16); a.add_patch(Polygon([(18, 40), (46, 40), (43, 62), (21, 62)], fc=M, ec=K, lw=1.1, zorder=4)); line(a, [44, 62], [46, 60], 5.4); line(a, [44, 62], [46, 60], 3.4, M, 4); a.add_patch(Polygon([(59, 60.5), (64.5, 55), (68, 62), (63, 66)], fc=D, ec=K, zorder=5)); a.add_patch(Ellipse((18, 52), 15, 17, fc="none", ec=K, lw=2.6, zorder=3))
     for i, x in enumerate((67, 71, 75, 79, 84)): line(a, [x, x + 3 + i * .6], [55 - i, 22 + 2 * (i % 2)], 1, D, ls=(0, (3, 2.4)))
-    say(a, 32, 51, "9 x 10 l", 9, b=True, c=W); arrow(a, (4, 7), (96, 7), 1, s=8, st="<|-|>"); say(a, 50, 11.5, "3 m", b=True)
+    say(a, 32, 51, "3 x 10 l", 9, b=True, c=W); arrow(a, (4, 7), (96, 7), 1, s=8, st="<|-|>"); say(a, 50, 11.5, "1 m x 1 m", b=True)
 def p3(a):
     X, Y = [12 + 8.4 * i for i in range(8)], [32 + 11 * j for j in range(4)]; box(a, 7, 20, 69, 53, L, "none", 0, 0)
     for x in X:

@@ -79,6 +79,11 @@ def test_the_table_for_the_helpers_push(m):
     for x in PR.XS: assert f"{float(x):.1f} " + " ".join(PR.box(x, d) for d in PR.DS) in re.sub(r"\s+", " ", p3), x
 
 
+def test_the_sand_answers_page_says_what_the_program_says():
+    """the invented examples of SAND_ANSWERS, judged by the program for the real pulls, and still one page"""
+    import pypdf; d = R + "/docs/next_version/which_ground/"; load("sand_answers", d + "sand_answers.py").check(); assert len(pypdf.PdfReader(d + "SAND_ANSWERS.pdf").pages) == 1
+
+
 def test_the_garden_order_is_printed_once_and_the_same():
     """nobody throws a die: the boxes of page 8 stand in the order of garden_order.py, the slips run on, each order once a morning"""
     M = load("garden_order", R + "/docs/next_version/anchor_tests/garden_order.py"); b = pages.PAGES[7]["body"]; c = re.findall(r"<b>(THICK|LONG|MIDDLE)</b> no\. ~(\d+)~/~(\d+)~", b); D = dict(T="THICK", L="LONG", M="MIDDLE")
@@ -94,3 +99,13 @@ def test_one_printed_order_in_every_sand_paper():
     import subprocess
     t = subprocess.check_output(["pdftotext", "-layout", R + "/docs/next_version/which_ground/SAND_DAY.pdf", "-"], text=True); L = [re.findall(r"[LFTSC](?:, [LFTSC])+", l) for l in t.splitlines()]; assert [say(i) for i in range(1, 7)] in L and [say(i) for i in range(7, 12)] in L
     for f in ("docs/next_version/which_ground/SAND_DAY.md", "docs/next_version/test_days/SAND_DAY_PLAN.md", "docs/report/paper/CART_PAPER_PROTOCOL.md"): assert not re.search(r"order (?:of the three )?(?:comes )?from (?:a|the) cup|Toss a coin", rd(f).split("## 3")[0]), f
+
+
+def test_every_page_sends_him_only_to_papers_he_can_find():
+    """he holds the thin folder, the two zips, the phone page and the help page. Nobody gave him envelopes. A sheet that a page names lies in the zip it names, a file of the project in its folder"""
+    import glob, zipfile
+    Z = {n: {os.path.basename(x)[:-4] for x in zipfile.ZipFile(R + f"/docs/next_version/faster_print/{n}.zip").namelist() if "/sheets/" in x} for n in ("First_week", "Print_these_next")}
+    for i, p in enumerate(pages.PAGES + pages.ONLY, 1):
+        t = re.sub(r"<[^>]+>|~", "", p["body"] + " " + p["more"]); assert "nvelope" not in t, i
+        for s, z in re.findall(r"sheet (\w+) in (\w+)\.zip", t): assert s in Z[z], (i, s, z)
+        for a, b in re.findall(r"docs/student, folder (\d), files? (\d\d?)", t): assert glob.glob(R + f"/docs/student/{a}_*/{b}_*") + glob.glob(R + f"/docs/student/{a}_*/{int(b)}_*"), (i, a, b)

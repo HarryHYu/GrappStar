@@ -1,4 +1,4 @@
-# KEDGE dart: what can go wrong (firmware v4.8, dart v37)
+# KEDGE dart: what can go wrong (firmware v4.9, dart v37)
 
 What can break, what the dart notices, what it does by itself, and what you or the Jetson should do. Limits are from
 `kedge_dart/kedge_logic.h` (`struct Tuning`, `struct Flight`); currents are at 8.0 V. "Tested" says where:

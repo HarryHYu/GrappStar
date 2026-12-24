@@ -103,7 +103,7 @@ function job(t){
  var DO=t.do.concat(which()=="diamond"&&t.do2||[]);if(t.dodoor&&S.door)DO=[t.dodoor[S.why]||t.dodoor[S.door]].concat(DO);if(t.id=="dart"&&!S.door)DO=["The drill test is not done yet? Do it first, it needs a loose drill."].concat(DO);if(t.id=="drill"&&!done("t:sign"))DO=["<b>First sign:</b> read page 2. Your guess and your initials go into the box on page 4, before the drill touches the ground."].concat(DO);uls(c,"Take",t.take);uls(c,"Do",DO);function more(h,a,x){var d=el("details");d.append(el("summary","",h));var u=el("ul");a.forEach(function(x){u.append(el("li","",x))});d.append(u);if(x)d.append(x);c.append(d);return d}
  more("When to stop, all of it",t.stop).dataset.more="stop";more("What to write, and where exactly",t.put,t.page?pagelink(t):null).dataset.more="put";
  var s=el("div","sheets");t.sheets.forEach(function(x){s.append(link(x[0],x[1]))});if(/chat/.test(t.put1))s.append(el("p","dim",D.chat));c.append(s);
- if(t.id=="drill"&&S.part)c.insertBefore(el("p","warn",S.part=="partbed"?"<b>Go on:</b> only the lines of loose soil on page 4 are missing. A bucket under a roof will do.":"<b>Go on:</b> only the empty lines of page 4 are missing."),c.children[2]);
+ if(t.id=="drill"&&S.part)c.insertBefore(el("p","warn",S.part=="toodry"?"<b>Go on:</b> "+D.toodry:S.part=="partbed"?"<b>Go on:</b> only the lines of loose soil on page 4 are missing. A bucket under a roof will do.":"<b>Go on:</b> only the empty lines of page 4 are missing."),c.children[2]);
  var f=el("div","foot");f.append(el("p","stop1","STOP: "+t.stop1),el("p","put1","<b>Write down:</b> "+t.put1),t.id=="drill"?btn("done","Finished, or stopping for today",function(){fin=["a"];drawDo();top_()}):btn("done","Done",function(){if(D.ask[t.id]){asking=t.id;picked=null;drawDo();top_();return}if(!jump)at=0;jump=null;last="t:"+t.id;put(last,1);top_()}));c.append(f);return c}
 function noplans(){return D.plans[0]+D.plans[done("t:adult")?2:1]+D.plans[3]}
 var last=null,told=false;function tells(){return[D.drill].concat(D.tasks).filter(function(t){return mine(t)&&!done("t:"+t.id)&&fits(t)&&!missing(t).filter(function(k){return k[0]=="t"}).length&&!(t.id=="drops"&&noscoop())}).sort(function(a,b){function r(t){return plan(t)?0:t.am?1:2}return r(a)-r(b)})}
@@ -122,7 +122,7 @@ function finish(){var i=fin[fin.length-1],n=D.fin[i],c=el("div","card top");c.da
  c.append(el("h3","big",n.t));n.say.forEach(function(x){c.append(el("p","",x))});c.append(el("p","warn",D.send));
  if(n.door){var d=D.doors.filter(function(d){return d.id==n.door})[0],p=el("p","","<b>What now?</b> Your plan: ");p.append(link(d.plan[0],d.plan[1]));c.append(p)}
  c.append(el("p","","Enough for today? That is fine. The next job is here tomorrow too."));
- if(n.part){var g=btn("next2","Sent. I go on with these lines now",function(){S.part=i;delete S.partday;S["t:sign"]=1;fin=null;at=0;save();draw();top_()});g.id="goon";c.append(g)}
+ if(n.part&&i!="toodry"){var g=btn("next2","Sent. I go on with these lines now",function(){S.part=i;delete S.partday;S["t:sign"]=1;fin=null;at=0;save();draw();top_()});g.id="goon";c.append(g)}
  c.append(btn("done",n.part?"Sent. Enough of the drill for today":"Sent. What comes next?",function(){if(n.door){S.door=n.door;S.why=i;delete S.part;delete S.noread;S["t:sign"]=1}else{S.part=i;S.partday=iso(new Date());S["t:sign"]=1}fin=null;at=0;save();draw();top_()}));
  var b=btn("tick","Back",function(){fin.pop();drawDo();top_()});b.style.marginTop="12px";c.append(b);return c}
 function top_(){($("nocard")||jump&&document.querySelector("#list [data-task]")||document.querySelector("#list .lead,#list .first1")||document.querySelector("#list [data-task]")||$("ask")).scrollIntoView({block:"start"})}
@@ -148,6 +148,8 @@ function drawDo(){
  /* until the garden pieces are printed the printer comes before the job */
  /* the day of the garden without the cable plans */
  if(!done("t:plans")&&D.tasks.some(function(x){return/garden/.test(x.id)&&plan(x)&&!done("t:"+x.id)})&&hour(new Date())<15&&!jump)l.append(el("p","warn lead","<b>No garden today.</b> "+noplans()));
+ /* two evenings before the first garden day */
+ if(!jump&&!done("t:garden1")&&hour(new Date())>=15&&D.plan.some(function(p){return p.job=="garden1"&&mine(p)&&p.days[0]==iso(new Date(+new Date()+2*864e5))}))l.append(el("p","warn lead",D.water));
  var AM=hour(new Date())>=15?D.tasks.filter(function(t){return t.am&&open_(t)&&(tomorrow(t)||size=="day")}).sort(function(a,b){return(tomorrow(b)?1:0)-(tomorrow(a)?1:0)}):[],G=AM.filter(function(t){return!missing(t).length})[0];if(!G&&AM.some(function(t){return tomorrow(t)&&missing(t).indexOf("t:plans")>=0}))l.append(el("p","warn lead","<b>Garden tomorrow?</b> "+noplans()));function eve(){if(!G)return;var e=el("p","warn"+(tomorrow(G)?" lead":""),"<b>Tomorrow at 6?</b> "+G.t+". "+D.am+" "),x=G.sheets.filter(function(x){return/step_by_step/.test(x[1])})[0];if(x)e.append(link("Tonight: "+x[0],x[1]));l.append(e)}if(G&&tomorrow(G)&&!jump)eve();
  if(P&&P.id==T01())free();
  if(t){if(!jump&&t.size!=size&&t.also!=size&&!plan(t))l.append(el("p","dim","This one is shorter:"));l.append(job(t))}else l.append(el("p","card","Nothing left here for now. Resting is fine too."));

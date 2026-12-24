@@ -470,14 +470,20 @@ def test_the_kitchen_table_calculates_up(tmp_path):
     assert small(tmp_path, "S1", cups("scoop", (180, 192, 200), material="rice"))[0]["big_kg"] is None
 
 
-def bites(ground, push, lean, depths, part="first"):
-    return [dict(part=part, dents="two", ground=ground, push_g=str(push), lean_deg=str(lean), guess="1", mm10="0", mm40=str(d), going="yes" if d > 20 else "") for d in depths]
+def bites(ground, push, lean, depths, part="first", wet="moist"):
+    return [dict(wet=wet, part=part, dents="two", ground=ground, push_g=str(push), lean_deg=str(lean), guess="1", mm10="0", mm40=str(d), going="yes" if d > 20 else "") for d in depths]
 
 
 @pytest.mark.parametrize("a, flat, one, bed, door", [((30, 30, 3), (30, 30, 3), (30,) * 3, (30,) * 3, "yes"), ((30, 3, 3), (30,) * 3, (30,) * 3, (30,) * 3, "half"), ((3,) * 3, (3,) * 3, (3,) * 3, (3,) * 3, "no"),
                                                      ((3,) * 3, (3,) * 3, (3,) * 3, (3, 3, 10), "half"), ((3,) * 3, (3,) * 3, (3,) * 3, (3, 3), "few"), ((30,) * 3, (30,) * 2, (30,) * 3, (30,) * 3, "few"), ((30,) * 3, (30,) * 3, (3,) * 3, (3,) * 3, "check")])
 def test_the_three_doors(tmp_path, a, flat, one, bed, door):
     assert small(tmp_path, "S2", [dict(q, turned="wrong") for q in bites("ordinary", 150, 45, (2, 3, 4))] + bites("ordinary", 150, 45, a) + bites("ordinary", 150, 20, flat) + bites("ordinary", 1000, 45, one) + bites("bed", 1000, 45, bed))["door"] == door
+
+
+@pytest.mark.parametrize("ordinary, bed, door", [("dry", "dry", "dry"), ("", "", "ask"), ("dry", "moist", "no"), ("watered", "dry", "no")])
+def test_no_door_no_from_dry_ground_alone(tmp_path, ordinary, bed, door):
+    r = [dict(q, turned="wrong") for q in bites("ordinary", 150, 45, (2, 3, 4))] + [q for push, lean in ((150, 45), (150, 20), (1000, 45)) for q in bites("ordinary", push, lean, (3,) * 3, wet=ordinary)]
+    assert small(tmp_path, "S2", r + bites("bed", 1000, 45, (3,) * 3, wet=bed))["door"] == door
 
 
 @pytest.mark.parametrize("wrong, door", [((), "few"), ((25, 26, 27), "hand"), ((19, 20, 21), "yes"), ((3, 3), "few")])

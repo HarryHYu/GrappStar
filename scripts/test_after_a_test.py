@@ -222,7 +222,7 @@ def test_the_webcam_ruler(root, tmp_path):
     with pytest.raises(X.Stop, match="needs its day"): look(tmp_path, fill("eye", came_cm=v))
 def test_a_verdict_carries_its_limit(root, tmp_path):
     """two tired writers slipped where a verdict stood alone (docs/build/photos/README.md)"""
-    n = ["no"]; go(root, give(tmp_path, "a.csv", fill("drill", mm40=[3, 4, 3, 3, 2, 3, 6, 8, 7, 2, 3, 4, 6, 5, 7, 8, 9, 8, 5, 6, 5], going=n * 21)), "--day", "2026-12-26"); go(root, give(tmp_path, "b.csv", beach(T=[2.8, 2.4, 3.1, 2.6, 3.0, 2.5])), "--day", "2027-01-02"); f = open(root + "/docs/report/measured/FACTS.md").read(); top = f[:f.index("# The details")]
+    n = ["no"]; go(root, give(tmp_path, "a.csv", fill("drill", mm40=[3, 4, 3, 3, 2, 3, 6, 8, 7, 2, 3, 4, 6, 5, 7, 8, 9, 8, 5, 6, 5], going=n * 21, wet=["moist"] * 21)), "--day", "2026-12-26"); go(root, give(tmp_path, "b.csv", beach(T=[2.8, 2.4, 3.1, 2.6, 3.0, 2.5])), "--day", "2027-01-02"); f = open(root + "/docs/report/measured/FACTS.md").read(); top = f[:f.index("# The details")]
     assert "**Plan NO.** One drill, turned by hand" in top and "The dart itself was not tried" in top and "needed MORE pull than free wheels in 6 of 6 rounds" in top and "about 34 N" in top and "hold about 30 N at best (calculated" in top and "{" not in top and "We have not answered it" in top
 def test_page_12_with_turned_wheels(root, tmp_path):
     """one number for each pull, and the helper's push in the date line"""
@@ -327,9 +327,26 @@ def test_the_drill_chain_two_visits(root, tmp_path):
     c, o = step(again([("ordinary", 1000, 45, 40)] * 10)); assert c == 0 and "22 tries" in o and "in 10 of 10" in o and "four drill ends" in o
     c, o = step(F([14, 23, 9, 5, 6, 4, 41, 52, 48, 8, 12, 6])); assert c == 0 and "ALREADY" in o and "in 10 of 10" in o        # the first photo once more: the second visit is not lost
 def test_a_no_asks_only_once(tmp_path):
-    n = fill("drill", mm40=[3, 4, 3, 3, 2, 3, 6, 8, 7, 2, 3, 4, 8, 6, 7, 9, 8, 9, 5, 6, 5]); assert "First check: two dents" in look(tmp_path, n)
+    n = fill("drill", mm40=[3, 4, 3, 3, 2, 3, 6, 8, 7, 2, 3, 4, 8, 6, 7, 9, 8, 9, 5, 6, 5], wet=["dry"] * 12 + ["watered"] * 9); assert "First check: two dents" in look(tmp_path, n)
     o = look(tmp_path, n.replace("(only for a NO): ", "(only for a NO): two dents, right, whole")); assert "First check" not in o and "Plan NO" in o and "The other drill in a second place" in o and "In the dug bed or bucket: with 150 g in 0 of 3" in o and "you measured 3. That fits, within what a ruler" in o
     again = "".join(f"repeat,{g},1000,45,right,,,{m},no,,\n" for g, m in (("ordinary", 6), ("bed", 12))); assert "Plan HALF" in look(tmp_path, n + again)
+
+def test_no_door_no_from_dry_ground_alone(root, tmp_path):
+    """1 kg stays out in all six tries: only moist, soaked or watered ground makes it a NO. A yes in dry ground stays a yes"""
+    n = lambda a, b: fill("drill", mm40=[3, 4, 3, 3, 2, 3, 6, 8, 7, 2, 3, 4, 8, 6, 7, 9, 8, 9, 5, 6, 5], wet=[a] * 12 + [b] * 9)
+    dry = "Too dry to say. Water one spot (one can, two evenings before) and try again."
+    for looked in (False, True):
+        see = lambda a, b: look(tmp_path, n(a, b).replace("(only for a NO): ", "(only for a NO): two dents, right, whole") if looked else n(a, b))
+        o = see("dry", "dry"); assert dry in o and "Plan NO" not in o and "Water one spot, one can, two evenings before" in o
+        o = see("", ""); assert "Plan NO" not in o and "was the ground dry, moist or wet" in o
+        for a, b in (("dry", "moist"), ("moist", "moist"), ("dry", "watered"), ("soaked", "dry")): assert "Plan NO" in see(a, b) and dry not in see(a, b)
+    again = lambda mm, wet: n("dry", "dry") + f"repeat,ordinary,1000,45,right,,,{mm},no,,,{wet}\n" * 3
+    o = look(tmp_path, again(6, "watered")); assert "In moist or watered ground 1 kg did not get this drill in either: Plan NO" in o and "First check: two dents" in o
+    o = look(tmp_path, again(6, "dry")); assert dry in o and "Plan NO" not in o
+    o = look(tmp_path, again(14, "watered")); assert "in moist or watered ground, one try got to 1 cm or more: Plan HALF" in o
+    y, x = ["yes"], ["no"]; o = look(tmp_path, fill("drill", mm40=[34, 28, 31, 6, 4, 5, 58, 60, 55, 24, 27, 22] + [""] * 9, going=y * 3 + x * 3 + y * 6 + [""] * 9, wet=["dry"] * 12)); assert "Plan YES" in o and "Too dry" not in o
+    # the answer comes later: the same page with the word filled in is taken
+    f = lambda t: go(root, give(tmp_path, "d.csv", t), "--day", "2026-12-26"); f(n("", "")); c, o = f(n("moist", "moist")); assert c == 0 and "Plan NO" in o
 
 KG = {"thick stick": (6.2, 5.8, 6.5, 6.0, 6.3, 5.9), "long screw": (7.9, 7.3, 8.4, 7.7, 7.8, 7.5), "middle stick": (4.6, 4.4, 4.9, 4.3, 4.7, 4.5)}
 def pulled(start=1, more=0., soil="settled soil", end=(), note="", rounds=range(6), by=1):

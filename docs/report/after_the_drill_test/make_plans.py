@@ -45,7 +45,7 @@ def three_doors():
             ("How you recognise it",
              "150 g, ordinary ground:<br/><b>leaning</b> at least 2 of 3 are a yes,<br/><b>AND flat</b> at least 2 of 3 are a yes,<br/><b>AND</b> leaning, the right way is at least 1 cm deeper than the WRONG way (middle of three, at 40 turns).",
              "<b>Not YES and not NO.</b> For example: only with more push. Only in the dug bed. Leaning yes, flat no. It stops between 1 and 2 cm. The WRONG way goes as deep: your hand did it.",
-             "1 kg: <b>all 3</b> tries in ordinary ground <b>AND all 3</b> in the dug bed stay under 1 cm after 40 turns. One of the six gets to 1 cm or more: HALF."),
+             "1 kg: <b>all 3</b> tries in ordinary ground <b>AND all 3</b> in the dug bed stay under 1 cm after 40 turns. <b>NO counts only if the drill was also tried in moist or watered ground.</b> Both dry: \"Too dry to say. Water one spot (one can, two evenings before) and try again.\" One of the six gets to 1 cm or more: HALF."),
             ("The ten tries on the other day",
              "10 leaning, 150 g. <b>10 flat, only 50 g</b>, as the dart starts.<br/>Fewer than 5 of 10 on one of the two lines: HALF.",
              "The lowest push with 2 of 3 yes, 10 times. After that it is still HALF.",

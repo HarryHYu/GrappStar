@@ -33,7 +33,7 @@ Luggage scale (none: PULL_WITHOUT_A_SCALE), two phones (one films, one ticks), p
 | Dug not long ago. The thumb goes in several cm, easily | dug bed |
 | Moist, not dug for months. The thumb goes in several cm with a good push | settled soil |
 | Full of roots. The thumb only makes a dent | firm lawn |
-| Only a fingernail marks it, or it is full of stones | do not test here |
+| Only a fingernail marks it, or it is full of stones | do not test here. Dry: GARDEN_DAY, water |
 
 **Jar test** (start first): fill a third of the jar with soil, add water to three quarters and a drop of washing-up liquid. Shake for 3 minutes, put it down. Mark the height after 1 minute (that is the sand) and after 2 days (that is all). Write both on the form. **Each morning also one closed jar of soil from beside the patch,** five presses of the thin rod, weight of a litre (GARDEN_DAY).
 

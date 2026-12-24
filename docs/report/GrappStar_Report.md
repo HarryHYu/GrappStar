@@ -96,7 +96,7 @@ It shows that weight alone does not make an anchor, and that a stake set by hand
 
 **The arms rake back like a tent peg.** They swing down by 50 degrees, and the tips point back toward the rover. When the line pulls, the soil should press the arms further open, until each arm meets a hard stop in the frame. At 75 N each stop would take about 197 N. The arm motor should carry nothing then. This works only when the arms are all the way down. If the drills stop early in hard ground, a pull of about 10 N could already be too much for the small motor.
 
-**The drills are printed screws** with a motor inside, 16 mm wide, with a sharp point. They are drawn to reach 46.5 mm deep.
+**The drills are printed screws** with a motor inside, 16 mm wide, with a sharp point. They are drawn to reach 46.5 mm deep. In round 11 they are 4 mm longer and reach about 50 mm.
 
 ## 5. The launcher
 
@@ -128,6 +128,16 @@ On 23 and 24 December several further runs of the AI tool were told to attack th
 Reality found more. The student printed an earlier dart and found nine things that did not work (section 10). Photos of the real motors showed that both small ones had been drawn a quarter turn wrong.
 
 **Four referees, the same kind of tool, read this report too** [S42]. What only a test can answer stands in `docs/report/WHAT_THE_TESTS_MUST_ANSWER.md`.
+
+### What we got wrong and how we noticed
+
+Three mistakes, from the history of the repository. All three were found and changed on 24 December 2026.
+
+| What we had | How we noticed | What changed |
+|---|---|---|
+| A thrown scoop would free the rover in about half of the missions, 54 of 100 | a newer sum in 3D: the old table counted a scoop as standing on its nose even when it leaned over by 50 degrees | about 10 of 100 missions (9 to 13), by the new sum [S58] |
+| The drills get past 2 cm in settled soil in 0 of 100 places by one sum and 50 by the other | hardness of real garden soil and turning tests, both measured by others, then a third sum made apart | 10 to 30 of 100 places, by three sums [S32] [S33] [S50] |
+| STOP should stop every part of the machine | in pretend missions a STOP that overtook the dart's anchor command left the dart anchoring, in 5 of about 100 | the program now remembers the crossing and stops the dart too: 0 of 234 pretend missions. Nothing was tried on a real launcher or dart |
 
 ## 7. What we calculated
 
@@ -332,7 +342,7 @@ The full rules are in `docs/safety`: hazard analysis, risk form and one page car
 | Item | Dart | Launcher | Source |
 |---|---|---|---|
 | Size | 160 mm long, 64.7 mm wide, 43 mm high when folded | floor plate 239 x 279 mm | [S3] [S11] |
-| Mass, from the drawing | 252 g (round 11); 255 g for the version that was printed in plastic and used in the throw sums | about 6 kg with the motor, without a battery (5.5 to 6.4 kg) | [S2] [S31] |
+| Mass, from the drawing | 253 g (round 11); 255 g for the version that was printed in plastic and used in the throw sums | about 6 kg with the motor, without a battery (5.5 to 6.4 kg) | [S2] [S31] |
 | Mass, weighed | none yet | none yet | |
 | Screws M3 x 8, brass inserts | 5 and 7 | 57 and 20 | [S10] [S11] |
 | Print time | about 10 h | about 143 h | [S10] [S15] |
@@ -390,7 +400,7 @@ The numbers 0 to 11 are those of the test kit (`testkit`). "Model says" was fill
 
 | No. | What | How | Repeats | Model says |
 |---|---|---|---|---|
-| 0 | Mass of the dart as flown | kitchen scale | 3 | 252 to 255 g |
+| 0 | Mass of the dart as flown | kitchen scale | 3 | 253 to 255 g |
 | 1a | Spring force against stretch | hang known weights, 6 points | 3 springs, 3 runs each | 9.9 J for 2 springs |
 | 1b to 1d | Speed with 1, 2, 3 springs | phone at 240 pictures a second, ruler in the picture | 10 each | 3.8, 6.0, 7.2 m/s |
 | 1e to 1g | Distance with 1, 2, 3 springs | tape, line on | 10 each | 1.7, 3.5, 4.8 m; from the floor about 0.1 m less |

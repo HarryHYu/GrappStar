@@ -6,7 +6,7 @@
 
 - **Every sheet counted once** (many lines of one sheet come from one garden, so they are right or wrong together): 86 of 100, we said 61. **We were not sure enough.** Our ranges could have been narrower.
 - 10 of these ranges were so wide (10 times or more from end to end) that being right there is easy. Without them: 80 of 100, we said 59.
-- Not judged: 205 not measured, 0 with too few tries, 0 where you stopped at the limit before the pull could show who is right.
+- Not judged: 206 not measured, 0 with too few tries, 0 where you stopped at the limit before the pull could show who is right.
 
 ![Picture](result.png)
 
@@ -93,7 +93,6 @@
 | SAND-free | 1.3 to 5.5 kg | 3.1 | 6 | right |
 | SAND-free-end | 0.5 to 4 kg | 1.8 | 6 | right |
 | SAND-turned | 0.7 to 4.2 kg | 1.45 | 6 | right |
-| SAND-scoop | 3 to 7 kg | 4.3 | 5 | right |
 | SAND-locked_by_free | 0.7 to 8.8 times | 2.08 | 6 | right |
 | SAND-scoop_by_locked | 0.3 to 1.8 times | 0.741 | 5 | right |
 | WHEEL5-locked | 3.5 to 9.5 kg | 6.2 | 11 | right |
@@ -144,5 +143,6 @@
 | SAND-turned-others | 2.3 to 4.5 kg | 1.45 | 6 | **wrong** |
 | DIGIN-3D-B | 5 to 10 of 10 | 7 | 10 | right |
 | DIGIN-3D-C | 8 to 10 of 10 | 9 | 10 | right |
+| SAND-scoop-coins | 3 to 7 kg | 4.3 | 5 | right |
 
 **What this cannot say:** one garden, one sand, one pair of hands. A wrong guess is a result, not a failure. Write down what we should change in the sum, and why.

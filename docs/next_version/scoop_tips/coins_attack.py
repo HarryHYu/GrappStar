@@ -17,7 +17,7 @@ COIN = tray(38, 60, 60); HIGH = lambda deg: .01 + 2 * math.tan(math.radians(deg)
 C_ = {"as it should be": {}, "one heap 1 cm further out": dict(ex=((60, (38., 48., 2.5)), (60, (38., -38., 2.5)))), "one heap 1 cm forward": dict(ex=((60, (48., 38., 2.5)), (60, (38., -38., 2.5)))), "both heaps 1 cm forward": dict(ex=tray(48, 60, 60)),
       "one stack (18 g) lost after 5 cm": dict(lost=(.05, tray(38, 42, 60))), "one stack lost before the pull": dict(ex=tray(38, 42, 60)), "one whole heap lost after 5 cm": dict(lost=(.05, ((60, (38., -38., 2.5)),))), "tape gone, all coins lost after 5 cm": dict(lost=(.05, ())), "tape gone, all coins lost after 20 cm": dict(lost=(.20, ())),
       "cord 5 degrees sideways": dict(yaw=5), "cord 10 degrees sideways": dict(yaw=10), "cord 20 degrees sideways": dict(yaw=20), "cord 5 degrees up": dict(up=5), "cord 10 degrees up": dict(up=10), "cord 15 degrees up": dict(up=15),
-      "ripples 2 cm high, 15 cm long, across": dict(wave=(.01, .15)), "ripples 2 cm high, 30 cm long, across": dict(wave=(.01, .30)), "ripples 1 cm high, 8 cm long, across": dict(wave=(.005, .08)),
+      "cord 10 deg to the other side": dict(yaw=-10),       "ripples 2 cm high, 15 cm long, across": dict(wave=(.01, .15)), "ripples 2 cm high, 30 cm long, across": dict(wave=(.01, .30)), "ripples 1 cm high, 8 cm long, across": dict(wave=(.005, .08)),
       "NO COINS, as it should be": dict(ex=()), "NO COINS, cord 10 degrees sideways": dict(ex=(), yaw=10), "NO COINS, cord 15 degrees up": dict(ex=(), up=15), "NO COINS, ripples 2 cm high, 15 cm long": dict(ex=(), wave=(.01, .15))}
 B4 = {}
 

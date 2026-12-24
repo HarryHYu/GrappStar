@@ -30,7 +30,7 @@ def test_every_line_makes_sense():
         assert 0 < float(r["chance"]) < 100 and r["good_if"] in ("more", "less", "neither"), r["id"]
 
 
-@pytest.mark.parametrize("a, b", [("**5.5 (3 to 7)**", "**4.5 (3 to 7)**"), ("with the push added **1.7 kg (0.7 to 4.2)**", "with the push added **1.7 kg (0.7 to 5.2)**")])
+@pytest.mark.parametrize("a, b", [("**5.5 kg (3 to 7)**", "**4.5 kg (3 to 7)**"), ("with the push added **1.7 kg (0.7 to 4.2)**", "with the push added **1.7 kg (0.7 to 5.2)**")])
 def test_a_changed_sheet_is_seen(a, b, monkeypatch):
     f = "docs/next_version/which_ground/SAND_DAY.md"; old = collect.text(f)
     assert a in old

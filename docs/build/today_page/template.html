@@ -119,7 +119,7 @@ function drawDid(){
 function isLate(p){var n=new Date(),e=new Date(+n+p.min*6e4),h=hour(e);return h>=22||h<6||hour(n)<6||days(n,e)>0}
 function ready(p){var e=new Date(+new Date()+p.min*6e4),late=isLate(p);return"Started now it is ready about <b>"+clock(e)+"</b>."+(late?" <b>Not now:</b> start it at 7 in the morning. Somebody is at home and awake until it ends.":"")}
 function launcher(p){return/bearing_pieces|soft_bumpers/.test(p.id)}
-function now(p){if(done("p:"+p.id))return false;if(p.id=="four_drill_ends")return S.door=="half"||S.door=="no";if(launcher(p)&&S.door=="no")return false;return!p.wait}
+function now(p){if(done("p:"+p.id))return false;if(p.id=="four_drill_ends")return S.door=="half"||S.door=="no";if(p.id=="bearing_pieces")return S.door=="yes"||S.door=="half";if(launcher(p)&&S.door=="no")return false;return!p.wait}
 function how(p){var o=el("div");o.append(el("p","",p.say),el("p","","<b>"+hm(p.min)+"</b>, "+p.g+" g, "+p.pl),el("p","",ready(p)));var s=el("div","sheets");if(p.newer)o.append(el("p","warn","Take this file, not the one in the print folder: a printed dummy battery or another piece is new in it."));s.append(link("The file: "+p.file,p.path));o.append(s,btn("done","Printed",function(){put("p:"+p.id,1)}));return o}
 function queue(){var A=D.prints.filter(now),e=A.filter(function(p){return p.id=="four_drill_ends"});return e.length?e.concat(A.filter(function(p){return p!=e[0]})):A}
 function drawPrint(){

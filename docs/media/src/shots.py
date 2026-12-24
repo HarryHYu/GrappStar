@@ -324,4 +324,5 @@ def main():
         R.render(out if not v else out.replace(".png", f"_{i}.png"))
 
 
+import shot_mornings; shot_mornings.register(globals())                     # two_mornings and two_mornings_tall
 if __name__ == "__main__": main()

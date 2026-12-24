@@ -36,7 +36,7 @@ DECK_Y = tuple(-(h + SHIFT) for h in DECK_H)           # the same in the foot's 
 AHEAD, ON_CART = 42.0, tf.T(-42.0, -SHIFT, 0.0)        # the winch's front wall stands 42 behind the cart's middle
 ARM, PEN_R, PEN_D = 60.0, 38.0, 8.5
 WIDE = fits.M3_HEAD_WIDE_D
-HEX_PLAY = 0.35                            # a side, crank on the shaft: 0.2 like the long crank sticks when the printer is off by 0.2 to 0.3
+HEX_PLAY = 0.35                            # a side, crank on the winch's shaft, which is 16.8 across flats (the launcher's own end is 17.0). The long crank has 17.4: 0.30 here
 
 
 def turned():
@@ -69,7 +69,7 @@ def foot():
 
 def crank():
     """As launch_d54.crank_solid, short, and with the pencil hole. Local: axis z, arm along x, handle up."""
-    af, hub = D.HAND_HEX[2] + 2 * HEX_PLAY, 17.0
+    af, hub = W.HEX_AF + 2 * HEX_PLAY, 17.0
     a = unary_union([Point(0, 0).buffer(hub, 64), LineString([(0, 0), (ARM, 0)]).buffer(8.5, 32), Point(ARM, 0).buffer(10.5, 48)])
     c = prim.extrude(prim.shapely_cs(a.buffer(-5.0, 16).buffer(10.0, 16).buffer(-5.0, 16)), D.CRANK_T)
     rc = af / math.sqrt(3)

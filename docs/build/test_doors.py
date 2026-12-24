@@ -26,7 +26,7 @@ def test_program_takes_the_door_of_the_page(n):
     t, door = TABLES[n]; rows = []
     for k, tries in t.items():
         g, push, lean, way = L[k]
-        for a, b, c in tries: rows.append(dict(part="first", ground=g, push_g=push, lean_deg=lean, turned=way, mm10=a, mm20=b, mm40=c, going="yes" if c > b + 2 else "no", left_out=""))
+        for a, b, c in tries: rows.append(dict(part="first", wet="moist", ground=g, push_g=push, lean_deg=lean, turned=way, mm10=a, mm20=b, mm40=c, going="yes" if c > b + 2 else "no", left_out=""))
     assert A.do_s2(rows)["door"] == door
 
 

@@ -44,5 +44,13 @@ def test_the_first_pages_say_the_same_order():
     assert c["cart_deck"] == c["small_scoop_sharp"] == facts.CART[0]["start"]["both"] == "2026-12-29" and facts.CART[0]["id"] == "small_scoop_sharp" and c["cart_wheels"] == "2026-12-30"
 
 
+def test_how_much_must_be_on_the_roll():
+    """the same grams on the first page, on the phone page and in the sums; less on the roll never takes 01a away before another print"""
+    small = text("docs/next_version/faster_print/FIRST_WEEK.pdf"); a, b, c, d = T.steps()
+    assert a > b > c > d >= T.grams("1a") + T.SPOOL - 1 and T.rule() in small and f"minus {T.EMPTY} g" in small
+    phone = re.sub("<[^>]+>", "", " ".join(facts.ROLL[0]))
+    assert T.rule() in phone and f"take off {T.EMPTY} g" in phone and f"needs {T.cart()} g more" in phone
+
+
 def test_the_paper_is_up_to_date():
     assert open(os.path.join(F, "ten_days/TEN_DAYS.md"), encoding="utf-8").read() == T.paper(), "run ten_days/play.py"

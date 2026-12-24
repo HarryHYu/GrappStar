@@ -76,7 +76,7 @@ def pencil():
 def piece(name, col, turn):
     """a test piece from its print file, lying on its side, its middle at (0, 0), the point towards -y; the name in the head's end covered"""
     a = np.fromfile(os.path.join(STL, name + ".stl"), np.dtype([("n", "<f4", 3), ("v", "<f4", (3, 3)), ("a", "<u2")]), offset=84)
-    v, i = np.unique(a["v"].reshape(-1, 3), axis=0, return_inverse=True); v = v.astype(float); L = v[:, 2].max(); me = D.mesh(name, v * D.MM, np.asarray(i).reshape(-1, 3), col, smooth=35); o = D.obj(name, me, "BASE")
+    v, i = np.unique(a["v"].reshape(-1, 3), axis=0, return_inverse=True); v = v.astype(float); L = v[:, 2].max(); me = D.mesh(name, v * D.MM, np.asarray(i).reshape(-1, 3), col, smooth=20); o = D.obj(name, me, "BASE")
     top = v[v[:, 2] < 0.05]; rad = float(np.hypot(top[:, 0], top[:, 1]).max())
     cap = D.Build(); cap.cyl((0, 0, -0.03), (0, 0, 0.8), rad - 0.1, col, seg=96); c = cap.make(name + "_cap", "BASE")
     R = float(np.hypot(v[:, 0], v[:, 1]).max())
@@ -109,25 +109,27 @@ def clear_mat(name, ior, col):
 
 
 def glass_of_water():
-    g = lathe("glass", [(0.01, 0), (31, 0), (33, 3), (37.5, 108), (37.0, 110), (35.8, 108), (31.5, 9), (29, 7.5), (0.01, 7.5)], clear_mat("glass_wall", 1.45, (0.97, 0.99, 0.98, 1)))
-    w = lathe("water", [(0.01, 7.6), (28.9, 7.6), (31.4, 9.1), (34.55, 80), (33.8, 79.6), (0.01, 79.6)], clear_mat("water", 1.10, (0.93, 0.98, 1.0, 1)))     # in glass: the step from glass to water is small
-    for o in (g, w): o.visible_shadow = False
-    return [g, w]
+    g = lathe("glass", [(0.01, 0), (31, 0), (33, 3), (37.5, 108), (37.0, 110), (35.8, 108), (31.5, 9), (29, 7.5), (0.01, 7.5)], clear_mat("glass_wall", 1.06, (0.97, 0.99, 0.98, 1)))
+    w = lathe("water", [(0.01, 7.6), (28.9, 7.6), (31.4, 9.1), (34.55, 80), (33.8, 79.6), (0.01, 79.6)], clear_mat("water", 1.12, (0.93, 0.98, 1.0, 1)))     # in glass: the step from glass to water is small
+    e = np.linspace(0, 2 * math.pi, 120); v, f = D.tube(np.c_[36.4 * np.cos(e), 36.4 * np.sin(e), np.full(120, 109.3)], 0.9, 10)
+    lip = D.obj("lip", D.mesh("lip", v * D.MM, f, clear_mat("glass_lip", 1.45, (0.97, 0.99, 0.98, 1)), smooth=60), "BASE")
+    for o in (g, w, lip): o.visible_shadow = False
+    return [g, w, lip]
 
 
 def scene(tall):
-    c = bpy.context.scene.cycles; c.max_bounces, c.transmission_bounces = 20, 20                # a glass of water is eight surfaces
+    c = bpy.context.scene.cycles; c.max_bounces, c.transmission_bounces, c.transparent_max_bounces = 20, 20, 24                # a glass of water is eight surfaces
     blue = G.pla("pla_blue", "#2f5f9e", 0.42); grey = G.pla("pla_grey", "#73767b", 0.42)
     pieces = [piece("thick_stick", blue, 0.6), piece("long_screw", blue, 0.0), piece("middle_stick", grey, 0.6)]
     if not tall:
         bench(-0.46, 0.46, -0.19, 0.19, True)
         place(sheet(), -0.085, -0.004, 0.05); place(pencil(), -0.062, -0.075, 1.15, BH + 0.0046)
-        for k, p in enumerate(pieces): place(p, 0.075 + 0.047 * k, -0.035 - 0.0 * k, 0.0)
+        for k, p in enumerate(pieces): place(p, 0.070 + 0.062 * k, -0.035, 0.0)
         place(scale_thing(), 0.215, 0.098, -0.12); place(glass_of_water(), -0.248, 0.045)
     else:
         bench(-0.20, 0.20, -0.36, 0.42, False)
         place(sheet(), -0.022, -0.135, 0.06); place(pencil(), 0.0, -0.205, 0.95, BH + 0.0046)
-        for k, p in enumerate(pieces): place(p, -0.085 + 0.048 * k, 0.105, 0.0)
+        for k, p in enumerate(pieces): place(p, -0.112 + 0.062 * k, 0.105, 0.0)
         place(scale_thing(), 0.008, 0.245, -0.10); place(glass_of_water(), 0.112, 0.085)
     # the bed beside the bench: settled loam, the twigs that marked the places, short grass round it
     f = Settled(11, near=(0.9, 0.9), step=0.0022, rough=0.9); f.work = [(-0.45, 0.45, 0.45, 0.85, 0.5)]; f.build(); f.crumbs(int(52000), R=1.1, smin=0.0008, smax=0.0060, stones=520, straws=420)

@@ -129,6 +129,16 @@ Reality found more. The student printed an earlier dart and found nine things th
 
 **Four referees, the same kind of tool, read this report too** [S42]. What only a test can answer stands in `docs/report/WHAT_THE_TESTS_MUST_ANSWER.md`.
 
+### What we got wrong and how we noticed
+
+Three mistakes, from the history of the repository. All three were found and changed on 24 December 2026.
+
+| What we had | How we noticed | What changed |
+|---|---|---|
+| A thrown scoop would free the rover in about half of the missions, 54 of 100 | a newer sum in 3D: the old table counted a scoop as standing on its nose even when it leaned over by 50 degrees | about 10 of 100 missions (9 to 13), by the new sum [S58] |
+| The drills get past 2 cm in settled soil in 0 of 100 places by one sum and 50 by the other | hardness of real garden soil and turning tests, both measured by others, then a third sum made apart | 10 to 30 of 100 places, by three sums [S32] [S33] [S50] |
+| STOP should stop every part of the machine | in pretend missions a STOP that overtook the dart's anchor command left the dart anchoring, in 5 of about 100 | the program now remembers the crossing and stops the dart too: 0 of 234 pretend missions. Nothing was tried on a real launcher or dart |
+
 ## 7. What we calculated
 
 All of this is calculated or simulated. Appendix B says what was guessed.

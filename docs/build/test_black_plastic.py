@@ -1,6 +1,7 @@
 """No paper may name a drying temperature under 100 C for the black plastic (PPA-CF).   python3 -m pytest -q docs/build/test_black_plastic.py
 The maker says 100 to 140 C in a drying oven or 110 to 120 C on the printer's heatbed; our papers once said 70 and 80 (docs/next_version/faster_print/BLACK_PLASTIC.md)."""
 import functools
+import hashlib
 import html
 import os
 import re
@@ -56,9 +57,24 @@ def test_the_search_finds_the_old_words():
         assert not too_cold(t), t
 
 
-@pytest.mark.parametrize("kind", ["md", "py", "html", "pdf"])
+PARTS = 6                       # all PDFs in one go take over a minute on GitHub, and there one test may take 60 s
+
+
+@functools.lru_cache(None)
+def pdfs():
+    """every PDF, and copies with the same bytes only once"""
+    one = {}
+    for f in papers():
+        if f.endswith(".pdf"):
+            one.setdefault(hashlib.sha256(open(os.path.join(ROOT, f), "rb").read()).hexdigest(), f)
+    return sorted(one.values(), key=lambda f: -os.path.getsize(os.path.join(ROOT, f)))
+
+
+@pytest.mark.parametrize("kind", ["md", "py", "html"] + [f"pdf{i}" for i in range(PARTS)])
 def test_no_paper_dries_the_black_plastic_too_cold(kind):
-    bad = {f: b for f in papers() if f.endswith("." + kind) for b in [too_cold(text(f))] if b}
+    files = pdfs()[int(kind[3:])::PARTS] if kind.startswith("pdf") else [f for f in papers() if f.endswith("." + kind)]
+    assert files, "no file of this kind was read"
+    bad = {f: b for f in files for b in [too_cold(text(f))] if b}
     assert not bad, bad
 
 

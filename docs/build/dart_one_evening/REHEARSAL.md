@@ -75,3 +75,11 @@ Files: `front.py` draws page 1, `paths.py` moves the parts, `pictures.py` draws,
 - **Why few sizes and many questions.** The dart's own program turns five sizes into gaps and reacts to 0.03 mm. A ruler reads to about 0.3. So a ruler number would change the drawing for nothing. "By thumb, filed, falls out" decides better. The five sizes stand at the bottom and stay empty until we ask for one.
 - **Calculated from the drawing:** points of the drills 46 mm below the table top (43 mm at 47 degrees, 49 at 52), the point can be pushed about 4 mm to and fro sideways, 117 g of plastic when full, about 125 with screws, brass, clips and card.
 - **My judgement, for the dart's owner to confirm:** the limits 8 mm, 43 to 49 mm, 110 g, and 2 kg at the paperclip (half of the 4 kg that plain plastic may take).
+
+## In a stranger's hand
+
+[SHOW_IT.pdf](SHOW_IT.pdf), half a page: what gives way first when a judge or a friend takes the finished plastic dart. Numbers `show_it.py`, `show_it.txt`; page `show_it_page.py`. Shapes MEASURED, forces CALCULATED by hand sums with a GUESSED strength (40 N/mm2 along the lines, 15 between layers), nothing tried.
+
+- Weakest: point of a drill 5 N, leg past its stop 6 N at the wide end, drill bent at its tip 14 to 18 N (thick end; the notch factor 1.5 to 2 is GUESSED, the dart team's own sum for the black sleeve gives about the same). The arm's stop holds 39 N at the tip. The rope post 93 N.
+- A fall from 1 m brings 1.2 J (123 g without screws, card rolls and rope). Bent to breaking, the leg takes 0.11 J, a drill 0.03 J. So the plastic cannot catch a fall: a towel can.
+- The hair tie runs 163 mm round, 14 mm before the drills' points, over the stiff wide end of the leg.

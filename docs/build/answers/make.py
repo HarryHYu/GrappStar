@@ -20,7 +20,7 @@ def faults(L=None):
     return bad
 HEAD = """# The student writes: what now?
 
-**For the assistant in the chat, not for the student.** Made by `make.py` from `rows.py`, never change it by hand. `python3 docs/build/answers/answers.py "drill did not go in"` shows the three lines that fit best. On 24 December 2026 nothing had been measured. What is measured since then stands in `docs/report/measured/FACTS.md`. No such file: nothing.
+**For the assistant in the chat, not for the student.** Made by `make.py` from `rows.py`, never change it by hand. `python3 docs/build/answers/answers.py "drill did not go in"` shows the three lines that fit best. On 24 December 2026 nothing had been measured. What is measured since then stands in FACTS.md, folder docs/report/measured. No such file: nothing.
 
 ## How to answer
 
@@ -37,7 +37,7 @@ HEAD = """# The student writes: what now?
 
 | What came | Do |
 |---|---|
-| Photo of a form, or numbers typed into the chat | `docs/build/WHEN_A_PHOTO_COMES.md`. `python3 scripts/after_a_test.py --empty NAME > typed.csv` (drill, drill_again, drill_watered, drops, garden, garden_two, salt, sand, scoop_morning, motor), fill in only what was said, `--look typed.csv`, ask, then without `--look` |
+| Photo of a form, or numbers typed into the chat | `docs/build/WHEN_A_PHOTO_COMES.md`. `python3 scripts/after_a_test.py --empty NAME > TYPED` (drill, drill_again, drill_watered, drops, garden, garden_two, salt, sand, scoop_morning, motor), fill in only what was said, `--look TYPED`, ask, then without `--look` |
 | A file or the whole copied text of the phone page | save it as it is, `python3 scripts/after_a_test.py FILE` |
 | A few loose numbers in a sentence | no command. Ask for the photo of the form |
 | Another day than today | `--day 2026-12-28`. Another ground: `--ground "settled soil"` |

@@ -4,9 +4,9 @@
 From the repository: the scoop is docs/next_version/scoop_edge/middle_scoop_sharp.stl (its coins: data/scoop_cut.npz), the cart is docs/next_version/test_cart/stl
 (95 mm wheels, a third of each in the sand, eye 50 mm above hard ground). Blade angle 27 degrees, nose 78 mm deep and the line's 5.2 degrees are the last moment of
 data/scoop_cut.npz (export_scoop.py), as is the shape of the furrow and of the heap along the middle.
-Drawn for the picture, not calculated: almost all the sand round the scoop. In that flat calculation the sand covers the blade and the arm (the eye is 20 mm below the
-sand); here it is left open where the scoop has gone through and on the camera's side, and the heap is two low banks beside the arm, so that the scoop is seen. Only the
-furrow behind follows the calculation along the middle. The V the line cuts, the ripples, the sea and the grass are drawn too.
+DRAWN, NOT CALCULATED: all the sand round the scoop. In that flat calculation the sand covers the blade and the arm (the eye is 20 mm below the sand). Here a hollow is
+drawn by the scoop, so that the blade's edge is seen going down into the sand, with low banks of sand beside it. Only the furrow behind follows the calculation along the
+middle. The V the line cuts, the ripples, the sea and the grass are drawn too. Do not read a depth of sand off this picture.
 Metres. The pull goes toward -x. x = 0 where the arm leaves the blade."""
 import os, sys, math, time
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
@@ -54,7 +54,7 @@ def profile():
 
 PX, PH = profile()
 noise = E.Field(17, rough=1.0)
-CAM = np.array(o("cam", (0.055, -0.905, 0.310))); TGT = np.array(o("tgt", (-0.228, 0.0, 0.0)))
+CAM = np.array(o("cam", (0.350, -0.666, 0.336))); TGT = np.array(o("tgt", (-0.240, 0.0, 0.166)))
 FWD = (TGT - CAM)[:2] / np.linalg.norm((TGT - CAM)[:2]); RIGHT = np.array([FWD[1], -FWD[0]])
 
 
@@ -90,6 +90,9 @@ def height(x, y):
     arm = (1 - ss(0.010, 0.026, np.abs(y))) * ss(EYE[0] - 0.02, EYE[0], x) * (1 - ss(-0.08, -0.05, x)); h = h * (1 - arm) + np.minimum(h, -0.026) * arm
     # the near side of the hollow has slid down, so that the arm and the nose lie open to the eye of the camera
     near = (1 - ss(0.55, 1.15, np.hypot((x + 0.110) / 0.105, (y + 0.040) / 0.062))); h = h * (1 - near) + np.minimum(h, -0.0255 + 0.0016 * b) * near
+    # the hollow by the blade: here its cutting edge is seen going down into the sand. The wall on the camera's side is flat enough to see over
+    d = np.hypot(np.maximum(np.abs(x + 0.040) - 0.042, 0) * np.where(x > -0.040, 0.24, 0.70), np.where(y < 0, np.maximum(-y - 0.088, 0) * 0.20, np.maximum(y - 0.062, 0) * 0.85))
+    h = np.minimum(h, o("dip", -0.056) + d + 0.0022 * b + 0.0008 * c)
     # a V along the line, flat enough on the near side that the line is seen all the way down to the eye
     on = ss(KNOT[0] - 0.01, KNOT[0] + 0.02, x) * (x < EYE[0] + 0.012); lid = zl - 0.0040 + np.maximum(np.abs(y) - 0.004, 0) * np.where(y < 0, 0.17, 0.55) * (1 + 0.12 * b); h = h - on * np.maximum(h - lid, 0)
     # far away: low dunes, then the beach falls to the sea
@@ -200,9 +203,9 @@ def main():
     out, w, h, spp = sys.argv[1], int(sys.argv[2]), int(sys.argv[3]), int(sys.argv[4]); t = time.time()
     G.OPT["layers"] = 1.0; G.OPT["bevel_samples"] = 4; R.clean(); R.setup(w, h, spp, threads=int(o("threads", os.cpu_count())), exposure=o("ev", 0.25), noise=0.012)
     ground(); grains(); scoop(); cart(); line(); sea(); dune_grass()
-    az = math.degrees(math.atan2(-RIGHT[1] - 0.15 * FWD[1], -RIGHT[0] - 0.15 * FWD[0])) % 360                    # low sun from the left side
-    E.sun_sky(o("az", float(az)), o("el", 14.0), o("sun", 4.6), o("skyk", 1.0))
-    E.camera(tuple(CAM), tuple(TGT), o("lens", 34.0), o("f", 2.8), focus=tuple(EYE * 0.6 + np.array([0.0, -0.02, 0.02])), shift=(0.0, o("shift", 0.11)))
+    az = math.degrees(math.atan2(-RIGHT[1] - 0.55 * FWD[1], -RIGHT[0] - 0.55 * FWD[0])) % 360                    # low sun from the left side
+    E.sun_sky(o("az", float(az)), o("el", 12.0), o("sun", 5.2), o("skyk", 1.0))
+    E.camera(tuple(CAM), tuple(TGT), o("lens", 34.0), o("f", 2.8), focus=(-0.07, -0.02, 0.0), shift=(0.0, o("shift", -0.073)))
     bpy.context.scene.cycles.use_light_tree = False; print("built in %.0f s, sun at %.0f degrees" % (time.time() - t, az), flush=True); R.render(out)
 
 

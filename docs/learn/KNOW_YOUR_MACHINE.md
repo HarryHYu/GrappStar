@@ -21,6 +21,8 @@ A study guide for the student who builds GrappStar. When you have worked through
 
 **Nothing has been shot and no drill has been in soil yet.** So nearly every number here is calculated, and some of them stand on guesses. Say that before anybody asks.
 
+**And know our own answer: most likely none of our machines is worth building.** Part 8 says why. This guide explains how the machine is meant to work, not that it does.
+
 ### Who made what
 
 Most of the drawings, the programs, the simulations and the texts of this project were made by an AI tool, step by step, following the student's goals and decisions. People chose the goals, threw ideas out, printed, built, wired, measured, and found the faults of the first big plastic dart. This guide was written by an AI too. It is for learning only. Do not copy its sentences into a competition entry: an entry has to be your own words, and it has to say honestly how AI was used.
@@ -50,7 +52,7 @@ If you know this table by heart, you can answer most questions. Each step has to
 | 5 Fly | the drum is free, the line runs out behind the dart | video, tilt sensor in the dart | about 1 s |
 | 6 Look | the rover computer judges the ground from the dart's video; a person decides | a score from 0 to 100 | GO from 60 on |
 | 7 Stand up | the leg swings out and rolls the dart onto its belly | the tilt sensor feels which way is down | mostly 9 s, at worst 18 s |
-| 8 Drill | the arms go down while the drills turn; the winch pulls very gently | the current of the drill motors | tips 46.5 mm deep |
+| 8 Drill | the arms go down while the drills turn; the winch pulls very gently | the current of the drill motors | tips 46.5 mm deep, those of the newer black dart about 50 |
 | 9 Test | the winch pulls with 15 N for 2 s | the line must not come in | 15 N is like 1.5 kg on a string |
 | 10 Tow | the winch pulls the rover toward the dart | the motor's current shows the pull | 40 N, never over 50 N |
 | 11 Let go | the drills turn backward, the arms fold up | drill current, tilt | |
@@ -73,7 +75,7 @@ Glasses for everybody, an adult there, nobody in front, nobody within 5 m to the
 
 ![The three poses. In real use the leg pushes against the ground while the dart lies on its side or back.](../report/fig/fig03_dart_steps.jpg "150 mm")
 
-160 mm long, 65 mm wide, 43 mm high when folded, 255 g (from the drawing, not yet on a scale). It is designed for a pull of 75 N, half as much again as the program ever allows.
+160 mm long, 65 mm wide, 43 mm high when folded, 255 g (from the drawing, not yet on a scale). The newer black dart, round 11, is drawn with 253 g. It is designed for a pull of 75 N, half as much again as the program ever allows.
 
 ### The frame
 
@@ -93,7 +95,7 @@ Glasses for everybody, an adult there, nobody in front, nobody within 5 m to the
 
 **What was tried and dropped.** First the drills swept sideways through the soil: that needed about 3.8 N m in moist loam, and the motor can give 0.21. Then thick drills with the motors inside: they might not have come out again. Then slim ones with the tips pointing **forward**: the pull went into the arm motor, 0.9 N m, four times too much. Now the arms are turned round and the load sits on solid plastic.
 
-**What could go wrong.** Only the weight of the dart and a gentle pull of the line press the tips down, 1 to 2 N for each drill. On a dry crust the tips will just scratch. Harder soil is not simply better: the drills may stop half way. Then the arms do not reach their steps, and the pull lands on the small motor after all. In that case let go and throw again. A drill that jams on a stone can even look like a drill that is fully in. Only the test pull shows the truth.
+**What could go wrong.** Only the weight of the dart presses the drills down: about 26 g on each at the start, about 50 g with the leg out in front. A pull on the line helps little. More than about 1 N at the start is not useful, because the dart then slides away, and the winch cannot hold so gentle a pull steadily. On a dry crust the tips will just scratch. Harder soil is not simply better: the drills may stop half way. Then the arms do not reach their steps, and the pull lands on the small motor after all. In that case let go and throw again. A drill that jams on a stone can even look like a drill that is fully in. Only the test pull shows the truth.
 
 ### The leg
 
@@ -374,7 +376,7 @@ The current of such a motor grows evenly with the torque. We guess 1.5 A when it
 1. Dart: printed 81.7 + 15.5 + 6.9 + 17.0 = 121 g. Motors, boards, cells, screws, wires 134 g. Together **255 g**.
 2. Launcher: printed 3.0 + 0.86 + 0.05 = 3.9 kg. Motor 1.28 kg (not weighed), bearings 0.24 kg, small parts 0.6 kg: **about 6 kg**. With battery (0.34 kg) and dart **about 6.6 kg**.
 
-This comes from the drawing (volume x density), not from a scale. A university launcher of 2025 weighs 0.543 kg; ours is about 11 times heavier. And look at sum 4: on 30 degrees it needs 40 N for itself, more than the 38 N we expect in good garden soil. So the next version must get lighter (goal 2 kg) and hold better.
+This comes from the drawing (volume x density), not from a scale. A university launcher of 2025 weighs 0.543 kg; ours is about 11 times heavier. And look at sum 4: on 30 degrees it needs 40 N for itself, more than the 38 N we expect in good garden soil. So a next machine would have to be light: at most 0.8 kg for a rover of up to 5 kg, with the line 12 cm above the sand or lower.
 
 # 8. Honest limits
 
@@ -396,6 +398,12 @@ Early experiments with ropes and small reels by hand. Small prints of dart and l
 ![How the old 49 N came about. Nothing about the soil was found out here.](fig/echo.png "118 mm")
 
 The 49 N stood in the project's papers like a result. It was a guess that had gone round in a circle. A new sum that did not use the simulation gave 38 N, and 17 N for a dug bed (if the drills get in). So ask of every number: **was this put in, or did it come out?** The simulation of the tow did show something: the dart does not roll over and its arm motor carries nothing. It showed nothing about the strength of soil.
+
+### Most likely, none of them
+
+We put all our guesses for a stuck rover of 3 kg into one sum. In **58 of 100** imagined places no machine of ours is worth building. In 32 it is a scoop that a person lays down by hand before the crossing, in 10 a small screw that is also set before. **Nothing thrown is among them.** The same scoop thrown would free the rover in only 9 to 13 of 100 missions. Broad wheels with ribs help more than any of the machines. These are guesses, not measured chances. What could turn it round: how hard a dug in rover is to pull while its wheels turn slowly. We judge 0.3 of its weight (0 to 0.8). If it needs as much as with locked wheels, the 58 become 98.
+
+Two more rules for honest answers. **No answer before all rounds that were planned are done:** 12 in the garden, 6 with the cart in sand, 5 with the scoop. **The same sum on another computer proves the sum, not the machine.**
 
 ### What is weak
 
@@ -519,7 +527,7 @@ Short on purpose. Yours should be longer and in your own words.
 11. By WiFi. The video has its own radio.
 12. It pulls the sled back, then lets it go at the gap.
 13. It winds the line: towing or fetching the dart.
-14. 255 g. About 6 kg. Both from drawings.
+14. 255 g, the black one 253 g. About 6 kg. All from drawings.
 15. 50 N, like 5 kg on a string.
 16. They are the fuse of the drive and break first.
 17. A person, after the program's advice.
@@ -540,7 +548,7 @@ Short on purpose. Yours should be longer and in your own words.
 29. The sled, the springs and the drum move too, and friction takes some.
 30. The line rubs and brakes, about 0.46 N.
 31. Loam sticks together. Dry sand only has its weight.
-32. The line presses the tips against the soil. Too much pull makes them skate.
+32. The tips lean back, so a gentle pull presses them down a little. More than about 1 N at the start makes the dart slide away.
 33. The line then bends steeply over the front and would push the sled off its place.
 34. The big wheel wobbled. Three small ones on firm posts do not; an odd number keeps the direction.
 35. The pull never has to cross a screw, a joint or glue.

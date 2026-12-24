@@ -2,6 +2,8 @@
 
 Read this page before a judge says it. **Every number of ours is calculated, nothing was tested.** It is for learning. The words you say must be your own.
 
+**Our own answer today: most likely, build none of these machines.** For a stuck rover of 3 kg no machine of ours is worth building in 58 of 100 imagined places. In 32 it is a scoop that a person lays down by hand before, in 10 a small screw. Nothing thrown is among them. These are guesses pushed through one sum ([which way](../next_version/which_way/README.md)). Broad wheels with ribs help more than any of them.
+
 ## Why it could be useless
 
 **Before everything else: the drills may not get in.** Calculated, never tested. The hold counts only if the drills get into the ground, and the first 2 cm are the open question. In settled, moist garden soil the black dart gets past 2 cm in roughly 10 to 30 of 100 places by three sums, in lawns in 4 to 11, in dry ground hardly ever, and all the way in in 0 or 1. Nothing is tested. In freshly dug beds it is 31 to 71 of 100, in damp sands 86 to 100, by two sums. All with the leg out in front and the rope loose. The program does not swing the leg out yet: with it as it is, 2 to 8 of 100 settled soils. The 38 N are for drills about 5 cm deep. Where they really stop, even with a gentle pull while drilling, only 6 to 8 of 100 settled soils hold that much, 14 to 42 if the top 2 cm are firm. (Corrected on 24 December with turning tests by others.) A twenty minute test by hand decides it.
@@ -33,7 +35,7 @@ Read this page before a judge says it. **Every number of ours is calculated, not
 | "Show me one number you measured on this machine." | None yet. Scale, soil, stick and springs can be measured now, without any machine. |
 | "Six kilos, to pull four?" | True. Say it first. |
 | "Why not throw the plough?" | Perhaps that is right. Both are being compared for the next version. |
-| "It drills with the push of 20 grams?" | About 150 with a gentle pull on the line. Whether that is enough is the biggest doubt. One drill in the hand answers it in twenty minutes. |
+| "It drills with the push of 20 grams?" | Yes, about 26 at the start, about 50 with the leg out in front. More than 1 N on the line does not help: then the dart slides away. This is the biggest doubt. One drill in the hand, pushed with 150 g, is a first look: a no counts, a yes is only a first step. |
 | "616 checks, 23 missions?" | They test programs, not the machine. The same AI tool wrote the programs and the checks. Do not begin with them. |
 | "Is the idea new?" | No. A patent of 1974 has a rocket thrown anchor that rights itself, so that an armoured vehicle can winch itself out. An application of 2017 has one that drills itself in. |
 | "What did you do yourself?" | Only you can answer this. Have dates and things to show. |

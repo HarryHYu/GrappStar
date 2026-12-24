@@ -6,7 +6,7 @@
 
 | Test | Rule on the sheet | Wrong yes | Wrong no | Weak? |
 |---|---|---|---|---|
-| **Garden, screw against sticks** | 97 % range after 12 rounds, once more after 20 | 2 to 3 | 24 / 53 / 74 at 20 / 28 / 40 % scatter, nearly all of them "not decided" | honest, but it often does not decide |
+| **Garden, screw against sticks** | 97 % range after 12 rounds, from half way on once more after 20 | 2 to 3 | 26 / 54 / 75 at 20 / 28 / 40 % scatter, nearly all of them "not decided" | honest, but it often does not decide |
 | **Small screw, first hour** | 2 of 3, then 8 of 10 | 3, with its three ways to pass 5 | 10 | no. Strict: a screw that works 8 times in 10 fails in 39 |
 | **Drill by hand** | 2 of 3 at 45 degrees and 2 of 3 flat, then 5 of 10 on both, right way 1 cm deeper than wrong way | 10 | 6 | no, if the ten more tries are done. After the first tries alone a wrong yes comes in 25 |
 | **One motor** (changed) | 82 g goes up in 3 of 3; one failure: three more, all must go; two failures: stop | 17, and 31 when the second motor gets its chance too | 9 | a little: a wrong yes. So look at the mA as well, see below |

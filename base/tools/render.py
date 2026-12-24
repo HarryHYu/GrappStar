@@ -322,7 +322,6 @@ def inline_page(template: str, data: dict, scripts: list[str]) -> str:
 
 
 THREE_CDN = "https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"
-REPO_URL = "https://github.com/HarryHYu/GrappStar/tree/base-v1/"     # base for any file links on published pages
 PAGE_LIMIT = 16_000_000            # a published page (the body fragment) must stay below this many bytes
 FILE_MAX = 15_000_000              # every supporting file next to it must stay below this many bytes
 INLINE_LIMIT = 12_000_000          # body variant: data larger than this moves the big arrays to web/<stem>_ext_<k>.json

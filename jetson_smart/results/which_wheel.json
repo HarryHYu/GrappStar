@@ -1,333 +1,29 @@
 {
  "rule": [
-  0.385,
-  0.479,
-  0.587,
-  0.297
+  0.089,
+  0.245,
+  0.307,
+  0.078
  ],
- "error": 0.024,
+ "error": 0.06,
  "cases": {
   "as guessed | narrow, smooth | dry sand | 2 kg": {
    "push": [
-    -0.1,
-    -0.28,
-    0.05
-   ],
-   "can't drive on the level": 85,
-   "turns until stuck": [
-    0.0,
-    0.0,
-    0.2
-   ],
-   "stopped by the warning": 85.1,
-   "back works": 14,
-   "help": 72.8
-  },
-  "as guessed | narrow, smooth | dry sand | 3 kg": {
-   "push": [
-    -0.21,
-    -0.43,
-    -0.03
-   ],
-   "can't drive on the level": 96,
-   "turns until stuck": [
-    0.0,
-    0.0,
-    0.1
-   ],
-   "stopped by the warning": 96.0,
-   "back works": 7,
-   "help": 89.1
-  },
-  "as guessed | narrow, smooth | dry sand | 5 kg": {
-   "push": [
-    -0.38,
-    -0.66,
-    -0.16
-   ],
-   "can't drive on the level": 100,
-   "turns until stuck": [
-    0.0,
-    0.0,
-    0.0
-   ],
-   "stopped by the warning": 99.6,
-   "back works": 2,
-   "help": 97.4
-  },
-  "as guessed | narrow, smooth | damp sand | 2 kg": {
-   "push": [
-    0.07,
-    -0.08,
-    0.19
-   ],
-   "can't drive on the level": 33,
-   "turns until stuck": [
-    0.1,
-    0.0,
-    0.4
-   ],
-   "stopped by the warning": 42.2,
-   "back works": 38,
-   "help": 26.0
-  },
-  "as guessed | narrow, smooth | damp sand | 3 kg": {
-   "push": [
-    -0.0,
-    -0.18,
-    0.14
-   ],
-   "can't drive on the level": 57,
-   "turns until stuck": [
-    0.0,
-    0.0,
-    0.2
-   ],
-   "stopped by the warning": 62.8,
-   "back works": 25,
-   "help": 46.9
-  },
-  "as guessed | narrow, smooth | damp sand | 5 kg": {
-   "push": [
-    -0.11,
-    -0.34,
-    0.06
-   ],
-   "can't drive on the level": 84,
-   "turns until stuck": [
-    0.0,
-    0.0,
-    0.2
-   ],
-   "stopped by the warning": 84.4,
-   "back works": 13,
-   "help": 73.1
-  },
-  "as guessed | narrow, smooth | loose bed | 2 kg": {
-   "push": [
-    -0.25,
-    -0.72,
-    0.04
-   ],
-   "can't drive on the level": 88,
-   "turns until stuck": [
-    0.0,
-    0.0,
-    0.1
-   ],
-   "stopped by the warning": 88.9,
-   "back works": 8,
-   "help": 82.2
-  },
-  "as guessed | narrow, smooth | loose bed | 3 kg": {
-   "push": [
-    -0.39,
-    -0.97,
-    -0.04
-   ],
-   "can't drive on the level": 95,
-   "turns until stuck": [
-    0.0,
-    0.0,
-    0.0
-   ],
-   "stopped by the warning": 95.0,
-   "back works": 4,
-   "help": 90.9
-  },
-  "as guessed | narrow, smooth | loose bed | 5 kg": {
-   "push": [
-    -0.62,
-    -1.36,
-    -0.17
-   ],
-   "can't drive on the level": 98,
-   "turns until stuck": [
-    0.0,
-    0.0,
-    0.0
-   ],
-   "stopped by the warning": 98.4,
-   "back works": 2,
-   "help": 96.5
-  },
-  "as guessed | narrow, low ribs | dry sand | 2 kg": {
-   "push": [
-    -0.01,
-    -0.19,
-    0.15
-   ],
-   "can't drive on the level": 58,
-   "turns until stuck": [
-    0.1,
-    0.0,
-    0.2
-   ],
-   "stopped by the warning": 49.6,
-   "back works": 4,
-   "help": 47.5
-  },
-  "as guessed | narrow, low ribs | dry sand | 3 kg": {
-   "push": [
-    -0.12,
-    -0.34,
-    0.07
-   ],
-   "can't drive on the level": 83,
-   "turns until stuck": [
-    0.0,
-    0.0,
-    0.2
-   ],
-   "stopped by the warning": 75.5,
-   "back works": 2,
-   "help": 74.2
-  },
-  "as guessed | narrow, low ribs | dry sand | 5 kg": {
-   "push": [
-    -0.29,
-    -0.57,
-    -0.06
-   ],
-   "can't drive on the level": 97,
-   "turns until stuck": [
-    0.0,
-    0.0,
-    0.1
-   ],
-   "stopped by the warning": 94.2,
-   "back works": 0,
-   "help": 93.8
-  },
-  "as guessed | narrow, low ribs | damp sand | 2 kg": {
-   "push": [
-    0.16,
     0.01,
-    0.29
+    -0.13,
+    0.13
    ],
-   "can't drive on the level": 11,
+   "can't drive on the level": 54,
    "turns until stuck": [
-    0.2,
-    0.0,
-    0.5
-   ],
-   "stopped by the warning": 10.6,
-   "back works": 16,
-   "help": 8.8
-  },
-  "as guessed | narrow, low ribs | damp sand | 3 kg": {
-   "push": [
-    0.09,
-    -0.09,
-    0.24
-   ],
-   "can't drive on the level": 30,
-   "turns until stuck": [
-    0.2,
+    0.1,
     0.0,
     0.3
    ],
-   "stopped by the warning": 25.5,
-   "back works": 8,
-   "help": 23.4
+   "stopped by the warning": 59.8,
+   "back works": 30,
+   "help": 42.1
   },
-  "as guessed | narrow, low ribs | damp sand | 5 kg": {
-   "push": [
-    -0.02,
-    -0.25,
-    0.16
-   ],
-   "can't drive on the level": 61,
-   "turns until stuck": [
-    0.1,
-    0.0,
-    0.2
-   ],
-   "stopped by the warning": 53.3,
-   "back works": 4,
-   "help": 51.3
-  },
-  "as guessed | narrow, low ribs | loose bed | 2 kg": {
-   "push": [
-    -0.15,
-    -0.63,
-    0.14
-   ],
-   "can't drive on the level": 76,
-   "turns until stuck": [
-    0.0,
-    0.0,
-    0.2
-   ],
-   "stopped by the warning": 71.5,
-   "back works": 2,
-   "help": 70.2
-  },
-  "as guessed | narrow, low ribs | loose bed | 3 kg": {
-   "push": [
-    -0.29,
-    -0.87,
-    0.06
-   ],
-   "can't drive on the level": 87,
-   "turns until stuck": [
-    0.0,
-    0.0,
-    0.1
-   ],
-   "stopped by the warning": 83.9,
-   "back works": 1,
-   "help": 83.2
-  },
-  "as guessed | narrow, low ribs | loose bed | 5 kg": {
-   "push": [
-    -0.52,
-    -1.26,
-    -0.07
-   ],
-   "can't drive on the level": 95,
-   "turns until stuck": [
-    0.0,
-    0.0,
-    0.0
-   ],
-   "stopped by the warning": 93.5,
-   "back works": 0,
-   "help": 93.2
-  },
-  "as guessed | wide, smooth | dry sand | 2 kg": {
-   "push": [
-    0.13,
-    0.02,
-    0.22
-   ],
-   "can't drive on the level": 9,
-   "turns until stuck": [
-    0.2,
-    0.1,
-    0.8
-   ],
-   "stopped by the warning": 21.8,
-   "back works": 63,
-   "help": 8.1
-  },
-  "as guessed | wide, smooth | dry sand | 3 kg": {
-   "push": [
-    0.07,
-    -0.05,
-    0.17
-   ],
-   "can't drive on the level": 29,
-   "turns until stuck": [
-    0.2,
-    0.0,
-    0.4
-   ],
-   "stopped by the warning": 40.1,
-   "back works": 43,
-   "help": 22.8
-  },
-  "as guessed | wide, smooth | dry sand | 5 kg": {
+  "as guessed | narrow, smooth | dry sand | 3 kg": {
    "push": [
     -0.02,
     -0.17,
@@ -339,43 +35,43 @@
     0.0,
     0.2
    ],
-   "stopped by the warning": 69.0,
+   "stopped by the warning": 69.2,
    "back works": 24,
-   "help": 52.6
+   "help": 52.9
   },
-  "as guessed | wide, smooth | damp sand | 2 kg": {
+  "as guessed | narrow, smooth | dry sand | 5 kg": {
    "push": [
-    0.22,
-    0.13,
-    0.29
+    -0.06,
+    -0.23,
+    0.08
    ],
-   "can't drive on the level": 1,
+   "can't drive on the level": 77,
    "turns until stuck": [
-    0.5,
+    0.0,
+    0.0,
+    0.2
+   ],
+   "stopped by the warning": 78.6,
+   "back works": 18,
+   "help": 64.4
+  },
+  "as guessed | narrow, smooth | damp sand | 2 kg": {
+   "push": [
+    0.14,
+    0.02,
+    0.24
+   ],
+   "can't drive on the level": 9,
+   "turns until stuck": [
     0.2,
-    1.5
+    0.0,
+    0.8
    ],
-   "stopped by the warning": 5.6,
-   "back works": 87,
-   "help": 0.8
+   "stopped by the warning": 20.7,
+   "back works": 60,
+   "help": 8.3
   },
-  "as guessed | wide, smooth | damp sand | 3 kg": {
-   "push": [
-    0.18,
-    0.08,
-    0.26
-   ],
-   "can't drive on the level": 3,
-   "turns until stuck": [
-    0.3,
-    0.1,
-    1.2
-   ],
-   "stopped by the warning": 11.4,
-   "back works": 75,
-   "help": 2.8
-  },
-  "as guessed | wide, smooth | damp sand | 5 kg": {
+  "as guessed | narrow, smooth | damp sand | 3 kg": {
    "push": [
     0.12,
     -0.01,
@@ -387,43 +83,43 @@
     0.0,
     0.7
    ],
-   "stopped by the warning": 26.3,
+   "stopped by the warning": 26.4,
    "back works": 54,
    "help": 12.2
   },
-  "as guessed | wide, smooth | loose bed | 2 kg": {
+  "as guessed | narrow, smooth | damp sand | 5 kg": {
    "push": [
-    0.05,
-    -0.2,
-    0.21
+    0.09,
+    -0.04,
+    0.2
    ],
-   "can't drive on the level": 43,
+   "can't drive on the level": 24,
    "turns until stuck": [
+    0.2,
     0.0,
-    0.0,
-    0.3
+    0.5
    ],
-   "stopped by the warning": 49.5,
-   "back works": 26,
-   "help": 36.4
+   "stopped by the warning": 34.5,
+   "back works": 45,
+   "help": 18.8
   },
-  "as guessed | wide, smooth | loose bed | 3 kg": {
+  "as guessed | narrow, smooth | loose bed | 2 kg": {
    "push": [
-    -0.03,
-    -0.33,
-    0.17
+    -0.1,
+    -0.47,
+    0.12
    ],
-   "can't drive on the level": 60,
+   "can't drive on the level": 74,
    "turns until stuck": [
     0.0,
     0.0,
     0.2
    ],
-   "stopped by the warning": 65.0,
-   "back works": 19,
-   "help": 52.8
+   "stopped by the warning": 76.4,
+   "back works": 14,
+   "help": 66.0
   },
-  "as guessed | wide, smooth | loose bed | 5 kg": {
+  "as guessed | narrow, smooth | loose bed | 3 kg": {
    "push": [
     -0.14,
     -0.54,
@@ -435,74 +131,78 @@
     0.0,
     0.2
    ],
-   "stopped by the warning": 81.2,
+   "stopped by the warning": 81.3,
    "back works": 12,
    "help": 71.7
   },
-  "as guessed | wide, low ribs | dry sand | 2 kg": {
+  "as guessed | narrow, smooth | loose bed | 5 kg": {
    "push": [
-    0.22,
-    0.11,
-    0.32
+    -0.2,
+    -0.63,
+    0.07
    ],
-   "can't drive on the level": 1,
+   "can't drive on the level": 84,
    "turns until stuck": [
-    0.3,
-    0.2,
-    0.9
+    0.0,
+    0.0,
+    0.1
    ],
-   "stopped by the warning": 2.4,
-   "back works": 42,
-   "help": 1.4
+   "stopped by the warning": 85.6,
+   "back works": 9,
+   "help": 77.8
   },
-  "as guessed | wide, low ribs | dry sand | 3 kg": {
+  "as guessed | narrow, low ribs | dry sand | 2 kg": {
    "push": [
-    0.16,
+    0.17,
     0.04,
-    0.27
+    0.28
    ],
-   "can't drive on the level": 8,
+   "can't drive on the level": 7,
    "turns until stuck": [
     0.2,
     0.1,
     0.6
    ],
-   "stopped by the warning": 7.8,
-   "back works": 25,
-   "help": 5.9
+   "stopped by the warning": 7.5,
+   "back works": 24,
+   "help": 5.7
   },
-  "as guessed | wide, low ribs | dry sand | 5 kg": {
+  "as guessed | narrow, low ribs | dry sand | 3 kg": {
    "push": [
-    0.07,
-    -0.08,
-    0.21
+    0.13,
+    -0.0,
+    0.25
    ],
-   "can't drive on the level": 33,
+   "can't drive on the level": 14,
+   "turns until stuck": [
+    0.2,
+    0.0,
+    0.5
+   ],
+   "stopped by the warning": 12.7,
+   "back works": 18,
+   "help": 10.4
+  },
+  "as guessed | narrow, low ribs | dry sand | 5 kg": {
+   "push": [
+    0.09,
+    -0.06,
+    0.22
+   ],
+   "can't drive on the level": 26,
    "turns until stuck": [
     0.2,
     0.0,
     0.4
    ],
-   "stopped by the warning": 27.7,
-   "back works": 9,
-   "help": 25.2
+   "stopped by the warning": 21.5,
+   "back works": 11,
+   "help": 19.2
   },
-  "as guessed | wide, low ribs | damp sand | 2 kg": {
-   "push": [
-    0.31,
-    0.22,
-    0.4
-   ],
-   "can't drive on the level": 0,
-   "turns until stuck": null,
-   "stopped by the warning": 0.4,
-   "back works": null,
-   "help": 0.1
-  },
-  "as guessed | wide, low ribs | damp sand | 3 kg": {
+  "as guessed | narrow, low ribs | damp sand | 2 kg": {
    "push": [
     0.27,
-    0.16,
+    0.17,
     0.37
    ],
    "can't drive on the level": 0,
@@ -511,73 +211,361 @@
     0.2,
     1.2
    ],
-   "stopped by the warning": 1.0,
+   "stopped by the warning": 0.9,
    "back works": 53,
-   "help": 0.5
+   "help": 0.4
   },
-  "as guessed | wide, low ribs | damp sand | 5 kg": {
+  "as guessed | narrow, low ribs | damp sand | 3 kg": {
    "push": [
-    0.21,
-    0.08,
-    0.32
+    0.25,
+    0.14,
+    0.35
    ],
-   "can't drive on the level": 4,
+   "can't drive on the level": 1,
+   "turns until stuck": [
+    0.3,
+    0.2,
+    1.3
+   ],
+   "stopped by the warning": 1.7,
+   "back works": 42,
+   "help": 1.0
+  },
+  "as guessed | narrow, low ribs | damp sand | 5 kg": {
+   "push": [
+    0.23,
+    0.1,
+    0.33
+   ],
+   "can't drive on the level": 3,
    "turns until stuck": [
     0.2,
     0.1,
+    0.7
+   ],
+   "stopped by the warning": 3.3,
+   "back works": 30,
+   "help": 2.3
+  },
+  "as guessed | narrow, low ribs | loose bed | 2 kg": {
+   "push": [
+    0.07,
+    -0.23,
+    0.27
+   ],
+   "can't drive on the level": 40,
+   "turns until stuck": [
+    0.1,
+    0.0,
+    0.2
+   ],
+   "stopped by the warning": 36.8,
+   "back works": 4,
+   "help": 35.1
+  },
+  "as guessed | narrow, low ribs | loose bed | 3 kg": {
+   "push": [
+    0.03,
+    -0.31,
+    0.24
+   ],
+   "can't drive on the level": 48,
+   "turns until stuck": [
+    0.0,
+    0.0,
+    0.2
+   ],
+   "stopped by the warning": 44.4,
+   "back works": 4,
+   "help": 42.7
+  },
+  "as guessed | narrow, low ribs | loose bed | 5 kg": {
+   "push": [
+    -0.02,
+    -0.4,
+    0.21
+   ],
+   "can't drive on the level": 58,
+   "turns until stuck": [
+    0.0,
+    0.0,
+    0.2
+   ],
+   "stopped by the warning": 53.3,
+   "back works": 3,
+   "help": 51.6
+  },
+  "as guessed | wide, smooth | dry sand | 2 kg": {
+   "push": [
+    0.11,
+    0.0,
+    0.2
+   ],
+   "can't drive on the level": 14,
+   "turns until stuck": [
+    0.2,
+    0.0,
     0.6
    ],
-   "stopped by the warning": 4.3,
+   "stopped by the warning": 26.9,
+   "back works": 58,
+   "help": 11.4
+  },
+  "as guessed | wide, smooth | dry sand | 3 kg": {
+   "push": [
+    0.08,
+    -0.04,
+    0.18
+   ],
+   "can't drive on the level": 26,
+   "turns until stuck": [
+    0.2,
+    0.0,
+    0.5
+   ],
+   "stopped by the warning": 37.3,
+   "back works": 45,
+   "help": 20.5
+  },
+  "as guessed | wide, smooth | dry sand | 5 kg": {
+   "push": [
+    0.04,
+    -0.09,
+    0.15
+   ],
+   "can't drive on the level": 42,
+   "turns until stuck": [
+    0.1,
+    0.0,
+    0.4
+   ],
+   "stopped by the warning": 51.0,
+   "back works": 36,
+   "help": 32.7
+  },
+  "as guessed | wide, smooth | damp sand | 2 kg": {
+   "push": [
+    0.2,
+    0.11,
+    0.28
+   ],
+   "can't drive on the level": 1,
+   "turns until stuck": [
+    0.4,
+    0.2,
+    1.5
+   ],
+   "stopped by the warning": 7.0,
+   "back works": 83,
+   "help": 1.2
+  },
+  "as guessed | wide, smooth | damp sand | 3 kg": {
+   "push": [
+    0.18,
+    0.08,
+    0.27
+   ],
+   "can't drive on the level": 3,
+   "turns until stuck": [
+    0.3,
+    0.1,
+    1.2
+   ],
+   "stopped by the warning": 10.3,
+   "back works": 77,
+   "help": 2.4
+  },
+  "as guessed | wide, smooth | damp sand | 5 kg": {
+   "push": [
+    0.16,
+    0.05,
+    0.25
+   ],
+   "can't drive on the level": 6,
+   "turns until stuck": [
+    0.3,
+    0.1,
+    1.0
+   ],
+   "stopped by the warning": 16.1,
+   "back works": 67,
+   "help": 5.4
+  },
+  "as guessed | wide, smooth | loose bed | 2 kg": {
+   "push": [
+    0.03,
+    -0.24,
+    0.2
+   ],
+   "can't drive on the level": 49,
+   "turns until stuck": [
+    0.0,
+    0.0,
+    0.3
+   ],
+   "stopped by the warning": 54.4,
    "back works": 24,
-   "help": 3.2
+   "help": 41.2
+  },
+  "as guessed | wide, smooth | loose bed | 3 kg": {
+   "push": [
+    -0.01,
+    -0.31,
+    0.17
+   ],
+   "can't drive on the level": 58,
+   "turns until stuck": [
+    0.0,
+    0.0,
+    0.2
+   ],
+   "stopped by the warning": 63.2,
+   "back works": 20,
+   "help": 50.6
+  },
+  "as guessed | wide, smooth | loose bed | 5 kg": {
+   "push": [
+    -0.07,
+    -0.4,
+    0.14
+   ],
+   "can't drive on the level": 68,
+   "turns until stuck": [
+    0.0,
+    0.0,
+    0.2
+   ],
+   "stopped by the warning": 71.2,
+   "back works": 16,
+   "help": 59.8
+  },
+  "as guessed | wide, low ribs | dry sand | 2 kg": {
+   "push": [
+    0.27,
+    0.17,
+    0.35
+   ],
+   "can't drive on the level": 0,
+   "turns until stuck": null,
+   "stopped by the warning": 0.8,
+   "back works": null,
+   "help": 0.3
+  },
+  "as guessed | wide, low ribs | dry sand | 3 kg": {
+   "push": [
+    0.23,
+    0.13,
+    0.33
+   ],
+   "can't drive on the level": 1,
+   "turns until stuck": [
+    0.4,
+    0.2,
+    1.7
+   ],
+   "stopped by the warning": 1.9,
+   "back works": 49,
+   "help": 0.9
+  },
+  "as guessed | wide, low ribs | dry sand | 5 kg": {
+   "push": [
+    0.19,
+    0.08,
+    0.3
+   ],
+   "can't drive on the level": 3,
+   "turns until stuck": [
+    0.2,
+    0.1,
+    0.8
+   ],
+   "stopped by the warning": 4.4,
+   "back works": 29,
+   "help": 3.1
+  },
+  "as guessed | wide, low ribs | damp sand | 2 kg": {
+   "push": [
+    0.34,
+    0.26,
+    0.42
+   ],
+   "can't drive on the level": 0,
+   "turns until stuck": null,
+   "stopped by the warning": 0.1,
+   "back works": null,
+   "help": 0.0
+  },
+  "as guessed | wide, low ribs | damp sand | 3 kg": {
+   "push": [
+    0.32,
+    0.23,
+    0.4
+   ],
+   "can't drive on the level": 0,
+   "turns until stuck": null,
+   "stopped by the warning": 0.2,
+   "back works": null,
+   "help": 0.1
+  },
+  "as guessed | wide, low ribs | damp sand | 5 kg": {
+   "push": [
+    0.29,
+    0.19,
+    0.38
+   ],
+   "can't drive on the level": 0,
+   "turns until stuck": null,
+   "stopped by the warning": 0.6,
+   "back works": null,
+   "help": 0.2
   },
   "as guessed | wide, low ribs | loose bed | 2 kg": {
    "push": [
-    0.14,
-    -0.11,
-    0.31
+    0.2,
+    -0.01,
+    0.34
    ],
-   "can't drive on the level": 25,
+   "can't drive on the level": 13,
+   "turns until stuck": [
+    0.1,
+    0.0,
+    0.4
+   ],
+   "stopped by the warning": 11.8,
+   "back works": 11,
+   "help": 10.5
+  },
+  "as guessed | wide, low ribs | loose bed | 3 kg": {
+   "push": [
+    0.16,
+    -0.08,
+    0.32
+   ],
+   "can't drive on the level": 21,
    "turns until stuck": [
     0.1,
     0.0,
     0.3
    ],
-   "stopped by the warning": 22.4,
+   "stopped by the warning": 19.2,
    "back works": 8,
-   "help": 20.7
-  },
-  "as guessed | wide, low ribs | loose bed | 3 kg": {
-   "push": [
-    0.07,
-    -0.24,
-    0.26
-   ],
-   "can't drive on the level": 41,
-   "turns until stuck": [
-    0.1,
-    0.0,
-    0.2
-   ],
-   "stopped by the warning": 37.4,
-   "back works": 5,
-   "help": 35.6
+   "help": 17.7
   },
   "as guessed | wide, low ribs | loose bed | 5 kg": {
    "push": [
-    -0.05,
-    -0.44,
-    0.2
+    0.11,
+    -0.17,
+    0.29
    ],
-   "can't drive on the level": 62,
+   "can't drive on the level": 33,
    "turns until stuck": [
+    0.1,
     0.0,
-    0.0,
-    0.2
+    0.3
    ],
-   "stopped by the warning": 57.6,
-   "back works": 3,
-   "help": 56.0
+   "stopped by the warning": 29.4,
+   "back works": 5,
+   "help": 27.8
   },
   "as guessed | wide, high ribs | dry sand | 2 kg": {
    "push": [
@@ -593,41 +581,37 @@
   },
   "as guessed | wide, high ribs | dry sand | 3 kg": {
    "push": [
-    0.27,
-    0.14,
-    0.39
+    0.3,
+    0.17,
+    0.41
    ],
    "can't drive on the level": 1,
-   "turns until stuck": [
-    0.3,
-    0.2,
-    1.1
-   ],
-   "stopped by the warning": 1.0,
-   "back works": 27,
-   "help": 0.8
+   "turns until stuck": null,
+   "stopped by the warning": 0.5,
+   "back works": null,
+   "help": 0.3
   },
   "as guessed | wide, high ribs | dry sand | 5 kg": {
    "push": [
-    0.18,
-    0.02,
-    0.32
+    0.26,
+    0.12,
+    0.38
    ],
-   "can't drive on the level": 10,
+   "can't drive on the level": 2,
    "turns until stuck": [
     0.2,
-    0.0,
-    0.4
+    0.1,
+    0.7
    ],
-   "stopped by the warning": 6.8,
-   "back works": 10,
-   "help": 6.0
+   "stopped by the warning": 1.4,
+   "back works": 24,
+   "help": 1.1
   },
   "as guessed | wide, high ribs | damp sand | 2 kg": {
    "push": [
     0.42,
     0.32,
-    0.52
+    0.51
    ],
    "can't drive on the level": 0,
    "turns until stuck": null,
@@ -637,32 +621,32 @@
   },
   "as guessed | wide, high ribs | damp sand | 3 kg": {
    "push": [
-    0.38,
-    0.27,
-    0.49
+    0.4,
+    0.29,
+    0.5
    ],
    "can't drive on the level": 0,
    "turns until stuck": null,
-   "stopped by the warning": 0.1,
+   "stopped by the warning": 0.0,
    "back works": null,
    "help": 0.0
   },
   "as guessed | wide, high ribs | damp sand | 5 kg": {
    "push": [
-    0.32,
-    0.18,
-    0.44
+    0.37,
+    0.25,
+    0.48
    ],
-   "can't drive on the level": 1,
+   "can't drive on the level": 0,
    "turns until stuck": null,
-   "stopped by the warning": 0.5,
+   "stopped by the warning": 0.1,
    "back works": null,
-   "help": 0.3
+   "help": 0.1
   },
   "as guessed | wide, high ribs | loose bed | 2 kg": {
    "push": [
     0.25,
-    -0.0,
+    -0.01,
     0.42
    ],
    "can't drive on the level": 12,
@@ -671,87 +655,47 @@
     0.0,
     0.3
    ],
-   "stopped by the warning": 9.0,
+   "stopped by the warning": 9.1,
    "back works": 5,
-   "help": 8.5
+   "help": 8.6
   },
   "as guessed | wide, high ribs | loose bed | 3 kg": {
    "push": [
-    0.17,
-    -0.13,
-    0.38
+    0.21,
+    -0.08,
+    0.4
    ],
-   "can't drive on the level": 24,
+   "can't drive on the level": 19,
    "turns until stuck": [
     0.1,
     0.0,
     0.3
    ],
-   "stopped by the warning": 19.4,
-   "back works": 3,
-   "help": 18.9
+   "stopped by the warning": 14.5,
+   "back works": 4,
+   "help": 14.0
   },
   "as guessed | wide, high ribs | loose bed | 5 kg": {
    "push": [
-    0.06,
-    -0.34,
-    0.31
+    0.15,
+    -0.17,
+    0.37
    ],
-   "can't drive on the level": 44,
+   "can't drive on the level": 28,
    "turns until stuck": [
-    0.0,
+    0.1,
     0.0,
     0.2
    ],
-   "stopped by the warning": 37.6,
-   "back works": 2,
-   "help": 37.0
+   "stopped by the warning": 22.3,
+   "back works": 3,
+   "help": 21.7
   },
   "as guessed | big and wide, low ribs | dry sand | 2 kg": {
    "push": [
-    0.31,
-    0.23,
-    0.39
-   ],
-   "can't drive on the level": 0,
-   "turns until stuck": null,
-   "stopped by the warning": 0.2,
-   "back works": null,
-   "help": 0.0
-  },
-  "as guessed | big and wide, low ribs | dry sand | 3 kg": {
-   "push": [
-    0.28,
-    0.19,
-    0.36
-   ],
-   "can't drive on the level": 0,
-   "turns until stuck": null,
-   "stopped by the warning": 0.6,
-   "back works": null,
-   "help": 0.1
-  },
-  "as guessed | big and wide, low ribs | dry sand | 5 kg": {
-   "push": [
-    0.22,
-    0.11,
-    0.32
-   ],
-   "can't drive on the level": 2,
-   "turns until stuck": [
-    0.3,
-    0.1,
-    0.9
-   ],
-   "stopped by the warning": 2.5,
-   "back works": 51,
-   "help": 1.2
-  },
-  "as guessed | big and wide, low ribs | damp sand | 2 kg": {
-   "push": [
-    0.37,
-    0.3,
-    0.45
+    0.34,
+    0.26,
+    0.41
    ],
    "can't drive on the level": 0,
    "turns until stuck": null,
@@ -759,11 +703,47 @@
    "back works": null,
    "help": 0.0
   },
+  "as guessed | big and wide, low ribs | dry sand | 3 kg": {
+   "push": [
+    0.31,
+    0.22,
+    0.39
+   ],
+   "can't drive on the level": 0,
+   "turns until stuck": null,
+   "stopped by the warning": 0.3,
+   "back works": null,
+   "help": 0.0
+  },
+  "as guessed | big and wide, low ribs | dry sand | 5 kg": {
+   "push": [
+    0.27,
+    0.17,
+    0.35
+   ],
+   "can't drive on the level": 0,
+   "turns until stuck": null,
+   "stopped by the warning": 0.8,
+   "back works": null,
+   "help": 0.2
+  },
+  "as guessed | big and wide, low ribs | damp sand | 2 kg": {
+   "push": [
+    0.39,
+    0.32,
+    0.46
+   ],
+   "can't drive on the level": 0,
+   "turns until stuck": null,
+   "stopped by the warning": 0.0,
+   "back works": null,
+   "help": 0.0
+  },
   "as guessed | big and wide, low ribs | damp sand | 3 kg": {
    "push": [
-    0.35,
-    0.27,
-    0.43
+    0.36,
+    0.29,
+    0.44
    ],
    "can't drive on the level": 0,
    "turns until stuck": null,
@@ -773,69 +753,69 @@
   },
   "as guessed | big and wide, low ribs | damp sand | 5 kg": {
    "push": [
-    0.31,
-    0.22,
-    0.4
+    0.34,
+    0.26,
+    0.42
    ],
    "can't drive on the level": 0,
    "turns until stuck": null,
-   "stopped by the warning": 0.4,
+   "stopped by the warning": 0.1,
    "back works": null,
-   "help": 0.1
+   "help": 0.0
   },
   "as guessed | big and wide, low ribs | loose bed | 2 kg": {
    "push": [
-    0.26,
-    0.1,
-    0.38
+    0.29,
+    0.15,
+    0.4
    ],
-   "can't drive on the level": 4,
+   "can't drive on the level": 2,
    "turns until stuck": [
     0.2,
     0.0,
-    0.5
+    0.9
    ],
-   "stopped by the warning": 4.5,
-   "back works": 21,
-   "help": 3.6
+   "stopped by the warning": 2.3,
+   "back works": 28,
+   "help": 1.6
   },
   "as guessed | big and wide, low ribs | loose bed | 3 kg": {
    "push": [
-    0.22,
-    0.02,
-    0.35
+    0.25,
+    0.08,
+    0.37
    ],
-   "can't drive on the level": 10,
+   "can't drive on the level": 6,
    "turns until stuck": [
     0.1,
     0.0,
     0.4
    ],
-   "stopped by the warning": 9.6,
-   "back works": 15,
-   "help": 8.1
+   "stopped by the warning": 5.4,
+   "back works": 19,
+   "help": 4.4
   },
   "as guessed | big and wide, low ribs | loose bed | 5 kg": {
    "push": [
-    0.14,
-    -0.11,
-    0.31
+    0.2,
+    -0.01,
+    0.34
    ],
-   "can't drive on the level": 25,
+   "can't drive on the level": 13,
    "turns until stuck": [
     0.1,
     0.0,
-    0.3
+    0.4
    ],
-   "stopped by the warning": 22.5,
-   "back works": 10,
-   "help": 20.2
+   "stopped by the warning": 11.8,
+   "back works": 14,
+   "help": 10.1
   },
   "as guessed | big and wide, high ribs | dry sand | 2 kg": {
    "push": [
-    0.42,
-    0.33,
-    0.52
+    0.4,
+    0.3,
+    0.5
    ],
    "can't drive on the level": 0,
    "turns until stuck": null,
@@ -845,13 +825,13 @@
   },
   "as guessed | big and wide, high ribs | dry sand | 3 kg": {
    "push": [
-    0.39,
-    0.29,
-    0.48
+    0.37,
+    0.26,
+    0.47
    ],
    "can't drive on the level": 0,
    "turns until stuck": null,
-   "stopped by the warning": 0.0,
+   "stopped by the warning": 0.1,
    "back works": null,
    "help": 0.0
   },
@@ -869,9 +849,9 @@
   },
   "as guessed | big and wide, high ribs | damp sand | 2 kg": {
    "push": [
-    0.48,
-    0.4,
-    0.57
+    0.46,
+    0.38,
+    0.55
    ],
    "can't drive on the level": 0,
    "turns until stuck": null,
@@ -881,9 +861,9 @@
   },
   "as guessed | big and wide, high ribs | damp sand | 3 kg": {
    "push": [
-    0.45,
-    0.37,
-    0.55
+    0.44,
+    0.35,
+    0.54
    ],
    "can't drive on the level": 0,
    "turns until stuck": null,
@@ -894,8 +874,8 @@
   "as guessed | big and wide, high ribs | damp sand | 5 kg": {
    "push": [
     0.42,
-    0.32,
-    0.52
+    0.31,
+    0.51
    ],
    "can't drive on the level": 0,
    "turns until stuck": null,
@@ -905,35 +885,35 @@
   },
   "as guessed | big and wide, high ribs | loose bed | 2 kg": {
    "push": [
-    0.37,
-    0.2,
-    0.5
+    0.34,
+    0.15,
+    0.48
    ],
-   "can't drive on the level": 2,
-   "turns until stuck": [
-    0.2,
-    0.0,
-    0.7
-   ],
-   "stopped by the warning": 1.1,
-   "back works": 17,
-   "help": 0.9
-  },
-  "as guessed | big and wide, high ribs | loose bed | 3 kg": {
-   "push": [
-    0.32,
-    0.12,
-    0.47
-   ],
-   "can't drive on the level": 4,
+   "can't drive on the level": 3,
    "turns until stuck": [
     0.1,
     0.0,
     0.4
    ],
-   "stopped by the warning": 3.2,
-   "back works": 8,
-   "help": 2.9
+   "stopped by the warning": 2.2,
+   "back works": 10,
+   "help": 2.0
+  },
+  "as guessed | big and wide, high ribs | loose bed | 3 kg": {
+   "push": [
+    0.3,
+    0.08,
+    0.45
+   ],
+   "can't drive on the level": 6,
+   "turns until stuck": [
+    0.1,
+    0.0,
+    0.3
+   ],
+   "stopped by the warning": 4.8,
+   "back works": 7,
+   "help": 4.4
   },
   "as guessed | big and wide, high ribs | loose bed | 5 kg": {
    "push": [
@@ -947,331 +927,27 @@
     0.0,
     0.3
    ],
-   "stopped by the warning": 9.0,
-   "back works": 7,
-   "help": 8.5
+   "stopped by the warning": 9.1,
+   "back works": 6,
+   "help": 8.6
   },
   "steeper, 10 degrees | narrow, smooth | dry sand | 2 kg": {
    "push": [
-    -0.1,
-    -0.28,
-    0.05
+    0.01,
+    -0.13,
+    0.13
    ],
-   "can't drive on the level": 85,
-   "turns until stuck": [
-    0.0,
-    0.0,
-    0.2
-   ],
-   "stopped by the warning": 90.3,
-   "back works": 23,
-   "help": 69.6
-  },
-  "steeper, 10 degrees | narrow, smooth | dry sand | 3 kg": {
-   "push": [
-    -0.21,
-    -0.43,
-    -0.03
-   ],
-   "can't drive on the level": 96,
-   "turns until stuck": [
-    0.0,
-    0.0,
-    0.1
-   ],
-   "stopped by the warning": 97.3,
-   "back works": 13,
-   "help": 84.4
-  },
-  "steeper, 10 degrees | narrow, smooth | dry sand | 5 kg": {
-   "push": [
-    -0.38,
-    -0.66,
-    -0.16
-   ],
-   "can't drive on the level": 100,
-   "turns until stuck": [
-    0.0,
-    0.0,
-    0.0
-   ],
-   "stopped by the warning": 99.7,
-   "back works": 5,
-   "help": 94.2
-  },
-  "steeper, 10 degrees | narrow, smooth | damp sand | 2 kg": {
-   "push": [
-    0.07,
-    -0.08,
-    0.19
-   ],
-   "can't drive on the level": 33,
-   "turns until stuck": [
-    0.2,
-    0.0,
-    0.4
-   ],
-   "stopped by the warning": 56.7,
-   "back works": 50,
-   "help": 28.2
-  },
-  "steeper, 10 degrees | narrow, smooth | damp sand | 3 kg": {
-   "push": [
-    -0.0,
-    -0.18,
-    0.14
-   ],
-   "can't drive on the level": 57,
+   "can't drive on the level": 54,
    "turns until stuck": [
     0.1,
     0.0,
     0.3
    ],
-   "stopped by the warning": 73.1,
-   "back works": 36,
-   "help": 47.1
+   "stopped by the warning": 71.3,
+   "back works": 39,
+   "help": 43.2
   },
-  "steeper, 10 degrees | narrow, smooth | damp sand | 5 kg": {
-   "push": [
-    -0.11,
-    -0.34,
-    0.06
-   ],
-   "can't drive on the level": 84,
-   "turns until stuck": [
-    0.0,
-    0.0,
-    0.2
-   ],
-   "stopped by the warning": 89.5,
-   "back works": 22,
-   "help": 70.1
-  },
-  "steeper, 10 degrees | narrow, smooth | loose bed | 2 kg": {
-   "push": [
-    -0.25,
-    -0.72,
-    0.04
-   ],
-   "can't drive on the level": 88,
-   "turns until stuck": [
-    0.0,
-    0.0,
-    0.1
-   ],
-   "stopped by the warning": 92.1,
-   "back works": 14,
-   "help": 79.6
-  },
-  "steeper, 10 degrees | narrow, smooth | loose bed | 3 kg": {
-   "push": [
-    -0.39,
-    -0.97,
-    -0.04
-   ],
-   "can't drive on the level": 95,
-   "turns until stuck": [
-    0.0,
-    0.0,
-    0.0
-   ],
-   "stopped by the warning": 96.4,
-   "back works": 8,
-   "help": 88.5
-  },
-  "steeper, 10 degrees | narrow, smooth | loose bed | 5 kg": {
-   "push": [
-    -0.62,
-    -1.36,
-    -0.17
-   ],
-   "can't drive on the level": 98,
-   "turns until stuck": [
-    0.0,
-    0.0,
-    0.0
-   ],
-   "stopped by the warning": 98.9,
-   "back works": 4,
-   "help": 94.9
-  },
-  "steeper, 10 degrees | narrow, low ribs | dry sand | 2 kg": {
-   "push": [
-    -0.01,
-    -0.19,
-    0.15
-   ],
-   "can't drive on the level": 58,
-   "turns until stuck": [
-    0.1,
-    0.0,
-    0.2
-   ],
-   "stopped by the warning": 61.0,
-   "back works": 12,
-   "help": 53.9
-  },
-  "steeper, 10 degrees | narrow, low ribs | dry sand | 3 kg": {
-   "push": [
-    -0.12,
-    -0.34,
-    0.07
-   ],
-   "can't drive on the level": 83,
-   "turns until stuck": [
-    0.0,
-    0.0,
-    0.2
-   ],
-   "stopped by the warning": 81.5,
-   "back works": 6,
-   "help": 76.7
-  },
-  "steeper, 10 degrees | narrow, low ribs | dry sand | 5 kg": {
-   "push": [
-    -0.29,
-    -0.57,
-    -0.06
-   ],
-   "can't drive on the level": 97,
-   "turns until stuck": [
-    0.0,
-    0.0,
-    0.1
-   ],
-   "stopped by the warning": 95.7,
-   "back works": 2,
-   "help": 93.4
-  },
-  "steeper, 10 degrees | narrow, low ribs | damp sand | 2 kg": {
-   "push": [
-    0.16,
-    0.01,
-    0.29
-   ],
-   "can't drive on the level": 11,
-   "turns until stuck": [
-    0.2,
-    0.1,
-    0.6
-   ],
-   "stopped by the warning": 24.0,
-   "back works": 36,
-   "help": 15.3
-  },
-  "steeper, 10 degrees | narrow, low ribs | damp sand | 3 kg": {
-   "push": [
-    0.09,
-    -0.09,
-    0.24
-   ],
-   "can't drive on the level": 30,
-   "turns until stuck": [
-    0.2,
-    0.0,
-    0.4
-   ],
-   "stopped by the warning": 38.9,
-   "back works": 21,
-   "help": 30.6
-  },
-  "steeper, 10 degrees | narrow, low ribs | damp sand | 5 kg": {
-   "push": [
-    -0.02,
-    -0.25,
-    0.16
-   ],
-   "can't drive on the level": 61,
-   "turns until stuck": [
-    0.1,
-    0.0,
-    0.2
-   ],
-   "stopped by the warning": 63.2,
-   "back works": 10,
-   "help": 56.7
-  },
-  "steeper, 10 degrees | narrow, low ribs | loose bed | 2 kg": {
-   "push": [
-    -0.15,
-    -0.63,
-    0.14
-   ],
-   "can't drive on the level": 76,
-   "turns until stuck": [
-    0.0,
-    0.0,
-    0.2
-   ],
-   "stopped by the warning": 77.1,
-   "back works": 5,
-   "help": 73.0
-  },
-  "steeper, 10 degrees | narrow, low ribs | loose bed | 3 kg": {
-   "push": [
-    -0.29,
-    -0.87,
-    0.06
-   ],
-   "can't drive on the level": 87,
-   "turns until stuck": [
-    0.0,
-    0.0,
-    0.2
-   ],
-   "stopped by the warning": 87.4,
-   "back works": 3,
-   "help": 84.5
-  },
-  "steeper, 10 degrees | narrow, low ribs | loose bed | 5 kg": {
-   "push": [
-    -0.52,
-    -1.26,
-    -0.07
-   ],
-   "can't drive on the level": 95,
-   "turns until stuck": [
-    0.0,
-    0.0,
-    0.1
-   ],
-   "stopped by the warning": 94.9,
-   "back works": 2,
-   "help": 93.3
-  },
-  "steeper, 10 degrees | wide, smooth | dry sand | 2 kg": {
-   "push": [
-    0.13,
-    0.02,
-    0.22
-   ],
-   "can't drive on the level": 9,
-   "turns until stuck": [
-    0.2,
-    0.1,
-    0.6
-   ],
-   "stopped by the warning": 39.9,
-   "back works": 70,
-   "help": 11.9
-  },
-  "steeper, 10 degrees | wide, smooth | dry sand | 3 kg": {
-   "push": [
-    0.07,
-    -0.05,
-    0.17
-   ],
-   "can't drive on the level": 29,
-   "turns until stuck": [
-    0.2,
-    0.0,
-    0.4
-   ],
-   "stopped by the warning": 55.8,
-   "back works": 54,
-   "help": 25.8
-  },
-  "steeper, 10 degrees | wide, smooth | dry sand | 5 kg": {
+  "steeper, 10 degrees | narrow, smooth | dry sand | 3 kg": {
    "push": [
     -0.02,
     -0.17,
@@ -1283,43 +959,43 @@
     0.0,
     0.2
    ],
-   "stopped by the warning": 78.2,
+   "stopped by the warning": 78.4,
    "back works": 33,
-   "help": 52.2
+   "help": 52.3
   },
-  "steeper, 10 degrees | wide, smooth | damp sand | 2 kg": {
+  "steeper, 10 degrees | narrow, smooth | dry sand | 5 kg": {
    "push": [
-    0.22,
-    0.13,
-    0.29
+    -0.06,
+    -0.23,
+    0.08
    ],
-   "can't drive on the level": 1,
+   "can't drive on the level": 77,
    "turns until stuck": [
-    0.4,
+    0.0,
+    0.0,
+    0.2
+   ],
+   "stopped by the warning": 85.2,
+   "back works": 27,
+   "help": 61.9
+  },
+  "steeper, 10 degrees | narrow, smooth | damp sand | 2 kg": {
+   "push": [
+    0.14,
+    0.02,
+    0.24
+   ],
+   "can't drive on the level": 9,
+   "turns until stuck": [
     0.2,
-    1.3
-   ],
-   "stopped by the warning": 21.1,
-   "back works": 88,
-   "help": 2.5
-  },
-  "steeper, 10 degrees | wide, smooth | damp sand | 3 kg": {
-   "push": [
-    0.18,
-    0.08,
-    0.26
-   ],
-   "can't drive on the level": 3,
-   "turns until stuck": [
-    0.3,
     0.1,
-    0.9
+    0.7
    ],
-   "stopped by the warning": 29.3,
-   "back works": 79,
-   "help": 6.1
+   "stopped by the warning": 37.9,
+   "back works": 69,
+   "help": 11.6
   },
-  "steeper, 10 degrees | wide, smooth | damp sand | 5 kg": {
+  "steeper, 10 degrees | narrow, smooth | damp sand | 3 kg": {
    "push": [
     0.12,
     -0.01,
@@ -1331,43 +1007,43 @@
     0.0,
     0.6
    ],
-   "stopped by the warning": 43.2,
+   "stopped by the warning": 43.3,
    "back works": 64,
    "help": 15.7
   },
-  "steeper, 10 degrees | wide, smooth | loose bed | 2 kg": {
+  "steeper, 10 degrees | narrow, smooth | damp sand | 5 kg": {
    "push": [
-    0.05,
-    -0.2,
-    0.21
+    0.09,
+    -0.04,
+    0.2
    ],
-   "can't drive on the level": 43,
+   "can't drive on the level": 24,
    "turns until stuck": [
-    0.1,
+    0.2,
     0.0,
-    0.4
+    0.5
    ],
-   "stopped by the warning": 61.4,
-   "back works": 39,
-   "help": 37.4
+   "stopped by the warning": 50.4,
+   "back works": 56,
+   "help": 22.0
   },
-  "steeper, 10 degrees | wide, smooth | loose bed | 3 kg": {
+  "steeper, 10 degrees | narrow, smooth | loose bed | 2 kg": {
    "push": [
-    -0.03,
-    -0.33,
-    0.17
+    -0.1,
+    -0.47,
+    0.12
    ],
-   "can't drive on the level": 60,
+   "can't drive on the level": 74,
    "turns until stuck": [
     0.0,
     0.0,
     0.2
    ],
-   "stopped by the warning": 73.8,
-   "back works": 29,
-   "help": 52.1
+   "stopped by the warning": 82.4,
+   "back works": 22,
+   "help": 64.5
   },
-  "steeper, 10 degrees | wide, smooth | loose bed | 5 kg": {
+  "steeper, 10 degrees | narrow, smooth | loose bed | 3 kg": {
    "push": [
     -0.14,
     -0.54,
@@ -1379,15 +1055,335 @@
     0.0,
     0.2
    ],
-   "stopped by the warning": 86.1,
+   "stopped by the warning": 86.2,
    "back works": 19,
    "help": 69.6
   },
+  "steeper, 10 degrees | narrow, smooth | loose bed | 5 kg": {
+   "push": [
+    -0.2,
+    -0.63,
+    0.07
+   ],
+   "can't drive on the level": 84,
+   "turns until stuck": [
+    0.0,
+    0.0,
+    0.2
+   ],
+   "stopped by the warning": 89.7,
+   "back works": 16,
+   "help": 75.2
+  },
+  "steeper, 10 degrees | narrow, low ribs | dry sand | 2 kg": {
+   "push": [
+    0.17,
+    0.04,
+    0.28
+   ],
+   "can't drive on the level": 7,
+   "turns until stuck": [
+    0.2,
+    0.1,
+    0.6
+   ],
+   "stopped by the warning": 20.9,
+   "back works": 42,
+   "help": 12.1
+  },
+  "steeper, 10 degrees | narrow, low ribs | dry sand | 3 kg": {
+   "push": [
+    0.13,
+    -0.0,
+    0.25
+   ],
+   "can't drive on the level": 14,
+   "turns until stuck": [
+    0.2,
+    0.1,
+    0.5
+   ],
+   "stopped by the warning": 27.2,
+   "back works": 33,
+   "help": 18.2
+  },
+  "steeper, 10 degrees | narrow, low ribs | dry sand | 5 kg": {
+   "push": [
+    0.09,
+    -0.06,
+    0.22
+   ],
+   "can't drive on the level": 26,
+   "turns until stuck": [
+    0.2,
+    0.1,
+    0.4
+   ],
+   "stopped by the warning": 36.5,
+   "back works": 24,
+   "help": 27.7
+  },
+  "steeper, 10 degrees | narrow, low ribs | damp sand | 2 kg": {
+   "push": [
+    0.27,
+    0.17,
+    0.37
+   ],
+   "can't drive on the level": 0,
+   "turns until stuck": [
+    0.4,
+    0.2,
+    1.3
+   ],
+   "stopped by the warning": 8.6,
+   "back works": 68,
+   "help": 2.8
+  },
+  "steeper, 10 degrees | narrow, low ribs | damp sand | 3 kg": {
+   "push": [
+    0.25,
+    0.14,
+    0.35
+   ],
+   "can't drive on the level": 1,
+   "turns until stuck": [
+    0.3,
+    0.2,
+    1.1
+   ],
+   "stopped by the warning": 10.5,
+   "back works": 63,
+   "help": 3.9
+  },
+  "steeper, 10 degrees | narrow, low ribs | damp sand | 5 kg": {
+   "push": [
+    0.23,
+    0.1,
+    0.33
+   ],
+   "can't drive on the level": 3,
+   "turns until stuck": [
+    0.3,
+    0.1,
+    0.8
+   ],
+   "stopped by the warning": 13.5,
+   "back works": 55,
+   "help": 6.1
+  },
+  "steeper, 10 degrees | narrow, low ribs | loose bed | 2 kg": {
+   "push": [
+    0.07,
+    -0.23,
+    0.27
+   ],
+   "can't drive on the level": 40,
+   "turns until stuck": [
+    0.1,
+    0.0,
+    0.3
+   ],
+   "stopped by the warning": 46.8,
+   "back works": 15,
+   "help": 39.7
+  },
+  "steeper, 10 degrees | narrow, low ribs | loose bed | 3 kg": {
+   "push": [
+    0.03,
+    -0.31,
+    0.24
+   ],
+   "can't drive on the level": 48,
+   "turns until stuck": [
+    0.1,
+    0.0,
+    0.2
+   ],
+   "stopped by the warning": 53.9,
+   "back works": 12,
+   "help": 47.2
+  },
+  "steeper, 10 degrees | narrow, low ribs | loose bed | 5 kg": {
+   "push": [
+    -0.02,
+    -0.4,
+    0.21
+   ],
+   "can't drive on the level": 58,
+   "turns until stuck": [
+    0.0,
+    0.0,
+    0.2
+   ],
+   "stopped by the warning": 62.0,
+   "back works": 9,
+   "help": 56.2
+  },
+  "steeper, 10 degrees | wide, smooth | dry sand | 2 kg": {
+   "push": [
+    0.11,
+    0.0,
+    0.2
+   ],
+   "can't drive on the level": 14,
+   "turns until stuck": [
+    0.2,
+    0.1,
+    0.6
+   ],
+   "stopped by the warning": 44.7,
+   "back works": 65,
+   "help": 15.7
+  },
+  "steeper, 10 degrees | wide, smooth | dry sand | 3 kg": {
+   "push": [
+    0.08,
+    -0.04,
+    0.18
+   ],
+   "can't drive on the level": 26,
+   "turns until stuck": [
+    0.2,
+    0.0,
+    0.4
+   ],
+   "stopped by the warning": 53.4,
+   "back works": 56,
+   "help": 23.5
+  },
+  "steeper, 10 degrees | wide, smooth | dry sand | 5 kg": {
+   "push": [
+    0.04,
+    -0.09,
+    0.15
+   ],
+   "can't drive on the level": 42,
+   "turns until stuck": [
+    0.1,
+    0.0,
+    0.3
+   ],
+   "stopped by the warning": 64.4,
+   "back works": 46,
+   "help": 34.8
+  },
+  "steeper, 10 degrees | wide, smooth | damp sand | 2 kg": {
+   "push": [
+    0.2,
+    0.11,
+    0.28
+   ],
+   "can't drive on the level": 1,
+   "turns until stuck": [
+    0.4,
+    0.2,
+    1.2
+   ],
+   "stopped by the warning": 23.5,
+   "back works": 86,
+   "help": 3.4
+  },
+  "steeper, 10 degrees | wide, smooth | damp sand | 3 kg": {
+   "push": [
+    0.18,
+    0.08,
+    0.27
+   ],
+   "can't drive on the level": 3,
+   "turns until stuck": [
+    0.3,
+    0.1,
+    0.9
+   ],
+   "stopped by the warning": 27.8,
+   "back works": 80,
+   "help": 5.5
+  },
+  "steeper, 10 degrees | wide, smooth | damp sand | 5 kg": {
+   "push": [
+    0.16,
+    0.05,
+    0.25
+   ],
+   "can't drive on the level": 6,
+   "turns until stuck": [
+    0.2,
+    0.1,
+    0.8
+   ],
+   "stopped by the warning": 33.8,
+   "back works": 74,
+   "help": 8.9
+  },
+  "steeper, 10 degrees | wide, smooth | loose bed | 2 kg": {
+   "push": [
+    0.03,
+    -0.24,
+    0.2
+   ],
+   "can't drive on the level": 49,
+   "turns until stuck": [
+    0.1,
+    0.0,
+    0.3
+   ],
+   "stopped by the warning": 65.9,
+   "back works": 36,
+   "help": 42.1
+  },
+  "steeper, 10 degrees | wide, smooth | loose bed | 3 kg": {
+   "push": [
+    -0.01,
+    -0.31,
+    0.17
+   ],
+   "can't drive on the level": 58,
+   "turns until stuck": [
+    0.0,
+    0.0,
+    0.3
+   ],
+   "stopped by the warning": 72.4,
+   "back works": 31,
+   "help": 50.2
+  },
+  "steeper, 10 degrees | wide, smooth | loose bed | 5 kg": {
+   "push": [
+    -0.07,
+    -0.4,
+    0.14
+   ],
+   "can't drive on the level": 68,
+   "turns until stuck": [
+    0.0,
+    0.0,
+    0.2
+   ],
+   "stopped by the warning": 78.9,
+   "back works": 25,
+   "help": 59.4
+  },
   "steeper, 10 degrees | wide, low ribs | dry sand | 2 kg": {
    "push": [
-    0.22,
-    0.11,
-    0.32
+    0.27,
+    0.17,
+    0.35
+   ],
+   "can't drive on the level": 0,
+   "turns until stuck": [
+    0.4,
+    0.2,
+    1.2
+   ],
+   "stopped by the warning": 8.8,
+   "back works": 70,
+   "help": 2.7
+  },
+  "steeper, 10 degrees | wide, low ribs | dry sand | 3 kg": {
+   "push": [
+    0.23,
+    0.13,
+    0.33
    ],
    "can't drive on the level": 1,
    "turns until stuck": [
@@ -1395,137 +1391,121 @@
     0.2,
     1.0
    ],
-   "stopped by the warning": 13.2,
-   "back works": 59,
-   "help": 5.4
-  },
-  "steeper, 10 degrees | wide, low ribs | dry sand | 3 kg": {
-   "push": [
-    0.16,
-    0.04,
-    0.27
-   ],
-   "can't drive on the level": 8,
-   "turns until stuck": [
-    0.2,
-    0.1,
-    0.6
-   ],
-   "stopped by the warning": 21.3,
-   "back works": 41,
-   "help": 12.5
+   "stopped by the warning": 11.6,
+   "back works": 61,
+   "help": 4.5
   },
   "steeper, 10 degrees | wide, low ribs | dry sand | 5 kg": {
    "push": [
-    0.07,
-    -0.08,
-    0.21
-   ],
-   "can't drive on the level": 33,
-   "turns until stuck": [
-    0.2,
-    0.0,
-    0.4
-   ],
-   "stopped by the warning": 41.7,
-   "back works": 21,
-   "help": 33.1
-  },
-  "steeper, 10 degrees | wide, low ribs | damp sand | 2 kg": {
-   "push": [
-    0.31,
-    0.22,
-    0.4
-   ],
-   "can't drive on the level": 0,
-   "turns until stuck": [
-    0.4,
-    0.2,
-    1.5
-   ],
-   "stopped by the warning": 5.8,
-   "back works": 79,
-   "help": 1.2
-  },
-  "steeper, 10 degrees | wide, low ribs | damp sand | 3 kg": {
-   "push": [
-    0.27,
-    0.16,
-    0.37
-   ],
-   "can't drive on the level": 0,
-   "turns until stuck": [
-    0.4,
-    0.2,
-    1.4
-   ],
-   "stopped by the warning": 8.8,
-   "back works": 67,
-   "help": 2.9
-  },
-  "steeper, 10 degrees | wide, low ribs | damp sand | 5 kg": {
-   "push": [
-    0.21,
+    0.19,
     0.08,
-    0.32
+    0.3
    ],
-   "can't drive on the level": 4,
+   "can't drive on the level": 3,
    "turns until stuck": [
-    0.3,
+    0.2,
     0.1,
     0.8
    ],
-   "stopped by the warning": 15.3,
+   "stopped by the warning": 16.6,
    "back works": 50,
-   "help": 7.6
+   "help": 8.3
+  },
+  "steeper, 10 degrees | wide, low ribs | damp sand | 2 kg": {
+   "push": [
+    0.34,
+    0.26,
+    0.42
+   ],
+   "can't drive on the level": 0,
+   "turns until stuck": [
+    0.5,
+    0.3,
+    1.3
+   ],
+   "stopped by the warning": 4.1,
+   "back works": 87,
+   "help": 0.5
+  },
+  "steeper, 10 degrees | wide, low ribs | damp sand | 3 kg": {
+   "push": [
+    0.32,
+    0.23,
+    0.4
+   ],
+   "can't drive on the level": 0,
+   "turns until stuck": [
+    0.4,
+    0.2,
+    1.6
+   ],
+   "stopped by the warning": 5.3,
+   "back works": 82,
+   "help": 0.9
+  },
+  "steeper, 10 degrees | wide, low ribs | damp sand | 5 kg": {
+   "push": [
+    0.29,
+    0.19,
+    0.38
+   ],
+   "can't drive on the level": 0,
+   "turns until stuck": [
+    0.4,
+    0.2,
+    1.2
+   ],
+   "stopped by the warning": 6.8,
+   "back works": 73,
+   "help": 1.8
   },
   "steeper, 10 degrees | wide, low ribs | loose bed | 2 kg": {
    "push": [
-    0.14,
-    -0.11,
-    0.31
+    0.2,
+    -0.01,
+    0.34
    ],
-   "can't drive on the level": 25,
+   "can't drive on the level": 13,
+   "turns until stuck": [
+    0.2,
+    0.0,
+    0.6
+   ],
+   "stopped by the warning": 22.7,
+   "back works": 32,
+   "help": 15.4
+  },
+  "steeper, 10 degrees | wide, low ribs | loose bed | 3 kg": {
+   "push": [
+    0.16,
+    -0.08,
+    0.32
+   ],
+   "can't drive on the level": 21,
    "turns until stuck": [
     0.2,
     0.0,
     0.4
    ],
-   "stopped by the warning": 33.5,
-   "back works": 22,
-   "help": 26.0
-  },
-  "steeper, 10 degrees | wide, low ribs | loose bed | 3 kg": {
-   "push": [
-    0.07,
-    -0.24,
-    0.26
-   ],
-   "can't drive on the level": 41,
-   "turns until stuck": [
-    0.1,
-    0.0,
-    0.3
-   ],
-   "stopped by the warning": 47.2,
-   "back works": 15,
-   "help": 40.3
+   "stopped by the warning": 30.5,
+   "back works": 25,
+   "help": 23.0
   },
   "steeper, 10 degrees | wide, low ribs | loose bed | 5 kg": {
    "push": [
-    -0.05,
-    -0.44,
-    0.2
+    0.11,
+    -0.17,
+    0.29
    ],
-   "can't drive on the level": 62,
+   "can't drive on the level": 33,
    "turns until stuck": [
+    0.1,
     0.0,
-    0.0,
-    0.2
+    0.4
    ],
-   "stopped by the warning": 65.5,
-   "back works": 8,
-   "help": 60.1
+   "stopped by the warning": 40.3,
+   "back works": 18,
+   "help": 33.0
   },
   "steeper, 10 degrees | wide, high ribs | dry sand | 2 kg": {
    "push": [
@@ -1537,7 +1517,7 @@
    "turns until stuck": [
     0.4,
     0.2,
-    1.6
+    1.5
    ],
    "stopped by the warning": 4.0,
    "back works": 72,
@@ -1545,88 +1525,88 @@
   },
   "steeper, 10 degrees | wide, high ribs | dry sand | 3 kg": {
    "push": [
-    0.27,
-    0.14,
-    0.39
-   ],
-   "can't drive on the level": 1,
-   "turns until stuck": [
     0.3,
-    0.2,
-    1.0
-   ],
-   "stopped by the warning": 6.7,
-   "back works": 51,
-   "help": 3.2
-  },
-  "steeper, 10 degrees | wide, high ribs | dry sand | 5 kg": {
-   "push": [
-    0.18,
-    0.02,
-    0.32
-   ],
-   "can't drive on the level": 10,
-   "turns until stuck": [
-    0.2,
-    0.1,
-    0.6
-   ],
-   "stopped by the warning": 17.0,
-   "back works": 31,
-   "help": 11.8
-  },
-  "steeper, 10 degrees | wide, high ribs | damp sand | 2 kg": {
-   "push": [
-    0.42,
-    0.32,
-    0.52
-   ],
-   "can't drive on the level": 0,
-   "turns until stuck": [
-    0.6,
-    0.3,
-    1.8
-   ],
-   "stopped by the warning": 1.4,
-   "back works": 87,
-   "help": 0.2
-  },
-  "steeper, 10 degrees | wide, high ribs | damp sand | 3 kg": {
-   "push": [
-    0.38,
-    0.27,
-    0.49
-   ],
-   "can't drive on the level": 0,
-   "turns until stuck": [
-    0.5,
-    0.2,
-    1.7
-   ],
-   "stopped by the warning": 2.4,
-   "back works": 81,
-   "help": 0.4
-  },
-  "steeper, 10 degrees | wide, high ribs | damp sand | 5 kg": {
-   "push": [
-    0.32,
-    0.18,
-    0.44
+    0.17,
+    0.41
    ],
    "can't drive on the level": 1,
    "turns until stuck": [
     0.4,
     0.2,
-    1.0
+    1.1
    ],
-   "stopped by the warning": 4.8,
-   "back works": 60,
-   "help": 1.9
+   "stopped by the warning": 5.3,
+   "back works": 58,
+   "help": 2.2
+  },
+  "steeper, 10 degrees | wide, high ribs | dry sand | 5 kg": {
+   "push": [
+    0.26,
+    0.12,
+    0.38
+   ],
+   "can't drive on the level": 2,
+   "turns until stuck": [
+    0.3,
+    0.2,
+    1.2
+   ],
+   "stopped by the warning": 8.2,
+   "back works": 47,
+   "help": 4.3
+  },
+  "steeper, 10 degrees | wide, high ribs | damp sand | 2 kg": {
+   "push": [
+    0.42,
+    0.32,
+    0.51
+   ],
+   "can't drive on the level": 0,
+   "turns until stuck": [
+    0.6,
+    0.3,
+    1.9
+   ],
+   "stopped by the warning": 1.5,
+   "back works": 87,
+   "help": 0.2
+  },
+  "steeper, 10 degrees | wide, high ribs | damp sand | 3 kg": {
+   "push": [
+    0.4,
+    0.29,
+    0.5
+   ],
+   "can't drive on the level": 0,
+   "turns until stuck": [
+    0.6,
+    0.2,
+    2.0
+   ],
+   "stopped by the warning": 1.9,
+   "back works": 85,
+   "help": 0.3
+  },
+  "steeper, 10 degrees | wide, high ribs | damp sand | 5 kg": {
+   "push": [
+    0.37,
+    0.25,
+    0.48
+   ],
+   "can't drive on the level": 0,
+   "turns until stuck": [
+    0.5,
+    0.2,
+    1.5
+   ],
+   "stopped by the warning": 2.7,
+   "back works": 79,
+   "help": 0.6
   },
   "steeper, 10 degrees | wide, high ribs | loose bed | 2 kg": {
    "push": [
     0.25,
-    -0.0,
+    -0.01,
     0.42
    ],
    "can't drive on the level": 12,
@@ -1635,111 +1615,127 @@
     0.0,
     0.6
    ],
-   "stopped by the warning": 16.1,
+   "stopped by the warning": 16.3,
    "back works": 23,
-   "help": 12.4
+   "help": 12.6
   },
   "steeper, 10 degrees | wide, high ribs | loose bed | 3 kg": {
    "push": [
-    0.17,
-    -0.13,
-    0.38
+    0.21,
+    -0.08,
+    0.4
    ],
-   "can't drive on the level": 24,
+   "can't drive on the level": 19,
+   "turns until stuck": [
+    0.2,
+    0.0,
+    0.4
+   ],
+   "stopped by the warning": 22.3,
+   "back works": 19,
+   "help": 18.2
+  },
+  "steeper, 10 degrees | wide, high ribs | loose bed | 5 kg": {
+   "push": [
+    0.15,
+    -0.17,
+    0.37
+   ],
+   "can't drive on the level": 28,
    "turns until stuck": [
     0.1,
     0.0,
     0.4
    ],
-   "stopped by the warning": 27.1,
-   "back works": 15,
-   "help": 23.0
-  },
-  "steeper, 10 degrees | wide, high ribs | loose bed | 5 kg": {
-   "push": [
-    0.06,
-    -0.34,
-    0.31
-   ],
-   "can't drive on the level": 44,
-   "turns until stuck": [
-    0.1,
-    0.0,
-    0.3
-   ],
-   "stopped by the warning": 45.6,
-   "back works": 9,
-   "help": 41.5
+   "stopped by the warning": 30.4,
+   "back works": 14,
+   "help": 26.1
   },
   "steeper, 10 degrees | big and wide, low ribs | dry sand | 2 kg": {
    "push": [
+    0.34,
+    0.26,
+    0.41
+   ],
+   "can't drive on the level": 0,
+   "turns until stuck": [
+    0.5,
+    0.2,
+    1.5
+   ],
+   "stopped by the warning": 4.0,
+   "back works": 93,
+   "help": 0.3
+  },
+  "steeper, 10 degrees | big and wide, low ribs | dry sand | 3 kg": {
+   "push": [
     0.31,
-    0.23,
+    0.22,
     0.39
    ],
    "can't drive on the level": 0,
    "turns until stuck": [
     0.4,
     0.2,
-    1.4
+    1.6
    ],
-   "stopped by the warning": 5.2,
-   "back works": 90,
-   "help": 0.5
+   "stopped by the warning": 5.8,
+   "back works": 88,
+   "help": 0.7
   },
-  "steeper, 10 degrees | big and wide, low ribs | dry sand | 3 kg": {
+  "steeper, 10 degrees | big and wide, low ribs | dry sand | 5 kg": {
    "push": [
-    0.28,
-    0.19,
-    0.36
+    0.27,
+    0.17,
+    0.35
    ],
    "can't drive on the level": 0,
    "turns until stuck": [
     0.4,
     0.2,
-    1.5
+    1.2
    ],
-   "stopped by the warning": 7.8,
-   "back works": 82,
-   "help": 1.4
-  },
-  "steeper, 10 degrees | big and wide, low ribs | dry sand | 5 kg": {
-   "push": [
-    0.22,
-    0.11,
-    0.32
-   ],
-   "can't drive on the level": 2,
-   "turns until stuck": [
-    0.3,
-    0.1,
-    1.0
-   ],
-   "stopped by the warning": 13.2,
-   "back works": 67,
-   "help": 4.4
+   "stopped by the warning": 8.8,
+   "back works": 79,
+   "help": 1.8
   },
   "steeper, 10 degrees | big and wide, low ribs | damp sand | 2 kg": {
    "push": [
-    0.37,
-    0.3,
-    0.45
+    0.39,
+    0.32,
+    0.46
    ],
    "can't drive on the level": 0,
    "turns until stuck": [
     0.6,
     0.3,
-    1.7
+    2.0
    ],
-   "stopped by the warning": 3.0,
-   "back works": 97,
+   "stopped by the warning": 2.6,
+   "back works": 96,
    "help": 0.1
   },
   "steeper, 10 degrees | big and wide, low ribs | damp sand | 3 kg": {
    "push": [
-    0.35,
-    0.27,
-    0.43
+    0.36,
+    0.29,
+    0.44
+   ],
+   "can't drive on the level": 0,
+   "turns until stuck": [
+    0.6,
+    0.2,
+    2.0
+   ],
+   "stopped by the warning": 3.3,
+   "back works": 94,
+   "help": 0.2
+  },
+  "steeper, 10 degrees | big and wide, low ribs | damp sand | 5 kg": {
+   "push": [
+    0.34,
+    0.26,
+    0.42
    ],
    "can't drive on the level": 0,
    "turns until stuck": [
@@ -1747,105 +1743,89 @@
     0.2,
     1.3
    ],
-   "stopped by the warning": 3.8,
-   "back works": 92,
-   "help": 0.3
-  },
-  "steeper, 10 degrees | big and wide, low ribs | damp sand | 5 kg": {
-   "push": [
-    0.31,
-    0.22,
-    0.4
-   ],
-   "can't drive on the level": 0,
-   "turns until stuck": [
-    0.4,
-    0.2,
-    1.5
-   ],
-   "stopped by the warning": 5.8,
-   "back works": 87,
-   "help": 0.8
+   "stopped by the warning": 4.1,
+   "back works": 91,
+   "help": 0.4
   },
   "steeper, 10 degrees | big and wide, low ribs | loose bed | 2 kg": {
    "push": [
-    0.26,
-    0.1,
-    0.38
+    0.29,
+    0.15,
+    0.4
    ],
-   "can't drive on the level": 4,
+   "can't drive on the level": 2,
    "turns until stuck": [
-    0.2,
+    0.3,
     0.1,
     1.0
    ],
-   "stopped by the warning": 12.9,
-   "back works": 55,
-   "help": 5.9
+   "stopped by the warning": 8.8,
+   "back works": 66,
+   "help": 2.9
   },
   "steeper, 10 degrees | big and wide, low ribs | loose bed | 3 kg": {
    "push": [
-    0.22,
-    0.02,
-    0.35
+    0.25,
+    0.08,
+    0.37
    ],
-   "can't drive on the level": 10,
+   "can't drive on the level": 6,
+   "turns until stuck": [
+    0.2,
+    0.1,
+    0.9
+   ],
+   "stopped by the warning": 14.5,
+   "back works": 52,
+   "help": 7.0
+  },
+  "steeper, 10 degrees | big and wide, low ribs | loose bed | 5 kg": {
+   "push": [
+    0.2,
+    -0.01,
+    0.34
+   ],
+   "can't drive on the level": 13,
    "turns until stuck": [
     0.2,
     0.0,
     0.6
    ],
-   "stopped by the warning": 20.1,
-   "back works": 43,
-   "help": 11.5
-  },
-  "steeper, 10 degrees | big and wide, low ribs | loose bed | 5 kg": {
-   "push": [
-    0.14,
-    -0.11,
-    0.31
-   ],
-   "can't drive on the level": 25,
-   "turns until stuck": [
-    0.1,
-    0.0,
-    0.4
-   ],
-   "stopped by the warning": 33.6,
-   "back works": 28,
-   "help": 24.3
+   "stopped by the warning": 22.7,
+   "back works": 38,
+   "help": 14.0
   },
   "steeper, 10 degrees | big and wide, high ribs | dry sand | 2 kg": {
    "push": [
-    0.42,
-    0.33,
-    0.52
+    0.4,
+    0.3,
+    0.5
    ],
    "can't drive on the level": 0,
    "turns until stuck": [
     0.7,
-    0.3,
-    2.3
+    0.2,
+    1.8
    ],
-   "stopped by the warning": 1.3,
+   "stopped by the warning": 1.7,
    "back works": 93,
    "help": 0.1
   },
   "steeper, 10 degrees | big and wide, high ribs | dry sand | 3 kg": {
    "push": [
-    0.39,
-    0.29,
-    0.48
+    0.37,
+    0.26,
+    0.47
    ],
    "can't drive on the level": 0,
    "turns until stuck": [
-    0.6,
+    0.5,
     0.2,
     1.8
    ],
-   "stopped by the warning": 2.0,
-   "back works": 93,
-   "help": 0.1
+   "stopped by the warning": 2.5,
+   "back works": 91,
+   "help": 0.2
   },
   "steeper, 10 degrees | big and wide, high ribs | dry sand | 5 kg": {
    "push": [
@@ -1865,43 +1845,43 @@
   },
   "steeper, 10 degrees | big and wide, high ribs | damp sand | 2 kg": {
    "push": [
-    0.48,
-    0.4,
-    0.57
-   ],
-   "can't drive on the level": 0,
-   "turns until stuck": null,
-   "stopped by the warning": 0.6,
-   "back works": null,
-   "help": 0.0
-  },
-  "steeper, 10 degrees | big and wide, high ribs | damp sand | 3 kg": {
-   "push": [
-    0.45,
-    0.37,
+    0.46,
+    0.38,
     0.55
    ],
    "can't drive on the level": 0,
-   "turns until stuck": [
-    0.8,
-    0.2,
-    2.8
+   "turns until stuck": null,
+   "stopped by the warning": 0.8,
+   "back works": null,
+   "help": 0.1
+  },
+  "steeper, 10 degrees | big and wide, high ribs | damp sand | 3 kg": {
+   "push": [
+    0.44,
+    0.35,
+    0.54
    ],
-   "stopped by the warning": 0.9,
+   "can't drive on the level": 0,
+   "turns until stuck": [
+    0.7,
+    0.2,
+    2.1
+   ],
+   "stopped by the warning": 1.0,
    "back works": 93,
    "help": 0.1
   },
   "steeper, 10 degrees | big and wide, high ribs | damp sand | 5 kg": {
    "push": [
     0.42,
-    0.32,
-    0.52
+    0.31,
+    0.51
    ],
    "can't drive on the level": 0,
    "turns until stuck": [
     0.6,
     0.2,
-    1.9
+    1.8
    ],
    "stopped by the warning": 1.5,
    "back works": 93,
@@ -1909,35 +1889,35 @@
   },
   "steeper, 10 degrees | big and wide, high ribs | loose bed | 2 kg": {
    "push": [
-    0.37,
-    0.2,
-    0.5
+    0.34,
+    0.15,
+    0.48
    ],
-   "can't drive on the level": 2,
+   "can't drive on the level": 3,
    "turns until stuck": [
-    0.3,
+    0.2,
     0.1,
-    1.1
+    1.0
    ],
-   "stopped by the warning": 4.2,
-   "back works": 57,
-   "help": 1.8
+   "stopped by the warning": 6.3,
+   "back works": 48,
+   "help": 3.3
   },
   "steeper, 10 degrees | big and wide, high ribs | loose bed | 3 kg": {
    "push": [
-    0.32,
-    0.12,
-    0.47
+    0.3,
+    0.08,
+    0.45
    ],
-   "can't drive on the level": 4,
+   "can't drive on the level": 6,
    "turns until stuck": [
     0.2,
     0.0,
-    0.8
+    0.7
    ],
-   "stopped by the warning": 7.7,
-   "back works": 44,
-   "help": 4.4
+   "stopped by the warning": 10.0,
+   "back works": 37,
+   "help": 6.2
   },
   "steeper, 10 degrees | big and wide, high ribs | loose bed | 5 kg": {
    "push": [
@@ -1951,331 +1931,27 @@
     0.0,
     0.6
    ],
-   "stopped by the warning": 16.2,
-   "back works": 29,
-   "help": 11.5
+   "stopped by the warning": 16.3,
+   "back works": 28,
+   "help": 11.7
   },
   "0.2 m/s | narrow, smooth | dry sand | 2 kg": {
    "push": [
-    -0.1,
-    -0.28,
-    0.05
-   ],
-   "can't drive on the level": 85,
-   "turns until stuck": [
-    0.0,
-    0.0,
-    0.2
-   ],
-   "stopped by the warning": 85.1,
-   "back works": 10,
-   "help": 76.8
-  },
-  "0.2 m/s | narrow, smooth | dry sand | 3 kg": {
-   "push": [
-    -0.21,
-    -0.43,
-    -0.03
-   ],
-   "can't drive on the level": 96,
-   "turns until stuck": [
-    0.0,
-    0.0,
-    0.1
-   ],
-   "stopped by the warning": 96.0,
-   "back works": 4,
-   "help": 91.7
-  },
-  "0.2 m/s | narrow, smooth | dry sand | 5 kg": {
-   "push": [
-    -0.38,
-    -0.66,
-    -0.16
-   ],
-   "can't drive on the level": 100,
-   "turns until stuck": [
-    0.0,
-    0.0,
-    0.0
-   ],
-   "stopped by the warning": 99.6,
-   "back works": 1,
-   "help": 98.1
-  },
-  "0.2 m/s | narrow, smooth | damp sand | 2 kg": {
-   "push": [
-    0.07,
-    -0.08,
-    0.19
-   ],
-   "can't drive on the level": 33,
-   "turns until stuck": [
-    0.1,
-    0.0,
-    0.4
-   ],
-   "stopped by the warning": 42.2,
-   "back works": 29,
-   "help": 30.0
-  },
-  "0.2 m/s | narrow, smooth | damp sand | 3 kg": {
-   "push": [
-    -0.0,
-    -0.18,
-    0.14
-   ],
-   "can't drive on the level": 57,
-   "turns until stuck": [
-    0.0,
-    0.0,
-    0.2
-   ],
-   "stopped by the warning": 62.8,
-   "back works": 18,
-   "help": 51.5
-  },
-  "0.2 m/s | narrow, smooth | damp sand | 5 kg": {
-   "push": [
-    -0.11,
-    -0.34,
-    0.06
-   ],
-   "can't drive on the level": 84,
-   "turns until stuck": [
-    0.0,
-    0.0,
-    0.2
-   ],
-   "stopped by the warning": 84.4,
-   "back works": 9,
-   "help": 76.6
-  },
-  "0.2 m/s | narrow, smooth | loose bed | 2 kg": {
-   "push": [
-    -0.25,
-    -0.72,
-    0.04
-   ],
-   "can't drive on the level": 88,
-   "turns until stuck": [
-    0.0,
-    0.0,
-    0.1
-   ],
-   "stopped by the warning": 88.9,
-   "back works": 5,
-   "help": 84.4
-  },
-  "0.2 m/s | narrow, smooth | loose bed | 3 kg": {
-   "push": [
-    -0.39,
-    -0.97,
-    -0.04
-   ],
-   "can't drive on the level": 95,
-   "turns until stuck": [
-    0.0,
-    0.0,
-    0.0
-   ],
-   "stopped by the warning": 95.0,
-   "back works": 3,
-   "help": 92.3
-  },
-  "0.2 m/s | narrow, smooth | loose bed | 5 kg": {
-   "push": [
-    -0.62,
-    -1.36,
-    -0.17
-   ],
-   "can't drive on the level": 98,
-   "turns until stuck": [
-    0.0,
-    0.0,
-    0.0
-   ],
-   "stopped by the warning": 98.4,
-   "back works": 1,
-   "help": 97.1
-  },
-  "0.2 m/s | narrow, low ribs | dry sand | 2 kg": {
-   "push": [
-    -0.01,
-    -0.19,
-    0.15
-   ],
-   "can't drive on the level": 58,
-   "turns until stuck": [
-    0.1,
-    0.0,
-    0.2
-   ],
-   "stopped by the warning": 49.6,
-   "back works": 2,
-   "help": 48.7
-  },
-  "0.2 m/s | narrow, low ribs | dry sand | 3 kg": {
-   "push": [
-    -0.12,
-    -0.34,
-    0.07
-   ],
-   "can't drive on the level": 83,
-   "turns until stuck": [
-    0.0,
-    0.0,
-    0.2
-   ],
-   "stopped by the warning": 75.5,
-   "back works": 0,
-   "help": 75.1
-  },
-  "0.2 m/s | narrow, low ribs | dry sand | 5 kg": {
-   "push": [
-    -0.29,
-    -0.57,
-    -0.06
-   ],
-   "can't drive on the level": 97,
-   "turns until stuck": [
-    0.0,
-    0.0,
-    0.1
-   ],
-   "stopped by the warning": 94.2,
-   "back works": 0,
-   "help": 94.0
-  },
-  "0.2 m/s | narrow, low ribs | damp sand | 2 kg": {
-   "push": [
-    0.16,
     0.01,
-    0.29
+    -0.13,
+    0.13
    ],
-   "can't drive on the level": 11,
+   "can't drive on the level": 54,
    "turns until stuck": [
-    0.2,
-    0.0,
-    0.5
-   ],
-   "stopped by the warning": 10.6,
-   "back works": 9,
-   "help": 9.6
-  },
-  "0.2 m/s | narrow, low ribs | damp sand | 3 kg": {
-   "push": [
-    0.09,
-    -0.09,
-    0.24
-   ],
-   "can't drive on the level": 30,
-   "turns until stuck": [
-    0.2,
+    0.1,
     0.0,
     0.3
    ],
-   "stopped by the warning": 25.5,
-   "back works": 4,
-   "help": 24.6
+   "stopped by the warning": 59.8,
+   "back works": 21,
+   "help": 47.2
   },
-  "0.2 m/s | narrow, low ribs | damp sand | 5 kg": {
-   "push": [
-    -0.02,
-    -0.25,
-    0.16
-   ],
-   "can't drive on the level": 61,
-   "turns until stuck": [
-    0.1,
-    0.0,
-    0.2
-   ],
-   "stopped by the warning": 53.3,
-   "back works": 2,
-   "help": 52.4
-  },
-  "0.2 m/s | narrow, low ribs | loose bed | 2 kg": {
-   "push": [
-    -0.15,
-    -0.63,
-    0.14
-   ],
-   "can't drive on the level": 76,
-   "turns until stuck": [
-    0.0,
-    0.0,
-    0.2
-   ],
-   "stopped by the warning": 71.5,
-   "back works": 1,
-   "help": 71.0
-  },
-  "0.2 m/s | narrow, low ribs | loose bed | 3 kg": {
-   "push": [
-    -0.29,
-    -0.87,
-    0.06
-   ],
-   "can't drive on the level": 87,
-   "turns until stuck": [
-    0.0,
-    0.0,
-    0.1
-   ],
-   "stopped by the warning": 83.9,
-   "back works": 0,
-   "help": 83.6
-  },
-  "0.2 m/s | narrow, low ribs | loose bed | 5 kg": {
-   "push": [
-    -0.52,
-    -1.26,
-    -0.07
-   ],
-   "can't drive on the level": 95,
-   "turns until stuck": [
-    0.0,
-    0.0,
-    0.0
-   ],
-   "stopped by the warning": 93.5,
-   "back works": 0,
-   "help": 93.4
-  },
-  "0.2 m/s | wide, smooth | dry sand | 2 kg": {
-   "push": [
-    0.13,
-    0.02,
-    0.22
-   ],
-   "can't drive on the level": 9,
-   "turns until stuck": [
-    0.2,
-    0.1,
-    0.8
-   ],
-   "stopped by the warning": 21.8,
-   "back works": 51,
-   "help": 10.8
-  },
-  "0.2 m/s | wide, smooth | dry sand | 3 kg": {
-   "push": [
-    0.07,
-    -0.05,
-    0.17
-   ],
-   "can't drive on the level": 29,
-   "turns until stuck": [
-    0.2,
-    0.0,
-    0.4
-   ],
-   "stopped by the warning": 40.1,
-   "back works": 33,
-   "help": 26.7
-  },
-  "0.2 m/s | wide, smooth | dry sand | 5 kg": {
+  "0.2 m/s | narrow, smooth | dry sand | 3 kg": {
    "push": [
     -0.02,
     -0.17,
@@ -2287,43 +1963,43 @@
     0.0,
     0.2
    ],
-   "stopped by the warning": 69.0,
+   "stopped by the warning": 69.2,
    "back works": 16,
-   "help": 57.8
+   "help": 58.0
   },
-  "0.2 m/s | wide, smooth | damp sand | 2 kg": {
+  "0.2 m/s | narrow, smooth | dry sand | 5 kg": {
    "push": [
-    0.22,
-    0.13,
-    0.29
+    -0.06,
+    -0.23,
+    0.08
    ],
-   "can't drive on the level": 1,
+   "can't drive on the level": 77,
    "turns until stuck": [
-    0.5,
+    0.0,
+    0.0,
+    0.2
+   ],
+   "stopped by the warning": 78.6,
+   "back works": 13,
+   "help": 68.8
+  },
+  "0.2 m/s | narrow, smooth | damp sand | 2 kg": {
+   "push": [
+    0.14,
+    0.02,
+    0.24
+   ],
+   "can't drive on the level": 9,
+   "turns until stuck": [
     0.2,
-    1.5
+    0.0,
+    0.8
    ],
-   "stopped by the warning": 5.6,
-   "back works": 76,
-   "help": 1.3
+   "stopped by the warning": 20.7,
+   "back works": 48,
+   "help": 10.7
   },
-  "0.2 m/s | wide, smooth | damp sand | 3 kg": {
-   "push": [
-    0.18,
-    0.08,
-    0.26
-   ],
-   "can't drive on the level": 3,
-   "turns until stuck": [
-    0.3,
-    0.1,
-    1.2
-   ],
-   "stopped by the warning": 11.4,
-   "back works": 63,
-   "help": 4.2
-  },
-  "0.2 m/s | wide, smooth | damp sand | 5 kg": {
+  "0.2 m/s | narrow, smooth | damp sand | 3 kg": {
    "push": [
     0.12,
     -0.01,
@@ -2335,43 +2011,43 @@
     0.0,
     0.7
    ],
-   "stopped by the warning": 26.3,
+   "stopped by the warning": 26.4,
    "back works": 42,
-   "help": 15.1
+   "help": 15.2
   },
-  "0.2 m/s | wide, smooth | loose bed | 2 kg": {
+  "0.2 m/s | narrow, smooth | damp sand | 5 kg": {
    "push": [
-    0.05,
-    -0.2,
-    0.21
+    0.09,
+    -0.04,
+    0.2
    ],
-   "can't drive on the level": 43,
+   "can't drive on the level": 24,
    "turns until stuck": [
+    0.2,
     0.0,
-    0.0,
-    0.3
+    0.5
    ],
-   "stopped by the warning": 49.5,
-   "back works": 19,
-   "help": 39.9
+   "stopped by the warning": 34.5,
+   "back works": 35,
+   "help": 22.3
   },
-  "0.2 m/s | wide, smooth | loose bed | 3 kg": {
+  "0.2 m/s | narrow, smooth | loose bed | 2 kg": {
    "push": [
-    -0.03,
-    -0.33,
-    0.17
+    -0.1,
+    -0.47,
+    0.12
    ],
-   "can't drive on the level": 60,
+   "can't drive on the level": 74,
    "turns until stuck": [
     0.0,
     0.0,
     0.2
    ],
-   "stopped by the warning": 65.0,
-   "back works": 14,
-   "help": 56.0
+   "stopped by the warning": 76.4,
+   "back works": 10,
+   "help": 68.9
   },
-  "0.2 m/s | wide, smooth | loose bed | 5 kg": {
+  "0.2 m/s | narrow, smooth | loose bed | 3 kg": {
    "push": [
     -0.14,
     -0.54,
@@ -2383,74 +2059,78 @@
     0.0,
     0.2
    ],
-   "stopped by the warning": 81.2,
+   "stopped by the warning": 81.3,
    "back works": 8,
-   "help": 74.8
+   "help": 74.9
   },
-  "0.2 m/s | wide, low ribs | dry sand | 2 kg": {
+  "0.2 m/s | narrow, smooth | loose bed | 5 kg": {
    "push": [
-    0.22,
-    0.11,
-    0.32
+    -0.2,
+    -0.63,
+    0.07
    ],
-   "can't drive on the level": 1,
+   "can't drive on the level": 84,
    "turns until stuck": [
-    0.3,
-    0.2,
-    0.9
+    0.0,
+    0.0,
+    0.1
    ],
-   "stopped by the warning": 2.4,
-   "back works": 29,
-   "help": 1.7
+   "stopped by the warning": 85.6,
+   "back works": 6,
+   "help": 80.2
   },
-  "0.2 m/s | wide, low ribs | dry sand | 3 kg": {
+  "0.2 m/s | narrow, low ribs | dry sand | 2 kg": {
    "push": [
-    0.16,
+    0.17,
     0.04,
-    0.27
+    0.28
    ],
-   "can't drive on the level": 8,
+   "can't drive on the level": 7,
    "turns until stuck": [
     0.2,
     0.1,
     0.6
    ],
-   "stopped by the warning": 7.8,
+   "stopped by the warning": 7.5,
    "back works": 14,
-   "help": 6.7
+   "help": 6.5
   },
-  "0.2 m/s | wide, low ribs | dry sand | 5 kg": {
+  "0.2 m/s | narrow, low ribs | dry sand | 3 kg": {
    "push": [
-    0.07,
-    -0.08,
-    0.21
+    0.13,
+    -0.0,
+    0.25
    ],
-   "can't drive on the level": 33,
+   "can't drive on the level": 14,
+   "turns until stuck": [
+    0.2,
+    0.0,
+    0.5
+   ],
+   "stopped by the warning": 12.7,
+   "back works": 10,
+   "help": 11.4
+  },
+  "0.2 m/s | narrow, low ribs | dry sand | 5 kg": {
+   "push": [
+    0.09,
+    -0.06,
+    0.22
+   ],
+   "can't drive on the level": 26,
    "turns until stuck": [
     0.2,
     0.0,
     0.4
    ],
-   "stopped by the warning": 27.7,
-   "back works": 4,
-   "help": 26.5
+   "stopped by the warning": 21.5,
+   "back works": 5,
+   "help": 20.4
   },
-  "0.2 m/s | wide, low ribs | damp sand | 2 kg": {
-   "push": [
-    0.31,
-    0.22,
-    0.4
-   ],
-   "can't drive on the level": 0,
-   "turns until stuck": null,
-   "stopped by the warning": 0.4,
-   "back works": null,
-   "help": 0.2
-  },
-  "0.2 m/s | wide, low ribs | damp sand | 3 kg": {
+  "0.2 m/s | narrow, low ribs | damp sand | 2 kg": {
    "push": [
     0.27,
-    0.16,
+    0.17,
     0.37
    ],
    "can't drive on the level": 0,
@@ -2459,73 +2139,361 @@
     0.2,
     1.2
    ],
-   "stopped by the warning": 1.0,
-   "back works": 34,
-   "help": 0.7
+   "stopped by the warning": 0.9,
+   "back works": 36,
+   "help": 0.6
   },
-  "0.2 m/s | wide, low ribs | damp sand | 5 kg": {
+  "0.2 m/s | narrow, low ribs | damp sand | 3 kg": {
    "push": [
-    0.21,
-    0.08,
-    0.32
+    0.25,
+    0.14,
+    0.35
    ],
-   "can't drive on the level": 4,
+   "can't drive on the level": 1,
+   "turns until stuck": [
+    0.3,
+    0.2,
+    1.3
+   ],
+   "stopped by the warning": 1.7,
+   "back works": 28,
+   "help": 1.2
+  },
+  "0.2 m/s | narrow, low ribs | damp sand | 5 kg": {
+   "push": [
+    0.23,
+    0.1,
+    0.33
+   ],
+   "can't drive on the level": 3,
    "turns until stuck": [
     0.2,
     0.1,
+    0.7
+   ],
+   "stopped by the warning": 3.3,
+   "back works": 18,
+   "help": 2.7
+  },
+  "0.2 m/s | narrow, low ribs | loose bed | 2 kg": {
+   "push": [
+    0.07,
+    -0.23,
+    0.27
+   ],
+   "can't drive on the level": 40,
+   "turns until stuck": [
+    0.1,
+    0.0,
+    0.2
+   ],
+   "stopped by the warning": 36.8,
+   "back works": 2,
+   "help": 36.0
+  },
+  "0.2 m/s | narrow, low ribs | loose bed | 3 kg": {
+   "push": [
+    0.03,
+    -0.31,
+    0.24
+   ],
+   "can't drive on the level": 48,
+   "turns until stuck": [
+    0.0,
+    0.0,
+    0.2
+   ],
+   "stopped by the warning": 44.4,
+   "back works": 2,
+   "help": 43.6
+  },
+  "0.2 m/s | narrow, low ribs | loose bed | 5 kg": {
+   "push": [
+    -0.02,
+    -0.4,
+    0.21
+   ],
+   "can't drive on the level": 58,
+   "turns until stuck": [
+    0.0,
+    0.0,
+    0.2
+   ],
+   "stopped by the warning": 53.3,
+   "back works": 1,
+   "help": 52.6
+  },
+  "0.2 m/s | wide, smooth | dry sand | 2 kg": {
+   "push": [
+    0.11,
+    0.0,
+    0.2
+   ],
+   "can't drive on the level": 14,
+   "turns until stuck": [
+    0.2,
+    0.0,
     0.6
    ],
-   "stopped by the warning": 4.3,
-   "back works": 16,
+   "stopped by the warning": 26.9,
+   "back works": 45,
+   "help": 14.8
+  },
+  "0.2 m/s | wide, smooth | dry sand | 3 kg": {
+   "push": [
+    0.08,
+    -0.04,
+    0.18
+   ],
+   "can't drive on the level": 26,
+   "turns until stuck": [
+    0.2,
+    0.0,
+    0.5
+   ],
+   "stopped by the warning": 37.3,
+   "back works": 35,
+   "help": 24.2
+  },
+  "0.2 m/s | wide, smooth | dry sand | 5 kg": {
+   "push": [
+    0.04,
+    -0.09,
+    0.15
+   ],
+   "can't drive on the level": 42,
+   "turns until stuck": [
+    0.1,
+    0.0,
+    0.4
+   ],
+   "stopped by the warning": 51.0,
+   "back works": 26,
+   "help": 37.9
+  },
+  "0.2 m/s | wide, smooth | damp sand | 2 kg": {
+   "push": [
+    0.2,
+    0.11,
+    0.28
+   ],
+   "can't drive on the level": 1,
+   "turns until stuck": [
+    0.4,
+    0.2,
+    1.5
+   ],
+   "stopped by the warning": 7.0,
+   "back works": 74,
+   "help": 1.8
+  },
+  "0.2 m/s | wide, smooth | damp sand | 3 kg": {
+   "push": [
+    0.18,
+    0.08,
+    0.27
+   ],
+   "can't drive on the level": 3,
+   "turns until stuck": [
+    0.3,
+    0.1,
+    1.2
+   ],
+   "stopped by the warning": 10.3,
+   "back works": 65,
    "help": 3.6
+  },
+  "0.2 m/s | wide, smooth | damp sand | 5 kg": {
+   "push": [
+    0.16,
+    0.05,
+    0.25
+   ],
+   "can't drive on the level": 6,
+   "turns until stuck": [
+    0.3,
+    0.1,
+    1.0
+   ],
+   "stopped by the warning": 16.1,
+   "back works": 54,
+   "help": 7.4
+  },
+  "0.2 m/s | wide, smooth | loose bed | 2 kg": {
+   "push": [
+    0.03,
+    -0.24,
+    0.2
+   ],
+   "can't drive on the level": 49,
+   "turns until stuck": [
+    0.0,
+    0.0,
+    0.3
+   ],
+   "stopped by the warning": 54.4,
+   "back works": 18,
+   "help": 44.6
+  },
+  "0.2 m/s | wide, smooth | loose bed | 3 kg": {
+   "push": [
+    -0.01,
+    -0.31,
+    0.17
+   ],
+   "can't drive on the level": 58,
+   "turns until stuck": [
+    0.0,
+    0.0,
+    0.2
+   ],
+   "stopped by the warning": 63.2,
+   "back works": 15,
+   "help": 54.0
+  },
+  "0.2 m/s | wide, smooth | loose bed | 5 kg": {
+   "push": [
+    -0.07,
+    -0.4,
+    0.14
+   ],
+   "can't drive on the level": 68,
+   "turns until stuck": [
+    0.0,
+    0.0,
+    0.2
+   ],
+   "stopped by the warning": 71.2,
+   "back works": 11,
+   "help": 63.2
+  },
+  "0.2 m/s | wide, low ribs | dry sand | 2 kg": {
+   "push": [
+    0.27,
+    0.17,
+    0.35
+   ],
+   "can't drive on the level": 0,
+   "turns until stuck": null,
+   "stopped by the warning": 0.8,
+   "back works": null,
+   "help": 0.4
+  },
+  "0.2 m/s | wide, low ribs | dry sand | 3 kg": {
+   "push": [
+    0.23,
+    0.13,
+    0.33
+   ],
+   "can't drive on the level": 1,
+   "turns until stuck": [
+    0.4,
+    0.2,
+    1.7
+   ],
+   "stopped by the warning": 1.9,
+   "back works": 33,
+   "help": 1.2
+  },
+  "0.2 m/s | wide, low ribs | dry sand | 5 kg": {
+   "push": [
+    0.19,
+    0.08,
+    0.3
+   ],
+   "can't drive on the level": 3,
+   "turns until stuck": [
+    0.2,
+    0.1,
+    0.8
+   ],
+   "stopped by the warning": 4.4,
+   "back works": 19,
+   "help": 3.5
+  },
+  "0.2 m/s | wide, low ribs | damp sand | 2 kg": {
+   "push": [
+    0.34,
+    0.26,
+    0.42
+   ],
+   "can't drive on the level": 0,
+   "turns until stuck": null,
+   "stopped by the warning": 0.1,
+   "back works": null,
+   "help": 0.1
+  },
+  "0.2 m/s | wide, low ribs | damp sand | 3 kg": {
+   "push": [
+    0.32,
+    0.23,
+    0.4
+   ],
+   "can't drive on the level": 0,
+   "turns until stuck": null,
+   "stopped by the warning": 0.2,
+   "back works": null,
+   "help": 0.1
+  },
+  "0.2 m/s | wide, low ribs | damp sand | 5 kg": {
+   "push": [
+    0.29,
+    0.19,
+    0.38
+   ],
+   "can't drive on the level": 0,
+   "turns until stuck": null,
+   "stopped by the warning": 0.6,
+   "back works": null,
+   "help": 0.3
   },
   "0.2 m/s | wide, low ribs | loose bed | 2 kg": {
    "push": [
-    0.14,
-    -0.11,
-    0.31
+    0.2,
+    -0.01,
+    0.34
    ],
-   "can't drive on the level": 25,
+   "can't drive on the level": 13,
+   "turns until stuck": [
+    0.1,
+    0.0,
+    0.4
+   ],
+   "stopped by the warning": 11.8,
+   "back works": 6,
+   "help": 11.1
+  },
+  "0.2 m/s | wide, low ribs | loose bed | 3 kg": {
+   "push": [
+    0.16,
+    -0.08,
+    0.32
+   ],
+   "can't drive on the level": 21,
    "turns until stuck": [
     0.1,
     0.0,
     0.3
    ],
-   "stopped by the warning": 22.4,
+   "stopped by the warning": 19.2,
    "back works": 4,
-   "help": 21.5
-  },
-  "0.2 m/s | wide, low ribs | loose bed | 3 kg": {
-   "push": [
-    0.07,
-    -0.24,
-    0.26
-   ],
-   "can't drive on the level": 41,
-   "turns until stuck": [
-    0.1,
-    0.0,
-    0.2
-   ],
-   "stopped by the warning": 37.4,
-   "back works": 2,
-   "help": 36.6
+   "help": 18.4
   },
   "0.2 m/s | wide, low ribs | loose bed | 5 kg": {
    "push": [
-    -0.05,
-    -0.44,
-    0.2
+    0.11,
+    -0.17,
+    0.29
    ],
-   "can't drive on the level": 62,
+   "can't drive on the level": 33,
    "turns until stuck": [
+    0.1,
     0.0,
-    0.0,
-    0.2
+    0.3
    ],
-   "stopped by the warning": 57.6,
-   "back works": 1,
-   "help": 56.9
+   "stopped by the warning": 29.4,
+   "back works": 3,
+   "help": 28.6
   },
   "0.2 m/s | wide, high ribs | dry sand | 2 kg": {
    "push": [
@@ -2541,41 +2509,37 @@
   },
   "0.2 m/s | wide, high ribs | dry sand | 3 kg": {
    "push": [
-    0.27,
-    0.14,
-    0.39
+    0.3,
+    0.17,
+    0.41
    ],
    "can't drive on the level": 1,
-   "turns until stuck": [
-    0.3,
-    0.2,
-    1.1
-   ],
-   "stopped by the warning": 1.0,
-   "back works": 15,
-   "help": 0.9
+   "turns until stuck": null,
+   "stopped by the warning": 0.5,
+   "back works": null,
+   "help": 0.4
   },
   "0.2 m/s | wide, high ribs | dry sand | 5 kg": {
    "push": [
-    0.18,
-    0.02,
-    0.32
+    0.26,
+    0.12,
+    0.38
    ],
-   "can't drive on the level": 10,
+   "can't drive on the level": 2,
    "turns until stuck": [
     0.2,
-    0.0,
-    0.4
+    0.1,
+    0.7
    ],
-   "stopped by the warning": 6.8,
-   "back works": 3,
-   "help": 6.5
+   "stopped by the warning": 1.4,
+   "back works": 13,
+   "help": 1.2
   },
   "0.2 m/s | wide, high ribs | damp sand | 2 kg": {
    "push": [
     0.42,
     0.32,
-    0.52
+    0.51
    ],
    "can't drive on the level": 0,
    "turns until stuck": null,
@@ -2585,9 +2549,21 @@
   },
   "0.2 m/s | wide, high ribs | damp sand | 3 kg": {
    "push": [
-    0.38,
-    0.27,
-    0.49
+    0.4,
+    0.29,
+    0.5
+   ],
+   "can't drive on the level": 0,
+   "turns until stuck": null,
+   "stopped by the warning": 0.0,
+   "back works": null,
+   "help": 0.0
+  },
+  "0.2 m/s | wide, high ribs | damp sand | 5 kg": {
+   "push": [
+    0.37,
+    0.25,
+    0.48
    ],
    "can't drive on the level": 0,
    "turns until stuck": null,
@@ -2595,22 +2571,10 @@
    "back works": null,
    "help": 0.1
   },
-  "0.2 m/s | wide, high ribs | damp sand | 5 kg": {
-   "push": [
-    0.32,
-    0.18,
-    0.44
-   ],
-   "can't drive on the level": 1,
-   "turns until stuck": null,
-   "stopped by the warning": 0.5,
-   "back works": null,
-   "help": 0.4
-  },
   "0.2 m/s | wide, high ribs | loose bed | 2 kg": {
    "push": [
     0.25,
-    -0.0,
+    -0.01,
     0.42
    ],
    "can't drive on the level": 12,
@@ -2619,87 +2583,47 @@
     0.0,
     0.3
    ],
-   "stopped by the warning": 9.0,
+   "stopped by the warning": 9.1,
    "back works": 2,
-   "help": 8.8
+   "help": 8.9
   },
   "0.2 m/s | wide, high ribs | loose bed | 3 kg": {
    "push": [
-    0.17,
-    -0.13,
-    0.38
+    0.21,
+    -0.08,
+    0.4
    ],
-   "can't drive on the level": 24,
+   "can't drive on the level": 19,
    "turns until stuck": [
     0.1,
     0.0,
     0.3
    ],
-   "stopped by the warning": 19.4,
+   "stopped by the warning": 14.5,
    "back works": 1,
-   "help": 19.3
+   "help": 14.3
   },
   "0.2 m/s | wide, high ribs | loose bed | 5 kg": {
    "push": [
-    0.06,
-    -0.34,
-    0.31
+    0.15,
+    -0.17,
+    0.37
    ],
-   "can't drive on the level": 44,
+   "can't drive on the level": 28,
    "turns until stuck": [
-    0.0,
+    0.1,
     0.0,
     0.2
    ],
-   "stopped by the warning": 37.6,
+   "stopped by the warning": 22.3,
    "back works": 1,
-   "help": 37.4
+   "help": 22.1
   },
   "0.2 m/s | big and wide, low ribs | dry sand | 2 kg": {
    "push": [
-    0.31,
-    0.23,
-    0.39
-   ],
-   "can't drive on the level": 0,
-   "turns until stuck": null,
-   "stopped by the warning": 0.2,
-   "back works": null,
-   "help": 0.1
-  },
-  "0.2 m/s | big and wide, low ribs | dry sand | 3 kg": {
-   "push": [
-    0.28,
-    0.19,
-    0.36
-   ],
-   "can't drive on the level": 0,
-   "turns until stuck": null,
-   "stopped by the warning": 0.6,
-   "back works": null,
-   "help": 0.2
-  },
-  "0.2 m/s | big and wide, low ribs | dry sand | 5 kg": {
-   "push": [
-    0.22,
-    0.11,
-    0.32
-   ],
-   "can't drive on the level": 2,
-   "turns until stuck": [
-    0.3,
-    0.1,
-    0.9
-   ],
-   "stopped by the warning": 2.5,
-   "back works": 39,
-   "help": 1.5
-  },
-  "0.2 m/s | big and wide, low ribs | damp sand | 2 kg": {
-   "push": [
-    0.37,
-    0.3,
-    0.45
+    0.34,
+    0.26,
+    0.41
    ],
    "can't drive on the level": 0,
    "turns until stuck": null,
@@ -2707,11 +2631,47 @@
    "back works": null,
    "help": 0.0
   },
+  "0.2 m/s | big and wide, low ribs | dry sand | 3 kg": {
+   "push": [
+    0.31,
+    0.22,
+    0.39
+   ],
+   "can't drive on the level": 0,
+   "turns until stuck": null,
+   "stopped by the warning": 0.3,
+   "back works": null,
+   "help": 0.1
+  },
+  "0.2 m/s | big and wide, low ribs | dry sand | 5 kg": {
+   "push": [
+    0.27,
+    0.17,
+    0.35
+   ],
+   "can't drive on the level": 0,
+   "turns until stuck": null,
+   "stopped by the warning": 0.8,
+   "back works": null,
+   "help": 0.4
+  },
+  "0.2 m/s | big and wide, low ribs | damp sand | 2 kg": {
+   "push": [
+    0.39,
+    0.32,
+    0.46
+   ],
+   "can't drive on the level": 0,
+   "turns until stuck": null,
+   "stopped by the warning": 0.0,
+   "back works": null,
+   "help": 0.0
+  },
   "0.2 m/s | big and wide, low ribs | damp sand | 3 kg": {
    "push": [
-    0.35,
-    0.27,
-    0.43
+    0.36,
+    0.29,
+    0.44
    ],
    "can't drive on the level": 0,
    "turns until stuck": null,
@@ -2721,69 +2681,69 @@
   },
   "0.2 m/s | big and wide, low ribs | damp sand | 5 kg": {
    "push": [
-    0.31,
-    0.22,
-    0.4
+    0.34,
+    0.26,
+    0.42
    ],
    "can't drive on the level": 0,
    "turns until stuck": null,
-   "stopped by the warning": 0.4,
+   "stopped by the warning": 0.1,
    "back works": null,
-   "help": 0.1
+   "help": 0.0
   },
   "0.2 m/s | big and wide, low ribs | loose bed | 2 kg": {
    "push": [
-    0.26,
-    0.1,
-    0.38
+    0.29,
+    0.15,
+    0.4
    ],
-   "can't drive on the level": 4,
+   "can't drive on the level": 2,
    "turns until stuck": [
     0.2,
     0.0,
-    0.5
+    0.9
    ],
-   "stopped by the warning": 4.5,
-   "back works": 13,
-   "help": 3.9
+   "stopped by the warning": 2.3,
+   "back works": 18,
+   "help": 1.8
   },
   "0.2 m/s | big and wide, low ribs | loose bed | 3 kg": {
    "push": [
-    0.22,
-    0.02,
-    0.35
+    0.25,
+    0.08,
+    0.37
    ],
-   "can't drive on the level": 10,
+   "can't drive on the level": 6,
    "turns until stuck": [
     0.1,
     0.0,
     0.4
    ],
-   "stopped by the warning": 9.6,
-   "back works": 11,
-   "help": 8.5
+   "stopped by the warning": 5.4,
+   "back works": 13,
+   "help": 4.7
   },
   "0.2 m/s | big and wide, low ribs | loose bed | 5 kg": {
    "push": [
-    0.14,
-    -0.11,
-    0.31
+    0.2,
+    -0.01,
+    0.34
    ],
-   "can't drive on the level": 25,
+   "can't drive on the level": 13,
    "turns until stuck": [
     0.1,
     0.0,
-    0.3
+    0.4
    ],
-   "stopped by the warning": 22.5,
-   "back works": 6,
-   "help": 21.1
+   "stopped by the warning": 11.8,
+   "back works": 10,
+   "help": 10.6
   },
   "0.2 m/s | big and wide, high ribs | dry sand | 2 kg": {
    "push": [
-    0.42,
-    0.33,
-    0.52
+    0.4,
+    0.3,
+    0.5
    ],
    "can't drive on the level": 0,
    "turns until stuck": null,
@@ -2793,13 +2753,13 @@
   },
   "0.2 m/s | big and wide, high ribs | dry sand | 3 kg": {
    "push": [
-    0.39,
-    0.29,
-    0.48
+    0.37,
+    0.26,
+    0.47
    ],
    "can't drive on the level": 0,
    "turns until stuck": null,
-   "stopped by the warning": 0.0,
+   "stopped by the warning": 0.1,
    "back works": null,
    "help": 0.0
   },
@@ -2817,9 +2777,9 @@
   },
   "0.2 m/s | big and wide, high ribs | damp sand | 2 kg": {
    "push": [
-    0.48,
-    0.4,
-    0.57
+    0.46,
+    0.38,
+    0.55
    ],
    "can't drive on the level": 0,
    "turns until stuck": null,
@@ -2829,9 +2789,9 @@
   },
   "0.2 m/s | big and wide, high ribs | damp sand | 3 kg": {
    "push": [
-    0.45,
-    0.37,
-    0.55
+    0.44,
+    0.35,
+    0.54
    ],
    "can't drive on the level": 0,
    "turns until stuck": null,
@@ -2842,8 +2802,8 @@
   "0.2 m/s | big and wide, high ribs | damp sand | 5 kg": {
    "push": [
     0.42,
-    0.32,
-    0.52
+    0.31,
+    0.51
    ],
    "can't drive on the level": 0,
    "turns until stuck": null,
@@ -2853,35 +2813,35 @@
   },
   "0.2 m/s | big and wide, high ribs | loose bed | 2 kg": {
    "push": [
-    0.37,
-    0.2,
-    0.5
+    0.34,
+    0.15,
+    0.48
    ],
-   "can't drive on the level": 2,
-   "turns until stuck": [
-    0.2,
-    0.0,
-    0.7
-   ],
-   "stopped by the warning": 1.1,
-   "back works": 11,
-   "help": 0.9
-  },
-  "0.2 m/s | big and wide, high ribs | loose bed | 3 kg": {
-   "push": [
-    0.32,
-    0.12,
-    0.47
-   ],
-   "can't drive on the level": 4,
+   "can't drive on the level": 3,
    "turns until stuck": [
     0.1,
     0.0,
     0.4
    ],
-   "stopped by the warning": 3.2,
-   "back works": 4,
-   "help": 3.0
+   "stopped by the warning": 2.2,
+   "back works": 6,
+   "help": 2.1
+  },
+  "0.2 m/s | big and wide, high ribs | loose bed | 3 kg": {
+   "push": [
+    0.3,
+    0.08,
+    0.45
+   ],
+   "can't drive on the level": 6,
+   "turns until stuck": [
+    0.1,
+    0.0,
+    0.3
+   ],
+   "stopped by the warning": 4.8,
+   "back works": 5,
+   "help": 4.5
   },
   "0.2 m/s | big and wide, high ribs | loose bed | 5 kg": {
    "push": [
@@ -2895,238 +2855,14 @@
     0.0,
     0.3
    ],
-   "stopped by the warning": 9.0,
+   "stopped by the warning": 9.1,
    "back works": 4,
    "help": 8.7
   },
   "sand a third worse | narrow, smooth | dry sand | 2 kg": {
    "push": [
-    -0.26,
-    -0.5,
-    -0.07
-   ],
-   "can't drive on the level": 98,
-   "turns until stuck": [
-    0.0,
-    0.0,
-    0.0
-   ],
-   "stopped by the warning": 97.7,
-   "back works": 5,
-   "help": 92.8
-  },
-  "sand a third worse | narrow, smooth | dry sand | 3 kg": {
-   "push": [
-    -0.4,
-    -0.69,
-    -0.18
-   ],
-   "can't drive on the level": 100,
-   "turns until stuck": [
-    0.0,
-    0.0,
-    0.0
-   ],
-   "stopped by the warning": 99.7,
-   "back works": 2,
-   "help": 97.8
-  },
-  "sand a third worse | narrow, smooth | dry sand | 5 kg": {
-   "push": [
-    -0.63,
-    -1.0,
-    -0.35
-   ],
-   "can't drive on the level": 100,
-   "turns until stuck": [
-    0.0,
-    0.0,
-    0.0
-   ],
-   "stopped by the warning": 100.0,
-   "back works": 0,
-   "help": 99.7
-  },
-  "sand a third worse | narrow, smooth | damp sand | 2 kg": {
-   "push": [
-    -0.04,
-    -0.23,
-    0.11
-   ],
-   "can't drive on the level": 67,
-   "turns until stuck": [
-    0.0,
-    0.0,
-    0.2
-   ],
-   "stopped by the warning": 70.7,
-   "back works": 21,
-   "help": 56.0
-  },
-  "sand a third worse | narrow, smooth | damp sand | 3 kg": {
-   "push": [
-    -0.13,
-    -0.36,
-    0.05
-   ],
-   "can't drive on the level": 86,
-   "turns until stuck": [
-    0.0,
-    0.0,
-    0.2
-   ],
-   "stopped by the warning": 86.2,
-   "back works": 12,
-   "help": 75.5
-  },
-  "sand a third worse | narrow, smooth | damp sand | 5 kg": {
-   "push": [
-    -0.28,
-    -0.58,
-    -0.06
-   ],
-   "can't drive on the level": 97,
-   "turns until stuck": [
-    0.0,
-    0.0,
-    0.0
-   ],
-   "stopped by the warning": 96.6,
-   "back works": 5,
-   "help": 91.7
-  },
-  "sand a third worse | narrow, smooth | loose bed | 2 kg": {
-   "push": [
-    -0.46,
-    -1.08,
-    -0.08
-   ],
-   "can't drive on the level": 96,
-   "turns until stuck": [
-    0.0,
-    0.0,
-    0.0
-   ],
-   "stopped by the warning": 96.5,
-   "back works": 3,
-   "help": 93.3
-  },
-  "sand a third worse | narrow, smooth | loose bed | 3 kg": {
-   "push": [
-    -0.65,
-    -1.41,
-    -0.19
-   ],
-   "can't drive on the level": 98,
-   "turns until stuck": [
-    0.0,
-    0.0,
-    0.0
-   ],
-   "stopped by the warning": 98.5,
-   "back works": 2,
-   "help": 96.8
-  },
-  "sand a third worse | narrow, smooth | loose bed | 5 kg": {
-   "push": [
-    -0.94,
-    -1.93,
-    -0.35
-   ],
-   "can't drive on the level": 100,
-   "turns until stuck": [
-    0.0,
-    0.0,
-    0.0
-   ],
-   "stopped by the warning": 99.7,
-   "back works": 1,
-   "help": 98.9
-  },
-  "sand a third worse | narrow, low ribs | dry sand | 2 kg": {
-   "push": [
-    -0.17,
-    -0.4,
-    0.03
-   ],
-   "can't drive on the level": 89,
-   "turns until stuck": [
-    0.0,
-    0.0,
-    0.2
-   ],
-   "stopped by the warning": 83.3,
-   "back works": 1,
-   "help": 82.3
-  },
-  "sand a third worse | narrow, low ribs | dry sand | 3 kg": {
-   "push": [
-    -0.31,
-    -0.6,
-    -0.08
-   ],
-   "can't drive on the level": 97,
-   "turns until stuck": [
-    0.0,
-    0.0,
-    0.1
-   ],
-   "stopped by the warning": 95.5,
-   "back works": 0,
-   "help": 95.0
-  },
-  "sand a third worse | narrow, low ribs | dry sand | 5 kg": {
-   "push": [
-    -0.54,
-    -0.91,
-    -0.25
-   ],
-   "can't drive on the level": 100,
-   "turns until stuck": [
-    0.0,
-    0.0,
-    0.0
-   ],
-   "stopped by the warning": 99.5,
-   "back works": 0,
-   "help": 99.4
-  },
-  "sand a third worse | narrow, low ribs | damp sand | 2 kg": {
-   "push": [
-    0.06,
-    -0.14,
-    0.21
-   ],
-   "can't drive on the level": 39,
-   "turns until stuck": [
-    0.1,
-    0.0,
-    0.3
-   ],
-   "stopped by the warning": 34.1,
-   "back works": 7,
-   "help": 31.8
-  },
-  "sand a third worse | narrow, low ribs | damp sand | 3 kg": {
-   "push": [
-    -0.04,
-    -0.27,
-    0.15
-   ],
-   "can't drive on the level": 64,
-   "turns until stuck": [
-    0.1,
-    0.0,
-    0.2
-   ],
-   "stopped by the warning": 57.2,
-   "back works": 3,
-   "help": 55.3
-  },
-  "sand a third worse | narrow, low ribs | damp sand | 5 kg": {
-   "push": [
-    -0.19,
-    -0.48,
+    -0.11,
+    -0.3,
     0.04
    ],
    "can't drive on the level": 87,
@@ -3135,91 +2871,11 @@
     0.0,
     0.2
    ],
-   "stopped by the warning": 82.5,
-   "back works": 1,
-   "help": 81.6
+   "stopped by the warning": 87.0,
+   "back works": 13,
+   "help": 75.3
   },
-  "sand a third worse | narrow, low ribs | loose bed | 2 kg": {
-   "push": [
-    -0.36,
-    -0.99,
-    0.02
-   ],
-   "can't drive on the level": 90,
-   "turns until stuck": [
-    0.0,
-    0.0,
-    0.1
-   ],
-   "stopped by the warning": 87.3,
-   "back works": 1,
-   "help": 86.8
-  },
-  "sand a third worse | narrow, low ribs | loose bed | 3 kg": {
-   "push": [
-    -0.55,
-    -1.31,
-    -0.09
-   ],
-   "can't drive on the level": 96,
-   "turns until stuck": [
-    0.0,
-    0.0,
-    0.0
-   ],
-   "stopped by the warning": 94.3,
-   "back works": 0,
-   "help": 94.0
-  },
-  "sand a third worse | narrow, low ribs | loose bed | 5 kg": {
-   "push": [
-    -0.85,
-    -1.84,
-    -0.26
-   ],
-   "can't drive on the level": 99,
-   "turns until stuck": [
-    0.0,
-    0.0,
-    0.0
-   ],
-   "stopped by the warning": 98.1,
-   "back works": 0,
-   "help": 98.0
-  },
-  "sand a third worse | wide, smooth | dry sand | 2 kg": {
-   "push": [
-    0.04,
-    -0.09,
-    0.15
-   ],
-   "can't drive on the level": 40,
-   "turns until stuck": [
-    0.1,
-    0.0,
-    0.4
-   ],
-   "stopped by the warning": 49.5,
-   "back works": 37,
-   "help": 31.2
-  },
-  "sand a third worse | wide, smooth | dry sand | 3 kg": {
-   "push": [
-    -0.03,
-    -0.19,
-    0.1
-   ],
-   "can't drive on the level": 69,
-   "turns until stuck": [
-    0.0,
-    0.0,
-    0.2
-   ],
-   "stopped by the warning": 72.2,
-   "back works": 22,
-   "help": 56.4
-  },
-  "sand a third worse | wide, smooth | dry sand | 5 kg": {
+  "sand a third worse | narrow, smooth | dry sand | 3 kg": {
    "push": [
     -0.16,
     -0.35,
@@ -3232,90 +2888,90 @@
     0.1
    ],
    "stopped by the warning": 91.8,
-   "back works": 11,
+   "back works": 10,
    "help": 82.2
   },
-  "sand a third worse | wide, smooth | damp sand | 2 kg": {
+  "sand a third worse | narrow, smooth | dry sand | 5 kg": {
    "push": [
-    0.16,
-    0.05,
-    0.25
+    -0.21,
+    -0.43,
+    -0.03
    ],
-   "can't drive on the level": 6,
+   "can't drive on the level": 96,
    "turns until stuck": [
-    0.3,
-    0.1,
-    1.1
-   ],
-   "stopped by the warning": 15.3,
-   "back works": 68,
-   "help": 4.9
-  },
-  "sand a third worse | wide, smooth | damp sand | 3 kg": {
-   "push": [
-    0.11,
-    -0.02,
-    0.22
-   ],
-   "can't drive on the level": 17,
-   "turns until stuck": [
-    0.2,
     0.0,
-    0.6
+    0.0,
+    0.1
    ],
-   "stopped by the warning": 28.8,
-   "back works": 51,
-   "help": 14.0
+   "stopped by the warning": 96.0,
+   "back works": 7,
+   "help": 89.1
   },
-  "sand a third worse | wide, smooth | damp sand | 5 kg": {
+  "sand a third worse | narrow, smooth | damp sand | 2 kg": {
+   "push": [
+    0.06,
+    -0.09,
+    0.18
+   ],
+   "can't drive on the level": 36,
+   "turns until stuck": [
+    0.1,
+    0.0,
+    0.4
+   ],
+   "stopped by the warning": 44.8,
+   "back works": 36,
+   "help": 28.5
+  },
+  "sand a third worse | narrow, smooth | damp sand | 3 kg": {
    "push": [
     0.03,
     -0.13,
     0.16
    ],
-   "can't drive on the level": 45,
+   "can't drive on the level": 46,
    "turns until stuck": [
     0.1,
     0.0,
     0.3
    ],
-   "stopped by the warning": 53.0,
+   "stopped by the warning": 53.1,
    "back works": 32,
-   "help": 36.1
+   "help": 36.2
   },
-  "sand a third worse | wide, smooth | loose bed | 2 kg": {
+  "sand a third worse | narrow, smooth | damp sand | 5 kg": {
    "push": [
-    -0.06,
-    -0.39,
-    0.15
+    -0.0,
+    -0.18,
+    0.14
    ],
-   "can't drive on the level": 67,
+   "can't drive on the level": 57,
    "turns until stuck": [
     0.0,
     0.0,
     0.2
    ],
-   "stopped by the warning": 70.4,
-   "back works": 16,
-   "help": 58.8
+   "stopped by the warning": 62.7,
+   "back works": 25,
+   "help": 46.8
   },
-  "sand a third worse | wide, smooth | loose bed | 3 kg": {
+  "sand a third worse | narrow, smooth | loose bed | 2 kg": {
    "push": [
-    -0.16,
-    -0.57,
-    0.09
+    -0.26,
+    -0.75,
+    0.03
    ],
-   "can't drive on the level": 81,
+   "can't drive on the level": 89,
    "turns until stuck": [
     0.0,
     0.0,
-    0.2
+    0.1
    ],
-   "stopped by the warning": 82.7,
-   "back works": 11,
-   "help": 73.7
+   "stopped by the warning": 89.8,
+   "back works": 7,
+   "help": 83.5
   },
-  "sand a third worse | wide, smooth | loose bed | 5 kg": {
+  "sand a third worse | narrow, smooth | loose bed | 3 kg": {
    "push": [
     -0.32,
     -0.84,
@@ -3331,149 +2987,449 @@
    "back works": 6,
    "help": 87.2
   },
-  "sand a third worse | wide, low ribs | dry sand | 2 kg": {
+  "sand a third worse | narrow, smooth | loose bed | 5 kg": {
    "push": [
-    0.14,
-    0.0,
-    0.25
+    -0.39,
+    -0.97,
+    -0.04
    ],
-   "can't drive on the level": 13,
+   "can't drive on the level": 95,
    "turns until stuck": [
-    0.2,
     0.0,
-    0.5
+    0.0,
+    0.0
    ],
-   "stopped by the warning": 12.0,
-   "back works": 17,
-   "help": 9.9
+   "stopped by the warning": 95.0,
+   "back works": 4,
+   "help": 90.9
   },
-  "sand a third worse | wide, low ribs | dry sand | 3 kg": {
+  "sand a third worse | narrow, low ribs | dry sand | 2 kg": {
    "push": [
     0.06,
     -0.1,
     0.2
    ],
-   "can't drive on the level": 37,
+   "can't drive on the level": 36,
    "turns until stuck": [
     0.2,
     0.0,
     0.3
    ],
-   "stopped by the warning": 31.1,
-   "back works": 8,
-   "help": 28.5
+   "stopped by the warning": 30.2,
+   "back works": 9,
+   "help": 27.6
   },
-  "sand a third worse | wide, low ribs | dry sand | 5 kg": {
+  "sand a third worse | narrow, low ribs | dry sand | 3 kg": {
    "push": [
-    -0.06,
-    -0.26,
-    0.11
+    0.02,
+    -0.15,
+    0.17
    ],
-   "can't drive on the level": 73,
+   "can't drive on the level": 50,
+   "turns until stuck": [
+    0.1,
+    0.0,
+    0.3
+   ],
+   "stopped by the warning": 42.4,
+   "back works": 6,
+   "help": 39.8
+  },
+  "sand a third worse | narrow, low ribs | dry sand | 5 kg": {
+   "push": [
+    -0.03,
+    -0.22,
+    0.13
+   ],
+   "can't drive on the level": 66,
    "turns until stuck": [
     0.1,
     0.0,
     0.2
    ],
-   "stopped by the warning": 64.5,
-   "back works": 3,
-   "help": 62.7
+   "stopped by the warning": 56.7,
+   "back works": 4,
+   "help": 54.6
   },
-  "sand a third worse | wide, low ribs | damp sand | 2 kg": {
+  "sand a third worse | narrow, low ribs | damp sand | 2 kg": {
    "push": [
-    0.25,
-    0.14,
-    0.35
-   ],
-   "can't drive on the level": 1,
-   "turns until stuck": [
-    0.4,
-    0.2,
-    1.4
-   ],
-   "stopped by the warning": 1.6,
-   "back works": 44,
-   "help": 0.9
-  },
-  "sand a third worse | wide, low ribs | damp sand | 3 kg": {
-   "push": [
-    0.2,
+    0.21,
     0.07,
     0.32
    ],
-   "can't drive on the level": 5,
+   "can't drive on the level": 4,
    "turns until stuck": [
     0.2,
     0.1,
     0.8
    ],
-   "stopped by the warning": 5.0,
+   "stopped by the warning": 4.9,
    "back works": 23,
-   "help": 3.9
+   "help": 3.8
   },
-  "sand a third worse | wide, low ribs | damp sand | 5 kg": {
+  "sand a third worse | narrow, low ribs | damp sand | 3 kg": {
    "push": [
-    0.12,
-    -0.04,
-    0.26
+    0.18,
+    0.04,
+    0.3
    ],
-   "can't drive on the level": 20,
+   "can't drive on the level": 8,
+   "turns until stuck": [
+    0.2,
+    0.0,
+    0.5
+   ],
+   "stopped by the warning": 7.9,
+   "back works": 20,
+   "help": 6.3
+  },
+  "sand a third worse | narrow, low ribs | damp sand | 5 kg": {
+   "push": [
+    0.14,
+    -0.01,
+    0.27
+   ],
+   "can't drive on the level": 15,
    "turns until stuck": [
     0.2,
     0.0,
     0.4
    ],
-   "stopped by the warning": 17.3,
-   "back works": 12,
-   "help": 15.2
+   "stopped by the warning": 13.2,
+   "back works": 15,
+   "help": 11.3
   },
-  "sand a third worse | wide, low ribs | loose bed | 2 kg": {
+  "sand a third worse | narrow, low ribs | loose bed | 2 kg": {
    "push": [
-    0.03,
-    -0.3,
-    0.24
-   ],
-   "can't drive on the level": 47,
-   "turns until stuck": [
-    0.0,
-    0.0,
-    0.2
-   ],
-   "stopped by the warning": 44.0,
-   "back works": 4,
-   "help": 42.3
-  },
-  "sand a third worse | wide, low ribs | loose bed | 3 kg": {
-   "push": [
-    -0.07,
+    -0.06,
     -0.47,
     0.19
    ],
-   "can't drive on the level": 65,
+   "can't drive on the level": 64,
    "turns until stuck": [
     0.0,
     0.0,
     0.2
    ],
-   "stopped by the warning": 60.2,
+   "stopped by the warning": 59.5,
    "back works": 3,
-   "help": 58.7
+   "help": 57.9
+  },
+  "sand a third worse | narrow, low ribs | loose bed | 3 kg": {
+   "push": [
+    -0.12,
+    -0.56,
+    0.16
+   ],
+   "can't drive on the level": 72,
+   "turns until stuck": [
+    0.0,
+    0.0,
+    0.2
+   ],
+   "stopped by the warning": 67.1,
+   "back works": 2,
+   "help": 65.8
+  },
+  "sand a third worse | narrow, low ribs | loose bed | 5 kg": {
+   "push": [
+    -0.19,
+    -0.68,
+    0.12
+   ],
+   "can't drive on the level": 79,
+   "turns until stuck": [
+    0.0,
+    0.0,
+    0.2
+   ],
+   "stopped by the warning": 74.9,
+   "back works": 2,
+   "help": 73.7
+  },
+  "sand a third worse | wide, smooth | dry sand | 2 kg": {
+   "push": [
+    0.02,
+    -0.12,
+    0.14
+   ],
+   "can't drive on the level": 51,
+   "turns until stuck": [
+    0.1,
+    0.0,
+    0.3
+   ],
+   "stopped by the warning": 56.9,
+   "back works": 32,
+   "help": 38.9
+  },
+  "sand a third worse | wide, smooth | dry sand | 3 kg": {
+   "push": [
+    -0.02,
+    -0.18,
+    0.1
+   ],
+   "can't drive on the level": 66,
+   "turns until stuck": [
+    0.0,
+    0.0,
+    0.2
+   ],
+   "stopped by the warning": 69.5,
+   "back works": 23,
+   "help": 53.2
+  },
+  "sand a third worse | wide, smooth | dry sand | 5 kg": {
+   "push": [
+    -0.08,
+    -0.25,
+    0.06
+   ],
+   "can't drive on the level": 80,
+   "turns until stuck": [
+    0.0,
+    0.0,
+    0.2
+   ],
+   "stopped by the warning": 81.5,
+   "back works": 17,
+   "help": 67.8
+  },
+  "sand a third worse | wide, smooth | damp sand | 2 kg": {
+   "push": [
+    0.15,
+    0.03,
+    0.24
+   ],
+   "can't drive on the level": 8,
+   "turns until stuck": [
+    0.2,
+    0.0,
+    0.9
+   ],
+   "stopped by the warning": 19.1,
+   "back works": 63,
+   "help": 7.1
+  },
+  "sand a third worse | wide, smooth | damp sand | 3 kg": {
+   "push": [
+    0.12,
+    -0.01,
+    0.22
+   ],
+   "can't drive on the level": 15,
+   "turns until stuck": [
+    0.2,
+    0.0,
+    0.6
+   ],
+   "stopped by the warning": 26.5,
+   "back works": 54,
+   "help": 12.2
+  },
+  "sand a third worse | wide, smooth | damp sand | 5 kg": {
+   "push": [
+    0.08,
+    -0.06,
+    0.2
+   ],
+   "can't drive on the level": 27,
+   "turns until stuck": [
+    0.2,
+    0.0,
+    0.4
+   ],
+   "stopped by the warning": 37.2,
+   "back works": 42,
+   "help": 21.4
+  },
+  "sand a third worse | wide, smooth | loose bed | 2 kg": {
+   "push": [
+    -0.09,
+    -0.45,
+    0.13
+   ],
+   "can't drive on the level": 72,
+   "turns until stuck": [
+    0.0,
+    0.0,
+    0.2
+   ],
+   "stopped by the warning": 74.8,
+   "back works": 14,
+   "help": 64.2
+  },
+  "sand a third worse | wide, smooth | loose bed | 3 kg": {
+   "push": [
+    -0.15,
+    -0.54,
+    0.1
+   ],
+   "can't drive on the level": 79,
+   "turns until stuck": [
+    0.0,
+    0.0,
+    0.2
+   ],
+   "stopped by the warning": 81.5,
+   "back works": 12,
+   "help": 71.9
+  },
+  "sand a third worse | wide, smooth | loose bed | 5 kg": {
+   "push": [
+    -0.22,
+    -0.66,
+    0.06
+   ],
+   "can't drive on the level": 86,
+   "turns until stuck": [
+    0.0,
+    0.0,
+    0.1
+   ],
+   "stopped by the warning": 87.2,
+   "back works": 9,
+   "help": 79.7
+  },
+  "sand a third worse | wide, low ribs | dry sand | 2 kg": {
+   "push": [
+    0.2,
+    0.08,
+    0.3
+   ],
+   "can't drive on the level": 3,
+   "turns until stuck": [
+    0.2,
+    0.1,
+    0.8
+   ],
+   "stopped by the warning": 4.2,
+   "back works": 28,
+   "help": 3.0
+  },
+  "sand a third worse | wide, low ribs | dry sand | 3 kg": {
+   "push": [
+    0.15,
+    0.02,
+    0.27
+   ],
+   "can't drive on the level": 9,
+   "turns until stuck": [
+    0.2,
+    0.1,
+    0.5
+   ],
+   "stopped by the warning": 9.0,
+   "back works": 22,
+   "help": 7.0
+  },
+  "sand a third worse | wide, low ribs | dry sand | 5 kg": {
+   "push": [
+    0.1,
+    -0.05,
+    0.23
+   ],
+   "can't drive on the level": 23,
+   "turns until stuck": [
+    0.2,
+    0.0,
+    0.4
+   ],
+   "stopped by the warning": 19.9,
+   "back works": 12,
+   "help": 17.5
+  },
+  "sand a third worse | wide, low ribs | damp sand | 2 kg": {
+   "push": [
+    0.29,
+    0.19,
+    0.38
+   ],
+   "can't drive on the level": 0,
+   "turns until stuck": null,
+   "stopped by the warning": 0.6,
+   "back works": null,
+   "help": 0.2
+  },
+  "sand a third worse | wide, low ribs | damp sand | 3 kg": {
+   "push": [
+    0.27,
+    0.16,
+    0.36
+   ],
+   "can't drive on the level": 1,
+   "turns until stuck": [
+    0.4,
+    0.2,
+    0.7
+   ],
+   "stopped by the warning": 1.1,
+   "back works": 45,
+   "help": 0.6
+  },
+  "sand a third worse | wide, low ribs | damp sand | 5 kg": {
+   "push": [
+    0.23,
+    0.11,
+    0.34
+   ],
+   "can't drive on the level": 2,
+   "turns until stuck": [
+    0.3,
+    0.1,
+    0.8
+   ],
+   "stopped by the warning": 3.1,
+   "back works": 32,
+   "help": 2.1
+  },
+  "sand a third worse | wide, low ribs | loose bed | 2 kg": {
+   "push": [
+    0.11,
+    -0.16,
+    0.29
+   ],
+   "can't drive on the level": 32,
+   "turns until stuck": [
+    0.1,
+    0.0,
+    0.3
+   ],
+   "stopped by the warning": 28.6,
+   "back works": 6,
+   "help": 27.0
+  },
+  "sand a third worse | wide, low ribs | loose bed | 3 kg": {
+   "push": [
+    0.05,
+    -0.26,
+    0.26
+   ],
+   "can't drive on the level": 43,
+   "turns until stuck": [
+    0.0,
+    0.0,
+    0.2
+   ],
+   "stopped by the warning": 39.7,
+   "back works": 4,
+   "help": 38.0
   },
   "sand a third worse | wide, low ribs | loose bed | 5 kg": {
    "push": [
-    -0.23,
-    -0.75,
-    0.1
+    -0.01,
+    -0.38,
+    0.22
    ],
-   "can't drive on the level": 82,
+   "can't drive on the level": 56,
    "turns until stuck": [
     0.0,
     0.0,
     0.2
    ],
-   "stopped by the warning": 78.6,
-   "back works": 1,
-   "help": 77.6
+   "stopped by the warning": 52.0,
+   "back works": 3,
+   "help": 50.3
   },
   "sand a third worse | wide, high ribs | dry sand | 2 kg": {
    "push": [
@@ -3488,40 +3444,40 @@
     0.7
    ],
    "stopped by the warning": 2.1,
-   "back works": 18,
+   "back works": 17,
    "help": 1.7
   },
   "sand a third worse | wide, high ribs | dry sand | 3 kg": {
    "push": [
-    0.17,
-    0.0,
-    0.31
+    0.2,
+    0.04,
+    0.34
    ],
-   "can't drive on the level": 13,
+   "can't drive on the level": 7,
+   "turns until stuck": [
+    0.2,
+    0.1,
+    0.4
+   ],
+   "stopped by the warning": 5.0,
+   "back works": 11,
+   "help": 4.5
+  },
+  "sand a third worse | wide, high ribs | dry sand | 5 kg": {
+   "push": [
+    0.15,
+    -0.03,
+    0.3
+   ],
+   "can't drive on the level": 17,
    "turns until stuck": [
     0.2,
     0.0,
     0.4
    ],
-   "stopped by the warning": 8.2,
-   "back works": 9,
-   "help": 7.5
-  },
-  "sand a third worse | wide, high ribs | dry sand | 5 kg": {
-   "push": [
-    0.04,
-    -0.16,
-    0.22
-   ],
-   "can't drive on the level": 43,
-   "turns until stuck": [
-    0.1,
-    0.0,
-    0.3
-   ],
-   "stopped by the warning": 31.8,
-   "back works": 3,
-   "help": 30.9
+   "stopped by the warning": 11.2,
+   "back works": 8,
+   "help": 10.3
   },
   "sand a third worse | wide, high ribs | damp sand | 2 kg": {
    "push": [
@@ -3537,31 +3493,31 @@
   },
   "sand a third worse | wide, high ribs | damp sand | 3 kg": {
    "push": [
-    0.31,
-    0.17,
-    0.43
+    0.33,
+    0.2,
+    0.45
    ],
-   "can't drive on the level": 1,
+   "can't drive on the level": 0,
    "turns until stuck": null,
-   "stopped by the warning": 0.7,
+   "stopped by the warning": 0.3,
    "back works": null,
-   "help": 0.5
+   "help": 0.2
   },
   "sand a third worse | wide, high ribs | damp sand | 5 kg": {
    "push": [
-    0.23,
-    0.06,
-    0.38
+    0.3,
+    0.15,
+    0.42
    ],
-   "can't drive on the level": 6,
+   "can't drive on the level": 1,
    "turns until stuck": [
     0.2,
-    0.0,
-    0.5
+    0.1,
+    1.1
    ],
-   "stopped by the warning": 4.5,
-   "back works": 10,
-   "help": 4.0
+   "stopped by the warning": 0.9,
+   "back works": 19,
+   "help": 0.8
   },
   "sand a third worse | wide, high ribs | loose bed | 2 kg": {
    "push": [
@@ -3569,101 +3525,97 @@
     -0.19,
     0.36
    ],
-   "can't drive on the level": 30,
+   "can't drive on the level": 31,
    "turns until stuck": [
     0.1,
     0.0,
     0.2
    ],
-   "stopped by the warning": 24.4,
-   "back works": 3,
-   "help": 23.8
+   "stopped by the warning": 24.8,
+   "back works": 2,
+   "help": 24.1
   },
   "sand a third worse | wide, high ribs | loose bed | 3 kg": {
    "push": [
-    0.04,
-    -0.37,
-    0.3
+    0.08,
+    -0.29,
+    0.32
    ],
-   "can't drive on the level": 47,
+   "can't drive on the level": 40,
    "turns until stuck": [
     0.0,
     0.0,
     0.2
    ],
-   "stopped by the warning": 40.2,
+   "stopped by the warning": 33.4,
    "back works": 2,
-   "help": 39.5
+   "help": 32.8
   },
   "sand a third worse | wide, high ribs | loose bed | 5 kg": {
    "push": [
-    -0.12,
-    -0.64,
-    0.21
+    0.01,
+    -0.41,
+    0.29
    ],
-   "can't drive on the level": 68,
+   "can't drive on the level": 51,
    "turns until stuck": [
     0.0,
     0.0,
     0.2
    ],
-   "stopped by the warning": 61.5,
+   "stopped by the warning": 44.0,
    "back works": 1,
-   "help": 60.9
+   "help": 43.5
   },
   "sand a third worse | big and wide, low ribs | dry sand | 2 kg": {
    "push": [
-    0.26,
-    0.17,
-    0.35
+    0.29,
+    0.2,
+    0.38
    ],
    "can't drive on the level": 0,
-   "turns until stuck": [
-    0.5,
-    0.2,
-    1.5
-   ],
-   "stopped by the warning": 0.9,
-   "back works": 69,
-   "help": 0.3
+   "turns until stuck": null,
+   "stopped by the warning": 0.4,
+   "back works": null,
+   "help": 0.1
   },
   "sand a third worse | big and wide, low ribs | dry sand | 3 kg": {
    "push": [
-    0.21,
-    0.1,
-    0.31
+    0.25,
+    0.15,
+    0.34
    ],
-   "can't drive on the level": 2,
+   "can't drive on the level": 0,
    "turns until stuck": [
-    0.3,
-    0.1,
-    1.2
+    0.4,
+    0.2,
+    1.7
    ],
-   "stopped by the warning": 3.0,
-   "back works": 50,
-   "help": 1.5
+   "stopped by the warning": 1.2,
+   "back works": 66,
+   "help": 0.4
   },
   "sand a third worse | big and wide, low ribs | dry sand | 5 kg": {
    "push": [
-    0.13,
-    0.0,
-    0.25
+    0.2,
+    0.08,
+    0.3
    ],
-   "can't drive on the level": 13,
+   "can't drive on the level": 3,
    "turns until stuck": [
     0.2,
-    0.0,
-    0.5
+    0.1,
+    0.8
    ],
-   "stopped by the warning": 12.2,
-   "back works": 23,
-   "help": 9.4
+   "stopped by the warning": 4.2,
+   "back works": 38,
+   "help": 2.6
   },
   "sand a third worse | big and wide, low ribs | damp sand | 2 kg": {
    "push": [
-    0.34,
-    0.25,
-    0.42
+    0.36,
+    0.28,
+    0.43
    ],
    "can't drive on the level": 0,
    "turns until stuck": null,
@@ -3673,103 +3625,99 @@
   },
   "sand a third worse | big and wide, low ribs | damp sand | 3 kg": {
    "push": [
-    0.3,
-    0.21,
-    0.39
-   ],
-   "can't drive on the level": 0,
-   "turns until stuck": null,
-   "stopped by the warning": 0.4,
-   "back works": null,
-   "help": 0.1
-  },
-  "sand a third worse | big and wide, low ribs | damp sand | 5 kg": {
-   "push": [
-    0.25,
-    0.14,
-    0.35
-   ],
-   "can't drive on the level": 1,
-   "turns until stuck": [
-    0.3,
-    0.1,
-    1.4
-   ],
-   "stopped by the warning": 1.7,
-   "back works": 54,
-   "help": 0.8
-  },
-  "sand a third worse | big and wide, low ribs | loose bed | 2 kg": {
-   "push": [
-    0.19,
-    -0.02,
-    0.34
-   ],
-   "can't drive on the level": 14,
-   "turns until stuck": [
-    0.1,
-    0.0,
-    0.4
-   ],
-   "stopped by the warning": 12.7,
-   "back works": 14,
-   "help": 10.9
-  },
-  "sand a third worse | big and wide, low ribs | loose bed | 3 kg": {
-   "push": [
-    0.13,
-    -0.13,
-    0.3
-   ],
-   "can't drive on the level": 27,
-   "turns until stuck": [
-    0.1,
-    0.0,
-    0.3
-   ],
-   "stopped by the warning": 24.2,
-   "back works": 10,
-   "help": 21.7
-  },
-  "sand a third worse | big and wide, low ribs | loose bed | 5 kg": {
-   "push": [
-    0.03,
-    -0.3,
-    0.24
-   ],
-   "can't drive on the level": 48,
-   "turns until stuck": [
-    0.0,
-    0.0,
-    0.2
-   ],
-   "stopped by the warning": 44.1,
-   "back works": 6,
-   "help": 41.6
-  },
-  "sand a third worse | big and wide, high ribs | dry sand | 2 kg": {
-   "push": [
-    0.37,
-    0.26,
-    0.47
-   ],
-   "can't drive on the level": 0,
-   "turns until stuck": null,
-   "stopped by the warning": 0.1,
-   "back works": null,
-   "help": 0.0
-  },
-  "sand a third worse | big and wide, high ribs | dry sand | 3 kg": {
-   "push": [
-    0.32,
-    0.2,
-    0.43
+    0.33,
+    0.24,
+    0.41
    ],
    "can't drive on the level": 0,
    "turns until stuck": null,
    "stopped by the warning": 0.2,
    "back works": null,
+   "help": 0.0
+  },
+  "sand a third worse | big and wide, low ribs | damp sand | 5 kg": {
+   "push": [
+    0.29,
+    0.19,
+    0.38
+   ],
+   "can't drive on the level": 0,
+   "turns until stuck": null,
+   "stopped by the warning": 0.6,
+   "back works": null,
    "help": 0.1
+  },
+  "sand a third worse | big and wide, low ribs | loose bed | 2 kg": {
+   "push": [
+    0.23,
+    0.05,
+    0.36
+   ],
+   "can't drive on the level": 8,
+   "turns until stuck": [
+    0.1,
+    0.0,
+    0.4
+   ],
+   "stopped by the warning": 7.5,
+   "back works": 17,
+   "help": 6.2
+  },
+  "sand a third worse | big and wide, low ribs | loose bed | 3 kg": {
+   "push": [
+    0.18,
+    -0.05,
+    0.33
+   ],
+   "can't drive on the level": 17,
+   "turns until stuck": [
+    0.1,
+    0.0,
+    0.3
+   ],
+   "stopped by the warning": 15.4,
+   "back works": 13,
+   "help": 13.5
+  },
+  "sand a third worse | big and wide, low ribs | loose bed | 5 kg": {
+   "push": [
+    0.11,
+    -0.16,
+    0.29
+   ],
+   "can't drive on the level": 32,
+   "turns until stuck": [
+    0.1,
+    0.0,
+    0.3
+   ],
+   "stopped by the warning": 28.8,
+   "back works": 8,
+   "help": 26.5
+  },
+  "sand a third worse | big and wide, high ribs | dry sand | 2 kg": {
+   "push": [
+    0.34,
+    0.23,
+    0.44
+   ],
+   "can't drive on the level": 0,
+   "turns until stuck": null,
+   "stopped by the warning": 0.1,
+   "back works": null,
+   "help": 0.1
+  },
+  "sand a third worse | big and wide, high ribs | dry sand | 3 kg": {
+   "push": [
+    0.3,
+    0.17,
+    0.41
+   ],
+   "can't drive on the level": 1,
+   "turns until stuck": null,
+   "stopped by the warning": 0.5,
+   "back works": null,
+   "help": 0.3
   },
   "sand a third worse | big and wide, high ribs | dry sand | 5 kg": {
    "push": [
@@ -3784,14 +3732,14 @@
     0.6
    ],
    "stopped by the warning": 2.1,
-   "back works": 25,
-   "help": 1.6
+   "back works": 21,
+   "help": 1.7
   },
   "sand a third worse | big and wide, high ribs | damp sand | 2 kg": {
    "push": [
-    0.44,
-    0.35,
-    0.54
+    0.42,
+    0.32,
+    0.52
    ],
    "can't drive on the level": 0,
    "turns until stuck": null,
@@ -3801,9 +3749,9 @@
   },
   "sand a third worse | big and wide, high ribs | damp sand | 3 kg": {
    "push": [
-    0.41,
-    0.31,
-    0.51
+    0.4,
+    0.29,
+    0.5
    ],
    "can't drive on the level": 0,
    "turns until stuck": null,
@@ -3825,51 +3773,51 @@
   },
   "sand a third worse | big and wide, high ribs | loose bed | 2 kg": {
    "push": [
-    0.3,
-    0.09,
-    0.45
+    0.26,
+    0.02,
+    0.43
    ],
-   "can't drive on the level": 6,
+   "can't drive on the level": 10,
    "turns until stuck": [
     0.1,
     0.0,
     0.3
    ],
-   "stopped by the warning": 4.6,
+   "stopped by the warning": 8.0,
    "back works": 7,
-   "help": 4.3
+   "help": 7.4
   },
   "sand a third worse | big and wide, high ribs | loose bed | 3 kg": {
    "push": [
-    0.24,
-    -0.02,
-    0.41
+    0.21,
+    -0.08,
+    0.4
    ],
-   "can't drive on the level": 14,
+   "can't drive on the level": 19,
    "turns until stuck": [
     0.1,
     0.0,
     0.3
    ],
-   "stopped by the warning": 10.2,
-   "back works": 7,
-   "help": 9.5
+   "stopped by the warning": 14.5,
+   "back works": 6,
+   "help": 13.6
   },
   "sand a third worse | big and wide, high ribs | loose bed | 5 kg": {
    "push": [
     0.14,
-    -0.19,
+    -0.2,
     0.36
    ],
-   "can't drive on the level": 30,
+   "can't drive on the level": 31,
    "turns until stuck": [
     0.1,
     0.0,
     0.2
    ],
-   "stopped by the warning": 24.5,
+   "stopped by the warning": 24.8,
    "back works": 4,
-   "help": 23.5
+   "help": 23.9
   }
  }
 }

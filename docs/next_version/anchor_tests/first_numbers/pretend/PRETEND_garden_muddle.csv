@@ -1,0 +1,44 @@
+# typed on 2026-12-28 rounds 1 2 3 4 5 6; 2026-12-29 rounds 7 8 9 10 11 12 13 14
+soil,round,piece,kg_first_5cm,kg_60_to_120cm,end,note
+settled soil,1,thick stick,7.74,0,out,PRETEND
+settled soil,1,long screw,5.42,0,out,PRETEND
+settled soil,1,middle stick,4.46,0,out,PRETEND
+settled soil,2,thick stick,13.25,0,out,PRETEND
+settled soil,2,long screw,12.06,0,out,PRETEND
+settled soil,2,middle stick,7.62,0,out,PRETEND
+settled soil,3,thick stick,7.48,0,out,PRETEND
+settled soil,3,long screw,,,stone,PRETEND
+settled soil,3,middle stick,3.58,0,out,PRETEND
+settled soil,4,thick stick,5.58,0,out,PRETEND
+settled soil,4,long screw,5.52,0,out,PRETEND
+settled soil,4,middle stick,4.16,0,out,PRETEND
+settled soil,5,thick stick,5.00,0,out,PRETEND
+settled soil,5,long screw,6.20,0,out,PRETEND
+settled soil,5,middle stick,3.23,0,out,PRETEND
+settled soil,6,thick stick,7.80,0,out,PRETEND
+settled soil,6,long screw,6.94,0,out,PRETEND
+settled soil,6,middle stick,4.63,0,out,PRETEND
+settled soil,7,thick stick,1.49,0,out,"PRETEND, rain"
+settled soil,7,long screw,1.67,0,out,"PRETEND, rain"
+settled soil,7,middle stick,3.13,0,out,"PRETEND, rain"
+settled soil,8,thick stick,2.79,0,out,"PRETEND, rain"
+settled soil,8,long screw,1.60,0,out,"PRETEND, rain"
+settled soil,8,middle stick,2.24,0,out,"PRETEND, rain"
+settled soil,9,thick stick,2.45,0,out,"PRETEND, rain"
+settled soil,9,long screw,3.27,0,out,"PRETEND, rain"
+settled soil,9,middle stick,2.83,0,out,"PRETEND, rain"
+settled soil,10,thick stick,2.99,0,out,"PRETEND, rain"
+settled soil,10,long screw,2.65,0,out,"PRETEND, rain"
+settled soil,10,middle stick,,,broke,"PRETEND, rain, cracked under the ring"
+settled soil,11,thick stick,3.73,0,out,"PRETEND, rain"
+settled soil,11,long screw,4.93,0,out,"PRETEND, rain"
+settled soil,11,middle stick,5.69,0,out,"PRETEND, rain"
+settled soil,12,thick stick,1.93,0,out,"PRETEND, rain"
+settled soil,12,long screw,1.51,0,out,"PRETEND, rain"
+settled soil,12,middle stick,2.35,0,out,"PRETEND, rain"
+settled soil,13,thick stick,2.63,0,out,"PRETEND, rain"
+settled soil,13,long screw,3.60,0,out,"PRETEND, rain"
+settled soil,13,middle stick,3.28,0,out,"PRETEND, rain"
+settled soil,14,thick stick,4.69,0,out,"PRETEND, rain"
+settled soil,14,long screw,1.68,0,out,"PRETEND, rain"
+settled soil,14,middle stick,2.45,0,out,"PRETEND, rain"

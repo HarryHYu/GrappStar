@@ -1,6 +1,6 @@
 # The winch alone, turned by hand, pulls a stuck cart
 
-24 December 2026. **Everything is calculated or measured in the drawing. Nothing has been printed, pulled or tried.** Sheet for the test: [WINCH_RESCUE.pdf](WINCH_RESCUE.pdf). Sums: `sums.py`, `sums.txt`. Shapes: `parts.py`.
+24 December 2026. **Everything is calculated or measured in the drawing. Nothing has been printed, pulled or tried.** Sheet for the test, two sides: [WINCH_RESCUE.pdf](WINCH_RESCUE.pdf). It is part 2 of the [sand day](../test_days/SAND_DAY_PLAN.pdf). On 24 December, before any pull, two rows went out: locked wheels (the sand test of the same morning asks that) and the screw or scoop as anchor (another day). The old guesses stay below. Sums: `sums.py`, `sums.txt`. Shapes: `parts.py`.
 
 ![The winch on a cart](img/cart.jpg)
 

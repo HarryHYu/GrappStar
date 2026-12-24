@@ -1,6 +1,6 @@
 # Plan YES: the drill pulls itself in
 
-**When? The calendar's day counts.** This plan has no days of its own. It only says what this door changes in the calendar. Writing, both films and handing in are the same behind all three doors and stand only there.
+**The dates are in your calendar page: https://claude.ai/artifact/KvsHZYmqf85m4P4q1DJeeL . Print it from there, 2 pages, and lay it on top. The calendar's day counts.** No calendar at hand? The order always holds: drill test, the drill again with the rod test, choose your door, garden first morning, garden second morning, four drill ends, clean the plastic dart, salt test, sand day. Writing and films in between. This plan has no days of its own. It only says what this door changes in the calendar. Writing, both films and handing in are the same behind all three doors and stand only there.
 
 **Test not done when the calendar says "choose your door" (rain, frost, no time)? Take Plan HALF, road B, and do the test in the first dry hour.**
 
@@ -16,6 +16,8 @@
 **The story.** Conrad: "Two calculations disagreed about our drill. So we asked the soil. With 150 grams it went in __ of __ times." Diamond: "We were not sure that the drill goes in. In our soil it did, __ of __ times." Say "the anchor works" only if shot 4 shows it.
 
 **Next film shots:** the garden (shot 1), the leg by hand (shot 3). After both hand-ins shot 2, one drill with its motor, same ground, same push. Shot 4, the whole dart, waits for the black dart: no battery cell goes into the plastic one.
+
+**Where the sheets are.** Rod test (NAIL_TEST): sheet 5 here. Garden pull test: sheets 6, 7, 12 and 15 here. Safety card for all of them: envelope 1, sheet 3. Dart dry and leg by hand: envelope 3, sheets 1 and 2. T1 and T2: envelope 6, sheets 5 and 6. Wiring: `kedge/pack_v37/wire_guide.html`, bench test: `firmware/dart/BENCH_TEST.md`. **Any battery: first the battery card (envelope 6, sheet 4), an adult beside you. In the dart only after all 12 ticks on envelope 6, sheet 3.** Shots 0 to 4: `docs/report/FILMING_PLAN_2.pdf`. Print files: sheet 13 here.
 
 | In the calendar | What you do behind this door | Printer |
 |---|---|---|

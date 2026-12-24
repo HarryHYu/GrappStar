@@ -49,6 +49,9 @@ PLAIN = {"BUTTON": "you let go", "SILENT": "the button line went silent", "TURNS
          "TIME": "it took too long", "BAD_READING": "something did not make sense", "-": ""}
 
 
+LOOK = "Many turns do NOT mean deep. Look: do the rear wheels stand on the ground? Is the screw 8 cm in? Pull gently with the rover. Only then press 3."
+
+
 class Board:
     def __init__(self, port=None, cmd=None):
         self.lines, self.ok = queue.Queue(), True
@@ -104,7 +107,7 @@ def window(board):
     big, mid = ("Liberation Sans", 20, "bold"), ("Liberation Sans", 14)
     top = tk.Label(root, text="looking for the board ...", font=big, width=38, height=2, bg="white")
     top.grid(row=0, column=0, columnspan=4, sticky="we")
-    info = tk.Label(root, text="", font=mid, height=2, wraplength=620, bg="white")
+    info = tk.Label(root, text="", font=mid, height=4, wraplength=620, bg="white")
     info.grid(row=1, column=0, columnspan=4, sticky="we")
 
     def word(r, c, label, text):
@@ -131,6 +134,8 @@ def window(board):
     word(5, 1, "off", "off")
     root.bind("<FocusOut>", lambda e: hold.up())
 
+    seen = [None]
+
     def tick():
         hold.again()
         while not board.lines.empty():
@@ -138,10 +143,14 @@ def window(board):
             s = read_status(ln)
             if s:
                 top.config(text="%s   %s turns   %s mA" % (s["step"] if s["run"] == "-" else "TURNING " + s["run"], s["turns"], s["mA"]), bg="white" if s["run"] == "-" else "#ffe070")
+                if s["step"] == "SET" and seen[0] != "SET":
+                    info.config(text=info.cget("text") + "\n" + LOOK)
+                seen[0] = s["step"]
             elif ln.startswith("stopped: "):
                 info.config(text="Stopped: " + PLAIN.get(ln.split()[1], ln) + ln[ln.index(" after"):] if " after" in ln else ln)
             elif ln.startswith("NO "):
-                info.config(text=ln[3:])
+                if "let go of the button" not in ln or not info.cget("text").startswith("Stopped"):       # else it would wipe out why it stopped
+                    info.config(text=ln[3:])
         if not board.ok:
             hold.down = None
             top.config(text="The board is gone. Cable?", bg="#ffb0b0")

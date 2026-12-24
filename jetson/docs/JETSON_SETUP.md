@@ -284,7 +284,7 @@ cd ~/GrappStar/jetson
 - The first line gets only what the Jetson needs: the folders `jetson`, `jetson_smart`, `firmware` and `scripts`, about 10 MB.
   Wait for the word DONE.
 - The internet broke? Type the same line again. It goes on where it stopped.
-- An older try that was not finished is renamed to `GrappStar_old`. Nothing in it is deleted.
+- An older try that was not finished is renamed to `GrappStar_old`. Nothing in it is deleted, and it names your own files in there.
 
 ### 6.2 Install
 
@@ -580,7 +580,7 @@ sudo systemctl start grappstar        # or: python3 -m grappstar serve
 - The Jetson needs internet for the long line: switch to home WiFi or Ethernet first (section 5.1).
 - `settings.json`, `calib/` files you made (`calib/*.local.json`), and `runs/` are not touched by it.
   `settings.json` and `runs/` are in `.gitignore`.
-- It says that a file was changed here? `cd ~/GrappStar && git stash` puts your changes aside, then the long line again.
+- It stops because of a file you changed or work you committed? Type the `mv` line it names, then the long line again: your folder goes aside as it is.
 - If the firmware on the base or the dart changed in the same update, flash it too (firmware/base/README.md,
   firmware/dart/README.md): the Jetson code follows the firmware protocol of the same commit.
 

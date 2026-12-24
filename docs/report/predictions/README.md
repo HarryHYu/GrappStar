@@ -1,6 +1,6 @@
 # All guesses before the first test
 
-24 December 2026. **Nothing has been tested.** This folder holds every guess that stands on a test sheet, so that the sums can be judged afterwards. **270 guesses from 33 sheets,** and seven older guesses that were replaced.
+24 December 2026. **Nothing has been tested.** This folder holds every guess that stands on a test sheet, so that the sums can be judged afterwards. **283 guesses from 36 sheets,** and seven older guesses that were replaced.
 
 **Student, do this once, before the first test:** print [PREDICTIONS.pdf](PREDICTIONS.pdf), read it, sign it with date and time. 5 minutes. **One minute more makes it stronger:** take a photo of the signed page.
 
@@ -45,6 +45,7 @@ One line for each guess: the day it was fixed, the sheet, the question in plain 
 
 ## Weak points
 
+- **Changed on 24 December 2026, before the first pull:** two guesses about the same pulls (two sums, or two sheets) count as one question, and as right only when both were right. Before, the sand pulls counted for two sheets. And "how many times as much" in the garden is now the same middle as in the garden program, so that one number stands everywhere. No guess was changed.
 - Many lines of one sheet come from one garden. They are right or wrong together. So the program also counts every sheet only once.
 - Wide ranges make it easy to be right. The program says how many were 10 times wide or more.
 - "Too kind" and "too dark" need at least three lines to mean something.

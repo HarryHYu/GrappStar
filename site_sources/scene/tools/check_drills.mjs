@@ -1,4 +1,4 @@
-// Do the drills of the live scene turn the way their threads go in?   node site/scene/tools/check_drills.mjs
+// Do the drills of the live scene turn the way their threads go in?   node site_sources/scene/tools/check_drills.mjs
 // Left drill: left-hand thread, goes in anticlockwise seen towards its tip. Right drill: the other way round (docs/media/src/check_drill_hand.py reads that from the drawing).
 import fs from 'fs';
 import zlib from 'zlib';

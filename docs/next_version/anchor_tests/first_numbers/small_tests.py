@@ -90,7 +90,7 @@ def cup(a):
     if s["verdict"] == "slides":
         if not w or w["size"]["n"] < 5: return one(name, "The scoop slides on top, it is too light to bite: tape the small screw to its line end and try 5 more.", "cup_slides", notes=notes)
         if w["verdict"] == "slides": return one(name, "It still slides with the screw: the big scoop will most likely slide in loose sand too. The ten drops decide, not this test.", "cup_slides", "cup_still", notes=notes)
-        return one(name, "With the small screw it does not slide any more: the big scoop has coins there, so it may be printed.", "cup_slides", notes=notes)
+        return one(name, "With the small screw it does not slide any more: the big scoop has coins there. If it is printed, the ten drops decide.", "cup_slides", notes=notes)
     if g < 60: return one(name, "The scoop is not clearly better than the block: it digs too little to be worth it. A bad sign, but the ten drops decide.", "cup_dead", notes=notes)
     if g < 90: return one(name, "The scoop digs in, but weaker than we thought.", "cup_digs", "cup_weak", notes=notes)
     return one(name, "The scoop digs in: the shape works in loose dry grains" + (f", and by our sum the big one holds about {g / 30:.0f} kg." if a["material"] != "rice" else "."), "cup_digs", notes=notes + (["Over 220 g: more than we thought. The sheet has no rule for that, tell the chat."] if g > 220 else []))

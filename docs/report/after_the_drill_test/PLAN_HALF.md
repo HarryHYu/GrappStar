@@ -8,14 +8,14 @@
 |---|---|
 | the WRONG way went as deep | "My hand pushed it in, not the thread." |
 | 150 g, ordinary ground: leaning yes, flat no | "It goes in when I hold it steep. The dart lies flat, and flat it does not go in." |
-| 150 g yes, but flat with 70 g under 5 of 10 | "The push is missing at the start." Next question: a longer or heavier dart, or a first bite by the swing of the arm itself? |
+| 150 g yes, but flat with 70 g under 5 of 10 | "The push is missing at the start." Ten more, flat with 90 g. 5 or more: the leg out in front may be enough. Fewer: a longer or heavier dart |
 | 150 g: only in the dug bed | "It goes in in dug soil, not in the garden as it is." |
 | only with 300 g or 1 kg | "It goes in only when I push harder than the dart can." |
 | never past 2 cm, but over 1 cm | "It starts and then it stops." |
 
 **After each of them: "So the anchor does not work yet. Now we measure why. We build nothing on it."**
 
-**What is true now, if it was not your hand.** The thread works, the push is missing. At the start the dart can give about 65 g on each drill, once they are 2 cm in 130 to 180 g (calculated). Do not say the 38 N any more. A yes in the dug bed is a yes for dug soil only.
+**What is true now, if it was not your hand.** The thread works, the push is missing. At the start the dart can give about 65 g on each drill, once they are 2 cm in about 130 g (calculated). Do not say the 38 N any more. A yes in the dug bed is a yes for dug soil only.
 
 | In the calendar | What you do behind this door | Have ready |
 |---|---|---|

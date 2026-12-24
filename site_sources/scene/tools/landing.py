@@ -1,7 +1,7 @@
 """base/tools/system_landing.py with the newest speed of the dart (base/out/d51/physics/d51_physics.json, three springs on the rover).
 The same arguments as there; give --out a scratch folder.
 
-    cd base; GRAPPSTAR_BUILD=D51 ../kedge/.venv/bin/python -W ignore ../site/scene/tools/landing.py --n 24 --seed 1 --nproc 1 --out DIR --node-path NODE_MODULES"""
+    cd base; GRAPPSTAR_BUILD=D51 ../kedge/.venv/bin/python -W ignore ../site_sources/scene/tools/landing.py --n 24 --seed 1 --nproc 1 --out DIR --node-path NODE_MODULES"""
 import json
 import os
 import sys

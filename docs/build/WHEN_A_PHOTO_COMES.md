@@ -20,7 +20,7 @@ For the AI session that gets it. The student only sends the photo. You read, ask
 - **The comma** hides in the foot of a digit or in the printed line. A trace of it is enough. No trace, and the number is ten times its neighbours: ask.
 - **S and 5** on page 9: compare. Not sure: ask.
 
-**4. Ask back, never repair:** two readings that differ; anything under a finger or in a blot; an empty box beside a filled one (all kg boxes of page 4 empty: ask once if they pulled at all); a tick between two rows; a number that cannot be (52 for 5,2; 66 kg, perhaps newtons; 0,31 g; 0,096 mA).
+**4. Ask back, never repair:** two readings that differ; anything under a finger or in a blot; an empty box beside a filled one (all kg boxes of page 4 empty: ask once if they pulled at all); a tick between two rows; a number that cannot be (52 kg for 5,2; 66 kg, perhaps newtons; 0,31 g; 0,096 mA).
 
 Do not ask about a crossed-out number with a clear new one, "going" without a tick (that is a no), unused lines, a stone without kilos.
 

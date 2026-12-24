@@ -45,9 +45,9 @@ EMPTY = dict(
     sand="# Page 12. end: out or limit\n" + PULLS + "".join(f"dry sand,{r},{p},,,,\n" for r in range(1, 7) for p in ("cart locked", "cart free")),
     salt="# Page 9, first table. Grams of the full cup. The cart of this page weighs 185 g\nwhere,round,blocked,turning,cart_weight,note\n" + "".join(f"table,{i},,,185,\n" for i in range(1, 9)),
     scoop="# Page 9, the row \"Scoop, g\". S = it never dug in\npull,cup_g,note\n" + "".join(f"{i},,\n" for i in range(1, 6)),
-    drops="# Page 9, last table. yes = ticked, no = not ticked, empty = not dropped\ndrop,from_30_cm,from_1_m,note\n" + "".join(f"{i},,,\n" for i in range(1, 11)),
+    drops="# Page 9, last table. yes = ticked (bitten), no = not ticked, empty = not done\ndrop,dropped,set_by_hand,note\n" + "".join(f"{i},,,\n" for i in range(1, 11)),
     motor="# One motor, step 0. past_level: one word for each try in its row, like: yes yes no\nbag_g,past_level,ma,note\n" + "".join(f"{g},,,\n" for g in (0, 60, 82, 150, 214)))
-OWN = dict(bites=("drop", "from_30_cm", "from_1_m"), scoop_salt=("pull", "cup_g"), motor=("bag_g", "past_level", "ma"))
+OWN = dict(bites=("drop", "dropped", "set_by_hand"), scoop_salt=("pull", "cup_g"), motor=("bag_g", "past_level", "ma"))
 def paper_rows(text):
     """(names of the columns, [(line, row)]), comma or semicolon"""
     L = [(i, l) for i, l in enumerate(text.splitlines(), 1) if l.strip() and not l.lstrip().startswith("#")]
@@ -58,7 +58,7 @@ def paper_rows(text):
         if len(c) > len(head) and any(c[len(head):]): raise Stop(f"Line {i} has too many commas:\n    {l.strip()}\nWrite points in numbers (1.2, not 1,2), then give me the file again. Nothing was kept.")
         o.append((i, dict(zip(head, c + [""] * len(head)))))
     return head, o
-def own_kind(text): h = paper_rows(text.split("\n\n")[0] if "{" in text else text)[0] if re.search(r"cup_g|from_30_cm|past_level", text) else []; return next((k for k, c in OWN.items() if h[:len(c)] == list(c)), None)
+def own_kind(text): h = paper_rows(text.split("\n\n")[0] if "{" in text else text)[0] if re.search(r"cup_g|set_by_hand|past_level", text) else []; return next((k for k, c in OWN.items() if h[:len(c)] == list(c)), None)
 def number(i, r, c, lo, hi, unit):
     """a number off a paper page, or None for an empty box. One that cannot be is asked back, never repaired"""
     t = r.get(c, "").replace(",", ".")
@@ -81,9 +81,11 @@ def own_test(kind, text):
             for i, r in R:
                 if r[c].lower() not in ("yes", "no", ""): raise Stop(f"Line {i}: \"{r[c]}\" must be yes, no or empty. Nothing was kept.")
             return [r[c].lower() == "yes" for _, r in R if r[c]][:10]
-        a, b = ticks("from_30_cm"), ticks("from_1_m"); k = sum(a); out = [f"It bit in {k} of {len(a)} drops from 30 cm" + (f" and in {sum(b)} of {len(b)} from 1 m." if b else ".")]; rule = "8 or more of 10 from 30 cm: print the big scoop,"
-        if len(a) < 10: return say("The small scoop, dropped into the tin", f"{len(a)} of 10 drops from 30 cm are done: go on to ten.", [rule], out)
-        return say("The small scoop, dropped into the tin", "Yes: the big scoop may be printed, after both competitions." if k >= 8 else "No, not yet: tape 8 g of coins near its nose and do five more drops. Bites now: print it and file it well. Still slides: do not print it." if k <= 3 else "In between. Does it lie on its back or on its side? Set it down by hand ten times and count again.", [rule if k >= 4 else "3 or fewer: tape 8 g of coins near its nose, five more;"], out)
+        a, b = ticks("dropped"), ticks("set_by_hand"); k, m = sum(a), sum(b); name = "The small sharp scoop, dropped into the tin"; out = [f"It had bitten in {k} of {len(a)} drops" + (f", and in {m} of {len(b)} when it was set down by hand." if b else ".")]; rule, more = "8 or more of 10: print the big scoop,", "Fewer: ten more, set down by hand, nose 5 mm in."
+        if len(a) < 10: return say(name, f"{len(a)} of 10 drops are done: go on to ten.", [rule], out)
+        if k >= 8 or len(b) == 10 and m >= 8: return say(name, "Yes: the big scoop may be printed, after both competitions.", [rule if k >= 8 else "8 or more now: print it too."], out)
+        if len(b) < 10: return say(name, "Not decided: " + (f"{len(b)} of the ten by hand are done, go on to ten." if b else "now ten more, set down by hand, nose 5 mm in."), [more], out)
+        return say(name, "No: do not print the big scoop, or try once more with the sheet about the bitten scoop (envelope 3, sheet 12).", ["Still fewer: envelope 3, sheet 12, or do not print it."], out)
     if kind == "scoop_salt":
         v = [(0 if r["cup_g"].strip().upper() == "S" else number(i, r, "cup_g", 1, 1000, "g")) for i, r in R if r["cup_g"]]; m = st.median(v) if v else 0; out = [f"The five pulls: {', '.join('slid' if x == 0 else f'{x:g} g' for x in v)}."]; rule = "With salt 90 to 220 g: it digs in."
         if len(v) < 5: return say("The small scoop, pulled through salt", f"{len(v)} of 5 pulls are done: finish the five.", [rule], out)

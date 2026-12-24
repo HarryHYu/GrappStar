@@ -1,6 +1,6 @@
 # Invented photos of filled pages
 
-**Everything here is INVENTED.** The writing is drawn by a program, no font and no real hand. Three small ones lie here as examples. All twelve, with the truth in `truth.json`, only into a folder outside the project:
+**Everything here is INVENTED.** The writing is drawn by a program, no font and no real hand. Three small ones lie here as examples. All twelve, with a list of the true numbers, only into a folder outside the project:
 
     python3 docs/build/photos/make_photos.py FOLDER            set 1
     python3 docs/build/photos/make_photos.py FOLDER --set 2    same kinds of traps, other numbers, other places
@@ -19,9 +19,9 @@ Each reader saw four photos and the project, never the truth. Three readers for 
 | Asked without need | 4 | 5 (all hidden or tangled; one of them would have become a wrong number) |
 | Minutes for four photos | about 3 | about 2.3 |
 
-Small numbers: three readers each, one invented hand, and set 2 is not the same as set 1. The page was made better once more after set 2, and that last version was not tried again. A real hand and a real phone can be harder.
+Small numbers: three readers each, one invented hand, and set 2 is not the same as set 1. The page was made better once more after set 2, and that last version was not tried again. Page 9 got a new table for the drops on the same day, after the readers: its two rows are now "dropped" and "set by hand". A real hand and a real phone can be harder.
 
-**The bigger find was behind the reading.** Without the page nobody could tell how a photo becomes a table. For three tables the command had no way in (scoop pulls, drops from 30 cm, one motor), the kilos of the drill had no place, and the drops from 30 cm would have been judged by the rule of another test. Day two of the garden alone was called "finished". All repaired, with tests.
+**The bigger find was behind the reading.** Without the page nobody could tell how a photo becomes a table. For three tables the command had no way in (scoop pulls, scoop drops, one motor), the kilos of the drill had no place, and the scoop's drops would have been judged by the rule of another test. Day two of the garden alone was called "finished". All repaired, with tests.
 
 ## Boxes that make reading hard: a list for the owners of the pages
 

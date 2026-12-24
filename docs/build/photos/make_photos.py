@@ -101,22 +101,22 @@ def sand(seed, V, **ink):
             w = (out if end == "out" else lim)[j]; f.p.ring(w[0] - 2, w[1] - 1, w[2] + 2, w[3] + 1); f.T[key + " end"] = dict(value=end, ask=None)
     return f
 def salt(seed, V=None, S=None, drops=None, **ink):
-    f = Form("salt" if V else "drops", THIN, 8, seed, **ink); g = units(f.w, "g", 415, 475); kinds = ("turning turning turning blocked blocked turning blocked blocked".split(), "blocked blocked blocked turning turning blocked turning turning".split())
+    f = Form("salt" if V else "drops", THIN, 8, seed, **ink); top = next(w for w in f.w if w[4] == "first" and w[0] < 60)[1]; g = units(f.w, "g", top, top + 60); kinds = ("turning turning turning blocked blocked turning blocked blocked".split(), "blocked blocked blocked turning turning blocked turning turning".split())
     for i in range(16 if V else 0):
         v = V[i]; key = f"round {i % 8 + 1} {kinds[i // 8][i % 8]} g"
         if v is None: f.T[key] = dict(value=None, ask="empty box in a round that was pulled"); continue
         text, *how = v if isinstance(v, tuple) else (v,)
         if how and how[0] == "fixed": f.fixed(key, g[i], how[1], text, dx=26)
         else: f.put(key, g[i], text, how[1] if len(how) > 1 else None, how[0] if how else None, dx=26, h=9)
-    q = [w for w in f.w if w[4] in ("1:", "2:", "3:", "4:", "5:") and 560 < w[1] < 605]
+    q = [w for w in f.w if w[4] in ("1:", "2:", "3:", "4:", "5:")]
     for i, v in enumerate(S or ()): text, *how = v if isinstance(v, tuple) else (v,); f.p.write(q[i][2] + 3, q[i][3] - 3, text, 9.5); f.T[f"scoop {i+1} g"] = dict(value=how[1] if len(how) > 1 else text, ask=how[0] if how else None)
     if drops:
-        x = [w for w in f.w if w[4].isdigit() and 700 < w[1] < 715]; y = [next(w for w in f.w if w[4] == t and 720 < w[1] < 755 and w[0] < 80) for t in ("30", "1")]
-        for row, v, h in zip(y, drops, ("30 cm", "1 m")):
+        t = next(w for w in f.w if w[4] == "Bitten?"); x = [w for w in f.w if w[4].isdigit() and abs(w[1] - t[1]) < 4]; y = [next(w for w in f.w if w[4] == n and w[1] > t[1] and w[0] < 80) for n in ("dropped", "set")]
+        for row, v, h in zip(y, drops, ("dropped", "set by hand")):
             for i, c in enumerate(v):
                 if c in "V?": f.p.tick(x[i][0] - 1, row[3] - 3 + (5 if c == "?" else 0), 9)
                 if c == "-": f.p.write(x[i][0], row[3] - 4, "-", 9)
-                f.T[f"drop {h} {i+1}"] = dict(value="yes" if c in "V?" else "no" if c == "-" else None, ask="the tick lies between two rows" if c == "?" else None)
+                f.T[f"{h} {i+1}"] = dict(value="yes" if c in "V?" else "no" if c == "-" else None, ask="the tick lies between two rows" if c == "?" else None)
     return f
 def motor(seed, V, stop, **ink):
     f = Form("one motor", MOTOR, 0, seed, **ink); rows = {}
@@ -140,14 +140,14 @@ def twelve(s):
     ("sand", sand(80 + s, dict(locked=(("5.1", "out"), ("4.1", "out", "fixed", "5.6"), ("15", "limit"), ("5.4", "out"), ("4~7", "out", "47 kg cannot be: 4.7?", "4.7"), ("5.0", "out")), free=(("3.9", "out"), ("4.4", "out"), ("4.1", "out"), None, ("3.~7", "out", "3.7 or 3.1", "3.7"), ("4.6", "out"))), **BLACK), dict(angle=-14, blur=1.35, shadow=(.9, .5, .75))),
     ("salt", salt(90 + s, ("165", "180", "142", "350", "310", "171", "365", "298", "340", "372", "325", "160", "155", "330", "188", "149"), ("150", "162", "138", "155", "147"), **BLUE), dict(angle=5, blur=.9, shadow=(.3, .3, .5))),
     ("salt", salt(100 + s, ("210", ("1~70", "170 or 110", "170"), "195", "340", ("0,31", "0,31 g cannot be: kilos? 310 g", "310"), "205", "355", ("over",) if False else "330", "315", "360", None, "220", "190", ("335", "fixed", "355"), "215", "200"), ("S", "S", "24", "S", "19"), **PENCIL), dict(angle=-10, blur=1.3, shadow=(1.9, .45, .1))),
-    ("drops", salt(110 + s, None, ("120", "135", "118", "141", "127"), ("VV-VVV-VVV", "V-VV?-V---"), **BLACK), dict(angle=13, blur=1.15, shadow=(-.3, .4, .0))),
+    ("drops", salt(110 + s, None, ("120", "135", "118", "141", "127"), ("VV-VVV-VV-", "V-VV?VVVV-"), **BLACK), dict(angle=13, blur=1.15, shadow=(-.3, .4, .0))),
     ("one motor", motor(120 + s, {"bag": ("V", ("24",)), "60": ("VVV", ("71",)), "82": ("VVxVVV", ("0,096", "0,096: amperes, so 96 mA", "96")), "150": ("Vxx", ("161",)), "214": ("x", None)}, ("96",), **BLUE), dict(angle=-8, blur=1.05, shadow=(.6, .4, .4)))]
     if B:                                                                                    # the second set: the same kinds of traps with other numbers in other boxes
         L[1] = ("drill", drill(22, {(0, 0): ("2~7", Y, "1 and 7 look alike: 27 or 21", "27"), (0, 1): ("16", NO), (0, 2): ("23", Y), (1, 0): ("5", NO), (1, 1): ("8", NO), (1, 2): ("4", NO), (2, 0): ("52", Y), (2, 1): ("5,8", Y, "5,8 or 58? With 1 kg 5.8 mm fits nothing, may be cm", "58"), (2, 2): ("46", Y), (3, 0): ("12", NO), (3, 1): ("22", Y, "fixed", "32"), (3, 2): ("9", NO), (4, 0): ("33", Y), (4, 1): ("29", Y), (4, 2): ("31", Y), (5, 0): ("60", Y), (5, 1): ("60", Y), (5, 2): ("57", Y), (6, 0): ("14", NO), (6, 1): ("18", NO), (6, 2): ("24", Y)}, {(0, 0): ("0,6",), (0, 1): ("7", "7 kg cannot be: the stop is 3 kg. Perhaps 0,7", "0.7"), (0, 2): ("0,4",), (2, 0): ("1,8",), (2, 1): ("2,1",), (2, 2): ("1,5",)}, **BLACK), L[1][2])
         L[4] = ("garden", garden(52, 1, {1: (("5.85", "out"), ("5.20", "out"), ("4.30", "out")), 2: (("6.60", "out"), ("5.95", "out"), ("52", "out", "52 kg cannot be: 5.2?", "5.2")), 3: (("6.25", "out"), ("5.40", "out"), None), 4: (("58,9", "out", "58,9: newtons? kg stops at 15", "6.0 or ask"), ("5.35", "out"), ("4.90", "out")), 5: (("7.15", "out"), ("", "other"), ("4.55", "out")), 6: (("6.3~7", "out", "6.37 or 6.31", "6.37"), ("5.80", "out"), ("5.00", "out")), 7: (("6.90", "out"), ("6.05", "out"), ("4.85", "out"), 5)}, order="263514", **BLACK), L[4][2])
         L[7] = ("sand", sand(82, dict(locked=(("4.8", "out"), None, ("5.6", "out"), ("6.~7", "out", "6.7 or 6.1", "6.7"), ("5.3", "out"), ("15", "limit")), free=(("2.9", "out"), ("3.4", "out"), ("33", "out", "33 kg cannot be: 3.3?", "3.3"), ("3.8", "out", "fixed", "4.8"), ("2.8", "out"), ("4.2", "out"))), **BLACK), L[7][2])
         L[9] = ("salt", salt(102, ("185", "205", ("0,17", "0,17 g cannot be: kilos? 170 g", "170"), "320", None, "190", "345", ("3~75", "375 or 315", "375"), "350", "330", "365", "210", "195", "340", ("225", "fixed", "265"), "180"), ("96", "S", "104", "88", "110"), **PENCIL), L[9][2])
-        L[10] = ("drops", salt(112, None, ("S", "24", "S", "31", "S"), ("V-V--V-V--", "--V-?-----"), **BLACK), L[10][2])
+        L[10] = ("drops", salt(112, None, ("S", "24", "S", "31", "S"), ("V-V--V-V--", "--V-?-V---"), **BLACK), L[10][2])
         L[11] = ("one motor", motor(122, {"bag": ("V", ("22",)), "60": ("VVV", ("0,082", "0,082: amperes, so 82 mA", "82")), "82": ("VxV", ("118",)), "150": ("xxx", None), "214": ("x", None)}, ("118",), **BLUE), L[11][2])
         for i, (_, _, k) in enumerate(L): k["angle"] = -k["angle"] + (2 if i % 2 else -2); k["shadow"] = (k["shadow"][0] + 1.3, min(.55, k["shadow"][1] + .05), k["shadow"][2]); k["blur"] += .1
     return L

@@ -107,7 +107,8 @@ def test_every_empty_table_is_known_and_empty(tmp_path):
         with pytest.raises(X.Stop): look(tmp_path, X.EMPTY[n])
 def test_the_paper_tables(tmp_path):
     y = ["yes"]; n = ["no"]
-    assert "Yes: the big scoop may be printed" in look(tmp_path, fill("drops", from_30_cm=y * 8 + n * 2, from_1_m=n * 10)) and "tape 8 g" in look(tmp_path, fill("drops", from_30_cm=y * 3 + n * 7)) and "In between" in look(tmp_path, fill("drops", from_30_cm=y * 7 + n * 3)) and "9 of 10 drops" in look(tmp_path, fill("drops", from_30_cm=y * 9))
+    d = lambda a, b=0, c=0: look(tmp_path, fill("drops", dropped=y * a + n * (10 - a), set_by_hand=y * b + n * c)); yes = "Yes: the big scoop may be printed"
+    assert yes in d(8) and yes in d(7, 8, 2) and "now ten more, set down by hand" in d(7) and "9 of the ten by hand" in d(7, 8, 1) and "No: do not print" in d(3, 7, 3) and "9 of 10 drops" in look(tmp_path, fill("drops", dropped=y * 9))
     assert "It digs in." in look(tmp_path, fill("scoop", cup_g=[120, 135, 118, "S", 127])) and "It slides" in look(tmp_path, fill("scoop", cup_g=["S", "S", 24, "S", 19]))
     m = lambda t, ma=96: look(tmp_path, fill("motor", past_level=["yes", "yes yes yes", t, "yes no no", "no"], ma=[24, 71, ma, 161, ""]))
     assert "GO. The stop number is 96 mA" in m("yes yes yes") and "GO. The stop" in m("yes yes no yes yes yes") and "Not decided" in m("yes no yes yes yes") and "STOP. Try the other" in m("yes no no") and "STOP. Try the other" in m("yes yes no yes no yes") and "there is no stop number" in m("yes yes yes", "")

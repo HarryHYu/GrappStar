@@ -2,7 +2,7 @@
 
 24 December 2026. **All CALCULATED, nothing tried.** Push = along each drill, average over the first 2 cm, dart of 255 g, arms on their stops, no new motor and no bought part. Sums: `tricks/more_push.py`, results in `more_push.txt`.
 
-**Answer: fold the leg out in front of the nose and pull 1 N on the rope. That gives about 87 g instead of 26 g, and only programs change.** More than about 1 N of rope helps only after the points are 1 cm in; before that the dart slides.
+**Answer: fold the leg out in front of the nose and pull 1 N on the rope. That gives about 87 g instead of 26 g, and only programs change, plus something springy in the rope (see the end). Without that: leg only, 47 g.** More than about 1 N of rope helps only after the points are 1 cm in; before that the dart slides.
 
 ![All ways side by side, and the best one](img/more_push.png)
 
@@ -10,7 +10,7 @@
 |---|---|---|---|---|
 | Rope 5 N | +241 | rover | less, if it slides (GUESSED) | slides, then lifts the nose |
 | Rope 3 N | +157 | rover | the same | the same |
-| Leg out + rope 2 N | +116 | dart + rover | nothing, if it does not slide | only after 1 cm; 2.0 N tips it back |
+| Leg out + rope 2 N | +116 | dart + rover | nothing, if it does not slide | only after 1 to 2 cm; 2.0 N tips it back |
 | Rope 2 N | +111 | rover | nothing, if it does not slide | the same |
 | Sitting on the tail, rope slack | +72 | dart + rover | nothing known | needs a first bite and 2 N to get there |
 | **Leg out + rope 1 N** | **+62** | **dart + rover** | nothing, leg folds back | leg end may sink in soft soil |
@@ -44,10 +44,21 @@
 
 So it helps a lot in a dug bed. In settled soil and lawn it stays more no than yes.
 
-**Check it on a table first, 10 minutes, no soil:** arms down, both drill points on a kitchen scale, the nose on a book as high as the scale. Expected: about 112 g. Then the same with the leg out, its end on the book: about 188 g. If the second number is not clearly higher, forget the leg.
+**Check it on a table first, 15 minutes, no soil, no motor:** [TABLE_CHECK](TABLE_CHECK.md), with the plastic dart. We expect 95 g on the scale with the leg back and 180 g with the leg out.
 
-## Written down for the people who make the programs (nothing is changed yet)
+## The order of moves, for the dart's program (nothing is changed yet, all CALCULATED)
 
-1. **Dart program: leg out.** Arms to their stops first, as now. Then the leg swings out (178 degrees). The leg motor carries about 0.08 N m. When the tail has sunk 5 degrees, fold the leg back. The rule "arms never go down with the leg out" can stay. To check: leg motor and drills on at once, and that "tail is down" does not come too early.
-2. **Dart program: sitting on the tail.** Nose up more than 35 degrees: tell the rover to let the rope go slack.
-3. **Rover program: a steady 1 N, 2 N only after 1 cm.** Today's gentle wind-in goes in pulses, takes 3 N as "tight" and ends at 6 N. By these sums that slides or tips the dart. The rover cannot feel 1 N, so it needs a soft, springy piece in the rope (an idea, GUESSED).
+1. Lands, turns over, leg back: as now. **Rope: see below.** Arms down with the drills turning, as now.
+2. Arms on their stops: drills off, **leg out** over the nose, about 4 s without load, until it stands (165 mA) or 20 s. It lifts the nose about 9 mm and carries 0.08 of 0.21 N m. Then drills on again, at most 90 s.
+3. Note the tilt now. It should be about 21 degrees (26 without the leg).
+4. **Rope 1 N from the start.** 2 N only when the tail has sunk **3 degrees** (2 cm in). At 1 cm it is only 1.3 degrees: too little to trust.
+5. **Never 3 N at 2 cm:** 2.2 N already tips the dart back there, 2.3 at 3 cm, 2.6 at 4, 3.1 at 5. So 2 N is the most until the tilt is under 7 degrees.
+6. **Does it slide?** Not by shaking (the drills shake it all the time) and not by heading (it slides straight). The sign is: 4 cm of rope came in, and the tail sank less than 2 degrees. When it drills well, 4 cm of rope mean about 8 degrees. The dart reports the tilt, the rover knows the rope.
+7. It slides: stop the winch, drills go on for 20 s with the leg only. Still nothing: drills off, one new try 10 cm nearer, at most three tries.
+8. Turned by more than 10 degrees to one side: only one drill holds. Stop the rope (GUESSED).
+9. **Leg back at a tilt of 16 degrees** (3 cm in): from there the nose touches the ground again and the leg hangs in the air. Drills off for these 4 s, then on. The leg must be back before "tail is down" can count.
+10. Nose up by more than 35 degrees: rope loose at once, drills go on. It sits on its tail.
+
+**Can the winch hold 1 N? Not by feeling.** 1 N changes its current by 0.06 A, and that current jumps by 0.2 to 0.3 A by itself. One step winds in 10 mm, and a tight rope 5 m long needs under 1 mm to go from 0.5 to 1 N. So each step pulls until the dart slides, at 1.0 to 1.7 N. The rope's own weight gives only about 0.1 N (GUESSED 0.6 g for each metre). **As it is built today: rope loose, leg only, 47 g.**
+
+**What would give 1 N (an idea, GUESSED):** a household rubber band beside the last bit of rope at the dart, so that 20 cm of rope lie in a loop and the band is stretched instead. Right band: 100 g make it about 10 cm longer. Then one step of the winch is 0.1 N. A strong pull stretches the loop straight, and the rope carries it. To start: wind in until the dart just moves, then stop. The band keeps a bit less than the pull that slides it. To try: does the loop tangle in the throw?

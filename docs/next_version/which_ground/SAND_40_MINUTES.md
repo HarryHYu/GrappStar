@@ -6,14 +6,14 @@
 
 ## Some days before
 
-- [ ] An adult asks the owner, and for the cable plans at byda.com.au. **No pipe, no cable where we dig: the owner or byda.com.au says so. No answer yet: no pulls.**
+- [ ] An adult asks the owner, and for the cable plans at byda.com.au. **No pipe, no cable where we dig: the plans (byda.com.au) say so. No answer yet: no pulls.**
 - [ ] The evening before: page 11, with the same helper as tomorrow, **an adult.** Cart and load together 5 kg. **Leave the sticks tied on.** Helper's push from the table: ______ kg (no dry run: 0.7 and "guess"). 2 litres on the scale show ______ (about 2.0 kg). Lift them a little: the number must fall.
 - [ ] Bring: cart, load, pins, spare string, scale, 2 m of **your 1 mm line (no nylon, no elastic)**, small towel for the cord, light towel for shade, spade, ruler, phone and stand, this page, pages 2, 11 and 12, pen, **glasses for both**, closed shoes, hat, sun cream, water.
 
 ## At the beach, between 6 and 10 in the morning
 
 1. **Not at 35 °C or more, in rain, wind or thunder.** Look for glass. **One trench, 120 x 50 cm, 12 cm deep, filled with the dry top sand from around it** (page 12).
-2. **Five pulls: TURNED, LOCKED, TURNED, LOCKED, TURNED.** Each in the trench, stirred down to its floor and level. TURNED: sticks to 10 o'clock, pins in, dig in to the axles, pins out just before the pull. LOCKED: sticks at 11, pins in their holes, dig in, the helper lets go of the sticks. Film: ruler beside a front wheel for 3 seconds, then the scale.
+2. **Five pulls: TURNED, LOCKED, TURNED, LOCKED, TURNED.** Each in the trench, stirred down to its floor and level. **Cut it with the ruler: a step stands? That sand out, dry sand in, cut again.** TURNED: sticks to 10 o'clock, pins in, dig in to the axles, pins out just before the pull. LOCKED: sticks at 11, pins in their holes, dig in, the helper lets go of the sticks. Film: ruler beside a front wheel for 3 seconds, then the scale.
 3. **You count aloud "one, two, three, four", and pull 1 cm with each number.** TURNED: the helper brings the sticks to 2 o'clock in the same time. Write the highest kg.
 4. **Stop: turned at 6 kg, locked at 15 kg,** or when the rear wheels lift, something cracks or the cord frays, or somebody shouts stop. At a stop number write it and "limit": the pull counts.
 5. **Glasses on. Towel over the cord. Nobody in line with it:** you stand beside it, the helper kneels behind the cart, to one side. Never wrap it round a hand. All others 3 m away. The cart feels warm? Into the shade.
@@ -33,7 +33,7 @@
 | Your three T | You may say |
 |---|---|
 | **All three under 2.1 kg** | "In three pulls it looked possible" |
-| **All three over 2.9 kg** | "In three pulls it looked too hard" |
+| **All three over 2.9 kg, and every cut ran flat** | "In three pulls it looked too hard" |
 | **Anything else** | "Three pulls did not show it." This comes often, and it is fine |
 
 **Both L higher than all three T?** Then also: "The locked cart needed more in every pull, in the first 4 cm." If both kinds were the same, luck would show this on 1 of 10 days. **The one next step is always the same: do morning 1 as planned.** Print nothing and give up nothing because of these five.

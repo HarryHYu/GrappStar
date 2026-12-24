@@ -5,9 +5,9 @@ CORE = what every honest entry needs. Only what is left over goes to more tests,
 import random, sys
 CORE = dict(drill=1.5, again=1.0, dart=5.0, film=3.0, write=4.0, hand_in=1.5); SHORT = dict(CORE, dart=1.0, again=0.)          # short: only leg, caps and tape (thin folder, page 10), and three tries of each line
 CONRAD = dict(drill=1.5, again=1.0, screw=1.5, dart=5.0, film=5.0, write=3.0, go=3.0); CSHORT = dict(CONRAD, dart=1.0, again=0.)
-MORE = dict(screw=1.5, sand=4.75, garden=9.0); PRINTS = dict(screw="02, 46 min", garden="01a, 2 h 52", sand="none with a toy cart")
+MORE = dict(screw=1.5, sand=5.25, garden=9.0); PRINTS = dict(screw="02, 46 min", garden="01a, 2 h 52", sand="none with a toy cart")
 STARTS = ((27, "27 December"), (30, "30 December"), (33, "2 January"), (36, "5 January"), (39, "8 January")); END, CEND = 44, 38          # day 32 = 1 January; the 13th and the 7th are for handing in
-G = dict(day=(1.5, 4.5), trouble=1.25, adult=.80, rain=.25, sandrain=.35, plans=(3, 9), yes=.5, yeslag=(1, 10), toy=.5, answer=(3, 12), answers=.7)
+G = dict(day=(1.5, 4.5), trouble=1.25, adult=.80, rain=.25, sandrain=.39, plans=(3, 9), yes=.5, yeslag=(1, 10), toy=.5, answer=(3, 12), answers=.7)
 def play(s, seed=1, N=40000, **k):
     g = dict(G, **k); R = random.Random(seed); c = dict(core=0, short=0, screw=0, sand=0, garden=0, half=0, conrad=0, cshort=0)
     for _ in range(N):

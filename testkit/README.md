@@ -81,7 +81,7 @@ In this order. The times are guesses, nobody has done the tests yet.
 
 These results would prove the sums wrong: a dug bed over 35 N, settled soil under 20 N, dry sand 16 N or more. `analyse.py` says so by itself. A wrong prediction is a good result too. Do not change the prediction afterwards.
 
-The stick column was made wider on 24 December 2026, before anybody pulled anything. Two formulas for a stick differ by four times. Tests by others on about 20 concrete posts of the same proportions fit the higher one, but a garden is not their ground.
+The stick column was made wider on 24 December 2026, before anybody pulled anything. Two formulas for a stick differ by four times. Tests by others on about 20 concrete posts of the same proportions fit the higher one, but a garden is not their ground. Steel tines of others, 15 cm deep, fit the lower one (docs/next_version/anchor_tests/LOW_END.md).
 
 **What the stick can tell:** which soil is stronger, how much a day or rain changes, and whether your ground is far from what we assumed. **What it cannot tell:** the number for the dart. The dart may hold a quarter of the stick or one and a half times the stick, and that is wider than the dart's own column above. After 5 or more pulls with both in the same soil you have your own ratio. Use that one.
 

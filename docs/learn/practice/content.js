@@ -471,7 +471,7 @@ const QUESTIONS = [
     nudge: 'What came out when all guesses went into one sum? Say the answer first.',
     pts: ['Most likely not. That is our own answer.',
       'For a stuck 3 kg rover: in 58 of 100 imagined places no machine of ours is worth building.',
-      'In 32 it is a scoop that a person lays down by hand before the crossing. In 10 it is a small screw.',
+      'In 32 it is a scoop that a person lays down by hand before the crossing. In 10 it is a small screw, in none if our lower sum for soil is right.',
       'Nothing that is thrown is among them.',
       'These are guesses pushed through a sum. The garden and the sand decide.'],
     f: ['Then what was the work good for?', 'This needs your own words. A fact that can help: more than 200 guesses were written down before the first test, so every test can prove you wrong.'],

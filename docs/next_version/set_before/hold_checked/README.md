@@ -4,6 +4,8 @@
 
 > **Corrected on 24 December, second time: the hold stands, the depth does not.** The depths here still used our "kind" way of turning the screw in. Tests by others refute it ([TURNING.md](../../drill_bite/turning/TURNING.md)): a turning tip in soil keeps 13 to 50 % of the push. With that the screw of a 3 kg rover stops after 26 mm (short point) or 36 mm (long) in settled soil, and gets all the way in only in 0 to 2 of 100 cases, not 43. The table "New numbers for the rovers" is replaced. The formula, its correction and "all the way in it holds" are not touched.
 
+> **Corrected on 24 December, third time: "the low one is wrong for garden soil" was too strong.** Another test was found later: steel tines 10 and 51 mm wide, 15 cm deep, in sandy clay loam with its strength measured. The 10 mm one held 160 N, our high sum says 741, the low one 148 ([Manuwa and Ademosun 2007](https://cigrjournal.org/index.php/Ejounral/article/download/843/837/837)). So the tests in the table below speak for the high sum, this one clearly for the low one. The high one stays our best guess, but the screw must be judged with both: with the low one it holds 2.5 kg in 1 of 100 places ([both ends](../../anchor_tests/LOW_END.md)).
+
 ## The answer
 
 1. **The friendly formula is the right one. The low one is wrong for garden soil.** In soil that both sticks and rubs, the measured force was **1.1 times** the high formula and **3.9 times** the low one. The low formula does not let rubbing help the sticking. It should not be used for the screw any more.

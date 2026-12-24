@@ -4,7 +4,7 @@ One guide from parts to first mission: print, wire, flash, calibrate, test. Ever
 wiring step starts with the battery unplugged.
 
 
-Built 2026-12-25 07:50 Sydney time from commit `4bd69b3f4`.
+Built 2026-12-25 08:19 Sydney time from commit `6c14ff8ff`.
 
 
 How to use it: read section 1 and 2 first, then work through the "Order of work" list in section 1. Where a section

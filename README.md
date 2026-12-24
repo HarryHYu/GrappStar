@@ -15,7 +15,7 @@ turn itself upright and screw two drills into the ground. The rover should then 
 | You are the AI in the student's chat, and a message or a photo came? | [How to answer, and what it means](docs/build/answers/ANSWERS.md), and [when a photo or a film comes](docs/build/WHEN_A_PHOTO_COMES.md). Before anything else here |
 | What was really measured? | Nothing of the present machine. Motor currents, a camera, cable and radio tests of bare boards: [section 10 of the report](docs/report/GrappStar_Report.md#10-what-was-really-built-and-measured) |
 | May I copy it, print it, use the code? | No, not yet: [no licence has been chosen](#licence). You may look |
-| Where are the drawings? | There are 3D files and pictures, no full drawing with all sizes. Dart: [print files](kedge/pack_v37), [how it goes together](kedge/pack_v37/KEDGE_v37_build_in_pictures.pdf), [source](kedge/kedge_v37.py). Launcher: [print files](base/print_sets/ready), [source](base/cad) |
+| Where are the drawings? | Dart: [one page with its sizes](docs/build/dart_drawing/DART_SIZES.pdf), [print files](kedge/pack_v37), [how it goes together](kedge/pack_v37/KEDGE_v37_build_in_pictures.pdf), [source](kedge/kedge_v37.py). Launcher: no drawing with sizes yet, [print files](base/print_sets/ready), [source](base/cad) |
 | Can I run something? | Yes, a whole pretend mission on your own computer: [four lines](#try-it-without-any-hardware) |
 | Is there a test without the machine? | Yes, [a stick and a luggage scale](testkit/protocols/T9_stick.md) |
 | My own rover gets stuck. What helps? | Mostly good wheels: [one page](docs/next_version/wheels_first/one_page/WHEELS_IN_SAND.pdf). Then [seven questions](docs/next_version/which_way/DECIDE.md) |
@@ -50,6 +50,10 @@ None of these five steps has been done with real parts.
 4. **Pull.** The same motor turns backward and winds in the line. Once the dart's arms are all the way down they press on solid stops in its frame, so no small motor has to hold the load.
 5. **Come home.** The drills unscrew, the arms fold up, and the winch pulls the dart back into the launcher.
 
+![The dart from the side and from above in plain lines, with ten sizes in millimetres and its weight](docs/build/dart_drawing/dart_sizes.png)
+
+*Drawn from the true shapes of the plastic dart that is printed. One page to print, 1 : 1: [DART_SIZES.pdf](docs/build/dart_drawing/DART_SIZES.pdf).*
+
 | The dart, turned round once | The dart, taken apart |
 |---|---|
 | ![The dart turning, a picture made by the computer](docs/media/dart_turning.webp) | ![All parts of the dart, one above the other, a picture made by the computer](docs/media/dart_exploded.jpg) |
@@ -79,7 +83,7 @@ None of these was measured on the present machine.
 | Turns itself upright | on smooth ground, level or sloping by up to 15 degrees, in soil that lets the drills in: after 1409 of 1410 landings (1410 on some computers). On 20 degrees: 207 of 240. On clods, in furrows and against walls it fails more often | simulated with dart program 4.8, not tested with a real dart yet |
 | Time to drill in | 9 to 15 seconds | calculated |
 | Turning force for one drill, all the way in, settled garden soil | needs 0.05 to 0.14 N m; the program stops the motor at about 0.087 | calculated ([section 4.1](kedge/soil/SOIL_CHECK.md#41-torque)). What the motor gives was worked out from its current, never measured |
-| Hold in settled, moist garden soil | **2 or 10 N** at the depth the drills are expected to reach: two sums that do not agree ([hold against depth](docs/next_version/drill_bite/hold_there/HOLD_THERE.md)). Only with the drills all the way in, 0 or 1 of 100 places: about 38 N (4 kg on a luggage scale), likely 20 to 60 N | calculated by the same tool, never tested |
+| Hold in settled, moist garden soil | **2 or 10 N** at the depth the drills are expected to reach, newest count rather 2 or 5: two sums that do not agree ([hold against depth](docs/next_version/drill_bite/hold_there/HOLD_THERE.md)). Only with the drills all the way in, 0 or 1 of 100 places: about 38 N (4 kg on a luggage scale), likely 20 to 60 N | calculated by the same tool, never tested |
 | Hold in a freshly dug garden bed | about 17 N, likely 10 to 28 N | calculated, only if the drills get in (open question) |
 | Hold in damp sand | about 14 N, likely 8 to 25 N | calculated, only if the drills get in (open question) |
 | Hold in dry sand | about 6 N, likely 3 to 14 N | calculated, only if the drills get in (open question) |
@@ -88,7 +92,7 @@ None of these was measured on the present machine.
 | Pull that a stuck 5 kg rover needs, dry sand, sunk to its axles, without a launcher | wheels turned slowly: about 15 N (0 to 40). Wheels locked: about 65 N (40 to 115) | a guess out of rules and tests by others: [how hard to pull](docs/report/HOW_HARD_TO_PULL.md) |
 | Pull that tips a 5 kg rover, our 6 kg launcher on top, wheel base 30 cm, onto its nose | about 27 N | calculated, [side view with sizes](docs/rover/MOUNTING_SHEET.pdf) |
 
-"Settled, moist garden soil" is an assumption: cohesion 3 to 8 kPa, friction angle 27 to 33 degrees, 14 to 18 kN/m³ ([all soils](kedge/soil/SOIL_CHECK.md#34-ranges), [the wedge with its sizes](kedge/soil/wedge.png)). Nobody has measured our garden.
+"Settled, moist garden soil" is an assumption: cohesion 3 to 8 kPa, friction angle 27 to 33 degrees, 14 to 18 kN/m³ ([all soils](kedge/soil/SOIL_CHECK.md#34-ranges), [the wedge with its sizes](kedge/soil/wedge.png)). Moist means a day or two after rain: [wet lets the drills in and holds less, dry keeps them out](docs/next_version/drill_bite/hold_there/HOLD_THERE.md#wet-and-dry). Nobody has measured our garden.
 
 **First the drills must get in, and by our sums they seldom do.** What failed so far, and how we noticed: [section 6 of the report](docs/report/GrappStar_Report.md#6-where-we-were-proved-wrong).
 
@@ -101,7 +105,7 @@ None of these was measured on the present machine.
 **What the hold would mean.** On a 30 degree slope with wheels that roll freely but do not push, 38 N would move about 5 to 6 kg, rover and launcher together. The launcher alone would weigh about that much.
 The line would also pull high up, 55 cm above the ground, so by our sums a light rover can fall onto its nose before the anchor lets go, and the program does not notice it
 ([launcher and rover as one machine](docs/rover/ROVER_FIT.md)). So today this is a demonstrator and a measuring tool, not a rescue product. At best it could help a rover whose own wheels still do
-most of the work. **Most likely none of our machines is worth building** for a 3 kg rover: in 58 of 100 imagined places, by guesses put into one sum ([which way](docs/next_version/which_way/README.md)). What would count for a next one: [what counts today](docs/next_version/README.md).
+most of the work. **Most likely none of our machines is worth building** for a 3 kg rover: in 58 of 100 imagined places, by guesses put into one sum ("worth building" = it would pass our own strict test marks; in about half of the 58 the scoop or the screw might still have held, by the same sum) ([which way](docs/next_version/which_way/README.md)). What would count for a next one: [what counts today](docs/next_version/README.md).
 
 The sums and their weak points are in the [report](docs/report/GrappStar_Report.md). How the hold was worked out: [kedge/soil/SOIL_CHECK.md](kedge/soil/SOIL_CHECK.md).
 

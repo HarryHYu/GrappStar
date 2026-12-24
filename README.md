@@ -3,7 +3,7 @@
 GrappStar is a student's design for a rover that is meant to pull itself out when its wheels spin. A launcher on the rover throws a small dart on a thin line; the dart should land,
 turn itself upright and screw two drills into the ground. The rover then winches itself toward the dart, the dart unscrews, and the line brings it home for the next throw.
 
-> **Honest state, 24 December 2026: nothing has been thrown, drilled or pulled yet.** Every number on this page is calculated. The launcher is not printed yet. A plastic test
+> **Honest state, 24 December 2026: nothing has been thrown, drilled or pulled yet.** Every number on this page is calculated ([the list](docs/NUMBERS.md)). The launcher is not printed yet. A plastic test
 > build of the dart is printed, but not put together. What is real so far: a plastic print of the dart before this one, motors running on a breadboard, and radio and cable tests of
 > the bare circuit boards.
 >

@@ -13,6 +13,28 @@ def memory_gb(path="/proc/meminfo"):
         return None
 
 
+# The maker's limits for this Jetson (NVIDIA, Jetson Linux Developer Guide 36.5, Thermal Specifications, Orin NX / Nano): from 99.0 degrees it
+# makes itself slower, at 104.5 it switches itself off. We speak up sooner.
+WARM, HOT = 85, 95
+
+
+def chip_c(root="/sys/class/thermal"):
+    """the hottest sensor of the chip, degrees C, or None (another computer, no sensor)"""
+    import glob
+    v = []
+    for d in glob.glob(root + "/thermal_zone*"):
+        try:
+            with open(d + "/type") as f:
+                if not f.read().strip().endswith("-thermal"):
+                    continue
+            with open(d + "/temp") as f:
+                v.append(int(f.read()) / 1000.0)
+        except (OSError, ValueError):                            # a part that sleeps gives no answer
+            continue
+    v = [x for x in v if 0 < x < 130]
+    return max(v) if v else None
+
+
 def look_ms():
     """Time for one look at the motion, on a made-up picture"""
     import numpy as np
@@ -89,7 +111,9 @@ def report(want=None):
             L.append((True if fps >= 10 else None if fps >= 4 else False, "Pictures", "%.0f a second%s" % (fps, "" if fps >= 10 else ", few: switch more light on")))
             L.append((True if 40 <= light <= 210 else None, "Light", "good" if 40 <= light <= 210 else "dark: switch a lamp on" if light < 40 else "very bright: turn away from the window"))
         ms = look_ms()
-        L.append((True if ms < 100 else None if ms < 300 else False, "Speed", "one look takes %.0f thousandths of a second%s" % (ms, "" if ms < 100 else ", slow: close other programs")))
+        c = chip_c()
+        hot = "" if c is None else ". The chip has %.0f degrees%s" % (c, "" if c < WARM else ", hot: out of the sun, nothing on it or in front of its fan, the room under 35 degrees")
+        L.append((False if ms >= 300 else None if ms >= 100 or c is not None and c >= WARM else True, "Speed", "one look takes %.0f thousandths of a second%s%s" % (ms, "" if ms < 100 else ", slow: close other programs", hot)))
     g = memory_gb()
     L.append((None, "Memory", "not known") if g is None else (True if g[0] > 1 else None, "Memory", "%.1f of %.1f GB free%s" % (g[0], g[1], "" if g[0] > 1 else ", little: close the web browser")))
     bad = [n for ok, n, _ in L if ok is False]

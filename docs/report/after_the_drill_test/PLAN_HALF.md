@@ -2,19 +2,20 @@
 
 **Good, "sometimes" is an answer, and a useful one: it says where the drill stops working.** It is not a small yes and not a small no. It stays HALF, whatever the next tries say.
 
-**This is your plan if** neither YES nor NO fits: only with 300 g or 1 kg, only in the dug bed, not on the "flat" line, or it stops between 1 and 2 cm. Also if the WRONG way went as deep (your hand did it), or if three tries said yes and then fewer than 5 of 10. Test not done when the calendar says "choose your door"? Work with this plan and do the test in the first dry hour.
+**This is your plan if** neither YES nor NO fits: only with 300 g or 1 kg, only in the dug bed, not on the "flat" line, or it stops between 1 and 2 cm. Also if the WRONG way went as deep (your hand did it), or if three tries said yes and then fewer than 5 of 10 (leaning with 150 g, or flat with 70 g). Test not done when the calendar says "choose your door"? Work with this plan and do the test in the first dry hour.
 
 | Which "sometimes" is yours? Take the first line that fits | Say this to an adult, with your numbers |
 |---|---|
 | the WRONG way went as deep | "My hand pushed it in, not the thread." |
 | 150 g, ordinary ground: leaning yes, flat no | "It goes in when I hold it steep. The dart lies flat, and flat it does not go in." |
+| 150 g yes, but flat with 70 g under 5 of 10 | "The push is missing at the start." Next question: a longer or heavier dart, or a first bite by the swing of the arm itself? |
 | 150 g: only in the dug bed | "It goes in in dug soil, not in the garden as it is." |
 | only with 300 g or 1 kg | "It goes in only when I push harder than the dart can." |
 | never past 2 cm, but over 1 cm | "It starts and then it stops." |
 
 **After each of them: "So the anchor does not work yet. Now we measure why. We build nothing on it."**
 
-**What is true now, if it was not your hand.** The thread works, the push is missing. The dart can give about 160 g on each drill (calculated). Do not say the 38 N any more. A yes in the dug bed is a yes for dug soil only.
+**What is true now, if it was not your hand.** The thread works, the push is missing. At the start the dart can give about 65 g on each drill, once they are 2 cm in 130 to 180 g (calculated). Do not say the 38 N any more. A yes in the dug bed is a yes for dug soil only.
 
 | In the calendar | What you do behind this door | Have ready |
 |---|---|---|

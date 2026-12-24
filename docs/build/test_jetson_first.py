@@ -21,7 +21,7 @@ def test_messages_are_real():
     src = {f: (ROOT / f).read_text(encoding="utf-8") for f in ("jetson_smart/smart_rover/__main__.py", "jetson_smart/smart_rover/demo.py", "jetson_smart/smart_rover/check.py", "scripts/get.sh")}
     for word, f in (("numpy is too new", "jetson_smart/smart_rover/__main__.py"), ("does not let you use the camera", "jetson_smart/smart_rover/demo.py"), ("I see no camera", "jetson_smart/smart_rover/demo.py"),
                     ("none gives a picture", "jetson_smart/smart_rover/demo.py"), ("CAMERA BUSY", "jetson_smart/smart_rover/demo.py"), ("CANNOT TELL", "jetson_smart/smart_rover/demo.py"), ("STUCK", "jetson_smart/smart_rover/demo.py"),
-                    ("READY", "jetson_smart/smart_rover/check.py"), ("this folder is on another branch", "scripts/get.sh"), ("DONE", "scripts/get.sh")):
+                    ("READY", "jetson_smart/smart_rover/check.py"), ("Type: mv", "scripts/get.sh"), ("DONE", "scripts/get.sh")):
         assert word in J.PAGE and word in src[f], word
     assert (ROOT / "jetson_smart/start.py").is_file() and "sudo adduser $USER video" in J.PAGE and "sudo adduser $USER video" in src["jetson_smart/smart_rover/demo.py"]
 

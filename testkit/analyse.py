@@ -524,7 +524,7 @@ def bite_of(q):
 
 def do_s2(rows):
     """One drill, turned by hand. The door is the one of docs/report/after_the_drill_test."""
-    S, out = SMALL, dict(lines=[], door="few", road="", again="", thread="")
+    S, out = SMALL, dict(lines=[], door="few", road="", again="", start="", thread="")
     if not use(rows):
         return out
     L = {}
@@ -547,11 +547,14 @@ def do_s2(rows):
         out["thread"] = "pulls" if L[a]["deep"]["median"] - L[w]["deep"]["median"] >= S["wrong_mm"] else "hand"
     if out["door"] == "yes" and out["thread"] != "pulls":
         out["door"] = "hand" if out["thread"] == "hand" else "few"
-    x = [L.get(("repeat", k)) for k in ("ordinary|150|45", "ordinary|150|20")]
+    # behind door YES: leaning with 150 g, flat with 70 g, which is what the dart has at the start (drill_bite/turning/start70.txt). Ten flat ones with 150 g, the older sheet, can still say no, but no longer yes
+    x = [L.get(("repeat", k)) for k in ("ordinary|150|45", "ordinary|70|20", "ordinary|150|20")]
     full = [q for q in x if q and q["n"] >= S["again_n"]]
+    if x[1] in full:
+        out["start"] = "possible" if x[1]["yes"] / x[1]["n"] >= S["again_share"] else "missing"
     if any(q["yes"] / q["n"] < S["again_share"] for q in full):
         out["again"] = "fell"
-    elif len(full) == 2:
+    elif x[0] in full and x[1] in full:
         out["again"] = "held"
     if out["door"] == "yes" and out["again"] == "fell":
         out["door"] = "half"
@@ -672,18 +675,33 @@ def do_s8(rows):
     return o
 
 
+def bite_words(start, yes, no):
+    """one line of the drops in words. enter_sums.js says the same"""
+    n, goal, ten = yes + no, SMALL["bite_pass"], SMALL["bite_n"]
+    if start == "air100" or n >= ten and yes >= goal:
+        return f"{yes} of {n} bitten"
+    if yes >= goal:
+        return f"{yes} of {n} bitten so far, that is enough"
+    if no > ten - goal:
+        return f"{yes} of {n} bitten. {no} misses, {goal} of {ten} cannot be reached"
+    return f"{yes} of {n} bitten so far, still open"
+
+
 def do_s9(rows):
-    """Does the small scoop bite? Row A decides, then B, then C (docs/next_version/which_way/DOES_IT_DIG_IN). D decides nothing."""
+    """Does the small scoop bite? Line A decides, then B, then C (docs/next_version/which_way/DOES_IT_DIG_IN, thin folder page 9). A line is over as soon as
+    8 have bitten (more tries cannot undo it) or 3 have not (8 of 10 cannot be reached any more). D, from 1 m, is not asked any more and decides nothing."""
     S, out = SMALL, []
     for (mat,), g in groups(use(rows), "material").items():
         L = {}
         for (k,), h in groups(g, "start").items():
             h = sorted(h, key=lambda q: q.get("nr", 0))
-            L[k] = dict(start=k, n=len(h), yes=sum(q["bite"] == "yes" for q in h[:S["bite_n"]]), upside=sum(q["bite"] == "upside" for q in h[:S["bite_n"]]), guess=next((q["guess"] for q in h if "guess" in q), None))
+            yes = sum(q["bite"] == "yes" for q in h[:S["bite_n"]])
+            no = min(len(h), S["bite_n"]) - yes
+            L[k] = dict(start=k, n=len(h), yes=yes, no=no, over=yes >= S["bite_pass"] or no > S["bite_n"] - S["bite_pass"], say=bite_words(k, yes, no), upside=sum(q["bite"] == "upside" for q in h[:S["bite_n"]]), guess=next((q["guess"] for q in h if "guess" in q), None))
         o = dict(material=mat, date=dates(g), lines=[L[k] for k in sorted(L)], next="few", row="air30")
         for k, yes in (("air30", "strong"), ("hand", "lies"), ("coins", "weak")):
             o["row"] = k
-            if k not in L or L[k]["n"] < S["bite_n"]:
+            if k not in L or not L[k]["over"]:
                 o["next"] = "few"
                 break
             o["next"] = yes if L[k]["yes"] >= S["bite_pass"] else "no"
@@ -1220,8 +1238,8 @@ WHEELS = dict(few="Fewer than eight whole rounds yet.", over="Rounds with 650 g 
 
 
 RIBS = dict(few="Fewer than three pairs.", sign="A good sign, no proof: five pairs are planned.", helps="They help this cart.", wrong="Not farther: we were wrong.", easy="Both come 8 cm or more: too easy. Let the cart drag a full half litre bottle and start again.", open="Farther in most pairs, not in all. The sheet has no rule for that.")
-STARTS = dict(air30="A, from 30 cm", hand="B, set down by hand", coins="C, by hand with 8 g of coins", air100="D, from 1 m (decides nothing)")
-BITES = dict(few="The next row is not finished.", strong="A strong yes: print the big one.", lies="It bites, it only does not land well. Print the big one.", weak="A weak yes: you may print the big one.", no="Do not print the big one.")
+STARTS = dict(air30="A, from 30 cm", hand="B, set down by hand", coins="C, by hand with 8 g of coins", air100="from 1 m (decides nothing)")
+BITES = dict(few="Not decided: the next line is not finished. It ends at 8 bites or at 3 misses.", strong="A strong yes: print the big one.", lies="It bites, it only does not land well. Print the big one.", weak="A weak yes: you may print the big one.", no="Do not print the big one.")
 
 
 def winch_report(R):
@@ -1243,7 +1261,7 @@ def winch_report(R):
         a = R["S8"]
         o += ["### S8 Ribs on the wheels", "", f"- Ribs came farther in {a['wins']} of {a['n']} pairs. Middle: smooth {a['smooth']['size']['median']:.1f} cm (predicted 0 to 4), ribs {a['ribs']['size']['median']:.1f} cm (predicted 6 to 10). " + RIBS[a["verdict"]], ""]
     for a in R["S9"]:
-        o += [f"### S9 Does the small scoop bite? {a['material']}", ""] + [f"- {STARTS[q['start']]}: {q['yes']} of {min(q['n'], 10)} bitten" + ("" if q["guess"] is None else f" (own guess {q['guess']:g} of 10)") + "." for q in a["lines"]] + ["- " + BITES[a["next"]], ""]
+        o += [f"### S9 Does the small scoop bite? {a['material']}", ""] + [f"- {STARTS[q['start']]}: {q['say']}" + ("" if q["guess"] is None else f" (own guess {q['guess']:g} of 10)") + "." for q in a["lines"]] + ["- " + BITES[a["next"]], ""]
     for a in R["S4"]:
         o += [f"### S4 The hand winch and the stuck cart, soil {a['soil_no']:.0f}, {SOIL[a['soil']]}", ""]
         o += table(["Pull", "Tries", "Highest pull (kg)", "Came out, anchor slipped under 10 cm", "Own guess (kg)", "Predicted (kg)"],

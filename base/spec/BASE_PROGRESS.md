@@ -38,7 +38,7 @@ test in stages. It is done on the computer. Nothing of it has been printed yet.
 | The printed red bar (mesh out of plate 4c) in both windows of the printed rail (out of plate 4b) | goes in from the left without touching, 0.6 mm play up and down, 0.8 along the rail; holds 18 times the pull of three springs |
 | What holds it together (`physics/holds.py`) | lowest factor 2.4 (one post of the gear stand, and the deck screws of the stand and the motor plate, when the filament fuse breaks); with 30 % infill on the plates where it is allowed 1.9 (the same screws) |
 | Gears and shafts (`physics/d51.py`, `physics/motor_chain.py`) | lowest: teeth of the three equal gears (PLA) 1.9 against the value for many pulls at 75 N (the line is never pulled over 50 N), 1.7 against one strong load when the fuse breaks |
-| Does it stand still without screws (`physics/kick.py`) | 2, 4, 6 kg on the deck for 1, 2, 3 springs in stage 4 (hops 11 mm at most); nothing in stage 5 (23 mm with three springs) |
+| Does it stand still without screws (`physics/kick.py`) | 2, 4, 6 kg on the deck for 1, 2, 3 springs in stage 4 (hops 7 mm at most); nothing in stage 5 (17 mm with three springs) |
 | Print pack: 24 plates, sliced for real | no supports, no floating islands, no closed voids; the plates are the model |
 | Fit of the dart, from the dart's side (`kedge/launcher_fit.py ../kedge/out37`, a step of the full run now; with the dart's line and the loop of its ON plug) | FITS, 765 states, no overlap but the pressed contact lever (0.4 mm3). Report: `out/d51/launcher_fit_v37.json` |
 | Dart on its seat (`tools/dart_seat.py`) | touches the yoke behind and below within 0.1 mm, 0.4 mm play at most to the sides, free upward |

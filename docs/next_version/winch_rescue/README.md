@@ -67,7 +67,7 @@ Friction and the pencil's strength (40 MPa) are GUESSED. One turn brings 14 cm o
 
 - **Foot:** 2 screws M3 x 8 through the winch's front wall, 4 into the deck of the test cart (63 mm behind its middle, 20 and 40 mm to both sides). On a wooden board: 3 mm wood screws.
 - **Crank:** 1 screw M3 x 8 from the side, as with the long one. Hole for the pencil 8.5 mm.
-- **Checked in the shapes** of the real test cart (`docs/next_version/test_cart/cart.py`): nothing overlaps, the crank passes wheels, axles and locking pins by 13.7 mm all the way round, the line touches nothing before the front edge. `parts.py` checks this again each time it runs; it needs the cart's folder beside this one.
+- **Checked in the shapes** of the real test cart (`docs/next_version/test_cart/cart.py`): nothing overlaps, the crank passes wheels, axles and locking pins by 15.7 mm all the way round, the line touches nothing before the front edge. `parts.py` checks this again each time it runs; it needs the cart's folder beside this one.
 - **Only up to about 4 kg.** Bottles do not fit beside the winch. Three bags of sand do, about 3 to 3.5 kg (volume times 1.6, GUESSED). 5 kg is not solved.
 - The cart has a round lip (radius 4 mm) where the line slides under its front edge.
 

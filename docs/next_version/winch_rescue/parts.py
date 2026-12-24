@@ -80,10 +80,10 @@ def crank():
 
 
 def crank_place(P, deg=0.0):
-    """Crank on the winch's six sided end -> cart frame."""
+    """Crank on the winch's six sided end -> cart frame. CRANK_FACE: the new shaft (D70) says itself where the crank stands, so that its screw meets the hole."""
     n = W.N(P)
     Md = tf.mul(tf.T(W.U_D, -n["Y0"], n["w_d"]), tf.Rx(-90))
-    return tf.mul(to_cart(), Md, tf.T(0, 0, W.GEAR_HUB_Y0 - 0.5 + 12.5), tf.Rx(180), tf.Rz(deg))
+    return tf.mul(to_cart(), Md, tf.T(0, 0, getattr(W, "CRANK_FACE", W.GEAR_SCR_Y + 6.0)), tf.Rx(180), tf.Rz(deg))
 
 
 # ------------------------------------------------------------------------------------------------ print file, pictures
@@ -179,7 +179,7 @@ def sheet():
         ("h", "Build it, stop in time, write it down"),
         ("p", "**You need:** the winch of plate 1 with 3 m of line, the two new parts (winch_rescue_PLA, 1 h 55, 55 g), 7 screws M3 x 8, 3 pencils, a luggage scale, the printed test cart with three bags of sand. **Weigh it all together: 3 kg. Lighter? Do not start, it tips too early.** Also: hammer, a stick 2 cm thick and 40 cm long, plastic lid, ruler, brush, cloth, cord to tie the bags, pen, screwdriver, glasses for everybody. No gloves at the crank and the collar."),
         ("imgs", [(img("cart.jpg"), "The crank is on the left."), (img("pencil.jpg"), "The pencil, for a pause only.")], 125),
-        ("n", ["**Build.** Foot to the winch's front wall, 2 screws from inside. Foot to the back of the cart, 4 screws. Short crank on, 1 screw. The line leaves at the BOTTOM of the drum, goes through the left window of the deck and out over the round lip under its front edge. Pen mark on the line 40 cm from its knot: the mark never leaves the drum.",
+        ("n", ["**Build.** Foot to the winch's front wall, 2 screws from inside. Foot to the back of the cart, 4 screws. Short crank on until you see the shaft's hole through its own, 1 screw (no hole? one side further round). The line leaves at the BOTTOM of the drum, goes through the left window of the deck and out over the round lip under its front edge. Pen mark on the line 40 cm from its knot: the mark never leaves the drum.",
                "**Anchor** 1.5 m in front, by hand: a stick 2 cm thick, 20 cm deep. Scale between line and anchor. **Pull the hook by hand, let go: the number must fall again.** Not? Hold function off.",
                "**Crank** slowly: down at the front, up at the back. The finger on the orange collar only until it takes the drum along, while the line is still LOOSE. Line tight: no finger near it. "]),
         ("box", "**STOP at 5 kg on the scale. Stop means: hold the crank, then turn it slowly BACK until the line is loose.** Also when a rear wheel lifts, the anchor moves or plastic turns white. (Pull 0: 2.5 kg.) "

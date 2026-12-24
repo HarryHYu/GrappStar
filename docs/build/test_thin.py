@@ -61,7 +61,7 @@ def test_plain(m, f):
 def test_the_short_forms_are_enough_for_the_programs(tmp_path):
     """one number for each try is left. The programs must still give their answer"""
     sys.path[:0] = [R + "/testkit", R + "/docs/next_version/anchor_tests/first_numbers"]; import analyse as A, small_tests as S
-    row = lambda g, p, l, mm, go, way="right": dict(part="first", ground=g, push_g=p, lean_deg=l, way=way, mm10=None, mm20=None, mm40=mm, going=go)
+    row = lambda g, p, l, mm, go, way="right": dict(part="first", ground=g, push_g=p, lean_deg=l, way=way, wet="moist", mm10=None, mm20=None, mm40=mm, going=go)
     three = lambda *a, **k: [row(*a, **k)] * 3; clean = lambda rows: [{k: x for k, x in r.items() if x is not None} for r in rows]; say = lambda rows: S.bite(clean(rows), A)["sentence"]
     low = three("ordinary", 150, 45, 4, "no") + three("ordinary", 150, 20, 3, "no") + three("ordinary", 150, 45, 3, "no", way="wrong")
     assert "Plan YES" in say(three("ordinary", 150, 45, 41, "yes") + three("ordinary", 150, 20, 33, "yes") + three("ordinary", 150, 45, 4, "no", way="wrong") + three("ordinary", 1000, 45, 60, "yes"))

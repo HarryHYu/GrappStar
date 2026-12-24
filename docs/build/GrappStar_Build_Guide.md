@@ -4,7 +4,7 @@ One guide from parts to first mission: print, wire, flash, calibrate, test. Ever
 wiring step starts with the battery unplugged.
 
 
-Built 2026-12-24 12:43 Sydney time from commit `7f327453`.
+Built 2026-12-24 12:45 Sydney time from commit `35e5f964`.
 
 
 How to use it: read section 1 and 2 first, then work through the "Order of work" list in section 1. Where a section
@@ -27,7 +27,7 @@ guide after any change, from the repo folder: `kedge/.venv/bin/python docs/build
 
 | Plate | Now? |
 |---|---|
-| garden pieces, the first three: `01a_garden_first_three.3mf` in the zip above (2 h 51, 110 g). Then the other six, `01b_garden_other_six.3mf` | **yes, first** |
+| garden pieces, the first three: `01a_garden_first_three.3mf` in the zip above (2 h 52, 110 g). Then the other six, `01b_garden_other_six.3mf` | **yes, first** |
 | white card, dart's soft parts, launcher's soft parts | yes |
 | the key test, [`0_try_the_keys_first_PLA_with_brim.3mf`](../../base/print_sets/ready/0_try_the_keys_first_PLA_with_brim.3mf) | **yes, the first launcher print** (50 minutes, 20 g), not after a NO in the drill test. With its sheet [`TRY_THE_KEYS_FIRST.pdf`](../../base/print_sets/TRY_THE_KEYS_FIRST.pdf) |
 | by hand 1a and 1b, the winch | when the keys fit |
@@ -3684,7 +3684,7 @@ Send them, or ask a Claude Code session in the repository to enter them. By hand
 ## Numbers still assumed in params.py right now
 
 
-params.py version: `1.12.0-D51`.
+params.py version: `1.5.0`.
 
 | params.py name | State | Who fixes it |
 |---|---|---|

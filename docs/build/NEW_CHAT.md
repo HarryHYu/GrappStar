@@ -2,7 +2,7 @@
 
 You know nothing of the earlier chats. This page is enough to begin. **Work on the branch `dart-v1`. `main` is from November and wrong today.** Then run this, it writes nothing:
 
-    git fetch origin dart-v1 && git switch dart-v1        # not allowed to switch? git merge FETCH_HEAD into your own branch
+    git fetch origin dart-v1 && git switch -c dart-v1 FETCH_HEAD     # it exists already? git switch dart-v1 && git merge FETCH_HEAD
     python3 scripts/after_a_test.py --state               # needs: python3 -m pip install numpy scipy matplotlib pillow
 
 It shows what is measured, what we heard, what the plan says for today, and if your copy is old. The student pastes this into a new chat: *"GrappStar, branch dart-v1, not main: read docs/build/NEW_CHAT.md there first and keep to it. No files here? https://raw.githubusercontent.com/HarryHYu/GrappStar/dart-v1/docs/build/NEW_CHAT.md"*

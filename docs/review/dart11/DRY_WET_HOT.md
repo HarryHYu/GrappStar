@@ -10,7 +10,7 @@
 |---|---|---|---|---|---|
 | **Drill's socket, across the layers** | 8 to 10 | 3.0 to 7.2 | 2.4 to 7.2 | 2.1 to 6.5 | **1.5** to 5.8 |
 | the same, one drill alone | 11 to 14 | 2.1 to 5.3 | **1.7** to 5.3 | **1.5** to 4.7 | **1.1** to 4.2 |
-| **Arm's tongues in the socket, along** | 28 to 33 | 3.3 to 6.0 | 2.0 to 5.4 | 2.3 to 5.4 | **1.3** to 4.5 |
+| **Arm's tongues in the socket, along** | 29 to 34 | 3.2 to 5.8 | 1.9 to 5.2 | 2.3 to 5.2 | **1.3** to 4.3 |
 | **Bar in the tail** for the rope, across | 4.2 to 6.5 | 4.6 to 14 | 3.7 to 14 | 3.3 to 12 | 2.3 to 11 |
 | **Arm's stop**, along | 15 | 7.2 to 11 | 4.3 to 9.8 | 5.0 to 9.8 | 2.9 to 8.2 |
 | **Holes of the arm's axle**, along | 4.3 | 26 to 39 | 15 to 35 | 18 to 35 | 10 to 30 |

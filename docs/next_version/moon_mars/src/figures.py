@@ -6,7 +6,7 @@ H = os.path.dirname(os.path.abspath(__file__)); I = os.path.join(H, "..", "img")
 INK, INK2, GR, BL, SURF = "#0b0b0b", "#52514e", "#d9d8d3", "#2a78d6", "#fcfcfb"
 plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 11, "figure.facecolor": SURF, "axes.facecolor": SURF, "savefig.facecolor": SURF, "text.color": INK, "axes.edgecolor": GR, "xtick.color": INK2, "ytick.color": INK})
 mean = lambda v: math.sqrt(v[0] * v[1]); k = list(h)
-dart = h["present dart (253 g)"]; full = h[[x for x in k if x.startswith("plough 0.5")][0]]; half = h["the same, but only half as deep"]; scr = h["screw 45 mm, 300 deep, set by the rover"]
+dart = h["present dart (258 g)"]; full = h[[x for x in k if x.startswith("plough 0.5")][0]]; half = h["the same, but only half as deep"]; scr = h["screw 45 mm, 300 deep, set by the rover"]
 W = [("Earth, dry sand", "Earth, dry sand", "Earth"), ("Mars, usual soil", "Mars, loose drift", "Mars"), ("Moon, usual top soil", "Moon, soft crater rim", "Moon")]
 fig, ax = plt.subplots(1, 3, figsize=(12.4, 3.9), sharey=True)
 for a, (u, soft, w) in zip(ax, W):

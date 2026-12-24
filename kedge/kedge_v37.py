@@ -108,6 +108,7 @@ R, RB, W = P["R_OUT"], P["R_BAY"], P["WALL"]
 HUB_D = P["SLEEVE_BORE"] + 2 * P["SLEEVE_WALL"]
 HUB_FRAME = 18.7                                           # the drill's thick end that the FRAME makes room for (as printed in plastic): the case does not change with the thicker sleeve
 POD_OFF = P["POD_OFF"] = round((HUB_D - HUB_FRAME) / 2, 3)   # 24 Dec 2026, stronger socket (round11/socket): the drill's axis sits this much further OUT and UP on its arm, so the thicker sleeve stays as far from the rail and from the launcher as the thin one
+HUB_M, HUB_MX = HUB_D - 0.8, 12.4                                # the sleeve's first 3.7 mm at its open end stay 0.4 thinner (a 45 deg step after them): the motor's leads leave the rail right beside it and must not rub on the turning drill (check37: 0.11 without this)
 TONGUE = dict(reach=34.6, gap=0.2, half=5.07, ease=0.1, ease_from=27.0, h=5.0); P["TONGUE"] = TONGUE   # two tongues of the arm's neck run on beside the gearbox's flat sides, in the plane of the pull
 GROUND = -R
 assert FIT["cover_over"] <= 0.15 and FIT["deck1_side"] <= 0.25, "see the FIT table"
@@ -1918,7 +1919,7 @@ def taper_auger(lefthand):
     hr, rc0, rc1 = HUB_D / 2, P["D_CORE0"] / 2, P["D_CORE1"] / 2
     rd = P["D_TIP_R"]
     neck = lambda z: rc0 + (hr - rc0) * (1 + math.cos(math.pi * (z - XE0) / (XR - XE0))) / 2
-    prof = [(0.0, S0), (hr - 0.3, S0), (hr, S0 + 0.3)] + [(neck(z_), z_) for z_ in np.linspace(XE0, XR, 25)] + [(rc1, XT0), (rd, TIP), (0.0, TIP)]
+    prof = [(0.0, S0), (HUB_M / 2 - 0.3, S0), (HUB_M / 2, S0 + 0.3), (HUB_M / 2, HUB_MX), (hr, HUB_MX + hr - HUB_M / 2)] + [(neck(z_), z_) for z_ in np.linspace(XE0, XR, 25)] + [(rc1, XT0), (rd, TIP), (0.0, TIP)]
     body = revolve(round_poly(prof, {len(prof) - 3: 25.0}))
     def r_body(z):
         if z <= XE0: return hr
@@ -1953,7 +1954,7 @@ def taper_auger(lefthand):
     assert str(au.status()).endswith("NoError"), au.status()
     m = tm_of(au); m.apply_transform(Z2X); return m
 
-LW_MOUTH = math.degrees(math.atan2(math.sqrt((HUB_D / 2) ** 2 - LW_RC ** 2), LW_RC))      # the mouth's angle on the hub (from the chord's tangent point)
+LW_MOUTH = math.degrees(math.atan2(math.sqrt((HUB_M / 2) ** 2 - LW_RC ** 2), LW_RC))      # the mouth's angle on the hub (from the chord's tangent point)
 LW_TAIL = 25.0                                                                         # the tail slot's length (deg) along the hub from the mouth
 def lock_wire_hole(right):
     """the lock wire's way in (auger frame, axis z, the base on the bed): ONE mouth (v37 round 3), a chord tangent to the wire's circle at
@@ -1982,8 +1983,8 @@ def lock_wire_mesh(right, turn_deg=300.0):
     """the wire as fitted: the tail in the tail slot (bent 30 deg at the mouth, under the hub's outside), in through the chord, round the
     channel AGAINST the drilling rotation"""
     sg = 1 if right else -1
-    rt = HUB_D / 2 - 0.15 - LW_D / 2                                         # the tail's centre radius (0.15 under the hub's outside)
-    ym = math.sqrt((HUB_D / 2) ** 2 - LW_RC ** 2)
+    rt = HUB_M / 2 - 0.15 - LW_D / 2                                         # the tail's centre radius (0.15 under the hub's outside)
+    ym = math.sqrt((HUB_M / 2) ** 2 - LW_RC ** 2)
     pts = [np.array([rt * math.cos(math.radians(a)), rt * math.sin(math.radians(a)), LW_XC]) for a in sg * np.linspace(LW_MOUTH + LW_TAIL - 3.0, LW_MOUTH + 2.0, 6)]
     pts += [np.array([LW_RC, sg * (ym - 0.6), LW_XC]), np.array([LW_RC, 0.0, LW_XC])]
     pts += [np.array([LW_RC * math.cos(a), LW_RC * math.sin(a), LW_XC]) for a in np.linspace(0, -sg * math.radians(turn_deg), 40)[1:]]

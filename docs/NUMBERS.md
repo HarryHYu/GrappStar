@@ -6,7 +6,7 @@ Made by `docs/build/machine_numbers.py`. **Change nothing here by hand.** Each n
 
 | What | Number | How we know it | Comes from | Since |
 |---|---|---|---|---|
-| Dart, weight | **255 g (round 11: 253 g)** | calculated | [mass_props.json](../kedge/out37/mass_props.json) | 23 Dec 2026 |
+| Dart, weight | **255 g (round 11: 258 g)** | calculated | [mass_props.json](../kedge/out37/mass_props.json) | 23 Dec 2026 |
 | Dart, length | **160 mm** | calculated | [V37_PROGRESS.md](../kedge/V37_PROGRESS.md) | 20 Dec 2026 |
 | Launcher with its motor | **about 6 kg (5.6 to 6.5)** | calculated, the motor's weight is guessed | [ROVER_FIT.md](rover/ROVER_FIT.md) | 23 Dec 2026 |
 | Launcher's motor, weight | **1.28 kg, from a shop list** | guessed | [ROVER_FIT.md](rover/ROVER_FIT.md) | 23 Dec 2026 |

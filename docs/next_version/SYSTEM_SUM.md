@@ -90,7 +90,7 @@ For rovers up to 5 kg on level sand. On slopes only when the wheel test is good.
 | 6 | Winch stops at two thirds of the tipping pull | tipping sum | the program can do it, **if** the tipping test by hand was done and typed in | the same |
 | 7 | Line leaves **12 cm at most** above the sand | 2 kg on a slope | **no**, 55 | yes, 12, if the deck is 8 cm high at most |
 | 8 | Throws **3.0 m**, 2.4 m even when it falls short | 0.6 way + 0.66 + 0.8 + 0.2 = 2.3, and 20 % in hand | yes, 4.8 | **no**, 2.1 (1.7 to 2.5). The long one yes, 3.6 (2.8 to 4.2) |
-| 9 | Anchor 100 g at most, no more than about 3 J in flight | throw sum | no, 253 g, 6.8 J | yes, 104 g, 1.3 J |
+| 9 | Anchor 100 g at most, no more than about 3 J in flight | throw sum | no, 258 g, 6.9 J | yes, 104 g, 1.3 J |
 | 10 | Stops the wheels early, before they dig to the axles | see below | not checked | not checked |
 
 None of these machines exists in this form.

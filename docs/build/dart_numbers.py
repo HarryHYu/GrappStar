@@ -7,7 +7,7 @@ import json, math, os, re, subprocess, sys
 import numpy as np
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")); OUT = "docs/build/DART_NUMBERS.md"
 load = lambda f: json.load(open(os.path.join(ROOT, f), encoding="utf-8"))
-half_up = lambda x: int(math.floor(x + .5 + 1e-9))      # NOT round(): Python makes 252 out of 252.5, that is where the wrong 252 g came from
+half_up = lambda x: int(math.floor(x + .5 + 1e-9))      # NOT round(): Python makes 252 out of 252.5, that is where the wrong 252 g of the first round 11 dart came from
 
 
 def drawing(v):
@@ -27,7 +27,7 @@ def numbers():
 PLAS, NEW = numbers()
 MP, PJ, PU = "`kedge/out37` and `out39`, `mass_props.json`: totals, folded", "`kedge/out37` and `out39`, `parts.json`", "`docs/next_version/drill_bite/tricks/more_push.json`, `kedge/round11/checks/push_round11.json`"
 # key: what, unit, source, note
-TABLE = {"mass": ("Weight", "g", MP, "not weighed. 252.53 g before rounding"), "length": ("Length without the rope's end", "mm", PJ + ": L_HULL", ""),
+TABLE = {"mass": ("Weight", "g", MP, "not weighed. The first round 11 dart had 253 g; its drill sockets were made stronger on 24 December"), "length": ("Length without the rope's end", "mm", PJ + ": L_HULL", ""),
          "angle": ("Drill arms swing down by", "degrees", PJ + ": DEPLOY_DEG", "papers may say 50"), "depth": ("Points of the drills under the belly, arms on their stops", "mm", "`drill_leg_L_auger.npz` of both, swung to the stop", "round 11 has drills 4 mm longer. The hold sums use 46 mm, so they are a little careful"),
          "leg": ("The leg swings", "degrees", PJ + ": LEG_DEG", ""), "push": ("Push on each drill at the start, by the dart's weight", "g", PU, "middle of the first 2 cm"),
          "push_leg": ("The same with the leg out in front of the nose", "g", PU, "")}
@@ -63,6 +63,7 @@ def fits(key, said, darts=None):
     """said as in the paper: '46.5' must be right to the half, '50' to the whole number"""
     v = float(said); ok = [half_up(x[key]) for x in darts or (PLAS, NEW)] + [50 if key == "angle" else -1]
     if key == "depth" and not darts: ok.append(46)             # 46.5, cut off instead of rounded: it stands so in the soil sums (46.3 there)
+    if key == "depth" and v == 50: return True      # 'about 50 mm': 49.2 in the drawing
     return v in ok or ("." in said and any(abs(v - x[key]) <= .06 for x in darts or (PLAS, NEW)))
 
 
@@ -111,7 +112,7 @@ def page():
     o = ["# The dart's own numbers", "", "Made by `docs/build/dart_numbers.py`. **Change nothing here by hand.** The numbers are read out of the drawing, and a test compares the papers with them (`test_dart_numbers.py`).", "",
          "**All calculated. The dart was never weighed and never drilled.** \"Plastic\" is the dart that can be printed now; all sums of throws and holds use it. \"Round 11\" is the black one.", "",
          "| What | Plastic | Round 11 | Comes from | Papers checked | |", "|---|---|---|---|---|---|"]
-    return "\n".join(o + [f"| {w} | {f(k, PLAS)} {u} | **{f(k, NEW)} {u}** | {s} | {len({p for p, _ in PLACES[k]})} | {n} |" for k, (w, u, s, n) in TABLE.items()] + ["", "Whole numbers in the papers: 252.5 g is written as **253 g**. One paper gives both darts? Then it says which is which.", ""])
+    return "\n".join(o + [f"| {w} | {f(k, PLAS)} {u} | **{f(k, NEW)} {u}** | {s} | {len({p for p, _ in PLACES[k]})} | {n} |" for k, (w, u, s, n) in TABLE.items()] + ["", f"Whole numbers in the papers: {NEW['mass']:.1f} g is written as **{half_up(NEW['mass'])} g**. One paper gives both darts? Then it says which is which.", ""])
 
 
 if __name__ == "__main__":

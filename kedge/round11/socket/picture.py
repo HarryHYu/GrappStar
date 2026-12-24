@@ -37,4 +37,4 @@ if __name__ == "__main__":
         b.set_xlim(-11, 11); b.set_ylim(-11, 11); b.set_aspect("equal"); b.axis("off"); b.set_title("cut across, 31 mm from the hinge", fontsize=10)
     M, off = load(NEW)
     for q, (v, t) in enumerate((((Y, -X, Z), "from outside"), ((-Y, X, Z), "from the body's side"), ((Z, X, Y), "from above"), ((-Z, X, -Y), "from below"))): side(F.add_subplot(G[2 + q // 2, (q % 2) * 2:(q % 2) * 2 + 2]), M, v, "Now, " + t)
-    F.text(.01, .008, "Left drill, cut in the plane in which the rope pulls. Calculated, nothing printed or tested. The best black layers are taken as 30 MPa.", fontsize=9.5); F.savefig(H + "/socket.png", dpi=110, bbox_inches="tight")
+    F.text(.01, .06, "Left drill, cut in the plane in which the rope pulls. Calculated, nothing printed or tested. Good black layers hold about 30 MPa (one maker's number).", fontsize=9.5); F.savefig(H + "/socket.png", dpi=110, bbox_inches="tight")

@@ -33,8 +33,8 @@ def test_the_table_is_the_newest():
 
 
 def test_a_wrong_number_is_found():
-    """252 g is only Python's rounding of 252.5, and the black dart's drills go 50 mm deep, not 46"""
-    assert D.half_up(D.NEW["mass"]) == 253 and not D.fits("mass", "252")
+    """258 g since the stronger drill sockets, 253 before; and the black dart's drills go 50 mm deep, not 46"""
+    assert D.half_up(D.NEW["mass"]) == 258 and not D.fits("mass", "253")
     assert D.fits("depth", "46") and not D.fits("depth", "46", (D.NEW,)) and D.fits("depth", "50", (D.NEW,))
     assert D.faults({"depth": [("kedge/round11/first_pull/x", r"about (\d+) mm")]}, lambda f: "about 46 mm")
 

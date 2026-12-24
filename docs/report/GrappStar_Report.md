@@ -342,7 +342,7 @@ The full rules are in `docs/safety`: hazard analysis, risk form and one page car
 | Item | Dart | Launcher | Source |
 |---|---|---|---|
 | Size | 160 mm long, 64.7 mm wide, 43 mm high when folded | floor plate 239 x 279 mm | [S3] [S11] |
-| Mass, from the drawing | 253 g (round 11); 255 g for the version that was printed in plastic and used in the throw sums | about 6 kg with the motor, without a battery (5.6 to 6.5 kg) | [S2] [S31] |
+| Mass, from the drawing | 258 g (round 11); 255 g for the version that was printed in plastic and used in the throw sums | about 6 kg with the motor, without a battery (5.6 to 6.5 kg) | [S2] [S31] |
 | Mass, weighed | none yet | none yet | |
 | Screws M3 x 8, brass inserts | 5 and 7 | 57 and 20 | [S10] [S11] |
 | Print time | about 10 h | about 143 h | [S10] [S15] |
@@ -404,7 +404,7 @@ The numbers 0 to 11 are those of the test kit (`testkit`). "Model says" was fill
 
 | No. | What | How | Repeats | Model says |
 |---|---|---|---|---|
-| 0 | Mass of the dart as flown | kitchen scale | 3 | 253 to 255 g |
+| 0 | Mass of the dart as flown | kitchen scale | 3 | 255 to 258 g |
 | 1a | Spring force against stretch | hang known weights, 6 points | 3 springs, 3 runs each | 9.9 J for 2 springs |
 | 1b to 1d | Speed with 1, 2, 3 springs | phone at 240 pictures a second, ruler in the picture | 10 each | 3.8, 6.0, 7.2 m/s |
 | 1e to 1g | Distance with 1, 2, 3 springs | tape, line on | 10 each | 1.7, 3.5, 4.8 m; from the floor about 0.1 m less |

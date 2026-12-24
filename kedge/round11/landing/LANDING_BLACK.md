@@ -25,10 +25,12 @@ Ground hardness GUESSED: dug bed 0.15 MPa, lawn 0.5, settled soil 1.0. A flat si
 | | lawn | 3 to 6 mm, 680 to 1540 N | 11 to 41 | 13 to 53 | probably crack | perhaps |
 | **Back** | dug bed | 7 to 13 mm, 380 to 900 N | 9 to 30 | 10 to 37 | probably crack | perhaps |
 | | lawn | 4 to 6 mm, 960 to 1800 N | 23 to 61 | 29 to 93 | crack | probably crack |
-| **Flank** | dug bed | 16 to 25 mm, 300 to 370 N | 5 to 29 | 5 to 30 | probably crack | just hold |
-| | lawn | 8 to 15 mm, 390 to 770 N | 17 to 91 | 17 to 96 | crack | probably crack |
+| **Flank** | dug bed | 16 to 25 mm, 300 to 370 N | 5 to 31 | 5 to 32 | probably crack | right at the edge |
+| | lawn | 8 to 15 mm, 390 to 780 N | 18 to 93 | 18 to 101 | crack | probably crack |
 | **Stone**, nose first | path | nose squeezed 4 mm, 1500 N | 23 to 41 | 37 to 65 | crack | probably crack |
 | **Stone**, any other side | path | 1400 to 4400 N | far too much | | break | break |
+
+The body feels a flat landing on the flank a little more since the drills got their stronger sockets (258 instead of 253 g, drills 1.2 mm further out on each side).
 
 First MPa number: whole body, 0.1 % left out. Second: worst corner. Full list: `rank.txt`.
 Settled soil for tail, belly, back and flank is worse than lawn. On a stone even a fall from 0.5 m gives 15 to 25 MPa.
@@ -41,7 +43,7 @@ Settled soil for tail, belly, back and flank is worse than lawn. On a stone even
 4. **The arms' thick round shafts**: up to 7 MPa of shear in a flat landing, bad layers take about 7. They slip on the motor first.
 5. **The rope's post** feels nothing of a landing. Only a rope that goes tight in flight reaches it.
 
-A normal throw comes nose first (body 48 to 78 degrees down) and then tumbles. So the nose rows are the first hit, and the flat rows are what may follow, slower. Toppling over from standing (1.5 m/s) in a dug bed: flank up to 16 MPa, the rest under about 12.
+A normal throw comes nose first (body 48 to 78 degrees down) and then tumbles. So the nose rows are the first hit, and the flat rows are what may follow, slower. Toppling over from standing (1.5 m/s) in a dug bed: flank up to 13 MPa, the rest under about 12.
 
 ## The first drops
 

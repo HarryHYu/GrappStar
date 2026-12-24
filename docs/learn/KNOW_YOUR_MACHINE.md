@@ -75,7 +75,7 @@ Glasses for everybody, an adult there, nobody in front, nobody within 5 m to the
 
 ![The three poses. In real use the leg pushes against the ground while the dart lies on its side or back.](../report/fig/fig03_dart_steps.jpg "150 mm")
 
-160 mm long, 65 mm wide, 43 mm high when folded, 255 g (from the drawing, not yet on a scale). The newer black dart, round 11, is drawn with 253 g. It is designed for a pull of 75 N, half as much again as the program ever allows.
+160 mm long, 65 mm wide, 43 mm high when folded, 255 g (from the drawing, not yet on a scale). The newer black dart, round 11, is drawn with 258 g and 67 mm wide. It is designed for a pull of 75 N, half as much again as the program ever allows.
 
 ### The frame
 
@@ -527,7 +527,7 @@ Short on purpose. Yours should be longer and in your own words.
 11. By WiFi. The video has its own radio.
 12. It pulls the sled back, then lets it go at the gap.
 13. It winds the line: towing or fetching the dart.
-14. 255 g, the black one 253 g. About 6 kg. All from drawings.
+14. 255 g, the black one 258 g. About 6 kg. All from drawings.
 15. 50 N, like 5 kg on a string.
 16. They are the fuse of the drive and break first.
 17. A person, after the program's advice.

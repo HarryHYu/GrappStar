@@ -36,10 +36,11 @@ class Body:
 class Socket:
     """the drill's inside: bore(x), outside: outer(x); the arm's neck: ends at `reach`; behind the can (26.17) two tongues above and below the gearbox, `gap` away from it, `half_w` wide to each side.
     ease: the neck gets thinner by this much (radius) from ease_from to its end. turn 90: the soil pushes sideways"""
-    def __init__(s, E=4300., EN=8000., reach=END, ease=0., ease_from=None, turn=0, gap=.3, half_w=5.07, bore=8.15, roof=None, outer=9.35, shrink=36.47, fillet=0., neck_len=9., groove=True):
+    def __init__(s, E=4300., EN=8000., reach=END, ease=0., ease_from=None, turn=0, gap=.3, half_w=5.07, bore=8.15, roof=None, outer=9.35, shrink=36.47, fillet=0., neck_len=9., groove=True, mouth=0.):
         roof = 35.52 + 8.15 - bore if roof is None else roof; xe = 42.; s.xe = xe; s.reach = reach; s.kw = (reach, roof, fillet)
         tl = fillet * math.tan(math.pi / 8)            # the roof's 45 degree cone starts at `roof`, its corner rounded with radius `fillet`
-        rin = lambda x: bore if x <= roof - tl else bore - fillet + math.sqrt(max(fillet ** 2 - (x - roof + tl) ** 2, 0)) if x < roof + tl * math.sqrt(.5) else max(bore - (x - roof), 1.6); rout = lambda x: outer if x <= shrink else 4.8 + (outer - 4.8) * (1 + math.cos(math.pi * (x - shrink) / neck_len)) / 2
+        rin = lambda x: bore if x <= roof - tl else bore - fillet + math.sqrt(max(fillet ** 2 - (x - roof + tl) ** 2, 0)) if x < roof + tl * math.sqrt(.5) else max(bore - (x - roof), 1.6); rout_ = lambda x: outer if x <= shrink else 4.8 + (outer - 4.8) * (1 + math.cos(math.pi * (x - shrink) / neck_len)) / 2
+        rout = lambda x: rout_(x) - mouth * float(np.clip((13.2 - x) / .9, 0, 1))                # mouth: the open end is this much thinner (radius) up to x 12.3
         h = (8.75 - bore) / (outer - bore); lv = [0, h / 2, h, (1 + h) / 2, 1]; base = [8.7, 9.05, 9.4, 9.65, 9.925, 10.15, 10.65, 11.15, 11.375, 11.52, 11.82, 12.3, 13.2, 15, 18, 21, 23.5, 25, END]
         more = sorted({q for q in ((reach, roof, shrink) if not fillet else (reach, roof - fillet * .4142, roof + fillet * .29, shrink)) if q > END + .4} | {q for q in (28, 30, 32, 33.6, 34.4, 35.1, 36, 37.3, 38.6, 40) if all(abs(q - z) > .55 for z in (reach, roof, shrink, roof - fillet * .4142, roof + fillet * .29))}); xl = base + more + [xe]
         cut = lambda x, r, t: groove and (x < 9.4 and r < bore + .3 or 9.925 < x < 11.375 and r < 8.75 or 11.375 < x < 11.82 and r < bore + h * (outer - bore) / 2)
@@ -84,7 +85,7 @@ class Socket:
 
 
 T = dict(reach=34.8)
-NEW = dict(reach=34.6, gap=.2, roof=36.3, fillet=2.5, shrink=41.07, neck_len=5., ease=.1, ease_from=27., outer=9.95)     # as it is drawn now in kedge_v37.py: tongues, round roof, thick outside up to 41, wall 1.8
+NEW = dict(reach=34.6, gap=.2, roof=36.3, fillet=2.5, shrink=41.07, neck_len=5., ease=.1, ease_from=27., outer=9.95, mouth=.4)     # as it is drawn now in kedge_v37.py: tongues, round roof, thick outside up to 41, wall 1.8
 CASES = {"first drawing": {}, "first drawing, sideways": dict(turn=90), "new": NEW, "new, 30 deg off": dict(NEW, turn=30), "new, sideways": dict(NEW, turn=90), "new, stiffer drill": dict(NEW, E=8000.), "new, softer neck": dict(NEW, EN=5000.), "only thicker, no tongues": dict(NEW, reach=END, ease=0.), "only tongues": T}
 LOADS = ((20., 78.), (26.2, 85.), (40., 78.), (52.4, 78.), (52.4, 85.))                # both drills at 40 N of rope: 20 to 26 N each; one alone: 40 to 52
 

@@ -9,7 +9,7 @@ ALONG, ACROSS = (110., 168.), (30., 58.)
 # what is left of it, lowest to highest. See the page: sheets and one paper for the first two; both together is GUESSED
 LEFT = {"dry, 23 degrees": ((1., 1.), (1., 1.)), "a month in damp air, 23 degrees": ((.6, .9), (.8, 1.)), "dry, 50 degrees": ((.7, .9), (.7, .9)), "damp and 50 degrees": ((.4, .75), (.5, .8))}
 # place: (along or across, lowest and highest stress at 40 N, both drills hold; None: the drawing does not load it that way)
-PLACES = {"Drill's socket": {"across": (8., 10.), "along": (28., 33.)}, "Bar in the tail, where the rope is tied": {"across": (g("line tie post, \u00d85.8")["sigma_peak_MPa"] * R, g("line tie post, the range")["sigma_pinned_MPa"] * R), "along": None},
+PLACES = {"Drill's socket": {"across": (8., 10.), "along": (29., 34.)}, "Bar in the tail, where the rope is tied": {"across": (g("line tie post, \u00d85.8")["sigma_peak_MPa"] * R, g("line tie post, the range")["sigma_pinned_MPa"] * R), "along": None},
           "Arm's stop": {"across": None, "along": (g("arm horn root")["sigma_MPa"] * R,) * 2}, "Holes of the arm's axle": {"across": None, "along": (g("cap bore")["p_MPa"] * R,) * 2}}
 
 

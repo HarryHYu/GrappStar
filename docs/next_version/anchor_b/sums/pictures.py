@@ -44,7 +44,7 @@ def pic3():
         y = -i * 1.0; rows = [("#2a78d6", f[s]["hammer"]["hold"][:3], .27), ("#eb6834", f[s]["plain"]["hold"][:3], 0)] + ([("#8a8983", now[s], -.27)] if s in now else [])
         for c, (lo, b, hi), dy in rows: ax.plot([lo, hi], [y + dy] * 2, color=c, lw=2, solid_capstyle="round"); ax.plot(b, y + dy, "o", color=c, ms=9, mec="white", mew=1.5); ax.text(hi + 1.5, y + dy, f"{b:.0f} N", va="center", color=SUB, fontsize=10)
         if s not in now: ax.text(3, y - .27, "today: no value, drills stop part way", va="center", color=SUB, fontsize=10)
-    for c, l in (("#2a78d6", "fork with hammer, 133 g"), ("#eb6834", "same fork without hammer"), ("#8a8983", "today's dart, 253 g")): ax.plot([], [], "o-", color=c, label=l, lw=2, ms=8)
+    for c, l in (("#2a78d6", "fork with hammer, 133 g"), ("#eb6834", "same fork without hammer"), ("#8a8983", "today's dart, 258 g")): ax.plot([], [], "o-", color=c, label=l, lw=2, ms=8)
     ax.legend(frameon=False, loc="upper right"); ax.set_yticks([-i for i in range(5)], S); ax.set_xlim(0, 128); ax.set_ylim(-4.6, .6); ax.grid(axis="x", color=GRID, lw=.8); ax.set_axisbelow(True); [ax.spines[k].set_visible(False) for k in ("top", "right", "left")]; ax.tick_params(length=0)
     ax.set_xlabel("holding force in N (dot = best estimate, line = likely range). Calculated, never tested"); ax.set_title("Without the hammer it stays shallow in firm soil and holds little", loc="left", fontsize=14); fig.tight_layout(); fig.savefig(IMG + "/3_hold.png"); plt.close(fig)
 if __name__ == "__main__":

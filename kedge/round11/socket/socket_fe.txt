@@ -1,4 +1,4 @@
-socket_fe.py, all cases, 24 December 2026. CALCULATED. Side force on one drill: 40 N of rope gives 20 to 26 N each when both hold, 40 to 52 N when one holds alone.
+socket_fe.py, all cases, 24 December 2026, final shape. CALCULATED. Side force on one drill: 40 N of rope gives 20 to 26 N each when both hold, 40 to 52 N when one holds alone.
 first drawing
    side 20.0 N at 78 | mouth  62, neck  82, tongues   0 N | between layers: groove  6.6, else 16.3 at x 26.0 r 9.2 5 deg, outside 16.3 at x 26.0 | ring: mouth 28.5, else 16.9 | neck  9.4, tongue None MPa, bends None mm
    side 40.0 N at 78 | mouth 126, neck 166, tongues   0 N | between layers: groove 10.3, else 26.7 at x 26.0 r 9.2 5 deg, outside 26.7 at x 26.0 | ring: mouth 48.6, else 27.2 | neck 17.6, tongue None MPa, bends None mm
@@ -8,46 +8,48 @@ first drawing, sideways
    side 40.0 N at 78 | mouth 126, neck 166, tongues   0 N | between layers: groove 10.3, else 26.6 at x 26.0 r 9.2 35 deg, outside 26.6 at x 26.0 | ring: mouth 48.6, else 26.5 | neck 19.2, tongue None MPa, bends None mm
    side 52.4 N at 85 | mouth 190, neck 242, tongues   0 N | between layers: groove 15.0, else 37.0 at x 26.0 r 9.2 35 deg, outside 37.0 at x 26.0 | ring: mouth 67.1, else 35.9 | neck 27.2, tongue None MPa, bends None mm
 new
-   side 20.0 N at 78 | mouth  44, neck   0, tongues  64 N | between layers: groove  2.2, else  7.7 at x 29.6 r 9.6 5 deg, outside  7.7 at x 29.6 | ring: mouth 14.6, else  8.7 | neck 27.8, tongue 27.8 MPa, bends 0.28 mm
-   side 40.0 N at 78 | mouth 100, neck  13, tongues 127 N | between layers: groove  4.6, else 10.9 at x 29.6 r 9.6 5 deg, outside 10.9 at x 29.6 | ring: mouth 24.8, else 12.3 | neck 38.8, tongue 38.5 MPa, bends 0.42 mm
-   side 52.4 N at 85 | mouth 155, neck  39, tongues 169 N | between layers: groove  6.9, else 13.9 at x 36.2 r 8.2 5 deg, outside 13.5 at x 29.8 | ring: mouth 34.7, else 16.0 | neck 48.0, tongue 47.1 MPa, bends 0.53 mm
+   side 20.0 N at 78 | mouth  44, neck   0, tongues  64 N | between layers: groove  3.6, else  7.6 at x 29.6 r 9.6 5 deg, outside  7.6 at x 29.6 | ring: mouth 17.8, else  8.7 | neck 28.6, tongue 28.6 MPa, bends 0.28 mm
+   side 40.0 N at 78 | mouth  99, neck  13, tongues 126 N | between layers: groove  7.3, else 10.8 at x 29.8 r 9.6 5 deg, outside 10.8 at x 29.8 | ring: mouth 31.4, else 12.7 | neck 40.1, tongue 39.9 MPa, bends 0.43 mm
+   side 52.4 N at 85 | mouth 154, neck  39, tongues 168 N | between layers: groove 10.8, else 14.0 at x 36.2 r 8.2 5 deg, outside 13.5 at x 29.8 | ring: mouth 44.3, else 16.7 | neck 49.8, tongue 49.1 MPa, bends 0.54 mm
 new, 30 deg off
-   side 20.0 N at 78 | mouth  35, neck   0, tongues  55 N | between layers: groove  1.9, else  9.9 at x 34.4 r 9.6 5 deg, outside  9.9 at x 34.4 | ring: mouth 12.8, else  8.1 | neck  9.7, tongue 8.7 MPa, bends 0.13 mm
-   side 40.0 N at 78 | mouth  71, neck   0, tongues 111 N | between layers: groove  3.4, else 16.6 at x 33.8 r 9.6 5 deg, outside 16.6 at x 33.8 | ring: mouth 19.7, else 13.3 | neck 19.5, tongue 16.9 MPa, bends 0.25 mm
-   side 52.4 N at 85 | mouth 110, neck   0, tongues 163 N | between layers: groove  5.0, else 20.8 at x 33.8 r 9.6 5 deg, outside 20.8 at x 33.8 | ring: mouth 26.8, else 15.9 | neck 28.0, tongue 23.7 MPa, bends 0.35 mm
+   side 20.0 N at 78 | mouth  35, neck   0, tongues  55 N | between layers: groove  3.1, else  9.8 at x 34.4 r 9.6 5 deg, outside  9.8 at x 34.4 | ring: mouth 15.5, else  8.1 | neck  9.7, tongue 8.7 MPa, bends 0.13 mm
+   side 40.0 N at 78 | mouth  71, neck   0, tongues 111 N | between layers: groove  5.5, else 16.5 at x 33.8 r 9.6 5 deg, outside 16.5 at x 33.8 | ring: mouth 24.7, else 13.3 | neck 19.5, tongue 17.1 MPa, bends 0.25 mm
+   side 52.4 N at 85 | mouth 109, neck   0, tongues 162 N | between layers: groove  8.0, else 21.0 at x 33.8 r 9.6 5 deg, outside 21.0 at x 33.8 | ring: mouth 34.0, else 16.1 | neck 28.1, tongue 24.0 MPa, bends 0.35 mm
 new, sideways
-   side 20.0 N at 78 | mouth  55, neck  60, tongues  15 N | between layers: groove  2.6, else  8.8 at x 26.0 r 9.6 5 deg, outside  8.8 at x 26.0 | ring: mouth 16.5, else  9.1 | neck 10.6, tongue 10.6 MPa, bends -0.0 mm
-   side 40.0 N at 78 | mouth 111, neck 115, tongues  36 N | between layers: groove  5.0, else 14.4 at x 26.0 r 9.6 5 deg, outside 14.4 at x 26.0 | ring: mouth 26.6, else 14.3 | neck 19.1, tongue 17.3 MPa, bends -0.0 mm
-   side 52.4 N at 85 | mouth 167, neck 163, tongues  57 N | between layers: groove  7.4, else 19.5 at x 26.0 r 9.6 5 deg, outside 19.5 at x 26.0 | ring: mouth 37.5, else 18.7 | neck 26.9, tongue 23.5 MPa, bends -0.0 mm
+   side 20.0 N at 78 | mouth  55, neck  59, tongues  16 N | between layers: groove  4.3, else  8.6 at x 26.0 r 9.6 5 deg, outside  8.6 at x 26.0 | ring: mouth 20.4, else  9.1 | neck 10.5, tongue 10.5 MPa, bends -0.0 mm
+   side 40.0 N at 78 | mouth 111, neck 114, tongues  37 N | between layers: groove  8.0, else 14.1 at x 26.0 r 9.6 5 deg, outside 14.1 at x 26.0 | ring: mouth 33.8, else 14.3 | neck 18.9, tongue 17.1 MPa, bends -0.0 mm
+   side 52.4 N at 85 | mouth 167, neck 161, tongues  59 N | between layers: groove 11.7, else 19.1 at x 26.0 r 9.6 5 deg, outside 19.1 at x 26.0 | ring: mouth 46.5, else 19.0 | neck 26.7, tongue 23.3 MPa, bends -0.0 mm
 new, stiffer drill
-   side 20.0 N at 78 | mouth  46, neck   0, tongues  66 N | between layers: groove  2.8, else  9.5 at x 29.8 r 9.6 5 deg, outside  9.5 at x 29.8 | ring: mouth 19.7, else 11.2 | neck 24.6, tongue 24.5 MPa, bends 0.26 mm
-   side 40.0 N at 78 | mouth 103, neck   7, tongues 136 N | between layers: groove  4.9, else 13.5 at x 28.4 r 9.6 5 deg, outside 13.5 at x 28.4 | ring: mouth 31.0, else 15.5 | neck 33.9, tongue 32.9 MPa, bends 0.39 mm
-   side 52.4 N at 85 | mouth 160, neck  35, tongues 178 N | between layers: groove  7.4, else 16.7 at x 28.4 r 9.6 5 deg, outside 16.7 at x 28.4 | ring: mouth 41.6, else 20.5 | neck 40.8, tongue 39.2 MPa, bends 0.48 mm
+   side 20.0 N at 78 | mouth  46, neck   0, tongues  66 N | between layers: groove  4.5, else  9.5 at x 29.6 r 9.6 5 deg, outside  9.5 at x 29.6 | ring: mouth 23.6, else 11.3 | neck 25.3, tongue 25.3 MPa, bends 0.26 mm
+   side 40.0 N at 78 | mouth 102, neck   7, tongues 135 N | between layers: groove  8.0, else 13.1 at x 28.4 r 9.6 5 deg, outside 13.1 at x 28.4 | ring: mouth 38.4, else 16.2 | neck 34.9, tongue 34.1 MPa, bends 0.4 mm
+   side 52.4 N at 85 | mouth 159, neck  35, tongues 177 N | between layers: groove 12.0, else 16.2 at x 28.4 r 9.6 5 deg, outside 16.2 at x 28.4 | ring: mouth 52.6, else 21.2 | neck 42.2, tongue 40.7 MPa, bends 0.49 mm
 new, softer neck
-   side 20.0 N at 78 | mouth  50, neck   0, tongues  70 N | between layers: groove  2.4, else  7.1 at x 29.0 r 9.6 5 deg, outside  7.1 at x 29.0 | ring: mouth 15.6, else  8.2 | neck 19.7, tongue 19.4 MPa, bends 0.35 mm
-   side 40.0 N at 78 | mouth 107, neck  28, tongues 119 N | between layers: groove  4.9, else 10.5 at x 27.6 r 9.6 5 deg, outside 10.5 at x 27.6 | ring: mouth 26.3, else 12.7 | neck 27.9, tongue 26.8 MPa, bends 0.52 mm
-   side 52.4 N at 85 | mouth 165, neck  60, tongues 157 N | between layers: groove  7.3, else 14.6 at x 26.4 r 9.6 35 deg, outside 14.6 at x 26.4 | ring: mouth 36.6, else 16.4 | neck 34.8, tongue 33.1 MPa, bends 0.67 mm
+   side 20.0 N at 78 | mouth  49, neck   0, tongues  69 N | between layers: groove  3.9, else  7.1 at x 29.8 r 9.6 5 deg, outside  7.1 at x 29.8 | ring: mouth 19.1, else  8.2 | neck 20.3, tongue 20.1 MPa, bends 0.35 mm
+   side 40.0 N at 78 | mouth 107, neck  28, tongues 118 N | between layers: groove  7.8, else 10.2 at x 28.2 r 9.6 5 deg, outside 10.2 at x 28.2 | ring: mouth 33.5, else 13.1 | neck 28.8, tongue 27.9 MPa, bends 0.53 mm
+   side 52.4 N at 85 | mouth 164, neck  59, tongues 157 N | between layers: groove 11.6, else 14.4 at x 26.4 r 9.6 45 deg, outside 14.4 at x 26.4 | ring: mouth 46.9, else 17.3 | neck 36.2, tongue 34.6 MPa, bends 0.68 mm
 only thicker, no tongues
-   side 20.0 N at 78 | mouth  62, neck  82, tongues   0 N | between layers: groove  2.9, else 10.5 at x 26.0 r 9.6 5 deg, outside 10.5 at x 26.0 | ring: mouth 17.8, else 11.0 | neck 12.2, tongue None MPa, bends None mm
-   side 40.0 N at 78 | mouth 124, neck 164, tongues   0 N | between layers: groove  5.6, else 16.1 at x 26.0 r 9.6 5 deg, outside 16.1 at x 26.0 | ring: mouth 29.5, else 16.4 | neck 19.1, tongue None MPa, bends None mm
-   side 52.4 N at 85 | mouth 185, neck 238, tongues   0 N | between layers: groove  8.1, else 21.3 at x 26.0 r 9.6 5 deg, outside 21.3 at x 26.0 | ring: mouth 40.9, else 21.2 | neck 26.3, tongue None MPa, bends None mm
+   side 20.0 N at 78 | mouth  62, neck  82, tongues   0 N | between layers: groove  4.7, else 10.3 at x 26.0 r 9.6 5 deg, outside 10.3 at x 26.0 | ring: mouth 22.2, else 11.0 | neck 12.1, tongue None MPa, bends None mm
+   side 40.0 N at 78 | mouth 124, neck 164, tongues   0 N | between layers: groove  9.0, else 15.8 at x 26.0 r 9.6 5 deg, outside 15.8 at x 26.0 | ring: mouth 37.2, else 16.5 | neck 18.8, tongue None MPa, bends None mm
+   side 52.4 N at 85 | mouth 186, neck 238, tongues   0 N | between layers: groove 13.0, else 20.7 at x 26.0 r 9.6 5 deg, outside 20.7 at x 26.0 | ring: mouth 51.0, else 21.3 | neck 26.1, tongue None MPa, bends None mm
 only tongues
    side 20.0 N at 78 | mouth  37, neck   0, tongues  57 N | between layers: groove  3.9, else 12.6 at x 33.8 r 9.2 5 deg, outside 12.6 at x 33.8 | ring: mouth 19.6, else  9.7 | neck 43.0, tongue 43.0 MPa, bends 0.39 mm
    side 40.0 N at 78 | mouth  88, neck  17, tongues 111 N | between layers: groove  8.8, else 20.0 at x 35.4 r 8.3 5 deg, outside 15.6 at x 33.8 | ring: mouth 37.5, else 14.3 | neck 60.3, tongue 60.3 MPa, bends 0.57 mm
    side 52.4 N at 85 | mouth 142, neck  41, tongues 153 N | between layers: groove 11.7, else 28.6 at x 35.4 r 8.3 5 deg, outside 23.2 at x 26.0 | ring: mouth 54.2, else 20.5 | neck 73.5, tongue 73.5 MPa, bends 0.71 mm
 
-the new shape at the weights of the bucket test (78 mm): 2, 3, 4, 5, 6 kg, then both drills at 40 N in the worse case
+BUCKET TEST: 2, 3, 4, 5, 6 kg at 78 mm; the last line is both drills at 40 N of rope, worse case
 new
-   side 19.6 N at 78 | mouth  43, neck   0, tongues  63 N | between layers: groove  2.1, else  7.6 at x 29.6 r 9.6 5 deg, outside  7.6 at x 29.6 | ring: mouth 14.4, else  8.6 | neck 27.5, tongue 27.5 
-   side 29.4 N at 78 | mouth  70, neck   0, tongues  99 N | between layers: groove  3.3, else  9.3 at x 29.6 r 9.6 5 deg, outside  9.3 at x 29.6 | ring: mouth 19.4, else 10.0 | neck 33.2, tongue 33.2 
-   side 39.2 N at 78 | mouth  97, neck  11, tongues 125 N | between layers: groove  4.5, else 10.8 at x 29.6 r 9.6 5 deg, outside 10.8 at x 29.6 | ring: mouth 24.4, else 12.2 | neck 38.4, tongue 38.1 
-   side 49.0 N at 78 | mouth 125, neck  26, tongues 148 N | between layers: groove  5.6, else 12.1 at x 29.8 r 9.6 5 deg, outside 12.1 at x 29.8 | ring: mouth 29.4, else 14.1 | neck 43.4, tongue 42.7 
-   side 58.9 N at 78 | mouth 153, neck  40, tongues 172 N | between layers: groove  6.8, else 13.7 at x 36.2 r 8.2 5 deg, outside 13.4 at x 29.8 | ring: mouth 34.4, else 15.9 | neck 48.2, tongue 47.3 
-   side 26.2 N at 85 | mouth  71, neck   0, tongues  97 N | between layers: groove  3.3, else  9.3 at x 29.6 r 9.6 5 deg, outside  9.3 at x 29.6 | ring: mouth 19.6, else 10.0 | neck 33.1, tongue 33.1 
+   side 19.6 N at 78 | mouth  43, neck   0, tongues  62 N | between layers: groove  3.5, else  7.5 at x 29.6 r 9.6 5 deg, outside  7.5 at x 29.6 | ring: mouth 17.6, else  8.6 | neck 28.3, tongue 28.3 MPa, bends 0.28 mm
+   side 29.4 N at 78 | mouth  69, neck   0, tongues  99 N | between layers: groove  5.3, else  9.2 at x 29.6 r 9.6 5 deg, outside  9.2 at x 29.6 | ring: mouth 24.2, else 10.2 | neck 34.3, tongue 34.3 MPa, bends 0.36 mm
+   side 39.2 N at 78 | mouth  97, neck  12, tongues 124 N | between layers: groove  7.2, else 10.7 at x 29.8 r 9.6 5 deg, outside 10.7 at x 29.8 | ring: mouth 30.9, else 12.5 | neck 39.7, tongue 39.5 MPa, bends 0.42 mm
+   side 49.1 N at 78 | mouth 124, neck  26, tongues 147 N | between layers: groove  8.9, else 12.1 at x 29.8 r 9.6 5 deg, outside 12.1 at x 29.8 | ring: mouth 37.5, else 14.6 | neck 44.9, tongue 44.4 MPa, bends 0.48 mm
+   side 58.9 N at 78 | mouth 152, neck  40, tongues 171 N | between layers: groove 10.7, else 13.8 at x 36.0 r 8.2 5 deg, outside 13.4 at x 29.8 | ring: mouth 43.8, else 16.6 | neck 50.0, tongue 49.3 MPa, bends 0.54 mm
+   side 26.2 N at 85 | mouth  70, neck   0, tongues  96 N | between layers: groove  5.4, else  9.2 at x 29.6 r 9.6 5 deg, outside  9.2 at x 29.6 | ring: mouth 24.5, else 10.3 | neck 34.2, tongue 34.2 MPa, bends 0.35 mm
+
+BUCKET TEST: 2, 3, 4, 5, 6 kg at 78 mm; the last line is both drills at 40 N of rope, worse case
 new, stiffer drill
-   side 19.6 N at 78 | mouth  45, neck   0, tongues  65 N | between layers: groove  2.8, else  9.4 at x 29.6 r 9.6 5 deg, outside  9.4 at x 29.6 | ring: mouth 19.4, else 11.0 | neck 24.3, tongue 24.3 
-   side 29.4 N at 78 | mouth  72, neck   0, tongues 102 N | between layers: groove  3.6, else 11.6 at x 28.2 r 9.6 5 deg, outside 11.6 at x 28.2 | ring: mouth 25.2, else 13.6 | neck 29.4, tongue 28.9 
-   side 39.2 N at 78 | mouth 101, neck   6, tongues 134 N | between layers: groove  4.8, else 13.4 at x 28.2 r 9.6 5 deg, outside 13.4 at x 28.2 | ring: mouth 30.6, else 15.3 | neck 33.6, tongue 32.6 
-   side 49.0 N at 78 | mouth 129, neck  21, tongues 157 N | between layers: groove  6.0, else 15.1 at x 28.2 r 9.6 5 deg, outside 15.1 at x 28.2 | ring: mouth 36.0, else 18.0 | neck 37.3, tongue 36.1 
-   side 58.9 N at 78 | mouth 158, neck  36, tongues 181 N | between layers: groove  7.3, else 16.8 at x 28.2 r 9.6 5 deg, outside 16.8 at x 28.2 | ring: mouth 41.3, else 20.4 | neck 41.0, tongue 39.4 
-   side 26.2 N at 85 | mouth  74, neck   0, tongues 100 N | between layers: groove  3.7, else 11.5 at x 29.8 r 9.6 5 deg, outside 11.5 at x 29.8 | ring: mouth 25.4, else 13.5 | neck 29.3, tongue 28.8 
+   side 19.6 N at 78 | mouth  45, neck   0, tongues  64 N | between layers: groove  4.4, else  9.3 at x 29.8 r 9.6 5 deg, outside  9.3 at x 29.8 | ring: mouth 23.3, else 11.1 | neck 25.0, tongue 25.0 MPa, bends 0.26 mm
+   side 29.4 N at 78 | mouth  72, neck   0, tongues 101 N | between layers: groove  6.0, else 11.5 at x 29.8 r 9.6 5 deg, outside 11.5 at x 29.8 | ring: mouth 30.6, else 13.7 | neck 30.3, tongue 29.9 MPa, bends 0.33 mm
+   side 39.2 N at 78 | mouth 100, neck   6, tongues 133 N | between layers: groove  7.9, else 13.0 at x 28.4 r 9.6 5 deg, outside 13.0 at x 28.4 | ring: mouth 37.8, else 16.0 | neck 34.6, tongue 33.8 MPa, bends 0.39 mm
+   side 49.1 N at 78 | mouth 128, neck  21, tongues 156 N | between layers: groove  9.8, else 14.6 at x 28.4 r 9.6 5 deg, outside 14.6 at x 28.4 | ring: mouth 45.0, else 18.7 | neck 38.5, tongue 37.4 MPa, bends 0.45 mm
+   side 58.9 N at 78 | mouth 157, neck  36, tongues 179 N | between layers: groove 11.8, else 16.3 at x 28.2 r 9.6 5 deg, outside 16.3 at x 28.2 | ring: mouth 52.1, else 21.1 | neck 42.3, tongue 40.8 MPa, bends 0.5 mm
+   side 26.2 N at 85 | mouth  73, neck   0, tongues  99 N | between layers: groove  6.0, else 11.6 at x 29.6 r 9.6 5 deg, outside 11.6 at x 29.6 | ring: mouth 30.9, else 13.6 | neck 30.2, tongue 29.8 MPa, bends 0.33 mm

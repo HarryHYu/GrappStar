@@ -60,10 +60,10 @@
  "zones": {
   "folded_bbox": [
    -0.0,
-   -32.4,
+   -33.5,
    -21.0,
    167.2,
-   32.4,
+   33.5,
    22.0
   ],
   "stop_spring_zone_|y|>25_z<-0.6": {},
@@ -92,56 +92,56 @@
  "leads": {
   "L": {
    "min_clear": 0.08,
-   "at": "d14.0 frame",
+   "at": "d4.0 frame",
    "min_to": {
     "frame": 0.08,
-    "hatch": 2.32,
-    "cover_top": 0.61,
-    "cap_L": 9.52,
-    "drill_leg_L": 0.57,
-    "drill_leg_L_auger": 0.34
+    "hatch": 2.33,
+    "cover_top": 0.63,
+    "cap_L": 9.36,
+    "drill_leg_L": 0.74,
+    "drill_leg_L_auger": 0.51
    },
-   "chord_min": 4.16,
-   "chord_max": 8.28,
-   "bow_k_max": 1.57,
-   "top_z_max": 20.56,
+   "chord_min": 4.57,
+   "chord_max": 8.95,
+   "bow_k_max": 1.53,
+   "top_z_max": 21.21,
    "L0": [
-    10.37,
-    10.64
+    11.17,
+    11.45
    ],
    "out_of_slot_mm": [
-    20.0,
-    21.0
+    21.0,
+    22.0
    ],
    "ok": true
   },
   "R": {
    "min_clear": 0.08,
-   "at": "d14.0 frame",
+   "at": "d4.0 frame",
    "min_to": {
     "frame": 0.08,
-    "hatch": 2.32,
-    "cover_top": 0.61,
-    "cap_R": 9.52,
-    "drill_leg_R": 0.57,
-    "drill_leg_R_auger": 0.34
+    "hatch": 2.33,
+    "cover_top": 0.63,
+    "cap_R": 9.36,
+    "drill_leg_R": 0.74,
+    "drill_leg_R_auger": 0.51
    },
-   "chord_min": 4.16,
-   "chord_max": 8.28,
-   "bow_k_max": 1.57,
-   "top_z_max": 20.56,
+   "chord_min": 4.57,
+   "chord_max": 8.95,
+   "bow_k_max": 1.53,
+   "top_z_max": 21.21,
    "L0": [
-    10.37,
-    10.64
+    11.17,
+    11.45
    ],
    "out_of_slot_mm": [
-    20.0,
-    21.0
+    21.0,
+    22.0
    ],
    "ok": true
   }
  },
  "stops_ok": true,
  "step_deg": 1.0,
- "seconds": 1016.6
+ "seconds": 1205.9
 }

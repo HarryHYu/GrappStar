@@ -10,7 +10,7 @@
 
 **Before:** press the key on the kitchen scale until it shows **0.9 kg**. That is all a 3 kg rover can give. Remember how it feels.
 
-**Ten times, each time a new spot 30 cm away. Settled garden soil, not dug:**
+**Ten times, each time a new spot 50 cm away. Settled garden soil, not dug:**
 
 1. Tie the line round the round neck of the screw, a loop that turns easily but cannot slip over the head. Let the rest lie loose on the ground.
 2. Slide the key over the head from the side. Press with 0.9 kg, turn **right**. Stop when it is in, when it does not go deeper, or when you must press harder.

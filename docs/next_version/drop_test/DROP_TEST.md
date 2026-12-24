@@ -44,7 +44,7 @@ Slower but heavier gives the same depth within 2 mm by my sum. **Keep one height
 1. **Depth:** ruler from the ground to the body, beside the spike. Depth = 85 mm minus that.
 2. Note if it stands, leans or fell over.
 3. **Pull:** cord round the spike at the ground, luggage scale, slowly. Highest number counts. **A:** pull level. **B: pull UP along the slope**, because a landed dart leans back toward the rover.
-4. New spot every time, 20 cm away. A stone: write it down, do one more.
+4. New spot every time, 40 cm away. A stone: write it down, do one more.
 
 **Order:** settled soil first. All five spikes upright, 5 rounds, every round in a drawn order (25 drops). Then blade and barbs on the bank, 5 each. Other soils on another day. Press the rod of the nail test (T7) on the same spot: without the hardness the depth means little.
 

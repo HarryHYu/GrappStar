@@ -97,7 +97,7 @@ The anchor to compare with is the printed plough in `docs/next_version/tests` (t
 
 **Why a second main question.** We collected 22 cases of stuck robots and rovers (`docs/next_version/which_ground/WHICH_GROUND.md`). All 8 from space, dunes and sand tests sat in loose sand or loose Moon soil. None of the 14 others did. The machine is meant for the first kind, so it has to be tested there. Question 1 is unchanged, and **both answers are reported, whatever comes out.** So nobody can say that we moved the goal. These are cases we found, not a count of what happens.
 
-**What we expect in dry sand, written down before the first pull: the dart loses.** Our sums give it 0.6 kg (0.3 to 1.4), and only if the drills get in. They give the light scoop 3.4 kg (0.6 to 5, where it has to stop) between 60 and 120 cm. The published plough of 250 g held 7.6 kg there on average, measured by its makers. For our own plough there is no sum. All three stop at the same limit, 4 kg with the plastic dart. The scoop is pulled as it is, about 70 g with its coins, not filled up to the mass of the dart. So if it wins, it wins with less weight. If it loses, that is no proof against a bigger one.
+**What we expect in dry sand, written down before the first pull: the dart loses.** Our sums give it 0.6 kg (0.3 to 1.4), and only if the drills get in. They give the one scoop 5.5 kg (3 to 7, where it has to stop) between 60 and 120 cm. **Beside the plastic dart all of them stop at 4 kg, so most scoop pulls should end at the stop.** That still answers the question if the dart holds less than 4 kg. The published plough of 250 g held 7.6 kg there on average, measured by its makers. For our own plough there is no sum. The scoop is pulled as it is, about 140 g with its coins, not filled up to the mass of the dart. So if it wins, it wins with less weight. If it loses, that is no proof against a bigger one. *Changed on 24 December 2026, before any pull: the one scoop instead of the light scoop. It is the piece that is printed anyway, and its arm is stronger.*
 
 The sand has to be loose and dry, at least 18 cm deep, in a free lane for each pull. The program compares the dart with each of the others. It does not compare plough and scoop.
 
@@ -122,7 +122,7 @@ Too much for one weekend? Leave out the side rows of T2 first, then T3. Never do
 ## Safety that counts for every test
 
 - **Both arms of the dart fully down on their stops before anybody pulls harder than half a kilo.** Else the pull lands on the small gear of the arm motor.
-- The light scoop: never over 5 kg, also when the strong dart gets 8.
+- The scoop: the same limit as the dart, and never over 7 kg, also when the strong dart gets 8.
 - PLA dart: never over 4 kg. Strong dart: never over 8 kg. The plough gets the same limit as the dart.
 - Never stand in line with a rope that is pulled. In T2 the cord goes round a stake and you pull from the side. Glasses for springs and sticks.
 - No spring on the launcher before the written answer about the law and an adult beside you.

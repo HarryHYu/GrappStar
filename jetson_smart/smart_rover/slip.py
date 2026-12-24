@@ -12,7 +12,7 @@ import time
 import cv2
 
 from .demo import AMBER, BAND, BLUE, GREEN, GREY, H, RED, W, Demo, words
-from .ruler import FOLDER, Ruler
+from .ruler import FOLDER, Ruler, save_table
 
 COLS = ["day", "clock", "run", "round", "turns", "wheel_cm", "came_cm", "slip_percent", "first_stuck_turn", "saw_percent", "counts"]
 TURNS, LEAD, TAIL = 8, 3.0, 1.0                            # turns of one run; seconds before the first click and after the last one
@@ -97,7 +97,7 @@ class Slip(Ruler):
                     self.say = ("TURN", f"turn {int(self.now / self.beat) + 1} of {TURNS}, a quarter for each click")
             if self.hand and 0 <= self.now < TURNS * self.beat + TAIL and self.state == "push":
                 n = int(self.now * 4 / self.beat) + 1      # clicks heard
-                big = "PUSH" if self.say[0] == "TURN" else "KEEP HANDS OFF" if self.say[0] == "STOP TURNING" else self.say[0]
+                big = "PUSH" if self.say[0] == "TURN" else ("DONE: STUCK" if self.first else "DONE") if self.say[0] == "STOP TURNING" else self.say[0]
                 self.say = (big, f"click {n} of 32: push evenly, the green bar as long as the white one" if n <= 14 else f"click {min(n, 32)} of 32: LINE 2? HANDS OFF. The clicks go on alone" if n <= 18
                             else f"click {min(n, 32)} of 32: hands off. " + ("STUCK has come" if self.first else "Now STUCK must come"))
         self.judged = self.word
@@ -133,10 +133,7 @@ class Slip(Ruler):
     def write(self):
         try:
             os.makedirs(self.folder, exist_ok=True)
-            with open(self.file, "w", newline="", encoding="utf-8") as f:
-                w = csv.DictWriter(f, COLS)
-                w.writeheader()
-                w.writerows(self.rows)
+            save_table(self.file, COLS, self.rows)
         except OSError:
             self.problem = "I can't write the table. The paper is enough, go on."
 

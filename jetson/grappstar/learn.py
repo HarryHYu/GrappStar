@@ -22,6 +22,7 @@ import os
 import statistics
 import sys
 from typing import Dict, List, Optional, Sequence
+from .keep import write_json
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 JETSON_DIR = os.path.dirname(HERE)
@@ -224,8 +225,7 @@ def flight_tune(tape_csv: str, write: bool = True, out: Optional[str] = None) ->
             except Exception:
                 old = {}
         old.update(out_d)
-        with open(path, "w") as f:
-            json.dump(old, f, indent=1)
+        write_json(path, old, indent=1)
         print(f"written {path} (serve and the analysis read it at start)")
     return {"rows": report, "learned": out_d}
 
@@ -273,8 +273,7 @@ def terrain_learn(real_dir: str, write: bool = True, jobs: int = 4, quick: bool 
     if write:
         path = terrain.site_prototypes_path()
         os.makedirs(os.path.dirname(path), exist_ok=True)
-        with open(path, "w") as f:
-            json.dump(protos, f)
+        write_json(path, protos)
         print(f"written {path}; delete it to go back to the built-in classifier")
     return {"n": n, "before": before, "after": after}
 

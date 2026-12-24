@@ -1,0 +1,5 @@
+salt: after 5 / 10 cm, middle 52 / 89 g, 10 to 90 of 100: 84 to 96; holds at least 15 g: 100, 20 g: 100, 30 g: 100, 40 g: 100, 50 g: 100, 80 g: 97, 200 g: 0 of 100
+   sum A, at 20 cm, 11 kinds: 3 3 3 3 3 3 4 4 28 97 111
+dry sand: after 5 / 10 cm, middle 59 / 104 g, 10 to 90 of 100: 98 to 112; holds at least 15 g: 100, 20 g: 100, 30 g: 100, 40 g: 100, 50 g: 100, 80 g: 100, 200 g: 0 of 100
+   sum A, at 20 cm, 11 kinds: 3 4 4 4 4 75 94 96 111 128 191
+only sliding: scoop 5.2 g x friction 0.4 to 0.7 = 2 to 4 g, and the heap it pushes, 45 mm wide, 5 to 10 mm high, sand 1.5: about 2 to 8 g

@@ -13,7 +13,7 @@
 | Print next | Do NOT print |
 |---|---|
 | **four drill ends:** `DRILL_ENDS_1_with_knob_PLA.3mf`, 1.9 h, 58 g. Today's end, the thin core, the two cutting lips, the wire. Two sums say the thin core gets in better | **the strong black dart parts:** they have today's drill |
-| road B, only if you can get to dry sand: **first the salt test** (sheet 11), its pieces are in wheels_and_scoops, 3.4 h. The small scoop digs in? Then the big scoop, one piece, `middle_scoop_PLA.3mf` (folder one_scoop), 4.4 h, 119 g | **launcher plates 2 to 7:** the next anchor may need another launcher. On free nights the key test (50 minutes) and plate 1 (the winch) at most |
+| road B, only if you can get to dry sand: **first the salt test** (sheet 11), its pieces are in wheels_and_scoops, 3.4 h. The small scoop digs in? Then the big scoop, one piece, `middle_scoop_PLA.3mf` (folder one_scoop), 4.4 h, 119 g | **launcher plates 2 to 7:** the next anchor may need another launcher. On free days (start at 7 in the morning, somebody at home and awake) the key test (50 minutes) and the two winch prints at most |
 
 **The story.** Conrad: "In a dug bed it went in __ of __ times, in ordinary ground __ of __. We measured why: the ground pushes back with __ kilos on a thin rod. We drew a new end: __ of __." Diamond: "Our drill only went into soft soil. We measured why, and tested a new end." **Tell it also if the new end is not better.** "Changed" only if the new one is in the picture.
 
@@ -23,7 +23,7 @@
 
 | In the calendar | What you do behind this door | Printer |
 |---|---|---|
-| The drill again | bed not tried yet: dig one, 3 tries leaning and 3 flat at 150 g. Then the lowest push that said yes, 10 times; rod test in both grounds (NAIL_TEST): the "why" | four drill ends, 1.9 h |
+| The drill again | bed not tried yet: dig one (cable plans there, an adult shows the place; else a bucket of loose garden soil), 3 tries leaning and 3 flat at 150 g. Then the lowest push that said yes, 10 times; rod test in both grounds (NAIL_TEST): the "why" | four drill ends, 1.9 h |
 | Garden, first morning | garden pull test, rounds 1 to 6: 18 pulls (shot 1) | |
 | Garden, second morning | garden pull test, rounds 7 to 12: 18 pulls, 1.5 h. Rain: one day later | |
 | The four drill ends | 150 g in ordinary ground, 5 tries each, depth after 10, 20, 40 turns. Time left: 300 g | |

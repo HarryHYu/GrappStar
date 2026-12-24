@@ -6,7 +6,7 @@ Read on 24 December 2026 as the student, from the evening after the drill test t
 |---|---|---|---|---|
 | 24 Dec, evening | drill: no. Envelope 2, three doors | 0.8 | yes | Plan NO needs a no **in the dug bed too**, and no day asked for the bed. **Repaired:** plan, doors, plan HALF |
 | 26 Dec | small screw, by hand | 1.3 | sheet and file yes, 6 mm rod: look for it | Plan NO did not know this day. **Repaired.** The calendar says ten tries, the sheet twelve |
-| 27 Dec | other drill, rod, choose the door | 2 of 3.3 | the nail or rod was named only on the sheet itself | **Repaired:** column "Have ready". The calendar still does not say "bed" |
+| 27 Dec | other drill, rod, choose the door | 2 of 3.3 | the nail or rod was named only on the sheet itself | **Repaired:** column "Have ready". The calendar still does not say "bed". Digging needs the cable plans, asked for on 24 December: over the holidays they may be late. Then a bucket is the bed, the plan says so |
 | 28 and 29 Dec | garden, 2 times 18 pulls | 3.3 each | yes | Drill says no = the ground is hard. The garden sheet says of the hardest ground "do not test here" and no more. **Repaired in the plan:** water it, else a softer place |
 | 30 Dec | salt: first the cart, then the scoops | 2.5 | scoop sheet yes, **cart sheet in no envelope** | link in the calendar works. Not needed without dry sand |
 | 31 Dec | four drill ends | 1.5 | yes | The sheet begins with 150 g: 20 tries for nothing here. **Repaired:** line on top "door NO: 1 kg". What after it? Now the plan says |

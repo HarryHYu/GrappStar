@@ -181,16 +181,16 @@ E("pl4e", "Print this part again", ["2 mm or more is too much, the screws cannot
 E("pl4o", "This is fine. Use it", "The screws pull it flat.", [("B1", "A little is fine.")], kind="ok")
 Q("pl5", "Was there a thin rim round the part, one layer thick?", "That rim is called brim. It holds the part down. Look at the edge of the part or at what is left on the plate.", "pl6", "pl_brim", "pl_brim",
     [("B1", "Some parts have a thin rim all round")], pic="p_brim")
-E("pl_brim", "Print it again with a rim (brim) of 8 mm", ["<b>Launcher:</b> use the files with <code>with_brim</code> in their name, from the folder <code>ready</code>. The rim is in them.",
+E("pl_brim", "Print it again with a rim (brim) of 8 mm", ["<b>Launcher:</b> use the files from the folder <code>ready</code>, change nothing. The rim is in them wherever a part needs it.",
     "<b>Dart, first plastic one:</b> six parts need it: the body, both covers, the leg, both drills. Click them with Ctrl (Mac: Cmd), then Others, Brim type <b>Outer brim only</b>, width 8.",
-    "Do not press Arrange. Wash the printer's plate."], [("SH", "an 8 mm brim on six parts: the frame, both covers, the leg and the two drills"), ("B1", "1_launcher_by_hand_PLA_1_of_7_with_brim")], pic="k_names")
+    "Do not press Arrange. Wash the printer's plate."], [("SH", "an 8 mm brim on six parts: the frame, both covers, the leg and the two drills"), ("B1", "Some parts have a thin rim all round")], pic="k_names")
 Q("pl6", "Does the part still fit where it belongs?", "Try it dry, with your thumbs only. No hammer, no bending.", "pl_ok2", "pl6e", "pl6e", [("PH", "Push with your thumbs only.")], pic="k_leghole")
 E("pl_ok2", "Use it for the plastic test build", ["The plain plastic parts are only for trying.", "Write down which corner lifted and how much, with a photo."], [("PH", "For each row of the table: good, tight (how much you took off) or loose.")], kind="ok")
 E("pl6e", "Wash the plate, print only this part again", ["Do not bend it by force, do not file a bent part to size.", "Same file, delete the other parts."], [("B1", "Open the same file, delete the other parts, print only that one.")])
 
 Q("pf1", "Are the other parts on the plate still good?", ["Stop the print first. Let the plate get cold.", "Look at every other part: complete, clean, not shifted?"], "pf2", "pf3", "pf2", [("PH", "The other parts are probably still good, print only that cover again.")], pic="k_names")
 E("pf2", "Print only the part that fell", ["Keep the good parts.", "Open the same file, delete all other parts, print.", "Tall thin parts (covers, drills, sled) need the rim of 8 mm (brim)."], [("PH", "Did a tall cover fall over? The other parts are probably still good, print only that cover again."), ("SH", "an 8 mm brim on six parts")], still="pl_brim")
-E("pf3", "Print the plate again, with clean plate and brim", ["Take all plastic off the plate and wash it.", "Look that the rim (brim) shows in the sliced picture.", "Stay with the printer for the first layers."], [("B1", "1_launcher_by_hand_PLA_1_of_7_with_brim")], still="pl_brim")
+E("pf3", "Print the plate again, with clean plate and brim", ["Take all plastic off the plate and wash it.", "Look that the rim (brim) shows in the sliced picture.", "Stay with the printer for the first layers."], [("B1", "Some parts have a thin rim all round")], still="pl_brim")
 
 M("m_fit", "Dart: which two parts?", [
     ("Top cover or belly cover", "d17", "f_cov"), ("One of the two trays", "d9t", "f_tray"), ("Holder of the leg motor", "d3", "f_hold"), ("Right-angle motor in its pocket", "d4", "f_mot"),

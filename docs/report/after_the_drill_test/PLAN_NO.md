@@ -8,7 +8,7 @@
 
 | In the calendar | What you do behind this door | Have ready |
 |---|---|---|
-| The drill again | First check: right way round (two dents: right, one dent: left)? Point not broken? Then the other drill, in a second place. Dig a bed there, one spade deep. **At 1 kg: 5 tries beside the bed, 5 in it.** Then the rod test there (NAIL_TEST). Now choose your door | spade; a nail 4 mm thick, point filed flat; board. Then print: four drill ends, 1.9 h |
+| The drill again | First check: right way round (two dents: right, one dent: left)? Point not broken? Then the other drill, in a second place. Dig a bed there, one spade deep: **only when the cable plans are there and an adult shows the place.** No plans yet? A bucket of loose garden soil is your bed. **At 1 kg: 5 tries beside the bed, 5 in it.** Then the rod test there (NAIL_TEST). Now choose your door | spade; a nail 4 mm thick, point filed flat; board. Then print: four drill ends, 1.9 h |
 | Garden, first morning | garden pull test, rounds 1 to 6: 18 pulls. Your ground is hard: water it the evening before. The thumb makes no dent, only a fingernail does? Take another place, softer, and write that down | garden plate, spare stick and spare screw |
 | Garden, second morning | garden pull test, rounds 7 to 12: 18 pulls, 1.5 h. Rain: one day later | second form |
 | The small screw | all 12 tries. The last three make a hole first: perhaps that is what your ground needs (a guess) | envelope 1, sheet 10 |

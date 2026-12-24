@@ -395,10 +395,29 @@ def test_no_fit_while_a_line_of_the_drill_page_is_empty(root, tmp_path):
     for t in (o, open(m + "FACTS.md").read(), open(m + "LOGBOOK_FACTS.html").read(), open(p).read() if os.path.exists(p) else ""): assert "That fits" not in t and "we said" not in t and "EXPECT-ordinary" not in t and "Inside?" not in t
     assert c == 0 and "Still empty: 150 g flat (3 tries). We compare when every line is full." in o, o
     c, o = go(root, give(tmp_path, "b.csv", f([3, 4, 3])), "--day", "2026-12-26", "--replace"); assert c == 0 and "we said" in o and "EXPECT-ordinary" in open(p).read()
+@pytest.mark.skipif(not shutil.which("node") or subprocess.run(["node", "-e", "require('playwright')"], capture_output=True, env=dict(os.environ, NODE_PATH=subprocess.run(["npm", "root", "-g"], capture_output=True, text=True).stdout.strip() if shutil.which("npm") else "")).returncode != 0, reason="needs node and playwright")
+def test_the_evening_typed_on_the_phone_page(tmp_path):
+    """the slips that really happen, from the page to the three lines: always one next step, never an answer too early"""
+    e = subprocess.run(["node", REAL + "/docs/next_version/anchor_tests/results/evening_test.js", str(tmp_path)], capture_output=True, text=True, env=dict(os.environ, NODE_PATH=subprocess.run(["npm", "root", "-g"], capture_output=True, text=True).stdout.strip())); assert e.returncode == 0, e.stderr[-1500:]
+    make = getattr(root, "__wrapped__", None) or root._get_wrapped_function(); n = [0]
+    def play(*L):
+        n[0] += 1; (tmp_path / str(n[0])).mkdir(); r = make(tmp_path / str(n[0])); o = []
+        for f in L: c, t = go(r, str(tmp_path / (f + ".txt"))); assert c == 0, t; i = t.index("FOR THE STUDENT"); o.append(t[i:].splitlines()[1:4]); assert o[-1][2].startswith("Next") and (f == "void_two" or not re.search(r"\d times|clearly|\d kg \(", " ".join(o[-1])))
+        return o
+    second = "Next: the second garden morning, rounds 7 to 12, on the patch beside it. On the morning page tap Done"; six = "6 of 12 rounds, go on, the answer comes after round 12."
+    a, b = play("comma", "comma"); assert a == b and a[1] == six and a[2].startswith(second)                                                                           # sent twice: the same lines once more
+    a, = play("holes"); assert a[1].startswith("5 of 12") or a[1].startswith("4 of 12"); assert "round 3, no kilos at all; round 2, the long screw" in a[2] and "Forgotten: type it in" in a[2] and "Do not tap Done" in a[2]
+    a, b = play("swapped", "corrected"); assert "Did you stop there? Then write \"limit\"" in a[2] and b[1] == six and b[2].startswith(second)                              # corrected on the phone: nobody is asked for --replace
+    a, b = play("void_one", "void_two"); assert a[1] == six + " 1 spoiled." and a[2].startswith(second) and "held clearly more" in b[1] and "12 whole rounds" in b[0]
+    a, = play("void_sheet"); assert a[1] == six and a[2].startswith(second)
+    a, b = play("half", "whole"); assert a[1].startswith("3 of 12") and "from round 4 on" in a[2] and b[1] == six and b[2].startswith(second)
+def test_the_strip_is_read_against_the_slip_numbers(root, tmp_path):
+    """no sum finds two swapped slips, two people do: kilos by slip number, as on the strip, no piece named"""
+    c, o = go(root, give(tmp_path, "g.csv", TOP + pulled())); t = o[o.index("TWO MINUTES, TWO PEOPLE"):].split("\n\n")[0]; assert "1: 6.2, 2: 7.9, 3: 4.6, 4: 7.3, 5: 4.4, 6: 5.8," in t and "18: 5.9" in t and not re.search("screw|stick", t)
 def test_spoiled_rounds_are_not_whole_rounds(root, tmp_path):
     """an answer always says how many rounds are whole; a round done again on the next morning takes the place of the spoiled one"""
     G = lambda t, d: go(root, give(tmp_path, "g.csv", t), "--day", d); lost = {(1, "long screw"): "stone", (2, "thick stick"): "other", (3, "middle stick"): "broke"}
-    c, o = G(TOP + pulled(end=lost), "2026-12-28"); assert c == 0 and "3 of 12 rounds, go on, the answer comes after round 12. 3 spoiled." in o and "3 were left out" in o and "Only 3 of the 6 rounds are whole" in o and "Round 1 to 3: a pull is missing or spoiled" in o
+    c, o = G(TOP + pulled(end=lost), "2026-12-28"); assert c == 0 and "3 of 12 rounds, go on, the answer comes after round 12. 3 spoiled." in o and "3 were left out" in o and "Only 3 of the 6 rounds are whole" in o and "And 3 rounds more in the rows \"again\" of page 8" in o
     c, o = G(TOP + pulled(7, .2), "2026-12-29"); assert c == 0 and "9 of 12 rounds, go on" in o and "times" not in o.split("WHAT I DID")[0]
     c, o = G(TOP + pulled(more=.1, note="again", rounds=range(3)), "2026-12-29"); assert c == 0 and "36 pulls count, 12 rounds" in o and "are whole: always" not in o, o
 def test_a_scale_that_comes_back_in_pounds(root, tmp_path):

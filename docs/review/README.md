@@ -22,6 +22,7 @@
 - [Two things that look alike and must not be exchanged](attack_dart11/LOOK_ALIKES.md)
 - [Attack on the launcher and its winch](attack_launcher/ATTACK_LAUNCHER.md)
 - [Second attack on the launcher: motor side, jammed winch, hand shot, a day in the garden](attack_launcher/ATTACK_LAUNCHER_2.md)
+- [Which launcher parts must be black? The launcher side's answer to the one roll proposal](attack_launcher/WHICH_BLACK_ANSWER.md)
 - [Attack on the new keys and the brake](attack_launcher/ATTACK_FIX.md)
 - [What the student holds next: Book 1 and envelope 1](attack_launcher/ATTACK_BOOK_1.md)
 - [The launcher by hand with bad prints and tired hands: the worst ten](attack_launcher/WORST_TEN_BOOK_1.md)

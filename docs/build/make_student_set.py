@@ -28,13 +28,13 @@ BOOK_REST = ["2. The soft parts", "2. Build and test", "3. Big gear", "3. Build 
 # stands where: docs/review/attack_beginner/ENVELOPES_CUT.md. Left out sheets stand on the map with their path: docs/next_version/README.md, "In no folder".
 SETS = [
     dict(folder="1_NOW_the_first_three_days", title="Folder 1: the first three days", when=["today"], pic="docs/build/today/garden_pieces.png",
-         goal="At the end you know if one drill bites, the pieces for the garden test are printed, and the motor has its photos.", not_yet="No battery, no springs, no launcher.",
+         goal="At the end you know if one drill bites, the pieces for the garden test are printed, and the motor has its photos.", paper="Print in black and white, A4, 100 %, on one side: sheet 1b has things in true size. Print two of sheet 5 (one spare form) and of sheet 8 (one to send, one to keep).", not_yet="No battery, no springs, no launcher.",
          files=[("For_a_parent", SAFE + "FOR_A_PARENT.pdf"), ("+Have_it", "docs/build/HAVE_IT/HAVE_IT.pdf"), ("TODAY", "docs/build/TODAY.pdf"), ("Small_tests_card_read_before_you_pull", SAFE + "SMALL_TESTS_CARD.pdf"), ("Sign_this_before_the_drill_test", "docs/next_version/drill_bite/expect/EXPECT.pdf"),
                 ("Does_one_drill_bite", "docs/next_version/drill_bite/BITE_TEST.pdf", ["The same test with the printed guide", "With the guide: what changes"], "This page is enough. Pages 2 and 3, a printed guide, are left out here."), ("Pull_it_before_you_take_it_out", "docs/next_version/drill_bite/PULL_IT_THERE.pdf"), ("+No_luggage_scale_a_stick_shows_the_kilos", "docs/build/HAVE_IT/PULL_WITHOUT_A_SCALE.pdf"), ("Photos_of_the_wiper_motor", "base/stages/0_measuring_card/0_measuring_card.pdf", ["The gearbox of your wiper motor has never been measured"], "How to take photos 1 to 4: thin folder, page 10. This page: the fifth photo and the questions."),
                 ("For_an_adult_letter_to_the_police", SAFE + "LETTER_FIREARMS_REGISTRY.md"),
                 ("Print_this_first", "docs/next_version/faster_print/PRINT_THESE_NEXT.pdf", ["Print these next In this order", "If a print goes wrong"]),
                 ("Small_screw_for_a_free_hour", "docs/next_version/set_before/machine/FIRST_HOUR.pdf")],
-         more="Today: sheets 3, 5 and 7. Before the drill touches the ground: write your guess into the box, thin folder, page 4. For an adult: sheets 1 and 8. The drill test is done? Open @(2), your plan is in there. It names the step for everything else, also for the garden test."),
+         more="Today: sheets 3, 5 and 7. Before the drill touches the ground: sign page 3 of Drill_test (First_week.zip, folder sheets). For an adult: sheets 1 and 8. The drill test is done? Open @(2), your plan is in there. It names the step for everything else, also for the garden test."),
     dict(folder="2_AFTER_THE_DRILL_TEST", title="Folder 2: after the drill test", when=["the drill test (@(Does_one_drill_bite)) is done"], pic="docs/next_version/drill_bite/plate/ends.png",
          goal="Page 5 of the thin folder shows three doors. Take the one that fits your result, then read only that plan: sheet 2, 3 or 4. The dates are in your calendar page: https://claude.ai/artifact/KvsHZYmqf85m4P4q1DJeeL . Print it from there, 2 pages, and lay it on top.",
          not_yet="Print no strong black dart parts. Launcher plates only as your plan says. The safety card (@(Small_tests_card_read_before_you_pull)) comes along to every test.",
@@ -43,7 +43,7 @@ SETS = [
                 ("Garden_test_form", "docs/next_version/anchor_tests/PULL_FORM.pdf", ["Pull form 2: all other pieces"], "Print it twice: one for each morning. The other six pieces have their own form: PULL_FORM, page 2."), ("Garden_day_step_by_step", "docs/next_version/test_days/GARDEN_DAY.pdf", [], "Never hammer the screw, turn it clockwise, never back. Wood on the stick, never steel. A steel tent peg: stop at 6 kg."), ("Evening_chart_for_the_garden_test", "docs/next_version/anchor_tests/EVENING_CHART.pdf"),
                 ("Four_new_drill_ends", "docs/next_version/drill_bite/plate/DRILL_ENDS_TEST.pdf", [], "Door NO: start with 1 kg, never more. Door HALF: start with 150 g. Round 1 all under 1 cm? Then 300 g."),
                 ("Salt_test_before_the_big_scoop", "docs/next_version/table_test/TABLE_TEST_SHEET.pdf"),
-                ("First_garden_round_in_pictures", "docs/next_version/anchor_tests/strip/STRIP.pdf")],
+                ("First_garden_round_in_pictures", "docs/next_version/anchor_tests/strip/STRIP.pdf", [], "Belongs to sheet 8.")],
          more="HALF or NO, print: the four_drill_ends (sheet 10). Dry sand in reach? First the ten drops (@(Ten_drops_of_the_small_scoop)), then maybe the big scoop.",
          bad_week=[("Rain all week?", "The drill in a bucket of garden soil under a roof (it counts as a dug bed), ten drops in salt, dart by hand (@(The_dart_in_one_evening)). First dry morning: garden test."),
                    ("Only two free hours this week?", "The drill, then the rod, then choose your door. Keep the garden morning whole, about 3 hours, for another day.")]),
@@ -61,7 +61,7 @@ SETS = [
     dict(folder="4_LATER_motor_side", title="Folder 4: the launcher, then its motor", when=["plate 1 of BOOK_1 works in your hand", "your competitions are handed in, both (only Diamond: Diamond)"], pic="base/stages/2_motor/img/test.jpg",
          goal="At the end the launcher works by hand. Then the motor draws and lets go with two rubber bands.",
          not_yet="Sheets 2, 3 and 7 only when every box of BOOK_1 is ticked and the new motor parts are back. Any battery: read sheet 4 first, an adult is at home and awake. Stop after test 3. Tests 4 to 6 need springs: open @(5) first.",
-         files=[("BOOK_1_plates_2_to_8", PS + "BOOK_1_launcher_by_hand.pdf", BOOK_START, "The rules on pages 1 to 3 count for every plate: @(BOOK_1_rules_and_plate_1). No spring, no motor, no battery."), ("+Pieces_of_the_launcher", "docs/next_version/faster_print/launcher_pieces/LAUNCHER_PIECES.pdf", [], "Something broke, or a print stopped."), ("The_four_plates", PS + "AFTER_EACH_PLATE_motor_side.pdf"), ("Build_the_motor_side", PS + "HOW_TO_BUILD_2_motor_side.pdf"),
+         files=[("BOOK_1_plates_2_to_8", PS + "BOOK_1_launcher_by_hand.pdf", BOOK_START, "The rules on pages 1 to 3 count for every plate: @(BOOK_1_rules_and_plate_1). No spring, no motor, no battery."), ("+Pieces_of_the_launcher", "docs/next_version/faster_print/launcher_pieces/LAUNCHER_PIECES.pdf", [], "Something broke, or a print stopped."), ("The_four_plates", PS + "AFTER_EACH_PLATE_motor_side.pdf"), ("Build_the_motor_side", PS + "HOW_TO_BUILD_2_motor_side.pdf", ["3_launcher_motor_side_PLA_4_of_4_with_brim"], "Page 2, pictures of the plates, is left out: sheet 2 shows each plate, sheet 1b each piece."),
                 ("Battery_card", SAFE + "BATTERY_CARD.pdf"), ("Emergency_card", SAFE + "EMERGENCY_CARD.pdf"),
                 ("+The_Jetson_first_ten_minutes", "docs/build/JETSON_FIRST.pdf", [], "Belongs to evening A (sheet 6): do this page first."),
                 ("+How_well_does_the_webcam_see", "docs/build/EYE_TEST.pdf", [], "After sheet 5b. Your first own measurement."),
@@ -85,11 +85,11 @@ SETS = [
 THIN = "the thin folder, page "
 GONE = {
     "TODAY": (THIN + "1", "pages 1, 4 and 10 say all of it: what to print, the drill, both photo jobs"),
-    "Sign_this_before_the_drill_test": (THIN + "4", "the box for the guess is there. The long sheet with our numbers comes with the next zip"), "Pull_it_before_you_take_it_out": (THIN + "4", "the pull and its boxes are there. The long sheet comes with the next zip"),
-    "Print_this_first": ("the zip, file 00_READ_THIS_FIRST", "it is page 1 of the file on top of the zip"), "Small_screw_for_a_free_hour": ("zip", "the same sheet"),
+    "Sign_this_before_the_drill_test": ("First_week.zip, folder sheets, file Drill_test, page 3", "the same sheet"), "Pull_it_before_you_take_it_out": ("First_week.zip, folder sheets, file Drill_test, page 2", "the same sheet"),
+    "No_luggage_scale_a_stick_shows_the_kilos": ("zip", "the same sheet"),
+    "Print_this_first": ("First_week.zip, file 00_READ_THIS_FIRST", "the page on top of the small zip says what to print first"), "Small_screw_for_a_free_hour": ("zip", "the same sheet"),
     "Three_doors": (THIN + "5", "the same three doors"), "Garden_test": (THIN + "7", "for the two mornings the garden day sheet and pages 7 and 8 say all of it. Its other six pieces are for a third day that nobody has planned"),
     "Evening_chart_for_the_garden_test": ("the phone page Garden pull test", "the page draws the same chart with our guesses"), "Salt_test_before_the_big_scoop": ("not needed", "it decides nothing: the ten drops do"),
-    "First_garden_round_in_pictures": ("folder 2_AFTER_THE_DRILL_TEST, file 08_Garden_day_step_by_step", "the same round in words"),
     "Small_dart_plate_only_if_the_printer_is_free": ("zip", "the same sheet"),
     "Take_the_supports_off_break_nothing": ("zip", "the same sheet"), "Ribs_for_the_wheels": ("zip", "the same sheet"), "Ten_drops_of_the_small_scoop": ("zip", "the same sheet"),
 }
@@ -125,10 +125,10 @@ def missing(s):
     for i, b, f in number(s["files"]):
         if f[0] in GONE:
             w = where(f[0])
-            z = re.match(r"the zip, folder sheets, file (\S+)", w)
-            p, t = ("In the zip, folder sheets", f"{i}{b} is {z[1]}") if z else ("Elsewhere", f"{i}{b}: {w}".replace(f"folder {s['folder']}, file ", "here, "))
+            z = re.match(r"(First_week\.zip|the big zip that comes later), folder sheets, file (.+)", w)
+            p, t = (f"In {z[1]}, folder sheets", f"{i}{b} is {z[2]}") if z else ("Elsewhere", f"{i}{b}: {w}".replace(f"folder {s['folder']}, file ", "here, "))
             o.setdefault(p, []).append(t)
-    return sorted(o.items(), reverse=True)          # the zip first
+    return sorted(o.items(), key=lambda q: ("First" not in q[0], "zip" not in q[0]))          # the small zip first
 
 
 def name(i, f, n=0, b=""):
@@ -145,13 +145,20 @@ HAND = [AFTER + f"PLAN_{x}.md" for x in ("YES", "HALF", "NO")] + ["docs/next_ver
 NAMED = r"(folder `?(?:docs/student/)?)([1-6]_\w+)(`?, file `?)(\d+[a-c]?_)([A-Za-z]\w+)"
 
 
-# The zip the student holds is the one of 24 December, 4 pm (commit 06f2db69). These sheets came into the zip later: until the newer zip has gone out, nobody may be sent to the zip for them.
-# The newer zip is out? Then empty this list.
-NOT_IN_HIS_ZIP = ["EXPECT", "PULL_IT_THERE", "PULL_WITHOUT_A_SCALE", "The_dart_in_one_evening", "Second_evening_ask_the_dart"]
+# Two zips. The small one, First_week.zip, is what he holds from 24 December, 5 pm. The big one, Print_these_next.zip, comes after 28 December, the names in it are IN_BIG.
+# Sheets that he needs before that and that lie only in the big one stay in the folder (the two dart evenings).
+SMALL_ZIP, BIG_ZIP = "First_week.zip, folder sheets, file ", "the big zip that comes later, folder sheets, file "
 
 
-def in_his_zip():
-    return {q: n for q, n in in_zip().items() if n not in NOT_IN_HIS_ZIP}
+def zip_place(src):
+    """in which zip a whole sheet lies, in words. None: in no zip"""
+    n = in_zip().get(src)
+    return n and (SMALL_ZIP if n in in_small_zip() else BIG_ZIP) + n
+
+
+def in_small_zip():
+    t = open(os.path.join(ROOT, "docs/next_version/faster_print/print_these_next.py"), encoding="utf-8").read()
+    return [os.path.splitext(n)[0] for n in re.search(r'(?m)^SMALL = "([^"]+)"\.split\(\)', t)[1].split()]
 
 
 def in_zip():
@@ -172,12 +179,13 @@ def where(w, zip_first=True):
         f = next(f for s in SETS for _, _, f in number(s["files"]) if f[0] == w)
         if GONE[w][0] != "zip":
             return GONE[w][0]
-        return f"the zip, folder sheets, file {in_his_zip()[f[1]]}"          # KeyError: it left the zip too, then it must come back into the folder
+        assert zip_place(f[1]), f"{w} left the zip too: it must come back into the folder"
+        return zip_place(f[1])
     for s in SETS:
         for n, f in names(s):
             if f[0] == w:
-                z = in_his_zip().get(f[1]) if zip_first and not (len(f) > 2 and f[2]) else None
-                return f"the zip, folder sheets, file {z}" if z else f"folder {s['folder']}, file {os.path.splitext(n)[0]}"
+                z = zip_place(f[1]) if zip_first and not (len(f) > 2 and f[2]) else None
+                return z if z and z.startswith(SMALL_ZIP) else f"folder {s['folder']}, file {os.path.splitext(n)[0]}"
     raise KeyError(f"no sheet is called {w}")
 
 
@@ -191,8 +199,8 @@ def place(w):
         return [where(w), f"docs/next_version/faster_print/print_these_next/sheets/{in_zip()[f[1]]}.pdf"]
     if g.startswith(THIN):
         return [g, "docs/student/0_THE_THIN_FOLDER.pdf#page=" + g[len(THIN):]]
-    m = re.match(r"folder (\S+), file \d+[a-c]?_(\w+)", g)
-    return place(m[2]) if m else [g, f[1]]
+    m = re.match(r"First_week\.zip, folder sheets, file (\w+), page (\d)", g)
+    return [g, f"docs/next_version/faster_print/print_these_next/sheets/{m[1]}.pdf#page={m[2]}"] if m else [g, f[1]]
 
 
 def fill(t):
@@ -281,6 +289,8 @@ def cover(b, s, rows, dst):
     h += "<p><b>Open it today.</b></p>" if s["when"] == ["today"] else f"<p><b>Open this when{' one of these is true' * bool(s.get('any'))}:</b></p>" + "".join(f"<p><i class=k></i>{x(w)}</p>" for w in s["when"])
     h += f"<img src='file://{os.path.join(ROOT, s['pic'])}'><p>{x(s['goal'])}</p><p class=w><b>{x(s['not_yet'])}</b></p><h2>Inside, in this order</h2><ol>"
     h += "".join(f"<li value={k}>{x(n)}, {p}</li>" if k.isdigit() else f"<div><b>{k}.</b> {x(n)}, {p}</div>" for n, p, k in rows) + "</ol>" + (f"<p style='margin-top:3mm'>{x(s['more'])}</p>" if s.get("more") else "") + "".join(f"<p><b>{x(a)}</b> {x(b)}</p>" for a, b in s.get("bad_week", []))
+    if s.get("paper"):
+        h += f"<p style='margin-top:3mm'><b>{x(s['paper'])}</b></p>"
     if missing(s):
         h += "<p style='margin-top:3mm'><b>A number is not here?</b> " + " ".join(f"<b>{x(p)}:</b> {x('; '.join(t))}." for p, t in missing(s)) + "</p>"
     tmp = os.path.join(HERE, ".cover.html")

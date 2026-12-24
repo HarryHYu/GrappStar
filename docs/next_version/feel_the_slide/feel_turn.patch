@@ -1,0 +1,71 @@
+--- a/firmware/dart/kedge_dart/kedge_logic.h
++++ b/firmware/dart/kedge_dart/kedge_logic.h
+@@ -54,6 +54,9 @@
+ #define KEDGE_FW_NUMBER "5.0"
+ // THE LEG OUT IN FRONT (v5.0), a switch that is OFF. Set it to 1 and flash again only after BOTH: the 10 minute table test in
+ // kedge/round11/LEG_HOLD.md (the worm does not creep) AND a yes in docs/next_version/drill_bite/TABLE_CHECK.md
++#ifndef KEDGE_FEEL_TURN
++#define KEDGE_FEEL_TURN 0
++#endif
+ #ifndef KEDGE_LEG_FRONT
+ #define KEDGE_LEG_FRONT 0
+ #endif
+@@ -240,6 +243,10 @@
+   uint32_t hotMillMs = 60000, hotRestMs = 60000;        // a pods step over 60 s heats the motors: /auto waits 60 s (dart-physics (9))
+   // anchor motion while ANCHORED (the tow): tilt change over moveDeg, or |a| off 1 g by moveG, for moveHoldMs
+   float moveDeg = 2, moveG = 0.15f; uint32_t moveHoldMs = 200;
++  // PROPOSAL, a switch that is OFF: feel the slide by TURNING (docs/next_version/feel_the_slide/FEEL.md). Tilt and heading come from the
++  // chip's own direction (gyroscope inside), not from the push. All CALCULATED with guessed soil. Set it to 1 only after the shaking
++  // test there: at rest and with a trembling rope the direction must not wander by more than 1.5 deg in 3 minutes
++  bool feelTurn = KEDGE_FEEL_TURN; float turnTiltDeg = 4.5f, turnHeadDeg = 5;
+ };
+ 
+ // codes keep their numbers and names (API); v4.3 never raises FOOT_JAM or NO_GROUND (no foot; the leg's far stop in air
+@@ -479,6 +486,7 @@
+   int rightN = 0, rightInv = 0, rightSide = 0; bool rollOut = false, forceAnchor = false; uint32_t overT = 0;
+   float rollT0 = 0, gRoll[3] = {0, 0, 0}, rollRun = 0, rollUp = 0; bool rollOn = false; uint32_t rollT = 0;   // v4.8 pod roll: tilt and gravity when it began, pods' motor time, tilt that counts as upright after it
+   float g0[3] = {0, 0, 0}; bool g0ok = false, moving = false, moveOn = false; uint32_t moveT = 0;   // anchor motion (ANCHORED)
++  float q0[4] = {1, 0, 0, 0}, qL[4] = {0, 0, 0, 0}; uint32_t qLT = 0; bool qLSeen = false;   // feelTurn: direction at the anchoring, the last one that was new
+ 
+   // ---- orientation (BNO085 accelerometer while still)
+   float tiltDeg() const { float c = upF > 1 ? 1 : upF < -1 ? -1 : upF; return acosf(c) * 57.29578f; }
+@@ -520,9 +528,26 @@
+     upT = now;
+   }
+   // anchored: the dart tilting or shaking means the anchor is moving under the tow (dart-physics: 2 deg or 0.15 g, 200 ms)
++  // how far the dart has tilted and turned since the anchoring. Quaternions r i j k, chip to world
++  void turned(float& tilt, float& head) const {
++    const float *a = q0, *b = qL;
++    float u[3] = {2 * (a[1] * a[3] - a[0] * a[2]), 2 * (a[2] * a[3] + a[0] * a[1]), 1 - 2 * (a[1] * a[1] + a[2] * a[2])};      // "up" as the chip sees it, then and now
++    float v[3] = {2 * (b[1] * b[3] - b[0] * b[2]), 2 * (b[2] * b[3] + b[0] * b[1]), 1 - 2 * (b[1] * b[1] + b[2] * b[2])};
++    float c = u[0] * v[0] + u[1] * v[1] + u[2] * v[2]; tilt = acosf(c > 1 ? 1 : c < -1 ? -1 : c) * 57.29578f;
++    float r = b[0] * a[0] + b[1] * a[1] + b[2] * a[2] + b[3] * a[3], k = b[3] * a[0] - b[0] * a[3] - b[1] * a[2] + b[2] * a[1];   // now x then backwards: its turn round "up"
++    head = fabsf(2 * atan2f(k, r)) * 57.29578f; if (head > 180) head = 360 - head;
++  }
+   void motionCheck(float nG, uint32_t now) {
+     if (!imuOk) { moving = moveOn = false; return; }
+-    if (!g0ok) { if (upN >= 20 && (int32_t)(now - upT) < 500) { for (int i = 0; i < 3; i++) g0[i] = gF[i]; g0ok = true; } return; }
++    if (!g0ok) { if (upN >= 20 && (int32_t)(now - upT) < 500) { for (int i = 0; i < 3; i++) g0[i] = gF[i]; for (int i = 0; i < 4; i++) q0[i] = qL[i]; g0ok = true; } return; }
++    // a direction that stands still to the last digit for 1 s is a dead report: then the old rule below counts
++    if (tu.feelTurn && qLSeen && now - qLT < 1000) {
++      float tilt, head; turned(tilt, head);
++      bool was = moving; moving = heldT(tilt > tu.turnTiltDeg || head > tu.turnHeadDeg, moveOn, moveT, tu.moveHoldMs, now);
++      if (moving && !was) { char b[64]; snprintf(b, sizeof b, "anchor moving (tilt %.1f deg, turned %.1f deg)", tilt, head); ev(b); }
++      if (moving && ground == G_IN) { ground = G_NOT_SURE; groundWhy = "it moved when it was pulled"; }
++      return;
++    }
+     float d = g0[0] * gF[0] + g0[1] * gF[1] + g0[2] * gF[2], ng = sqrtf(gF[0] * gF[0] + gF[1] * gF[1] + gF[2] * gF[2]);
+     float ang = acosf(ng > 0 ? (d / ng > 1 ? 1 : d / ng < -1 ? -1 : d / ng) : 1) * 57.29578f;
+     bool m = ang > tu.moveDeg || fabsf(nG - 1.f) > tu.moveG;
+@@ -1021,7 +1046,10 @@
+     }
+   }
+   // 50 Hz flight log feed (the sketch calls it with the newest quaternion and acceleration)
+-  void imuSample(uint32_t now, const float q[4], const float a[3]) { orientSample(a, now); log.offer(now, q, a); }
++  void imuSample(uint32_t now, const float q[4], const float a[3]) {
++    bool newer = false; for (int i = 0; i < 4; i++) { if (q[i] != qL[i]) newer = true; qL[i] = q[i]; }
++    if (newer) { qLT = now; qLSeen = true; }
++    orientSample(a, now); log.offer(now, q, a); }
+ 
+   bool held(bool cond, uint32_t hold, uint32_t now) { if (!cond) { condT = 0; return false; } if (!condT) condT = now; return now - condT >= hold; }
+   static bool heldT(bool cond, bool& on, uint32_t& t, uint32_t hold, uint32_t now) {

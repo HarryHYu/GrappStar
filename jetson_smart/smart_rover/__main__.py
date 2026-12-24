@@ -89,7 +89,7 @@ def missing():
 
 
 def main(argv):
-    old = signal.signal(signal.SIGINT, _stopped)                 # Ctrl+C while the big parts load
+    signal.signal(signal.SIGINT, _stopped)                       # Ctrl+C while the big parts load
     os.environ.setdefault("OPENCV_LOG_LEVEL", "SILENT")          # OpenCV's own warnings only confuse
     os.environ.setdefault("OPENCV_VIDEOIO_V4L_SELECT_TIMEOUT", "2")
     what = argv[0] if argv else ""
@@ -120,7 +120,7 @@ def main(argv):
                     return show(a, show=what)
             else:
                 from smart_rover.desk import main as go
-        signal.signal(signal.SIGINT, old if callable(old) else signal.default_int_handler)
+        signal.signal(signal.SIGINT, signal.default_int_handler)
         r = go(argv[1:] if what in ("check", "demo", "rescue", "probe", "ruler", "slip", "watch", "digin", "box") else argv)
         return r if isinstance(r, int) else 0
     except KeyboardInterrupt:

@@ -22,10 +22,10 @@ PAGE = f"""<h1>What the webcam result means for a rover</h1>
 <p><b>Why slip is the right question:</b> a stuck rover turns its wheels and does not come. Wheels alone cannot tell, a camera alone cannot tell. The two together can. <b>NASA learned it the hard way:</b> on Mars the wheels of the rover Opportunity turned as far as 50 metres while it only dug itself into a ripple of sand. It took 39 Mars days to get out. After that it made a "slip check" on sand: a step of 20 cm, and the camera measures if it really came. Too little: stop. (Maimone, Cheng, Matthies, "Two Years of Visual Odometry on the Mars Exploration Rovers", robotics.jpl.nasa.gov)</p>
 <p><b>What stays true with row A too:</b> on 8 real recordings of a big stuck robot our webcam program alone, without the real wheel way, noticed none in time.</p>
 <h2>2. Next, 15 minutes, alone: your hand is the wheel and the sand (rows A and B)</h2>
-<p>Books, coin mark and the two lines stay as they are. Books at line 1, then:</p>
-<pre>{GO} slip</pre>
-<p>Key {c("4")}, then {c("SPACE")}: 3 seconds, then one click each second. Push the books 2 cm at each click. <b>At line 2 (15 or 16 clicks) hands off.</b> The clicks go on, as if a wheel turned on in sand. Good: green ROLLS while you push, red STUCK one to two and a half turns (4 to 10 clicks) after your stop. Three runs, write down: STUCK came in {B} of 3. In row B only the words count, not the percent.</p>
-<p><b>3 of 3:</b> the evening "Slip, live" (two people, 2 hours, a stick, a string and a cart) is worth it, and good for the film. <b>Less:</b> send the table first, the evening can wait. This shows only that the eye sees a stop in time: here the clicks pretend to be the wheel.</p>
+<p>Books, coin mark and the two lines stay as they are, loudspeaker on. Books at line 1, then:</p>
+<pre>{GO} slip --hand</pre>
+<p>{c("SPACE")}: 3 seconds, then one click each second. Begin at the first click and push evenly, 2 cm a second. <b>At line 2 (15 or 16 clicks) hands off.</b> The clicks go on alone up to 32, as if a wheel turned on in sand. Good: green ROLLS while you push, then orange SLIPS, then red STUCK, 4 to 10 clicks after your stop. The percent counts the last 8 clicks only. Three runs, the screen counts: good {B} of 3. A run that is not good says why.</p>
+<p><b>3 of 3:</b> the evening "Slip, live" (two people, 2 hours, a stick, a string and a cart) is worth it, and good for the film. <b>Less:</b> write to the chat how many, and your five numbers of round 1. The evening can wait. This shows only that the eye sees a stop in time: the clicks pretend to be the wheel.</p>
 <h2>3. After the evening, another day: a real 2 metres</h2>
 <p>Webcam on the small cart, lens 20 cm up, coin and cross as before. 2.7 m of ground, tape measure beside it, somebody carries the cable. Pull slowly by a string, 2 m in about 20 s. Indoors:</p>
 <pre>{GO} ruler --way 200</pre>

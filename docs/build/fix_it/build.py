@@ -4,7 +4,7 @@ this program looks for them and stops when a paper no longer says so."""
 import base64, io, json, os, re, subprocess, sys
 from PIL import Image, ImageChops
 H = os.path.dirname(os.path.abspath(__file__)); R = os.path.abspath(H + "/../../.."); sys.path.insert(0, H)
-F = dict(HC="firmware/dart/harness_check/HARNESS_CHECK.pdf", HL="firmware/dart/harness_check/harness_check/check_logic.h", FB="firmware/dart/power/FIRST_TEN_MINUTES.pdf", WP="docs/review/attack_smart_rover/WEBCAM_PAGE.md",
+F = dict(HC="firmware/dart/harness_check/HARNESS_CHECK.pdf", HL="firmware/dart/harness_check/harness_check/check_logic.h", FB="firmware/dart/power/FIRST_TEN_MINUTES.pdf", PW="firmware/dart/power/POWER.md", WP="docs/review/attack_smart_rover/WEBCAM_PAGE.md",
          FHP="docs/next_version/set_before/machine/FIRST_HOUR.pdf", TY="kedge/pack_v39/print_now/TRY_TODAY_small_plate.pdf", WC="kedge/pack_v39/KEDGE_round11_what_changed.pdf",
          O1="docs/build/one_motor/ONE_MOTOR.pdf", O2="docs/build/one_motor/README.md", PD="docs/next_version/faster_print/doctor/PRINT_DOCTOR.pdf",
          WR="docs/next_version/winch_rescue/WINCH_RESCUE.pdf", WQ="docs/next_version/winch_rescue/README.md", HA="docs/next_version/winch_rescue/HANDS.md", AW="docs/review/attack_winch_rescue/ATTACK_WINCH_RESCUE.md",

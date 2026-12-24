@@ -2134,26 +2134,28 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 |  |  | firmware/dart/harness_check/HARNESS_CHECK.pdf page 2 | No battery before both halves are ticked. |
 |  |  | firmware/dart/harness_check/HARNESS_CHECK.pdf page 1 | Afterwards load the dart |
 | `fb_s` | Red page: Pull the ON plug. Then ask | firmware/dart/power/FIRST_TEN_MINUTES.pdf page 1 | Then nobody reaches for the plug: everybody out, 000. |
-|  |  | firmware/dart/power/FIRST_TEN_MINUTES.pdf page 1 | Pulling it breaks |
-|  |  | firmware/dart/power/FIRST_TEN_MINUTES.pdf page 1 | An adult is in the room. |
-| `fb_mv` | Answer: A motor wire sits on a wrong point | firmware/dart/power/FIRST_TEN_MINUTES.pdf page 1 | a motor order on a wrong pad |
-|  |  | firmware/dart/power/FIRST_TEN_MINUTES.pdf page 1 | plug out. Wire check again |
+|  |  | firmware/dart/power/FIRST_TEN_MINUTES.pdf page 1 | pulling it breaks |
+|  |  | firmware/dart/power/FIRST_TEN_MINUTES.pdf page 1 | has a phone to call 000 |
+| `fb_mv` | Answer: A motor wire sits on a wrong point | firmware/dart/power/FIRST_TEN_MINUTES.pdf page 1 | a motor wire on a wrong pad |
+|  |  | firmware/dart/power/FIRST_TEN_MINUTES.pdf page 1 | do the wire check again |
 | `fb_dk` | Answer: The battery board sleeps, or a contact is open | firmware/dart/power/FIRST_TEN_MINUTES.pdf page 1 | the battery board sleeps, or a |
-|  |  | firmware/dart/power/FIRST_TEN_MINUTES.pdf page 1 | Wake it as in step D14: Tape over pins 2 and 3 first. |
+|  |  | firmware/dart/power/FIRST_TEN_MINUTES.pdf page 1 | wake it, step D14. Tape over pins 2 and 3 first. |
 |  |  | firmware/dart/power/FIRST_TEN_MINUTES.pdf page 1 | No metal tool in the bay. |
 | `fb_bl` | Answer: A contact opens for a moment | firmware/dart/power/FIRST_TEN_MINUTES.pdf page 1 | a contact opens for a moment: |
-|  |  | firmware/dart/power/FIRST_TEN_MINUTES.pdf page 1 | spring, strip, plate or plug |
+|  |  | firmware/dart/power/FIRST_TEN_MINUTES.pdf page 1 | press the plug home by hand, the rear cell with the wooden |
+|  |  | firmware/dart/power/FIRST_TEN_MINUTES.pdf page 1 | Not cured: do not fly it |
+|  |  | firmware/dart/power/POWER.md:11 | nothing needs to be bought and no wire changes |
 |  |  | kedge/pack_v39/img/KEDGE_round11_build_in_pictures.md:7 | a **soft bridge** behind the rear metal plate pushes it after them |
-| `fb_rl` | Answer: Up to 0.2 volts less is right | firmware/dart/power/FIRST_TEN_MINUTES.pdf page 1 | 0 to 0.2 V lower than the meter said. |
-|  |  | firmware/dart/power/FIRST_TEN_MINUTES.pdf page 1 | a weak contact, or the meter |
-|  |  | firmware/dart/power/FIRST_TEN_MINUTES.pdf page 1 | plug out, meter again. Same: look at the contacts |
-| `fb_ms` | Answer: A thin sensor wire | firmware/dart/power/FIRST_TEN_MINUTES.pdf page 1 | a sensor wire. Both: one that |
-|  |  | firmware/dart/power/FIRST_TEN_MINUTES.pdf page 1 | plug out. Wires 25 to 32 |
-| `fb_key` | Answer: The motor wire is open, or its small board sleeps | firmware/dart/power/FIRST_TEN_MINUTES.pdf page 1 | motor wire open, or its driver |
-|  |  | firmware/dart/power/FIRST_TEN_MINUTES.pdf page 1 | plug out. Wires 23, 24, 39 to 42 |
-| `fb_na` | Answer: Join the WiFi KEDGE again | firmware/dart/power/FIRST_TEN_MINUTES.pdf page 1 | join KEDGE again. Still nothing: plug out |
-|  |  | firmware/dart/power/FIRST_TEN_MINUTES.pdf page 1 | page: NO ANSWER. Cells still cold |
-| `fb_lo` | Answer: The cells are empty. Nothing is broken | firmware/dart/power/FIRST_TEN_MINUTES.pdf page 1 | cells empty, nothing broken |
+| `fb_rl` | Answer: Up to 0.2 volts less is right | firmware/dart/power/FIRST_TEN_MINUTES.pdf page 1 | 0 to 0.2 V lower than the meter said |
+|  |  | firmware/dart/power/FIRST_TEN_MINUTES.pdf page 1 | a weak contact |
+|  |  | firmware/dart/power/FIRST_TEN_MINUTES.pdf page 1 | meter again, then look at the contacts |
+| `fb_ms` | Answer: A thin sensor wire | firmware/dart/power/FIRST_TEN_MINUTES.pdf page 1 | a sensor wire is loose or off |
+|  |  | firmware/dart/power/FIRST_TEN_MINUTES.pdf page 1 | wires 25 to 32 |
+| `fb_key` | Answer: The motor wire is open, or its small board sleeps | firmware/dart/power/FIRST_TEN_MINUTES.pdf page 1 | a motor wire is off, or its board |
+|  |  | firmware/dart/power/FIRST_TEN_MINUTES.pdf page 1 | wires 23, 24, 39 to 42 |
+| `fb_na` | Answer: Join the WiFi KEDGE again | firmware/dart/power/FIRST_TEN_MINUTES.pdf page 1 | It says no internet: stay. |
+|  |  | firmware/dart/power/FIRST_TEN_MINUTES.pdf page 1 | the page says NO ANSWER. Cells still cold. |
+| `fb_lo` | Answer: The cells are empty. Nothing is broken | firmware/dart/power/FIRST_TEN_MINUTES.pdf page 1 | cells empty, nothing is broken |
 |  |  | firmware/dart/power/FIRST_TEN_MINUTES.pdf page 1 | (7.4 to 8.4) |
 | `fb_warm` | Question: Look, do not touch. Is the cell hot, or does it hiss, smell, smoke or get bigger? | firmware/dart/power/FIRST_TEN_MINUTES.pdf page 1 | Hot, hissing or smelling: do not touch, |
 | `fb_warmn` | Answer: Out with it, with a wooden stick, onto concrete | firmware/dart/power/FIRST_TEN_MINUTES.pdf page 1 | Only warm: out, onto concrete, with the wooden stick. |

@@ -4,7 +4,7 @@ One guide from parts to first mission: print, wire, flash, calibrate, test. Ever
 wiring step starts with the battery unplugged.
 
 
-Built 2026-12-24 17:38 Sydney time from commit `4e962df4`.
+Built 2026-12-24 17:42 Sydney time from commit `70375df7`.
 
 
 How to use it: read section 1 and 2 first, then work through the "Order of work" list in section 1. Where a section
@@ -511,7 +511,7 @@ The dart's print files (in `kedge/pack_v39`, round 11 in its folders called `rea
 | `round11_try_today_soft_pieces_TPU.3mf` | yes: together with the small plate |
 | `round11_dummy_cell_alone_PLA.3mf` | only if the dummy cell of the small plate is missing |
 | `round11_drills_PLA_only_for_dry_tries.3mf` | **not yet**: only for the new body, dry tries |
-| `round11_drills_PPA-CF.3mf` | **not yet**: after the drill test in the garden and the three photos. Twice, one pair is for the bucket |
+| `round11_drills_PPA-CF.3mf` | **not yet**: after the drill test in the garden and the three photos. Print it twice: the pair that holds in the bucket goes into the dart, the other is the spare |
 | `round11_covers_PETG.3mf` | **not yet**: together with the strong black parts |
 | `round11_black_1_leg_and_small_pieces_PPA-CF.3mf` | **not yet**: the three photos of the plastic dart come first. Then this is the **first** black go |
 | `round11_black_2_arms_caps_trays_PPA-CF.3mf` | **not yet**: only when go 1 fits |
@@ -3738,7 +3738,7 @@ Send them, or ask a Claude Code session in the repository to enter them. By hand
 ## Numbers still assumed in params.py right now
 
 
-params.py version: `1.12.0-D51`.
+params.py version: `1.5.0`.
 
 | params.py name | State | Who fixes it |
 |---|---|---|

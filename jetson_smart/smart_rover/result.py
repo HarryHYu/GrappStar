@@ -38,7 +38,7 @@ def text(folder=FOLDER):
         for r in rows:                                                          # every number, also those that do not count
             n = "%s%s" % (r.get("came_cm") or "?", "" if (r.get("counts") or "yes") != "no" else " (does not count)")
             if mod is slip_read:
-                n += " cm, STUCK " + ("at turn " + r["first_stuck_turn"] if r.get("first_stuck_turn") else "never") + ", saw %s %%" % (r.get("saw_percent") or "?")
+                n += " cm, STUCK " + ("never" if not r.get("first_stuck_turn") else "at click %.0f" % (4 * float(r["first_stuck_turn"])) if r.get("hand") == "yes" else "at turn " + r["first_stuck_turn"]) + ", saw %s %%" % (r.get("saw_percent") or "?")
             elif float(r.get("saw_percent") or 100) < 100:
                 n += " (saw %s %%)" % r["saw_percent"]
             by.setdefault("practice" if r.get("round") == "0" else "by hand" if r.get("hand") == "yes" else "round " + (r.get("round") or "?"), []).append(n)

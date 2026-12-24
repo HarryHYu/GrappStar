@@ -72,7 +72,7 @@ def test_by_hand_with_books_only(tmp_path):
             s.after(i / 10, m)
             seen.append(s.say)
     big = [a for a, _ in seen]
-    assert "SLIP 0 %  ROLLS" in big and any(a.endswith("STUCK") for a in big) and "PUSH" in big and "HANDS OFF" in big and s.say[0] == "GOOD: 2 OF 3" and "did not come" in s.say[1]
+    assert "SLIP 0 %  ROLLS" in big and any(a.endswith("STUCK") for a in big) and "PUSH" in big and "HANDS OFF" in big and s.say[0] == "GOOD: 2 OF 3" and "past line 2" in s.say[1]
     assert not [x for x in seen for w in ("cart", "stick", "turn ", "ruler", "round") if w in (x[0] + x[1]).lower()]
     assert [r["round"] for r in s.rows] == ["4"] * 3 and not slip_read.guesses(slip_read.check(s.rows))
     assert 5 < float(s.rows[0]["first_stuck_turn"]) < 6.5

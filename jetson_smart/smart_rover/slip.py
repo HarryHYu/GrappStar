@@ -121,7 +121,7 @@ class Slip(Ruler):
             blind = float(r["saw_percent"]) < SAW                 # a camera that sees nothing says STUCK too
             self.bumps.append(self.first is not None and not early and not blind)
             k, n = sum(self.bumps[-3:]), len(self.bumps)
-            self.last = self.say = (f"GOOD: {k} OF {min(3, n)}", ("The camera did not see the ground: more light. " if blind else "STUCK came too early, while you pushed. " if early else "" if self.first else "STUCK did not come. ") + ("Books to line 1, then SPACE for the next run" if n < 3 else "Three runs are done. Write it down. Key q ends"))
+            self.last = self.say = (f"GOOD: {k} OF {min(3, n)}", ("The camera did not see the ground: more light. " if blind else "STUCK came too early, while you pushed. " if early else "" if self.first else "You pushed on past line 2. " if self.cm > 45 else "STUCK did not come. ") + (f"{3 - n} more: books to line 1, then SPACE" if n < 3 else "Three runs are done. Write it down. Key q ends"))
             print(f"run {n}: STUCK {'came at click %.0f' % (4 * self.first) if self.first else 'did not come'}, the camera saw {r['came_cm']} cm", flush=True)
             return
         self.last = (f"CART CAME {r['came_cm']} CM", f"the wheel turned {r['wheel_cm']} cm: slip {r['slip_percent']} % over the whole run. Write it down. Then cart back, SPACE")

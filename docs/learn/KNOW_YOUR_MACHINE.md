@@ -27,7 +27,7 @@ Most of the drawings, the programs, the simulations and the texts of this projec
 
 ### What is inside
 
-@@toc
+<!-- contents -->
 
 # 1. The mission in one minute
 

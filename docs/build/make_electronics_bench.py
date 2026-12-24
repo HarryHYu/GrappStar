@@ -1,4 +1,4 @@
-"""Three small electronics evenings that need no dart and no launcher: ELECTRONICS_BENCH.pdf (4 pages, black on white).
+"""Three small electronics evenings that need no dart and no launcher: ELECTRONICS_BENCH.pdf (5 pages, black on white; page 5 helps with A and B).
 
     python3 docs/build/make_electronics_bench.py        # needs Chromium: node with playwright, and Liberation Sans
 
@@ -109,19 +109,20 @@ P1 = f"""<h1>Three electronics evenings</h1>
 <p class="big">No dart, no launcher. Start with A. You can stop after any of them.</p>
 {rows(["", "Evening", "You need", "Solder", "Battery", "Time, guessed", "At the end"],
       ["<b>A</b>", "<b>The camera</b>, page 2", "Jetson, webcam", "no", "no", "1 hour", "the Jetson tells if the camera moves"],
-      ["<b>B</b>", "<b>The small board</b>, page 3", "A, one small board, USB cable, phone, Mac", "no", "no", "1 to 2 hours", "Jetson and phone talk to the board"],
+      ["<b>B</b>", "<b>The small board</b>, pages 3 and 5", "one small board, USB cable, phone, Mac, Jetson", "no", "no", "1 to 2 hours", "Jetson and phone talk to the board"],
       ["<b>C</b>", "<b>The soldering</b>, page 4", "iron, one converter, one spare motor, meter", "yes", "yes, with fuse", "2 to 3 hours", "a motor turns through your joints"])}
 <p><b>Afterwards: evening D</b>, the motor that stops by itself. Its page: <code>firmware/set_before/EVENING_D.pdf</code>.</p>
 <h2>First, once: the newest files (Jetson on the home WiFi)</h2>
-<p>{c("Lines like this")} go into the Terminal, on the Jetson's own monitor. One line, Enter, wait until the {c("$")} comes back.</p>
+<p>{c("Lines like this")} go into the Terminal, on the Jetson's own monitor. It opens with Ctrl + Alt + T. One line, Enter, wait until the {c("$")} comes back.</p>
 <pre>wget -nv -O- https://raw.githubusercontent.com/HarryHYu/GrappStar/\\
 dart-v1/scripts/get.sh | bash -s jetson</pre>
-<p><b>Good:</b> at the end it says <b>DONE</b>. It broke in the middle: the same again, it goes on where it stopped.</p>
+<p><b>Good:</b> at the end it says <b>DONE</b>. (The {c(chr(92))} at the end of the first row: type it, no blank after it.) It broke in the middle: the same again, it goes on where it stopped.</p>
 {rows(["You see", "Do this"],
       ["<b>unable to resolve host</b>", "No internet. Join the home WiFi, then the same again. No WiFi today: steps 1 and 2 of evening A work without it."],
       ["<b>cannot verify</b> ... <b>certificate</b>", "The Jetson's clock is wrong. On the WiFi it sets itself in a few minutes. Then the same again."],
       ["<b>a file was changed here</b>", f"Type {c('cd ~/GrappStar && git stash')}, then the same again."],
-      ["<b>something else</b>, or it says No such file", "Photo of the screen, send it. Go on with evening A, steps 1 and 2."])}
+      ["<b>this folder is on another branch</b>, or it runs for more than 20 minutes", f"Your copy is an old one. {c('Ctrl')} and {c('C')}, then page 5, part 2."],
+      ["<b>something else</b>", "Photo of the screen for whoever helps you. Go on with evening A, steps 1 and 2."])}
 <h2>Rules for all three</h2>
 <ul>
 <li><b>Hands off wires while there is power.</b> USB cable or battery out, then change something.</li>
@@ -132,7 +133,7 @@ dart-v1/scripts/get.sh | bash -s jetson</pre>
 </ul>
 <h2>Good to know before you type</h2>
 <ul>
-<li>Red words like BASE NOT CONNECTED are <b>right</b> in these evenings: the launcher is not there. <b>Press none of the mission buttons.</b></li>
+<li>On the Jetson, red words like BASE NOT CONNECTED are <b>right</b> in these evenings: the launcher is not there. In Arduino a red error is <b>not</b> right. <b>Press none of the mission buttons.</b></li>
 <li>{c("Ctrl")} and {c("C")} together end a program.</li>
 </ul>
 <h2>What has been checked, and what has not</h2>
@@ -140,7 +141,7 @@ dart-v1/scripts/get.sh | bash -s jetson</pre>
 <h2>Your result</h2>
 <table class="fill"><tr><th style="width:9%">Evening</th><th style="width:15%">Date</th><th style="width:20%">Worked: yes / no</th><th>What was different from the sheet</th></tr>
 <tr><td><b>A</b></td><td></td><td></td><td></td></tr><tr><td><b>B</b></td><td></td><td></td><td></td></tr><tr><td><b>C</b></td><td></td><td></td><td></td></tr></table>
-<p>Something else on the screen than on the sheet? Photo of the screen. That helps more than a second try.</p>"""
+<p>Something else on the screen? A photo of it helps more than a second try.</p>"""
 
 P2 = f"""<h1>A. The camera: only the Jetson and the webcam</h1>
 {fetch((JETSON, "Jetson Orin Nano", "with plug, monitor, mouse, keyboard"), (WEBCAM, "RAZER", "the webcam, on its USB cable"),
@@ -167,32 +168,32 @@ python3 -m smart_rover demo</pre>
 <h2>4. Another day: when do you press? (no rover)</h2>
 <p>Somebody else films ten patches in the garden, you have not seen them (all steps: {c("jetson_smart/PRESS_TEST.md")}). Put the film into your home folder. Watch it once and press the space bar when you would set a screw:
 {c("python3 ~/GrappStar/jetson_smart/start.py watch --camera ~/film.mp4")} Tried only with made-up films.</p>
-<h2>The three most likely faults</h2>
+<h2>The most likely faults</h2>
 {rows(["You see", "Do this"],
       ["<b>no cameras found</b>, or NO CAMERA", "Plug out, count to 5, into another USB socket. Straight into the Jetson, not through a hub. Then try again."],
+      ["<b>jetson_smart: No such file</b>", "Your copy is an old one: page 5, part 2."],
       ["<b>a black or torn picture</b>, or CAMERA BUSY", f"Close every other camera program, also the window of step 2. Still black in step 2:<br>{c('python3 -m grappstar desk --rover-fourcc YUYV --rover-size 640x480')}"],
       ["<b>NO VIDEO at the top</b>, or not your webcam's picture", f"Take the /dev/video number from step 1: {c('python3 -m grappstar desk --rover-cam /dev/video0')}<br>In the game: {c('python3 -m smart_rover demo --camera 0')} (or 1, 2)"])}
 <p class="stop"><b>Stop when</b> the four rows of the game are filled in. Or when the same fault comes back three times: photo of the screen, enough for today.</p>"""
 
 P3 = f"""<h1>B. The small board: one USB cable, nothing soldered</h1>
 {fetch((XIAO, "XIAO ESP32S3", "thumbnail size. Take the one without wires on it"), (USBC, "no name", "USB-C cable that carries <b>data</b>, not only for charging"),
-       (LAPTOP, "Arduino IDE 2", "on the Mac"), (PHONE, "your phone", "WiFi on"), (JETSON, "Jetson Orin Nano", "as in evening A"))}
-<p><b>Before the cable:</b> click the small flat antenna onto the board's round gold socket. Press straight down, it clicks. The board lies on wood or paper. No battery on the table.</p>
+       (LAPTOP, "Arduino IDE 2", "on the Mac"), (PHONE, "your phone", "WiFi on"), (JETSON, "Jetson Orin Nano", "with its webcam, as in evening A"))}
+<p><b>Before the cable:</b> click the small flat antenna onto the board's round gold socket. Press straight down, it clicks. The board lies on wood or paper. No battery on the table. <b>Only this one board tonight.</b> The one with wires on it: page 5, part 3.</p>
 <h2>1. Put the program on the board, from the Mac (30 to 60 minutes, only once)</h2>
-<p>Do parts A and B of "First flash and first look" in {c("firmware/dart/README.md")}. Short: open {c("kedge_dart.ino")}, board <b>XIAO_ESP32S3</b>, the port that appears, arrow button.
-<b>Good:</b> <i>Hard resetting via RTS pin</i>. Program package "esp32" 4.0.0 was used for the check on page 1. The guide names 3.3, that is fine too.</p>
+<p><b>Click by click on page 5, part 1.</b> Then come back here.</p>
 <h2>2. Talk to it through the cable, from the Jetson (10 minutes)</h2>
-<p>Cable from the Mac into the Jetson. Then the two lines. Click into the window and press the keys, without Enter:</p>
+<p>Pull the cable out of the Mac and put that end into the Jetson. On the Jetson, in the Terminal, the two lines. Then stay in the same window and press the keys, without Enter:</p>
 <pre>ls /dev/ttyACM*
 python3 -m serial.tools.miniterm /dev/ttyACM0 115200</pre>
 {rows(["Key", "It should answer"], [c("h"), "<i>KEDGE v4.8 (v37) ready.</i> and a list of keys (a higher number is fine)"], [c("z"), "<i>0 device(s). Expect 0x40 ...</i> Right: no sensor is connected"],
       [c("4"), "<i>refused: no foot on this dart</i>"], ["none", "<i>I2C bus stuck: recovered</i> every 3 seconds. <b>Right</b> for a bare board: it looks for its sensors"])}
-<p>{c("Ctrl")} and {c("]")} together end it. Leave the cable in: it feeds the board.</p>
+<p>{c("Ctrl")} and {c("]")} together end it. Leave the cable in: it feeds the board. <b>Step 2 will not work, but the phone sees the WiFi KEDGE?</b> Then go on with step 3.</p>
 <h2>3. The phone (10 minutes)</h2>
 <p>WiFi <b>KEDGE</b>, password {c("grappstar")}. "No internet" is normal, stay on it. Open {c("http://192.168.4.1")}. <b>Good:</b> a dark page with buttons, <i>IDLE</i>, and <i>INA219 MISSING, BNO085 MISSING</i>
 (the two sensors, right tonight). Its heading says v4.6, also right. Hold <b>pods down</b> for a second and let go: the last line says <i>keys released, motors stopped</i>. Nothing turns: there is no motor.</p>
 <h2>4. The Jetson by WiFi (20 minutes)</h2>
-<p>One line at a time, and look at the answer before you type the next one:</p>
+<p>On the Jetson again. "The dart" is your small board, its cable in means "switched on". One line, look at the answer, then the next line:</p>
 <pre>cd ~/GrappStar/jetson
 bash setup/field.sh field
 python3 -m grappstar dart status
@@ -200,14 +201,16 @@ python3 -m grappstar dart key 1 --hold 1
 python3 -m grappstar dart auto
 python3 -m grappstar desk
 bash setup/field.sh home</pre>
-<p><b>Good:</b> <i>status</i> prints a list with <i>"phase": "IDLE"</i>. The key says <i>done (stopped)</i>. <i>auto</i> is <b>refused: no current sensor</b>. That is the safety working.
-In the window DART is no longer red, with the webcam's picture beside it. Close it. The last line brings the Jetson back to the home WiFi.</p>
-<h2>The three most likely faults</h2>
+<p><b>Good:</b> <i>field</i> says <i>Dart answers at 192.168.4.1</i>. <i>status</i> prints a list with <i>"phase": "IDLE"</i>. The key says <i>done (stopped)</i>. <i>auto</i> is <b>refused: no current sensor</b>. That is the safety working.
+In the window DART is no longer red, with the webcam's picture beside it. Close it. <i>home</i> says <i>Back on</i> and the name of your WiFi. <b>Always type this last line,</b> also when you stop early. Phone back to the home WiFi too.</p>
+<h2>The most likely faults</h2>
 {rows(["You see", "Do this"],
-      ["<b>no port, no /dev/ttyACM</b>", "Another cable: many only charge. Still nothing: hold the tiny button <b>B</b>, tap <b>R</b>, let go of B, load the program again, tap R."],
-      ["<b>no WiFi called KEDGE</b>", "Antenna clicked on? Cable out, count to 10, in again, wait 10 seconds. Keep the phone within 2 m."],
+      ["<b>no /dev/ttyACM</b>", "Another USB socket of the Jetson, wait 5 seconds, line 1 again. Another number, like ttyACM1: type that number in line 2."],
+      ["<b>Permission denied</b>", f"{c('sudo adduser $USER dialout')}, your password (you do not see it while you type), then restart the Jetson."],
+      ["<b>it opens, but h gives nothing</b>", f"{c('Ctrl')} and {c(']')}. Cable out, in again, wait 5 seconds, both lines again. Still nothing: the program is not on it, page 5 again."],
+      ["<b>KEDGE not found</b>, no WiFi KEDGE", "Cable out. Antenna clicked on? Count to 10, cable in, wait 10 seconds, the same line again. Phone and Jetson within 2 m."],
       ["<b>the Jetson cannot reach the board, or has no internet afterwards</b>", f"{c('bash setup/field.sh status')} shows which WiFi it is on. {c('field')} goes to the board, {c('home')} goes back."])}
-<p class="stop"><b>Stop when</b> step 4 has worked, and pull the cable. The silver lid gets 50 to 60 °C after a while, that is normal. <b>Too hot to touch within one minute is not:</b> cable out, use the other board.</p>"""
+<p class="stop"><b>Stop when</b> step 4 has worked, and pull the cable. The silver lid gets 50 to 60 °C after a while, that is normal. <b>Too hot to touch within one minute is not:</b> cable out, stop for today, take a photo.</p>"""
 
 P4 = f"""<h1>C. The soldering: a motor turns through your own joints</h1>
 {fetch((IRON, "soldering iron", "350 °C, thin solder, stand, wet sponge or brass wool"), (HOLES, "no name", "a piece of hole board, 2 x 3 cm or more"), (MP, "MP1584", "voltage converter, 22 x 17 mm. Its name is tiny, on the black chip"),
@@ -229,13 +232,49 @@ Iron on wire and ring, count 1, solder in, count 2, solder away, iron away. <b>G
 <h2>5. The motor (10 minutes)</h2>
 <p>Battery out. Tape the motor to the table, <b>nothing on its shaft</b>. Clip E to one tab (or old wire), F to the other. Fingers away. Battery in for <b>one second</b>, out. <b>Good:</b> the shaft turns slowly. Clips swapped: the other way.</p>
 <p><b>A bench supply?</b> Then no battery, no steps 2 and 4: 8.0 V, at most 0.5 A, clip it to C and D, on for one second.</p>
-<h2>The three most likely faults</h2>
+<h2>The most likely faults</h2>
 {rows(["You see", "Battery out, then"],
       ["<b>0 volts</b> at E and F", "clip the meter to A and B, battery in, read, battery out. Nothing: a clip slipped, or the fuse is gone (find the short first). 11 to 12: a joint at the converter."],
       ["<b>a minus sign</b> at E and F", "red and black are swapped somewhere. Follow each wire with the finger, A to E, B to F."],
       ["<b>8.0 volts, but the motor stands still</b>", "clips on bare metal? Ohms again (step 3). Still nothing: another motor."])}
 <p class="stop"><b>Stop at once, battery out,</b> when a part smells, smokes or is too hot to touch, when E and F stay above 10 V, when the battery is warm. <b>The battery itself swells, hisses, smells or smokes: do not touch it, do not carry it. Everybody out, door closed, 000.</b>
 <b>Finished:</b> it has turned both ways. Battery out, lead off the battery, bare ends taped. It goes into its bag, away from beds and the way out. Iron off, wash hands.</p>"""
+
+P5 = f"""<h1>Help for A and B: program, old copy, second board</h1>
+<h2>1. Evening B, step 1: the program goes onto the small board, click by click</h2>
+<p><b>First the files.</b> On the Mac, in the Terminal, home WiFi, about 280 MB. Wait for the word <b>DONE</b>. It broke, or you want the newest files later: the same again.</p>
+<pre>curl -fsSL https://raw.githubusercontent.com/HarryHYu/GrappStar/\\
+dart-v1/scripts/get.sh | bash -s mac</pre>
+<p>Or by USB stick: from the Jetson, Files, Home, GrappStar, firmware, dart, the whole folder {c("kedge_dart")}. Do not rename anything.</p>
+<p><b>Then on the Mac, in the program Arduino IDE.</b> Lines 2 to 4 only once, they need internet.</p>
+{rows(["", "Do this", "You should see"],
+      ["1", "File, Open: your home folder, GrappStar, firmware, dart, kedge_dart, kedge_dart.ino", "two tabs on top: kedge_dart.ino, kedge_logic.h"],
+      ["2", "Arduino IDE, Settings, Additional boards manager URLs. Paste, OK:<br>" + c("https://espressif.github.io/arduino-esp32/package_esp32_index.json"), "the window closes"],
+      ["3", "Tools, Board, Boards Manager: search esp32, <b>esp32 by Espressif Systems</b>, Install. Version 3.3 or 4.0", "Installed. It is big: this can take long"],
+      ["4", "Tools, Manage Libraries: search <b>Adafruit BNO08x</b>, Install, then <b>Install all</b>", "Installed"],
+      ["5", "Antenna on. USB cable: small board to Mac", "nothing special, maybe a question of the Mac: Allow"],
+      ["6", "Tools, Board, esp32, <b>XIAO_ESP32S3</b>. The list is long. Take exactly this name", "the name at the top of the window"],
+      ["7", "Tools, Port: the name with <b>usbmodem</b> in it. <b>Never Bluetooth</b>, that is not the board", "/dev/cu.usbmodem and a number"],
+      ["8", "The round button with the arrow, top left. Many lines run by. The first time takes minutes", "at the end <b>Hard resetting via RTS pin</b>. Done: back to page 3, step 2"])}
+{rows(["Not good", "Do this"],
+      ["<b>only Bluetooth</b> in the list", "Another cable: many only charge. Still nothing: hold the tiny button <b>B</b> on the board, tap <b>R</b>, let go of B. The two buttons are beside the USB socket. Look at the list again."],
+      ["red: <b>Adafruit_BNO08x.h: No such file</b>", "Line 4 is missing. Do it, then the arrow again."],
+      ["red: <b>USB CDC On Boot</b>, or D0 not declared", "Wrong board in line 6. With the right board, Tools, USB CDC On Boot must say <b>Enabled</b>."],
+      ["red: <b>Failed to connect</b>, or No serial data", "Hold B, tap R, let go of B. Look at the port again (line 7). Arrow. When it is done, tap R once."],
+      ["red: <b>port is busy</b>", "Close the Serial Monitor and every other window that uses the board. Arrow again."],
+      ["another red text", "Not good. Photo of the red text for whoever helps you. Enough for today."])}
+<h2>2. Your copy on the Jetson is an old one: put it aside, get a new one (5 minutes, home WiFi)</h2>
+<pre>mv -T ~/GrappStar ~/GrappStar_old
+ls ~</pre>
+<p>The first line answers nothing, that is right. The list shows <b>GrappStar_old</b>: nothing of yours is lost. Now the long line of page 1 again, until it says <b>DONE</b>. Then {c("ls ~/GrappStar/jetson_smart/start.py")} must answer with this name. <i>Directory not empty</i>: you did this before, photo of the screen. Back to the old one: {c("mv -T ~/GrappStar ~/GrappStar_new")}, {c("mv -T ~/GrappStar_old ~/GrappStar")}. Tried on another computer, not on a Jetson.</p>
+<h2>3. The second board, with the sensor BNO085 on it: the Serial Monitor stays empty</h2>
+<p>Another evening, when B has worked. Probably the board is not broken: its old program was built with <b>USB CDC On Boot</b> off, then its words go to two pins and not into the cable. This is a guess until you try it:</p>
+<ul>
+<li>Tape on this board, so that you know which is which. The other board out. This board to the Mac. Lines 1 and 5 to 8 of part 1 with it. That replaces its old test program.</li>
+<li>Tools, Serial Monitor, <b>115200 baud</b>. Tap R. Type {c("z")}, Enter. <b>Any words at all: the board is alive.</b></li>
+<li><i>I2C device at 0x4a</i> or <i>0x4b</i>: the sensor answers too. <i>0 device(s)</i>: cable out, then look at the four wires: VIN to 3V3, GND to GND, SDA to D4, SCL to D5.</li>
+<li>Still empty: right port? 115200? Tap R again. Then photo of the window and of Tools with its list open.</li>
+</ul>"""
 
 CSS = """@page{size:A4;margin:0}*{box-sizing:border-box}body{margin:0;font-family:'Liberation Sans';color:#000;background:#fff}
 .page{width:210mm;height:297mm;padding:9mm 12mm 11mm;position:relative;page-break-after:always;overflow:hidden;font-size:var(--f);line-height:1.27}.page:last-child{page-break-after:auto}
@@ -245,13 +284,13 @@ code{white-space:nowrap}pre,code{font-family:'Liberation Mono';font-size:.94em}p
 .fetch{display:flex;justify-content:space-between;gap:1.5mm;margin:1mm 0}.fetch div{flex:1;text-align:center;font-size:.86em;line-height:1.15}.fetch>div>b,.fetch>div>span{display:block}.pic{width:100%;max-height:var(--p);font-family:'Liberation Sans'}
 .wide{width:100%;height:33mm;font-family:'Liberation Sans'}.stop{border:.7mm solid #000;padding:1.2mm 2mm;margin-top:1.5mm}.foot{position:absolute;bottom:5mm;left:12mm;right:12mm;font-size:8pt;display:flex;justify-content:space-between}"""
 
-LOOK = [("9.2pt", "1mm", "17mm"), ("9.1pt", "1mm", "11.5mm"), ("9.8pt", "2.2mm", "15mm"), ("9.2pt", "1.3mm", "12.5mm")]
+LOOK = [("9pt", ".8mm", "17mm"), ("8.9pt", ".7mm", "11mm"), ("9.2pt", "1.4mm", "13mm"), ("9.2pt", "1.3mm", "12.5mm"), ("9.4pt", "1.5mm", "12mm")]
 
 
 def build():
     pages = "".join(f'<section class="page" style="--f:{f};--g:{g};--p:{p}">{b}'
-                    f'<div class="foot"><span>Three electronics evenings</span><span>page {i} of 4</span></div></section>'
-                    for i, (b, (f, g, p)) in enumerate(zip((P1, P2, P3, P4), LOOK), 1))
+                    f'<div class="foot"><span>Three electronics evenings</span><span>page {i} of 5</span></div></section>'
+                    for i, (b, (f, g, p)) in enumerate(zip((P1, P2, P3, P4, P5), LOOK), 1))
     page = f'<!DOCTYPE html><html lang="en"><meta charset="utf-8"><title>Three electronics evenings</title><style>{CSS}</style><body>{pages}</body></html>'
     assert "\u2014" not in page and "\u2013" not in page
     js = """const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();const p=await b.newPage();await p.goto('file://'+process.argv[2]);

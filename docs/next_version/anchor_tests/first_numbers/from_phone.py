@@ -44,6 +44,7 @@ def rows_of(text):
         c = [x.strip() for x in next(csv.reader([l], delimiter=d))]
         if len(c) > len(head) and any(c[len(head):]):                # a comma as decimal point without quotes tears one number into two
             e, a, both = head.index("end"), head.index("kg_first_5cm"), []
+            if head[-1] == "note" and c[e].lower() in ENDS: out.append((i, dict(zip(head, c[:len(head) - 1] + [", ".join(c[len(head) - 1:])])), l)); continue      # the comma stands in the note, no number is torn
             for j in range(a, len(c) - 1):
                 if c[j].isdigit() and c[j + 1].isdigit():
                     t = c[:j] + [c[j] + "." + c[j + 1]] + c[j + 2:]
@@ -353,8 +354,9 @@ def main():
         done, M = [], small_tests(); made = lambda f: bool(FAKE.search(open(f, encoding="utf-8-sig", errors="replace").read()) or FAKE.search(os.path.basename(f)))
         if up and not F["level"]: raise Stop("These are only the pulls straight up. Please give me the table of the level pulls (my_pulls.csv) as well.")
         dr = [f for f in F["small"] if M.kind(open(f, encoding="utf-8-sig").read()) == "drill"]; more = [r for f in dr for r in M.table(open(f, encoding="utf-8-sig").read())[1]]      # drill tries on paper join the ones on the phone
+        r_kit = ""
         for f in F["kit"]:
-            r = run_kit(f, o.out and os.path.join(o.out, "other_tests"), o.into_report, drill=more); joined = more and r["has_drill"]; F["small"] = [x for x in F["small"] if not (joined and x in dr)]; r["fake"] = r["fake"] or bool(joined) and any(map(made, dr)); print(r["text"]); print("\nAll numbers of this file: " + glob.glob(os.path.join(r["out"], "*RESULTS.md"))[0] + "\n"); done.append((r["small"], r["fake"]))
+            r = run_kit(f, o.out and os.path.join(o.out, "other_tests"), o.into_report, drill=more); joined = more and r["has_drill"]; F["small"] = [x for x in F["small"] if not (joined and x in dr)]; r["fake"] = r["fake"] or bool(joined) and any(map(made, dr)); r_kit += r["text"]; print(r["text"]); print("\nAll numbers of this file: " + glob.glob(os.path.join(r["out"], "*RESULTS.md"))[0] + "\n"); done.append((r["small"], r["fake"]))
         for f in F["sand"] + F["small"]:
             try: done.append((M.sand(f) if f in F["sand"] else M.from_paper(open(f, encoding="utf-8-sig").read(), kit_program()), made(f)))
             except M.Bad as e: raise Stop(f"{os.path.basename(f)}: {e}")
@@ -365,5 +367,6 @@ def main():
     except Stop as e: sys.exit(str(e))
     except FileNotFoundError as e: sys.exit(f"I cannot find the file {e.filename}.")
     if o.into_report and (F["sand"] or F["small"]): print("The small tests from paper and the sand day have no line in the report's tables. Their sentences stand only on the page above.")
-    if o.into_report and (F["kit"] or F["level"]): print("The numbers stand in docs/report/GrappStar_Report.md now, before Appendix D. Make its PDF: python docs/report/make_report.py --pdf-only")
+    if o.into_report and F["kit"] and "Lines filled in table 11.4: none" in r_kit: print("Nothing was written into table 11.4 of the report: it has no line for these tests. python3 scripts/after_a_test.py FILE writes them into the report.")
+    if o.into_report and (F["kit"] and "Lines filled in table 11.4: none" not in r_kit or F["level"]): print("The numbers stand in docs/report/GrappStar_Report.md now, before Appendix D. Make its PDF: python docs/report/make_report.py --pdf-only")
 if __name__ == "__main__": main()

@@ -818,8 +818,6 @@ Charging:
 4. Stay nearby. When it finishes: stop the B6, **the lead out of the dart FIRST**, then the clips. Cap back on the charge
    socket: its pins are the bare cells with no fuse.
 
-The two crocodile clips lie on wood, taped down 10 cm apart, before the lead goes into the dart.
-
 Alternative: cells out as in D12, then the XTAR MC2, button to its plus sign.
 
 ### 4.11 Troubleshooting

@@ -1,6 +1,6 @@
 # Sand test
 
-Two versions. **Do the short one. The long one is for a second day, if you feel like it.** Both are in [SAND_DAY.pdf](SAND_DAY.pdf): page 1 short, page 2 long, page 3 how to turn the wheels by hand. Everything so far is calculated, nobody has pulled any of this.
+Two versions. **Do the short one. The long one is for a second day, if you feel like it.** Both are in [SAND_DAY.pdf](SAND_DAY.pdf): page 1 short, page 2 long, page 3 how to turn the wheels by hand, page 4 the rest of the second day. Everything so far is calculated, nobody has pulled any of this.
 
 # Page one: 20 pulls, almost 4 hours
 
@@ -68,7 +68,7 @@ Two versions. **Do the short one. The long one is for a second day, if you feel 
 ![Sticks](img/turned.png)
 
 - **Never by the top of the wheel.** Who pushes there pushes the cart with the same force, about 4 kg for four wheels (calculated, `../wheel_test/turned.py`). The scale does not see it.
-- **So with sticks:** one along a spoke of every wheel, free end 28 cm above the axle, a cross stick joins the two of each side. One helper turns all four. The hands need only a sixth: about 0.7 kg.
+- **So with sticks:** 32 cm long, one along the thick spoke of every wheel, locking pins out, free end 28 cm above the axle and 4 cm below it, a cross stick joins the two of each side. One helper turns all four. The hands need only a sixth: about 0.7 kg.
 - **Which way, how fast:** top end forward, from 10 to 2 o'clock in 4 seconds, while the cart is pulled 4 cm. The rim then runs 2.5 times as fast as the cart. One number: the highest. It rolls out by itself: 0. **Stop at 6 kg,** because the helper is near.
 - **Dry run on a smooth floor, the evening before.** D = kg to drag the cart with locked wheels. S = kg on a scale tied *behind* the cart while the helper turns the wheels and they slip on the spot. **Helper's push in the sand = 4 x (S - D) / D.** We guess 0.7 kg. Over 1.3: the helper pushes, practise again.
 - **Prediction:** on the scale 1.0 kg (0 to 3.5), with the push added **1.7 kg (0.7 to 4.2)**. The middle one of five **under 2.5 kg = the door to a machine for a 3 kg rover stays open** (`../which_way/`). Between 2.1 and 2.9 it is too close to call.
@@ -133,7 +133,7 @@ Film the scale and the marks, take the numbers from the film. Before the first p
 
 ## 4. Stop rules
 
-- **Safety, one pull:** stop at **15 kg** for the cart, **7 kg** for the scoop (its nose can break if it catches on a stone), **3 kg** for the flat plough, or when plastic cracks. Write "limit" or "broke". Glasses on. Nobody in line with the cord, never wrap it round a hand, one foot back. The adult is there all the time.
+- **Safety, one pull:** stop at **15 kg** for the cart (6 kg for the 2 kg cart, it can tip), **7 kg** for the scoop (its nose can break if it catches on a stone), **3 kg** for the flat plough, or when plastic cracks. Write "limit" or "broke". Glasses on. Nobody in line with the cord, never wrap it round a hand, one foot back. The adult is there all the time.
 - **The day:** stop after round 5, **also if the result looks bad or nearly good.** Never add pulls to make it nicer. Never leave one out. Stone or something broke: do the **whole round** again with a new round number.
 - **Early end:** the scoop skates in all of the first 3 rounds in loose sand. Then this scoop is dead for today: finish only the cart pulls, they count for every anchor.
 - Under 5 complete rounds: no verdict.

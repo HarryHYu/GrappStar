@@ -27,6 +27,6 @@
 
 **Not covered by the sums:** the cable's stiffness, a cable that gets under the leg, layers of the print that split, a six-sided piece that sits loose, play in the motor's gears.
 
-**Contradiction, still open:** `ELECTRONICS_BUILD.md` 4.0 A says for this body "nothing on the motor shafts: no arms, no leg". This sheet is an exception to that line. The owner of that guide has to add it.
+**Contradiction, solved 24 Dec:** `ELECTRONICS_BUILD.md` 4.0 A now names this sheet as the one exception to "nothing on the motor shafts".
 
 `python flip.py` (simulation), `python strength.py` (what breaks first), `python cable.py` (the wires), `python page.py` (pictures and page).

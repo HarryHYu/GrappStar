@@ -297,13 +297,18 @@ def coupon_parts(P=None) -> list:
 
 
 # ---------------------------------------------------------------------------------------------- COUPON.md
+OLD_BASE = ("DO NOT PRINT THIS FOR THE LAUNCHER OF TODAY: these pieces test an older base (November 2026). Its test today is stage 1, "
+            "base/stages/1_fit_test. Files of this folder from before 24 December 2026 are wrong as well, also printed pieces: throw them away. "
+            "Their gears stood 0.15 mm too close and had 0.3 mm less play.")
+
+
 def coupon_md(parts) -> str:
     v = variants()
     rib = " / ".join(fmt(x) for x in v["rib"])
     bore = " / ".join(fmt(x) for x in v["bore"])
     sl, cl = fits.HOLE_SLIDE, fits.HOLE_CLEAR
     cd = gear_cd()
-    L = ["# Fit coupon", "",
+    L = ["# Fit coupon", "", "**" + OLD_BASE + "**", "",
          "Print this set FIRST, before any real part. Each tile tells you one number in `base/cad/lib/fits.py`.",
          "Print everything in PLA with your normal profile (0.4 nozzle, 0.2 layers, 4 walls), flat as exported, no",
          "supports. Let the parts cool fully (10 minutes) before testing. The first character of every label is the",

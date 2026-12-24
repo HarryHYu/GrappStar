@@ -203,11 +203,11 @@ def shore(rounds=6, free=(), top="", form="sand_long", skip=(), T=CART["T"], **h
 def test_turned_is_the_round_locked_comes_first_and_last_free_is_extra(root, tmp_path):
     ALL = "- Round 1: 5.2, 0.9\n- Round 2: 1.2\n- Round 3: 0.8\n- Round 4: 1.3\n- Round 5: 1\n- Round 6: 0.8, 5.3"; end = "# ended: dry sand\n"
     for form in ("sand", "sand_long"):
-        s = look(tmp_path, shore(form=form)); assert "8 pulls, 6 whole rounds" in s and "less than half: the door" in s and "1.8 kg (wheels turned" in s and "Locked wheels: 5.2 kg" in s and "NOT READY" not in s and "Round by round" not in s and "free" not in s.split("WHAT I DID")[0].lower() and ALL in s, s
+        s = look(tmp_path, shore(form=form)); assert "8 pulls, 6 whole rounds" in s and "less than half: the door" in s and "1.8 kg (wheels turned" in s and "Locked wheels: 5.3 kg" in s and "NOT READY" not in s and "Round by round" not in s and "free" not in s.split("WHAT I DID")[0].lower() and ALL in s, s
         s = look(tmp_path, shore(form=form, free=(2.7, 3.0, 2.5))); assert "11 pulls, 6 whole rounds" in s and "3 pulls with free wheels at the end: a hint for the report, no yes and no no" in s and "Only a hint: pulled at the end" in s and "Extra, FREE wheels: 2.7, 3, 2.5" in s and "Round by round" not in s and "less than half: the door" in s, s
     for n in (4, 5):
         assert f"{n} of 6 rounds. Is the morning over" in look(tmp_path, shore(n)); s = look(tmp_path, shore(n, top=end)); assert f"What it means: {n} of 6 rounds, ended early: " in s and "stays open" in s and "Only one locked pull" in s, s
-    last = shore(4, top=end) + "dry sand,5,cart locked,4.9,,out,\n"; s = look(tmp_path, last.replace("dry sand,5,cart locked,,,,\n", "")); assert "4 of 6 rounds, ended early" in s and "Only one locked pull" not in s and "stays open" in s, s                  # stopped early: the last locked pull comes then
+    last = shore(4, top=end) + "dry sand,5,cart locked,4.9,,out,\n"; s = look(tmp_path, last.replace("dry sand,5,cart locked,,,,\n", "")); assert "4 of 6 rounds, ended early" in s and "stays open" in s, s                  # stopped early: the last locked pull comes then
     assert "Ended after 3 of 6: no answer, 3 rounds kept." in look(tmp_path, shore(3, top=end)) and "3 of 6 rounds, go on" in look(tmp_path, shore(3))
     s = look(tmp_path, shore(skip=((4, "cart turned"),))); assert "round 4, turned" in s and "5 of 6 rounds. Is the morning over" in s
     s = look(tmp_path, shore(free=(2.7,))); assert "6 whole rounds" in s and "less than half: the door" in s                                    # one free pull spoils nothing

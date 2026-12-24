@@ -141,7 +141,7 @@ OPEN = [
 ORDER = [
     ("One free hour", "1. the drill test by hand, 20 minutes (`BITE_TEST.pdf`). 2. the rod on the same spot, 30 minutes (`NAIL_TEST.pdf`): it says why. 3. start the garden plate and the soil jar, 10 minutes"),
     ("One free afternoon", "1. the drill test, if it is not done. 2. garden test, rounds 1 to 6: thick stick, long screw, middle stick, 18 pulls. Rounds 7 to 12 on the next free afternoon. In summer do it in the early morning instead"),
-    ("One free day", "1. drill test and rod in both grounds. 2. garden test, rounds 1 to 6, early in the morning. Rounds 7 to 12 the next day, 16 to 25 later: tired arms spoil them. 3. only with dry sand in reach: the short sand test, 18 pulls, about 3.5 hours, so on its own day. Without sand: plate and ploughs in a bed dug that day"),
+    ("One free day", "1. drill test and rod in both grounds. 2. garden test, rounds 1 to 6, early in the morning. Rounds 7 to 12 the next day, 16 to 25 later: tired arms spoil them. 3. only with dry sand in reach: the short sand test, 8 pulls, about 3 hours, so on its own day. Without sand: plate and ploughs in a bed dug that day"),
 ]
 
 

@@ -40,6 +40,7 @@ The canvas takes the size of its CSS box (give it width and height in CSS, for e
 | `pick(x, y)` | id of the part under this point (CSS pixels on the canvas) or `null` (only in `dart` and `launcher`) |
 | `whole` | with `early: true`: Promise that ends when the launcher is there too. Until then `setScroll` stays in the first picture, show a finished picture for later chapters |
 | `parts()` | `[{id, name, what}]` of the present mode, in plain words |
+| `ground(k)` | what the dart drills into in the chapter `drill`: `'dug'` (a freshly dug bed, bare, the drills go all the way in) or `'settled'` (only the points go in, the dart stands on its drills). All other chapters show the dug bed |
 | `still(i, n)` | Promise of a finished still picture of that chapter, drawn on the canvas out of `n` exposures (48 if left out). `still(-1)` finishes the picture that is there now. For pictures and for `prefers-reduced-motion` |
 | `room(list)` | says which part of the canvas is free of text: `[[x0, y0, x1, y1], ...]` in CSS pixels, one box for the first chapter, one for the later ones, one for the moments without words and one for the very last picture (when the words of each chapter are there stands under `TEXT` in `src/film.js`). What a chapter is about then stays inside its box: the picture moves sideways and the camera steps back. Call it again after every change of the layout. Left out or `null`: the whole canvas. The close-ups always use the whole canvas |
 | `resize()` | after a change of the canvas box (a ResizeObserver also does it) |

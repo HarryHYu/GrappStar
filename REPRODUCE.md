@@ -42,7 +42,7 @@ It installs its packages into `.reproduce/`, not into your computer. It works on
 
 ## What came out on 24 December 2026
 
-219 jobs, no test failed. 72 calculations gave the saved numbers, 28 have nothing saved to compare with, 4 gave other numbers (repaired since, see below), 3 could not run (two need a slicer, one needs OpenCV).
+234 jobs. 77 calculations gave the saved numbers, 28 have nothing saved to compare with, 1 gave another number (the landing in the table below), 1 could not run. 127 tests, 7 of them failed at the first go: two were too slow beside the other jobs, two missed a new page that was not yet stored in git, one needed a package that is not on the list, and two saw a print file while a calculation was writing it. The causes are repaired. All seven pass when run again; the whole check was not run a second time.
 
 In the long report, the short report and the papers 103 pieces of text were built again out of new results. These did not come out the same:
 

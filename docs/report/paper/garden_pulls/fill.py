@@ -34,7 +34,10 @@ def numbers(table):
     sys.path.insert(0, FIRST)
     if "from_phone" not in sys.modules: sys.modules.pop("analyse", None)                       # the big plan has a program with the same name
     import from_phone as F
-    r = F.run(table); fake = r["fake"]; pre = "PRETEND_" if fake else ""
+    r = F.run(table)
+    if r["kind"] == "early":                                                  # the rule of the sheet: no answer before 12 whole rounds, here too
+        raise SystemExit("No answer yet, so the paper keeps its gaps. " + r["text"].split("\n\nWHAT WAS")[0].strip())
+    fake = r["fake"]; pre = "PRETEND_" if fake else ""
     text = open(table, encoding="utf-8-sig").read(); good, P, _ = F.clean(F.split_paste(text)["level"]); good = [p for p in good if p["piece"] in THREE]; P = [p for p in P if p["piece"] in THREE]; Q, kind, step, good = steps(F, good); P = [p for p in P if step == 2 or p["round"] <= STEP2]; fig = os.path.join(r["out"], pre + "figure_two_steps.png"); F.figure(good, P, Q, fig); fake and F.stamp(fig)
     m = (lambda x: "\\pretend{%s}" % x) if fake else (lambda x: str(x)); o = {}
     full = sum(all(any(p["round"] == k and p["piece"] == n for p in good) for n in THREE) for k in {p["round"] for p in P})

@@ -27,7 +27,7 @@ WAYS = [
   ("7 March", "One drill on its motor has had 10 tries in each of two soils, all filmed, all in the table."),
   ("18 April", "The plastic dart, laid down by hand, has been drilled in and pulled 10 times beside the plough, stopping at 4 kg."),
   ("18 July", "Report and logbook are written in your own words and lie with the adult who hands them in."),
-  ("About 10 November", "Report and logbook from July, checked once more, are in the national fair. (Day guessed: 12 November in 2025, 11 in 2026.)")]),
+  ("About 10 November", "Report and logbook from July, checked once more, are in the national fair. (Day guessed: in 2026 it was 11 November.)")]),
  ("B. The drill fails, the 10 cm screw holds", "Question: does a rover that sets its anchor first need less push and get more hold?", [
   ("7 March", "Ten screws have been turned in with 1.5 kg of push, and depth and pull of each stand in the table."),
   ("18 April", "The same ten in a second soil, next to ten plain sticks of the same size, order drawn from a cup."),

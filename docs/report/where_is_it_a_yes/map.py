@@ -66,12 +66,13 @@ def draw():
             for s in a.spines.values(): s.set_visible(False)
             a.vlines((1, 2, 5, 10, 20), -.5, y-1.2, color="#777", lw=.5, alpha=.45)
             if i == 0:
-                a.set_title(w, fontsize=15, fontweight="bold", color=INK, loc="left")
+                a.set_title(w, fontsize=15, fontweight="bold", color=INK, loc="left", pad=20)
                 L = {}
                 for n, m, q in ROVERS:
+                    m = round(m+.8, 2)                         # with a set of 0.8 kg, as in the table
                     if q == w and m >= .5: L.setdefault(m, []).append(n)
                 L = [(m, ",".join(n)) for m, n in L.items()]
-                if w == "Earth": L = [(4.7, "A"), (10, "B"), (10.9, "C"), (15, "D")]
+                if w == "Earth": L = [(5.5, "A"), (10.8, "B"), (11.7, "C"), (15.8, "D")]
                 for m, n in L:
                     a.plot(m, -1.5, "v", color=INK, ms=7, clip_on=False); a.text(m*(.94 if n == "B" else 1.08 if n == "C" else 1), -1.95, n, ha="center", va="bottom", fontsize=11, fontweight="bold", color=INK)
             else: a.set_xlabel("everything that moves, kg (rover + launcher)", color=INK)
@@ -79,6 +80,6 @@ def draw():
     f.legend(handles=[Patch(fc=YES, label="enough even at the high end of our guess"), Patch(fc=MAY, hatch="////", ec="white", label="perhaps"), Patch(fc=NO, label="clearly not")], loc="upper center", ncol=3, frameon=False, fontsize=13, bbox_to_anchor=(.52, .945))
     f.suptitle("Would this pull free a rover dug into loose dry sand?  Calculated from guessed numbers, not tested", fontsize=14.5, color=INK, y=.985)
     f.text(.52, .012, "The pull is only there if an anchor holds that much and the winch gives it. Damp sand is missing: we have no sum for the pull needed there.", ha="center", fontsize=11, color=INK)
-    f.subplots_adjust(left=.095, right=.985, top=.865, bottom=.095, wspace=.05, hspace=.06); f.savefig(os.path.join(H, "map.png"), dpi=130); plt.close(f)
+    f.subplots_adjust(left=.095, right=.985, top=.85, bottom=.095, wspace=.05, hspace=.06); f.savefig(os.path.join(H, "map.png"), dpi=130); plt.close(f)
 if __name__ == "__main__":
     s = text(); open(os.path.join(H, "numbers.txt"), "w").write(s); print(s); draw()

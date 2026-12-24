@@ -50,6 +50,8 @@ It is one piece of the launcher's own fit test, with the same settings as the bi
 
 All good: next the launcher's black plate, but only when its plain parts have passed their tests. The floating spot in the fit test 1b is repaired in the newer file.
 
+**A big S on every black piece of the launcher,** with a light pen, as soon as it is clean: the plain one has the same shape. No S: never with springs. **New dart files with your five sizes** come in a folder with the date in its name. No date: old, do not print.
+
 ## 4. Is time or money lost?
 
 A little time, no plastic. "Generic PPA-CF" allows 6.5 mm³ a second, the maker's own profile 8. Both stay under 100 mm/s.

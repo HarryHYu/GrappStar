@@ -7,3 +7,7 @@ of 100 places, settled soil: screw / thrown scoop / laid out by hand / no machin
   20 kg:   0 /   3 /   3 /  94 | first three passed   0, then ten passed too   0 | 'screw' and strong enough on its own rover 0 | none although one was strong enough 10
   2 kg in a dug bed:  14 /  15 /  15 /  57
   3 kg in a dug bed:  18 /  14 /  14 /  55
+CAREFUL, turning wheels need about 0.6 of the weight, instead of a middle of 0.37:
+   2 kg:   2 /   8 /   8 /  81
+   3 kg:   5 /   7 /   8 /  80
+   5 kg:   0 /   1 /   1 /  98

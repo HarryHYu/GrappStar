@@ -405,7 +405,7 @@ const deepest = q => Math.max(...["mm10", "mm20", "mm40"].map(k => num(q[k]) || 
 /* yes: past 2 cm and still going. no: under 1 cm after 40 turns. between: everything else */
 const biteOf = q => deepest(q) > P.SMALL.bite_yes_mm && q.going === "yes" ? "yes" : num(q.mm40) !== null && deepest(q) < P.SMALL.bite_no_mm ? "no" : "between";
 function doS2(rows) {
-  const S = P.SMALL, out = { lines: [], door: "few", road: "", again: "", thread: "" }, L = {}, r = use(rows);
+  const S = P.SMALL, out = { lines: [], door: "few", road: "", again: "", start: "", thread: "" }, L = {}, r = use(rows);
   if (!r.length) return out;
   groups(r.map(q => Object.assign({ turned: "right" }, q)), "part", "ground", "push_g", "lean_deg", "turned").forEach(([[part, ground, push, lean, turned], g]) => {
     const b = g.map(biteOf), key = [ground, push.toFixed(0), lean.toFixed(0)].concat(turned === "wrong" ? ["wrong"] : []).join("|"), l = { part, ground, push, lean, turned, n: g.length, yes: b.filter(x => x === "yes").length, no: b.filter(x => x === "no").length, deep: size(g.map(deepest)), want: S.bite[key] || null, guess: firstGuess(g) };
@@ -417,8 +417,9 @@ function doS2(rows) {
   const w = "first ordinary|150|45|wrong";                              /* a yes counts only if the thread did it: 1 cm deeper than turned the wrong way */
   if (done(a) && done(w)) out.thread = L[a].deep.median - L[w].deep.median >= S.wrong_mm ? "pulls" : "hand";
   if (out.door === "yes" && out.thread !== "pulls") out.door = out.thread === "hand" ? "hand" : "few";
-  const full = ["ordinary|150|45", "ordinary|150|20"].map(k => L["repeat " + k]).filter(q => q && q.n >= S.again_n);
-  if (full.some(q => q.yes / q.n < S.again_share)) out.again = "fell"; else if (full.length === 2) out.again = "held";
+  const ten = ["ordinary|150|45", "ordinary|70|20", "ordinary|150|20"].map(k => L["repeat " + k]), full = ten.filter(q => q && q.n >= S.again_n);   /* flat with 70 g is what the dart has at the start. Flat with 150 g, the older sheet, can still say no, no longer yes */
+  if (full.includes(ten[1])) out.start = ten[1].yes / ten[1].n >= S.again_share ? "possible" : "missing";
+  if (full.some(q => q.yes / q.n < S.again_share)) out.again = "fell"; else if (full.includes(ten[0]) && full.includes(ten[1])) out.again = "held";
   if (out.door === "yes" && out.again === "fell") out.door = "half";
   if (out.door === "half") out.road = good(e) && good(f) ? "A" : [e, f].some(k => done(k) && !good(k)) ? "B" : "open";
   return out;

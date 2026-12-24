@@ -399,7 +399,7 @@
     {"name": "dents", "label": "Dents on the thick end", "unit": "", "type": "pick", "scope": "same", "choices": [["two", "two: turn right"], ["one", "one: turn left"]], "required": true},
     {"name": "ground", "label": "Which ground", "unit": "", "type": "pick", "scope": "same", "choices": [["bed", "bed, just dug"], ["ordinary", "ordinary ground: not dug, no thick grass"]], "required": true},
     {"name": "turned", "label": "Turned which way", "unit": "", "type": "pick", "scope": "same", "choices": [["right", "the way it bites, as the dents say"], ["wrong", "the wrong way, on purpose"]], "default": "right"},
-    {"name": "push_g", "label": "Push of your hand", "unit": "g", "type": "number", "scope": "same", "min": 0, "max": 3000, "usual_min": 140, "usual_max": 1000, "required": true},
+    {"name": "push_g", "label": "Push of your hand", "unit": "g", "type": "number", "scope": "same", "min": 0, "max": 3000, "usual_min": 60, "usual_max": 1000, "required": true},
     {"name": "lean_deg", "label": "Drill against the ground, 0 is flat", "unit": "deg", "type": "number", "scope": "same", "min": 0, "max": 90, "usual_min": 15, "usual_max": 60, "required": true},
     {"name": "nr", "label": "Number of this try", "unit": "", "type": "whole", "scope": "try", "min": 1, "max": 999, "required": true},
     {"name": "guess", "label": "Your own guess, how many go in", "unit": "tries", "type": "whole", "scope": "try", "min": 0, "max": 10, "may_miss": "Type your own guess first. Only then the page shows ours.", "required": true},

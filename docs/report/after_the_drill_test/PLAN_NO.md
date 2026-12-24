@@ -12,9 +12,9 @@
 | Garden, first morning | garden pull test, rounds 1 to 6: 18 pulls. Your ground is hard: water it the evening before. The thumb makes no dent, only a fingernail does? Take another place, softer, and write that down | garden plate, spare stick and spare screw |
 | Garden, second morning | garden pull test, rounds 7 to 12: 18 pulls, 1.5 h. Rain: one day later | second form |
 | The small screw | all 12 tries. The last three make a hole first: perhaps that is what your ground needs (a guess) | envelope 1, sheet 10 |
-| The four drill ends | **start with 1 kg,** 5 rounds, 1 h. One goes in? Then 5 tries with 150 g: the dart has no more. None goes in? Write that, it is an answer too | the four ends |
+| The four drill ends (only Diamond: after the hand-in) | **start with 1 kg,** 5 rounds, 1 h. One goes in? Then 5 tries with 150 g: the dart has no more. None goes in? Write that, it is an answer too | the four ends |
 | Clean the plastic dart | leg by hand. The dart is now the model in the film | |
-| Sand day | dry sand in reach: morning 1, only the cart. No sand: a free day | pram or toy truck with 5 kg, or the printed cart, 8 h |
+| Sand day | dry sand in reach: morning 1, only the cart: locked, free, turned. No sand: a free day | pram or toy truck with 5 kg, or the printed cart, 8 h |
 | Only with hours left over | garden pull test, rounds 16 to 20: 20 pulls, 1.5 h | `01b_garden_other_six`, 2 h 56, and `PULL_FORM` page 2 |
 
 | Print next | Do NOT print |

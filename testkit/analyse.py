@@ -524,7 +524,7 @@ def bite_of(q):
 
 def do_s2(rows):
     """One drill, turned by hand. The door is the one of docs/report/after_the_drill_test."""
-    S, out = SMALL, dict(lines=[], door="few", road="", again="", thread="")
+    S, out = SMALL, dict(lines=[], door="few", road="", again="", start="", thread="")
     if not use(rows):
         return out
     L = {}
@@ -547,11 +547,14 @@ def do_s2(rows):
         out["thread"] = "pulls" if L[a]["deep"]["median"] - L[w]["deep"]["median"] >= S["wrong_mm"] else "hand"
     if out["door"] == "yes" and out["thread"] != "pulls":
         out["door"] = "hand" if out["thread"] == "hand" else "few"
-    x = [L.get(("repeat", k)) for k in ("ordinary|150|45", "ordinary|150|20")]
+    # behind door YES: leaning with 150 g, flat with 70 g, which is what the dart has at the start (drill_bite/turning/start70.txt). Ten flat ones with 150 g, the older sheet, can still say no, but no longer yes
+    x = [L.get(("repeat", k)) for k in ("ordinary|150|45", "ordinary|70|20", "ordinary|150|20")]
     full = [q for q in x if q and q["n"] >= S["again_n"]]
+    if x[1] in full:
+        out["start"] = "possible" if x[1]["yes"] / x[1]["n"] >= S["again_share"] else "missing"
     if any(q["yes"] / q["n"] < S["again_share"] for q in full):
         out["again"] = "fell"
-    elif len(full) == 2:
+    elif x[0] in full and x[1] in full:
         out["again"] = "held"
     if out["door"] == "yes" and out["again"] == "fell":
         out["door"] = "half"

@@ -52,10 +52,12 @@ States: *idea* = text and sums. *Drawn* = the shape exists. *Printable* = a prin
 | In which order do the test mornings give an answer most often? | [JANUARY](which_way/JANUARY.md), one page | played 1,000 times, chances guessed | follows the calendar, sand early if the days are free |
 | Where do rovers get stuck, how much pull? | [WHICH_GROUND](which_ground/WHICH_GROUND.md), checked in [PULL_SECOND_OPINION](which_ground/PULL_SECOND_OPINION.md) | sums and sources | nothing |
 | Smaller scoops, scoops that may land? | [SMALLEST](one_scoop/SMALLEST.md), [NOSE](one_scoop/NOSE.md) | printable | nothing yet |
+| Does the scoop dig in, grain by grain? | [SCOOP_GRAINS](scoop_grains/SCOOP_GRAINS.md) | sum failed its check, stopped before our scoop | nothing: the pull on sand morning 2 decides |
 | My small rover may get stuck. What should I do? | [DECIDE](which_way/DECIDE.md), one page with seven questions: [PDF](which_way/DECIDE.pdf) | ready, calculated and guessed | read it once. It says which test would change which answer |
 | How is the scoop used without any launcher? | [USE_THE_SCOOP](use_the_scoop/USE_THE_SCOOP.md), one page and a form | ready, calculated | nothing yet. Read it after the second sand morning |
 | Does a second, blind program agree on the scoop? | [SCOOP_IN_WORDS](scoop_checked/SCOOP_IN_WORDS.md), result in its [README](scoop_checked/README.md) | sums | nothing. Answer: about 30 N when it digs in, but it may only slide on top |
 | Does so light a scoop dig in at all? | [DOES_IT_DIG_IN](which_way/DOES_IT_DIG_IN.md), test on one page: [PDF](which_way/DOES_IT_DIG_IN.pdf) | sums and measurements by others | print `small_scoop_sharp` (42 min), 10 drops from 30 cm, before the big scoop is printed |
+| Why does the scoop tip onto one side, and what helps? | [TIPS](scoop_tips/TIPS.md) | sum in 3D | tape coins on the blade: row E of the ten drops |
 | Can a person just throw the scoop on a cord? | [THROWN_BY_HAND](scoop_drop/THROWN_BY_HAND.md) | simulated landings, sums | nothing. Answer: no, walk there and set it down |
 | How does the scoop's edge get thin without a file? | [EDGE](scoop_edge/EDGE.md), one page: [PDF](scoop_edge/EDGE.pdf) | read from the print path, sums | three new print files; old ones stay |
 | Does a measured anchor of the same size say the same as our scoop sums? | [SCOOP_AGAINST_A_SHIP](which_way/SCOOP_AGAINST_A_SHIP.md) | sums from two measured anchors | nothing. Answer: the hold stands, if it digs in |

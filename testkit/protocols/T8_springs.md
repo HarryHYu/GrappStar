@@ -2,7 +2,7 @@
 
 **Why:** the distance of every shot was worked out from a data sheet, so the real springs have to be measured.
 
-**Now?** Yes, as soon as the springs are in your hand. They hang on a bar here. This is not a shot, and no launcher is needed.
+**Now?** No, only after the police have answered in writing. Until then an adult keeps the springs, apart from everything else. Then they hang on a bar here. This is not a shot, and no launcher is needed.
 
 ![Sketch](sketches/T8.svg)
 

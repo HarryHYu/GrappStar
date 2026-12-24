@@ -32,6 +32,7 @@ States: *idea* = text and sums. *Drawn* = the shape exists. *Printable* = a prin
 | How much does the dart hold at the depth it reaches, beside a peg and a scoop? | [HOLD_THERE](drill_bite/hold_there/HOLD_THERE.md) | sums and other people's measurements | nothing |
 | What makes stick and screw hold more surely, with nothing new? | [FREE_TRICKS](anchor_tests/FREE_TRICKS.md) | calculated, pair factors from others | after round 12: two on one cord, 25 cm apart |
 | Must the cord between two sticks be tight? Do two scoops help? | [SLACK](anchor_tests/SLACK.md) | calculated from guessed curves | tie after hammering, finger test |
+| Only one free hour in the garden? | [ONE_HOUR](anchor_tests/ONE_HOUR.md), [one page to print](anchor_tests/ONE_HOUR.pdf), [the sums](anchor_tests/ONE_HOUR_WHY.md) | ready | one piece, seven pulls: how many kg, and which of our two sums is nearer. It does not say which piece holds more |
 | Do two sticks really hold more than one? | [ONE_OR_TWO](anchor_tests/ONE_OR_TWO.md), [half a page to print](anchor_tests/ONE_OR_TWO.pdf) | ready | rounds 71 to 77, only after round 12 |
 | How do I see on the evening what came out? | [EVENING_CHART](anchor_tests/EVENING_CHART.pdf), a page for a pencil | ready | fill in after 12 rounds, at least 8 whole, not after day one (folder `2_AFTER_THE_DRILL_TEST`) |
 | Which holes are left in our proofs? | [PROOF_HOLES](proof_holes/PROOF_HOLES.md) | list | nothing |

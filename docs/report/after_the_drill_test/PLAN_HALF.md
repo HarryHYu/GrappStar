@@ -14,7 +14,7 @@
 
 **After each of them: "So the anchor does not work yet. Now we measure why. We build nothing on it."**
 
-**What is true now.** The thread works, the push is missing. The dart can give about 160 g on each drill (calculated). Do not say the 38 N any more. A yes in the dug bed is a yes for dug soil only.
+**What is true now, if it was not your hand.** The thread works, the push is missing. The dart can give about 160 g on each drill (calculated). Do not say the 38 N any more. A yes in the dug bed is a yes for dug soil only.
 
 | In the calendar | What you do behind this door | Have ready |
 |---|---|---|
@@ -25,7 +25,7 @@
 | Clean the plastic dart | leg by hand. The dart is the model in the film | |
 | Sand day | dry sand in reach: morning 1, only the cart. No sand: a free day | pram or toy truck with 5 kg, or the printed cart, 8 h |
 | Only with hours left over | the small screw (envelope 1, sheet 10). Or garden pull test, rounds 16 to 20: 20 pulls, 1.5 h | `01b_garden_other_six`, 2 h 56, and `PULL_FORM` page 2 |
-| After both hand-ins, not in the calendar | Only now choose a road. In the bed at 150 g, 2 of 3 yes leaning and 2 of 3 flat? **Road A:** the plastic dart turns over with one motor on a cable (ONE_MOTOR), then the black dart, only for dug soil. **No battery cell ever goes into the plastic dart**. Else **road B:** the dart gets no wires. One motor turns the best new end (T1 part A) | battery card read, an adult beside you |
+| After both hand-ins, not in the calendar | Only now choose a road. **In the DUG BED at 150 g, at least 2 of 3 yes at 45 degrees and 2 of 3 flat?** **Road A:** the plastic dart turns over with one motor on a cable (ONE_MOTOR), then the black dart, only for dug soil. **No battery cell ever goes into the plastic dart**. Else **road B:** the dart gets no wires. One motor turns the best new end (T1 part A) | battery card read, an adult beside you |
 
 | Print next | Do NOT print |
 |---|---|
@@ -34,6 +34,8 @@
 | after both hand-ins, only with dry sand in reach and only if the small scoop dug into the salt (sheet 11): `middle_scoop_PLA.3mf` (folder one_scoop), 4.4 h, 119 g | a second drill of the old kind |
 
 **The story.** Conrad: "In a dug bed it went in __ of __ times, in ordinary ground __ of __. We measured why: the ground pushes back with __ kilos on a thin rod. Then we tried new ends: __ of __." Diamond: "Our drill only went in where __. We measured why, and tried a new end." **Always both numbers, where it went in and where not.** Tell it also if the new end is not better. The new ends were drawn by the AI tool: say "we tried", not "we drew".
+
+**The one thing that can still go wrong: the bed changes.** Dug today it is soft, after a week or rain it is another soil. Dig on the same day, and show both grounds in the film, never only the good one.
 
 **The film: all shots A to N are possible.** Shot D: 150 g, ordinary ground. Shot E: the same drill the way that worked for you, bed or more push. Shot I: a try that stopped. Shot J: the ends side by side, same push, same ground, order drawn from a cup. True: "It went in here, and not there." Not true: "it goes in", "it does not go in", "we changed it" before a new end got deeper.
 

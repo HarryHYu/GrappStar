@@ -1,0 +1,5 @@
+plastic dart, no cells, one drill motor (12 g): 151 g; point of the lowered drill at x 117, y 23, z -67; belly at z -21, it stands on a strip 9 mm wide
+it tips sideways when the drill's point pushes back with more than 0.25 N = 25 g; tail lifts at 91 g. The hand test asks for 150 g
+drill needs 0.02 N m to turn: 0.013 N m try to roll the dart, its weight holds against it with 0.007: it rolls
+drill needs 0.05 N m to turn: 0.032 N m try to roll the dart, its weight holds against it with 0.007: it rolls
+drill needs 0.13 N m to turn: 0.084 N m try to roll the dart, its weight holds against it with 0.007: it rolls

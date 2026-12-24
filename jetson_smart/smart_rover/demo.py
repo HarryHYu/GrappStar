@@ -31,6 +31,7 @@ GREEN, RED, GREY, BLUE, INK = (70, 150, 30), (40, 40, 205), (95, 95, 95), (170, 
 AMBER = (0, 110, 215)
 FONT = cv2.FONT_HERSHEY_DUPLEX
 WANT = .12                                               # m/s the wheels pretend
+LOOK = .075                                              # s, at least, between two looks: the limits were tried with 10 looks a second, a webcam gives 30 or 60
 
 
 def words(img, text, x, y, height, col=INK, right=None):
@@ -72,6 +73,8 @@ class Demo:
 
     def step(self, img, t):
         size = (img.shape[1], img.shape[0])
+        if self.last_t is not None and size == self.size and 0 <= t - self.last_t < LOOK:
+            return self.draw(img, self.m, self.p)        # too soon to judge again: only show the new picture
         if self.eye is None or size != self.size:
             self.reset()
             self.size = size
@@ -247,7 +250,8 @@ def found():
 
 
 def users(i, root="/proc"):
-    """Which other programs hold camera i? Only those of the same user can be seen."""
+    """Which other programs hold camera i? Only those of the same user can be seen. Ubuntu's own picture and sound service (pipewire) can keep
+    a camera open without using it: it does not count."""
     out = []
     for p in glob.glob(root + "/[0-9]*"):
         pid = os.path.basename(p)
@@ -258,7 +262,8 @@ def users(i, root="/proc"):
                 with open(p + "/cmdline", "rb") as c:
                     q = c.read().decode(errors="replace").split("\0")
                 name = " ".join(os.path.basename(w) for w in q[:4] if w and w != "-m")
-                out.append(f"{name[:34]} (number {pid})")
+                if not name.startswith(("pipewire", "wireplumber")):
+                    out.append(f"{name[:34]} (number {pid})")
         except OSError:
             continue
     return out
@@ -296,6 +301,9 @@ def why_none(want):
         return "NO CAMERA", ["I see no camera on the USB plugs.", "Pull the webcam's USB plug and put it in again.", "I keep looking. q ends."]
     for i in have:
         u = users(i)
+        if u and "grappstar serve" in u[0]:
+            return "CAMERA BUSY", [f"The GrappStar window still has camera {i}. Close it.",
+                                   'No such window? Press q, then type: pkill -f "grappstar serve"', "and start me again."]
         if u:
             return "CAMERA BUSY", [f"{u[0]} uses camera {i}.", "Close that program. I go on by myself.", "q ends."]
     return "NO PICTURE", ["Cameras found: " + ", ".join(map(str, have)) + ", but none gives a picture.", "Close other camera programs,",
@@ -310,9 +318,9 @@ def screen_problem():
             "try:\n cv2.namedWindow('x');cv2.destroyAllWindows()\nexcept cv2.error as e:\n"
             " os._exit(4 if 'not implemented' in str(e) else 3)\nos._exit(0)")
     pid = os.spawnv(os.P_NOWAIT, sys.executable, [sys.executable, "-c", code])
-    t0 = time.time()
+    t0 = time.monotonic()
     p, st = 0, 1
-    while time.time() - t0 < 15 and not p:
+    while time.monotonic() - t0 < 15 and not p:
         p, st = os.waitpid(pid, os.WNOHANG)
         time.sleep(.05)
     if not p:
@@ -374,15 +382,15 @@ class Source:
                 continue
             is_file = isinstance(self.want, str) and os.path.isfile(self.want)
             fps = min(60.0, cap.get(cv2.CAP_PROP_FPS) or 30.0) if is_file else 0
-            self.state, bad, t0, k = "running", 0, time.time(), 0
+            self.state, bad, t0, k = "running", 0, time.monotonic(), 0
             while not self.stop and bad < 20:
                 if img is not None:
                     with self.lock:
                         self.img, self.n = img, self.n + 1
-                        self.t = k / fps if is_file else time.time()
+                        self.t = k / fps if is_file else time.monotonic()
                     k, bad = k + 1, 0
                     if is_file:
-                        time.sleep(max(0, t0 + k / fps - time.time()))
+                        time.sleep(max(0, t0 + k / fps - time.monotonic()))
                 ok, img = cap.read()
                 if not ok:
                     if is_file:
@@ -399,6 +407,22 @@ class Source:
 
 
 NAME = "GrappStar desk demo"
+
+
+def window_state():
+    """What OpenCV says about the window: (full screen, visible). GTK (NVIDIA's OpenCV) may say -1 to the second, Qt knows both."""
+    out = []
+    for p in (cv2.WND_PROP_FULLSCREEN, cv2.WND_PROP_VISIBLE):
+        try:
+            out.append(cv2.getWindowProperty(NAME, p))
+        except cv2.error:
+            out.append(-1.0)
+    return out
+
+
+def was_closed(before, now):
+    """Only what was there before can be gone: an OpenCV that knows nothing about its window never ends the show."""
+    return before[0] >= 0 > now[0] or before[1] >= 1 > now[1]
 
 
 def main(argv=None, show="demo"):
@@ -449,14 +473,15 @@ def main(argv=None, show="demo"):
             print(demo.log.problem)
     else:
         demo, tick = {"rescue": Rescue, "probe": ProbeShow}.get(show, Demo)(a.height, a.pitch), None
-    src, last, t0, film, said = Source(a.camera), 0, time.time(), None, ""
-    fresh = time.time()
+    src, last, t0, film, said = Source(a.camera), 0, time.monotonic(), None, ""
+    win = None
+    fresh = time.monotonic()
     screen = message("ONE MOMENT", ["looking for the camera"], BLUE)
     try:
-        while time.time() - t0 < a.seconds:
+        while time.monotonic() - t0 < a.seconds:
             img, t, n = src.newest()
             if n != last:
-                last, fresh = n, time.time()
+                last, fresh = n, time.monotonic()
                 screen = demo.step(img, t)
                 if src.note:
                     words(screen, src.note, 30, 50 if show in ("demo", "watch") else 130, 28, (0, 225, 255))
@@ -467,35 +492,37 @@ def main(argv=None, show="demo"):
                 word, lines = why_none(a.camera)
                 screen = message(word, lines)
                 demo.reset()
-            elif time.time() - fresh > 1.5 and last:
+            elif time.monotonic() - fresh > 1.5 and last:
                 screen, word = message("CAMERA GONE", ["No new picture from it.", "Is the plug still in? I keep looking."]), "CAMERA GONE"
                 demo.reset()
             else:
                 word = said or "ONE MOMENT"
             if word != said:
-                print(f"{time.time() - t0:6.1f} s  {word}  {demo.why if word == demo.word else ''}".rstrip(), flush=True)
+                print(f"{time.monotonic() - t0:6.1f} s  {word}  {demo.why if word == demo.word else ''}".rstrip(), flush=True)
                 said = word
             if a.save:
                 if film is None:
-                    film, due = cv2.VideoWriter(a.save, cv2.VideoWriter_fourcc(*"mp4v"), 15, (W, H)), time.time()
+                    film, due = cv2.VideoWriter(a.save, cv2.VideoWriter_fourcc(*"mp4v"), 15, (W, H)), time.monotonic()
                     if not film.isOpened():
                         print(f"I can't write the film {a.save}. I go on without it.")
                         a.save, film = None, None
                         continue
-                while due <= time.time():
+                while due <= time.monotonic():
                     film.write(screen)
                     due += 1 / 15
             cv2.imshow(NAME, screen)
             k = cv2.waitKey(15) & 0xFF
-            if k in (ord("q"), 27):
+            now = window_state()
+            if k in (ord("q"), 27) or win and was_closed(win, now):       # closed with the mouse: imshow would open it again
                 break
+            win = now
             if k == ord(" "):
                 demo.key("again")
             if k == ord("s"):
                 demo.key("stop")
             if k in (ord("1"), ord("2"), ord("3")):
                 demo.key(chr(k))
-            if tick is not None and time.time() - t0 > 2 and not tick.playing():
+            if tick is not None and time.monotonic() - t0 > 2 and not tick.playing():
                 print("No sound comes out. Walk by the yellow dot on the screen: one blink = one second.")
                 tick.stop()
                 tick = None

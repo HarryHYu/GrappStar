@@ -30,7 +30,7 @@
 | Clean the plastic dart | leg by hand (shot 3) | |
 | Sand day | road B, with dry sand in reach: the sand test | road B: big scoop, 4.4 h, only if the small one dug into the salt |
 | Only with hours left over | garden pull test, rounds 16 to 20: 20 pulls, 1.5 h. The best end in a third ground | |
-| After both hand-ins, not in the calendar | **A:** wire the dart, bench test. In a bed dug that day it stands up, drills in (shot 4). Another day: pull the drilled-in dart, stop at 4 kg (T2). **B:** no wiring: the best end with a motor (shot 2) | soft parts, 40 min |
+| After both hand-ins, not in the calendar | **A:** the plastic dart turns over with one motor on a cable (ONE_MOTOR). **No battery cell ever goes into the plastic dart**. Then the black dart, wired and bench tested: in a bed dug that day it stands up, drills in (shot 4). Another day: pull the drilled-in dart, stop at 4 kg (T2). **B:** no wiring: the best end with a motor (shot 2) | soft parts, 40 min |
 
 **Changed on 24 December:** the older scoop in two parts and its bonus test in settled soil are taken out. The new scoop is one piece and only for **dry sand**. Our own sums say it slides on lawn and settled soil. No dry sand in reach? Leave salt test and scoop out, nothing else waits for them.
 

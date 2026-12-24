@@ -1,0 +1,12 @@
+dry sand  104 g sum C: highest so far 20 / 40 / 66 / 120 cm: 19 (10 to 26) | 30 (10 to 44) | 36 (10 to 51) | 39 (10 to 56) | never 5 N: 5 % | after 66 cm, line 0 / 5 / 10 / 20 deg up: 61 / 41 / 36 / 26 N, share left 0.68 / 0.61 / 0.43
+dry sand  104 g sum A: highest so far 20 / 40 / 66 / 120 cm: 5 (1 to 7) | 23 (1 to 30) | 25 (1 to 53) | 25 (1 to 78) | never 5 N: 18 %
+dry sand  141 g sum C: highest so far 20 / 40 / 66 / 120 cm: 25 (22 to 35) | 44 (35 to 65) | 55 (42 to 80) | 61 (47 to 88) | never 5 N: 1 % | after 66 cm, line 0 / 5 / 10 / 20 deg up: 85 / 61 / 55 / 39 N, share left 0.73 / 0.65 / 0.46
+dry sand  141 g sum A: highest so far 20 / 40 / 66 / 120 cm: 4 (4 to 7) | 25 (18 to 44) | 48 (31 to 85) | 73 (31 to 128) | never 5 N: 0 %
+damp sand 104 g sum C: highest so far 20 / 40 / 66 / 120 cm: 5 (4 to 42) | 5 (4 to 71) | 5 (4 to 83) | 5 (4 to 90) | never 5 N: 44 % | after 66 cm, line 0 / 5 / 10 / 20 deg up: 6 / 5 / 5 / 5 N, share left 0.76 / 0.71 / 0.60
+damp sand 104 g sum A: highest so far 20 / 40 / 66 / 120 cm: 15 (6 to 27) | 22 (6 to 34) | 23 (6 to 35) | 24 (6 to 35) | never 5 N: 8 %
+damp sand 141 g sum C: highest so far 20 / 40 / 66 / 120 cm: 10 (5 to 61) | 10 (5 to 118) | 10 (5 to 149) | 10 (5 to 150) | never 5 N: 0 % | after 66 cm, line 0 / 5 / 10 / 20 deg up: 107 / 10 / 10 / 8 N, share left 0.91 / 0.89 / 0.77
+damp sand 141 g sum A: highest so far 20 / 40 / 66 / 120 cm: 26 (10 to 52) | 40 (22 to 56) | 40 (26 to 59) | 40 (26 to 59) | never 5 N: 0 %
+dug bed   104 g sum C: highest so far 20 / 40 / 66 / 120 cm: 5 (4 to 14) | 5 (4 to 17) | 5 (4 to 18) | 5 (4 to 19) | never 5 N: 56 % | after 66 cm, line 0 / 5 / 10 / 20 deg up: 5 / 5 / 5 / 4 N, share left 0.57 / 0.55 / 0.40
+dug bed   104 g sum A: highest so far 20 / 40 / 66 / 120 cm: 18 (6 to 31) | 21 (8 to 45) | 22 (20 to 45) | 32 (21 to 45) | never 5 N: 0 %
+dug bed   141 g sum C: highest so far 20 / 40 / 66 / 120 cm: 9 (5 to 65) | 9 (5 to 132) | 9 (5 to 150) | 9 (5 to 150) | never 5 N: 2 % | after 66 cm, line 0 / 5 / 10 / 20 deg up: 17 / 9 / 9 / 7 N, share left 0.89 / 0.87 / 0.78
+dug bed   141 g sum A: highest so far 20 / 40 / 66 / 120 cm: 29 (14 to 31) | 47 (29 to 67) | 47 (31 to 67) | 49 (32 to 72) | never 5 N: 0 %

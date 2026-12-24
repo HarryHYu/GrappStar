@@ -21,7 +21,7 @@ RULES = {
     "1b the print bundle": [(BUNDLE, AWAKE, r"Runs all night")],
     "2 a battery that swells: hands off": [(D + "EMERGENCY_CARD.md", r"hisses, swells, smokes or burns\W+Do not touch it", None), (BENCH, r"do not touch it", r"Puffed up: outside")],
     "3 the parent knows where a battery is": [(D + "FOR_A_PARENT.pdf", r"only with you in the room", r"no battery in use")],
-    "4 no cell in the plastic dart": [(BLACK, r"never in the dart", r"try them on the plastic dart")],
+    "4 no cell in the plastic dart": [(BLACK, r"never a real battery cell", r"one battery cell, meter"), ("kedge/pack_v39/print_now/TRY_TODAY_small_plate.pdf", r"NO REAL CELL", None)],
     "5 cables and pipes": [(f, BYDA, r"Ask first: no cable") for f in (HOUR, SET, NAIL)],
     "6 the soldering iron": [(B + "dart_one_evening/DART_ONE_EVENING.pdf", r"iron in its stand, window open, adult at home", None), (BLACK, r"an adult at home while the iron is on", r"nothing, it lies on")],
     "7 an adult at the hammer": [(HOUR, r"An adult is there", None)],

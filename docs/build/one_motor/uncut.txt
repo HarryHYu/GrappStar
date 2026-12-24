@@ -1,0 +1,21 @@
+CUT, 4.5 mm stay
+  in its place, body: free
+  in its place, left cap: free
+  in its place, right cap: free
+  in its place, left six-sided piece: free
+  in its place, right six-sided piece: free
+  in its place, leg: free
+  motor comes in from below: free all the way
+  leg comes down from above over the shaft: free all the way
+UNCUT, 10 mm on each side
+  in its place, body: free
+  in its place, left cap: 18.5 mm3 in the way, y 12.1 to 15.0
+  in its place, right cap: 18.5 mm3 in the way, y -15.0 to -12.1
+  in its place, left six-sided piece: 3.0 mm3 in the way, y 9.9 to 11.8
+  in its place, right six-sided piece: 3.0 mm3 in the way, y -11.8 to -9.9
+  in its place, leg: free
+  motor comes in from below: the body is in the way, worst 55 mm3 at 6 mm below
+  leg comes down from above over the shaft: in the way, worst 16 mm3 at 4.0 mm above its place
+notch the left wall would need: 3.5 mm wide, 5.4 deep, 27 mm high, 346 mm3 of plastic, inside a gap of about 20 mm
+notch the right wall would need: 3.5 mm wide, 5.4 deep, 27 mm high, 302 mm3 of plastic, inside a gap of about 20 mm
+Tilting in: the shaft is 30 mm long, the gap 19.8, so the motor would have to lean 49 degrees; the pocket round its gear box leaves 0.3 mm a side.

@@ -20,23 +20,23 @@
 
 | Ground | Push | Try 1, mm | Try 2, mm | Try 3, mm | We expect |
 |---|---|---|---|---|---|
-| **Ordinary ground** | 150 g | <small>10:&emsp;&emsp;&ensp;20:&emsp;&emsp;&ensp;40:&emsp;&emsp;&ensp;</small> | <small>10:&emsp;&emsp;&ensp;20:&emsp;&emsp;&ensp;40:&emsp;&emsp;&ensp;</small> | <small>10:&emsp;&emsp;&ensp;20:&emsp;&emsp;&ensp;40:&emsp;&emsp;&ensp;</small> | 0 to 2 of 3 |
+| **Ordinary ground** | 150 g | <small>10:&emsp;&emsp;&ensp;20:&emsp;&emsp;&ensp;40:&emsp;&emsp;&ensp;</small> | <small>10:&emsp;&emsp;&ensp;20:&emsp;&emsp;&ensp;40:&emsp;&emsp;&ensp;</small> | <small>10:&emsp;&emsp;&ensp;20:&emsp;&emsp;&ensp;40:&emsp;&emsp;&ensp;</small> | 0 to 3 of 3 |
 |  | 150 g, **WRONG way** | <small>10:&emsp;&emsp;&ensp;20:&emsp;&emsp;&ensp;40:&emsp;&emsp;&ensp;</small> | <small>10:&emsp;&emsp;&ensp;20:&emsp;&emsp;&ensp;40:&emsp;&emsp;&ensp;</small> | <small>10:&emsp;&emsp;&ensp;20:&emsp;&emsp;&ensp;40:&emsp;&emsp;&ensp;</small> | 0 of 3 |
-|  | 1 kg | <small>10:&emsp;&emsp;&ensp;20:&emsp;&emsp;&ensp;40:&emsp;&emsp;&ensp;</small> | <small>10:&emsp;&emsp;&ensp;20:&emsp;&emsp;&ensp;40:&emsp;&emsp;&ensp;</small> | <small>10:&emsp;&emsp;&ensp;20:&emsp;&emsp;&ensp;40:&emsp;&emsp;&ensp;</small> | 0 to 3 of 3 |
-|  | 150 g, **flat, 20°** | <small>10:&emsp;&emsp;&ensp;20:&emsp;&emsp;&ensp;40:&emsp;&emsp;&ensp;</small> | <small>10:&emsp;&emsp;&ensp;20:&emsp;&emsp;&ensp;40:&emsp;&emsp;&ensp;</small> | <small>10:&emsp;&emsp;&ensp;20:&emsp;&emsp;&ensp;40:&emsp;&emsp;&ensp;</small> | 0 to 2 of 3 |
+|  | 1 kg | <small>10:&emsp;&emsp;&ensp;20:&emsp;&emsp;&ensp;40:&emsp;&emsp;&ensp;</small> | <small>10:&emsp;&emsp;&ensp;20:&emsp;&emsp;&ensp;40:&emsp;&emsp;&ensp;</small> | <small>10:&emsp;&emsp;&ensp;20:&emsp;&emsp;&ensp;40:&emsp;&emsp;&ensp;</small> | 2 to 3 of 3 |
+|  | 150 g, **flat, 20°** | <small>10:&emsp;&emsp;&ensp;20:&emsp;&emsp;&ensp;40:&emsp;&emsp;&ensp;</small> | <small>10:&emsp;&emsp;&ensp;20:&emsp;&emsp;&ensp;40:&emsp;&emsp;&ensp;</small> | <small>10:&emsp;&emsp;&ensp;20:&emsp;&emsp;&ensp;40:&emsp;&emsp;&ensp;</small> | 0 to 3 of 3 |
 | **Bed,** just dug | 150 g | <small>10:&emsp;&emsp;&ensp;20:&emsp;&emsp;&ensp;40:&emsp;&emsp;&ensp;</small> | <small>10:&emsp;&emsp;&ensp;20:&emsp;&emsp;&ensp;40:&emsp;&emsp;&ensp;</small> | <small>10:&emsp;&emsp;&ensp;20:&emsp;&emsp;&ensp;40:&emsp;&emsp;&ensp;</small> | 0 to 3 of 3 |
-|  | 300 g | <small>10:&emsp;&emsp;&ensp;20:&emsp;&emsp;&ensp;40:&emsp;&emsp;&ensp;</small> | <small>10:&emsp;&emsp;&ensp;20:&emsp;&emsp;&ensp;40:&emsp;&emsp;&ensp;</small> | <small>10:&emsp;&emsp;&ensp;20:&emsp;&emsp;&ensp;40:&emsp;&emsp;&ensp;</small> | 0 to 3 of 3 |
-|  | 1 kg | <small>10:&emsp;&emsp;&ensp;20:&emsp;&emsp;&ensp;40:&emsp;&emsp;&ensp;</small> | <small>10:&emsp;&emsp;&ensp;20:&emsp;&emsp;&ensp;40:&emsp;&emsp;&ensp;</small> | <small>10:&emsp;&emsp;&ensp;20:&emsp;&emsp;&ensp;40:&emsp;&emsp;&ensp;</small> | 1 to 3 of 3 |
+|  | 300 g | <small>10:&emsp;&emsp;&ensp;20:&emsp;&emsp;&ensp;40:&emsp;&emsp;&ensp;</small> | <small>10:&emsp;&emsp;&ensp;20:&emsp;&emsp;&ensp;40:&emsp;&emsp;&ensp;</small> | <small>10:&emsp;&emsp;&ensp;20:&emsp;&emsp;&ensp;40:&emsp;&emsp;&ensp;</small> | 2 to 3 of 3 |
+|  | 1 kg | <small>10:&emsp;&emsp;&ensp;20:&emsp;&emsp;&ensp;40:&emsp;&emsp;&ensp;</small> | <small>10:&emsp;&emsp;&ensp;20:&emsp;&emsp;&ensp;40:&emsp;&emsp;&ensp;</small> | <small>10:&emsp;&emsp;&ensp;20:&emsp;&emsp;&ensp;40:&emsp;&emsp;&ensp;</small> | 2 to 3 of 3 |
 |  | 150 g, **flat, 20°** | <small>10:&emsp;&emsp;&ensp;20:&emsp;&emsp;&ensp;40:&emsp;&emsp;&ensp;</small> | <small>10:&emsp;&emsp;&ensp;20:&emsp;&emsp;&ensp;40:&emsp;&emsp;&ensp;</small> | <small>10:&emsp;&emsp;&ensp;20:&emsp;&emsp;&ensp;40:&emsp;&emsp;&ensp;</small> | 0 to 3 of 3 |
 
-10, 20, 40 are the turns. "Ordinary ground" = not dug, no thick grass. Date, moist or dry: ____________ Dents: ____ Point broken? ____
+10, 20, 40 are the turns. "Ordinary" = not dug, no thick grass. Date, moist or dry: ________ Dents: ___ Broken? ___
 
 **What it means.** 150 g is about the most the dart can give each drill, with a gentle pull on the rope.
 
 - **Mostly yes at 150 g:** the drills can get in. **A yes counts only if the right way got 1 cm deeper than the wrong way.** Else your hand pushed it in, not the thread. (Dry sand: both go in.)
 - **Bed, yes only at 300 g:** a gamble. **Only at 1 kg:** the push is missing. **No even at 1 kg:** this tip does not work in this soil.
 
-**Careful:** the point is sharp, keep the other hand out of its way. Never push harder than 1 kg. Not where cables or pipes lie. Stone hit? Do that try again. *We expect: calculated by both teams. Sign `expect/EXPECT.pdf` first.*
+**Careful:** the point is sharp, keep the other hand out of its way. Never push harder than 1 kg. Not where cables or pipes lie. Stone hit? Do that try again. *We expect: calculated. One garden is mostly all yes or all no. Sign `expect/EXPECT.pdf` first.*
 
 <div class="pb"></div>
 

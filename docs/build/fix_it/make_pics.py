@@ -23,7 +23,7 @@ P = {
     "s_turned": ("docs/next_version/which_ground/img/turned.png", 0), "s_scoop": ("docs/next_version/one_scoop/img/scoop.png", 0), "s_game": ("E-page", 0), "v_01": ("docs/build/dart_one_evening/img/01.png", 0), "v_02": ("docs/build/dart_one_evening/img/02.png", 0), "v_03": ("docs/build/dart_one_evening/img/03.png", 0), "v_04": ("docs/build/dart_one_evening/img/04.png", 0), "v_05": ("docs/build/dart_one_evening/img/05.png", 0), "v_06": ("docs/build/dart_one_evening/img/06.png", 0), "v_07": ("docs/build/dart_one_evening/img/07.png", 0), "v_08": ("docs/build/dart_one_evening/img/08.png", 0), "v_09": ("docs/build/dart_one_evening/img/09.png", 0), "v_10": ("docs/build/dart_one_evening/img/10.png", 0), "v_11": ("docs/build/dart_one_evening/img/11.png", 0), "v_12": ("docs/build/dart_one_evening/img/12.png", 0),
     "v_key": ("docs/next_version/set_before/machine/img/first_hour.png", 0), "d_bite": ("docs/next_version/drill_bite/img/bite.png", 0),
 }
-GAME = (.25, .425, .67, .537)
+GAME = (.25, .355, .67, .472)
 def main():
     with tempfile.TemporaryDirectory() as t:
         for k, f in PDF.items():

@@ -96,6 +96,8 @@ jobs:
         if: ${{ !cancelled() }}
       - run: node docs/build/today_page/test_page.js      # the student's morning page, about 25 s
         if: ${{ !cancelled() }}
+      - run: node docs/build/today_page/lose_test.js      # the phone has forgotten the ticks
+        if: ${{ !cancelled() }}
 
   phone:
     name: Phone pages, first button within 5 seconds, 3D pages by finger

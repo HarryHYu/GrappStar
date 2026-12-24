@@ -10,11 +10,11 @@ H = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(H+"/../..
 sys.path.append(ROOT+"/docs/next_version/anchor_tests"); import garden_analyse as garden, collect
 THREE, PLAN, CART = ("thick stick", "long screw", "middle stick"), 12, ("cart locked", "cart free", "cart turned")
 def early(t, src, pieces, soil, over=False):
-    """before the planned number of whole rounds nothing is compared: 12 in the same garden ground, 6 with the cart in the sand (5 when the morning was over, line "# ended: dry sand"), 5 with the scoop"""
+    """before the planned number of whole rounds nothing is compared: 12 in the same garden ground, 6 with the cart in the sand (4 when the morning was over, line "# ended: dry sand"), 5 with the scoop"""
     ok = lambda r: (r["end"] or "").strip().lower() in ("out", "limit"); P = [dict(round=int(r["round"]), piece=r["piece"].strip().lower(), end=(r["end"] or "").strip().lower()) for r in t if (r["round"] or "").strip().isdigit() and (soil is None or r["soil"].strip().lower() == soil) and (r["end"] or "").strip()]
     if src == "garden": return bool(set(pieces) & set(THREE)) and garden.whole_rounds(P)[0] < PLAN
     if not set(pieces) <= {*CART, "one scoop"}: return False
-    kinds = {"one scoop", "cart locked"} if "one scoop" in pieces else {p["piece"] for p in P} & set(CART); there = [{p["round"] for p in P if p["piece"] == k and ok(p)} for k in kinds]; return not there or len(set.intersection(*there)) < (5 if "one scoop" in pieces or over else 6)
+    kinds = {"one scoop", "cart locked"} if "one scoop" in pieces else {p["piece"] for p in P} & set(CART); there = [{p["round"] for p in P if p["piece"] == k and ok(p)} for k in kinds]; return not there or len(set.intersection(*there)) < (5 if "one scoop" in pieces else 4 if over else 6)
 F = lambda s: float(s) if s not in ("", None) else None
 n3 = lambda x: "-" if x is None else f"{x:.3g}" if abs(x) < 1000 else f"{x:.0f}"
 def rows_of(p): return list(csv.DictReader(l for l in open(p, encoding="utf-8-sig") if l.strip() and not l.startswith("#")))

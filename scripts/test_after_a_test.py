@@ -198,7 +198,8 @@ def test_a_sand_morning_with_traps(root, tmp_path):
     s = look(tmp_path, beach(skip=(10,))); assert "Is the morning over (10 o'clock, rain, something broke)? Then this counts" in s and "Locked wheels:" not in s and not re.search(r"5\.3|clearly", s)
     for top in ("# no more rounds\n", "# ended: dry sand\n"):
         s = look(tmp_path, beach(skip=(10,), top=top)); assert "What it means: 5 of 6 rounds, ended early: " in s and "Locked wheels: 5.3 kg" in s and all("5 of 6 rounds, ended early." in l for l in s.splitlines() if l.startswith(("- Locked wheels", "- Wheels", "- Round by round"))) and "go on," not in s, s
-        s = look(tmp_path, beach(skip=(10, 13), top=top)); assert "Ended after 4 of 6: no answer, 4 rounds kept." in s and "Locked wheels" not in s
+        s = look(tmp_path, beach(skip=(10, 13), top=top)); assert "What it means: 4 of 6 rounds, ended early: " in s and "Locked wheels: " in s and "Round by round" in s
+        s = look(tmp_path, beach(skip=(7, 10, 13), top=top)); assert "Ended after 3 of 6: no answer, 3 rounds kept." in s and "Locked wheels" not in s
     c, t = go(root, give(tmp_path, "a.csv", beach(skip=(10,), top="# ended: dry sand\n")), "--replace"); assert c == 0 and "| SAND-" in open(root + "/docs/report/predictions/RESULT.md").read()
     s = look(tmp_path, beach(dry_and_loose_down_to_cm="5")); assert "below 5 cm it was damp" in s and "times its weight" not in s and "Do not tap Done" in s
     s = look(tmp_path, beach(k=2.20462, two_litres_showed="4.4 lb")); assert "changed all numbers to kg" in s and re.search("Locked wheels: 5.[23] kg", s) and "push of 0.8 kg" in s
@@ -300,7 +301,7 @@ def test_the_letter_is_ready_or_says_why_not(tmp_path):
     assert bad(lines(beach(two_litres_showed=""))) == [False, True, True, True, False]        # kilos or pounds? The ratio does not mind
     L = lines(beach(cart_and_load_kg="")); assert bad(L) == [True] * 4 + [False] and "times its weight" not in L[1]
     assert bad(lines(beach(dry_and_loose_down_to_cm=""))) == [False] + [True] * 4
-    for t in (cut(beach(), [5, 6]), "# no more rounds\n" + cut(beach(), [5, 6]), beach(dry_and_loose_down_to_cm="5")): L = lines(t); assert len(L) == 1 and L[0].startswith("NOT READY") and not re.search(r"\d kg", L[0])
+    for t in (cut(beach(), [5, 6]), "# no more rounds\n" + cut(beach(), [4, 5, 6]), beach(dry_and_loose_down_to_cm="5")): L = lines(t); assert len(L) == 1 and L[0].startswith("NOT READY") and not re.search(r"\d kg", L[0])
     assert "turned wheels were not pulled" in " ".join(lines("\n".join(l for l in beach().splitlines() if "cart turned" not in l) + "\n"))
     t = beach()
     for a in ("5.4", "4.7", "5.6"): t = t.replace(f"cart locked,{a},,out", "cart locked,15,,limit", 1)

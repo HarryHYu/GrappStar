@@ -1,5 +1,5 @@
 """The short sand test: one 5 kg cart from the house, wheels LOCKED, FREE and TURNED by a helper with sticks (morning 1, rounds 1 to 6), and one scoop beside the locked cart (morning 2, rounds 7 to 11). 28 pulls. HALF SPEED is for another day, the program still reads it.
-Yes = over 1 in 5 of 6 rounds (in all 5, when only 5 can be used) and 1.5 or more in the middle one. No = over 1 in 2 or fewer.
+Yes = over 1 in 5 of 6 rounds (in all of them, when only 4 or 5 can be used; the scoop needs its 5) and 1.5 or more in the middle one. No = over 1 in 2 or fewer.
 python sand_short.py                          the prediction (prediction_sand_short.json, written once)
 python sand_short.py sand_short.csv           your numbers against it, printed cart (its wheels are read from ../test_cart/cart.json).  Makes sand_short.png       --selftest
 python sand_short.py sand_short.csv 10        the same for a cart from the house; 10 = its wheel size in cm
@@ -69,25 +69,26 @@ def ratio(rows, a, b):
 def enough(n):
     """in how many of n rounds a must be over b: one round may go the other way, but only from 6 rounds on"""
     return n if n < 6 else n-1
-def says(v, yes, need):
-    if len(v) < 5: return f"only {len(v)} complete rounds, no verdict"
+CART4 = 4                                       # so many whole rounds of the cart count when the morning ended before the sixth: four_rounds.py
+def says(v, yes, need, least=5):
+    if len(v) < least: return f"only {len(v)} complete rounds, no verdict"
     w = sum(x > 1 for x in v); m = st.median(v); return f"middle {m:.2f}, over 1 in {w} of {len(v)}: "+(f"YES, {yes}" if w >= enough(len(v)) and m >= need else "NO" if w <= 2 else "a little, not enough to rely on")
 KEY = lambda d: f"cart locked {d}"+(" cm" if d != "printed" else "")
 def report(rows, P, d):
     o = []
     for n in PIECES:
         v = [p["kg"] for p in rows if p["piece"] == n]; q = P[KEY(d)] if n == "cart locked" else P[n]
-        if v: m = st.median(v); o.append(f"{n}: middle {m:.1f} kg, {len(v)} pulls, predicted {q[0]} ({q[1]:g} to {q[2]:g})"+("" if len(v) < 5 or q[1] <= m <= q[2] else ": OUR SUMS ARE WRONG"))
+        if v: m = st.median(v); o.append(f"{n}: middle {m:.1f} kg, {len(v)} pulls, predicted {q[0]} ({q[1]:g} to {q[2]:g})"+("" if len(v) < (5 if n == "one scoop" else CART4) or q[1] <= m <= q[2] else ": OUR SUMS ARE WRONG"))
         e = [p["end_kg"] for p in rows if p["piece"] == n and p["end_kg"] is not None]
         if e and n == "cart half speed": o.append(f"   up to 10 cm: middle {st.median(e):.1f} kg, predicted {P['half speed to 10 cm'][0]}")
         elif e and n != "one scoop": o.append(f"   at the end of the way: middle {st.median(e):.1f} kg = {st.median(e)/5:.2f} times the weight of the cart")
     t5 = [p["kg"] for p in rows if p["piece"] == "cart turned"]
-    if len(t5) >= 5: m = st.median(t5)/5; o.append(f"wheels turned by hand: {m:.2f} of the weight (helper's push added). "+("Under half: the door stays open for a 3 kg rover" if m < .5 else "Half or more: no machine of ours for a 3 kg rover")); v, lost = ratio(rows, "cart free", "cart turned"); o.append(f"cart free / cart turned: {says(v, 'wheels turned slowly need less than wheels that only roll', 1.5)}. We expect 1.6") if v else None
+    if len(t5) >= CART4: m = st.median(t5)/5; o.append(f"wheels turned by hand: {m:.2f} of the weight (helper's push added). "+("Under half: the door stays open for a 3 kg rover" if m < .5 else "Half or more: no machine of ours for a 3 kg rover")); v, lost = ratio(rows, "cart free", "cart turned"); o.append(f"cart free / cart turned: {says(v, 'wheels turned slowly need less than wheels that only roll', 1.5)}. We expect 1.6") if v else None
     A, B = ({p["round"]: p for p in rows if p["piece"] == n} for n in ("cart half speed", "cart turned")); v = [max(A[r]["kg"]-HOLD, 0)/B[r]["kg"] for r in A if r in B and B[r]["end"] == "out" and B[r]["kg"] > 0]
     if v: o.append(f"half speed / turned, both up to 4 cm, {HOLD} kg taken off for the hands: {says(v, 'the wheels must run faster than the line comes in', 1.5)}. We expect {P['half speed / turned']}")
     for a, b, t, k in (("cart locked", "cart free", "wheels that turn help at least as much as an anchor half as strong again", 1.5), ("one scoop", "cart locked", "the scoop frees it even with dead wheels", 1.5), ("one scoop", "cart free", "the scoop frees it with free wheels", 1.5)):
         if (a, b) == ("one scoop", "cart free") and {p["piece"] for p in rows} >= {a, b} and not {p["round"] for p in rows if p["piece"] == a} & {p["round"] for p in rows if p["piece"] == b}: o.append("one scoop / cart free: pulled on two mornings, never in one round, so not compared"); continue
-        v, lost = ratio(rows, a, b); o.append(f"{a} / {b}: {says(v, t, k)}"+(f" ({lost} rounds at the limit left out)" if lost else ""))
+        v, lost = ratio(rows, a, b); o.append(f"{a} / {b}: {says(v, t, k, 5 if a == 'one scoop' else CART4)}"+(f" ({lost} rounds at the limit left out)" if lost else ""))
     return o
 def picture(rows, P, d, fn):
     import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt

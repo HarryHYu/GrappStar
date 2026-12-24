@@ -10,7 +10,7 @@ Engineering report. A design study of a small rover recovery system, before fiel
 
 **The answer today: most likely, build none of our machines.** For a rover of 3 kg we put all our guesses into one sum. In 58 of 100 imagined places no machine of ours is worth building, in 32 it is a scoop that a person lays out by hand before the crossing, and in 10 a small screw that is also set before. Nothing thrown is among them: neither the dart nor the scoop. These are guesses, not measured chances. By our sums good wheels help more than any of the machines (section 8).
 
-**What we wanted.** A stuck small rover throws an anchor on a line and winds itself out. The anchor, a dart of 160 mm, should turn itself upright, screw two drills into the ground, and later unscrew itself and come home.
+**What we wanted.** A stuck small rover should throw an anchor on a line and wind itself out. The anchor, a dart of 160 mm, should turn itself upright, screw two drills into the ground, and later unscrew itself and come home.
 
 **What we calculated.**
 
@@ -21,12 +21,12 @@ Engineering report. A design study of a small rover recovery system, before fiel
 | Do the drills get in? | mostly not in settled garden soil: past 2 cm in 9 to 21 of 100 soils, all the way in 0 to 1, by two sums. More in a dug bed and in sand | nobody has tried one drill yet |
 | How hard in settled, moist garden soil? | **2 or 10 N** at the depth the drills reach, by two sums [S52] | about 38 N, 20 to 60 N is likely, only if something presses them in all the way |
 | How hard in dry sand? | about 6 N, 3 to 14 N is likely, calculated, only if the drills get in | a plough of the same mass was **measured** at 75 N by others |
-| Does the rover stay on its wheels? | a 5 kg rover tips onto its nose at 27 N | the line leaves 55 cm above the ground |
+| Does the rover stay on its wheels? | a 5 kg rover would tip onto its nose at 27 N | the line would leave 55 cm above the ground |
 | Do our guesses fit pulls that others measured? | for our test sticks in dry sand yes | settled soil hardly tested, firm lawn and damp sand do not fit, the dart was not compared (section 7.5) |
 
 **Where our own reviewers proved us wrong.** Our springs were counted too strong. Our holding force was an input, not a result. The pull that a stuck rover needs was too low by half. Section 6 tells the rest, because it is the most useful part of the report.
 
-**What it means.** The present machine weighs about 6 kg and pulls from too high up. By our own sums it probably cannot free a small rover from sand. It is a test bench for the idea, not a rescue tool. A plain tent stake of 14 g, set by hand 23 cm deep, held 243 N in loam in a test by others [R28]. That is more than any anchor we have drawn.
+**What it means.** As drawn, the present machine would weigh about 6 kg and pull from too high up. By our own sums it probably cannot free a small rover from sand. It is a test bench for the idea, not a rescue tool. A plain tent stake of 14 g, set by hand 23 cm deep, held 243 N in loam in a test by others [R28]. That is more than any anchor we have drawn.
 
 **What comes first.** Not more design. One drill of the dart turned into the garden by hand, 20 minutes. The small screw the same way, and pulled, one hour. Printed sticks and a screw pulled out of the garden on two mornings. A stuck cart of 5 kg in dry sand on two more, then the scoop and ribs on the wheels. These tests decide which machine is worth building, or that none is. More than 200 guesses for them were written down before the first test.
 
@@ -66,7 +66,7 @@ The two forces are not made in the same way. Still, in dry sand the plough is cl
 
 **Nearly every single idea is older.** A thrown rescue projectile with arms and a line: Germany 1923 [R20]. A rocket thrown anchor that rights itself, so that an armoured vehicle can winch itself out: 1974, expired [R25]. A launched anchor that turns upright and drills in, for bridging rivers: a US application that was abandoned [R2]. Two drills that turn against each other: 1965 [R8]. Hinged spikes that a pull drives deeper: 2022 [R17]. A root-like device that pushes itself into the soil and holds about 120 N upward: 2025 [R4]. Robots have also helped themselves without any anchor in the soil, by inching [R21], by walking on their wheels [R22], and with a line round a tree [R23].
 
-What may be claimed today is narrow: *we combine a thrown, self righting, self drilling anchor with one that unscrews itself and is reeled home for reuse, in a small printed machine. As far as we know nobody has published this combination, but we searched in English only.* This is a claim about a design, not about a machine that works.
+What may be claimed today is narrow: *we combine a thrown, self righting, self drilling anchor with one that unscrews itself and is reeled home for reuse, in a small machine drawn for a home printer. As far as we know nobody has published this combination, but we searched in English only.* This is a claim about a design, not about a machine that works.
 
 **How does a small anchor compare at all?** Figure 1 shows forces that others measured, against the mass of the part in the ground.
 
@@ -74,7 +74,7 @@ What may be claimed today is narrow: *we combine a thrown, self righting, self d
 
 It shows that weight alone does not make an anchor, and that a stake set by hand beats all our drawings. It does **not** show which shape is best: soil, depth and direction change from point to point. A stake needs somebody who pushes it in. That push is what a light thrown thing does not have.
 
-## 3. How it works, step by step
+## 3. How it is drawn to work, step by step (none of it has run)
 
 ![Figure 2. The three poses of the dart, from its CAD model. In real use pose B happens while the dart lies on its side or back.](fig/fig03_dart_steps.jpg "132 mm")
 
@@ -92,19 +92,19 @@ It shows that weight alone does not make an anchor, and that a stake set by hand
 |---|---|
 | **Figure 3a.** Cut through one drill arm in its working position. The finger on the arm lies on a step in the frame. The tow presses it there. | **Figure 3b.** The dart taken apart. Grey is the frame, red are the arms with their drills, orange are leg and nose. |
 
-**One frame takes the force.** The line is tied round a post in the tail that is part of one single print, the frame, made of nylon with carbon fibre. The covers, the nose and the trays carry nothing. Five equal screws hold the dart together.
+**As drawn, one frame takes the force.** The line is tied round a post in the tail that is part of one single print, the frame, made of nylon with carbon fibre. The covers, the nose and the trays carry nothing. Five equal screws hold the dart together.
 
-**The arms rake back like a tent peg.** They swing down by 50 degrees, and the tips point back toward the rover. When the line pulls, the soil tries to open the arms further, and each arm meets a hard stop in the frame. At 75 N each stop takes about 197 N. The arm motor carries nothing then. This works only when the arms are all the way down. If the drills stop early in hard ground, a pull of about 10 N could already be too much for the small motor.
+**The arms rake back like a tent peg.** They swing down by 50 degrees, and the tips point back toward the rover. When the line pulls, the soil tries to open the arms further, and each arm meets a hard stop in the frame. At 75 N each stop would take about 197 N. The arm motor should carry nothing then. This works only when the arms are all the way down. If the drills stop early in hard ground, a pull of about 10 N could already be too much for the small motor.
 
-**The drills are printed screws** with a motor inside, 16 mm wide, with a sharp point. They reach 46.5 mm deep.
+**The drills are printed screws** with a motor inside, 16 mm wide, with a sharp point. They are drawn to reach 46.5 mm deep.
 
 ## 5. The launcher
 
 ![Figure 4. The launcher with the dart in place, from its CAD model. Green are the two side plates. The rail stands at 34 degrees, always.](fig/fig02_launcher.jpg "88 mm")
 
-One car wiper motor does everything. Turned forward, a one-way bearing grips and the big gear draws the sled. Turned backward, that bearing slips and the winch winds. Without current the motor's worm gear holds. The gap in the big gear is the trigger. If something jams, two bits of printer filament break first.
+One car wiper motor does everything. Turned forward, a one-way bearing grips and the big gear draws the sled. Turned backward, that bearing slips and the winch winds. Without current the motor's worm gear should hold. The gap in the big gear is the trigger. If something jams, two bits of printer filament should break first.
 
-This is a neat answer to "only one motor". It also costs about 2.9 of the 6 kg [S37]. The line leaves 55 cm above the ground, because the barrel stands on top of the gears. Both turned out to be the wrong price (sections 7.6 and 8).
+This is a neat answer to "only one motor". It would also cost about 2.9 of the 6 kg [S37]. The line would leave 55 cm above the ground, because the barrel stands on top of the gears. Both turned out to be the wrong price (sections 7.6 and 8).
 
 ## 6. Where we were proved wrong
 
@@ -189,7 +189,7 @@ The sources disagree, so we changed no guess. The dart itself, a plate and small
 
 ### 7.6 Does the rover stay on its wheels?
 
-The shot does little: a wheel hops less than 1 cm. The pull is not harmless. The line leaves 55 cm above the ground and levers the rover onto its nose. With 30 cm between the axles the rear wheels lift at 22 N (3 kg rover), 27 N (5 kg), 40 N (10 kg) and 53 N (15 kg) [S31]. The program does not notice it, because the pull falls while the rover tips. So today a hand test with a luggage scale has to come before every use, and the limit is two thirds of the tipping pull.
+The shot does little: a wheel hops less than 1 cm. The pull is not harmless. The line would leave 55 cm above the ground and levers the rover onto its nose. With 30 cm between the axles the rear wheels lift at 22 N (3 kg rover), 27 N (5 kg), 40 N (10 kg) and 53 N (15 kg) [S31]. The program does not notice it, because the pull falls while the rover tips. So today a hand test with a luggage scale has to come before every use, and the limit is two thirds of the tipping pull.
 
 ## 8. How much pull does a stuck rover need, and what follows
 

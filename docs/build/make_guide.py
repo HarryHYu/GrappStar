@@ -189,21 +189,29 @@ def _table(rows, header):
     return s
 
 
-DART_FILES = {                             # file of kedge/pack_v38 -> when
+DART_FILES = {                             # file of kedge/pack_v39 -> when
     "3_dart_test_build_PLA": "the whole dart in plastic. **Printed already**, the version before this one (`kedge/pack_v37`). Print this one only when you are told to",
     "3_dart_soft_parts_TPU": "yes: the rubbery nose and two battery clamps",
     "1_dart_fit_test_PLA": "only if parts of the plastic dart did not fit: it shows which gaps your printer needs",
     "1_dart_fit_test_socket_piece_only_PLA": "only if the holes for the white plug sockets were wrong",
     "1_dart_fit_test_soft_pieces_TPU": "together with the fit test",
-    "round10_strong_black_parts_PPA-CF": "**not yet**: the three photos of the plastic dart come first, they decide its gaps",
-    "round10_covers_PETG": "**not yet**: together with the strong black parts",
-    "round10_drills_PLA": "**not yet**: after the drill test in the garden and the three photos",
+    "round11_soft_parts_TPU": "yes: the soft bridge, collar, rings and dummy, with a new nose and clamps",
+    "round11_key_PLA": "yes: the key of the ON plug, two of them",
+    "round11_try_today_hard_pieces_PLA": "yes: the small plate, with its own sheet",
+    "round11_try_today_soft_pieces_TPU": "yes: together with the small plate",
+    "round11_dummy_cell_alone_PLA": "only if the dummy cell of the small plate is missing",
+    "round11_drills_PLA_only_for_dry_tries": "**not yet**: only for the new body, dry tries",
+    "round11_drills_PPA-CF": "**not yet**: after the drill test in the garden and the three photos. Twice, one pair is for the bucket",
+    "round11_covers_PETG": "**not yet**: together with the strong black parts",
+    "round11_black_1_leg_and_small_pieces_PPA-CF": "**not yet**: the three photos of the plastic dart come first. Then this is the **first** black go",
+    "round11_black_2_arms_caps_trays_PPA-CF": "**not yet**: only when go 1 fits",
+    "round11_black_3_LAST_the_body_PPA-CF": "**not yet, always the last**: only when go 1 and go 2 fit",
 }
 
 
 def printlist_dart():
-    """The dart's files with a word on when, and its parts (kedge/pack_v38: the newest checked version)."""
-    pack = "kedge/pack_v38"
+    """The dart's files with a word on when, and its parts (kedge/pack_v39: the newest checked version)."""
+    pack = "kedge/pack_v39"
     rep = os.path.join(ROOT, pack, "print_report.json")
     if not os.path.exists(rep):
         return placeholder(pack + "/print_report.json", "dart v37 pack")
@@ -211,10 +219,10 @@ def printlist_dart():
     rows = [(n, p.get("material", ""), " x ".join(f"{v:.0f}" for v in p.get("size_mm", [])), p.get("grams", ""),
              ("tree, build plate only" if p.get("plate_reachable_mm2", 0) > 25 else "none") + (f", brim {p['brim_mm']} mm" if p.get("brim_mm") else ""))      # the same rule as supports() in kedge/round37.py
             for n, p in d.get("parts", {}).items()]
-    files = {os.path.basename(p)[:-4]: rel(p) for p in glob.glob(os.path.join(ROOT, pack, "**", "*.3mf"), recursive=True)}
+    files = {os.path.basename(p)[:-4]: rel(p) for p in [f for d in ("", "print_now/ready/", "WAIT_for_the_five_sizes/ready/", "WAIT_for_the_five_sizes/ready/*/") for f in glob.glob(os.path.join(ROOT, pack, d + "*.3mf"))]}          # the folders called ready: their files have the settings inside
     s = ("**Do not print the strong black dart yet, nor its covers and drills.** They wait for the three photos of the plastic dart "
-         "(`docs/build/dart_one_evening/DART_ONE_EVENING.pdf`; a size only when a photo is not enough) and lie in the folder `WAIT_for_the_five_sizes`. \"Start here\" says what is next.\n\n"
-         f"The dart's print files (in `{pack}`; `KEDGE_round10_what_is_in_each_file.pdf` in that folder shows each one):\n\n")
+         "(`docs/build/dart_one_evening/DART_ONE_EVENING.pdf`; a size only when a photo is not enough) and lie in the folder `WAIT_for_the_five_sizes`. **The black parts come in three goes, the body last: the next go only when the one before fits.** \"Start here\" says what is next.\n\n"
+         f"The dart's print files (in `{pack}`, round 11 in its folders called `ready`; `KEDGE_round11_what_is_in_each_file.pdf` in that folder shows each one):\n\n")
     s += _table([(f"`{f}.3mf`", DART_FILES.get(f, "ask first")) for f in sorted(files, key=lambda f: list(DART_FILES).index(f) if f in DART_FILES else 99)], ["File", "Print it now?"])
     s += "\nWhat is in them (look up the size or the supports of one part here, nothing to set):\n\n"
     s += _table(rows, ["Dart part", "Material", "Size on bed mm", "g", "Supports"])

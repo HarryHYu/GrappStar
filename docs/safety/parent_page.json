@@ -43,7 +43,7 @@
   "Never in dunes, never among wild plants.",
   "Printed cart of 2, 3, 5 kg | hard ground 3.5, 5.5, 9 kg. In sand: 2 kg cart 6 kg, 5 kg cart 15 kg | it tips forward and the bottles fall",
   "Sand, cart | 15 kg, 2 kg cart 6 kg, a helper turns the wheels: 6 kg | not small: cord flies, you fall backwards",
-  "Sand, scoop and the small 15 g plough | scoop 7 kg, plough 3 kg | the scoop jumps out of the sand toward you",
+  "Sand, scoop, stick, small plough | scoop 7 kg, plough 3 kg, stick 6 kg | scoop or stick jumps toward you",
   "Stop over 5 kg?",
   "Ten centimetre screw | 5 kg, long point 3 kg | the same, and hair or a finger at the turning screw",
   "at 15 kg nylon stores more than ten times as much as your line.",
@@ -109,8 +109,8 @@
   "at 15 kg (sticks and screw), when plastic cracks or turns white, when the cord frays."
  ],
  "docs/next_version/test_days/SAND_DAY_PLAN.md": [
-  "In summer start at 6:00.",
+  "In summer start at 6:00, stop at 10:00.",
   "Morning 1 | Morning 2 | Student | Helper (an adult)",
-  "cart at 15 kg, but 6 kg with turned wheels (the helper is near), scoop at 7 kg, or when plastic cracks."
+  "cart at 15 kg, but 6 kg with turned wheels (the helper is near), scoop at 7 kg, wooden stick at 6 kg, or when plastic cracks."
  ]
 }

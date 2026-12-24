@@ -39,8 +39,8 @@ if TEN:
         ABOUT["E_PLA_augers"] = ("The two new drills, only for the new body. One file for both plastics: <b>black PPA-CF for everything that pulls</b>, PLA only to try them dry or up to 4 kg of pull.".replace("<b>", "**").replace("</b>", "**"), ABOUT["E_PLA_augers"][1])
         ABOUT["K_PLA_key"] = ("The key of the ON plug, twice: one is the spare. A bright colour, never the black plastic: it has carbon in it and sits beside live pins.", "no supports")
     ABOUT["C_PETG_case"] = ("The see-through covers. Only after the five measurements are in.", ABOUT["C_PETG_case"][1])
-bl = ([("box", R.WARN_DRILLS + " " + R.WARN_WAIT), ("p", "**These three files are new in round %s. They lie in the folder %s and wait there:** " % (R.rnd(PK), R.WAIT) + ", ".join(v for k, v in R.files(PK).items() if R.place(PK, k) == R.WAIT) + ". The other files are only here to have the set complete."),
-       ("p", "**The order:** measure the first plastic dart, send the five sizes, wait for the answer. Then the drills, the strong black parts and the covers. " + ("**The soft parts and the key are new and do not wait:** folder print_now. The fit test is the same as before." if R.elf(PK) else "The fit test and the soft parts are the same as in the last round: printed already? Skip them.")),
+bl = ([("box", R.WARN_DRILLS + " " + R.WARN_WAIT), ("p", "**These files are new in round %s. They lie in the folder %s and wait there:** " % (R.rnd(PK), R.WAIT) + ", ".join([g[0] for g in R.GOES] * R.elf(PK) + [v for k, v in R.files(PK).items() if R.place(PK, k) == R.WAIT]) + ". The other files are only here to have the set complete."),
+       ("p", "**The order:** measure the first plastic dart, send the five sizes, wait for the answer. Then the drills, the strong black parts and the covers. " + ("**The black parts come in three goes: the next go only when the one before fits. The body is the last.** " + R.MUST_BLACK + " " if R.elf(PK) else "") + ("**The soft parts and the key are new and do not wait:** folder print_now. The fit test is the same as before." if R.elf(PK) else "The fit test and the soft parts are the same as in the last round: printed already? Skip them.")),
        *([] if R.elf(PK) else [("p", "**One more small file** lies in another folder: docs/review/attack_wiring/plug_key/on_key_x3_PLA.3mf, the printed key of the plug that switches the dart on. How to print it: FIX_SHEET.pdf beside it.")])] if TEN else []) + [("p", "One picture for each print file of the dart, seen from the front of the printer. " + ("" if TEN else "The number in front of the name is the order. ") + "Everything at 0.2 mm layers and 100 % infill.")]
 BIG = ("T_PLA_test_build", "A_PPA-CF_real"); BRIMMED = "#e58a2e"; ONLY = sys.argv[3] if len(sys.argv) > 3 else None                    # ONLY: just this picture, no PDF
 
@@ -67,15 +67,17 @@ def big_plate(key, fn, ms, col):
     full.save(fn, quality=90)
 
 
-for key, stem in sorted(files(PK).items(), key=lambda t: t[1]):
+ITEMS = [q for key, stem in sorted(files(PK).items(), key=lambda t: t[1]) for q in ([(key, g[0], g) for g in R.GOES] if key[0] == "A" and R.elf(PK) else [(key, stem, None)])]          # round 11: the black parts in three goes
+for key, stem, go in ITEMS:
     if ONLY and key != ONLY: continue
     s = trimesh.load(path(PK, key)); ms = []
     for n in s.graph.nodes_geometry:
         T, g = s.graph[n]; m = s.geometry[g].copy(); m.apply_transform(T); ms.append((n, m))
+    if go: ms = [q for q in ms if q[0] in go[2]]; assert len(ms) == len(go[2])
     lo = np.min([m.bounds[0] for _, m in ms], axis=0); hi = np.max([m.bounds[1] for _, m in ms], axis=0); size = hi - lo
     col = TPUC if "TPU" in key else CFC if "PPA" in key else PETGC if "PETG" in key else PLAC
     fn = f"{D}/{stem}.jpg"; w, h = 1300, 1100
-    if key in BIG: big_plate(key, fn, ms, col)
+    if key in BIG and not go: big_plate(key, fn, ms, col)
     else:
         c = (lo + hi) / 2; r = max(size[0], 1.25 * size[1], 1.1 * size[2], 30)
         v = K.view(fn, tuple(c), r * 3.0, -94, 46, w=w, h=h, shadow=max(160, r))
@@ -101,9 +103,10 @@ for key, stem in sorted(files(PK).items(), key=lambda t: t[1]):
                 q = d.textbbox((x, y), t, font=f, anchor="mm"); d.rectangle((q[0] - 7, q[1] - 5, q[2] + 7, q[3] + 5), fill="white", outline="black"); d.text((x, y), t, font=f, fill="black", anchor="mm")
             im.save(fn, quality=90)
     K.trim(fn)
-    mat = "PPA-CF or PLA" if key[0] == "E" and R.elf(PK) else "TPU" if "TPU" in key else "PPA-CF" if "PPA" in key else "PETG" if "PETG" in key else "PLA"; q = SL[key]
-    wd, ht = Image.open(fn).size; wmm = min(178, 178 * wd / ht) if key in BIG else min(150 if key[0] == "E" else 120, (88 if key[0] in "EC" else 62) * wd / ht)
-    bl += [("h", (R.files(PK).get(key, stem) if TEN else stem).replace("_", " ")), ("img", fn, wmm, f"{ABOUT[key][0]} **{mat}**, {ABOUT[key][1]}, {hm(q['time_h'])}, {q['grams']:.0f} g.")]
+    mat = "PPA-CF or PLA" if key[0] == "E" and R.elf(PK) else "TPU" if "TPU" in key else "PPA-CF" if "PPA" in key else "PETG" if "PETG" in key else "PLA"; q = dict(time_h=go[4], grams=go[3]) if go else SL[key]
+    what = f"{ABOUT[key][0]} **{mat}**, {ABOUT[key][1]}" if not go else f"**Go {R.GOES.index(go) + 1} of 3:** {go[5]}. " + (f"**Go on only when** {go[6]}. Not? Stop, send the size." if go[6] else f"**Only when go 1 and go 2 fit.** It lies in its own folder: {R.LAST.replace('_', ' ')}.") + f" **{mat}**, tree supports, build plate only, " + ("no brim" if go is R.GOES[1] else "%d mm brim" % BRIM["A"]) + ", dry filament, all inside the file in the folder ready"
+    wd, ht = Image.open(fn).size; wmm = min(178, 178 * wd / ht) if key in BIG and not go else min(150 if key[0] == "E" else 120, (88 if key[0] in "EC" else 62) * wd / ht)
+    bl += [("h", (stem if go or not TEN else R.files(PK).get(key, stem)).replace("_", " ")), ("img", fn, wmm, f"{what}, {hm(q['time_h'])}, {q['grams']:.0f} g.")]
     print(stem, flush=True)
 if ONLY: sys.exit(0)
 K.sheet(R.pdf(PK, "what_is_in_each_file"), "The dart's print files, round " + R.rnd(PK) if TEN else "The dart's print files", bl)

@@ -5,7 +5,7 @@ import sys, os, json, base64, io, shutil, subprocess, tempfile, zipfile; H = os.
 import numpy as np, measure as M, draw as D; from attack import R, ROOT; from turned import grams; from sign import sign; import xml.etree.ElementTree as ET
 PDF = H + "/TAKE_THE_SUPPORTS_OFF.pdf"; V = "kedge/pack_v39/"; W = V + "WAIT_for_the_five_sizes/ready/"
 MAIN = "kedge/pack_v37/3_dart_test_build_PLA.3mf"          # README and START_HERE: this is the dart that is printed and lies there
-OTHER = [V + "3_dart_test_build_PLA.3mf", V + "1_dart_fit_test_PLA.3mf", W + "round11_drills_PLA_only_for_dry_tries.3mf", W + "round11_drills_PPA-CF.3mf", W + "round11_strong_black_parts_PPA-CF.3mf", W + "round11_covers_PETG.3mf"]
+OTHER = [V + "3_dart_test_build_PLA.3mf", V + "1_dart_fit_test_PLA.3mf", W + "round11_drills_PLA_only_for_dry_tries.3mf", W + "round11_drills_PPA-CF.3mf", W + "round11_black_1_leg_and_small_pieces_PPA-CF.3mf", W + "round11_black_2_arms_caps_trays_PPA-CF.3mf", W + "LAST_only_when_1_and_2_fit/round11_black_3_LAST_the_body_PPA-CF.3mf", W + "round11_covers_PETG.3mf"]
 KEEP = os.path.join(R.workdir(), "supports")
 def slice_(f):
     """a file without settings is printed as its sheet says: PLA, tree supports from the plate only, rim 8 mm on the six parts"""
@@ -15,7 +15,7 @@ def slice_(f):
     else: q = R.read(os.path.join(ROOT, f)); R.write(o + "/a.3mf", q, R.Job(f, "PLA", R.SIX if any(n == "frame" for n, *_ in q) else None, supports="tree"))
     R.studio(o, "--slice", "0", "--export-3mf", "s.3mf", "--outputdir", o, o + "/a.3mf")
     with zipfile.ZipFile(o + "/s.3mf") as z: N = {int(q.get("identify_id")): q.get("name") for q in ET.fromstring(z.read("Metadata/slice_info.config")).find("plate").findall("object")}
-    json.dump(N, open(o + "/names.json", "w")); return f, round(grams(o + "/plate_1.gcode")[0], 1), sorted(n for n, l in M.lines(o + "/plate_1.gcode", N).items() if (l[:, 6] > 1).any())
+    json.dump(N, open(o + "/names.json", "w")); return f, round(grams(o + "/plate_1.gcode")[0], 1), sorted(n for n, l in M.lines(o + "/plate_1.gcode", {**N, None: next(iter(N.values()))} if len(N) == 1 else N).items() if (l[:, 6] > 1).any())
 # view: (from, above, cut, box width in mm of the picture or None, marks). Marks in mm from the corner of the piece: ("pull", from, direction, mm), ("hold", at, dx, dy), ("thin", at, words, dx, dy), ("say", at, words, dx, dy); dx dy: where the words stand, in parts of the picture
 half = lambda p, lo, hi: p[:, 1] > (lo[1] + hi[1]) / 2
 low = lambda mm: (lambda p, lo, hi: p[:, 2] < lo[2] + mm)

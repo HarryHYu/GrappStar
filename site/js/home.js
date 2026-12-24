@@ -163,7 +163,7 @@ else {
   measure();
   update();
   addEventListener('scroll', ask, { passive: true });
-  new ResizeObserver(() => { measure(); ask(); }).observe(document.body);
+  new ResizeObserver(() => requestAnimationFrame(() => { measure(); ask(); })).observe(document.body);
   // the picture first, then the film: the scene starts to load when the page itself is complete
   const free = l => gauge.classList.contains('on') && l.x > gauge.offsetLeft - 130 && l.x < gauge.offsetLeft + gauge.offsetWidth && l.y < gauge.offsetTop + gauge.offsetHeight + 14 ? false       // not under the needle
     : l.id !== 'rover' && place - now < PLAN[Math.max(0, now)].text[1] && place - now > PLAN[Math.max(0, now)].text[0] - .04

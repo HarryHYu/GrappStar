@@ -48,3 +48,34 @@ def test_paper_says_the_same_stops():
     t = " ".join(" ".join(p.get_text() for p in pymupdf.open(os.path.join(X.R, "docs/build/thin/THIN_FOLDER.pdf"))).split())
     assert "Never more than 1 kg" in t and "Stop at 3 kg" in t and "0 to 20 kg: thick stick" in t and "4.5+" in t and "4.4" in t or "kg / lb" in t
     assert M.L["drill_push_g"]["max"] > 1000 and M.L["drill_pull_kg"]["max"] > 3 and M.L["garden_kg"]["max"] > 15 and M.L["wheel_cup_g"]["max"] > 650          # a pull that went over the stop must still be writable: it is the truth
+
+
+# ---- after 4 January
+@pytest.mark.parametrize("key", M.LATER)
+def test_later_every_reader_takes_the_same(key):
+    V, w = probe.want(key); assert True in w and False in w and ASKED[key]
+    for reader, a in ASKED[key].items(): assert [(t, x) for t, x in zip(V, a, strict=True)] == list(zip(V, w)), (key, reader)
+
+
+def test_later_schema_says_the_same():
+    sc = {t["id"]: {c["name"]: c for c in t["columns"]} for t in json.load(open(os.path.join(X.R, "testkit/schema.json"), encoding="utf-8"))["tests"]}
+    for key, (t, col, _) in probe.LATER_KIT.items():
+        for c in ([col[:-1] + str(i) for i in range(1, 7)] if t == "T8" and col[-1] == "1" else [col]): assert {k: sc[t][c].get(k) for k in ("min", "max", "gap")} == {k: M.LATER[key].get(k) for k in ("min", "max", "gap")}, (key, c)
+
+
+def test_what_the_page_says_about_slips_of_the_pen():
+    """the table "what happens" in NUMBERS_YOU_WRITE.md, line by line"""
+    n = lambda k, *t: [bool(M.why(k, x)) for x in t]
+    assert n("winch_kg", "0", "0.0") + n("t1_depth_mm", "0") == [False] * 3 and all(n("spring_kg", "0") + n("rover_kg", "0") + n("t1_push_g", "0") + n("table_g", "0"))
+    assert all(M.why(k, "-1") for k in M.EVERY if not M.EVERY[k].get("signed")) and not M.why("eye_cm", "-1") and not M.why("slip_came_cm", "-1") and M.number("0,35") == .35
+    assert n("winch_kg", "62", "18", "1800") == [True, False, True] and "0.35 kg are 350 g" in M.why("t1_push_g", "0,35") and "0.08 A are 80 mA" in M.why("motor_ma", "0.08") and n("t1_depth_mm", "0.5", "5") == [True, False] and M.why("winch_cm", "450")
+    assert all(M.why(k, t) for k in M.EVERY for t in ("", "nan", "1e1", "abc"))
+
+
+def test_an_empty_line_is_no_try():
+    one = dict(round="1", true_cm="30", came_cm="30", seconds="", saw_percent="", word="", light="", counts="yes"); none = dict(one, came_cm=""); assert len(X.EYE.check([one, none])) == 1 and "1 of 5 pushes" in X.EYE.words(X.EYE.check([one, none]))[0]
+    s = dict(round="1", wheel_cm="60", came_cm="58", slip_percent="3", counts="yes"); assert len(X.SLIP.check([s, dict(s, came_cm="")])) == 1 and not X.CLUB.num("") and X.AT.own_test("motor", "bag_g,past_level,ma,note\n82,yes,,\n")
+
+
+def test_the_scorer_leaves_out_what_cannot_be_and_says_so(tmp_path):
+    (tmp_path / "measured.csv").write_text("id,value,tries,note\nTABLE-bag-back,0.18,3,\nTABLE-bag-out,180,3,\nMOONTABLE-digs,12,1,\n"); d = X.SCORE.Data(str(tmp_path / "none"), str(tmp_path)); assert set(d.hand) == {"TABLE-bag-out"} and len(d.notes) == 2 and "0.18 kg are 180 g" in d.notes[0]

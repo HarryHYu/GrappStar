@@ -7,7 +7,7 @@ measured.csv is for tests without a file of their own:  id,value,tries,note     
 Writes RESULT.md, result.csv, result.png.  It only reads the guesses, it never changes them."""
 import csv, math, os, re, statistics as st, sys
 H = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(H+"/../../.."); sys.path[:0] = [H, ROOT+"/testkit"]
-sys.path.append(ROOT+"/docs/next_version/anchor_tests"); import garden_analyse as garden, collect
+sys.path.append(ROOT+"/docs/next_version/anchor_tests"); import garden_analyse as garden, collect, number_limits as limits
 THREE, PLAN, CART = ("thick stick", "long screw", "middle stick"), 12, ("cart locked", "cart free", "cart turned")
 def early(t, src, pieces, soil, over=False):
     """before the planned number of whole rounds nothing is compared: 12 in the same garden ground, 6 with the cart in the sand (5 when the morning was over, line "# ended: dry sand"), 5 with the scoop"""
@@ -21,6 +21,15 @@ def rows_of(p): return list(csv.DictReader(l for l in open(p, encoding="utf-8-si
 def num(s):
     try: return float((s or "").replace(",", "."))
     except ValueError: return None
+UNIT = {g["id"]: (g["unit"], F(g["low"]), F(g["high"])) for g in csv.DictReader(open(H+"/predictions.csv", encoding="utf-8"))}
+def cannot(id, t):
+    """what is wrong with a number typed into measured.csv, or "". The table check has its own limits; all others: the unit of the guess"""
+    if id in ("TABLE-bag-back", "TABLE-bag-out", "TABLE-back", "TABLE-out"): return limits.why("table_g", t)
+    unit, lo, _ = UNIT.get(id, ("", None, None)); v = limits.number(t, signed=lo is None or lo < 0); n = re.fullmatch(r"of (\d+)", unit or "")
+    if v is None: return f"'{t}' is not a number that can be here"
+    if unit in ("g", "mm") and 0 < v < 1 and not (lo and lo < 1): return f"{t} {unit} cannot be, is it kg or cm?"
+    if n and v > int(n[1]): return f"{t} {unit} cannot be"
+    return f"{t} cannot be, 0 = no, 1 = yes" if unit == "yes or no" and v not in (0, 1) else ""
 def pulls(rows, col, piece, soil=None):
     """[(round, kg, stopped at the limit)]"""
     return [(r["round"], num(r[col]), (r["end"] or "").strip().lower() == "limit") for r in rows if r["piece"].strip().lower() == piece and (soil is None or r["soil"].strip().lower() == soil) and num(r[col]) is not None and (r["end"] or "").strip().lower() not in ("broke", "stone")]
@@ -38,7 +47,13 @@ class Data:
             if os.path.exists(p): setattr(s, at, rows_of(p)); s.pretend |= "PRETEND" in open(p, encoding="utf-8-sig").read()
         p = folder+"/sand_short.csv"; m = re.search(r"helper_push_kg=\s*([\d.,]+)", open(p, encoding="utf-8-sig").read()) if os.path.exists(p) else None; s.over = os.path.exists(p) and bool(re.search(r"^#\s*ended:\s*dry sand", open(p, encoding="utf-8-sig").read(), re.M | re.I)); s.push = num(m[1].rstrip(",.")) if m else .7
         p = folder+"/measured.csv"
-        if os.path.exists(p): s.hand = {r["id"].strip(): r for r in rows_of(p) if num(r["value"]) is not None}; s.pretend |= "PRETEND" in open(p, encoding="utf-8-sig").read()
+        if os.path.exists(p):
+            s.hand = {}
+            for r in rows_of(p):
+                if not (r["value"] or "").strip(): continue
+                if w := cannot(r["id"].strip(), r["value"]): s.notes.append(f"measured.csv, {r['id'].strip()}: {w}. Left out, look at the paper again.")
+                else: s.hand[r["id"].strip()] = r
+            s.pretend |= "PRETEND" in open(p, encoding="utf-8-sig").read()
     def get(s, r):
         """middle value, 'at least'?, number of tries for one guess"""
         if r["id"] in s.hand: q = s.hand[r["id"]]; return num(q["value"]), (q.get("note") or "").lower().startswith("at least"), int(num(q.get("tries")) or 1)

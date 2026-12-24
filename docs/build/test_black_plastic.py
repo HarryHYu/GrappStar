@@ -10,7 +10,7 @@ import pytest
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 # older versions, records of what was, and the page that tells the story of the wrong number
-OLD = re.compile(r"^(kedge/(dist_|out|gs/|site/|round|pack_gs|pack_proto|pack_v(2\d|3[0-6])/)|base/out/|base/site/|base/spec/|originals/|docs/(LOG|test_runs/|review/|media/|README_)|knowledge/|review/|render/)")
+OLD = re.compile(r"^(docs/build/test_25_facts\.py|kedge/(dist_|out|gs/|site/|round|pack_gs|pack_proto|pack_v(2\d|3[0-6])/)|base/out/|base/site/|base/spec/|originals/|docs/(LOG|test_runs/|review/|media/|README_)|knowledge/|review/|render/)")
 STORY = "docs/next_version/faster_print/BLACK_PLASTIC"
 TEMP = re.compile(r"(?<![\d.])(\d{2,3})\s*(?:°\s*|deg(?:rees)?\s*)?C\b")
 

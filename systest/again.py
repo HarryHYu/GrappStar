@@ -6,6 +6,8 @@
     python3 systest/again.py --at 53709d73        the same, but with all programs as they were at that commit (a full copy of the project is
                                                  needed). They belong together: the rover's program of today refuses to pull with an older dart
     python3 systest/again.py --compare A.json B.json     only compares two records (A before, B after)
+    python3 systest/again.py --real-time -n 4    all missions with the launcher at its true speed, about 40 minutes. Without it the launcher runs
+                                                 twice as fast as the dart and the rover, and waiting times that are too short do not show
     python3 systest/again.py --check             one second: has any program changed since the newest record? Then it is time to run again
 
 It works on a copy of the programs (systest/runs/again/), so you can go on changing files while it runs. A program that changed gets
@@ -40,7 +42,15 @@ def mark(top, parts):
 def find(top, f, rx): return re.search(rx, open(os.path.join(top, f), encoding="utf-8").read())[1]
 
 
-def copy(commit):
+def now():
+    """the versions of today, for papers that other programs make"""
+    try: dart = find(ROOT, DART + "/kedge_logic.h", r'KEDGE_FW_NUMBER "([\d.]+)"')
+    except TypeError: dart = "?"
+    return {"dart": dart, "launcher": find(ROOT, "firmware/base/grappstar_base/base_logic.h", r'GB_FW_VERSION "base-([\d.]+)"'), "day": time.strftime("%-d %B %Y", time.gmtime()),
+            "dart_mark": mark(ROOT, [DART]), "rest_mark": mark(ROOT, [p for p in PARTS if p != DART])}
+
+
+def copy(commit, real=False):
     """a copy of the programs, of today or of an older commit. Returns its folder and what is in it"""
     tmp = os.path.join(WORK, "new%d" % os.getpid())
     skip = shutil.ignore_patterns("runs*", "build", "__pycache__", "*.o", "kedge_sim", "results", ".venv", "node_modules")
@@ -53,10 +63,10 @@ def copy(commit):
     try: dart = find(tmp, logic, r'KEDGE_FW_NUMBER "([\d.]+)"')
     except TypeError: dart = find(tmp, logic, r'FW_VERSION = "kedge-dart-v([\d.]+)"')
     w = {"dart": dart, "launcher": find(tmp, "firmware/base/grappstar_base/base_logic.h", r'GB_FW_VERSION "base-([\d.]+)"'), "dart_mark": mark(tmp, [DART]),
-         "rest_mark": mark(tmp, [p for p in PARTS if p != DART]), "older": bool(commit), "started": time.strftime("%Y-%m-%d %H:%M UTC", time.gmtime())}
+         "rest_mark": mark(tmp, [p for p in PARTS if p != DART]), "older": bool(commit), "real_time": real, "started": time.strftime("%Y-%m-%d %H:%M UTC", time.gmtime())}
     try: w["commit"] = git("rev-parse", "--short=8", commit or "HEAD").decode().strip()
     except (OSError, subprocess.CalledProcessError): w["commit"] = "unknown"
-    top = os.path.join(WORK, f"dart{dart}_{w['dart_mark'][:6]}_{w['rest_mark'][:6]}")
+    top = os.path.join(WORK, f"dart{dart}_{w['dart_mark'][:6]}_{w['rest_mark'][:6]}" + ("_real_time" if real else ""))
     if os.path.isdir(top): shutil.rmtree(tmp); w = json.load(open(os.path.join(top, "what.json")))
     else: json.dump(w, open(os.path.join(tmp, "what.json"), "w"), indent=1); os.replace(tmp, top)
     return top, w
@@ -70,7 +80,7 @@ def short(r, about):
             "steps": r.get("steps"), "dart": r.get("dart_phases"), "events": r.get("events"), "questions": [f"{p['step']}: {p['text'][:90]} -> {p['answer']}" for p in r.get("prompts", [])]}
 
 
-def run(top, n, minutes):
+def run(top, n, minutes, real=False):
     about = dict(l.split(None, 1) for l in subprocess.run([sys.executable, "systest/harness.py", "--list"], cwd=top, capture_output=True, text=True, check=True).stdout.splitlines()); names = list(about)
     out = lambda s: os.path.join(top, "done", s + ".json")
     os.makedirs(os.path.join(top, "done"), exist_ok=True)
@@ -81,7 +91,7 @@ def run(top, n, minutes):
         while todo or going:
             while todo and len(going) < n and time.time() - t0 < minutes * 60:
                 s = todo.pop(0); shutil.rmtree(os.path.join(top, "systest", "runs", s), ignore_errors=True)
-                going[s] = subprocess.Popen([sys.executable, "systest/harness.py", "--scenario", s], cwd=top, stdout=open(os.path.join(top, "done", s + ".log"), "w"), stderr=subprocess.STDOUT)
+                going[s] = subprocess.Popen([sys.executable, "systest/harness.py", "--scenario", s, "--speed", "1" if real else "2"], cwd=top, stdout=open(os.path.join(top, "done", s + ".log"), "w"), stderr=subprocess.STDOUT)
                 time.sleep(5)
             if not going: break
             for s, p in list(going.items()):
@@ -107,7 +117,7 @@ def asked(a, b):
     return [f"{s}: {w}" for s, w in x], [f"{s}: {w}" for s, w in y]
 
 
-def differ(a, b):
+def differ(a, b, clock=True):
     """same, better or worse, and in what. Time counts only from 5 percent and 10 seconds on, pull from 3 N on: smaller steps come from the computer"""
     why = []; changed = a["about"] != b["about"] or set(a["asked"]) != set(b["asked"])
     if changed: why.append("**the test itself was changed.** Before: " + a["about"] + ". Now: " + b["about"] if a["about"] != b["about"] else "other checks: " + "; ".join(sorted(set(a["asked"]) ^ set(b["asked"]))))
@@ -120,7 +130,7 @@ def differ(a, b):
             uniq = lambda l: "; ".join(dict.fromkeys(l)) or "nothing"
             why.append(f"{w}: gone {uniq(gone)}, new {uniq(new)}" if gone or new else f"{w}: other order")
     slow = None
-    if a["seconds"] and b["seconds"] and abs(b["seconds"] - a["seconds"]) > max(10, .05 * a["seconds"]): slow = b["seconds"] > a["seconds"]; why.append(f"{a['seconds']:.0f} s, now {b['seconds']:.0f} s")
+    if clock and a["seconds"] and b["seconds"] and abs(b["seconds"] - a["seconds"]) > max(10, .05 * a["seconds"]): slow = b["seconds"] > a["seconds"]; why.append(f"{a['seconds']:.0f} s, now {b['seconds']:.0f} s")
     if a["highest_pull_n"] is not None and b["highest_pull_n"] is not None and abs(b["highest_pull_n"] - a["highest_pull_n"]) > 3: why.append(f"highest pull {a['highest_pull_n']:.0f} N, now {b['highest_pull_n']:.0f} N")
     if a["pass"] != b["pass"]: return ("better" if b["pass"] else "worse"), why
     if not b["pass"]: return "fails in both", why
@@ -129,11 +139,11 @@ def differ(a, b):
 
 def compare(fa, fb):
     A, B = json.load(open(fa)), json.load(open(fb)); a, b = A["missions"], B["missions"]
-    name = lambda w: f"dart program {w['dart']}, launcher program {w['launcher']}, project at {w['commit']}"
-    rows, worse = [], []
+    name = lambda w: ("launcher at its true speed, " if w.get("real_time") else "launcher at double speed, ") + f"dart program {w['dart']}, launcher program {w['launcher']}, project at {w['commit']}"
+    rows, worse = [], []; real = B["what"].get("real_time", False) != A["what"].get("real_time", False)
     home = sum(r["pass"] and r["end"] == "DONE" for r in b.values()); early = [s for s in b if b[s]["pass"] and b[s]["end"] != "DONE"]
     for s in b:
-        kind, why = differ(a[s], b[s]) if s in a else ("new mission", [])
+        kind, why = differ(a[s], b[s], not real) if s in a else ("new mission", [])
         if kind in ("worse", "fails in both") or (kind == "new mission" and not b[s]["pass"]): worse.append(s)
         rows.append(f"| `{s}` | {'passed' if s in a and a[s]['pass'] else 'failed' if s in a else ''} | {'passed' if b[s]['pass'] else 'FAILED'} | **{kind}** | {'' if b[s]['highest_pull_n'] is None else '%.0f N' % b[s]['highest_pull_n']} | {'<br>'.join(why).replace('|', '/')} |")
     talk = {}
@@ -148,30 +158,30 @@ def compare(fa, fb):
          "| Mission | Before | Now | Result | Highest pull on the dart now | What is different |", "|---|---|---|---|---|---|"] + rows + ["", "Time counts as different from 5 percent and 10 seconds on, the highest pull (test pull and tow) from 3 N on. Smaller steps come from the computer itself.", "", "## Questions to the person", ""]
     o += [f"- {'Only before' if i == 0 else 'New'}, in {len(m)} of {len(b)} missions" + (f" ({', '.join(m)})" if len(m) < 6 else "") + f": \"{q}\"" for (i, q), m in sorted(talk.items(), key=lambda z: (-len(z[1]), z[0]))] or ["The same in both."]
     o += ["", "Only the first 90 letters of a question are kept. A number stands as #.", ""]
-    open(os.path.join(KEEP, "COMPARED.md"), "w", encoding="utf-8").write("\n".join(o))
+    open(os.path.join(KEEP, "COMPARED_REAL_TIME.md" if real else "COMPARED.md"), "w", encoding="utf-8").write("\n".join(o))
     gone = [s for s in a if s not in b]
     print("\n".join(rows)); print(f"before {ok(a)}, now {ok(b)}; worse or failing: {', '.join(worse) or 'none'}" + (f"; not run now: {', '.join(gone)}" if gone else "")); return worse or gone
 
 
 def records():
     """oldest first; a run of an older commit (--at) comes before all the others, whenever it ran"""
-    return sorted(glob.glob(KEEP + "/*.json"), key=lambda x: (lambda w: (not w["older"], w["started"]))(json.load(open(x))["what"]))
+    return sorted(glob.glob(KEEP + "/dart*.json"), key=lambda x: (lambda w: (not w["older"], w["started"]))(json.load(open(x))["what"]))
 
 
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--at", default="", metavar="COMMIT"); p.add_argument("-n", type=int, default=2, help="missions at a time"); p.add_argument("--minutes", type=float, default=1e6)
     p.add_argument("--compare", nargs=2, metavar=("BEFORE", "NOW")); p.add_argument("--before", default="", help="the record to compare with; without it the newest other one")
-    p.add_argument("--check", action="store_true"); a = p.parse_args(); os.makedirs(KEEP, exist_ok=True); os.makedirs(WORK, exist_ok=True)
+    p.add_argument("--check", action="store_true"); p.add_argument("--real-time", action="store_true"); a = p.parse_args(); os.makedirs(KEEP, exist_ok=True); os.makedirs(WORK, exist_ok=True)
     if a.check:
         w = json.load(open(records()[-1]))["what"]
         new = [n for n, was, now in (("the dart's program", w["dart_mark"], mark(ROOT, [DART])), ("the launcher's or the rover's program or the pretend world", w["rest_mark"], mark(ROOT, [p for p in PARTS if p != DART]))) if was != now]
         print(f"newest record: dart {w['dart']}, launcher {w['launcher']}, {w['started']}. " + ("Changed since: " + " and ".join(new) + ". Run systest/again.py" if new else "Nothing changed since.")); return 1 if new else 0
     if a.compare: return 1 if compare(*a.compare) else 0
-    top, what = copy(a.at); print("dart", what["dart"], "launcher", what["launcher"], "in", os.path.relpath(top, ROOT), flush=True)
-    names, got = run(top, a.n, a.minutes)
+    top, what = copy(a.at, a.real_time); print("dart", what["dart"], "launcher", what["launcher"], "in", os.path.relpath(top, ROOT), flush=True)
+    names, got = run(top, a.n, a.minutes, a.real_time)
     if len(got) < len(names): print(f"{len(got)} of {len(names)} done. The same command goes on."); return 3
-    f = os.path.join(KEEP, f"dart{what['dart']}_launcher{what['launcher']}_{what['dart_mark'][:6]}{what['rest_mark'][:6]}.json")
+    f = os.path.join(KEEP, ("real_time_" if a.real_time else "") + f"dart{what['dart']}_launcher{what['launcher']}_{what['dart_mark'][:6]}{what['rest_mark'][:6]}.json")
     json.dump({"what": what, "missions": got}, open(f, "w"), indent=1); print("record:", os.path.relpath(f, ROOT))
     others = [x for x in records() if x != f]
     before = a.before or (others[-1] if others else "")

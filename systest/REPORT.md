@@ -19,15 +19,27 @@ All of it is simulated. Where they differ, and why, read from the logs:
 | `dart_drags20` | one more "TOW failed" | see below | chance: 1 of 3 runs with 4.7, 2 of 4 with 4.9 |
 | `power_hold` | the launcher reports one stop less | the pulls are the same | not looked into |
 
-**Three weak places in both versions. The missions pass all the same:**
+**Three weak places in both versions. The missions pass all the same.** Now each has a mission of its own that may fail, with the number it would have to
+be: [results/KNOWN_GAPS.md](results/KNOWN_GAPS.md), made by `known_gaps.py`. For the student: [docs/learn/NOT_YET.md](../docs/learn/NOT_YET.md).
 
-- **A dart that is dragged through the ground at 20 N is noticed only after two minutes.** The winch pulls until the rope is nearly in (119 s) or its
-  limit of 120 s ends the pull, whichever is first. In the second case the person reads "TOW failed: base refused wait: ABORTED". That does
-  not say that the dart is coming. The check "dragging reported" passes with this sentence too.
+- **A dart that is dragged through the ground at 20 N is noticed only after 150 seconds,** when it has slid 2.4 m. *Corrected on 24 December: here stood
+  "two minutes". That was the clock of the test, in which the launcher runs at double speed.* The message does not say that the dart is coming.
 - **"Passed" does not mean "pulled hard".** After a power cut while the winch turns, the pull on the dart stays at 11 N or less, because nobody knows how much
   rope is out (`power_creep`, `power_tow`). The dart comes home, a stuck rover may stay where it is.
-- **`brownout_tow` does not do what its name says.** It is meant to try "Retry" after the battery has sagged. The pretend person presses "Release the
-  dart" instead, so nobody has simulated a tow that goes on after a sag. The highest pull was 15 N, the test pull.
+- **`brownout_tow` does not do what its name says:** the pretend person presses "Release the dart", not "Retry". Played with "Retry" in `known_sag`, the tow
+  goes on with 40 N. So the test is weak here, not the machine.
+
+## The same 23 with the launcher at its true speed
+
+The 23 missions run the launcher twice as fast as the dart and the rover, to save time. So a waiting time that is too short does not show. All 23 were played
+once more at true speed with dart program 5.0 (`python3 systest/again.py --real-time -n 4`, 40 minutes): **21 of 23 passed**
+([table](results/COMPARED_REAL_TIME.md)).
+
+- **The two that failed did so through clocks of the test, not of the machine.** `snag_retrieve`: the pretend person frees the rope after 8
+  seconds, and the launcher notices the snag after 8.4. Freed after 16 seconds it passes. `nogo_reshoot`: two shots need 650 seconds, the test stops after 600.
+  With more time it passes. Both were played again with only that number changed. The missions themselves were left as they are.
+- **One real find:** after a power cut in the wind-in the rover's program waits 60 seconds for a tight rope. At true speed that is too short for about 1 m of
+  loose rope. The person reads "the dart is not holding" although it holds. "Retry" helps (`power_creep`).
 
 What follows is the report of 23 December, with dart program 4.7.
 

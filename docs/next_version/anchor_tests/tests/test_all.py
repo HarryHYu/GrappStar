@@ -88,7 +88,8 @@ def test_every_stick_and_screw_carries_its_name_and_the_stop_of_the_form():
 def test_evening_chart(tmp_path):
     """one page, and it stands on the prediction"""
     from pypdf import PdfReader; p = PdfReader(K + "/EVENING_CHART.pdf").pages; assert len(p) == 1; t = p[0].extract_text()
-    for w in ("What the garden day will show", "stop 15", "stop 5", "stop 6", "MIDDLE", "10 or more of 12"): assert w in t, w
+    for w in ("What the garden day will show", "stop 15", "stop 5", "stop 6", "MIDDLE", "10 or more of 12", "After day one: no answer"): assert w in t, w
+    assert "6 of 6" not in t
     import evening_chart as E
     for _, k, stop in E.MAIN + E.LATER: assert P["pieces"][k]["loam_settled"]["best"] / 9.81 < stop, k
 def test_extras_are_never_missed(tmp_path):
@@ -136,6 +137,12 @@ def test_scoops(tmp_path, n):
     A.chart(p, Q9, str(tmp_path / "c.png"), False); assert (tmp_path / "c.png").stat().st_size > 5000
     with pytest.raises(ValueError, match="60 to 120"): A.read(table(tmp_path, [f"dry sand,1,{n},0.1,,out,"]))
 
+def test_a_film_nobody_has_is_a_missing_pull(tmp_path):
+    """found on 24 December by a reader who played both mornings: two empty lines for the thinner stick, and the program said "Finished, no clear winner" without its main comparison"""
+    L = lambda gone: [f"dug bed,{i},{n},{k + i / 50},,out," for i in range(1, 13) for n, k in (("thick stick", 5), ("long screw", 9), ("middle stick", 3)) if (i, n) not in gone]
+    say = lambda *r: (lambda p: (A.whole_rounds(p)[0], A.report(p, P, False)))(A.read(table(tmp_path, L({(i, "middle stick") for i in r})))[0])
+    n, t = say(7, 10); assert n == 10 and "10 of 12 rounds, go on" in t and "Finished" not in t and "winner" not in t
+    assert say(12)[0] == 11 and say(8, 9, 10, 11, 12)[0] == 12                 # five in a row at the end: that stick broke, the other two still answer
 def test_no_answer_before_twelve_whole_rounds(tmp_path):
     """the words of the phone page and of all programs. Each ground counts alone, a round with a stone is not whole, a pull at the limit is"""
     row = lambda s, r, n, k, e="out": f"{s},{r},{n},{k if e != 'stone' else ''},,{e},"; T3 = (("thick stick", 5), ("long screw", 9), ("middle stick", 3)); R = lambda s, a, b, e="out": [row(s, i, n, k + i / 50, e) for i in range(a, b + 1) for n, k in T3]

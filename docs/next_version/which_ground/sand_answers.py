@@ -14,7 +14,7 @@ def check():
     for word, yes in (("holds", True), ("slips", False)):
         m = re.search(rf"the scoop {word}\.\*\* ([^M]*)\. Middle one \*\*([\d.]+) kg", T); v = num(m[1]); assert len(v) == 5 and st.median(v) == float(m[2]) and (st.median(v) >= 4.3) == yes, v
         if yes: assert "YES" not in pulls(t, range(7, 12), {"one scoop": [(None, x) for x in v], "cart locked": [(5.0, 4.5)] * 5})          # a tie with the cart, as the page says
-    S = open(H+"/SAND_DAY.md", encoding="utf-8").read(); P5 = open(H+"/make_sand_pdf.py", encoding="utf-8").read(); assert "Between 2.1 and 2.9 it is too close to call" in S and "Fewer than 5: no answer" in S and "4.3 kg or more</b> = the scoop stays in the race" in P5
+    S = open(H+"/SAND_DAY.md", encoding="utf-8").read(); P5 = open(H+"/make_sand_pdf.py", encoding="utf-8").read(); assert "Between 2.1 and 2.9 it is too close to call" in S and "Six are planned. Five count if the morning ended before the sixth" in S and "Six are planned. Five count if the morning ended before the sixth" in T and "4.3 kg or more</b> = the scoop stays in the race" in P5
     import five_pulls as F; M = open(H+"/SAND_40_MINUTES.md", encoding="utf-8").read(); a, b = ([[round(x) for x in v] for v in F.sides(3, True, q)] for q in (.235, .35)); k = [x for r in (a, b) for x in (r[0][0], r[4][2])]
     assert f"on {min(k)} to {max(k)} of 100 days" in M and f"1.7 kg, on {b[1][0]} to {a[1][0]}, else" in M and f"nothing on {b[2][1]} or {a[2][1]}." in M and max(r[n][w] for r in (a, b) for n, w in ((0, 2), (1, 2), (3, 0), (4, 0))) == 0, (a, b)
 def main():

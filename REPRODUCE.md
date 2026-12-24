@@ -56,7 +56,7 @@ In the long report, the short report and the papers 103 pieces of text were buil
 
 These saved files are older than their programs. No number of the reports hangs on the difference: `docs/rover/sums/recoil.json`, `rule12.json`, `maypull.json` and `holes.json`, `base/out/d51/physics/motor_chain.json`. With the word `more` also three outputs under `docs/next_version/set_before`.
 
-With the words `more pages`, in one go: 85 calculations and long tests and 20 tests in a browser. 57 gave the saved numbers, 14 have nothing to compare with, 5 gave other numbers (the old files named above and one of 272 strength values of a warped part), 29 tests ran and 4 of them failed. Two of these four needed a folder that the short copy did not have, one can only run after another test, and one had not followed a change of its page. All four are repaired and pass.
+With the words `more pages`, in one go: 85 calculations and long tests and 20 tests in a browser. 57 gave the saved numbers, 14 have nothing to compare with, 5 gave other numbers (the old files named above and 8 of the 272 numbers for a warped part), 29 tests ran and 4 of them failed. Two of these four needed a folder that the short copy did not have, one can only run after another test, and one had not followed a change of its page. All four are repaired and pass.
 
 ## What can not run here
 

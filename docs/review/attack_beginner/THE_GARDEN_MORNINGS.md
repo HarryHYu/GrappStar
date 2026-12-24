@@ -32,7 +32,6 @@ Each of the six possible orders comes once a morning. In rounds 1 to 3, and agai
 
 ## Not solved
 
-- Nobody has played the pages after the second repair (below).
 - If the helper leaves, the morning ends. The parent can step in, but then somebody else must read the films.
 - The person who pulls sees the piece. Only the reading is blind.
 
@@ -53,7 +52,7 @@ Each of the six possible orders comes once a morning. In rounds 1 to 3, and agai
 |---|---|
 | The strip had 2 empty lines, they needed 3 and 5. The parent wrote in the margin | A line for every slip, also 51 to 56, 61 to 66, 37 and 38 |
 | A round was done again, the old kilos stood there as if they counted | A box "void" beside each round, and the rule on the form itself |
-| The far row is over 1 m away. Both stepped or knelt on fresh places, one on the wet rows of day two | A path of 60 cm between the two fields, with a small picture. Pieces go in from the path. Both fields and the path need 3.0 m (calculated) |
+| The far row is over 1 m away. Both stepped or knelt on fresh places, one on the wet rows of day two | A path between the two fields, with a small picture. Pieces go in from the path (1 m wide since the third play) |
 | 6 square metres and 17 cans did not fit their 9 litre cans | 5 square metres (3.2 x 1.6 m, calculated) = 16 cans of 10 litres, said on the page |
 | The water rules stood on a page for Sunday, the water is on Saturday | Page 1: read page 7 on Saturday |
 | The hole came last, everything was packed already | The hole is first. "10 litres more on every square metre, dig again. Both days move." |
@@ -61,6 +60,12 @@ Each of the six possible orders comes once a morning. In rounds 1 to 3, and agai
 | "The program then says": which program? | "Send it: the chat works it out" |
 
 **Not solved:** without a hose the water is 34 walks with a can for two days. The lazy reader would not do all of it. Then the word on the form is the true number of litres, and the ground may still be hard below.
+
+## Played a third time, only pages 7 and 8
+
+One more fresh reader, 24 December 2026, invented numbers, three rounds done again. 12 whole rounds, **every kilo in its right box**, both mornings over before 9:15 (guessed). The void box, the slip numbers and the strip worked each time.
+
+The place did not: with a path of 60 cm the toes lay on day two's wet rows, and the water of two days needs more than 3 x 3 m. Now: **path 1 m from row to row, place 3.2 x 3.8 m, 3 m free on both sides** (calculated), the picture with these numbers stands on page 8. The rows "again" now say "round" and "piece" beside the lines. A round with j, s or x is not whole. Day two has no practice pull. After these last changes nobody has played it again.
 
 ## How long is the thin folder?
 

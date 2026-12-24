@@ -95,3 +95,7 @@ one number that lies 2.5 times | 2.5 | the rule in docs/next_version/anchor_test
 Under 5 rounds there is no verdict | 5 | from_phone.py: "fewer than 5 rounds, no verdict"
 less than 1 % of the pulls | 1 | experiment/predictions.csv, over_limit: 0.5 % at most
 false alarms above 6 % | 6 | experiment/power.json: 0.0561 at most
+a design load above the 50 N the program allows | 75 | kedge/phys37/calc37.json: "75 N tow (design)"
+a design load above the 50 N the program allows | 50 | firmware/base/PROTOCOL.md, line 122: over 50 N the command is refused
+only 2 or 10 N | 2 10 | docs/next_version/drill_bite/hold_there/hold.txt, settled soil: 2.0 N by the first sum, 10 N by the second
+they reach by themselves: 2 or 10 N | 2 10 | docs/next_version/drill_bite/hold_there/hold.txt, settled soil: 2.0 N by the first sum, 10 N by the second

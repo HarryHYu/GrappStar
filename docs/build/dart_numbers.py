@@ -85,6 +85,27 @@ def stray(files=None):
     return out
 
 
+
+# 50 g (47) is the push at best: only with the leg out in front, and that part of the dart's program is still switched off. Today it is about 25 g. Who gives the 50 to the dart must say "leg" near it
+BEST = re.compile(r"\b(?:4[5-9]|50|fifty) ?(?:g|grams?)\b", re.I); DARTS = re.compile(r"\bdart (?:itself )?(?:has|can|gives?|starts?|presses|pushes|at its best)\b|(?:on|for|gives|push) each drill|each drill gets|\bdart's (?:own )?push\b", re.I)
+
+
+def no_leg(t, near=130):
+    """the places where 50 g is called the dart's push and no leg stands beside it. A new cell of a table or a new paragraph is another place"""
+    out = []
+    for part in re.split(r"\n\s*\n|(?<=\|)|</?t[dhr]\b[^>]*>", t):
+        part = " ".join(part.split())
+        for m in BEST.finditer(part):
+            w = part[max(0, m.start() - near):m.end() + near]
+            if DARTS.search(w) and not re.search(r"\bleg\b", w, re.I): out.append(w)
+    return out
+
+
+def best_without_leg(files=None):
+    from machine_numbers import papers, read
+    return [f"{f}: {w}" for f in files or papers() for w in no_leg(read(f))]
+
+
 def page():
     f = lambda k, x: f"{x[k]:.2f}".rstrip("0").rstrip(".") if k == "angle" else f"{x[k]:.1f}".removesuffix(".0")
     o = ["# The dart's own numbers", "", "Made by `docs/build/dart_numbers.py`. **Change nothing here by hand.** The numbers are read out of the drawing, and a test compares the papers with them (`test_dart_numbers.py`).", "",
@@ -94,4 +115,4 @@ def page():
 
 
 if __name__ == "__main__":
-    open(os.path.join(ROOT, OUT), "w", encoding="utf-8").write(page()); print(page()); b = faults() + stray(); print("\n".join(b)); sys.exit(bool(b))
+    open(os.path.join(ROOT, OUT), "w", encoding="utf-8").write(page()); print(page()); b = faults() + stray() + best_without_leg(); print("\n".join(b)); sys.exit(bool(b))

@@ -46,7 +46,7 @@ def words():
         lead2="No battery, no springs, no soldering. **The launcher waits: envelope 3.**",
         jobs=[("Now: does one drill bite?", ("bite.png", "Which way to turn the drill"),
                ["Take one printed drill of the dart, a ruler, a phone. No motor.",
-                "Point on the ground, drill leaning about 45 degrees. Push a little (150 g, learn it on the kitchen scale) and turn slowly, up to 40 turns (two dents: right, one dent: left). Film it with the ruler beside it. **Past 2 cm and still going: yes.** Never push harder than 1 kg.",
+                "Point on the ground, drill leaning about 45 degrees. Push a little (150 g, learn it on the kitchen scale) and turn slowly, up to 40 turns (two dents: right, one dent: left). Film it with the ruler beside it. **Past 2 cm and still going: ONE yes of 3.** Never push harder than 1 kg.",
                 f"The sheet with the table: `{BITE}`"]),
               ("Print the garden plate", ("garden_pieces.png", "The nine pieces for the garden test"),
                [f"File: `{GARDEN}`", "Drag it into Bambu Studio, **Open as project**, change nothing, slice, print. Every setting is inside (plain PLA, layers 0.28 mm, 4 walls, inside 100 %, brim 5 mm, no supports).",

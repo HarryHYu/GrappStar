@@ -63,7 +63,7 @@ def table(o, roll=FULL):
 
 
 def up(g): return int(-(-g // 10) * 10)
-TEN = 20          # 10, the four pieces for the bearing, left these days on 24 December (it waits for the police). First_week.zip was out by then with 540 and 430 g: these two numbers stay, 20 g on the careful side
+TEN = 20          # 10, the four pieces for the bearing, left these days on 24 December (it waits for the police). The first pages already said 540 and 430 g: these two numbers stay, 20 g on the careful side
 def steps():
     """grams that must be on the roll: for all, without the spares, without 02 and 12 as well, for one 01a. The first three with the heaviest print twice, all with SPOOL left. The way with the most prints counts"""
     f = lambda out, more=0: up(more + max(sum(g) + max(g) for g in ([grams(t) for _, L in p for t in L if t not in out] for w, p in NEW.items() if w != "only Diamond")) + SPOOL)

@@ -37,7 +37,6 @@ Read by `test_honest_words.py`. Each one is true as it stands: a thing somebody 
 - `docs/classpack/TRIAL_WITH_FRIENDS.md` Explain to me why the ground holds the anchor.<br>&nbsp;<br>&nbsp;
 - `docs/classpack/TRIAL_WITH_FRIENDS.md` They like it, but cannot say why the ground holds
 - `docs/classpack/TRIAL_WITH_FRIENDS.md` Water it a little until a ball of soil just holds.
-- `docs/report/GrappStar_Report.md` A launched anchor that turns upright and drills in, for bridging rivers: a US application that was abandoned [R2].
 - `docs/report/GrappStar_Report.md` A root-like device that pushes itself into the soil and holds about 120 N upward: 2025 [R4].
 - `docs/report/GrappStar_Report.md` A spring launcher on a rover of half a metre throws a 250 g plough on a line.
 - `docs/report/GrappStar_Report.md` A winch winds the springs, pulls the rover and brings the plough home.

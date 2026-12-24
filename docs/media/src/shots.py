@@ -10,7 +10,7 @@ from mission import DATA
 NEAR = 1105.0                                                   # mm: the launcher stands this much nearer than in the mission data (range 4.83 m with the newest springs, base/out/d51/physics)
 GZ = -173.0                                                     # the ground in the base's frame (mm)
 SHOTS = {}
-EV = dict(hero=0.9, hero_tall=0.9, drills=0.9, launcher=0.5, launcher_motor=0.5, winch=0.5, flight=0.6, dart_exploded=0.05, dart_cut=0.35, dart_cutout=0.2, launcher_cutout=0.1, rover_hero=0.6, rover_shot=0.6, drill_macro=0.8, launcher_night=0.3, table_test=0.0)      # exposure in stops
+EV = dict(hero=0.9, hero_tall=0.9, drills=0.9, launcher=0.5, launcher_motor=0.5, winch=0.5, flight=0.6, dart_exploded=0.05, dart_cut=0.35, dart_cutout=0.2, launcher_cutout=0.1, rover_hero=0.6, rover_shot=0.6, drill_macro=0.8, launcher_night=0.3, table_test=0.0, table_test_tall=0.0)      # exposure in stops
 OPT = {}
 
 
@@ -270,7 +270,7 @@ def grains(name, pts, mat_, size=(0.28, 0.6), seed=1):
 def table_test():
     """the test anybody can do in a kitchen. Cart in a tin of salt, thread over the guide on the rim, cup, scale with its display off (nothing has been measured)"""
     mm = D.MM; rng = np.random.default_rng(4); XW = -4.0; X0 = XW - 302.0; HY = 70.0; RIM = 51.0; SALT = 46.0      # tin: end walls at X0 and XW, +-HY, rim top, salt surface (mm above the table)
-    cart_x = X0 + 100.0
+    cart_x = X0 + 80.0                                          # rear wheels 1 cm from the back wall (test sheet)
     # table: ends at x = 0, the cup hangs in front of that end
     b = D.Build(); b.box((-900, -520, -28), (0, 480, 0), wood_mat(), 3.0, 3); b.make("table", "ENV")
     b = D.Build(); b.box((-3000, -2500, -760), (2500, 2500, -740), G.plain("floor_k", "#4a3b30", 0.6), 0.0); b.box((-3000, 1100, -760), (2500, 1140, 1500), G.plain("wall_k", "#cdbb9f", 0.85, 0.2), 0.0); b.box((-1900, -2500, -760), (-1860, 1100, 1500), G.plain("wall_k", "#cdbb9f", 0.85, 0.2), 0.0)
@@ -287,7 +287,7 @@ def table_test():
     def zs(x, y):
         z = SALT - 1.0 + 1.3 * f._s(wave, x * mm, y * mm, 0.0008) + 0.35 * f._s(fine, x * mm, y * mm, 0.0008)
         for wx, wy in wheels:
-            d = np.maximum(np.abs(x - wx) / 22.0, np.abs(y - wy) / 13.0); z = z * (1 - np.clip(1.6 - d, 0, 1)) + (SALT + 0.3 * f._s(fine, x * mm, y * mm, 0.0008)) * np.clip(1.6 - d, 0, 1) + 1.6 * np.exp(-((d - 1.25) / 0.3) ** 2)
+            d = np.maximum(np.abs(x - wx) / 22.0, np.abs(y - wy) / 13.0); z = z * (1 - np.clip(1.6 - d, 0, 1)) + (SALT + 0.3 * f._s(fine, x * mm, y * mm, 0.0008)) * np.clip(1.6 - d, 0, 1) + 2.6 * np.exp(-((d - 1.25) / 0.3) ** 2)
         return z
     xs = np.linspace(X0 + 0.3, XW - 0.3, 420); ys = np.linspace(-HY + 0.3, HY - 0.3, 200); gx, gy = np.meshgrid(xs, ys)
     cx_ = np.clip(gx, X0 + 16, XW - 16); cy_ = np.clip(gy, -HY + 16, HY - 16); d = np.hypot(gx - cx_, gy - cy_); k = np.where(d > 15.7, 15.7 / np.maximum(d, 1e-9), 1.0); gx, gy = cx_ + (gx - cx_) * k, cy_ + (gy - cy_) * k      # round corners
@@ -316,8 +316,8 @@ def table_test():
     g_ = loft("guide", [np.array([[XW + u, y, gz + v] for u, v in prof]) for y in (-7.0, 7.0)], G.pla("guide", "#2b2e33", 0.38), cap0=True, cap1=True, smooth=35); g_["print_up"] = (0.0, 1.0, 0.0)
     # thread: eye of the cart, over the guide, down to the cup's bail
     eye = O + [61.5, 0, 5.0]; c = np.array([XW, gz]); r_ = 9.3; d_ = np.array([eye[0], eye[2]]) - c; a0 = math.atan2(d_[1], d_[0]) - math.acos(r_ / np.linalg.norm(d_))
-    arc = [(XW + r_ * math.cos(a), 0.0, gz + r_ * math.sin(a)) for a in np.linspace(a0, 0.0, 30)]; apex = np.array([XW + r_, 0.0, -48.0]); th = G.plain("thread", "#c11d2b", 0.55, 0.4, bev=0.0)
-    cord("thread", np.array([eye, *arc, apex]), 0.45, th)
+    arc = [(XW + r_ * math.cos(a), 0.0, gz + r_ * math.sin(a)) for a in np.linspace(a0, 0.0, 30)]; apex = np.array([XW + r_, 0.0, -48.0]); th = G.plain("thread", "#c8101c", 0.5, 0.4, bev=0.0, emit=0.16)
+    cord("thread", np.array([eye, *arc, apex]), 0.68, th)
     b = D.Build(); b.ball(eye, 1.2, th); b.ball(apex, 1.3, th); b.make("knots", "ENV")
     # paper cup, partly filled
     cc = np.array([apex[0], 0.0]); top, bot, rt, rb = -92.0, -180.0, 36.0, 25.0; paper = G.plain("paper", "#efe9dc", 0.75, 0.25, tex=1.0)
@@ -328,7 +328,7 @@ def table_test():
     lv = bot + 70.0; rings = [circle(cc, (rr(lv) - 0.8) * s_, lv + 12.0 * (1 - s_ ** 1.6)) for s_ in (1.0, 0.75, 0.5, 0.25, 0.02)]; loft("cup_salt", rings, salt_mat(), cap1=True, smooth=60)
     th_, rd = rng.uniform(0, 6.283, 9000), np.sqrt(rng.random(9000)); grains("in_cup", np.c_[cc[0] + (rr(lv) - 1.3) * rd * np.cos(th_), (rr(lv) - 1.3) * rd * np.sin(th_), lv + 12.0 * (1 - rd ** 1.6) + 0.15], gm, seed=3)
     # teaspoon on the table, heaped with salt
-    sp = np.array([-58.0, -138.0]); an = math.radians(196.0); ax = np.array([math.cos(an), math.sin(an), 0]); ay = np.array([-ax[1], ax[0], 0]); P = lambda u, v, z: np.array([sp[0], sp[1], 0]) + ax * u + ay * v + [0, 0, z]
+    sp = np.array(o("spoon", (-58.0, -138.0))); an = math.radians(196.0); ax = np.array([math.cos(an), math.sin(an), 0]); ay = np.array([-ax[1], ax[0], 0]); P = lambda u, v, z: np.array([sp[0], sp[1], 0]) + ax * u + ay * v + [0, 0, z]
     steel = G.metal("spoon", (0.72, 0.72, 0.73, 1), 0.18, 0.3, (0, 0, 0), dirt=False); ang = np.linspace(0, 2 * math.pi, 48, endpoint=False)
     ov = lambda s_, z: np.array([P(-23 * s_ * math.cos(a), 15 * s_ * math.sin(a) * (1 - 0.12 * math.cos(a)), z) for a in ang])
     loft("bowl", [ov(0.05, 1.0), ov(0.45, 1.3), ov(0.8, 3.2), ov(1.0, 7.0), ov(0.95, 7.3), ov(0.76, 4.2), ov(0.42, 2.4), ov(0.04, 2.1)], steel, cap0=True, cap1=True, smooth=60)
@@ -336,9 +336,9 @@ def table_test():
     loft("handle", [np.array([P(u, w * math.cos(a), z + t * 0.8 * math.sin(a)) for a in np.linspace(0, 2 * math.pi, 16, endpoint=False)]) for u, w, z, t in hs], steel, cap0=True, cap1=True, smooth=60)
     loft("spoon_salt", [ov(s_ * 0.86, 4.6 + 11.0 * (1 - s_ ** 1.5)) for s_ in (1.0, 0.75, 0.5, 0.25, 0.03)], salt_mat(), cap1=True, smooth=60)
     th_, rd = rng.uniform(0, 6.283, 1800), np.sqrt(rng.random(1800)); grains("on_spoon", np.array([P(-19 * r2 * math.cos(a), 12.5 * r2 * math.sin(a), 4.75 + 11.0 * (1 - r2 ** 1.5)) for a, r2 in zip(th_, rd)]), gm, seed=4)
-    spill = np.r_[np.c_[rng.normal(-45, 17, 260), rng.normal(-146, 13, 260)], np.c_[rng.normal(-12, 9, 90), rng.normal(-55, 45, 90)]]; spill = spill[(spill[:, 0] < -3) & (np.hypot(spill[:, 0] + 45, spill[:, 1] + 150) > 0)]; grains("spilled", np.c_[spill, np.full(len(spill), 0.2)], gm, seed=5)
+    spill = np.r_[np.c_[rng.normal(sp[0] + 13, 17, 260), rng.normal(sp[1] - 8, 13, 260)], np.c_[rng.normal(-12, 9, 90), rng.normal(-55, 45, 90)]]; spill = spill[(spill[:, 0] < -3) & (np.hypot(spill[:, 0] + 45, spill[:, 1] + 150) > 0)]; grains("spilled", np.c_[spill, np.full(len(spill), 0.2)], gm, seed=5)
     # kitchen scale: steel plate, dark window that shows nothing
-    sx0, sx1, sy0, sy1 = -325.0, -190.0, -275.0, -105.0; body = G.plain("scale_body", "#d9dadb", 0.32, 0.5, coat=0.3)
+    sx0, sy0 = o("scale", (-325.0, -275.0)); sx1, sy1 = sx0 + 135.0, sy0 + 170.0; body = G.plain("scale_body", "#d9dadb", 0.32, 0.5, coat=0.3)
     S = lambda g, z, r: np.c_[rounded(sx0 - g, sx1 + g, sy0 - g, sy1 + g, r), np.full(40, float(z))]
     loft("scale", [S(-3, 0.3, 14), S(0, 3, 17), S(0, 17, 17), S(-2, 20, 15)], body, cap0=True, cap1=True, smooth=40)
     loft("plate", [np.c_[rounded(sx0 + 8, sx1 - 8, sy0 + 46, sy1 - 8, 12), np.full(40, z)] for z in (20.0, 22.6, 23.0)], G.plain("scale_top", (0.55, 0.56, 0.57, 1), 0.3, 0.5, metal_=1.0, tex=0.0, bev=0.0006), cap0=True, cap1=True, smooth=40)
@@ -352,6 +352,13 @@ def table_test():
     E.area("fill", (0.75, -0.20, 0.25), (-0.1, 0.0, 0.0), 0.7, o("fill", 2.0), (0.82, 0.88, 1.0))
     E.area("room", (-0.3, 0.2, 1.3), (-0.3, 0.6, 0.0), 1.2, o("room", 9.0), (1.0, 0.93, 0.83))
     E.camera(o("cam", (0.43, -0.64, 0.43)), o("tgt", (-0.105, -0.060, -0.040)), o("lens", 55.0), o("f", 4.5), focus=o("focus", (-0.17, -0.04, 0.07)))
+
+
+@shot
+def table_test_tall():
+    """the same table upright, for a phone: looked at more along the thread, the cart above, the cup below"""
+    for k, v in (("cam", "0.50,-0.40,0.50"), ("tgt", "-0.085,-0.025,-0.035"), ("lens", "53"), ("scale", "-278,108"), ("spoon", "-24,-112")): OPT.setdefault(k, v)
+    table_test()
 
 
 # ------------------------------------------------------------------------------------------------ cut open

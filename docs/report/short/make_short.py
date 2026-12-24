@@ -43,7 +43,7 @@ def figure():
     for n in ("Regular", "Bold"): fm.fontManager.addfont(f"/usr/share/fonts/truetype/liberation/LiberationSans-{n}.ttf")
     plt.rcParams.update({"font.family": "Liberation Sans", "font.size": 10.5}); f = facts(); v = lambda t: [float(x) for x in t]
     rows = [("NEEDED", None, 0), ("wheels locked", [G * x for x in v(f["locked"])], 0), ("wheels free", [G * x for x in v(f["free"])], 0), ("wheels turned slowly", [G * x for x in v(f["turned"])], 0), ("HOLDS", None, 0), ("our dart, if its drills get in", v(f["sand"]), 0), ("our light scoop, if it digs in", v(f["scoop"]), 0),
-            ("plough thrown by others", [float(f["plough"][k]) for k in ("force_N", "low_N", "high_N")], 1), ("tent stake, by hand, 23 cm deep", [float(f["stake"]["force_N"])] * 3, 1)]
+            ("plough of others, dragged", [float(f["plough"][k]) for k in ("force_N", "low_N", "high_N")], 1), ("tent stake, by hand, 23 cm deep", [float(f["stake"]["force_N"])] * 3, 1)]
     fig, a = plt.subplots(figsize=(6.9, 3.0)); y = 0
     for n, q, m in rows:
         if q is None: a.text(-2, y, n, fontweight="bold", ha="right", va="center"); y -= .85; continue

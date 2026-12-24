@@ -2,7 +2,7 @@
 
 Made by `build.py`: it looks for the quoted words in the paper and stops when they are gone. Line = line of the text file, page = page of the sheet.
 
-1064 pages: 44 choices, 354 questions, 89 red pages, 577 answers. 319 fault buttons.
+1074 pages: 45 choices, 354 questions, 89 red pages, 586 answers. 329 fault buttons.
 
 All numbers in these papers are CALCULATED or taken from data sheets unless the paper says measured. Nothing here has been tried on a finished machine.
 
@@ -350,6 +350,16 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 | My numbers are gone (File or phone page: what is wrong?) | `f_num` |
 | The ticks of the today page are gone (File or phone page: what is wrong?) | `f_tick` |
 | The drill turns and turns, but gets no deeper (The drill by hand: what happens?) | `sd1` |
+| I begin on 27 December (You begin later? Which line fits?) | `la_27` |
+| I begin on 30 December (You begin later? Which line fits?) | `la_30` |
+| I begin on 2 January (You begin later? Which line fits?) | `la_2` |
+| I begin on 5 January (You begin later? Which line fits?) | `la_5` |
+| I begin on 8 January (You begin later? Which line fits?) | `la_8` |
+| Only two free mornings (You begin later? Which line fits?) | `la_two` |
+| No adult is free in the morning (You begin later? Which line fits?) | `la_adult` |
+| No cable plans came (You begin later? Which line fits?) | `la_plans` |
+| The printer is broken (You begin later? Which line fits?) | `la_print` |
+| I begin late, or have little time (Small tests: which one?) | `m_late` |
 
 ## Page by page
 
@@ -1916,14 +1926,14 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 | `e2_rp` | Answer: Stop at once. Write the kg | docs/build/dart_one_evening/SECOND_EVENING.pdf page 1 | back, slowly to 4 kg, not more. |
 |  |  | docs/build/dart_one_evening/SECOND_EVENING.pdf page 1 | thicker post for the rope |
 | `ee_s` | Red page: Battery out first. Then the USB cable | docs/build/ELECTRONICS_BENCH.pdf page 4 | Stop at once, battery out, when a part smells, smokes or is too hot to touch |
-|  |  | firmware/set_before/EVENING_D.pdf page 2 | Battery out first, then USB. |
+|  |  | firmware/set_before/EVENING_D.pdf page 3 | Battery out first, then USB. |
 | `ee_hot` | Question: Look at the big flat battery, do not touch it. Is it swollen, hissing, smoking, smelly or hot? | docs/build/ELECTRONICS_BENCH.pdf page 4 | The battery itself swells, hisses, smells or smokes: do not touch it, do not carry it. |
 | `ee_hotb` | Answer: Do not touch it, do not carry it. Everybody out, 000 | docs/build/ELECTRONICS_BENCH.pdf page 4 | do not touch it, do not carry it. Everybody out, |
 |  |  | docs/safety/BATTERY_CARD.md:44 | Do not touch it. Everybody out, close the door, call 000. |
 |  |  | docs/safety/BATTERY_CARD.md:43 | Keep it outside on concrete, away from the house. |
 | `ee_hotn` | Answer: Let it get cold. Find it before any power | docs/build/ELECTRONICS_BENCH.pdf page 4 | Stop at once, battery out, when a part smells, smokes or is too hot to touch |
 |  |  | docs/build/ELECTRONICS_BENCH.pdf page 4 | battery is warm. |
-|  |  | firmware/set_before/EVENING_D.pdf page 2 | Battery out at once when it smells, when the motor or the driver gets too hot to touch |
+|  |  | firmware/set_before/EVENING_D.pdf page 3 | Battery out at once when it smells, when the motor or the driver gets too hot to touch |
 | `ee_cab` | Answer: Try it with a phone | docs/build/ELECTRONICS_BUILD.md:829 | charge-only cable; XIAO not in boot mode |
 |  |  | docs/build/ELECTRONICS_BENCH.pdf page 3 | USB-C cable that carries |
 | `ee_p1` | Question: Did you test this cable with a phone? | docs/build/ELECTRONICS_BUILD.md:829 | charge-only cable; XIAO not in boot mode |
@@ -1933,18 +1943,18 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 | `ee_p2y` | Answer: Good. Load the program now | firmware/dart/README.md:26 | upload again, then tap R once |
 |  |  | docs/build/ELECTRONICS_BENCH.pdf page 5 | at the end Hard resetting via RTS pin |
 | `ee_p2n` | Answer: Another socket, another board, another computer | firmware/dart/README.md:60 | another cable or socket |
-| `ee_red` | Answer: A lamp only says: there is power | firmware/set_before/EVENING_D.pdf page 1 | 5V and 3V3 of the XIAO stay empty. |
+| `ee_red` | Answer: A lamp only says: there is power | firmware/set_before/EVENING_D.pdf page 2 | 5V and 3V3 of the XIAO stay empty. |
 | `ee_mis` | Answer: Right for a bare board | docs/build/ELECTRONICS_BENCH.pdf page 3 | Right for a bare board: it looks for its sensors |
 |  |  | docs/build/ELECTRONICS_BENCH.pdf page 3 | INA219 MISSING, BNO085 MISSING (the two sensors, right tonight) |
 | `ee_v0` | Question: Is the meter set to volts, with the red wire in the socket marked V? | docs/build/ELECTRONICS_BENCH.pdf page 4 | Meter on volts, red on E, black on F, nothing else there. |
 | `ee_v0n` | Answer: Set the meter first | docs/build/ELECTRONICS_BENCH.pdf page 4 | Meter on volts, red on E, black on F, nothing else there. |
 |  |  | docs/build/ELECTRONICS_BUILD.md:181 | volts chosen; one try on a loose battery |
-| `ee_v1` | Question: Clip the meter to A and B, battery in, read, battery out. Does it show 11 to 12.6? | docs/build/ELECTRONICS_BENCH.pdf page 4 | clip the meter to A and B, battery in, read, battery out. |
+| `ee_v1` | Question: Clip the meter to A and B, battery in, read, battery out. Does it show 11 to 12.6? | docs/build/ELECTRONICS_BENCH.pdf page 6 | clip the meter to A and B, battery in, read, battery out. |
 |  |  | docs/build/ELECTRONICS_BENCH.pdf page 4 | 11.1 to 12.6, no |
-| `ee_v1y` | Answer: Then it is a joint at the small board | docs/build/ELECTRONICS_BENCH.pdf page 4 | 11 to 12: a joint at the converter. |
+| `ee_v1y` | Answer: Then it is a joint at the small board | docs/build/ELECTRONICS_BENCH.pdf page 6 | 11 to 12: a joint at the converter. |
 |  |  | docs/build/ELECTRONICS_BENCH.pdf page 4 | go by the printed names |
-| `ee_v1n` | Answer: A clip slipped, or the fuse is gone | docs/build/ELECTRONICS_BENCH.pdf page 4 | Nothing: a clip slipped, or the fuse is gone |
-| `ee_min` | Answer: Red and black are swapped somewhere | docs/build/ELECTRONICS_BENCH.pdf page 4 | red and black are swapped somewhere. Follow each wire with the finger, A to E, B to F. |
+| `ee_v1n` | Answer: A clip slipped, or the fuse is gone | docs/build/ELECTRONICS_BENCH.pdf page 6 | Nothing: a clip slipped, or the fuse is gone |
+| `ee_min` | Answer: Red and black are swapped somewhere | docs/build/ELECTRONICS_BENCH.pdf page 6 | red and black are swapped somewhere. Follow each wire with the finger, A to E, B to F. |
 |  |  | docs/build/ELECTRONICS_BENCH.pdf page 4 | minus sign: do not use the lead |
 | `ee_be` | Question: All power out. Is it one short chirp and then silence? | docs/build/ELECTRONICS_BENCH.pdf page 4 | silent, or one short |
 |  |  | docs/build/ELECTRONICS_BENCH.pdf page 4 | a steady beep: solder touches |
@@ -1959,23 +1969,23 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 | `ee_8y` | Answer: Go on slowly to 8.0 | docs/build/ELECTRONICS_BENCH.pdf page 4 | Battery out. Write 8.0 V on tape and stick it on. |
 | `ee_8n` | Answer: Battery out. Do not use it above 10 volts | docs/build/ELECTRONICS_BENCH.pdf page 4 | when E and F stay above 10 V |
 | `ee_mot` | Question: Battery out, motor off the clips. Tips on its two tabs, meter on ohms: about 20 to 60? | docs/build/ELECTRONICS_BENCH.pdf page 4 | about 20 to 60 |
-|  |  | docs/build/ELECTRONICS_BENCH.pdf page 4 | clips on bare metal? Ohms again (step 3). |
+|  |  | docs/build/ELECTRONICS_BENCH.pdf page 6 | clips on bare metal? Ohms again (step 3). |
 | `ee_moty` | Answer: The motor is good. It is a clip | docs/build/ELECTRONICS_BENCH.pdf page 4 | Fingers away. Battery |
 |  |  | docs/build/ELECTRONICS_BENCH.pdf page 4 | in for one second, out. Good: the shaft turns slowly. |
 | `ee_motn` | Answer: Take another spare motor | docs/build/ELECTRONICS_BENCH.pdf page 4 | 0.0, or OL: another motor |
-|  |  | docs/build/ELECTRONICS_BENCH.pdf page 4 | Still nothing: another motor. |
+|  |  | docs/build/ELECTRONICS_BENCH.pdf page 6 | Still nothing: another motor. |
 | `ee_rev` | Answer: Swap two wires. That is all | docs/build/ELECTRONICS_BENCH.pdf page 4 | Clips swapped: the other way. |
-|  |  | firmware/set_before/EVENING_D.pdf page 2 | other way round: battery out, swap wires 6 and 7. |
-| `ee_fu` | Answer: First find the short, then a new fuse | docs/build/ELECTRONICS_BENCH.pdf page 4 | (find the short first) |
+|  |  | firmware/set_before/EVENING_D.pdf page 3 | other way round: battery out, swap wires 6 and 7. |
+| `ee_fu` | Answer: First find the short, then a new fuse | docs/build/ELECTRONICS_BENCH.pdf page 6 | (find the short first) |
 |  |  | firmware/base/BENCH_TEST.md:164 | never fit a bigger fuse |
-| `ee_nc` | Answer: Battery out. Three places to look | firmware/set_before/EVENING_D.pdf page 2 | battery empty, a clip off, wire 6 or 7 off, or the cut at AISEN is missing |
-|  |  | firmware/set_before/EVENING_D.pdf page 2 | 0.0: cut forgotten. OL: wire 8 is |
-| `ee_nt` | Answer: Bend the two spring wires and rub them bright | firmware/set_before/EVENING_D.pdf page 2 | spring wires do not touch, or are dirty: rub them bright |
-|  |  | firmware/set_before/EVENING_D.pdf page 2 | beeps twice a turn |
-| `ee_th` | Answer: Measure the long wire 8 | firmware/set_before/EVENING_D.pdf page 2 | wire 8 is too long or has a bad joint. Measure it again |
+| `ee_nc` | Answer: Battery out. Three places to look | firmware/set_before/EVENING_D.pdf page 3 | battery empty, a clip off, wire 6 or 7 off, or the cut at AISEN is missing |
+|  |  | firmware/set_before/EVENING_D.pdf page 3 | 0.0: cut forgotten. OL: wire 8 is |
+| `ee_nt` | Answer: Bend the two spring wires and rub them bright | firmware/set_before/EVENING_D.pdf page 3 | spring wires do not touch, or are dirty: rub them bright |
+|  |  | firmware/set_before/EVENING_D.pdf page 3 | beeps twice a turn |
+| `ee_th` | Answer: Measure the long wire 8 | firmware/set_before/EVENING_D.pdf page 3 | wire 8 is too long or has a bad joint. Measure it again |
 |  |  | firmware/set_before/EVENING_D.pdf page 1 | 3.76 m of thin |
-| `ee_on` | Answer: Battery out at once. Not again tonight | firmware/set_before/EVENING_D.pdf page 2 | or when the motor turns on after you let go |
-|  |  | firmware/set_before/README.md:45 | pull the battery |
+| `ee_on` | Answer: Battery out at once. Not again tonight | firmware/set_before/EVENING_D.pdf page 3 | or when the motor turns on after you let go |
+|  |  | firmware/set_before/README.md:46 | pull the battery |
 | `wi_s` | Red page: Hold the crank. Turn slowly back until the line is loose | docs/next_version/winch_rescue/WINCH_RESCUE.pdf page 2 | never let go of a tight crank on purpose. It spins back and hits. |
 |  |  | docs/next_version/winch_rescue/WINCH_RESCUE.pdf page 1 | says LOOSE. Only now somebody goes to the |
 |  |  | docs/next_version/winch_rescue/WINCH_RESCUE.pdf page 2 | It slips out of your hand? Do not grab it, pull |
@@ -2111,7 +2121,7 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 |  |  | docs/build/one_motor/ONE_MOTOR.pdf page 1 | Cut nothing. Write down the most grams |
 |  |  | docs/build/one_motor/ONE_MOTOR.pdf page 1 | 214 g is only for knowing. We expect that it just does not go up. |
 | `om_bagn` | Answer: Put it right, then three tries | docs/build/one_motor/ONE_MOTOR.pdf page 1 | string included: 82 g |
-|  |  | docs/build/one_motor/ONE_MOTOR.pdf page 1 | Never turn the shaft, the arm or later the leg by hand |
+|  |  | docs/build/one_motor/ONE_MOTOR.pdf page 1 | never turn its shaft by hand, not even to try it. |
 |  |  | docs/build/one_motor/ONE_MOTOR.pdf page 1 | Lift until the arm is above level, stop. |
 | `om_arm` | Answer: Flat on flat, no hammer | docs/build/one_motor/ONE_MOTOR.pdf page 1 | The arm slides on, flat on flat. |
 |  |  | docs/build/one_motor/ONE_MOTOR.pdf page 1 | Too tight: scrape the hole, no hammer. |
@@ -2261,8 +2271,26 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 |  |  | docs/next_version/test_days/GARDEN_DAY.md:72 | or when strangers or children walk in |
 | `f_zip` | Answer: Unpack the zip first, then open the file inside | base/print_sets/ready/HOW_TO_OPEN_AND_PRINT.pdf page 1 | Drag the file onto the window of Bambu Studio. If it asks what to do, choose Open as |
 | `f_white` | Answer: Wait ten seconds. Then load it once more | scripts/copy_note.html:1 | This copy may not work here. Use the link from the chat, or a laptop. |
-|  |  | docs/build/fix_it/README.md:60 | a page that is already open keeps working |
+|  |  | docs/build/fix_it/README.md:61 | a page that is already open keeps working |
 | `f_num` | Answer: Type nothing. Close the page, open the same link again | testkit/tests/STORED_INPUT.md:3 | `localStorage` sometimes answers "empty" for a whole visit, although the numbers are there. |
 |  |  | docs/next_version/anchor_tests/results/HOW_TO.md:12 | **Send all results** (or **Save all results as a file**) when you are done: one tap, one text file with everything. Send it to yourself. |
 | `f_tick` | Answer: The page asks you: What is done already? | docs/build/today_page/remember.js:53 | What is done already? |
 |  |  | docs/build/today_page/remember.js:33 | It begins with TODAY PAGE. |
+| `la_27` | Answer: The drill first | docs/build/started_late/STARTED_LATE.md:7 | Thursday's row of page 1 today, all of it. Then page 1 day by day. |
+|  |  | docs/build/started_late/STARTED_LATE.md:7 | Diamond. Conrad: write the letter today. It still fits in about 54 of 100 cases |
+| `la_30` | Answer: The one that is allowed first | docs/build/started_late/STARTED_LATE.md:8 | Drill, red screw, dart, film, text. Then sand or garden. |
+|  |  | docs/build/started_late/STARTED_LATE.md:8 | Diamond. Conrad hardly: 5 to 15 of 100 |
+| `la_2` | Answer: The red screw as soon as the cable plans are there | docs/build/started_late/STARTED_LATE.md:9 | Drill, dart, film, text. |
+|  |  | docs/build/started_late/STARTED_LATE.md:9 | Diamond with two tests |
+| `la_5` | Answer: The red screw only when film and text are safe | docs/build/started_late/STARTED_LATE.md:9 | Drill, dart, film, text. |
+|  |  | docs/build/started_late/STARTED_LATE.md:10 | Diamond with one test or two |
+| `la_8` | Answer: One test, told well | docs/build/started_late/STARTED_LATE.md:11 | Drill today or tomorrow. Film, text. Of the dart only the leg, with tape. |
+|  |  | docs/build/started_late/STARTED_LATE.md:11 | Diamond with one test. About 73 of 100 get it done |
+| `la_two` | Answer: No third thing | docs/build/started_late/STARTED_LATE.md:12 | First: page 4, all lines, film two tries. Second: write, open the account, hand in. |
+|  |  | docs/build/started_late/STARTED_LATE.md:12 | Diamond, small: one test, one clip |
+| `la_adult` | Answer: No adult, no garden and no sand | docs/build/started_late/STARTED_LATE.md:13 | Drill and red screw after 4 pm, with an adult. |
+|  |  | docs/build/started_late/STARTED_LATE.md:9 | Diamond with two tests |
+| `la_plans` | Answer: Nothing deeper than 5 cm | docs/build/started_late/STARTED_LATE.md:14 | Drill, at most 5 cm deep: enough for a yes. Sand, if its owner says yes and says: no pipe. |
+|  |  | docs/build/started_late/STARTED_LATE.md:10 | Diamond with one test or two |
+| `la_print` | Answer: Do what needs no print, do not wait | docs/build/started_late/STARTED_LATE.md:15 | Drill and dart are printed already. Sand with a toy cart needs no print. |
+|  |  | docs/build/started_late/STARTED_LATE.md:10 | Diamond with one test or two |

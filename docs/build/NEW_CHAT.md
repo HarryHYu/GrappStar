@@ -23,7 +23,7 @@ You know nothing of the earlier chats. This page is enough to begin. **Work on t
 ## Decided. Do not open it again
 
 - **Until both competitions are handed in** (only Diamond: until Diamond is): no motor on a battery, no battery in the dart, no spring, no black parts, no winch. A battery cell never goes into the plastic dart, also not later.
-- **No part of the launcher is printed before the police have answered in writing,** the winch and the key test too. Their yes is still no yes to a spring: then comes `docs/safety/RISK_ASSESSMENT.md`, with an adult.
+- **No part of the launcher is printed without a written yes from the police,** the winch and the key test too. An answer that is not a clear yes counts as a no. A yes is still no yes to a spring: then comes `docs/safety/RISK_ASSESSMENT.md`, with an adult.
 - Conrad only with the organiser's clear yes to the help of an AI. No answer means no.
 - Nothing deeper than 5 cm before the cable plans are there. 35 °C or more: no test outside. Every pull with an adult.
 - The garden answer comes after 12 rounds, at least 8 of them whole. A guess written before a test and a measured number are never changed.
@@ -32,7 +32,7 @@ You know nothing of the earlier chats. This page is enough to begin. **Work on t
 
 | Waiting for | What hangs on it |
 |---|---|
-| the police (an adult sends `docs/safety/LETTER_FIREARMS_REGISTRY.md`) | every launcher print, winch, springs |
+| the police (first a lawyer or a free legal line sees `docs/safety/LETTER_FIREARMS_REGISTRY.md`, then an adult sends it, no hurry) | every launcher print, winch, springs |
 | the Conrad organiser (the student writes, a parent in copy) | Conrad at all |
 | cable plans (an adult asks at byda.com.au) | garden pulls, rod, small red screw |
 | the drill test (the student) | the plan, the four drill ends |

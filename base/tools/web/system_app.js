@@ -14,9 +14,9 @@ CADV.boot(function () {
   CADV.installAUD(V);
   V.setGround(false);
   const V3 = THREE.Vector3;
-  $('#ttl').textContent = D.title;
+  $('#ttl').textContent = D.title + ': calculated, never tried';
   const nBase = V.list.filter(r => r.p.side === 'base').length, nDart = V.list.length - nBase;
-  $('#sub').textContent = 'Every part is drawn from the real part files. How it flies and lands is calculated: a good guess, not a proof.';
+  $('#sub').textContent = 'Every part is drawn from the real part files. How it flies and lands is calculated, by an older sum with stronger springs: a guess, not a proof. This is the good case, where everything works.';
   document.title = 'GrappStar System Sim';
 
   // ------------------------------------------------------------------ the dart's free joint
@@ -132,11 +132,11 @@ CADV.boot(function () {
       { az: -118, el: 26, m: 1.15, on: 'base' }, s => (s < 5 ? 1 : 10)],
     fire: ['Fire', 'A last bit forward and the big gear runs out of teeth. Nothing holds the sled any more, and the springs throw it and the dart forward.',
       { az: -78, el: 9, m: 1.3, on: 'base' }, () => (t > (EV.release || 1e9) - 0.03 ? 0.08 : 1)],
-    flight: ['Flight', `It flies about ${MK.impact_m ? MK.impact_m.toFixed(0) : 'a few'} metres. The winch drum turns freely and lets the rope run out.`, { az: -78, el: 7, m: 4.5, on: 'dart', follow: true }, 0.25],
+    flight: ['Flight', `It flies about ${MK.impact_m ? MK.impact_m.toFixed(0) : 'a few'} metres here, by an older sum with stronger springs. Today's sum says 4.8. The winch drum turns freely and lets the rope run out.`, { az: -78, el: 7, m: 4.5, on: 'dart', follow: true }, 0.25],
     landing: ['Landing', 'It hits the ground with its soft nose first, bounces and rolls.', { az: -62, el: 14, m: 3.2, on: 'dart', follow: true }, 0.35],
     righting: ['Getting the right way up', flips, { az: -50, el: 20, m: 2.8, on: 'dart', follow: true }, 1],
-    anchor: ['Digging in', 'Both drill arms swing down while the drills turn, and the drills screw themselves into the soil. The soil is see-through here.', { az: -28, el: 8, m: 2.1, on: 'dart', follow: true }, 3],
-    tow: ['Pulling', 'The winch winds the rope in. The drills hold, so the base pulls itself toward the dart. This is how a stuck rover gets out.', { az: -72, el: 13, m: 0.92, on: 'both' }, 4],
+    anchor: ['Digging in', 'Both drill arms swing down while the drills turn, and the drills screw themselves into the soil. The soil is see-through here. This is the good case: by our newest sums they get all the way in at only 0 or 1 of 100 places in settled garden soil.', { az: -28, el: 8, m: 2.1, on: 'dart', follow: true }, 3],
+    tow: ['Pulling', 'The winch winds the rope in. If the drills hold, the base pulls itself toward the dart. This is how a stuck rover should get out. Nobody has tried it, and the real winch should be two to three times slower.', { az: -72, el: 13, m: 0.92, on: 'both' }, 4],
     release: ['Letting go', 'The drills turn the other way and screw themselves out, then the arms fold back.', { az: -35, el: 10, m: 2.3, on: 'dart', follow: true }, 4],
     reel_in: ['Coming home', 'The winch drags the dart back along the ground, tail first.', { az: -72, el: 13, m: 0.95, on: 'both' }, 2.5],
     approach: ['Back onto the sled', 'The rope lifts the tail over the round front of the sled and pulls the dart into its seat. This bit is only drawn, not calculated: in real life you may have to help by hand.', { az: -75, el: 8, m: 1.3, on: 'sled' }, 3],

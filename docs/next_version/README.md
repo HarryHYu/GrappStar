@@ -16,6 +16,8 @@ States: *idea* = text and sums. *Drawn* = the shape exists. *Printable* = a prin
 | How hard is the ground? | [NAIL_TEST](soil_hardness/NAIL_TEST.md), sums in [HARDNESS](soil_hardness/HARDNESS.md) | needs no print | **test** (envelope 2) |
 | Can the program help the drills without a new part? | [THREE_TRICKS](drill_bite/tricks/THREE_TRICKS.md), sums in [DETAILS](drill_bite/tricks/DETAILS.md) | idea | nothing yet. Drill test first |
 | What happens in the hole, second by second? | [LIFE_OF_THE_HOLE](drill_bite/timeline/LIFE_OF_THE_HOLE.md). It corrects THREE_TRICKS: a steady rope helps more than turning longer | idea | nothing |
+| Which garden piece breaks first, and how do I see it? | [HANDS](anchor_tests/hands/HANDS.md) | calculated | nothing. The stops on the pieces count |
+| How much does turning help in real earth? | [TURNING](drill_bite/turning/TURNING.md) | sums and other people's measurements | nothing |
 | How does the whole garden day run, minute by minute? | [GARDEN_DAY](test_days/GARDEN_DAY.md). Its form is the one of the scientists' paper. The student writes on the form in envelope 2 | ready | the helper may read it before the garden day |
 | Which drill end bites better? | [DRILL_ENDS_TEST](drill_bite/plate/DRILL_ENDS_TEST.md) | printable, 1.9 h | only after HALF or NO (envelope 2) |
 | What does the drill test decide? | [THREE_DOORS](../report/after_the_drill_test/THREE_DOORS.pdf) and one of three plans | ready | **read after the drill test** (envelope 2) |
@@ -48,7 +50,7 @@ States: *idea* = text and sums. *Drawn* = the shape exists. *Printable* = a prin
 | A small machine that sets a screw before the crossing? | [MACHINE](set_before/machine/MACHINE.md), its first small test: [FIRST_HOUR](set_before/machine/FIRST_HOUR.md). Two attacks on it: [forces](set_before/attack_forces/ATTACK.md), [hands](set_before/attack_hands/ATTACK_HANDS.md) | drawn | nothing yet |
 | How does a robot set its own screw? | [CONCEPT](CONCEPT.md) | drawn | nothing |
 | A launcher under 1 kg? | [ROUND2](light_launcher/round2/ROUND2.md). Its first small test: [FIRST_HOUR](light_launcher/round2/FIRST_HOUR.md). The study before it: [LIGHT_LAUNCHER](light_launcher/LIGHT_LAUNCHER.md) | drawn, first small piece printable | nothing. No spring before the police have answered |
-| The hand winch alone pulls a stuck cart? | [WINCH_RESCUE](winch_rescue/README.md) | printable, 1.9 h, needs launcher plate 1 | nothing yet |
+| The hand winch alone pulls a stuck cart? | [WINCH_RESCUE](winch_rescue/README.md), what fails first: [HANDS](winch_rescue/HANDS.md) | printable, 1.9 h, needs launcher plate 1 | nothing yet |
 | How far must a scoop be thrown? | [HOW_FAR](light_launcher/round2/HOW_FAR.md) | idea | nothing |
 | Stop today's launcher and take a shorter way? | [HALF_WAY](light_launcher/HALF_WAY.md) | idea | nothing before 15 January |
 | Print today's launcher faster? | [FASTER](faster_print/FASTER.md): choose "Bambu PLA Basic" if the roll says so. The plates and their order stay as in [START_HERE](../build/START_HERE.md) | printable | nothing (it is in the sheets) |

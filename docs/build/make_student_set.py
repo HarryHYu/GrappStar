@@ -22,14 +22,17 @@ SETS = [
          goal="At the end you know if one drill bites, the pieces for the garden test are printed, and the motor has its photos.", not_yet="No battery, no springs, no launcher.",
          files=[("For_a_parent", SAFE + "FOR_A_PARENT.pdf"), ("TODAY", "docs/build/TODAY.pdf"), ("Small_tests_card_read_before_you_pull", SAFE + "SMALL_TESTS_CARD.pdf"), ("Does_one_drill_bite", "docs/next_version/drill_bite/BITE_TEST.pdf", ["The same test with the printed guide", "With the guide: what changes"], "This page is enough. Pages 2 and 3, a printed guide, are left out here."), ("Photos_of_the_wiper_motor", "base/stages/0_measuring_card/0_measuring_card.pdf"),
                 ("For_an_adult_letter_to_the_police", SAFE + "LETTER_FIREARMS_REGISTRY.md"),
-                ("What_to_print_next", "docs/next_version/faster_print/PRINT_THESE_NEXT.pdf", [], "NOW: 1 (take the newer file named on sheet 2) and 2. Printer free: 3. Others only when plan or chat says yes.")],
+                ("Tonight_print_this", "docs/next_version/faster_print/PRINT_THESE_NEXT.pdf", ["Print these next", "These wait"])],
          more="Today: sheets 2 to 5. For an adult: sheets 1 and 6. The drill test is done? Open envelope 2, your plan is in there. It names the day for everything else, also for the garden test."),
     dict(folder="2_AFTER_THE_DRILL_TEST", title="Envelope 2: after the drill test", when=["the drill test (envelope 1, sheet 4) is done"], pic="docs/next_version/drill_bite/plate/ends.png",
          goal="Sheet 1 shows three doors. Take the one that fits your result, then read only that plan: sheet 2, 3 or 4. It says what you do on which day.", not_yet="Print no strong black dart parts. Launcher plates only as your plan says.",
          files=[("Three_doors", AFTER + "THREE_DOORS.pdf"), ("Plan_YES_it_bites", AFTER + "PLAN_YES.pdf"), ("Plan_HALF_only_sometimes", AFTER + "PLAN_HALF.pdf"), ("Plan_NO_it_does_not", AFTER + "PLAN_NO.pdf"), ("How_hard_is_the_ground", "docs/next_version/soil_hardness/NAIL_TEST.pdf"), ("Garden_test", "docs/next_version/anchor_tests/GARDEN_PULL_TEST.pdf", ["9. One more hour"]), ("Garden_test_form", "docs/next_version/anchor_tests/PULL_FORM.pdf"),
                 ("Four_new_drill_ends", "docs/next_version/drill_bite/plate/DRILL_ENDS_TEST.pdf"),
-                ("Salt_test_before_the_big_scoop", "docs/next_version/table_test/TABLE_TEST_SHEET.pdf", [], "File: docs/next_version/table_test/table_test_plate_PLA.3mf. Open as project, change nothing."), ("One_scoop_for_dry_sand", "docs/next_version/one_scoop/TEST_SHEET.pdf", [], "For the sand day: only file the edges and tape on the coins (test 2). Leave out the ten drops."), ("If_you_can_get_to_dry_sand", "docs/next_version/which_ground/SAND_DAY.pdf", ["Second day: one morning on sand"], "Two sheets: page 1 and page 3. Page 2 is a longer test, it is left out here.")],
-         more="HALF or NO, print: 09_four_drill_ends (sheet 8). Only with dry sand in reach, a beach for example: first the salt test in a tin (sheet 9), 1.4 hours of printing. The small scoop digs in? Then print middle_scoop_PLA, 119 g, 4.4 hours (sheets 10 and 11). It only slides? Do not print the big one."),
+                ("Salt_test_before_the_big_scoop", "docs/next_version/table_test/TABLE_TEST_SHEET.pdf", [], "File: 03_wheels_and_scoops.3mf in the zip (3.4 h, with a small cart) holds the same pieces."), ("One_scoop_for_dry_sand", "docs/next_version/one_scoop/TEST_SHEET.pdf", [], "For the sand day: only file the edges and tape on the coins (test 2). Leave out the ten drops."), ("If_you_can_get_to_dry_sand", "docs/next_version/which_ground/SAND_DAY.pdf", ["Second day: one morning on sand"], "Two sheets: page 1 and page 3. Page 2 is a longer test, it is left out here."),
+                ("Evening_chart_for_the_garden_test", "docs/next_version/anchor_tests/EVENING_CHART.pdf"),
+                ("What_to_print_next", "docs/next_version/faster_print/PRINT_THESE_NEXT.pdf", ["Tonight: print one file"], "Your plan decides what is next. The word Now only means: nothing stands in its way."),
+                ("Drill_guide_with_a_bottle", "docs/next_version/drill_bite/BITE_TEST.pdf", ["Does one drill pull itself into the ground"], "An extra for the second drill test. It works without it, too.")],
+         more="HALF or NO, print: 11_four_drill_ends (sheet 8). Dry sand in reach? First the salt test in a tin (sheet 9). The small scoop digs in: print middle_scoop_PLA, 119 g, 4.4 hours (sheets 10 and 11). It only slides: do not."),
     dict(folder="3_NEXT_dart_and_winch", title="Envelope 3: the dart and the winch, by hand", any=True, when=["envelope 1 is done and your plan says so (about 2 January)", "the printer has nothing to do: then only sheet 4, a print of 50 minutes", "a rainy evening: then only sheet 8, the camera"], pic="base/stages/3_winch_by_hand/img/bench.jpg",
          goal="At the end the plastic dart swings by hand and the launcher works with a hand crank.", not_yet="No battery, no springs, no motor. The drill test said NO? Then leave sheets 4 to 7 alone.",
          files=[("Dart_clean_and_try", K37 + "KEDGE_v37_after_the_print.pdf"), ("Dart_build_the_first_time", K37 + "KEDGE_v37_build_in_pictures.pdf", ["1 Battery contacts", "5 Sockets and capacitor"]),
@@ -128,7 +131,7 @@ def cover(b, s, rows, dst):
     from pypdf import PdfReader
     q = b.new_page()
     q.goto("file://" + tmp)
-    for mm in (72, 60, 50, 40):                              # a long list: the picture gets smaller until all is on one page
+    for mm in (72, 60, 50, 40, 30):                              # a long list: the picture gets smaller until all is on one page
         q.add_style_tag(content=f"img{{max-height:{mm}mm!important}}")
         q.pdf(path=dst, prefer_css_page_size=True, print_background=True)
         if len(PdfReader(dst).pages) == 1:

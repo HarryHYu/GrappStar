@@ -50,7 +50,7 @@ Luggage scale, two phones (one films, one ticks), power bank. **Cord: your 1 mm 
 
 **Plate.** Push the spade 8 cm straight down and rock it once. Thread the cord through both holes. Put the plate in, flat against the side you will pull to. Lay the cord in the slit. Tread the gap shut, the same way each time.
 
-<img src="img/how_plate.png" width="270" alt="The plate stands upright in a spade cut, the cord leaves through a narrow slit">
+<img src="img/how_plate.png" width="245" alt="The plate stands upright in a spade cut, the cord leaves through a narrow slit">
 
 **Ploughs.** They need a free lane of 1.5 m. Lay sticks beside it at 5, 60 and 120 cm. The first 60 cm are only for digging in.
 
@@ -65,7 +65,7 @@ Luggage scale, two phones (one films, one ticks), power bank. **Cord: your 1 mm 
 - **One round = every piece of that list once**, all in the same corner of the garden, in an order drawn by lot, so drying soil or tired arms help no piece. Rounds 1 to 12 with a die: 1 = thick, long, middle; 2 = thick, middle, long; 3 = long, thick, middle; 4 = long, middle, thick; 5 = middle, thick, long; 6 = middle, long, thick. Later rounds: names on slips, from a cup. Always **fresh ground**, 40 cm from any hole and footprint.
 - **Rounds 1 to 12: thick stick, long screw, middle stick.** 36 pulls on two mornings: rounds 1 to 6 on day one, 7 to 12 on day two, about 1.5 hours of pulling each (a guess: 4 to 5 minutes a pull). **Never split a round.** Summer: done by 10. Step by step: GARDEN_DAY.pdf. Question: does the thread count, or only the core?
 - **In rounds 11 and 12 one pull more, "stick in screw hole":** turn the long screw into fresh ground and out again, press the thick stick into that hole, pull.
-- Rounds 13 to 15, if you want them: thick stick and long screw **straight up**, cord through the hole in the head. The screw must win here. **Separate table**, never the one for level pulls.
+- Rounds 13 to 15, if you want them: thick stick and long screw **straight up**, cord through the hole in the head. The screw must win here. A **second form, "straight up" at the top**.
 - **A third day, rounds 16 to 25: long screw, wide screw, thin stick, dart's drill.** 40 pulls. Question: does the long screw hold more than the wide one? Same front, but 8 cm deep against 5.5. **Stop thin stick and drill both at 5 kg**, else the drill can only lose. Only two hours? Rounds 16 to 20, 20 pulls. Decide that before you start.
 - **Have a steel tent peg or a big nail at home (4 to 8 mm thick)?** Hammer it in 8 cm deep, upright, once in each of rounds 16 to 20. Cord right at the ground, **stop at 6 kg**, more can bend it. No peg? Leave it out.
 - **Later, rounds 26 to 30 or more:** plate and ploughs, best in sand.

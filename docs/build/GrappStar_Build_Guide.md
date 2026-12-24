@@ -4,7 +4,7 @@ One guide from parts to first mission: print, wire, flash, calibrate, test. Ever
 wiring step starts with the battery unplugged.
 
 
-Built 2026-12-24 11:20 Sydney time from commit `9b7ae477`.
+Built 2026-12-24 11:29 Sydney time from commit `dc7a5417`.
 
 
 How to use it: read section 1 and 2 first, then work through the "Order of work" list in section 1. Where a section
@@ -17,11 +17,11 @@ guide after any change, from the repo folder: `kedge/.venv/bin/python docs/build
 
 ## Start here
 
-**Today: read only [`TODAY.pdf`](TODAY.pdf) and do what it says. All sheets you need lie in one folder, [`docs/student`](../student). This page is for looking things up.**
+**Today: open the folder [`docs/student`](../student), in it envelope 1, and read sheet 2, [`TODAY`](TODAY.pdf). All sheets you need lie in that folder. This page is for looking things up.**
 
 **Which plate may be printed?**
 
-**The easy way: one folder with the next twelve prints in order, plain names, every setting inside:** [`Print_these_next.zip`](../next_version/faster_print/Print_these_next.zip). The page in front shows each one with time and weight. What must wait lies in the folder "wait", with the reason in its name.
+**The easy way: one folder with the next prints in order, plain names, every setting inside:** [`Print_these_next.zip`](../next_version/faster_print/Print_these_next.zip). The page in front shows each one with time and weight. What must wait lies in the folder "wait", with the reason in its name.
 
 | Plate | Now? |
 |---|---|
@@ -41,7 +41,7 @@ State of 24 December 2026. The big plate of the dart is printed. No machine part
 
 ### 1. Print these
 
-Look at the table above first: it says when. All files in the folder `ready` open the same way: drag the file into Bambu Studio, choose "Open as project", change nothing, slice, print. Every setting is inside. (Row 3 is the exception: choose printer X2D, 0.4 nozzle, white PLA, 0.2 mm yourself.) One page shows how: [`HOW_TO_OPEN_AND_PRINT.pdf`](../../base/print_sets/ready/HOW_TO_OPEN_AND_PRINT.pdf).
+Look at the table above first: it says when. All files in the folder `ready` open the same way: drag the file into Bambu Studio, choose "Open as project", change nothing, slice, print. Every setting is inside. (Row 3 lies in the folder `base/stages/0_measuring_card` and has no settings inside. Take `02_white_card.3mf` from the zip instead, it is the same card with every setting.) One page shows how: [`HOW_TO_OPEN_AND_PRINT.pdf`](../../base/print_sets/ready/HOW_TO_OPEN_AND_PRINT.pdf).
 
 | | File | Material | Weight | Time | What it is for |
 |---|---|---|---|---|---|
@@ -141,6 +141,7 @@ All the base's guesses: [`base/spec/ASSUMPTIONS.md`](../../base/spec/ASSUMPTIONS
 | Launcher: the same in 24 small files, one folder for each stage; a picture of every file: [`WHAT_IS_IN_EACH_FILE.pdf`](../../base/stages/WHAT_IS_IN_EACH_FILE.pdf) | [`base/stages`](../../base/stages) |
 | Wiring, with every wire's length and a picture of the pads | [`docs/build/ELECTRONICS_BUILD.pdf`](ELECTRONICS_BUILD.pdf); every dart wire at its true length, to cut on: [`KEDGE_round10_wire_cutting_sheet.pdf`](../../kedge/pack_v38/KEDGE_round10_wire_cutting_sheet.pdf) |
 | **Building it step by step in 3D**, dart and launcher, 69 steps, made for the phone next to you on the table | [open it](https://claude.ai/artifact/MuPtm1Wj6R8qgop6avRWrA) |
+| **Three small electronics evenings** without dart and launcher: camera, small board, first solder joints | [`ELECTRONICS_BENCH.pdf`](ELECTRONICS_BENCH.pdf), also in envelopes 3 and 4 |
 | Practise first: solder joints, meter, wires, on the screen | [open it](https://claude.ai/artifact/9Y5CgCco9NP8KcFaSdmUcc) |
 | Wire the dart, one wire a page, with a test for each | [open it](https://claude.ai/artifact/FuGN2Fn2k51Vdsd3LozFMX) |
 | Wire the launcher, the same way | [open it](https://claude.ai/artifact/RuB2cGGjK6ikA7UkaSpUuk) |

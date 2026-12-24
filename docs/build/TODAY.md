@@ -18,9 +18,9 @@ The table is on sheet 4, `BITE_TEST`. Start with ordinary ground, 150 g.
 
 ![The nine pieces for the garden test](today/garden_pieces.png)
 
-File: `docs/next_version/anchor_tests/GARDEN_PULL_TEST_plate_PLA.3mf`, new since today, nine pieces. **Open as project**, change nothing, slice, print.
+File: `01_garden_pieces.3mf` in `docs/next_version/faster_print/Print_these_next.zip`, nine pieces (sheet 7). **Open as project**, change nothing, slice, print.
 
-PLA, about **5 h 30 and 211 g**. More than a quarter off? Stop, send a photo.
+PLA, about **5 h 40 and 205 g**. More than a quarter off? Stop, send a photo.
 
 ### 3. While it prints: one photo, five things, one ruler
 
@@ -34,7 +34,7 @@ PLA, about **5 h 30 and 211 g**. More than a quarter off? Stop, send a photo.
 
 ![The motor lies in the card](today/motor_in_card.jpg)
 
-File: `02_white_card.3mf` in `Print_these_next.zip` (sheet 7). White PLA, 1 hour. More: sheet 5.
+File: `02_white_card.3mf` in the same zip. White PLA, 1 hour. More: sheet 5.
 
 1. Unplug the wiper motor. Steel cover off, keep its screws. Wipe the grease off the top edge and off the white wheel.
 2. Lay the motor in the card, open side up. The four big corner holes stay free.

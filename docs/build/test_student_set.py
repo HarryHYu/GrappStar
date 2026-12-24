@@ -284,11 +284,11 @@ def test_sheet_numbers_on_today_and_the_covers():
     c = {s["folder"][0]: " ".join([s["goal"], s["not_yet"], s.get("more", ""), *s["when"]]) for s in MS.SETS}
     assert f"envelope 1, sheet {n('1', 'Does_one_drill_bite')}" in c["2"] and n("2", "Plan_YES_it_bites") == 2 and "sheet 2, 3 or 4" in c["2"]
     assert f"(sheet {n('2', 'Four_new_drill_ends')})" in c["2"] and f"sheets {n('2', 'One_scoop_for_dry_sand')} and {n('2', 'If_you_can_get_to_dry_sand')}" in c["2"]
-    assert f"salt test in a tin (sheet {n('2', 'Salt_test_before_the_big_scoop')})" in c["2"] and f"(sheet {n('1', 'What_to_print_next')})" in t
+    assert f"salt test in a tin (sheet {n('2', 'Salt_test_before_the_big_scoop')})" in c["2"] and f"(sheet {n('1', 'Tonight_print_this')})" in t
     assert f"Today: sheets 2 to {n('1', 'Photos_of_the_wiper_motor')}." in c["1"] and f"sheets {n('1', 'For_a_parent')} and {n('1', 'For_an_adult_letter_to_the_police')}." in c["1"]
     for p in ("YES", "HALF", "NO"):          # the plans say in which envelope a sheet lies
         q = text(f"docs/report/after_the_drill_test/PLAN_{p}.pdf")
-        assert f"sheets {n('2', 'Garden_test')} and {n('2', 'Garden_test_form')} here" in q and f"(NAIL_TEST): sheet {n('2', 'How_hard_is_the_ground')} here" in q and f"envelope 1, sheet {n('1', 'Small_tests_card_read_before_you_pull')}." in q and f"Print files: envelope 1, sheet {n('1', 'What_to_print_next')}" in q, p
+        assert f"sheets {n('2', 'Garden_test')}, {n('2', 'Garden_test_form')} and {n('2', 'Evening_chart_for_the_garden_test')} here" in q and f"(NAIL_TEST): sheet {n('2', 'How_hard_is_the_ground')} here" in q and f"envelope 1, sheet {n('1', 'Small_tests_card_read_before_you_pull')}." in q and f"Print files: sheet {n('2', 'What_to_print_next')} here" in q, p
         assert p == "NO" or (f"envelope 6, sheets {n('6', 'One_drill_in_the_soil')} and {n('6', 'Pull_the_dart_out')}." in q and f"envelope 6, sheet {n('6', 'Before_the_first_battery')}." in q and f"battery card (envelope 6, sheet {n('6', 'Battery_card')})" in q), p
     assert f"only sheet {n('3', 'Start_the_launcher')}" in c["3"] and f"sheets {n('3', 'Start_the_launcher')} to {n('3', 'BOOK_1_launcher_by_hand')}" in c["3"]
     assert f"rainy evening: then only sheet {n('3', 'Rainy_evening_camera_and_small_board')}" in c["3"] and MS.SETS[3]["files"][n("4", "Battery_card") - 1][0] == "Battery_card" and f"battery card (sheet {n('4', 'Battery_card')})" in [f for f in MS.SETS[3]["files"] if f[0] == "First_solder_joints"][0][3]

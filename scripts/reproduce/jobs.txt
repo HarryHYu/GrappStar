@@ -35,30 +35,30 @@ sums  |  300 | - | docs/next_version/drill_bite/hold_there | {sums} hold.py | ho
 sums  |  240 | - | docs/next_version/drill_bite/pull_there | {sums} pull.py | pull.txt
 sums  |  240 | - | docs/next_version/drill_bite | {sums} rank.py | rank.txt
 more  |  310 | - | docs/next_version/drill_bite | {sums} search.py | search.txt
-sums  |  390 | - | docs/next_version/drill_bite | {sums} second.py | second.txt
-sums  |  240 | - | docs/next_version/drill_bite/timeline | {sums} giveup.py | giveup.txt
-sums  |  280 | - | docs/next_version/drill_bite/timeline | {sums} giveup2.py | giveup2.txt
+more  |  390 | - | docs/next_version/drill_bite | {sums} second.py | second.txt
+more  |  240 | - | docs/next_version/drill_bite/timeline | {sums} giveup.py | giveup.txt
+more  |  280 | - | docs/next_version/drill_bite/timeline | {sums} giveup2.py | giveup2.txt
 sums  |  240 | - | docs/next_version/drill_bite/timeline | {sums} hand_turns.py | hand_turns.txt
 sums  |  240 | - | docs/next_version/drill_bite/timeline | {sums} heat.py | heat.txt
-sums  |  240 | - | docs/next_version/drill_bite/timeline | {sums} life.py | life.txt
-sums  |  250 | - | docs/next_version/drill_bite/timeline | {sums} plan.py | plan.txt
+more  |  240 | - | docs/next_version/drill_bite/timeline | {sums} life.py | life.txt
+more  |  250 | - | docs/next_version/drill_bite/timeline | {sums} plan.py | plan.txt
 sums  |  280 | - | docs/next_version/drill_bite | {sums} tips.py | tips.txt
 sums  |  240 | - | docs/next_version/drill_bite/tricks | {sums} one_drill.py | one_drill.txt
 sums  |  240 | - | docs/next_version/drill_bite/tricks | {sums} sit.py | sit.txt
 sums  |  240 | - | docs/next_version/drill_bite/tricks | {sums} tricks.py | tricks.txt
-sums  |  270 | - | docs/next_version/drill_bite/turning | {sums} checks.py | checks.txt
-sums  |  270 | - | docs/next_version/drill_bite/turning | {sums} ends.py | ends.txt
+more  |  270 | - | docs/next_version/drill_bite/turning | {sums} checks.py | checks.txt
+more  |  270 | - | docs/next_version/drill_bite/turning | {sums} ends.py | ends.txt
 more  |  1125 | - | docs/next_version/drill_bite/turning | {sums} expect.py | expect.txt
-sums  |  320 | - | docs/next_version/drill_bite/turning | {sums} press_only.py | press_only.txt
+more  |  320 | - | docs/next_version/drill_bite/turning | {sums} press_only.py | press_only.txt
 sums  |  460 | - | docs/next_version/drill_bite/turning | {sums} turned.py | turned.txt
-sums  |  240 | - | docs/next_version/light_launcher/round2 | {cad} check.py | -
+more  |  240 | - | docs/next_version/light_launcher/round2 | {cad} check.py | -
 sums  |  660 | - | docs/next_version/light_launcher/round2 | {sums} how_far.py | how_far.txt
 more  |  240 | - | docs/next_version/light_launcher/round2 | {cad} line_path.py | -
 more  |  795 | - | . | {sums} docs/next_version/light_launcher/round2/steep.py | docs/next_version/light_launcher/round2/steep.txt
 sums  |  240 | - | docs/next_version/light_launcher/round2 | {sums} sums.py | -
 sums  |  240 | - | docs/next_version/light_launcher/round2 | {sums} throw.py | -
 more  |  540 | - | . | {sums} docs/next_version/light_launcher/round2/way.py | -
-sums  |  240 | - | docs/next_version/light_launcher/src | {cad} check.py | -
+more  |  240 | - | docs/next_version/light_launcher/src | {cad} check.py | -
 sums  |  240 | - | docs/next_version/light_launcher/src | {sums} halfway.py | -
 sums  |  240 | - | docs/next_version/light_launcher/src | {sums} planb.py | -
 sums  |  240 | - | docs/next_version/light_launcher/src | {sums} sums.py | -
@@ -67,7 +67,7 @@ more  |  990 | - | . | {sums} docs/next_version/one_scoop/land.py | -
 sums  |  250 | - | docs/next_version/one_scoop | {sums} nose.py | -
 more  |  360 | - | . | {sums} docs/next_version/one_scoop/nose_cost.py | -
 more  |  240 | - | . | {sums} docs/next_version/one_scoop/old_c.py | -
-sums  |  240 | - | docs/next_version/one_scoop | {sums} predict.py | -
+more  |  240 | - | docs/next_version/one_scoop | {sums} predict.py | -
 more  |  885 | - | . | {sums} docs/next_version/one_scoop/shape.py | -
 more  |  360 | - | . | {sums} docs/next_version/one_scoop/smallest.py | -
 sums  |  240 | - | docs/next_version/one_scoop | {sums} strength.py | -
@@ -86,7 +86,7 @@ more  |  280 | - | docs/next_version/set_before/hold_checked | {sums} new_number
 more  |  280 | - | docs/next_version/set_before | {sums} kit.py | -
 more  |  440 | - | docs/next_version/set_before/machine | {sums} check.py | -
 more  |  380 | - | docs/next_version/set_before/machine | {sums} deeper.py | deeper.txt
-sums  |  280 | - | docs/next_version/set_before/machine | {sums} holds.py | holds.txt
+more  |  280 | - | docs/next_version/set_before/machine | {sums} holds.py | holds.txt
 more  |  240 | - | docs/next_version/set_before/machine | {sums} sums.py | sums.txt
 more  |  240 | - | docs/next_version/set_before | {sums} points.py | points.txt
 more  |  240 | - | docs/next_version/set_before | {sums} sums.py | sums.txt
@@ -94,25 +94,25 @@ more  |  555 | - | docs/next_version/soil_hardness | {sums} books.py | books.txt
 sums  |  240 | - | docs/next_version/soil_hardness | {sums} model.py | -
 sums  |  240 | - | docs/next_version/soil_hardness | {sums} t1a.py | t1a.txt
 sums  |  240 | - | . | {sums} docs/next_version/system_sum/compare.py | docs/next_version/system_sum/compare.txt
-sums  |  675 | - | . | {sums} docs/next_version/system_sum/dig.py | docs/next_version/system_sum/dig.txt
+more  |  675 | - | . | {sums} docs/next_version/system_sum/dig.py | docs/next_version/system_sum/dig.txt
 more  |  270 | - | . | {sums} docs/next_version/system_sum/how_far_check.py | docs/next_version/system_sum/how_far_check.txt
 more  |  270 | - | . | {sums} docs/next_version/system_sum/how_far_own.py | docs/next_version/system_sum/how_far_own.txt
 sums  |  240 | - | docs/next_version/system_sum | {sums} limits.py | limits.txt
 sums  |  240 | - | docs/next_version/system_sum | {sums} one_motor.py | one_motor.txt
-sums  |  340 | - | . | {sums} docs/next_version/system_sum/reached.py | docs/next_version/system_sum/reached.txt
-sums  |  270 | - | . | {sums} docs/next_version/system_sum/reached_harsh.py | docs/next_version/system_sum/reached_harsh.txt
+more  |  340 | - | . | {sums} docs/next_version/system_sum/reached.py | docs/next_version/system_sum/reached.txt
+more  |  270 | - | . | {sums} docs/next_version/system_sum/reached_harsh.py | docs/next_version/system_sum/reached_harsh.txt
 sums  |  240 | - | . | {sums} docs/next_version/system_sum/set_before.py | docs/next_version/system_sum/set_before.txt
 sums  |  240 | - | . | {sums} docs/next_version/system_sum/system.py | docs/next_version/system_sum/system.txt
 sums  |  735 | - | . | {sums} docs/next_version/wheel_test/predict.py | docs/next_version/wheel_test/predict.txt
 sums  |  240 | - | docs/next_version/wheel_test | {sums} turned.py | turned.txt
 sums  |  240 | - | docs/next_version/which_ground | {sums} pull.py | -
-sums  |  240 | - | docs/next_version/which_ground/pull_check | {sums} own_pull.py | own_pull.txt
+more  |  240 | - | docs/next_version/which_ground/pull_check | {sums} own_pull.py | own_pull.txt
 sums  |  240 | - | docs/next_version/which_ground/pull_check | {sums} table.py | table.txt
 sums  |  240 | - | docs/next_version/which_ground | {cad} sand_cart.py | -
 sums  |  240 | - | docs/next_version/which_ground | {sums} sand_day.py | -
 sums  |  240 | - | docs/next_version/which_ground | {sums} sand_short.py | -
 sums  |  240 | - | docs/next_version/which_way | {sums} break_it.py | break_it.txt
-sums  |  320 | - | docs/next_version/which_way | {sums} january.py | january.txt
+more  |  320 | - | docs/next_version/which_way | {sums} january.py | january.txt
 sums  |  240 | - | docs/next_version/which_way | {sums} one_rule.py | one_rule.txt
 sums  |  240 | - | docs/next_version/which_way | {sums} places.py | places.txt
 sums  |  240 | - | docs/next_version/which_way | {sums} scoop_ship.py | scoop_ship.txt
@@ -154,21 +154,21 @@ sums  |  240 | - | docs/safety | {sums} small_tests.py | -
 sums  |  240 | - | docs/safety | {sums} thrown_points.py | -
 more  |  460 | - | kedge/soil | {sums} changes.py | -
 sums  |  240 | - | kedge/soil | {sums} check_published.py | -
-sums  |  280 | - | kedge/soil | {sums} combo.py | -
+more  |  280 | - | kedge/soil | {sums} combo.py | -
 sums  |  240 | - | kedge/soil | {sums} dart_hold.py | -
 sums  |  240 | - | kedge/soil | {sums} drill_in.py | -
-sums  |  240 | - | kedge/soil | {sums} extra.py | -
+more  |  240 | - | kedge/soil | {sums} extra.py | -
 sums  |  240 | - | kedge/soil | {sums} geom.py | -
 sums  |  240 | - | kedge/soil | {sums} need.py | -
 sums  |  320 | - | kedge/soil | {sums} ranges.py | -
-sums  |  250 | - | kedge/soil | {sums} ratio.py | -
+more  |  250 | - | kedge/soil | {sums} ratio.py | -
 sums  |  240 | - | kedge/soil | {sums} soil.py | -
 sums  |  240 | - | kedge/soil | {sums} stick.py | -
 sums  |  290 | - | docs/next_version/wheels_first | {sums} wheels_first.py | wheels_first.txt
 sums  |  350 | - | docs/next_version/wheels_first | {sums} ribs.py | ribs.txt
 sums  |  240 | - | docs/next_version/which_way | {sums} dig_in.py | dig_in.txt
 sums  |  240 | - | docs/next_version/light_launcher/src | {sums} weigh_present.py | -
-sums  |  350 | - | jetson_smart | {rover} -m smart_rover.sim.early_trials | results/early.json
+more  |  350 | - | jetson_smart | {rover} -m smart_rover.sim.early_trials | results/early.json
 sums  |  240 | - | docs/report/predictions | {sums} collect.py | -
 sums  |  270 | g++ bash | . | T=t1_home_sticks.cpp bash docs/review/firmware_base_tests/run.sh | -
 more  |  400 | - | docs/next_version/scoop_edge | {sums} blunt.py | blunt.txt
@@ -273,7 +273,7 @@ tests |  300 | pdftotext | . | cd docs/next_version/anchor_tests/results && {sum
 tests |  300 | pdftotext | . | {sums} -m pytest -q docs/next_version/anchor_tests/tests/test_all.py | -
 tests |  300 | pdftotext | . | {sums} -m pytest -q docs/next_version/drop_test/tests/test_drop.py | -
 tests |  300 | pdftotext | . | {sums} -m pytest -q docs/next_version/anchor_tests/strip/test_strip.py | -
-tests |  300 | - | . | {rover} -m pytest -q testkit/photo_sizes/test_photo_sizes.py | -
+more |  300 | - | . | {rover} -m pytest -q testkit/photo_sizes/test_photo_sizes.py | -
 tests |  300 | pdftotext | . | {sums} -m pytest -q testkit/sled/tests/test_sled.py | -
 tests |  300 | pdftotext | . | {sums} -m pytest -q docs/build/test_thin.py | -
 tests |  300 | pdftotext | . | {sums} -m pytest -q docs/next_version/moon_mars/table_test/tests/test_table.py | -

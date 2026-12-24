@@ -54,6 +54,8 @@ Two versions. **Do the short one, on two mornings. The long one is for another d
 
 **On the sand:** the place, safety and care rules are the ones of the long version (sections 2 and 4). In short: ask the owner, look for glass, an adult is there, glasses on, nobody in line with the cord.
 
+**Small towel over the middle of the cord, in every pull of both mornings.** It slows the cord if something lets go.
+
 1. Hang 2 litres of water on the scale: about 2.0 kg. **The number must fall again when you lift the water a little.** It stays? That is the hold function: switch it off, or you cannot read the pull at the end. Lay the scale flat and set it to zero. Loosen a lane 20 cm deep, smooth it.
 2. Draw the order of the three from a cup, new for each round.
 3. **Cart, wheels locked** (pins in, levers up): tie the cord on first, then wiggle it in to the axles, or dig slots and push the sand back. Pull level and slowly, 1 cm a second, **at least 40 cm far**. Two numbers: the **highest**, and the one **at the end** while it still moves. Stop at 15 kg.

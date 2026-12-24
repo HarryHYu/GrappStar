@@ -46,7 +46,7 @@ States: *idea* = text and sums. *Drawn* = the shape exists. *Printable* = a prin
 
 | Question | The paper that counts | State | What the student does |
 |---|---|---|---|
-| **One machine worth building, or none?** | [WHICH_WAY](which_way/README.md), one page: [PDF](which_way/WHICH_WAY.pdf). The sum in words: [RULES](which_way/RULES.md). What would prove it wrong: [BREAK_IT](which_way/BREAK_IT.md). Wheels measured by others: [WHEELS_MEASURED](which_way/WHEELS_MEASURED.md) | guesses pushed through a sum | nothing. It says which test decides most: small screw, then sand day |
+| **One machine worth building, or none?** | [WHICH_WAY](which_way/README.md), one page: [PDF](which_way/WHICH_WAY.pdf). The sum in words: [RULES](which_way/RULES.md). What would prove it wrong: [BREAK_IT](which_way/BREAK_IT.md). Wheels measured by others: [WHEELS_MEASURED](which_way/WHEELS_MEASURED.md). Measured while they pull: [WHEELS_WHILE_PULLING](which_way/WHEELS_WHILE_PULLING.md) | guesses pushed through a sum | nothing. It says which test decides most: small screw, then sand day |
 | Which system for a rover of 2 to 10 kg? | [SYSTEM_SUM](SYSTEM_SUM.md), as a picture: [map](system_sum/map/README.md) | idea | nothing |
 | Which system for a robot of 17 kg, and **in which order are all tests done?** | [NEXT_VERSION](NEXT_VERSION.md), section 7. What is a guess in it: [CHECK](CHECK.md) | idea | nothing |
 | How well does a small screw hold, compared with measured ones? | [hold_checked](set_before/hold_checked/README.md) | 44 pulls measured by others | nothing |
@@ -54,6 +54,7 @@ States: *idea* = text and sums. *Drawn* = the shape exists. *Printable* = a prin
 | How does a robot set its own screw? | [CONCEPT](CONCEPT.md) | drawn | nothing |
 | A launcher under 1 kg? | [ROUND2](light_launcher/round2/ROUND2.md). Its first small test: [FIRST_HOUR](light_launcher/round2/FIRST_HOUR.md). The study before it: [LIGHT_LAUNCHER](light_launcher/LIGHT_LAUNCHER.md) | drawn, first small piece printable | nothing. No spring before the police have answered |
 | The hand winch alone pulls a stuck cart? | [WINCH_RESCUE](winch_rescue/README.md), what fails first: [HANDS](winch_rescue/HANDS.md) | printable, 1.9 h, needs launcher plate 1 | nothing yet |
+| For which job is the dart best? | [WHERE_THE_DART](which_way/WHERE_THE_DART.md) | sums | nothing |
 | How far must a scoop be thrown? | [HOW_FAR](light_launcher/round2/HOW_FAR.md) | idea | nothing |
 | Stop today's launcher and take a shorter way? | [HALF_WAY](light_launcher/HALF_WAY.md) | idea | nothing before 15 January |
 | Print today's launcher faster? | [FASTER](faster_print/FASTER.md): choose "Bambu PLA Basic" if the roll says so. The plates and their order stay as in [START_HERE](../build/START_HERE.md) | printable | nothing (it is in the sheets) |
@@ -72,6 +73,8 @@ States: *idea* = text and sums. *Drawn* = the shape exists. *Printable* = a prin
 | Which shot is still missing in the two films? | [SHOT_LIST](../report/rough_cut/SHOT_LIST.pdf), on the phone: `docs/report/rough_cut/shots.html`. Its letters A to N belong to the rough cuts, the numbers in the filming plan are other ones | ready | tick what is filmed |
 | What comes after January? | [YEAR_2027](../report/YEAR_2027.pdf) | read and guessed | nothing now |
 | Who did what, and when? | [LOGBOOK](../report/logbook/LOGBOOK.md), a draft | ten open questions | answer [QUESTIONS](../report/logbook/QUESTIONS.md), 20 minutes, no hurry |
+| How did we work, student and AI tools? | [HOW_WE_WORKED](../report/how_we_worked/HOW_WE_WORKED.md) | draft | later: check that it is true |
+| How is the strong black dart built, evening by evening? | [BLACK_DART_EVENINGS](../build/black_dart_evenings/README.md) | nothing printed yet | nothing yet: first the plastic dart |
 | The report | [GrappStar_Report](../report/GrappStar_Report.md) | draft | later: say it in your own words |
 | A paper for scientists | [paper](../report/paper/README.md) | draft | nothing |
 

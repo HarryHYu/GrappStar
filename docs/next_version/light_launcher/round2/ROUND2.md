@@ -2,7 +2,7 @@
 
 24 December 2026. Everything is calculated or guessed. **Nothing was printed, weighed or thrown.**
 
-> **No spring goes in before the police registry has answered, and an adult is there.** Its parts are not printed before that either (decided on 24 December): nobody of us knows what counts as a part.
+> **No spring goes in before a written yes from the police registry, and an adult is there.** Its parts are not printed before that either (decided on 24 December): nobody of us knows what counts as a part.
 
 <img src="img/whole.png" width="80%" alt="The whole launcher, drawn">
 

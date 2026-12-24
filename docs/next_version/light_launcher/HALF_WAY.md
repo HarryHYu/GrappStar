@@ -1,6 +1,6 @@
 # The half way launcher: only from what he owns
 
-**Answer: do not start a new launcher before the hand-ins of 8 and 15 January. Print the winch first, it fits every way below, but only after the police have answered. After that, B is the better road, if the winch test and the motor photos are good.** Everything is calculated or guessed; nothing of any launcher is printed. Hours: machine time from the project's slicer list for parts that exist, a line through that list for new parts (`src/halfway.py`).
+**Answer: do not start a new launcher before the hand-ins of 8 and 15 January. Print the winch first, it fits every way below, but only after a yes from the police. After that, B is the better road, if the winch test and the motor photos are good.** Everything is calculated or guessed; nothing of any launcher is printed. Hours: machine time from the project's slicer list for parts that exist, a line through that list for new parts (`src/halfway.py`).
 
 | | **A. Finish the present one** | **B. The line draws the sled, motor sits on the winch** | **C. Like B, but wound by hand** |
 |---|---|---|---|

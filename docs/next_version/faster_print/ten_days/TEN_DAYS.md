@@ -25,7 +25,7 @@ The old Saturday also said "first 02". Who had not printed 01a yet would have pu
 
 ## The new order
 
-Thu 24: 01a, then 02 (after 7 pm: 02 tonight, 01a on Friday). Sat 26, 7 am: what is missing, 01a before 02, else 01a again. Sun 27: spares, white card. Tue 29: 13c, then 12 (only Diamond: 13a). Wed 30: free for a repeat (only Diamond: 13b, 7 am). Nothing of the launcher, also not 10: it waits until the police have answered.
+Thu 24: 01a, then 02 (after 7 pm: 02 tonight, 01a on Friday). Sat 26, 7 am: what is missing, 01a before 02, else 01a again. Sun 27: spares, white card. Tue 29: 13c, then 12 (only Diamond: 13a). Wed 30: free for a repeat (only Diamond: 13b, 7 am). Nothing of the launcher, also not 10: it waits for a yes from the police.
 
 | Start | Way | Late, no print fails | Late when this one print fails once |
 |---|---|---|---|

@@ -7,7 +7,9 @@ Marks: **any** false after any first number. **drill, screw, garden, cart, scoop
 - [any] `README.md` …bring it home for the next throw. > **Honest state, 24 December 2026: nothing has been thrown, drilled or pulled yet.** > - **Real:** a plastic test build of the dart, printed but no…
 - [stays] `README.md` calculated, the springs were never measured
 - [stays] `README.md` simulated with dart program 4.8, not tested with a real dart yet
-- [stays] `README.md` calculated by two sums from the same tool, never tested
+- [stays] `README.md` What the motor gives was worked out from its current, never measured
+- [stays] `README.md` calculated by the same tool, never tested
+- [garden] `README.md` Nobody has measured our garden.
 - [drill] `README.md` Nothing is tested.
 - [stays] `README.md` …Windows type `py` instead of `python3` and use the program Git Bash (not tried on Windows).…
 - [any] `docs/report/GrappStar_Report.md` A design study of a small rover recovery system, before field tests.

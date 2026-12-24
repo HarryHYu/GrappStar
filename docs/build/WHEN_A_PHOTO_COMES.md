@@ -10,7 +10,7 @@ For the AI session that gets it. The student only sends the photo. You read, ask
 
 | Page | Table | Outside this it cannot be |
 |---|---|---|
-| 4, drill by hand | `drill` | 0 to 110 mm, 0 to 3 kg |
+| 4, drill by hand | `drill` | 0 to 103 mm, 0 to 3.5 kg, whole mm |
 | 6, the drill again | `drill_again`, only these lines, the first visit stays. After "too dry to say": `drill_watered` | the same |
 | the nail, long sheet How_hard_is_the_ground (out of the plan since 24 December, page 6 has no boxes for it any more) | the program of the sheet: `docs/next_version/soil_hardness/predict.py`, table like `nail_readings_example.csv` there. It needs scipy. **The table wants the weight of scale and board in grams (`own_g`). The program judges the whole dart, all the way in: do not answer the single drill with it. For the drill the sum on the sheet counts, and the drill decides, the rod says why** | 0 to 4.5 kg |
 | "The first hour", the small red screw, front and back | `small_screw`. The ground on the page must be settled, not dug: a dug bed or sand is another test, then say so and do not send it through the door | 0 to 11 cm, 0 to 3 kg and "3+", turning 0 to 500 g |
@@ -19,17 +19,22 @@ For the AI session that gets it. The student only sends the photo. You read, ask
 | "Wheel test 1", the small cart in salt | `salt` | 5 to 650 g |
 | 12, sand morning: L first, six T, L last, one S (wooden stick) | `sand`. An older print with three pulls in a round: `sand_old` | locked, free 0 to 15 kg, turned and stick 0 to 6 |
 | "Sand test, morning 1", 8 pulls and the stick | `sand_long`. An older print, 18 pulls: `sand_long_old` | cart 0 to 15 kg, turned 0 to 6 |
+| "Only one hour in the garden", the thick stick, slips 81 to 87 | `onehour` | 0 to 15 kg |
 | Second sand morning, the scoop | `scoop_morning` | scoop 0 to 7 kg, cart 0 to 15 |
 | One motor, step 0 | `motor` | 10 to 400 mA |
 | "How well does the webcam see?" (EYE_TEST) | `eye`, see 8 | -5 to 60 cm, light 0 to 255 |
 | "Slip, live" (SLIP_EVENING) | the program's own table, see 8 | slip about -100 to 150 % |
 
-**2. Read twice.** Turn the picture straight, cut it into strips, enlarge. Write down every box, an empty one as "empty". Then read all again from new, larger cuts, last box first. Say what you see, not what you remember. Compare the two lists, and each number with the other tries in its row and with its tick. Several photos of one page: take each box from the photo that shows it best, a thumb on one is no reason to ask.
+**2. Good enough?** Can you read the small print beside the boxes ("out limit broke", the slip numbers), and tell a written 1 from a 4, a 3 from a 9? No, or more than 3 boxes in 10 would get a "?": ask at once for a new photo, not box by box. **Blur is the worst:** 19 of 22 wrong readings of the second trial came from two blurred photos. A shadow, a fold or a wet spot under which you can still read is no reason. The message: *"Too blurred for me. Paper flat at the window, no flash, phone straight above, your hand's shadow off it. One photo of the whole page, one close one of only the table. Tap on the numbers, wait till they are sharp."*
+
+**Then read twice.** Turn the picture straight, cut it into strips, enlarge. Write down every box, an empty one as "empty". Then read all again from new, larger cuts, last box first. Say what you see, not what you remember. Compare the two lists, and each number with the other tries in its row and with its tick. Several photos of one page: take each box from the photo that shows it best, a thumb on one is no reason to ask.
 
 **3. The traps of handwriting.**
 
 - **1 and 7.** In our rehearsal the only wrong numbers that slipped through were three 7s read as 1. Compare with a sure 7 and a sure 1 of the same hand (slip numbers, date). None on the page, or it fits neither? Ask, also if one of the two "makes more sense".
-- **The comma** hides in the foot of a digit or in the printed line. A trace of it is enough. No trace, and the number is ten times its neighbours: ask.
+- **5 and 6 are the worst pair:** five of the eight wrong numbers that slipped through on 24 December were a 5 read as 6. A quick 5 closes its belly. Look at the top left: a flat roof or a corner = 5, one bent line without a corner = 6. Compare with a sure 5 and a sure 6 of the same hand. Any doubt: ask, and write both ("35 or 36?").
+- **A number above a crossed-out one** is small and squeezed: enlarge it alone, three times. **One digit written over another:** always ask, the darker one is not surely the last one. Never let the reader's strip or the neighbours decide it.
+- **The comma** hides in the foot of a digit or in the printed line. A trace of it is enough. No trace, and the number is ten times its neighbours: a "?" behind it in the list you read back.
 - **Y and N** on page 9: a tick or a cross is neither, ask. A Y, but the scoop lay on its hoop? By the rule of the page that is an N: ask how it lay, type N, put their Y into the note, and tell them.
 
 **4. Ask back, never repair:** two readings that differ; anything under a finger or in a blot; an empty box beside a filled one (all kg boxes of page 4 empty: ask once if they pulled at all, but only when the mm lines are full; no answer to that part: leave them empty, do not ask again); a tick between two rows; a number that cannot be (52 kg for 5,2; 66 kg, perhaps newtons; 0,31 g; 0,096 mA).
@@ -37,6 +42,10 @@ For the AI session that gets it. The student only sends the photo. You read, ask
 A whole line of page 4 empty in ordinary ground? No question: give the table as it is, the program says which lines are missing. **Tell them one, not all:** the flat line first, then the wrong way round, 1 kg last. It may be the same day when they want to go on.
 
 Do not ask about a crossed-out number with a clear new one, "going" without a tick (that is a no), unused lines, a stone without kilos.
+
+**Sums on the page that must fit.** They find a wrong reading, they do not repair it. Page 4 and 6: over 20 mm and no "going", or under 10 mm with it: look again. Page 8: form and strip, slip by slip (both alike proves nothing on a blurred photo: 3.9 was read as 3.3 on both. Form "out", strip "j" or "s": no question, the strip counts, the round is not whole). Page 9: count the Y, compare with "how many Y". Page 11: the middle one is one of the three, D and S and the push fit the printed table. Page 12: T, middle one, and the sum. Does not fit: read both boxes again, then ask. The student may have worked it out wrong: the single pulls count.
+
+**Then read every number back, always, also when you are sure.** No sum finds a 35 read as 36. One line for each row of the page, in its order, a "?" behind each doubtful one: *"I read, 150 g leaning: 35? 24 31. Wrong way: 5 6 4. ... Lay the page beside it. Which one is wrong?"* Only after "all right" the command without `--look`. This message may be longer than three lines.
 
 **All in one short message,** with one picture of the doubtful boxes, cut out and numbered: "I can read all but these three. What did the scale show? You do not know any more? Then say so, that is fine." Never write the number you expect. Hidden on every photo: ask for a new one. No day on the page: ask for it here too.
 

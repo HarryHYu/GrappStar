@@ -38,7 +38,7 @@ Rule: LOCKED divided by FREE over 1 in all rounds (six rounds: one may miss), an
 | Kind | For the machine | For "free wheels help" | Else |
 |---|---|---|---|
 | **TURNED** | everything. Pulls 4, 5 and 6 add 0.3, 0.1 and 0.3 right answers of 100 | nothing | |
-| **LOCKED** | **nothing** | half of it | shows that the cart was really stuck (we guess 5 kg, 4 to 11.5) |
+| **LOCKED** | **nothing** | half of it | shows that the cart was really stuck (we guess 4.3 kg, 2.5 to 11.5) |
 | **FREE** | **nothing** | the other half | |
 
 **LOCKED divided by TURNED decides nothing.** It says yes in 97 to 100 of 100 mornings if our guess is true, and no plan changes with it.

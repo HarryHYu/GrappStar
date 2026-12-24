@@ -13,7 +13,7 @@ Yes. The question is a share: machine and rover need a pull under **0.49 of thei
 
 ## 2. Does the printed cart hold?
 
-Stop: 15 kg locked, 6 kg turned. Our guess for locked is 5 kg (4 to 11.5). Kilos on the scale at which a part breaks, if **one** wheel holds everything:
+Stop: 15 kg locked, 6 kg turned. Our guess for locked is 4.3 kg (2.5 to 11.5). Kilos on the scale at which a part breaks, if **one** wheel holds everything:
 
 | Part | New, cold | After a morning of pulls (guessed 20 % less) | The same at 40 degrees | How it shows before |
 |---|---|---|---|---|
@@ -61,7 +61,7 @@ If its wheels change the TURNED pull by so much, of 100 mornings:
 | 0.8 kg more | 60 | 13 | 28 |
 
 **Good enough:** four wheels, 8 to 12 cm high, smooth, that do not swivel. We guess they stay within 0.4 kg. No sum can say it for turned wheels ([ours failed its exam](../which_ground/turning_sum/README.md)).
-**Not good enough:** thick ribs, or wheels of 15 cm and more. They can move it by 0.6 to 0.8 kg (guessed from other people's wheels). For locked wheels the sum says 4.7 to 5.7 kg for 5 to 12 cm wheels, and 8.2 for 15 cm wheels 4 cm wide.
+**Not good enough:** thick ribs, or wheels of 15 cm and more. They can move it by 0.6 to 0.8 kg (guessed from other people's wheels). For locked wheels the sum says 4.0 to 5.0 kg for 5 to 12 cm wheels, and 7.5 for 15 cm wheels 4 cm wide.
 
 **Write the height and width of the wheels on the sheet.** The real rover has other wheels again. So neither cart gives *the* number for it, and the printed one is not better at that.
 

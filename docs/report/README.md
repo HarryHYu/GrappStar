@@ -18,6 +18,7 @@
 | The January numbers are in: what now? | [AFTER_THE_NUMBERS.md](AFTER_THE_NUMBERS.md), and every sentence that will then be false: [NOTHING_YET.md](NOTHING_YET.md) |
 | Do our sources really say what we say? | [REFERENCES_CHECKED.md](REFERENCES_CHECKED.md) |
 | What we say about the work of others: exact, and one click from the source? | [OTHERS_WORK.md](OTHERS_WORK.md) |
+| What would a professor see in the first five minutes? | [FIVE_MINUTES.md](FIVE_MINUTES.md) |
 | What did we guess before the first test? | [predictions](predictions/README.md), and a guess about a calculation: [which sum wins](predictions/WHICH_SUM_WINS.md) |
 | What happens after the drill test? | [yes](after_the_drill_test/PLAN_YES.md), [half](after_the_drill_test/PLAN_HALF.md), [no](after_the_drill_test/PLAN_NO.md). Much less tested than planned, or nothing: [less](after_the_drill_test/LESS.md) |
 | Is a measured number normal? | [is_it_normal](is_it_normal/README.md) |

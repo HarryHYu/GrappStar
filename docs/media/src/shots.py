@@ -777,12 +777,12 @@ def stake():
     for i, ((cy, cz), dx) in enumerate(zip(centres, (2.0, -5.0, -1.0))): bottle(np.array([dx - 6.0, cy, cz]), i * 1.9, water, cap, pet)
     string = G.rope("twine", "#e3d6b4"); [tie(t, 60.0, centres, string, -1) for t in TIES]
     sd = DampSand(); sd.build(); sd.grains()
-    gz = float(sd.z(STAKE, 0.0)); lean = math.radians(o("lean", 6.0)); u = np.array([math.sin(lean), 0.0, math.cos(lean)]); foot = np.array([STAKE, 0.0, gz])      # the top leans away from the cart
+    gz = float(sd.z(STAKE, 0.0)); lean = math.radians(o("lean", 0.0)); u = np.array([math.sin(lean), 0.0, math.cos(lean)]); foot = np.array([STAKE, 0.0, gz])      # upright, as STAKE.md says
     n = N("stick"); q = n.vm("MULTIPLY", n.mm(), (1.0, 1.0, 0.05)); g = n.remap(n.noise(q, 0.28, 4.0, 0.62), 0.40, 0.62, 0.0, 1.0, smooth=True); wood = n.finish(n.bsdf(base=n.mix(g, srgb("#c29a66"), srgb("#8a6238")), rough=0.66, spec=0.25, normal=n.bump(g, 0.0002, 1.0)))
     L = 200.0; zz = np.r_[-60.0, np.linspace(-10, L - 2.5, 90), L - 1.0, L]; rr = np.r_[10.0, np.full(90, 10.0), 9.0, 7.6]; a = np.linspace(0, 2 * math.pi, 64, endpoint=False)
     v = np.stack([rr[:, None] * np.cos(a), rr[:, None] * np.sin(a), zz[:, None] + 0 * a], -1).reshape(-1, 3); i = np.arange(len(zz) - 1)[:, None] * 64; j = np.arange(64); k = (j + 1) % 64
     fc = np.stack([i + j, i + k, i + 64 + k, i + 64 + j], -1).reshape(-1, 4).tolist() + [list(range((len(zz) - 1) * 64, len(zz) * 64))]
-    D.obj("stick", D.mesh("stick", v * D.MM, fc, wood, smooth=40), "CART", matrix=T(foot) @ Rot((0, 1, 0), o("lean", 6.0)))
+    D.obj("stick", D.mesh("stick", v * D.MM, fc, wood, smooth=40), "CART", matrix=T(foot) @ Rot((0, 1, 0), o("lean", 0.0)))
     line = G.rope("pullcord", "#e8641a"); A = np.array([123.0, 0, 50.0])
     cord("eye", [(122.0, 0, 50.0), (115.0, -7.0, 50.0), (106.0, -6.2, 50.0), (106.0, 0, 50.0), (106.0, 6.2, 50.0), (115.0, 7.0, 50.0), (122.0, 0, 50.0)], 1.25, line)
     h = 9.0; c = foot + u * h; t = np.linspace(math.pi, math.pi + 6 * math.pi, 200); cord("hitch", c + np.stack([11.3 * np.cos(t), 11.3 * np.sin(t), (t - math.pi) / (6 * math.pi) * 8.0 - 4.0], 1), 1.25, line)

@@ -1,38 +1,39 @@
-# For a parent
+# For a parent: 3 minutes
 
-Everything here comes from the project's own papers. State of 24 December 2026.
+**The idea:** a rover that is stuck throws an anchor on a line and pulls itself out. **Today, 24 December, there is one plastic test anchor (the "dart"). Nothing has been fired. No battery is in the dart.** Ask what else is in the house. Steel springs? They stay in their bag, in your cupboard. The big battery? Read the battery card (envelope 4). The sums come from the project and an AI tool. We know of no expert who has checked them.
 
-**What is it?** A small rover is stuck in soft ground. It throws an anchor (we call it the dart) on a line. The anchor drills itself in, the rover winds in the line and pulls itself out. It is built for a school age science and engineering competition.
+**In these three weeks there is no spring and no shot. Later only if the police have allowed it in writing, and you too.**
 
-**What exists today?** A plastic test dart. No part of the launcher is printed. **Nothing has been fired. No battery is in the dart. Nothing has been tested in soil.** All numbers are calculated.
+## Today: three things, about an hour for you
 
-<!-- widths 17 83 -->
-| You may ask | The honest answer |
-|---|---|
-| **Is it dangerous now?** | A little, like other tool work. Envelopes 1 to 3 have no springs. A battery is only in evenings C and D, one motor and the wheel that digs in: **only with you in the room, battery card read first.** They have a sharp knife, a soldering iron, sharp drill points, and a cord pulled by hand with up to 15 kg: glasses on, nobody in line with the cord. |
-| **Is it dangerous later?** | **Yes, with springs.** The dart flies with up to 8.5 joules (the careful sum; the likely one is 6.7), over 100 times what a hard toy dart may have. It can blind an eye, and safety glasses do not stop it. One broken part can let it go off by itself. Only one thing protects people: **nobody is in front.** 20 m long and 10 m wide stay empty, from the first push until the launcher is seen to be empty. |
-| **And the batteries?** | Most come later. Lithium batteries can burn, also when nothing is switched on. Smoke or fire: everybody out, close the door, call 000. |
-| **Is it allowed?** | **We do not know.** It may count as a firearm or a weapon in New South Wales. An adult asks the police Firearms Registry in writing, also whether the parts may be made and kept at home. The letter is in this folder. No spring goes on before they have answered in writing and allow it. |
-| **What does it cost?** | All parts together about A$956 in shops, from our own price list. The papers do not say how much of that is already bought: ask. |
-| **How much time?** | The plans count 1 to 4 hours a day until the middle of January, with free days between. The launcher by hand alone is 77 hours of printing, and about 15 hours of work (a guess, 9 to 27). |
+1. **Show a spot** without pipes or cables. The first test, 20 minutes by hand (45 with film and form): a printed drill is turned 5 cm deep into the soil. No spot? A bucket of soil.
+2. **Pipes and cables:** go to byda.com.au. Open byda.com.au some days before anything goes deeper than 5 cm. Until you know what lies there: only buckets of soil, and the garden waits.
+3. **Read the letter to the police** (envelope 1, sheet 8). It asks if such a launcher is allowed and if its parts may be kept. You sign it. Unsure? Ask a lawyer first. Fill in the letter to the police and send it. This week is soon enough.
 
-## What an adult must do, and when
+## When an adult is needed (any adult who has read this)
 
-<!-- widths 24 76 -->
-| When | What |
-|---|---|
-| **Now** | Fill in the letter to the police and send it. Show a spot without pipes or cables for the drill test (5 cm deep). Open byda.com.au some days before anything goes deeper than 5 cm. |
-| **On sand, pulls over 5 kg, any motor** | Be there all the time. The garden test goes up to 15 kg. |
-| **While a printer runs** | Somebody at home and awake until it ends. Big plates start at 7 in the morning. Smoke alarm in the room. |
-| **Whenever a battery is charging** | Be at home and awake. Somebody awake stays in the room. Never at night. |
-| **Before the first spring** | Read the police's answer. Check and sign the risk form. Fill in the emergency card. Find private ground, 20 x 10 m, and the owner's yes. |
-| **At every shot, and at the 10 minute brake test** | Be there from start to end. You keep the four spring pins: without them nobody can load it. Look round and say "Clear". Anybody may shout "Stop". |
-| **When it is drawn and stuck** | Only you go near, and only as the emergency card says. No adult who can do it: everybody out, ask for help. |
+<!-- widths 25 47 28 -->
+| Day (if it moves: the calendar page) | What happens | The adult |
+|---|---|---|
+| **Sat 26, Sun 27 Dec** | The same drill in a bed one spade deep. A thin rod, 10 cm deep | shows the spot. **byda.com.au not looked at? Only a bucket** |
+| **Mon 28, Tue 29 Dec,** from 6:00 | Garden: 18 pulls a morning with a cord and a luggage scale, up to 15 kg. Glasses on, nobody in line with the cord, a towel over it | **there all the time, 3 hours** |
+| **Sat 2 Jan,** 2 hours | The dart is put together, with a knife and a 220 °C iron | at home while the iron is on |
+| **Sun 10 Jan,** from 6:00 | Sand: a stuck cart, 20 pulls, also up to 15 kg, the same rules. No dry sand near? Day off | **there all the time, 3.5 hours** |
+| **24, 26, 27, 28, 29 Dec, 2, 7, 8 Jan** | The printer runs, 1 to 6 hours. Big prints start at 7 in the morning | knows that it runs. **Somebody is at home and awake until it ends.** Smoke alarm in the room. Fire: out, 000 |
+| **Extra, only if you like** | A small screw in the garden, 1 hour. Two evenings with solder and the first big battery, 3 hours each. A small motor with that battery, 30 minutes | **only with you in the room.** Read the battery card first |
 
-## Still open
+## Money, film, internet
 
-- The answer of the police. We also found no clear rule for thrown things with a point in Australia: ask the product safety authority.
-- If the drills get into real soil at all. Our sums disagree. The first test, 20 minutes by hand, shows it.
-- If the launcher works and stays safe as calculated. The real springs, the brake and the electronics are not tested yet.
+- **Conrad** and **Diamond** are the two competitions. Conrad costs **US$499:** decide on 6 January, pay on 7 January. The film needs no launcher and no answer of the police. We do not know if the money comes back. Diamond is handed in on 13 January and costs nothing. Read both sets of rules before 3 January, also what a parent must sign.
+- The launcher needs about A$956 of parts and 77 hours of printing. **Buy nothing for it before the police have answered.**
+- **Before 3 January:** yes or no to face, voice and name in a film online.
+- **This week:** all drawings and papers already stand open on the internet. Ask for the link. Is a name, an address or a school in them? Decide if they stay.
 
-**You can say yes in steps.** Yes to envelopes 1 to 3 is not a yes to springs. More to read: the hazard analysis (HAZARD_ANALYSIS in docs/safety, 5 pages) and the risk form (envelope 5).
+## Never without an adult, or never at all
+
+- **No spring, no shot: not at all now.** It may count as a firearm or a weapon in New South Wales, we do not know. The dart flies with up to 8.5 joules, over 100 times what a hard toy dart may have: **it can blind an eye.** After a yes from the police: you sign the risk form, you are at every shot, 20 m long and 10 m wide stay empty.
+- **No pull over 5 kg** without an adult: the cord can fly back.
+- **The big flat battery of the project is never plugged in or charged** without an adult. It swells, hisses or smokes: **do not touch it, everybody out, close the door, call 000.**
+- **Nothing deeper than 5 cm in the ground** before byda.com.au and the spot you show.
+
+**You can stop it at any time.** The rules for the wall: SAFE_THIS_WEEK (folder docs/safety).

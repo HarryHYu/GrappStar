@@ -1658,8 +1658,8 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 | `sr_open` | Answer: Choose Open as project | base/print_sets/ready/HOW_TO_OPEN_AND_PRINT.pdf page 1 | Never "Import geometry only": that throws the settings away. |
 |  |  | base/print_sets/ready/HOW_TO_OPEN_AND_PRINT.pdf page 1 | Do not press Arrange or Auto orient, do not sync the filaments. |
 |  |  | base/print_sets/ready/HOW_TO_OPEN_AND_PRINT.pdf page 1 | The PLA roll says Bambu PLA Basic? |
-| `sr_lay` | Question: Is it already the second try with a washed plate? | docs/next_version/faster_print/BLACK_PLASTIC.md:34 | a line that does not stick or gets dragged along, gaps between lines, a corner or the brim that lifts |
-| `sr_lay1` | Answer: Stop, wash the plate, print again | docs/next_version/faster_print/BLACK_PLASTIC.md:34 | Stop at once, wash, glue again. |
+| `sr_lay` | Question: Is it already the second try with a washed plate? | docs/next_version/faster_print/BLACK_PLASTIC.md:35 | a line that does not stick or gets dragged along, gaps between lines, a corner or the brim that lifts |
+| `sr_lay1` | Answer: Stop, wash the plate, print again | docs/next_version/faster_print/BLACK_PLASTIC.md:35 | Stop at once, wash, glue again. |
 |  |  | base/print_sets/ready/HOW_TO_OPEN_AND_PRINT.pdf page 2 | Thin coat of glue stick on the plate. |
 |  |  | base/print_sets/BOOK_1_launcher_by_hand.pdf page 8 | Wash the plate |
 | `sr_lay2` | Answer: Look at roll, plate and nozzle | base/print_sets/ready/HOW_TO_OPEN_AND_PRINT.pdf page 1 | It must feed the main nozzle. |
@@ -1679,7 +1679,7 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 |  |  | docs/next_version/test_days/SAND_DAY_PLAN.md:13 | file both front edges thin from below |
 | `sr_time` | Question: Is it more than a quarter away from the sheet? | docs/next_version/faster_print/PRINT_THESE_NEXT.pdf page 2 | Time or grams more than a quarter off? Stop, send a photo. |
 |  |  | docs/next_version/faster_print/PRINT_THESE_NEXT.pdf page 1 | about 2.9 hours, 110 g of PLA |
-|  |  | docs/next_version/faster_print/PRINT_THESE_NEXT.pdf page 2 | 176 minutes (2 h 56), 95 g, PLA |
+|  |  | docs/next_version/faster_print/PRINT_THESE_NEXT.pdf page 2 | 178 minutes (2 h 58), 95 g, PLA |
 |  |  | docs/next_version/faster_print/PRINT_THESE_NEXT.pdf page 2 | up to a third less time, the same grams |
 | `sr_timey` | Answer: Do not print yet | base/print_sets/ready/HOW_TO_OPEN_AND_PRINT.pdf page 1 | If not: close without saving, open the file again. |
 |  |  | docs/next_version/faster_print/PRINT_THESE_NEXT.pdf page 2 | Time or grams more than a quarter off? Stop, send a photo. |

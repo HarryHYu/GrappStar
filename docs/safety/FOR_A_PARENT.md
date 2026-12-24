@@ -2,13 +2,13 @@
 
 **The idea:** a rover that is stuck throws an anchor on a line and pulls itself out. **Today, 24 December, there is one plastic test anchor (the "dart"). Nothing has been fired. No battery is in the dart.** Ask your child what else for this project is in the house. Steel springs? Take them today, in their bag, into your cupboard. Small round cells? Into a plastic box, ends taped. The big battery? Read the battery card (project folder `docs/student/4_LATER_motor_side`, file `4_Battery_card`). The sums come from the project and an AI tool. We know of no expert who has checked them.
 
-**In these three weeks: no spring and no shot. Later only if the police have allowed it in writing, and you too.**
+**In these three weeks there is no spring and no shot. Later only if the police have allowed it in writing, and you too.**
 
 ## Today: three things, about an hour for you
 
 1. **Show a spot** without pipes or cables. The first test, 20 minutes by hand (all twelve tries: 1 to 2 hours): a printed drill is turned 5 cm deep into the soil. No spot? A bucket of soil.
 2. **Pipes and cables:** send a request at byda.com.au **today, 24 December**: Monday 28 is a public holiday, the plans take some days, and nothing goes deeper than 5 cm before. Until you know what lies there: only buckets of soil, and the garden waits.
-3. **Read the letter to the police** (folder `docs/student/1_NOW_the_first_three_days`, file `08_For_an_adult_letter_to_the_police`). It asks if such a launcher is allowed and if its parts may be kept. You sign it. Unsure? Ask a lawyer first. Fill it in and send it this week.
+3. **Read the letter to the police** (folder `docs/student/1_NOW_the_first_three_days`, file `08_For_an_adult_letter_to_the_police`). It asks if such a launcher is allowed and if its parts may be kept. You sign it. Unsure? Ask a lawyer first. Fill in the letter to the police and send it. This week is soon enough.
 
 ## When an adult is needed (any adult who has read this). If a day moves: the calendar page
 

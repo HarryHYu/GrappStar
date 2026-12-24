@@ -1741,76 +1741,76 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 |  |  | jetson_smart/DESK_PLAN.md:44 | type it on the Jetson's own screen, not over ssh |
 |  |  | jetson_smart/start.py:1 | start.py demo     (or: check) |
 | `sc_end` | Answer: Photo of the screen. Enough for today | docs/build/ELECTRONICS_BENCH.pdf page 2 | Or when the same fault comes back three times: photo of the |
-|  |  | jetson_smart/smart_rover/__main__.py:91 | smart_rover_problem.txt |
-| `ev_s1` | Question: Can you see the floor of the deep square hole near the nose? | docs/build/dart_one_evening/DART_ONE_EVENING.pdf page 1 | the deep hole goes 38 mm down |
+|  |  | jetson_smart/smart_rover/__main__.py:94 | smart_rover_problem.txt |
+| `ev_s1` | Question: Can you see the floor of the deep square hole near the nose? | docs/build/dart_one_evening/DART_ONE_EVENING.pdf page 2 | the deep hole goes 38 mm down |
 |  |  | docs/build/dart_one_evening/REHEARSAL.md:12 | Support sits 38 mm deep in a hole of 15 x 19 mm and 27 mm deep in each drill |
-| `ev_s1n` | Answer: Pull it out in small pieces | docs/build/dart_one_evening/DART_ONE_EVENING.pdf page 1 | Glasses on. Cut away from the hand that |
+| `ev_s1n` | Answer: Pull it out in small pieces | docs/build/dart_one_evening/DART_ONE_EVENING.pdf page 2 | Glasses on. Cut away from the hand that |
 |  |  | docs/build/START_HERE.md:57 | Pull sideways, in small pieces, never lever against a thin wall. |
-| `ev_s2` | Question: Are the undersides of the long lips smooth? | docs/build/dart_one_evening/DART_ONE_EVENING.pdf page 1 | and scrape under the long lips |
-| `ev_s2n` | Answer: Scrape along the lips | docs/build/dart_one_evening/DART_ONE_EVENING.pdf page 1 | and scrape under the long lips |
+| `ev_s2` | Question: Are the undersides of the long lips smooth? | docs/build/dart_one_evening/DART_ONE_EVENING.pdf page 2 | and scrape under the long lips |
+| `ev_s2n` | Answer: Scrape along the lips | docs/build/dart_one_evening/DART_ONE_EVENING.pdf page 2 | and scrape under the long lips |
 |  |  | kedge/pack_v37/KEDGE_v37_after_the_print.pdf page 5 | scrape along them, do not lever |
 | `ev_s2y` | Answer: It is clean. Go on with step 2 | docs/build/dart_one_evening/DART_ONE_EVENING.pdf page 1 | Clean |
-| `ev_s3` | Answer: Leave that place. Build what works | docs/build/dart_one_evening/DART_ONE_EVENING.pdf page 1 | leave it out: the arms still work, leave the leg off |
-|  |  | docs/build/dart_one_evening/DART_ONE_EVENING.pdf page 1 | One drill or one arm |
-| `ev_b1` | Question: Put a cold insert on the ruler. Is it about 4 mm wide? | docs/build/dart_one_evening/DART_ONE_EVENING.pdf page 1 | Ruler first: about 4 mm wide, melt five in at |
-|  |  | docs/build/dart_one_evening/DART_ONE_EVENING.pdf page 1 | undone: melted brass, filed corners |
-| `ev_b1n` | Answer: Melt none in. Use tape tonight | docs/build/dart_one_evening/DART_ONE_EVENING.pdf page 1 | about 5 mm wide, melt none and use |
+| `ev_s3` | Answer: Leave that place. Build what works | docs/build/dart_one_evening/DART_ONE_EVENING.pdf page 2 | leave it out: the arms still work, leave the leg off |
+|  |  | docs/build/dart_one_evening/DART_ONE_EVENING.pdf page 2 | One drill or one arm |
+| `ev_b1` | Question: Put a cold insert on the ruler. Is it about 4 mm wide? | docs/build/dart_one_evening/DART_ONE_EVENING.pdf page 2 | Ruler first: about 4 mm wide, melt five in at |
+|  |  | docs/build/dart_one_evening/DART_ONE_EVENING.pdf page 2 | undone: melted brass, filed corners |
+| `ev_b1n` | Answer: Melt none in. Use tape tonight | docs/build/dart_one_evening/DART_ONE_EVENING.pdf page 2 | about 5 mm wide, melt none and use |
 |  |  | kedge/pack_v39/KEDGE_round11_run_sheet.pdf page 2 | insert melted into a 4 mm hole can split the part |
-| `ev_b2` | Question: Is the iron at 220 °C and does the insert stand straight on its hole? | docs/build/dart_one_evening/DART_ONE_EVENING.pdf page 1 | 220 °C |
+| `ev_b2` | Question: Is the iron at 220 °C and does the insert stand straight on its hole? | docs/build/dart_one_evening/DART_ONE_EVENING.pdf page 2 | 220 °C |
 | `ev_b2n` | Answer: 220 °C, straight, almost no force | kedge/pack_v39/img/KEDGE_round11_build_in_pictures.md:70 | soldering iron at 220 °C (280 °C for the black parts of the third build) |
 |  |  | kedge/pack_v39/img/KEDGE_round11_build_in_pictures.md:70 | hold something flat and metal on it for 10 seconds |
 | `ev_b3` | Answer: Now look how it sits | kedge/pack_v39/img/KEDGE_round11_build_in_pictures.md:62 | That is 2 mm deeper than the outside of the body. |
-| `ev_k1` | Answer: Tape over the lid, build on | docs/build/dart_one_evening/DART_ONE_EVENING.pdf page 1 | tape over the lid, build on |
+| `ev_k1` | Answer: Tape over the lid, build on | docs/build/dart_one_evening/DART_ONE_EVENING.pdf page 2 | tape over the lid, build on |
 |  |  | kedge/pack_v37/KEDGE_v37_after_the_print.pdf page 5 | If something snaps, keep the piece and photograph the broken face. |
-| `ev_k2` | Answer: Leave both trays out tonight | docs/build/dart_one_evening/DART_ONE_EVENING.pdf page 1 | leave both trays out tonight, nothing else needs them |
+| `ev_k2` | Answer: Leave both trays out tonight | docs/build/dart_one_evening/DART_ONE_EVENING.pdf page 2 | leave both trays out tonight, nothing else needs them |
 |  |  | kedge/pack_v37/KEDGE_v37_after_the_print.pdf page 5 | If something snaps, keep the piece and photograph the broken face. |
-| `ev_k3` | Answer: Tape over that side | docs/build/dart_one_evening/DART_ONE_EVENING.pdf page 1 | tape over that side: arm and leg still |
+| `ev_k3` | Answer: Tape over that side | docs/build/dart_one_evening/DART_ONE_EVENING.pdf page 2 | tape over that side: arm and leg still |
 |  |  | kedge/pack_v37/KEDGE_v37_after_the_print.pdf page 5 | If something snaps, keep the piece and photograph the broken face. |
-| `ev_k4` | Answer: Take a spare. The plate has two | docs/build/dart_one_evening/DART_ONE_EVENING.pdf page 1 | the plate has two spares |
+| `ev_k4` | Answer: Take a spare. The plate has two | docs/build/dart_one_evening/DART_ONE_EVENING.pdf page 2 | the plate has two spares |
 |  |  | docs/build/dart_one_evening/REHEARSAL.md:17 | the two round shafts, the six-sided pieces |
-| `ev_k5` | Answer: Build and swing everything else | docs/build/dart_one_evening/DART_ONE_EVENING.pdf page 1 | everything else can be built and swung |
+| `ev_k5` | Answer: Build and swing everything else | docs/build/dart_one_evening/DART_ONE_EVENING.pdf page 2 | everything else can be built and swung |
 |  |  | kedge/pack_v37/KEDGE_v37_after_the_print.pdf page 5 | If something snaps, keep the piece and photograph the broken face. |
-| `ev_k6` | Answer: Build the other side and the leg | docs/build/dart_one_evening/DART_ONE_EVENING.pdf page 1 | build the other side and the leg. The good drill can still |
+| `ev_k6` | Answer: Build the other side and the leg | docs/build/dart_one_evening/DART_ONE_EVENING.pdf page 2 | build the other side and the leg. The good drill can still |
 |  |  | kedge/pack_v37/KEDGE_v37_after_the_print.pdf page 5 | If something snaps, keep the piece and photograph the broken face. |
-| `ev_k7` | Answer: Leave it out | docs/build/dart_one_evening/DART_ONE_EVENING.pdf page 1 | leave it out, the rest holds without it |
+| `ev_k7` | Answer: Leave it out | docs/build/dart_one_evening/DART_ONE_EVENING.pdf page 2 | leave it out, the rest holds without it |
 |  |  | kedge/pack_v37/KEDGE_v37_after_the_print.pdf page 5 | If something snaps, keep the piece and photograph the broken face. |
-| `ev_k8` | Answer: Leave the holder out, and the leg off | docs/build/dart_one_evening/DART_ONE_EVENING.pdf page 1 | leave it out: the arms still work, leave the leg off |
+| `ev_k8` | Answer: Leave the holder out, and the leg off | docs/build/dart_one_evening/DART_ONE_EVENING.pdf page 2 | leave it out: the arms still work, leave the leg off |
 |  |  | kedge/pack_v37/KEDGE_v37_after_the_print.pdf page 5 | If something snaps, keep the piece and photograph the broken face. |
-| `ev_k9` | Answer: No spare. Build the other side | docs/build/dart_one_evening/DART_ONE_EVENING.pdf page 1 | no spare. Build the other side |
+| `ev_k9` | Answer: No spare. Build the other side | docs/build/dart_one_evening/DART_ONE_EVENING.pdf page 2 | no spare. Build the other side |
 |  |  | docs/build/dart_one_evening/REHEARSAL.md:17 | the two round shafts, the six-sided pieces |
-| `ev_k0` | Answer: Stop for tonight | docs/build/dart_one_evening/DART_ONE_EVENING.pdf page 1 | stop. Photo of the broken face, keep the piece |
-| `ev_l1` | Question: Do the drill with ONE small dent and the arm L sit on YOUR left, when the nose points at you? | docs/build/dart_one_evening/DART_ONE_EVENING.pdf page 1 | One small dent on the drill = left, two = right. Left is on YOUR left when the nose points at |
-| `ev_l1y` | Answer: Right. Nothing is swapped | docs/build/dart_one_evening/DART_ONE_EVENING.pdf page 1 | First: write L and R on drills, arms and caps. |
+| `ev_k0` | Answer: Stop for tonight | docs/build/dart_one_evening/DART_ONE_EVENING.pdf page 2 | stop. Photo of the broken face, keep the piece |
+| `ev_l1` | Question: Do the drill with ONE small dent and the arm L sit on YOUR left, when the nose points at you? | docs/build/dart_one_evening/DART_ONE_EVENING.pdf page 2 | One small dent on the drill = left, two = right. Left is on YOUR left when the nose points at |
+| `ev_l1y` | Answer: Right. Nothing is swapped | docs/build/dart_one_evening/DART_ONE_EVENING.pdf page 2 | First: write L and R on drills, arms and caps. |
 | `ev_l1n` | Answer: Swap them now. It is easy tonight | docs/build/dart_one_evening/REHEARSAL.md:13 | drills and arms swapped: the threads turn the wrong way |
 |  |  | docs/build/dart_one_evening/REHEARSAL.md:17 | **The same and may be swapped:** the two round shafts, the six-sided pieces. |
-| `ev_c1` | Question: Is the drill pushed all the way onto its arm? | docs/build/dart_one_evening/DART_ONE_EVENING.pdf page 1 | Drill onto its arm until it stops, then push the |
+| `ev_c1` | Question: Is the drill pushed all the way onto its arm? | docs/build/dart_one_evening/DART_ONE_EVENING.pdf page 2 | Drill onto its arm until it stops, then push the |
 | `ev_c1n` | Answer: First the drill, then the wire | docs/build/dart_one_evening/REHEARSAL.md:12 | 27 mm deep in each drill |
-|  |  | docs/build/dart_one_evening/DART_ONE_EVENING.pdf page 1 | Drill onto its arm until it stops, then push the |
+|  |  | docs/build/dart_one_evening/DART_ONE_EVENING.pdf page 2 | Drill onto its arm until it stops, then push the |
 | `ev_c2` | Question: Does the wire go in about 10 mm and then stop? | kedge/pack_v39/img/KEDGE_round11_build_in_pictures.md:156 | If it stops after 10 mm: |
 | `ev_c3` | Answer: Clean the small hole | kedge/pack_v39/img/KEDGE_round11_build_in_pictures.md:156 | If it stops after 10 mm: |
-|  |  | docs/build/dart_one_evening/DART_ONE_EVENING.pdf page 1 | must turn, but not come off |
-| `ev_g1` | Question: Did you lay the leg in from above, its two ears in the gaps at the front? | docs/build/dart_one_evening/DART_ONE_EVENING.pdf page 1 | Lay it down from above. |
+|  |  | docs/build/dart_one_evening/DART_ONE_EVENING.pdf page 2 | must turn, but not come off |
+| `ev_g1` | Question: Did you lay the leg in from above, its two ears in the gaps at the front? | docs/build/dart_one_evening/DART_ONE_EVENING.pdf page 2 | Lay it down from above. |
 |  |  | kedge/pack_v39/img/KEDGE_round11_build_in_pictures.md:214 | the two ears into the gaps at the front |
-| `ev_g1n` | Answer: Caps off, leg out, once more | docs/build/dart_one_evening/DART_ONE_EVENING.pdf page 1 | Lay it down from above. |
+| `ev_g1n` | Answer: Caps off, leg out, once more | docs/build/dart_one_evening/DART_ONE_EVENING.pdf page 2 | Lay it down from above. |
 |  |  | kedge/pack_v39/img/KEDGE_round11_build_in_pictures.md:214 | the two ears into the gaps at the front |
-| `ev_g2` | Question: Did both six-sided pieces go in with a firm thumb push? | docs/build/dart_one_evening/DART_ONE_EVENING.pdf page 1 | sided piece through the leg with a screw as |
-|  |  | docs/build/dart_one_evening/DART_ONE_EVENING.pdf page 1 | six-sided piece in the leg, arm on its |
+| `ev_g2` | Question: Did both six-sided pieces go in with a firm thumb push? | docs/build/dart_one_evening/DART_ONE_EVENING.pdf page 2 | sided piece through the leg with a screw as |
+|  |  | docs/build/dart_one_evening/DART_ONE_EVENING.pdf page 2 | six-sided piece in the leg, arm on its |
 | `ev_g2n` | Answer: Scrape the hole, file the piece | kedge/pack_v37/KEDGE_v37_after_the_print.pdf page 5 | firm thumb push |
-| `ev_g3` | Question: Take both caps off. Does the leg swing freely now? | docs/build/dart_one_evening/DART_ONE_EVENING.pdf page 1 | over the nose and back. |
+| `ev_g3` | Question: Take both caps off. Does the leg swing freely now? | docs/build/dart_one_evening/DART_ONE_EVENING.pdf page 2 | over the nose and back. |
 | `ev_g3y` | Answer: A cap presses on it | kedge/pack_v39/img/KEDGE_round11_build_in_pictures.md:62 | That is 2 mm deeper than the outside of the body. |
 |  |  | docs/build/dart_one_evening/REHEARSAL.md:21 | feet of the caps |
-| `ev_g3n` | Answer: Find the shiny spot, file only there | docs/build/dart_one_evening/DART_ONE_EVENING.pdf page 1 | find the shiny spot, file there |
-|  |  | docs/build/dart_one_evening/DART_ONE_EVENING.pdf page 1 | everything else can be built and swung |
-|  |  | docs/build/dart_one_evening/DART_ONE_EVENING.pdf page 1 | swing arms or leg by hand, that breaks the gears |
-| `ev_t1` | Question: Is it the upper tray, right at the end of its way? | docs/build/dart_one_evening/DART_ONE_EVENING.pdf page 1 | then the upper one, which jams at the |
-| `ev_t1y` | Answer: That is right | docs/build/dart_one_evening/DART_ONE_EVENING.pdf page 1 | That is right. |
-| `ev_t2` | Answer: Out again. File the shiny spot | docs/build/dart_one_evening/DART_ONE_EVENING.pdf page 1 | Thumbs only, never a hammer. It stops? Out again, |
-|  |  | docs/build/dart_one_evening/DART_ONE_EVENING.pdf page 1 | six-sided piece in the leg, arm on its |
-| `ev_e1` | Answer: Mark the spot, file the corner to a slope | docs/build/dart_one_evening/DART_ONE_EVENING.pdf page 1 | drill a little, swing again: where the thread |
-|  |  | docs/build/dart_one_evening/DART_ONE_EVENING.pdf page 1 | undone: melted brass, filed corners |
-| `ev_d1` | Answer: Turn the round shafts: flat side up | docs/build/dart_one_evening/DART_ONE_EVENING.pdf page 1 | Then a round shaft does not have its flat side |
-|  |  | docs/build/dart_one_evening/DART_ONE_EVENING.pdf page 1 | Straight down, then 4 mm forward; it stops? |
-| `ev_r1` | Answer: Normal until lid and caps are on | docs/build/dart_one_evening/DART_ONE_EVENING.pdf page 1 | 33 mm wide, to 10 mm thick: they stand in for the motors |
+| `ev_g3n` | Answer: Find the shiny spot, file only there | docs/build/dart_one_evening/DART_ONE_EVENING.pdf page 2 | find the shiny spot, file there |
+|  |  | docs/build/dart_one_evening/DART_ONE_EVENING.pdf page 2 | everything else can be built and swung |
+|  |  | docs/build/dart_one_evening/DART_ONE_EVENING.pdf page 2 | swing arms or leg by hand, that breaks the gears |
+| `ev_t1` | Question: Is it the upper tray, right at the end of its way? | docs/build/dart_one_evening/DART_ONE_EVENING.pdf page 2 | then the upper one, which jams at the |
+| `ev_t1y` | Answer: That is right | docs/build/dart_one_evening/DART_ONE_EVENING.pdf page 2 | That is right. |
+| `ev_t2` | Answer: Out again. File the shiny spot | docs/build/dart_one_evening/DART_ONE_EVENING.pdf page 2 | Thumbs only, never a hammer. It stops? Out again, |
+|  |  | docs/build/dart_one_evening/DART_ONE_EVENING.pdf page 2 | six-sided piece in the leg, arm on its |
+| `ev_e1` | Answer: Mark the spot, file the corner to a slope | docs/build/dart_one_evening/DART_ONE_EVENING.pdf page 2 | drill a little, swing again: where the thread |
+|  |  | docs/build/dart_one_evening/DART_ONE_EVENING.pdf page 2 | undone: melted brass, filed corners |
+| `ev_d1` | Answer: Turn the round shafts: flat side up | docs/build/dart_one_evening/DART_ONE_EVENING.pdf page 2 | Then a round shaft does not have its flat side |
+|  |  | docs/build/dart_one_evening/DART_ONE_EVENING.pdf page 2 | Straight down, then 4 mm forward; it stops? |
+| `ev_r1` | Answer: Normal until lid and caps are on | docs/build/dart_one_evening/DART_ONE_EVENING.pdf page 2 | 33 mm wide, to 10 mm thick: they stand in for the motors |
 |  |  | docs/build/dart_one_evening/REHEARSAL.md:19 | the shafts until the caps are on |
 | `fs_s` | Red page: Hands off the line first. Then ask | docs/next_version/set_before/machine/FIRST_HOUR.md:11 | An adult has opened byda.com.au and shows the spot, 1 m away from any likely line. |
 |  |  | docs/next_version/set_before/machine/FIRST_HOUR.md:11 | glove on the hand that holds the rod. From 6 to 10 in the morning or after 4, hat, water. Nobody in line with the pull. **Stop at 3 kg:** the plastic can snap. |

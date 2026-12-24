@@ -5,6 +5,38 @@
    "free",
    "turned"
   ],
+  "order": [
+   [
+    "locked",
+    "free",
+    "turned"
+   ],
+   [
+    "turned",
+    "free",
+    "locked"
+   ],
+   [
+    "free",
+    "locked",
+    "turned"
+   ],
+   [
+    "turned",
+    "locked",
+    "free"
+   ],
+   [
+    "locked",
+    "free",
+    "turned"
+   ],
+   [
+    "turned",
+    "free",
+    "locked"
+   ]
+  ],
   "rounds": 6,
   "two": [
    7,

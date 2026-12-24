@@ -65,7 +65,7 @@
 **These steps change, all others stay as on page 1:**
 
 - **Step 2, the push.** Put bottle, rod and drill **together** on the scale and add water until it shows the number in the column "Scale". For 1 kg fill the bottle with wet sand.
-- **Step 3, the try.** Set the stand down and let the point touch the ground. Read the number at the edge of the tube: that is your start (0 when 1 cm of the drill's thick end still shows). One hand holds the stand down by the TUBE, never on a leg: a leg breaks at about 1.5 kg (calculated). Two fingers of the other hand turn **at the cap**, without pushing. Read again after 10, 20 and 40 turns and take off the start.
+- **Step 3, the try.** Set the stand down and let the point touch the ground. Read the number at the edge of the tube: that is your start (0 when 1 cm of the drill's thick end still shows). One hand holds the stand down by the TUBE, never on a leg: a leg breaks at about 1.5 kg (calculated). Two fingers of the other hand turn **at the cap**, without pushing. Read again after 10, 20 and 40 turns (take off the start later at home).
 - **Leaning 45 degrees:** push the pencil through the side hole until **12.7 cm** stick out. Screw it fast with the second M3 x 8, gently. Tip the stand over onto two feet and the pencil. Here the start is about **20**, not 0. Stop when the number on the blue rod is 70 (5 cm deep). Not with 1 kg: it would fall over.
 
 | Ground | Stand | Scale | Push | Try 1, mm | Try 2, mm | Try 3, mm |

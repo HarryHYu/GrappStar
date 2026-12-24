@@ -2,7 +2,7 @@
 
 State of 24 December 2026. Many teams wrote here in two days. This page says which paper counts for which question. **Nothing here has been tested yet. Every number is calculated or guessed.**
 
-**For the student:** open only [`docs/student`](../student), envelope 1, and envelope 2 after the drill test. Everything you need from this folder is copied there. You do not have to read anything else here.
+**For the student:** open only [`docs/student`](../student), folder `1_NOW_the_first_three_days`, and `2_AFTER_THE_DRILL_TEST` after the drill test. Everything you need from this folder is copied there. You do not have to read anything else here.
 
 States: *idea* = text and sums. *Drawn* = the shape exists. *Printable* = a print file with time and weight exists. *Tested* = somebody measured it. **No line says tested.**
 
@@ -10,35 +10,35 @@ States: *idea* = text and sums. *Drawn* = the shape exists. *Printable* = a prin
 
 | Question | The paper that counts | State | What the student does |
 |---|---|---|---|
-| Does today's drill pull itself in? | [BITE_TEST](drill_bite/BITE_TEST.md), sums in [DRILL_BITE](drill_bite/DRILL_BITE.md), **predictions to sign first: [EXPECT](drill_bite/expect/EXPECT.md)** | needs no print | **test, first of all** (envelope 1) |
+| Does today's drill pull itself in? | [BITE_TEST](drill_bite/BITE_TEST.md), sums in [DRILL_BITE](drill_bite/DRILL_BITE.md), **predictions to sign first: [EXPECT](drill_bite/expect/EXPECT.md)** | needs no print | **test, first of all** (folder `1_NOW_the_first_three_days`) |
 | What does one drill hold where it stopped? | [PULL_IT_THERE](drill_bite/PULL_IT_THERE.md), the back side of the drill test | needs no print | **3 pulls, right after the drill test,** same garden visit |
-| Which shape holds best in the garden? | [GARDEN_PULL_TEST](anchor_tests/GARDEN_PULL_TEST.md), phone page [HOW_TO](anchor_tests/results/HOW_TO.md) | printable, 5 h (solid) | **print and test** (print now, test on the day your plan names, envelope 2) |
-| What is dangerous in the small tests, and all stop kilos? | [SMALL_TESTS_CARD](../safety/SMALL_TESTS_CARD.md) | ready | **read before the first pull** (envelope 1) |
-| How hard is the ground? | [NAIL_TEST](soil_hardness/NAIL_TEST.md), sums in [HARDNESS](soil_hardness/HARDNESS.md) | needs no print | **test** (envelope 2) |
+| Which shape holds best in the garden? | [GARDEN_PULL_TEST](anchor_tests/GARDEN_PULL_TEST.md), phone page [HOW_TO](anchor_tests/results/HOW_TO.md) | printable, 5 h (solid) | **print and test** (print now, test on the day your plan names, folder `2_AFTER_THE_DRILL_TEST`) |
+| What is dangerous in the small tests, and all stop kilos? | [SMALL_TESTS_CARD](../safety/SMALL_TESTS_CARD.md) | ready | **read before the first pull** (folder `1_NOW_the_first_three_days`) |
+| How hard is the ground? | [NAIL_TEST](soil_hardness/NAIL_TEST.md), sums in [HARDNESS](soil_hardness/HARDNESS.md) | needs no print | **test** (folder `2_AFTER_THE_DRILL_TEST`) |
 | Can the program help the drills without a new part? | [THREE_TRICKS](drill_bite/tricks/THREE_TRICKS.md), sums in [DETAILS](drill_bite/tricks/DETAILS.md) | idea | nothing yet. Drill test first |
 | What would give the drills more push in the first 2 cm? | [MORE_PUSH](drill_bite/MORE_PUSH.md): every way in order, best one: leg out in front and 1 N on the rope | sums | [TABLE_CHECK](drill_bite/TABLE_CHECK.md), 15 minutes with the plastic dart |
-| Does a drill hold at the depth it reached? | [PULL_IT_THERE](drill_bite/PULL_IT_THERE.md) (**test, together with the drill test,** envelope 1), sums in [HOLD_THERE](drill_bite/hold_there/HOLD_THERE.md) | sums | nothing |
+| Does a drill hold at the depth it reached? | [PULL_IT_THERE](drill_bite/PULL_IT_THERE.md) (**test, together with the drill test,** folder `1_NOW_the_first_three_days`), sums in [HOLD_THERE](drill_bite/hold_there/HOLD_THERE.md) | sums | nothing |
 | What happens in the hole, second by second? | [LIFE_OF_THE_HOLE](drill_bite/timeline/LIFE_OF_THE_HOLE.md). It corrects THREE_TRICKS: a steady rope helps more than turning longer | idea | nothing |
 | Which garden piece breaks first, and how do I see it? | [HANDS](anchor_tests/hands/HANDS.md) | calculated | nothing. The stops on the pieces count |
 | How do I get a piece out that still holds? | [WAY_OUT](anchor_tests/hands/WAY_OUT.md) | calculated, not tried | nothing. The order stands on GARDEN_DAY and in the 12 pictures |
 | How much does turning help in real earth? | [TURNING](drill_bite/turning/TURNING.md) | sums and other people's measurements | nothing |
 | How much does the dart hold at the depth it reaches, beside a peg and a scoop? | [HOLD_THERE](drill_bite/hold_there/HOLD_THERE.md) | sums and other people's measurements | nothing |
-| How do I see on the evening what came out? | [EVENING_CHART](anchor_tests/EVENING_CHART.pdf), a page for a pencil | ready | fill in after each garden morning (envelope 2) |
+| How do I see on the evening what came out? | [EVENING_CHART](anchor_tests/EVENING_CHART.pdf), a page for a pencil | ready | fill in after each garden morning (folder `2_AFTER_THE_DRILL_TEST`) |
 | Which holes are left in our proofs? | [PROOF_HOLES](proof_holes/PROOF_HOLES.md) | list | nothing |
-| How does the whole garden day run, minute by minute? | [GARDEN_DAY](test_days/GARDEN_DAY.md) | ready | read it the evening before, both (envelope 2) |
+| How does the whole garden day run, minute by minute? | [GARDEN_DAY](test_days/GARDEN_DAY.md) | ready | read it the evening before, both (folder `2_AFTER_THE_DRILL_TEST`) |
 | The garden has to wait. What can I test in a planter on the terrace? | [BUCKET_DAY](test_days/BUCKET_DAY.md), the sums: [bucket](test_days/bucket/README.md) | ready, nobody has done it | only if the garden has to wait. It does not replace a garden morning |
 | Do 18 pulls fit into one morning, and what goes wrong? | [SLOW_MOTION](anchor_tests/SLOW_MOTION.md) | played on paper, all guesses | nothing. The repairs are in the sheets |
 | What do I do with my hands in the first round? | [STRIP](anchor_tests/strip/STRIP.pdf), 12 pictures on one page | ready | take it into the garden with GARDEN_DAY |
-| Which drill end bites better? | [DRILL_ENDS_TEST](drill_bite/plate/DRILL_ENDS_TEST.md) | printable, 1.9 h | only after HALF or NO (envelope 2) |
-| What does the drill test decide? | [THREE_DOORS](../report/after_the_drill_test/THREE_DOORS.pdf) and one of three plans | ready | **read after the drill test** (envelope 2) |
+| Which drill end bites better? | [DRILL_ENDS_TEST](drill_bite/plate/DRILL_ENDS_TEST.md) | printable, 1.9 h | only after HALF or NO (folder `2_AFTER_THE_DRILL_TEST`) |
+| What does the drill test decide? | [THREE_DOORS](../report/after_the_drill_test/THREE_DOORS.pdf) and one of three plans | ready | **read after the drill test** (folder `2_AFTER_THE_DRILL_TEST`) |
 
 ## Then: the next anchor
 
 | Question | The paper that counts | State | What the student does |
 |---|---|---|---|
-| Which light anchor for dry sand? | [ONE_SCOOP](one_scoop/ONE_SCOOP.md), sheet [TEST_SHEET](one_scoop/TEST_SHEET.pdf) | printable, 1.4 h small, 4.4 h big | print and test only with dry sand in reach (envelope 2) |
-| Does a small scoop dig in at all? | [TABLE_TEST in table_test](table_test/TABLE_TEST.md), one page: [TABLE_TEST_SHEET](table_test/TABLE_TEST_SHEET.pdf). Indoors, in a tin of salt | printable, 1.4 h | **print and test before the big scoop,** only with dry sand in reach (envelope 2). Its result can say "do not print the big one" |
-| How much pull does a stuck cart need, and does the scoop beat it? | [SAND_DAY](which_ground/SAND_DAY.md), page 1 | printable (the same scoop) | test only with dry sand in reach (envelope 2) |
+| Which light anchor for dry sand? | [ONE_SCOOP](one_scoop/ONE_SCOOP.md), sheet [TEST_SHEET](one_scoop/TEST_SHEET.pdf) | printable, 1.4 h small, 4.4 h big | print and test only with dry sand in reach (folder `2_AFTER_THE_DRILL_TEST`) |
+| Does a small scoop dig in at all? | [TABLE_TEST in table_test](table_test/TABLE_TEST.md), one page: [TABLE_TEST_SHEET](table_test/TABLE_TEST_SHEET.pdf). Indoors, in a tin of salt | printable, 1.4 h | **print and test before the big scoop,** only with dry sand in reach (folder `2_AFTER_THE_DRILL_TEST`). Its result can say "do not print the big one" |
+| How much pull does a stuck cart need, and does the scoop beat it? | [SAND_DAY](which_ground/SAND_DAY.md), page 1 | printable (the same scoop) | test only with dry sand in reach (folder `2_AFTER_THE_DRILL_TEST`) |
 | What to do in the evening after the sand? | [SAND_EVENING](which_ground/SAND_EVENING.md) | half a page, about 25 minutes (a guess) | do it on the evening of sand morning 1 |
 | What would somebody from field robotics ask back after 18 pulls? | [ASKED_BACK](which_ground/ASKED_BACK.md) | ten questions with the gaps, nobody was asked | read it before showing the result |
 | After how many turns can a rover not back out any more? | [POINT_OF_NO_RETURN](who_gets_stuck/point_of_no_return/POINT_OF_NO_RETURN.md), sheet [TURN_TEST](who_gets_stuck/point_of_no_return/TURN_TEST.pdf) | needs a cart and dry sand | nothing yet |
@@ -82,7 +82,7 @@ States: *idea* = text and sums. *Drawn* = the shape exists. *Printable* = a prin
 | Which system for a rover of 2 to 10 kg? | [SYSTEM_SUM](SYSTEM_SUM.md), as a picture: [map](system_sum/map/README.md) | idea | nothing |
 | Which system for a robot of 17 kg, and **in which order are all tests done?** | [NEXT_VERSION](NEXT_VERSION.md), section 7. What is a guess in it: [CHECK](CHECK.md) | idea | nothing |
 | How well does a small screw hold, compared with measured ones? | [hold_checked](set_before/hold_checked/README.md) | 44 pulls measured by others | nothing |
-| A small machine that sets a screw before the crossing? | [MACHINE](set_before/machine/MACHINE.md), its first small test: [FIRST_HOUR](set_before/machine/FIRST_HOUR.md), 46 minutes of printing: **test it in a free hour (envelope 1)**. Two attacks on it: [forces](set_before/attack_forces/ATTACK.md), [hands](set_before/attack_hands/ATTACK_HANDS.md) | drawn | nothing yet |
+| A small machine that sets a screw before the crossing? | [MACHINE](set_before/machine/MACHINE.md), its first small test: [FIRST_HOUR](set_before/machine/FIRST_HOUR.md), 46 minutes of printing: **test it in a free hour (folder `1_NOW_the_first_three_days`)**. Two attacks on it: [forces](set_before/attack_forces/ATTACK.md), [hands](set_before/attack_hands/ATTACK_HANDS.md) | drawn | nothing yet |
 | How does a robot set its own screw? | [CONCEPT](CONCEPT.md) | drawn | nothing |
 | A launcher under 1 kg? | [ROUND2](light_launcher/round2/ROUND2.md). Its first small test: [FIRST_HOUR](light_launcher/round2/FIRST_HOUR.md). The study before it: [LIGHT_LAUNCHER](light_launcher/LIGHT_LAUNCHER.md) | drawn, first small piece printable | nothing. No spring before the police have answered |
 | The hand winch alone pulls a stuck cart? | [WINCH_RESCUE](winch_rescue/README.md), what fails first: [HANDS](winch_rescue/HANDS.md) | printable, 1.9 h, needs launcher plate 1 | nothing yet. Not on the sand mornings any more |
@@ -90,9 +90,9 @@ States: *idea* = text and sums. *Drawn* = the shape exists. *Printable* = a prin
 | How far must a scoop be thrown? | [HOW_FAR](light_launcher/round2/HOW_FAR.md) | idea | nothing |
 | Stop today's launcher and take a shorter way? | [HALF_WAY](light_launcher/HALF_WAY.md) | idea | nothing before 15 January |
 | Print today's launcher faster? | [FASTER](faster_print/FASTER.md): choose "Bambu PLA Basic" if the roll says so. The plates and their order stay as in [START_HERE](../build/START_HERE.md) | printable | nothing (it is in the sheets) |
-| Settings, time and weight of each print file? | [PRINT_THESE_NEXT](faster_print/PRINT_THESE_NEXT.pdf), all files in [one zip](faster_print/Print_these_next.zip), faults found in the files: [FINDINGS](faster_print/attack/FINDINGS.md). **When** to print what: the envelopes decide, not this page | printable | in envelope 1. First the garden pieces, then the white card. After that your plan decides |
-| The first black print | [BLACK_PLASTIC](faster_print/BLACK_PLASTIC.md) | printable, 44 min | later (envelope 5) |
-| What if a long launcher print fails, and is there enough plastic? | [PRINT_DOCTOR](faster_print/doctor/PRINT_DOCTOR.pdf), six long plates cut into smaller prints; the reasons: [DOCTOR](faster_print/doctor/DOCTOR.md) | printable, not printed yet | later, with the launcher (from envelope 3 on) |
+| Settings, time and weight of each print file? | [PRINT_THESE_NEXT](faster_print/PRINT_THESE_NEXT.pdf), all files in [one zip](faster_print/Print_these_next.zip), faults found in the files: [FINDINGS](faster_print/attack/FINDINGS.md). **When** to print what: the folders decide, not this page | printable | in folder `1_NOW_the_first_three_days`. First the garden pieces, then the white card. After that your plan decides |
+| The first black print | [BLACK_PLASTIC](faster_print/BLACK_PLASTIC.md) | printable, 44 min | later (folder `5_LATER_springs_and_shots`) |
+| What if a long launcher print fails, and is there enough plastic? | [PRINT_DOCTOR](faster_print/doctor/PRINT_DOCTOR.pdf), six long plates cut into smaller prints; the reasons: [DOCTOR](faster_print/doctor/DOCTOR.md) | printable, not printed yet | later, with the launcher (from folder `3_NEXT_dart_and_winch` on) |
 | Does anybody need this? | [CASES](who_gets_stuck/CASES.md): 25 stuck robots, only 3 in loose soil. One page: [WHO_GETS_STUCK](who_gets_stuck/WHO_GETS_STUCK.pdf) | read from public pages | nothing. Read before you talk to judges |
 | What would have helped these 25 robots? | [WHAT_WOULD_HELP](who_gets_stuck/what_would_help/WHAT_WOULD_HELP.md) | one person's judgement | nothing. A question to think about, not a plan |
 | Moon and Mars? | [MOON_MARS](moon_mars/MOON_MARS.md), one page: [JUDGE_SUMMARY](moon_mars/JUDGE_SUMMARY.md) | idea | nothing |
@@ -111,12 +111,13 @@ States: *idea* = text and sums. *Drawn* = the shape exists. *Printable* = a prin
 | The report | [GrappStar_Report](../report/GrappStar_Report.md) | draft | later: say it in your own words |
 | A paper for scientists | [paper](../report/paper/README.md) | draft | nothing |
 
-## In no envelope: print it when you need it
+## In no folder: print it when you need it
 
-Every sheet of the envelopes was asked: who holds it, when, and what happens if it is missing? These went out. The list with the reasons and all safety sentences: [ENVELOPES_CUT](../review/attack_beginner/ENVELOPES_CUT.md).
+Every sheet of the student's folder was asked: who holds it, when, and what happens if it is missing? These went out. The list with the reasons and all safety sentences: [ENVELOPES_CUT](../review/attack_beginner/ENVELOPES_CUT.md).
 
 | Sheet | Where | When you need it |
 |---|---|---|
+| The first week alone: three prints, their sheets, nothing else | [First_week.zip](faster_print/First_week.zip), its page: [FIRST_WEEK](faster_print/FIRST_WEEK.pdf). Its two joined sheets: [Drill_test](faster_print/first_week/Drill_test.pdf), [Garden_pull](faster_print/first_week/Garden_pull.pdf) | until 28 December |
 | All print files on one page, with time and weight | [PRINT_THESE_NEXT](faster_print/PRINT_THESE_NEXT.pdf), page 2, also in the zip | at the computer |
 | What a print looks like after 20 minutes, 1 hour, half way, at the end | [WHAT_IT_SHOULD_LOOK_LIKE](faster_print/look/WHAT_IT_SHOULD_LOOK_LIKE.pdf), also in the zip | next to the printer |
 | What to do when a print goes wrong | [PRINT_THESE_NEXT](faster_print/PRINT_THESE_NEXT.pdf), page 3, also in the zip | when a print looks odd |
@@ -141,7 +142,7 @@ Every sheet of the envelopes was asked: who holds it, when, and what happens if 
 | [ANCHOR_C](anchor_c/ANCHOR_C.md) and its test sheet | [ONE_SCOOP](one_scoop/ONE_SCOOP.md) | how the shape was found |
 | [ANCHOR_A](anchor_a/ANCHOR_A.md), section 6 (the test) | [ONE_SCOOP](one_scoop/ONE_SCOOP.md) | the wide head, for a comparison later; sums in [APPENDIX](anchor_a/APPENDIX.md) |
 | [LIGHT_SET](anchor_a/LIGHT_SET.md), steps 1 to 4 | [one_scoop/TEST_SHEET](one_scoop/TEST_SHEET.pdf), [SAND_DAY](which_ground/SAND_DAY.md) | the table of what is owned |
-| [WEEKEND_TEST](tests/WEEKEND_TEST.md) | envelope 1, and the order in [NEXT_VERSION](NEXT_VERSION.md), section 7 | the big screw, for a 17 kg robot |
+| [WEEKEND_TEST](tests/WEEKEND_TEST.md) | folder `1_NOW_the_first_three_days`, and the order in [NEXT_VERSION](NEXT_VERSION.md), section 7 | the big screw, for a 17 kg robot |
 | [FILMING_PLAN](../report/FILMING_PLAN.md) | [FILMING_PLAN_2](../report/FILMING_PLAN_2.md) | nothing for now |
 | [PLAN_B](light_launcher/PLAN_B.md) (steel springs instead of rubber) | [ROUND2](light_launcher/round2/ROUND2.md), it uses one steel spring | the comparison of the springs |
 

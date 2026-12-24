@@ -9,6 +9,10 @@
 # (tried with 17 kinds of old folders: scripts/test_get.py). The folder is GrappStar in your home folder.
 # For tests only: GRAPPSTAR_DIR, GRAPPSTAR_URL and GRAPPSTAR_BRANCH change the folder, the address and the branch.
 
+# The Mac has bash 3.2 and BSD tools: no mapfile, no "timeout", no "mktemp" without a name, no GNU options of sed, cut, paste, sort, stat.
+# One byte is one letter in here: else BSD sort, cut and tr stop at a file name with a strange letter ("Illegal byte sequence").
+export LC_ALL=C
+
 JETSON="jetson jetson_smart firmware scripts"
 MAC="docs/student docs/build docs/safety docs/next_version docs/learn docs/report docs/review docs/rover docs/test_runs base/print_sets base/stages base/spec base/out/d51/physics kedge/pack_v37 kedge/pack_v38 kedge/soil kedge/fw firmware testkit jetson jetson_smart systest scripts"
 
@@ -48,16 +52,22 @@ packet() { g -c fetch.negotiationAlgorithm=noop fetch -q origin --no-tags --no-w
 # a name beside the folder that is still free
 free() { local f="${dir}_$1"; while [ -e "$f" ]; do f="${f}er"; done; printf '%s' "$f"; }
 
+# a name as it must be typed: with quotes when there is a blank in it
+quoted() { case "$1" in *[!A-Za-z0-9_./-]*) printf "'%s'" "$1" ;; *) printf '%s' "$1" ;; esac; }
+
+# what lies in a folder besides git and the files that the Mac's Finder leaves everywhere
+inside() { ls -A "$1" 2>/dev/null | grep -v -x -e .git -e .DS_Store -e .localized; }
+
 # own work is in the way: say so, change nothing, one line to type
-mine() { stop "$1 Nothing was changed. Type: mv $dir $(free mine)   Then the same line again. Your own files are then in the folder $(basename "$(free mine)")."; }
+mine() { stop "$1 Nothing was changed. Type: mv $(quoted "$dir") $(quoted "$(free mine)")   Then the same line again. Your own files are then in the folder $(basename "$(free mine)")."; }
 
 # files in an old folder that the project does not know, or that were changed; at most a dozen names
 own_files() {
-  local t; t="$(mktemp)" && rm -f "$t"
+  local t="${TMPDIR:-/tmp}/get_index.$$"; rm -f "$t"
   ( cd "$1" && if git rev-parse -q --verify HEAD >/dev/null; then
       GIT_INDEX_FILE="$t" git read-tree HEAD 2>/dev/null
       { GIT_INDEX_FILE="$t" git ls-files -o --directory; export GIT_INDEX_FILE="$t"; $(command -v timeout >/dev/null && echo timeout 120) git update-index -q --refresh >/dev/null; GIT_INDEX_FILE="$t" git diff-files --name-only --diff-filter=M; } 2>/dev/null
-    else ls -A | grep -vx .git; fi ) | sort -u | head -n 12
+    else inside .; fi ) | grep -v -e "^\.DS_Store$" -e "/\.DS_Store$" | sort -u | head -n 12
   rm -f "$t" "$t.lock"
 }
 
@@ -78,6 +88,26 @@ keep_yours() {
 
 # writes all files as they are in the newest state, only for a folder in which nobody has changed anything yet
 fresh() { GIT_LFS_SKIP_SMUDGE=1 g read-tree --reset -u HEAD; }
+
+# what to open first. Only files that are really there
+next_step() {
+  local f q name; q="$(quoted "$dir")"
+  say ""
+  if [ "$1" = jetson ]; then
+    say "What now? Webcam in, then type:   python3 $q/jetson_smart/start.py check"
+    say "A Claude works on this Jetson? It reads this first: $dir/jetson/FOR_THE_CLAUDE_ON_THE_JETSON.md"
+    return
+  fi
+  say "What now? Type one of these lines, the file opens by itself:"
+  while IFS='|' read -r f name; do
+    [ -e "$f" ] && say "   $name:" && say "      open $q/$f"
+  done <<EOF
+docs/build/today_page/today.html|Every morning, what to do today
+docs/student/0_THE_THIN_FOLDER.pdf|On paper, the thin folder with all you need for now
+docs/next_version/faster_print/print_these_next/00_READ_THIS_FIRST.pdf|The 3D printer, read this page first, the print files lie beside it
+docs/student|All sheets, in envelopes
+EOF
+}
 
 # which folders are on the disk
 cone() {
@@ -104,13 +134,13 @@ main() {
     stop "the Mac first needs a small helper from Apple. A window opens: press Install, wait until it is done, then type the same line again."
   fi
   command -v git >/dev/null || stop "the program git is missing. Type: sudo apt install git   Then the same line again."
-  if [ -e "$dir" ] && [ ! -e "$dir/.git" ] && [ -n "$(ls -A "$dir" 2>/dev/null)" ]; then
+  if [ -e "$dir" ] && [ ! -e "$dir/.git" ] && [ -n "$(inside "$dir")" ]; then
     stop "there is already a folder $dir that did not come from here. Give it another name, then type the same line again."
   fi
 
   # an older try that was not finished (Ctrl C, "checkout failed"), or a git folder of somebody else: it goes aside, nothing in it is changed or deleted
   local aside=""
-  if [ -e "$dir/.git" ] && [ ! -e "$dir/.git/get_not_done" ] && [ -n "$(ls -A "$dir" | grep -vx .git)$(git -C "$dir" rev-parse -q --verify HEAD)" ]; then
+  if [ -e "$dir/.git" ] && [ ! -e "$dir/.git/get_not_done" ] && [ -n "$(inside "$dir")$(git -C "$dir" rev-parse -q --verify HEAD)" ]; then
     if [ -z "$(git -C "$dir" ls-files | head -n 1)" ] || ! git -C "$dir" rev-parse -q --verify HEAD >/dev/null || { [ "$(git -C "$dir" config core.sparseCheckout)" != true ] && [ "$(git -C "$dir" ls-files -d | grep -c .)" -gt 100 ]; }; then
       aside="$(free old)"
       mv "$dir" "$aside" || stop "I cannot rename the folder $dir."
@@ -153,7 +183,7 @@ main() {
   fi
   if [ $new = no ] && [ "$(git config core.sparseCheckout)" != true ]; then
     say "   This is a copy of the whole project. It stays as it is and only gets the newest files. That can take long."
-    say "   Rather a small new one? Hold Ctrl, tap C. Type: mv $dir $(free mine)   Then the same line again."
+    say "   Rather a small new one? Hold Ctrl, tap C. Type: mv $(quoted "$dir") $(quoted "$(free mine)")   Then the same line again."
     folders=""
   fi
   [ $new = yes ] && : >.git/get_not_done
@@ -215,6 +245,7 @@ main() {
   say ""
   say "DONE. Everything is in $dir, state of $(git log -1 --format=%cd --date=format:'%d %B %Y, %H:%M')."
   say "Type the same line again whenever you want the newest files."
+  next_step "$kind"
 }
 
 main "$@"

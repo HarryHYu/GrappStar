@@ -337,12 +337,14 @@ def run(files, root, look=False, replace=False, day=None):
         raise Stop(f"Something went wrong in the program, not in your test ({type(e).__name__}: {e}). Nothing was changed. Send this line and your file to the chat.") from e
     still = [i for i, l in enumerate(open(P.report, encoding="utf-8").read().splitlines(), 1) if SAID_BEFORE.search(l)]
     o = show(L)[1:] + small(said) + ["", "QUESTIONS FOR YOU (write the answers into your logbook, in your own words)"] + ["- " + x for x in list(dict.fromkeys(x for q in L if q["key"] in mine for x in ASK[q["key"]]))[:3]] + ["", "WHAT I WROTE", "- Open this: docs/report/measured/FACTS.html" + (f". Your plan now: {PLANS[plan]}" if plan else ""), "- The report has the facts before Appendix D. Its PDF is not new yet: python3 docs/report/make_report.py --pdf-only", "- How good our guesses were: docs/report/predictions/RESULT.md" if not trouble else "- " + trouble]
+    if "garden" in mine: o += ["- Is your number normal? Your middle pulls beside pulls that others measured. Two commands, they draw the picture and the page anew:"] + ["    " + c for c in NORMAL]
     if still: o.append(f"- The report still says that nothing was tested, in line {', '.join(map(str, still[:6]))}. Ask the chat to change that, I do not touch it.")
     return "\n".join(o + ["- Wrong file? python3 scripts/after_a_test.py --undo", "", "I do not write your competition text. These are facts and questions, the words are yours."])
+NORMAL = ("python3 docs/report/is_it_normal/picture.py", "python3 docs/report/is_it_normal/make_page.py")      # only named, not run: they write beside themselves, --undo could not take that back, and the page needs a browser program
 def undo(root):
-    P = Places(root); N_ = sorted(int(x) for x in os.listdir(P.undo) if x.isdigit()) if os.path.isdir(P.undo) else []
+    P = Places(root); pulls = sha(P.garden); N_ = sorted(int(x) for x in os.listdir(P.undo) if x.isdigit()) if os.path.isdir(P.undo) else []
     if not N_: raise Stop("There is nothing to take back.")
-    n = back(P, os.path.join(P.undo, str(N_[-1]))); return f"Taken back: {', '.join(n) or 'the last run'}. Everything is as it was before. Your own file is untouched." + (f" {len(N_) - 1} older run{'s' if len(N_) > 2 else ''} could be taken back too." if len(N_) > 1 else "")
+    n = back(P, os.path.join(P.undo, str(N_[-1]))); return f"Taken back: {', '.join(n) or 'the last run'}. Everything is as it was before. Your own file is untouched." + (" Did you draw the page \"Is my number normal?\" already? Then draw it once more: " + ", then ".join(NORMAL) + "." if sha(P.garden) != pulls else "") + (f" {len(N_) - 1} older run{'s' if len(N_) > 2 else ''} could be taken back too." if len(N_) > 1 else "")
 def main(argv=None):
     a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter); a.add_argument("files", nargs="*"); a.add_argument("--undo", action="store_true"); a.add_argument("--look", action="store_true"); a.add_argument("--replace", action="store_true"); a.add_argument("--pdf", action="store_true"); a.add_argument("--day"); a.add_argument("--root", default=CODE, help=argparse.SUPPRESS); o = a.parse_args(argv)
     try:

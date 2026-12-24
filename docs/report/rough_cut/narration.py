@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""The spoken text of both films: NARRATION.md and NARRATION.pdf.   kedge/.venv/bin/python docs/report/rough_cut/narration.py
-Every start second is worked out: 140 words a minute, 0.35 s between two sentences. The script stops when a part does not fit into its picture."""
+"""What may be said in both films, as facts and questions: NARRATION.md and NARRATION.pdf.   kedge/.venv/bin/python docs/report/rough_cut/narration.py
+Every start second and the room for words are worked out: 140 words a minute. No finished sentences: the students say it in their own words."""
 import os
 import re
 import sys
@@ -8,55 +8,57 @@ import sys
 import rough_cut as r
 
 H = os.path.dirname(os.path.abspath(__file__)); PACE, GAP, HEAD = 140 / 60, 0.35, 0.3
-SAY = {"[day]": 3, "[what is different]": 5, "[number]": 2, "[your next test]": 3, "[your words]": 6, "[why, 5 words]": 5, "[names]": 5}      # how many words such a gap needs when it is spoken
-LONG = {"1.rover_hero": "Rovers get stuck in soft ground. Nobody can push them.", "1.c_flight2": "Our idea is a small anchor on a rope.", "1.e_drills2": "It drills in, a winch pulls. This is simulated.",
-        "2.hand": "This is our model, the dart. It is sixteen centimetres long. It is a plain plastic test print from our own printer.",
-        "2.k_glass": "This is an animation of the inside: two batteries, a small computer and four motors.",
-        "2.leg": "The dart can land on its back. Then this leg turns it over. Here I move it by hand, no motor is running.",
-        "2.m_glass_launcher": "This animation shows the launcher. Springs throw the dart, a winch winds in the rope.",
-        "2.parts": "These parts are real, filmed on [day]. The rest is still a drawing.",
-        "3.drill150": "Does the drill pull itself in? I push with only one hundred and fifty grams.", "3.drill1kg": "Now the same drill [what is different], in a fresh spot.",
-        "3.t1": "With the small push: [number] millimetres. The second way: [number] millimetres.",
-        "3.setup": "How much does the soil hold? We pulled [number] shapes. We wrote down our guess before the first pull.",
-        "3.pull": "I pull slowly until the ground lets go. The highest number on the scale counts. I film every pull, also the bad ones. This one is from [day].",
-        "3.t2": "For the long screw we calculated six point one kilos. We measured [number] kilos, on [day].",
-        "3.rod": "This rod shows how hard the soil is. The kitchen scale shows the push.",
-        "4.fail": "This went wrong. We expected [your words]. What happened was [your words]. We keep this film, because it teaches us the most.",
-        "4.t1": "The reason is [your words]. We know it because we measured [number] on [day].",
-        "5.next_ways": "These are three ideas for the next version. They are only drawings.", "5.next": "The next test is on [day]. The ground decides, not the computer.",
-        "6.print": "We set the goals and made the choices. We printed the parts and put them together.", "6.measure": "We did the tests in the garden. Every number on the form is from us.",
-        "6.t1": "An AI tool made most of the drawings, programs and sums. We found mistakes in its work: [your words].",
-        "6.talk": "What does not work yet: nothing has been fired. No rover has been pulled free. The whole dart was never tested in soil.",
-        "6.t2": "This was GrappStar. Next: [your next test].",
-        "3.table": "A small scoop in a tin of salt. A cup of fifty grams pulls at it. Does it hold?",
-        "3.x_small": "It held in [number] of ten tries. Our guess was six.",
-        "3.locked": "This cart is stuck in dry sand. Its wheels are locked. We pull slowly.", "3.free": "The same cart, just as deep. Now the wheels can turn.",
-        "3.x_locked": "Locked, it took [number] kilos. Free, it took [number] kilos.", "3.scoop": "This scoop is one idea for the next anchor. Watch if it digs in.",
-        "5.what_works": "This map is for dry sand: what works for which rover. It is calculated, not tested."}
+# For every picture: what is true, with how we know it, and one question. NO finished sentence to read aloud: the competitions want the student's own words.
+LONG = {"1.rover_hero": ("25 public reports of stuck robots read: 3 in loose soil, 9 on hard things, 5 in mud. The picture is made by the computer.", "What is the problem, and for whom?"),
+        "1.c_flight2": ("The idea: a small anchor on a rope. The flight is calculated, nothing was thrown.", "What is the idea, in one breath?"),
+        "1.e_drills2": ("How it should drill in. Calculated. By the sums the drills mostly stop near the top in settled soil.", "How do you tell people that this is not filmed?"),
+        "2.hand": ("Printed: the dart, 16 cm long, a plain plastic test print.", "What is it, and what is it for?"),
+        "2.k_glass": ("Drawn: two batteries, a small computer, four motors. They are not in the plastic dart.", "What should go inside, and why?"),
+        "2.leg": ("It may land on its back. The leg should turn it over. In the clip a hand moves it, no motor runs.", "What does your hand show here, and what not?"),
+        "2.m_glass_launcher": ("Drawn: springs should throw the dart, a winch should wind in the rope. Nothing was fired.", "How should it work?"),
+        "2.parts": ("Printed: only the parts in the clip, filmed on [day]. The rest is a drawing.", "Which part is it, and what should it do?"),
+        "3.drill150": ("Push: 150 g. By the sums the dart itself has only 26 g, about 50 g with its leg out in front.", "What do you want to know here?"),
+        "3.drill1kg": ("The same drill in a fresh spot. Changed: [what is different].", "What did you change, and why?"),
+        "3.t1": ("Measured on [day]: [number] mm with the small push, [number] mm the second way.", "What does the difference tell you?"),
+        "3.setup": ("Shapes pulled: [number]. The guess was written down before the first pull.", "Why write the guess first?"),
+        "3.pull": ("Pulled slowly until the ground lets go. The highest number on the scale counts, bad pulls too. Filmed on [day].", "How do you measure what the soil holds?"),
+        "3.t2": ("Long screw. Guess, calculated: 6.1 kg, from 1.1 to 11. Measured: [number] kg, on [day].", "How far was the guess off?"),
+        "3.rod": ("Rod and kitchen scale show how hard the soil is. They do not show what an anchor holds.", "Why does the hardness matter?"),
+        "4.fail": ("Your own case: what you expected, what happened, on [day].", "What surprised you?"),
+        "4.t1": ("A reason needs a measured number: [number], on [day]. No number? Then it is only what you think.", "Why did it go wrong, and how do you know?"),
+        "5.next_ways": ("Three drawings for the next version. None of them is built.", "Which one would you try, and why?"),
+        "5.what_works": ("A map for dry sand, which help for which rover. Calculated, not tested.", "What does the map say about your idea?"),
+        "5.next": ("The next test, on [day]. Only one you really plan.", "Which question does it answer?"),
+        "6.print": ("By hand: printing, cleaning and fitting the parts. Goals and choices came from the student.", "Who of you did what?"),
+        "6.measure": ("Every number on the form comes from a pull or a try on film.", "How can others check your numbers?"),
+        "6.t1": ("An AI tool made most of the drawings, programs and sums. Mistakes found in its work: [your words].", "Where did you not believe the tool, and who was right?"),
+        "6.talk": ("Nothing fired. No rover pulled free. The whole dart not tested in soil.", "What does not work yet, and what do you not know?"),
+        "6.t2": ("Name of the project: GrappStar. Next: [your next test].", "What should people remember?"),
+        "3.table": ("A small scoop in a tin of salt, pulled by a cup of 50 g.", "When does a try count as a yes?"),
+        "3.x_small": ("Held in [number] of 10 tries. Guess before: 6 of 10.", "Was the guess good?"),
+        "3.locked": ("A cart of 5 kg, sunk in dry sand, wheels locked.", "What is like a real stuck rover here, and what not?"),
+        "3.free": ("The same cart, just as deep, wheels free.", "What do you change, and what stays the same?"),
+        "3.x_locked": ("Highest pull, measured on [day]: locked [number] kg, free [number] kg.", "What does that mean for a stuck rover?"),
+        "3.scoop": ("One idea for the next anchor. If it digs in is what the clip shows.", "What do you look at first?")}
 LONG["1.g_home3"] = LONG["1.rover_hero"]
-SHORT = {"1.rover_hero": "Rovers get stuck. Nobody can push them.", "1.g_home3": "Rovers get stuck. Nobody can push them.", "1.hand": "This is an anchor for stuck rovers.", "1.t1": "A rover is stuck. Who pulls it?",
-         "1.c_flight2": "GrappStar throws an anchor on a rope.", "1.e_drills2": "It drills in, a winch pulls. This is simulated.", "2.hand": "This is our model, for rovers where nobody can go.", "2.leg": "This leg turns it over. Here I move it by hand.",
-         "3.drill150": "Does the drill pull itself in? I push with only one hundred and fifty grams.", "3.pull": "How much does the soil hold? I pull until it lets go.",
-         "3.t1": "It held [number] kilos, [day].", "4.fail": "This failed: [why, 5 words].", "5.t1": "Nothing fired yet. Next: [your next test].", "6.t1": "We print and test, an AI tool calculated.", "6.names": "We are [names]."}
-
-
-def count(t):
-    n = 0
-    for g, k in SAY.items(): n += k * t.count(g); t = t.replace(g, " ")
-    assert "[" not in t, t
-    return n + len([w for w in t.split() if re.search(r"\w", w)])
+SHORT = {k: LONG[k] for k in ("1.c_flight2", "1.e_drills2", "2.hand", "2.leg", "3.drill150", "3.pull", "4.fail")}
+SHORT.update({"1.rover_hero": ("A computer picture, this rover is not really stuck.", "What is the problem?"), "1.g_home3": ("A computer film, no rover is stuck in it.", "What is the problem?"),
+              "1.hand": ("Printed: a plastic model of the anchor.", "What is it for?"), "1.t1": ("Your question to the people who watch.", "Who should help a stuck rover?"),
+              "3.t1": ("Measured: [number] kg, on [day].", "What did you measure?"), "5.t1": ("Nothing fired yet. Next: [your next test].", "What comes next?"),
+              "6.t1": ("Printed and tested by hand. Drawn and calculated with an AI tool.", "Who did what?"), "6.names": ("[names], as on the card.", "Who are you?")})
+READY = re.compile(r"\b(?:I|[Ww]e|[Oo]ur|[Mm]y) ")                # a sentence that somebody could simply read aloud
 
 
 def plan(cut, words, ids=None):
-    """-> rows (second, seconds, sentence, what is seen); stops when a part is too long"""
+    """-> rows (second, seconds, what is true, the question, room for so many words, what is seen); stops when a picture has no facts or when a finished sentence comes back"""
     out, t, i = [], 0.0, 0; ids = ids or r.sid(cut)
     for title, p in cut:
         for s in p:
             if ids[i] in words:
-                at = t + HEAD; seen = dict(card=lambda: "your shot " + chr(65 + [*r.SHOT, *r.EXTRA].index(s[1])), film=lambda: "computer animation", picture=lambda: "computer picture", text=lambda: "text on the screen")[s[0]]()
-                for q in re.split(r"(?<=[.?!]) ", words[ids[i]]): d = count(q) / PACE; out.append((at, d, q, seen, title)); at += d + GAP
-                assert at - GAP <= t + r.dur(s) + 0.01, (words[ids[i]], f"needs {at - GAP - t:.1f} s, has {r.dur(s)} s")
-            else: assert ids[i].endswith(".title"), ("a picture without words", ids[i])
+                seen = dict(card=lambda: "your shot " + chr(65 + [*r.SHOT, *r.EXTRA].index(s[1])), film=lambda: "computer animation", picture=lambda: "computer picture", text=lambda: "text on the screen")[s[0]]()
+                fact, ask = words[ids[i]]; assert not READY.search(fact + ask), ("facts only, no sentence to read aloud", fact, ask); assert ask.endswith("?"), ask
+                out.append((t + HEAD, r.dur(s) - HEAD - GAP, fact, ask, int((r.dur(s) - HEAD - GAP) * PACE), seen))
+            else: assert ids[i].endswith(".title"), ("a picture without facts", ids[i])
             t += r.dur(s); i += 1
     return out
 
@@ -65,30 +67,30 @@ def clock(a): return f"{int(a // 60)}:{a % 60:04.1f}"
 
 
 def say(cut, nm, ids=None):
-    """the spoken text for exactly this film, as plain text"""
-    return "The student rewrites this in their own words. Start each sentence at its second.\n\n" + "\n".join(f"{clock(a)}  {q}" for a, _, q, _, _ in plan(cut, LONG if nm == "long" else SHORT, ids)) + "\n"
+    """facts and questions for exactly this film, as plain text"""
+    return "Facts and questions, no text to read aloud. Answer each question in your own words.\n\n" + "\n".join(f"{clock(a)}  room for {n} words, {seen}\n        true: {f}\n        {q}" for a, _, f, q, n, seen in plan(cut, LONG if nm == "long" else SHORT, ids)) + "\n"
 
 
 def main():
-    md = ["# What you say in the two films", "", "**The student rewrites this in their own words.** The competitions want the student's own work. This text only shows what fits and what may be said.", "",
-          "Speak slowly, about 140 words a minute. Start each sentence at its second. A gap like [day] gets a number or a day from your own form. No number yet? Leave the sentence out.", "",
-          "**The last words are yours.** Ask yourself: What do we not know yet? Which test answers it, and what will we see if we are wrong? Only a test you really plan. Your door (YES, HALF or NO) names it: a drill that did not bite is not followed by \"the whole anchor in soil\".", "",
-          "**What is true behind your door.** YES: \"One drill, turned by hand, went in __ of 10 times.\" Not: \"The anchor works.\" HALF: \"It went in here, __ of __ times, and not there, __ of __.\" Always both. Not: \"It goes in\", not: \"It does not go in.\" NO: \"It did not go in, 0 of __ times.\" Not: \"We changed it.\"", "",
-          "These seconds are for the rough films. With your clips in it a film can get longer: then take the seconds from SAY_long.txt and SAY_short.txt, they come with every new film.", "",
-          "**Only what is proved:** \"calculated\" for a sum, \"simulated\" or \"animation\" for a computer film, \"filmed on [day]\" for your own shot. Is one of these sentences no longer true on the day? Change it: nothing has been fired, no rover was pulled free, the whole dart was never tested in soil.", ""]
+    md = ["# What you say in the two films", "", "**Here are facts and questions, no text to read aloud.** The competitions want the student's own work. Read a line, put the paper away, answer the question in your own words.", "",
+          "Speak slowly, about 140 words a minute. \"Room\" is how many words fit. Fewer is better. A gap like [day] gets a number or a day from your own form. No number yet? Leave that part out.", "",
+          "**The last words are yours.** Ask yourself: What do we not know yet? Which test answers it, and what will we see if we are wrong? Only a test you really plan. A drill that did not bite is not followed by a test of the whole anchor in soil.", "",
+          "**What is true after the drill test.** YES: one drill, turned by hand, went in so many of 10 times. It does not mean that the anchor works. HALF: say both grounds and both counts, never only the good one. NO: say the count, 0 of so many. \"Changed\" only when it is changed.", "",
+          "These seconds are for the rough films. With your clips in it a film can get longer: then take SAY_long.txt and SAY_short.txt, they come with every new film.", "",
+          "**Say how each thing is known:** calculated, drawn, printed, or measured on [day]. A computer film was not filmed. Nothing has been fired, no rover was pulled free, the whole dart was never tested in soil. Is one of these no longer true on the day? Then change it.", ""]
     for name, cut, words in (("The long film, {}", r.long_cut(), LONG), ("The short film, {}", r.short_cut(), SHORT)):
-        rows = plan(cut, words); total = sum(r.dur(s) for _, p in cut for s in p); n = sum(count(q[2]) for q in rows); name = name.format(f"{total // 60}:{total % 60:02d}"); md += [f"## {name}", "", f"{n} words, {sum(q[1] for q in rows):.0f} of {total} seconds are spoken.", "", "| Start | What you say | What is seen |", "|---|---|---|"]
-        md += [f"| {clock(a)} | {q} | {seen} |" for a, _, q, seen, _ in rows] + [""]; print(name, n, "words fit")
-    for c in (r.long_cut(r.EXTRA), *map(r.short_cut, r.OPENING)): plan(c, LONG if len(c) and c[0][1][0][2] == 5 else SHORT)      # every other film we can build fits too
+        rows = plan(cut, words); total = sum(r.dur(s) for _, p in cut for s in p); name = name.format(f"{total // 60}:{total % 60:02d}"); md += [f"## {name}", "", "| Start | Room | What is true | The question for you | What is seen |", "|---|---|---|---|---|"]
+        md += [f"| {clock(a)} | {n} words | {f} | {q} | {seen} |" for a, _, f, q, n, seen in rows] + [""]; print(name, len(rows), "parts")
+    for c in (r.long_cut(r.EXTRA), *map(r.short_cut, r.OPENING)): plan(c, LONG if len(c) and c[0][1][0][2] == 5 else SHORT)      # every other film we can build has its facts too
     t = "\n".join(md); assert "\u2014" not in t; open(H + "/NARRATION.md", "w", encoding="utf-8").write(t)
     sys.dont_write_bytecode = True; sys.path.insert(0, r.R + "/testkit/sled/cad"); os.environ["SLED_FS"] = "9.6"; import make_pdf as M
     from pypdf import PdfReader
     from reportlab.platypus import Paragraph, SimpleDocTemplate, Table
     M.fonts(); W = M.A4[0] - 24 * M.mm; st = []
     for part in re.split(r"\n(?=## )", t):
-        h, *b = part.split("\n"); big = h.startswith("# "); st.append(Paragraph(M.inline(h.lstrip("# ")), M.style("h", fontName="Sans-Bold", fontSize=15 if big else 12, leading=18 if big else 15, spaceBefore=6, spaceAfter=3, keepWithNext=1))); q = M.blocks(b, W)
+        h, *b = part.split("\n"); big = h.startswith("# "); st.append(Paragraph(M.inline(h.lstrip("# ")), M.style("h", fontName="Sans-Bold", fontSize=15 if big else 12, leading=18 if big else 15, spaceBefore=6, spaceAfter=3, keepWithNext=0))); q = M.blocks(b, W)
         for x in q:
-            if isinstance(x, Table): x._argW = x._colWidths = [44, W - 44 - 120, 120]; x.splitByRow = x.repeatRows = 1
+            if isinstance(x, Table): x._argW = x._colWidths = [40, 48, W - 40 - 48 - 150 - 90, 150, 90]; x.splitByRow = x.repeatRows = 1
         st += q
     out = H + "/NARRATION.pdf"; SimpleDocTemplate(out, pagesize=M.A4, leftMargin=12 * M.mm, rightMargin=12 * M.mm, topMargin=9 * M.mm, bottomMargin=9 * M.mm, title="What you say", author="", invariant=1).build(st); print("NARRATION.pdf", len(PdfReader(out).pages), "pages")
 

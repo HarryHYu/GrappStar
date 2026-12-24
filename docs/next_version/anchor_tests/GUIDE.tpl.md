@@ -76,8 +76,8 @@ Luggage scale, two phones (one films, one ticks), power bank. **Cord: your 1 mm 
 - **Before the day an adult gets the plans of cables and pipes (byda.com.au), asks whose ground it is and shows the place.** An adult is there for every pull above 5 kg.
 - **Glasses on, for everyone.** Towel over the middle of the cord. A piece or a cord that lets go flies along the line. Nobody stands or kneels in line with it: pull from the side of the board. Nobody leans over the piece.
 - Never wrap the cord round your hand. Hold the scale's handle, gloves on.
-- One foot forward, one back, nothing behind you. Pull with the arms, not with your whole weight. Feet away from spade and hammer. The points are sharp. Fill all holes.
-- **Stop the pull** at the number on the piece, when plastic cracks or turns white, or when the cord frays. Write "limit" or "broke". **After every pull wipe the piece and look 3 to 4 cm under the ring: a white line means do not use it again.** Thunderstorm or rain: stop the day.
+- One foot forward, one back, nothing behind you. Pull with the arms, not your weight. Feet away from spade and hammer. Fill all holes.
+- **Stop the pull** at the number on the piece, when plastic cracks or turns white, or when the cord frays. Write "limit" or "broke". **After every pull wipe the piece and look 3 to 4 cm under the ring: a white line means do not use it again.** Rain or thunder: stop the day.
 
 <div class="pb"></div>
 

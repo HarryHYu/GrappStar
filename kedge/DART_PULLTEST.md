@@ -90,6 +90,8 @@ much. After five pulls with the stick and five with the dart in the same soil yo
 ## Pull
 
 4. Start the phone video. Pull slowly and steadily, so the reading climbs about 5 N (0.5 kg) a second. Do not jerk.
+4b. **Does only one drill hold?** Before the pull: tape a thin straight stick, 40 cm, on the dart's back, end level with the tail. Push a peg into the ground beside its tip. **Stop for 2 seconds at 1.5 kg (dry sand 0.5 kg) and measure how far the tip went sideways.**
+   Under 1 cm: go on. **Over 1 cm: only one drill holds, the one the tip moved away from. Do not pull harder,** write it down, new spot. One drill alone at 4 kg can break its thin sleeve (simulated and calculated, `round11/ONE_DRILL_ALONE.md`).
 5. Watch the dart's nose. Stop at the first of these and note the scale reading (most scales hold the peak):
    - the dart slides back (the tail moves toward you). **It may slide 3 to 5 cm once, with one small jerk, before it holds** (simulated): note the scale, then go on pulling. Slides on, or slides a second time: stop, or
    - the nose lifts more than about 15 degrees (the web page pitch, or by eye: the nose clearly off the ground), or
@@ -99,8 +101,8 @@ much. After five pulls with the stick and five with the dart in the same soil yo
 
 ## Write down (one line per pull)
 
-| Soil | Pull | Peak (kg) | Peak (N = kg x 9.8) | What stopped it (slid / nose up / 80 N) | Auger depth before (mm) | Notes |
-|---|---|---|---|---|---|---|
+| Soil | Pull | Peak (kg) | Peak (N = kg x 9.8) | What stopped it (slid / nose up / 80 N) | Auger depth before (mm) | Stick at 1.5 kg: sideways (mm), to which side | Notes |
+|---|---|---|---|---|---|---|---|
 
 ## What to do with the result
 

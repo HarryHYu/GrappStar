@@ -4,7 +4,7 @@ One guide from parts to first mission: print, wire, flash, calibrate, test. Ever
 wiring step starts with the battery unplugged.
 
 
-Built 2026-12-24 15:51 Sydney time from commit `cdc7f23f`.
+Built 2026-12-24 15:55 Sydney time from commit `3978e17a`.
 
 
 How to use it: read section 1 and 2 first, then work through the "Order of work" list in section 1. Where a section
@@ -1092,7 +1092,7 @@ After every shot look at: **the inner corner above each rear foot** of the two s
 | 1  backstop holds | always / slipped |
 | 1  red bar goes in and holds | yes / no |
 | Number of springs you have |  |
-| Length of each spring with 3 kg on it |  |
+| Hang test, 3 kg: length of each spring |  |
 | Distances, 5 shots each: with 1 spring |  |
 | with 2 springs |  |
 | with 3 springs |  |

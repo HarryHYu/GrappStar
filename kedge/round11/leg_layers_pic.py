@@ -9,7 +9,7 @@ def slices(axis, step, x0, x1):
         if len(q.faces): o.append((q, "#e8a45c" if i % 2 else "#9c5a1c"))
     return o
 f, ax = plt.subplots(2, 2, figsize=(12.5, 7.6), dpi=80)
-for r, (axis, t1, t2) in enumerate(((2, "TODAY, lying on its back: the pull opens the ring\nbetween the layers (17 MPa, bad layers hold 12)", "the foot: the bend runs along the layers, strong"), (1, "ON ITS SIDE: the pull runs along the layers,\nonly 7 MPa between them", "the foot gets weak: about 23 MPa if one end carries all.\nIt must become twice as long for this"))):
+for r, (axis, t1, t2) in enumerate(((2, "TODAY, lying on its back: the pull opens the ring\nbetween the layers (17 MPa, bad layers hold 12)", "the foot: the bend runs along the layers, strong"), (1, "ON ITS SIDE: the pull runs along the layers,\nonly 7 to 8 MPa between them", "the foot gets weak: 21 to 23 MPa if one end carries all.\nIt must become twice as long for this"))):
     for c, (x0, x1, cam, t) in enumerate(((-6, 24, (-60, 18), t1), (100, 126, (35, 25), t2))):
         C, to = view(slices(axis, .8, x0, x1), *cam, w=900, h=480); a = ax[r][c]; a.imshow(C); a.axis("off"); a.set_title(t, fontsize=13)
 f.tight_layout(); f.savefig(H+"/pics/leg_layers.png"); print("ok")

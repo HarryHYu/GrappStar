@@ -508,7 +508,7 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 | `ps4` | Question: Is it a part of the launcher? | base/print_sets/BOOK_1_launcher_by_hand.pdf page 2 | there are no supports |
 | `ps4y` | Answer: The settings were changed. Print the ready file | base/print_sets/ready/HOW_TO_OPEN_AND_PRINT.pdf page 1 | Never "Import geometry only": that throws the settings away. |
 |  |  | docs/build/src/04_printing.md:13 | \| Base \| none, on no plate \| |
-| `ps4n` | Answer: Print it again with less support | kedge/pack_v39/KEDGE_round11_run_sheet.pdf page 12 | "Don't support bridges" on: then the |
+| `ps4n` | Answer: Print it again with less support | kedge/pack_v39/KEDGE_round11_run_sheet.pdf page 13 | "Don't support bridges" on: then the |
 | `pb1` | Question: Did you dry the roll just before printing? | docs/build/src/04_printing.md:22 | on the printer's heatbed at 110 to 120 °C for 12 hours |
 | `pb1e` | Answer: Dry the roll: 12 hours at 110 to 120 °C | docs/build/src/04_printing.md:22 | under its cardboard box, turned over after 6 hours |
 |  |  | docs/build/src/04_printing.md:23 | Never in a kitchen oven. Wet filament prints weak. |
@@ -564,15 +564,15 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 | `dk1` | Question: Is anything hot, or does it smell? | firmware/dart/WIRING.md:159 | Nothing moves, nothing gets |
 | `dk2` | Question: Push the loop plug in once more. A light now? | docs/build/ELECTRONICS_BUILD.md:736 | the XIAO LED lights, nothing smells |
 |  |  | firmware/dart/WIRING.md:19 | Never have USB and the power loop plug in at the same time. |
-| `dk2e` | Answer: The plug was not in all the way | docs/build/ELECTRONICS_BUILD.md:836 | loop plug not making contact |
+| `dk2e` | Answer: The plug was not in all the way | docs/build/ELECTRONICS_BUILD.md:834 | loop plug not making contact |
 |  |  | firmware/dart/WIRING.md:98 | there: it would short a cell |
 | `dk3` | Question: Do the two battery cells together show 7.4 to 8.4 volts? | kedge/pack_v39/KEDGE_round11_run_sheet.pdf page 4 | plus at pin 3 of the white 3-pin socket, minus at pin 1: 7.4 to 8.4 V |
-| `dk3n` | Question: Does it show 0, or a minus sign? | docs/build/ELECTRONICS_BUILD.md:837 | a cell in backwards, a contact not touching |
-| `dk3a` | Answer: A cell is the wrong way round or does not touch | docs/build/ELECTRONICS_BUILD.md:837 | cells out; check the spring and plates, cell direction (base forward) |
+| `dk3n` | Question: Does it show 0, or a minus sign? | docs/build/ELECTRONICS_BUILD.md:835 | a cell in backwards, a contact not touching |
+| `dk3a` | Answer: A cell is the wrong way round or does not touch | docs/build/ELECTRONICS_BUILD.md:835 | cells out; check the spring and plates, cell direction (base forward) |
 |  |  | kedge/pack_v39/img/KEDGE_round11_build_in_pictures.md:124 | Cell 1 (front), flat end to the spring. |
 |  |  | kedge/pack_v39/img/KEDGE_round11_build_in_pictures.md:124 | over the whole rim: the rim is minus |
 | `dk4` | Question: Does the battery board give the same volts? | firmware/dart/WIRING.md:123 | loop socket pin 1 (red probe) to MP1584 IN- (black): 7.4 to 8.4 V, no minus sign |
-| `dk4n` | Answer: Wake the battery board | kedge/pack_v39/KEDGE_round11_run_sheet.pdf page 10 | Wake it with a 1 k resistor: hold it for one second between pin 1 of |
+| `dk4n` | Answer: Wake the battery board | kedge/pack_v39/KEDGE_round11_run_sheet.pdf page 11 | Wake it with a 1 k resistor: hold it for one second between pin 1 of |
 |  |  | docs/build/ELECTRONICS_BUILD.md:661 | wake it: loop plug OUT, USB out |
 | `dk5` | Question: Loop plug in. Does the voltage converter give 5 volts? | docs/build/ELECTRONICS_BUILD.md:745 | \| MP1584 OUT+ \| 5.00 to 5.08 V \| |
 | `dk5n` | Question: Does the battery reach the converter? | docs/build/ELECTRONICS_BUILD.md:656 | \| Loop pin 2 to MP1584 IN+ \| beeps \| |
@@ -589,8 +589,8 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 | `du1` | Question: Is the loop plug out of the dart? | firmware/dart/WIRING.md:19 | Never have USB and the power loop plug in at the same time. |
 | `du1n` | Answer: Loop plug out, then USB in | docs/build/ELECTRONICS_BUILD.md:759 | unplug, wait 10 s, plug in again. The |
 |  |  | firmware/dart/WIRING.md:19 | Never have USB and the power loop plug in at the same time. |
-| `du2` | Question: Does this cable carry data? | docs/build/ELECTRONICS_BUILD.md:829 | charge-only cable; XIAO not in boot mode |
-| `du2n` | Answer: Take another cable | docs/build/ELECTRONICS_BUILD.md:829 | data cable; hold B, tap R, release B, upload |
+| `du2` | Question: Does this cable carry data? | docs/build/ELECTRONICS_BUILD.md:827 | charge-only cable; XIAO not in boot mode |
+| `du2n` | Answer: Take another cable | docs/build/ELECTRONICS_BUILD.md:827 | data cable; hold B, tap R, release B, upload |
 | `du3` | Question: Hold B, tap R, let go of B. Is there a new port now? | firmware/dart/README.md:26 | hold the tiny **B** button on the XIAO, tap **R**, let go of B, upload again, then tap R once |
 |  |  | firmware/dart/README.md:23 | /dev/cu.usbmodem |
 | `du3y` | Answer: Choose this port and load the program | firmware/dart/README.md:23 | Tools > Board > esp32 > **XIAO_ESP32S3** |
@@ -598,8 +598,8 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 | `du4` | Question: Does the spare small computer show up with the same cable? | firmware/dart/README.md:53 | Both small boards side by side on the table |
 | `du4y` | Answer: The board in the dart does not talk | firmware/dart/README.md:57 | much lower than on the other board: a short. Look under it with a torch for solder or metal |
 | `du4n` | Answer: It is the cable or the computer, not the dart | firmware/dart/README.md:60 | another cable or socket |
-| `dl1` | Question: Does the message say: USB CDC On Boot? | docs/build/ELECTRONICS_BUILD.md:830 | Sketch does not compile: "Set Tools > USB CDC On Boot: Enabled" |
-| `dl1y` | Answer: Switch it on | docs/build/ELECTRONICS_BUILD.md:830 | Tools > USB CDC On Boot: Enabled |
+| `dl1` | Question: Does the message say: USB CDC On Boot? | docs/build/ELECTRONICS_BUILD.md:828 | Sketch does not compile: "Set Tools > USB CDC On Boot: Enabled" |
+| `dl1y` | Answer: Switch it on | docs/build/ELECTRONICS_BUILD.md:828 | Tools > USB CDC On Boot: Enabled |
 | `dl2` | Question: Does it say: Adafruit_BNO08x.h, no such file? | firmware/dart/README.md:17 | install **Adafruit BNO08x** and say yes to its extra libraries |
 | `dl2y` | Answer: Install the missing library | firmware/dart/README.md:17 | install **Adafruit BNO08x** and say yes to its extra libraries |
 | `dl3` | Question: Is the board set to XIAO_ESP32S3? | firmware/dart/README.md:23 | Tools > Board > esp32 > **XIAO_ESP32S3** |
@@ -609,10 +609,10 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 | `de1n` | Answer: Set both, then tap R | firmware/dart/README.md:32 | KEDGE v4.8 (v37) ready. |
 |  |  | docs/build/ELECTRONICS_BUILD.md:484 | a higher number is fine |
 | `de2` | Question: Tap the tiny button R. Does text appear now? | docs/build/ELECTRONICS_BUILD.md:720 | Blank monitor: right port, 115200, tap R. |
-| `de2y` | Answer: It works. You only missed the first line | docs/build/ELECTRONICS_BUILD.md:831 | wrong port or baud; missed the start text |
-| `dw1` | Question: Is a light on at the small computer? | docs/build/ELECTRONICS_BUILD.md:847 | check the XIAO LED, the antenna; USB serial output |
-|  |  | firmware/dart/BENCH_TEST.md:94 | the page comes back within about 10 s |
-| `dw2` | Question: Is the small flat antenna clicked onto the small computer? | docs/build/ELECTRONICS_BUILD.md:847 | XIAO not running, or its FPC antenna is off |
+| `de2y` | Answer: It works. You only missed the first line | docs/build/ELECTRONICS_BUILD.md:829 | wrong port or baud; missed the start text |
+| `dw1` | Question: Is a light on at the small computer? | docs/build/ELECTRONICS_BUILD.md:845 | check the XIAO LED, the antenna; USB serial output |
+|  |  | firmware/dart/BENCH_TEST.md:97 | the page comes back within about 10 s |
+| `dw2` | Question: Is the small flat antenna clicked onto the small computer? | docs/build/ELECTRONICS_BUILD.md:845 | XIAO not running, or its FPC antenna is off |
 | `dw2n` | Answer: Click the antenna on | docs/build/ELECTRONICS_BUILD.md:278 | Click the FPC antenna onto the u.FL socket before any WiFi test |
 | `dw3` | Question: With the USB cable: does it write KEDGE ready? | firmware/dart/README.md:32 | KEDGE v4.8 (v37) ready. |
 |  |  | firmware/dart/WIRING.md:19 | Never have USB and the power loop plug in at the same time. |
@@ -625,17 +625,17 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 | `dg2n` | Answer: Type exactly this | firmware/dart/README.md:43 | Open `http://192.168.4.1` |
 | `dg3` | Question: Is another phone or computer open on the dart too? | firmware/dart/FAILURE_MODES.md:67 | one phone on the dart at a time |
 | `dg3y` | Answer: Close the page on all other devices | firmware/dart/FAILURE_MODES.md:67 | one phone on the dart at a time |
-| `dg3n` | Answer: Restart the dart | firmware/dart/BENCH_TEST.md:94 | the page comes back within about 10 s |
+| `dg3n` | Answer: Restart the dart | firmware/dart/BENCH_TEST.md:97 | the page comes back within about 10 s |
 |  |  | firmware/dart/README.md:128 | **Power on with the leg and the pods folded** |
-| `di1` | Question: Was it fine at first, and missing only after a motor ran? | firmware/dart/BENCH_TEST.md:85 | swapped: the firmware then treats the sensor as failed (`INA219 MISSING`). |
-| `di1y` | Answer: Two wires are swapped at the current sensor | docs/build/ELECTRONICS_BUILD.md:834 | swap wires 9 and 10 at the INA219 |
+| `di1` | Question: Was it fine at first, and missing only after a motor ran? | firmware/dart/BENCH_TEST.md:88 | swapped: the firmware then treats the sensor as failed (`INA219 MISSING`). |
+| `di1y` | Answer: Two wires are swapped at the current sensor | docs/build/ELECTRONICS_BUILD.md:832 | swap wires 9 and 10 at the INA219 |
 |  |  | docs/build/ELECTRONICS_BUILD.md:560 | 9 on **VIN+**, 10 on **VIN-** |
 | `di2` | Question: USB cable, type z and Enter. Is 0x40 in the answer? | firmware/dart/README.md:33 | `I2C device at 0x40` (current sensor) and `0x4a` or `0x4b` (tilt sensor) |
-|  |  | docs/build/ELECTRONICS_BUILD.md:834 | \| Page: `INA219 MISSING` while `z` sees 0x40 \| VIN+ and VIN- swapped |
+|  |  | docs/build/ELECTRONICS_BUILD.md:832 | \| Page: `INA219 MISSING` while `z` sees 0x40 \| VIN+ and VIN- swapped |
 | `di3` | Question: Blue wire: does it beep from the small computer to the current sensor? | kedge/pack_v39/wire_cut_list.csv:30 | XIAO D4,INA219 SDA |
-|  |  | docs/build/ELECTRONICS_BUILD.md:832 | beep D4 to both SDA, D5 to both SCL |
+|  |  | docs/build/ELECTRONICS_BUILD.md:830 | beep D4 to both SDA, D5 to both SCL |
 | `di3n` | Answer: Wire 29 (blue) is open or on the wrong pad | kedge/pack_v39/wire_cut_list.csv:30 | XIAO D4,INA219 SDA |
-|  |  | docs/build/ELECTRONICS_BUILD.md:832 | beep D4 to both SDA, D5 to both SCL |
+|  |  | docs/build/ELECTRONICS_BUILD.md:830 | beep D4 to both SDA, D5 to both SCL |
 | `di4` | Question: Green wire: does it beep? | kedge/pack_v39/wire_cut_list.csv:32 | XIAO D5,INA219 SCL |
 | `di4n` | Answer: Wire 31 (green) is open or on the wrong pad | kedge/pack_v39/wire_cut_list.csv:32 | XIAO D5,INA219 SCL |
 | `di5` | Question: Red and white wire: does it beep? | kedge/pack_v39/wire_cut_list.csv:26 | XIAO 3V3,INA219 VCC |
@@ -647,7 +647,7 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 | `db1` | Question: USB cable, type z and Enter. Is 0x4a or 0x4b in the answer? | firmware/dart/README.md:33 | `0x4a` or `0x4b` (tilt sensor) |
 | `db1y` | Answer: It is there. Start the dart again | firmware/dart/FAILURE_MODES.md:45 | asked again every 2 s |
 |  |  | firmware/dart/FAILURE_MODES.md:44 | check wires 26, 28, 30, 32, power on again |
-| `db2` | Question: Is 0x40 in the answer? | docs/build/ELECTRONICS_BUILD.md:833 | that board's four wires |
+| `db2` | Question: Is 0x40 in the answer? | docs/build/ELECTRONICS_BUILD.md:831 | that board's four wires |
 | `db3` | Question: Blue wire: does it beep from sensor to sensor? | kedge/pack_v39/wire_cut_list.csv:31 | INA219 SDA,BNO085 SDA |
 | `db3n` | Answer: Wire 30 (blue) is open or on the wrong pad | kedge/pack_v39/wire_cut_list.csv:31 | INA219 SDA,BNO085 SDA |
 | `db4` | Question: Green wire: does it beep? | kedge/pack_v39/wire_cut_list.csv:33 | INA219 SCL,BNO085 SCL |
@@ -658,13 +658,13 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 | `db6n` | Answer: Wire 28 (black) is open | kedge/pack_v39/wire_cut_list.csv:29 | INA219 GND,BNO085 GND |
 | `db7` | Answer: All four wires are good: the sensor is broken | docs/build/ELECTRONICS_BUILD.md:281 | leave INT, RST, PS0, PS1, DI empty |
 |  |  | firmware/dart/FAILURE_MODES.md:44 | `/arm` refused; the rest works; no righting |
-| `dx1` | Question: Dart flat on its belly. Does the page say upright, tilt under 15? | firmware/dart/BENCH_TEST.md:102 | the third status line says `upright` and `tilt` under 15 |
-| `dx1y` | Answer: The sensor is right | firmware/dart/BENCH_TEST.md:103 | Lay it on its side: `side` (tilt about 90). On its back: `inverted`. |
-| `dx2` | Question: Does it say inverted while the dart lies on its belly? | firmware/dart/BENCH_TEST.md:103 | If belly down reads `inverted` |
-| `dx2y` | Answer: The sensor board lies upside down | firmware/dart/BENCH_TEST.md:104 | set `imuUpAxis = -3` in step 10 |
-|  |  | firmware/dart/BENCH_TEST.md:106 | so a wrong axis makes it try to right a dart that already lies on its belly |
-| `dx2n` | Answer: The sensor board stands on edge or is turned | firmware/dart/BENCH_TEST.md:105 | find the up axis in step 7 and set `imuUpAxis` to it |
-| `n5` | Answer: That is right | firmware/dart/BENCH_TEST.md:200 | refused: no foot on this dart |
+| `dx1` | Question: Dart flat on its belly. Does the page say upright, tilt under 15? | firmware/dart/BENCH_TEST.md:105 | the third status line says `upright` and `tilt` under 15 |
+| `dx1y` | Answer: The sensor is right | firmware/dart/BENCH_TEST.md:106 | Lay it on its side: `side` (tilt about 90). On its back: `inverted`. |
+| `dx2` | Question: Does it say inverted while the dart lies on its belly? | firmware/dart/BENCH_TEST.md:106 | If belly down reads `inverted` |
+| `dx2y` | Answer: The sensor board lies upside down | firmware/dart/BENCH_TEST.md:107 | set `imuUpAxis = -3` in step 10 |
+|  |  | firmware/dart/BENCH_TEST.md:109 | so a wrong axis makes it try to right a dart that already lies on its belly |
+| `dx2n` | Answer: The sensor board stands on edge or is turned | firmware/dart/BENCH_TEST.md:108 | find the up axis in step 7 and set `imuUpAxis` to it |
+| `n5` | Answer: That is right | firmware/dart/BENCH_TEST.md:203 | refused: no foot on this dart |
 | `n0` | Question: Does the page show a fault word in the first line? | firmware/dart/kedge_dart/kedge_logic.h:855 | return "fault latched: send stop first" |
 | `n0y` | Answer: Press STOP first | firmware/dart/FAILURE_MODES.md:8 | A fault stays on (phase `FAULT`, everything off, disarmed) until `/stop` |
 | `n01` | Question: Is the loop plug in, and the USB cable out? | firmware/dart/README.md:37 | Nothing can move on USB alone: the motors get power only from the battery side. |
@@ -672,16 +672,16 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 | `n02` | Question: Do the motor drivers get the battery? | docs/build/ELECTRONICS_BUILD.md:744 | \| DRV#1 VIN, DRV#2 VIN (the motor rail, after the INA219) \| 8.0 V |
 | `n02n` | Answer: Wire 9, 10 or 11 is open | docs/build/ELECTRONICS_BUILD.md:601 | \| MP1584 IN+ to DRV#1 VIN \| beeps (through wire 9, the shunt and wire 10); the same for DRV#2 VIN \| |
 | `n03` | Question: Are the drivers awake? | docs/build/ELECTRONICS_BUILD.md:747 | \| XIAO 3V3, DRV#1 SLP, DRV#2 SLP \| 3.25 to 3.35 V \| |
-| `n03n` | Answer: Wire 23 or 24 is open | firmware/dart/BENCH_TEST.md:115 | look at wires 23 and 24, then with power on SLP must read 3.3 V |
+| `n03n` | Answer: Wire 23 or 24 is open | firmware/dart/BENCH_TEST.md:118 | look at wires 23 and 24, then with power on SLP must read 3.3 V |
 |  |  | firmware/dart/WIRING.md:59 | EEP = SLP |
-| `n04` | Answer: Look at the two black ground wires 13 and 14 | docs/build/ELECTRONICS_BUILD.md:840 | SLP at 0 V, motor rail open (wire 10), or a missing driver GND (13, 14) |
+| `n04` | Answer: Look at the two black ground wires 13 and 14 | docs/build/ELECTRONICS_BUILD.md:838 | SLP at 0 V, motor rail open (wire 10), or a missing driver GND (13, 14) |
 | `n_drv` | Answer: All wires are good: change the driver board | docs/build/ELECTRONICS_BUILD.md:279 | in hand (the third is a spare) |
 |  |  | firmware/dart/WIRING.md:104 | It must read 10 kilohm or more, or `OL`. |
 | `n_jam` | Answer: STOP at once. The motor pushes but cannot move | testkit/protocols/T3_righting.md:45 | A motor hums and nothing moves for 5 seconds: STOP. |
 |  |  | kedge/pack_v39/img/KEDGE_round11_build_in_pictures.md:243 | that breaks the gears. |
-| `n1` | Question: Drill arms: does the motor hum, or does the mA number jump up while you hold the key? | firmware/dart/BENCH_TEST.md:120 | `current` while it runs free: about 20 to 30 mA |
-|  |  | firmware/dart/BENCH_TEST.md:174 | expect 60 to 70 |
-|  |  | firmware/dart/BENCH_TEST.md:83 | `current` reads 0 to 5 mA |
+| `n1` | Question: Drill arms: does the motor hum, or does the mA number jump up while you hold the key? | firmware/dart/BENCH_TEST.md:123 | `current` while it runs free: about 20 to 30 mA |
+|  |  | firmware/dart/BENCH_TEST.md:177 | expect 60 to 70 |
+|  |  | firmware/dart/BENCH_TEST.md:86 | `current` reads 0 to 5 mA |
 | `n1a` | Question: Is the way through the motor good? | firmware/dart/WIRING.md:120 | (the deploy motor) and BOUT1 to BOUT2 (the leg motor) read about 20 to 60 ohms |
 | `n1o` | Question: Does it show 0.0? | firmware/dart/WIRING.md:121 | Never 0.0, never `OL` |
 | `n1s` | Red page: A short circuit. Nothing goes on now | firmware/dart/WIRING.md:118 | A steady beep is a short: find it |
@@ -693,9 +693,9 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 | `n1w1` | Answer: Wire 33 is open | kedge/pack_v39/wire_cut_list.csv:34 | XIAO D0,DRV#1 AIN1 |
 | `n1c` | Question: Second thin wire: does it beep? | kedge/pack_v39/wire_cut_list.csv:35 | XIAO D1,DRV#1 AIN2 |
 | `n1w2` | Answer: Wire 34 is open | kedge/pack_v39/wire_cut_list.csv:35 | XIAO D1,DRV#1 AIN2 |
-| `n2` | Question: Leg: does the motor hum, or does the mA number jump up while you hold the key? | firmware/dart/BENCH_TEST.md:120 | `current` while it runs free: about 20 to 30 mA |
-|  |  | firmware/dart/BENCH_TEST.md:174 | expect 60 to 70 |
-|  |  | firmware/dart/BENCH_TEST.md:83 | `current` reads 0 to 5 mA |
+| `n2` | Question: Leg: does the motor hum, or does the mA number jump up while you hold the key? | firmware/dart/BENCH_TEST.md:123 | `current` while it runs free: about 20 to 30 mA |
+|  |  | firmware/dart/BENCH_TEST.md:177 | expect 60 to 70 |
+|  |  | firmware/dart/BENCH_TEST.md:86 | `current` reads 0 to 5 mA |
 | `n2a` | Question: Is the way through the motor good? | firmware/dart/WIRING.md:120 | (the deploy motor) and BOUT1 to BOUT2 (the leg motor) read about 20 to 60 ohms |
 | `n2o` | Question: Does it show 0.0? | firmware/dart/WIRING.md:121 | Never 0.0, never `OL` |
 | `n2s` | Red page: A short circuit. Nothing goes on now | firmware/dart/WIRING.md:118 | A steady beep is a short: find it |
@@ -707,9 +707,9 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 | `n2w1` | Answer: Wire 35 is open | kedge/pack_v39/wire_cut_list.csv:36 | XIAO D2,DRV#1 BIN1 |
 | `n2c` | Question: Second thin wire: does it beep? | kedge/pack_v39/wire_cut_list.csv:37 | XIAO D3,DRV#1 BIN2 |
 | `n2w2` | Answer: Wire 36 is open | kedge/pack_v39/wire_cut_list.csv:37 | XIAO D3,DRV#1 BIN2 |
-| `n3` | Question: Both drills: does the motor hum, or does the mA number jump up while you hold the key? | firmware/dart/BENCH_TEST.md:120 | `current` while it runs free: about 20 to 30 mA |
-|  |  | firmware/dart/BENCH_TEST.md:174 | expect 60 to 70 |
-|  |  | firmware/dart/BENCH_TEST.md:83 | `current` reads 0 to 5 mA |
+| `n3` | Question: Both drills: does the motor hum, or does the mA number jump up while you hold the key? | firmware/dart/BENCH_TEST.md:123 | `current` while it runs free: about 20 to 30 mA |
+|  |  | firmware/dart/BENCH_TEST.md:177 | expect 60 to 70 |
+|  |  | firmware/dart/BENCH_TEST.md:86 | `current` reads 0 to 5 mA |
 | `n3a` | Question: Is the way through the motor good? | firmware/dart/WIRING.md:121 | both drill motors side by side, about 5 to 20 ohms |
 | `n3o` | Question: Does it show 0.0? | firmware/dart/WIRING.md:121 | Never 0.0, never `OL` |
 | `n3s` | Red page: A short circuit. Nothing goes on now | firmware/dart/WIRING.md:118 | A steady beep is a short: find it |
@@ -725,19 +725,19 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 | `n4y` | Answer: Something rubs in the drill | kedge/pack_v39/img/KEDGE_round11_build_in_pictures.md:259 | lift the end of the paperclip out of its slot with a knife tip |
 |  |  | kedge/pack_v39/img/KEDGE_round11_build_in_pictures.md:168 | the nut slips into a six-sided hole inside the drill |
 | `n4n` | Answer: Its own two wires | firmware/dart/FAILURE_MODES.md:16 | both share one wire pair and one reading |
-|  |  | firmware/dart/BENCH_TEST.md:320 | A wire with a cut or a flat spot at the slot: replace it. |
+|  |  | firmware/dart/BENCH_TEST.md:323 | A wire with a cut or a flat spot at the slot: replace it. |
 | `r1` | Answer: Swap wires 39 and 40 | firmware/dart/WIRING.md:176 | swap that motor's two wires at its driver (39 / 40, or 41 / 42) |
 |  |  | firmware/dart/WIRING.md:176 | Always fix a direction in the wiring, never by |
 | `r2` | Answer: Swap wires 41 and 42 | firmware/dart/WIRING.md:176 | swap that motor's two wires at its driver (39 / 40, or 41 / 42) |
 |  |  | firmware/dart/WIRING.md:176 | Always fix a direction in the wiring, never by |
 | `r3` | Answer: Swap the thin wires 37 and 38 | firmware/dart/WIRING.md:171 | swap the two thin wires at DRV#2 AIN1 and AIN2 (37, 38) |
-|  |  | firmware/dart/BENCH_TEST.md:172 | on BOTH drills the ridges must seem to crawl |
+|  |  | firmware/dart/BENCH_TEST.md:175 | on BOTH drills the ridges must seem to crawl |
 | `r4` | Answer: Swap only that drill's two wires | firmware/dart/WIRING.md:172 | Only one wrong: battery unplugged, swap that drill's own two wires at AOUT1 / AOUT2. |
 |  |  | firmware/dart/WIRING.md:122 | DRV#2 AOUT1 holds the RIGHT drill's red and the LEFT drill's black. |
 |  |  | kedge/pack_v39/img/KEDGE_round11_build_in_pictures.md:54 | One small dimple is left, two are right. |
-| `r5` | Question: Hold key 3. Do the ridges of BOTH drills crawl from the point toward the motor? | firmware/dart/BENCH_TEST.md:173 | from the sharp tip toward the motor |
+| `r5` | Question: Hold key 3. Do the ridges of BOTH drills crawl from the point toward the motor? | firmware/dart/BENCH_TEST.md:176 | from the sharp tip toward the motor |
 | `r5y` | Answer: The drills are right | firmware/dart/WIRING.md:13 | **LEFT is your left when the NOSE POINTS AT YOU.** |
-| `r5n` | Answer: Look at each drill alone | kedge/pack_v39/KEDGE_round11_run_sheet.pdf page 10 | If one is wrong, swap that motor's two wires on |
+| `r5n` | Answer: Look at each drill alone | kedge/pack_v39/KEDGE_round11_run_sheet.pdf page 11 | If one is wrong, swap that motor's two wires on |
 | `ds1` | Question: Did it stop because it reached its end? | firmware/dart/README.md:109 | A motor driven into an end stop stops on stall. |
 |  |  | kedge/pack_v39/img/KEDGE_round11_build_in_pictures.md:238 | Swing both arms down until they stop (about 50 degrees) |
 | `ds1y` | Answer: This is normal | firmware/dart/README.md:109 | A motor driven into an end stop stops on stall. |
@@ -745,22 +745,22 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 | `ds3` | Question: Does it always stop after about 2 seconds? | firmware/dart/README.md:108 | a total hold cap (8 s, 2 s without the |
 | `ds3y` | Answer: The current sensor is missing | firmware/dart/README.md:108 | a total hold cap (8 s, 2 s without the |
 |  |  | firmware/dart/FAILURE_MODES.md:39 | hand keys only, 2 s at most |
-| `ds4` | Question: Does it always stop after about 8 seconds? | firmware/dart/BENCH_TEST.md:189 | a hold is capped at 8 s |
-| `ds4y` | Answer: This is normal: press again | firmware/dart/BENCH_TEST.md:189 | a hold is capped at 8 s: if it is not there yet |
+| `ds4` | Question: Does it always stop after about 8 seconds? | firmware/dart/BENCH_TEST.md:192 | a hold is capped at 8 s |
+| `ds4y` | Answer: This is normal: press again | firmware/dart/BENCH_TEST.md:192 | a hold is capped at 8 s: if it is not there yet |
 | `ds5` | Question: Does the page write: WiFi client lost, or keys released? | firmware/dart/kedge_dart/kedge_logic.h:888 | ev("WiFi client lost, motors stopped") |
 | `ds5y` | Answer: The phone let go | firmware/dart/FAILURE_MODES.md:65 | no repeat for 350 ms |
 |  |  | firmware/dart/FAILURE_MODES.md:67 | one phone on the dart at a time |
 | `ds6` | Question: Does it write: draws no current? | firmware/dart/kedge_dart/kedge_logic.h:1115 | deploy draws no current: wire open or shorted |
 | `ds7` | Question: Does it write: over current, or LOW RAIL? | firmware/dart/kedge_dart/kedge_logic.h:1003 | TRIP: over current, all stopped |
 | `ds7b` | Question: Is it LOW RAIL? | firmware/dart/kedge_dart/kedge_logic.h:1004 | LOW RAIL: battery flat, all stopped |
-| `ds8` | Answer: It ran against something half way | firmware/dart/BENCH_TEST.md:124 | `stalled: deploy at ... mA, stopped` |
+| `ds8` | Answer: It ran against something half way | firmware/dart/BENCH_TEST.md:127 | `stalled: deploy at ... mA, stopped` |
 |  |  | firmware/dart/README.md:133 | are guesses from motor data and older bench |
 | `dr1` | Question: Is the battery above 7.4 volts? | firmware/dart/WIRING.md:99 | Under 7.4 V: charge first. |
-| `dr2` | Question: Shake the dart gently, no motor running. Does it restart too? | firmware/dart/BENCH_TEST.md:93 | **A bump must not switch it off** |
-| `dr2y` | Answer: A weak contact at the cells or the loop plug | docs/build/ELECTRONICS_BUILD.md:838 | press the cells, check the plug; check the capacitor (47, 48) |
-|  |  | firmware/dart/BENCH_TEST.md:95 | write it down and do not fly it yet |
+| `dr2` | Question: Shake the dart gently, no motor running. Does it restart too? | firmware/dart/BENCH_TEST.md:96 | **A bump must not switch it off** |
+| `dr2y` | Answer: A weak contact at the cells or the loop plug | docs/build/ELECTRONICS_BUILD.md:836 | press the cells, check the plug; check the capacitor (47, 48) |
+|  |  | firmware/dart/BENCH_TEST.md:98 | write it down and do not fly it yet |
 |  |  | kedge/pack_v39/img/KEDGE_round11_build_in_pictures.md:7 | a **soft bridge** behind the rear metal plate pushes it after them |
-| `dr3` | Answer: Look at the capacitor, the small round can | docs/build/ELECTRONICS_BUILD.md:838 | XIAO resets when a motor starts |
+| `dr3` | Answer: Look at the capacitor, the small round can | docs/build/ELECTRONICS_BUILD.md:836 | XIAO resets when a motor starts |
 |  |  | docs/build/ELECTRONICS_BUILD.md:649 | A reversed capacitor can burst. |
 |  |  | docs/build/ELECTRONICS_BUILD.md:659 | \| XIAO 5V to GND \| chirp (the capacitor), then silence \| |
 | `sb1` | Red page: First look. Do not touch it yet | docs/safety/BATTERY_CARD.md:44 | Do not touch it. Everybody out, close the door, call 000. |
@@ -791,7 +791,7 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 | `c23` | Question: Does it show about 8.2 volts and stop? | docs/build/ELECTRONICS_BUILD.md:814 | LiIo on the B6 stops at 4.1 V per |
 | `c23y` | Answer: Finished. The dart is full | docs/build/ELECTRONICS_BUILD.md:815 | cell (8.2 V): a little under full, gentle on the cells |
 | `c24` | Answer: Measure the cells | docs/build/ELECTRONICS_BUILD.md:628 | Pin 2 to pin 1: 3.7 to 4.2 V (cell 1). |
-|  |  | docs/build/ELECTRONICS_BUILD.md:837 | \| Pack reads 0 V or one cell 0 V at the charge socket \| |
+|  |  | docs/build/ELECTRONICS_BUILD.md:835 | \| Pack reads 0 V or one cell 0 V at the charge socket \| |
 | `c3` | Question: Is the program LiPo, BALANCE, 3S, 5.2 A or less? | docs/safety/BATTERY_CARD.md:8 | LiPo, BALANCE, 3S, 5.2 A or less. White plug in as well |
 | `c3n` | Answer: Stop. Set the right program | docs/safety/BATTERY_CARD.md:8 | LiPo, BALANCE, 3S, 5.2 A or less. White plug in as well |
 | `c32` | Question: Is the whole pack at 9.0 volts or more? | docs/build/ELECTRONICS_BUILD.md:1300 | Under 9.0 V at rest: do not recharge it. |
@@ -799,9 +799,9 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 |  |  | docs/safety/BATTERY_CARD.md:43 | Do not charge it and do not use it. |
 | `c32y` | Answer: The pack is good. Plug everything in again | docs/safety/BATTERY_CARD.md:10 | \| Full \| 12.6 V \| 8.2 to 8.4 V \| |
 | `dv1` | Question: Is the number between 7.4 and 8.4? | firmware/dart/README.md:44 | a rail of 7.4 to 8.4 V |
-| `dv2` | Question: Do page and meter agree within 0.15 volts? | firmware/dart/BENCH_TEST.md:80 | `rail` on the page: within 0.15 V |
+| `dv2` | Question: Do page and meter agree within 0.15 volts? | firmware/dart/BENCH_TEST.md:83 | `rail` on the page: within 0.15 V |
 | `dv2y` | Answer: All is good | firmware/dart/FAILURE_MODES.md:53 | under 6.8 V `low`, under 6.4 V `critical` |
-| `dv2n` | Answer: A bad joint at wire 8, 9 or 10 | docs/build/ELECTRONICS_BUILD.md:843 | more means a bad joint on wire 8, 9 or 10 |
+| `dv2n` | Answer: A bad joint at wire 8, 9 or 10 | docs/build/ELECTRONICS_BUILD.md:841 | more means a bad joint on wire 8, 9 or 10 |
 | `dh1` | Question: Is it too hot to touch within ONE minute after switching on? | firmware/dart/README.md:58 | too hot to touch within one minute: this board is broken, use the other |
 | `dh1s` | Red page: Unplug it now | docs/build/ELECTRONICS_BUILD.md:123 | **Something smells, smokes, clicks or gets hot:** pull the power at once |
 |  |  | docs/safety/BATTERY_CARD.md:44 | Do not touch it. Everybody out, close the door, call 000. |
@@ -810,7 +810,7 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 | `dh1n` | Answer: This is normal | firmware/dart/README.md:49 | 50 to 60 C on its silver lid in a warm room |
 | `sh1` | Red page: Switch off now, in this order | docs/build/ELECTRONICS_BUILD.md:123 | **Something smells, smokes, clicks or gets hot:** pull the power at once |
 |  |  | docs/safety/BATTERY_CARD.md:44 | Do not touch it. Everybody out, close the door, call 000. |
-| `sh2` | Question: Was it the video sender (the board with its own small antenna)? | docs/build/ELECTRONICS_BUILD.md:845 | \| VTX very hot \| powered without its antenna, or set above 25 mW \| antenna on; set 25 mW; let it cool before testing again \| |
+| `sh2` | Question: Was it the video sender (the board with its own small antenna)? | docs/build/ELECTRONICS_BUILD.md:843 | \| VTX very hot \| powered without its antenna, or set above 25 mW \| antenna on; set 25 mW; let it cool before testing again \| |
 | `sh3` | Answer: Antenna on, power 25 mW | docs/build/ELECTRONICS_BUILD.md:752 | **Video sender to its lowest power, 25 mW, and to your channel**, with the button on it. |
 |  |  | docs/build/ELECTRONICS_BUILD.md:737 | the VTX gets warm after a while, that is normal |
 | `sz1` | Red page: Nothing gets power now | firmware/dart/WIRING.md:118 | A steady beep is a short: find it |
@@ -839,7 +839,7 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 | `w_over2` | Question: Do all three motor pairs show their right number? | firmware/dart/WIRING.md:120 | read about 20 to 60 ohms |
 |  |  | firmware/dart/WIRING.md:121 | about 5 to 20 ohms |
 | `w_over3` | Answer: The pair with the wrong number has the short | firmware/dart/FAILURE_MODES.md:31 | plug out, look for a short |
-|  |  | firmware/dart/BENCH_TEST.md:320 | A wire with a cut or a flat spot at the slot: replace it. |
+|  |  | firmware/dart/BENCH_TEST.md:323 | A wire with a cut or a flat spot at the slot: replace it. |
 | `w_low` | Answer: The battery is empty, or a contact is weak | firmware/dart/FAILURE_MODES.md:54 | charge, check wires 8 to 11 |
 |  |  | firmware/dart/kedge_dart/kedge_logic.h:118 | 2S at 2.8 V per cell under load |
 |  |  | kedge/pack_v39/img/KEDGE_round11_build_in_pictures.md:7 | a **soft bridge** behind the rear metal plate pushes it after them |
@@ -854,7 +854,7 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 | `w_wd` | Answer: The program hung and started again | firmware/dart/FAILURE_MODES.md:63 | restarts with motors off, fault `WATCHDOG` |
 |  |  | firmware/dart/FAILURE_MODES.md:63 | `/stop`, look at `reset` |
 | `w_seq` | Answer: It took too long | firmware/dart/kedge_dart/kedge_logic.h:37 | sequence time limit |
-|  |  | firmware/dart/BENCH_TEST.md:251 | try again on softer |
+|  |  | firmware/dart/BENCH_TEST.md:254 | try again on softer |
 | `ml1` | Question: Is the motor inside already? | kedge/pack_v39/img/KEDGE_round11_build_in_pictures.md:243 | **Do not swing them by hand any more, that breaks the gears.** |
 | `ml1n` | Answer: Free it by hand | kedge/pack_v39/img/KEDGE_round11_build_in_pictures.md:214 | the two ears into the gaps at the front |
 |  |  | kedge/pack_v39/img/KEDGE_round11_build_in_pictures.md:239 | until it lies almost straight out in front |
@@ -866,7 +866,7 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 | `ml4` | Answer: Look at the leg motor | kedge/pack_v39/img/KEDGE_round11_build_in_pictures.md:250 | Leg, one side after the other: cap off |
 |  |  | testkit/protocols/T3_righting.md:45 | A motor hums and nothing moves for 5 seconds: STOP. |
 | `mk1` | Question: Loop plug out: can you move the leg easily with one finger? | testkit/protocols/T3_righting.md:28 | Loose on its motor: two new small couplers |
-| `mk1y` | Answer: Two new small six sided pieces | kedge/pack_v39/KEDGE_round11_run_sheet.pdf page 10 | are meant to slip on the motor's shaft and save the motor |
+| `mk1y` | Answer: Two new small six sided pieces | kedge/pack_v39/KEDGE_round11_run_sheet.pdf page 11 | are meant to slip on the motor's shaft and save the motor |
 |  |  | kedge/pack_v39/img/KEDGE_round11_build_in_pictures.md:250 | Turn that screw 3 or 4 turns into the six-sided piece. |
 |  |  | kedge/pack_v39/img/KEDGE_round11_build_in_pictures.md:48 | two are spares |
 | `mk1n` | Answer: That is right | kedge/pack_v39/KEDGE_round11_run_sheet.pdf page 6 | hold key @ until it lies down |
@@ -884,25 +884,25 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 | `mc1` | Question: Are the drills from the new files (round 10) on the first plastic body? | kedge/pack_v39/img/KEDGE_round11_build_in_pictures.md:3 | The new drills only fit the new body. |
 | `mc1y` | Answer: They do not belong together | kedge/pack_v39/img/KEDGE_round11_build_in_pictures.md:3 | Do not put them on the first plastic body. |
 | `mc2` | Answer: File a slope on the two rear corners of the body | kedge/pack_v37/KEDGE_v37_after_the_print.pdf page 3 | 3 mm off at the edge toward the nose, nothing any more 7 mm |
-|  |  | kedge/pack_v39/KEDGE_round11_run_sheet.pdf page 2 | Do not file the two rear corners of the new frame |
+|  |  | kedge/pack_v39/KEDGE_round11_run_sheet.pdf page 3 | Do not file the two rear corners of the new frame |
 | `ma1` | Question: Is the motor inside already? | kedge/pack_v39/img/KEDGE_round11_build_in_pictures.md:243 | **Do not swing them by hand any more, that breaks the gears.** |
 | `ma1n` | Answer: Look at the cap and the shaft | kedge/pack_v37/KEDGE_v37_after_the_print.pdf page 5 | File its two round feet, not the pockets |
 |  |  | kedge/pack_v39/img/KEDGE_round11_build_in_pictures.md:92 | not more than 10.4 |
 |  |  | kedge/pack_v39/img/KEDGE_round11_build_in_pictures.md:238 | Swing both arms down until they stop (about 50 degrees) |
-| `ma2` | Question: Does the dart lie on a table? | firmware/dart/BENCH_TEST.md:122 | Lift the dart off the table for this |
-| `ma2y` | Answer: Hold the dart up by its body | firmware/dart/BENCH_TEST.md:122 | Lift the dart off the table for this |
-| `ma3` | Answer: Look for what blocks it | firmware/dart/BENCH_TEST.md:319 | must bow freely and not be tight with the pod down |
+| `ma2` | Question: Does the dart lie on a table? | firmware/dart/BENCH_TEST.md:125 | Lift the dart off the table for this |
+| `ma2y` | Answer: Hold the dart up by its body | firmware/dart/BENCH_TEST.md:125 | Lift the dart off the table for this |
+| `ma3` | Answer: Look for what blocks it | firmware/dart/BENCH_TEST.md:322 | must bow freely and not be tight with the pod down |
 | `mh1` | Question: Hold the button pods up (key !) until the arms stop. Is it fully up now? | firmware/dart/FAILURE_MODES.md:19 | hold `!` until the pods stop |
 | `mh1y` | Answer: Good. It had only slipped a little | firmware/dart/FAILURE_MODES.md:19 | The count allows for it after the next release |
-| `mh1n` | Answer: Print the two thick round shafts again | firmware/dart/BENCH_TEST.md:167 | print the two couplers again |
-|  |  | firmware/dart/BENCH_TEST.md:163 | 1.5 g each to print again |
+| `mh1n` | Answer: Print the two thick round shafts again | firmware/dart/BENCH_TEST.md:170 | print the two couplers again |
+|  |  | firmware/dart/BENCH_TEST.md:166 | 1.5 g each to print again |
 | `mr1` | Question: Is the dart in the ground with a tight rope? | docs/safety/EMERGENCY_CARD.md:19 | Never cut it: the dart is OUT there, and the rope flies back at you. |
 | `mr2` | Answer: Thread it round the post | kedge/pack_v39/img/KEDGE_round11_build_in_pictures.md:200 | Push the free end of the ring into the left hole and keep following the curve until it comes out on the right. |
 |  |  | kedge/pack_v39/img/KEDGE_round11_build_in_pictures.md:198 | You need thin rope, up to about 1.5 mm. |
-| `mr3` | Answer: Is the rope frayed? Take a new piece | kedge/pack_v39/KEDGE_round11_run_sheet.pdf page 5 | saw back and forth 20 times |
+| `mr3` | Answer: Is the rope frayed? Take a new piece | kedge/pack_v39/KEDGE_round11_run_sheet.pdf page 6 | saw back and forth 20 times |
 |  |  | kedge/pack_v39/img/KEDGE_round11_build_in_pictures.md:208 | On the test dart pull no more than 4 kg. |
 | `mn1` | Answer: Push it on until it clicks | kedge/pack_v39/img/KEDGE_round11_build_in_pictures.md:228 | Push it on until it clicks, a firm pull takes it off again. |
-|  |  | kedge/pack_v39/img/KEDGE_round11_fit_test_sheet.md:59 | it clicks, holds when you pull a little |
+|  |  | kedge/pack_v39/img/KEDGE_round11_fit_test_sheet.md:62 | it clicks, holds when you pull a little |
 | `mt1` | Question: Are the two soft battery clamps in? | kedge/pack_v39/img/KEDGE_round11_build_in_pictures.md:124 | **Right when** nothing rattles. |
 | `mt1n` | Answer: Then a rattle is normal | kedge/pack_v39/img/KEDGE_round11_build_in_pictures.md:240 | The empty trays and the card rolls may rattle a little |
 |  |  | docs/build/START_HERE.md:35 | the dart's rubbery nose and two battery clamps |
@@ -1280,7 +1280,7 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 | `bf3y` | Answer: Take the motor wires off and measure again | docs/safety/EMERGENCY_CARD.md:15 | Do not use it again before the motor driver is changed or checked. |
 |  |  | firmware/base/WIRING.md:121 | from each wire to the motor's bare metal `OL` |
 | `bf4` | Answer: No short: the motor was blocked | docs/build/src/13_troubleshooting.md:18 | stall into a hard stop, or a short in the motor wires |
-|  |  | docs/build/ELECTRONICS_BUILD.md:931 | 10 A blew when the motor started; keep 20 A |
+|  |  | docs/build/ELECTRONICS_BUILD.md:930 | 10 A blew when the motor started; keep 20 A |
 | `bq1` | Question: Is it the motor (the thick can), not the driver board? | base/print_sets/HOW_TO_BUILD_2_motor_side.pdf page 11 | motor gets too hot to touch |
 | `bq1y` | Answer: Stop and let it cool. Then find the brake | firmware/base/CALIBRATION.md:47 | 1.5 to 2.5 is fine. Over 3: something rubs. |
 |  |  | firmware/base/BENCH_TEST.md:128 | if the motor gets too hot to touch |
@@ -1438,7 +1438,7 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 | `j6n` | Answer: Antennas on first | jetson/README.md:245 | a VTX powered without an antenna can burn out |
 | `j6y` | Answer: Go through the channels | jetson/README.md:278 | press the button to step through channels until |
 |  |  | jetson/README.md:281 | some snow and dropouts are normal |
-| `j7` | Question: Does the video sender get 5 volts? | docs/build/ELECTRONICS_BUILD.md:844 | meter VTX 5 V; re-check 20 to 22; step the RC832 channels |
+| `j7` | Question: Does the video sender get 5 volts? | docs/build/ELECTRONICS_BUILD.md:842 | meter VTX 5 V; re-check 20 to 22; step the RC832 channels |
 | `j7n` | Answer: Wire 18 or 19 is open | kedge/pack_v39/wire_cut_list.csv:19 | MP1584 OUT+,VTX 5V in |
 |  |  | kedge/pack_v39/wire_cut_list.csv:20 | MP1584 OUT-,VTX GND |
 | `j7b` | Answer: The three wires of the camera | kedge/pack_v39/wire_cut_list.csv:23 | Camera video (yellow),VTX video in |
@@ -1469,21 +1469,21 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 | `gu3y` | Answer: Smooth the ground and try again | kedge/sim_righting/ground_check/REPORT.md:35 | \| bumps 20 mm (dug bed) \| 34 of 60 \| 45 of 60 (75 %, 63 to 84) \| |
 |  |  | kedge/sim_righting/ground_check/REPORT.md:38 | \| furrows 40 to 100 mm deep \| 28 of 90 \| 42 of 90 (47 %, 37 to 57) \| |
 |  |  | kedge/sim_righting/ground_check/REPORT.md:50 | \| rough ground \| 2 of 580 \| **56 of 580** \| |
-| `gu4` | Question: Does the leg swing over the nose when it lies on its back? | firmware/dart/BENCH_TEST.md:262 | the leg pushes the dart end over end over its nose |
-| `gu4n` | Answer: The leg does not work, or the sensor is wrong | firmware/dart/BENCH_TEST.md:105 | This matters: `/auto` rights the dart first whenever the |
+| `gu4` | Question: Does the leg swing over the nose when it lies on its back? | firmware/dart/BENCH_TEST.md:265 | the leg pushes the dart end over end over its nose |
+| `gu4n` | Answer: The leg does not work, or the sensor is wrong | firmware/dart/BENCH_TEST.md:108 | This matters: `/auto` rights the dart first whenever the |
 |  |  | testkit/protocols/T3_righting.md:38 | Charge when the page shows under 7.0 V. |
 | `gu5` | Answer: The leg works but it is too weak or it slips | kedge/sim_righting/ground_check/REPORT.md:59 | Motor 30 % weaker: 30 of 30 on level ground |
 |  |  | kedge/sim_righting/ground_check/REPORT.md:59 | 35 % weaker: 0 of 30. |
 |  |  | firmware/dart/FAILURE_MODES.md:30 | tilt 20 deg or more after 6 moves |
-| `gb1` | Question: Is the tail up in the air? | firmware/dart/BENCH_TEST.md:251 | (warning `tail_up`): the screws did not go in |
-|  |  | firmware/dart/BENCH_TEST.md:245 | **The tail lifts off the ground, up to about 26 deg.** |
-| `gb2` | Question: Do both drills turn the right way? | firmware/dart/BENCH_TEST.md:172 | on BOTH drills the ridges must seem to crawl |
+| `gb1` | Question: Is the tail up in the air? | firmware/dart/BENCH_TEST.md:254 | (warning `tail_up`): the screws did not go in |
+|  |  | firmware/dart/BENCH_TEST.md:248 | **The tail lifts off the ground, up to about 26 deg.** |
+| `gb2` | Question: Do both drills turn the right way? | firmware/dart/BENCH_TEST.md:175 | on BOTH drills the ridges must seem to crawl |
 | `gb3` | Question: Can you push a pencil into the ground with one finger, deeper than 5 cm? | branch helper/brief: NUMBERS.md:11 | the drills stop part way or do not bite |
 |  |  | testkit/protocols/T1_drill_bite.md:32 | never in dry hard ground |
 | `gb3n` | Answer: The ground is too hard for this dart | branch helper/brief: NUMBERS.md:11 | \| Hard dry ground, gravel \| no value \| \| the drills stop part way or do not bite \| |
-|  |  | firmware/dart/BENCH_TEST.md:251 | Release and try again on softer |
+|  |  | firmware/dart/BENCH_TEST.md:254 | Release and try again on softer |
 | `gb4` | Answer: Pull gently while the drills turn | kedge/DART_PULLTEST.md:26 | 200 to 300 g on the luggage scale |
-|  |  | firmware/dart/BENCH_TEST.md:250 | drags the dart out of its holes instead |
+|  |  | firmware/dart/BENCH_TEST.md:253 | drags the dart out of its holes instead |
 |  |  | testkit/protocols/T1_drill_bite.md:47 | 5 misses in a row at 300 g in a dug bed: keep the film. |
 | `gbt0` | Answer: One drill, your fingers, a kitchen scale | docs/next_version/drill_bite/BITE_TEST.md:11 | **two = turn right, one = turn left**, seen from the thick end |
 |  |  | docs/next_version/drill_bite/BITE_TEST.md:39 | Never push harder than 1 kg. Not where cables or pipes lie. |
@@ -1530,11 +1530,11 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 |  |  | docs/safety/BATTERY_CARD.md:30 | After a hard landing look at the round cells. |
 | `gw1` | Question: Are you closer than 5 m to the dart? | jetson/README.md:679 | power the dart, move closer |
 | `gw1n` | Answer: Walk closer, from the side | firmware/dart/FAILURE_MODES.md:66 | **carries on to the end by itself**, with all its limits |
-| `gw1y` | Answer: Wait 10 seconds, then look again | firmware/dart/BENCH_TEST.md:94 | the page comes back within about 10 s |
+| `gw1y` | Answer: Wait 10 seconds, then look again | firmware/dart/BENCH_TEST.md:97 | the page comes back within about 10 s |
 |  |  | docs/build/ELECTRONICS_BUILD.md:127 | and only then pick the dart up. An armed dart |
 | `g_norel` | Red page: Rope loose first. Nobody in line with it | docs/safety/EMERGENCY_CARD.md:19 | Stop the motor. The rope stays tight without power. Nobody in line with the rope. |
 |  |  | docs/safety/TEST_DAY_CARD_MOTOR.md:32 | Stand 3 m to the side, glasses on, nobody below the rover. |
-| `gl1` | Question: Press RELEASE. Do you hear the drills turn? | firmware/dart/BENCH_TEST.md:257 | the drills unscrew for about 6 s, the pods go up |
+| `gl1` | Question: Press RELEASE. Do you hear the drills turn? | firmware/dart/BENCH_TEST.md:260 | the drills unscrew for about 6 s, the pods go up |
 |  |  | jetson/README.md:589 | in firm ground up to 3 minutes |
 | `gl2` | Answer: Wait for the word released | firmware/dart/FAILURE_MODES.md:22 | rocks them in and out up to 5 times |
 |  |  | firmware/dart/FAILURE_MODES.md:22 | one more `/release`, then dig it out |
@@ -1741,7 +1741,7 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 |  |  | jetson_smart/DESK_PLAN.md:44 | type it on the Jetson's own screen, not over ssh |
 |  |  | jetson_smart/start.py:1 | start.py demo     (or: check) |
 | `sc_end` | Answer: Photo of the screen. Enough for today | docs/build/ELECTRONICS_BENCH.pdf page 2 | Or when the same fault comes back three times: photo of the |
-|  |  | jetson_smart/smart_rover/__main__.py:94 | smart_rover_problem.txt |
+|  |  | jetson_smart/smart_rover/__main__.py:97 | smart_rover_problem.txt |
 | `ev_s1` | Question: Can you see the floor of the deep square hole near the nose? | docs/build/dart_one_evening/DART_ONE_EVENING.pdf page 2 | the deep hole goes 38 mm down |
 |  |  | docs/build/dart_one_evening/REHEARSAL.md:12 | Support sits 38 mm deep in a hole of 15 x 19 mm and 27 mm deep in each drill |
 | `ev_s1n` | Answer: Pull it out in small pieces | docs/build/dart_one_evening/DART_ONE_EVENING.pdf page 2 | Glasses on. Cut away from the hand that |
@@ -1750,7 +1750,7 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 | `ev_s2n` | Answer: Scrape along the lips | docs/build/dart_one_evening/DART_ONE_EVENING.pdf page 2 | and scrape under the long lips |
 |  |  | kedge/pack_v37/KEDGE_v37_after_the_print.pdf page 5 | scrape along them, do not lever |
 | `ev_s2y` | Answer: It is clean. Go on with step 2 | docs/build/dart_one_evening/DART_ONE_EVENING.pdf page 1 | Clean |
-| `ev_s3` | Answer: Leave that place. Build what works | docs/build/dart_one_evening/DART_ONE_EVENING.pdf page 2 | leave it out: the arms still work, leave the leg off |
+| `ev_s3` | Answer: Leave that place. Build what works | docs/build/dart_one_evening/DART_ONE_EVENING.pdf page 2 | leave it out: arms and leg still swing by hand |
 |  |  | docs/build/dart_one_evening/DART_ONE_EVENING.pdf page 2 | One drill or one arm |
 | `ev_b1` | Question: Put a cold insert on the ruler. Is it about 4 mm wide? | docs/build/dart_one_evening/DART_ONE_EVENING.pdf page 2 | Ruler first: about 4 mm wide, melt five in at |
 |  |  | docs/build/dart_one_evening/DART_ONE_EVENING.pdf page 2 | undone: melted brass, filed corners |
@@ -1774,7 +1774,7 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 |  |  | kedge/pack_v37/KEDGE_v37_after_the_print.pdf page 5 | If something snaps, keep the piece and photograph the broken face. |
 | `ev_k7` | Answer: Leave it out | docs/build/dart_one_evening/DART_ONE_EVENING.pdf page 2 | leave it out, the rest holds without it |
 |  |  | kedge/pack_v37/KEDGE_v37_after_the_print.pdf page 5 | If something snaps, keep the piece and photograph the broken face. |
-| `ev_k8` | Answer: Leave the holder out, and the leg off | docs/build/dart_one_evening/DART_ONE_EVENING.pdf page 2 | leave it out: the arms still work, leave the leg off |
+| `ev_k8` | Answer: Leave the holder out tonight | docs/build/dart_one_evening/DART_ONE_EVENING.pdf page 2 | leave it out: arms and leg still swing by hand |
 |  |  | kedge/pack_v37/KEDGE_v37_after_the_print.pdf page 5 | If something snaps, keep the piece and photograph the broken face. |
 | `ev_k9` | Answer: No spare. Build the other side | docs/build/dart_one_evening/DART_ONE_EVENING.pdf page 2 | no spare. Build the other side |
 |  |  | docs/build/dart_one_evening/REHEARSAL.md:17 | the two round shafts, the six-sided pieces |
@@ -1802,11 +1802,11 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 | `ev_g3n` | Answer: Find the shiny spot, file only there | docs/build/dart_one_evening/DART_ONE_EVENING.pdf page 2 | find the shiny spot, file there |
 |  |  | docs/build/dart_one_evening/DART_ONE_EVENING.pdf page 2 | everything else can be built and swung |
 |  |  | docs/build/dart_one_evening/DART_ONE_EVENING.pdf page 2 | swing arms or leg by hand, that breaks the gears |
-| `ev_t1` | Question: Is it the upper tray, right at the end of its way? | docs/build/dart_one_evening/DART_ONE_EVENING.pdf page 2 | then the upper one, which jams at the |
-| `ev_t1y` | Answer: That is right | docs/build/dart_one_evening/DART_ONE_EVENING.pdf page 2 | That is right. |
+| `ev_t1` | Question: Is it the upper tray, right at the end of its way? | docs/build/dart_one_evening/DART_ONE_EVENING.pdf page 2 | then the upper one, which gets tight for the last 5 mm |
+| `ev_t1y` | Answer: That is right | docs/build/dart_one_evening/DART_ONE_EVENING.pdf page 2 | Push it in gently. |
 | `ev_t2` | Answer: Out again. File the shiny spot | docs/build/dart_one_evening/DART_ONE_EVENING.pdf page 2 | Thumbs only, never a hammer. It stops? Out again, |
 |  |  | docs/build/dart_one_evening/DART_ONE_EVENING.pdf page 2 | six-sided piece in the leg, arm on its |
-| `ev_e1` | Answer: Mark the spot, file the corner to a slope | docs/build/dart_one_evening/DART_ONE_EVENING.pdf page 2 | drill a little, swing again: where the thread |
+| `ev_e1` | Answer: Mark the spot, file the corner to a slope | docs/build/dart_one_evening/DART_ONE_EVENING.pdf page 2 | turn the drill a little, swing again: file the corner |
 |  |  | docs/build/dart_one_evening/DART_ONE_EVENING.pdf page 2 | undone: melted brass, filed corners |
 | `ev_d1` | Answer: Turn the round shafts: flat side up | docs/build/dart_one_evening/DART_ONE_EVENING.pdf page 2 | Then a round shaft does not have its flat side |
 |  |  | docs/build/dart_one_evening/DART_ONE_EVENING.pdf page 2 | Straight down, then 4 mm forward; it stops? |
@@ -1884,9 +1884,9 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 | `ee_hotn` | Answer: Let it get cold. Find it before any power | docs/build/ELECTRONICS_BENCH.pdf page 4 | Stop at once, battery out, when a part smells, smokes or is too hot to touch |
 |  |  | docs/build/ELECTRONICS_BENCH.pdf page 4 | battery is warm. |
 |  |  | firmware/set_before/EVENING_D.pdf page 2 | Battery out at once when it smells, when the motor or the driver gets too hot to touch |
-| `ee_cab` | Answer: Try it with a phone | docs/build/ELECTRONICS_BUILD.md:829 | charge-only cable; XIAO not in boot mode |
+| `ee_cab` | Answer: Try it with a phone | docs/build/ELECTRONICS_BUILD.md:827 | charge-only cable; XIAO not in boot mode |
 |  |  | docs/build/ELECTRONICS_BENCH.pdf page 3 | USB-C cable that carries |
-| `ee_p1` | Question: Did you test this cable with a phone? | docs/build/ELECTRONICS_BUILD.md:829 | charge-only cable; XIAO not in boot mode |
+| `ee_p1` | Question: Did you test this cable with a phone? | docs/build/ELECTRONICS_BUILD.md:827 | charge-only cable; XIAO not in boot mode |
 |  |  | docs/build/ELECTRONICS_BENCH.pdf page 3 | USB-C cable that carries |
 | `ee_p2` | Question: Hold B, tap R, let go of B. Is there a port now? | firmware/dart/README.md:26 | No port, or an error: hold the tiny **B** button on the XIAO, tap **R**, let go of B |
 |  |  | docs/build/ELECTRONICS_BENCH.pdf page 3 | ls /dev/ttyACM* |
@@ -1979,7 +1979,7 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 |  |  | docs/next_version/winch_rescue/WINCH_RESCUE.pdf page 1 | get light (from about 2.5 kg) |
 | `wi_tipn` | Answer: Tie all three. Two at the back | docs/next_version/winch_rescue/WINCH_RESCUE.pdf page 1 | Tie all three |
 |  |  | docs/next_version/winch_rescue/WINCH_RESCUE.pdf page 2 | Lighter? Do not start, it tips too early. |
-|  |  | testkit/tools/enter_words.js:224 | Cart, winch and sand bags: 3 kg together. |
+|  |  | testkit/tools/enter_words.js:224 | Cart, winch and three sand bags, all tied down, two at the back: 3 kg together. |
 | `wi_anc` | Question: Is the stick 2 cm thick, 20 cm deep, and did it stand upright before the pull? | docs/next_version/winch_rescue/WINCH_RESCUE.pdf page 2 | a stick 2 cm thick, 20 cm deep. |
 |  |  | docs/next_version/winch_rescue/WINCH_RESCUE.pdf page 1 | hammers |
 | `wi_ancy` | Answer: Stop this try, measure how far it slipped | docs/next_version/winch_rescue/WINCH_RESCUE.pdf page 2 | the anchor moves or plastic turns white |
@@ -2015,15 +2015,15 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 |  |  | docs/next_version/winch_rescue/HANDS.md:12 | flat place, knocking when it rolls |
 | `wi_out` | Answer: Write it down. It counts | docs/next_version/winch_rescue/WINCH_RESCUE.pdf page 2 | Pull, wheels free |
 |  |  | docs/next_version/winch_rescue/WINCH_RESCUE.pdf page 2 | when it comes out (40 cm) in 4 of 5 tries and the anchor slipped less than 10 cm |
-| `ss_two` | Answer: First morning the cart, second the scoop and the winch | docs/next_version/test_days/SAND_DAY_PLAN.md:7 | \| **Morning 1** \| Only the cart: locked, free, turned. 6 rounds, **18 pulls** \| |
-|  |  | docs/next_version/test_days/SAND_DAY_PLAN.md:8 | 5 rounds, **10 pulls**. Then the winch, 5 tries |
+| `ss_two` | Answer: First morning the cart, second the scoop and the ribs | docs/next_version/test_days/SAND_DAY_PLAN.md:7 | \| **Morning 1** \| Only the cart: locked, free, turned. 6 rounds, **18 pulls** \| |
+|  |  | docs/next_version/test_days/SAND_DAY_PLAN.md:8 | 5 rounds, **10 pulls**. Then the ribs, **5 pairs of short drives** |
 |  |  | docs/next_version/which_ground/SAND_DAY.pdf page 5 | Another morning has other sand |
 |  |  | docs/next_version/test_days/SAND_DAY_PLAN.md:8 | One of them not printed? Do the other |
 | `ss_half` | Answer: Half speed: 11 to 1 o'clock while the cart comes 10 cm | docs/next_version/which_ground/SAND_DAY.md:89 | **Half speed: for another day, not in the 18 pulls** |
 |  |  | docs/next_version/which_ground/SAND_DAY.md:89 | from 11 to 1 o'clock, while the cart is pulled 10 cm in 10 seconds |
 |  |  | docs/next_version/which_ground/SAND_DAY.md:90 | the highest up to 4 cm, and the highest up to 10 cm |
 |  |  | docs/next_version/which_ground/SAND_DAY.md:92 | Stop at 6 kg: write 6 |
-| `ss_brk` | Answer: Stop the scoop rounds. Go on with the winch | docs/next_version/test_days/SAND_DAY_PLAN.md:51 | **Scoop broken? Stop the rounds, go on with the winch.** |
+| `ss_brk` | Answer: Stop the scoop rounds. Go on with the ribs | docs/next_version/test_days/SAND_DAY_PLAN.md:51 | **Scoop broken? Stop the rounds, go on with the ribs.** |
 |  |  | docs/next_version/test_days/SAND_DAY_PLAN.md:50 | Fewer than 5 full rounds: no answer. |
 | `om_s` | Red page: Black clip away. Then the battery out | docs/build/one_motor/ONE_MOTOR.pdf page 2 | Take it away: it stops. |
 |  |  | docs/build/one_motor/ONE_MOTOR.pdf page 1 | out before a hand goes to the motor or the dart. |

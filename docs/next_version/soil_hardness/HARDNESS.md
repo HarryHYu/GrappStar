@@ -9,7 +9,7 @@
 - **The fork still wins in the garden, but by less, and only with its hammer.** Fully in: dug bed 37 to 73 %, settled loam 5 to 52 %. Mostly it stops part way. In dry sand it no longer wins: 6 N, like today's dart.
 - **This is a sum, not a test.** Test T1 part A (one drill, your hand, a kitchen scale) can prove it wrong in 45 minutes. Do that before you change anything.
 
-**Newest, 24 December: `../drill_bite/turning/TURNING.md`.** With turning measured by others and 1 to 2 N on the rope, one drill passes 2 cm in 39 to 81 of 100 dug beds and 15 to 24 of 100 settled soils. About 5 cm deep: 1 to 8 of 100 settled soils. What it holds where it stops: `../drill_bite/hold_there/HOLD_THERE.md`.
+**Newest, 24 December: `../drill_bite/turning/TURNING.md`.** With turning measured by others the drills pass 2 cm in 9 to 21 of 100 settled soils and 31 to 71 of 100 dug beds, with the leg out in front and the rope loose. (1 to 2 N on the rope would give 15 to 24 and 39 to 81, but the winch cannot pull so gently.) All the way in: 0 to 1 of 100 settled soils. What it holds where it stops: `../drill_bite/hold_there/HOLD_THERE.md`.
 
 **Correction, 23 December.** A second team checked this page. It agrees on the push a drill has, but finds my zeros too strict, because turning helps more than I assumed when the drill moves slowly. Both numbers for one of today's drills passing 20 mm with about 150 g of push (rope pulled gently): dug bed 0 to 38 % (mine), 75 to 98 % (their sum); settled loam 0 % (mine), 41 to 62 % (theirs). I accept the reason, but the only test behind it is in sand. **So read table 2 as the low case. The first 2 cm are an open question, not a no.** Details: `../drill_bite/DRILL_BITE.md`, section 5.
 

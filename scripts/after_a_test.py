@@ -4,6 +4,7 @@
     python3 scripts/after_a_test.py FILE            the file that the phone page saved, or a filled table. Several files at once are fine
     python3 scripts/after_a_test.py --undo          takes the last run back
     python3 scripts/after_a_test.py --look FILE     only says the sentences, writes nothing
+    python3 scripts/after_a_test.py --said "TEXT"  keeps a number that somebody only mentioned in the chat. It is no result, --state shows it until the form is here
     python3 scripts/after_a_test.py --state         where are we? What is measured, what we heard, what comes next. Writes nothing
 
 It sees by itself what is in the file. For every test it says five plain sentences: what I got, what came out, what it means, what we guessed before, what comes next.
@@ -1031,6 +1032,16 @@ def undo(root):
     if not N_: raise Stop("There is nothing to take back.")
     n = back(P, os.path.join(P.undo, str(N_[-1]))); return f"Taken back: {', '.join(n) or 'the last run'}. Everything is as it was before. Your own file is untouched." + (" Did you draw the page \"Is my number normal?\" already? Then draw it once more: " + NORMAL + "." if sha(P.garden) != pulls else "") + (f" {len(N_) - 1} older run{'s' if len(N_) > 2 else ''} could be taken back too." if len(N_) > 1 else "")
 JOBS = dict(account="the team account for Diamond", mail="mail to the Conrad organiser", drill="drill by hand", screw="small red screw", again="drill again, nail, which door", garden1="garden, first morning", garden2="garden, second morning", drops="ten drops of the small scoop", ends="four drill ends (HALF or NO)", dart="put the plastic dart together", cfilm="film, cut, online after a parent's yes", go="Conrad, go or no go", chand="hand in Conrad", sand1="sand, first morning", film="film, text, hand in Diamond", sand2="sand, second morning")
+SAID = "docs/report/measured/SAID.md"
+def said(root, text, day=None):
+    """a half-told number: kept word for word with its day, never used in a sum. The form or the film decides"""
+    import datetime; t = " ".join(text.split()); d = day or datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=11))).strftime("%Y-%m-%d")
+    if not re.fullmatch(r"\d{4}-\d\d-\d\d", d): raise Stop(f"--day {d}: write it like 2027-01-03.")
+    if not re.search(r"[A-Za-z]{2}", t) or len(t) > 300: raise Stop("One short line, please: which test, what was said, what is not known yet. Nothing was kept.")
+    if re.search(r"\S@\S|\b(?:\+61|0[2-478])[ \d]{8,}", t): raise Stop("There is an e-mail address or a phone number in it, and this project is open for everybody. Leave it out. Nothing was kept.")
+    f = os.path.join(root, SAID); line = f"- {d}: {t}"; old = open(f, encoding="utf-8").read() if os.path.exists(f) else "# Said in the chat, not on a form\n\nNo results: nothing here goes into a sum, a report or a door. The form or the film decides. The form is here and kept? Delete its line.\n\n"
+    if line in old.split("\n"): return "I have this line already. Nothing changed."
+    os.makedirs(os.path.dirname(f), exist_ok=True); open(f, "w", encoding="utf-8").write(old.rstrip("\n") + ("\n" if old.rstrip().split("\n")[-1].startswith("- ") else "\n\n") + line + "\n"); return f"Kept in {SAID}, as said, not as a result:\n{line}\nThe page with the numbers is still needed."
 def state(root, today=None):
     """what a new chat has to know first. Only what is written down: a job without numbers may be done, nobody told"""
     import datetime, json; now = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=11))); d = today or now.strftime("%Y-%m-%d"); f = os.path.join(root, "docs/report/measured/FACTS.md"); o = [f"STATE on {d}, Sydney time", "", "MEASURED"]
@@ -1039,6 +1050,7 @@ def state(root, today=None):
         for x in T: L = x.strip().split("\n"); o += ["- " + L[0]] + ["    " + l.replace("**", "") for l in L[1:] if l.startswith("- ") and not l.startswith("- **Do not write")][:4]
         m = re.search(r"## The plan now\n\n(.+)", s); o += ["- " + re.sub(r" ?\[Open it\]\((.*?)\)", "", m.group(1)).replace("**", "")] if m else []; o += ["All of it, with what may be said: docs/report/measured/FACTS.md"]
     else: o += ["- Nothing. No result file has been kept here. A test may be done all the same: ask."]
+    f = os.path.join(root, SAID); L = [l for l in open(f, encoding="utf-8").read().split("\n") if l.startswith("- ")] if os.path.exists(f) else []; o += ["", f"SAID IN THE CHAT, no result, the form is still missing ({SAID})"] + L if L else []
     n = os.path.join(root, "docs/build/NEW_CHAT.md"); s = open(n, encoding="utf-8").read() if os.path.exists(n) else ""; H = re.findall(r"^\| (\d\d? \w+ \d{4}) \| (.+?) \|$", s, flags=re.M); o += ["", "HEARD (the list at the end of docs/build/NEW_CHAT.md)"] + [f"- {a}: {b}" for a, b in H]
     D = json.load(open(os.path.join(root, "docs/build/today_page/dates.json"), encoding="utf-8")); P = [p for p in D["plan"] if p.get("way") != "diamond"]; o += ["", "THE PLAN (thin folder, page 1; only Diamond: its own page). Days move. Measured above = done. All others: ask"]
     late = [p for p in P if p["days"][1] < d]; here = [p for p in P if p["days"][0] <= d <= p["days"][1]]; soon = [p for p in P if p["days"][0] > d][:3]; say = lambda L: "; ".join(f"{JOBS.get(p['job'], p['job'])} ({p['days'][0][8:]}.{p['days'][0][5:7]}.)" for p in L) or "nothing"
@@ -1047,9 +1059,10 @@ def state(root, today=None):
     o += ["", f"THIS COPY: branch {b or 'unknown'}" + (f", {n} changes of dart-v1 are missing here: git fetch origin dart-v1 && git merge FETCH_HEAD" if n not in ("", "0") else ", nothing of the last fetched dart-v1 is missing" if n else ", I can not see how old it is: git fetch origin dart-v1 && git merge FETCH_HEAD")]
     return "\n".join(o)
 def main(argv=None):
-    a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter); a.add_argument("files", nargs="*"); a.add_argument("--undo", action="store_true"); a.add_argument("--look", action="store_true"); a.add_argument("--state", action="store_true"); a.add_argument("--replace", action="store_true"); a.add_argument("--pdf", action="store_true"); a.add_argument("--day"); a.add_argument("--ground"); a.add_argument("--empty", choices=sorted(EMPTY)); a.add_argument("--root", default=CODE, help=argparse.SUPPRESS); o = a.parse_args(argv)
+    a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter); a.add_argument("files", nargs="*"); a.add_argument("--undo", action="store_true"); a.add_argument("--look", action="store_true"); a.add_argument("--state", action="store_true"); a.add_argument("--said"); a.add_argument("--replace", action="store_true"); a.add_argument("--pdf", action="store_true"); a.add_argument("--day"); a.add_argument("--ground"); a.add_argument("--empty", choices=sorted(EMPTY)); a.add_argument("--root", default=CODE, help=argparse.SUPPRESS); o = a.parse_args(argv)
     try:
         if o.undo: print(undo(o.root) + ("" if o.pdf else " The PDF of the report was made with --pdf? Then once more: python3 docs/report/make_report.py --pdf-only")); return 0
+        if o.said is not None: print(said(os.path.abspath(o.root), o.said, o.day)); return 0
         if o.state: print(state(os.path.abspath(o.root), o.day)); return 0
         if o.empty: print(EMPTY[o.empty], end=""); return 0
         if not o.files: print(__doc__); return 2

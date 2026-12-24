@@ -18,7 +18,7 @@ FRONT = f"""<h1>Ask the wires, before the first battery</h1>
 <h2>When</h2>
 <p><b>First time: after step D10, before D11.</b> Second time: after D14, at the USB test, before the ON plug goes in for the first time. <b>After a repair</b> not the whole sheet: pull this wire, the four beeps, the check program again with {c("t")}, and on side 2 the rows with the two boards that you soldered on.</p>
 <h2>1. Pull and look, before anything else (25 minutes). It finds what no meter finds</h2>
-<p>ON plug out, bench battery away, USB out. Wires that are on now: <b>9 to 11, 13 to 19, 23 to 38</b> (20 to 22 only when the camera is wired). Pull each one gently, then look at both ends with the magnifier. <b>It moves or gives a little, the solder is a ball or has a dark ring, a copper thread is cut or stands off: new end, solder again.</b></p>
+<p>ON plug out, bench battery away, USB out. Wires that are on now: <b>9 to 11, 13 to 19, 23 to 38</b> (20 to 22 only when the camera is wired). Pull each one gently, then look at both ends with the magnifier. <b>It moves or gives a little, the solder is a ball or has a dark ring, a copper thread is cut or stands off: new end, solder again.</b> <b>At the sensor with R100</b> look twice, no meter can: wire 9 on VIN+, 10 on VIN-, bare board between the two holes.</p>
 <h2>2. Four beeps, before USB (5 minutes)</h2>
 <p>These four can hurt as soon as USB goes in, so the meter must ask them. <b>First the tips together: beep.</b></p>
 {rows(["Meter on beep", "Must", "If not"],
@@ -69,7 +69,7 @@ Second time (step D15): lines 11 and 12. Then the page FIRST_TEN_SECONDS.</p>
 def build():
     css = CSS + ".page{padding-top:8mm!important}td:first-child{min-width:9mm}h1{font-size:17pt!important}"
     side = lambda b, n, f, g: f'<section class="page" style="--f:{f};--g:{g};--p:15mm">{b}<div class="foot"><span>Ask the wires, before the first battery</span><span>firmware/dart/harness_check, page {n} of 2</span></div></section>'
-    html = f'<!DOCTYPE html><html lang="en"><meta charset="utf-8"><title>Ask the wires</title><style>{css}</style><body>{side(FRONT, 1, "10.4pt", "2mm")}{side(BACK, 2, "10.9pt", "2.4mm")}</body></html>'
+    html = f'<!DOCTYPE html><html lang="en"><meta charset="utf-8"><title>Ask the wires</title><style>{css}</style><body>{side(FRONT, 1, "10.3pt", "1.8mm")}{side(BACK, 2, "10.9pt", "2.4mm")}</body></html>'
     assert "\u2014" not in html and "\u2013" not in html
     js = """const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();const p=await b.newPage();await p.goto('file://'+process.argv[2]);
 const r=await p.evaluate(()=>[...document.querySelectorAll('.page')].map(s=>Math.round((s.querySelector('.foot').getBoundingClientRect().top-Math.max(...[...s.children].filter(e=>e.className!='foot').map(e=>e.getBoundingClientRect().bottom)))*25.4/96)));

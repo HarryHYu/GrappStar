@@ -121,7 +121,10 @@ def launcher_field(t, seed=5, hb=22.0, crumbs=42000, **kw):
 
 @shot
 def launcher():
-    w = World(); t = w.m.ev["fire0"] - 0.05; w, L, d, f = launcher_field(t); meadow(f, clear=0.60, dense=1.8); E.sun_sky(o("az", 312.0), o("el", 16.0), o("sun", 4.0), 1.0); E.camera(o("cam", (-1.10, -0.68, 0.345)), o("tgt", (0.0, -0.005, 0.222)), o("lens", 53.0), o("f", 7.0), focus=o("focus", (-0.12, -0.08, 0.2)))
+    w = World(); t = w.m.ev["fire0"] - 0.05; w, L, d, f = launcher_field(t); meadow2(f, 0.60, dense=1.8, h=o("trees", 9.5))
+    for v in bpy.data.objects["grass_near"].data.vertices:
+        if math.dist(v.co[:2], (-0.161, -0.020)) < 0.004: v.co.x -= 0.049; v.co.y += 0.011                    # one tuft stood over the plate's front edge: 5 cm aside
+    E.sun_sky(o("az", 312.0), o("el", 16.0), o("sun", 4.0), 1.0); E.camera(o("cam", (-1.10, -0.68, 0.345)), o("tgt", (0.0, -0.005, 0.222)), o("lens", 53.0), o("f", 7.0), focus=o("focus", (-0.12, -0.08, 0.2)))
 
 
 @shot

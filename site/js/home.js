@@ -8,15 +8,17 @@ import { sound } from './sound.js';
 // For each chapter: the part of it in which its words are on the screen, and how many seconds "Play the film" gives it.
 // Between the words of two chapters there is a picture that says it alone: the shot, the landing, the first bite, the dart coming home.
 const PLAN = [
-  { id: 'hero', text: [0, .46], secs: 9 }, { id: 'load', text: [.08, .80], secs: 8 }, { id: 'draw', text: [.08, .80], secs: 10 },
-  { id: 'shot', text: [.06, .50], secs: 11 }, { id: 'flight', text: [.12, .74], secs: 9 }, { id: 'landing', text: [.24, .86], secs: 13 },
+  { id: 'hero', text: [0, .84], secs: 5, scene: [0, 0, .5] }, { id: 'ask', text: [.14, .92], secs: 9, scene: [0, .5, 1] }, { id: 'load', text: [.08, .84], secs: 5 }, { id: 'draw', text: [.08, .84], secs: 6 },
+  { id: 'shot', text: [.06, .50], secs: 9 }, { id: 'flight', text: [.12, .74], secs: 9 }, { id: 'landing', text: [.24, .86], secs: 13 },
   { id: 'drill', text: [.32, .88], secs: 14 }, { id: 'pull', text: [.08, .86], secs: 13 }, { id: 'home', text: [.08, .60], secs: 15 },
 ];
+// scene: which chapter of the 3D film it shows, and from where to where. Two of the page's chapters share the first one of the film.
+PLAN.forEach((p, i) => { p.scene ||= [i - 1, 0, 1]; });
 const FADE = .05;
 
 const film = $('.film'), canvas = $('canvas', film), chaps = $$('.chaps>li', film), caps = chaps.map(c => $('.cap', c)), last = chaps.length - 1;
 const gauge = $('.gauge', film), end = $('.end', film);
-let stage = null, whole = false, spots = [], vh = 1, now = -1, place = 0, names = null;
+let stage = null, whole = false, spots = [], vh = 1, now = -1, place = 0, part = 0, names = null;
 const upright = matchMedia('(max-aspect-ratio:10/11)');
 
 const flat = () => {
@@ -44,7 +46,7 @@ let words = { x: 0, y: 0 }, low = false;
 const rooms = () => {
   low = upright.matches;
   const b = canvas.getBoundingClientRect(), W = b.width, H = b.height, box = q => q.getBoundingClientRect();
-  const first = box(caps[0]), h1 = box($('h1', caps[0])).bottom - first.top, under = box($('.under', caps[0])).top - first.top;
+  const first = box(caps[0]), h1 = box($('.state', caps[0])).bottom - first.top, under = box($('.under', caps[0])).top - first.top;
   const cap = caps[1], end = W - (low ? 26 : Math.max(16, innerWidth * .024) + 52);
   words = { x: box(cap).right - b.left, y: parseFloat(getComputedStyle(cap).top) };
   stage?.room([
@@ -52,7 +54,7 @@ const rooms = () => {
     low ? [8, 72, end, words.y - 26] : [words.x + 30, 72, end, H - 24],
     low ? [8, 80, end, H * .82] : [W * .07, 78, end, H - 30],
     [low ? 8 : W * .07, 78, end, H - 118],                      // the last picture stands above its two buttons
-  ], PLAN.map(p => p.text));
+  ], PLAN.filter(p => p.id !== 'ask').map(p => p.scene[2] < 1 ? [0, p.text[1] * p.scene[2]] : p.text));
 };
 
 const knots = $('.knots ol');
@@ -101,8 +103,10 @@ const update = () => {
   side.classList.toggle('gone', over > .3);
   film.style.setProperty('--h', i || on < .5 ? 0 : 1);
   film.style.setProperty('--v', i && on > .5 ? 1 : 0);
-  place = i + t;
-  stage?.setScroll(i, t);
+  const [film3, from, to] = PLAN[i].scene, u = from + (to - from) * t;
+  place = film3 + u;
+  part = t;
+  stage?.setScroll(film3, u);
   knots.style.setProperty('--f', clamp((i + t) / last).toFixed(4));
   if (i !== now) {
     now = i;
@@ -166,7 +170,7 @@ else {
   new ResizeObserver(() => requestAnimationFrame(() => { measure(); ask(); })).observe(document.body);
   // the picture first, then the film: the scene starts to load when the page itself is complete
   const free = l => gauge.classList.contains('on') && l.x > gauge.offsetLeft - 130 && l.x < gauge.offsetLeft + gauge.offsetWidth && l.y < gauge.offsetTop + gauge.offsetHeight + 14 ? false       // not under the needle
-    : l.id !== 'rover' && place - now < PLAN[Math.max(0, now)].text[1] && place - now > PLAN[Math.max(0, now)].text[0] - .04
+    : l.id !== 'rover' && part < PLAN[Math.max(0, now)].text[1] && part > PLAN[Math.max(0, now)].text[0] - .04
     ? low ? l.y < words.y - 20 : l.x > words.x - 2 || l.y < words.y - 24 : true;       // not under the words
   const say = $('.wait', film);
   const begin = async () => {
@@ -180,8 +184,12 @@ else {
     stage.whole.then(() => { whole = true; film.classList.add('whole'); live(); update(); }, flat);
   };
   // on a very slow line the pictures of the chapters tell the story, and the 3D film loads when somebody asks for the film
+  // on a phone it loads with the first touch: whoever only looks at the first screen does not pay 4 MB for it
   if (thin) plays.forEach(p => p.addEventListener('click', () => { if (!stage && !film.classList.contains('loading')) begin(); }));
-  else if (document.readyState === 'complete') begin(); else addEventListener('load', begin, { once: true });
+  else if (matchMedia('(pointer:coarse)').matches) {
+    const go = () => { for (const ev of ['touchstart', 'pointerdown', 'keydown', 'scroll']) removeEventListener(ev, go); begin(); };
+    for (const ev of ['touchstart', 'pointerdown', 'keydown', 'scroll']) addEventListener(ev, go, { passive: true });
+  } else if (document.readyState === 'complete') begin(); else addEventListener('load', begin, { once: true });
 }
 throwsChart($('.throws'));
 holds($('#holds'), { rival: true });

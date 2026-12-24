@@ -959,7 +959,8 @@ The pins and resistors here are the ones of `firmware/base/WIRING.md`. If the tw
 ### 5.4 Wiring table
 
 The IDs are those of `docs/build/SYSTEM_ELECTRICAL.md` section 3 (P = power, L = logic, S = USB). "Measure" means: hold the wire along its
-way in the built base, add 50 mm, cut.
+way in the built base, add 50 mm, cut. **Paper flags for both ends of every wire, to print:** `docs/build/wire_flags/FLAGS_launcher.pdf` (the dart's: `FLAGS_dart.pdf`,
+evenings C and D: `FLAGS_evenings.pdf`).
 
 | ID | From | To | Colour | Gauge | Length | Note |
 |---|---|---|---|---|---|---|
@@ -977,9 +978,9 @@ way in the built base, add 50 mm, cut.
 | L1-9 | hole board GND | ESP32 GND | black | 26 AWG | short | |
 | L6-1 | BTS7960 B+ screw: 100 k soldered right at the screw, heat shrunk | hole board, GPIO2 node | pink or red/white | 26 AWG | about 150 mm | the long wire carries only the divided voltage |
 | L6-2 | hole board, GPIO2 node (22 k to GND, optional 100 nF) | ESP32 GPIO2 | pink or red/white | 26 AWG | short | 12.6 V reads 2.27 V |
-| L4-1 | SW_HOME: right lever at the front of the rail | ESP32 GPIO21 and GND | two wires | 26 AWG | 500 mm, plus the 100 mm of the plug half | bare end once round each contact screw, under the head. Calculated from the drawings: down the side plate and over the deck to the computer board it is about 550 mm |
-| L4-2 | SW_SEATED: left lever at the front of the rail | ESP32 GPIO41 and GND | two wires | 26 AWG | 500 mm, plus the plug half | the same |
-| L4-3 | SW_INDEX: lever on the gear stand | ESP32 GPIO40 and GND | two wires | 26 AWG | 400 mm, plus the plug half | the same. Put the wires in before the lever goes on |
+| L4-1 | SW_HOME: right lever at the front of the rail | ESP32 GPIO21 and GND | white to the pin, black to GND | 26 AWG | 500 mm, plus the 100 mm of the plug half | bare end once round each contact screw, under the head. Calculated from the drawings: down the side plate and over the deck to the computer board it is about 550 mm |
+| L4-2 | SW_SEATED: left lever at the front of the rail | ESP32 GPIO41 and GND | white to the pin, black to GND | 26 AWG | 500 mm, plus the plug half | the same |
+| L4-3 | SW_INDEX: lever on the gear stand | ESP32 GPIO40 and GND | white to the pin, black to GND | 26 AWG | 400 mm, plus the plug half | the same. Put the wires in before the lever goes on |
 | S1 | ESP32 socket marked USB | Jetson USB-A | | USB data cable | | not the socket marked UART |
 
 14 AWG carries what the motor takes when it is blocked (12 A by the present guess, the 20 A fuse ends it); the signal wires carry

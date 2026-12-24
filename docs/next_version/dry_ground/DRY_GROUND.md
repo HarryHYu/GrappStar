@@ -8,7 +8,7 @@
 
 | Test | In dry, hard ground (calculated) | What the paper says today |
 |---|---|---|
-| Thick and middle stick, long screw, 8 cm | the thick stick needs 30 to 80 kg for its first cm: it does not stand by hand. The hammer needs about three times as many blows. Once in, most pulls end at the 15 kg limit: **no answer** | GARDEN_PULL_TEST: "only a fingernail marks it: do not test here". Thin folder: another place. Fix-it page: another corner, or water. WAY_OUT: water. **GARDEN_DAY: do the thumb test and write it down, not what to do when the thumb fails** |
+| Thick and middle stick, long screw, 8 cm | the thick stick needs 30 to 80 kg for its first cm: it does not stand by hand. The hammer needs about three times as many blows. Once in, most pulls end at the 15 kg limit: **no answer** | GARDEN_PULL_TEST: "only a fingernail marks it: do not test here". Thin folder: another place. Fix-it page: another corner, or water. WAY_OUT: water. **GARDEN_DAY: do the thumb test and write it down, not what to do when only a fingernail marks it** |
 | Small red screw | hardly past its point with 0.9 kg | FIRST_HOUR: write moist or dry. A stick that fails counts. No word about water |
 | One drill by hand | under 1 cm, about 1 of 100 for the dart | BITE_TEST: write moist or dry. No word about water |
 | Rod on the scale | over 4.5 kg at 3 cm: stop | NAIL_TEST: do it again after rain or a dry week |
@@ -69,4 +69,4 @@ The lump follows the table that farmers use ([soil moisture by feel](https://ext
 
 1. **Drill first, as it is, dry:** three tries with 150 g. We expect three times no. That is a true answer for dry ground, on its own sheet.
 2. **Water one spot,** wait two nights, the same three tries on a second sheet. That shows what water does, for one can.
-3. **Pull test:** only on moist or watered ground. The thumb fails on the morning? No hammering, no pulls. Water, and take the morning after next.
+3. **Pull test:** only on moist or watered ground. Only a fingernail marks it on the morning? No hammering, no pulls. Water, and take the morning after next.

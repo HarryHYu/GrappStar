@@ -57,7 +57,11 @@ def claims(F):
             sec = t.split("== " + key)[1].split("\n==")[0]; q = [re.search(rf"{w}\s+90 s, rope[^|]*\|\s*(\d+) % \|\s*(\d+) %", sec).groups() for w in ("first", "second")]; o.append(f"| {name} | {q[0][0]} % | {q[0][1]} % | {q[1][0]} % | {q[1][1]} % |")
             if key == "settled loam":
                 s = q
-        return o + [f"past 2 cm in {s[0][0]} to {s[1][0]} of 100 soils, all the way in {s[0][1]} to {s[1][1]}, by two sums", f"past 2 cm in {s[0][0]} and {s[1][0]} of 100 soils by two sums", f"past 2 cm: {s[0][0]} and {s[1][0]} %"]
+        return o + [f"past 2 cm: {s[0][0]} and {s[1][0]} %"]
+
+    def leg_out():
+        q = [re.search(rf"^settled loam\s+{w}\s+leg OUT\s+90 s:\s+(\d+) /\s+(\d+)", F.text(D + "tricks/leg_cases.txt"), re.M).groups() for w in ("first", "second")]
+        return [f"past 2 cm in {q[0][0]} to {q[1][0]} of 100 soils, all the way in {q[0][1]} to {q[1][1]}, by two sums", f"past 2 cm in {q[0][0]} and {q[1][0]} of 100 soils by two sums"]
 
     def hold():
         q = [F.find("kedge/soil/ranges.py.printed", rf"{k}\s+10/50/90 %: \[[\d.]+, ([\d.]+),") for k in ("settled moist loam", "dry firm sand", "dug loose bed")]; q = [f"{float(x):.0f}" for x in q]
@@ -70,7 +74,7 @@ def claims(F):
 
     def tips():
         t = F.json("docs/rover/sums/tipover.json"); q = {k: f"{t[f'{k}_300']['steps']['0'][0]:.0f}" for k in (3, 5, 10, 15)}
-        return [f"{q[3]} N (3 kg rover), {q[5]} N (5 kg), {q[10]} N (10 kg) and {q[15]} N (15 kg)", f"a 5 kg rover tips onto its nose at {q[5]} N", f"a 5 kg rover tips at {q[5]} N"]
+        return [f"{q[3]} N (3 kg rover), {q[5]} N (5 kg), {q[10]} N (10 kg) and {q[15]} N (15 kg)", f"a 5 kg rover would tip onto its nose at {q[5]} N", f"a 5 kg rover tips at {q[5]} N"]
 
     def hops():
         q = F.json("docs/rover/sums/recoil.json")["rover"]; h = max(v[k] for n, v in q.items() if n.split("_", 1)[1] in ("1_locked", "2_locked", "3_locked", "1_rolling", "2_rolling", "3_rolling") for k in v if k.startswith("hop"))
@@ -86,7 +90,7 @@ def claims(F):
 
     def which():
         q = [int(x) for x in F.find(W + "which_way/one_rule.txt", r"\n\s+3 kg:\s+(\d+) /\s+(\d+) /\s+(\d+) /\s+(\d+) ")]; s = q[1] + q[2]
-        return [f"In {q[3]} of 100 imagined places no machine of ours is worth building, in {s} it is a scoop, half of them only laid out by hand, and in {q[0]} a small screw", f"In {q[3]} of 100 imagined places no machine of ours is worth building, in {s} it is the scoop, half of them only laid out by hand, and in {q[0]} the screw"]
+        return [f"In {q[3]} of 100 imagined places no machine of ours is worth building, in {s} it is a scoop that a person lays out by hand before the crossing, and in {q[0]} a small screw", f"In {q[3]} of 100 imagined places no machine of ours is worth building, in {s} it is the scoop, always laid out by hand, and in {q[0]} the screw"]
 
     def light():
         m = F.find(W + "light_launcher/round2/how_far.txt", r"\n3\.0 \|[^\n]*\| \d+, (\d+)\s*\n"); g = [F.find(W + "system_sum/limits.txt", rf"light, short throw 2\.1 m\s+0 deg \|.*?{k} kg\s+([\d.]+) ") for k in (2, 3, 5)]
@@ -115,7 +119,7 @@ def claims(F):
     def strong():
         d = F.json("kedge/phys37/calc37.json"); n = d["stop_loads"]["v37"]["75N"]["stop_N"]; t = json.dumps(d); a = re.search(r'"SF_vs_20_interlayer": ([\d.]+)', t)[1]; b = re.search(r'"SF_vs_20_interlayer_pinned": ([\d.]+)', t)[1]; m = re.search(r'"75 N tow \(design\)": ([\d.]+)', t)[1]
         n = 197 if abs(n - 197) <= 1.5 else n          # the program throws random points into the contact without a fixed start: 197 or 198 from run to run
-        return [f"each stop takes about {n:.0f} N", f"factor {b} to {a} at 75 N", f"At 75 N each arm carries a moment of {m} N m"]
+        return [f"each stop would take about {n:.0f} N", f"factor {b} to {a} at 75 N", f"At 75 N each arm carries a moment of {m} N m"]
 
     def mass():
         return [f"{F.json('kedge/out37/mass_props.json')['totals']['folded']['mass_g']:.0f} g for the version that was printed in plastic"]
@@ -184,12 +188,12 @@ def claims(F):
 
     def short():
         d = F.json(P); w = [int(x) for x in F.find(W + "which_way/one_rule.txt", r"\n\s+3 kg:\s+(\d+) /\s+(\d+) /\s+(\d+) /\s+(\d+) ")]
-        return [f"store {d['at_34']['energy_j']:.1f} joules", f"flies {d['at_34']['range_m']:.1f} metres", f"In {w[3]} of 100 imagined places no machine of ours is worth building, in {w[1] + w[2]} it is the scoop, in {w[0]} the screw"]
+        return [f"store {d['at_34']['energy_j']:.1f} joules", f"the dart should fly {d['at_34']['range_m']:.1f} metres", f"In {w[3]} of 100 imagined places no machine of ours is worth building, in {w[1] + w[2]} it is the scoop, in {w[0]} the screw"]
 
     def short_hold():
         q = [f"{float(F.find('kedge/soil/ranges.py.printed', rf'{k}' + r'\s+10/50/90 %: \[[\d.]+, ([\d.]+),')):.0f}" for k in ("settled moist loam", "dry firm sand")]
         return [f"about {q[0]} N in settled garden soil, and only about {q[1]} N in dry sand"]
-    return [(R, f) for f in (throw, land, bite, hold, there, tips, hops, need, which, light, wheels, dig, tries, redo, strong, mass, program, second, edge, wedge, shallow, guesses, dart_program, base_program, rover_program, missions)] + [(S, f) for f in (short, short_hold, old_law, slopes)]
+    return [(R, f) for f in (throw, land, bite, leg_out, hold, there, tips, hops, need, which, light, wheels, dig, tries, redo, strong, mass, program, second, edge, wedge, shallow, guesses, dart_program, base_program, rover_program, missions)] + [(S, f) for f in (short, short_hold, old_law, slopes)]
 
 
 SKIP = re.compile(r"\[[SR]\d+\]|\]\([^)]*\)|`[^`]*`|https?://\S+|\b(?:v|D|M|A)\d+(?: x \d+)?\b|(?:[Ss]ections?|[Ff]igures?|[Aa]ppendix|table|[Tt]est|program|versions?|round|S|page) \d[\d.]*(?:[a-z]\b)?(?:(?:,| and| to) \d[\d.]*)*|\b\d+ (?:November|December|January)(?: \d{4})?|\b(?:19|20)\d\d\b|^\d+\. |3D|\b\d+[a-z]{1,2} to \d+[a-z]{1,2}\b")

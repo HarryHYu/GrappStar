@@ -79,3 +79,7 @@ The brake on the drum pulls => SUM TO DO BY HAND, written out in the report
 96 pulls => COUNTED while reading: S57 (docs/report/is_it_normal/pulls_of_others.csv)
 6 bring little => MEASURED by others: S59
 other people's films => MADE by jetson_smart/tools/real_slip.py out of 45 km of recordings by others, not in the project (S55)
+how many of the ten held 39 N => A RULE of the test: the limit of the plastic frame
+Two drills make 50 N => OLD number, shown only as history
+1 time in 7|When it digs in => MADE by docs/next_version/scoop_tips and light_launcher, not in the standard run (word: more), taken out of their tables by hand (S41, S58)
+As drawn it would weigh => DRAWING: S3, S11, S37

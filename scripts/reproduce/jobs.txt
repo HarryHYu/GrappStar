@@ -184,6 +184,12 @@ sums  |  240 | - | docs/next_version/wheels_first/rib_ring | {sums} no_printer.p
 sums  |  240 | - | docs/report/is_it_normal | {sums} outliers.py | -
 more  |  300 | - | docs/next_version/scoop_checked | {sums} edge_check.py | edge_check.txt
 more  |  240 | - | docs/next_version/rope_from_the_start | {sums} sums.py | sums.txt
+sums  |  300 | - | docs/next_version/drill_bite/tricks | {sums} leg_cases.py | leg_cases.txt
+more  |  300 | - | docs/next_version/drill_bite/tricks | {sums} more_push.py | more_push.txt
+more  |  300 | - | docs/next_version/drill_bite/tricks | {sums} how_many_grams.py | how_many_grams.txt
+more  |  400 | - | docs/next_version/drill_bite/tricks | {sums} table_check.py | table_check.txt
+more  |  240 | - | docs/next_version/which_ground | {sums} push_needed.py | push_needed.txt
+more  |  300 | - | docs/next_version/which_ground | {sums} turned_decides.py | turned_decides.txt
 # ---- do the sentences of the reports still agree with the files they name?
 tests |  100 | - | . | {sums} -c "import sys; sys.path.insert(0, 'docs/report'); import make_report as m; sys.exit(not m.check_numbers())" | -
 tests |  100 | - | . | {sums} -c "import sys; sys.path.insert(0, 'docs/report/short'); import make_short as m; sys.exit(not m.check(open('docs/report/short/SHORT_REPORT.md', encoding='utf8').read()))" | -

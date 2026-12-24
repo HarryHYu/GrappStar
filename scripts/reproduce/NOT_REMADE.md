@@ -11,8 +11,8 @@ Made by scripts/reproduce/ledger.py. S and R marks: appendix D and E of the repo
 | Summary | 160 | DRAWING: S3, S11, S37 | The anchor, a dart of 160 mm, should turn itself upright, screw two drills into the ground, and later unscrew itself and come home. |
 | Summary | 15 | the slope, load or size put into the sum; the answer is checked | Does it turn upright? / on smooth ground, level or sloping by up to 15 degrees, in soil that lets the drills in: after 1409 of 1410 simulated landings / in the same simul |
 | Summary | 75 | MEASURED by others: R1 (the 75 N); 3 to 14 N is a widened range, judged in S30 | How hard in dry sand? / about 6 N, 3 to 14 N is likely, calculated, only if the drills get in / a plough of the same mass was measured at 75 N by others |
-| Summary | 55 | DRAWING: S3, S11, S37 | Does the rover stay on its wheels? / a 5 kg rover tips onto its nose at 27 N / the line leaves 55 cm above the ground |
-| Summary | 6 | DRAWING: S3, S11, S37 | The present machine weighs about 6 kg and pulls from too high up. |
+| Summary | 55 | DRAWING: S3, S11, S37 | Does the rover stay on its wheels? / a 5 kg rover would tip onto its nose at 27 N / the line would leave 55 cm above the ground |
+| Summary | 6 | R28 | As drawn, the present machine would weigh about 6 kg and pull from too high up. |
 | Summary | 14 23 243 | MEASURED by others: docs/report/paper/anchors_table.csv | A plain tent stake of 14 g, set by hand 23 cm deep, held 243 N in loam in a test by others [R28]. |
 | Summary | 20 | GUESS written down before the test (S54) or the plan of the test | One drill of the dart turned into the garden by hand, 20 minutes. |
 | Summary | 5 | GUESS written down before the test (S54) or the plan of the test | A stuck cart of 5 kg in dry sand on two more, then the scoop and ribs on the wheels. |
@@ -29,20 +29,20 @@ Made by scripts/reproduce/ledger.py. S and R marks: appendix D and E of the repo
 | 2. What others did | 60 60 | MEASURED by others: R1 (docs/report/paper/anchors_table.csv) | How that number was made / five level pulls: dragged 60 cm to bury it, then the highest force in up to 60 cm more / calculated pull at which the dart starts to move |
 | 2. What others did | 1974, | MEASURED OR WRITTEN by others: R4, R25 | A rocket thrown anchor that rights itself, so that an armoured vehicle can winch itself out: 1974, expired [R25]. |
 | 2. What others did | 120 | MEASURED OR WRITTEN by others: R4, R25 | A root-like device that pushes itself into the soil and holds about 120 N upward: 2025 [R4]. |
-| 3. How it works, step by step | 24 | DRAWING: S3, S11, S37 | The motor turns forward and pulls a sled back against one to three springs, in 24 small steps. |
-| 3. How it works, step by step | 40 50 | A LIMIT chosen for the program or the test, see base/spec/D51.md and docs/safety | The program stops at 40 N and never allows more than 50 N. |
+| 3. How it is drawn to work, step | 24 | DRAWING: S3, S11, S37 | The motor turns forward and pulls a sled back against one to three springs, in 24 small steps. |
+| 3. How it is drawn to work, step | 40 50 | A LIMIT chosen for the program or the test, see base/spec/D51.md and docs/safety | The program stops at 40 N and never allows more than 50 N. |
 | 4. The dart | 50 | DRAWING: S3, S11, S37 | They swing down by 50 degrees, and the tips point back toward the rover. |
-| 4. The dart | 75 | the slope, load or size put into the sum; the answer is checked | At 75 N each stop takes about 197 N. |
+| 4. The dart | 75 | the slope, load or size put into the sum; the answer is checked | At 75 N each stop would take about 197 N. |
 | 4. The dart | 10 | A LIMIT chosen for the program or the test, see base/spec/D51.md and docs/safety | If the drills stop early in hard ground, a pull of about 10 N could already be too much for the small motor. |
 | 4. The dart | 16 | DRAWING: S3, S11, S37 | The drills are printed screws with a motor inside, 16 mm wide, with a sharp point. |
-| 4. The dart | 46.5 | DRAWING, or a depth chosen for the sum (S3, S52) | They reach 46.5 mm deep. |
+| 4. The dart | 46.5 | DRAWING, or a depth chosen for the sum (S3, S52) | They are drawn to reach 46.5 mm deep. |
 | 5. The launcher | 34 | DRAWING: S3, S11, S37 | The rail stands at 34 degrees, always.](fig/fig02_launcher.jpg "88 mm") |
-| 5. The launcher | 2.9 6 | S37 | It also costs about 2.9 of the 6 kg [S37]. |
-| 5. The launcher | 55 | DRAWING: S3, S11, S37 | The line leaves 55 cm above the ground, because the barrel stands on top of the gears. |
+| 5. The launcher | 2.9 6 | S37 | It would also cost about 2.9 of the 6 kg [S37]. |
+| 5. The launcher | 55 | DRAWING: S3, S11, S37 | The line would leave 55 cm above the ground, because the barrel stands on top of the gears. |
 | 6. Where we were proved wrong | 23 | A DATE | On 23 and 24 December several further runs of the AI tool were told to attack the work. |
 | 6. Where we were proved wrong | 18.1 5.8 | OLD number, withdrawn or shown only as history; see the project's history (git log) | Three springs store 18.1 J, the dart flies 5.8 m / 14.8 J and 4.8 m / second sums from the start: our spring law did not fit the maker's own two limits [S38] / check an i |
 | 6. Where we were proved wrong | 49 17 25 7 | OLD number, withdrawn or shown only as history; see the project's history (git log) | The dart holds 49 N in loam and 17 N in dry sand. Older papers and films may still say so / 38 N and 6 N, with wide ranges, and only with the drills all the way in / some |
-| 6. Where we were proved wrong | 0 50 2 5 2 | OLD number, withdrawn or shown only as history; see the project's history (git log) | The drills go in / open, mostly no in settled soil: past 2 cm in 15 and 24 of 100 soils by two sums. First they said 0 and 50 / real garden soil, measured by others, is 2 |
+| 6. Where we were proved wrong | 15 24, 0 50 2 5 2 | OLD number, withdrawn or shown only as history; see the project's history (git log) | The drills go in / open, mostly no in settled soil: past 2 cm in 9 and 21 of 100 soils by two sums, with the leg out in front and the rope loose. With a gentle steady pul |
 | 6. Where we were proved wrong | 170 10 15 414 880, | OLD number, withdrawn or shown only as history; see the project's history (git log) | It turns upright in all 170 runs / on slopes of 10 to 15 degrees only 414 of 880, with program 4.7 / a simulation with the dart's real program on slopes and rough ground  |
 | 6. Where we were proved wrong | 5.5 9 15 12 7.4 | OLD number, withdrawn or shown only as history; see the project's history (git log) | The drills need 5.5 s / 9 to 15 s, a careful guess / the motor's speed was the one at 12 V, the dart has 7.4 V [S38] |
 | 6. Where we were proved wrong | 10 56 30 | OLD number, withdrawn or shown only as history; see the project's history (git log) | A stuck 10 kg rover needs 56 N / about 118 N with locked wheels, about 30 N if they turn slowly / two teams found the same mistake: the old number came from one car pulle |
@@ -74,8 +74,7 @@ Made by scripts/reproduce/ledger.py. S and R marks: appendix D and E of the repo
 | 7.4 How hard does the dart hold? | 3 5 | MADE by kedge/soil/dart_hold.py (runs here) with other values put in by hand, or by the landing simulation (S30, S56) | In the simulated tow the dart may also slide 3 to 5 cm once, with a jerk, before it holds [S56]. |
 | 7.5 How our guesses compare with | 126 12 96 9 | COUNTED while reading: S57 (docs/report/is_it_normal/pulls_of_others.csv) | We read 126 pulls of small things out of 12 open sources: sticks, pipes, blades, spikes, augers, root models. 96 of them, from 9 sources, can stand on one scale: force di |
 | 7.5 How our guesses compare with | 2.3 0.3 16.5 0.2 | GUESS, the team's judgement (S34, S43) | Without it, our thick test stick falls from 2.3 to 0.3 kg in damp sand and from 16.5 to 0.2 kg in lawn, by our sum. |
-| 7.6 Does the rover stay on its w | 1 | MADE by docs/rover/sums, runs here (S31), or a length chosen for the sum | The shot does little: a wheel hops less than 1 cm. |
-| 7.6 Does the rover stay on its w | 55 | DRAWING: S3, S11, S37 | The line leaves 55 cm above the ground and levers the rover onto its nose. |
+| 7.6 Does the rover stay on its w | 55 | DRAWING: S3, S11, S37 | The line would leave 55 cm above the ground and levers the rover onto its nose. |
 | 7.6 Does the rover stay on its w | 30 | MADE by docs/rover/sums, runs here (S31), or a length chosen for the sum | With 30 cm between the axles the rear wheels lift at 22 N (3 kg rover), 27 N (5 kg), 40 N (10 kg) and 53 N (15 kg) [S31]. |
 | 8. How much pull does a stuck ro | 0.84 0.97 | MEASURED by others: R26 | One locked wheel, dragged through dry sand in a laboratory, needed 0.84 to 0.97 times its weight, measured by others [R26]. |
 | 8. How much pull does a stuck ro | 0.3 | GUESS, the team's judgement (S34, S43) | For wheels that turn slowly while the winch pulls we use 0.3 times the weight. |
@@ -88,9 +87,13 @@ Made by scripts/reproduce/ledger.py. S and R marks: appendix D and E of the repo
 | 8. How much pull does a stuck ro | 30 55, | MADE by docs/next_version/light_launcher/round2 and docs/next_version/which_way, they run here; rounded by hand (S41, S51) | The scoop holds about 30 N by our sums, not 55, if it digs in. |
 | 8. How much pull does a stuck ro | 0.32 | GUESS, the team's judgement (S34, S43) | Whether so light a blade digs in is open: by our strictest sum it slides in 77 of 100 dry sands with an edge of 0.5 mm and in 10 with the new one of 0.32 mm. |
 | 8. How much pull does a stuck ro | 15 | MADE by docs/next_version/which_way and wheels_first, they run here; taken out of their tables by hand (S51, S58, S59) | We count 15. |
+| 8. How much pull does a stuck ro | 12 17 100 | S41 S58 | Thrown it is worse: the same simulation, now in sand, lets it hold after only 12 to 17 of 100 throws. |
+| 8. How much pull does a stuck ro | 86 100 | S41 S58 | Laid down by hand the heavier one holds in 86 to 100. |
+| 8. How much pull does a stuck ro | 100 10 | S41 S58 | Of 100 missions with the launcher about 10 would work, not half as we first wrote. |
 | 8. How much pull does a stuck ro | 2, 3 5 | weights chosen for the sum (S41, S43) | If it holds, it frees a rover of 2, 3 or 5 kg on the level only if turning wheels need less than 0.72, 0.53 or 0.35 of the weight, with half as much hold again in reserve |
 | 8. How much pull does a stuck ro | 15 | weights chosen for the sum (S41, S43) | On a slope of 15 degrees it is not enough. |
 | 8. How much pull does a stuck ro | 3 | weights chosen for the sum; the answer is checked (S51, S53) | We put our guesses for a rover of 3 kg into one sum. |
+| 8. How much pull does a stuck ro | 32 | S51 S58 | Until 24 December we counted half of the 32 for a thrown scoop. |
 | 8. How much pull does a stuck ro | 40 74 | MADE by docs/next_version/which_way and wheels_first, they run here; taken out of their tables by hand (S51, S58, S59) | If one guess changes, "none" lies between 40 and 74. |
 | 8. How much pull does a stuck ro | 30 17 32 | MADE by docs/next_version/which_way and wheels_first, they run here; taken out of their tables by hand (S51, S58, S59) | If the scoop holds 30 % less, only 17 of its 32 are left. |
 | 8. How much pull does a stuck ro | 41, | OLD number, withdrawn or shown only as history; see the project's history (git log) | One day earlier the screw was in front with 41, until measurements by others showed that turning helps it less than we had thought. |
@@ -106,7 +109,7 @@ Made by scripts/reproduce/ledger.py. S and R marks: appendix D and E of the repo
 | 10. What was really built and me | 0.32 73 | MEASURED by the student: S22 | Rover camera calibrated / error 0.32 pixels, field of view 73 degrees / [S22] |
 | 10. What was really built and me | 10 22,000 0 | MEASURED by the student: S22 | Launcher board and rover computer joined by USB, 10 minutes / about 22,000 orders, 0 errors (bare board, older program) / [S22] |
 | 10. What was really built and me | 40 127 0 40 | MEASURED by the student: S22 | Dart board over WiFi, 40 s / 127 answers, 0 errors (bare board, older program). The board was very hot after 40 minutes, cause unknown / [S22] |
-| 11. What comes first | 1 150 300 1 20 150 20 65 150 2 2 3 70 | GUESS written down before the test (S54) or the plan of the test | 1 / One printed drill, turned into the garden by hand with 150 g, 300 g and 1 kg of push [S45] / 20 minutes / if the drills are out. 150 g is the most the dart can give,  |
+| 11. What comes first | 1 150 300 1 20 150 26 50 150 2 2 3 50 | GUESS written down before the test (S54) or the plan of the test | 1 / One printed drill, turned into the garden by hand with 150 g, 300 g and 1 kg of push [S45] / 20 minutes / if the drills are out. 150 g is more than the dart has: at t |
 | 11. What comes first | 0.9 3 2.5 2 3 8 10 80 100 39 | PLAN of a test (S45, S47) | 1b / The small screw, turned in by hand, pressed with 0.9 kg like a rover of 3 kg can, then pulled where it stopped / one hour / if the screw stays in the race: it must h |
 | 11. What comes first | 2 12 36 5 100 | PLAN of a test (S60) | 2 / Garden pulls. A printed thick stick, a long screw and a middle stick as thick as the screw's core, 12 rounds, 36 pulls [S60] / two mornings / if a thread holds more t |
 | 11. What comes first | 3 185 5 1 2 0.7 1.4 | PLAN of a test (S45, S47) | 3 / The wheel test [S47]. A small cart of 185 g in salt on the kitchen table, dug in, pulled with locked and with free wheels. Then 5 kg in dry sand: morning 1 the wheels |
@@ -117,10 +120,10 @@ Made by scripts/reproduce/ledger.py. S and R marks: appendix D and E of the repo
 | 11. What comes first | 2 | A RULE OR A NAME, no result | Main question 2: the same in loose dry sand, with the scoop as well. |
 | 11. What comes first | 30 2 | MADE by testkit (the 28 %) and docs/review/peer_review/sums/power.py | With ten pulls each and a scatter of 30 % (a guess), a factor of 2 between two anchors is found nearly always, a factor of 1.5 in 77 % of cases, 25 % more in only 30 %. |
 | 11. What comes first | 15 | A CHOICE, or a word about how to read the report | So do 15. |
-| 11. What comes first | 4 39 | A LIMIT chosen for the program or the test, see base/spec/D51.md and docs/safety | The frame in plain plastic (PLA) may be pulled with 4 kg, about 39 N. |
+| 11. What comes first | 4 39 | A LIMIT chosen for the program or the test, see base/spec/D51.md and docs/safety | The frame in plain plastic (PLA) may be pulled with 4 kg, about 39 N, and the strong black dart too, because the sleeve of its drills is thin. |
 | 11. What comes first | 90 100 | MADE by docs/next_version/drill_bite/hold_there/hold.py, runs here: 8 and 6 of 100 hold 38 N, so more than 90 do not | At the depth the drills reach by themselves, that is enough in more than 90 of 100 soils. |
 | 11. What comes first | 39 | A LIMIT chosen for the program or the test, see base/spec/D51.md and docs/safety | Pressed in all the way, about half of all gardens would show only "at least 39 N". |
-| 11. What comes first | 8 | A LIMIT chosen for the program or the test, see base/spec/D51.md and docs/safety | That test waits for the real frame with its limit of 8 kg. |
+| 11. What comes first | 39 | A RULE of the test: the limit of the plastic frame | We report it like that: how many of the ten held 39 N, and the middle one only if more than half let go before. |
 | 11. What comes first | 2 3 0.31 5 | GUESS, the team's judgement (S34, S43) | If turned wheels still need more than half of the weight (rover of 2 or 3 kg) or 0.31 (5 kg), no light anchor of ours is enough in sand [S51], and we say so. |
 | 12. What is untested, and known  | 6 4.5 12 | GUESS or data sheet, an input of the sums (S12, S30) | Six numbers matter most: if the drills bite, how sticky the soil is, the drag of turning wheels, the strength of the springs, that of the wiper motor (guessed 6 N m, 4.5  |
 | 12. What is untested, and known  | 100 | A CHOICE, or a word about how to read the report | Our shares "of 100" are guesses pushed through a sum. |
@@ -190,27 +193,28 @@ Made by scripts/reproduce/ledger.py. S and R marks: appendix D and E of the repo
 | Three times we were wrong | 49 | OLD number, withdrawn or shown only as history; see the project's history (git log) | For weeks a computer model said that the dart holds 49 N in garden soil. |
 | Three times we were wrong | 49 | OLD number, withdrawn or shown only as history; see the project's history (git log) | Then somebody asked where the 49 came from. |
 | Three times we were wrong | 25 | OLD number, withdrawn or shown only as history; see the project's history (git log) | There it was: a line that said that each drill can hold 25 N. |
-| Three times we were wrong | 50 | OLD number, withdrawn or shown only as history; see the project's history (git log) | Two drills, 50 N, a little less for the belly. |
+| Three times we were wrong | 50 | OLD number, shown only as history | Two drills make 50 N, a little less because the body drags on the ground. |
 | Three times we were wrong | 302 38.4 | DATA SHEET of the spring maker, and the law fitted to it (S38) | The maker of our springs gives two limits: pull no further than 302 millimetres, and no harder than 38.4 N. |
-| Three times we were wrong | 18.1 5.8 | OLD number, withdrawn or shown only as history; see the project's history (git log) | With the right rule the three springs store 14.8 joules, not 18.1, and the dart flies 4.8 metres, not 5.8. |
+| Three times we were wrong | 18.1 5.8 | OLD number, withdrawn or shown only as history; see the project's history (git log) | With the right rule the three springs should store 14.8 joules, not 18.1, and the dart should fly 4.8 metres, not 5.8. |
 | Three times we were wrong | 170 170 | OLD number, withdrawn or shown only as history; see the project's history (git log) | There the dart got up after 170 of 170 landings. |
 | Three times we were wrong | 414 880 | MADE by kedge/sim_righting/ground_check/run_ground.mjs with program 4.7 and on all rough ground, over an hour, not run here (S35) | On slopes like a steep garden path it got up only after 414 of 880 landings. |
 | Three times we were wrong | 5 8 | A RULE OR A NAME, no result | (5 to 8 sentences) |
 | Who gets stuck at all? | 25 | COUNTED while reading: S36 (25 reports), S34 (22 cases) | We read 25 public reports. |
 | Who gets stuck at all? | 3 | COUNTED while reading: S36 (25 reports), S34 (22 cases) | Only 3 of those robots were in loose soil. |
-| Who gets stuck at all? | 25 40 | COUNTED while reading: S36 (25 reports), S34 (22 cases) | Our anchor would have helped none of the 25: those three weigh 40 kilograms and more. |
+| Who gets stuck at all? | 25 | COUNTED while reading: S36 (25 reports), S34 (22 cases) | Our anchor would have helped none of the 25. |
+| Who gets stuck at all? | 40 | COUNTED while reading: S36 (25 reports), S34 (22 cases) | Even the three in loose soil were too heavy for it: 40 kilograms and more. |
 | What others measured, and what w | 5 | GUESS written down before the test (S54) or the plan of the test | ![Needed: our test cart of 5 kilograms, sunk to its axles in level dry sand. |
 | What others measured, and what w | 75 | MEASURED by others: R1 (docs/report/paper/anchors_table.csv) | In dry beach sand it held 75 N on average. |
 | What others measured, and what w | 14 108 243 | MEASURED by others: docs/report/paper/anchors_table.csv | - A plain tent stake of 14 grams, set by hand, held 108 N in sandy soil and 243 N in firmer garden soil. |
 | What others measured, and what w | 96 | COUNTED while reading: S57 (docs/report/is_it_normal/pulls_of_others.csv) | - We put our guesses for sticks and screws beside 96 pulls that others measured. |
-| What others measured, and what w | 0.84 0.97 | MEASURED by others: R26 | - A wheel that is locked and dragged through dry sand needs nearly its whole weight as pull: 0.84 to 0.97 of it. |
-| So what gets it out? | 3 15 5 1 100 | weights chosen for the sum; the answer is checked (S51, S53) | By our sums a robot of 3 kilograms on ribbed wheels, 15 centimetres high and 5 wide, needs help in at most about 1 of 100 crossings of dry sand, on narrow, smooth ones in |
+| What others measured, and what w | 0.84 0.97 | MEASURED by others: R26 | - Others measured that a wheel which is locked and dragged through dry sand needs nearly its whole weight as pull: 0.84 to 0.97 of it. |
+| So what gets it out? | 3 15 5 1 100 | weights chosen for the sum; the answer is checked (S51, S53) | By our sums a robot of 3 kilograms on ribbed wheels, 15 centimetres high and 5 wide, needs help in at most about 1 of 100 crossings of dry sand. |
 | So what gets it out? | 6 24 | MEASURED by others: S59 | Ribs do much of it, but it takes many: tests by others show that 6 bring little and 24 a lot. |
 | So what gets it out? | 1 8 | MADE by jetson_smart/tools/real_slip.py out of 45 km of recordings by others, not in the project (S55) | We tried our camera warning on other people's films: it came in time in 1 of 8 cases at best. |
-| So what gets it out? | 104 | MADE by docs/next_version/light_launcher/round2 and docs/next_version/which_way, they run here; rounded by hand (S41, S51) | One of 104 grams can be thrown. |
-| So what gets it out? | 30 | MADE by docs/next_version/light_launcher/round2 and docs/next_version/which_way, they run here; rounded by hand (S41, S51) | By our sums it holds about 30 N, but only if so light a blade digs in at all. |
+| So what gets it out? | 1 7 | MADE by docs/next_version/scoop_tips and light_launcher, not in the standard run (word: more), taken out of their tables by hand (S41, S58) | Thrown, by our sums, it holds only about 1 time in 7. |
+| So what gets it out? | 30 | MADE by docs/next_version/scoop_tips and light_launcher, not in the standard run (word: more), taken out of their tables by hand (S41, S58) | When it digs in, it should hold about 30 N. |
 | So what gets it out? | 3 2 4 | DRAWING, or a depth chosen for the sum (S3, S52) | By our sums a robot of 3 kilograms gets it only 2 to 4 centimetres deep. |
-| So what gets it out? | 6 | DRAWING: S3, S11, S37 | It weighs about 6 kilograms, and its line pulls so high up that a small robot would tip over. |
+| So what gets it out? | 6 | DRAWING: S3, S11, S37 | As drawn it would weigh about 6 kilograms, and its line would pull so high up that a small robot would tip over. |
 | So what gets it out? | 3 | weights chosen for the sum; the answer is checked (S51, S53) | We put all our guesses for a robot of 3 kilograms into one sum. |
 | So what gets it out? | 30 17 32 | MADE by docs/next_version/which_way and wheels_first, they run here; taken out of their tables by hand (S51, S58, S59) | These are guesses: if the scoop holds 30 percent less, only 17 of its 32 are left. |
 | What will be measured in January | 4.3 | GUESS written down before the test (S54) or the plan of the test | If the heavier scoop holds less than 4.3 kilograms, scoops are out. |
@@ -284,7 +288,7 @@ Made by scripts/reproduce/ledger.py. S and R marks: appendix D and E of the repo
 | Section | Numbers | Source | Where it stands |
 |---|---|---|---|
 | top | 185 5 | PLAN of the test, fixed before it | Two small carts, one of 185 g in table salt and one of 5 kg in dry sand, will be sunk to the middle of their axles and pulled out level, with the wheels locked and with t |
-| top | 28 | PLAN of the test, fixed before it | There will be eight rounds at the table and six outside, each with one locked and one free pull in an order drawn by lot, 28 pulls in all. |
+| top | 28 | PLAN of the test, fixed before it | There will be eight rounds at the table and six outside, each with one locked and one free pull, 28 pulls in all. |
 | top | 95 | PLAN of the test, fixed before it | We will report the highest pull as a share of the weight of the cart, and the ratio between locked and free, each with a 95 % range. |
 | What others measured | 0.17 0.35 | MEASURED by others, cited in the same sentence of the paper; the points of the figure: docs/report/paper/anchors_table.csv | \textbf{Locked wheels.} Single locked wheels of 0.17 to 0.35 m were dragged through dry sand in a laboratory. |
 | What others measured | 94, 2021, 10.1016 | MEASURED by others, cited in the same sentence of the paper; the points of the figure: docs/report/paper/anchors_table.csv | Terramech. 94, 2021, doi:10.1016/j.jterra.2020.11.004. |

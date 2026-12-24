@@ -62,4 +62,4 @@ Four holes for M3 x 8 screws are ready in the deck, 63 mm behind the middle, 20 
 
 `cart.py` draws all parts and pushes every pin through its whole way in to find overlaps (292 checks, none). `plate.py` makes and slices the print files, `strength.py` and `deck_fe.py` do the sums, `pictures.py` the pictures, `make_pdf.py` the page.
 
-**What fails first, how it shows, ballast, a fall:** [HANDS.md](HANDS.md). With the hand winch: [who holds what](../rescue_day/RESCUE_DAY.pdf).
+**What fails first, how it shows, ballast, a fall:** [HANDS.md](HANDS.md). With the hand winch: [who holds what](../winch_rescue/WINCH_RESCUE.pdf).

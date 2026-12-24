@@ -14,7 +14,7 @@
 
 **Part 1, by hand, 30 minutes, settled garden soil (not dug, no thick grass).** **Press only as hard as your own rover can: 0.6 kg for a 2 kg rover, 0.9 kg for 3 kg, 1.5 kg for 5 kg.** Learn on the kitchen scale how that feels. Handle on, press, turn **right** until it goes no deeper, 13 turns at most. **Write how deep it is.** **Pull the screw at the depth it reached,** as in steps 3 and 4. 3 screws, new spot each time.
 
-- 2 of 3 hold 2.5 kg: passed, print the slide. If not: three more with the long point, and now **all 3 must hold 2.5 kg,** because it is a second chance. **If not, stop here.**
+- 2 of 3 hold 2.5 kg: passed, print the slide. That is the mark for a 3 kg rover. For 2 kg it is 1.8 kg. A 5 kg rover would need 4 kg, and only the short point may be pulled that far. If not: three more with the long point, and now **all 3 must hold it,** because it is a second chance. **If not, stop here.**
 
 <div class="pb"></div>
 

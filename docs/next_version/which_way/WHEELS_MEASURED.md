@@ -42,7 +42,7 @@ Most values are read off figures: good to about 0.03. The single wheels carry 2.
 
 ## What happens to the 54
 
-Rover of 3 kg, of 100 imagined places, screw / thrown / laid out / no machine:
+Rover of 3 kg, of 100 imagined places, screw / thrown / laid out / no machine (test sheet of the morning; the one pass rule moves the screw by 1 or 2):
 
 | Wheels | Share left for the winch | Ends |
 |---|---|---|

@@ -65,7 +65,20 @@ Each of the six possible orders comes once a morning. In rounds 1 to 3, and agai
 
 One more fresh reader, 24 December 2026, invented numbers, three rounds done again. 12 whole rounds, **every kilo in its right box**, both mornings over before 9:15 (guessed). The void box, the slip numbers and the strip worked each time.
 
-The place did not: with a path of 60 cm the toes lay on day two's wet rows, and the water of two days needs more than 3 x 3 m. Now: **path 1 m from row to row, place 3.2 x 3.8 m, 3 m free on both sides** (calculated), the picture with these numbers stands on page 8. The rows "again" now say "round" and "piece" beside the lines. A round with j, s or x is not whole. Day two has no practice pull. After these last changes nobody has played it again.
+The place did not: with a path of 60 cm the toes lay on day two's wet rows, and the water of two days needs more than 3 x 3 m. Now: **path 1 m from row to row, place 3.2 x 3.8 m, 3 m free on both sides** (calculated), the picture with these numbers stands on page 8. The rows "again" now say "round" and "piece" beside the lines. A round with j, s or x is not whole. Day two has no practice pull. 
+
+## Played a fourth time: the new path, and a garden that is too small
+
+24 December 2026, one fresh reader, first morning only, invented numbers. Big lawn: no fresh place stepped on, 6 whole rounds by 9:07 with one round done again (guessed), no kilo in a wrong box. Three small places were tried on paper (all lengths calculated):
+
+| place | what fits |
+|---|---|
+| 12 x 6 m | the normal way: 3.8 m and 3 m on both sides, 9.8 m |
+| 8 x 3.5 m | both days pulled to one side: 7.2 m, 1 m at the back is in it. **Day one is the field next to the board,** else day one's board lies on day two's wet ground |
+| 5.5 x 7 m | two places of 3.2 x 5 m side by side |
+| only a park | no. A friend's garden with its own cable plans, else no garden test |
+
+Less than 5 m: no honest way. A shorter cord was not looked at: it would change the test. Also new: water only day one's strip, the board moves along with the rows, the helper steps back after starting the film. The sentence for the small garden was made clearer after this reader, nobody has read the last wording.
 
 ## How long is the thin folder?
 

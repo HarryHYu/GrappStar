@@ -24,7 +24,7 @@ def test_three_gardens(tmp_path, k, want):
     from PIL import Image
     for f in ("PRETEND_figure.png", "for_the_paper/PRETEND_one_morning.png"): m = Image.open(tmp_path / "o" / f).convert("RGB"); assert m.getpixel((5, 5)) == (193, 18, 31), f      # the red band
 def test_same_answer_as_the_two_other_programs(tmp_path):
-    r = go(tmp_path, Y); q = r["Q"][0]; t = (tmp_path / "o/for_the_paper/PRETEND_one_morning.txt").read_text(); assert f"{q['ratio']:.2f} times" in t and f"{q['low']:.2f} to {q['high']:.2f}, {q['rounds']} rounds" in t
+    r = go(tmp_path, Y); q = r["Q"][0]; t = (tmp_path / "o/for_the_paper/PRETEND_one_morning.txt").read_text(); assert f"{q['ratio']:.2f} times" in t and f", {q['rounds']} rounds" in t
     p, inv = F.A.read(glob.glob(str(tmp_path / "o/*clean_table.csv"))[0]); assert inv and f"long screw / middle stick: {r['Q'][1]['ratio']:.2f} times" in F.A.report(p, F.A.prediction(), inv)
 def test_pretend_never_gets_into_the_report(tmp_path):
     with pytest.raises(F.Stop, match="made up"): go(tmp_path, Y, report=True, root=str(tmp_path))
@@ -68,6 +68,8 @@ def test_stone_jerk_and_broken(tmp_path):
     t = change(Y, 8, "middle stick", L(8, "middle stick", "", "broke"))
     for i in range(9, 14): t = change(t, i, "middle stick", None)
     r = go(tmp_path, t); said(r, "round 8, middle stick): left out, something broke", "The middle stick has no line in rounds 9, 10, 11, 12, 13"); assert r["Q"][1]["rounds"] == 7 and r["Q"][0]["rounds"] == 12
+def test_turning_on_the_spot_is_a_result(tmp_path):
+    r = go(tmp_path, change(Y, 6, "long screw", L(6, "long screw", 1.1, "stone", note="PRETEND turns on the spot"))); said(r, "That is a result, so it counts"); assert r["Q"][0]["rounds"] == 12
 def test_rain_and_another_soil_on_day_two(tmp_path):
     said(go(tmp_path, PRE["muddle"]), "Rain is noted in rounds 7, 8", "The ground changed between the days", "Day two begins at round 7")
     t = "\n".join(re.sub(r"^settled soil,(\d+)", lambda m: ("dug bed," if int(m[1]) > 6 else "settled soil,") + m[1], l) for l in Y.splitlines()); r = go(tmp_path, t); said(r, "Day one was settled soil, day two dug bed"); assert r["Q"][1]["rounds"] == 13 and "in dug bed" in r["may"][3]
@@ -115,3 +117,24 @@ def test_sentences_page():
     from pypdf import PdfReader; import make_sentences as M; p = PdfReader(H + "/SENTENCES.pdf").pages; assert len(p) == 1; t = re.sub(r"\s+", " ", p[0].extract_text())
     for k, (_, _, m) in M.MAY.items(): assert len(m) == 5 and len(F.NEVER[k]) == 5
     assert "Clear yes" in t and "Muddle" in t and not re.search(r"held \d", t)
+
+# ---- the two steps: 12 rounds, and 8 more (41 to 48) only if the first 12 did not decide
+def garden(rounds, screw=lambda r: 1., wob=.1):
+    o = ["soil,round,piece,kg_first_5cm,kg_60_to_120cm,end,note"]
+    for i, r in enumerate(rounds): w = (1 + wob, 1 - wob)[i % 2]; o += [L(r, "thick stick", 5), L(r, "long screw", f"{5 * screw(r) * w:.3f}"), L(r, "middle stick", 4.9)]
+    return "\n".join(o) + "\n"
+ONE, TWO_ = range(1, 13), range(41, 49)
+def test_step_two_counts_only_if_step_one_did_not_decide(tmp_path):
+    a = go(tmp_path, garden(ONE)); assert a["kind"] == "muddle" and a["step"] == 1 and "numbers 41 to 48" in a["text"]
+    b = go(tmp_path, garden([*ONE, *TWO_], lambda r: 1.4 if r > 40 else 1.)); assert b["step"] == 2 and b["Q"][0]["rounds"] == 20 and "on day three" in b["may"][3]; said(b, "did not decide, so the rounds from 41 on count too"); assert "no line in" not in "\n".join(b["said"])
+    c = go(tmp_path, garden([*ONE, *TWO_], lambda r: .5 if r > 40 else 1.4)); d = go(tmp_path, garden(ONE, lambda r: 1.4)); assert c["kind"] == d["kind"] == "yes" and c["step"] == 1 and c["Q"] == d["Q"]; said(c, "The rounds from 41 on are not used")
+    e = go(tmp_path, garden([*ONE, *range(41, 45)])); said(e, "Only 4 of the 8 more rounds"); f = go(tmp_path, garden([*ONE, *TWO_])); assert f["kind"] == "muddle" and "last look" in f["text"]
+    said(go(tmp_path, garden(range(1, 7), lambda r: 1.4)), "only 6 rounds so far", "also if it looks clear")
+def test_the_range_is_97_percent_and_the_other_pairs_keep_95(tmp_path):
+    from scipy import stats
+    for n in range(1, 31): assert abs(F.A.T985[n] - stats.t.ppf(.985, n)) < 6e-4 and abs(F.A.T975[n] - stats.t.ppf(.975, n)) < 6e-3
+    q = go(tmp_path, garden(ONE))["Q"][0]; import math, statistics as st; d = [math.log(1.1), math.log(.9)] * 6; w = stats.t.ppf(.985, 11) * st.stdev(d) / 12 ** .5; assert abs(q["low"] / math.exp(st.mean(d) - w) - 1) < 2e-3
+    assert [F.A.level(*p) for p in F.A.PAIRS] == [95, 97, 95, 95, 97, 95]
+def test_the_other_program_takes_the_same_rounds(tmp_path):
+    f = tmp_path / "INVENTED_x.csv"
+    for scr, n in ((lambda r: 1.4 if r < 41 else .5, 12), (lambda r: 1., 20)): f.write_text(garden([*ONE, *TWO_], scr)); p, _ = F.A.read(str(f)); assert F.A.compare(p, "long screw", "thick stick")["rounds"] == n and ("41 on are not used" in F.A.report(p, F.A.prediction(), True)) == (n == 12)

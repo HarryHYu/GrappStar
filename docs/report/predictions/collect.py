@@ -91,7 +91,17 @@ add("WHEELCHECK-wide", "WHEEL_CHECK", "1", "Kitchen table: in how many of 5 roun
 add("WHEELCHECK-ribs", "WHEEL_CHECK", "1", "Kitchen table: in how many of 5 rounds does the wheel with MATCHES come farther than the taped one?", "rounds", "of 5", 5, 4, 5, 80, "wheel rule", WC, "T should hardly start", rng="today", tries=5)
 add("WHEELCHECK-cup", "WHEEL_CHECK", "1", "Which cup stops the plain wheel after 5 to 12 cm?", "cup with salt", "g", 6, 3, 10, 60, "wheel rule", WC, "T 2 g, P 6 g, M 10 g, W 12 g", rng="today", err=.5, tries=1)
 add("DIGIN-cup", "DIG_IN", "1", "With which cup does the wheel just dig itself in?", "cup with salt", "g", 6, 3, 10, 60, "wheel rule", DI, "We guess 6 g, cup included", "neither", "today", .5, 1)
+# the sheets were corrected on 24 December, before any try: other wheel rule, so other guesses
+add("WHEELCHECK-wide-2", "WHEEL_CHECK", "1", "Kitchen table: in how many of 5 rounds does the WIDE wheel come farther than the plain one?", "rounds", "of 5", 4, 3, 5, 60, "wheel rule", WC, "M and W should come farther than P", rng="today", tries=5, rep="WHEELCHECK-wide")
+add("WHEELCHECK-cup-2", "WHEEL_CHECK", "1", "Which cup stops the plain wheel after 5 to 12 cm?", "cup with salt", "g", 10, 5, 16, 60, "wheel rule", WC, "T 4 g, P 10 g, M 15 g, W 14 g", rng="today", err=.5, tries=1, rep="WHEELCHECK-cup")
+add("DIGIN-cup-2", "DIG_IN", "1", "With which cup does the wheel just dig itself in?", "cup with salt", "g", 10, 5, 16, 60, "wheel rule", DI, "We guess about 10 g, cup included", "neither", "today", .5, 1, rep="DIGIN-cup")
 add("DIGIN-turns", "DIG_IN", "1", "How many turns from the first slip until the wheel is stuck?", "middle of 3 films", "turns", 1.5, .5, 3.5, 65, "digging sums", DI, "Our guess: 0.5 to 3.5 turns", rng="sheet, best today")
+WF = N+"wheels_first/WHEELS_FIRST.md"
+add("TWOWEIGHTS-ratio", "WHEELS_FIRST", "1", "One small wheel in the tray, 170 g on it and then 47 g: how many times the cup does the heavy one pull?", "heaviest cup, heavy divided by light", "times", 1.7, .6, 2.8, 65, "wheel rule, new", WF, "the heavy wheel pulls 1.7 times the cup of the light one (0.6 to 2.8)", "neither", err=.3, tries=1)
+add("TWOWEIGHTS-cup", "WHEELS_FIRST", "1", "The small wheel with 170 g on it: which is the heaviest cup it pulls 20 cm far?", "cup with salt", "g", 10, 3, 18, 60, "wheel rule, new", WF, "about 10 g (3 to 18)", err=1, tries=1)
+RB = N+"wheels_first/RIBS.md"; s = "P goes farther in 6 of 6 (5 to 6), T comes less than 5 cm (0 to 12)"
+add("RIBS-farther", "RIBS", "1", "Small wheel with 170 g on it, in the tray: in how many of 6 rounds does the ribbed one come farther than the taped one?", "rounds", "of 6", 6, 5, 6, 60, "wheel rule, new", RB, s, tries=6)
+add("RIBS-taped", "RIBS", "1", "The taped wheel with 170 g on it: how far does it come in 5 seconds?", "middle of 6 runs", "cm", 5, 0, 12, 60, "wheel rule, new", RB, s, "neither", err=.5, tries=6)
 TU, WO = N+"who_gets_stuck/point_of_no_return/TURN_TEST.pdf", N+"who_gets_stuck/own_wheels/WAY_OUT_TEST.pdf"
 for t, a, b in ((0, 1, .2), (.25, 1.5, .3), (.5, 1.5, .3), (1, 1.6, .4), (2, 1.6, .4)):
     for s, v, c in ((1, a, 40), (2, b, 45)): add(f"TURN-{g(t)}-sum{s}", "TURN_TEST", "1", f"2 kg cart, two wheels turned {g(t)} times on the spot, pulled back: highest pull? Sum {s}", "middle of 3 pulls", "kg", v, v/2, v*2, c, f"digging sum {s}", TU, f"{g(t)} {a:.1f} {b:.1f}", "less", "sheet, factor 2", .05)

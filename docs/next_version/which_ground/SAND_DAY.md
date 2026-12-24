@@ -93,7 +93,7 @@ Two versions. **Do the short one, on two mornings. The long one is for another d
 - Not the same as the mark "slow": that is a *turned* pull that went wrong.
 
 **What the numbers decide** (highest pulls, divided round by round):
-- **Locked divided by free:** over 1 in all 5 rounds and 2 or more in the middle one = turning wheels help as much as an anchor twice as strong. Then "let the wheels turn" becomes the first rule of every rescue. Over 1 in 2 rounds or fewer = it does not help, and we were wrong.
+- **Locked divided by free:** over 1 in all 5 rounds and 1.5 or more in the middle one = turning wheels help as much as an anchor half as strong again. Then "let the wheels turn" becomes the first rule of every rescue. 2 or more: as much as one twice as strong. (The mark was 2 until 24 December, before any pull. Our own guess is 1.8, and five rounds would have called that a yes in only 25 of 100 mornings, now in 57.) Over 1 in 2 rounds or fewer = it does not help, and we were wrong.
 - **Scoop divided by locked, both on morning 2:** yes = over 1 in all 5 and 1.5 or more in the middle one. No = over 1 in 2 or fewer. In between: just about.
 - **Half speed divided by turned** (both up to 4 cm, corrected for the hands): over 1 in all 5 and 1.5 or more in the middle one = the wheels must run faster than the line comes in. Over 1 in 2 or fewer = it does not matter. We expect 1.8, and with that five rounds say a clear yes in only 5 to 8 of 10 cases.
 - **End value of the locked cart under 0.7 times its weight** (3.5 kg): then the laboratory number does not fit your sand.

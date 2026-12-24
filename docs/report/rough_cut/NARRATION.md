@@ -4,13 +4,15 @@
 
 Speak slowly, about 140 words a minute. Start each sentence at its second. A gap like [day] gets a number or a day from your own form. No number yet? Leave the sentence out.
 
+**The last words are yours.** Ask yourself: What do we not know yet? Which test answers it, and what will we see if we are wrong? Only a test you really plan. Your door (YES, HALF or NO) names it: a drill that did not bite is not followed by "the whole anchor in soil".
+
 These seconds are for the rough films. With your clips in it a film can get longer: then take the seconds from SAY_long.txt and SAY_short.txt, they come with every new film.
 
 **Only what is proved:** "calculated" for a sum, "simulated" or "animation" for a computer film, "filmed on [day]" for your own shot. Is one of these sentences no longer true on the day? Change it: nothing has been fired, no rover was pulled free, the whole dart was never tested in soil.
 
 ## The long film, 4:08
 
-421 words, 180 of 248 seconds are spoken.
+418 words, 179 of 248 seconds are spoken.
 
 | Start | What you say | What is seen |
 |---|---|---|
@@ -36,8 +38,8 @@ These seconds are for the rough films. With your clips in it a film can get long
 | 1:25.3 | With the small push: [number] millimetres. | text on the screen |
 | 1:28.6 | With the big push: [number] millimetres. | text on the screen |
 | 1:32.3 | How much does the soil hold? | your shot F |
-| 1:35.2 | We printed five shapes. | your shot F |
-| 1:37.3 | We wrote down our guess before the first pull. | your shot F |
+| 1:35.2 | We pulled [number] shapes. | your shot F |
+| 1:37.7 | We wrote down our guess before the first pull. | your shot F |
 | 1:42.3 | I pull slowly until the ground lets go. | your shot G |
 | 1:46.1 | The highest number on the scale counts. | your shot G |
 | 1:49.4 | I film every pull, also the bad ones. | your shot G |
@@ -68,8 +70,7 @@ These seconds are for the rough films. With your clips in it a film can get long
 | 3:51.5 | No rover has been pulled free. | your shot M |
 | 3:54.4 | The whole dart was never tested in soil. | your shot M |
 | 4:01.3 | This was GrappStar. | text on the screen |
-| 4:02.9 | So far it is calculated. | text on the screen |
-| 4:05.4 | Now we measure. | text on the screen |
+| 4:02.9 | Next: [your next test]. | text on the screen |
 
 ## The short film, 0:55
 
@@ -77,8 +78,8 @@ These seconds are for the rough films. With your clips in it a film can get long
 
 | Start | What you say | What is seen |
 |---|---|---|
-| 0:00.3 | Rovers get stuck. | computer picture |
-| 0:01.9 | Nobody can push them. | computer picture |
+| 0:00.3 | Rovers get stuck. | computer animation |
+| 0:01.9 | Nobody can push them. | computer animation |
 | 0:04.3 | GrappStar throws an anchor on a rope. | computer animation |
 | 0:08.3 | It drills in, a winch pulls. | computer animation |
 | 0:11.2 | This is simulated. | computer animation |
@@ -89,7 +90,7 @@ These seconds are for the rough films. With your clips in it a film can get long
 | 0:30.2 | I pull until it lets go. | your shot G |
 | 0:34.3 | It held [number] kilos, [day]. | text on the screen |
 | 0:38.3 | This failed: [why, 5 words]. | your shot I |
-| 0:43.3 | Nothing is fired yet. | text on the screen |
-| 0:45.4 | Next: soil tests. | text on the screen |
+| 0:43.3 | Nothing fired yet. | text on the screen |
+| 0:44.9 | Next: [your next test]. | text on the screen |
 | 0:47.3 | We print and test, an AI tool calculated. | text on the screen |
 | 0:51.3 | We are [names]. | your shot N |

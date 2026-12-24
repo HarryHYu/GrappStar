@@ -28,7 +28,7 @@ PLA. **Stop only when it is more than a quarter off,** then send a photo. (Roll 
 
 **Somebody is at home and awake until it ends. Big prints start at 7 in the morning. Smoke alarm in the room. An adult knows about it.**
 
-### 4. The day after: the winch in your hand
+### 4. After Conrad is handed in: the winch in your hand
 
 ![The finished winch lifts a bottle. That is the goal](today/winch_test.jpg)
 
@@ -40,6 +40,6 @@ Let the plate get cold. Open `BOOK_1_launcher_by_hand` at page 4: clean, check, 
 - [ ] All three good
 - [ ] Winch, both prints
 
-**Then stop.** The book says which plate is next. No spring goes on: first the police answer in writing, and an adult is there.
+**Then stop.** Before Conrad is handed in you only print, your hands stay with the tests. Plates 2 to 7 wait until then. No spring goes on: first the police answer in writing, and an adult is there.
 
 Times and weights are calculated. The pictures are drawn by a computer.

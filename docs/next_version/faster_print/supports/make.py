@@ -1,12 +1,12 @@
 """TAKE_THE_SUPPORTS_OFF.pdf: where the support plastic sits on every piece of the dart plate, what to hold, which way to pull, what is thin.
    python make.py        slices the files again (BAMBU_STUDIO, BAMBU_WORK as in ../print_these_next.py), measures, draws, writes supports.json and the PDF
    python make.py page   only draws again from the G-code kept in $BAMBU_WORK/supports"""
-import sys, os, json, base64, io, shutil, subprocess, tempfile, zipfile, hashlib; H = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [H, os.path.join(H, "../attack")]
-import numpy as np, measure as M, draw as D; from attack import R, ROOT; from turned import grams; import xml.etree.ElementTree as ET
+import sys, os, json, base64, io, shutil, subprocess, tempfile, zipfile; H = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [H, os.path.join(H, "../attack")]
+import numpy as np, measure as M, draw as D; from attack import R, ROOT; from turned import grams; from sign import sign; import xml.etree.ElementTree as ET
 PDF = H + "/TAKE_THE_SUPPORTS_OFF.pdf"; V = "kedge/pack_v39/"; W = V + "WAIT_for_the_five_sizes/ready/"
 MAIN = "kedge/pack_v37/3_dart_test_build_PLA.3mf"          # README and START_HERE: this is the dart that is printed and lies there
 OTHER = [V + "3_dart_test_build_PLA.3mf", V + "1_dart_fit_test_PLA.3mf", W + "round11_drills_PLA_only_for_dry_tries.3mf", W + "round11_drills_PPA-CF.3mf", W + "round11_strong_black_parts_PPA-CF.3mf", W + "round11_covers_PETG.3mf"]
-sha = lambda f: hashlib.sha256(open(os.path.join(ROOT, f), "rb").read()).hexdigest(); KEEP = os.path.join(R.workdir(), "supports")
+KEEP = os.path.join(R.workdir(), "supports")
 def slice_(f):
     """a file without settings is printed as its sheet says: PLA, tree supports from the plate only, rim 8 mm on the six parts"""
     o = os.path.join(KEEP, f.replace("/", "_")); os.makedirs(o, exist_ok=True)
@@ -89,7 +89,7 @@ if __name__ == "__main__":
     if sys.argv[1:] != ["page"]:
         from concurrent.futures import ThreadPoolExecutor
         with ThreadPoolExecutor(3) as ex: F = list(ex.map(slice_, [MAIN] + OTHER))
-        J = dict(files={f: dict(sha256=sha(f), support_g=g, pieces=p) for f, g, p in F})
+        J = dict(files={f: dict(sign=sign(os.path.join(ROOT, f)), support_g=g, pieces=p) for f, g, p in F})
     else: J = json.load(open(H + "/supports.json"))
     o = os.path.join(KEEP, MAIN.replace("/", "_")); L = M.lines(o + "/plate_1.gcode", {int(k): v for k, v in json.load(open(o + "/names.json")).items()}); P = {n: (v, t) for n, v, t in R.read(os.path.join(ROOT, MAIN))}
     if sys.argv[1:] != ["page"]: J["numbers"] = numbers(P, L); json.dump(J, open(H + "/supports.json", "w"), indent=1)

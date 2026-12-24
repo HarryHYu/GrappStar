@@ -4,7 +4,7 @@ One guide from parts to first mission: print, wire, flash, calibrate, test. Ever
 wiring step starts with the battery unplugged.
 
 
-Built 2026-12-24 13:31 Sydney time from commit `6a1b8f29`.
+Built 2026-12-24 13:45 Sydney time from commit `ba55645f`.
 
 
 How to use it: read section 1 and 2 first, then work through the "Order of work" list in section 1. Where a section
@@ -1309,7 +1309,7 @@ camera's three (20 to 22) may stay out.
 **Which body?** Look at the round tail cover from behind, belly down. **No slot** right of the narrow socket: the PLASTIC TEST BODY. It gets the two small motors only and
 **never a battery cell** (`docs/build/ELECTRONICS_BUILD.md` 4.0 A). **A slot** there: the NEW BODY (round 11). This sheet is for it, with the changes in ELECTRONICS_BUILD 4.12.
 For the new body: wire 1 is 40 mm and wire 3 is 65 mm long. The rear plate lies on a soft bridge and must be free to move 1 mm, so wire 3 gets a loose bow and
-solder on its first 3 mm only. A soft ring lies over each cell's rim, on top of the Kapton. The ON plug sits in the key with the crossbar.
+solder on its first 3 mm only. A soft ring lies over each cell's rim, on top of the Kapton. A soft collar sits over the battery spring. The ON plug sits in the key with the crossbar.
 
 **LEFT is your left when the NOSE POINTS AT YOU.** "Seen from the LEFT" = the nose is on your right.
 
@@ -1617,6 +1617,9 @@ pods stop by themselves also tells it that they are folded.)
 
 Every test in this sheet runs on the dart's own cells with the power loop plug. "Insert the plug" switches it on, "battery unplugged" means the
 plug is out.
+New body (round 11): the plug sits in its printed key. It goes in only with the tail cover on, so test the open dart with the plug **and** its key in
+the 2-pin socket, never in the 3-pin one: without the cover the key alone does not stop it. Keep the cap on the 3-pin socket. Soft collar, soft rings and soft
+bridge are in place before any cell goes in (`docs/build/ELECTRONICS_BUILD.md` 4.12).
 
 Only the very first power of all is on the **bench supply**: the two decks alone on the table, before they go into the frame
 (`docs/build/ELECTRONICS_BUILD.md` section 4.8, part A). The bench supply is the spare MP1584 (#2) set to **8.0 V**, fed

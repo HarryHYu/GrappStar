@@ -1,0 +1,15 @@
+of 100 mornings: looks possible / no hint / looks like none
+                                          truth 1.0 kg   truth 1.7 kg   truth 2.5 kg   truth 3.0 kg   truth 4.0 kg 
+full morning, 6 turned, middle one        100/  0/  0    82/ 18/  0     5/ 74/ 22     0/ 27/ 72     0/  0/100 
+5 turned, middle one                      100/  0/  0    82/ 18/  0     6/ 71/ 22     0/ 30/ 70     0/  0/100 
+3 turned, middle one                      100/  0/  0    80/ 20/  0     8/ 67/ 25     0/ 31/ 68     0/  1/ 99 
+5 turned, all on one side                  99/  1/  0    47/ 53/  0     0/ 96/  3     0/ 80/ 20     0/ 16/ 84 
+3 turned, all on one side                  99/  1/  0    57/ 43/  0     1/ 92/  7     0/ 67/ 33     0/ 10/ 90 
+3 turned, all on one side, scatter 35 %    98/  2/  0    46/ 54/  0     2/ 91/  7     0/ 74/ 26     0/ 27/ 73 
+
+Locked against turned: of 100, every locked pull is over every turned one (push added)
+                                  locked truly 5.0, turned 1.7   turned 3.0   no difference, both 3.0
+3 turned, 2 locked                               100                77                11
+2 turned, 3 locked                               100                76                 8
+4 turned, 1 locked                               100                84                21
+By pure chance, when both kinds are the same: 3 and 2 pulls 1 in 10, 4 and 1 pulls 1 in 5, 5 and 0 can not show it

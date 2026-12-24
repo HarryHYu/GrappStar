@@ -15,6 +15,7 @@
 
 ## Safety
 - **Both arms fully down on their stops before anybody pulls harder than half a kilo.** Else the pull lands on the small gear of the arm motor. Over 5 kg an adult is there.
+- The cable plans are there and an adult shows the spot.
 - Nobody in line with the rope: it can fly back. Glasses. Gloves only when no drill turns. Plug out first.
 
 ## Do it

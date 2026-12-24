@@ -3,15 +3,15 @@
     python3 cart.py power                 how many rounds: two ways, prints power.txt
     python3 cart.py pretend               writes pretend/PRETEND_pulls.csv, invented numbers, to try the program
     python3 cart.py setup                 draws fig_setup, the only figure without data
-    python3 cart.py empty                 writes my_pulls.csv with the drawn order and empty boxes
+    python3 cart.py empty                 writes my_pulls.csv with empty boxes and, for the table, the drawn order
     python3 cart.py analyse FILE OUT      figures, numbers.tex and RESULTS.txt from a table of pulls
 A FILE with PRETEND in its name, or with the word in its notes, gets the word PRETEND on every figure and beside every number.
-Columns: cart, round, place (1 first, 2 second), kind (blocked, free), peak, end, weight (same unit as peak), thread (what the guide eats, 1 outside), limit (1 = stopped at the limit), left_out (reason or empty), note"""
+Columns: cart, round, place (at the table 1 or 2, outside 1 to 3 as drawn from the cup), kind (blocked, free), peak, end, weight (same unit as peak), thread (what the guide eats, 1 outside), limit (1 = stopped at the limit), left_out (reason or empty), note"""
 import csv, itertools, math, os, sys
 import numpy as np
 from scipy import stats
 H = os.path.dirname(os.path.abspath(__file__))
-ORDER = {"table": "FFFBBFBB", "outdoor": "BFFBFBBF"}                                       # which kind comes first, as drawn on the test sheet
+ROUNDS = {"table": 8, "outdoor": 6}; ORDER = {"table": "FFFBBFBB", "outdoor": None}         # which kind comes first, as drawn on the test sheet. Outside the order of each round comes from a cup on the day (SAND_DAY, page 1), and place is 1 to 3: a third kind, wheels turned by a helper, is pulled in the same rounds
 GUESS = {("table", "blocked"): (1.4, .9, 2.5), ("table", "free"): (.7, .3, 1.3), ("table", "ratio"): (2., 1.2, 3.5), ("outdoor", "blocked"): (1., .7, 1.9), ("outdoor", "free"): (.55, .25, 1.1), ("outdoor", "ratio"): (1.8, 1.1, 3.2)}
 WEIGHT, THREAD, NAME = {"table": 185., "outdoor": 5.}, {"table": 1.3, "outdoor": 1.}, {"table": "Table, 185 g, salt", "outdoor": "Outside, 5 kg, sand"}
 COLS = "cart,round,place,kind,peak,end,weight,thread,limit,left_out,note".split(",")
@@ -24,17 +24,17 @@ def power_sim(n, scatter, factor, a, N=40000, rng=np.random.default_rng(5)):
 def power():
     o = ["CALCULATED. Chance to see that free wheels need less, paired t test on ln(blocked / free), per cart.", "First number: formula. Second: 40000 invented tests. Level 2.5 % (the strict step of Holm for two carts), in brackets 5 %.", "",
          "rounds  scatter   true factor 1.3        1.6              2.0           95 % range of the ratio: times or divided by"]
-    for n in (6, 8, 10, 12):
+    for n in (5, 6, 8, 10, 12):
         for s in (.2, .3, .4):
             o.append(f"{n:4d}    {100*s:3.0f} %   " + "   ".join(f"{100*power_t(n,s,f,.025):3.0f} {100*power_sim(n,s,f,.025):3.0f} ({100*power_t(n,s,f,.05):3.0f}) %" for f in (1.3, 1.6, 2.)) + f"    {math.exp(stats.t.ppf(.975, n-1)*s*2**.5/n**.5):.2f}")
-    o += ["", f"Blocked higher in 7 or 8 of 8 rounds by luck alone: {100*9/256:.1f} %"]
+    o += ["", f"Blocked higher in 7 or 8 of 8 rounds by luck alone: {100*9/256:.1f} %. In 6 of 6: {100/64:.1f} %"]
     rng = np.random.default_rng(3); d = rng.normal(0, .3 * 2 ** .5, (200000, 16)); p = lambda x: 2 * stats.t.sf(abs(x.mean(1) / (x.std(1, ddof=1) / x.shape[1] ** .5)), x.shape[1] - 1)
     a, b = p(d[:, :8]) < .05, p(d) < .05; o.append(f"False alarms at 5 %: 8 rounds {100*a.mean():.1f} %; look after 8, add 8 if not clear, look again {100*(a | b).mean():.1f} %. So no rounds are added.")
     return "\n".join(o)
 
 def pretend():
     rng = np.random.default_rng(20); rows = []
-    for c, first in ORDER.items():
+    for c, first in (("table", ORDER["table"]), ("outdoor", "BFBBFF")):                      # outside: an invented draw
         for r, k in enumerate(first, 1):
             bed = rng.normal(0, .1)
             for place, kind in enumerate(("blocked", "free") if k == "B" else ("free", "blocked"), 1):
@@ -44,7 +44,7 @@ def pretend():
 def empty():
     f = os.path.join(H, "my_pulls.csv")
     if os.path.exists(f): sys.exit("my_pulls.csv is there already. It is not touched.")
-    save(f, [dict(cart=c, round=r, place=p, kind=k, peak="", end="", weight="", thread="" if c == "table" else 1, limit=0, left_out="", note="") for c, o in ORDER.items() for r, x in enumerate(o, 1) for p, k in enumerate(("blocked", "free") if x == "B" else ("free", "blocked"), 1)])
+    save(f, [dict(cart=c, round=r, place=p if c == "table" else "", kind=k, peak="", end="", weight="", thread="" if c == "table" else 1, limit=0, left_out="", note="") for c, o in (("table", ORDER["table"]), ("outdoor", "B" * ROUNDS["outdoor"])) for r, x in enumerate(o, 1) for p, k in enumerate(("blocked", "free") if x == "B" else ("free", "blocked"), 1)])
 def save(f, rows):
     with open(f, "w", newline="") as h: w = csv.DictWriter(h, COLS, lineterminator="\n"); w.writeheader(); w.writerows(rows)
 
@@ -62,7 +62,7 @@ def analyse(rows):
         b, f = (np.array([share(good[i, k]) for i in rn]) for k in ("blocked", "free")); d = np.log(b / f); p = float(stats.ttest_1samp(d, 0).pvalue) if d.std() > 0 else 1.
         flips = [abs(np.dot(s, d)) >= abs(d.sum()) - 1e-12 for s in itertools.product((1, -1), repeat=len(d))]
         e = {k: gm([share(good[i, k], "end") for i in rn]) for k in ("blocked", "free")} if all(good[i, k]["end"] != "" for i in rn for k in ("blocked", "free")) else None
-        first = np.array([1 if int(good[i, "blocked"]["place"]) == 1 else -1 for i in rn])
+        first = np.array([1 if int(good[i, "blocked"]["place"]) < int(good[i, "free"]["place"]) else -1 for i in rn])
         R[c] = dict(n=len(rn), rounds=rn, b=b, f=f, blocked=gm(b), free=gm(f), ratio=gm(b / f), higher=int((b > f).sum()), p=p, flip=float(np.mean(flips)), limits=sum(int(good[i, k]["limit"]) for i in rn for k in ("blocked", "free")), limit_rounds=sum(any(int(good[i, k]["limit"]) for k in ("blocked", "free")) for i in rn),
                     out=[(r["round"], r["kind"], r["left_out"]) for r in mine if r["left_out"]], end=e, first=float(np.exp(np.mean(d[first == 1]) - np.mean(d[first == -1]))) if len(set(first)) == 2 else None, scatter=float(d.std(ddof=1) / 2 ** .5))
     done = sorted((c for c in R if "p" in R[c]), key=lambda c: R[c]["p"]); top = 0

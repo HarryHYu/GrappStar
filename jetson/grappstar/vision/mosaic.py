@@ -2,7 +2,7 @@
 
 build_mosaic(frames, landing_t=None, flight=None, ...) -> MosaicResult
 
-This is Harry's "aerial terrain mapping" idea: while the dart arcs down, the nose camera sweeps the ground ahead of
+This is the builder's "aerial terrain mapping" idea: while the dart arcs down, the nose camera sweeps the ground ahead of
 the landing point; stitching those frames gives the operator a map of bedrock shelves vs dust traps around the
 anchor.
 

@@ -5,8 +5,10 @@ This sheet is the pin map and the checks. The soldering itself, joint by joint w
 through the dart, number 16 is the diode's own lead at the XIAO. The wire numbers below are its numbers. All are fitted on the first build; only the
 camera's three (20 to 22) may stay out.
 
-**Which body?** The plastic test body, printed so far, gets the two small motors only and **never a battery cell**. Its trays are not wired. Steps and a picture of
-how to tell it from a newer body: `docs/build/ELECTRONICS_BUILD.md` 4.0. The rest of this sheet waits for a newer body.
+**Which body?** Look at the round tail cover from behind, belly down. **No slot** right of the narrow socket: the PLASTIC TEST BODY. It gets the two small motors only and
+**never a battery cell** (`docs/build/ELECTRONICS_BUILD.md` 4.0 A). **A slot** there: the NEW BODY (round 11). This sheet is for it, with the changes in ELECTRONICS_BUILD 4.12.
+For the new body: wire 1 is 40 mm and wire 3 is 65 mm long. The rear plate lies on a soft bridge and must be free to move 1 mm, so wire 3 gets a loose bow and
+solder on its first 3 mm only. A soft ring lies over each cell's rim, on top of the Kapton. The ON plug sits in the key with the crossbar.
 
 **LEFT is your left when the NOSE POINTS AT YOU.** "Seen from the LEFT" = the nose is on your right.
 
@@ -69,7 +71,7 @@ Motors to drivers:
   board, wire 13 comes from IN- instead.
 - MP1584 set to **5.04 V before anything is connected to it**. Its OUT+ goes through the Schottky diode (stripe toward
   the XIAO) to the XIAO 5V pad (15, 16).
-- **The capacitor (470 to 1000 uF, the largest that fits its cup) sits on the XIAO's side of the diode**, XIAO 5V to GND (47, 48; the striped leg is
+- **The capacitor (470 to 1000 uF, 6.3 V or more, the most uF that fits its cup) sits on the XIAO's side of the diode**, XIAO 5V to GND (47, 48; the striped leg is
   minus), not across the MP1584 output: it keeps the XIAO running through a short break in the battery contact. Its two wires (28 AWG)
   are soldered to its legs **before** it goes into its cup; they hang out of the tail at the right until both decks are in.
 - Deck 2's sides: the deploy motor's wires 39, 40 lie on the RIGHT of the MP1584 (with wire 9), the leg motor's 41, 42 cross over in front of
@@ -98,7 +100,7 @@ Motors to drivers:
 - **INA219 marking.** The large resistor must read **R100** (0.1 ohm). R010 or R050 makes every current read 10 or 2
   times too low, and the motor stops would never trip: do not fit such a board.
 
-**Step B6. Battery unplugged. Find the SLP pad** (before wires 23 and 24). On each motor driver find the pad named SLP,
+**Battery unplugged. Find the SLP pad** (before wires 23 and 24; it is part of step D1 in the electronics guide, and some papers call it "step B6"). On each motor driver find the pad named SLP,
 nSLEEP or EEP. Meter on **ohms** (beep mode only catches a dead short): that pad to VM. **It must read 10 kilohm or more, or `OL`.
 Less means it is tied to the motor supply on this board: do not connect 3V3 to it.** On the Pololu layout the board pulls SLP up through a
 large resistor, which is fine; wires 23 and 24 are fitted all the same. On a generic board with a solder bridge from

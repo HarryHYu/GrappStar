@@ -1,0 +1,59 @@
+CHECK, dry sand, steel plate 30 mm wide, upright, pushed along (measured by others, read off a figure: after a few mm / after 250 mm) against the formula x 1.1 (phi 38, 1480 kg/m3)
+  10 mm deep: measured 0.3 / 0.6 N, formula 0.2 N
+  20 mm deep: measured 0.9 / 1.8 N, formula 1.0 N
+  30 mm deep: measured 1.9 / 3.7 N, formula 2.3 N
+  40 mm deep: measured 2.9 / 6.5 N, formula 4.3 N
+
+HOLD in N, middle (8 of 10 soils), at the same depth of (10, 20, 30, 50, 60) mm
+== dry sand
+  dart             first  2.1 (2.1 to 2.1) | 2.2 (2.2 to 2.2) | 2.3 (2.3 to 3.6) | 3.6 (2.3 to 5.2) | 5.1 (3.5 to 7.7)
+  dart             second 1.4 (1.1 to 1.7) | 2.3 (1.3 to 3.5) | 4.5 (2.7 to 7.1) | 8.1 (7.3 to 9.0) | 8.2 (7.3 to 9.0)
+  steel peg 10 mm         0.0 (0.0 to 0.0) | 0.0 (0.0 to 0.2) | 0.2 (0.0 to 0.5) | 0.9 (0.3 to 1.6) | 1.4 (0.6 to 2.6)
+  screw 11.5 mm           0.0 (0.0 to 0.0) | 0.0 (0.0 to 0.1) | 0.2 (0.0 to 0.5) | 0.8 (0.3 to 1.5) | 1.3 (0.5 to 2.3)
+  dart, firm top   first  2.1 (2.1 to 2.1) | 2.3 (2.2 to 3.1) | 3.8 (2.9 to 5.4) | 5.2 (4.4 to 7.2) | 7.2 (6.1 to 9.4)
+  dart, firm top   second 1.8 (1.4 to 2.1) | 3.5 (2.2 to 4.4) | 6.4 (3.7 to 8.1) | 9.0 (8.2 to 9.6) | 8.9 (8.1 to 9.6)
+  where the dart stops, first  sum: 54 (53 to 61) mm; holds 5.0 (3.1 to 6.7) N; 10 N or more in 0 %, 25 N in 0 %, 38 N in 0 %; with a firm top 6.9 (5.1 to 8.8), 38 N in 0 %; a peg at that depth 1.2 (0.5 to 2.4); a peg 10 cm deep 5.4 (2.9 to 8.7)
+  where the dart stops, second sum: 54 (45 to 61) mm; holds 8.0 (7.0 to 9.0) N; 10 N or more in 0 %, 25 N in 0 %, 38 N in 0 %; with a firm top 8.8 (7.9 to 9.5), 38 N in 0 %; a peg at that depth 1.1 (0.3 to 2.1); a peg 10 cm deep 5.8 (2.9 to 9.2)
+== damp sand
+  dart             first  2.1 (2.1 to 2.1) | 2.4 (2.2 to 6.6) | 5.7 (3.1 to 13.4) | 10 (7 to 30) | 14 (10 to 36)
+  dart             second 1.5 (1.1 to 4.7) | 8.7 (1.6 to 15.4) | 12 (9 to 25) | 14 (10 to 37) | 15 (10 to 41)
+  steel peg 10 mm         0.0 (0.0 to 0.2) | 0.2 (0.0 to 1.5) | 0.9 (0.3 to 4.9) | 4.5 (1.9 to 19.1) | 7.1 (3.1 to 26.6)
+  screw 11.5 mm           0.0 (0.0 to 0.2) | 0.2 (0.0 to 1.4) | 0.9 (0.2 to 4.5) | 4.1 (1.7 to 17.5) | 6.4 (2.8 to 24.2)
+  dart, firm top   first  2.9 (2.1 to 5.0) | 7.1 (4.6 to 12.6) | 11 (8 to 21) | 16 (10 to 34) | 20 (13 to 40)
+  dart, firm top   second 5.3 (3.2 to 17.5) | 14 (8 to 29) | 16 (12 to 35) | 17 (12 to 44) | 18 (12 to 47)
+  where the dart stops, first  sum: 61 (54 to 61) mm; holds 14 (9 to 36) N; 10 N or more in 85 %, 25 N in 20 %, 38 N in 9 %; with a firm top 19 (12 to 39), 38 N in 12 %; a peg at that depth 6.2 (3.1 to 24.4); a peg 10 cm deep 21 (11 to 70)
+  where the dart stops, second sum: 54 (37 to 61) mm; holds 14 (9 to 38) N; 10 N or more in 79 %, 25 N in 19 %, 38 N in 10 %; with a firm top 17 (11 to 47), 38 N in 16 %; a peg at that depth 6.1 (1.1 to 24.5); a peg 10 cm deep 22 (10 to 92)
+== dug bed
+  dart             first  2.1 (2.1 to 2.1) | 2.5 (2.2 to 7.3) | 6.6 (3.4 to 14.5) | 11 (8 to 32) | 17 (12 to 40)
+  dart             second 1.5 (1.1 to 4.8) | 9.1 (1.8 to 22.5) | 16 (9 to 40) | 24 (12 to 63) | 28 (12 to 74)
+  steel peg 10 mm         0.0 (0.0 to 0.2) | 0.2 (0.0 to 1.6) | 1.0 (0.3 to 3.9) | 4.2 (2.1 to 12.8) | 6.5 (3.2 to 19.2)
+  screw 11.5 mm           0.0 (0.0 to 0.2) | 0.2 (0.0 to 1.5) | 1.0 (0.3 to 3.6) | 3.9 (1.9 to 11.8) | 6.0 (2.9 to 17.7)
+  dart, firm top   first  3.0 (2.2 to 5.0) | 8.3 (5.5 to 13.5) | 14 (10 to 23) | 20 (12 to 38) | 24 (16 to 44)
+  dart, firm top   second 8.0 (3.5 to 24.9) | 20 (9 to 54) | 24 (14 to 72) | 29 (14 to 94) | 30 (15 to 101)
+  where the dart stops, first  sum: 12 (5 to 57) mm; holds 2.1 (2.0 to 29.0) N; 10 N or more in 42 %, 25 N in 14 %, 38 N in 5 %; with a firm top 3.6 (2.0 to 40.3), 38 N in 12 %; a peg at that depth 0.2 (0.0 to 11.3); a peg 10 cm deep 18 (10 to 47)
+  where the dart stops, second sum: 51 (12 to 56) mm; holds 18 (3 to 44) N; 10 N or more in 84 %, 25 N in 39 %, 38 N in 21 %; with a firm top 23 (13 to 68), 38 N in 40 %; a peg at that depth 5.4 (0.1 to 15.8); a peg 10 cm deep 33 (10 to 107)
+== settled loam
+  dart             first  2.1 (2.1 to 3.4) | 5.0 (2.2 to 14.2) | 14 (7 to 33) | 29 (20 to 78) | 41 (29 to 97)
+  dart             second 1.5 (1.1 to 11.8) | 17 (3 to 44) | 29 (13 to 92) | 58 (20 to 149) | 67 (23 to 179)
+  steel peg 10 mm         0.0 (0.0 to 0.7) | 0.7 (0.0 to 4.9) | 3.2 (0.9 to 11.9) | 13 (6 to 39) | 20 (10 to 56)
+  screw 11.5 mm           0.0 (0.0 to 0.7) | 0.7 (0.0 to 4.6) | 3.0 (0.8 to 10.9) | 12 (6 to 36) | 18 (9 to 51)
+  dart, firm top   first  5.8 (4.3 to 9.5) | 16 (12 to 29) | 29 (20 to 54) | 47 (30 to 93) | 57 (37 to 110)
+  dart, firm top   second 21 (8 to 56) | 41 (20 to 123) | 53 (24 to 169) | 68 (28 to 226) | 73 (29 to 245)
+  where the dart stops, first  sum: 4.6 (3.0 to 37.2) mm; holds 2.0 (2.0 to 25.9) N; 10 N or more in 18 %, 25 N in 11 %, 38 N in 8 %; with a firm top 2.5 (2.0 to 47.5), 38 N in 14 %; a peg at that depth 0.0 (0.0 to 7.8); a peg 10 cm deep 54 (32 to 145)
+  where the dart stops, second sum: 13 (6 to 54) mm; holds 10 (1 to 36) N; 10 N or more in 50 %, 25 N in 25 %, 38 N in 6 %; with a firm top 34 (8 to 95), 38 N in 42 %; a peg at that depth 0.5 (0.0 to 10.5); a peg 10 cm deep 102 (30 to 314)
+== firm lawn
+  dart             first  2.1 (2.1 to 5.6) | 9.0 (2.2 to 26.1) | 27 (12 to 56) | 63 (45 to 136) | 88 (65 to 168)
+  dart             second 1.5 (1.1 to 21.4) | 26 (4 to 62) | 49 (20 to 128) | 89 (41 to 209) | 104 (49 to 252)
+  steel peg 10 mm         0.0 (0.0 to 1.5) | 1.9 (0.0 to 9.7) | 7.6 (2.1 to 25.3) | 31 (16 to 76) | 47 (28 to 110)
+  screw 11.5 mm           0.0 (0.0 to 1.4) | 1.8 (0.0 to 9.0) | 7.1 (2.0 to 23.2) | 28 (15 to 69) | 43 (26 to 101)
+  dart, firm top   first  10 (7 to 14) | 31 (23 to 48) | 58 (43 to 91) | 98 (68 to 152) | 119 (83 to 178)
+  dart, firm top   second 33 (20 to 76) | 68 (36 to 173) | 91 (45 to 241) | 120 (57 to 324) | 130 (61 to 351)
+  where the dart stops, first  sum: 3.0 (3.0 to 26.3) mm; holds 2.0 (2.0 to 21.5) N; 10 N or more in 16 %, 25 N in 8 %, 38 N in 5 %; with a firm top 3.0 (2.0 to 51.7), 38 N in 22 %; a peg at that depth 0.0 (0.0 to 5.4); a peg 10 cm deep 134 (88 to 283)
+  where the dart stops, second sum: 5.5 (3.0 to 16.6) mm; holds 1.4 (1.1 to 24.7) N; 10 N or more in 19 %, 25 N in 9 %, 38 N in 5 %; with a firm top 13 (4 to 106), 38 N in 32 %; a peg at that depth 0.0 (0.0 to 2.1); a peg 10 cm deep 213 (85 to 506)
+
+PER 100 g, middle: dart 255 g where it stops (first / second sum) | the same if all the way in | steel peg 10 x 100 mm, 62 g, all the way in by hand (same soils, first / second team's)
+  dry sand        1.9 /   3.2 |   2.0 /   3.2 |     9 /     9
+  damp sand       5.5 /   5.3 |   5.6 /   5.8 |    34 /    36
+  dug bed         0.8 /   7.1 |   6.8 /  11.0 |    29 /    53
+  settled loam    0.8 /   3.8 |  16.2 /  26.4 |    88 /   165
+  firm lawn       0.8 /   0.6 |  34.4 /  40.6 |   217 /   345

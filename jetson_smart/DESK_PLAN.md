@@ -7,7 +7,9 @@ No soldering, no launcher, no battery, no dart. The program **pretends** that th
 **1. Get it (3 min).** Close the operator page if it is open.
 
 ```bash
-cd ~/GrappStar && git pull && cd jetson_smart
+cd ~/GrappStar
+git pull
+cd jetson_smart
 ```
 
 **2. Put it up (5 min).** Blanket flat on the table. Webcam on the book, lens **20 cm** above the blanket, looking forward and a little **down** (about 20 degrees). The blanket fills at least the lower half of the picture. Light on.
@@ -27,7 +29,7 @@ python3 start.py demo
 | stop pushing | first **DIGGING IN** (orange), then **STUCK** after about 2 to 4 s |
 | cover the lens with your hand | **CANNOT TELL** (grey) after about 1 s |
 
-`q` ends, `f` switches full screen.
+Click into the picture first. Then `q` ends, `f` switches full screen.
 
 **5. Film it (5 min).** Phone level, monitor **and** hand with the camera in the picture. Push 5 s, stop 5 s, push again. Say: "The wheels are only pretended. The camera is real."
 

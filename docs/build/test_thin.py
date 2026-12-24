@@ -1,0 +1,63 @@
+"""THE THIN FOLDER says the same numbers and rules as its long sheets, and its short forms are enough for the programs.   python -m pytest -q docs/build/test_thin.py
+Red? A long sheet has changed. Read the line below, change pages.py if a rule is new, then: python docs/build/thin/make.py"""
+import importlib.util
+import os
+import re
+import shutil
+import sys
+
+import pytest
+
+H = os.path.dirname(os.path.abspath(__file__)); T = H + "/thin"; R = os.path.abspath(H + "/../.."); sys.dont_write_bytecode = True
+if not shutil.which("pdftotext"): pytest.skip("needs poppler-utils", allow_module_level=True)
+
+
+def load(n, f):
+    s = importlib.util.spec_from_file_location(n, f); m = importlib.util.module_from_spec(s); s.loader.exec_module(m); return m
+
+
+pages = load("pages", T + "/pages.py")
+
+
+@pytest.fixture
+def m(monkeypatch): monkeypatch.setitem(sys.modules, "pages", pages); return load("thin_make", T + "/make.py")
+
+
+def test_every_number_and_rule_is_the_one_of_the_long_sheet(m):
+    bad = m.wrong(); assert not bad, "\n" + "\n".join(bad)
+
+
+def test_the_pdf_is_as_new_as_its_sheets(m):
+    from pypdf import PdfReader
+    v, _ = m.values(); n = len(PdfReader(m.OUT).pages); assert n == len(pages.PAGES) <= 12
+    import subprocess
+    norm = lambda t: sorted(re.findall(r"[A-Za-z\d.]*[A-Za-z\d]", re.sub(r"(?<=[a-z])-\s*(?=[a-z])", "", t)))
+    for i, p in enumerate(pages.PAGES, 1):
+        got = subprocess.check_output(["pdftotext", "-f", str(i), "-l", str(i), m.OUT, "-"], text=True); want = norm(re.sub(r"<[^>]+>", " ", re.sub(r"</?(?:b|u)>", "", m.fill(p["title"] + " " + p["body"], v)).replace("&nbsp;", " ")))
+        left = list(norm(got)); miss = [w for w in want if not (w in left and (left.remove(w) or True))]; assert not miss, (f"page {i} of THIN_FOLDER.pdf is old, run docs/build/thin/make.py", miss[:12])
+
+
+@pytest.mark.parametrize("sheet, old, new", [("BITE", "until it shows 150 g", "until it shows 200 g"), ("GAR", "Pull level, 1 cm every 2 ticks", "Pull level, 1 cm every 3 ticks"), ("CARD", "both big screws, plate, ploughs | 15 kg", "both big screws, plate, ploughs | 12 kg"), ("GAR", "Never split a round", "You may split a round"), ("SAFE", "Never the cord round a hand", "The cord may go round a hand"), ("PULL", "Stop at 3 kg", "Stop when it cracks")])
+def test_it_goes_red_when_a_long_sheet_changes(m, sheet, old, new):
+    f = getattr(pages, sheet); before = m.text(f); v0, _ = m.values(); assert old in before; m._text[f] = before.replace(old, new); v, bad = m.values(); assert bad or m.wrong(v) or v != v0, "nobody noticed"      # another number: the PDF is then older than the sheet, the test above is red
+
+
+def test_a_typed_number_is_caught(m): assert m.typed("Stop at 15 kg, page ~4~, [[big]] kg") == ["15"]
+
+
+def test_plain(m):
+    from pypdf import PdfReader
+    r = PdfReader(m.OUT); t = " ".join(p.extract_text() for p in r.pages); assert "\u2014" not in t and "\u2013" not in t and "@" not in t
+    fonts = {str(f.get_object()["/BaseFont"]) for p in r.pages for f in p["/Resources"]["/Font"].values()}; assert all(re.search("Liberation-?Sans|Arial", f) for f in fonts), fonts
+
+
+def test_the_short_forms_are_enough_for_the_programs(tmp_path):
+    """one number for each try is left. The programs must still give their answer"""
+    sys.path[:0] = [R + "/testkit", R + "/docs/next_version/anchor_tests/first_numbers"]; import analyse as A, small_tests as S
+    row = lambda g, p, l, mm, go, way="right": dict(part="first", ground=g, push_g=p, lean_deg=l, way=way, mm10=None, mm20=None, mm40=mm, going=go)
+    three = lambda *a, **k: [row(*a, **k)] * 3; clean = lambda rows: [{k: x for k, x in r.items() if x is not None} for r in rows]; say = lambda rows: S.bite(clean(rows), A)["sentence"]
+    low = three("ordinary", 150, 45, 4, "no") + three("ordinary", 150, 20, 3, "no") + three("ordinary", 150, 45, 3, "no", way="wrong")
+    assert "Plan YES" in say(three("ordinary", 150, 45, 41, "yes") + three("ordinary", 150, 20, 33, "yes") + three("ordinary", 150, 45, 4, "no", way="wrong") + three("ordinary", 1000, 45, 60, "yes"))
+    assert "Plan NO" in say(low + three("ordinary", 1000, 45, 8, "no") + three("bed", 1000, 45, 9, "no")) and "Plan HALF" in say(low + three("ordinary", 1000, 45, 30, "yes") + three("bed", 1000, 45, 60, "yes"))
+    assert "really help" in str(S.wheel([dict(blocked=340, turning=170, weight=240)] * 8, "table"))
+    sand = load("sand_short_thin", R + "/docs/next_version/which_ground/sand_short.py"); f = tmp_path / "s.csv"; f.write_text(",".join(sand.COL) + "\n" + "".join(",".join(dict(round=str(i), soil="dry sand", piece=p, kg_first_5cm=k, end="out").get(c, "") for c in sand.COL) + "\n" for i in range(1, 6) for p, k in (("cart locked", "5.1"), ("cart free", "2.6")))); rows = sand.read(str(f)); assert len(rows) == 10 and "YES" in sand.says(sand.ratio(rows, "cart locked", "cart free")[0], "yes", 1.5)

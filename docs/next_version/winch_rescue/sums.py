@@ -67,6 +67,12 @@ if __name__ == "__main__":
     print("\nTHE HAND ON THE CRANK LIFTS A SIDE OF THE CART (handle 143 mm beside the middle, wheels 97 mm): N at the handle that does it")
     for kg in (3, 5):
         print(f"  {kg} kg: pulling UP {kg * G * 97 / (143 + 97):.0f} N, pushing DOWN {kg * G * 97 / (143 - 97):.0f} N")
+    sand = [(0.62, 0.0), (0.42, 0.0), (0.41, -44.0)]                  # litres, mm to the left of the middle: two bags at the back, one front right; the rest of the 3 kg sits in the middle
+    lever = 97 + sum(v * 1.6 * y for v, y in sand) / 3.0
+    print(f"\nLEFT HAND, cart 3 kg with three bags: the crank pulled UP at 143 mm tips it over the right wheels, the weight holds with a lever of {lever:.0f} mm")
+    for kg, F in ((2, 8), (3, 12), (4, 16), (5, 20)):
+        need = F * (143 + 97) - 3 * G * lever
+        print(f"  {kg} kg on the scale, {F} N at the crank: press " + (f"{need / (70 + 97) / G:.1f} kg on the front left corner (70 mm left), {need / (97 - 44) / G:.1f} kg on the front bag" if need > 0 else "nothing"))
     print("\nTIPPING (N of line pull that lifts the rear wheels, front axle 98 mm ahead of the middle)")
     for kg in (3, 5):
         for h in (47, 70, 550):

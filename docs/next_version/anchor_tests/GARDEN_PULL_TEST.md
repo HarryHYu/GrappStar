@@ -10,20 +10,19 @@
 
 <img src="img/plate.png" width="215" align="right" style="float:right;margin:0 0 4pt 8pt" alt="The plate">
 
-- File: **GARDEN_PULL_TEST_plate_PLA.3mf**. One plate. Everything already stands the right way, do not turn it.
-- **Every setting is inside the file.** Drag it into Bambu Studio, choose **Open as project**, change nothing. Slice: it should say about **5.7 hours and 205 g**.
+- **First: 01a_garden_first_three.3mf** (thick stick, long screw, middle stick), about **2.9 hours, 110 g**. It is all you need for both garden mornings. **Print it twice:** without spares one crack ends the day.
+- **Later: 01b_garden_other_six.3mf**, about **2.9 hours, 95 g**. All in one instead: GARDEN_PULL_TEST_plate_PLA.3mf (picture), it should say about **5.7 hours and 205 g**.
+- **Every setting is inside.** Drag the file into Bambu Studio, choose **Open as project**, change nothing, turn nothing.
 - Inside are: plain PLA, 0.4 nozzle, layers **0.28 mm**, **4 walls**, 100 % full, **brim 5 mm**, **no supports**, textured plate (another plate? choose yours).
-- Full is stronger, so better (calculated). Faster: **15 % grid** for all pieces, that is **4.0 hours and 132 g**. The stop numbers stay the same. Never mix the two in one test.
-- **Print thick stick and long screw a second time.** Without spares one crack ends the day.
-- Cut off the brim, and the thin foot under the folded plough.
-- **Name and stop number stand in the end of each stick and screw** (MID = middle stick), on plate and ploughs only the number. There you **stop pulling**. Calculated, nobody has broken one yet.
+- Faster, but weaker: **15 % grid** for all nine pieces, that is **4.0 hours and 132 g**. The stop numbers stay the same. Never mix the two in one test.
+- Cut off the brim, and the thin foot under the folded plough. **Name and stop number stand in the end of each stick and screw** (MID = middle stick), on plate and ploughs only the number. There you **stop pulling**. All calculated.
 - **The dart's drill needs a nail inside:** 3 mm thick, 75 mm long. Turn the drill in with two fingers, then push the nail into the hole in the head. Without a nail stop at 1.5 kg.
 
 ## 2. You need
 
-Luggage scale, two phones (one films, one ticks), power bank. **Cord: your 1 mm line, or a cord of which 2 m get less than 2 cm longer at 5 kg. No nylon, no elastic**, they store a dangerous jump. How to make the loops: picture in GARDEN_DAY.pdf. A small towel to hang over the cord. Screwdriver up to 8 mm thick as a handle, hammer, block of wood, spade, old knife, ruler, board with a mark every centimetre, nail 3 x 75 mm, sticks to mark holes and lanes, tall jar, 2 litres of water and a bag, slips, cup, die, tape, pens, pencil, the form. Safety glasses, gloves, closed shoes, hat, drinking water.
+Luggage scale, two phones (one films, one ticks), power bank. **Cord: your 1 mm line, or a cord of which 2 m get less than 2 cm longer at 5 kg. No nylon, no elastic**, they store a dangerous jump. Loops: picture in GARDEN_DAY.pdf. Small towel for the cord. Screwdriver up to 8 mm thick as a handle, hammer, block of wood, spade, old knife, ruler, board with a mark every centimetre, nail 3 x 75 mm, 30 twigs, old cloth, tall jar, 2 litres of water and a bag, slips, cup, die, tape, pens, pencil, the form. Safety glasses, gloves, closed shoes, hat, drinking water.
 
-**Check the scale:** hang up 2 litres of water in a bag, it should show about 2.0 kg. Lift the bag a little: the number must fall. It stays? Switch the hold function off. Then lay the scale flat and set it to zero.
+**Check the scale:** hang up 2 litres of water in a bag, it should show about 2.0 kg. Lift the bag a little: the number must fall. It stays? Switch the hold function off. Then lay the scale flat and set it to zero. **It must show 0.0 before every pull,** most switch themselves off.
 
 ## 3. Which soil is it?
 
@@ -36,47 +35,46 @@ Luggage scale, two phones (one films, one ticks), power bank. **Cord: your 1 mm 
 | Full of roots. The thumb only makes a dent | firm lawn |
 | Only a fingernail marks it, or it is full of stones | do not test here |
 
-**Jar test** (start first): fill a third of the jar with soil, add water to three quarters and a drop of washing-up liquid. Shake for 3 minutes, put it down. Mark the height after 1 minute (that is the sand) and after 2 days (that is all). Write both on the form.
+**Jar test** (start first): fill a third of the jar with soil, add water to three quarters and a drop of washing-up liquid. Shake for 3 minutes, put it down. Mark the height after 1 minute (that is the sand) and after 2 days (that is all). Write both on the form. **Each morning also one closed jar of soil from beside the patch,** five presses of the thin rod, weight of a litre (GARDEN_DAY).
 
-**Photos to take:** the whole place; the cut soil with a ruler; the jar; each piece in the ground before the pull; the hole after it, ruler beside it, for the first two rounds; anything that broke.
+**Photos:** the place; the cut soil with a ruler; the jar; each piece in the ground and its hole, ruler beside it, for the first two rounds; anything that broke.
 
 <div class="pb"></div>
 
 ## 4. How to pull
 
-**Sticks and screws.** Push a stick in by hand until it stands upright, then hammer it down to the ring, wood on top. Turn the screws clockwise with the screwdriver through the head, until a pencil just fits under the head (7 mm). Do not wobble or turn back.
+**Sticks and screws.** Push a stick in by hand until it stands upright, then hammer it down to the ring, wood on top. Soft wood, never steel. Turn the screws clockwise with the screwdriver through the head, until a pencil just fits under the head (7 mm). Do not wobble or turn back.
 
-<img src="img/how_upright.png" width="270" alt="A screw in the ground, the cord in its groove, the scale on a board">
+<img src="img/how_upright.png" width="228" alt="A screw in the ground, the cord in its groove, the scale on a board">
 
 **Plate.** Push the spade 8 cm straight down and rock it once. Thread the cord through both holes. Put the plate in, flat against the side you will pull to. Lay the cord in the slit. Tread the gap shut, the same way each time.
 
-<img src="img/how_plate.png" width="270" alt="The plate stands upright in a spade cut, the cord leaves through a narrow slit">
+<img src="img/how_plate.png" width="190" alt="The plate stands upright in a spade cut, the cord leaves through a narrow slit">
 
-**Ploughs.** They need a free lane of 1.5 m. Lay sticks beside it at 5, 60 and 120 cm. The first 60 cm are only for digging in.
+**Ploughs.** They need a free lane of 1.5 m. Lay three twigs beside it at 5, 60 and 120 cm. The first 60 cm are only for digging in.
 
-<img src="img/how_plough.png" width="262" alt="A plough with its point in the ground, pulled level">
+<img src="img/how_plough.png" width="200" alt="A plough with its point in the ground, pulled level">
 
 **The same speed every time.** Turn on a ticking clock app (60 ticks a minute). Slide the scale along the board, **one centimetre every two ticks**. For the ploughs one centimetre every tick. Never jerk.
 
-**Reading the number.** Film the scale and a slip with the number of the pull, **not the piece**: who reads the film sees no form and does not know which one it is. Before that one practice pull that does not count, with the piece in the picture. **Two numbers for every piece:** the highest one in the first 5 cm of way, and the highest one between 60 and 120 cm. A stick or screw has come out long before that: then the second number is 0. Take them from the film, the scale's hold function often locks too early.
+**Reading the number.** Film the scale, the ruler and a slip with the number of the pull, **not the piece**: who reads the film sees no form and does not know which one it is. Before that one practice pull that does not count, with the piece in the picture. **Two numbers for every piece:** the highest one in the first 5 cm of way, and the highest one between 60 and 120 cm, on the ruler, from where 0.0 ends. A stick or screw has come out long before that: then the second number is 0. Take them from the film, the scale's hold function can lock too early.
 
 ## 5. In which order, and how many
 
 - **One round = every piece of that list once**, all in the same corner of the garden, in an order drawn by lot, so drying soil or tired arms help no piece. Rounds 1 to 12 with a die: 1 = thick, long, middle; 2 = thick, middle, long; 3 = long, thick, middle; 4 = long, middle, thick; 5 = middle, thick, long; 6 = middle, long, thick. Later rounds: names on slips, from a cup. Always **fresh ground**, 40 cm from any hole and footprint.
 - **Rounds 1 to 12: thick stick, long screw, middle stick.** 36 pulls on two mornings: rounds 1 to 6 on day one, 7 to 12 on day two, about 1.5 hours of pulling each (a guess: 4 to 5 minutes a pull). **Never split a round.** Summer: done by 10. Step by step: GARDEN_DAY.pdf. Question: does the thread count, or only the core?
-- **In rounds 11 and 12 one pull more, "stick in screw hole":** turn the long screw into fresh ground and out again, press the thick stick into that hole, pull.
-- Rounds 13 to 15, if you want them: thick stick and long screw **straight up**, cord through the hole in the head. The screw must win here. **Separate table**, never the one for level pulls.
-- **A third day, rounds 16 to 25: long screw, wide screw, thin stick, dart's drill.** 40 pulls. Question: does the long screw hold more than the wide one? Same front, but 8 cm deep against 5.5. **Stop thin stick and drill both at 5 kg**, else the drill can only lose. Only two hours? Rounds 16 to 20, 20 pulls. Decide that before you start.
-- **Have a steel tent peg or a big nail at home (4 to 8 mm thick)?** Hammer it in 8 cm deep, upright, once in each of rounds 16 to 20. Cord right at the ground, **stop at 6 kg**, more can bend it. No peg? Leave it out.
-- **Later, rounds 26 to 30 or more:** plate and ploughs, best in sand.
+- **In the last two rounds (11 and 12) one pull more, "stick in screw hole":** turn the long screw into fresh ground and out again, press the thick stick into that hole, pull.
+- Rounds 13 to 15, if you want them: thick stick and long screw **straight up**, cord through the hole in the head. The screw must win here. A **second form, "straight up" at the top**.
+- **After round 12 the program works out the 97 % range of both ratios.** Yes, no or between: finished. **Not decided and under half way = stop, answer: no clear difference in this ground. From half way on: rounds 41 to 48, thick stick, long screw, middle stick,** 24 pulls on a third morning. The phone page says which. Fresh ground beside the first patch, order from the die, the same reader without the form. After round 48 nobody pulls another one.
+- **Hours left? Rounds 16 to 25: long screw, wide screw, thin stick, dart's drill.** 40 pulls. Question: does the long screw hold more than the wide one? Same front, but 8 cm deep against 5.5. **Stop thin stick and drill both at 5 kg**, else the drill can only lose. Only two hours? Rounds 16 to 20, 20 pulls. Decide that before you start.
+- **Have a steel tent peg or a big nail at home (4 to 8 mm thick)?** Hammer it in 8 cm deep, upright, once in each of rounds 16 to 20. Cord right at the ground, **stop at 6 kg**, more can bend it. **Later, rounds 26 to 30 or more:** plate and ploughs, best in sand.
 - Stone, or a piece broke: the **whole round** again, new number. Keep both, the film reader decides.
 
 ## 6. Safety, and when to stop
 
 - **Before the day an adult gets the plans of cables and pipes (byda.com.au), asks whose ground it is and shows the place.** An adult is there for every pull above 5 kg.
 - **Glasses on, for everyone.** Towel over the middle of the cord. A piece or a cord that lets go flies along the line. Nobody stands or kneels in line with it: pull from the side of the board. Nobody leans over the piece.
-- Never wrap the cord round your hand. Hold the scale's handle, gloves on.
-- One foot forward, one back, nothing behind you. Pull with the arms, not your weight. Feet away from the spade. Fill all holes.
+- Never wrap the cord round your hand. Hold the scale's handle, gloves on. One knee down beside the board, never behind it, head not over the cord, nothing behind you. Pull with the arms, not your weight. Feet away from the spade. Fill all holes.
 - **Stop the pull** at the number on the piece, when plastic cracks or turns white, or when the cord frays. Write "limit" or "broke". **After every pull wipe the piece and look 3 to 4 cm under the ring: a white line means do not use it again.** Rain or thunder: stop the day.
 
 <div class="pb"></div>
@@ -103,7 +101,7 @@ Luggage scale, two phones (one films, one ticks), power bank. **Cord: your 1 mm 
 - The tent peg is no fair partner, it is thin and steel. It is the honest control: others measured 243 N for a 14 g peg in loam, 108 N in sandy soil, but 23 cm deep, not 8.
 - In dry sand the two small pieces are too weak for most luggage scales. Leave them out there.
 
-**Sharper: one piece divided by another, in the same soil.** Weak or strong soil cancels out here, so this is the better test of the sums.
+**Sharper: one piece divided by another, in the same soil.** Weak or strong soil cancels out, so it is the better test.
 
 | In the same soil | dry sand | damp sand | dug bed | settled soil | firm lawn |
 |---|---|---|---|---|---|
@@ -114,7 +112,7 @@ Luggage scale, two phones (one films, one ticks), power bank. **Cord: your 1 mm 
 | **long screw** / middle stick | **1.3** (0.8 to 1.6) | **1.2** (0.7 to 1.6) | **1.2** (0.8 to 1.5) | **1.2** (0.8 to 1.5) | **1.2** (0.7 to 1.5) |
 | **thick stick** / middle stick | **1.3** (1.1 to 1.6) | **1.2** (1.0 to 1.6) | **1.2** (1.1 to 1.5) | **1.2** (1.0 to 1.5) | **1.2** (1.0 to 1.5) |
 
-**Two methods.** For everything that stands upright: Brinch Hansen (1961) gives the best guess, Broms gives the low end. They differ by up to 4 times in soil that sticks together, and your thick stick can tell which one is right: in settled soil about 6 kg speaks for the first, about 1.5 kg for the second. The plate: a wedge of soil, or Broms for the low end. The ploughs: the same wedge, and in dry sand a scaled down pull of a 250 g plough by others (75 N). How deep a plough digs is only a guess, so its numbers are the weakest here.
+**Two methods.** For everything that stands upright: Brinch Hansen (1961) gives the best guess, Broms gives the low end. They differ by up to 4 times in soil that sticks together, and your thick stick can tell which one is right: in settled soil about 6 kg speaks for the first, about 1.5 kg for the second. The plate: a wedge of soil, or Broms for the low end. The ploughs: the same wedge, and in dry sand a scaled down pull of a 250 g plough by others (75 N).
 
 **What would prove the sums wrong**
 
@@ -123,17 +121,17 @@ Luggage scale, two phones (one films, one ticks), power bank. **Cord: your 1 mm 
 - The long screw clearly beats the thick stick. The sums say that a thread is worth at most its full width against a level pull. **Clearly under the thick stick and level with the middle one: then only the core counts.** The same question for the dart's drill and the thin stick.
 - The plate holds less than the thick stick. The sums say about 4 to 6 times more, because it cannot tip over. Do not change the prediction afterwards.
 
-**What the rounds can show.** Road posts pulled twice in the same soil by others differed so much that one pull scatters by 28 %. Then you need 20 rounds to see a difference of 30 %. With 20 % scatter, my guess for one small patch, it takes 12 rounds. Thick against middle stick should differ by only 20 %: 12 rounds find that in about 1 of 3 tries, 1 of 2 if your pulls scatter little. The two pulls in the screw hole show only a big effect, about 1.5 to 1.8 times. Fewer than 5 rounds: no verdict.
+**What the rounds can show.** Road posts pulled twice in the same soil by others differed so much that one pull scatters by 28 %. Both steps together (12 rounds, 8 more from half way on) find the calculated difference of 1.21 in 74 / 46 / 25 of 100 gardens if one pull scatters by 20 / 28 / 40 %. In 24 / 52 / 73 the answer stays "not decided". The third morning is needed in 42 / 48 / 43. The smallest difference found in 80 of 100 gardens is 1.23 / 1.33 / 1.51 times. Whoever looks twice is fooled more often by luck. So the range is 97 %, not 95 %: over both steps two equal pieces look different in 5 of 100 gardens, a wrong yes in 2 or 3. Fewer than 5 rounds: no verdict.
 
 ## 8. From the form to the chart
 
-1. Type the form into a copy of `empty_table.csv` (any spreadsheet, save as CSV). Fill in the column `soil` with your soil.
-2. Run `python3 analyse.py my_pulls.csv`. It needs Python with matplotlib.
-3. You get a chart with prediction and pulls side by side, and a text that says for every piece "inside the predicted range" or "SUMS WRONG". `img/example_INVENTED.png` shows an example with **invented** numbers.
+1. Type the kilos into the phone page `results/ENTER_PULLS.html` (or a copy of `empty_table.csv`) and save the table.
+2. `python3 first_numbers/from_phone.py my_pulls.csv`. It needs Python with matplotlib, scipy, Pillow. Then open the result page it names.
+3. You get a table, a figure, what was left out and why, and the sentences you may write (SENTENCES.pdf). For the other pieces: `analyse.py`.
 
 **No computer? EVENING_CHART.pdf:** one page, a pencil dot for every pull, our guesses behind it in grey.
 
-**What this test does not tell:** what the whole dart holds, what a bigger anchor holds, or what happens in another garden. 
+**Not told by this test:** what the whole dart or a bigger anchor holds, or what happens in another garden.
 
 <div class="pb"></div>
 

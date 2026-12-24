@@ -131,7 +131,7 @@ def chapters(L, T, St, grp, mat):
     wall = w_("winch_frame", "winch_drum", "winch_collar", "winch_shaft", "winch_bushing", "crank_w", S["bushing"])
     w = lambda k: "w:" + k
     winch = dict(id="winch", t="Winch", s="Pulls the line in, and lets it run out freely when the dart flies.",
-                 need=["3 screws M3 x 8", "the dart's rope, 9 m", "vaseline, a thick glove", "the parts of print file 1_of_7, and the soft parts"], steps=[
+                 need=["3 screws M3 x 8", "the dart's rope, 9 m", "vaseline, a thick glove", "the parts of print files 1a and 1b, and the soft parts"], steps=[
         step("Two soft fingers", "They look the same and are the same. Each foot goes flat on the inside of the front wall, <b>1 screw each</b>, straight into the plastic (stick it on the key with a dab of vaseline). One will rub on the drum's rim, the other on the collar, so neither turns by itself.",
              [grp(*fingers, path=[(-70, 0, 40), (-22, 0, 0)], label="soft fingers"), grp(*fs, path=[(-45, 0, 0)], label="1 screw each")], on=[w("winch_frame")], v=[-150, 34, 1.0], look=[w("winch_frame")]),
         step("Tie the rope into the drum", "Push the rope's end from the drum's groove through the small hole into the big hole. Tie one figure of eight, pull it tight, and pull it back until it sits in its pocket. <b>Nothing may stick out into the big hole.</b>",

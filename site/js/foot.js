@@ -67,5 +67,5 @@ export function foot(hole, dart) {
     hole.innerHTML = `<svg width="${w}" height="${h}" aria-hidden="true">${s.back}<path d="M0 ${h}V${g}L${top}V${h}Z" fill="var(--loam)"/>${s.over || ''}${s.front}
       <path d="M0 ${h}V${h - 26}Q${w * .25} ${h - 50} ${w * .5} ${h - 24}T${w} ${h - 34}V${h}Z" fill="var(--top)"/></svg>`;
   };
-  new ResizeObserver(put).observe(hole);
+  new ResizeObserver(() => requestAnimationFrame(put)).observe(hole);
 }

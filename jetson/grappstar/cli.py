@@ -632,7 +632,12 @@ def main(argv=None) -> int:
     if argv and argv[0] == "calibrate":
         return cmd_calibrate(None, argv[1:])
     if argv and argv[0] == "desk":
-        from .desk import main as desk_main
+        try:
+            from .desk import main as desk_main
+        except ImportError as e:
+            print(f"The window needs a part that is missing ({e}). With internet, type: "
+                  "sudo apt install python3-tk python3-pil python3-pil.imagetk")
+            return 1
         return desk_main(argv[1:])
     if argv and argv[0] == "learn":
         from .learn import main as learn_main

@@ -1,1 +1,1 @@
-date,place,soil_no,soil_kind,tip,nr,guess,depth_cm,stopped,peak_kg,ended,film,note,left_out,why_left_out,odd_ok,row_id,who,entered,asked,changed
+date,place,soil_no,soil_kind,rover_kg,tip,nr,guess,depth_cm,stopped,peak_kg,ended,film,note,left_out,why_left_out,spoiled_when,odd_ok,row_id,who,entered,asked,changed

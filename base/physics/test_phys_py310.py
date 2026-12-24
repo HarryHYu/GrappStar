@@ -1,4 +1,4 @@
-"""Every module must stay Python 3.10 compatible (Jetson JetPack 6.2, Harry's Mac)."""
+"""Every module must stay Python 3.10 compatible (Jetson JetPack 6.2, the builder's Mac)."""
 import ast
 import glob
 import os

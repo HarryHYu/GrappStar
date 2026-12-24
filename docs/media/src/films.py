@@ -12,8 +12,8 @@ FR = os.environ.get("GS_FRAMES") or os.path.join(os.path.expanduser("~"), "gs_re
 FPS = 24
 FILMS = {}
 heaps = []                                                    # where the ground itself changes
-EV = dict(turn_dart=0.0, turn_launcher=0.0, a_draw=0.5, b_shot=0.5, c_flight=0.6, b_shot2=0.5, c_flight2=0.6, j_gears=0.9, k_glass=0.0, m_glass_launcher=0.2, g_home3=0.9, e_drills2=0.9, d_righting2=0.9, a_draw2=0.5)
-POSTER = dict(turn_dart=0, turn_launcher=0, a_draw=150, b_shot=100, c_flight=60, d_righting=120, e_drills=150, f_pull=120, g_home=60, h_build_dart=165, i_build_launcher=280, j_gears=96, k_glass=70, m_glass_launcher=72, f_pull2=110, g_home2=120, g_home3=88, e_drills2=110, d_righting2=96, a_draw2=120, b_shot2=100, c_flight2=60, h_build_dart2=165, i_build_launcher2=280)                                                   # which frame is shown before the film runs (else the middle one)
+EV = dict(turn_dart=0.0, turn_launcher=0.0, a_draw=0.5, b_shot=0.5, c_flight=0.6, b_shot2=0.5, c_flight2=0.6, j_gears=0.9, k_glass=0.0, m_glass_launcher=0.2, g_home3=0.9, e_drills2=0.9, d_righting2=0.9, a_draw2=0.5, o_scoop_cut=0.4)
+POSTER = dict(turn_dart=0, turn_launcher=0, a_draw=150, b_shot=100, c_flight=60, d_righting=120, e_drills=150, f_pull=120, g_home=60, h_build_dart=165, i_build_launcher=280, j_gears=96, k_glass=70, m_glass_launcher=72, f_pull2=110, g_home2=120, g_home3=88, e_drills2=110, d_righting2=96, a_draw2=120, b_shot2=100, c_flight2=60, h_build_dart2=165, i_build_launcher2=280, o_scoop_cut=108)                                                   # which frame is shown before the film runs (else the middle one)
 OPT = S.OPT
 
 
@@ -681,9 +681,9 @@ def e_drills2():
 def d_righting2():
     """the dart lands, jumps and lies on its back; the leg pushes it over, the two arms turn it upright. A landing worked out with the dart's own program 4.8 (export_landing.mjs), at 40 frames
     a second of film for the fall and faster for the rest. Drawn, not calculated: the crumbs and the line, which lies loose"""
-    m = Mission(near=S.NEAR); t1 = m.ev["anchored"]; x0 = (S.NEAR - 6216.888) / 1000; CUT = 40; c = CUT / FPS; CAMS = (((0.46, -0.52, 0.23), (-0.23, 0.02, 0.075), 28), ((0.27, -0.42, 0.155), (-0.012, 0.012, 0.032), 40)); H = Landing(os.path.join(S.DATA, "landing_v48.json"))
+    m = Mission(near=S.NEAR); t1 = m.ev["anchored"]; x0 = (S.NEAR - 6216.888) / 1000; CUT = 40; c = CUT / FPS; CAMS = (((0.46, -0.52, 0.23), (-0.075, 0.02, 0.088), 37), ((0.27, -0.42, 0.155), (-0.012, 0.012, 0.032), 40)); H = Landing(os.path.join(S.DATA, "landing_v48.json"))
     tm = tmap([(0, -0.05), (0.10, 0.0), (1.55, 0.70), (1.6666, 0.80), (1.6667, 1.56), (1.75, 1.66), (2.85, 3.90), (3.80, 5.00), (4.40, 7.60), (4.50, 8.45), (5.40, 9.70), (6.0, 10.2)])
-    G.rope(col=CORD); w, d, X, j, t = S.anchored(t1); f = E.Field(3, near=(0.5, 0.42), flat=[(-0.15, 0.13, -0.12, 0.12, -0.0006, 0.06)]); f.build(); f.crumbs(46000, R=0.62, clear=[(-0.16, 0.14, -0.13, 0.13)], track=(0.0, 0.35, 20000)); py = (O2.MIDY - w.o[1]) / 1000; O2.soft_ground(f, x0, py, x0 + 0.092, x0 - 1.1, x0 + 1.35); _meadow2(f, 0.36, track=(0.03, 0.42), h=11.0)
+    G.rope(col=CORD); w, d, X, j, t = S.anchored(t1); f = E.Field(3, near=(0.5, 0.42), flat=[(-0.11, 0.09, -0.09, 0.09, 0.0022, 0.07)]); f.build(); f.crumbs(46000, R=0.62, clear=[(-0.05, 0.05, -0.04, 0.04)], track=(0.0, 0.35, 20000)); py = (O2.MIDY - w.o[1]) / 1000; O2.soft_ground(f, x0, py, x0 + 0.092, x0 - 1.1, x0 + 1.35); _meadow2(f, 0.36, track=(0.03, 0.42), h=11.0)
     L, rv = _on_rover(w, t1); J_ = m.joints(t1); rx = J_.pop("rover"); L.set(J_, off=w.p((rx, 0, O2.LIFT))); rv.set(np.array([rx, 0, S.GZ]) - w.o, 0.0); E.sun_sky(float(OPT.get("az", 292.0)), float(OPT.get("el", 17.0)), 4.4, 1.0); d.set_dirt(0.12)
     S0 = T((-12.0, -75.0, 0)); v0 = 6.8 * (H.at(0.0)[0][:3, :3] @ [-1000.0, 0, 0]); full = w.p(O2.rope_up(m, t1, 0.0)); tie = np.linalg.inv(X) @ [*full[-1], 1.0]
     def pose(t):
@@ -693,19 +693,22 @@ def d_righting2():
         return Y, max(lg, 0.0), max(pl, 0.0), max(pr, 0.0)
     def dart(s): Y, lg, pl, pr = pose(tm(s)); d.pose(leg=lg, podL=pl, podR=pr, root=Y)
     lip = full[33]; end = lambda t: (pose(t)[0] @ tie)[:3]; rest = end(1.2)
+    def bed(p):
+        """how high the line lies at every one of its points: on top of the lumps, not in the gaps between them (mm)"""
+        g = f.z(p[:, 0] / 1000, p[:, 1] / 1000) * 1000; L_ = np.r_[0, np.cumsum(np.linalg.norm(np.diff(p[:, :2], axis=0), axis=1))]; q = np.arange(0, L_[-1] + 4, 4.0); v = np.interp(q, L_, g); v = np.max([np.roll(v, k) for k in range(-4, 5)], 0); v = np.convolve(np.pad(v, 5, "edge"), np.hanning(13)[1:-1] / np.hanning(13).sum(), "valid"); return np.interp(L_, q, v) + 3.4
     def cord(t):
         """the line in mm from the reel to the dart: it comes down out of the air and lies on the ground in soft bends; when the dart moves, the last bit goes with it"""
-        b = end(t) if t < 0.8 else rest; u = np.linspace(0, 1, 260) ** 0.7; k = np.clip((t - 0.02) / 0.5, 0, 1); p = lip + u[:, None] * (b - lip); h = max(620.0 - 4905.0 * max(t + 0.02, 0.0) ** 2, -620.0); p[:, 2] += 4 * u * (1 - u) * h; p[:, 1] += k * 4 * u * (1 - u) * (38 * np.sin(9.0 * u + 0.6) + 22 * np.sin(23.0 * u))
-        g = f.z(p[:, 0] / 1000, p[:, 1] / 1000, False) * 1000 + 1.4; low = np.minimum(g, b[2]); p[:, 2] = np.maximum(p[:, 2], low); return p
+        b = end(t) if t < 0.8 else rest; u = 1 - np.linspace(1, 0, 900) ** 1.8; k = np.clip((t - 0.02) / 0.5, 0, 1); p = lip + u[:, None] * (b - lip); h = max(620.0 - 4905.0 * max(t + 0.02, 0.0) ** 2, -620.0); p[:, 2] += 4 * u * (1 - u) * h; p[:, 1] += k * 4 * u * (1 - u) * (38 * np.sin(9.0 * u + 0.6) + 22 * np.sin(23.0 * u))
+        p[:, 2] = np.maximum(p[:, 2], np.minimum(bed(p), np.linalg.norm(p - b, axis=1) * 0.5 + b[2])); return p
     lie = cord(1.2); n0 = int(np.flatnonzero(np.linalg.norm(lie - rest, axis=1) > 330.0)[-1])
     def last(t):
         """the last bit of the line, from the place where it lies still to the dart"""
         Y = pose(t)[0]; b = end(t); a = lie[n0]; ta = lie[n0] - lie[n0 - 3]; ta = ta / np.linalg.norm(ta) * 330.0; tb = Y[:3, :3] @ [-1.0, 0, 0] * 260.0; u = np.linspace(0, 1, 70)[:, None]; p = a * (2 * u ** 3 - 3 * u * u + 1) + ta * (u ** 3 - 2 * u * u + u) + b * (3 * u * u - 2 * u ** 3) + tb * (u ** 3 - u * u)
-        g = f.z(p[:, 0] / 1000, p[:, 1] / 1000, False) * 1000 + 1.4; q = np.linalg.norm(p - b, axis=1); p[:, 2] = np.maximum(g, b[2] - q * 0.55); p[-1] = b; return p
+        g = bed(p); q = np.linalg.norm(p - b, axis=1); p[:, 2] = np.maximum(np.minimum(g, b[2] + q * 0.5), b[2] - q * 0.55); p[-1] = b; return p
     if "cam" in OPT: CAMS = tuple((_opt("cam", ""), _opt("tgt", ""), float(OPT["lens"])) if k == int(OPT.get("which", 1)) else c for k, c in enumerate(CAMS))
-    cs = [E.camera(a, b, c, k, focus=v) for (a, b, c), k, v in zip(CAMS, (14.0, 14.0), ((0.0, 0.0, 0.05), (0.02, -0.02, 0.03)))]; far = O2.Line2(cs[1]); far.set(clean_rope(np.vstack([full[:33], lie[:n0 + 1]])), lip, name="rope_far"); far.o["static"] = 1; lines = [O2.Line2(c) for c in cs]
+    cs = [E.camera(a, b, c, k, focus=v) for (a, b, c), k, v in zip(CAMS, (14.0, 14.0), ((0.0, 0.0, 0.05), (0.02, -0.02, 0.03)))]; far = O2.Line2(cs[1]); far.set(clean_rope(np.vstack([full[:33], lie[:n0 + 1]])), lip, name="cord_far"); far.o["static"] = 1; lines = [O2.Line2(c) for c in cs]
     falls = [O2.Falling(d, f, [q], when, seed=88 + k, ride=0, jump=n, up=up) for k, (q, when, n, up) in enumerate((((0.052, -0.076), (0.004, 0.030), 260, (0.35, 1.25)), ((0.030, 0.092), (0.33, 0.42), 150, (0.20, 0.75)), ((-0.035, 0.078), (0.50, 0.58), 130, (0.15, 0.60))))]
-    sh = Shots([(0, CUT - 1, float(OPT.get("gridA", 1.12)), ((0.0, 0.50, 0.47, 0.94), (1.7, 0.53, 0.52, 0.86))), (CUT, 143, float(OPT.get("gridB", 1.12)), ((1.66, 0.5, 0.5, 0.96), (6.0, 0.5, 0.52, 0.88)), "last")])
+    sh = Shots([(0, CUT - 1, float(OPT.get("gridA", 1.12)), ((0.0, 0.50, 0.48, 0.95), (1.7, 0.53, 0.53, 0.84))), (CUT, 143, float(OPT.get("gridB", 1.12)), ((1.66, 0.5, 0.5, 0.96), (6.0, 0.5, 0.52, 0.88)), "last")])
     A = [d.root] + [d.g[k] for k in ("leg", "podL", "podR", "axle")]; turning("DART", "dart", (0.2, 1.0, 3.5, 5.0), dart)
     for o in bpy.data.collections["BASE"].objects: o["static"] = 1
     for q in falls: q.set(9.0); q.done = q.all; q.o["static"] = 1
@@ -726,20 +729,31 @@ def d_righting2():
 @film(6.0, blur=True, still="shots")
 def a_draw2():
     """on the stand-in rover: the crank turns once round, pushes the sled back and stretches the springs until the hook holds it. In truth it takes three quarters of a minute"""
-    G.rope(col=CORD); w = S.World(-66.0, 144.5, S.GZ - O2.LIFT); m = w.m; e = m.ev; t0 = e["cock0"]; CAMS = (((-0.62, -1.02, 0.60), (0.0, 0.0, 0.335), 40),); px, py = 0.066, (O2.MIDY - 144.5) / 1000; L = D.Launcher(S.DATA); rv = O2.Rover(); g = np.array([66.0, -144.5, 0.0]); rv.set(g, 0.0); d = D.Dart(inside=True, wires=True)
-    tm = tmap([(0, t0 - 0.25), (0.25, t0), (5.55, e["cocked"]), (6.0, e["cocked"] + 0.4)]); f = E.Field(5, near=(0.55, 0.55), step=0.003); f.build(); f.crumbs(42000, R=1.0, smax=0.011, stones=900, straws=600); O2.soft_ground(f, px, py, px + 0.092, px - 1.1, px + 1.35); _meadow2(f, 0.60, 1.7); E.sun_sky(float(OPT.get("az", 300.0)), float(OPT.get("el", 16.0)), 4.2, 1.0)
-    if "cam" in OPT: CAMS = ((_opt("cam", ""), _opt("tgt", ""), float(OPT["lens"])),)
-    cam = E.camera(CAMS[0][0], CAMS[0][1], CAMS[0][2], float(OPT.get("f", 9)), focus=_opt("focus", "0.0,-0.10,0.36")); rp = O2.Line2(cam, 2.2); q = w.p(m.rope(e["cocked"])); q0 = w.p(m.rope(t0)); print("the line moves by %.2f mm" % np.abs(q - q0).max())
+    G.rope(col=CORD); w = S.World(-66.0, 144.5, S.GZ - O2.LIFT); m = w.m; e = m.ev; t0 = e["cock0"]; cm = ((-0.50, -1.10, 0.520), (0.0, 0.0, 0.350), 40); px, py = 0.066, (O2.MIDY - 144.5) / 1000; L = D.Launcher(S.DATA); rv = O2.Rover(); g = np.array([66.0, -144.5, 0.0]); rv.set(g, 0.0); d = D.Dart(inside=True, wires=True)
+    tm = tmap([(0, t0 - 0.25), (0.25, t0), (5.55, e["cocked"]), (6.0, e["cocked"] + 0.4)]); f = E.Field(5, near=(0.55, 0.55), step=0.003); f.build(); f.crumbs(42000, R=1.0, smax=0.011, stones=900, straws=600); O2.soft_ground(f, px, py, px + 0.092, px - 1.1, px + 1.35); _meadow2(f, 0.60, 1.7); E.sun_sky(float(OPT.get("az", 292.0)), float(OPT.get("el", 17.0)), 4.4, 1.0)
+    if "cam" in OPT: cm = (_opt("cam", ""), _opt("tgt", ""), float(OPT["lens"]))
+    cam = E.camera(cm[0], cm[1], cm[2], float(OPT.get("f", 9)), focus=_opt("focus", "0.0,-0.10,0.36")); rp = O2.Line2(cam, 2.2); q = w.p(m.rope(e["cocked"])); q0 = w.p(m.rope(t0)); print("the line moves by %.2f mm" % np.abs(q - q0).max())
     def base(t): J = m.joints(t); J.pop("rover"); L.set(J, off=w.p((0, 0, 0)))
     def dart(t): j = m.joints(t); d.pose(augL=j["dart_auger_L"], augR=j["dart_auger_R"], root=w.M(m.dart(t)))
     ts = np.linspace(t0, e["cocked"], 9); print("turning:", sorted(turning("BASE", "base", ts, base))); print("dart:", sorted(turning("DART", "dart", ts, dart)))
-    sh = Shots([(0, 143, float(OPT.get("gridA", 1.35)), ((0.0, 0.50, 0.50, 0.92), (6.0, 0.50, 0.50, 0.70)))])
+    sh = Shots([(0, 143, float(OPT.get("gridA", 1.15)), ((0.0, 0.50, 0.50, 0.97), (6.0, 0.475, 0.49, 0.76)))])
     def fr(i): s = i / FPS; A = [o for o in L.O.values() if "static" not in o]; blurred(A, i, lambda q: base(tm(q)), s); dart(tm(s)); bpy.context.scene.frame_set(i + 10); q = clean_rope(w.p(m.rope(tm(s)))); rp.set(q, w.p(m.rope(tm(s)))[33]); fr.rope = q
     def changed(i): bpy.context.view_layer.update(); return [points(o) for o in moving() if not o.name.startswith("rope")], fr.rope * 0.001
     fr.shots, fr.changed = sh, changed; return fr
 
 
 # ----------------------------------------------------------------
+@film(6.0)
+def o_scoop_cut():
+    """dry sand cut open along the middle of the scoop: the line pulls it to the left, it tips, bites, digs itself in until the sand holds it; then the sand that holds it glows a little"""
+    import scoopcut as K
+    tm = tmap([(0, 0), (0.60, 0), (1.45, 14), (1.95, 60), (4.40, 455), (4.82, 495), (5.00, 507), (6.0, 507)]); GLOW = (5.15, 5.65); way = lambda s: float(np.mean([tm(s + q) for q in np.linspace(-0.16, 0.16, 17)])) / 1000          # film second -> way of the pull, mm (data/scoop_cut.npz); sounds/tracks.py reads these times
+    d = K.Data(OPT.get("data")); sand = K.Sand(d); sc = K.Scoop(d); line = K.Cord(d, CORD); K.behind(); E.sun_sky(float(OPT.get("az", 306.0)), float(OPT.get("el", 27.0)), 4.4, 1.0); cam = E.camera((-0.2, -1.5, 0.2), (-0.2, 0, 0), 70, 5.6, (-0.2, 0, 0)); high = float(OPT.get("high", 0.20))
+    def fr(i):
+        s = i / FPS; p = way(s); u = ease((s - 0.7) / 4.4); x, w = -0.17 - 0.33 * u, 0.76 - 0.10 * ease((s - 0.8) / 4.8); z = 0.004 + 0.012 * (1 - u); y = -w * 70 / 36.0; cam_key(cam, (x, y, z + high), (x, 0.0, z), 70, (x, 0.0, z)); sand.set(p, 2.2 * ease((s - GLOW[0]) / (GLOW[1] - GLOW[0]))); sc.set(p); line.set(p, 1 - ease((s - 0.12) / 0.5), sand)
+    return fr
+
+
 def project(cam, p, W, H):
     """metres -> pixels from the top left"""
     q = (np.array(cam.matrix_world.inverted()) @ np.c_[p, np.ones(len(p))].T).T; q = q[q[:, 2] < -0.02]; z = -q[:, 2]; k = cam.data.lens / cam.data.sensor_width * W; return np.c_[W / 2 + k * q[:, 0] / z, H / 2 - k * q[:, 1] / z]
@@ -848,7 +862,7 @@ def main():
             at = y + 1
         if at != n: sys.exit(f"frames {at}..{n - 1} of {a[1]} are missing")
         print("all", n, "frames are there"); return
-    pos = [q for q in a[1:] if "=" not in q]; w, h, spp = (int(pos[0]), int(pos[1]), int(pos[2])) if len(pos) >= 3 else (1920, 1080, 24 if name.startswith('turn') or name == 'c_flight2' else 18)
+    pos = [q for q in a[1:] if "=" not in q]; w, h, spp = (int(pos[0]), int(pos[1]), int(pos[2])) if len(pos) >= 3 else (1920, 1080, 24 if name.startswith('turn') or name == 'c_flight2' else 9 if name == 'o_scoop_cut' else 18)
     for q in a[1:]:
         if "=" in q: k, v = q.split("=", 1); OPT[k] = v
     f, n, blur, still = FILMS[name]; out = OPT.get("dir") or os.path.join(FR, name); os.makedirs(out, exist_ok=True); fl = [int(x) for x in OPT["frames"].split(",")] if "frames" in OPT else list(range(int(OPT.get("from", 0)), min(n, int(OPT.get("to", n - 1)) + 1))); todo = [i for i in fl if not os.path.exists(f"{out}/{i:04d}.png")]

@@ -17,7 +17,8 @@ from grappstar.comms import console_words as W
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 # old papers that tell what once was: nobody types from them
 HISTORY = ("docs/review/", "docs/test_runs/", "docs/LOG.md", "docs/README_", "docs/build/REPORT.md", "firmware/base/REPORT.md", "base/spec/BASE_SPEC.md",
-           "base/spec/DECISIONS.md", "docs/build/fix_it/SOURCES.md", "docs/build/fix_it/NO_ANSWER.md")
+           "base/spec/DECISIONS.md", "firmware/set_before/",            # another small machine with its own program and its own words
+           "docs/build/fix_it/SOURCES.md", "docs/build/fix_it/NO_ANSWER.md")
 BAD = ("BAD_JSON", "UNKNOWN_CMD", "BAD_KEY", "BAD_ID", "NO_CMD", "TOO_LONG", "BAD_ARG")
 
 

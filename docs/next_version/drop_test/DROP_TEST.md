@@ -96,6 +96,6 @@ Hardness is the weakest number in every sum we have. The depth of the **10 mm sp
 |---|---|---|---|---|---|---|
 | Hardness, MPa | 3.2 (2.2 to 4.6) | 2.0 (1.3 to 2.9) | 1.4 (0.9 to 2.0) | 1.0 (0.6 to 1.5) | 0.8 (0.5 to 1.2) | 0.6 (0.4 to 1.0) |
 
-In brackets: what my guesses about speed, rubbing and lost energy leave open. The rod of the nail test (T7) measures hardness directly. **Do both on the same spots:** if they disagree, believe the rod and correct this table (`hardness.py`).
+In brackets: what my guesses about speed, rubbing and lost energy leave open. The rod of the nail test (soil_hardness/NAIL_TEST.pdf) measures hardness directly. **Do both on the same spots:** if they disagree, believe the rod and correct this table (`hardness.py`).
 
 5 pulls show big differences only. Blade against barbs will stay open if they are closer than about half.

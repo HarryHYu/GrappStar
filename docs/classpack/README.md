@@ -14,6 +14,10 @@ A first draft of a lesson for schools: small plastic anchors that pupils push in
 2. Print `TRIAL_WITH_FRIENDS.pdf` and hold the trial. 45 minutes, one garden, three to five people.
 3. Sit down together: yes, no, or something better?
 
+**One box at the front of a class, 25 minutes?** See [one_box](one_box/README.md).
+
+**A whole class of 28, indoors, 50 minutes?** Then not these pages but the ones in [classroom](classroom/README.md): one question, 16 pieces, boxes of damp sand, a risk sheet.
+
 ## What is what
 
 | File | What it is |
@@ -77,7 +81,7 @@ Best guess (low to high). Calculated.
 <!-- expected end -->
 
 - The method is the project's one method for the stick test (`kedge/soil/stick.py`, final version of 24 December): Brinch Hansen as the best guess, Broms as the low end, 1.3 times Hansen in strong soil as the high end. For one and the same soil our program and `stick.py` agree within 1 percent. The soil check has 7.5 N (1.9 to 14) for a 1 cm stick in a dug bed. Here it is 6 N (1.6 to 12), because our eye sits 7.5 mm above the ground. That costs 15 to 20 percent, in every kind of ground.
-- **Leaning stick and plough are the least certain.** Two formulas differ by a factor of two there.
+- **Leaning stick and plough are the least certain.** Two formulas differ by a factor of two there. For the upright pieces the question is smaller now: checked against 66 pulls measured by others, the best guess (Brinch Hansen) fits within about 1.5 times, and the low end (Broms) is about four times too low in garden soil (`docs/next_version/set_before/hold_checked/README.md`). So expect more than the low numbers in the table.
 - **One 5 kg (50 N) spring scale for each kit reads all three anchors.** Such a tube scale has a mark every 100 g (one maker's list). Read to half a mark, that is 8 percent of what the stick should hold. By our sum (`sums/scale.py`, with a guessed spread of the soil) the screw then beats the stick on paper in 73 of 100 lessons, with a perfect scale in 80. So the soil blurs the result more than the scale does. A 2 kg scale is finer, but a good plough goes over its end. The 5 kg one also ends where the safety rule says stop.
 - **Or use the school's own newton meters:** 50 N for all, or 20 N for the stick and the screw.
 - **Price:** the supplier lists the 5 kg and the 10 kg scale at the same A$11 without GST (seen only in a search result). So the price of the pack stays.

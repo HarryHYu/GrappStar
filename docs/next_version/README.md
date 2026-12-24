@@ -61,11 +61,13 @@ States: *idea* = text and sums. *Drawn* = the shape exists. *Printable* = a prin
 | My wheels are narrow and smooth. What helps for nothing? | [RIBS](wheels_first/RIBS.md): a printed ring with about 24 low ribs | sums and measurements by others, one test ring drawn | 12 short runs on the table, ribs against tape |
 | How do I put ribs on wheels I already have? | [RIB_RING](wheels_first/rib_ring/RIB_RING.md), printed: [PDF](wheels_first/rib_ring/RIB_RING.pdf) | printable, calculated. Cart ring 4.0 h, 115 g, 8 screws | **cart ring: print before the second sand morning, test there.** Your own rover: measure the wheel with a strip of paper first |
 | No toy cart at home for the sand test? | [BUILD_SHEET](test_cart/BUILD_SHEET.md), numbers in its [README](test_cart/README.md), in your hands: [HANDS](test_cart/HANDS.md) | printable, 8 h | print only if the sand day is fixed and no cart is there |
+| Does the cart hold six rounds, is 5 kg right, is a toy good enough? | [SIX_ROUNDS](test_cart/SIX_ROUNDS.md) | calculated | **tie the sticks to the thin spokes;** a toy will do |
 | In which order do the test mornings give an answer most often? | [JANUARY](which_way/JANUARY.md), one page | played 1,000 times, chances guessed | follows the calendar, sand early if the days are free |
 | Where do rovers get stuck, how much pull? | [WHICH_GROUND](which_ground/WHICH_GROUND.md), checked in [PULL_SECOND_OPINION](which_ground/PULL_SECOND_OPINION.md) | sums and sources | nothing |
 | Can a sum say the pull when the wheels turn? No, it failed its exam | [turning_sum](which_ground/turning_sum/README.md) | sums and sources | nothing |
 | Little time at the beach, about 50 minutes: which five pulls? | [SAND_40_MINUTES](which_ground/SAND_40_MINUTES.md) | one page, chances calculated ([five_pulls.txt](which_ground/five_pulls.txt)) | gives a hint, never an answer |
 | What do the sand answers mean, and what next? | [SAND_ANSWERS](which_ground/SAND_ANSWERS.md) | one page, examples invented | after each sand morning |
+| Only four sand rounds done: is that enough? What does each of the 18 pulls add? | [FEWER_ROUNDS](which_ground/FEWER_ROUNDS.md) | played 40,000 times, guesses | four decide about the machine as well as six |
 | Will the pull with turned wheels give the right answer? | [TURNED_DECIDES](which_ground/TURNED_DECIDES.md) | played 20,000 times, guesses | half way for the helper's push, decided |
 | Smaller scoops, scoops that may land? | [SMALLEST](one_scoop/SMALLEST.md), [NOSE](one_scoop/NOSE.md) | printable | nothing yet |
 | Does the scoop fall back when I let it go? | [FALL_BACK](scoop_grains/FALL_BACK.md) | yes, calculated | draw the first 10 cm by hand, sand morning 2 |

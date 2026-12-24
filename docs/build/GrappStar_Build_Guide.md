@@ -4,7 +4,7 @@ One guide from parts to first mission: print, wire, flash, calibrate, test. Ever
 wiring step starts with the battery unplugged.
 
 
-Built 2026-12-24 17:38 Sydney time from commit `4e962df4`.
+Built 2026-12-24 18:11 Sydney time from commit `abddb585`.
 
 
 How to use it: read section 1 and 2 first, then work through the "Order of work" list in section 1. Where a section
@@ -511,7 +511,7 @@ The dart's print files (in `kedge/pack_v39`, round 11 in its folders called `rea
 | `round11_try_today_soft_pieces_TPU.3mf` | yes: together with the small plate |
 | `round11_dummy_cell_alone_PLA.3mf` | only if the dummy cell of the small plate is missing |
 | `round11_drills_PLA_only_for_dry_tries.3mf` | **not yet**: only for the new body, dry tries |
-| `round11_drills_PPA-CF.3mf` | **not yet**: after the drill test in the garden and the three photos. Twice, one pair is for the bucket |
+| `round11_drills_PPA-CF.3mf` | **not yet**: after the drill test in the garden and the three photos. Print it twice: the pair that holds in the bucket goes into the dart, the other is the spare |
 | `round11_covers_PETG.3mf` | **not yet**: together with the strong black parts |
 | `round11_black_1_leg_and_small_pieces_PPA-CF.3mf` | **not yet**: the three photos of the plastic dart come first. Then this is the **first** black go |
 | `round11_black_2_arms_caps_trays_PPA-CF.3mf` | **not yet**: only when go 1 fits |
@@ -1338,7 +1338,7 @@ Power loop plug OUT before any wire moves, before USB goes in, and whenever the 
 
 *From `firmware/dart/WIRING.md`:*
 
-### KEDGE dart wiring (firmware v4.8, dart v37)
+### KEDGE dart wiring (firmware v4.9, dart v37)
 
 This sheet is the pin map and the checks. The soldering itself, joint by joint with a picture of every pad, is in
 `docs/build/ELECTRONICS_BUILD.md` section 4. The wire list is `kedge/pack_v38/wire_cut_list.csv`: 48 wires, 47 of them laid
@@ -1366,7 +1366,7 @@ solder on its first 3 mm only. A soft ring lies over each cell's rim, on top of 
 
 #### Pins
 
-Pin map (firmware v4.8, dart v37):
+Pin map (firmware v4.9, dart v37):
 
 | XIAO pin | Goes to | What it drives |
 |---|---|---|
@@ -1463,7 +1463,7 @@ probes off the BMS and off the 3-pin charge socket.** Everything below is measur
 - Meter on volts, in the dart, loop plug still out: loop socket pin 1 (red probe) to MP1584 IN- (black): 7.4 to 8.4 V, no minus sign. 0 V: the BMS is asleep
   (`docs/build/ELECTRONICS_BUILD.md` section 4.11).
 
-#### Optional: video power switch (firmware v4.1, skip it on the first build)
+#### Optional: video power switch (since v4.1, skip it on the first build)
 
 Camera and VTX use about two thirds of the battery while the dart waits. With this switch the Jetson (or the web page
 buttons `video on` / `video off`) can turn them off between shots; the firmware also turns them off when the battery
@@ -1606,7 +1606,7 @@ Which way each wire runs inside the dart: the run sheet and the 3D wire guide sh
 
 *From `firmware/dart/BENCH_TEST.md`:*
 
-### KEDGE dart bench test (firmware v4.8, dart v37)
+### KEDGE dart bench test (firmware v4.9, dart v37)
 
 Goal: every motor turns the right way and stops on its own, both sensors work, the current limits are real numbers, the
 dart rights itself from its back and its sides, and one full anchor and release runs on soil. About 1 hour.
@@ -1616,6 +1616,27 @@ direction is set by the wiring, never in the firmware. LEFT is your left when th
 left" means the nose is on your right.
 
 **First flash and first look: README.md "First flash", then come back here.**
+
+#### First: the board alone on a USB cable (20 minutes)
+
+The small computer of the dart, nothing soldered to it, no battery, no motor. A wired dart works too: then the **power loop plug is
+out**. The program is already on the board (not flashed yet? README.md "First flash", parts A and B). Click the flat antenna onto the round gold socket, lay
+the board on wood or paper, plug the USB cable into the computer. In Arduino IDE: Tools > Port (the board), then Tools > Serial
+Monitor, **115200 baud**, "No line ending". Type a letter and press Enter.
+
+| Check | Do | Good (bare board) | If not |
+|---|---|---|---|
+| Is it alive, and which version? | type `h` | two lines of keys, the first starting `KEDGE v4.9 (v37) ready.` | silent: other port, 115200, tap the tiny R button. An older number: flash again |
+| What does it feel? | type `z` | `0 device(s). Expect 0x40 ...`, then `stop` (it stops the motors before it looks) | a wired dart shows `0x40` and `0x4a` or `0x4b` |
+| Does it answer stop? | type `s` | `stop` | |
+| Does the page open? | phone: WiFi `KEDGE`, password `grappstar` ("no internet" is normal), open `http://192.168.4.1` | heading `KEDGE dart v4.9 (v37)`; `IDLE`, `INA219 MISSING`, `BNO085 MISSING` (`rail -1.00 V` and `battery unknown` are normal here) | antenna not clicked on; turn mobile data off |
+| Does the phone's STOP arrive? | press **STOP** on the page | a **new** line `stop` comes in the Serial Monitor | |
+
+On a bare board the line `I2C bus stuck: recovered (9 clocks, Wire restart)` comes again every few seconds. That is right: it looks
+for its two sensors. The board gets warm, 50 to 60 C on the silver lid: unplug when done. Nothing can move: there is no motor power.
+This shows that the computer, its program, its WiFi and STOP work. It shows nothing about the sensors, the motors or the battery.
+
+#### When to run each part
 
 When to run each part:
 
@@ -3032,6 +3053,10 @@ What is on the page (layout may differ a little from this list):
 - **The line under STOP** always says what happens now and what to do next. White: nothing moves. Yellow: something moves, or a
   question is open. Red: the launcher is loaded, or nobody knows. The button to press next has a yellow ring.
 - Set the phone to never lock its screen: a locked phone has no STOP button. Page and phone need no internet.
+- **The phone goes away in the middle** (battery, WiFi, pocket): nothing stops by itself. The step that runs (cock, anchor, tow, retrieve) goes on to its end, then
+  the mission waits at its next question. So open the page on a second phone or the window on the Jetson's monitor before you start: each of them has a STOP that
+  works at once. Two phones may be open: the first answer to a question counts, a second start is refused.
+- A film you started with **Record** ends by itself when less than 0.5 GB is free on the disk.
 
 Security note: the page needs no setup. The server puts a fresh session token into the page each time it
 starts, and every button press must carry it, so another web site cannot press buttons for you. After a server
@@ -3738,7 +3763,7 @@ Send them, or ask a Claude Code session in the repository to enter them. By hand
 ## Numbers still assumed in params.py right now
 
 
-params.py version: `1.12.0-D51`.
+params.py version: `1.5.0`.
 
 | params.py name | State | Who fixes it |
 |---|---|---|

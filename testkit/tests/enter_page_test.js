@@ -37,6 +37,7 @@ const csvRows = f => { const [h, ...l] = fs.readFileSync(f, "utf8").trim().split
   if (!process.env.QUICK) for (const t of schema.tests) {              /* QUICK=1 leaves this part out */
     if (t.id === "T7") continue;
     for (const part of t.parts.length ? t.parts.map(x => x[0]) : [""]) {
+      if (t.id === "S2" && part === "repeat") await p.evaluate(() => { [[150, 45, "right", 30], [150, 20, "right", 30], [1000, 45, "right", 40], [150, 45, "wrong", 5]].forEach(([g, l, w, d], i) => { for (let k = 0; k < 3; k++) data.rows.S2.push({ row_id: "made" + i + k, part: "first", dents: "two", ground: "ordinary", push_g: String(g), lean_deg: String(l), turned: w, nr: String(k + 1), guess: "2", mm10: "3", mm20: "4", mm40: String(d), going: d > 20 ? "yes" : "", date: "2000-01-01", left_out: "no" }); }); save(); });      /* the drill again: only behind a door */
       await home(); await p.tap("#go_" + t.id); if (part) await p.tap("#part_" + part);
       await fits(t.id + part); await p.tap("#go");
       let saves = 0;

@@ -24,7 +24,7 @@ def check(X):
             elif not build.find(p, q): bad.append(f"{x.get('t')}: {p} does not say: {q}")
     need(not bad, "\n".join(bad))
 
-def shrink(im, size, q=66):
+def shrink(im, size, q=58):
     im = im.convert("RGBA"); w = Image.new("RGBA", im.size, "white"); w.alpha_composite(im); im = w.convert("RGB")
     bb = ImageChops.difference(im, Image.new("RGB", im.size, "white")).point(lambda v: 255 if v > 14 else 0).getbbox()
     if bb: im = im.crop((max(0, bb[0] - 8), max(0, bb[1] - 8), min(im.width, bb[2] + 8), min(im.height, bb[3] + 8)))

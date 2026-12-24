@@ -346,10 +346,10 @@ Words like `slid` have to be typed as they stand here.
 
 | Column | What | Unit | Allowed |
 |---|---|---|---|
-| `part` | Which part of the test | | `first` the first three tries, `repeat` ten more, only behind door yes |
+| `part` | Which part of the test | | `first` the first three tries, `repeat` the drill again, what your door asks for |
 | `date` * | Date |  | 2026-12-28 |
 | `place` | Place |  | words |
-| `wet` | The ground today |  | `dry`, `moist`, `soaked` soaking wet |
+| `wet` | The ground today |  | `dry`, `moist`, `soaked` soaking wet, `watered` watered by us, two evenings before |
 | `dents` * | Dents on the thick end |  | `two` two: turn right, `one` one: turn left |
 | `ground` * | Which ground |  | `bed` bed, just dug, `ordinary` ordinary ground: not dug, no thick grass |
 | `turned` | Turned which way |  | `right` the way it bites, as the dents say, `wrong` the wrong way, on purpose |

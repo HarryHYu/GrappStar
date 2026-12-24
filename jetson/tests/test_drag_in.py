@@ -153,7 +153,7 @@ def test_ends_on_a_lost_dart_link(make):
     assert len(r.sent) - n <= 1                                     # no keep-alive on old news
     m = r.wait_done(90)
     assert m.state == "DONE", m.error
-    assert len(r.creep_events()) == 1                               # not started again when the link came back
+    assert [s[2] for s in r.sent if s[3]].count("ANCHOR") == 1      # not started again when the link came back (the check has its own)
     assert m.shot["drag_in_end"] in ("no answer from the dart", "host silent")
 
 

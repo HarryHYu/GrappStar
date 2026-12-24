@@ -24,7 +24,6 @@ Found while writing `fix_it.html`. On each of these the page says so and ends wi
 | Dart stuck in the ground (`g_dig`) | "dig it out" | how, without hurting drills and arms |
 | Rope caught on a stone or root (`gr2`) | never cut a tight rope | the rest |
 | Hard dry ground (`gb3n`) | no value, the drills do not bite | nothing for this version |
-| Launcher: nothing flew a second time, motor works, rope soft (`ld_shoot`) | sheet: go on with step 5, the hand crank | whether the rope has to be felt again before that. The page stops there and asks |
 | Slope of more than 20 degrees (`gu2n`) | with program 4.8 up to 15 degrees works in the simulation, steeper the dart slides or rolls away | nothing for this version |
 | Soft nose never clicks (`mn1`) | letter F of the fit test | a repair |
 

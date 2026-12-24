@@ -36,6 +36,7 @@ What was seen most often:
 | File | What one sees | What is true | Line |
 |---|---|---|---|
 | `hero`, `hero_tall` | the dart holds, both drills in, line tight | seldom, see 1. A tight line of this length hangs less than one can see | README of the pictures: yes. Front page of the project, home page: now |
+| `hero_settled` | the same scene in settled soil: the points about 1 cm in, the tail up | what our sums expect there. On the home page two buttons change between it and `hero` | yes |
 | `drills` | both drills in | seldom, see 1 | now |
 | `drill_macro`, `drill_tip` | the first centimetres of a drill in loose crumbs | no drill has been in soil | yes |
 | `flight`, `rover_shot` | the dart in the air | calculated | yes. In the short report: now |
@@ -63,11 +64,10 @@ What was seen most often:
 
 ## What needs a new picture, most misleading first
 
-1. **Hero picture**: the first thing everybody sees is the rare good case. A second one with the drills only 1 to 2 cm in and the tail up would be the honest twin (`shots.py`, `hero`; the pose is in `twogrounds.py`).
-2. **The shot with today's springs**: the data is ready (`src/data/springs`), `farm.sh` takes it by itself. To make again: `b_shot2` (144 pictures), `j_gears` (168), `m_glass_launcher` (192) and the still `rover_shot.jpg`: 504 pictures and one still. After that the sound of the three films, `cut15`, `cut60` and the copies on the website. All other films stay: they do not show the shot, or already have today's flight (`c_flight2`).
-3. **`f_pull2`**: 11 cm a second instead of 5 to 7. Show less way in the same time (`way = 420.0` in `films.py`).
-4. **The dart of round 11** in all pictures. Not before its black parts have their last sizes, or it has to be done twice.
+1. **The shot with today's springs**: the data is ready (`src/data/springs`), `farm.sh` takes it by itself. To make again: `b_shot2` (144 pictures), `j_gears` (168), `m_glass_launcher` (192) and the still `rover_shot.jpg`: 504 pictures and one still. After that the sound of the three films, `cut15`, `cut60` and the copies on the website. All other films stay: they do not show the shot, or already have today's flight (`c_flight2`).
+2. **`f_pull2`**: 11 cm a second instead of 5 to 7. Show less way in the same time (`way = 420.0` in `films.py`).
+3. **The dart of round 11** in all pictures. Not before its black parts have their last sizes, or it has to be done twice.
 
-Done on 24 December: the first picture of `cut60`, bare soil and the two grounds in the website's scene, the flight on the mission page (`base/tools/mission_page_springs.py`).
+Done on 24 December: the honest twin of the hero picture, the first picture of `cut60`, bare soil and the two grounds in the website's scene, the flight on the mission page (`base/tools/mission_page_springs.py`).
 
 Not looked at one by one: pictures inside the building and test papers, old packs in `kedge`, `base/stages`, `originals`.

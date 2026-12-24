@@ -34,6 +34,7 @@ IF A GUESS IS WRONG: share of ends, screw / thrown / lay out / none | mean hours
   letter yes 80 %                         41 /  16 /   4 /  40 | 7.9
   driven wheels need 0.6 to 1.0 of free   35 /   8 /   8 /  49 | 7.7
   wheel gate 0.7 (2 kg rover) {'BUILD: screw set first': 49, 'BUILD: thrown scoop': 12, 'none: no anchor holds': 19, 'none: wheels too hard in sand': 9, 'scoop holds, may not be thrown: lay it out first': 12}
+  CAREFUL, driven wheels need about 0.6 of the weight: strong enough: screw 40 %, scoop 59 %; no machine 73 %
 
 BIGGER ROVER: the same two machines. Doors for the wheel share from the same hold: 25 N / 1.5 / weight
      2 kg: door at 0.69 | strong enough: screw 90 %, scoop 81 % | ends screw / thrown / laid / none 49 / 12 / 12 / 28 | pull needed, middle 8 N, winch 21

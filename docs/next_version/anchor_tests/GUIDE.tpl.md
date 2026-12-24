@@ -57,7 +57,7 @@ Luggage scale, two phones (one films, one ticks), power bank. **Cord: your 1 mm 
 
 **The same speed every time.** Turn on a ticking clock app (60 ticks a minute). Slide the scale along the board, **one centimetre every two ticks**. For the ploughs one centimetre every tick. Never jerk.
 
-**Reading the number.** Film the scale, the ruler and a slip with the number of the pull, **not the piece**: who reads the film sees no form and does not know which one it is. Before that one practice pull that does not count, with the piece in the picture. **Two numbers for every piece:** the highest one in the first 5 cm on the ruler, from where 0.0 ends, and the highest one between 60 and 120 cm. A stick or screw has come out long before that: then the second number is 0. Take them from the film, the scale's hold function can lock too early.
+**Reading the number.** Film the scale, the ruler and a slip with the number of the pull, **not the piece**: who reads the film sees no form and does not know which one it is. Before that one practice pull that does not count, with the piece in the picture. **Two numbers for every piece:** the highest one in the first 5 cm of way, and the highest one between 60 and 120 cm, on the ruler, from where 0.0 ends. A stick or screw has come out long before that: then the second number is 0. Take them from the film, the scale's hold function can lock too early.
 
 ## 5. In which order, and how many
 

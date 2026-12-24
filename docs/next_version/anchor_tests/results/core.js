@@ -79,7 +79,7 @@ function nextStep(pulls) {
   if (found(first)) return `Next: nothing. 12 rounds gave the answer: ${ANSWER[found(first)]} Finished.`;
   const [on, w] = goesOn(...two(first)), more = new Set(main.filter(p => p.round > STEP1 && good(p)).map(p => p.round)).size;
   if (!on) return `Next: stop. Not decided and under half way (${w || "too few usable rounds"}). The answer: no clear difference in this ground.`;
-  if (more < 8) return `Next: 8 more rounds on another day, numbers 41 to 48, ${more} are there. Not decided, but half way or more (${w}).`;
+  if (more < 8) return `Next: 8 more rounds on another day, numbers 41 to 48 (${more} done). Not decided, but half way or more (${w}).`;
   return `Next: nothing. This was the last look: ${found(main) ? ANSWER[found(main)] : "not decided. That is an answer too."}`;
 }
 function compare(pulls, a, b, steps = true) {

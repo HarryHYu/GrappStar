@@ -88,7 +88,7 @@ def next_step(pulls):
     if k := good(first): return f"Next: nothing. 12 rounds gave the answer: {ANSWER[k]} Finished."
     on, w = goes_on(*(compare(first, *q, steps=False) for q in TWO_STEPS)); more = {p["round"] for p in main if p["round"] > STEP1 and p["end"] in ("out", "limit")}
     if not on: return f"Next: stop. Not decided and under half way ({w or 'too few usable rounds'}). The answer: no clear difference in this ground."
-    if len(more) < 8: return f"Next: 8 more rounds on another day, numbers 41 to 48, {len(more)} are there. Not decided, but half way or more ({w})."
+    if len(more) < 8: return f"Next: 8 more rounds on another day, numbers 41 to 48 ({len(more)} done). Not decided, but half way or more ({w})."
     return f"Next: nothing. This was the last look: {ANSWER[good(main)] if good(main) else 'not decided. That is an answer too.'}"
 ANSWER = {"yes": "the long screw held clearly more than the middle stick.", "no": "the long screw held clearly less than the thick stick.", "between": "the long screw held more than the middle stick and less than the thick stick."}
 def compare(pulls, a, b, steps=True):

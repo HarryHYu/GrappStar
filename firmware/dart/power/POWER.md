@@ -8,14 +8,14 @@ MEASURED = on the bench. DATA SHEET = from the maker. CALCULATED = by `power.py`
 
 1. **Motors do not restart the computer.** Not even all four standing still on nearly empty cells with a worn clip of 0.5 ohm. The 5 V rail then sags to about 4.5 V, the computer still gets its 3.3 V. (CALCULATED)
 2. **The motors stop before the computer does.** On nearly empty cells a worn clip of about 0.6 ohm ends an anchor with `LOW_RAIL`. The computer would need 2.3 ohm.
-3. **The dangerous contact is one that opens, not one that is worn.** The capacitor carries the computer for 2 to 13 thousandths of a second. A longer gap at any of the contacts in the battery line restarts it: the arming is forgotten, and the landing does not start the anchor by itself. The front spring, the strip between the cells, the rear plate and the ON plug are all in that one line. The spring and the plate are the ones that the impact moves; the new body's contacts stayed closed in all its calculated landings, but nobody has tried it. BENCH_TEST step 1.5 (the bump test) is the test for it.
+3. **The dangerous contact is one that opens, not one that is worn.** The capacitor carries the computer for 1 to 11 thousandths of a second. A longer gap at any of the contacts in the battery line restarts it: the arming is forgotten, and the dart does not start the anchor by itself. **Part 6 says what to do about it: nothing needs to be bought and no wire changes.** The front spring, the strip between the cells, the rear plate and the ON plug are all in that one line. The spring and the plate are the ones that the impact moves; the new body's contacts stayed closed in all its calculated landings, but nobody has tried it. BENCH_TEST step 1.5 (the bump test) is the test for it.
 4. **One charge gives about 6 to 9 landings** with 10 minutes of video each. The video uses more than the motors.
 5. **The dart may start an anchor that it can not take back.** Today `/auto` is refused only under 6.4 V. By then about 4 % is left; a hard landing needs about 16 %. See part 4.
 6. **A hanging sensor bus is handled well.** Nothing runs away, STOP answers, nothing restarts. A hang under about 0.25 s is not even noticed.
 
 ## 1. What the page should show when the plug goes in
 
-The page reads the voltage with the dart running, the meter read it before. So the page is a little lower. That difference is a free test of all battery contacts. BENCH_TEST step 1 and D15 allow 0.15 V. With the video on, a healthy dart is already close to that:
+The page reads the voltage with the dart running, the meter read it before. So the page is a little lower. That difference is a free test of all battery contacts. With the video on, a healthy dart is already 0.12 V lower, so BENCH_TEST step 1 and D15 allow 0.2 V when the meter was read before the plug went in:
 
 <!-- plug -->
 | Whole battery line | Page lower than the meter said before the plug went in | The same, camera and video not wired |
@@ -78,16 +78,18 @@ The page reads the voltage with the dart running, the meter read it before. So t
 | in the computer line: wires 15, 16, 17 | nearly empty 6.6 V | never | 6.7 ohm |
 <!-- end -->
 
-**How long may one contact open?** From normal voltage down to the restart:
+**How long may one contact open?** From normal voltage down to the restart. The 5 V board needs 1.5 ms to start again, that is taken off. The last column is for the ON plug:
 
 <!-- gap -->
-| Capacitor | Gap it bridges, quiet | Gap it bridges, during a WiFi burst |
-|---|---|---|
-| 470 uF | 6 ms | 2 ms |
-| 1000 uF | 13 ms | 5 ms |
+| Capacitor | Gap it bridges, quiet | Gap it bridges, the WiFi sending all the time | Highest current when the 5 V board starts from empty |
+|---|---|---|---|
+| 470 uF | 4 ms | 1 ms | 2.0 A |
+| 1000 uF | 11 ms | 4 ms | 3.8 A |
+| two of 1000 uF (no room) | 22 ms | 9 ms | 4.0 A |
+| none | 0 ms | 0 ms | small |
 <!-- end -->
 
-So take the 1000 uF one if it fits its cup. After a restart the battery board may also be asleep. Then everything stays dark: ELECTRONICS_BUILD 4.11.
+After a restart the battery board may also be asleep. Then everything stays dark: ELECTRONICS_BUILD 4.11.
 
 ## 3. How many landings
 
@@ -165,12 +167,36 @@ So the rover needs one rule: **a landing without `ANCHORING` within 20 s, or a f
 
 Good habits that cost nothing: keep wires 29 to 32 away from 39 to 46 where the room allows it, and twist each motor's two wires together.
 
+## 6. The open contact: what to do
+
+**Best answer: keep the contact closed, and let the rover go on after a restart. Both are already there.** In this order:
+
+1. **The soft bridge behind the rear plate of the new body.** Calculated earlier (`kedge/round11/checks/cells_compare.py`, 162 landings): with the old way of holding the cells the contact opened in all 162, up to 70 ms long. With the bridge: in none. **No capacitor that fits can carry 70 ms.** So the bridge matters most, and the bump test (BENCH_TEST step 1.5) is its proof. It was not calculated for the ON plug, which has its own two contacts.
+2. **The rover's program.** It sees that the dart's clock started again, counts that as landed, sends `/stop`, lets the arms fold if it has to, then `/auto`. The seven tests about restarts in `jetson/tests` pass, two of them with the dart's real program. A restart costs some seconds, not the landing. **By hand, without the rover:** join KEDGE again, look at the picture, press STOP, then RELEASE, wait for `released`, then AUTO. RELEASE first, because the dart no longer knows where its arms are.
+3. **1000 uF in the cup,** if one is there. It more than doubles the gap against 470 uF, for the short flicker that is left.
+
+**Does 1000 uF fit?** The cup takes 8 mm thick and 12 mm tall. 1000 uF for 6.3 V is sold as 8 x 11.5 mm, for example [this one](https://uk.rs-online.com/web/p/aluminium-capacitors/7497123). 6.3 V is enough: this pin never sees more than 5.25 V (USB). A 1000 uF part for 10 V is usually bigger. So read the can. **Buy nothing for this:** with 470 uF in hand, use 470 uF. Place and wires stay as they are: 47 on the long leg to XIAO 5V, 48 on the striped leg to GND.
+
+**What does it do to the ON plug?** Nothing at the plug itself: the capacitor stands behind the 5 V board, and that board starts softly. It gives up to 3.8 A for about one thousandth of a second (2.0 A with 470 uF), just under its limit of 4 A. The battery board (8 A) sees less than 3 A. There is no fuse in the dart that could blow. On the USB cable it is different: there the capacitor sits straight on the cable, and the laptop may complain once. That is in step D15 already.
+
+**Looked at and not taken:**
+
+| Idea | Why not |
+|---|---|
+| capacitor behind a diode, for the computer alone | it is built that way already (wires 15, 16, 47, 48) |
+| a second capacitor | about 22 ms, but there is no room, and 70 ms is still far away |
+| lower brown-out limit | 2.44 V is the lowest step there is. Switching the guard off would give about one sixth more time, and the computer could then write rubbish into its memory |
+| capacitor at the battery side | the video drinks it empty, and it makes a spark at the ON plug |
+| **the dart remembers "armed" and starts the anchor by itself** | **dangerous.** Somebody picks up a dart that went dark, a contact closes in the hand, and the drills turn. The rover already does it better, because a person or a camera looks first |
+
+**Proposal to the owner of the program, small and safe:** the dart keeps a note "launch seen" in the memory that survives a short restart, and only **tells** it in `/status` (for example `"restarted_in_flight":true`). It never moves a motor because of it. The rule stays: **after any restart no motor turns before somebody asks.** The page could then say "restarted in flight: look, then STOP, RELEASE, AUTO".
+
 ## Where the numbers come from
 
 | Number | Kind | From |
 |---|---|---|
 | standing motors: pods 0.18 A, leg 0.18 A, drills 0.70 A, at 8 V | MEASURED | `kedge/CLAUDE.md` part 2 |
-| 5 V board: switch 0.15 ohm, shortest off time 100 ns, stops at about 2.6 V | DATA SHEET | [MP1584](https://docs.rs-online.com/b924/A700000013716646.pdf) |
+| 5 V board: switch 0.15 ohm, shortest off time 100 ns, stops at about 2.6 V, starts softly in 1.5 ms, limit 4 A | DATA SHEET | [MP1584](https://docs.rs-online.com/b924/A700000013716646.pdf) |
 | XIAO: a second diode, then a 3.3 V converter that can switch fully on | DATA SHEET | [XIAO drawing](https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/res/XIAO_ESP32S3_SCH_v1.2.pdf), [SGM6029](https://www.sg-micro.com/rect/assets/3323f5dc-718f-4b81-b820-398ddb702989/SGM6029.pdf) |
 | WiFi burst 0.34 A at 3.3 V | DATA SHEET | [ESP32-S3](https://www.espressif.com/sites/default/files/documentation/esp32-s3_datasheet_en.pdf) |
 | restart under 2.44 V (level 7) | DATA SHEET | [ESP-IDF setting](https://raw.githubusercontent.com/espressif/esp-idf/master/components/esp_hw_support/power_supply/port/esp32s3/Kconfig.power) |
@@ -178,6 +204,7 @@ Good habits that cost nothing: keep wires 29 to 32 away from 39 to 46 where the 
 | video and camera 0.30 A, 700 mAh with 90 % usable, letting go = 1.3 times the anchor | typical | `kedge/dart_anchor.py` |
 | one cell with its ends 0.10 ohm, five good contacts 0.02 each, battery board 0.05 | **GUESSED** | cold or old cells are worse: 0.1 ohm more each is like a worn clip of 0.2 ohm |
 | 5 V board: 1 MHz, coil 0.05 ohm | **GUESSED** | cheap boards differ |
+| the capacitor's own resistance 0.08 ohm | **GUESSED** | |
 | rest voltage against charge left | **GUESSED** | usual shape for this kind of cell |
 | when the battery board switches off by itself | **not known** | it says nothing, everything goes dark |
 

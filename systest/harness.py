@@ -257,6 +257,8 @@ class Rig:
         self.dir = os.path.join(RUNS, sc.name)
         shutil.rmtree(self.dir, ignore_errors=True)
         os.makedirs(self.dir)
+        # each mission has its own "no shot seen" lock: the one a mission leaves behind must not stop the next mission, nor a real launcher
+        os.environ["GRAPPSTAR_SHOT_LOCK"] = os.path.join(self.dir, "shot_not_seen.json")
         self.tl = open(os.path.join(self.dir, "timeline.jsonl"), "w")
         self.tl_lock = threading.Lock()
         self.t0 = time.time()

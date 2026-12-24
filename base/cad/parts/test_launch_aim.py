@@ -261,7 +261,7 @@ def test_drum_interface_clear():
 
 
 def test_no_o_ring_or_e_clip():
-    """Only Harry's hardware is bought (M3, M8, 608 here); drag and pin retention are printed."""
+    """Only the builder's hardware is bought (M3, M8, 608 here); drag and pin retention are printed."""
     for p in AIM.parts_aim(P):
         txt = (p.notes + " " + str(getattr(p, "bought_ref", "") or "")).lower()
         assert "o-ring" not in txt and "e-clip" not in txt and "din 6799" not in txt, p.name

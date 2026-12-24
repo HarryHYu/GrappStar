@@ -76,7 +76,7 @@ MECHS = [
          when="REEL: fly-in, check pull, tow, reel-in.",
          how="The REEL gear (50T) on the main shaft drives a 41T idler and the 22T C gear (2.27 x wiper speed). One "
              "bevel pair turns the drive into lane C, a 12 mm shaft along the deck to the reel unit behind the launcher, "
-             "where 20T, a 58T idler and 20T turn the capstan tube with the capstan drum (40 mm, Harry's v7) 1:1. The "
+             "where 20T, a 58T idler and 20T turn the capstan tube with the capstan drum (40 mm, the builder's v7) 1:1. The "
              "line holds by friction from the 7 wraps (capstan effect). Sprag #2 (CSK20PP) in P1 lets the capstan turn "
              "only in the wind-in sense; the wiper's self-locking worm holds it too. Tension is measured from the motor "
              "current (about 14 N per amp above free running at the dart), with a 55 N cap.",

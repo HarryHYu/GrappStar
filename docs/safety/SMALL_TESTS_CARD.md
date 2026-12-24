@@ -10,9 +10,9 @@ For the tests **without springs and without the launcher**. **Three things are n
 
 - [ ] **Whose ground is it?** Own garden: ask at home. Park, sports ground, school, beach: ask the council or owner first and wait for a yes. No yes, no hole. Never in dunes, never among wild plants.
 - [ ] **What lies in it?** An adult asks for the plans at byda.com.au (free) some days before. They may not show the pipes and wires **inside** the garden. So also stay 1 m away from any line between meter, house, shed, tap, pool, sprinklers and garden lights. Not sure? Another place, or a big box of soil.
-- [ ] **Which cord?** Your 1 mm line, or a cord that hardly stretches: 2 m of it, pulled with 5 kg, gets less than 2 cm longer. **No nylon, no elastic:** at 15 kg nylon stores more than ten times as much as your line. No luggage scale: a stick shows the kilos (06b).
+- [ ] **Which cord?** Your 1 mm line, or a cord that hardly stretches: 2 m of it, pulled with 5 kg, gets less than 2 cm longer. **No nylon, no elastic:** at 15 kg nylon stores more than ten times as much as your line. No luggage scale: a stick shows the kilos (PULL_WITHOUT_A_SCALE in First_week.zip).
 - [ ] **Never alone:** somebody is within calling distance. Closed shoes, gloves, hair tied back. Rake through sand for glass. Water, plaster, phone with you. An adult is there for pulls over 5 kg, for the motor and at the beach.
-- [ ] **Sun:** before 10 or after 4, hat, sleeves, sun cream, shade and a drink every half hour.
+- [ ] **Sun:** before 10 or after 4, hat, sleeves, sun cream, shade and a drink every half hour. Nothing printed, no battery in a closed car.
 
 ## The stop kilos
 
@@ -26,7 +26,7 @@ For the tests **without springs and without the launcher**. **Three things are n
 | Garden, the two fork screws | **1.5 kg**, with steel rods **4 kg** | the same |
 | Ten centimetre screw | **5 kg**, long point **3 kg** | the same, and hair or a finger at the turning screw |
 | Sand, cart | **15 kg**, 2 kg cart **6 kg**, a helper turns the wheels: **6 kg** | **not small:** cord flies, you fall backwards |
-| Sand, scoop and the small 15 g plough | scoop **7 kg**, plough **3 kg** | the scoop jumps out of the sand toward you |
+| Sand, scoop, stick, small plough | scoop **7 kg**, plough **3 kg**, stick **6 kg** | scoop or stick jumps toward you |
 | Printed cart of 2, 3, 5 kg | hard ground **3.5, 5.5, 9 kg**. In sand: 2 kg cart **6 kg**, 5 kg cart **15 kg** | it tips forward and the bottles fall |
 | Kitchen table | grams only | salt in the eyes |
 | Hand winch on a cart | **5 kg**, pencil holds the crank only up to **3 kg** | crank hits your knuckles when you let go, cart tips |

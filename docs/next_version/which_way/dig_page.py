@@ -3,14 +3,14 @@ import os, re, markdown; from playwright.sync_api import sync_playwright
 H = os.path.dirname(os.path.abspath(__file__)); T = open(H+"/DOES_IT_DIG_IN.md", encoding="utf-8").read(); cut = lambda a, b: T[T.index(a):T.index(b)]; links = lambda s: re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", s)
 M = links(f"""# Does the small scoop bite? Half an hour a row, before the big print
 
-**Nothing of ours was tested.** 24 December 2026. All reasons and sources: DOES_IT_DIG_IN.md
+**Nothing of ours was tested.** 24 December 2026. Print 13c and 13d are in the print folder
 
 - **Probably it digs in, in dry sand, if the front edge is about 0.3 mm thin.** With a thick edge, or in damp sand: maybe not.
 
-![](../one_scoop/img/scoop.png)
+![](ten_drops.png)
 
-"""+cut("**The small scoop,** `small", "**Why the cup**")+"""**Look at it from above when it has bitten: does it lean to one side?** Then write L beside the 1: our sums cannot see that.\n\n**Why the small one helps:** from 30 cm it lands like the big one from 1 m. A yes counts more than a no, because its edge is blunter for its size. **Never drop the big one.** It cannot show damp sand, stones or a dry crust outside.""")
-h = "<!doctype html><meta charset=utf-8><style>@page{size:A4;margin:11mm 14mm}body{font:9.4pt/1.32 'Liberation Sans',Arial;color:#111}h1{font-size:15.5pt;margin:0 0 3pt}p,ul,ol{margin:4pt 0}ul,ol{padding-left:14pt}img{width:104mm;display:block;margin:2pt auto}table{border-collapse:collapse;width:100%;margin:4pt 0}td,th{border:.6pt solid #888;padding:2.6pt 4pt;text-align:left;vertical-align:top}th{background:#eee}</style>"+markdown.markdown(M, extensions=["tables", "sane_lists"])
+"""+cut("**The small scoop,** print 13c", "**Why the cup**")+"""**Look at it from the front while you pull: does it lie on one side?** Then write L beside the 1, U or S. **Never drop the big one.** This test cannot show damp sand, stones or a crust.""")
+h = "<!doctype html><meta charset=utf-8><style>@page{size:A4;margin:11mm 14mm}body{font:9.4pt/1.32 'Liberation Sans',Arial;color:#111}h1{font-size:15.5pt;margin:0 0 3pt}p,ul,ol{margin:4pt 0}ul,ol{padding-left:14pt}img{width:80mm;display:block;margin:2pt auto}table{border-collapse:collapse;width:100%;margin:4pt 0}td,th{border:.6pt solid #888;padding:2.6pt 4pt;text-align:left;vertical-align:top}th{background:#eee}</style>"+markdown.markdown(M, extensions=["tables", "sane_lists"])
 open(H+"/_i.html", "w", encoding="utf-8").write(h)
 with sync_playwright() as p:
     b = p.chromium.launch(executable_path="/opt/pw-browsers/chromium" if os.path.exists("/opt/pw-browsers/chromium") else None); g = b.new_page(); g.goto("file://"+H+"/_i.html"); g.pdf(path=H+"/DOES_IT_DIG_IN.pdf", prefer_css_page_size=True, print_background=True); b.close()

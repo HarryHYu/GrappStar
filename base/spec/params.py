@@ -522,12 +522,16 @@ MOTOR = dict(
     crank=True, crank_d=5.5, crank_r=13.7, crank_below_rim=-1.6,         # off-centre steel pin on the wheel (if still there)
     can_d=38.0, can_dir_deg=-117.1, can_offset=24.7, can_len=100.0,      # motor can: axis direction and offset from the pin
     box_depth=24.0,                                   # gearbox depth below the rim (picture only)
+    turn_deg=0.0,                                     # the motor turned a little about its wheel, so that its screw holes miss the plate's screws (tools/motor_day.py)
     cover_extra=0.4,                                  # the cover's hollow is that much deeper than the stack needs: thin rings take up what is too loose
     stall_nm=6.0, stall_range_nm=(4.5, 12.0),         # torque of the white wheel when held still: assumed, tested at stage 2
     n0_rpm=45.0, stall_a=12.0, free_a=1.5,            # speed of the wheel, currents (assumed)
     z_pinion=16, z_main=44, module=2.5, ratio=44.0 / 16.0,     # the drive from the motor unit to the main shaft
     shear_pins=2, shear_pin_nm=1.7,                   # pieces of 1.75 mm filament through pinion and shaft; torque each
 )
+MOTOR_GUESS = dict(MOTOR)                              # what everything printed before the photos was drawn from
+
+
 def motor_measured(base, d):
     """The guesses `base` with the measured numbers `d` (spec/motor_measured.json) in their place. A name that is not known stops
     everything: a measured size that is silently dropped gives a cover that does not close (that happened to hub_h)."""
@@ -545,7 +549,7 @@ def motor_measured(base, d):
     return m
 
 
-_mj = _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "motor_measured.json")
+_mj = _os.environ.get("GRAPPSTAR_MOTOR") or _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "motor_measured.json")      # the variable: a rehearsal
 if _os.path.exists(_mj):
     import json as _json
     with open(_mj) as _f:

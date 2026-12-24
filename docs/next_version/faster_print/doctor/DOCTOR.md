@@ -12,7 +12,7 @@ The page for the student is [PRINT_DOCTOR.pdf](PRINT_DOCTOR.pdf). This is what s
 
 ## Which plates were cut
 
-The table `CUT` in `base/tools/ready_to_print.py` cuts six plates into 14 prints, in [base/print_sets/ready](../../../../base/print_sets/ready). The long plates lie in the folder `long_plates_only_if_you_want` there; which file came from which: [OLD_AND_NEW_NAMES.md](../../../../base/print_sets/ready/OLD_AND_NEW_NAMES.md). **Every part keeps its place on the bed and its shape,** so nothing new can touch and the pictures in the books stay true. All 14 pass the project's strict check with no fault.
+The table `CUT` in `base/tools/ready_to_print.py` cuts six plates into 15 prints, in [base/print_sets/ready](../../../../base/print_sets/ready). The long plates lie in the folder `long_plates_only_if_you_want` there; which file came from which: [OLD_AND_NEW_NAMES.md](../../../../base/print_sets/ready/OLD_AND_NEW_NAMES.md). **Every part keeps its place on the bed and its shape,** so nothing new can touch and the pictures in the books stay true. All 15 pass the project's strict check with no fault.
 
 | Plate | Before | After | Longest single print |
 |---|---|---|---|
@@ -21,7 +21,7 @@ The table `CUT` in `base/tools/ready_to_print.py` cuts six plates into 14 prints
 | Big gear and sled (by hand 6) | 10 h 36 | 2 prints, 10 h 40 | 6 h 17 |
 | Rear rail (by hand 7) | 12 h 45 | 2 prints, 12 h 50 | 7 h 10 |
 | Motor side 4 | 9 h 28 | 2 prints, 9 h 34 | 4 h 56 |
-| **Black plate** | **21 h 48** | 3 prints, 22 h 23 | **10 h 28** |
+| **Black plate** | **21 h 48** | 4 prints, 22 h 39 | **6 h 30** |
 
 **The black plate gains most.** The parts for the motor (120 g, 5 h 41) are not needed before the first spring: BOOK_3 names the others. So they can wait until the motor side is tried in PLA.
 
@@ -30,6 +30,8 @@ The table `CUT` in `base/tools/ready_to_print.py` cuts six plates into 14 prints
 These cuts replace the plates F1, F2 and F3 of [FASTER.md](../FASTER.md). F1 is the same print as 7a. BOOK_1, BOOK_3, HOW_TO_BUILD_2, HOW_TO_OPEN_AND_PRINT, START_HERE and TODAY_2 name the smaller prints.
 
 ## Plan for the dart's black plate of round 11 (no files, it still waits)
+
+**Done on 24 December 2026, in three prints:** leg with the tiny pieces, small parts, body last. Files and order: [WHICH_BLACK_DART](../../../../kedge/round11/WHICH_BLACK_DART.md). Point 2 (a brim for the tiny pieces) is not done: a brim leaves an edge just where they must slide in. Watch their first layers, two of the four are spares.
 
 Read from the round 10 plate (334 minutes, 81 g), the shapes of round 11 are not released.
 

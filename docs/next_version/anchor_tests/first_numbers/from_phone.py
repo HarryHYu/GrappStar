@@ -10,7 +10,7 @@ It never guesses a number. What it cannot read it leaves out, and it says so in 
   * Two questions: long screw against thick stick (main), long screw against middle stick (control). Round by round, 97 % range, at least 5 rounds.
   * Two steps. After 12 rounds: yes, no or between = finished. "Not decided" and under half way = stop, no clear difference in this ground. Half way or more = 8 more rounds on another day, rounds 41 to 48, and the same range once more from all of them. That is the last answer. Rounds up to 40 are step 1. Whoever looks twice is fooled more often by luck, so the range is 97 %, not 95 %.
   * A stone, a jerk or something broken takes out that one pull. A round in which one of the two was stopped at its limit is not in the ratio, but it is counted aloud.
-  * Two days or two soils are fine for the ratio, because every round was pulled in one go. The kilos are given for each day alone.
+  * Two days are fine for the ratio, because every round was pulled in one go. The kilos are given for each day alone. Two grounds are not put together: the program asks if it was a slip of the finger (--ground).
   * Day two begins where the phone page says (it writes down when each round was typed), else at round 7. Other day: --day-two-from 8
   * A pull called stone, jerk, slipped or broke does not count. But if its kilos were written down and the answer changes with it, the answer is "not decided".
   * One number that looks like newtons or like a slip stays in, but if the answer changes without it, the answer is "not decided".
@@ -18,12 +18,24 @@ Made-up numbers (the word PRETEND, INVENTED or PRACTICE anywhere in the file, or
 Needs numpy, scipy, matplotlib, Pillow."""
 import argparse, base64, csv, glob, html, io, json, math, os, re, shutil, statistics as st, subprocess, sys
 H = os.path.dirname(os.path.abspath(__file__)); K = os.path.dirname(H); REPO = os.path.abspath(os.path.join(H, *[".."] * 4)); sys.path.insert(0, K)
-import analyse as A
+import garden_analyse as A
 THREE = ("thick stick", "long screw", "middle stick"); QUESTIONS = (("long screw", "thick stick"), ("long screw", "middle stick")); STOP, PLAN, DAY_TWO, ODD, STEP1, LAST = 15.0, 12, 7, 2.5, A.STEP1, 48
 FAKE = re.compile(r"PRETEND|INVENTED|PRACTI[CS]E|MADE.?UP", re.I); KIT = re.compile(r'\{\s*"kit"\s*:\s*"grappstar_testkit"'); HEAD_114 = "**Results (table 11.4 of the test kit)**"; MARK = ("### Garden test: the first real numbers", "*The garden numbers end here. The program from_phone.py wrote them, do not change them by hand.*")
 NAMES = {"thick": "thick stick", "thick peg": "thick stick", "long": "long screw", "screw": None, "stick": None, "mid": "middle stick", "middle": "middle stick", "mid stick": "middle stick", "middle peg": "middle stick", "thin": "thin stick", "wide": "wide screw", "drill": "dart's drill"}
 ENDS = {"out": "out", "limit": "limit", "broke": "broke", "broken": "broke", "stone": "stone", "jerk": "stone", "slipped": "stone", "stopped": "limit"}
 class Stop(Exception): pass
+class Ask(Stop): pass                                             # not a fault: a question for the person who pulled
+def spans(R):
+    """1, 2, 3, 7 -> 1 to 3, 7"""
+    o = []
+    for r in sorted(R): o[-1].append(r) if o and r == o[-1][-1] + 1 else o.append([r])
+    return ("round " if len(R) == 1 else "rounds ") + ", ".join(str(x[0]) if len(x) == 1 else f"{x[0]} to {x[-1]}" for x in o)
+def answer_ground(text, say):
+    """the answer to "another ground, or a slip of the finger?", written into the table. two: each ground counts alone. The name of a ground: it was a slip, all rounds were pulled there"""
+    say = say.strip().lower(); text = re.sub(r"^# grounds: .*\n", "", text, flags=re.M)
+    if say == "two": return "# grounds: two, asked and answered\n" + text
+    if say not in A.SOILS: raise Stop(f'--ground "{say}": say two, or one of: {", ".join(A.SOILS)}.')
+    return f"# grounds: one, {say}, asked and answered\n" + re.sub(r"^(?:%s)(?=\s*,\s*\d+\s*,\s*(?:%s)\b)" % ("|".join(A.SOILS), "|".join(map(re.escape, A.ALL))), say, text, flags=re.M | re.I)
 
 
 def why(t):
@@ -109,6 +121,11 @@ def clean(text, up=False):
         if not soilv: said.append("No soil values are noted (closed jar, thin rod, weight of a litre). Without them nobody else can use these pulls. Do you have them on the form? Put them into the note of one pull.")
     good = [p for p in P if p["kg"]]
     if up: return good, P, said
+    G = {}; [G.setdefault(p["soil"], set()).add(p["round"]) for p in good if p["piece"] in THREE]
+    if len(G) > 1:                                                 # the plan: the same ground on both mornings. Each ground counts alone, rounds are only put together after a clear answer
+        L = sorted(G, key=lambda s: (-len(G[s]), min(G[s]))); each = ", ".join(f"{spans(G[s])} in {s}" for s in sorted(G, key=lambda s: min(G[s])))
+        if not re.search(r"^# grounds: two", text, re.M): raise Ask(f'There are two grounds in this table: {each}. Ask the person who pulled: was it really another ground, or a slip of the finger? Then start me again with one of these:\n    --ground two                 really another ground: each one counts alone\n' + "\n".join(f'    --ground "{s}"{" " * max(1, 18 - len(s))}a slip: every round was pulled in {s}' for s in L))
+        said.append(f"Two grounds, asked and answered: {each}. Each ground counts alone. This answer is about {L[0]}, {len(G[L[0]])} rounds; the others are not in it."); P = [p for p in P if p["soil"] == L[0]]; good = [p for p in good if p["soil"] == L[0]]
     for q in odd(good): said.append(f"Look again: round {q['round']}, {q['piece']}, {q['kg']:.2f} kg is far from the other pulls of this piece (middle {q['other']:.2f} kg)." + (f" In newtons it would fit: {q['kg']:.2f} N are {q['kg'] / A.G:.2f} kg." if q["newton"] else "") + " It stays in, I do not take out numbers because they look odd.")
     main = [p for p in P if p["piece"] in THREE]; last = max([PLAN] + [p["round"] for p in main if p["round"] <= STEP1]); plan = [*range(1, last + 1), *range(STEP1 + 1, max([STEP1] + [p["round"] for p in main]) + 1)]
     for n in THREE:
@@ -120,8 +137,7 @@ def clean(text, up=False):
     wet = sorted({p["round"] for p in P if re.search(r"\b(rain\w*|wet|storm|shower)\b", p["note"], re.I)})
     if wet: said.append(f"Rain is noted in round{'s' if len(wet) > 1 else ''} {', '.join(map(str, wet))}. The ratios stay fair as long as each of these rounds was finished in the same rain. The kilos are another soil: do not mix the two days.")
     m = [middle(good, "thick stick", d) for d in (1, 2)]; S = [sorted({p["soil"] for p in good if day(p) == d}) for d in (1, 2)]
-    if S[0] and S[1] and S[0] != S[1]: said.append(f"Day one was {' and '.join(S[0])}, day two {' and '.join(S[1])}. The ratios use both days, the kilos stand for each day alone.")
-    elif all(m) and not 1 / 1.5 < m[1] / m[0] < 1.5: said.append(f"The ground changed between the days: the thick stick held {m[0]:.2f} kg on day one and {m[1]:.2f} kg on day two. The ratios use both days, the kilos stand for each day alone.")
+    if all(m) and not 1 / 1.5 < m[1] / m[0] < 1.5: said.append(f"The ground changed between the days: the thick stick held {m[0]:.2f} kg on day one and {m[1]:.2f} kg on day two. The ratios use both days, the kilos stand for each day alone.")
     return good, P, said
 TWO = [DAY_TWO]                                                    # the first round of day two in this table
 def day(p): return 3 if p["round"] > STEP1 else 1 if p["round"] < TWO[0] else 2
@@ -156,7 +172,7 @@ def answer(good, P=()):
     return Q, "between" if (t, m) == ("less", "more") else "yes" if m == "more" else "no" if t == "less" else "muddle"
 def decide(good, P):
     """the two steps: (questions, garden, step, the pulls that were used, all lines that were used, what to say about it)"""
-    up_to = lambda v: [p for p in v if p["round"] <= STEP1]; main = [p for p in P if p["piece"] in THREE]; more = sorted({p["round"] for p in main if p["round"] > STEP1}); top = max([p["round"] for p in main if p["round"] <= STEP1] or [0]); Q, kind = answer(up_to(good), up_to(P)); said = [f"There are only {top} rounds so far. The answer counts after round {PLAN}: go on, also if it looks clear now."] if top < PLAN else []
+    up_to = lambda v: [p for p in v if p["round"] <= STEP1]; main = [p for p in P if p["piece"] in THREE]; more = sorted({p["round"] for p in main if p["round"] > STEP1}); top = len({p["round"] for p in main if p["round"] <= STEP1}); Q, kind = answer(up_to(good), up_to(P)); said = [f"There are only {top} rounds so far. The answer counts after round {PLAN}: go on, also if it looks clear now."] if top < PLAN else []
     if kind == "muddle" and top >= PLAN:
         on, w = A.goes_on(*Q); said.append(f"Not decided after round {PLAN}. {w[:1].upper() + w[1:] or 'Too few usable rounds'}. " + ("Half way or more: 8 more rounds are worth it." if on else "Under half way: stop.")); kind = kind if on else "stop"
     if kind != "muddle" or not more: 
@@ -177,7 +193,7 @@ def sentences(good, P, Q):
     pr = A.prediction()["pieces"]; k = []
     for d in (1, 2, 3):
         v = middle(good, "long screw", d); s = sorted({p["soil"] for p in good if day(p) == d and p["piece"] == "long screw"})
-        if v and len(s) == 1 and sum(day(p) == d and p["piece"] == "long screw" for p in good) >= A.ENOUGH: b = pr["long_screw"][A.SOILS[s[0]]]; lo, hi = b["low"] / A.G, b["high"] / A.G; k.append(f"{v:.1f} kg on day {('one', 'two', 'three')[d - 1]} in {s[0]} (calculated before: {b['best'] / A.G:.1f}, range {lo:.1f} to {hi:.1f}: {'inside' if lo <= v <= hi else 'our sums were wrong'})")
+        if v and len(s) == 1 and sum(day(p) == d and p["piece"] == "long screw" for p in good) >= A.ENOUGH: b = pr["long_screw"][A.SOILS[s[0]]]; lo, hi = b["low"] / A.G, b["high"] / A.G; k.append(f"{v:.1f} kg on day {('one', 'two', 'three')[d - 1]} in {s[0]} (calculated before: {b['best'] / A.G:.1f}, range {lo:.1f} to {hi:.{1 if hi < 9.95 else 0}f}: {'inside' if lo <= v <= hi else 'our sums were wrong'})")
     left = sum(p["piece"] in THREE and not p["kg"] for p in P); lim = sum(p["end"] == "limit" for p in ok)
     return [f"In one garden we pulled three printed pieces level out of the ground, {len(ok)} usable pulls, {full} rounds with all three pieces.", ask(q, "a stick as wide as the whole screw"), ask(m, "a stick as thick as its core"),
             "The middle pull of the long screw was " + " and ".join(k) + "." if k else "For a middle pull of the long screw we have fewer than 5 pulls on each day.",
@@ -263,8 +279,8 @@ def into_report(T, S, out, root):
     open(f, "w", encoding="utf-8").write(s)
 
 
-def run(fn, up=None, out=None, report=False, root=REPO, two=None):
-    text = open(fn, encoding="utf-8-sig", errors="replace").read(); parts = split_paste(text); utext = open(up, encoding="utf-8-sig").read() if up else parts["up"]; fake = is_fake(text + (utext or ""), os.path.basename(fn) + os.path.basename(up or ""))
+def run(fn, up=None, out=None, report=False, root=REPO, two=None, ground=None):
+    text = open(fn, encoding="utf-8-sig", errors="replace").read(); text = answer_ground(text, ground) if ground else text; parts = split_paste(text); utext = open(up, encoding="utf-8-sig").read() if up else parts["up"]; fake = is_fake(text + (utext or ""), os.path.basename(fn) + os.path.basename(up or ""))
     TWO[0], about = day_two(text, two); good, P, said = clean(parts["level"]); said.append(about) if any(p["round"] >= TWO[0] for p in P) else None; three = [p for p in good if p["piece"] in THREE]
     if not three: raise Stop("There is no usable pull of the three pieces in this table.\n" + "\n".join("- " + x for x in said))
     if fake and report: raise Stop("These numbers are made up (PRETEND). They do not go into the report.")
@@ -348,7 +364,7 @@ def sort_files(files):
         o[k] = f
     return o
 def main():
-    a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter); a.add_argument("files", nargs="+"); a.add_argument("--up"); a.add_argument("--out"); a.add_argument("--day-two-from", type=int); a.add_argument("--into-report", action="store_true"); o = a.parse_args()
+    a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter); a.add_argument("files", nargs="+"); a.add_argument("--up"); a.add_argument("--out"); a.add_argument("--day-two-from", type=int); a.add_argument("--ground"); a.add_argument("--into-report", action="store_true"); o = a.parse_args()
     try:
         F = sort_files(o.files); up = o.up or F["up"]
         done, M = [], small_tests(); made = lambda f: bool(FAKE.search(open(f, encoding="utf-8-sig", errors="replace").read()) or FAKE.search(os.path.basename(f)))
@@ -363,7 +379,7 @@ def main():
         if any(q for q, _ in done):
             t, page = say_small(done, o.out or os.path.join(os.path.dirname(os.path.abspath(o.files[0])), "small_tests_ready")); print(t); print("\nOpen this: " + page + "\n")
         if F["kit"] and not F["level"]: print("The garden pulls with sticks and screws are not in this file. They are typed into the other page, ENTER_PULLS.html: save its table and give it to me too.")
-        if F["level"]: r = run(F["level"], up, o.out, o.into_report, two=o.day_two_from); print(r["text"]); print("\nOpen this: " + glob.glob(os.path.join(r["out"], "*RESULT.html"))[0])
+        if F["level"]: r = run(F["level"], up, o.out, o.into_report, two=o.day_two_from, ground=o.ground); print(r["text"]); print("\nOpen this: " + glob.glob(os.path.join(r["out"], "*RESULT.html"))[0])
     except Stop as e: sys.exit(str(e))
     except FileNotFoundError as e: sys.exit(f"I cannot find the file {e.filename}.")
     if o.into_report and (F["sand"] or F["small"]): print("The small tests from paper and the sand day have no line in the report's tables. Their sentences stand only on the page above.")

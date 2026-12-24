@@ -81,7 +81,7 @@ SMALL = dict(cup=dict(scoop=(160, 90, 220), plough=(155, 80, 210), plate=(240, 1
              # the first hour, twelve tries (docs/next_version/set_before/machine/FIRST_HOUR.md): how deep we expect it, by push and hole. first: tries of each kind, more: the ten more, pass: 8 of them
              hour_depth_cm={"0.6|no": 2.4, "0.9|no": 3.6, "1.5|no": 5.2, "0.9|yes": None}, hour_stop_kg=3, hour_low_kg=1.5, hour_first=3, hour_more=10, hour_pass=8, hour_turn_g=200,
              # ten drops of the small scoop (docs/next_version/one_scoop/TEST_SHEET.md) and the wheel test at the table (docs/next_version/wheel_test/WHEEL_TEST_SHEET.pdf): grams best, low, high in salt
-             drop_n=10, drop_guess=7, drop_dead=5, drop_pass=8, drop_all=15, wheel=dict(blocked=(340, 215, 600), turning=(170, 70, 310)), wheel_n=8, wheel_clear=7, wheel_two=2.0, wheel_low=1.2, wheel_more=1.6, wheel_stop_g=650, wheel_g=185, wheel_thread_g=85, wheel_share=(0.35, 0.5, 0.7),
+             drop_n=10, drop_guess=7, drop_dead=5, drop_pass=8, drop_all=15, wheel=dict(blocked=(340, 215, 600), turning=(170, 70, 310)), rib_cm=dict(smooth=(2, 0, 4), ribs=(8, 6, 10)), rib_n=5, rib_sign=3, rib_easy_cm=8, bite_n=10, bite_pass=8, bite_guess=(6, 2, 9), wheel_n=8, wheel_clear=7, wheel_two=2.0, wheel_low=1.2, wheel_more=1.6, wheel_stop_g=650, wheel_g=185, wheel_thread_g=85, wheel_share=(0.35, 0.5, 0.7),
              # the hand winch and the stuck cart, highest pull in kg: best, low, high (docs/next_version/winch_rescue/WINCH_RESCUE.pdf). floor: a guess
              winch=dict(tied=None, floor=(0.5, 0, 0.5), free=(1, 0.3, 2), locked=(2.7, 2, 4.5), other=(1, 0.3, 2)), winch_out_cm=40, winch_slip_cm=10, winch_tied_cm=1, winch_n=5, winch_yes=0.8, winch_no=0.4,
              winch_stop_kg=dict(tied=2.5, floor=5, free=5, locked=5, other=5))
@@ -378,7 +378,7 @@ def read_all(folder):
                     continue
                 if not v:
                     if c["scope"] == "try" and r.get("left_out", "").strip().lower() == "yes":
-                        if (c.get("required") or c.get("required_unless")) and k not in ("nr", "date") and "may_miss" not in c:
+                        if (c.get("required") or (c.get("required_unless") and r.get(c["required_unless"][0], "").strip().lower() not in c["required_unless"][1:])) and k not in ("nr", "date") and "may_miss" not in c:
                             q["incomplete"] = True                      # spoiled before there was a number: it stays in the list, no sum can use it
                         continue
                     need = c.get("required") or (c.get("required_unless") and r.get("left_out", "").strip().lower() != "yes" and r.get(c["required_unless"][0], "").strip().lower() not in c["required_unless"][1:])
@@ -522,9 +522,46 @@ def bite_of(q):
     return "yes" if deep > SMALL["bite_yes_mm"] and q.get("going") == "yes" else "no" if "mm40" in q and deep < SMALL["bite_no_mm"] else "between"
 
 
+def second_visit(door, L):
+    """The drill again (thin folder pages 5 and 6): which lines the door of the first tries asks for, and one sentence about what they said. [ground, push, lean, turned, how many]"""
+    S = SMALL
+    ten, five, half = S["again_n"], S["again_n"] // 2, S["again_share"]
+    got = lambda g, p, l, w="": L.get(("repeat", f"{g}|{p}|{l}{w}"))
+    where = lambda g, p, l: ("ordinary ground" if g == "ordinary" else "dug bed") + ", " + ("1 kg" if p == 1000 else f"{p} g") + (", flat" if l == 20 else "")
+    if door == "yes":
+        need = [["ordinary", 150, 45, "right", ten], ["ordinary", 50, 20, "right", ten]]
+        q, r = got("ordinary", 50, 20), got("ordinary", 90, 20)
+        if q and q["n"] >= ten and q["yes"] / q["n"] < half:
+            need.append(["ordinary", 90, 20, "right", ten])
+        if not r:
+            return need, ""
+        return need, f"Flat with 90 g it went in {r['yes']} of {r['n']} times" + ("." if r["n"] < ten else ": a springy rope could be enough at the start." if r["yes"] / r["n"] >= half else ": a springy rope would not be enough either.")
+    if door == "hand":
+        need = [["ordinary", 150, 45, "right", five], ["ordinary", 150, 45, "wrong", five]]
+        q, r = got("ordinary", 150, 45), got("ordinary", 150, 45, "|wrong")
+        if not q or not r or min(q["n"], r["n"]) < five:
+            return need, ""
+        a, b = q["deep"]["median"], r["deep"]["median"]
+        return need, f"Right way {a:.0f} mm, wrong way {b:.0f} mm, the middle of five: " + ("this time the thread does it." if a - b >= S["wrong_mm"] else "again your hand does it, not the thread.") + " It stays door HALF."
+    if door == "no":
+        need = [["ordinary", 1000, 45, "right", five], ["bed", 1000, 45, "right", five]]
+        q = [x for x in (got("ordinary", 1000, 45), got("bed", 1000, 45)) if x]
+        n, up = sum(x["n"] for x in q), sum(x["n"] - x["no"] for x in q)
+        return need, "" if not q else f"The other drill got to 1 cm in {up} of {n} tries." + (" So it is door HALF." if up else " It stays door NO." if len(q) == 2 and min(x["n"] for x in q) >= five else "")
+    if door == "half":                                                             # the lowest push that said yes, in the ground where it said yes. No yes at all: 1 kg in the bed
+        g, p, l = next((k for k in LOWEST if L.get(("first", f"{k[0]}|{k[1]}|{k[2]}"), {}).get("yes")), ("bed", 1000, 45))
+        q = got(g, p, l)
+        return [[g, p, l, "right", ten]], "" if not q else f"The lowest push again, {where(g, p, l)}: it went in {q['yes']} of {q['n']} times." + (" It stays door HALF." if q["n"] >= ten else "")
+    return [], ""
+
+
+MOIST = ("moist", "soaked", "watered")
+LOWEST = [("ordinary", 150, 45), ("ordinary", 150, 20), ("bed", 150, 45), ("bed", 150, 20), ("ordinary", 300, 45), ("bed", 300, 45), ("ordinary", 1000, 45), ("bed", 1000, 45)]
+
+
 def do_s2(rows):
     """One drill, turned by hand. The door is the one of docs/report/after_the_drill_test."""
-    S, out = SMALL, dict(lines=[], door="few", road="", again="", thread="")
+    S, out = SMALL, dict(lines=[], door="few", road="", again="", start="", thread="", need=[], more="")
     if not use(rows):
         return out
     L = {}
@@ -532,7 +569,7 @@ def do_s2(rows):
     for (part, ground, push, lean, turned), g in groups(use(rows), "part", "ground", "push_g", "lean_deg", "turned").items():
         b, key = [bite_of(q) for q in g], f"{ground}|{push:.0f}|{lean:.0f}" + ("|wrong" if turned == "wrong" else "")
         w = S["bite"].get(key)
-        L[part, key] = dict(part=part, ground=ground, push=push, lean=lean, turned=turned, n=len(g), yes=b.count("yes"), no=b.count("no"), deep=size([max(q.get(k, 0) for k in ("mm10", "mm20", "mm40")) for q in g]), want=w,
+        L[part, key] = dict(part=part, ground=ground, push=push, lean=lean, turned=turned, n=len(g), yes=b.count("yes"), no=b.count("no"), moist=sum(q.get("wet") in MOIST for q in g), dry=sum(q.get("wet") == "dry" for q in g), deep=size([max(q.get(k, 0) for k in ("mm10", "mm20", "mm40")) for q in g]), pull=[q["pull_kg"] for q in g if "pull_kg" in q], want=w,
                             guess=next((q["guess"] for q in g if "guess" in q), None))
         out["lines"].append(L[part, key])
     done = lambda k: k in L and L[k]["n"] >= S["few"]
@@ -541,18 +578,30 @@ def do_s2(rows):
     yes, missed = good(a) and good(b), any(done(k) and not good(k) for k in (a, b))
     never, some = all(done(k) and L[k]["no"] == L[k]["n"] for k in (c, d)), any(k in L and L[k]["no"] < L[k]["n"] for k in (c, d))
     out["door"] = "check" if yes and never else "yes" if yes else "no" if never else "half" if missed and some else "few"
+    # no door NO from dry ground alone: on one of the two grounds the tries with 1 kg have to be in moist or watered ground. Nobody wrote it down: ask
+    if out["door"] == "no" and not any(L[k]["moist"] >= S["few"] for k in (c, d)):
+        out["door"] = "dry" if all(L[k]["dry"] >= S["few"] for k in (c, d)) else "ask"
     # a yes counts only if the thread did it: turned the right way the drill has to get 1 cm deeper than turned the wrong way (docs/next_version/proof_holes)
     w = ("first", "ordinary|150|45|wrong")
     if done(a) and done(w):
         out["thread"] = "pulls" if L[a]["deep"]["median"] - L[w]["deep"]["median"] >= S["wrong_mm"] else "hand"
     if out["door"] == "yes" and out["thread"] != "pulls":
         out["door"] = "hand" if out["thread"] == "hand" else "few"
-    x = [L.get(("repeat", k)) for k in ("ordinary|150|45", "ordinary|150|20")]
+    # behind door YES: leaning with 150 g, flat with 50 g, which is what the dart has at the start with its leg out (drill_bite/MORE_PUSH.md). Ten flat ones with 70 or 150 g, the older sheets, can still say no, but no longer yes
+    x = [L.get(("repeat", k)) for k in ("ordinary|150|45", "ordinary|50|20", "ordinary|70|20", "ordinary|150|20")]
     full = [q for q in x if q and q["n"] >= S["again_n"]]
+    if x[1] in full:
+        out["start"] = "possible" if x[1]["yes"] / x[1]["n"] >= S["again_share"] else "missing"
+    elif x[2] in full and x[2]["yes"] / x[2]["n"] < S["again_share"]:
+        out["start"] = "missing"
     if any(q["yes"] / q["n"] < S["again_share"] for q in full):
         out["again"] = "fell"
-    elif len(full) == 2:
+    elif x[0] in full and x[1] in full:
         out["again"] = "held"
+    out["need"], out["more"] = second_visit(out["door"], L)
+    # door NO: the other drill. One try that gets to 1 cm makes it HALF
+    if out["door"] == "no" and any(L[k]["no"] < L[k]["n"] for k in (("repeat", "ordinary|1000|45"), ("repeat", "bed|1000|45")) if k in L):
+        out["door"] = "half"
     if out["door"] == "yes" and out["again"] == "fell":
         out["door"] = "half"
     if out["door"] == "half":
@@ -649,6 +698,64 @@ def do_s7(rows):
         o["share"] = w["turning"]["size"]["median"] / (S["wheel_g"] * math.sqrt(f / 50)) if ratio else None
         m = o["middle"]
         o["verdict"] = ("over" if len(over) and len(full) >= S["wheel_n"] else "few") if len(r8) < S["wheel_n"] else "low" if m < S["wheel_low"] else ("two" if m >= S["wheel_two"] else "helps") if o["wins"] >= S["wheel_clear"] else "more" if m <= S["wheel_more"] and len(full) < 2 * S["wheel_n"] else "open"
+        out.append(o)
+    return out
+
+
+def whole_rounds(g, rows, key, kinds):
+    """{round: {kind: number}} of the rounds in which both kinds are there and nothing was spoiled"""
+    spoiled, by = {q.get("round") for q in rows if q["left_out"] == "yes"}, {}
+    for q in g:
+        by.setdefault(q["round"], {})[q["wheels"]] = q[key]
+    return {r: by[r] for r in sorted(by) if len(by[r]) == len(kinds) and r not in spoiled}
+
+
+def do_s8(rows):
+    """The same cart, wheels turned by hand with sticks: how far does it come, smooth and with ribs? Pair by pair, the first five pairs count."""
+    S, g = SMALL, use(rows)
+    w = whole_rounds(g, rows, "way_cm", ("smooth", "ribs"))
+    five = [w[r] for r in list(w)[:S["rib_n"]]]
+    n, wins = len(five), sum(p["ribs"] > p["smooth"] for p in five)
+    o = dict(n=n, wins=wins, date=dates(g) if g else "", **{k: dict(size=size([p[k] for p in five]) if five else None, guess=next((q["guess"] for q in g if q["wheels"] == k and "guess" in q), None)) for k in ("smooth", "ribs")})
+    o["verdict"] = "few" if n < S["rib_sign"] else "easy" if min(o[k]["size"]["median"] for k in ("smooth", "ribs")) >= S["rib_easy_cm"] else "few" if n < S["rib_n"] else "helps" if wins == n else "wrong" if 2 * wins <= n else "open"
+    return o
+
+
+def bite_words(start, yes, no):
+    """one line of the drops in words. enter_sums.js says the same"""
+    n, goal, ten = yes + no, SMALL["bite_pass"], SMALL["bite_n"]
+    if start == "air100" or n >= ten and yes >= goal:
+        return f"{yes} of {n} bitten"
+    if yes >= goal:
+        return f"{yes} of {n} bitten so far, that is enough"
+    if no > ten - goal:
+        return f"{yes} of {n} bitten. {no} misses, {goal} of {ten} cannot be reached"
+    return f"{yes} of {n} bitten so far, still open"
+
+
+def do_s9(rows):
+    """Does the small scoop bite? Line A decides, then B, then C (docs/next_version/which_way/DOES_IT_DIG_IN, thin folder page 9). A line is over as soon as
+    8 have bitten (more tries cannot undo it) or 3 have not (8 of 10 cannot be reached any more). D, from 1 m, is not asked any more and decides nothing.
+    E, dropped with the coins, only if A failed: does weight stop the tipping? It does not decide the print."""
+    S, out = SMALL, []
+    for (mat,), g in groups(use(rows), "material").items():
+        L = {}
+        for (k,), h in groups(g, "start").items():
+            h = sorted(h, key=lambda q: q.get("nr", 0))
+            yes = sum(q["bite"] == "yes" for q in h[:S["bite_n"]])
+            no = min(len(h), S["bite_n"]) - yes
+            L[k] = dict(start=k, n=len(h), yes=yes, no=no, over=yes >= S["bite_pass"] or no > S["bite_n"] - S["bite_pass"], say=bite_words(k, yes, no), upside=sum(q["bite"] == "upside" for q in h[:S["bite_n"]]), guess=next((q["guess"] for q in h if "guess" in q), None))
+        o = dict(material=mat, date=dates(g), lines=[L[k] for k in sorted(L)], next="few", row="air30", tips="")
+        if "coins30" in L and L["coins30"]["over"]:
+            o["tips"] = "yes" if L["coins30"]["yes"] >= S["bite_pass"] else "no"
+        for k, yes in (("air30", "strong"), ("hand", "lies"), ("coins", "weak")):
+            o["row"] = k
+            if k not in L or not L[k]["over"]:
+                o["next"] = "few"
+                break
+            o["next"] = yes if L[k]["yes"] >= S["bite_pass"] else "no"
+            if o["next"] != "no":
+                break
         out.append(o)
     return out
 
@@ -1138,7 +1245,7 @@ def compare_words(c):
 
 SHAPE = dict(scoop="scoop", plough="plough", plate="plate", block="block", small="small scoop", flat="flat scoop")
 SMALL_WORDS = dict(few="too few pulls", digs="digs in", weak="digs too little", slides="slides", held="held", passed="passed", failed="not passed", open="cannot be seen, this point may only be pulled to 3 kg")
-DOOR = dict(yes="Door YES, read PLAN_YES", half="Door HALF, read PLAN_HALF", no="Door NO, read PLAN_NO", few="too few tries for a door", hand="no door: turned the wrong way it went in nearly as deep, so the hand did it and not the thread", check="the numbers do not fit together: in at 150 g, but never at 1 kg. Look at the list again")
+DOOR = dict(dry="Too dry to say. Water one spot (one can, two evenings before) and try again", ask="no door yet: was the ground dry or moist? Write it down for the tries with 1 kg", yes="Door YES, read PLAN_YES", half="Door HALF, read PLAN_HALF", no="Door NO, read PLAN_NO", few="too few tries for a door", hand="no door: turned the wrong way it went in nearly as deep, so the hand did it and not the thread", check="the numbers do not fit together: in at 150 g, but never at 1 kg. Look at the list again")
 
 
 def small_report(R):
@@ -1161,7 +1268,8 @@ def small_report(R):
         o += ["### S2 One drill, turned by hand", "", f"**{DOOR[b['door']]}.**" + ({"A": " Road A.", "B": " Road B.", "open": " Road A or B: the dug bed is not finished."}.get(b["road"], "")), ""]
         o += table(["Round", "Ground", "Push (g)", "Degrees", "Yes", "Under 1 cm", "Middle depth (mm)", "Own guess", "Predicted yes of 3"],
                    [["three tries" if q["part"] == "first" else "ten more", q["ground"] + (", wrong way" if q["turned"] == "wrong" else ""), f"{q['push']:.0f}", f"{q['lean']:.0f}", f"{q['yes']} of {q['n']}", q["no"], f"{q['deep']['median']:.0f}", "" if q["guess"] is None else f"{q['guess']:g}", f"{q['want'][0]} to {q['want'][1]}" if q["want"] else ""] for q in b["lines"]])
-        o.append("")
+        o += [f"- Pulled where it stopped, {q['ground']}, {q['push']:.0f} g: {', '.join(f'{x:g}' for x in q['pull'])} kg on the scale. One drill, not the dart." for q in b["lines"] if q["pull"]]
+        o += (["- " + b["more"]] if b["more"] else []) + [""]
     for a in R["S3"]:
         o += [f"### S3 Three small screws by hand, soil {a['soil_no']:.0f}, {SOIL[a['soil']]}, for a rover of {a['rover']} kg", "", f"Pressed with {a['push']:g} kg, all that this rover can give. It has to hold {a['mark']:g} kg.", ""]
         o += table(["Point", "Held it", "Pull (kg)", "Depth (cm)", "To the limit", "Snapped", "Own guess (kg)", "Verdict"],
@@ -1174,9 +1282,15 @@ def small_report(R):
 HOUR = dict(few="Not all twelve tries are there yet.", ten="Two of three held: ten more with that push.", go="8 of 10 or more held it: go on.", cannot="Under 8 of 10: a rover of that size cannot set this screw in this soil.", hole="8 of 10 or more with the hole: \"hole first\" is worth a drawing.",
             nohole="Under 8 of 10 with the hole: not worth a drawing.", drop="A rover of 3 kg cannot set this screw in this soil, and the hole does not help: drop the small screw, and this machine with it.",
             wheel="At 0.9 kg most pulls lie between 1.5 and 2.5 kg: do the wheel test first. With the hole it did not hold either: drop the small screw, and this machine with it.", mixed="The three pulls at 0.9 kg lie in three classes, the sheet has no rule for that. With the hole it did not hold: drop the small screw.")
-DROPS = dict(few="Fewer than ten drops yet.", dead="Dead. Do not print the big one.", again="6 or 7 of 10: ten more, and 15 of all 20 must be a yes.", passed="Passed. Then the big scoop.")
+DROPS = dict(few="Fewer than ten drops yet.", dead="Dead: it lands badly.", again="6 or 7 of 10: ten more, and 15 of all 20 must be a yes.", passed="Passed: it lands well.")
 WHEELS = dict(few="Fewer than eight whole rounds yet.", over="Rounds with 650 g or more are not in the sum. Send the numbers.", low="Turning does not help much. We were wrong.", two="Turning wheels really help, as much as an anchor twice as strong. First rule of every rescue.", helps="Turning wheels really help.",
               more="Not shown. Do eight more rounds on another day.", open="Not shown. Either it helps little, or the pulls scatter too much.")
+
+
+RIBS = dict(helps="They help this cart.", wrong="Not farther: we were wrong.", easy="Both come 8 cm or more: too easy. Let the cart drag a full half litre bottle and start again.", open="Farther in most pairs, not in all. The sheet has no rule for that.")
+STARTS = dict(air30="A, from 30 cm", hand="B, set down by hand", coins="C, by hand with 8 g of coins", coins30="E, from 30 cm with 8 g of coins (does not decide the print)", air100="from 1 m (decides nothing)")
+TIPS = dict(yes="Weight stops the tipping: the big one gets 120 g of coins, flat on top of the blade, half on each side of the arm.", no="Weight alone does not stop the tipping.")
+BITES = dict(few="Not decided: the next line is not finished. It ends at 8 bites or at 3 misses.", strong="A strong yes: print the big one.", lies="It bites, it only does not land well. Print the big one.", weak="A weak yes: you may print the big one.", no="Do not print the big one.")
 
 
 def winch_report(R):
@@ -1191,9 +1305,17 @@ def winch_report(R):
         o += ["### S6 The small scoop, dropped from 1 m", "", f"- The nose came down first in {a['k']} of {a['n']}" + ("" if a["guess"] is None else f" (own guess {a['guess']:g} of 10, predicted 7 of 10)") + ". " + DROPS[a["verdict"]], ""]
     for a in R["S7"]:
         o += [f"### S7 The wheel test at the table, {a['material']}", ""]
+        if a["verdict"] == "few":                                       # before the planned number nothing shows a tendency
+            o += [f"- {a['rounds']} of {SMALL['wheel_n']} rounds, go on, the answer comes after round {SMALL['wheel_n']}.", ""]
+            continue
         if a["used"]:
             o += [f"- Blocked was higher in {a['wins']} of {a['used']} rounds. Middle of blocked divided by turning: {a['middle']:.2f} (predicted 2.0, 1.2 to 3.5). Wheel share, turning: {a['share']:.2f}."]
         o += ["- " + WHEELS[a["verdict"]], ""]
+    if R["S8"]["n"]:
+        a = R["S8"]
+        o += ["### S8 Ribs on the wheels", "", f"- {a['n']} of {SMALL['rib_n']} pairs, go on, the answer comes after pair {SMALL['rib_n']}." if a["verdict"] == "few" else f"- Ribs came farther in {a['wins']} of {a['n']} pairs. Middle: smooth {a['smooth']['size']['median']:.1f} cm (predicted 0 to 4), ribs {a['ribs']['size']['median']:.1f} cm (predicted 6 to 10). " + RIBS[a["verdict"]], ""]
+    for a in R["S9"]:
+        o += [f"### S9 Does the small scoop bite? {a['material']}", ""] + [f"- {STARTS[q['start']]}: {q['say']}" + ("" if q["guess"] is None else f" (own guess {q['guess']:g} of 10)") + "." for q in a["lines"]] + ["- " + BITES[a["next"]]] + (["- " + TIPS[a["tips"]]] if a["tips"] else []) + [""]
     for a in R["S4"]:
         o += [f"### S4 The hand winch and the stuck cart, soil {a['soil_no']:.0f}, {SOIL[a['soil']]}", ""]
         o += table(["Pull", "Tries", "Highest pull (kg)", "Came out, anchor slipped under 10 cm", "Own guess (kg)", "Predicted (kg)"],
@@ -1322,7 +1444,7 @@ def report(R, rows, notes, made_up, figs):
             m = g.get("want")
             if m:
                 if m["reach"] is not None:
-                    s.append(f"{sum(g['held'])} of {len(g['x'])} pulls ended at the limit of {m['reach']:.0f} N." + (f" The best estimate is {m['best']:.0f} N." if m["best"] else "") + " What the ground holds above the limit needs the strong dart.")
+                    s.append(f"{sum(g['held'])} of {len(g['x'])} pulls ended at the limit of {m['reach']:.0f} N." + (f" The best estimate is {m['best']:.0f} N." if m["best"] else "") + " What the ground holds above the limit is not known.")
                 if m["wrong"]:
                     s.append("**This was named before the first pull as the result that proves the sums wrong for this soil.** Correct the sums, then test again with new pulls.")
             if g["anchor"] == "dart" and g["nose"]["n"]:
@@ -1562,6 +1684,10 @@ def conclude(R):
         o["S6|drops"] = R["S6"]["verdict"]
     for a in R["S7"]:
         o[f"S7|{a['material']}|wheels"] = a["verdict"]
+    if R["S8"]["n"]:
+        o["S8|ribs"] = R["S8"]["verdict"]
+    for a in R["S9"]:
+        o[f"S9|{a['material']}|bites"] = a["next"]
     for a in R["S4"]:
         o[f"S4|{n(a['soil_no'])}|{a['soil']}|works"] = a["verdict"]
     for a in R["T9"]:
@@ -1598,7 +1724,7 @@ def all_sums(rows):
     t5, t9 = do_t5(rows["T5"], t0), do_t9(rows["T9"], t0)
     R = dict(T0=t0, T1=do_t1(rows["T1"]), T2=do_t2(rows["T2"], t0, t9), T3=do_t3(rows["T3"]), T4=do_t4(rows["T4"], t5), T5=t5, T6=do_t6(rows["T6"], t0), T7=do_t7(rows["T7"]), T8=do_t8(rows["T8"]), T9=t9,
              S1=do_s1(rows["S1"]), S2=do_s2(rows["S2"]), S3=do_s3(rows["S3"], t0), S4=do_s4(rows["S4"], t0),
-             S5=do_s5(rows["S5"], t0), S6=do_s6(rows["S6"]), S7=do_s7(rows["S7"]))
+             S5=do_s5(rows["S5"], t0), S6=do_s6(rows["S6"]), S7=do_s7(rows["S7"]), S8=do_s8(rows["S8"]), S9=do_s9(rows["S9"]))
     return R
 
 

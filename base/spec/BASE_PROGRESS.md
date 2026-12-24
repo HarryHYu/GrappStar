@@ -18,9 +18,9 @@ test in stages. It is done on the computer. Nothing of it has been printed yet.
 
 ## What comes next
 
-1. The photos of stage 0. `tools/measure_photo.py solve ... --write` (needs a Python with OpenCV: `python3`, not the one of the CAD) writes `spec/motor_measured.json`. Look at its
-   "sure to" column: nothing is written while a size is missing or not sure enough. The answers about the old cover screws go into `points.json` (`ears_fixed`). Then stage 2 again
-   (`cd base; GRAPPSTAR_BUILD=D51 ../kedge/.venv/bin/python -m tools.stages 2`): cover, disc and check sheet follow the motor.
+1. The photos of stage 0: **`testkit/motor_day/MOTOR_DAY.md`, one page, every command.** `testkit/photo_sizes/photo.py` reads the sizes, `tools/motor_day.py` says whether the
+   motor fits, names the plates to print anew, writes them, and makes the answer to the student. It was played through with two pretended motors. The answers about the old cover screws
+   go into `points.json` (`ears_fixed`).
 2. The answers of stage 1: gaps, the filament hole (`FIL_D`, only the fuse uses it) and the insert hole (`M3_INSERT_D`) are changed in `cad/lib/fits.py`, then all stages and the pipeline again. The dart uses
    4.0 mm insert holes too: tell it the answer.
 3. Springs (how many, how strong), motor strength, free place on the rover: `spec/params.py`.

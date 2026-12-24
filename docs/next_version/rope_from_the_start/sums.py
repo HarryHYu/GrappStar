@@ -40,6 +40,7 @@ def stop_length(P, *a, **k):
 
 def need(m, kind, k=1):
     """start of slipping / dug in, wheels turning / dug in, wheels dead"""
+    # turn: middle 0.3 of the weight. Careful: 0.6, two numbers of others, docs/report/PULL_TO_WEIGHT.md
     return m * G * dict(start=(0.05, 0.1, 0.2)[k], turn=Q.TURN[k], dead=Q.share(m, k))[kind]
 
 

@@ -36,8 +36,8 @@ With fewer springs: about 3.5 m with two and 1.7 m with one. On the floor it fli
 
 `docs/build/START_HERE.pdf` is the shorter version of this list: what to print now, what must wait. When the two differ, it is right. Dart and base do not wait for each other before step 9.
 
-0. Get the files onto the Mac (Terminal; if macOS asks to install the command line developer tools for `git`, say Install and run the command again):
-   `cd ~ && GIT_LFS_SKIP_SMUDGE=1 git clone -b dart-v1 https://github.com/HarryHYu/GrappStar.git` (skips the 145 MB photo PDF). `git pull` updates it.
+0. Get the files onto the Mac, in the Terminal. The same line again after a break, and for newer files:
+   `curl -fsSL https://raw.githubusercontent.com/HarryHYu/GrappStar/dart-v1/scripts/get.sh | bash -s mac`
 1. The measuring card (base stage 0) and the base's fit test (stage 1). The dart's fit test only if parts of the plastic dart did not fit. Send the answers and the photos.
 2. Flash both boards on USB, no battery (section 8).
 3. Dart: print, wire and build it by its run sheet (sections 6 and 7), then its bench test (section 11).

@@ -441,7 +441,7 @@ def k_glass():
         x = -0.012 + 0.200 * (up(s, 0.6, 1.9) - up(s, 6.8, 7.9))
         for v in front: v.default_value = x
         leg = 178 * (up(s, 2.8, 4.0) - up(s, 6.35, 7.4)); pod = 49.75 * (up(s, 3.9, 4.7) - up(s, 6.1, 6.75)); a = float(np.interp(s, tt, ang))
-        d.pose(leg=leg, podL=pod, podR=pod, augL=a, augR=-a)
+        d.pose(leg=leg, podL=pod, podR=pod, augL=-a, augR=a)                     # going in: left drill left-hand thread, right drill right-hand (check_drill_hand.py)
         for k, (p, q, r, h) in dict(leg=(2.4, 2.9, 3.9, 4.3), arm=(3.6, 4.0, 4.6, 5.0), drill=(4.4, 4.8, 6.0, 6.5)).items():
             y = up(s, p, q) - up(s, r, h)
             for j, l in enumerate(lamp[k]): l.data.energy = max(1e-6, P * y * (1.0, 0.5)[j]); l.hide_render = y <= 0
@@ -899,7 +899,7 @@ def main():
             at = y + 1
         if at != n: sys.exit(f"frames {at}..{n - 1} of {a[1]} are missing")
         print("all", n, "frames are there"); return
-    pos = [q for q in a[1:] if "=" not in q]; w, h, spp = (int(pos[0]), int(pos[1]), int(pos[2])) if len(pos) >= 3 else (1920, 1080, 24 if name.startswith('turn') or name == 'c_flight2' else 9 if name in ('o_scoop_cut', 'p_drill_cut', 'r_two_grounds') else 18)
+    pos = [q for q in a[1:] if "=" not in q]; w, h, spp = (int(pos[0]), int(pos[1]), int(pos[2])) if len(pos) >= 3 else (1280, 720, 18) if name == 'q_garden_round' else (1920, 1080, 24 if name.startswith('turn') or name == 'c_flight2' else 9 if name in ('o_scoop_cut', 'p_drill_cut', 'r_two_grounds') else 18)
     for q in a[1:]:
         if "=" in q: k, v = q.split("=", 1); OPT[k] = v
     f, n, blur, still = FILMS[name]; two = still == "halves"; still = None if two else still; out = OPT.get("dir") or os.path.join(FR, name); os.makedirs(out, exist_ok=True); fl = [int(x) for x in OPT["frames"].split(",")] if "frames" in OPT else list(range(int(OPT.get("from", 0)), min(n, int(OPT.get("to", n - 1)) + 1))); todo = [i for i in fl if not os.path.exists(f"{out}/{i:04d}.png")]
@@ -931,4 +931,5 @@ def main():
         c1 = os.times(); print(f"  processor {c1.user + c1.system - c0.user - c0.system:.0f} s", flush=True)
 
 
+import film_q; film_q.register(globals())                             # q_garden_round, the instruction film of one garden pull
 if __name__ == "__main__": main()

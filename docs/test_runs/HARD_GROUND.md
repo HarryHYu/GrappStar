@@ -1,10 +1,134 @@
 # Hard ground: what the programs do when the drills do not get in
 
+**24 December 2026: most of what is below "Short answers" has been fixed.** Part 2 says what changed, gives the drill cases before
+and after, and lists what is still open. Part 1 is the report as it was, with dart program 4.7.
+
+## Part 2: ANCHORED has to be earned (dart 4.9)
+
+Simulation only. Every current limit and every holding force is a **guess** until a drill has turned in real soil.
+
+### What changed
+
+- **Dart 4.9** (`firmware/dart/`): `ANCHORED` still means "the sequence ended, the arms may be out". A new status field says the rest:
+  `ground` is `in`, `not_sure` or `not_in`, with `ground_why` in plain words. `in` needs all of: tail down, drills under a load like
+  soil (250 mA up to the depth guard) for 1.5 s, arms on their stops, no stall, no depth limit, not moved since. New warning
+  `drills_free`. The motion sensor cannot see a tip that slides over flat ground, so the drill current is the proof against that.
+- **Added later the same day, from the rough ground simulation (`kedge/sim_righting/ground_check`):** not sure also when the dart
+  turned by more than 15 degrees while drilling. `in` now reads "arms down, not pulled yet". Arms pushed out by hand and not folded
+  again are not taken for surely down. The drills stop for "tail down" only after 2 s of it, not 0.5 s: a dart that tips onto its
+  tail reads flat for about 0.6 s on the way, and 4.8 would have called that anchored.
+- **Rover program** (`jetson/`): `not_in` is never pulled (shoot again, or "Use a hand anchor"). `not_sure`, and any dart program
+  older than 4.9, gets 5 N at most. "Tow anyway" is gone. A check counts only if the pull was really felt and the line stands still.
+  At 12 N or less the base winds in gently (`creep`) and does not tow. "Retry" after a failed check lets go, anchors and checks again.
+  A moving anchor offers only "shoot again". After two failures the page names the ground. A mission that never held ends
+  ABORTED, not DONE, and "Release and reshoot" at the check now really shoots again.
+
+### The drill cases, before and after (dart alone, no righting roll)
+
+| Ground in the model | Before (4.7, 4.8) | After (4.9) | Why (4.9) |
+|---|---|---|---|
+| normal soil | ANCHORED | **in** | |
+| (a) drills turn, tail lifted | ANCHORED, tail_up | **not_in** | the drills turned freely |
+| (a) tips slide, tail down | ANCHORED, no warning | **not_in**, drills_free | the drills turned freely |
+| (b) stall at 4 mm | ANCHORED, depth_limited, tail_up | **not_in** | tail still up |
+| (b) stall at 10 mm | ANCHORED, depth_limited, tail_up | **not_in** | tail still up |
+| (b) stops at 4 mm, keeps turning | ANCHORED, tail_up | **not_in** | tail still up |
+| (c) one in, the other turns | ANCHORED, tail_up | **not_in** | tail still up |
+| (c) one in, the other stalls at 4 mm | ANCHORED, depth_limited, tail_up | **not_in** | tail still up |
+| (d) both 20 mm, keep turning | ANCHORED, pods_time_limit, tail_up | **not_in** | tail still up |
+| (d) both 20 mm, stall | ANCHORED, depth_limited, tail_up | **not_in** | tail still up |
+| both 30 mm or 38 mm, keep turning | ANCHORED, tail_up | **not_in** | tail still up |
+| both 42 mm, keep turning | ANCHORED | **in** | tail down (within 5 degrees) |
+
+### Whole missions, before and after
+
+"Hurried" takes the way forward: pull gently, hand anchor, Retry. The dart often rolls itself onto its belly after a flight. Then a
+raised tail can also mean a slope, so some cases say `not_sure` here and `not_in` in the table above.
+
+| Name | Before | After |
+|---|---|---|
+| `a_spin`, `a_skid` | check failed, ended DONE | not_in, no pull, dart home, ABORTED |
+| `b_stall4`, `b_stall10` | "held" at 5 N on a slack line, DONE | not_in, no pull, ABORTED |
+| `b_spin4` | tow anyway, check failed, DONE | not_sure, check: line never got tight. Retry: not_in, ABORTED |
+| `c_one_spin` | dragged, "held", DONE | not_sure, line really tight at 5 N, towed at 5 N, DONE |
+| `c_one_stall`, `d_half_stall` | "held" at 5 N on a slack line, DONE | not_in, no pull, ABORTED |
+| `d_half_spin` | 40 N command, dragged, DONE | not_sure, 5 N on a tight line, DONE |
+| `f_deep` (44 mm, new) | | not_sure, 5 N on a tight line (4.9 to 5.5 N in the model), DONE |
+| `f_deep_drags` (new) | | not_sure, check failed every time, never DONE |
+| `e_slip8` | check or tow caught it | check caught it every time, 4 shots, never DONE |
+| `e_slip25` | dragged, asked at the end, DONE | **the same: still open** |
+| `e_slip25_tilts` | tow stopped, Retry useless | tow stopped, shot again, then as `e_slip25` |
+| `a_spin_careful`, `b_stall4_careful` | 4 shots, no word about the ground | 4 shots, not_in each time, the ground named after the second, ABORTED |
+
+### What is still open
+
+1. **A dart that is "in" but slides at 25 N** is dragged while the line is truly tight. Neither program can tell that from a rover that
+   drives, until the line is short and the student is asked. The student must watch the dart, not only the wheels.
+2. **After a righting roll, drills that keep turning half way** give `not_sure`, not `not_in` (the slope rule of 4.8).
+3. **The mission ends DONE after a 5 N tow** if the pretend rover says it is free. 5 N moves almost no rover. The page should say so.
+4. The limits `soilInMa` 250 mA and `soilInMs` 1.5 s are guesses (`firmware/dart/BENCH_TEST.md` says how to measure them).
+5. `tail down` counts from about 41 of 49 mm in the model. Nobody knows how much a 41 mm drill holds.
+
+6. **"Arms on their stops" can still be wrong.** The dart counts motor time. With a low battery, a cold or weak motor the count runs
+   ahead of the arms; then a stone under one drill, met late in the count, reads as the stop. The turn rule and the tail test catch
+   part of this. No sensor sees the arms. Not fixed.
+7. The 15 degree turn rule was simulated with a slack line. A winch that pulls while drilling may turn the dart too. Test it with
+   the pull before trusting it.
+
+### Proposals from the other studies, not built (all calculated, nothing tried)
+
+They change how the dart drills or how the rover pulls. Somebody has to decide, best after a first try by hand.
+
+| Proposal | Where |
+|---|---|
+| Rope 1 N steady while drilling, 2 N only later; give up a hole after 45 s without progress; cap 90 s; drag 10 cm and try again | `helper/anchor-b`, `docs/next_version/drill_bite/` |
+| Leg out in front after the arms, for more push on the drills; fold it back before "tail down" counts | `helper/anchor-tests`, `MORE_PUSH.md`; `helper/anchor-a` |
+| Nose up over 35 degrees: rope loose at once, drills go on | same |
+| Heading test under the first pull: "one drill may hold alone" (report only) | `helper/dart11`, `kedge/round11/ONE_DRILL_ALONE.md` |
+| Battery limits for arm, `/auto` and video a little higher (needs a measured cell) | `firmware/dart/power/POWER.md` |
+| After a restart in flight, only say so; never arm again by itself | same |
+
+The same wiring study asks what the rover does after fault `CURRENT_SENSOR` during an anchor: it tells the operator and offers
+Retry, which sends `/auto` again. It does not send it by itself.
+
+### What the launcher's program would need (not changed)
+
+1. `tow` with a low `max_n` must not be reached by the motor's own start: take up the loose line first, and judge a low limit only when
+   the line is tight (`base_logic.h:1124-1150`). Then the rover program would not need `creep` for gentle pulls.
+2. `LIMIT` should say how much line the pull wound in, and whether the line was ever tight. Then a hold could be proven, not inferred.
+3. A live "line tight" flag in the telemetry, so that a line going slack during a hold is seen.
+4. A gentle pull today takes up slack in steps of 0.15 m (`creepM`), up to 12 runs. A longer step, or a "take up" command, would be
+   quicker.
+
+### Things that came in from `dart-v1` while this was done
+
+The new "no shot seen" lock is a file in `jetson/`. The whole-mission tests shared it: `power_fire` left it locked and every later
+mission refused to start. `power_fire` also failed on GitHub for the same reason, and because the pretend operator did not know the new
+question: not a slow machine, and no fault in the launcher program. The harness now gives each run its own file, its operator answers "did you look?" with what the model
+really shows, and `power_fire` now expects the new, deliberate end: locked, spring drawn, nothing moves.
+
+`dart-v1` also asks "is everybody 2 m away from the rope?" before every pull; that question is kept. It found that with friction in
+the winch even an 8 N tow can say "holds" on a loose line, so here the gentle wind-in is used for every pull of 12 N or less.
+
+### Tests
+
+- Rover program, fast and slow tests together, after merging `dart-v1` again: 740 passed (one test was corrected
+  and its file run again).
+- Dart program: 430 logic checks, the random tests, 19 simulator tests, 10 client tests and 13 web page checks passed.
+- Whole missions (`systest/batch.sh 2`) after the added rules: 23 of 23 passed, rover tests 740 passed, dart logic checks 430. The
+  hard-ground missions above ran before those rules; the dart-alone verdicts were run again after them and are the same.
+- `jetson/tests/test_ground.py` has one test or more for each of the six findings. 10 of its 12 fail on the old rover program; the
+  other two are the normal-ground controls. The dart's verdict has 10 checks in `firmware/dart/test/test_logic.cpp`.
+- Expected results changed on purpose in some older tests and in the missions `power_fire` and `dart_never_anchors`, because the
+  behaviour they described is gone ("Tow anyway", DONE without ever holding).
+
+## Part 1: the report before the fix (23 December 2026, dart 4.7)
+
 Simulation only. No hardware. Run on 23 December 2026 with dart program v4.7, launcher program and rover program as on `dart-v1`
 (commit `1c3e29a`; the missions themselves ran on `410cf03`, the programs are the same). The dart is changing to 4.8 elsewhere, so
 line numbers in `firmware/dart/` may move.
 
-## Short answers
+### Short answers
 
 - **Does the dart report ANCHORED in (a) to (d)? Yes, in every case.** It never ends in a fault and never says "not anchored".
 - It usually adds the warning `tail_up`. In one case it adds nothing at all (tips sliding, tail stays down).
@@ -13,7 +137,7 @@ line numbers in `firmware/dart/` may move.
   reshoot" every time gets 4 shots (about 10 minutes), then the mission ends.
 - **Safe and clear ending?** Nothing dangerous happened in the simulation. The endings are often not clear (see the findings).
 
-## Findings, worst first
+### Findings, worst first
 
 ### 1. At 5 N the check and the tow run on a loose line, and the mission says DONE
 
@@ -110,7 +234,7 @@ The question about arms that stopped early began with "The dart holds", also whe
 not in the ground. With `tail_up` it now begins "The dart says ANCHORED, but it may not hold, and". One test was added
 (`jetson/tests/test_arms_halfway.py`). Nothing else in `jetson/` changed. The fast tests after the change: 580 passed.
 
-## Whole missions
+### Whole missions
 
 "Hurried" takes the way forward each time. "Careful" takes "Release and reshoot" each time it is offered. The ground stays the same
 for every shot.
@@ -133,7 +257,7 @@ for every shot.
 | `b_stall4_careful` | 5 N | 4 shots, no tow, reshoot limit |
 | `d_half_spin_careful` | 20 N | 4 shots, no tow, reshoot limit |
 
-## How this was tested, and how far to trust it
+### How this was tested, and how far to trust it
 
 - `systest/hard_ground_sim.py` builds a copy of the dart simulator with limits per drill. The dart program is the one in
   `firmware/dart/`, unchanged. `systest/hard_ground.py` runs the dart alone (`--dart`) and the missions (`all`). It is not part of

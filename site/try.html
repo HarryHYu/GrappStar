@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Try the numbers, GrappStar</title>
-<meta name="claude:search" content="A question page for rover teams, would any of this help my robot, which answers with one of four ways or an honest no, and shows the pull needed against the hold. Below it an interactive calculator for GrappStar: pick the number of springs, the rail angle, the soil, a rover's mass, the slope and what its wheels still manage, and see the throw and the pull drawn to scale. It could also be found as a simulator, a playground or a what if tool. A field scene in side view with an orange rope.">
-<meta name="description" content="Would any of this help your robot? Pick its weight, the ground and the slope, and see what our sums say. Below it, a small working model of the launcher.">
+<meta name="claude:search" content="A question page for rover teams, will an anchor free my rover, which answers with no machine needed, nobody knows, or too weak, and shows the pull needed against the hold as ranges. Below it an interactive calculator for GrappStar: pick the number of springs, the rail angle, the soil, a rover's mass, the slope and what its wheels still manage, and see the throw and the pull drawn to scale. It could also be found as a simulator, a playground or a what if tool. A field scene in side view with an orange rope.">
+<meta name="description" content="Will an anchor free your rover? Pick its weight, its wheels and the ground, and see what our sums say, and what nobody knows. Below it, a small working model of the launcher.">
 <meta name="theme-color" content="#141210">
 <link rel="icon" href="media/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="css/fonts.css">
@@ -18,32 +18,37 @@
 <a class="skip" href="#main">Skip to the text</a>
 <header class="bar">
   <a class="name" href="index.html">GrappStar</a>
-  <button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+  <button class="menu" type="button" aria-expanded="false" aria-controls="nav" onclick="var n=document.getElementById('nav'),o=n.classList.toggle('open');this.setAttribute('aria-expanded',o);this.textContent=o?'Close':'Menu'">Menu</button>
   <nav id="nav" aria-label="Pages"><ul><li><a href="dart.html">Dart</a></li><li><a href="launcher.html">Launcher</a></li><li><a href="films.html">Films</a></li><li><a href="proof.html">Proof</a></li><li><a href="why.html">Why</a></li><li><a href="build.html">Build</a></li><li><a href="next.html">Next</a></li><li><a href="try.html" aria-current="page">Try it</a></li></ul></nav>
   <div class="tow" aria-hidden="true"></div>
 </header>
 <main id="main">
 <section class="band sky ask" id="ask">
-  <div class="in"><div class="head" style="margin-bottom:22px"><h1>Would any of this help my robot?</h1>
-    <p class="lead">Tell us about your robot, and we say honestly what our sums say. Everything is calculated. Nothing on this page has been built or tested, except today's launcher in parts.</p>
-    <noscript><div id="plain"><h2 style="margin-top:34px">This page calculates, so it needs JavaScript</h2><p class="lead" style="margin:14px 0">Here are its three answers for one robot: 3 kg, dry sand, level ground, wheels that turn slowly.</p>
-      <ul class="rows lead"><li><b>Stuck now?</b> On paper, yes: throw a scoop with the light launcher. It works while the pull stays under 0.53 of the weight. We would still not build this next.</li>
-      <li><b>Starts to slip?</b> Stop now, and drive back the way you came.</li>
-      <li><b>Not yet?</b> First: stop at the first slip and drive back. Besides that, on paper: lay out a scoop by hand before you drive in. It works while the pull stays under 0.62 of the weight.</li></ul>
+  <div class="in"><div class="head" style="margin-bottom:22px"><h1>Will an anchor free my rover?</h1>
+    <p class="lead">Tell us how it is stuck, and we say what our sums say. Often that is: no machine needed, or nobody knows. Everything is calculated or guessed. We have measured nothing.</p>
+    <div class="howhard"><h2>"My rover weighs 5 kg and sits in dry sand to the axles. How hard must I pull?"</h2>
+      <p>Its wheels turn: <b>about 1.5 kg on a luggage scale, careful 3 kg.</b> They do not turn: <b>about 6.5 kg.</b> It could be anything from 0 to 4 kg, or from 4 to 11.5.</p>
+      <p><b>A guess, nobody we found has measured it.</b> <a href="#sheet-how-hard">Where the numbers come from, two pages</a></p></div>
+    <noscript><div id="plain"><h2 style="margin-top:34px">This page calculates, so it needs JavaScript</h2><p class="lead" style="margin:14px 0">Here is its answer for one rover: 3 kg, four smooth wheels, sunk to their middle in dry sand.</p>
+      <ul class="rows lead"><li><b>Can somebody walk to it?</b> Then no machine is needed. Stop the wheels, then one short, slow try straight back. Still stuck: lift it out or pull by hand.</li>
+      <li><b>Nobody can go?</b> No anchor of ours is clearly enough. Whether the scoop, the screw, the stick or our dart would do it, nobody knows.</li></ul>
       <p style="margin-top:16px"><a href="next.html#who">More numbers are on the page What comes next</a></p></div></noscript></div></div>
-  <div class="tell"><svg class="draw" id="r-pic" viewBox="0 0 720 270" role="img" aria-label="Your robot"></svg><noscript><p class="capn">This drawing needs JavaScript. It shows: Your robot</p></noscript><p id="r-say" aria-live="polite"></p></div>
+  <div class="tell"><svg class="draw" id="r-pic" viewBox="0 0 720 270" role="img" aria-label="Your rover"></svg><noscript><p class="capn">This drawing needs JavaScript. It shows: Your rover</p></noscript><p id="r-say" aria-live="polite"></p></div>
   <div class="in">
     <div class="knobs">
-      <fieldset class="seg"><legend>Is it stuck already?</legend><div><label><input type="radio" name="r-state" id="r-state-stuck" value="stuck" checked><span>Stuck now</span></label><label><input type="radio" name="r-state" id="r-state-slip" value="slip"><span>Starts to slip</span></label><label><input type="radio" name="r-state" id="r-state-ahead" value="ahead"><span>Not yet</span></label></div></fieldset>
-      <fieldset class="seg wide2"><legend id="r-where">What ground is it stuck in?</legend><div><label><input type="radio" name="r-ground" id="r-ground-sand" value="sand" checked><span>Dry sand</span></label><label><input type="radio" name="r-ground" id="r-ground-damp" value="damp"><span>Damp sand</span></label><label><input type="radio" name="r-ground" id="r-ground-bed" value="bed"><span>Freshly dug</span></label><label><input type="radio" name="r-ground" id="r-ground-loam" value="loam"><span>Settled soil</span></label><label><input type="radio" name="r-ground" id="r-ground-lawn" value="lawn"><span>Lawn</span></label><label><input type="radio" name="r-ground" id="r-ground-hard" value="hard"><span>Hard ground</span></label></div></fieldset>
-      <label class="c" for="r-mass"><span>My robot weighs <output class="v" for="r-mass"></output></span><input id="r-mass" type="range" min="1" max="20" step="1" value="3"></label>
-      <label class="c" for="r-slope"><span>Uphill by <output class="v" for="r-slope"></output></span><input id="r-slope" type="range" min="0" max="15" step="1" value="0"></label>
-      <fieldset class="seg wide2"><legend>Its wheels, while the winch pulls</legend><div><label><input type="radio" name="r-wheels" id="r-wheels-turn" value="turn" checked><span>Turn slowly</span></label><label><input type="radio" name="r-wheels" id="r-wheels-locked" value="locked"><span>Are locked</span></label></div></fieldset>
-      <div><label class="c" for="r-share"><span>Pull to move it, as a share of its weight <output class="v" for="r-share"></output></span><input id="r-share" type="range" min="0" max="3" step="0.05" value="0.3"></label><button class="btn line" id="r-again" type="button" hidden>Back to our guess</button></div>
+      <fieldset class="seg wide2"><legend>How is it stuck?</legend><div><label><input type="radio" name="r-how" id="r-how-half" value="half" checked><span>Wheels sunk to their middle</span></label><label><input type="radio" name="r-how" id="r-how-level" value="level"><span>Wheels slip, not dug in</span></label><label><input type="radio" name="r-how" id="r-how-belly" value="belly"><span>Belly on the ground</span></label></div></fieldset>
+      <fieldset class="seg wide2"><legend>In what ground?</legend><div><label><input type="radio" name="r-ground" id="r-ground-dry" value="dry" checked><span>Dry sand</span></label><label><input type="radio" name="r-ground" id="r-ground-damp" value="damp"><span>Damp sand</span></label><label><input type="radio" name="r-ground" id="r-ground-bed" value="bed"><span>Freshly dug</span></label><label><input type="radio" name="r-ground" id="r-ground-settled" value="settled"><span>Settled soil</span></label><label><input type="radio" name="r-ground" id="r-ground-lawn" value="lawn"><span>Lawn</span></label></div></fieldset>
+      <label class="c" for="r-mass"><span>My rover weighs <output class="v" for="r-mass"></output></span><input id="r-mass" type="range" min="1" max="30" step="1" value="3"></label>
+      <label class="c" for="r-count"><span>Number of wheels <output class="v" for="r-count"></output></span><input id="r-count" type="range" min="2" max="8" step="1" value="4"></label>
+      <label class="c" for="r-high"><span>Wheel height <output class="v" for="r-high"></output></span><input id="r-high" type="range" min="4" max="40" step="1" value="10"></label>
+      <label class="c" for="r-wide"><span>Wheel width <output class="v" for="r-wide"></output></span><input id="r-wide" type="range" min="1" max="20" step="0.5" value="5"></label>
+      <fieldset class="seg"><legend>The wheels are</legend><div><label><input type="radio" name="r-ribs" id="r-ribs-0" value="0" checked><span>Smooth</span></label><label><input type="radio" name="r-ribs" id="r-ribs-1" value="1"><span>With ribs</span></label></div></fieldset>
     </div>
-    <div class="because"><div><h2>Pull against hold, calculated</h2><div class="holds" id="r-bars"></div><p id="r-why"></p></div>
-      <div><h2 id="r-head2">What decides it</h2><div id="r-more"></div></div></div>
-    <p class="small dim" style="margin-top:26px;max-width:52em">"On paper, yes" means that the anchor, the winch and the tipping leave half as much again in reserve. It is not a chance of anything real. The pull is the number that decides, and nobody has measured it: hang a scale on your stuck robot, pull level, and divide by its weight. Our sums end at 15 degrees. "Not yet" means loose dry sand ahead, and the anchor sits in the ground behind the robot.</p>
+    <div class="because"><div><h2>What to do</h2><div id="r-now"></div></div>
+      <div><h2>Pull against hold, calculated</h2><p class="small dim">Striped: the pull it needs. Solid: what the help gives, the line is the best guess. Good is when the solid bar lies right of the striped one. If they overlap, nobody knows.</p><div id="r-ways"></div></div></div>
+    <p class="small dim" id="r-note" style="margin-top:26px;max-width:52em"></p>
+    <p style="margin-top:18px;max-width:44em"><b>Not stuck yet?</b> Stop at the first slip and drive back the way you came. <a href="wheels-in-sand.html">Will it get stuck in dry sand at all?</a> A small calculator for your wheels, from tests that others published.</p>
+    <figure class="late"><img src="media/photo-ribs.webp" alt="Two wheels in sand: on the left a smooth black wheel that has dug itself in up to its axle, with a heap behind it. On the right the same wheel with an orange ring of ribs, which leaves a track" width="1240" height="698" loading="lazy" decoding="async"><figcaption>A smooth wheel digs itself in, one with ribs leaves a track. This is how we imagine it, not tested.</figcaption></figure>
   </div>
 </section>
 
@@ -52,14 +57,10 @@
     <div class="head" style="margin-bottom:26px"><h2>The details: today's launcher</h2>
       <p class="lead">Set it up, then throw. These are the project's own formulas, the same ones the drawings rest on. Everything here is calculated. No throw and no pull has been tested. Whether the drills get into the ground is the big open question, so the page asks it first.</p></div>
   </div>
-  <div class="field">
-    <svg class="draw scene" role="img" aria-label="Side view: on the left the throw on flat ground, on the right the rover on its slope with the rope to the dart"></svg><noscript><p class="capn">This drawing needs JavaScript. It shows: Side view: on the left the throw on flat ground, on the right the rover on its slope with the rope to the dart</p></noscript>
-    <div class="ctl"><div class="two-btn"><button class="btn hot throw" type="button">Throw</button><button class="btn line haul" type="button" hidden>If it gets in: pull</button></div><p class="verdict" aria-live="polite">Pick springs, ground and slope. Then press Throw.</p></div>
-  </div>
   <div class="in">
     <div id="bite" hidden>
       <div>
-        <label class="c" for="k-rope"><span>Rope pulls while it drills <output class="v" for="k-rope"></output></span><input id="k-rope" type="range" min="0" max="3" step="0.5" value="1"></label>
+        <fieldset class="seg"><legend>The long leg while it drills</legend><div><label><input type="radio" name="leg" id="leg-out" value="out" checked><span>Out in front, 90 seconds</span></label><label><input type="radio" name="leg" id="leg-back" value="back"><span>Folded, 25 seconds, as today</span></label></div></fieldset>
         <div class="push"></div>
       </div>
       <div class="fate"></div>
@@ -76,22 +77,26 @@
     </div>
     <div class="holds" id="gauge" hidden></div>
   </div>
+  <div class="field">
+    <svg class="draw scene" role="img" aria-label="Side view: on the left the throw on flat ground, on the right the rover on its slope with the rope to the dart"></svg><noscript><p class="capn">This drawing needs JavaScript. It shows: Side view: on the left the throw on flat ground, on the right the rover on its slope with the rope to the dart</p></noscript>
+    <div class="ctl"><div class="two-btn"><button class="btn hot throw" type="button">Throw</button><button class="btn line haul" type="button" hidden>If it gets in: pull</button></div><p class="verdict" aria-live="polite">Pick springs, ground and slope. Then press Throw.</p></div>
+  </div>
 </section>
 
 <section class="band loam ground">
   <div class="in two">
     <div class="head" style="margin:0"><h2>What the sums do</h2></div>
     <div>
-      <p><b>The throw</b> pushes a 255 g dart and a 152 g sled with springs as we guess them, because nobody has measured them yet, lets a drum speed up, and pulls a rope through the air behind the dart. On the real launcher the rail is fixed at 34 degrees. The slider shows why: between 30 and 42 it hardly matters.</p>
+      <p><b>The throw</b> pushes a 255 g dart and a 152 g sled with springs as we guess them, because nobody has measured them yet, lets a drum speed up, and pulls a rope through the air behind the dart. On the launcher we have drawn the rail is fixed at 34 degrees. The slider shows why: between 30 and 42 it hardly matters.</p>
       <p><b>The pull</b> is what the rope must carry to move the rover slowly:</p>
       <p class="formula">pull = mass x 9.81 x (sin slope + 0.2 x cos slope)</p>
       <p>minus whatever the wheels still manage. The 0.2 is a guess for wheels that roll freely through soft ground. Wheels held still by their gears need four to five times as much drag in dry sand.</p>
-      <p><b>The first 2 cm</b> decide whether there is any hold at all. No motor pushes the drills in. The dart's own weight gives each one 0.2 N, a soft pull on the rope up to about 1.8. The slider ends at 3 N, because then the nose starts to lift. Two sums made separately say what the ground needs. Since 24 December both use what other people measured about turning tips, and both count the same thing: a drill past 2 cm after 90 seconds. They still disagree about the soil itself. Past 2 cm is only the start: in settled garden soil the drills hardly ever get all the way in. Pull harder than about 1 N and the dart often slides away before it has bitten.</p>
-      <p>We say "probably gets in" if both sums give at least 5 of 10, and "probably stays out" if both give 2 or less. Everything else is an open question. A twenty minute test by hand decides it.</p>
+      <p><b>The first 2 cm</b> decide whether there is any hold at all. No motor pushes the drills in. The dart's own weight gives each one about 0.25 N, like 26 g resting on it. With the long leg out in front it is almost twice as much, 47 g. The dart's program does not swing the leg out yet, so you can pick both. A gentle pull on the rope would help a little more, but the winch cannot pull so gently. Two sums made separately say how often the drills get past 2 cm. Both use what other people measured about turning tips. They still disagree about the soil itself. "Settled garden soil" means moist soil here. A third sum, made later on its own, says 17 to 33 of 100 there, so all three together say roughly 10 to 30. In lawns it is 4 to 11, in dry ground hardly ever. Past 2 cm is only the start: in settled garden soil the drills get all the way in in 0 or 1 of 100 places.</p>
+      <p>We say "probably gets in" if both sums give at least 50 of 100, and "probably stays out" if both give less than 25. Everything else is an open question. A twenty minute test by hand decides it.</p>
       <p><b>The hold</b> is a range for each kind of ground, from a sum with a wedge of soil in front of two leaning drills. It ran with 200 random soils of each kind. <b>It counts only if the drills get into the ground,</b> so it stays hidden until you press "If it gets in: pull". This is the weakest part of the whole model. Only a luggage scale in the garden can settle it.</p>
-      <p><b>The tipping</b> was found only on 23 December. The rope leaves the launcher 55 cm above the ground, so it also pulls the rover on to its nose. For a rover of 5 kg with the launcher on top that happens at about 27 N, for 10 kg at about 40. The sum here takes wheels 30 cm apart, front to back. A longer rover stands better, and two wooden sticks 20 cm ahead of the front wheels more than double the limit.</p>
-      <p>The launcher weighs about 6 kg empty and about 6.6 kg with battery and dart, so the slider starts at 7.</p>
-      <p><b>The program sets a limit too.</b> With the dart 2 m away it pulls with 40 N on three springs, 27 on two and 14 on one, because a steep rope would push the sled off its stop. On request it aims at 50 N at most. A short, stiff rope can overshoot by 10 to 18 N. Turning the wheels slowly helps. How much, we will measure.</p>
+      <p><b>The tipping</b> was found only on 23 December. The rope leaves the launcher 55 cm above the ground, so it also pulls the rover on to its nose. For a rover of 5 kg with the launcher on top that happens at about 27 N, for 10 kg at about 40. The sum here takes wheels 30 cm apart, front to back. By the same sum a longer rover stands better, and two wooden sticks 20 cm ahead of the front wheels more than double the limit.</p>
+      <p>By the drawings the launcher weighs about 6 kg empty and about 6.6 kg with battery and dart, so the slider starts at 7.</p>
+      <p><b>The program sets a limit too.</b> With the dart 2 m away it pulls with 40 N on three springs, 27 on two and 14 on one, because a steep rope would push the sled off its stop. On request it aims at 50 N at most. A short, stiff rope can overshoot by 10 to 18 N. Turning the wheels slowly should help. If it does, and how much, we will measure.</p>
       <p class="small dim">The throw is a copy of the project's Python model, line by line. 24 throws, six pull limits and twelve tipping cases were compared with the project's own sums, and they agree. The numbers for the first 2 cm are read out of both sums and compared too.</p>
     </div>
   </div>

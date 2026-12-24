@@ -42,17 +42,17 @@ The same thing said in how many of the 29 long sheets, and on how many thin page
 | Drill by hand | mm after 10 and after 20 turns, moist or dry, what happened at the pull, point whole | mm at 40 turns, "going", kg where it is pulled |
 | Garden | place, jar (two numbers), speed, thumb test in words, kg of the 2 litres | slip number, kg, how it ended, order, soil, last rain |
 | Rod in the soil | the ring at 100 mm, the place | 30 and 60 mm at 10 spots, own weight, pulled out at 3 spots |
-| Four drill ends | order in the round, 10 and 20 turns, the whole second table for the bed | mm at 40 turns |
-| Cart in salt | tin, material, thread check | 16 numbers |
-| Small scoops | plough, plate, block, two more scoops, thread check | the scoop, 5 numbers |
+| Four drill ends | the whole short page, since 24 December: envelope 2, sheet 10 has the form | nothing |
+| Cart in salt | all of it: no later step uses it | nothing |
+| Small scoops | all pulls with grams, the drops from 1 m | ten drops, and if needed ten and ten by hand: Y or N |
 | Sand | kg at the end, place, sand depth, dry days | highest kg, how it ended, wheels, weight |
 
 ## What got lost, on purpose
 
-1. **Sand: the pulls with wheels TURNED by a helper.** They decide if a machine for a 3 kg rover is possible. The thin page only answers "locked against free" and says where the rest stands. This is the biggest loss.
+1. Sand: the kilos at the end of a pull and the half speed pulls. **The pulls with wheels turned by a helper are back in since 24 December:** they decide if a machine for a 3 kg rover is possible ([DOES_IT_DECIDE.md](../../review/attack_beginner/DOES_IT_DECIDE.md)).
 2. Drill in the bed with 300 g (3 tries). No door needs it.
 3. Rod: hardness at 100 mm. The drill is only 6 cm long.
-4. Salt: whether another shape beats the scoop (the drops of the small scoop are in, since they decide on the big print), and grams turned into a wheel share without the thread check (the ratio does not need it).
+4. Salt: whether another shape beats the scoop, and the small cart, blocked against turning. Three readers played the evening: both cost the time of the only part that decides ([THE_SALT_EVENING.md](../../review/attack_beginner/THE_SALT_EVENING.md)).
 5. Garden: the jar test, the soil sample, the thin rod and the litre of soil in the break (new since tonight, 10 minutes), rounds 13 to 15 straight up, the third morning after "not decided".
 6. All our own guesses beside the forms. They stay in the long sheets, dated before the first test. The student writes his own guess first.
 7. The small red screw, the electronics evenings, the ten questions to the dart: free hours, long sheets.
@@ -62,7 +62,6 @@ The same thing said in how many of the 29 long sheets, and on how many thin page
 Programs, not people. Only the twelve pages, and something went wrong on every day: stone, broken screw, scale off, friend missing, drill stops at 17 mm, rain at night, only sugar, wet sand. Both kept every stop number, ran no motor, split no round, chose the right door and did not let the helper read the films. What went wrong, and is back in:
 
 - The drill can go 6 cm deep, but without cable plans only 5 cm are allowed. The long drill sheet does not say it either.
-- The cart "runs away" in the salt: does it count? (yes)
 - Sugar or dry sand instead of salt. Watering cans "this evening". More slips for day two. Wrong way round. Point snapped. Door HALF: which ground. Bent end: go on without that one.
 - **Nobody, also no long sheet, says how a piece comes out that still sits at 15 kg.** New: cord off first, then dig it out or turn the screw back, never yank.
 
@@ -89,4 +88,4 @@ Played again afterwards, once with both competitions and once with only Diamond:
 
 ## Only Diamond
 
-[ONLY_DIAMOND.pdf](ONLY_DIAMOND.pdf): one page to lay on page 1. The test pages fit unchanged. What did not fit: sand on 2 or 3 and on 9 or 10 January instead of once, so the cart is printed on 30 and 31 December and the big scoop before the second morning, and the short form for that morning was missing.
+[ONLY_DIAMOND.pdf](ONLY_DIAMOND.pdf): one sheet, two sides. The front lies on page 1, the back is the second sand morning. The test pages fit unchanged. What did not fit: sand on 2 or 3 and on 9 or 10 January instead of once, so the cart is printed on 30 and 31 December and the big scoop before the second morning, and the short form for that morning was missing.

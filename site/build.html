@@ -18,13 +18,13 @@
 <a class="skip" href="#main">Skip to the text</a>
 <header class="bar">
   <a class="name" href="index.html">GrappStar</a>
-  <button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+  <button class="menu" type="button" aria-expanded="false" aria-controls="nav" onclick="var n=document.getElementById('nav'),o=n.classList.toggle('open');this.setAttribute('aria-expanded',o);this.textContent=o?'Close':'Menu'">Menu</button>
   <nav id="nav" aria-label="Pages"><ul><li><a href="dart.html">Dart</a></li><li><a href="launcher.html">Launcher</a></li><li><a href="films.html">Films</a></li><li><a href="proof.html">Proof</a></li><li><a href="why.html">Why</a></li><li><a href="build.html" aria-current="page">Build</a></li><li><a href="next.html">Next</a></li><li><a href="try.html">Try it</a></li></ul></nav>
   <div class="tow" aria-hidden="true"></div>
 </header>
 <main id="main">
 <section class="shot side">
-  <img src="media/head-build.webp" alt="The finished launcher on a dark floor: grey plate and rail, blue gears, a silver motor, the dart on top" width="1920" height="1080" fetchpriority="high"><video class="bg" data-src="media/films/head-build.mp4" data-small="media/films/head-build_small.mp4" muted data-once playsinline preload="none" aria-hidden="true" tabindex="-1"></video><button class="btn hush" type="button" hidden>Pause</button>
+  <img src="media/head-build.webp" alt="The launcher as a computer drew it, on a dark floor: grey plate and rail, blue gears, a silver motor, the dart on top" width="1920" height="1080" fetchpriority="high"><video class="bg" data-src="media/films/head-build.mp4" data-small="media/films/head-build_small.mp4" muted data-once playsinline preload="none" aria-hidden="true" tabindex="-1"></video><button class="btn hush" type="button" hidden>Pause</button>
   <div class="in"><h1>One hobby printer, one kind of screw</h1>
     <p class="lead">Everything that is not bought comes out of one printer. The order below lets mistakes show up in cheap plastic first, before the strong plastic and before the springs.</p></div>
   <p class="made">Computer picture, calculated, not filmed. The whole launcher in 12 seconds</p>
@@ -33,7 +33,7 @@
 <section class="band topsoil ground">
   <div class="in">
     <div class="head"><h2>Print in this order</h2>
-      <p class="lead">Bars show hours on the printer. The first plate has been running since 23 December 2026.</p></div>
+      <p class="lead">Bars show hours on the printer. The first plate is printed.</p></div>
     <ol class="prints" id="prints">
       <li class="pla" style="--h:9.75"><b>The plastic test dart</b><span>Every hard part of the dart on one plate, in plain plastic. Finds out what fits.</span><i>9 h 45</i></li>
       <li class="tpu" style="--h:0.67"><b>The dart's soft parts</b><span>A rubbery nose and two battery clamps.</span><i>40 min</i></li>
@@ -46,15 +46,16 @@
       <li class="cf" style="--h:5"><b>The parts on the motor, strong</b><span>Last of all.</span><i>5 h</i></li>
     </ol>
     <p class="key" style="margin-top:22px"><span><i class="sw pla"></i>plain plastic</span><span><i class="sw tpu"></i>rubbery plastic</span><span><i class="sw cf"></i>nylon with carbon fibre</span></p>
+    <figure class="late"><img src="media/photo-parts.webp" alt="The printed parts of the dart laid out on white paper on a wooden table: black frame, orange drills and nose, grey covers, small arms. Around them a soldering iron, a cup, safety glasses, tweezers and a phone on a stand" width="1920" height="1080" loading="lazy" decoding="async"><figcaption>The parts of one dart on a table, before they go together. Computer picture from the drawings, not a photograph.</figcaption></figure>
     <p class="m dim" style="margin-top:26px">The launcher is 142 hours in 15 plates. The real dart comes after the test dart has shown what to change: 10.2 hours, 6.6 of them for the strong black parts.</p>
-    <p class="m" style="margin-top:14px"><b>Ready to print.</b> For all 15 plates of the launcher and for the dart's soft parts there is a file that opens in Bambu Studio with every setting inside. They lie in the project folder, in base/print_sets/ready, and are made for a Bambu Lab X2D.</p>
+    <p class="m" style="margin-top:14px"><b>Ready to print.</b> For all 15 plates of the launcher and for the dart's soft parts there is a file that opens in Bambu Studio with every setting inside. They lie in the project folder, in base/print_sets/ready, and cannot be loaded from this site. They are made for a Bambu Lab X2D.</p>
   </div>
 </section>
 
 <section class="band sand ground g2">
   <div class="in two">
     <div class="head" style="margin:0"><h2>What the parts cost</h2>
-      <div class="num" style="margin-top:14px"><small style="margin:0 .15em 0 0">A$</small><span data-roll>956</span></div>
+      <div class="num" style="margin-top:14px"><small style="margin:0 .15em 0 0">A$</small><span>956</span></div>
       <p class="lead">for what ends up in one launcher and one dart. At the till it is A$1,211, because shops sell whole rolls and packs. Two kinds of plastic were in a sale. At normal prices the till says about A$1,420.</p>
       <p class="small dim">Shop prices of December 2026, a third of them seen only in a search and not on the shop's own page. No postage, labour, power, tools or failed prints. The rover's own computer and camera would bring it to about A$2,275.</p></div>
     <div><h3>The five most expensive things, at the till</h3>
@@ -73,7 +74,7 @@
 <section class="band clay ground g3" id="safety">
   <div class="in">
     <div class="head"><h2>15 joules can take out an eye</h2>
-      <p class="lead">That is what three drawn springs hold. The dart leaves with about 7 of them, and the sled can break a finger. So these rules stand before every test. They are the short list. The test day card further down has all of them, and with one empty box on it there is no shot.</p></div>
+      <p class="lead">That is what three drawn springs hold, by our sums. The dart should leave with about 7 of them, and the sled can break a finger. So these rules stand before every test. They are the short list. The test day card further down has all of them, and with one empty box on it there is no shot.</p></div>
     <ul class="screws rules">
       <li><b>The yellow plug in the motor's battery wire is the emergency switch.</b> It hangs outside the box, with a string of 3 metres on it. One pull and the motor has no current. A drawn launcher stays loaded, though.</li>
       <li>The launcher counts as loaded from the moment the draw begins.</li>
@@ -102,7 +103,7 @@
       <li><a href="#sheet-test-sheets"><img src="media/paper-tests.webp" alt="" width="424" height="600" loading="lazy"><b>Test sheets</b><span>Ten tests from soil to springs, with the guesses printed beforehand.</span></a></li>
       <li><a href="#sheet-mounting-sheet"><img src="media/paper-mount.webp" alt="" width="424" height="600" loading="lazy"><b>The launcher on the rover</b><span>Where it goes, which screws, and the tipping test. One page.</span></a></li>
       <li><a href="#sheet-test-day-card"><img src="media/paper-day.webp" alt="" width="424" height="600" loading="lazy"><b>Test day card</b><span>What is checked, in which order, before each shot. One page.</span></a></li>
-      <li><a href="#sheet-table-test"><img src="media/paper-weekend.webp" alt="" width="424" height="600" loading="lazy"><b>Kitchen table test</b><span>Seven tiny anchors, a baking tin and salt: which shape digs in? One page.</span></a></li>
+      <li><a href="#sheet-table-test"><img src="media/paper-weekend.webp" alt="" width="424" height="600" loading="lazy"><b>Does the small scoop bite?</b><span>Ten drops into a tray of salt decide if the big scoop gets printed. One page.</span></a></li>
       <li><a href="#sheet-hazards"><img src="media/paper-hazard.webp" alt="" width="424" height="600" loading="lazy"><b>What can go wrong</b><span>Every danger we could think of, from the printer to the shelf. 4 pages.</span></a></li>
     </ul>
   </div>

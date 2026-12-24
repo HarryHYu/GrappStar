@@ -1,0 +1,36 @@
+1. HOW HARD CAN IT PULL? motor guess 6 N m at the white wheel (4.5 to 12)
+   full drum (27 mm)      motor held still  131 /  175 /  350   program: trips at 40, never over 50
+                          2 bits of filament in the small gear cut at  104 to  149
+                          1 bit  of filament in the small gear cut at   52 to   74
+   nearly empty (20 mm)   motor held still  177 /  236 /  472   program: trips at 40, never over 50
+                          2 bits of filament in the small gear cut at  141 to  202
+                          1 bit  of filament in the small gear cut at   71 to  100
+
+2. THE CHAIN, lowest first
+   3-14 / 10-28 / 20-60   soil lets go: dry sand / dug bed / settled soil                                dart comes out, drills and all, back along the rope
+   22 / 27 / 40 / 53      rover tips onto its nose, 3 / 5 / 10 / 15 kg, level, 30 cm between axles       rover falls forward, slowly. Rope goes slack
+   20-44 / 40-88          drill's sleeve, 17 mm from its open end, one drill alone / both (SLEEVE_OWN.md) drill stays in the ground, dart without it flies back
+   104-202                bits of filament in the small gear, two (today)                                drum turns free, rope goes slack. Nothing flies: the GOOD fuse
+   124-250                rope post in the dart, limit 124 (ends held firmly: 250)                       dart stays in the ground, the bare rope end whips back
+   208                    arms' stop, black                                                              never before the others
+   about 390              winch's three equal gears, PLA, factor 1.7 at 251 N on the drum                never, as long as filament is in
+   270-330                rope at its knot (667 N new; a knot leaves about 40 to 50 %, G)                never, as long as filament is in
+   about 560              two screws of the winch frame, 247 N each at 251 N, insert holds 600           never
+   over 700               motor plate, factor 6.7 at the filament's limit                                never
+   sleeve: 20 MPa to 30 MPa, the dart team's sum, the lower of two. Post: the design limit (20 MPa across the layers) to ends built in
+
+3. WHAT FLIES, AND HOW FAST. Rope 9 m, energy as in HAZARD_ANALYSIS (0.6 J at 50 N, grows with the square)
+    40 N:  0.4 J, dart, soil lets go at the program's limit   1.7 m/s
+    60 N:  0.9 J, dart, best soil                             2.6 m/s
+    60 N:  0.9 J, dart less one drill                         2.7 m/s
+    88 N:  1.9 J, dart less one drill                         3.9 m/s
+   150 N:  5.4 J, dart, hard root, program dead               6.5 m/s
+   200 N:  9.6 J, dart, program dead                          8.7 m/s
+
+4. ONE BIT OF FILAMENT IN PLACE OF TWO: does it still do the work? Load on the small gear in N m, one bit holds 1.35 to 1.92
+   draw 1 spring          0.61   one bit: factor 2.2 to 3.1   two bits: 4.4 to 6.3
+   draw 2 springs         1.22   one bit: factor 1.1 to 1.6   two bits: 2.2 to 3.2
+   draw 3 springs         1.80   one bit: factor 0.7 to 1.1   two bits: 1.5 to 2.1
+   pull 30 N, full drum   0.86   one bit: factor 1.6 to 2.2   two bits: 3.1 to 4.5
+   pull 40 N, full drum   1.14   one bit: factor 1.2 to 1.7   two bits: 2.4 to 3.4
+   pull 50 N, full drum   1.43   one bit: factor 0.9 to 1.3   two bits: 1.9 to 2.7

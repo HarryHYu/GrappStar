@@ -48,6 +48,15 @@
    "q": "ordinary ground"
   },
   {
+   "job": "screw",
+   "days": [
+    "2026-12-26",
+    "2026-12-26"
+   ],
+   "paper": "thin",
+   "q": "The small red screw, one hour"
+  },
+  {
    "job": "again",
    "days": [
     "2026-12-27",
@@ -75,13 +84,13 @@
    "q": "Garden, second morning."
   },
   {
-   "job": "salt",
+   "job": "drops",
    "days": [
     "2026-12-30",
     "2026-12-30"
    ],
    "paper": "thin",
-   "q": "Kitchen table, salt"
+   "q": "Kitchen table, scoop in salt"
   },
   {
    "job": "ends",
@@ -90,7 +99,8 @@
     "2026-12-31"
    ],
    "paper": "thin",
-   "q": "HALF or NO: four drill ends, early."
+   "q": "HALF or NO: four drill ends, early:",
+   "way": "both"
   },
   {
    "job": "dart",
@@ -180,7 +190,7 @@
    ],
    "way": "diamond",
    "paper": "diamond",
-   "q": "Sand, second morning: the scoop."
+   "q": "Sand, second morning: the scoop"
   },
   {
    "job": "film",
@@ -201,6 +211,16 @@
    "way": "both",
    "paper": "thin",
    "q": "Hand in Diamond."
+  },
+  {
+   "job": "sand2",
+   "days": [
+    "2027-01-23",
+    "2027-01-23"
+   ],
+   "way": "both",
+   "paper": "diamond",
+   "q": "Second sand morning"
   }
  ]
 }

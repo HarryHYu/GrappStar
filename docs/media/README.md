@@ -2,67 +2,78 @@
 
 Everything in this folder is a **computer picture of the design, not a photo**. The shapes are the real CAD files of the dart and the launcher that are in this repository (the same files the parts are printed from). Nothing of this version has been fired or tested in soil yet. The movements come from calculations, not from measurements.
 
+**Using one of these pictures or films somewhere else? Take these words with it: "Computer picture, not a photo. Nothing has been tested."** For a film: "Computer animation from our own calculation, not filmed." The tables below say what a picture shows, not what has happened.
+
 What we chose ourselves: the colours, how shiny the plastic is, the soil, the grass, the trees and the light. The motor and the small parts on the circuit boards are simple shapes in the right place and size. The dark block under the launcher only stands for "something that carries it". So does the plain dark rover in the second versions (names with a 2) and in g_home3: it is a stand-in, not a design of ours, and has the size of the rover in the moving model of our website.
 
-The launcher changed a little while the pictures were being made. i_build_launcher, j_gears and m_glass_launcher show its last shapes. In the older pictures and films the corner of the side plates, the two bridges on the deck, the sled's cross piece and the floor of the winch still have their earlier shape; the differences are a few millimetres.
+The launcher changed a little while the pictures were being made. i_build_launcher2, j_gears and m_glass_launcher show its last shapes. In the older pictures and films the corner of the side plates, the two bridges on the deck, the sled's cross piece and the floor of the winch still have their earlier shape; the differences are a few millimetres.
 
 ## Pictures
 
 | File | What it shows |
 |---|---|
-| hero.jpg | The dart holding in the soil, both drills in, the line tight. The launcher stands a few metres away, out of focus. The far part of the line is drawn thicker so that you can still see it. |
+| hero.jpg | How it should look: the dart in the soil, both drills in, the line tight. By our sums the drills mostly do not get in so far. The launcher stands a few metres away, out of focus. The far part of the line is drawn thicker so that you can still see it. |
 | hero_tall.jpg | The same scene as a tall picture, for phones. Here too the far part of the line is drawn thicker. |
-| launcher.jpg | The launcher drawn and ready to fire, with the dart in its half pipe. |
+| launcher.jpg | The launcher with its springs stretched, the dart in its half pipe. Not printed yet. |
 | launcher_motor.jpg | The launcher from the motor side, with its gears. |
 | winch.jpg | The winch with the line on its drum, close up. |
 | next_ways.jpg | Three drawings for the page "What comes next": the garden kit for the screw, the scoop, the light launcher. Drawn by `src/ways/export.py` and `src/ways/render.js` from the teams' own drawings. Nothing of it is built. |
-| flight.jpg | The dart in the air, seen from the front, the line behind it and the launcher on the ground below. The camera flies along, so the field is blurred. The far part of the line is drawn thicker so that you can still see it. |
-| drills.jpg | The dart in the soil from the side, with its leg swung over. |
-| dart_studio.jpg | The dart alone, folded the way it flies. |
+| flight.jpg | The dart in the air, as calculated, seen from the front, the line behind it and the launcher on the ground below. The camera flies along, so the field is blurred. The far part of the line is drawn thicker so that you can still see it. |
+| drills.jpg | How it should look: the dart in the soil from the side, with its leg swung over. |
+| dart_studio.jpg | The dart alone, folded the way it should fly. |
+| dart_table.jpg, dart_table_tall.jpg | Every piece of the plastic dart on a workbench, with the tools of one evening. Scene: `src/dart_table.py`. Nothing on the table is a photo. |
+| ribs.jpg, ribs_tall.jpg | Why wheels get ribs: left a smooth wheel that has dug itself in, right the same wheel with the ring of ribs. Wheel, axle and ring are the print files; hole, heap and track are drawn as we imagine them. **Not tested.** Scene: `src/ribs.py`. |
+| sticks.jpg, sticks_tall.jpg | Two sticks with printed shoes in front of the wheels: they should hold the rover when its own winch pulls hard on a high rope. Drawn, **not built, not tested**. |
+| scoop_beach.jpg | The small test cart on a beach, its cord on the 140 g scoop laid in the sand by hand. Posed by hand, not calculated; **not built, not tested**. |
+| winch_bench.jpg | The hand winch on the workbench, the cord goes to a luggage scale. Drawn, **not built, not tested**. |
+| winch_bench_tall.jpg | The same winch, upright for a phone. Drawn, **not built, not tested**. |
+| scoop_beach_tall.jpg | The cart and the scoop on the beach, upright for a phone. Posed by hand, not calculated; **not built, not tested**. |
+| first_drop.jpg, first_drop_tall.jpg | The dart hangs nose down on its cord over a dug bed, drills taped to the body, just before a drop from the hand. Drawn, **not dropped yet**. The plastic test dart has other colours. |
+| two_mornings.jpg, two_mornings_tall.jpg | The table before the garden test: empty form, pencil, luggage scale, water, the thick, the screw and the long stick. Drawn, **nothing pulled yet**. |
+| two_ways.jpg | Two stuck rovers in the sand: one pulls on a scoop laid down by hand (still without its coins), one on a plain wooden stick. Drawn, **nothing pulled yet**. |
+| one_hole.jpg | The first drill test: two printed drills, a pencil and the 1 cm hole on settled garden soil. The standing one needs a hand in real life. Drawn, **not tried yet**. |
+| first_week.jpg, first_week_tall.jpg | The three pieces of the first garden print on the printer's plate, tipped over, rims still on. Drawn, **not printed yet**. |
+| garden_pull.jpg, garden_pull_tall.jpg | A garden pull: stick, cord, scale. Drawn, **nothing pulled yet**, the scale's display is blank on purpose. |
+| table_test.jpg, table_test_tall.jpg | The small cart in a tin of salt, a paper cup is to pull it. Drawn, **not tried yet**. |
 | dart_exploded.jpg | The dart taken apart. The wires are left out. |
 | dart_cut.jpg | The dart cut open along the middle. The orange faces are where the shell is cut; the parts inside are whole. The drill on the near side is left out. The wires follow the paths worked out in the drawing: 47 of the 48; one very short one is missing. |
 | rover_hero.jpg | The loaded launcher on a stand-in rover, on a gentle slope of 8 degrees in low sun. The rover is not our design. |
-| rover_shot.jpg | The dart has just left the launcher (0.03 seconds before), the line runs out behind it. Seen from low beside the stand-in rover. The line is drawn thicker than it is. A clump of leaves floating above the trees was painted out by hand. |
-| drill_macro.jpg | One drill of the dart going into loose soil, from very near. The part you see is about 7 cm wide. The crumbs on the thread are put there by us for the picture; nobody has drilled into soil with this version yet. |
+| rover_shot.jpg | The calculated shot, 0.03 seconds after the dart has left the launcher, the line behind it. Seen from low beside the stand-in rover. The line is drawn thicker than it is. A clump of leaves floating above the trees was painted out by hand. |
+| drill_macro.jpg | How it should look: one drill of the dart going into loose soil, from very near. The part you see is about 7 cm wide. The crumbs on the thread are put there by us for the picture; nobody has drilled into soil with this version yet. |
 | launcher_night.jpg | The launcher alone in the dark, lit from behind. |
 | launcher_studio.jpg | The launcher alone. |
 | dart_cutout.png, launcher_cutout.png | The dart and the launcher with no background, to put on a page or a poster. |
 
 ## Films (folder film, 24 pictures a second, with computed sound)
 
+All of them are computer animations. The sentences say what one sees in the film. No real part has done any of it.
+
 | File | What it shows | Speed |
 |---|---|---|
-| a_draw.mp4 | The motor draws the three springs | much faster: 5 seconds in the film, about 60 seconds in the newest calculation |
-| b_shot.mp4 | The catch lets go, the dart leaves at about 7.2 m/s (three springs) | about 35 times slower |
-| c_flight.mp4 | The flight with three springs: 0.9 seconds, 4.8 m far, about 1.25 m high at the highest point | about 6 times slower |
-| c_flight2.mp4 | Second version of c_flight: the dart leaves the launcher on the stand-in rover, which gets smaller behind it; then the camera swings to its side. The deck of the rover is 13.5 cm above the ground, with that the flight is calculated again: 0.9 seconds, 4.8 m far, 1.34 m high at the highest point | about 6 times slower |
-| d_righting.mp4 | The dart lands on its back and the leg turns it over | landing slowed down, turning shown a little faster |
-| e_drills.mp4 | The drills swing down and drill in. In reality they turn about 60 times a minute and need 9 to 15 seconds | about 1.5 to 2.5 times faster |
-| f_pull.mp4 | The line goes tight and the launcher pulls itself towards the dart. The far part of the line is drawn thicker | first slow motion, then faster |
-| g_home.mp4 | The drills turn back, the dart lets go and is wound home | faster |
-| a_draw2.mp4 | Second version of a_draw, on the stand-in rover. The motor turns the big gear, the sled with the dart goes back and the springs get long until the hook holds the sled | much faster: 6 seconds in the film, about 45 seconds in the calculation used here, about 60 in the newest one |
-| b_shot2.mp4 | Second version of b_shot: the catch lets go and the dart leaves the launcher on the stand-in rover | about 35 times slower |
-| f_pull2.mp4 | Second version of f_pull, with the launcher on a stand-in rover. The line goes tight, then the launcher winds it in and the rover rolls 42 cm towards the dart, at about 11 cm a second. The winch is calculated to pull at only about 5. The ground is flat here | first slow motion, then about twice as fast as calculated |
-| g_home2.mp4 | Second version of g_home, seen from beside the rover: the drills turn back, the dart lets go and the winch pulls it home | faster |
-| d_righting2.mp4 | Second version of d_righting, in two parts, with a new landing. The dart hits the soil with its nose, jumps, tumbles and lies on its back. The leg pushes it over, folds in again, and the two drill arms turn it upright | The landing is shown at half speed, the leg and the arms 1 to 2 times faster than in the calculation, folding the leg 4 times faster. Where the picture changes, less than a second of lying still is left out |
+| c_flight2.mp4 | The flight with three springs. The dart leaves the launcher on the stand-in rover, which gets smaller behind it; then the camera swings to its side. The deck of the rover is 13.5 cm above the ground, with that the flight is calculated again: 0.9 seconds, 4.8 m far, 1.34 m high at the highest point | about 6 times slower |
+| e_drills.mp4 | The drills swing down and drill in. By our sums they turn about 60 times a minute and need 9 to 15 seconds, if the soil lets them in | about 1.5 to 2.5 times faster |
+| a_draw2.mp4 | The launcher on the stand-in rover. The motor draws the three springs: it turns the big gear, the sled with the dart goes back and the springs get long until the hook holds the sled | much faster: 6 seconds in the film, about 45 seconds in the calculation used here, about 60 in the newest one |
+| b_shot2.mp4 | The catch lets go and the dart leaves the launcher on the stand-in rover at about 7.2 m/s (three springs) | about 35 times slower |
+| f_pull2.mp4 | The launcher stands on a stand-in rover. The line goes tight, then the launcher winds it in and the rover rolls 42 cm towards the dart, at about 11 cm a second. The winch is calculated to pull at only about 5. The ground is flat here | first slow motion, then about twice as fast as calculated |
+| d_righting2.mp4 | In two parts. The dart hits the soil with its nose, jumps, tumbles and lies on its back. The leg pushes it over, folds in again, and the two drill arms turn it upright | The landing is shown at half speed, the leg and the arms 1 to 2 times faster than in the calculation, folding the leg 4 times faster. Where the picture changes, less than a second of lying still is left out |
 | e_drills2.mp4 | Second version of e_drills, in two parts: first the dart, the line and the stand-in rover far behind, then one drill from near by. The arms swing down, the drills turn and cut their way into the soil | 6 seconds in the film, about 11 seconds in the calculation: twice as fast |
-| g_home3.mp4 | Third version of g_home, in two parts. First near the dart: the drills turn back, crumbs of soil fly, the arms fold in, and the line drags the dart away and leaves a small furrow. Then beside the stand-in rover: the dart arrives, is lifted by its tail, hangs, goes over the roller and slides down into the rail | 8 seconds in the film, about 41 seconds in the calculation. The parts run about 3 to 6.5 times faster. Where the picture changes, about 3 seconds (60 cm of the way) are left out |
-| h_build_dart.mp4 | The dart goes together: 10 seconds. It ends in the first picture of turn_dart | |
-| i_build_launcher.mp4 | The launcher goes together: 12 seconds | |
-| h_build_dart2.mp4, i_build_launcher2.mp4 | Second versions of both building films, in the order of the newer building page. Dart: battery board, sockets and capacitor go in before the batteries. Launcher: the right side plate stands on the big deck tile and gets its rails and gears there, then the launcher is lifted off, gets the soft bumpers, the sled and the winch, and is set down on both tiles. The springs still come last here | |
+| g_home3.mp4 | The way home from close by, in two parts. First near the dart: the drills turn back, crumbs of soil fly, the arms fold in, and the line drags the dart away and leaves a small furrow. Then beside the stand-in rover: the dart arrives, is lifted by its tail, hangs, goes over the roller and slides down into the rail | 8 seconds in the film, about 41 seconds in the calculation. The parts run about 3 to 6.5 times faster. Where the picture changes, about 3 seconds (60 cm of the way) are left out |
+| h_build_dart2.mp4 (10 seconds), i_build_launcher2.mp4 (12 seconds) | The dart and the launcher go together, in the order of the newer building page. The dart ends in the first picture of turn_dart. Dart: battery board, sockets and capacitor go in before the batteries. Launcher: the right side plate stands on the big deck tile and gets its rails and gears there, then the launcher is lifted off, gets the soft bumpers, the sled and the winch, and is set down on both tiles. The springs still come last here | |
 | j_gears.mp4 | The catch from close up. The near side plate, the motor and the winch are taken away and the near wall of the rail is cut open. The big gear pulls the toothed bar under the sled. One part of its front ring has no teeth: when that part comes round to the bar, nothing holds the sled any more and the springs pull it forward into the two soft bumpers | drawing about 2 times slower, without the pauses of the motor; the shot about 30 times slower |
-| k_glass.mp4 | The dart turns and its shell becomes clear like glass. Inside are the two batteries, the circuit boards with their wires and the four motors. Then the leg swings over, the arms go down and the drills make one turn. At the end the shell comes back. The first and the last picture fit together, so it can run in a circle | leg and arms faster than in reality, drills about as fast as when they drill |
-| m_glass_launcher.mp4 | The launcher turns and its plates, its rail and the gear stand become clear like glass. The motor turns the gears, the big gear pulls the sled back and lets it go, the dart flies off. Then the motor turns the other way: now the two gears of the sled stand still (a one-way bearing slips) and the winch pulls the line and the dart back in. At the end the plates come back. The first and the last picture nearly fit together (only the two drills jump by 20 degrees), so it can run in a circle | drawing much faster and without the pauses of the motor, the shot about 10 times slower, winding in much shorter: the drum turns about 5 times here, more often in reality; between the shot and the winding in there is a jump in time: the dart is left out for half a second and the line is only blended from flying to hanging. In about 30 pictures the line was cleaned or faded by hand, because the calculated line folded over itself and later swept past the camera. The springs, the gears and the times come from the calculation, slowed down |
+| k_glass.mp4 | The dart turns and its shell becomes clear like glass. Inside are the two batteries, the circuit boards with their wires and the four motors. Then the leg swings over, the arms go down and the drills make one turn. At the end the shell comes back. The first and the last picture fit together, so it can run in a circle | leg and arms faster than calculated, drills about as fast as calculated for drilling |
+| m_glass_launcher.mp4 | The launcher turns and its plates, its rail and the gear stand become clear like glass. The motor turns the gears, the big gear pulls the sled back and lets it go, the dart flies off. Then the motor turns the other way: now the two gears of the sled stand still (a one-way bearing slips) and the winch pulls the line and the dart back in. At the end the plates come back. The first and the last picture nearly fit together (only the two drills jump by 20 degrees), so it can run in a circle | drawing much faster and without the pauses of the motor, the shot about 10 times slower, winding in much shorter: the drum turns about 5 times here, more often in the calculation; between the shot and the winding in there is a jump in time: the dart is left out for half a second and the line is only blended from flying to hanging. In about 30 pictures the line was cleaned or faded by hand, because the calculated line folded over itself and later swept past the camera. The springs, the gears and the times come from the calculation, slowed down |
 | o_scoop_cut.mp4 | The scoop in dry sand, cut open from the side. The line pulls it to the left; it tips, bites, digs itself in, pushes sand up in front of it and then stands still. At the end the sand that holds it glows a little. Text: "The harder the line pulls, the deeper the scoop digs. Simulated, dry sand only, not tested." The words are not in the film itself | 6 seconds. The calculation has no real time: it only knows the way of the pull, 50 cm here |
-| p_drill_cut.mp4 | The dart on garden soil that is cut open along the near drill. The arms swing down, the drills turn in all the way, the line gets tight, and the wedge of soil that would have to give way is tinted. Text: "The drills turn in, and a whole wedge of soil has to give way. Calculated for a freshly dug garden bed, not tested." The words are not in the film itself | 6 seconds in the film; the drilling takes about 11 seconds in the calculation, shown about 3 times faster |
+| p_drill_cut.mp4 | The dart on garden soil that is cut open along the near drill. The arms swing down, the drills turn in all the way, the line gets tight, and the wedge of soil that would have to give way is tinted. Text: "The drills turn in, and a whole wedge of soil has to give way. A good case in freshly dug soil, from our own calculation: it works in about 6 to 21 of 100 such beds. Not tested." The words are not in the film itself | 6 seconds in the film; the drilling takes about 11 seconds in the calculation, shown about 3 times faster |
+| q_garden_round.mp4 | One pull of the garden test from start to end: hammer the thick stick in with a piece of soft wood on top, cord round its neck, towel over the cord, scale and ruler on the board, pull until it lets go, lay it on the cloth. Text: "How one garden pull goes. Drawn, not filmed." The hands are not drawn, so the loop and the hammer float. No sound | 10 seconds |
 | r_two_grounds.mp4 | The same dart with the same line on two grounds, both cut open. Left a freshly dug garden bed: the drill works itself in and the tail sinks down. Right settled garden soil with thin grass: the point gets about 5 mm deep, the drill turns in one place and the dart goes on standing on its drills. Text: "The same dart on two grounds: loose soil lets it in, settled soil does not. Calculated, not tested." The words are not in the film itself | 8 seconds for about 80 seconds of the calculation |
 | cut60.mp4 | About one minute out of all films, with short lines of text and a card at the end that says what is calculated and not tested | as in each film |
 | cut15.mp4 | 15 seconds out of the films above, with the words "Designed and simulated. Nothing has been fired yet." at the end | as in each film |
 | loop_dart.mp4, loop_dart_small.mp4 | One full turn of the dart, made small for the top of a web page (1920 and 1080 wide). The end leads into the start | |
-| loop_shot.mp4, loop_shot_small.mp4 | The shot and the flight as a loop; the end fades into the start. Only there if it was made | as in b_shot and c_flight |
 | turn_dart.mp4, turn_launcher.mp4 | One full turn, for a loop | |
 
-The lists in `src/cut15.py` and `src/cut60.py` are already those of the next cut, made only of the films with a 2 and g_home3; in cut15 the landing comes in three short pieces. As long as a_draw2, d_righting2 or e_drills2 is not finished, both scripts stop without changing anything, and the finished cut15 and cut60 are still made with a_draw, d_righting and e_drills. `src/loop.py` too takes the films with a 2; the finished loop_shot of 23 December is still made of b_shot and c_flight.
+The names keep their numbers. The first versions of eight films (a_draw, b_shot, c_flight, d_righting, f_pull, g_home, h_build_dart, i_build_launcher), the second way home (g_home2) and the loop of the shot (loop_shot) were taken out on 24 December 2026: newer films show the present parts, and nothing played the last two. `src/films.py` still knows them: the newer building films use their code, and the sound uses their names.
+
+The finished cut15 and cut60 are older than their lists: a_draw, d_righting and e_drills are still in them. The lists in `src/cut15.py` and `src/cut60.py` name only films with a 2 and g_home3, so the next cut has no old scene. Make both again when e_drills2 is there with drills that turn the right way; until then e_drills stays too. `src/loop.py shot` can make the loop of the shot again, out of the films with a 2.
 
 In the newer versions (names with a 2 or a 3) the line is orange and drawn thicker than it is, so that you can see it against the sky at any distance. The real line is 1 mm thick. The trees, the soil and the wheel tracks are made up.
 
@@ -70,15 +81,22 @@ In g_home3 the way of the dart comes from the calculation of the whole mission, 
 
 In e_drills2 the arms and the drills move as in the calculation of the whole mission. The soil is drawn: how high it comes up round the drills, and the few crumbs that jump, are made up.
 
-d_righting shows one calculated landing. In that calculation the dart afterwards tips to one side again and one drill arm has to push it flat; that last bit is not in the film. In the landing used for the other films the dart does not need the leg. Both landings were calculated with a slightly faster shot than our newest numbers.
+d_righting2 shows one calculated landing, with the dart's newest program (4.8) inside the calculation: the program itself decides when the leg and the arms move, and it says at the end that the dart is upright. `src/export_landing.mjs` works it out again. It is one of many landings on flat, even soil; a dart that lands on its side does not need the leg. The crumbs, the way the line falls and lies, and the last bit of flight before the first touch are drawn. No real dart has done this yet.
 
-d_righting2 shows another landing, with the dart's newest program (4.8) inside the calculation: the program itself decides when the leg and the arms move, and it says at the end that the dart is upright. `src/export_landing.mjs` works it out again. It is one of many landings on flat, even soil; a dart that lands on its side does not need the leg. The crumbs, the way the line falls and lies, and the last bit of flight before the first touch are drawn. No real dart has done this yet.
-
-h_build_dart and i_build_launcher follow the steps of the building page (`base/tools/build3d_steps.py`): every part comes in the way a hand would put it. The films were made with the page as it was on 23 December in the afternoon; since then the page has changed the order of a few steps (for example: the battery cells go in after the sockets, the soft bumpers go on before the sled). **For building, follow the page, not the films.** `src/check_build.py` measures whether a part goes through another one on its way. What is different from real building: many parts move at the same time; wires grow into place instead of being soldered; each drill's cap goes on once (in reality it comes off again for the leg); the launcher's springs go on at the end, when the motor side is there; some small things are left out, for example glue, grease and cable ties.
+h_build_dart2 and i_build_launcher2 follow the steps of the building page (`base/tools/build3d_steps.py`): every part comes in the way a hand would put it. The page can change after the films were made. **For building, follow the page, not the films.** `src/check_build.py` measures whether a part goes through another one on its way. What is different from real building: many parts move at the same time; wires grow into place instead of being soldered; each drill's cap goes on once (in reality it comes off again for the leg); the launcher's springs go on at the end, when the motor side is there; some small things are left out, for example glue, grease and cable ties.
 
 In j_gears the front ring of the big gear and the toothed bar have a lamp of their own, so that the part without teeth is easy to see. In reality both rings of that gear are the same black plastic. How far the bumpers are pushed in comes from the calculation; the exact shape of a squeezed bumper is simplified.
 
 The glass in k_glass is only a way to look inside: the real shell is black plastic with clear covers, the drills and the nose are orange plastic. Every part is in its place from the CAD files, the wires as in dart_cut.jpg. The dart floats in this film; in reality it never does.
+
+**p_drill_cut: what is calculated and what is drawn.** No drill of this dart has been in soil.
+
+* The dart is its CAD files. The arms go to 49.75 degrees, the drills turn 7.7 times, the tips end about 46 mm deep: from the calculation of the whole mission. The dart lies level here; there it leans by 4 degrees.
+* The film shows **freshly dug garden soil** and a try that goes well. By our newest sums (`docs/next_version/drill_bite/turning/TURNING.md`) the drills get all the way in in only about 6 to 21 of 100 such beds (the higher numbers need a gentle pull on the rope that the winch cannot hold yet), and past 2 cm in 31 to 71. In settled, moist garden soil they pass 2 cm in roughly 10 to 30 of 100, in lawns in 4 to 11, in dry ground hardly ever, and get all the way in in 0 or 1. (Corrected on 24 December: this page first said "reliably", from an older sum that only looked at the motors.)
+* Those newest sums also say that the arms first push the tail up, and that it sinks back while the drills go in. This film follows the older calculation of the whole mission, where the dart lies flat all the time.
+* The tinted wedge is the one of the holding sum (`kedge/soil/soil.py`: stickiness 2 kPa, friction 28 degrees, 13 kN/m3; both drills push out one wedge together): it slips at 56 degrees and comes out 31 mm in front of the tips. For such soil the sum gives about 17 N, likely 10 to 28 N. The sum counts this soil as whole; in the film one sees that the drills have cut through part of it. What that costs nobody has worked out.
+* The dart does not move when the line gets tight: the film shows a pull the soil can still hold.
+* Drawn, not calculated: the layers, stones and roots, how the soil is loosened and comes up a few millimetres, and the crumbs on the thread. The line is drawn 1.3 times as thick as it is.
 
 **o_scoop_cut: what is calculated and what is drawn.** Nothing of it has been tried in real sand.
 
@@ -114,12 +132,12 @@ The glass in k_glass is only a way to look inside: the real shell is black plast
 
 The farm makes the films without sound. `src/sound.py` computes the sound and puts it into a finished film:
 
-    kedge/.venv/bin/python docs/media/src/sound.py add b_shot      one film (add all: every film that is there)
-    kedge/.venv/bin/python docs/media/src/sound.py add f_pull2     a second version of a film: made like the first, with its own times from films.py
+    kedge/.venv/bin/python docs/media/src/sound.py add b_shot2     one film (add all: every film that is there)
+    kedge/.venv/bin/python docs/media/src/sound.py add f_pull2     made like the first version, with its own times from films.py
     kedge/.venv/bin/python docs/media/src/sound.py add o_scoop_cut  the scoop in dry sand: its times come from its own recipe, the note of the line from the calculated force
     kedge/.venv/bin/python docs/media/src/sound.py page            the shot in real time for the home page: site/media/sound/shot.mp3 and shot.ogg
     kedge/.venv/bin/python docs/media/src/sound.py check           measures all tracks
-    kedge/.venv/bin/python docs/media/src/sound.py look b_shot     draws the sound over the picture numbers
+    kedge/.venv/bin/python docs/media/src/sound.py look b_shot2    draws the sound over the picture numbers
 
 **The sound is computed, like the pictures. It is not a recording.** Nothing was downloaded; there are no samples. The program is in `src/sounds`:
 
@@ -145,4 +163,4 @@ The picture is copied, not made again; the program checks that it is the same bi
 
 `src/framing.py NAME` checks by numbers, for every frame, whether something is cut off at the edge of the picture.
 
-The program is Blender (as the Python module bpy 5.3.1, renderer Cycles). All surfaces, the soil and the sky are made by the scripts; no picture files from elsewhere are used. `src/data` holds the launcher's shapes and the movements (`src/data/final`: the last shapes, only for i_build_launcher and j_gears); `export_base.py`, `export_mission.py` and `export_build.py` make those again after a change of the design.
+The program is Blender (as the Python module bpy 5.3.1, renderer Cycles). All surfaces, the soil and the sky are made by the scripts; no picture files from elsewhere are used. `src/data` holds the launcher's shapes and the movements (`src/data/final`: the last shapes, only for j_gears and the first film of the launcher going together); `export_base.py`, `export_mission.py` and `export_build.py` make those again after a change of the design.

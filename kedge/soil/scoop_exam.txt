@@ -1,0 +1,47 @@
+measured by others, our two sums, sum / measured: over 1 = our sum is too hopeful
+
+UPRIGHT PLATE
+  steel plate 30 mm wide, from the surface to 10 mm, dry sand, after 25 cm                                        0.6 N | C    0.2  0.40 worse      | A    0.1  0.14 worse      
+  steel plate 30 mm wide, from the surface to 20 mm, dry sand, after 25 cm                                        1.8 N | C    1.1  0.60 within 2   | A    0.3  0.19 worse      
+  steel plate 30 mm wide, from the surface to 30 mm, dry sand, after 25 cm                                        3.7 N | C    2.7  0.72 within 1.5 | A    0.8  0.21 worse      
+  steel plate 30 mm wide, from the surface to 40 mm, dry sand, after 25 cm                                        6.5 N | C    5.2  0.80 within 1.5 | A    1.4  0.21 worse      
+  plate 38 x 25 mm, 51 mm deep, upright, poppy seeds, loose                                                       4.5 N | C    5.6  1.23 within 1.5 | A    1.2  0.27 worse      
+  plate 38 x 25 mm, 51 mm deep, upright, poppy seeds, packed                                                      8.9 N | C   21.3  2.40 worse      | A    1.3  0.15 worse      
+  plate 38 x 25 mm, 51 mm deep, upright, glass 0.3 mm, loose                                                      3.5 N | C    5.6  1.59 within 2   | A    2.8  0.79 within 1.5 
+  plate 38 x 25 mm, 51 mm deep, upright, glass 0.3 mm, packed                                                     6.7 N | C   12.4  1.84 within 2   | A    3.0  0.44 worse      
+  plate 38 x 25 mm, 51 mm deep, upright, glass 3 mm, packed                                                       3.9 N | C    5.0  1.28 within 1.5 | A    3.2  0.81 within 1.5 
+
+BLADE TILTED LIKE OUR SCOOP
+  plate 38 x 25 mm, 51 mm deep, 28 degrees, nose down, poppy seeds, loose                                         3.2 N | C    1.4  0.45 worse      | A    0.7  0.21 worse      
+  plate 38 x 25 mm, 51 mm deep, 28 degrees, nose down, poppy seeds, packed                                        6.3 N | C    2.6  0.42 worse      | A    0.7  0.12 worse      
+  plate 38 x 25 mm, 51 mm deep, 28 degrees, nose down, glass 0.3 mm, loose                                        2.5 N | C    2.1  0.85 within 1.5 | A    1.5  0.62 within 2   
+  plate 38 x 25 mm, 51 mm deep, 28 degrees, nose down, glass 0.3 mm, packed                                       4.8 N | C    3.3  0.69 within 1.5 | A    1.6  0.35 worse      
+  plate 38 x 25 mm, 51 mm deep, 28 degrees, nose down, glass 3 mm, packed                                         2.7 N | C    2.1  0.75 within 1.5 | A    1.7  0.63 within 2   
+
+BURIED PLATE, PULLED SLANTING UP
+  plate 152 x 152 mm, 152 deep, loose dry sand, pulled 40 degrees off straight up                               102.0 N | C  349.9  3.43 worse      | A  132.4  1.30 within 1.5 C with 33 degrees: 227 N, 2.23
+  plate 152 x 152 mm, 305 deep, loose dry sand, pulled 40 degrees off straight up                               363.0 N | C  912.3  2.51 worse      | A  264.2  0.73 within 1.5 C with 33 degrees: 618 N, 1.70
+  plate 152 x 152 mm, 457 deep, loose dry sand, pulled 40 degrees off straight up                               621.0 N | C 1710.1  2.75 worse      | A  396.0  0.64 within 2   C with 33 degrees: 1176 N, 1.89
+  plate 305 x 305 mm, 305 deep, loose dry sand, pulled 40 degrees off straight up                               601.0 N | C 2765.4  4.60 worse      | A 1063.8  1.77 within 2   C with 33 degrees: 1824 N, 3.04
+
+WHOLE ANCHOR
+  ship anchor model, blade 71 x 90 mm, loose Dr25                                                                26.0 N | C   24.5  0.94 within 1.5 | A   26.6  1.02 within 1.5 both sums were fitted to it
+  ship anchor model, blade 71 x 90 mm, Dr38                                                                      27.0 N | C   24.6  0.91 within 1.5 | A   28.8  1.06 within 1.5 both sums were fitted to it
+  ship anchor model, blade 71 x 90 mm, Dr55                                                                      27.0 N | C   26.2  0.97 within 1.5 | A   29.7  1.10 within 1.5 both sums were fitted to it
+  ship anchor model, blade 71 x 90 mm, dense Dr83                                                                22.0 N | C   34.1  1.55 within 2   | A   29.6  1.35 within 1.5 both sums were fitted to it
+  thrown plough 250 g, about 110 x 100 mm                                                                        75.0 N | C   80.4  1.07 within 1.5 | A   67.1  0.90 within 1.5 sum A was fitted to it
+  fixed anchor, blade 152 x 152 mm, buried 152 mm deep, loose dry sand, highest pull in 25 cm                   272.0 N | C  418.2  1.54 within 2   | A  215.6  0.79 within 1.5 C with 33 degrees: 238 N, 0.88
+  fixed anchor, blade 152 x 152 mm, buried 228 mm deep, loose dry sand, highest pull in 25 cm                   945.0 N | C  689.1  0.73 within 1.5 | A  332.3  0.35 worse      C with 33 degrees: 421 N, 0.45
+
+upright plate, sum C: middle 1.23, 0.40 to 2.40; within 1.5: 4, within 2: 7 of 9
+upright plate, sum A: middle 0.21, 0.14 to 0.81; within 1.5: 2, within 2: 2 of 9
+blade tilted like our scoop, sum C: middle 0.69, 0.42 to 0.85; within 1.5: 3, within 2: 3 of 5
+blade tilted like our scoop, sum A: middle 0.35, 0.12 to 0.63; within 1.5: 0, within 2: 2 of 5
+buried plate, pulled slanting up, sum C: middle 3.09, 2.51 to 4.60; within 1.5: 0, within 2: 0 of 4
+buried plate, pulled slanting up, sum A: middle 1.01, 0.64 to 1.77; within 1.5: 2, within 2: 4 of 4
+whole anchor, sum C: middle 0.97, 0.73 to 1.55; within 1.5: 5, within 2: 7 of 7
+whole anchor, sum A: middle 1.02, 0.35 to 1.35; within 1.5: 6, within 2: 6 of 7
+all that neither sum had seen, sum C: middle 1.04, 0.40 to 4.60; within 1.5: 8, within 2: 12 of 20
+all that neither sum had seen, sum A: middle 0.40, 0.12 to 1.77; within 1.5: 5, within 2: 9 of 20
+the same, only pulled level, sum C: middle 0.78, 0.40 to 2.40; within 1.5: 8, within 2: 12 of 16
+the same, only pulled level, sum A: middle 0.31, 0.12 to 0.81; within 1.5: 3, within 2: 5 of 16

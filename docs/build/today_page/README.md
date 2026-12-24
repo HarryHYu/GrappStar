@@ -7,7 +7,8 @@
 | File | What |
 |---|---|
 | `facts.py` | the sentences (`TASKS` = the jobs, `CARDS` = take, stop, write down, adult), each with the exact words of its paper. The program stops when a paper no longer says them |
-| `dates.json` | the days of both ways (`plan`), each with the words of the thin folder (page 1) or of `ONLY_DIAMOND.pdf`, and the ends of the two competitions. **The only facts typed by hand:** the clock times stand in no paper of the repository, they come from the project's calendar page. The days are compared with `FILMING_PLAN_2.md` |
+| `dates.json` | the days of both ways (`plan`), each with the words of the thin folder (page 1) or of `ONLY_DIAMOND.pdf` (23 January stands on the page Only Diamond, second sand morning), and the ends of the two competitions. **The only facts typed by hand:** the clock times stand in no paper of the repository, they come from the project's calendar page. The days are compared with `FILMING_PLAN_2.md` |
+| `news.json` | "New since you were here", by hand: date, one sentence, a sheet. At most the three newest are shown, nothing on the first visit, gone after "Seen" |
 | `make.py` | reads names, minutes, grams and pictures of the prints from `print_these_next`, sheet numbers from `docs/student`, short answers from `docs/build/fix_it` |
 | `template.html` | the page itself |
 | `test_today_page.py` | fails when a fact, a print, a sheet number, a picture or the help page is newer than the page |
@@ -45,3 +46,36 @@ Days 24, 27, 30 December, 2 and 9 January, five with "only Diamond", five with C
 | Decided after, middle value | 107 s | 93 s |
 
 Several of them sent some taps without reading in between, so the times are too short rather than too long. They found: the drill job opened the help of the garden pieces (cord, screwdriver, turn right), the printer button and the print list named two prints, nobody was told how to do the ten drill tries, the printed cart needs two days before the sand and stood behind a fold. All repaired, **not walked again.** No student has tried the page.
+
+### The drill job to the end (24 December, later)
+
+Fifteen fresh strangers got a story, pages 2, 4, 5 and 6 of the thin folder and made up results. The right answers were fixed before.
+
+| | Three buttons (10 strangers) | Questions of page 5, one at a time (5 new ones, only the hard cases) |
+|---|---|---|
+| Right answer at "Finished?" | 8 of 10. One corrected itself, one kept "it did not go in" although the loose soil was missing | 5 of 5 |
+| Knew what to send and where | 8 of 10 (photo of page 4 and the film, into the chat; two did not know about the film) | 5 of 5 |
+| Read on the phone that nothing is lost | 0 of the 5 with "it did not go in" | 5 of 5 |
+
+Repaired on the way: "stop at 5 cm without cable plans" stood behind a tap; the nail was sent into a bucket; for "the wrong way round went as deep" the page named the wrong next test. `FIN` in `facts.py` holds the questions, `test_page.js` checks every way against the rule of page 5, written there a second time. The last small repairs (go on now, door names, pressed tries) were not walked. No student has tried the page.
+
+### What falls away, and a job done at another hour (24 December, later)
+
+- `facts.ASK`: after "Done" at the ten drops and at the first sand morning the page asks for the result. No line with 8 Y, or turned wheels that needed more than 2.9 kg: the scoop, its prints and the scoop part of the second sand morning go, the ribs stay. 2.1 to 2.9 kg is too close to call, nothing goes. The answer can be changed under What have I done.
+- "I did a job. Tell the page": a list of all open jobs, today's first. Five of five fresh readers had found no way to report a sand morning after 8 o'clock; two of two did afterwards. See the README of `fix_it`.
+- Before 15 January there is no second sand morning without the scoop: the ribs come after the hand-in.
+
+### The day of a NO (24 December, later)
+
+`facts.NO`: three lines and a button, alone on the page, before the question for the time. Tired fresh readers (language programs, no people) opened the page the day after. **Round 1, card behind the time question: 1 of 3 saw it, after about 4 minutes; the other two did not know what happens now. Round 2, card first: 3 of 3 said after 64 to 79 seconds "the project is not dead" and named what never to do.** They also found that the button led back to the time question: repaired. **Round 3: 2 of 2, after about 150 seconds with the next job opened.** They asked: "what if I turned it the wrong way?" Now the page says that nothing is decided then (not walked again). Still open for all: "page 4" and "Conrad: go or no go" mean little to somebody who has no paper beside the phone.
+
+"Something broke" now also has: The drill did not go in, It broke when I took the supports off, The camera is not seen. The box "First: print 01a" is hidden while it is open. Every print card says where the file is and that it is opened on the computer.
+
+### Six days with only this page (24 December, evening)
+
+One fresh reader (a language program, no person) had nothing but the phone page and lived from Thursday 24 to Tuesday 29 December, then the same days with one accident a day. **Ten changes, no more words on the page than before:** 1 "request sent" and "plans are here" are two ticks (one tick had opened the garden without plans), the letter to the police stands alone with its reason. 2 The evening before names its sheet, with a link. 3 "Page is old": no answer, go on. 4 Prints can be told under "I did a job or a print". 5 Done can be taken back. 6 A result says "What now?" instead of a door. 7 What a yes is stands before the drill test. 8 The four drill points begin with the push of the own answer. 9, 10 "The scale is broken" and "The adult has to go" have a page.
+
+Not repaired: "page 4" and "sheet 10" need paper, the reader had none; "Rain" is far down; the salt drops ask for a print the day before.
+
+**25 to 28 December, one more fresh reader** (a program): drill test in ground like stone, phone closed after two questions, rain on Monday. It ended rightly with "too dry to say", but found: the half finished questions were kept and not shown on the first screen; the drill test was offered again the next day although the spot needs two evenings of water; on Monday at 5:45 the open drill test stood **before the garden**; after the rain nobody said when the garden comes. All repaired: "Half finished" on the first screen, "I watered it today" gives the day of the next try, the garden of today is always first, a missed garden morning is offered for the next one (until 3 January), the rain button is in view on such a morning. "Soil like powder?" now stands before the first try. Not walked again.
+

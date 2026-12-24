@@ -633,14 +633,14 @@
   },
   "EDGE_FIX": {
    "frame": {
-    "edges": 960,
-    "mm": 538.0,
+    "edges": 962,
+    "mm": 542.6,
     "at_0p6": 813,
     "at_0p4": 74,
-    "at_0p25": 73,
-    "skipped": 285,
-    "expected_mm3": 94.67,
-    "removed_mm3": 98.51,
+    "at_0p25": 75,
+    "skipped": 283,
+    "expected_mm3": 94.81,
+    "removed_mm3": 98.99,
     "pass2_edges": 0,
     "extended": 764
    },
@@ -1414,7 +1414,7 @@
     0,
     0
    ],
-   "note": "TPU cell clamp (v37, Harry: batteries must not rattle), cell 1, right side: sits between two stops on the rail face under deck 1; its 1.5 blade's foot sits 0.80 into the cell's upper flank and bends out, pressing the cell down and across into its saddle (about 6 N, and still 3 N with 0.4 of print error). Boxed in: stops at both ends, the rail behind, deck 1 on top; it only stops the rattle, the cell itself cannot leave under deck 1. Fit after the cells, before deck 1",
+   "note": "TPU cell clamp (v37, the builder: batteries must not rattle), cell 1, right side: sits between two stops on the rail face under deck 1; its 1.5 blade's foot sits 0.80 into the cell's upper flank and bends out, pressing the cell down and across into its saddle (about 6 N, and still 3 N with 0.4 of print error). Boxed in: stops at both ends, the rail behind, deck 1 on top; it only stops the rattle, the cell itself cannot leave under deck 1. Fit after the cells, before deck 1",
    "parent": null,
    "printable": true,
    "orient": "on its flat inner side (the base and the blade share it), TPU 95A, no supports",
@@ -1449,7 +1449,7 @@
     0,
     0
    ],
-   "note": "TPU cell clamp (v37, Harry: batteries must not rattle), cell 2, left side: sits between two stops on the rail face under deck 1; its 1.5 blade's foot sits 0.80 into the cell's upper flank and bends out, pressing the cell down and across into its saddle (about 6 N, and still 3 N with 0.4 of print error). Boxed in: stops at both ends, the rail behind, deck 1 on top; it only stops the rattle, the cell itself cannot leave under deck 1. Fit after the cells, before deck 1",
+   "note": "TPU cell clamp (v37, the builder: batteries must not rattle), cell 2, left side: sits between two stops on the rail face under deck 1; its 1.5 blade's foot sits 0.80 into the cell's upper flank and bends out, pressing the cell down and across into its saddle (about 6 N, and still 3 N with 0.4 of print error). Boxed in: stops at both ends, the rail behind, deck 1 on top; it only stops the rattle, the cell itself cannot leave under deck 1. Fit after the cells, before deck 1",
    "parent": null,
    "printable": true,
    "orient": "on its flat inner side (the base and the blade share it), TPU 95A, no supports",
@@ -1863,7 +1863,7 @@
     0,
     0
    ],
-   "note": "Tapered drill auger, left-hand (v35 flights), SHARP point (\u00d80.6) with the thread running down the point to 1.2 mm from the tip (Harry 20 Dec 2026: getting the tip into the dirt is the hard part; once the first turn bites, the screw pulls the pod in). Round 3: driven by one M3 nut (locked by a brass insert as a jam nut) in a hex pocket with 1.2 of float each way, the shaft in a \u00d83.1 clearance bore; lock wire hole mirrored per hand",
+   "note": "Tapered drill auger, left-hand (v35 flights), SHARP point (\u00d80.6) with the thread running down the point to 1.2 mm from the tip (the builder 20 Dec 2026: getting the tip into the dirt is the hard part; once the first turn bites, the screw pulls the pod in). Round 3: driven by one M3 nut (locked by a brass insert as a jam nut) in a hex pocket with 1.2 of float each way, the shaft in a \u00d83.1 clearance bore; lock wire hole mirrored per hand",
    "parent": "drill_leg_L",
    "printable": true,
    "orient": "standing on its base (point up), brim 5 mm",
@@ -1872,7 +1872,7 @@
     18.7,
     18.7
    ],
-   "volume_cm3": 5.75,
+   "volume_cm3": 5.74,
    "watertight": true,
    "nsolids": 1,
    "material": "PPA-CF",
@@ -2137,7 +2137,7 @@
     0,
     0
    ],
-   "note": "Tapered drill auger, right-hand (v35 flights), SHARP point (\u00d80.6) with the thread running down the point to 1.2 mm from the tip (Harry 20 Dec 2026: getting the tip into the dirt is the hard part; once the first turn bites, the screw pulls the pod in). Round 3: driven by one M3 nut (locked by a brass insert as a jam nut) in a hex pocket with 1.2 of float each way, the shaft in a \u00d83.1 clearance bore; lock wire hole mirrored per hand",
+   "note": "Tapered drill auger, right-hand (v35 flights), SHARP point (\u00d80.6) with the thread running down the point to 1.2 mm from the tip (the builder 20 Dec 2026: getting the tip into the dirt is the hard part; once the first turn bites, the screw pulls the pod in). Round 3: driven by one M3 nut (locked by a brass insert as a jam nut) in a hex pocket with 1.2 of float each way, the shaft in a \u00d83.1 clearance bore; lock wire hole mirrored per hand",
    "parent": "drill_leg_R",
    "printable": true,
    "orient": "standing on its base (point up), brim 5 mm",
@@ -2146,7 +2146,7 @@
     18.7,
     18.7
    ],
-   "volume_cm3": 5.77,
+   "volume_cm3": 5.76,
    "watertight": true,
    "nsolids": 1,
    "material": "PPA-CF",
@@ -3123,7 +3123,7 @@
     0,
     0
    ],
-   "note": "M3 x 8 screws, 5 (round 3, Harry: no buying; nothing else): every seat takes a cap head or a countersunk one (2 pod caps: a countersunk head sits 0.45 under the face, a cap head 1.75 proud, as modelled; 2 for the tail cover; 1 up through the leg N20 holder's foot); each into a brass heat-set insert; none carries the tow, the stops or the launch push",
+   "note": "M3 x 8 screws, 5 (round 3, the builder: no buying; nothing else): every seat takes a cap head or a countersunk one (2 pod caps: a countersunk head sits 0.45 under the face, a cap head 1.75 proud, as modelled; 2 for the tail cover; 1 up through the leg N20 holder's foot); each into a brass heat-set insert; none carries the tow, the stops or the launch push",
    "parent": null,
    "printable": false,
    "orient": null,

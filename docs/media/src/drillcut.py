@@ -107,19 +107,18 @@ class Riders:
         """deg, turn: arm angle and drill angle (degrees, below 0) at a film second"""
         r = np.random.default_rng(77); s.soil, s.deg, s.turn = soil, deg, turn; s.b = np.sort(r.uniform(t0, t1, n)); s.phi = r.uniform(-0.1, 1.45, n); s.size = 0.00045 + 0.0014 * r.random(n) ** 1.8; s.long = r.uniform(0.002, 0.017, n); s.o = Stones("riders", n, soil.m[0], r); s.o.tone(np.clip(np.array([rgb(h) for h in ("#6b4d34", "#7c5a3c", "#8e6a47")])[r.integers(0, 3, n)] * r.uniform(0.75, 1.25, n)[:, None], 0, 0.9)); s.n = n
         s.lx, s.ly, s.hop = r.normal(0.002, 0.007, n), -np.abs(r.normal(0, 0.006, n)) , r.uniform(0.001, 0.006, n); s.side = r.random(n) < 0.5
-        s.s0 = np.empty(n)
+        s.s0 = np.empty(n); q = np.random.default_rng(78); s.dq, s.dr = np.clip(q.normal(0, 1.5, n), -2.6, 2.6), 1.7 * q.random(n) ** 1.5          # lying loosely across the groove, not in a row
         for i, b in enumerate(s.b): e = PIV[1] / math.sin(math.radians(deg(b))) * 1000; c = 8.03 - 12 * (s.phi[i] - math.radians(turn(b))) / (2 * math.pi); s.s0[i] = c + 12 * math.ceil((e - c) / 12)          # the groove just under the ground
-    def at(s, i, t):
-        a = s.deg(t); q = s.s0[i] + 12 * math.radians(s.turn(t) - s.turn(s.b[i])) / (2 * math.pi); w = way(a); up = np.array([-w[1], w[0]]) * -1.0; up = up if up[1] > 0 else -up; ft = 102.6 - q; core = 3.0 + 0.042 * (ft - 14.5) + 0.35 * max(0.0, ft - 57.5) + 0.55 * s.size[i] * 1000; p = PIV + q / 1000 * w + up * core / 1000 * math.sin(s.phi[i]); return q, np.array([p[0], CUT - core / 1000 * math.cos(s.phi[i]), p[1]])
+    def at(s, i, t, loose=True):
+        a = s.deg(t); q = s.s0[i] + loose * s.dq[i] + 12 * math.radians(s.turn(t) - s.turn(s.b[i])) / (2 * math.pi); w = way(a); up = np.array([-w[1], w[0]]) * -1.0; up = up if up[1] > 0 else -up; ft = 102.6 - q; core = 3.0 + 0.042 * (ft - 14.5) + 0.35 * max(0.0, ft - 57.5) + 0.55 * s.size[i] * 1000 + loose * s.dr[i]; p = PIV + q / 1000 * w + up * core / 1000 * math.sin(s.phi[i]); return q, np.array([p[0], CUT - core / 1000 * math.cos(s.phi[i]), p[1]])
     def set(s, t):
         P, S_ = np.zeros((s.n, 3)), np.zeros(s.n)
         for i in range(s.n):
             if t <= s.b[i]: continue
-            rate = max(1e-6, (s.turn(s.b[i]) - s.turn(s.b[i] + 0.1)) / 0.1); off = s.b[i] + s.long[i] * 1000 / 12 * 360 / rate; q, p = s.at(i, min(t, off))
-            if q < 45.5: off = min(off, t); 
+            rate = max(1e-6, (s.turn(s.b[i]) - s.turn(s.b[i] + 0.1)) / 0.1); old = s.b[i] + s.long[i] * 1000 / 12 * 360 / rate; off = min(old, s.b[i] + max(0.0, s.s0[i] + s.dq[i] - 48.5) / 12 * 360 / rate); p = s.at(i, min(t, off))[1]          # at 48 mm the thread ends and the smooth arm begins: there it falls off at the latest
             S_[i] = s.size[i]
             if t > off:                                                                         # it falls: a small hop, then it lies behind the cut
-                _, p = s.at(i, off); k = np.array([p[0] + s.lx[i], CUT + 0.0095 + 0.8 * abs(s.ly[i]), 0.0]); T = 0.16 + 6 * s.hop[i]; u = min(1.0, (t - off) / T); z1 = float(s.soil.ground(k[:1], k[1:2], s.deg(t))[0]) + 0.5 * s.size[i]; p = np.array([p[0] + (k[0] - p[0]) * u, p[1] + (k[1] - p[1]) * u, p[2] + (z1 - p[2]) * u * u + s.hop[i] * 4 * u * (1 - u)])
+                p, e = s.at(i, off)[1], s.at(i, old, False)[1]; k = np.array([e[0] + s.lx[i], CUT + 0.0095 + 0.8 * abs(s.ly[i]), 0.0]); T = 0.16 + 6 * s.hop[i]; u = min(1.0, (t - off) / T); z1 = float(s.soil.ground(k[:1], k[1:2], s.deg(t))[0]) + 0.5 * s.size[i]; p = np.array([p[0] + (k[0] - p[0]) * u, p[1] + (k[1] - p[1]) * u, p[2] + (z1 - p[2]) * u * u + s.hop[i] * 4 * u * (1 - u)])
             P[i] = p
         s.o.set(P, S_)
 

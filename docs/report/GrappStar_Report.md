@@ -247,8 +247,8 @@ The same tool wrote programs and tests. When the program was told the wrong numb
 | Rover camera calibrated | error 0.32 pixels, field of view 73 degrees | [S22] |
 | Launcher board and rover computer joined by USB, 10 minutes | about 22,000 orders, 0 errors (bare board, older program) | [S22] |
 | Dart board over WiFi, 40 s | 127 answers, 0 errors (bare board, older program). The board was very hot after 40 minutes, cause unknown | [S22] |
-| **Full size plastic print of dart v36** | put together by the student, nine faults found | [S21] |
-| Full size plastic print of dart v37 | printed, not put together yet | [S3] |
+| **Full size plastic print of dart v36** | parts tried for fit by the student, nine faults found | [S21] |
+| Full size plastic print of dart v37 | printing started, not put together yet | [S3] |
 
 **The first real print taught more than all simulations before it.** The leg motor sat loose, small tabs broke off, there was no room for the wires. The next version answers each point. Nothing of the launcher is printed yet.
 

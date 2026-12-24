@@ -1,6 +1,6 @@
 # What gets a small stuck robot out of sand?
 
-*A project about an anchor that a robot can throw, and about finding out where our own sums were wrong. December 2026. Two plastic darts were printed, one is put together. Nothing has been tried in soil or sand yet. The pictures are made by a computer.*
+*A project about an anchor that a robot can throw, and about finding out where our own sums were wrong. December 2026. Two plastic darts were printed, the parts of one were tried for fit. Nothing has been tried in soil or sand yet. The pictures are made by a computer.*
 
 Sand is a trap for wheels. A car driver who is stuck gets out, hammers something into the ground, hooks a rope to it and winds the car free. A robot on Mars has nobody who can get out. In 2009 the Mars robot Spirit broke into soft sand and never left it. Its twin Opportunity needed more than five weeks to climb out of one small dune.
 
@@ -14,7 +14,7 @@ The anchor looks like a small torpedo, 16 centimetres long, about as long as a p
 
 ![The dart, folded as it flies. The orange screws are the drills. A computer picture.](pic_dart.jpg "right")
 
-All of it is made to come out of a hobby 3D printer. A first plastic dart was really printed and put together. It showed nine faults that no computer had seen: a motor sat loose, small tabs broke off, there was no room for the wires. The next version is printed too. The launcher is only a drawing.
+All of it is made to come out of a hobby 3D printer. A first plastic dart was really printed, and its parts were tried for fit. It showed nine faults that no computer had seen: a motor sat loose, small tabs broke off, there was no room for the wires. The next version is printed too. The launcher is only a drawing.
 
 Is it a good idea? On paper it looked like one. Then we began to check, and our own sums took it apart, piece by piece.
 

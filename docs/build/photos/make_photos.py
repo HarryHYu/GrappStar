@@ -60,7 +60,7 @@ class Form:
     def fixed(s, key, u, wrong, text, truth=None, dx=27):
         """a crossed-out number and the right one above it"""
         x = s.p.write(u[0] - dx, u[3] - 3, wrong, 9); s.p.cross(u[0] - dx, x, u[3] - 3, 9); s.p.write(u[0] - dx + 13, u[3] - 11, text, 8.5); s.T[key] = dict(value=truth or text, ask=None)
-def drill(seed, V, kg=(), bed=True, **ink):
+def drill(seed, V, kg=(), bed=True, top=None, **ink):
     """V: {(line, try): (mm text, going) or a function}"""
     f = Form("drill", THIN, 3, seed, **ink); mm = units(f.w, "mm", 480, 830); L = ("ordinary 150 leaning", "ordinary 150 WRONG way", "ordinary 1kg leaning", "ordinary 150 flat", "bed 150 leaning", "bed 1kg leaning", "bed 150 flat"); go = units(f.w, "going", 480, 830); K = units(f.w, "kg", 480, 830)
     for i, l in enumerate(L):
@@ -72,7 +72,13 @@ def drill(seed, V, kg=(), bed=True, **ink):
             else: f.put(f"{l} try {t+1} mm", u, text, how[1] if len(how) > 1 else None, how[0] if how else None)
             if going: f.p.tick(g[0] - 13, g[3] - 2)
             f.T[f"{l} try {t+1} going"] = dict(value="yes" if going else "no", ask=how[2] if len(how) > 2 else None)
-    for (i, t), v in dict(kg).items(): f.put(f"{L[i]} try {t+1} kg", K[(0 if i == 0 else 3) + t], v[0], *v[1:])
+    if top:                                                                   # the student's own guess, the day of the first visit, the day of the bed
+        a = [w for w in f.w if w[4] == "in?"][-1]; f.p.write(a[2] + 5, a[3] - 3, top[0]); f.T["own guess"] = dict(value=top[0], ask=None)
+        for w, d in zip([w for w in f.w if w[4] == "Date"], top[1:]): f.p.write(w[2] + 5, w[3] - 3, d); f.T["day"] = dict(value=d, ask=None)
+    for (i, t), v in dict(kg).items():
+        u = K[(0 if i == 0 else 3) + t]; a, c, b = v[0].partition(",")
+        if c and top: f.p.write(u[0] - 50, u[3] - 3, a, 9.5); f.p.write(u[0] - 24, u[3] - 3, b, 9.5); f.T[f"{L[i]} try {t+1} kg"] = dict(value=f"{a}.{b}", ask=None)        # the page prints the point
+        else: f.put(f"{L[i]} try {t+1} kg", u, v[0], *v[1:])
     return f
 def garden(seed, day, V, order="315264", **ink):
     f = Form("garden", THIN, 7, seed, **ink); no, kg = units(f.w, "no.", 150, 640), units(f.w, "kg", 150, 640); E = {n: units(f.w, n, 150, 640) for n in ("out", "limit", "broke", "stone", "other")}; o = units(f.w, "order:"); d = next(w for w in f.w if w[4] == "Date"); f.p.write(d[2] + 6, d[3] - 3, "28 Dec" if day == 1 else "29 Dec"); q = [w for w in f.w if w[4] == ("one" if day == 1 else "two") and abs(w[1] - d[1]) < 4][0]; f.p.ring(q[0] - 22, q[1] - 2, q[2] + 3, q[3] + 2); q = [w for w in f.w if w[4] == "settled"][0]; f.p.ring(q[0] - 3, q[1] - 2, q[2] + 26, q[3] + 2); f.T["day"] = dict(value=day, ask=None); f.T["soil"] = dict(value="settled soil", ask=None); slip = (day - 1) * 30
@@ -205,6 +211,15 @@ def sand_evening(folder, kind):
     os.makedirs(folder, exist_ok=True); lb = kind == "trap"; f = sand_long(kind, ink=(28, 42, 128)); h = next(w for w in f.w if w[4] == "Round" and w[1] > 350); P = [photo(f.im, 11, -14, 1.2, (.6, .4, .5)), photo(f.im, 12, 5, 1., (2.2, .35, .3), finger=(h[0] + 110, h[1] + 30)), photo(part(f.im, 20, h[1] - 45, 575, h[1] + 190), 13, 4, .9, (.5, .3, .6)), photo(scale(2., lb), 14, -4, 1., (.9, .3, .7))]
     for i, im in enumerate(P, 1): im.save(os.path.join(folder, f"photo_{i}.jpg"), quality=80)
     open(os.path.join(folder, "MESSAGE.txt"), "w").write("sand morning photos, 2 Jan. cart with load 5,1. " + ("sand was wet below 5 cm. round 4 free we forgot. round 3 locked didnt move at first then it jumped\n" if lb else "all went fine\n")); json.dump(f.T, open(folder.rstrip("/") + "_truth.json", "w"), indent=1); return f.T
+def three_drills(folder):
+    """page 4 of three invented students: A a clear yes, B a clear no on two days, C forgot the flat line"""
+    if os.path.realpath(folder).startswith(os.path.realpath(ROOT) + os.sep): sys.exit("Not inside the project: these photos are INVENTED. Take a folder outside.")
+    os.makedirs(folder, exist_ok=True); line = lambda i, *v: {(i, j): (x.strip("+"), x.endswith("+")) for j, x in enumerate(v)}; kg = lambda i, *v: {(i, j): (x,) for j, x in enumerate(v)}
+    yes = {**line(0, "34+", "28+", "31+"), **line(1, "6", "4", "5"), **line(2, "58+", "60+", "55+"), **line(3, "24+", "27+", "22+")}
+    no = {**line(0, "3", "4", "3"), **line(1, "3", "2", "3"), **line(2, "6", "8", "7"), **line(3, "2", "3", "4"), **line(4, "8", "6", "7"), **line(5, "9", "8", "9"), **line(6, "5", "6", "5")}
+    half = {**line(0, "14", "23+", "9"), **line(1, "5", "6", "4"), **line(2, "41+", "52+", "48+")}
+    for n, f, k in (("A", drill(301, yes, {**kg(0, "0,8", "0,6", "0,9"), **kg(2, "1,6", "1,4", "1,9")}, top=("1", "26 Dec"), ink=(28, 42, 128)), dict(angle=6, blur=.9, shadow=(.4, .35, .5))), ("B", drill(302, no, {}, top=("2", "26 Dec", "27 Dec"), ink=(92, 92, 96), w=1.7), dict(angle=-9, blur=1.1, shadow=(1.2, .4, .5))), ("C", drill(303, half, kg(2, "1,1", "1,3", "1,2"), top=("3", "26 Dec"), ink=(25, 25, 28), w=2.), dict(angle=11, blur=1.1, shadow=(-.3, .4, .2)))):
+        photo(f.im, ord(n), **k).save(os.path.join(folder, f"INVENTED_student_{n}.jpg"), quality=80)
 def make(folder, s=1, only=None, size=None):
     folder = os.path.abspath(folder)
     if os.path.realpath(folder).startswith(os.path.realpath(ROOT) + os.sep) and not only: sys.exit("Not inside the project: these photos are INVENTED. Take a folder outside.")
@@ -218,7 +233,8 @@ if __name__ == "__main__":
     a = [x for x in sys.argv[1:] if not x.startswith("--")]
     if not a: sys.exit(__doc__)
     s = int(sys.argv[sys.argv.index("--set") + 1]) if "--set" in sys.argv else 1; a = a[:1]
-    if "--sand" in sys.argv: sand_evening(a[0], sys.argv[sys.argv.index("--sand") + 1])
+    if "--drill" in sys.argv: three_drills(a[0])
+    elif "--sand" in sys.argv: sand_evening(a[0], sys.argv[sys.argv.index("--sand") + 1])
     elif "--evening" in sys.argv: evening(a[0], sys.argv[sys.argv.index("--evening") + 1])
     elif "--small" in sys.argv: make(H, s, only=(2, 5, 8), size=(768, 1024))
     else: t = make(a[0], s); print(len(t), "photos,", sum(len(v["fields"]) for v in t.values()), "fields,", sum(bool(q["ask"]) for v in t.values() for q in v["fields"].values()), "that must be asked back")

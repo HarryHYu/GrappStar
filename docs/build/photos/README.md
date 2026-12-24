@@ -113,6 +113,20 @@ A fresh reader played a tired student and wrote 100 words from the page alone, o
 
 **Guessed, measured, inside?** Every test on the page of facts now ends with such a table, filled by the command.
 
+## The first test, the whole chain, rehearsed
+
+`make_photos.py FOLDER --drill` draws page 4 of three invented students: a clear yes, a clear no on two days, and one who forgot the flat line. A fresh reader (a language program) played the chat with the guide, a stand-in project and the command, on 24 December 2026. All 42 depths and 9 kilos were read right, one message with questions for two of them. **Where the chain broke, repaired with tests:**
+
+- One line of ordinary ground empty: the program said Plan HALF, page 5 says "no door yet". Now it says which line is missing.
+- The second visit (page 6) had no table, and giving it was refused. Now `--empty drill_again`, and both visits stay side by side.
+- After HALF the program sent the student to the four drill ends and forgot the ten tries before them.
+- After a NO it asked for dents and point again, although the student had answered.
+- "We said 9 (4 to 61) mm, you measured 3. That fits." Now it says: within what a ruler can read.
+- Bucket, second day and notes were lost on the logbook page.
+- The nail on page 6: the guide did not say which program reads it.
+
+The program was tried again after that, the photos were not read again.
+
 ## Boxes that make reading hard: a list for the owners of the pages
 
 ![Four places where the form itself causes the trouble](narrow_boxes.png)

@@ -94,7 +94,7 @@ With extra motors: **push and pull (inching)** and **wheel walking** come before
 ## 4. Two ways with extra motors, measured by others
 
 **Push and pull (inching).** Half of the wheels stand and hold, the others are moved by changing the wheelbase. Then they swap.
-- A [400 kg rover in very soft test powder](https://www-robotics.jpl.nasa.gov/media/documents/JoT%20final%20-%20push-pull%20locomotion%20for%20extrication.pdf) [P] was first driven until it hardly moved and its rear hubs almost touched the ground. When it began to inch, **the sinkage went down at once and it moved again.** Pull measured on firmer test soil: 33 to 37 % of its weight, against 25 to 27 % when rolling.
+- A [400 kg rover in very soft test powder](https://ntrs.nasa.gov/citations/20150000897) [P] was first driven until it hardly moved and its rear hubs almost touched the ground. When it began to inch, **the sinkage went down at once and it moved again.** Pull measured on firmer test soil: 33 to 37 % of its weight, against 25 to 27 % when rolling.
 - Its wheels turned at most 1.3 times a minute.
 - **Sum for ours:** two standing wheels hold about 0.45 of the weight (0.42 to 0.48), rolling gives 0.26.
 - **Needs:** one or two strong motors that change the wheelbase. A new rover, not a new program.

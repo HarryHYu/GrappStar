@@ -44,7 +44,7 @@ def test_the_page_for_the_reader():
 
 
 def test_paper_says_the_same_stops():
-    import pymupdf
-    t = " ".join(" ".join(p.get_text() for p in pymupdf.open(os.path.join(X.R, "docs/build/thin/THIN_FOLDER.pdf"))).split())
-    assert "Never more than 1 kg" in t and "Stop at 3 kg" in t and "0 to 20 kg: thick stick" in t and "4.5+" in t and "4.4" in t or "kg / lb" in t
+    import subprocess
+    t = " ".join(subprocess.run(["pdftotext", os.path.join(X.R, "docs/build/thin/THIN_FOLDER.pdf"), "-"], capture_output=True, text=True, check=True).stdout.split())
+    for w in ("Never more than 1 kg", "Stop at 3 kg", "0 to 20 kg: thick stick", "4.5+"): assert w in t, w
     assert M.L["drill_push_g"]["max"] > 1000 and M.L["drill_pull_kg"]["max"] > 3 and M.L["garden_kg"]["max"] > 15 and M.L["wheel_cup_g"]["max"] > 650          # a pull that went over the stop must still be writable: it is the truth

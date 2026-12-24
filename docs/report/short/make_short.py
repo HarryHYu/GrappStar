@@ -34,6 +34,8 @@ def check(md):
            f"gets it only {shallow} centimetres deep", f"| {shallow} cm |", f"robot can, {push} kilograms", f"In {w[3]:.0f} of 100 imagined places no machine of ours is worth building, in {w[1] + w[2]:.0f} it is the scoop, in {w[0]:.0f} the screw",
            "For heavier robots it looks worse" if none == sorted(none) else "?", "need half the weight of the cart" if float(door_wheels) == 2.5 else "?", f"holds less than {door_scoop} kilograms",
            "it may need a bit more than half as much" if .5 < share("free") <= .6 else "?", "about a third" if .28 <= share("turned") <= .38 else "?", "0 to 3 of 3 tries" if re.search(r"Ordinary ground\*\* \| 150 g .*?\| 0 to 3 of 3 \|", T("docs/next_version/drill_bite/BITE_TEST.md")) else "?",
+           "6 bring little and 24 a lot" if "A few ribs bring little, 24 bring a lot" in T("docs/next_version/wheels_first/RIBS.md") else "?", "came in time in %s cases at best" % g("jetson_smart/REAL_SLIP.md", r"Warned in time, wheel speed known \| [^|]*\| 1, \*\*(\d of \d)\*\*") if re.search(r"webcam alone \| [^|]*\| 0, \*\*0 of 8", T("jetson_smart/REAL_SLIP.md")) else "?",
+           f"beside {sum(bool(r['scaled']) for r in csv.DictReader(open(P('docs/report/is_it_normal/pulls_of_others.csv'), encoding='utf-8')))} pulls that others measured", f"middle of 12 tries | {g('docs/next_version/anchor_tests/GARDEN_PULL_TEST.md', r'\*\*thick stick\*\* \| [^|]*\| [^|]*\| [^|]*\| \*\*(\d\.\d)\*\*')} kilograms |",
            "nine more mistakes" if len(re.findall(r"^\|", T("docs/report/GrappStar_Report.md").split("| We said |")[1].split("\n\n")[0], re.M)) - 1 == 12 else "?"]
     bad = [q for q in say if q not in md]; [print("ERROR: the files now say this, the short report does not:", q) for q in bad]; print(f"short report: {len(say) - len(bad)} of {len(say)} sentences agree with the files"); return not bad
 def figure():
@@ -67,7 +69,7 @@ def pdf(md):
     def flow(b):
         if b.startswith("# "): return [Paragraph(il(b[2:]), TT)]
         if b.startswith("## "): return [Paragraph(il(b[3:]), HH)]
-        if b.startswith("@@STUDENT"): return [Table([[Paragraph("<b>THE STUDENT WRITES THIS PART.</b> " + il(b[10:]), TB)], [Spacer(1, (24, 36, 62)[box.pop(0)] * mm)]], colWidths=[W], style=[("BOX", (0, 0), (-1, -1), 1.1, C.black, None, (4, 3)), ("LEFTPADDING", (0, 0), (-1, -1), 6), ("TOPPADDING", (0, 0), (-1, -1), 5), ("NOSPLIT", (0, 0), (-1, -1))]), Spacer(1, 8)]
+        if b.startswith("@@STUDENT"): return [Table([[Paragraph("<b>THE STUDENT WRITES THIS PART.</b> " + il(b[10:]), TB)], [Spacer(1, (24, 36, 34)[box.pop(0)] * mm)]], colWidths=[W], style=[("BOX", (0, 0), (-1, -1), 1.1, C.black, None, (4, 3)), ("LEFTPADDING", (0, 0), (-1, -1), 6), ("TOPPADDING", (0, 0), (-1, -1), 5), ("NOSPLIT", (0, 0), (-1, -1))]), Spacer(1, 8)]
         if b.startswith("|"):
             R = [[c.strip() for c in l.strip("|").split("|")] for l in b.split("\n") if not re.match(r"^\|[-| ]+\|$", l)]
             return [Table([[Paragraph(("<b>%s</b>" if k == 0 else "%s") % il(c).replace("____", "<u>" + "&nbsp;" * 9 + "</u>"), TB) for c in r] for k, r in enumerate(R)], colWidths=[W * x for x in (.49, .19, .20, .12)], style=[("GRID", (0, 0), (-1, -1), .5, C.black), ("VALIGN", (0, 0), (-1, -1), "MIDDLE"), ("TOPPADDING", (0, 0), (-1, -1), 5), ("BOTTOMPADDING", (0, 0), (-1, -1), 5)]), Spacer(1, 8)]

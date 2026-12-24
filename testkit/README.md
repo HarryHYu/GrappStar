@@ -1,18 +1,22 @@
 # Test kit: real numbers in one weekend
 
+- **What lies here:** ten tests with sheets to print, and a program that compares your numbers with the predictions.
+- **What is old:** nothing.
+- **Where to begin:** without any machine, with [the stick test](protocols/T9_stick.md); before it, half a page: [are scale and phone right?](protocols/T0_check_tools.md)
+
 Nothing of the present dart and launcher has been measured yet. Every number in this project is calculated. This kit changes that with things found at home: luggage scale, kitchen scale, bottles, tape measure, phone, bucket, a wooden stick. Nothing has to be bought.
 
 ## What is in here
 
 | File | What for |
 |---|---|
-| `protocols/ALL_SHEETS.pdf` | all ten tests to print, both sides: front what to do, back the table for your pen |
+| [`protocols/ALL_SHEETS.pdf`](protocols/ALL_SHEETS.pdf) | all ten tests to print, both sides: front what to do, back the table for your pen |
 | `protocols/T0...T9` | the same one by one, as PDF and as text |
 | S1 to S9 | the small tests. Only in `enter.html` and `analyse.py`. Their paper sheets stand elsewhere, see below |
 | `enter.html` | page for the phone, one file, no internet needed. It leads through every try, has the stopwatch, shows at once how your numbers compare with the prediction, and keeps everything |
-| `templates/` | empty CSV tables, if you like a spreadsheet better. `COLUMNS.md` explains every column |
-| `data/` | here go the real numbers, and nothing else |
-| `analyse.py` | does the sums, compares with the prediction, fills tables 11.4 and 11.5 of the report, draws figures |
+| [`templates/`](templates/) | empty CSV tables, if you like a spreadsheet better. `COLUMNS.md` explains every column |
+| [`data/`](data/) | here go the real numbers, and nothing else |
+| [`analyse.py`](analyse.py) | does the sums, compares with the prediction, fills tables 11.4 and 11.5 of the report, draws figures |
 | `tests/` | checks of the program. The numbers in `tests/made_up` are invented. Never use them |
 
 ## Which test first
@@ -21,17 +25,17 @@ In this order. The times are guesses, nobody has done the tests yet.
 
 | Test | Question | Time | Possible now? |
 |---|---|---|---|
-| T0 | Are scale and phone right? | 1 hour | **yes, today** |
-| T8 | How stiff are the springs? | 1.5 hours | **yes, when the springs are in your hand** |
-| T7 | What soil is it? | 1 hour a soil, the jar stands 2 days | **yes, today** |
-| T9 | How strong is the soil? A stick and a scale | half an hour a soil | **yes, today** |
-| T1 part A | Does one drill bite? | 45 minutes a soil | when a drill sits on its motor and arm, and the small supply board is set to 8.0 V |
-| T1 part B | Does the whole dart drill in? | 1 hour a soil | when the plastic (PLA) dart is wired and has passed its bench test |
-| T2 | How hard can you pull? Dart against plough, in dry sand also against the scoop | 2 hours a soil, 3 in dry sand, 1 hour for the films | same, and the printed plough. **PLA only up to 4 kg.** Enough for sand and a dug bed, not for settled soil |
-| T3 | Does it turn upright? | 1.5 hours | same, laid down by hand |
-| T6 part A | What does the winch lift by hand? | half an hour | when the winch of the launcher is built |
-| T6 parts B and C | How fast, and what does the current say? | 2.5 hours | motor side built and bench tested. C needs springs, so also the answer about the law |
-| T4 and T5 | How far, how fast? | 2 hours, and 1 hour for the films | launcher built, its tests without springs passed, written answer about the law, an adult there. The strong black parts are in: no spring on the plain ones |
+| [T0](protocols/T0_check_tools.md) | Are scale and phone right? | 1 hour | **yes, today** |
+| [T8](protocols/T8_springs.md) | How stiff are the springs? | 1.5 hours | **yes, when the springs are in your hand** |
+| [T7](protocols/T7_soil.md) | What soil is it? | 1 hour a soil, the jar stands 2 days | **yes, today** |
+| [T9](protocols/T9_stick.md) | How strong is the soil? A stick and a scale | half an hour a soil | **yes, today** |
+| [T1](protocols/T1_drill_bite.md) part A | Does one drill bite? | 45 minutes a soil | when a drill sits on its motor and arm, and the small supply board is set to 8.0 V |
+| [T1](protocols/T1_drill_bite.md) part B | Does the whole dart drill in? | 1 hour a soil | when the plastic (PLA) dart is wired and has passed its bench test |
+| [T2](protocols/T2_pull_out.md) | How hard can you pull? Dart against plough, in dry sand also against the scoop | 2 hours a soil, 3 in dry sand, 1 hour for the films | same, and the printed plough. **PLA only up to 4 kg.** Enough for sand and a dug bed, not for settled soil |
+| [T3](protocols/T3_righting.md) | Does it turn upright? | 1.5 hours | same, laid down by hand |
+| [T6](protocols/T6_winch.md) part A | What does the winch lift by hand? | half an hour | when the winch of the launcher is built |
+| [T6](protocols/T6_winch.md) parts B and C | How fast, and what does the current say? | 2.5 hours | motor side built and bench tested. C needs springs, so also the answer about the law |
+| [T4](protocols/T4_distance.md) and [T5](protocols/T5_speed.md) | How far, how fast? | 2 hours, and 1 hour for the films | launcher built, its tests without springs passed, written answer about the law, an adult there. The strong black parts are in: no spring on the plain ones |
 
 **Not possible in PLA:** pulls over 4 kg, so the full number in settled soil, and **every shot, also with one spring**. Both need the strong black parts.
 

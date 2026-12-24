@@ -17,7 +17,7 @@
 | What happened | Real problem | Would an anchor have helped? |
 |---|---|---|
 | Spirit, Mars, 2009 to 2010: broke through a crust into soft sand and never got out [2] | One of six wheels was dead, a second failed later, winter took the power | **Maybe.** Sunk to the hubs, its 185 kg [3] need up to 690 N. That is a plough of 3 to 6 kg (calculated), not 0.5 kg |
-| Opportunity, Mars, 2005: nearly five weeks in a dune, 192 m of wheel turning [4] | All six wheels dug in | **Yes, it saves time.** But it got out alone, by patience |
+| Opportunity, Mars, 2005: nearly five weeks in a dune, 192 m of wheel turning [4] | All six wheels dug in | **Cannot be told** ([why](../../report/WHAT_IS_IT_FOR.md)). It got out alone, by patience |
 | Opportunity, 2016, slope of 32 degrees: wheels turned for 20 m, rover moved 9 cm, third try, target given up [5] | Too steep for wheels | **The best case.** A few centimetres were missing. But the soil may be too thin for an anchor |
 | Curiosity, 2015: too much slip in three of four drives, new route [6] | Sand ripples | **No.** Driving round was cheaper, and it is a very heavy rover |
 | Lunokhod 2, Moon, 1973: wheels sank over 20 cm near a crater [7]. It failed after its lid touched a crater wall and soil got onto its radiators [8] | Dust and heat | **No.** An anchor that throws up dust could even do harm |

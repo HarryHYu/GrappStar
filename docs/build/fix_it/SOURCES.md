@@ -380,10 +380,10 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 |  |  | docs/safety/TEST_DAY_CARD_HAND.md:23 | The yoke leans on the red bar? Never pull the bar out first. |
 |  |  | docs/safety/TEST_DAY_CARD_MOTOR.md:16 | 20 m long, 10 m |
 |  |  | firmware/base/BENCH_TEST.md:153 | look from 2 m away that the dart is in and tied on, then `cal seated` |
-| `ld_again` | Question: Plug out, 2 minutes over. Feel the rope again: does it give way about 1 cm? | base/tools/stages.py:959 | feel the line again first, as in step 2. |
+| `ld_again` | Question: Plug out, 2 minutes over. Feel the rope again: does it give way about 1 cm? | base/tools/stages.py:960 | feel the line again first, as in step 2. |
 |  |  | docs/safety/EMERGENCY_CARD.md:16 | The adult, from behind, one finger on the line between drum and rail: |
 | `ld_bar2` | Question: Is a window free in the rail, just in front of the cross piece? | firmware/base/BENCH_TEST.md:57 | use the window just in front of the yoke, never one behind it. |
-| `ld_in2` | Red page: Red bar in again, from the left | base/tools/stages.py:959 | It gives way: bar in again as in step 3, then go on with step 5. |
+| `ld_in2` | Red page: Red bar in again, from the left | base/tools/stages.py:960 | It gives way: bar in again as in step 3, then go on with step 5. |
 |  |  | base/stages/4_launcher/img/4_launcher.md:85 | it slides back 3 mm and its hook sits behind the far wall |
 | `ld_hand` | Answer: Empty it with the hand crank. An adult does it | base/print_sets/HOW_TO_BUILD_2_motor_side.pdf page 12 | push the plain end in with the pliers |
 |  |  | base/print_sets/HOW_TO_BUILD_2_motor_side.pdf page 12 | Never push on past the stop: behind it are the springs. |
@@ -411,14 +411,14 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 |  |  | base/print_sets/BOOK_1_launcher_by_hand.pdf page 2 | Open the same file, delete the other parts, print only that one. |
 | `pl4o` | Answer: This is fine. Use it | base/print_sets/BOOK_1_launcher_by_hand.pdf page 10 | A little is fine. |
 | `pl5` | Question: Was there a thin rim round the part, one layer thick? | base/print_sets/BOOK_1_launcher_by_hand.pdf page 2 | Some parts have a thin rim all round |
-| `pl_brim` | Answer: Print it again with a rim (brim) of 8 mm | docs/build/START_HERE.md:68 | an 8 mm brim on six parts: the frame, both covers, the leg and the two drills |
+| `pl_brim` | Answer: Print it again with a rim (brim) of 8 mm | docs/build/START_HERE.md:70 | an 8 mm brim on six parts: the frame, both covers, the leg and the two drills |
 |  |  | base/print_sets/BOOK_1_launcher_by_hand.pdf page 2 | Some parts have a thin rim all round |
 | `pl6` | Question: Does the part still fit where it belongs? | kedge/pack_v37/KEDGE_v37_after_the_print.pdf page 4 | Push with your thumbs only. |
 | `pl_ok2` | Answer: Use it for the plastic test build | kedge/pack_v37/KEDGE_v37_after_the_print.pdf page 5 | For each row of the table: good, tight (how much you took off) or loose. |
 | `pl6e` | Answer: Wash the plate, print only this part again | base/print_sets/BOOK_1_launcher_by_hand.pdf page 2 | Open the same file, delete the other parts, print only that one. |
 | `pf1` | Question: Are the other parts on the plate still good? | kedge/pack_v37/KEDGE_v37_after_the_print.pdf page 1 | The other parts are probably still good, print only that cover again. |
 | `pf2` | Answer: Print only the part that fell | kedge/pack_v37/KEDGE_v37_after_the_print.pdf page 1 | Did a tall cover fall over? The other parts are probably still good, print only that cover again. |
-|  |  | docs/build/START_HERE.md:68 | an 8 mm brim on six parts |
+|  |  | docs/build/START_HERE.md:70 | an 8 mm brim on six parts |
 | `pf3` | Answer: Print the plate again, with clean plate and brim | base/print_sets/BOOK_1_launcher_by_hand.pdf page 2 | Some parts have a thin rim all round |
 | `fit_ask` | Answer: Stop filing. Send the numbers | kedge/pack_v37/KEDGE_v37_after_the_print.pdf page 5 | Do not print the strong black parts before these answers are in. |
 |  |  | kedge/pack_v37/KEDGE_v37_after_the_print.pdf page 5 | with a ruler beside the gap |
@@ -500,7 +500,7 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 | `pg4` | Answer: Tight everywhere? That is the printer, not you | base/print_sets/BOOK_1_launcher_by_hand.pdf page 2 | That is the printer, not you. Do not file. |
 |  |  | base/print_sets/BOOK_1_launcher_by_hand.pdf page 2 | use the same two numbers for every plate |
 | `ps1` | Question: Is it on a thin wall or a thin edge? | kedge/pack_v37/KEDGE_v37_after_the_print.pdf page 2 | its wide ends are only 2 mm thick, snap supports off sideways |
-| `ps2` | Answer: Pull sideways, in small pieces | docs/build/START_HERE.md:71 | Pull sideways, in small pieces, never lever against a thin wall. |
+| `ps2` | Answer: Pull sideways, in small pieces | docs/build/START_HERE.md:73 | Pull sideways, in small pieces, never lever against a thin wall. |
 |  |  | kedge/pack_v37/KEDGE_v37_after_the_print.pdf page 5 | scrape along them, do not lever |
 | `ps3` | Question: Is it deep in a hole? | kedge/pack_v37/KEDGE_v37_after_the_print.pdf page 1 | pull out everything, 38 mm |
 | `ps3e` | Answer: Pick it out in pieces until you see the floor | kedge/pack_v37/KEDGE_v37_after_the_print.pdf page 2 | almost 7 mm deep |
@@ -530,7 +530,7 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 | `pw1` | Question: Is it much lighter than the sheet says? | base/print_sets/BOOK_1_launcher_by_hand.pdf page 4 | About 360 g. |
 |  |  | base/print_sets/BOOK_1_launcher_by_hand.pdf page 14 | 255 g, 10 g more or less. |
 | `pw1y` | Answer: The inside was not printed full | base/print_sets/BOOK_1_launcher_by_hand.pdf page 4 | not printed full. Stop. |
-|  |  | docs/build/START_HERE.md:60 | Make nothing lighter by yourself: every part stays at 100 % |
+|  |  | docs/build/START_HERE.md:62 | Make nothing lighter by yourself: every part stays at 100 % |
 | `pw1n` | Answer: This is fine | base/print_sets/BOOK_1_launcher_by_hand.pdf page 14 | 255 g, 10 g more or less. |
 | `pi1` | Question: Put a cold insert on the ruler. Is it about 5 mm thick? | kedge/pack_v39/KEDGE_round11_run_sheet.pdf page 2 | FIRST hold one insert to a ruler. |
 |  |  | base/print_sets/BOOK_1_launcher_by_hand.pdf page 3 | About 5 mm wide: melt nothing in. |
@@ -540,7 +540,7 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 | `pi3` | Answer: Heat it once more and let it cool under metal | kedge/pack_v39/img/KEDGE_round11_build_in_pictures.md:70 | soldering iron at 220 °C (280 °C for the black parts of the third build) |
 |  |  | kedge/pack_v39/img/KEDGE_round11_build_in_pictures.md:70 | hold something flat and metal on it for 10 seconds |
 | `pi4` | Question: Does it stand higher than it should? | kedge/pack_v39/img/KEDGE_round11_build_in_pictures.md:62 | That is 2 mm deeper than the outside of the body. |
-| `pi5` | Answer: Warm it again and push it deeper | kedge/pack_v39/KEDGE_round11_run_sheet.pdf page 2 | the head of an M3 screw fits into the side pockets |
+| `pi5` | Answer: Warm it again and push it deeper | kedge/pack_v39/KEDGE_round11_run_sheet.pdf page 3 | the head of an M3 screw fits into the side pockets |
 | `pi6` | Answer: Crooked: soften it and set it straight | base/stages/4_launcher/img/4_launcher.md:34 | a screw half way in, the hot iron on the brass, pull the screw with pliers |
 | `pk1` | Question: Did the plastic split? | base/print_sets/BOOK_1_launcher_by_hand.pdf page 4 | It slips, or the plastic splits: stop. |
 | `pk1y` | Answer: Stop. Do not use this part | base/print_sets/BOOK_1_launcher_by_hand.pdf page 4 | It slips, or the plastic splits: stop. |
@@ -620,7 +620,7 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 | `dw3n` | Answer: The program is not on it | firmware/dart/README.md:22 | File > Open `firmware/dart/kedge_dart/kedge_dart.ino` |
 | `dg1` | Question: Is the phone in the WiFi KEDGE? | firmware/dart/README.md:43 | join WiFi `KEDGE`, password `grappstar` |
 | `dg1n` | Answer: Join KEDGE and stay there | firmware/dart/README.md:43 | ("no internet" is normal) |
-|  |  | jetson/README.md:678 | tell it to stay connected; turn off mobile data switching |
+|  |  | jetson/README.md:680 | tell it to stay connected; turn off mobile data switching |
 | `dg2` | Question: Did you type the address with http, not https? | firmware/dart/README.md:43 | Open `http://192.168.4.1` |
 | `dg2n` | Answer: Type exactly this | firmware/dart/README.md:43 | Open `http://192.168.4.1` |
 | `dg3` | Question: Is another phone or computer open on the dart too? | firmware/dart/FAILURE_MODES.md:67 | one phone on the dart at a time |
@@ -726,18 +726,19 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 |  |  | kedge/pack_v39/img/KEDGE_round11_build_in_pictures.md:168 | the nut slips into a six-sided hole inside the drill |
 | `n4n` | Answer: Its own two wires | firmware/dart/FAILURE_MODES.md:16 | both share one wire pair and one reading |
 |  |  | firmware/dart/BENCH_TEST.md:323 | A wire with a cut or a flat spot at the slot: replace it. |
-| `r1` | Answer: Swap wires 39 and 40 | firmware/dart/WIRING.md:176 | swap that motor's two wires at its driver (39 / 40, or 41 / 42) |
-|  |  | firmware/dart/WIRING.md:176 | Always fix a direction in the wiring, never by |
-| `r2` | Answer: Swap wires 41 and 42 | firmware/dart/WIRING.md:176 | swap that motor's two wires at its driver (39 / 40, or 41 / 42) |
-|  |  | firmware/dart/WIRING.md:176 | Always fix a direction in the wiring, never by |
-| `r3` | Answer: Swap the thin wires 37 and 38 | firmware/dart/WIRING.md:171 | swap the two thin wires at DRV#2 AIN1 and AIN2 (37, 38) |
+| `r1` | Answer: Swap wires 39 and 40 | firmware/dart/WIRING.md:177 | swap that motor's two wires at its driver (39 / 40, or 41 / 42) |
+|  |  | firmware/dart/WIRING.md:177 | Always fix a direction in the wiring, never by |
+| `r2` | Answer: Swap wires 41 and 42 | firmware/dart/WIRING.md:177 | swap that motor's two wires at its driver (39 / 40, or 41 / 42) |
+|  |  | firmware/dart/WIRING.md:177 | Always fix a direction in the wiring, never by |
+| `r3` | Answer: First the dimples, then the thin wires 37 and 38 | kedge/pack_v39/KEDGE_round11_run_sheet.pdf page 11 | One is wrong? Count the dimples first: one = left, two = right. |
+|  |  | firmware/dart/WIRING.md:172 | swap the two thin wires at DRV#2 AIN1 and AIN2 (37, 38) |
 |  |  | firmware/dart/BENCH_TEST.md:175 | on BOTH drills the ridges must seem to crawl |
-| `r4` | Answer: Swap only that drill's two wires | firmware/dart/WIRING.md:172 | Only one wrong: battery unplugged, swap that drill's own two wires at AOUT1 / AOUT2. |
+| `r4` | Answer: Swap only that drill's two wires | firmware/dart/WIRING.md:173 | Only one wrong: battery unplugged, swap that drill's own two wires at AOUT1 / AOUT2. |
 |  |  | firmware/dart/WIRING.md:122 | DRV#2 AOUT1 holds the RIGHT drill's red and the LEFT drill's black. |
 |  |  | kedge/pack_v39/img/KEDGE_round11_build_in_pictures.md:54 | One small dimple is left, two are right. |
 | `r5` | Question: Hold key 3. Do the ridges of BOTH drills crawl from the point toward the motor? | firmware/dart/BENCH_TEST.md:176 | from the sharp tip toward the motor |
 | `r5y` | Answer: The drills are right | firmware/dart/WIRING.md:13 | **LEFT is your left when the NOSE POINTS AT YOU.** |
-| `r5n` | Answer: Look at each drill alone | kedge/pack_v39/KEDGE_round11_run_sheet.pdf page 11 | If one is wrong, swap that motor's two wires on |
+| `r5n` | Answer: Look at each drill alone | kedge/pack_v39/KEDGE_round11_run_sheet.pdf page 11 | One is wrong? Count the dimples first: one = left, two = right. |
 | `ds1` | Question: Did it stop because it reached its end? | firmware/dart/README.md:109 | A motor driven into an end stop stops on stall. |
 |  |  | kedge/pack_v39/img/KEDGE_round11_build_in_pictures.md:238 | Swing both arms down until they stop (about 50 degrees) |
 | `ds1y` | Answer: This is normal | firmware/dart/README.md:109 | A motor driven into an end stop stops on stall. |
@@ -905,7 +906,7 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 |  |  | kedge/pack_v39/img/KEDGE_round11_fit_test_sheet.md:62 | it clicks, holds when you pull a little |
 | `mt1` | Question: Are the two soft battery clamps in? | kedge/pack_v39/img/KEDGE_round11_build_in_pictures.md:124 | **Right when** nothing rattles. |
 | `mt1n` | Answer: Then a rattle is normal | kedge/pack_v39/img/KEDGE_round11_build_in_pictures.md:240 | The empty trays and the card rolls may rattle a little |
-|  |  | docs/build/START_HERE.md:49 | the dart's rubbery nose and two battery clamps |
+|  |  | docs/build/START_HERE.md:51 | the dart's rubbery nose and two battery clamps |
 | `mt2` | Answer: Find it before the dart flies | kedge/pack_v39/img/KEDGE_round11_build_in_pictures.md:124 | push it down between cell and wall, then outward under the lip into its seat |
 |  |  | kedge/pack_v39/img/KEDGE_round11_build_in_pictures.md:240 | Everything else sits firm. |
 | `L1` | Question: Are any springs on the launcher now? | base/print_sets/HOW_TO_BUILD_2_motor_side.pdf page 6 | From the moment the draw begins the |
@@ -1420,43 +1421,43 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 | `j2` | Answer: The battery sags | docs/build/src/13_troubleshooting.md:41 | Battery low, or voltage dip |
 |  |  | docs/build/ELECTRONICS_BUILD.md:1281 | charge (3.6 V per cell at rest is the latest); tight barrel |
 |  |  | docs/build/ELECTRONICS_BUILD.md:1134 | The Jetson branch is separate from the wiper |
-| `j3` | Question: Type: ls /dev/ttyACM*  Does a name come? | jetson/README.md:197 | expect /dev/ttyACM0 |
-| `j3n` | Answer: Cable or socket | jetson/README.md:659 | Use the DevKitC port marked USB and a data cable |
-|  |  | jetson/README.md:196 | expect a line with 303a:1001 (Espressif) |
-| `j3y` | Answer: Teach it which board is the launcher | jetson/README.md:206 | It prints `ESP32-S3 board on /dev/ttyACM0, serial ...` |
-|  |  | jetson/README.md:218 | `/dev/grappstar-base -> ttyACM0` means it worked |
-|  |  | jetson/README.md:671 | Stop the service (`sudo systemctl stop grappstar`) |
-| `j4` | Question: Does your phone see the WiFi KEDGE beside the dart? | jetson/README.md:676 | Jetson not on KEDGE, dart off, or out of range |
-| `j4y` | Answer: Bring the rover computer into KEDGE | jetson/README.md:361 | bash setup/field.sh field |
-|  |  | jetson/README.md:676 | `nmcli connection up kedge`, power the dart, move closer |
-| `j5` | Question: Is the phone in the same WiFi as the rover computer? | jetson/README.md:677 | phone on a different network, wrong address, or serve not running |
-| `j5n` | Answer: Join KEDGE with the phone | jetson/README.md:678 | tell it to stay connected; turn off mobile data switching |
-| `j5y` | Answer: Address and program | jetson/README.md:677 | Find the address with `hostname -I` |
-|  |  | jetson/README.md:380 | Open `http://192.168.4.x:8080` |
-|  |  | jetson/README.md:682 | \| Port 8080 already in use \| |
-| `j6` | Question: Is the small antenna on the video sender in the dart? | jetson/README.md:674 | RC832 channel does not match the VTX, antenna missing, dart off or too far |
-| `j6n` | Answer: Antennas on first | jetson/README.md:242 | a VTX powered without an antenna can burn out |
-| `j6y` | Answer: Go through the channels | jetson/README.md:275 | press the button to step through channels until |
-|  |  | jetson/README.md:278 | some snow and dropouts are normal |
+| `j3` | Question: Type: ls /dev/ttyACM*  Does a name come? | jetson/README.md:199 | expect /dev/ttyACM0 |
+| `j3n` | Answer: Cable or socket | jetson/README.md:661 | Use the DevKitC port marked USB and a data cable |
+|  |  | jetson/README.md:198 | expect a line with 303a:1001 (Espressif) |
+| `j3y` | Answer: Teach it which board is the launcher | jetson/README.md:208 | It prints `ESP32-S3 board on /dev/ttyACM0, serial ...` |
+|  |  | jetson/README.md:220 | `/dev/grappstar-base -> ttyACM0` means it worked |
+|  |  | jetson/README.md:673 | Stop the service (`sudo systemctl stop grappstar`) |
+| `j4` | Question: Does your phone see the WiFi KEDGE beside the dart? | jetson/README.md:678 | Jetson not on KEDGE, dart off, or out of range |
+| `j4y` | Answer: Bring the rover computer into KEDGE | jetson/README.md:363 | bash setup/field.sh field |
+|  |  | jetson/README.md:678 | `nmcli connection up kedge`, power the dart, move closer |
+| `j5` | Question: Is the phone in the same WiFi as the rover computer? | jetson/README.md:679 | phone on a different network, wrong address, or serve not running |
+| `j5n` | Answer: Join KEDGE with the phone | jetson/README.md:680 | tell it to stay connected; turn off mobile data switching |
+| `j5y` | Answer: Address and program | jetson/README.md:679 | Find the address with `hostname -I` |
+|  |  | jetson/README.md:382 | Open `http://192.168.4.x:8080` |
+|  |  | jetson/README.md:684 | \| Port 8080 already in use \| |
+| `j6` | Question: Is the small antenna on the video sender in the dart? | jetson/README.md:676 | RC832 channel does not match the VTX, antenna missing, dart off or too far |
+| `j6n` | Answer: Antennas on first | jetson/README.md:244 | a VTX powered without an antenna can burn out |
+| `j6y` | Answer: Go through the channels | jetson/README.md:277 | press the button to step through channels until |
+|  |  | jetson/README.md:280 | some snow and dropouts are normal |
 | `j7` | Question: Does the video sender get 5 volts? | docs/build/ELECTRONICS_BUILD.md:844 | meter VTX 5 V; re-check 20 to 22; step the RC832 channels |
 | `j7n` | Answer: Wire 18 or 19 is open | kedge/pack_v39/wire_cut_list.csv:19 | MP1584 OUT+,VTX 5V in |
 |  |  | kedge/pack_v39/wire_cut_list.csv:20 | MP1584 OUT-,VTX GND |
 | `j7b` | Answer: The three wires of the camera | kedge/pack_v39/wire_cut_list.csv:23 | Camera video (yellow),VTX video in |
 |  |  | kedge/pack_v39/KEDGE_round11_run_sheet.pdf page 2 | Only the camera's three wires (20 to 22) may stay |
-| `j7c` | Question: Does the receiver on the rover have a light on? | jetson/README.md:675 | check the yellow video cable and RC832 power |
+| `j7c` | Question: Does the receiver on the rover have a light on? | jetson/README.md:677 | check the yellow video cable and RC832 power |
 | `j7cn` | Answer: The receiver has no power | docs/build/ELECTRONICS_BUILD.md:1204 | 1 A inline fuse right at the tap |
 |  |  | docs/build/ELECTRONICS_BUILD.md:1205 | RC832 label first. |
-| `j7d` | Answer: Cable, then program | jetson/README.md:244 | Connect the RC832 video out (yellow) to the dongle's |
-|  |  | jetson/README.md:274 | If the picture is black or you see JPEG errors with one, try the other. |
-| `j8` | Question: Does it say busy? | jetson/README.md:673 | \| Camera "busy" or will not open \| |
-| `j8y` | Answer: Another program has the camera | jetson/README.md:673 | `sudo fuser /dev/video*` shows who holds it |
-| `j8n` | Answer: Say which picture format it should take | jetson/README.md:270 | python3 -m grappstar serve --fourcc YUYV |
+| `j7d` | Answer: Cable, then program | jetson/README.md:246 | Connect the RC832 video out (yellow) to the dongle's |
+|  |  | jetson/README.md:276 | If the picture is black or you see JPEG errors with one, try the other. |
+| `j8` | Question: Does it say busy? | jetson/README.md:675 | \| Camera "busy" or will not open \| |
+| `j8y` | Answer: Another program has the camera | jetson/README.md:675 | `sudo fuser /dev/video*` shows who holds it |
+| `j8n` | Answer: Say which picture format it should take | jetson/README.md:272 | python3 -m grappstar serve --fourcc YUYV |
 |  |  | jetson/README.md:60 | python3 -m grappstar cameras |
-| `j9` | Answer: It sits in the dart's WiFi. That has no internet | jetson/README.md:362 | back to the home WiFi (remembers which one |
-|  |  | jetson/README.md:323 | `nmcli connection up ` |
-| `j10` | Question: Is it: Permission denied? | jetson/README.md:669 | \| `Permission denied` on the serial port or camera \| |
-| `j10y` | Answer: Join the right groups | jetson/README.md:669 | `bash setup/install.sh --no-apt`, then log out and in (or reboot) |
-| `j10n` | Answer: It is running already | jetson/README.md:682 | Or use `--port 8081` |
+| `j9` | Answer: It sits in the dart's WiFi. That has no internet | jetson/README.md:364 | back to the home WiFi (remembers which one |
+|  |  | jetson/README.md:325 | `nmcli connection up ` |
+| `j10` | Question: Is it: Permission denied? | jetson/README.md:671 | \| `Permission denied` on the serial port or camera \| |
+| `j10y` | Answer: Join the right groups | jetson/README.md:671 | `bash setup/install.sh --no-apt`, then log out and in (or reboot) |
+| `j10n` | Answer: It is running already | jetson/README.md:684 | Or use `--port 8081` |
 | `gu1` | Question: Was the rope loose? | kedge/sim_righting/ground_check/REPORT.md:58 | **The line must be loose.** Pull of 1 newton: 20 of 20. With 2 or 3 newtons: 0 of 40 |
 | `gu1n` | Answer: Give it loose rope and try again | kedge/sim_righting/ground_check/REPORT.md:58 | **The line must be loose.** |
 |  |  | kedge/DART_PULLTEST.md:25 | pull gently toward you the whole time the drills run |
@@ -1528,28 +1529,28 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 |  |  | firmware/dart/FAILURE_MODES.md:72 | disarms and starts |
 | `gn3` | Answer: It restarted at the landing | firmware/dart/FAILURE_MODES.md:55 | Short power cut (plug or cell contact bounces at the impact) |
 |  |  | docs/safety/BATTERY_CARD.md:30 | After a hard landing look at the round cells. |
-| `gw1` | Question: Are you closer than 5 m to the dart? | jetson/README.md:676 | power the dart, move closer |
+| `gw1` | Question: Are you closer than 5 m to the dart? | jetson/README.md:678 | power the dart, move closer |
 | `gw1n` | Answer: Walk closer, from the side | firmware/dart/FAILURE_MODES.md:66 | **carries on to the end by itself**, with all its limits |
 | `gw1y` | Answer: Wait 10 seconds, then look again | firmware/dart/BENCH_TEST.md:97 | the page comes back within about 10 s |
 |  |  | docs/build/ELECTRONICS_BUILD.md:127 | and only then pick the dart up. An armed dart |
 | `g_norel` | Red page: Rope loose first. Nobody in line with it | docs/safety/EMERGENCY_CARD.md:19 | Stop the motor. The rope stays tight without power. Nobody in line with the rope. |
 |  |  | docs/safety/TEST_DAY_CARD_MOTOR.md:32 | Stand 3 m to the side, glasses on, nobody below the rover. |
 | `gl1` | Question: Press RELEASE. Do you hear the drills turn? | firmware/dart/BENCH_TEST.md:260 | the drills unscrew for about 6 s, the pods go up |
-|  |  | jetson/README.md:586 | in firm ground up to 3 minutes |
+|  |  | jetson/README.md:588 | in firm ground up to 3 minutes |
 | `gl2` | Answer: Wait for the word released | firmware/dart/FAILURE_MODES.md:22 | rocks them in and out up to 5 times |
 |  |  | firmware/dart/FAILURE_MODES.md:22 | one more `/release`, then dig it out |
 | `gl3` | Question: Is the page still there? | firmware/dart/FAILURE_MODES.md:53 | `/release` always works |
 | `g_dig` | Answer: Dig it out | firmware/dart/FAILURE_MODES.md:22 | one more `/release`, then dig it out |
 |  |  | docs/build/src/02_safety.md:74 | Hold the dart by the body, never near an arm or the leg. |
 | `gt_s` | Red page: STOP. Hold the rover | docs/rover/MOUNTING_SHEET.pdf page 2 | Rear wheels lift: STOP, hold the rover, roll it forward by hand. |
-|  |  | jetson/README.md:630 | The line stays tight then |
+|  |  | jetson/README.md:632 | The line stays tight then |
 | `gt1` | Question: Did you do the tipping test? | docs/rover/MOUNTING_SHEET.pdf page 2 | Pull slowly until the rear wheels just lift. Read the scale. |
 | `gt1n` | Answer: Do it before the winch pulls again | docs/rover/MOUNTING_SHEET.pdf page 2 | times and take the lowest |
 |  |  | docs/rover/MOUNTING_SHEET.pdf page 2 | The program doesn't notice tipping. |
-|  |  | jetson/README.md:627 | scale in kg: times 10 |
+|  |  | jetson/README.md:629 | scale in kg: times 10 |
 | `gt2` | Answer: Make it harder to tip | docs/rover/MOUNTING_SHEET.pdf page 2 | Let them reach 20 cm ahead of the front wheels |
 |  |  | branch helper/brief: NUMBERS.md:25 | launcher midway between the axles or up to 3 cm behind |
-|  |  | jetson/README.md:585 | not faster than the line |
+|  |  | jetson/README.md:587 | not faster than the line |
 | `gr_s` | Red page: STOP. Nobody in line with the rope | docs/safety/EMERGENCY_CARD.md:19 | Never cut it: the dart is OUT there, and the rope flies back at you. |
 |  |  | docs/safety/TEST_DAY_CARD_MOTOR.md:32 | Stand 3 m to the side, glasses on, nobody below the rover. |
 | `gr1` | Question: Is it caught at the rover: wheel, corner, or beside the launcher's nose? | docs/rover/MOUNTING_SHEET.pdf page 2 | Rope runs straight ahead, at most 30 degrees to the side. |
@@ -1709,7 +1710,7 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 |  |  | base/print_sets/BOOK_1_launcher_by_hand.pdf page 8 | Wash the plate |
 | `sr_brim` | Answer: Cut it, do not tear it | docs/next_version/anchor_tests/GARDEN_PULL_TEST.md:18 | Cut off the brim, and the thin foot under the folded plough. |
 |  |  | docs/next_version/faster_print/print_these_next/00_READ_THIS_FIRST.pdf page 3 | Hold the thick end, never the thread. |
-|  |  | docs/build/START_HERE.md:73 | with a sharp knife |
+|  |  | docs/build/START_HERE.md:75 | with a sharp knife |
 |  |  | docs/next_version/test_days/SAND_DAY_PLAN.md:13 | knock blobs off the front edges. |
 |  |  | docs/next_version/scoop_edge/EDGE.md:35 | You have the old scoop already? Then file it |
 | `sr_time` | Question: Is it more than a quarter away from the sheet? | docs/next_version/faster_print/PRINT_THESE_NEXT.pdf page 2 | Time or grams more than a quarter off? Stop, send a photo. |
@@ -1720,9 +1721,9 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 |  |  | docs/next_version/faster_print/PRINT_THESE_NEXT.pdf page 2 | Time or grams more than a quarter off? Stop, send a photo. |
 | `sr_timen` | Answer: Close enough. Print | docs/next_version/faster_print/PRINT_THESE_NEXT.pdf page 2 | Times are calculated, none of these plates has been printed yet. |
 | `sc_no` | Answer: Plug out, other socket, other programs closed | docs/build/ELECTRONICS_BENCH.pdf page 2 | Plug out, count to 5, into another USB socket. Straight into the Jetson, not through a hub. |
-|  |  | jetson_smart/smart_rover/demo.py:305 | CAMERA BUSY |
+|  |  | jetson_smart/smart_rover/demo.py:314 | CAMERA BUSY |
 |  |  | jetson_smart/DESK_PLAN.md:7 | Close the operator page if it is open. |
-|  |  | jetson_smart/smart_rover/demo.py:301 | I keep looking. q ends. |
+|  |  | jetson_smart/smart_rover/demo.py:307 | I keep looking. q ends. |
 | `sc_wr` | Answer: Tell it another camera number | jetson_smart/DESK_PLAN.md:41 | `python3 start.py demo --camera 1` (or 0, 2) |
 |  |  | docs/build/ELECTRONICS_BENCH.pdf page 2 | One webcam can give two lines. That is normal. |
 |  |  | docs/build/ELECTRONICS_BENCH.pdf page 2 | python3 -m grappstar cameras |
@@ -1745,11 +1746,11 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 |  |  | jetson_smart/DESK_PLAN.md:44 | type it on the Jetson's own screen, not over ssh |
 |  |  | jetson_smart/start.py:1 | start.py demo     (or: check) |
 | `sc_end` | Answer: Photo of the screen. Enough for today | docs/build/ELECTRONICS_BENCH.pdf page 2 | Or when the same fault comes back three times: photo of the |
-|  |  | jetson_smart/smart_rover/__main__.py:97 | smart_rover_problem.txt |
+|  |  | jetson_smart/smart_rover/__main__.py:133 | smart_rover_problem.txt |
 | `ev_s1` | Question: Can you see the floor of the deep square hole near the nose? | docs/build/dart_one_evening/DART_ONE_EVENING.pdf page 2 | the deep hole goes 38 mm down |
 |  |  | docs/build/dart_one_evening/REHEARSAL.md:12 | Support sits 38 mm deep in a hole of 15 x 19 mm and 27 mm deep in each drill |
 | `ev_s1n` | Answer: Pull it out in small pieces | docs/build/dart_one_evening/DART_ONE_EVENING.pdf page 2 | Glasses on. Cut away from the hand that |
-|  |  | docs/build/START_HERE.md:71 | Pull sideways, in small pieces, never lever against a thin wall. |
+|  |  | docs/build/START_HERE.md:73 | Pull sideways, in small pieces, never lever against a thin wall. |
 | `ev_s2` | Question: Are the undersides of the long lips smooth? | docs/build/dart_one_evening/DART_ONE_EVENING.pdf page 2 | and scrape under the long lips |
 | `ev_s2n` | Answer: Scrape along the lips | docs/build/dart_one_evening/DART_ONE_EVENING.pdf page 2 | and scrape under the long lips |
 |  |  | kedge/pack_v37/KEDGE_v37_after_the_print.pdf page 5 | scrape along them, do not lever |
@@ -1864,7 +1865,7 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 | `rp_tip2` | Answer: Print that one again | docs/next_version/faster_print/print_these_next/00_READ_THIS_FIRST.pdf page 3 | Broken in the thread? Print |
 |  |  | docs/next_version/faster_print/print_these_next/00_READ_THIS_FIRST.pdf page 3 | One piece of 01a takes 1 h to 1 h |
 | `e2_co` | Answer: Count it. Four times on each side | docs/build/dart_one_evening/SECOND_EVENING.pdf page 1 | never catches |
-|  |  | docs/build/dart_one_evening/SECOND_EVENING.pdf page 1 | important ones first. Tired after number 5? Stop there and send it. A bad answer is a good one: it costs a line in the drawing |
+|  |  | docs/build/dart_one_evening/SECOND_EVENING.pdf page 1 | Tired after number 5? Stop there and send |
 | `e2_hx` | Answer: Write falls out. The hole gets smaller in the drawing | docs/build/dart_one_evening/SECOND_EVENING.pdf page 1 | falls out by itself |
 |  |  | docs/build/dart_one_evening/SECOND_EVENING.pdf page 1 | firm thumb push |
 | `e2_cv` | Answer: Write how it felt. Take nothing apart for it | docs/build/dart_one_evening/SECOND_EVENING.pdf page 1 | not take the dart apart for this. |
@@ -2012,7 +2013,7 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 |  |  | docs/next_version/winch_rescue/WINCH_RESCUE.pdf page 2 | Anchor 1.5 m in front |
 | `wi_scr` | Answer: Tighten the one screw, not hard | docs/next_version/winch_rescue/HANDS.md:21 | it only keeps the crank from sliding off. |
 |  |  | docs/next_version/winch_rescue/HANDS.md:21 | Tighten, not harder than two fingers on a short key. |
-|  |  | docs/next_version/winch_rescue/WINCH_RESCUE.pdf page 2 | Short crank on, 1 screw. |
+|  |  | docs/next_version/winch_rescue/WINCH_RESCUE.pdf page 2 | Short crank on until its hole shows the shaft's hole |
 | `wi_wh` | Answer: Stop. That part is finished | docs/next_version/winch_rescue/WINCH_RESCUE.pdf page 2 | plastic turns white. |
 |  |  | docs/next_version/winch_rescue/HANDS.md:50 | **Take the crank off when you carry the winch,** |
 |  |  | docs/next_version/winch_rescue/HANDS.md:14 | a gap opens at the front wall |
@@ -2165,20 +2166,20 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 | `fb_warm` | Question: Look, do not touch. Is the cell hot, or does it hiss, smell, smoke or get bigger? | firmware/dart/power/FIRST_TEN_MINUTES.pdf page 1 | Hot, hissing or smelling: do not touch, |
 | `fb_warmn` | Answer: Out with it, with a wooden stick, onto concrete | firmware/dart/power/FIRST_TEN_MINUTES.pdf page 1 | Only warm: out, onto concrete, with the wooden stick. |
 |  |  | firmware/dart/power/FIRST_TEN_MINUTES.pdf page 1 | first, tape over its button at once, then cell 1. |
-| `wd_dig` | Question: Is it long grass that moves in the wind? | docs/review/attack_smart_rover/WEBCAM_PAGE.md:23 | **DIGGING IN** on long grass in wind |
-| `wd_grass` | Answer: Stop and look at a wheel | docs/review/attack_smart_rover/WEBCAM_PAGE.md:23 | Stop and look at a wheel. |
-|  |  | docs/review/attack_smart_rover/WEBCAM_PAGE.md:23 | The grass moves, not the rover. |
-| `wd_sand` | Answer: Believe it. Stop the wheels at once | docs/review/attack_smart_rover/WEBCAM_PAGE.md:22 | Believe it. **Stop the wheels at once.** Then look, then drive back the way you came |
-| `wd_st` | Answer: Wheels off | docs/review/attack_smart_rover/WEBCAM_PAGE.md:26 | Stop. More turning only digs deeper |
-| `wd_ct` | Answer: Stop. The camera cannot see the ground | docs/review/attack_smart_rover/WEBCAM_PAGE.md:25 | Stop. Clean the lens, more light, wait |
-|  |  | docs/review/attack_smart_rover/WEBCAM_PAGE.md:10 | as long as you can see the ground |
-| `wd_no` | Answer: That can happen | docs/review/attack_smart_rover/WEBCAM_PAGE.md:24 | Proves nothing. If a rover digs in within 1.5 seconds, the warning comes too late |
-|  |  | docs/review/attack_smart_rover/WEBCAM_PAGE.md:30 | stop the wheels as soon as the rover slows down |
-| `wd_sp` | Answer: Measure height and angle, type them in | docs/review/attack_smart_rover/WEBCAM_PAGE.md:9 | 10 degrees wrong, and the speed on the screen is 0.7 or 1.6 times the real one. The warning still works then. |
-| `wd_mt` | Answer: 40 cm high, looking forward, 10 degrees down | docs/review/attack_smart_rover/WEBCAM_PAGE.md:7 | **About 40 cm above the ground, looking forward and 10 degrees down.** |
-|  |  | docs/review/attack_smart_rover/WEBCAM_PAGE.md:8 | it must not swing |
-|  |  | docs/review/attack_smart_rover/WEBCAM_PAGE.md:7 | at 25 cm and 30 degrees the program was blind half of the time |
-| `wd_test` | Answer: Do not trust it today | docs/review/attack_smart_rover/WEBCAM_PAGE.md:15 | Drive 20 seconds on firm ground: the screen must say **MOVING** all the time. |
-|  |  | docs/review/attack_smart_rover/WEBCAM_PAGE.md:16 | Do not trust it today. |
+| `wd_dig` | Question: Is it long grass that moves in the wind? | docs/review/attack_smart_rover/WEBCAM_PAGE.md:25 | **DIGGING IN** on long grass in wind |
+| `wd_grass` | Answer: Stop and look at a wheel | docs/review/attack_smart_rover/WEBCAM_PAGE.md:25 | Stop and look at a wheel. |
+|  |  | docs/review/attack_smart_rover/WEBCAM_PAGE.md:25 | The grass moves, not the rover. |
+| `wd_sand` | Answer: Believe it. Stop the wheels at once | docs/review/attack_smart_rover/WEBCAM_PAGE.md:24 | Believe it. **Stop the wheels at once.** Then look, then drive back the way you came |
+| `wd_st` | Answer: Wheels off | docs/review/attack_smart_rover/WEBCAM_PAGE.md:28 | Stop. More turning only digs deeper |
+| `wd_ct` | Answer: Stop. The camera cannot see the ground | docs/review/attack_smart_rover/WEBCAM_PAGE.md:27 | Stop. Clean the lens, more light, wait |
+|  |  | docs/review/attack_smart_rover/WEBCAM_PAGE.md:12 | as long as you can see the ground |
+| `wd_no` | Answer: That can happen | docs/review/attack_smart_rover/WEBCAM_PAGE.md:26 | Proves nothing. If a rover digs in within 1.5 seconds, the warning comes too late |
+|  |  | docs/review/attack_smart_rover/WEBCAM_PAGE.md:32 | stop the wheels as soon as the rover slows down |
+| `wd_sp` | Answer: Measure height and angle, type them in | docs/review/attack_smart_rover/WEBCAM_PAGE.md:11 | 10 degrees wrong, and the speed on the screen is 0.7 or 1.6 times the real one. The warning still works then. |
+| `wd_mt` | Answer: 40 cm high, looking forward, 10 degrees down | docs/review/attack_smart_rover/WEBCAM_PAGE.md:9 | **About 40 cm above the ground, looking forward and 10 degrees down.** |
+|  |  | docs/review/attack_smart_rover/WEBCAM_PAGE.md:10 | it must not swing |
+|  |  | docs/review/attack_smart_rover/WEBCAM_PAGE.md:9 | at 25 cm and 30 degrees the program was blind half of the time |
+| `wd_test` | Answer: Do not trust it today | docs/review/attack_smart_rover/WEBCAM_PAGE.md:17 | Drive 20 seconds on firm ground: the screen must say **MOVING** all the time. |
+|  |  | docs/review/attack_smart_rover/WEBCAM_PAGE.md:18 | Do not trust it today. |
 | `ev_d0` | Question: Is a motor already inside the dart? | kedge/pack_v39/img/KEDGE_round11_build_in_pictures.md:243 | **Do not swing them by hand any more, that breaks the gears.** |
 | `ev_g0` | Question: Is a motor already inside the dart? | kedge/pack_v39/img/KEDGE_round11_build_in_pictures.md:243 | **Do not swing them by hand any more, that breaks the gears.** |

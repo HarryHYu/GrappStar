@@ -1,6 +1,6 @@
 # Before the first black print (PPA-CF)
 
-**Print one small piece first: `black/FIRST_BLACK_PIECE_PPACF_with_brim.3mf`, 44 minutes, 10 g. Do not print the strong black dart parts yet: your five measurements must be in and round 11 of the dart must be out.** Hours are calculated by Bambu Studio 02.09.02.65. Nothing black has been printed.
+**Print one small piece first: `black/FIRST_BLACK_PIECE_PPACF_with_brim.3mf`, 44 minutes, 10 g. Do not print the strong black dart parts yet: your three photos of the dart evening must be answered and round 11 of the dart must be out.** Hours are calculated by Bambu Studio 02.09.02.65. Nothing black has been printed.
 
 ## 1. What our files say, and what the maker says
 

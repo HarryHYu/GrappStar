@@ -405,7 +405,7 @@
 }
 },
 "base/physics: python3 kick.py": {
-"seconds": 132,
+"seconds": 51,
 "saved": [
 "base/out/d51/physics/kick.json"
 ],
@@ -461,7 +461,7 @@
 "base/tools/params.py": "841d5244638a2452",
 "base/tools/params_stub.py": "6fdc8bb699a930fd",
 "base/tools/stage_kit.py": "3fa75f6e1413ce6c",
-"base/tools/stages.py": "b7b33d0858245c5c",
+"base/tools/stages.py": "fbe5d9d370d2a93c",
 "base/tools/timeline.py": "f9e2de331d6477ef"
 }
 },
@@ -1967,8 +1967,8 @@
 ],
 "from": {
 "docs/next_version/anchor_tests/GARDEN_PULL_TEST.md": "86aa0684212d217a",
-"docs/report/predictions/collect.py": "53b9f87e71876d75",
-"docs/report/predictions/predictions.csv": "a6d3c53051bb5c1e"
+"docs/report/predictions/collect.py": "f3c22a75f776c8f6",
+"docs/report/predictions/predictions.csv": "cea1eac7f9ba2591"
 }
 },
 "docs/review/peer_review/sums: python3 experiments.py": {

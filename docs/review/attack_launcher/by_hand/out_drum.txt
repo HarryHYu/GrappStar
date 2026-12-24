@@ -1,0 +1,32 @@
+line 1 mm: 12.8 m fit, 2 mm of rim left over
+one bare layer at 40 N, line 1 mm: 1 layers, to radius 21.1 of 31.5; core  1.9 MPa outside, hoop at the bore  6.6 MPa; bore gets smaller by 0.03 (PLA) or 0.01 mm (PPA-CF) of 0.25 there are, in PLA after hours about double (GUESSED); flat rim bends with 0 to 0 MPa at its root
+winch evening: 5 m, all lifted at 28 N, line 1 mm: 4 layers, to radius 24.1 of 31.5; core  5.0 MPa outside, hoop at the bore 18.0 MPa; bore gets smaller by 0.09 (PLA) or 0.04 mm (PPA-CF) of 0.25 there are, in PLA after hours about double (GUESSED); flat rim bends with 4 to 13 MPa at its root
+9 m: 6.8 m wound with 5 N, 2.2 m pulled in with 40 N on top, line 1 mm: 7 layers, to radius 27.0 of 31.5; core  3.4 MPa outside, hoop at the bore 12.2 MPa; bore gets smaller by 0.06 (PLA) or 0.03 mm (PPA-CF) of 0.25 there are, in PLA after hours about double (GUESSED); flat rim bends with 13 to 45 MPa at its root
+9 m, everything pulled in with 40 N, line 1 mm: 7 layers, to radius 27.0 of 31.5; core 12.2 MPa outside, hoop at the bore 43.4 MPa; bore gets smaller by 0.21 (PLA) or 0.10 mm (PPA-CF) of 0.25 there are, in PLA after hours about double (GUESSED); flat rim bends with 26 to 87 MPa at its root
+line 1.25 mm: 8.2 m fit, 2 mm of rim left over
+one bare layer at 40 N, line 1.25 mm: 2 layers, to radius 21.6 of 31.5; core  1.8 MPa outside, hoop at the bore  6.5 MPa; bore gets smaller by 0.03 (PLA) or 0.01 mm (PPA-CF) of 0.25 there are, in PLA after hours about double (GUESSED); flat rim bends with 0 to 1 MPa at its root
+winch evening: 5 m, all lifted at 28 N, line 1.25 mm: 5 layers, to radius 26.2 of 31.5; core  4.8 MPa outside, hoop at the bore 17.2 MPa; bore gets smaller by 0.08 (PLA) or 0.04 mm (PPA-CF) of 0.25 there are, in PLA after hours about double (GUESSED); flat rim bends with 8 to 27 MPa at its root
+9 m: 6.8 m wound with 5 N, 2.2 m pulled in with 40 N on top, line 1.25 mm: 8 layers, to radius 30.2 of 31.5; core  3.0 MPa outside, hoop at the bore 10.7 MPa; bore gets smaller by 0.05 (PLA) or 0.02 mm (PPA-CF) of 0.25 there are, in PLA after hours about double (GUESSED); flat rim bends with 24 to 81 MPa at its root
+9 m, everything pulled in with 40 N, line 1.25 mm: 8 layers, to radius 30.2 of 31.5; core 11.4 MPa outside, hoop at the bore 40.6 MPa; bore gets smaller by 0.20 (PLA) or 0.09 mm (PPA-CF) of 0.25 there are, in PLA after hours about double (GUESSED); flat rim bends with 51 to 171 MPa at its root
+line 1.5 mm: 5.7 m fit, 2 mm of rim left over
+one bare layer at 40 N, line 1.5 mm: 2 layers, to radius 22.3 of 31.5; core  1.8 MPa outside, hoop at the bore  6.4 MPa; bore gets smaller by 0.03 (PLA) or 0.01 mm (PPA-CF) of 0.25 there are, in PLA after hours about double (GUESSED); flat rim bends with 1 to 2 MPa at its root
+winch evening: 5 m, all lifted at 28 N, line 1.5 mm: 5 layers, to radius 28.5 of 31.5; core  4.6 MPa outside, hoop at the bore 16.4 MPa; bore gets smaller by 0.08 (PLA) or 0.04 mm (PPA-CF) of 0.25 there are, in PLA after hours about double (GUESSED); flat rim bends with 14 to 48 MPa at its root
+9 m: 6.8 m wound with 5 N, 2.2 m pulled in with 40 N on top, line 1.5 mm: 8 layers, to radius 33.8 of 31.5; core  2.5 MPa outside, hoop at the bore  8.9 MPa; bore gets smaller by 0.04 (PLA) or 0.02 mm (PPA-CF) of 0.25 there are, in PLA after hours about double (GUESSED); flat rim bends with 28 to 94 MPa at its root
+9 m, everything pulled in with 40 N, line 1.5 mm: 8 layers, to radius 33.8 of 31.5; core 10.7 MPa outside, hoop at the bore 38.0 MPa; bore gets smaller by 0.19 (PLA) or 0.08 mm (PPA-CF) of 0.25 there are, in PLA after hours about double (GUESSED); flat rim bends with 78 to 262 MPa at its root
+
+turns that must stay on: pull left at the knot = pull x e^(-2 pi mu n)   (Euler)
+  mu 0.050 (wet or waxed, GUESSED): of 40 N at the knot after 1, 3, 5, 7, 10 turns 29.2, 15.6, 8.3, 4.4, 1.7 N; under 5 N from 6.6 turns on
+  mu 0.085 (Dyneema on aluminium, measured by others): of 40 N at the knot after 1, 3, 5, 7, 10 turns 23.4, 8.1, 2.8, 1.0, 0.2 N; under 5 N from 3.9 turns on
+  mu 0.150 (GUESSED): of 40 N at the knot after 1, 3, 5, 7, 10 turns 15.6, 2.4, 0.4, 0.1, 0.0 N; under 5 N from 2.2 turns on
+  one turn on the core 13 cm, the first layer of 10 turns 1.3 m
+
+does a turn under pull bite between two turns under it? (round cords, it lies in the valley: pushes each to the side with T/R x tan(30)/2 for each mm)
+  28 N over 5 N, mu 0.050: pushes 0.37 N/mm, rubbing holds 0.09: bites, unless the turns beside it stand rim to rim without a gap
+  28 N over 5 N, mu 0.085: pushes 0.37 N/mm, rubbing holds 0.15: bites, unless the turns beside it stand rim to rim without a gap
+  28 N over 5 N, mu 0.150: pushes 0.37 N/mm, rubbing holds 0.26: bites, unless the turns beside it stand rim to rim without a gap
+  40 N over 5 N, mu 0.050: pushes 0.52 N/mm, rubbing holds 0.11: bites, unless the turns beside it stand rim to rim without a gap
+  40 N over 5 N, mu 0.085: pushes 0.52 N/mm, rubbing holds 0.20: bites, unless the turns beside it stand rim to rim without a gap
+  40 N over 5 N, mu 0.150: pushes 0.52 N/mm, rubbing holds 0.34: bites, unless the turns beside it stand rim to rim without a gap
+  40 N over 2 N, mu 0.050: pushes 0.52 N/mm, rubbing holds 0.10: bites, unless the turns beside it stand rim to rim without a gap
+  40 N over 2 N, mu 0.085: pushes 0.52 N/mm, rubbing holds 0.17: bites, unless the turns beside it stand rim to rim without a gap
+  40 N over 2 N, mu 0.150: pushes 0.52 N/mm, rubbing holds 0.30: bites, unless the turns beside it stand rim to rim without a gap

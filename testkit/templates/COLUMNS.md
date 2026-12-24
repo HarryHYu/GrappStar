@@ -353,13 +353,13 @@ Words like `slid` have to be typed as they stand here.
 | `dents` * | Dents on the thick end |  | `two` two: turn right, `one` one: turn left |
 | `ground` * | Which ground |  | `bed` bed, just dug, `ordinary` ordinary ground: not dug, no thick grass |
 | `turned` | Turned which way |  | `right` the way it bites, as the dents say, `wrong` the wrong way, on purpose |
-| `push_g` * | Push of your hand | g | 0 to 3000 |
+| `push_g` * | Push of your hand | g | 20 to 1500 |
 | `lean_deg` * | Drill against the ground, 0 is flat | deg | 0 to 90 |
 | `nr` * | Number of this try |  | 1 to 999 |
 | `guess` * | Your own guess, how many go in | tries | 0 to 10 |
-| `mm10` * | Depth after 10 turns | mm | 0 to 150 |
-| `mm20` | Depth after 20 turns | mm | 0 to 150 |
-| `mm40` | Depth after 40 turns | mm | 0 to 150 |
+| `mm10` * | Depth after 10 turns | mm | 0 to 103 |
+| `mm20` | Depth after 20 turns | mm | 0 to 103 |
+| `mm40` | Depth after 40 turns | mm | 0 to 103 |
 | `going` | Was it still going deeper? |  | `yes` yes, or it is all the way in, `no` no, it stopped or only digs a hole |
 | `pull_kg` | Pulled there: the highest number | kg | 0 to 3.5 |
 | `film` | Name of the film or photo, only the name |  | words |
@@ -437,11 +437,11 @@ Words like `slid` have to be typed as they stand here.
 | `place` | Place |  | words |
 | `soil_no` * | Soil number, the same number as in T7 |  | 1 to 99 |
 | `soil_kind` * | Which soil |  | `bed_dug` dug bed: loose, dug not long ago, `loam_settled` settled soil: moist, not dug for months, `sand_dry` dry sand: runs through the fingers, `sand_damp` damp sand: a ball of it holds, `lawn_hard` hard lawn: firm, full of roots, `ground_dry` dry hard ground or gravel, `other` other, see note |
-| `press_kg` * | Push of your hand | kg | 0 to 5 |
+| `press_kg` * | Push of your hand | kg | 0.1 to 5 |
 | `hole` * | Hole made first? |  | `no`, `yes` yes, with the rod |
 | `nr` * | Number of this try |  | 1 to 999 |
 | `guess` * | Your own guess, how deep | cm | 0 to 15 |
-| `depth_cm` * | How deep it went | cm | 0 to 15 |
+| `depth_cm` * | How deep it went | cm | 0 to 11 |
 | `line` * | The line |  | `loose` still loose, `wound` wound up |
 | `turning_g` * | Turning force at the end of the key | g | 0 to 5000 |
 | `key` * | The key |  | `off` slid off by itself, `stuck` |
@@ -493,7 +493,7 @@ Words like `slid` have to be typed as they stand here.
 | `round` * | Round |  | 1 to 99 |
 | `nr` * | Number of this try |  | 1 to 999 |
 | `guess` * | Your own guess | g | 0 to 5000 |
-| `cup_g` * | The full cup, cup included | g | 0 to 5000 |
+| `cup_g` * | The full cup, cup included | g | 5 to 1000 |
 | `film` | Name of the film or photo, only the name |  | words |
 | `note` | Note |  | words |
 | `left_out` | Leave this try out of the sums? |  | `no`, `yes` |

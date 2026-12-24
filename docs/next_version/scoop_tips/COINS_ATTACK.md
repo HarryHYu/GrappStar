@@ -36,6 +36,7 @@ Pull: middle value, 1 = the scoop as planned without coins. The other rows are i
 
 ## Where this sum is weak
 
+- **It began to pull 0.2 s after letting go,** while the scoop was still falling back ([COINS](COINS.md), step 6). With nothing else wrong that changes nothing (99 / 98 / 100). The other rows are being run once more, let go for 3 seconds.
 - **Whether wet tape lets go is not calculated,** only what follows. Try it: tape coins on wet plastic, wipe it over sand, look.
 - The lost coins vanish. In truth they may lie in front of the hoop or under the blade.
 - Ripples are a smooth wave across the pull, as hard as flat sand. The sand does not flatten under the scoop.

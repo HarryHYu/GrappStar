@@ -181,7 +181,7 @@ def claims(F):
 
     def slopes():
         n = [[int(x) for x in m] for m in re.findall(r"^(?:DIFFERS )?v48_(?:slope|thrown)_\w+?_(?:10|12|15)_\d+: (\d+) of (\d+)", F.text("scripts_reproduce_landings.py_*_4.printed"), re.M)]
-        a, b = sum(a for a, _ in n), sum(b for _, b in n); return [f"Now it is {'639 or 640' if a in (639, 640) else a} of {b} on the same slopes"]
+        a, b = sum(a for a, _ in n), sum(b for _, b in n); return [f"Now it is {'639 or 640' if a in (639, 640) else a} of {b} on slopes of the same steepness"]
 
     def guesses():
         n = int(F.find("docs/report/predictions/collect.py.printed", r"(\d+) in all")); return ["More than 200 guesses for them were written down", "More than 200 guesses for these tests"] if n > 200 else [f"{n} guesses"]

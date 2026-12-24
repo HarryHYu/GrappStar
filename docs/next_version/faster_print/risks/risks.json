@@ -2,7 +2,7 @@
  {
   "tag": "1a",
   "file": "01a_garden_first_three.3mf",
-  "minutes": 171,
+  "minutes": 172,
   "settings": {
    "curr_bed_type": "Textured PEI Plate",
    "filament_settings_id": [
@@ -120,8 +120,8 @@
     "high": 101.5,
     "foot_mm2": 347.8,
     "narrow": 22.2,
-    "brim": 5.0,
-    "hold_N": 3.23,
+    "brim": 8.0,
+    "hold_N": 5.39,
     "hold_without_brim_N": 1.0,
     "top_moves_mm": 0.04,
     "neck_mm2": 214.0
@@ -130,8 +130,8 @@
     "high": 101.5,
     "foot_mm2": 384.2,
     "narrow": 23.2,
-    "brim": 5.0,
-    "hold_N": 3.54,
+    "brim": 8.0,
+    "hold_N": 5.82,
     "hold_without_brim_N": 1.15,
     "top_moves_mm": 0.07,
     "neck_mm2": 138.4
@@ -140,8 +140,8 @@
     "high": 101.5,
     "foot_mm2": 204.2,
     "narrow": 17.2,
-    "brim": 5.0,
-    "hold_N": 1.94,
+    "brim": 8.0,
+    "hold_N": 3.54,
     "hold_without_brim_N": 0.46,
     "top_moves_mm": 0.13,
     "neck_mm2": 99.6
@@ -163,7 +163,7 @@
  {
   "tag": "1b",
   "file": "01b_garden_other_six.3mf",
-  "minutes": 176,
+  "minutes": 178,
   "settings": {
    "curr_bed_type": "Textured PEI Plate",
    "filament_settings_id": [
@@ -281,8 +281,8 @@
     "high": 76.5,
     "foot_mm2": 383.4,
     "narrow": 23.2,
-    "brim": 5.0,
-    "hold_N": 4.69,
+    "brim": 8.0,
+    "hold_N": 7.72,
     "hold_without_brim_N": 1.54,
     "top_moves_mm": 0.03,
     "neck_mm2": 102.4
@@ -291,8 +291,8 @@
     "high": 86.2,
     "foot_mm2": 138.3,
     "narrow": 14.2,
-    "brim": 5.0,
-    "hold_N": 1.61,
+    "brim": 8.0,
+    "hold_N": 3.13,
     "hold_without_brim_N": 0.3,
     "top_moves_mm": 0.26,
     "neck_mm2": 51.1
@@ -301,8 +301,8 @@
     "high": 86.2,
     "foot_mm2": 256.6,
     "narrow": 19.2,
-    "brim": 5.0,
-    "hold_N": 2.83,
+    "brim": 8.0,
+    "hold_N": 4.96,
     "hold_without_brim_N": 0.72,
     "top_moves_mm": 0.61,
     "neck_mm2": 27.7
@@ -311,8 +311,8 @@
     "high": 4.0,
     "foot_mm2": 1929.9,
     "narrow": 44.7,
-    "brim": 5.0,
-    "hold_N": 502.34,
+    "brim": 8.0,
+    "hold_N": 686.01,
     "hold_without_brim_N": 263.93,
     "top_moves_mm": 0,
     "neck_mm2": 1929.9
@@ -321,8 +321,8 @@
     "high": 43.0,
     "foot_mm2": 1961.1,
     "narrow": 40.0,
-    "brim": 5.0,
-    "hold_N": 42.55,
+    "brim": 8.0,
+    "hold_N": 58.65,
     "hold_without_brim_N": 22.23,
     "top_moves_mm": 0.06,
     "neck_mm2": 72.9
@@ -331,8 +331,8 @@
     "high": 70.0,
     "foot_mm2": 1461.3,
     "narrow": 33.0,
-    "brim": 5.0,
-    "hold_N": 15.22,
+    "brim": 8.0,
+    "hold_N": 22.13,
     "hold_without_brim_N": 7.08,
     "top_moves_mm": 0.07,
     "neck_mm2": 108.6
@@ -645,7 +645,7 @@
  {
   "tag": "4",
   "file": "04_wheels_and_scoops.3mf",
-  "minutes": 203,
+  "minutes": 205,
   "settings": {
    "curr_bed_type": "Textured PEI Plate",
    "filament_settings_id": [
@@ -763,8 +763,8 @@
     "high": 70.9,
     "foot_mm2": 139.4,
     "narrow": 6.4,
-    "brim": 4.0,
-    "hold_N": 1.22,
+    "brim": 8.0,
+    "hold_N": 4.24,
     "hold_without_brim_N": 0.07,
     "top_moves_mm": 0.89,
     "neck_mm2": 12.8
@@ -773,8 +773,8 @@
     "high": 51.1,
     "foot_mm2": 82.1,
     "narrow": 4.8,
-    "brim": 4.0,
-    "hold_N": 1.22,
+    "brim": 8.0,
+    "hold_N": 4.45,
     "hold_without_brim_N": 0.05,
     "top_moves_mm": 1.06,
     "neck_mm2": 6.8
@@ -783,8 +783,8 @@
     "high": 66.7,
     "foot_mm2": 139.9,
     "narrow": 6.5,
-    "brim": 4.0,
-    "hold_N": 1.29,
+    "brim": 8.0,
+    "hold_N": 4.5,
     "hold_without_brim_N": 0.08,
     "top_moves_mm": 0.58,
     "neck_mm2": 13.2
@@ -793,8 +793,8 @@
     "high": 80.1,
     "foot_mm2": 96.2,
     "narrow": 27.6,
-    "brim": 4.0,
-    "hold_N": 2.64,
+    "brim": 8.0,
+    "hold_N": 7.2,
     "hold_without_brim_N": 0.22,
     "top_moves_mm": 0.28,
     "neck_mm2": 38.5
@@ -1014,8 +1014,8 @@
     "high": 84.0,
     "foot_mm2": 345.4,
     "narrow": 24.3,
-    "brim": 5.0,
-    "hold_N": 5.8,
+    "brim": 8.0,
+    "hold_N": 9.53,
     "hold_without_brim_N": 1.1,
     "top_moves_mm": 0.01,
     "neck_mm2": 158.7
@@ -1024,8 +1024,8 @@
     "high": 102.5,
     "foot_mm2": 227.9,
     "narrow": 17.5,
-    "brim": 5.0,
-    "hold_N": 1.99,
+    "brim": 8.0,
+    "hold_N": 3.6,
     "hold_without_brim_N": 0.51,
     "top_moves_mm": 0.13,
     "neck_mm2": 66.4
@@ -1175,8 +1175,8 @@
     "high": 7.5,
     "foot_mm2": 96.2,
     "narrow": 13.0,
-    "brim": 0,
-    "hold_N": 1.07,
+    "brim": 5.0,
+    "hold_N": 16.2,
     "hold_without_brim_N": 1.07,
     "top_moves_mm": 0,
     "neck_mm2": 14.9
@@ -1195,8 +1195,8 @@
     "high": 36.9,
     "foot_mm2": 254.4,
     "narrow": 18.0,
-    "brim": 0,
-    "hold_N": 1.55,
+    "brim": 5.0,
+    "hold_N": 5.84,
     "hold_without_brim_N": 1.55,
     "top_moves_mm": 0.0,
     "neck_mm2": 265.8
@@ -1336,8 +1336,8 @@
     "high": 10.8,
     "foot_mm2": 31.4,
     "narrow": 3.8,
-    "brim": 3.0,
-    "hold_N": 1.85,
+    "brim": 5.0,
+    "hold_N": 4.69,
     "hold_without_brim_N": 0.1,
     "top_moves_mm": 0,
     "neck_mm2": 25.7
@@ -1346,8 +1346,8 @@
     "high": 10.8,
     "foot_mm2": 31.4,
     "narrow": 3.8,
-    "brim": 3.0,
-    "hold_N": 1.85,
+    "brim": 5.0,
+    "hold_N": 4.69,
     "hold_without_brim_N": 0.1,
     "top_moves_mm": 0,
     "neck_mm2": 25.7

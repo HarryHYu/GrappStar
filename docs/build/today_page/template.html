@@ -97,9 +97,10 @@ var fin=null;
 function finish(){var i=fin[fin.length-1],n=D.fin[i],c=el("div","card top");c.dataset.fin=i;
  if(n.q){c.append(el("span","chip g","Page 4 beside you"),el("h3","big",n.q),el("p","",n.look));var a=el("div","ans");["yes","no"].forEach(function(k){var b=btn("",k=="yes"?"Yes":"No",function(){fin.push(n[k]);drawDo();top_()});b.dataset.a=k;a.append(b)});c.append(a);var b=btn("tick","Back",function(){fin.pop();if(!fin.length)fin=null;drawDo();top_()});b.style.marginTop="12px";c.append(b);return c}
  c.append(el("h3","big",n.t));n.say.forEach(function(x){c.append(el("p","",x))});c.append(el("p","warn",D.send));c.append(el("p","dim",D.chat));
- if(n.door){var d=D.doors.filter(function(d){return d.id==n.door})[0],p=el("p","","Your plan: ");p.append(link(d.plan[0],d.plan[1]));c.append(p)}
+ if(n.door){var d=D.doors.filter(function(d){return d.id==n.door})[0],p=el("p","","On pages 5 and 6 of the thin folder this is <b>door "+n.door.toUpperCase()+"</b>. Your plan: ");p.append(link(d.plan[0],d.plan[1]));c.append(p)}
  c.append(el("p","","Enough for today? That is fine. The next job is here tomorrow too."));
- c.append(btn("done","Sent. What comes next?",function(){if(n.door){S.door=n.door;S.why=i;delete S.part;S["t:sign"]=1}else{S.part=i;S.partday=iso(new Date());S["t:sign"]=1}fin=null;at=0;save();draw();top_()}));
+ if(n.part){var g=btn("next2","Sent. I go on with these lines now",function(){S.part=i;delete S.partday;S["t:sign"]=1;fin=null;at=0;save();draw();top_()});g.id="goon";c.append(g)}
+ c.append(btn("done",n.part?"Sent. Enough of the drill for today":"Sent. What comes next?",function(){if(n.door){S.door=n.door;S.why=i;delete S.part;S["t:sign"]=1}else{S.part=i;S.partday=iso(new Date());S["t:sign"]=1}fin=null;at=0;save();draw();top_()}));
  var b=btn("tick","Back",function(){fin.pop();drawDo();top_()});b.style.marginTop="12px";c.append(b);return c}
 function top_(){(document.querySelector("#list .first1")||document.querySelector("#list [data-task]")||$("ask")).scrollIntoView({block:"start"})}
 function doors(){var o=el("div","doors");D.doors.forEach(function(d){var b=btn("",d.t,function(){S.door=d.id;S.why=d.id;delete S.part;at=0;save();draw();top_()});b.append(el("small","",d.say));b.setAttribute("aria-pressed",S.door==d.id);b.dataset.door=d.id;o.append(b)});return o}

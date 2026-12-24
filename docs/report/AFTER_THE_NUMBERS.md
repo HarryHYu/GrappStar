@@ -34,6 +34,16 @@ In the short report a note `DECIDE` stands above each place (not printed), and c
 
 Our guess for the whole list: **one to two hours**, most of it reading each sentence against what really happened. Nobody has timed it.
 
+## If the results are bad
+
+Played through on 24 December with invented bad results.
+
+| Result | What carries it | Still worth reading? |
+|---|---|---|
+| The drill never goes in | the numbers table of the long report, "0 of 3" in the short one. The chart row says "our dart, if its drills get in" | Yes: a named idea failed a test that was written down before. The chart and figure 7 of the long report are calculations for drills that are in: say beside them that yours did not get in |
+| Garden still "not decided" after 20 rounds | the garden paper's second figure (every pull, both ratios with their ranges, our guess in grey) and its table of all pulls | Yes: it can say which large differences are ruled out, and it never says the pieces are equal |
+| Rain ends the cart after 3 rounds | a figure of which rounds were pulled. No kilos, no comparison | As a result, no. As a plan, yes. Say why it ended, or go again |
+
 ## 3. What NOT to conclude
 
 **Not that an anchor pulls a robot out.** A helper turned the wheels, not a motor. The scoop was laid down by hand, not thrown. One drill turned by hand is not the dart drilling. Two screws of three are not a pass. A garden with rounds missing says less than a whole one. One garden and one sandbox are not "soil" and "sand".

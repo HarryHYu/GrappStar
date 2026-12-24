@@ -1,0 +1,31 @@
+STEP 3: drum and collar into the wide space
+  both together, teeth in teeth, from above, 3 mm toward the round opening: FREE, smallest gap on the way 3.5 to frame
+  the same without the 3 mm: FREE, smallest gap on the way 0.5 to frame
+  both together, teeth in teeth, from behind, 3 mm toward the round opening: FREE, smallest gap on the way 1.64 to frame
+  the same without the 3 mm: FREE, smallest gap on the way 0.5 to frame
+  both together, teeth in teeth, from above and behind, 3 mm toward the round opening: FREE, smallest gap on the way 3.04 to frame
+  the same without the 3 mm: FREE, smallest gap on the way 0.5 to frame
+   free room along the shaft: walls -64.27011637763354  drum+collar in teeth 49.0
+STEP 4: shaft from the round opening's side, six sided end first; the collar held where the finger will be, half way (z +2)
+   through the collar, worst overlap with the best turning angle: 0.0 mm3; angles [(50, 0), (40, 0), (30, 0), (20, 0), (10, 126), (0, 42)]
+   past the frame: overlap 0.0, smallest gap 0.25
+   past the drum: overlap 0.0, smallest gap 0.25
+   drum hanging 0.3 mm too low while the shaft comes in: overlap 3.0 mm3
+   drum hanging 0.6 mm too low while the shaft comes in: overlap 137.0 mm3
+   drum hanging 1.0 mm too low while the shaft comes in: overlap 382.9 mm3
+   drum hanging 2.0 mm too low while the shaft comes in: overlap 1033.7 mm3
+STEP 5: round plate
+  along the shaft: FREE, smallest gap on the way 0.2 to frame
+   other angles in which it goes flat onto the wall (peg finds a hole): [0]
+   turned over: least overlap over all angles 2432.3 mm3
+STEP 6: crank
+   overlap at its best angle 0.0
+  onto the six sides: FREE, smallest gap on the way 0.02 to shaft
+   whole turn past the frame: smallest gap 17.0
+   crank's hub z 20.0 to 32.0 ; shaft's six sides z 19.5 ; can slide off by hand: nothing behind it
+   crank turned over, handle to the winch: box z 20.0 to 95.0 ; frees the frame at [0, 60, 120, 180, 240, 300] degrees
+WRONG WAY ROUND
+   collar turned round, teeth to the crank: on the coarse screw least overlap 157.8 mm3; in the frame 0.0
+   drum turned round, moved 0: shaft 0.0, frame 24.8, plate 0.0 mm3
+   drum turned round, moved 2: shaft 11.6, frame 24.8, plate 0.0 mm3
+   drum turned round, moved 4: shaft 29.3, frame 5.3, plate 0.0 mm3

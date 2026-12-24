@@ -140,7 +140,7 @@ def launcher(St):
     th0 = -70.0
     St.add("crank", "hand crank", "#e08a1e", CR(th0), X["hand_crank"][0])
     St.add("ext", "extension", "#e0a040", EX(0.0), X["crank_extension"][0])
-    Mw = tf.mul(R, tf.T(W.U_D, W.GEAR_HUB_Y0 - 0.5 + 12.5, W.N(P)["w_d"]), tf.Rx(90), tf.Rz(-55))        # on the winch's own shaft
+    Mw = tf.mul(R, tf.T(W.U_D, W.CRANK_FACE, W.N(P)["w_d"]), tf.Rx(90), tf.Rz(-60))        # on the winch's own shaft
     St.add("crank_w", "hand crank", "#e08a1e", Mw, X["hand_crank"][0])
     St.add("bar", "red safety bar", "#d01818", R, X["safety_bar"][0])
     St.add("dummy", "dummy dart", "#e8c040", _dart_place(P), X["dummy_dart"][0])

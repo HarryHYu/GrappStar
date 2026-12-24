@@ -1,0 +1,10 @@
+joint                                      room on each side, mm (last d that goes in) | hole 0.3 too small | the same, and shaft 0.1 a side too thick
+collar on the coarse screw                 0.24  | goes in            | goes in
+shaft in the drum                          0.29  | goes in            | goes in
+shaft in the round plate                   0.24  | goes in            | goes in
+shaft in the wall at the crank             0.24  | goes in            | goes in
+shaft in the middle wall                   0.24  | goes in            | goes in
+round plate's ring in the frame            0.19  | goes in            | JAMS (14 mm3)
+peg of the round plate                     0.39  | goes in            | goes in
+crank on the six sides                     0.29  | goes in            | goes in
+shaft's collar through the round opening   0.39  | goes in            | goes in

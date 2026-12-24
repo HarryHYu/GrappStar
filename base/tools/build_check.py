@@ -100,12 +100,12 @@ class M:
         ex = self.ext = self.world["home"]["launch_sleeve"]                # the same frame as the sleeve: the two screw holes stand in line
         cr = self.crk = tf.mul(ex, tf.T(0, 0, D.CRANK_Y))
         for k in STATES:
-            self.sol[k]["crank_extension"], self.sol[k]["hand_crank"] = prim.place(X["crank_extension"], ex), prim.place(X["hand_crank"], cr)
+            self.sol[k]["crank_extension"], self.sol[k]["hand_crank"] = prim.place(X["crank_extension"], ex), prim.place(D.crank_solid(P, bent=1.05), cr)      # its tongue bends while it slides on, and stays bent on the extension (D70)
         self.mat.update(crank_extension="PLA", hand_crank="PLA")
         # the crank on the winch's own shaft (stage 3)
-        Mw = tf.mul(self.world["home"]["winch_shaft"], tf.T(0, 0, W.GEAR_HUB_Y0 - 0.5 + 12.5), tf.Rx(180))
+        Mw = tf.mul(self.world["home"]["winch_shaft"], tf.T(0, 0, W.CRANK_FACE), tf.Rx(180))
         for k in STATES:
-            self.sol[k]["crank_on_winch"] = prim.place(X["hand_crank"], Mw)
+            self.sol[k]["crank_on_winch"] = prim.place(D.crank_solid(P, bent=1.05), Mw)
         self.mat["crank_on_winch"] = "PLA"
         # the big gear with its long gap up in the rail, as step 5 of sheet 4 leaves it (turned 16 degrees on from its place at rest)
         self.sol["gap"] = dict(self.sol["home"])

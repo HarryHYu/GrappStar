@@ -52,7 +52,7 @@ G = the share itself is a guess, not played.
 1. **Page 9, lines A and C. Do line B first and only that.** A alone would have said print in 2 of 100. It is about a thrown scoop, and that is no longer planned.
 2. **Page 6, the nail.** Interesting, decides nothing.
 3. **Page 6, ten more tries at door HALF.** The door cannot move. One reason to do them anyway: "of 10" is a better number in a text than "of 3".
-4. **Page 12, the three pulls with free wheels at the end.** They were only a hint. The stick takes their place.
+4. **Page 12, the three pulls with free wheels at the end.** They were only a hint. The stick takes their place. (That is the new page 12 with LOCKED and TURNED. If your page 12 still has three kinds in every round, it is the old one.)
 5. **Page 4, tries that can no longer matter.** First the 6 tries leaning and WRONG way, mixed. Flat only if 2 of 3 leaning went in. 1 kg only if no try with 150 g got to 1 cm. Same door, 8.3 tries on average and not 12. The price: no kilos of the 1 kg tries.
 
 Not in the thin folder, and they should stay out until then: webcam ruler, broomstick, leg motor, wiper motor, springs, first drops, ribs. They decide things that nobody does before 15 January. **The small cart in salt is the plan for rain:** only if the sand morning falls out. It needs 3.4 hours of printing.

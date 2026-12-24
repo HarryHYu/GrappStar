@@ -6,6 +6,7 @@ M = links(f"""# Does the small scoop bite? Half an hour a row, before the big pr
 **Nothing of ours was tested.** 24 December 2026. Print 13c and 13d are in the print folder
 
 - **Probably it digs in, in dry sand, if the front edge is about 0.3 mm thin.** With a thick edge, or in damp sand: maybe not.
+- **Only row B decides, laid down by hand. Do it first.** A, C and E are for fun, another evening.
 
 ![](ten_drops.png)
 

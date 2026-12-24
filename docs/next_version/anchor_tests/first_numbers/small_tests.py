@@ -17,7 +17,7 @@ RULES = dict(
     drops_dead=(SCOOP, "5 or fewer: dead."), drops_ten=(SCOOP, "6 or 7: ten more drops, and 15 of all 20 must be a yes. Fewer: dead."), drops_eight=(SCOOP, "8 or more: passed."), drops_ok=(SCOOP, "8 of 10 bite? Then: middle_scoop_sharp_PLA.3mf"), pulls_dead=(SCOOP, "Under 4.3 kg on average: dead"),
     sand_free=(SAND, "over 1 in at least 5 of 6 rounds and 1.5 or more in the middle one"), sand_freeno=(SAND, "Over 1 in 2 rounds or fewer = it does not help, and we were wrong."), sand_slow=(SAND, "Yes = wheels that a motor turns slowly come out easier than wheels that only roll."), sand_scoop=(SAND, "yes = over 1 in all 5 and 1.5 or more in the middle one"), sand_half=(SAND, "over 1 in all 5 and 1.5 or more in the middle one = the wheels must run faster than the line comes in."), sand_turn=(SAND, "Between 2.1 and 2.9 it is too close to call."),
     ribs_yes=(RIBS, "We expect ribs farther in 5 of 5. If so, they help this cart."), ribs_no=(RIBS, "Not farther: we were wrong."), ribs_easy=(RIBS, "too easy, let the cart drag a full half litre bottle and start again."),
-    bites_a=(DIGS, "This is a strong yes. Fewer: do B."), bites_b=(DIGS, "It bites, it only does not land well. Fewer: do C."), bites_c=(DIGS, "you may print the big one, but it is a weak yes."), bites_no=(DIGS, "Fewer: do not print it."),
+    bites_b=(DIGS, "**B: 8 or more: print the big one,**"), bites_no=(DIGS, "Fewer: do not print it."),
     winch=(WINCH, "It works when it comes out (40 cm) in 4 of 5 tries and the anchor slipped less than 10 cm."))
 class Bad(Exception): pass
 def one(name, sentence, *rules, notes=()): return dict(test=name, sentence=sentence, rules=[f"{os.path.basename(RULES[r][0])}: \"{RULES[r][1]}\"" for r in rules], notes=list(notes))
@@ -115,18 +115,16 @@ def ribs(a):
     if a["verdict"] == "wrong": return one(name, f"With ribs the cart came farther in only {k} of {n} pairs: we were wrong.", "ribs_no", notes=notes)
     return one(name, f"With ribs the cart came farther in {k} of {n} pairs, not in all: the sheet has no rule for that, tell the chat.", "ribs_yes", notes=notes)
 def bites(a):
-    """the small scoop, does it bite: line A (dropped) decides, then B (by hand), then C (by hand, with coins). A line is over at 8 bitten (more tries cannot undo it) or at 3 misses (8 of 10 cannot be reached). The verdict is the one of testkit/analyse.py"""
-    L = {q["start"]: q for q in a["lines"]}; name = f"Does the small scoop bite, {a['material']}"; way = dict(air30="dropped from 30 cm", hand="set down by hand", coins="set down by hand with 8 g of coins", coins30="dropped from 30 cm with the coins", air100="dropped from 1 m"); before = dict(hand="air30", coins="hand"); R = dict(air30="bites_a", hand="bites_b", coins="bites_c")[a["row"]]
+    """the small scoop, does it bite: only line B (by hand) decides, A (dropped) and C (by hand, with coins) are for fun. A line is over at 8 bitten (more tries cannot undo it) or at 3 misses (8 of 10 cannot be reached). The verdict is the one of testkit/analyse.py"""
+    L = {q["start"]: q for q in a["lines"]}; name = f"Does the small scoop bite, {a['material']}"; way = dict(air30="dropped from 30 cm", hand="set down by hand", coins="set down by hand with 8 g of coins", coins30="dropped from 30 cm with the coins", air100="dropped from 1 m")
     of = lambda k: (L[k]["yes"], min(L[k]["n"], 10)); miss = lambda k: (lambda y, n: "1 miss" if n - y == 1 else f"{n - y} misses")(*of(k)); so_far = lambda k: "{} of {}".format(*of(k)) + (" so far, that is enough" if of(k)[1] < 10 else "")
     notes = ["Bitten: " + ", ".join(f"{way[k]} {of(k)[0]} of {of(k)[1]}" for k in way if k in L) + "."] + (["The drops from 1 m decide nothing."] if "air100" in L else []) + ({"yes": ["Weight stops the tipping: the big one gets 120 g of coins, flat on top of the blade, half on each side of the arm."], "no": ["Weight alone does not stop the tipping."]}.get(a.get("tips"), []))
     if a["next"] == "few":
-        k = a["row"]; r = dict(air30="bites_a", hand="bites_a", coins="bites_b")[k]
+        k = "hand"; r = "bites_b"
         if k in L: return one(name, f"Not decided: {way[k]}, {of(k)[0]} bitten, {miss(k)}. Go on until 8 bites or 3 misses.", r, notes=notes)
-        return one(name, "Not decided: " + (f"{miss(before[k])}, 8 of 10 cannot be reached. Now" if before.get(k) in L else "first") + f" up to ten tries, {way[k]}.", r, notes=notes)
-    if a["next"] == "strong": return one(name, f"Dropped it bit in {so_far('air30')}: a strong yes, print the big scoop.", R, notes=notes)
-    if a["next"] == "lies": return one(name, f"Set down by hand it bit in {so_far('hand')}: it bites, it only does not land well. Print the big scoop.", R, notes=notes)
-    if a["next"] == "weak": return one(name, f"With coins it bit in {so_far('coins')}: a weak yes, you may print the big scoop.", R, notes=notes)
-    return one(name, f"Also with coins {miss('coins')}, 8 of 10 cannot be reached: do not print the big scoop.", "bites_no", notes=notes)
+        return one(name, f"Not decided: up to ten tries are missing, {way[k]}. Only this line decides.", r, notes=notes)
+    if a["next"] == "strong": return one(name, f"Set down by hand it bit in {so_far('hand')}: yes, print the big scoop.", "bites_b", notes=notes)
+    return one(name, f"Set down by hand {miss('hand')}, 8 of 10 cannot be reached: do not print the big scoop.", "bites_no", notes=notes)
 def kit_guesses(R):
     """S8 and S9 of the phone page for the list of guesses: {id: (value, tries)}. Only whole tests: five pairs, ten tries. A line that stopped early at 8 bites or 3 misses has no "of 10", so it is not compared"""
     a, o = R.get("S8", {}), {}
@@ -163,20 +161,25 @@ def winch(a):
     if a["verdict"] == "works": return one(name, f"The winch pulled the cart out in {k} of {n} tries with free wheels: it works.", "winch")
     return one(name, f"The cart came out in only {k} of {n} tries with free wheels: that is under 4 of 5, so it does not count as working.", "winch")
 def cart_words(n, stopped):
-    """the cart in the sand has 6 planned rounds. Exactly 5 count only when somebody wrote that the morning is over (the line "# ended: dry sand"), never because it looks good. "" = there may be an answer"""
+    """the cart in the sand has 6 planned rounds. 4 or 5 count (4 since 24 December 2026, before any pull: which_ground/four_rounds.py), and only when somebody wrote that the morning is over (the line "# ended: dry sand"), never because it looks good. "" = there may be an answer"""
     from garden_analyse import rounds_words
-    return "" if n >= 6 or n == 5 and stopped else "5 of 6 rounds. Is the morning over (10 o'clock, rain, something broke)? Then this counts. Not over: do round 6." if n == 5 else rounds_words(n, 6, stopped)
+    return "" if n >= 6 or n >= 4 and stopped else f"{n} of 6 rounds. Is the morning over (10 o'clock, rain, something broke)? Then this counts. Not over: go on to round 6." if n >= 4 else rounds_words(n, 6, stopped)
 def sand(fn, wheel_cm="printed"):
     sys.path.insert(0, os.path.join(N, "which_ground")); import sand_short as W
     try: rows = W.read(fn)
     except ValueError as e: raise Bad(f"The sand table: {e}")
     sys.path.insert(0, os.path.join(N, "anchor_tests")); from garden_analyse import rounds_words, ended
     o, stopped = [], "dry sand" in ended(fn); wait = lambda n, planned: cart_words(n, stopped) if planned == 6 else rounds_words(n, planned, stopped)      # before the planned number only this sentence: no middle, no list of ratios
+    there = {}; [there.setdefault(p["piece"], set()).add(p["round"]) for p in rows if int(p["round"]) < 7 or p["piece"] != "cart locked"]; extra = "cart free" in there and "cart free" not in W.plan(there)          # three free pulls at the end are no part of the rounds
     for a, b, name, need in (("cart locked", "cart free", "Sand day: free wheels", 1.5), ("cart free", "cart turned", "Sand day: turned against free wheels", 1.5), ("one scoop", "cart free", "Sand day: the scoop against the cart with free wheels", 1.5), ("one scoop", "cart locked", "Sand day: the scoop against the cart with locked wheels", 1.5)):
         v, lost = W.ratio(rows, a, b); w = sum(x > 1 for x in v); m = st.median(v) if v else 0; notes = [f"{a} / {b}, round by round: {', '.join(f'{x:.1f}' for x in v)}."] * bool(v) + [f"{lost} rounds ended at a limit and are not in here."] * bool(lost); wheels = a == "cart locked"; slow = b == "cart turned"; R = ("sand_free", "sand_freeno") if wheels else ("sand_slow", "sand_free") if slow else ("sand_scoop",)
         if not v and not lost: continue
+        if extra and b == "cart free":
+            if wheels: o.append(one(name, f"{len(there['cart free'])} pulls with free wheels at the end: a hint for the report, no yes and no no.", *R))
+            continue
+        if extra and a == "cart free": continue
         if e := wait(len(v) + lost, 5 if a == "one scoop" else 6): o.append(one(name, e, *R)); continue
-        s = f"Only {len(v)} usable rounds of 5: no answer yet." if len(v) < 5 else (f"Wheels that turn help as much as an anchor {'twice as strong' if m >= 2 else 'half as strong again'}: \"let the wheels turn\" becomes the first rule of every rescue." if wheels else "Wheels that are turned slowly come out easier than wheels that only roll." if slow else f"Yes: the scoop holds clearly more than this cart needs.") if w >= W.enough(len(v)) and m >= need else ("Free wheels do not help, and we were wrong." if wheels else "Turning the wheels slowly does not help more than letting them roll." if slow else "No: the scoop does not hold more than this cart needs.") if w <= 2 else "In between: a little better, not enough to rely on."
+        least = 5 if a == "one scoop" else W.CART4; s = f"Only {len(v)} usable rounds of {least}: no answer yet." if len(v) < least else (f"Wheels that turn help as much as an anchor {'twice as strong' if m >= 2 else 'half as strong again'}: \"let the wheels turn\" becomes the first rule of every rescue." if wheels else "Wheels that are turned slowly come out easier than wheels that only roll." if slow else f"Yes: the scoop holds clearly more than this cart needs.") if w >= W.enough(len(v)) and m >= need else ("Free wheels do not help, and we were wrong." if wheels else "Turning the wheels slowly does not help more than letting them roll." if slow else "No: the scoop does not hold more than this cart needs.") if w <= W.few(len(v)) else "In between: a little better, not enough to rely on."
         o.append(one(name, s, *R, notes=notes))
     t = [p["kg"] for p in rows if p["piece"] == "cart turned"]
     if t and wait(len(t), 6): o.append(one("Sand day: wheels turned by a helper", wait(len(t), 6), "sand_turn"))

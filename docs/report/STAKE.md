@@ -1,5 +1,8 @@
 # A stake set by hand before the drive: is it enough?
 
+![The test cart dug into dry sand, its line tied low round a wooden stake](../../docs/media/stake.jpg)
+*Computer picture, not a photograph. A stake, set by hand before the drive. Nobody has pulled yet.*
+
 **On paper the stake wins in damp sand and in soil, clearly. In dry sand it does not: there it is about level with our light scoop, and the bigger scoop should hold more. But it needs no printing, and it must be thick: a thin tent peg is not enough in dry sand.**
 
 24 December 2026. **We have tested nothing.** **C** = calculated, **M** = measured by others, **G** = guessed. All in kg on a luggage scale. Upright, 20 cm deep, rope right at the ground, pulled level.

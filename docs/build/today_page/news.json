@@ -2,6 +2,11 @@
  "note": "New since you were here. Written by hand, newest first: at = when it went online (Sydney time), t = one short sentence, link = a sheet (a piece of its file name in docs/student, or a path) or null. The page shows at most the three newest that the phone has not seen, and nothing on the first visit.",
  "news": [
   {
+   "at": "2026-12-24T21:45+11:00",
+   "t": "Less to do: no nail, and in the salt only line B counts.",
+   "link": "Ten_drops"
+  },
+  {
    "at": "2026-12-24T14:45+11:00",
    "t": "Batteries only in the strong black body: new sheet.",
    "link": "Small_dart_plate"

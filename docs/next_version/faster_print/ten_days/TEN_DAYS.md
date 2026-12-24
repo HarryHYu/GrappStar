@@ -72,6 +72,10 @@ Start on 24 December at 5 pm, only Diamond:
 | Tue 29 | 13a | 11:42 | 15:22 | 137 g | 617 g |
 | Wed 30 | 13b | 07:00 | 11:25 | 167 g | 450 g |
 
+## Sand before garden?
+
+Since 24 December the sand goes first on every morning on which it is allowed, also on the 28th or 29th. **For the printer nothing changes:** a toy or pram with four smooth wheels needs no print, and the garden pieces are then used later, never earlier. A printed cart (13a, 13b) can not be ready for the 28th or 29th: its zip comes after the 28th. No toy: garden first. Chances and price: docs/report/SAND_FIRST.md.
+
 ## Is one roll enough?
 
 | Way | All prints, normal colour | and the heaviest one twice | The roll must hold at the start (100 g more) |

@@ -31,7 +31,7 @@ Sources opened on 23 and 24 December 2026.
 
 | What | Size | Kind |
 |---|---|---|
-| Our dart holds in dry sand / in settled soil | 6 N (3 to 14) / 38 N (20 to 60) | C |
+| Our dart holds in dry sand / in settled soil | 6 N (3 to 14) / 38 N (20 to 60), **only if the drills get in.** In settled soil they pass 2 cm in only 9 to 21 of 100 places. Where they stop, the dart holds 2 to 10 N | C |
 | The pull limit in our program | 40 N | a setting |
 | If an anchor held 40 N in level loose sand here on Earth, it would free | 3 kg (1 to 5) with dead wheels, 14 kg (5 or more) with turning wheels. **That is everything that moves, launcher included** | C from G |
 | The launcher weighs, on top of the rover | 6.6 kg | C |

@@ -4,6 +4,8 @@
 
 24 December 2026, first drawing, sums corrected the same day. **Everything is calculated or guessed. Nothing was printed or tried.**
 
+**The short truth:** pressed with the 0.9 kg a 3 kg rover can give, the screw stops about 4 cm deep in settled garden soil (3 to 4.5 in half of the cases) and holds what the rover needs in about 23 of 100. My older "46 of 100 all the way in" was wrong. In damp sand it works, in a dug bed about every second time. **What would change it most is a 6 mm hole made first** (section 6, on paper only). The first hour tests both.
+
 > **The garden test of the screw comes first** ([TEST_SHEET.md](../TEST_SHEET.md)). How well it holds was checked with pulls that others measured, how deep it gets was not. If the screw does not hold there, nobody needs this machine. Before the big parts there is also [FIRST_HOUR.md](FIRST_HOUR.md), one small print of about an hour.
 
 ![Ready, screw in the ground, winding back](img/three_moments.png)
@@ -109,4 +111,28 @@ The system team checked the formula with 66 pulls that others measured (`../hold
 
 **If 1, 2, 3 or 4 kill it:** a person sets the same screw with the hand key, pressing with about 4 kg, and hooks the line in. Then only drum, motor box and a short tower stay. That is half the print, and the winding back is the same.
 
-**Sums and drawing:** `holds.py` (section 1), `parts.py`, `check.py`, `sums.py`, `slice.py`, `render.py`.
+## 6. What would make it go deeper? On paper only
+
+One change at a time, settled garden soil, 480 calculated cases each (`deeper.py`). Middle depth, and how many of 100 hold 1.5 kg. A turning core keeps about half of its push, as others measured.
+
+| Change | 0.6 kg push | **0.9 kg** | 1.5 kg | The catch |
+|---|---|---|---|---|
+| As drawn: core 8.4, thread 11.5 mm | 2.4 cm, 5 | **3.6 cm, 23** | 5.2 cm, 59 | |
+| Core 7 mm | 3.2 cm, 23 | 4.6 cm, 48 | 10 cm, 79 | stopped half way, the plastic breaks at about 2 kg |
+| Core 6 mm | 4.2 cm, 41 | 6.6 cm, 69 | 10 cm, 92 | the same, at 1.2 to 1.9 kg |
+| Point tapered over all 10 cm | 3.6 cm, 32 | 5.4 cm, 60 | 8.4 cm, 89 | a new print, else free |
+| Core 6 mm and that point | 10 cm, 75 | 10 cm, 90 | 10 cm, 100 | both catches |
+| Wider thread, 15 mm | 2.6 cm, 14 | 3.7 cm, 34 | 5.6 cm, 70 | little gain |
+| Step 5 mm, not 8 | 2.8 cm, 13 | 4.0 cm, 34 | 6.0 cm, 70 | little gain |
+| Hole of 4 mm made first | 5.4 cm, 66 | 6.2 cm, 80 | 10 cm, 96 | somebody must make it |
+| **Hole of 6 mm made first** | 10 cm, 98 | **10 cm, 100** | 10 cm, 100 | the same |
+| Two screws turning against each other | 1.2 cm, 0 | **1.8 cm, 4** | 3.0 cm, 31 | **worse** |
+
+- **Two screws do not pull each other in.** They only cancel the twist, and the twist was never the problem. Each gets half of the push.
+- **The hole wins because the core is what costs the push.** The rod has already moved that soil aside. The thread still bites into fresh soil round it.
+- **A person makes the hole** with 4 to 8 blows of a 0.5 kg hammer (3 to 6 J).
+- **Not counted:** the soil next to the hole gets firmer or crumbles, a crooked hole, stones, roots. So "100 of 100" is too good. I guess that half of the gain is real.
+
+**Worth a second row in the first hour: the 6 mm hole.** It needs no print, only a steel rod or an old screwdriver. The long point is the next one.
+
+**Sums and drawing:** `holds.py` (section 1), `deeper.py` (section 6), `parts.py`, `check.py`, `sums.py`, `slice.py`, `render.py`.

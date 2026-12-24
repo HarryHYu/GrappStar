@@ -1,0 +1,25 @@
+holds, of 100: loosened / skin, kind count / skin, strict count | middle pull against no coins, loosened
+   no coins | as on the page                                      100 /  99 /  86 | 1.00
+   no coins | edge 0.4                                             94 /  99 /  10 | 0.89
+   no coins | all three bad                                        15 /  95 /   0 | 0.06
+   60 g, middle of the blade, 75 mm | as on the page              100 /  99 / 100 | 1.01
+   60 g, middle of the blade, 75 mm | edge 0.4                    100 / 100 /  84 | 1.03
+   60 g, middle of the blade, 75 mm | all three bad                64 / 100 /  10 | 0.88
+   120 g, middle of the blade, 75 mm | as on the page             100 /  99 / 100 | 1.01
+   120 g, middle of the blade, 75 mm | edge 0.4                   100 / 100 / 100 | 1.04
+   120 g, middle of the blade, 75 mm | all three bad               96 / 100 /  61 | 1.28
+   120 g, 55 mm | as on the page                                  100 /  99 / 100 | 0.98
+   120 g, 55 mm | edge 0.4                                        100 /  99 / 100 | 1.00
+   120 g, 55 mm | all three bad                                    90 / 100 /  64 | 1.17
+   120 g against the rear bar, 38 mm | as on the page              99 /  98 / 100 | 0.94
+   120 g against the rear bar, 38 mm | edge 0.4                   100 /  99 / 100 | 0.97
+   120 g against the rear bar, 38 mm | all three bad               95 / 100 /  71 | 1.27
+   80 g against the rear bar | as on the page                      99 /  99 / 100 | 0.96
+   80 g against the rear bar | edge 0.4                           100 /  99 / 100 | 0.99
+   80 g against the rear bar | all three bad                       73 / 100 /  33 | 1.03
+   120 g there, 70 left and 50 right | as on the page              99 /  98 /  95 | 0.87
+   120 g there, 70 left and 50 right | edge 0.4                    66 /  99 /  57 | 0.63
+   120 g there, 70 left and 50 right | all three bad               28 / 100 /  23 | 0.09
+   40 g more at the nose instead | as on the page                 100 /  99 / 100 | 1.03
+   40 g more at the nose instead | edge 0.4                       100 / 100 /  50 | 1.05
+   40 g more at the nose instead | all three bad                   78 / 100 /   0 | 0.98

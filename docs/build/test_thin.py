@@ -94,3 +94,13 @@ def test_one_printed_order_in_every_sand_paper():
     import subprocess
     t = subprocess.check_output(["pdftotext", "-layout", R + "/docs/next_version/which_ground/SAND_DAY.pdf", "-"], text=True); L = [re.findall(r"[LFTSC](?:, [LFTSC])+", l) for l in t.splitlines()]; assert [say(i) for i in range(1, 7)] in L and [say(i) for i in range(7, 12)] in L
     for f in ("docs/next_version/which_ground/SAND_DAY.md", "docs/next_version/test_days/SAND_DAY_PLAN.md", "docs/report/paper/CART_PAPER_PROTOCOL.md"): assert not re.search(r"order (?:of the three )?(?:comes )?from (?:a|the) cup|Toss a coin", rd(f).split("## 3")[0]), f
+
+
+def test_every_page_sends_him_only_to_papers_he_can_find():
+    """he holds the thin folder, the two zips, the phone page and the help page. Nobody gave him envelopes. A sheet that a page names lies in the zip it names, a file of the project in its folder"""
+    import glob, zipfile
+    Z = {n: {os.path.basename(x)[:-4] for x in zipfile.ZipFile(R + f"/docs/next_version/faster_print/{n}.zip").namelist() if "/sheets/" in x} for n in ("First_week", "Print_these_next")}
+    for i, p in enumerate(pages.PAGES + pages.ONLY, 1):
+        t = re.sub(r"<[^>]+>|~", "", p["body"] + " " + p["more"]); assert "nvelope" not in t, i
+        for s, z in re.findall(r"sheet (\w+) in (\w+)\.zip", t): assert s in Z[z], (i, s, z)
+        for a, b in re.findall(r"docs/student, folder (\d), files? (\d\d?)", t): assert glob.glob(R + f"/docs/student/{a}_*/{b}_*") + glob.glob(R + f"/docs/student/{a}_*/{int(b)}_*"), (i, a, b)

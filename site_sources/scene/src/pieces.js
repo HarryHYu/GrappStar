@@ -2,9 +2,9 @@
 const D = (id, name, what, way, label = 1) => ({ of: 'dart', id, name, what, way, label });
 const L = (id, name, what, way, label = 1) => ({ of: 'launcher', id, name, what, way, label });
 export const PIECES = [
-  D('nose', 'Soft nose', 'Rubber. It hits the ground first and takes the knock, so that the hard body does not.', [-62, 0, 0]),
+  D('nose', 'Soft nose', 'Rubber. It should hit the ground first and take the knock, so that the hard body does not.', [-62, 0, 0]),
   D('camera', 'Camera', 'Looks out through the nose and sends the picture back while the dart flies.', [-31, 0, 0]),
-  D('leg', 'Turning leg', 'If the dart lands on its back, this leg swings over the top and flips it.', [0, 0, 118]),
+  D('leg', 'Turning leg', 'If the dart lands on its back, this leg should swing over the top and flip it.', [0, 0, 118]),
   D('hatch', 'Small lid', 'Clear lid over the motors.', [0, 0, 66]),
   D('cover_top', 'Top cover', 'Clear shell. It keeps the soil out and lets you see the boards.', [0, 0, 90]),
   D('tray_up', 'Upper tray', 'Holds the small computer and the motion sensor.', [0, 0, 64]),
@@ -18,7 +18,7 @@ export const PIECES = [
   D('cap_R', 'Right bearing cap', 'Holds the right drill arm in its pivot.', [-14, -46, 26]),
   D('drill_L', 'Left drill arm', 'Swings down out of the side and carries its own small motor.', [0, 66, 0]),
   D('drill_R', 'Right drill arm', 'The same arm for the other side.', [0, -78, 0], 0),
-  D('auger_L', 'Left ground screw', 'Turns itself into the soil. The harder the rope pulls, the more soil it has to move.', [70, 66, 0]),
+  D('auger_L', 'Left ground screw', 'Should turn itself into the soil. Not tried in soil yet.', [70, 66, 0]),
   D('auger_R', 'Right ground screw', 'Turns the other way round, so that the body does not twist.', [70, -78, 0]),
   D('tail', 'Tail plate', 'Closes the back end. The rope goes through it and round a post of the body, so the plate itself carries no pull. The plugs for charging sit right behind it.', [42, 0, 0]),
   D('rope', 'Rope', 'Thin braided rope, about one millimetre thick.', [62, 0, 0], 0),
@@ -39,7 +39,7 @@ export const PIECES = [
   L('main_shaft', 'Main shaft', 'Carries the pull of the motor across the machine.', [0, -30, 0], 0),
   L('main_gear', 'Main gear', 'The motor turns this one, and it turns everything else.', [0, -78, 0]),
   L('pinion', 'Motor gear', 'The small gear on the motor side.', [0, -112, 0]),
-  L('fuse', 'Breaking pins', 'Thin plastic pins. If something jams they break first and the gears stay whole.', [0, -126, 0]),
+  L('fuse', 'Breaking pins', 'Thin plastic pins. If something jams they should break first, so that the gears stay whole.', [0, -126, 0]),
   L('motor_inside', 'Coupling', 'Joins the motor to its gear.', [0, -142, 0], 0),
   L('motor_mount', 'Motor plate and cover', 'Hold the motor.', [0, -92, 0], 0),
   L('motor', 'Motor', 'One motor does it all: it draws the springs, fires and winds the rope in.', [0, -205, 0]),
@@ -48,7 +48,7 @@ export const PIECES = [
   L('winch_gear', 'Winch gear', 'Turns the winch shaft.', [-64, -66, 0], 0),
   L('winch_shaft', 'Winch shaft', 'Its shape is a square with soft corners, so that the collar cannot slip on it.', [-64, -34, 0]),
   L('collar', 'Sliding collar', 'Slides sideways into the teeth of the drum. In: the winch pulls. Out: the drum runs free.', [-64, 6, 0]),
-  L('drum', 'Rope drum', 'Runs free during the flight, so that the dart takes the rope along almost without pull.', [-64, 44, 0]),
+  L('drum', 'Rope drum', 'Should run free during the flight, so that the dart takes the rope along almost without pull.', [-64, 44, 0]),
   L('fingers', 'Springy fingers', 'A little friction, so that collar and drum stop when they should.', [-34, 12, 40], 0),
   L('winch_frame', 'Winch frame', 'Holds the drum and its shaft.', [-64, 92, 0], 0),
   L('stand', 'Main stand', 'Carries the main shaft and the gears in a row.', [0, -8, -34], 0),

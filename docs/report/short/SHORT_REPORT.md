@@ -8,7 +8,7 @@ So here is the question: **can a small robot carry its own anchor, throw it, and
 
 ## What we drew
 
-![The launcher on a robot, a moment after the shot. A computer picture, not a photo.](pic_shot.jpg "full")
+![The launcher on a robot, a moment after a calculated shot. A computer picture, not a photo: nothing has been fired.](pic_shot.jpg "full")
 
 The anchor looks like a small torpedo, 16 centimetres long, about as long as a pencil. We call it the dart. Springs are to throw it, with a thin line running out behind it. It should land, push itself upright with a leg, and swing down two arms. On each arm sits a drill. The drills should turn into the ground, the line go tight, and a motor wind the robot toward the dart. Then the drills should turn backward, and the line bring the dart home.
 

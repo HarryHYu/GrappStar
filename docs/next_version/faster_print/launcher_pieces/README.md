@@ -4,6 +4,8 @@
 - **`base/tools/print_only.py`** makes a ready file for any piece: `cd base; python -m tools.print_only "winch shaft" collar -o NAME`. Settings, turning, rim and plastic are those of its plate. `--black` takes the strong one.
 - **`ready/`**: five files made with it.
 
+- **`not_on_a_plate/two_stick_shoes_PLA.3mf`**: two flat shoes for the sticks under the rover, 1 h 41, 61 g. Not part of the launcher: [LOW_ROPE.md](../../../rover/LOW_ROPE.md).
+
 | Ready file | Why this one | Alone |
 |---|---|---|
 | `winch_shaft` | tallest on a small foot: 144 mm high, 5 N push it over with its rim (next: main shaft 6 N, all other tall pieces 12 N or more) | 2 h 08 |

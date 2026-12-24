@@ -6,6 +6,7 @@ import numpy as np, draw as D; from attack import R, ROOT, cut; from sign import
 SRC = "kedge/pack_v37/3_dart_test_build_PLA.3mf"; OUT = H + "/ready"; PDF = H + "/SPARE_PIECES.pdf"
 SMALL = ["hatch", "leg_coupler_L", "leg_coupler_R", "leg_coupler_spare_1", "leg_coupler_spare_2", "coupler_L", "coupler_R", "deck2", "deck", "leg_carrier", "cap_L", "cap_R", "tail_plate"]
 HELD = {"leg_carrier", "cap_L", "cap_R", "cover_top", "cover_belly", "righting_leg", "drill_leg_L", "drill_leg_R", "drill_leg_L_auger", "drill_leg_R_auger"}          # these keep their support: it carries a seat of a screw, a hook in the air, a tube
+WIDE = {"cover_top", "cover_belly"}          # 94 and 136 mm high on a thin edge: rim 12 mm instead of 8, it is cut off anyway
 RIM = {"cover_top", "cover_belly", "righting_leg", "drill_leg_L_auger", "drill_leg_R_auger"}          # as on the big plate
 # file, pieces, title, what to do when it broke, look
 L = [("lid", ["hatch"], "Lid", "A thin tongue gone: <b>tape over the lid, build on.</b> New one only if it falls off."),
@@ -33,7 +34,7 @@ def put(P, names):
 def one(l):
     k, names, *_ = l; P = {n: (v, t) for n, v, t in R.read(os.path.join(ROOT, SRC))}; q = put(P, names); held = [n for n in names if n in HELD]; f = f"{OUT}/{k}.3mf"
     old = (sign(f), open(f, "rb").read()) if os.path.exists(f) else None
-    R.write(f, q, R.Job(f, "PLA", [n for n in names if n in RIM] or None, supports="tree" if held else "", support_only=held or None), R.picture(q, R.COLOUR["PLA"]))
+    R.write(f, q, R.Job(f, "PLA", [n for n in names if n in RIM] or None, supports="tree" if held else "", support_only=held or None, brim_mm=12. if set(names) <= WIDE else 8.), R.picture(q, R.COLOUR["PLA"]))
     if old and old[0] == sign(f): open(f, "wb").write(old[1])
     r = cut(f); assert not r.get("stopped") and not r["warnings"] and r["outside"] == "false" and r["support"] == bool(held), (k, r); return dict(file=k + ".3mf", pieces=names, minutes=round(r["h"] * 60), grams=r["g"], support=held, sign=sign(f), longest_bridge_mm=r["longest_bridge"])
 def page(J):

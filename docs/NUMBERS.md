@@ -30,8 +30,8 @@ Made by `docs/build/machine_numbers.py`. **Change nothing here by hand.** Each n
 | Stands up on smooth ground, up to 15 degrees | **1409 of 1410 landings** | simulated | [REPORT.md](../kedge/sim_righting/ground_check/REPORT.md) | 23 Dec 2026 |
 | Pull that tips a 5 kg rover, wheels 30 cm apart | **about 27 N** | calculated | [ROVER_FIT.md](rover/ROVER_FIT.md) | 23 Dec 2026 |
 | The rope leaves the rover | **55 cm above the ground** | calculated, the rover's height is guessed | [ROVER_FIT.md](rover/ROVER_FIT.md) | 23 Dec 2026 |
-| Pull for a rover dug in to its axles, wheels dead | **1.3 times its weight (0.8 to 2.3)** | calculated from guesses | [PULL_TO_WEIGHT.md](report/PULL_TO_WEIGHT.md) | 24 Dec 2026 |
-| The same, wheels turning slowly | **0.3 times its weight (0 to 0.8)** | calculated from guesses | [PULL_TO_WEIGHT.md](report/PULL_TO_WEIGHT.md) | 24 Dec 2026 |
+| Pull for a rover dug in to its axles, wheels dead | **1.3 times its weight (0.8 to 2.3)** | calculated from guesses | [HOW_HARD_SOURCES.md](report/HOW_HARD_SOURCES.md) | 24 Dec 2026 |
+| The same, wheels turning slowly | **0.3 times its weight (0 to 0.8)** | calculated from guesses | [HOW_HARD_SOURCES.md](report/HOW_HARD_SOURCES.md) | 24 Dec 2026 |
 | Plough of a university team, dry sand | **75 N (58 to 90)** | measured by others | [README.md](../README.md) | 2025 |
 
 "Since" is the day the number came into that file in this form.

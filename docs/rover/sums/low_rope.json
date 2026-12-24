@@ -80,7 +80,8 @@
  "sand_carries_n": {
   "bare stick end 20 x 40": 2.2,
   "bare stick end 20 x 100": 6.2,
-  "shoe 70 x 90": 51.0
+  "board 70 x 90": 51.0,
+  "printed shoe 60 x 78": 32.7
  },
  "allowed_two_thirds_n": {
   "3": {

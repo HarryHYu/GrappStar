@@ -229,20 +229,20 @@ P("Sand morning: a stuck cart, wheels locked, free and turned", """
 <li><b>TURNED, sticks on before you dig in</b> (they stay on from round ~1~ to ~2~, ~3~ to ~4~, ~5~ to ~6~): towel. Count to four, pull ~1~ cm with each count, the helper goes from back to front. The rim runs ~10~ cm while the cart goes ~4~. Slower: write "slow". It rolls out by itself: ~0~. <b>Stop at [[turned]] kg.</b>
 <li>Stone, or something broke: the whole round again. After round [[srounds5]] stop, good or bad. Fewer: no answer. Fill all holes.</ol>
 <p>Date <i class=n></i> <b>[[bottle]] litres showed <i class=n></i> kg / lb</b> (circle it) Cart and load <i></i> kg Dry down to <i></i> cm Wheels <i></i> cm high, <i></i> cm wide</p>
-<table class="form big"><tr><th>Highest kg. Order in the round: L locked, F free, T turned""" + "".join(f"<th>~{i}~<br>{o}" for i, o in enumerate(("L F T", "T F L", "F L T", "T L F", "L F T", "T F L"), 1)) + "".join(f"<tr><th>{e}" + "<td><br><i></i>" * 6 for e in ("LOCKED", "FREE", "TURNED")) + "<tr><th>LOCKED divided by FREE" + "<td><br>" * 6 + """</table>
+<table class="form big"><tr><th>Highest kg. Order in the round: L locked, F free, T turned""" + "".join(f"<th>~{i}~<br>{o}" for i, o in enumerate(("L, F, T", "T, F, L", "F, L, T", "T, L, F", "L, F, T", "T, F, L"), 1)) + "".join(f"<tr><th>{e}" + "<td><br><i></i>" * 6 for e in ("LOCKED", "FREE", "TURNED")) + "<tr><th>LOCKED divided by FREE" + "<td><br>" * 6 + """</table>
 <p><b>The machine.</b> TURNED, middle one <i></i> + <b>helper's push <i></i></b> = <b><i></i> kg.</b> Middle one = the two in the middle, added and halved. <b>Under [[close1]]: possible. [[close1]] to [[close2]]: too close to call. Over [[close2]]: none for a ~3~ kg rover.</b> (The line is [[doorkg]].)</p>
 <p><b>Free wheels.</b> The last row, round by round: over ~1~ in at least [[swin]] of [[srounds5]] and the middle one [[helpm]] or more: they help. A "limit" is not divided.</p>
-<p><b>Short form,</b> only in bad weather or without a helper: leave T out. Then nobody knows about the machine.</p>""", "envelope 3, sheets 8 and 9")
+<p><b>Short form,</b> only in bad weather or without a helper: leave T out. Then the question about the machine stays open.</p>""", "envelope 3, sheets 8 and 9")
 
 ONLY = PAGES; PAGES = []                                # what comes now is the one extra sheet, two sides: ONLY_DIAMOND.pdf. In RULES it is page 13 and 14
 P("Only Diamond? Lay this page on page ~1~", """
 <p>Only these lines of pages ~1~ and ~3~ change.</p>
 <table class="plan days"><tr><th>Day<th>You do<th>Page<th>Printer
 <tr><td>Tue [[g2]] Dec<td>as before<td>~7~, ~8~<td>no drill ends
-<tr><td>Wed ~30~ Dec<td>Kitchen table: <b>does the small scoop bite?</b><td>~9~<td>no toy with wheels? <b>~cart_1_deck~</b> (folder test_cart), [[jdeck]] h, from [[seven]] in the morning
-<tr><td>Thu ~31~ Dec<td>No drill ends. Build the cart (docs/next_version/test_cart/BUILD_SHEET.pdf), sticks and dry run with the helper<td>~11~<td>and then <b>~cart_2_wheels~</b>, [[jwheels]] h, from [[seven]] in the morning
+<tr><td>Wed ~30~ Dec<td>Kitchen table: <b>does the small scoop bite?</b><td>~9~<td>no toy with wheels? <b>~13a~</b>, cart deck, [[jdeck]] h, from [[seven]] in the morning
+<tr><td>Thu ~31~ Dec<td>No drill ends. Build the cart (its sheet: folder test_cart), sticks and dry run with the helper<td>~11~<td>and then <b>~13b~</b>, cart wheels, [[jwheels]] h, from [[seven]] in the morning
 <tr><td>Sat [[j1]]<br>or Sun [[j2]] Jan<td><b>Sand, first morning.</b> The dry day of the two. The other day: the plastic dart<td>~12~, ~10~<td>no bearing pieces
-<tr><td>~4~ to ~8~ Jan<td>Film. Rest of the dart. Free days<td>~1~, ~10~<td>page ~9~ says print? <b>~middle_scoop_sharp_PLA~</b> (folder scoop_edge), [[jscoop]] h, from [[seven]] in the morning
+<tr><td>~4~ to ~8~ Jan<td>Film. Rest of the dart. Free days<td>~1~, ~10~<td>page ~9~ says print? <b>~13d~</b>, big sharp scoop, [[jscoop]] h, from [[seven]] in the morning
 <tr><td>Sat [[j3]]<br>or Sun [[j4]] Jan<td><b>Sand, second morning: the scoop</b><td>the back<td>
 <tr><td>~11~, ~12~ Jan<td>Write. Cut the short film, put it online (a parent's yes first)<td>~1~<td>
 <tr><td>Wed [[dia]] Jan<td><b>Hand in Diamond</b><td><td></table>
@@ -253,7 +253,7 @@ P("Second sand morning: does the scoop hold more than the stuck cart?", """
 <p><b>Also with Conrad,</b> then on ~23~ January.</p>
 <p>Date (~9~, ~10~ or ~23~ January) <i class=n></i> <b>[[bottle]] litres showed <i class=n></i> kg / lb</b> (circle it) Dry down to <i class=n></i> cm. <b>Only with dry sand [[sdeep]] cm deep, the owner says yes, an adult there all the time.</b> From [[am]]~:00~. No scoop, or page ~9~ said no? Free day.</p>
 <p><b>Bring:</b> the cart, load and all [[skg]] kg, its wheels tied to the frame (locked), the scoop, [[cord]] m of your ~1~ mm line (<b>no nylon</b>), luggage scale, stick with marks at ~60~ and [[slong]] cm, a coin, spade, towel, glasses, gloves, safety page ~2~.</p>
-<ol><li><b>At home:</b> knock the blobs off both front edges of the scoop, no filing: about as thick as three sheets of paper. Tape on [[scoins]] g of coins near the nose, [[scoin2]] g on each side of the line end.
+<ol><li><b>At home:</b> pull threads and blobs off both front edges of the scoop with scissors, no filing: about as thick as three sheets of paper. Tape on [[scoins]] g of coins near the nose, [[scoin2]] g on each side of the line end.
 <li><b>Five rounds of two pulls,</b> scoop and locked cart. A coin says which is first. Fresh, loosened sand each time. Towel over the cord, stand beside it, pull level, ~1~ cm a second.
 <li><b>Scoop:</b> lay it down by hand on nose and line end, nose toward you. <b>Never drop or throw it.</b> Pull [[slong]] cm. Write the highest kg <b>between ~60~ and [[slong]] cm</b>, from the film. It only slides on top: ~0~. <b>Stop at [[scoop]] kg.</b>
 <li><b>Cart:</b> wiggle it in to the axles. <b>Stop at [[cartsand]] kg.</b>

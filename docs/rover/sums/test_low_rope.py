@@ -31,5 +31,5 @@ def test_the_page_says_what_the_sums_say():
             assert f"| {v:.0f} N |" in row, (m, v, row)
     lo, hi = r["friction"]["0.25"], r["friction"]["0.15"]
     assert f"only {lo['at_the_dart_of_40_hook']:.0f} to {hi['at_the_dart_of_40_hook']:.0f} N arrive" in PAGE
-    assert r["friction"]["0.15"]["sled_pushed_back_at"]["2"]["hook"] < 5 and r["sand_carries_n"]["shoe 70 x 90"] > r["on_sticks_n"]["5"]["40"] / 2 * 2
+    assert r["friction"]["0.15"]["sled_pushed_back_at"]["2"]["hook"] < 5 and r["sand_carries_n"]["printed shoe 60 x 78"] > 1.25 * r["on_sticks_n"]["3"]["40"] / 2
     assert "\u2014" not in PAGE

@@ -1,0 +1,9 @@
+of 100 places, settled soil: screw / thrown scoop / laid out by hand / no machine
+   2 kg:   5 /  17 /  17 /  60 | first three passed  10, then ten passed too   7 | 'screw' and strong enough on its own rover 89 | none although one was strong enough 46
+   3 kg:  10 /  16 /  16 /  58 | first three passed  20, then ten passed too  15 | 'screw' and strong enough on its own rover 91 | none although one was strong enough 38
+     doubt taken away, share, hours: {'sand_turned': (40, 6.0), 'hour': (13, 1.0), 'ten': (14, 2.0), 'table': (13, 3.0), 'garden': (0, 4.0), 'drill': (0, 1.5)} mean 7.2 h of tests
+   5 kg:   0 /  12 /  12 /  76 | first three passed   0, then ten passed too   0 | 'screw' and strong enough on its own rover 0 | none although one was strong enough 34
+  10 kg:   0 /   6 /   6 /  88 | first three passed   0, then ten passed too   0 | 'screw' and strong enough on its own rover 0 | none although one was strong enough 20
+  20 kg:   0 /   3 /   3 /  94 | first three passed   0, then ten passed too   0 | 'screw' and strong enough on its own rover 0 | none although one was strong enough 10
+  2 kg in a dug bed:  14 /  15 /  15 /  57
+  3 kg in a dug bed:  18 /  14 /  14 /  55

@@ -71,7 +71,7 @@ Motors to drivers:
   board, wire 13 comes from IN- instead.
 - MP1584 set to **5.04 V before anything is connected to it**. Its OUT+ goes through the Schottky diode (stripe toward
   the XIAO) to the XIAO 5V pad (15, 16).
-- **The capacitor (470 to 1000 uF, the largest that fits its cup) sits on the XIAO's side of the diode**, XIAO 5V to GND (47, 48; the striped leg is
+- **The capacitor (470 to 1000 uF, 6.3 V or more, the most uF that fits its cup) sits on the XIAO's side of the diode**, XIAO 5V to GND (47, 48; the striped leg is
   minus), not across the MP1584 output: it keeps the XIAO running through a short break in the battery contact. Its two wires (28 AWG)
   are soldered to its legs **before** it goes into its cup; they hang out of the tail at the right until both decks are in.
 - Deck 2's sides: the deploy motor's wires 39, 40 lie on the RIGHT of the MP1584 (with wire 9), the leg motor's 41, 42 cross over in front of

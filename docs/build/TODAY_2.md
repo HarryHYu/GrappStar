@@ -1,6 +1,6 @@
 # The launcher starts: 50 minutes first
 
-**When the printer is free, after the garden plate. A very small print, then the winch in two prints.**
+**When the printer is free, after the garden plate. A very small print. The winch, two big prints, waits until both competitions are handed in.**
 
 Drill test said NO? Then not yet: read your plan in envelope 2. **Launcher files from before 24 December (evening) are wrong: throw them away.**
 
@@ -18,7 +18,7 @@ Then the sheet `Try_the_keys` with one steel bearing (47 mm wide, 20 mm hole). *
 
 Each one joins a steel bearing to its gear. Without it the gear does not turn along. One nose is wide, one is narrow: use the one that fits the slot. Tiny, so do not lose them.
 
-### 3. The next two mornings: the winch
+### 3. After both hand-ins, two mornings: the winch
 
 ![The nine parts of the first plate](today/first_plate.jpg)
 
@@ -28,7 +28,7 @@ PLA. **Stop only when it is more than a quarter off,** then send a photo. (Roll 
 
 **Somebody is at home and awake until it ends. Big prints start at 7 in the morning. Smoke alarm in the room. An adult knows about it.**
 
-### 4. After Conrad is handed in: the winch in your hand
+### 4. The day after: the winch in your hand
 
 ![The finished winch lifts a bottle. That is the goal](today/winch_test.jpg)
 
@@ -40,6 +40,6 @@ Let the plate get cold. Open `BOOK_1_launcher_by_hand` at page 4: clean, check, 
 - [ ] All three good
 - [ ] Winch, both prints
 
-**Then stop.** Before Conrad is handed in you only print, your hands stay with the tests. Plates 2 to 7 wait until then. No spring goes on: first the police answer in writing, and an adult is there.
+**Then stop.** Before both hand-ins only the keys, your hands stay with the tests. Plates 2 to 7 come after the winch. No spring goes on: first the police answer in writing, and an adult is there.
 
 Times and weights are calculated. The pictures are drawn by a computer.

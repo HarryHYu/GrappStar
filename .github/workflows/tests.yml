@@ -30,7 +30,7 @@ permissions:
 env:
   OMP_NUM_THREADS: "1"
   PYTHONDONTWRITEBYTECODE: "1"
-  DESK_PACKAGES: numpy==2.5.5 scipy==1.18.1 shapely==2.2.0 trimesh==5.2.0 manifold3d==3.5.4 matplotlib==3.11.2 reportlab==5.1.3 pytest==9.1.1 pypdf==7.4.2
+  DESK_PACKAGES: numpy==2.5.5 scipy==1.18.1 shapely==2.2.0 trimesh==5.2.0 manifold3d==3.5.4 matplotlib==3.11.2 reportlab==5.1.3 pytest==9.1.1 pypdf==7.4.2 networkx==3.7
 
 jobs:
   papers:
@@ -93,6 +93,9 @@ jobs:
       - run: python3 -m pytest -q -o faulthandler_timeout=60 docs/build --deselect=docs/build/test_wire_guide_launcher.py::test_the_file_is_up_to_date
         if: ${{ !cancelled() }}      # also when a step before it is red
         timeout-minutes: 4
+      # the sums behind the garden pulls and behind the paper about ground screws, about 15 s
+      - run: python3 -m pytest -q docs/next_version/anchor_tests/tests docs/report/paper/experiment
+        if: ${{ !cancelled() }}
       - run: node testkit/tests/enter_sums_test.js
         if: ${{ !cancelled() }}
       - run: node docs/build/fix_it/test_tree.js

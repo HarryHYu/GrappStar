@@ -1,9 +1,9 @@
 """Attack on jetson_smart/WHICH_WHEEL.md: does "good wheels first" stand?   python wheels_first.py > wheels_first.txt   (about 1 minute)
-Uses the first sum as it is (smart_rover/sim/which_wheel.py) and changes one thing at a time. Nothing here was tested by us."""
+Uses the first sum as it was (old_rule.py, a frozen copy; the smart rover team has since taken the new rule into its own file) and changes one thing at a time. Nothing here was tested by us."""
 import json, math, os, sys, types
 import numpy as np
-H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(H, "../../../jetson_smart")); sys.dont_write_bytecode = True
-from smart_rover.sim import which_wheel as W
+H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, H); sys.dont_write_bytecode = True
+import old_rule as W
 SRC = open(W.__file__, encoding="utf-8").read()
 A = "need = np.abs(np.tan(np.radians(r.normal(0, slope, n))))"; assert SRC.count(A) == 1
 ONE = types.ModuleType("one"); ONE.__dict__["__name__"] = "one"      # the same sum, but every crossing has exactly this slope

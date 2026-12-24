@@ -1,0 +1,103 @@
+# Does so light a scoop dig in at all?
+
+24 December 2026. **No scoop of ours was printed, dropped or pulled.** MEASURED = by others. CALCULATED = [dig_in.py](dig_in.py) and [bite.py](../scoop_checked/bite.py), numbers in [dig_in.txt](dig_in.txt) and [bite.txt](../scoop_checked/bite.txt). The test on one page: [DOES_IT_DIG_IN.pdf](DOES_IT_DIG_IN.pdf).
+
+## The answer
+
+1. **In dry sand: probably yes, if the front edge is filed to 0.3 mm.** By our strictest sum it then slides in 0 to 2 of 100 sands. **As it comes out of the printer (0.5 mm) the same sum says 63 to 77.**
+2. **That sum is too strict.** A thrown plough of 250 g went under in **20 of 20** pulls, MEASURED. The sum lets it slide in 63 to 100 of 100, unless its edge is as thin as 0.5 mm. Weighed with this, our unfiled scoops slide in about 4 to 8 of 100.
+3. **58 / 32 / 10 stays.** It already counts 15 of 100 slides. We keep 15, because nobody has measured so light a blade.
+4. **For a scoop laid out by hand the question can go away: press its nose 2 to 3 cm into the sand.** On the sand morning do **not** press: there we want to know if it bites alone.
+
+![What dug in and what stayed on top](dig_in.png)
+
+## 1. What others measured
+
+| | Weight, and for each cm2 of blade | Angle | Sand | Dug in? |
+|---|---|---|---|---|
+| [Thrown plough](https://aschepelmann.github.io/papers/ICRA2025.pdf), bought nylon kayak anchor with a rod, weighted tip | 250 g, **2.2 g** (blade read off a photo) | 22 | dry, not prepared, beach volleyball court | **yes, 20 of 20,** dragged 60 cm |
+| [Ship's anchor, model](https://ora.ox.ac.uk/objects/uuid:13903c6f-a7af-4752-ad0c-89a6278d114f/files/snp193c81n), steel | 350 g ([newer paper](https://nora.nerc.ac.uk/id/eprint/542156/1/1-s2.0-S0029801826026879-main.pdf)), **5.4 g** | opens to 11 to 31 | dry fine sand, very loose to dense | **yes, in all four** |
+| [Steel spike on a lever](https://arxiv.org/pdf/2205.00840), 12 mm thick | 700 g at the tip, about 30 g | 45 | beach, dry and moist | **yes, "reliably"** |
+| [Pipe plough, model](https://discovery.dundee.ac.uk/ws/files/19082954/OE_D_16_00819_accepted.pdf) | 1660 g, blade area not found | not found | loose, dry | **yes** (not in the picture) |
+| [Box with a bulldozer blade](https://edg.berkeley.edu/wp-content/uploads/2025/05/ICRA25_4494_FI-1.pdf) | over 600 g, about 2.9 g | curved | beach sand, glass beads | **no, on purpose.** It pushes a heap |
+| **Our scoops** | 104 and 140 g, **1.1 g** | 28 | | **nobody knows** |
+
+- **Everything that was built to dig in did dig in. But everything was at least twice as heavy for its blade as ours.** I found no published case of a light blade that tried and failed. People seldom publish that.
+- **Even a scoop that slides holds a little:** the box holds 10 to 11 N on flat sand with its heap alone, more than 20 N where the ground was bumpy.
+- Snow: [flat metal plates can deflect or come loose in hard or dry snow](https://en.wikipedia.org/wiki/Snow_anchor). A warning, but snow is not sand. Boat anchors on a beach, digger buckets: nothing with weight, angle and a yes or no together. Two pages closed to programs were left alone.
+
+**Why weight is not everything:** once the nose is in, the pull of the line presses the blade down, not its weight. Weight only counts for the first centimetre.
+
+## 2. What helps, without buying anything
+
+CALCULATED, strict sum, dry sand, slides in x of 100. The hold counts only when it digs in.
+
+| Change | 104 g | 140 g | Price |
+|---|---|---|---|
+| As printed, edge 0.5 mm | 77 | 63 | |
+| **Edge filed to 0.3 mm** | **2** | **0** | ten minutes with a file. **Do this first** |
+| 25 g of coins at the nose | 63 | 52 | weight |
+| 50 g at the nose | 53 | 33 | half as heavy again |
+| 100 g at the nose | 15 | 2 | no longer a light scoop |
+| 25 g at the line end | 77 | 63 | **helps nothing here** (it helps to land the right way up) |
+| Blade 30 % narrower | 47 | 20 | about 15 to 20 % less hold, new print |
+| Flatter, 24 degrees | 60 | 47 | about a third less hold, new print |
+| **Steeper, 32 or 37 degrees** | 90, 100 | 80, 97 | **worse, not better** |
+| Damp sand, edge 0.3 mm | 92 | 85 | **much worse. Dry sand only** |
+
+- **Line low and level:** all numbers are for a level line. Pulled upward the nose lifts.
+- **Teeth:** not calculated. A tooth is a narrower edge, so it could help like the narrow blade. It can also break first.
+
+## 3. A test of 15 minutes, before the print of 4.4 hours
+
+**The small scoop** from print file `04_wheels_and_scoops`, in the tray of the [table test](../table_test/TABLE_TEST.md): salt or dry sand, 4.5 cm deep. Glasses on, no salt in the eyes. Nothing under the falling scoop but the tray.
+
+1. **After the table test,** because that one counts with the edge as printed. Now file the front edge as thin as you can. Tie on the thread. Stir and smooth the salt before every drop.
+2. A die says how you hold it: 1 nose down, 2 flat, 3 upside down, 4 left side, 5 right side, 6 rear down. Let it fall **from 30 cm** into the rear half of the tray, the line toward the front.
+3. Pull the thread by hand, low, level and slowly, **10 cm. Bite = the nose and both front edges are under the salt.** Ten drops.
+4. The same ten times **from 1 m.** Misses the tray: again, does not count.
+
+| | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | Bites |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| From 30 cm | | | | | | | | | | | ___ of 10 |
+| From 1 m | | | | | | | | | | | ___ of 10 |
+
+| Bites from 30 cm | It means |
+|---|---|
+| **8 or more** | **Print the big one.** This is a strong yes: the small one is lighter for its blade, and its edge is blunter for its size |
+| 4 to 7 | Look why. Lies on its back or side? Then the landing is the problem, not the bite. Set it down by hand ten times and count again |
+| 3 or fewer | **Tape 8 g of coins on the blade near the nose,** five more. Bites now? Then weight for each cm2 counts, and the big one has it: print it, but file it well. Still slides: **do not print the big one** |
+
+**How often this is wrong** (CALCULATED): a scoop that bites half the time passes in 5 of 100 tests, one that bites 85 of 100 times passes in 82, one with 95 in 99.
+
+**Our guess, before any try: 6 of 10 from 30 cm (2 to 9), 6 of 10 from 1 m (2 to 9).** Low, because our two older sums do not agree about this small piece, and because it must also land well.
+
+**What a small one tells about a big one**
+
+- It is 3.25 times smaller than the 140 g scoop. In loose grains a true copy would weigh 4.1 g. Printed it weighs 5.3 g, so **for loose sand it needs no coins.**
+- On a hard crust the weight for each cm2 counts: 0.45 g against 1.1. **8 g of coins make that honest.** So the two runs, without and with coins, stand on both sides of the truth.
+- **From 30 cm it lands like the big one from 1 m. From 1 m it lands like the big one from about 3 m,** and that is like being thrown.
+- Its 0.5 mm edge is like 1.6 mm on the big one, and a grain is big for it. **So a yes counts more than a no.**
+- **It cannot show** damp sand, stones, a dry crust outside, or if the big one breaks. **Never drop the big one.**
+
+## 4. What becomes of 58 / 32 / 10
+
+3 kg rover, of 100 imagined places:
+
+| The scoop slides in | Screw | Scoop | No machine |
+|---|---|---|---|
+| 0 of 100 | 10 | 37 | 53 |
+| 5 | 10 | 35 | 54 |
+| **15, as it is** | 10 | **32** | **58** |
+| 30 | 10 | 26 | 64 |
+| 50 | 10 | 19 | 71 |
+| 75 (strict sum, edge not filed) | 10 | 9 | 81 |
+
+**DECIDE needs no new number.** It already says that the scoop digs in only with a front edge filed to 0.3 mm. That sentence is the most important one on the scoop.
+
+## Weak points
+
+- How thick the plough's edge is, nobody told us. I took 0.5 to 2 mm, all equally likely.
+- 20 of 20 is one kind of sand on one court. Counted as one sand or as twenty, the answer is nearly the same.
+- The strict sum has no heap and no furrow. The grain by grain sum of another team was asked and had not answered when this was written.
+- **Mistake on the way:** my first run said 50 of 100 for the filed 104 g scoop. I had left the blunt rib of the first, wrong description in. Seen because the older check says 4.

@@ -23,15 +23,15 @@ Two kinds of lithium battery are in this project. Both can burn, also when nothi
 
 ## Working with it
 
-1. Battery out before you touch, add or move a wire. Rings, watch and metal bracelet off.
+1. Battery out before you touch, add or move a wire, drill or screw. No metal tool near a round cell. Rings, watch and metal bracelet off.
 2. Never let red and black touch, not for a moment. The big pack can push over 100 A: a tool gets red hot. Tape over loose ends.
 3. The 20 A and 10 A fuses stay in their wires. A blown fuse means there is a fault: find it, never put in a bigger one.
 4. Battery in last, battery out first. Never leave it plugged in when you go away.
-5. After a hard landing look at the round cells. A dent: never use that cell again. Strap the flat pack down under a cover, away from the launcher's moving parts.
+5. After a hard landing look at the round cells. A dent: never use that cell again. A very hard one: first plug out, 15 minutes 10 m away. Flat pack: strapped down under a cover, away from moving parts.
 
 ## Keeping and carrying
 
-1. In the fire bag or a metal box with a lid that is not tight, away from things that burn. Cool and dry. **Never in a car in the sun.**
+1. In the fire bag or a metal box with a lid that is not tight, away from things that burn. Cool and dry. **Never in a car in the sun.** Loose round cells: tape on each button, in a plastic box.
 2. Carry it unplugged, plugs taped, in the bag, never loose with tools or keys. Never next to a launcher with springs on.
 3. Bus, train or plane: ask first. Airlines have their own rules, and spare batteries never go into checked luggage.
 

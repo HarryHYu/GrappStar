@@ -1,0 +1,88 @@
+1. THE OLD RULE AGAINST WHEELS IT NEVER SAW, OR SAW WITH A GUESSED WEIGHT
+source, diameter, width, rib, N on a wheel | load | measured | old rule | off by
+('nine wheels', 116, 50, 5, 29.4)                   | 2.97 | 0.14 | -0.01 | -0.16
+('nine wheels', 116, 100, 5, 29.4)                  | 1.49 | 0.17 |  0.14 | -0.04
+('nine wheels', 116, 150, 5, 29.4)                  | 0.99 | 0.22 |  0.20 | -0.02
+('nine wheels', 202, 50, 9, 29.4)                   | 0.98 | 0.27 |  0.21 | -0.06
+('nine wheels', 202, 100, 9, 29.4)                  | 0.49 | 0.33 |  0.29 | -0.03
+('nine wheels', 202, 150, 9, 29.4)                  | 0.33 | 0.37 |  0.33 | -0.04
+('four in line', 100, 40, 3, 14.715)                | 2.50 | 0.23 |  0.01 | -0.22
+('four in line', 100, 40, 3, 22.0725)               | 3.75 | 0.16 | -0.10 | -0.26
+('four in line', 100, 40, 3, 29.43)                 | 5.01 | 0.13 | -0.19 | -0.31
+('smooth 200 x 75', 200, 75, 0, 14.9)               | 0.34 | 0.16 |  0.21 | +0.06
+('smooth 200 x 75', 200, 75, 0, 47.9)               | 1.09 | 0.07 |  0.08 | +0.01
+('smooth 200 x 75', 200, 75, 0, 63.9)               | 1.45 | 0.03 |  0.03 | +0.00
+('nine wheels', 327, 50, 15, 29.4)                  | 0.37 | over 0.36 | 0.32
+('nine wheels', 327, 100, 15, 29.4)                 | 0.19 | over 0.36 | 0.38
+('nine wheels', 327, 150, 15, 29.4)                 | 0.12 | over 0.36 | 0.40
+
+2. FITTED AGAIN TO ALL 18
+root  A smooth, low, high ribs, B: [0.236 0.397 0.448 0.135]  typical error 0.035, largest 0.068
+log   A smooth, low, high ribs, B: [0.089 0.245 0.307 0.078]  typical error 0.029, largest 0.060
+
+3. PUSH / WEIGHT, 3 kg on four wheels, dry sand: old rule, new root, new log. And the steepest slope of each, degrees
+narrow, smooth           load 3.96 | -0.21 ( 0) | -0.03 ( 0) | -0.02 ( 0)
+narrow, low ribs         load 3.96 | -0.11 ( 0) |  0.13 ( 7) |  0.14 ( 8)
+wide, smooth             load 1.11 |  0.07 ( 4) |  0.09 ( 5) |  0.08 ( 5)
+wide, low ribs           load 1.11 |  0.17 ( 9) |  0.26 (14) |  0.24 (13)
+wide, high ribs          load 1.11 |  0.27 (15) |  0.31 (17) |  0.30 (17)
+big and wide, low ribs   load 0.45 |  0.28 (16) |  0.31 (17) |  0.31 (17)
+big and wide, high ribs  load 0.45 |  0.39 (21) |  0.36 (20) |  0.37 (20)
+
+4. HELP NEEDED IN 100 CROSSINGS, 3 kg, dry sand (spread of the slopes 6, 10, 15 degrees)
+narrow, smooth           old       [89.1, 84.4, 78.3]
+narrow, smooth           new root  [56.6, 55.4, 53.1]
+narrow, smooth           new log   [53.0, 52.4, 50.7]
+narrow, low ribs         old       [74.2, 76.7, 75.7]
+narrow, low ribs         new root  [11.6, 19.9, 26.9]
+narrow, low ribs         new log   [10.5, 18.2, 25.1]
+wide, smooth             old       [22.9, 25.8, 28.2]
+wide, smooth             new root  [16.2, 20.1, 22.6]
+wide, smooth             new log   [20.6, 23.6, 26.2]
+wide, low ribs           old       [5.9, 12.5, 20.0]
+wide, low ribs           new root  [0.4, 3.3, 8.7]
+wide, low ribs           new log   [0.9, 4.5, 10.6]
+wide, high ribs          old       [0.8, 3.2, 8.6]
+wide, high ribs          new root  [0.2, 2.0, 6.4]
+wide, high ribs          new log   [0.3, 2.2, 6.8]
+big and wide, low ribs   old       [0.1, 1.4, 4.7]
+big and wide, low ribs   new root  [0.0, 0.7, 3.3]
+big and wide, low ribs   new log   [0.0, 0.7, 3.3]
+big and wide, high ribs  old       [0.0, 0.1, 1.8]
+big and wide, high ribs  new root  [0.0, 0.4, 2.6]
+big and wide, high ribs  new log   [0.0, 0.2, 2.3]
+
+5. EACH MEASURED WHEEL LEFT OUT ONCE, big and wide, low ribs, spread 6 / 10 degrees, the worst and the best answer
+  old ten root: without all of Harbin 2013      push 0.28, help 0.1 / 1.5
+  old ten root: without all of Tohoku 2010      push 0.29, help 0.1 / 1.0
+  old ten root: without all of Tohoku 2012      push 0.27, help 0.1 / 1.7
+old ten root: push 0.277 to 0.29, help 0.1 to 0.1 / 1.1 to 1.6
+  new all root: without all of Harbin 2013      push 0.30, help 0.0 / 0.8
+  new all root: without all of Tohoku 2012      push 0.35, help 0.0 / 0.2
+  new all root: without all of four in line     push 0.30, help 0.0 / 0.8
+  new all root: without all of nine wheels      push 0.31, help 0.0 / 0.6
+  new all root: without all of smooth 200 x 75  push 0.30, help 0.0 / 0.8
+new all root: push 0.3 to 0.332, help 0.0 to 0.0 / 0.4 to 0.9
+  new all log: without all of Harbin 2013      push 0.31, help 0.0 / 0.6
+  new all log: without all of Tohoku 2012      push 0.34, help 0.0 / 0.3
+  new all log: without all of four in line     push 0.30, help 0.0 / 0.9
+  new all log: without all of nine wheels      push 0.31, help 0.0 / 0.7
+  new all log: without all of smooth 200 x 75  push 0.30, help 0.0 / 0.8
+new all log: push 0.303 to 0.325, help 0.0 to 0.0 / 0.4 to 0.8
+
+6. ONE SLOPE FOR ALL CROSSINGS, new log rule: does not get over / needs help, of 100
+                                0        5       10       15       20       25       30
+narrow, smooth             50/ 48   71/ 55   93/ 56   99/ 51  100/ 46  100/ 44  100/ 43
+narrow, low ribs            4/  4    9/  9   26/ 21   67/ 41   95/ 50  100/ 49  100/ 47
+wide, smooth               14/ 14   34/ 20   75/ 29   97/ 33  100/ 33  100/ 32  100/ 32
+wide, low ribs              0/  0    0/  0    4/  2   28/ 12   78/ 30   98/ 39  100/ 40
+wide, high ribs             0/  0    0/  0    1/  1    8/  4   37/ 16   79/ 32   98/ 40
+big and wide, low ribs      0/  0    0/  0    0/  0    6/  1   49/  8   94/ 18  100/ 22
+big and wide, high ribs     0/  0    0/  0    0/  0    1/  0   14/  2   57/ 11   94/ 21
+
+7. ONE GUESS AT A TIME, big and wide with low ribs, 3 kg, new log rule, spread 6 / 10 degrees
+as it is               [0.0, 0.7]
+sand a third worse     [0.4, 2.6]
+sand twice as bad      [9.7, 16.0]
+0.3 m/s                [0.1, 2.2]
+digs 3 times as fast   [0.0, 0.8]

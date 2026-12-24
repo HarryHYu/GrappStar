@@ -46,6 +46,12 @@ THE HAND ON THE CRANK LIFTS A SIDE OF THE CART (handle 143 mm beside the middle,
   3 kg: pulling UP 12 N, pushing DOWN 62 N
   5 kg: pulling UP 20 N, pushing DOWN 103 N
 
+LEFT HAND, cart 3 kg with three bags: the crank pulled UP at 143 mm tips it over the right wheels, the weight holds with a lever of 87 mm
+  2 kg on the scale, 8 N at the crank: press nothing
+  3 kg on the scale, 12 N at the crank: press 0.2 kg on the front left corner (70 mm left), 0.6 kg on the front bag
+  4 kg on the scale, 16 N at the crank: press 0.8 kg on the front left corner (70 mm left), 2.4 kg on the front bag
+  5 kg on the scale, 20 N at the crank: press 1.4 kg on the front left corner (70 mm left), 4.3 kg on the front bag
+
 TIPPING (N of line pull that lifts the rear wheels, front axle 98 mm ahead of the middle)
   3 kg, line  47 mm above the ground: weight in the middle   61, weight 40 mm behind the middle   86
   3 kg, line  70 mm above the ground: weight in the middle   41, weight 40 mm behind the middle   58

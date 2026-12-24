@@ -501,7 +501,8 @@ function doS9(rows) {
     const L = {}; groups(g, "start").forEach(([[k], h]) => { h = h.slice().sort((a, b) => (a.nr || 0) - (b.nr || 0)); const ten = h.slice(0, S.bite_n), yes = ten.filter(q => q.bite === "yes").length, no = ten.length - yes; L[k] = { start: k, n: h.length, yes, no, over: yes >= S.bite_pass || no > S.bite_n - S.bite_pass, say: biteWords(k, yes, no), upside: ten.filter(q => q.bite === "upside").length, guess: firstGuess(h) }; });
     let next = "few", row = "air30";
     for (const [k, yes] of [["air30", "strong"], ["hand", "lies"], ["coins", "weak"]]) { row = k; if (!L[k] || !L[k].over) { next = "few"; break; } next = L[k].yes >= S.bite_pass ? yes : "no"; if (next !== "no") break; }
-    return { material: mat, date: dates(g), lines: Object.keys(L).sort().map(k => L[k]), next, row };
+    const e = L.coins30;                                                             /* line E, dropped with the coins: does weight stop the tipping? */
+    return { material: mat, date: dates(g), lines: Object.keys(L).sort().map(k => L[k]), next, row, tips: e && e.over ? (e.yes >= S.bite_pass ? "yes" : "no") : "" };
   });
 }
 function analyseRows(rows) {

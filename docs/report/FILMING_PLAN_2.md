@@ -26,7 +26,7 @@ This replaces FILMING_PLAN.md. State of 24 December 2026: the plastic dart is pr
 - **Proves:** "In this soil, with this push, it goes in this deep." By hand only: the motor is shot 2.
 - **Failure:** it scratches, stops after a few millimetres, or falls over. At 150 g in settled soil one of our sums says never, the other says every second try. Nobody has tried it. Keep it: **this shot decides the story of the film**, see "Two stories".
 
-**1. Garden pull test. On the day your plan names (28 or 30 December): one plate, about 5.5 hours (4 with a light inside).** Sheet: GARDEN_PULL_TEST.
+**1. Garden pull test. On 28 and 29 December: one plate, about 5.5 hours (4 with a light inside).** Sheet: GARDEN_PULL_TEST.
 
 - **Picture:** one printed piece in the soil, cord, scale on the board with centimetre marks. Pull until it lets go.
 - **Phone:** 1 m to the side, 30 cm high. Not behind the piece and not in line with the cord. 1 minute a pull. Film all, use 3.

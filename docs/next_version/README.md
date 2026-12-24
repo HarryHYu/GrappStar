@@ -45,7 +45,7 @@ States: *idea* = text and sums. *Drawn* = the shape exists. *Printable* = a prin
 | **One machine worth building, or none?** | [WHICH_WAY](which_way/README.md), one page: [PDF](which_way/WHICH_WAY.pdf) | guesses pushed through a sum | nothing. It says which test decides most: small screw, then sand day |
 | Which system for a rover of 2 to 10 kg? | [SYSTEM_SUM](SYSTEM_SUM.md), as a picture: [map](system_sum/map/README.md) | idea | nothing |
 | Which system for a robot of 17 kg, and **in which order are all tests done?** | [NEXT_VERSION](NEXT_VERSION.md), section 7. What is a guess in it: [CHECK](CHECK.md) | idea | nothing |
-| A small machine that sets a screw before the crossing? | [MACHINE](set_before/machine/MACHINE.md), its first small test: [FIRST_HOUR](set_before/machine/FIRST_HOUR.md) | drawn | nothing yet |
+| A small machine that sets a screw before the crossing? | [MACHINE](set_before/machine/MACHINE.md), its first small test: [FIRST_HOUR](set_before/machine/FIRST_HOUR.md). Two attacks on it: [forces](set_before/attack_forces/ATTACK.md), [hands](set_before/attack_hands/ATTACK_HANDS.md) | drawn | nothing yet |
 | How does a robot set its own screw? | [CONCEPT](CONCEPT.md) | drawn | nothing |
 | A launcher under 1 kg? | [ROUND2](light_launcher/round2/ROUND2.md). Its first small test: [FIRST_HOUR](light_launcher/round2/FIRST_HOUR.md). The study before it: [LIGHT_LAUNCHER](light_launcher/LIGHT_LAUNCHER.md) | drawn, first small piece printable | nothing. No spring before the police have answered |
 | The hand winch alone pulls a stuck cart? | [WINCH_RESCUE](winch_rescue/README.md) | printable, 1.9 h, needs launcher plate 1 | nothing yet |

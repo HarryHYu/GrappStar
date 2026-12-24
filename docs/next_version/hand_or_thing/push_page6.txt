@@ -1,0 +1,6 @@
+SUM A: 50 g like 150 g        of  80 wrong YES, page 6 (5 of 10 leaning AND 5 of 10 flat) leaves   8 of 100 as YES
+SUM A: 50 g becomes 100 g     of  80 wrong YES, page 6 (5 of 10 leaning AND 5 of 10 flat) leaves  20 of 100 as YES
+SUM A: 50 g becomes 150 g     of  80 wrong YES, page 6 (5 of 10 leaning AND 5 of 10 flat) leaves  62 of 100 as YES
+SUM B: 50 g like 150 g        of  73 wrong YES, page 6 (5 of 10 leaning AND 5 of 10 flat) leaves   0 of 100 as YES
+SUM B: 50 g becomes 100 g     of  73 wrong YES, page 6 (5 of 10 leaning AND 5 of 10 flat) leaves  14 of 100 as YES
+SUM B: 50 g becomes 150 g     of  73 wrong YES, page 6 (5 of 10 leaning AND 5 of 10 flat) leaves  62 of 100 as YES

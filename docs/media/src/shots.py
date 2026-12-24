@@ -10,11 +10,7 @@ from mission import DATA
 NEAR = 1105.0                                                   # mm: the launcher stands this much nearer than in the mission data (range 4.83 m with the newest springs, base/out/d51/physics)
 GZ = -173.0                                                     # the ground in the base's frame (mm)
 SHOTS = {}
-<<<<<<< ours
-EV = dict(hero=0.9, hero_tall=0.9, drills=0.9, launcher=0.5, launcher_tall=0.5, launcher_motor=0.5, winch=0.5, flight=0.6, dart_exploded=0.05, dart_cut=0.35, dart_cutout=0.2, launcher_cutout=0.1, rover_hero=0.6, rover_shot=0.6, drill_macro=0.8, launcher_night=0.3, table_test=0.0, table_test_tall=0.0)      # exposure in stops
-=======
-EV = dict(hero=0.9, hero_tall=0.9, drills=0.9, launcher=0.5, launcher_motor=0.5, winch=0.5, flight=0.6, dart_exploded=0.05, dart_cut=0.35, dart_cutout=0.2, launcher_cutout=0.1, rover_hero=0.6, rover_shot=0.6, cart_sand=0.0, cart_sand_tall=0.0, drill_macro=0.8, launcher_night=0.3)      # exposure in stops
->>>>>>> theirs
+EV = dict(hero=0.9, hero_tall=0.9, drills=0.9, launcher=0.5, launcher_tall=0.5, launcher_motor=0.5, winch=0.5, flight=0.6, dart_exploded=0.05, dart_cut=0.35, dart_cutout=0.2, launcher_cutout=0.1, rover_hero=0.6, rover_shot=0.6, cart_sand=0.0, cart_sand_tall=0.0, drill_macro=0.8, launcher_night=0.3, table_test=0.0, table_test_tall=0.0)      # exposure in stops
 OPT = {}
 
 

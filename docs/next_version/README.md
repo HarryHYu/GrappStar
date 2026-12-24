@@ -68,7 +68,7 @@ States: *idea* = text and sums. *Drawn* = the shape exists. *Printable* = a prin
 | Can a sum say the pull when the wheels turn? No, it failed its exam | [turning_sum](which_ground/turning_sum/README.md) | sums and sources | nothing |
 | Little time at the beach, about 50 minutes: which five pulls? | [SAND_40_MINUTES](which_ground/SAND_40_MINUTES.md) | one page, chances calculated ([five_pulls.txt](which_ground/five_pulls.txt)) | gives a hint, never an answer |
 | What do the sand answers mean, and what next? | [SAND_ANSWERS](which_ground/SAND_ANSWERS.md) | one page, examples invented | after each sand morning |
-| Only four sand rounds done: is that enough? What does each of the 18 pulls add? | [FEWER_ROUNDS](which_ground/FEWER_ROUNDS.md) | played 40,000 times, guesses | four decide about the machine as well as six |
+| Only four sand rounds done: is that enough? What does each kind of pull add? | [FEWER_ROUNDS](which_ground/FEWER_ROUNDS.md) | played 40,000 times, guesses | four decide about the machine as well as six |
 | Will the pull with turned wheels give the right answer? | [TURNED_DECIDES](which_ground/TURNED_DECIDES.md) | played 20,000 times, guesses | half way for the helper's push, decided |
 | Smaller scoops, scoops that may land? | [SMALLEST](one_scoop/SMALLEST.md), [NOSE](one_scoop/NOSE.md) | printable | nothing yet |
 | Does the scoop fall back when I let it go? | [FALL_BACK](scoop_grains/FALL_BACK.md) | yes, calculated | draw the first 10 cm by hand, sand morning 2 |

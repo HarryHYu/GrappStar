@@ -17,7 +17,7 @@
 | "The kilos stay empty" and "your guess first" were read too late | First words over the table, first words of the morning |
 | Who holds which phone? Who says what? The helper said the piece aloud, so the film reader knew it | "One pull" is five moves with a name before each: You, Helper. The helper says only the slip number |
 | The scale switched itself off before the pull | "Scale on last" |
-| Watered once, not before day two. Two different grounds, no box for it | "The same the evening before day two", and a box for the cans |
+| Watered once, not before day two. Two different grounds, no box for it | Two evenings before, 30 litres a square metre, day two the same one evening later (sums: `docs/next_version/dry_ground`), and a box for the litres |
 | Two fields of 5 x 6 places do not fit into the 3 x 3 m that the adult showed | 4 rows of 8. Day two: 4 rows behind them. Both together 2.8 x 2.8 m (calculated) |
 | A round broke off: do its good pulls count? Which order? | Stop at once, the whole round again, same order. Only the new three count. `scripts/after_a_test.py` did it like that already |
 | The film reader had no paper and did not know what a jerk is | A strip to cut off, with both words explained |
@@ -38,4 +38,4 @@ Each of the six possible orders comes once a morning. In rounds 1 to 3, and agai
 
 ## How long is the thin folder?
 
-`docs/build/thin/measure.py`: about 5,900 words, **about 41 minutes for all 12 pages** at 130 words a minute (words CALCULATED, speed GUESSED). The long sheets for the same days: 162 minutes. Page 1 now says which pages to read when: today 1, 2, 4, 10 (about 13 minutes), Sunday 27 December 5 to 8 (14), Tuesday 9 (4), Friday 8 January 11 and 12 (6). Page 3 is for a parent (3 to 4).
+`docs/build/thin/measure.py`: about 6,200 words, **about 43 minutes for all 12 pages** at 130 words a minute (words CALCULATED, speed GUESSED). The long sheets for the same days: 162 minutes. Page 1 now says which pages to read when: today 1, 2, 4, 10 (about 13 minutes), Sunday 27 December 5 to 8 (14), Tuesday 9 (4), Friday 8 January 11 and 12 (6). Page 3 is for a parent (3 to 4).

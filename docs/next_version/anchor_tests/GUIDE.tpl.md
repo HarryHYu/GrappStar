@@ -20,7 +20,7 @@
 
 ## 2. You need
 
-Luggage scale, two phones (one films, one ticks), power bank. **Cord: your 1 mm line, or a cord of which 2 m get less than 2 cm longer at 5 kg. No nylon, no elastic**, they store a dangerous jump. Loops: picture in GARDEN_DAY.pdf. Small towel for the cord. Screwdriver up to 8 mm thick as a handle, hammer, block of wood, spade, old knife, ruler, board with a mark every centimetre, nail 3 x 75 mm, 30 twigs, old cloth, tall jar, 2 litres of water and a bag, slips, cup, die, tape, pens, pencil, the form. Safety glasses, gloves, closed shoes, hat, drinking water.
+Luggage scale (none: PULL_WITHOUT_A_SCALE), two phones (one films, one ticks), power bank. **Cord: your 1 mm line, or a cord of which 2 m get less than 2 cm longer at 5 kg. No nylon, no elastic**, they store a dangerous jump. Loops: picture in GARDEN_DAY.pdf. Small towel for the cord. Screwdriver up to 8 mm thick as a handle, hammer, block of wood, spade, old knife, ruler, board with a mark every centimetre, nail 3 x 75 mm, 30 twigs, old cloth, tall jar, 2 litres of water and a bag, slips, cup, die, tape, pens, pencil, the form. Safety glasses, gloves, closed shoes, hat, drinking water.
 
 **Check the scale:** hang up 2 litres of water in a bag, it should show about 2.0 kg. Lift the bag a little: the number must fall. It stays? Switch the hold function off. Then lay the scale flat and set it to zero. **It must show 0.0 before every pull,** most switch themselves off.
 

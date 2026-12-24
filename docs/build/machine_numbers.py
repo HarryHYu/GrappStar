@@ -53,7 +53,7 @@ OLD = [
     (r"\b(?:18\.1|12\.1) ?J\b", "14.8 J in three springs"), (r"\b(?:5\.8|5\.95) ?m\b(?!/| wide| long)", "4.8 m from the rover, 5.4 m the dummy on the floor without line"),
     (r"stalls? (?:at|with) (?:about )?75", "only the program keeps the pull low: without it 149 to 202 N"),
     (r"(?<!kg \()(?<!kilograms \()(?<!kg, )\b49 N\b", "38 N in settled soil"), (r"\b(?:all )?170 (?:runs|landings)\b|\b125 landings\b", "1409 of 1410 landings on smooth ground up to 15 degrees"),
-    (r"150 N[^.|]{0,40}rope test|rope test[^.|]{0,40}150 N", "rope test 80 N"), (r"\b04_wheels_and_scoops\b|\bprint 04\b", "the salt cart left the plan on 24 December"),
+    (r"150 N[^.|]{0,40}rope test|rope test[^.|]{0,40}150 N", "rope test 80 N"), (r"strong (?:black )?dart[^.|]{0,40}\b8 kg|\b8 kg[^.|]{0,20}strong (?:black )?(?:dart|one)\b", "4 kg with the drills in the ground; 8 kg only for the rope's post, a hand holding the body"), (r"\b04_wheels_and_scoops\b|\bprint 04\b", "the salt cart left the plan on 24 December"),
     (r"\bfive by five pulls\b|\b5 x 5 pulls\b", "6 rounds of 3 pulls, 18 a morning"),
 ]
 # the same digits, but another thing: file | words that must stand in the line
@@ -103,7 +103,7 @@ def table():
     o += [f"| {what} | **{val}** | {kind} | [{os.path.basename(f)}]({os.path.relpath(f, 'docs')}) | {since} |" for what, val, kind, f, _, since in NUMBERS]
     o += ["", "\"Since\" is the day the number came into that file in this form.", "", "## Old numbers", "", "You find one of these in a paper, and it does not say \"old\"? Then the paper is behind.", "", "| Old | Today |", "|---|---|",
           "| 18.1 J, 8.2 m/s, 5.8 m with three springs | 14.8 J, 7.2 m/s, 4.8 m |", "| 12.1 J, 6.85 m/s (the launcher of November) | that launcher is gone |", "| holds 49 N in settled soil, 17 N in dry sand | 38 N and 6 N, only with the drills all the way in |",
-          "| \"the winch stalls at about 75 N\" | only the program keeps the pull low |", "| rope test 150 N | 80 N |", "| stands up in all 170, or all 125 landings | 1409 of 1410 on smooth ground, less on rough ground |", "| the small cart in salt, print 04 | left the plan |"]
+          "| \"the winch stalls at about 75 N\" | only the program keeps the pull low |", "| rope test 150 N | 80 N |", "| strong dart, drills in the ground: stop at 8 kg | 4 kg. Only the test of the rope's post still goes to 8 kg: a hand holds the body, the drills carry nothing |", "| stands up in all 170, or all 125 landings | 1409 of 1410 on smooth ground, less on rough ground |", "| the small cart in salt, print 04 | left the plan |"]
     return "\n".join(o) + "\n"
 
 

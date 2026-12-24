@@ -47,5 +47,6 @@ You find one of these in a paper, and it does not say "old"? Then the paper is b
 | holds 49 N in settled soil, 17 N in dry sand | 38 N and 6 N, only with the drills all the way in |
 | "the winch stalls at about 75 N" | only the program keeps the pull low |
 | rope test 150 N | 80 N |
+| strong dart, drills in the ground: stop at 8 kg | 4 kg. Only the test of the rope's post still goes to 8 kg: a hand holds the body, the drills carry nothing |
 | stands up in all 170, or all 125 landings | 1409 of 1410 on smooth ground, less on rough ground |
 | the small cart in salt, print 04 | left the plan |

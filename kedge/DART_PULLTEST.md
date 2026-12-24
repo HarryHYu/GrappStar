@@ -69,7 +69,7 @@ much. After five pulls with the stick and five with the dart in the same soil yo
 
 - Luggage scale, 0 to 50 kg (reads in kg: N = kg x 9.8). A phone to film the scale and the dart.
 - The same Dyneema line the rover uses, a 2 m piece, tied round the printed post inside the tail as on the run sheet (steps 4.18, 4.19).
-- The line pull test at the end of run sheet section 9 done first (40 N on a PLA frame, 80 N on PPA-CF; not 150 N any more: that could start a crack you do not see, up to 24 MPa across the layers with 20 allowed, calculated). The winch itself could pull harder than 80 N: only its program stops it, at 40 N, never over 50 N. **So the first real pull of the winch is never on the dart: a strong post, the luggage scale in the rope, nobody in line with the rope**. On a PLA frame stop test 2 at 4 kg.
+- The line pull test at the end of run sheet section 9 done first (40 N on a PLA frame, 80 N on PPA-CF; not 150 N any more: that could start a crack you do not see, up to 24 MPa across the layers with 20 allowed, calculated). The winch itself could pull harder than 80 N: only its program stops it, at 40 N, never over 50 N. **So the first real pull of the winch is never on the dart: a strong post, the luggage scale in the rope, nobody in line with the rope**. **With the drills in the ground the stop is 4 kg, on a PLA frame and on the black one.** The 80 N test is another thing: a hand holds the body, the rope pulls only on its post, and the drills carry nothing.
 - A tent peg or a stake to tie the far end of a guide line to, a tape measure, gloves.
 - The dart charged, the pods and leg fitted, WiFi on (the web page shows its pitch, the "b" key on Serial too).
 
@@ -95,13 +95,13 @@ much. After five pulls with the stick and five with the dart in the same soil yo
 5. Watch the dart's nose. Stop at the first of these and note the scale reading (most scales hold the peak):
    - the dart slides back (the tail moves toward you). **It may slide 3 to 5 cm once, with one small jerk, before it holds** (simulated): note the scale, then go on pulling. Slides on, or slides a second time: stop, or
    - the nose lifts more than about 15 degrees (the web page pitch, or by eye: the nose clearly off the ground), or
-   - the scale reaches 8 kg (about 80 N; 4 kg on a PLA frame): stop there, that is past the stops' design load (75 N).
+   - the scale reaches **4 kg (about 40 N), black or plastic dart**: stop there and write "held 4 kg". That is all the winch's program ever pulls. Above it the drill's thin sleeve can break (calculated: our limit of 20 MPa from 39 N on, `round11/checks/SLEEVE_OWN.md`). It was 8 kg here before.
 6. Pull the line slack. Look at the pods: both should still be at their deploy stops, the caps tight, nothing cracked.
 7. Repeat 10 times in new spots in the same soil (3 give only a first look). Then the other soil. The full sheet is `testkit/protocols/T2_pull_out.pdf`.
 
 ## Write down (one line per pull)
 
-| Soil | Pull | Peak (kg) | Peak (N = kg x 9.8) | What stopped it (slid / nose up / 80 N) | Auger depth before (mm) | Stick at 1.5 kg: sideways (mm), to which side | Notes |
+| Soil | Pull | Peak (kg) | Peak (N = kg x 9.8) | What stopped it (slid / nose up / held 4 kg) | Auger depth before (mm) | Stick at 1.5 kg: sideways (mm), to which side | Notes |
 |---|---|---|---|---|---|---|---|
 
 ## What to do with the result

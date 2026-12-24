@@ -1,0 +1,28 @@
+104 g: weighs 103 g
+   stirred    thrown  14, laid by hand  61 of 100 | middle hold of those that hold, against laid straight: thrown 0.85, laid 0.85 | straight one: middle 76 N of this sum
+   skin x0.4  thrown  17, laid by hand  99 of 100 | middle hold of those that hold, against laid straight: thrown 0.67, laid 1.02 | straight one: middle 73 N of this sum
+   skin x1.0  thrown  12, laid by hand  47 of 100 | middle hold of those that hold, against laid straight: thrown 7.88, laid 7.44 | straight one: middle 5 N of this sum
+104 g + 75 g of coins on the blade: weighs 178 g
+   stirred    thrown  35, laid by hand 100 of 100 | middle hold of those that hold, against laid straight: thrown 0.85, laid 1.02 | straight one: middle 76 N of this sum
+   skin x0.4  thrown  51, laid by hand 100 of 100 | middle hold of those that hold, against laid straight: thrown 0.89, laid 1.03 | straight one: middle 73 N of this sum
+   skin x1.0  thrown  41, laid by hand 100 of 100 | middle hold of those that hold, against laid straight: thrown 10.27, laid 13.87 | straight one: middle 5 N of this sum
+104 g as a flat V + 75 g at the nose: weighs 190 g
+   stirred    thrown  68, laid by hand  96 of 100 | middle hold of those that hold, against laid straight: thrown 0.94, laid 0.86 | straight one: middle 76 N of this sum
+   skin x0.4  thrown  73, laid by hand 100 of 100 | middle hold of those that hold, against laid straight: thrown 0.95, laid 0.90 | straight one: middle 73 N of this sum
+   skin x1.0  thrown  84, laid by hand 100 of 100 | middle hold of those that hold, against laid straight: thrown 10.80, laid 11.32 | straight one: middle 5 N of this sum
+140 g: weighs 140 g
+   stirred    thrown   9, laid by hand 100 of 100 | middle hold of those that hold, against laid straight: thrown 0.76, laid 1.00 | straight one: middle 152 N of this sum
+   skin x0.4  thrown  20, laid by hand  99 of 100 | middle hold of those that hold, against laid straight: thrown 0.76, laid 1.00 | straight one: middle 140 N of this sum
+   skin x1.0  thrown  12, laid by hand  86 of 100 | middle hold of those that hold, against laid straight: thrown 1.02, laid 1.00 | straight one: middle 112 N of this sum
+140 g + 120 g of coins on the blade: weighs 260 g
+   stirred    thrown  35, laid by hand 100 of 100 | middle hold of those that hold, against laid straight: thrown 0.93, laid 1.01 | straight one: middle 152 N of this sum
+   skin x0.4  thrown  46, laid by hand 100 of 100 | middle hold of those that hold, against laid straight: thrown 0.89, laid 1.01 | straight one: middle 140 N of this sum
+   skin x1.0  thrown  41, laid by hand 100 of 100 | middle hold of those that hold, against laid straight: thrown 1.02, laid 1.33 | straight one: middle 112 N of this sum
+140 g as a flat V + 40 g at the nose: weighs 194 g
+   stirred    thrown  45, laid by hand  88 of 100 | middle hold of those that hold, against laid straight: thrown 0.84, laid 0.89 | straight one: middle 152 N of this sum
+   skin x0.4  thrown  46, laid by hand  93 of 100 | middle hold of those that hold, against laid straight: thrown 0.91, laid 0.89 | straight one: middle 140 N of this sum
+   skin x1.0  thrown  54, laid by hand 100 of 100 | middle hold of those that hold, against laid straight: thrown 0.85, laid 1.04 | straight one: middle 112 N of this sum
+140 g as a flat V + 100 g at the nose: weighs 254 g
+   stirred    thrown  56, laid by hand  92 of 100 | middle hold of those that hold, against laid straight: thrown 0.85, laid 0.87 | straight one: middle 152 N of this sum
+   skin x0.4  thrown  60, laid by hand  95 of 100 | middle hold of those that hold, against laid straight: thrown 0.83, laid 0.91 | straight one: middle 140 N of this sum
+   skin x1.0  thrown  68, laid by hand 100 of 100 | middle hold of those that hold, against laid straight: thrown 1.02, laid 1.12 | straight one: middle 112 N of this sum

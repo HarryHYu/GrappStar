@@ -7,7 +7,7 @@
 | You want | Open |
 |---|---|
 | today's sheet | [TODAY.pdf](TODAY.pdf), later [TODAY_2.pdf](TODAY_2.pdf) |
-| the thin folder: the few pages you really need | [thin](thin/README.md) |
+| the thin folder: the few pages you really need | [thin](thin/README.md). How sheets are named for the student: [ENVELOPE_WORDS](ENVELOPE_WORDS.md) |
 | what you have at home already | [HAVE_IT](HAVE_IT/README.md) |
 | the plastic dart in one evening | [DART_ONE_EVENING.pdf](dart_one_evening/DART_ONE_EVENING.pdf), then [SECOND_EVENING.pdf](dart_one_evening/SECOND_EVENING.pdf). [Played through once](dart_one_evening/REHEARSAL.md) |
 | the black dart | [evening by evening](black_dart_evenings/README.md) |

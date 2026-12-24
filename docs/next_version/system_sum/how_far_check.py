@@ -13,4 +13,4 @@ if __name__ == '__main__':
     for kg in (2, 3, 5):
         h = .12-WH[kg]/2; b = BASE[kg]/2; a = np.radians(9); print(f'  {kg} kg: {kg*9.81*b/.12:.0f} | {(kg+TOP)*9.81*b/.12:.0f} | {(kg+TOP)*9.81*b/h:.0f} | {(kg+TOP)*9.81*b/(h*np.cos(a)+.17*np.sin(a)):.0f} || need at share 0.3 / 0.5 / 0.8:', [round(s*(kg+TOP)*9.81) for s in (.3, .5, .8)])
     print('way left, throw - 0.18 - 0.8 - digging: ', {t: (round(t-.98-.4, 2), round(TH[t][0]-.98-.66, 2)) for t in TH})
-    print('all together', round(.85*.78*.9*.9, 2), '| mass', .786+.08)
+    import json; M = json.load(open(os.path.dirname(os.path.abspath(__file__))+'/../scoop_tips/missions.json')); print('all together, 3 kg, share 0.3 and 0.5, of 100, from ../scoop_tips/missions.py (old, too kind: 54):', {k: (v['0.3 3 kg'], v['0.5 3 kg']) if isinstance(v, dict) else v for k, v in M.items()}, '| mass', .786+.08)

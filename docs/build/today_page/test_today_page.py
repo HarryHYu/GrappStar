@@ -1,0 +1,33 @@
+"""Is today.html still true? Fails when a paper, a print, a sheet number, a picture or the help page has changed: then run  python3 make.py  in this folder and look at the page."""
+import datetime, json, os, re, shutil, sys
+import pytest
+H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, H)
+if not (shutil.which("pdftotext") and shutil.which("pdfimages")): pytest.skip("needs poppler-utils", allow_module_level=True)
+pytest.importorskip("PIL")
+import make
+PAGE = open(H + "/today.html", encoding="utf-8").read(); D = json.loads(re.search(r'id="data">(.*?)</script>', PAGE, re.S)[1])
+
+def bare(x):
+    """without the pictures themselves (another machine packs them differently), with the fingerprints of their files"""
+    if isinstance(x, dict): return {k: bare(v) for k, v in x.items() if k not in ("pic", "made", "base")}
+    return [bare(v) for v in x] if isinstance(x, list) else x
+
+def test_every_fact_is_still_in_its_paper_and_on_the_page():
+    new, old = bare(make.build_page(False)), bare(D)
+    for k in new: assert new[k] == old[k], f"{k} on today.html is old: run python3 make.py in docs/build/today_page and look at the page"
+    assert set(new) == set(old)
+def test_the_page_was_made_from_this_template():
+    t = open(H + "/template.html", encoding="utf-8").read().split("/*DATA*/"); assert PAGE.startswith(t[0]) and PAGE.endswith(t[1])
+def test_small_offline_no_names():
+    assert len(PAGE.encode()) < 1.5e6 and D["base"] == "../../../"
+    DATA = re.sub(r"data:image/webp;base64,[\w+/=]+", "", PAGE).lower(); assert "@" not in DATA.split("</style>")[1]
+    for w in ("http:", "https:", "github", "claude.ai", "\u2013", "\u2014"): assert w not in DATA, w
+def test_dates():
+    A = [datetime.datetime.fromisoformat(d["at"]) for d in D["dates"]]; assert A == sorted(A) and all(a.utcoffset() == datetime.timedelta(hours=11) for a in A)
+def test_a_changed_paper_is_noticed(monkeypatch):
+    import facts
+    monkeypatch.setitem(facts.DRILL, "src", [(facts.T, "one printed drill in the garden, 21 minutes, by hand")])
+    with pytest.raises(SystemExit, match="does not say"): make.build_page(False)
+def test_a_new_dart_print_is_noticed(monkeypatch):
+    real = make.glob.glob; monkeypatch.setattr(make.glob, "glob", lambda p: real(p) + (["x/new_piece.3mf"] if "print_now" in p else []))
+    with pytest.raises(SystemExit, match="new_piece"): make.dart_prints()

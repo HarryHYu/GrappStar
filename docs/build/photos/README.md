@@ -23,6 +23,35 @@ Small numbers: three readers each, one invented hand, and set 2 is not the same 
 
 **The bigger find was behind the reading.** Without the page nobody could tell how a photo becomes a table. For three tables the command had no way in (scoop pulls, scoop drops, one motor), the kilos of the drill had no place, and the scoop's drops would have been judged by the rule of another test. Day two of the garden alone was called "finished". All repaired, with tests.
 
+## Six hands and bad photos, pages 4, 6, 8, 9, 11 and 12
+
+24 December 2026, everything INVENTED. `make_hands.py FOLDER --fonts FONTFOLDER --seed 1` fills the pages as they are now with six real handwriting fonts, shaken letter by letter, in pencil and pen, and photographs them badly: tilt, a hand's shadow, folds, a wet spot, blur, a small file. In them: crossed-out numbers, one digit over another, 1 like 7, 5 like 6, commas, empty boxes, a form and a strip that differ. Two examples: [pencil, tilted, shadow](INVENTED_hands_page_08.jpg), [pen, wet spot](INVENTED_hands_page_04.jpg).
+
+Fresh AI readers, three for each set, four photos each, never the truth:
+
+| | Set 1, guide as it was | Set 2, guide repaired |
+|---|---|---|
+| Boxes | 400 | 400 |
+| **Wrong in silence** | **8** | **0** |
+| of them a 5 read as 6 | 5 | |
+| of them beside a crossed-out or overwritten digit | 3 | |
+| 1 and 7 wrong in silence | 0 | 0 |
+| Asked | 30 (25 were read right) | 70 (48 were read right) |
+| New photo asked for | nobody was told to | 8 of 12, six of them still readable: that rule is clearer now |
+
+Ticks, rings, yes and no, Y and N, empty boxes: no mistake in either set. **Blur is worse than all the rest:** of the 35 wrong readings, asked or not, 24 come from the four blurred photos. Shadow, folds, wet spot, a small file: 11 on the other twenty photos.
+
+**What catches a wrong reading**
+
+| | Finds |
+|---|---|
+| reading every number back to the student, with the paper beside them | all, if they really look. Nobody has tried that with a real student |
+| sums on the page (how many Y, middle one, push table, form and strip) | found all planted misfits. On a blurred photo form and strip were misread alike |
+| the command, impossible values | 72 kg, 50 kg of cart, 200 cm dry, S smaller than D: stopped before too. **New: 340 mm, and 5.2 mm beside 48 and 55, are refused. One try or pull far from its neighbours is named** and stays in |
+| nothing but the paper | 35 for 36, 25 for 26: believable numbers |
+
+Small numbers, language programs as readers, fonts instead of a real hand, no real phone. Our closed 5 is on purpose nearly a 6: a person might miss it too. Set 2 had other numbers, so the two columns are not a clean comparison. The last changes of the guide were not tried again.
+
 ## The whole evening after the first garden morning, played with invented photos
 
 `make_photos.py FOLDER --evening clear` (or `undecided`, `pounds`) draws the five photos of one evening, one crooked, one with a thumb over a number, two close-ups and the scale with a bottle, and a message: two names of films and "stick 2 wobbled".

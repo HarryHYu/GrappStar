@@ -43,7 +43,7 @@ NUMBERS = [
     ("Stands up on smooth ground, up to 15 degrees", "1409 or 1410 of 1410 landings", "simulated", "kedge/sim_righting/ground_check/REPORT.md", r"1409 of 1410 simulated landings", D),
     ("Pull that tips a 5 kg rover, wheels 30 cm apart", "about 27 N", C, FIT, r"5 kg rover with 30 cm wheel base tips forward at about 27 N", D),
     ("The rope leaves the rover", "55 cm above the ground", C + ", the rover's height is guessed", FIT, r"The rope pulls 55 cm above the ground", D),
-    ("Pull for a rover dug in to its axles, wheels dead", "1.3 times its weight (0.8 to 2.3)", C + " from guesses", "docs/report/HOW_HARD_SOURCES.md", r"Ours is 0\.8 to 2\.3, middle 1\.3 \(5 kg rover\)", "24 Dec 2026"),
+    ("Pull for a rover dug in to its axles, wheels dead", "1.3 times its weight (0.5 to 2.3)", C + " from guesses", "docs/report/HOW_HARD_SOURCES.md", r"Ours is 0\.5 to 2\.3, middle 1\.3 \(5 kg rover", "24 Dec 2026"),
     ("The same, wheels turning slowly", "0.3 times its weight (0 to 0.8)", C + " from guesses", "docs/report/HOW_HARD_SOURCES.md", r"Ours is 0 to 0\.8, middle 0\.3", "24 Dec 2026"),
     ("Thrown scoop, 104 g, dry sand: holds after", "12 to 17 of 100 throws", C, "docs/next_version/scoop_tips/THROWN.md", r"\(104 g\) holds after \*\*12 to 17 of 100 throws\*\*", "24 Dec 2026"),
     ("Scoop laid down by hand, 140 g, dry sand: holds", "10 to 100 of 100, we plan with 85", C, "docs/next_version/scoop_tips/THROWN.md", r"\| 140 g \| \*\*9 to 20\*\* \| \*\*10 to 100, we plan with 85\*\*", "24 Dec 2026"),
@@ -66,7 +66,7 @@ OLD = [
     (r"\bfive by five pulls\b|\b5 x 5 pulls\b", "6 rounds of 3 pulls, 18 a morning"),
 ]
 # the same digits, but another thing: file | words that must stand in the line
-OTHER = [("docs/next_version/", r"\b49 N\b|5\.8 m\b"), ("docs/classpack/", r"49 N"), ("docs/build/", r"5\.8 m\b.*(?:pull|cord|string)"), ("docs/rover/", r"\b49 N\b"), ("kedge/soil/", r"\b49 N\b"),
+OTHER = [("scripts/reproduce/", r"\b49 N\b"), ("docs/next_version/", r"\b49 N\b|5\.8 m\b"), ("docs/classpack/", r"49 N"), ("docs/build/", r"5\.8 m\b.*(?:pull|cord|string)"), ("docs/rover/", r"\b49 N\b"), ("kedge/soil/", r"\b49 N\b"),
          ("docs/safety/HAZARD_ANALYSIS.md", r"18\.1 J \(6\.0 J each\)|4\.2, 6\.8, 8\.2 m/s"),      # too strong on purpose, the page says so above its table
          ("docs/report/GrappStar_Report.md", r"It turns upright in all 170 runs")]                 # the column "We said"
 # still old, told to their owners on 24 December 2026; take the line out when it is repaired

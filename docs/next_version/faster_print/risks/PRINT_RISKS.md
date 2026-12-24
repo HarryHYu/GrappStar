@@ -1,6 +1,6 @@
 # What can go wrong with the next prints
 
-One page. For the files in [Print_these_next.zip](../Print_these_next.zip). Nothing here has been printed yet. Times and grams come from slicing in the real Bambu Studio. "Hold" is CALCULATED: the push from the side, at the top of a piece, that loads the edge of its foot (with rim) with 0.1 MPa. That limit is GUESSED, so hold only compares pieces with each other. All numbers: [risks.json](risks.json), made by `risks.py`.
+One page. For the files in [Print_these_next.zip](../Print_these_next.zip). (04, cart and scoops for salt, left the zip on 24 December: its rows stay true for whoever printed it.) Nothing here has been printed yet. Times and grams come from slicing in the real Bambu Studio. "Hold" is CALCULATED: the push from the side, at the top of a piece, that loads the edge of its foot (with rim) with 0.1 MPa. That limit is GUESSED, so hold only compares pieces with each other. All numbers: [risks.json](risks.json), made by `risks.py`.
 
 ## 1. Pieces that can fall over, and what changed
 
@@ -22,7 +22,7 @@ The wider rims are only in the zip. The single files of the garden plate, the ca
 ## 2. First layer, plate and roll
 
 - **Most sensitive to a dirty plate:** 07 (the bridges stand on 31 mm² each), then 01a and 01b. Wash the plate with dish soap before these.
-- **Plate type** is inside all 20 files: textured PEI, bed 55 °C for PLA. Another plate on the printer? Choose it in the program before slicing.
+- **Plate type** is inside all 19 files: textured PEI, bed 55 °C for PLA. Another plate on the printer? Choose it in the program before slicing.
 - **Roll:** every file uses one plastic, and it is fixed to nozzle 1. In the program's printer file nozzle 1 is the direct one, and that is the **left** head ([Bambu Lab](https://blog.bambulab.com/two-extruders-one-purpose-what-is-x2d-direct-drive-extrusion-and-auxiliary-extrusion/)). No file can take a second roll by itself. But a file only knows "PLA", "TPU" or "PPA-CF", not which roll lies where. So the wrong **colour** is possible (03 wants white), and so is a wrong label in the AMS.
 - **Not found out:** what exactly the printer's screen asks. Bambu's help pages refuse to be read by a program, so nothing is quoted from them.
 

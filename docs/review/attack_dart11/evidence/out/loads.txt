@@ -6,7 +6,7 @@ ROPE PULL AT WHICH EACH PLACE REACHES ITS LIMIT, N on the rope, both drills hold
    arm's stop horn, PLA                                         104  /     52
    rope post, black, ends free to turn                          124  /    124
    rope post, PLA                                                93  /     93
-   the winch stalls at about 75 N; the sheets allow 40 N on PLA, 80 N on black
+   the program stops the winch at 40 N, never over 50; without it: pull_chain.py. The sheets allow 40 N on PLA, 80 N on black
 
 WHAT 4 kg ON THE PLASTIC DART SAY ABOUT 8 kg ON THE BLACK ONE
    rope post: 40 N use 43 % of the PLA's limit, 80 N use 65 % of the black one's. To say the same the plastic post would have to hold 60 N

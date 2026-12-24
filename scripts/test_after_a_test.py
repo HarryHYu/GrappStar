@@ -48,6 +48,11 @@ def test_garden_draws_its_picture_and_names_the_page(root, tmp_path):
     c, t = go(root, give(tmp_path, *I.one("garden", "yes", mark=""))); assert c == 0 and X.NORMAL in t and os.path.exists(root + "/docs/report/measured/normal.png") and "normal.png" in open(root + "/docs/report/measured/FACTS.html").read()
     sys.path.insert(0, page); import picture; own_, fake = picture.mine(root + "/docs/report/predictions/my_pulls.csv"); assert len(own_) == 3 and not fake and picture.PRED.endswith("docs/report/predictions/")
     c, t = go(root, "--undo"); assert c == 0 and "draw it once more" in t and not os.path.exists(root + "/docs/report/measured/normal.png"); c, t = go(root, "--undo"); assert c == 0 and "draw it once more" not in t; assert "is_it_normal" not in X.run([give(tmp_path, *I.one("garden", "yes"))], root) and tree(page) == before
+@pytest.mark.parametrize("name,says,guess,saved", [("S8_ribs", "5 of 5 pairs: they help this cart", "Pairs won by the ribs: we said 5 of 5", "RIBS-pairs,5,5"), ("S9_small_scoop_bites", "by hand it bit in 9 of 10", "Dropped from 30 cm: we said 6", "DIGIN-SCOOP-30cm-2,6,10")])
+def test_a_phone_file_with_only_ribs_or_only_the_small_scoop(root, tmp_path, name, says, guess, saved):
+    """the made-up tables of the phone page: shown but never kept with their mark; without it kept, compared with our guesses, and taken back without a trace"""
+    t = open(REAL + f"/testkit/tests/made_up/MADE_UP_{name}.csv").read(); before = own(root); s = X.run([give(tmp_path, name + ".csv", t)], root); assert "INVENTED" in s and says in s and own(root) == before
+    c, s = go(root, give(tmp_path, name + ".csv", t.replace("MADE UP", ""))); assert c == 0 and says in s and guess in s and "INVENTED" not in s; assert saved in open(root + "/docs/report/predictions/measured.csv").read(); assert go(root, "--undo")[0] == 0 and own(root) == before
 def test_a_whole_month(root, tmp_path):
     before, states = own(root), []
     for t in I.TESTS:
@@ -140,6 +145,7 @@ def test_an_empty_box_gives_no_result(tmp_path):
 def test_the_page_for_the_photo_names_every_table():
     t = open(REAL + "/docs/build/WHEN_A_PHOTO_COMES.md", encoding="utf-8").read(); assert all(f"`{n}`" in t for n in X.EMPTY)
 def test_the_photo_maker_keeps_its_photos_out_of_the_project(tmp_path):
+    pytest.importorskip("pymupdf", reason="only the photo maker needs it: python3 -m pip install pymupdf")
     p = [sys.executable, REAL + "/docs/build/photos/make_photos.py"]; assert subprocess.run(p + [REAL + "/docs/build/photos/x"], capture_output=True).returncode and not os.path.exists(REAL + "/docs/build/photos/x")
     assert subprocess.run(p + [str(tmp_path / "p"), "--set", "2"], capture_output=True).returncode == 0; T = json.load(open(tmp_path / "p/truth.json")); assert len(T) == 12 and all((tmp_path / "p" / n).exists() for n in T) and any(q["ask"] for v in T.values() for q in v["fields"].values())
 EVE = [6.2, 7.9, 4.6, 5.8, 7.3, 4.4, 6.5, 8.4, 4.9, 6.0, 7.7, 4.3, 6.3, 7.8, 4.7, 5.9, 7.5, 4.5]

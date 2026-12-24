@@ -6,7 +6,7 @@ Everything in this folder is a **computer picture of the design, not a photo**. 
 
 What we chose ourselves: the colours, how shiny the plastic is, the soil, the grass, the trees and the light. The motor and the small parts on the circuit boards are simple shapes in the right place and size. The dark block under the launcher only stands for "something that carries it". So does the plain dark rover in the second versions (names with a 2) and in g_home3: it is a stand-in, not a design of ours, and has the size of the rover in the moving model of our website.
 
-The launcher changed a little while the pictures were being made. i_build_launcher2, j_gears and m_glass_launcher show its last shapes. In the older pictures and films the corner of the side plates, the two bridges on the deck, the sled's cross piece and the floor of the winch still have their earlier shape; the differences are a few millimetres.
+The launcher changed a little while the pictures were being made. turn_launcher shows it as drawn on 24 December 2026; i_build_launcher2, j_gears and m_glass_launcher show the shapes of 23 December. In the older pictures and films the corner of the side plates, the two bridges on the deck, the sled's cross piece and the floor of the winch still have their earlier shape; the differences are a few millimetres.
 
 ## Pictures
 
@@ -82,7 +82,7 @@ The names keep their numbers. The first versions of eight films (a_draw, b_shot,
 
 e_drills.mp4 is out of this list since 24 December 2026: its drills turn the wrong way for their thread; e_drills2 takes its place everywhere (cut15, cut60, the rough cut in docs/report, and the website, where the file is still called e_drills). The old file is deleted. `src/loop.py shot` can make the loop of the shot again, out of the films with a 2.
 
-turn_launcher still shows the earlier launcher, a few millimetres different (see the top of this page). The launcher page of the website plays it. m_glass_launcher shows the newest shapes, but it is another film: the plates become clear and it fires.
+turn_launcher was made again on 24 December 2026 with the launcher as it is drawn that day (`src/data/today`, written by `src/export_base.py`): the two big gears, the winch shaft and two small keys are newer there than in every other film.
 
 In the newer versions (names with a 2 or a 3) the line is orange and drawn thicker than it is, so that you can see it against the sky at any distance. The real line is 1 mm thick. The trees, the soil and the wheel tracks are made up.
 

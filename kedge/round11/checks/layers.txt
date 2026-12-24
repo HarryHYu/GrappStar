@@ -18,6 +18,10 @@ leg's ring, fat by 0.3 (leg_hex 0.15), dart rocks back on the leg, 70 % on one s
 arm's round shafts at a hard landing (only partly between the layers)                                              2.07    1.38    0.83!
 drill's sleeve at the end of the arm's neck, bucket test 3.0 kg (21 MPa, PROOF_LOAD.md of the dart team)           1.43    0.95!   0.57!
    the same, 3.8 kg bucket (26 MPa)                                                                                1.15!   0.77!   0.46!
+   the same, 40 N of rope, both drills, best case (13 MPa, SLEEVE_OWN.md)                                          2.31    1.54    0.92!
+   the same, 40 N of rope, both drills, worst case (20 MPa)                                                        1.50    1.00!   0.60!
+   the same, 40 N of rope, ONE drill alone, best case (28 MPa)                                                     1.07!   0.71!   0.43!
+   the same, 40 N of rope, ONE drill alone, worst case (38 MPa)                                                    0.79!   0.53!   0.32!
 ! = under 1.2 times safe. The rope's post is the careful case (ends free to turn); with stiff ends it sees a third to a half less.
 
 arm's stop at 75 N: the load runs along the layers, 2.8 times safe with any of the three

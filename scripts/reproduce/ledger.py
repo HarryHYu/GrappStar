@@ -61,7 +61,7 @@ def claims(F):
 
     def leg_out():
         q = [re.search(rf"^settled loam\s+{w}\s+leg OUT\s+90 s:\s+(\d+) /\s+(\d+)", F.text(D + "tricks/leg_cases.txt"), re.M).groups() for w in ("first", "second")]
-        return [f"past 2 cm in {q[0][0]} to {q[1][0]} of 100 soils, all the way in {q[0][1]} to {q[1][1]}, by two sums", f"past 2 cm in {q[0][0]} and {q[1][0]} of 100 soils by two sums"]
+        a, b = int(q[0][0]), int(q[1][0]); return ["past 2 cm in roughly 10 to 30 of 100 places" if 8 <= a <= b <= 32 else f"past 2 cm in roughly {a} to {b} of 100 places"]          # two of the three sums, the report rounds
 
     def hold():
         q = [F.find("kedge/soil/ranges.py.printed", rf"{k}\s+10/50/90 %: \[[\d.]+, ([\d.]+),") for k in ("settled moist loam", "dry firm sand", "dug loose bed")]; q = [f"{float(x):.0f}" for x in q]

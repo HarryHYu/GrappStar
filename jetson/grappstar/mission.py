@@ -1462,7 +1462,7 @@ class Mission:
                          ["Release and reshoot", HAND_ANCHOR, "Abort"], danger=True)
             return c
         if ground == "in" and arms_down(s):
-            self.log.info("dart anchored: in the ground")
+            self.log.info("dart anchored: arms down, not pulled yet (the check pull has the last word)")
             return None
         n = self.cfg.gentle_pull_n
         self.shot["pull_cap_n"] = n             # before the question, so that nothing can pull harder meanwhile
@@ -1548,7 +1548,7 @@ class Mission:
             self._check_failed("the line was still running: nothing held it" if running else
                                f"the pull was only {n1} N of {n:g} N: the line was not tight" if low else
                                f"tension fell from {n1} to {n2} N during the hold: the anchor is slipping")
-        self.log.info(f"the line is tight and the anchor holds at {n2 if n2 is not None else n1} N")
+        self.log.info(f"the first pull held: the line is tight at {n2 if n2 is not None else n1} N")
         return None
 
     def _check_failed(self, why: str, retry: bool = True) -> None:

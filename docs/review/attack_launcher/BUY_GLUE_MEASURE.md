@@ -17,7 +17,7 @@
 | 3, page 1 | luggage scale to 15 kg | none: the stick that shows kilos, 1 kg more each time (it can be 1.2 kg wrong at 15) |
 | 3, page 1 | tape measure | none: a cord with a knot every long side of an A4 sheet |
 | 3, page 3 | up to 4 mm | five bank cards |
-| 3, page 4 | less than 1 mm | less than a bank card is thick |
+| 3, page 4 | less than 1 mm | the same, and: a bank card is nearly as thick |
 | Motor sheet, page 3 | filament 40 mm; drill with 2.5 mm bit | half the long side of a bank card; no drill: tell us if the pin is loose |
 | Motor sheet, page 4 | wobble 0.3 to 1 mm | you feel it, not more than a bank card |
 

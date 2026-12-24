@@ -460,8 +460,8 @@ EASY = {"2_motor": [("cut 40 mm long", "cut 4 cm long: half the long side of a b
         "4_launcher": [("A luggage scale that goes to 15 kg,", "A luggage scale that goes to 15 kg (none: the stick that shows kilos, PULL_WITHOUT_A_SCALE, and pull 1 kg more each time),"),
                        ("a tape measure,", "a tape measure (none: a cord with a knot after every long side of an A4 sheet, that is 30 cm),"),
                        ("up to 4 mm at the start", "up to 4 mm at the start (five bank cards on each other)"), ("It gives more than 4 mm:", "It gives more:"),
-                       ("less than 1 mm", "less than a bank card is thick")],
-        "5_all_together": [("9 m (not more:", "9 m, about ten big steps (not more:")]}
+                       ("less than 1 mm: good.", "less than 1 mm: good. (A bank card is nearly as thick.)")],
+        "5_all_together": [("9 m (not more: it would climb over the rim)", "9 m (not more: it would climb over the rim), about ten big steps")]}
 # these files are printed in another order than the stages: the big deck tile comes last (tools/book_of_plates.py), so step 3 needs a second stand
 STAND = [("The big deck tile alone, without the small one, is your stand. Slide the foot of the right side plate (1, the one with the big SQUARE hole) back under the bridge on the tile until it stops, lower its front: "
           "the foot drops behind the low step. 1 screw at the front of the foot, and the plate stands by itself.",

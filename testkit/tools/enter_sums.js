@@ -434,7 +434,7 @@ function doS2(rows) {
   const S = P.SMALL, out = { lines: [], door: "few", road: "", again: "", start: "", thread: "", need: [], more: "" }, L = {}, r = use(rows);
   if (!r.length) return out;
   groups(r.map(q => Object.assign({ turned: "right" }, q)), "part", "ground", "push_g", "lean_deg", "turned").forEach(([[part, ground, push, lean, turned], g]) => {
-    const b = g.map(biteOf), key = [ground, push.toFixed(0), lean.toFixed(0)].concat(turned === "wrong" ? ["wrong"] : []).join("|"), l = { part, ground, push, lean, turned, n: g.length, yes: b.filter(x => x === "yes").length, no: b.filter(x => x === "no").length, moist: g.filter(q => MOIST.includes(q.wet)).length, dry: g.filter(q => q.wet === "dry").length, deep: size(g.map(deepest)), want: S.bite[key] || null, guess: firstGuess(g) };
+    const b = g.map(biteOf), key = [ground, push.toFixed(0), lean.toFixed(0)].concat(turned === "wrong" ? ["wrong"] : []).join("|"), l = { part, ground, push, lean, turned, n: g.length, yes: b.filter(x => x === "yes").length, no: b.filter(x => x === "no").length, moist: g.filter(q => MOIST.includes(q.wet)).length, dry: g.filter(q => q.wet === "dry").length, deep: size(g.map(deepest)), pull: g.filter(q => "pull_kg" in q).map(q => q.pull_kg), want: S.bite[key] || null, guess: firstGuess(g) };
     L[part + " " + key] = l; out.lines.push(l);
   });
   const done = k => !!L[k] && L[k].n >= S.few, good = k => done(k) && L[k].yes / L[k].n >= S.bite_share, [a, b, c, d, e, f] = ["ordinary|150|45", "ordinary|150|20", "ordinary|1000|45", "bed|1000|45", "bed|150|45", "bed|150|20"].map(k => "first " + k);

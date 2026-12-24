@@ -7,7 +7,7 @@ For the session that does it. **One file is written by hand, the computer needs 
 ## 1. From photos to sizes (python3 with `opencv-python-headless pillow numpy`), in `testkit/photo_sizes`
 
 ```
-python3 photo.py clean  PHOTOS --out work            only pixels are kept. Real photos never go into the repository (git leaves out work/)
+python3 photo.py clean  PHOTOS --out work            only pixels are kept. No real photo into the repository, work/ stays out
 python3 photo.py motor find work/top.png work/left.png work/front.png --out work        must say 74 of 74 dots, or nearly
 python3 photo.py zoom work/top.png --box 1450,1050,2450,1950          the motor alone, with pixel numbers. The same for the other two
 python3 photo.py motor solve work/points.json --write work/motor.json
@@ -29,9 +29,7 @@ export GRAPPSTAR_BUILD=D51 BAMBU_STUDIO="bash tools/bambu_x2d/bambu_studio.sh ru
 ../kedge/.venv/bin/python -m tools.motor_day ../testkit/photo_sizes/work/motor.json --make    3.5 minutes: writes all below
 ```
 
-`--make --out FOLDER` is a rehearsal: the repository stays as it is.
-
-All sizes land in one file, `spec/motor_measured.json`; everything reads that. **YES** writes the check sheet alone, files 4 and 6 anew, and the answer in `print_sets/motor_answer`. **NO** names the size, writes picture and sentence and no print file. "CLOSE" beside a size: ask for that one with a caliper first.
+`--make --out FOLDER` is a rehearsal: the repository stays as it is. All sizes land in one file, `spec/motor_measured.json`; everything reads that. **YES** writes the check sheet alone, files 4 and 6 anew, and the answer in `print_sets/motor_answer`. **NO** names the size, writes picture and sentence and no print file. "CLOSE" beside a size: ask for that one with a caliper first.
 
 | | Printed again | Machine time |
 |---|---|---|

@@ -73,6 +73,8 @@ MADE_LATER = [
     ("*shot_not_seen.json", "made on the Jetson after a shot nobody saw"),
     ("*.venv*", "Python environment, made by kedge/setup_mac.sh"),
     ("*spec/motor_measured.json", "made by base/tools/measure_photo.py from the photos"),
+    ("*motor_measured.json", "the same"), ("work/check_*.jpg", "made by photo.py motor solve"),
+    ("picture.jpg", "made by base/tools/motor_day.py"), ("sentence.txt", "made by base/tools/motor_day.py"), ("*4_FIRST_check_sheet_PLA.3mf", "made by base/tools/motor_day.py"),
     ("*points.json", "filled in by hand for base/tools/measure_photo.py"),
     ("*my_pulls*.csv", "saved by the student from the page ENTER_PULLS or written by hand"),
     ("*sand_*.csv", "typed in by the student after the morning on sand"),

@@ -8,7 +8,7 @@ Engineering report. A design study of a small rover recovery system, before fiel
 
 ## Summary
 
-**The answer today: most likely, build none of our machines.** For a rover of 3 kg we put all our guesses into one sum. In 58 of 100 imagined places no machine of ours is worth building, in 32 it is a scoop, half of them only laid out by hand, and in 10 a small screw that is set before the crossing. The thrown dart is not among them. These are guesses, not measured chances. By our sums good wheels help more than any of the machines (section 8).
+**The answer today: most likely, build none of our machines.** For a rover of 3 kg we put all our guesses into one sum. In 58 of 100 imagined places no machine of ours is worth building, in 32 it is a scoop that a person lays out by hand before the crossing, and in 10 a small screw that is also set before. Nothing thrown is among them: neither the dart nor the scoop. These are guesses, not measured chances. By our sums good wheels help more than any of the machines (section 8).
 
 **What we wanted.** A stuck small rover throws an anchor on a line and winds itself out. The anchor, a dart of 160 mm, should turn itself upright, screw two drills into the ground, and later unscrew itself and come home.
 
@@ -211,10 +211,10 @@ That is more than for the one measured wheel, because wheels dug in to the axles
 
 Two next machines are drawn, none is built.
 
-- **A light launcher** [S41] throws a scoop of 104 g for 3.0 m with one steel spring. It weighs about 0.8 kg and pulls 12 cm above the sand. The scoop holds about 30 N by our sums, not 55, if it digs in. **Whether so light a blade digs in is open:** by our strictest sum it slides in 77 of 100 dry sands with an edge of 0.5 mm and in 10 with the new one of 0.32 mm. We count 15. On hard ground a simulated scoop also tips onto one edge. Ten drops of a small one come first [S58]. If it holds, it frees a rover of 2, 3 or 5 kg on the level only if turning wheels need less than 0.72, 0.53 or 0.35 of the weight, with half as much hold again in reserve. On a slope of 15 degrees it is not enough.
+- **A light launcher** [S41] throws a scoop of 104 g for 3.0 m with one steel spring. It weighs about 0.8 kg and pulls 12 cm above the sand. The scoop holds about 30 N by our sums, not 55, if it digs in. **Whether so light a blade digs in is open:** by our strictest sum it slides in 77 of 100 dry sands with an edge of 0.5 mm and in 10 with the new one of 0.32 mm. We count 15. On hard ground a simulated scoop also tips onto one edge. **Thrown it is worse:** the same simulation, now in sand, lets it hold after only 12 to 17 of 100 throws. Laid down by hand the heavier one holds in 86 to 100. Of 100 missions with the launcher about 10 would work, not half as we first wrote. Ten drops of a small one come first [S58]. If it holds, it frees a rover of 2, 3 or 5 kg on the level only if turning wheels need less than 0.72, 0.53 or 0.35 of the weight, with half as much hold again in reserve. On a slope of 15 degrees it is not enough.
 - **A screw that the rover sets before it drives in** throws nothing and can only pull the rover back. The weak point is the depth: by our newest sums a rover of 3 kg gets it only 2 to 4 cm into settled soil [S50].
 
-**The likeliest answer is: none of them.** We put our guesses for a rover of 3 kg into one sum. In 58 of 100 imagined places no machine of ours is worth building, in 32 it is the scoop, half of them only laid out by hand, and in 10 the screw [S51]. "Worth building" means that it would pass the marks of our test sheets. If one guess changes, "none" lies between 40 and 74. If the scoop holds 30 % less, only 17 of its 32 are left. One day earlier the screw was in front with 41, until measurements by others showed that turning helps it less than we had thought. A person with a rope is better.
+**The likeliest answer is: none of them.** We put our guesses for a rover of 3 kg into one sum. In 58 of 100 imagined places no machine of ours is worth building, in 32 it is the scoop, always laid out by hand, and in 10 the screw [S51]. Until 24 December we counted half of the 32 for a thrown scoop. That was wrong [S58]. "Worth building" means that it would pass the marks of our test sheets. If one guess changes, "none" lies between 40 and 74. If the scoop holds 30 % less, only 17 of its 32 are left. One day earlier the screw was in front with 41, until measurements by others showed that turning helps it less than we had thought. A person with a rope is better.
 
 **Good wheels may make the anchor needless in sand.** By a sum that fits 18 measurements by others, a rover of 3 kg on ribbed wheels 15 cm high and 5 cm wide would need help in at most about 1 of 100 gentle crossings, on the narrow smooth wheels of our cart in about half of them (42 to 84) [S53]. A printed ring of ribs would bring the narrow wheel to about 8 (8 to 46). It must have many ribs: on a slope of 12 degrees a smooth wheel lost 84 % of its way, with 6 low ribs 75 %, with 24 ribs 34 %, **measured by others** [S59]. Over 15 degrees of loose sand no wheel here is safe.
 
@@ -497,7 +497,7 @@ Paths start at the top of the project folder. S34, S50, S53 and S57 name every m
 | S51 | `docs/next_version/which_way/README.md` | which machine is worth building, by our guesses |
 | S56 | `docs/test_runs/2026-12-24_dart_round11.md` | the newest dart, one slide before it holds, rope test |
 | S57 | `docs/report/is_it_normal/README.md`, `TWO_OUTLIERS.md` | 126 pulls by others beside our guesses |
-| S58 | `docs/next_version/which_way/DOES_IT_DIG_IN.md`, `docs/next_version/scoop_edge/EDGE.md`, `docs/next_version/scoop_drop/THROWN_BY_HAND.md` | does the light scoop dig in |
+| S58 | `docs/next_version/which_way/DOES_IT_DIG_IN.md`, `docs/next_version/scoop_edge/EDGE.md`, `docs/next_version/scoop_drop/THROWN_BY_HAND.md`, `docs/next_version/scoop_tips/THROWN.md` | does the light scoop dig in, laid and thrown |
 | S59 | `docs/next_version/wheels_first/RIBS.md` | ribs for wheels |
 | S60 | `docs/next_version/anchor_tests/GARDEN_PULL_TEST.md` | the garden pulls |
 

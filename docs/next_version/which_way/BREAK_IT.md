@@ -4,7 +4,7 @@
 
 ## The five sentences it stands on
 
-As it is now, 3 kg rover, of 100 imagined places: screw 10, scoop thrown 16, scoop laid out 16, **no machine 58**.
+As it is now, 3 kg rover, of 100 imagined places: screw 10, scoop laid out by hand 32, **no machine 58**. (The tables below still split the scoop by the letter: add thrown and laid out. A thrown scoop does not count any more, [THROWN](../scoop_tips/THROWN.md).)
 
 | | The sentence | Cheapest look that proves it false | If it is false |
 |---|---|---|---|

@@ -345,10 +345,10 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 |  |  | docs/build/src/02_safety.md:43 | A drawn launcher cannot be let down again. |
 |  |  | docs/safety/EMERGENCY_CARD.md:18 | Red bar in from the left, in the window just in front of the sled |
 | `x_run` | Answer: Everybody back, behind the launcher, at once | docs/safety/EMERGENCY_CARD.md:17 | a drawn launcher after about 1 second, one with the sled at the front after about 7 seconds |
-| `x_crank` | Red page: Keep holding the crank. Do not bring it up | base/stages/4_launcher/img/4_launcher.md:138 | Keep holding, do not bring it up. Push on, over the top and right round, until it shoots (the heavy crate must be on the board for that), then springs off. |
-|  |  | base/stages/4_launcher/img/4_launcher.md:138 | hit the brake about three times as hard as they pull |
-| `x_slip` | Red page: Stay behind. Finish this shot with slow hands | base/stages/4_launcher/img/4_launcher.md:138 | Finish that shot with slow hands, springs off, take the gears out |
-| `xk1` | Answer: No spring goes on before you have looked inside | base/stages/4_launcher/img/4_launcher.md:138 | look at the teeth, the two keys and the axle's rib before you draw again |
+| `x_crank` | Red page: Keep holding the crank. Do not bring it up | base/stages/4_launcher/img/4_launcher.md:141 | Keep holding, do not bring it up. Push on, over the top and right round, until it shoots (the heavy crate must be on the board for that), then springs off. |
+|  |  | base/stages/4_launcher/img/4_launcher.md:141 | hit the brake about three times as hard as they pull |
+| `x_slip` | Red page: Stay behind. Finish this shot with slow hands | base/stages/4_launcher/img/4_launcher.md:141 | Finish that shot with slow hands, springs off, take the gears out |
+| `xk1` | Answer: No spring goes on before you have looked inside | base/stages/4_launcher/img/4_launcher.md:141 | look at the teeth, the two keys and the axle's rib before you draw again |
 | `x_dig` | Answer: Let go. Everybody away. Tell an adult | docs/safety/SMALL_TESTS_CARD.md:47 | let go, leave the tool where it is, everybody away, tell an adult. Gas smell, sparks or a cut cable: far away, **000**. |
 | `x_caught` | Answer: Pull the yellow plug, then the battery | docs/safety/EMERGENCY_CARD.md:16 | Pull the yellow plug in the motor's battery wire, then the battery. Never turn the motor to get free. |
 | `x_hurt` | Answer: Help the person first. 000 for anything bad | docs/safety/EMERGENCY_CARD.md:15 | do not rub, press or rinse it, and pull nothing out |
@@ -367,11 +367,11 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 |  |  | docs/safety/EMERGENCY_CARD.md:18 | Dart gone: do not cut, everybody out, ask for help. |
 | `ld_cut` | Answer: The adult cuts the line. It shoots at that moment | docs/safety/EMERGENCY_CARD.md:18 | the adult, glasses on, behind the board, cuts the line there, between drum and rail, from behind |
 |  |  | docs/safety/EMERGENCY_CARD.md:21 | Cutting is only for box 4 B, when the dart still lies IN the launcher. |
-|  |  | docs/safety/TEST_DAY_CARD_HAND.md:23 | The yoke leans on the red bar? Never pull the bar out first. |
+|  |  | docs/safety/TEST_DAY_CARD_HAND.md:25 | The yoke leans on the red bar? Never pull the bar out first. |
 |  |  | docs/safety/TEST_DAY_CARD_MOTOR.md:16 | 20 m long, 10 m |
 | `ld_bar` | Question: Is a window free in the rail, just in front of the sled's cross piece (yoke)? | firmware/base/BENCH_TEST.md:57 | use the window just in front of the yoke, never one behind it. |
 |  |  | firmware/base/BENCH_TEST.md:60 | Look from the side, 2 m away and behind the front end, or with the zoom of a phone |
-| `ld_in` | Red page: Red bar in, from the left | base/stages/4_launcher/img/4_launcher.md:85 | it slides back 3 mm and its hook sits behind the far wall |
+| `ld_in` | Red page: Red bar in, from the left | base/stages/4_launcher/img/4_launcher.md:86 | it slides back 3 mm and its hook sits behind the far wall |
 |  |  | firmware/base/BENCH_TEST.md:65 | Nobody in front, also not with the bar in: |
 | `ld_nobar` | Red page: No bar. No hand goes near the rail | firmware/base/BENCH_TEST.md:60 | No window is free in front of the yoke: nobody goes near.** Do not force the bar, do not turn the crank for it. |
 | `ld_mot` | Question: Does the big motor still work? | base/print_sets/HOW_TO_BUILD_2_motor_side.pdf page 12 | Try to find the fault. If the motor runs again |
@@ -381,20 +381,20 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 |  |  | firmware/base/BENCH_TEST.md:152 | Bar out, area clear, dart or dummy in the launcher and tied to the line. `clear`, `cock`. |
 |  |  | docs/build/src/02_safety.md:58 | Never shoot an empty launcher with springs on. |
 |  |  | docs/safety/TEST_DAY_CARD_MOTOR.md:21 | sometimes up to 2 minutes |
-|  |  | docs/safety/TEST_DAY_CARD_HAND.md:23 | The yoke leans on the red bar? Never pull the bar out first. |
+|  |  | docs/safety/TEST_DAY_CARD_HAND.md:25 | The yoke leans on the red bar? Never pull the bar out first. |
 |  |  | docs/safety/TEST_DAY_CARD_MOTOR.md:16 | 20 m long, 10 m |
 |  |  | firmware/base/BENCH_TEST.md:153 | look from 2 m away that the dart is in and tied on, then `cal seated` |
-| `ld_again` | Question: Plug out, 2 minutes over. Feel the rope again: does it give way about 1 cm? | base/tools/stages.py:961 | feel the line again first, as in step 2. |
+| `ld_again` | Question: Plug out, 2 minutes over. Feel the rope again: does it give way about 1 cm? | base/tools/stages.py:963 | feel the line again first, as in step 2. |
 |  |  | docs/safety/EMERGENCY_CARD.md:18 | The adult, from behind, one finger on the line between drum and rail: |
 | `ld_bar2` | Question: Is a window free in the rail, just in front of the cross piece? | firmware/base/BENCH_TEST.md:57 | use the window just in front of the yoke, never one behind it. |
-| `ld_in2` | Red page: Red bar in again, from the left | base/tools/stages.py:961 | It gives way: bar in again as in step 3, then go on with step 5. |
-|  |  | base/stages/4_launcher/img/4_launcher.md:85 | it slides back 3 mm and its hook sits behind the far wall |
+| `ld_in2` | Red page: Red bar in again, from the left | base/tools/stages.py:963 | It gives way: bar in again as in step 3, then go on with step 5. |
+|  |  | base/stages/4_launcher/img/4_launcher.md:86 | it slides back 3 mm and its hook sits behind the far wall |
 | `ld_hand` | Answer: Empty it with the hand crank. An adult does it | base/print_sets/HOW_TO_BUILD_2_motor_side.pdf page 12 | push the plain end in with the pliers |
 |  |  | base/print_sets/HOW_TO_BUILD_2_motor_side.pdf page 12 | Never push on past the stop: behind it are the springs. |
 |  |  | base/print_sets/HOW_TO_BUILD_2_motor_side.pdf page 12 | Push the crank first until it comes off, keep pushing, then the bar out. |
 |  |  | base/print_sets/HOW_TO_BUILD_2_motor_side.pdf page 12 | Never bring the handle up again: that locks the drum |
 |  |  | docs/safety/EMERGENCY_CARD.md:18 | No free window: no hand goes near, ask for help. |
-|  |  | docs/safety/TEST_DAY_CARD_HAND.md:23 | Push the crank until the yoke comes off the bar, keep |
+|  |  | docs/safety/TEST_DAY_CARD_HAND.md:25 | Push the crank until the yoke comes off the bar, keep |
 | `ask` | Answer: Our papers have no further answer | kedge/pack_v37/KEDGE_v37_after_the_print.pdf page 5 | A photo of every place where something stopped, with a ruler beside the gap. |
 | `ask_s` | Answer: Nobody touches the launcher. Ask for help | base/print_sets/HOW_TO_BUILD_2_motor_side.pdf page 12 | No window is free there: no hand goes near. Everybody out, ask for help in the chat. |
 |  |  | docs/safety/TEST_DAY_CARD_MOTOR.md:21 | Never drawn longer than 10 minutes, never in hot sun. |
@@ -545,12 +545,12 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 |  |  | kedge/pack_v39/img/KEDGE_round11_build_in_pictures.md:78 | hold something flat and metal on it for 10 seconds |
 | `pi4` | Question: Does it stand higher than it should? | kedge/pack_v39/img/KEDGE_round11_build_in_pictures.md:70 | That is 2 mm deeper than the outside of the body. |
 | `pi5` | Answer: Warm it again and push it deeper | kedge/pack_v39/KEDGE_round11_run_sheet.pdf page 3 | the head of an M3 screw fits into the side pockets |
-| `pi6` | Answer: Crooked: soften it and set it straight | base/stages/4_launcher/img/4_launcher.md:34 | a screw half way in, the hot iron on the brass, pull the screw with pliers |
+| `pi6` | Answer: Crooked: soften it and set it straight | base/stages/4_launcher/img/4_launcher.md:35 | a screw half way in, the hot iron on the brass, pull the screw with pliers |
 | `pk1` | Question: Did the plastic split? | base/print_sets/BOOK_1_launcher_by_hand.pdf page 4 | It slips, or the plastic splits: stop. |
 | `pk1y` | Answer: Stop. Do not use this part | base/print_sets/BOOK_1_launcher_by_hand.pdf page 4 | It slips, or the plastic splits: stop. |
 |  |  | base/print_sets/BOOK_1_launcher_by_hand.pdf page 12 | It bites, the pin does not split. |
-| `pk2` | Question: Is there a brass insert in that hole? | base/stages/4_launcher/img/4_launcher.md:60 | Every part has its screw. |
-| `pk3` | Answer: The thread in the plastic is worn out | base/stages/4_launcher/img/4_launcher.md:64 | Turn each screw slowly and stop when the head touches: it cuts its thread in the |
+| `pk2` | Question: Is there a brass insert in that hole? | base/stages/4_launcher/img/4_launcher.md:61 | Every part has its screw. |
+| `pk3` | Answer: The thread in the plastic is worn out | base/stages/4_launcher/img/4_launcher.md:65 | Turn each screw slowly and stop when the head touches: it cuts its thread in the |
 |  |  | base/print_sets/BOOK_1_launcher_by_hand.pdf page 4 | It slips, or the plastic splits: stop. |
 | `pn1` | Question: Does the broken part hold the rope, a spring, the sled or an arm? | kedge/pack_v37/KEDGE_v37_after_the_print.pdf page 5 | Easy to break: the lid's two thin tongues, the thin tongues at the ends of the trays |
 | `pn1y` | Answer: Do not glue it. Print it again | kedge/pack_v37/KEDGE_v37_after_the_print.pdf page 5 | If something snaps, keep the piece and photograph the broken face. |
@@ -1030,17 +1030,17 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 | `L15_o` | Red page: Springs off, before any hand goes in | firmware/base/BENCH_TEST.md:156 | carriage at the front, battery out, springs off |
 |  |  | base/print_sets/HOW_TO_BUILD_2_motor_side.pdf page 12 | 1 screw from above at each end, pull both pins out to the side |
 |  |  | base/print_sets/BOOK_3_springs_and_shots.pdf page 3 | Springs go on and come off only with the sled at the FRONT. |
-| `la1` | Question: Does the sled rest against the two soft rings at the front? | base/stages/4_launcher/img/4_launcher.md:68 | The bumpers press it back by about 3 mm: that is on |
-| `la1n` | Answer: Push the sled right to the front first | base/stages/4_launcher/img/4_launcher.md:82 | Hold the yoke at the front against the bumpers with one finger from behind. |
-|  |  | base/stages/4_launcher/img/4_launcher.md:68 | push the two soft bumpers (13) onto the square pegs |
-| `la2` | Question: Do you turn the crank COUNTER-CLOCKWISE, seen from the left? | base/stages/4_launcher/img/4_launcher.md:82 | turn the crank COUNTER-CLOCKWISE. After a moment the teeth take the sled |
-| `la2n` | Answer: Turn it the other way | base/stages/4_launcher/img/4_launcher.md:82 | turn the crank COUNTER-CLOCKWISE. |
+| `la1` | Question: Does the sled rest against the two soft rings at the front? | base/stages/4_launcher/img/4_launcher.md:69 | The bumpers press it back by about 3 mm: that is on |
+| `la1n` | Answer: Push the sled right to the front first | base/stages/4_launcher/img/4_launcher.md:83 | Hold the yoke at the front against the bumpers with one finger from behind. |
+|  |  | base/stages/4_launcher/img/4_launcher.md:69 | push the two soft bumpers (13) onto the square pegs |
+| `la2` | Question: Do you turn the crank COUNTER-CLOCKWISE, seen from the left? | base/stages/4_launcher/img/4_launcher.md:83 | turn the crank COUNTER-CLOCKWISE. After a moment the teeth take the sled |
+| `la2n` | Answer: Turn it the other way | base/stages/4_launcher/img/4_launcher.md:83 | turn the crank COUNTER-CLOCKWISE. |
 |  |  | base/print_sets/HOW_TO_BUILD_2_motor_side.pdf page 9 | Clockwise: after a fifth to a quarter of a turn |
 | `la3` | Question: Does the big blue gear under the rail turn? | base/print_sets/BOOK_1_launcher_by_hand.pdf page 11 | Counter-clockwise: both gears turn. |
-| `la3n` | Answer: A steel ring sits the wrong way round | base/stages/4_launcher/img/4_launcher.md:63 | DRIVE GEAR: the inner ring must grip when you turn it clockwise. |
-|  |  | base/stages/4_launcher/img/4_launcher.md:63 | Wrong way round? |
-| `la4` | Answer: The first tooth does not find its gap | base/stages/4_launcher/img/4_launcher.md:68 | so that the first tooth of the big gear always finds its gap |
-|  |  | base/stages/4_launcher/img/4_launcher.md:68 | round nose first, teeth down |
+| `la3n` | Answer: A steel ring sits the wrong way round | base/stages/4_launcher/img/4_launcher.md:64 | DRIVE GEAR: the inner ring must grip when you turn it clockwise. |
+|  |  | base/stages/4_launcher/img/4_launcher.md:64 | Wrong way round? |
+| `la4` | Answer: The first tooth does not find its gap | base/stages/4_launcher/img/4_launcher.md:69 | so that the first tooth of the big gear always finds its gap |
+|  |  | base/stages/4_launcher/img/4_launcher.md:69 | round nose first, teeth down |
 | `le_s` | Red page: STOP. Nobody goes near | docs/safety/EMERGENCY_CARD.md:17 | Everybody back, behind the launcher, at once. |
 |  |  | docs/build/src/02_safety.md:45 | a wrong setting or a worn part could let go early |
 | `le1` | Question: Is the sled at the front now? | docs/safety/TEST_DAY_CARD_MOTOR.md:29 | Not at the front: it is still loaded. |
@@ -1054,38 +1054,38 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 | `le5` | Question: Was it after you had sent the command fire? | docs/safety/TEST_DAY_CARD_MOTOR.md:21 | It flies about 10 seconds after the click |
 | `le5y` | Answer: That was the normal shot, only late | firmware/base/BENCH_TEST.md:119 | After the shot wait for `RESET` before anyone goes near. |
 |  |  | docs/safety/TEST_DAY_CARD_MOTOR.md:21 | sometimes up to 2 minutes |
-| `le6` | Answer: No springs until this is found | base/stages/4_launcher/img/4_launcher.md:85 | Do this ten times. |
+| `le6` | Answer: No springs until this is found | base/stages/4_launcher/img/4_launcher.md:86 | Do this ten times. |
 |  |  | docs/build/src/02_safety.md:45 | a wrong setting or a worn part could let go early |
 | `lf_s` | Red page: Nobody moves for 2 minutes | docs/safety/TEST_DAY_CARD_MOTOR.md:9 | Nothing happens? Nobody moves for 2 minutes. |
 |  |  | base/print_sets/HOW_TO_BUILD_2_motor_side.pdf page 11 | no new command before you have |
 | `lf1` | Question: Look from 2 m behind. Is the dart gone and the sled at the front? | docs/safety/TEST_DAY_CARD_MOTOR.md:23 | It flew, but the screen does not say so? |
 | `lf2` | Answer: It flew. The right-hand lever did not tell it | firmware/base/PROTOCOL.md:281 | Has it flown, with the carriage at the front: `cal rest`, `clear`, and repair the contact on the right-hand lever |
 |  |  | base/print_sets/HOW_TO_BUILD_2_motor_side.pdf page 12 | Right: first the springs on that side off |
-| `lb1` | Question: Turn it half way with the crank and let go. Does the sled stay? | base/stages/4_launcher/img/4_launcher.md:83 | This is the backstop. It must never slip. |
-| `lbp` | Question: Pull test: does the sled stand still after 4 mm at most? | base/stages/4_launcher/img/4_launcher.md:109 | Hook a luggage scale to the yoke and pull it forward, along the rail, slowly, standing beside the rail and not in front of it: 5 kg before you use one spring, 10 kg before two, 15 kg before three. The sled may give up to 4 mm at the start, then it stands still. |
-| `lbpn` | Question: Did it slide on, and not only give a little? | base/stages/4_launcher/img/4_launcher.md:109 | It slides: no springs, take the big gear out and look at the key and the rib. |
-| `lbpt` | Answer: New tape on the underside of the axle's rib | base/stages/4_launcher/img/4_launcher.md:109 | It gives more than 4 mm: the tape on the UNDERSIDE of the axle's rib is missing or worn, put on new tape (step 4). |
-|  |  | base/stages/4_launcher/img/4_launcher.md:65 | stick thin packing tape on the UNDERSIDE of the rib only (picture), one strip on the other, until the axle just still goes in by hand. The top side stays bare |
+| `lb1` | Question: Turn it half way with the crank and let go. Does the sled stay? | base/stages/4_launcher/img/4_launcher.md:84 | This is the backstop. It must never slip. |
+| `lbp` | Question: Pull test: does the sled stand still after 4 mm at most? | base/stages/4_launcher/img/4_launcher.md:112 | Hook a luggage scale to the yoke and pull it forward, along the rail, slowly, standing beside the rail and not in front of it: 5 kg before you use one spring, 10 kg before two, 15 kg before three. The sled may give up to 4 mm at the start, then it stands still. |
+| `lbpn` | Question: Did it slide on, and not only give a little? | base/stages/4_launcher/img/4_launcher.md:112 | It slides: no springs, take the big gear out and look at the key and the rib. |
+| `lbpt` | Answer: New tape on the underside of the axle's rib | base/stages/4_launcher/img/4_launcher.md:112 | It gives more than 4 mm: the tape on the UNDERSIDE of the axle's rib is missing or worn, put on new tape (step 4). |
+|  |  | base/stages/4_launcher/img/4_launcher.md:66 | stick thin packing tape on the UNDERSIDE of the rib only (picture), one strip on the other, until the axle just still goes in by hand. The top side stays bare |
 | `lbp1` | Answer: The brake holds. Now the 10 minute test | base/print_sets/BOOK_3_springs_and_shots.pdf page 4 | The yoke has moved less than 1 mm: good. |
-|  |  | base/stages/4_launcher/img/4_launcher.md:128 | Never pull the bar out first. |
+|  |  | base/stages/4_launcher/img/4_launcher.md:131 | Never pull the bar out first. |
 |  |  | base/print_sets/BOOK_3_springs_and_shots.pdf page 3 | The first spring too goes on only when the strong black parts are in |
-|  |  | base/stages/4_launcher/img/4_launcher.md:117 | A third one not before 20 good shots with two, and only for a counted series of 5 to 10 shots |
-|  |  | base/stages/4_launcher/img/4_launcher.md:117 | Do the 10 minute test again with every spring you add. |
+|  |  | base/stages/4_launcher/img/4_launcher.md:120 | A third one not before 20 good shots with two, and only for a counted series of 5 to 10 shots |
+|  |  | base/stages/4_launcher/img/4_launcher.md:120 | Do the 10 minute test again with every spring you add. |
 | `lb2` | Question: Hold the big gear. Does it turn BOTH ways on its axle? | base/print_sets/BOOK_1_launcher_by_hand.pdf page 8 | The gear turns one way only. |
 |  |  | base/print_sets/BOOK_1_launcher_by_hand.pdf page 9 | Look at the open side with the bearing, hold the gear still, turn the inner ring. |
 | `lb2y` | Answer: The steel ring does not hold | base/print_sets/BOOK_1_launcher_by_hand.pdf page 8 | This is the brake that holds the springs later. |
 |  |  | base/print_sets/BOOK_1_launcher_by_hand.pdf page 8 | Scrape, look at the rib. Not solved: stop. |
-| `lb2n` | Answer: The ring holds. Look at the axle | base/stages/4_launcher/img/4_launcher.md:65 | never leave these out, this axle carries the brake |
-|  |  | base/stages/4_launcher/img/4_launcher.md:65 | the gear must now turn clockwise only |
-| `lr1` | Question: Is it tight only in the middle, where the two rails meet? | base/stages/4_launcher/img/4_launcher.md:81 | Tight in the middle, where the two rails meet: the two rails are not quite in line. |
-| `lr1y` | Answer: Set the two rails in line | base/stages/4_launcher/img/4_launcher.md:81 | sled across that joint, loosen all 8 screws of the two side plates by half a turn |
+| `lb2n` | Answer: The ring holds. Look at the axle | base/stages/4_launcher/img/4_launcher.md:66 | never leave these out, this axle carries the brake |
+|  |  | base/stages/4_launcher/img/4_launcher.md:66 | the gear must now turn clockwise only |
+| `lr1` | Question: Is it tight only in the middle, where the two rails meet? | base/stages/4_launcher/img/4_launcher.md:82 | Tight in the middle, where the two rails meet: the two rails are not quite in line. |
+| `lr1y` | Answer: Set the two rails in line | base/stages/4_launcher/img/4_launcher.md:82 | sled across that joint, loosen all 8 screws of the two side plates by half a turn |
 | `lr1n` | Answer: Clean the channel and the long edge of the sled | base/print_sets/BOOK_1_launcher_by_hand.pdf page 8 | until your nail feels no step |
-|  |  | base/stages/4_launcher/img/4_launcher.md:68 | A thin film of vaseline on the |
+|  |  | base/stages/4_launcher/img/4_launcher.md:69 | A thin film of vaseline on the |
 |  |  | base/print_sets/BOOK_1_launcher_by_hand.pdf page 8 | The card does not go under. |
 | `lq1` | Question: Do you push it in from the LEFT, just in front of the cross piece? | docs/build/ELECTRONICS_BUILD.md:1323 | With the sled at the front there is no such place |
 | `lq1n` | Answer: From the left, in front of the cross piece | base/print_sets/BOOK_3_springs_and_shots.pdf page 2 | into the front window from 169 mm on |
 |  |  | firmware/base/BENCH_TEST.md:57 | never one behind it. |
-| `lq2` | Answer: Try it without springs | base/stages/4_launcher/img/4_launcher.md:85 | Hold it against the front edge of the window while it goes in |
+| `lq2` | Answer: Try it without springs | base/stages/4_launcher/img/4_launcher.md:86 | Hold it against the front edge of the window while it goes in |
 |  |  | base/print_sets/BOOK_1_launcher_by_hand.pdf page 4 | Cut off strings. |
 | `wa1` | Question: Turn the crank with the clock, seen from the left. Does the orange collar walk into the drum? | docs/build/src/13_troubleshooting.md:33 | the collar must walk into the drum's teeth within a fifth to a quarter of a turn of the crank |
 |  |  | base/stages/3_winch_by_hand/img/3_winch_by_hand.md:48 | Turn it counter-clockwise: after a seventh of a turn |
@@ -1135,7 +1135,7 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 | `gs2n` | Answer: Plenty of vaseline on posts and holes | base/print_sets/HOW_TO_BUILD_2_motor_side.pdf page 7 | Plenty of vaseline on the three round posts and in the three gears |
 |  |  | base/print_sets/HOW_TO_BUILD_2_motor_side.pdf page 9 | Vaseline on the thick round stub of the motor plate. |
 | `gs3` | Answer: Find the place | base/print_sets/BOOK_1_launcher_by_hand.pdf page 8 | Look for brim between the teeth. |
-|  |  | base/stages/4_launcher/img/4_launcher.md:67 | If it is stiff, loosen all 8 screws and tighten them evenly. |
+|  |  | base/stages/4_launcher/img/4_launcher.md:68 | If it is stiff, loosen all 8 screws and tighten them evenly. |
 | `gp1` | Question: Are the two bits of filament in the small gear broken? | docs/build/src/13_troubleshooting.md:19 | the filament pins broke: they are the fuse of the machine |
 | `gp2` | Answer: First find what jammed, then two new bits | docs/build/src/13_troubleshooting.md:19 | Then find the jam, push the pieces out with new plain filament, 1.75 mm. |
 |  |  | firmware/base/BENCH_TEST.md:159 | **40 mm long** |
@@ -1151,18 +1151,18 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 | `ld2` | Question: Too short? | docs/safety/TEST_DAY_CARD_MOTOR.md:30 | Outside the table of the building sheet: stop. |
 | `ld2n` | Answer: Stop. The springs are stronger than we think | docs/safety/TEST_DAY_CARD_MOTOR.md:30 | Outside the table of the building sheet: stop. |
 |  |  | base/spec/DECISIONS.md:136 | 137 mm longer means the list is right, 101 mm means the old numbers were |
-| `ld3` | Answer: Something brakes the sled or the rope | base/stages/4_launcher/img/4_launcher.md:81 | it must slide down to the rear by its own weight |
+| `ld3` | Answer: Something brakes the sled or the rope | base/stages/4_launcher/img/4_launcher.md:82 | it must slide down to the rear by its own weight |
 |  |  | docs/build/src/02_safety.md:55 | longer than the others is thrown away |
 |  |  | base/stages/3_winch_by_hand/img/3_winch_by_hand.md:56 | pull the line off, slowly |
 | `lj1` | Question: Does it jump up at the back by more than 2 cm at the shot? | base/print_sets/BOOK_3_springs_and_shots.pdf page 1 | weight the rear end jumps up by 2 cm with one spring and by 9 cm with three |
 | `lj1y` | Answer: Screw it down or put weight on the deck | base/print_sets/BOOK_3_springs_and_shots.pdf page 1 | least 2 kg for one spring, 4 kg for two, 6 kg for three |
 |  |  | base/print_sets/BOOK_3_springs_and_shots.pdf page 1 | Nothing may touch the yoke or the springs when the sled goes |
-| `lj1n` | Answer: Take the play out of the feet | base/stages/4_launcher/img/4_launcher.md:70 | the rear end must not lift at all |
-|  |  | base/stages/4_launcher/img/4_launcher.md:70 | stick a layer of packing tape on top of each foot's |
+| `lj1n` | Answer: Take the play out of the feet | base/stages/4_launcher/img/4_launcher.md:71 | the rear end must not lift at all |
+|  |  | base/stages/4_launcher/img/4_launcher.md:71 | stick a layer of packing tape on top of each foot's |
 |  |  | base/print_sets/HOW_TO_BUILD_2_motor_side.pdf page 11 | rear end hops about 2 cm just after the dart has gone |
 | `lc1` | Question: Are the cracked parts plain plastic (PLA), and were springs on? | base/print_sets/BOOK_3_springs_and_shots.pdf page 3 | The sled, the yoke, the gear axle and the launch sleeve in plain PLA |
 | `lc1y` | Answer: No springs on plain parts | base/print_sets/BOOK_3_springs_and_shots.pdf page 3 | are only for the tests without springs |
-|  |  | base/stages/4_launcher/img/4_launcher.md:101 | Do tests 1 and 2 of the winch and test 1 of the launcher once more. |
+|  |  | base/stages/4_launcher/img/4_launcher.md:102 | Do tests 1 and 2 of the winch and test 1 of the launcher once more. |
 | `lc1n` | Answer: Stop and send a photo | base/print_sets/BOOK_3_springs_and_shots.pdf page 5 | White lines, cracks or a gap that was not there before: stop and send a |
 |  |  | docs/build/src/02_safety.md:58 | Never shoot an empty launcher with springs on. |
 | `B2` | Question: Are any springs on the launcher now? | base/print_sets/HOW_TO_BUILD_2_motor_side.pdf page 6 | From the moment the draw begins the |
@@ -1494,7 +1494,7 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 |  |  | docs/next_version/drill_bite/BITE_TEST.md:39 | Never push harder than 1 kg. Not where cables or pipes lie. |
 |  |  | docs/next_version/drill_bite/BITE_TEST.md:15 | turn slowly, always with the same push, **up to 40 turns** |
 | `gbt1` | Answer: Yes: the drill pulls itself in | docs/report/after_the_drill_test/PLAN_YES.md:5 | **This is your plan if** at **150 g on ordinary ground** at least 2 of 3 tries were a yes |
-| `gbt2` | Answer: Half: the thread works, the push is missing | docs/report/after_the_drill_test/PLAN_HALF.md:18 | The thread works, the push is missing. At the start the dart can give about 65 g on each drill, once they are 2 cm in 130 to 180 g (calculated). |
+| `gbt2` | Answer: Half: the thread works, the push is missing | docs/report/after_the_drill_test/PLAN_HALF.md:18 | The thread works, the push is missing. At the start the dart can give about 65 g on each drill, once they are 2 cm in about 130 g (calculated). |
 |  |  | docs/report/after_the_drill_test/PLAN_HALF.md:33 | **four drill ends:** `DRILL_ENDS_1_with_knob_PLA.3mf` |
 | `gbt3` | Answer: No: do not believe it yet | docs/report/after_the_drill_test/PLAN_NO.md:11 | right way round (two dents: right, one dent: left)? Point not broken? Then the other drill, in a second place. |
 |  |  | docs/report/after_the_drill_test/PLAN_NO.md:7 | **So the dart as it is cannot anchor here.** |
@@ -1748,8 +1748,8 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 |  |  | jetson_smart/WEBCAM_ALONE.md:80 | for only **4 cm of rim** |
 | `sc_dig` | Answer: Normal when you slow down | jetson_smart/DESK_PLAN.md:29 | first **DIGGING IN** (orange), then **STUCK** after about 2 to 4 s |
 |  |  | jetson_smart/WEBCAM_ALONE.md:52 | expect a false warning every two minutes or so |
-| `sc_ck` | Answer: Let it check itself | jetson_smart/smart_rover/check.py:96 | NOT READY yet. Look at the line%s with NO: %s |
-|  |  | jetson_smart/smart_rover/check.py:108 | One moment, this takes about 5 seconds. |
+| `sc_ck` | Answer: Let it check itself | jetson_smart/smart_rover/check.py:120 | NOT READY yet. Look at the line%s with NO: %s |
+|  |  | jetson_smart/smart_rover/check.py:132 | One moment, this takes about 5 seconds. |
 |  |  | jetson_smart/DESK_PLAN.md:44 | type it on the Jetson's own screen, not over ssh |
 |  |  | jetson_smart/start.py:1 | start.py demo     (or: check) |
 | `sc_end` | Answer: Photo of the screen. Enough for today | docs/build/ELECTRONICS_BENCH.pdf page 2 | Or when the same fault comes back three times: photo of the |

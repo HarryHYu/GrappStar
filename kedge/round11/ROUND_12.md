@@ -37,7 +37,7 @@
 
 ## What brings more than any new shape
 
-**Leg out in front of the nose and about 1 N on the rope while the drills start: 87 g on each drill instead of 26** (sums of the garden team, paper MORE_PUSH, today still on its own branch `helper/anchor-tests`). Only programs change. First 10 minutes with a kitchen scale: arms down, both points on the scale, about 112 g. With the leg out about 188 g. If the second number is not clearly higher, forget the leg.
+**Leg out in front of the nose and about 1 N on the rope while the drills start: 87 g on each drill instead of 26** (sums of the garden team: [MORE_PUSH](../../docs/next_version/drill_bite/MORE_PUSH.md)). Only programs change. First 10 minutes with a kitchen scale: arms down, both points on the scale, about 112 g. With the leg out about 188 g. If the second number is not clearly higher, forget the leg.
 
 **Not checked by us:** whether the leg's six-sided piece likes this load. It is far below the load of turning the dart over (0.08 against 0.61 N m), so we expect no trouble.
 

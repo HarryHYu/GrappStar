@@ -35,6 +35,11 @@ for id, q, k, b, l, h, c, sn in (("wrongway", "ordinary ground, 150 g, WRONG way
 s = "**Turning helps if the turned one is at least 5 mm deeper in 5 of 5 pairs.**"; s2 = "only pressed 2 to 5 mm"
 for x, b, l, h, c in (("A", 2, 2, 3, 55), ("B", 5, 4, 8, 60)): add(f"PRESSONLY-depth-{x}", "BITE_TEST", "3", f"One drill by hand, ordinary ground, 150 g, leaning 45 degrees, only pressed, NOT turned: how deep? Sum {x}", "middle depth of 5 tries", "mm", b, l, h, c, f"drill sum {x}", B, s2, "neither", "today", 1, 5)
 add("PRESSONLY-pairs", "BITE_TEST", "3", "The same: in how many of 5 pairs is the turned drill at least 5 mm deeper than the pressed one?", "pairs", "of 5", 5, 3, 5, 65, "both drill sums", B, s, "more", "today", 0, 5)
+TC = N+"drill_bite/TABLE_CHECK.md"
+for id, q, b, l, h, sn in (("bag-back", "with a bag of 130 g, leg back", 95, 80, 115, "| With bag, leg back | 95 g (80 to 115) |"), ("bag-out", "with a bag of 130 g, leg out in front", 180, 160, 200, "**180 g (160 to 200)**"),
+                           ("back", "without the bag, leg back", 52, 45, 62, "| No bag, leg back | 52 g (45 to 62) |"), ("out", "without the bag, leg out in front", 90, 78, 102, "| No bag, leg out | 90 g (78 to 102) |")):
+    add(f"TABLE-{id}", "TABLE_CHECK", "1", f"Plastic dart on the kitchen table, {q}: what does the scale show under both drill points?", "middle of 3 tries", "g", b, l, h, 65, "levers, from the drawing", TC, sn, "neither", err=2)
+add("AGAIN-flat-90-start", "BITE_TEST", "3", "Only where the flat tries with 70 g failed: ten more flat with 90 g, do 5 or more go in? 0 = no, 1 = yes", "ten tries", "yes or no", 0, 0, 0, 65, "mean of both drill sums", B, "90 g gets through in 40 or 26 of 100 gardens", "neither", tries=10)
 # ------------------------------------------------ garden pulls
 G = N+"anchor_tests/GARDEN_PULL_TEST.md"; txt = open(ROOT+"/"+G, encoding="utf-8").read(); SO = ("dry sand", "damp sand", "dug bed", "settled soil", "firm lawn")
 for ln in txt.split("\n"):
@@ -176,6 +181,13 @@ for id, q, m, u, b, l, h, c, sn, good, err, n in (
     ("dark", "Only the monitor gives light: how many of 3 pushes come out as good as with the lamp?", "pushes", "of 3", 0, 0, 1, 65, "0 of 3 (0 to 1)", "more", 0, 3),
     ("still", "Webcam not touched for 10 s: how far does the program say?", "bigger one of 2", "cm", .3, 0, 1, 70, "not more than 0.3 cm (0 to 1)", "less", .1, 2)):
     add(f"EYE-{id}", ES, "1", q, m, u, b, l, h, c, "drawn pushes" if id not in ("cloth", "table", "carpet", "dark") else "judgement, drawn floors are too easy", ET, sn, good, "sheet", err, n)
+SV, SS = "docs/build/SLIP_EVENING.pdf", "SLIP_EVENING"; ds = "drawn runs, made wider"
+add("SLIP-free", SS, "1", "Broomstick turns 8 times, the cart may roll: how much slip does the webcam program say?", "middle of 3 runs", "%", 0, -12, 12, 60, ds, SV, "middle slip 0 % (-12 to 12)", "neither", "sheet", 1, 3)
+add("SLIP-held", SS, "1", "The stick turns, the cart is held by a stop: in how many of 3 runs does it say STUCK?", "runs", "of 3", 3, 2, 3, 80, ds, SV, "says STUCK in 3 of 3 (2 to 3)", "more", "sheet", 0, 3)
+add("SLIP-turns", SS, "1", "The cart bumps into the stop on the way: how many turns until the word STUCK?", "middle of 3 runs, from the film", "turns", 1.5, 1, 2.5, 60, ds, SV, "STUCK 1.5 turns after the bump (1 to 2.5)", "less", "sheet", .25, 3)
+add("SLIP-ruler", SS, "1", "Way of the cart by webcam and by ruler: biggest difference in six runs, rounds 1 and 3?", "biggest of 6", "cm", 3, 1, 6, 55, ds, SV, "at most 3 cm (1 to 6)", "less", "sheet", .1, 6)
+for k, nm, b, l, h, c in (("carpet", "carpet", 208, 180, 240, 55), ("lawn", "short lawn, no wind", 210, 160, 260, 50), ("sand", "sand", 210, 170, 250, 50)):
+    add(f"EYECART-{k}", "EYE_MEANS", "1", f"Webcam on a small cart, pulled 200 cm over {nm}: how far does the program say?", "middle of 3 pulls", "cm", b, l, h, c, "judgement: real videos of another robot read 4 to 19 % too much", "docs/build/EYE_MEANS.pdf", f"middle {b} cm ({l} to {h})", "neither", "sheet", 1, 3)
 # ================================================================================================
 @functools.lru_cache(None)
 def text(f):

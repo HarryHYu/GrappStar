@@ -1,22 +1,23 @@
-times safe when the layers hold (MPa)                                                                30      20      12 
-rope's post, winch at its strongest, 75 N (12.1 MPa)                                               2.48    1.65    0.99!
-rope's post, hand test 80 N (12.9 MPa)                                                             2.32    1.55    0.93!
-rope's post, winch's limit 55 N (8.9 MPa)                                                          3.38    2.25    1.35 
-block under the post, 75 N                                                                        10.00    6.67    4.00 
-leg's ring, as drawn and thin printer (leg_hex 0.06), dart rocks back on the leg, 70 % on one side   1.61    1.07!   0.64!
-   the same, motor alone lifts the dart (0.21 N m together)                                        6.55    4.37    2.62 
-   the same, hand test 0.25 kg at the leg's end (0.30 N m together)                                4.59    3.06    1.83 
-leg's ring, normal printer (leg_hex 0.09), dart rocks back on the leg, 70 % on one side            1.56    1.04!   0.63!
-   the same, motor alone lifts the dart (0.21 N m together)                                        6.36    4.24    2.54 
-   the same, hand test 0.25 kg at the leg's end (0.30 N m together)                                4.45    2.97    1.78 
-leg's ring, fat by 0.2 (leg_hex 0.14), dart rocks back on the leg, 70 % on one side                1.37    0.92!   0.55!
-   the same, motor alone lifts the dart (0.21 N m together)                                        5.59    3.72    2.23 
-   the same, hand test 0.25 kg at the leg's end (0.30 N m together)                                3.91    2.61    1.56 
-leg's ring, fat by 0.3 (leg_hex 0.15), dart rocks back on the leg, 70 % on one side                1.23    0.82!   0.49!
-   the same, motor alone lifts the dart (0.21 N m together)                                        5.01    3.34    2.00 
-   the same, hand test 0.25 kg at the leg's end (0.30 N m together)                                3.51    2.34    1.40 
-arm's round shafts at a hard landing (only partly between the layers)                              2.07    1.38    0.83!
-drill's ring over the paperclip, 75 N on one drill                                                13.65    9.10    5.46 
+times safe when the layers hold (MPa)                                                                                30      20      12 
+rope's post, winch at its strongest, 75 N (12.1 MPa)                                                               2.48    1.65    0.99!
+rope's post, hand test 80 N (12.9 MPa)                                                                             2.32    1.55    0.93!
+rope's post, winch's limit 55 N (8.9 MPa)                                                                          3.38    2.25    1.35 
+block under the post, 75 N                                                                                        10.00    6.67    4.00 
+leg's ring, as drawn and thin printer (leg_hex 0.06), dart rocks back on the leg, 70 % on one side                 1.61    1.07!   0.64!
+   the same, motor alone lifts the dart (0.21 N m together)                                                        6.55    4.37    2.62 
+   the same, hand test 0.25 kg at the leg's end (0.30 N m together)                                                4.59    3.06    1.83 
+leg's ring, normal printer (leg_hex 0.09), dart rocks back on the leg, 70 % on one side                            1.56    1.04!   0.63!
+   the same, motor alone lifts the dart (0.21 N m together)                                                        6.36    4.24    2.54 
+   the same, hand test 0.25 kg at the leg's end (0.30 N m together)                                                4.45    2.97    1.78 
+leg's ring, fat by 0.2 (leg_hex 0.14), dart rocks back on the leg, 70 % on one side                                1.37    0.92!   0.55!
+   the same, motor alone lifts the dart (0.21 N m together)                                                        5.59    3.72    2.23 
+   the same, hand test 0.25 kg at the leg's end (0.30 N m together)                                                3.91    2.61    1.56 
+leg's ring, fat by 0.3 (leg_hex 0.15), dart rocks back on the leg, 70 % on one side                                1.23    0.82!   0.49!
+   the same, motor alone lifts the dart (0.21 N m together)                                                        5.01    3.34    2.00 
+   the same, hand test 0.25 kg at the leg's end (0.30 N m together)                                                3.51    2.34    1.40 
+arm's round shafts at a hard landing (only partly between the layers)                                              2.07    1.38    0.83!
+drill's sleeve at the end of the arm's neck, bucket test 3.0 kg (21 MPa, PROOF_LOAD.md of the dart team)           1.43    0.95!   0.57!
+   the same, 3.8 kg bucket (26 MPa)                                                                                1.15!   0.77!   0.46!
 ! = under 1.2 times safe. The rope's post is the careful case (ends free to turn); with stiff ends it sees a third to a half less.
 
 arm's stop at 75 N: the load runs along the layers, 2.8 times safe with any of the three

@@ -1,0 +1,13 @@
+holds, of 100: loosened / skin, kind count / skin, strict count | middle pull against no coins, loosened
+   104 g | as on the page                                          63 /  99 /  37 | 1.00
+   104 g + 80 g of coins at the rear bar | as on the page         100 /  99 /  97 | 1.58
+   104 g | edge 0.4                                                32 /  98 /   0 | 0.09
+   104 g + 80 g of coins at the rear bar | edge 0.4                93 /  99 /  97 | 1.47
+   104 g | sand 1.5 times as firm                                  30 /  93 /   0 | 0.06
+   104 g + 80 g of coins at the rear bar | sand 1.5 times as firm  78 / 100 /  87 | 1.63
+   104 g | up to 10 degrees off                                    33 /  96 /  39 | 0.07
+   104 g + 80 g of coins at the rear bar | up to 10 degrees off    99 /  99 /  90 | 1.53
+   104 g | more friction                                           64 / 100 /  20 | 1.09
+   104 g + 80 g of coins at the rear bar | more friction          100 / 100 / 100 | 1.71
+   104 g | all three bad                                            3 /  66 /   0 | 0.06
+   104 g + 80 g of coins at the rear bar | all three bad           44 /  91 /  33 | 0.13

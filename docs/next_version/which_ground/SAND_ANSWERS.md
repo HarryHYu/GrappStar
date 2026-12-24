@@ -20,19 +20,26 @@
 - **The next day:** as in the first row. Watch the film of the easiest and the hardest round. Write: "A stuck 5 kg cart needed ___ kg with wheels turned slowly (helper's push added), and ___ kg with locked wheels."
 - **Locked and free about the same?** Look in the film if the wheels were really locked and really free. They were? Then wheels that only **roll** do not help, and we were wrong about that. Wheels that are **turned** can still help a lot: compare free with turned.
 
-## Morning 2, the big scoop (about 140 g with its coins)
+## Morning 2, the big scoop with all its coins, laid down by hand
 
-**First, for every result, good or bad:** were both front edges as thin as three sheets of paper, and all coins on (10 g at the nose, 5 and 5 at the line end)? **No:** it was not the planned scoop. Keep the numbers, write "wrong scoop" and what was wrong beside them, and do five new rounds, scoop and cart, with a right one. **A number you do not like is never a reason to pull again.** Now take the middle one of the five **scoop** pulls. It only slid: 0.
+Take the middle one of the five **scoop** pulls. It only slid: 0. By our sums it holds in 10 to 100 of 100, we plan with 85. So a no is well possible.
 
 **Example 2: the scoop holds.** 5.6, 4.9, 6.2, 5.1, 4.4. Middle one **5.1 kg**. **4.3 or more: yes.**
 
-- **It means:** the scoop stays in the race for a 3 kg rover, laid down by hand, in dry sand. **Not more:** a thrown one holds only seldom by our sums. Did it slide in one or two of the five? The yes stays, but write "slid in 2 of 5" beside it.
-- **The next day:** before 13 January (Diamond hand-in) write and print nothing. After it: the lighter scoop, `light_scoop_104g_sharp_PLA.3mf`, 3.7 hours. The same five rounds and safety rules, laid down by hand, never thrown. **Its own numbers: stop at 4 kg, 2.5 kg or more is a yes.** Ask the chat about its coins first.
+- **It means:** this scoop with these coins stays in the race for a 3 kg rover, laid down by hand, in loosened dry sand. **Not more.** Did it slide in one or two of the five? The yes stays, but write "slid in 2 of 5" beside it.
+- **The next step:** the same scoop, the same five rounds, on another morning in sand that you did **not** loosen. Nobody loosens the sand for a real rover. (Before 13 January, the Diamond hand-in, write first.)
 
-**Example 3: the scoop slips.** 0, 1.2, 0, 2.1, 0.4. Middle one **0.4 kg**. **Under 4.3: no.**
+**Example 3: the scoop slips.** 0, 1.2, 0, 2.1, 0.4. Middle one **0.4 kg**. **Under 4.3: no.** Never change anything between the rounds. At home, look at films and scoop. **The first line that fits is your one next step:**
 
-- **It means:** we do not build a scoop for a 3 kg rover. We tested one scoop in one sand, so do not write "scoops do not work".
-- **The next day:** print no more scoops. Look at the films: did it dig in and come out again, or never dig in? Write that sentence, it says the most. Then film and report. The ribs for the wheels (`RIB_RING.pdf`) are still worth a try after 15 January.
+| What you find | Then the scoop was not the planned one. The next step |
+|---|---|
+| Coins missing, moved, or more than 4 g heavier on one side | Tape them on right, same coins left and right. Five new rounds |
+| The sand was not loosened 20 cm deep, or had a hard skin | Loosen it by hand or spade. Five new rounds |
+| It lay crooked, or it tipped (T beside most numbers) | Practise laying it: both sides equally high. Five new rounds |
+| Front edge nearly twice as thick as 3 sheets of paper, or a dent | Do not file it. Photo to the chat, wait for the answer |
+| **None of these** | **The no stays. Print no more scoops.** Write one sentence: did it dig in and come out, or never dig in? |
+
+**New rounds only once.** The second morning is the last word, good or bad, and both go into the report. We tested one scoop in one sand, so do not write "scoops do not work".
 
 ## Whatever comes out
 

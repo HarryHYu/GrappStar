@@ -11,7 +11,7 @@
 ## The days before
 
 - [ ] **Print:** cart deck 3.6 h, cart wheels 4.4 h (4 screws M3 x 8, `BUILD_SHEET.pdf`). Morning 2: **first `small_scoop_sharp`, 42 min, and its ten drops** (`DOES_IT_DIG_IN.pdf`), 8 of 10 bite: `middle_scoop_sharp`, 4.4 h. And the **cart ring** `rib_cart_4_wheels_PLA.3mf`, 4.0 h, 115 g, 8 screws: print before the second sand morning.
-- [ ] **Scoop:** pull threads and blobs off the front edges, no filing. As thick as three sheets of paper? Tape on coins: 10 g near the nose, 5 g on each side of the line end.
+- [ ] **Scoop:** pull threads and blobs off the front edges, no filing. As thick as three sheets of paper? Tape on coins: 10 g near the nose, 5 g on each side of the line end. **And 120 g on the blade,** 60 g on each side, the same coins, against the rear bar (`COINS.md`).
 - [ ] **Load the cart on the floor** with three full 1.5 litre bottles, tie them down. Cart and load: **5 kg** on the scale. Try the four locking pins.
 - [ ] **Try the scale:** hang up a bottle, then lift it a little. **The number must fall again.** It stays? Switch the hold function off.
 - [ ] **One pull on the kitchen floor, filmed. Stop at 9 kg:** on hard ground the cart tips forward at about 10. 
@@ -24,7 +24,7 @@
 
 | For the pull | For the sand | To write and film | For you |
 |---|---|---|---|
-| **Forgotten most easily: the 4 locking pins, 3 full bottles 1.5 l, two full half litre bottles, strong tape, screwdriver.** Cart, string, 4 sticks 32 cm, 2 cross sticks 30 cm, **morning 2:** scoop, spare coins, **one wooden stick 2 cm thick, 40 cm long**, hammer, block of soft wood, 4 rib rings (8 halves), 10 screws M3 x 8 (2 spare) in a box, thin tool; 2 cords (your 1 mm line, or a cord that hardly stretches: **no nylon, no elastic**), small towel for the cord, **light towel for shade**, luggage scale (none: `PULL_WITHOUT_A_SCALE`) | spade, rake or stick for glass, ruler, stick with marks at 40, 60 and 120 cm, brush, **dry empty jar with a lid, 1 litre** | form on a hard board, **safety card** (`SMALL_TESTS_CARD.pdf`, folder docs/safety), 2 pens, cards for the film (round and kind), tape, 2 phones, a stand for one, power bank | **2 safety glasses**, closed shoes, gloves, hat, sun cream, drinking water, plasters, bag for all plastic |
+| **Forgotten most easily: the 4 locking pins, 3 full bottles 1.5 l, two full half litre bottles, strong tape, screwdriver.** Cart, string, 4 sticks 32 cm, 2 cross sticks 30 cm, **morning 2:** scoop, its coins, tape, **one wooden stick 2 cm thick, 40 cm long**, hammer, block of soft wood, 4 rib rings (8 halves), 10 screws M3 x 8 (2 spare) in a box, thin tool; 2 cords (your 1 mm line, or a cord that hardly stretches: **no nylon, no elastic**), small towel for the cord, **light towel for shade**, luggage scale (none: `PULL_WITHOUT_A_SCALE`) | spade, rake or stick for glass, ruler, stick with marks at 40, 60 and 120 cm, brush, **dry empty jar with a lid, 1 litre** | form on a hard board, **safety card** (`SMALL_TESTS_CARD.pdf`, folder docs/safety), 2 pens, cards for the film (round and kind), tape, 2 phones, a stand for one, power bank | **2 safety glasses**, closed shoes, gloves, hat, sun cream, drinking water, plasters, bag for all plastic |
 
 <img src="img/cord.png" alt="Cord, no knot to untie" style="width:33%">
 

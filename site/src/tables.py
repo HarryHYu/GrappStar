@@ -1,11 +1,12 @@
-"""The open data page (src/pages/data.html): both tables, both downloads and the text the page draws its figures from.
+"""The open data page (src/pages/data.html): the three tables, their downloads and the text the page draws its figures from.
 Everything comes out of the project's own lists. Without the project round the site, the copies in site/data are read instead."""
 import csv, html, io, os, re
 
 S = os.path.dirname(os.path.dirname(os.path.realpath(__file__))) + '/'
 ROOT = os.path.dirname(os.path.dirname(S)) + '/'
 STUCK = 'docs/next_version/who_gets_stuck/'
-SOURCES = {'stuck_robots': [STUCK + 'cases.csv', STUCK + 'what_would_help/helps.csv'], 'small_anchors': ['docs/report/paper/anchors_table.csv']}
+SOURCES = {'stuck_robots': [STUCK + 'cases.csv', STUCK + 'what_would_help/helps.csv'], 'small_anchors': ['docs/report/paper/anchors_table.csv'],
+           'pull_to_weight': ['docs/report/pull_to_weight/pull_to_weight.csv']}
 # our nine ideas: name of the column in helps.csv : the short words on the page
 IDEAS = {'Notice slipping early, back off': 'notice early, drive back', 'Second robot with a hook or rope': 'a second robot with a rope', 'Line laid before entering, kept tight': 'a line laid before',
          'Winch on the robot, a person sets the anchor': 'a winch, and a person who sets its anchor', 'Wide foot or board under the wheels': 'a board under the wheels', 'Screw set at the edge': 'a screw set at the edge',
@@ -24,6 +25,11 @@ ABOUT = {
         'name: short name, ours', 'kind: OUR GROUPING', 'state: measured = pulled by the people in the source; calculated = a design of our own, never tested', 'own_mass_kg: mass of the part in the ground only, converted to kg', 'mass_as_printed: the mass as the source prints it',
         'force_N: mean or best value in newtons, converted by us', 'low_N, high_N: lowest and highest value where the source gives them', 'force_as_printed: the force as the source prints it', 'at_least: yes = some pulls were stopped while the anchor still held, so the force is a lower bound',
         'direction: level or up', 'soil: from the source, shortened', 'depth_mm: depth in the ground, empty when the source gives none', 'who: who measured it', 'year: year of the source', 'link: the source; for our own designs the file in our project', 'note: OUR REMARKS: what is not counted, and how good the number is'],
+    'pull_to_weight': ['How hard must a stuck vehicle be pulled, compared with its weight? A collection, not a survey. None of it is from us, and none is a small dug in rover.',
+        'Lines that begin with # explain the columns. Skip them when you read the file with a program.',
+        'name, kind: short name and grouping, ours', 'state: measured, or a rule of thumb that somebody wrote down', 'mass_kg: mass in kg; for one wheel it is the load on that wheel; empty = the source does not say it', 'mass_as_printed: the mass as the source prints it',
+        'share: pull divided by weight on level ground; empty when the source gives only a range', 'low_share, high_share: lowest and highest value', 'share_as_printed: what the source prints, before our division', 'pulls: how many pulls, when the source says it', 'wheels: locked, dead, can roll, driven, tracks driven, not said',
+        'stuck: yes or no, as the source tells it; single wheels in a laboratory are no, they were not dug in', 'soil: from the source, shortened', 'depth_mm, depth_as_printed: how deep; the second in the words of the source, shortened', 'how_measured: the instrument, or rule', 'who, year: who says it, and when', 'place_in_source: where to look in the source', 'link: the source; one line has two, with a semicolon between them', 'note: OUR REMARKS'],
 }
 
 
@@ -93,15 +99,29 @@ def anchors(rows):
     return '<table class="open" id="t-anchors"><caption>' + f'{real} measured anchors, then {len(rows) - real} designs of ours that are only calculated. Mass in kg, force in newtons</caption>' + head([('Anchor', '', 'name'), ('kg', 'r', 'kg'), ('N', 'r', 'force'), ('Times its weight', 'r w', 'times'), ('Soil', 'w', 'soil'), ('Pulled', 'w', 'pull'), ('Link', '', '')]) + ''.join(out) + '</table>'
 
 
+def pulls(rows):
+    out = []
+    for r in rows:
+        lo, hi, one = r['low_share'], r['high_share'], r['share']; a, b = float(lo or one), float(hi or one); links = r['link'].split(' ; ')
+        span = f'{lo} to {hi}' if lo and hi else ''; bar = lambda x: f'{x / 3 * 100:.1f}%'
+        out.append(f'<tbody id="pull-{r["no"]}" data-n="{r["no"]}" data-name="{e(r["name"])}" data-share="{one or (a + b) / 2}" data-state="{r["state"]}" data-stuck="{r["stuck"]}" data-wheels="{e(r["wheels"])}"><tr><th scope="row"><span>{e(r["name"])}</span></th><td class="r">{one or span}</td>'
+            f'<td class="w"><i class="sharebar {"rule" if r["state"] != "measured" else ""}" style="--a:{bar(a)};--b:{bar(max(b - a, .03))}" aria-hidden="true"></i></td><td>{e(r["state"])}</td><td class="w">{e(r["wheels"])}</td><td class="w">{r["stuck"]}</td><td>{link(links[0], r["who"])}</td></tr><tr class="more"><td colspan="4">'
+            + line([('Pull divided by weight:', e(' '.join(filter(None, [one, f'({span})' if one and span else span]))) + f'. As printed: {e(r["share_as_printed"])}.'), ('Ground:', e(r['soil']) + '.'), ('How deep:', e(r['depth_as_printed']) + '.'), ('Mass as printed:', e(r['mass_as_printed']) + '.' if r['mass_as_printed'] else ''), ('Number of pulls:', e(r['pulls']) + '.' if r['pulls'] else ''),
+                    ('How:', e(r['how_measured']) + '.'), ('Told by', f'{e(r["who"])}{", " + r["year"] if r["year"] else ""}. Look for: {e(r["place_in_source"])}.' + ''.join(' ' + link(u, r['who'], f'Link {i}') for i, u in enumerate(links[1:], 2))), ('Remarks:', e(r['note'].rstrip('.')) + '.' if r['note'] else '')]) + '</td><td class="w" colspan="3"></td></tr></tbody>')
+    real = sum(r['state'] == 'measured' for r in rows)
+    return '<table class="open" id="t-pulls"><caption>' + f'{real} measured, {len(rows) - real} rules of thumb. Share: pull divided by weight, so 1 means as much pull as the vehicle weighs</caption>' + head([('What', '', 'name'), ('Share', 'r', 'share'), ('0 to 3', 'w', ''), ('Kind', '', 'state'), ('Wheels', 'w', 'wheels'), ('Stuck', 'w', 'stuck'), ('Link', '', '')]) + ''.join(out) + '</table>'
+
+
 def fill(body):
     """puts tables, file texts and counts into the page; the marks are <!--table NAME-->, <!--file NAME--> and <!--count ground-->"""
     if '<!--table ' not in body: return body
     got = {n: data(n) for n in SOURCES}
-    make = {'stuck_robots': stuck, 'small_anchors': anchors}
+    make = {'stuck_robots': stuck, 'small_anchors': anchors, 'pull_to_weight': pulls}
     body = re.sub(r'<!--table (\w+)-->', lambda m: make[m.group(1)](got[m.group(1)][0]), body)
     body = re.sub(r'<!--file (\w+)-->', lambda m: f'<textarea class="raw" id="raw-{m.group(1)}" readonly rows="8" spellcheck="false" aria-label="The file {m.group(1)}.csv as text">\n{html.escape(got[m.group(1)][1], quote=False)}</textarea>', body)
     a, b = got['stuck_robots'][0], got['small_anchors'][0]; n = {}
     for r in a: n[r['ground_group']] = n.get(r['ground_group'], 0) + 1
     words = '; '.join(f'{k} {v}' for k, v in sorted(n.items(), key=lambda q: -q[1]))
-    for k, v in dict(cases=len(a), anchors=sum(r['state'] == 'measured' for r in b), ours=sum(r['state'] != 'measured' for r in b), lost=sum(r['freed_group'].startswith('never') for r in a), nomass=sum('not stated' in r['mass_kg'] for r in a), ground=words).items(): body = body.replace(f'<!--n {k}-->', str(v))
+    c = got['pull_to_weight'][0]
+    for k, v in dict(pulls=len(c), pulls_real=sum(r['state'] == 'measured' for r in c), pulls_stuck=sum(r['stuck'] == 'yes' for r in c), cases=len(a), anchors=sum(r['state'] == 'measured' for r in b), ours=sum(r['state'] != 'measured' for r in b), lost=sum(r['freed_group'].startswith('never') for r in a), nomass=sum('not stated' in r['mass_kg'] for r in a), ground=words).items(): body = body.replace(f'<!--n {k}-->', str(v))
     return body

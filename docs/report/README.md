@@ -7,7 +7,7 @@
 | Question | Open |
 |---|---|
 | How did it get to this shape, and what went wrong? | [HOW_IT_GOT_HERE.md](HOW_IT_GOT_HERE.md) |
-| What is it for? How hard must one pull? | [WHAT_IS_IT_FOR.md](WHAT_IS_IT_FOR.md), [HOW_HARD_TO_PULL.pdf](HOW_HARD_TO_PULL.pdf) (one sheet; [sources](HOW_HARD_SOURCES.md)), [NEWTONS_PER_GRAM.md](NEWTONS_PER_GRAM.md) (which anchors hold most for their weight) |
+| What is it for? How hard must one pull? | [WHAT_IS_IT_FOR.md](WHAT_IS_IT_FOR.md), [HOW_HARD_TO_PULL.pdf](HOW_HARD_TO_PULL.pdf) (one sheet; [sources](HOW_HARD_SOURCES.md), [open data](pull_to_weight/README.md)), [MEASURE_IT.pdf](MEASURE_IT.pdf) (one page for a club that wants to measure it), [NEWTONS_PER_GRAM.md](NEWTONS_PER_GRAM.md) (which anchors hold most for their weight) |
 | What must the tests answer? | [what only tests can say](WHAT_THE_TESTS_MUST_ANSWER.md) |
 | What did we guess before the first test? | [predictions](predictions/README.md), and a guess about a calculation: [which sum wins](predictions/WHICH_SUM_WINS.md) |
 | What happens after the drill test? | [yes](after_the_drill_test/PLAN_YES.md), [half](after_the_drill_test/PLAN_HALF.md), [no](after_the_drill_test/PLAN_NO.md) |

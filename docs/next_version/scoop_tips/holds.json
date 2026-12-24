@@ -1,0 +1,107 @@
+{
+ "104 g": {
+  "grams": 103.470261698167,
+  "stirred": {
+   "thrown": 14,
+   "laid": 61
+  },
+  "skin x0.4": {
+   "thrown": 17,
+   "laid": 99
+  },
+  "skin x1.0": {
+   "thrown": 12,
+   "laid": 47
+  }
+ },
+ "104 g + 75 g of coins on the blade": {
+  "grams": 178.470261698167,
+  "stirred": {
+   "thrown": 35,
+   "laid": 100
+  },
+  "skin x0.4": {
+   "thrown": 51,
+   "laid": 100
+  },
+  "skin x1.0": {
+   "thrown": 41,
+   "laid": 100
+  }
+ },
+ "104 g as a flat V + 75 g at the nose": {
+  "grams": 189.70868361080392,
+  "stirred": {
+   "thrown": 68,
+   "laid": 96
+  },
+  "skin x0.4": {
+   "thrown": 73,
+   "laid": 100
+  },
+  "skin x1.0": {
+   "thrown": 84,
+   "laid": 100
+  }
+ },
+ "140 g": {
+  "grams": 139.79029286506739,
+  "stirred": {
+   "thrown": 9,
+   "laid": 100
+  },
+  "skin x0.4": {
+   "thrown": 20,
+   "laid": 99
+  },
+  "skin x1.0": {
+   "thrown": 12,
+   "laid": 86
+  }
+ },
+ "140 g + 120 g of coins on the blade": {
+  "grams": 259.7902928650674,
+  "stirred": {
+   "thrown": 35,
+   "laid": 100
+  },
+  "skin x0.4": {
+   "thrown": 46,
+   "laid": 100
+  },
+  "skin x1.0": {
+   "thrown": 41,
+   "laid": 100
+  }
+ },
+ "140 g as a flat V + 40 g at the nose": {
+  "grams": 194.45022526686756,
+  "stirred": {
+   "thrown": 45,
+   "laid": 88
+  },
+  "skin x0.4": {
+   "thrown": 46,
+   "laid": 93
+  },
+  "skin x1.0": {
+   "thrown": 54,
+   "laid": 100
+  }
+ },
+ "140 g as a flat V + 100 g at the nose": {
+  "grams": 254.45022526686756,
+  "stirred": {
+   "thrown": 56,
+   "laid": 92
+  },
+  "skin x0.4": {
+   "thrown": 60,
+   "laid": 95
+  },
+  "skin x1.0": {
+   "thrown": 68,
+   "laid": 100
+  }
+ }
+}

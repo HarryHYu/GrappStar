@@ -54,3 +54,8 @@ def test_no_day_before_the_answer_prints_a_launcher_part():
 def test_the_letter_is_one_page_in_the_folder():
     import glob, pypdf
     f, = glob.glob(os.path.join(R, "docs/student/1_NOW*/*letter_to_the_police*.pdf")); assert len(pypdf.PdfReader(f).pages) == 1
+
+
+def test_a_lawyer_sees_the_letter_first():
+    for f in ("docs/safety/FOR_A_PARENT.pdf", "docs/build/thin/THIN_FOLDER.pdf", "docs/build/START_HERE.md", "docs/build/today_page/facts.py"):
+        assert re.search("[Ff]irst ask a lawyer or a free legal line", re.sub("<[^>]*>", "", text(f))) and "soon enough" not in text(f), f

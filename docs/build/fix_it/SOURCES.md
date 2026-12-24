@@ -2,7 +2,7 @@
 
 Made by `build.py`: it looks for the quoted words in the paper and stops when they are gone. Line = line of the text file, page = page of the sheet.
 
-1055 pages: 43 choices, 354 questions, 89 red pages, 569 answers. 310 fault buttons.
+1064 pages: 44 choices, 354 questions, 89 red pages, 577 answers. 319 fault buttons.
 
 All numbers in these papers are CALCULATED or taken from data sheets unless the paper says measured. Nothing here has been tried on a finished machine.
 
@@ -19,6 +19,10 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 - Small tests: hold the rim cutting knife away from the hand; let a piece get cold first; look for a HOLD button; write both numbers when two people disagree; a scale that ends early sets the stop number; nothing else may move in the webcam's picture (no hands, no cat).
 - Water hard ground and wait an hour.
 - The pencil test for hard ground.
+- 15 kg are 33 lb, 2 litres of water show about 4.4 lb (1 lb = 0.4536 kg). Many scales have a button for the unit.
+- How a zip is opened on Windows, Mac and phone.
+- The sentence for a neighbour.
+- A white page: wait, load again, another browser. Never clear the browser's data.
 - Bend the battery spring a little longer when it does not press.
 - The second voltage converter may replace the first one after it is set to 5.04 volts.
 - Watch or keep cells outside for an hour after a wrong charge or when they warm up without a reason.
@@ -176,14 +180,14 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 | It starts to rain in the middle of a round (Garden pulls: what happened?) | `sp_rain` |
 | The salt cakes together (Kitchen table: what happens?) | `st_salt` |
 | The small cart tips over or stands crooked (Kitchen table: what happens?) | `st_cart` |
-| The scoop only slides on top (Kitchen table: what happens?) | `st_dr` |
+| Kitchen, in the salt: the scoop only slides (Kitchen table: what happens?) | `st_dr` |
 | The cup or the thread sticks, or runs away (Kitchen table: what happens?) | `st_th` |
 | The sand is wet (Sand day: what happens?) | `ss_w1` |
 | Locked wheels turn when we pull (Sand day: what happens?) | `ss_l1` |
 | Our wheels turned too slowly, or stopped (Sand day: what happens?) | `ss_slow` |
 | When do the locking pins come out? (Sand day: what happens?) | `ss_pin` |
 | The scale is at its stop number (Sand day: what happens?) | `ss_max` |
-| The big cart tips forward (Sand day: what happens?) | `ss_tip` |
+| The cart tips forward (Sand day: what happens?) | `ss_tip` |
 | The scoop does not bite, it slides on the sand (Sand day: what happens?) | `ss_sl` |
 | Bambu Studio asks what to do with the file (Printing: what happens?) | `sr_open` |
 | The first layer does not stick (Printing: what happens?) | `sr_lay` |
@@ -337,6 +341,15 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 | It broke when I took the supports off (What is wrong with the print?) | `sup_br` |
 | The scale is broken (Small tests: which one?) | `no_scale` |
 | The adult has to go (Small tests: which one?) | `no_adult` |
+| The scale shows lb, not kg (Garden pulls: what happened?) | `sp_lb` |
+| The film does not show the scale (Garden pulls: what happened?) | `sp_nof` |
+| Half of the piece is still in the soil (Garden pulls: what happened?) | `sp_half` |
+| Somebody asks what we are doing here (Garden pulls: what happened?) | `nb` |
+| The zip will not open (File or phone page: what is wrong?) | `f_zip` |
+| The today page is white or empty (File or phone page: what is wrong?) | `f_white` |
+| My numbers are gone (File or phone page: what is wrong?) | `f_num` |
+| The ticks of the today page are gone (File or phone page: what is wrong?) | `f_tick` |
+| The drill turns and turns, but gets no deeper (The drill by hand: what happens?) | `sd1` |
 
 ## Page by page
 
@@ -511,6 +524,7 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 | `ps1` | Question: Is it on a thin wall or a thin edge? | kedge/pack_v37/KEDGE_v37_after_the_print.pdf page 2 | its wide ends are only 2 mm thick, snap supports off sideways |
 | `ps2` | Answer: Pull sideways, in small pieces | docs/build/START_HERE.md:75 | Pull sideways, in small pieces, never lever against a thin wall. |
 |  |  | kedge/pack_v37/KEDGE_v37_after_the_print.pdf page 5 | scrape along them, do not lever |
+|  |  | docs/next_version/faster_print/supports/TAKE_THE_SUPPORTS_OFF.pdf page 1 | It does not come off? Cut it |
 | `ps3` | Question: Is it deep in a hole? | kedge/pack_v37/KEDGE_v37_after_the_print.pdf page 1 | pull out everything, 38 mm |
 | `ps3e` | Answer: Pick it out in pieces until you see the floor | kedge/pack_v37/KEDGE_v37_after_the_print.pdf page 2 | almost 7 mm deep |
 |  |  | kedge/pack_v37/KEDGE_v37_after_the_print.pdf page 3 | The ring must be clean. |
@@ -1594,9 +1608,10 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 | `sd4y` | Answer: This is a NO. A NO is a result | docs/next_version/drill_bite/BITE_TEST.md:15 | Write how deep the point is after **10, 20 and 40 turns** |
 |  |  | testkit/tools/enter_words.js:305 | In mm along the drill. Not in at all is 0. |
 |  |  | docs/next_version/drill_bite/BITE_TEST.md:3 | Two teams of sums disagree about the first 2 cm. You decide it. |
+|  |  | docs/next_version/dry_ground/DRY_GROUND.md:23 | Water one spot (one can, two evenings before) and try again. |
 | `sd4n` | Answer: It goes in a little. Write only the mm | docs/next_version/drill_bite/BITE_TEST.md:19 | **YES** = past **2 cm** and still going. Go on to 40 turns all the same. |
 |  |  | docs/next_version/drill_bite/BITE_TEST.md:19 | Anything between: only write the mm. |
-| `sd_br` | Answer: Do not go on with a broken point | docs/report/after_the_drill_test/PLAN_NO.md:11 | Point not broken? Then the other drill, in a second place. |
+| `sd_br` | Answer: Glove on. Take the sharp point out of the ground | docs/report/after_the_drill_test/PLAN_NO.md:11 | Point not broken? Then the other drill, in a second place. |
 |  |  | docs/next_version/drill_bite/BITE_TEST.md:39 | Stone hit? Do that try again. |
 |  |  | docs/next_version/drill_bite/BITE_TEST.md:83 | Point broken? ____ |
 | `sd_cl` | Answer: Clean it before every try | docs/next_version/test_days/REHEARSAL.md:54 | take out and clean 0.7 |
@@ -1699,7 +1714,7 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 | `ss_max` | Answer: Stop. That is a result: write limit | docs/next_version/test_days/SAND_DAY_PLAN.md:49 | **One pull: cart at 15 kg, but 6 kg with turned wheels (the helper is near), scoop at 7 kg,** |
 |  |  | docs/safety/SMALL_TESTS_CARD.md:30 | hard ground **3.5, 5.5, 9 kg**. In sand: 2 kg cart **6 kg**, 5 kg cart **15 kg** |
 |  |  | docs/safety/SMALL_TESTS_CARD.md:7 | Stopping is a result. |
-| `ss_tip` | Answer: Stop the pull. Is it dug in deep enough? | docs/next_version/test_cart/BUILD_SHEET.pdf page 1 | on hard ground at 3.5 kg (2 kg cart), 5.5 (3 kg), 9 (5 kg). The 2 kg cart in sand: 6 kg. |
+| `ss_tip` | Answer: Is it dug in deep enough? | docs/next_version/test_cart/BUILD_SHEET.pdf page 1 | on hard ground at 3.5 kg (2 kg cart), 5.5 (3 kg), 9 (5 kg). The 2 kg cart in sand: 6 kg. |
 |  |  | docs/next_version/test_cart/BUILD_SHEET.pdf page 1 | Tie the cord into the hole under the front edge. Pull level. |
 |  |  | docs/next_version/which_ground/SAND_DAY.pdf page 1 | or when the rear wheels lift |
 | `ss_sl` | Answer: The scoop does not bite: look at four things | docs/next_version/scoop_tips/COINS.md:5 | **Tape 120 g of coins flat on top of the blade, 60 g on each side of the arm, in stacks of two, right against the bar at the rear edge. The same coins left and right.** |
@@ -1864,6 +1879,7 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 | `rp_rim` | Question: Is it still in the first 20 minutes? | docs/next_version/faster_print/print_these_next/00_READ_THIS_FIRST.pdf page 3 | Look after 20 minutes, after 1 hour, then every hour. |
 | `rp_rim1` | Answer: Stop, wash the plate, start again | docs/next_version/faster_print/print_these_next/00_READ_THIS_FIRST.pdf page 3 | wash the plate with dish |
 |  |  | docs/next_version/faster_print/print_these_next/00_READ_THIS_FIRST.pdf page 3 | soap, dry it, start again. |
+|  |  | docs/next_version/faster_print/print_these_next/00_READ_THIS_FIRST.pdf page 3 | Let the plate cool before you take pieces off. |
 | `rp_rim2` | Question: Does the piece still stand firm? | docs/next_version/faster_print/print_these_next/00_READ_THIS_FIRST.pdf page 3 | The piece stands firm? Let it run. |
 | `rp_rim3` | Answer: Let it run | docs/next_version/faster_print/print_these_next/00_READ_THIS_FIRST.pdf page 3 | The piece stands firm? Let it run. |
 |  |  | docs/next_version/faster_print/print_these_next/00_READ_THIS_FIRST.pdf page 3 | A foot that is a little bent is fine. |
@@ -2216,13 +2232,14 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 |  |  | docs/next_version/faster_print/print_these_next/00_READ_THIS_FIRST.pdf page 3 | The small plate is whole after 45 |
 |  |  | docs/next_version/faster_print/print_these_next/00_READ_THIS_FIRST.pdf page 3 | Print only what is missing: open the file again, click each piece you do not need, press Delete, slice. |
 |  |  | docs/safety/SAFE_THIS_WEEK.md:9 | **Somebody is at home and awake until the print ends.** Big plates start at 7 in the morning. |
-| `sd_no` | Answer: This is a NO. That is a result | testkit/tools/enter_words.js:305 | In mm along the drill. Not in at all is 0. |
+| `sd_no` | Answer: Did not go in? First check the direction | testkit/tools/enter_words.js:305 | In mm along the drill. Not in at all is 0. |
 |  |  | docs/report/after_the_drill_test/PLAN_NO.md:11 | right way round (two dents: right, one dent: left)? Point not broken? Then the other drill, in a second place. |
 |  |  | docs/report/after_the_drill_test/PLAN_NO.md:11 | **At 1 kg: 5 tries beside the bed, 5 in it.** |
 |  |  | docs/next_version/dry_ground/DRY_GROUND.md:23 | Too dry to say. Water one spot (one can, two evenings before) and try again. |
 |  |  | docs/next_version/drill_bite/BITE_TEST.md:39 | Never push harder than 1 kg. |
 |  |  | docs/report/after_the_drill_test/PLAN_NO.md:22 | **the strong black dart parts** |
 |  |  | docs/report/after_the_drill_test/PLAN_NO.md:23 | **all launcher plates, also the key test:** |
+|  |  | docs/next_version/drill_bite/BITE_TEST.md:5 | No cable plans yet: at 5 cm stop, that is enough and a yes. |
 | `sup_br` | Answer: That happens. Keep both bits | docs/build/dart_one_evening/DART_ONE_EVENING.pdf page 2 | tape over the lid, build on |
 |  |  | kedge/pack_v37/KEDGE_v37_after_the_print.pdf page 5 | If something snaps, keep the piece and photograph the broken face. |
 |  |  | docs/next_version/faster_print/print_these_next/00_READ_THIS_FIRST.pdf page 3 | most breaks need no new print. |
@@ -2232,3 +2249,20 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 |  |  | docs/next_version/faster_print/print_these_next/sheets/PULL_WITHOUT_A_SCALE.pdf page 1 | 30 minutes to build, 30 to mark. |
 | `no_adult` | Answer: Stop now. No pull and no dig without the adult | docs/next_version/test_days/GARDEN_DAY.md:28 | **Only one person came?** No pulls today. |
 |  |  | docs/next_version/test_days/GARDEN_DAY.md:74 | do the whole round again with a new number. **Both rounds go to the reader.** |
+| `sp_lb` | Answer: lb is fine. Stop at 33 lb | docs/next_version/anchor_tests/GARDEN_PULL_TEST.md:25 | hang up 2 litres of water in a bag, it should show about 2.0 kg |
+|  |  | docs/next_version/test_days/GARDEN_DAY.md:71 | **One pull: at 15 kg** |
+| `sp_nof` | Answer: This pull has no number. Do the whole round again | docs/next_version/test_days/GARDEN_DAY.md:62 | the kilos of this pull are lost. |
+|  |  | docs/next_version/test_days/GARDEN_DAY.md:62 | Write "scale" and do the whole round again. |
+|  |  | docs/next_version/test_days/GARDEN_DAY.md:49 | Plays the film: can you read every number? The slip and the ruler too? |
+| `sp_half` | Answer: Cord off, glove on. Dig out every bit | docs/next_version/test_days/GARDEN_DAY.md:65 | **A piece breaks:** cord slack, write "broke", dig out every bit, photo. |
+|  |  | docs/next_version/test_days/GARDEN_DAY.md:65 | No spare left: the day ends here. |
+|  |  | docs/safety/SMALL_TESTS_CARD.md:50 | fill every hole, take every piece of plastic home |
+| `nb` | Answer: Cord slack. They stay 3 m away. Then tell them | docs/next_version/test_days/GARDEN_DAY.md:75 | everybody else 3 m away |
+|  |  | docs/next_version/test_days/GARDEN_DAY.md:72 | or when strangers or children walk in |
+| `f_zip` | Answer: Unpack the zip first, then open the file inside | base/print_sets/ready/HOW_TO_OPEN_AND_PRINT.pdf page 1 | Drag the file onto the window of Bambu Studio. If it asks what to do, choose Open as |
+| `f_white` | Answer: Wait ten seconds. Then load it once more | scripts/copy_note.html:1 | This copy may not work here. Use the link from the chat, or a laptop. |
+|  |  | docs/build/fix_it/README.md:60 | a page that is already open keeps working |
+| `f_num` | Answer: Type nothing. Close the page, open the same link again | testkit/tests/STORED_INPUT.md:3 | `localStorage` sometimes answers "empty" for a whole visit, although the numbers are there. |
+|  |  | docs/next_version/anchor_tests/results/HOW_TO.md:12 | **Send all results** (or **Save all results as a file**) when you are done: one tap, one text file with everything. Send it to yourself. |
+| `f_tick` | Answer: The page asks you: What is done already? | docs/build/today_page/remember.js:53 | What is done already? |
+|  |  | docs/build/today_page/remember.js:33 | It begins with TODAY PAGE. |

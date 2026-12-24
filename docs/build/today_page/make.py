@@ -88,7 +88,7 @@ def newest(p):
     return dict(path=f"{NOW}/round11_try_today_{k[1]}.3mf", file=f"round11_try_today_{k[1]}.3mf", min=int(m[1]), g=int(m[2]), newer=1)
 
 def help_():
-    import tree_j as t; N = t.N; F = {f[1] for f in t.FAULTS}; red = {n["go"]: i for i, n in N.items() if n["k"] == "s"}; menu = {}; o, q, E = {}, [], []
+    import tree_k as t; N = t.N; F = {f[1] for f in t.FAULTS}; red = {n["go"]: i for i, n in N.items() if n["k"] == "s"}; menu = {}; o, q, E = {}, [], []
     for i, n in N.items():                                          # a danger is reached through the red page of its own menu
         if n["k"] == "m":
             for x in n["items"]:

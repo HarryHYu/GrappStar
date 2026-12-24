@@ -10,7 +10,7 @@ from reportlab.lib import colors
 from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, Table, TableStyle, PageBreak, Image, KeepTogether
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
-from platenames37 import FILES
+from platenames37 import FILES, BRIM
 import round37 as R
 OUT, PK = sys.argv[1], sys.argv[2]; TEN = R.ten(PK); PIC = R.name(PK, "build_in_pictures")                 # TEN: the words for print round 10
 _F = [("/System/Library/Fonts/Supplemental/Arial.ttf", "/System/Library/Fonts/Supplemental/Arial Bold.ttf"),
@@ -23,7 +23,6 @@ PR = json.load(open(PK + "/print_report.json")); WJ = json.load(open(PK + "/wire
 if os.path.exists(PK + "/slices.json"):                            # 22 Dec: real slicer hours and grams (sliceall37.py) instead of the volume estimate
     for k_, v_ in json.load(open(PK + "/slices.json")).items():
         if k_ in PR["plates"]: PR["plates"][k_].update(grams=v_["grams"], est_hours=v_["time_h"])
-    PR["totals"] = dict(PR["totals"], **{q: sum(v[q] for k_, v in PR["plates"].items() if k_[0] in "ABCDE") for q in ("grams", "est_hours")})
 HW = P["HARDWARE"]                                       # round 3: the bought hardware, counted from the CAD (retired37 checks it)
 json.dump(dict(HW, rule="only M3 x 8 screws, M3 x 4 x 5 inserts, 2 M3 nuts, paperclips; nothing else is bought"), open(PK + "/hardware.json", "w"), indent=1)
 B = ParagraphStyle("b", fontName="Arial", fontSize=9.5, leading=12.5, textColor=colors.black)
@@ -113,7 +112,7 @@ ONE = json.load(open(PK + "/plate_one_PLA.json")); ONE.update(json.load(open(PK 
 E += [p("0a. PLA TEST PRINT first (you print in PLA before the real materials)", H2),
       p("Print in this order and check each print before the next. Same files, same orientations and supports as the real parts (the frame belly down, "
         "the covers standing on their tail ends, the leg crown down, the arms on the head's flat face, the augers point up); every file fits your 256 bed with a margin. "
-        "The frame, the two covers, the leg and the two augers need an 8 mm BRIM (the file does not carry it: in Bambu Studio select the six parts, Others, Brim type Outer brim only, width 8): the covers are tall and thin and fall over without it. "
+        f"The frame, the two covers, the leg and the two augers need an {BRIM['T']} mm BRIM (the file does not carry it: in Bambu Studio select the six parts, Others, Brim type Outer brim only, width {BRIM['T']}): the covers are tall and thin and fall over without it. "
         "Tree supports, build plate only; pull them off SIDEWAYS from thin edges (the leg's pad ends, the frame's lobes), never by levering against a thin wall. "
         "The frame also has supports INSIDE: along both sides of the long bay, in the leg motor's well and in the deploy motor's pocket. Pull them out in pieces with pliers and scrape the undersides of the two long lips smooth with a small flat screwdriver until a deck slides under them. On the drill arms clean the underside of the motor tube and the groove round it (the paperclip runs there). "
         "Trim the brim of both covers flush with a sharp knife all round their tail ends: the ends slide between the frame's tail blocks with 0.05 to spare."),
@@ -130,7 +129,7 @@ E += [p("0a. PLA TEST PRINT first (you print in PLA before the real materials)",
 if TEN:                                                             # the fit test and the plastic test dart are done: only what holds for the real parts too
     E = [p("The fit test, the small tools and the soft parts are the same as before. Printed already? Then keep them, you do not need them again. Print only the three files of this round, from the folder WAIT_for_the_five_sizes."),
          p("<b>In the slicer:</b> 0.2 mm layers, 100 % infill, tree supports, build plate only, and <b>\"Don't support bridges\" on</b>: then the holes for the motors stay nearly free of support. "
-           "The body, the leg and both covers need an 8 mm brim, the drills 5 mm (the file does not carry it: select the parts, Others, Brim type Outer brim only)."),
+           f"The body, the leg and both covers need an {BRIM['A']} mm brim, the drills {BRIM['E']} mm (the file does not carry it: select the parts, Others, Brim type Outer brim only)."),
          p("<b>Cleaning:</b> pull supports off sideways from thin edges, never lever against a thin wall. Pull them out of the inside of the body in pieces and scrape the undersides of the long lips smooth until a tray slides under them. "
            "Clean the underside of the arm's tube and the groove round it. Cut the brim of both covers flush all round. The points of the drills are sharp: keep your fingers away.")]
 E += [p("1. Print the real parts (after the test dart fits and its answers are in)", H2),
@@ -142,24 +141,25 @@ order = ["0_PLA_fit_coupon", "0b_TPU_fit_coupon_rings", "A_PPA-CF_real", "C_PETG
 for k in order:
     if k not in PR["plates"] or (TEN and k[0] == "0"): continue
     v = PR["plates"][k]; rows.append([(R.PRINT_NOW.get(k, FILES[k] + " (same as before)") if TEN else FILES[k]).replace("_", " "), v["material"], ", ".join(dict.fromkeys(R.SAY[q] for q in v["parts"]) if TEN else v["parts"]) if not k.startswith("0") else "%d test pieces" % len(v["parts"]), "%.0f" % v["grams"], "%.1f" % v["est_hours"]])
-rows.append(["", "", "Total (without the fit test)", "%.0f" % PR["totals"]["grams"], "%.1f" % PR["totals"]["est_hours"]])
+if TEN: rows.append(["on key x3 PLA", "PLA", "the printed key of the loop plug, step 4.%d (three on the plate, one is needed). The file and how to print it (FIX_SHEET.pdf): folder docs/review/attack_wiring/plug_key" % ST["jst"], "", ""])
+S_ = [r for r in rows[1:] if r[3] and "test pieces" not in r[2]]; rows.append(["", "", "Total" if TEN else "Total (without the fit test)", "%d" % sum(int(r[3]) for r in S_), "%.1f" % sum(float(r[4]) for r in S_)])      # the sum of the rows above it
 E += [tbl(rows, [42, 16, 79, 13, 19])]
 E += [p("The plate of the real black parts and the test build also carry two SPARE leg couplers (all four are the same part). How each part lies on the bed (every part has a flat face on the bed; the layer directions were chosen for the loads):", B)]
 ori = [["Part", "Lies on the bed", "Supports"]]
-txt = {"frame": "belly down on the keel strip (layers flat: the tow and the rail bending run in the layers), 8 mm brim",
+txt = {"frame": "belly down on the keel strip (layers flat: the tow and the rail bending run in the layers)",
        "tail_plate": "flat on its inner face, the pusher face up", "deck": "flat", "deck2": "flat",
-       "leg_carrier": "upright on its flat bottom (the box and the screw foot share it)", "cover_top": "standing on its tail end, 8 mm brim", "cover_belly": "standing on its tail end, 8 mm brim (135 tall, 1.2 thick)", "hatch": "upside down on its flat top (the two front tongues lie on the bed)",
+       "leg_carrier": "upright on its flat bottom (the box and the screw foot share it)", "cover_top": "standing on its tail end", "cover_belly": "standing on its tail end (135 mm tall, 1.2 mm thick)", "hatch": "upside down on its flat top (the two front tongues lie on the bed)",
        "nose": "tip down", "cell_pad_1": "on its flat inner face (TPU)", "cell_pad_2": "on its flat inner face (TPU)", "cap_L": "outer face down", "cap_R": "outer face down", "drill_leg_L": "on the head's flat inner (horn) face (not on the round shoulder)", "drill_leg_R": "on the head's flat inner (horn) face (not on the round shoulder)",
        "coupler_L": "on its D flat", "coupler_R": "on its D flat", "leg_coupler_L": "on one of its six flats", "leg_coupler_R": "on one of its six flats",
        "drill_leg_L_auger": "standing on its base, sharp point up (slow last layers so the point stays sharp)", "drill_leg_R_auger": "standing on its base, sharp point up",
-       "righting_leg": "upside down (blade crown on the bed), brim 5 mm"}
-NOTE = {"frame": "8 mm brim (it stands on the 4.8 wide keel strip). Inside, only the top cover's hook lips (1.8 ledges along both rails) are left as ledges: print them slowly",
-        "nose": "TPU: slow, 100 %", "cover_top": "8 mm brim", "cover_belly": "8 mm brim (135 tall, 1.2 thick)", "righting_leg": "5 mm brim; PPA-CF since round 4b: snap the supports under the pad ends off sideways (the pad is 2 mm there)",
-        "drill_leg_L_auger": "5 mm brim; the thread's lower face is 45 deg", "drill_leg_R_auger": "5 mm brim; the thread's lower face is 45 deg"}
-for n, t in txt.items():                                       # round 3: the supports column is the pack's own figure (no hand text)
+       "righting_leg": "upside down (blade crown on the bed)"}
+NOTE = {"frame": "%d mm brim (it stands on a strip only 4.8 mm wide). Print the two long lips inside slowly" % BRIM["A"],
+        "nose": "TPU: slow, 100 %", "cover_top": "%d mm brim" % BRIM["C"], "cover_belly": "%d mm brim" % BRIM["C"], "righting_leg": "%d mm brim. Snap the supports under the pad ends off sideways (the pad is 2 mm thick there)" % BRIM["A"],
+        "drill_leg_L_auger": "%d mm brim" % BRIM["E"], "drill_leg_R_auger": "%d mm brim" % BRIM["E"]}
+for n, t in txt.items():                                       # round 3: the supports column comes from the pack's own figure (round37.supports)
     r = PR["parts"].get(n)
     if r is None: continue
-    s_ = r["supports"] + ((". " + NOTE[n]) if n in NOTE else "")
+    s_ = R.supports(r)[0].upper() + R.supports(r)[1:] + ((". " + NOTE[n]) if n in NOTE else "")
     ori.append([R.SAY[n], R.plain(t), R.plain(s_)] if TEN else [n, t, s_])
 E += [tbl(ori, [32, 80, 57], 7.5)]
 PRINTING, E = E, MAIN
@@ -287,15 +287,15 @@ E += steps(["No plug in the 2-pin socket, no USB, <b>no bench supply: the cells 
 E += [box("<b>Charging the dart.</b> Loop plug OUT, then through the 3-pin socket at the tail, step by step as in docs/build/ELECTRONICS_BUILD.pdf, section 4.10. The volts and amps stand there and on docs/safety/BATTERY_CARD.pdf, nowhere else. "
           "An adult is at home and awake. The charge lead plugged into the socket IS the two bare cells, with no fuse: its open ends never touch each other or anything of metal.")]
 E += [p("9. Motor direction test (bare stubs first, the drills when the pods are on; then again with everything on)", H2),
-      box("<b>A turning drill cuts: its thread is sharp and the motor is strong.</b> Safety glasses on. Fingers, hair and sleeves away from it. The hand that holds a drill (the drill bite test) wears a thick glove.")]
+      box("<b>A turning drill cuts: its thread is sharp and the motor is strong.</b> Safety glasses on. Fingers, hair and sleeves away from it.")]
 E += steps(["Key 2 (hold): the leg N20 stubs turn the way that lifts the leg up over the nose. Key @ turns them back. If wrong, swap the leg N20's leads at DRV#1 BOUT1 / BOUT2.",
             "Key 1: the deploy stubs turn anticlockwise seen from the left (the pods will swing down). Key ! turns them back. If wrong, swap the deploy leads at DRV#1 AOUT1 / AOUT2.",
             "Key 3 (after step 4.%d, the pods on, the lid still off): watch the threads, hands off the drills. On BOTH drills the ridges must seem to crawl from the sharp tip toward the motor (that is what pulls the drill into the ground). Seen from the tail, the RIGHT drill then turns anticlockwise and the LEFT one clockwise. Key # turns them back. If one is wrong, swap that motor's two wires on DRV#2 only." % ST["pods"],
             "Then set the stub flats (step 4.%d) and go on (couplers, pods, lid, covers, line, tail cover, leg, nose). With the pods and leg fitted: run each key in short bursts. The pods stop on their deploy stops at %.2f° and on their fold stops at 0°; the leg stops on its groove floor folded and in the nose flute at the far rest; the drill leads follow the pods without pulling tight (the slot grips them: the span outside keeps its length and bows up and out when the pod folds)." % (ST["flats"], P["DEPLOY_DEG"]),
             "LEG CHECK (once, on the bench): raise the leg to about 90° with the motor, then power OFF. Stand the dart on its tail (nose up) and hold it: the leg now sticks out sideways, level. Hang 0.25 kg (a small 250 ml water bottle on a string) on the leg's pad end for 10 s; then hold the dart nose down and do it again (the weight now pulls the other way). Look at each leg cheek's slot (under the coupler, on the leg's side) with a torch: it must not open, nothing creaks and the leg comes back to where it was. Do not hang more on it: at about 0.5 kg the small leg couplers are meant to slip on the motor's shaft and save the motor. If the leg turns loosely later (after a hard landing, say), that is what happened: reprint the two leg couplers (0.1 g each; the plate with the black parts has two spares).",
             "LINE PULL TEST (once, before the first launch): hook a luggage scale on the line about 30 cm behind the tail, hold the dart by its body and pull straight back along the dart, slowly, to 40 N (4 kg on the scale) on a PLA test frame, 150 N (15 kg) on the PPA-CF frame; hold 5 s. Nothing may creak; look at the tie block through the window. Never pull more than that.",
-            "DRILL BITE TEST (outdoors, 5 minutes, worth doing as soon as ONE drill is printed): one drill motor with its auger in your hand, turning the way that screws in. Practise on a kitchen scale how 20 g, 150 g and 300 g feel. Then lean the drill over, about halfway between flat and 45°, tip on the soil, and press that hard: garden bed, lawn, dry dirt. Good: within 40 s it is past 2 cm and still going, at 150 g (sheet T1 of the test kit, part A). If it is not, send a video before printing more. A gentle pull on the line (about 200 to 300 g) helps the whole dart in the same way: its tips point back toward the rover and dig in like a ship's anchor.",
-            "Then the yard tests with the whole dart: DART_PULLTEST.md in the docs folder (test 1: do the drills go in, with the line slack and with a gentle pull; test 2: how hard can the rover pull)."])
+            "DRILL BITE TEST (outdoors, 5 minutes, worth doing as soon as ONE drill is printed): safety glasses on, one drill motor with its auger in your hand, thick glove on that hand, turning the way that screws in. Practise on a kitchen scale how 20 g, 150 g and 300 g feel. Then lean the drill over, about halfway between flat and 45°, tip on the soil, and press that hard: garden bed, lawn, dry dirt. Good: within 40 s it is past 2 cm and still going, at 150 g (sheet T1 of the test kit, part A). If it is not, send a video before printing more. A gentle pull on the line (about 200 to 300 g) helps the whole dart in the same way: its tips point back toward the rover and dig in like a ship's anchor.",
+            "Then the yard tests with the whole dart: kedge/DART_PULLTEST.md (test 1: do the drills go in, with the line slack and with a gentle pull; test 2: how hard can the rover pull)."])
 E += [p("Checks behind this sheet, all on the 3D model, none on a real dart yet: no contact at 1° steps (pods, leg and the drill leads' free spans), hard stops deploy +2.5° %.1f mm3 and fold -3° %.1f mm3 of overlap (they catch), every slide clear in and out (incl. the cell clamps, the couplers, the pod caps with their fingers, the leg N20 and holder coming out downward, the leg lifting off); deck 1 clear when the clamps push it up; walls 1.2 and up; launcher fit; STEP files reimport valid." %
         (C["stops"]["deploy_+2.5"], C["stops"]["fold_-3"]), S)]
 doc = SimpleDocTemplate(R.pdf(PK, "run_sheet"), pagesize=A4, leftMargin=14 * mm, rightMargin=14 * mm, topMargin=12 * mm, bottomMargin=12 * mm, title="The dart, round 10: run sheet" if TEN else "KEDGE v37 run sheet", author="")

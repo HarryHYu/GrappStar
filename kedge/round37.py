@@ -3,7 +3,8 @@ so round 9's sheets come out the same when they are made again. The scripts keep
 import os, re
 WARN_DRILLS = "The new drills only fit the new body. Do not put them on the first plastic body."
 WARN_WAIT = "Do not print the black parts and the covers before the five measurements are in."
-PRINT_NOW = {"A_PPA-CF_real": "round10_strong_black_parts_PPA-CF", "C_PETG_case": "round10_covers_PETG", "E_PLA_augers": "round10_drills_PLA"}   # the three files of this round (folder WAIT_for_the_five_sizes)
+WAIT = "WAIT_for_the_five_sizes"                                   # the folder in pack_v38 for the three files of this round: only there, so nobody prints them too early
+PRINT_NOW = {"A_PPA-CF_real": "round10_strong_black_parts_PPA-CF", "C_PETG_case": "round10_covers_PETG", "E_PLA_augers": "round10_drills_PLA"}
 MEASURE = [["Measure on the first plastic dart", "Drawn size (mm)", "Yours"], ["Small six-sided piece, from flat side to flat side", "5.50", ""], ["Thick round shaft, across the round part", "9.00", ""],
            ["Top cover (the one with the long groove), width at the end that stood on the bed", "26.20", ""], ["Lower tray, width", "22.00", ""], ["Body, between the two long walls", "22.30", ""]]
 MEASURE_ALSO = "Write down two more things: how much you had to file out of the leg's six-sided hole until the small piece went in (measure flat to flat before and after), and whether a drill caught at the tail corner when the arm swung out."
@@ -50,6 +51,9 @@ def recut():
     L = [{int(r["#"]): int(r["cut length mm"]) for r in csv.DictReader(open(f"{os.path.dirname(os.path.abspath(__file__))}/{p}/wire_cut_list.csv", encoding="utf-8"))} for p in ("pack_v37", "pack_v38")]
     return [n for n in L[1] if L[1][n] > L[0][n]]
 def recut_words(): *a, b = map(str, recut()); return ", ".join(a) + " and " + b
+def supports(r):
+    """what to set for one part, in words. The areas behind it stay in print_report.json (plate_reachable_mm2, inside_bridges_mm2, inside_unsupported_mm2)"""
+    return "tree supports, build plate only" if r["plate_reachable_mm2"] > 25 else "none"
 def plain(t):
     """a note without the version history in it"""
     t = re.sub(r"\b(v37|round \d+b?): ", "", t); t = re.sub(r",? as v\d+\b", "", t); return re.sub(r" since round \d+b?", "", t)

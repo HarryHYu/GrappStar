@@ -125,7 +125,7 @@ def missing(s):
     for i, b, f in number(s["files"]):
         if f[0] in GONE:
             w = where(f[0])
-            z = re.match(r"(First_week\.zip|the big zip \(comes later\)), folder sheets, file (.+)", w)
+            z = re.match(r"(First_week\.zip|the big zip that comes later), folder sheets, file (.+)", w)
             p, t = (f"In {z[1]}, folder sheets", f"{i}{b} is {z[2]}") if z else ("Elsewhere", f"{i}{b}: {w}".replace(f"folder {s['folder']}, file ", "here, "))
             o.setdefault(p, []).append(t)
     return sorted(o.items(), key=lambda q: ("First" not in q[0], "zip" not in q[0]))          # the small zip first
@@ -147,7 +147,7 @@ NAMED = r"(folder `?(?:docs/student/)?)([1-6]_\w+)(`?, file `?)(\d+[a-c]?_)([A-Z
 
 # Two zips. The small one, First_week.zip, is what he holds from 24 December, 5 pm. The big one, Print_these_next.zip, comes after 28 December, the names in it are IN_BIG.
 # Sheets that he needs before that and that lie only in the big one stay in the folder (the two dart evenings).
-SMALL_ZIP, BIG_ZIP = "First_week.zip, folder sheets, file ", "the big zip (comes later), folder sheets, file "
+SMALL_ZIP, BIG_ZIP = "First_week.zip, folder sheets, file ", "the big zip that comes later, folder sheets, file "
 
 
 def zip_place(src):

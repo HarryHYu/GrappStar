@@ -285,7 +285,7 @@ def test_sheet_numbers_on_today_and_the_covers():
     c = {s["folder"][0]: " ".join([s["goal"], s["not_yet"], s.get("more", ""), *s["when"]]) for s in MS.SETS}
     top = {f[0]: f[3] for s in MS.SETS for f in s["files"] if len(f) > 3}
     card, bat, emer = n("1", "Small_tests_card_read_before_you_pull"), n("4", "Battery_card"), n("4", "Emergency_card")
-    says = [(t, [f"First read sheet {card}, the safety card, and sign sheet {n('1', 'Sign_this_before_the_drill_test')}.", f"Table: sheet {n('1', 'Does_one_drill_bite')},", f"(sheet {n('1', 'Print_this_first')})", f"sheet {n('1', 'Small_screw_for_a_free_hour')}, is for a free hour",
+    says = [(t, [f"First read sheet {card}, the safety card, and sign sheet {n('1', 'Sign_this_before_the_drill_test')}.", f"Sheets {n('1', 'Does_one_drill_bite')} and {n('1', 'Pull_it_before_you_take_it_out')}.", f"(sheet {n('1', 'Print_this_first')})", f"sheet {n('1', 'Small_screw_for_a_free_hour')}, is for a free hour",
                  f"sheets {n('1', 'For_a_parent')} and {n('1', 'For_an_adult_letter_to_the_police')}.", "The launcher waits: envelope 3", "Envelope 2 says how it goes on"]),
             (c["1"], [f"Today: sheets 2 to {n('1', 'Photos_of_the_wiper_motor')}.", f"sheets {n('1', 'For_a_parent')} and {n('1', 'For_an_adult_letter_to_the_police')}."]),
             (c["2"], [f"envelope 1, sheet {n('1', 'Does_one_drill_bite')})", "sheet 2, 3 or 4", f"(sheet {n('2', 'Four_new_drill_ends')})", f"in a tin (sheet {n('2', 'Salt_test_before_the_big_scoop')})", f"(envelope 1, sheet {card})"]),
@@ -315,7 +315,7 @@ def held(e):
 
 
 # envelope, sentence. The list with the reasons: docs/review/attack_beginner/ENVELOPES_CUT.md
-SAFETY = [("1", "Never push harder than 1 kg"), ("1", "An adult knows what lies under the ground, or you do not dig there"), ("1", "Nobody in line with a tight cord"), ("1", "Stop at the kilos in the table"), ("1", "No nylon, no elastic"), ("1", "000"),
+SAFETY = [("1", "Never push harder than 1 kg"), ("1", "Stop at 3 kg"), ("1", "An adult knows what lies under the ground, or you do not dig there"), ("1", "Nobody in line with a tight cord"), ("1", "Stop at the kilos in the table"), ("1", "No nylon, no elastic"), ("1", "000"),
           ("2", "Glasses on"), ("2", "An adult is there for every pull above 5 kg"), ("2", "Never wrap the cord round your hand"), ("2", "Stop the pull"), ("2", "Never a battery cell in the plastic dart"), ("2", "Stop at 4.5 kg"), ("2", "No nylon"),
           ("3", "Never a battery cell in the plastic dart"), ("3", "never swing arms or leg by hand, that breaks the gears"), ("3", "never a hammer"), ("3", "about 5 mm wide, melt none"), ("3", "No spring goes on in this book"), ("3", "away from your fingers"), ("3", "Never drop or throw"), ("3", "Stop at 15 kg"), ("3", "Stop at 6 kg"), ("3", "An adult is there"),
           ("4", "an adult is at home and awake"), ("4", "CALL 000"), ("4", "Never USB and battery on the same board"), ("4", "count for every plate"), ("4", "Tests 4 to 6 need springs"),
@@ -348,7 +348,7 @@ def test_envelope_1_is_the_first_three_days_and_nothing_else():
     for f in ("docs/safety/FOR_A_PARENT.pdf", "docs/safety/SMALL_TESTS_CARD.pdf", "docs/build/TODAY.pdf", "docs/next_version/soil_hardness/NAIL_TEST.pdf"):
         assert len(PdfReader(R(f)).pages) == 1, (f, "must stay one page")
     assert "Never push harder than 1 kg" in PdfReader(R("docs/next_version/drill_bite/BITE_TEST.pdf")).pages[0].extract_text().replace("\n", " "), "the safety line of the drill sheet belongs on page 1"
-    assert len(MS.SETS) == 6 and len(MS.SETS[0]["files"]) <= 9
+    assert len(MS.SETS) == 6 and len(MS.SETS[0]["files"]) <= 10
     days = " ".join(text(f"docs/report/after_the_drill_test/PLAN_{n}.pdf") for n in ("YES", "HALF", "NO"))
     assert days.count("NAIL_TEST") >= 3 and any("NAIL_TEST" in f[1] for f in MS.SETS[1]["files"])
 

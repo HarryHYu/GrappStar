@@ -35,9 +35,9 @@ SHARED = [
     ("guess, depth of the small screw, cm", (2, 4), 0, [(SHORT, rf"gets it only {X} to {X} centimetres deep"), (SHORT, rf"How deep\? {X} to {X} cm"), (WAY, rf"We guess {X} to {X} cm")]),
     ("print of the screws of the test sheet, g", (33,), 0, [(WAY, rf"Print 1\.2 h, {X} g"), (SCREW, rf"by_hand_PLA\.3mf \(1\.2 hours, {X} g")]),
     ("print of the screw of the first hour, minutes, g", (46, 21), 0, [(PRINT, rf"One small screw and a key .{{0,60}}? {X} minutes, {X} g"), (HOUR, rf"plate_PLA\.3mf, {X} minutes, {X} g")]),
-    ("push in the first hour, g, like a rover of kg", (900, 3), 0, [(HOUR, rf"until it shows {X} g\. That is all a {X} kg rover can give")]),
-    ("print of the garden pieces, g", (205,), 0, [(PRINT, rf"5\.6 hours, {X} g"), (GARDEN, rf"about 5\.7 hours and {X} g")]),
-    ("print of the garden pieces, hours", (5.65,), .1, [(PRINT, rf"about {X} hours, 205 g"), (GARDEN, rf"about {X} hours and 205 g")]),
+    ("push in the first hour for a rover of 2, 3, 5 kg, kg", (.6, .9, 1.5), 0, [(HOUR, rf"kitchen scale: {X} kg is all a 2 kg rover can give, {X} a 3 kg rover, {X} a 5 kg rover")]),
+    ("print of the garden pieces, g", (205,), 0, [(PRINT, rf"Both files together 5\.8 hours, {X} g"), (GARDEN, rf"about 5\.7 hours and {X} g")]),
+    ("print of the garden pieces, hours", (5.65,), .1, [(GARDEN, rf"about {X} hours and 205 g")]),
 ]
 
 
@@ -64,7 +64,7 @@ def test_the_two_scoops_add_up():
     assert v["of 100 places: no machine"] + v["of 100 places: the screw"] + v["of 100 places: the scoop, thrown and laid out together"] == 100
 
 
-@pytest.mark.parametrize("paper, a, b", [(SHORT, "In 54 of 100", "In 39 of 100"), (WAY, "Scoop under 4.3 kg", "Scoop under 3.4 kg"), (SHORT, "wheels free 2.5 kilograms", "wheels free 2.8 kilograms"), (SHORT, "gets it only 2 to 4", "gets it only 4 to 10"), (PRINT, "5.6 hours, 205 g", "5.6 hours, 132 g")])
+@pytest.mark.parametrize("paper, a, b", [(SHORT, "In 54 of 100", "In 39 of 100"), (WAY, "Scoop under 4.3 kg", "Scoop under 3.4 kg"), (SHORT, "wheels free 2.5 kilograms", "wheels free 2.8 kilograms"), (SHORT, "gets it only 2 to 4", "gets it only 4 to 10"), (PRINT, "5.8 hours, 205 g", "5.8 hours, 132 g")])
 def test_a_wrong_number_is_seen(paper, a, b):
     assert a in same.text(paper), (paper, a)
     assert any(paper in q for q in wrong(lambda f: same.text(f).replace(a, b) if f == paper else same.text(f)))

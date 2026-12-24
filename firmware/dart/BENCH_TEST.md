@@ -163,7 +163,7 @@ Write down: **left pod ok / slipped at ____ kg, right pod ok / slipped at ____ k
 
 - It holds: good.
 - It slips with less: stop here and send a photo of both couplers. They are the two round shafts (`coupler_L` and
-  `coupler_R`) in `4_dart_real_black_parts_PPA-CF`, 1.5 g each to print again.
+  `coupler_R`) in `round11_black_1_leg_and_small_pieces_PPA-CF`, 8 g and 51 minutes to print again.
 - Afterwards hold `!` until the pods stop by themselves.
 
 **What a slip looks like later, after a hard landing:** the pods hang a little down (up to 3 cm at the tips) although they

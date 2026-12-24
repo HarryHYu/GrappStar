@@ -6,7 +6,7 @@ H = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [os.path.join(H, 
 import xml.etree.ElementTree as ET, numpy as np, manifold3d as m3, trimesh
 import attack as A; from attack import R, ROOT
 RD = "base/print_sets/ready/"; W = "kedge/pack_v38/WAIT_for_the_five_sizes/"
-F = sorted(RD + f for f in os.listdir(ROOT + "/" + RD) if f.endswith(".3mf") and "dart" not in f) + [W + "round10_strong_black_parts_PPA-CF.3mf"]
+F = sorted(RD + f for f in os.listdir(ROOT + "/" + RD) if f.endswith(".3mf") and "dart" not in f) + ["kedge/pack_v38/OLD_do_not_print/round10_strong_black_parts_PPA-CF.3mf"]
 def bend(M, lo, hi, E, dz=1.):
     h = hi[2] - lo[2]; mv = 0
     for z in np.arange(dz / 2, h, dz):

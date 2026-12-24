@@ -64,17 +64,29 @@
     "drill_leg_R_auger"
    ]
   },
-  "kedge/pack_v39/WAIT_for_the_five_sizes/ready/round11_strong_black_parts_PPA-CF.3mf": {
-   "sign": "150e1d6b7d4e32ce700a0d129cf88ea26eb3fafd0165bffd1b06bec481d32f90",
-   "support_g": 5.9,
+  "kedge/pack_v39/WAIT_for_the_five_sizes/ready/round11_black_1_leg_and_small_pieces_PPA-CF.3mf": {
+   "sign": "9ec09b5c27fbb84676b4eb71bc8340fce6a862b86a59c02d9925cfd9b6528f91",
+   "support_g": 0.2,
+   "pieces": [
+    "righting_leg"
+   ]
+  },
+  "kedge/pack_v39/WAIT_for_the_five_sizes/ready/round11_black_2_arms_caps_trays_PPA-CF.3mf": {
+   "sign": "d0e62551db65bc646b1b158d24143e4ec7f07b010d5f0f9545957abf0a6f858b",
+   "support_g": 0.7,
    "pieces": [
     "cap_L",
     "cap_R",
     "drill_leg_L",
     "drill_leg_R",
-    "frame",
-    "leg_carrier",
-    "righting_leg"
+    "leg_carrier"
+   ]
+  },
+  "kedge/pack_v39/WAIT_for_the_five_sizes/ready/LAST_only_when_1_and_2_fit/round11_black_3_LAST_the_body_PPA-CF.3mf": {
+   "sign": "7dbce42ed1cda9b9286c57f6102b821494faf1cba3558badb357784e8539a427",
+   "support_g": 5.0,
+   "pieces": [
+    "frame"
    ]
   },
   "kedge/pack_v39/WAIT_for_the_five_sizes/ready/round11_covers_PETG.3mf": {

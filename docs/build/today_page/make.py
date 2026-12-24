@@ -108,19 +108,19 @@ def build_page(pictures=True):
     keep = pic, shrink
     if not pictures: pic = lambda f, size=0: used.setdefault(f, hashlib.sha256(open(f"{R}/{f}", "rb").read()).hexdigest()[:16]) and ["", 1, 1]; shrink = lambda *a, **k: ["", 1, 1]
     try:
-        C = facts.CARDS; need({x["id"] for x in [facts.DRILL, *facts.TASKS]} == set(C), "facts.CARDS and the jobs are not the same"); need(all(c.get(k) for c in C.values() for k in ("take", "stop", "put")), "a job without take, stop or put")
-        check([dict(t=k, src=c["src"]) for k, c in C.items()] + [dict(t="chat", src=facts.CHAT[1]), dict(t="out", src=facts.OUT[1]), dict(t="am", src=facts.AM[1])]); check([facts.DRILL, *facts.DOORS, *facts.TASKS, *facts.NOT_YET, dict(t="outside", src=facts.OUTSIDE)]); old = dart_prints()
-        D = json.load(open(H + "/dates.json"))["dates"]; film = open(f"{R}/docs/report/FILMING_PLAN_2.md", encoding="utf-8").read()
+        C = facts.CARDS; need({x["id"] for x in [facts.DRILL, *facts.TASKS]} == set(C), "facts.CARDS and the jobs are not the same"); need(all(c.get(k) for c in C.values() for k in ("take", "stop", "put")), "a job without take, stop or put"); need(set(facts.LINE) == set(C), "facts.LINE and the jobs are not the same")
+        check([dict(t=k, src=c["src"]) for k, c in C.items()] + [dict(t="chat", src=facts.CHAT[1]), dict(t="out", src=facts.OUT[1]), dict(t="am", src=facts.AM[1]), dict(t="the one line", src=facts.LINE_SRC), dict(t="cart", src=facts.CART_SRC)]); check([facts.DRILL, *facts.DOORS, *facts.TASKS, *facts.NOT_YET, dict(t="outside", src=facts.OUTSIDE)]); old = dart_prints()
+        J = json.load(open(H + "/dates.json")); D = J["dates"]; check([dict(t=p["job"], src=[(dict(thin=facts.TH, diamond=facts.OD)[p["paper"]], p["q"])]) for p in J["plan"]]); need({p["job"] for p in J["plan"]} <= set(C), "dates.json plans a job that is not there"); film = open(f"{R}/docs/report/FILMING_PLAN_2.md", encoding="utf-8").read()
         for d in D: need(not d["paper"] or d["paper"] in film, f"FILMING_PLAN_2.md does not say: {d['paper']}")
         P = prints(); [p.update(newest(p)) for p in P if p["id"] in old]; ids = {p["id"] for p in P}; X = []
         for x in [facts.DRILL, *facts.TASKS]:
             y = {k: v for k, v in {**C[x["id"]], **x}.items() if k not in ("src", "sheet", "sheet2", "pic")}
             y["needs"] = [n if n[0] == "t" else "p:" + next((i for i in ids if n[2:] in i), "") for n in x.get("needs", [])]; need("p:" not in y["needs"], f"{x['t']}: its print is gone")
-            y["sheets"] = [sheet(x[k]) for k in ("sheet", "sheet2") if x.get(k)]
+            l = facts.LINE[x["id"]]; y["stop1"], y["put1"] = l[:2]; y["sheets"] = [[f"Thin folder, page {l[2]}", f"{facts.FOLDER}#page={l[2]}"]] * bool(l[2]) + ([["The page Only Diamond", facts.OD]] if x["id"] == "sand2" else []) + [sheet(x[k]) for k in ("sheet", "sheet2") if x.get(k)]
             if x.get("pic"): y["pic"] = pic(x["pic"])
             X.append(y)
         return dict(drill=X[0], tasks=X[1:], doors=[{**{k: v for k, v in d.items() if k != "src"}, "plan": sheet(d["plan"])} for d in facts.DOORS], chat=facts.CHAT[0], out=facts.OUT[0], am=facts.AM[0], spot=facts.SPOT, pages=dict(pull="docs/next_version/anchor_tests/results/ENTER_PULLS.html", measure="testkit/enter.html"), prints=P, wait=[{k: v for k, v in n.items() if k != "src"} for n in facts.NOT_YET],
-                    dates=[{k: v for k, v in d.items() if k != "paper"} for d in D], help=help_(), how="base/print_sets/ready/HOW_TO_OPEN_AND_PRINT.pdf", helppage="docs/build/fix_it/fix_it.html", used=dict(sorted(used.items())))
+                    dates=[{k: v for k, v in d.items() if k != "paper"} for d in D], plan=[{k: v for k, v in p.items() if k in ("job", "days", "way")} for p in J["plan"]], cart=facts.CART, help=help_(), how="base/print_sets/ready/HOW_TO_OPEN_AND_PRINT.pdf", helppage="docs/build/fix_it/fix_it.html", used=dict(sorted(used.items())))
     finally: pic, shrink = keep
 
 def main():

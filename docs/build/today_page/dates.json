@@ -1,5 +1,206 @@
-{"note": "The only facts typed by hand. The clock times stand in no paper of this repository: they are copied from the project's calendar page, 24 December 2026. All times are Sydney time (+11:00). test_today_page.py compares the days with FILMING_PLAN_2.md.",
+{
+ "note": "The only facts typed by hand. The clock times stand in no paper of this repository: they are copied from the project's calendar page, 24 December 2026. All times are Sydney time (+11:00). test_today_page.py compares the days with FILMING_PLAN_2.md.",
  "dates": [
-  {"id": "go", "t": "Conrad: go or no go", "at": "2027-01-06T18:00+11:00", "say": "Six questions, together with an adult. One bad answer means no.", "paper": null},
-  {"id": "conrad", "t": "Conrad ends", "at": "2027-01-08T16:59+11:00", "say": "Hand in one day earlier. The page must say submitted: take a screenshot.", "paper": "## Cut A: Conrad, hand-in 8 January"},
-  {"id": "diamond", "t": "Diamond ends", "at": "2027-01-15T09:00+11:00", "say": "In the morning! Hand in two days earlier. Take a screenshot.", "paper": "## Cut B: Diamond, written round, 15 January"}]}
+  {
+   "id": "go",
+   "t": "Conrad: go or no go",
+   "at": "2027-01-06T18:00+11:00",
+   "say": "Six questions, together with an adult. One bad answer means no.",
+   "paper": null,
+   "way": "both"
+  },
+  {
+   "id": "conrad",
+   "t": "Conrad ends",
+   "at": "2027-01-08T16:59+11:00",
+   "say": "Hand in one day earlier. The page must say submitted: take a screenshot.",
+   "paper": "## Cut A: Conrad, hand-in 8 January",
+   "way": "both"
+  },
+  {
+   "id": "diamond",
+   "t": "Diamond ends",
+   "at": "2027-01-15T09:00+11:00",
+   "say": "In the morning! Hand in two days earlier. Take a screenshot.",
+   "paper": "## Cut B: Diamond, written round, 15 January",
+   "handin": "2027-01-13"
+  }
+ ],
+ "plan_note": "The days of the thin folder, page 1 (paper thin), and of ONLY_DIAMOND.pdf (paper diamond), with the words that stand beside the day. way: both = Conrad too, diamond = only Diamond, none = both ways. The calendar page counts if it says another day.",
+ "plan": [
+  {
+   "job": "mail",
+   "days": [
+    "2026-12-24",
+    "2027-01-06"
+   ],
+   "way": "both",
+   "paper": "thin",
+   "q": "Write to the Conrad organiser, a"
+  },
+  {
+   "job": "drill",
+   "days": [
+    "2026-12-24",
+    "2026-12-26"
+   ],
+   "paper": "thin",
+   "q": "ordinary ground"
+  },
+  {
+   "job": "again",
+   "days": [
+    "2026-12-27",
+    "2026-12-27"
+   ],
+   "paper": "thin",
+   "q": "Which door? Drill again, nail."
+  },
+  {
+   "job": "garden1",
+   "days": [
+    "2026-12-28",
+    "2026-12-28"
+   ],
+   "paper": "thin",
+   "q": "Garden, first morning."
+  },
+  {
+   "job": "garden2",
+   "days": [
+    "2026-12-29",
+    "2026-12-29"
+   ],
+   "paper": "thin",
+   "q": "Garden, second morning."
+  },
+  {
+   "job": "salt",
+   "days": [
+    "2026-12-30",
+    "2026-12-30"
+   ],
+   "paper": "thin",
+   "q": "Kitchen table, salt"
+  },
+  {
+   "job": "ends",
+   "days": [
+    "2026-12-31",
+    "2026-12-31"
+   ],
+   "paper": "thin",
+   "q": "HALF or NO: four drill ends, early."
+  },
+  {
+   "job": "dart",
+   "days": [
+    "2027-01-02",
+    "2027-01-03"
+   ],
+   "way": "both",
+   "paper": "thin",
+   "q": "Write. Put the dart together, today or on"
+  },
+  {
+   "job": "cfilm",
+   "days": [
+    "2027-01-03",
+    "2027-01-05"
+   ],
+   "way": "both",
+   "paper": "thin",
+   "q": "Film, cut, put it online: only after a"
+  },
+  {
+   "job": "go",
+   "days": [
+    "2027-01-06",
+    "2027-01-06"
+   ],
+   "way": "both",
+   "paper": "thin",
+   "q": "Conrad: go or no go, with a parent."
+  },
+  {
+   "job": "chand",
+   "days": [
+    "2027-01-07",
+    "2027-01-08"
+   ],
+   "way": "both",
+   "paper": "thin",
+   "q": "Hand in Thu 7"
+  },
+  {
+   "job": "sand1",
+   "days": [
+    "2027-01-10",
+    "2027-01-10"
+   ],
+   "way": "both",
+   "paper": "thin",
+   "q": "Sand, only with dry sand, a car and an"
+  },
+  {
+   "job": "sand1",
+   "days": [
+    "2027-01-02",
+    "2027-01-03"
+   ],
+   "way": "diamond",
+   "paper": "diamond",
+   "q": "Sand, first morning. The dry day of the two."
+  },
+  {
+   "job": "dart",
+   "days": [
+    "2027-01-02",
+    "2027-01-03"
+   ],
+   "way": "diamond",
+   "paper": "diamond",
+   "q": "other day: the plastic dart"
+  },
+  {
+   "job": "film",
+   "days": [
+    "2027-01-04",
+    "2027-01-08"
+   ],
+   "way": "diamond",
+   "paper": "diamond",
+   "q": "Film. Rest of the dart. Free days"
+  },
+  {
+   "job": "sand2",
+   "days": [
+    "2027-01-09",
+    "2027-01-10"
+   ],
+   "way": "diamond",
+   "paper": "diamond",
+   "q": "Sand, second morning: the scoop."
+  },
+  {
+   "job": "film",
+   "days": [
+    "2027-01-11",
+    "2027-01-13"
+   ],
+   "way": "diamond",
+   "paper": "diamond",
+   "q": "Write. Cut the short film, put it online"
+  },
+  {
+   "job": "film",
+   "days": [
+    "2027-01-11",
+    "2027-01-13"
+   ],
+   "way": "both",
+   "paper": "thin",
+   "q": "Hand in Diamond."
+  }
+ ]
+}

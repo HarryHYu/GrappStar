@@ -56,7 +56,7 @@ HEAD = """# The student writes: what now?
 # file: what it is about, the names that go there, the groups that go there when the name says nothing. The first that fits wins
 FILES = {
     "danger": ("danger, stands in ANSWERS.md in full", r"danger_", r"Danger"),
-    "later": ("not before the police have answered and both competitions are in: keys, winch", r"keys_|winch_|rescue|crank_", r"(?i)winch|launcher|shots?\b"),
+    "later": ("only after a written yes from the police and after both hand-ins: keys, winch", r"keys_|winch_|rescue|crank_", r"(?i)winch|launcher|shots?\b"),
     "wires": ("motors, batteries, solder, the electronics evenings", r"ee_|leg_|no_power|fumes|motor_photos", r"Electronics|leg motor"),
     "numbers": ("numbers, units, films, forms, STOP", r"units|half_text|stop_line|wrong_day|films|first_film|kilos_seen|no_proof|scale$|mixed_|page_lost", r"$^"),
     "sand_salt": ("sand mornings, helper, cart, scoop, salt", r"sand_|salt_|drops_|wheels_|sticks_|sent_away|cart_", r"Sand"),

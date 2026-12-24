@@ -1,4 +1,4 @@
-# Not before the police have answered and both competitions are in: keys, winch
+# Only after a written yes from the police and after both hand-ins: keys, winch
 
 Made by `make.py` from `rows.py`. First the page [ANSWERS.md](ANSWERS.md): how to answer, danger, the days.
 

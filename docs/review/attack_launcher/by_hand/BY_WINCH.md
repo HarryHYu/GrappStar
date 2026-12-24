@@ -33,3 +33,23 @@ There is no ratchet: the crank spins back when it is let go. BOOK_1 page 7 says 
 ## Not checked
 
 The knot at the scale's handle, how the string holds instead of the wood screws, friction at the edge (GUESSED 0.15 with tape, 0.30 bare), whether a scale swings much.
+
+## The page and its fresh reader
+
+[WINCH_EVENING](../../../build/winch_evening/WINCH_EVENING.pdf), two pages, in a shorter order than BOOK_1: line and soft fingers first, so nothing comes apart again (MEASURED free, lines p.7.4a and b in `out.txt`). A fresh reader (a program, no person) built it on paper from the page alone. **First answer: no,** it stopped at three places. All twelve findings are repaired:
+
+| Worst first | Repair |
+|---|---|
+| Collar tried with its smooth side first: does not go on, "still stuck: stop" | teeth first. In BOOK_1 page 4 too |
+| "One big step of line off the drum", but nothing was wound on (my copying fault) | wind it on first |
+| Where does the board lie, and which edge is where? | along the front edge, right end past the right corner, winch left, crank in front |
+| How does a smooth bottle hang on a hook? | string loop round its neck, under the ring |
+| The hand is on the crank, nobody reads the scale | a second person reads |
+| "The ring at its end" was taken for the wide ring at the thick end | the step where the coarse screw meets the thick round part |
+| Crank off, but how; screwdriver too thick; which wall; which way to turn the shaft | said |
+
+I found one more myself: my first picture had the winch in the air beside the table. It stands on the table.
+
+**A second fresh reader** (also a program) read the repaired page. **Again: no,** it would build the winch, but stop at the board and before letting the bottle down. Ten findings, all repaired, not read a third time. The worst: a board 12 cm wide, flush with the winch at the table's edge, **is missed by the rear wood screw.** The hole is 136 mm behind the frame's front (MEASURED, y -91 and +44.7). So a narrow board lies 3 cm back; BOOK_1 page 6 says it too. The others: against which end the winch stands; crank right does not drop the bottle, the pull keeps the teeth in (by the drawing, not tried); bottle down before a finger goes near; a helper while winding; small holes for the soft fingers; shaft out for the vaseline; lift again each of the ten times; clockwise seen from where.
+
+**The line on the drum:** [LINE_ON_DRUM](LINE_ON_DRUM.md).

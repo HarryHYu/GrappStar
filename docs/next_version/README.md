@@ -96,7 +96,7 @@ States: *idea* = text and sums. *Drawn* = the shape exists. *Printable* = a prin
 | Will an anchor free my rover? | [the page for a phone](which_way/anchor_page/WILL_AN_ANCHOR_HELP.html), where its numbers come from: [README](which_way/anchor_page/README.md) | calculated from guesses, tested against the sources at 30 places | nothing. Try your rover in it |
 | **How does January end, and in which order are the tests best?** | [JANUARY](which_way/JANUARY.md), one page: [PDF](which_way/JANUARY.pdf) | a game on paper, calculated from guesses | nothing. The two real calendars are in it |
 | Which system for a rover of 2 to 10 kg? | [SYSTEM_SUM](SYSTEM_SUM.md), as a picture: [map](system_sum/map/README.md) | idea | nothing |
-| Which system for a robot of 17 kg, and **in which order are all tests done?** | [NEXT_VERSION](NEXT_VERSION.md), section 7. What is a guess in it: [CHECK](CHECK.md) | idea | nothing |
+| Which system for a robot of 17 kg? (An older study. Its order of tests no longer counts: [JANUARY](which_way/JANUARY.md) and the student's calendar do) | [NEXT_VERSION](NEXT_VERSION.md). What is a guess in it: [CHECK](CHECK.md) | idea | nothing |
 | How well does a small screw hold, compared with measured ones? | [hold_checked](set_before/hold_checked/README.md) | 44 pulls measured by others | nothing |
 | A small machine that sets a screw before the crossing? | [MACHINE](set_before/machine/MACHINE.md), its first small test: [FIRST_HOUR](set_before/machine/FIRST_HOUR.md), 46 minutes of printing: **test it in a free hour (folder `1_NOW_the_first_three_days`)**. Two attacks on it: [forces](set_before/attack_forces/ATTACK.md), [hands](set_before/attack_hands/ATTACK_HANDS.md) | drawn | nothing yet |
 | How does a robot set its own screw? | [CONCEPT](CONCEPT.md) | drawn | nothing |
@@ -107,6 +107,7 @@ States: *idea* = text and sums. *Drawn* = the shape exists. *Printable* = a prin
 | Stop today's launcher and take a shorter way? | [HALF_WAY](light_launcher/HALF_WAY.md) | idea | nothing before 15 January |
 | Print today's launcher faster? | [FASTER](faster_print/FASTER.md): choose "Bambu PLA Basic" if the roll says so. The plates and their order stay as in [START_HERE](../build/START_HERE.md) | printable | nothing (it is in the sheets) |
 | Settings, time and weight of each print file? | [PRINT_THESE_NEXT](faster_print/PRINT_THESE_NEXT.pdf), all files in [one zip](faster_print/Print_these_next.zip), faults found in the files: [FINDINGS](faster_print/attack/FINDINGS.md). **When** to print what: the folders decide, not this page | printable | in folder `1_NOW_the_first_three_days`. First the garden pieces, then the white card. After that your plan decides |
+| When must the black roll be dried, where, and what if not? | [BLACK_DRYING](faster_print/black/BLACK_DRYING.md), one page: [PDF](faster_print/black/BLACK_DRYING.pdf), also in the big zip | from the maker's pages and our sums, nothing dried yet | two evenings before a black print |
 | The first black print | [BLACK_PLASTIC](faster_print/BLACK_PLASTIC.md) | printable, 44 min | later (folder `5_LATER_springs_and_shots`) |
 | Which launcher parts must be black, is one roll enough? | [WHICH_BLACK](faster_print/black_roll/WHICH_BLACK.md), the dart: [BLACK_ROLL](../../kedge/round11/BLACK_ROLL.md) | answered: all black. Calculated | before the first black launcher print |
 | Do printed pieces get weak in the January sun? | [PLA_IN_THE_SUN](faster_print/sun/PLA_IN_THE_SUN.md) | calculated, strength measured by others | before a sand or garden day |
@@ -126,6 +127,7 @@ States: *idea* = text and sums. *Drawn* = the shape exists. *Printable* = a prin
 | What comes after January? | [YEAR_2027](../report/YEAR_2027.pdf) | read and guessed | nothing now |
 | Who did what, and when? | [LOGBOOK](../report/logbook/LOGBOOK.md), a draft | ten open questions | answer [QUESTIONS](../report/logbook/QUESTIONS.md), 20 minutes, no hurry |
 | How did we work, student and AI tools? | [HOW_WE_WORKED](../report/how_we_worked/HOW_WE_WORKED.md) | draft | later: check that it is true |
+| What is the first piece of the launcher that he can really build? | [WINCH_EVENING](../build/winch_evening/WINCH_EVENING.pdf), two pages: the winch alone, from the prints to the first pull. Built on paper: [BY_WINCH](../review/attack_launcher/by_hand/BY_WINCH.md) | ready to print, calculated, never built | after 15 January, no spring, no motor: folder `3_NEXT_dart_and_winch`, sheet 7b |
 | How is the strong black dart built, evening by evening? | [BLACK_DART_EVENINGS](../build/black_dart_evenings/README.md) | nothing printed yet | nothing yet: first the plastic dart |
 | The report | [GrappStar_Report](../report/GrappStar_Report.md) | draft | later: say it in your own words |
 | A paper for scientists | [paper](../report/paper/README.md) | draft | nothing |

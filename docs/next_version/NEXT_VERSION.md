@@ -226,7 +226,7 @@ What the robot's own wheels give is not known, so I also tried other goals than 
 
 ## 6. Where the present design is the wrong direction
 
-1. **One motor for everything.** It looked like less weight. It is the reason for most of it: the wiper motor weighs about 1.28 kg, and 3.87 kg of printed parts guide its force. Two small motors do winding and turning with 390 g. Saving motors on the robot was the wrong thing to save.
+1. **One motor for everything.** It looked like less weight. It is the reason for most of it: the wiper motor weighs about 1.28 kg, and 3.91 kg of printed parts guide its force. Two small motors do winding and turning with 390 g. Saving motors on the robot was the wrong thing to save.
 2. **A clever dart.** Four motors, battery, radio and camera fly out to put 4.6 cm of drill into the soil. The clever part sits where every gram costs a throw, and where it can be lost.
 3. **A high line.** It leaves 55 cm up. A 5 kg robot tips at 27 N, below the hold in garden soil. A lighter launcher does not cure that. Hanging the rope into a low hook after the throw does not work on this one either [3].
 4. **Throwing and holding hard do not fit well together.** What flies must be light. What goes deep must be pushed. A plough is the one way round this, because the pull itself drives it in.

@@ -92,10 +92,12 @@ CALCULATED from guesses, nobody has pulled ([four_rounds.py](../../next_version/
 
 | Of 100 mornings, done are at least | 4 rounds | 5 | 6 |
 |---|---|---|---|
-| three pulls a round, as on the page | 92 | 70 | 31 |
+| three pulls a round, as it was | 92 | 70 | 31 |
 | the same, helper one hour late | 44 | 5 | 0 |
-| two pulls a round, locked and turned, sticks stay on | 99 | 97 | 89 |
+| two pulls a round, locked and turned | 99 | 97 | 89 |
 | the same, helper one hour late | 87 | 63 | 31 |
+| **only turned, locked first and last: the page now** | 100 | 100 | 100 |
+| **the same, helper one hour late** | 100 | 98 | 94 |
 
 | Two equal pulls differ by 30 % | 4 rounds | 5 | 6 |
 |---|---|---|---|
@@ -106,8 +108,8 @@ CALCULATED from guesses, nobody has pulled ([four_rounds.py](../../next_version/
 
 - **The machine does not need more rounds.** The doubt sits in the helper's push, the same in every round.
 - **So the rule is "four count" and no longer "five count",** as before only when the clock, rain or a broken part ended the morning. With four or five rounds all must be over 1. Six stay the goal, because the sixth halves the missed yes for free wheels.
-- **The least work:** no pull was added or taken away, the printed order stays. The first four rounds are already fair: locked comes before free in two of them, after it in two.
-- **Which pull decides nothing about the machine?** FREE. **It has left the rounds (decided by the parent session, 24 December, before any pull).** A round is now LOCKED and TURNED, the sticks stay on all morning. Three FREE pulls come at the end if there is time: 58 of 100 mornings get there, 3 when the helper is an hour late. **Lost:** a yes or no to "do free wheels help?", and the outside part of the cart paper, which needs five rounds of it.
+- **Which pull decides nothing about the machine?** LOCKED and FREE. **Both have left the rounds (decided by the parent session, 24 December, before any pull).** A round is one TURNED pull, the sticks stay on all morning. LOCKED stays as the first and the last pull: under 2.1 kg the cart was hardly stuck and the day says nothing, and the two show if the sand changed. Three FREE pulls come at the end if there is time. 8 pulls, not 18. **Lost:** a yes or no to "do free wheels help?", "how many times easier", and the outside part of the cart paper.
+- **The pins stay in while you dig,** also for TURNED: without them the helper would have to hold the sticks all the time and could not dig.
 - **Sticks at 11 and at 10.** Found by the helper who checked the cart: with the stick tied along the thick spoke and leaning back, the pins miss their holes, and LOCKED could break a thin spoke. Now the stick is tied to the two thin spokes, pins first.
 - **The cart paper keeps its own rule:** under five rounds no result outside.
 - **Weak point:** the minutes are guesses of three readers, and at 40 % difference between equal pulls the wrong yes with four rounds is 3 of 100.

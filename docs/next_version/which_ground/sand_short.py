@@ -1,4 +1,4 @@
-"""The short sand test: one 5 kg cart from the house, wheels LOCKED and TURNED by a helper with sticks (morning 1, rounds 1 to 6), then three pulls with FREE wheels if there is time, and one scoop beside the locked cart (morning 2, rounds 7 to 11). 22 pulls, 25 with FREE. HALF SPEED is for another day, the program still reads it.
+"""The short sand test: one 5 kg cart from the house, wheels TURNED by a helper with sticks (morning 1, rounds 1 to 6), LOCKED as the first and the last pull, then three pulls with FREE wheels if there is time, and one scoop beside the locked cart (morning 2, rounds 7 to 11). 18 pulls, 21 with FREE. HALF SPEED is for another day, the program still reads it.
 Yes = over 1 in 5 of 6 rounds (in all of them, when only 4 or 5 can be used; the scoop needs its 5) and 1.5 or more in the middle one. No = over 1 in 2 or fewer.
 python sand_short.py                          the prediction (prediction_sand_short.json, written once)
 python sand_short.py sand_short.csv           your numbers against it, printed cart (its wheels are read from ../test_cart/cart.json).  Makes sand_short.png       --selftest
@@ -9,9 +9,9 @@ cart turned: first number = highest kg in the first 4 cm (0 is allowed), second 
 It is added to every cart turned, because the scale does not see it. Tables without cart turned still work.
 For the cart the first number is the HIGHEST pull and the second the pull AT THE END (40 cm). For the scoop the second number counts."""
 # The printed order in each round, for every sand paper, since 24 December, before any pull: L locked, T turned; S scoop, C cart. It is not drawn on the day: paper slips blew away in both rehearsals.
-# Locked stands first in three rounds of six, and in two of the first four. The sticks stay on all morning. FREE is no part of a round any more: three pulls at the end if there is time (piece "cart free", rounds 1 to 3), a hint for the report.
+# A round is one TURNED pull. LOCKED is only the first and the last pull of the morning: was the cart really stuck, and is the sand still the same? The sticks stay on all morning. FREE is no part of a round any more: three pulls at the end if there is time (piece "cart free", rounds 1 to 3), a hint for the report.
 # Tables with the older order (L, F, T in every round) are read as before.
-ORDER = {1: "LT", 2: "TL", 3: "TL", 4: "LT", 5: "LT", 6: "TL", 7: "SC", 8: "CS", 9: "CS", 10: "SC", 11: "SC"}
+ORDER = {1: "LT", 2: "T", 3: "T", 4: "T", 5: "T", 6: "TL", 7: "SC", 8: "CS", 9: "CS", 10: "SC", 11: "SC"}
 import csv, json, math, os, statistics as st, sys
 sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), "../anchor_tests")); import number_limits as limits          # what is possible at all, the same for paper, phone and laptop
 H = os.path.dirname(os.path.abspath(__file__)); F = os.path.join(H, "prediction_sand_short.json"); G = 9.81
@@ -72,9 +72,11 @@ def enough(n):
     return n if n < 6 else n-1
 OLD_ORDER = {1: "LFT", 2: "TFL", 3: "FLT", 4: "TLF", 5: "LFT", 6: "TFL"}          # page 12 until the morning of 24 December, FREE in every round
 def plan(there):
-    """which kinds make a round of the first morning whole. there = {piece: rounds}. LOCKED and TURNED; free wheels in rounds 1 to 3 only are the extra pulls at the end. Older tables with FREE in the later rounds too, or without TURNED, keep their own rule"""
+    """which kinds make a round of the first morning whole. there = {piece: rounds}. TURNED alone: LOCKED in rounds 1 and 6 only is the first and the last pull, free wheels in rounds 1 to 3 only are the extra pulls at the end. Older tables with LOCKED or FREE in other rounds too, or without TURNED, keep their own rule"""
     k = [n for n in PIECES[:3] if there.get(n)]
-    return [n for n in k if n != "cart free"] if {"cart locked", "cart turned"} <= set(k) and {int(r) for r in there.get("cart free", ())} <= {1, 2, 3} else k
+    if "cart turned" not in k: return k
+    at = lambda n: {int(r) for r in there.get(n, ())}; return [n for n in k if not (n == "cart free" and at(n) <= {1, 2, 3} or n == "cart locked" and at(n) <= {1, 6} and at("cart free") <= {1, 2, 3})]
+STUCK = 2.1          # kg. A LOCKED pull under this: the cart was hardly stuck, the morning says nothing about the machine (a guess, the same number as in SAND_40_MINUTES)
 CART4 = 4                                       # so many whole rounds of the cart count when the morning ended before the sixth: four_rounds.py
 def says(v, yes, need, least=5):
     if len(v) < least: return f"only {len(v)} complete rounds, no verdict"

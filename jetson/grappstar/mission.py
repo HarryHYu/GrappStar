@@ -168,7 +168,7 @@ EMERGENCY = ("The spring is drawn, and the sled may hang on the line: it can sho
              "READY. Do not touch it, treat it as loaded. Everybody back, nobody in front, yellow plug out. Take the EMERGENCY CARD, box 4 (docs/safety/EMERGENCY_CARD.pdf): the adult, one finger on the line. "
              "Red safety bar in only if the line gives way. This page does not shoot again")
 # before every pull of the winch after a shot: somebody who looked at the drills may still stand at the rope
-ROPE_Q = "The winch pulls the rope now. Is everybody 2 m away from the rope and behind the launcher?"
+ROPE_Q = "The winch pulls the rope now. Is everybody 3 m away from the rope, to the side, and behind the launcher?"
 DRILLS_PULL = "The drills go in, and the winch winds the rope in at the same time, up to 4 minutes. It can jerk. Nobody goes to the dart meanwhile."
 SHORT_LINE_M = 0.6          # about 0.3 m of the line lies inside the launcher: the dart is right in front of the rail then
 SEATED_Q = ("The launcher does not know whether the dart is still in it (it restarted while drawn, or a shot was stopped in the last moment). "

@@ -13,7 +13,7 @@
 |---|---|---|---|
 | **`small_scoop_sharp_PLA.3mf`**, for the drop test in the tray | 42 min, 5 g | 0.36 mm | small scoop of the salt cart (`wheel_test`, no longer in the zip) |
 | **`middle_scoop_sharp_PLA.3mf`**, the 140 g one for the sand morning | 4.4 h, 118 g | **0.32 mm** | `middle_scoop_PLA.3mf` |
-| `light_scoop_104g_sharp_PLA.3mf`, only after the big one held | 3.7 h, 89 g | **0.32 mm** | `scoop_5kg_rover_PLA.3mf` |
+| `light_scoop_104g_sharp_PLA.3mf`, not in the plan any more | 3.7 h, 89 g | **0.32 mm** | `scoop_5kg_rover_PLA.3mf` |
 
 **The table test keeps the old small scoop.** Its guesses were made for the thick edge. The shapes alone are there as `.stl`.
 

@@ -7,8 +7,8 @@
 It knows the files of both pages: the garden pulls (ENTER_PULLS.html) and the one text file of all other tests (testkit/enter.html, "Send all results").
 For every small test it says ONE sentence, what it means and what you do next, by the rule on that test's own sheet (small_tests.py). Tests without a box on the phone: copy a table from paper/, fill it in, give it to me.
 It never guesses a number. What it cannot read it leaves out, and it says so in plain words. Rules fixed before the first pull:
-  * Two questions: long screw against thick stick (main), long screw against middle stick (control). Round by round, 97 % range, 12 whole rounds.
-  * No answer before 12 whole rounds in the same ground: until then only how many rounds there are, no kilos, no comparison, no picture. The line "# ended: settled soil" above the table: nobody goes on there, no answer, the pulls are kept.
+  * Two questions: long screw against thick stick (main), long screw against middle stick (control). Round by round, 97 % range, 12 rounds.
+  * The answer comes after 12 rounds, not earlier. At least 8 of them whole. Same ground. Until then only how many rounds there are, no kilos, no comparison, no picture. The line "# ended: settled soil" above the table: nobody goes on there, no answer, the pulls are kept.
   * Two steps. After 12 rounds: yes, no or between = finished. "Not decided" and under half way = stop, no clear difference in this ground. Half way or more = 8 more rounds on another day, rounds 41 to 48, and the same range once more from all of them. That is the last answer. Rounds up to 40 are step 1. Whoever looks twice is fooled more often by luck, so the range is 97 %, not 95 %.
   * A stone, a jerk or something broken takes out that one pull. A round in which one of the two was stopped at its limit is not in the ratio, but it is counted aloud.
   * Two days are fine for the ratio, because every round was pulled in one go. The kilos are given for each day alone. Two grounds are not put together: the program asks if it was a slip of the finger (--ground).
@@ -71,12 +71,12 @@ def rows_of(text):
 
 def kilos(t):
     """(kg or None, what to say). A unit that is written down is used, a missing one is never guessed"""
-    m = re.fullmatch(r"(\d*[.,]?\d+|\d+[.,])\s*(kg|kilo|kilos|n|newton|newtons|g|gram|grams)?\.?", t.strip().lower())
+    m = re.fullmatch(r"\+?(\d*[.,]?\d+|\d+[.,])\s*(kg|kilo|kilos|n|newton|newtons|g|gram|grams)?\.?", t.strip().lower())
     if not m: return None, f'"{t}" is not a number'
     v = float(m[1].replace(",", ".")); u = m[2] or ""
     if u.startswith("n"): return v / A.G, f"{t} are newtons, I used {v / A.G:.2f} kg"
     if u.startswith("g"): return v / 1000, f"{t} are grams, I used {v / 1000:.2f} kg"
-    if v > 20: return None, f"{t} kg cannot be: you stop at 15. If these are newtons, write \"{t} N\" in the table and start me again"
+    if v > A.limits.L["garden_kg"]["max"]: return None, f"{t} kg cannot be: you stop at 15. If these are newtons, write \"{t} N\" in the table and start me again"
     return v, None
 
 
@@ -90,7 +90,7 @@ def clean(text, up=False):
             new = NAMES.get(piece)
             if not new: said.append(f'{who}: I do not know a piece called "{r["piece"]}". Left out. The names are: {", ".join(THREE)}.'); continue
             said.append(f'{who}: "{r["piece"]}" read as {new}.'); piece = new
-        if not re.fullmatch(r"\d+", r["round"]): said.append(f'{who}: "{r["round"]}" is no round number. Left out.'); continue
+        if A.limits.why("round", r["round"]): said.append(f'{who}: "{r["round"]}" is no round number. Left out.'); continue
         if soil not in A.SOILS:
             if len(set(soils)) != 1: said.append(f'{who}: "{r["soil"]}" is none of our soils. Left out. The names are: {", ".join(A.SOILS)}.'); continue
             said.append(f"{who}: no known soil written. I took {soils[0]}, as in all other lines."); soil = soils[0]
@@ -128,7 +128,7 @@ def clean(text, up=False):
         if not re.search(r"^# grounds: two", text, re.M): raise Ask(f'There are two grounds in this table: {each}. Ask the person who pulled: was it really another ground, or a slip of the finger? Then start me again with one of these:\n    --ground two                 really another ground: each one counts alone\n' + "\n".join(f'    --ground "{s}"{" " * max(1, 18 - len(s))}a slip: every round was pulled in {s}' for s in L))
         said.append(f"Two grounds, asked and answered: {each}. Each ground counts alone. This answer is about {L[0]}, {len(G[L[0]])} rounds; the others are not in it." + "".join(f" In {s}: {w}" for s in L[1:] for w in [running([p for p in P if p["soil"] == s], ended_in(text), True)] if w)); P = [p for p in P if p["soil"] == L[0]]; good = [p for p in good if p["soil"] == L[0]]
     for q in odd(good): said.append(f"Look again: round {q['round']}, {q['piece']}, {q['kg']:.2f} kg is far from the other pulls of this piece (middle {q['other']:.2f} kg)." + (f" In newtons it would fit: {q['kg']:.2f} N are {q['kg'] / A.G:.2f} kg." if q["newton"] else "") + " It stays in, I do not take out numbers because they look odd.")
-    main = [p for p in P if p["piece"] in THREE]; redone = sorted({p["round"] for p in main if AGAIN <= p["round"] <= STEP1}); last = max([0 if A.whole_rounds(main)[0] < PLAN else PLAN] + [p["round"] for p in main if p["round"] < AGAIN]); plan = [*range(1, last + 1), *redone, *range(STEP1 + 1, max([STEP1] + [p["round"] for p in main]) + 1)]
+    main = [p for p in P if p["piece"] in THREE]; redone = sorted({p["round"] for p in main if AGAIN <= p["round"] <= STEP1}); last = max([0 if A.early(main) else PLAN] + [p["round"] for p in main if p["round"] < AGAIN]); plan = [*range(1, last + 1), *redone, *range(STEP1 + 1, max([STEP1] + [p["round"] for p in main]) + 1)]
     for n in THREE:
         no = [r for r in plan if not any(p["round"] == r and p["piece"] == n for p in main)]
         if no and any(p["piece"] == n for p in main): said.append(f"The {n} has no line in round{'s' if len(no) > 1 else ''} {', '.join(map(str, no))}. {'These rounds do' if len(no) > 1 else 'This round does'} not count for the {n}.")
@@ -179,8 +179,8 @@ def ended_in(text):
     """the grounds where nobody goes on: the line "# ended: settled soil" above the table"""
     return {x.strip().lower() for x in re.findall(r"^#[ \t]*ended[ \t]*:[ \t]*(\S[^\n]*)$", text, re.M | re.I)} | (set(A.SOILS) if re.search(r"^#[ \t]*no more rounds", text, re.M | re.I) else set())
 def running(P, ended=(), two=False):
-    """the one sentence while a ground has fewer than 12 whole rounds, else nothing. The words and the counting stand in garden_analyse.py, the phone page has the same"""
-    n, bad, gap = A.whole_rounds(P); return A.rounds_words(n, PLAN, bool(P) and P[0]["soil"] in ended, bad, 0 if two else gap)      # two grounds, asked and answered: the numbers just go on
+    """the one sentence while a ground may not have an answer yet, else nothing. The words and the counting stand in garden_analyse.py, the phone page has the same"""
+    return A.early(P, bool(P) and P[0]["soil"] in ended, on=two)      # two grounds, asked and answered: the numbers just go on
 def decide(good, P, ended=(), two=False):
     """the two steps: (questions, garden, step, the pulls that were used, all lines that were used, what to say about it)"""
     up_to = lambda v: [p for p in v if p["round"] <= STEP1]; main = [p for p in P if p["piece"] in THREE]; more = sorted({p["round"] for p in main if p["round"] > STEP1}); w = running(main, ended, two)
@@ -310,7 +310,7 @@ def run(fn, up=None, out=None, report=False, root=REPO, two=None, ground=None):
             w = csv.writer(h); w.writerow("soil,round,piece,kg_first_5cm,kg_60_to_120cm,end,note".split(",")); [w.writerow([p["soil"], p["round"], p["piece"], f"{p['kg']:.3f}", 0 if p["end"] == "out" else "", p["end"], ("PRETEND " if fake else "") + p["note"]]) for p in rows]
         return f
     Q, kind, step, good, P, words = decide(good, P, ended_in(text), bool(re.search(r"^# grounds: two", text, re.M))); said += words
-    if kind == "early":                                              # before 12 whole rounds: how many pulls, and nothing else
+    if kind == "early":                                              # not all 12 rounds pulled, or fewer than 8 whole: how many pulls, and nothing else
         if report: raise Stop(words[0] + " Nothing goes into the report before that.")
         said = [re.sub(r" \(middle [\d.]+ kg\)", "", x) for x in said if x not in words and not x.startswith("The ground changed between")]; T = "| Piece | Pulls that count |\n|---|---|\n" + "\n".join(f"| {n} | {sum(p['piece'] == n for p in good)} |" for n in THREE); m = "**PRETEND: made-up numbers, nothing was measured**\n\n" if fake else ""; w = ("PRETEND: " if fake else "") + words[0]; E = html.escape; save(good, "clean_table.csv")
         for f in glob.glob(os.path.join(out, "*figure.png")) + glob.glob(os.path.join(out, "*table.md")): os.remove(f)

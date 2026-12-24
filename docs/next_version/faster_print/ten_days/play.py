@@ -7,7 +7,7 @@ H = os.path.dirname(os.path.abspath(__file__))
 P = {p["tag"]: p for p in json.load(open(H + "/../print_these_next/list.json"))["plates"]}
 D = lambda d, h=0: dt.datetime(2026, 12, 24) + dt.timedelta(days=d - 24, hours=h)          # day 25 = 25 December, 33 = 2 January
 M = lambda m: dt.timedelta(minutes=m)
-BED, LAST, PAUSE, AGAIN, SPOOL, FULL = 22, 19, 30, 45, 100, 1000          # asleep from 10 pm; long ones start before 7 pm; minutes between two prints; minutes to clean up after a failed one; grams that must stay; a full roll
+BED, LAST, PAUSE, AGAIN, SPOOL, FULL, EMPTY = 22, 19, 30, 45, 100, 1000, 300          # asleep from 10 pm; long ones start before 7 pm; minutes between two prints; minutes to clean up after a failed one; grams that must stay; a full roll; the empty spool
 AFTER_GARDEN = 10.5          # 28 and 29 December: everybody is in the garden from 6 to 10
 NAME = {"1a": "01a", "s": "01a again", "2": "02", "3": "03"}
 # needed: the day the piece is used. The spares and the white card: nothing waits for them
@@ -62,6 +62,15 @@ def table(o, roll=FULL):
     return "\n".join(L)
 
 
+def up(g): return int(-(-g // 10) * 10)
+def steps():
+    """grams that must be on the roll: for all, without the spares, without 02, 10 and 12 as well, for one 01a. The first three with the heaviest print twice, all with SPOOL left. The way with the most prints counts"""
+    f = lambda out: up(max(sum(g) + max(g) for g in ([grams(t) for _, L in p for t in L if t not in out] for w, p in NEW.items() if w != "only Diamond")) + SPOOL)
+    return f(["3"]), f(["3", "s"]), f(["3", "s", "2", "10", "12"]), int(grams("1a") + SPOOL) // 10 * 10
+def cart(): return up(grams("13a") + grams("13b"))
+def rule():
+    """the line of the first page and of the phone page, without the way to weigh"""
+    a, b, _, d = steps(); return f"Under {a} g: no spares. Under {b} g: also no 02, 10 and 12. Under {d} g: another roll, any colour of PLA."
 def words(x): return ", ".join(f"{NAME.get(t, t)} ({e:%a} {e.day} at {e:%H:%M}, used on the {n if n < 32 else n - 31}.)" for t, e, n in x) or "nothing"
 
 
@@ -87,7 +96,15 @@ def paper():
     T += ["", "## Is one roll enough?", "", "| Way | All prints, normal colour | and the heaviest one twice | The roll must hold at the start (100 g more) |", "|---|---|---|---|"]
     for w, p in NEW.items():
         g = [grams(t) for _, L in p for t in L if t != "3"]; T.append(f"| {w} | {sum(g):.0f} g | {sum(g) + max(g):.0f} g | {sum(g) + max(g) + SPOOL:.0f} g |")
-    T += ["", "The white card needs 23 g from a white roll. How much is on the rolls nobody has told us.", "", "## Heat", "",
+    a, b, c, d = steps()
+    T += ["", "The white card needs 23 g from a white roll. How much is on the rolls nobody has told us.", "", "## How many grams are left?", "",
+          f"**Weigh the roll with its spool on the kitchen scale, take off {EMPTY} g. The rest is plastic.** Nothing is unwound. No kitchen scale: hang it in a light bag on the luggage scale.", "",
+          f"- {EMPTY} g is a careful GUESS for the empty spool: too much rather than too little, so there is more on the roll than you think. One maker writes 154 g, 10 more or less, for its 1 kg spool ([Elegoo](https://www.elegoo.com/products/pla-filament-1-75mm-colored-1kg), opened 24 December 2026). We found no number of Bambu Lab that we could open. **An empty spool of the same kind in the house? Weigh that one instead.**",
+          "- The number that the printer shows is a guess, and only for Bambu Lab's own rolls in the filament box (AMS). Its program says: \"AMS will attempt to estimate the remaining capacity of the Bambu Lab filaments.\" Another roll, or a roll outside the box: no number.",
+          "- Two half rolls are fine. Each print needs one roll with its own grams and 100 more.", "", "**Not enough? This falls away first:**", "", "| On the roll | Print |", "|---|---|",
+          f"| {a} g or more | all, and one print may fail |", f"| {b} to {a} g | no spares of 01a. You may go into the garden without: one crack ends the day |", f"| {c} to {b} g | also no 02, 10 and 12. 01a and 13c stay, and 01a may fail once. Nothing that is handed in waits for the others; without 10 the film has no shot C |",
+          f"| {d} to {c} g | the same, but a second try of 01a needs another roll |", f"| under {d} g | not even 01a: another roll, any colour of PLA |", "",
+          f"Only Diamond, and the cart must be printed (13a, 13b): {cart()} g more, from the same or another roll. Not there? A toy or pram with four wheels does the same job. The big scoop 13d is another {up(grams('13d'))} g, later.", "", "## Heat", "",
           "30 to 38 degrees outside. Prints over 4 hours start at 7 and end before noon. On the 29th everybody is outside until 10, so the prints of that day run through the hot hours: over 30 degrees in the room the front door stays open and the top glass off, as the first page says. Printed pieces wait in the shade, never in a car.", ""]
     return "\n".join(T)
 

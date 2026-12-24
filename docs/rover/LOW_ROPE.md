@@ -27,12 +27,12 @@ Allowed is two thirds of the tipping pull, never over 40 N. Level ground, dart 4
 
 ## Two things were wrong with the sticks until now
 
-- **Bare stick ends sink.** On loose dry sand the end of a 2 cm stick carries about 2 to 6 N, it needs 18 to 25. A flat shoe of 7 x 9 cm carries about 50 N (simple soil formula, 30 degrees).
+- **Bare stick ends sink.** On loose dry sand the end of a 2 cm stick carries about 2 to 6 N, it needs 18 to 25. A flat board of 7 x 9 cm carries about 50 N, the printed shoe (6 x 8 cm) about 33 (simple soil formula, 30 degrees).
 - **The test hid their gain.** The mounting sheet said: read the scale when the rear wheels just lift. With sticks they lift at the same pull as before, by 3 cm, and then the sticks stand on the ground. Now it says: pull on, read when they lift again, stop at 6 kg.
 
 ## The shoe
 
-A piece of board, 7 x 9 cm, its front edge sawn slanting, does it. Or printed: [`stick_shoe.py`](../../base/cad/parts/stick_shoe.py), one piece, no support, for a stick up to 25 mm. The stick is tied on with the thin strong rope through two tunnels, no screw, no glue. Two shoes: 4 h, 112 g PLA, 20 % filled. **It is in no plate yet.**
+A piece of board, 7 x 9 cm, its front edge sawn slanting, does it. Or printed: [`stick_shoe.py`](../../base/cad/parts/stick_shoe.py), one piece, solid, no support, for a stick up to 22 mm. The stick is tied on with the thin strong rope through two pairs of holes, no screw, no glue. **[Print file for both](../next_version/faster_print/launcher_pieces/not_on_a_plate/two_stick_shoes_PLA.3mf): 1 h 41, 61 g.** 25 N on one corner, on a stone: about 10 N/mm², PLA breaks at about 35. It is in no plate of the launcher.
 
 - **Keep it 10 cm away from the rope.** The dart comes home there. On the left that means outside the wheel. Checked against the whole machine in 1278 states: nothing comes nearer than 8 cm. The dart's way home over the ground is not in that model, so the 10 cm are a rule, not a result.
 - One 22 mm stick could take the whole load: 6 N/mm² in the wood at 40 N, pine breaks at about 40.

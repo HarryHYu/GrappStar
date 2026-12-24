@@ -12,6 +12,7 @@ turn itself upright and screw two drills into the ground. The rover should then 
 
 | You ask | Short answer |
 |---|---|
+| You are the AI in the student's chat, and a message or a photo came? | [How to answer, and what it means](docs/build/answers/ANSWERS.md), and [when a photo or a film comes](docs/build/WHEN_A_PHOTO_COMES.md). Before anything else here |
 | What was really measured? | Nothing of the present machine. Motor currents, a camera, cable and radio tests of bare boards: [section 10 of the report](docs/report/GrappStar_Report.md#10-what-was-really-built-and-measured) |
 | May I copy it, print it, use the code? | No, not yet: [no licence has been chosen](#licence). You may look |
 | Where are the drawings? | Dart: [print files](kedge/pack_v37), [source](kedge/kedge_v37.py). Launcher: [print files](base/print_sets/ready), [source](base/cad) |
@@ -20,6 +21,7 @@ turn itself upright and screw two drills into the ground. The rover should then 
 | My own rover gets stuck. What helps? | Mostly good wheels: [one page](docs/next_version/wheels_first/one_page/WHEELS_IN_SAND.pdf). Then [seven questions](docs/next_version/which_way/DECIDE.md) |
 | Can I teach a lesson with it? | Yes, a first draft, never tried: [class pack](docs/classpack/README.md) |
 | Is it dangerous? | Yes, once springs are on: [the page for a parent](docs/safety/FOR_A_PARENT.md) |
+| I am an AI assistant in a new chat about this project | Read [this page](docs/build/NEW_CHAT.md) first |
 | Whom do I ask, where do I report a mistake? | The tab **Issues** at the top of this project's page on GitHub. No other address is given here |
 
 Only five minutes? Read the summary of the [report](docs/report/GrappStar_Report.md).

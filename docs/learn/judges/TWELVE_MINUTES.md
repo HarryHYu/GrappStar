@@ -13,7 +13,7 @@
 | The black dart with its electronics is built | Film, second 5 to 14: it puts itself together. "All plastic parts are drawn for one hobby printer" | one plastic dart was tried for fit, the next one is printed and lies in pieces. The black one does not exist | repaired: "Not built like this yet" |
 | It was fired, only not into soil | Film, last card: "not yet tested in soil". Website, foot of every page: "nothing of this version has been fired" | nothing was ever fired, no version | repaired in both |
 | A drill has been in earth | Website, "Will it hold?": an orange drill with crumbs of earth, seen when the moving film is off. Only the hidden text for blind readers described it | a computer picture | repaired: the words beside it say so |
-| Throwing an anchor is their new idea | Website, first screen: "New, as far as we know" | a university team threw and measured one in 2025. Our search is no proof | repaired: the others come first |
+| Throwing an anchor is their new idea | Website, first screen: "New, as far as we know" | [a university team working with NASA](https://doi.org/10.1109/ICRA55743.2025.11128100) built a rover that throws one, in 2025. Our search is no proof | repaired: the others come first |
 | The project expects that it works | Website, first screen and the "Will it hold?" text. The short report says "probably not", the website said it only far below, about loose sand | by our own sums it probably cannot free a small rover | repaired: one sentence under "Will it hold?" |
 | Contest teams want it | Website, "Getting stuck already has a price": "Forty teams are on the list" | the project's business papers say that nobody was asked | repaired: "We have not asked any of them yet" |
 | Something is proven | Website, the word "Proof" in the menu of every page | that page says what is not proven | repaired: "Proven?" |
@@ -54,7 +54,7 @@ Read later the same day: the other website pages, the first two pages of the lon
 | The six machine tests are done, five teams were asked, the law is settled | "2027: prove it in soil. The six tests are done. Five rover teams have been asked" (Next). It was meant as a goal | repaired: "The goal for the end of the year. None of it is done today" |
 | The students read all 25 reports of stuck robots | "opened every page ourselves" (Open data) | repaired: an AI tool did this reading |
 
-**Films:** cut15 says "Designed and simulated. Nothing has been fired yet." only in its last three seconds. The film on two grounds, the garden film and the film of the scoop say it while they run. The films without words need the line under them, and the website has one under each. Both rough cuts are honest, but they begin with a rover that is not stuck: a real picture of a stuck thing would be better.
+**Films:** cut15 said "Designed and simulated. Nothing has been fired yet." only in its last three seconds. Repaired: "Computer pictures. Nothing has been fired." now stands over the first three. The film on two grounds, the garden film and the film of the scoop say it while they run. The films without words need the line under them, and the website has one under each. Both rough cuts are honest, but they begin with a rover that is not stuck: a real picture of a stuck thing would be better.
 
 ## 4. True and good on those pages, and easy to miss
 
@@ -72,4 +72,5 @@ Again only questions.
 ## Not checked
 
 - The rules of the contest, and whether this film may be handed in: read the official page, a parent too. This film shows no person and no name. For Diamond there is a plan for a film of your own ([FILMING_PLAN_2](../../report/FILMING_PLAN_2.md), cut B).
-- The long report from page 3 on, the sound of the films, and the papers for the student.
+- The sound of the films, and the papers for the student. (The long report was read to its end later. It called other runs of the AI tool "a reviewer" and "the team" in two places. Repaired.)
+- What we say about the work of others has a list of its own: [OTHERS_WORK.md](../../report/OTHERS_WORK.md). For the questions about the AI tool: [FIVE_AI_QUESTIONS.md](FIVE_AI_QUESTIONS.md).

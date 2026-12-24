@@ -448,11 +448,11 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 | `f_hold_l` | Answer: Too loose | kedge/pack_v37/KEDGE_v37_after_the_print.pdf page 1 | pull out everything, 38 mm |
 |  |  | kedge/pack_v37/KEDGE_v37_after_the_print.pdf page 5 | Look for support in the hole, then file its sides |
 | `f_mot` | Question: The motor: is it too tight? | kedge/pack_v37/KEDGE_v37_after_the_print.pdf page 5 | Metal tabs cut and folded? Then clean the pocket. |
-|  |  | kedge/pack_v39/img/KEDGE_round11_build_in_pictures.md:96 | It must hang on its shaft, and a strip of paper must slide under it. |
+|  |  | kedge/pack_v39/img/KEDGE_round11_build_in_pictures.md:98 | It must hang on its shaft, and a strip of paper must slide under it. |
 | `f_mot_t` | Answer: Too tight: take off a little, try again | kedge/pack_v37/KEDGE_v37_after_the_print.pdf page 5 | Metal tabs cut and folded? Then clean the pocket. |
-|  |  | kedge/pack_v39/img/KEDGE_round11_build_in_pictures.md:96 | It must hang on its shaft, and a strip of paper must slide under it. |
+|  |  | kedge/pack_v39/img/KEDGE_round11_build_in_pictures.md:98 | It must hang on its shaft, and a strip of paper must slide under it. |
 | `f_mot_l` | Answer: Too loose | kedge/pack_v37/KEDGE_v37_after_the_print.pdf page 5 | Metal tabs cut and folded? Then clean the pocket. |
-|  |  | kedge/pack_v39/img/KEDGE_round11_build_in_pictures.md:96 | It must hang on its shaft, and a strip of paper must slide under it. |
+|  |  | kedge/pack_v39/img/KEDGE_round11_build_in_pictures.md:98 | It must hang on its shaft, and a strip of paper must slide under it. |
 | `f_dm` | Question: The drill motor: is it too tight? | kedge/pack_v37/KEDGE_v37_after_the_print.pdf page 5 | Scrape the flat side inside the tube |
 | `f_dm_t` | Answer: Too tight: take off a little, try again | kedge/pack_v37/KEDGE_v37_after_the_print.pdf page 5 | Scrape the flat side inside the tube |
 | `f_dm_l` | Answer: Too loose | kedge/pack_v37/KEDGE_v37_after_the_print.pdf page 5 | Scrape the flat side inside the tube |
@@ -471,27 +471,27 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 |  |  | kedge/pack_v37/KEDGE_v37_after_the_print.pdf page 4 | Expect this one to be too tight. |
 | `f_hex_l` | Answer: Too loose | kedge/pack_v37/KEDGE_v37_after_the_print.pdf page 5 | Never hammer, the leg can split |
 |  |  | kedge/pack_v37/KEDGE_v37_after_the_print.pdf page 4 | Expect this one to be too tight. |
-| `f_cap` | Question: The cap: is it too tight? | kedge/pack_v39/img/KEDGE_round11_build_in_pictures.md:70 | That is 2 mm deeper than the outside of the body. |
+| `f_cap` | Question: The cap: is it too tight? | kedge/pack_v39/img/KEDGE_round11_build_in_pictures.md:72 | That is 2 mm deeper than the outside of the body. |
 |  |  | kedge/pack_v37/KEDGE_v37_after_the_print.pdf page 5 | File its two round feet, not the pockets |
-| `f_cap_t` | Answer: Too tight: take off a little, try again | kedge/pack_v39/img/KEDGE_round11_build_in_pictures.md:70 | That is 2 mm deeper than the outside of the body. |
+| `f_cap_t` | Answer: Too tight: take off a little, try again | kedge/pack_v39/img/KEDGE_round11_build_in_pictures.md:72 | That is 2 mm deeper than the outside of the body. |
 |  |  | kedge/pack_v37/KEDGE_v37_after_the_print.pdf page 5 | File its two round feet, not the pockets |
-| `f_cap_l` | Answer: Too loose | kedge/pack_v39/img/KEDGE_round11_build_in_pictures.md:70 | That is 2 mm deeper than the outside of the body. |
+| `f_cap_l` | Answer: Too loose | kedge/pack_v39/img/KEDGE_round11_build_in_pictures.md:72 | That is 2 mm deeper than the outside of the body. |
 |  |  | kedge/pack_v37/KEDGE_v37_after_the_print.pdf page 5 | File its two round feet, not the pockets |
 | `f_drill` | Question: The drill: is it too tight? | kedge/pack_v37/KEDGE_v37_after_the_print.pdf page 5 | Sand the tube where the support was |
 |  |  | kedge/pack_v37/KEDGE_v37_after_the_print.pdf page 3 | one goes 27 mm deep, up to a flat ring |
-|  |  | kedge/pack_v39/img/KEDGE_round11_build_in_pictures.md:62 | One small dimple is left, two are right. |
+|  |  | kedge/pack_v39/img/KEDGE_round11_build_in_pictures.md:64 | One small dimple is left, two are right. |
 | `f_drill_t` | Answer: Too tight: take off a little, try again | kedge/pack_v37/KEDGE_v37_after_the_print.pdf page 5 | Sand the tube where the support was |
 |  |  | kedge/pack_v37/KEDGE_v37_after_the_print.pdf page 3 | one goes 27 mm deep, up to a flat ring |
-|  |  | kedge/pack_v39/img/KEDGE_round11_build_in_pictures.md:62 | One small dimple is left, two are right. |
+|  |  | kedge/pack_v39/img/KEDGE_round11_build_in_pictures.md:64 | One small dimple is left, two are right. |
 | `f_drill_l` | Answer: Too loose | kedge/pack_v37/KEDGE_v37_after_the_print.pdf page 5 | Sand the tube where the support was |
 |  |  | kedge/pack_v37/KEDGE_v37_after_the_print.pdf page 3 | one goes 27 mm deep, up to a flat ring |
-|  |  | kedge/pack_v39/img/KEDGE_round11_build_in_pictures.md:62 | One small dimple is left, two are right. |
-| `f_clip` | Question: Does the wire stop after about 10 mm? | kedge/pack_v39/img/KEDGE_round11_build_in_pictures.md:170 | If it stops after 10 mm: |
-| `f_clip1` | Answer: The drill is not on all the way, or the groove is full | kedge/pack_v39/img/KEDGE_round11_build_in_pictures.md:170 | the drill is not pushed on all the way, or there is still support plastic in the groove |
+|  |  | kedge/pack_v39/img/KEDGE_round11_build_in_pictures.md:64 | One small dimple is left, two are right. |
+| `f_clip` | Question: Does the wire stop after about 10 mm? | kedge/pack_v39/img/KEDGE_round11_build_in_pictures.md:172 | If it stops after 10 mm: |
+| `f_clip1` | Answer: The drill is not on all the way, or the groove is full | kedge/pack_v39/img/KEDGE_round11_build_in_pictures.md:172 | the drill is not pushed on all the way, or there is still support plastic in the groove |
 |  |  | kedge/pack_v37/KEDGE_v37_after_the_print.pdf page 5 | Clean the groove, file the tip round, no jumbo clips |
 | `f_clip2` | Answer: Use a normal paperclip, wire about 1 mm | kedge/pack_v39/KEDGE_round11_run_sheet.pdf page 2 | NOT jumbo clips (1.2 to 1.3): they do not fit |
-|  |  | kedge/pack_v39/img/KEDGE_round11_build_in_pictures.md:170 | After about 40 mm it stops. |
-| `f_lid` | Answer: One of the round shafts stands wrong | kedge/pack_v39/img/KEDGE_round11_build_in_pictures.md:200 | one of the round shafts does not have its flat side up |
+|  |  | kedge/pack_v39/img/KEDGE_round11_build_in_pictures.md:172 | After about 40 mm it stops. |
+| `f_lid` | Answer: One of the round shafts stands wrong | kedge/pack_v39/img/KEDGE_round11_build_in_pictures.md:202 | one of the round shafts does not have its flat side up |
 |  |  | kedge/pack_v39/KEDGE_round11_run_sheet.pdf page 6 | tap key 1 or ! once more |
 | `pg1` | Question: Did you cut the thin lip off the edge that lay on the plate? | base/print_sets/BOOK_1_launcher_by_hand.pdf page 2 | Go round them once with the knife held at a slant, until your nail feels no lip. |
 | `pg1e` | Answer: Cut the lip off, nothing more | base/print_sets/BOOK_1_launcher_by_hand.pdf page 2 | Scrape, file and sand nothing else. |
@@ -539,11 +539,11 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 | `pi1` | Question: Put a cold insert on the ruler. Is it about 5 mm thick? | kedge/pack_v39/KEDGE_round11_run_sheet.pdf page 2 | FIRST hold one insert to a ruler. |
 |  |  | base/print_sets/BOOK_1_launcher_by_hand.pdf page 3 | About 5 mm wide: melt nothing in. |
 | `pi1y` | Answer: Stop. Do not melt it in | kedge/pack_v39/KEDGE_round11_run_sheet.pdf page 2 | insert melted into a 4 mm hole can split the part |
-|  |  | kedge/pack_v39/img/KEDGE_round11_build_in_pictures.md:76 | Then melt nothing in, and send the number in the chat. |
-| `pi2` | Question: Does the insert turn when you turn the screw? | kedge/pack_v39/img/KEDGE_round11_build_in_pictures.md:78 | a screw goes in straight by hand and the insert does not turn |
-| `pi3` | Answer: Heat it once more and let it cool under metal | kedge/pack_v39/img/KEDGE_round11_build_in_pictures.md:78 | soldering iron at 220 °C (280 °C for the black parts of the third build) |
-|  |  | kedge/pack_v39/img/KEDGE_round11_build_in_pictures.md:78 | hold something flat and metal on it for 10 seconds |
-| `pi4` | Question: Does it stand higher than it should? | kedge/pack_v39/img/KEDGE_round11_build_in_pictures.md:70 | That is 2 mm deeper than the outside of the body. |
+|  |  | kedge/pack_v39/img/KEDGE_round11_build_in_pictures.md:78 | Then melt nothing in, and send the number in the chat. |
+| `pi2` | Question: Does the insert turn when you turn the screw? | kedge/pack_v39/img/KEDGE_round11_build_in_pictures.md:80 | a screw goes in straight by hand and the insert does not turn |
+| `pi3` | Answer: Heat it once more and let it cool under metal | kedge/pack_v39/img/KEDGE_round11_build_in_pictures.md:80 | soldering iron at 220 °C (280 °C for the black parts of the third build) |
+|  |  | kedge/pack_v39/img/KEDGE_round11_build_in_pictures.md:80 | hold something flat and metal on it for 10 seconds |
+| `pi4` | Question: Does it stand higher than it should? | kedge/pack_v39/img/KEDGE_round11_build_in_pictures.md:72 | That is 2 mm deeper than the outside of the body. |
 | `pi5` | Answer: Warm it again and push it deeper | kedge/pack_v39/KEDGE_round11_run_sheet.pdf page 3 | the head of an M3 screw fits into the side pockets |
 | `pi6` | Answer: Crooked: soften it and set it straight | base/stages/4_launcher/img/4_launcher.md:35 | a screw half way in, the hot iron on the brass, pull the screw with pliers |
 | `pk1` | Question: Did the plastic split? | base/print_sets/BOOK_1_launcher_by_hand.pdf page 4 | It slips, or the plastic splits: stop. |
@@ -570,11 +570,11 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 |  |  | firmware/dart/WIRING.md:19 | Never have USB and the power loop plug in at the same time. |
 | `dk2e` | Answer: The plug was not in all the way | docs/build/ELECTRONICS_BUILD.md:836 | loop plug not making contact |
 |  |  | firmware/dart/WIRING.md:98 | there: it would short a cell |
-| `dk3` | Question: Do the two battery cells together show 7.4 to 8.4 volts? | kedge/pack_v39/KEDGE_round11_run_sheet.pdf page 4 | plus at pin 3 of the white 3-pin socket, minus at pin 1: 7.4 to 8.4 V |
+| `dk3` | Question: Do the two battery cells together show 7.4 to 8.4 volts? | kedge/pack_v39/KEDGE_round11_run_sheet.pdf page 5 | plus at pin 3 of the white 3-pin socket, minus at pin 1: 7.4 to 8.4 V |
 | `dk3n` | Question: Does it show 0, or a minus sign? | docs/build/ELECTRONICS_BUILD.md:837 | a cell in backwards, a contact not touching |
 | `dk3a` | Answer: A cell is the wrong way round or does not touch | docs/build/ELECTRONICS_BUILD.md:837 | cells out; check the spring and plates, cell direction (base forward) |
-|  |  | kedge/pack_v39/img/KEDGE_round11_build_in_pictures.md:138 | Cell 1 (front), flat end to the spring. |
-|  |  | kedge/pack_v39/img/KEDGE_round11_build_in_pictures.md:138 | over the whole rim: the rim is minus |
+|  |  | kedge/pack_v39/img/KEDGE_round11_build_in_pictures.md:140 | Cell 1 (front), flat end to the spring. |
+|  |  | kedge/pack_v39/img/KEDGE_round11_build_in_pictures.md:140 | over the whole rim: the rim is minus |
 | `dk4` | Question: Does the battery board give the same volts? | firmware/dart/WIRING.md:123 | loop socket pin 1 (red probe) to MP1584 IN- (black): 7.4 to 8.4 V, no minus sign |
 | `dk4n` | Answer: Wake the battery board | kedge/pack_v39/KEDGE_round11_run_sheet.pdf page 11 | Wake it with a 1 k resistor: hold it for one second between pin 1 of |
 |  |  | docs/build/ELECTRONICS_BUILD.md:663 | wake it: loop plug OUT, USB out |
@@ -682,7 +682,7 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 | `n_drv` | Answer: All wires are good: change the driver board | docs/build/ELECTRONICS_BUILD.md:281 | in hand (the third is a spare) |
 |  |  | firmware/dart/WIRING.md:104 | It must read 10 kilohm or more, or `OL`. |
 | `n_jam` | Answer: STOP at once. The motor pushes but cannot move | testkit/protocols/T3_righting.md:45 | A motor hums and nothing moves for 5 seconds: STOP. |
-|  |  | kedge/pack_v39/img/KEDGE_round11_build_in_pictures.md:261 | that breaks the gears. |
+|  |  | kedge/pack_v39/img/KEDGE_round11_build_in_pictures.md:263 | that breaks the gears. |
 | `n1` | Question: Drill arms: does the motor hum, or does the mA number jump up while you hold the key? | firmware/dart/BENCH_TEST.md:123 | `current` while it runs free: about 20 to 30 mA |
 |  |  | firmware/dart/BENCH_TEST.md:177 | expect 60 to 70 |
 |  |  | firmware/dart/BENCH_TEST.md:86 | `current` reads 0 to 5 mA |
@@ -725,9 +725,9 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 | `n3w1` | Answer: Wire 37 is open | kedge/pack_v39/wire_cut_list.csv:38 | XIAO D8,DRV#2 AIN1 |
 | `n3c` | Question: Second thin wire: does it beep? | kedge/pack_v39/wire_cut_list.csv:39 | XIAO D9,DRV#2 AIN2 |
 | `n3w2` | Answer: Wire 38 is open | kedge/pack_v39/wire_cut_list.csv:39 | XIAO D9,DRV#2 AIN2 |
-| `n4` | Question: Does something scrape or stick out at the dead drill? | kedge/pack_v39/KEDGE_round11_run_sheet.pdf page 5 | may stick out past the auger |
-| `n4y` | Answer: Something rubs in the drill | kedge/pack_v39/img/KEDGE_round11_build_in_pictures.md:277 | lift the end of the paperclip out of its slot with a knife tip |
-|  |  | kedge/pack_v39/img/KEDGE_round11_build_in_pictures.md:182 | the nut slips into a six-sided hole inside the drill |
+| `n4` | Question: Does something scrape or stick out at the dead drill? | kedge/pack_v39/KEDGE_round11_run_sheet.pdf page 6 | may stick out past the auger |
+| `n4y` | Answer: Something rubs in the drill | kedge/pack_v39/img/KEDGE_round11_build_in_pictures.md:279 | lift the end of the paperclip out of its slot with a knife tip |
+|  |  | kedge/pack_v39/img/KEDGE_round11_build_in_pictures.md:184 | the nut slips into a six-sided hole inside the drill |
 | `n4n` | Answer: Its own two wires | firmware/dart/FAILURE_MODES.md:16 | both share one wire pair and one reading |
 |  |  | firmware/dart/BENCH_TEST.md:323 | A wire with a cut or a flat spot at the slot: replace it. |
 | `r1` | Answer: Swap wires 39 and 40 | firmware/dart/WIRING.md:177 | swap that motor's two wires at its driver (39 / 40, or 41 / 42) |
@@ -739,12 +739,12 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 |  |  | firmware/dart/BENCH_TEST.md:175 | on BOTH drills the ridges must seem to crawl |
 | `r4` | Answer: Swap only that drill's two wires | firmware/dart/WIRING.md:173 | Only one wrong: battery unplugged, swap that drill's own two wires at AOUT1 / AOUT2. |
 |  |  | firmware/dart/WIRING.md:122 | DRV#2 AOUT1 holds the RIGHT drill's red and the LEFT drill's black. |
-|  |  | kedge/pack_v39/img/KEDGE_round11_build_in_pictures.md:62 | One small dimple is left, two are right. |
+|  |  | kedge/pack_v39/img/KEDGE_round11_build_in_pictures.md:64 | One small dimple is left, two are right. |
 | `r5` | Question: Hold key 3. Do the ridges of BOTH drills crawl from the point toward the motor? | firmware/dart/BENCH_TEST.md:176 | from the sharp tip toward the motor |
 | `r5y` | Answer: The drills are right | firmware/dart/WIRING.md:13 | **LEFT is your left when the NOSE POINTS AT YOU.** |
 | `r5n` | Answer: Look at each drill alone | kedge/pack_v39/KEDGE_round11_run_sheet.pdf page 11 | One is wrong? Count the dimples first: one = left, two = right. |
 | `ds1` | Question: Did it stop because it reached its end? | firmware/dart/README.md:109 | A motor driven into an end stop stops on stall. |
-|  |  | kedge/pack_v39/img/KEDGE_round11_build_in_pictures.md:256 | Swing both arms down until they stop (about 50 degrees) |
+|  |  | kedge/pack_v39/img/KEDGE_round11_build_in_pictures.md:258 | Swing both arms down until they stop (about 50 degrees) |
 | `ds1y` | Answer: This is normal | firmware/dart/README.md:109 | A motor driven into an end stop stops on stall. |
 | `ds2` | Question: Does the page go away or start again from the beginning? | firmware/dart/kedge_dart/kedge_logic.h:670 | ev("boot, motors off") |
 | `ds3` | Question: Does it always stop after about 2 seconds? | firmware/dart/README.md:108 | a total hold cap (8 s, 2 s without the |
@@ -855,45 +855,45 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 | `w_pj` | Question: Look from outside: are the arms folded along the body? | firmware/dart/FAILURE_MODES.md:23 | if they are in fact folded: STOP, hold `!` until they stop by themselves |
 | `w_pjy` | Answer: They are up. Tell the dart | firmware/dart/FAILURE_MODES.md:23 | if they are in fact folded: STOP, hold `!` until they stop by themselves |
 | `w_pjn` | Answer: The soil holds the arms | firmware/dart/FAILURE_MODES.md:23 | Pods held in the soil on the way up |
-|  |  | kedge/pack_v39/img/KEDGE_round11_build_in_pictures.md:261 | **Do not swing them by hand any more, that breaks the gears.** |
+|  |  | kedge/pack_v39/img/KEDGE_round11_build_in_pictures.md:263 | **Do not swing them by hand any more, that breaks the gears.** |
 | `w_wd` | Answer: The program hung and started again | firmware/dart/FAILURE_MODES.md:63 | restarts with motors off, fault `WATCHDOG` |
 |  |  | firmware/dart/FAILURE_MODES.md:63 | `/stop`, look at `reset` |
 | `w_seq` | Answer: It took too long | firmware/dart/kedge_dart/kedge_logic.h:37 | sequence time limit |
 |  |  | firmware/dart/BENCH_TEST.md:254 | try again on softer |
-| `ml1` | Question: Is the motor inside already? | kedge/pack_v39/img/KEDGE_round11_build_in_pictures.md:261 | **Do not swing them by hand any more, that breaks the gears.** |
-| `ml1n` | Answer: Free it by hand | kedge/pack_v39/img/KEDGE_round11_build_in_pictures.md:232 | the two ears into the gaps at the front |
-|  |  | kedge/pack_v39/img/KEDGE_round11_build_in_pictures.md:257 | until it lies almost straight out in front |
+| `ml1` | Question: Is the motor inside already? | kedge/pack_v39/img/KEDGE_round11_build_in_pictures.md:263 | **Do not swing them by hand any more, that breaks the gears.** |
+| `ml1n` | Answer: Free it by hand | kedge/pack_v39/img/KEDGE_round11_build_in_pictures.md:234 | the two ears into the gaps at the front |
+|  |  | kedge/pack_v39/img/KEDGE_round11_build_in_pictures.md:259 | until it lies almost straight out in front |
 | `ml2` | Question: Is something in its way? | firmware/dart/FAILURE_MODES.md:24 | free it, then `@` until it stops |
 | `ml2y` | Answer: Take it out, then fold the leg with the motor | firmware/dart/FAILURE_MODES.md:24 | free it, then `@` until it stops |
 |  |  | testkit/protocols/T3_righting.md:16 | The leg swings 12 cm out over the nose. |
 | `ml3` | Question: Does the battery show more than 7 volts? | firmware/dart/FAILURE_MODES.md:25 | about 8 s at 8 V, 16 s at 6.6 V, calculated |
 |  |  | testkit/protocols/T3_righting.md:38 | Charge when the page shows under 7.0 V. |
-| `ml4` | Answer: Look at the leg motor | kedge/pack_v39/img/KEDGE_round11_build_in_pictures.md:268 | Leg, one side after the other: cap off |
+| `ml4` | Answer: Look at the leg motor | kedge/pack_v39/img/KEDGE_round11_build_in_pictures.md:270 | Leg, one side after the other: cap off |
 |  |  | testkit/protocols/T3_righting.md:45 | A motor hums and nothing moves for 5 seconds: STOP. |
 | `mk1` | Question: Loop plug out: can you move the leg easily with one finger? | testkit/protocols/T3_righting.md:28 | Loose on its motor: two new small couplers |
 | `mk1y` | Answer: Two new small six sided pieces | kedge/pack_v39/KEDGE_round11_run_sheet.pdf page 11 | are meant to slip on the motor's shaft and save the motor |
-|  |  | kedge/pack_v39/img/KEDGE_round11_build_in_pictures.md:268 | Turn that screw 3 or 4 turns into the six-sided piece. |
-|  |  | kedge/pack_v39/img/KEDGE_round11_build_in_pictures.md:48 | two are spares |
-| `mk1n` | Answer: That is right | kedge/pack_v39/KEDGE_round11_run_sheet.pdf page 6 | hold key @ until it lies down |
+|  |  | kedge/pack_v39/img/KEDGE_round11_build_in_pictures.md:270 | Turn that screw 3 or 4 turns into the six-sided piece. |
+|  |  | kedge/pack_v39/img/KEDGE_round11_build_in_pictures.md:50 | two are spares |
+| `mk1n` | Answer: That is right | kedge/pack_v39/KEDGE_round11_run_sheet.pdf page 7 | hold key @ until it lies down |
 | `mw1` | Question: Is it the drill on the arm, or the arm on the body? | kedge/pack_v37/KEDGE_v37_after_the_print.pdf page 4 | Each drill on its arm, left on left, right on right. |
 | `mw2` | Question: Is the play more than about half a millimetre? | kedge/pack_v37/KEDGE_v37_after_the_print.pdf page 5 | Up to 0.4 is right |
-|  |  | kedge/pack_v39/KEDGE_round11_run_sheet.pdf page 5 | it moves about 0.5 mm and stops |
+|  |  | kedge/pack_v39/KEDGE_round11_run_sheet.pdf page 6 | it moves about 0.5 mm and stops |
 | `mw2n` | Answer: That is right | kedge/pack_v37/KEDGE_v37_after_the_print.pdf page 4 | It must turn easily. |
-| `mw2y` | Answer: Look inside: nut, insert, paperclip | kedge/pack_v39/img/KEDGE_round11_build_in_pictures.md:182 | Tighten both: |
-|  |  | kedge/pack_v39/img/KEDGE_round11_build_in_pictures.md:182 | the nut slips into a six-sided hole inside the drill |
-| `mw3` | Answer: The arm wobbles on the body | kedge/pack_v39/img/KEDGE_round11_build_in_pictures.md:188 | the cap lies flat on the body and the arm still swings |
+| `mw2y` | Answer: Look inside: nut, insert, paperclip | kedge/pack_v39/img/KEDGE_round11_build_in_pictures.md:184 | Tighten both: |
+|  |  | kedge/pack_v39/img/KEDGE_round11_build_in_pictures.md:184 | the nut slips into a six-sided hole inside the drill |
+| `mw3` | Answer: The arm wobbles on the body | kedge/pack_v39/img/KEDGE_round11_build_in_pictures.md:190 | the cap lies flat on the body and the arm still swings |
 |  |  | kedge/pack_v37/KEDGE_v37_after_the_print.pdf page 5 | Arm on the round shaft |
 | `mw4` | Answer: Does the point run in a circle? Then it is bent | docs/build/ELECTRONICS_BUILD.md:294 | 2 used + 1 spare |
-| `mo1` | Answer: The paperclip is not in its groove | kedge/pack_v39/img/KEDGE_round11_build_in_pictures.md:166 | **The paperclip** stops the drill from coming off. |
-|  |  | kedge/pack_v39/KEDGE_round11_run_sheet.pdf page 5 | it moves about 0.5 mm and stops |
+| `mo1` | Answer: The paperclip is not in its groove | kedge/pack_v39/img/KEDGE_round11_build_in_pictures.md:168 | **The paperclip** stops the drill from coming off. |
+|  |  | kedge/pack_v39/KEDGE_round11_run_sheet.pdf page 6 | it moves about 0.5 mm and stops |
 | `mc1` | Question: Are the drills from the new files (round 10) on the first plastic body? | kedge/pack_v39/img/KEDGE_round11_build_in_pictures.md:3 | The new drills only fit the new body. |
 | `mc1y` | Answer: They do not belong together | kedge/pack_v39/img/KEDGE_round11_build_in_pictures.md:3 | Do not put them on the first plastic body. |
 | `mc2` | Answer: File a slope on the two rear corners of the body | kedge/pack_v37/KEDGE_v37_after_the_print.pdf page 3 | 3 mm off at the edge toward the nose, nothing any more 7 mm |
 |  |  | kedge/pack_v39/KEDGE_round11_run_sheet.pdf page 3 | Do not file the two rear corners of the new frame |
-| `ma1` | Question: Is the motor inside already? | kedge/pack_v39/img/KEDGE_round11_build_in_pictures.md:261 | **Do not swing them by hand any more, that breaks the gears.** |
+| `ma1` | Question: Is the motor inside already? | kedge/pack_v39/img/KEDGE_round11_build_in_pictures.md:263 | **Do not swing them by hand any more, that breaks the gears.** |
 | `ma1n` | Answer: Look at the cap and the shaft | kedge/pack_v37/KEDGE_v37_after_the_print.pdf page 5 | File its two round feet, not the pockets |
-|  |  | kedge/pack_v39/img/KEDGE_round11_build_in_pictures.md:104 | not more than 10.4 |
-|  |  | kedge/pack_v39/img/KEDGE_round11_build_in_pictures.md:256 | Swing both arms down until they stop (about 50 degrees) |
+|  |  | kedge/pack_v39/img/KEDGE_round11_build_in_pictures.md:106 | not more than 10.4 |
+|  |  | kedge/pack_v39/img/KEDGE_round11_build_in_pictures.md:258 | Swing both arms down until they stop (about 50 degrees) |
 | `ma2` | Question: Does the dart lie on a table? | firmware/dart/BENCH_TEST.md:125 | Lift the dart off the table for this |
 | `ma2y` | Answer: Hold the dart up by its body | firmware/dart/BENCH_TEST.md:125 | Lift the dart off the table for this |
 | `ma3` | Answer: Look for what blocks it | firmware/dart/BENCH_TEST.md:322 | must bow freely and not be tight with the pod down |
@@ -902,17 +902,17 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 | `mh1n` | Answer: Print the two thick round shafts again | firmware/dart/BENCH_TEST.md:170 | print the two couplers again |
 |  |  | firmware/dart/BENCH_TEST.md:166 | 1.5 g each to print again |
 | `mr1` | Question: Is the dart in the ground with a tight rope? | docs/safety/EMERGENCY_CARD.md:21 | Never cut it: the dart is OUT there, and the rope flies back at you. |
-| `mr2` | Answer: Thread it round the post | kedge/pack_v39/img/KEDGE_round11_build_in_pictures.md:214 | Push the free end of the ring into the left hole and keep following the curve until it comes out on the right. |
-|  |  | kedge/pack_v39/img/KEDGE_round11_build_in_pictures.md:212 | You need thin rope, up to about 1.5 mm. |
+| `mr2` | Answer: Thread it round the post | kedge/pack_v39/img/KEDGE_round11_build_in_pictures.md:216 | Push the free end of the ring into the left hole and keep following the curve until it comes out on the right. |
+|  |  | kedge/pack_v39/img/KEDGE_round11_build_in_pictures.md:214 | You need thin rope, up to about 1.5 mm. |
 | `mr3` | Answer: Is the rope frayed? Take a new piece | kedge/pack_v39/KEDGE_round11_run_sheet.pdf page 6 | saw back and forth 20 times |
-|  |  | kedge/pack_v39/img/KEDGE_round11_build_in_pictures.md:222 | On the test dart pull no more than 4 kg. |
-| `mn1` | Answer: Push it on until it clicks | kedge/pack_v39/img/KEDGE_round11_build_in_pictures.md:246 | Push it on until it clicks, a firm pull takes it off again. |
+|  |  | kedge/pack_v39/img/KEDGE_round11_build_in_pictures.md:224 | On the test dart pull no more than 4 kg. |
+| `mn1` | Answer: Push it on until it clicks | kedge/pack_v39/img/KEDGE_round11_build_in_pictures.md:248 | Push it on until it clicks, a firm pull takes it off again. |
 |  |  | kedge/pack_v39/img/KEDGE_round11_fit_test_sheet.md:62 | it clicks, holds when you pull a little |
-| `mt1` | Question: Are the two soft battery clamps in? | kedge/pack_v39/img/KEDGE_round11_build_in_pictures.md:138 | **Right when** nothing rattles. |
-| `mt1n` | Answer: Then a rattle is normal | kedge/pack_v39/img/KEDGE_round11_build_in_pictures.md:258 | The empty trays and the card rolls may rattle a little |
+| `mt1` | Question: Are the two soft battery clamps in? | kedge/pack_v39/img/KEDGE_round11_build_in_pictures.md:140 | **Right when** nothing rattles. |
+| `mt1n` | Answer: Then a rattle is normal | kedge/pack_v39/img/KEDGE_round11_build_in_pictures.md:260 | The empty trays and the card rolls may rattle a little |
 |  |  | docs/build/START_HERE.md:51 | the dart's rubbery nose and two battery clamps |
-| `mt2` | Answer: Find it before the dart flies | kedge/pack_v39/img/KEDGE_round11_build_in_pictures.md:138 | push it down between cell and wall, then outward under the lip into its seat |
-|  |  | kedge/pack_v39/img/KEDGE_round11_build_in_pictures.md:258 | Everything else sits firm. |
+| `mt2` | Answer: Find it before the dart flies | kedge/pack_v39/img/KEDGE_round11_build_in_pictures.md:140 | push it down between cell and wall, then outward under the lip into its seat |
+|  |  | kedge/pack_v39/img/KEDGE_round11_build_in_pictures.md:260 | Everything else sits firm. |
 | `L1` | Question: Are any springs on the launcher now? | base/print_sets/HOW_TO_BUILD_2_motor_side.pdf page 6 | From the moment the draw begins the |
 | `L1_s` | Red page: First make it safe | base/print_sets/HOW_TO_BUILD_2_motor_side.pdf page 6 | From the moment the draw begins the |
 |  |  | docs/safety/TEST_DAY_CARD_MOTOR.md:28 | Now look from 3 m behind: is the sled at the FRONT? |
@@ -1769,9 +1769,9 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 | `ev_b1n` | Answer: Melt none in. Use tape tonight | docs/build/dart_one_evening/DART_ONE_EVENING.pdf page 2 | about 5 mm wide, melt none and use |
 |  |  | kedge/pack_v39/KEDGE_round11_run_sheet.pdf page 2 | insert melted into a 4 mm hole can split the part |
 | `ev_b2` | Question: Is the iron at 220 °C and does the insert stand straight on its hole? | docs/build/dart_one_evening/DART_ONE_EVENING.pdf page 2 | 220 °C |
-| `ev_b2n` | Answer: 220 °C, straight, almost no force | kedge/pack_v39/img/KEDGE_round11_build_in_pictures.md:78 | soldering iron at 220 °C (280 °C for the black parts of the third build) |
-|  |  | kedge/pack_v39/img/KEDGE_round11_build_in_pictures.md:78 | hold something flat and metal on it for 10 seconds |
-| `ev_b3` | Answer: Now look how it sits | kedge/pack_v39/img/KEDGE_round11_build_in_pictures.md:70 | That is 2 mm deeper than the outside of the body. |
+| `ev_b2n` | Answer: 220 °C, straight, almost no force | kedge/pack_v39/img/KEDGE_round11_build_in_pictures.md:80 | soldering iron at 220 °C (280 °C for the black parts of the third build) |
+|  |  | kedge/pack_v39/img/KEDGE_round11_build_in_pictures.md:80 | hold something flat and metal on it for 10 seconds |
+| `ev_b3` | Answer: Now look how it sits | kedge/pack_v39/img/KEDGE_round11_build_in_pictures.md:72 | That is 2 mm deeper than the outside of the body. |
 | `ev_k1` | Answer: Tape over the lid, build on | docs/build/dart_one_evening/DART_ONE_EVENING.pdf page 2 | tape over the lid, build on |
 |  |  | kedge/pack_v37/KEDGE_v37_after_the_print.pdf page 5 | If something snaps, keep the piece and photograph the broken face. |
 | `ev_k2` | Answer: Leave both trays out tonight | docs/build/dart_one_evening/DART_ONE_EVENING.pdf page 2 | leave both trays out tonight, nothing else needs them |
@@ -1798,18 +1798,18 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 | `ev_c1` | Question: Is the drill pushed all the way onto its arm? | docs/build/dart_one_evening/DART_ONE_EVENING.pdf page 2 | Drill onto its arm until it stops, then push the |
 | `ev_c1n` | Answer: First the drill, then the wire | docs/build/dart_one_evening/REHEARSAL.md:12 | 27 mm deep in each drill |
 |  |  | docs/build/dart_one_evening/DART_ONE_EVENING.pdf page 2 | Drill onto its arm until it stops, then push the |
-| `ev_c2` | Question: Does the wire go in about 10 mm and then stop? | kedge/pack_v39/img/KEDGE_round11_build_in_pictures.md:170 | If it stops after 10 mm: |
-| `ev_c3` | Answer: Clean the small hole | kedge/pack_v39/img/KEDGE_round11_build_in_pictures.md:170 | If it stops after 10 mm: |
+| `ev_c2` | Question: Does the wire go in about 10 mm and then stop? | kedge/pack_v39/img/KEDGE_round11_build_in_pictures.md:172 | If it stops after 10 mm: |
+| `ev_c3` | Answer: Clean the small hole | kedge/pack_v39/img/KEDGE_round11_build_in_pictures.md:172 | If it stops after 10 mm: |
 |  |  | docs/build/dart_one_evening/DART_ONE_EVENING.pdf page 2 | must turn, but not come off |
 | `ev_g1` | Question: Did you lay the leg in from above, its two ears in the gaps at the front? | docs/build/dart_one_evening/DART_ONE_EVENING.pdf page 2 | Lay it down from above. |
-|  |  | kedge/pack_v39/img/KEDGE_round11_build_in_pictures.md:232 | the two ears into the gaps at the front |
+|  |  | kedge/pack_v39/img/KEDGE_round11_build_in_pictures.md:234 | the two ears into the gaps at the front |
 | `ev_g1n` | Answer: Caps off, leg out, once more | docs/build/dart_one_evening/DART_ONE_EVENING.pdf page 2 | Lay it down from above. |
-|  |  | kedge/pack_v39/img/KEDGE_round11_build_in_pictures.md:232 | the two ears into the gaps at the front |
+|  |  | kedge/pack_v39/img/KEDGE_round11_build_in_pictures.md:234 | the two ears into the gaps at the front |
 | `ev_g2` | Question: Did both six-sided pieces go in with a firm thumb push? | docs/build/dart_one_evening/DART_ONE_EVENING.pdf page 2 | sided piece through the leg with a screw as |
 |  |  | docs/build/dart_one_evening/DART_ONE_EVENING.pdf page 2 | six-sided piece in the leg, arm on its |
 | `ev_g2n` | Answer: Scrape the hole, file the piece | kedge/pack_v37/KEDGE_v37_after_the_print.pdf page 5 | firm thumb push |
 | `ev_g3` | Question: Take both caps off. Does the leg swing freely now? | docs/build/dart_one_evening/DART_ONE_EVENING.pdf page 2 | over the nose and back. |
-| `ev_g3y` | Answer: A cap presses on it | kedge/pack_v39/img/KEDGE_round11_build_in_pictures.md:70 | That is 2 mm deeper than the outside of the body. |
+| `ev_g3y` | Answer: A cap presses on it | kedge/pack_v39/img/KEDGE_round11_build_in_pictures.md:72 | That is 2 mm deeper than the outside of the body. |
 |  |  | docs/build/dart_one_evening/REHEARSAL.md:21 | feet of the caps |
 | `ev_g3n` | Answer: Find the shiny spot, file only there | docs/build/dart_one_evening/DART_ONE_EVENING.pdf page 2 | find the shiny spot, file there |
 |  |  | docs/build/dart_one_evening/DART_ONE_EVENING.pdf page 2 | everything else can be built and swung |
@@ -2188,8 +2188,8 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 |  |  | docs/review/attack_smart_rover/WEBCAM_PAGE.md:9 | at 25 cm and 30 degrees the program was blind half of the time |
 | `wd_test` | Answer: Do not trust it today | docs/review/attack_smart_rover/WEBCAM_PAGE.md:17 | Drive 20 seconds on firm ground: the screen must say **MOVING** all the time. |
 |  |  | docs/review/attack_smart_rover/WEBCAM_PAGE.md:18 | Do not trust it today. |
-| `ev_d0` | Question: Is a motor already inside the dart? | kedge/pack_v39/img/KEDGE_round11_build_in_pictures.md:261 | **Do not swing them by hand any more, that breaks the gears.** |
-| `ev_g0` | Question: Is a motor already inside the dart? | kedge/pack_v39/img/KEDGE_round11_build_in_pictures.md:261 | **Do not swing them by hand any more, that breaks the gears.** |
+| `ev_d0` | Question: Is a motor already inside the dart? | kedge/pack_v39/img/KEDGE_round11_build_in_pictures.md:263 | **Do not swing them by hand any more, that breaks the gears.** |
+| `ev_g0` | Question: Is a motor already inside the dart? | kedge/pack_v39/img/KEDGE_round11_build_in_pictures.md:263 | **Do not swing them by hand any more, that breaks the gears.** |
 | `alike` | Answer: Two things look alike: mark these six today | docs/review/attack_dart11/LOOK_ALIKES.md:9 | **Plastic dart body / strong black body** |
 |  |  | docs/review/attack_dart11/LOOK_ALIKES.md:9 | every part of one fits the other |
 |  |  | docs/review/attack_dart11/LOOK_ALIKES.md:10 | **ON plug's socket (2 pins) / charge socket (3 pins)** |

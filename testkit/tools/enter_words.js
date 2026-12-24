@@ -81,7 +81,8 @@ const TESTS = {
     safe: ["Glasses on. Legs apart, the stick lets go suddenly.", "Nobody behind you, no wall behind you.", "Never over 15 kg. Over 5 kg an adult is there.", "Beside the cord, never in line. No nylon. An adult knows that no cable lies there."],
     spoils: ["The cord sat too high on the stick", "I pulled upwards, not level", "The hole was wide, the stick wobbled"],
     rows: [["Stick", {}, 10]],
-    flow: [{ do: v => ({ title: "Pull " + v.nr, lines: ["Fresh spot, half a metre from every hole and foot mark.", "Stick in to the ring. Cord right at the ground.", "Pull level and slowly."], stop: "Glasses on. Nobody behind you. Stop at " + num(v.limit_kg) + " kg.", pace: true, done: "The pull is over" }) },
+    flow: [{ num: "guess", q: v => ["Your own guess first", "How many kg will the stick hold in this ground? Then you see ours."], when: v => !v._guessed },
+      { do: v => ({ title: "Pull " + v.nr, lines: ["Fresh spot, half a metre from every hole and foot mark.", "Stick in to the ring. Cord right at the ground.", "Pull level and slowly."], stop: "Glasses on. Nobody behind you. Stop at " + num(v.limit_kg) + " kg.", pace: true, done: "The pull is over" }) },
       { pick: "stopped_by", q: "How did it end?" }, { num: "peak_kg" }]
   },
   T1: {
@@ -115,6 +116,7 @@ const TESTS = {
     gate: { title: "Before the first pull today", ticks: ["The line pull test is passed.", "The plough weighs the same as the dart, 5 g apart at most.", "Glasses on. Nobody stands in line with the rope: the anchor can fly back.", "The cord goes round the stake. I pull from the side."] },
     rows: [["Dart", { anchor: "dart", leg: "on" }, 10], ["Plough", { anchor: "plough", leg: "none" }, 10], ["Scoop", { anchor: "scoop", leg: "none" }, 10, "sand_dry"]],     /* the last word: only in this soil */
     flow: [
+      { num: "guess", q: v => ["Your own guess first", (v.anchor === "dart" ? "The dart" : v.anchor === "scoop" ? "The scoop" : "The plough") + ": the highest number of the whole pull in kg? Then you see ours."], when: v => !v._guessed },
       { do: v => v.anchor === "dart" ? { title: "The dart", spot: true, lines: ["Fresh spot, half a metre from every old track.", "Drill it in, with the rope pull that worked best in the test of the drills.", "Do not pull yet."], done: "It is drilled in, or it gave up" }
         : v.anchor === "scoop" ? { title: "The scoop", spot: true, lines: ["Fresh spot, half a metre from every old track.", "Lay it flat, the nose towards the scale.", "Coins taped on near the nose, always the same."], done: "It lies there" }
         : { title: "The plough", spot: true, lines: ["Fresh spot, half a metre from every old track.", "Lay it flat, the point towards the scale.", "Its arm always in the same hole."], done: "It lies there" } },

@@ -122,7 +122,7 @@ PAPER = {
         dict(title="Hooks and wire of each spring, before and after", head=["Spring 1", "Spring 2", "Spring 3"], w=[60.7, 60.7, 60.6], h=48, rows=[["", "", ""]])]),
 }
 # which columns of schema.json have no place of their own on the paper (they go into the note, or the page fills them)
-NOT_ON_PAPER = {"nr", "film", "note", "left_out", "why_left_out", "odd_ok", "row_id", "who", "entered", "asked", "changed"}
+NOT_ON_PAPER = {"nr", "guess", "film", "note", "left_out", "why_left_out", "odd_ok", "row_id", "who", "entered", "asked", "changed"}
 
 
 # ------------------------------------------------------------------------------------------------ the words

@@ -518,6 +518,7 @@ const JUDGE = {
     out.row = [rng, w ? range(w[0], w[1], kgf) + " kg" : "none"];
     if (w && Math.abs(k - 1) > 0.02) out.more.push("The sheet says " + range(KG(o.want[1]), KG(o.want[2]), kgf) + " kg for a stick 20 mm thick. Yours is " + o.g[0].stick_mm + " mm, so its range is " + range(w[0], w[1], kgf) + " kg.");
     if (!one) out.more.push("You used different sticks. All pulls are turned into a stick 20 mm thick, 100 mm deep.");
+    { const g = b.mine.filter(r => r.guess)[0]; if (g) out.more.unshift("Your own guess was " + g.guess + " kg."); }
     if (o.soil_wrong) out.more.push("The soil here is not what the sums took. Do not trust their pull for the dart in this ground, trust T2.");
     const d = groups(o.g, "date").filter(q => q[0][0]);
     if (d.length > 1) out.more.push("Middle pull by day: " + d.map(q => nice(q[0][0]) + " " + kgf(median(q[1].map(r => rightKg(A.R.T0, r.peak_kg)))) + " kg").join(", ") + ".");
@@ -540,6 +541,7 @@ const JUDGE = {
       if (d.nose.n >= 3) out.more.push("The nose came up first in " + d.nose.k + " of " + d.nose.n + " pulls. The sums expect that nearly always" + (d.nose.wilson[1] < 0.5 ? ", so their picture of how it lets go is wrong." : "."));
     } else if (d) { out.say = "The dart has not held anything yet: " + plural(d.n, "tries") + " without a pull. They count as 0."; out.row = ["no pull yet", ""]; }
     else { out.say = "The plough holds " + text(q) + ". There is no pull with the dart yet."; out.row = ["plough only", ""]; }
+    { const g = ["dart", "plough", "scoop"].map(a => [a, b.mine.filter(r => r.guess && r.anchor === a)[0]]).filter(x => x[1]); if (g.length) out.more.unshift("Your own guess: " + g.map(x => x[0] + " " + x[1].guess + " kg").join(", ") + "."); }
     const miss = b.mine.filter(r => r.left_out !== "yes" && kindOf("T2", r) === "half").length;
     out.miss = miss;
     if (miss) out.more.push("Number 1 is still missing for " + plural(miss, "pulls") + ". Until it is read from the film, the sum uses number 2 for that anchor.");
@@ -782,7 +784,7 @@ const SCREENS = {
       else put(el("p", { id: "left" }, el("b", { text: "All " + b.goal + " " + c.unit + " are done." }), " Do not add more until it looks nicer. A new round on a new day is a new test."));
     } else {
       put(el("div", { "class": "grp" }, el("h1", { text: T.q }), el("p", { text: (c.now || T.now) + (T.time ? " About " + T.time.replace(/^about /, "") + "." : "") })));
-      const w = id === "T2" || id === "T9" ? predictionTable(id) : null;
+      const w = id === "T2" || id === "T9" ? el("p", { text: "First you type your own guess. Then you see ours." }) : null;
       if (known && b.mine.length) put(el("p", { text: "Not enough yet for a result." }));
       put(rings(id, part, b, { next }), w);
     }
@@ -905,10 +907,6 @@ function tries(id, part, b) {
   })));
 }
 function settingsText(id, part, v) { const t = test(id); return (cfg(id, part).setup || []).map(n => col(t, n)).filter(c => v[c.name]).map(c => c.label.split(":")[0].split(",")[0] + (/:/.test(c.label) && c.name !== "limit_kg" ? ", " + c.label.split(":")[1].trim() : "") + ": " + say(c, v[c.name]) + (c.unit ? " " + c.unit : "")).join(". ") + "."; }
-function predictionTable(id) {
-  const m = id === "T2" ? P.MODEL.pull_n : P.MODEL.stick_n;
-  return el("div", { "class": "sheet" }, el("h2", { text: "What we predict" }), el("p", { text: (id === "T2" ? "For the dart, before it has moved 5 cm. Worked out and fixed on 23 December 2026, before the first pull." : "For a stick 20 mm thick, 100 mm deep. Worked out and fixed on 24 December 2026, before the first pull.") }), el("table", {}, Object.keys(m).map(k => el("tr", {}, el("th", { scope: "row", style: "width:50%", text: cap(SOIL_SHORT[k]) }), el("td", { text: range(KG(m[k][1]), KG(m[k][2]), kgf) + " kg" + (m[k][0] ? ", best guess " + kgf(KG(m[k][0])) : "") })))));
-}
 
 /* ---- begin: soil, settings, the ticks of the day, then the try */
 function begin(id, part) {
@@ -925,7 +923,7 @@ function begin(id, part) {
   if (id === "T6" && part === "speed" && l.set._load === undefined) d.v._load = undefined;
   c.flow.forEach(s => { const n = s.num; if (typeof n === "string" && !(n in l.set)) d.v[n] = ""; });      /* every number is read anew */
   d.v.nr = nextNr(t, part, d.v);
-  if (id[0] === "S") { const g = l.all.filter(r => r.guess)[0]; if (g) { d.v.guess = g.guess; d.v._guessed = true; d.set.push("guess"); } }      /* one own guess for each kind of try, typed before its first one */
+  if (id[0] === "S" || id === "T2" || id === "T9") { const g = l.all.filter(r => r.guess)[0]; if (g) { d.v.guess = g.guess; d.v._guessed = true; d.set.push("guess"); } }      /* one own guess for each kind of try, typed before its first one */
   d.asked = id === "S1" ? "pull " + spotNr(b) : id === "T2" || (id === "T1" && part === "dart") ? "spot " + spotNr(b) : id === "T6" && part !== "lift" ? (part === "speed" ? "load " + (l.set._load || "0") : "tow " + l.set._tow) : id === "T3" ? "line " + (b.lines.reduce((a, q) => a + q.done.length, 0) + 1) : "";
   d.i = -1; data.draft = d; step(1, true);
 }

@@ -35,7 +35,7 @@ let no = 0, checks = 0; const ok = (x, w) => { checks++; assert(x, w); }, is = (
     ok(await p.evaluate(() => document.getElementById("app").firstElementChild.id === "kilos"), id + part + ": stop kilos are not the first line"); ok(/^Stop|^No pull/.test(await txt(p, "#kilos")), id + part);
   }
   /* no prediction of a small test before an own guess */
-  for (const id of ["S1", "S2", "S3", "S4"]) { await p.evaluate(id => { at = { s: "test", id, part: "" }; render(); }, id); ok(!/predict|expect/i.test(await p.evaluate(() => document.getElementById("app").textContent)), id + " shows a prediction before the guess"); await fits(p, id); }
+  for (const id of ["S1", "S2", "S3", "S4", "T2", "T9"]) { await p.evaluate(id => { at = { s: "test", id, part: "" }; render(); }, id); ok(!/predicted|we predict|expect/i.test(await p.evaluate(() => document.getElementById("app").textContent)), id + " shows a prediction before the guess"); await fits(p, id); }
 
   /* ---- 2. S1 as a thumb does it, with the phone locked half way */
   await home(p); await p.tap("#go_S1"); await shot(p, "S1_start"); await p.tap("#go");

@@ -44,7 +44,7 @@ In this order. The times are guesses, nobody has done the tests yet.
 | S3 | The small screw by hand: does it hold 2.5 kg? | `docs/next_version/set_before/TEST_SHEET.pdf`, part 1 | print the slide, try the long point, or stop |
 | S4 | Does the hand winch pull the stuck cart out? | `docs/next_version/winch_rescue/WINCH_RESCUE.pdf` | it works, it does not, five more pulls, or first cure the hand that pushes the cart |
 
-- **Your guess comes first.** Before the first try of every kind the page asks what you think. Only then it shows our prediction. In T2 and T9 the prediction still stands there from the start, as before.
+- **Your guess comes first.** Before the first try of every kind the page asks what you think. Only then it shows our prediction. The same in T2 and T9.
 - A number outside the expected range is asked once. If it is true, press again.
 - Dirty or wet hands: the screen stays on during a try where the phone allows it, a double tap does not press the next screen, and Back is also at the bottom for the thumb. **None of this was tried on a real phone.**
 - No net in the garden: open the page at home and leave it open. As a file it needs no net at all.

@@ -2,7 +2,7 @@
 
 Made by `build.py`: it looks for the quoted words in the paper and stops when they are gone. Line = line of the text file, page = page of the sheet.
 
-992 pages: 39 choices, 348 questions, 87 red pages, 518 answers. 255 fault buttons.
+997 pages: 39 choices, 349 questions, 87 red pages, 522 answers. 258 fault buttons.
 
 All numbers in these papers are CALCULATED or taken from data sheets unless the paper says measured. Nothing here has been tried on a finished machine.
 
@@ -268,7 +268,10 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 | How does the half speed pull go? (Sand day: what happens?) | `ss_half` |
 | The scoop broke (Sand day: what happens?) | `ss_brk` |
 | The motor hums and the leg stands still (Dart with one motor on a cable: what do you see?) | `om_hum` |
-| The meter shows more than 120 mA (Dart with one motor on a cable: what do you see?) | `om_hum` |
+| The meter goes over my stop number (Dart with one motor on a cable: what do you see?) | `om_hum` |
+| Table test: the 82 g bag does not go up (Dart with one motor on a cable: what do you see?) | `om_bag` |
+| Table test: the arm does not fit or slips (Dart with one motor on a cable: what do you see?) | `om_arm` |
+| What is my stop number? (Dart with one motor on a cable: what do you see?) | `om_num` |
 | The leg presses into the body (Dart with one motor on a cable: what do you see?) | `om_rev` |
 | The leg stops halfway, or the dart stays on its back (Dart with one motor on a cable: what do you see?) | `om_half` |
 | The cable is under the leg or round it (Dart with one motor on a cable: what do you see?) | `om_cab` |
@@ -1972,47 +1975,63 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 |  |  | docs/next_version/test_days/SAND_DAY_PLAN.md:43 | **Half speed is its own kind:** |
 | `ss_brk` | Answer: Stop the scoop rounds. Go on with the winch | docs/next_version/test_days/SAND_DAY_PLAN.md:49 | **Scoop broken? Stop the rounds, go on with the winch.** |
 |  |  | docs/next_version/test_days/SAND_DAY_PLAN.md:48 | Fewer than 5 full rounds: no answer. |
-| `om_s` | Red page: Black clip away. Then the battery out | docs/build/one_motor/ONE_MOTOR.pdf page 1 | Take it away: it stops. |
-|  |  | docs/build/one_motor/ONE_MOTOR.pdf page 1 | out before a hand goes to the dart. Glasses on. |
+| `om_s` | Red page: Black clip away. Then the battery out | docs/build/one_motor/ONE_MOTOR.pdf page 2 | Take it away: it stops. |
+|  |  | docs/build/one_motor/ONE_MOTOR.pdf page 1 | out before a hand goes to the motor or the dart. Glasses on. |
 |  |  | docs/build/one_motor/ONE_MOTOR.pdf page 1 | two bare ends never touch |
-|  |  | docs/build/one_motor/ONE_MOTOR.pdf page 1 | Faces 30 cm away, tail and leg swing right over the nose. |
-| `om_hum` | Question: Is it the second time that it stood still or went over 120 mA? | docs/build/one_motor/ONE_MOTOR.pdf page 1 | Let go at once when the leg stands still for one second. |
-|  |  | docs/build/one_motor/ONE_MOTOR.pdf page 1 | meter over 120 mA for a |
-|  |  | docs/build/one_motor/ONE_MOTOR.pdf page 1 | A blocked motor can round off the small six-sided piece. |
-| `om_hum1` | Answer: Find what holds the leg. Then one more try | docs/build/one_motor/ONE_MOTOR.pdf page 1 | tape both drills to the body, not over the leg |
-|  |  | docs/build/one_motor/ONE_MOTOR.pdf page 1 | Dart on its back on a carpet on the floor, 40 cm free all round. |
-|  |  | docs/build/one_motor/ONE_MOTOR.pdf page 1 | Stands still twice? Finished for today, that is a result. |
-| `om_hum2` | Answer: Finished for today. That is a result | docs/build/one_motor/ONE_MOTOR.pdf page 1 | Stands still twice? Finished for today, that is a result. |
-|  |  | docs/build/one_motor/ONE_MOTOR.pdf page 1 | but its strength was never measured |
-| `om_rev` | Answer: Swap the two clips | docs/build/one_motor/ONE_MOTOR.pdf page 1 | It presses into the body? Let go at once, swap |
-|  |  | docs/build/one_motor/ONE_MOTOR.pdf page 1 | the leg must lift off the tail |
-|  |  | docs/build/one_motor/ONE_MOTOR.pdf page 1 | Leg back: swap the clips. |
-| `om_half` | Question: Is half a metre of loose cable beside the dart, with no pull on it? | docs/build/one_motor/ONE_MOTOR.pdf page 1 | lay half a metre of loose cable in a wide bow beside the dart, never under the leg, no pull |
-| `om_halfy` | Answer: Try again on carpet, clip on until it lies on its belly | docs/build/one_motor/ONE_MOTOR.pdf page 1 | Let go when the dart lies on its belly. |
-|  |  | docs/build/one_motor/ONE_MOTOR.pdf page 1 | 3 to 8 seconds |
-|  |  | docs/build/one_motor/ONE_MOTOR.pdf page 1 | Wrong are our sums if it stays on its back with a leg that runs freely |
-| `om_cab` | Answer: Cable free, wide bow, taped at the tail | docs/build/one_motor/ONE_MOTOR.pdf page 1 | so that a pull never reaches the motor |
-|  |  | docs/build/one_motor/ONE_MOTOR.pdf page 1 | The tail goes up and over the nose and lands on the other |
-| `om_hex` | Answer: The six-sided piece slips on the shaft | docs/build/one_motor/ONE_MOTOR.pdf page 1 | one breaks first, and the plate has two spares. |
-|  |  | docs/build/one_motor/ONE_MOTOR.pdf page 1 | Rock the leg until each six-sided piece slips onto the shaft. |
+|  |  | docs/build/one_motor/ONE_MOTOR.pdf page 2 | The tail goes up and over the nose and lands on the other |
+| `om_hum` | Question: Dart test: is it the second time that it stood still or went over your stop number? | docs/build/one_motor/ONE_MOTOR.pdf page 2 | Let go at once when the leg stands still for one second, or the mA stay above your stop number for one second. |
+|  |  | docs/build/one_motor/ONE_MOTOR.pdf page 1 | That is the |
+|  |  | docs/build/one_motor/ONE_MOTOR.pdf page 2 | A blocked motor can round off the small six-sided piece. |
+| `om_hum1` | Answer: Find what holds the leg. Then one more try | docs/build/one_motor/ONE_MOTOR.pdf page 2 | tape both drills to the body, not over the leg |
+|  |  | docs/build/one_motor/ONE_MOTOR.pdf page 2 | Dart on its back on the floor, 40 cm free all round. |
+|  |  | docs/build/one_motor/ONE_MOTOR.pdf page 2 | Stands still twice? Finished for today, that is a result. |
+| `om_hum2` | Answer: Finished for today. That is a result | docs/build/one_motor/ONE_MOTOR.pdf page 2 | Stands still twice? Finished for today, that is a result. |
+|  |  | docs/build/one_motor/ONE_MOTOR.pdf page 1 | 82 g goes past level in 3 of 3 tries. |
+| `om_rev` | Answer: Swap the two clips | docs/build/one_motor/ONE_MOTOR.pdf page 2 | It presses into the body? Let go at once, swap |
+|  |  | docs/build/one_motor/ONE_MOTOR.pdf page 2 | the leg must lift off the tail |
+|  |  | docs/build/one_motor/ONE_MOTOR.pdf page 2 | Leg back: swap the clips. |
+| `om_half` | Question: Is half a metre of loose cable beside the dart, with no pull on it? | docs/build/one_motor/ONE_MOTOR.pdf page 2 | lay half a metre of loose cable in a wide bow beside the dart, never under the leg, no pull |
+| `om_halfy` | Answer: Try again, clip on until it lies on its belly | docs/build/one_motor/ONE_MOTOR.pdf page 2 | Let go when the dart lies on its belly. |
+|  |  | docs/build/one_motor/ONE_MOTOR.pdf page 2 | 3 to 8 seconds |
+|  |  | docs/build/one_motor/ONE_MOTOR.pdf page 2 | yes. In very soft sand it does not get over. |
+|  |  | docs/build/one_motor/ONE_MOTOR.pdf page 2 | yes every time on floor, carpet and short grass. |
+| `om_cab` | Answer: Cable free, wide bow, taped at the tail | docs/build/one_motor/ONE_MOTOR.pdf page 2 | so that a pull never reaches the motor |
+|  |  | docs/build/one_motor/ONE_MOTOR.pdf page 2 | The tail goes up and over the nose and lands on the other |
+| `om_hex` | Answer: The six-sided piece slips on the shaft | docs/build/one_motor/ONE_MOTOR.pdf page 2 | one breaks first, and the plate has two spares. |
+|  |  | docs/build/one_motor/ONE_MOTOR.pdf page 2 | Rock the leg until each six-sided piece slips onto the shaft. |
 | `om_no` | Question: Battery out, motor tabs free. Do both thin wires beep from their clip end to the motor tab? | docs/build/ELECTRONICS_BENCH.pdf page 4 | about 20 to 60 |
-|  |  | docs/build/one_motor/ONE_MOTOR.pdf page 1 | solder on two thin wires |
+|  |  | docs/build/one_motor/ONE_MOTOR.pdf page 2 | solder on two thin wires |
 | `om_noy` | Answer: The motor is good. Look at the power | docs/build/one_motor/ONE_MOTOR.pdf page 1 | through its 10 A fuse, set to 8.0 V |
-| `om_non` | Answer: A solder joint at the motor came off | docs/build/one_motor/ONE_MOTOR.pdf page 1 | Cut both tabs to 2 mm, bend them flat, solder on two thin wires |
+| `om_non` | Answer: A solder joint at the motor came off | docs/build/one_motor/ONE_MOTOR.pdf page 2 | Cut both tabs to 2 mm, bend them flat, solder on two thin wires |
 |  |  | docs/build/ELECTRONICS_BENCH.pdf page 4 | Under 3 seconds each. Pull gently on each wire. |
 | `om_hot` | Answer: Battery stays out. Find where the bare ends touched | docs/build/one_motor/ONE_MOTOR.pdf page 1 | the fuse is too big to protect thin wires, they get hot at once |
-|  |  | docs/build/one_motor/ONE_MOTOR.pdf page 1 | a hot motor |
+|  |  | docs/build/one_motor/ONE_MOTOR.pdf page 2 | a hot motor |
 |  |  | docs/build/one_motor/ONE_MOTOR.pdf page 1 | Something gets warm or smells: battery |
-| `om_wob` | Answer: Stop and look before the next try | docs/build/one_motor/ONE_MOTOR.pdf page 1 | a white line in the plastic |
-|  |  | docs/build/one_motor/ONE_MOTOR.pdf page 1 | After every 5 tries: does the leg wobble more than before? |
-|  |  | docs/build/one_motor/ONE_MOTOR.pdf page 1 | one breaks first, and the plate has two spares. |
-| `om_side` | Answer: Known. Do not count it | docs/build/one_motor/ONE_MOTOR.pdf page 1 | From its side it will often not get up: that is known, do not count it. |
+| `om_wob` | Answer: Stop and look before the next try | docs/build/one_motor/ONE_MOTOR.pdf page 2 | a white line in the plastic |
+|  |  | docs/build/one_motor/ONE_MOTOR.pdf page 2 | After every 5 tries: does the leg wobble more than before? |
+|  |  | docs/build/one_motor/ONE_MOTOR.pdf page 2 | one breaks first, and the plate has two spares. |
+| `om_side` | Answer: Known. Do not count it | docs/build/one_motor/ONE_MOTOR.pdf page 2 | From its side it often does not get up: do not count that. |
 |  |  | docs/build/one_motor/README.md:18 | \| Lying on its side \| gets up 1 time in 3 \| |
-| `om_fit` | Answer: Stop. Do not cut the shaft | docs/build/one_motor/ONE_MOTOR.pdf page 1 | Hang it in the motor gauge first: it does not fit? Stop, photo. |
-|  |  | docs/build/one_motor/ONE_MOTOR.pdf page 1 | This cannot be undone. |
-| `om_cut` | Answer: Measure it. Do not build it in yet | docs/build/one_motor/ONE_MOTOR.pdf page 1 | Cut both shaft ends: 4.5 mm stay on each side. |
-|  |  | docs/build/one_motor/ONE_MOTOR.pdf page 1 | One of the two right-angle motors. |
-|  |  | docs/build/one_motor/ONE_MOTOR.pdf page 1 | This cannot be undone. |
+| `om_fit` | Answer: Stop. Do not cut the shaft | docs/build/one_motor/ONE_MOTOR.pdf page 2 | Hang it in the motor gauge first: it does not fit? Stop, photo. |
+|  |  | docs/build/one_motor/ONE_MOTOR.pdf page 2 | This cannot be undone. |
+| `om_bag` | Question: Is everything right with the bag, and does it still not go above level? | docs/build/one_motor/ONE_MOTOR.pdf page 1 | 82 g. Hang it in |
+|  |  | docs/build/one_motor/ONE_MOTOR.pdf page 1 | 10 cm from the middle |
+|  |  | docs/build/one_motor/ONE_MOTOR.pdf page 1 | Stands still for one second: take the clip away. |
+| `om_bagy` | Answer: STOP. Cut nothing. That is a real result | docs/build/one_motor/ONE_MOTOR.pdf page 1 | STOP: 82 g fails once or more. |
+|  |  | docs/build/one_motor/ONE_MOTOR.pdf page 1 | Cut nothing. Write down the most grams |
+|  |  | docs/build/one_motor/ONE_MOTOR.pdf page 1 | 214 g is only for knowing. We expect that it just does not go up. |
+| `om_bagn` | Answer: Put it right, then three tries | docs/build/one_motor/ONE_MOTOR.pdf page 1 | string included: 82 g |
+|  |  | docs/build/one_motor/ONE_MOTOR.pdf page 1 | only, never by hand. |
+|  |  | docs/build/one_motor/ONE_MOTOR.pdf page 1 | arm is a bit above level, stop. Down: swap the clips. |
+| `om_arm` | Answer: Flat on flat, no hammer | docs/build/one_motor/ONE_MOTOR.pdf page 1 | The arm slides on, flat on flat. |
+|  |  | docs/build/one_motor/ONE_MOTOR.pdf page 1 | Too tight: scrape the hole, no hammer. |
+|  |  | docs/build/one_motor/ONE_MOTOR.pdf page 1 | 35 minutes, 17 g |
+| `om_num` | Answer: The highest mA with the 82 g bag | docs/build/one_motor/ONE_MOTOR.pdf page 1 | Its highest mA is your stop number |
+|  |  | docs/build/one_motor/ONE_MOTOR.pdf page 2 | or the mA stay above your stop number for one second |
+|  |  | docs/build/one_motor/README.md:39 | \| **82 g** \| **0.08 N m, the go line:** |
+| `om_cut` | Answer: Measure it. Do not build it in yet | docs/build/one_motor/ONE_MOTOR.pdf page 2 | Cut both shaft ends: 4.5 mm stay on each side. |
+|  |  | docs/build/one_motor/ONE_MOTOR.pdf page 2 | Now the dart. Only after a GO |
+|  |  | docs/build/one_motor/ONE_MOTOR.pdf page 2 | This cannot be undone. |
 | `pd_1` | Answer: One sheet knows every launcher print | docs/next_version/faster_print/doctor/PRINT_DOCTOR.pdf page 1 | Print doctor for the launcher |
 |  |  | docs/next_version/faster_print/doctor/PRINT_DOCTOR.pdf page 1 | look after 20 minutes, 1 hour, 2 hours |
 |  |  | docs/next_version/faster_print/doctor/PRINT_DOCTOR.pdf page 1 | What you can save |

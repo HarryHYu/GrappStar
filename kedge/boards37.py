@@ -17,7 +17,7 @@ LAB = {"mp_inp": "IN+ *", "mp_inm": "IN- *", "mp_outp": "OUT+ *", "mp_outm": "OU
 for d in "12":
     LAB.update({f"drv{d}_vm": "VIN", f"drv{d}_gnd": "GND", f"drv{d}_gnd2": "GND", f"drv{d}_a1": "AOUT1", f"drv{d}_a2": "AOUT2", f"drv{d}_b1": "BOUT1", f"drv{d}_b2": "BOUT2", f"drv{d}_slp": "SLP",
                 f"drv{d}_ai1": "AIN1", f"drv{d}_ai2": "AIN2", f"drv{d}_bi1": "BIN1", f"drv{d}_bi2": "BIN2"})
-ns = {}; exec(re.search(r"^def _row.*?(?=^# wire number)", open(f"{HERE}/wires37.py").read(), re.M | re.S).group(0), ns); PAD = ns["PAD"]
+ns = {"P": json.load(open(f"{OUT}/parts.json"))["P"], "np": __import__("numpy"), "X": {}}; exec(re.search(r"^def _row.*?(?=^# wire number)", open(f"{HERE}/wires37.py").read(), re.M | re.S).group(0), ns); PAD = ns["PAD"]
 ENDS = ast.literal_eval(re.search(r"^ENDS = (\{.*?\})\n", open(f"{HERE}/wires37.py").read(), re.M | re.S).group(1)); at = {}
 for n, e in ENDS.items():
     e = e.split()
@@ -46,7 +46,12 @@ for a, (deck, names, z) in zip(ax, (("DECK 1 (lower)", ("vtx", "ina219", "bno085
         for (px, py, k), yl in zip(L, ys):
             a.plot([-py], [px], "o", ms=3.4, color="#b8860b", mec="black", mew=0.4, zorder=6); xl = -s * 13.2
             a.plot([-py, xl], [px, yl], color="0.45", lw=0.5, zorder=4)
-            t = "%s: %s" % (LAB[k], ", ".join(map(str, sorted(at.get(k, [])))) if k in at else "free"); a.text(xl - s * 0.4, yl, t, ha="right" if s > 0 else "left", va="center", fontsize=7.4)
+            on = sorted(q for q in at.get(k, []) if (k, q) != ("x_5v", 15)); t = "%s: %s" % (LAB[k], ", ".join(map(str, on)) if on else "free")      # wire 15 ends on the diode, wire 16 goes on to the pad
+            a.text(xl - s * 0.4, yl, t, ha="right" if s > 0 else "left", va="center", fontsize=7.4)
+    if deck.startswith("DECK 2"):                                          # the diode (Schottky) between wires 15 and 16: its plain end to 15, its stripe to 16
+        Y = LAY["xiao"][0] + 1.0; a.plot([14, 28.5], [Y, Y], color="black", lw=1.1, zorder=4); a.add_patch(Rectangle((18.5, Y - 1.1), 5.5, 2.2, fc="#333333", ec="black", lw=0.8, zorder=5))
+        a.add_patch(Rectangle((22.3, Y - 1.1), 0.9, 2.2, fc="white", ec="none", zorder=6)); a.text(16, Y + 0.6, "15", ha="center", va="bottom", fontsize=7.4); a.text(26.4, Y + 0.6, "16", ha="center", va="bottom", fontsize=7.4)
+        a.text(21.2, Y - 1.8, "the diode, in wire 15 to 16:\nstripe on the side of 16.\nOnly 16 goes on to 5V", ha="center", va="top", fontsize=6.6, linespacing=1.15)
     a.text(0, x1 + 7.5, deck, ha="center", fontsize=10, fontweight="bold"); a.text(0, x1 + 4.2, "tail", ha="center", fontsize=8.5)
     a.text(0, x0 - 3.6, "NOSE, pointing at you", ha="center", fontsize=8.5); a.text(-13, x0 - 3.6, "LEFT", ha="right", fontsize=8.5); a.text(13, x0 - 3.6, "RIGHT", ha="left", fontsize=8.5)
     a.set_xlim(-30, 30); a.set_ylim(52, 167); a.set_aspect("equal"); a.axis("off")

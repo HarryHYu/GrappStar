@@ -17,7 +17,7 @@ sys.dont_write_bytecode = True; HERE = os.path.dirname(os.path.abspath(__file__)
 import numpy as np
 from sounds import cues as C, cuts as K, lib as L, measure as M, tracks as T
 SAME = dict(loop_dart="turn_dart", loop_dart_small="turn_dart", loop_shot_small="loop_shot"); LOOPS = ("turn_dart", "turn_launcher", "loop_shot") + T.CIRCLE; NAMES = list(T.FILMS) + ["cut15", "cut60", "loop_shot"]; SECOND = [n + "2" for n in T.FILMS if not n.startswith("turn")] + list(T.LATER); FILES = NAMES + SECOND + list(SAME)          # NAME2: second version of a film; its times come from its own recipe in films.py if it has one, else from the first
-SHARP = {"motor on", "sled moves", "collar in", "drum free", "release", "rubber stop", "second touch", "blow", "leg folded", "arms swing", "arms at the stop", "line tight", "arms folded", "winch pulls", "set down", "gear takes the sled", "gear rests", "tooth", "leg over", "dart at the roller", "dart in the rail", "dart seated"}          # moments that must be heard as a beginning
+SHARP = {"motor on", "sled moves", "collar in", "drum free", "release", "rubber stop", "second touch", "blow", "leg folded", "arms swing", "arms at the stop", "line tight", "arms folded", "winch pulls", "set down", "gear takes the sled", "gear rests", "tooth", "leg over", "dart at the roller", "dart in the rail", "dart seated", "nose bites", "sand holds"}          # moments that must be heard as a beginning
 
 
 def count(name): name = SAME.get(name, name); return C.cut(name)[1] if name in ("cut15", "cut60", "loop_shot") else C.frames(name)
@@ -78,8 +78,9 @@ def rises(X):
 
 def shift(X, p, far=6.0):
     """slides all moments of the frame data together along the track, up to 6 pictures to both sides: at which distance (pictures) do they fit the beginnings in the sound best, and how
-    much better than on average. This one can not be fooled by a loud sound that happens to be near"""
-    s = L.gaussian_filter1d(rises(X), 2.0); p = [v for v in p if v[1] not in ("sled moves", "collar in")]; t = np.array([q for q, _ in p if q > 0.1]) * 500.0; s[:10] = 0; k = np.arange(-int(far / C.FPS * 500), int(far / C.FPS * 500) + 1); v = np.array([np.interp(t + d, np.arange(len(s)), s, 0, 0).mean() for d in k]); return k[v.argmax()] / 500.0 * C.FPS, v.max() / (v.mean() + 1e-9)
+    much better than on average. This one can not be fooled by a loud sound that happens to be near. The strokes of the
+    motor that draws the springs come every 5.4 pictures, all alike: slid by one stroke they fit again, so they only count when there is little else"""
+    s = L.gaussian_filter1d(rises(X), 2.0); p = [v for v in p if v[1] not in ("sled moves", "collar in")]; once = [v for v in p if v[1] != "motor on"]; p = once if len(once) > 4 else p; t = np.array([q for q, _ in p if q > 0.1]) * 500.0; s[:10] = 0; k = np.arange(-int(far / C.FPS * 500), int(far / C.FPS * 500) + 1); v = np.array([np.interp(t + d, np.arange(len(s)), s, 0, 0).mean() for d in k]); return k[v.argmax()] / 500.0 * C.FPS, v.max() / (v.mean() + 1e-9)
 
 
 def check(names):
@@ -145,6 +146,8 @@ def main(a):
     for n in todo:
         s = SAME.get(n, n); film = rest[1] if len(rest) > 1 else os.path.join(FILM, n + ".mp4")
         if what == "add" and not os.path.exists(film): print(film, "is not there yet"); return 1
+        miss = [q[0] for q in C.cut(n)[0] if not q[0].endswith(".jpg") and q[0] != "end" and not os.path.exists(os.path.join(FILM, q[0] + ".mp4"))] if n in ("cut15", "cut60") else []
+        if what == "add" and miss: print(f"{n}: the list already has {', '.join(dict.fromkeys(miss))}, which are not joined yet, so the finished {n} is from an older list and keeps its sound"); continue
         if s not in done: done = {s: track(n, None, cache)}
         X, held, p = done[s]
         if what == "add": put(n, film, rest[2] if len(rest) > 2 else film, X)

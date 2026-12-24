@@ -27,6 +27,8 @@
 
 <img src="img/cord.png" alt="Cord, no knot to untie" style="width:33%">
 
+**Nothing with a battery and nothing printed stays in a closed car:** it bends or burns. Into the shade.
+
 ## The day
 
 | Morning 1 | Morning 2 | Student | Helper (an adult) |

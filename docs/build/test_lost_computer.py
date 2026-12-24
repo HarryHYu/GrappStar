@@ -32,3 +32,20 @@ def test_the_sheet():
     if not shutil.which("pdftotext"): pytest.skip("needs poppler-utils")
     f = H + "/LOST_COMPUTER.pdf"; i = subprocess.run(["pdfinfo", f], capture_output=True, text=True).stdout; assert "Pages:           1" in i and "595.276 x 419.528" in i                      # half a sheet
     t = " ".join(subprocess.run(["pdftotext", f, "-"], capture_output=True, text=True).stdout.split()); assert "27 December, 3 and 10 January" in t and "after round 3 the helper's phone films" in t and "@" not in t and "\u2014" not in t
+
+
+def test_every_file_has_two_places_after_a_sunday():
+    new, old = L.alone(L.evenings(True)), L.alone(L.evenings(False)); assert len(new) < len(old) and all(len(v) <= 6 for v in new.values())                                   # never longer than to the next Sunday
+    assert not any(k in n for n in new for k in ("Garden", "Sand", "Diamond", "Conrad")) and len(old["Garden one: 18 films and one practice"]) == 6
+    ev = L.evenings(True); assert all(len(p) > 1 for d in L.SUNDAYS for p in ev[d].values()) and all(len(p) > 1 for p in ev["2027-01-15"].values())
+
+
+def test_the_list_is_the_one_that_the_program_writes(tmp_path):
+    f = H + "/LOST_COMPUTER_FILES.md"; was = open(f, encoding="utf-8").read(); L.table(str(tmp_path / "t.md")); assert (tmp_path / "t.md").read_text(encoding="utf-8") == was and "\u2014" not in was
+
+
+def test_a_kilo_read_live():
+    pytest.importorskip("cv2"); import read_live as V
+    P = V.pulls(4000); q = P[:, 1] / P[:, 0]; assert .83 < (abs(q - 1) <= .05).mean() < .91 and .91 < (abs(q - 1) <= .1).mean() < .97
+    P = V.pulls(4000, wrong=0); q = P[:, 1] / P[:, 0]; assert .96 < (abs(q - 1) <= .1).mean()
+    a, b = V.rounds(P, 1.5, 0), V.rounds(P, 1.5, 12); assert a - .1 < b <= a + .02 and V.rounds(P, 1, 12) < .03

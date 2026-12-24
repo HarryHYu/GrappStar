@@ -72,7 +72,7 @@ States: *idea* = text and sums. *Drawn* = the shape exists. *Printable* = a prin
 | Little time at the beach, about 50 minutes: which five pulls? | [SAND_40_MINUTES](which_ground/SAND_40_MINUTES.md) | one page, chances calculated ([five_pulls.txt](which_ground/five_pulls.txt)) | gives a hint, never an answer |
 | What do the sand answers mean, and what next? | [SAND_ANSWERS](which_ground/SAND_ANSWERS.md) | one page, examples invented | after each sand morning |
 | Only four sand rounds done: is that enough? What does each kind of pull add? | [FEWER_ROUNDS](which_ground/FEWER_ROUNDS.md) | played 40,000 times, guesses | four decide about the machine as well as six |
-| Is the sand dry 18 cm deep tomorrow? What one can tell at home | [IS_THE_SAND_DRY](which_ground/IS_THE_SAND_DRY.md) | calculated, two measurements of others | days before the sand morning: expect no, dig one hole |
+| Is the sand dry 18 cm deep tomorrow? What one can tell at home | [IS_THE_SAND_DRY](which_ground/IS_THE_SAND_DRY.md) | calculated, two measurements of others | before a sand morning: 18 cm hardly ever, so one trench of 12 cm for the cart |
 | Will the pull with turned wheels give the right answer? | [TURNED_DECIDES](which_ground/TURNED_DECIDES.md) | played 20,000 times, guesses | half way for the helper's push, decided |
 | Smaller scoops, scoops that may land? | [SMALLEST](one_scoop/SMALLEST.md), [NOSE](one_scoop/NOSE.md) | printable | nothing yet |
 | Does the scoop fall back when I let it go? | [FALL_BACK](scoop_grains/FALL_BACK.md) | yes, calculated | draw the first 10 cm by hand, sand morning 2 |

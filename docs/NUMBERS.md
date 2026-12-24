@@ -2,7 +2,7 @@
 
 Made by `docs/build/machine_numbers.py`. **Change nothing here by hand.** Each number is read from the one file named beside it, and a test stops when that file says something else.
 
-**None of them was measured on our machine.** The numbers of the soil and sand tests stand in [TEST_NUMBERS.md](build/TEST_NUMBERS.md).
+**None of them was measured on our machine.** The numbers of the soil and sand tests stand in [TEST_NUMBERS.md](build/TEST_NUMBERS.md), more numbers of the dart in [DART_NUMBERS.md](build/DART_NUMBERS.md).
 
 | What | Number | How we know it | Comes from | Since |
 |---|---|---|---|---|
@@ -56,3 +56,5 @@ You find one of these in a paper, and it does not say "old"? Then the paper is b
 | the small cart in salt, print 04 | left the plan |
 | a thrown scoop frees the rover in about half of the missions, 54 of 100 | 9 to 13 of 100 with today's light scoop |
 | of the scoop's 32 places 16 are for throwing | none, all 32 are laid down by hand |
+| a scoop laid down by hand holds in 86 to 100 of 100 | 10 to 100 of 100, we plan with 85 |
+| the drills get past 2 cm in 9 to 21 of 100 settled garden soils | roughly 10 to 30 of 100 places, settled and moist, by three sums |

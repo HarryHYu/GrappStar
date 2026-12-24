@@ -59,6 +59,8 @@ OLD = [
     (r"(?<!kg \()(?<!kilograms \()(?<!kg, )\b49 N\b", "38 N in settled soil"), (r"\b(?:all )?170 (?:runs|landings)\b|\b125 landings\b", "1409 of 1410 landings on smooth ground up to 15 degrees"),
     (r"150 N[^.|]{0,40}rope test|rope test[^.|]{0,40}150 N", "rope test 80 N"), (r"strong (?:black )?dart[^.|]{0,40}\b8 kg|\b8 kg[^.|]{0,20}strong (?:black )?(?:dart|one)\b", "4 kg with the drills in the ground; 8 kg only for the rope's post, a hand holding the body"), (r"\b04_wheels_and_scoops\b|\bprint 04\b", "the salt cart left the plan on 24 December"),
     (r"\b[Aa]ll together about half\b|half of (?:them|it) (?:only laid out by hand|may be thrown)|\b78 of 100 in a simulation on hard ground", "a thrown scoop holds after 12 to 17 of 100 throws, a mission works in 9 to 13, and all 32 places are for a scoop laid by hand"),
+    (r"\b86 (?:to|and) 100 of 100\b|[Ll]aid (?:down )?by hand[^.|]{0,60}\b86 (?:to|and) 100\b", "laid down by hand it holds in 10 to 100 of 100, we plan with 85"),
+    (r"\b9 (?:to|and) 21 of 100\b|past 2 cm in (?:only )?(?:15 to 2[456]|40 to 81)\b", "past 2 cm in roughly 10 to 30 of 100 places in settled, moist garden soil by three sums"),
     (r"\bfive by five pulls\b|\b5 x 5 pulls\b", "6 rounds of 3 pulls, 18 a morning"),
 ]
 # the same digits, but another thing: file | words that must stand in the line
@@ -103,13 +105,13 @@ def owner(f): return next((o for a, o in OWNERS if f.startswith(a)), "front page
 def table():
     o = ["# The numbers of the machine, in one list", "",
          "Made by `docs/build/machine_numbers.py`. **Change nothing here by hand.** Each number is read from the one file named beside it, and a test stops when that file says something else.",
-         "", "**None of them was measured on our machine.** The numbers of the soil and sand tests stand in [TEST_NUMBERS.md](build/TEST_NUMBERS.md).", "",
+         "", "**None of them was measured on our machine.** The numbers of the soil and sand tests stand in [TEST_NUMBERS.md](build/TEST_NUMBERS.md), more numbers of the dart in [DART_NUMBERS.md](build/DART_NUMBERS.md).", "",
          "| What | Number | How we know it | Comes from | Since |", "|---|---|---|---|---|"]
     o += [f"| {what} | **{val}** | {kind} | [{os.path.basename(f)}]({os.path.relpath(f, 'docs')}) | {since} |" for what, val, kind, f, _, since in NUMBERS]
     o += ["", "\"Since\" is the day the number came into that file in this form.", "", "## Old numbers", "", "You find one of these in a paper, and it does not say \"old\"? Then the paper is behind.", "", "| Old | Today |", "|---|---|",
           "| 18.1 J, 8.2 m/s, 5.8 m with three springs | 14.8 J, 7.2 m/s, 4.8 m |", "| 12.1 J, 6.85 m/s (the launcher of November) | that launcher is gone |", "| holds 49 N in settled soil, 17 N in dry sand | 38 N and 6 N, only with the drills all the way in |",
           "| \"the winch stalls at about 75 N\" | only the program keeps the pull low |", "| rope test 150 N | 80 N |", "| strong dart, drills in the ground: stop at 8 kg | 4 kg. Only the test of the rope's post still goes to 8 kg: a hand holds the body, the drills carry nothing |", "| stands up in all 170, or all 125 landings | 1409 of 1410 on smooth ground, less on rough ground |", "| the small cart in salt, print 04 | left the plan |",
-          "| a thrown scoop frees the rover in about half of the missions, 54 of 100 | 9 to 13 of 100 with today's light scoop |", "| of the scoop's 32 places 16 are for throwing | none, all 32 are laid down by hand |"]
+          "| a thrown scoop frees the rover in about half of the missions, 54 of 100 | 9 to 13 of 100 with today's light scoop |", "| of the scoop's 32 places 16 are for throwing | none, all 32 are laid down by hand |", "| a scoop laid down by hand holds in 86 to 100 of 100 | 10 to 100 of 100, we plan with 85 |", "| the drills get past 2 cm in 9 to 21 of 100 settled garden soils | roughly 10 to 30 of 100 places, settled and moist, by three sums |"]
     return "\n".join(o) + "\n"
 
 

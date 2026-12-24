@@ -236,7 +236,7 @@ def compare(D):
     t = flat(read(WIRING)); m = re.search(r"so ([\d, ]+) and the drivers' grounds ([\d, ]+) are thin 26 AWG; 22 AWG \(thick\) is only on ([\d, and]+)\.", t)
     if {n for n in W if W[n]["g"] == 22} != set(nums(m[3])): add("MUST", "22 AWG: WIRING.md and the cut list differ")
     if any(W[n]["g"] != 26 for n in nums(m[1]) + nums(m[2])): add("MUST", "26 AWG: WIRING.md and the cut list differ")
-    fw = re.search(r'FW_VERSION = "kedge-dart-v([\d.]+)"', read(LOGIC)).group(1)
+    fw = re.search(r'KEDGE_FW_NUMBER "([\d.]+)"', read(LOGIC)).group(1)
     for f in (WIRING, EBUILD, DOT, os.path.join(ROOT, "firmware/dart/BENCH_TEST.md")):
         v = sorted(set(re.findall(r"firmware v(4\.\d)|KEDGE v(4\.\d) \(v37\)", read(f))));  v = max({a or b for a, b in v}, default=None)
         if v and v != fw: add("SHOULD", f"{os.path.relpath(f, ROOT)} speaks of dart program v{v}; the program itself is v{fw} (the student will read v{fw} on the screen)")
@@ -780,7 +780,7 @@ def which_body(new):
     return sec("First question: which body do you have?", "html", ["<p>Look at the round cover at the tail, from behind, belly down. The red ring shows the place.</p>",
         f'<div style="display:flex;gap:14px;flex-wrap:wrap"><div style="flex:1 1 150px">{cover_svg(False)}<p><b>No slot: the plastic test body.</b> {a}</p></div><div style="flex:1 1 150px">{cover_svg(True)}<p><b>{"A slot, and strong black plastic: the new body" if new else "A slot: the new body (round 11)."}{" (round 11)." if new else ""}</b> {b}</p></div></div>', "<p>No tail cover yet, or not sure? Stop and ask.</p>"])
 def stop_pages(D):
-    Q = rules(); fw = re.search(r'FW_VERSION = "kedge-dart-v([\d.]+)"', read(LOGIC)).group(1); n_ = len(D["wires"]); T = {}
+    Q = rules(); fw = re.search(r'KEDGE_FW_NUMBER "([\d.]+)"', read(LOGIC)).group(1); n_ = len(D["wires"]); T = {}
     pin = lambda k, s: f"pin <b>{k}</b> {s}".strip()
     asleep = "0 volts: the battery board sleeps. Tap &quot;What if&quot; below."
     vid = lambda a, b: m_("OHM", a, b, VIDEO[0], VIDEO[1])

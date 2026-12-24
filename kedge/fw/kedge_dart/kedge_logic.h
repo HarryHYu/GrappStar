@@ -49,7 +49,10 @@
 
 namespace kedge {
 
-static const char* const FW_VERSION = "kedge-dart-v4.9";
+// THE number of this program, written here and nowhere else in the code. docs/build/test_dart_version.py goes red when a paper or a
+// page that tells somebody what to expect names another one
+#define KEDGE_FW_NUMBER "4.9"
+static const char* const FW_VERSION = "kedge-dart-v" KEDGE_FW_NUMBER;
 
 // KICK is the channel of the righting leg (the name stays for the API: /status motors.kick); FOOT is not wired
 enum { DEPLOY = 0, KICK = 1, DRILLS = 2, FOOT = 3, NMOT = 4 };

@@ -465,7 +465,7 @@ def test_no_old_words():
     for f in SHEETS:
         t = text(f)
         assert not re.search("\u2014", t), (f, "long dash")
-        assert not re.search(r"print_now|HOW_TO_BUILD_1|AFTER_EACH_PLATE(?!_motor)|TEST_DAY_CARD(?!_HAND|_MOTOR)", t), f
+        assert not re.search(r"(?<!pack_v39/)print_now|HOW_TO_BUILD_1|AFTER_EACH_PLATE(?!_motor)|TEST_DAY_CARD(?!_HAND|_MOTOR)", t), f          # print_now of round 11 (soft parts, key) is the right folder, the older one is not
 
 
 # ------------------------------------------------------------------------------------------------ 3. the folder
@@ -519,8 +519,8 @@ def test_the_folder_is_up_to_date():
 
 
 # ---- sheets are called by folder and file (or by their place in the zip), never "envelope 4". Papers that still say it, with who repairs them. The list may only get shorter
-STILL = {"docs/build/thin/THIN_FOLDER.pdf": "helper/attack-beginner", "docs/build/thin/ONLY_DIAMOND.pdf": "helper/attack-beginner"}
-READS = sorted({f[1] for s in MS.SETS for f in s["files"]} | set(STILL) | {"docs/build/fix_it/fix_it.html", "docs/build/START_HERE.pdf", "docs/build/GrappStar_Build_Guide.pdf", "docs/next_version/faster_print/print_these_next/00_READ_THIS_FIRST.pdf"})
+STILL = {}          # paper: who repairs it
+READS = sorted({f[1] for s in MS.SETS for f in s["files"]} | set(STILL) | {"docs/build/thin/THIN_FOLDER.pdf", "docs/build/thin/ONLY_DIAMOND.pdf", "docs/build/fix_it/fix_it.html", "docs/build/START_HERE.pdf", "docs/build/GrappStar_Build_Guide.pdf", "docs/next_version/faster_print/print_these_next/00_READ_THIS_FIRST.pdf"})
 
 
 @pytest.mark.parametrize("f", [f for f in READS if os.path.exists(R(f))])

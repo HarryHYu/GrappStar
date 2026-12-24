@@ -19,7 +19,7 @@
 
 ## Do it
 1. Once: line pull test (dart run sheet, 9), 4 kg for PLA. Each day: 5 stick pulls before and after.
-2. Dart: drill it in, with the pull that worked best in T1. How deep? **Both arms fully down on their stops?** The page must say "ANCHORED" and "arms on their stops". If not: no pull, write "arms not down", RELEASE, fresh spot.
+2. Dart: drill it in, with the pull that worked best in T1. How deep? **Both arms fully down on their stops?** The page must say "ARMS DOWN, NOT PULLED YET" and "arms on their stops". If not: no pull, write "arms not down", RELEASE, fresh spot.
 3. Plough or scoop: flat, point towards the scale. Plough arm always in the same hole (25, or your best one). It only skates? That counts too. **The scoop: same limit as the dart, never over 7 kg.**
 4. Rope to the scale, hook at the 40 cm mark, 4 m from the anchor. Cord from the scale round the stake, 2 m behind the scale. Pull from 3 m to the side.
 5. Rope just tight. Fold a flag of tape on it, a hand before the hook. Tape measure on the boxes beside the rope, **0 at the flag**. Film all three in one picture, from the side.

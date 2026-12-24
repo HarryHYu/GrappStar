@@ -30,6 +30,7 @@
 - [The launcher by hand with bad prints and tired hands: the worst ten](attack_launcher/WORST_TEN_BOOK_1.md)
 - [The evening the springs go on, and the winch evening: what lets go, which way it flies, the worst ten](attack_launcher/WORST_TEN_SPRINGS.md)
 - [Sizes nobody has measured, and which print plate waits for them](attack_launcher/UNMEASURED.md)
+- [Do the launcher's books ask for buying, glue or measuring?](attack_launcher/BUY_GLUE_MEASURE.md)
 - [Plan for the attack on dart round 11](attack_launcher/PLAN_DART11.md)
 - [Can a student really build the launcher with two hands?](buildable.md)
 

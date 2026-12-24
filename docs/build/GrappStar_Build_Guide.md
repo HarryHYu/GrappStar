@@ -4,7 +4,7 @@ One guide from parts to first mission: print, wire, flash, calibrate, test. Ever
 wiring step starts with the battery unplugged.
 
 
-Built 2026-12-24 17:42 Sydney time from commit `70375df7`.
+Built 2026-12-24 19:07 Sydney time from commit `df926d745`.
 
 
 How to use it: read section 1 and 2 first, then work through the "Order of work" list in section 1. Where a section
@@ -76,7 +76,7 @@ Look at the table above first: it says when. All files in the folder `ready` ope
 | 8 | [`5_launcher_strong_parts_PPACF`](../../base/print_sets/ready), 3 prints | PPA-CF | 0.46 kg | 6 h 15, 10 h 25, 5 h 40 | the loaded parts again in strong plastic, once the PLA ones fit and turn well. a and b go in **before the first spring**, c is for the motor |
 | 9 | [`6_motor_strong_parts_PPACF`](../../base/print_sets/ready/6_motor_strong_parts_PPACF.3mf) | PPA-CF | 0.12 kg | 5 h 20 | **last, after the photos too**: the three parts on the wiper motor in strong plastic |
 
-**The best order for row 4 and 5 is not the order of the numbers.** By hand 1a and 1b, then the soft bumpers, then by hand 6a, 6b, 4, 3, 7a, 7b, 5a, 5b, 5c and 2. Start each print at 7 in the morning, nobody sleeps while it prints. So the winch works after two days and the gears turn after 26 hours of printing. What to look at while it prints, when to stop and what to save: [`PRINT_DOCTOR.pdf`](../next_version/faster_print/doctor/PRINT_DOCTOR.pdf). The big flat tile, which can wait, comes last. Two pages for every plate show what to clean, what to check, what to build and how to test it: [`BOOK_1_launcher_by_hand.pdf`](../../base/print_sets/BOOK_1_launcher_by_hand.pdf).
+**The best order for row 4 and 5 is not the order of the numbers.** By hand 1a and 1b, then the soft bumpers, then by hand 6a, 6b, 4, 3, 7a, 7b, 5a, 5b, 5c and 2. Start each print at 7 in the morning, nobody sleeps while it prints. So the winch should work after two days, and the gears should turn after 26 hours of printing. What to look at while it prints, when to stop and what to save: [`PRINT_DOCTOR.pdf`](../next_version/faster_print/doctor/PRINT_DOCTOR.pdf). The big flat tile, which can wait, comes last. Two pages for every plate show what to clean, what to check, what to build and how to test it: [`BOOK_1_launcher_by_hand.pdf`](../../base/print_sets/BOOK_1_launcher_by_hand.pdf).
 
 **Weigh your rolls first:** the launcher needs about 4.3 kg of PLA. Too little? Say so in the chat before you start. Make nothing lighter by yourself: every part stays at 100 % (a newer sum of 24 December 2026 shows that a light deck tile without solid blocks is too weak). The launcher files are in [`base/print_sets/ready`](../../base/print_sets/ready), the books one folder higher: BOOK_1, then [`HOW_TO_BUILD_2_motor_side.pdf`](../../base/print_sets/HOW_TO_BUILD_2_motor_side.pdf), and [`BOOK_3_springs_and_shots.pdf`](../../base/print_sets/BOOK_3_springs_and_shots.pdf) for later. The dart's building steps in pictures: [`KEDGE_v37_build_in_pictures.pdf`](../../kedge/pack_v37/KEDGE_v37_build_in_pictures.pdf).
 
@@ -116,7 +116,7 @@ tube and the groove round it (the paperclip runs there). Trim the brim of both c
 - The file "after motor photos" waits for the photos.
 - No springs before the launcher has passed its tests without them, and before the answer to the letter. Nothing is ever fired without the line tied on, except the dummy in BOOK_3.
 - An adult is there for the ten minute brake test and for every shot. The two test day cards (by hand, with the motor), the emergency card and the risk form in [`docs/safety`](../safety) are one page each: print them.
-- No pull with the winch on the rover before the tipping test ([`docs/rover/MOUNTING_SHEET.pdf`](../rover/MOUNTING_SHEET.pdf)): the rope pulls high up, and a light rover falls onto its nose.
+- No pull with the winch on the rover before the tipping test ([`docs/rover/MOUNTING_SHEET.pdf`](../rover/MOUNTING_SHEET.pdf)): the rope would pull high up, and by our sums a light rover falls onto its nose.
 - Battery unplugged before you touch, add or move a wire. On the dart: the plug in the tail out, and never in together with the USB cable.
 - No battery cell goes into the dart before every tick of steps 1 to 4 is on [`CHECK_BEFORE_POWER.pdf`](../review/attack_wiring/CHECK_BEFORE_POWER.pdf). The plug in the tail must never go into the wide white socket beside it.
 
@@ -125,11 +125,11 @@ tube and the groove round it (the paperclip runs there). Trim the brim of both c
 - **The dart you printed in PLA could not have held its two right-angle motors.** They were drawn turned by a quarter turn, with the shaft 2 mm off. I found
   it by measuring your photos again, and the makers' drawings of this motor say the same. The new frame is built round their true shape, and the plastic test build shows whether it is right.
 - The drills are held on by a bent paperclip, the rope runs round a printed post in the frame, the nose clicks on, there is no glue. Five screws in the whole dart.
-- The launcher's giant gear wheel is gone. Three small gears, held on both sides, carry the turn from the motor to the winch. They turn on three plain posts, so these need vaseline. If you kept older launcher files, throw them away.
+- The launcher's giant gear wheel is gone. Three small gears, held on both sides, are to carry the turn from the motor to the winch. They turn on three plain posts, so these need vaseline. If you kept older launcher files, throw them away.
 - The order of building the dart is new: you switch it on and test the motors while everything is still open. The lid, the covers and the tail go on after that.
-- The drills cannot be pushed into the ground by the dart itself, it is too light. A gentle pull on the rope (200 to 300 g) makes the tips dig in, so the
-  base winds in slowly while the dart drills.
-- The base uses only the white wheel of your wiper motor: a printed cover replaces the steel one, a disc sits on the wheel. One motor does it all: one way
+- By our sums the dart is too light to push its drills into the ground. A gentle pull on the rope (200 to 300 g) should help the tips a little, so the
+  program winds in slowly while the dart drills. By our newest sums the winch cannot hold so gentle a pull, and in most garden soil the drills will not get in. Nothing is tested.
+- The base uses only the white wheel of your wiper motor: a printed cover replaces the steel one, a disc sits on the wheel. One motor is to do it all: one way
   it draws and fires the springs, the other way it winds the rope.
 
 ### 5. The guesses that matter most
@@ -170,12 +170,12 @@ All the base's guesses: [`base/spec/ASSUMPTIONS.md`](../../base/spec/ASSUMPTIONS
 | Garden test day: stopwatch, keypad and result picture | [open it](https://claude.ai/artifact/QGF86sda5SYdfYjXH2otcT) |
 | Judge practice: one of you asks, the others answer aloud | [open it](https://claude.ai/artifact/PLkg1axqvYhsxKxjED5QpB) |
 | Dart in 3D: turn it, take it apart, cut it open | [open it](https://claude.ai/artifact/Sqt8tF67veTYfxQjUFTZ5f) |
-| The whole mission as a film: load, fire, land, dig in, pull, come home | [open it](https://claude.ai/artifact/1ViGrPqAX8p8bqLS6EPbs1) |
-| How the launcher works, seven small moving models | [open it](https://claude.ai/artifact/4FS4cuki8LGmEv3vkZhPgt) |
+| The whole mission as a computer film, nothing of it has happened yet: load, fire, land, dig in, pull, come home | [open it](https://claude.ai/artifact/1ViGrPqAX8p8bqLS6EPbs1) |
+| How the launcher should work, seven small moving models | [open it](https://claude.ai/artifact/4FS4cuki8LGmEv3vkZhPgt) |
 | Garden and pull tests of the dart | [`kedge/DART_PULLTEST.md`](../../kedge/DART_PULLTEST.md); with tables to print and a program that does the sums: [`testkit`](../../testkit) |
 | Safety: two test day cards, emergency card, battery card, risk form | [`docs/safety`](../safety) |
 | The launcher on the rover | [`docs/rover/MOUNTING_SHEET.pdf`](../rover/MOUNTING_SHEET.pdf) |
-| How everything works, ten sums by hand, fifty questions and answers | [`docs/learn/KNOW_YOUR_MACHINE.pdf`](../learn/KNOW_YOUR_MACHINE.pdf) |
+| How everything should work, ten sums by hand, fifty questions and answers | [`docs/learn/KNOW_YOUR_MACHINE.pdf`](../learn/KNOW_YOUR_MACHINE.pdf) |
 | How the design got here, sixteen steps with their proof | [`docs/report/HOW_IT_GOT_HERE.md`](../report/HOW_IT_GOT_HERE.md) |
 | Dart, next version: what changed and what the checks said | [`docs/test_runs/2026-12-23_dart_round10.md`](../test_runs/2026-12-23_dart_round10.md) |
 | How well the dart should hold, and why | [`kedge/soil/SOIL_CHECK.md`](../../kedge/soil/SOIL_CHECK.md) |
@@ -996,7 +996,7 @@ Order: 4a to 4g first. With the PLA parts of 4f do every test WITHOUT springs. T
 **Every part has its screw.** Nothing in the launcher stays in place by a tight fit alone. A hole in the plan with no screw in it at the end means that one was forgotten.
 
 1. **Inserts.** 2 into the deck (the two 4 mm holes just behind the two low steps at the front edge), 2 into the rear end of the rear rail (2), 4 into the LEFT flanks of the two rails (2 and 3; the right flanks have smaller holes, the screws go straight in there), 4 into the underside of the yoke (12). Iron at about 220 °C for PLA, 280 °C for PPA-CF; slowly, straight, level with the surface. **The iron burns:** hold only its handle, put it back in its stand each time, open a window.
-2. **Bearings into the gears.** A small loose key joins each bearing to its gear. Hold the wide nose of a key to the slot on the bearing's outside. It goes in: that side looks at the bearing. It does not go in: turn the key round, the narrow nose fits. Never the narrow nose in a wide slot. Lay the big gear (4) down with its open seat up, put the key into the pocket from inside, the right nose to the middle, and push the bearing in with your thumbs, its slot over the nose. The last bit goes a little harder: two small bumps press the key into the slot. The same with the drive gear (6). The bearing now keeps the key in. For the springs the keys must be the strong black ones. **Now look with a torch along the slot of each bearing:** plastic must fill it from side to side. A gap of more than half a millimetre means: no key, or the wrong nose. Each bearing grips in one direction only. Look at the open side with the bearing and hold the gear still. DRIVE GEAR: the inner ring must grip when you turn it clockwise. BIG GEAR: the inner ring must slip when you turn it clockwise and grip counter-clockwise. Wrong way round? Pull the bearing out and put it in the other way up.
+2. **Bearings into the gears.** A small loose key joins each bearing to its gear. Hold the wide nose of a key to the slot on the bearing's outside. It goes in: that side looks at the bearing. It does not go in: turn the key round, the narrow nose fits. Never the narrow nose in a wide slot. Lay the big gear (4) down with its open seat up, put the key into the pocket from inside, the right nose to the middle, and push the bearing in with your thumbs, its slot over the nose. The last bit goes a little harder: two small bumps press the key into the slot. The same with the drive gear (6). The bearing now keeps the key in. For the springs the keys must be the strong black ones. **Now look with a torch along the slot of each bearing:** plastic must fill it from side to side. A gap of more than half a millimetre means: no key, or the wrong nose. Each bearing grips in one direction only. Look at the open side with the bearing and hold the gear still. DRIVE GEAR: the inner ring must grip when you turn it clockwise. BIG GEAR: the inner ring must slip when you turn it clockwise and grip counter-clockwise. Wrong way round? Drive gear: push the bearing out from behind with your thumbs. Big gear: nothing can push from behind, knock it flat, open side down, on a folded towel until the bearing drops out. Then the other way up.
 3. **Rails.** The big deck tile alone, without the small one, is your stand. Slide the foot of the right side plate (1, the one with the big SQUARE hole) back under the bridge on the tile until it stops, lower its front: the foot drops behind the low step. 1 screw at the front of the foot, and the plate stands by itself. Hold the rear rail (2) against the flat inner face of the plate, its square lugs in the square holes, 2 screws from outside. Then the front rail (3) in the same way, 2 screws. Turn each screw slowly and stop when the head touches: it cuts its thread in the plastic.
 4. **Big gear.** Hold it in the slot under the rail, bearing towards the right side plate. Push the gear axle (5) in from outside: its square goes into the plate, its rib into the slot in the bearing. 2 screws through its round flange into the plate: **never leave these out, this axle carries the brake that holds the drawn springs.** Seen from the left, the gear must now turn clockwise only. **Against play in the brake:** the axle goes in with its rib to the FRONT. Take it out again and stick thin packing tape on the UNDERSIDE of the rib only (picture), one strip on the other, until the axle just still goes in by hand. The top side stays bare: there the steel presses when springs are drawn. Hold the axle and rock the gear: it moves less than before.
 5. **Drive gear.** Its slot is just behind the big gear, bearing towards the right side plate again. Bring it up a little further back than its place, then push it forward into the teeth of the big gear. Hold it there and push the launch sleeve (7) in from outside, its rib in the slot of the bearing, until the cup is close to the plate. Turn the big gear until its long gap without teeth looks up into the rail.
@@ -1032,9 +1032,10 @@ Order: 4a to 4g first. With the PLA parts of 4f do every test WITHOUT springs. T
 When: the tests without springs are passed, and **before the first spring goes on**. A calculation of the shot says why: when the bumpers stop the sled, the plain yoke is loaded up to its limit in the corner beside its middle block, already with one spring. The black one holds that more than twice over. Print the parts for the launcher in the strong black plastic (PPA-CF; dry the filament first). They are: the sled, the yoke, the four spring pins, the gear axle, the launch sleeve, **the two small keys**, and the winch's shaft and collar. The files: 4h and 3d; the black parts of the motor side are 2e and 5e, for later. The two big gears, the two rings and the drum stay as they are.
 
 1. Springs off (sled at the front), crank off. Take the launcher off the deck, then apart in the reverse order of the steps.
-2. The new yoke needs 4 brass inserts: take new ones, or pull the old ones out of the plain yoke (a screw half way in, the hot iron on the brass, pull the screw with pliers). Iron at about 280 °C for the black plastic. **The iron burns:** hold only its handle, put it back in its stand each time, open a window.
-3. Put everything together again with the black parts, fresh vaseline where it was before.
-4. Do tests 1 and 2 of the winch and test 1 of the launcher once more. Then the first spring, see below.
+2. The new yoke needs 4 brass inserts: pull the old ones out of the plain yoke (a screw half way in, the hot iron on the brass, pull the screw with pliers). New ones only when that fails: with new ones everywhere none of the 40 is left. Iron at about 280 °C for the black plastic. **The iron burns:** hold only its handle, put it back in its stand each time, open a window.
+3. The two small black keys: the steel bearings have to come out of the two gears. First a pencil cross on the side of the steel that you see. Drive gear: push from behind with your thumbs. Big gear: knock it flat, open side down, on a folded towel. New key in, the cross looks at you again, then the grip test (BOOK_1, page 9).
+4. Put everything together again with the black parts, fresh vaseline where it was before.
+5. Do tests 1 and 2 of the winch and test 1 of the launcher once more. Then the first spring, see below.
 
 ### The first spring
 
@@ -1049,7 +1050,7 @@ When: the tests without springs are passed, and **before the first spring goes o
 **3. The spring.** Put it on at the marked place of "A shot", in daylight, not the evening before. Three people: one at the crank, the adult, one who only watches the way in. One is missing: no spring goes on.
 
 1. **Safety glasses on, everybody.** Springs go on and come off only with the sled at the FRONT. Without a spring the sled slides back by itself: a second person holds the yoke against the bumpers, or a strip of strong tape does. **On the table, before the spring goes on:** the thin line through the whole spring, a small loop tied at each end, **48 cm from loop to loop.** Shorter, and it stops the sled in the middle of the draw.
-2. The first spring goes on the RIGHT, away from the person at the crank. Its loop into the slot at the very front of the rail, the slot nearer to the rail. Push a pin (17) through from outside, through the line's loop too, until its flat plate touches.
+2. The first spring goes on the RIGHT, away from the person at the crank. Its loop into the slot at the very front of the rail, the slot nearer to the rail. Push a pin (17) through from outside, **the small hole in the pin looking up**, through the line's loop too, until its flat plate touches.
 3. Now lock the pin: 1 screw from above, right behind the pin's flat plate, down into the pin.
 4. Glove on. **Face beside the launcher, never over the spring or in front of it:** if it slips out of the pliers it snaps to the front. First hang the line's loop in the fork with a bit of tape. Then pull the spring's loop back to the fork with pliers (about 1 kg), no finger in the fork. Pin through both loops, screw, the same way. The line hangs loose: if the steel ever breaks, the line catches the pieces.
 5. **Stop here. Nobody draws yet.** Read "A shot" aloud, then do the 10 minute test (the next part), once. ** Only when it is good go on to "A shot".** When five shots with one spring are good: the second spring goes on the left side in the same way. **Two springs are the normal case.** A third one not before 20 good shots with two, and only for a counted series of 5 to 10 shots: it loads the plastic above the rear feet the most. **Do the 10 minute test again with every spring you add.** The third one goes on the right again, outside the first one and on the same two pins: take the pins out, hang both loops into their slots, and push each pin through both.
@@ -1338,7 +1339,7 @@ Power loop plug OUT before any wire moves, before USB goes in, and whenever the 
 
 *From `firmware/dart/WIRING.md`:*
 
-### KEDGE dart wiring (firmware v4.8, dart v37)
+### KEDGE dart wiring (firmware v4.9, dart v37)
 
 This sheet is the pin map and the checks. The soldering itself, joint by joint with a picture of every pad, is in
 `docs/build/ELECTRONICS_BUILD.md` section 4. The wire list is `kedge/pack_v38/wire_cut_list.csv`: 48 wires, 47 of them laid
@@ -1366,7 +1367,7 @@ solder on its first 3 mm only. A soft ring lies over each cell's rim, on top of 
 
 #### Pins
 
-Pin map (firmware v4.8, dart v37):
+Pin map (firmware v4.9, dart v37):
 
 | XIAO pin | Goes to | What it drives |
 |---|---|---|
@@ -1463,7 +1464,7 @@ probes off the BMS and off the 3-pin charge socket.** Everything below is measur
 - Meter on volts, in the dart, loop plug still out: loop socket pin 1 (red probe) to MP1584 IN- (black): 7.4 to 8.4 V, no minus sign. 0 V: the BMS is asleep
   (`docs/build/ELECTRONICS_BUILD.md` section 4.11).
 
-#### Optional: video power switch (firmware v4.1, skip it on the first build)
+#### Optional: video power switch (since v4.1, skip it on the first build)
 
 Camera and VTX use about two thirds of the battery while the dart waits. With this switch the Jetson (or the web page
 buttons `video on` / `video off`) can turn them off between shots; the firmware also turns them off when the battery
@@ -1606,7 +1607,7 @@ Which way each wire runs inside the dart: the run sheet and the 3D wire guide sh
 
 *From `firmware/dart/BENCH_TEST.md`:*
 
-### KEDGE dart bench test (firmware v4.8, dart v37)
+### KEDGE dart bench test (firmware v4.9, dart v37)
 
 Goal: every motor turns the right way and stops on its own, both sensors work, the current limits are real numbers, the
 dart rights itself from its back and its sides, and one full anchor and release runs on soil. About 1 hour.
@@ -1616,6 +1617,27 @@ direction is set by the wiring, never in the firmware. LEFT is your left when th
 left" means the nose is on your right.
 
 **First flash and first look: README.md "First flash", then come back here.**
+
+#### First: the board alone on a USB cable (20 minutes)
+
+The small computer of the dart, nothing soldered to it, no battery, no motor. A wired dart works too: then the **power loop plug is
+out**. The program is already on the board (not flashed yet? README.md "First flash", parts A and B). Click the flat antenna onto the round gold socket, lay
+the board on wood or paper, plug the USB cable into the computer. In Arduino IDE: Tools > Port (the board), then Tools > Serial
+Monitor, **115200 baud**, "No line ending". Type a letter and press Enter.
+
+| Check | Do | Good (bare board) | If not |
+|---|---|---|---|
+| Is it alive, and which version? | type `h` | two lines of keys, the first starting `KEDGE v4.9 (v37) ready.` | silent: other port, 115200, tap the tiny R button. An older number: flash again |
+| What does it feel? | type `z` | `0 device(s). Expect 0x40 ...`, then `stop` (it stops the motors before it looks) | a wired dart shows `0x40` and `0x4a` or `0x4b` |
+| Does it answer stop? | type `s` | `stop` | |
+| Does the page open? | phone: WiFi `KEDGE`, password `grappstar` ("no internet" is normal), open `http://192.168.4.1` | heading `KEDGE dart v4.9 (v37)`; `IDLE`, `INA219 MISSING`, `BNO085 MISSING` (`rail -1.00 V` and `battery unknown` are normal here) | antenna not clicked on; turn mobile data off |
+| Does the phone's STOP arrive? | press **STOP** on the page | a **new** line `stop` comes in the Serial Monitor | |
+
+On a bare board the line `I2C bus stuck: recovered (9 clocks, Wire restart)` comes again every few seconds. That is right: it looks
+for its two sensors. The board gets warm, 50 to 60 C on the silver lid: unplug when done. Nothing can move: there is no motor power.
+This shows that the computer, its program, its WiFi and STOP work. It shows nothing about the sensors, the motors or the battery.
+
+#### When to run each part
 
 When to run each part:
 
@@ -3032,6 +3054,17 @@ What is on the page (layout may differ a little from this list):
 - **The line under STOP** always says what happens now and what to do next. White: nothing moves. Yellow: something moves, or a
   question is open. Red: the launcher is loaded, or nobody knows. The button to press next has a yellow ring.
 - Set the phone to never lock its screen: a locked phone has no STOP button. Page and phone need no internet.
+- **The phone goes away in the middle** (locked, no WiFi, battery, another app in front): a choice under **Target and settings**, and the page says it before the
+  mission starts. **Stop at once** is set: every motor stops (a locked phone: at once, a lost WiFi: within 3 seconds), the gearbox holds the line, and the mission asks
+  Retry or Abort. Only an answer moves something again. It counts for the page that pressed the last button: another open page that nobody watches does not keep the
+  motor running. **Finish the step, then wait** is the old way: only with a second phone or the window on the Jetson's monitor open, and somebody at it.
+- **What stopping costs.** A WiFi gap of 3 seconds ends a pull that was going well; Retry goes on from there. While the launcher is being drawn it stays half drawn: treat it
+  as loaded. A dart stopped in the middle of its anchoring holds badly. The run back to rest after a shot is not stopped: it ends by itself in the safe state.
+- **On a slope the rover then hangs on the line.** Stopping does not let go: the motor is off and the gearbox holds (firmware/base/PROTOCOL.md; not tried on a real slope).
+  Calculated, without friction: a 5 kg rover on 20 degrees pulls with 17 N, a 15 kg rover with 50 N. The line holds only as well as the dart does, so nobody stands below the
+  rover or beside the tight line. Block the wheels first, then go to the page. Release and Retrieve let the line go loose: never before the wheels are blocked.
+- **STOP on a bad line**: [STOP_TABLE.md](STOP_TABLE.md) shows what still moved, and for how long, with late, doubled and lost messages.
+- A film you started with **Record** ends by itself when less than 0.5 GB is free on the disk.
 
 Security note: the page needs no setup. The server puts a fresh session token into the page each time it
 starts, and every button press must carry it, so another web site cannot press buttons for you. After a server

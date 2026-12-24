@@ -3,7 +3,7 @@ import json, math, os, random
 H = os.path.dirname(os.path.abspath(__file__)); P = json.load(open(H + "/../prediction.json")); r = random.Random(7)
 L = ["# INVENTED NUMBERS, made by dice (tests/make_invented.py). NOT A MEASUREMENT. Only for testing analyse.py", "soil,round,piece,kg_first_5cm,kg_60_to_120cm,end,note"]
 for soil, k, f in (("dug bed", "bed_dug", 1.0), ("settled soil", "loam_settled", .9)):
-    for i in range(1, 11):
+    for i in range(1, 14):
         o = [("thick stick", 15), ("long screw", 15), ("wide screw", 15), ("middle stick", 15), ("thin stick", 5), ("dart's drill", 5)] + ([("plate", 15)] if i <= 6 else []); r.shuffle(o); spot = r.gauss(0, .12)
         for n, lim in o:
             kg = P["pieces"][n.replace("'s", "").replace(" ", "_")][k]["best"] / 9.81 * f * math.exp(spot + r.gauss(0, .15)); kg *= .2 if n == "dart's drill" and k == "bed_dug" else 1

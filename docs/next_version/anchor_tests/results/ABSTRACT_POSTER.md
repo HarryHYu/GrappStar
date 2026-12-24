@@ -10,7 +10,7 @@
 
 **Author, school:** [NAME], [SCHOOL]
 
-A small robot that is stuck in soil can pull itself out if something in the ground holds its rope. But who gets stuck? In 25 public reports of stuck robots, 3 were in loose soil, 9 on hard things and 5 in mud. So we plan for a small part of the problem.
+A small robot that is stuck in soil could pull itself out if something in the ground held its rope. But who gets stuck? In 25 public reports of stuck robots, 3 were in loose soil, 9 on hard things and 5 in mud. So we plan for a small part of the problem.
 
 Others have pulled small anchors. A thrown plough of 250 g held 75 N on average in dry beach sand. A plain tent stake of 14 g, set by hand, held 243 N in loam. Our own sums were wrong more than once: 49 N for our anchor became 38 N in settled soil, and that is still only calculated. So the next step is a test and not one more sum.
 

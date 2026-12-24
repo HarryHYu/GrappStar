@@ -72,9 +72,9 @@ The mesh says 2069 to 2113 mm³, the bar 2091. Plain 3.4 in use and 1.5 when the
 
 ## 7. How many grams then?
 
-Everything black for dart and launcher: **852 g**, counted from the ready files with 3 g for each start ([BLACK_ROLL](../../../kedge/round11/BLACK_ROLL.md)). A 750 g roll gives about 740 g: **112 g short.** The proposal hoped for 582 g.
+Everything black for dart and launcher: **852 g**, counted out of the sliced files with 3 g for each start and one spare body, go 1 and pair of drills for the dart ([BLACK_ROLL](../../../kedge/round11/BLACK_ROLL.md)). A 750 g roll gives about 740 g: **112 g short.** The proposal hoped for 582 g.
 
-Nothing more is bought now. One 750 g roll covers the dart and the whole launcher worked by hand (608 g); the motor side comes after that, and its last three parts (disc, loose ring, cover) wait until the launcher has worked by hand.
+Nothing more is bought now. One 750 g roll covers the dart and the whole launcher worked by hand (608 g); the motor side comes after that, and its last three parts (disc, loose ring, cover) wait until the launcher has worked by hand. What happens when one plate fails: [WHICH_BLACK](../../next_version/faster_print/black_roll/WHICH_BLACK.md).
 
 ## Sources, both opened
 

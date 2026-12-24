@@ -69,7 +69,7 @@ def pdf(md):
     def flow(b):
         if b.startswith("# "): return [Paragraph(il(b[2:]), TT)]
         if b.startswith("## "): return [Paragraph(il(b[3:]), HH)]
-        if b.startswith("@@STUDENT"): return [Table([[Paragraph("<b>THE STUDENT WRITES THIS PART.</b> " + il(b[10:]), TB)], [Spacer(1, (24, 36, 34)[box.pop(0)] * mm)]], colWidths=[W], style=[("BOX", (0, 0), (-1, -1), 1.1, C.black, None, (4, 3)), ("LEFTPADDING", (0, 0), (-1, -1), 6), ("TOPPADDING", (0, 0), (-1, -1), 5), ("NOSPLIT", (0, 0), (-1, -1))]), Spacer(1, 8)]
+        if b.startswith("@@STUDENT"): return [Table([[Paragraph("<b>THE STUDENT WRITES THIS PART.</b> " + il(b[10:]), TB)], [Spacer(1, (24, 36, 22)[box.pop(0)] * mm)]], colWidths=[W], style=[("BOX", (0, 0), (-1, -1), 1.1, C.black, None, (4, 3)), ("LEFTPADDING", (0, 0), (-1, -1), 6), ("TOPPADDING", (0, 0), (-1, -1), 5), ("NOSPLIT", (0, 0), (-1, -1))]), Spacer(1, 8)]
         if b.startswith("|"):
             R = [[c.strip() for c in l.strip("|").split("|")] for l in b.split("\n") if not re.match(r"^\|[-| ]+\|$", l)]
             return [Table([[Paragraph(("<b>%s</b>" if k == 0 else "%s") % il(c).replace("____", "<u>" + "&nbsp;" * 9 + "</u>"), TB) for c in r] for k, r in enumerate(R)], colWidths=[W * x for x in (.49, .19, .20, .12)], style=[("GRID", (0, 0), (-1, -1), .5, C.black), ("VALIGN", (0, 0), (-1, -1), "MIDDLE"), ("TOPPADDING", (0, 0), (-1, -1), 5), ("BOTTOMPADDING", (0, 0), (-1, -1), 5)]), Spacer(1, 8)]

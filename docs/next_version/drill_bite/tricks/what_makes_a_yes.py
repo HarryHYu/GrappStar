@@ -1,4 +1,4 @@
-"""What would lift the chance that the dart's drills pass 2 cm in ordinary settled ground? Start: leg out in front, rope loose, 90 s (leg_cases.py: 9 and 21 of 100). Both teams' sums, the same soils in every line.
+"""What would lift the chance that the dart's drills pass 2 cm in ordinary settled ground? Start: leg out in front, rope loose, 90 s (leg_cases.py, the first two sums: 9 and 21 in 100). Both teams' sums, the same soils in every line.
 Changed one by one: end of the drill (shapes of ../bite.py), weight of the dart, hardness of the soil (water), a hole that is there already, steady push of a person along each drill.
 Run: python what_makes_a_yes.py > what_makes_a_yes.txt (some minutes)"""
 import os, sys, math; HERE = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [HERE, os.path.join(HERE, "../turning"), os.path.join(HERE, "../timeline")]

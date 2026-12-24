@@ -62,7 +62,7 @@ RUN11 = [
      "Then the yard tests with the whole dart: DART_PULLTEST.md"),
 ]
 SAFE11 = [                                                              # said outside the building steps (docs/safety/EVERY_BATTERY_MOMENT.md, rows 25 to 34)
-    ("Wake it with a 1 k resistor:", "Wake it with a 1 k resistor. Tape over pins 2 and 3 first. Only the end of the resistor's leg is bare, the rest in heat shrink. Two people:"),
+    ("Wake it with a 1 k resistor:", "Two people for this. Tape over pins 2 and 3 first. Only the end of the resistor's leg is bare, the rest in heat shrink. Wake it with a 1 k resistor:"),
     ("Then the soft clamps and the cells come out upward.", "Then the soft clamps. <b>Cells out only with a wooden stick and fingers. Rings and watch off. Cell 2 first, tape over its button at once, then cell 1. No metal tool in the bay.</b>"),
     ("<b>Charging the dart.</b> ", "<b>Charging the dart.</b> Loose cells in their own charger: button to the plus sign of the charger. Look twice, then let go. In the dart: "),
 ]

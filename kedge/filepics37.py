@@ -35,7 +35,7 @@ if TEN:
     ABOUT["D_TPU_nose_clamps"] = ("The soft parts, the same as in the last round.", ABOUT["D_TPU_nose_clamps"][1])
     ABOUT["A_PPA-CF_real"] = ("The strong black parts, all on one plate. Only after the five measurements are in.", ABOUT["A_PPA-CF_real"][1])
     if R.elf(PK):
-        ABOUT["D_TPU_nose_clamps"] = ("The soft parts: nose and battery clamps as before; new are the soft bridge, the soft collar for the battery spring, two soft rings for the battery cells and the soft dummy for the camera's place.", "no supports, brim 3 mm, slow")
+        ABOUT["D_TPU_nose_clamps"] = ("The soft parts: nose and battery clamps as before; new are the soft bridge, the soft collar for the battery spring, two soft rings for the battery cells and the soft dummy for the camera's place. Only the prints: no battery cell now.", "no supports, brim 3 mm, slow")
         ABOUT["E_PLA_augers"] = ("The two new drills, only for the new body. One file for both plastics: <b>black PPA-CF for everything that pulls</b>, PLA only to try them dry or up to 4 kg of pull.".replace("<b>", "**").replace("</b>", "**"), ABOUT["E_PLA_augers"][1])
         ABOUT["K_PLA_key"] = ("The key of the ON plug. A bright colour, never the black plastic: it has carbon in it and sits beside live pins.", "no supports")
     ABOUT["C_PETG_case"] = ("The see-through covers. Only after the five measurements are in.", ABOUT["C_PETG_case"][1])

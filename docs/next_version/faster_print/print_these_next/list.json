@@ -8,7 +8,7 @@
    "folder": "",
    "source": "docs/next_version/anchor_tests/GARDEN_PULL_TEST_plate_PLA.3mf#thick_stick,long_screw,middle_stick",
    "source_sha256": "a3d69fe91d35854eb562766705c3c7f3fc8e8144f57c3d54a49007a06cc42838",
-   "minutes": 171,
+   "minutes": 172,
    "grams": 110.0,
    "parts": 3,
    "plastic": "PLA",
@@ -23,7 +23,7 @@
     "enable_support": "0",
     "curr_bed_type": "Textured PEI Plate"
    },
-   "sha256": "05f59cb024fbaf245d3f0b999c97ba23ffc82c8d0389f196861d1f57c62f8c7a"
+   "sha256": "48892dbf76236ee817fa49a307d5faafaab24b6b0c451de38cb32b34c4a60f2f"
   },
   {
    "nr": 2,
@@ -47,7 +47,7 @@
     "enable_support": "0",
     "curr_bed_type": "Textured PEI Plate"
    },
-   "sha256": "b4f3f44c62c5abab2b7c9b2cf7c7ef0d7f51379678982e958499adf772d54d9d"
+   "sha256": "11603c69967f5b3a1dc44f786bc31fbbca2a8121718d908e02bdd04ecf1017a0"
   },
   {
    "nr": 3,
@@ -151,7 +151,7 @@
    "file": "06_small_dart_plate_hard.3mf",
    "folder": "",
    "source": "kedge/pack_v39/print_now/ready/round11_try_today_hard_pieces_PLA.3mf",
-   "source_sha256": "12099e2864409f72dc9875861b46e6d2a84fea86afe8dfc0920549b9a3d4983b",
+   "source_sha256": "0c4f2cf00719d4bfedc64105828c3fbf87f247636e86a470c51dee990d459fba",
    "minutes": 55,
    "grams": 22.2,
    "parts": 4,
@@ -167,7 +167,7 @@
     "enable_support": "0",
     "curr_bed_type": "Textured PEI Plate"
    },
-   "sha256": "12099e2864409f72dc9875861b46e6d2a84fea86afe8dfc0920549b9a3d4983b"
+   "sha256": "0c4f2cf00719d4bfedc64105828c3fbf87f247636e86a470c51dee990d459fba"
   },
   {
    "nr": 8,
@@ -175,10 +175,10 @@
    "file": "07_small_dart_plate_soft.3mf",
    "folder": "",
    "source": "kedge/pack_v39/print_now/ready/round11_try_today_soft_pieces_TPU.3mf",
-   "source_sha256": "ccd0f8b0a0afb7a4a3cdbe196cdf11558936f1dbed26800fa0eb3c012fede086",
+   "source_sha256": "442ff977cfa52d3e63ec033fa21e235bd356e3cf855fb1ef86ba1cfa1eef7697",
    "minutes": 26,
-   "grams": 3.8,
-   "parts": 6,
+   "grams": 3.9,
+   "parts": 7,
    "plastic": "TPU",
    "settings": {
     "printer_settings_id": "Bambu Lab X2D 0.4 nozzle",
@@ -191,7 +191,7 @@
     "enable_support": "0",
     "curr_bed_type": "Textured PEI Plate"
    },
-   "sha256": "ccd0f8b0a0afb7a4a3cdbe196cdf11558936f1dbed26800fa0eb3c012fede086"
+   "sha256": "442ff977cfa52d3e63ec033fa21e235bd356e3cf855fb1ef86ba1cfa1eef7697"
   },
   {
    "nr": 9,
@@ -368,7 +368,7 @@
    "folder": "wait/only_after_the_black_roll_dried_12_hours",
    "source": "docs/next_version/faster_print/black/FIRST_BLACK_PIECE_PPACF_with_brim.3mf",
    "source_sha256": "817bec4fa790df0dd6582629684da3d3767dcc883b3712781c2c75a023ed5ecb",
-   "minutes": 43,
+   "minutes": 44,
    "grams": 10.0,
    "parts": 1,
    "plastic": "PPA-CF",

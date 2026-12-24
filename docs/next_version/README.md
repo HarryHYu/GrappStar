@@ -56,6 +56,7 @@ States: *idea* = text and sums. *Drawn* = the shape exists. *Printable* = a prin
 | How is the scoop used without any launcher? | [USE_THE_SCOOP](use_the_scoop/USE_THE_SCOOP.md), one page and a form | ready, calculated | nothing yet. Read it after the second sand morning |
 | Does a second, blind program agree on the scoop? | [SCOOP_IN_WORDS](scoop_checked/SCOOP_IN_WORDS.md), result in its [README](scoop_checked/README.md) | sums | nothing. Answer: about 30 N when it digs in, but it may only slide on top |
 | Does so light a scoop dig in at all? | [DOES_IT_DIG_IN](which_way/DOES_IT_DIG_IN.md), test on one page: [PDF](which_way/DOES_IT_DIG_IN.pdf) | sums and measurements by others | print `small_scoop_sharp` (42 min), 10 drops from 30 cm, before the big scoop is printed |
+| Why does the scoop tip onto one side, and what helps? | [TIPS](scoop_tips/TIPS.md) | sum in 3D | tape coins on the blade: row B of the ten drops |
 | Can a person just throw the scoop on a cord? | [THROWN_BY_HAND](scoop_drop/THROWN_BY_HAND.md) | simulated landings, sums | nothing. Answer: no, walk there and set it down |
 | How does the scoop's edge get thin without a file? | [EDGE](scoop_edge/EDGE.md), one page: [PDF](scoop_edge/EDGE.pdf) | read from the print path, sums | three new print files; old ones stay |
 | Does a measured anchor of the same size say the same as our scoop sums? | [SCOOP_AGAINST_A_SHIP](which_way/SCOOP_AGAINST_A_SHIP.md) | sums from two measured anchors | nothing. Answer: the hold stands, if it digs in |

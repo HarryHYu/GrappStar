@@ -65,18 +65,20 @@ It hits a wall, misses the tin, or its nose touches the wall by the guide: again
 | | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | Bites, of 10 |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | **A.** From 30 cm | | | | | | | | | | | ___ |
-| **B.** Set down by hand at the far wall, blade below, nose 5 mm in, then steps 3 and 4 | | | | | | | | | | | ___ |
-| **C.** Like B, 8 g of coins taped on top of the blade, behind the edges | | | | | | | | | | | ___ |
+| **B.** From 30 cm, with 8 g of coins taped flat on top of the blade, behind the edges, same number left and right | | | | | | | | | | | ___ |
+| **C.** With the coins, set down straight by hand at the far wall, nose 5 mm in, then steps 3 and 4 | | | | | | | | | | | ___ |
 | **D.** From 1 m, only if you like | | | | | | | | | | | ___ |
 
 - **A: 8 or more: print the big one,** `middle_scoop_sharp_PLA.3mf`, 4.4 h, 118 g. This is a strong yes. Fewer: do B.
-- **B: 8 or more: print the big one.** It is laid down by hand on the sand morning too. It bites, it only does not land well. Fewer: do C.
-- **C: 8 or more: you may print the big one, but it is a weak yes.** The weight for each cm2 counts, and the big one has it. **Fewer: do not print it.**
+- **B: 8 or more: print the big one, and it gets coins too:** 100 g, flat on top of the blade, on both sides of the arm. It needs weight so that it does not slide on its side. Fewer: do C.
+- **C: 8 or more: you may print the big one, but it is a weak yes.** It works only when a hand sets it down straight, and with the coins. **Fewer: do not print it.**
 - **D decides nothing.** It is only about landing.
 
 **How often this is wrong** (CALCULATED): a scoop that bites half the time passes one row in 5 of 100 tests, and one of the three rows in 16. One that bites 85 of 100 times passes row A in 82, one with 95 in 99.
 
 **Our guess, before any try: 6 of 10 from 30 cm (2 to 9), 6 of 10 from 1 m (2 to 9).** Low, because our two older sums do not agree about this small piece, and because it must also land well. **For the new rule with the cup we keep the same guess: 6 of 10 (2 to 9).**
+
+**A newer sum, in 3D, is less kind: row A 1 of 10 (0 to 6), row B 10 of 10 (7 to 10).** It says that the light scoop slides away on its side. If it is right, row A fails and the coins cure it. **Then the coins are the discovery, not a repair.**
 
 **Why the cup** (changed on 24 December, before any drop). The first rule was "nose and both front edges under the salt". Two fresh readers judged twelve described ends with it. They said the same in 11, but were less than 80 percent sure in about half: is a heap "under"? A dusting? Half an edge? When does one look? The cup asks only one thing. **Two other fresh readers judged twelve ends with the cup rule: the same in 12 of 12,** and only two of the ends made them unsure. All four read and imagined, nobody dropped anything.
 
@@ -110,5 +112,5 @@ It hits a wall, misses the tin, or its nose touches the wall by the guide: again
 - How thick the plough's edge is, nobody told us. I took 0.5 to 2 mm, all equally likely.
 - 20 of 20 is one kind of sand on one court. Counted as one sand or as twenty, the answer is nearly the same.
 - The strict sum has no heap and no furrow. The grain by grain sum of another team was asked and had not answered when this was written.
-- **New: it may lie over on one side.** All our digging sums look from the side and think it stands upright. In a simulation on hard ground ([leans.txt](../scoop_drop/leans.txt)) the pulled scoop tips by about 50 degrees onto one slanted edge, also when set down nearly straight. Pressing the nose into the sand should help, nobody has tried. The table test and the cup above see it.
+- **It may lie over on one side. Worked out since then: [TIPS](../scoop_tips/TIPS.md).** All our digging sums look from the side and think it stands upright. In a simulation on hard ground ([leans.txt](../scoop_drop/leans.txt)) the pulled scoop tips by about 50 degrees onto one slanted edge, also when set down nearly straight. Pressing the nose into the sand should help, nobody has tried. The table test and the cup above see it.
 - **Mistake on the way:** my first run said 50 of 100 for the filed 104 g scoop. I had left the blunt rib of the first, wrong description in. Seen because the older check says 4.

@@ -47,6 +47,6 @@
 ## Stop
 
 - **One pull: cart at 15 kg, but 6 kg with turned wheels (the helper is near), scoop at 7 kg, wooden stick at 6 kg,** or when plastic cracks. Write how it ended.
-- **The day:** morning 1 after six rounds, morning 2 after five rounds and five pairs, good or bad. At once in a thunderstorm, rain or strong wind, somebody hurt, dizzy or too tired, strangers or children walk in. Fewer than 5 full rounds: no answer. Only 5: all 5 must agree.
+- **The day:** morning 1 after six rounds, morning 2 after five rounds and five pairs, good or bad. At once in a thunderstorm, rain or strong wind, somebody hurt, dizzy or too tired, strangers or children walk in. No answer before all planned rounds: 6 with the cart, 5 with the scoop.
 - Stone or something broke: the whole round again. **Scoop broken? No more rounds, only the ribs.**
 - **Glasses on, both. Nobody in line with the cord. Never wrap it round a hand. Never drop or throw the scoop,** carry it with tape on its edge. Everybody else 3 m away.

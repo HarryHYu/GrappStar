@@ -2,7 +2,7 @@
 
 **All numbers in the examples are invented. Nobody has pulled yet.** First the five steps of `SAND_EVENING.pdf`, then this page. **Middle one:** sort the numbers, take the one in the middle. Six numbers: add the two in the middle, divide by 2. Do not round: 2.05 is under 2.1. A pull that reached the stop number counts with that number (it means "or more").
 
-**No answer yet:** fewer than 5 full rounds. Pull the missing ones on the next dry morning, same place, new date beside them, and say in the report that it was another day. Morning 1 has six; you have five and can not go again? Five are enough. **The scoop broke? No more rounds.** Send the numbers and a photo. **Damp sand higher up than 18 cm:** the whole morning again.
+**No answer before all planned rounds are pulled: 6 with the cart, 5 with the scoop.** A round that ended at the stop number counts. Pull the missing ones on the next dry morning, same place, new date beside them, and say in the report that it was another day. You can not go again? Then there is no answer: keep the rounds, and write how many you have. **The scoop broke? No more rounds.** Send the numbers and a photo. **Damp sand higher up than 18 cm:** the whole morning again.
 
 ## Morning 1, the cart: is a machine for a 3 kg rover possible at all?
 

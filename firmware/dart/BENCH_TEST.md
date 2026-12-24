@@ -331,3 +331,10 @@ Phase `IDLE`, fields present. Or simply `curl http://192.168.4.1/status`.
 4. Camera (after the RC832 is set up): switch on the RC832 and check the picture.
 
 Bring back: the numbers from steps 1 to 5, 7 and 9. They go into `Tuning` and the REPORT.
+
+## The "in the ground" limits (v4.9)
+
+The dart says "in the ground" from the drills' current. Its two numbers are guesses (`soilInMa` 250, `soilInMs` 1500 in `kedge_logic.h`).
+Before trusting them: run `/auto` in real soil and on a hard floor or a board, and write down `soil_mA`, `ground` and `ground_why` each
+time. The limit must lie between the two.
+

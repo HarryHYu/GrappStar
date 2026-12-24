@@ -1,0 +1,28 @@
+PRESSED IN by the rover: push 0.3 and 0.5 of its weight. Depth in cm for middle hardness (soft end, hard end), and what the stick holds there in kg (middle)
+  4 mm, dry sand: | 3 kg x 0.3: 20 (20, 4) cm, 0.8 kg | 3 kg x 0.5: 20 (20, 6) cm, 0.8 kg | 5 kg x 0.3: 20 (20, 6) cm, 0.8 kg | 5 kg x 0.5: 20 (20, 10) cm, 0.8 kg 
+  4 mm, damp sand: | 3 kg x 0.3: 16 (20, 4) cm, 2.6 kg | 3 kg x 0.5: 20 (20, 7) cm, 3.5 kg | 5 kg x 0.3: 20 (20, 7) cm, 3.5 kg | 5 kg x 0.5: 20 (20, 12) cm, 3.5 kg 
+  4 mm, dug bed: | 3 kg x 0.3: 20 (20, 2) cm, 2.5 kg | 3 kg x 0.5: 20 (20, 20) cm, 2.5 kg | 5 kg x 0.3: 20 (20, 20) cm, 2.5 kg | 5 kg x 0.5: 20 (20, 20) cm, 2.5 kg 
+  4 mm, settled soil: | 3 kg x 0.3: 1 (20, 0) cm, 0.2 kg | 3 kg x 0.5: 20 (20, 0) cm, 7.8 kg | 5 kg x 0.3: 20 (20, 0) cm, 7.8 kg | 5 kg x 0.5: 20 (20, 4) cm, 7.8 kg 
+  6 mm, dry sand: | 3 kg x 0.3: 10 (20, 2) cm, 0.3 kg | 3 kg x 0.5: 17 (20, 3) cm, 0.7 kg | 5 kg x 0.3: 17 (20, 3) cm, 0.7 kg | 5 kg x 0.5: 20 (20, 4) cm, 1.1 kg 
+  6 mm, damp sand: | 3 kg x 0.3: 7 (20, 2) cm, 0.9 kg | 3 kg x 0.5: 12 (20, 3) cm, 2.1 kg | 5 kg x 0.3: 12 (20, 3) cm, 2.1 kg | 5 kg x 0.5: 20 (20, 6) cm, 4.6 kg 
+  6 mm, dug bed: | 3 kg x 0.3: 2 (20, 0) cm, 0.1 kg | 3 kg x 0.5: 20 (20, 0) cm, 3.4 kg | 5 kg x 0.3: 20 (20, 0) cm, 3.4 kg | 5 kg x 0.5: 20 (20, 4) cm, 3.4 kg 
+  6 mm, settled soil: | 3 kg x 0.3: 0 (0, 0) cm, 0.1 kg | 3 kg x 0.5: 0 (4, 0) cm, 0.1 kg | 5 kg x 0.3: 0 (4, 0) cm, 0.1 kg | 5 kg x 0.5: 3 (20, 0) cm, 0.6 kg 
+  10 mm, dry sand: | 3 kg x 0.3: 4 (20, 1) cm, 0.0 kg | 3 kg x 0.5: 6 (20, 1) cm, 0.1 kg | 5 kg x 0.3: 6 (20, 1) cm, 0.1 kg | 5 kg x 0.5: 10 (20, 2) cm, 0.4 kg 
+  10 mm, damp sand: | 3 kg x 0.3: 3 (9, 1) cm, 0.2 kg | 3 kg x 0.5: 4 (16, 1) cm, 0.6 kg | 5 kg x 0.3: 4 (16, 1) cm, 0.6 kg | 5 kg x 0.5: 7 (20, 2) cm, 1.2 kg 
+  10 mm, dug bed: | 3 kg x 0.3: 0 (1, 0) cm, 0.0 kg | 3 kg x 0.5: 0 (4, 0) cm, 0.0 kg | 5 kg x 0.3: 0 (4, 0) cm, 0.0 kg | 5 kg x 0.5: 2 (20, 0) cm, 0.2 kg 
+  10 mm, settled soil: | 3 kg x 0.3: 0 (0, 0) cm, 0.1 kg | 3 kg x 0.5: 0 (0, 0) cm, 0.1 kg | 5 kg x 0.3: 0 (0, 0) cm, 0.1 kg | 5 kg x 0.5: 0 (0, 0) cm, 0.1 kg 
+  20 mm, dry sand: | 3 kg x 0.3: 1 (6, 0) cm, 0.0 kg | 3 kg x 0.5: 2 (9, 0) cm, 0.0 kg | 5 kg x 0.3: 2 (9, 0) cm, 0.0 kg | 5 kg x 0.5: 3 (16, 0) cm, 0.0 kg 
+  20 mm, damp sand: | 3 kg x 0.3: 1 (2, 0) cm, 0.1 kg | 3 kg x 0.5: 1 (4, 0) cm, 0.1 kg | 5 kg x 0.3: 1 (4, 0) cm, 0.1 kg | 5 kg x 0.5: 2 (7, 1) cm, 0.2 kg 
+  20 mm, dug bed: | 3 kg x 0.3: 0 (0, 0) cm, 0.1 kg | 3 kg x 0.5: 0 (0, 0) cm, 0.1 kg | 5 kg x 0.3: 0 (0, 0) cm, 0.1 kg | 5 kg x 0.5: 0 (0, 0) cm, 0.1 kg 
+  20 mm, settled soil: | 3 kg x 0.3: 0 (0, 0) cm, 0.2 kg | 3 kg x 0.5: 0 (0, 0) cm, 0.2 kg | 5 kg x 0.3: 0 (0, 0) cm, 0.2 kg | 5 kg x 0.5: 0 (0, 0) cm, 0.2 kg 
+
+PUSH for all 20 cm, kg, middle (soft to hard)
+  4 mm: dry sand 0.8 (0.1 to 5.1); damp sand 1.1 (0.3 to 4.1); dug bed 0.6 (0.3 to 1.3); settled soil 1.5 (0.8 to 2.8)
+  6 mm: dry sand 1.8 (0.3 to 11.5); damp sand 2.5 (0.7 to 9.2); dug bed 1.3 (0.6 to 2.9); settled soil 3.3 (1.7 to 6.3)
+  10 mm: dry sand 5.1 (0.8 to 32.0); damp sand 7.0 (1.9 to 25.6); dug bed 3.6 (1.6 to 8.0); settled soil 9.2 (4.8 to 17.6)
+  20 mm: dry sand 20.3 (3.2 to 128.1); damp sand 28.1 (7.7 to 102.5); dug bed 14.3 (6.4 to 32.0); settled soil 36.8 (19.2 to 70.5)
+
+HAMMER: 200 g falling 20 cm, half of the blow arrives: 0.20 J a blow, rover presses with 1 kg. Blows for 20 cm, middle (soft to hard)
+  6 mm: dry sand 2 (0 to 49), then holds 1.1 kg; damp sand 5 (0 to 37), then holds 4.7 kg; dug bed 2 (0 to 17), then holds 3.4 kg; settled soil 21 (6 to 50), then holds 10.6 kg
+  10 mm: dry sand 17 (0 to 152), then holds 1.5 kg; damp sand 26 (2 to 120), then holds 6.6 kg; dug bed 24 (5 to 66), then holds 5.0 kg; settled soil 77 (35 to 156), then holds 15.3 kg
+  20 mm: dry sand 92 (8 to 637), then holds 2.4 kg; damp sand 132 (29 to 508), then holds 9.7 kg; dug bed 125 (50 to 293), then holds 7.8 kg; settled soil 338 (171 to 656), then holds 23.6 kg

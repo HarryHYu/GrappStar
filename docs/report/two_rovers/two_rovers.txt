@@ -1,0 +1,46 @@
+NEED, on a luggage scale, dry level sand, wheels in to the axles
+  3 kg: turning 0.9 (0.0 to 2.4) kg, careful 1.8; dead 3.5 (2.4 to 6.7) kg, 1.17 (0.79 to 2.24) of its weight
+  5 kg: turning 1.5 (0.0 to 4.0) kg, careful 3.0; dead 6.1 (3.9 to 11.6) kg, 1.21 (0.79 to 2.31) of its weight
+  10 kg: turning 3.0 (0.0 to 8.0) kg, careful 6.0; dead 11.9 (7.9 to 22.6) kg, 1.19 (0.79 to 2.26) of its weight
+BLADE 12 cm wide pressed 8 cm deep by the rover's weight: holds 2.9 / 5.9 / 12.1 kg, wants to climb with 1.8 kg, pressing in takes about 1.6 kg
+  the same 4 cm deep: 1.5 kg, pressing in 0.7 kg
+  the same 6 cm deep: 3.3 kg, pressing in 1.1 kg
+  the same 10 cm deep: 9.2 kg, pressing in 2.1 kg
+  the same 12 cm deep: 13.3 kg, pressing in 2.6 kg
+
+HOLD of a second rover of the SAME weight, on a luggage scale, and in how many of 100 draws it is enough (need and hold drawn on their own, triangle from low over middle to high)
+  drives and pulls, 3 kg: 0.8 (0.3 to 1.0) kg, 0.26 (0.10 to 0.35) of its weight; careful 0.6: no; enough, turning 24, dead 0
+  drives and pulls, 5 kg: 1.3 (0.5 to 1.8) kg, 0.26 (0.10 to 0.35) of its weight; careful 0.6: no; enough, turning 24, dead 0
+  drives and pulls, 10 kg: 2.6 (1.0 to 3.5) kg, 0.26 (0.10 to 0.35) of its weight; careful 0.6: no; enough, turning 24, dead 0
+  stands on the sand, wheels locked, 3 kg: 2.4 (1.0 to 3.2) kg, 0.80 (0.32 to 1.07) of its weight; careful 0.6: yes; enough, turning 94, dead 1
+  stands on the sand, wheels locked, 5 kg: 4.0 (1.6 to 5.4) kg, 0.80 (0.32 to 1.07) of its weight; careful 0.6: yes; enough, turning 94, dead 1
+  stands on the sand, wheels locked, 10 kg: 8.0 (3.2 to 10.7) kg, 0.80 (0.32 to 1.07) of its weight; careful 0.6: yes; enough, turning 94, dead 1
+  dug in on purpose, locked, 3 kg: 3.5 (2.4 to 6.7) kg, 1.17 (0.79 to 2.24) of its weight; careful 0.6: yes; enough, turning 100, dead 50
+  dug in on purpose, locked, 5 kg: 6.1 (3.9 to 11.6) kg, 1.21 (0.79 to 2.31) of its weight; careful 0.6: yes; enough, turning 100, dead 50
+  dug in on purpose, locked, 10 kg: 11.9 (7.9 to 22.6) kg, 1.19 (0.79 to 2.26) of its weight; careful 0.6: yes; enough, turning 100, dead 50
+  locked, blade pressed in under its weight, 3 kg: 6.8 (3.7 to 13.1) kg, 2.28 (1.23 to 4.36) of its weight; careful 0.6: yes; enough, turning 100, dead 97
+  locked, blade pressed in under its weight, 5 kg: 8.4 (4.3 to 13.7) kg, 1.69 (0.87 to 2.75) of its weight; careful 0.6: yes; enough, turning 100, dead 74
+  locked, blade pressed in under its weight, 10 kg: 12.4 (5.9 to 17.4) kg, 1.24 (0.59 to 1.74) of its weight; careful 0.6: yes; enough, turning 100, dead 31
+
+HOW MUCH HEAVIER must the second rover be, middle / careful (same wheels, share stays): 
+  drives and pulls: turning 1.2 / 2.3 times, dead 4.7 times
+  stands on the sand, wheels locked: turning 0.4 / 0.7 times, dead 1.5 times
+  dug in on purpose, locked: turning 0.2 / 0.5 times, dead 1.0 times
+  locked, blade pressed in under its weight: turning 0.2 / 0.4 times, dead 0.7 times
+
+SCOOP of 104 g that the second rover brings and lays down straight, after 60 to 120 cm of slipping: 3.1 (0 to 5.6) kg, whatever the second rover weighs
+  3 kg stuck: enough, turning 91, dead 20 of 100
+  5 kg stuck: enough, turning 76, dead 1 of 100
+  10 kg stuck: enough, turning 37, dead 0 of 100
+
+TIPPING: the rope must leave the second rover lower than this, or its front wheels dig in and its rear lifts (weight in the middle, axles 20 cm apart)
+  pull 0.3 x its weight: 33 cm
+  pull 0.8 x its weight: 12 cm
+  pull 1.2 x its weight: 8 cm
+  pull 2 x its weight: 5 cm
+
+THE SAME, but need and hold go up and down together (one sand for both), 5 kg, enough of 100, turning / dead
+  drives and pulls: 12 / 0
+  stands on the sand, wheels locked: 100 / 0
+  dug in on purpose, locked: 100 / the same number
+  locked, blade pressed in under its weight: 100 / 100

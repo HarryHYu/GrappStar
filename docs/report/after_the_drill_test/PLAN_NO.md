@@ -11,7 +11,7 @@
 | The drill again | First check: right way round (two dents: right, one dent: left)? Point not broken? Then the other drill, in a second place. Dig a bed there, one spade deep: **only when the cable plans are there and an adult shows the place.** No plans yet? A bucket of loose garden soil is your bed. **At 1 kg: 5 tries beside the bed, 5 in it.** Then the rod test there (NAIL_TEST). Beside the 5 tries in the bed: 5 times only press, do not turn (last page of `BITE_TEST`, 6 minutes). Now choose your door | spade; a nail 4 mm thick, point filed flat; board. Then print: four drill ends, 1.9 h |
 | Garden, first morning | garden pull test, rounds 1 to 6: 18 pulls. Your ground is hard: water it the evening before. The thumb makes no dent, only a fingernail does? Take another place, softer, and write that down | garden plate, spare stick and spare screw |
 | Garden, second morning | garden pull test, rounds 7 to 12: 18 pulls, 1.5 h. Rain: one day later | second form |
-| The small screw | all 12 tries. The last three make a hole first: perhaps that is what your ground needs (a guess) | envelope 1, sheet 10 |
+| The small screw | all 12 tries. The last three make a hole first: perhaps that is what your ground needs (a guess) | First_week.zip, folder sheets, file Small_screw |
 | The four drill ends (only Diamond: after the hand-in) | **start with 1 kg,** 5 rounds, 1 h. One goes in? Then 5 tries with 150 g: the dart has no more. None goes in? Write that, it is an answer too | the four ends |
 | Clean the plastic dart | leg by hand. The dart is now the model in the film | |
 | Sand day | dry sand in reach: morning 1, only the cart: locked, free, turned. No sand: a free day | pram or toy truck with 5 kg, or the printed cart, 8 h |
@@ -19,8 +19,8 @@
 
 | Print next | Do NOT print |
 |---|---|
-| **four drill ends:** `DRILL_ENDS_1_with_knob_PLA.3mf`, 1.9 h (in the zip: `12_four_drill_ends`) | **the strong black dart parts** |
-| only with dry sand in reach: **first `small_scoop_sharp_PLA.3mf`** (folder scoop_edge), 42 min, and its ten drops in a tin of salt (envelope 3, sheet 12). 8 of 10 bite? Then `middle_scoop_sharp_PLA.3mf` (folder scoop_edge), 4.4 h, 118 g, for sand morning 2 | **all launcher plates, also the key test:** the next anchor may need another launcher |
+| **four drill ends:** `DRILL_ENDS_1_with_knob_PLA.3mf`, 1.9 h (in the big zip: `12_four_drill_ends`) | **the strong black dart parts** |
+| only with dry sand in reach: **first `small_scoop_sharp_PLA.3mf`** (folder scoop_edge), 42 min, and its ten drops in a tin of salt (the big zip that comes later, folder sheets, file Ten_drops). 8 of 10 bite? Then `middle_scoop_sharp_PLA.3mf` (folder scoop_edge), 4.4 h, 118 g, for sand morning 2 | **all launcher plates, also the key test:** the next anchor may need another launcher |
 
 **Is an honest story still strong? We think yes, with three things in it.** 1. A guess written down first, and a test that could prove it wrong. 2. The reason, measured: the rod says __ kg, the dart has 0.16 kg for each drill. 3. **The strongest real test: the garden pull test, 58 pulls, six shapes, prediction beside the result.** 38 of them come on the two garden mornings. No hours left for the other 20? The first 38 are enough. Say aloud: no mission, no shot, the dart does not hold.
 
@@ -28,6 +28,6 @@
 
 **The film.** You already have the best part: the drill that stopped is shots D, E and I. Shot H: the rod on the scale beside that drill. Shot J: the four new ends. **Shot C asks for printed launcher parts. You have none: leave it out.** Write "leave out = C" when you send the clips: it goes, with its sentence. Both films end with a gap for your next test, in your own words.
 
-**Where the sheets are.** Rod test (NAIL_TEST): sheet 5 here. Garden pull test: sheets 6 to 9 here. Safety card for all of them: envelope 1, sheet 3. New drill ends: sheet 10 here. Salt test: sheet 11 here. Sand test: envelope 3, sheets 8 and 9. Dart dry and leg by hand: envelope 3, sheets 1 and 2. Envelopes 4 to 6 stay closed until an anchor has held in your ground. Print files: `Print_these_next.zip`. **The dates are in your calendar page: https://claude.ai/artifact/KvsHZYmqf85m4P4q1DJeeL . The calendar's day counts.** No calendar at hand? The order in the table holds, the small screw goes into any free hour, the sand comes last.
+**Where the sheets are.** Here: rod test `05_How_hard_is_the_ground`. Garden pull test `07_Garden_test_form` and `08_Garden_day_step_by_step`. Safety card for all of them: folder 1_NOW_the_first_three_days, file 03_Small_tests_card_read_before_you_pull. New drill ends `10_Four_new_drill_ends`. Sand test: folder 3_NEXT_dart_and_winch, file 8_Sand_test_two_mornings and 9_Sand_days_step_by_step. Dart dry and leg by hand: folder 3_NEXT_dart_and_winch, file 1_The_dart_in_one_evening. Folders 4 to 6 (their names begin with LATER) stay closed until an anchor has held in your ground. Print files: `Print_these_next.zip`. **The dates are in your calendar page: https://claude.ai/artifact/KvsHZYmqf85m4P4q1DJeeL . The calendar's day counts.** No calendar at hand? The order in the table holds, the small screw goes into any free hour, the sand comes last.
 
 **The one thing that can still go wrong: the scoop fails too.** Nobody has pulled it yet. Never build the film on it: the 58 pulls carry the story, and the first 38 do it too.

@@ -744,3 +744,14 @@ table.guess{margin:18px 0 14px;font-size:16px}.guess caption{padding-bottom:4px}
 .reach{display:grid;grid-template-columns:5.6em minmax(0,1fr) 4.4em;gap:10px;align-items:center;margin:6px 0;font-size:15px}.reach:nth-of-type(1){margin-bottom:12px}.reach .lane{position:relative;height:26px;overflow:hidden}.reach .lane i{position:absolute;top:0;bottom:0}.reach .sure{left:0;background:#2f7d4d}.reach .maybe{right:0;background:repeating-linear-gradient(115deg,color-mix(in srgb,currentColor 34%,transparent) 0 2px,#0000 2px 9px);border:1.5px solid color-mix(in srgb,currentColor 40%,transparent)}.reach .me{width:5px;translate:-50%;background:var(--rope)}
 .reach.axis{margin:0}.reach.axis .lane{height:20px;overflow:visible}.reach.axis .lane span{position:absolute;translate:-50%;white-space:nowrap}
 .reach>span{white-space:nowrap}#w-say{margin-top:22px}@media(max-width:640px){.wideonly{display:none}}
+.howhard{margin-top:26px;padding:18px 22px;max-width:44em;border-left:6px solid var(--rope);background:color-mix(in srgb,var(--on-sky) 9%,transparent)}.howhard h2{font-size:clamp(18px,1.7vw,24px);line-height:1.25;margin:0 0 10px;max-width:none}.howhard p+p{margin-top:8px}
+@media(min-width:900px){.cap.first .state{max-width:34em}}
+
+.sharebar{position:relative;display:block;height:14px;min-width:90px;background:color-mix(in srgb,currentColor 12%,transparent)}.sharebar::after{content:"";position:absolute;top:0;bottom:0;left:var(--a);width:max(5px,var(--b));background:var(--rope)}.sharebar.rule::after{background:repeating-linear-gradient(115deg,currentColor 0 2px,#0000 2px 5px);outline:1.5px solid currentColor}
+#t-pulls td.r{white-space:normal}
+.ask .late{max-width:620px;margin:18px 0 0}
+
+/* the toy: settings first in the page, the picture first on the screen. A setting reached by keyboard comes out from under the picture */
+.toy{display:flex;flex-direction:column}.toy>.in{order:0;width:100%}.toy>.field{order:1}.toy>.field~*,.toy>.in:has(.knobs){order:2}.toy .knobs input,.toy .knobs .seg{scroll-margin:min(520px,68vh) 0 20px}
+/* on a phone only the answer stays in sight, not the picture above it */
+@media(max-width:759px){.ask .tell{display:contents}.ask .tell svg{margin-inline:calc(var(--gut)*-1);width:calc(100% + 2*var(--gut));background:linear-gradient(var(--sky2),var(--sky3))}#r-say{position:sticky;top:62px;z-index:4;min-height:0;margin-inline:calc(var(--gut)*-1);font-size:16px;padding-block:8px}.ask .knobs input{scroll-margin:170px 0 20px}}

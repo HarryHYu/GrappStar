@@ -32,8 +32,8 @@ def test_the_pdf_is_as_new_as_its_sheets(m):
     v, _ = m.values(); n = len(PdfReader(m.OUT).pages); assert n == len(pages.PAGES) <= 12
     import subprocess
     norm = lambda t: sorted(re.findall(r"[A-Za-z\d.]*[A-Za-z\d]", re.sub(r"(?<=[a-z])-\s*(?=[a-z])", "", t)))
-    assert len(PdfReader(m.ONE).pages) == len(pages.ONLY) == 1
-    for f, i, p in [(m.OUT, i, p) for i, p in enumerate(pages.PAGES, 1)] + [(m.ONE, 1, pages.ONLY[0])]:
+    assert len(PdfReader(m.ONE).pages) == len(pages.ONLY) == 2
+    for f, i, p in [(m.OUT, i, p) for i, p in enumerate(pages.PAGES, 1)] + [(m.ONE, i, p) for i, p in enumerate(pages.ONLY, 1)]:
         got = subprocess.check_output(["pdftotext", "-f", str(i), "-l", str(i), f, "-"], text=True); want = norm(re.sub(r"<[^>]+>", " ", re.sub(r"</?(?:b|u)>", "", m.fill(p["title"] + " " + p["body"], v)).replace("&nbsp;", " ")))
         left = list(norm(got)); miss = [w for w in want if not (w in left and (left.remove(w) or True))]; assert not miss, (f"page {i} of {os.path.basename(f)} is old, run docs/build/thin/make.py", miss[:12])
 
@@ -68,3 +68,10 @@ def test_the_short_forms_are_enough_for_the_programs(tmp_path):
     assert "Plan NO" in say(low + three("ordinary", 1000, 45, 8, "no") + three("bed", 1000, 45, 9, "no")) and "Plan HALF" in say(low + three("ordinary", 1000, 45, 30, "yes") + three("bed", 1000, 45, 60, "yes"))
     assert "really help" in str(S.wheel([dict(blocked=340, turning=170, weight=240)] * 8, "table"))
     sand = load("sand_short_thin", R + "/docs/next_version/which_ground/sand_short.py"); f = tmp_path / "s.csv"; f.write_text(",".join(sand.COL) + "\n" + "".join(",".join(dict(round=str(i), soil="dry sand", piece=p, kg_first_5cm=k, end="out").get(c, "") for c in sand.COL) + "\n" for i in range(1, 6) for p, k in (("cart locked", "5.1"), ("cart free", "2.6")))); rows = sand.read(str(f)); assert len(rows) == 10 and "YES" in sand.says(sand.ratio(rows, "cart locked", "cart free")[0], "yes", 1.5)
+
+
+def test_the_table_for_the_helpers_push(m):
+    """page 11 instead of the formula: every cell is 4 x (S - D) / D, grey where the helper pushes the cart"""
+    b = pages.PAGES[10]["body"]; t = b[b.index("S minus D<th>"):b.index("</table>", b.index("S minus D<th>"))]; D = [float(x) for x in re.findall(r"<th>D ~([\d.]+)~", t)]; rows = re.findall(r"<tr><th>~([\d.]+)~((?:<td[^>]*>~[\d.]+~)+)", t); assert len(D) == 7 and len(rows) == 6
+    for x, c in rows:
+        for d, (g, v) in zip(D, re.findall(r"<td([^>]*)>~([\d.]+)~", c)): w = 4 * float(x) / d; assert abs(float(v) - w) < .0501 and bool(g) == (w > 1.3), (x, d, v)

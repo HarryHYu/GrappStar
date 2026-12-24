@@ -53,11 +53,13 @@ Friction and the pencil's strength (40 MPa) are GUESSED. One turn brings 14 cm o
 
 | Anchor set by hand | Dry sand | Dug bed | Settled soil | From |
 |---|---|---|---|---|
-| Stick 2 cm, 20 cm deep | 34 (15 to 65) | 85 (26 to 155) | 250 (57 to 460) | `kedge/soil/SOIL_CHECK.md` |
+| Stick 2 cm, 20 cm deep | 24 (10 to 65), before 34 | 85 (26 to 155) | 250 (57 to 460) | `kedge/soil/SOIL_CHECK.md` |
 | Printed screw, 10 cm deep | 4 | 6 or 22 | 13 or 61 (two formulas) | [KIT](../set_before/KIT.md) |
 | Scoop for a 5 kg rover, after 60 to 120 cm | 38 or 48 (two sums) | a gamble | no | [SMALLEST](../one_scoop/SMALLEST.md) |
 
-**So:** the stick first, it is the best of the three nearly everywhere. A 3 kg cart with free wheels should come out in every soil. Locked wheels: a toss-up, the middle guess (34 N) is under the stop, the high one (68 N) is not. The scoop needs up to 1.2 m of its own way before it holds, so start it 2 m away.
+> **Changed on 24 December, before any pull:** the stick in dry sand holds less than we wrote, 24 N and not 34 ([why](../../../kedge/soil/SOIL_CHECK.md)). For this test it is still enough: a cart sunk only 2.5 cm needs about 1 kg. In dry sand the scoop should hold more, but only after it has slipped up to 1.2 m.
+
+**So:** the stick first, it is the best of the three in every soil but dry sand, and the quickest there too. A 3 kg cart with free wheels should come out in every soil. Locked wheels: a toss-up, the middle guess (34 N) is under the stop, the high one (68 N) is not. The scoop needs up to 1.2 m of its own way before it holds, so start it 2 m away.
 
 ## The two new parts
 

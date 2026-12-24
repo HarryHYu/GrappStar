@@ -98,7 +98,7 @@
 | Envelope 2, cover | Says nowhere how the garden page gets on the phone. The sheets only name a file in a folder | "The page for your garden numbers: open this link on the phone: ..." |
 | Phone page for the small tests | Says the garden has "its own page", without a link | a link to that page |
 | Safety card, "During", 2 | "Scale in a gloved hand beside your body ... One foot back". In the garden the scale slides on a board on the ground | "Garden: the scale lies on the board, one knee down beside it, never behind it." (judged and taken over by the safety team) |
-| Filming plan 2, garden shot | "one plate, about 5.7 hours" | "file 01a twice, 2.9 hours each" |
+| Filming plan 2, garden shot | "one plate, about 5.7 hours" | "file 01a twice, 2 h 52 each" |
 | Calendar | Not looked at here, only its place is named. The day needs an evening before (1.5 h) and an evening after (45 min, third person) | "Evening before: page 1 of the garden day, 1.5 hours. Evening after: read the films, 45 minutes, a third person." |
 
 ## Still open

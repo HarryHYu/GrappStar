@@ -159,7 +159,7 @@ def test_a_line_that_is_nearly_all_in_is_not_called_holding(make, answer, moved)
             r.mb.line_est = 0.45
     r.base.add_evt_callback(near)
     m = r.run(120)
-    assert m.state == "DONE", m.error
+    assert m.state == ("ABORTED" if moved else "DONE"), m.error     # a dart pulled out is never DONE
     asked = [t for t, _ in r.answers if "line is left" in t]
     assert len(asked) == 1 and "Only 0.5 m" in asked[0].replace("0.4 m", "0.5 m") and m.shot["anchor_moved"] is moved
 

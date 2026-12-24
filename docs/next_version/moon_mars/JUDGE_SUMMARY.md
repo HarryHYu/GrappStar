@@ -6,7 +6,7 @@
 
 **What I found when I did the sums**
 
-- My present dart is **wrong** for the Moon. It would hold about 5 N. A 20 kg rover needs 20 to 32 N.
+- My present dart is **wrong** for the Moon. It would hold about 5 N. A 20 kg rover needs 20 N on a soft slope while its wheels turn slowly, and about 32 N dug in with wheels that do not turn (guessed shares of its weight).
 - The idea can still work, for a reason I did not expect. On the Moon the rover is six times lighter, but the soil's stickiness is not. A 500 g plough could hold about 90 N if it digs 20 cm deep, but only about 20 N at half that depth.
 - It fits one job: a small rover on a soft slope of 15 to 25 degrees. For cliffs a rope fixed at the top is right. On level soft ground "inching" is better (pushing and pulling the wheels in turn, like a caterpillar), and careful driving always comes first.
 

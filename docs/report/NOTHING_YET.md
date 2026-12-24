@@ -34,13 +34,17 @@ Marks: **any** false after any first number. **drill, screw, garden, cart, scoop
 - [scoop] `docs/report/short/SHORT_REPORT.md` Nobody has tested that yet.
 - [program] `docs/report/paper/paper/paper.tex` Red text marks what is still missing.\else\textbf{Skeleton, not a paper.} Nothing has been measured.
 - [stays] `docs/report/paper/paper/paper.tex` This is the plan of a test, with our sums made before it.
+- [stays] `docs/report/paper/paper/paper.tex` …ess for every anchor we have drawn, but ours stand less deep and were never pulled.} So a stake set by hand is the honest control for any small anchor.…
+- [stays] `docs/report/paper/paper/paper.tex` The mass is always that of the part in the ground: the plough needs a launcher of 543\,g more, our dart one of about 6\,kg (designed, not weighed).
 - [stays] `docs/report/paper/paper/paper.tex` Hollow: our designs, \emph{calculated}, never tested, with the calculated range.
+- [stays] `docs/report/paper/paper/paper.tex` Whether the thread helps to get the pin in is not tested here.
 - [program] `docs/report/paper/cart_paper/cart_paper.tex` Red text marks what is still missing.\else\textbf{Empty paper.} Nothing has been measured.
 - [cart] `docs/report/paper/cart_paper/cart_paper.tex` This is the plan of a test of that pull.
 - [program] `docs/report/paper/garden_pulls/garden_pulls.tex` Nothing has been pulled.\fi} Red text marks what is missing.
 - [garden] `docs/report/paper/garden_pulls/garden_pulls.tex` This is the plan of a small test in one garden.
 - [stays] `docs/report/paper/garden_pulls/garden_pulls.tex` Worked out from the soil it is 38\,N, and that is not tested either.
 - [garden] `docs/next_version/anchor_tests/results/ABSTRACT_POSTER.md` **Nothing has been measured, so this abstract is a plan.** It has no word that sounds like a result.
-- [any] `docs/report/WHAT_WOULD_CHANGE_THE_ANSWER.md` Nothing has been measured.
+- [any] `docs/report/WHAT_WOULD_CHANGE_THE_ANSWER.md` Nothing has been measured. ## On 11 January: your three numbers
 - [any] `docs/report/WHAT_THE_TESTS_MUST_ANSWER.md` Nothing has been tested.
 - [drill] `docs/report/WHAT_THE_TESTS_MUST_ANSWER.md` Nothing is tested.
+- [stays] `docs/report/WHAT_THE_TESTS_MUST_ANSWER.md` not tested, one of each

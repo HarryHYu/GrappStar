@@ -17,7 +17,7 @@ def test_every_fact_is_still_in_its_paper_and_on_the_page():
     for k in new: assert new[k] == old[k], f"{k} on today.html is old: run python3 make.py in docs/build/today_page and look at the page"
     assert set(new) == set(old)
 def test_the_page_was_made_from_this_template():
-    t = open(H + "/template.html", encoding="utf-8").read().split("/*DATA*/"); assert PAGE.startswith(t[0]) and PAGE.endswith(t[1])
+    t = make.with_remember(open(H + "/template.html", encoding="utf-8").read()).split("/*DATA*/"); assert PAGE.startswith(t[0]) and PAGE.endswith(t[1])
 def test_small_offline_no_names():
     assert len(PAGE.encode()) < 4e5 and D["base"] == "../../../"
     DATA = re.sub(r"data:image/webp;base64,[\w+/=]+", "", PAGE).lower(); assert not re.search(r"\w@\w", DATA)

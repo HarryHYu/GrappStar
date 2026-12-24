@@ -79,13 +79,13 @@
   "two_thirds": 18,
   "dead_sand": 44,
   "turning_sand": [
-   15,
+   16,
    39,
    2
   ],
   "dead_dug": 74,
   "turning_dug": [
-   53,
+   54,
    64,
    39
   ],
@@ -100,14 +100,14 @@
   "two_thirds": 22,
   "dead_sand": 58,
   "turning_sand": [
-   30,
+   31,
    53,
    18
   ],
   "dead_dug": 88,
   "turning_dug": [
    68,
-   77,
+   78,
    53
   ],
   "only_rear_turning_sand": [
@@ -128,7 +128,7 @@
   "dead_dug": 71,
   "turning_dug": [
    46,
-   58,
+   59,
    28
   ],
   "only_rear_turning_sand": [
@@ -146,9 +146,9 @@
    47,
    3
   ],
-  "dead_dug": 90,
+  "dead_dug": 91,
   "turning_dug": [
-   65,
+   66,
    78,
    47
   ],
@@ -159,15 +159,15 @@
   ]
  },
  "5_20": {
-  "tips": 38,
+  "tips": 39,
   "two_thirds": 26,
   "dead_sand": 71,
   "turning_sand": [
    37,
    65,
-   21
+   22
   ],
-  "dead_dug": 107,
+  "dead_dug": 108,
   "turning_dug": [
    83,
    95,
@@ -182,30 +182,30 @@
  "10_0": {
   "tips": 40,
   "two_thirds": 27,
-  "dead_sand": 49,
+  "dead_sand": 50,
   "turning_sand": [
    0,
    41,
    0
   ],
-  "dead_dug": 103,
+  "dead_dug": 104,
   "turning_dug": [
    67,
    85,
    41
   ],
   "only_rear_turning_sand": [
-   49,
-   49,
-   49
+   50,
+   50,
+   50
   ]
  },
  "10_10": {
   "tips": 48,
   "two_thirds": 32,
-  "dead_sand": 77,
+  "dead_sand": 78,
   "turning_sand": [
-   27,
+   28,
    69,
    4
   ],
@@ -216,9 +216,9 @@
    69
   ],
   "only_rear_turning_sand": [
-   77,
-   77,
-   77
+   78,
+   78,
+   78
   ]
  },
  "10_20": {
@@ -254,7 +254,7 @@
   "dead_dug": 136,
   "turning_dug": [
    88,
-   111,
+   112,
    54
   ],
   "only_rear_turning_sand": [
@@ -275,7 +275,7 @@
   "dead_dug": 173,
   "turning_dug": [
    125,
-   148,
+   149,
    90
   ],
   "only_rear_turning_sand": [

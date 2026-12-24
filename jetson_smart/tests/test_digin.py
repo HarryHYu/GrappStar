@@ -25,6 +25,13 @@ def test_reads_what_is_in_the_film(turns, k):
     assert (c.unsure > 0) == bool(k.get("gap"))
 
 
+@pytest.mark.parametrize("k", [dict(slow_start=1.0), dict(slow_start=1.0, start_slip=.25, direction=-1)])
+def test_a_slow_start_is_no_slip(k):
+    """the motor board of evening D needs a second to full speed, 66 turns a minute, and the wheel may spin a little before it gets going"""
+    c, true, t, _ = read(1.0, turns_s=1.1, **k)
+    assert c.stuck == pytest.approx(true, abs=.08) and not c.from_start
+
+
 def test_long_cover_is_told():
     c, _, _, _ = read(.6, gap=.4)
     assert c.unsure > .3

@@ -44,7 +44,7 @@
 | **3:10** | **3:40** | Fills all holes. Counts pins, sticks, coins, screws. | Films the empty place. Copies the films. |
 | **3:30** | **4:00** | Home. Sand out of the axles. | Reads the films, fills the form. |
 
-**How to pull stands on the two sheets.** Three things go wrong easily: **All pins in while you dig,** also for "free": only then pull them out. **Turn the wheels a little faster than you pull:** 10 cm of rim for 4 cm of way. Slower, and they brake. **Scoop:** only the pull from 60 to 120 cm counts. It only slides: 0. Phone 1 films from beside the cord, phone 2 ticks 60 a minute in a pocket.
+**How to pull stands on the two sheets.** Three things go wrong easily: **All pins in while you dig,** also for "free": only then pull them out. **Turn the wheels a little faster than you pull:** the whole swing, 10 cm of rim, in 4 cm of way. Slower, or stopped half way? Write "slow" beside the number, else two pulls cannot be compared. **Scoop:** only the pull from 60 to 120 cm counts. It only slides: 0. Phone 1 films from beside the cord, phone 2 ticks 60 a minute in a pocket.
 
 ## Stop
 

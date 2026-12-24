@@ -13,7 +13,7 @@ It never writes your competition text. It gives you facts and questions, the wor
 Options: --replace   the new file counts, also where it has other numbers than the one I have
          --pdf       makes the PDF of the report as well (some seconds)
          --day 2027-01-03   the day of the test, if the file does not know it
-         --empty NAME       prints the empty table for a filled PAPER page (drill, garden, sand, salt, scoop, drops, motor). For a photo: docs/build/WHEN_A_PHOTO_COMES.md
+         --empty NAME       prints the empty table for a filled PAPER page (drill, garden, sand, sand_long, scoop_morning, salt, drops, motor). For a photo: docs/build/WHEN_A_PHOTO_COMES.md
 Needs: python3 -m pip install numpy scipy matplotlib pillow"""
 import argparse, contextlib, csv, datetime, glob, hashlib, html, io, json, os, re, shutil, statistics as st, subprocess, sys, tempfile
 HERE = os.path.dirname(os.path.abspath(__file__)); CODE = os.path.dirname(HERE)
@@ -46,9 +46,9 @@ EMPTY = dict(
     sand_long="# Sand test, morning 1, the long page with 18 pulls. First number = highest, second = at the end. Turned: only the highest, from the scale, WITHOUT the helper's push. end: out, limit, broke or stone\n# What did the scale show with 2 litres of water? The printed kg beside the box proves nothing: 4.4 is pounds\n# two litres showed: \n# helper_push_kg=\n# cart and load kg: \n# wheels cm high and wide: \n# dry and loose down to cm: \n" + PULLS + "".join(f"dry sand,{r},{p},,,,\n" for r in range(1, 7) for p in ("cart locked", "cart free", "cart turned")),
     scoop_morning="# Sand morning 2: the scoop and the locked cart. The scoop's kg (highest between 60 and 120 cm) go into the SECOND number, 0 = only slid on top. end: out, limit, broke or stone\n# two litres showed: \n" + PULLS + "".join(f"dry sand,{r},{p},,,,\n" for r in range(7, 12) for p in ("one scoop", "cart locked")),
     salt="# The long sheet \"Wheel test 1, at the table\". Grams of the full cup. 240 = the cart with an 85 g cup in the thread check; 219 or 262 when that cup was 70 or 100 g\nwhere,round,blocked,turning,cart_weight,note\n" + "".join(f"table,{i},,,240,\n" for i in range(1, 9)),
-    drops="# Page 9. Y = yes, N = no, empty = not done. A dropped, B laid down by hand, C by hand with coins\ntry,a_dropped,b_by_hand,c_coins,note\n" + "".join(f"{i},,,,\n" for i in range(1, 11)),
+    drops="# Page 9. Y = yes, bitten; N = no; empty = not done. dropped: A dropped. set_by_hand: B laid down by hand. by_hand_coins: C by hand with coins. A line may end early: at 8 Y or at 3 N\ndrop,dropped,set_by_hand,by_hand_coins,note\n" + "".join(f"{i},,,,\n" for i in range(1, 11)),
     motor="# One motor, step 0. past_level: one word for each try in its row, like: yes yes no\nbag_g,past_level,ma,note\n" + "".join(f"{g},,,\n" for g in (0, 60, 82, 150, 214)))
-OWN = dict(bites=("try", "a_dropped", "b_by_hand", "c_coins"), motor=("bag_g", "past_level", "ma"))
+OWN = dict(bites=("drop", "dropped", "set_by_hand"), motor=("bag_g", "past_level", "ma"))
 def paper_rows(text):
     """(names of the columns, [(line, row)]), comma or semicolon"""
     L = [(i, l) for i, l in enumerate(text.splitlines(), 1) if l.strip() and not l.lstrip().startswith("#")]
@@ -59,7 +59,7 @@ def paper_rows(text):
         if len(c) > len(head) and any(c[len(head):]): raise Stop(f"Line {i} has too many commas:\n    {l.strip()}\nWrite points in numbers (1.2, not 1,2), then give me the file again. Nothing was kept.")
         o.append((i, dict(zip(head, c + [""] * len(head)))))
     return head, o
-def own_kind(text): h = paper_rows(text.split("\n\n")[0] if "{" in text else text)[0] if re.search(r"b_by_hand|past_level", text) else []; return next((k for k, c in OWN.items() if h[:len(c)] == list(c)), None)
+def own_kind(text): h = paper_rows(text.split("\n\n")[0] if "{" in text else text)[0] if re.search(r"set_by_hand|past_level", text) else []; return next((k for k, c in OWN.items() if h[:len(c)] == list(c)), None)
 def number(i, r, c, lo, hi, unit):
     """a number off a paper page, or None for an empty box. One that cannot be is asked back, never repaired"""
     t = r.get(c, "").replace(",", ".")
@@ -78,17 +78,19 @@ def own_test(kind, text):
     if not any(r.get(c) for _, r in R for c in OWN[kind][1:]): raise Stop("This is an empty table: there is no try in it.")
     page = lambda *x: [f'{"ONE_MOTOR.pdf" if kind == "motor" else "THIN_FOLDER.pdf, page 9"}: "{y}"' for y in x]; said_ = {}; say = lambda n, s, rules, notes: dict(test=n, sentence=s, rules=page(*rules), notes=notes, **said_)
     if kind == "bites":
-        name, T_ = "Does the small scoop bite?", {}
-        for c, n in (("a_dropped", "A, dropped"), ("b_by_hand", "B, laid down by hand"), ("c_coins", "C, by hand with coins")):
-            v = [{"y": 1, "yes": 1, "n": 0, "no": 0}.get(r[c].lower()) if r[c] else "" for _, r in R]; v = [x for x in v if x != ""][:10]
-            if None in v: raise Stop("In the table of the drops every box is Y, N or empty. Nothing was kept.")
-            T_[c] = (n, sum(v), len(v), "yes" if sum(v) >= 8 else "no" if len(v) - sum(v) >= 3 else "open" if v else "")
-        if T_["a_dropped"][2]: said_["later"] = f"We said 6 of 10 in line A, it is {T_['a_dropped'][1]} of {T_['a_dropped'][2]}."
-        a, b, c = (T_[k][3] for k in ("a_dropped", "b_by_hand", "c_coins")); out = [" ".join(f"{n}: {k} Y of {m}." for n, k, m, w in T_.values() if w)]; yes, no = "8 or more Y in A or in B: Print the big scoop", "Fewer than 8 in all three: Do not print it."
-        if a == "yes" or b == "yes": return say(name, "Yes: the big scoop may be printed, after both competitions. Only Diamond? That page names the days.", [yes], out)
-        if c == "yes" and a == b == "no": return say(name, "A weak yes: print the big scoop only if the printer has nothing else to do.", ["8 or more only in C: A weak yes."], out)
-        if a == b == c == "no": return say(name, "No: do not print the big scoop. That is a result too, it saves 4.4 hours and a morning.", [no], out)
-        k = "a_dropped" if a in ("", "open") else "b_by_hand" if b in ("", "open") else "c_coins"; return say(name, f"Not decided: line {T_[k][0]}, " + (f"has {T_[k][1]} Y and {T_[k][2] - T_[k][1]} N. Go on until 8 Y or 3 N." if T_[k][3] else "comes next. Go on until 8 Y or 3 N."), ["8 Y in the same line: stop, you are done. 3 N in the same line: go to the next line."], out)
+        def ticks(c):
+            for i, r in R:
+                if r[c].lower() not in ("yes", "y", "no", "n", ""): raise Stop(f"Line {i}: \"{r[c]}\" must be Y, N or empty. Nothing was kept.")
+            return [r[c].lower() in ("yes", "y") for _, r in R if r[c]][:10]
+        W = {c: ticks(c) for c in ("dropped", "set_by_hand", "by_hand_coins") if c in R[0][1]}; way = dict(dropped="dropped", set_by_hand="laid down by hand", by_hand_coins="by hand with 8 g of coins"); name = "Does the small scoop bite?"; full, over = "8 Y in the same line: stop, you are done.", "3 N in the same line: 8 can not be reached any more, go to the next line."
+        if W.get("dropped"): said_["later"] = f"We said 6 of 10 in line A, it is {sum(W['dropped'])} of {len(W['dropped'])}."
+        out = ["It had bitten: " + ", ".join(f"{way[c]} {sum(v)} of {len(v)}" for c, v in W.items() if v) + "."]; miss = lambda v: "1 miss" if len(v) - sum(v) == 1 else f"{len(v) - sum(v)} misses"; before = ""
+        for c in way:                                                          # line A, then B, then C. A line is over at 8 yes or 3 no
+            v = W.get(c, []); y = f"{sum(v)} of {len(v)}" + (" so far, that is enough" if len(v) < 10 else "")
+            if sum(v) >= 8: return say(name, f"{y}. A weak yes: print the big scoop only if the printer has nothing else to do." if c == "by_hand_coins" else f"{y}. Yes: the big scoop may be printed, after both competitions.", ["A weak yes. Print it only if the printer has nothing else to do." if c == "by_hand_coins" else full], out)
+            if len(v) - sum(v) < 3: return say(name, "Not decided: " + (f"{way[c]}, {sum(v)} bitten, {miss(v)}. Go on until 8 Y or 3 N." if v else f"{before}, 8 of 10 cannot be reached. Now line {'B' if c == 'set_by_hand' else 'C'}, {way[c]}." if before else "line A comes first, dropped."), [over], out)
+            before = miss(v)
+        return say(name, f"No: do not print the big scoop. Also with coins {before}, 8 of 10 cannot be reached.", ["Do not print it. That is a result too: it saves 4.4 hours and a morning."], out)
     q = {r["bag_g"]: ([{"yes": 1, "y": 1, "no": 0, "n": 0}.get(x) for x in r["past_level"].lower().split()], number(i, r, "ma", 10, 400, "mA")) for i, r in R}
     if any(x is None for t, _ in q.values() for x in t): raise Stop("past_level must be yes or no for each try, like: yes yes no. Nothing was kept.")
     t, ma = q.get("82", ([], None)); a, b = t[:3], t[3:6]; go, name = "82 g goes past level in 3 of 3 tries.", "One motor, step 0"; out = ["Past level: " + ", ".join(f"{'no bag' if g == '0' else g + ' g'} {sum(x)} of {len(x)}" for g, (x, _) in q.items() if x) + "."] + ([f"{ma:g} mA at 82 g. By the formula of the page that is {12.6 / (ma - 23):.2f} N m."] if ma and ma > 30 else [])

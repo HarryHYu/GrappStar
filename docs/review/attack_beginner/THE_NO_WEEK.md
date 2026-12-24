@@ -11,7 +11,7 @@ Read on 24 December 2026 as the student, from the evening after the drill test t
 | 30 Dec | salt: first the cart, then the scoops | 2.5 | scoop sheet yes, **cart sheet in no envelope** | link in the calendar works. Not needed without dry sand |
 | 31 Dec | four drill ends | 1.5 | yes | The sheet begins with 150 g: 20 tries for nothing here. **Repaired:** line on top "door NO: 1 kg". What after it? Now the plan says |
 | 2 Jan | writing, dart by hand | 4 | yes | The dart evening takes almost 3 hours, the calendar gives 2 |
-| 3 to 5 Jan | film | 7 | **no: shot C needs printed launcher parts, and door NO prints none** | The card "your shot" stays in the film. The short film ends "Next: the whole anchor in soil". Films' owner |
+| 3 to 5 Jan | film | 7 | **no: shot C needs printed launcher parts, and door NO prints none** | The card "your shot" stays in the film. The short film ends "Next: the whole anchor in soil". **Repaired later:** `leave out = C` in WORDS.txt, and the end is a gap for his own next test |
 | 6 and 7 Jan | go or no go, hand in | 5 | yes | "Two real tests?" Drill and garden count. Good |
 | 9 and 10 Jan | sand | 1.3 and 4 | cart, or a pram | Morning 2 wants a winch = launcher plate 1, not printed here. **Repaired:** morning 1 only |
 | 11 to 13 Jan | Diamond story, short film | 10.5 | yes | Story is in the plan. Good |
@@ -25,7 +25,7 @@ Three came close: "Do not believe it yet", "it does not go in" as the headline, 
 
 1. **The calendar's links into the student folder are dead.** It names the old folder `1_NOW_the_first_week` and the old sheet numbers. New numbers: list below.
 2. **No door.** Plan NO asked for a no in the bed, no day asked for the bed. Repaired here, the calendar's 27 December needs one sentence.
-3. **The film cannot be finished behind door NO.** Shot C stays an empty card, and one sentence promises the whole anchor.
+3. **The film could not be finished behind door NO.** Shot C stayed an empty card, and one sentence promised the whole anchor. Repaired: see THE_YES_WEEK, "The films".
 
 | Calendar says | Now |
 |---|---|
@@ -46,7 +46,7 @@ Three came close: "Do not believe it yet", "it does not go in" as the headline, 
 
 - The drill works in a bucket under a roof. That counts as a **dug bed**, never as ordinary ground. No ordinary ground tried: plan HALF, road B, as the doors say.
 - The rod test wants 10 spots, 20 cm apart: not in a bucket. It waits.
-- The calendar knows two wet days, not a wet week. Then the first garden morning lands on 10 January, after Conrad. Real tests by 6 January: drill in the bucket, salt. Shots F and G are missing, so two more empty cards in the long film.
+- The calendar knows two wet days, not a wet week. Then the first garden morning lands on 10 January, after Conrad. Real tests by 6 January: drill in the bucket, salt. Shots F and G are missing: `leave out = F, G` in WORDS.txt, the long film is still long enough.
 - **Repaired:** three lines on the cover of envelope 2.
 
 ## Only two free hours in the whole week

@@ -55,7 +55,7 @@ def finish(fig, ax, name, x, y): ax.set_xlim(*x); ax.set_ylim(*y); ax.set_aspect
 def how_upright():
     fig, ax = plt.subplots(figsize=(9, 3.6)); ground(ax, -76, 420, 95); piece(ax, "long_screw", (0, Q.GROUND), DOWN); e = Q.GROUND - Q.CORD
     ax.plot([9, 190], [e, 13], color=INK, lw=1.8); ax.plot([-10, 9], [e, e], color=INK, lw=2.4); scale_and_board(ax, 190, 13)
-    note(ax, "cord in the groove, just above the ground", (95, 62), (12, e + 1)); note(ax, "ground line", (-44, 16), (-10, 0)); note(ax, "8 cm deep\n(wide screw 5.5, small ones 6.5)", (92, -62), (5, -72), ha="center"); note(ax, "about 1 m of cord\n(drawn shorter)", (125, 32), (140, 11)); note(ax, "luggage scale", (205, 46), (221, 23))
+    note(ax, "cord in the groove, just above the ground", (95, 62), (12, e + 1)); note(ax, "ground line", (-44, 16), (-10, 0)); note(ax, "8 cm deep\n(wide screw 5.5, small ones 6.5)", (92, -62), (5, -72), ha="center"); note(ax, "2 m of cord\n(drawn shorter)", (125, 32), (140, 11)); note(ax, "luggage scale", (205, 46), (221, 23))
     note(ax, "pull level:\n1 cm every 2 seconds", (300, 48)); note(ax, "board with centimetre marks", (270, -22), (290, 3)); finish(fig, ax, "how_upright.png", (-78, 385), (-95, 72))
 def how_plate():
     fig, ax = plt.subplots(figsize=(9, 3.3)); ground(ax, -80, 420, 95); a = Q.PLATE["side"]

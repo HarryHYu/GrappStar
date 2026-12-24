@@ -74,18 +74,21 @@ raised tail can also mean a slope, so some cases say `not_sure` here and `not_in
 4. A gentle pull today takes up slack in steps of 0.15 m (`creepM`), up to 12 runs. A longer step, or a "take up" command, would be
    quicker.
 
-### A thing found on the way (from `dart-v1`, not from this work)
+### Things that came in from `dart-v1` while this was done
 
 The new "no shot seen" lock is a file in `jetson/`. The whole-mission tests shared it: `power_fire` left it locked and every later
 mission refused to start. The harness now gives each run its own file, its operator answers "did you look?" with what the model
 really shows, and `power_fire` now expects the new, deliberate end: locked, spring drawn, nothing moves.
 
+`dart-v1` also asks "is everybody 2 m away from the rope?" before every pull; that question is kept. It found that with friction in
+the winch even an 8 N tow can say "holds" on a loose line, so here the gentle wind-in is used for every pull of 12 N or less.
+
 ### Tests
 
-- Rover program, fast and slow tests together: 715 passed, 0 failed.
+- Rover program, fast and slow tests together, after merging `dart-v1` again: 740 passed (one test was corrected
+  and its file run again).
 - Dart program: 426 logic checks, the random tests, 19 simulator tests, 10 client tests and 13 web page checks passed.
-- Whole missions (`systest/batch.sh 2`): 23 of 23 passed. They ran just before the last small change to the dart (a raised tail after
-  a righting roll with a second sign is `not_in`). None of the 23 has a raised tail.
+- Whole missions (`systest/batch.sh 2`) on the merged code: 23 of 23 passed. The hard-ground missions above were run on it too.
 - `jetson/tests/test_ground.py` has one test or more for each of the six findings. 10 of its 12 fail on the old rover program; the
   other two are the normal-ground controls. The dart's verdict has 10 checks in `firmware/dart/test/test_logic.cpp`.
 - Expected results changed on purpose in some older tests and in the missions `power_fire` and `dart_never_anchors`, because the

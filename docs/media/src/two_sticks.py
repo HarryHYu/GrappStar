@@ -111,8 +111,8 @@ def main():
     ground(); sticks(); cord(); scale(); hand()
     tall = h > w
     E.sun_sky(o("az", 222.0 if not tall else 250.0), o("el", 19.0), o("sun", 4.4), o("sky", 1.1))
-    cam = o("cam", (-0.80, -0.50, 0.50) if tall else (-0.09, -0.80, 0.37)); tgt = o("tgt", (0.012, 0.040, -0.005) if tall else (0.048, -0.005, 0.01))
-    E.camera(cam, tgt, o("lens", 56.0 if tall else 46.0), o("f", 8.0), focus=o("focus", (-0.12, 0.0, 0.015) if tall else (0.0, -0.012, 0.015)))
+    cam = o("cam", (-0.80, -0.50, 0.50) if tall else (-0.09, -0.80, 0.37)); tgt = o("tgt", (0.028, 0.014, -0.005) if tall else (0.048, -0.005, 0.01))
+    E.camera(cam, tgt, o("lens", 50.0 if tall else 46.0), o("f", 8.0), focus=o("focus", (-0.12, 0.0, 0.015) if tall else (0.0, -0.012, 0.015)))
     bpy.context.scene.cycles.use_light_tree = False; print("built in %.0f s" % (time.time() - t), flush=True); R.render(out)
 
 

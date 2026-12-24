@@ -24,7 +24,7 @@ Is it a good idea? On paper it looked like one. Then we began to check, and our 
 
 *Forces here are in newtons (N). Ten newtons is about the weight of a litre of water in your hand.*
 
-**1. The number that came out was the number we had put in.** For weeks a computer model said that the dart holds 49 N in garden soil. That sounded good, and it stood in many of our texts. Then somebody asked where the 49 came from. We opened the model and searched. There it was: a line that said that each drill can hold 25 N. Two drills make 50 N, a little less because the body drags on the ground. The model had not found out anything. It had only given back what was typed into it. Worked out again from the soil itself, it is about 38 N in settled garden soil, and only about 6 N in dry sand, and that only if the drills get all the way in. By our newest sum they mostly will not. That is the weight of three big apples, for an anchor that was meant for sand.
+**1. The number that came out was the number we had put in.** For weeks a computer model said that the dart holds 49 N in garden soil. That sounded good, and it stood in many of our texts. Then somebody asked where the 49 came from. We opened the model and searched. There it was: a line that said that each drill can hold 25 N. Two drills make 50 N, a little less because the body drags on the ground. The model had not found out anything. It had only given back what was typed into it. Worked out again from the soil itself, it should be about 38 N in settled garden soil, and only about 6 N in dry sand. 6 N is the weight of three big apples, for an anchor that was meant for sand. And that only with the drills all the way in, which our newest sums mostly do not expect.
 
 **2. Our rule broke the maker's limit.** The maker of our springs gives two limits: pull no further than 302 millimetres, and no harder than 38.4 N. Our own rule for the spring gave 44.8 N at 302 millimetres. So our rule was wrong. We had never put the one number into the other. With the right rule the three springs should store 14.8 joules, not 18.1, and the dart should fly 4.8 metres, not 5.8. One line of school maths took a metre away from us.
 
@@ -36,7 +36,7 @@ Who found the mistakes? Mostly further runs of the same AI tool that had made th
 
 ## Who gets stuck at all?
 
-We read 25 public reports. Only 3 of those robots were in loose soil. Most hung on pipes, rails and rubble, or sat in mud. Our anchor would have helped none of the 25. Even the three in loose soil were too heavy for it: 40 kilograms and more.
+We read 25 public reports. Only 3 of those robots were in loose soil. Most hung on pipes, rails and rubble, or sat in mud. Our anchor would have helped none of the 25, in our own judgement. Even the three in loose soil were too heavy for it: 40 kilograms and more.
 
 ## What others measured, and what we guess
 
@@ -44,12 +44,12 @@ Only the black marks are measured, by other people. The white ones are our guess
 
 ![Needed: our test cart of 5 kilograms, sunk to its axles in level dry sand. Black marks: measured by others. White marks: our own guesses and sums, never tested. The bars show how far each number may be off.](fig_short.png "full")
 
-- In 2025 a university team working with the space agency NASA threw a small plough from a robot. In dry beach sand it held **75 N** on average. Far better than our dart, and simpler.
-- A plain tent stake of 14 grams, set by hand, held **108 N** in sandy soil and 243 N in firmer garden soil. That is more than anything we have drawn. But it needs a person who pushes it in.
+- In 2025 a university team working with the space agency NASA threw a small plough from a robot. In dry beach sand it held **75 N** on average. Our sums give our dart far less.
+- A plain tent stake of 14 grams, set by hand, held **108 N** in sandy soil and 243 N in firmer garden soil. By our sums nothing we have drawn holds that much. But a person must push it in.
 - We put our guesses for sticks and screws beside 96 pulls that others measured. In dry sand and settled soil they fit. In lawn and damp sand they do not. Why: how well does the soil stick to itself?
 - Others measured that a wheel which is locked and dragged through dry sand needs nearly its whole weight as pull: 0.84 to 0.97 of it. Sunk in, we guess all of it or more.
 
-The last number changed our view. A robot whose wheels are locked is very hard to free, for any small anchor. If the wheels roll freely, it may need a bit more than half as much, and if something turns them slowly while the rope pulls, about a third. **May**, because we found nobody who measured it on a robot that is dug in.
+The last number changed our view. A robot whose wheels are locked seems very hard to free, for any small anchor. If the wheels roll freely, it may need a bit more than half as much, and if something turns them slowly while the rope pulls, about a third. **May**, because we found nobody who measured it on a robot that is dug in.
 
 ## So what gets it out?
 
@@ -59,7 +59,7 @@ By everything we know today, in this order:
 2. **Stop early.** By our sums it can be too late after a tenth of a turn of its wheels, or after a few. We tried our camera warning on other people's films: it came in time in 1 of 8 cases at best.
 3. **A person,** wherever a person can walk. 
 4. **Slowly turning wheels and a light pull together.** The pull: a scoop, a small shovel that should dig in. Laid straight by hand, by our sums it then holds in 10 to 100 of 100, we plan with 85 (71 to 100 with 120 g of coins taped on the blade). Thrown, by our sums, it holds only about 1 time in 7. When it digs in, it should hold about 30 N. Nobody has tested that yet.
-5. **A small screw, set before the crossing.** The robot turns it into firm ground, drives on, and winds itself back if it gets stuck. By our sums a robot of 3 kilograms gets it only 2 to 4 centimetres deep.
+5. **A small screw, set before the crossing.** The robot sets it in firm ground, drives on, and should wind itself back if stuck. By our sums a robot of 3 kilograms gets it only 2 to 4 centimetres deep.
 6. **Not our present machine.** As drawn it would weigh about 6 kilograms, and its line would pull so high up that a small robot would tip over.
 
 **So the likeliest answer is: build none of them.** We put all our guesses for a robot of 3 kilograms into one sum. In 58 of 100 imagined places no machine of ours is worth building, in 32 it is the scoop, in 10 the screw. Both must be set by hand or by the robot before it gets stuck. These are guesses: if the scoop holds 30 percent less, only 17 of its 32 are left. For heavier robots it looks worse.

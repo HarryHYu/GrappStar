@@ -107,7 +107,7 @@ def shot(m):                                                              # a pi
     return pic(re.match('(.*)',f'{f}|{alt}|Computer picture, not a photograph. Nobody has done this test yet.')) if have(f) else f'<svg class="draw" id="{i}" viewBox="{box}" role="img" aria-label="{salt}"></svg>'
 MADE={'o_scoop_cut':'Animation from our own calculation, not a test. No second calculation has checked it.',
       'p_drill_cut':'Animation from our own calculation, not a test. It shows a good case: in loose, freshly dug soil the drills get all the way in in about 6 to 21 of 100 tries.',
-      'r_two_grounds':'Animation from our own calculation, not a test. All the way in: about 6 to 21 of 100 tries in freshly dug soil, 0 or 1 of 100 in settled garden soil.'}          # what stands under a film; all others:
+      'r_two_grounds':'Animation from our own calculation, not a test. It follows the kinder of our two sums. All the way in: about 6 to 21 of 100 tries in freshly dug soil, 0 or 1 of 100 in settled garden soil.'}          # what stands under a film; all others:
 made=lambda n: MADE.get(n,'Computer picture from a calculation. Not filmed, not a test.')
 def film(m):
     n,alt,note=(m.group(1).split('|')+['',''])[:3]

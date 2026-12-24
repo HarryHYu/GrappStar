@@ -45,7 +45,7 @@ These goals came from the student and steered the design:
 
 **Does anybody need it?** We looked only after most of the design was done, and that was too late. We read 25 public reports of robots that got stuck [S36]. Five were never recovered. But 9 were caught on hard things such as rails and pipes, 5 were in mud, and **only 3 in loose soil**. Those three weigh 40, 104 and 470 kg, too heavy for our anchor. Nobody in these reports asks for a thrown anchor. An earlier list of 22 other cases shows the same split: all 8 from space, dunes and sand tests were in loose sand, none of the other 14 [S34]. These are collections, not counts of how often things happen. They say: the problem is real, and our answer fits only loose sand and Moon-like soil.
 
-**Not getting stuck is better.** A Mars rover was once told to drive 10 m and moved 5 cm [S34]. A rover that compares the way its wheels turned with the way it really moved can stop before it digs itself in. That costs nothing and weighs nothing. By our judgement noticing the slip early helps most, before any anchor. But it must be quick: by our sums a small rover in loose sand can no longer back out after about one turn of its wheels or less [S46]. That number is not tested either. A program that warns from the camera picture alone exists. In made-up clips it found 148 of 150 stuck rovers and raised no false alarm in 450. But if a rover digs itself in within 2 seconds, the warning never came 2 seconds before the stop [S48]. A thrown anchor is a last resort, for a rover that is already stuck where nobody can walk.
+**Not getting stuck is better.** A Mars rover was once told to drive 10 m and moved 5 cm [S34]. A rover that compares the way its wheels turned with the way it really moved can stop before it digs itself in. That costs nothing and weighs nothing. By our judgement noticing the slip early helps most, before any anchor. But it must be quick: by our sums a small rover in loose sand can no longer back out after about one turn of its wheels or less [S46]. That number is not tested either. A program that warns from the camera picture alone exists. In made-up clips it found 148 of 150 stuck rovers and raised no false alarm in 450 [S48]. **On real recordings by others it was bad:** a big robot in snow and forest dug itself in, and with the real pictures the warning came in time in 1 of 8 cases. Even with its true speed it was 7 of 18, and half of the dig-ins took under 2.6 seconds [S55]. A thrown anchor is a last resort, for a rover that is already stuck where nobody can walk.
 
 ## 2. What others did
 
@@ -486,6 +486,7 @@ Paths start at the top of the project folder. S29 is a private note of the team 
 | S52 | `docs/next_version/drill_bite/hold_there/HOLD_THERE.md` | the hold at the depth really reached, beside a peg, the small screw and the scoop |
 | S53 | `docs/next_version/wheels_first/WHEELS_FIRST.md` | which wheel needs help in sand, by a sum, and the attack on it |
 | S54 | `docs/report/predictions/README.md` | all guesses before the first test, and the program that judges them |
+| S55 | `jetson_smart/REAL_SLIP.md` | the early warning on 45 km of real recordings by others |
 | S51 | `docs/next_version/which_way/README.md` | which machine is worth building, by our guesses |
 
 ## Appendix E. References

@@ -44,8 +44,10 @@ In this order. The times are guesses, nobody has done the tests yet.
 | S3 | The small screw by hand: does it hold 2.5 kg? | `docs/next_version/set_before/TEST_SHEET.pdf`, part 1 | print the slide, try the long point, or stop |
 | S4 | Does the hand winch pull the stuck cart out? | `docs/next_version/winch_rescue/WINCH_RESCUE.pdf` | it works, it does not, five more pulls, or first cure the hand that pushes the cart |
 
-- **Your guess comes first.** Before the first try of every kind the page asks what you think. Only then it shows our prediction. In T2 and T9 the prediction still stands there from the start, as before.
+- **Your guess comes first.** Before the first try of every kind the page asks what you think. Only then it shows our prediction. The same in T2 and T9.
 - A number outside the expected range is asked once. If it is true, press again.
+- Dirty or wet hands: the screen stays on during a try where the phone allows it, a double tap does not press the next screen, and Back is also at the bottom for the thumb. **None of this was tried on a real phone.**
+- No net in the garden: open the page at home and leave it open. As a file it needs no net at all.
 - Is the phone locked in the middle of a number? It is still there when you come back.
 - The limits between "digs", "digs too little" and "slides" are guesses. They stand in `SMALL` of `analyse.py`, beside the predictions.
 - The sand test with the cart has its own page, `docs/next_version/anchor_tests/results/ENTER_PULLS.html`.
@@ -58,7 +60,7 @@ In this order. The times are guesses, nobody has done the tests yet.
 | settled moist soil | 38 N, likely 20 to 60 N (3.9 kg) | 90 N, likely 21 to 165 N |
 | dry sand | 6 N, likely 3 to 14 N (0.6 kg) | 7 N, likely 3 to 16 N |
 | damp sand | 14 N, likely 8 to 25 N (1.4 kg) | 33 N, likely 9 to 63 N |
-| hard lawn | no single number, 10 to 60 N, the drills may stop half way | 230 N, likely 45 to 420 N (stop at 20 kg) |
+| hard lawn | no single number, 10 to 60 N, the drills may stop half way | 230 N, likely 45 to 420 N (stop at 15 kg) |
 | dry hard ground, gravel | no number, the drills may not bite | no number |
 
 **Calculated, never tested. The hold counts only if the drills get into the ground, and the first 2 cm are the open question: two independent sums give anything from 0 to 50 % for ordinary garden soil with a gentle pull, more in a freshly dug bed or damp sand. A test of 20 minutes by hand decides it.** (`docs/next_version/soil_hardness/HARDNESS.md` and `docs/review/attack_dart/SOIL_SECOND_OPINION.md`.) So T1 comes before T2. In T2 a dart that does not get in counts as 0, also in the main question.
@@ -68,6 +70,8 @@ These results would prove the sums wrong: a dug bed over 35 N, settled soil unde
 The stick column was made wider on 24 December 2026, before anybody pulled anything. Two formulas for a stick differ by four times. Tests by others on about 20 concrete posts of the same proportions fit the higher one, but a garden is not their ground.
 
 **What the stick can tell:** which soil is stronger, how much a day or rain changes, and whether your ground is far from what we assumed. **What it cannot tell:** the number for the dart. The dart may hold a quarter of the stick or one and a half times the stick, and that is wider than the dart's own column above. After 5 or more pulls with both in the same soil you have your own ratio. Use that one.
+
+**T1 part B: 15 tries with a slack rope and 15 with a gentle pull,** changed from 10 on 24 December 2026, before the first try. With 10 each a difference of 30 against 85 of 100 is missed nearly half of the time (`docs/review/peer_review/REVIEW.md`, point 8).
 
 ## Two numbers for every pull of T2
 
@@ -93,7 +97,7 @@ The anchor to compare with is the printed plough in `docs/next_version/tests` (t
 
 **Why a second main question.** We collected 22 cases of stuck robots and rovers (`docs/next_version/which_ground/WHICH_GROUND.md`). All 8 from space, dunes and sand tests sat in loose sand or loose Moon soil. None of the 14 others did. The machine is meant for the first kind, so it has to be tested there. Question 1 is unchanged, and **both answers are reported, whatever comes out.** So nobody can say that we moved the goal. These are cases we found, not a count of what happens.
 
-**What we expect in dry sand, written down before the first pull: the dart loses.** Our sums give it 0.6 kg (0.3 to 1.4), and only if the drills get in. They give the middle scoop 3.4 kg (2 to 6.5) between 60 and 120 cm. The published plough of 250 g held 7.6 kg there on average, measured by its makers. For our own plough there is no sum. All three stop at the same limit, 4 kg with the plastic dart. The scoop is pulled as it is, about 70 g with its coins, not filled up to the mass of the dart. So if it wins, it wins with less weight. If it loses, that is no proof against a bigger one.
+**What we expect in dry sand, written down before the first pull: the dart loses.** Our sums give it 0.6 kg (0.3 to 1.4), and only if the drills get in. They give the light scoop 3.4 kg (0.6 to 5, where it has to stop) between 60 and 120 cm. The published plough of 250 g held 7.6 kg there on average, measured by its makers. For our own plough there is no sum. All three stop at the same limit, 4 kg with the plastic dart. The scoop is pulled as it is, about 70 g with its coins, not filled up to the mass of the dart. So if it wins, it wins with less weight. If it loses, that is no proof against a bigger one.
 
 The sand has to be loose and dry, at least 18 cm deep, in a free lane for each pull. The program compares the dart with each of the others. It does not compare plough and scoop.
 
@@ -118,6 +122,7 @@ Too much for one weekend? Leave out the side rows of T2 first, then T3. Never do
 ## Safety that counts for every test
 
 - **Both arms of the dart fully down on their stops before anybody pulls harder than half a kilo.** Else the pull lands on the small gear of the arm motor.
+- The light scoop: never over 5 kg, also when the strong dart gets 8.
 - PLA dart: never over 4 kg. Strong dart: never over 8 kg. The plough gets the same limit as the dart.
 - Never stand in line with a rope that is pulled. In T2 the cord goes round a stake and you pull from the side. Glasses for springs and sticks.
 - No spring on the launcher before the written answer about the law and an adult beside you.

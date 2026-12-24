@@ -42,7 +42,7 @@
 grappstar.parts = {"scene.json": [0], "scene.bin": [1, 2, 3, 4, 5], "launcher.bin": [6, 7, 8, 9, 10, 11, 12]};
 grappstar.def('js/bench.js', (__out, __use, __load, fetch) => { 'use strict';
 // The close-up of one machine: turn it, take it apart, tap a part or its name. The names are in the page itself (build.py).
-const { $, $$, calm, clamp } = __use('js/site.js');
+const { $, $$, calm, clamp, thin, whenNear } = __use('js/site.js');
 const { startStage } = __use('js/stage-loader.js');
 
 async function bench(root, mode) {
@@ -120,7 +120,17 @@ async function bench(root, mode) {
     told.textContent = 'A film instead of the 3D model, because this browser cannot show it. The names still say what each part does.';
   };
 
-  stage = await startStage(canvas, { fail, onLabel: tags, theme: 'studio', onProgress() {} });
+  // the 3D model is 4 MB: it loads when it comes on the screen, on a very slow line when somebody touches it
+  let asked = false;
+  await new Promise(ok => {
+    const go = () => { asked = true; ok(); };
+    if (thin) for (const ev of ['pointerdown', 'click', 'input']) root.addEventListener(ev, go, { once: true });
+    else whenNear(root, ok, '-12%');
+  });
+  let first = told.innerHTML;
+  const wait = p => { if (!asked || told.innerHTML !== first) return; told.textContent = `The 3D model is loading: ${Math.round(p * 100)} %`; first = told.innerHTML; };
+  stage = await startStage(canvas, { fail, onLabel: tags, theme: 'studio', onProgress: wait });
+  if (stage && asked && told.innerHTML === first) told.innerHTML = idle;
   if (!stage) return null;
   stage.mode(mode);
   stage.orbit(true);
@@ -261,7 +271,7 @@ __out.default = [[140,13.0],[-45,5.0],[-66,4.8],[31,3.5],[-103,5.0],[80,8.9],[-1
 });
 grappstar.def('js/data-sheets.js', (__out, __use, __load, fetch) => { 'use strict';
 // Made by src/build.py: the pages of the paper sheets, width and height in pixels.
-__out.default = {"know-your-machine":{"title":"Know your machine","pages":[[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500]],"from":"ce0dc06258a2"},"test-sheets":{"title":"Test sheets","pages":[[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500]],"from":"4c194a850a93"},"mounting-sheet":{"title":"The launcher on the rover","pages":[[1060,1500]],"from":"e983e08f42a5"},"test-day-card":{"title":"Test day card","pages":[[1061,1500]],"from":"321b2a16c4ad"},"table-test":{"title":"Kitchen table test","pages":[[1060,1500]],"from":"35d6ccc954c8"},"hazards":{"title":"What can go wrong","pages":[[1725,1220],[1725,1220],[1725,1220],[1725,1220],[1725,1220]],"from":"5978b209f993"}};
+__out.default = {"know-your-machine":{"title":"Know your machine","pages":[[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500]],"from":"f6269dfe6d85"},"test-sheets":{"title":"Test sheets","pages":[[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500]],"from":"6ecf867c9d42"},"mounting-sheet":{"title":"The launcher on the rover","pages":[[1060,1500],[1060,1500]],"from":"64f7eecfbc59"},"test-day-card":{"title":"Test day card","pages":[[1061,1500]],"from":"285e1b7cab15"},"table-test":{"title":"Kitchen table test","pages":[[1060,1500]],"from":"35d6ccc954c8"},"hazards":{"title":"What can go wrong","pages":[[1725,1220],[1725,1220],[1725,1220],[1725,1220],[1725,1220]],"from":"8fc74dc7c42e"}};
 });
 grappstar.def('js/data-throws.js', (__out, __use, __load, fetch) => { 'use strict';
 // Made with physics.js: 1, 2 and 3 springs, rail at 34 degrees. p = path of the dart, f = the rope every 0.04 s, all in metres.
@@ -366,7 +376,7 @@ Object.assign(__out, { kg, holds, bars });
 });
 grappstar.def('js/home.js', (__out, __use, __load, fetch) => { 'use strict';
 // The front page: the mission film, tied to scrolling, and the drawing of the three throws.
-const { $, $$, clamp, smooth, calm } = __use('js/site.js');
+const { $, $$, clamp, smooth, calm, thin } = __use('js/site.js');
 const { startStage, nameTags } = __use('js/stage-loader.js');
 const { throwsChart } = __use('js/throws.js');
 const { holds } = __use('js/holds.js');
@@ -546,7 +556,9 @@ else {
     update();
     stage.whole.then(() => { whole = true; film.classList.add('whole'); live(); update(); }, flat);
   };
-  if (document.readyState === 'complete') begin(); else addEventListener('load', begin, { once: true });
+  // on a very slow line the pictures of the chapters tell the story, and the 3D film loads when somebody asks for the film
+  if (thin) plays.forEach(p => p.addEventListener('click', () => { if (!stage && !film.classList.contains('loading')) begin(); }));
+  else if (document.readyState === 'complete') begin(); else addEventListener('load', begin, { once: true });
 }
 throwsChart($('.throws'));
 holds($('#holds'), { rival: true });
@@ -711,7 +723,7 @@ function mechanism(root) {
 Object.assign(__out, { mechanism });
 });
 grappstar.def('js/next-page.js', (__out, __use, __load, fetch) => { 'use strict';
-// The Next page: three goals, the screw anchor that is set first, and the three small tests.
+// The Next page: the sinking wheel, three goals, the screw anchor that is set first, and the three small tests.
 const { SOILS, HELP } = __use('js/physics.js');
 const { $, $$, calm, dartSVG, whileSeen } = __use('js/site.js');
 const { machine, rover } = __use('js/rover.js');
@@ -799,6 +811,57 @@ $('#g-plough').innerHTML = `${soil}<path d="M520 88Q400 120 250 330" fill="none"
   <path d="M345 246L262 92L120 84" fill="none" stroke="#d3bfa6" stroke-width="10" stroke-linejoin="round"/>${share(250, 330, 0, 1)}
   <path d="M120 84H34" stroke="var(--rope)" stroke-width="4"/><path d="M38 76l-16 8 16 8z" fill="var(--rope)"/>
   <g font-size="20"><text x="${slim ? 400 : 452}" y="282">digs itself in</text><text x="${slim ? 400 : 452}" y="${slim ? 320 : 308}">while it is dragged</text></g>`;
+
+
+// How late is too late? A wheel spins on the spot in dry sand. Depths in mm and turns come out of the report point_of_no_return, seconds out of WEBCAM_ALONE.md.
+// Written by  python3 site/src/check_physics.py --write.  z: for sum 1 and sum 2, for each n: lowest, best, highest. late: turns until it cannot back out
+// DIG-BEGIN
+const DIG = {n:[0,0.05,0.1,0.15,0.25,0.35,0.5,0.75,1,1.5,2,3,4,5],r:50.0,v:0.2,smooth:{z:[[[4.8,7.3,10.6],[5.6,8.1,11.4],[6.1,8.9,12.4],[6.5,9.4,13.1],[6.8,9.9,14.0],[7.1,10.3,14.5],[7.2,10.6,15.0],[7.4,10.9,15.4],[7.5,11.0,15.7],[7.6,11.2,16.0],[7.7,11.3,16.1],[7.7,11.4,16.3],[7.8,11.5,16.4],[7.8,11.5,16.4]],[[4.8,7.3,10.6],[4.9,7.5,11.1],[5.0,7.7,11.5],[5.1,7.9,12.0],[5.3,8.4,12.8],[5.5,8.8,13.6],[5.8,9.3,14.7],[6.2,10.2,16.4],[6.7,11.0,17.9],[7.4,12.5,20.6],[8.1,13.9,23.1],[9.4,16.2,27.4],[10.5,18.3,31.2],[11.5,20.3,34.6]]],late:[[0.01,0.01,0.01],[0.1,1.02,4.21]]},ribbed:{z:[[[4.8,7.3,10.6],[7.8,10.9,15.1],[9.7,13.6,18.5],[11.0,15.5,21.2],[12.8,18.1,25.1],[14.0,20.0,27.8],[15.2,21.8,30.7],[16.4,23.8,33.7],[17.1,25.0,35.7],[17.9,26.4,38.0],[18.4,27.2,39.3],[18.9,28.1,40.8],[19.2,28.6,41.6],[19.4,28.9,42.1]],[[4.8,7.3,10.6],[5.5,8.9,13.4],[6.1,10.2,15.8],[6.7,11.4,17.8],[7.6,13.5,21.3],[8.5,15.4,24.3],[9.7,17.8,28.3],[11.5,21.4,34.2],[13.1,24.5,39.5],[15.8,30.1,49.0],[18.3,35.0,52.5],[22.5,43.7,52.5],[26.3,51.9,52.5],[29.7,52.5,52.5]]],late:[[0.0,0.0,0.0],[0.02,0.14,0.63]]},cam:{fast:{runs:71,before:59,two:0,warn:0.2,stuck:3.2},mid:{runs:72,before:71,two:2,warn:0.9,stuck:2.9},slow:{runs:66,before:66,two:58,warn:2.6,stuck:2.4}}};
+// DIG-END
+{
+  const slider = $('#l-turn'), spin = $('#l-spin'), figs = $$('.spin figure'), when = $('.when'), of = n => $$(`input[name=${n}]`).find(i => i.checked).value;
+  const PER = DIG.v / (2 * Math.PI * DIG.r / 1000), A = +slider.min, Z = +slider.max, pc = n => ((Math.max(A, Math.min(Z, n)) - A) / (Z - A) * 100).toFixed(2) + '%';   // PER: turns in a second
+  const f1 = n => n.toFixed(1), few = n => n < .95 ? n.toFixed(2) : f1(n), turns = n => `${f1(n)} ${f1(n) === '1.0' ? 'turn' : 'turns'}`, sec = n => n < .05 ? 'just as the rover stops' : `${f1(n)} s before the rover stops`;
+  const depth = (t, n) => { let i = 1; while (i < DIG.n.length - 1 && DIG.n[i] < n) i++; const k = Math.max(0, (n - DIG.n[i - 1]) / (DIG.n[i] - DIG.n[i - 1])); return t[i - 1].map((a, j) => a + (t[i][j] - a) * k); };
+  const fate = (n, [lo, best, hi]) => n < 0 ? ['y', 'In time: the rover still creeps'] : n === 0 ? ['o', 'It has just stopped'] : n <= lo ? ['y', 'It can still back out'] : n <= best ? ['o', 'Perhaps it can still back out'] : n <= hi ? ['o', 'Probably too late'] : ['n', 'Too late'];
+  const R = DIG.r, ribs = Array.from({ length: 15 }, (_, i) => `<path transform="rotate(${i * 24})" d="M-1.500 ${-R}h3v9h-3z"/>`).join('');
+  for (const f of figs) $('svg', f).innerHTML = `<path d="M-110 0H110V66H-110Z" fill="var(--drift)"/><g class="w"><path d="M-5-125H5V0H-5Z" fill="var(--machine)"/><g class="t"></g></g><path d="M-110 0H110V66H-110Z" fill="var(--drift)" fill-opacity=".45"/><rect class="r" x="-110" width="220" fill="var(--rope)" fill-opacity=".5"/><path class="b" d="M-110 0H110" stroke="#1d140e" stroke-width="1.600"/>`;
+  const show = () => {
+    const n = +slider.value, kind = of('l-wheel'), d = DIG[kind];
+    figs.forEach((f, i) => {
+      const [lo, best, hi] = depth(d.z[i], Math.max(0, n)), [v, words] = fate(n, d.late[i]), c = $('.can', f);
+      $('.w', f).setAttribute('transform', `translate(0 ${(best - R).toFixed(1)})`); $('.t', f).setAttribute('transform', `rotate(${(n * 360).toFixed(0)})`);
+      $('.r', f).setAttribute('y', lo); $('.r', f).setAttribute('height', Math.max(.5, hi - lo)); $('.b', f).setAttribute('transform', `translate(0 ${best})`);
+      $('.deep', f).textContent = `${Math.round(best)} mm deep (${Math.round(lo)} to ${Math.round(hi)})`; c.textContent = words; c.dataset.v = v;
+    });
+    const text = n < 0 ? `${turns(-n)} before the rover stops` : n === 0 ? 'the rover stops here' : `${turns(n)} on the spot, ${f1(n / PER)} s`;
+    $('output[for=l-turn]').textContent = text; slider.setAttribute('aria-valuetext', text); when.style.setProperty('--at', pc(n));
+  };
+  const plan = () => {
+    const kind = of('l-wheel'), d = DIG[kind], c = DIG.cam[of('l-grow')], warn = -c.warn * PER, off = warn + PER, [, two] = d.late;
+    for (const f of figs) $('.t', f).innerHTML = `<circle r="${kind === 'ribbed' ? R - 7 : R}" fill="var(--tyre)"/>${kind === 'ribbed' ? `<g fill="var(--tyre)">${ribs}</g>` : ''}<circle r="31" fill="var(--machine)"/><path d="M0-29V29M-25-14L25 14M-25 14L25-14" stroke="var(--tyre)" stroke-width="5"/><circle r="7" fill="var(--tyre)"/>`;
+    const lane = (words, inner) => `<p>${words}</p><div class="lane2">${inner}</div>`, bar = (cls, a, b) => `<i class="${cls}" style="left:${pc(a)};width:calc(${pc(b)} - ${pc(a)})"></i>`, tick = (cls, a) => `<i class="${cls}" style="left:${pc(a)}"></i>`;
+    when.innerHTML = lane(`<b>The webcam warns</b> ${sec(c.warn)}. Bar: one second for a person to react, a guess. Second mark: it says STUCK, ${f1(c.stuck)} s after the stop.`, bar('hand', warn, off) + tick('mark', warn) + tick('mark late2', c.stuck * PER))
+      + lane(`<b>Too late by sum 1:</b> as good as at once.`, tick('mark no', Math.max(0, d.late[0][1])))
+      + lane(`<b>Too late by sum 2:</b> after about ${few(two[1])} turns, anything from ${few(two[0])} to ${few(two[2])}.`, bar('span', two[0], two[2]) + tick('mark no', two[1]))
+      + `<div class="lane2 axis" aria-hidden="true">${[-2, 0, 1, 2, 3, 4, 5].map(k => `<span style="left:${pc(k)}">${k === 0 ? 'stops' : k === -2 ? '-2 turns' : k}</span>`).join('')}</div>`;
+    const how = `In ${c.before} of ${c.runs} made-up runs the webcam warned before the stop, in ${c.two || 'none'} at least 2 seconds before.`;
+    $('#l-say').textContent = off <= 0 ? `If a person stops the wheels one second after the warning, the rover has not even come to a stop. That should be in time: both sums only begin when it stops. ${how}`
+      : `If a person stops the wheels one second after the warning, they have made ${few(off)} turns on the spot. By sum 1 that is too late. By sum 2 it is ${off <= two[0] ? 'in time' : off <= two[1] ? 'perhaps still in time' : off <= two[2] ? 'probably too late' : 'too late as well'}. ${how}`;
+    show();
+  };
+  let run = 0;
+  const halt = () => { cancelAnimationFrame(run); run = 0; spin.textContent = 'Spin it at real speed'; };
+  $('#late').addEventListener('input', e => { if (e.target === slider) { if (run) halt(); show(); } else plan(); });
+  spin.hidden = calm;
+  spin.addEventListener('click', () => {
+    if (run) return halt();
+    let last = 0, n = A; spin.textContent = 'Stop';
+    const step = now => { n += last ? Math.min(.1, (now - last) / 1000) * PER : 0; last = now; slider.value = n; show(); dispatchEvent(new Event('refill')); if (n < Z) run = requestAnimationFrame(step); else halt(); };
+    run = requestAnimationFrame(step);
+  });
+  plan();
+}
 });
 grappstar.def('js/physics.js', (__out, __use, __load, fetch) => { 'use strict';
 // The project's own throw model, carried over line by line from base/physics (launcher.py, flight.py, payout.py)
@@ -1016,7 +1079,7 @@ function bite({ soil, pull }) {
 // ---------- "Would any of this help my robot?"  The numbers in HELP are written by  python3 site/src/check_physics.py --write
 // out of the reports and their programs. Do not type into the line: the check stops when it differs from the reports.
 // HELP-BEGIN
-const HELP = {rover:{m:[2,3,5,10],base:[0.2,0.24,0.3,0.4],wheel:[0.1,0.11,0.12,0.15]},turning:[0.0,0.3,0.8],locked:{m:[2,5,10,30],r:[[0.9,1.6,3.0],[0.8,1.3,2.3],[0.8,1.2,2.1],[0.8,1.0,1.8]]},firmRoll:[0.05,0.1,0.2],firmLocked:[0.3,0.5,0.8],uphill:{deg:15,f:0.65},reserve:1.5,scoop:[30.0,55.0,90.0],thrown:[0,30,55],light:{mass:0.84,line:12,winch:30,deck:36.0,way:[0.32,0.76],wayNeeded:0.5},set:{mass:0.45,winch:21},wiper:{mass:1.7,winch:50.0},screw:{loam:{m:[2.0,3.0,5.0],low:[7.0,28.0,36.0],best:[52.0,84.0,107.0],high:[104.0,109.0,116.0],two:[0.78,0.86,0.94],harsh:[0.68,0.75,0.84]},bed:{m:[2.0,3.0,5.0],low:[15.0,15.0,17.0],best:[36.0,38.0,43.0],high:[40.0,40.0,43.0],two:[0.93,0.94,0.92],harsh:[0.81,0.71,0.43]},damp:{m:[2.0,3.0,5.0],low:[19.0,19.0,20.0],best:[54.0,54.0,54.0],high:[54.0,54.0,54.0],two:[1.0,0.99,0.96],harsh:[0.94,0.82,0.51]}},lawnTurn:0.16,lift:30.0,slip:[0.04,0.1,0.2],drive:0.25,cases:{all:25,early:[6,5],scoop:[0,0],second:[2,13]},stuck:{hard:9,mud:5,loose:3,snow:3,water:2,sea:1,wood:1,unknown:1},today:{mass:6.6,line:55.0},second:[5,10,17],pass:25.0};
+const HELP = {rover:{m:[2,3,5,10],base:[0.2,0.24,0.3,0.4],wheel:[0.1,0.11,0.12,0.15]},turning:[0.0,0.3,0.8],locked:{m:[2,5,10,30],r:[[0.9,1.6,3.0],[0.8,1.3,2.3],[0.8,1.2,2.1],[0.8,1.0,1.8]]},firmRoll:[0.05,0.1,0.2],firmLocked:[0.3,0.5,0.8],uphill:{deg:15,f:0.65},reserve:1.5,scoop:[30.0,55.0,90.0],thrown:[0,30,55],light:{mass:0.87,line:12,winch:30,deck:40.0,way:[0.76,1.6],wayNeeded:0.5},set:{mass:0.45,winch:21},wiper:{mass:1.7,winch:50.0},screw:{loam:{m:[2.0,3.0,5.0],low:[7.0,28.0,36.0],best:[52.0,84.0,107.0],high:[104.0,109.0,116.0],two:[0.78,0.86,0.94],harsh:[0.68,0.75,0.84]},bed:{m:[2.0,3.0,5.0],low:[15.0,15.0,17.0],best:[36.0,38.0,43.0],high:[40.0,40.0,43.0],two:[0.93,0.94,0.92],harsh:[0.81,0.71,0.43]},damp:{m:[2.0,3.0,5.0],low:[19.0,19.0,20.0],best:[54.0,54.0,54.0],high:[54.0,54.0,54.0],two:[1.0,0.99,0.96],harsh:[0.94,0.82,0.51]}},lawnTurn:0.16,lift:30.0,slip:[0.04,0.1,0.2],drive:0.25,cases:{all:25,early:[6,5],scoop:[0,0],second:[2,13]},stuck:{hard:9,mud:5,loose:3,snow:3,water:2,sea:1,wood:1,unknown:1},today:{mass:6.6,line:55.0},second:[5,10,17],pass:25.0};
 // HELP-END
 
 const interp = (x, xs, ys) => { if (x <= xs[0]) return ys[0]; for (let i = 1; i < xs.length; i++) if (x <= xs[i]) return ys[i - 1] + (ys[i] - ys[i - 1]) * (x - xs[i - 1]) / (xs[i] - xs[i - 1]); return ys[ys.length - 1]; };
@@ -1173,13 +1236,16 @@ grappstar.def('js/sheets.js', (__out, __use, __load, fetch) => { 'use strict';
 // On a wide screen the pages stand side by side (buttons, arrow keys), on a phone one under the other. A tap zooms.
 // The pictures come out of src/build.py and load only once a sheet is opened.
 const SHEETS = __use('js/data-sheets.js').default;
+const STACK = 4;                                                          // pages in one picture, the same number as in src/build.py
 
 function sheets() {
   const calm = matchMedia('(prefers-reduced-motion:reduce)').matches, wide = matchMedia('(min-width:801px)');
   let box = null, strip, zoom, big, name = '', at = 0, zoomed = false, y = 0;
   const q = s => box.querySelector(s), leaves = () => [...strip.children];
   const wanted = () => { const m = location.hash.match(/^#sheet-([\w-]+)$/); return m && SHEETS[m[1]] ? m[1] : ''; };
-  const file = i => `papers/${name}-${String(i + 1).padStart(2, '0')}.webp`;
+  const file = i => `papers/${name}-${String(Math.floor(i / STACK) + 1).padStart(2, '0')}.webp`;
+  const many = i => Math.min(STACK, SHEETS[name].pages.length - Math.floor(i / STACK) * STACK);      // how many pages its picture holds
+  const frame = ([w, h], i) => `--r:${(w / h).toFixed(4)};--n:${many(i)};--k:${i % STACK}`;
 
   const make = () => {
     box = document.createElement('dialog');
@@ -1187,7 +1253,7 @@ function sheets() {
     box.setAttribute('aria-labelledby', 'sheet-title');
     box.innerHTML = `<div class="sheetbar"><h2 id="sheet-title"></h2><p aria-live="polite"></p>
       <div><button class="btn line sheet-prev" type="button">Back</button><button class="btn line sheet-next" type="button">Next</button><button class="btn hot sheet-shut" type="button">Close</button></div></div>
-      <div class="sheetrow" tabindex="-1"></div><div class="sheetzoom" tabindex="-1" hidden><img alt=""></div>`;
+      <div class="sheetrow" tabindex="-1"></div><div class="sheetzoom" tabindex="-1" hidden><span class="leafpic"><img alt=""></span></div>`;
     document.body.append(box);
     strip = q('.sheetrow'); zoom = q('.sheetzoom'); big = q('.sheetzoom img');
     q('.sheet-shut').addEventListener('click', () => box.close());
@@ -1242,8 +1308,8 @@ function sheets() {
     if (zoomed) { at = i; tell(); picture(); zoom.scrollTo(0, 0); place(i, 'instant'); } else place(i, calm || Math.abs(i - at) > 2 ? 'instant' : 'smooth');
   };
   const picture = () => {
-    const [w, h] = SHEETS[name].pages[at];
-    big.width = w; big.height = h; big.src = file(at); big.alt = `Page ${at + 1}, large`;
+    big.parentElement.style = frame(SHEETS[name].pages[at], at);
+    big.src = file(at); big.alt = `Page ${at + 1}, large`;
   };
   const grow = (i, x, z) => {                                             // the place under the finger stays under the finger
     at = i; zoomed = true; zoom.hidden = false; tell(); picture();
@@ -1258,7 +1324,7 @@ function sheets() {
     name = n; at = 0; zoomed = false; zoom.hidden = true;
     const s = SHEETS[n];
     q('h2').textContent = s.title;
-    strip.innerHTML = s.pages.map(([w, h], i) => `<div class="sheetleaf" style="--r:${(w / h).toFixed(4)}"><button type="button"><img src="${file(i)}" width="${w}" height="${h}" loading="lazy" decoding="async" alt="${s.title}, page ${i + 1} of ${s.pages.length}. Zoom in"></button></div>`).join('');
+    strip.innerHTML = s.pages.map(([w, h], i) => `<div class="sheetleaf" style="${frame([w, h], i)}"><button type="button"><span class="leafpic"><img src="${file(i)}" loading="lazy" decoding="async" alt="${s.title}, page ${i + 1} of ${s.pages.length}. Zoom in"></span></button></div>`).join('');
     if (!box.open) box.showModal();
     strip.scrollTo(0, 0); place(0, 'instant'); tell();
     q('.sheet-shut').focus({ preventScroll: true });
@@ -1297,6 +1363,8 @@ function whenNear(el, fn, margin = '60%') {
 // films in the text play while they are on the screen, silently, unless less motion is wanted
 // (and unless data are to be saved). Before that not even their picture is loaded.
 const still = calm || navigator.connection?.saveData;
+// a very slow line, or somebody who saves data: big things load only when they are asked for
+const thin = navigator.connection?.saveData || /2g|3g/.test(navigator.connection?.effectiveType || '');
 document.querySelectorAll('video[data-play]').forEach(v => {
   whenNear(v, () => { if (v.dataset.poster) v.poster = v.dataset.poster; });
   if (!still) new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? v.ended || v.play().catch(() => {}) : v.pause()), { threshold: .4 }).observe(v);
@@ -1389,7 +1457,7 @@ function dartSVG({ arm = 49.75, leg = 0, body = 'currentColor', skin = body, dri
   const hole = $('.hole');
   if (hole) foot(hole, dartSVG);
 }
-Object.assign(__out, { calm, $, $$, clamp, smooth, mix, whenNear, whileSeen, dartSVG });
+Object.assign(__out, { calm, $, $$, clamp, smooth, mix, whenNear, thin, whileSeen, dartSVG });
 });
 grappstar.def('js/sound.js', (__out, __use, __load, fetch) => { 'use strict';
 // The sound of the film, off until somebody asks for it. The clips are computed (scene/tools/sound.py, the shot in docs/media/src/sound.py) and come as one plain script, app/sound.js, with the first tap.
@@ -1807,8 +1875,8 @@ change();
     if (!t.need && !t.hold) return a.way === 'none' ? '<b>Neither guess.</b> Even at its good end each of them still leaves a no.' : '<b>Neither guess alone.</b> Even at its bad end each of them still leaves the same answer.';
     return t.need >= t.hold ? `<b>The pull it needs:</b> ${NEEDS(o)}.` : `<b>The hold:</b> ${way === 'today' ? 'what the drills hold, and whether they get in at all' : way === 'throw' ? 'what the small scoop holds after the little way it can dig' : 'what the scoop holds'}. Our sums say ${N(a.hold[0])} to ${N(a.hold[2])}.`;
   };
-  const ways = { back: () => `<p>${EARLY}</p><p class="dim">Do not spin the wheels, that only digs the robot in. If it does not come back at the first try, it is stuck: choose "Stuck now".</p>`,
-    throw: () => `<p class="dim">Mind the way as well: ${m(L1.way[1])} are left to pull the robot forward, ${m(L1.way[0])} after a short throw, and about ${L1.wayNeeded} are needed. Loose dry sand only. The deck has to be ${L1.deck} cm long. No spring goes in before the police registry has answered.</p>`,
+  const ways = { back: () => `<p>${EARLY}</p><p class="dim">Do not spin the wheels, that only digs the robot in. If it does not come back at the first try, it is stuck: choose "Stuck now". <a href="next.html#late">See how fast a wheel digs itself in</a></p>`,
+    throw: () => `<p><b>We would still not build this next.</b> A person with a line is better wherever a person can stand. For the next crossing, setting an anchor before you drive in is lighter, and nothing flies.</p><p class="dim">Mind the way as well: ${m(L1.way[1])} are left to pull the robot forward, ${m(L1.way[0])} after a short throw and slow digging, and about ${m(L1.wayNeeded)} are needed. Loose dry sand only. The deck has to be ${L1.deck} cm long. No spring goes in before the police registry has answered.</p>`,
     lay: a => `<p class="dim">It has to slip 60 to 120 cm before it holds most. A person has to lay it down, how a robot could do it is not drawn.${a.big ? ` The small winch is too weak for this one. We counted the wiper motor, and a set of ${HELP.wiper.mass} kg.` : ''} It brings the robot back, not across.</p>`,
     screw: a => `<p class="dim">The robot turns it in, pulls on it as a test, then drives in with the line running out.${a.big ? ` The small winch is too weak for this one. We counted the wiper motor, and a set of ${HELP.wiper.mass} kg.` : ''} It brings the robot back, not across.</p>`,
     today: () => `<p class="dim">It is a test machine of about ${HELP.today.mass} kg, and it pulls from high up. Do the tipping test by hand first.</p>` };

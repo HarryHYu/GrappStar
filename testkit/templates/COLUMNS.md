@@ -74,6 +74,7 @@ Words like `slid` have to be typed as they stand here.
 | `rope_dist_cm` * | From the hook to the dart or plough, along the ground | cm | 50 to 1500 |
 | `limit_kg` * | Your limit: 4 for the PLA dart, 8 for the strong one, plough and scoop the same as the dart on that day | kg | 1 to 8 |
 | `nr` * | Number of this try |  | 1 to 999 |
+| `guess` | Your own guess | kg | 0 to 100 |
 | `depth_mm` | Drills in the ground before the pull | mm | 0 to 150 |
 | `peak5_kg` | Number 1: highest number before it had moved 5 cm | kg | 0 to 12 |
 | `peak_kg` | Number 2: highest number in the whole film, up to 120 cm | kg | 0 to 12 |
@@ -287,6 +288,7 @@ Words like `slid` have to be typed as they stand here.
 | `deep_mm` * | Stick: how deep in the ground | mm | 30 to 400 |
 | `limit_kg` * | Your limit | kg | 1 to 40 |
 | `nr` * | Number of this try |  | 1 to 999 |
+| `guess` | Your own guess | kg | 0 to 100 |
 | `peak_kg` * | Highest number on the scale | kg | 0 to 45 |
 | `stopped_by` * | What ended the pull |  | `moved` the stick tipped over, `limit` it held, I stopped at the limit |
 | `film` | Name of the film or photo, only the name |  | words |

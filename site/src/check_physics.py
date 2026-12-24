@@ -108,7 +108,7 @@ def one(pattern, file, what, group=1):
     m = re.search(pattern, read(file))
     if not m: sys.exit(f'DIFFERENT: {file} does not say any more {what}. Look there, then change site/src/check_physics.py')
     return float(m[group])
-LLR, SM, NO, KI = 'next_version/light_launcher/round2/ROUND2.md', 'next_version/SYSTEM_SUM.md', 'next_version/one_scoop/NOSE.md', 'next_version/system_sum/reached_harsh.txt'
+LLR, FAR, SM, NO, KI = 'next_version/light_launcher/round2/ROUND2.md', 'next_version/light_launcher/round2/HOW_FAR.md', 'next_version/SYSTEM_SUM.md', 'next_version/one_scoop/NOSE.md', 'next_version/system_sum/reached_harsh.txt'
 wet = {n: r for n, _, r in PU.CASES}
 ro = lambda x: round(float(x), 4)
 SETS = {n: s for n, *s in LI.SETS}
@@ -118,6 +118,8 @@ def machine(start):
         if n.startswith(start): return s
     sys.exit(f'DIFFERENT: limits.py has no machine that begins with "{start}" any more: {list(SETS)}')
 LS, TD = machine('light, short throw'), machine('today')
+far3 = lambda head: nums(row(read(FAR), head, FAR)[2])[0]                      # the third column is the drawn launcher, 3.0 m
+if '**3.0 m**' not in next(l for l in read(FAR).splitlines() if l.startswith('| |')): sys.exit(f'DIFFERENT: the drawn throw in {FAR} is not 3.0 m any more')
 b = re.search(r'140 g scoop \((\d+) N, (\d+) to (\d+)\) is in no row', read(SM))
 if not b: sys.exit(f'DIFFERENT: {SM} does not say any more what the 140 g scoop holds')
 big = [float(b[k]) for k in (2, 1, 3)]
@@ -138,12 +140,13 @@ HELP = dict(
     firmRoll=list(wet['Firm wet grass, wheels roll, 20 deg uphill']), firmLocked=list(wet['Firm wet grass, wheels DEAD, 20 deg uphill']),
     uphill=dict(deg=15, f=LI.lim.__defaults__[-1]), reserve=LI.lim.__defaults__[1],
 scoop=big, thrown=list(LS[1]),
-    light=dict(mass=LS[0], line=LS[2], winch=LS[3], deck=nums(row(read(LLR), 'Deck must be', LLR)[0])[0], way=[nums(row(read(LLR), 'Way for the rover', LLR)[k])[0] for k in (1, 0)], wayNeeded=one(r'Needed: about (0\.\d+)', LLR, 'how much way is needed')),
+    # line and winch: limits.py. Mass, deck and way: the 3.0 m launcher, which limits.py does not have yet. way = after a short throw and slow digging, and when all goes well
+    light=dict(mass=nums(row(read(FAR), 'Extra mass on the rover', FAR)[0])[0], line=LS[2], winch=LS[3], deck=nums(row(read(LLR), 'Deck must be', LLR)[0])[0], way=[far3('Way left: short throw'), far3('Way left: expected throw')], wayNeeded=one(r'Needed: (0\.\d+) to 0\.6 m', FAR, 'how much way is needed')),
     set=dict(mass=LI.before.__defaults__[0], winch=LI.before.__defaults__[1]), pass_=one(r'\*\*(\d+) N, the pass mark of the hand test\*\*', SM, 'what the screw has to hold'),
     wiper=dict(mass=one(r'set about (\d\.\d) kg, (\d+) N\)', SM, 'what the set with the wiper motor weighs'), winch=one(r'set about (\d\.\d) kg, (\d+) N\)', SM, 'what the wiper winch pulls', 2)),
     screw=dict(loam=screw('settled loam'), bed=screw('dug bed'), damp=screw('damp sand')), lawnTurn=one(r'needs (0\.\d+) N m, twice', SM, 'what a lawn needs to turn the screw'),
     lift=one(r'one person for every (\d+) kg', '../site/src/pages/why.html', 'how much one person lifts'), slip=[round(x / 5 / 9.81, 2) for x in (slip5[1], slip5[0], slip5[2])], drive=one(r'pushed itself with (\d+) to 27 % of its weight', WW, 'what the wheels can give') / 100, cases=dict(all=sum(stuck25.values()), early=helps('Notice slipping early'), scoop=helps('Scoop'), second=helps('Second robot')), stuck=stuck25,
-    today=dict(mass=one(r'launcher_ready_kg = (\d\.\d)', '../site/src/facts.txt', 'the weight of the launcher'), line=one(r'line leaves the launcher about (\d+) cm above', 'report/GrappStar_Report.md', 'how high the line leaves today')),
+    today=dict(mass=one(r'launcher_ready_kg = (\d\.\d)', '../site/src/facts.txt', 'the weight of the launcher'), line=one(r'line leaves (\d+) cm above the ground', 'report/GrappStar_Report.md', 'how high the line leaves today')),
     second=[round(49 * x) for x in (.1, .2, .35)] if '= [5, 10, 17] N' in read('next_version/system_sum/compare.txt') else sys.exit('DIFFERENT: compare.txt has another second rover'))
 HELP['pass'] = HELP.pop('pass_')
 line_ = 'export const HELP = ' + json.dumps(HELP, separators=(',', ':')).replace('"', "'") + ';'
@@ -180,11 +183,37 @@ print(f'my robot: {len(LJ["limits"])} limits of the system sum, {len(sets)} of "
 if '-v' in sys.argv: print(json.dumps(HELP)); [print(' ', c[0], q) for c, q in zip(CASES, R6['cases'])]
 ok = ok and not bad6
 
+# ---- 7. "How late is too late?": the sinking wheel. Its numbers come out of the program of the report, a line in js/next-page.js like HELP
+import importlib.util  # noqa: E402
+PN, CAM = 'next_version/who_gets_stuck/point_of_no_return', '../jetson_smart/WEBCAM_ALONE.md'
+spec = importlib.util.spec_from_file_location('spin', f'{DOCS}/{PN}/src/dig.py'); SP = importlib.util.module_from_spec(spec); spec.loader.exec_module(SP)
+WR, WB = SP.WHEELS['wide 100 x 50']; LOAD, NS = 5., (0, .05, .1, .15, .25, .35, .5, .75, 1, 1.5, 2, 3, 4, 5)
+DIG = dict(n=NS, r=WR * 1000, v=one(r'At (0\.\d+) m/s a 95 mm wheel', PN + '/POINT_OF_NO_RETURN.md', 'how fast the rover drives'))
+SJ = json.load(open(f'{DOCS}/{PN}/src/dig.json')); bad7 = []
+for q in ('smooth', 'ribbed'):                                             # for each number of turns: lowest, best, highest sinkage in mm
+    SP.surf(q); z0 = [SP.dig1(LOAD, WR, WB, 0, s) for s in SP.STIFF]
+    one_ = [[SP.cap(SP.dig1(LOAD, WR, WB, n, s), WR) for s in SP.STIFF] for n in NS]
+    two_ = [[SP.cap(SP.dig2(LOAD, WR, WB, n, d, z), WR) if n else z for d, z in zip(SP.LAYER[q], z0)] for n in NS]
+    nr = SP.no_return(WR, WB, LOAD); mm = lambda t: [[round(x * 1000, 1) for x in r] for r in t]
+    DIG[q] = dict(z=[mm(one_), mm(two_)], late=[[round(x, 2) for x in sorted(nr[k])] for k in (1, 2)])
+    ref = SJ[f'{q}|wide 100 x 50|5']
+    if any(abs(a - b) > 1e-6 for r in ref['rows'] for k, t in (('z1', one_), ('z2', two_)) for a, b in zip(r[k], t[NS.index(r['N'])])) or any(abs(a - b) > 1e-6 for k in '12' for a, b in zip(ref['nr'][k], nr[int(k)])): bad7.append(f'{q}: dig.json is older than dig.py')
+cam = {k: [nums(c)[0] for c in row(read(CAM), t, CAM)[:6]] for k, t in dict(fast='1 to 2 s', mid='2 to 4 s', slow='4 to 8 s').items()}
+DIG['cam'] = {k: dict(runs=int(c[0]), before=int(c[1]), two=int(c[2]), warn=c[3], stuck=round(c[5] - c[3], 1)) for k, c in cam.items()}   # seconds: warned before the stop, said STUCK after it
+dl = re.sub(r"'(\w+)':", r'\1:', 'const DIG = ' + json.dumps(DIG, separators=(',', ':')).replace('"', "'") + ';')
+NPF = SITE + '/js/next-page.js'; src = open(NPF, encoding='utf8').read(); a_, b_ = src.index('// DIG-BEGIN\n') + 13, src.index('\n// DIG-END')
+if '--write' in sys.argv: open(NPF, 'w', encoding='utf8').write(src[:a_] + dl + src[b_:]); print('js/next-page.js: the numbers for the sinking wheel written')
+elif src[a_:b_] != dl: sys.exit('DIFFERENT: the sinking wheel has other numbers than its reports. Run  python3 site/src/check_physics.py --write  then site/src/build.py, and read the page again')
+print(f'sinking wheel: {len(NS)} depths for 2 wheels and 2 sums, 3 webcam rows, {len(bad7)} different', *bad7, sep='\n  ')
+ok = ok and not bad7
+
 # ---- 5. the page "What comes next". (words on the page, report, words or pattern in the report)
 NV, LL, ONE, SET, SYS, ROVER = 'next_version/NEXT_VERSION.md', 'next_version/light_launcher/round2/ROUND2.md', 'next_version/one_scoop/ONE_SCOOP.md', 'next_version/set_before/KIT.md', 'next_version/SYSTEM_SUM.md', 'rover/ROVER_FIT.md'
 WHEEL = 'next_version/wheel_test/WHEEL_TEST.md'
 SHEET, CART, TIP, SUMS = 'next_version/set_before/TEST_SHEET.md', 'next_version/which_ground/SAND_DAY.md', 'next_version/one_scoop/NOSE.md', 'next_version/system_sum/compare.txt'
 NEXT = [
+    ('a quarter of the speed gives four times the time', PN + '/POINT_OF_NO_RETURN.md', 'A quarter of the speed gives four times the time'), ('stood still for good after about 3.5 turns', PN + '/POINT_OF_NO_RETURN.md', r'stopped for good after about 3\.5 turns'),
+    ('push with 0.3 times its weight', PN + '/POINT_OF_NO_RETURN.md', r'a motor that can push 0\.3 times the weight'), ('made-up digging', CAM, 'with a made-up digging in laid over it'), ('no wheel sensor', CAM, 'No wheel sensor'),
     ('about 6 N there', 'report/GrappStar_Report.md', r'How hard in dry sand\? \| about 6 N'), ('even a rover of 2 kg would need 25 N', SUMS, r'today: launcher[^\n]*\n\s+0 deg turning 2 kg NO \(25 N'),
     ('0.8 kg at most', SYS, r'\*\*0\.8 kg at most\*\*'), ('For rovers up to 5 kg in sand', SYS, 'For rovers up to 5 kg on level sand'), ('A line at most 12 cm', SYS, r'\*\*12 cm at most\*\* above the sand'),
     ('55 cm above the ground', ROVER, '55 cm above the ground'), ('at about 27 N, one of 3 kg at 22', ROVER, r'\| 3 kg \| 14 \| 22 \|.*\n\| 5 kg \| 17 \| 27 \|'), ('holds 50 N in dry sand', SYS, r'\*\*50 N\*\* on level dry sand'),
@@ -193,15 +222,15 @@ NEXT = [
     ('a 10 cm screw', SET, '11.5 x 100 mm'), ('0.45 kg', SYS, r'0\.45 kg \(GUESSED\)'), ('about 21 N, or 31 at 12 volts', SYS, 'The winch then gives 31 instead of 21 N'),
     ('a robot of 2 or 3 kg', SYS, 'For 2 and 3 kg'), ('only about 4 N', SYS, 'Screw in dry sand, 4 N'), ('one printed piece of 119 g, about 140 with coins', ONE, '119 g by the slicer, about 140 g with coins'),
     ('55 N, somewhere between 30 and 90', ONE, 'best guess 55 N, range 30 to 90 N'), ('0.87, 0.62 and 0.39 of the weight', SYS, r'now the winch is the limit \| 0\.87 / 0\.62 / 0\.39'), ('60 to 120 cm to reach its highest pull', ONE, 'between 60 and 120 cm'),
-    ('held 75 N, measured', ONE, r'Rival, measured: 75 N'), ('It needs 0.5 to 0.6 m to climb out', LL, r'Needed: about 0\.5'), ('0.5 to 0.6 m to climb out of its own hole', SYS, r'Only out of its own hole \(0\.6 m\)'), 
+    ('held 75 N, measured', ONE, r'Rival, measured: 75 N'), ('It needs 0.5 to 0.6 m to climb out', LL, r'0\.5 to 0\.6 m are needed'), ('0.5 to 0.6 m to climb out of its own hole', SYS, r'Only out of its own hole \(0\.6 m\)'), 
     ('A second team found mistakes in this drawing', LL, r'An attack by another team.* found real faults'), ('The hooks are mended on paper', LL, 'Hooks did not snap in, they stopped the sled'), ('the way the line is laid is changed on paper', LL, r'straight over the peak of the scoop'),
     ('a small cart of 185 g', WHEEL, r'\*\*185 g\*\*'), ('eight times with blocked wheels', WHEEL, 'Eight rounds, each with one blocked and one turning pull'), ('5.0 kg blocked', WHEEL, r'= 5\.0 kg'), ('2.8 kg free', WHEEL, r'= 2\.8 kg'),
     ('more than 0.8 times the weight', SYS, 'more than 0.8 times the weight, stop both ways for sand'),
     ('1.5 kg of push', SHEET, 'press with 1.5 kg'), ('by hand, take 30 minutes', SHEET, 'Part 1, by hand, 30 minutes'), ('1.2 hours of printing', SHEET, r'1_by_hand_PLA\.3mf` \(1\.2 hours'), ('8 of 10 hold 2.5 kg', SHEET, '8 of 10 hold 2.5 kg'), ('half of them hold under 1 kg', SHEET, 'half of them hold under 1 kg'),
-    ('about 65 percent sure', SYS, '65 % sure'), ('Dragged 120 cm', CART, 'Pull 120 cm'), ('holds 50 N in 8 of 10 pulls', SYS, 'holds 50 N in 8 of 10 pulls'), ('under 4.3 kg', ONE, 'under 4.3 kg in dry sand'), ('a set of about 2 kg', SYS, r'goal is 2 kg and 150 N'),
+    ('about 65 percent sure', SYS, '65 % sure'), ('Dragged 120 cm', CART, 'Pull 120 cm'), ('holds 2.5 kg in 8 of 10 pulls after 66 cm', FAR, 'the scoop holds 2.5 kg in 8 of 10 pulls after 66 cm'), ('under 0.35 of the weight', FAR, 'Wheel share under 0.35 in the test'), ('not the next machine to build', FAR, 'no thrown scoop is worth it as the next machine'), ('lighter, throws nothing, and can be tested by its own pull', FAR, r'is lighter, throws nothing, and can be tested by its own pull'), ('under 4.3 kg', ONE, 'under 4.3 kg in dry sand'), ('a set of about 2 kg', SYS, r'goal is 2 kg and 150 N'),
     ('a 25 cm screw and a plough of 500 g', NV, 'Print a 25 cm screw')]
 page = re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', open(SITE + '/next.html', encoding='utf8').read().replace('&nbsp;', ' ')))
-page = page[page.index("Today's launcher is a test machine"):page.index('Three years, if the soil agrees')]
+page = page[page.index('How late is too late?'):page.index('Three years, if the soil agrees')]
 wrong = []
 for words, file, there in NEXT:
     if words not in page: wrong.append('not on the page: ' + words)
@@ -212,10 +241,13 @@ if f'{need[0]} to {need[1]} N' not in page: wrong.append(f'big robot: {need}')
 def cell(head, n=0): return nums(row(read(LL), head, LL)[n])
 hand, motor, (far, near, wide), deck = cell('On the rover, by hand')[-1], cell('Motor (maker), driver')[0], cell('Lands, line on')[:3], cell('Deck must be')[0]
 battery = float(re.search(r'battery (0\.\d+)', read(SUMS))[1])
-way, short = cell('Way for the rover')[0], cell('Way for the rover', 1)[0]
-dig, stop = (cell(h)[-1] for h in ('Scoop digs in', 'Stop 80 cm before it'))
-for words in (f'{hand / 1000:.2f} kg as drawn', f'about {far:g} m far, somewhere between {near:g} and {wide:g}', f'The deck must be {deck:g} cm long', f'about {(hand + motor) / 1000 + battery:.2f} kg, just over the goal',
-              f'needs about {100 * dig:.0f} cm to dig in', f'must stop {100 * stop:.0f} cm before it', f'leaves the rover {way:g} m if all goes well, and {short:g} m after a short throw'):
+short, way = HELP['light']['way']
+dig, slow, stop = one(r'expected throw, digging (\d+) cm', FAR, 'how the scoop digs in'), one(r'short throw, digging (\d+) cm', FAR, 'how slowly the scoop may dig in'), 100 * one(r'minus (0\.\d+) m rest', FAR, 'where the winch must stop')
+if abs(hand / 1000 + motor / 1000 + battery - HELP['light']['mass']) > .006: wrong.append(f"light launcher: {hand} + {motor} g + battery is not {HELP['light']['mass']} kg")
+for w in (f'{way:g} m if all goes as expected, {short:g} m after a short throw and slow digging',):
+    if w not in read(LL): wrong.append(f'{LL} and {FAR} do not agree on the way: {w}')
+for words in (f'{hand / 1000:.2f} kg as drawn', f'about {far:.1f} m far, somewhere between {near:g} and {wide:g}', f'The deck must be {deck:g} cm long', f'about {(hand + motor) / 1000 + battery:.2f} kg, over the goal',
+              f'needs {dig:.0f} to {slow:.0f} cm to dig in', f'must stop {stop:.0f} cm before it', f'leaves the rover {way:g} m if all goes well, and {short:g} m after a short throw and slow digging'):
     if words not in page: wrong.append(f'the light launcher changed in {LL}. The page should now say: "{words}"')
 deep, _, holds = row(read(SHEET), 'Settled soil,** motor, short point'.replace('*', ''), SHEET)[:3]
 for words in (deep.replace(' of 10', ' times out of 10'), holds):
@@ -235,8 +267,10 @@ html = open(SITE + '/next.html', encoding='utf8').read()
 cells = [re.findall(r'<td class="(\w)">([\w.]+)</td>', r) for r in re.findall(r'<tr>(.*?)</tr>', html[html.index('class="fit"'):], re.S)[1:4]]
 def boxes(start, slope):
     out = [(q[3]) for q in LJ['limits'] if q[0].startswith(start) and q[1] == slope]
-    return [('n', 'no') if v < 0 else ('y' if v >= HELP['turning'][1] else 'o', f'{v:.2f}') for v in out]
-for got, right in zip(cells, (boxes('today', 0), boxes('light, short throw', 0), boxes('light, short throw', 15)), strict=True):
+    return paint(out)
+def paint(out): return [('n', 'no') if v < 0 else ('y' if v >= HELP['turning'][1] else 'o', f'{v:.2f}') for v in out]
+light = lambda slope: paint([round(LI.lim(m, HELP['light']['mass'], HELP['thrown'][1], HELP['light']['line'], HELP['light']['winch'], slope)[0], 2) for m in SY.ROV])   # the 3.0 m launcher: the report's own sum with its new mass
+for got, right in zip(cells, (boxes('today', 0), light(0), light(15)), strict=True):
     if got != right: wrong.append(f'table: page {got}, report {right}')
 print(f'What comes next: {len(NEXT)} sentences, 12 cells of the table and 10 other numbers compared with the reports, {len(wrong)} different', *wrong, sep='\n  ')
 ok = ok and not wrong

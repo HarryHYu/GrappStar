@@ -1,21 +1,23 @@
-"""The eight printed test pieces for the garden pull test. Millimetres. Every upright piece is drawn the way it is printed: head on the bed, point up.
+"""The nine printed test pieces for the garden pull test. Millimetres. Every upright piece is drawn the way it is printed: head on the bed, point up.
     cd <repo>; python -B -W ignore docs/next_version/anchor_tests/pieces.py      makes stl/, the plate file and checks.json (about a minute)
 Fair comparison: six pieces show the soil the same front, 20 cm2 (thick stick, long screw, wide screw, plate, both ploughs). The dart's drill and the
-thin stick show it the same smaller front, 8.4 cm2, at the same depth. A stick has the outline of its screw, point included."""
+thin stick show it the same smaller front, 8.4 cm2, at the same depth. The middle stick is exactly as thick as the CORE of the long screw: the control
+that shows whether the thread or only the core counts. A stick has the outline of its screw, point included."""
 import json, math, os, re, subprocess, sys, tempfile
 import numpy as np, manifold3d as m3, trimesh
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.join(HERE, "..", "..", "..")
 M, CS = m3.Manifold, m3.CrossSection
 AREA = 2000.0                                             # mm2, the front of the six big pieces
-GROUND = 23.0                                             # print height of the ground line: the head and the groove for the cord stay above it
-CORD = 18.0                                               # print height of the cord: 5 mm above the ground
+GROUND = 21.5                                             # print height of the ground line: the head and the groove for the cord stay above it
+CORD = 16.5                                               # print height of the cord: 5 mm above the ground
 DEEP, SHORT = 80.0, 55.0                                 # depth of the long pieces, depth of the wide screw
 DRILL_DEEP = 64.7                                         # the dart's drill, measured along itself, from the ground to its point (106.63 - 32 / sin 49.75)
-NAIL = (3.4, 72.0)                                         # hole in the dart's drill for a nail 3 mm thick, 75 mm long (or cut to that)
+NAIL = (3.4, 70.5)                                         # hole in the dart's drill for a nail 3 mm thick, 75 mm long (or cut to that)
 WALLS, FILL = 4, 15                                       # printer: 4 walls, 15 % inside, grid
 LAYER = 0.28
 # name: outer width, core at the top, core at the point's start, depth, pitch, length of the point, thread height at the very point, limit in kg
 UP = dict(thick_stick=dict(w=25., deep=DEEP, point=18., kg=15), long_screw=dict(w=25., c0=18., c1=18., deep=DEEP, pitch=10., point=18., tip_h=1.2, kg=15),
+          middle_stick=dict(w=18., deep=DEEP, point=18., kg=15),
           wide_screw=dict(w=AREA / SHORT, c0=18., c1=18., deep=SHORT, pitch=15., point=18., tip_h=1.6, kg=15),
           thin_stick=dict(w=13., deep=DRILL_DEEP, point=14., kg=8), dart_drill=dict(w=13., c0=9.6, c1=6., deep=DRILL_DEEP, pitch=12., point=14., tip_h=1.2, kg=5))
 PLATE = dict(side=math.sqrt(AREA), t=4.0, hole=4.2, apart=10.0, kg=15)
@@ -68,11 +70,11 @@ def core(n):
 
 
 def upright(n):
-    p = UP[n]; rb, ro, L = core(n), outline(n), p["deep"]; screw = "c0" in p; head = 12. if p["w"] >= 20 else 10.
-    neck = min(10., rb(0)) if p["w"] >= 20 else min(5.5, max(rb(0), 4.8))                                             # the groove for the cord
+    p = UP[n]; rb, ro, L = core(n), outline(n), p["deep"]; screw = "c0" in p; head = (12. if p["w"] >= 16 else 10.) if screw else {25.: 11.5, 18.: 9., 13.: 7.5}[p["w"]]
+    neck = min(10., rb(0) if screw else rb(0) - 1.5) if p["w"] >= 16 else min(5.5, max(rb(0), 4.8))                                             # the groove for the cord
     step = GROUND - 1 - (rb(0) - neck)                                                                               # 45 degree cone back to full width
     z = np.r_[0, np.linspace(L - p["point"], L, 13)]
-    s = revolve([(0, 0), (head - .5, 0), (head, .5), (head, 15.5), (head - .5, 16), (neck, 16), (neck, step), (rb(0), GROUND - 1)] + [(rb(q), GROUND + q) for q in z] + [(0, GROUND + L)])
+    s = revolve([(0, 0), (head - .5, 0), (head, .5), (head, GROUND - 7.5), (head - .5, GROUND - 7), (neck, GROUND - 7), (neck, step), (rb(0), GROUND - 1)] + [(rb(q), GROUND + q) for q in z] + [(0, GROUND + L)])
     if screw:
         r = p["w"] / 2; h = r - rb(0); start = h + 1.0; r_out = lambda q: ro(q - GROUND)                             # the first full turn begins just under the ground
         lead = 30. if h < 4 else 10.; s = s + thread(GROUND + start, GROUND + L - 1.2, p["pitch"], lambda q: rb(q - GROUND), r_out, lead=lead)
@@ -80,22 +82,22 @@ def upright(n):
         for q in ((0., SHORT) if n == "thick_stick" else (0.,)):                                                     # ring marks: the ground line (and 55 deep on the thick stick)
             s = s - (cyl(p["w"], GROUND + q - .6, GROUND + q + .6) - cyl(rb(0) - .6, GROUND + q - .7, GROUND + q, rb(0)) - cyl(rb(0), GROUND + q, GROUND + q + .7, rb(0) - .0))
     r = 4.5; drop = CS([[(r * math.cos(t), r * math.sin(t)) for t in np.linspace(math.radians(-225), math.radians(45), 40)] + [(0, r * math.sqrt(2))]])      # hole for a screwdriver or a pencil, pointed roof
-    s = s - drop.extrude(60).translate((0, 0, -30)).rotate((90, 0, 0)).translate((0, 0, 7.5))
+    s = s - drop.extrude(60).translate((0, 0, -30)).rotate((90, 0, 0)).translate((0, 0, 7.))
     if n == "dart_drill":                                                                                            # room for a nail: the real drill has a steel shaft inside
         s = s - cyl(NAIL[0] / 2, -1, NAIL[1]) - cyl(NAIL[0] / 2, NAIL[1] - .01, NAIL[1] + NAIL[0] / 2, .05); return mark(mark(s, "5 KG", 4.2, (0, 5.2)), "NAIL", 4.2, (0, -5.2))
-    return mark(s, f"{p['kg']} KG", 5.2 if head > 11 else 5.0)
+    return mark(s, f"{p['kg']} KG", 5.2 if head > 11 else 4.4 if head > 8.5 else 3.8)
 
 
 # The two long test screws of the fork idea (docs/next_version/anchor_b: thread 16, core 8, pitch 12, 95 of thread, point 12). Theirs stand on a six sided end
 # 7 mm wide and 205 high: nothing to stand on, nothing to hold. Same screw here, with a head to stand on and to turn, and a hole for a 4 mm steel rod.
 LONG = dict(d=16., core=8., pitch=12., point=12., thread=95., deep=170., rod=4.3, rod_deep=150.)
 def long_test_screw(left=False):
-    p = LONG; r, L = p["core"] / 2, p["deep"]; T = GROUND + L                                                        # T = the point
+    p = LONG; r, L = p["core"] / 2, p["deep"]; T = 23. + L                                                        # T = the point
     s = revolve([(0, 0), (11.5, 0), (12, .5), (12, 13), (r + 1, 20), (r, 21), (r, T - p["point"]), (.6, T), (0, T)])
     a, b = T - p["point"] - p["thread"], T - p["point"] + .0; rb = lambda z: r if z < T - p["point"] else max(.6, r - (z - b) * .28)
     s = s + thread(a, b, p["pitch"], rb, lambda z: p["d"] / 2 if z < b - 12 else r + .4 + (p["d"] / 2 - r - .4) * max(0, (b - z) / 12), load=40., lead=10., land=1.2)
     drop = CS([[(4.5 * math.cos(t), 4.5 * math.sin(t)) for t in np.linspace(math.radians(-225), math.radians(45), 40)] + [(0, 4.5 * math.sqrt(2))]]); s = s - drop.extrude(60).translate((0, 0, -30)).rotate((90, 0, 0)).translate((0, 0, 6.5))
-    h = GROUND + p["rod_deep"]; s = s - cyl(p["rod"] / 2, -1, h, n=48) - cyl(p["rod"] / 2, h - .01, h + p["rod"] / 2, .05, 48)
+    h = 23. + p["rod_deep"]; s = s - cyl(p["rod"] / 2, -1, h, n=48) - cyl(p["rod"] / 2, h - .01, h + p["rod"] / 2, .05, 48)
     if left: s = s.mirror((1, 0, 0))
     return mark(mark(s, "LEFT" if left else "RIGHT", 4., (0, 5.6)), "1.5 KG", 4., (0, -5.6))
 
@@ -174,8 +176,8 @@ def one(s, layer=.2):
                 starts_in_the_air=air, hangs_over=len(over), worst=max(over, key=lambda q: q[1], default=None))
 
 
-PLACE = dict(thick_stick=(70, 170), long_screw=(110, 170), wide_screw=(155, 170), dart_drill=(70, 125), thin_stick=(105, 125), plate=(155, 118), flat_plough=(85, 28), folded_plough=(155, 55))
-FILE2 = "LONG_SCREW_TEST_plate_PLA.3mf"
+PLACE = dict(thick_stick=(70, 170), long_screw=(108, 170), wide_screw=(151, 170), middle_stick=(191, 168), dart_drill=(80, 133), thin_stick=(112, 133), plate=(153, 118), flat_plough=(91, 38), folded_plough=(156, 50))
+FILE2 = "do_not_print/LONG_SCREW_TEST_plate_PLA.3mf"          # too tall and thin to come out straight (faster_print/attack/push.py)
 FILE = "GARDEN_PULL_TEST_plate_PLA.3mf"
 def slice_it(fn, brim=5, walls=WALLS, fill=FILL):
     """PrusaSlicer with the project's own settings: hours, grams, warnings, supports"""

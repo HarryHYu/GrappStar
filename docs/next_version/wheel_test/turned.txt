@@ -1,0 +1,10 @@
+hand on the rim: pushes the cart by 4.0 (1.5 to 5.5) kg. The door is at 2.5 kg: useless
+stick 15 cm above the axle: R/L = 0.32, push upright 1.27 kg (0.48 to 1.74), middle of the stroke 1.04 kg, each hand 0.63 kg
+stick 20 cm above the axle: R/L = 0.24, push upright 0.95 kg (0.36 to 1.31), middle of the stroke 0.78 kg, each hand 0.47 kg
+stick 28 cm above the axle: R/L = 0.17, push upright 0.68 kg (0.25 to 0.93), middle of the stroke 0.56 kg, each hand 0.34 kg
+stick 35 cm above the axle: R/L = 0.14, push upright 0.54 kg (0.20 to 0.75), middle of the stroke 0.45 kg, each hand 0.27 kg
+stroke from 60 degrees back to 60 front: rim goes 9.9 cm; cart 4 cm in 4 s -> rim 2.5 times as fast; end of a 28 cm stick 15 cm/s; the two sticks of a side stay 98 mm apart
+stroke from 70 degrees back to 70 front: rim goes 11.6 cm; cart 4 cm in 4 s -> rim 2.9 times as fast; end of a 28 cm stick 17 cm/s; the two sticks of a side stay 67 mm apart
+stroke from 75 degrees back to 75 front: rim goes 12.4 cm; cart 4 cm in 4 s -> rim 3.1 times as fast; end of a 28 cm stick 18 cm/s; the two sticks of a side stay 51 mm apart
+dry run on a smooth floor, friction 0.3: blocked cart dragged D = 1.5 kg; tied behind to a table leg, wheels turned by the sticks S = 1.75 kg by twist and lever alone; hand on the rim it would be 3.0. (S - D) / D = 0.17
+correction in the sand: add 4 kg x (S - D) / D = 0.68 kg; its own error from T/R: [-0.42, 0.25] kg

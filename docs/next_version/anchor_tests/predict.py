@@ -34,6 +34,18 @@ def upright(n, k, deep=None, seed=11):
     return dict(best=ST.BEST.get(k, 1) * h[1], low=min(b[1], h[0]), high=ST.HIGH * h[2], method1=h[1], method2=b2[1])
 
 
+def tent_peg(k):
+    """a steel peg or nail from the house, 4 to 8 mm thick, 8 cm deep, cord 3 mm above the ground. Best: 6 mm, method 1. Low: 4 mm, method 2. High: 8 mm, strong soil"""
+    S = ST.soils(k, N); f = lambda d, m: pct([balance(.08, lambda z: d / 1e3, s, m, 24, .003)[0] for s in S]); h, b = f(6, "hansen"), f(6, "broms"); F = ST.BEST.get(k, 1); return dict(best=F * h[1], low=min(f(4, "broms")[1], F * h[1]), high=ST.HIGH * f(8, "hansen")[2], method1=h[1], method2=b[1])
+def peg_stop():
+    """pull in kg at which 4 mm of soft steel (235 MPa) bends for good"""
+    s = (5000, 30, 16000); arm = max(balance(.08, lambda z: .004, s, m, 40, .003)[1] / balance(.08, lambda z: .004, s, m, 40, .003)[0] for m in ("hansen", "broms")); return 235e6 * math.pi * .004 ** 3 / 32 / arm / G
+def in_hole(k):
+    """thick stick in a hole that the long screw has made: nobody knows how much a turned screw loosens. High = as good as hammered. Best = half the cohesion (the assumption of SOIL_CHECK.md for turning). Low = the same with method 2"""
+    o = Q.outline("thick_stick"); w = lambda z: 2e-3 * o(z * 1e3); S = [(c / 2, p, g) for c, p, g in ST.soils(k, N)]; F = ST.BEST.get(k, 1)
+    h, b = (pct([balance(Q.DEEP / 1e3, w, s, m, 24)[0] for s in S]) for m in ("hansen", "broms")); return dict(best=F * h[1], low=min(b[1], h[0]), high=upright("thick_stick", k)["high"], method1=h[1], method2=b[1])
+
+
 def plate(k):
     a = Q.PLATE["side"] / 1e3; H = Q.DEEP / 1e3; cov = 16.5; f = (cov + 1) / (cov + H / a); z = np.linspace(H - a, H, 21); z = (z[1:] + z[:-1]) / 2; one, two = [], []
     for c, ph, g in ST.soils(k, N): one.append(f * wedge(H, a, 90, ph, 0, c, g)[0]); two.append(float(np.mean([ST.press(x, a, c, ph, g, "broms") for x in z]) * a))
@@ -54,7 +66,7 @@ def leaning(k, f):
     return pct([stake(dict(c=c, phi=ph, g=g), L, .013, 50, 0, 0, model=f, n=16, wfun=lambda s: 2e-3 * o(s * 1e3)) for c, ph, g in ST.soils(k, 50)])
 
 
-PAIRS = (("long_screw", "wide_screw"), ("long_screw", "thick_stick"), ("dart_drill", "thin_stick"), ("thick_stick", "thin_stick"))
+PAIRS = (("long_screw", "wide_screw"), ("long_screw", "thick_stick"), ("dart_drill", "thin_stick"), ("thick_stick", "thin_stick"), ("long_screw", "middle_stick"), ("thick_stick", "middle_stick"))
 def ratios():
     """piece A / piece B in the SAME soil: much sharper than the newtons. Best = method 1. Range = 10 to 90 % of both methods, and 15 % on top both ways"""
     out = {}
@@ -107,6 +119,8 @@ if __name__ == "__main__":
     for n in list(Q.UP) + ["plate", "flat_plough", "folded_plough"]:
         out["pieces"][n] = {k: rd(upright(n, k) if n in Q.UP else plate(k) if n == "plate" else plough(k, g(n))) for k in SOILS}
         print(f"{n:14s}", "  ".join(f"{k}: {q['best']:g} ({q['low']:g} to {q['high']:g}) [{q['method1']:g} / {q['method2']}]" for k, q in out["pieces"][n].items()), flush=True)
+    for n, f in (("tent_peg", tent_peg), ("stick_in_hole", in_hole)): out["pieces"][n] = {k: rd(f(k)) for k in SOILS}; print(n, {k: (q["best"], q["low"], q["high"]) for k, q in out["pieces"][n].items()})
+    out["tent_peg_bends_at_kg"] = round(peg_stop(), 1); print("a 4 mm peg bends at", out["tent_peg_bends_at_kg"], "kg")
     out["extra"]["thick_stick_55_deep"] = {k: rd(upright("thick_stick", k, Q.SHORT)) for k in SOILS}
     out["extra"]["dart_drill_leaning_50"] = {k: dict(method1=round(leaning(k, "low")[1], 1), method2=round(leaning(k, "broms")[1], 1)) for k in SOILS}
     out["ratios"] = ratios(); print(json.dumps(out["ratios"], indent=0))

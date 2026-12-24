@@ -17,7 +17,7 @@
 \newcommand{\tabpulls}{\raw{table_pulls_empty.tex}}\newcommand{\tabsoil}{dug over & \gapx & \gapx & \gapx\\ left alone & \gapx & \gapx & \gapx\\}
 \IfFileExists{\resultsdir/table_pulls.tex}{\renewcommand{\tabpulls}{\raw{\resultsdir/table_pulls.tex}}\renewcommand{\tabsoil}{\raw{\resultsdir/table_soil.tex}}}{}
 \newcommand{\fig}[3]{\IfFileExists{\resultsdir/#1.pdf}{\includegraphics[width=#2]{\resultsdir/#1.pdf}}{\fcolorbox[HTML]{B00020}{FFFFFF}{\parbox[c][#3][c]{0.93\linewidth}{\centering\gap{\detokenize{#1}, drawn by analyse.py}}}}}
-\begin{document}
+\begin{document}\bstctlcite{ctl}
 \title{Screw or Peg? Level Pull on Small Printed Ground Screws, Full Pegs and Pegs as Thin as the Screw's Core}
 \author{\IEEEauthorblockN{\todo{name}}\IEEEauthorblockA{\todo{school}}}
 \maketitle

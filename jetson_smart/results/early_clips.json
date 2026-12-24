@@ -4,7 +4,7 @@
    "clips": 12,
    "warned before the stop": 12,
    "at least 2 s before": 0,
-   "median s before": 0.1,
+   "median s before": 0.25,
    "warned before the digging began": 0,
    "STUCK said": 12
   },
@@ -37,7 +37,7 @@
   {
    "grow": 1.5,
    "air": "calm",
-   "warn before stop": 0.1,
+   "warn before stop": 0.3,
    "too early": false,
    "stuck after stop": 3.1
   },
@@ -65,7 +65,7 @@
   {
    "grow": 1.5,
    "air": "shake",
-   "warn before stop": 0.1,
+   "warn before stop": 0.2,
    "too early": false,
    "stuck after stop": 3.0
   },
@@ -93,7 +93,7 @@
   {
    "grow": 1.5,
    "air": "dust",
-   "warn before stop": 0.2,
+   "warn before stop": 0.3,
    "too early": false,
    "stuck after stop": 3.3
   },
@@ -121,7 +121,7 @@
   {
    "grow": 1.5,
    "air": "shake and dust",
-   "warn before stop": 0.2,
+   "warn before stop": 0.3,
    "too early": false,
    "stuck after stop": 2.9
   },
@@ -149,7 +149,7 @@
   {
    "grow": 1.5,
    "air": "calm",
-   "warn before stop": 0.1,
+   "warn before stop": 0.2,
    "too early": false,
    "stuck after stop": 2.9
   },
@@ -177,7 +177,7 @@
   {
    "grow": 1.5,
    "air": "shake",
-   "warn before stop": 0.1,
+   "warn before stop": 0.2,
    "too early": false,
    "stuck after stop": 2.9
   },
@@ -205,7 +205,7 @@
   {
    "grow": 1.5,
    "air": "dust",
-   "warn before stop": 0.2,
+   "warn before stop": 0.3,
    "too early": false,
    "stuck after stop": 3.0
   },
@@ -233,7 +233,7 @@
   {
    "grow": 1.5,
    "air": "shake and dust",
-   "warn before stop": 0.2,
+   "warn before stop": 0.3,
    "too early": false,
    "stuck after stop": 2.8
   },
@@ -261,7 +261,7 @@
   {
    "grow": 1.5,
    "air": "calm",
-   "warn before stop": 0.1,
+   "warn before stop": 0.2,
    "too early": false,
    "stuck after stop": 3.3
   },
@@ -289,7 +289,7 @@
   {
    "grow": 1.5,
    "air": "shake",
-   "warn before stop": 0.2,
+   "warn before stop": 0.3,
    "too early": false,
    "stuck after stop": 3.2
   },
@@ -317,7 +317,7 @@
   {
    "grow": 1.5,
    "air": "dust",
-   "warn before stop": 0.1,
+   "warn before stop": 0.2,
    "too early": false,
    "stuck after stop": 3.3
   },
@@ -345,7 +345,7 @@
   {
    "grow": 1.5,
    "air": "shake and dust",
-   "warn before stop": 0.1,
+   "warn before stop": 0.2,
    "too early": false,
    "stuck after stop": 3.3
   },

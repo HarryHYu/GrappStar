@@ -23,7 +23,7 @@ ASK = [
 ]
 HELP = [
  ("The student", "Goals, rules and choices. Buying, measuring, wiring, printing, putting together. Finding the faults of the first printed dart. The tests in soil and sand, when they are done."),
- ("An AI tool (Claude)", "Most drawings, all long programs, simulations and sums, most checks, and the first draft of this history. It made mistakes: entries 11, 27, 28, 33 and 35."),
+ ("An AI tool (Claude)", "Most drawings, all long programs, simulations and sums, most checks, and the first draft of this history. It made mistakes: entries 11, 28, 29, 34 and 36."),
  ("Other people", "To be filled in by the student (Q10): what they did, not their names."),
 ]
 RISK = [
@@ -60,7 +60,7 @@ open(H + "/QUESTIONS.md", "w").write("\n".join(q) + "\n")
 CSS = """@page{size:A4;margin:11mm 12mm 13mm}*{box-sizing:border-box}body{font:9.6pt/1.32 'Liberation Sans',Arial;color:#000;margin:0;padding-right:.4mm}
 h1{font-size:19pt;margin:0 0 2mm}h2{font-size:13pt;margin:5mm 0 1.5mm;break-after:avoid}h3{font-size:10.5pt;margin:3.5mm 0 1mm;break-after:avoid}
 p{margin:0 0 1.6mm}ul{margin:0 0 2mm;padding-left:5mm}li{margin-bottom:1.1mm}a{color:#000}
-table{border-collapse:collapse;width:100%;margin:0 0 2.5mm}td,th{border:.25mm solid #000;padding:.8mm 1.2mm;text-align:left;vertical-align:top}
+table{border-collapse:collapse;width:100%;margin:0 0 2.5mm}td,th{border:.25mm solid #000;padding:.55mm 1.2mm;text-align:left;vertical-align:top}
 th{font-weight:bold}thead{display:table-header-group}tr{break-inside:avoid}
 .hist{table-layout:fixed;font-size:8.2pt;line-height:1.25}.proof{font-size:7pt;overflow-wrap:anywhere}
 .pg{break-before:page;height:271mm;display:flex;flex-direction:column}.pg h2{margin-top:0}

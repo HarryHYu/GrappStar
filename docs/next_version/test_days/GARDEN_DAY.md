@@ -4,7 +4,7 @@
 
 ## The evening before
 
-- [ ] **Print:** garden plate, 4.9 h solid (3.7 h with 15 % inside). You need the **thick stick** and the **long screw**. Print both a second time (about 1.2 h): **without spares one crack ends the day.** Cut off the brim.
+- [ ] **Print:** garden plate, 5.5 h solid (4.0 h with 15 % inside). You need the **thick stick** and the **long screw**. Print both a second time (about 1.2 h): **without spares one crack ends the day.** Cut off the brim.
 - [ ] **Cables and pipes, some days before:** an adult gets the plans (byda.com.au) and shows the place, 1 m away from every likely line.
 - [ ] **Water the ground** if it is dry: 10 litres a square metre, so 9 watering cans for 3 x 3 m.
 - [ ] **Throw the die** six times, copy "who goes first" into the form. Sign the form.
@@ -44,4 +44,5 @@
 - **The day:** after round 15, good or bad. At once in a thunderstorm or rain, when a piece breaks and no spare is left, when somebody is hurt, dizzy or too tired, or when strangers or children walk in. Fewer than 5 rounds: no result.
 - Stone or broke: the whole round again at the end, with a new number.
 - **Glasses on, both. Nobody in line with the cord, nobody leans over the piece. Never wrap the cord round a hand. Hammer: nobody else within reach.** Who films stands beside the cord, everybody else 3 m away.
+- **More time?** Pull the grey middle stick (as thick as the core of the screw) in rounds 1 to 12 too: 12 pulls, about 50 minutes more. Write them on the garden form.
 - Not today: wide screw, thin stick, drill, plate, ploughs. They need another 3 hours, so another day.

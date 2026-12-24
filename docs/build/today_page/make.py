@@ -44,6 +44,10 @@ def pic(f, size=520):
 def sheet(k):
     """[words for the student, path]. The number comes from the folder, so a new order there changes the page"""
     if "/" in k: need(os.path.exists(f"{R}/{k}"), "no paper " + k); return [facts.NAMES[k], k]
+    if f"{R}/docs/build" not in sys.path: sys.path.append(f"{R}/docs/build")
+    import make_student_set as MS
+    g = re.sub(r'^\d+[a-c]?_', '', k); g = g if g in MS.GONE else next((q for q in MS.GONE if g in q), g) if not glob.glob(f"{R}/docs/student/*/*{g}*") else g
+    if g in MS.GONE: w, p = MS.place(g); return [f"{g.replace('_', ' ')} ({w})", p]          # it left the folder: the thin folder or the zip says it
     f = [x for x in sorted(glob.glob(f"{R}/docs/student/*/*")) if k in os.path.basename(x)]
     need(len(f) == 1, f"docs/student has {len(f)} sheets called {k}")
     n, name = re.match(r"(\d+b?)_(.*)\.\w+$", os.path.basename(f[0])).groups()

@@ -113,16 +113,14 @@ P1 = f"""<h1>Three electronics evenings</h1>
       ["<b>C</b>", "<b>The soldering</b>, page 4", "iron, one converter, one spare motor, meter", "yes", "yes, with fuse", "2 to 3 hours", "a motor turns through your joints"])}
 <p><b>Afterwards: evening D</b>, the motor that stops by itself. Its page: <code>firmware/set_before/EVENING_D.pdf</code>.</p>
 <h2>First, once: the newest files (Jetson on the home WiFi)</h2>
-<p>{c("Lines like this")} go into the Terminal, on the Jetson's own monitor. One line, Enter, wait until the {c("$")} comes back. Line 2 can take long.</p>
-<pre>cd ~/GrappStar
-git pull
-ls jetson_smart/start.py</pre>
-<p><b>Good:</b> after line 2 a list of file names, or <i>Already up to date</i>. After line 3 <i>jetson_smart/start.py</i>.</p>
+<p>{c("Lines like this")} go into the Terminal, on the Jetson's own monitor. One line, Enter, wait until the {c("$")} comes back.</p>
+<pre>wget -nv -O- https://raw.githubusercontent.com/HarryHYu/GrappStar/\\
+dart-v1/scripts/get.sh | bash -s jetson</pre>
+<p><b>Good:</b> at the end it says <b>DONE</b>. It broke in the middle: the same again, it goes on where it stopped.</p>
 {rows(["You see", "Do this"],
-      ["<b>Could not resolve host</b>", "No internet. Join the home WiFi, then line 2 again. No WiFi today: steps 1 and 2 of evening A work without it."],
-      ["<b>certificate verification failed</b>", "The Jetson's clock is wrong. On the WiFi it sets itself in a few minutes. Then line 2 again."],
-      ["<b>would be overwritten by merge</b>", f"A file was changed here. Type {c('git stash')}, then line 2 again."],
-      ["<b>no tracking information</b>", c("git pull origin dart-v1")],
+      ["<b>unable to resolve host</b>", "No internet. Join the home WiFi, then the same again. No WiFi today: steps 1 and 2 of evening A work without it."],
+      ["<b>cannot verify</b> ... <b>certificate</b>", "The Jetson's clock is wrong. On the WiFi it sets itself in a few minutes. Then the same again."],
+      ["<b>a file was changed here</b>", f"Type {c('cd ~/GrappStar && git stash')}, then the same again."],
       ["<b>something else</b>, or it says No such file", "Photo of the screen, send it. Go on with evening A, steps 1 and 2."])}
 <h2>Rules for all three</h2>
 <ul>

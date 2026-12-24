@@ -4,7 +4,7 @@ One guide from parts to first mission: print, wire, flash, calibrate, test. Ever
 wiring step starts with the battery unplugged.
 
 
-Built 2026-12-24 13:58 Sydney time from commit `9e64bfbb`.
+Built 2026-12-24 14:40 Sydney time from commit `3e1d8394`.
 
 
 How to use it: read section 1 and 2 first, then work through the "Order of work" list in section 1. Where a section
@@ -17,7 +17,23 @@ guide after any change, from the repo folder: `kedge/.venv/bin/python docs/build
 
 ## Start here
 
+*A visitor? This page is for the student who builds it. Yours is the [front page](../../README.md).*
+
 **Today: open the folder [`docs/student`](../student), in it envelope 1, and read sheet 2, [`TODAY`](TODAY.pdf). All sheets you need lie in that folder. This page is for looking things up.**
+
+**Get the files, one line.** On the Mac, in the Terminal (about 280 MB, 2 minutes on a line of 20 Mbit per second):
+
+```
+curl -fsSL https://raw.githubusercontent.com/HarryHYu/GrappStar/dart-v1/scripts/get.sh | bash -s mac
+```
+
+On the Jetson, in its Terminal (about 10 MB):
+
+```
+wget -nv -O- https://raw.githubusercontent.com/HarryHYu/GrappStar/dart-v1/scripts/get.sh | bash -s jetson
+```
+
+Wait for the word DONE. The files are then in the folder `GrappStar` in your home folder. **The internet broke, or you closed the window? Type the same line again**, it goes on where it stopped. **Newest files later? The same line again.** It overwrites nothing that you changed.
 
 **Which plate may be printed?**
 
@@ -202,8 +218,8 @@ With fewer springs: about 3.5 m with two and 1.7 m with one. On the floor it fli
 
 `docs/build/START_HERE.pdf` is the shorter version of this list: what to print now, what must wait. When the two differ, it is right. Dart and base do not wait for each other before step 9.
 
-0. Get the files onto the Mac (Terminal; if macOS asks to install the command line developer tools for `git`, say Install and run the command again):
-   `cd ~ && GIT_LFS_SKIP_SMUDGE=1 git clone -b dart-v1 https://github.com/HarryHYu/GrappStar.git` (skips the 145 MB photo PDF). `git pull` updates it.
+0. Get the files onto the Mac, in the Terminal. The same line again after a break, and for newer files:
+   `curl -fsSL https://raw.githubusercontent.com/HarryHYu/GrappStar/dart-v1/scripts/get.sh | bash -s mac`
 1. The measuring card (base stage 0) and the base's fit test (stage 1). The dart's fit test only if parts of the plastic dart did not fit. Send the answers and the photos.
 2. Flash both boards on USB, no battery (section 8).
 3. Dart: print, wire and build it by its run sheet (sections 6 and 7), then its bench test (section 11).
@@ -1277,7 +1293,7 @@ LEFT is your left when the dart's NOSE POINTS AT YOU. "Seen from the LEFT" means
 ## Order of work
 
 1. The test build in PLA (`3_dart_test_build_PLA`, everything hard on one plate, printed already, and `3_dart_soft_parts_TPU`): put the whole dart together once without electronics and
-   take the three photos of the dart evening ([the sheet](../dart_one_evening/DART_ONE_EVENING.pdf)), one word with each: tight, good or loose. No measuring: only if a photo is not enough you are asked for one of the five sizes at a time. This plastic body gets only its two small motors and **never a battery cell**. Steps 3 to 9 are for the next body.
+   take the three photos of the dart evening (the sheet `docs/build/dart_one_evening/DART_ONE_EVENING.pdf`), one word with each: tight, good or loose. No measuring: only if a photo is not enough you are asked for one of the five sizes at a time. This plastic body gets only its two small motors and **never a battery cell**. Steps 3 to 9 are for the next body.
 2. Parts do not fit? Only then print the two fit test files (`1_dart_fit_test_PLA`, `1_dart_fit_test_soft_pieces_TPU`) and find your notch numbers (the fit test sheet, short form in run sheet section 0). The motor
    gauge first: it says whether the two right-angle motors fit.
 3. Flash the bare XIAO (section 8.2 of this guide), set the MP1584 to 5.04 V, prepare the motors (electronics guide, steps D1 to D5).
@@ -1306,8 +1322,8 @@ This sheet is the pin map and the checks. The soldering itself, joint by joint w
 through the dart, number 16 is the diode's own lead at the XIAO. The wire numbers below are its numbers. All are fitted on the first build; only the
 camera's three (20 to 22) may stay out.
 
-**Which body?** Look at the round tail cover from behind, belly down. **No slot** right of the narrow socket: the PLASTIC TEST BODY. It gets the two small motors only and
-**never a battery cell** (`docs/build/ELECTRONICS_BUILD.md` 4.0 A). **A slot** there: the NEW BODY (round 11). This sheet is for it, with the changes in ELECTRONICS_BUILD 4.12.
+**Which body?** Only the **strong black body** (file `round11_strong_black_parts_PPA-CF`) is the NEW BODY (round 11). Any other plastic is the PLASTIC TEST BODY, also with a slot in its tail cover (the small plate has such a cover). It gets the two small motors only and
+**never a battery cell** (`docs/build/ELECTRONICS_BUILD.md` 4.0 A). This sheet is for it, with the changes in ELECTRONICS_BUILD 4.12.
 For the new body: wire 1 is 40 mm and wire 3 is 65 mm long. The rear plate lies on a soft bridge and must be free to move 1 mm, so wire 3 gets a loose bow and
 solder on its first 3 mm only. A soft ring lies over each cell's rim, on top of the Kapton. A soft collar sits over the battery spring. The ON plug sits in the key with the crossbar.
 
@@ -2511,18 +2527,17 @@ Two things learned in August that this kit works around:
 
 ### 9.1 Get the code
 
+Only the webcam demo, and never used Linux? One page is enough: `docs/build/JETSON_FIRST.pdf`.
+
 On the Jetson:
 
 ```bash
-cd ~
-GIT_LFS_SKIP_SMUDGE=1 git clone <address of this project> GrappStar
-cd GrappStar
-git checkout dart-v1
-cd jetson
+wget -nv -O- https://raw.githubusercontent.com/HarryHYu/GrappStar/dart-v1/scripts/get.sh | bash -s jetson
+cd ~/GrappStar/jetson
 ```
 
-- `GIT_LFS_SKIP_SMUDGE=1` skips the big caliper photo PDF (145 MB). The Jetson does not need it.
-- To update later: `cd ~/GrappStar && git pull`.
+- The first line gets only what the Jetson needs, about 10 MB (the whole project is more than 6 GB). Wait for the word DONE.
+- After a break: the same line again, it goes on where it stopped. To update later: the same line again.
 
 ### 9.2 Install
 
@@ -3696,6 +3711,7 @@ params.py version: `1.5.0`.
 | WIPER | assumed, not measured yet | MEASURE_LIST |
 | SPRING | assumed, not measured yet | MEASURE_LIST |
 | MOTOR | assumed, not measured yet | MEASURE_LIST |
+| MOTOR_GUESS | assumed, not measured yet | MEASURE_LIST |
 
 
 # 15. Sources

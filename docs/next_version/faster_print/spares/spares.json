@@ -1,0 +1,233 @@
+{
+ "source": "kedge/pack_v37/3_dart_test_build_PLA.3mf",
+ "source_sign": "5b281d4125133f69e6f628128fffd99092f750533361bb978dcb0a551aa3f64b",
+ "rule": "Somebody is at home and awake until it ends. Big prints start at 7 in the morning. Smoke alarm in the room. An adult knows about it.",
+ "files": [
+  {
+   "file": "lid.3mf",
+   "pieces": [
+    "hatch"
+   ],
+   "minutes": 8,
+   "grams": 0.6,
+   "support": [],
+   "sign": "d4313d64a2dc764a5ce83d46a64dfb95c068857ba2f3ea91d680c9c63e4311f8",
+   "longest_bridge_mm": {
+    "hatch": 14.8
+   }
+  },
+  {
+   "file": "six_sided_pieces.3mf",
+   "pieces": [
+    "leg_coupler_L",
+    "leg_coupler_R",
+    "leg_coupler_spare_1",
+    "leg_coupler_spare_2"
+   ],
+   "minutes": 10,
+   "grams": 0.6,
+   "support": [],
+   "sign": "e46a3de089ba5789f4fde8732b486d4943df0e6487c6a833f01210abdf3aecb8",
+   "longest_bridge_mm": {
+    "leg_coupler_spare_2": 2.6,
+    "leg_coupler_spare_1": 2.6,
+    "leg_coupler_R": 2.5,
+    "leg_coupler_L": 2.6
+   }
+  },
+  {
+   "file": "round_shafts.3mf",
+   "pieces": [
+    "coupler_L",
+    "coupler_R"
+   ],
+   "minutes": 14,
+   "grams": 3.0,
+   "support": [],
+   "sign": "2e392e9d0f061feda2940b1891404c3d875edc6c49444b7e9b9af519d3e0e036",
+   "longest_bridge_mm": {
+    "coupler_R": 4.9,
+    "coupler_L": 4.9
+   }
+  },
+  {
+   "file": "upper_tray.3mf",
+   "pieces": [
+    "deck2"
+   ],
+   "minutes": 11,
+   "grams": 2.9,
+   "support": [],
+   "sign": "21b1b1814cf57a70f3e8e2ed4ed27897d2937d1db1f3d22bf283062285c15a6e",
+   "longest_bridge_mm": {}
+  },
+  {
+   "file": "lower_tray.3mf",
+   "pieces": [
+    "deck"
+   ],
+   "minutes": 11,
+   "grams": 3.1,
+   "support": [],
+   "sign": "3f76b69971ba34fe4aa0907fb019c033ac2ad1dcc691627173a13cf6327adf22",
+   "longest_bridge_mm": {
+    "deck": 3.5
+   }
+  },
+  {
+   "file": "holder_of_the_leg_motor.3mf",
+   "pieces": [
+    "leg_carrier"
+   ],
+   "minutes": 25,
+   "grams": 2.7,
+   "support": [
+    "leg_carrier"
+   ],
+   "sign": "9fdda03c49faedcf6bba135e2728d728631fe1cc3afbf383871889afbcce0b28",
+   "longest_bridge_mm": {}
+  },
+  {
+   "file": "hinge_caps.3mf",
+   "pieces": [
+    "cap_L",
+    "cap_R"
+   ],
+   "minutes": 19,
+   "grams": 2.7,
+   "support": [
+    "cap_L",
+    "cap_R"
+   ],
+   "sign": "40968605f5a15277b2056a4d774b02a85245a2ee9b0b2f6e0aefc9dd02dc6cf6",
+   "longest_bridge_mm": {}
+  },
+  {
+   "file": "tail_cover.3mf",
+   "pieces": [
+    "tail_plate"
+   ],
+   "minutes": 16,
+   "grams": 4.3,
+   "support": [],
+   "sign": "fdad544923aede1d94c811a86a447d1a01747aa6b51bfbd611d2189d28eba728",
+   "longest_bridge_mm": {
+    "tail_plate": 4.9
+   }
+  },
+  {
+   "file": "top_cover.3mf",
+   "pieces": [
+    "cover_top"
+   ],
+   "minutes": 68,
+   "grams": 6.3,
+   "support": [
+    "cover_top"
+   ],
+   "sign": "b51054079d3c13ddac651e2ca0584669b71d051254fce5b7f13b7fa53a1c7fd4",
+   "longest_bridge_mm": {}
+  },
+  {
+   "file": "belly_cover.3mf",
+   "pieces": [
+    "cover_belly"
+   ],
+   "minutes": 83,
+   "grams": 7.7,
+   "support": [
+    "cover_belly"
+   ],
+   "sign": "d9476b0cc26282cfbac0d4b035123f0bc70d0a6503d0aaf90bdfdc34cfd17f94",
+   "longest_bridge_mm": {}
+  },
+  {
+   "file": "leg.3mf",
+   "pieces": [
+    "righting_leg"
+   ],
+   "minutes": 26,
+   "grams": 5.5,
+   "support": [
+    "righting_leg"
+   ],
+   "sign": "0bf944ac5cf4ece719fbdd860a35025766d36dcb7c71be0988430663aa6831b0",
+   "longest_bridge_mm": {
+    "righting_leg": 3.8
+   }
+  },
+  {
+   "file": "left_drill_and_arm.3mf",
+   "pieces": [
+    "drill_leg_L_auger",
+    "drill_leg_L"
+   ],
+   "minutes": 79,
+   "grams": 13.7,
+   "support": [
+    "drill_leg_L_auger",
+    "drill_leg_L"
+   ],
+   "sign": "77f654169a2b5569176b6d59fe5c9199b1be68d55a3ba4d5e5788f5ab7555524",
+   "longest_bridge_mm": {
+    "drill_leg_L": 8.4,
+    "drill_leg_L_auger": 1.9
+   }
+  },
+  {
+   "file": "right_drill_and_arm.3mf",
+   "pieces": [
+    "drill_leg_R_auger",
+    "drill_leg_R"
+   ],
+   "minutes": 79,
+   "grams": 13.7,
+   "support": [
+    "drill_leg_R_auger",
+    "drill_leg_R"
+   ],
+   "sign": "44ae62d68b2f8cff3ae6c8d02beaab0f1babb076aed0a67a20e03db4a789fe2c",
+   "longest_bridge_mm": {
+    "drill_leg_R": 8.4,
+    "drill_leg_R_auger": 1.9
+   }
+  },
+  {
+   "file": "all_small_pieces.3mf",
+   "pieces": [
+    "hatch",
+    "leg_coupler_L",
+    "leg_coupler_R",
+    "leg_coupler_spare_1",
+    "leg_coupler_spare_2",
+    "coupler_L",
+    "coupler_R",
+    "deck2",
+    "deck",
+    "leg_carrier",
+    "cap_L",
+    "cap_R",
+    "tail_plate"
+   ],
+   "minutes": 65,
+   "grams": 19.9,
+   "support": [
+    "leg_carrier",
+    "cap_L",
+    "cap_R"
+   ],
+   "sign": "e587f2ae2566c11c3f93c0876f49dff4ea1a4b156ad191020a0c58559db3b5d6",
+   "longest_bridge_mm": {
+    "deck": 3.5,
+    "hatch": 14.8,
+    "tail_plate": 4.9,
+    "leg_coupler_L": 2.6,
+    "leg_coupler_R": 2.5,
+    "leg_coupler_spare_1": 2.6,
+    "leg_coupler_spare_2": 2.6,
+    "coupler_R": 4.9,
+    "coupler_L": 4.9
+   }
+  }
+ ]
+}

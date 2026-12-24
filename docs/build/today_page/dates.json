@@ -75,13 +75,22 @@
    "q": "Garden, second morning."
   },
   {
-   "job": "salt",
+   "job": "drops",
    "days": [
     "2026-12-30",
     "2026-12-30"
    ],
    "paper": "thin",
-   "q": "Kitchen table, salt"
+   "q": "Kitchen table, scoop in salt"
+  },
+  {
+   "job": "drops",
+   "days": [
+    "2026-12-30",
+    "2026-12-31"
+   ],
+   "paper": "diamond",
+   "q": "Kitchen table: does the small scoop bite?"
   },
   {
    "job": "ends",
@@ -201,6 +210,16 @@
    "way": "both",
    "paper": "thin",
    "q": "Hand in Diamond."
+  },
+  {
+   "job": "sand2",
+   "days": [
+    "2027-01-23",
+    "2027-01-23"
+   ],
+   "way": "both",
+   "paper": "diamond",
+   "q": "Second sand morning"
   }
  ]
 }

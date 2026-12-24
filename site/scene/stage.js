@@ -224,7 +224,7 @@ class Stage {
   roomAt(s) {
     const L = this.rooms; if (!L) return [0, 0, this.w, this.h];                                        // [free part of the first chapter, of the others, of a picture without words, of the last one]
     const c = Math.min(CHAPTERS.length - 1, Math.floor(s)), u = s - c, [i, o] = this.text[c], k = (c ? ease((u - i + .09) / .09) : 1) * (1 - ease((u - o) / .10));
-    const free = L[2] || L[1], end = L[3] && c === CHAPTERS.length - 1 ? ease((u - .70) / .16) : 0;
+    const free = (c && L[2]) || L[1], end = L[3] && c === CHAPTERS.length - 1 ? ease((u - .70) / .16) : 0;
     return free.map((x, n) => lerp(lerp(x, L[c ? 1 : 0][n], k), L[3] ? L[3][n] : x, end));
   }
   sunBox(ctr, R, dir) {

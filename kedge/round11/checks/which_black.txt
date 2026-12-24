@@ -1,0 +1,21 @@
+body, rope's post, 4 kg                                               6.3 MPa of 15.0:  2.37 times
+body, rope's post, 8 kg by hand                                      12.7 MPa of 15.0:  1.18 times   UNDER 1.5
+body, landing: nose on a dug bed, 5 m/s (worst corner)                5.1 MPa of 15.0:  2.94 times
+body, landing: nose on a lawn, 5 m/s (worst corner)                  11.1 MPa of 15.0:  1.35 times   UNDER 1.5
+body, landing: flank on a dug bed, 5 m/s (worst corner)              29.0 MPa of 15.0:  0.52 times   UNDER 1.5
+arm, horn, 4 kg, both drills                                         15.1 MPa of 35.0:  2.32 times
+arm, horn, 4 kg, one drill alone                                     30.1 MPa of 35.0:  1.16 times   UNDER 1.5
+drill, sleeve, 4 kg, both drills, best                               13.0 MPa of 15.0:  1.15 times   UNDER 1.5
+drill, sleeve, 4 kg, both drills, worst                              20.0 MPa of 15.0:  0.75 times   UNDER 1.5
+drill, sleeve, 4 kg, one alone, best                                 28.0 MPa of 15.0:  0.54 times   UNDER 1.5
+leg, ring, dart rocks back on it, 70 % on one side                   18.6 MPa of 15.0:  0.80 times   UNDER 1.5
+leg, ring, motor alone                                                4.6 MPa of 15.0:  3.27 times
+six-sided piece, dart rocks back: black 0.78 times without rubbing, 1.24 with; plain (35 for 80): 0.34 and 0.54
+round shaft, twist at a hard landing                                  8.7 MPa of  7.5:  0.86 times   UNDER 1.5
+round shaft, bending, 4 kg                                            3.2 MPa of 35.0: 10.97 times
+hinge cap, bore pressed, 4 kg                                         4.2 MPa of 35.0:  8.36 times
+hinge cap, flank on a lawn, 770 N on 183 mm2, pressed only            4.2 MPa of 35.0:  8.32 times
+motor holder: 8 times in plain at 150 g (HOLDER_TURNED.md), at 360 g (hardest nose landing) 3.3
+lower tray, bent across at 360 g, half of it cut away by windows     12.7 MPa of 35.0:  2.75 times
+upper tray, bent across at 360 g, half of it cut away by windows     11.3 MPa of 35.0:  3.10 times
+tail cover, tail on a lawn (256 g): both trays push 75 N, 30 mm between the screws    7.1 MPa of 35.0:  4.96 times

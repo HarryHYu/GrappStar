@@ -1,0 +1,20 @@
+one drill, past 2 cm along the drill, in x of 100 places. 47 g = leg out, 26 g = program as it is, 87 g = leg out and 1 N of rope, 150 and 300 g = by hand
+  park or lawn, moist              middle 0.90 MPa  26 g:   5  47 g:  11  87 g:  19  150 g:  28  300 g:  42  | all the way in (9 cm), 47 g: 0.0
+  park or lawn, dry spell          middle 2.00 MPa  26 g:   0  47 g:   1  87 g:   2  150 g:   3  300 g:   5  | all the way in (9 cm), 47 g: 0.0
+  ordinary, moist and dry mixed    middle 1.25 MPa  26 g:   3  47 g:   7  87 g:  13  150 g:  19  300 g:  27  | all the way in (9 cm), 47 g: 0.1
+  dug bed, settled by rain         middle 0.35 MPa  26 g:  24  47 g:  39  87 g:  58  150 g:  76  300 g:  87  | all the way in (9 cm), 47 g: 4.1
+  freshly dug bed                  middle 0.15 MPa  26 g:  48  47 g:  69  87 g:  87  150 g:  93  300 g:  95  | all the way in (9 cm), 47 g: 33.4
+
+ordinary ground, 26 g: one drill 3, both 1, if the turning point cuts 17 and 8; 47 g: one drill 7, both 2, if the turning point cuts 22 and 12
+
+what moves it, ordinary ground, 47 g: each input at its 10 % and its 90 % value, the others as drawn
+  q       0.51:  27     3.06:   0
+  turn    0.28:  19     0.56:   1
+  nk      9.90:  10    17.10:   5
+  cover   0.57:   6     1.13:   9
+  crumb   0.37:   1     0.93:  15
+  lean   26.50:   8    30.50:   7
+  rub     0.34:  10     0.66:   5
+  push 26 g: 3, 94 g: 14;  motor 0.065 N m: 3, 0.26: 11
+
+one middle place, 1.25 MPa, N along the drill (push 0.46): 2 mm: core 0.33, thread 0.00, torque 0.000 N m; 5 mm: core 1.20, thread 0.32, torque 0.006 N m; 10 mm: core 3.83, thread 2.04, torque 0.032 N m; 15 mm: core 7.21, thread 5.66, torque 0.084 N m; 20 mm: core 8.23, thread 10.63, torque 0.145 N m; 40 mm: core 14.61, thread 39.35, torque 0.391 N m; 90 mm: core 31.74, thread 155.19, torque 1.006 N m

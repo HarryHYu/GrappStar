@@ -1,5 +1,5 @@
 """sand_cart and sand_cart_tall: the printed test cart (docs/next_version/test_cart) before a turned pull, as page 3 of
-docs/next_version/which_ground/SAND_DAY.pdf draws it: four sticks along the thick spokes at ten o'clock, a cross stick over each
+docs/next_version/which_ground/SAND_DAY.pdf draws it: four sticks tied along two thin spokes of each wheel, turned to ten o'clock, a cross stick over each
 pair, the wheels dug in to the axles in damp sand, the cord running forward out of the picture. No words, no numbers.
 data/test_cart.npz holds deck, wheels and axles as cart.py places them (mm, x forward, hard ground at z = 0). shots.py takes it in by register()."""
 import os, math
@@ -7,7 +7,7 @@ import numpy as np, bpy
 from mathutils import Matrix
 import gs_mats as G, gs_models as D, gs_env as E
 from gs_mats import N, srgb
-from shot_mornings import wood_mat, lathe, clear_mat
+from shot_mornings import wood_mat
 
 DATA = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "test_cart.npz")
 R, XA, FACE, SAND = 47.5, 98.0, 104.8, 45.0                    # mm: wheel radius, half the wheelbase, the wheels' outer face, the sand's height (the axles)
@@ -24,8 +24,8 @@ def cart():
     mats = dict(deck=G.pla("cart_blue", "#2f5f9e", 0.4), wheel=G.pla("cart_black", "#26282c", 0.42), axle=G.pla("cart_orange", "#ff6a13", 0.36))
     for n in sorted({k.split("|")[0] for k in Z.files}):
         v, f = Z[n + "|v"].astype(float), Z[n + "|f"].astype(np.int64)
-        if n.startswith("wheel"):                                                     # turned on its axle: the thick spoke (the one with the pin hole) lies along the stick
-            a = math.radians(30.0 if n[6] == "F" else -150.0); x0 = XA if n[6] == "F" else -XA; x, z = v[:, 0] - x0, v[:, 2] - R
+        if n.startswith("wheel"):                                                     # pins out and turned 30 degrees on: two thin spokes that stood at 11 o'clock lie along the stick at 10
+            a = math.radians(-30.0); x0 = XA if n[6] == "F" else -XA; x, z = v[:, 0] - x0, v[:, 2] - R
             v = np.c_[x0 + x * math.cos(a) + z * math.sin(a), v[:, 1], R - x * math.sin(a) + z * math.cos(a)]
         D.obj(n, D.mesh(n, v * D.MM, f, mats[n.split("_")[0]], smooth=30), "BASE")
 
@@ -54,17 +54,84 @@ def sticks():
             t = np.linspace(0, 8 * math.pi, 200); loop_(np.c_[x + (t / (8 * math.pi) - 0.5) * 9, sy * (FACE + 10.0) + 10.4 * np.cos(t), z + 6.4 * np.sin(t)], 0.8, twine)
 
 
+# ------------------------------------------------ the bottles and their strings: the model of render/helper-27 (commit bd397de8)
+def turned_part(name, xs, rs, mat, centre, col="BASE", seg=72, wob=None, flip=False):
+    """turned part with its axis along x (mm)"""
+    a = np.linspace(0, 2 * math.pi, seg, endpoint=False); xs, rs = np.asarray(xs, float), np.asarray(rs, float); r = rs[:, None] * np.ones(seg)
+    if wob is not None: r = wob(xs[:, None], a[None], r)
+    v = np.stack([xs[:, None] + 0 * r, r * np.cos(a), r * np.sin(a)], -1).reshape(-1, 3) + centre; n = len(xs); i = np.arange(n - 1)[:, None] * seg; j = np.arange(seg); k = (j + 1) % seg
+    f = np.stack([i + j, i + k, i + seg + k, i + seg + j], -1).reshape(-1, 4).tolist() + [list(range(seg))[::-1], list(range((n - 1) * seg, n * seg))]
+    if not flip: f = [q[::-1] for q in f]
+    return D.obj(name, D.mesh(name, v * D.MM, f, mat, smooth=50), col)
+
+
+def clear_mat_(name, ior, tint, rough, shade):
+    """clear stuff; for shadow rays nearly open, so that light comes through it without caustics"""
+    n = N(name); b = n.bsdf(base=tint, rough=rough, ior=ior, trans=1.0, spec=0.5); lp = n.node("ShaderNodeLightPath"); t = n.node("ShaderNodeBsdfTransparent"); t.inputs[0].default_value = shade
+    m = n.node("ShaderNodeMixShader"); n.put(m.inputs[0], lp.outputs["Is Shadow Ray"]); n.nt.links.new(b.outputs[0], m.inputs[1]); n.nt.links.new(t.outputs[0], m.inputs[2]); return n.finish(m)
+
+
+def pet_mat():
+    """the thin wall: nearly open, a little shine at flat angles"""
+    n = N("pet"); w = n.node("ShaderNodeLayerWeight"); w.inputs["Blend"].default_value = 0.22; t = n.node("ShaderNodeBsdfTransparent"); t.inputs[0].default_value = (0.965, 0.985, 0.99, 1); g = n.node("ShaderNodeBsdfGlossy"); g.inputs["Roughness"].default_value = 0.07
+    m = n.node("ShaderNodeMixShader"); n.put(m.inputs[0], n.mul(w.outputs["Fresnel"], 0.55)); n.nt.links.new(t.outputs[0], m.inputs[1]); n.nt.links.new(g.outputs[0], m.inputs[2]); return n.finish(m)
+
+
+LEVEL = 24.0                                                    # mm above the middle of a lying bottle: the water, air above it
+TIES = (-70.0, 24.0)                                            # where the two strings go over (mm along the cart)
+
+
+def bottle(c, turn, water, cap, pet):
+    """1.5 litre, lying with the neck to +x, not quite full; c: the middle of the body (mm)"""
+    x = np.r_[-160, -159, -156, -151, -143, np.linspace(-136, -60, 77), np.linspace(-58, 40, 98), np.linspace(41, 80, 40), 90, 100, 110, 118, 126, 132, 136, 139]
+    r = np.r_[20, 29, 37, 42, 44, 44 - 0.9 * np.maximum(0, np.cos((np.linspace(-136, -60, 77) + 136) / 76 * 8 * 2 * math.pi)) ** 6, np.full(98, 44.0) - 2.2 * np.exp(-((np.linspace(-58, 40, 98) + 9) / 46) ** 8), 44 - 0.8 * np.maximum(0, np.cos((np.linspace(41, 80, 40) - 41) / 39 * 4 * 2 * math.pi)) ** 6, 42.5, 39, 33.5, 27, 20.5, 16, 14, 13.2]
+    def shape(xs, a, rr):
+        rr = rr * (1 - 0.13 * np.clip((-143 - xs) / 17, 0, 1) * np.maximum(0, -np.cos(5 * a + turn)) ** 0.7)
+        for t in TIES: rr = rr - 2.4 * np.exp(-((xs + c[0] - t) / 4.5) ** 2) * np.clip((np.sin(a) + 0.35) / 0.6, 0, 1)                  # the string presses the wall in
+        return rr
+    turned_part("bottle", x, r, pet, c, wob=shape, seg=96)
+    q = turned_part("water", x, r - 0.7, water, c, wob=shape, seg=96); n = len(q.data.vertices); v = np.empty(n * 3, np.float32); q.data.vertices.foreach_get("co", v); v = v.reshape(-1, 3); v[:, 2] = np.minimum(v[:, 2], (c[2] + LEVEL) * D.MM); q.data.vertices.foreach_set("co", v.ravel()); q.data.update()
+    m = G.plain("waterline", (0.75, 0.85, 0.88, 1), 0.12, coat=0.5); o_ = x > -150; xs, rs = x[o_], r[o_] - 0.45
+    for a0 in (math.radians(143), math.radians(37)):                                                                  # both walls
+        a = np.full(len(xs), a0)
+        for _ in range(8): rr = shape(xs, a, rs); a = np.arcsin(np.clip(LEVEL / np.maximum(rr, 1.0), -1, 1)); a = a if a0 < math.pi / 2 else math.pi - a
+        rr = shape(xs, a, rs); ok = rr > LEVEL + 0.5; line = np.stack([xs, rr * np.cos(a), rr * np.sin(a)], 1)[ok] + c; v, f = D.tube(D.resample(line, 2.0), 0.55, 8); D.obj("waterline", D.mesh("waterline", v * D.MM, f, m, smooth=80), "BASE")
+    turned_part("thread", [139, 141, 141.5, 143.5, 144, 146, 146.5], [13.2, 13.2, 16.5, 16.5, 13.4, 14.3, 13.4], pet, c, seg=48)
+    turned_part("cap", [145, 146, 160, 161.5, 162], [15.4, 15.9, 15.9, 14.8, 13.0], cap, c, wob=lambda xs, a, rr: rr + 0.35 * (np.cos(40 * a) > 0.2) * ((xs > 148) & (xs < 159)), seg=240)
+
+
+def cord_(name, pts, r, mat, col="BASE"):
+    p = D.resample(D.smooth_path(np.asarray(pts, float), 8), 0.8); v, f = D.tube(p, r, 10); return D.obj(name, D.mesh(name, v * D.MM, f, mat, smooth=80), col)
+
+
+def hull(q):
+    q = sorted(map(tuple, q)); cr = lambda o_, a, b: (a[0] - o_[0]) * (b[1] - o_[1]) - (a[1] - o_[1]) * (b[0] - o_[0])
+    def half(s):
+        h = []
+        for p in s:
+            while len(h) > 1 and cr(h[-2], h[-1], p) >= 0: h.pop()
+            h.append(p)
+        return h
+    return np.array(half(q)[:-1] + half(q[::-1])[:-1])
+
+
+def tie(x, z0, centres, mat, knot_side):
+    """a string over the three bottles and through two windows of the deck"""
+    a = np.linspace(0, 2 * math.pi, 180); q = [(cy + 42.9 * math.cos(t), cz + 42.9 * math.sin(t)) for cy, cz in centres for t in a] + [(-68, z0 + 2), (68, z0 + 2)]
+    h = hull(q); i = int(np.argmin(h[:, 0] + h[:, 1])); h = np.roll(h, -i, 0); j = int(np.argmax(h[:, 0] - h[:, 1])); up = h[j:][::-1] if h[j:, 1].max() > h[:j, 1].max() else h[:j + 1]
+    if up[0, 0] > up[-1, 0]: up = up[::-1]
+    line = [(x, -62, z0 - 14), (x, -67, z0 - 2)] + [(x, a_, b_) for a_, b_ in up] + [(x, 67, z0 - 2), (x, 62, z0 - 14)]
+    p = D.resample(np.array(line, float), 3.0); v, f = D.tube(p, 1.1, 10); D.obj("tie", D.mesh("tie", v * D.MM, f, mat, smooth=80), "BASE")
+    s = knot_side; k = np.array([x, s * 80.0, 84.0]); t = np.linspace(0, 4 * math.pi, 60); cord_("knot", k + np.stack([2.6 * np.sin(t), s * (1.6 + 1.4 * np.cos(1.5 * t)), 2.6 * np.cos(t)], 1), 1.15, mat)
+    cord_("tail", [k + [1, s * 2, -1], k + [6, s * 6, -10], k + [8, s * 7, -24], k + [6, s * 5, -34]], 1.0, mat); cord_("tail", [k + [-1, s * 2, -1], k + [-8, s * 5, -8], k + [-13, s * 6, -17]], 1.0, mat)
+
+
 def bottles():
-    pet = clear_mat("pet", 1.08, (0.86, 0.94, 0.99, 1)); water = G.plain("cart_water", (0.42, 0.66, 0.80, 1), 0.14, 0.5, tex=0.0, bev=0.0); cap = G.pla("cap", "#e4e4e0", 0.4); twine = G.plain("jute", "#b08a55", 0.85, 0.2, tex=6.0, bev=0.0)
-    for y, z in ((-42.5, 102.5), (42.5, 102.5), (0.0, 176.0)):
-        prof = [(0.01, 0), (30, 0), (40, 5), (42, 14), (42, 60), (39.5, 66), (42, 72), (42, 175), (39.5, 181), (42, 187), (42, 215), (33, 245), (16, 272), (13.5, 278), (13.5, 290), (0.01, 290)]
-        o_ = lathe("bottle", prof, pet); c = lathe("cap", [(0.01, 288), (15.5, 288), (15.5, 304), (0.01, 304)], cap)
-        w = lathe("water_in", [(0.01, 2), (30, 2), (39, 7), (40.6, 14), (40.6, 60), (38, 66), (40.6, 72), (40.6, 175), (38, 181), (40.6, 187), (40.6, 214), (32, 243), (15, 268), (0.01, 268)], water)
-        o_.visible_shadow = False
-        for q in (o_, c, w): q.matrix_world = Matrix.Translation((-0.150, y * D.MM, z * D.MM)) @ Matrix.Rotation(math.pi / 2, 4, "Y")
-    def arc(cy, cz, a0, a1): return [(cy + 43.4 * math.cos(t), cz + 43.4 * math.sin(t)) for t in np.radians(np.linspace(a0, a1, 14))]
-    way = [(-87.0, 59.0)] + arc(-42.5, 102.5, 180, 150) + arc(0.0, 176.0, 150, 30) + arc(42.5, 102.5, 30, 0) + [(87.0, 59.0)]     # tied on: tight over the outside of all three
-    for x in (-72.0, 62.0): loop_([(x, y, z) for y, z in way], 1.3, twine)
+    water = clear_mat_("water", 1.22, (0.93, 0.98, 0.985, 1), 0.008, (0.86, 0.91, 0.93, 1)); water.node_tree.nodes["Principled BSDF"].inputs["Specular IOR Level"].default_value = 0.22; pet = pet_mat(); cap = G.plain("cap", "#2a66b8", 0.35, coat=0.1)
+    zc = 60.0 + 44.2; centres = [(-44.3, zc), (44.3, zc), (0.0, zc + math.sqrt(88.6 ** 2 - 44.3 ** 2))]
+    for i, ((cy, cz), dx) in enumerate(zip(centres, (2.0, -5.0, -1.0))): bottle(np.array([dx - 6.0, cy, cz]), i * 1.9, water, cap, pet)
+    string = G.rope("twine", "#e3d6b4"); [tie(t, 60.0, centres, string, -1) for t in TIES]
+    c = bpy.context.scene.cycles; c.max_bounces, c.transmission_bounces, c.glossy_bounces = 14, 14, 8
 
 
 def sand_mat():
@@ -97,7 +164,7 @@ def ground():
 
 
 def scene(o):
-    ground(); cart(); sticks(); bottles()
+    (ground() if o("ground", 1) else None); cart(); sticks(); bottles()
     a = np.linspace(106.0, 1500.0, 300); v, f = D.tube(np.c_[a, np.zeros(300), 50.0 + 4.0 * np.clip((a - 106.0) / 250.0, 0, 1)], 0.7, 10); orange = G.rope("cart_cord", "#e8650c"); D.obj("cord", D.mesh("cord", v * D.MM, f, orange, smooth=80), "LINE")
     t = np.linspace(0, 5 * math.pi, 100); loop_(np.c_[106 + 2.6 * np.sin(t), (t / (5 * math.pi) - 0.5) * 12, 50 + 6.0 * np.cos(t)], 0.75, orange, "knot")
     E.horizon(h=8.5); E.sun_sky(o("az", 235.0), o("el", 24.0), o("sun", 4.0), o("sky", 1.0))

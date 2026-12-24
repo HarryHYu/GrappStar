@@ -117,6 +117,9 @@ def probe(fn):
 def choose(folder):
     """-> chosen {letter: dict}, what to tell"""
     mk, text = marks(folder); names = called(folder); have, say = {}, []
+    for d in sorted(os.listdir(folder)):               # a cable copies the phone's own folder, 100APPLE or Camera: the clips lie one step deeper
+        q = os.path.join(folder, d); n = sum(f.lower().endswith(EXT) and not f.startswith(".") for f in os.listdir(q)) if os.path.isdir(q) and not d.startswith(".") else 0
+        if n: say.append(f"{d}: a folder with {n} films or pictures in it. I only read the folder that you name. Move them one step up, or give me {d} itself.")
     for f in sorted(os.listdir(folder)):
         if f.startswith(".") or not os.path.isfile(os.path.join(folder, f)): continue
         if not f.lower().endswith(EXT):

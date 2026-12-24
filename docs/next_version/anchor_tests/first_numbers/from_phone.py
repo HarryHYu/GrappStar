@@ -20,6 +20,7 @@ Needs numpy, scipy, matplotlib, Pillow."""
 import argparse, base64, csv, glob, html, io, json, math, os, re, shutil, statistics as st, subprocess, sys
 H = os.path.dirname(os.path.abspath(__file__)); K = os.path.dirname(H); REPO = os.path.abspath(os.path.join(H, *[".."] * 4)); sys.path.insert(0, K)
 import garden_analyse as A
+from garden_order import film
 THREE = ("thick stick", "long screw", "middle stick"); QUESTIONS = (("long screw", "thick stick"), ("long screw", "middle stick")); STOP, PLAN, DAY_TWO, ODD, STEP1, LAST = 15.0, A.PLANNED, 7, 2.5, A.STEP1, 48
 FAKE = re.compile(r"PRETEND|INVENTED|PRACTI[CS]E|MADE.?UP", re.I); KIT = re.compile(r'\{\s*"kit"\s*:\s*"grappstar_testkit"'); HEAD_114 = "**Results (table 11.4 of the test kit)**"; MARK = ("### Garden test: the first real numbers", "*The garden numbers end here. The program from_phone.py wrote them, do not change them by hand.*")
 NAMES = {"thick": "thick stick", "thick peg": "thick stick", "long": "long screw", "screw": None, "stick": None, "mid": "middle stick", "middle": "middle stick", "mid stick": "middle stick", "middle peg": "middle stick", "thin": "thin stick", "wide": "wide screw", "drill": "dart's drill"}
@@ -41,7 +42,7 @@ def answer_ground(text, say):
 
 def why(t):
     """the phone page has only the button "stone" for a pull that does not count; the note says what it really was"""
-    for w, s in (("jerk", "it was called a jerk."), ("slip", "the cord slipped off."), ("rain", "it was stopped by rain.")):
+    for w, s in (("jerk", "it was called a jerk."), ("no film", "there is no film of it."), ("battery", "the phone stopped filming."), ("slipped", "the cord slipped off."), ("slip off", "the cord slipped off."), ("rain", "it was stopped by rain.")):
         if w in t.lower(): return s
     return "it was called a stone."
 def rows_of(text):
@@ -103,8 +104,8 @@ def clean(text, up=False):
         if not v:
             if v == 0: said.append(f"{who}: 0 kg is no pull of a stick or screw. Left out.")
             continue
-        if end == "limit" and v < .9 * STOP and piece in THREE: said.append(f"{who}: it says \"limit\", but only {v:.2f} kg, and the limit is 15. It stays \"at least {v:.2f} kg\" and is not in the ratios. Please look at the film.")
-        if end == "out" and v > 1.05 * STOP and piece in THREE: said.append(f"{who}: {v:.2f} kg is over the stop at 15. Is that right? It stays in.")
+        if end == "limit" and v < .9 * STOP and piece in THREE: said.append(f"{who}: it says \"limit\", but only {v:.2f} kg, and the limit is 15. It stays \"at least {v:.2f} kg\" and is not in the ratios. Please look at the film{film(p['round'], piece, p['note'])}.")
+        if end == "out" and v > 1.05 * STOP and piece in THREE: said.append(f"{who}: {v:.2f} kg is over the stop at 15{film(p['round'], piece, p['note'])}. Is that right? It stays in.")
         p["kg"] = v; P.append(p)
     # the same piece twice in one round: nobody can say which line is right
     for rnd in sorted({p["round"] for p in P}):
@@ -127,7 +128,7 @@ def clean(text, up=False):
         L = sorted(G, key=lambda s: (-len(G[s]), min(G[s]))); each = ", ".join(f"{spans(G[s])} in {s}" for s in sorted(G, key=lambda s: min(G[s])))
         if not re.search(r"^# grounds: two", text, re.M): raise Ask(f'There are two grounds in this table: {each}. Ask the person who pulled: was it really another ground, or a slip of the finger? Then start me again with one of these:\n    --ground two                 really another ground: each one counts alone\n' + "\n".join(f'    --ground "{s}"{" " * max(1, 18 - len(s))}a slip: every round was pulled in {s}' for s in L))
         said.append(f"Two grounds, asked and answered: {each}. Each ground counts alone. This answer is about {L[0]}, {len(G[L[0]])} rounds; the others are not in it." + "".join(f" In {s}: {w}" for s in L[1:] for w in [running([p for p in P if p["soil"] == s], ended_in(text), True)] if w)); P = [p for p in P if p["soil"] == L[0]]; good = [p for p in good if p["soil"] == L[0]]
-    for q in odd(good): said.append(f"Look again: round {q['round']}, {q['piece']}, {q['kg']:.2f} kg is far from the other pulls of this piece (middle {q['other']:.2f} kg)." + (f" In newtons it would fit: {q['kg']:.2f} N are {q['kg'] / A.G:.2f} kg." if q["newton"] else "") + " It stays in, I do not take out numbers because they look odd.")
+    for q in odd(good): said.append(f"Look again: round {q['round']}, {q['piece']}, {q['kg']:.2f} kg is far from the other pulls of this piece (middle {q['other']:.2f} kg){film(q['round'], q['piece'], q['note'])}." + (f" In newtons it would fit: {q['kg']:.2f} N are {q['kg'] / A.G:.2f} kg." if q["newton"] else "") + " It stays in, I do not take out numbers because they look odd.")
     main = [p for p in P if p["piece"] in THREE]; redone = sorted({p["round"] for p in main if AGAIN <= p["round"] <= STEP1}); last = max([0 if A.early(main) else PLAN] + [p["round"] for p in main if p["round"] < AGAIN]); plan = [*range(1, last + 1), *redone, *range(STEP1 + 1, max([STEP1] + [p["round"] for p in main]) + 1)]
     for n in THREE:
         no = [r for r in plan if not any(p["round"] == r and p["piece"] == n for p in main)]

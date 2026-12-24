@@ -6,7 +6,7 @@
 #   farm.sh line NAME           f_pull and b_shot: the thin line a little darker where it stands against the bright sky (join does it by itself)
 #   farm.sh still NAME [W H SAMPLES]                          -> docs/media/NAME.jpg (the two cut-outs: NAME.png)
 #   farm.sh cut15               15 seconds out of the finished films a to g (the ones named in cut15.py) and hero.jpg -> docs/media/film/cut15.mp4
-#   farm.sh cut60               66 seconds with short lines of text, out of all finished films, launcher.jpg and hero.jpg -> docs/media/film/cut60.mp4
+#   farm.sh cut60               66 seconds with short lines of text, out of all finished films, launcher.jpg and rover_hero.jpg -> docs/media/film/cut60.mp4
 #   farm.sh loop [dart|shot]    a film that runs in a circle for the top of a page, out of the finished films -> docs/media/film/loop_*.mp4 and jpg
 #   farm.sh list                names, number of frames
 # Work folder (Python, frames): GS_WORK, else ~/gs_render. Frames that are there already are not rendered again, so it can be started again after a stop.
@@ -27,6 +27,7 @@ setup() {
 }
 py() { "$V/bin/python" -B "$@"; }
 case " $* " in *" turn_launcher "*) export GS_DATA="$HERE/data/today" ;; *" i_build_launcher "*|*" j_gears "*) [ -f "$HERE/data/final/base.json" ] && export GS_DATA="$HERE/data/final" ;; *" h_build_dart2 "*|*" m_glass_launcher "*|*" i_build_launcher2 "*) [ -f "$HERE/data/last/base.json" ] && export GS_DATA="$HERE/data/last" ;; esac      # these films show the launcher with its last changes; the others stay with the shapes they were begun with
+case " $* " in *" b_shot2 "*|*" j_gears "*|*" m_glass_launcher "*|*" rover_shot "*) export GS_MISSION="$HERE/data/springs" ;; esac      # the four that show the shot: today's springs, 7.3 m/s. The others show nothing of it and were set up for the older data
 final() {   # $1 = input arguments for ffmpeg, $2 = name: the file for the web, under 5 MB
   local q; for q in 19 21 23 25 27; do $FF $1 -c:v libx264 -preset slow -crf $q -pix_fmt yuv420p -movflags +faststart -metadata comment="${TAG:-}" -an "$FILM/$2.mp4"; [ "$(stat -c %s "$FILM/$2.mp4")" -lt 4900000 ] && break; done
   $FF -i "$FILM/$2.mp4" -vf "select=eq(n\,$(py "$HERE/films.py" poster "$2"))" -frames:v 1 -q:v 3 "$FILM/$2.jpg"; ls -la "$FILM/$2.mp4" "$FILM/$2.jpg"

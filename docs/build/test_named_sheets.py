@@ -1,4 +1,4 @@
-"""Every sheet that a paper of the student names must lie in one of his two zips or in docs/student.   python3 -m pytest -q docs/build/test_named_sheets.py
+"""Every sheet that a paper of the student names must lie in one of his zips or in docs/student.   python3 -m pytest -q docs/build/test_named_sheets.py
 
 It reads every PDF the student holds and looks up each name of a paper of this project, with or without .pdf, also "sheet Test cart" and T0 to T9. A sheet that he holds under another name
 counts as held. Fails? Three ways out: put the sheet into SHEETS of faster_print/print_these_next.py (needed on a test day), take the name out of the paper, or write it into NOT_IN_HAND with the reason."""
@@ -46,7 +46,7 @@ def read(q):
 def hand():
     """{place: pages} of every PDF that the student holds"""
     o = {}
-    for z in ("First_week", "Print_these_next"):
+    for z in ("First_week", "Print_these_next", "Later"):
         with zipfile.ZipFile(os.path.join(ROOT, "docs/next_version/faster_print", z + ".zip")) as q:
             o.update({z + "/" + n.split("/", 1)[1]: read(io.BytesIO(q.read(n))) for n in q.namelist() if n.endswith(".pdf")})
     for d, _, fs in os.walk(os.path.join(ROOT, "docs/student")):
@@ -115,6 +115,6 @@ def test_it_finds_a_sheet_that_is_missing():
     assert "PREDICTIONS" in a and "WHICH_WAY" in a and any(n.startswith("T5_") for n in a) and not {"SAND_EVENING", "Test_cart"} & set(a) and ("SAND_DAY", 3) in b
 
 
-def test_no_sheet_lies_twice_in_the_big_zip():
-    p = [flat(" ".join(t)) for h, t in hand().items() if h.startswith("Print_these_next/")]
+def test_no_sheet_lies_twice_in_the_two_big_zips():
+    p = [flat(" ".join(t)) for h, t in hand().items() if h.startswith(("Print_these_next/", "Later/"))]
     assert len(p) == len(set(p))

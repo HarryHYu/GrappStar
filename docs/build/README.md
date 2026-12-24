@@ -7,6 +7,7 @@
 | You want | Open |
 |---|---|
 | today's sheet | [TODAY.pdf](TODAY.pdf), later [TODAY_2.pdf](TODAY_2.pdf) |
+| you begin on 27 December or later, or have little time: what still fits | [STARTED_LATE](started_late/STARTED_LATE.md), one page to print: [PDF](started_late/STARTED_LATE.pdf) |
 | the thin folder: the few pages you really need | [thin](thin/README.md). How sheets are named for the student: [ENVELOPE_WORDS](ENVELOPE_WORDS.md) |
 | what you have at home already | [HAVE_IT](HAVE_IT/README.md) |
 | which sheets left the student folder and who says it now | [DIET](DIET.md) |
@@ -23,4 +24,4 @@
 | what must be measured | [MEASURE_LIST.md](MEASURE_LIST.md), the form: [MEASURE_RESULTS.pdf](MEASURE_RESULTS.pdf) |
 | everything in one book, 104 pages | [GrappStar_Build_Guide.pdf](GrappStar_Build_Guide.pdf). Its text is made from `src`, START_HERE, TEST_PLAN, SYSTEM_ELECTRICAL and MEASURE_LIST: change those, not the book |
 
-For whoever answers the student: [a new chat begins here](NEW_CHAT.md), [what one sentence from the student means](answers/README.md), [when a photo comes](WHEN_A_PHOTO_COMES.md), [when the Jetson says something odd](WHEN_THE_JETSON_SAYS_SOMETHING.md), [the page for the Claude on his Jetson](FOR_THE_CLAUDE_ON_THE_JETSON.md), [the morning page](today_page/README.md), [the computer is lost or broken: one page for the student](LOST_COMPUTER.pdf), [why the project is so big](REPO_SIZE.md).
+For whoever answers the student: [a new chat begins here](NEW_CHAT.md), [every file and its two copies](LOST_COMPUTER_FILES.md), [what one sentence from the student means](answers/README.md), [when a photo comes](WHEN_A_PHOTO_COMES.md), [when the Jetson says something odd](WHEN_THE_JETSON_SAYS_SOMETHING.md), [the page for the Claude on his Jetson](FOR_THE_CLAUDE_ON_THE_JETSON.md), [the morning page](today_page/README.md), [the computer is lost or broken: one page for the student](LOST_COMPUTER.pdf), [why the project is so big](REPO_SIZE.md).

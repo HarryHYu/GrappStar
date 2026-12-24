@@ -6,7 +6,7 @@ h=f"""<!DOCTYPE html><meta charset=utf-8><title>Kitchen table test</title><style
 table{{border-collapse:collapse;width:99.7%;margin:3pt 0}}td,th{{border:.6pt solid #000;padding:1.2pt 4pt;font-size:8pt;text-align:left}}.f td{{height:18pt}}</style>
 <h1>Kitchen table test: which small anchor digs in?</h1><p><b>Not needed for the big scoop. The ten drops decide that (DOES_IT_DIG_IN.pdf, thin folder page 9). This sheet is for a free evening: which shape is best?</b> Two hours. Everything on this page is calculated, nobody has pulled one yet. Do not change our guesses afterwards.</p>
 <img src="file://{H}/img/pieces.png" style="width:86%"><img src="file://{H}/img/setup.png" style="width:46%;float:right;margin-left:6pt">
-<p><b>Print</b> table_test_plate_PLA.3mf (from Print_these_next.zip: 04_wheels_and_scoops.3mf has these pieces), about 1.4 hours, 28 g. Cut the brims off.</p>
+<p><b>Print</b> table_test_plate_PLA.3mf, about 1.4 hours, 28 g. Cut the brims off.</p>
 <p><b>You need:</b> a tin or box, inside at least <b>30 cm long, 14 cm wide, 5 cm deep</b>. About 2.5 kg of dry table salt for that size, <b>and 1 kg more to pour</b>: the tin alone takes about 2.3 kg. Dry sand or sugar also works. Rice only if you have nothing else, its grains are too big. Smooth thread, a light tub of 1 litre as cup (a paper cup holds only about 240 g), a kitchen scale, coins, tape, a fork, a ruler, a stool with a towel.</p>
 <p><b>Safety:</b> no salt in the eyes. The small edges are sharp. Do not eat the salt afterwards.</p><p><b>On the phone:</b> testkit/enter.html takes these numbers and judges them at once.</p>
 <h2 style="clear:both">Do this</h2><ol>

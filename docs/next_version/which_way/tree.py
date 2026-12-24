@@ -24,7 +24,7 @@ def world(n=N, seed=7, kg=3., wheels='guess', drag=(.12, .97), own=(.09, .35), *
     r = np.random.default_rng(seed); v = {k: x[0] for k, x in IN.items()}; v.update(ch); w = {}
     w['free'] = v['free']*np.exp(v['free_sd']*r.standard_normal(n)); w['driven'] = w['free']*r.uniform(*v['driven'], n)
     if wheels == 'measured':   # WHEELS_MEASURED.md: whole drag of a dug-in rover between shallow rolling and blocked, minus what turning wheels push by themselves
-        u = np.random.default_rng(seed+900); w['free'] = u.uniform(*drag, n); w['driven'] = np.maximum(w['free']-u.uniform(*own, n), 1e-3)
+        u = np.random.default_rng(seed+900); o = u.uniform(*own, n); lo = np.maximum(drag[0], o); w['free'] = lo+(drag[1]-lo)*u.random(n); w['driven'] = np.maximum(w['free']-o, 1e-3)   # a stuck rover drags with more than its wheels push, otherwise it is not stuck
     if wheels == 'blocked': u = np.random.default_rng(seed+900); w['free'] = w['driven'] = u.uniform(.71, .97, n)
     if wheels == 'dragged along': u = np.random.default_rng(seed+900); w['free'] = u.uniform(*drag, n); w['driven'] = u.uniform(.27, .37, n)
     k = r.random(n) < v['kind']; w['kind'] = k; w['screw'] = np.where(k, v['screw_kind'], v['screw_harsh'])*np.exp(v['screw_sd']*r.standard_normal(n))

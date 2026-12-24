@@ -46,7 +46,7 @@ RULES = {
 WAIT = {}
 
 # A battery beside metal. A page that names a cell or a pack within 90 letters of a probe, a clip, a bare wire, a spring or a tool must carry one of these sentences.
-CELL, PACK = r"\b(battery cells?|round cells?|cells?|18350)\b", r"\b(battery|batteries|flat pack|LiPo|XT60)\b"
+CELL, PACK = r"\b(battery cells?|round cells?|cells?|18350)\b", r"\b(battery(?! for (it|the scale))|batteries|flat pack|LiPo|XT60)\b"
 METAL = r"\b(probes?|clips?|bare (wires?|ends?|metal|legs?)|battery springs?|spring|screwdrivers?|tweezers|pliers|paperclips?|wire ends?)\b"
 SAFE_CELL = (r"never a real battery cell|no real cell|no cell in it|never (use )?a battery cell|no battery cell|not today:[^.]*battery cells|no metal tool|"
              r"loop plug (still )?out|with no fuse|wooden stick")

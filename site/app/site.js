@@ -377,7 +377,7 @@ for (const table of $$('table.open')) {
 });
 grappstar.def('js/data-sheets.js', (__out, __use, __load, fetch) => { 'use strict';
 // Made by src/build.py: the pages of the paper sheets, width and height in pixels.
-__out.default = {"know-your-machine":{"title":"Know your machine","pages":[[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500]],"from":"102d27d73f56"},"test-sheets":{"title":"Test sheets","pages":[[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500]],"from":"2614cfeb62df"},"mounting-sheet":{"title":"The launcher on the rover","pages":[[1060,1500],[1060,1500]],"from":"64f7eecfbc59"},"test-day-card":{"title":"Test day card","pages":[[1061,1500]],"from":"285e1b7cab15"},"table-test":{"title":"Kitchen table test","pages":[[1060,1500]],"from":"35d6ccc954c8"},"hazards":{"title":"What can go wrong","pages":[[1725,1220],[1725,1220],[1725,1220],[1725,1220],[1725,1220]],"from":"8fc74dc7c42e"}};
+__out.default = {"know-your-machine":{"title":"Know your machine","pages":[[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500]],"from":"23521a82d5d5"},"test-sheets":{"title":"Test sheets","pages":[[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500]],"from":"2614cfeb62df"},"mounting-sheet":{"title":"The launcher on the rover","pages":[[1060,1500],[1060,1500]],"from":"64f7eecfbc59"},"test-day-card":{"title":"Test day card","pages":[[1061,1500]],"from":"285e1b7cab15"},"table-test":{"title":"Kitchen table test","pages":[[1060,1500]],"from":"35d6ccc954c8"},"hazards":{"title":"What can go wrong","pages":[[1725,1220],[1725,1220],[1725,1220],[1725,1220],[1725,1220]],"from":"8fc74dc7c42e"}};
 });
 grappstar.def('js/data-throws.js', (__out, __use, __load, fetch) => { 'use strict';
 // Made with physics.js: 1, 2 and 3 springs, rail at 34 degrees. p = path of the dart, f = the rope every 0.04 s, all in metres.
@@ -1161,24 +1161,24 @@ function programPull({ springs, dist, rail = 34 }) {
 
 // Do the drills get into the ground at all? Two teams worked it out separately and do not agree. Nothing here is measured.
 // PUSH: what one drill has along its own length, in N, for a pull on the rope of 0, 1 and 3 N (second sum; the first says 0.2 and 1.6).
-// need: the push one drill needs, in N. share: how many of 100 such soils let it in, middle values, at a rope pull of `at` N.
-// one = docs/next_version/soil_hardness/HARDNESS.md, table 2 and books.txt (both drills all the way in; 0, 200 and 300 g on the rope)
-// two = docs/review/attack_dart/SOIL_SECOND_OPINION.md and its evidence (one drill past the first 20 mm). At 1 N: middle of its two runs.
-// Hard, dry ground was in neither sum. It counts as a no, because in firm lawn, which is softer, both already say "mostly not" with a slack rope.
+// need: the push one drill needs for its first 2 cm in 90 seconds, in N, 8 of 10 soils. share: in how many of 100 such soils it gets past 2 cm, at a rope pull of `at` N.
+// Both sums are read from docs/next_version/drill_bite/turning/expect.json (corrected on 24 December: how much turning helps was measured by others).
+// A pull that drags the dart away counts as let go. That is why a harder pull does not help more.
+// Hard, dry ground counts as a no: in firm lawn both sums already say "mostly not" at every pull.
 const PUSH = { at: [0, 1, 3], lo: [.17, .3, 1.3], hi: [.25, .7, 1.8] };
-const AT1 = [0, 1.96, 2.94], AT2 = [0, 1, 3];
+const AT = [0, 1, 2, 3];
 const BITE = {
-  loam: { one: { need: [5, 30], at: AT1, lo: [0, 0, 0], hi: [0, 0, 0] }, two: { need: [.1, 6], at: AT2, share: [10, 22, 50] } },
-  bed:  { one: { need: [1.9, 11], at: AT1, lo: [0, 0, 0], hi: [0, 7, 35] }, two: { need: [0, 2.5], at: AT2, share: [30, 53, 85] } },
-  damp: { one: { need: [0, 2.2], at: AT1, lo: [8, 28, 42], hi: [80, 88, 93] }, two: { need: [0, .7], at: AT2, share: [50, 81, 95] } },
-  sand: { one: { need: [.5, 2.2], at: AT1, lo: [2, 23, 38], hi: [27, 68, 80] }, two: { need: [0, .1], at: AT2, share: [100, 100, 100] } },
+  loam: { one: { need: [0.8, 7.1], share: [3, 15, 6, 3] }, two: { need: [0.1, 3.1], share: [16, 26, 25, 16] } },
+  bed:  { one: { need: [0.3, 2.9], share: [15, 40, 16, 15] }, two: { need: [0, 1], share: [46, 81, 61, 46] } },
+  damp: { one: { need: [0, 0], share: [100, 100, 100, 100] }, two: { need: [0, 0.7], share: [71, 94, 71, 71] } },
+  sand: { one: { need: [0, 0.2], share: [97, 100, 97, 97] }, two: { need: [0, 0.2], share: [99, 100, 99, 99] } },
 };
 const along = (x, xs, ys) => { let i = 1; while (i < xs.length - 1 && x > xs[i]) i++; const t = Math.max(0, Math.min(1, (x - xs[i - 1]) / (xs[i] - xs[i - 1]))); return ys[i - 1] + (ys[i] - ys[i - 1]) * t; };
 const YES = 50, NO = 20;                              // both sums at least YES: it probably gets in. Both at most NO: it probably stays out. Our choice.
 function bite({ soil, pull }) {
   const push = [along(pull, PUSH.at, PUSH.lo), along(pull, PUSH.at, PUSH.hi)], b = BITE[soil];
   if (!b) return { push, end: 'out' };
-  const one = (along(pull, b.one.at, b.one.lo) + along(pull, b.one.at, b.one.hi)) / 2, two = along(pull, b.two.at, b.two.share);
+  const one = along(pull, AT, b.one.share), two = along(pull, AT, b.two.share);
   return { push, one: { need: b.one.need, share: one }, two: { need: b.two.need, share: two }, end: Math.min(one, two) >= YES ? 'in' : Math.max(one, two) <= NO ? 'out' : 'open' };
 }
 
@@ -1239,7 +1239,7 @@ function advise({ share = null, ...rest }) {
   const free = o.locked ? advise({ ...o, locked: false, share: null }) : null, ground = o.stuck ? o.ground : 'sand', range = share === null ? shareOf({ ...o, ground, total: o.mass }) : [share, share, share];
   return { way: 'none', tried: r ? way : '', ...(r || { range, need: range.map(d => Math.max(0, o.mass * G * (d + (o.stuck ? 1 : -1) * sin(o.slope)))), hold: null }), verdict: 'no', free };
 }
-Object.assign(__out, { MODEL, fingerDrag, launch, fly, shoot, pullNeeded, heaviest, tipsAt, SOILS, PULL_STOP, programPull, PUSH, BITE, YES, NO, bite, HELP, shareOf, limitOf, advise });
+Object.assign(__out, { MODEL, fingerDrag, launch, fly, shoot, pullNeeded, heaviest, tipsAt, SOILS, PULL_STOP, programPull, PUSH, AT, BITE, YES, NO, bite, HELP, shareOf, limitOf, advise });
 });
 grappstar.def('js/proof-page.js', (__out, __use, __load, fetch) => { 'use strict';
 // The old darts, all to the same scale, drills down as if at work.
@@ -1890,16 +1890,16 @@ const TOP = 6, nice = n => n < 10 ? String(+n.toFixed(1)) : n.toFixed(0), span =
 const TELL = { in: 'It probably gets in', open: 'Open question', out: 'It probably stays out' };
 const meter = (fill = 1) => {
   const { B, G } = S, pc = n => Math.min(100, n / TOP * 100).toFixed(2) + '%', p = B.push.map(n => n * fill);
-  const need = (t, s) => `<div class="hrow"><b>${t} <span>${s ? span(s.need) : 'no number'}</span></b><div class="lane">${s ? `<i class="range${s.need[1] > TOP ? ' on' : ''}" style="left:${pc(s.need[0])};width:${pc(Math.min(s.need[1], TOP) - s.need[0])}"></i>` : ''}</div></div>`;
+  const need = (t, s) => `<div class="hrow"><b>${t} <span>${s ? s.need[1] < .05 ? 'almost none' : span(s.need) : 'no number'}</span></b><div class="lane">${s ? `<i class="range${s.need[1] > TOP ? ' on' : ''}" style="left:${pc(s.need[0])};width:${pc(Math.min(s.need[1], TOP) - s.need[0])}"></i>` : ''}</div></div>`;
   $('.push', box).innerHTML = `<div class="hrow"><b>Each drill can push <span>${S.soft ? span(B.push) : 'about 0.2 N'}</span></b><div class="lane"><i class="has" style="width:${pc(p[1])}"></i><i class="has sure" style="width:${pc(p[0])}"></i></div></div>${need('It needs, first sum', B.one)}${need('It needs, second sum', B.two)}
     <div class="hrow axis" aria-hidden="true"><b></b><div class="lane">${[0, 2, 4, 6].map(k => `<span style="left:${pc(k)}">${k}${k === TOP ? ' N' : ''}</span>`).join('')}</div></div>`;
   const row = (t, s) => `<div class="ten"><span>${t}</span><span class="dots" aria-hidden="true">${Array.from({ length: 10 }, (_, i) => `<i${i < tens(s.share) ? ' class="y"' : ''}></i>`).join('')}</span><b>${tens(s.share)} of 10</b></div>`;
-  $('.fate', box).innerHTML = fill < 1 ? '<h3>Does it get in?</h3>' : `<h3>${TELL[B.end]}</h3>` + (B.one ? `<p>Ten soils like ${G.short}: how many let the drills in?</p>${row('First sum', B.one)}${row('Second sum', B.two)}` : '<p>Neither sum covers hard, dry ground. It is harder than a lawn, and in a lawn the drills already mostly fail with a loose rope. So we count it as a no.</p>');
+  $('.fate', box).innerHTML = fill < 1 ? '<h3>Does it get in?</h3>' : `<h3>${TELL[B.end]}</h3>` + (B.one ? `<p>Ten soils like ${G.short}: how many let a drill past 2 cm?</p>${row('First sum', B.one)}${row('Second sum', B.two)}` : '<p>Neither sum covers hard, dry ground. It is harder than a lawn, and in a lawn the drills already mostly fail with a loose rope. So we count it as a no.</p>');
 };
 const decided = () => {
   const { B, G, soft } = S, w = soft ? `With ${soft} N on the rope` : 'With a loose rope';
-  return `<b>${TELL[B.end]}.</b> ` + (!B.one ? 'The drills scrape over hard, dry ground.' : B.end === 'in' ? `${w} both sums let the drills into ${G.short} at least every second time.` : B.end === 'out' ? `${w} both sums say the drills mostly scrape over ${G.short}.${soft < 1 ? ' Pull a little harder while it drills.' : ''}`
-    : `${w} the drills get into ${tens(B.one.share)} of 10 soils like ${G.short} by one sum, and into ${tens(B.two.share)} by the other.`) + ' Calculated, never tested.';
+  return `<b>${TELL[B.end]}.</b> ` + (!B.one ? 'The drills scrape over hard, dry ground.' : B.end === 'in' ? `${w} both sums let the drills start in ${G.short} at least every second time.` : B.end === 'out' ? `${w} both sums say the drills mostly scrape over ${G.short}.${soft < 1 ? ' Pull a little harder while it drills.' : soft > 1 ? ' Pull more softly, about 1 N: a harder pull drags it away.' : ''}`
+    : `${w} the drills get past 2 cm in ${tens(B.one.share)} of 10 soils like ${G.short} by one sum, and in ${tens(B.two.share)} by the other.`) + ' Calculated, never tested.';
 };
 
 const ready = { f: 0, arm: 0, tight: 0, go: 0 };

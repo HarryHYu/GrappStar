@@ -140,7 +140,7 @@ def programs():
     import from_phone as F; M = F.small_tests(); T = F.kit_program()
     sys.path.insert(0, os.path.join(CODE, "docs/report/predictions")); old = sys.modules.get("analyse"); sys.modules["analyse"] = T
     try: import score as N
-    finally: sys.modules["analyse"] = old
+    finally: sys.modules.update(analyse=old) if old else sys.modules.pop("analyse", None)
 class Places:
     """where the numbers live. The older programs look there already"""
     def __init__(s, root):
@@ -363,7 +363,7 @@ def guess(P, want):
     """one sentence: what we said before, what was measured"""
     old = sys.modules.get("analyse"); sys.modules["analyse"] = T
     try: D = N.Data(P.kit, P.guess); L = {q["id"]: q for q in N.score(D)}
-    finally: sys.modules["analyse"] = old
+    finally: sys.modules.update(analyse=old) if old else sys.modules.pop("analyse", None)
     o = []
     for i, w in want:
         q = L.get(i)
@@ -542,7 +542,7 @@ def guessed(P, q):
     if q["key"] not in SHEET or q.get("early") or q.get("damp"): return []
     old = sys.modules.get("analyse"); sys.modules["analyse"] = T
     try: L = [x for x in N.score(N.Data(P.kit, P.guess)) if x["id"].startswith(SHEET[q["key"]]) and x["value"] is not None and x["judged"] and not (q["key"] == "sand1" and "scoop" in x["id"])]
-    finally: sys.modules["analyse"] = old
+    finally: sys.modules.update(analyse=old) if old else sys.modules.pop("analyse", None)
     if not L: return []
     f = lambda x, u: f"{x:.2f}" if u == "times" else _nr(x); open_ = q["key"] == "sand1" and q["open"]
     return ["", "| What | Guessed before | Measured | Inside? |", "|---|---|---|---|"] + [f"| {re.sub(' [(][^)]*[)]', '', x['question'])} | {f(float(x['best']), x['unit'])} ({f(float(x['low']), x['unit'])} to {f(float(x['high']), x['unit'])}) {x['unit']} | " + ("helper's push not measured | open |" if open_ and "turned" in x["id"] else f"{f(x['value'], x['unit'])} | {('yes' if float(x['low']) <= x['value'] <= float(x['high']) else 'yes, within the reading error') if x['ok'] else 'no'} |") for x in L]

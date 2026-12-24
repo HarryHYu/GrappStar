@@ -1307,11 +1307,11 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 | `gbt0` | Answer: One drill, your fingers, a kitchen scale | docs/next_version/drill_bite/BITE_TEST.md:11 | **two = turn right, one = turn left**, seen from the thick end |
 |  |  | docs/next_version/drill_bite/BITE_TEST.md:40 | Never push harder than 1 kg. Not where cables or pipes lie. |
 |  |  | docs/next_version/drill_bite/BITE_TEST.md:15 | turn slowly, always with the same push, **up to 40 turns** |
-| `gbt1` | Answer: Yes: the drill pulls itself in | docs/report/after_the_drill_test/PLAN_YES.md:7 | **This is your plan if** at **150 g on ordinary ground** at least 2 of 3 tries were a yes |
-| `gbt2` | Answer: Half: the thread works, the push is missing | docs/report/after_the_drill_test/PLAN_HALF.md:9 | The thread works, the push is missing. The dart can give about 160 g on each drill (calculated). |
-|  |  | docs/report/after_the_drill_test/PLAN_HALF.md:15 | **four drill ends:** `DRILL_ENDS_1_with_knob_PLA.3mf` |
-| `gbt3` | Answer: No: do not believe it yet | docs/report/after_the_drill_test/PLAN_NO.md:7 | right way round (two dents: right, one dent: left)? Point not broken? Then the other drill, in a second place. |
-|  |  | docs/report/after_the_drill_test/PLAN_NO.md:9 | **So the dart as it is cannot anchor here.** |
+| `gbt1` | Answer: Yes: the drill pulls itself in | docs/report/after_the_drill_test/PLAN_YES.md:5 | **This is your plan if** at **150 g on ordinary ground** at least 2 of 3 tries were a yes |
+| `gbt2` | Answer: Half: the thread works, the push is missing | docs/report/after_the_drill_test/PLAN_HALF.md:7 | The thread works, the push is missing. The dart can give about 160 g on each drill (calculated). |
+|  |  | docs/report/after_the_drill_test/PLAN_HALF.md:13 | **four drill ends:** `DRILL_ENDS_1_with_knob_PLA.3mf` |
+| `gbt3` | Answer: No: do not believe it yet | docs/report/after_the_drill_test/PLAN_NO.md:5 | right way round (two dents: right, one dent: left)? Point not broken? Then the other drill, in a second place. |
+|  |  | docs/report/after_the_drill_test/PLAN_NO.md:7 | **So the dart as it is cannot anchor here.** |
 | `gb5` | Question: Did a drill hit a stone, a root or an old hole? | firmware/dart/kedge_dart/kedge_logic.h:1126 | auto: drills stalled (stone?), pods carry on |
 | `gb5y` | Answer: Take a fresh spot | testkit/protocols/T1_drill_bite.md:38 | Stones, roots: write them down, count the try. |
 |  |  | testkit/protocols/T1_drill_bite.md:37 | The same hole again. |

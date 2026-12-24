@@ -8,12 +8,12 @@
     25.0,
     101.5
    ],
-   "cm3": 40.77,
+   "cm3": 40.76,
    "bed_mm2": 415,
    "starts_in_the_air": 0,
    "hangs_over": 0,
    "worst": null,
-   "grams": 22.6,
+   "grams": 22.7,
    "slicer_warnings": [
     "stability issues:",
     "",
@@ -30,7 +30,7 @@
     25.0,
     101.5
    ],
-   "cm3": 28.74,
+   "cm3": 28.73,
    "bed_mm2": 452,
    "starts_in_the_air": 0,
    "hangs_over": 0,
@@ -52,7 +52,7 @@
     18.0,
     101.5
    ],
-   "cm3": 21.43,
+   "cm3": 21.42,
    "bed_mm2": 254,
    "starts_in_the_air": 0,
    "hangs_over": 0,
@@ -69,7 +69,7 @@
     36.4,
     76.5
    ],
-   "cm3": 26.05,
+   "cm3": 26.04,
    "bed_mm2": 452,
    "starts_in_the_air": 0,
    "hangs_over": 0,
@@ -91,7 +91,7 @@
     15.0,
     86.2
    ],
-   "cm3": 9.81,
+   "cm3": 9.8,
    "bed_mm2": 177,
    "starts_in_the_air": 0,
    "hangs_over": 0,
@@ -175,8 +175,8 @@
     48.0,
     70.0
    ],
-   "cm3": 12.84,
-   "bed_mm2": 138,
+   "cm3": 12.85,
+   "bed_mm2": 139,
    "starts_in_the_air": 0,
    "hangs_over": 0,
    "worst": null,
@@ -228,8 +228,8 @@
   188.2
  ],
  "slicer": {
-  "hours": 4.04,
-  "grams": 131.8,
+  "hours": 4.05,
+  "grams": 131.9,
   "supports": false,
   "warnings": [],
   "errors": [],
@@ -273,5 +273,25 @@
   "warnings": [],
   "errors": [],
   "not_closed": 0
+ },
+ "bambu_studio": {
+  "version": "02.09.02.65",
+  "hours": 5.66,
+  "grams": 204.76,
+  "outside": false,
+  "supports": false,
+  "warnings": [],
+  "pieces": [
+   "thick_stick",
+   "long_screw",
+   "middle_stick",
+   "wide_screw",
+   "thin_stick",
+   "dart_drill",
+   "plate",
+   "flat_plough",
+   "folded_plough"
+  ],
+  "sha256": "a3d69fe91d35854eb562766705c3c7f3fc8e8144f57c3d54a49007a06cc42838"
  }
 }

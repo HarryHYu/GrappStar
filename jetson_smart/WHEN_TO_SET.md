@@ -51,7 +51,7 @@ How long does a soft patch of 1 m stand on the screen before the rover must stop
 | 0.2 m/s | **15 s** | **10 s** |
 | 0.3 m/s | 10 s | 6 s |
 
-Enough for anybody who looks. **But a patch that looks like the rest gives 0 seconds,** to a person too. And nobody looks at a screen all evening.
+Enough for anybody who looks. **But a patch that looks like the rest gives 0 seconds,** to a person too. And nobody looks at a screen all evening. **Try it yourself, without a rover:** `PRESS_TEST.md`.
 
 ## 4. A whole evening, simulated
 
@@ -72,7 +72,7 @@ Minutes include 5 for each rescue. If a rescue costs you much more, "always" win
 - **The screw always holds** (I took 67 %, between the two formulas): "always" falls to 4 and 6.
 - **Probe limit 10 or 40 % slip in place of 20:** hardly any difference, 14 and 15 with smooth wheels.
 
-**Honest:** number of patches, how many dig in, what a person sees (95 % in green, 60 % otherwise, awake 85 % of the time), detour and rescue times are **guesses**. How much rim may slip is calculated by others, with ranges of a factor 10. Trust the order of the habits, not the numbers. Not counted: who fetches the screws that stay in the ground, and how many fit on the rover. "Always" needs 5 for 20 m. **MACHINE.md does not answer that.**
+**Honest:** number of patches, how many dig in, what a person sees (95 % in green, 60 % otherwise, awake 85 % of the time), detour and rescue times are **guesses**. How much rim may slip is calculated by others, with ranges of a factor 10. Trust the order of the habits, not the numbers. Who fetches the screws and how many go along: `SCREWS.md`.
 
 ## 5. On the table
 

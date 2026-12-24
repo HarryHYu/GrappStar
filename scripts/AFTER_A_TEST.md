@@ -12,6 +12,7 @@ FILE is what the phone page saved ("Send all results" or "Save the table"), with
 | Only look first | `--look FILE` writes nothing |
 | "I already have another number" | It stops and changes nothing. The new one is right? `--replace` |
 | The day is not in the file (sand) | `--day 2027-01-03` |
+| Garden pulls: is my number normal? | At its end it names two more commands. They draw your middle pulls beside pulls that others measured. It does not run them, because `--undo` could not take them back |
 | The PDF of the report too | `--pdf` |
 
 **Afterwards open** the page FACTS.html. The command says where it lies. On it: the plan now, the sentences, the lines for the logbook, and three questions for you.

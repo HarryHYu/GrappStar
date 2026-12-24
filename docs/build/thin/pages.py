@@ -42,12 +42,12 @@ P("Start here: all you need until ~15~ January", """
 <p class=w><b>First: print ~01a~</b> ([[gplate]] h [[gplatem]], somebody awake; after ~7~ pm ~02~ instead), <b>then write to the organiser</b>. <b>Today, at home or away: an adult sends a request for your garden at byda.com.au.</b> Opening the page is not enough. No plans on Sunday evening: no garden on Monday, take the next morning.</p>
 <p><b>Read today: pages ~1~, ~2~, ~4~, ~10~. Page ~3~: a parent, today.</b> Sat [[bed1]]: ~7~. Sun [[bed2]]: ~5~, ~6~, ~8~. Tue [[g2]]: ~9~. Fri ~8~ Jan: ~11~, ~12~.</p>
 <table class="plan days"><tr><th>Day<th>You do<th>Page<th>Printer. ~01a~, ~02~, ~03~: First_week.zip. Others: Print_these_next.zip
-<tr><td>Thu ~24~ Dec<td><b>~1~. Write to the Conrad organiser, a parent in copy: how much AI help is allowed, and how do we say it?</b> No yes by [[go]] Jan = no Conrad. ~2~. One photo, five things. ~3~. After [[pm]], with an adult: <b>drill, ordinary ground</b><td>~10~, ~4~<td>~01a~, garden pieces, [[gplate]] h [[gplatem]]
-<tr><td>Sat [[bed1]] Dec<td><b>The small red screw,</b> one hour, with an adult: sheet Small_screw in First_week.zip. No cable plans yet: Tuesday after [[pm]]. Clean the dart. Page ~4~ wants loose soil? A bucket under a roof. <b>Ground dry? Water this evening:</b> one can on one drill spot, [[litres]] litres a square metre on the pull field<td>~4~, ~10~<td>first ~02~, small screw and key, [[m02]] min
-<tr><td>Sun [[bed2]] Dec<td><b>Which door? Drill again, nail. Evening, ~1.5~ hours:</b> list on page ~7~, water day two's rows, charge both phones, ask in the chat for a new phone page<td>~5~, ~6~, ~7~<td>~01a~ again: spares
-<tr><td>Mon [[g1]] Dec<td><b>Garden, first morning.</b><td>~7~, ~8~<td>Dry sand in January? <b>~13c~</b>, small sharp scoop, [[dprint]] min
-<tr><td>Tue [[g2]] Dec<td><b>Garden, second morning.</b> Write. Too few mornings: this one falls, not at door NO<td>~7~, ~8~<td>HALF or NO: ~12~, four drill ends, [[m12]] min
-<tr><td>Wed ~30~ Dec<td>Dry sand in January? Kitchen table, scoop in salt<td>~9~<td>
+<tr><td>Thu ~24~ Dec<td><b>~1~. Write to the Conrad organiser, a parent in copy: how much AI help is allowed, and how do we say it?</b> No yes by [[go]] Jan = no Conrad. ~2~. One photo, five things. ~3~. After [[pm]], with an adult: <b>drill, ordinary ground</b><td>~10~, ~4~<td><b>~01a~,</b> garden pieces, [[gplate]] h [[gplatem]], then <b>~02~,</b> small screw and key, [[m02]] min. After ~7~ pm: ~01a~ on Friday
+<tr><td>Sat [[bed1]] Dec<td><b>The small red screw,</b> one hour, with an adult: sheet Small_screw in First_week.zip. No cable plans, or ~02~ not ready on Friday evening: Tuesday after [[pm]]. Clean the dart. Page ~4~ wants loose soil? A bucket under a roof. <b>Ground dry? Water this evening:</b> one can on one drill spot, [[litres]] litres a square metre on the pull field<td>~4~, ~10~<td>From [[seven]]: what is missing, <b>~01a~ before ~02~</b>. Else ~01a~ again: spares
+<tr><td>Sun [[bed2]] Dec<td><b>Which door? Drill again, nail. Evening, ~1.5~ hours:</b> list on page ~7~, water day two's rows, charge both phones, ask in the chat for a new phone page<td>~5~, ~6~, ~7~<td><b>~01a~ must lie ready tonight.</b> Spares, then ~03~
+<tr><td>Mon [[g1]] Dec<td><b>Garden, first morning.</b><td>~7~, ~8~<td>
+<tr><td>Tue [[g2]] Dec<td><b>Garden, second morning.</b> Write. Too few mornings: this one falls, not at door NO<td>~7~, ~8~<td>Dry sand in January? <b>~13c~</b>, small sharp scoop, [[dprint]] min. HALF or NO: then ~12~, four drill ends, [[m12]] min
+<tr><td>Wed ~30~ Dec<td>Dry sand in January? Kitchen table, scoop in salt<td>~9~<td>free: what failed, again
 <tr><td>Thu ~31~ Dec<td>HALF or NO: <b>four drill ends, early:</b> the project, folder ~2_AFTER_THE_DRILL_TEST~, file ~10~. Write<td><td>
 <tr><td>Sat [[dartday]] Jan<td><b>Write.</b> Put the dart together, today or on Sunday<td>~10~<td>not NO: ~10~, bearing pieces, [[m10]] min
 <tr><td>~3~ to ~5~ Jan<td>Film, cut, put it online: <b>only after a parent's yes</b> (page ~3~)<td>here<td>
@@ -247,9 +247,9 @@ ONLY = PAGES; PAGES = []                                # what comes now is the 
 P("Only Diamond? Lay this page on page ~1~", """
 <p>Only these lines of pages ~1~ and ~3~ change.</p>
 <table class="plan days"><tr><th>Day<th>You do<th>Page<th>Printer
-<tr><td>Tue [[g2]] Dec<td>as before<td>~7~, ~8~<td>no drill ends
-<tr><td>Wed ~30~ Dec<td>Kitchen table: <b>does the small scoop bite?</b><td>~9~<td>no toy with wheels? <b>~13a~</b>, cart deck, [[jdeck]] h, from [[seven]] in the morning
-<tr><td>Thu ~31~ Dec<td>No drill ends. Build the cart (sheet Test_cart), sticks and dry run with the helper<td>~11~<td>and then <b>~13b~</b>, cart wheels, [[jwheels]] h, from [[seven]] in the morning
+<tr><td>Tue [[g2]] Dec<td>as before<td>~7~, ~8~<td>~13c~ as before, no drill ends. No toy with wheels? Then <b>~13a~</b>, cart deck, [[jdeck]] h
+<tr><td>Wed ~30~ Dec<td>Kitchen table: <b>does the small scoop bite?</b><td>~9~<td>and then <b>~13b~</b>, cart wheels, [[jwheels]] h, from [[seven]] in the morning
+<tr><td>Thu ~31~ Dec<td>No drill ends. Build the cart (sheet Test_cart), sticks and dry run with the helper<td>~11~<td>~13b~ failed? Again, from [[seven]]
 <tr><td>Sat [[j1]]<br>or Sun [[j2]] Jan<td><b>Sand, first morning.</b> The dry day of the two. The other day: the plastic dart<td>~12~, ~10~<td>no bearing pieces
 <tr><td>~4~ to ~8~ Jan<td>Film. Rest of the dart. Free days<td>~1~, ~10~<td>page ~9~ says print? <b>~13d~</b>, big sharp scoop, [[jscoop]] h, from [[seven]] in the morning
 <tr><td>Sat [[j3]]<br>or Sun [[j4]] Jan<td><b>Sand, second morning: the scoop</b><td>the back<td>

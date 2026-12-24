@@ -72,6 +72,21 @@ function keepHalf() {
 function takeHalf() { const h = data.half; if (!h || h.s !== at.s || h.id !== at.id || h.part !== (at.part || "") || h.row !== (at.row || "")) return null; data.half = null; return h.v; }
 document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") keepHalf(); });
 window.addEventListener("pagehide", keepHalf);
+/* a wet finger taps twice: the second tap must not press what the next screen shows at the same place. Test programs tap faster than any finger, for them it is off */
+let tapGap = navigator.webdriver ? 0 : 400, lastTap = { t: 0, x: 0, y: 0, n: 0 }, screenNo = 0;
+document.addEventListener("click", e => {
+  const now_ = Date.now(), twice = e.detail > 0 && now_ - lastTap.t < tapGap && Math.abs(e.clientX - lastTap.x) < 40 && Math.abs(e.clientY - lastTap.y) < 40 && lastTap.n !== screenNo;
+  if (twice) { e.preventDefault(); e.stopPropagation(); return; }
+  if (e.detail > 0) lastTap = { t: now_, x: e.clientX, y: e.clientY, n: screenNo };
+}, true);
+/* during a try the hands are dirty: the screen stays on, where the phone allows it */
+let awake = null;
+function stayAwake() {
+  const want = at.s === "try" && document.visibilityState === "visible";
+  if (!want) { if (awake) { const a = awake; awake = null; a.then(l => l && l.release()).catch(() => {}); } return; }
+  if (!awake) try { const a = awake = navigator.wakeLock.request("screen").then(l => { l.addEventListener("release", () => { if (awake === a) awake = null; }); return l; }, () => { if (awake === a) awake = null; return null; }); } catch (e) { awake = null; }
+}
+document.addEventListener("visibilitychange", stayAwake);
 window.addEventListener("beforeunload", e => { if (!canStore && touched.size && !practice()) { e.preventDefault(); e.returnValue = ""; } });
 
 let LAST = null;                                                        /* the newest sums, for the scale and the phone clock in the lists */
@@ -230,7 +245,7 @@ function check(t, part, r) {
   }
   if (t.id === "T0" && part === "scale" && v.true_kg !== null && v.shown_kg !== null && Math.abs(v.true_kg - v.shown_kg) > 0.1 + 0.1 * v.true_kg) odd.shown_kg = "Far away from the true mass. Look again.";
   if (t.id === "T1" && part === "dart" && r.went_in === "yes" && v.depth_mm !== null && v.depth_mm < 40) odd.depth_mm = "\u201cYes\u201d means 40 mm or more.";
-  if (t.id === "T1" && part === "hand" && r.went_in === "yes" && v.seconds > 5) odd.seconds = "\u201cYes\u201d means within 5 seconds.";
+  if (t.id === "T1" && part === "hand" && r.went_in === "yes" && v.seconds > 40) odd.seconds = "\u201cYes\u201d means within 40 seconds.";
   if (t.id === "T2") {
     if (r.stopped_by === "not_in" && (v.peak_kg || v.peak5_kg)) odd.peak_kg = "There was no pull when the drills never went in.";
     if (r.stopped_by === "arms_short" && v.peak_kg > 0.5) odd.peak_kg = "Never over 0.5 kg when the arms are not down: the pull lands on the small gear of the arm motor.";
@@ -472,7 +487,7 @@ const JUDGE = {
     if (!o.hand) out.more.push("The line was not yet tied to the cart itself. So nobody knows whether your hand pushes the cart.");
     if (last.kind !== "free") out.more.push("One try of this kind gives no verdict.");
     if (f) out.more.push("Came out means: moved 40 cm or more, and the anchor slipped less than 10 cm.");
-    if (last.kind === "locked" && num(last.peak_kg) >= S.winch_stop_kg.locked && num(last.cart_cm) < 1) out.more.push("Over 5.5 kg, did not move. That is a result.");
+    if (last.kind === "locked" && num(last.peak_kg) >= S.winch_stop_kg.locked && num(last.cart_cm) < 1) out.more.push("Over 5 kg, did not move. That is a result.");
     if (last.gave === "part") out.stop.push("A printed part gave way. Photo first. Do not wind on.");
     if (A.R.T0.luggage && A.R.T0.luggage.used) out.more.push(SCALE);
     return out;
@@ -503,6 +518,7 @@ const JUDGE = {
     out.row = [rng, w ? range(w[0], w[1], kgf) + " kg" : "none"];
     if (w && Math.abs(k - 1) > 0.02) out.more.push("The sheet says " + range(KG(o.want[1]), KG(o.want[2]), kgf) + " kg for a stick 20 mm thick. Yours is " + o.g[0].stick_mm + " mm, so its range is " + range(w[0], w[1], kgf) + " kg.");
     if (!one) out.more.push("You used different sticks. All pulls are turned into a stick 20 mm thick, 100 mm deep.");
+    { const g = b.mine.filter(r => r.guess)[0]; if (g) out.more.unshift("Your own guess was " + g.guess + " kg."); }
     if (o.soil_wrong) out.more.push("The soil here is not what the sums took. Do not trust their pull for the dart in this ground, trust T2.");
     const d = groups(o.g, "date").filter(q => q[0][0]);
     if (d.length > 1) out.more.push("Middle pull by day: " + d.map(q => nice(q[0][0]) + " " + kgf(median(q[1].map(r => rightKg(A.R.T0, r.peak_kg)))) + " kg").join(", ") + ".");
@@ -525,6 +541,7 @@ const JUDGE = {
       if (d.nose.n >= 3) out.more.push("The nose came up first in " + d.nose.k + " of " + d.nose.n + " pulls. The sums expect that nearly always" + (d.nose.wilson[1] < 0.5 ? ", so their picture of how it lets go is wrong." : "."));
     } else if (d) { out.say = "The dart has not held anything yet: " + plural(d.n, "tries") + " without a pull. They count as 0."; out.row = ["no pull yet", ""]; }
     else { out.say = "The plough holds " + text(q) + ". There is no pull with the dart yet."; out.row = ["plough only", ""]; }
+    { const g = ["dart", "plough", "scoop"].map(a => [a, b.mine.filter(r => r.guess && r.anchor === a)[0]]).filter(x => x[1]); if (g.length) out.more.unshift("Your own guess: " + g.map(x => x[0] + " " + x[1].guess + " kg").join(", ") + "."); }
     const miss = b.mine.filter(r => r.left_out !== "yes" && kindOf("T2", r) === "half").length;
     out.miss = miss;
     if (miss) out.more.push("Number 1 is still missing for " + plural(miss, "pulls") + ". Until it is read from the film, the sum uses number 2 for that anchor.");
@@ -557,7 +574,7 @@ const JUDGE = {
     if (!list.length) return null;
     const name = z => part === "hand" ? z.lean + " degrees, " + z.push + " g" : z.how === "slack" ? "Slack rope" : "Gentle pull", last = just && b.mine.filter(r => r.row_id === just)[0];
     const z = (last && list.filter(q => part === "hand" ? like(q.lean, last.lean_deg) && like(q.push, last.push_g) : q.how === (num(last.pull_g) < 50 ? "slack" : "gentle"))[0]) || list[list.length - 1];
-    const W = w => w[1] <= 0.1 ? "hardly ever, 0 to 10 of 100" : w[0] >= 0.8 ? "nearly always, 80 to 100 of 100" : Math.round(100 * w[0]) + " to " + Math.round(100 * w[1]) + " of 100", goal = part === "hand" ? 5 : 10, fit = z.want ? shareFits(z.went, z.want) : "";
+    const W = w => w[1] <= 0.1 ? "hardly ever, 0 to 10 of 100" : w[0] >= 0.8 ? "nearly always, 80 to 100 of 100" : Math.round(100 * w[0]) + " to " + Math.round(100 * w[1]) + " of 100", goal = part === "hand" ? 5 : 15, fit = z.want ? shareFits(z.went, z.want) : "";
     const out = { n: list.reduce((a, q) => a + q.went.n, 0), more: [], stop: [], verdict: fit, say: name(z) + ": " + z.went.k + " of " + z.went.n + " went in. " + (z.want ? "We had predicted " + W(z.want) + ". " + verdictWords(fit, z.went.n, z.went.n >= goal, "One try proves nothing yet.") : "There is no prediction for this ground."),
       draw: () => shares(list.map(q => ({ name: name(q), c: q.went, want: q.want }))), facts: [["Went in", z.went.k + " of " + z.went.n], z.s && ["Middle time", kgf(z.s.median), "s"], z.depth && ["Middle depth", z.depth.median.toFixed(0), "mm"]] };
     out.row = [list.map(q => (part === "hand" ? q.lean + "\u00b0 " + q.push + " g " : q.how + " ") + q.went.k + "/" + q.went.n).join(", "), list.some(q => q.want) ? list.filter(q => q.want).map(q => pct(q.want) + " %").join(", ") : "none"];
@@ -694,7 +711,8 @@ function render(keep) {
   document.body.classList.toggle("practice", practice());
   $app.textContent = ""; $act.textContent = ""; $bar.textContent = "";
   const y = window.scrollY;
-  SCREENS[at.s]();
+  SCREENS[at.s](); screenNo++; stayAwake();
+  if (at.s === "try" && data.draft && data.draft.i > 0 && $act.querySelector("#go,#save")) $act.firstChild.prepend(btn("", () => $("back").click(), { "class": "side", id: "back2", "aria-label": "Back" }, icon("back")));      /* for the thumb */
   if (!keep) window.scrollTo(0, 0); else window.scrollTo(0, y);
   const h = $app.querySelector("h1"), f = $app.querySelector("[data-focus]");
   if (f) f.focus({ preventScroll: true }); else if (h && !keep && at.s !== "home") { h.tabIndex = -1; h.focus({ preventScroll: true }); }
@@ -725,6 +743,7 @@ const SCREENS = {
     const n = total(), A = ana(), T2 = board2(), done2 = T2.reduce((a, s) => a + s.b.done, 0), goal2 = T2.reduce((a, s) => a + s.b.goal, 0);
     put(notKept());
     if (canStore && !practice() && n) put(el("p", { "class": "look", id: "tonight", text: "These numbers live only on this phone. A private window forgets them when you close it, and some phones empty the browser after some days. Press Copy tonight" + (touched.size ? ": " + plural(touched.size, "tries") + " not copied yet." : ".") }));
+    if (/^http/.test(location.protocol) && !FRAMED) put(el("p", { "class": "sm", id: "nonet", text: "No net in the garden? Open this page at home and leave it open. Loading it again needs the net. Your numbers stay on the phone." }));
     put(el("h1", { text: n ? plural(n, "tries") + " measured." : practice() ? "Practice as much as you like." : "Nothing is measured yet. Your number is what is missing." }));
     const d = data.draft;
     if (d && TESTS[d.id]) put(btn("Go on with your " + one(cfg(d.id, d.part).unit) + ": " + TESTS[d.id].name, () => go("try", { id: d.id, part: d.part }), { "class": "main", id: "resume", style: "flex:none" }));
@@ -765,7 +784,7 @@ const SCREENS = {
       else put(el("p", { id: "left" }, el("b", { text: "All " + b.goal + " " + c.unit + " are done." }), " Do not add more until it looks nicer. A new round on a new day is a new test."));
     } else {
       put(el("div", { "class": "grp" }, el("h1", { text: T.q }), el("p", { text: (c.now || T.now) + (T.time ? " About " + T.time.replace(/^about /, "") + "." : "") })));
-      const w = id === "T2" || id === "T9" ? predictionTable(id) : null;
+      const w = id === "T2" || id === "T9" ? el("p", { text: "First you type your own guess. Then you see ours." }) : null;
       if (known && b.mine.length) put(el("p", { text: "Not enough yet for a result." }));
       put(rings(id, part, b, { next }), w);
     }
@@ -888,10 +907,6 @@ function tries(id, part, b) {
   })));
 }
 function settingsText(id, part, v) { const t = test(id); return (cfg(id, part).setup || []).map(n => col(t, n)).filter(c => v[c.name]).map(c => c.label.split(":")[0].split(",")[0] + (/:/.test(c.label) && c.name !== "limit_kg" ? ", " + c.label.split(":")[1].trim() : "") + ": " + say(c, v[c.name]) + (c.unit ? " " + c.unit : "")).join(". ") + "."; }
-function predictionTable(id) {
-  const m = id === "T2" ? P.MODEL.pull_n : P.MODEL.stick_n;
-  return el("div", { "class": "sheet" }, el("h2", { text: "What we predict" }), el("p", { text: (id === "T2" ? "For the dart, before it has moved 5 cm. Worked out and fixed on 23 December 2026, before the first pull." : "For a stick 20 mm thick, 100 mm deep. Worked out and fixed on 24 December 2026, before the first pull.") }), el("table", {}, Object.keys(m).map(k => el("tr", {}, el("th", { scope: "row", style: "width:50%", text: cap(SOIL_SHORT[k]) }), el("td", { text: range(KG(m[k][1]), KG(m[k][2]), kgf) + " kg" + (m[k][0] ? ", best guess " + kgf(KG(m[k][0])) : "") })))));
-}
 
 /* ---- begin: soil, settings, the ticks of the day, then the try */
 function begin(id, part) {
@@ -908,7 +923,7 @@ function begin(id, part) {
   if (id === "T6" && part === "speed" && l.set._load === undefined) d.v._load = undefined;
   c.flow.forEach(s => { const n = s.num; if (typeof n === "string" && !(n in l.set)) d.v[n] = ""; });      /* every number is read anew */
   d.v.nr = nextNr(t, part, d.v);
-  if (id[0] === "S") { const g = l.all.filter(r => r.guess)[0]; if (g) { d.v.guess = g.guess; d.v._guessed = true; d.set.push("guess"); } }      /* one own guess for each kind of try, typed before its first one */
+  if (id[0] === "S" || id === "T2" || id === "T9") { const g = l.all.filter(r => r.guess)[0]; if (g) { d.v.guess = g.guess; d.v._guessed = true; d.set.push("guess"); } }      /* one own guess for each kind of try, typed before its first one */
   d.asked = id === "S1" ? "pull " + spotNr(b) : id === "T2" || (id === "T1" && part === "dart") ? "spot " + spotNr(b) : id === "T6" && part !== "lift" ? (part === "speed" ? "load " + (l.set._load || "0") : "tow " + l.set._tow) : id === "T3" ? "line " + (b.lines.reduce((a, q) => a + q.done.length, 0) + 1) : "";
   d.i = -1; data.draft = d; step(1, true);
 }

@@ -18,4 +18,4 @@ def add(fn, plastic="PLA", layer=.2, walls=4, infill=100, brim=0, **more):
     print("settings inside:", os.path.basename(fn), plastic, layer, "mm,", walls, "walls,", infill, "%, brim", brim)
 if __name__ == "__main__":          # the four files whose sheets ask for settings by hand
     N = ROOT + "/docs/next_version/"
-    for f, b in (("anchor_tests/GARDEN_PULL_TEST_plate_PLA.3mf", 5), ("anchor_tests/LONG_SCREW_TEST_plate_PLA.3mf", 8), ("drill_bite/plate/DRILL_ENDS_1_with_knob_PLA.3mf", 5), ("drill_bite/plate/DRILL_ENDS_2_real_hub_PLA.3mf", 5)): add(N + f, layer=.28, brim=b)
+    for f, b in (("anchor_tests/GARDEN_PULL_TEST_plate_PLA.3mf", 5), ("anchor_tests/do_not_print/LONG_SCREW_TEST_plate_PLA.3mf", 8), ("drill_bite/plate/DRILL_ENDS_1_with_knob_PLA.3mf", 5), ("drill_bite/plate/DRILL_ENDS_2_real_hub_PLA.3mf", 5)): add(N + f, layer=.28, brim=b)

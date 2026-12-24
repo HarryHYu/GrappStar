@@ -5,7 +5,7 @@ import numpy as np, trimesh
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(HERE, "..", "base"))
 from tools import stage_kit as K
 from PIL import Image, ImageDraw, ImageFont
-from platenames37 import FILES, path
+from platenames37 import FILES, BRIM, path
 import round37 as R
 OUT, PK = sys.argv[1], sys.argv[2]; TEN = R.ten(PK)
 D = f"{PK}/pictures"; os.makedirs(D, exist_ok=True)
@@ -21,11 +21,11 @@ ABOUT = {      # what it is | settings (tree supports: "build plate only" everyw
     "0_PLA_fit_coupon": ("The fit test. Small pieces with three sizes each: it shows which gaps your printer needs. Print this first.", "tree supports, build plate only"),
     "0b_TPU_fit_coupon_rings": ("The rubbery half of the fit test.", "no supports, slow"),
     "0c_PLA_socket_test": ("One tiny block of the fit test. Only if you printed the fit test before 23 December: its square holes were too small then.", "no supports"),
-    "E_PLA_augers": ("The two drills, for the garden test and for the real dart.", "tree supports, build plate only, Don't support bridges on, 5 mm brim"),
-    "T_PLA_test_build": ("The whole test dart on one plate, in cheap PLA: every hard part and the small tools you need to put it together. The orange parts need a brim.", "tree supports, build plate only, 8 mm brim on the six orange parts"),
+    "E_PLA_augers": ("The two drills, for the garden test and for the real dart.", "tree supports, build plate only, Don't support bridges on, %d mm brim" % BRIM["E"]),
+    "T_PLA_test_build": ("The whole test dart on one plate, in cheap PLA: every hard part and the small tools you need to put it together. The orange parts need a brim.", "tree supports, build plate only, %d mm brim on the six orange parts" % BRIM["T"]),
     "D_TPU_nose_clamps": ("The soft parts, for the test build and the real dart.", "no supports, slow"),
-    "A_PPA-CF_real": ("The real dart: all the strong black parts on one plate. Only after the test build is good.", "tree supports, build plate only, Don't support bridges on, 8 mm brim on the two orange parts, dry filament"),
-    "C_PETG_case": ("The real dart, the see-through covers.", "tree supports, build plate only, Don't support bridges on, 8 mm brim on both covers"),
+    "A_PPA-CF_real": ("The real dart: all the strong black parts on one plate. Only after the test build is good.", "tree supports, build plate only, Don't support bridges on, %d mm brim on the two orange parts, dry filament" % BRIM["A"]),
+    "C_PETG_case": ("The real dart, the see-through covers.", "tree supports, build plate only, Don't support bridges on, %d mm brim on both covers" % BRIM["C"]),
 }
 hm = lambda h: "%d h %02d" % (int(h + 1 / 120), round((h + 1 / 120) % 1 * 60 // 5 * 5)) if h >= 1 else "%d min" % max(5, round(h * 12) * 5)
 if TEN:
@@ -35,31 +35,32 @@ if TEN:
     ABOUT["D_TPU_nose_clamps"] = ("The soft parts, the same as in the last round.", ABOUT["D_TPU_nose_clamps"][1])
     ABOUT["A_PPA-CF_real"] = ("The strong black parts, all on one plate. Only after the five measurements are in.", ABOUT["A_PPA-CF_real"][1])
     ABOUT["C_PETG_case"] = ("The see-through covers. Only after the five measurements are in.", ABOUT["C_PETG_case"][1])
-bl = ([("box", R.WARN_DRILLS + " " + R.WARN_WAIT), ("p", "**These three files are new in round 10, in the folder WAIT_for_the_five_sizes:** " + ", ".join(R.PRINT_NOW.values()) + ". The other files are only here to have the set complete.")] if TEN else []) + [("p", "One picture for each print file of the dart, seen from the front of the printer. The number in front of the name is the order. Everything at 0.2 mm layers and 100 % infill.")]
+bl = ([("box", R.WARN_DRILLS + " " + R.WARN_WAIT), ("p", "**These three files are new in round 10. They lie in the folder %s and wait there:** " % R.WAIT + ", ".join(R.PRINT_NOW.values()) + ". The other files are only here to have the set complete."),
+       ("p", "**The order:** measure the first plastic dart, send the five sizes, wait for the answer. Then the drills, the strong black parts and the covers. The fit test and the soft parts are the same as in the last round: printed already? Skip them."),
+       ("p", "**One more small file** lies in another folder: docs/review/attack_wiring/plug_key/on_key_x3_PLA.3mf, the printed key of the plug that switches the dart on. How to print it: FIX_SHEET.pdf beside it.")] if TEN else []) + [("p", "One picture for each print file of the dart, seen from the front of the printer. " + ("" if TEN else "The number in front of the name is the order. ") + "Everything at 0.2 mm layers and 100 % infill.")]
 BIG = ("T_PLA_test_build", "A_PPA-CF_real"); BRIMMED = "#e58a2e"; ONLY = sys.argv[3] if len(sys.argv) > 3 else None                    # ONLY: just this picture, no PDF
 
 
 def big_plate(key, fn, ms, col):
-    """The one big plate: the whole 256 bed from high up, the parts that need a brim in orange, each word at its part's front edge."""
+    """The one big plate: the whole 256 bed from high up, the parts that need a brim in orange, a number on each part and the words under the picture."""
     BR = json.load(open(f"{PK}/plate_one_PLA.json"))["brim_mm"]; w, h = 1800, 1760
-    SHORT = {"frame": "frame (main body)", "leg_carrier": "leg motor holder", "drill_leg_L_auger": "left drill", "drill_leg_R_auger": "right drill", "coupler_L": "round shaft", "coupler_R": "round shaft",
-             "leg_coupler_L": "", "leg_coupler_R": "six-sided pieces", "leg_coupler_spare_1": "spare one", "leg_coupler_spare_2": "spare one", "cap_L": "hinge caps", "cap_R": "", "nut_gauge_L": "nut gauge",
-             "nut_gauge_R": "nut gauge", "tray_rack_1": "tray rack", "tray_rack_2": "tray rack", "line_threader_1": "rope needles", "line_threader_2": ""}
+    SHORT = {"frame": "main body (frame)", "drill_leg_L_auger": "left drill", "drill_leg_R_auger": "right drill", "leg_coupler_L": "six-sided piece, 4 the same", "leg_coupler_R": "six-sided piece, 4 the same",
+             "leg_coupler_spare_1": "six-sided piece, 4 the same", "leg_coupler_spare_2": "six-sided piece, 4 the same", "nut_gauge_L": "nut gauges (2)", "nut_gauge_R": "nut gauges (2)", "tray_rack_1": "tray racks (2)",
+             "tray_rack_2": "tray racks (2)", "line_threader_1": "rope needles (2)", "line_threader_2": "rope needles (2)", "coupler_L": "round shafts (2)", "coupler_R": "round shafts (2)", "leg_carrier": "leg motor holder"}
     v = K.view(fn, (128, 124, 0), 760, -90, 74, w=w, h=h, shadow=200)
     bed = trimesh.creation.box((256, 256, 1)); bed.apply_translation([128, 128, -0.55])
     K.shots([("bed", (np.asarray(bed.vertices, float), np.asarray(bed.faces)), "#f2efe6", {})]
             + [(n, (np.asarray(m.vertices, float), np.asarray(m.faces)), BRIMMED if n in BR else col) for n, m in ms], [v])
-    im = Image.open(fn).convert("RGB"); d = ImageDraw.Draw(im); f = ImageFont.truetype("/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf", 23); done = []
-    for n, m in sorted(ms, key=lambda q: q[1].bounds[0][1]):
-        word = SHORT.get(n, WORD[n])
-        if not word: continue                                                                        # its twin beside it has the word
-        lo, hi = m.bounds; x, y = K.project(v, [((lo[0] + hi[0]) / 2, lo[1], 0.0)])[0]; q = d.textbbox((0, 0), word, font=f, anchor="mm"); hw = (q[2] - q[0]) / 2 + 5
-        x = min(max(x, hw + 4), w - hw - 4); y += 17
-        if n in ("drill_leg_L", "drill_leg_R"): x, y = K.project(v, [(hi[0] - 13, m.centroid[1], hi[2])])[0]               # on the arm's own tube (a drill stands in front of it)
-        if n == "paperclip_former": x, y = K.project(v, [((lo[0] + hi[0]) / 2, hi[1], hi[2])])[0]; y -= 18
-        while any(abs(x - x2) < hw + h2 + 2 and abs(y - y2) < 27 for x2, y2, h2 in done): y += 3
-        done.append((x, y, hw)); d.rectangle((x - hw, y - 13, x + hw, y + 13), fill="white", outline="black"); d.text((x, y), word, font=f, fill="black", anchor="mm")
-    im.save(fn, quality=90); K.trim(fn)
+    im = Image.open(fn).convert("RGB"); d = ImageDraw.Draw(im); font = lambda q: ImageFont.truetype("/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf", q); NO = {}
+    for n, m in sorted(ms, key=lambda q: q[1].bounds[0][1]):                                          # from front to back: a number on each part, the words in a list under the picture
+        k = NO.setdefault(SHORT.get(n, WORD[n]), len(NO) + 1); lo, hi = m.bounds
+        x, y = K.project(v, [((lo[0] + hi[0]) / 2, (lo[1] + hi[1]) / 2, hi[2] if n not in ("cover_top", "cover_belly") else lo[2])])[0]
+        if max(hi[0] - lo[0], hi[1] - lo[1]) < 16: x = K.project(v, [(lo[0], (lo[1] + hi[1]) / 2, hi[2])])[0][0] - 32                 # a tiny part: the number stands beside it
+        d.ellipse((x - 25, y - 25, x + 25, y + 25), fill="white", outline="black", width=3); d.text((x, y), str(k), font=font(34), fill="black", anchor="mm")
+    im.save(fn, quality=95); K.trim(fn); im = Image.open(fn).convert("RGB"); L = [(k, t) for t, k in NO.items()]; c = 3; rows = -(-len(L) // c)
+    full = Image.new("RGB", (im.width, im.height + 20 + 52 * rows), "white"); full.paste(im, (0, 0)); d = ImageDraw.Draw(full)
+    for i, (k, t) in enumerate(L): d.text((20 + (i // rows) * (im.width // c), im.height + 20 + 52 * (i % rows)), f"{k}  {t}", font=font(38), fill="black")
+    full.save(fn, quality=90)
 
 
 for key, stem in sorted(FILES.items(), key=lambda t: t[1]):
@@ -97,7 +98,7 @@ for key, stem in sorted(FILES.items(), key=lambda t: t[1]):
             im.save(fn, quality=90)
     K.trim(fn)
     mat = "TPU" if "TPU" in key else "PPA-CF" if "PPA" in key else "PETG" if "PETG" in key else "PLA"; q = SL[key]
-    wd, ht = Image.open(fn).size; wmm = min(150 if key[0] in "TUABE" else 120, 95 * wd / ht if key[0] in "TUAB" else (88 if key[0] in "EC" else 62) * wd / ht)
+    wd, ht = Image.open(fn).size; wmm = min(178, 178 * wd / ht) if key in BIG else min(150 if key[0] == "E" else 120, (88 if key[0] in "EC" else 62) * wd / ht)
     bl += [("h", (R.PRINT_NOW.get(key, stem) if TEN else stem).replace("_", " ")), ("img", fn, wmm, f"{ABOUT[key][0]} **{mat}**, {ABOUT[key][1]}, {hm(q['time_h'])}, {q['grams']:.0f} g.")]
     print(stem, flush=True)
 if ONLY: sys.exit(0)

@@ -1,0 +1,47 @@
+AT 5 KG ON THE SCALE, 5 m on the drum                    stress    breaks at   times, solid   times, 15 %
+  wheel's rim between two spokes, jerk of 3          20.4       50         2.5           2.5
+  pencil, load laid on slowly (only for a pause)     14.3       40         2.8           2.8
+  cart's locking pin, ONE wheel locked                5.7       50         8.8           7.1
+  2 screws winch to foot (N)                         27.3      300        11.0          11.0
+  collar's teeth, root                                1.7       25        14.4          14.4
+  shaft                                               1.7       25        15.1           8.0
+  crank's handle at its root                          1.0       25        24.7          24.7
+  crank's arm beside the hub                          1.5       50        34.0          18.7
+  deck round the foot's 4 screws                      1.4       50        36.7          36.7
+  cart's axle, 3.5 kg and the pull down               1.2       50        43.2          32.4
+AT 3 KG ON THE SCALE, 5 m on the drum                    stress    breaks at   times, solid   times, 15 %
+  wheel's rim between two spokes, jerk of 3          20.4       50         2.5           2.5
+  pencil, load laid on slowly (only for a pause)      8.6       40         4.6           4.6
+  cart's locking pin, ONE wheel locked                3.4       50        14.7          11.8
+  2 screws winch to foot (N)                         16.4      300        18.3          18.3
+  collar's teeth, root                                1.0       25        24.0          24.0
+  shaft                                               1.0       25        25.2          13.4
+  crank's handle at its root                          0.6       25        41.2          41.2
+  cart's axle, 3.5 kg and the pull down               1.0       50        51.6          38.7
+  crank's arm beside the hub                          0.9       50        56.7          31.2
+  deck round the foot's 4 screws                      0.8       50        61.2          61.2
+
+THE LINE ON THE DRUM: it goes into a 2 mm hole with a sharp edge. What is left of 5 kg there after n turns round the drum (slippery line on plastic 0.10, GUESSED 0.08 to 0.15)
+  0 turns 5.0 kg (5.0 to 5.0), 1 turns 2.7 kg (1.9 to 3.0), 3 turns 0.8 kg (0.3 to 1.1), 5 turns 0.2 kg (0.0 to 0.4)
+  one turn on the empty drum is 13 cm
+
+PLAY LEFT A SIDE, mm (drawn / printer off by 0.2 / by 0.3)
+  shaft in the two walls                           0.25 /  0.05 / -0.05   sticks at 0.3
+  drum on the shaft                                0.30 /  0.10 /  0.00   sticks at 0.3
+  round bearing plate in the big wall              0.20 /  0.00 / -0.10   sticks already at 0.2
+  collar's thread, sides / top                     0.30 /  0.10 /  0.00   sticks at 0.3
+  long crank on the winch's shaft                  0.30 /  0.10 /  0.00   sticks at 0.3
+  long crank on the launcher's end or its extension 0.20 /  0.00 / -0.10   sticks already at 0.2
+  short crank on the winch's shaft (was 0.30)      0.35 /  0.15 /  0.05
+  cart: axle in the deck's ears                    0.15 / -0.05 / -0.15   sticks already at 0.2
+  cart: wheel on its axle                          0.35 /  0.15 /  0.05
+  cart: locking pin                                0.35 /  0.15 /  0.05
+
+FALLS FROM A TABLE, 75 cm, on stone
+  the crank's handle breaks at 325 N on its end, that is 0.07 J
+  crank alone                             0.23 J
+  drum alone                              0.29 J
+  winch with foot and crank               2.43 J
+  cart empty                              2.21 J
+  cart with the winch and 3 kg of sand   25.75 J
+  a wheel's rim between two spokes breaks at about 126 N

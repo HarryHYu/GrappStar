@@ -49,6 +49,6 @@ File: `03_white_card.3mf` in the same zip. White PLA, 1 hour. More: sheet 7.
 
 **Send the film and all photos in the chat. Then stop.** Job 4 can wait until tomorrow.
 
-Drill test done? Your plan: folder 2_AFTER_THE_DRILL_TEST. For an adult today: sheets 1 and 8.
+Drill test done? Your plan: folder 2_AFTER_THE_DRILL_TEST. For an adult today: sheet 1.
 
 Printing times are calculated. The pictures are drawn by a computer.

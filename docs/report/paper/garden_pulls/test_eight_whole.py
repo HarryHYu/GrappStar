@@ -22,3 +22,7 @@ def test_the_verdict_of_the_real_program_is_true():
     import whole_way as W
     for rough, right in ((False, 45), (True, 28)): v = W.play(1., 1.21, .28, rough, 1500, 4); assert v[0] < 6 and abs(v[3] - right) < 5, v
     for st, sm in ((1 / 1.4, 1 / 1.4 * 1.21), (1.4, 1.4 * 1.21)): assert W.play(st, sm, .28, True, 600, 4)[0] < 1.5
+def test_rain_weakens_all_pieces_alike_and_a_swap_makes_no_false_answers():
+    import swap_and_rain as R
+    for m in ("hansen", "broms"): a, b = R.pulls(1., 20, m), R.pulls(.57, 20, m); assert .5 < b[0] / a[0] < .7 and abs(a[0] / a[1] / (b[0] / b[1]) - 1) < .02
+    v = R.swaps(1., 1.21, .28, 1, 600); assert 18 < v[0] < 32 and v[2] < 7

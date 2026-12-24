@@ -16,7 +16,7 @@
 ## The evening before
 
 - [ ] **The order is printed, no die:** round 1 and 7 = thick, long, middle; 2 and 8 = long, middle, thick; 3 and 9 = middle, thick, long; 4 and 10 = thick, middle, long; 5 and 11 = long, thick, middle; 6 and 12 = middle, long, thick. Each order once a morning. A round done again keeps its order.
-- [ ] **Slips:** write 1 to 18 big on 18 slips, and P for practice. Day two: 19 to 38. A round again gets new numbers: 51 and up, on day two 61 and up. Never the same number twice.
+- [ ] **Slips:** write 1 to 18 big on 18 slips, and P for practice. Day two: 19 to 38. A round again: 51 and up, on day two 61 and up. **T, L or M on the back, compared with the piece before each film.** The reader gets no slips.
 - [ ] **Phones:** charge both and the power bank. 5 GB free on the one that films. On the other a ticking clock app (60 ticks a minute), try it, screen set to stay on.
 - [ ] **Phone page:** open the page "Garden pull test" (the link is in your calendar page) once on the phone you will type on. It is the file `ENTER_PULLS.html`. Nothing happens? Take a laptop.
 - [ ] **Try the scale:** hang up a bottle, then lift it a little. The number must fall again. It stays? Switch the hold function off. When does it switch itself off? New battery in it? Nothing printed and nothing with a battery stays in a closed car.
@@ -55,7 +55,7 @@
 
 **One pull, 4 to 5 minutes:** new place. Sticks: down to the upper ring (the thick stick has a second line lower down, not that one). Screw: clockwise until a pencil fits under the head. Loop round the groove, towel over the middle of the cord, scale in the other loop, flat on the board, cord just slack. **The scale is on and shows 0.0.** One knee down beside the board, never behind it, head not over the cord. **Pull level, 1 cm every 2 ticks,** until it comes out. **Still in at 15 kg?** See below. Helper writes: number of the slip, then out, limit, stone, slipped or broke, and the highest kg seen on the back of the slip, not aloud. **The kilos stay empty until the evening.** Wipe the piece, look for a white line. **For the pulls that count, only the scale, the ruler and the slip are in the film, not the piece.**
 
-**The evening, about 60 minutes. The reader: somebody without the form** reads all films, in the order of the slips, and writes for each: kg, and counts / jerk / stone. **Only then open the form.** The kg is the highest number in the first 5 cm on the ruler, from where the scale leaves 0.0. The reader is not the helper, who saw it all, and gets no slips. **A film is lost?** Fewer than 8 rounds whole: that whole round from the backs of its slips, with the word "back". Copy the kilos to the same slip numbers on the form. What the reader calls a jerk or a stone does not count, nothing else is taken out. Then type all pulls into the phone page, the spoiled ones too, with their word, **on the same day**. The chart is under the last pull.
+**The evening, about 75 minutes. The reader: somebody without the form** reads all films, in the order of the slips, and writes for each: kg, and counts / jerk / stone. **Only then open the form.** The kg is the highest number in the first 5 cm on the ruler, from where the scale leaves 0.0. The reader is not the helper, who saw it all, and gets no slips. **A film is lost?** Fewer than 8 rounds whole: that whole round from the backs of its slips, with the word "back". Copy the kilos to the same slip numbers on the form. What the reader calls a jerk or a stone does not count, nothing else is taken out. Then type all pulls into the phone page, the spoiled ones too, with their word, **on the same day**. The chart is under the last pull.
 
 ## When something goes wrong
 
@@ -70,6 +70,6 @@
 
 - **One pull: at 15 kg** (sticks and screw), when plastic cracks or turns white, when the cord frays.
 - **The day:** after the rounds of that day, good or bad. Finish the round you have begun. **Stop at once, also in the middle of a round:** in a thunderstorm or rain, when a piece breaks and no spare is left, when somebody is hurt, dizzy or too tired, or when strangers or children walk in. The answer comes after 12 rounds, not earlier. At least 8 of them whole. Same ground.
-- **After rain** the ground is another ground. Wait until it feels like before (thumb test), then begin with a whole new round and fill in the water line on a new form.
+- **Rain between the mornings: same ground, go on, once nothing shines or sticks at 8 cm.** Else wait a day, clay up to 3. Compare only inside a round: the kilos may halve (calculated).
 - Broke, stopped (rain), cord slipped off, or perhaps a stone: write that word down, photo of the hole, do the whole round again with a new number. **Both rounds go to the reader.** Never leave a pull out because its number looks odd.
 - **Glasses on, both. Nobody in line with the cord, nobody leans over the piece. Never wrap the cord round a hand. Hammer: nobody else within reach.** Who films stands beside the cord, everybody else 3 m away.

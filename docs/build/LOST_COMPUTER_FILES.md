@@ -44,7 +44,7 @@ Places in the evening with the habit. Later: what the Sunday adds. In the last c
 
 ## The garden kilos stood only in the films
 
-The helper writes the highest kg seen on the **back of the slip**, not aloud. Each slip is used once and carries only a number, so the reader of the films learns nothing, and page 8 stays empty in the garden as before. The film counts. The back is a reserve.
+The helper writes the highest kg seen on the **back of the slip**, not aloud. Each slip is used once. Its front, which the film sees, carries only the number; the back also has the letter of the piece, so the slips never go to the reader of the films. Page 8 stays empty in the garden as before. The film counts. The back is a reserve.
 
 **How good is a number read live?** There was no earlier number for it. CALCULATED with 20,000 invented pulls ([read_live.py](read_live.py)); the helper's eyes are GUESSED (a look every 0.4 to 0.9 seconds, 1 number in 20 kept wrong): within 5 % of the film's number in 87 of 100 pulls, within 10 % in 94. Not shifted up or down in the middle, 90 of 100 lie between 0.93 and 1.05 times. Not known: if one kind of piece has its highest pull after the 5 cm that count for the film, its live number is too high. Pulls themselves scatter by 20 to 40 %. All 12 rounds only from the backs would find a piece that holds 1.5 times the other in 76 of 100 tries, with films in 81.
 

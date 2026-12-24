@@ -6,7 +6,7 @@ For the machine in [set_before](../../docs/next_version/set_before/machine/MACHI
 
 | File | What |
 |---|---|
-| [EVENING_D.pdf](EVENING_D.pdf) | one sheet, two sides: build it, then the motor turns both ways, stops by itself and shows how much it can lift |
+| [EVENING_D.pdf](EVENING_D.pdf) | three pages: count and wires, build it, then the motor turns both ways, stops by itself and shows how much it can lift |
 | [WIRING.md](WIRING.md) | wires, drawing, supply, limits, counting |
 | `set_before/` | the program: `set_logic.h` (all rules), `set_before.ino` (pins) |
 | `tools/panel.py` | the window with the buttons to hold. `--pretend` tries it without any parts |

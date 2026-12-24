@@ -44,6 +44,7 @@
 | winch |  | website, Launcher; practice page |
 | drill_macro |  | nowhere: drill_tip shows the same and says less than it |
 | garden_test |  | nowhere yet: garden_pull shows one pull more clearly. Good for a slide |
+| garden_evening |  | nowhere yet: good beside the evening list of the garden test, or on a slide |
 | launcher_cutout |  | nowhere: for a poster |
 | launcher_motor |  | nowhere: launcher_night shows the same side |
 | one_hole |  | nowhere: the first test makes no hole. Only for a later test with a pencil hole |

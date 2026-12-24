@@ -215,10 +215,11 @@ In the window DART is no longer red, with the webcam's picture beside it. Close 
 P4 = f"""<h1>C. The soldering: a motor turns through your own joints</h1>
 {fetch((IRON, "soldering iron", "350 °C, stand, wet sponge. <b>Thin</b> solder, never the thick one for pipes"), (HOLES, "no name", "a piece of hole board, 2 x 3 cm. None? See step 1"), (MP, "MP1584", "voltage converter, 22 x 17 mm. <b>Not the one with tape 5.04:</b> that is the dart's"),
        (LEAD, "10 A on the fuse", "yellow plug, two bare ends. <b>Read the number on the fuse: 10.</b> Never 20"), (BATT, "ZEEE, 3S, 11.1 V", "the flat battery"), (MOTOR, "often no name", "a <b>spare</b> small motor. <b>Never turn its shaft by hand</b>"),
-       (METER, "V, ohm, beep", "red lead in the socket V. Tips together: <b>it must beep</b>"), (CLIPS, "no name", "4 leads with clips on both ends"))}
+       (METER, "V, ohm, beep", "the meter"), (CLIPS, "no name", "4 leads with clips on both ends"))}
 <p>Also: red and black wire (22 AWG), wire stripper, small screwdriver, tape, clear safety glasses. <b>No computer board on the table.</b> <b>All of it lies there? Only then the iron.</b> Something is missing, or two things look alike: page 6.</p>
+<p><b>Now the meter, before any solder:</b> red lead in V, black in COM, knob on beep, tips together: <b>it beeps.</b> Silent: wrong socket, wrong knob, or its own battery is empty.</p>
 {circuit()}
-<h2>1. Four joints for practice (30 minutes, battery in another room)</h2>
+<h2>1. Four joints for practice (30 minutes, battery in another room, not in the way out)</h2>
 <p>Cut six wires, 10 cm: red A, C, E and black B, D, F. Bare 4 mm at each end. Into the hole board: C and E in two holes side by side, D and F in two other holes, at least 5 holes away. Solder each wire to its hole, then join C with E and D with F with a little more solder.
 Hot enough: thin solder melts at once on the tip. <b>Never test it with a finger.</b> Iron on wire and ring, count 1, solder in, count 2, solder away, iron away. <b>Good:</b> shiny, like a small cone. Dull or like a ball: heat it again. Still dull, but thin at its edge: good, that is solder without lead. <b>No hole board?</b> Cut only A to D. From now on C is also E, and D is also F.</p>
 <h2>2. Four joints on the converter (20 minutes)</h2>
@@ -228,7 +229,8 @@ Hot enough: thin solder melts at once on the tip. <b>Never test it with a finger
       ["beep", "A and B, then E and F", "silent, or one short chirp", "a steady beep: solder touches where it should not"],
       ["beep", "<b>B and D, then A and D</b>", "B and D beep: both are minus. A and D: silent, or a chirp", "A and D beep, or B and D are silent: <b>a wire is on the wrong name. Battery in would kill it</b>"], ["beep", "C at the converter and E's free end, then D and F", "beep", "silent: joint not through, heat it again"],
       ["ohms", "the motor's two tabs, or its two old wires", "about 20 to 60, long thread 10 to 40", "0.0, or OL: another motor"], ["volts", "<b>red meter lead in the socket V, never in 10 A.</b> The lead's bare ends taped down, 10 cm apart. Red on red, black on black, battery in, read, out", "11.1 to 12.6, <b>no minus sign</b>", "minus sign: do not use the lead"])}
-<p><b>Before the first row and again after a break: tips together, it beeps.</b> No beep then means that every "silent" was worth nothing.</p>
+<p><b>After every break: tips together, it beeps.</b> No beep then means that every "silent" was worth nothing. Ohms look odd, like 5: press the tips harder, measure again.</p>
+<p><b>Before each plug:</b> battery flat, cold, no dent, no smell. The battery card lies open (sheet 4 of the same folder). An adult holds the plug. First time: photo of the table before it. A spark or a smell: out, photo, ask.</p>
 <h2>4. Set 8.0 volts (15 minutes)</h2>
 <p>Battery out. Clips: lead red to A, lead black to B. Meter on volts, red on E, black on F, nothing else there. No bare metal touches other bare metal. <b>Battery in.</b> Turn the small screw slowly until the meter says <b>8.0</b>. Many turns, mostly to the left. Only the screwdriver goes near, nothing else. <b>Battery out.</b> Write 8.0 V on tape and stick it on.</p>
 <h2>5. The motor (10 minutes). Something is not as it should be: faults on page 6</h2>
@@ -340,7 +342,7 @@ code{white-space:nowrap}pre,code{font-family:'Liberation Mono';font-size:.94em}p
 .look td{vertical-align:middle;width:23%}.look td.p{width:27%;padding:.4mm}.look svg{width:100%;height:auto;max-height:none;display:block}
 .wide{width:100%;height:33mm;font-family:'Liberation Sans'}.stop{border:.7mm solid #000;padding:1.2mm 2mm;margin-top:1.5mm}.foot{position:absolute;bottom:5mm;left:12mm;right:12mm;font-size:8pt;display:flex;justify-content:space-between}"""
 
-LOOK = [("8.8pt", ".6mm", "15mm"), ("8.9pt", ".7mm", "11mm"), ("8.9pt", "1mm", "12mm"), ("9.2pt", "1mm", "12mm"), ("9.4pt", "1.5mm", "12mm"), ("9.2pt", "1.3mm", "15mm")]
+LOOK = [("8.8pt", ".6mm", "15mm"), ("8.9pt", ".7mm", "11mm"), ("8.9pt", "1mm", "12mm"), ("8.9pt", ".7mm", "11mm"), ("9.4pt", "1.5mm", "12mm"), ("9.2pt", "1.3mm", "15mm")]
 
 
 def build():

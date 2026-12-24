@@ -128,7 +128,7 @@ def clean(text, up=False):
         if not re.search(r"^# grounds: two", text, re.M): raise Ask(f'There are two grounds in this table: {each}. Ask the person who pulled: was it really another ground, or a slip of the finger? Then start me again with one of these:\n    --ground two                 really another ground: each one counts alone\n' + "\n".join(f'    --ground "{s}"{" " * max(1, 18 - len(s))}a slip: every round was pulled in {s}' for s in L))
         said.append(f"Two grounds, asked and answered: {each}. Each ground counts alone. This answer is about {L[0]}, {len(G[L[0]])} rounds; the others are not in it." + "".join(f" In {s}: {w}" for s in L[1:] for w in [running([p for p in P if p["soil"] == s], ended_in(text), True)] if w)); P = [p for p in P if p["soil"] == L[0]]; good = [p for p in good if p["soil"] == L[0]]
     for q in odd(good): said.append(f"Look again: round {q['round']}, {q['piece']}, {q['kg']:.2f} kg is far from the other pulls of this piece (middle {q['other']:.2f} kg)." + (f" In newtons it would fit: {q['kg']:.2f} N are {q['kg'] / A.G:.2f} kg." if q["newton"] else "") + " It stays in, I do not take out numbers because they look odd.")
-    main = [p for p in P if p["piece"] in THREE]; last = max([0 if A.whole_rounds(main)[0] < PLAN else PLAN] + [p["round"] for p in main if p["round"] <= STEP1]); plan = [*range(1, last + 1), *range(STEP1 + 1, max([STEP1] + [p["round"] for p in main]) + 1)]
+    main = [p for p in P if p["piece"] in THREE]; redone = sorted({p["round"] for p in main if AGAIN <= p["round"] <= STEP1}); last = max([0 if A.whole_rounds(main)[0] < PLAN else PLAN] + [p["round"] for p in main if p["round"] < AGAIN]); plan = [*range(1, last + 1), *redone, *range(STEP1 + 1, max([STEP1] + [p["round"] for p in main]) + 1)]
     for n in THREE:
         no = [r for r in plan if not any(p["round"] == r and p["piece"] == n for p in main)]
         if no and any(p["piece"] == n for p in main): said.append(f"The {n} has no line in round{'s' if len(no) > 1 else ''} {', '.join(map(str, no))}. {'These rounds do' if len(no) > 1 else 'This round does'} not count for the {n}.")
@@ -140,12 +140,16 @@ def clean(text, up=False):
     m = [middle(good, "thick stick", d) for d in (1, 2)]; S = [sorted({p["soil"] for p in good if day(p) == d}) for d in (1, 2)]
     if all(m) and not 1 / 1.5 < m[1] / m[0] < 1.5: said.append(f"The ground changed between the days: the thick stick held {m[0]:.2f} kg on day one and {m[1]:.2f} kg on day two. The ratios use both days, the kilos stand for each day alone.")
     return good, P, said
+REDO = {}; AGAIN = 16                                              # rounds done again on the phone page are called 16, 17 and so on: {round: day}
 TWO = [DAY_TWO]                                                    # the first round of day two in this table
-def day(p): return 3 if p["round"] > STEP1 else 1 if p["round"] < TWO[0] else 2
+def day(p): return REDO[p["round"]] if p["round"] in REDO else 3 if p["round"] > STEP1 else 1 if p["round"] < TWO[0] else 2
 def day_two(text, told):
     """(first round of day two, sentence)"""
+    REDO.clear()
     if told: return told, f"Day two begins at round {told}, as you told me."
     m = re.search(r"^#\s*typed on (.*)$", text, re.M); D = sorted((d, sorted(x for x in map(int, r.split()) if x <= STEP1)) for d, r in re.findall(r"(\d{4}-\d\d-\d\d) rounds ([\d ]+)", m[1])) if m else []; D = [x for x in D if x[1]]
+    if len(D) == 2: REDO.update({r: i for i, (_, R) in enumerate(D, 1) for r in R if r >= AGAIN}); D = [(d, [r for r in R if r < AGAIN]) for d, R in D]; D = [x for x in D if x[1]]
+    elif len(D) == 1 and not any(DAY_TWO <= r < AGAIN for r in D[0][1]): REDO.update({r: 1 for r in D[0][1] if r >= AGAIN})
     if len(D) == 2 and max(D[0][1]) < min(D[1][1]): return min(D[1][1]), f"Day two begins at round {min(D[1][1])}: that is when the page was first used on the second day."
     return DAY_TWO, f"I count from round {DAY_TWO} on as day two. Was it another round? Start me again with --day-two-from and its number."
 def middle(good, n, d=None): v = [p["kg"] for p in good if p["piece"] == n and (d is None or day(p) == d)]; return st.median(v) if v else None

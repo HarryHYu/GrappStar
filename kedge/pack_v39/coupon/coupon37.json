@@ -121,7 +121,7 @@
    "material": "TPU"
   },
   "coupon_G_stub_1": {
-   "vol_mm3": 1685.3,
+   "vol_mm3": 1693.7,
    "watertight": true,
    "bbox": [
     10.0,
@@ -131,7 +131,7 @@
    "material": "PLA"
   },
   "coupon_G_ring_1": {
-   "vol_mm3": 355.4,
+   "vol_mm3": 344.6,
    "watertight": true,
    "bbox": [
     18.7,
@@ -141,7 +141,7 @@
    "material": "PLA"
   },
   "coupon_G_stub_2": {
-   "vol_mm3": 1679.2,
+   "vol_mm3": 1687.5,
    "watertight": true,
    "bbox": [
     10.0,
@@ -151,7 +151,7 @@
    "material": "PLA"
   },
   "coupon_G_ring_2": {
-   "vol_mm3": 354.2,
+   "vol_mm3": 343.4,
    "watertight": true,
    "bbox": [
     18.7,

@@ -12,6 +12,6 @@ JOBS = [J(W + "round11_strong_black_parts_PPA-CF.3mf", "PPA-CF", ["frame", "righ
 if __name__ == "__main__":
     ok = True
     for j in JOBS:
-        os.makedirs(os.path.join(T.REPO, j.out), exist_ok=True); T.make(j); r = T.check(j); known = [b for b in r["bad"] if j.plastic == "PPA-CF" and "nsupported overhangs" in b and b.count("Model ") == b.count('Model "drill_leg_L"')]; bad = [b for b in r["bad"] if b not in known and "NOT OPENED" not in b]      # known: the ceiling in the arm's motor tube, 9 mm at most, as in round 10 (checks/arm_overhang.py)
-        ok &= not bad; print(os.path.basename(j.file), "OK" if not bad else bad, "(known warning: ceiling in the left arm's motor tube)" if known else "", "| opened with Bambu Studio" if os.environ.get("BAMBU_STUDIO") else "| NOT OPENED with Bambu Studio", flush=True)
+        os.makedirs(os.path.join(T.REPO, j.out), exist_ok=True); T.make(j); r = T.check(j); known = [b for b in r["bad"] if j.plastic == "PPA-CF" and "nsupported overhangs" in b and b.count("Model ") == b.count('Model "drill_leg_L"') + b.count('Model "drill_leg_R"')]; bad = [b for b in r["bad"] if b not in known and "NOT OPENED" not in b]      # known: the ceiling in an arm's motor tube, 9 mm at most, the same in both arms and in round 10 (checks/arm_overhang.py)
+        ok &= not bad; print(os.path.basename(j.file), "OK" if not bad else bad, "(known warning: ceiling in one arm's motor tube)" if known else "", "| opened with Bambu Studio" if os.environ.get("BAMBU_STUDIO") else "| NOT OPENED with Bambu Studio", flush=True)
     sys.exit(0 if ok else 1)

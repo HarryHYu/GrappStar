@@ -15,18 +15,18 @@
   "v36": {
    "wedge_3to4deg_mm3": 10.81,
    "overlap_at_4deg_mm3": 37.76,
-   "lever_eff_mm": 14.39,
+   "lever_eff_mm": 14.43,
    "lever_range_mm": [
-    7.4,
-    17.5
+    8.0,
+    17.7
    ],
    "radius_range_mm": [
-    9.6,
+    9.7,
     18.4
    ],
    "contact_area_mm2": 48.2,
    "Int_t_dA_mm3": 619.5,
-   "t_max_mm": 17.76,
+   "t_max_mm": 17.78,
    "patch_x": [
     38.3,
     44.8
@@ -43,10 +43,10 @@
   "v37": {
    "wedge_3to4deg_mm3": 9.99,
    "overlap_at_4deg_mm3": 33.87,
-   "lever_eff_mm": 14.61,
+   "lever_eff_mm": 14.65,
    "lever_range_mm": [
     8.7,
-    17.6
+    17.7
    ],
    "radius_range_mm": [
     11.4,
@@ -78,72 +78,72 @@
    "55N": {
     "stop_N": 147.0,
     "stop_vec_N": [
-     117.7,
-     -88.7
+     117.3,
+     -88.4
     ],
     "pivot_reaction_on_axle_N": [
-     104.2,
-     -107.4
+     103.8,
+     -107.1
     ],
-    "pivot_reaction_N": 150.0,
+    "pivot_reaction_N": 149.0,
     "mean_pressure_MPa": 3.0,
     "peak_pressure_MPa": 4.2
    },
    "75N": {
-    "stop_N": 201.0,
+    "stop_N": 200.0,
     "stop_vec_N": [
-     160.4,
-     -120.9
+     160.0,
+     -120.6
     ],
     "pivot_reaction_on_axle_N": [
-     142.0,
-     -146.4
+     141.6,
+     -146.1
     ],
-    "pivot_reaction_N": 204.0,
-    "mean_pressure_MPa": 4.2,
-    "peak_pressure_MPa": 5.8
+    "pivot_reaction_N": 203.0,
+    "mean_pressure_MPa": 4.1,
+    "peak_pressure_MPa": 5.7
    }
   },
   "v37": {
    "55N": {
     "stop_N": 145.0,
     "stop_vec_N": [
-     115.9,
-     -87.3
+     115.6,
+     -87.1
     ],
     "pivot_reaction_on_axle_N": [
-     102.4,
-     -106.0
+     102.1,
+     -105.8
     ],
     "pivot_reaction_N": 147.0,
     "mean_pressure_MPa": 3.7,
     "peak_pressure_MPa": 4.5
    },
    "75N": {
-    "stop_N": 198.0,
+    "stop_N": 197.0,
     "stop_vec_N": [
-     158.0,
-     -119.1
+     157.6,
+     -118.8
     ],
     "pivot_reaction_on_axle_N": [
-     139.6,
-     -144.6
+     139.2,
+     -144.3
     ],
-    "pivot_reaction_N": 201.0,
-    "mean_pressure_MPa": 5.1,
+    "pivot_reaction_N": 200.0,
+    "mean_pressure_MPa": 5.0,
     "peak_pressure_MPa": 6.1
    }
   }
  },
  "stresses_75N_and_landing": {
   "arm horn root bending (in layers)": {
-   "M_Nmm": 1408,
+   "M_Nmm": 1409,
    "sigma_MPa": 28.8,
    "SF": 2.8
   },
   "stop face contact, arm and lobe (compression)": {
    "peak_MPa": 6.1,
-   "mean_MPa": 5.1,
+   "mean_MPa": 5.0,
    "SF_vs_80": 13.1
   },
   "frame lobe root (bending along y, in the x-y layers)": {
@@ -152,15 +152,15 @@
    "SF": 33.0
   },
   "coupler bending, held both sides (in layers)": {
-   "R_axle_N": 201,
+   "R_axle_N": 200,
    "inner_journal_N": 99,
    "cap_bore_N": 102,
-   "M_max_Nmm": 436,
+   "M_max_Nmm": 435,
    "sigma_MPa": 6.1,
-   "SF": 13.1
+   "SF": 13.2
   },
   "cap bore bearing (layers in x-z, in-plane)": {
-   "p_MPa": 8.0,
+   "p_MPa": 7.9,
    "SF_vs_80": 10.1
   },
   "rail journal (2.0) + U-slot journal (5.0) bearing": {
@@ -324,20 +324,20 @@
    "note": "open item: bench test B2 decides the worms anyway"
   },
   "drill lock wire (per drill), 100 N pull: hub groove flank bearing (PLA auger)": {
-   "engagement_mm": 0.15,
-   "area_mm2": 6.5,
-   "p_MPa": 15.5,
-   "SF_vs_50": 3.2
+   "engagement_mm": 0.3,
+   "area_mm2": 13.0,
+   "p_MPa": 7.7,
+   "SF_vs_50": 6.5
   },
   "drill lock wire: hub ring behind the groove, shear (1.2 axial, across the layers' bonds)": {
-   "area_mm2": 55.2,
-   "tau_MPa": 1.81,
-   "SF_vs_15": 8.3
+   "area_mm2": 56.1,
+   "tau_MPa": 1.78,
+   "SF_vs_15": 8.4
   },
-  "drill lock wire: hub wall over the groove (0.75), tension across the layers": {
-   "area_mm2": 42.3,
-   "sigma_MPa": 2.36,
-   "SF_vs_15": 6.3
+  "drill lock wire: hub wall over the groove (0.60), tension across the layers": {
+   "area_mm2": 34.1,
+   "sigma_MPa": 2.93,
+   "SF_vs_15": 5.1
   },
   "drill lock wire: a side load lands on the bushing first (round 3, review S4)": {
    "hub_on_bushing_radial_play_mm": 0.2,
@@ -346,21 +346,21 @@
    "note": "the hub touches the bushing before its groove can pinch the wire"
   },
   "drill lock wire: bushing groove flank bearing (PPA-CF arm)": {
-   "engagement_mm": 0.65,
-   "area_mm2": 26.0,
-   "p_MPa": 3.9,
-   "SF_vs_80": 20.8
+   "engagement_mm": 0.5,
+   "area_mm2": 20.2,
+   "p_MPa": 5.0,
+   "SF_vs_80": 16.1
   },
   "drill lock wire: bushing section at the groove (round the motor's terminal space)": {
-   "area_mm2": 55.8,
-   "sigma_MPa": 1.79
+   "area_mm2": 62.8,
+   "sigma_MPa": 1.59
   },
   "drill lock wire: the wire (steel \u00d81.0, sheared along its length)": {
-   "tau_MPa": 2.4
+   "tau_MPa": 2.36
   },
   "drill lock wire: friction torque at the full 100 N (steel on PPA-CF, mu 0.2)": {
-   "T_Nm": 0.159,
-   "at_34N_Nm": 0.054,
+   "T_Nm": 0.162,
+   "at_34N_Nm": 0.055,
    "note": "only while the auger pulls; like the push on the shoulder face; the gearbox carries none of it"
   }
  }

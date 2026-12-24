@@ -1,7 +1,7 @@
 {
  "0_PLA_fit_coupon": {
-  "time_h": 3.49,
-  "grams": 67.3,
+  "time_h": 3.52,
+  "grams": 67.5,
   "supports": true,
   "errors": []
  },
@@ -19,7 +19,7 @@
  },
  "A_PPA-CF_real": {
   "time_h": 6.57,
-  "grams": 98.5,
+  "grams": 98.6,
   "supports": true,
   "errors": []
  },
@@ -36,8 +36,8 @@
   "errors": []
  },
  "E_PLA_augers": {
-  "time_h": 1.04,
-  "grams": 14.4,
+  "time_h": 1.05,
+  "grams": 14.3,
   "supports": true,
   "errors": []
  },
@@ -54,7 +54,7 @@
   "errors": []
  },
  "T_PLA_test_build": {
-  "time_h": 9.37,
+  "time_h": 9.35,
   "grams": 144.8,
   "supports": true,
   "errors": []

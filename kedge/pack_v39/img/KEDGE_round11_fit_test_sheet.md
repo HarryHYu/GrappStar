@@ -6,7 +6,7 @@ This is the first dart print. It is one plate of small test pieces. You push the
 
 | File | Material | Settings | Time, weight |
 |---|---|---|---|
-| 1_dart_fit_test_PLA.3mf | PLA | 0.2 mm layers, 100 % infill, tree supports, build plate only | about 3 h 30 min, 67 g |
+| 1_dart_fit_test_PLA.3mf | PLA | 0.2 mm layers, 100 % infill, tree supports, build plate only | about 3 h 30 min, 68 g |
 | 1_dart_fit_test_soft_pieces_TPU.3mf | TPU (the rubbery one) | 0.2 mm layers, 100 % infill, no supports, slow | about 15 min, 3 g |
 
 **How to read it.** Almost every test has three sizes. The size is the number of little notches cut in the edge: one is tight, two is what the dart uses now, three is loose. Write down 1, 2 or 3 for each letter. If none is good, write what is wrong (too tight at 3, too loose at 1). Do not file or sand anything: too tight is a result too.

@@ -3,6 +3,7 @@
 # need each other run side by side. Differences: the launcher check at the dart's TRUE place (DART_DX=0, round 10 had 8 mm of air at the pusher), the new
 # parts in check37, the key against the launcher and in the wrong socket (small_plate.py), the drills sliced in both plastics.
 #   kedge/round11/run_all39.sh [first step]     steps: 1 CAD  2 quick checks  3 long checks  4 strength, walls  5 wires  6 files and sheets  7 pictures
+#   (first step, last step. Step 6 needs the results of step 3; 5 may run beside 3; nothing big beside 4: it needs up to 12 GB)
 cd "$(dirname "$0")/.."; PY=.venv/bin/python; O=out39; K=pack_v39; H=phys39; U=pub39; FROM=${1:-1}; TO=${2:-7}
 export OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2; mkdir -p $O $K $H; say() { echo "[$(date +%H:%M)] $*"; }; on() { [ "$FROM" -le "$1" ] && [ "$TO" -ge "$1" ]; }; die() { say "STOPPED: $*"; exit 1; }
 if on 1; then say "1 CAD"; STEP=${STEP:-1} KV=v39 timeout 6000 $PY kedge_v37.py $O > $O.gen.log 2>&1 || { tail -20 $O.gen.log; die CAD; }

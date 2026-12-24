@@ -1264,9 +1264,9 @@
    "knife_clusters": []
   },
   "drill_leg_L_auger": {
-   "exposed_mm": 203.8,
-   "knife_mm": 0.5,
-   "joint_line_mm": 9.3,
+   "exposed_mm": 203.7,
+   "knife_mm": 0.6,
+   "joint_line_mm": 10.0,
    "bed_mm": 53.4,
    "clusters": [
     {
@@ -1542,13 +1542,13 @@
    ],
    "knife_clusters": [
     {
-     "mm": 0.3,
+     "mm": 0.5,
      "at": [
-      60.6,
+      60.7,
       19.1,
       2.5
      ],
-     "max_turn_deg": 142.0
+     "max_turn_deg": 130.0
     },
     {
      "mm": 0.1,
@@ -1589,9 +1589,9 @@
    "knife_clusters": []
   },
   "drill_leg_R_auger": {
-   "exposed_mm": 203.7,
+   "exposed_mm": 204.6,
    "knife_mm": 0.1,
-   "joint_line_mm": 8.1,
+   "joint_line_mm": 9.1,
    "bed_mm": 53.4,
    "clusters": [
     {
@@ -1820,6 +1820,15 @@
      "max_turn_deg": 61.0
     },
     {
+     "mm": 4.2,
+     "at": [
+      60.6,
+      -16.8,
+      4.1
+     ],
+     "max_turn_deg": 90.0
+    },
+    {
      "mm": 4.1,
      "at": [
       156.3,
@@ -1852,15 +1861,6 @@
       113.3,
       -28.6,
       14.2
-     ],
-     "max_turn_deg": 61.0
-    },
-    {
-     "mm": 3.7,
-     "at": [
-      125.3,
-      -28.6,
-      14.1
      ],
      "max_turn_deg": 61.0
     }

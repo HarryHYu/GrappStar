@@ -100,28 +100,28 @@
  "drill_leg_L": {
   "valid": true,
   "solids": 1,
-  "volume_cm3": 3.634,
+  "volume_cm3": 3.642,
   "stl_diff_pct": 0.06,
   "chamfers_mm3": 12.68
  },
  "drill_leg_L_auger": {
   "valid": true,
   "solids": 1,
-  "volume_cm3": 5.763,
+  "volume_cm3": 5.748,
   "stl_diff_pct": 0.0,
   "chamfers_mm3": 0.0
  },
  "drill_leg_R": {
   "valid": true,
   "solids": 1,
-  "volume_cm3": 3.634,
+  "volume_cm3": 3.642,
   "stl_diff_pct": 0.06,
   "chamfers_mm3": 12.68
  },
  "drill_leg_R_auger": {
   "valid": true,
   "solids": 1,
-  "volume_cm3": 5.786,
+  "volume_cm3": 5.771,
   "stl_diff_pct": 0.0,
   "chamfers_mm3": 0.0
  },

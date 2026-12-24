@@ -2,7 +2,7 @@
 
 24 December 2026. MEASURED = on the final shapes (`kedge/out39`; key and collar compared with the print files: the same), CALCULATED, GUESSED as marked. **Nothing is printed or tested.** Programs and results: `evidence/`. Only papers were changed, no shape.
 
-**Not attacked yet** (places 6 to 10 of `docs/review/attack_launcher/PLAN_DART11.md`): drill sleeve, rope post, arms, leg, nose and covers.
+Places 6 to 10 of `docs/review/attack_launcher/PLAN_DART11.md` (drill sleeve, rope post, arms, leg, nose and covers) are in the second part below.
 
 ## Faults, worst first
 
@@ -34,3 +34,51 @@
 2. **Two keys** in `round11_key_PLA`, one is the spare.
 3. **`small_plate.py`, `PLUG`:** give the test plug its two holes (1.2 x 1.2 at z -14.75 and -12.25), or the check with the cover off proves nothing.
 4. Dimple or letter on the small plate's tail cover, "TEST", so that it never looks like the real one.
+
+---
+
+# Second part: drill sleeve, rope post, arms, leg, nose and covers
+
+24 December 2026. Same marks: MEASURED (`evidence/out/swap.txt`, `turned.txt`: every part laid in the wrong place and turned every way), CALCULATED (`evidence/out/loads.txt`, from the team's own stresses), GUESSED. Nothing printed. Papers repaired, no shape changed. Look-alikes of all papers: [`LOOK_ALIKES.md`](LOOK_ALIKES.md).
+
+## Faults, worst first
+
+| | Fault | What is seen | Repair |
+|---|---|---|---|
+| **MUST 1** | **A left drill fits perfectly on the right arm** (nothing in the way). The picture sheet said "a left one does not fit on the right". Then both drills turn out of the ground, and the run sheet said: one is wrong, swap its wires. With swapped wires drilling turns each nut away from its lock, the drill comes loose from its motor | only at the motor test, by who looks at the thread | **done:** picture sheets of both darts: the drill fits, count the dimples. Run sheet: dimples first, wires last |
+| **MUST 2** | **Every old plastic part fits into the black dart** (14 of 14 kinds). A grey arm, cap or six-sided piece holds about half | colour only; nothing if the normal plastic is black too | **done:** box at the start of the run sheet: old dart and spares away, or OLD by white pen |
+| **SHOULD 3** | **The plastic dart can make the black one look better than it is.** See the table below | no | **done:** one line on the second evening's sheet and on the motor sheet |
+| **SHOULD 4** | **The rope stops the dart in flight** (knot, loop on the drum). CALCULATED, rope stiffness GUESSED: 150 to 450 N. The post reaches its limit at 124 N | maybe a crack inside the tail that nobody sees; next time the dart flies on without a rope | **done:** after a jerk look at the post, pull test again before the next shot |
+| **SHOULD 5** | **The drill's sleeve over the paperclip is the first thing to break.** Rope pull at its limit: 64 N if both drills hold, **32 N if one holds alone**. Sheets allow up to 80 N | white line at the ring | **done:** written at the bucket test, write down the last good weight. In soft soil the ground lets go before that (38 N in settled soil, CALCULATED); in hard soil with one drill it does not |
+| NICE 6 | Upper tray goes in four ways, lower one upside down, belly cover back to front | ears or tongues at the wrong end | **done** in the sheets; arrows for the next drawing |
+
+## Part by part
+
+| Part | Built wrong, how | What breaks first (CALCULATED) | Is it said before the hand does it? |
+|---|---|---|---|
+| Drill sleeve and paperclip | clip only 10 mm in; support in the groove; jumbo clip (does not fit) | sleeve ring, 32 to 64 N of rope. Clip 10 of 40 mm in: straight pull still holds, but it can walk out | yes: "until it stops, 40 mm", "pull it hard, it moves 0.5 mm" |
+| Rope post and tunnel | rope can not miss the post, there is only one way through; knot slips (GUESSED, thin slippery rope) | post 124 N black, 93 N plastic | yes: extra knot at the end, pull test 80 N. Jerk was missing |
+| Arms and stop | round shaft with its flat down: lid does not go down. Wrong arm: 139 mm3 in the way. A 1 mm stone on the stop: 4 degrees less | stop horn 208 N black, 104 N plastic: never first | yes |
+| Leg and its ring | six-sided piece turned round or not far enough: cap stays off the body. One forgotten: the other carries double and turns on its shaft | six-sided piece on the motor's shaft: 0.38 N m a side with rubbing, 0.18 without, 0.31 is asked. Wanted: it is the fuse, two spares | yes, both; leg check with 250 g on the bench |
+| Soft nose | does not go on in any other turn | comes off by a firm pull, by design | yes. Forgotten dummy: earth in the hole, said |
+| Covers | top and belly can not be exchanged; belly back to front nearly goes in | thin edges, by hand | now yes |
+
+## Can the plastic dart lead to a wrong judgement about the black one?
+
+| Try with the plastic dart | Wrong how | Why |
+|---|---|---|
+| Rope, 4 kg | **too good** | uses 43 % of the plastic post's limit; 8 kg on the black one use 65 %. The same proof would need 6 kg on plastic |
+| Paperclip ring, 2 kg along the drill | **too good** | presses the ring with 0.6 MPa. In the ground the pull comes from the side: 15 MPa at 4 kg |
+| Anything that holds in PLA | **too good** | plastic layers weld well; black nylon from a damp roll does not. Only the first black piece shows that |
+| One motor: the six-sided piece rounds off | **too bad** | black holds about twice as much there |
+| A crack from a fall or in hot sun | **too bad** | PLA is brittle and soft from 55 degrees, black nylon is neither |
+| Fit of covers, tray, leg's hole | both ways | black shrinks another way: small black piece first (`WHEN_THE_FIVE_SIZES_COME`) |
+| Arms' angle, corner, swing, order of building, drill bites or not | right | only shape counts, but the old drill has a wider thread than the new one |
+
+## Attacks that failed
+
+Hinge caps, arms, holder, leg and nose on the wrong side or turned: 31 to 1,108 mm3 in the way, they stop. Tail cover turned: 12 mm3. Lid turned: 4.6 mm3, its tongues are at the wrong end. Tail cover's screws, holder's screw: factor 21. The arms' stop is never the weakest place.
+
+## For the owner of the shapes
+
+Marks as listed at the end of `LOOK_ALIKES.md`. A thicker ring over the paperclip is not asked for: from 0.75 to 0.90 mm it gains only 3 % (`kedge/round11/checks/ring_wall.txt`).

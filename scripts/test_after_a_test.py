@@ -166,3 +166,8 @@ def test_a_scale_in_pounds(root, tmp_path):
     s = look(tmp_path, eve(2.20462, "")); assert "Ask: about 2.0 is kg" in s and "does the scale show lb?" in s
 def test_the_names_on_the_morning_page():
     t = open(REAL + "/docs/build/today_page/today.html", encoding="utf-8").read(); assert all(n in t for n in X.DONE.values())
+def test_ribs_and_bites_typed_on_the_phone(root, tmp_path):
+    for n, w in (("S8_ribs", "With ribs the cart came farther in"), ("S9_small_scoop_bites", " of 10")):
+        t = open(f"{REAL}/testkit/tests/made_up/MADE_UP_{n}.csv", encoding="utf-8").read(); d = X.run([give(tmp_path, n + ".csv", t)], root); assert "NUMBERS ARE INVENTED" in d and w in d
+def test_an_unfinished_test_gives_no_fact_to_use(root, tmp_path):
+    c, t = go(root, give(tmp_path, "a.csv", fill("salt", blocked=[340] * 7, turning=[165] * 7))); f = open(root + "/docs/report/measured/FACTS.md").read(); assert c == 0 and "**Not yet:** a result of this test" in f and "We measured this on" not in f

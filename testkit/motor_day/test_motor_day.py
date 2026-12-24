@@ -116,3 +116,8 @@ def test_half_or_silly_sizes_stop_before_anything_is_built(tmp_path, change, wor
 def test_no_pretended_motor_was_left_in_the_repository():
     fn = os.path.join(REPO, "base", "spec", "motor_measured.json")
     assert not os.path.exists(fn) or "pretend" not in open(fn).read()
+
+
+def test_the_page_is_one_page():
+    r = subprocess.run(["pdfinfo", os.path.join(HERE, "MOTOR_DAY.pdf")], capture_output=True, text=True)
+    assert "Pages:           1" in r.stdout

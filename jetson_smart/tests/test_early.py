@@ -64,3 +64,18 @@ def test_no_false_alarm_on_the_real_drives():
 def test_it_only_warns():
     e = DigInWatch().update(0, .2, 0, None)
     assert set(vars(e)) == {"warn", "lost", "why"}
+
+
+def test_it_remembers_what_is_usual_after_a_new_speed():
+    """found on real slipping wheels: after each change of speed it knew nothing for seconds, and just then the wheels dug in"""
+    def run(memory):
+        r, w, out = np.random.default_rng(3), DigInWatch(EarlyConfig(memory_s=memory)), []
+        for i in range(230):
+            t = i / 10
+            v = .2 if t < 8 else 0.0 if t < 19 else .1                           # drives, stands 11 s, goes on more slowly, digs in after 1.5 s
+            lost = float(np.clip((t - 20.5) / 1.5, 0, 1))
+            if w.update(t, v, 0.0, Motion(v * (1 - lost) * (1 + .1 * r.normal()) + .003 * r.normal(), sigma_v=.01, ok=True)).warn:
+                out.append(t)
+        return out
+    assert run(30.0) and 20.5 < run(30.0)[0] < 22.0
+    assert not run(0.0)

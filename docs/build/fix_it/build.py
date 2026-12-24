@@ -4,7 +4,7 @@ this program looks for them and stops when a paper no longer says so."""
 import base64, io, json, os, re, subprocess, sys
 from PIL import Image, ImageChops
 H = os.path.dirname(os.path.abspath(__file__)); R = os.path.abspath(H + "/../../.."); sys.path.insert(0, H)
-F = dict(GYN="git:origin/helper/anchor-tests:docs/next_version/test_days/GARDEN_DAY.md", FHP="docs/next_version/set_before/machine/FIRST_HOUR.pdf", TY="kedge/pack_v39/print_now/TRY_TODAY_small_plate.pdf", WC="kedge/pack_v39/KEDGE_round11_what_changed.pdf",
+F = dict(FHP="docs/next_version/set_before/machine/FIRST_HOUR.pdf", TY="kedge/pack_v39/print_now/TRY_TODAY_small_plate.pdf", WC="kedge/pack_v39/KEDGE_round11_what_changed.pdf",
          O1="docs/build/one_motor/ONE_MOTOR.pdf", O2="docs/build/one_motor/README.md", PD="docs/next_version/faster_print/doctor/PRINT_DOCTOR.pdf",
          WR="docs/next_version/winch_rescue/WINCH_RESCUE.pdf", WQ="docs/next_version/winch_rescue/README.md", HA="docs/next_version/winch_rescue/HANDS.md", AW="docs/review/attack_winch_rescue/ATTACK_WINCH_RESCUE.md",
          WI="firmware/dart/WIRING.md", BT="firmware/dart/BENCH_TEST.md", FM="firmware/dart/FAILURE_MODES.md", RD="firmware/dart/README.md", API="firmware/dart/API.md", KL="firmware/dart/kedge_dart/kedge_logic.h",
@@ -103,7 +103,7 @@ def main():
     used = sorted({n["pic"] for n in N.values() if n.get("pic")} | {x["pic"] for n in N.values() for x in n.get("items", []) if x["pic"]})
     P = {k: pic(k) for k in used}
     js = lambda o: json.dumps(o, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
-    t = open(H + "/page.html", encoding="utf-8").read().replace("/*TREE*/", js(dict(start="home", danger="danger", faults=faults(N, FA), same=same(), nodes=N))).replace("/*PICS*/", js(P))
+    t = open(H + "/page.html", encoding="utf-8").read().replace("/*TREE*/", js(dict(start="home", danger="danger", faults=faults(N, FA), same=same(), size={k: v[1:] for k, v in P.items()}, nodes=N))).replace("/*PICS*/", js(P))
     open(H + "/fix_it.html", "w", encoding="utf-8").write(t)
     # which questions belong to which fault: the first menu entry that leads there
     kind = dict(q="Question", s="Red page", e="Answer"); M = ["# Where every answer comes from", "",

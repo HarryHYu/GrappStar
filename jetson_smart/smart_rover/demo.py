@@ -90,7 +90,7 @@ class Demo:
         elif a.state in ("stuck", "moving"):
             self.word = a.state.upper()
         if e.warn and self.word in ("MOVING", "DIGGING IN"):     # sooner than STUCK: the way the picture moves is dropping away
-            self.word, self.why = "DIGGING IN", "it slows down although the wheels turn: stop, drive back"
+            self.word, self.why = "DIGGING IN", "it slows down although the wheels turn: stop, drive back (long grass and wind: may be wrong)"
         elif self.word == "DIGGING IN":
             self.word = "MOVING"
         if self.word == "CANNOT TELL" and a.state != "cannot tell" and m.ok:        # it sees again, but has not decided yet

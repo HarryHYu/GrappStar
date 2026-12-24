@@ -231,5 +231,14 @@ b1ed7a429147 WINCH-speed
 35514effac79 SPRING-stiff
 54acbbc6a0eb SPRING-long
 da29f0333e28 ONEMOTOR-seconds-2
+e795bb0ec1e4 GARDEN-half_way-middle
 6a875ab743d3 TWOWEIGHTS-ratio
 005ee4ce61ca TWOWEIGHTS-cup
+4b7371ac9315 RIBS-farther
+d00ba118ec05 RIBS-taped
+b434a09f34ac WHEELCHECK-wide-2
+3a1f8eeaf144 WHEELCHECK-cup-2
+f64bd4bd808a DIGIN-cup-2
+c09b9186b893 PRESSONLY-depth-A
+dc7ab501badc PRESSONLY-depth-B
+1b71666ab4b1 PRESSONLY-pairs

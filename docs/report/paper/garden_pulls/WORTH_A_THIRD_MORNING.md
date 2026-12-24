@@ -39,9 +39,11 @@ You do not have to guess which line is yours. **The first two mornings show how 
 - Everything lies ready: pieces, scale, place, two people who know the work by now.
 - A plan that was kept to the end is worth more to a judge than a lucky number.
 
-## The rule we propose, to be signed before the first pull
+## The rule, in the plan since 24 December 2026, to be signed before the first pull
 
-> **If step 1 is "not decided" and came at least half way, we pull rounds 41 to 48. If it came less than half way, we stop after round 12 and write "not decided".**
+> **If step 1 is "not decided" and came at least half way, we pull rounds 41 to 48. If it came less than half way, we stop after round 12 and write "no clear difference in this ground".**
+
+**Half way**, checked by hand: middle stick, ratio x low end of its range is 1 or more, **or** thick stick, ratio x high end is 1 or less. More in the [README](README.md).
 
 This is safe: stopping early can only take away chances for a wrong yes, never add any. It costs 8 of 100 decisions that a third morning would have brought, and saves the morning in 38 of 100 undecided gardens. **It counts only if it is signed before the first pull.** Whoever decides afterwards whether to go on, by how much they like the number, has no rule at all.
 

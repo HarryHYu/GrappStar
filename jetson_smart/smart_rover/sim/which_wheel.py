@@ -1,7 +1,9 @@
 """Which wheel for a small rover?   python3 -m smart_rover.sim.which_wheel [--json F]
 
-RULE, fitted to what others MEASURED (list MEASURED, read off their figures by eye):   push / weight = A(ribs) - B * sqrt(load)
+RULE, fitted to what others MEASURED (list MEASURED, read off their figures by eye):   push / weight = S(ribs) - B * ln(load)
    load = weight on the wheel / (weight of a litre of sand * width * diameter squared). It says how deep a wheel wants to sink, at any size.
+   First version (morning of 24 December): ten wheels, a root in place of ln, one weight wrong (4 kg, it was 6). Corrected after an attack by another
+   team, docs/next_version/wheels_first: far too dark for narrow wheels with ribs.
 Damp sand: a sticky moon soil of the same laboratory stands for it. Loose garden bed: no measurement found, GUESSED.
 How fast a wheel digs: four laboratories, which differ a lot, so a wide range. How steep a crossing is: GUESSED."""
 from __future__ import annotations
@@ -16,8 +18,12 @@ SAND = 14700.0                                                                  
 # source, diameter mm, width mm, rib height mm, N on the wheel, push / weight at about 60 % slip (tan of the slope, or pull / load)
 MEASURED = (("Harbin 2013", 315, 165, 0, 80, .19), ("Harbin 2013", 315, 165, 10, 80, .31), ("Harbin 2013", 315, 165, 15, 80, .35),
             ("Tohoku 2012", 150, 100, 0, 19.6, .18), ("Tohoku 2012", 150, 100, 5, 19.6, .27), ("Tohoku 2012", 150, 100, 15, 19.6, .36),
-            ("Tohoku 2010", 116, 100, 5, 19.6, .18), ("Tohoku 2010", 202, 50, 9, 19.6, .27), ("Tohoku 2010", 202, 100, 9, 19.6, .32), ("Tohoku 2010", 202, 150, 9, 19.6, .36))
-#            the weight in "Tohoku 2010" is not given: taken as in 2012
+            ("Tohoku 2010", 116, 50, 5, 29.4, .144), ("Tohoku 2010", 116, 100, 5, 29.4, .175), ("Tohoku 2010", 116, 150, 5, 29.4, .222),
+            ("Tohoku 2010", 202, 50, 9, 29.4, .272), ("Tohoku 2010", 202, 100, 9, 29.4, .325), ("Tohoku 2010", 202, 150, 9, 29.4, .37),
+            # four wheels behind each other, 40 mm wide. Diameter and ribs are not written there: taken from the photo
+            ("Tohoku in line", 100, 40, 3, 14.7, .233), ("Tohoku in line", 100, 40, 3, 22.1, .163), ("Tohoku in line", 100, 40, 3, 29.4, .128),
+            ("Dalhousie 2012", 200, 75, 0, 14.9, .157), ("Dalhousie 2012", 200, 75, 0, 47.9, .067), ("Dalhousie 2012", 200, 75, 0, 63.9, .026))      # at 50 % slip
+GRIP = (.385, .479, .587)                                                             # the push without any braking by the sand (from the first fit); smooth, 3 %, 10 % ribs
 WHEELS = {"narrow, smooth": (95, 14, 0.0), "narrow, low ribs": (95, 14, .03), "wide, smooth": (95, 50, 0.0), "wide, low ribs": (95, 50, .03),
           "wide, high ribs": (95, 50, .10), "big and wide, low ribs": (150, 50, .03), "big and wide, high ribs": (150, 50, .10)}
 GROUND = {"dry sand": (1.0, .25), "damp sand": (.65, .30), "loose bed": (1.3, .45)}                 # B times this, and its spread from place to place
@@ -28,14 +34,19 @@ def load(D, b, N):
 
 
 def fit(rows=MEASURED):
-    """A for no ribs, for ribs of 3 % and of 10 % of the diameter (between them a straight line), and B: least squares"""
+    """S for no ribs, for ribs of 3 % and of 10 % of the diameter (between them a straight line), and B: least squares"""
     M, y = [], []
     for _, D, b, h, N, p in rows:
-        M.append([*shape(h / D), -math.sqrt(load(D, b, N))])
+        M.append([*shape(h / D), -math.log(load(D, b, N))])
         y.append(p)
     M, y = np.array(M), np.array(y)
     c = np.linalg.lstsq(M, y, rcond=None)[0]
     return c, M @ c - y
+
+
+def push_of(D, b, ribs, N, c=None):
+    c = fit()[0] if c is None else c
+    return float(np.dot(shape(ribs), c[:3]) - c[3] * math.log(load(D, b, N)))
 
 
 def shape(r):
@@ -53,10 +64,9 @@ DIG = {0.0: (.006, 1.1), .03: (.030, .5), .10: (.050, .5)}
 
 def crossings(D, b, ribs, kg, ground, n=6000, seed=0, slope=6.0, v=.1, wheels=4, soft=1.0):
     r = np.random.default_rng(seed)
-    c = fit()[0]
     f, sd = GROUND[ground]
-    A = float(np.dot(shape(ribs), c[:3])) * np.exp(r.normal(0, .10, n))
-    roll = c[3] * math.sqrt(load(D, b, kg * 9.81 / wheels)) * f * soft * np.exp(r.normal(0, sd, n))
+    A = float(np.dot(shape(ribs), GRIP)) * np.exp(r.normal(0, .10, n))
+    roll = max(.02, float(np.dot(shape(ribs), GRIP)) - push_of(D, b, ribs, kg * 9.81 / wheels)) * f * soft * np.exp(r.normal(0, sd, n))
     dig = DIG[ribs][0] * np.exp(r.normal(0, DIG[ribs][1], n))
     wall = r.uniform(1, 2, n)                                                        # climbing out of its own hole: between sum 2 and sum 1 of point_of_no_return
     need = np.abs(np.tan(np.radians(r.normal(0, slope, n))))                         # a slope, or a soft hole that brakes as much
@@ -99,7 +109,7 @@ def main():
     p.add_argument("--json")
     a = p.parse_args()
     c, e = fit()
-    print("A smooth, 3 % ribs, 10 % ribs, B:", c.round(3), " largest error", np.abs(e).max().round(3))
+    print("S smooth, 3 % ribs, 10 % ribs, B:", c.round(3), " largest error", np.abs(e).max().round(3))
     for m, x in zip(MEASURED, e):
         print("  ", *m, "| load", round(load(m[1], m[2], m[4]), 2), "| rule", round(m[5] + x, 2))
     T = {"rule": [round(float(x), 3) for x in c], "error": round(float(np.abs(e).max()), 3), "cases": {}}

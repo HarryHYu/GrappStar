@@ -1,8 +1,8 @@
-# Is a wide wheel really better? A check on the kitchen table
+# Do ribs and width really help a wheel? A check on the kitchen table
 
-**Why:** our rule says width and height of a wheel count more than its ribs. If that is true, a big wide wheel is worth more than an anchor. If not, nobody should print one. **Nobody has tried this. It is a go or no go.** 40 to 60 minutes (a guess).
+**Why:** by our corrected rule a few millimetres of ribs keep a small rover from getting stuck better than any anchor we have drawn, and 5 cm of width helps too. If that is wrong, nobody should print wheels or ribs for it. **Nobody has tried this. It is a go or no go for ribs.** 40 to 60 minutes (a guess).
 
-**First:** evening D done (`firmware/set_before/EVENING_D.pdf`), and the ruler with motor, thread, guide and cup set up as in `DIG_IN.md`. No phone, no paper dots needed. Everything comes from the wheel test's print, `docs/next_version/wheel_test/table_plate_common_PLA.3mf`.
+**First:** evening D done (`firmware/set_before/EVENING_D.pdf`), and the ruler with motor, **pencil**, thread, guide and cup set up as in `DIG_IN.md`. No phone, no paper dots needed. Everything comes from the wheel test's print, `docs/next_version/wheel_test/table_plate_common_PLA.3mf`.
 
 **Safety:** an adult is there. Motor only from the board of evening D. **Battery out before a hand goes to the wheel.** Glasses on. Salt stays away from the boards. Do not eat it afterwards.
 
@@ -13,16 +13,16 @@
 | **T** tape | wind smooth tape round one wheel until the ribs are gone |
 | **P** plain | as printed |
 | **M** matches | glue 12 match sticks without heads across one wheel, all the same distance apart |
-| **W** wide | the plain wheel and the fourth one side by side on the shaft, one nut at each end |
+| **W** wide | the plain wheel and the fourth one side by side on the shaft, one nut at each end. A thicker bit of eraser, so that the pencil touches neither |
 
 **Do the wheel test and `DIG_IN.md` before:** the matches stay on, and that wheel is then spoiled for them.
 
-**Always 47 g on the wheel,** ruler end held as high as the rim. So for each wheel its own packet of coins. Write T, P, M, W on the packets.
+**Always 47 g on the wheel,** ruler end and pencil end held as high as the rim. So for each wheel its own packet of coins, right above the wheel. Write T, P, M, W on the packets.
 
 ## Prepare, 10 minutes
 
 1. Salt, sugar or dry sand, 4.5 cm deep. Stay with one of them. Start line 4 cm from the back wall, a tape mark at **20 cm of way**.
-2. **Find the cup with P:** begin with 6 g, cup included. Take the cup with which P stops after **5 to 12 cm**. Too far: 2 g more. Too short: 2 g less. Write it down. **From now on this cup stays for all wheels.**
+2. **Find the cup with P:** begin with 8 g, cup included. Take the cup with which P stops after **5 to 12 cm**. Too far: 2 g more. Too short: 2 g less. Write it down. **From now on this cup stays for all wheels.**
 
 ## Five rounds
 
@@ -35,19 +35,21 @@ Something went wrong (thread off, wall touched, motor stopped by itself)? Do the
 
 ## Go or no go
 
-Count two things: rounds in which **W came farther than P**, and rounds in which **M came farther than T**. Equal does not count.
+**Ribs: count the rounds in which M came farther than T.** Equal does not count.
 
 | You have | It means |
 |---|---|
-| **5 of 5 in both** | **GO.** The rule holds here. Next: measure one number at the rover, `BIG_WHEEL.md` |
-| 3 or fewer in one of them | **NO GO.** The rule is wrong, at least at this size. Print no big wheel |
-| Else | five more rounds on another day. GO only with 8 of 10 in both |
+| **5 of 5** | **GO for ribs.** Next: a ribbed ring for the wheels you have, `docs/next_version/wheels_first/RIBS.md` |
+| 4 of 5 | five more rounds on another day. GO only with 9 of 10 |
+| 3 or fewer | **NO GO.** The rule is wrong, at least at this size. Print no ribs and no big wheel |
 
-If all wheels were the same, a GO would come by luck in less than 1 of 100 tests, and if only ribs helped and not width, in 6. If our rule is right, it comes in 79 to 98 of 100 (calculated, for runs that differ by 20 to 45 %).
+By luck 5 of 5 comes in 3 of 100 tests. If the rule is right, in 90 or more of 100 (calculated, for runs that differ by 20 to 45 %).
 
-**Our guess, written before any try:** heaviest cup each wheel pulls to the end: T 2 g, P 6 g, M 10 g, W 12 g. So with your cup M and W should reach the mark, and T should hardly start.
+**Width: count the rounds in which W came farther than P.** Here the rule expects only a small difference, so five rounds decide nothing. Do ten if you have time: **8 or more: width helps too. 3 to 7: this table can't tell. 2 or fewer: width is no help,** then ribs alone.
 
-**What it can't show:** the *height* of the wheel, damp sand, a garden bed, a real rover. All four wheels are 4 cm high.
+**Our guess, written before any try:** heaviest cup each wheel pulls to the end: T 4 g, P 10 g, M 15 g, W 14 g. So T should hardly start, and M and W should come farther than P. *(First guess, the same morning, by the wrong rule: 2, 6, 10, 12.)*
+
+**What it can't show:** the height of the wheel, damp sand, a garden bed, a real rover. All four wheels are 4 cm high.
 
 <!-- BACK -->
 

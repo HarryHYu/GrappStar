@@ -29,6 +29,7 @@
    - At the end let it cool 5 to 10 minutes, then print at once, or keep it in a closed box with drying bags.
 
    **May it run alone?** The maker's pages do not say yes and do not say no. They only ask for the turn after 6 hours and gloves. My advice: only while somebody is at home and awake, a look every hour, a smoke alarm in the room, nothing else near the printer. **Never the kitchen oven or microwave**, the maker rules both out [1]. An AMS dryer may not get it fully dry [4].
+
 3. **Still wet?** Popping sounds at the nozzle, bubbles, many strings, a rough surface, holes [4]. Stop and dry again.
 4. **Plate.** Wash it with dish soap and hot water, let it dry, thin coat of glue stick. Door and lid closed. Air the room, and do not sit beside the printer.
 5. **Watch the first layers.** Bad signs: a line that does not stick or gets dragged along, gaps between lines, a corner or the brim that lifts. Stop at once, wash, glue again.
@@ -58,6 +59,8 @@ A little time, no plastic. "Generic PPA-CF" allows 6.5 mm³ a second, the maker'
 | Launcher, file 5 | 21.7 h | 19.0 h | 458 |
 | Motor parts, file 6 | 5.3 h | 4.6 h | 118 |
 | Dart, round 10 (only to compare) | 5.5 h | 5.2 h | about 81 |
+
+**File 5 on one plate is too long for one waking day. Print the three parts a, b and c instead: 6.2, 10.5 and 5.7 hours, each on its own day, started at 7 in the morning.** The long plate stays in the folder only for comparing.
 
 So if the label says **Bambu PPA-CF**, choose that name for the filament: about 3.4 hours less for files 5 and 6 together. Otherwise leave it. The money goes in a failed plate: file 5 is 458 g on one plate. That is why the 10 g piece comes first.
 

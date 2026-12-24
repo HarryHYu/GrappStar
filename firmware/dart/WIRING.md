@@ -98,7 +98,7 @@ Motors to drivers:
 - **INA219 marking.** The large resistor must read **R100** (0.1 ohm). R010 or R050 makes every current read 10 or 2
   times too low, and the motor stops would never trip: do not fit such a board.
 
-**Step B6. Battery unplugged. Find the SLP pad** (before wires 23 and 24). On each motor driver find the pad named SLP,
+**Battery unplugged. Find the SLP pad** (before wires 23 and 24; it is part of step D1 in the electronics guide, and some papers call it "step B6"). On each motor driver find the pad named SLP,
 nSLEEP or EEP. Meter on **ohms** (beep mode only catches a dead short): that pad to VM. **It must read 10 kilohm or more, or `OL`.
 Less means it is tied to the motor supply on this board: do not connect 3V3 to it.** On the Pololu layout the board pulls SLP up through a
 large resistor, which is fine; wires 23 and 24 are fitted all the same. On a generic board with a solder bridge from

@@ -8,7 +8,7 @@ on the Jetson: `python3 -m grappstar base console` in `~/GrappStar/jetson`. It s
 every event, and sends what you type: a JSON line, or a word with key=value pairs (`reel duty=0.3 until=stop`,
 `set limit_n 40`), or a bare `stop` / `estop` / `status`; `quit` ends. Only one program may
 hold the serial port: stop the operator page and the grappstar service first (`sudo systemctl stop grappstar`).
-Never move the USB plug with the battery in.
+Never move the USB plug with the battery in. In a table a long command stands on two or three lines: type it as ONE line, without a blank.
 
 @include firmware/base/BENCH_TEST.md
 

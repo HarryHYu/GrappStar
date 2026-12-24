@@ -5,7 +5,7 @@
 ## The answer
 
 1. **In dry sand: probably yes, if the front edge is about 0.3 mm thin.** By our strictest sum it then slides in 0 to 2 of 100 sands. **With the 0.5 mm of the old print files the same sum says 63 to 77.** New: [print files whose edge comes out at about 0.32 mm](../scoop_edge/EDGE.md), no filing. There it slides in 3 to 10.
-2. **That sum is too strict.** A thrown plough of 250 g went under in **20 of 20** pulls, MEASURED. The sum lets it slide in 63 to 100 of 100, unless its edge is as thin as 0.5 mm. Weighed with this, our unfiled scoops slide in about 4 to 8 of 100.
+2. **That sum is too strict.** A plough of 250 g, made to be launched, went under in **20 of 20** pulls, MEASURED. (Pulls, not throws: how it lay before is not written.) The sum lets it slide in 63 to 100 of 100, unless its edge is as thin as 0.5 mm. Weighed with this, our unfiled scoops slide in about 4 to 8 of 100.
 3. **58 / 32 / 10 stays.** It already counts 15 of 100 slides. We keep 15, because nobody has measured so light a blade.
 4. **For a scoop laid out by hand the question can go away: press its nose 2 to 3 cm into the sand.** On the sand morning do **not** press: there we want to know if it bites alone.
 

@@ -62,8 +62,9 @@ def bottles():
         w = lathe("water_in", [(0.01, 2), (30, 2), (39, 7), (40.6, 14), (40.6, 60), (38, 66), (40.6, 72), (40.6, 175), (38, 181), (40.6, 187), (40.6, 214), (32, 243), (15, 268), (0.01, 268)], water)
         o_.visible_shadow = False
         for q in (o_, c, w): q.matrix_world = Matrix.Translation((-0.150, y * D.MM, z * D.MM)) @ Matrix.Rotation(math.pi / 2, 4, "Y")
-    for x in (-72.0, 62.0):                                                           # tied on
-        loop_([(x, -87, 59), (x, -87, 105), (x, -66, 143), (x, -36, 196), (x, 0, 220), (x, 36, 196), (x, 66, 143), (x, 87, 105), (x, 87, 59)], 1.3, twine)
+    def arc(cy, cz, a0, a1): return [(cy + 43.4 * math.cos(t), cz + 43.4 * math.sin(t)) for t in np.radians(np.linspace(a0, a1, 14))]
+    way = [(-87.0, 59.0)] + arc(-42.5, 102.5, 180, 150) + arc(0.0, 176.0, 150, 30) + arc(42.5, 102.5, 30, 0) + [(87.0, 59.0)]     # tied on: tight over the outside of all three
+    for x in (-72.0, 62.0): loop_([(x, y, z) for y, z in way], 1.3, twine)
 
 
 def sand_mat():

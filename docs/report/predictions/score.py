@@ -9,6 +9,12 @@ import csv, math, os, re, statistics as st, sys
 H = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(H+"/../../.."); sys.path[:0] = [H, ROOT+"/testkit"]
 sys.path.append(ROOT+"/docs/next_version/anchor_tests"); import garden_analyse as garden, collect
 THREE, PLAN, CART = ("thick stick", "long screw", "middle stick"), 12, ("cart locked", "cart free", "cart turned")
+def whole_cart(t, sel, what):
+    """the cart in the sand: only its own whole rounds, not the locked cart beside the scoop and not what was left of a spoiled round"""
+    if "one scoop" in sel.values() or "cart half speed" in sel.values() or what.startswith("half"): return t
+    ok = lambda r: (r["end"] or "").strip().lower() in ("out", "limit"); by = {}; [by.setdefault(r["round"], {}).setdefault(r["piece"].strip().lower(), []).append(ok(r)) for r in t if (r["end"] or "").strip()]
+    cart = {n: {k: any(v) for k, v in q.items() if k in CART} for n, q in by.items() if "one scoop" not in q and set(q) & {"cart free", "cart turned"}}; kinds = {k for q in cart.values() for k in q}
+    return [r for r in t if r["piece"].strip().lower() not in CART or r["round"] in cart and all(cart[r["round"]].get(k) for k in kinds)]
 def early(t, src, pieces, soil, over=False):
     """before the planned number of rounds nothing is compared: 12 pulled in the same garden ground, at least 8 of them whole, 6 with the cart in the sand (5 when the morning was over, line "# ended: dry sand"), 5 with the scoop"""
     ok = lambda r: (r["end"] or "").strip().lower() in ("out", "limit"); P = [dict(round=int(r["round"]), piece=r["piece"].strip().lower(), end=(r["end"] or "").strip().lower()) for r in t if (r["round"] or "").strip().isdigit() and (soil is None or r["soil"].strip().lower() == soil) and (r["end"] or "").strip()]
@@ -47,6 +53,7 @@ class Data:
         if src in ("garden", "sand"):
             t = s.garden if src == "garden" else s.sand; soil = sel.get("soil")
             if not t: return None, False, 0
+            if src == "sand" and soil is None: t = whole_cart(t, sel, what)
             pieces = [sel[k] for k in ("piece", "a", "b") if k in sel] or ["cart turned"] + ["cart free"]*(what == "free by turned"); mine = [r for r in t if r["piece"].strip().lower() in pieces and (soil is None or r["soil"].strip().lower() == soil)]
             if mine and early(t, src, pieces, soil, s.over): return None, False, len({r["round"] for r in mine})
             by = lambda c, p: pulls(t, c, p, soil); A, B = "kg_first_5cm", "kg_60_to_120cm"

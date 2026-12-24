@@ -815,8 +815,8 @@ def _stage4_pictures(P, img):
     K.shots([(k, v, col.get(k, "#999999")) for k, v in F.items() if not k.startswith(("launch_dart", "winch"))] + extra[:1],
             [vf := K.view(img("feet.jpg"), (0, 190, dz + 30), 430, 62, 20, w=1200, h=760, fov=25)])
     bx, by = 0.5 * (D.BRG_X[0] + D.BRG_X[1]), 140.0 + D.FOOT_Y1 + 3.0
-    K.label_view(vf, [("bridge", (1080, 230), (bx, by, dz + 18)), ("low step", (140, 640), (0.5 * (D.STEP_X[0] + D.STEP_X[1]), 185, dz + 2)),
-                      ("screw", (330, 90), (D.FOOT_SCREWS_X[0], 184, dz + 6))], size=24)
+    K.label_view(vf, [("bridge", (1080, 220), (bx, by, dz + 18)), ("low step", (140, 640), (0.5 * (D.STEP_X[0] + D.STEP_X[1]), 185, dz + 2)),
+                      ("screw", (330, 90), (D.FOOT_SCREWS_X[0], 184, dz + 6))], size=50)                # large: the same picture is small in BOOK_1
     K.shots([(k, v, col.get(k, "#999999")) for k, v in F.items() if not k.startswith(("winch",))], [vs := K.view(img("spring.jpg"), (90, 95, 110), 820, -62, 24, w=1300, h=850, fov=25)])
     K.label_view(vs, [("pin", (900, 60), _mid(F, "launch_pin_gate_r")), ("pin", (170, 330), _mid(F, "launch_pin_yoke_r")), ("spring", (560, 90), _mid(F, "launch_spring_r_2")),
                       ("bumper", (980, 700), _mid(F, "launch_bumper_r")), ("fork of the yoke", (210, 130), [q + o for q, o in zip(_mid(F, "launch_pin_yoke_r"), (0, 22, 0))])], size=24)
@@ -829,8 +829,8 @@ def _stage4_pictures(P, img):
     at = lambda u, y, z=w: tf.apply(R, [[u, y, z]])[0]
     K.shots([(k, v, col.get(k, "#999999")) for k, v in G2.items()] + [("bar", bar, "#d01818"), ("ink", ink, "#202020")],
             [vm := K.view(img("mark.jpg"), at(um[0] - 2.0, 24.0), 235, 96, 52, w=1300, h=640, fov=25)])
-    K.label_view(vm, [("front window", (120, 330), at(0.5 * sum(D.SAFE_U2), D.Y1W, 41.0)), ("line 1", (560, 600), at(um[0] + 0.4, D.Y1W - 1.0)), ("front edge of the yoke", (1080, 60), at(D.L(P)["u_c_home"] - 0.985 * D.L(P)["stroke"], 24.0, w + 8.0)),
-                      ("red bar in the rear window", (190, 560), at(0.5 * sum(D.SAFE_U), D.Y1W + 22.0, 46.0))], size=26)
+    K.label_view(vm, [("front window", (180, 410), at(0.5 * sum(D.SAFE_U2), D.Y1W, 41.0)), ("line 1", (645, 600), at(um[0] + 0.4, D.Y1W - 1.0)), ("front edge\nof the yoke", (1130, 80), at(D.L(P)["u_c_home"] - 0.985 * D.L(P)["stroke"], 24.0, w + 8.0)),
+                      ("red bar in the\nrear window", (200, 560), at(0.5 * sum(D.SAFE_U), D.Y1W + 22.0, 46.0))], size=48)
     K.label_view(vb, [("red safety bar", (900, 790), tf.apply(R, [[-140.0, 90.0, 42.0]])[0]), ("yoke, drawn back", (1080, 200), _mid(G, "launch_carriage_yoke")), ("front window", (900, 110), tf.apply(R, [[0.5 * sum(D.SAFE_U2), D.Y1W, 41.0]])[0])], size=24)
 
 

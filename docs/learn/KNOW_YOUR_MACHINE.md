@@ -19,7 +19,7 @@ A study guide for the student who builds GrappStar. When you have worked through
 | calculated | worked out by hand or by a simulation from other numbers | the throw of 4.8 m |
 | guessed | nobody knows yet; a sensible number was put in so that the sums can go on | the strength of the wiper motor, 6 N m |
 
-**Nothing has been shot and no drill has been in soil yet.** So nearly every number here is calculated, and some of them stand on guesses. Say that before anybody asks.
+**Nothing has been shot and no drill has been in soil yet.** So nearly every number here is calculated, and some of them stand on guesses. Say that before anybody asks. **"What it does" in this guide always means: what it is drawn to do.**
 
 ### Who made what
 
@@ -33,7 +33,7 @@ Most of the drawings, the programs, the simulations and the texts of this projec
 
 A small rover stands on a steep or soft slope. Its wheels spin and dig themselves in. Pushing harder makes it worse, because the ground under the wheels is what gives way.
 
-The machine on its back helps in another way. It throws a dart on a thin line up to about 5 m ahead. The dart turns itself the right way up and turns two drills into the soil. Now the line is tied to the ground, not to the wheels. The winch winds the line in, and the rover climbs along it. Then the drills turn backward, the dart lets go, the winch fetches it home, and the machine can throw again.
+The machine on its back is meant to help in another way. It should throw a dart on a thin line up to about 5 m ahead. The dart should turn itself the right way up and turn two drills into the soil. Then the line is tied to the ground, not to the wheels. The winch should wind the line in, and the rover climb along it. Then the drills should turn backward, the dart let go, and the winch fetch it home for the next throw. By our own sums the weak step is the drills: in most garden soil they will not get in (part 7).
 
 Keep two ideas in mind: **the anchor comes back by itself**, and **one single motor draws, shoots and winds**. Do not say that it is the first of its kind (part 8 tells you why).
 
@@ -41,7 +41,7 @@ Keep two ideas in mind: **the anchor comes back by itself**, and **one single mo
 
 If you know this table by heart, you can answer most questions. Each step has to work before the next one can.
 
-| Step | What happens | How the machine knows that it worked | Size |
+| Step | What should happen | How the machine would know that it worked | Size, calculated |
 |---|---|---|---|
 | 1 Point | the rail cannot turn, so the whole rover is pointed at the target | the rover's camera | rail always at 34 degrees |
 | 2 Draw | the motor turns forward in 24 small steps; after each one it turns back a little and winds up loose line | it counts bumps on a gear and watches the current | 9.7 mm a step, about 60 s in all |
@@ -50,7 +50,7 @@ If you know this table by heart, you can answer most questions. Each step has to
 | 5 Fly | the drum is free, the line runs out behind the dart | video, tilt sensor in the dart | about 1 s |
 | 6 Look | the rover computer judges the ground from the dart's video; a person decides | a score from 0 to 100 | GO from 60 on |
 | 7 Stand up | the leg swings out and rolls the dart onto its belly | the tilt sensor feels which way is down | mostly 9 s, at worst 18 s |
-| 8 Drill | the arms go down while the drills turn; the winch pulls very gently | the current of the drill motors | tips 46.5 mm deep |
+| 8 Drill | the arms go down while the drills turn; the program asks the winch for a very gentle pull | the current of the drill motors | tips 46.5 mm deep, if the soil lets them in |
 | 9 Test | the winch pulls with 15 N for 2 s | the line must not come in | 15 N is like 1.5 kg on a string |
 | 10 Tow | the winch pulls the rover toward the dart | the motor's current shows the pull | 40 N, never over 50 N |
 | 11 Let go | the drills turn backward, the arms fold up | drill current, tilt | |
@@ -89,17 +89,17 @@ Glasses for everybody, an adult there, nobody in front, nobody within 5 m to the
 
 **What they do.** Each drill is a printed screw, 16 mm thick, with its own motor inside. The two turn opposite ways, so that their twists cancel and the dart does not roll over. The arms swing down by about 50 degrees, and the tips point down and **back** toward the rover, like a tent peg.
 
-**Why this way.** The pull tries to open the arms even further. There each arm meets a hard step in the frame, and this step carries the load. At 75 N each step takes about 197 N, because the finger on the arm sits only 14.7 mm from the axle: 197 N x 0.0147 m = 2.9 N m on each side. The small motor that swings the arms then carries nothing.
+**Why this way.** The pull tries to open the arms even further. There each arm meets a hard step in the frame, and this step carries the load. At 75 N each step takes about 197 to 199 N, because the finger on the arm sits only 14.7 mm from the axle: 197 N x 0.0147 m = 2.9 N m on each side. The small motor that swings the arms then carries nothing.
 
 **What was tried and dropped.** First the drills swept sideways through the soil: that needed about 3.8 N m in moist loam, and the motor can give 0.21. Then thick drills with the motors inside: they might not have come out again. Then slim ones with the tips pointing **forward**: the pull went into the arm motor, 0.9 N m, four times too much. Now the arms are turned round and the load sits on solid plastic.
 
-**What could go wrong.** Only the weight of the dart and a gentle pull of the line press the tips down, 1 to 2 N for each drill. On a dry crust the tips will just scratch. Harder soil is not simply better: the drills may stop half way. Then the arms do not reach their steps, and the pull lands on the small motor after all. In that case let go and throw again. A drill that jams on a stone can even look like a drill that is fully in. Only the test pull shows the truth.
+**What could go wrong.** Only the weight of the dart presses the tips down. By our sums that is about 26 g on each drill, and about 47 g with the long leg out in front, which the program does not do yet. A gentle pull of the line would help a little more, but the winch cannot hold so gentle a pull. So in most garden soil the drills will not get in (part 7), and on a dry crust the tips will just scratch. Harder soil is not simply better: the drills may stop half way. Then the arms do not reach their steps, and the pull lands on the small motor after all. In that case let go and throw again. A drill that jams on a stone can even look like a drill that is fully in. Only the test pull shows the truth.
 
 ### The leg
 
 **What it does.** The dart can land on its belly, its side or its back. The leg lies along its top. It swings out through 178 degrees, pushes against the ground and rolls the dart over. Then it folds back. A worm gear holds it without current.
 
-**Why this way.** Older darts had a kick leg with a third drill in front. They could not get onto their belly alone. The new leg has one job only. In our computer simulation the dart got up after 1409 of 1410 landings on smooth ground, level or sloping by up to 15 degrees, on loam and on sand, also from flat on the back. It was not tested with a real dart yet.
+**Why this way.** Older darts had a kick leg with a third drill in front. They could not get onto their belly alone. The new leg has one job only. In our computer simulation the dart got up after 1409 or 1410 of 1410 landings on smooth ground, level or sloping by up to 15 degrees, on loam and on sand, also from flat on the back. It was not tested with a real dart yet.
 
 **What could go wrong.** The little socket between motor and leg is the part that breaks first (safety factor 0.78 without friction, 1.24 with it). It is meant to break first, because it is quick to print and change. On clods, in furrows and on slopes of 20 degrees and more the simulated dart fails more often, and a line that pulls stops it. Grass and roots are not in the simulation at all.
 
@@ -131,7 +131,7 @@ A small computer board with WiFi, two motor drivers (each can run two motors bot
 
 **Why this way.** Springs can be tried one at a time: one for the first shots, three for the full throw. The rail stands at 34 degrees and cannot move. An older launcher could aim up and down, and needed a second motor, 202 printed pieces and about 213 hours of printing. The student threw that out. The price of the fixed angle is small: the best angle would throw less than 10 cm further.
 
-**What could go wrong.** The strength of the springs is a guess until they are weighed. The rubber rings get about 400 N in one hit, perhaps 510. And there is **no gentle way back**: once the springs are drawn, only a shot empties the launcher, with the motor or with the hand crank.
+**What could go wrong.** The strength of the springs is a guess until they are weighed. By our sums the rubber rings get about 400 N in one hit, perhaps 510. And there is **no gentle way back**: once the springs are drawn, only a shot empties the launcher, with the motor or with the hand crank.
 
 ### The big gear with the missing teeth
 
@@ -188,7 +188,7 @@ It goes through a window in both walls of the rail, just in front of the drawn y
 
 | ![Motor](../report/fig/fig06_motor.jpg "56 mm") | ![Launcher from behind](../report/fig/fig07_launcher_rear.jpg "56 mm") |
 |---|---|
-| Cut through the motor unit. The old output shaft does not turn any more, the white nylon wheel inside does. So the power is taken from this wheel. The loose ring forgives a mistake of 1.5 mm. | From behind. Three equal gears carry the turning from the main gear back to the drum. Before, one wheel of 195 mm did this and wobbled. An odd number of gears keeps the direction. |
+| Cut through the motor unit. The old output shaft does not turn any more, the white nylon wheel inside does. So the power is taken from this wheel. The loose ring forgives a mistake of 1.5 mm. | From behind. Three equal gears carry the turning from the main gear back to the drum. In an older drawing one wheel of 195 mm did this, and it looked likely to wobble. An odd number of gears keeps the direction. |
 
 **The fuse.** Two bits of 1.75 mm printer filament hold the small gear on the motor's shaft. They should break at about 10 N m on the main shaft, 2.6 times what the draw needs. If something jams, a bit of filament breaks and not the machine.
 
@@ -389,7 +389,7 @@ Judges trust people who know what their machine cannot do. Learn this part best.
 
 ### What is real
 
-Early experiments with ropes and small reels by hand. Small prints of dart and launcher. The motors and the current sensor of an older dart on a breadboard. The wiper motor, changed to two wires, running on its driver. The first full size plastic dart, with a list of its faults. The rover camera, calibrated. The radio and the cable, tested with bare boards.
+Early experiments with ropes and small reels by hand. Small prints of dart and launcher. The motors and the current sensor of an older dart on a breadboard. The wiper motor, changed to two wires, running on its driver. The first full size plastic dart, its parts tried for fit, with a list of its faults. The second one, printed, not put together yet. The rover camera, calibrated. The radio and the cable, tested with bare boards.
 
 ### A simulation gives back what you put in
 
@@ -506,7 +506,7 @@ Short on purpose. Yours should be longer and in your own words.
 
 **Level 1**
 
-1. It throws an anchor ahead, the anchor holds in the soil, and the winch pulls the rover to it.
+1. It should throw an anchor ahead, the anchor should hold in the soil, and the winch should pull the rover to it.
 2. The launcher one, the dart four: arms, leg, two drills.
 3. 34 degrees, always.
 4. About 5 m, calculated.
@@ -540,9 +540,9 @@ Short on purpose. Yours should be longer and in your own words.
 29. The sled, the springs and the drum move too, and friction takes some.
 30. The line rubs and brakes, about 0.46 N.
 31. Loam sticks together. Dry sand only has its weight.
-32. The line presses the tips against the soil. Too much pull makes them skate.
+32. A gentle pull should press the tips into the soil. Too much makes them skate, and by our sums the winch cannot hold so gentle a pull.
 33. The line then bends steeply over the front and would push the sled off its place.
-34. The big wheel wobbled. Three small ones on firm posts do not; an odd number keeps the direction.
+34. The big wheel looked likely to wobble in the drawing. Three small ones on firm posts should not; an odd number keeps the direction.
 35. The pull never has to cross a screw, a joint or glue.
 36. It needs much room and must not block the orders.
 37. After each step the loose line is wound up, and the program can check.

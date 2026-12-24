@@ -18,7 +18,7 @@ The launcher changed a little while the pictures were being made. i_build_launch
 | launcher_motor.jpg | The launcher from the motor side, with its gears. |
 | winch.jpg | The winch with the line on its drum, close up. |
 | next_ways.jpg | Three drawings for the page "What comes next": the garden kit for the screw, the scoop, the light launcher. Drawn by `src/ways/export.py` and `src/ways/render.js` from the teams' own drawings. Nothing of it is built. |
-| flight.jpg | The dart in the air, as calculated, seen from the front, the line behind it and the launcher on the ground below. The camera flies along, so the field is blurred. The far part of the line is drawn thicker so that you can still see it. |
+| flight.jpg, flight_tall.jpg | The dart in the air, as calculated, seen from the front, the line behind it and the launcher on the ground below. The camera flies along, so the field is blurred. The far part of the line is drawn thicker so that you can still see it. |
 | drills.jpg | How it should look: the dart in the soil from the side, with its leg swung over. |
 | dart_studio.jpg | The dart alone, folded the way it should fly. |
 | dart_table.jpg, dart_table_tall.jpg | Every piece of the plastic dart on a workbench, with the tools of one evening. Scene: `src/dart_table.py`. Nothing on the table is a photo. |
@@ -89,7 +89,7 @@ On 24 December 2026 every word in a film was read again: calculated, printed, me
 | rough_cut_4_minutes.mp4 | 5 to 15 | Our idea: it throws a small anchor on a rope. The anchor drills itself in. Then a winch pulls. | The idea: a small anchor, thrown on a rope. It should drill in, then a winch should pull |
 | rough_cut_4_minutes.mp4 | 15 to 18 | What we built | What is printed, what is drawn |
 | rough_cut_4_minutes.mp4 | 38 to 58 | Then the leg turns it over. The launcher: springs throw the dart, the winch winds the rope in. | The leg should turn it over. The launcher, a drawing: springs should throw, a winch should pull |
-| rough_cut_4_minutes.mp4 | 167 to 175, the picture what_works.png | Throw a scoop | Throw a scoop: holds 1 time in 7, by our sums. The picture itself has to be drawn again |
+| rough_cut_4_minutes.mp4 | 167 to 175, the picture what_works.png | Throw a scoop | Throw a scoop, by our sums it holds after only 12 to 17 of 100 throws. The picture is drawn again since 24 December, the film still shows the old one |
 | rough_cut_4_minutes.mp4 | 195 to 205 | We set the goals, made the choices, printed the parts and built them. | By hand: printing, cleaning and fitting the parts |
 | rough_cut_55_seconds.mp4 | 4 to 13 | GrappStar throws an anchor on a rope. It drills in. A winch pulls the rover out. | The idea: an anchor, thrown on a rope. It should drill in, and a winch should pull |
 | rough_cut_55_seconds.mp4 | 47 to 51 | We print and test. An AI tool drew and calculated. | By hand: printing, tests. AI tool: drawings, sums. |

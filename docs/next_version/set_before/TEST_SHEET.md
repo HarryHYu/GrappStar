@@ -10,7 +10,7 @@
 
 **You need:** luggage scale, kitchen scale, ruler, cord, 9 screws M3 x 8. For part 2 also: the board of evening D with the spare drill motor (`firmware/set_before/EVENING_D.pdf`, finished and tried: 8.0 V, fuse, stops by itself), a second person for its button, 2 brass inserts, a 1.5 litre bottle, a 1 kg stone. How it goes together: `KIT.md`.
 
-**Safety:** glasses on. No cable, no pipe: An adult has opened byda.com.au and shows the spot, 1 m away from any likely line. 6 to 10 in the morning or after 4, hat, water. Keep fingers and hair away from the turning screw. **An adult is there when the motor runs. Plug out before a hand goes to the screw.** **Pull with 5 kg at most, with the long point 3 kg: the plastic can snap.** Nobody in line with the pull.
+**Safety:** glasses on. No cable, no pipe: The cable plans are there (byda.com.au) and an adult shows the spot, 1 m away from any likely line. 6 to 10 in the morning or after 4, hat, water. Keep fingers and hair away from the turning screw. **An adult is there when the motor runs. Plug out before a hand goes to the screw.** **Pull with 5 kg at most, with the long point 3 kg: the plastic can snap.** Nobody in line with the pull.
 
 **Part 1, by hand, 30 minutes, settled garden soil (not dug, no thick grass).** **Press only as hard as your own rover can: 0.6 kg for a 2 kg rover, 0.9 kg for 3 kg, 1.5 kg for 5 kg.** Learn on the kitchen scale how that feels. Handle on, press, turn **right** until it goes no deeper, 13 turns at most. **Write how deep it is.** **Pull the screw at the depth it reached,** as in steps 3 and 4. 3 screws, new spot each time.
 

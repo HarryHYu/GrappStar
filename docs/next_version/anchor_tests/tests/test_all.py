@@ -88,7 +88,8 @@ def test_every_stick_and_screw_carries_its_name_and_the_stop_of_the_form():
 def test_evening_chart(tmp_path):
     """one page, and it stands on the prediction"""
     from pypdf import PdfReader; p = PdfReader(K + "/EVENING_CHART.pdf").pages; assert len(p) == 1; t = p[0].extract_text()
-    for w in ("What the garden day will show", "stop 15", "stop 5", "stop 6", "MIDDLE", "10 or more of 12"): assert w in t, w
+    for w in ("What the garden day will show", "stop 15", "stop 5", "stop 6", "MIDDLE", "10 or more of 12", "After day one: no answer"): assert w in t, w
+    assert "6 of 6" not in t
     import evening_chart as E
     for _, k, stop in E.MAIN + E.LATER: assert P["pieces"][k]["loam_settled"]["best"] / 9.81 < stop, k
 def test_extras_are_never_missed(tmp_path):

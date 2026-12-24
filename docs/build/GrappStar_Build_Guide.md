@@ -4,7 +4,7 @@ One guide from parts to first mission: print, wire, flash, calibrate, test. Ever
 wiring step starts with the battery unplugged.
 
 
-Built 2026-12-24 19:01 Sydney time from commit `58fd0538`.
+Built 2026-12-24 19:35 Sydney time from commit `5c07c8ff`.
 
 
 How to use it: read section 1 and 2 first, then work through the "Order of work" list in section 1. Where a section
@@ -3054,9 +3054,16 @@ What is on the page (layout may differ a little from this list):
 - **The line under STOP** always says what happens now and what to do next. White: nothing moves. Yellow: something moves, or a
   question is open. Red: the launcher is loaded, or nobody knows. The button to press next has a yellow ring.
 - Set the phone to never lock its screen: a locked phone has no STOP button. Page and phone need no internet.
-- **The phone goes away in the middle** (battery, WiFi, pocket): nothing stops by itself. The step that runs (cock, anchor, tow, retrieve) goes on to its end, then
-  the mission waits at its next question. So open the page on a second phone or the window on the Jetson's monitor before you start: each of them has a STOP that
-  works at once. Two phones may be open: the first answer to a question counts, a second start is refused.
+- **The phone goes away in the middle** (locked, no WiFi, battery, another app in front): a choice under **Target and settings**, and the page says it before the
+  mission starts. **Stop at once** is set: every motor stops (a locked phone: at once, a lost WiFi: within 3 seconds), the gearbox holds the line, and the mission asks
+  Retry or Abort. Only an answer moves something again. It counts for the page that pressed the last button: another open page that nobody watches does not keep the
+  motor running. **Finish the step, then wait** is the old way: only with a second phone or the window on the Jetson's monitor open, and somebody at it.
+- **What stopping costs.** A WiFi gap of 3 seconds ends a pull that was going well; Retry goes on from there. While the launcher is being drawn it stays half drawn: treat it
+  as loaded. A dart stopped in the middle of its anchoring holds badly. The run back to rest after a shot is not stopped: it ends by itself in the safe state.
+- **On a slope the rover then hangs on the line.** Stopping does not let go: the motor is off and the gearbox holds (firmware/base/PROTOCOL.md; not tried on a real slope).
+  Calculated, without friction: a 5 kg rover on 20 degrees pulls with 17 N, a 15 kg rover with 50 N. The line holds only as well as the dart does, so nobody stands below the
+  rover or beside the tight line. Block the wheels first, then go to the page. Release and Retrieve let the line go loose: never before the wheels are blocked.
+- **STOP on a bad line**: `jetson/STOP_TABLE.md` shows what still moved, and for how long, with late, doubled and lost messages.
 - A film you started with **Record** ends by itself when less than 0.5 GB is free on the disk.
 
 Security note: the page needs no setup. The server puts a fresh session token into the page each time it

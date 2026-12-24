@@ -1,44 +1,43 @@
-# Only 40 minutes at the beach: five pulls
+# Little time at the beach: five pulls
 
-**This gives a hint, never an answer.** For the answer you need morning 1 of `SAND_DAY.pdf`. **Everything here is calculated or guessed, nobody has pulled.** The question: does a stuck 5 kg cart come out easily when its wheels turn slowly?
+**This gives a hint, never an answer.** For the answer you need morning 1 (thin folder, page 12). **Calculated and guessed, nobody has pulled.** The question: is a machine that pulls out a stuck 3 kg rover still possible? We ask it with a 5 kg cart whose wheels a helper turns slowly. **Time: 40 minutes for the pulls, 10 for the rest (a guess).** Wheels without spokes need tape and much longer: not today.
 
-**Why these five?** Turned wheels are the question that decides most in our plan. Locked wheels in between show that the cart was really stuck. The scoop waits: it needs 4.4 hours of printing.
+**Where this page and pages 11 or 12 differ, today this page wins:** TURNED comes first, the sticks stay on, all pulls are 4 cm long, and no middle number is taken.
 
-## At home, the day before
+## Some days before
 
-- [ ] Cart, load 5 kg, sticks tied on, dry run, helper's push looked up in the table: page 11 of the thin folder. No dry run? Add 0.7, our guess, and write "guess" beside the result.
-- [ ] Scale checked: 2 litres of water show ______ (about 2.0 kg), and the number falls again.
-- [ ] The owner says yes, and that no pipe or cable lies there. An adult comes and stays.
-- [ ] Bring: cart, load, pins, scale, cord 2 m from loop to loop (no nylon), small towel for the cord, light towel for shade, spade, ruler, stick with a mark at 40 cm, phone and stand, this page **and pages 2, 11 and 12 of the thin folder**, pen, **glasses for both**, closed shoes, hat, sun cream, water.
+- [ ] An adult asks the owner, and for the cable plans at byda.com.au. **No pipe, no cable where we dig: the owner or byda.com.au says so. No answer yet: no pulls.**
+- [ ] The evening before: page 11, with the same helper as tomorrow, **an adult.** Cart and load together 5 kg. **Leave the sticks tied on.** Helper's push from the table: ______ kg (no dry run: 0.7 and "guess"). 2 litres on the scale show ______ (about 2.0 kg). Lift them a little: the number must fall.
+- [ ] Bring: cart, load, pins, spare string, scale, 2 m of **your 1 mm line (no nylon, no elastic)**, small towel for the cord, light towel for shade, spade, ruler, phone and stand, this page, pages 2, 11 and 12, pen, **glasses for both**, closed shoes, hat, sun cream, water.
 
-## At the beach (times are guesses)
+## At the beach, between 6 and 10 in the morning
 
-1. **5 minutes.** Look for glass. Dig one hole: dry sand 18 cm deep? No: another place or another day.
-2. **35 minutes, five pulls, in this order: TURNED, LOCKED, TURNED, LOCKED, TURNED.** Each in fresh sand, loosened 20 cm deep, 40 cm from the last. Fill each hole right after its pull. **The sticks stay on all the time: to 10 o'clock, then pins in, then dig in to the axles.** TURNED: pins out just before the pull. LOCKED: pins stay in.
-3. **Both kinds the same way: count to four, pull 4 cm, write the highest kg.** (Here LOCKED gets only 4 cm too, else it has more way to grow.) TURNED: the helper brings the sticks to 2 o'clock while you count.
-4. **Stop a pull: turned at 6 kg, locked at 15 kg,** or when the rear wheels lift or something cracks. Glasses on. Towel over the cord. Nobody in line with it: who pulls stands beside it, the helper kneels behind the cart and to one side. Never wrap it round a hand. All others 3 m away. The cart feels warm? Into the shade. Last pull at 10.
-5. **Spoiled?** The helper leaned or was too slow, a stone, something slipped: write S, do the same kind once more. **You need three good T and two good L.** Out of time before that? Stop, no hint, do morning 1 another day. Never hurry a pull.
+1. **Not at 35 °C or more, in rain, wind or thunder.** Look for glass. Dig one hole: dry sand 18 cm deep? No: another place or another day.
+2. **Five pulls: TURNED, LOCKED, TURNED, LOCKED, TURNED.** Each in fresh sand, loosened 20 cm deep, 40 cm beside the last hole. Sticks to 10 o'clock, pins in, dig in to the axles. TURNED: pins out just before the pull. LOCKED: pins stay in, the helper lets go of the sticks. Film: ruler beside a front wheel for 3 seconds, then the scale.
+3. **You count aloud "one, two, three, four", and pull 1 cm with each number.** TURNED: the helper brings the sticks to 2 o'clock in the same time. Write the highest kg.
+4. **Stop: turned at 6 kg, locked at 15 kg,** or when the rear wheels lift, something cracks or the cord frays, or somebody shouts stop. At a stop number write it and "limit": the pull counts.
+5. **Glasses on. Towel over the cord. Nobody in line with it:** you stand beside it, the helper kneels behind the cart, to one side. Never wrap it round a hand. All others 3 m away. The cart feels warm? Into the shade.
+6. **Spoiled?** Helper leaned or was too slow, stone, something slipped: cross it out so that one can still read it, and do the same kind again, box 6 or 7. No third try. **Never hurry a pull.** At 10 o'clock stop. Fill every hole, take everything home.
 
-| Date ____________ | 1 TURNED | 2 LOCKED | 3 TURNED | 4 LOCKED | 5 TURNED |
-|---|---|---|---|---|---|
-| Highest kg on the scale | | | | | |
-| Helper's push, once for each T | + | no | + | no | + |
-| Together, kg | | | | | |
+| Date ____________ | 1 T | 2 L | 3 T | 4 L | 5 T | 6 again | 7 again |
+|---|---|---|---|---|---|---|---|
+| Highest kg on the scale | | | | | | | |
+| Together, kg (T: add the push. L: the same number) | | | | | | | |
 
-## What you may say
+## Does this day count? Look here first
 
-| Your three T, push added | You may say | Your one next step |
-|---|---|---|
-| **All three under 2.1 kg** | "In three pulls it looked possible" | Do morning 1 as planned |
-| **All three over 2.9 kg** | "In three pulls it looked too hard" | Do not print the big scoop yet. Do morning 1 first |
-| **Anything else** | "Three pulls did not show it" | Do morning 1 as planned. This comes often, and it is fine |
+**Three good T, two good L, and both L 2.1 kg or more** (less: the cart was hardly stuck, a guess of ours). Else say only: "The day did not count, because ..."
 
-**One L under 2.1 kg?** Then the cart was hardly stuck: no hint (a guess of ours, not a rule of others). **Both L higher than all three T?** Then you may also say: "The locked cart needed more in every pull, in the first 4 cm." If both kinds were really the same, luck would show this on 1 of 10 days.
+## What you may say. Use the line "Together"
 
-**How good is the hint?** Of 100 such days (calculated): when the truth is clear, 1.0 or 4.0 kg, it points the right way in 90 to 99. When the truth is our guess, 1.7 kg, in 57, and in 43 it says nothing. It points to the wrong side in almost none. When the truth lies on the line, 2.5 kg, it says nothing in 92.
+| Your three T | You may say |
+|---|---|
+| **All three under 2.1 kg** | "In three pulls it looked possible" |
+| **All three over 2.9 kg** | "In three pulls it looked too hard" |
+| **Anything else** | "Three pulls did not show it." This comes often, and it is fine |
 
-## What you may not say
+**Both L higher than all three T?** Then also: "The locked cart needed more in every pull, in the first 4 cm." If both kinds were the same, luck would show this on 1 of 10 days. **The one next step is always the same: do morning 1 as planned.** Print nothing and give up nothing because of these five.
 
-- Not "we proved", not "it works", no "times as much". Not one word about the scoop, damp sand, the way after the first 4 cm, or a real rover with motors.
-- **Never mix these five with the numbers of morning 1.** They have another order. They stay on this page, also when they look bad.
-- Not five more pulls because the hint was "nothing". Then do the real morning.
+**How good is the hint?** Calculated, if single pulls differ by about 24 to 35 % and our guess of the helper's push is right: when the truth is far from the line (1.0 or 4.0 kg), it points the right way on 73 to 99 of 100 days. At our guess, 1.7 kg, on 46 to 57, else it says nothing. On the line, 2.5 kg, it says nothing on 91 or 92.
+
+**What you may not say:** not "we proved", not "it works", no "times as much". Not one word about the scoop, damp sand, the way after 4 cm, or a real rover with motors. **Never mix these five with the numbers of morning 1.** They stay on this page, also when they look bad.

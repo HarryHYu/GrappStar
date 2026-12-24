@@ -43,17 +43,35 @@ def test_wheels_off_at_once_then_back_and_free(seed):
     assert all(s.v == 0 for u, s in st if t <= u < t + .95)              # it waits with the wheels off
     assert min(s.v for _, s in st) == -bo.rule.back_speed                # slowly
     end = st[-1][1]
-    assert end.state == B.FREE and end.v == 0 and end.came_m >= .15
+    assert end.state == B.FREE and end.v == 0 and end.came_m >= .30 and end.bad == 0
 
 
 @pytest.mark.parametrize("seed", range(5))
-def test_gives_up_after_a_fixed_number_of_turns(seed):
+def test_two_pushes_for_nothing_then_off_for_good(seed):
     m = B.PretendMotors()
     st = play(World(False, seed), B.BackOut(m))
     end = st[-1][1]
-    assert end.state == B.GAVE_UP and end.v == 0 and "did not come out" in end.say
-    assert .5 <= end.turns < .6
-    assert m.v == 0 and [v for v, _ in m.log] == [.2, 0.0, -.05, 0.0]    # forward, off, back, off: nothing else
+    assert end.state == B.GAVE_UP and end.v == 0 and "Call a person" in end.say and end.pushes == end.bad == 2
+    assert [v for v, _ in m.log] == [.2, 0.0, -.04, 0.0, -.04, 0.0]      # forward, off, push, off, push, off: nothing else
+    rim = sum(-s.v * .1 for _, s in st if s.v < 0)
+    assert .079 < rim < .09                                              # never more than two short pushes of 4 cm
+
+
+def test_it_comes_a_little_then_sticks():
+    class Half(World):
+        def speed(self, t, v):
+            return super().speed(t, v) if v >= 0 or self.y > -.12 else 0.0
+    w = Half(True)
+    bo = B.BackOut(B.PretendMotors())
+    old = w.speed
+
+    def speed(t, v):
+        x = old(t, v)
+        w.y += x * .1 if v < 0 else 0
+        return x
+    w.speed = speed
+    end = play(w, bo)[-1][1]
+    assert end.state == B.GAVE_UP and end.bad == 2 and .08 < end.came_m < .16 and end.pushes >= 4
 
 
 def test_the_driver_cannot_drive_on_after_the_warning():
@@ -63,7 +81,7 @@ def test_the_driver_cannot_drive_on_after_the_warning():
 
 
 def test_blind_or_a_person_stops_it():
-    st = play(World(True), B.BackOut(B.PretendMotors()), blind_from=8.0)
+    st = play(World(True), B.BackOut(B.PretendMotors()), blind_from=7.0)
     assert st[-1][1].state == B.GAVE_UP and "can't see" in st[-1][1].say and st[-1][1].v == 0
     bo = B.BackOut(B.PretendMotors())
     play(World(True), bo, seconds=8.2)
@@ -90,27 +108,27 @@ def test_it_goes_back_along_the_same_curve():
         if s.state == B.BACK:
             break
     assert s.state == B.BACK
-    s = bo.update(9.6, .2, .1, Motion(0, 0, sigma_v=.02, ok=True))
-    assert s.v == -.05 and s.w == pytest.approx(-.025)
+    s = bo.update(i / 10 + .1, .2, .1, Motion(0, 0, sigma_v=.02, ok=True))
+    assert s.v == -.04 and s.w == pytest.approx(-.02)
 
 
 def test_another_rule_can_be_put_in():
     class Rocking(B.Rule):
-        def speed(self, trial, seconds):
-            return .04 if seconds % 1 < .5 else 0.0
-    st = play(World(False), B.BackOut(B.PretendMotors(), Rocking(turns=.3)), seconds=40)
-    assert {round(s.v, 2) for _, s in st} == {.2, 0.0, -.04} and st[-1][1].state == B.GAVE_UP
+        def speed(self, seconds):
+            return .03 if seconds % 1 < .5 else 0.0
+    st = play(World(False), B.BackOut(B.PretendMotors(), Rocking(bad_pushes=3)), seconds=40)
+    assert {round(s.v, 2) for _, s in st} == {.2, 0.0, -.03} and st[-1][1].pushes == 3 and st[-1][1].state == B.GAVE_UP
 
 
 @pytest.mark.parametrize("pull_back,end", [(True, "FREE"), (False, "GIVE UP")])
 def test_the_show_on_the_table(pull_back, end):
     """pictures, not numbers: push, shake on the spot, then pull back or not"""
     c, d, y, r, words, off = Clip(3), demo.Rescue(.415, 10), 0.0, np.random.default_rng(2), [], None
-    for i in range(170):
+    for i in range(230):
         t = i / 10
         y += .012 if t < 6 else 0
         if pull_back and d.word == "BACKING OFF":
-            y -= .005
+            y -= .006
         sh = .5 if t >= 6 else .05
         out = d.step(c.picture(y, *r.normal(0, sh, 3)), t)
         words.append(d.word)

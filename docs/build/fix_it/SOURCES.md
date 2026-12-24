@@ -1583,7 +1583,7 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 | `sr_lay2` | Answer: Look at roll, plate and nozzle | base/print_sets/ready/HOW_TO_OPEN_AND_PRINT.pdf page 1 | It must feed the main nozzle. |
 |  |  | base/print_sets/ready/HOW_TO_OPEN_AND_PRINT.pdf page 1 | Textured PEI Plate, or yours |
 |  |  | base/print_sets/ready/HOW_TO_OPEN_AND_PRINT.pdf page 1 | The roll must be dry. |
-| `sr_fall` | Question: Are the other pieces on the plate good? | docs/next_version/faster_print/PRINT_THESE_NEXT.pdf page 2 | The screws stand straight, no layer |
+| `sr_fall` | Question: Are the other pieces on the plate good? | docs/next_version/faster_print/PRINT_THESE_NEXT.pdf page 2 | All stand straight, no layer splits |
 | `sr_fall1` | Answer: Keep them. You do not need the plough yet | docs/next_version/anchor_tests/GARDEN_PULL_TEST.md:71 | **Later, rounds 26 to 30 or more:** plate and ploughs, best in sand. |
 |  |  | docs/next_version/anchor_tests/GARDEN_PULL_TEST.md:15 | **brim 5 mm**, **no supports** |
 |  |  | docs/next_version/anchor_tests/GARDEN_PULL_TEST.md:16 | Never mix the two in one test. |
@@ -1596,7 +1596,8 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 |  |  | docs/build/START_HERE.md:56 | with a sharp knife |
 |  |  | docs/next_version/test_days/SAND_DAY_PLAN.md:8 | file both front edges thin from below |
 | `sr_time` | Question: Is it more than a quarter away from the sheet? | docs/next_version/faster_print/PRINT_THESE_NEXT.pdf page 2 | Time or grams more than a quarter off? Stop, send a photo. |
-|  |  | docs/next_version/faster_print/PRINT_THESE_NEXT.pdf page 1 | about 5.6 hours, 205 g of PLA |
+|  |  | docs/next_version/faster_print/PRINT_THESE_NEXT.pdf page 1 | about 2.9 hours, 110 g of PLA |
+|  |  | docs/next_version/faster_print/PRINT_THESE_NEXT.pdf page 2 | 176 minutes (2 h 56), 95 g, PLA |
 |  |  | docs/next_version/faster_print/PRINT_THESE_NEXT.pdf page 2 | up to a third less time, the same grams |
 | `sr_timey` | Answer: Do not print yet | base/print_sets/ready/HOW_TO_OPEN_AND_PRINT.pdf page 1 | If not: close without saving, open the file again. |
 |  |  | docs/next_version/faster_print/PRINT_THESE_NEXT.pdf page 2 | Time or grams more than a quarter off? Stop, send a photo. |
@@ -1714,32 +1715,34 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 |  |  | docs/next_version/set_before/machine/FIRST_HOUR.md:55 | It needs more than 200 g to turn |
 | `fs_o` | Answer: Write the highest kg, also when it is small | docs/next_version/set_before/machine/FIRST_HOUR.md:5 | At 0.9 kg only about 1 of 10 holds 2.5 kg. |
 |  |  | docs/next_version/set_before/machine/FIRST_HOUR.md:45 | **Needed pull: 2.5 kg for a 3 kg rover, 1.8 kg for a 2 kg rover.** |
-|  |  | docs/next_version/set_before/machine/FIRST_HOUR.md:24 | **Tries 10 to 12: hole first.** |
+|  |  | docs/next_version/set_before/machine/FIRST_HOUR.md:5 | **With the hole:** nearly all the way in, and about 7 of 10 hold it. |
 | `fs_r` | Question: Are you sure that it is a stone or a root? | docs/safety/SMALL_TESTS_CARD.md:47 | **You hit something that is not a stone:** let go |
 | `fs_ry` | Answer: It counts as it is. Write stone beside it | docs/next_version/set_before/machine/FIRST_HOUR.md:15 | A stone counts as it is: the rover would have met it too. |
 |  |  | docs/next_version/anchor_tests/GARDEN_PULL_TEST.md:72 | Stone, or a piece broke: the **whole round** again, new number. |
 | `fs_b` | Answer: Stop. Do not pull this screw again | docs/next_version/set_before/machine/FIRST_HOUR.md:21 | At 3 kg stop and write "3+". |
 |  |  | docs/next_version/set_before/machine/FIRST_HOUR.md:7 | `FIRST_HOUR_plate_PLA.3mf`, 46 minutes, 21 g |
-| `rp_rim` | Question: Is it still in the first 20 minutes? | docs/next_version/faster_print/print_these_next/00_READ_THIS_FIRST.pdf page 3 | Look three times: after 20 minutes, after 2 hours, at the end. |
+| `rp_rim` | Question: Is it still in the first 20 minutes? | docs/next_version/faster_print/print_these_next/00_READ_THIS_FIRST.pdf page 3 | Look three times: after 20 minutes, after 1 hour, at the end (2 h 50). |
 | `rp_rim1` | Answer: Stop, wash the plate, start again | docs/next_version/faster_print/print_these_next/00_READ_THIS_FIRST.pdf page 3 | wash the plate with dish |
 |  |  | docs/next_version/faster_print/print_these_next/00_READ_THIS_FIRST.pdf page 3 | soap, dry it, start again. |
 | `rp_rim2` | Question: Does the piece still stand firm? | docs/next_version/faster_print/print_these_next/00_READ_THIS_FIRST.pdf page 3 | The piece stands firm? Let it run. |
 | `rp_rim3` | Answer: Let it run | docs/next_version/faster_print/print_these_next/00_READ_THIS_FIRST.pdf page 3 | The piece stands firm? Let it run. |
 |  |  | docs/next_version/faster_print/print_these_next/00_READ_THIS_FIRST.pdf page 3 | A foot that is a little bent is fine. |
 | `rp_skip` | Answer: Skip this one piece, the others go on | docs/next_version/faster_print/print_these_next/00_READ_THIS_FIRST.pdf page 3 | Skip means: stop one piece, the others go on. Look for "Skip Objects" on the printer's screen or in the phone app. |
-|  |  | docs/next_version/faster_print/print_these_next/00_READ_THIS_FIRST.pdf page 3 | Print only what is missing: open file 01 again, click each piece you do not need, press Delete, slice. |
+|  |  | docs/next_version/faster_print/print_these_next/00_READ_THIS_FIRST.pdf page 3 | Print only what is missing: open the file again, click each piece you do not need, press Delete, slice. |
+|  |  | docs/next_version/faster_print/print_these_next/00_READ_THIS_FIRST.pdf page 3 | The first garden day does not need any of them. |
 | `rp_sp` | Question: Do the threads come from one piece only? | docs/next_version/faster_print/print_these_next/00_READ_THIS_FIRST.pdf page 3 | tweezers, the nozzle is very hot. |
 |  |  | docs/next_version/faster_print/print_these_next/00_READ_THIS_FIRST.pdf page 3 | Fine hairs on the soft |
 | `rp_sp1` | Answer: Threads out with tweezers, skip that piece | docs/next_version/faster_print/print_these_next/00_READ_THIS_FIRST.pdf page 3 | Pieces without threads are good. |
 | `rp_sp2` | Answer: Stop the print | docs/next_version/faster_print/print_these_next/00_READ_THIS_FIRST.pdf page 3 | clean the plate, start |
-|  |  | docs/next_version/faster_print/print_these_next/00_READ_THIS_FIRST.pdf page 3 | The small plate is whole after 1 hour |
+|  |  | docs/next_version/faster_print/print_these_next/00_READ_THIS_FIRST.pdf page 3 | The small plate is whole after 45 |
+|  |  | docs/next_version/faster_print/print_these_next/00_READ_THIS_FIRST.pdf page 3 | a print that stops before leaves nothing whole |
 | `rp_step` | Answer: Stop. Those pieces are weak at the step | docs/next_version/faster_print/print_these_next/00_READ_THIS_FIRST.pdf page 3 | Do not pull a stick or screw with a step: it is weak |
-|  |  | docs/next_version/faster_print/print_these_next/00_READ_THIS_FIRST.pdf page 3 | Pieces that end below the step are good. |
+|  |  | docs/next_version/faster_print/print_these_next/00_READ_THIS_FIRST.pdf page 3 | Stop, start again. Nothing is whole yet. |
 | `rp_tip` | Question: Is only the very tip gone? | docs/next_version/faster_print/print_these_next/00_READ_THIS_FIRST.pdf page 3 | Only the tip gone? |
 | `rp_tip1` | Answer: File it sharp and write it down | docs/next_version/faster_print/print_these_next/00_READ_THIS_FIRST.pdf page 3 | sharp and write it down. |
 |  |  | docs/next_version/faster_print/print_these_next/00_READ_THIS_FIRST.pdf page 3 | Hold the thick end, never the thread. |
 | `rp_tip2` | Answer: Print that one again | docs/next_version/faster_print/print_these_next/00_READ_THIS_FIRST.pdf page 3 | Broken in the thread? Print |
-|  |  | docs/next_version/faster_print/print_these_next/00_READ_THIS_FIRST.pdf page 3 | One of the three takes 1 h to 1 h |
+|  |  | docs/next_version/faster_print/print_these_next/00_READ_THIS_FIRST.pdf page 3 | One piece of 01a takes 1 h to 1 h |
 | `e2_co` | Answer: Count it. Four times on each side | docs/build/dart_one_evening/SECOND_EVENING.pdf page 1 | never catches |
 |  |  | docs/build/dart_one_evening/SECOND_EVENING.pdf page 1 | important ones first. Tired after number 5? Stop there and send it. A bad answer is a good one: it costs a line in the drawing |
 | `e2_hx` | Answer: Write falls out. The hole gets smaller in the drawing | docs/build/dart_one_evening/SECOND_EVENING.pdf page 1 | falls out by itself |

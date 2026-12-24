@@ -337,7 +337,7 @@ python3 -m grappstar dart release           # release sequence
 python3 -m grappstar dart flightlog         # download the last flight log
 ```
 
-Dart keys (firmware v5.1): `1` pods down, `!` pods up, `2` righting leg out (over the nose), `@` leg back (fold), `3` drills in,
+Dart keys (firmware v5.2): `1` pods down, `!` pods up, `2` righting leg out (over the nose), `@` leg back (fold), `3` drills in,
 `#` drills out. Quote the symbols in the shell, e.g. `dart key '!' --hold 1.0`. `4` and `$` do nothing: `no foot on this dart`.
 
 ### Tell the Jetson how the IMU sits in the dart

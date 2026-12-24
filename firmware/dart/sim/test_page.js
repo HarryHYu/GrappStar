@@ -101,6 +101,7 @@ async function settle(q = 'kick_pos=0&deploy_pos=0') {
 // ---------------------------------------------------------------------------------------------------- page helpers
 async function button(name) {
   const b = page.getByRole('button', { name, exact: true });
+  await b.scrollIntoViewIfNeeded();
   const box = await b.boundingBox();
   assert(box, 'no button ' + name);
   return { x: box.x + box.width / 2, y: box.y + box.height / 2 };
@@ -393,6 +394,9 @@ async function check7(note) {
   assert(/^(IDLE|ARMED|FLIGHT|LANDED|ANCHORING|ANCHORED|RELEASING|FAULT)\b/.test(first), 'no phase on the status line');
   assert(s.includes('INA219 ok'), 'status line lacks "INA219 ok"');
   assert(s.includes('BNO085 ok'), 'status line lacks "BNO085 ok"');
+  const big = await page.textContent('#n');          // one plain sentence on top: what to do now
+  note('big line: ' + JSON.stringify(big));
+  assert(big.length > 10 && big.length < 140 && !big.includes('\n'), 'no short plain sentence on top');
 }
 
 // v4.1: video buttons switch D10, the status line shows battery, orientation and video
@@ -401,6 +405,7 @@ async function check9(note) {
   try {
     const ms = await waitPage(async () => { const t = await statusLine(); return { ok: /^NO ANSWER for \d+ s/.test(t) && /OLD/.test(t) && /rail/.test(t), last: t }; }, 6000, 'NO ANSWER');
     note(`said so after ${ms} ms`);
+    assert(/^NO LINK for \d+ s.*OLD/.test(await page.textContent('#n')), 'the big line does not say that the numbers are old');
   } finally { sim.kill('SIGCONT'); }
   await waitPage(async () => { const t = await statusLine(); return { ok: !/NO ANSWER/.test(t) && /^IDLE/.test(t), last: t }; }, 5000, 'live status again');
 }

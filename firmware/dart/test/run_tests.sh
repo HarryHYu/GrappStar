@@ -25,6 +25,11 @@ for ep in "8 4748 4747" "3 741 740" "5 6168 6167" "1 1774 1773" "3 5452 5451" "8
   if ! ./fuzz_logic $ep > out/fuzz_replay.log 2>&1; then tail -30 out/fuzz_replay.log; echo "FUZZ REPLAY FAILED ($ep)"; exit 1; fi
 done
 echo "fuzz replays of past failures: PASS"
+# v5.2: RELEASE pressed at any moment of a mission (also after a restart, weak battery, a stone), switch off and on
+for leg in "" 1; do
+  if ! env RELEASE=1 ${leg:+LEG=1} ./fuzz_logic 1 4000 > out/fuzz_release.log 2>&1; then tail -30 out/fuzz_release.log; echo "FUZZ RELEASE-AT-ANY-MOMENT FAILED (leg=$leg)"; exit 1; fi
+done
+echo "RELEASE at any moment: PASS"
 python3 - <<'PY'
 import json, glob, sys
 bad = 0

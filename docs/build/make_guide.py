@@ -913,7 +913,7 @@ Never: the motor's green wire connected; a plug pulled with the battery in (only
     dart_pins = first_table_after("firmware/dart/WIRING.md", r"^Pin map")
     dart_md = f"""# Dart XIAO ESP32S3 wiring cheat sheet
 
-**Power loop plug out before any wire moves or USB goes in.** Dart v37, firmware v5.1. Full wire list with lengths:
+**Power loop plug out before any wire moves or USB goes in.** Dart v37, firmware v5.2. Full wire list with lengths:
 `kedge/pack_v38/wire_cut_list.csv`. LEFT = your left when the nose points at you.
 
 {dart_pins or placeholder("firmware/dart/WIRING.md", "fw-dart")}

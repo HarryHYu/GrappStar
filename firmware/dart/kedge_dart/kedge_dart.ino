@@ -283,15 +283,18 @@ int resetFault() {
 }
 
 const char PAGE[] PROGMEM = R"HTML(<!doctype html><html><head><meta name=viewport content="width=device-width,initial-scale=1">
-<title>KEDGE</title><style>body{font:15px Arial;margin:16px;background:#111;color:#eee}button{font:15px Arial;padding:14px;margin:4px;min-width:120px;touch-action:none;user-select:none;-webkit-user-select:none}
-#s{font:13px monospace;white-space:pre-wrap;background:#222;padding:8px}pre{background:#222;padding:8px;height:30vh;overflow:auto}a{color:#8cf}</style></head><body><h3>KEDGE dart v)HTML" KEDGE_FW_NUMBER R"HTML( (v37)</h3>
+<title>KEDGE</title><style>body{font:17px Arial;margin:12px;background:#fff;color:#000}button{font:bold 18px Arial;padding:20px 8px;margin:4px;flex:1 1 40%;color:#000;background:#e8e8e8;border:2px solid #000;border-radius:8px;touch-action:none;user-select:none;-webkit-user-select:none}
+#b{display:flex;flex-wrap:wrap}button.stop{order:-1;flex-basis:100%;background:#c00;color:#fff;font-size:28px}#n{font:bold 22px Arial;border:4px solid #000;border-radius:8px;padding:10px;margin:8px 4px}#n.bad{background:#fd0}#r{font:bold 18px Arial;color:#b00;margin:4px}
+#s{font:14px monospace;white-space:pre-wrap;background:#eee;padding:8px}#s.old{color:#888;text-decoration:line-through}pre{background:#eee;padding:8px;height:20vh;overflow:auto;font-size:13px}a{color:#00c}</style></head><body><h3>KEDGE dart v)HTML" KEDGE_FW_NUMBER R"HTML( (v37)</h3>
 <p>Hold a key or button to run, release to stop. 1/! pods  2/@ leg  3/# drills  space STOP  a auto  r release  A arm. <a href=/flightlog download=flightlog.json>flight log</a></p>
-<div id=b></div><div id=s></div><pre id=o></pre><script>
+<div id=n class=bad>Waiting for the dart...</div><div id=r></div><div id=b></div><div id=s></div><pre id=o></pre><script>
 const o=document.getElementById('o'),S=document.getElementById('s');const held=new Map();
 function add(x){if(x){o.textContent+=x;o.scrollTop=1e9}}
 let N=0;const busy={};const P=Math.random().toString(36).slice(2,8);
-function send(c,keep){const n=++N;if(c!==' '&&busy[c])return;busy[c]=1;const ac=new AbortController();const to=setTimeout(()=>ac.abort(),300);
-fetch('/key?c='+encodeURIComponent(c)+'&ms=350&n='+n+'&p='+P+(keep?'&keep=1':''),{signal:ac.signal}).then(r=>r.text()).then(add).catch(()=>{}).finally(()=>{clearTimeout(to);busy[c]=0})}
+const NB=document.getElementById('n'),R=document.getElementById('r');let rt=0;function tell(t){R.textContent=t;clearTimeout(rt);rt=setTimeout(()=>R.textContent='',8000)}
+const TAP={a:'AUTO',r:'RELEASE',A:'arm / disarm'};   // one tap starts something: wait longer for one bar of WiFi, and say when it did not arrive
+function send(c,keep){const n=++N;if(c!==' '&&busy[c])return;busy[c]=1;const ac=new AbortController();const to=setTimeout(()=>ac.abort(),TAP[c]?2500:300);
+fetch('/key?c='+encodeURIComponent(c)+'&ms=350&n='+n+'&p='+P+(keep?'&keep=1':''),{signal:ac.signal}).then(r=>r.text().then(t=>{add(t);if(!r.ok)tell('Not done: '+t.split('\n')[0]);else if(TAP[c])R.textContent=''})).catch(()=>{if(TAP[c])tell('No answer to '+TAP[c]+': look at the big line. Nothing moving? Tap it again.')}).finally(()=>{clearTimeout(to);busy[c]=0})}
 setInterval(()=>{for(const c of held.values())send(c)},150);   // several keys can be held at once (e.g. 2 and 3)
 function hold(id,c){if(held.has(id))return;held.set(id,c);send(c)}
 function release(id){if(!held.has(id))return;held.delete(id);if(!held.size)send(' ',1)}   // keep=1: stop the motors, stay armed
@@ -307,12 +310,32 @@ addEventListener('contextmenu',e=>e.preventDefault());
 const L=[['1','pods down'],['!','pods up'],['2','leg out'],['@','leg back'],['3','drills in'],['#','drills out']];
 const B=document.getElementById('b');for(const [c,n] of L){const x=document.createElement('button');x.textContent=n;
 x.tabIndex=-1;const id='btn'+c;x.onpointerdown=()=>hold(id,c);x.onpointerup=()=>release(id);x.onpointerleave=()=>release(id);x.onpointercancel=()=>release(id);B.appendChild(x)}
-for(const [c,n] of [[' ','STOP'],['a','AUTO anchor'],['r','RELEASE'],['A','arm / disarm'],['i','current'],['b','attitude']]){const x=document.createElement('button');x.textContent=n;x.tabIndex=-1;x.onclick=()=>{if(c===' ')stop();else send(c);x.blur()};B.appendChild(x)}
+for(const [c,n] of [[' ','STOP'],['a','AUTO anchor'],['r','RELEASE'],['A','arm / disarm'],['i','current'],['b','attitude']]){const x=document.createElement('button');x.textContent=n;x.tabIndex=-1;if(c===' ')x.className='stop';x.onclick=()=>{if(c===' ')stop();else send(c);x.blur()};B.appendChild(x)}
 for(const [v,n] of [['1','video on'],['0','video off']]){const x=document.createElement('button');x.textContent=n;x.tabIndex=-1;x.onclick=()=>{fetch('/video?on='+v).then(r=>r.text()).then(add).catch(()=>{});x.blur()};B.appendChild(x)}
+const FAULT={LOW_RAIL:'Battery too weak: charge it. Then press STOP, then RELEASE.',BROWNOUT:'Battery or plug: charge, push the plug in. Then STOP, then RELEASE.',
+DRILL_JAM:'A drill is stuck: STOP, tap "drills out" a few times, then RELEASE.',PODS_JAM:'An arm is stuck: STOP, free it by hand, then RELEASE.',KICK_JAM:'The leg is stuck: STOP, free it by hand, then RELEASE.',
+NOT_UPRIGHT:'It cannot turn onto its belly: pull it home and shoot again.'};
+function what(j){const q=j.seq,w=j.warnings,idle=j.phase==='IDLE'||j.phase==='LANDED';
+if(j.fault)return FAULT[j.fault]||'Fault '+j.fault+': press STOP and look. Still there: pull the power plug, check the wires.';
+if(j.phase==='FLIGHT')return 'IN FLIGHT: stay back and wait.';
+if(j.phase==='RELEASING')return 'Letting go: wait. Do not pull the rope yet.';
+if(j.phase==='ANCHORING')return 'Drilling in: hands and rope away. Keep this page open. STOP stops it.';
+if(j.restarted_in_flight)return 'It restarted in flight: look at it, then STOP, RELEASE, AUTO.';
+if(j.link_stopped)return 'It stopped because the WiFi was lost. Stay close, then press AUTO or RELEASE.';
+if(!j.ina_ok||!j.imu_ok)return 'A sensor is missing: do not shoot. Pull the plug and check the wires.';
+if(j.armed)return 'ARMED for the shot: do not touch it. Stay back.';
+if(j.phase==='ANCHORED')return j.ground==='in'&&j.arms_on_stops?'Arms are down. Nobody by the rope, then pull gently and watch. 4 kg (40 N) at most.':j.ground==='not_in'?'NOT in the ground: press RELEASE and shoot somewhere else.':'Not sure it holds: pull only gently by hand, or press RELEASE.';
+if(q==='released')return w.includes('pods_time_limit')||w.includes('leg_jam')?'Released, but LOOK: arms and leg folded? If not, press RELEASE again.':'Released: now you can pull it home.';
+if(j.rest_s)return 'Drill motors hot: wait '+j.rest_s+' s before AUTO. RELEASE works.';
+if(j.batt==='critical')return 'Battery empty: RELEASE if it is in the ground, then charge it.';
+if(q==='aborted')return 'Stopped. Look at the dart, then press AUTO or RELEASE.';
+if(j.phase==='LANDED')return 'It has landed: press AUTO anchor, or RELEASE to pick it up.';
+return idle?'Ready. Before a shot press "arm / disarm". In the ground already: AUTO anchor.':'Look at the dart, then press STOP.'}
 let heard=Date.now(),polling=0,last='';   // no answer for 2 s: say so, never show old lines as if they were live
-setInterval(()=>{const q=(Date.now()-heard)/1000;if(q>2)S.textContent=`NO ANSWER for ${q.toFixed(0)} s: is this device still on the WiFi KEDGE? The lines below are OLD.\n`+last;
+setInterval(()=>{const q=(Date.now()-heard)/1000;if(q>2){S.className='old';NB.className='bad';NB.textContent=`NO LINK for ${q.toFixed(0)} s: all below is OLD. Come closer (never in front of the rope) and hold the phone up. A motor will not stop? Pull the power plug.`}
+if(q>2)S.textContent=`NO ANSWER for ${q.toFixed(0)} s: is this device still on the WiFi KEDGE? The lines below are OLD.\n`+last;
 if(polling)return;polling=1;const ac=new AbortController();const to=setTimeout(()=>ac.abort(),1500);
-fetch('/status',{signal:ac.signal}).then(r=>r.json()).then(j=>{heard=Date.now();S.textContent=last=`${j.phase}${j.fault?' '+j.fault:''}   ${j.seq}${j.leg_front?'\ndrills: LEG OUT IN FRONT first':'\ndrills: leg folded (as before)'}${j.rest_s?'\nDRILL MOTORS RESTING: '+j.rest_s+' s':''}${j.link_stopped?'\nSTOPPED, heard nothing for 3 s, in: '+j.link_stopped+'. Press AUTO or RELEASE to go on.':''}${j.restarted_in_flight?'\nRESTARTED IN FLIGHT: look, then STOP, RELEASE, AUTO':''}${j.moving?'   ANCHOR MOVING':''}\nrail ${j.rail_V} V  ${j.current_mA} mA (peak ${j.peak_mA})  roll ${j.roll}  pitch ${j.pitch}  ${j.accel_g} g\nINA219 ${j.ina_ok?'ok':'MISSING'}  BNO085 ${j.imu_ok?'ok':'MISSING'}  ${j.armed?'ARMED':''}\nbattery ${j.batt} ${j.batt_V} V  ${j.orient} (tilt ${j.tilt_deg})${j.phase==='ANCHORED'?'\n'+({in:'ARMS DOWN, NOT PULLED YET (looks in)',not_sure:'NOT SURE it is in the ground: '+j.ground_why,not_in:'NOT IN the ground: '+j.ground_why}[j.ground]||'ground not known')+'\narms '+(j.arms_on_stops?'on their stops':'NOT on their stops, or not known: pull gently'):''}  video ${j.video?'on':'off'}${j.warnings.length?'\nWARNING '+j.warnings.join(', '):''}\nlast: ${j.event}`}).catch(()=>{}).finally(()=>{clearTimeout(to);polling=0})},400);
+fetch('/status',{signal:ac.signal}).then(r=>r.json()).then(j=>{heard=Date.now();S.className='';NB.textContent=what(j);NB.className=j.fault||j.restarted_in_flight||j.link_stopped||j.phase==='FLIGHT'||j.armed?'bad':'';S.textContent=last=`${j.phase}${j.fault?' '+j.fault:''}   ${j.seq}${j.leg_front?'\ndrills: LEG OUT IN FRONT first':'\ndrills: leg folded (as before)'}${j.rest_s?'\nDRILL MOTORS RESTING: '+j.rest_s+' s':''}${j.link_stopped?'\nSTOPPED, heard nothing for 3 s, in: '+j.link_stopped+'. Press AUTO or RELEASE to go on.':''}${j.restarted_in_flight?'\nRESTARTED IN FLIGHT: look, then STOP, RELEASE, AUTO':''}${j.moving?'   ANCHOR MOVING':''}\nrail ${j.rail_V} V  ${j.current_mA} mA (peak ${j.peak_mA})  roll ${j.roll}  pitch ${j.pitch}  ${j.accel_g} g\nINA219 ${j.ina_ok?'ok':'MISSING'}  BNO085 ${j.imu_ok?'ok':'MISSING'}  ${j.armed?'ARMED':''}\nbattery ${j.batt} ${j.batt_V} V  ${j.orient} (tilt ${j.tilt_deg})${j.phase==='ANCHORED'?'\n'+({in:'ARMS DOWN, NOT PULLED YET (looks in)',not_sure:'NOT SURE it is in the ground: '+j.ground_why,not_in:'NOT IN the ground: '+j.ground_why}[j.ground]||'ground not known')+'\narms '+(j.arms_on_stops?'on their stops':'NOT on their stops, or not known: pull gently'):''}  video ${j.video?'on':'off'}${j.warnings.length?'\nWARNING '+j.warnings.join(', '):''}\nlast: ${j.event}`}).catch(()=>{}).finally(()=>{clearTimeout(to);polling=0})},400);
 </script></body></html>)HTML";
 
 void sendResult(const char* why) {

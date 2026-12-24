@@ -1,4 +1,4 @@
-# KEDGE dart bench test (firmware v5.1, dart v37)
+# KEDGE dart bench test (firmware v5.2, dart v37)
 
 Goal: every motor turns the right way and stops on its own, both sensors work, the current limits are real numbers, the
 dart rights itself from its back and its sides, and one full anchor and release runs on soil. About 1 hour.
@@ -18,10 +18,10 @@ Monitor, **115200 baud**, "No line ending". Type a letter and press Enter.
 
 | Check | Do | Good (bare board) | If not |
 |---|---|---|---|
-| Is it alive, and which version? | type `h` | two lines of keys, the first starting `KEDGE v5.1 (v37) ready.` | silent: other port, 115200, tap the tiny R button. An older number: flash again |
+| Is it alive, and which version? | type `h` | two lines of keys, the first starting `KEDGE v5.2 (v37) ready.` | silent: other port, 115200, tap the tiny R button. An older number: flash again |
 | What does it feel? | type `z` | `0 device(s). Expect 0x40 ...`, then `stop` (it stops the motors before it looks) | a wired dart shows `0x40` and `0x4a` or `0x4b` |
 | Does it answer stop? | type `s` | `stop` | |
-| Does the page open? | phone: WiFi `KEDGE`, password `grappstar` ("no internet" is normal), open `http://192.168.4.1` | heading `KEDGE dart v5.1 (v37)`; `IDLE`, `INA219 MISSING`, `BNO085 MISSING` (`rail -1.00 V` and `battery unknown` are normal here) | antenna not clicked on; turn mobile data off |
+| Does the page open? | phone: WiFi `KEDGE`, password `grappstar` ("no internet" is normal), open `http://192.168.4.1` | heading `KEDGE dart v5.2 (v37)`; `IDLE`, `INA219 MISSING`, `BNO085 MISSING` (`rail -1.00 V` and `battery unknown` are normal here) | antenna not clicked on; turn mobile data off |
 | Does the phone's STOP arrive? | press **STOP** on the page | a **new** line `stop` comes in the Serial Monitor | |
 
 On a bare board the line `I2C bus stuck: recovered (9 clocks, Wire restart)` comes again every few seconds. That is right: it looks

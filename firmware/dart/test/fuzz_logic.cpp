@@ -109,7 +109,9 @@ struct Plant {
   double tipBelow() const { return tipAt(lowest()); }
   bool carrying() const { return tailMm() > 0 && ((pushes(0) && tipAt(pod(0)) > tipIn) || (pushes(1) && tipAt(pod(1)) > tipIn)); }
   double tailMm() const { double l = tipBelow() - tipIn; return tail && up == 0 && l > 0 ? l : 0; }
-  double tailDeg() const { return 0.566 * tailMm(); }
+  double legTurn = 0;                                  // the leg out in front presses the nose up (RELEASE runs with LEG=1)
+  double legLift_() const { return legTurn > 0 && tailMm() > 0 && kick > 0.8 * legEnd ? fmin(legTurn, 0.566 * tailMm()) : 0; }
+  double tailDeg() const { return 0.566 * tailMm() - legLift_(); }
   int openWire = -1; bool drillJam = false, inaDead = false, shortOn = false, kickStrip = false;   // strip: gear slips
   double kickJamFwd = -1, kickJamBack = -1, deployJamFwd = -1; float sagV = 0; double burstFail = 0;
   // state
@@ -860,7 +862,26 @@ static void doTick(uint32_t dt) {
 enum { S_PRE, S_QUIET, S_FLY, S_ANCH, S_GAP, S_REL, S_TAIL, S_END };
 static int SS = S_END; static uint32_t SS_T0 = 0;
 static void toTail() { SS = S_TAIL; RAND_MODE = M_PRE; NEXT_RAND = ET + R.i(100, 1000); NEXT_SCRIPT = ET + R.i(0, 5000); }
+// RELEASE at any moment (env RELEASE=1): a person presses it (after STOP when the dart says busy) at a random time of a
+// nominal mission, sometimes after a restart, on a weak battery or with a stone under the drills. It must end released,
+// legs stowed, no fault. Env LEG=1 also turns the leg-out switch on (the plant's leg then presses the nose up)
+static bool REL_MODE = false, LEG_MODE = false; static uint32_t PRESS_AT = UINT32_MAX;
+static long REL_PRESSED[16], REL_RESTARTS = 0, REL_WEAK = 0, REL_STONE = 0;
+static void pressRelease() {
+  PRESS_AT = UINT32_MAX;
+  int st = (int)K.seq; if (st >= 0 && st < 16) REL_PRESSED[st < 14 ? st : 14]++;
+  if (R.p(0.15)) { REL_RESTARTS++; for (int m = 0; m < NMOT; m++) { P.hwDir[m] = 0; P.hwDuty[m] = 0; } auto tu = K.tu; auto io = K.io; bool imu = K.imuOk; K = Kedge(); K.tu = tu; K.io = io; K.imuOk = imu; T = Track(); T.bno = true; T.startUp = P.up; K.boot(F_BROWNOUT, NOWA(), false); evlog("restart in the middle"); }
+  if (R.p(0.2)) { REL_WEAK++; P.vbat = (float)R.r(6.5, 6.9); evlog("weak battery"); }
+  if (R.p(0.15)) { REL_STONE++; P.drillFull = fmin(P.drillFull, fmax(P.drillDepth, R.r(100, 600))); evlog("stone under the drills"); }
+  HOLDS.clear();
+  const char* r = cmdKey('r', 0, "/release (at any moment)");
+  for (int k = 0; k < 2 && r && !K.releasing(); k++) { cmdKey(' ', 0, "/stop"); r = cmdKey('r', 0, "/release"); }
+  if (r && std::string(r) == "in flight") { PRESS_AT = ET + 1000; return; }
+  if (r) { violate(10, std::string("release refused: ") + r, "release at any moment: refused: %s", r); toTail(); return; }
+  SS = S_REL; SS_T0 = ET; RAND_MODE = M_STATUS; NEXT_RAND = ET + R.i(200, 1500); NEXT_SCRIPT = ET + 100;
+}
 static void scriptStep() {
+  if (REL_MODE && SS != S_REL && SS != S_TAIL && SS != S_END && ET >= PRESS_AT) { pressRelease(); return; }
   switch (SS) {
     case S_PRE: HOLDS.clear(); SS = S_QUIET; SS_T0 = ET; RAND_MODE = M_NONE; NEXT_RAND = UINT32_MAX; NEXT_SCRIPT = ET + 2000; break;
     case S_QUIET:
@@ -912,7 +933,7 @@ static void scriptStep() {
       SS = S_REL; SS_T0 = ET; RAND_MODE = M_BENIGN; NEXT_RAND = ET + R.i(200, 1500); NEXT_SCRIPT = ET + 100; break;
     }
     case S_REL:
-      if (K.releasing() && ET - SS_T0 < 40000) { NEXT_SCRIPT = ET + 100; break; }
+      if (K.releasing() && ET - SS_T0 < (REL_MODE ? 120000 : 40000)) { NEXT_SCRIPT = ET + 100; break; }
       CHECKS[10]++;
       { bool podsUp = P.highest() <= 1e-6 && P.lowest() <= fabs(P.gap[0] - P.gap[1]) + 1e-6;   // folded; a coupler that slipped more than the other leaves its pod hanging
       if (K.seq == RELEASED && !K.fault && P.kick <= 0.03 * P.legEnd && podsUp) ST.nomRel++;
@@ -959,7 +980,8 @@ static void randomPlant(bool nominal) {
 static void runEpisode(uint64_t seed, int ep) {
   SEED = seed; EPI = ep;
   R.s = seed * 0x9E3779B97F4A7C15ull ^ ((uint64_t)(ep + 1) * 0xD1B54A32D192ED03ull); R.next(); R.next();
-  NOMINAL_EP = R.p(0.35);
+  NOMINAL_EP = R.p(0.35) || REL_MODE;
+  PRESS_AT = UINT32_MAX;
   K = Kedge(); T = Track(); EP_TICKS = 0; HOLDS.clear(); ACTS = decltype(ACTS)(); EVR.clear(); IMU = ImuProg(); ET = 0;
   BASE = R.p(0.08) ? 0xFFFFFFFFu - (uint32_t)R.i(0, 60000) : (uint32_t)R.i(0, 200000);   // some episodes cross the millis() wrap
   randomPlant(NOMINAL_EP);
@@ -982,6 +1004,7 @@ static void runEpisode(uint64_t seed, int ep) {
   K.boot(bootF, NOWA());
   uint32_t dur = 0;
   if (NOMINAL_EP) {
+    if (REL_MODE) { double u = R.u(); PRESS_AT = (uint32_t)(u < 0.7 ? R.r(2000, 45000) : R.r(45000, 130000)); if (LEG_MODE) { K.tu.legFront = true; P.legTurn = 5; } }
     NOMINAL++; SS = S_PRE; RAND_MODE = M_PRE; NEXT_RAND = R.i(100, 1500);
     NEXT_SCRIPT = R.p(0.5) ? 0 : (uint32_t)R.i(1000, 15000);
   } else {
@@ -998,6 +1021,7 @@ static void runEpisode(uint64_t seed, int ep) {
     for (auto& h : HOLDS) if (h.next < tc) tc = h.next;
     if (RAND_MODE != M_NONE && NEXT_RAND < tc) tc = NEXT_RAND;
     if (NOMINAL_EP && NEXT_SCRIPT < tc) tc = NEXT_SCRIPT;
+    if (NOMINAL_EP && REL_MODE && SS < S_REL && PRESS_AT < tc) { tc = PRESS_AT; NEXT_SCRIPT = PRESS_AT; }
     if (tc < nextTick) {
       if (tc > ET) { P.step(tc - ET); ET = tc; } P.tNow = ET;
       while (!ACTS.empty() && ACTS.top().t <= ET) { Act a = ACTS.top(); ACTS.pop(); applyAct(a); }
@@ -1059,6 +1083,7 @@ int main(int argc, char** argv) {
   int only = pos.size() > 2 ? atoi(pos[2]) : -1;
   VERBOSE = only >= 0;
   auto t0 = std::chrono::steady_clock::now();
+  REL_MODE = getenv("RELEASE") != nullptr; LEG_MODE = getenv("LEG") != nullptr;
   printf("KEDGE dart logic fuzz: seed %llu, %d episode(s)%s\n", (unsigned long long)seed, eps, VERBOSE ? " (single episode, verbose)" : "");
   for (int e = 0; e < eps; e++) { if (only >= 0 && e != only) continue; runEpisode(seed, e); }
   double secs = std::chrono::duration<double>(std::chrono::steady_clock::now() - t0).count();
@@ -1070,6 +1095,7 @@ int main(int argc, char** argv) {
          "          %ld stalls stopped, %ld pair-check pauses, longest run deploy %lu kick %lu drills %lu foot %lu ms, %ld status and %ld flightlog JSON checks\n",
          ST.launches, ST.impactLandings, ST.fallbackLandings, ST.autoByCmd, ST.autoByLanding, ST.anchored, ST.released, ST.stallStops, ST.pairPauses,
          (unsigned long)ST.maxRun[0], (unsigned long)ST.maxRun[1], (unsigned long)ST.maxRun[2], (unsigned long)ST.maxRun[3], ST.jsonStatus, ST.jsonLog);
+  if (REL_MODE) { long n = 0; for (long v : REL_PRESSED) n += v; printf("RELEASE pressed %ld times, by step:", n); for (int i = 0; i < 16; i++) if (REL_PRESSED[i]) printf(" %s %ld", i == 14 ? "leg steps" : seqName(i), REL_PRESSED[i]); printf("; after a restart %ld, weak battery %ld, stone %ld\n", REL_RESTARTS, REL_WEAK, REL_STONE); }
   printf("faults latched:");
   for (int f = 1; f < F_NFAULT; f++) printf(" %s %ld", faultName(f), ST.faults[f]);
   printf("\nnominal missions: %ld anchored fully (%ld of them righted first), %ld released stowed (%ld of the anchors depth limited by the v4.2 guard)\n", ST.nomAnch, ST.nomRighted, ST.nomRel, ST.depthLimited);

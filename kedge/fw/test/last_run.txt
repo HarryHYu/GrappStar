@@ -396,7 +396,7 @@ ok:   after a pod roll from 30 deg the pods hold the tail up: not read as a slop
 ok:   after a pod roll from 90 deg the pods hold the tail up: not read as a slope, the drills go on until it is down (49 mm in)
 
 == v4.3 (dart v34): righting first, then pods + drills; no foot, no kick
-ok:   fw version kedge-dart-v5.1
+ok:   fw version kedge-dart-v5.2
 ok:   righting uses the study sim's policy numbers: belly down under 15 deg, 6 moves, flip until under 60 deg + 0.6 s, pods roll to under 10 deg
 ok:   belly up: /auto starts a leg flip (seq 'righting: leg out')
        1705 ms  righting 1: leg flip (tilt 175 deg)

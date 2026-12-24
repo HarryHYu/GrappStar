@@ -235,7 +235,7 @@ change();
     const alone = ok.length ? `Enough by our sums, if it was set before: ${ok.map(k => NAME[k].split(',')[0].toLowerCase()).join(', ')}.` : '<b>No anchor of ours is clearly enough.</b>';
     $('#r-now').innerHTML = `<p><b>Right now:</b> ${o.how === 'belly' ? 'stop the wheels, they only dig.' : 'stop the wheels, then one short, slow try straight back. It does not move? Stop again.'}</p>`
       + (o.how === 'level' ? '' : `<p>${hand ? 'Still stuck? Lift it out or pull it by hand.' : 'Get a second person.'}</p><p><b>Nobody can go?</b> ${alone}</p>`)
-      + `<p>It needs a pull of <b>${rng(a.need)}</b>, best guess ${f(a.need[1])}, ${o.how === 'belly' ? 'and the wheels cannot help.' : 'while its wheels turn slowly.'}${o.ground === 'dry' ? '' : ' <b>That is the number for dry sand.</b> For this ground we have none.'}</p>`;
+      + `<p>It needs a pull of <b>${rng(a.need)}</b>, best guess ${f(a.need[1])}, ${o.how === 'belly' ? 'and the wheels cannot help.' : 'while its wheels turn slowly.'}${D.careful && o.how === 'half' ? ` Careful: about ${f(D.careful * o.mass)}, if two numbers of others are right.` : ''}${o.ground === 'dry' ? '' : ' <b>That is the number for dry sand.</b> For this ground we have none.'}</p>`;
     const max = Math.max(4, a.need[2] * 1.5), pc = x => Math.min(100, x / max * 100).toFixed(2) + '%';
     $('#r-ways').innerHTML = KEYS.map(k => {
       const q = W[k], v = Array.isArray(q.use) ? q.use : null, some = v && v[2] > 0, less = v && q.hold[2] > v[2];

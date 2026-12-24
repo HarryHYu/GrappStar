@@ -18,6 +18,8 @@
 
 **The dart's black files hold no settings at all**, only shapes. The same goes for the launcher's black fit test (1b). Opened as they are, they print with whatever was set last. Round 11 should come as a ready file: tree supports from the build plate only, "Don't support bridges" on, 8 mm brim on frame and leg. That rule is fine: the longest bridge in the round 10 parts is 13 mm, the maker gives about 40 mm.
 
+**On one page to tick:** [BLACK_CARD.pdf](black/BLACK_CARD.pdf), top half: dry and keep the roll. Bottom half: the pulls before the first shot of the black dart.
+
 ## 2. Get ready
 
 1. **Nozzle.** It must be hardened steel, 0.4 mm. The X2D comes with one [6]; if somebody changed it, look at its mark. Use the **main** nozzle and an outside spool: the second nozzle cannot print this plastic [7]. "All AMS Series NOT Compatible" [2]. No sharp bends in the tube, this filament snaps.

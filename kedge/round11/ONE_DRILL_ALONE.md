@@ -36,6 +36,18 @@
 - **Dry sand, 5 N:** both 0.4 at most, one alone 2.1 to 24 degrees, 16 of 16 found.
 - **By hand sum** it should turn 21 degrees, until the holding drill lies in line with the rope. In the simulation it is less, because the holding drill presses the belly on the ground and that rubs.
 
+## Without a sensor: a stick
+A thin, light, straight stick (a few grams), 40 cm, on the dart's back beside the leg, two strips of tape. Its end is level with the tail, so 24 cm stand out over the nose. A peg in the ground beside its tip. Pull slowly to 1.5 kg, in dry sand 0.5 kg, and hold.
+
+| Tip moves sideways (simulated) | Smallest | Middle | Largest |
+|---|---|---|---|
+| both hold, loam 15 N, 24 landings | 0 | 1 mm | **3 mm** |
+| one alone, loam 15 N, 48 landings | **13 mm** | 37 mm | 130 mm |
+| both hold, dry sand 5 N, 8 | 0 | 1 mm | 1.5 mm |
+| one alone, dry sand 5 N, 16 | 16 mm | 34 mm | 146 mm |
+
+**Limit: 1 cm, a finger's width.** The tip moves **away from the drill that holds.** It shows more than the turn alone (2 degrees would be about 14 mm at 40 cm), because the dart also slides a little to the side. The tip may rise: the nose comes up. Only sideways counts.
+
 ## What it can not see
 - **A weak drill.** If one holds 40 percent of the other, nothing shows at 15 N (0 of 24). It shows only when it slips: at 40 N the nose goes up by about 26 degrees. That is rule 5.
 - **Tail not in line with the rope.** Then the load is not shared evenly even with both drills: up to 10 degrees off 59 to 41 at most, in the one landing with 14 degrees 67 to 33. So the rule "within 20 degrees" protects the drills too, and less is better.

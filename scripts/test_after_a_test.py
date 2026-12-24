@@ -199,3 +199,17 @@ def test_the_good_days_in_a_row(root, tmp_path):
     f = open(root + "/docs/report/measured/FACTS.md").read(); top = f[:f.index("# The details")]; assert "28 December 2026 and 29 December 2026" in top and "## Sentences you may not write" in top and "The dart was not pulled" in top and "No motor turned them" in top and "Round by round, locked wheels needed" in top and len(top) < 5200
     for w in (f, report(root)): k = set(re.findall(r"(?:as wide as itself: |as wide as the whole screw, hammered in \(97 % range |held )(1\.\d\d) times", w)); assert len(k) == 2 and "in the middle round. Our guess" not in w, k         # one number for each of the two sticks, not 1.25 and 1.26
     assert "11.2" not in top and "5.3 kg, 1.0 times" in top and top.count("Locked wheels: 5.3 kg") == 1 == f.count("Locked wheels: 5.3 kg")
+def ruler(day="2026-12-27", clock="10:0", c=(32, 33.5, 31, 32.5, 30), more=True):
+    """a table of the webcam ruler, as jetson_smart/smart_rover/ruler.py writes it"""
+    L = [("1", x, 5, 100, "MOVING") for x in c] + ([("2", 32, 10, 100, "MOVING")] * 3 + [("3", 33, 20, 100, "STUCK")] * 3 + [("5", .2, 10, 100, "STUCK")] * 2 if more else []); return "day,clock,push,round,true_cm,came_cm,seconds,saw_percent,word,light,counts\n" + "".join(f"{day},{clock}{i // 10}:{i % 10}0,{i},{r},{0 if r == '5' else 30},{x},{s_},{p},{w},120,yes\n" for i, (r, x, s_, p, w) in enumerate(L, 1))
+def test_the_webcam_ruler(root, tmp_path):
+    """docs/build/EYE_TEST.pdf: the rules are those of eye_read.py. A second start is added, a second day stands alone"""
+    before = own(root); c, t = go(root, give(tmp_path, "eye_a.csv", ruler())); f = open(root + "/docs/report/measured/FACTS.md").read(); m = open(root + "/docs/report/predictions/measured.csv").read()
+    assert c == 0 and "the webcam said 32.0 cm (middle of 5 pushes, 30.0 to 33.5); 4 of 5 were right" in t and "13 pushes" in t and "Still to do, on another day: round 4, 6, 7, 8" in t and "We measured this: The ruler said 30 cm" in f and "27 December 2026" in t and "30 cm in 5 seconds: we said 32" in t and "The camera notices when the rover is stuck" in f and "EYE-30cm,32,5" in m and "I took today" not in t
+    c, t = go(root, give(tmp_path, "eye_a.csv", ruler())); assert c == 0 and "I HAVE THESE NUMBERS ALREADY" in t
+    c, t = go(root, give(tmp_path, "eye_b.csv", ruler(day="2026-12-30", c=(40, 41, 42, 40, 39), more=False))); assert c == 0 and "27 December 2026: The ruler said" in t and "30 December 2026: The ruler said 30 cm, the webcam said 40.0" in t and "EYE-30cm,32,5" in open(root + "/docs/report/predictions/measured.csv").read()
+    assert "already have other numbers" in stop(root, give(tmp_path, "eye_c.csv", ruler(c=(35, 33.5, 31, 32.5, 30)))); assert "a number is no number" in stop(root, give(tmp_path, "eye_d.csv", ruler(day="2026-12-31").replace(",33.5,", ",3x,")))
+    s = X.run([give(tmp_path, "eye_e.csv", ruler(c=(32, 33), more=False))], root, look=True); assert "Round 1 is not finished" in s and "Do not tap Done" in s
+    [go(root, "--undo") for _ in range(2)]; assert own(root) == before
+    v = [32, 33.5, 31, 32.5, 30]; assert "4 of 5 were right" in look(tmp_path, fill("eye", day=["2026-12-27"] * 25, came_cm=v)) and "On the morning page" not in look(tmp_path, fill("eye", day=["2026-12-27"] * 25, came_cm=v))
+    with pytest.raises(X.Stop, match="needs its day"): look(tmp_path, fill("eye", came_cm=v))

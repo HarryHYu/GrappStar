@@ -2,10 +2,12 @@
 
 Keep it beside the launcher, printed. **People first, the machine last. Nobody runs in front of the launcher, whatever happens.**
 
+# CALL 000
+
 <!-- widths 100 -->
 | |
 |---|
-| **CALL 000** for somebody badly hurt, a hurt eye, or any battery that smokes or burns. Say: "a spring launcher hit a person" or "a lithium battery is burning".<br>We are here (address): ................................................................................................................<br>Adult: .................................................................. Phone: ..........................................................<br>Nearest hospital with an emergency department: ...............................................................................<br>Smoke breathed in or battery liquid on the skin or in the mouth, person awake: Poisons Information 13 11 26 (day and night). |
+| **CALL 000** for somebody badly hurt, a hurt eye, or any battery that smokes or burns. Say: "a spring launcher hit a person" or "a lithium battery is burning".<br>We are here (address): ........................ ........................ ........................ ........................<br>Adult: ........................ ........................ Phone: ........................ ........................<br>Nearest hospital with an emergency department: ........................ ........................ ........................<br>Smoke breathed in or battery liquid on the skin or in the mouth, person awake: Poisons Information 13 11 26 (day and night). |
 
 <!-- widths 24 76 -->
 | What happened | Do this, in this order |

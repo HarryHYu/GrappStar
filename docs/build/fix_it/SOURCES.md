@@ -1576,7 +1576,7 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 |  |  | docs/safety/SMALL_TESTS_CARD.md:6 | Glasses on. Nobody in line with a tight cord. |
 |  |  | docs/safety/SMALL_TESTS_CARD.md:13 | **No nylon, no elastic:** |
 |  |  | docs/safety/SMALL_TESTS_CARD.md:37 | Hang a small towel over the middle of the cord |
-| `ss_s` | Red page: Cord slack first. Then ask | docs/next_version/test_days/SAND_DAY_PLAN.md:52 | **Glasses on, both. Nobody in line with the cord. Never wrap it round a hand. |
+| `ss_s` | Red page: Cord slack first. Then ask | docs/next_version/test_days/SAND_DAY_PLAN.md:52 | **Glasses on, both. Nobody in line with the cord, others 3 m away. Never wrap it round a hand. |
 |  |  | docs/safety/SMALL_TESTS_CARD.md:15 | before 10 or after 4 |
 |  |  | docs/safety/SMALL_TESTS_CARD.md:48 | **Confused, or cannot go on: 000** |
 | `sd_deep` | Answer: Past 2 cm and still going is a yes | docs/next_version/drill_bite/BITE_TEST.md:19 | **YES** = past **2 cm** and still going. Go on to 40 turns all the same. |
@@ -1663,7 +1663,7 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 |  |  | docs/next_version/wheel_test/WHEEL_TEST_SHEET.pdf page 1 | Something went wrong (thread off, wheel hits the wall)? Do the whole round again. |
 | `st_dr` | Question: Are you doing the ten drops, line A, B or C? | docs/next_version/which_way/DOES_IT_DIG_IN.md:54 | Cup and salt together weigh 50 g |
 | `st_dry` | Answer: Write N and go on. That is a result | docs/next_version/which_way/DOES_IT_DIG_IN.md:61 | In doubt: not bitten. |
-|  |  | docs/next_version/which_way/DOES_IT_DIG_IN.md:77 | Fewer: do not print it. |
+|  |  | docs/next_version/which_way/DOES_IT_DIG_IN.md:79 | Fewer: do not print it. |
 | `st_sc1` | Question: Did you start with its nose 5 mm in the salt? | docs/next_version/table_test/TABLE_TEST_SHEET.pdf page 1 | Scoops and plough: nose 5 mm in the salt, line end on the salt. |
 | `st_sc1n` | Answer: Set the nose 5 mm in | docs/next_version/table_test/TABLE_TEST_SHEET.pdf page 1 | nose 5 mm in the salt, line end on the salt |
 |  |  | docs/next_version/table_test/TABLE_TEST_SHEET.pdf page 1 | Pour salt slowly into the cup, a teaspoon each second. |
@@ -2041,7 +2041,7 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 |  |  | docs/next_version/winch_rescue/WINCH_RESCUE.pdf page 2 | when it comes out (40 cm) in 4 of 5 tries and the anchor slipped less than 10 cm |
 | `ss_two` | Answer: First morning the cart, second the scoop and the ribs | docs/next_version/test_days/SAND_DAY_PLAN.md:7 | \| **Morning 1** \| Only the cart: locked, free, **turned by the helper**. 6 rounds, **18 pulls**. |
 |  |  | docs/next_version/test_days/SAND_DAY_PLAN.md:9 | 5 rounds, **10 pulls**. Then the ribs, **5 pairs of short drives** |
-|  |  | docs/next_version/which_ground/SAND_DAY.pdf page 5 | Another morning has other sand |
+|  |  | docs/next_version/which_ground/SAND_DAY.pdf page 5 | another morning has other sand |
 |  |  | docs/next_version/test_days/SAND_DAY_PLAN.md:9 | One of them not printed? Do the other |
 | `ss_half` | Answer: Half speed: 11 to 1 o'clock while the cart comes 10 cm | docs/next_version/which_ground/SAND_DAY.md:96 | **Half speed: for another day, not in the 18 pulls** |
 |  |  | docs/next_version/which_ground/SAND_DAY.md:96 | from 11 to 1 o'clock, while the cart is pulled 10 cm in 10 seconds |

@@ -47,7 +47,7 @@ P("Start here: all you need until ~15~ January", """
 <tr><td>Sun [[bed2]] Dec<td><b>Which door? Drill again, nail. Evening, ~1.5~ hours:</b> list on page ~7~, water day two's rows, charge both phones, ask in the chat for a new phone page<td>~5~, ~6~, ~7~<td><b>~01a~ must lie ready tonight.</b> Spares, then ~03~
 <tr><td>Mon [[g1]] Dec<td><b>Garden, first morning.</b><td>~7~, ~8~<td>
 <tr><td>Tue [[g2]] Dec<td><b>Garden, second morning.</b> Write. Too few mornings: this one falls, not at door NO<td>~7~, ~8~<td>Dry sand in January? <b>~13c~</b>, small sharp scoop, [[dprint]] min. HALF or NO: then ~12~, four drill ends, [[m12]] min
-<tr><td>Wed ~30~ Dec<td>Dry sand in January? <b>Ask its owner now.</b> Kitchen table, scoop in salt<td>~9~<td>free: what failed, again
+<tr><td>Wed ~30~ Dec<td><b>Dry sand? Ask its owner.</b> Kitchen table, scoop in salt<td>~9~<td>free: what failed, again
 <tr><td>Thu ~31~ Dec<td>HALF or NO: <b>four drill ends, early:</b> the project, folder ~2_AFTER_THE_DRILL_TEST~, file ~10~. Write<td><td>
 <tr><td>Sat [[dartday]] Jan<td><b>Write.</b> Put the dart together, today or on Sunday<td>~10~<td>not NO: ~10~, bearing pieces, [[m10]] min
 <tr><td>~3~ to ~5~ Jan<td>Film, cut, put it online: <b>only after a parent's yes</b> (page ~3~)<td>here<td>
@@ -187,7 +187,8 @@ P("Kitchen table: does the small scoop bite?", """
 <div class=c><img src='docs/build/thin/bite_salt.png' style='width:100%'></div>
 <ol><li>Tin at the table's edge, tape it down. Tape the round stick across the short rim over the edge. Salt [[rim]] mm under the rim. <b>Cup and salt together: [[dcup]] g.</b> Thread through the hole at the end of the arm, over the stick, about ~30~ cm in all, then a loop for the cup.
 <li><b>Before every try:</b> cup off, scoop out, stir to the bottom, smooth with the ruler, do not press.
-<li><b>Line A:</b> the die says which side looks <b>down</b>: ~1~ nose, ~2~ flat blade, ~3~ hoop, ~4~ left side, ~5~ right side, ~6~ rear edge. Thread loose. Let it fall from [[d1]] cm above the salt, close to the wall far from the stick. Fell beside the tin, or hit a wall? Does not count: no Y, no N, drop it again.
+<li><b>Line A:</b> the die says which side looks <b>down</b>: ~1~ nose, ~2~ flat blade, ~3~ hoop, ~4~ left side, ~5~ right side, ~6~ rear edge. Thread loose. Let it fall from [[d1]] cm above the salt, close to the wall far from the stick. Fell beside the tin, or hit a wall? Does not count: no Y, no N, drop it again. In the tin: leave it as it lies, also on its side.
+<li><b>Lines B and C:</b> lay it at the same wall like in the picture, nose toward the stick, both sides equally high. <b>It falls back when you let go: keep one finger on the line end, draw the thread with the other hand, let go only when the scoop moves.</b> Fell over before the thread was tight? Does not count, again.
 <li>Pull the thread down slowly until the scoop has moved [[dpullcm]] cm, or stops by itself.
 <li>Hang the cup on, let go gently. It must hang free, a hand above the towel. Mark the thread at the stick with a bit of tape, count slowly to ten.</ol>
 <p><b>Y = the mark moved less than [[dbite]] cm, stands still, and the scoop does not lie on its hoop. All else is N,</b> also still creeping, also in doubt. Film one try from the side: shot <b>R</b>.</p>
@@ -245,7 +246,7 @@ P("Sand morning: a stuck cart, wheels locked, free, turned", """
 <table class="form big"><tr><th>Highest kg, in this order""" + "".join(f"<th>round ~{i}~" for i in range(1, 7)) + "".join(f"<tr><th>{w} pull" + "".join(f"<td{' class=g' if o[k] == 'T' else ''}><b>{o[k]}</b> <i></i>" for o in ORD) for k, w in enumerate(("first", "second", "third"))) + "<tr><th>L divided by F" + "<td>&nbsp;" * 6 + """</table>
 <p><b>The machine.</b> T, middle one <i></i> + <b>helper's push <i></i></b> = <b><i></i> kg.</b> Middle one of six = the two in the middle, added and halved. Of five: the third. <b>Under [[close1]]: possible. [[close1]] to [[close2]]: too close to call, that is the answer. Over [[close2]]: none for a ~3~ kg rover.</b> Push guessed? Write "guess" behind it. (The line is [[doorkg]].)</p>
 <p><b>Free wheels.</b> L divided by F over ~1~ in at least [[swin]] of [[srounds5]] (only five rounds: in all five), and the middle one [[helpm]] or more: they help. No "limit".</p>
-<p><b>Short form,</b> only with little time: no T. The question about the machine stays open.</p>""", "the project, docs/student, folder 3, files 8 and 9")
+<p><b>Short form,</b> only with little time: no T. Then the question about the machine stays open.</p>""", "the project, docs/student, folder 3, files 8 and 9")
 
 ONLY = PAGES; PAGES = []                                # what comes now is the one extra sheet, two sides: ONLY_DIAMOND.pdf. In RULES it is page 13 and 14
 P("Only Diamond? Lay this page on page ~1~", """
@@ -272,7 +273,7 @@ P("Second sand morning: does the scoop hold more than the stuck cart?", """
 <p><b>Bring:</b> the cart, load and all [[skg]] kg, its wheels tied to the frame (locked), the scoop, [[cord]] m of your ~1~ mm line (<b>no nylon</b>), luggage scale, stick with marks at ~60~ and [[slong]] cm, spade, towel, glasses, gloves, safety page ~2~.</p>
 <ol><li><b>At home:</b> pull threads and blobs off both front edges of the scoop with scissors, no filing: about as thick as three sheets of paper. Tape on [[scoins]] g of coins near the nose, [[scoin2]] g on each side of the line end. <b>And ~60~ g on each side of the arm, the same coins, flat, against the rear bar.</b>
 <li><b>Five rounds of two pulls,</b> scoop and locked cart. The order is printed below. Fresh, loosened sand each time. <b>Glasses on, both. Nobody in line with the cord.</b> Towel over it, stand beside it, pull level, ~1~ cm a second.
-<li><b>Scoop:</b> lay it down by hand on nose and line end, nose toward you, <b>straight in line with the cord. Never drop or throw it.</b> Kneel or walk bent: <b>hand ~2~ m away, at most ~15~ cm above the ground.</b> Hand higher, cord from the side, coins off: the round again. Pull [[slong]] cm. Write the highest kg <b>between ~60~ and [[slong]] cm</b>, from the film. It only slides on top: ~0~. <b>Stop at [[scoop]] kg.</b>
+<li><b>Scoop:</b> lay it down by hand on nose and line end, nose toward you, <b>straight in line with the cord. Never drop or throw it.</b> It falls back when you let go: finger on top of the line end, draw the first ~10~ cm by hand, then walk back and pull. Kneel or walk bent: <b>hand ~2~ m away, at most ~15~ cm above the ground.</b> Hand higher, cord from the side, coins off: the round again. Pull [[slong]] cm. Write the highest kg <b>between ~60~ and [[slong]] cm</b>, from the film. It only slides on top: ~0~. <b>Stop at [[scoop]] kg.</b>
 <li><b>Cart:</b> wiggle it in to the axles. <b>Stop at [[cartsand]] kg.</b>
 <li>Stone, or something broke: the whole round again. After five rounds stop, good or bad. Fill all holes.</ol>
 <table class="form big"><tr><th>highest kg""" + "".join(f"<th>round ~{i}~" for i in range(7, 12)) + "".join(f"<tr><th>{e} pull" + "".join(f"<td><b>{dict(S='SCOOP', C='CART')[o[k]]}</b><br><i></i> kg<br>out limit" for o in ORD2) for k, e in enumerate(("first", "second"))) + """</table>

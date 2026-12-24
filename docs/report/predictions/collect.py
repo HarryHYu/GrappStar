@@ -209,6 +209,7 @@ def there(r):
     a, *b = r["says"].split("~~")
     if not b: return re.sub(r"\s+", " ", a) in text(r["says_file"])
     return any(a in l and b[0] in l for l in open(os.path.join(ROOT, r["says_file"]), encoding="utf-8").read().replace("|  |", "| |").split("\n"))
+add("DIGIN-3D-B-2", "DOES_IT_DIG_IN", "1", "Small sharp scoop without coins, laid down by hand, held at the line end until the thread is tight, pulled 10 cm, then a cup of 50 g on the thread: how often does it stay for ten seconds? Sum in 3D", "bites", "of 10", 9, 6, 10, 60, "3D scoop sum", "docs/next_version/which_way/DOES_IT_DIG_IN.md", "row B 9 of 10 (6 to 10)", tries=10, rep="DIGIN-3D-B")
 finger = lambda r: hashlib.sha256("|".join(str(r[c]) for c in COLS).encode()).hexdigest()[:12]
 def lines(): return list(csv.DictReader(open(CSV, encoding="utf-8"))) if os.path.exists(CSV) else []
 def whole(rows=None): return hashlib.sha256("".join(finger(r) for r in (rows or lines())).encode()).hexdigest()[:10]

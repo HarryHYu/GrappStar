@@ -74,7 +74,7 @@ Page 11 was the four drill ends. They decide nothing before the hand-in (DOES_IT
 | Dogs, children, strangers: only "strangers: stop" | nobody within 10 steps (GUESSED), else no pull. In a pull: Stop, cord slack, wait |
 | Is a stopped pull, or a forgotten pin, a new round? One reader lost 17 minutes and with them the fifth round | only this pull again, if it is seen at once. **My decision, made before any pull.** Stone or broken: the whole round, as before |
 | Helper late: is a small pull alone allowed? | alone no digging and no pull |
-| Owner's yes and cables asked on the evening of a holiday | "days before" on page 11, "ask its owner now" on page 1, 30 December. Beach: ask the council, or look at the sign at the entrance |
+| Owner's yes and cables asked on the evening of a holiday | "days before" on page 11, "ask its owner" on page 1, 30 December. Beach: ask the council, or look at the sign at the entrance |
 | No word about the size of the place, or about using a lane twice | 4 m long, lanes 40 cm from middle to middle, an old lane turned over again counts (the long sheet always said "fresh or freshly loosened") |
 | "Next dry morning": from the start or go on? | go on with the next round (as in SAND_ANSWERS) |
 | Middle one of five rounds, and "5 of 6" with five | the third, and all five (as in the long sheet) |

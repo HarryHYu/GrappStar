@@ -1,6 +1,6 @@
 # Sand days: two mornings
 
-**How much easier does a stuck 5 kg cart come out when its wheels can turn? Does the scoop hold? Do ribs help?** Two people, 3 to 4 hours on morning 1, up to 4.5 on morning 2. In summer start at 6:00, last pull at 10:00. **The adult is the helper and reads page 4 of `SAND_DAY.pdf` first.** Too long? The ribs wait. Times are guesses. **In the hand:** `SAND_DAY.pdf`, page 1 on morning 1, page 5 on morning 2, and `RIB_RING.pdf`.
+**How much easier does a stuck 5 kg cart come out when its wheels can turn? Does the scoop hold? Do ribs help?** Two people, 3 to 4 hours on morning 1, up to 4.5 on morning 2. Start at 6:00, last pull at 10:00. **The adult is the helper and reads page 4 of `SAND_DAY.pdf` first.** Too long? The ribs wait. Times are guesses. **In the hand:** `SAND_DAY.pdf`, page 1 on morning 1, page 5 on morning 2, and `RIB_RING.pdf`.
 
 | | What | Needs |
 |---|---|---|
@@ -25,9 +25,9 @@
 |---|---|---|---|
 | **Forgotten most easily: the 4 locking pins, 3 full bottles 1.5 l, two full half litre bottles, strong tape, screwdriver.** Cart, string, scissors, 4 sticks 32 cm, 2 cross sticks 30 cm, **morning 2:** scoop, its coins, tape, **one wooden stick 2 cm thick, 40 cm long**, hammer, block of soft wood, 4 rib rings (8 halves), 10 screws M3 x 8 (2 spare) in a box, thin tool; 2 cords (your 1 mm line, or a cord that hardly stretches: **no nylon, no elastic**), small towel for the cord, **light towel for shade**, luggage scale | spade, rake or stick for glass, ruler, stick with marks at 40, 60 and 120 cm, brush, **dry empty jar with a lid, 1 litre** | form clipped on a hard board (wind), **safety card** (`SMALL_TESTS_CARD.pdf`), 2 pens, cards for the film (round and kind), 2 phones, a stand for one, power bank | **2 safety glasses**, closed shoes, gloves, hat, sun cream, drinking water, plasters, bag for all plastic and sandy things |
 
-<img src="img/cord.png" alt="Cord, no knot to untie" style="width:23%">
+<img src="img/cord.png" alt="Cord, no knot to untie" style="width:28%">
 
-**Nothing printed, no battery in a closed car.** **Printed pieces: in the shade under a light towel,** never on the sand, never in a closed bag. Before each pull hold it: it feels warm? Back into the shade. Every break: bottles off the cart.
+**Nothing printed, no battery in a closed car.** **Printed pieces: in the shade under a light towel,** never on the sand, never in a closed bag. Before each pull hold it: it feels warm? Back into the shade.
 
 ## The day
 
@@ -42,11 +42,11 @@
 | | **2:10** | **Ribs, 5 pairs** (`RIB_RING.pdf`, part 3). Changes the rings, measures. | Turns the wheels with the sticks. |
 | **3:05** | **3:55** | **One jar of loosened sand, closed, date and place on it.** Counts pins, sticks, coins, rings, screws. Home. Evening: `SAND_EVENING.pdf`. | Films the empty place. A number is missing? Looks at the film. |
 
-**All pins in while you dig,** also for "free": only then pull them out. **Turn the wheels a little faster than you pull:** the whole swing, 10 cm of rim, in 4 cm of way. **Scoop:** the scoop lies straight in line with the cord. Who pulls kneels or walks bent **beside** it, hand 2 m away, at most 15 cm above the ground. Only the pull from 60 to 120 cm counts.
+**All pins in while you dig,** also for "free": only then pull them out. **Turn the wheels a little faster than you pull:** the whole swing, 10 cm of rim, in 4 cm of way. **Scoop:** the scoop lies straight in line with the cord. Who pulls kneels or walks bent **beside** it, hand 2 m away, at most 15 cm above the ground. Only the pull from 60 to 120 cm counts. It only slides: 0.
 
 ## Stop
 
 - **One pull: cart at 15 kg, but 6 kg with turned wheels (the helper is near), scoop at 7 kg, wooden stick at 6 kg,** or when plastic cracks. Write how it ended.
 - **The day:** morning 1 after six rounds, morning 2 after five rounds and five pairs, good or bad. At once in a thunderstorm, rain or strong wind, somebody hurt, dizzy or too tired, strangers, children or a dog that stay near. **They only pass: no pull until they are 10 steps away. No helper: no digging, no pull.** **Cart: six are planned. Five count if the morning ended before the sixth.** Four or fewer: no answer yet. Scoop: all five.
-- Stone or something broke: the whole round again. **Scoop broken? Only the ribs.**
+- Stone or something broke: the whole round again. **Scoop broken? No more rounds, only the ribs.**
 - **Glasses on, both. Nobody in line with the cord, others 3 m away. Never wrap it round a hand. Never drop or throw the scoop.**

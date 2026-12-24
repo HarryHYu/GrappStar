@@ -4,6 +4,8 @@
 
 **Counted as certain, so not on the page:** motors, small boards, converters, cells, chargers, big battery and its two fused wires, 1 mm line, 40 inserts, camera and video sender (`kedge/CLAUDE.md` part 3, `base/spec/D51.md` part 8, `docs/LOG.md`). The inserts are drawn only because their width is not known.
 
+**The small screws, added up:** 57 launcher + 5 dart = 62, and 11 for the launcher on the rover's plastic plate (`docs/rover/MOUNTING_SHEET.pdf`, point 3; metal under 4 mm: the same 11, with a nut) = **73**. The 11 were missing until 24 December 2026. Three more if the old screws of the motor's cover are gone.
+
 **Why some doubt:** screws "not counted yet", springs "2 for certain, a 3rd perhaps" (`base/spec/ASSUMPTIONS.md`); battery board, video receiver and video stick only "ordered" (`kedge/CLAUDE.md`); soft plastic "no TPU in hand" in an early decision (D26), later files need it; the black roll "nobody told us your roll" (`BLACK_PLASTIC.md`). The bearings are "in hand" in one paper and "not there yet?" in another. All others: no paper says anything.
 
 **Sheets of folders 1 to 3 that assumed a thing without saying so,** repaired at their source on 24 December 2026:

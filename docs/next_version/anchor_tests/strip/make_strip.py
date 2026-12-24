@@ -15,13 +15,13 @@ CAP = ["**Some days before.** An adult looks up pipes and cables (byda.com.au), 
        "**The evening before.** Ground dry? Water it: 9 cans of 10 litres on 3 x 3 m.",
        "**30 short twigs, flat, 40 cm apart.** Take one away: the piece goes in right there. Begin in the far row. Walk round the field.",
        "**Glasses on, everybody.** Closed shoes. Student: gloves, soil hands. Adult: clean hands, for phones, slips, pen.",
-       "**Only the sticks:** push it in until it stands. Hold the wood at its end, nobody else near, hammer **down to the upper ring.**",
+       "**Only the sticks:** push it in until it stands. Hold the soft wood at its end, nobody else near, tap **down to the upper ring.**",
        "**Only the screw, never hammer it:** press a little, turn clockwise, never back, until a pencil just fits under the head.",
        "**Loop round the neck, under the head,** other end through the loop. No nylon, no elastic. Towel over the cord: it slows a cord that lets go.",
        "**Scale flat on the board,** switched on, hold off, set to zero. Ruler taped down. Slip out of the scale's way. Cord just slack: **0.0 kg.**",
        "**Nobody in the grey lane, only your hands.** Kneel beside the board, head not over the cord. Phone on a stand, the adult beside it.",
        "**Film on, pull with your arms,** no jerk, cord never round a hand. **The adult calls STOP** at 15 kg, a crack, white plastic, a fraying cord.",
-       "**Still in at 15 kg?** Cord off first, then twist it out, screwdriver through the head (screw: anticlockwise). Wipe it, check it, photo of the hole.",
+       "**Still in at 15 kg?** Cord off. Push the head round in a circle, then lift it by the screwdriver. Do not twist a stick. Screw: turn back gently. Photo of the hole.",
        "**In the evening** somebody who was not there writes the kg for each slip number. Copy them to the form, then type them (link: calendar)."]
 def line(a, x, y, w=1.2, c=K, z=3, **k): a.plot(x, y, color=c, lw=w, zorder=z, solid_capstyle="round", solid_joinstyle="round", **k)
 def box(a, x, y, w, h, fc=W, ec=K, lw=.9, z=3, r=0): a.add_patch(FancyBboxPatch((x + r, y + r), w - 2 * r, h - 2 * r, boxstyle=f"round,pad={r}", fc=fc, ec=ec, lw=lw, zorder=z) if r else Rectangle((x, y), w, h, fc=fc, ec=ec, lw=lw, zorder=z))

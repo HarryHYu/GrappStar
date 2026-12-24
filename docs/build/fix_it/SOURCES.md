@@ -1564,9 +1564,9 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 | `sp_t3n` | Answer: Do not test here | docs/next_version/anchor_tests/GARDEN_PULL_TEST.md:36 | \| Only a fingernail marks it, or it is full of stones \| do not test here \| |
 |  |  | docs/next_version/test_days/GARDEN_DAY.md:14 | **Water the ground** if it is dry: 10 litres a square metre |
 | `sp_t4` | Answer: That is a result. It counts | docs/next_version/anchor_tests/GARDEN_PULL_TEST.md:71 | Stone, or a piece broke: the **whole round** again, new number. Keep both, the film reader decides. |
-|  |  | docs/next_version/test_days/GARDEN_DAY.md:65 | Never leave a pull out because its number looks odd. |
+|  |  | docs/next_version/test_days/GARDEN_DAY.md:66 | Never leave a pull out because its number looks odd. |
 | `sp_cord` | Answer: Loop into the groove, then the whole round again | docs/report/paper/ONE_MORNING.md:11 | Cord in the groove, scale flat on the board. Pull **level**, 1 cm every 2 seconds. |
-|  |  | docs/next_version/test_days/GARDEN_DAY.md:65 | Broke, stopped (rain), cord slipped off, or perhaps a stone: write that word down, photo of the hole, do the whole round again with a new number. **Both rounds go to the reader.** |
+|  |  | docs/next_version/test_days/GARDEN_DAY.md:66 | Broke, stopped (rain), cord slipped off, or perhaps a stone: write that word down, photo of the hole, do the whole round again with a new number. **Both rounds go to the reader.** |
 |  |  | docs/next_version/anchor_tests/GARDEN_PULL_TEST.md:78 | when the cord frays |
 | `sp_o1` | Question: Was it all the way in, upright, in fresh ground? | docs/report/paper/ONE_MORNING.md:9 | New ground for every pull, 40 cm from every old hole and footprint. |
 |  |  | docs/report/paper/ONE_MORNING.md:10 | down to its ring |
@@ -1577,11 +1577,11 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 | `sp_o2y` | Answer: That is what we expect. Write it down | docs/report/paper/ONE_MORNING.md:13 | The number is the **highest one in the first 5 cm of way.** |
 |  |  | docs/next_version/anchor_tests/GARDEN_PULL_TEST.md:102 | In dry sand the two small pieces are too weak for most luggage scales. Leave them out there. |
 | `sp_o2n` | Answer: Perhaps our sums are wrong. That is a good result | docs/next_version/anchor_tests/GARDEN_PULL_TEST.md:3 | Proving them wrong is a good result too. |
-|  |  | docs/next_version/test_days/GARDEN_DAY.md:65 | Never leave a pull out because its number looks odd. |
+|  |  | docs/next_version/test_days/GARDEN_DAY.md:66 | Never leave a pull out because its number looks odd. |
 |  |  | docs/next_version/anchor_tests/GARDEN_PULL_TEST.md:122 | Do not change the prediction afterwards. |
 |  |  | docs/next_version/anchor_tests/GARDEN_PULL_TEST.md:124 | Fewer than 5 rounds: no verdict. |
 | `sp_wh` | Answer: Cord slack. This piece is finished | docs/safety/SMALL_TESTS_CARD.md:46 | **White plastic, a crack, a fraying cord, a strange sound:** cord slack, write down the kilos. |
-|  |  | docs/next_version/test_days/GARDEN_DAY.md:63 | when a piece breaks and no spare is left |
+|  |  | docs/next_version/test_days/GARDEN_DAY.md:64 | when a piece breaks and no spare is left |
 |  |  | docs/next_version/anchor_tests/GARDEN_PULL_TEST.md:18 | There you **stop pulling**. |
 | `sp_j1` | Question: Hang up a bottle and lift it a little. Does the number fall again? | docs/next_version/test_days/GARDEN_DAY.md:19 | The number must fall again. It stays? Switch the hold function off. |
 |  |  | docs/next_version/anchor_tests/GARDEN_PULL_TEST.md:25 | hang up 2 litres of water in a bag, it should show about 2.0 kg |
@@ -1597,8 +1597,8 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 |  |  | docs/next_version/set_before/machine/FIRST_HOUR.md:15 | A stone counts as it is: the rover would have met it too. |
 | `sp_two` | Answer: The reader decides, not the memory | docs/next_version/test_days/GARDEN_DAY.md:49 | **The reader: somebody without the form** reads all films, in the order of the slips, and writes for each: kg, and counts / jerk / stone. **Only then open the form.** |
 |  |  | docs/next_version/anchor_tests/GARDEN_PULL_TEST.md:60 | who reads the film sees no form and does not know which one it is |
-| `sp_rain` | Answer: Stop at once. Do this round again another day | docs/next_version/test_days/GARDEN_DAY.md:63 | **Stop at once, also in the middle of a round:** in a thunderstorm or rain |
-|  |  | docs/next_version/test_days/GARDEN_DAY.md:65 | do the whole round again with a new number. **Both rounds go to the reader.** |
+| `sp_rain` | Answer: Stop at once. Do this round again another day | docs/next_version/test_days/GARDEN_DAY.md:64 | **Stop at once, also in the middle of a round:** in a thunderstorm or rain |
+|  |  | docs/next_version/test_days/GARDEN_DAY.md:66 | do the whole round again with a new number. **Both rounds go to the reader.** |
 |  |  | docs/next_version/test_days/GARDEN_DAY.md:3 | one sheet each day |
 |  |  | docs/next_version/test_days/GARDEN_DAY.md:39 | Day two: the patch beside it. |
 | `st_salt` | Answer: Stir it down to the bottom before every pull | docs/next_version/table_test/TABLE_TEST_SHEET.pdf page 1 | stir with the fork down to the bottom, smooth it with the ruler, do not press or shake |
@@ -2076,7 +2076,7 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 |  |  | kedge/pack_v39/KEDGE_round11_what_changed.pdf page 1 | All motors, boards, screws, inserts and nuts. |
 | `sp_off` | Answer: The kilos of this pull are lost. The whole round again | docs/next_version/test_days/GARDEN_DAY.md:53 | the kilos of this pull are lost. Cord slack, scale on, wait for 0.0. |
 |  |  | docs/next_version/test_days/GARDEN_DAY.md:53 | Then switch it on last, just before you pull. |
-| `sp_num` | Answer: It gets the next new number, and new places | docs/next_version/test_days/GARDEN_DAY.md:55 | it gets the next new number, and new places. Then day one has 7 rounds and day two begins with round 8. |
-| `sp_1ph` | Answer: The phone films. The helper counts aloud | docs/next_version/test_days/GARDEN_DAY.md:56 | It films. The helper counts aloud "one and two and", tried against a clock before. |
-| `sp_one` | Answer: No pulls today | docs/next_version/test_days/GARDEN_DAY.md:57 | No pulls today. Alone you can do the jar, the twigs, the slips and the water. |
-| `sp_late` | Answer: After 9:15 no new round | docs/next_version/test_days/GARDEN_DAY.md:58 | Start no new round. Half a day is fine: three rounds today, the others on another morning. Never split a round. |
+| `sp_num` | Answer: It gets the next new number, and new places | docs/next_version/test_days/GARDEN_DAY.md:56 | it gets the next new number, and new places. Then day one has 7 rounds and day two begins with round 8. |
+| `sp_1ph` | Answer: The phone films. The helper counts aloud | docs/next_version/test_days/GARDEN_DAY.md:57 | It films. The helper counts aloud "one and two and", tried against a clock before. |
+| `sp_one` | Answer: No pulls today | docs/next_version/test_days/GARDEN_DAY.md:58 | No pulls today. Alone you can do the jar, the twigs, the slips and the water. |
+| `sp_late` | Answer: After 9:15 no new round | docs/next_version/test_days/GARDEN_DAY.md:59 | Start no new round. Half a day is fine: three rounds today, the others on another morning. Never split a round. |

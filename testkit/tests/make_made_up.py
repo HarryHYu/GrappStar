@@ -127,7 +127,7 @@ def main(out=OUT):
         add("S2", part="first", wet="moist", dents="two", ground="ordinary", push_g=150, lean_deg=45, turned="wrong", nr=i + 1, guess=0, mm10=1, mm20=2, mm40=d)
     add("S1", material="salt", tin_l=34, tin_w=22, tin_d=4.5, friction_g=80, shape="scoop", extra="none", nr=6, guess=100, left_out="yes", why_left_out="It touched the wall", spoiled_when="before")
     add("S1", material="salt", tin_l=34, tin_w=22, tin_d=4.5, friction_g=80, shape="flat", extra="none", nr=6, guess=100, cup_g=95, how="dug", left_out="yes", why_left_out="I forgot to stir", spoiled_when="after")
-    for ground, push, lean, k in (("ordinary", 150, 45, 3), ("ordinary", 70, 20, 1)):
+    for ground, push, lean, k in (("ordinary", 150, 45, 3), ("ordinary", 50, 20, 1)):
         for i in range(10):
             add("S2", part="repeat", wet="moist", dents="two", ground=ground, push_g=push, lean_deg=lean, nr=i + 1, guess=5, mm10=5, mm20=12, mm40=26 if i < k else 13, going="yes" if i < k else "")
     for tip, l in (("short", ((6, "stood", 1.8, "moved"), (10, "in", 3.1, "moved"), (5, "hole", 0.9, "moved"))), ("long", ((10, "in", 3.0, "limit"), (9, "stood", 2.8, "moved"), (10, "in", 2.7, "snapped")))):

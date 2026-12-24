@@ -8,7 +8,7 @@ What we chose ourselves: the colours, how shiny the plastic is, the soil, the gr
 
 **The good case, and an older dart.** Wherever a picture or film shows the dart holding, both drills are all the way in, with the tips about 46 mm deep. By our newest sums that happens in about 6 to 21 of 100 tries in freshly dug soil, and in 0 or 1 of 100 in settled garden soil. The dart in all of them is version 37. In the newest drawing (round 11, not printed yet) the drills are black, their thread is 13 mm across instead of 16, and they are 4 mm longer, so the tips would come about 50 mm deep. Every picture, checked one by one: [src/PICTURES_AGAINST_NUMBERS.md](src/PICTURES_AGAINST_NUMBERS.md).
 
-The launcher changed a little while the pictures were being made. i_build_launcher2, j_gears and m_glass_launcher show its last shapes. In the older pictures and films the corner of the side plates, the two bridges on the deck, the sled's cross piece and the floor of the winch still have their earlier shape; the differences are a few millimetres.
+The launcher changed a little while the pictures were being made. turn_launcher shows it as drawn on 24 December 2026; i_build_launcher2, j_gears and m_glass_launcher show the shapes of 23 December. In the older pictures and films the corner of the side plates, the two bridges on the deck, the sled's cross piece and the floor of the winch still have their earlier shape; the differences are a few millimetres.
 
 ## Pictures
 
@@ -34,6 +34,7 @@ The launcher changed a little while the pictures were being made. i_build_launch
 | first_drop.jpg, first_drop_tall.jpg | The dart hangs nose down on its cord over a dug bed, drills taped to the body, just before a drop from the hand. Drawn, **not dropped yet**. The plastic test dart has other colours. |
 | drill_tip.jpg, drill_tip_tall.jpg | One drill from near by, its sharp point just going into loose crumbs, soil lying on the thread, the dart's body behind it. Drawn: no drill has been in soil yet. |
 | scoop_edge.jpg, scoop_edge_tall.jpg | The big sharp scoop laid by hand on dry sand, its nose just digging in, with the coins that the test needs taped on: flat against the rear bar, at the nose and beside the line. Drawn, not printed yet. The coins are plain discs. |
+| coins_on_the_scoop.jpg, coins_on_the_scoop_tall.jpg | The big sharp scoop on a wooden table with the coins taped on where the test needs them, beside a kitchen scale, tape and scissors. The scale is blank on purpose, the coins are plain discs. Drawn, not printed yet. |
 | two_mornings.jpg, two_mornings_tall.jpg | The table before the garden test: empty form, pencil, luggage scale, water, the thick stick, the long screw and the middle stick. Drawn, **nothing pulled yet**. |
 | two_ways.jpg | Two stuck rovers in the sand: one pulls on a scoop laid down by hand (still without its coins), one on a plain wooden stick. Drawn, **nothing pulled yet**. |
 | one_hole.jpg | The first drill test: two printed drills, a pencil and the 1 cm hole on settled garden soil. The standing one needs a hand in real life. Drawn, **not tried yet**. |
@@ -88,7 +89,7 @@ The names keep their numbers. The first versions of eight films (a_draw, b_shot,
 
 e_drills.mp4 is out of this list since 24 December 2026: its drills turn the wrong way for their thread; e_drills2 takes its place everywhere (cut15, cut60, the rough cut in docs/report, and the website, where the file is still called e_drills). The old file is deleted. `src/loop.py shot` can make the loop of the shot again, out of the films with a 2.
 
-turn_launcher still shows the earlier launcher, a few millimetres different (see the top of this page). The launcher page of the website plays it. m_glass_launcher shows the newest shapes, but it is another film: the plates become clear and it fires.
+turn_launcher was made again on 24 December 2026 with the launcher as it is drawn that day (`src/data/today`, written by `src/export_base.py`): the two big gears, the winch shaft and two small keys are newer there than in every other film.
 
 In the newer versions (names with a 2 or a 3) the line is orange and drawn thicker than it is, so that you can see it against the sky at any distance. The real line is 1 mm thick. The trees, the soil and the wheel tracks are made up.
 

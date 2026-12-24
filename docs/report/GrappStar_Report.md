@@ -94,7 +94,7 @@ It shows that weight alone does not make an anchor, and that a stake set by hand
 
 **As drawn, one frame takes the force.** The line is tied round a post in the tail that is part of one single print, the frame, made of nylon with carbon fibre. The covers, the nose and the trays carry nothing. Five equal screws hold the dart together.
 
-**The arms rake back like a tent peg.** They swing down by 50 degrees, and the tips point back toward the rover. When the line pulls, the soil should press the arms further open, until each arm meets a hard stop in the frame. At 75 N, a design load above the 50 N the program allows, each stop would take about 197 to 199 N. The arm motor should carry nothing then. This works only when the arms are all the way down. If the drills stop early in hard ground, a pull of about 10 N could already be too much for the small motor.
+**The arms rake back like a tent peg.** They swing down by 50 degrees, and the tips point back toward the rover. When the line pulls, the soil should press the arms further open, until each arm meets a hard stop in the frame. At 75 N, a design load above the 50 N the program allows, each stop would take about 198 N. The arm motor should carry nothing then. This works only when the arms are all the way down. If the drills stop early in hard ground, a pull of about 10 N could already be too much for the small motor.
 
 **The drills are printed screws** with a motor inside, 16 mm wide, with a sharp point. They are drawn to reach 46.5 mm deep (the sums use that). In round 11 they are 4 mm longer and reach about 50 mm.
 
@@ -199,7 +199,7 @@ The sources disagree, so we changed no guess. The dart itself, a plate and small
 
 ### 7.6 Does the rover stay on its wheels?
 
-By our sums the shot does little: a wheel hops less than 1 cm. The pull is not harmless. The line would leave 55 cm above the ground and levers the rover onto its nose. With 30 cm between the axles the rear wheels lift at 22 N (3 kg rover), 27 N (5 kg), 40 N (10 kg) and 53 N (15 kg) [S31]. The program does not notice it, because the pull falls while the rover tips. So today a hand test with a luggage scale has to come before every use, and the limit is two thirds of the tipping pull.
+By our sums the shot does little: a wheel hops about 1 cm at most on level ground, and up to 1.6 cm on a 20 degree slope (3 kg rover, three springs). The pull is not harmless. The line would leave 55 cm above the ground and levers the rover onto its nose. With 30 cm between the axles the rear wheels lift at 22 N (3 kg rover), 27 N (5 kg), 40 N (10 kg) and 53 N (15 kg) [S31]. The program does not notice it, because the pull falls while the rover tips. So today a hand test with a luggage scale has to come before every use, and the limit is two thirds of the tipping pull.
 
 ## 8. How much pull does a stuck rover need, and what follows
 
@@ -342,7 +342,7 @@ The full rules are in `docs/safety`: hazard analysis, risk form and one page car
 | Item | Dart | Launcher | Source |
 |---|---|---|---|
 | Size | 160 mm long, 64.7 mm wide, 43 mm high when folded | floor plate 239 x 279 mm | [S3] [S11] |
-| Mass, from the drawing | 253 g (round 11); 255 g for the version that was printed in plastic and used in the throw sums | about 6 kg with the motor, without a battery (5.5 to 6.4 kg) | [S2] [S31] |
+| Mass, from the drawing | 253 g (round 11); 255 g for the version that was printed in plastic and used in the throw sums | about 6 kg with the motor, without a battery (5.6 to 6.5 kg) | [S2] [S31] |
 | Mass, weighed | none yet | none yet | |
 | Screws M3 x 8, brass inserts | 5 and 7 | 57 and 20 | [S10] [S11] |
 | Print time | about 10 h | about 143 h | [S10] [S15] |
@@ -379,7 +379,7 @@ The full rules are in `docs/safety`: hazard analysis, risk form and one page car
 
 **Time to drill in.** The drill is 61 mm long in the soil, one turn is 12 mm, so 5.1 turns. At 7.4 V the free motor makes about 60 turns a minute: 5.1 s if every turn bites and nothing slows it. We write 9 to 15 s. That means that only 34 to 57 % of each turn counts. **This share is a guess,** no test stands behind it.
 
-**Force on an arm stop.** At 75 N each arm carries a moment of 2.89 N m. The finger sits 14.7 mm from the axle: 2.89 / 0.0147 = 197 to 199 N.
+**Force on an arm stop.** At 75 N each arm carries a moment of 2.89 N m. The finger sits 14.6 mm from the axle: 2.89 / 0.0146 = 198 N.
 
 **Pull for each ampere.** The winch motor is taken as 6 N m and 12 A when held, 1.5 A when free. Both are guesses for a wiper motor of this size. With gears, friction and a full drum this gives 16.6 N for each ampere above 1.5 A, 50 N at 4.5 A. A luggage scale must replace this number before the first tow.
 

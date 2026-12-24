@@ -8,7 +8,7 @@ Made by `docs/build/machine_numbers.py`. **Change nothing here by hand.** Each n
 |---|---|---|---|---|
 | Dart, weight | **255 g (round 11: 253 g)** | calculated | [mass_props.json](../kedge/out37/mass_props.json) | 23 Dec 2026 |
 | Dart, length | **160 mm** | calculated | [V37_PROGRESS.md](../kedge/V37_PROGRESS.md) | 20 Dec 2026 |
-| Launcher with its motor | **about 6 kg (5.5 to 6.4)** | calculated, the motor's weight is guessed | [ROVER_FIT.md](rover/ROVER_FIT.md) | 23 Dec 2026 |
+| Launcher with its motor | **about 6 kg (5.6 to 6.5)** | calculated, the motor's weight is guessed | [ROVER_FIT.md](rover/ROVER_FIT.md) | 23 Dec 2026 |
 | Launcher's motor, weight | **1.28 kg, from a shop list** | guessed | [ROVER_FIT.md](rover/ROVER_FIT.md) | 23 Dec 2026 |
 | Launcher's floor plate | **239 x 279 mm** | calculated | [D51.md](../base/spec/D51.md) | 22 Dec 2026 |
 | Rail stands at | **34 degrees** | set by us | [RANGE_NOTE.md](../base/out/d51/physics/RANGE_NOTE.md) | 8 Dec 2026 |

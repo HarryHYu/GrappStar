@@ -26,8 +26,8 @@ What was seen most often:
 | `cut15` | a whole mission in which everything works | seldom, see 1 | end card: yes. Good case: now on the website |
 | `cut60` | the same. It begins with a dart that holds, under the words "has nothing to hold on to" | picture and words do not fit | "Most likely it stops far earlier": yes. First picture: on the list below |
 | `h_build_dart2`, `k_glass`, `loop_dart`, `turn_dart` | the dart of version 37 | see 2 | now: README, website |
-| `i_build_launcher2`, `j_gears`, `m_glass_launcher` | the newest launcher | drawn, not built | yes |
-| `turn_launcher` | an earlier launcher | a few millimetres different | yes: README |
+| `i_build_launcher2`, `j_gears`, `m_glass_launcher` | the launcher as drawn on 23 December | drawn, not built; a few parts are newer now | yes |
+| `turn_launcher` | the launcher as drawn on 24 December | drawn, not built | yes |
 | `q_garden_round` | one garden pull | drawn, nothing pulled yet | yes: README |
 | Both rough cuts in `docs/report/rough_cut` | "stuck in soft ground" over a rover that stands on top of the ground | no picture of a really stuck rover with the launcher exists | "computer picture": yes |
 
@@ -40,7 +40,7 @@ What was seen most often:
 | `drill_macro`, `drill_tip` | the first centimetres of a drill in loose crumbs | no drill has been in soil | yes |
 | `flight`, `rover_shot` | the dart in the air | calculated | yes. In the short report: now |
 | `next_ways` | the garden screw stands 10 cm deep | with the push of a 3 kg rover it stops after about 2.6 cm | website: yes. README: now |
-| `scoop_beach`, `scoop_edge`, `two_ways` | a scoop in the sand | laid by hand, posed | yes |
+| `scoop_beach`, `scoop_edge`, `two_ways`, `coins_on_the_scoop` | a scoop in the sand or on the table | laid by hand, posed, not printed | yes |
 | `ribs` | a smooth wheel digs in, a ribbed one does not | how we imagine it | yes |
 | `sticks` | two sticks hold the rover | drawn, not built | yes |
 | `two_mornings` | three sticks | the README called the grey one "long", it is the middle one | now |
@@ -69,6 +69,5 @@ What was seen most often:
 4. **Mission data with today's springs**: `docs/media/src/data` and `base/out/system` still hold the flight with 8.1 m/s. After that `b_shot2` and the mission page can be made again.
 5. **`f_pull2`**: 11 cm a second instead of 5 to 7. Show less way in the same time (`way = 420.0` in `films.py`).
 6. **The dart of round 11** in all pictures. Not before its black parts have their last sizes, or it has to be done twice.
-7. `turn_launcher`: the newest launcher.
 
 Not looked at one by one: pictures inside the building and test papers, old packs in `kedge`, `base/stages`, `originals`.

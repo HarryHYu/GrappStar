@@ -1,4 +1,4 @@
-"""Fit coupon: small PLA test tiles Harry prints FIRST to tune cad/lib/fits.py before the real parts.
+"""Fit coupon: small PLA test tiles the builder prints FIRST to tune cad/lib/fits.py before the real parts.
 
 ../kedge/.venv/bin/python -m tools.coupon OUT      (from base/; ../kedge/.venv/bin/python -m tools.risk_coupon
                                                     writes this fit coupon to base/pack/fit_coupon with the risk coupons)

@@ -3,7 +3,7 @@
 **Nobody has pulled any of this yet.** The guesses were fixed before the parts and the sheet were made ([predict.txt](predict.txt), commits 2d98b115 and 641fc7cb).
 
 - **Print:** `table_plate_common_PLA.3mf`. One plate, 3.4 h, 82 g PLA, no supports: this cart **and** the seven pieces of the [scoop test](../table_test/TABLE_TEST.md). Print this one *instead of* theirs. Opened and sliced with Bambu Studio 2.9.2.65, no warnings.
-- **Do:** [WHEEL_TEST_SHEET.pdf](WHEEL_TEST_SHEET.pdf). Page 1 at the table, page 2 what the numbers mean. For the scoops, their own sheet. **Outside:** since 24 December these pulls are part 1 of the [sand day](../test_days/SAND_DAY_PLAN.md), 5 rounds instead of 8, with pins in while digging as here. What that costs: without any real difference "blocked higher in all 5" still happens in 3 of 100 tests, "7 or 8 of 8" in 4. So the luck is the same, but a small difference is found less often: one bad round spoils five. The guesses below did not change.
+- **Do:** [WHEEL_TEST_SHEET.pdf](WHEEL_TEST_SHEET.pdf). Page 1 at the table, page 2 what the numbers mean. For the scoops, their own sheet. **Outside:** since 24 December these pulls are part 1 of the [sand day](../test_days/SAND_DAY_PLAN.md), 6 rounds instead of 8, with pins in while digging as here. The rule there: blocked higher in at least 5 of 6, and the middle one 1.5 or more. Without any real difference that happens in 1 of 100 mornings, but our guess of 1.8 is missed in 22 of 100. The guesses below did not change.
 - **One evening:** set up 20 minutes, wheels 1 hour, scoops 1 hour (guessed). Wheels first: they decide more.
 
 ![The small cart](img/cart.png)
@@ -32,7 +32,7 @@ The sum behind the guesses gave only a third to a half of what a laboratory meas
 
 ## Is 16 pulls enough?
 
-Eight rounds, each with one blocked and one turning pull. Chance to see the difference, if it is really there (paired t test, `../../review/peer_review/sums/power.py`):
+At the table: eight rounds, each with one blocked and one turning pull. Chance to see the difference, if it is really there (paired t test, `../../review/peer_review/sums/power.py`):
 
 | Two equal pulls differ by about | True factor 1.3 | 1.6 | 2.0 |
 |---|---|---|---|
@@ -40,7 +40,17 @@ Eight rounds, each with one blocked and one turning pull. Chance to see the diff
 | 30 % | 33 % | 77 % | 98 % |
 | 40 % | 21 % | 53 % | 84 % |
 
-**So: good for a factor of 2, not for 1.3.** If the middle one lies between 1.2 and 1.6 and not 7 of 8 rounds agree, do eight more rounds on another day, decided *before* looking closer. Do not add single pulls.
+**So: good for a factor of 2, not for 1.3.** That is the table, eight rounds. **Outside there are six rounds** (sand day, morning 1), and they see less. The same sum:
+
+| Two equal pulls differ by about | True factor 1.3 | 1.6 | 2.0 |
+|---|---|---|---|
+| 20 % | 45 % | 90 % | 100 % |
+| 30 % | 23 % | 59 % | 89 % |
+| 40 % | 15 % | 38 % | 67 % |
+
+So six rounds find a factor of 2 in about 9 of 10 cases, our guess of 1.8 in 7 to 8, and miss 1.3 in 3 of 4. "Not shown" outside does not mean "no difference". No rounds are added outside.
+
+At the table: if the middle one lies between 1.2 and 1.6 and not 7 of 8 rounds agree, do eight more rounds on another day, decided *before* looking closer. Do not add single pulls.
 
 ## What makes it fair
 

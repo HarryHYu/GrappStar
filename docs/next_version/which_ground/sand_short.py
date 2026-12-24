@@ -1,4 +1,5 @@
-"""The short sand test: one 5 kg cart from the house, wheels LOCKED, wheels FREE, at HALF SPEED and TURNED by a helper with sticks (morning 1, rounds 1 to 5), and one scoop beside the locked cart (morning 2, rounds 6 to 10). 30 pulls.
+"""The short sand test: one 5 kg cart from the house, wheels LOCKED, FREE and TURNED by a helper with sticks (morning 1, rounds 1 to 6), and one scoop beside the locked cart (morning 2, rounds 7 to 11). 28 pulls. HALF SPEED is for another day, the program still reads it.
+Yes = over 1 in 5 of 6 rounds (in all 5, when only 5 can be used) and 1.5 or more in the middle one. No = over 1 in 2 or fewer.
 python sand_short.py                          the prediction (prediction_sand_short.json, written once)
 python sand_short.py sand_short.csv           your numbers against it, printed cart (its wheels are read from ../test_cart/cart.json).  Makes sand_short.png       --selftest
 python sand_short.py sand_short.csv 10        the same for a cart from the house; 10 = its wheel size in cm
@@ -59,9 +60,12 @@ def read(fn):
 def ratio(rows, a, b):
     A, B = ({p["round"]: p for p in rows if p["piece"] == n} for n in (a, b)); both = [r for r in A if r in B]
     v = [A[r]["kg"]/B[r]["kg"] for r in both if A[r]["end"] == B[r]["end"] == "out"]; return v, len(both)-len(v)
+def enough(n):
+    """in how many of n rounds a must be over b: one round may go the other way, but only from 6 rounds on"""
+    return n if n < 6 else n-1
 def says(v, yes, need):
     if len(v) < 5: return f"only {len(v)} complete rounds, no verdict"
-    w = sum(x > 1 for x in v); m = st.median(v); return f"middle {m:.2f}, over 1 in {w} of {len(v)}: "+(f"YES, {yes}" if w == len(v) and m >= need else "NO" if w <= len(v)//2 else "a little, not enough to rely on")
+    w = sum(x > 1 for x in v); m = st.median(v); return f"middle {m:.2f}, over 1 in {w} of {len(v)}: "+(f"YES, {yes}" if w >= enough(len(v)) and m >= need else "NO" if w <= 2 else "a little, not enough to rely on")
 KEY = lambda d: f"cart locked {d}"+(" cm" if d != "printed" else "")
 def report(rows, P, d):
     o = []
@@ -72,20 +76,21 @@ def report(rows, P, d):
         if e and n == "cart half speed": o.append(f"   up to 10 cm: middle {st.median(e):.1f} kg, predicted {P['half speed to 10 cm'][0]}")
         elif e and n != "one scoop": o.append(f"   at the end of the way: middle {st.median(e):.1f} kg = {st.median(e)/5:.2f} times the weight of the cart")
     t5 = [p["kg"] for p in rows if p["piece"] == "cart turned"]
-    if len(t5) >= 5: m = st.median(t5)/5; o.append(f"wheels turned by hand: {m:.2f} of the weight (helper's push added). "+("Under half: the door stays open for a 3 kg rover" if m < .5 else "Half or more: no machine of ours for a 3 kg rover")); v, lost = ratio(rows, "cart turned", "cart free"); o.append(f"cart turned / cart free: middle {st.median(v):.2f}, under 1 in {sum(x < 1 for x in v)} of {len(v)}. We expect 0.6 to 0.7") if v else None
+    if len(t5) >= 5: m = st.median(t5)/5; o.append(f"wheels turned by hand: {m:.2f} of the weight (helper's push added). "+("Under half: the door stays open for a 3 kg rover" if m < .5 else "Half or more: no machine of ours for a 3 kg rover")); v, lost = ratio(rows, "cart free", "cart turned"); o.append(f"cart free / cart turned: {says(v, 'wheels turned slowly need less than wheels that only roll', 1.5)}. We expect 1.6") if v else None
     A, B = ({p["round"]: p for p in rows if p["piece"] == n} for n in ("cart half speed", "cart turned")); v = [max(A[r]["kg"]-HOLD, 0)/B[r]["kg"] for r in A if r in B and B[r]["end"] == "out" and B[r]["kg"] > 0]
     if v: o.append(f"half speed / turned, both up to 4 cm, {HOLD} kg taken off for the hands: {says(v, 'the wheels must run faster than the line comes in', 1.5)}. We expect {P['half speed / turned']}")
-    for a, b, t, k in (("cart locked", "cart free", "wheels that turn help at least as much as an anchor twice as strong", 2), ("one scoop", "cart locked", "the scoop frees it even with dead wheels", 1.5), ("one scoop", "cart free", "the scoop frees it with free wheels", 1.5)):
+    for a, b, t, k in (("cart locked", "cart free", "wheels that turn help at least as much as an anchor half as strong again", 1.5), ("one scoop", "cart locked", "the scoop frees it even with dead wheels", 1.5), ("one scoop", "cart free", "the scoop frees it with free wheels", 1.5)):
         if (a, b) == ("one scoop", "cart free") and {p["piece"] for p in rows} >= {a, b} and not {p["round"] for p in rows if p["piece"] == a} & {p["round"] for p in rows if p["piece"] == b}: o.append("one scoop / cart free: pulled on two mornings, never in one round, so not compared"); continue
         v, lost = ratio(rows, a, b); o.append(f"{a} / {b}: {says(v, t, k)}"+(f" ({lost} rounds at the limit left out)" if lost else ""))
     return o
 def picture(rows, P, d, fn):
     import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
+    S = [("cart locked", "cart needs,\nwheels locked", P[KEY(d)]), ("cart free", "cart needs,\nwheels free", P["cart free"]), ("cart turned", "cart needs,\nwheels turned", P["cart turned"]), ("cart half speed", "cart needs,\nhalf speed", P["cart half speed"]), ("one scoop", "scoop holds", P["one scoop"])]; S = [s for s in S if s[0] != "cart half speed" or any(p["piece"] == s[0] for p in rows)]
     plt.rcParams.update({"font.size": 14, "font.family": ["Liberation Sans", "DejaVu Sans"]}); fig, ax = plt.subplots(figsize=(9, 4.1), dpi=150)
-    for y, (n, lab, b) in enumerate((("cart locked", "cart needs,\nwheels locked", P[KEY(d)]), ("cart free", "cart needs,\nwheels free", P["cart free"]), ("cart turned", "cart needs,\nwheels turned", P["cart turned"]), ("cart half speed", "cart needs,\nhalf speed", P["cart half speed"]), ("one scoop", "scoop holds", P["one scoop"]))):
+    for y, (n, lab, b) in enumerate(S):
         ax.plot(b[1:], [y, y], color="#d5d3cc", lw=24, solid_capstyle="butt"); ax.plot([b[0]]*2, [y-.24, y+.24], color="#444", lw=2.5); v = [p["kg"] for p in rows if p["piece"] == n]
-        ax.plot(v, [y]*len(v), "o", color=("#c46a1f", "#c46a1f", "#c46a1f", "#c46a1f", "#1f6fc4")[y], ms=9); ax.text(-.2, y, lab, ha="right", va="center")
-    ax.set_yticks([]); ax.set_ylim(4.5, -.5); ax.set_xlim(0, 14); ax.set_xlabel("kg on the scale. Grey: predicted before, line: best guess"+(". Dots: pulls" if rows else ""))
+        ax.plot(v, [y]*len(v), "o", color="#1f6fc4" if n == "one scoop" else "#c46a1f", ms=9); ax.text(-.2, y, lab, ha="right", va="center")
+    ax.set_yticks([]); ax.set_ylim(len(S)-.5, -.5); ax.set_xlim(0, 14); ax.set_xlabel("kg on the scale. Grey: predicted before, line: best guess"+(". Dots: pulls" if rows else ""))
     for s in ("top", "right", "left"): ax.spines[s].set_visible(False)
     fig.tight_layout(); fig.savefig(fn); plt.close(fig)
 def selftest():
@@ -110,6 +115,7 @@ def selftest():
     late = "".join(f"dry sand,{r},cart free,2,1,out,\ndry sand,{r+5},one scoop,,5,out,\ndry sand,{r+5},cart locked,3,2,out,\n" for r in range(1, 6)); o = report(go(late), prediction(), "printed"); assert any("not compared" in x for x in o) and any("one scoop / cart locked" in x and "YES" in x for x in o), o
     try: go("dry sand,1,cart half speed,4,3,out,\n"); raise SystemExit("a wrong table was taken")
     except ValueError: pass
+    six = "".join(f"dry sand,{r},cart locked,{a},2,out,\ndry sand,{r},cart free,2.5,1,out,\n" for r, a in zip(range(1, 7), (5, 5, 5, 5, 5, 2.4))); f = lambda t: [x for x in report(go(t), prediction(), "printed") if x.startswith("cart locked / cart free")][0]; assert "over 1 in 5 of 6: YES" in f(six) and "a little" in f("".join(six.splitlines(True)[2:])) and "a little" in f(six.replace("cart locked,5,2", "cart locked,2.4,2", 1))
     print("selftest ok")
 if __name__ == "__main__":
     if "--selftest" in sys.argv: selftest(); sys.exit()

@@ -4,7 +4,7 @@ One guide from parts to first mission: print, wire, flash, calibrate, test. Ever
 wiring step starts with the battery unplugged.
 
 
-Built 2026-12-24 12:16 Sydney time from commit `f58bac67`.
+Built 2026-12-24 13:12 Sydney time from commit `48a96e44`.
 
 
 How to use it: read section 1 and 2 first, then work through the "Order of work" list in section 1. Where a section
@@ -23,19 +23,22 @@ guide after any change, from the repo folder: `kedge/.venv/bin/python docs/build
 
 **The easy way: one folder with the next prints in order, plain names, every setting inside:** [`Print_these_next.zip`](../next_version/faster_print/Print_these_next.zip). The page in front shows each one with time and weight. What must wait lies in the folder "wait", with the reason in its name.
 
+**For every print: somebody is at home and awake until it ends. Big prints start at 7 in the morning. Smoke alarm in the room. An adult knows about it.**
+
 | Plate | Now? |
 |---|---|
-| garden pieces, the first three: `01a_garden_first_three.3mf` in the zip above (2 h 51, 110 g). Then the other six, `01b_garden_other_six.3mf` | **yes, first** |
+| garden pieces, the first three: `01a_garden_first_three.3mf` in the zip above (2 h 52, 110 g). Then the other six, `01b_garden_other_six.3mf` | **yes, first** |
 | white card, dart's soft parts, launcher's soft parts | yes |
 | the key test, [`0_try_the_keys_first_PLA_with_brim.3mf`](../../base/print_sets/ready/0_try_the_keys_first_PLA_with_brim.3mf) | **yes, the first launcher print** (50 minutes, 20 g), not after a NO in the drill test. With its sheet [`TRY_THE_KEYS_FIRST.pdf`](../../base/print_sets/TRY_THE_KEYS_FIRST.pdf) |
-| by hand 1 of 7 | when the keys fit |
-| by hand 2 to 7 of 7 | only after all checks of by hand 1 are good, after the answer to the photo of the five things, and when your plan after the drill test allows it (now: after 8 January) |
+| by hand 1a and 1b, the winch | when the keys fit |
+| all other files "by hand" | only after all checks of the winch are good, after the answer to the photo of the five things, and when your plan after the drill test allows it (now: after 8 January) |
 | motor side, four plates | after BOOK_1, and after the answer to the photo of the five things |
 | the fit test, [`1a`](../../base/stages/1_fit_test/1a_fit_test_PLA.3mf) (4 h 20, 124 g) and 1b (black) | before the first black launcher part. Sooner if plate 1 is too tight |
-| black file 5 | after BOOK_1 is finished, and after the fit test. It goes in before the first spring |
+| black files 5a and 5b | after BOOK_1 is finished, and after the fit test. They go in before the first spring |
+| black file 5c | later, with the motor. **Not needed before the first spring** |
 | after motor photos, black file 6 | wait for the photos of the motor |
 
-[`TODAY_2.pdf`](TODAY_2.pdf) starts the launcher: first the key test, then the first big plate. **Files of the launcher from before 24 December 2026 (evening) do not fit the steel bearings: throw them away.** What you do before 8 January stands in your plan after the drill test (envelope 2).
+[`TODAY_2.pdf`](TODAY_2.pdf) starts the launcher: first the key test, then the winch in two prints. **Files of the launcher from before 24 December 2026 (evening) do not fit the steel bearings: throw them away.** What you do before 8 January stands in your plan after the drill test (envelope 2).
 
 State of 24 December 2026. The big plate of the dart is printed. No machine part has to be bought. The short version of this page, with ticks and pictures for the phone: [GrappStar today](https://claude.ai/artifact/S2bbqVftDPjXAJat3d7cAq).
 
@@ -48,14 +51,14 @@ Look at the table above first: it says when. All files in the folder `ready` ope
 | 1 | [`3_dart_test_build_PLA.3mf`](../../kedge/pack_v37/3_dart_test_build_PLA.3mf) (printed) | PLA, tree supports, brim on six parts, see below | | done | every hard part of the dart, on one plate |
 | 2 | [`3_dart_soft_parts_TPU.3mf`](../../base/print_sets/ready/3_dart_soft_parts_TPU.3mf) | TPU | | 40 min | the dart's rubbery nose and two battery clamps |
 | 3 | [`measuring_card.3mf`](../../base/stages/0_measuring_card/measuring_card.3mf) (measuring card) | PLA, light colour, 0.2 mm layers | | 1 h | you lay the open wiper motor in it and take photos, that measures it |
-| 4 | [`1_launcher_by_hand_PLA`](../../base/print_sets/ready), seven plates | PLA | 2.8 kg | 72 h | the whole launcher and its winch, turned by hand: no motor, no wires |
+| 4 | [`1_launcher_by_hand_PLA`](../../base/print_sets/ready), 12 prints, the longest 11 h 35 | PLA | 2.8 kg | 73 h | the whole launcher and its winch, turned by hand: no motor, no wires |
 | 5 | [`2_launcher_soft_parts_TPU`](../../base/print_sets/ready/2_launcher_soft_parts_TPU.3mf) | TPU | 51 g | 3 h 55 | two soft bumpers, two soft fingers |
-| 6 | [`3_launcher_motor_side_PLA`](../../base/print_sets/ready), four plates | PLA | 1.3 kg | 33 h | gears, stands, electronics box |
+| 6 | [`3_launcher_motor_side_PLA`](../../base/print_sets/ready), 5 prints | PLA | 1.3 kg | 33 h | gears, stands, electronics box |
 | 7 | [`4_launcher_after_motor_photos_PLA`](../../base/print_sets/ready/4_launcher_after_motor_photos_PLA.3mf) | PLA | 0.21 kg | 5 h 25 | **waits for the photos of row 3**: the parts that touch the wiper motor, and four small helpers for its first test |
-| 8 | [`5_launcher_strong_parts_PPACF`](../../base/print_sets/ready/5_launcher_strong_parts_PPACF_with_brim.3mf) | PPA-CF | 0.46 kg | 21 h 50 | the loaded parts again in strong plastic, once the PLA ones fit and turn well. They go in **before the first spring** |
+| 8 | [`5_launcher_strong_parts_PPACF`](../../base/print_sets/ready), 3 prints | PPA-CF | 0.46 kg | 6 h 15, 10 h 25, 5 h 40 | the loaded parts again in strong plastic, once the PLA ones fit and turn well. a and b go in **before the first spring**, c is for the motor |
 | 9 | [`6_motor_strong_parts_PPACF`](../../base/print_sets/ready/6_motor_strong_parts_PPACF.3mf) | PPA-CF | 0.12 kg | 5 h 20 | **last, after the photos too**: the three parts on the wiper motor in strong plastic |
 
-**The best order for row 4 and 5 is not the order of the numbers.** By hand plate 1, then the soft bumpers, then by hand 6, 4, 3, 7, 5 and 2. So the winch works after the first night and the gears turn after 25 hours instead of 59. The big flat tile, which can wait, comes last. Two pages for every plate show what to clean, what to check, what to build and how to test it: [`BOOK_1_launcher_by_hand.pdf`](../../base/print_sets/BOOK_1_launcher_by_hand.pdf).
+**The best order for row 4 and 5 is not the order of the numbers.** By hand 1a and 1b, then the soft bumpers, then by hand 6a, 6b, 4, 3, 7a, 7b, 5a, 5b, 5c and 2. Start each print at 7 in the morning, nobody sleeps while it prints. So the winch works after two days and the gears turn after 26 hours of printing. What to look at while it prints, when to stop and what to save: [`PRINT_DOCTOR.pdf`](../next_version/faster_print/doctor/PRINT_DOCTOR.pdf). The big flat tile, which can wait, comes last. Two pages for every plate show what to clean, what to check, what to build and how to test it: [`BOOK_1_launcher_by_hand.pdf`](../../base/print_sets/BOOK_1_launcher_by_hand.pdf).
 
 **Weigh your rolls first:** the launcher needs about 4.3 kg of PLA. Too little? Say so in the chat before you start. Make nothing lighter by yourself: every part stays at 100 % (a newer sum of 24 December 2026 shows that a light deck tile without solid blocks is too weak). The launcher files are in [`base/print_sets/ready`](../../base/print_sets/ready), the books one folder higher: BOOK_1, then [`HOW_TO_BUILD_2_motor_side.pdf`](../../base/print_sets/HOW_TO_BUILD_2_motor_side.pdf), and [`BOOK_3_springs_and_shots.pdf`](../../base/print_sets/BOOK_3_springs_and_shots.pdf) for later. The dart's building steps in pictures: [`KEDGE_v37_build_in_pictures.pdf`](../../kedge/pack_v37/KEDGE_v37_build_in_pictures.pdf).
 
@@ -143,6 +146,7 @@ All the base's guesses: [`base/spec/ASSUMPTIONS.md`](../../base/spec/ASSUMPTIONS
 | **Building it step by step in 3D**, dart and launcher, 69 steps, made for the phone next to you on the table | [open it](https://claude.ai/artifact/MuPtm1Wj6R8qgop6avRWrA) |
 | **Three small electronics evenings** without dart and launcher: camera, small board, first solder joints | [`ELECTRONICS_BENCH.pdf`](ELECTRONICS_BENCH.pdf), also in envelope 4 |
 | Practise first: solder joints, meter, wires, on the screen | [open it](https://claude.ai/artifact/9Y5CgCco9NP8KcFaSdmUcc) |
+| **Practise with the real iron, on the board that is already dead:** 8 joints, then the three that go wrong most often. Before the first dart board | [`PRACTICE_JOINTS.pdf`](practice_joints/PRACTICE_JOINTS.pdf), 2 pages |
 | Wire the dart, one wire a page, with a test for each | [open it](https://claude.ai/artifact/FuGN2Fn2k51Vdsd3LozFMX) |
 | Wire the launcher, the same way | [open it](https://claude.ai/artifact/RuB2cGGjK6ikA7UkaSpUuk) |
 | Garden test day: stopwatch, keypad and result picture | [open it](https://claude.ai/artifact/QGF86sda5SYdfYjXH2otcT) |
@@ -227,8 +231,8 @@ Read this before any hands-on step.
   concrete, a LiPo bag), never unattended and never overnight. Recharge when the pack reads 3.6 V per cell at rest
   (10.8 V); never run it below 3.3 V per cell under load (9.9 V).
 - LiPo storage: if it will sit for more than a few days, use the B6 "storage" mode (3.8 V per cell), keep it in a
-  LiPo bag or metal box, away from heat (never in a hot car). A puffed, dented or hot pack: stop, put it outside on
-  concrete, then to battery recycling. Never puncture or short one.
+  LiPo bag or metal box, away from heat (never in a hot car). **Hot, hissing, smelling, smoking or getting bigger: do not touch it, do not carry it, everybody out, door closed, 000.** Only a pack
+  that is found puffed or dented **and cold** goes outside on concrete, then to battery recycling. Never puncture or short one.
 - 18350 cells: never let both cells touch metal at the same time. Charge out of the dart in the XTAR MC2, or through
   the tail balance socket with the loop plug out: on the B6 choose Li-ion (LiIo) 2S balance, 1.0 A or less (not the
   LiPo 3S program). Step by step: `docs/build/ELECTRONICS_BUILD.pdf` section 4.10, and the `BATTERY_CARD.pdf` in `docs/safety`. Check each cell's
@@ -748,7 +752,7 @@ Print 2a to 2d in PLA first. If everything fits and the test is passed, print 2e
 - A kitchen scale, some books, sticky tape, the 12 V battery and its wire with the 20 A fuse, vaseline or the old grease.
 - Tools: soldering iron, the key or screwdriver for the M3 screws, a screwdriver for the wood screws, side cutters; perhaps a drill with a 2.5 mm bit, and then safety glasses.
 
-> **Safety.** This motor does not stop for a finger. While the battery is connected nobody touches the shaft, the arm or the wheel, sleeves and hair tied back. Connect the battery last and take it off before you touch anything. Always through the fuse. **How to join the wires:** battery out. Twist 2 cm of bare wire of the battery wire (the one with the 20 A fuse) and of the motor together, tape round each joint by itself. No thin clip leads: this motor can take over 10 A, they get hot. The yellow battery plug is the switch. One person holds it and does nothing else.
+> **Safety.** This motor does not stop for a finger. While the battery is connected nobody touches the shaft, the arm or the wheel, sleeves and hair tied back. Connect the battery last and take it off before you touch anything. Always through the fuse. **How to join the wires:** battery out. Twist 2 cm of bare wire of the battery wire (the one with the 20 A fuse) and of the motor together, tape round each joint by itself, and over every bare end that stays free. No thin clip leads: this motor can take over 10 A, they get hot. The yellow battery plug is the switch: battery out before any hand goes near. One person holds it and does nothing else.
 
 ### Put it together
 
@@ -1368,7 +1372,7 @@ Motors to drivers:
   board, wire 13 comes from IN- instead.
 - MP1584 set to **5.04 V before anything is connected to it**. Its OUT+ goes through the Schottky diode (stripe toward
   the XIAO) to the XIAO 5V pad (15, 16).
-- **The capacitor (470 to 1000 uF, the largest that fits its cup) sits on the XIAO's side of the diode**, XIAO 5V to GND (47, 48; the striped leg is
+- **The capacitor (470 to 1000 uF, 6.3 V or more, the most uF that fits its cup) sits on the XIAO's side of the diode**, XIAO 5V to GND (47, 48; the striped leg is
   minus), not across the MP1584 output: it keeps the XIAO running through a short break in the battery contact. Its two wires (28 AWG)
   are soldered to its legs **before** it goes into its cup; they hang out of the tail at the right until both decks are in.
 - Deck 2's sides: the deploy motor's wires 39, 40 lie on the RIGHT of the MP1584 (with wire 9), the leg motor's 41, 42 cross over in front of
@@ -1641,14 +1645,15 @@ by the 3S LiPo on XT60 lead #1 (10 A fuse). There are no cells in the dart yet: 
    about 6 or 30.
 1. Meter the supply. Open dart, plug in: from the MP1584's IN+ pad (red probe) to its IN- pad (black), both at the front of the upper deck. Closed dart,
    before you put the plug in: pin 3 to pin 1 of the charge socket (red lead in the V socket of the meter; then the cap back on). Compare with
-   `rail` on the page: within 0.15 V (the INA219 reads after its shunt, so `rail` can be a few tens of mV lower). Write
-   both down.
+   `rail` on the page: within 0.15 V (the INA219 reads after its shunt, so `rail` can be a few tens of mV lower). **Closed dart, or whenever you metered
+   before the plug went in: `rail` may be up to 0.2 V lower** (the video and the computer draw from the cells then; calculated, `firmware/dart/power/POWER.md`).
+   0.3 V or more lower: a weak contact. Write both down.
 2. With nothing running, `current` reads 0 to 5 mA (the INA219 sees the motor rail only).
    When a motor runs (step 3) the current must read **positive**. A negative current means INA219 VIN+ and VIN- are
    swapped: the firmware then treats the sensor as failed (`INA219 MISSING`). Battery unplugged and swap them.
 3. Press `i` on the page: it prints rail, current, and the peak since the last `i`.
 4. Battery state: the third status line shows `battery ok 7.xx V`. That number is the resting voltage
-   with no motor running; it should match the meter within 0.15 V.
+   with no motor running; it should match the meter within 0.15 V (metered before the plug went in: 0.2 V).
 
 Pass: INA219 ok, rail agrees with the meter. If `INA219 MISSING`: battery unplugged, check D4/D5 and 3V3/GND to the
 INA219. Then, with the plug out, plug in USB: Serial Monitor `z` must list 0x40.
@@ -2507,7 +2512,7 @@ On the Jetson:
 
 ```bash
 cd ~
-GIT_LFS_SKIP_SMUDGE=1 git clone https://github.com/HarryHYu/GrappStar.git
+GIT_LFS_SKIP_SMUDGE=1 git clone <address of this project> GrappStar
 cd GrappStar
 git checkout dart-v1
 cd jetson

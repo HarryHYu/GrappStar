@@ -16,9 +16,9 @@ Point on the ground, drill leaning about 45 degrees. Push a little (150 g) and t
 
 ![The nine pieces for the garden test](today/garden_pieces.png)
 
-File: `01a_garden_first_three.3mf` in `docs/next_version/faster_print/Print_these_next.zip` (sheet 9). PLA, 2 h 51, 110 g. **Open as project**, change nothing, slice, print.
+File: `01a_garden_first_three.3mf` in `docs/next_version/faster_print/Print_these_next.zip` (sheet 9). PLA, 2 h 52, 110 g. **Open as project**, change nothing, slice, print.
 
-Next: `01b_garden_other_six.3mf`, 2 h 56. Then `02_small_screw_and_key.3mf`, 46 minutes: its test, sheet 10, is for a free hour.
+Next: the same file once more, spares for the garden. Then `02_small_screw_and_key.3mf`, 46 minutes: its test, sheet 10, is for a free hour. `01b_garden_other_six.3mf` can wait.
 
 ### 3. While it prints: one photo, five things, one ruler
 

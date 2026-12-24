@@ -1,4 +1,4 @@
 {"WH": "Bigger, wider wheels with ribs",
- "WP": "For example 15 cm high, 5 cm wide, ribs 5 mm. In sand a 3 kg rover would then need help in under 1 of 100 crossings, with narrow smooth wheels (9.5 x 1.4 cm) in 89. <b>Ribs dig deeper once a wheel slips,</b> so end 2 stays. Hidden holes, crust, mud and dead motors stay too.",
+ "WP": "For example 15 cm high, 5 cm wide, ribs 5 mm. In sand a 3 kg rover would then need help in under 1 of 100 crossings, with narrow smooth wheels (9.5 x 1.4 cm) in about half. <b>Ribs dig deeper once a wheel slips,</b> so end 2 stays. Hidden holes, crust, mud and dead motors stay too.",
  "WS": "{M} ribs lift the push of one wheel from 0.19 to 0.31 or more of its load. {G} how steep and soft a crossing is, so every \"of 100\".",
  "WT": "small wheels with and without ribs at the table (DIG_IN)"}

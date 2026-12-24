@@ -3,7 +3,7 @@
 D69: the ribs for the one-way bearings in THIS file are from the archived designs (slots 6 x 1.5 and 6 x 2.8, never measured). They do not fit the
 bearing of the data sheet. What gets printed is in launch_d54.py.
 
-Harry's v10 launcher sized to the KEDGE v30 dart:
+The builder's v10 launcher sized to the KEDGE v30 dart:
 - rail pivots on the main axis; drive gear (sprag #1 inside) on the LAUNCH SLEEVE turns the big gear, which rides on
   the rail on its own pin and meshes the rack under the carriage; one big gear turn = cock + fire + reset;
 - springs pull the carriage forward (direct, 1:1), the dart rides in a half pipe cradle on the carriage;
@@ -893,7 +893,7 @@ def hook_solid(P, sign=1):
     return h if sign > 0 else prim.place(h, tf.Rz(180))
 
 
-ANCHOR_D = 8.0     # spring anchor pins: 8 mm steel rod (Harry's stock), vertical, double shear (post + strap)
+ANCHOR_D = 8.0     # spring anchor pins: 8 mm steel rod (the builder's stock), vertical, double shear (post + strap)
 ANCHOR_F = 8.5     # fallback hole set F rearward of the main holes (the stop frame front ends at u 248.15: 8.5 max)
 
 

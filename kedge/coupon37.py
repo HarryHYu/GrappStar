@@ -1,5 +1,5 @@
 """KEDGE v37 FIT COUPON: one small PLA print (plus a few TPU pieces) that tries every critical v37 joint at three clearances, so the
-big parts get fits that work on Harry's printer. python3 coupon37.py OUT PACK
+big parts get fits that work on the builder's printer. python3 coupon37.py OUT PACK
 Read the numbers as 1 / 2 / 3 notches cut in the edge next to each feature (1 = tightest). Each row uses the same clearance names as
 kedge_v37.py's fit table (FIT), so the result goes straight back into the generator (KOV_FIT='{"run": 0.5}' etc.).
 v37 round 3 (review S3): every feature is printed the way it prints in the real part: the frame's journals, and coupler bores and

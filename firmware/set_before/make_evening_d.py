@@ -27,25 +27,26 @@ PAGE = f"""<h1>D. The motor that stops by itself</h1>
 {fetch((MP, "MP1584, 8.0 V", "with wires E and F from evening C"), (DRV, "DRV8833", "the <b>spare</b> motor driver"), (XIAO, "XIAO ESP32S3", "the <b>spare</b>, from evening B"),
        (STRAIGHT, "often no name", "<b>spare</b> straight drill motor with the long thread"), (COIL, "28 AWG", "3.76 m of thin wire, one piece"), (BATT, "3S, 11.1 V", "battery and lead with 10 A fuse"),
        (USBC, "no name", "USB data cable"), (METER, "V, ohm, beep", "meter, iron, clips"))}
-<p>Also: a resistor of 10 k (brown black orange, lent from the launcher's set), a slice of cork (1.5 cm), a plastic bottle cap, 2 nuts M3, string, a 1.5 litre bottle, kitchen scale, pliers, glasses. An adult is in the room.</p>
+<p>Also: a resistor of 10 k (brown black orange, lent from the launcher's set), a slice of cork (1.5 cm), a plastic bottle cap, 2 nuts M3, string, a 1.5 litre bottle, kitchen scale, two pliers, glasses. An adult is in the room.</p>
 <img class="w" src="data:image/png;base64,{img}">
 <h2>1. Program, converter, cut, then solder (90 minutes)</h2>
 <p><b>Program:</b> as in evening B (its page 3), same board setting, change nothing else. Open {c("firmware/set_before/set_before/set_before.ino")}. Learn the window without any parts: {c("python3 ~/GrappStar/firmware/set_before/tools/panel.py --pretend")}. Cable out.<br>
 <b>Converter alone:</b> meter at E and F with <b>nothing else on them: 8.0 V.</b> More than 10.8 V can kill the driver. Battery out, into another room. Only then wires 1 and 2.<br>
 <b>Cut:</b> on the back of the driver, the small copper bridge that joins <b>AISEN</b> to GND, not the one of BISEN. Clamp the board, knife away from the fingers. Before: AISEN to GND beeps. After: silent. Test it now, later wire 8 beeps too.<br>
 <b>Solder</b> wires 1 to 11. Fold the long wire 8 in the middle and wind it double round a pencil. <b>5V and 3V3 of the XIAO stay empty.</b> Only so may USB and battery be in together here.</p>
-<p><b>On the shaft:</b> cork, nut, cap, nut. An adult makes the hole in the cap (3 mm, in the middle). Pliers: both nuts tight against the cap. A pen line across nut and cap shows later if it slipped.</p>
+<p><b>On the shaft:</b> cork, nut, cap, nut, <b>all still loose.</b> An adult makes the hole in the cap (3 mm, in the middle).</p>
 {CORK}
 <h2>2. Meter, all power out (15 minutes)</h2>
 {rows(["Beep or ohms", "Good", "Not good"],
       ["driver VIN and GND. XIAO D0, D1, D8, D9, each to its neighbour", "silent, or a short chirp", "a steady beep: solder touches"], ["XIAO 5V to driver VIN", "<b>silent</b>", "beep: stop, find it"],
-      ["driver AISEN to GND, in ohms (first hold the tips together and subtract that)", "about 0.8", "0.0: cut forgotten. OL: wire 8 is off"], ["wires 10 and 11 while you turn the cork by hand", "beeps twice a turn", "bend the spring wires"])}
+      ["driver AISEN to GND, in ohms (first hold the tips together and subtract that)", "about 0.8", "0.0: cut forgotten. OL: wire 8 is off"], ["wires 10 and 11 while you turn the loose cork <b>on</b> the shaft. The shaft stands still", "beeps twice a turn", "bend the spring wires"])}
+<p><b>Contact good? Now the nuts:</b> two pliers, one on each nut, turn them against each other, the cap between them. <b>Never hold the motor, never turn its shaft by hand:</b> the force would go through the small gears. A pen line across nuts and cap shows later if something slipped.</p>
 <h2>3. It turns (20 minutes)</h2>
 <p>Tape the motor down, no string yet. USB into the Jetson, then {c("python3 ~/GrappStar/firmware/set_before/tools/panel.py")}. Battery in <b>last</b>. Nothing turns by itself. Press <b>table</b>, then <b>hold</b> "right".
 <b>Good:</b> it turns only while you hold, clockwise when you look from behind the motor, 20 to 50 mA, and the turns count up. The other way round: battery out, swap wires 6 and 7.</p>
 <h2>4. It stops by itself: how much can it lift? (30 minutes)</h2>
 <p>Battery out. Motor at the edge of the table, shaft over the edge, held by a clamp with wood between, or by much tape and a pile of books. String taped to the cap and wound on it once, the other end at the bottle's neck, the bottle stands on a towel on the floor. Weigh the bottle with its water. Feet and hands away.
-Battery in, hold the button. <b>It goes up 20 cm: let go. It may come down fast.</b> Start with 500 g, then 100 g more each time. <b>Good:</b> at some weight it stops by itself and says "it turned too hard". For left, wind the string the other way. Pen line broken: tighten the nuts, try again.</p>
+Battery in, hold the button. <b>It goes up 20 cm: let go. It may come down fast.</b> Start with 500 g, then 100 g more each time. <b>Good:</b> at some weight it stops by itself and says "it turned too hard". For left, wind the string the other way. Pen line broken: tighten the nuts with two pliers, try again.</p>
 <table class="fill"><tr><th>What</th><th style="width:11%">Our sum</th><th style="width:10%">You</th><th>What</th><th style="width:20%">Our sum</th><th style="width:10%">You</th></tr>
 <tr><td>mA, turning free</td><td>33</td><td></td><td>heaviest bottle that goes up, right, g</td><td>800 (600 to 1000)</td><td></td></tr><tr><td>seconds for 20 turns, free</td><td>18</td><td></td><td>the same, left, g</td><td>800 (600 to 1000)</td><td></td></tr></table>
 <p>For a cap 3 cm wide: grams divided by 6600 is the turning force in N m. 860 g = 0.13. Over 1200 g and still no stop: battery out, something is wrong with wire 8.</p>
@@ -60,7 +61,7 @@ css = CSS + ".w{display:block;margin:1mm auto;height:80mm}.cork{display:block;wi
 def build():
     a, b = PAGE.split("<h2>2. Meter")
     side = lambda body, n, f, g: f'<section class="page" style="--f:{f};--g:{g};--p:15mm">{body}<div class="foot"><span>Evening D: the motor that stops by itself</span><span>firmware/set_before, page {n} of 2</span></div></section>'
-    html = f'<!DOCTYPE html><html lang="en"><meta charset="utf-8"><title>Evening D</title><style>{css}</style><body>{side(a, 1, "11.4pt", "2.6mm")}{side("<h1>D. Test it</h1><h2>2. Meter" + b, 2, "12.3pt", "3.6mm")}</body></html>'
+    html = f'<!DOCTYPE html><html lang="en"><meta charset="utf-8"><title>Evening D</title><style>{css}</style><body>{side(a, 1, "11.4pt", "2.6mm")}{side("<h1>D. Test it</h1><h2>2. Meter" + b, 2, "11.7pt", "3mm")}</body></html>'
     assert "\u2014" not in html and "\u2013" not in html
     js = """const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();const p=await b.newPage();await p.goto('file://'+process.argv[2]);
 const r=await p.evaluate(()=>[...document.querySelectorAll('.page')].map(s=>Math.round((s.querySelector('.foot').getBoundingClientRect().top-Math.max(...[...s.children].filter(e=>e.className!='foot').map(e=>e.getBoundingClientRect().bottom)))*25.4/96)));

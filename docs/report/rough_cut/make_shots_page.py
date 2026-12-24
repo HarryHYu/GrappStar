@@ -23,7 +23,7 @@ NEEDS = dict(hand=["dart"], leg=["dart", "dry"], parts=["parts"], drill150=["dar
              next=["drill"], print=["dart"], measure=["dart"], talk=["drill"], names=[], locked=["cart", "sand"], free=["cart", "sand"], scoop=["scoop", "sand"], table=["salt"])
 SPARE = "It comes into the long film by itself when the clip is there."
 PRACTICE = "This is the practice pull before round 1. It does not count. In the pulls that count the piece must NOT be in the picture."
-NOTE = dict(measure="At the drill test, or after round 5 of the garden test.", next="At the end of the test day.", drill150="Up to 40 slow turns. Film the whole try.", drill1kg="Never push harder than 1 kg.", fail="It went well? Then wait for the next test.", setup=PRACTICE + " Hammer: glasses on.", pull=PRACTICE + " 5 cm take 10 seconds: film on to its end. Stop at the number on the piece.", print="Cut away from your hand.",
+NOTE = dict(parts="No launcher part printed, or door NO? Leave this one out. Write with your clips: leave out = C", measure="At the drill test, or after round 5 of the garden test.", next="At the end of the test day.", drill150="Up to 40 slow turns. Film the whole try.", drill1kg="Never push harder than 1 kg.", fail="It went well? Then wait for the next test.", setup=PRACTICE + " Hammer: glasses on.", pull=PRACTICE + " 5 cm take 10 seconds: film on to its end. Stop at the number on the piece.", print="Cut away from your hand.",
             locked="Pull 40 cm or more, 1 cm a second. Stop at 15 kg. " + SPARE, free="Dig in just as deep as before. Stop at 15 kg. O and P only work together. " + SPARE, table="Pour one teaspoon of salt a second. No salt in the eyes. " + SPARE, scoop="Pull 1 cm a second. Stop at 7 kg. Lay it down, never throw it. " + SPARE)
 PLACES = [("At the table", ["print", "hand", "parts", "talk", "names", "table"]), ("In the garden", ["drill150", "drill1kg", "rod", "leg", "setup", "pull", "measure", "fail", "next"]), ("On the sand", ["locked", "free", "scoop"])]
 
@@ -45,7 +45,7 @@ def shots():
 
 
 if __name__ == "__main__":
-    t = open(H + "/shots_page.html", encoding="utf-8").read(); j = lambda x: json.dumps(x, ensure_ascii=False).replace("</", "<\\/")
+    t = open(H + "/shots_page.html", encoding="utf-8").read().replace("<!--COPY NOTE-->", open(H + "/../../../scripts/copy_note.html", encoding="utf-8").read().strip()); j = lambda x: json.dumps(x, ensure_ascii=False).replace("</", "<\\/")
     assert t.count("/*SHOTS*/[]") == 1 and t.count("/*FLAGS*/[]") == 1
     t = t.replace("/*SHOTS*/[]", j(shots())).replace("/*FLAGS*/[]", j(FLAGS)); assert "\u2014" not in t and "http" not in t
     open(H + "/shots.html", "w", encoding="utf-8").write(t); print("shots.html", round(len(t) / 1000), "kB")

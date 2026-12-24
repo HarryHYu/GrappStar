@@ -1,0 +1,69 @@
+# The thin folder
+
+**[THIN_FOLDER.pdf](THIN_FOLDER.pdf): 12 pages for everything until 15 January.** One page for a test (what, picture, stop rule, short form), one safety page, one page for a parent. No battery page: no battery is used before both competitions are handed in. The long sheets stay for whoever wants to know more. Nothing was printed or tested, all minutes are guesses.
+
+- `pages.py`: the words. No number is typed there, each one is read from its long sheet (`[[key]]`).
+- `make.py`: makes the PDF. It stops when a long sheet no longer says a number or a rule.
+- `../test_thin.py`: red when a number or rule differs, when the PDF is older than its sheets, or when a short form is no longer enough for the programs.
+- `measure.py`: counts the paper. Minutes = words / 130, a guess for a tired reader. Days as in the calendar page of 24 December, door HALF.
+
+## Before and after
+
+| Day | Long: pages, minutes | Thin: pages, minutes |
+|---|---|---|
+| 24 Dec | 7, 22 | 4, 11 |
+| 26 Dec | 8, 24 | 2, 6 |
+| 27 Dec | 9, 44 | 3, 10 |
+| 28 Dec | 9, 42 | 3, 10 |
+| 29 Dec | 6, 31 | 2, 7 |
+| 30 Dec | 3, 10 | 1, 3 |
+| 31 Dec | 2, 6 | 1, 2 |
+| 2 Jan | 2, 6 | 1, 3 |
+| 3 to 5 Jan | 3, 14 | 1, 3 |
+| 9, 10 Jan | 6, 30 | 2, 6 |
+| for an adult | 2, 11 | 1, 3 |
+| **each sheet once** | **41, 157** | **12, 36** |
+
+The same thing said in how many of the 29 long sheets, and on how many thin pages:
+
+- glasses on: 15 and 9
+- nobody in line with the cord: 8 and 1
+- cables, pipes, byda: 9 and 2
+- scale: the number must fall, hold function: 4 and 2
+- stop kilos of the garden, 15 kg: 7 and 4
+- 150 g, 40 turns, 45 degrees: 5 and 3
+- only outside early or late: 4 and 1
+- nothing was tried yet: 11 and 2
+
+## Fields nobody uses
+
+| Form | Out, because no program and no rule reads it | Still in |
+|---|---|---|
+| Drill by hand | mm after 10 and after 20 turns, moist or dry, what happened at the pull, point whole | mm at 40 turns, "going", kg where it is pulled |
+| Garden | place, jar (two numbers), speed, thumb test in words, kg of the 2 litres | slip number, kg, how it ended, order, soil, last rain |
+| Rod in the soil | the ring at 100 mm, the place | 30 and 60 mm at 10 spots, own weight, pulled out at 3 spots |
+| Four drill ends | order in the round, 10 and 20 turns, the whole second table for the bed | mm at 40 turns |
+| Cart in salt | tin, material, thread check | 16 numbers |
+| Small scoops | plough, plate, block, two more scoops, thread check | the scoop, 5 numbers |
+| Sand | kg at the end, place, sand depth, dry days | highest kg, how it ended, wheels, weight |
+
+## What got lost, on purpose
+
+1. **Sand: the pulls with wheels TURNED by a helper.** They decide if a machine for a 3 kg rover is possible. The thin page only answers "locked against free" and says where the rest stands. This is the biggest loss.
+2. Drill in the bed with 300 g (3 tries). No door needs it.
+3. Rod: hardness at 100 mm. The drill is only 6 cm long.
+4. Salt: whether another shape beats the scoop, and grams turned into a wheel share without the thread check (the ratio does not need it).
+5. Garden: the jar test, the soil sample, the thin rod and the litre of soil in the break (new since tonight, 10 minutes), rounds 13 to 15 straight up, the third morning after "not decided".
+6. All our own guesses beside the forms. They stay in the long sheets, dated before the first test. The student writes his own guess first.
+7. The small red screw, the electronics evenings, the ten questions to the dart: free hours, long sheets.
+
+## Two fresh readers played the student
+
+Programs, not people. Only the twelve pages, and something went wrong on every day: stone, broken screw, scale off, friend missing, drill stops at 17 mm, rain at night, only sugar, wet sand. Both kept every stop number, ran no motor, split no round, chose the right door and did not let the helper read the films. What went wrong, and is back in:
+
+- The drill can go 6 cm deep, but without cable plans only 5 cm are allowed. The long drill sheet does not say it either.
+- The cart "runs away" in the salt: does it count? (yes)
+- Sugar or dry sand instead of salt. Watering cans "this evening". More slips for day two. Wrong way round. Point snapped. Door HALF: which ground. Bent end: go on without that one.
+- **Nobody, also no long sheet, says how a piece comes out that still sits at 15 kg.** New: cord off first, then dig it out or turn the screw back, never yank.
+
+Not tried again after these repairs. While the folder was made two long sheets changed (six sand rounds with another rule, 30 flat twigs): the test went red, the pages follow.

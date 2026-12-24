@@ -1,4 +1,4 @@
-"""The whole launcher on as few plates as possible (24 Dec 2026, Harry: "i think we can fit everything onto one plate").
+"""The whole launcher on as few plates as possible (24 Dec 2026, the builder's wish).
 
 The stages (tools/stages.py) stay the way to TEST the machine step by step. This makes the same parts in the fewest files:
 
@@ -384,7 +384,7 @@ def make(only=None):
 
 
 # ------------------------------------------------------------------------------------------------ one sheet per set, without the plate codes of the stages
-PLAIN = [("The files: 4h and 3d; the black parts of the motor side are 2e and 5e, for later.", "The file: 5_launcher_strong_parts_PPACF_with_brim. (The black parts of the motor side are on it too: keep those for later.)"),
+PLAIN = [("The files: 4h and 3d; the black parts of the motor side are 2e and 5e, for later.", "The files: 5_launcher_strong_parts_PPACF_a_sled_and_small_parts and 5_launcher_strong_parts_PPACF_b_tall_parts. The third black file, c_motor_side, is for the motor: **not needed before the first spring**."),
          ("The numbers are used in the steps; the letters below only show where each part lies on its plate.", "The numbers are used in the steps."),
          ("| 1 (right) | PPA-CF (4h) |", "| 1 (right) | the strong black parts |"), ("| 2 | PPA-CF (4h) |", "| 2 | the strong black parts |"),
          ("| 3, if you have a third one | PPA-CF (4h) |", "| 3, if you have a third one | the strong black parts |"),
@@ -442,6 +442,7 @@ def howto():
     import make_guide as MG
     from cad.parts import hardware as HW
     from spec import params as P
+    from tools.ready_to_print import RULE, prints
     res = json.load(open(os.path.join(OUT, "sets.json")))
     f = os.path.join(OUT, "ready", "ready.json")
     ready = json.load(open(f)) if os.path.exists(f) else {}
@@ -449,13 +450,14 @@ def howto():
     pic = lambda f: os.path.join(OUT, "pictures", f.replace(".3mf", ".jpg"))
     for g in GUIDES:
         n = [r for k in g["sets"] for r in res[k]]
-        md = [f"# {g['title']}", "", g["about"], "", "**Print the files in the folder \"ready\":** they open in Bambu Studio with every setting inside. The sheet HOW_TO_OPEN_AND_PRINT shows how.", "",
-              "**The best order is 2, 4, 1, 3.** What to clean and try after every plate is on AFTER_EACH_PLATE_motor_side. \"Send\" and \"send a photo\" always mean: in the chat.", "",
+        md = [f"# {g['title']}", "", g["about"], "", "**Print the files in the folder \"ready\":** they open in Bambu Studio with every setting inside. The sheet HOW_TO_OPEN_AND_PRINT shows how.", "", f"**{RULE}**", "",
+              "**The best order is 2, 4a, 4b, 1, 3.** The pictures show the whole plates: 4a and 4b together are plate 4. What to clean and try after every plate is on AFTER_EACH_PLATE_motor_side. \"Send\" and \"send a photo\" always mean: in the chat.", "",
               "| File | Plastic | Time | Weight |", "|---|---|---|---|"]
         for r in n:
-            b = ready.get(r["file"], r)                       # what the real Bambu Studio says, else the old slicer
-            m = 5 * round(b["time_h"] * 12)
-            md.append(f"| {r['file'].replace('.3mf', '')} | {r['material']} | {m // 60} h {m % 60:02d} | {b['grams']:.0f} g |")
+            for q in prints(r["file"][:-4]):                      # a long plate is printed as two or three smaller files
+                b = ready.get(q + ".3mf", r)                      # what the real Bambu Studio says, else the old slicer
+                m = 5 * round(b["time_h"] * 12)
+                md.append(f"| {q} | {r['material']} | {m // 60} h {m % 60:02d} | {b['grams']:.0f} g |")
         ns, ni = (sum(by[k][w] for k, *_ in g["stages"]) for w in ("screws", "inserts"))
         md += ["", f"Count first: **{ns} screws M3 x 8 and {ni} brass inserts** for this sheet. (The finished launcher with its motor side: {tot['screws']} screws, {tot['inserts'] - HW.COUPON_INSERTS} inserts. With the fit test and new inserts in the parts that are printed twice: {tot['inserts_all_new']} inserts.)", "",
                "The folder base/stages has the same parts in many small files. **Follow this sheet.** Use the small files only to test one piece, or to print one part again.", "",

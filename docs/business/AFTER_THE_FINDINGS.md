@@ -10,7 +10,7 @@
 
 | Dead | The numbers |
 |---|---|
-| **The launcher with the dart, as a rescue machine** | It puts 6.6 kg on a 3 kg rover, which then needs 35 N in dry sand. The dart holds 6 N there. In settled soil its drills stop after 5 or 13 mm, and there it holds 2 or 10 N (two sums). The old 38 N come in only 6 to 8 of 100 settled soils, 14 to 42 if the top 2 cm are firm ([hold there](../next_version/drill_bite/hold_there/HOLD_THERE.md)). It is the best answer for no pulling job we looked at ([where the dart](../next_version/which_way/WHERE_THE_DART.md)) |
+| **The launcher with the dart, as a rescue machine** | It would put 6.6 kg on a 3 kg rover, which would then need 35 N in dry sand. By our sums the dart would hold 6 N there. In settled soil, by two sums, its drills would stop after 5 or 13 mm, and there it would hold 2 or 10 N. The old 38 N come in only 6 to 8 of 100 settled soils, 14 to 42 if the top 2 cm are firm ([hold there](../next_version/drill_bite/hold_there/HOLD_THERE.md)). It is the best answer for no pulling job we looked at ([where the dart](../next_version/which_way/WHERE_THE_DART.md)) |
 | **Any rescue machine for robots of 5 kg and more** | "No machine" in 76 of 100 imagined places at 5 kg, 88 at 10 kg, 94 at 20 kg ([which way](../next_version/which_way/README.md)). Most robots that cost real money are that heavy (g) |
 | **The light scoop and the small screw, as things to sell** | For a 3 kg rover: no machine 58, scoop 32, screw 10 of 100. If the scoop holds 30 % less than we think, its 32 become 17. In 25 real cases the scoop is "likely" or "maybe" a help in none (4 cannot be judged), the screw "maybe" in 5 ([what would help](../next_version/who_gets_stuck/what_would_help/WHAT_WOULD_HELP.md)) |
 | **"Robots get stuck in loose soil, so there is a market"** | 3 of 25 public cases were in loose soil, and those robots weigh 40, 104 and 470 kg. 9 hung on hard things, 5 sat in mud ([cases](../next_version/who_gets_stuck/CASES.md)) |
@@ -35,7 +35,7 @@
 
 **Why the warning (A) is not the way out, although it helps most.** Noticing slip early would likely have helped in 6 of the 25 cases (all 3 in loose soil), maybe in 5 more. That beats eight other ideas, but one person judged. Look at the six: five are research teams, which mostly write their own programs (g). The sixth is a yard robot. Its [owner says](https://forum.yarbo.com/t/clearance-issues-self-recovery-unstuck-mechanism/1895) that it still gets stuck every day, but since an update from the maker it stops when it slips. None of the six looks like a buyer. Our own program is also not ready ([numbers](../../jetson_smart/WEBCAM_ALONE.md), simulated):
 
-- When the rover digs in slowly (4 to 8 s), it warned 2 s ahead in 58 of 66 runs. When it digs in fast (1 to 2 s), in **0 of 71**.
+- In the simulation, when the rover dug in slowly (4 to 8 s), it warned 2 s ahead in 58 of 66 runs. When it digs in fast (1 to 2 s), in **0 of 71**.
 - On rough ground it gives about 5 false alarms in 10 minutes.
 - It notices soft ground only when the wheels are in it.
 - By our sums it is too late after a tenth of a turn of the wheel to several turns, and the two sums do not agree. It has never met a rover that was really stuck.

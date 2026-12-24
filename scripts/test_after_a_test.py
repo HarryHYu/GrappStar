@@ -38,7 +38,7 @@ def test_as_if_real(root, tmp_path, t, k):
     before = own(root); f = give(tmp_path, *I.one(t, k, mark="")); c, text = go(root, f, "--day", "2027-01-03"); assert c == 0 and WANT[t, k] in text and "INVENTED" not in text, text
     five = [l for l in text.splitlines() if re.match(r"[1-5]\. ", l)]; assert [l[3:].split(":")[0] for l in five] == ["What I got", "What came out", "What it means", "What we guessed before", "What comes next"]
     top = text[:text.index("\n\n")]; assert top.startswith("FOR THE STUDENT") and len(top.splitlines()) == 4 and not re.search(r"\w\.(pdf|md|py|csv)\b", top), top
-    r = report(root); assert r.count(X.OPEN) == 1 and WANT[t, k] in r and r.index(X.OPEN) < r.index("## Appendix D."); facts = open(root + "/docs/report/measured/FACTS.md").read(); assert WANT[t, k] in facts and "What I think:" in facts and X.NEVER in facts
+    r = report(root); assert r.count(X.OPEN) == 1 and WANT[t, k] in r and r.index(X.OPEN) < r.index("## Appendix D."); facts = open(root + "/docs/report/measured/FACTS.md").read(); assert WANT[t, k] in facts and os.path.exists(root + "/docs/report/measured/LOGBOOK_FACTS.html") and X.NEVER in facts
     assert ("Your plan now: docs/report/after_the_drill_test/PLAN_" + WANT[t, k][5:] in text) == (t == "drill"); assert os.path.exists(root + "/docs/report/predictions/RESULT.md") and "Traceback" not in text and "did not run" not in text; mid = own(root)
     c, again = go(root, f); assert c == 0 and "I HAVE THESE NUMBERS ALREADY" in again and own(root) == mid
     c, u = go(root, "--undo"); assert c == 0 and "Taken back" in u and own(root) == before; assert "nothing to take back" in stop(root, "--undo")
@@ -157,7 +157,7 @@ def test_the_evening_after_the_first_garden_morning(root, tmp_path):
     """six rounds: safe, normal, no answer, and nowhere a word about which piece holds more, not in the report either"""
     c, t = go(root, give(tmp_path, "a.csv", eve(note='"slip 2; wobbled, garden_0412.mp4"')), "--day", "2026-12-28"); L = t.splitlines(); assert c == 0 and L[0].startswith("FOR THE STUDENT") and len([l for l in L[1:L.index("")]]) == 3
     assert "6 of 12 rounds" in L[1] and "4.3 and 8.4 kg" in L[2] and "That is normal" in L[2] and X.DONE["garden1"] in L[3] and "Ask what the scale" not in t
-    f = open(root + "/docs/report/measured/FACTS.md").read(); assert "18 pulls that count, 6 rounds" in f and "**Not yet:** which piece holds more" in f and "long screw: wobbled. The pull stays in" in f
+    f = open(root + "/docs/report/measured/FACTS.md").read(); assert "18 pulls that count, 6 rounds" in f and "**Not yet:** which piece holds more" in f and "Round 1, long screw: \"slip 2; wobbled, garden_0412.mp4\"" in open(root + "/docs/report/measured/LOGBOOK_FACTS.html").read()
     assert "Garden test: the first real numbers" not in report(root) and not os.path.exists(root + "/docs/report/measured/garden.html") and X.NORMAL not in t
     c, u = go(root, "--undo"); assert c == 0 and not os.path.exists(root + "/docs/report/measured")
 def test_a_scale_in_pounds(root, tmp_path):
@@ -303,3 +303,12 @@ def test_two_grounds_are_asked_and_kept_apart(root, tmp_path):
     assert own(root) == before; b = X.run([f], root, look=True, ground="two"); assert re.search(r"That is [67] of 12 rounds", b) and "Two grounds, asked and answered" in b, b; a = X.run([f], root, look=True, ground="settled soil"); assert "not finished" not in a
     X.run([f], root, ground="settled soil"); s = open(X.Places(root).garden).read(); assert "asked and answered" in s and "dug bed" not in s
     assert "ALREADY" in X.run([f], root, ground="settled soil") or "settled soil" in open(X.Places(root).garden).read()
+def test_the_logbook_page_is_only_facts(root, tmp_path):
+    """no I, no we, no verdict and no advice. What the student noted stands in quotes. The boxes for the own words are empty"""
+    d = fill("drill", mm40=[34, 28, 31, 6, 4, 5, 58, 60, 55, 24, 27, 22] + [""] * 9, going=["yes"] * 3 + ["no"] * 3 + ["yes"] * 6 + [""] * 9)
+    files = [d, fill("drops", dropped=list("NNYN"), set_by_hand=list("NYNN"), by_hand_coins=list("YNNN")), eve(note='"slip 2; I think it was a root"'), beach(cart_and_load_kg="").replace("cart locked,5.4,,out,", "cart locked,14.8,,out,wheels came free")]
+    for i, t in enumerate(files): c, o = go(root, give(tmp_path, f"{i}.csv", t), "--day", f"2027-01-0{i + 1}"); assert c == 0, o
+    h = open(root + "/docs/report/measured/LOGBOOK_FACTS.html").read(); assert h.count("FACTS FROM THE FORMS") == h.count("<section>") == 4 and h.count("<p class=b>") == 16
+    import html as H
+    t = H.unescape(re.sub(r"<style>.*?</style>|<p class=[bm]>.*?</p>|<[^>]+>", " ", h, flags=re.S)); assert '"slip 2; I think it was a root"' in t and '"wheels came free"' in t and "14.8" in t and "The cart was not weighed" in t
+    t = re.sub(r'"[^"]*"', "", t); bad = re.findall(r".{25}\b(?:I|we|our|us|my|me|proved?|works|failed|learned|lesson|should|must|better|good|bad|door|next)\b.{25}", t, re.I); assert not bad, bad

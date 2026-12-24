@@ -4,6 +4,9 @@ A stand-in for a small rover: four wheels that turn or lock, a deck for water bo
 
 The page to print is [BUILD_SHEET.pdf](BUILD_SHEET.pdf). ![The cart](img/cart.png)
 
+![The cart dug into sand up to its axles, three bottles tied on, a long stick on the wheels](../../../docs/media/sand_cart.jpg)
+*Computer picture, not a photograph. The cart as it should stand in the sand, with the sticks that turn its wheels. Nobody has done it yet.*
+
 ## Sizes (from the drawing)
 
 | | |

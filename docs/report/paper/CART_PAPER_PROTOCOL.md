@@ -43,9 +43,11 @@ Everything else is as on WHEEL_TEST_SHEET.pdf.
 
 ## 4. Order by lot
 
-One **round** is one locked and one free pull. **Table:** one after the other. A program drew which comes first, four times each way, and the order stands on the sheet. **Outside:** the rounds are the ones of the sand day, morning 1. A third kind, wheels turned by a helper, is pulled in the same round and is not in the main claim. The order of the three is printed on the sheet, the rounds mirror each other in pairs (locked comes before free in 3 of 6). A spoiled round is done again as a whole. If sand dries or your arm gets tired, both kinds suffer alike.
+One **round** is one locked and one free pull. **Table:** one after the other. A program drew which comes first, four times each way, and the order stands on the sheet. **Outside:** a morning of its own, six rounds, the printed order of section 5 (locked comes first in 3 of 6, the rounds mirror each other in pairs). A spoiled round is done again as a whole. If sand dries or your arm gets tired, both kinds suffer alike.
 
 ## 5. How many pulls
+
+> **Changed a second time on 24 December 2026, before any pull: the outside part is on no calendar any more.** Sand morning 1 now has rounds of turned wheels only, and two locked pulls. No free wheels at all. So this paper stands on the table cart alone, or needs a sand morning of its own with locked and free in six rounds, order: locked first in rounds 1, 4 and 5, free first in rounds 2, 3 and 6, printed, not drawn. What this page says about "outside" is for that morning.
 
 > **Changed on 24 December 2026, before any pull:** outside 6 rounds instead of 8. Every pull needs 60 to 90 litres of sand dug loose, and the sand day has 6 rounds of three kinds, 18 pulls.
 
@@ -100,7 +102,7 @@ Chance to see the difference, **calculated two ways** (formula, and 40,000 inven
 |---|---|
 | Teacher reads this page, library gets the closed reports | 1 week |
 | Table cart: print 3.2 h, then 16 pulls | 1 evening |
-| 5 kg cart: print 8 h, then sand morning 1 (18 pulls, 12 of them for this paper), with an adult | 1 morning |
+| 5 kg cart: print 8 h, then a sand morning of its own (12 pulls, locked and free), with an adult | 1 morning |
 | `python3 cart.py analyse my_pulls.csv real`, one error bar by hand | 1 hour |
 | Write every sentence yourself. Pattern: `cart_paper/cart_paper.pdf` | 2 to 3 weekends |
 

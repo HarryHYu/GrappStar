@@ -94,7 +94,7 @@
 |---|---|---|
 | Envelope 1, TODAY, job 2 | Prints 01a once, then 01b. The second 01a is needed first | "Then print 01a a second time: these are the spares for the garden. 01b can wait." |
 | Bundle, card 1a | The same | "Print it twice. The second set is your spare." |
-| Envelope 1 | It holds no garden sheet, but the evening list begins some days before | On the cover: "Garden test soon? Read sheet 15 of envelope 2 two days before." |
+| Envelope 1 | It holds no garden sheet, but the evening list begins some days before | On the cover: "Garden test soon? Read the sheet Garden day step by step in envelope 2 two days before." |
 | Envelope 2, cover | Says nowhere how the garden page gets on the phone. The sheets only name a file in a folder | "The page for your garden numbers: open this link on the phone: ..." |
 | Phone page for the small tests | Says the garden has "its own page", without a link | a link to that page |
 | Safety card, "During", 2 | "Scale in a gloved hand beside your body ... One foot back". In the garden the scale slides on a board on the ground | "Garden: the scale lies on the board, one knee down beside it, never behind it." |

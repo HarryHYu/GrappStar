@@ -303,7 +303,7 @@ def launcher_night():
 
 # ------------------------------------------------------------------------------------------------ the sand test with the printed cart
 CART = os.path.join(HERE, "..", "..", "next_version", "test_cart", "stl")
-SAND = 44.0                                                     # mm above the hard ground: the loose sand round the wheels, nearly up to the axles (47.5)
+SAND = 42.0                                                     # mm above the hard ground: the loose sand; round the wheels it is pushed up to the hubs (axles at 47.5)
 
 
 def stl(name):
@@ -347,14 +347,32 @@ def clear_mat(name, ior, tint, rough, shade):
     m = n.node("ShaderNodeMixShader"); n.put(m.inputs[0], lp.outputs["Is Shadow Ray"]); n.nt.links.new(b.outputs[0], m.inputs[1]); n.nt.links.new(t.outputs[0], m.inputs[2]); return n.finish(m)
 
 
-def bottle(c, turn, water, cap, air):
-    """1.5 litre, full, lying with the neck to +x; c: the middle of the body (mm)"""
-    x = np.r_[-160, -159, -156, -151, -143, np.linspace(-136, -60, 77), np.linspace(-58, 40, 50), np.linspace(41, 80, 40), 90, 100, 110, 118, 126, 132, 136, 139]
-    r = np.r_[20, 29, 37, 42, 44, 44 - 0.9 * np.maximum(0, np.cos((np.linspace(-136, -60, 77) + 136) / 76 * 8 * 2 * math.pi)) ** 6, np.full(50, 44.0) - 2.2 * np.exp(-((np.linspace(-58, 40, 50) + 9) / 46) ** 8), 44 - 0.8 * np.maximum(0, np.cos((np.linspace(41, 80, 40) - 41) / 39 * 4 * 2 * math.pi)) ** 6, 42.5, 39, 33.5, 27, 20.5, 16, 14, 13.2]
-    foot = lambda xs, a, rr: rr * (1 - 0.13 * np.clip((-143 - xs) / 17, 0, 1) * np.maximum(0, -np.cos(5 * a + turn)) ** 0.7)
-    lathe("bottle", x, r, water, c, wob=foot)
-    lathe("air", [-112, -106, -90, 0, 60, 74, 80], [0.5, 4.0, 7.0, 7.4, 7.0, 4.5, 0.5], air, c + np.array([0, 0, 35.0]), seg=24, flip=True)
-    lathe("thread", [139, 141, 141.5, 143.5, 144, 146, 146.5], [13.2, 13.2, 16.5, 16.5, 13.4, 14.3, 13.4], water, c, seg=48)
+def pet_mat():
+    """the thin wall: nearly open, a little shine at flat angles"""
+    n = N("pet"); w = n.node("ShaderNodeLayerWeight"); w.inputs["Blend"].default_value = 0.22; t = n.node("ShaderNodeBsdfTransparent"); t.inputs[0].default_value = (0.965, 0.985, 0.99, 1); g = n.node("ShaderNodeBsdfGlossy"); g.inputs["Roughness"].default_value = 0.07
+    m = n.node("ShaderNodeMixShader"); n.put(m.inputs[0], n.mul(w.outputs["Fresnel"], 0.55)); n.nt.links.new(t.outputs[0], m.inputs[1]); n.nt.links.new(g.outputs[0], m.inputs[2]); return n.finish(m)
+
+
+LEVEL = 24.0                                                    # mm above the middle of a lying bottle: the water, air above it
+TIES = (-70.0, 24.0)                                            # where the two strings go over (mm along the cart)
+
+
+def bottle(c, turn, water, cap, pet):
+    """1.5 litre, lying with the neck to +x, not quite full; c: the middle of the body (mm)"""
+    x = np.r_[-160, -159, -156, -151, -143, np.linspace(-136, -60, 77), np.linspace(-58, 40, 98), np.linspace(41, 80, 40), 90, 100, 110, 118, 126, 132, 136, 139]
+    r = np.r_[20, 29, 37, 42, 44, 44 - 0.9 * np.maximum(0, np.cos((np.linspace(-136, -60, 77) + 136) / 76 * 8 * 2 * math.pi)) ** 6, np.full(98, 44.0) - 2.2 * np.exp(-((np.linspace(-58, 40, 98) + 9) / 46) ** 8), 44 - 0.8 * np.maximum(0, np.cos((np.linspace(41, 80, 40) - 41) / 39 * 4 * 2 * math.pi)) ** 6, 42.5, 39, 33.5, 27, 20.5, 16, 14, 13.2]
+    def shape(xs, a, rr):
+        rr = rr * (1 - 0.13 * np.clip((-143 - xs) / 17, 0, 1) * np.maximum(0, -np.cos(5 * a + turn)) ** 0.7)
+        for t in TIES: rr = rr - 2.4 * np.exp(-((xs + c[0] - t) / 4.5) ** 2) * np.clip((np.sin(a) + 0.35) / 0.6, 0, 1)                  # the string presses the wall in
+        return rr
+    lathe("bottle", x, r, pet, c, wob=shape, seg=96)
+    q = lathe("water", x, r - 0.7, water, c, wob=shape, seg=96); n = len(q.data.vertices); v = np.empty(n * 3, np.float32); q.data.vertices.foreach_get("co", v); v = v.reshape(-1, 3); v[:, 2] = np.minimum(v[:, 2], (c[2] + LEVEL) * D.MM); q.data.vertices.foreach_set("co", v.ravel()); q.data.update()
+    m = G.plain("waterline", (0.75, 0.85, 0.88, 1), 0.12, coat=0.5); o_ = x > -150; xs, rs = x[o_], r[o_] - 0.45
+    for a0 in (math.radians(143), math.radians(37)):                                                                  # both walls
+        a = np.full(len(xs), a0)
+        for _ in range(8): rr = shape(xs, a, rs); a = np.arcsin(np.clip(LEVEL / np.maximum(rr, 1.0), -1, 1)); a = a if a0 < math.pi / 2 else math.pi - a
+        rr = shape(xs, a, rs); ok = rr > LEVEL + 0.5; line = np.stack([xs, rr * np.cos(a), rr * np.sin(a)], 1)[ok] + c; v, f = D.tube(D.resample(line, 2.0), 0.55, 8); D.obj("waterline", D.mesh("waterline", v * D.MM, f, m, smooth=80), "CART")
+    lathe("thread", [139, 141, 141.5, 143.5, 144, 146, 146.5], [13.2, 13.2, 16.5, 16.5, 13.4, 14.3, 13.4], pet, c, seg=48)
     lathe("cap", [145, 146, 160, 161.5, 162], [15.4, 15.9, 15.9, 14.8, 13.0], cap, c, wob=lambda xs, a, rr: rr + 0.35 * (np.cos(40 * a) > 0.2) * ((xs > 148) & (xs < 159)), seg=240)
 
 
@@ -375,7 +393,7 @@ def hull(q):
 
 def tie(x, z0, centres, mat, knot_side):
     """a string over the three bottles and through two windows of the deck"""
-    a = np.linspace(0, 2 * math.pi, 180); q = [(cy + 44.6 * math.cos(t), cz + 44.6 * math.sin(t)) for cy, cz in centres for t in a] + [(-68, z0 + 2), (68, z0 + 2)]
+    a = np.linspace(0, 2 * math.pi, 180); q = [(cy + 42.9 * math.cos(t), cz + 42.9 * math.sin(t)) for cy, cz in centres for t in a] + [(-68, z0 + 2), (68, z0 + 2)]
     h = hull(q); i = int(np.argmin(h[:, 0] + h[:, 1])); h = np.roll(h, -i, 0); j = int(np.argmax(h[:, 0] - h[:, 1])); up = h[j:][::-1] if h[j:, 1].max() > h[:j, 1].max() else h[:j + 1]
     if up[0, 0] > up[-1, 0]: up = up[::-1]
     line = [(x, -62, z0 - 14), (x, -67, z0 - 2)] + [(x, a_, b_) for a_, b_ in up] + [(x, 67, z0 - 2), (x, 62, z0 - 14)]
@@ -394,43 +412,31 @@ def sand_mat(name="sand", grain=False):
 
 
 class Sand:
-    """loose sand (mm): ripples across the wind, a wet patch, ruts and heaps round the wheels, foot prints far back"""
+    """loose sand (mm): ripples across the wind, a damp side, sand up to the hubs, heaps before the wheels, hollows behind"""
     def __init__(s, seed=5):
         s.a = E.fft_noise(1024, 1024, 0.004, 2.8, 0.03, 0.9, seed); s.b = E.fft_noise(1024, 1024, 0.0015, 2.0, 0.005, 0.05, seed + 1); s.F = E.Field(seed, near=(0.1, 0.1), step=0.004)
-        r = np.random.default_rng(seed); s.prints = []; at, u = np.array([-120.0, 390.0]), np.array([0.80, 0.60])
-        for k in range(7): side = 1 if k % 2 else -1; q = at + u * k * 430 + side * 75 * np.array([-u[1], u[0]]) + r.normal(0, 12, 2); s.prints.append((q, math.atan2(u[1], u[0]) + side * 0.12))
 
     def noise(s, g, x, y, step): return s.F._s(g, x / 1000, y / 1000, step)
 
-    def trod(s, x, y):
-        """1 where somebody walked: the ripples are trodden flat there"""
-        w = 0.0
-        for q, a in s.prints: w = np.maximum(w, np.exp(-(((x - q[0]) ** 2 + (y - q[1]) ** 2) / 190.0 ** 2) ** 2))
-        return w
-
     def base(s, x, y):
         warp = s.noise(s.a, x * 0.35 + 900, y * 0.35, 0.004); u = (x * 0.80 + y * 0.60) / 74.0 + warp * 0.45 + 0.10 * s.noise(s.a, x * 1.1, y * 1.1 + 500, 0.004); t = u % 1.0; rip = np.where(t < 0.68, t / 0.68, (1 - t) / 0.32); rip = rip * rip * (3 - 2 * rip)
-        calm = (1 - 0.55 * np.exp(-((x - 120) / 420.0) ** 2 - (y / 210.0) ** 2)); calm = calm * (1 - 0.7 * s.trod(x, y)); h = SAND + calm * 11.0 * (rip - 0.5) + 5.0 * s.noise(s.a, x * 0.3, y * 0.3, 0.004) * np.clip((np.hypot(x, y) - 250) / 500, 0, 1) + 0.22 * s.noise(s.b, x, y, 0.0015)
+        calm = (1 - 0.55 * np.exp(-((x - 120) / 420.0) ** 2 - (y / 210.0) ** 2)); h = SAND + calm * 11.0 * (rip - 0.5) + 5.0 * s.noise(s.a, x * 0.3, y * 0.3, 0.004) * np.clip((np.hypot(x, y) - 250) / 500, 0, 1) + 0.22 * s.noise(s.b, x, y, 0.0015)
         return h
 
     def z(s, x, y):
         x, y = np.asarray(x, float), np.asarray(y, float); h = s.base(x, y); lump = s.noise(s.b, x * 1.7, y * 1.7, 0.0015)
         def bump(cx, cy, rx, ry, H): return H * np.exp(-((x - cx) / rx) ** 2 - ((y - cy) / ry) ** 2) * (1 + 0.22 * lump)
         for sy in (-1, 1):
-            h += bump(98 + 56, sy * 105, 17, 24, 17.0) + bump(98 + 76, sy * 108, 20, 30, 6.0) + bump(-98 + 50, sy * 106, 14, 19, 8.0)       # the little heap before the wheels
-            h -= bump(-98 - 55, sy * 105, 30, 15, 7.0) + bump(-98 - 125, sy * 105, 55, 15, 4.5) + bump(98 - 52, sy * 112, 16, 14, 4.0)      # the rut behind
-            h += bump(-98 - 90, sy * 128, 75, 8, 2.5) + bump(-98 - 90, sy * 83, 75, 8, 2.0)
-        for q, a in s.prints:
-            u = (x - q[0]) * math.cos(a) + (y - q[1]) * math.sin(a); v = -(x - q[0]) * math.sin(a) + (y - q[1]) * math.cos(a)
-            half = np.interp(u, [-135, -122, -95, -55, -20, 20, 60, 100, 125, 137], [0, 27, 40, 31, 28, 40, 54, 48, 30, 0]); d = np.where(half > 0, np.abs(v) / np.maximum(half, 1e-3), 9.0); inside = np.clip((1.12 - d) / 0.24, 0, 1) * np.clip((140 - np.abs(u)) / 8.0, 0, 1)
-            h += -20.0 * inside * (1 - 0.22 * (np.sin(u / 4.6) > 0.3) * (d < 0.7)) + 3.5 * np.exp(-((d - 1.4) / 0.28) ** 2) * (half > 0)
-        bx = np.maximum(np.maximum(BOARD[0] - x, x - BOARD[1]), np.maximum(BOARD[2] - y, y - BOARD[3])); w = np.clip(1 - bx / 45.0, 0, 1); w = w * w * (3 - 2 * w); h = h * (1 - w) + (np.where(bx < 0, SAND - 5.0, SAND + 1.0 + 1.5 * lump)) * w
+            for wx in (-98, 98):
+                h += bump(wx, sy * 106, 46, 25, 12.0) + bump(wx + 48, sy * 106, 17, 23, 17.0) + bump(wx + 72, sy * 109, 20, 30, 6.0)                 # up to the hub, a little heap in front
+                h -= bump(wx - 68, sy * 110, 25, 19, 15.0)                                                                                          # the hollow dug behind
+            h -= bump(-98 - 130, sy * 105, 55, 15, 4.0)
+        bx = np.maximum(np.maximum(BOARD[0] - x, x - BOARD[1]), np.maximum(BOARD[2] - y, y - BOARD[3])); w = np.clip(1 - bx / 45.0, 0, 1); w = w * w * (3 - 2 * w); h = h * (1 - w) + (np.where(bx < 0, 28.0, 33.0 + 1.5 * lump)) * w
         return h
 
     def moist(s, x, y):
         n = s.noise(s.a, x * 1.6 + 3000, y * 1.6, 0.004); m = np.clip((n - 0.9) * 0.6, 0, 0.6); edge = 70 * s.noise(s.a, x * 0.7, y * 0.7 + 2000, 0.004) + 14 * s.noise(s.b, x * 0.5, y * 0.5, 0.0015); m = np.maximum(m, np.clip(((-x * 0.45 - y * 0.89) - 215 + edge) / 120.0 + 0.5, 0, 1))
         m = np.maximum(m, np.exp(-((x + 40) / 260.0) ** 2 - ((y + 40) / 150.0) ** 2) * 0.56)                                                  # where the wheels have dug, darker sand comes up
-        for q, a in s.prints: m = np.maximum(m, 0.35 * np.exp(-(((x - q[0]) ** 2 + (y - q[1]) ** 2) / 90.0 ** 2) ** 2))
         return np.clip(m, 0, 1)
 
     def build(s):
@@ -457,7 +463,7 @@ BOARD = (385.0, 705.0, -78.0, 62.0)                             # x0, x1, y0, y1
 
 def board_scale(eye_z):
     """a board bedded in the sand, on it a luggage scale that lies flat and a ruler; no names on anything"""
-    x0, x1, y0, y1 = BOARD; top = SAND + 6.0
+    x0, x1, y0, y1 = BOARD; top = eye_z - 12.0
     def wood(name, a, b, c):
         n = N(name); p = n.mm(); q = n.sep(p); w = n.comb(n.mul(q[0], 0.06), n.add(n.mul(q[1], 1.0), n.mul(n.noise(p, 0.012, 3.0, 0.6), 30.0)), q[2]); g = n.noise(w, 0.22, 4.0, 0.62); col = n.ramp(g, [(0.34, srgb(a)), (0.52, srgb(b)), (0.68, srgb(c))]); col = n.mix(n.mul(n.noise(p, 0.02, 4.0, 0.7), 0.35), col, srgb("#5d4a36"))
         return n.finish(n.bsdf(base=col, rough=0.62, spec=0.3, normal=n.bump(n.add(g, n.mul(n.noise(p, 1.5, 3.0, 0.7), 0.5)), 0.0004, 0.8, n.bevel(0.0015))))
@@ -470,12 +476,7 @@ def board_scale(eye_z):
     body = G.plain("scale_body", (0.020, 0.022, 0.026, 1), 0.34, coat=0.25, tex=0.5); steel = M("steel"); sx0, cy, z = 462.0, 14.0, top
     box("scale", (sx0, cy - 24, z + 0.3), (sx0 + 112, cy + 24, z + 24), body, 10.0, 6)
     box("face", (sx0 + 34, cy - 16, z + 23.6), (sx0 + 92, cy + 16, z + 24.8), G.plain("bezel", (0.35, 0.36, 0.37, 1), 0.3, metal_=1.0), 0.6)
-    box("lcd", (sx0 + 37, cy - 13.5, z + 24.2), (sx0 + 89, cy + 13.5, z + 25.1), G.plain("lcd", "#8fa288", 0.08, coat=0.6), 0.3)
-    seg = dict(a=(0, 1, 1), b=(1, 0.5, 0), c=(1, -0.5, 0), d=(0, -1, 1), e=(-1, -0.5, 0), f=(-1, 0.5, 0), g=(0, 0, 1))                          # seven strokes: 6.2 (kg on the scale)
-    for cx, on in ((sx0 + 50, "afgedc"), (sx0 + 69, "abged")):
-        for k in on:
-            px, py, flat = seg[k]; u, v = cx + px * 5.0, cy + py * 8.5; w, h = (3.6, 0.95) if flat else (0.95, 3.4); box("seg", (u - w, v - h, z + 24.9), (u + w, v + h, z + 25.25), ink, 0.3, 2)
-    box("dot", (sx0 + 58.5, cy - 9.5, z + 24.9), (sx0 + 60.7, cy - 7.3, z + 25.25), ink, 0.5, 2)
+    box("lcd", (sx0 + 37, cy - 13.5, z + 24.2), (sx0 + 89, cy + 13.5, z + 25.1), G.plain("lcd", "#3a3d3c", 0.12, coat=0.5), 0.3)          # switched off: no reading, nothing has been measured
     b = D.Build(); b.cyl((sx0 + 101, cy, z + 23), (sx0 + 101, cy, z + 26), 5.0, G.plain("button", (0.30, 0.31, 0.32, 1), 0.3, metal_=1.0)); b.make("button", "CART")
     hz = z + 12.0
     b = D.Build(); b.cyl((sx0 - 10, cy, hz), (sx0 + 2, cy, hz), 4.2, steel); b.make("shank", "CART")
@@ -483,6 +484,7 @@ def board_scale(eye_z):
     web = G.plain("strap", (0.015, 0.016, 0.018, 1), 0.8, 0.2, tex=1.6, sheen=0.3)                                                               # its own strap, held by a screw in the board
     for dy in (-9.0, 9.0): cord("strap", [(sx0 + 108, cy + dy * 0.5, hz), (sx0 + 135, cy + dy, z + 6), (sx0 + 165, cy + dy * 0.7, z + 2.6), (sx0 + 196, cy + dy * 0.15, z + 3.0)], 2.4, web)
     b = D.Build(); b.cyl((sx0 + 198, cy, z - 1), (sx0 + 198, cy, z + 9), 3.0, steel); b.cyl((sx0 + 198, cy, z + 8), (sx0 + 198, cy, z + 11.5), 7.0, steel); b.make("screw", "CART")
+    for y in (y0 + 52.0, y1 - 14.0): cord("peg", [(x1 + 22, y, top - 45), (x1 + 8, y, top - 6), (x1 + 3.5, y, top + 7), (x1 - 4, y, top + 8.5), (x1 - 13, y, top + 4.5), (x1 - 15, y, top + 2.4)], 2.6, M("zinc"))
     return np.array([sx0 - 25.0, cy, hz])
 
 
@@ -491,15 +493,15 @@ def cart_sand():
     """the printed cart dug in to its axles in dry sand, three bottles of water tied on top, the cord level to a luggage scale"""
     mats = [G.pla("cartdeck", "#3f6f9a", 0.46), G.pla("cartwheel", "#2b2d31", 0.5), G.pla("cartaxle", "#d8a020", 0.42), G.pla("cartpin", "#c9481f", 0.42)]
     cart(mats)
-    water = clear_mat("water", 1.24, (0.95, 0.985, 0.995, 1), 0.01, (0.80, 0.86, 0.90, 1)); air = clear_mat("airin2", 1.24, (1, 1, 1, 1), 0.0, (1, 1, 1, 1)); cap = G.plain("cap", "#2a66b8", 0.35, coat=0.1)
+    water = clear_mat("water", 1.22, (0.93, 0.98, 0.985, 1), 0.008, (0.86, 0.91, 0.93, 1)); water.node_tree.nodes["Principled BSDF"].inputs["Specular IOR Level"].default_value = 0.22; pet = pet_mat(); cap = G.plain("cap", "#2a66b8", 0.35, coat=0.1)
     zc = 60.0 + 44.2; centres = [(-44.3, zc), (44.3, zc), (0.0, zc + math.sqrt(88.6 ** 2 - 44.3 ** 2))]
-    for i, ((cy, cz), dx) in enumerate(zip(centres, (2.0, -5.0, -1.0))): bottle(np.array([dx - 6.0, cy, cz]), i * 1.9, water, cap, air)
-    string = G.rope("twine", "#e3d6b4"); tie(-70.0, 60.0, centres, string, -1); tie(24.0, 60.0, centres, string, -1)
+    for i, ((cy, cz), dx) in enumerate(zip(centres, (2.0, -5.0, -1.0))): bottle(np.array([dx - 6.0, cy, cz]), i * 1.9, water, cap, pet)
+    string = G.rope("twine", "#e3d6b4"); [tie(t, 60.0, centres, string, -1) for t in TIES]
     line = G.rope("pullcord", "#e8641a"); end = board_scale(50.0)
     cord("eye", [(122.0, 0, 50.0), (115.0, -7.0, 50.0), (106.0, -6.2, 50.0), (106.0, 0, 50.0), (106.0, 6.2, 50.0), (115.0, 7.0, 50.0), (122.0, 0, 50.0)], 1.25, line)
     def knot(p, turn):
         t = np.linspace(0, 6 * math.pi, 90); cord("knot", p + np.stack([(t / (6 * math.pi) - 0.5) * 7, 2.5 * np.cos(t + turn), 2.5 * np.sin(t + turn)], 1), 1.25, line)
-    A = np.array([123.0, 0, 50.0]); B = end; u = np.linspace(0, 1, 9)[:, None]; cord("pull", A + u * (B - A) - [[0, 0, 1]] * (4 * u * (1 - u) * 1.2), 1.25, line)
+    A = np.array([123.0, 0, 50.0]); B = end; u = np.linspace(0, 1, 9)[:, None]; cord("pull", A + u * (B - A), 1.25, line)
     knot(A + [2.0, 0, 0], 0.0); knot(B - [5.0, 0, 0], 1.7)
     cord("tail", [A + [3, -2, 0], A + [8, -9, -3], A + [12, -17, -6]], 1.1, line); cord("tail", [B + [-6, -2, 0], B + [-13, -10, -5], B + [-15, -20, -10]], 1.1, line)
     sd = Sand(); sd.build(); sd.grains()

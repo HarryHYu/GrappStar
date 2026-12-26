@@ -109,7 +109,7 @@ def sees(t, im, marks):
         if 0 < a < 1 and o > 0.3: x0, y0 = bend(*g["from"], W, H); x1, y1 = on_map(g["p"], W, H, box, t); c = SUN if g["kind"] == "stone" else MINT; f = lambda u: (lambda v: (x0 * W + (x1 - x0 * W) * v, y0 * H + (y1 - y0 * H) * v - 70 * k * math.sin(math.pi * v)))(soft(u)); d.line([f(max(0, a - 0.16 + 0.04 * j)) for j in range(5)], fill=(*c, 120), width=w(3)); x, y = f(a); r = 5.5 * k; d.ellipse((x - r, y - r, x + r, y + r), fill=(*c, 255))
     im = lay(im, L); a = soft((t - SEEN) / 0.1)
     if a > 0:                                                             # red edge, and the words
-        L, d = layer(im); d.rectangle((0, 0, W - 1, H - 1), outline=(*RED, int(255 * (0.35 + 0.5 * beat) * a)), width=w(16)); im = lay(im, L); z = 1 + 0.35 * (1 - pop((t - SEEN) / 0.3)); im = text(im, 0.045, 0.185, "Stone ahead!", 104 * z, a)
+        L, d = layer(im); d.rectangle((0, 0, W - 1, H - 1), outline=(*RED, int(255 * (0.35 + 0.5 * beat) * a)), width=w(16)); im = lay(im, L); z = 1 + 0.35 * (1 - pop((t - SEEN) / 0.3)); im = planned(text(im, 0.045, 0.185, "Stone ahead!", 104 * z, a), 0.055, 0.250, a)
     return im
 
 

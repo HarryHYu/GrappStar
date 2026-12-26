@@ -292,7 +292,7 @@ def click(sec, v, r, size=2):
 def thunk(sec, v, r):
     """the whole machine lands on the rover: heavy and low, then the wheels rattle and come to rest"""
     n, t = T(0.7); y = tone(43 + 52 * np.exp(-t / 0.035)) * np.exp(-t / 0.15) * np.minimum(1, t / 0.002); y = one((np.tanh(3.0 * y) * np.exp(-t / 0.20), 0, 0.55), (hp(knock(0.0012, WOOD(0.42, 0.30, 0.012, 26), r), 150), 0, 0.75), (tone(228 + 90 * np.exp(-t / 0.02)) * np.exp(-t / 0.075) * np.minimum(1, t / 0.002), 0, 0.75), (knock(0.0006, WOOD(0.24, 0.22, 0.008), r), 0.004, 0.6)); y = np.r_[y, np.zeros(SR)]; q = [PLAST(0.09, 0.05, 0.004), PLAST(0.05, 0.04, 0.003), WOOD(0.12, 0.12, 0.03)]; Y = L.place(y, 0); at, g = 0.16, 0.34
-    for hop, h in ((0.20, 0.42), (0.36, 0.22), (0.47, 0.11)): x = one((thump(70, 0.14, r, 0.3), 0, 1), (knock(0.002, q[2], r), 0, 0.7)); add(Y, hop, L.place(x, r.uniform(-0.4, 0.4)), h)
+    for hop, h in ((0.31, 0.42), (0.40, 0.26), (0.45, 0.14)): x = one((thump(70, 0.14, r, 0.3), 0, 1), (knock(0.002, q[2], r), 0, 0.7)); add(Y, hop, L.place(x, r.uniform(-0.4, 0.4)), h)
     while at < 0.95: x = knock(0.0005, q[int(r.integers(0, 2))], r); add(Y, at, L.place(x / np.abs(x).max(), r.uniform(-0.7, 0.7)), g * r.uniform(0.3, 1) * np.exp(-(at - 0.16) / 0.30)); at += r.uniform(0.020, 0.055)
     return soft_ends(Y, 0.0003, 0.2), 0.0
 
@@ -314,9 +314,9 @@ def spring_creak(sec, v, r):
 @fx(-5)
 def twang(sec, v, r, slow_=1.7):
     """the hook lets go: crack, three springs shoot together (their waves slide down in pitch), the sled meets the rubber"""
-    y = np.zeros(int(1.8 * SR)); add(y, 0, L.peak(knock(0.0004, WOOD(0.42, 0.10, 0.010, 24), r, 0.4), 0), 0.75)
+    z = slow_ / 1.7; y = np.zeros(int(1.8 * z * SR)); add(y, 0, L.peak(knock(0.0004, WOOD(0.42, 0.10, 0.010, 24), r, 0.4), 0), 0.75)
     for d in (0.0, 0.009, 0.016): add(y, d, L.peak(hp(L.coil(1.6, r, t60=0.95 * slow_ / 1.7, pitch=(1 + r.uniform(-0.02, 0.02)) / slow_, bright=1.9), 260, 3), 0), 0.75)
-    n, t = T(1.3); f = 172 * (1 + 0.30 * np.exp(-t / 0.05)) * (1 + 0.035 * np.exp(-t / 0.35) * np.sin(2 * np.pi * 15 * t)); ph = 2 * np.pi * np.cumsum(f) / SR; b = sum(np.sin(k * ph + 0.7 * k) / k ** 0.55 * np.exp(-t * 6.91 / (1.15 / (1 + 0.10 * k))) for k in range(1, 15)) * np.minimum(1, t / 0.002); add(y, 0.004, L.peak(b, 0), 0.62)          # and the pulled steel swings on, like a ruler on the edge of a table
+    n, t = T(1.3 * z); f = 172 / z ** 0.5 * (1 + 0.30 * np.exp(-t / 0.05)) * (1 + 0.035 * np.exp(-t / 0.35) * np.sin(2 * np.pi * 15 * t)); ph = 2 * np.pi * np.cumsum(f) / SR; b = sum(np.sin(k * ph + 0.7 * k) / k ** 0.55 * np.exp(-t * 6.91 / (1.15 * z ** 1.5 / (1 + 0.10 * k))) for k in range(1, 15)) * np.minimum(1, t / 0.002); add(y, 0.004, L.peak(b, 0), 0.62)          # and the pulled steel swings on, like a ruler on the edge of a table
     add(y, 0.055, L.peak(thump(105, 0.14, r, 0.2), 0), 0.40); add(y, 0.055, L.peak(knock(0.0030, WOOD(0.42, 0.10, 0.010, 24), r), 0), 0.55); return soft_ends(L.place(y, 0), 0.0002, 0.3), 0.0
 
 
@@ -368,6 +368,12 @@ def winch(sec, v, r, load=0.5, stop=True):
 def tap(sec, v, r):
     """a finger on a glass screen, and the soft answer of the screen"""
     k, u = T(0.09); return L.place(one((knock(0.0035, body([240, 420, 700], [0.03, 0.025, 0.02], [1, 0.8, 0.4]), r), 0, 0.8), (tone(np.full(k, 1318.0)) * np.sin(np.pi * u / 0.09) ** 0.7, 0.03, 0.35)), 0), 0.0
+
+
+@fx(-25)
+def row(sec, v, r, good=True):
+    """one strip of ground is checked on the screen: a small high tick, or a low double one where a stone lies"""
+    k, u = T(0.05); x = tone(np.full(k, 1568.0 if good else 415.0)) * np.exp(-u / (0.010 if good else 0.016)) * np.minimum(1, u / 0.0015); return L.place(x if good else one((x, 0, 1.0), (x, 0.045, 0.7)), 0), 0.0
 
 
 @fx(-31, 1.2)

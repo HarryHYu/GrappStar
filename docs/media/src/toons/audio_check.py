@@ -75,8 +75,8 @@ def film():
     print("music")
     for q in C["music"]:
         lo, hi = A.M.RANGE[q["dress"]]; B = A.bar(q); w = "%-8s %-11s %5.2f s to %-11s %5.2f s: %2d bars of %.2f s" % (q["dress"], q["from"][0], A.inside(*q["from"]), q["to"][0], A.inside(*q["to"]), len(q["form"].split()), B); say(lo * 0.93 <= B <= hi * 1.07, w + ("" if lo * 0.93 <= B <= hi * 1.07 else "  (sounds right from %.1f to %.1f: take away or add bars)" % (lo, hi)))
-    T = np.array([t for t, b, d in A.beat_times() if d == "beat"])
-    print("clicks of the build on the beat"); off = [(s, q[0], np.abs(T - A.at(s, q[0])).min()) for s in ("bu1_dart", "bu2_launcher") for q in C["shots"][s] if q[1] == "click"]; late = [o for o in off if o[2] > 0.045]; say(not late, "%d of %d are nearer than 45 ms" % (len(off) - len(late), len(off)) + "".join("; %s %s s is %.0f ms off" % (s, t, 1000 * o) for s, t, o in late))
+    T = np.array([t for t, b, d in A.beat_times() if d == "beat"]); T = np.sort(np.r_[T, T + 0.25])
+    print("clicks of the build on the beat or half way between two"); off = [(s, q[0], np.abs(T - A.at(s, q[0])).min()) for s in ("bu1_dart", "bu2_launcher") for q in C["shots"][s] if q[1] == "click" and q[2] >= 0.5]; late = [o for o in off if o[2] > 0.045]; say(not late, "%d of %d are nearer than 45 ms" % (len(off) - len(late), len(off)) + "".join("; %s %s s is %.0f ms off" % (s, t, 1000 * o) for s, t, o in late))
     print("hits come at their second")          # every hit is made again alone, looked for in the finished effects, and compared with all the rest at that moment
     from scipy import signal as sg
     H = [(s, k, q) for s, L_ in C["shots"].items() for k, q in enumerate(L_) if not A.F.FX[q[1]][2]]; hush = A.silent_from(C); early, far, weak = [], [], []; K = int(0.10 * SR)

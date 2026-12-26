@@ -31,7 +31,7 @@ def cues(): return json.load(open(os.path.join(HERE, "cues.json"), encoding="utf
 def inside(shot, t): return float(t[1:]) / TL.FPS if isinstance(t, str) else float(t) + (TL.SEC[shot] if t < 0 or str(t) == "-0.0" else 0.0)
 def at(shot, t): return TL.start(shot) + inside(shot, t)
 def moon(shot, t): return shot in MOON and not (shot == "mo5_far" and t < 1.6)
-def silent_from(C): return sorted(at(s, a) for s, a, b, w in C["silence"])
+def silent_from(C): return sorted((at(s, a), at(s, b)) for s, a, b, w in C["silence"])
 
 
 # ------------------------------------------------------------------------------------------------ every cue on its own
@@ -43,7 +43,9 @@ def effect(job):
     X, lead = F.make(name, strength, sec, rng("cue", shot, name, k), **o)
     if side: m = X.mean(1); p = np.clip(side, -1, 1); w = 1 - 0.6 * abs(p); X = np.stack([X[:, 0] * w, X[:, 1] * w], -1) + (1 - w) * L.place(m, p) * 1.3
     if fade: n = min(len(X), int(sec * SR)); X = X[:n]; e = np.minimum(1, np.minimum(np.arange(n) / (fade[0] * SR), np.arange(n)[::-1] / (fade[1] * SR))); X = X * (np.sin(e * np.pi / 2) ** 2)[:, None]
-    i = int(round((t0 - lead) * SR)); stop = min([h for h in hush if h > t0] + [END])                # where silence is asked for, nothing from before rings into it
+    i = int(round((t0 - lead) * SR)); stop = min([h for h, _ in hush if h > t0 and not until] + [END])                # where silence is asked for, nothing from before rings into it; a background (until) comes back after it
+    for a, b in hush if until else ():
+        q = np.arange(len(X)) / SR + i / SR; X = X * (np.clip(np.maximum((a - q) / 0.05, (q - b) / 0.25), 0, 1) ** 2)[:, None] if t0 < b and a < t0 + sec else X
     n = int(stop * SR) - i
     if n < len(X): X = X[:max(n, 1)].copy(); m = min(int(0.14 * SR), len(X)); X[-m:] *= (np.cos(np.linspace(0, np.pi / 2, m)) ** 2)[:, None]
     return i, X.astype(np.float32)

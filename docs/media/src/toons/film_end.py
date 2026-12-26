@@ -83,6 +83,17 @@ GROW = (8.15, 9.05)
 BIG = 2.5                                                            # 0.255 kg x 2.5^3 = 4.0 kg, the middle of 3 to 6 kg: 16 cm -> 40 cm
 
 
+def hair_shut(k, on=True):
+    """the pirate's hair is an open shell: closes it towards the face (the astronaut's: toon.py, the farmer's: film_pirate.py)"""
+    if not on: return
+    v, f = [], []
+    for sg in (1, -1):
+        o = len(v)
+        for r, z in ((0.247, 0.150), (0.252, 0.32), (0.236, 0.42), (0.165, 0.505), (0.05, 0.545)): y = 0.225 * math.sqrt(max(1 - (0.050 / 0.232) ** 2 - ((z - 0.265) / 0.262) ** 2, 0)); v += [(r * math.cos(math.radians(78)), sg * r * math.sin(math.radians(78)) * 0.97, z), (0.050, sg * y * 0.88, min(z, 0.52))]
+        f += [(o + 2 * j, o + 2 * j + 1, o + 2 * j + 3, o + 2 * j + 2) for j in range(4)]
+    k.add(v, f, K.colours()["hair"], k.H)
+
+
 @shot("en1_size", spp=12, noise=0.06)
 def en1_size(o):
     Q.backdrop("#d9d3c7"); Q.soft(1.0, 0.45); E.area("near", (1.6, -0.9, 1.5), (0.9, 0.35, 0), 0.7, 5, (1, 0.95, 0.88))
@@ -121,7 +132,8 @@ def en1_size(o):
                 a, b, c, e, ph = feet(gone(t), v); sw = math.sin(2 * math.pi * (ph + 0.0)); p.update(fL=(a, 0.13, b), fR=(c, -0.13, e), toe=(b * -160 + 0, e * -160), hip=(0.02, 0, 0.475 + 0.022 * abs(sw) * 1.0), L=(0.06 - 0.24 * math.cos(2 * math.pi * ph) * v, 0.42, 0.63), R=(0.06 + 0.24 * math.cos(2 * math.pi * ph) * v, -0.42, 0.63), lean=(2.5 * sw * v, 3, 0))
             else:
                 q = lin((t - 10.98) / 0.45); p["fL"] = (0, 0.13, 0.05 * max(0, math.sin(q * 2 * math.pi))); p["fR"] = (0, -0.13, 0.05 * max(0, -math.sin(q * 2 * math.pi))); r = up(t, W1, W1 + 0.3); p["hip"] = (0.02 * (1 - r), 0, 0.475 + (p["hip"][2] - 0.475) * r + 0.003 * math.sin(t * 3)); 
-            p = blink(p, t, (9.8, 11.62)); him.set(p, man(t)); move(him.k.root, i, man(t - 0.25 / FPS), man(t + 0.25 / FPS), man(t))
+            p["fit"] = up(t, 11.88, 12.17)          # head comes up, one sees below the brim: the brows slide onto the forehead
+            p = blink(p, t, (9.8, 11.62)); him.set(p, man(t)); hair_shut(him.k, t > 12.09); move(him.k.root, i, man(t - 0.25 / FPS), man(t + 0.25 / FPS), man(t))
         else: him.hide()
         cam.set(t)
     fr.marks = lambda i: dict(nose=dart(i / FPS) @ Vector((0, 0, 0)), tail=dart(i / FPS) @ Vector((0.16, 0, 0)), top=dart(i / FPS) @ Vector((0.08, 0, 0.025)), r0=ruler(i / FPS) @ Vector((0, 0, 0.003)), r16=ruler(i / FPS) @ Vector((0.16, 0, 0.003))); return fr

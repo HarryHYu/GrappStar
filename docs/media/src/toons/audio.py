@@ -12,7 +12,7 @@ recorded or downloaded. What sounds when stands in cues.json, how long the shots
   python audio.py fx | instruments          all effects with what they are for | the instruments against what is known of the real ones
 
 True times: change the seconds in cues.json (the second inside the shot; "p38" means picture 38), then mix, then check. Nothing else has to be touched: beds and music stretch along."""
-import json, os, subprocess, sys, wave
+import re, json, os, subprocess, sys, wave
 for _k in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"): os.environ.setdefault(_k, "1")
 sys.dont_write_bytecode = True; HERE = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [HERE, os.path.dirname(HERE)]; OUT = os.path.join(HERE, "out")
 import numpy as np                                                                  # noqa: E402
@@ -29,7 +29,21 @@ MOON = ("mo1_noair", "mo2_throw", "mo3b_yank", "mo4b_orbit", "mo4_empty", "mo5b_
 PLACE = dict(ca="field", ea="field", bu="studio", en1="studio", ma="field", sp="near", pi="near", en2="near")                    # the echo of a place; near: a very small room; nothing: inside his helmet
 
 
-def cues(): return json.load(open(os.path.join(HERE, "cues.json"), encoding="utf-8"))
+def cues():
+    """cues.json with every mark replaced by its time. "marks" gives moments of a shot a name; "thud", "thud+0.1", "thud-0.1" may stand wherever a second does, and "sec": ["go", "thud"] lasts from one to the other"""
+    C = json.load(open(os.path.join(HERE, "cues.json"), encoding="utf-8")); K = C.get("marks", {})
+    def when(s, t):
+        m = re.fullmatch(r"([a-z_]+\d*)([+-][\d.]+)?", t) if isinstance(t, str) else None
+        if not m or m[1] not in K.get(s, {}): return t
+        return round(inside(s, K[s][m[1]]) + float(m[2] or 0), 4)
+    for s, L_ in C["shots"].items():
+        for q in L_:
+            q[0] = when(s, q[0]); o = q[4] if len(q) > 4 else {}
+            if isinstance(o.get("sec"), list): a, b = (inside(s, when(s, u)) for u in o["sec"]); assert b > a, (s, q); o["sec"] = round(b - a, 4)
+            if "until" in o: o["until"][1] = when(*o["until"])
+    for q in C["music"]: q["from"][1], q["to"][1] = when(*q["from"]), when(*q["to"])
+    for h in C["silence"]: h[1], h[2] = when(h[0], h[1]), when(h[0], h[2])
+    return C
 def inside(shot, t): return float(t[1:]) / TL.FPS if isinstance(t, str) else float(t) + (TL.SEC[shot] if t < 0 or str(t) == "-0.0" else 0.0)
 def at(shot, t): return TL.start(shot) + inside(shot, t)
 def moon(shot, t): return shot in MOON and not (shot == "mo5b_far" and t < 1.6)

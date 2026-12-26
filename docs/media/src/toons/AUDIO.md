@@ -6,7 +6,7 @@ Music, effects and mix, all computed here. Nothing is recorded or downloaded, th
 |---|---|
 | cues.json | **the only file to change for true times:** which effect at which second of which shot, music, silence |
 | audio.py | the mixer: `python audio.py` alone prints all commands |
-| audio_inst.py, audio_tune.py, audio_fx.py | instruments, our tune in seven dresses, about 80 effects |
+| audio_inst.py, audio_tune.py, audio_fx.py | instruments, our tune in seven dresses, about 90 effects |
 | audio_voice.py | the voice of the man: `python audio_voice.py out/voice` writes every sound as a wav |
 | audio_check.py | measures and draws |
 
@@ -16,8 +16,9 @@ Music, effects and mix, all computed here. Nothing is recorded or downloaded, th
 2. `python audio.py shot ID film=preview.mp4` puts the sound of one shot under its preview: out/ID_sound.mp4 (made by the program).
 3. Music: `from` and `to` are moments of the picture (the anchor snags, the eye closes). The bars stretch to fit; `check` says when to add or take away a bar. Move the lines under `silence` too: there everything is cut to nothing, whatever the lists say.
 4. `level` in cues.json holds the big curve of loudness: how much louder or softer a whole shot is played (dB). `check` says if the blow in mo6_whack is still the loudest moment.
-5. `python audio.py beats bu1_dart` prints the beats. Parts that click in on them sit in the music.
-6. `python audio.py mix`, then `python audio.py check`. Lengths of shots come from `timeline.py`.
+5. `marks` in cues.json gives a moment of a shot a name, for example `"thud": 1.3`. `"thud"`, `"thud+0.1"` and `"thud-0.1"` may stand wherever a second does, also under `music` and `silence`, and `"sec": ["strain", "over"]` lasts from one to the other. So one number moves everything that belongs to it.
+6. `python audio.py beats bu1_dart` prints the beats. Parts that click in on them sit in the music.
+7. `python audio.py mix`, then `python audio.py check`. Lengths of shots come from `timeline.py`.
 
 ## The voice
 

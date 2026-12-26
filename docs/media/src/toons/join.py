@@ -10,7 +10,7 @@ from PIL import Image, ImageDraw, ImageFont
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE); import timeline as TL
 REPO = os.path.abspath(os.path.join(HERE, "../../../..")); PARTS = os.path.join(REPO, "docs/media/film/parts/toons"); OUT = os.path.join(os.path.expanduser("~"), "gs_render", "join"); FPS = TL.FPS
 HELPERS = ("spirit", "pirate", "moon", "build", "launch", "flight", "drill", "far", "end", "sound") + tuple("render%d" % i for i in range(20)); EYES = (("sp7_still", "pi1b_stuck"), ("pi3_pull", "ca1_cart"), ("ca1_cart", "mo1_noair")); HALF = 5       # pictures on each side of a cut that are blended
-NOTE = "Computer animation. Nothing has been fired yet."; NOTED = tuple(k for k, _ in TL.ORDER if k[:2] in ("ea", "ma") or k[:3] in ("mo5", "mo6"))
+NOTE = "Computer animation. Nothing has been fired yet."; NOTED = tuple(k for k, _ in TL.ORDER if k[:2] in ("bu", "ea", "ma") or k[:3] in ("mo5", "mo6"))
 FONT = "/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf"; FF = ["ffmpeg", "-hide_banner", "-loglevel", "error", "-y"]
 
 
@@ -52,7 +52,7 @@ def write(p, w=1920, h=1080, crf=12, preset="fast"):
 
 def note(im, a=0.62):
     """the small honest line, bottom left"""
-    h = im.height; f = ImageFont.truetype(FONT, int(h * 0.0245)); d = ImageDraw.Draw(im, "RGBA"); d.text((int(h * 0.035), int(h * 0.952)), NOTE, font=f, fill=(255, 255, 255, int(255 * a)), stroke_width=max(1, h // 700), stroke_fill=(0, 0, 0, int(200 * a))); return im
+    h = im.height; f = ImageFont.truetype(FONT, int(h * 0.028)); d = ImageDraw.Draw(im, "RGBA"); d.text((int(h * 0.035), int(h * 0.952)), NOTE, font=f, fill=(255, 255, 255, int(255 * a)), stroke_width=max(1, h // 700), stroke_fill=(0, 0, 0, int(200 * a))); return im
 
 
 def shot(k):
@@ -101,7 +101,7 @@ def rough(out, sound=None, w=640, h=360):
     v = write(out + ".v.mp4", w, h, 22, "veryfast"); f = ImageFont.truetype(FONT, 22); s = ImageFont.truetype(FONT, 12); last = None; eye = {b: a for a, b in EYES}
     for k, sec in TL.ORDER:
         p = os.path.join(PARTS, f"preview_{k}.mp4"); d = os.path.join(OUT, k + ".mp4"); N = TL.pictures(k); q = [np.array(x) for x in read(d, w, h, True)] if os.path.exists(d) else []; done = len(q) == N      # the finished shot, or else its preview
-        if not done: q = [np.array(x) for x in read(p, w, h)] if os.path.exists(p) else []
+        if not done: q = [np.array(x) for x in read(p, w, h, True)] if os.path.exists(p) else []
         if not q: im = Image.new("RGB", (w, h), (70, 70, 74)); ImageDraw.Draw(im).text((w / 2, h / 2), k + "  is not there yet", font=f, anchor="mm", fill=(230, 230, 230)); q = [np.asarray(im)]
         q = (q + [q[-1]] * N)[:N]
         for i, x in enumerate(q):
@@ -134,7 +134,8 @@ def fetch():
         if n not in best or d > best[n][0]: best[n] = (d, sha, b)
     for n, (d, sha, b) in best.items():
         q = os.path.join(PARTS, n)
-        if ids.get(n) != sha or not os.path.exists(q): open(q, "wb").write(subprocess.run(g + ["cat-file", "blob", sha], capture_output=True, check=True).stdout); ids[n] = sha; c.setdefault(b, []).append(n)
+        if ids.get(n) == sha and os.path.exists(q): continue                  # also a piece made on this machine keeps its own date
+        open(q, "wb").write(subprocess.run(g + ["cat-file", "blob", sha], capture_output=True, check=True).stdout); ids[n] = sha; c.setdefault(b, []).append(n)
         if d: os.utime(q, (d, d))
     json.dump(ids, open(os.path.join(PARTS, ".ids"), "w"))
     for b in c: print(b, "new:", " ".join(sorted(n for n in c[b] if not n.endswith(".json"))))

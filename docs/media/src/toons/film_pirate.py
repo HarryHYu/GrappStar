@@ -112,10 +112,12 @@ class Man(Actor):
         def f(t): p = keys(t); M = root(t); B, H = head_of(p); a = (M @ H).translation / k; b = (M @ B).translation / k; e = (M.to_3x3() @ H.to_3x3() @ Vector((1, 0, 0))); return (*a, *b, 0.25 * math.atan2(e.y, e.x), 0.25 * e.normalized().z)
         s.lag = Lag(f, sec, 2.3, 0.30); return s
     def set(s, p, root, t=0.0, hat=None):
-        d = s.lag.at(t) if s.lag else np.zeros(8); B, H = head_of(p); I = (root @ H).to_3x3().normalized().inverted(); q = I @ Vector(d[:3]); cl = lambda v, m: m * math.tanh(v / m); tilt = cl(-q.x * 190 - d[7] * 90, 22); tilt = cl(tilt, 6) if p.get("fit") and tilt > 0 else tilt; hm = T(0, 0, cl(max(q.z, 0) * 0.5, 0.10) + p.get("hl", 0)) @ R("Z", cl(d[6] * 160, 24) + p.get("hz", 0)) @ R("Y", tilt + p.get("hy", 0)) @ R("X", cl(q.y * 190, 20) + p.get("hx", 0)); o1, o2 = K.tricorn, K.strawhat; pv = T(0, 0, 0.02)
+        d = s.lag.at(t) if s.lag else np.zeros(8); B, H = head_of(p); I = (root @ H).to_3x3().normalized().inverted(); q = I @ Vector(d[:3]); cl = lambda v, m: m * math.tanh(v / m); tilt = cl(-q.x * 190 - d[7] * 90, 22); tilt = cl(tilt, 6) if p.get("fit") and tilt > 0 else tilt; lift = cl(max(q.z, 0) * 0.5, 0.10) + p.get("hl", 0)
+        if p.get("clear"): lift = max(lift, 0.341 + 0.0892 * (1 + 0.16 * p["wide"]) - 0.405 - 0.186 * math.tan(math.radians(5 - tilt - p.get("hy", 0))))      # the hat never sits lower than on his eyelids
+        hm = T(0, 0, lift) @ R("Z", cl(d[6] * 160, 24) + p.get("hz", 0)) @ R("Y", tilt + p.get("hy", 0)) @ R("X", cl(q.y * 190, 20) + p.get("hx", 0)); o1, o2 = K.tricorn, K.strawhat; pv = T(0, 0, 0.02)
         wrap = lambda f: (lambda k, M: f(k, M @ pv @ hm @ pv.inverted()))
         K.tricorn, K.strawhat = wrap(o1), wrap(o2)
-        p = {**p, "brim": (tilt + p.get("hy", 0), cl(max(q.z, 0) * 0.5, 0.10) + p.get("hl", 0))}
+        p = {**p, "brim": (tilt + p.get("hy", 0), lift)}
         try: Actor.set(s, p, root)
         finally: K.tricorn, K.strawhat = o1, o2
         k = s.k; hair = K.colours()["hair"]; mine = [o for o in k.parts if o.data.materials and o.data.materials[0] == hair]
@@ -167,7 +169,7 @@ def look(p, H, tgt):
 
 
 # ================================================================== pi1b
-@shot("pi1b_stuck", spp=16, noise=0.05)
+@shot("pi1b_stuck", spp=16, noise=0.05, quick=[(19, 38, 4), (49, 54, 4), (50, 52, 8), (77, 80, 4), (92, 97, 4), (105, 108, 4)])      # camera rushes in, he blows, arms fall, turns to us, hat goes back
 def pi1b(o):
     """alone on a flat sea, no wind: stuck like Spirit. He blows into his own sail. Nothing. Hm? Ha!"""
     sea = Sea(amp=0.011); boat = Boat(); him = Man("pirate", "him"); sec = 5.5; light()
@@ -238,14 +240,14 @@ class Splash:
         f = 0.75 * gauss((r - front) / 0.13) * math.exp(-a / 0.8) + 1.1 * gauss(r / (0.40 + 0.35 * brake(a))) * min(a / 0.1, 1) * math.exp(-a / 1.6); return z.astype(np.float32), f.astype(np.float32)
 
 
-@shot("pi2_throw", spp=16, noise=0.05)
+@shot("pi2_throw", spp=16, noise=0.05, quick=[(9, 23, 4), (24, 55, 8), (10, 27, 16), (28, 46, 24), (56, 88, 4)])
 def pi2(o):
     """round and round goes the anchor, off it flies, splash; the rope runs out over the bow"""
     light(); sec = 4.5; REL, HIT = 1.75, 3.05; E0 = (6.7, 0.35, 0.0); sp = Splash(E0, HIT); sea = Sea(fine=(-3, 9.5, -2.8, 2.8), step=0.055, amp=0.016, extra=sp.water); boat = Boat(); him = Man("pirate", "him"); an = K.anchor(name="an", root=Matrix()).root
     th = lambda t: -0.55 * soft(t / 0.22) + (0.55 + 3 * TAU + 0.80) * (lin((t - 0.16) / (REL - 0.16)) ** 1.75 if t > 0.16 else 0)      # how far round, from hanging down
     W0 = (0.5 + 3 * TAU + 0.80) * 1.75 / (REL - 0.16)
     grip = lambda t: Vector((0.05 + 0.07 * math.sin(th(t) + 0.9), -0.56, 1.06 - 0.06 * math.cos(th(t) + 0.9)))
-    base = dict(EXTRA, L=(0.20, 0.24, 0.68), eL=(-0.4, 1, -0.5), fL=(0.10, 0.17, 0), fR=(-0.13, -0.17, 0), eR=(-0.5, -0.8, -0.2))
+    base = dict(EXTRA, fit=True, clear=True, L=(0.20, 0.24, 0.68), eL=(-0.4, 1, -0.5), fL=(0.10, 0.17, 0), fR=(-0.13, -0.17, 0), eR=(-0.5, -0.8, -0.2))
     keys = Keys([(0.0, dict(hip=(0, 0, 0.48), lean=(-6, 0, -10), head=(4, 0, -14), brow=-14, lid=0.12, gaze=(1, -0.2, 0.0), smile=0.8)),
         (0.5, dict(lean=(-9, -3, -8))), (REL - 0.20, dict(hip=(-0.05, 0.02, 0.46), lean=(-10, -10, -10), head=(4, 6, 4), brow=-24, mouth=0.35, smile=0.5, gaze=(1, 0, 0.05))),
         (REL + 0.10, dict(hip=(0.09, 0, 0.50), lean=(0, 20, 16), head=(0, -22, -10), mouth=0.9, brow=-6, lid=0.0, wide=0.4, fR=(-0.20, -0.16, 0.07), toe=(0, 38)), rush),
@@ -257,21 +259,22 @@ def pi2(o):
     hands = Keys([(REL, dict(R=(0.10, -0.56, 1.06))), (REL + 0.12, dict(R=(0.56, -0.34, 1.12)), lin), (REL + 0.42, dict(R=(0.52, -0.20, 0.98))), (HIT, dict(R=(0.42, -0.24, 0.92))), (HIT + 0.16, dict(R=(0.24, -0.46, 1.02)), brake), (HIT + 0.60, dict(R=(-0.02, -0.40, 0.56))), (sec, dict(R=(-0.02, -0.41, 0.56)))])
     left = Keys([(REL, dict(L=(0.20, 0.24, 0.68))), (REL + 0.25, dict(L=(0.24, 0.32, 0.72))), (HIT + 0.5, dict(L=(0.24, 0.27, 0.60)))])
     def fl(t):                                                              # way of the ring in the air
-        s = (t - REL) / (HIT - REL); D_ = HIT - REL; p0 = ring_s(REL); g = 9.81; e = Vector((E0[0] - 0.25, E0[1], 0.62)); v = Vector(((e.x - p0.x) / D_, (e.y - p0.y) / D_, (e.z - p0.z) / D_ + g * D_ / 2)); a = t - REL; return p0 + v * a - Vector((0, 0, g * a * a / 2)), v - Vector((0, 0, g * a))
+        s = (t - REL) / (HIT - REL); D_ = HIT - REL; p0 = ring_s(REL); g = 9.81; e = Vector((E0[0] - 0.25, E0[1], 0.62)); v = Vector(((e.x - p0.x) / D_, 0, (e.z - p0.z) / D_ + g * D_ / 2)); a = t - REL; u = max(a / D_, 0); p = p0 + v * a - Vector((0, 0, g * a * a / 2)); p.y = p0.y + (e.y - p0.y) * u ** 2.2 - 0.24 * math.sin(math.pi * min(u / 0.3, 1.0)) ** 0.7; v.y = (e.y - p0.y) * 2.2 * u ** 1.2 / D_; return p, v - Vector((0, 0, g * a))      # y late: at first it stays clear of the sail
     def B(t):
         z, a, b = sea.ride(0, 0, t); on = lin(t / 0.5) * (1 - lin((t - REL) / 0.15)); d = max(t - REL, 0); e = min(t, REL)
         pitch = 3.0 * on * math.sin(th(e)) + (d > 0) * (4.5 * math.exp(-2.0 * d) * math.sin(6.0 * d + 0.4)); roll = 3.2 * on * (-1 + 0.35 * math.cos(th(e))) - (d > 0) * 3.2 * math.exp(-1.7 * d) * math.cos(5.2 * d); x = -0.05 * on * math.sin(th(e)) - 0.13 * brake(d / 0.9); return T(x, 0, 0.09 + z) @ R("Y", a + pitch) @ R("X", b - roll * 0.9)
-    root = lambda t: B(t) @ T(-0.26, 0.02, 0.115)
+    back = lambda t: up(t, REL, REL + 0.14) * (1 - up(t, 3.35, 4.0))
+    root = lambda t: B(t) @ T(-0.26 - 0.09 * back(t), 0.02, 0.115)
     def out_s(t): a = th(t); return Vector((math.sin(a), -0.10, -math.cos(a)))
     def ring_s(t): return root(t) @ grip(t) + out_s(t).normalized() * 0.24
     def anc(t):
         if t < REL: return anchor_at(ring_s(t), out_s(t))
-        if t < HIT + 0.02: p, v = fl(t); u = soft((t - REL) / 0.35); d = out_s(REL).normalized() * (1 - u) + v.normalized() * u; return anchor_at(p, d + Vector((0, 0.12 * math.sin(9 * (t - REL)), 0)), 70 * u * (t - REL))
-        p, v = fl(HIT + 0.02); return anchor_at(p + v * 0.35 * brake((t - HIT) / 0.5) + Vector((0, 0, -1.6 * (t - HIT) / 0.45)), v)
+        a = min(t, HIT) - REL; p, v = fl(min(t, HIT)); u = soft(a / 0.35); d = out_s(REL).normalized() * (1 - u) + v.normalized() * u; d += Vector((0, 0.12 * math.sin(9 * a), 0))
+        if t > HIT: s = t - HIT; p = p + v * ((1 - math.exp(-5 * s)) / 5) + Vector((0, 0, -2.0 * max(s - 0.08, 0)))      # the water brakes it, then it sinks
+        return anchor_at(p, d, 70 * u * a)
     def pose(t):
         p = keys(t); p["L"] = left(t)["L"]
-        if t < REL: p["R"] = tuple(grip(t)); a = th(t); f = lin(t / 0.6); p["lean"] = (p["lean"][0], p["lean"][1] - 7 * f * math.sin(a), p["lean"][2]); p["hip"] = (p["hip"][0] - 0.035 * f * math.sin(a), p["hip"][1], p["hip"][2] - 0.012 * f * math.cos(a)); p["head"] = (p["head"][0], p["head"][1] + 4 * f * math.sin(a - 0.8), p["head"][2])
-        else: p["R"] = hands(t)["R"]
+        p["R"] = tuple(grip(t)) if t < REL else hands(t)["R"]; a = th(min(t, REL)); f = lin(t / 0.6) * (1 - up(t, REL - 0.04, REL + 0.28)); p["lean"] = (p["lean"][0], p["lean"][1] - 7 * f * math.sin(a), p["lean"][2]); p["hip"] = (p["hip"][0] - 0.035 * f * math.sin(a), p["hip"][1], p["hip"][2] - 0.012 * f * math.cos(a)); p["head"] = (p["head"][0], p["head"][1] + 4 * f * math.sin(a - 0.8), p["head"][2])      # his sway with the anchor dies away, it does not stop in one instant
         r = root(t); H = r @ head_of(p)[1]; tg = anc(t).translation if t < HIT else Vector(E0); w = up(t, REL - 0.1, REL + 0.15) * (1 - up(t, HIT + 0.45, HIT + 0.62)); g = look(p, H, tg); g = (max(g[0], 0.35), max(min(g[1], 0.6), -0.6), max(min(g[2], 0.5), -0.4)); g2 = (1, -0.12, 0.03) if t > HIT else p["gaze"]; p["gaze"] = mix(g2, g, w); p["hip"] = (*p["hip"][:2], p["hip"][2] + 0.004 * math.sin(t * 2.6)); return blink(p, t, (HIT + 0.50,))
     him.late(pose, root, sec)
     cam = Cam([(0, (1.25, -4.35, 1.34), (0.08, 0, 1.02), 34, 9, (0, 0, 1.2)), (0.62, (1.38, -5.0, 1.40), (0.10, 0, 1.18), 34, 9, (0, 0, 1.2)), (1.40, (1.45, -5.2, 1.42), (0.16, 0, 1.22), 34, 9, (0, 0, 1.2)), (2.10, (2.0, -6.7, 1.55), (1.45, 0, 1.55), 32, 11, (1, 0, 1.0)), (2.95, (3.15, -7.7, 1.70), (3.18, 0, 1.10), 31.0, 11, (2, 0, 1.0)), (3.60, (3.15, -7.7, 1.70), (3.18, 0, 0.98), 31.0, 11, (2, 0, 1)), (4.5, (1.75, -4.75, 1.45), (0.85, 0, 1.02), 32, 11, (0, 0, 1))], lambda t: quake(t, HIT, 0.012, 0.4))
@@ -281,10 +284,18 @@ def pi2(o):
         cl_ = coil((-0.14, 0.25, 0.125), 0.13, 7 * (1 - 0.72 * run) + 0.6); cl_ = [b @ Vector(q) for q in cl_]; feed = [q for q in bezier(cl_[-1], Vector(cl_[-1]) + cL * 0.25, hL - cL * 0.20, hL, 12)[1:]]
         if t < REL: ring = ring_s(t); cord("line", [*cl_, *feed, *bezier(hL, hL + (hR - hL) * 0.3 - cL * 0.22, hL + (hR - hL) * 0.7 - cL * 0.22, hR, 14)[1:], tuple(hR + (ring - hR) * 0.5), tuple(ring)], 0.015)
         else:
-            u = soft(d / 0.42); g = hR.lerp(bow, u) if u < 1 else bow; shake = run < 1 and 0.030 * math.exp(-0.3 * d); n = 14; a = np.linspace(0, 1, n); inn = np.array(hL)[None] * (1 - a[:, None]) + np.array(g)[None] * a[:, None]; inn[:, 2] += 0.06 * (1 - u) * np.sin(math.pi * a) + shake * np.sin(math.pi * a) * np.sin(11 * a - t * 47); inn[:, 1] += shake * np.sin(math.pi * a) * np.cos(9 * a - t * 41)
-            if t < HIT + 0.02: p1, v = fl(t); D_ = (p1 - g).length; dirv = v.normalized(); air = bezier(g, g + Vector((0.28, 0, 0.30)) * D_, p1 - dirv * 0.42 * D_, p1, 60)
+            u = soft(d / 0.42); g = hR.lerp(bow, u) + Vector((0, -0.55, -0.18)) * math.sin(math.pi * u) ** 0.7 if u < 1 else bow; shake = run < 1 and 0.030 * math.exp(-0.3 * d); n = 14; a = np.linspace(0, 1, n); inn = np.array(hL)[None] * (1 - a[:, None]) + np.array(g)[None] * a[:, None]; inn[:, 2] += 0.06 * (1 - u) * np.sin(math.pi * a) + shake * np.sin(math.pi * a) * np.sin(11 * a - t * 47); inn[:, 1] += shake * np.sin(math.pi * a) * np.cos(9 * a - t * 41)
+            def arc(t_): p1, v = fl(t_); D_ = (p1 - g).length; return bezier(g, g + Vector((0.28, 0, 0.30)) * D_, p1 - v.normalized() * 0.42 * D_, p1, 60)
+            if t < HIT: air = arc(t)
             else:
-                e = Vector((E0[0] - 0.12, E0[1], -0.35)); s = t - HIT; D_ = (e - g).length; pull = up(s, 0.1, 1.2); air = hang(g, e, D_ * (1.045 - 0.043 * pull), 60, lambda x, y: sea.h(x, y, t) + sp.water(x, y, t)[0] + 0.010); late = np.linspace(0, 1, 60); air[:, 2] += (0.55 * np.sin(math.pi * late) ** 1.0) * math.exp(-s / 0.16)
+                e = Vector((E0[0] - 0.12, E0[1], -0.35)); s = t - HIT; D_ = (e - g).length; pull = up(s, 0.1, 1.2); end = (anc(t) @ Vector((0, 0, 0.85))).lerp(e, up(s, 0.10, 0.40))
+                air = hang(g, end, max(D_ * (1.045 - 0.043 * pull), (end - g).length), 60, lambda x, y: sea.h(x, y, t) + sp.water(x, y, t)[0] + 0.010)
+                if s < 1.0:                                                 # every point of the rope falls from the arc until it lies where it belongs
+                    A0 = arc(HIT); w = np.linspace(0, 1, 60) ** 6; k_ = soft(lin(s / 0.55)); f = air.copy()
+                    f[:, :2] = A0[:, :2] + (air[:, :2] - A0[:, :2]) * k_; f[:, 2] = np.maximum(air[:, 2], A0[:, 2] - 0.8 * s - 4.9 * s * s)
+                    f = f * (1 - w[:, None]) + air * w[:, None]; q_ = f.copy()
+                    for _ in range(12): q_[1:-1] = (q_[:-2] + 2 * q_[1:-1] + q_[2:]) / 4      # no sharp bend where one part lies and the next still falls
+                    air = f + (q_ - f) * (1 - up(s, 0.6, 1.0))
             q = np.linspace(0, 1, 60); air[:, 2] += 0.055 * np.sin(math.pi * q) * np.sin(19 * q - t * 21) * math.exp(-max(t - HIT, 0) * 2.2) * lin(d / 0.3); air[:, 1] += 0.05 * np.sin(math.pi * q) * np.cos(16 * q - t * 18) * math.exp(-max(t - HIT, 0) * 2.2) * lin(d / 0.3); cord("line", [*cl_, *feed, *inn[1:], *air[1:]], 0.015)
         cam.set(t)
     return fr
@@ -313,7 +324,7 @@ class Hands:
     def at(s, q): c = q / (s.L / 0.58); return s.one(c), s.one(c + 0.5)
 
 
-@shot("pi3_pull", spp=16, noise=0.05)
+@shot("pi3_pull", spp=16, noise=0.05, quick=[(15, 17, 16), (18, 26, 4)])
 def pi3(o):
     """the rope goes tight, he nearly goes over the bow; then he pulls himself along and is very pleased with himself. Into his eye"""
     light(); sec = 6.0; n = 144; Y = 0.62; him = Man("pirate", "him"); boat = Boat(); H = Hands(0.34)
@@ -324,7 +335,7 @@ def pi3(o):
     def B(t):
         z, a, b = sea.ride(X(t), 0, t); d = jerk(t); p = (d > 0) * 6.5 * math.exp(-2.6 * d) * math.sin(7.5 * d) ; v = speed(t); return T(X(t), 0, 0.09 + z + 0.01 * v) @ R("Y", a + p - 2.2 * lin(v)) @ R("X", b + 1.0 * math.sin(t * 2.2))
     root = lambda t: B(t) @ T(-0.50, 0, 0.115)
-    base = dict(EXTRA, fL=(0.50, 0.17, 0), fR=(0.46, -0.17, 0), kL=(0.2, 0.3, 1), kR=(0.2, -0.3, 1), toe=(-18, -18), eL=(0, 1, -0.4), eR=(0, -1, -0.4))
+    base = dict(EXTRA, fit=True, clear=True, fL=(0.50, 0.17, 0), fR=(0.46, -0.17, 0), kL=(0.2, 0.3, 1), kR=(0.2, -0.3, 1), toe=(-18, -18), eL=(0, 1, -0.4), eR=(0, -1, -0.4))
     keys = Keys([(0.0, dict(hip=(0, 0, 0.21), lean=(0, -15, -6), head=(-3, 0, -4), gaze=(1, -0.10, 0.02), lid=0.34, brow=-8, smile=0.8)),
         (Y - 0.10, dict(lean=(0, -19, -6), head=(-3, -2, -4))), (Y, dict(lean=(0, -20, -6))),
         (Y + 0.15, dict(hip=(0.12, 0, 0.27), lean=(0, 26, -14), head=(0, -20, -16), gaze=(1, 0, -0.05), wide=1.0, lid=0.0, mouth=1.0, brow=24, browz=0.02, smile=0.0, toe=(6, 6)), brake),
@@ -335,14 +346,14 @@ def pi3(o):
         (Y + 1.32, dict(hip=(0, 0, 0.21), lean=(0, -15, -6), head=(-2, 0, -10), gaze=(1, -0.6, 0.05), wide=0, mouth=0, browz=0, brow=0, lid=0.25)),
         (2.35, dict(lean=(0, -17, -6), head=(-4, -6, -8), gaze=(1, -0.1, 0.0), lid=0.40, brow=-12, smile=1.0)),
         (3.70, dict(head=(-4, -9, -10), gaze=(1, -0.1, -0.04))), (3.82, dict(gaze=(1, -1.1, 0.0), lid=0.28)),
-        (4.20, dict(lean=(0, -15, -12), head=(-3, -1, -44), gaze=(1, -0.02, 0.02), lid=0.34, brow=-14)), (4.40, dict(br=0.6, bl=-0.3, hy=-7, hl=0.008), pop), (sec, dict())], base)
+        (4.20, dict(lean=(0, -15, -12), head=(-3, -1, -44), gaze=(1, -0.02, 0.02), lid=0.34, brow=-14)), (4.40, dict(br=0.9, bl=-0.5, hy=-20, hl=0.034), pop), (sec, dict())], base)
     F, K0 = Vector((0.05, -0.085, 0.600)), Vector((-0.245, -0.115, 0.585)); BOW = Vector((1.02, -0.06, 0.525))      # the rope inside the boat (own space of the boat)
     def grips(t):
         (a, ha), (b, hb) = H.at(inn(t)); return [F.lerp(K0, a) + Vector((0, 0.02, 0.10)) * ha, F.lerp(K0, b) + Vector((0, -0.03, 0.10)) * hb], (ha, hb)
     def held(t):                                                       # during the jerk both hands stay on the rope and are torn forward
         a = up(t, Y, Y + 0.14, brake) * (1 - up(t, Y + 0.62, Y + 1.05)); g, h = grips(t); w = up(t, Y - 0.12, Y - 0.01) * (1 - up(t, Y + 1.05, Y + 1.22)); G = [F.lerp(K0, 0.10) + (BOW - F) * 0.42 * a, F.lerp(K0, 0.55) + (BOW - F) * 0.42 * a]; return [g[k].lerp(G[k], w) for k in (0, 1)], tuple(q * (1 - w) for q in h)
     def pose(t):
-        p = keys(t); c = up(t, 1.95, 2.3) * (1 - 0.6 * up(t, 3.8, 4.3)); w = math.sin(TAU * inn(t) / (H.L / 0.58) * 2); p["lean"] = (p["lean"][0] + 1.5 * c * math.sin(TAU * inn(t) / (H.L / 0.58)), p["lean"][1] + 5.5 * c * w, p["lean"][2]); p["head"] = (p["head"][0], p["head"][1] - 4.4 * c * w, p["head"][2]); g, h = held(t); I = T(-0.50, 0, 0.115).inverted(); p["L"], p["R"] = tuple(I @ g[0]), tuple(I @ g[1]); return blink(p, t, (1.74, 2.9, 4.02))
+        p = keys(t); j = up(t, Y - 0.02, Y + 0.15) * (1 - up(t, 1.35, 1.80)); p["hip"] = (p["hip"][0] - 0.112 * j, *p["hip"][1:]); p["lean"] = (p["lean"][0], p["lean"][1] - 5 * j, p["lean"][2]); c = up(t, 1.95, 2.3) * (1 - 0.6 * up(t, 3.8, 4.3)); w = math.sin(TAU * inn(t) / (H.L / 0.58) * 2); p["lean"] = (p["lean"][0] + 1.5 * c * math.sin(TAU * inn(t) / (H.L / 0.58)), p["lean"][1] + 5.5 * c * w, p["lean"][2]); p["head"] = (p["head"][0], p["head"][1] - 4.4 * c * w, p["head"][2]); g, h = held(t); I = T(-0.50, 0, 0.115).inverted(); p["L"], p["R"] = tuple(I @ g[0]), tuple(I @ g[1]); return blink(p, t, (1.74, 2.9, 4.02))
     him.late(pose, root, sec); drip = Grit("drip", (0, 0, 0), (0, 0, 1), 1.1, 0.7, 170, 9.81, Y, 0.10, DROP, (0.006, 0.020), 3, r=0.01, air=0.6, melt=(0.45, 0.4), rough=0.12); g_ = np.random.default_rng(6); u_ = g_.uniform(0, 1, 170); XY = X(Y); drip.p = np.c_[XY + 1.1 + 3.4 * u_, -0.06 - 0.83 * u_, 0.50 - 0.50 * u_]
     spray = Grit("spray", (XY + 1.10, 0, 0.05), (0.5, 0, 0.8), 2.4, 0.55, 120, 9.81, Y + 0.10, 0.25, DROP, (0.008, 0.028), 8, r=0.09, air=0.6, melt=(0.35, 0.35), rough=0.12)
     off0 = Vector((3.50, -4.35, 1.06)); tg0 = Vector((0.36, -0.05, 0.78)); fol = lambda t: X(t) - 0.55 * math.exp(-1.4 * max(t - Y, 0)) * soft((t - Y) / 0.5) * 0.6
@@ -503,6 +514,12 @@ def ca1(o):
             dist = (ring - front).length; loose = 1.10 - 0.098 * up(t, 3.40, T0) if t < J else 1.0015 + (0.045 * lin((t - J) / 0.17)) * 1.0
             if t < HIT: a = (t - REL) / D_; seg = bezier(front, front + (ring - front) * 0.3 + Vector((0, 0, 0.10)), ring - (v0 - Vector((0, 0, g_ * (t - REL)))).normalized() * 0.3 * dist, ring, 40)
             else: seg = hang(front, ring, dist * loose, 40, lambda x, y: fu.low(x, y) + 0.006); tt = max(t - SNAG, 0) if t < 6.42 else (t - 6.55 if 6.55 < t < 6.89 else t - 6.89 if t < 7.2 else 9); a = np.linspace(0, 1, 40); seg[:, 1] -= 0.075 * np.sin(math.pi * a) * up(t, J + 0.02, J + 0.25); fall = 0.26 * math.exp(-((t - HIT) / 0.11) ** 1.5); seg[:, 2] += fall * np.sin(math.pi * a) ** 0.8; seg[:, 2] += (0.016 * math.exp(-6 * tt) * np.sin(math.pi * a) * math.sin(tt * 85)) * (t > SNAG and tt >= 0)
+            s = t - HIT
+            if 0 <= s < 0.295:                                             # the rope falls out of the air point by point, from its two ends to the middle; from picture 81 on it lies as before
+                low = seg.copy(); low[:, 2] -= fall * np.sin(math.pi * a) ** 0.8; e = v0 - Vector((0, 0, g_ * D_)); D0 = (tgt - front).length; A0 = bezier(front, front + (tgt - front) * 0.3 + Vector((0, 0, 0.10)), tgt - e.normalized() * 0.3 * D0, tgt, 40)
+                w = a[:, None] ** 6; k_ = soft(s / 0.27); f3 = low.copy(); f3[:, :2] = A0[:, :2] + (low[:, :2] - A0[:, :2]) * k_; f3[:, 2] = np.maximum(low[:, 2], A0[:, 2] - 0.35 * s - 4.4 * s * s); f3 = f3 + (np.array(ring) - f3[-1]) * w; f3[:, 2] = np.maximum(f3[:, 2], low[:, 2]); q_ = f3.copy()
+                for _ in range(8): q_[1:-1] = (q_[:-2] + 2 * q_[1:-1] + q_[2:]) / 4
+                f3 = f3 + (q_ - f3) * lin(s / 0.05); f3[:, 2] = np.maximum(f3[:, 2], low[:, 2]); seg = f3 + (seg - f3) * up(s, 0.22, 0.295)
             m = [] if (front - back_).length < 0.01 else [front]; ln = [*pile, *bezier(pile[-1], pile[-1] + up_ * 0.30, back_ + Vector((-0.07, 0.02, -0.07)), back_, 14)[1:], *m, *seg[1:]]
         cord("line", ln, 0.0052); cam.set(t); a = cam.w(t); fl = (a[:3], a[3:6], a[6])
         if i < 40: eye_flight(cam.c, him, fly_out(i), *fl)

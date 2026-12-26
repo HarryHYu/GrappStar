@@ -9,10 +9,26 @@ import math
 from anim import *
 from film import shot, FPS
 import timeline as TL
-import scenes as Q, gs_models as D
-from toon import Kit, mat, glass
-import inspect
-from film_far import Land, MARS, MOON, Sky, stones, stars, quick
+import scenes as Q, gs_models as D, visor
+from toon import Kit, mat, glass, bend
+from film_far import Land as FarLand, MARS, MOON, Sky, Stage, stars, quick
+
+# ------------------------------------------------------------------ the ground as the pictures of this shot were made
+# film_far.py made its Moon hill half as high and places its stones differently since; this shot keeps its own, or pieces rendered at different times do not fit
+class Land(FarLand):
+    def z(s, x, y, micro=True):
+        h = FarLand.z(s, x, y, micro); x, y = np.asarray(x, float), np.asarray(y, float)
+        if s.kind != MOON: return h
+        b = np.clip((y - 34) / 95, 0, 1) ** 1.5; a = np.arctan2(y, x - 8); return h + b * 0.5 * (13 + 8 * np.sin(a * 4 + 2.2) + 4 * np.sin(a * 9 + 1.0) + 1.0 * np.sin(a * 23))
+
+
+def stones(name, land, mt, n, area, smin, smax, seed, clear=0.62, lane=0.0, p=-1.6):
+    """stones lying on the land; area (x0, x1, y0, y1); lane: nothing big nearer than this to the line of the throw"""
+    g = np.random.default_rng(seed); src = []
+    for i in range(8): v, f = E.ico(3, 60 + i, 0.16, 0.7); q = E.obj("rk", E.mesh("rk", v, f, mt, smooth=0), "ENV"); q.data.shade_smooth(); src.append(q)
+    x, y = g.uniform(area[0], area[1], n), g.uniform(area[2], area[3], n); sz = (smin ** p + g.random(n) * (smax ** p - smin ** p)) ** (1 / p); d = np.maximum(np.abs(x - np.clip(x, -0.35, 0.25)), np.abs(y)); k = ((d > clear * 0.55) | (sz < 0.006)) & ((np.abs(y) > lane) | (sz < 0.012)); x, y, sz = x[k], y[k], sz[k]
+    return E.scatter(name, src, np.c_[x, y, land.z(x, y, False) + sz * 0.15], g.uniform(0, 6.283, (len(x), 3)) * [0.2, 0.2, 1], sz, g.integers(0, 8, len(x)))
+
 
 # ------------------------------------------------------------------ the blow
 #        figure's own lengths (toon.guy, about 1.6 high), the man standing
@@ -23,7 +39,7 @@ RAD = dict(hip=0.27, neck=0.24, sL=0.13, sR=0.13, back=0.08, hL=0.16, hR=0.16, h
 WEIGHT = dict(hip=1.6, neck=1.0, sL=0.8, sR=0.8, back=1.0, hL=0.8, hR=0.8, head=1.2, L=0.25, R=0.25, aL=0.4, aR=0.4)
 
 
-def blow(root0, way, floor=None, g=1.62, speed=2.25, rise_=0.85, spin=0.90, roll=0.90, bounce=0.62, sec=5.0, seed=3):
+def blow(root0, way, floor=None, g=1.62, speed=2.25, rise_=0.85, spin=0.90, roll=0.90, bounce=0.62, sec=5.0, seed=3, trail=0.0, plough=2.6):
     G = root0.to_scale()[0]; R0 = np.array(root0.to_3x3().normalized()); o = np.array(root0.translation)
     rest = np.array([(BODY.get(n) or LOOSE[n]) for n in NAMES], float); x = o + rest @ R0.T * G; v = np.zeros_like(x); n = len(x)
     w = np.array([WEIGHT[q] for q in NAMES]); rad = np.array([RAD[q] for q in NAMES]) * G
@@ -49,7 +65,7 @@ def blow(root0, way, floor=None, g=1.62, speed=2.25, rise_=0.85, spin=0.90, roll
             stage = 2
         if stage == 2 and t >= 0.15:
             wv = back * spin * 2 * math.pi; c = x[:NB].mean(0)
-            for i in range(n): v[i] = d * speed + Z * rise_ + np.cross(wv, x[i] - c) * (0.7 if i >= NB else 1.0)
+            for i in range(n): v[i] = d * speed * (1 - trail if i > NB else 1.0) + Z * rise_ + np.cross(wv, x[i] - c) * (0.7 if i >= NB else 1.0)
             v[IX["head"]] += d * 0.4; stage = 3
         # ---- loose head, arms and legs: a weak pull towards where they hang, and they flail
         c = (x[:NB] * w[:NB, None]).sum(0) / w[:NB].sum(); vc = (v[:NB] * w[:NB, None]).sum(0) / w[:NB].sum()
@@ -92,7 +108,7 @@ def blow(root0, way, floor=None, g=1.62, speed=2.25, rise_=0.85, spin=0.90, roll
                 second = t; hits.append((t, x[IX["neck"]].copy())); v[:, 2] += 0.12 - vc[2]; c = x[:NB].mean(0)
                 v = v.mean(0) * 0.6 + (v - v.mean(0)) * 0.25
         if second is not None and t > second + 0.10:                 # ploughing: the whole of him slows down, and rolls onto his back
-            v *= math.exp(-2.6 * dt); turn = np.cross(R[:, 0], Z) + np.cross(R[:, 2], d) * 0.8; c = x[:NB].mean(0); v[:NB] += np.cross(turn, x[:NB] - c) * 26.0 * dt; v[:NB] -= (v[:NB] - v[:NB].mean(0)) * 2.5 * dt
+            v *= math.exp(-plough * dt); turn = np.cross(R[:, 0], Z) + np.cross(R[:, 2], d) * 0.8; c = x[:NB].mean(0); v[:NB] += np.cross(turn, x[:NB] - c) * 26.0 * dt; v[:NB] -= (v[:NB] - v[:NB].mean(0)) * 2.5 * dt
         if s % keep == 0: P.append(x.copy()); M.append(R.copy())
     P, M = np.array(P), np.array(M); rate = 1 / (dt * keep)
 
@@ -118,6 +134,7 @@ def pose_of(p, R, G):
 
 
 # ------------------------------------------------------------------ the shot
+VISOR = [(-9, 36), (104, 120), (148, 256)]                              # pictures in which the face showed through the glass; fades over 4 more
 SIZE = Q.G3 * TL.BIG
 T_HIT = 169 / FPS                                                     # the nose touches the visor
 T_HOLD = 175 / FPS                                                    # pictures 176, 177 stand still
@@ -127,11 +144,12 @@ NC = Vector((1.0, -0.05, 0.30)).normalized()                          # where on
 DIN = Vector((0.90, 0.30, -0.30)).normalized()                       # the way the dart comes in
 
 
+CLOCK = ([0, 1.06, 2.25, 8.0], [0, 1.06, 2.70, 8.45])          # second after the flash -> second of the flight: the bounce is snapped together
+
+
 def clock(t):
-    """second of the film -> second of the flight: a moment of slow motion as he leaves, then it snaps"""
     a = t - T_BLOW
-    if a <= 0: return 0.0
-    return float(np.interp(a, [0, 0.20, 0.55, 0.80, 8.0], [0, 0.17, 0.36, 0.62, 7.82]))
+    return 0.0 if a <= 0 else float(np.interp(a, *CLOCK))
 
 
 def dent(him, depth):
@@ -154,10 +172,30 @@ def dent(him, depth):
         k.tube([Cm + (nc * math.cos(a) + (u * math.cos(b) + w_ * math.sin(b)) * math.sin(a)) * h for b in np.linspace(0, 2 * math.pi, 40, endpoint=False)], th * min(f, 1), mat("crease", "#fff1c9", 0.3, vary=0, bevel=0, emit=0.9), 5, True); k.parts[-1].visible_shadow = False
 
 
-def thumb(him, k_):
-    """the fist with the thumb up"""
-    k = him.k; R = him.root.to_3x3().normalized(); upv = (R.inverted() @ Vector((0, 0, 1))).normalized(); h = Vector(him.pose["R"]); grey = mat("suitgrey", "#9aa0a6", 0.6)
-    k.limb(h + upv * 0.02, h + upv * (0.02 + 0.15 * k_), 0.038, 0.030, grey, 8); k.ball(0.032, grey, T(*(h + upv * (0.02 + 0.15 * k_))), 2, 0.02)
+def thumb(him, k_, size, eye):
+    """the glove that says all is well, built in place of the toy's ball hand: a fist lying across, four curled fingers towards us, a short thick thumb
+    rising from the wrist end, bent a little back. size 0..1: the fist grows from the old hand; k_ 0..1: the thumb comes up. eye = the camera's place"""
+    k = him.k; h = Vector(him.pose["R"]); Mi = him.root.inverted(); grey = mat("suitgrey", "#9aa0a6", 0.6); dark = mat("glovefold", "#4a4f56", 0.7)
+    for o in list(k.parts):                                            # the old ball hand and its little thumb go
+        if o.data.materials and o.data.materials[0].name == grey.name and len(o.data.vertices) < 200 and (o.matrix_basis.translation - h).length < 0.085:
+            k.parts.remove(o); me = o.data; bpy.data.objects.remove(o); bpy.data.meshes.remove(me)
+    B = T(*him.pose["hip"]) @ R("Z", him.pose["lean"][2]) @ R("Y", him.pose["lean"][1]) @ R("X", him.pose["lean"][0]); sh = B @ Vector((0, -0.225 * 1.12, 0.415)); el = bend(sh, h, 0.24, 0.23, B.to_3x3() @ Vector(him.pose["eR"]))
+    N = (Mi @ Vector(eye) - h).normalized(); U = (Mi.to_3x3() @ Vector((0, 0, 1))).normalized(); U = (U - N * U.dot(N)).normalized(); X = U.cross(N).normalized()
+    if X.dot(h - el) < 0: X = -X                                       # X: from the wrist to the knuckles, lying level in the picture
+    F = Matrix(((X.x, U.x, N.x, 0), (X.y, U.y, N.y, 0), (X.z, U.z, N.z, 0), (0, 0, 0, 1))); c = h + X * 0.060 * size; f = 0.62 + 0.76 * size; M = T(*c) @ F @ S(f)
+    k.box(0.150, 0.190, 0.105, grey, M @ T(-0.022, 0, -0.022), 1.0, 0.28)                                       # the palm
+    for j, y in enumerate((0.070, 0.0235, -0.0235, -0.069)):                                                    # four curled fingers, stacked, knuckles forward
+        w = 0.150 - 0.012 * (j == 3); k.box(w, 0.041, 0.072, grey, M @ T(0.026 - 0.006 * (j == 3), y, 0.050), 0.92, 0.30); k.ball((0.030, 0.0205, 0.036), grey, M @ T(0.026 + w / 2 - 0.012, y, 0.042), 2, 0.0)
+    for y in (0.047, 0.0, -0.047): k.box(0.146, 0.009, 0.066, dark, M @ T(0.024, y, 0.048))                      # the folds between them
+    a = M @ Vector((-0.068, 0.055, 0.030)); top = M @ Vector((-0.092, 0.055 + 0.040 + 0.098 * k_, 0.030)); mid = a.lerp(top, 0.55) + X * 0.006 * f
+    k.limb(a, mid, 0.060 * f, 0.058 * f, grey, 10); k.limb(mid, top, 0.058 * f, 0.052 * f, grey, 10); k.ball(0.058 * f, grey, T(*mid), 2, 0.0); k.ball(0.053 * f, grey, T(*top), 2, 0.0)
+
+
+def dark_in_furrow(ob):
+    """the turned up soil is darker: the ground reads an attribute "furrow" """
+    m = ob.data.materials[0].copy(); ob.data.materials[0] = m; nt = m.node_tree; b = [q for q in nt.nodes if q.type == "BSDF_PRINCIPLED"][0]; src = b.inputs["Base Color"].links[0].from_socket
+    a = nt.nodes.new("ShaderNodeAttribute"); a.attribute_name = "furrow"; r = nt.nodes.new("ShaderNodeMapRange"); r.inputs["To Min"].default_value = 1.0; r.inputs["To Max"].default_value = 0.42; nt.links.new(a.outputs["Fac"], r.inputs["Value"])
+    v = nt.nodes.new("ShaderNodeVectorMath"); v.operation = "SCALE"; nt.links.new(src, v.inputs[0]); nt.links.new(r.outputs[0], v.inputs["Scale"]); nt.links.new(v.outputs[0], b.inputs["Base Color"])
 
 
 class Furrow:
@@ -170,18 +208,28 @@ class Furrow:
         for a, b, l, a0 in zip(pts[:-1], seg, L, arc[:-1]):
             u = np.clip((q - a) @ b / max(l * l, 1e-12), 0, 1); d = np.linalg.norm(q - a - u[:, None] * b, axis=1); m = d < best; best[m] = d[m]; where[m] = a0 + u[m] * l
         g = np.random.default_rng(4).random(len(q)); w = wide * (0.9 + 0.2 * g); inside = np.clip(1 - (best / w) ** 2, 0, 1)
-        s.dz = (-D_ * inside ** 0.7 + 0.5 * D_ * np.exp(-((best - wide * 1.15) / (wide * 0.28)) ** 2) * (0.6 + 0.8 * g)) * np.clip(where / 0.12, 0.25, 1); s.s = where; s.done = -1
+        rag = 0.82 + 0.22 * np.sin(where * 8.3 + best * 6) * np.sin(where * 13.7 - best * 11 + 1) + 0.16 * (g - 0.5); s.dz = (-D_ * inside ** 0.6 + 0.85 * D_ * np.exp(-((best - wide * 1.12) / (wide * 0.26)) ** 2) * rag * 1.3) * np.clip(where / 0.12, 0.25, 1); s.s = where; s.done = -1; s.dark = np.clip(1.25 - best / wide, 0, 1) * np.clip(where / 0.12, 0.25, 1); s.att = me.attributes.get("furrow") or me.attributes.new("furrow", "FLOAT", "POINT")
     def set(s, far):
         if abs(far - s.done) < 1e-6: return
-        s.done = far; k = np.clip((far - s.s) / 0.06 + 0.5, 0, 1) if far > 0 else 0.0; z = s.z.copy(); z[s.i] += (s.dz * k).astype(np.float32); s.co[:, 2] = z; s.me.vertices.foreach_set("co", s.co.ravel()); s.me.update()
+        s.done = far; k = np.clip((far - s.s) / 0.06 + 0.5, 0, 1) if far > 0 else 0.0; z = s.z.copy(); z[s.i] += (s.dz * k).astype(np.float32); s.co[:, 2] = z; s.me.vertices.foreach_set("co", s.co.ravel()); d_ = np.zeros(len(s.z), np.float32); d_[s.i] = s.dark * k; s.me.attributes["furrow"].data.foreach_set("value", d_); s.me.update()
 
 
-@shot("mo6_whack", ev=0.15, noise=0.05, spp=12, quick=[(134, 144, 4), (145, 154, 8), (155, 162, 4), (179, 185, 8), (186, 250, 4)])
+@shot("mo6_whack", ev=0.15, noise=0.05, spp=12, quick=[(132, 144, 16), (145, 154, 8), (155, 162, 4), (179, 190, 8), (191, 199, 4), (200, 210, 8), (211, 230, 4), (231, 240, 8), (241, 262, 4),
+                                                   (179, 180, 40), (226, 230, 16), (241, 246, 16), (255, 262, 16),           # redone finer: double edges
+                                                   (263, 263, 4), (264, 264, 3), (265, 265, 2)])                           # the ground does not turn crisp in one picture
 def mo6_whack(o):
     quick(); G = SIZE
     land = Land(MOON, seed=9, tracks=(), near=(6.6, 1.9), step=0.011, craters=[(1.5, 5.2, 1.1, 0.20), (-2.6, 3.4, 0.7, 0.13), (-1.1, -1.55, 0.22, 0.035), (7.5, 4.6, 1.3, 0.24), (-7.0, 9.0, 2.2, 0.36), (3.0, 16.0, 3.0, 0.5)])
-    ground_ob = Q.Moon.build(land); mg = Q.dust(False, True); open_ = dict(free=False) if "free" in inspect.signature(stones).parameters else {}; stones("rocks2", land, mg, 900, (-4, 9, -3.2, 5), 0.004, 0.06, 8, 0.8, 0.0, **open_); stones("rocks2far", land, mg, 320, (-16, 22, 4, 34), 0.04, 0.5, 32, **open_)
-    fl = ground(land, -5.0, 11.0, -4.0, 5.0, 0.012); zf = lambda x, y: float(fl(x, y))
+    ground_ob = Q.Moon.build(land); mg = Q.dust(False, True); stones("rocks2", land, mg, 900, (-4, 9, -3.2, 5), 0.004, 0.06, 8, 0.8, 0.0); stones("rocks2far", land, mg, 320, (-16, 22, 4, 34), 0.04, 0.5, 32)
+    early = [q for q in bpy.data.objects if q.name == ground_ob.name or q.name.startswith(("rocks2_", "rocks2far_")) or q.name in ("rocks2", "rocks2far")]
+    with Stage() as later:                                             # shown from the flash on: longer, with craters and big rocks that rush past
+        land2 = Land(MOON, seed=9, tracks=(), near=(12.5, 3.0), step=0.012, craters=land.cr + [(3.3, 2.5, 0.75, 0.13), (5.6, -1.75, 0.55, 0.085), (7.3, 3.7, 1.2, 0.22), (2.2, -2.4, 0.45, 0.07), (10.4, 2.6, 0.8, 0.14)])
+        ground2 = Q.Moon.build(land2); ground2.name = "moon_later"; dark_in_furrow(ground2)
+        stones("rocks2b", land2, mg, 900, (-4, 9, -3.2, 5), 0.004, 0.06, 8, 0.8, 0.0); stones("rocks2farb", land2, mg, 320, (-16, 22, 4, 34), 0.04, 0.5, 32); stones("rocks3b", land2, mg, 420, (9, 15, -3.2, 5), 0.004, 0.06, 18, 0.8, 0.0)
+        stone = Q.dust(False, True)
+        for j, (x, y, r_) in enumerate(ROCKS := ((1.55, -1.95, 0.24), (3.7, -2.35, 0.19), (5.7, -2.95, 0.13), (6.6, -2.75, 0.2), (10.3, -1.5, 0.2), (2.7, 1.9, 0.30), (5.0, 2.9, 0.48), (7.5, 3.7, 0.34), (11.2, 1.9, 0.42))):
+            v_, f_ = E.ico(5, 90 + j, 0.14, 0.85); q_ = E.obj("big%d" % j, E.mesh("big%d" % j, v_ * r_, f_, stone, smooth=0), "ENV"); q_.data.shade_smooth(); q_.location = (x, y, float(land2.z(x, y)) + r_ * 0.25); q_.rotation_euler = (0, 0, 1.7 * j)
+    fl = ground(land, -5.0, 11.0, -4.0, 5.0, 0.012); fl2 = ground(land2, -5.0, 16.0, -4.5, 5.5, 0.012); zf = lambda x, y: float(fl(x, y)); zf2 = lambda x, y: float(fl2(x, y))
     Sky(MARS, MOON).set(1.0, -58.0)                              # the same sky and sun as at the end of mo5b_far
     cam = E.camera((-0.25, -4.1, 0.85), (-0.1, 0, 0.45), 46, 9.0); cam.data.clip_start = 0.02; cam.data.dof.use_dof = True
     him = Actor("astronaut", "him"); base = zf(0.0, 0.0) - 0.006; FACE, TURN = 250.0, 205.0
@@ -218,32 +266,32 @@ def mo6_whack(o):
         return blink(p, t, (0.95, 2.05, 3.75, 5.22))
 
     # ---- the blow, worked out once
-    way = Vector((1.0, 0.30, 0)).normalized(); at = blow(root(T_HOLD), (way.x, way.y), fl, spin=0.60, roll=0.80, bounce=1.05)
+    way = Vector((1.0, 0.30, 0)).normalized(); at = blow(root(T_HOLD), (way.x, way.y), fl2, speed=4.1, rise_=1.07, spin=0.60, roll=0.65, bounce=1.05, trail=0.45, plough=1.4)
     hold = standing(T_HOLD); r_hold = root(T_HOLD)
     H = K_head(hold); Cw = r_hold @ H @ Vector((0, 0, 0.265)); hr = (r_hold @ H).to_3x3().normalized(); n_w = (hr @ NC).normalized(); SKIN_AT = Cw + n_w * 0.368 * G
     print("visor at", SKIN_AT[:], "normal", n_w[:], "lands", at.landed, at.second)
     # the trunk on the ground: the furrow and the dust
     tb = np.arange(0, 5.0, 1 / 48); trunk = np.array([(at.P(q)[IX["neck"]] + at.P(q)[IX["hip"]]) / 2 for q in tb]); t2 = at.second or 2.4; way_pts = [trunk[0][:2]]
     for q, p in zip(tb, trunk):
-        if t2 - 0.02 <= q <= t2 + 1.4 and (len(way_pts) == 1 or np.linalg.norm(p[:2] - way_pts[-1]) > 0.02): way_pts.append(p[:2])
+        if t2 - 0.02 <= q <= t2 + 2.3 and (len(way_pts) == 1 or np.linalg.norm(p[:2] - way_pts[-1]) > 0.02): way_pts.append(p[:2])
     way_pts = way_pts[1:]; d0 = np.array(way_pts[1]) - np.array(way_pts[0]); way_pts.insert(0, np.array(way_pts[0]) - d0 / max(np.linalg.norm(d0), 1e-6) * 0.30)
-    fur = Furrow(ground_ob, way_pts); arc = np.r_[0, np.cumsum(np.linalg.norm(np.diff(np.array(way_pts), axis=0), axis=1))]
+    fur = Furrow(ground2, way_pts, 0.12, 0.25); arc = np.r_[0, np.cumsum(np.linalg.norm(np.diff(np.array(way_pts), axis=0), axis=1))]
     far_of = lambda q: 0.0 if q < t2 else float(np.interp(np.dot(trunk[int(min(q * 48, len(trunk) - 1))][:2] - way_pts[0], way.to_2d()), [np.dot(p - way_pts[0], way.to_2d()) for p in way_pts], arc)) + 0.20
-    flight_t = lambda q: T_BLOW + float(np.interp(q, [0, 0.17, 0.36, 0.62, 7.82], [0, 0.20, 0.55, 0.80, 8.0]))
+    flight_t = lambda q: T_BLOW + float(np.interp(q, CLOCK[1], CLOCK[0]))
     end_p, end_R = at.state(5.0); xf, yf = (end_p[IX["neck"]][:2] + end_p[IX["hip"]][:2]) / 2; print("comes to rest at", xf, yf, "front", end_R[:, 0], "head to", end_R[:, 2])
 
     # ---- after: he lies on his back where the sum left him, head on along the way; one leg stays up; thumb
     hd = end_p[IX["neck"]] - end_p[IX["hip"]]; hyaw = math.degrees(math.atan2(-hd[1], -hd[0]))
-    rest_root = T(xf, yf, zf(xf, yf) - 0.03) @ R("Z", hyaw) @ S(G) @ T(0.72, 0, 0)
+    rest_root = T(xf, yf, zf2(xf, yf) - 0.05) @ R("Z", hyaw) @ S(G) @ T(0.72, 0, 0)
     LIE2 = dict(LIE, head=(0, 14, 46), lid=0.55, mouth=0.25, cross=0.18, brow=6, L=(-0.62, 0.66, 0.14), R=(-0.62, -0.66, 0.14))
-    after = Keys([(10.0, LIE2), (10.55, dict(lid=0.75, mouth=0.1)), (11.10, dict(lid=0.3, cross=0.0, head=(0, 16, -18), mouth=0.0)), (11.20, dict(R=(-0.40, -0.60, 0.40))),
-                  (11.48, dict(R=(-0.28, -0.52, 0.98), eR=(0.2, -1, -0.2), brow=14, lid=0.1, mouth=0.35, gaze=(1, -0.2, 0.0)), pop), (12.0, dict(R=(-0.28, -0.52, 0.98)))], dict(helmet=True))
+    ELBOW = dict(lean=(0, -61, 0), L=(-0.80, 0.50, 0.22), eL=(0, 1, -0.9)); UP_R = (-0.46, -0.56, 0.96); SHOW_R = (-0.50, -0.52, 0.80); SHOW_E = (-0.42, -0.90, 0.34)          # propped on his left elbow; where the fist with the thumb goes
+    after = Keys([(10.0, LIE2), (10.18, dict()), (10.60, ELBOW, pop), (10.75, dict(lid=0.34, brow=10, mouth=0.0, gaze=(1, -0.2, 0.0))), (12.0, dict())], dict(helmet=True))
     HIPW = np.array((-0.40, -0.125, 0.40))
 
     def leg(t):
         """the right leg stays up, trembles, falls"""
         u = up(t, 10.30, 10.60, pop) * (1 - up(t, 11.02, 11.18, rush)); tr = 0.035 * math.sin(t * 2 * math.pi * 9) * up(t, 10.60, 10.70) * (1 - up(t, 10.98, 11.04))
-        a = np.array((0.0, -0.17, 0.0)); b = np.array((-0.30 + tr, -0.27, 0.72)); q = a + (b - a) * u
+        a = np.array((0.0, -0.17, 0.0)); b = np.array((0.16 + tr, -0.24, 0.42)); q = a + (b - a) * u
         if 11.18 < t < 11.36: q = q + np.array((0, 0, 0.05 * math.sin(math.pi * (t - 11.18) / 0.18)))
         return tuple(q)
 
@@ -257,15 +305,22 @@ def mo6_whack(o):
         if at.landed and q > at.landed: face = dict(wide=0.0, lid=0.85, brow=-10, mouth=0.35, gaze=(1, 0, 0), cross=0.15)
         p.update(face)
         if go < 1: p = {k_: mix(hold.get(k_, v), v, go) if k_ in hold else v for k_, v in p.items()}
-        w_ = up(t, 10.25, 10.62)
+        def arm(p):                                                    # from 9.62 s the right arm comes up; at 10.7 it stands, with a tiny wobble
+            k_ = up(t, 9.62, 10.68)
+            if k_ > 0:
+                wob = 0.010 * math.sin((t - 10.7) * 12) * up(t, 10.7, 10.85); m_ = up(t, 10.25, 10.66)          # from 10.25: the forearm comes down more level, so the thumb stands across it
+                goal = mix(UP_R, SHOW_R, m_); goal = (goal[0] + wob * 0.6, goal[1], goal[2] + wob)
+                p = dict(p, R=mix(tuple(p["R"]), goal, k_), eR=mix(tuple(p["eR"]), mix((0.2, -1.0, -0.2), SHOW_E, m_), k_))
+            return p
+        w_ = up(t, 10.15, 10.55)
         if w_ > 0:
-            a = blink(after(t), t, (10.75, 11.74), 0.20); a["fR"] = leg(t); a["hip"] = (a["hip"][0], a["hip"][1], a["hip"][2] + 0.010 * math.sin((t - 10.6) * 4.6)); a["R"] = (a["R"][0], a["R"][1], a["R"][2] + 0.022 * math.sin((t - 11.5) * 11) * up(t, 11.5, 11.65))
-            if w_ >= 1: return rest_root, a
+            a = blink(after(t), t, (10.75, 11.74), 0.20); a["fR"] = leg(t); a["hip"] = (a["hip"][0], a["hip"][1], a["hip"][2] + 0.005 * math.sin((t - 10.6) * 4.6))
+            if w_ >= 1: return rest_root, arm(a)
             m0 = r; q0, q1 = m0.to_quaternion(), rest_root.to_quaternion()
             body0 = m0 @ Vector((0, 0, 0.75)); body1 = rest_root @ Vector((-0.55, 0, 0.45)); rot = q0.slerp(q1, w_).to_matrix().to_4x4(); c = body0.lerp(body1, w_)
             local = Vector((0, 0, 0.75)).lerp(Vector((-0.55, 0, 0.45)), w_); r = T(*c) @ rot @ S(G) @ T(*(-local))
             p = {k_: mix(p[k_], a[k_], w_) if k_ in a and k_ in p else a.get(k_, p.get(k_)) for k_ in set(p) | set(a)}
-        return r, p
+        return r, arm(p)
 
     # ---- the dart: a light far behind him, comes near, presses in, springs off high, comes down beside him
     C0 = Vector((-0.25, -4.1, 0.85))
@@ -279,19 +334,23 @@ def mo6_whack(o):
             s = float(np.exp(np.interp(t, [6.05, 6.45, 6.85, T_HIT], np.log([1.55 + 0.004, 0.50, 0.17, 0.004])))) - 0.004
             return SKIN_AT - DIN * max(s, 0)
         return SKIN_AT - n_w * DENT * G * up(t, T_HIT, T_HOLD, brake)
-    off = SKIN_AT - n_w * DENT * G; LAND_D = 10.55; aim = Vector((xf - 0.55, yf - 0.55, zf(xf - 0.55, yf - 0.55) + 0.02)); TD = LAND_D - T_BLOW
-    v0 = (aim - off + Vector((0, 0, 0.5 * 1.62 * TD * TD))) / TD
+    off = SKIN_AT - n_w * DENT * G; LAND_D = 10.55; aim = Vector((xf - 0.45, yf - 0.68, zf2(xf - 0.45, yf - 0.68) + 0.02))
+    L0, T0, LENS0 = Vector((-0.30, -3.5, 0.97)), Vector((-0.14, 0.0, 0.85)), 58.0; fw = (T0 - L0).normalized(); rt = fw.cross(Vector((0, 0, 1))).normalized(); uv = rt.cross(fw)
+    onscreen = lambda x, y, d: L0 + fw * d + rt * (x * d * 36 / LENS0) + uv * (y * d * 36 * 9 / 16 / LENS0)          # x, y as parts of the picture from its middle, d metres from the lens
+    past = path([(0.0, *off), (0.083, *onscreen(-0.04, 0.25, 2.3)), (0.125, *onscreen(-0.13, 0.23, 1.45)), (0.167, *onscreen(-0.23, 0.21, 0.98)), (0.208, *onscreen(-0.33, 0.19, 0.72)), (0.25, *onscreen(-0.46, 0.18, 0.60)), (0.33, *onscreen(-0.80, 0.30, 0.55))])
+    OUT = 0.33; P4 = Vector(past(OUT)); TD = LAND_D - T_BLOW - OUT; v0 = (aim - P4 + Vector((0, 0, 0.5 * 1.62 * TD * TD))) / TD
+    flat = Vector((-0.8, 0.6, 0.02)).normalized().to_track_quat("X", "Z")
     def dart_at(t):
-        if t <= T_HOLD: q = (-DIN).to_track_quat("X", "Z").to_matrix().to_4x4(); return T(*tip(t)) @ q
-        a = min(t, T_BLOW) - T_HOLD; q0 = (-DIN).to_track_quat("X", "Z")
+        q0 = (-DIN).to_track_quat("X", "Z")
+        if t <= T_HOLD: return T(*tip(t)) @ q0.to_matrix().to_4x4()
         if t < T_BLOW: return T(*off) @ q0.to_matrix().to_4x4()
         a = t - T_BLOW
-        if a < TD:
-            p = off + v0 * a - Vector((0, 0, 0.5 * 1.62 * a * a)); u = a / TD
-            flat = Vector((-0.8, 0.6, 0.02)).normalized().to_track_quat("X", "Z")
-            spin_ = R("Y", 720 * brake(u)).to_quaternion(); q = q0.slerp(flat, soft(u)) @ spin_ if u < 1 else flat
-            return T(*(p + (q0.to_matrix() @ Vector((0.08, 0, 0))) * 0)) @ q.to_matrix().to_4x4() @ T(-0.08 * soft(a / 0.3), 0, 0)
-        b = a - TD; h = 0.07 * math.sin(math.pi * min(b / 0.40, 1)) * (b < 0.40); flat = Vector((-0.8, 0.6, 0.02)).normalized().to_track_quat("X", "Z")
+        if a < OUT: return T(*past(a)) @ (q0 @ R("Y", 900 * a).to_quaternion()).to_matrix().to_4x4() @ T(-0.08 * soft(a / 0.08), 0, 0)
+        b = a - OUT
+        if b < TD:
+            p = P4 + v0 * b - Vector((0, 0, 0.5 * 1.62 * b * b)); u = b / TD; q = (q0 @ R("Y", 900 * OUT + 900 * brake(u)).to_quaternion()).slerp(flat, soft(u))
+            return T(*p) @ q.to_matrix().to_4x4() @ T(-0.08, 0, 0)
+        b -= TD; h = 0.07 * math.sin(math.pi * min(b / 0.40, 1)) * (b < 0.40)
         return T(aim.x + 0.10 * brake(b / 0.5), aim.y, aim.z + h) @ flat.to_matrix().to_4x4() @ R("X", 40 * math.sin(14 * b) * math.exp(-5 * b)) @ T(-0.08, 0, 0)
     d2 = Q.dart_free(Matrix()); tail = lambda t: np.array(dart_at(t) @ Vector((0.160, 0, 0)))
     st = Kit("glint6"); st.add([(q * math.cos(a), q * math.sin(a), 0) for a, q in ((math.pi / 4 * j, 1.0 if j % 4 == 0 else 0.62 if j % 4 == 2 else 0.085) for j in range(8))], [(0, 1, 7), (1, 2, 3), (3, 4, 5), (5, 6, 7), (1, 3, 5, 7)], mat("glintstar", "#fff6dc", 0.5, vary=0, bevel=0, emit=14)); st.parts[0].visible_shadow = False
@@ -301,8 +360,27 @@ def mo6_whack(o):
         if t <= T_HOLD:
             far_end = np.array(e) - np.array(DIN) * 6.0; u = np.linspace(0, 1, 60)[:, None]; p = e + (far_end - e) * u; p[:, 2] -= 0.35 * np.sin(math.pi * u[:, 0]) ** 2; p[:, 2] += 0.02 * np.sin(u[:, 0] * 22 - t * 9) * u[:, 0]
         else:
-            u = np.linspace(0, 1, 90); k_ = up(t, T_BLOW, T_BLOW + 2.4); p = np.array(hang(e, np.array(BACK), float(np.linalg.norm(e - np.array(BACK))) * (1.02 + 0.12 * k_), 90)); p[:, 1] += 0.12 * np.sin(u * 14 - t * 11) * u * (1 - u) * (1 - k_)
-        p[:, 2] = np.maximum(p[:, 2], fl(p[:, 0], p[:, 1]) + 0.004); return p
+            u = np.linspace(0, 1, 90); k_ = up(t, T_BLOW, T_BLOW + 2.4); p = np.array(hang(e, np.array(BACK), float(np.linalg.norm(e - np.array(BACK))) * (1.02 + 0.12 * k_), 90)); p[:, 1] += 0.04 * np.sin(u * 9 - t * 4) * u * (1 - u) * (1 - k_)
+        p[:, 2] = np.maximum(p[:, 2], (fl if t <= T_HOLD else fl2)(p[:, 0], p[:, 1]) + 0.004); return p
+
+    # ---- at the end the rope lies ON the ground the whole way to the dart: on the mesh as it is now (furrow and its walls, craters), round the big rocks
+    def surface(x, y):
+        h = zf2(x, y)
+        hit, q, _, _ = ground2.ray_cast((x, y, 3.0), (0, 0, -1))
+        return float(q.z) if hit else h
+    def on_ground(p, t):
+        k_ = up(t, 9.6, 10.45)
+        if k_ <= 0: return p
+        bpy.context.view_layer.update()
+        arc = np.r_[0, np.cumsum(np.linalg.norm(np.diff(p[:, :2], axis=0), axis=1))]; w = np.linspace(0, arc[-1], 420); q = np.stack([np.interp(w, arc, p[:, c]) for c in range(3)], 1)
+        q[:, 1] += 0.035 * np.sin(q[:, 0] * 3.1) * np.clip(w / 0.6, 0, 1) * np.clip((arc[-1] - w) / 0.6, 0, 1) * k_      # a lazy snake, as a thrown rope lies
+        q[:, 1] -= k_ * 0.20 * np.minimum(w, 2.6) * np.clip((7.0 - w) / 3.5, 0, 1)                        # on the near side of the furrow, not down inside it
+        for x_, y_, r_ in ROCKS:                                       # round the rocks, not through them
+            d = q[:, :2] - (x_, y_); L = np.linalg.norm(d, axis=1); m = L < r_ * 1.35
+            if m.any(): side = np.where(q[m, 1] >= y_, 1.0, -1.0); dx = q[m, 0] - x_; q[m, 1] += k_ * (y_ + side * np.sqrt(np.maximum((r_ * 1.35) ** 2 - dx ** 2, 0)) - q[m, 1])
+        z = np.array([surface(x, y) for x, y in q[:, :2]]); z = np.maximum.reduce([z, np.r_[z[1:], z[-1]], np.r_[z[0], z[:-1]]]) + 0.011
+        u = k_ * np.clip(w / 0.45, 0, 1); q[:, 2] = np.maximum(q[:, 2] * (1 - u) + z * u, z - (1 - k_))
+        return q
 
     # ---- dust
     feet = [r_hold @ Vector((0.03, s_ * 0.15, 0.02)) for s_ in (1, -1)]
@@ -310,10 +388,15 @@ def mo6_whack(o):
     grit += [Grit("step%d" % j, tuple(f), (0, 0, 1), 0.35, 0.9, 80, 1.62, 5.84 + 0.2 * j, 0.05, "#a19d97", (0.002, 0.006), 75 + j, fl, 0.05) for j, f in enumerate(feet)]
     grit += [Grit("off%d" % j, tuple(f), (way.x * 0.6, way.y * 0.6, 0.8), 1.5, 0.55, 420, 1.62, flight_t(0.15), 0.05, "#a8a49d", (0.0025, 0.012), 30 + j, fl, 0.06) for j, f in enumerate(feet)]
     for j, (q, p) in enumerate(at.hits):
-        big = j == 0; grit.append(Grit("down%d" % j, (p[0], p[1], zf(p[0], p[1]) + 0.01), (way.x * 0.45, way.y * 0.45, 0.9), 1.9 if big else 1.4, 0.75, 1100 if big else 700, 1.62, flight_t(q), 0.06, "#a8a49d", (0.003, 0.016) if big else (0.003, 0.012), 40 + j, fl, 0.14))
-    for j in range(6):
-        q = t2 + 0.04 + 0.09 * j; p = trunk[int(min(q * 48, len(trunk) - 1))]; v_ = np.linalg.norm(trunk[int(min(q * 48 + 2, len(trunk) - 1))] - p) * 24
-        if v_ > 0.15: grit.append(Grit("plough%d" % j, (p[0] + way.x * 0.3, p[1] + way.y * 0.3, zf(p[0], p[1]) + 0.01), (way.x * 0.6, way.y * 0.6, 0.7), min(1.3, 0.5 + v_), 0.6, 260, 1.62, flight_t(q), 0.09, "#8f8b85", (0.003, 0.012), 50 + j, fl, 0.12))
+        big = j == 0; c_ = (p[0], p[1], zf2(p[0], p[1]) + 0.01)
+        grit.append(Grit("down%d" % j, c_, (way.x * (0.85 if big else 0.3), way.y * (0.85 if big else 0.3), 1.0), 3.5 if big else 1.6, 0.55 if big else 0.75, 2600 if big else 800, 1.62, flight_t(q), 0.12, "#c2beb6" if big else "#a8a49d", (0.007, 0.028) if big else (0.004, 0.019), 40 + j, fl2, 0.16))
+        if big: grit += [Grit("peb", c_, (way.x * 0.9, way.y * 0.9, 0.9), 3.3, 0.6, 220, 1.62, flight_t(q), 0.08, "#8a867f", (0.024, 0.055), 43, fl2, 0.18), Grit("ring", c_, (0, 0, 0.25), 1.5, 1.0, 700, 1.62, flight_t(q), 0.05, "#a8a49d", (0.004, 0.016), 44, fl2, 0.12)]
+    across = np.array((-way.y, way.x))
+    for j in range(11):                                                # the two walls: clods thrown to both sides as he goes
+        q = t2 + 0.02 + 0.10 * j; p = trunk[int(min(q * 48, len(trunk) - 1))]; v_ = np.linalg.norm(trunk[int(min(q * 48 + 2, len(trunk) - 1))] - p) * 24
+        if v_ < 0.12: continue
+        for sg in (1, -1):
+            c_ = p[:2] + across * sg * 0.20 + way.to_2d() * 0.12; grit.append(Grit("plough%d_%d" % (j, sg), (c_[0], c_[1], zf2(*c_) + 0.02), (across[0] * sg + way.x * 0.35, across[1] * sg + way.y * 0.35, 1.1), min(0.95, 0.3 + 0.5 * v_), 0.45, 150, 1.62, flight_t(q), 0.09, "#9d9992", (0.005, 0.024), 50 + 2 * j + (sg > 0), fl2, 0.05))
     grit.append(Grit("dartdown", tuple(aim), (0, 0, 1), 0.35, 0.9, 140, 1.62, LAND_D, 0.03, "#8f8b85", (0.0015, 0.005), 66, fl, 0.05))
 
     # ---- camera: calm, pushes in while time slows, jumps with the blow, goes with him
@@ -326,10 +409,11 @@ def mo6_whack(o):
     def camera(t):
         a = cam1(t); loc, tgt, lens = Vector(a[:3]), Vector(a[3:6]), float(a[6])
         if t > T_BLOW:
-            f = follow_(t); u = up(t, T_BLOW, T_BLOW + 0.50, brake); z_ = up(t, 10.0, 11.0)
-            tgt1 = Vector((f.x, f.y, max(0.42, f.z * 0.7 + 0.22))).lerp(Vector((xf - 0.12, yf, 0.34)), z_); loc1 = Vector((f.x * 0.86 - 0.2, -4.5 + f.y * 0.5, 1.15)).lerp(Vector((xf - 0.5, yf - 3.3, 1.55)), z_)
-            loc, tgt, lens = loc.lerp(loc1, u), tgt.lerp(tgt1, u), lens + (40 - lens) * u + 7 * z_
-        sh = np.array(quake(t, T_BLOW, 0.042, 0.45)) + np.array(quake(t, flight_t(at.landed), 0.040, 0.40, 2)) + np.array(quake(t, flight_t(t2), 0.020, 0.30, 4))
+            f = follow_(t); b = up(t, T_BLOW, T_BLOW + 0.12, brake); loc, tgt, lens = loc.lerp(L0, b), tgt.lerp(T0, b), lens + (LENS0 - lens) * b          # it jerks back, but stays where he was
+            u = up(t, T_BLOW + 4 / 24, T_BLOW + 13 / 24); z_ = up(t, 10.0, 11.0)
+            tgt1 = Vector((f.x, f.y, max(0.42, f.z * 0.7 + 0.22))).lerp(Vector((xf - 0.50, yf - 0.05, 0.47)), z_); loc1 = Vector((f.x * 0.93 - 0.25, -4.4 + f.y * 0.5, 1.1)).lerp(Vector((xf - 0.95, yf - 3.55, 1.95)), z_)
+            loc, tgt, lens = loc.lerp(loc1, u), tgt.lerp(tgt1, u), lens + (44 - lens) * u
+        sh = np.array(quake(t, T_BLOW, 0.042, 0.45)) + np.array(quake(t, flight_t(at.landed), 0.075, 0.38, 2)) + np.array(quake(t, flight_t(t2), 0.030, 0.30, 4))
         s_ = Vector(sh); put(cam, loc + s_, tgt + s_ * 1.6, lens, 9.0)
 
     def fr(i):
@@ -337,27 +421,33 @@ def mo6_whack(o):
         if T_HOLD < t < T_BLOW: t = T_HOLD                                  # the picture stands
         for q in grit: drop(q.name)
         drop("star0"); drop("star1")
-        r, p = man(t); him.set(p, r)
+        r, p = man(t); him.set(p, r); after_ = t >= T_BLOW - 0.01
+        for q in later.ob:
+            o_ = bpy.data.objects.get(q)
+            if o_ is not None: o_.hide_render = not after_
+        for q in early: q.hide_render = after_
         if T_HIT <= t <= T_HOLD: dent(him, DENT * up(t, T_HIT - 1e-3, T_HOLD, brake))
         elif T_HOLD < t < T_BLOW + 0.3: dent(him, DENT * math.exp(-(t - T_BLOW) * 16) * math.cos((t - T_BLOW) * 45) * (t >= T_BLOW))
-        k_ = up(t, 11.36, 11.50, pop)
-        if k_ > 0: thumb(him, k_)
         fur.set(far_of(clock(t)) if t > T_BLOW else 0.0)
+        pressed = DENT * up(t, T_HIT - 1e-3, T_HOLD, brake) if T_HIT <= t <= T_HOLD else max(0.0, DENT * math.exp(-(t - T_BLOW) * 16) * math.cos((t - T_BLOW) * 45)) if T_BLOW <= t < T_BLOW + 0.3 else 0.0
+        visor.fit(him.k, visor.ramp(t * FPS, VISOR), pressed, tuple(NC), shell=1.0)
         for q in grit:
             if t >= q.t.min(): q.set(t)
         camera(t)
+        size = up(t, 10.27, 10.60)
+        if size > 0: bpy.context.view_layer.update(); thumb(him, up(t, 10.45, 10.70, pop), size, cam.location)
         see = t > 6.05
         for q in d2.root.children_recursive: q.hide_render = not see
         moving(d2.root.parent, i, dart_at) if not (T_HOLD - 0.05 < t < T_BLOW + 0.05) else move(d2.root.parent, i, dart_at(t), dart_at(t))
-        if see: thin_rope("rope", rope(t), cam)
+        if see: thin_rope("rope", on_ground(rope(t), t), cam)
         else: drop("rope")
         c = tip(min(t, T_HIT)); dist_ = (c - cam.location).length
         g = (up(t, 2.6, 3.0) * (1 - up(t, 6.0, 6.35))) * (0.55 + 0.45 * up(t, 3.0, 6.0)) * (1 + 0.25 * math.sin(t * 17))
         st.root.matrix_basis = T(*(cam.location + (c - cam.location) * 0.96)) @ (cam.location - c).to_track_quat("Z", "Y").to_matrix().to_4x4() @ R("Z", 12 + 50 * t) @ S(max(g, 1e-4) * dist_ * (0.006 + 0.012 * up(t, 3.0, 6.0)))
         st.parts[0].hide_render = g <= 0.01
-        if 10.50 <= t < 11.7:
+        if 10.50 <= t:
             Hw = r @ K_head(p) @ Vector((0, 0, 0.265)); a = t - 10.50
-            stars((Hw.x, Hw.y - 0.05, Hw.z + 0.34 * G + 0.08), a, 2, 0.20 * (1 - 0.6 * up(t, 11.3, 11.7)), 2.0 * pop(a / 0.25) * (1 - up(t, 11.45, 11.7)) + 1e-3, 0.9)
+            stars((Hw.x, Hw.y - 0.05, Hw.z + 0.34 * G + 0.08), a, 2, 0.20 * 1.0, 2.0 * pop(a / 0.25) + 1e-3, 0.9)
     fr.marks = lambda i: dict(head=tuple(man(i / FPS)[0] @ Vector((0, 0, 1.3)))); return fr
 
 

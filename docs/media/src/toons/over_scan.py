@@ -62,7 +62,7 @@ def fisheye(im):
 
 def ea2b_scan(t, im, m):
     if t >= CUT:
-        a = seen(t, CUT + 0.15, 11.3); im = text(im, "Our prototype looks straight ahead.", 0.045, 0.885, 40, a, "lm", False); return planned(im, 0.045, 0.800, a)
+        return im
     im = fisheye(im); at = lambda n: bent(m[n][0], m[n][1]); ok = lambda n: n in m and m[n][2] > 0.05; a0 = ease((t - 0.15) / 0.3)
     def hud(d, k):
         w = int(3 * k)
@@ -92,6 +92,6 @@ def ea2b_scan(t, im, m):
                 gx, gy = at("goal"); r = 40 + 240 * s; d.ellipse([(gx * 1920 - r) * k, (gy * 1080 - r * 0.4) * k, (gx * 1920 + r) * k, (gy * 1080 + r * 0.4) * k], outline=(255, 255, 255, int(230 * (1 - s / 0.5))), width=int(4 * k))
         im = layer(im, chosen)
         if ok("goal"): gx, gy = at("goal"); im = text(im, "4.8 m", gx + 0.062, gy - 0.105, 80, ease((t - LINE1 + 0.25) / 0.25))
-    for s, a, b in (("It scans the ground ahead.", 0.35, 3.10), ("Red: stones. Green: soft soil.", 3.15, 5.85), ("It picks the best spot itself.", 5.90, CUT + 0.3)):
+    for s, a, b in (("It scans the ground ahead.", 0.35, 3.10), ("Red: stones. Yellow: grass. Green: soft soil.", 3.15, 5.85), ("It picks the best spot itself.", 5.90, CUT + 0.3)):
         im = text(im, s, 0.060, 0.125, 62, seen(t, a, b, 0.18))
     return planned(im, 0.060, 0.205, ease((t - 0.6) / 0.25))

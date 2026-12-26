@@ -60,6 +60,7 @@ class Flight:
     the ground), worked out again step by step from the same forces (weight, air drag area 0.0026 m2, line drag 0.46 N). How the dart is turned against its path, and the
     shape of the line, come from the mission data at the same part of the flight."""
     V, PITCH, MASS, CDA, LINE = 7.284, 34.0, 0.2547, 0.0026, 0.46
+    E = 2e-3                          # s: the direction of the recorded way is read over +- this time. The record has steps of 1 to 2 ms: in slow motion use 3e-2, or the dart trembles
 
     def __init__(self, m, ground=-173.0, T=0.886):
         """ground: its height in the launcher's frame (mm). T: seconds in the air, None: until the middle of the dart is 24 mm above the ground"""
@@ -71,7 +72,7 @@ class Flight:
 
     def at(self, t):
         """t: seconds after leaving the sled. 4x4 of the dart's root and the line's points (mm)"""
-        u = float(np.clip(t / self.T, 0, 1)); i = min(int(u * (len(self.P) - 1)), len(self.P) - 1); m = self.m; to = self.t0 + u * (self.t1 - self.t0); X = m.dart(to); cg = lambda q: (m.dart(q) @ [80, 0, 0, 1])[:3]; e = 2e-3; a, b = cg(max(self.t0, to - e)), cg(min(self.t1, to + e)); old = np.degrees(np.arctan2(b[2] - a[2], np.hypot(*(b - a)[:2]))); new = np.degrees(np.arctan2(self.W[i, 1], self.W[i, 0])); c0 = cg(to)
+        u = float(np.clip(t / self.T, 0, 1)); i = min(int(u * (len(self.P) - 1)), len(self.P) - 1); m = self.m; to = self.t0 + u * (self.t1 - self.t0); X = m.dart(to); cg = lambda q: (m.dart(q) @ [80, 0, 0, 1])[:3]; e = self.E; a, b = cg(max(self.t0, to - e)), cg(min(self.t1, to + e)); old = np.degrees(np.arctan2(b[2] - a[2], np.hypot(*(b - a)[:2]))); new = np.degrees(np.arctan2(self.W[i, 1], self.W[i, 0])); c0 = cg(to)
         yaw = c0[1] - self.x0[1]; c = self.x0 + np.array([self.P[i, 0] * 1000, yaw * self.P[i, 0] * 1000 / max(c0[0] - self.x0[0], 1e-6) if u > 0.01 else 0, self.P[i, 1] * 1000]); Y = T(c) @ Rot((0, -1, 0), new - old) @ T(-c0) @ X; r = m.rope(to).copy(); lip = r[33]; tie = (Y @ [173.0, 3.6, -1.1, 1])[:3]; k = np.clip((r[33:, 0] - lip[0]) / max(r[-1, 0] - lip[0], 1e-6), 0, 1)[:, None]; r[33:] = r[33:] + k * (tie - r[-1]); return Y, r
 
 

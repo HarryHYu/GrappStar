@@ -10,7 +10,7 @@ from anim import *
 from film import shot, FPS
 import timeline as TL
 import scenes as Q, gs_models as D
-from toon import Kit, mat, glass
+from toon import Kit, mat, glass, bend
 import inspect
 from film_far import Land, MARS, MOON, Sky, Stage, stones, stars, quick
 
@@ -155,10 +155,23 @@ def dent(him, depth):
         k.tube([Cm + (nc * math.cos(a) + (u * math.cos(b) + w_ * math.sin(b)) * math.sin(a)) * h for b in np.linspace(0, 2 * math.pi, 40, endpoint=False)], th * min(f, 1), mat("crease", "#fff1c9", 0.3, vary=0, bevel=0, emit=0.9), 5, True); k.parts[-1].visible_shadow = False
 
 
-def thumb(him, k_):
-    """the fist with the thumb up"""
-    k = him.k; R = him.root.to_3x3().normalized(); upv = (R.inverted() @ Vector((0, 0, 1))).normalized(); h = Vector(him.pose["R"]); grey = mat("suitgrey", "#9aa0a6", 0.6)
-    k.limb(h + upv * 0.02, h + upv * (0.02 + 0.18 * k_), 0.046, 0.036, grey, 8); k.ball(0.038, grey, T(*(h + upv * (0.02 + 0.18 * k_))), 2, 0.02)
+def thumb(him, k_, size, eye):
+    """the glove that says all is well, built in place of the toy's ball hand: a fist lying across, four curled fingers towards us, a short thick thumb
+    rising from the wrist end, bent a little back. size 0..1: the fist grows from the old hand; k_ 0..1: the thumb comes up. eye = the camera's place"""
+    k = him.k; h = Vector(him.pose["R"]); Mi = him.root.inverted(); grey = mat("suitgrey", "#9aa0a6", 0.6); dark = mat("glovefold", "#4a4f56", 0.7)
+    for o in list(k.parts):                                            # the old ball hand and its little thumb go
+        if o.data.materials and o.data.materials[0].name == grey.name and len(o.data.vertices) < 200 and (o.matrix_basis.translation - h).length < 0.085:
+            k.parts.remove(o); me = o.data; bpy.data.objects.remove(o); bpy.data.meshes.remove(me)
+    B = T(*him.pose["hip"]) @ R("Z", him.pose["lean"][2]) @ R("Y", him.pose["lean"][1]) @ R("X", him.pose["lean"][0]); sh = B @ Vector((0, -0.225 * 1.12, 0.415)); el = bend(sh, h, 0.24, 0.23, B.to_3x3() @ Vector(him.pose["eR"]))
+    N = (Mi @ Vector(eye) - h).normalized(); U = (Mi.to_3x3() @ Vector((0, 0, 1))).normalized(); U = (U - N * U.dot(N)).normalized(); X = U.cross(N).normalized()
+    if X.dot(h - el) < 0: X = -X                                       # X: from the wrist to the knuckles, lying level in the picture
+    F = Matrix(((X.x, U.x, N.x, 0), (X.y, U.y, N.y, 0), (X.z, U.z, N.z, 0), (0, 0, 0, 1))); c = h + X * 0.060 * size; f = 0.62 + 0.76 * size; M = T(*c) @ F @ S(f)
+    k.box(0.150, 0.190, 0.105, grey, M @ T(-0.022, 0, -0.022), 1.0, 0.28)                                       # the palm
+    for j, y in enumerate((0.070, 0.0235, -0.0235, -0.069)):                                                    # four curled fingers, stacked, knuckles forward
+        w = 0.150 - 0.012 * (j == 3); k.box(w, 0.041, 0.072, grey, M @ T(0.026 - 0.006 * (j == 3), y, 0.050), 0.92, 0.30); k.ball((0.030, 0.0205, 0.036), grey, M @ T(0.026 + w / 2 - 0.012, y, 0.042), 2, 0.0)
+    for y in (0.047, 0.0, -0.047): k.box(0.146, 0.009, 0.066, dark, M @ T(0.024, y, 0.048))                      # the folds between them
+    a = M @ Vector((-0.068, 0.055, 0.030)); top = M @ Vector((-0.092, 0.055 + 0.040 + 0.098 * k_, 0.030)); mid = a.lerp(top, 0.55) + X * 0.006 * f
+    k.limb(a, mid, 0.060 * f, 0.058 * f, grey, 10); k.limb(mid, top, 0.058 * f, 0.052 * f, grey, 10); k.ball(0.058 * f, grey, T(*mid), 2, 0.0); k.ball(0.053 * f, grey, T(*top), 2, 0.0)
 
 
 def dark_in_furrow(ob):
@@ -252,14 +265,14 @@ def mo6_whack(o):
     hd = end_p[IX["neck"]] - end_p[IX["hip"]]; hyaw = math.degrees(math.atan2(-hd[1], -hd[0]))
     rest_root = T(xf, yf, zf2(xf, yf) - 0.05) @ R("Z", hyaw) @ S(G) @ T(0.72, 0, 0)
     LIE2 = dict(LIE, head=(0, 14, 46), lid=0.55, mouth=0.25, cross=0.18, brow=6, L=(-0.62, 0.66, 0.14), R=(-0.62, -0.66, 0.14))
-    ELBOW = dict(lean=(0, -61, 0), L=(-0.80, 0.50, 0.22), eL=(0, 1, -0.9)); UP_R = (-0.46, -0.56, 0.96)          # propped on his left elbow; where the fist with the thumb goes
-    after = Keys([(10.0, LIE2), (10.18, dict()), (10.60, ELBOW, pop), (10.75, dict(lid=0.1, brow=14, mouth=0.35, gaze=(1, -0.2, 0.0))), (12.0, dict())], dict(helmet=True))
+    ELBOW = dict(lean=(0, -61, 0), L=(-0.80, 0.50, 0.22), eL=(0, 1, -0.9)); UP_R = (-0.46, -0.56, 0.96); SHOW_R = (-0.50, -0.52, 0.80); SHOW_E = (-0.42, -0.90, 0.34)          # propped on his left elbow; where the fist with the thumb goes
+    after = Keys([(10.0, LIE2), (10.18, dict()), (10.60, ELBOW, pop), (10.75, dict(lid=0.34, brow=10, mouth=0.0, gaze=(1, -0.2, 0.0))), (12.0, dict())], dict(helmet=True))
     HIPW = np.array((-0.40, -0.125, 0.40))
 
     def leg(t):
         """the right leg stays up, trembles, falls"""
         u = up(t, 10.30, 10.60, pop) * (1 - up(t, 11.02, 11.18, rush)); tr = 0.035 * math.sin(t * 2 * math.pi * 9) * up(t, 10.60, 10.70) * (1 - up(t, 10.98, 11.04))
-        a = np.array((0.0, -0.17, 0.0)); b = np.array((-0.30 + tr, -0.27, 0.72)); q = a + (b - a) * u
+        a = np.array((0.0, -0.17, 0.0)); b = np.array((0.16 + tr, -0.24, 0.42)); q = a + (b - a) * u
         if 11.18 < t < 11.36: q = q + np.array((0, 0, 0.05 * math.sin(math.pi * (t - 11.18) / 0.18)))
         return tuple(q)
 
@@ -276,8 +289,9 @@ def mo6_whack(o):
         def arm(p):                                                    # from 9.62 s the right arm comes up; at 10.7 it stands, with a tiny wobble
             k_ = up(t, 9.62, 10.68)
             if k_ > 0:
-                wob = 0.012 * math.sin((t - 10.7) * 12) * up(t, 10.7, 10.85); goal = (UP_R[0] + wob * 0.6, UP_R[1], UP_R[2] + wob)
-                p = dict(p, R=mix(tuple(p["R"]), goal, k_), eR=mix(tuple(p["eR"]), (0.2, -1.0, -0.2), k_))
+                wob = 0.010 * math.sin((t - 10.7) * 12) * up(t, 10.7, 10.85); m_ = up(t, 10.25, 10.66)          # from 10.25: the forearm comes down more level, so the thumb stands across it
+                goal = mix(UP_R, SHOW_R, m_); goal = (goal[0] + wob * 0.6, goal[1], goal[2] + wob)
+                p = dict(p, R=mix(tuple(p["R"]), goal, k_), eR=mix(tuple(p["eR"]), mix((0.2, -1.0, -0.2), SHOW_E, m_), k_))
             return p
         w_ = up(t, 10.15, 10.55)
         if w_ > 0:
@@ -395,12 +409,12 @@ def mo6_whack(o):
         for q in early: q.hide_render = after_
         if T_HIT <= t <= T_HOLD: dent(him, DENT * up(t, T_HIT - 1e-3, T_HOLD, brake))
         elif T_HOLD < t < T_BLOW + 0.3: dent(him, DENT * math.exp(-(t - T_BLOW) * 16) * math.cos((t - T_BLOW) * 45) * (t >= T_BLOW))
-        k_ = up(t, 10.52, 10.70, pop)
-        if k_ > 0: thumb(him, k_)
         fur.set(far_of(clock(t)) if t > T_BLOW else 0.0)
         for q in grit:
             if t >= q.t.min(): q.set(t)
         camera(t)
+        size = up(t, 10.27, 10.60)
+        if size > 0: bpy.context.view_layer.update(); thumb(him, up(t, 10.45, 10.70, pop), size, cam.location)
         see = t > 6.05
         for q in d2.root.children_recursive: q.hide_render = not see
         moving(d2.root.parent, i, dart_at) if not (T_HOLD - 0.05 < t < T_BLOW + 0.05) else move(d2.root.parent, i, dart_at(t), dart_at(t))

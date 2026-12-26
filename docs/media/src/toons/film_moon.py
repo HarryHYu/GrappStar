@@ -194,7 +194,7 @@ def pose(T_, arms=True, quick=False):
     w = up(T_, 2.10, 2.32) * (1 - up(T_, 2.88, 3.12))
     if w: o_ = 0.05 * abs(math.sin(math.pi * (T_ - 2.32) / 0.19)) if 2.32 < T_ < 2.89 else 0; [p.__setitem__(k, mix(p[k], tuple(H @ Vector((0.03, sg * (0.292 + o_), 0.36 + 0.3 * o_))), w)) for k, sg in (("L", 1), ("R", -1))]
     w = up(T_, GRAB - 0.17, GRAB) * (1 - up(T_, PLOP + 0.10, PLOP + 0.28))
-    if w: M = r.inverted() @ helmet_at(T_, r @ H); [p.__setitem__(k, mix(p[k], tuple(M @ Vector((HOLD[0], sg * HOLD[1], HOLD[2]))), w)) for k, sg in (("L", 1), ("R", -1))]
+    if w: M = r.inverted() @ helmet_at(T_, r @ H); [p.__setitem__(k, mix(p[k], tuple(M @ (Vector((HOLD[0], sg * HOLD[1], HOLD[2])) * (1 + 0.35 * (1 - up(T_, GRAB - 0.10, GRAB))))), w)) for k, sg in (("L", 1), ("R", -1))]
     for k, sg in (("L", 1), ("R", -1)):
         if STROKES[0][0] <= T_ < HAUL_END + 0.35: p[k] = mix(haul(k, T_, sg), p[k], up(T_, HAUL_END, HAUL_END + 0.35))
     return p
@@ -209,7 +209,7 @@ def haul(k, T_, sg):
 
 def DUCK(T_):
     """he puts his head back and looks up into the helmet while it is above him"""
-    return LOOKUP * up(T_, 5.74, 5.94) * (1 - up(T_, 5.98, 6.14))
+    return LOOKUP * up(T_, 5.68, 5.95) * (1 - up(T_, 6.05, 6.20))
 
 
 def SHAKE(T_):
@@ -222,11 +222,11 @@ def hand_swing(T_): return hand("R", T_)
 
 
 # ------------------------------------------------------------------ the helmet that floats by
-GRAB = 5.70; TOP = 6.03                                              # he has it in both hands / it is above his head
-CATCH = (0.85, 0.21, 0.82); TURN = 19.0; OVER_ = (1.08, 0.43, 2.22)          # where he catches it (his own frame, a little to his left), how it is turned there, the bow up
-FWD = 0.066; TILT = 2.5; HIGH = 0.58; SOFT = 1.33; HOLD = (-0.121, 0.426, -0.168); LOOKUP = -12.7             # on the way down: a little forward past the nose, the soft collar opens this far, his hands on the sides, his head back
+GRAB = 5.45; RAISE = 5.62; TOP = 6.00; DOWN = 6.08; SAG = 0.07              # he has it in both hands, lets it sag, lifts; it is above his head, stops there, comes down
+CATCH = (0.85, 0.14, 0.87); TURN = 19.0; OVER_ = (0.93, 0.41, 2.18)          # where he catches it (his own frame, a little to his left), how it is turned there, the bow up
+FWD = 0.068; TILT = 2.5; HIGH = 0.567; SOFT = 1.33; HOLD = (-0.135, 0.40, -0.233); LOOKUP = -10.0             # on the way down: a little forward past the nose, the soft collar opens this far, his hands on the sides, his head back
 _g = root(GRAB) @ Vector(CATCH)
-HP = path([(0.0, -1.95, 0.32, 0.43), (2.2, -1.32, 0.31, 0.47), (3.1, -1.00, 0.30, 0.52), (4.0, -0.62, 0.27, 0.54), (4.7, -0.34, 0.13, 0.54), (5.3, -0.31, -0.08, 0.47), (GRAB, *_g)])
+HP = path([(0.0, -1.95, 0.32, 0.43), (2.2, -1.32, 0.31, 0.47), (3.1, -1.00, 0.30, 0.52), (4.0, -0.62, 0.27, 0.54), (4.7, -0.34, 0.13, 0.54), (5.15, -0.31, -0.08, 0.47), (GRAB, *_g)])
 HR = path([(0.0, 160, -40, 30), (2.2, 70, -28, 34), (4.0, -8, -16, 22), (4.8, -40, 14, 8), (GRAB, -66 + TURN, 0, 0)])
 
 
@@ -235,8 +235,9 @@ def helmet_at(T_, H):
     on = H @ T(0, 0, 0.265)
     def free(t): a, b = HP(t), HR(t); return T(*a) @ R("Z", b[0]) @ R("Y", b[1]) @ R("X", b[2]) @ S(G3)
     if T_ <= GRAB: return free(T_)
-    if T_ < TOP: u = soft((T_ - GRAB) / (TOP - GRAB)); f = free(GRAB); pre = on @ T(FWD, 0, HIGH) @ R("Y", TILT); m = lerpM(f, pre, u); a, b, c = f.to_translation(), root(T_) @ Vector(OVER_), pre.to_translation(); m.translation = a * (1 - u) ** 2 + b * 2 * u * (1 - u) + c * u * u; return m
-    h = HIGH * (1 - up(T_, TOP + 0.02, PLOP - 0.02, lambda u: soft(u) * 0.7 + rush(u) * 0.3)); return on @ T(FWD * soft(h / 0.10), 0, h) @ R("Y", TILT * soft(h / 0.20))
+    if T_ < RAISE: m = free(GRAB); m.translation.z -= SAG * G3 * soft((T_ - GRAB) / (RAISE - GRAB)); return m
+    if T_ < TOP: u = soft((T_ - RAISE) / (TOP - RAISE)); f = free(GRAB); f.translation.z -= SAG * G3; pre = on @ T(FWD, 0, HIGH) @ R("Y", TILT); m = lerpM(f, pre, u); a, b, c = f.to_translation(), root(T_) @ Vector(OVER_), pre.to_translation(); m.translation = a * (1 - u) ** 2 + b * 2 * u * (1 - u) + c * u * u; return m
+    h = HIGH * (1 - up(T_, DOWN, PLOP - 0.02, lambda u: soft(u) * 0.7 + rush(u) * 0.3)); return on @ T(FWD * soft(h / 0.10), 0, h) @ R("Y", TILT * soft(h / 0.20))
 
 
 def loose_at(q):
@@ -418,7 +419,7 @@ def FOCUS(t, k):
     return k[2]
 
 
-for _k in START: shot(_k, spp=16, noise=0.05)(take(_k))
+for _k in START: shot(_k, spp=16, noise=0.05, **(dict(quick=[(135, 151, 4)]) if _k == "mo1_noair" else {}))(take(_k))          # the lift and the pulling down of the helmet: real motion blur
 
 
 if __name__ == "__main__":

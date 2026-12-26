@@ -70,7 +70,7 @@ def test():
     base = os.path.join(os.environ.get("GS_FRAMES") or os.path.expanduser("~/gs_render/frames"), "toons"); bad = []; n = 0; most = 0; W, H = 1920, 1080; hit = lambda a, b: a[0] < b[2] and b[0] < a[2] and a[1] < b[3] and b[1] < a[3]
     for s, t0 in T0.items():
         for p in sorted({os.path.basename(q): q for d in ("test", "small", "") for q in glob.glob(os.path.join(base, d, s, "*.json"))}.values()):
-            m = json.load(open(p)); i = int(os.path.basename(p)[:-5]); t = t0 + i / 24; n += 1; on = {k: box(k, W, H) for k in L if L[k][0] < t < L[k][1] + 0.25}; most = max(most, len(on)); part = {k: (m[k + ".l"][0] * W, m[k + ".t"][1] * H, m[k + ".r"][0] * W, m[k + ".b"][1] * H) for k in list(L) if k + ".l" in m}
+            i = int(os.path.basename(p)[:-5]); t = t0 + i / 24; m = places(t, json.load(open(p))); n += 1; on = {k: box(k, W, H) for k in L if L[k][0] < t < L[k][1] + 0.25}; most = max(most, len(on)); part = {k: (m[k + ".l"][0] * W, m[k + ".t"][1] * H, m[k + ".r"][0] * W, m[k + ".b"][1] * H) for k in list(L) if k + ".l" in m}
             for k, b in on.items():
                 if k not in m: bad.append((s, i, k, "its part is not known")); continue
                 if b[0] < 40 or b[1] < 30 or b[2] > W - 40 or b[3] > H - 30: bad.append((s, i, k, "outside"))

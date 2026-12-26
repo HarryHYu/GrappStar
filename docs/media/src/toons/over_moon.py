@@ -25,7 +25,7 @@ def mo2_throw(t, im, m): return words(im, [("No water.", show(t, 3.90, 9)), ("No
 
 def mo3_yank(t, im, m):
     if t < 1.0: return words(im, [(q, 1 - soft((t - 0.42) / 0.25)) for q in ("No water.", "No mud.", "No grip.")], 0.930, 0.056)      # goes on from mo2
-    return words(im, [("Newton's third law.", show(t, 3.70, 6.90))], 0.930, 0.038, bold=False)
+    return words(im, [("Newton's third law.", show(t, 5.62, 7.35))], 0.930, 0.056)
 
 
 def mo4_empty(t, im, m): return words(im, [("Nobody's up there to throw it anyway.", show(t, 0.70, 3.55, 0.3, 0.3))], 0.875, 0.056)

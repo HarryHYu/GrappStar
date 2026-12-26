@@ -27,7 +27,7 @@ SAY = [
  ("ea5_flip", 1.6, 5.6, "If it lands on its back, the leg just flips it over."),
  ("ea6_drill", 0.6, 7.0, "Now the important bit. The arms push down, it stands up on its drills, and they bite."),
  ("ea6_drill", 8.4, 5.4, "The rope gives little tugs to help them settle in."),
- ("ea6_drill", 14.6, 5.0, "This is a good day. Hard soil might not let it in."),
+ ("ea6_drill", 14.6, 5.0, "That's a good day. Often it'll stop halfway. We test that next."),
  ("ea7_pull", 0.6, 8.0, "Now it's an anchor. The rope pulls, the wheels help, and the rover climbs out."),
  ("ea8_up", 0.4, 4.2, "Then the drills turn backwards and it lets go."),
  ("ea9_home", 1.4, 4.4, "It gets reeled home, ready for the next one."),
@@ -36,7 +36,7 @@ SAY = [
  ("mo5_far", 0.8, 5.4, "And on the Moon, with one sixth of the gravity, up to thirty two."),
  ("mo5_far", 17.0, 5.6, "The dart's lighter there too, so digging in gets harder."),
  ("en1_size", 0.6, 5.6, "This is only a small prototype. It hasn't been fired yet."),
- ("en1_size", 7.0, 6.8, "But a bigger rover just needs a bigger anchor. Even one the size of Spirit."),
+ ("en1_size", 7.0, 6.8, "A bigger rover needs a bigger anchor. About three to six kilos for one like Spirit."),
  ("en3_card", 0.8, 4.6, "Thanks for watching."),
 ]
 

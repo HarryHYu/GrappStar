@@ -108,4 +108,4 @@ def ea4_flight(t, im, marks):
 
 def ea5_flip(t, im, marks):
     a = soft((t - 2.55) / 0.15) * (1 - soft((t - 4.75) / 0.2)); im = text(im, 0.5, 0.165, "Landed on its back?", 76, a, "ms")
-    a = soft((t - 6.15) / 0.2); im = text(im, 0.5, 0.125, "1,409 of 1,410 simulated landings got up again.", 58, a, "ms"); return text(im, 0.5, 0.180, "on smooth ground", 38, a, "ms", bold=False)
+    a = soft((t - 5.80) / 0.2); im = text(im, 0.5, 0.835, "1,409 of 1,410 simulated landings got up again.", 58, a, "ms"); return text(im, 0.5, 0.890, "on smooth ground", 38, a, "ms", bold=False)

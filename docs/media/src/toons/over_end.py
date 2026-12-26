@@ -37,8 +37,8 @@ def en1_size(t, im, m):
         for w, col in ((5, (*INK, q)),):
             k = max(1, round(w * H / 1080)); e = 0.018 + (0.0025 if w == 9 else 0); d.line((x0 * W, y * H, x1 * W, y * H), fill=col, width=k); [d.line((x * W, (y - e) * H, x * W, (y + e) * H), fill=col, width=k) for x in (x0, x1)]
         im = im.convert("RGBA"); im.alpha_composite(L); im = write(im.convert("RGB"), [(c, y - 0.052, "16 cm", 64, True, a, "mm")], ink=INK)
-    p, q = show(t, 0.5, 4.5), show(t, 6.0, 10.2, 0.3, 0.25)                 # the second sentence stands 3 s, then makes room for the list
-    return write(im, [(0.5, 0.865, "This is a small prototype.", 54, True, p, "mm"), (0.5, 0.930, "It hasn't been fired yet.", 54, True, p, "mm"), (0.5, 0.865, "Bigger rover, bigger anchor.", 54, True, q, "mm"), (0.5, 0.930, "This one is far too weak for Spirit.", 48, True, q, "mm")] + [(0.605, 0.700 + 0.055 * j, l, 52 if j == 0 else 44, True, show(t, 10.2 + 0.3 * j, 99), "lm") for j, l in enumerate(NEXT)], ink=INK)
+    p, q0, q = show(t, 0.5, 4.6), show(t, 5.3, 7.9, 0.3, 0.2), show(t, 8.15, 10.2, 0.2, 0.25)                 # too weak; then it grows (8.15): bigger rover, bigger anchor; then room for the list
+    return write(im, [(0.5, 0.865, "This is a small prototype.", 54, True, p, "mm"), (0.5, 0.930, "We're building it now. Nothing has been fired yet.", 50, True, p, "mm"), (0.5, 0.900, "This one is far too weak for Spirit.", 54, True, q0, "mm"), (0.5, 0.900, "Bigger rover, bigger anchor.", 58, True, q, "mm")] + [(0.605, 0.700 + 0.055 * j, l, 52 if j == 0 else 44, True, show(t, 10.2 + 0.3 * j, 99), "lm") for j, l in enumerate(NEXT)], ink=INK)
 
 
 def en3_card(t, im, m):

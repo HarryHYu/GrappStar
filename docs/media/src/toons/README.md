@@ -11,6 +11,13 @@ Low poly people, boat, cart, anchor, helmet and alien, made in Blender by code. 
 | labels.py | puts labels on the build picture and says if one covers another label or a part. Needs out/labels.json, which build_moon writes |
 | spirit.py | the rover Spirit's own photos as seen through its eye. The photos are not in this folder; put them in nasa/ |
 
+| **SHOTLIST.md** | the whole film, shot by shot, with every word on the picture and the rules for everybody who helps |
+| timeline.py | order and length of all shots |
+| anim.py | everything that moves: poses, people, floppy rope, dust, camera, the flight into his eye |
+| film.py | renders one shot: test sheet, small preview film, full HD pictures, writing on the picture |
+| worlds.py | places that several scenes share |
+| film_moon.py | the big yank on the Moon, a rough example |
+
 Run everything from inside this folder, after `mkdir -p out`, with the Python that has Blender in it (see ../requirements.txt).
 
 The three photos are free to use with their credit: PIA04995 (NASA/JPL/Cornell), PIA07997 (NASA/JPL/Texas A&M/Cornell), PIA12102 (NASA/JPL/USGS). No NASA logo, and nothing that sounds as if NASA supports us.

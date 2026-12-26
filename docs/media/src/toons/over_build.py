@@ -12,12 +12,12 @@ def _times():
     """from .. to of the labels of bu1b stand in film_build.py (LABELS); here only words and places"""
     import film_build as B
     return {k: (v[1], v[2]) for k, v in B.LABELS.items()}
-W_ = dict(frame=("Frame", "takes all the force", 0.055, 0.865),
+W_ = dict(frame=("Frame", "takes all the force", 0.66, 0.115), charge=("Charge socket", "fills the batteries", 0.055, 0.115), cap=("Capacitor", "bridges short gaps in the power", 0.055, 0.865),
           cells=("Two batteries", "run the whole dart", 0.055, 0.865), guard=("Protection board", "looks after them", 0.60, 0.865), conv=("Voltage converter", "5 volts for the brain", 0.66, 0.115),
-          brain=("Brain and radio", "thinks, talks to the rover by WiFi", 0.055, 0.115), up=("Orientation sensor", "feels which way is up", 0.055, 0.865), amps=("Current sensor", "feels when a drill gets stuck", 0.60, 0.865),
+          brain=("Brain and radio", "thinks, talks to the rover by WiFi", 0.055, 0.115), up=("Orientation sensor", "feels which way is up", 0.055, 0.865), ant=("Video antenna", "", 0.72, 0.18), amps=("Current sensor", "feels when a drill gets stuck", 0.60, 0.865),
           vtx=("Video transmitter", "sends the picture live", 0.055, 0.115), camera=("Camera", "looks out of the nose", 0.66, 0.865),
           drv=("Two motor drivers", "switch the motors", 0.055, 0.115), legm=("Leg motor", "", 0.78, 0.18), armm=("Arm motor", "swings the drills down", 0.62, 0.865), drm=("Two drill motors", "", 0.055, 0.865),
-          drills=("Two drills", "dig it in", 0.055, 0.865), leg=("Leg", "flips it the right way up", 0.055, 0.115), nose=("Soft nose", "takes the landing", 0.70, 0.865))
+          drills=("Two drills", "dig it in", 0.36, 0.865), leg=("Leg", "flips it the right way up", 0.055, 0.115), nose=("Soft nose", "takes the landing", 0.70, 0.865), plug=("Power plug", "in means on", 0.055, 0.865))
 _t = _times(); L = {k: (*_t[k], *v) for k, v in W_.items()}
 HEAD, LINE = 58 / 1080, 46 / 1080
 
@@ -75,7 +75,9 @@ def draw(t, im, m):
         s = max([B.shine(t, p) for _, p in draw.q] or [0])
         if s > 0.02 and m["glint"][2] > 0: im = glint(im, m["glint"][0], m["glint"][1], s)
     for k in L: im = label(im, k, t, m)
-    im = sentence(im, t, 26.0, 29.5, ("Orientation sensor", "knows which way is up, however it lands"))
+    if "arrow0" in m:                                                                             # the arrow shines a little
+        W, H = im.size; S = Image.new("L", im.size, 0); a, b = [(m[k][0] * W, m[k][1] * H) for k in ("arrow0", "arrow1")]; ImageDraw.Draw(S).line([a, b], fill=255, width=max(2, round(16 * H / 1080))); S = S.filter(ImageFilter.GaussianBlur(H / 1080 * 16)).point(lambda v: min(255, int(v * 1.1))); im = ImageChops.screen(im, Image.merge("RGB", (S.point(lambda v: int(v * 0.10)), S.point(lambda v: int(v * 0.50)), S)))
+    im = sentence(im, t, 26.1, 29.6, ("Orientation sensor", "knows which way is up, however it lands"))
     return title(im, t)
 
 

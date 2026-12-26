@@ -9,8 +9,8 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE); import timeline as TL
 REPO = os.path.abspath(os.path.join(HERE, "../../../..")); PARTS = os.path.join(REPO, "docs/media/film/parts/toons"); OUT = os.path.join(os.path.expanduser("~"), "gs_render", "join"); FPS = TL.FPS
-HELPERS = ("spirit", "pirate", "moon", "build", "launch", "flight", "drill", "far", "end", "sound"); EYES = (("pi3_pull", "ca1_cart"), ("ca1_cart", "mo1_noair")); HALF = 5       # pictures on each side of a cut that are blended
-NOTE = "Computer animation. Nothing has been fired yet."; NOTED = tuple(k for k, _ in TL.ORDER if k[:2] in ("ea", "ma") or k == "mo5_far")
+HELPERS = ("spirit", "pirate", "moon", "build", "launch", "flight", "drill", "far", "end", "sound") + tuple("render%d" % i for i in range(11)); EYES = (("sp7_still", "pi1b_stuck"), ("pi3_pull", "ca1_cart"), ("ca1_cart", "mo1_noair")); HALF = 5       # pictures on each side of a cut that are blended
+NOTE = "Computer animation. Nothing has been fired yet."; NOTED = tuple(k for k, _ in TL.ORDER if k[:2] in ("ea", "ma") or k[:3] in ("mo5", "mo6"))
 FONT = "/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf"; FF = ["ffmpeg", "-hide_banner", "-loglevel", "error", "-y"]
 
 

@@ -318,7 +318,8 @@ Made by `python audio.py events` out of cues.json. The time is the hit itself, o
 | ea4b_flight | 11.10 | 3:38.60 | 5246 | pulse |
 | ea4b_flight | 12.10 | 3:39.60 | 5270 | MUSIC mission, last bar line at 223.50 s |
 | ea4b_flight | 12.25 | 3:39.75 | 5274 | chosen |
-| ea4b_flight | 13.00 | 3:40.50 | 5292 | flight, 3.05 s long |
+| ea4b_flight | 13.00 | 3:40.50 | 5292 | flight, 2.42 s long |
+| ea4b_flight | 15.42 | 3:42.92 | 5350 | loose |
 | ea5b_flip | 0.00 | 3:43.50 | 5364 | wobble, 0.50 s long |
 | ea5b_flip | 1.25 | 3:44.75 | 5394 | flop |
 | ea5b_flip | 1.25 | 3:44.75 | 5394 | whoosh, 0.40 s long |

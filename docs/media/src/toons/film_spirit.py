@@ -102,9 +102,9 @@ def sp1_wake(o):
     """black, a crack, shut again, open; blurred, sharp; looks left and right"""
     p, e = Photo("PIA04995", o), Eye(o)
     def fr(i):
-        t = i / FPS; lid = O.way(t, [(0, 0)]) + 0.16 * soft((t - 1.0) / 0.35) * (1 - soft((t - 1.45) / 0.22)) + soft((t - 2.05) / 0.85); lid -= 0.95 * max(0, 1 - abs(t - 3.35) / 0.13); lid = lin(lid)
-        x, y = look(t, [(0, 0, 0), (3.75, -170, 10), (4.75, 240, -25), (5.95, 60, 0)]); b = 0.018 * (1 - soft((t - 2.3) / 1.15)) + 0.004 * (1 - soft((t - 3.35) / 0.35)) * (t > 3.3); z = 1960 - 14 * t
-        return e.see(p.at(1610 + x, 760 + y + 2.5 * math.sin(t * 1.3), z, 0.25 * math.sin(t * 0.7)), i, lid=lid, blur=b, dark=0.25 * (1 - soft((t - 2.2) / 1.4)))
+        t = i / FPS; lid = 0.16 * soft((t - 0.12) / 0.25) * (1 - soft((t - 0.52) / 0.2)) + soft((t - 0.80) / 0.75); lid -= 0.95 * max(0, 1 - abs(t - 3.35) / 0.13); lid = lin(lid)
+        x, y = look(t, [(0, 0, 0), (3.75, -170, 10), (4.75, 240, -25), (5.95, 60, 0)]); b = 0.018 * (1 - soft((t - 1.05) / 1.0)) + 0.004 * (1 - soft((t - 3.35) / 0.35)) * (t > 3.3); z = 1960 - 14 * t
+        return e.see(p.at(1610 + x, 760 + y + 2.5 * math.sin(t * 1.3), z, 0.25 * math.sin(t * 0.7)), i, lid=lid, blur=b, dark=0.25 * (1 - soft((t - 1.0) / 1.1)))
     return fr
 
 

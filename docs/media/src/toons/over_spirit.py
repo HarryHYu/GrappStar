@@ -17,7 +17,7 @@ def way(t, pts):
 
 
 # ---------------------------------------------------------------- the day counter. One day = one day on Mars (sol). The day of every real photo is met when it is on the picture
-def day3(t): return way(t, [(0, 1), (0.3, 1), (1.20, 86), (1.60, 94), (2.1, 230), (3.3, 590), (4.6, 660), (5.55, 1871), (9, 1871)])       # hills: October 2005, tracks: day 1,871
+def day3(t): return way(t, [(0, 1), (0.3, 1), (1.20, 86), (1.35, 90), (1.90, 90), (2.20, 230), (3.3, 590), (4.6, 660), (5.55, 1871), (9, 1871)])       # hills: October 2005, tracks: day 1,871
 def day4(t): return way(t, [(0, 1871), (1.0, 1886), (1.7, 1889), (3.3, 1899), (4.40, 1899), (4.401, 1925), (7, 1925)])        # got stuck from day 1,886, last try 1,899, belly 1,925
 def day5(t): return way(t, [(0, 1925), (0.5, 1930), (4.0, 2145), (6.6, 2169), (8.0, 2172), (10, 2203)])                      # last ten drives: day 2,145 to 2,169
 NUDGE = [4.10 + 0.25 * k + 0.05 * math.sin(k * 2.4) for k in range(10)]                                              # the ten last drives
@@ -42,7 +42,8 @@ def credit(im, s, a=1.0): return put(im, 0.945, 0.952, s, 26, a * 0.9, col=(205,
 
 
 def sp1_wake(t, im, m):
-    hud(im, None, soft((t - 3.0) / 0.6)); line(im, "MARS, JANUARY 2004", fade(t, 2.9, 4.65)); line(im, "Built to last three months.", fade(t, 4.8, 7.4)); return credit(im, "Photo: NASA/JPL/Cornell", soft((t - 3.0) / 0.6))
+    a = soft((t - 1.0) / 0.5); hud(im, None, a); put(im, 0.066, 0.147, "a Mars rover", 46, a, anchor="lm")                    # what it is, for someone who has never heard the name
+    line(im, "MARS, JANUARY 2004", fade(t, 0.1, 2.7, 0.2), size=72); line(im, "Built to last three months.", fade(t, 2.8, 7.4), size=72); return credit(im, "Photo: NASA/JPL/Cornell", a)
 
 
 CUT2 = [0.0, 1.15, 2.30, 3.75, 5.30, 6.80]                         # hands, many people, rocket, space, landing, the rover on the floor
@@ -54,7 +55,7 @@ def sp2_made(t, im, m):
 
 
 def sp3_happy(t, im, m):
-    d = day3(t); g = lin((t - 1.38) / 0.05) * (1 - soft((t - 1.65) / 0.35)); hud(im, d, 1 - soft((t - 5.5) / 0.35), tuple(int(235 + (q - 235) * g) for q in (90, 255, 120)), 44 + 14 * g)
+    d = day3(t); g = soft((t - 1.30) / 0.15) * (1 - soft((t - 2.00) / 0.35)); hud(im, d, 1 - soft((t - 5.5) / 0.35), tuple(int(235 + (q - 235) * g) for q in (90, 255, 120)), 44 + 24 * g)          # three months are over: the counter stops at 90 and stands large
     if 5.7 <= t: line(im, "It lasted six years.", fade(t, 6.3, 9.4))
     return credit(im, "recreated" if t < 3.3 else "Photo: NASA/JPL-Caltech/Cornell Univ." if t < 4.6 else "Photo: NASA/JPL-Caltech" if t < 5.7 else "Photo: NASA/JPL/Texas A&M/Cornell")
 

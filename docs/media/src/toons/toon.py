@@ -120,12 +120,13 @@ def sockets(k, H, re, u):
         if o.data.materials[0].name == "toon_hair" and min((I @ o.matrix_basis @ v.co).z for v in o.data.vertices) > 0.36: o.material_slots[0].link = "OBJECT"; o.material_slots[0].material = no_shadow(o.data.materials[0], min(2 * u, 1))
         M = I @ o.matrix_basis; q = [M @ v.co for v in o.data.vertices]
         if len(q) < 40 or max(v.x for v in q) < 0.15 or max(v.z for v in q) < 0.36: continue      # only the head and the fringe, not brows, ears, moustache, beard
+        deep = 0.010 if "skin" in o.data.materials[0].name else 0.0          # the skin a little deeper than the hair, or the two would lie in each other between the eyes and look frayed
         b = bmesh.new(); b.from_mesh(o.data); bmesh.ops.delete(b, geom=[f for f in b.faces if len(f.verts) > 4 and sum((M @ v.co).z for v in f.verts) / len(f.verts) < 0.45], context="FACES_ONLY"); near = [e for e in b.edges if min((M @ v.co).z for v in e.verts) > 0.20 and max((M @ v.co).x for v in e.verts) > 0.05]; bmesh.ops.subdivide_edges(b, edges=near, cuts=11, use_grid_fill=True); Mi = M.inverted()
         for v in b.verts:
             p = M @ v.co
             if p.x < 0.05: continue
             for c in C:
-                h = math.hypot(p.y - c.y, p.z - c.z) / re; lim = c.x - 0.030 + 0.60 * max(h - 1.10, 0) ** 1.5      # behind the middle of the eyeball as far as it reaches, then back to the old shape
+                h = math.hypot(p.y - c.y, p.z - c.z) / re; lim = c.x - 0.030 - deep + 0.60 * max(h - 1.10, 0) ** 1.5      # behind the middle of the eyeball as far as it reaches, then back to the old shape
                 if p.x > lim: p.x += (lim - p.x) * u
             v.co = Mi @ p
         b.to_mesh(o.data); b.free(); o.data.update()

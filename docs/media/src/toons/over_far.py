@@ -1,0 +1,65 @@
+"""Writing on ma1_mars and mo5_far: the bows, the metres on the ground, the words of SHOTLIST.md"""
+from PIL import Image, ImageDraw, ImageFont
+SHOTS = ["ma1_mars", "mo5_far"]
+FONT = "/usr/share/fonts/truetype/liberation/LiberationSans-%s.ttf"; NEW = (255, 222, 70); WHITE = (255, 255, 255)
+
+
+class Pen:
+    """draws on a clear sheet twice as fine as the picture. Lengths as for a full HD picture"""
+    def __init__(s, im): s.im = im; s.W, s.H = im.size; s.k = s.W / 1920 * 2; s.a = Image.new("RGBA", (s.W * 2, s.H * 2), (0, 0, 0, 0)); s.d = ImageDraw.Draw(s.a)
+    def xy(s, p): return p[0] * s.W * 2, p[1] * s.H * 2
+    def text(s, x, y, t, size, a=1.0, bold=False, anchor="mm", col=WHITE):
+        if a <= 0.01: return
+        f = ImageFont.truetype(FONT % ("Bold" if bold else "Regular"), max(8, int(size * s.k))); L = Image.new("RGBA", s.a.size, (0, 0, 0, 0)); d = ImageDraw.Draw(L); h = d.textlength(t, font=f) / 2 / (s.W * 2) + 0.02; x = min(max(x, h), 1 - h) if anchor == "mm" else x; d.text(s.xy((x, y)), t, font=f, fill=(*col, 255), anchor=anchor, stroke_width=max(1, int(size * s.k * 0.065)), stroke_fill=(20, 14, 10, 235))
+        if a < 1: L.putalpha(L.getchannel("A").point(lambda v: int(v * a)))
+        s.a.alpha_composite(L)
+    def dot(s, p, r, col, a): x, y = s.xy(p); r *= s.k; q = r + 1.6 * s.k; s.d.ellipse((x - q, y - q, x + q, y + q), fill=(20, 14, 10, int(150 * a))); s.d.ellipse((x - r, y - r, x + r, y + r), fill=(*col, int(255 * a)))
+    def line(s, P, w, col, a):
+        if len(P) > 1 and a > 0.01: P = [s.xy(p) for p in P]; s.d.line(P, fill=(20, 14, 10, int(120 * a)), width=int((w + 3) * s.k), joint="curve"); s.d.line(P, fill=(*col, int(255 * a)), width=max(1, int(w * s.k)), joint="curve")
+    def done(s): b = s.a.resize((s.W, s.H), Image.LANCZOS); o = s.im.convert("RGBA"); o.alpha_composite(b); return o.convert("RGB")
+
+
+def io(t, a, b, f=0.25): return max(0.0, min(1.0, (t - a) / f, (b - t) / f))
+
+
+def curve(m, k): return [m["%s%02d" % (k, j)] for j in range(200) if "%s%02d" % (k, j) in m]
+
+
+def dots(pen, P, a, r=3.4, gap=17, col=WHITE, part=(0.0, 1.0)):
+    """round dots at equal distances along the way P"""
+    import math
+    X = [pen.xy(p) for p in P]; L = [0.0]
+    for p, q in zip(X, X[1:]): L.append(L[-1] + math.hypot(q[0] - p[0], q[1] - p[1]))
+    s, j = gap * pen.k * math.ceil(part[0] * L[-1] / (gap * pen.k)), 0
+    while s <= L[-1] * part[1]:
+        while L[j + 1] < s and j < len(L) - 2: j += 1
+        u = (s - L[j]) / max(L[j + 1] - L[j], 1e-9); pen.dot(tuple(a_ + (b_ - a_) * u for a_, b_ in zip(P[j][:2], P[j + 1][:2])), r, col, a); s += gap * pen.k
+
+
+def scale(pen, m, n, a, upto=1e9):
+    """a thin line on the ground with a small mark every metre, a longer one every five"""
+    P = [m["m%02d" % j] for j in range(n + 1)]; dy = 0.0; pen.line([(P[0][0], P[0][1] + dy), (P[-1][0], P[-1][1] + dy)], 2.0, WHITE, 0.8 * a)
+    for j, p in enumerate(P): h = 0.022 if j % 5 == 0 else 0.012; pen.line([(p[0], p[1] + dy), (p[0], p[1] + dy + h)], 2.2, WHITE, 0.9 * a)
+
+
+def flown(P, x): return [p for p in P if p[0] < x]
+
+
+def ma1_mars(t, im, m):
+    p = Pen(im); a = io(t, 3.45, 6.75)
+    if a: x, y, _ = m["rovertop"]; p.text(max(x, 0.225), 0.115, "A 3 kg rover feels like 1.1 kg here.", 50, a, True); p.line([(x, 0.165), (x, y - 0.03)], 2.4, WHITE, 0.8 * a * max(0.0, min(1.0, (y - 0.05 - 0.165) / 0.04)))
+    if 10.75 <= t < 15.7:
+        E, M = curve(m, "earth"), curve(m, "mars"); w = io(t, 11.55, 99, 0.5); scale(p, m, 14, w); dots(p, E, 0.9 * w); x = m["dart"][0] if t < 14.05 else 9.0; f = flown(M, x); p.line(f + ([m["dart"][:2]] if t < 14.05 else []), 5.0, NEW, w)
+        b = E[len(E) // 2]; p.text(E[-1][0], E[-1][1] + 0.085, "about 5 m on Earth", 54, io(t, 12.0, 99), True); p.text(M[-1][0] + 0.012, M[-1][1] + 0.085, "up to 14 m on Mars", 60, io(t, 14.1, 99, 0.12), True)
+    p.text(0.5, 0.085, "Same springs, same dart. Only gravity changed.", 54, io(t, 10.1, 12.35), True); a = io(t, 12.5, 15.7, 0.2); p.text(0.5, 0.085, "distance = speed² ÷ gravity", 58, a, True); p.text(0.5, 0.155, "without the drag of the rope", 50, a, True)
+    return p.done()
+
+
+def mo5_far(t, im, m):
+    p = Pen(im); a = io(t, 2.1, 4.55)
+    if a: x, y, _ = m["rovertop"]; p.text(max(x, 0.30), 0.10, "A 3 kg rover feels like 0.5 kg here.", 50, a, True); p.line([(x, 0.142), (x, y - 0.03)], 2.4, WHITE, 0.8 * a * max(0.0, min(1.0, (y - 0.05 - 0.142) / 0.04)))
+    if 4.25 <= t < 9.4:
+        E, M, L = curve(m, "earth"), curve(m, "mars"), curve(m, "moon"); w = io(t, 5.1, 99, 0.5); scale(p, m, 32, w); dots(p, E, 0.9 * w, 2.8, 14); dots(p, M, 0.9 * w, 2.8, 14); p.line(flown(L, m["dart"][0]) + [m["dart"][:2]], 5.0, NEW, w); g = io(t, 6.9, 99, 0.6)
+        if g > 0: u = next((j for j, q in enumerate(L) if q[0] > m["dart"][0]), len(L) - 1); dots(p, L[u:], g, 2.8, 14, NEW, (0.0, g))
+        p.text(E[-1][0], E[-1][1] + 0.085, "about 5 m on Earth", 52, io(t, 5.7, 99), True); p.line([(M[-1][0], M[-1][1] + 0.035), (M[-1][0], M[-1][1] + 0.118)], 2.4, WHITE, 0.8 * io(t, 6.2, 99)); p.text(M[-1][0], M[-1][1] + 0.150, "up to 14 m on Mars", 52, io(t, 6.2, 99), True); p.text(L[-1][0] + 0.03, L[-1][1] + 0.085, "up to 32 m on the Moon", 58, io(t, 7.3, 99, 0.15), True)
+    a = io(t, 19.95, 22.95); p.text(0.5, 0.085, "The rover is lighter there.", 52, a, True); p.text(0.5, 0.150, "So is our dart, so digging in is harder.", 52, a, True); return p.done()

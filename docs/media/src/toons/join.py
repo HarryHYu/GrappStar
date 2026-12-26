@@ -37,11 +37,12 @@ def spans(q):
 
 def read(p, w=1920, h=1080):
     f = subprocess.Popen(FF[:-1] + ["-i", p, "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], stdout=subprocess.PIPE)
-    while True:
-        b = f.stdout.read(w * h * 3)
-        if len(b) < w * h * 3: break
-        yield np.frombuffer(b, np.uint8).reshape(h, w, 3)
-    f.wait()
+    try:
+        while True:
+            b = f.stdout.read(w * h * 3)
+            if len(b) < w * h * 3: break
+            yield np.frombuffer(b, np.uint8).reshape(h, w, 3)
+    finally: f.stdout.close(); f.wait()                                    # also when the reader stops early
 
 
 def write(p, w=1920, h=1080, crf=12, preset="fast"):
@@ -59,15 +60,17 @@ def shot(k):
     F.load_over(); miss = missing(k)
     if miss: sys.exit(f"{k}: missing {spans(miss)}")
     os.makedirs(OUT, exist_ok=True); w = write(os.path.join(OUT, k + ".mp4")); f = F.OVER.get(k); n = 0; todo = parts(k)
-    while n < TL.pictures(k):
-        a, b, p = max((q for q in todo if q[0] <= n <= q[1]), key=lambda q: os.path.getmtime(q[2])); m = json.load(open(p[:-4] + ".json")) if os.path.exists(p[:-4] + ".json") else {}
+    own = [max((q for q in todo if q[0] <= i <= q[1]), key=lambda q: os.path.getmtime(q[2])) for i in range(TL.pictures(k))]      # every single picture comes from the newest piece that holds it
+    while n < len(own):
+        a, b, p = own[n]; m = json.load(open(p[:-4] + ".json")) if os.path.exists(p[:-4] + ".json") else {}; n0 = n
         for j, x in enumerate(read(p)):
-            if a + j != n or n >= TL.pictures(k): continue
+            if a + j != n: continue
+            if n >= len(own) or own[n][2] != p: break
             im = Image.fromarray(x)
             if f: im = f(n / FPS, im, m.get(str(n), {}))
             if k in NOTED: im = note(im.convert("RGB"))
             w.stdin.write(np.asarray(im.convert("RGB")).tobytes()); n += 1
-        if n <= b and n < TL.pictures(k): sys.exit(f"{k}: {p} is shorter than its name says")
+        if n == n0 or (n <= b and n < len(own) and own[n][2] == p): sys.exit(f"{k}: {p} is shorter than its name says")
     w.stdin.close(); w.wait(); print(k, n, "pictures")
 
 

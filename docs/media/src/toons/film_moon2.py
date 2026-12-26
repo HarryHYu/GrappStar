@@ -9,8 +9,8 @@ import timeline as TL, scenes as Q, worlds as WO
 from scenes import G3
 
 _keep = dict(film.SHOTS); _s = importlib.util.spec_from_file_location("film_moon_copy", os.path.join(HERE, "film_moon.py")); F = importlib.util.module_from_spec(_s); _s.loader.exec_module(F); film.SHOTS.clear(); film.SHOTS.update(_keep)
-M3 = F.M3; REL = 3.50; Y = M3 + REL                                      # the fluke lets go
-SNAP = 5.66; M4 = M3 + TL.SEC["mo3b_yank"]                                # the time snaps back
+M3 = F.M3; REL = 3.80; Y = M3 + REL                                      # the fluke lets go
+SNAP = 5.98; M4 = M3 + TL.SEC["mo3b_yank"]                                # the time snaps back
 SLOW, FAST = 0.050, 1.20
 
 # ------------------------------------------------------------------ the clock of the things
@@ -21,14 +21,15 @@ U = 2.4; F.U, F.V_ANCHOR, F.LIFT, F.LET_GO = U, 3 * U, 3.55, Y + 0.62; RISE = 1.
 
 
 def noise(i, k): return math.sin(i * 12.9898 + k * 78.233) * 43758.5453 % 1.0 * 2 - 1                      # chance that depends on the picture only
-def strain(T_): t = T_ - M3; return up(t, 1.95, 2.5) * (0.55 + 0.45 * up(t, 2.5, 3.3)) if t < REL else 0.0
+def strain(T_): t = T_ - M3; return up(t, 1.95, 2.5) * (0.55 + 0.45 * up(t, 2.5, 3.4)) if t < REL else 0.0
+def tremble(T_): t = T_ - M3; return strain(T_) * (1 - up(t, REL - 0.34, REL - 0.27))                  # a quarter of a second of nothing before it lets go
 
 
 # ------------------------------------------------------------------ the rover tips forward while he pulls and rocks when he is gone
 AXF, AXR = -0.568, -0.928                                             # where the front and the back wheels touch the ground
 def tilt(T_):
     """degrees, + = nose down"""
-    if T_ <= Y: return 3.4 * strain(T_) ** 1.5 * (1 + 0.10 * math.sin(T_ * 47))
+    if T_ <= Y: return 3.4 * strain(T_) ** 1.5 * (1 + 0.10 * math.sin(T_ * 47) * (tremble(T_) > 0.01))
     q = W(T_) - Y; return 3.4 * (1 - q / 0.10) if q < 0.10 else -7.5 * math.exp(-1.5 * (q - 0.10)) * math.sin(2 * math.pi * (q - 0.10) / 1.15)
 def rock(T_): a = tilt(T_); x = AXF if a > 0 else AXR; return T(x, 0, 0) @ R("Y", a) @ T(-x, 0, 0)
 
@@ -43,27 +44,27 @@ F.root = root
 _b = F.BODY(M3 + 0.3); _a = F.ARMS(M3 + 0.3); _f = F.FACE(M3 + 0.3); k_ = lambda t: M3 + t
 _old = lambda tr: [(a, p, f) for a, p, f in tr.k if a <= M3 + 0.01]
 BODY = Keys([(k_(0.45), {}), (k_(0.66), dict(lean=(0, 2, 0), hip=(0, 0, 0.46))), (k_(0.80), dict(fR=(0.02, -0.16, 0.07), hip=(0, 0.02, 0.47))), (k_(0.98), dict(fR=(0.12, -0.16, -0.015), toe=(0, 12), hip=(0, 0, 0.44)), rush), (k_(1.14), dict(fL=(0.10, 0.15, 0.07), hip=(0.02, -0.01, 0.45))), (k_(1.28), dict(fL=(0.13, 0.16, -0.015), toe=(12, 12), hip=(0.01, 0, 0.42)), rush),
-             (k_(1.40), {}), (k_(1.74), dict(lean=(0, 30, 0), hip=(-0.03, 0, 0.38), kL=(1, 0.45, 0), kR=(1, -0.45, 0))), (k_(1.84), {}), (k_(2.10), dict(lean=(0, -14, 0), hip=(-0.13, 0, 0.42)), pop), (k_(2.62), dict(lean=(0, -22, 5), hip=(-0.16, 0.01, 0.40))), (k_(2.80), dict(lean=(0, -18, -4), hip=(-0.16, 0, 0.42))), (k_(3.05), dict(lean=(0, -28, 3), hip=(-0.19, 0, 0.37))), (k_(REL), dict(lean=(0, -33, 0), hip=(-0.22, 0, 0.35)), rush),
-             (k_(REL + 0.30), dict(lean=(0, 16, 0), hip=(0, 0, 0.50), fL=(-0.06, 0.18, 0.06), fR=(0.04, -0.17, 0.02), toe=(40, 30)), brake), (k_(4.5), dict(lean=(0, 8, 0), fL=(-0.22, 0.25, 0.05), fR=(0.14, -0.21, 0.15), toe=(35, 20))), (k_(SNAP), dict(lean=(6, -10, 0), fL=(0.12, 0.26, 0.18), fR=(-0.20, -0.26, 0.05), toe=(15, 40)))], _b)
+             (k_(1.40), {}), (k_(1.74), dict(lean=(0, 30, 0), hip=(-0.03, 0, 0.38), kL=(1, 0.45, 0), kR=(1, -0.45, 0))), (k_(1.84), {}), (k_(2.10), dict(lean=(0, -14, 0), hip=(-0.13, 0, 0.42)), pop), (k_(2.62), dict(lean=(0, -22, 5), hip=(-0.16, 0.01, 0.40))), (k_(2.80), dict(lean=(0, -18, -4), hip=(-0.16, 0, 0.42))), (k_(3.20), dict(lean=(0, -28, 3), hip=(-0.19, 0, 0.37))), (k_(REL), dict(lean=(0, -33, 0), hip=(-0.22, 0, 0.35)), rush),
+             (k_(REL + 0.30), dict(lean=(0, 16, 0), hip=(0, 0, 0.50), fL=(-0.06, 0.18, 0.06), fR=(0.04, -0.17, 0.02), toe=(40, 30)), brake), (k_(4.8), dict(lean=(0, 8, 0), fL=(-0.22, 0.25, 0.05), fR=(0.14, -0.21, 0.15), toe=(35, 20))), (k_(SNAP), dict(lean=(6, -10, 0), fL=(0.12, 0.26, 0.18), fR=(-0.20, -0.26, 0.05), toe=(15, 40)))], _b)
 ARMS = Keys([(k_(1.40), {}), (k_(1.74), dict(L=(0.44, 0.07, 0.60), R=(0.53, -0.07, 0.62), eL=(-0.2, 1, -0.2), eR=(-0.2, -1, -0.2))), (k_(1.84), {}), (k_(2.10), dict(L=(0.17, 0.09, 0.80), R=(0.27, -0.09, 0.82), eL=(-0.6, 1, 0), eR=(-0.6, -1, 0)), pop), (k_(2.62), dict(L=(0.12, 0.09, 0.80), R=(0.22, -0.09, 0.82))), (k_(2.76), dict(L=(0.02, 0.09, 0.80), R=(0.12, -0.09, 0.82)), rush), (k_(REL), dict(L=(-0.07, 0.10, 0.78), R=(0.03, -0.10, 0.80)), rush),
              (k_(REL + 0.22), dict(L=(0.47, 0.12, 0.98), R=(0.51, -0.12, 0.98)), brake), (F.LET_GO, dict(L=(0.45, 0.17, 1.02), R=(0.43, -0.19, 1.02))), (F.LET_GO + 0.28, dict(L=(0.30, 0.54, 1.16), R=(0.14, -0.57, 1.14), eL=(0, 1, -0.3), eR=(0, -1, -0.3)), pop), (k_(SNAP), dict(L=(0.12, 0.62, 1.12), R=(0.30, -0.56, 0.92)))], _a)
-FACE = Keys([(k_(0.40), {}), (k_(0.60), dict(lid=0.30, low=0.20, brow=-26)), (k_(1.50), {}), (k_(1.74), dict(mouth=0.35, lid=0.15)), (k_(2.10), dict(lid=0.42, low=0.38, brow=-32, mouth=0.10)), (k_(2.62), dict(lid=0.62, low=0.45)), (k_(3.05), dict(lid=0.80, low=0.50, mouth=0.28)), (k_(REL), dict(lid=0.95, low=0.55, mouth=0.42)), (k_(REL + 0.14), dict(lid=0.0, low=0.0, mouth=0.35, wide=1.5, brow=28, browz=0.06), pop), (k_(REL + 0.9), dict(mouth=0.75)), (k_(5.1), dict(mouth=1.0, wide=1.3, brow=34)), (k_(SNAP), {})], _f)
+FACE = Keys([(k_(0.40), {}), (k_(0.60), dict(lid=0.30, low=0.20, brow=-26)), (k_(1.50), {}), (k_(1.74), dict(mouth=0.35, lid=0.15)), (k_(2.10), dict(lid=0.42, low=0.38, brow=-32, mouth=0.10)), (k_(2.62), dict(lid=0.62, low=0.45)), (k_(3.20), dict(lid=0.80, low=0.50, mouth=0.28)), (k_(REL - 0.34), dict(lid=0.92, low=0.55, mouth=0.42)), (k_(REL - 0.20), dict(lid=0.12, low=0.15, mouth=0.05, brow=16, browz=0.03, wide=0.5), pop), (k_(REL), {}), (k_(REL + 0.14), dict(lid=0.0, low=0.0, mouth=0.35, wide=1.5, brow=28, browz=0.06), pop), (k_(REL + 0.9), dict(mouth=0.75)), (k_(5.45), dict(mouth=1.0, wide=1.3, brow=34)), (k_(SNAP), {})], _f)
 class Joined:
     """the old track until M3, then the new one"""
     def __init__(s, old, new): s.old, s.new, s.k = old, new, old.k
     def __call__(s, T_): return s.old(T_) if T_ <= M3 + 0.3 else s.new(T_)
 F.BODY, F.ARMS, F.FACE = Joined(F.BODY, BODY), Joined(F.ARMS, ARMS), Joined(F.FACE, FACE)
-F.BLINKS = tuple(q for q in F.BLINKS if q < M3) + (k_(0.56), k_(1.45)); F.LOOK[:] = [q for q in F.LOOK if q[0] <= M3] + [(k_(0.62), F._pt(0.9, F.LANE, 0.10)), (k_(0.82), F._pt(-0.40, -0.05, 0.10)), (k_(1.32), lambda T_: AN().at(T_).to_translation()), (k_(5.15), lambda T_: Vector(CW2(T_)[:3]))]
+F.BLINKS = tuple(q for q in F.BLINKS if q < M3) + (k_(0.56), k_(1.45)); F.LOOK[:] = [q for q in F.LOOK if q[0] <= M3] + [(k_(0.62), F._pt(0.9, F.LANE, 0.10)), (k_(0.82), F._pt(-0.40, -0.05, 0.10)), (k_(1.32), lambda T_: AN().at(T_).to_translation()), (k_(5.48), lambda T_: Vector(CW2(T_)[:3]))]
 
 
 def shiver(T_):
     """he trembles with effort; before that the head as in film_moon.py"""
-    s = strain(T_); i = round(T_ * FPS * 2) / 2; j = _shake(T_) if T_ <= M3 else (0, 0, 0); return (j[0] + 3.4 * s * noise(i, 1), j[1] + 2.6 * s * noise(i, 2) - 10 * s, j[2] + 2.4 * s * noise(i, 3))
+    s = tremble(T_); i = round(T_ * FPS * 2) / 2; j = _shake(T_) if T_ <= M3 else (0, 0, 0); return (j[0] + 3.4 * s * noise(i, 1), j[1] + 2.6 * s * noise(i, 2) - 10 * strain(T_), j[2] + 2.4 * s * noise(i, 3))
 _shake = F.SHAKE; F.SHAKE = shiver; _pose = F.pose
 
 
 def pose(T_, arms=True, quick=False):
-    p = _pose(T_, arms, quick); s = strain(T_)
+    p = _pose(T_, arms, quick); s = tremble(T_)
     if s: i = round(T_ * FPS * 2) / 2; p["hip"] = tuple(Vector(p["hip"]) + Vector((0.005, 0.004, 0.006)) * s * noise(i, 5)); p["mouth"] = max(0.05, p["mouth"] + 0.10 * s * noise(i, 9))
     b = W(T_) - Y - Q1
     if T_ > Y and b > 0:                                                  # arms and legs fly about
@@ -84,7 +85,7 @@ def AN():
         for k in ("L", "R"): d = (F.hand(k, M3 + 2.10) - a.ring_of(float(np.interp(M3 + 2.10, t, a.tab)))).length; new.append((k, Tq, lg, int(math.floor(d / F.SEG))))
         a.grips = [(k, g0, min(g1, Tq) if g0 < Tq else g1, n) for k, g0, g1, n in a.grips] + new; _AN.append(a); at = a.at
         def shake(T_):
-            m = at(T_); s = strain(T_)
+            m = at(T_); s = tremble(T_)
             if s: i = round(T_ * FPS * 2) / 2; m = T(0.0012 * s * noise(i, 11), 0, 0.0016 * s * noise(i, 12)) @ m
             return m
         a.at = shake; F._AN[:] = [a]
@@ -134,7 +135,7 @@ def jolt(T_):
     t = T_ - M3; o = np.zeros(3)
     for t0, size, sec in ((REL, 0.012, 0.30), (SNAP + 0.02, 0.060, 0.95)):
         a = (t - t0) / sec
-        if 0 <= a < 1: o += size * (1 - a) ** 2 * np.array([math.sin(t * 71 + 1), 0.6 * math.sin(t * 57 + 2), math.sin(t * 83)]) 
+        if 0 <= a < 1: o += size * min((t - t0) / 0.07, 1) * (1 - a) ** 2 * np.array([math.sin(t * 71 + 1), 0.6 * math.sin(t * 57 + 2), math.sin(t * 83)]) 
     return o
 
 
@@ -198,7 +199,7 @@ class Take:
                Streak("wake", (0.05, -0.10, 0.010), (0.9, -0.1, 0.35), 1.6, 0.45, 2600, F.G, Y + Q1 + 0.05, 0.30, floor=fl, r=0.24, seed=7, size=(0.0010, 0.0032), col=c, push=(2.0, -0.5, 0.35), melt=(1.8, 1.4))]
         s.eye = Eye()
     def set(s, i, T_, camera=True):
-        t = T_ - M3; h = 0.25 / FPS; q = W(T_) - Y; gone = T_ > Y and q > Q1 + 1.15
+        t = T_ - M3; h = 0.25 / FPS if float(i).is_integer() else 1e-5; q = W(T_) - Y; gone = T_ > Y and q > Q1 + 1.15
         if gone: s.him.hide()
         else:
             s.him.set(F.pose(T_), root(T_)); flutter(s.him.k, T_); tuck2(s.him.k, T_)
@@ -208,7 +209,7 @@ class Take:
         else: move(s.ank.root, i, s.an.at(T_ - h), s.an.at(T_ + h), s.an.at(T_)); s.ank.root.scale = (F.A,) * 3
         if T_ > M4 - 1.0: drop("rope")
         else:
-            P = s.rope.at; b, a0, a1 = P(T_), P(T_ - h), P(T_ + h); g = strain(T_)
+            P = s.rope.at; b, a0, a1 = P(T_), P(T_ - h), P(T_ + h); g = tremble(T_)
             if g > 0.05: n = np.arange(len(b)); hk = max(k for _, g0, g1, k in s.an.grips if g0 <= T_ < g1); w = (np.sin(np.pi * np.clip(n / hk, 0, 1)) * (n < hk) * 0.0065 * g)[:, None] * np.array([[0, 0.5, 1.0]]); a0, a1 = a0 - w, a1 + w
             F.cord2("rope", b, i, a0, a1)
         s.gr.set((s.an.x_land, float(s.an.at(min(T_, Y - 1e-4)).to_translation().x), 1.0) if T_ < Y else s.an.end)
@@ -218,7 +219,7 @@ class Take:
         for g in s.S: g.draw(W(T_ - h), W(T_), W(T_ + h), see)
 
 
-@shot("mo3b_yank", spp=16, noise=0.05)
+@shot("mo3b_yank", spp=16, noise=0.05, quick=[(90, 94, 4), (144, 153, 14), (154, 158, 6)])
 def mo3b_yank(o):
     k = Take(); return lambda i: k.set(i, M3 + i / FPS)
 
@@ -235,9 +236,10 @@ class World2:
         s.m = m; th = [118.0 / RB]
         while th[-1] < 0.9: th.append(th[-1] * 1.0125 + 0.0)
         st = th[-1] - th[-2]; th += list(np.arange(th[-1] + 0.0052, math.pi - 0.004, 0.0052)); th = np.array(th); na = 1200; az = np.linspace(0, 2 * math.pi, na, endpoint=False); A_, R_ = np.meshgrid(az, th); s.az, s.th = az, th
-        n = np.stack([np.sin(R_) * np.cos(A_), np.sin(R_) * np.sin(A_), np.cos(R_)], -1); h, alb = s.height(n, th, az); d = RB * th; x, y = d[:, None] * np.cos(az), d[:, None] * np.sin(az); near = np.clip((330 - d) / 160, 0, 1)[:, None]; near = near * near * (3 - 2 * near); old = m.z(x, y, False) + (d ** 2 / (2 * RB) - C0)[:, None]; H = old * near + h * (1 - near) - 0.45 * np.clip((235 - d) / 20, 0, 1)[:, None]; alb = 1 * near + alb * (1 - near)
+        n = np.stack([np.sin(R_) * np.cos(A_), np.sin(R_) * np.sin(A_), np.cos(R_)], -1); h, alb = s.height(n, th, az); d = RB * th; x, y = d[:, None] * np.cos(az), d[:, None] * np.sin(az); near = np.clip((345 - d) / 165, 0, 1)[:, None]; near = near * near * (3 - 2 * near); old = m.z(x, y, False) + (d ** 2 / (2 * RB) - C0)[:, None]; H = old * near + h * (1 - near) - 0.45 * np.clip((142 - d) / 18, 0, 1)[:, None]; alb = 1 * near + alb * (1 - near)
         p = n * (RB + H)[..., None] + np.array(CEN); N_ = len(th); i = np.arange(N_ - 1)[:, None] * na + np.arange(na)[None]; j = np.arange(N_ - 1)[:, None] * na + (np.arange(na)[None] + 1) % na; f = np.stack([i, i + na, j + na, j], -1).reshape(-1, 4); v = np.vstack([p.reshape(-1, 3), np.array(CEN) - [0, 0, RB]]); e = (N_ - 1) * na; mat_ = s.skin(bpy.data.objects["moon"].data.materials[0])
         me = E.mesh("ball", v, f, mat_, smooth=0); me.shade_smooth(); me.attributes.new("alb", "FLOAT", "POINT").data.foreach_set("value", np.r_[alb.ravel(), 1].astype(np.float32)); me.attributes.new("flat", "FLOAT", "POINT").data.foreach_set("value", np.r_[np.repeat(np.clip((d - 160) / 500, 0, 1), na), 1].astype(np.float32)); s.ob = E.obj("ball", me, "ENV")
+        old_ = bpy.data.objects["moon"].data; co = np.empty(len(old_.vertices) * 3, np.float32); old_.vertices.foreach_get("co", co); co = co.reshape(-1, 3); r_ = np.hypot(co[:, 0], co[:, 1]); co[:, 2] -= 1.6 * np.clip((r_ - 122) / 36, 0, 1) + 60 * np.clip((r_ - 168) / 8, 0, 1); s.co = co; old_.vertices.foreach_set("co", co.ravel()); old_.update()
         g = np.random.default_rng(77); src = []; mr = Q.dust(False, True)                                   # stones along the way the anchor flies (nothing of them is in the pictures before)
         for i in range(6): q = E.ico(3, 160 + i, 0.16, 0.7); q = E.obj("rk2", E.mesh("rk2", *q, mr, smooth=0), "ENV"); q.data.shade_smooth(); src.append(q)
         k = 2600; a, w = 5 + 150 * g.random(k) ** 0.8, g.normal(0, 1, k); w = w * (3.5 + 0.10 * a); x = a * DIR.x - w * DIR.y; y = a * DIR.y + w * DIR.x; sz = (0.03 ** -1.7 + g.random(k) * (0.55 ** -1.7 - 0.03 ** -1.7)) ** (-1 / 1.7); E.scatter("rocks2", src, np.c_[x, y, m.z(x, y, False) + sz * 0.12], g.uniform(0, 6.283, (k, 3)) * [0.2, 0.2, 1], sz, g.integers(0, 6, k))
@@ -302,9 +304,9 @@ class Chase:
         return P, q, l
 
 
-@shot("mo4b_orbit", spp=16, noise=0.05)
+@shot("mo4b_orbit", spp=16, noise=0.05, quick=[(12, 23, 8)])
 def mo4b_orbit(o):
-    k = Take(); m = k.m; way = Way(m); ball = World2(m); ch = Chase(way); eye = k.eye; c = eye.c; org = glow("wayline", (1.0, 0.22, 0.02), 2.2); dotm = glow("waydot", (1.0, 0.45, 0.10), 3.0); earth = bpy.data.objects["earth"]; e0 = earth.location.copy(); ed = e0.normalized(); er = 1500.0
+    k = Take(); m = k.m; way = Way(m); ball = World2(m); k.gr.co[:, 2] = ball.co[:, 2]; k.gr.now = None; ch = Chase(way); eye = k.eye; c = eye.c; org = glow("wayline", (1.0, 0.22, 0.02), 2.2); dotm = glow("waydot", (1.0, 0.45, 0.10), 3.0); earth = bpy.data.objects["earth"]; e0 = earth.location.copy(); ed = e0.normalized(); er = 1500.0
     ank2 = K.anchor(root=Matrix(), name="farank"); lens = K.anchor(root=Matrix(), name="lensank"); rim = K.Kit("rim"); a = np.linspace(0, 2 * math.pi, 72, endpoint=False); rim.tube([(math.cos(q), math.sin(q), 0) for q in a], 0.030, glow("rimw", (1, 1, 1), 1.0), 6, True); rim.add([(math.cos(q), math.sin(q), -0.55) for q in a], [tuple(range(72))], glow("rimb", (0.010, 0.012, 0.016), 1.0)); lens.root.parent = rim.root
     light = dict(toon_iron=K.mat("iron_far", "#8b96a3", 0.5, 0.15), toon_iron2=K.mat("iron2_far", "#b4bdc6", 0.45, 0.15), toon_stock=K.mat("stock_far", "#b9793f"))      # real iron mirrors only the black sky up there: he would not see it
     for kk in (ank2, lens):
@@ -314,7 +316,7 @@ def mo4b_orbit(o):
     def spin(t): return R("Z", 172) @ R("Y", 90 + 7 * math.sin(t * 2.1)) @ R("Z", 95 * t)
     marks = {}
     def fr(i):
-        t = i / FPS; h = 0.25 / FPS; T_ = M4 + t; k.set(i, T_, camera=False); now = ch.at(t); eye.set(i, now, ch.at(t - h), ch.at(t + h), FOCUS(9.0), 11.0 if t < 0.5 else None)
+        t = i / FPS; h = 0.25 / FPS if float(i).is_integer() else 1e-5; T_ = M4 + t; k.set(i, T_, camera=False); now = ch.at(t); eye.set(i, now, ch.at(t - h), ch.at(t + h), FOCUS(9.0), 11.0 if t < 0.5 else None)
         if t < 0.5: pass
         P, q, l = now; right, upw, fwd = [q @ Vector(v) for v in ((1, 0, 0), (0, 1, 0), (0, 0, -1))]; s = along(t); X = way.at(s); D_ = (X - P).length; px = lambda p, n: n * max((Vector(p) - P).dot(fwd), 0.01) * 36 / l / 1920          # n points of a full HD picture as a length at p
         # the anchor itself, then a dot

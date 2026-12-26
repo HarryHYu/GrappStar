@@ -195,7 +195,7 @@ def mo6_whack(o):
         ground2 = Q.Moon.build(land2); ground2.name = "moon_later"; dark_in_furrow(ground2)
         stones("rocks2b", land2, mg, 900, (-4, 9, -3.2, 5), 0.004, 0.06, 8, 0.8, 0.0, **open_); stones("rocks2farb", land2, mg, 320, (-16, 22, 4, 34), 0.04, 0.5, 32, **open_); stones("rocks3b", land2, mg, 420, (9, 15, -3.2, 5), 0.004, 0.06, 18, 0.8, 0.0, **open_)
         stone = Q.dust(False, True)
-        for j, (x, y, r_) in enumerate(((1.55, -1.95, 0.24), (3.7, -2.35, 0.19), (5.7, -2.95, 0.13), (6.6, -2.75, 0.2), (10.3, -1.5, 0.2), (2.7, 1.9, 0.30), (5.0, 2.9, 0.48), (7.5, 3.7, 0.34), (11.2, 1.9, 0.42))):
+        for j, (x, y, r_) in enumerate(ROCKS := ((1.55, -1.95, 0.24), (3.7, -2.35, 0.19), (5.7, -2.95, 0.13), (6.6, -2.75, 0.2), (10.3, -1.5, 0.2), (2.7, 1.9, 0.30), (5.0, 2.9, 0.48), (7.5, 3.7, 0.34), (11.2, 1.9, 0.42))):
             v_, f_ = E.ico(5, 90 + j, 0.14, 0.85); q_ = E.obj("big%d" % j, E.mesh("big%d" % j, v_ * r_, f_, stone, smooth=0), "ENV"); q_.data.shade_smooth(); q_.location = (x, y, float(land2.z(x, y)) + r_ * 0.25); q_.rotation_euler = (0, 0, 1.7 * j)
     fl = ground(land, -5.0, 11.0, -4.0, 5.0, 0.012); fl2 = ground(land2, -5.0, 16.0, -4.5, 5.5, 0.012); zf = lambda x, y: float(fl(x, y)); zf2 = lambda x, y: float(fl2(x, y))
     Sky(MARS, MOON).set(1.0, -58.0)                              # the same sky and sun as at the end of mo5b_far
@@ -252,7 +252,7 @@ def mo6_whack(o):
     hd = end_p[IX["neck"]] - end_p[IX["hip"]]; hyaw = math.degrees(math.atan2(-hd[1], -hd[0]))
     rest_root = T(xf, yf, zf2(xf, yf) - 0.05) @ R("Z", hyaw) @ S(G) @ T(0.72, 0, 0)
     LIE2 = dict(LIE, head=(0, 14, 46), lid=0.55, mouth=0.25, cross=0.18, brow=6, L=(-0.62, 0.66, 0.14), R=(-0.62, -0.66, 0.14))
-    ELBOW = dict(lean=(0, -61, 0), L=(-0.80, 0.50, 0.22), eL=(0, 1, -0.9)); UP_R = (-0.56, -0.50, 0.97)          # propped on his left elbow; where the fist with the thumb goes
+    ELBOW = dict(lean=(0, -61, 0), L=(-0.80, 0.50, 0.22), eL=(0, 1, -0.9)); UP_R = (-0.46, -0.56, 0.96)          # propped on his left elbow; where the fist with the thumb goes
     after = Keys([(10.0, LIE2), (10.18, dict()), (10.60, ELBOW, pop), (10.75, dict(lid=0.1, brow=14, mouth=0.35, gaze=(1, -0.2, 0.0))), (12.0, dict())], dict(helmet=True))
     HIPW = np.array((-0.40, -0.125, 0.40))
 
@@ -330,6 +330,25 @@ def mo6_whack(o):
             u = np.linspace(0, 1, 90); k_ = up(t, T_BLOW, T_BLOW + 2.4); p = np.array(hang(e, np.array(BACK), float(np.linalg.norm(e - np.array(BACK))) * (1.02 + 0.12 * k_), 90)); p[:, 1] += 0.04 * np.sin(u * 9 - t * 4) * u * (1 - u) * (1 - k_)
         p[:, 2] = np.maximum(p[:, 2], (fl if t <= T_HOLD else fl2)(p[:, 0], p[:, 1]) + 0.004); return p
 
+    # ---- at the end the rope lies ON the ground the whole way to the dart: on the mesh as it is now (furrow and its walls, craters), round the big rocks
+    def surface(x, y):
+        h = zf2(x, y)
+        hit, q, _, _ = ground2.ray_cast((x, y, 3.0), (0, 0, -1))
+        return float(q.z) if hit else h
+    def on_ground(p, t):
+        k_ = up(t, 9.6, 10.45)
+        if k_ <= 0: return p
+        bpy.context.view_layer.update()
+        arc = np.r_[0, np.cumsum(np.linalg.norm(np.diff(p[:, :2], axis=0), axis=1))]; w = np.linspace(0, arc[-1], 420); q = np.stack([np.interp(w, arc, p[:, c]) for c in range(3)], 1)
+        q[:, 1] += 0.035 * np.sin(q[:, 0] * 3.1) * np.clip(w / 0.6, 0, 1) * np.clip((arc[-1] - w) / 0.6, 0, 1) * k_      # a lazy snake, as a thrown rope lies
+        q[:, 1] -= k_ * 0.20 * np.minimum(w, 2.6) * np.clip((7.0 - w) / 3.5, 0, 1)                        # on the near side of the furrow, not down inside it
+        for x_, y_, r_ in ROCKS:                                       # round the rocks, not through them
+            d = q[:, :2] - (x_, y_); L = np.linalg.norm(d, axis=1); m = L < r_ * 1.35
+            if m.any(): side = np.where(q[m, 1] >= y_, 1.0, -1.0); dx = q[m, 0] - x_; q[m, 1] += k_ * (y_ + side * np.sqrt(np.maximum((r_ * 1.35) ** 2 - dx ** 2, 0)) - q[m, 1])
+        z = np.array([surface(x, y) for x, y in q[:, :2]]); z = np.maximum.reduce([z, np.r_[z[1:], z[-1]], np.r_[z[0], z[:-1]]]) + 0.011
+        u = k_ * np.clip(w / 0.45, 0, 1); q[:, 2] = np.maximum(q[:, 2] * (1 - u) + z * u, z - (1 - k_))
+        return q
+
     # ---- dust
     feet = [r_hold @ Vector((0.03, s_ * 0.15, 0.02)) for s_ in (1, -1)]
     grit = [Grit("getup%d" % j, tuple(root(0) @ Vector((-0.55, 0.25 * s_, 0.02))), (0, 0.2 * s_, 0.6), 0.45, 0.7, 120, 1.62, 1.0 + 0.1 * j, 0.1, "#8f8b85", (0.002, 0.007), 71 + j, fl, 0.10) for j, s_ in enumerate((1, -1))]
@@ -359,7 +378,7 @@ def mo6_whack(o):
         if t > T_BLOW:
             f = follow_(t); b = up(t, T_BLOW, T_BLOW + 0.12, brake); loc, tgt, lens = loc.lerp(L0, b), tgt.lerp(T0, b), lens + (LENS0 - lens) * b          # it jerks back, but stays where he was
             u = up(t, T_BLOW + 4 / 24, T_BLOW + 13 / 24); z_ = up(t, 10.0, 11.0)
-            tgt1 = Vector((f.x, f.y, max(0.42, f.z * 0.7 + 0.22))).lerp(Vector((xf - 0.50, yf - 0.05, 0.28)), z_); loc1 = Vector((f.x * 0.93 - 0.25, -4.4 + f.y * 0.5, 1.1)).lerp(Vector((xf - 0.95, yf - 3.55, 1.95)), z_)
+            tgt1 = Vector((f.x, f.y, max(0.42, f.z * 0.7 + 0.22))).lerp(Vector((xf - 0.50, yf - 0.05, 0.47)), z_); loc1 = Vector((f.x * 0.93 - 0.25, -4.4 + f.y * 0.5, 1.1)).lerp(Vector((xf - 0.95, yf - 3.55, 1.95)), z_)
             loc, tgt, lens = loc.lerp(loc1, u), tgt.lerp(tgt1, u), lens + (44 - lens) * u
         sh = np.array(quake(t, T_BLOW, 0.042, 0.45)) + np.array(quake(t, flight_t(at.landed), 0.075, 0.38, 2)) + np.array(quake(t, flight_t(t2), 0.030, 0.30, 4))
         s_ = Vector(sh); put(cam, loc + s_, tgt + s_ * 1.6, lens, 9.0)
@@ -385,7 +404,7 @@ def mo6_whack(o):
         see = t > 6.05
         for q in d2.root.children_recursive: q.hide_render = not see
         moving(d2.root.parent, i, dart_at) if not (T_HOLD - 0.05 < t < T_BLOW + 0.05) else move(d2.root.parent, i, dart_at(t), dart_at(t))
-        if see: thin_rope("rope", rope(t), cam)
+        if see: thin_rope("rope", on_ground(rope(t), t), cam)
         else: drop("rope")
         c = tip(min(t, T_HIT)); dist_ = (c - cam.location).length
         g = (up(t, 2.6, 3.0) * (1 - up(t, 6.0, 6.35))) * (0.55 + 0.45 * up(t, 3.0, 6.0)) * (1 + 0.25 * math.sin(t * 17))

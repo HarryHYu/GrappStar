@@ -135,6 +135,13 @@ class Man(Actor):
                 for v in o.data.vertices:
                     q = M @ v.co
                     if q.z < 0.02: u = (0.02 - q.z) / 0.22; q += w * u * u + Vector((q.x, q.y, 0)) * 0.10 * u * u; v.co = Mi @ q
+        if s.outfit == "farmer":                                           # his hair is an open shell: close it towards the face, or one looks into the dark inside
+            v, f = [], []
+            for sg in (1, -1):
+                o = len(v)
+                for r, z in ((0.247, 0.150), (0.252, 0.32), (0.236, 0.42), (0.165, 0.505), (0.05, 0.545)): y = 0.225 * math.sqrt(max(1 - (0.050 / 0.232) ** 2 - ((z - 0.265) / 0.262) ** 2, 0)); v += [(r * math.cos(math.radians(78)), sg * r * math.sin(math.radians(78)) * 0.97, z), (0.050, sg * y * 0.88, min(z, 0.52))]
+                f += [(o + 2 * j, o + 2 * j + 1, o + 2 * j + 3, o + 2 * j + 2) for j in range(4)]
+            k.add(v, f, hair, H)
         return s
 
 
@@ -439,7 +446,7 @@ def ca1(o):
             q = qin(t); (u, hu), (v, hv) = H.at(q); w = up(t, SNAG - 0.02, SNAG + 0.12); A_, B_ = F.lerp(K0, u) + Vector((0, 0.03, 0.10)) * hu, F.lerp(K0, v) + Vector((0, -0.03, 0.10)) * hv; A2, B2 = F.lerp(K0, 0.70), F.lerp(K0, 0.18); A_, B_ = A_.lerp(A2, w), B_.lerp(B2, w)
             c = up(t, 3.7, 4.0) * (1 - w); s_ = math.sin(TAU * q / (H.L / 0.58) * 2); tu = tug(t); st = up(t, 7.12, 7.45) * (t < J); p["lean"] = (p["lean"][0], p["lean"][1] + 4 * c * s_ - 55 * tu + 1.2 * st * math.sin(t * 57), p["lean"][2]); p["head"] = (p["head"][0], p["head"][1] - 3 * c * s_ + 25 * tu, p["head"][2] + 1.5 * st * math.sin(t * 71)); p["hip"] = (p["hip"][0] - 0.35 * tu, p["hip"][1], p["hip"][2])
             pull = Vector((-0.55 * tu, 0, 0)); pre = up(t, 7.10, 7.40) * (t < J); jerkd = up(t, J + 0.05, J + 0.30, brake); back = up(t, J + 0.70, J + 1.05); d = pull + Vector((0.0, 0, -0.05)) * pre + Vector((0.20, 0, 0.06)) * jerkd * (1 - back) + Vector((-0.04, 0, -0.10)) * back
-            p["L"] = tuple(Vector(p["L"]).lerp(A_ + d + Vector((0.30, 0.02, 0.02)) * jerkd * (1 - back), g)); p["R"] = tuple(Vector(p["R"]).lerp(B_ + d + Vector((0.0, -0.05, 0.02)) * back, g)); fl = jerkd * (1 - up(t, J + 0.62, J + 0.92))
+            p["L"] = tuple(Vector(p["L"]).lerp(A_ + d + Vector((0.02, 0.055, -0.045)) * up(t, 7.10, 7.40) * (1 - jerkd) + Vector((0.30, 0.02, 0.02)) * jerkd * (1 - back), g)); p["R"] = tuple(Vector(p["R"]).lerp(B_ + d + Vector((0.0, -0.05, 0.02)) * back, g)); fl = jerkd * (1 - up(t, J + 0.62, J + 0.92))
             if fl > 0: a2 = TAU * (t - J) / 0.34; p["R"] = tuple(Vector(p["R"]).lerp(Vector((0.12 + 0.25 * math.cos(a2), -0.62, 0.98 + 0.25 * math.sin(a2))), fl))      # one arm rows in the air
         return blink(p, t, (3.30, 4.62, 6.30, 9.02, 10.02))
     him.late(pose, root, sec, G4)

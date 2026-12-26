@@ -8,7 +8,7 @@
 A shot:   @shot("mo3_yank")
           def mo3_yank(o): ...build the world once...; def fr(i): ...put everything where it belongs in picture i...; fr.marks = lambda i: dict(name=(x, y, z)); return fr"""
 import os, sys, json, time, glob, subprocess, importlib, math
-HERE = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [os.path.dirname(HERE), HERE]; import timeline as TL; os.environ.setdefault("GS_REPO", os.path.abspath(os.path.join(HERE, "../../../..")))
+HERE = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [os.path.dirname(HERE), HERE]; import timeline as TL; os.environ.setdefault("GS_REPO", os.path.abspath(os.path.join(HERE, "../../../.."))); os.environ.setdefault("GS_ROVER", str(TL.rover(next((q for q in sys.argv[2:] if "=" not in q), ""))))
 FR = os.path.join(os.environ.get("GS_FRAMES") or os.path.join(os.path.expanduser("~"), "gs_render", "frames"), "toons"); FPS = 24; SHOTS = {}; PARTS = os.path.join(os.environ["GS_REPO"], "docs/media/film/parts/toons")
 
 
@@ -59,7 +59,7 @@ def main(a):
     n = SHOTS[a[1]]["n"]; A, B = int(o.get("from", 0)), min(int(o.get("to", n - 1)), n - 1); W, H = int(o.get("w", 480 if c == "test" else 1920)), int(o.get("h", 270 if c == "test" else 1080)); th = int(o.get("threads", os.cpu_count())); D = os.path.join(FR, a[1])
     if c == "test":
         from PIL import Image, ImageDraw
-        m = int(o.get("n", 12)); todo = sorted({int(round(A + (B - A) * k / max(m - 1, 1))) for k in range(m)}); T = os.path.join(FR, "test", a[1]); pictures(a[1], todo, W, H, int(o.get("spp", 6)), T, th, True); col = int(o.get("cols", 4 if m > 6 else 3)); rows = math.ceil(len(todo) / col); S = Image.new("RGB", (col * (W + 6), rows * (H + 6)), (30, 30, 30))
+        m = B - A + 1 if o.get("n") == "all" else int(o.get("n", 12)); todo = sorted({int(round(A + (B - A) * k / max(m - 1, 1))) for k in range(m)}); T = os.path.join(FR, "test", a[1]); pictures(a[1], todo, W, H, int(o.get("spp", 6)), T, th, True); col = int(o.get("cols", 4 if m > 6 else 3)); rows = math.ceil(len(todo) / col); S = Image.new("RGB", (col * (W + 6), rows * (H + 6)), (30, 30, 30))
         for k, i in enumerate(todo):
             p = os.path.join(T, "%04d.png" % i); q = p[:-4] + "_o.jpg"; writing(a[1], i, p, q); im = Image.open(q); ImageDraw.Draw(im).text((6, 4), "%.2f s" % (i / FPS), fill=(255, 255, 255), stroke_width=1, stroke_fill=(0, 0, 0)); S.paste(im, ((k % col) * (W + 6) + 3, (k // col) * (H + 6) + 3))
         os.makedirs(os.path.join(FR, "sheets"), exist_ok=True); q = o.get("out") or os.path.join(FR, "sheets", a[1] + ".jpg"); S.save(q, quality=90); print(q, S.size)

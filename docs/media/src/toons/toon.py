@@ -146,6 +146,13 @@ def guy(outfit, pose=None, root=None, name="guy"):
         for sg in (1, -1): k.ball((0.092, 0.092, 0.085), mat("cheek", "#d98a86", 0.6) if not p["blue"] else mat("cheek_blue", "#c58fa6", 0.6), H @ T(0.190, sg * 0.150, 0.205), 2, 0.02)
         k.ball((0.03, 0.036, 0.028), C["nose"], H @ T(0.292, 0, 0.142), 1, 0); k.ball((0.012, 0.016, 0.012), C["mouth"], H @ T(0.318, 0, 0.142), 1, 0)
     k.lathe([(0.247, 0.225), (0.252, 0.32), (0.236, 0.42), (0.165, 0.505), (0.05, 0.545)], C["hair"], H, 10, (1.0, 0.97), a0=78, a1=282, caps=False)
+    if outfit == "astronaut":                                              # the hair is an open shell: close it towards the face (the farmer's: film_pirate.py)
+        v, f = [], []
+        for sg in (1, -1):
+            o = len(v)
+            for r, z in ((0.247, 0.150), (0.252, 0.32), (0.236, 0.42), (0.165, 0.505), (0.05, 0.545)): y = 0.225 * math.sqrt(max(1 - (0.050 / 0.232) ** 2 - ((z - 0.265) / 0.262) ** 2, 0)); v += [(r * math.cos(math.radians(78)), sg * r * math.sin(math.radians(78)) * 0.97, z), (0.050, sg * y * 0.88, min(z, 0.52))]
+            f += [(o + 2 * j, o + 2 * j + 1, o + 2 * j + 3, o + 2 * j + 2) for j in range(4)]
+        k.add(v, f, C["hair"], H)
     if not p["hat"] or outfit == "astronaut": k.lathe([(0.246, 0.40), (0.200, 0.475), (0.10, 0.535), (0.02, 0.55)], C["hair"], H, 10, jit=0.02); [k.limb(H @ Vector((0.05 - 0.05 * i, 0.03 * (i - 1), 0.52)), H @ Vector((0.13 - 0.07 * i, 0.06 * (i - 1), 0.64 - 0.02 * i)), 0.045, 0.008, C["hair"], 5) for i in range(3)]
     if outfit == "pirate" and p["hat"]: tricorn(k, H @ T(-0.01, 0, 0.415) @ R("Y", -5)); k.tube([H @ (Vector((0.01, 0.245, 0.20)) + 0.032 * Vector((math.cos(a), 0, math.sin(a)))) for a in np.linspace(0, 2 * math.pi, 10, endpoint=False)], 0.008, mat("gold", "#e0a526", 0.35, 0.9), 5, True)
     if outfit == "farmer" and p["hat"]: strawhat(k, H @ T(-0.01, 0, 0.415) @ R("Y", -7)); k.tube([H @ Vector((0.292, -0.045, 0.125)), H @ Vector((0.37, -0.10, 0.112)), H @ Vector((0.45, -0.145, 0.085))], 0.0065, mat("straw", "#dcb45a", 0.8), 5)

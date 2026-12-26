@@ -18,9 +18,9 @@ W_ = dict(frame=("Frame", "takes all the force", 0.66, 0.115), charge=("Charge s
           vtx=("Video transmitter", "sends the picture live", 0.055, 0.115), camera=("Camera", "looks out of the nose", 0.66, 0.865),
           drv=("Motor drivers", "switch the motors", 0.735, 0.115), legm=("Leg motor", "flips it over", 0.78, 0.18), armm=("Arm motor", "swings the drills down", 0.62, 0.865), drm=("Two drill motors", "turn the drills", 0.055, 0.865),
           drills=("Two drills", "dig it in", 0.36, 0.865), leg=("Leg", "flips it the right way up", 0.055, 0.115), nose=("Soft nose", "takes the landing", 0.70, 0.865), plug=("Power plug", "plug in to switch on", 0.055, 0.865),
-          clamps=("Soft clamps", "hold the batteries", 0.325, 0.865), wifi=("WiFi antenna", "", 0.045, 0.485))
+          clamps=("Soft clamps", "hold the batteries", 0.325, 0.865))
 _t = _times(); MORE = {3.5: 0.12, 7.0: 0.10, 11.15: 0.35, 14.5: 0.30, 20.4: 0.35}                  # the words stay a little longer than the marks say
-OWN = dict(wifi=(8.9, 11.15), clamps=(5.05, 6.95), drv=(15.1, 16.9), drm=(18.0, 20.05))                                  # times that differ from film_build.LABELS: the drivers while they lie free, the drill motors until the drills come
+OWN = dict(clamps=(5.1, 7.1), drv=(15.1, 16.9), drm=(18.0, 20.05))                                  # times that differ from film_build.LABELS: the drivers while they lie free, the drill motors until the drills come
 AT2 = dict(drv2=15.45)                                                                       # the second line comes a little later: its part is still on its way
 L = {k: (*(OWN[k] if k in OWN else (_t[k][0], _t[k][1] + MORE.get(round(_t[k][1], 2), 0))), *v) for k, v in W_.items()}
 WAY = dict(drm2=((0.115, 0.80), (0.115, 0.135), (0.47, 0.135)))                                               # corners of a line that goes round the dart and not across it
@@ -124,7 +124,7 @@ def test():
                 bad += [(s, i, k, "on label " + o) for o, c in on.items() if o != k and hit(b, c)] + [(s, i, k, "on " + o) for o, c in part.items() if hit(b, c)]
             tb = (290, 90, 1630, 325 if t > B3 + 3.5 else 240)                                # the title, and from 3.5 s on the line under it
             if t > B3 + 2.5 and "machine" in part and hit(tb, part["machine"]): bad.append((s, i, "title", "on machine", [round(v) for v in part["machine"]]))
-            if len(on) > 5: bad.append((s, i, list(on), "more than five"))
+            if len(on) > 4: bad.append((s, i, list(on), "more than four"))
     print(n, "pictures looked at, at most", most, "labels at once;", len(bad), "faults"); [print("  ", *b) for b in bad[:40]]; return not bad
 
 

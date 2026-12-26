@@ -9,7 +9,7 @@
 A shot:   @shot("mo3_yank")
           def mo3_yank(o): ...build the world once...; def fr(i): ...put everything where it belongs in picture i...; fr.marks = lambda i: dict(name=(x, y, z)); return fr"""
 import os, sys, json, time, glob, subprocess, importlib, math
-HERE = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [os.path.dirname(HERE), HERE]; import timeline as TL; os.environ.setdefault("GS_REPO", os.path.abspath(os.path.join(HERE, "../../../.."))); os.environ.setdefault("GS_ROVER", str(TL.rover(next((q for q in sys.argv[2:] if "=" not in q), "")))); os.environ.setdefault("GS_SOLAR", str(int(TL.solar(next((q for q in sys.argv[2:] if "=" not in q), "")))))
+HERE = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [os.path.dirname(HERE), HERE]; import timeline as TL; os.environ.setdefault("GS_REPO", os.path.abspath(os.path.join(HERE, "../../../.."))); os.environ.setdefault("GS_ROVER", str(TL.rover(next((q for q in sys.argv[2:] if "=" not in q), ""))))
 FR = os.path.join(os.environ.get("GS_FRAMES") or os.path.join(os.path.expanduser("~"), "gs_render", "frames"), "toons"); FPS = 24; SHOTS = {}; PARTS = os.path.join(os.environ["GS_REPO"], "docs/media/film/parts/toons")
 
 

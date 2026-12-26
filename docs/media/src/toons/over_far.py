@@ -1,5 +1,6 @@
 """Writing on ma1b_mars and mo5b_far: the bows, the metres on the ground, the words of SHOTLIST2.md"""
 from PIL import Image, ImageDraw, ImageFont
+from over_window import disc
 SHOTS = ["ma1b_mars", "mo5b_far"]
 # sounds he makes: second of the shot, seconds long, what
 VOICE = {"ma1b_mars": [(3.68, 0.30, "the Martian: tiny high gasp, he sees us"), (4.24, 0.55, "the Martian: thin quick squeak, runs behind the rock, stops short when he is hidden"), (6.48, 0.40, "the Martian: frightened squeak, jumps up from behind the rock"), (6.95, 1.90, "the Martian: small hoppy squeaks, one for each jump (about 5 a second), get softer to the right"),
@@ -75,7 +76,7 @@ def calm(im, w):
 
 
 def mo5b_far(t, im, m):
-    im = calm(im, io(t, 8.2, 99, 0.5)); p = Pen(im); a = io(t, 1.7, 4.0)
+    im = disc(calm(im, io(t, 8.2, 99, 0.5)), (0, 0, 1, 0.6)) if t > 3.7 else im; p = Pen(im); a = io(t, 1.7, 4.0)
     if a: x = m["rovertop"][0]; p.text(max(x, 0.30), 0.10, "A 30 kg rover feels like 5 kg here.", 50, a, True)
     if t >= 3.7:
         E, M, L = curve(m, "earth"), curve(m, "mars"), curve(m, "moon"); w = io(t, 4.5, 99, 0.4); scale(p, m, 32, w); dots(p, E, 0.9 * w, 2.8, 14); dots(p, M, 0.9 * w, 2.8, 14); p.line(flown(L, m["dart"][0]) + [m["dart"][:2]], 5.0, NEW, w); g = io(t, 6.3, 99, 0.6)

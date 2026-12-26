@@ -181,6 +181,21 @@ class Clods:
         d = s.o.data; d.vertices.foreach_set("co", np.vstack(P).astype(np.float32).ravel()); d.attributes["scl"].data.foreach_set("value", (s.z * np.concatenate(A)).astype(np.float32)); d.attributes["rot"].data.foreach_set("vector", (s.rot + s.w * np.concatenate(B)[:, None] * 3).astype(np.float32).ravel()); d.update()
 
 
+class Streaks:
+    """the same for ea1, with motion blur (short streaks, 0.3 of the true length, else the lumps are smeared away): what is in the air is one mesh with its speed in it, what has landed are lumps that lie still"""
+    def __init__(s, gusts, seed=6):
+        s.still = Clods("landed", gusts, seed); r = np.random.default_rng(seed); s.g = gusts; s.z = s.still.z; s.S = [E.ico(1, 560 + i, 0.24, 0.80) for i in range(8)]; s.V = np.array([q[0] for q in s.S]); s.F = np.array([q[1] for q in s.S]); s.k = r.integers(0, 8, len(s.z)); s.r0, s.w = s.still.rot, s.still.w; s.m = E.soil_mat("crumb9", True); s.o = None
+    def set(s, t):
+        a = np.concatenate([t - q.t for q in s.g]); end = np.concatenate([q.end for q in s.g]); b = np.clip(a, 0, end); X = np.vstack([q._free(np.clip(t - q.t, 0, q.end)) for q in s.g]); v0 = np.vstack([q.v for q in s.g]); K_ = s.g[0].air; air = (a >= 0) & (a < end); d = s.still.o.data
+        d.vertices.foreach_set("co", X.astype(np.float32).ravel()); d.attributes["scl"].data.foreach_set("value", (s.z * (a >= end)).astype(np.float32)); d.update()
+        if s.o is not None: me = s.o.data; bpy.data.objects.remove(s.o); bpy.data.meshes.remove(me); s.o = None
+        i = np.flatnonzero(air)
+        if not len(i): return
+        e = np.exp(-K_ * b[i])[:, None]; v = v0[i] * e + np.array([0, 0, -9.81]) / K_ * (1 - e); an = s.r0[i] + s.w[i] * b[i][:, None] * 3; P = s.V[s.k[i]] * s.z[i][:, None, None]; c, q = np.cos(an), np.sin(an)
+        for ax, (m, n) in enumerate(((1, 2), (2, 0), (0, 1))): A, B = P[..., m].copy(), P[..., n].copy(); P[..., m] = A * c[:, ax, None] - B * q[:, ax, None]; P[..., n] = A * q[:, ax, None] + B * c[:, ax, None]
+        nv = P.shape[1]; F_ = (s.F[s.k[i]] + nv * np.arange(len(i))[:, None, None]).reshape(-1, 3); me = D.mesh("streaks", (P + X[i][:, None]).reshape(-1, 3), F_, s.m, smooth=0); me.shade_smooth(); me.attributes.new("velocity", "FLOAT_VECTOR", "POINT").data.foreach_set("vector", np.repeat(v * 0.30, nv, 0).astype(np.float32).ravel()); s.o = D.obj("streaks", me, "ENV")
+
+
 def gust(at, dir, v, spread, n, t0, long, big, seed, r=0.012):
     """one stream of soil; big: the largest lump (radius, m)"""
     g = Grit(f"path{seed}", at, dir, v, spread, n, 9.81, t0, long, "#6a4e38", (0.001, 0.002), seed, lambda x, y: np.zeros(np.shape(x)) + 0.004, r, air=1.3); u = np.random.default_rng(seed + 900).random(n); p = -1.3; lo = 0.0009; g.z = (lo ** p + u * (big ** p - lo ** p)) ** (1 / p); return g
@@ -204,9 +219,9 @@ def ea1_stuck(o):
     for b, (a, e, rev) in enumerate(d.B):
         for sd in (-1, 1):
             for k, x in enumerate(AX):
-                n = (800, 1300, 2000)[b] if sd < 0 else (450, 700, 1100)[b]; v = (2.0, 2.5, 3.0)[b] * (1.0 if k == 2 else 0.75); q = 100 + 10 * b + k + (sd > 0) * 5
-                G_.append(gust((x - 0.070, sd * TY, 0.022), (-0.80, 0.02 * sd, 0.95), v, 0.17, int(n * (1.6 if k == 2 else 0.7)), a + 0.06, e - a - 0.08, 0.0065, q)); G_.append(gust((x - 0.045, sd * (TY + 0.034), 0.014), (-0.62, 0.42 * sd, 0.85), v * 0.62, 0.22, int(n * 0.6), a + 0.06, e - a - 0.08, 0.005, q + 100, 0.010))
-    G_.append(gust((0.10, -TY, 0.004), (0.5, -0.2, 0.7), 0.55, 0.6, 300, 1.97, 0.06, 0.004, 7, 0.03)); cl = Clods("flying", G_); quick(); rp = O2.Line2(cam.c, 1.9)
+                n = (800, 2600, 4000)[b] if sd < 0 else (450, 1400, 2200)[b]; v = (2.0, 2.5, 3.0)[b] * (1.0 if k == 2 else 0.75); q = 100 + 10 * b + k + (sd > 0) * 5
+                G_.append(gust((x - 0.070, sd * TY, 0.022), (-0.80, 0.02 * sd, 0.95), v, 0.17, int(n * (1.6 if k == 2 else 0.7)), a + 0.06, e - a - 0.08, (0.0065, 0.0095, 0.0120)[b], q)); G_.append(gust((x - 0.045, sd * (TY + 0.034), 0.014), (-0.62, 0.42 * sd, 0.85), v * 0.62, 0.22, int(n * 0.6), a + 0.06, e - a - 0.08, (0.005, 0.007, 0.0085)[b], q + 100, 0.010))
+    G_.append(gust((0.10, -TY, 0.004), (0.5, -0.2, 0.7), 0.55, 0.6, 300, 1.97, 0.06, 0.004, 7, 0.03)); cl = Streaks(G_); quick(); rp = O2.Line2(cam.c, 1.9)
     def fr(i):
         t = i / FPS; p.rover(i); p.soil.set(t, sum(up(t, a, b, lin) * w for (a, b, _), w in zip(d.B, (0.25, 0.35, 0.40)))); cam.set(t)
         J = p.m.joints(tm(t)); J.pop("rover"); p.L.set(J, off=OFF); p.dart(i, tm); q = p.line(t, tm(t)); rp.set(F.clean_rope(q), q[33])

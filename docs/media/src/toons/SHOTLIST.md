@@ -4,7 +4,7 @@ About five minutes, full HD, 24 pictures a second, for YouTube. Funny **and** in
 
 ## Rules for every helper
 
-1. You write only your own two files: `film_NAME.py` (scenes) and `over_NAME.py` (what is written on the picture). Shared files (`toon.py`, `scenes.py`, `anim.py`, `film.py`, `worlds.py`, `timeline.py`, everything one folder up) stay as they are. Is one of them wrong, or do you need more? Put a changed copy of the function into your own file and say so in your report.
+1. You write only your own two files: film_NAME.py (scenes) and over_NAME.py (what is written on the picture). Shared files (`toon.py`, `scenes.py`, `anim.py`, `film.py`, `worlds.py`, `timeline.py`, everything one folder up) stay as they are. Is one of them wrong, or do you need more? Put a changed copy of the function into your own file and say so in your report.
 2. Look at `film_moon.py`, shot `mo3_yank`: a rough example that uses everything (poses, floppy rope, dust, camera, blur). Read `anim.py` whole, it is short. The people and props: `toon.py`, the sample scenes: `scenes.py`, samples of how it should look: run `run.py`.
 3. **Every picture depends only on its time,** never on the picture before. Many machines render pieces of the same shot. All chance comes from fixed seeds.
 4. **Look at it, really.** `film.py test ID n=16`, then open the sheet and look at every picture like a strict viewer: does a foot, a hand or a rope go through something? Does something float, jump, or stand still like a doll? Is a face hidden? Does it read in one second? Is it funny? Then fix, again and again. Also look at 6 neighbouring pictures in a fast bit (`from= to=`), and at two or three full HD pictures (`film.py render ID from=100 to=100`).
@@ -13,7 +13,7 @@ About five minutes, full HD, 24 pictures a second, for YouTube. Funny **and** in
 7. Speed: full HD must take **under 40 seconds a picture on 4 cores with 16 samples**. Set `spp`, `noise` in `@shot(...)`. One heavy program at a time on your machine. No command in the foreground for longer than 100 seconds.
 8. Writing on the picture: Liberation Sans, white, thin dark edge, large enough for a phone (at least 40 pixels high in full HD, small print 26). At most three labels at once, none on top of another or on the part it names. Only the words given below, nothing invented. No long dashes. Numbers only from this list.
 9. Never write or show that something was built, thrown, tested or works. "by our sums", "simulated", "in this animation". No real person's face, no NASA logo. No names of the students, no school. No model name of an AI in any file or commit.
-10. Hand in: push your branch with your files, and with `docs/media/film/parts/toons/preview_ID.mp4` for each of your shots (`film.py preview ID`, that folder is ignored by git, so `git add -f`). Nothing over 20 MB. **Do not render the whole shot in full HD** before you are told to.
+10. Hand in: push your branch with your files, and with the small film preview_ID.mp4 from docs/media/film/parts/toons for each of your shots (`film.py preview ID`, that folder is ignored by git, so `git add -f`). Nothing over 20 MB. **Do not render the whole shot in full HD** before you are told to.
 
 ## The man
 
@@ -26,7 +26,7 @@ One man, three outfits: pirate, farmer, astronaut. Vain, sure of himself, unluck
 ## Act 1: Spirit (helper SPIRIT)
 
 Everything is seen **through the eye of the NASA rover Spirit** (dark round edge, a little grain, small text top left like a camera display: name, day). Real photos where they exist, moved gently (slow push, small shake when it drives); recreated pictures carry a small "recreated". It is a being, we feel for it. The photo credit stands small at the bottom right of each photo.
-Samples: `spirit.py`. Real photos, free with credit: first colour photo PIA04995 (NASA/JPL/Cornell), sunset PIA07997 (NASA/JPL/Texas A&M/Cornell), belly PIA12102 (NASA/JPL/USGS). Look for a few more on science.nasa.gov (photojournal): the rover being built (no recognisable faces), the launch, its wheel tracks, the hills (Husband Hill), its dusty solar panels. Write every photo's number, credit and page into `PHOTOS.md`. The photo files do not go into git: a small script `get_photos.sh` fetches them.
+Samples: `spirit.py`. Real photos, free with credit: first colour photo PIA04995 (NASA/JPL/Cornell), sunset PIA07997 (NASA/JPL/Texas A&M/Cornell), belly PIA12102 (NASA/JPL/USGS). Look for a few more on science.nasa.gov (photojournal): the rover being built (no recognisable faces), the launch, its wheel tracks, the hills (Husband Hill), its dusty solar panels. Write every photo's number, credit and page into PHOTOS.md. The photo files do not go into git: a small script get_photos.sh fetches them.
 
 | Shot | What we see | Words on the picture |
 |---|---|---|

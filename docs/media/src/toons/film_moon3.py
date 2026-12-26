@@ -81,6 +81,7 @@ US = 0.55                                                             # share of
 def pose(T_, arms=True, quick=False):
     p = _pose(T_, arms, quick); s = tremble(T_)
     if not quick: gaze(p, T_)
+    p["sockets"] = up(T_, Y, Y + 0.13) if T_ > Y else 0.0             # wide open eyes stay whole and round (toon.sockets): comes with the jerk (picture 92 to 94) and stays until he is out of the picture
     w = up(T_, M3 + 5.0, M3 + 5.6)
     if w:                                                             # paddles slowly as if there were water
         a = 2 * math.pi * 0.85 * (T_ - M3 - 5.0); g = lambda k, x, y, z, ph: p.__setitem__(k, tuple(Vector(p[k]) + w * Vector((x * math.cos(a + ph), y * math.sin(a + ph), z * math.sin(a + ph))))); g("L", 0.10, 0.02, 0.13, 0.0); g("R", 0.09, 0.02, 0.10, math.pi); g("fL", 0.13, 0.0, 0.05, 2.0); g("fR", 0.13, 0.0, 0.05, 2.0 + math.pi); p["mouth"] = p["mouth"] - w * 0.05 * (0.5 + 0.5 * math.sin(T_ * 23))
@@ -257,6 +258,13 @@ def tuck2(k, T_):
 
 
 # ------------------------------------------------------------------ the scene
+def over_edge(P, T_, an):
+    """the loose end of the drawn rope hangs over the front of the rover, not through it (as in film_moon.beside; the rover rocks here). The worked-out rope stays as it is"""
+    u = up(T_, M3 + 2.02, M3 + 2.20) * (1 - up(T_, M3 + 3.86, M3 + 3.94)); m = max([g[3] for g in an.grips if g[1] <= T_ < g[2]] or [999])
+    if not u: return P
+    A = np.array(rock(T_)); I = np.linalg.inv(A); q = P @ I[:3, :3].T + I[:3, 3]; k = (np.arange(len(P)) > m + 3) & (np.abs(q[:, 1]) < 0.165) & (q[:, 2] < 0.132); x = np.maximum(q[:, 0], np.interp(q[:, 2], *zip(*F.NOSE)) + 0.009); q[:, 0] = np.where(k, q[:, 0] + u * (x - q[:, 0]), q[:, 0]); Q = P.copy(); Q[k] = (q @ A[:3, :3].T + A[:3, 3])[k]; return Q
+
+
 class Take:
     """everything that both shots share. set(i, T) puts it where it belongs in picture i"""
     def __init__(s):
@@ -280,7 +288,7 @@ class Take:
         else: move(s.ank.root, i, s.an.at(T_ - h), s.an.at(T_ + h), s.an.at(T_)); s.ank.root.scale = (F.A,) * 3
         if T_ > M4 - 1.0: drop("rope")
         else:
-            P = s.rope.at; b, a0, a1 = P(T_), P(T_ - h), P(T_ + h); g = tremble(T_)
+            P = lambda q: over_edge(s.rope.at(q), q, s.an); b, a0, a1 = P(T_), P(T_ - h), P(T_ + h); g = tremble(T_)
             if g > 0.05: n = np.arange(len(b)); hk = max(k for _, g0, g1, k in s.an.grips if g0 <= T_ < g1); w = (np.sin(np.pi * np.clip(n / hk, 0, 1)) * (n < hk) * 0.0065 * g)[:, None] * np.array([[0, 0.5, 1.0]]); a0, a1 = a0 - w, a1 + w
             if 107.5 < i < 110.5: b, a0, a1 = b[:102], a0[:102], a1[:102]        # the last two points would stand up at the lower edge; the rest lies flat and sinks out of the picture
             if 110.5 < i < 160.5:                                 # the loose end leaves the picture below: nothing of it may stand up into the picture again

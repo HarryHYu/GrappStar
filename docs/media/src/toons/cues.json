@@ -5,7 +5,7 @@
 "marks": {
 "ea3b_shot": {"close": 4.667, "latch": 5.2, "bang": "p130", "stop": 5.76, "off": 5.92, "rope": 6.04, "fast": 6.7},
 "ea5b_flip": {"rest": 0.5, "thud": 1.3, "strain": 2.9, "over": 4.3, "thud2": 5.2, "zip": 6.0},
-"ma1b_mars": {"zip": 11.9},
+"ma1b_mars": {"leg": 12.61, "stiff": 12.78, "fright": 12.93, "run": 13.23, "away": 13.31},
 "mo6_whack": {"finger": 10.7}},
 "shots": {
 "sp1_wake": [
@@ -426,15 +426,15 @@
  [8.73, "squeak", 0.28, 0.85, {"mood": "oh"}],
  [8.95, "tap_ground", 0.18, 0.91],
  [9.2, "flop", 0.7, 0.6],
- ["zip", "servo_zip", 1.8, 0.1],
  [12.2, "squeak", 0.8, 0.2, {"mood": "hm"}],
  [12.55, "tap", 0.8, 0.1],
- [12.6, "drill", 1.7, 0.1, {"sec": 0.22, "bite": [0, 0]}],
- [12.8, "squeak", 0.62, 0.1, {"mood": "eek"}],
- [12.94, "tap_ground", 0.7, 0],
- [12.96, "steps", 0.5, 0.5, {"sec": 0.5, "a": 12, "b": 14, "away": 0.6}],
- [12.98, "drill", 0.8, 0.1, {"sec": 0.3, "bite": [0, 0]}],
- [13.02, "squeak", 0.9, 0.6, {"mood": "eek"}]],
+ ["leg", "servo_zip", 1.8, 0.1],
+ ["leg", "drill", 0.7, 0.1, {"sec": ["leg", "stiff"], "bite": [0, 0]}],
+ ["fright", "squeak", 0.9, 0.1, {"mood": "eek"}],
+ ["run", "tap_ground", 0.7, 0],
+ ["run+0.01", "soil", 0.3, 0.2, {"sec": 0.25, "wet": 0.0}],
+ ["run+0.02", "steps", 0.5, 0.5, {"sec": 0.5, "a": 12, "b": 14, "away": 0.6}],
+ ["away", "squeak", 0.9, 0.6, {"mood": "eek"}]],
 "mo5b_far": [
  [0.3, "morph", 0.9, 0, {"sec": 2.2}]],
 "mo6_whack": [
@@ -548,6 +548,7 @@
  ["bu3b_drop", 0.45, 1.45, "the machine hangs above the rover and falls"],
  ["ea3b_shot", "latch+0.1", "bang-0.04", "one breath of nothing before the shot"],
  ["ea5b_flip", "thud+0.75", "strain-0.1", "on its back, ashamed"],
+ ["ma1b_mars", "stiff+0.06", "fright-0.01", "the foot of the dart at his nose, he stands stiff"],
  ["mo6_whack", 7.34, 7.415, "two pictures of nothing before the blow"],
  ["en4b_anchor", 8.0, 8.07, "time stands still before the blow"],
  ["mo1_noair", 0, 0.28, "no air on the Moon"],

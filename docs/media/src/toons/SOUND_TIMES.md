@@ -429,15 +429,16 @@ Made by `python audio.py events` out of cues.json. The time is the hit itself, o
 | ma1b_mars | 8.73 | 4:41.73 | 6762 | tap_ground |
 | ma1b_mars | 8.95 | 4:41.95 | 6767 | tap_ground |
 | ma1b_mars | 9.20 | 4:42.20 | 6773 | flop |
-| ma1b_mars | 11.90 | 4:44.90 | 6838 | servo_zip |
 | ma1b_mars | 12.20 | 4:45.20 | 6845 | squeak |
 | ma1b_mars | 12.55 | 4:45.55 | 6853 | tap |
-| ma1b_mars | 12.60 | 4:45.60 | 6854 | drill, 0.22 s long |
-| ma1b_mars | 12.80 | 4:45.80 | 6859 | squeak |
-| ma1b_mars | 12.94 | 4:45.94 | 6863 | tap_ground |
-| ma1b_mars | 12.96 | 4:45.96 | 6863 | steps, 0.50 s long |
-| ma1b_mars | 12.98 | 4:45.98 | 6864 | drill, 0.30 s long |
-| ma1b_mars | 13.02 | 4:46.02 | 6864 | squeak |
+| ma1b_mars | 12.61 | 4:45.61 | 6855 | drill, 0.17 s long |
+| ma1b_mars | 12.61 | 4:45.61 | 6855 | servo_zip |
+| ma1b_mars | 12.84 | 4:45.84 | 6860 | SILENCE until 285.92 s: the foot of the dart at his nose, he stands stiff |
+| ma1b_mars | 12.93 | 4:45.93 | 6862 | squeak |
+| ma1b_mars | 13.23 | 4:46.23 | 6870 | tap_ground |
+| ma1b_mars | 13.24 | 4:46.24 | 6870 | soil, 0.25 s long |
+| ma1b_mars | 13.25 | 4:46.25 | 6870 | steps, 0.50 s long |
+| ma1b_mars | 13.31 | 4:46.31 | 6871 | squeak |
 | mo5b_far | 0.30 | 4:47.30 | 6895 | morph, 2.20 s long |
 | mo5b_far | 3.10 | 4:50.10 | 6962 | MUSIC far, last bar line at 297.00 s |
 | mo6_whack | 0.25 | 4:57.25 | 7134 | man: groan |

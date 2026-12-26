@@ -119,11 +119,11 @@ def find_points():
 
 
 # ------------------------------------------------------------------------------------------------ ea5
-@shot("ea5_flip", ev=0.9, noise=0.04, spp=5)
+@shot("ea5_flip", ev=0.9, noise=0.04, spp=10)
 def ea5_flip(o):
     pl = Place(); d, w, m, f, X = pl.d, pl.w, pl.m, pl.f, pl.X; H = F.Landing(os.path.join(S.DATA, "landing_v48.json"))
     # the time: the fall and the hop slowed down, a second of nothing, the first push of the leg as a twitch, waiting, then the real push, faster and faster
-    one = A.path([(-0.1, -0.135), (0.30, 0.0), (0.55, 0.06), (1.45, 0.46), (1.8, 0.66), (2.0, 0.80)]); two = A.path([(2.0, 1.0), (3.22, 1.70), (3.36, 2.25), (3.80, 2.32), (4.75, 3.85), (5.05, 4.18), (5.45, 4.62), (5.75, 5.05), (6.55, 7.50), (6.70, 8.44), (7.45, 9.55), (8.1, 10.2)]); tm = lambda s: float((one if s < CUT5 else two)(s)[0])
+    one = A.path([(-0.1, -0.135), (0.30, 0.0), (0.55, 0.06), (1.45, 0.46), (1.8, 0.66), (2.0, 0.80)]); two = A.path([(2.0, 1.70), (3.22, 1.70), (3.36, 2.25), (3.80, 2.32), (4.75, 3.85), (5.05, 4.18), (5.33, 4.47), (5.70, 4.76), (6.10, 5.08), (6.35, 5.55), (6.92, 7.50), (7.04, 8.44), (7.66, 9.55), (8.15, 10.2)]); tm = lambda s: float((one if s < CUT5 else two)(s)[0])
     S0 = T((-12.0, -75.0, 0)); v0 = 6.8 * (H.at(0.0)[0][:3, :3] @ [-1000.0, 0, 0]); full = w.p(O2.rope_up(m, pl.t1, 0.0)); tie = np.linalg.inv(X) @ [*full[-1], 1.0]; lip = full[33]
     def pose(t):
         """before the first pose of the calculation: the same speed, backwards"""
@@ -142,7 +142,8 @@ def ea5_flip(o):
     falls = [F.O2.Falling(d, f, [q], when, seed=88 + k, ride=0, jump=n, up=up) for k, (q, when, n, up) in enumerate((((0.052, -0.076), (0.004, 0.030), 300, (0.45, 1.5)), ((0.030, 0.092), (0.33, 0.42), 170, (0.25, 0.9)), ((-0.035, 0.078), (0.50, 0.58), 150, (0.2, 0.7))))]
     # cameras: low on the ground while it hops, then nose to nose with the beetle, then back and round while it gets up
     camA = A.path([(0.0, 0.40, -0.42, 0.055, 0.00, -0.04, 0.140, 30), (0.5, 0.40, -0.42, 0.055, 0.01, -0.04, 0.115, 30), (1.0, 0.40, -0.41, 0.058, 0.01, 0.00, 0.110, 30), (1.5, 0.38, -0.38, 0.064, 0.025, 0.04, 0.050, 38), (2.0, 0.37, -0.36, 0.070, 0.03, 0.055, 0.035, 47)])
-    camB = A.path([(2.0, 0.250, -0.215, 0.050, 0.033, 0.050, 0.030, 40), (3.3, 0.215, -0.170, 0.044, 0.033, 0.050, 0.030, 40), (3.9, 0.215, -0.175, 0.048, 0.032, 0.048, 0.034, 40), (5.0, 0.310, -0.310, 0.110, 0.010, 0.010, 0.050, 38), (5.95, 0.275, -0.380, 0.135, 0.000, -0.025, 0.045, 38), (7.2, 0.220, -0.375, 0.125, -0.005, -0.030, 0.036, 47), (8.0, 0.200, -0.370, 0.120, -0.005, -0.030, 0.034, 50)])
+    # camB stands quite still until 3.8 s, so that the ground can not flicker in the silence; over_flight.py makes the slow push
+    camB = A.path([(2.0, 0.238, -0.199, 0.048, 0.033, 0.050, 0.030, 40), (3.80, 0.238, -0.199, 0.048, 0.033, 0.050, 0.030, 40), (5.0, 0.310, -0.310, 0.110, 0.010, 0.010, 0.050, 38), (6.35, 0.275, -0.380, 0.135, 0.000, -0.025, 0.045, 38), (7.35, 0.220, -0.375, 0.125, -0.005, -0.030, 0.036, 47), (8.0, 0.200, -0.370, 0.120, -0.005, -0.030, 0.034, 50)])
     cam = E.camera((0.4, -0.4, 0.06), (0, 0, 0.1), 32, 11.0); line = O2.Line2(cam); B = [d.root] + [d.g[k] for k in ("leg", "podL", "podR", "axle")]
     def fr(i):
         s = i / FPS; t = tm(s); a = s < CUT5 - 1e-6; way = camA if a else camB; edge = lambda q: min(q, CUT5 - 0.001) if a else max(q, CUT5)

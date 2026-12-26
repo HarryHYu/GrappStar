@@ -137,7 +137,7 @@ def root(T_):
 ST = dict(hip=(0, 0, 0.50), lean=(0, 0, 0), fL=(0, 0.14, 0), fR=(0, -0.14, 0), kL=(1, 0.15, 0), kR=(1, -0.15, 0), toe=(0, 0))
 BODY = Keys([(0.0, dict(lean=(0, -7, 0), hip=(0, 0, 0.49))), (1.9, {}), (2.15, dict(lean=(0, 6, 0), hip=(0, 0, 0.45))), (2.85, dict(lean=(0, 4, 0), hip=(0, 0, 0.46))),
              (3.05, dict(lean=(0, 5, -10), hip=(0, 0, 0.44))), (3.32, dict(lean=(4, 2, 34), hip=(0.02, 0.02, 0.49)), pop), (3.92, {}), (4.06, dict(lean=(0, 5, 26), hip=(0, 0, 0.44))), (4.36, dict(lean=(-4, 2, -24), hip=(0.02, -0.02, 0.49)), pop), (4.90, {}), (5.15, dict(lean=(0, 8, 0), hip=(0, 0, 0.45))), (5.42, {}),
-             (5.55, dict(lean=(0, 2, 6), hip=(-0.02, 0, 0.43))), (5.80, dict(lean=(0, 11, 14), hip=(0.02, 0.0, 0.50))), (6.08, dict(lean=(0, -8, 0), hip=(0, 0, 0.54))), (PLOP, dict(lean=(0, 4, 0), hip=(0, 0, 0.40)), rush), (6.55, dict(lean=(0, -2, 0), hip=(0, 0, 0.50)), pop),
+             (5.55, dict(lean=(0, 0, 6), hip=(-0.02, 0, 0.45))), (5.72, dict(lean=(0, 5, 0), hip=(-0.01, 0, 0.47))), (6.03, dict(lean=(0, 2, 0), hip=(-0.02, 0, 0.52))), (6.14, dict(lean=(0, 9, 0), hip=(-0.02, 0, 0.45))), (PLOP, dict(lean=(0, 4, 0), hip=(0, 0, 0.40)), rush), (6.55, dict(lean=(0, -2, 0), hip=(0, 0, 0.50)), pop),
              (6.95, dict(lean=(0, -9, 0), hip=(0, 0, 0.52))), (7.75, dict(lean=(0, 13, 0), hip=(0, 0, 0.44))), (8.15, {}), (8.50, dict(lean=(0, -7, 0), hip=(0, 0, 0.51))), (8.72, {}),
              (9.12, dict(lean=(0, 52, -4), hip=(-0.10, 0, 0.35), kL=(1, 0.6, 0), kR=(1, -0.6, 0))), (9.28, dict(lean=(0, 54, -4), hip=(-0.10, 0, 0.345))), (9.62, dict(lean=(0, 0, 0), hip=(0, 0, 0.42), kL=(1, 0.2, 0), kR=(1, -0.2, 0))), (9.86, dict(hip=(0, 0, 0.54), toe=(14, 14), fL=(0, 0.14, 0), fR=(0, -0.14, 0))), (10.06, dict(hip=(0, 0, 0.43), lean=(-7, 5, 8), toe=(0, 0), fL=(0.06, 0.15, 0), fR=(-0.10, -0.15, 0))),
              (10.30, dict(lean=(-8, 6, 10), hip=(0.02, 0.04, 0.47))), (10.75, dict(lean=(-6, -8, -26), hip=(-0.05, 0.03, 0.46))), (11.20, dict(lean=(-10, 6, 4), hip=(0.02, 0.05, 0.48))), (11.62, dict(lean=(-10, -11, -14), hip=(-0.04, 0.05, 0.46))), (REL, dict(lean=(-4, 10, 20), hip=(0.05, 0.04, 0.53))), (12.28, dict(lean=(0, 22, 26), hip=(0.07, 0.02, 0.50)), brake), (12.95, dict(lean=(0, -8, 4), hip=(-0.01, 0, 0.50))),
@@ -147,7 +147,7 @@ BODY = Keys([(0.0, dict(lean=(0, -7, 0), hip=(0, 0, 0.49))), (1.9, {}), (2.15, d
              (M3 + 1.60, {}), (M3 + 2.12, dict(lean=(0, 32, 0), hip=(-0.04, 0, 0.335), kL=(1, 0.45, 0), kR=(1, -0.45, 0))), (M3 + 2.42, dict(lean=(0, 36, 0), hip=(-0.05, 0, 0.325))), (YANK, dict(lean=(0, -24, 0), hip=(-0.13, 0, 0.46), kL=(1, 0.2, 0), kR=(1, -0.2, 0)), rush),
              (YANK + 0.35, dict(lean=(0, 12, 0), hip=(0, 0, 0.50), fL=(-0.10, 0.18, 0.06), fR=(0.02, -0.17, 0.02), toe=(40, 30)), brake), (YANK + 1.6, dict(lean=(0, 4, 0), fL=(-0.20, 0.24, 0.04), fR=(0.12, -0.20, 0.14), toe=(35, 20))), (YANK + 3.2, dict(lean=(6, -6, 0), fL=(0.14, 0.22, 0.16), fR=(-0.18, -0.24, 0.04), toe=(20, 40))), (SLOW_END, dict(lean=(0, -4, 0), fL=(-0.10, 0.26, 0.05), fR=(0.10, -0.24, 0.12)))], ST)
 
-ARMS = Keys([(0.0, dict(L=(0.10, 0.46, 0.60), R=(0.10, -0.46, 0.60), eL=(-0.6, 0.6, -0.5), eR=(-0.6, -0.6, -0.5))), (2.95, {}), (3.3, dict(L=(0.18, 0.50, 0.72), R=(0.20, -0.46, 0.74))), (4.0, {}), (4.36, dict(L=(0.22, 0.44, 0.76), R=(0.16, -0.50, 0.70))), (4.9, {}), (5.12, dict(L=(0.30, 0.13, 0.86), R=(0.30, -0.13, 0.86))), (5.42, {}), (5.60, dict(L=(0.40, 0.44, 0.44), R=(0.30, -0.36, 0.80))),
+ARMS = Keys([(0.0, dict(L=(0.10, 0.46, 0.60), R=(0.10, -0.46, 0.60), eL=(-0.6, 0.6, -0.5), eR=(-0.6, -0.6, -0.5))), (2.95, {}), (3.3, dict(L=(0.18, 0.50, 0.72), R=(0.20, -0.46, 0.74))), (4.0, {}), (4.36, dict(L=(0.22, 0.44, 0.76), R=(0.16, -0.50, 0.70))), (4.9, {}), (5.12, dict(L=(0.30, 0.13, 0.86), R=(0.30, -0.13, 0.86))), (5.42, {}), (5.54, dict(L=(0.30, 0.47, 0.42), R=(0.30, -0.47, 0.42))),
              (PLOP + 0.25, dict(L=(0.12, 0.50, 0.86), R=(0.12, -0.50, 0.86))), (6.95, dict(L=(0.10, 0.50, 0.66), R=(0.10, -0.50, 0.66))), (7.75, dict(L=(0.16, 0.42, 0.50), R=(0.16, -0.42, 0.50))), (8.15, {}), (8.50, dict(L=(-0.02, 0.37, 0.52), R=(-0.02, -0.37, 0.52), eL=(-0.3, 1, 0.1), eR=(-0.3, -1, 0.1))), (8.72, {}),
              (9.12, dict(L=(0.45, 0.06, 0.12), R=(0.25, -0.46, 0.45), eL=(-0.2, 1, 0.2), eR=(-0.4, -1, 0.2))), (9.30, {}), (9.62, dict(L=(0.26, 0.28, 0.66), R=(0.22, -0.56, 0.94))), (10.06, dict(L=(0.28, 0.24, 0.72), R=(0.27, -0.60, 0.98), eR=(-0.2, -1, -0.3))), (10.30, {}), (10.75, dict(R=(0.10, -0.64, 1.00), L=(0.36, 0.22, 0.80))), (11.05, dict(R=(0.26, -0.64, 1.02))), (11.50, dict(R=(0.17, -0.63, 1.07))), (11.72, dict(R=(0.14, -0.63, 0.98))), (REL, dict(R=(0.34, -0.60, 1.02), L=(0.30, 0.28, 0.72))),
              (12.25, dict(R=(0.46, -0.40, 1.16)), brake), (12.7, dict(L=(0.32, 0.24, 0.74))), (12.95, dict(R=(0.10, -0.42, 0.68))), (13.7, dict(R=(0.12, -0.42, 0.70))), (13.93, dict(R=(0.52, -0.055, 0.66), L=(0.26, 0.12, 0.70))),
@@ -193,8 +193,8 @@ def pose(T_, arms=True, quick=False):
     H = T(*p["hip"]) @ R("Z", p["lean"][2]) @ R("Y", p["lean"][1]) @ R("X", p["lean"][0]) @ T(0, 0, 0.54) @ R("Z", p["head"][2]) @ R("Y", p["head"][1]) @ R("X", p["head"][0])
     w = up(T_, 2.10, 2.32) * (1 - up(T_, 2.88, 3.12))
     if w: o_ = 0.05 * abs(math.sin(math.pi * (T_ - 2.32) / 0.19)) if 2.32 < T_ < 2.89 else 0; [p.__setitem__(k, mix(p[k], tuple(H @ Vector((0.03, sg * (0.292 + o_), 0.36 + 0.3 * o_))), w)) for k, sg in (("L", 1), ("R", -1))]
-    w = up(T_, GRAB - 0.22, GRAB - 0.02) * (1 - up(T_, PLOP + 0.10, PLOP + 0.28))
-    if w: M = r.inverted() @ helmet_at(T_, r @ H); [p.__setitem__(k, mix(p[k], tuple(M @ Vector((0.0, sg * 0.405, -0.02))), w)) for k, sg in (("L", 1), ("R", -1))]
+    w = up(T_, GRAB - 0.17, GRAB) * (1 - up(T_, PLOP + 0.10, PLOP + 0.28))
+    if w: M = r.inverted() @ helmet_at(T_, r @ H); [p.__setitem__(k, mix(p[k], tuple(M @ Vector((0.0, sg * 0.345, -0.285))), w)) for k, sg in (("L", 1), ("R", -1))]
     for k, sg in (("L", 1), ("R", -1)):
         if STROKES[0][0] <= T_ < HAUL_END + 0.35: p[k] = mix(haul(k, T_, sg), p[k], up(T_, HAUL_END, HAUL_END + 0.35))
     return p
@@ -207,9 +207,14 @@ def haul(k, T_, sg):
     a = Vector((0.26, 0.12, 0.70)) if n == 0 else Bk; w = lin((u - 0.12) / 0.80); return tuple(a.lerp(F, soft(w)) + Vector((0, sg * 0.03, 0.07)) * math.sin(math.pi * w))
 
 
+def DUCK(T_):
+    """he puts his head down and into the helmet, then comes up with it"""
+    return 52 * up(T_, 5.76, 6.02) * (1 - up(T_, 6.10, PLOP + 0.03, rush)) if 5.7 < T_ < PLOP + 0.03 else 0.0
+
+
 def SHAKE(T_):
     """extra movement of the head: a jolt when the helmet plops on, a shiver of effort before the yank"""
-    a = T_ - PLOP; j = 9 * math.exp(-a * 7) * math.sin(a * 24) if a > 0 else 0; b = 1.3 * math.sin(T_ * 52) * up(T_, M3 + 1.9, M3 + 2.4) if T_ < YANK else 0; c = 5 * math.sin((T_ - 5.15) * 26) if 5.15 < T_ < 5.38 else 0; return (b, j, c)
+    a = T_ - PLOP; j = 9 * math.exp(-a * 7) * math.sin(a * 24) if a > 0 else 0; b = 1.3 * math.sin(T_ * 52) * up(T_, M3 + 1.9, M3 + 2.4) if T_ < YANK else 0; c = 5 * math.sin((T_ - 5.15) * 26) if 5.15 < T_ < 5.38 else 0; return (b, j + DUCK(T_), c)
 
 
 def hand(k, T_): return root(T_) @ Vector(pose(T_, quick=T_ > 8.8)[k])
@@ -217,22 +222,32 @@ def hand_swing(T_): return hand("R", T_)
 
 
 # ------------------------------------------------------------------ the helmet that floats by
-GRAB = 5.80
-_own = lambda T_: root(T_) @ R("Z", 14)                              # he has turned a little towards it
-_g = _own(GRAB) @ Vector((0.52, 0, 0.93))
-HP = path([(0.0, -1.95, 0.32, 0.43), (2.2, -1.32, 0.31, 0.47), (3.1, -1.00, 0.30, 0.52), (4.0, -0.62, 0.27, 0.54), (4.7, -0.34, 0.13, 0.54), (5.35, -0.37, -0.09, 0.46), (GRAB, *_g)])
-HR = path([(0.0, 160, -40, 30), (2.2, 70, -28, 34), (4.0, -8, -16, 22), (GRAB, -52, 4, 0)])
+GRAB = 5.70; TOP = 6.04                                              # he has it in both hands / it is above his head
+_g = root(GRAB) @ Vector((0.76, 0, 0.86))
+HP = path([(0.0, -1.95, 0.32, 0.43), (2.2, -1.32, 0.31, 0.47), (3.1, -1.00, 0.30, 0.52), (4.0, -0.62, 0.27, 0.54), (4.7, -0.34, 0.13, 0.54), (5.3, -0.33, -0.15, 0.47), (GRAB, *_g)])
+HR = path([(0.0, 160, -40, 30), (2.2, 70, -28, 34), (4.0, -8, -16, 22), (4.8, -40, 14, 8), (GRAB, -66, 84, 0)])
 
 
 def helmet_at(T_, H):
-    """loose helmet; H = his head (world). At PLOP exactly where the pose switch helmet=True builds it"""
+    """loose helmet; H = his head (world). It drifts and tumbles until its opening points at him; both hands on the rim, up in a bow, down over the bowed head. At PLOP exactly where the pose switch helmet=True builds it"""
     on = H @ T(0, 0, 0.265)
     def free(t): a, b = HP(t), HR(t); return T(*a) @ R("Z", b[0]) @ R("Y", b[1]) @ R("X", b[2]) @ S(G3)
     if T_ <= GRAB: return free(T_)
-    top = on @ T(0.05, 0, 0.42) @ R("Y", -10)
-    if T_ < 6.12:                                                    # up in a bow in front of his face
-        u = soft((T_ - GRAB) / (6.12 - GRAB)); f = free(GRAB); m = lerpM(f, top, u); a, b, c = f.to_translation(), _own(T_) @ Vector((0.88, 0, 1.62)), top.to_translation(); m.translation = a * (1 - u) ** 2 + b * 2 * u * (1 - u) + c * u * u; return m
-    return lerpM(top, on, rush((T_ - 6.15) / (PLOP - 6.15)))
+    pre = on @ T(0, 0, 0.53)
+    if T_ < TOP: u = soft((T_ - GRAB) / (TOP - GRAB)); f = free(GRAB); m = lerpM(f, pre, u); a, b, c = f.to_translation(), root(T_) @ Vector((0.98, 0, 1.50)), pre.to_translation(); m.translation = a * (1 - u) ** 2 + b * 2 * u * (1 - u) + c * u * u; return m
+    return on @ T(0, 0, 0.53 * (1 - up(T_, TOP + 0.03, PLOP - 0.02, lambda u: soft(u) * 0.5 + rush(u) * 0.5)))
+
+
+def open_neck(k, T_):
+    """the loose helmet on its way over the head: open below, the soft collar gives way"""
+    if T_ < GRAB: return
+    import bmesh
+    w = 1 + 0.34 * up(T_, GRAB, GRAB + 0.2) * (1 - up(T_, PLOP - 0.09, PLOP)); parts = []
+    for o in k.parts:
+        n = o.data.materials[0].name; v = np.array([q.co[:] for q in o.data.vertices]); lo, hi = v.min(0), v.max(0)
+        if abs(lo[2] + 0.385) < 0.002 and hi[2] < -0.25 and "suitgrey" in n: v[:, :2] *= w; o.data.vertices.foreach_set("co", v.ravel()); o.data.update(); continue
+        if hi[2] - lo[2] > 0.6 and (n == "visor" or n == "toon_suit"):          # glass ball and shell: no bottom
+            b = bmesh.new(); b.from_mesh(o.data); bmesh.ops.bisect_plane(b, geom=b.verts[:] + b.edges[:] + b.faces[:], plane_co=(0, 0, -0.18), plane_no=(0, 0, -1), clear_outer=True); b.to_mesh(o.data); b.free(); o.data.update()
 
 
 # ------------------------------------------------------------------ floppy rope with the clock W and changing grips (copy of anim.Rope, changed)
@@ -307,6 +322,14 @@ def cord2(name, pts, i, before, after, r=0.0052, col="#f5b400"):
     return k
 
 
+class Skyline:
+    """how high the hills stand, seen from the camera (tangent of the angle), for every direction"""
+    def __init__(s, m): s.m = m; s.r = np.geomspace(3, 165, 130); s.a = np.radians(np.linspace(20, 160, 141))
+    def low(s, c, x):
+        """1 = the point x stands before the ground, 0 = before the black sky"""
+        X, Y = c[0] + np.outer(np.cos(s.a), s.r), c[1] + np.outer(np.sin(s.a), s.r); h = ((s.m.z(X.ravel(), Y.ravel(), False).reshape(X.shape) - c[2]) / s.r).max(1); d = x - np.asarray(c); return np.clip((np.interp(np.arctan2(d[:, 1], d[:, 0]), s.a, h) - 0.012 - d[:, 2] / np.maximum(np.hypot(d[:, 0], d[:, 1]), 1e-3)) / 0.030, 0, 1)
+
+
 # ------------------------------------------------------------------ breath on the glass, blue face
 def fog_mat():
     m = bpy.data.materials.new("fog"); m.use_nodes = True; nt = m.node_tree; nt.nodes.clear(); N = nt.nodes.new; L = nt.links.new; o = N("ShaderNodeOutputMaterial"); t = N("ShaderNodeBsdfTransparent"); d = N("ShaderNodeBsdfDiffuse"); d.inputs[0].default_value = (0.86, 0.89, 0.92, 1); e = N("ShaderNodeEmission"); e.inputs[0].default_value = (0.8, 0.87, 0.95, 1); e.inputs[1].default_value = 0.16; ad = N("ShaderNodeAddShader"); L(d.outputs[0], ad.inputs[0]); L(e.outputs[0], ad.inputs[1])
@@ -333,7 +356,7 @@ def the_anchor():
 
 
 LOOK += [(-1.0, camera), (1.80, lambda T_: root(T_) @ Vector((1, 1.3, 1.1))), (2.02, lambda T_: root(T_) @ Vector((1, -1.3, 1.1))), (2.26, lambda T_: root(T_) @ Vector((1, 0.0, 2.3))), (2.95, camera),
-         (3.12, _pt(0.9, 0.25, 0.42)), (3.62, _pt(0.6, 0.5, 0.75)), (4.04, _pt(-1.9, -0.35, 0.45)), (4.58, _pt(-1.7, 0.2, 0.75)), (4.86, camera), (5.40, lambda T_: Vector(HP(min(T_, GRAB))[:3]) + Vector((0, 0, 0.0))), (6.02, lambda T_: root(T_) @ Vector((1, 0, 1.35))), (6.9, lambda T_: root(T_) @ Vector((1, 0, 1.4))), (7.25, lambda T_: root(T_) @ Vector((1, 0, 0.75))), (8.18, camera),
+         (3.12, _pt(0.9, 0.25, 0.42)), (3.62, _pt(0.6, 0.5, 0.75)), (4.04, _pt(-1.9, -0.35, 0.45)), (4.58, _pt(-1.7, 0.2, 0.75)), (4.86, camera), (5.40, lambda T_: Vector(HP(min(T_, GRAB))[:3]) + Vector((0, 0, 0.0))), (5.82, lambda T_: root(T_) @ Vector((1, 0, 1.25))), (6.9, lambda T_: root(T_) @ Vector((1, 0, 1.4))), (7.25, lambda T_: root(T_) @ Vector((1, 0, 0.75))), (8.18, camera),
          (8.70, lambda T_: Vector((-0.66, -0.12, 0.13))), (9.40, lambda T_: the_anchor().at(T_).to_translation()), (9.75, _pt(1.2, -0.10, 0.25)), (REL + 0.05, lambda T_: the_anchor().at(T_).to_translation()), (16.20, camera), (M3 + 0.62, _pt(0.9, LANE, 0.10)), (M3 + 0.82, _pt(-0.40, -0.05, 0.10)), (M3 + 1.45, lambda T_: the_anchor().at(T_).to_translation()), (YANK + 2.95, camera)]
 
 
@@ -346,7 +369,7 @@ def take(name):
         for k, (t, l, _) in enumerate(STROKES):
             for j in range(3): q = t + l * (0.12 + 0.24 * j); x = float(np.interp(q, an.tab_t, an.tab)) + 0.10; D.append(Grit(f"drag{k}{j}", (x, LANE, 0.016), (-0.5, 0, 0.8), 0.72, 0.58, 420, G, q, l * 0.24, floor=fl, r=0.030, seed=11 + 3 * k + j, size=(0.0010, 0.0034), col=DUST, melt=(1.8, 1.6)))
         D += [Grit("yank", (x1, LANE, 0.012), (-0.30, 0.25, 1.0), 2.15, 0.55, 3600, G, YANK, 0.02, floor=fl, r=0.035, seed=5, size=(0.0010, 0.0034), col=DUST, melt=(1.8, 1.6)), Grit("yank2", (x1 - 0.02, LANE, 0.012), (-0.2, 0, 1), 0.85, 0.8, 1600, G, YANK, 0.03, floor=fl, r=0.05, seed=6, size=(0.0010, 0.0034), col=DUST, melt=(1.8, 1.6))]
-        cam = Cam([(k[0], k[1], k[2], k[3], 9.0, FOCUS(k[0], k)) for k in CAM])
+        sky = Skyline(m); cam = Cam([(k[0], k[1], k[2], k[3], 9.0, FOCUS(k[0], k)) for k in CAM])
         def fr(i):
             t = T1 + i / FPS; h = 0.25 / FPS; gone = t > SLOW_END + 1.6
             p = pose(t)
@@ -357,7 +380,7 @@ def take(name):
             # helmet and breath
             drop("loose"); drop("breath")
             if t < PLOP and t > 1.0:
-                HW = lambda q: (lambda pp: root(q) @ T(*pp["hip"]) @ R("Z", pp["lean"][2]) @ R("Y", pp["lean"][1]) @ R("X", pp["lean"][0]) @ T(0, 0, 0.54) @ R("Z", pp["head"][2]) @ R("Y", pp["head"][1]) @ R("X", pp["head"][0]))(pose(q, False)); k = K.Kit("loose"); K.helmet(k, Matrix()); k.root.scale = (G3,) * 3; move(k.root, i, helmet_at(t - h, HW(t - h)), helmet_at(min(t + h, PLOP), HW(min(t + h, PLOP))), helmet_at(t, HW(t))); k.root.scale = (G3,) * 3
+                HW = lambda q: (lambda pp: root(q) @ T(*pp["hip"]) @ R("Z", pp["lean"][2]) @ R("Y", pp["lean"][1]) @ R("X", pp["lean"][0]) @ T(0, 0, 0.54) @ R("Z", pp["head"][2]) @ R("Y", pp["head"][1]) @ R("X", pp["head"][0]))(pose(q, False)); k = K.Kit("loose"); K.helmet(k, Matrix()); open_neck(k, t); k.root.scale = (G3,) * 3; move(k.root, i, helmet_at(t - h, HW(t - h)), helmet_at(min(t + h, PLOP), HW(min(t + h, PLOP))), helmet_at(t, HW(t))); k.root.scale = (G3,) * 3
             f = fogged(t)
             if f > 0.01 and not gone: k = K.Kit("breath", root(t) @ him.k.H @ T(0, 0, 0.265)); k.cap(0.361, 76, fog, (0, 0, 0), (1, 0, -0.12), 40, 16); fog.node_tree.nodes["level"].inputs[2].default_value = -1.6 + 2.25 * f
             # anchor, rope, ground, dust
@@ -366,8 +389,12 @@ def take(name):
                 ank.root.scale = (A,) * 3; move(ank.root, i, an.at(t - h), an.at(t + h), an.at(t)); ank.root.scale = (A,) * 3
                 P = lambda q: rope.at(max(q, 8.6)); cord2("rope", P(t), i, P(t - h), P(t + h))
             c = an.at(min(t, YANK)) @ Vector((0, 0, 0)); gr.set(None if t < LAND else (an.x_land, float(min(c.x + 0.0, an.x_land)), 1.0) if t < YANK else an.end)
-            for g in D: g.set(W(t))
             cam.set(t); c = cam.c
+            for g in D:
+                if name == "mo3_yank" and g.name.startswith("yank") and t > YANK:
+                    if not hasattr(g, "full"): g.full = g.z.copy()
+                    a = np.clip(W(t) - g.t, 0, g.end); g.z = g.full * sky.low(tuple(c.location), g._free(a)); g.z = np.maximum(g.z, 1e-7)
+                g.set(W(t))
             if t < EYE + 1e-6 and i <= 40:
                 u = lin((i - 4) / 36); a = cam.w(t); eye_flight(c, him, u, a[:3], a[3:6], a[6]); c.data.dof.use_dof = u > 0.6
                 if u > 0.6: e = him.eye; far = Vector(a[:3]); c.data.dof.focus_distance = max((c.location - Vector(a[8:11])).length, 0.02); c.data.dof.aperture_fstop = 9.0 * (1 / max((u - 0.6) / 0.4, 0.02))

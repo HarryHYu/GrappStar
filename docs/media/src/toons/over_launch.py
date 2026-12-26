@@ -10,7 +10,7 @@ DRAWN, CUT3, GO, LEFT = 3.95, 4.45, 5.25, 7.15                                  
 TAUT, HELP, LOOSE = 2.10, 3.10, 4.20; ROLL = ((5.2, 0.075), (6.4, 0.235), (7.6, 0.455), (8.7, 0.655), (9.35, 0.720), (10.0, 0.720))      # ea7: line tight, wheels start, breaks loose; how far it has rolled
 # second version (SHOTLIST2.md): slower, heavier
 BURSTS_B = ((3.05, 4.00, 0.95), (4.30, 5.40, 1.25), (5.65, 6.75, 1.45)); SIGH_B = 7.05
-DRAWN_B, GO_B, LEFT_B = 3.60, 5.45, 5.66
+DRAWN_B, CUT_B, GO_B, LEFT_B = 3.60, 112 / 24, 5.40, 5.92
 TAUT_B, HELP_B, LOOSE_B = 1.90, 2.70, 4.10; ROLL_B = ((5.4, 0.070), (6.6, 0.205), (7.8, 0.400), (8.9, 0.585), (9.6, 0.660), (10.0, 0.660))
 CLICK = 5.55                                                                                        # ea9
 ROWS, COLS, LINE = 13, 3, 24
@@ -145,7 +145,7 @@ def ea1b_stuck(t, im, m): return text(im, "First it has to work here.", 0.045, 0
 
 
 def ea3b_shot(t, im, m):
-    im = text(im, "Springs: 14.8 J, like\na cricket ball at 50 km/h", 0.045, 0.135, 54, seen(t, 0.4, 5.0)); return text(im, "7.2 m/s (26 km/h)", 0.045, 0.105, 62, seen(t, 6.4, 9.3))
+    im = text(im, "Springs: 14.8 J, as much energy as\na cricket ball at 50 km/h", 0.045, 0.135, 54, seen(t, 0.4, 4.55)); return text(im, "The dart leaves at 26 km/h,\nby our sums", 0.045, 0.135, 54, seen(t, 6.4, 9.3))
 
 
 def pull_b(t):
@@ -168,6 +168,6 @@ def far_end(im, t, m):
 
 def ea7b_pull(t, im, m):
     im = far_end(im, t, m)
-    im = text(im, "Pull: up to 4 kg, by our sums", 0.045, 0.105, 54, seen(t, TAUT_B - 0.2, 5.8)); im = text(im, "The wheels do most of the work.", 0.045, 0.105, 54, seen(t, 6.0, 9.4)); a = ease((t - TAUT_B + 0.35) / 0.3) * ease((9.75 - t) / 0.3); k = pull_b(t); im = text(im, "%.1f kg" % k, 0.045, 0.200, 76, a)
+    im = text(im, "Pull: up to 4 kg, by our sums", 0.045, 0.105, 54, seen(t, TAUT_B - 0.2, 5.8)); im = text(im, "The wheels do most, the rope adds the rest.", 0.045, 0.105, 54, seen(t, 6.0, 9.4)); a = ease((t - TAUT_B + 0.35) / 0.3) * ease((9.75 - t) / 0.3); k = pull_b(t); im = text(im, "%.1f kg" % k, 0.045, 0.200, 76, a)
     def bar(d, q): x0, x1, y = 1920 * 0.045, 1920 * 0.045 + 300, 1080 * 0.262; d.rounded_rectangle([x0 * q, y * q, x1 * q, (y + 16) * q], 8 * q, fill=(18, 20, 24, 170)); d.rounded_rectangle([x0 * q, y * q, (x0 + max(16, 300 * min(k / 4.2, 1))) * q, (y + 16) * q], 8 * q, fill=(255, 122, 26, 255))
     return layer(im, bar, a) if a > 0.01 else im

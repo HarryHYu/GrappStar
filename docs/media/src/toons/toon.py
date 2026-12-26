@@ -177,8 +177,8 @@ def guy(outfit, pose=None, root=None, name="guy"):
         g = pf * swell(math.degrees(math.atan2(y, x))); q = 1 + (0.112 * g + 0.012 * pf) / math.hypot(x, y); return H @ Vector((x * q, y * q, z + (0.018 + dz) * pf))
     for sg in (1, -1): k.limb(out(0.285, sg * 0.015, 0.178), out(0.245, sg * 0.125, 0.150, 0.006), 0.040, 0.034, C["hair"], 6); k.limb(out(0.247, sg * 0.120, 0.150, 0.006), out(0.205, sg * 0.190, 0.195 + 0.02 * p["mouth"], 0.004), 0.033, 0.010, C["hair"], 6)
     if p["mouth"] > 0:
-        q = p["mouth"] * (1 - w); e = 1 - fit * (1 - min(q / 0.12, 1.0)); X = H @ T(-0.075 * (1 - e), 0, 0.02 * (1 - e)); e = max(e, 0.05)      # e: with fit the mouth opens and shuts softly instead of being there at once
-        k.ball((0.055, (0.075 + 0.02 * q) * e, (0.022 + 0.055 * q) * e), C["mouth"], X @ T(0.262, 0, 0.098 - 0.03 * q), 2, 0); k.ball((0.035, 0.05 * e, (0.02 + 0.016 * q) * e), C["tongue"], X @ T(0.288, 0, 0.070 - 0.055 * q), 2, 0); k.box(0.02, 0.085 * e, 0.020 * e, C["teeth"], X @ T(0.302, 0, 0.110 - 0.004 * q))
+        q = p["mouth"] * (1 - w); e = 1 - fit * (1 - min(q / 0.30, 1.0)); X = H @ T(-0.075 * (1 - e), 0, 0.02 * (1 - e)); e = max(e, 0.05)      # e: with fit the mouth opens and shuts softly instead of being there at once
+        k.ball((0.055, (0.075 + 0.02 * q) * e, (0.022 + 0.055 * q) * e), C["mouth"], X @ T(0.262, 0, 0.098 - 0.03 * q), 2, 0); k.ball((0.035, 0.05 * e, (0.02 + 0.016 * q) * e), C["tongue"], X @ T(0.288 - 0.05 * (1 - e), 0, 0.070 - 0.055 * q), 2, 0); k.box(0.02, 0.085 * e, 0.020 * e, C["teeth"], X @ T(0.302 - 0.05 * (1 - e), 0, 0.110 - 0.004 * q))
     if pf:
         az = [q[0] for q in edge]
         for sg in (1, -1):                                                 # the cheek: skin from the edge of the beard up to below the eye, blown out

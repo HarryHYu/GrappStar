@@ -112,10 +112,10 @@ class Man(Actor):
         def f(t): p = keys(t); M = root(t); B, H = head_of(p); a = (M @ H).translation / k; b = (M @ B).translation / k; e = (M.to_3x3() @ H.to_3x3() @ Vector((1, 0, 0))); return (*a, *b, 0.25 * math.atan2(e.y, e.x), 0.25 * e.normalized().z)
         s.lag = Lag(f, sec, 2.3, 0.30); return s
     def set(s, p, root, t=0.0, hat=None):
-        d = s.lag.at(t) if s.lag else np.zeros(8); B, H = head_of(p); I = (root @ H).to_3x3().normalized().inverted(); q = I @ Vector(d[:3]); cl = lambda v, m: m * math.tanh(v / m); hm = T(0, 0, cl(max(q.z, 0) * 0.5, 0.10) + p.get("hl", 0)) @ R("Z", cl(d[6] * 160, 24) + p.get("hz", 0)) @ R("Y", cl(-q.x * 190 - d[7] * 90, 22) + p.get("hy", 0)) @ R("X", cl(q.y * 190, 20) + p.get("hx", 0)); o1, o2 = K.tricorn, K.strawhat; pv = T(0, 0, 0.02)
+        d = s.lag.at(t) if s.lag else np.zeros(8); B, H = head_of(p); I = (root @ H).to_3x3().normalized().inverted(); q = I @ Vector(d[:3]); cl = lambda v, m: m * math.tanh(v / m); tilt = cl(-q.x * 190 - d[7] * 90, 22); tilt = cl(tilt, 6) if p.get("fit") and tilt > 0 else tilt; hm = T(0, 0, cl(max(q.z, 0) * 0.5, 0.10) + p.get("hl", 0)) @ R("Z", cl(d[6] * 160, 24) + p.get("hz", 0)) @ R("Y", tilt + p.get("hy", 0)) @ R("X", cl(q.y * 190, 20) + p.get("hx", 0)); o1, o2 = K.tricorn, K.strawhat; pv = T(0, 0, 0.02)
         wrap = lambda f: (lambda k, M: f(k, M @ pv @ hm @ pv.inverted()))
         K.tricorn, K.strawhat = wrap(o1), wrap(o2)
-        p = {**p, "brim": (cl(-q.x * 190 - d[7] * 90, 22) + p.get("hy", 0), cl(max(q.z, 0) * 0.5, 0.10) + p.get("hl", 0))}
+        p = {**p, "brim": (tilt + p.get("hy", 0), cl(max(q.z, 0) * 0.5, 0.10) + p.get("hl", 0))}
         try: Actor.set(s, p, root)
         finally: K.tricorn, K.strawhat = o1, o2
         k = s.k; hair = K.colours()["hair"]; mine = [o for o in k.parts if o.data.materials and o.data.materials[0] == hair]
@@ -177,21 +177,21 @@ def pi1b(o):
         (1.30, dict(hip=(-0.02, 0, 0.475), lean=(0, 5, 0), head=(0, -4, 0), brow=2, lid=0.22, gaze=(1, 0, -0.02))),
         (1.86, dict(hip=(-0.05, 0, 0.51), lean=(0, -17, 0), head=(0, -6, 0), puff=1.0, browz=0.010, brow=12, lid=0.04, wide=0.5, L=(-0.20, 0.44, 0.74), R=(-0.20, -0.44, 0.74))),
         (2.02, dict(lean=(0, -19, 0), puff=1.08)),
-        (2.18, dict(hip=(0.01, 0, 0.46), lean=(0, 16, 0), head=(0, -10, 0), puff=0.95, brow=-22, browz=-0.008, lid=0.42, low=0.18, wide=0.0, L=(-0.16, 0.40, 0.66), R=(-0.16, -0.40, 0.66)), rush),
-        (2.84, dict(hip=(0.02, 0, 0.455), lean=(0, 23, 0), head=(0, -17, 0), puff=0.40, brow=-24, lid=0.48), lin),
+        (2.18, dict(hip=(0.01, 0, 0.46), lean=(0, 13, 0), head=(0, -8, 0), puff=0.95, brow=-22, browz=-0.008, lid=0.42, low=0.18, wide=0.0, L=(-0.16, 0.40, 0.66), R=(-0.16, -0.40, 0.66)), rush),
+        (2.84, dict(hip=(0.02, 0, 0.455), lean=(0, 17, 0), head=(0, -11, 0), puff=0.40, brow=-24, lid=0.48), lin),
         (3.02, dict(puff=0.0, brow=2, lid=0.34, low=0.0), lin),
         (3.16, dict(mouth=0.50, brow=10, lid=0.28)),
-        (3.32, dict(hip=(0.02, 0, 0.45), lean=(0, 15, 0), head=(0, 2, 0), mouth=0.24, brow=20, gaze=(1, 0, 0.0), L=(0.16, 0.30, 0.46), R=(0.16, -0.30, 0.46))),
-        (3.48, dict(mouth=0.46)), (3.62, dict(hip=(0.0, 0, 0.47), lean=(0, 8, 0), head=(0, 6, 0), mouth=0.20, brow=22, lid=0.40)),
+        (3.32, dict(hip=(0.02, 0, 0.45), lean=(0, 8, 0), head=(0, 6, 0), mouth=0.24, brow=20, gaze=(1, 0, 0.0), L=(0.16, 0.30, 0.46), R=(0.16, -0.30, 0.46))),
+        (3.48, dict(mouth=0.46)), (3.62, dict(hip=(0.0, 0, 0.47), lean=(0, 4, 0), head=(0, 7, 0), mouth=0.20, brow=22, lid=0.40)),
         (3.74, dict(mouth=0.24, gaze=(1, -1.2, 0.05), lid=0.30)),
         (4.04, dict(hip=(-0.02, 0, 0.50), lean=(0, -3, -26), head=(0, 1, -42), gaze=(1, -0.05, 0.03), mouth=0.0, brow=0, lid=0.24, L=(0.02, 0.38, 0.62), R=(0.05, -0.40, 0.62))),
         (4.20, dict(lid=0.36, brow=-8, head=(5, 1, -42))), (4.36, {}),
-        (4.60, dict(br=1.0, bl=-0.35, smile=0.7, head=(-7, -3, -42), lid=0.28, hy=-15.0, hl=0.022), pop), (4.74, dict(hip=(-0.02, 0, 0.495))),
-        (4.88, dict(hip=(-0.03, 0, 0.525), lean=(0, -8, -26), head=(-8, -7, -42), mouth=0.62, smile=1.0, lid=0.10, wide=0.25), brake), (5.06, dict(mouth=0.50)), (5.24, dict(hip=(-0.02, 0, 0.50), lean=(0, -4, -26), mouth=0.0, lid=0.26, wide=0.0)), (5.5, dict(head=(-8, -5, -41)))], base)
+        (4.60, dict(br=0.9, bl=-0.5, smile=0.7, head=(-7, -3, -42), lid=0.28, hy=-24.0, hl=0.040), pop), (4.70, dict(hip=(-0.02, 0, 0.490))),
+        (4.88, dict(hip=(-0.03, 0, 0.525), lean=(0, -8, -26), head=(-8, -7, -42), mouth=0.62, smile=1.0, lid=0.10, wide=0.25)), (5.04, dict(mouth=0.52)), (5.28, dict(hip=(-0.02, 0, 0.50), lean=(0, -4, -26), mouth=0.0, lid=0.26, wide=0.0)), (5.5, dict(head=(-8, -5, -41)))], base)
     def pose(t): p = keys(t); w = math.sin(TAU * t / 0.33 + 1.2) * (0.012 * up(t, 3.0, 3.15) * (1 - up(t, 3.55, 3.8))) + 0.004 * math.sin(TAU * t / 2.4); p["hip"] = (p["hip"][0], p["hip"][1], p["hip"][2] + w); return blink(p, t, (0.55, 3.90))
     rock = lambda t: -1.6 * up(t, 1.9, 2.2) * (1 - up(t, 2.8, 3.5)) + 1.2 * up(t, 2.9, 3.2) * math.exp(-max(t - 3.2, 0) * 1.5) * math.cos((t - 3.2) * 4)
     def B(t): z, a, b = sea.ride(0, 0, t); return T(0, 0, 0.09 + z) @ R("Y", a + rock(t)) @ R("X", b + 1.2 * math.sin(t * 1.9))
-    root = lambda t: B(t) @ T(-0.36, 0, 0.115); him.late(pose, root, sec); K.anchor(name="an", root=Matrix()); an = bpy.data.objects["an"]; put_an = T(-0.70, -0.12, 0.17) @ R("Z", 80) @ R("Y", 0) @ R("X", 24)
+    root = lambda t: B(t) @ T(-0.385, 0, 0.115); him.late(pose, root, sec); K.anchor(name="an", root=Matrix()); an = bpy.data.objects["an"]; put_an = T(-0.86, 0, 0.17) @ R("Y", -17) @ R("Z", 28)      # stands behind him, clear of his coat
     fo = (0, -0.1, 1.2); cam = Cam([(0, *FAR, 40, 8, fo), (3.4, (1.95, -4.30, 1.38), (0.12, 0, 0.98), 40.5, 8, fo), (4.5, (1.70, -3.80, 1.42), (0.05, -0.02, 1.10), 43, 8, fo), (5.5, (1.66, -3.72, 1.42), (0.05, -0.02, 1.11), 43, 8, fo)]); near = cam.w
     def way(t):                                                            # from far away: nearly still at first (sp7 blends into it), then quickly up to him; the distance shrinks by the same factor in every picture
         if t >= 3.4: return near(t)

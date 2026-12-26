@@ -4,7 +4,7 @@ SHOTS = ["en1_size", "en3_card", "en4_anchor"]
 FONT = "/usr/share/fonts/truetype/liberation/LiberationSans-%s.ttf"
 
 LINE = ""                                                            # the free line for the student: write it here, it comes at the bottom of the card. Empty = nothing is shown
-PHOTOS = "NASA/JPL/Cornell,  NASA/JPL/Texas A&M/Cornell,  NASA/JPL/USGS"          # the single credits of the photos in act 1 (PIA04995, PIA07997, PIA12102); more photos: add their credit
+PHOTOS = ("NASA/JPL/Cornell,  NASA/KSC,  NASA/JPL-Caltech,  NASA/JPL-Caltech/Cornell University,", "NASA/JPL/Texas A&M/Cornell,  NASA/JPL/USGS.  Some photos were edited.")          # the single credits of the photos in act 1, see PHOTOS.md
 
 
 def f(h, px, bold=False): return ImageFont.truetype(FONT % ("Bold" if bold else "Regular"), max(6, int(round(px * h / 1080))))
@@ -35,7 +35,7 @@ def en1_size(t, im, m):
 
 def en3_card(t, im, m):
     b = show(t, 5.55, 99, 0.35); k = 1 - b; a, c, e = show(t, 0.25, 99, 0.5) * k, show(t, 0.75, 99, 0.5) * k, show(t, 1.1, 99, 0.5) * k; W, H = im.size
-    r = [(0.5, 0.235, "GRAPPSTAR", 128, True, a, "mm"), (0.5, 0.435, "Animation: computer pictures of our real design.", 50, False, c, "mm"), (0.5, 0.505, "Nothing has been fired yet.", 50, True, c, "mm"), (0.5, 0.665, "Photos: courtesy NASA/JPL-Caltech", 50, False, e, "mm"), (0.5, 0.732, PHOTOS, 36, False, e * 0.8, "mm"), (0.5, 0.885, LINE, 44, False, e if LINE else 0, "mm")]
+    r = [(0.5, 0.235, "GRAPPSTAR", 128, True, a, "mm"), (0.5, 0.435, "Animation: computer pictures of our real design.", 50, False, c, "mm"), (0.5, 0.505, "Nothing has been fired yet.", 50, True, c, "mm"), (0.5, 0.665, "Photos: courtesy NASA", 50, False, e, "mm"), (0.5, 0.732, PHOTOS[0], 36, False, e * 0.8, "mm"), (0.5, 0.772, PHOTOS[1], 36, False, e * 0.8, "mm"), (0.5, 0.885, LINE, 44, False, e if LINE else 0, "mm")]
     im = write(im, r, edge=(0, 0, 0)); u = min(1.0, max(0.0, (t - 0.45) / 0.7)); u = 1 - (1 - u) ** 3; w = 0.075 * u; v = int(255 * k)
     if w > 0.001: ImageDraw.Draw(im).rectangle(((0.5 - w) * W, 0.336 * H, (0.5 + w) * W, 0.341 * H), fill=(v, int(v * 0.416), int(v * 0.075)))
     return im

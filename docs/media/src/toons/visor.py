@@ -18,8 +18,9 @@ def ramp(i, ranges, fade=4.0):
     return w * w * (3 - 2 * w)
 
 
-def fit(k, weight=1.0, dent=0.0, nc=(1.0, -0.05, 0.30)):
-    if weight <= 0: return
+def fit(k, weight=1.0, dent=0.0, nc=(1.0, -0.05, 0.30), shell=0.0):
+    """shell 0..1: besides, hold what lies behind the white shell (tips of the top hair), whether the glass needs it or not; the glass side is left as it is"""
+    if weight <= 0 and shell <= 0: return
     C = (k.H @ Matrix.Translation((0, 0, 0.265))).inverted(); n_ = np.array(nc, float); n_ /= np.linalg.norm(n_)
     for o in k.parts:
         try:
@@ -33,5 +34,8 @@ def fit(k, weight=1.0, dent=0.0, nc=(1.0, -0.05, 0.30)):
         r1 = lim - SHELL_SOFT; hid = np.where(r > r1, r1 + SHELL_SOFT * (1 - np.exp(-np.maximum(r - r1, 0) / SHELL_SOFT)), r)
         front = np.clip((d[:, 0] - 0.25) / 0.20, 0, 1); front = front * front * (3 - 2 * front)          # 1 where one looks through glass, 0 where the shell is
         new = r + (new * front + hid * (1 - front) - r) * weight
+        if shell > 0:
+            side = np.clip((d[:, 0] - 0.47) / 0.08, 0, 1); side = 1 - side * side * (3 - 2 * side)       # the shell covers d_x < 0.47
+            new = np.minimum(new, r + (hid - r) * shell * side)
         if np.abs(new - r).max() < 1e-5: continue
         w = d * new[:, None]; I = np.linalg.inv(M); o.data.vertices.foreach_set("co", (w @ I[:3, :3].T + I[:3, 3]).ravel()); o.data.update()

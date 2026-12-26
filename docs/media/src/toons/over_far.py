@@ -5,7 +5,8 @@ SHOTS = ["ma1b_mars", "mo5b_far"]
 # sounds he makes: second of the shot, seconds long, what
 VOICE = {"ma1b_mars": [(3.68, 0.30, "the Martian: tiny high gasp, he sees us"), (4.24, 0.55, "the Martian: thin quick squeak, runs behind the rock, stops short when he is hidden"), (6.48, 0.40, "the Martian: frightened squeak, jumps up from behind the rock"), (6.95, 1.90, "the Martian: small hoppy squeaks, one for each jump (about 5 a second), get softer to the right"),
                        (12.20, 0.25, "the Martian: near now, small curious hm?"), (12.93, 0.40, "the Martian: loud short squeak; the leg of the dart shot up before his nose at 12.61, he stood stiff until now"), (13.31, 0.45, "the Martian: the same squeak runs away to the right")]}
-FONT = "/usr/share/fonts/truetype/liberation/LiberationSans-%s.ttf"; NEW = (255, 222, 70); WHITE = (255, 255, 255)
+FONT = "/usr/share/fonts/truetype/liberation/LiberationSans-%s.ttf"; NEW = (255, 222, 70); WHITE = (255, 255, 255); EDGE = 0.052      # free space left and right of every text: 100 pixels in full HD
+SUMS = "all distances by our sums"                                       # they are worked out, not measured
 
 
 class Pen:
@@ -14,7 +15,7 @@ class Pen:
     def xy(s, p): return p[0] * s.W * 2, p[1] * s.H * 2
     def text(s, x, y, t, size, a=1.0, bold=False, anchor="mm", col=WHITE):
         if a <= 0.01: return
-        f = ImageFont.truetype(FONT % ("Bold" if bold else "Regular"), max(8, int(size * s.k))); L = Image.new("RGBA", s.a.size, (0, 0, 0, 0)); d = ImageDraw.Draw(L); h = d.textlength(t, font=f) / 2 / (s.W * 2) + 0.02; x = min(max(x, h), 1 - h) if anchor == "mm" else x; d.text(s.xy((x, y)), t, font=f, fill=(*col, 255), anchor=anchor, stroke_width=max(1, int(size * s.k * 0.065)), stroke_fill=(20, 14, 10, 235))
+        f = ImageFont.truetype(FONT % ("Bold" if bold else "Regular"), max(8, int(size * s.k))); L = Image.new("RGBA", s.a.size, (0, 0, 0, 0)); d = ImageDraw.Draw(L); h = d.textlength(t, font=f) / 2 / (s.W * 2) + EDGE; x = min(max(x, h), 1 - h) if anchor == "mm" else x; d.text(s.xy((x, y)), t, font=f, fill=(*col, 255), anchor=anchor, stroke_width=max(1, int(size * s.k * 0.065)), stroke_fill=(20, 14, 10, 235))
         if a < 1: L.putalpha(L.getchannel("A").point(lambda v: int(v * a)))
         s.a.alpha_composite(L)
     def dot(s, p, r, col, a): x, y = s.xy(p); r *= s.k; q = r + 1.6 * s.k; s.d.ellipse((x - q, y - q, x + q, y + q), fill=(20, 14, 10, int(150 * a))); s.d.ellipse((x - r, y - r, x + r, y + r), fill=(*col, int(255 * a)))
@@ -50,12 +51,12 @@ def flown(P, x): return [p for p in P if p[0] < x]
 
 
 def ma1b_mars(t, im, m):
-    p = Pen(im); a = io(t, 2.1, 5.25)
-    if a: x = m["rovertop"][0]; p.text(max(x, 0.27), 0.115, "A 30 kg rover feels like 11 kg here.", 50, a, True)
+    p = Pen(im); a = io(t, 1.8, 5.25)
+    if a: x = m["rovertop"][0]; p.text(max(x, 0.27), 0.115, "30 kg feels like 11 kg here.", 50, a, True)
     if 6.2 <= t < 11.25:
         E, M = curve(m, "earth"), curve(m, "mars"); w = io(t, 6.95, 99, 0.4); scale(p, m, 14, w); dots(p, E, 0.9 * w); x = m["dart"][0] if t < 9.15 else 9.0; f = flown(M, x); p.line(f + ([m["dart"][:2]] if t < 9.15 else []), 5.0, NEW, w)
         p.text(E[-1][0], E[-1][1] + 0.085, "about 5 m on Earth", 60, io(t, 7.4, 99), True); p.text(M[-1][0] + 0.012, M[-1][1] + 0.085, "up to 14 m on Mars", 68, io(t, 9.2, 99, 0.12), True)
-    p.text(0.5, 0.085, "Same springs, same dart. Only gravity changed.", 54, io(t, 5.35, 7.75), True); a = io(t, 7.85, 11.25, 0.2); p.text(0.5, 0.085, "distance = speed² ÷ gravity", 58, a, True); p.text(0.5, 0.155, "with a longer rope, and no drag from the rope", 50, a, True)
+    p.text(0.5, 0.085, "Same dart. Less gravity.", 58, io(t, 5.35, 7.75), True); a = io(t, 7.85, 11.25, 0.2); p.text(0.5, 0.085, "distance = speed² ÷ gravity", 58, a, True); p.text(0.5, 0.155, "with a longer rope that doesn't slow it down", 50, a, True); p.text(0.5, 0.215, SUMS, 38, a)
     return p.done()
 
 
@@ -76,10 +77,10 @@ def calm(im, w):
 
 
 def mo5b_far(t, im, m):
-    im = disc(calm(im, io(t, 8.2, 99, 0.5)), (0, 0, 1, 0.6)) if t > 3.7 else im; p = Pen(im); a = io(t, 1.7, 4.0)
-    if a: x = m["rovertop"][0]; p.text(max(x, 0.30), 0.10, "A 30 kg rover feels like 5 kg here.", 50, a, True)
+    im = disc(calm(im, io(t, 8.2, 99, 0.5)), (0, 0, 1, 0.6)) if t > 3.7 else im; p = Pen(im); a = io(t, 1.3, 4.0)
+    if a: x = m["rovertop"][0]; p.text(max(x, 0.30), 0.10, "30 kg feels like 5 kg here.", 50, a, True)
     if t >= 3.7:
         E, M, L = curve(m, "earth"), curve(m, "mars"), curve(m, "moon"); w = io(t, 4.5, 99, 0.4); scale(p, m, 32, w); dots(p, E, 0.9 * w, 2.8, 14); dots(p, M, 0.9 * w, 2.8, 14); p.line(flown(L, m["dart"][0]) + [m["dart"][:2]], 5.0, NEW, w); g = io(t, 6.3, 99, 0.6)
         if g > 0: u = next((j for j, q in enumerate(L) if q[0] > m["dart"][0]), len(L) - 1); dots(p, L[u:], g, 2.8, 14, NEW, (0.0, g))
-        p.text(E[-1][0], E[-1][1] + 0.085, "about 5 m on Earth", 60, io(t, 5.1, 99), True); p.line([(M[-1][0], M[-1][1] + 0.035), (M[-1][0], M[-1][1] + 0.138)], 2.4, WHITE, 0.8 * io(t, 5.6, 99)); p.text(M[-1][0], M[-1][1] + 0.176, "up to 14 m on Mars", 60, io(t, 5.6, 99), True); p.text(L[-1][0] + 0.03, L[-1][1] + 0.085, "up to 32 m on the Moon", 68, io(t, 6.6, 99, 0.15), True); p.text(L[-1][0] + 0.03, L[-1][1] + 0.150, "with a longer rope,", 42, io(t, 7.2, 99, 0.2), True); p.text(L[-1][0] + 0.03, L[-1][1] + 0.197, "without its drag", 42, io(t, 7.2, 99, 0.2), True)
+        p.text(E[-1][0], E[-1][1] + 0.085, "about 5 m on Earth", 60, io(t, 5.1, 99), True); p.line([(M[-1][0], M[-1][1] + 0.035), (M[-1][0], M[-1][1] + 0.138)], 2.4, WHITE, 0.8 * io(t, 5.6, 99)); p.text(M[-1][0], M[-1][1] + 0.176, "up to 14 m on Mars", 60, io(t, 5.6, 99), True); p.text(L[-1][0] + 0.03, L[-1][1] + 0.085, "up to 32 m on the Moon", 68, io(t, 6.6, 99, 0.15), True); p.text(L[-1][0] + 0.03, L[-1][1] + 0.150, "with a longer rope", 42, io(t, 7.2, 99, 0.2), True); p.text(L[-1][0] + 0.03, L[-1][1] + 0.197, "that doesn't slow it down", 42, io(t, 7.2, 99, 0.2), True); p.text(0, 0.085, SUMS, 38, io(t, 5.1, 99))
     return p.done()

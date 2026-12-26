@@ -9,10 +9,26 @@ import math
 from anim import *
 from film import shot, FPS
 import timeline as TL
-import scenes as Q, gs_models as D
+import scenes as Q, gs_models as D, visor
 from toon import Kit, mat, glass, bend
-import inspect
-from film_far import Land, MARS, MOON, Sky, Stage, stones, stars, quick
+from film_far import Land as FarLand, MARS, MOON, Sky, Stage, stars, quick
+
+# ------------------------------------------------------------------ the ground as the pictures of this shot were made
+# film_far.py made its Moon hill half as high and places its stones differently since; this shot keeps its own, or pieces rendered at different times do not fit
+class Land(FarLand):
+    def z(s, x, y, micro=True):
+        h = FarLand.z(s, x, y, micro); x, y = np.asarray(x, float), np.asarray(y, float)
+        if s.kind != MOON: return h
+        b = np.clip((y - 34) / 95, 0, 1) ** 1.5; a = np.arctan2(y, x - 8); return h + b * 0.5 * (13 + 8 * np.sin(a * 4 + 2.2) + 4 * np.sin(a * 9 + 1.0) + 1.0 * np.sin(a * 23))
+
+
+def stones(name, land, mt, n, area, smin, smax, seed, clear=0.62, lane=0.0, p=-1.6):
+    """stones lying on the land; area (x0, x1, y0, y1); lane: nothing big nearer than this to the line of the throw"""
+    g = np.random.default_rng(seed); src = []
+    for i in range(8): v, f = E.ico(3, 60 + i, 0.16, 0.7); q = E.obj("rk", E.mesh("rk", v, f, mt, smooth=0), "ENV"); q.data.shade_smooth(); src.append(q)
+    x, y = g.uniform(area[0], area[1], n), g.uniform(area[2], area[3], n); sz = (smin ** p + g.random(n) * (smax ** p - smin ** p)) ** (1 / p); d = np.maximum(np.abs(x - np.clip(x, -0.35, 0.25)), np.abs(y)); k = ((d > clear * 0.55) | (sz < 0.006)) & ((np.abs(y) > lane) | (sz < 0.012)); x, y, sz = x[k], y[k], sz[k]
+    return E.scatter(name, src, np.c_[x, y, land.z(x, y, False) + sz * 0.15], g.uniform(0, 6.283, (len(x), 3)) * [0.2, 0.2, 1], sz, g.integers(0, 8, len(x)))
+
 
 # ------------------------------------------------------------------ the blow
 #        figure's own lengths (toon.guy, about 1.6 high), the man standing
@@ -118,6 +134,7 @@ def pose_of(p, R, G):
 
 
 # ------------------------------------------------------------------ the shot
+VISOR = [(-9, 36), (104, 120), (148, 256)]                              # pictures in which the face showed through the glass; fades over 4 more
 SIZE = Q.G3 * TL.BIG
 T_HIT = 169 / FPS                                                     # the nose touches the visor
 T_HOLD = 175 / FPS                                                    # pictures 176, 177 stand still
@@ -197,16 +214,18 @@ class Furrow:
         s.done = far; k = np.clip((far - s.s) / 0.06 + 0.5, 0, 1) if far > 0 else 0.0; z = s.z.copy(); z[s.i] += (s.dz * k).astype(np.float32); s.co[:, 2] = z; s.me.vertices.foreach_set("co", s.co.ravel()); d_ = np.zeros(len(s.z), np.float32); d_[s.i] = s.dark * k; s.me.attributes["furrow"].data.foreach_set("value", d_); s.me.update()
 
 
-@shot("mo6_whack", ev=0.15, noise=0.05, spp=12, quick=[(134, 144, 4), (145, 154, 8), (155, 162, 4), (179, 190, 8), (191, 199, 4), (200, 210, 8), (211, 230, 4), (231, 240, 8), (241, 262, 4)])
+@shot("mo6_whack", ev=0.15, noise=0.05, spp=12, quick=[(132, 144, 16), (145, 154, 8), (155, 162, 4), (179, 190, 8), (191, 199, 4), (200, 210, 8), (211, 230, 4), (231, 240, 8), (241, 262, 4),
+                                                   (179, 180, 40), (226, 230, 16), (241, 246, 16), (255, 262, 16),           # redone finer: double edges
+                                                   (263, 263, 4), (264, 264, 3), (265, 265, 2)])                           # the ground does not turn crisp in one picture
 def mo6_whack(o):
     quick(); G = SIZE
     land = Land(MOON, seed=9, tracks=(), near=(6.6, 1.9), step=0.011, craters=[(1.5, 5.2, 1.1, 0.20), (-2.6, 3.4, 0.7, 0.13), (-1.1, -1.55, 0.22, 0.035), (7.5, 4.6, 1.3, 0.24), (-7.0, 9.0, 2.2, 0.36), (3.0, 16.0, 3.0, 0.5)])
-    ground_ob = Q.Moon.build(land); mg = Q.dust(False, True); open_ = dict(free=False) if "free" in inspect.signature(stones).parameters else {}; stones("rocks2", land, mg, 900, (-4, 9, -3.2, 5), 0.004, 0.06, 8, 0.8, 0.0, **open_); stones("rocks2far", land, mg, 320, (-16, 22, 4, 34), 0.04, 0.5, 32, **open_)
+    ground_ob = Q.Moon.build(land); mg = Q.dust(False, True); stones("rocks2", land, mg, 900, (-4, 9, -3.2, 5), 0.004, 0.06, 8, 0.8, 0.0); stones("rocks2far", land, mg, 320, (-16, 22, 4, 34), 0.04, 0.5, 32)
     early = [q for q in bpy.data.objects if q.name == ground_ob.name or q.name.startswith(("rocks2_", "rocks2far_")) or q.name in ("rocks2", "rocks2far")]
     with Stage() as later:                                             # shown from the flash on: longer, with craters and big rocks that rush past
         land2 = Land(MOON, seed=9, tracks=(), near=(12.5, 3.0), step=0.012, craters=land.cr + [(3.3, 2.5, 0.75, 0.13), (5.6, -1.75, 0.55, 0.085), (7.3, 3.7, 1.2, 0.22), (2.2, -2.4, 0.45, 0.07), (10.4, 2.6, 0.8, 0.14)])
         ground2 = Q.Moon.build(land2); ground2.name = "moon_later"; dark_in_furrow(ground2)
-        stones("rocks2b", land2, mg, 900, (-4, 9, -3.2, 5), 0.004, 0.06, 8, 0.8, 0.0, **open_); stones("rocks2farb", land2, mg, 320, (-16, 22, 4, 34), 0.04, 0.5, 32, **open_); stones("rocks3b", land2, mg, 420, (9, 15, -3.2, 5), 0.004, 0.06, 18, 0.8, 0.0, **open_)
+        stones("rocks2b", land2, mg, 900, (-4, 9, -3.2, 5), 0.004, 0.06, 8, 0.8, 0.0); stones("rocks2farb", land2, mg, 320, (-16, 22, 4, 34), 0.04, 0.5, 32); stones("rocks3b", land2, mg, 420, (9, 15, -3.2, 5), 0.004, 0.06, 18, 0.8, 0.0)
         stone = Q.dust(False, True)
         for j, (x, y, r_) in enumerate(ROCKS := ((1.55, -1.95, 0.24), (3.7, -2.35, 0.19), (5.7, -2.95, 0.13), (6.6, -2.75, 0.2), (10.3, -1.5, 0.2), (2.7, 1.9, 0.30), (5.0, 2.9, 0.48), (7.5, 3.7, 0.34), (11.2, 1.9, 0.42))):
             v_, f_ = E.ico(5, 90 + j, 0.14, 0.85); q_ = E.obj("big%d" % j, E.mesh("big%d" % j, v_ * r_, f_, stone, smooth=0), "ENV"); q_.data.shade_smooth(); q_.location = (x, y, float(land2.z(x, y)) + r_ * 0.25); q_.rotation_euler = (0, 0, 1.7 * j)
@@ -410,6 +429,8 @@ def mo6_whack(o):
         if T_HIT <= t <= T_HOLD: dent(him, DENT * up(t, T_HIT - 1e-3, T_HOLD, brake))
         elif T_HOLD < t < T_BLOW + 0.3: dent(him, DENT * math.exp(-(t - T_BLOW) * 16) * math.cos((t - T_BLOW) * 45) * (t >= T_BLOW))
         fur.set(far_of(clock(t)) if t > T_BLOW else 0.0)
+        pressed = DENT * up(t, T_HIT - 1e-3, T_HOLD, brake) if T_HIT <= t <= T_HOLD else max(0.0, DENT * math.exp(-(t - T_BLOW) * 16) * math.cos((t - T_BLOW) * 45)) if T_BLOW <= t < T_BLOW + 0.3 else 0.0
+        visor.fit(him.k, visor.ramp(t * FPS, VISOR), pressed, tuple(NC), shell=1.0)
         for q in grit:
             if t >= q.t.min(): q.set(t)
         camera(t)

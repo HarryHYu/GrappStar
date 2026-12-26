@@ -2,7 +2,9 @@
 "how": "Every effect: [second in the shot, effect, strength, left -1 .. right 1, {options}]. The second is the moment of the hit itself. Negative = counted back from the end of the shot, \"p38\" = picture 38 of the shot. Options: sec (how long), until [shot, second], fade [in, out], and what the effect itself takes (python audio.py fx). Music: from, to = [shot, second]; the bars of form are stretched so that the last bar line lies exactly on to; ring = seconds it may ring on after that. After a changed time: python audio.py check level: how much louder or softer a whole shot is played (dB), music and effects together.",
 "times": "true for all shots, out of the helpers' lists, TIMES.md and the scene code (26 December, evening); en1_size stands as in the first version",
 "level": {"sp1_wake": -3.5, "sp4_stuck": -4, "sp5_alone": -10, "sp6_dark": -10, "sp7_still": -11, "mo1_noair": -1, "mo2_throw": -4, "mo4b_orbit": -1, "bu1b_dart": -1.5, "bu2b_launcher": -1.5, "bu3b_drop": -1.5, "ea2b_scan": -3, "ea3b_shot": -4, "ea4b_flight": -1.5, "ea5b_flip": -1.5, "ea6_drill": -5.5, "ea7b_pull": -1.5, "ea8_up": -2, "ea9b_home": -1, "ma1b_mars": -3.5, "mo5b_far": -3, "mo6_whack": 0, "en1_size": -3, "en4b_anchor": -7, "sp2_made": -2, "sp3_happy": -2, "pi1b_stuck": -4, "pi2_throw": -5, "pi3_pull": -5.5, "ca1_cart": -6, "mo3b_yank": -7, "en3_card": -1.5},
+"deeper": {"bu2b_launcher": 1.12},
 "marks": {
+"ea4b_flight": {"land": 15.42},
 "ea3b_shot": {"close": 4.667, "latch": 5.2, "bang": "p130", "stop": 5.76, "off": 5.92, "rope": 6.04, "fast": 6.7},
 "ea5b_flip": {"tip": 0.5, "thud": 1.25, "strain": 3.0, "over": 4.72, "free": 4.86, "thud2": 5.2, "fold": 5.42, "home": 6.25},
 "ma1b_mars": {"leg": 12.61, "stiff": 12.78, "fright": 12.93, "run": 13.23, "away": 13.31},
@@ -317,7 +319,8 @@
  [10.75, "row", 1.3, 0.3, {"good": false}],
  [11.1, "pulse", 2.1, 0, {"f": 117.0, "way": 1.0}],
  [12.25, "chosen", 0.9, 0.2],
- [13.0, "flight", 0.9, 0, {"sec": 3.05, "a": 0.6, "b": 1.0, "fade": [0.3, 0.03]}]],
+ [13.0, "flight", 0.9, 0, {"sec": [13.0, "land"], "a": 0.6, "b": 1.0, "fade": [0.3, 0.03]}],
+ ["land", "loose", 0.9, 0.05]],
 "ea5b_flip": [
  [0, "wobble", 0.9, 0, {"sec": [0, "tip"]}],
  ["thud", "whoosh", 0.35, 0, {"sec": 0.4, "up": true}],

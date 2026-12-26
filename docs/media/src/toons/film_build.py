@@ -154,7 +154,7 @@ SEAT = None
 MID = Vector((0.080, 0, 0))
 def own_turn(t):
     """how the dart hangs in bu1b: nearly still while it is put together, then over and over (SPIN), a moment belly up, and right again"""
-    calm = 1 - soft((t - B2 + 1.2) / 0.9); a, b = SPIN; w = soft((t - a) / 0.5) * (1 - soft((t - a - 2.3) / 0.8)); roll = 540 * soft((t - a - 0.1) / 3.0) + 180 * soft((t - b + 0.95) / 0.95)
+    calm = 1 - soft((t - B2 + 1.2) / 0.9); a, b = SPIN; w = soft((t - a) / 0.5) * (1 - soft((t - a - 1.6) / 0.8)); roll = 540 * soft((t - a - 0.1) / 2.3) + 180 * soft((t - b + 0.95) / 0.95)
     return R("Z", 165 + 26 * w * math.sin((t - a) * 2.3)) @ R("Y", 1.2 * math.sin(t * 0.7) * calm + 26 * w * math.sin((t - a) * 2.0)) @ R("X", -12 + 1.0 * math.sin(t * 0.9 + 1) * calm + roll)
 def at_dart(x, y=0, z=0): return np.array(Vector(C1) + (R("Z", 165) @ R("X", -12)) @ (Vector((x, y, z)) / 1000 - MID))      # a point of the hanging dart (mm)
 SEAM = (-97, 14, 0.74, 98, 8)                                          # the join bu1b -> bu2b: camera round C1 + 12 mm (degrees round, degrees up, m, lens, f), still from 0.3 s before; the dart hangs still at C1, nose to the right: Z 165, X -12 degrees

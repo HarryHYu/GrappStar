@@ -42,7 +42,7 @@ def cues():
             if isinstance(o.get("sec"), list): a, b = (inside(s, when(s, u)) for u in o["sec"]); assert b > a, (s, q); o["sec"] = round(b - a, 4)
             if "until" in o: o["until"][1] = when(*o["until"])
     for q in C["music"]: q["from"][1], q["to"][1] = when(*q["from"]), when(*q["to"])
-    for h in C["silence"]: h[1], h[2] = when(h[0], h[1]), when(h[0], h[2])
+    for h in C["silence"] + C.get("lower", []): h[1], h[2] = when(h[0], h[1]), when(h[0], h[2])
     return C
 def inside(shot, t): return float(t[1:]) / TL.FPS if isinstance(t, str) else float(t) + (TL.SEC[shot] if t < 0 or str(t) == "-0.0" else 0.0)
 def at(shot, t): return TL.start(shot) + inside(shot, t)
@@ -135,7 +135,14 @@ def breathe(C):
     lv = C.get("level", {}); g = np.zeros(int(END * 100) + 1)
     for k, s in TL.ORDER: a, b = int(TL.start(k) * 100), int((TL.start(k) + s) * 100); g[a:b + 1] = lv.get(k, 0.0)
     w = np.hanning(51); g = np.convolve(np.pad(g, 25, "edge"), w / w.sum(), "valid"); return db(stretch(g, N))[:, None]
-def make_room(Z, Y, most=5.0): """the music steps back a little (at most `most` dB) where effects are loud"""; d = np.clip((follow(Y) + 25.0) * 0.55, 0, most); d = np.convolve(d, np.hanning(15) / 7.0, "same"); return Z * db(-stretch(d, len(Z)))[:, None]
+def lower(n):
+    """cues.json, "lower": [shot, from, to, dB]: the music a little softer round one important moment, with slow ramps (0.25 s) outside of it"""
+    t = np.arange(int(n / SR * 100) + 2) / 100; d = np.zeros(len(t))
+    for s, a, b, k in cues().get("lower", []): a, b = at(s, a), at(s, b); u = np.clip(np.minimum((t - a + 0.25) / 0.25, (b + 0.25 - t) / 0.25), 0, 1); d = np.maximum(d, k * np.sin(np.pi / 2 * u) ** 2)
+    return db(-np.interp(np.arange(n) / SR, t, d))
+
+
+def make_room(Z, Y, most=5.0): """the music steps back a little (at most `most` dB) where effects are loud"""; d = np.clip((follow(Y) + 25.0) * 0.55, 0, most); d = np.convolve(d, np.hanning(15) / 7.0, "same"); return Z * db(-stretch(d, len(Z)))[:, None] * lower(len(Z))[:, None]
 
 
 def peaks(X):

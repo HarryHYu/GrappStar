@@ -141,9 +141,9 @@ def ea2b_scan(o):
     p = Place(); f = p.f; fl = Fields(f); quick(); Z = lambda x, y, h=0.02: float(f.z(x, y)) + h
     P0 = {f"l{k}": (a, LANE, Z(a, LANE)) for k, a in enumerate(np.geomspace(0.72, SPOT[0] - 0.17, OV.LINE))}; P0["goal"] = (*SPOT, Z(*SPOT))
     for c, (x, y) in enumerate(PLACES):
-        for q in range(OV.RING): a = 2 * math.pi * q / OV.RING; X, Y = x + 0.17 * math.cos(a), y + 0.13 * math.sin(a); P0[f"r{c}_{q}"] = (X, Y, max(Z(X, Y), Z(x, y)))
+        for q in range(OV.RING): a = 2 * math.pi * q / OV.RING; X, Y = x + 0.30 * math.cos(a), y + 0.14 * math.sin(a); P0[f"r{c}_{q}"] = (X, Y, Z(x, y, 0.05))
     cam = E.camera((0, 0, 0), (1, 0, 0), 24, 9.0); cam.data.clip_start = 0.002
-    out = Cam([(OV.CUT, (1.62, -1.68, 0.95), (-0.34, -0.04, 0.22), 42, 8.0, (0.13, -0.06, 0.55)), (11, (1.48, -1.55, 0.90), (-0.28, -0.04, 0.24), 44, 8.0, (0.13, -0.06, 0.55))])
+    out = Cam([(OV.CUT, (0.78, -1.02, 0.66), (-0.02, -0.04, 0.47), 45, 8.0, (0.13, -0.06, 0.54)), (11, (0.72, -0.95, 0.65), (0.0, -0.04, 0.48), 47, 8.0, (0.13, -0.06, 0.54))])
     nod = path([(0, 0, 0), (OV.NOD, 0, 0), (OV.NOD + 0.30, 13, 0), (OV.NOD + 0.55, 10, 0), (OV.NOD + 0.95, 10, 0), (OV.NOD + 1.30, -2, 0), (OV.NOD + 1.55, 0, 0), (11, 0, 0)])
     lens = lambda: np.array(T(0, 0, SUNK)) @ np.array(T(*(OFF / 1000))) @ np.array(p.eye.at(0)) @ np.eye(4); rp = O2.Line2(out.c, 1.9)
     def lens_m():

@@ -101,6 +101,11 @@ def follow(X, up=0.02, down=0.35):
     for i, v in enumerate(p.tolist()): c = v + (c - v) * (k if v > c else l); o[i] = c
     return -0.691 + 10 * np.log10(o + 1e-12)
 def stretch(g, n): return np.interp(np.arange(n) / (SR / 100), np.arange(len(g)) + 0.5, g)
+def breathe(C):
+    """the big curve: how much louder or softer every shot is played (dB, "level" in cues.json), one gain for music and effects; it glides over the cuts within half a second"""
+    lv = C.get("level", {}); g = np.zeros(int(END * 100) + 1)
+    for k, s in TL.ORDER: a, b = int(TL.start(k) * 100), int((TL.start(k) + s) * 100); g[a:b + 1] = lv.get(k, 0.0)
+    w = np.hanning(51); g = np.convolve(np.pad(g, 25, "edge"), w / w.sum(), "valid"); return db(stretch(g, N))[:, None]
 def make_room(Z, Y, most=5.0): """the music steps back a little (at most `most` dB) where effects are loud"""; d = np.clip((follow(Y) + 25.0) * 0.55, 0, most); d = np.convolve(d, np.hanning(15) / 7.0, "same"); return Z * db(-stretch(d, len(Z)))[:, None]
 
 
@@ -149,14 +154,14 @@ def with_voice(Y, Z, V):
 
 
 def mix(voice=None):
-    Y, Z = desk(); Z = make_room(Z, Y)
+    Y, Z = desk(); Z = make_room(Z, Y); g = breathe(cues()); Y, Z = Y * g, Z * g
     if voice:
         y, z, V = with_voice(Y, Z, load(voice, N)); y, z, V = finish([y, z, V]); save_all((y + z + V, "mix_voice"), (z, "music_voice"), (V, "voice_voice")); return
     y, z = finish([Y, Z]); m4a(save_all((y + z, "mix"), (y, "effects"), (z, "music"))[0], os.path.join(OUT, "mix_try.m4a"))
 
 
 def shot(k, film=None):
-    Y, Z = desk([k]); X = Y + make_room(Z, Y); a, n = int(TL.start(k) * SR), int(TL.SEC[k] * SR); X = L.ends(X[a:a + n] * db(5.0), 0.005, 0.02); X = X * limiter(peaks(X), TOP)[:, None]; f = save(X, k)
+    Y, Z = desk([k]); X = (Y + make_room(Z, Y)) * breathe(cues()); a, n = int(TL.start(k) * SR), int(TL.SEC[k] * SR); X = L.ends(X[a:a + n] * db(5.0), 0.005, 0.02); X = X * limiter(peaks(X), TOP)[:, None]; f = save(X, k)
     if film: o = os.path.join(OUT, k + "_sound.mp4"); subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", film, "-i", f, "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-shortest", o], check=True); print(o)
 
 

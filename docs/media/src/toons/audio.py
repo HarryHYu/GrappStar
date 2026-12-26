@@ -42,7 +42,7 @@ def effect(job):
     if fade: sec = (sec or F.FX[name][2]) + 0.02
     if name == "man" and shot in MOON: o["helmet"] = True
     X, lead = F.make(name, strength, sec, rng("cue", shot, name, k), **o)
-    if side: m = X.mean(1); p = np.clip(side, -1, 1); w = 1 - 0.6 * abs(p); X = np.stack([X[:, 0] * w, X[:, 1] * w], -1) + (1 - w) * L.place(m, p) * 1.3
+    if side: m = X.mean(1); p = np.clip(side, -1, 1); w = max(0.0, 1 - 2.0 * abs(p)); X = X * w + (1 - w) * L.place(m, p) * 2 ** 0.5          # from half way on it is one point in the picture
     if fade: n = min(len(X), int(sec * SR)); X = X[:n]; e = np.minimum(1, np.minimum(np.arange(n) / (fade[0] * SR), np.arange(n)[::-1] / (fade[1] * SR))); X = X * (np.sin(e * np.pi / 2) ** 2)[:, None]
     i = int(round((t0 - lead) * SR)); stop = min([h for h, _ in hush if h > t0 and not until] + [END])                # where silence is asked for, nothing from before rings into it; a background (until) comes back after it
     for a, b in hush if until else ():

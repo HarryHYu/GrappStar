@@ -61,11 +61,12 @@ def strip(f, spot):
                 elif q.type == "TEX_VORONOI" and q.feature == "SMOOTH_F1": q.feature = "F1"
 
 
-def rock(f, x, y, k=1.0, up=0.02, turn=0.6):
-    """the big stone: rough, with broken edges, half in the soil"""
+def rock(f, x, y, k=1.0, up=0.02, turn=0.6, broken=True):
+    """the big stone: rough, with broken edges, half in the soil. broken=False: a round field stone, for near views"""
     n = G.N("rock_grey"); p = n.mm(); a = n.noise(p, 0.05, 5.0, 0.62); b = n.noise(p, 0.7, 5.0, 0.72); c = n.mix(n.remap(a, 0.35, 0.68, 0, 1), G.srgb("#5d5f61"), G.srgb("#8d8c88")); c = n.mix(n.remap(b, 0.55, 0.72, 0, 0.7), c, G.srgb("#3c3e41")); m = n.finish(n.bsdf(base=c, rough=0.88, spec=0.25, normal=n.bump(b, 0.0025, 1.0)))
     v, g = E.ico(6, 318, 0.20, 0.80, 1.0); q = np.random.default_rng(5)
-    for _ in range(9): w = q.normal(size=3); w[2] = abs(w[2]) * 0.8; w /= np.linalg.norm(w); h = q.uniform(0.60, 0.80); e = np.maximum(v @ w - h, 0); v = v - 0.93 * e[:, None] * w                    # flat broken faces with edges between them
+    if not broken: v, g = E.ico(6, 311, 0.13, 0.78, 2.4)
+    for _ in range(9 if broken else 0): w = q.normal(size=3); w[2] = abs(w[2]) * 0.8; w /= np.linalg.norm(w); h = q.uniform(0.60, 0.80); e = np.maximum(v @ w - h, 0); v = v - 0.93 * e[:, None] * w                    # flat broken faces with edges between them
     v = v + 0.012 * np.sin(v @ q.normal(size=(3, 3)) * 17); o = D.obj("hazard_stone", D.mesh("hazard_stone", v * np.array((0.165, 0.200, 0.150)) * k, g, m, smooth=24), "ENV"); o.location = (x, y, float(f.z(x, y)) + up * k); o.rotation_euler = (0.10, -0.12, turn); return o
 
 
@@ -271,7 +272,28 @@ def loose(tip, f, n=150, dt=1 / 960):
             new[:, 2] = np.maximum(new[:, 2], h)
         rub = (new[:, 2] <= h + 0.3)[:, None]; old = np.where(rub, new - (new - p) * 0.35, p); p = new
         if j % 16 == 0: T_.append(q); K.append(p.copy())
-    T_, K = np.array(T_), np.array(K); np.savez_compressed(ROPE5, t=T_, p=np.round(K * 20).astype(np.int16)); return _between(T_, K)
+    T_, K = np.array(T_), on_top(np.array(K), n, f); np.savez_compressed(ROPE5, t=T_, p=np.round(K * 20).astype(np.int16)); return _between(T_, K)
+
+
+def on_top(K, n, f):
+    """lays the rope on the soil as it is drawn, with all its crumbs and clods: 1.5 mm above the highest thing within its width, and softly from one lump to the next"""
+    from scipy.ndimage import maximum_filter1d, gaussian_filter1d, maximum_filter
+    X, Y = np.arange(-0.68, 0.24, 0.001), np.arange(-0.07, 0.13, 0.001); H = 1000 * f.z(*np.meshgrid(X, Y, indexing="ij")); V = {}
+    for q in bpy.context.evaluated_depsgraph_get().object_instances:
+        o = q.object
+        if o.type != "MESH" or o.name.startswith(("dart", "rope", "farfield", "grass", "hazard")) or not (q.is_instance or o.name.startswith(("ground", "stone"))): continue
+        M = np.array(q.matrix_world); r = max(np.linalg.norm(M[:3, 0]), 1e-9)
+        if q.is_instance and (r > 0.05 or not (X[0] - r < M[0, 3] < X[-1] + r and Y[0] - r < M[1, 3] < Y[-1] + r)): continue
+        k = o.data.name
+        if k not in V: v = np.empty(3 * len(o.data.vertices), np.float32); o.data.vertices.foreach_get("co", v); V[k] = v.reshape(-1, 3).astype(float)
+        p = V[k] @ M[:3, :3].T + M[:3, 3]; i, j = np.round((p[:, 0] - X[0]) / 0.001).astype(int), np.round((p[:, 1] - Y[0]) / 0.001).astype(int); g = (i >= 0) & (i < len(X)) & (j >= 0) & (j < len(Y)) & (p[:, 2] < 0.04); np.maximum.at(H, (i[g], j[g]), p[g, 2] * 1000)
+    H = maximum_filter(H, size=(3, 5)); print("soil under the rope: from %.1f to %.1f mm" % (H.min(), H.max())); out = K.copy(); w = np.clip((np.arange(n)[::-1] - 1) / 6.0, 0, 1)
+    for p in out:
+        i, j = np.clip(np.round((p[:, 0] / 1000 - X[0]) / 0.001).astype(int), 0, len(X) - 1), np.clip(np.round((p[:, 1] / 1000 - Y[0]) / 0.001).astype(int), 0, len(Y) - 1); m = np.linspace(0, 1, 4, endpoint=False)
+        h = np.full(n, -9.0)
+        for u in m: q = p[:-1] * (1 - u) + p[1:] * u; a, b = np.clip(np.round((q[:, 0] / 1000 - X[0]) / 0.001).astype(int), 0, len(X) - 1), np.clip(np.round((q[:, 1] / 1000 - Y[0]) / 0.001).astype(int), 0, len(Y) - 1); g = H[a, b]; h[:-1] = np.maximum(h[:-1], g); h[1:] = np.maximum(h[1:], g)
+        h = gaussian_filter1d(maximum_filter1d(h, 5), 1.2) + 1.5; p[:, 2] = np.where(w > 0, np.maximum(p[:, 2], h * w + p[:, 2] * (1 - w)), p[:, 2])
+    return out
 
 
 def _between(T_, K):
@@ -280,7 +302,7 @@ def _between(T_, K):
 
 
 # from the side and low: second, camera, what it looks at (m), lens
-EYE5 = A.path([(0.0, 0.060, -0.70, 0.150, 0.050, 0.0, 0.086, 41), (1.3, 0.150, -0.62, 0.150, 0.062, 0.0, 0.070, 41), (3.0, 0.235, -0.53, 0.165, 0.058, 0.0, 0.066, 41), (4.8, 0.200, -0.535, 0.165, 0.020, 0.0, 0.072, 41), (6.2, 0.000, -0.53, 0.140, -0.068, 0.0, 0.036, 44), (8.0, -0.086, -0.50, 0.125, -0.082, 0.0, 0.020, 47)])
+EYE5 = A.path([(0.0, 0.060, -0.70, 0.150, 0.050, 0.0, 0.086, 41), (1.3, 0.150, -0.62, 0.150, 0.062, 0.0, 0.070, 41), (3.0, 0.235, -0.53, 0.165, 0.058, 0.0, 0.066, 41), (4.8, 0.200, -0.535, 0.165, 0.020, 0.0, 0.072, 41), (6.2, 0.000, -0.53, 0.140, -0.068, 0.0, 0.036, 44), (8.0, -0.109, -0.50, 0.125, -0.105, 0.0, 0.002, 47)])
 
 
 @shot("ea5b_flip", ev=0.75, noise=0.04, spp=10)
@@ -292,7 +314,7 @@ def ea5b_flip(o):
     E.Field = Soft
     try: pl = FF.Place()
     finally: F._meadow2, E.Field = had, field
-    d, f, m = pl.d, pl.f, pl.m; rock(f, 0.375, 0.14, 1.0, 0.030); x = np.linspace(-0.17, 0.16, 40); g0 = float(np.mean([f.z(x[np.abs(x) > 0.03], 0 * x[np.abs(x) > 0.03] + y, False) for y in (-0.02, 0.0, 0.02)])) * 1000; tip = Tip(g0); rope = loose(tip, f)
+    d, f, m = pl.d, pl.f, pl.m; rock(f, 0.375, 0.14, 1.0, 0.030, broken=False); x = np.linspace(-0.17, 0.16, 40); g0 = float(np.mean([f.z(x[np.abs(x) > 0.03], 0 * x[np.abs(x) > 0.03] + y, False) for y in (-0.02, 0.0, 0.02)])) * 1000; tip = Tip(g0); rope = loose(tip, f)
     cam = E.camera((0.0, -0.7, 0.1), (0, 0, 0.08), 40, 11.0); cam.data.dof.use_dof = True; cam.data.dof.aperture_fstop = 11.0; line = O2.Line2(cam, 2.4); B = [d.root, d.g["leg"]]
     nose = float(tip.X(3.0)[0, 3]) / 1000; foot = float(tip.foot(3.6)[0]) / 1000; end = float(tip.X(7.0)[0, 3]) / 1000
     puff = [([(0.004, 0.0), (-0.012, 0.012), (0.014, -0.014)], (0.02, 0.10), 60, (0.15, 0.55)), ([(0.012, -0.012), (0.018, 0.010)], (0.55, 1.05), 50, (0.05, 0.35)), ([(nose + q, y) for q in (0.03, 0.07, 0.11, 0.15) for y in (-0.034, 0.034)], (THUD1, THUD1 + 0.03), 60, (0.25, 0.95)),

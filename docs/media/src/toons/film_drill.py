@@ -164,6 +164,7 @@ class Riders:
             for u in np.linspace(0.1, 0.9, 7):
                 tip, a = drill(clock.pose(s.off[i] + u * T1)) if u in (0.1,) else (tip, a); h = x + (g - x) * np.array([u, u, u * u]); h[2] += s.hop[i] * 4 * u * (1 - u); q = h[[0, 2]] - tip; d = q @ a / MM; core = 2.95 + 0.042 * max(d - 14.5, 0) if d < 58 else 9.4
                 if 0 < d < 93 and math.hypot(q @ np.array([-a[1], a[0]]), abs(h[1]) - 0.023) < core * MM + 0.4 * s.size[i]: s.cross[i] = True; break
+        s.cross |= (s.side == 0) & (np.abs(s.psi) < 80) & (s.off < clock.END)          # in front of the near drill: the heap always lies behind it
         print("crumbs in the thread:", n, " their way would lead through the drill:", int(s.cross.sum()))
     def start(s): return s.k.turns * 0 if isinstance(s.k, P.In) else P.WAY / P.PITCH + 0.35
     def at(s, t, i):
@@ -185,9 +186,9 @@ class Pops:
         r = np.random.default_rng(seed); s.c = cake; n = s.n = sum(q[1] for q in when); t = np.concatenate([np.full(k, a) for a, k, _ in when]); v = np.concatenate([np.full(k, c) for _, k, c in when]); s.t = t + r.uniform(0, 0.10, n); s.i = r.integers(0, len(y), n); w = r.uniform(0, 6.283, n); c = np.array(y)[s.i]; X = EX if x is None else x; near = c < CUT + 0.003; sy = np.where(near, np.abs(np.sin(w)), np.sin(w)); s.p = np.c_[X + 0.007 * np.cos(w), c + 0.006 * sy + near * 0.001, np.full(n, 0.001)]; s.v = np.c_[np.cos(w) * 0.4, sy * 0.4, np.ones(n)] * (v * r.uniform(0.3, 1.0, n))[:, None]; s.size = 0.0005 + 0.0021 * r.random(n) ** 2.4; s.T = 2 * s.v[:, 2] / 9.81 * 1.03; s.o = Stones("pops", n, cake.m[0], r); s.o.tone(cake._mixed(n, 0.72, 1.25))
         s.e = s.p + s.v * s.T[:, None]; k = np.abs(s.e[:, 1]) < 0.0225; s.size[k & (s.i == 1)] *= 0.6; s.v[k, 1] = np.where(s.i[k] == 0, 0.02, 0.4 * np.abs(s.v[k, 1])); s.e = s.p + s.v * s.T[:, None]; s._slow(clock, v, X, np.array(y), r)
     def _slow(s, clock, v, X, y, r):
-        """at their true speed they would be in the air for one or two pictures and only blink. So every crumb lands where and when it did, but flies 6 to 8 pictures long, and never through a drill:
+        """at their true speed they would be in the air for one or two pictures and only blink. So every crumb lands where and when it did, but flies 4 to 6 pictures long, and never through a drill:
         lower and lower ways are tried, and if none is free it only comes up out of the soil where it lies"""
-        n = s.n; s.end = s.t + s.T; s.long = r.uniform(0.25, 0.33, n); c = np.c_[np.full(n, X), y[s.i]]; way = s.e[:, :2] - c; far = np.maximum(np.hypot(*way.T), 1e-6); s.a = c.copy(); s.h = np.minimum(s.v[:, 2] ** 2 / 19.6, 0.013); todo = np.ones(n, bool); ok = ~todo; T_ = np.linspace(0.05, 1, 9); TT, TA = (np.array(o) for o in zip(*[drill(clock.pose(t / 96)) for t in range(int(clock.END * 96) + 1)]))
+        n = s.n; s.end = s.t + s.T; s.long = r.uniform(0.17, 0.24, n); c = np.c_[np.full(n, X), y[s.i]]; way = s.e[:, :2] - c; far = np.maximum(np.hypot(*way.T), 1e-6); s.a = c.copy(); s.h = np.minimum(s.v[:, 2] ** 2 / 19.6, 0.013); todo = np.ones(n, bool); ok = ~todo; T_ = np.linspace(0.05, 1, 9); TT, TA = (np.array(o) for o in zip(*[drill(clock.pose(t / 96)) for t in range(int(clock.END * 96) + 1)]))
         for k, m in ((1.0, 0.6), (1.0, 0.8), (0.65, 0.7), (0.65, 0.88), (0.4, 0.8), (0.4, 0.95), (0.2, 0.95)):
             free = todo.copy(); s.a[free] = (c + way * (np.minimum(0.0085 + 0.012 * (m - 0.6), m * far) / far)[:, None])[free]
             for u in T_:
@@ -196,7 +197,7 @@ class Pops:
             s.h[free] *= k; ok |= free; todo &= ~free
         s.h[~ok] = 0; s.flies = ok; print("crumbs that fly:", int(s.flies.sum()), "of", n)
     def set(s, t, w, nose):
-        u = np.clip(1 - (s.end - t) / s.long, 0, 1); q = np.where(s.flies[:, None], s.a + (s.e[:, :2] - s.a) * u[:, None], s.e[:, :2]); g = s.c.height(q[:, 0], q[:, 1], w, nose) + 0.2 * s.size; s.o.set(np.c_[q, g + 4 * u * (1 - u) * s.h], s.size * np.clip(u / 0.4, 0, 1))
+        u = np.clip(1 - (s.end - t) / s.long, 0, 1); q = np.where(s.flies[:, None], s.a + (s.e[:, :2] - s.a) * u[:, None], s.e[:, :2]); g = s.c.height(q[:, 0], q[:, 1], w, nose) + 0.2 * s.size; s.o.set(np.c_[q, g + 4 * u * (1 - u) * s.h], s.size * np.clip(u / 0.5, 0, 1))
 
 
 def cord_line(p, tight, t, wob, cake, w, nose):

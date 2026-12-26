@@ -10,8 +10,8 @@ HEAD, LINE = O.HEAD, O.LINE
 L = {k: (B2 + a, B2 + b, h, s, x, y) for k, (a, b, h, s, x, y) in dict(
     rail=(4.55, 7.1, "Rail and sled", "guide the dart", 0.045, 0.14), springs=(4.7, 7.1, "Springs", "throw it", 0.76, 0.14),
     motor=(9.0, 11.55, "Motor", "from a car's wipers", 0.76, 0.82), gears=(9.15, 11.55, "Gears", "pull the springs, then the rope", 0.045, 0.12), drum=(9.3, 11.55, "Rope drum", "9 metres of rope", 0.045, 0.82),
-    computer=(13.15, 15.7, "Main computer", "runs everything", 0.045, 0.12), control=(13.25, 15.7, "Control board", "commands the motor", 0.62, 0.12),
-    driver=(13.35, 15.7, "Motor driver", "power for the motor", 0.76, 0.86), receiver=(13.45, 15.7, "Video receiver", "gets the dart's video", 0.045, 0.865),
+    computer=(13.15, 15.7, "Main computer", "runs everything", 0.045, 0.12), control=(13.25, 15.7, "Control board", "commands the motor", 0.745, 0.86),
+    driver=(13.35, 15.7, "Motor driver", "power for the motor", 0.295, 0.12), fuse=(13.2, 15.35, "Fuse", "protects the motor", 0.545, 0.12), sensor=(13.3, 15.35, "Sensor board", "current and battery", 0.772, 0.12), receiver=(13.45, 15.7, "Video receiver", "gets the dart's video", 0.045, 0.865),
     watch=(16.6, 19.0, "Camera", "looks ahead", 0.045, 0.14), battery=(16.65, 19.0, "Battery", "12 volts", 0.76, 0.845)).items()}
 
 
@@ -27,7 +27,16 @@ def label(im, k, t, m):
     finally: O.L = old
 
 
+_places = None
+def places(t, m):
+    """the places film.py has stored, and those of over_base_places.json (places_base.py makes it: parts that got their label after the pictures were made)"""
+    global _places
+    if _places is None: _places = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "over_base_places.json")))
+    return {**m, **_places.get(str(int(round((t - B2) * 24))), {})}
+
+
 def draw(t, im, m):
+    m = places(t, m)
     if "glint" in m and not B2 <= t < B2 + 1.6:                           # before that the parts click outside the picture
         import film_base as B
         if not hasattr(draw, "q"): draw.q = B.plan_launcher(B.ids(), B.page())
@@ -61,7 +70,7 @@ def test():
     base = os.path.join(os.environ.get("GS_FRAMES") or os.path.expanduser("~/gs_render/frames"), "toons"); bad = []; n = 0; most = 0; W, H = 1920, 1080; hit = lambda a, b: a[0] < b[2] and b[0] < a[2] and a[1] < b[3] and b[1] < a[3]
     for s, t0 in T0.items():
         for p in sorted({os.path.basename(q): q for d in ("test", "small", "") for q in glob.glob(os.path.join(base, d, s, "*.json"))}.values()):
-            m = json.load(open(p)); i = int(os.path.basename(p)[:-5]); t = t0 + i / 24; n += 1; on = {k: box(k, W, H) for k in L if L[k][0] < t < L[k][1] + 0.25}; most = max(most, len(on)); part = {k: (m[k + ".l"][0] * W, m[k + ".t"][1] * H, m[k + ".r"][0] * W, m[k + ".b"][1] * H) for k in list(L) if k + ".l" in m}
+            i = int(os.path.basename(p)[:-5]); t = t0 + i / 24; m = places(t, json.load(open(p))); n += 1; on = {k: box(k, W, H) for k in L if L[k][0] < t < L[k][1] + 0.25}; most = max(most, len(on)); part = {k: (m[k + ".l"][0] * W, m[k + ".t"][1] * H, m[k + ".r"][0] * W, m[k + ".b"][1] * H) for k in list(L) if k + ".l" in m}
             for k, b in on.items():
                 if k not in m: bad.append((s, i, k, "its part is not known")); continue
                 if b[0] < 40 or b[1] < 30 or b[2] > W - 40 or b[3] > H - 30: bad.append((s, i, k, "outside"))

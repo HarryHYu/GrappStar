@@ -1,7 +1,8 @@
 """The thing that nobody can see from the rover: a low hump, and in the hollow behind it a big stone, just before the spot the machine picked (4.8 m ahead).
 Shared by ea2b_scan and the flight shots, so that both show the same ground and the same stone. Not a shot (the name does not start with film_).
 Use:   f = E.Field(5, ...);  ea_hazard.shape(f, spot)        BEFORE f.build(), so that ground, crumbs and grass all follow it
-       f.build();            o = ea_hazard.stone(f, spot)
+       ea_hazard.build(f, spot);   instead of f.build(): the ground mesh is fine enough there for the hump to show
+       o = ea_hazard.stone(f, spot)
 spot = (x, y) of the picked spot in the scene, the dart flies towards +x. s = how big the scene is drawn: 1 = true metres; 1 / timeline.BIG where launcher and dart are drawn small on the old rover."""
 import numpy as np
 import gs_models as D, gs_env as E
@@ -24,6 +25,16 @@ def lift(x, y, spot, s=1.0):
 def shape(f, spot, s=1.0):
     """puts hump and hollow into the field's own height"""
     z = f.z; f.z = lambda x, y, micro=True: z(x, y, micro) + lift(x, y, spot, s); return f
+
+
+def build(f, spot, s=1.0, step=0.012):
+    """f.build() with extra grid lines round hump and hollow (the field's own mesh is some 40 cm coarse 4 m from the middle). Returns the ground object"""
+    g = E.graded; done = []
+    def fine(c, d, half, far, *a):
+        lo, hi = ((spot[0] - 0.95 * s, spot[0] + 0.45 * s) if not done else (spot[1] - 0.80 * s, spot[1] + 0.80 * s)); done.append(1); q = g(c, d, half, far, *a); return np.unique(np.r_[q, np.arange(lo, hi, step * s)])
+    E.graded = fine
+    try: return f.build()
+    finally: E.graded = g
 
 
 def stone(f, spot, s=1.0, name="hazard_stone"):

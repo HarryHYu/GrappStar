@@ -43,7 +43,8 @@ SAY = [
  ("mo5b_far", 0.8, 5.6, "And on the Moon, with one sixth of the gravity, up to thirty two."),
  ("mo6_whack", 7.6, 4.2, "The dart's lighter there too, so digging in gets harder."),
  ("en1_size", 0.6, 5.6, "This is only a small prototype. It hasn't been fired yet."),
- ("en1_size", 7.0, 6.8, "A bigger rover needs a bigger anchor. About three to six kilos for one like Spirit."),
+ ("en1_size", 6.8, 3.2, "A bigger rover needs a bigger anchor."),
+ ("en1_size", 10.6, 3.2, "Next up, we try it for real."),
  ("en3_card", 0.8, 4.6, "Thanks for watching."),
 ]
 

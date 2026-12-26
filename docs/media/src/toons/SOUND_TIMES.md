@@ -286,8 +286,8 @@ Made by `python audio.py events` out of cues.json. The time is the hit itself, o
 | ea2b_scan | 9.95 | 3:17.45 | 4739 | servo, 0.45 s long |
 | ea3b_shot | 0.25 | 3:18.75 | 4770 | crank, 3.35 s long |
 | ea3b_shot | 1.50 | 3:20.00 | 4800 | spring_creak, 2.10 s long |
-| ea3b_shot | 4.67 | 3:23.17 | 4876 | spring_creak, 0.53 s long |
-| ea3b_shot | 4.67 | 3:23.17 | 4876 | tremble, 0.63 s long |
+| ea3b_shot | 4.67 | 3:23.17 | 4876 | spring_creak, 0.47 s long |
+| ea3b_shot | 4.67 | 3:23.17 | 4876 | tremble, 0.47 s long |
 | ea3b_shot | 5.20 | 3:23.70 | 4889 | tick |
 | ea3b_shot | 5.30 | 3:23.80 | 4891 | SILENCE until 203.88 s: one breath of nothing before the shot |
 | ea3b_shot | 5.42 | 3:23.92 | 4894 | sledge, 0.34 s long |
@@ -320,18 +320,19 @@ Made by `python audio.py events` out of cues.json. The time is the hit itself, o
 | ea4b_flight | 12.25 | 3:39.75 | 5274 | chosen |
 | ea4b_flight | 13.00 | 3:40.50 | 5292 | flight, 3.05 s long |
 | ea5b_flip | 0.00 | 3:43.50 | 5364 | wobble, 0.50 s long |
-| ea5b_flip | 1.30 | 3:44.80 | 5395 | flop |
-| ea5b_flip | 1.30 | 3:44.80 | 5395 | whoosh, 0.40 s long |
-| ea5b_flip | 1.32 | 3:44.82 | 5396 | soil, 0.40 s long |
-| ea5b_flip | 2.05 | 3:45.55 | 5413 | SILENCE until 226.30 s: on its back, ashamed |
-| ea5b_flip | 2.90 | 3:46.40 | 5434 | heavy, 1.40 s long |
-| ea5b_flip | 3.05 | 3:46.55 | 5437 | soil, 1.25 s long |
-| ea5b_flip | 3.20 | 3:46.70 | 5441 | spring_creak, 1.10 s long |
-| ea5b_flip | 4.30 | 3:47.80 | 5467 | whoosh, 1.30 s long |
+| ea5b_flip | 1.25 | 3:44.75 | 5394 | flop |
+| ea5b_flip | 1.25 | 3:44.75 | 5394 | whoosh, 0.40 s long |
+| ea5b_flip | 1.27 | 3:44.77 | 5394 | soil, 0.40 s long |
+| ea5b_flip | 2.00 | 3:45.50 | 5412 | SILENCE until 226.40 s: on its back, ashamed |
+| ea5b_flip | 3.00 | 3:46.50 | 5436 | heavy, 1.86 s long |
+| ea5b_flip | 3.15 | 3:46.65 | 5440 | soil, 1.57 s long |
+| ea5b_flip | 3.30 | 3:46.80 | 5443 | spring_creak, 1.42 s long |
+| ea5b_flip | 4.72 | 3:48.22 | 5477 | whoosh, 0.90 s long |
 | ea5b_flip | 5.20 | 3:48.70 | 5489 | MUSIC piano, last bar line at 231.50 s |
 | ea5b_flip | 5.20 | 3:48.70 | 5489 | flop |
 | ea5b_flip | 5.22 | 3:48.72 | 5489 | soil, 0.40 s long |
-| ea5b_flip | 6.00 | 3:49.50 | 5508 | servo_zip |
+| ea5b_flip | 5.42 | 3:48.92 | 5494 | servo, 0.83 s long |
+| ea5b_flip | 6.25 | 3:49.75 | 5514 | click |
 | ea6_drill | 0.35 | 3:51.85 | 5564 | slab, 1.20 s long |
 | ea6_drill | 1.00 | 3:52.50 | 5580 | MUSIC mission, last bar line at 247.48 s |
 | ea6_drill | 1.70 | 3:53.20 | 5597 | legwhirr, 1.05 s long |
@@ -433,7 +434,7 @@ Made by `python audio.py events` out of cues.json. The time is the hit itself, o
 | ma1b_mars | 12.55 | 4:45.55 | 6853 | tap |
 | ma1b_mars | 12.61 | 4:45.61 | 6855 | drill, 0.17 s long |
 | ma1b_mars | 12.61 | 4:45.61 | 6855 | servo_zip |
-| ma1b_mars | 12.84 | 4:45.84 | 6860 | SILENCE until 285.92 s: the foot of the dart at his nose, he stands stiff |
+| ma1b_mars | 12.84 | 4:45.84 | 6860 | SILENCE until 285.93 s: the foot of the dart at his nose, he stands stiff |
 | ma1b_mars | 12.93 | 4:45.93 | 6862 | squeak |
 | ma1b_mars | 13.23 | 4:46.23 | 6870 | tap_ground |
 | ma1b_mars | 13.24 | 4:46.24 | 6870 | soil, 0.25 s long |

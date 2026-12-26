@@ -1,4 +1,4 @@
-"""Second version of the flight: ea4b_flight (16 s: it feels how it flies / its camera sees the stone / the rope pulses three times and holds it back / it lands short) and ea5b_flip (as ea5, with the stone near by).
+"""Second version of the flight: ea4b_flight (16 s: it feels how it flies / its camera sees the stone / the rope pulses three times and holds it back / it lands short) and ea5b_flip (it tips over onto its back, the leg pushes it over its nose onto its belly).
 The way is calculated: mission.Flight from the higher deck of the big rover, and three pulls of the rope, PULL newtons for LONG seconds each, towards the launcher. Every ring lies where the dart would come down
 if nothing more happened. Drawn larger than true: the waves in the rope, the small jerk of the dart when a wave arrives, and the dart in the wide picture (SCALE). 0, 0 = where it comes down.
   python film_pulse.py map        looks for the points that the nose camera finds -> pulse_map.json"""
@@ -201,13 +201,108 @@ def find_points():
 
 
 # ------------------------------------------------------------------------------------------------ ea5b
-@shot("ea5b_flip", ev=0.9, noise=0.04, spp=10)
+FALL, THUD1, PUSH, OVER, THUD2, FOLD, REST = 0.50, 1.25, 3.00, 4.72, 5.20, 5.42, 6.25      # seconds: it tips over / lies on its back / the leg starts to push / past the balance / on its belly / the leg folds / it is at rest
+ROPE5 = os.path.join(HERE, "flip_rope.npz")
+LEGMAX = 112.0                                                     # degrees: so far the leg opens here (it can go to 178)
+
+
+class Tip:
+    """From nose down in the soil over its nose onto its back, and with the leg over its nose again onto its belly. All in one plane, seen from the side.
+    al = angle of the axis from the nose to the tail: 117 as at the end of ea4b, 90 upright, 0 on its back with the tail to the right, 180 on its belly with the tail to the left.
+    Geometry, not a calculated landing: the outlines of body and leg are those of the printed parts, the body stands on its nose and on the foot of the leg, so the angle of the leg gives the angle of the body.
+    Past 96 degrees the middle of the weight is over the nose: then it falls by itself."""
+    def __init__(s, g0=0.0):
+        from scipy.spatial import ConvexHull
+        base = os.path.join(D.REPO, "kedge", "out37"); P = {p["name"]: p for p in json.load(open(os.path.join(base, "parts.json")))["parts"]}; B = []
+        for n, p in P.items():
+            if (p["group"] == "electronics" and n != "camera") or n in ("leg_shaft", "leg_carrier", "tow_line") or "coupler" in n: continue
+            v = np.load(os.path.join(base, n + ".npz"))["v"].astype(float)
+            if n == "righting_leg": L = v[:, [0, 2]]; s.piv = np.array(p["pos"], float)[[0, 2]]; continue
+            B.append((v + (np.array(p["pos"]) if n.startswith("drill_leg") and not p.get("parent") else np.array(P[p["parent"]]["pos"]) if p.get("parent") else 0))[:, [0, 2]])
+        B = np.vstack(B); s.B, s.L, s.g0 = B[ConvexHull(B).vertices], L[ConvexHull(L).vertices], g0
+        s.open = A.path([(PUSH, 0), (3.40, 13), (3.95, 50), (4.35, 84), (4.60, 103), (OVER, 109), (4.86, LEGMAX), (FOLD, LEGMAX), (5.85, 52), (6.12, 8), (REST, 0)])
+        s.t = np.arange(-0.05, 8.1, 1 / 480); s.al = np.array([s._al(q) for q in s.t]); s.th = np.array([s.leg(q) for q in s.t]); x = 0.0; s.R = []; last = None
+        for q, al in zip(s.t, s.al):                                    # it rolls over the point it stands on, without slipping
+            w = s.world(s.B, al); k = int(w[:, 1].argmin()); x = x if last is None else x + last[0][k, 0] - w[k, 0]; last = (w,); s.R.append((x, g0 - s.sink(q, al) - w[k, 1]))
+        s.R = np.array(s.R)
+    def leg(s, q): return 0.0 if q < PUSH else float(s.open(q)[0])
+    def blade(s, th): a = math.radians(th); c, d = math.cos(a), math.sin(a); return s.piv + np.c_[s.L[:, 0] * c - s.L[:, 1] * d, s.L[:, 0] * d + s.L[:, 1] * c]
+    @staticmethod
+    def world(p, al): a = math.radians(al); c, d = math.cos(a), math.sin(a); return np.c_[p[:, 0] * c + p[:, 1] * d, p[:, 0] * d - p[:, 1] * c]
+    def stand(s, th):
+        """the body's angle when it stands on its nose and on the foot of the leg"""
+        L = s.blade(th); lo, hi = -3.0, th + 4.0
+        for _ in range(40):
+            m = (lo + hi) / 2
+            if s.world(L, m)[:, 1].min() < s.world(s.B, m)[:, 1].min(): lo = m
+            else: hi = m
+        return (lo + hi) / 2
+    def _al(s, q):
+        if q < FALL: return 117.0 - 24.0 * A.up(q, 0.0, 0.42) + 3.5 * math.exp(-5 * max(q, 0)) * math.sin(30 * max(q, 0))
+        if q < THUD1: u = (q - FALL) / (THUD1 - FALL); return 93.0 * (1 - u ** 2.6) + 4 * 1.0 * u * (1 - u) * -2.0
+        if q < PUSH: a = q - THUD1; return 6.0 * math.sin(math.pi * a / 0.20) if a < 0.20 else 1.6 * math.sin(math.pi * (a - 0.20) / 0.11) if a < 0.31 else 0.0
+        if q < OVER: return max(s.stand(s.leg(q)), 0.0)
+        a0 = s.stand(s.leg(OVER)); v = (a0 - s.stand(s.leg(OVER - 0.02))) / 0.02; T_ = THUD2 - OVER
+        if q < THUD2: u = (q - OVER) / T_; return a0 + v * T_ * u + (180 - a0 - v * T_) * u ** 2.8
+        a = q - THUD2; return 180.0 - (4.5 * math.sin(math.pi * a / 0.17) if a < 0.17 else 1.2 * math.sin(math.pi * (a - 0.17) / 0.10) if a < 0.27 else 0.0)
+    def sink(s, q, al):
+        """mm that it stands in the soil: deep with its nose at first, then only pressed in a little; more while the leg pushes"""
+        return 3.0 + 33.0 * float(np.interp(al, (40, 92), (0, 1))) if q < THUD1 else 3.0 + 1.6 * A.up(q, PUSH, 3.5) * (1 - A.up(q, 5.0, THUD2))
+    def X(s, q):
+        al, x, z = (float(np.interp(q, s.t, v)) for v in (s.al, s.R[:, 0], s.R[:, 1])); a = math.radians(al); c, d = math.cos(a), math.sin(a); return np.array([[c, 0, d, x], [0, -1, 0, 0], [d, 0, -c, z], [0, 0, 0, 1.0]])
+    def foot(s, q): w = s.world(s.blade(s.leg(q)), float(np.interp(q, s.t, s.al))); k = int(w[:, 1].argmin()); return w[k] + [np.interp(q, s.t, s.R[:, 0]), np.interp(q, s.t, s.R[:, 1])]
+
+
+def loose(tip, f, n=150, dt=1 / 960):
+    """the rope behind it, worked out as a chain (mm): tight and up to the left at first, then it falls to the ground and lies there; it does not go through dart or ground. -> at(second)
+    Worked out once and kept in flip_rope.npz, so that every computer draws the same rope:  python film_pulse.py rope   after any change of the movement"""
+    if os.path.exists(ROPE5) and "rope" not in sys.argv: d = np.load(ROPE5); return _between(d["t"], d["p"].astype(float) / 20.0)
+    tie = lambda q: (tip.X(q) @ [173.0, 3.6, -1.1, 1])[:3]; far = A.path([(-0.1, 0), (0.08, 0), (1.0, 1), (4.5, 1), (6.4, 2), (8.1, 2)]); b = tie(-0.04); e = np.array([-math.cos(math.radians(35)), 0.02, math.sin(math.radians(35))]); P0 = b + 640.0 * e; W = np.array([P0, [-430.0, 75.0, 4.0], [-640.0, 60.0, 4.0]])
+    def end(q): u = float(far(q)[0]); return W[0] + (W[1] - W[0]) * A.soft(u) if u < 1 else W[1] + (W[2] - W[1]) * (u - 1)
+    p = np.linspace(P0, b, n); L = 648.0 / (n - 1); v = np.zeros_like(p); old = p.copy(); T_, K = [], []; r = np.random.default_rng(3); wob = np.cumsum(r.normal(0, 1, (n, 3)), 0); wob = (wob - np.linspace(wob[0], wob[-1], n)) * [0.0, 1.0, 0.0]
+    for j, q in enumerate(np.arange(-0.04, 8.05, dt)):
+        e0, e1 = end(q), tie(q)
+        g = np.array([0, 0, -9810.0]) * 0.45; side = wob * 60.0 + [0.0, 260.0 * (0.3 < q < 1.6), 0.0]; new = p + (p - old) * 0.994 + (g + side) * dt * dt; X = tip.X(q); a0, a1 = X[:3, 3], (X @ [160.0, 0, 0, 1])[:3]; ax = (a1 - a0) / 160.0; h = np.where(new[:, 2] < 60, f.z(new[:, 0] / 1000, new[:, 1] / 1000, False) * 1000 + 1.6, -1e9)
+        for _ in range(26):
+            new[0], new[-1] = e0, e1
+            for o in (0, 1): d = new[o + 1::2] - new[o:-1:2]; l = np.linalg.norm(d, axis=1)[:, None]; c = d * (0.5 * (l - L) / np.maximum(l, 1e-6)); new[o:-1:2] += c; new[o + 1::2] -= c
+            m = (new[:-2] + new[2:]) / 2; new[1:-1] += 0.015 * (m - new[1:-1])                     # it is a little stiff
+            u = np.clip((new - a0) @ ax, 0, 150); w = new - a0 - u[:, None] * ax + [0.0, 12.0, 0.0]; l = np.linalg.norm(w, axis=1); k = (l < 36) & (np.arange(n) < n - 5); new[k] += (w[k] / np.maximum(l[k], 1e-6)[:, None]) * (36 - l[k])[:, None]                # out of the dart, to the side away from us
+            new[:, 2] = np.maximum(new[:, 2], h)
+        rub = (new[:, 2] <= h + 0.3)[:, None]; old = np.where(rub, new - (new - p) * 0.35, p); p = new
+        if j % 16 == 0: T_.append(q); K.append(p.copy())
+    T_, K = np.array(T_), np.array(K); np.savez_compressed(ROPE5, t=T_, p=np.round(K * 20).astype(np.int16)); return _between(T_, K)
+
+
+def _between(T_, K):
+    def at(q): i = int(np.clip(np.searchsorted(T_, q) - 1, 0, len(T_) - 2)); u = min(max((q - T_[i]) / (T_[i + 1] - T_[i]), 0), 1); return K[i] * (1 - u) + K[i + 1] * u
+    return at
+
+
+# from the side and low: second, camera, what it looks at (m), lens
+EYE5 = A.path([(0.0, 0.060, -0.70, 0.150, 0.050, 0.0, 0.086, 41), (1.3, 0.150, -0.62, 0.150, 0.062, 0.0, 0.070, 41), (3.0, 0.235, -0.53, 0.165, 0.058, 0.0, 0.066, 41), (4.8, 0.200, -0.535, 0.165, 0.020, 0.0, 0.072, 41), (6.2, 0.000, -0.53, 0.140, -0.068, 0.0, 0.036, 44), (8.0, -0.086, -0.50, 0.125, -0.082, 0.0, 0.020, 47)])
+
+
+@shot("ea5b_flip", ev=0.75, noise=0.04, spp=10, quick=[(0, 11, 6), (12, 38, 12), (72, 111, 6), (112, 132, 14), (133, 152, 6)])
 def ea5b_flip(o):
-    """ea5 as it was, with the same stone beside the place. The camera looks back along the way it came, so the stone stands a little to the side to be seen at all"""
-    had = F._meadow2; F._meadow2 = lambda f, *a, **k: strip(f, (0.40, 0.0))                     # the same place as before and after: SCAN's strip instead of the meadow
-    try: fr = FF.ea5_flip(o)
-    finally: F._meadow2 = had
-    rock(fr.pl.f, 0.085, 0.53, 1.0, 0.0, 1.9); return fr
+    """the same dart in the same soil, nearer and from the side: it stands on its nose, tips over onto its back, lies there; the leg pushes it up and over its nose onto its belly, and folds"""
+    had, field = F._meadow2, E.Field; F._meadow2 = lambda f, *a, **k: strip(f, (0.40, 0.0))
+    class Soft(field):                                               # smooth soil where it moves, a small hole under its nose
+        def __init__(s, *a, **k): field.__init__(s, 3, near=(0.5, 0.42), flat=[(-0.24, 0.20, -0.07, 0.07, 0.0022, 0.08)], dents=[(0.0, 0.0, 0.021, 0.022)])
+    E.Field = Soft
+    try: pl = FF.Place()
+    finally: F._meadow2, E.Field = had, field
+    d, f, m = pl.d, pl.f, pl.m; rock(f, 0.375, 0.14, 1.0, 0.030); x = np.linspace(-0.17, 0.16, 40); g0 = float(np.mean([f.z(x[np.abs(x) > 0.03], 0 * x[np.abs(x) > 0.03] + y, False) for y in (-0.02, 0.0, 0.02)])) * 1000; tip = Tip(g0); rope = loose(tip, f)
+    cam = E.camera((0.0, -0.7, 0.1), (0, 0, 0.08), 40, 11.0); cam.data.dof.use_dof = True; cam.data.dof.aperture_fstop = 11.0; line = O2.Line2(cam, 2.4)
+    nose = float(tip.X(3.0)[0, 3]) / 1000; foot = float(tip.foot(3.6)[0]) / 1000; end = float(tip.X(7.0)[0, 3]) / 1000
+    puff = [([(0.004, 0.0), (-0.012, 0.012), (0.014, -0.014)], (0.02, 0.10), 60, (0.15, 0.55)), ([(0.012, -0.012), (0.018, 0.010)], (0.55, 1.05), 50, (0.05, 0.35)), ([(nose + q, y) for q in (0.03, 0.07, 0.11, 0.15) for y in (-0.034, 0.034)], (THUD1, THUD1 + 0.03), 60, (0.25, 0.95)),
+            ([(foot, -0.016), (foot, 0.016), (foot + 0.012, 0.0)], (PUSH + 0.10, 4.30), 60, (0.06, 0.34)), ([(nose, -0.018), (nose - 0.008, 0.012)], (3.3, 4.7), 45, (0.05, 0.28)), ([(end - q, y) for q in (0.02, 0.06, 0.10, 0.15) for y in (-0.034, 0.034)], (THUD2, THUD2 + 0.03), 60, (0.25, 0.95))]
+    falls = [O2.Falling(d, f, a, (w[0], w[1] / 0.93), seed=120 + k, ride=0, jump=n, up=up) for k, (a, w, n, up) in enumerate(puff)]; shake = lambda q: np.array(A.quake(q, THUD1, 0.0028, 0.30)) + np.array(A.quake(q, THUD2, 0.0028, 0.30))
+    def fr(i):
+        s = i / FPS; d.pose(leg=tip.leg(s), root=tip.X(s)); [q.set(s) for q in falls]; e = EYE5(s); cam.animation_data_clear(); cam.matrix_basis = FF.look(e[:3] + shake(s), e[3:6]); cam.data.lens = float(e[6]); cam.data.dof.focus_distance = float(np.hypot(e[1], e[0] - e[3])); p = rope(s); line.set(F.clean_rope(p), None, cam=e[:3])
+    fr.tip = tip; fr.pl = pl; return fr
 
 
 if __name__ == "__main__" and "map" in sys.argv: find_points()
+if __name__ == "__main__" and "rope" in sys.argv:
+    import gs_render as Rr, toon as K; Rr.clean(); K._m.clear(); Rr.setup(480, 270, 4, threads=4); ea5b_flip({}); print(ROPE5, os.path.getsize(ROPE5) // 1000, "kB")

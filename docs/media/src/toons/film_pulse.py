@@ -283,9 +283,9 @@ def _between(T_, K):
 EYE5 = A.path([(0.0, 0.060, -0.70, 0.150, 0.050, 0.0, 0.086, 41), (1.3, 0.150, -0.62, 0.150, 0.062, 0.0, 0.070, 41), (3.0, 0.235, -0.53, 0.165, 0.058, 0.0, 0.066, 41), (4.8, 0.200, -0.535, 0.165, 0.020, 0.0, 0.072, 41), (6.2, 0.000, -0.53, 0.140, -0.068, 0.0, 0.036, 44), (8.0, -0.086, -0.50, 0.125, -0.082, 0.0, 0.020, 47)])
 
 
-@shot("ea5b_flip", ev=0.75, noise=0.04, spp=10, quick=[(0, 11, 6), (12, 38, 12), (72, 111, 6), (112, 132, 14), (133, 152, 6)])
+@shot("ea5b_flip", ev=0.75, noise=0.04, spp=10)
 def ea5b_flip(o):
-    """the same dart in the same soil, nearer and from the side: it stands on its nose, tips over onto its back, lies there; the leg pushes it up and over its nose onto its belly, and folds"""
+    """no quick=: blended pictures make the ground half as sharp (measured), so the blur comes from the renderer. The same dart in the same soil, nearer and from the side: it stands on its nose, tips over onto its back, lies there; the leg pushes it up and over its nose onto its belly, and folds"""
     had, field = F._meadow2, E.Field; F._meadow2 = lambda f, *a, **k: strip(f, (0.40, 0.0))
     class Soft(field):                                               # smooth soil where it moves, a small hole under its nose
         def __init__(s, *a, **k): field.__init__(s, 3, near=(0.5, 0.42), flat=[(-0.24, 0.20, -0.07, 0.07, 0.0022, 0.08)], dents=[(0.0, 0.0, 0.021, 0.022)])
@@ -293,13 +293,14 @@ def ea5b_flip(o):
     try: pl = FF.Place()
     finally: F._meadow2, E.Field = had, field
     d, f, m = pl.d, pl.f, pl.m; rock(f, 0.375, 0.14, 1.0, 0.030); x = np.linspace(-0.17, 0.16, 40); g0 = float(np.mean([f.z(x[np.abs(x) > 0.03], 0 * x[np.abs(x) > 0.03] + y, False) for y in (-0.02, 0.0, 0.02)])) * 1000; tip = Tip(g0); rope = loose(tip, f)
-    cam = E.camera((0.0, -0.7, 0.1), (0, 0, 0.08), 40, 11.0); cam.data.dof.use_dof = True; cam.data.dof.aperture_fstop = 11.0; line = O2.Line2(cam, 2.4)
+    cam = E.camera((0.0, -0.7, 0.1), (0, 0, 0.08), 40, 11.0); cam.data.dof.use_dof = True; cam.data.dof.aperture_fstop = 11.0; line = O2.Line2(cam, 2.4); B = [d.root, d.g["leg"]]
     nose = float(tip.X(3.0)[0, 3]) / 1000; foot = float(tip.foot(3.6)[0]) / 1000; end = float(tip.X(7.0)[0, 3]) / 1000
     puff = [([(0.004, 0.0), (-0.012, 0.012), (0.014, -0.014)], (0.02, 0.10), 60, (0.15, 0.55)), ([(0.012, -0.012), (0.018, 0.010)], (0.55, 1.05), 50, (0.05, 0.35)), ([(nose + q, y) for q in (0.03, 0.07, 0.11, 0.15) for y in (-0.034, 0.034)], (THUD1, THUD1 + 0.03), 60, (0.25, 0.95)),
             ([(foot, -0.016), (foot, 0.016), (foot + 0.012, 0.0)], (PUSH + 0.10, 4.30), 60, (0.06, 0.34)), ([(nose, -0.018), (nose - 0.008, 0.012)], (3.3, 4.7), 45, (0.05, 0.28)), ([(end - q, y) for q in (0.02, 0.06, 0.10, 0.15) for y in (-0.034, 0.034)], (THUD2, THUD2 + 0.03), 60, (0.25, 0.95))]
     falls = [O2.Falling(d, f, a, (w[0], w[1] / 0.93), seed=120 + k, ride=0, jump=n, up=up) for k, (a, w, n, up) in enumerate(puff)]; shake = lambda q: np.array(A.quake(q, THUD1, 0.0028, 0.30)) + np.array(A.quake(q, THUD2, 0.0028, 0.30))
     def fr(i):
-        s = i / FPS; d.pose(leg=tip.leg(s), root=tip.X(s)); [q.set(s) for q in falls]; e = EYE5(s); cam.animation_data_clear(); cam.matrix_basis = FF.look(e[:3] + shake(s), e[3:6]); cam.data.lens = float(e[6]); cam.data.dof.focus_distance = float(np.hypot(e[1], e[0] - e[3])); p = rope(s); line.set(F.clean_rope(p), None, cam=e[:3])
+        s = i / FPS; edge = lambda q: min(max(q, 0.0), 8.0); F.blurred(B, i, lambda q: d.pose(leg=tip.leg(q), root=tip.X(q)), s, 0.5); [q.set(s) for q in falls]; e = EYE5(s); cam.data.lens = float(e[6]); cam.data.dof.focus_distance = float(np.hypot(e[1], e[0] - e[3]))
+        FF.key(cam, i, lambda q: FF.look(EYE5(edge(q))[:3] + shake(q), EYE5(edge(q))[3:6]), s, 0.5); line.set(F.clean_rope(rope(s)), None, cam=e[:3])
     fr.tip = tip; fr.pl = pl; return fr
 
 

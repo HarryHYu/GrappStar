@@ -1,7 +1,7 @@
 """What is written and drawn on ea4b_flight and ea5b_flip. Needs no Blender. Every ring, dot and line sits on a point of the scene (fr.marks of film_pulse.py), so all of it can be changed without rendering again."""
 import json, math, os
 import numpy as np
-from PIL import Image, ImageDraw, ImageFilter
+from PIL import Image, ImageChops, ImageDraw, ImageFilter
 import over_flight as OF
 from over_flight import text, soft, pop, bend, raw, torn, font, SUN, MINT, LINE, BOX
 HERE = os.path.dirname(os.path.abspath(__file__)); SHOTS = ["ea4b_flight", "ea5b_flip"]
@@ -128,13 +128,16 @@ PUFF = 15.42                                                       # the nose me
 
 
 def haze(t, im, M):
-    """a little dust, low over the soil, where the dart goes in; gone before the shot ends"""
-    a = (t - PUFF) / 0.52
+    """dry dust where the dart goes in: rises at once, about as high as the dart and twice as wide, thins out, gone at the end of the shot. After three pictures the dart is clear in front of it"""
+    a = (t - PUFF) / 0.54
     if not 0 < a < 1 or "D0_0" not in M: return im
-    W, H = im.size; k = H / 1080; mid = lambda j: np.mean([(M[f"D{j}_{q}"][0] * W, M[f"D{j}_{q}"][1] * H) for q in range(10)], 0); c = mid(0) * 0.62 + mid(2) * 0.38; r = np.random.default_rng(8); m = Image.new("L", im.size, 0); d = ImageDraw.Draw(m); go = 1 - (1 - a) ** 2.4
-    for _ in range(26):
-        w = r.uniform(0, 6.283); f = r.uniform(0.25, 1.0); s = k * (16 + 40 * go) * r.uniform(0.6, 1.2); x, y = c[0] + math.cos(w) * f * 150 * k * go, c[1] + math.sin(w) * f * 30 * k * go - r.uniform(0.1, 1.0) * 80 * k * go; d.ellipse((x - s, y - 0.72 * s, x + s, y + 0.72 * s), fill=int(r.uniform(140, 255)))
-    m = m.filter(ImageFilter.GaussianBlur(13 * k)); f = 0.70 * min(1.0, a / 0.10) * (1 - soft((a - 0.25) / 0.75)); return Image.composite(Image.new("RGB", im.size, (196, 162, 126)), im.convert("RGB"), m.point([int(v * f) for v in range(256)]))
+    W, H = im.size; k = H / 1080; P = lambda j: np.array([(M[f"D{j}_{q}"][0] * W, M[f"D{j}_{q}"][1] * H) for q in range(10)]); n0, n2 = P(0).mean(0), P(2).mean(0); c = n0 * 0.62 + n2 * 0.38; r = np.random.default_rng(8); go = 1 - (1 - min(a / 0.42, 1.0)) ** 2.2; up = go + 0.10 * a
+    x0, y0, x1, y1 = [int(v) for v in (max(c[0] - 320 * k, 0), max(c[1] - 330 * k, 0), min(c[0] + 320 * k, W), min(c[1] + 90 * k, H))]; m = Image.new("L", (x1 - x0, y1 - y0), 0); lit = Image.new("L", m.size, 0)
+    for i in range(46):                                               # soft balls, higher in the middle than at the sides
+        f = r.uniform(-1, 1); s = k * (9 + 36 * go) * r.uniform(0.6, 1.25); x, y = c[0] - x0 + f * 165 * k * go, c[1] - y0 + 10 * k - r.uniform(0.0, 1.0) * (1 - 0.72 * f * f) * 185 * k * up; b = Image.new("L", m.size, 0); ImageDraw.Draw(b).ellipse((x - s, y - 0.85 * s, x + s, y + 0.85 * s), fill=int(r.uniform(90, 185))); b = b.filter(ImageFilter.GaussianBlur(0.80 * s)); m = ImageChops.screen(m, b); lit = ImageChops.screen(lit, ImageChops.offset(b, int(-0.35 * s), int(-0.40 * s)))
+    g = np.asarray(m, float) / 255; l = np.asarray(lit, float) / 255; n = np.asarray(Image.fromarray(np.uint8(r.uniform(0, 255, (12, 17)))).resize(m.size, Image.BICUBIC), float) / 255; g = g * (0.62 + 0.55 * n) * 0.88 * min(1.0, a / 0.07) * (1 - soft((a - 0.16) / 0.84)) ** 1.25
+    d = Image.new("L", im.size, 0); ImageDraw.Draw(d).polygon(hull([tuple(p) for p in np.vstack([P(0), P(1), P(2)])]), fill=255); d = np.asarray(d.filter(ImageFilter.GaussianBlur(3 * k)).crop((x0, y0, x1, y1)), float) / 255; g = np.clip(g * (1 - d * (0.35 + 0.45 * soft((a - 0.08) / 0.2))), 0, 1)[..., None]
+    col = np.array([176, 146, 112.0]) + (np.array([238, 214, 178.0]) - [176, 146, 112]) * np.clip(1.25 * l - 0.15, 0, 1)[..., None]; im = im.convert("RGB"); B = np.asarray(im.crop((x0, y0, x1, y1)), float); im.paste(Image.fromarray(np.uint8(B * (1 - g) + col * g)), (x0, y0)); return im
 
 
 def pulls(t, im, M):

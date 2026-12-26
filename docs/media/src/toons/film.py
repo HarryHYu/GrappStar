@@ -32,7 +32,7 @@ def pictures(name, todo, w, h, spp, out, threads, again=False):
         p = os.path.join(out, "%04d.png" % i)
         if os.path.exists(p) and not again: continue
         t0 = time.time(); im = fr(i)
-        if im is not None: im.save(p); json.dump({}, open(p[:-4] + ".json", "w")); print(f"{name} {i:4d}  drawn {time.time() - t0:.1f} s", flush=True); continue          # fr gave a finished picture (PIL)
+        if hasattr(im, "save"): im.save(p); json.dump({}, open(p[:-4] + ".json", "w")); print(f"{name} {i:4d}  drawn {time.time() - t0:.1f} s", flush=True); continue          # fr gave a finished picture (PIL)
         sc.frame_set(i + 10); bpy.context.view_layer.update(); t1 = time.time(); m = {k: A.seen(sc.camera, q) for k, q in fr.marks(i).items()} if hasattr(fr, "marks") else {}; json.dump(m, open(p[:-4] + ".json", "w")); sc.render.filepath = p[:-4] + "_"; sc.render.use_file_extension = True; bpy.ops.render.render(write_still=True); os.replace(p[:-4] + "_.png", p); print(f"{name} {i:4d}  set {t1 - t0:.1f} s  render {time.time() - t1:.1f} s", flush=True)
 
 

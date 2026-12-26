@@ -1,6 +1,6 @@
 {
 "how": "Every effect: [second in the shot, effect, strength, left -1 .. right 1, {options}]. The second is the moment of the hit itself. Negative = counted back from the end of the shot, \"p38\" = picture 38 of the shot. Options: sec (how long), until [shot, second], fade [in, out], and what the effect itself takes (python audio.py fx). Music: from, to = [shot, second]; the bars of form are stretched so that the last bar line lies exactly on to; ring = seconds it may ring on after that. After a changed time: python audio.py check level: how much louder or softer a whole shot is played (dB), music and effects together.",
-"times": "true for all shots, out of the helpers' lists, TIMES.md and the scene code (26 December, evening); the end of bu1b_dart (from 25.7) may move by 0.3 s; en1_size stands as in the first version",
+"times": "true for all shots, out of the helpers' lists, TIMES.md and the scene code (26 December, evening); en1_size stands as in the first version",
 "level": {"sp1_wake": -3, "sp4_stuck": -2, "sp5_alone": -10, "sp6_dark": -10, "sp7_still": -11, "mo1_noair": -1, "mo2_throw": -2, "mo4b_orbit": -1, "bu1b_dart": -1, "bu2b_launcher": -1, "bu3b_drop": -1.5, "ea2b_scan": -1.5, "ea3b_shot": -2.5, "ea4b_flight": -1.5, "ea5b_flip": -1, "ea6_drill": -5.5, "ea7b_pull": -1, "ea8_up": -2, "ea9b_home": -1, "ma1b_mars": -2, "mo5b_far": -3, "mo6_whack": 1, "en1_size": -3, "en4b_anchor": -4.5, "sp2_made": -1.5, "sp3_happy": -1.5, "pi1b_stuck": -1, "pi2_throw": -2.5, "pi3_pull": -3, "ca1_cart": -3.5, "mo3b_yank": -2.5, "en3_card": -1.5},
 "shots": {
 "sp1_wake": [
@@ -210,11 +210,11 @@
  [24.0, "drill", 0.7, 0, {"sec": 1.2, "bite": [0, 0], "down": 0.3}],
  [24.5, "click", 0.7, 0.2, {"size": 1}],
  [26.2, "ping", 0.7, 0],
- [26.55, "whoosh", 0.18, -0.3, {"sec": 0.8}],
- [27.1, "whoosh", 0.24, 0.3, {"sec": 0.6}],
- [27.5, "whoosh", 0.3, -0.3, {"sec": 0.5}],
- [27.9, "whoosh", 0.24, 0.3, {"sec": 0.6}],
- [28.15, "whoosh", 0.16, -0.2, {"sec": 0.7}],
+ [26.4, "whoosh", 0.18, -0.3, {"sec": 0.8}],
+ [26.8, "whoosh", 0.24, 0.3, {"sec": 0.6}],
+ [27.15, "whoosh", 0.3, -0.3, {"sec": 0.5}],
+ [27.55, "whoosh", 0.24, 0.3, {"sec": 0.6}],
+ [27.9, "whoosh", 0.16, -0.2, {"sec": 0.7}],
  [28.3, "legwhirr", 0.6, 0, {"sec": 0.12}],
  [28.5, "legwhirr", 0.7, 0, {"sec": 0.12}],
  [28.65, "servo", 0.5, 0, {"sec": 0.9}],

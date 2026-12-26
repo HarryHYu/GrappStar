@@ -307,7 +307,7 @@ def take(t0, S=None):
         ar.hide_render = x < 0.02
         if x >= 0.02:
             def up_at(q): p = D_at(q) @ Vector((0.1415, 0, 0.0045)); return Matrix.Translation(p) @ Matrix.Diagonal((x, x, x, 1))
-            place(ar, i, t, up_at)
+            place(ar, i, t, up_at); ar.scale = (x, x, x)            # keyed() sets only place and turn: without this the arrow pops in and out
         fr.glint = None; best = 0.0
         for q in IT + MORE_:
             s = shine(t, q)

@@ -86,6 +86,7 @@ def driver(m):
 
 
 RX_AERIALS = ((126.0, 88.0), (126.0, 142.0))
+AV = (82.0, 8.0)                                                                   # the picture plug of the receiver: x, height above the deck
 
 
 def receiver(m):
@@ -99,7 +100,7 @@ def receiver(m):
         b.cyl((x1 - 1, y, z + 8), (x1 + 6, y, z + 8), 3.6, m["gold"]); b.cyl((x1 + 6, y, z + 5), (x1 + 6, y, z + 20), 4.4, m["black"])
         p, q = np.array((x1 + 6, y, z + 20.0)), np.array((x1 + 14, y + lean * 16, z + 92.0))
         b.cyl(p, q, 3.0, m["black"]); b.cyl(q, q + (q - p) * 0.16, 4.8, m["black"]); b.ball(q + (q - p) * 0.16, 4.8, m["black"])
-    b.cyl((x0 - 6, y0 + 16, z + 8), (x0, y0 + 16, z + 8), 4.2, m["yellow"])
+    b.cyl((AV[0], y0 - 6, z + AV[1]), (AV[0], y0, z + AV[1]), 4.2, m["yellow"])      # on the side that looks at the computer
     return b
 
 
@@ -137,7 +138,9 @@ def electronics(root):
     x0, x1, y0, y1 = BAT; z = GZ
     for name, c, d in (("el_red", m["red"], 0), ("el_blk", m["black"], 6)):              # short cable from the plug up into the box
         out["battery"].append(wire(name, [(x0 - 9, y1 - 11 + d, z + 10), (x0 - 16 - d, y1 - 14, z + 30), (x0 - 16 - d, y0 + 10, z + 40), (x0 - 8 - d, 190, z + 34)], 2.4, c, root))
-    out["receiver"].append(wire("el_av", [(56, 91, z + 8), (44, 88, z + 6), (50, 62, z + 6), (58, 30, z + 6), (49, 12, -148)], 2.0, m["yellow"], root))
+    # picture cable: straight out of a socket of the computer, over the edge of the white plate (x = 53), down on the deck, a loose bend, up into the plug. It touches nothing on its way: check_wires.py
+    out["receiver"].append(wire("el_av", [(48.4, 22, -153.7), (56, 22, -153.7), (63, 22.5, -156.5), (70, 25, -165.5), (78, 32, z + 3.0), (87, 42, z + 2.7), (87, 52, z + 3.2), (AV[0], 61, z + AV[1] - 0.3), (AV[0], 69.5, z + AV[1])], 2.0, m["yellow"], root))
+    out["receiver"].append(wire("el_av_end", [(48.4, 22, -153.7), (52, 22, -153.7), (56, 22, -153.7)], 3.1, m["black"], root))
     return out
 
 
@@ -285,7 +288,7 @@ def aside(t): return soft((t - B2 - 11.45) / 0.75) * (1 - soft((t - B2 - 15.45) 
 
 def dimmer(fr):
     """-> set(t): the machine in its deep colours, the same all the time (deep() in film_build.py). The materials of the dart are wired for this by take() already, the others here"""
-    wires = dict(el_av="el_receiver", el_red="el_battery", el_blk="el_battery", el_plug="el_battery")
+    wires = dict(el_av="el_receiver", el_av_end="el_receiver", el_red="el_battery", el_blk="el_battery", el_plug="el_battery")
     def id_(o): n = o.name; return wires.get(n) or ("watch" if n.startswith("base_watch") else n[5:] if n.startswith("base_") else n)      # object -> id in the plan
     dart = [x for q in fr.PD for x, *_ in q.items]; named = {x: id_(x) for q in fr.PL for x, *_ in q.items}
     done = {m for o in dart if o.type in ("MESH", "CURVE") for m in o.data.materials}

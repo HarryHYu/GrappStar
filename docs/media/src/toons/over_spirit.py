@@ -3,7 +3,7 @@ Every number and sentence has its source in PHOTOS.md."""
 import math
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 SHOTS = ["sp1_wake", "sp2_made", "sp3_happy", "sp4_stuck", "sp5_alone", "sp6_dark", "sp7_still", "en2_back"]
-BOAT = (0.44, 0.60, 0.10, 0.50)                                      # first picture of pi1b_stuck: middle of the boat, its waterline, its width, the horizon (parts of the picture)
+BOAT = (0.43, 0.565, 0.127, 0.335)                                     # first picture of pi1b_stuck: middle of the boat, its waterline, its width, the horizon (parts of the picture)
 
 
 def lin(u): return min(max(u, 0.0), 1.0)

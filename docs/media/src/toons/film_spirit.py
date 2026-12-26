@@ -280,7 +280,7 @@ def en2_back(o):
 
 
 # ------------------------------------------------------------------ sp7: from outside
-STILL0, STILL1 = (0.60, 0.72, 0.36, 0.37), O.BOAT                   # place in the picture: middle of the rover, where it touches the ground, its width, the horizon. First and last picture
+STILL0, STILL1 = (0.57, 0.71, 0.36, 0.40), O.BOAT                   # place in the picture: middle of the rover, where it touches the ground, its width, the horizon. First and last picture
 KM = 0.2                                                            # one metre in this scene
 
 
@@ -307,7 +307,7 @@ def hazy(names, col, far):
 def sp7_still(o):
     """dusk, from outside, all recreated: it stands sunk in the sand, small in a huge plain; the camera goes up and away. The last picture has the place and size of the boat in pi1b_stuck"""
     from film_end import big_rover, rover_head
-    w, h = o["w"], o["h"]; asp = w / h; LENS = 40.0; F_ = LENS / 36; AZ = -52.0; SUN = (AZ + 180 - 15.5, 6.5)
+    w, h = o["w"], o["h"]; asp = w / h; LENS = 40.0; F_ = LENS / 36; AZ = -65.6; SUN = (AZ + 180 - 15.5, 6.5)
     m = Grave(23, red=True, hills=0.0, near=(2.2, 1.9), step=0.006); m.cr = [c for c in m.cr if math.hypot(c[0], c[1]) > 5]; m.build(); m.rocks(15000, 14.0, 0.0055, 0.050, 12)
     for n, c, r in (("rv_white", "#a98d76", 0.9), ("rv_grey", "#80695a", 0.9), ("rv_dark", "#4a3930", 0.95), ("rv_foil", "#9a6c3e", 0.7), ("rv_cell", "#4c3a38", 0.75), ("rv_panel", "#a3836a", 0.95), ("rv_bar", "#8d7565", 0.9), ("rv_eye", "#b9a48f", 0.9)): K.mat(n, c, r, 0.0, vary=0.18, spec=0.12)      # years of dust on everything
     z0 = float(m.z(0.0, 0.0)); RV = T(0, 0, z0 - 0.150 * KM) @ R("X", 5.5) @ R("Y", 4.0) @ S(KM); big_rover(RV); hd = rover_head(); hd.root.matrix_basis = RV @ T(0.36, 0, 1.33) @ R("Z", -16) @ R("Y", 21)
@@ -315,7 +315,7 @@ def sp7_still(o):
     hazy(("marsrock", "mars"), (0.30, 0.185, 0.135), 26.0); cam = E.camera((0, 0, 1), (1, 0, 1), LENS); cam.data.dof.use_dof = False; cam.data.clip_start = 0.01; W_ = 1.75 * KM                      # how wide the rover looks from there
     def place(t):
         """place in the picture -> place of the camera"""
-        u = lin(t / 8.6); u = (soft(u) * 0.55 + u * 0.45) if u < 1 else 1.0; u = u - 0.10 * math.sin(math.pi * u) * (1 - u); a, b = STILL0, STILL1; U, V, H = (a[k] + (b[k] - a[k]) * u for k in (0, 1, 3)); s = a[2] * (b[2] / a[2]) ** u; rise = 0.055 * math.sin(math.pi * u ** 0.8); V, H = V + rise * 0.4, H - rise; tl = lambda v: math.atan((v - 0.5) / (F_ * asp)); D_ = W_ * F_ / s; de = tl(V) - tl(H); az = AZ - 9 * (1 - u); g = Vector((0, 0, z0)); C = g + Vector((math.cos(math.radians(az)) * D_ * math.cos(de), math.sin(math.radians(az)) * D_ * math.cos(de), D_ * math.sin(de)))
+        u = lin(t / 8.6); u = (soft(u) * 0.55 + u * 0.45) if u < 1 else 1.0; u = u - 0.10 * math.sin(math.pi * u) * (1 - u); a, b = STILL0, STILL1; U, V, H = (a[k] + (b[k] - a[k]) * u for k in (0, 1, 3)); s = a[2] * (b[2] / a[2]) ** u; rise = 0.015 * math.sin(math.pi * u ** 0.8); V, H = V + rise * 0.4, H - rise; tl = lambda v: math.atan((v - 0.5) / (F_ * asp)); D_ = W_ * F_ / s; de = tl(V) - tl(H); az = AZ - 9 * (1 - u); g = Vector((0, 0, z0)); C = g + Vector((math.cos(math.radians(az)) * D_ * math.cos(de), math.sin(math.radians(az)) * D_ * math.cos(de), D_ * math.sin(de)))
         return C, az + 180 + math.degrees(math.atan((U - 0.5) / F_)), math.degrees(tl(H))
     g = np.random.default_rng(4); n_ = 1024; tile = np.fft.rfft2(g.normal(size=(n_, n_))); fy, fx = np.fft.fftfreq(n_)[:, None], np.fft.rfftfreq(n_)[None]; f = np.hypot(fx * 5.0, fy); f[0, 0] = 1; tile = np.fft.irfft2(tile / (f + 0.003) ** 1.45, (n_, n_)); tile = np.clip((tile - np.quantile(tile, 0.50)) / (np.quantile(tile, 0.985) - np.quantile(tile, 0.50)), 0, 1.3).astype(np.float32)
     lev = [tile]

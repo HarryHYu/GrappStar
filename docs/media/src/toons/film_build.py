@@ -154,7 +154,7 @@ def camera_at(t):
 
 
 # ------------------------------------------------------------------ the world, once for each shot
-LABELS = dict(frame=("d:frame", 2.0, 5.2), brain=("d:xiao", 4.5, 8.2), drills=("d:drill_leg_R_auger", 6.0, 9.7), leg=("d:righting_leg", 8.5, 11.8), camera=("d:camera", 10.0, 12.6), nose=("d:nose", 11.0, 12.9),
+LABELS = dict(frame=("d:frame", 2.0, 5.0), brain=("d:xiao", 4.5, 8.2), drills=("d:drill_leg_R_auger", 6.0, 9.7), leg=("d:righting_leg", 8.5, 11.8), camera=("d:camera", 10.0, 12.6), nose=("d:nose", 11.0, 12.9),
               drum=("winch_drum", B2 + 5.0, B2 + 8.2), motor=("motor_gearbox", B2 + 7.5, B2 + 10.6), springs=("coil_r", B2 + 9.0, B2 + 10.9))      # label -> (piece, from, to)
 
 
@@ -192,7 +192,7 @@ def take(t0):
                 for o in have[i]: P = o.parent.matrix_world.copy(); its.append((o, o.matrix_basis.copy(), P, P.inverted(), i in BODY))
             bb = np.vstack([np.array([o.matrix_world @ Vector(c) for c in o.bound_box]) for o, *_ in its]); c = Vector((bb.min(0) + bb.max(0)) / 2)
             a = camera_at(q.click - q.dur); cp, ct = Vector(a[:3]), Vector(a[3:6]); fw = (ct - cp).normalized(); rt = fw.cross(Vector((0, 0, 1))).normalized(); up_ = rt.cross(fw); hw = (ct - cp).length * 18.0 / a[6]                                        # half the width of the picture at the target
-            home = (Matrix.Translation(Vector((OFF + V3(0, 0, HIGH * 1000)) / 1000)) if big else dart_pose(q.click, seat)); h0 = home @ c; e_ = home.to_3x3() @ Vector(q.way[0] - q.way[1]).normalized(); near = 1.35 if e_.y > 0.4 else 0.30                                    # it appears beside the lens, a little out of the picture
+            home = (Matrix.Translation(Vector((OFF + V3(0, 0, HIGH * 1000)) / 1000)) if big else dart_pose(q.click, seat)); h0 = home @ c; e_ = home.to_3x3() @ Vector(q.way[0] - q.way[1]).normalized(); near = 1.35 if e_.y > 0.4 else 0.85 if q.name in ("covers", "belly") else 0.30                                    # it appears beside the lens, a little out of the picture
             st = cp + fw * (ct - cp).length * near + rt * hw * near * 1.25 * q.side[0] / max(abs(q.side[0]), abs(q.side[1])) * 1.35 + up_ * hw * near * q.side[1] / max(abs(q.side[0]), abs(q.side[1])) * 1.1; off = home.to_3x3().inverted() @ (st - h0) * 1000; s_ = np.array(off)
             if q.dir @ s_ > 0 and abs(q.dir[1]) < 0.5 and near < 1: s_ = s_ - q.dir * (q.dir @ s_) * 1.2                                    # never from the wrong side
             q.prepare(s_); q.items, q.c = its, c; objs += [o for o, *_ in its]; IT.append(q)
@@ -250,7 +250,7 @@ def take(t0):
         for g in grit: g.set(t)
         a = camera_at(t); put(cam, Vector(a[:3]), Vector(a[3:6]), a[6], a[7], Vector(a[8:11]))
         # light: the Moon goes dark slowly, the parts stay in the sun; before the drop the light comes back
-        k = 1 - 0.80 * soft((t - 0.5) / 2.2) * (1 - soft((t - B2 - 9.9) / 1.4)); dim(k)
+        k = 1 - 0.68 * soft((t - 0.5) / 2.2) * (1 - soft((t - B2 - 9.9) / 1.4)); dim(k)
         e = soft((t - 0.6) / 2.0) * (1 - soft((t - B2 - 0.2) / 2.0)); c = D_at(t) @ Vector((0.08, 0, 0)); rim.location = c + Vector((-0.10, 0.42, 0.34)); E.look_at(rim, c); rim.data.energy = 2.6 * e + 1e-4; e = soft((t - B2 + 0.5) / 2.0) * (1 - soft((t - B3 + 0.2) / 1.6)); c = Vector((-0.66, 0, 0.62)); rim2.location = c + Vector((-0.35, 0.9, 0.75)); E.look_at(rim2, c); rim2.data.energy = 12.0 * e + 1e-4
         fr.glint = None; best = 0.0
         for q in IT + [Dart_]:
@@ -272,7 +272,7 @@ def take(t0):
         def tip(o): v = FI.verts(o); w_ = v[v[:, 0] > v[:, 0].max() - 0.010]; return np.array(o.matrix_world @ Vector(w_.mean(0)))
         for k, (p, a, b) in LABELS.items():
             if a - 0.01 <= t <= b + 0.5: pts = cloud(allp[p][0], 500); out[k] = tuple(pts.mean(0)) if k not in ("drum", "leg", "springs") else tuple(pts[np.argsort(np.linalg.norm(pts - pts.mean(0), axis=1))[0]]); ends(k, pts)
-        if "frame" in out: out["frame"] = tuple(D_at(t) @ Vector((0.112, 0.0165, -0.006)))
+        if "frame" in out: out["frame"] = tuple(D_at(t) @ Vector((0.112, 0.0170, 0.001)))
         if "drills" in out: out["drills"] = tuple(tip(ob["d:drill_leg_R_auger"][0]))
         if 5.9 <= t <= 10.3: pts = cloud(ob["d:drill_leg_L_auger"][0]); out["drills2"] = tuple(tip(ob["d:drill_leg_L_auger"][0])); ends("drills2", pts)
         if t < B2 + 0.5: ends("dart", np.vstack([cloud(o, 40) for q in PD if t >= q.click - 0.02 and q.name != "leg" for o, *_ in q.items] or [np.zeros((1, 3))]))

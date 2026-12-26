@@ -324,7 +324,7 @@ class Hands:
     def at(s, q): c = q / (s.L / 0.58); return s.one(c), s.one(c + 0.5)
 
 
-@shot("pi3_pull", spp=16, noise=0.05, quick=[(15, 26, 4)])
+@shot("pi3_pull", spp=16, noise=0.05, quick=[(15, 17, 16), (18, 26, 4)])
 def pi3(o):
     """the rope goes tight, he nearly goes over the bow; then he pulls himself along and is very pleased with himself. Into his eye"""
     light(); sec = 6.0; n = 144; Y = 0.62; him = Man("pirate", "him"); boat = Boat(); H = Hands(0.34)

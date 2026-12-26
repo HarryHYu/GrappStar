@@ -12,7 +12,7 @@ Music, effects and mix, all computed here. Nothing is recorded or downloaded, th
 ## True times
 
 1. `[1.7, "jolt", 1.0, 0]` = at 1.7 s of the shot, effect, strength, left -1 to right 1. `"p41"` instead of the second = picture 41 of the shot, `-0.7` = 0.7 s before its end. The moment is that of the **hit**; run-ups come before it by themselves.
-2. `python audio.py shot ID film=preview.mp4` puts the sound of one shot under its preview: `out/ID_sound.mp4`.
+2. `python audio.py shot ID film=preview.mp4` puts the sound of one shot under its preview: out/ID_sound.mp4 (made by the program).
 3. Music: `from` and `to` are moments of the picture (the anchor snags, the eye closes). The bars stretch to fit; `check` says when to add or take away a bar. Move the lines under `silence` too: there everything is cut to nothing, whatever the lists say.
 4. `python audio.py beats bu1_dart` prints the beats. Parts that click in on them sit in the music.
 5. `python audio.py mix`, then `python audio.py check`. Lengths of shots come from `timeline.py`.

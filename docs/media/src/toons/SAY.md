@@ -17,8 +17,9 @@ Say it in your own words, this is only a draft that fits the pictures. Where not
 | 0:55.0 | 0:58.0 | So how do you pull yourself out? |
 | 1:00.9 | 1:03.4 | Well, sailors have a trick. |
 | 1:08.6 | 1:12.4 | Anchor out ahead, pull yourself along. It's called kedging. |
-| 1:16.6 | 1:19.6 | Works on land too. |
-| 1:22.4 | 1:23.8 | Mostly. |
+| 1:16.6 | 1:19.6 | Does it work on land? |
+| 1:21.7 | 1:23.0 | Works on land too. |
+| 1:23.1 | 1:24.2 | Mostly. |
 | 1:24.2 | 1:26.0 | Now try the Moon. |
 | 1:56.6 | 2:00.3 | That anchor's coming back. In an hour forty eight. |
 | 2:00.8 | 2:04.5 | In real life, nobody's up there to throw it. |
@@ -41,7 +42,7 @@ Say it in your own words, this is only a draft that fits the pictures. Where not
 | 3:34.7 | 3:42.3 | So the rope will slow it down in little tugs, and it'll land short, in the soft spot. |
 | 3:46.5 | 3:49.5 | Then the leg just flips it over. |
 | 3:52.1 | 3:59.1 | Now the important bit. The arms push down, it stands up on its drills, and they bite. |
-| 3:59.9 | 4:05.3 | The rope gives little tugs to help them settle in. |
+| 3:59.9 | 4:05.3 | The rope will give little tugs to help them settle in. |
 | 4:06.1 | 4:11.1 | That's the best case. It'll usually stop earlier. We test that next. |
 | 4:12.1 | 4:20.1 | If it holds, it's an anchor. The wheels do most, the rope helps, and the rover climbs out. |
 | 4:21.9 | 4:26.1 | Then the drills turn backwards and it lets go. |

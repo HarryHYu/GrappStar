@@ -84,7 +84,7 @@ def lid(sec, v, r, open=True):
 @fx(-29, 0.7)
 def servo(sec, v, r, up=True, squeak=0.6):
     """the neck of a camera turns: a tiny motor with a gearbox, starts and stops softly, a dry squeak at the end"""
-    n, t = T(sec + 0.25); w = np.interp(t, [0, 0.09, sec - 0.10, sec, sec + 0.25], [0, 1, 0.93, 0, 0]); w = smooth(w, 0.012); m = conv(motor(130 * w, r, 10, 1, 100.0, tone=2.2, hiss=0.35), L.n20_case()); f = (560 + 130 * up) * (0.4 + 0.6 * w) * (1 + 0.012 * slow(n, 0.03, r)); y = lp(tone(f) + 0.5 * tone(2 * f) + 0.3 * tone(3.02 * f), 4000) * w ** 2; k, u = T(0.13); q = tone(glide(k, [(0, 1500), (0.05, 2150), (0.13, 1750)]) * (1 + 0.03 * slow(k, 0.006, r))) * np.sin(np.pi * u / 0.13) ** 0.8
+    n, t = T(sec + 0.25); w = np.interp(t, [0, min(0.09, 0.3 * sec), sec - min(0.10, 0.3 * sec), sec, sec + 0.25], [0, 1, 0.93, 0, 0]); w = smooth(w, 0.012); m = conv(motor(130 * w, r, 10, 1, 100.0, tone=2.2, hiss=0.35), L.n20_case()); f = (560 + 130 * up) * (0.4 + 0.6 * w) * (1 + 0.012 * slow(n, 0.03, r)); y = lp(tone(f) + 0.5 * tone(2 * f) + 0.3 * tone(3.02 * f), 4000) * w ** 2; k, u = T(0.13); q = tone(glide(k, [(0, 1500), (0.05, 2150), (0.13, 1750)]) * (1 + 0.03 * slow(k, 0.006, r))) * np.sin(np.pi * u / 0.13) ** 0.8
     return L.place(one((m, 0, 1.0), (y, 0, 0.28), (q, max(sec - 0.13, 0), 0.30 * squeak), (knock(0.0006, PLAST(0.04, 0.03, 0.003), r), sec, 0.35)), 0), 0.0
 
 
@@ -150,14 +150,14 @@ def jolt(sec, v, r):
 @fx(-31, 4.0)
 def wheels(sec, v, r, slip=0.0, stop=True, stones=1.0):
     """a small rover drives: six small motors, crumbs under the wheels. slip 0..1: the wheels spin and the motors sing higher. stop: it runs down at the end"""
-    n, t = T(sec + 0.15); w = smooth(np.interp(t, [0, 0.25, sec - (0.30 if stop else 0), sec, sec + 0.15], [0.15, 1, 1, 0.1 if stop else 1, 0]), 0.03) * (1 + 0.06 * slow(n, 0.35, r)) * (1 + 0.45 * slip); y = sum(conv(motor(62 * w * r.uniform(0.95, 1.05), r, 10, 1, 95.0, tone=1.4, hiss=0.4), L.n20_case()) for _ in range(3)); y = lp(y, 3000, 1)
+    n, t = T(sec + 0.15); w = smooth(np.interp(t, [0, min(0.25, 0.3 * sec), sec - (min(0.30, 0.3 * sec) if stop else 0), sec, sec + 0.15], [0.15, 1, 1, 0.1 if stop else 1, 0]), 0.03) * (1 + 0.06 * slow(n, 0.35, r)) * (1 + 0.45 * slip); y = sum(conv(motor(62 * w * r.uniform(0.95, 1.05), r, 10, 1, 95.0, tone=1.4, hiss=0.4), L.n20_case()) for _ in range(3)); y = lp(y, 3000, 1)
     S = L.soil(260 * stones * w * (1 + 0.5 * slow(n, 0.10, r)), r, 0.2, 0.0, 0.5, rub=0.3); return L.place(y / np.abs(y).max(), 0) * 0.55 + S / np.abs(S).max() * (0.55 + 0.4 * slip), 0.0
 
 
 @fx(-26, 1.5)
 def sand_spray(sec, v, r):
     """wheels spin and throw sand against the glass: dense grains, a hiss with many small ticks"""
-    n, t = T(sec + 0.3); e = np.interp(t, [0, 0.12, sec, sec + 0.3], [0, 1, 0.8, 0]) * np.exp(0.4 * slow(n, 0.06, r)); S = L.soil(2600 * e, r, 0.0, 0.0, 0.7, big=2.4, rub=0.9); h = bed(lambda r: tvnoise(n, r, lambda F, q: hump(F, 3600, 7, 8)) * e, n, r); return S / np.abs(S).max() + 0.4 * h / np.abs(h).max(), 0.0
+    n, t = T(sec + 0.3); e = np.interp(t, [0, min(0.12, 0.3 * sec), sec, sec + 0.3], [0, 1, 0.8, 0]) * np.exp(0.4 * slow(n, 0.06, r)); S = L.soil(2600 * e, r, 0.0, 0.0, 0.7, big=2.4, rub=0.9); h = bed(lambda r: tvnoise(n, r, lambda F, q: hump(F, 3600, 7, 8)) * e, n, r); return S / np.abs(S).max() + 0.4 * h / np.abs(h).max(), 0.0
 
 
 @fx(-24, 1.0)
@@ -169,7 +169,7 @@ def soil(sec, v, r, wet=0.5, rate=700.0):
 @fx(-23, 1.2)
 def mud(sec, v, r):
     """wood slides through mud: wet, bubbling, sucking"""
-    n, t = T(sec + 0.2); e = np.interp(t, [0, 0.12, sec, sec + 0.2], [0, 1, 0.7, 0]); y = tvnoise(n, r, lambda F, q: hump(F, 330, 8, 8)) * e * np.exp(0.8 * slow(n, 0.05, r)); y /= np.abs(y).max(); k = 0.03
+    n, t = T(sec + 0.2); e = np.interp(t, [0, min(0.06, 0.3 * sec), 0.8 * sec, sec, sec + 0.2], [0, 1, 0.7, 0.2, 0]); y = tvnoise(n, r, lambda F, q: hump(F, 330, 8, 8)) * e * np.exp(0.8 * slow(n, 0.05, r)); y /= np.abs(y).max(); k = 0.03
     while k < sec: m, u = T(r.uniform(0.03, 0.10)); f = r.uniform(130, 520); add(y, k, tone(f * (1 + r.uniform(0.3, 1.0) * u / u[-1])) * np.abs(np.sin(np.pi * u / u[-1])) ** 0.7, r.uniform(0.15, 0.6)); k += r.exponential(0.035)
     return L.place(lp(y, 2600), 0), 0.0
 
@@ -248,9 +248,9 @@ def sigh(sec, v, r):
 
 
 @fx(-24, 0.8, True)
-def scratch(sec, v, r):
+def scratch(sec, v, r, rate=4.2):
     """thick gloves scratch or brush over his helmet: dull, close, rough"""
-    n, t = T(sec); g = np.clip(np.sin(2 * np.pi * 4.2 * t), 0, 1) ** 0.7; return soft_ends(L.place(in_helmet(tvnoise(n, r, lambda F, q: hump(F, 520, 7, 9)) * g * np.exp(0.5 * slow(n, 0.012, r))), 0), 0.02, 0.05), 0.0
+    n, t = T(sec); g = np.clip(np.sin(2 * np.pi * rate * t), 0, 1) ** 0.7; return soft_ends(L.place(in_helmet(tvnoise(n, r, lambda F, q: hump(F, 520, 7, 9)) * g * np.exp(0.5 * slow(n, 0.012, r))), 0), 0.02, 0.05), 0.0
 
 
 @fx(-32, 1.0, True)
@@ -341,13 +341,13 @@ def tap_ground(sec, v, r):
 @fx(-26, 1.0)
 def legwhirr(sec, v, r):
     """the leg swings out: a small servo, strong for its size, pitch sinks when it has to push"""
-    n, t = T(sec + 0.12); w = np.interp(t, [0, 0.07, 0.4 * sec, 0.6 * sec, sec, sec + 0.12], [0, 1, 1, 0.72, 0.95, 0]); y = conv(motor(150 * w, r, 6, 1, 100.0, tone=2.0, hiss=0.5), L.n20_case()); h = tone(410 * w * (1 + 0.01 * slow(n, 0.03, r))) * w; return L.place(one((y, 0, 1.0), (h + 0.5 * tone(820 * w) * w, 0, 0.30), (knock(0.0006, PLAST(0.08, 0.02, 0.004), r), sec, 0.5)), 0), 0.0
+    n, t = T(sec + 0.12); w = np.interp(t, [0, min(0.07, 0.3 * sec), 0.4 * sec, 0.6 * sec, sec, sec + 0.12], [0, 1, 1, 0.72, 0.95, 0]); y = conv(motor(150 * w, r, 6, 1, 100.0, tone=2.0, hiss=0.5), L.n20_case()); h = tone(410 * w * (1 + 0.01 * slow(n, 0.03, r))) * w; return L.place(one((y, 0, 1.0), (h + 0.5 * tone(820 * w) * w, 0, 0.30), (knock(0.0006, PLAST(0.08, 0.02, 0.004), r), sec, 0.5)), 0), 0.0
 
 
 @fx(-27, 5.0)
-def drill(sec, v, r, bite=(0.15, 1.0), back=False, wet=0.6):
-    """two small gear motors turn drills in earth. bite: how hard they work at the beginning and end (0: free in the air, 1: deep). back: they unscrew, lighter, higher"""
-    n, t = T(sec + 0.25); on = np.interp(t, [0, 0.12, sec, sec + 0.18], [0, 1, 1, 0]); b = np.interp(t, [0, sec], bite) * on; w = 100 * on * (1 - 0.35 * b) * (1.12 if back else 1.0); g = np.exp(0.35 * slow(n, 0.11, r)); Y = np.zeros((n, 2))
+def drill(sec, v, r, bite=(0.15, 1.0), back=False, wet=0.6, down=0.0):
+    """two small gear motors turn drills in earth. bite: how hard they work at the beginning and end (0: free in the air, 1: deep). back: they unscrew, lighter, higher. down: in the last seconds they get slower and stop"""
+    n, t = T(sec + 0.25); on = np.interp(t, [0, min(0.12, 0.3 * sec), sec - down, sec, sec + 0.18], [0, 1, 1, 0.12 if down else 1, 0]); b = np.interp(t, [0, sec], bite) * on; w = 100 * on * (1 - 0.35 * b) * (1.12 if back else 1.0); g = np.exp(0.35 * slow(n, 0.11, r)); Y = np.zeros((n, 2))
     for p, d in ((-0.35, 0.985), (0.35, 1.02)): q = conv(motor(w * d * (1 - 0.05 * b * g), r, 6, 1, 95.0, tone=1.4, hiss=0.5), L.n20_case()); Y += L.place(q / np.abs(q).max(), p) * 0.42
     turn = 1 + 0.45 * np.sin(2 * np.pi * np.cumsum(1.7 * on * (1 - 0.35 * b)) / SR); S = L.soil((60 + 700 * b) * on * g * turn, r, wet, 0.0, 0.35, big=2.0, rub=0.5); k = tvnoise(n, r, lambda F, q: hump(F, 230, 9, 9)) * b * g * turn; k /= np.abs(k).max() + 1e-9; return Y + S / np.abs(S).max() * 0.85 * (0.6 if back else 1) + L.place(k, 0) * 0.35, 0.0
 
@@ -379,9 +379,16 @@ def line(sec, v, r, up=True):
 
 
 @fx(-32, 3.0)
-def dots(sec, v, r, a=4.0, b=16.0):
-    """points appear on a map: soft drops, more and more, everywhere"""
+def dots(sec, v, r, a=4.0, b=16.0, map=False):
+    """points appear on a map: soft drops, more and more, everywhere. map: exactly the points of flight_map.json (the cue stands at 4.045 s, the first of them)"""
     Y = np.zeros((int((sec + 0.3) * SR), 2)); at = 0.03; s = np.array([0, 2, 4, 7, 9, 12, 14, 16])
+    if map:
+        import json, os
+        S = sorted(p["s"] for p in json.load(open(os.path.join(I.HERE, "flight_map.json")))["points"]); S = [q - S[0] for q in S]; last = -1.0
+        for q in S:
+            if q - last < 0.045: continue                                                       # what comes closer together is heard as one
+            last = q; k, u = T(0.07); f = 1047 * 2 ** (r.choice(s) / 12); add(Y, q, L.place(tone(f * (1 + 0.10 * u / 0.07)) * np.exp(-u / 0.016) * np.minimum(1, u / 0.002), r.uniform(-0.8, 0.8)), r.uniform(0.5, 1))
+        return Y, 0.0
     while at < sec: k, u = T(0.07); f = 1047 * 2 ** (r.choice(s) / 12); add(Y, at, L.place(tone(f * (1 + 0.10 * u / 0.07)) * np.exp(-u / 0.016) * np.minimum(1, u / 0.002), r.uniform(-0.8, 0.8)), r.uniform(0.4, 1)); at += r.uniform(0.6, 1.4) / np.interp(at, [0, sec], [a, b])
     return Y, 0.0
 
@@ -392,7 +399,7 @@ def morph(sec, v, r):
     """one world turns into another: a wave rolls from left to right, a chord of glass bends into another one"""
     n, t = T(sec + 0.5); u = np.clip(t / sec, 0, 1); e = np.sin(np.pi * np.minimum(t / (sec + 0.5), 1)) ** 1.5; q = t[::256]; U = u[::256]; x = tvnoise(n, r, lambda F, s: hump(F, 220 * 2 ** (3.2 * np.sin(np.pi * np.interp(s, q, U)) ** 1.3), 7, 9)) * e; g = np.zeros(n)
     for a, b in ((294, 262), (440, 466), (587, 622), (880, 784)): g += tone(np.exp(np.interp(u, [0.25, 0.75], np.log([a, b]))) * (1 + 0.004 * np.sin(2 * np.pi * 5 * t))) * (440 / a) ** 0.5
-    return L.place(x / np.abs(x).max() + 0.35 * g / np.abs(g).max() * e, np.interp(u, [0, 1], [-0.9, 0.9])), 0.5 * sec
+    return L.place(x / np.abs(x).max() + 0.35 * g / np.abs(g).max() * e, np.interp(u, [0, 1], [-0.9, 0.9])), 0.0
 
 
 @fx(-18)
@@ -415,6 +422,90 @@ def steps(sec, v, r, a=7.0, b=11.0, away=0.6):
 def wipe(sec, v, r, up=True):
     """a cloth on dusty glass: rub and a squeak"""
     n, t = T(sec); e = np.sin(np.pi * t / sec); f = glide(n, [(0, 900), (sec * 0.6, 1500), (sec, 1250)] if up else [(0, 1350), (sec, 820)]) * (1 + 0.03 * slow(n, 0.012, r)); g = np.clip(0.3 + 0.8 * slow(n, 0.05, r), 0, 1) * e ** 2; x = tone(f) + 0.45 * tone(2 * f) + 0.2 * tone(3 * f); c = tvnoise(n, r, lambda F, q: hump(F, 1500, 7, 8)) * e; return soft_ends(L.place(0.45 * smooth(g, 0.004) * x + c / np.abs(c).max() * 0.8, np.linspace(-0.4, 0.4, n) * (1 if up else -1)), 0.01, 0.02), 0.0
+
+
+# ------------------------------------------------------------------------------------------------ asked for by the finished pictures
+@fx(-29, 0.6, True)
+def huff(sec, v, r, out=True, hard=0.3):
+    """half a breath inside the helmet: out (puffing, working) or in (gasping)"""
+    n, t = T(sec); e = np.minimum(1, t / (0.12 * sec)) * np.exp(-np.maximum(t - 0.12 * sec, 0) / (0.36 * sec)) if out else np.sin(np.pi * t / sec) ** 1.1 * (0.5 + 0.5 * t / sec); c = 600 + 330 * hard if out else 1700 + 500 * hard; return soft_ends(L.place(in_helmet(tvnoise(n, r, lambda F, q: hump(F, c, 7, 7) + 0.35 * hump(F, 2.3 * c, 13, 12)) * e * (1 + 0.2 * slow(n, 0.02, r))), 0), 0.004, 0.25 * sec), 0.0
+
+
+@fx(-22, 0.35, True)
+def grunt(sec, v, r, mood="hng"):
+    """his throat behind closed lips, heard through helmet and bones. No words. hng = effort, shout = with everything, oh = tiny surprise, groan = getting up"""
+    P = dict(hng=[(0, 118), (0.3, 142), (1, 96)], shout=[(0, 150), (0.45, 232), (1, 205)], oh=[(0, 235), (0.3, 262), (1, 178)], groan=[(0, 98), (0.35, 128), (0.7, 112), (1, 82)])[mood]; F1, F2 = dict(hng=(330, 1050), shout=(620, 1180), oh=(450, 830), groan=(400, 980))[mood]
+    n, t = T(sec); f = np.interp(t / sec, *zip(*P)) * (1 + 0.012 * slow(n, 0.02, r) + 0.02 * slow(n, 0.09, r)); ph = 2 * np.pi * np.cumsum(f) / SR; x = np.zeros(n)
+    for k in range(1, 26): q = k * f; x += np.sin(k * ph + 0.3 * k) / k ** 0.9 * (np.exp(-((q - F1) / 130) ** 2) + 0.5 * np.exp(-((q - F2) / 190) ** 2) + 0.16 * np.exp(-((q - 2500) / 420) ** 2) + 0.10)
+    e = np.minimum(1, t / min(0.035, 0.2 * sec)) * np.minimum(1, (sec - t) / (0.04 if mood == "shout" else 0.4 * sec)); a = tvnoise(n, r, lambda F, q: hump(F, F2, 8, 8)); return L.place(in_helmet((x / np.abs(x).max() + 0.22 * a / np.abs(a).max()) * np.clip(e, 0, 1) ** 1.2), 0), 0.0
+
+
+@fx(-17, inside=True)
+def pat(sec, v, r):
+    """a glove pats the suit: dull and close, felt more than heard"""
+    n, t = T(0.12); return L.place(in_helmet(one((thump(170, 0.07, r, 0.3), 0, 1.0), (tvnoise(n, r, lambda F, q: hump(F, 700, 8, 8)) * np.exp(-t / 0.016) * np.minimum(1, t / 0.002), 0, 0.7))), 0), 0.0
+
+
+@fx(-16, inside=True)
+def land(sec, v, r):
+    """he comes down on the ground: through his legs into the helmet, no air outside"""
+    x = lp(one((thump(92, 0.18, r, 0.2), 0, 0.7), (tone(np.full(int(0.2 * SR), 215.0)) * np.exp(-np.arange(int(0.2 * SR)) / (0.035 * SR)), 0, 0.6), (L.knock(0.004, VISOR, r), 0.012, 0.35)), 1500); return L.place(x * np.minimum(1, np.arange(len(x)) / 120), 0), 0.0
+
+
+@fx(-25, 0.6)
+def inhale(sec, v, r):
+    """breath in through the mouth, outdoors"""
+    n, t = T(sec); u = t / sec; return L.place(tvnoise(n, r, lambda F, q: hump(F, 1500 + 900 * np.minimum(q / sec, 1), 9, 9)) * np.sin(np.pi * np.minimum(u, 1)) ** 0.9 * (0.4 + 0.6 * u), 0), 0.0
+
+
+@fx(-24, 0.5)
+def pant(sec, v, r, times=3):
+    """out of breath: short puffs"""
+    n, t = T(sec); p = t / sec * times; return L.place(tvnoise(n, r, lambda F, q: hump(F, 1250, 7, 8)) * np.abs(np.sin(np.pi * p)) ** 1.4 * np.where(p.astype(int) % 2, 0.75, 1.0), 0), 0.0
+
+
+@fx(-21, 0.5)
+def flutter(sec, v, r):
+    """a small sail flaps in a puff of air: heavy cloth, about 13 beats a second"""
+    n, t = T(sec + 0.1); ph = np.cumsum(13 + 3 * slow(n, 0.1, r)) / SR; g = np.exp(-(ph % 1) / 0.22); e = np.interp(t, [0, 0.2 * sec, 0.7 * sec, sec + 0.1], [0, 1, 0.8, 0]); return L.place((tvnoise(n, r, lambda F, q: hump(F, 520, 6, 7)) * g + 0.4 * tone(np.full(n, 120.0)) * g) * smooth(e, 0.005), 0), 0.0
+
+
+@fx(-15)
+def cloth(sec, v, r):
+    """cloth, straw or a rag falls against something: soft flop"""
+    n, t = T(0.22); return L.place(one((tvnoise(n, r, lambda F, q: hump(F, 800, 6, 7)) * np.exp(-t / 0.035) * np.minimum(1, t / 0.004), 0, 1.0), (thump(210, 0.08, r, 0.3), 0, 0.6)), 0), 0.0
+
+
+@fx(-19, 0.9)
+def jet(sec, v, r):
+    """a column of water rises and falls back in drops"""
+    n, t = T(sec + 0.4); e = np.interp(t, [0, 0.25 * sec, sec, sec + 0.4], [0, 1, 0.45, 0]); y = tvnoise(n, r, lambda F, q: hump(F, 1700, 6, 6)) * e; y /= np.abs(y).max()
+    for i in range(int(60 * sec)): m, u = T(r.uniform(0.012, 0.05)); f = r.uniform(600, 2600); add(y, r.uniform(0.15, 1) * sec, tone(f * (1 + 0.3 * u / u[-1])) * np.exp(-u / (0.3 * u[-1])) * np.minimum(1, u / 0.001), r.uniform(0.05, 0.35))
+    return L.place(y, 0), 0.0
+
+
+@fx(-28, 0.4)
+def buzz(sec, v, r):
+    """a small camera wakes up or loses the picture: electric noise with a hum"""
+    n, t = T(sec); g = 0.6 + 0.4 * np.sign(np.sin(2 * np.pi * 100 * t)); return soft_ends(L.place(tvnoise(n, r, lambda F, q: hump(F, 2400, 9, 9)) * smooth(g, 0.0006) * (1 + 0.4 * slow(n, 0.015, r)), 0), 0.003, 0.02), 0.0
+
+
+@fx(-16)
+def nudge(sec, v, r):
+    """six wheels push once with all they have, and it moves by three centimetres: a short groan of the motors, grit, a small jerk"""
+    n, t = T(0.2); e = np.minimum(1, t / 0.02) * np.minimum(1, (0.2 - t) / 0.06); m = conv(motor(90 * e, r, 10, 1, 95.0, tone=1.8, hiss=0.4), L.n20_case()); S = L.soil(1500 * e, r, 0.1).mean(1); return L.place(one((m, 0, 0.6), (S, 0, 0.7), (thump(125, 0.10, r, 0.4), 0.0, 0.6)), 0), 0.0
+
+
+@fx(-18)
+def table(sec, v, r):
+    """something small and hard is put on a table, or a fingertip taps on it"""
+    return L.place(one((knock(0.0009, WOOD(0.22, 0.16, 0.018, 24), r), 0, 1.0), (knock(0.0004, WOOD(0.12, 0.03, 0.004), r), 0, 0.4)), 0), 0.0
+
+
+@fx(-19, 1.5)
+def slab(sec, v, r):
+    """a slice of ground sinks away: low rumble and crumbs"""
+    n, t = T(sec + 0.2); e = np.interp(t, [0, 0.15 * sec, 0.85 * sec, sec, sec + 0.2], [0, 1, 0.9, 0.3, 0]); a = tvnoise(n, r, lambda F, q: hump(F, 170, 8, 7)) * e * np.exp(0.3 * slow(n, 0.05, r)); S = L.soil(900 * e, r, 0.6); return L.place(a / np.abs(a).max(), 0) + 0.5 * S / np.abs(S).max(), 0.0
 
 
 def make(name, strength=1.0, sec=None, r=None, **k):

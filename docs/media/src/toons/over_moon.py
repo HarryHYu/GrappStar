@@ -29,7 +29,7 @@ def mo3_yank(t, im, m):
     return words(im, [("Newton's third law.", show(t, 5.62, 7.35))], 0.930, 0.056)
 
 
-def mo4_empty(t, im, m): return words(im, [("Nobody's up there to throw it anyway.", show(t, 0.70, 3.55, 0.3, 0.3))], 0.875, 0.056)
+def mo4_empty(t, im, m): return words(im, [("In real life, nobody's up there to throw it.", show(t, 0.30, 2.75, 0.3, 0.2))] if t < 3.0 else [("So we designed one that throws itself.", show(t, 3.05, 99, 0.25))], 0.875, 0.056)
 
 
 # ------------------------------------------------------------------ second version
@@ -41,8 +41,8 @@ def mo4b_orbit(t, im, m):
     a = show(t, 6.75, 11, 0.25)
     if a > 0 and "dot" in m:                                              # a thin line from the round window to the dot
         w, h = im.size; k = 2; L = Image.new("RGBA", (w * k, h * k), (0, 0, 0, 0)); d = ImageDraw.Draw(L); x, y = 0.835, 0.29; X, Y = m["dot"][0], m["dot"][1]; dx, dy = (X - x) * 16 / 9, Y - y; r = max((dx * dx + dy * dy) ** 0.5, 1e-6); e = 0.088 * 16 / 9 * 1.05; p = (x + dx / r * e * 9 / 16, y + dy / r * e); g = max(0.0, r - e - 0.020) / r; d.line([(p[0] * w * k, p[1] * h * k), ((p[0] + (X - x) * g) * w * k, (p[1] + (Y - y) * g) * h * k)], fill=(255, 255, 255, int(170 * a)), width=max(1, int(0.0022 * h * k))); im = Image.alpha_composite(im.convert("RGBA"), L.resize((w, h), Image.LANCZOS)).convert("RGB")
-    im = words(im, [("1.68 km/s: fast enough to go round the Moon.", show(t, 6.0, 11, 0.25))], 0.888, 0.050)
-    return words(im, [("It'll be back in 1 hour 48.", show(t, 7.7, 11, 0.25))], 0.952, 0.050)
+    im = words(im, [("1.68 km/s: fast enough to go round the Moon.", show(t, 6.2, 11, 0.25))], 0.876, 0.046)
+    return words(im, [("It'll be back in 1 hour 48.", show(t, 7.7, 11, 0.25))], 0.930, 0.046)
 
 
 VOICE = {"mo3b_yank": [(1.45, 0.35, "breath in"), (2.05, 0.60, "strains: Hnn!"), (2.70, 0.76, "strains harder, through his teeth, pitch climbs: Hnnnngggg"), (3.60, 0.15, "nothing moves for a quarter of a second, tiny: Hm?"), (3.95, 2.0, "slow motion: a very deep, stretched Oooohhh that slides up"), (5.98, 0.42, "the scream at full speed, very loud, Aaaaah, wobbles with his spinning, passes right by our ear to the right"), (6.40, 1.60, "same scream, smaller and smaller, far away to the right")], "mo4b_orbit": [(0.0, 0.9, "last tiny rest of the scream, very far")]}

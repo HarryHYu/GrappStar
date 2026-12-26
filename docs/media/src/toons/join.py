@@ -10,7 +10,7 @@ from PIL import Image, ImageDraw, ImageFont
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE); import timeline as TL
 REPO = os.path.abspath(os.path.join(HERE, "../../../..")); PARTS = os.path.join(REPO, "docs/media/film/parts/toons"); OUT = os.path.join(os.path.expanduser("~"), "gs_render", "join"); FPS = TL.FPS
 HELPERS = ("spirit", "pirate", "moon", "build", "launch", "flight", "drill", "far", "end", "sound") + tuple("render%d" % i for i in range(20)); EYES = (("sp7_still", "pi1b_stuck"), ("pi3_pull", "ca1_cart"), ("ca1_cart", "mo1_noair")); HALF = 5       # pictures on each side of a cut that are blended
-NOTE = "Computer animation. Nothing has been fired yet."; NOTED = tuple(k for k, _ in TL.ORDER if k[:2] in ("ea", "ma") or k[:3] in ("mo5", "mo6"))
+NOTE = "Computer animation. Nothing has been fired yet."; NOTED = tuple(k for k, _ in TL.ORDER if k[:2] in ("bu", "ea", "ma") or k[:3] in ("mo5", "mo6"))
 FONT = "/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf"; FF = ["ffmpeg", "-hide_banner", "-loglevel", "error", "-y"]
 
 
@@ -52,7 +52,7 @@ def write(p, w=1920, h=1080, crf=12, preset="fast"):
 
 def note(im, a=0.62):
     """the small honest line, bottom left"""
-    h = im.height; f = ImageFont.truetype(FONT, int(h * 0.0245)); d = ImageDraw.Draw(im, "RGBA"); d.text((int(h * 0.035), int(h * 0.952)), NOTE, font=f, fill=(255, 255, 255, int(255 * a)), stroke_width=max(1, h // 700), stroke_fill=(0, 0, 0, int(200 * a))); return im
+    h = im.height; f = ImageFont.truetype(FONT, int(h * 0.028)); d = ImageDraw.Draw(im, "RGBA"); d.text((int(h * 0.035), int(h * 0.952)), NOTE, font=f, fill=(255, 255, 255, int(255 * a)), stroke_width=max(1, h // 700), stroke_fill=(0, 0, 0, int(200 * a))); return im
 
 
 def shot(k):

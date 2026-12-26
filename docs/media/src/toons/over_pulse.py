@@ -135,10 +135,15 @@ def pulls(t, im, M):
         a = (t - HIT[n - 1]) / 0.45; tail = np.mean([at(f"D2_{q}") for q in range(10)], 0); nose = np.mean([at(f"D0_{q}") for q in range(10)], 0); e = (tail - nose) / (np.linalg.norm(tail - nose) + 1e-6); L, d = layer(im)
         for b in (-62, -22, 22, 62): b = math.radians(b); v = np.array([e[0] * math.cos(b) - e[1] * math.sin(b), e[0] * math.sin(b) + e[1] * math.cos(b)]); p, q = tail + v * k * (22 + 50 * brake(a)), tail + v * k * (48 + 62 * brake(a)); d.line((*p, *q), fill=(255, 255, 255, int(255 * (1 - a))), width=max(1, round(7 * k)))
         im = lay(im, L)
-    out = 1 - soft((t - 12.85) / 0.2); a = soft((t - 7.8) / 0.2) * out; im = text(im, 0.045, 0.855, "The rope pulses.", 72, a); a = soft((t - 9.1) / 0.2) * out; w = "Every pulse slows it down."; im = text(im, 0.045, 0.935, w, 72, a); im = planned(im, 0.045 + width("The rope pulses.", 72) + 0.022, 0.850, soft((t - 7.8) / 0.2) * out)
-    return text(im, 0.045, 0.935, "So it lands short, in the soft spot.", 72, soft((t - 13.1) / 0.2))
+    out = 1 - soft((t - 12.85) / 0.2); a = soft((t - 7.8) / 0.2) * out; im = text(im, 0.045, 0.832, "The rope pulses.", 72, a); a = soft((t - 9.1) / 0.2) * out; w = "Every pulse slows it down."; im = text(im, 0.045, 0.912, w, 72, a); im = planned(im, 0.045 + width("The rope pulses.", 72) + 0.022, 0.827, soft((t - 7.8) / 0.2) * out)
+    return text(im, 0.045, 0.912, "So it lands short, in the soft spot.", 72, soft((t - 13.1) / 0.2))
 
 
 def brake(u): return 1 - (1 - min(max(u, 0), 1)) ** 2
 def ea4b_flight(t, im, marks): t += 1e-6; return feels(t, im, marks) if t < CUT1 else sees(t, im, marks) if t < CUT2 else pulls(t, im, marks)
-def ea5b_flip(t, im, marks): return OF.ea5_flip(t, im, marks)
+def got_up(im, a):
+    """goes on over the cut into ea6, so that there is time to read it"""
+    return text(text(im, 0.5, 0.835, "1,409 of 1,410 simulated landings got up again.", 58, a, "ms"), 0.5, 0.890, "on smooth ground", 38, a, "ms", bold=False)
+
+
+def ea5b_flip(t, im, marks): return got_up(text(im, 0.5, 0.165, "What if it lands on its back?", 76, soft((t - 0.10) / 0.2) * (1 - soft((t - 4.0) / 0.2)), "ms"), soft((t - 5.80) / 0.2))

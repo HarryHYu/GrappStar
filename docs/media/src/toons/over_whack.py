@@ -15,10 +15,11 @@ VOICE = {"mo6_whack": [
     (5.25, 0.25, "short questioning 'hm?' at our faces"),
     (6.15, 0.75, "'Uh oh', drawn out, lower and slower as time slows down"),
     (7.17, 0.25, "a tiny squeak as the visor gives way, then silence for the hit (the hit is at 7.42)"),
-    (7.50, 1.40, "huge falling 'Waaaah' that spins (wobbles in pitch) and goes away"),
-    (8.95, 0.20, "'oof!' as he hits the ground"),
-    (9.55, 0.20, "smaller 'ugh' at the second bounce"),
-    (9.75, 0.55, "rattling 'ah-ah-ah' while he ploughs along"),
+    (7.50, 0.95, "huge 'Waaaah' that shoots away and spins (wobbles in pitch)"),
+    (8.50, 0.25, "loud 'OOF!', head first into the ground"),
+    (8.80, 0.80, "second, weaker spinning 'waaa' through the air"),
+    (9.67, 0.20, "'ugh' as he hits the ground again"),
+    (9.90, 0.50, "rattling 'ah-ah-ah' while he ploughs the furrow"),
     (10.40, 0.60, "weak wobbly moan under the stars"),
     (11.35, 0.45, "bright little 'Ha!' with the thumb"),
 ]}
@@ -27,4 +28,4 @@ VOICE = {"mo6_whack": [
 def mo6_whack(t, im, m):
     i = int(round(t * 24))
     if i == FLASH: return Image.blend(im, Image.new("RGB", im.size, (255, 255, 255)), 0.90)
-    p = Pen(im); a = io(t, 9.75, 12.5); p.text(0.5, 0.085, "The rover is lighter there.", 52, a, True); p.text(0.5, 0.150, "So is our dart, so digging in is harder.", 52, io(t, 10.3, 12.5), True); return p.done()
+    p = Pen(im); p.text(0.5, 0.100, "Oh. He's still up there.", 60, io(t, 0.5, 3.4), True); p.text(0.5, 0.100, "Digging in is harder here.", 60, io(t, 9.6, 12.5), True); return p.done()

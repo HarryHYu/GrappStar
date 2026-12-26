@@ -25,7 +25,7 @@ def bigger(k=TL.BIG):
 class Way:
     """the free flight, and the same one with 1, 2, 3 pulls. fl[n] = mission.Flight with n pulls"""
     def __init__(s, m):
-        s.fl = [Flight(m, ground=S.GZ - O2.LIFT, T=None)]; f = s.fl[0]; H = (f.x0[2] - S.GZ + O2.LIFT) / 1000
+        s.fl = [Flight(m, ground=S.GZ - O2.LIFT, T=None)]; f = s.fl[0]; f.E = 3e-2; H = (f.x0[2] - S.GZ + O2.LIFT) / 1000
         for n in (1, 2, 3):
             a = math.radians(f.PITCH); v = f.V * np.array([math.cos(a), math.sin(a)]); p = np.zeros(2); dt = 1e-4; P, W = [p], [v]
             while P[-1][1] + H > 0.024:

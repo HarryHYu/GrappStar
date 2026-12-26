@@ -41,6 +41,9 @@ class Kit:
         if mi is not None: me.polygons.foreach_set("material_index", np.asarray(mi, np.int32))
         me.attributes.new("fv", "FLOAT", "FACE").data.foreach_set("value", s.r.random(len(me.polygons)).astype(np.float32)); (me.shade_smooth if smooth else me.shade_flat)(); me.update()
         o = bpy.data.objects.new(me.name, me); bpy.context.scene.collection.objects.link(o); o.parent = s.root; o.matrix_basis = M or Matrix(); s.parts.append(o); return o
+    def quiet(s, n, *a, **k):
+        """add, but the light and dark of all later parts stays as if this one had n faces"""
+        q = s.r; s.r = np.random.default_rng(len(a[1])); o = s.add(*a, **k); s.r = q; q.random(n) if n else None; return o
     # ---- shapes
     def ball(s, r, m, M=None, sub=2, jit=0.05, seed=None):
         import bmesh
@@ -87,13 +90,41 @@ SKIN, HAIR = "#e8a987", "#b9501f"
 def colours(): 
     return dict(skin=mat("skin", SKIN, 0.6), nose=mat("nose", "#e27f63", 0.55), hair=mat("hair", HAIR, 0.8), white=mat("eye", "#fbfaf5", 0.25, vary=0, bevel=0), iris=mat("iris", "#2f7fa8", 0.3, vary=0, bevel=0), black=mat("pupil", "#050505", 0.15, vary=0, bevel=0), glint=mat("glint", "#ffffff", 0.2, vary=0, bevel=0, emit=1.2), mouth=mat("mouth", "#4a1214", 0.7), tongue=mat("tongue", "#d9606a", 0.6), teeth=mat("teeth", "#f7f3e6", 0.4, vary=0.03))
 
-REST = dict(hip=(0, 0, 0.50), lean=(0, 0, 0), head=(0, 0, 0), gaze=(1, 0, 0), lid=0.18, low=0.0, brow=0.0, browz=0.0, mouth=0.0, puff=0.0, blue=0.0, L=(0.10, 0.42, 0.62), R=(0.10, -0.42, 0.62), fL=(0.0, 0.13, 0.0), fR=(0.0, -0.13, 0.0), eL=(-0.6, 0.6, -0.5), eR=(-0.6, -0.6, -0.5), kL=(1, 0.15, 0), kR=(1, -0.15, 0), toe=(0, 0), hat=True, helmet=False, wide=0.0, cross=0.0)
+REST = dict(hip=(0, 0, 0.50), lean=(0, 0, 0), head=(0, 0, 0), gaze=(1, 0, 0), lid=0.18, low=0.0, brow=0.0, browz=0.0, mouth=0.0, puff=0.0, blue=0.0, L=(0.10, 0.42, 0.62), R=(0.10, -0.42, 0.62), fL=(0.0, 0.13, 0.0), fR=(0.0, -0.13, 0.0), eL=(-0.6, 0.6, -0.5), eR=(-0.6, -0.6, -0.5), kL=(1, 0.15, 0), kR=(1, -0.15, 0), toe=(0, 0), hat=True, helmet=False, wide=0.0, cross=0.0, fit=False)
 
 def ankle(b, up, W):
     """place of a boot at the ankle b: W is how it is asked to stand; like a real ankle it bends at most 25 degrees one way (shin over the toes) and 55 the other (toes stretched). up = ankle to knee"""
     z = (W.to_3x3() @ Vector((0, 0, 1))).normalized(); a = math.degrees(z.angle(up)); most = 25.0 if (W.to_3x3() @ Vector((1, 0, 0))).dot(up) > 0 else 55.0
     if a > most: W = Matrix.Rotation(math.radians(a - most), 4, z.cross(up).normalized()) @ W
     return T(*b) @ W
+
+def swell(az): return math.exp(-((abs(az) - 50) / 25) ** 2)                 # how much of a puffed cheek there is at this angle from the nose
+def ring(r, w, n, m): return [((r + w * math.cos(b)) * math.cos(a), (r + w * math.cos(b)) * math.sin(a), w * math.sin(b)) for a in np.linspace(0, 2 * math.pi, n, endpoint=False) for b in np.linspace(0, 2 * math.pi, m, endpoint=False)], [(i * m + j, (i + 1) % n * m + j, (i + 1) % n * m + (j + 1) % m, i * m + (j + 1) % m) for i in range(n) for j in range(m)]
+
+
+def cheek(blue):
+    """his skin, rosier where the attribute `rosy` says so"""
+    n = "cheek_blue" if blue else "cheek"
+    if n in _m: return _m[n]
+    m = mat(n, "#a9a3bd" if blue else SKIN, 0.6); nt = m.node_tree; b = [q for q in nt.nodes if q.type == "BSDF_PRINCIPLED"][0].inputs["Base Color"]; a = nt.nodes.new("ShaderNodeAttribute"); a.attribute_name = "rosy"; x = nt.nodes.new("ShaderNodeMix"); x.data_type = "RGBA"; i = [q for q in x.inputs if q.type == "RGBA"]
+    nt.links.new(a.outputs["Fac"], x.inputs[0]); nt.links.new(b.links[0].from_socket, i[0]); i[1].default_value = srgb("#b583a8" if blue else "#e2705c"); nt.links.new([q for q in x.outputs if q.type == "RGBA"][0], b); return m
+
+
+def brow(k, H, sg, p, w, m, hat):
+    """eyebrow that lies on the forehead (or on the eyelid below it) and is bent like it. w: 0 = the straight one of the other scenes, 1 = lies on. bl, br (0..1) = this one raised. Stays below the brim of a hat; brim = (its tilt in degrees, its lift)"""
+    up_ = p.get("bl" if sg > 0 else "br", 0.0); tl, li = p.get("brim", (0.0, 0.0)); O = T(0.252, sg * 0.092, 0.428 + p["browz"]) @ R("X", sg * -p["brow"]) @ R("Z", sg * 12); v = []; re = 0.092 * (1 + 0.16 * p["wide"]); n = 7
+    def skin(y, z):
+        q = 1 - ((z - 0.265) / 0.262) ** 2 - (y / 0.225) ** 2; x = 0.232 * math.sqrt(max(q, 0.02)); q = re * re - (abs(y) - 0.088) ** 2 - (z - 0.332) ** 2; e = 0.186 + math.sqrt(q) if q > 0 else 0.0
+        if not hat: rr = float(np.interp(z, (0.40, 0.475, 0.535, 0.55), (0.246, 0.200, 0.10, 0.02))) * 0.985; e = max(e, math.sqrt(max(rr * rr - y * y, 0)) if z > 0.395 else 0)
+        return max(x, e)
+    sl = -math.tan(math.radians(p["brow"] + 9 * up_)); mid = 0.418 + 0.8 * p["browz"] + 0.050 * up_; st = [(0.030 + 0.125 * i / (n - 1), -1 + 2 * i / (n - 1)) for i in range(n)]
+    if hat: mid = min(mid, min(0.415 + li + 0.24 * math.tan(math.radians(5 - tl)) - 0.020 - 0.72 * abs(sl) * 0.0625, 0.50))
+    for y, u in st:
+        z = mid + sl * 0.72 * 0.0625 * u - 0.016 * u * u + 0.006; h = 0.019 * (1 - 0.35 * max(u, 0) ** 2); c = [skin(y, z + dz) for dz in (-h, h)]; c = [0.35 * max(c) + 0.65 * q for q in c]; a = Vector((c[1] - c[0], 0, 2 * h)).normalized(); nn = Vector((a.z, 0, -a.x))
+        for dn, dz, ox, oz in ((-0.012, -1, -0.021, -0.018), (0.024, -0.80, 0.021, -0.018), (0.024, 0.80, 0.017, 0.018), (-0.012, 1, -0.017, 0.018)):
+            new = Vector((sum(c) / 2, sg * y, z)) + nn * dn + a * h * dz; old = O @ Vector((ox, sg * 0.0625 * u * (1 if oz < 0 else 0.8), oz)); v.append(old.lerp(new, w))
+    f = [(4 * i + j, 4 * i + (j + 1) % 4, 4 * i + 4 + (j + 1) % 4, 4 * i + 4 + j) for i in range(n - 1) for j in range(4)] + [(3, 2, 1, 0), tuple(4 * n - 4 + j for j in range(4))]; k.quiet(10, v, f if sg > 0 else [q[::-1] for q in f], m, H)
+
 
 def guy(outfit, pose=None, root=None, name="guy"):
     """the one man. outfit: pirate, farmer or astronaut. pose: see REST; hands and feet in the figure's own space"""
@@ -127,24 +158,36 @@ def guy(outfit, pose=None, root=None, name="guy"):
     k.lathe([(0.10, -0.06), (0.10, 0.06)], skin, H, 8); k.ball((0.232, 0.225, 0.262), skin, H @ T(0, 0, 0.265), 2, 0.018); k.ball((0.070, 0.074, 0.064), C["nose"], H @ T(0.262, 0, 0.232), 2, 0.03)
     for sg in (1, -1): k.ball((0.035, 0.03, 0.055), skin, H @ T(0.0, sg * 0.235, 0.27), 1, 0.02)
     G = Vector(p["gaze"]).normalized(); re = 0.083 * (1 + 0.16 * p["wide"])
+    pf = max(p["puff"], 0.0); w = min(pf / 0.5, 1.0); w = w * w * (3 - 2 * w); fit = 1.0 if p["fit"] else w; lids = ((p["lid"] - w * max(p["lid"] - 0.50, 0), 1), (p["low"] - w * max(p["low"] - 0.20, 0), -1))      # puffed cheeks: everything comes and goes with pf, nothing is switched
     for sg in (1, -1):
         c = Vector((0.186, sg * 0.088, 0.332)); g = (G + Vector((0, -sg * (0.05 + p["cross"]), 0))).normalized(); k.eyeball(re, C["white"], H @ T(*c)); q = 1 - 0.30 * p["wide"]
         for r_, a_, m_ in ((1.010, 35 * q, "iris"), (1.022, 20 * q, "black")): k.cap(re * r_, a_, C[m_], (0, 0, 0), g).matrix_basis = H @ T(*c) @ g.to_track_quat("Z", "Y").to_matrix().to_4x4()
         z = (g + Vector((0, 0.20, 0.24))).normalized(); k.cap(re * 1.034, 6.5, C["glint"], (0, 0, 0), z).matrix_basis = H @ T(*c) @ z.to_track_quat("Z", "Y").to_matrix().to_4x4()
-        for lid, u in ((p["lid"], 1), (p["low"], -1)):                       # 0 = open, 1 = shut
+        for lid, u in lids:                       # 0 = open, 1 = shut
             if lid > 0: q_ = Vector((math.sin(math.radians(90 * lid)) - 0.25, 0, u * math.cos(math.radians(90 * lid)))).normalized(); k.cap(re * 1.075, 62, skin, (0, 0, 0), q_, 14, 5, False).matrix_basis = H @ T(*c) @ q_.to_track_quat("Z", "Y").to_matrix().to_4x4()
-        k.box(0.042, 0.125, 0.036, C["hair"], H @ T(0.252, sg * 0.092, 0.428 + p["browz"]) @ R("X", sg * -p["brow"]) @ R("Z", sg * 12), 0.8)
+        if fit: brow(k, H, sg, p, fit, C["hair"], p["hat"] and outfit != "astronaut")
+        else: k.box(0.042, 0.125, 0.036, C["hair"], H @ T(0.252, sg * 0.092, 0.428 + p["browz"]) @ R("X", sg * -p["brow"]) @ R("Z", sg * 12), 0.8)
     # beard: a grid wrapped round the lower half of the face, zigzag below
-    n = 13; rows = [(0.238, 0.262, 0.0), (0.262, 0.175, 0.01), (0.268, 0.085, 0.02), (0.225, 0.000, 0.03), (0.125, -0.075, 0.035)]; v = []; gr = np.random.default_rng(9); drop = 0.05 * p["mouth"]
+    n = 13; rows = [(0.238, 0.262, 0.0), (0.262, 0.175, 0.01), (0.268, 0.085, 0.02), (0.225, 0.000, 0.03), (0.125, -0.075, 0.035)]; v = []; edge = []; gr = np.random.default_rng(9); drop = 0.05 * p["mouth"]
     for j, (r, z, f_) in enumerate(rows):
-        for i in range(n): a = math.radians(-112 + 224 * i / (n - 1)); fr = math.cos(a); zz = z + (0.030 if i % 2 else -0.012) * (j == 4) - (0.055 * max(0, fr) if j == 0 else 0) + gr.normal(0, 0.004) - drop * (j > 1); rr = r * (1 + gr.normal(0, 0.02)) + (0.10 * p["puff"] * math.exp(-((abs(math.degrees(a)) - 55) / 28) ** 2) if j in (1, 2) else 0); v.append((rr * fr + f_, rr * math.sin(a), zz))
+        for i in range(n): a = math.radians(-112 + 224 * i / (n - 1)); fr = math.cos(a); zz = z + (0.030 if i % 2 else -0.012) * (j == 4) - (0.055 * max(0, fr) if j == 0 else 0) + gr.normal(0, 0.004) - drop * (j > 1); rr = r * (1 + gr.normal(0, 0.02)); g = pf * swell(math.degrees(a)); rr += (0.080, 0.098, 0.066, 0.012, 0)[j] * g; zz -= (0.088, 0.062, 0.018, 0, 0)[j] * g; v.append((rr * fr + f_, rr * math.sin(a), zz)); edge += [(math.degrees(a), rr, zz)] * (j == 0)
     f = [(j * n + i, (j + 1) * n + i, (j + 1) * n + i + 1, j * n + i + 1) for j in range(4) for i in range(n - 1)] + [tuple(4 * n + i for i in range(n))]; k.add(v, f, C["hair"], H)
-    if not p["puff"]:
-        for sg in (1, -1): k.limb((H @ Vector((0.285, sg * 0.015, 0.178))), (H @ Vector((0.245, sg * 0.125, 0.150))), 0.040, 0.034, C["hair"], 6); k.limb((H @ Vector((0.247, sg * 0.120, 0.150))), (H @ Vector((0.205, sg * 0.190, 0.195 + 0.02 * p["mouth"]))), 0.033, 0.010, C["hair"], 6)
-        if p["mouth"] > 0: q = p["mouth"]; k.ball((0.055, 0.075 + 0.02 * q, 0.022 + 0.055 * q), C["mouth"], H @ T(0.262, 0, 0.098 - 0.03 * q), 2, 0); k.ball((0.035, 0.05, 0.02 + 0.016 * q), C["tongue"], H @ T(0.288, 0, 0.070 - 0.055 * q), 2, 0); k.box(0.02, 0.085, 0.020, C["teeth"], H @ T(0.302, 0, 0.110 - 0.004 * q))
-    else:
-        for sg in (1, -1): k.ball((0.092, 0.092, 0.085), mat("cheek", "#d98a86", 0.6) if not p["blue"] else mat("cheek_blue", "#c58fa6", 0.6), H @ T(0.190, sg * 0.150, 0.205), 2, 0.02)
-        k.ball((0.03, 0.036, 0.028), C["nose"], H @ T(0.292, 0, 0.142), 1, 0); k.ball((0.012, 0.016, 0.012), C["mouth"], H @ T(0.318, 0, 0.142), 1, 0)
+    def out(x, y, z, dz=0.0):                                               # a point of the moustache, carried along by the cheek under it
+        if not pf: return H @ Vector((x, y, z))
+        g = pf * swell(math.degrees(math.atan2(y, x))); q = 1 + (0.112 * g + 0.012 * pf) / math.hypot(x, y); return H @ Vector((x * q, y * q, z + (0.018 + dz) * pf))
+    for sg in (1, -1): k.limb(out(0.285, sg * 0.015, 0.178), out(0.245, sg * 0.125, 0.150, 0.006), 0.040, 0.034, C["hair"], 6); k.limb(out(0.247, sg * 0.120, 0.150, 0.006), out(0.205, sg * 0.190, 0.195 + 0.02 * p["mouth"], 0.004), 0.033, 0.010, C["hair"], 6)
+    if p["mouth"] > 0:
+        q = p["mouth"] * (1 - w); e = 1 - fit * (1 - min(q / 0.30, 1.0)); X = H @ T(-0.075 * (1 - e), 0, 0.02 * (1 - e)); e = max(e, 0.05)      # e: with fit the mouth opens and shuts softly instead of being there at once
+        k.ball((0.055, (0.075 + 0.02 * q) * e, (0.022 + 0.055 * q) * e), C["mouth"], X @ T(0.262, 0, 0.098 - 0.03 * q), 2, 0); k.ball((0.035, 0.05 * e, (0.02 + 0.016 * q) * e), C["tongue"], X @ T(0.288 - 0.05 * (1 - e), 0, 0.070 - 0.055 * q), 2, 0); k.box(0.02, 0.085 * e, 0.020 * e, C["teeth"], X @ T(0.302 - 0.05 * (1 - e), 0, 0.110 - 0.004 * q))
+    if pf:
+        az = [q[0] for q in edge]
+        for sg in (1, -1):                                                 # the cheek: skin from the edge of the beard up to below the eye, blown out
+            A = np.linspace(10, 100, 19); U = np.linspace(0, 1, 9); v, ro = [], []
+            for a in A:
+                b, zb = (float(np.interp(sg * a, az, [q[i] for q in edge])) for i in (1, 2)); g = pf * swell(a); zt = 0.292 + 0.014 * g; rt = 0.230 * math.sqrt(1 - ((zt - 0.265) / 0.262) ** 2) - 0.014
+                for u in U: z = zb - 0.012 + (zt - zb + 0.012) * u; rr = (b - 0.010) * (1 - u) + rt * u + (0.082 * g - 0.014 * (1 - w)) * math.sin(math.pi * u ** 0.85); v.append((rr * math.cos(math.radians(a)), sg * rr * math.sin(math.radians(a)), z)); ro.append(min(1.0 * g * math.sin(math.pi * u ** 0.8) ** 2, 1))
+            m_ = len(U); f = [(i * m_ + j, (i + 1) * m_ + j, (i + 1) * m_ + j + 1, i * m_ + j + 1)[::sg] for i in range(len(A) - 1) for j in range(m_ - 1)]; o = k.quiet(0, v, f, cheek(p["blue"]), H, smooth=True); o.data.attributes.new("rosy", "FLOAT", "POINT").data.foreach_set("value", np.array(ro, np.float32))
+        X = H @ T(0.232 + 0.072 * w + 0.012 * pf, 0, 0.126) @ R("Y", 90); q = 0.35 + 0.65 * w; k.quiet(0, *ring(0.025 * q, 0.0145 * q, 16, 8), C["nose"], X, smooth=True); k.quiet(0, *ring(0.0100 * q, 0.0120 * q, 12, 6), C["mouth"], X, smooth=True)      # lips: a small round o
     k.lathe([(0.247, 0.225), (0.252, 0.32), (0.236, 0.42), (0.165, 0.505), (0.05, 0.545)], C["hair"], H, 10, (1.0, 0.97), a0=78, a1=282, caps=False)
     if outfit == "astronaut":                                              # the hair is an open shell: close it towards the face (the farmer's: film_pirate.py)
         v, f = [], []

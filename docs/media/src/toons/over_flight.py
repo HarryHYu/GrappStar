@@ -107,5 +107,7 @@ def ea4_flight(t, im, marks):
 
 
 def ea5_flip(t, im, marks):
+    z = 1 + 0.12 * (soft((t - 2.0) / 1.3) - soft((t - 3.85) / 1.15)) if t >= 2.0 else 1.0
+    if z > 1.0001: W, H = im.size; x, y = 0.54 * W * (1 - 1 / z), 0.60 * H * (1 - 1 / z); im = im.resize((W, H), Image.LANCZOS, box=(x, y, x + W / z, y + H / z))      # the slow push while the camera stands still
     a = soft((t - 2.55) / 0.15) * (1 - soft((t - 4.75) / 0.2)); im = text(im, 0.5, 0.165, "Landed on its back?", 76, a, "ms")
     a = soft((t - 5.80) / 0.2); im = text(im, 0.5, 0.835, "1,409 of 1,410 simulated landings got up again.", 58, a, "ms"); return text(im, 0.5, 0.890, "on smooth ground", 38, a, "ms", bold=False)

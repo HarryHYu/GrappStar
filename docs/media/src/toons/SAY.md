@@ -34,8 +34,8 @@ Say it in your own words, this is only a draft that fits the pictures. Where not
 | 3:26.4 | 3:30.6 | Then the drills turn backwards and it lets go. |
 | 3:32.4 | 3:36.8 | It gets reeled home, ready for the next one. |
 | 3:38.5 | 3:43.5 | Now the same thing on Mars. Same springs, same dart. |
-| 3:49.5 | 3:57.1 | But with about a third of the gravity, it flies fourteen metres instead of five. |
-| 3:59.3 | 4:04.7 | And on the Moon, with one sixth of the gravity, thirty two. |
+| 3:49.5 | 3:57.1 | But with about a third of the gravity, it could fly up to fourteen metres instead of five. |
+| 3:59.3 | 4:04.7 | And on the Moon, with one sixth of the gravity, up to thirty two. |
 | 4:15.5 | 4:21.1 | The dart's lighter there too, so digging in gets harder. |
 | 4:22.1 | 4:27.7 | This is only a small prototype. It hasn't been fired yet. |
 | 4:28.5 | 4:35.3 | But a bigger rover just needs a bigger anchor. Even one the size of Spirit. |

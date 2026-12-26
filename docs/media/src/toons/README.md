@@ -6,7 +6,7 @@ Low poly people, boat, cart, anchor, helmet and alien, made in Blender by code. 
 |---|---|
 | toon.py | the man in three outfits (pirate, farmer, astronaut), his poses, the alien, boat, cart, anchor, helmet, rope |
 | scenes.py | the sample scenes: three, props, pirate_sea, cart_field, moon_gasp, newton, bonk, mars_alien, build_moon |
-| run.py | one picture: `python run.py SCENE NAME.png 1920 1080 40` |
+| run.py | one picture: run.py SCENE, name of the picture, 1920 1080 40 |
 | clip.py | the camera flight out of or into his eye: `python clip.py sea out 40 1280 720 12` (sea, cart or moon) |
 | labels.py | puts labels on the build picture and says if one covers another label or a part. Needs out/labels.json, which build_moon writes |
 | spirit.py | the rover Spirit's own photos as seen through its eye. The photos are not in this folder; put them in nasa/ |
@@ -16,7 +16,7 @@ Low poly people, boat, cart, anchor, helmet and alien, made in Blender by code. 
 | anim.py | everything that moves: poses, people, floppy rope, dust, camera, the flight into his eye |
 | film.py | renders one shot: test sheet, small preview film, full HD pictures, writing on the picture |
 | worlds.py | places that several scenes share |
-| join.py | fetches the finished parts, writes on them, joins them with the sound; `python join.py rough OUT.mp4` makes a quick rough cut |
+| join.py | fetches the finished parts, writes on them, joins them with the sound; the command "rough" makes a quick rough cut |
 | film_moon.py | the big yank on the Moon, a rough example |
 
 Run everything from inside this folder, after `mkdir -p out`, with the Python that has Blender in it (see ../requirements.txt).

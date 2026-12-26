@@ -214,7 +214,9 @@ class Furrow:
         s.done = far; k = np.clip((far - s.s) / 0.06 + 0.5, 0, 1) if far > 0 else 0.0; z = s.z.copy(); z[s.i] += (s.dz * k).astype(np.float32); s.co[:, 2] = z; s.me.vertices.foreach_set("co", s.co.ravel()); d_ = np.zeros(len(s.z), np.float32); d_[s.i] = s.dark * k; s.me.attributes["furrow"].data.foreach_set("value", d_); s.me.update()
 
 
-@shot("mo6_whack", ev=0.15, noise=0.05, spp=12, quick=[(134, 144, 4), (145, 154, 8), (155, 162, 4), (179, 190, 8), (191, 199, 4), (200, 210, 8), (211, 230, 4), (231, 240, 8), (241, 262, 4)])
+@shot("mo6_whack", ev=0.15, noise=0.05, spp=12, quick=[(132, 144, 16), (145, 154, 8), (155, 162, 4), (179, 190, 8), (191, 199, 4), (200, 210, 8), (211, 230, 4), (231, 240, 8), (241, 262, 4),
+                                                   (179, 180, 40), (226, 230, 16), (241, 246, 16), (255, 262, 16),           # redone finer: double edges
+                                                   (263, 263, 4), (264, 264, 3), (265, 265, 2)])                           # the ground does not turn crisp in one picture
 def mo6_whack(o):
     quick(); G = SIZE
     land = Land(MOON, seed=9, tracks=(), near=(6.6, 1.9), step=0.011, craters=[(1.5, 5.2, 1.1, 0.20), (-2.6, 3.4, 0.7, 0.13), (-1.1, -1.55, 0.22, 0.035), (7.5, 4.6, 1.3, 0.24), (-7.0, 9.0, 2.2, 0.36), (3.0, 16.0, 3.0, 0.5)])
@@ -428,7 +430,7 @@ def mo6_whack(o):
         elif T_HOLD < t < T_BLOW + 0.3: dent(him, DENT * math.exp(-(t - T_BLOW) * 16) * math.cos((t - T_BLOW) * 45) * (t >= T_BLOW))
         fur.set(far_of(clock(t)) if t > T_BLOW else 0.0)
         pressed = DENT * up(t, T_HIT - 1e-3, T_HOLD, brake) if T_HIT <= t <= T_HOLD else max(0.0, DENT * math.exp(-(t - T_BLOW) * 16) * math.cos((t - T_BLOW) * 45)) if T_BLOW <= t < T_BLOW + 0.3 else 0.0
-        visor.fit(him.k, visor.ramp(t * FPS, VISOR), pressed, tuple(NC))
+        visor.fit(him.k, visor.ramp(t * FPS, VISOR), pressed, tuple(NC), shell=1.0)
         for q in grit:
             if t >= q.t.min(): q.set(t)
         camera(t)

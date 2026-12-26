@@ -60,7 +60,7 @@ class Clear:
 
 
 # ------------------------------------------------------------------ ea9b
-@shot("ea9b_home", spp=8, noise=0.05, ev=0.9)
+@shot("ea9b_home", spp=8, noise=0.05, ev=0.9, quick=[(104, 118, 4)])     # the dart tips over the roller
 def ea9b_home(o):
     assert O2.BIG > 1.0, "the rover has to be the big one (GS_ROVER, film.py sets it)"
     m = Mission(near=SH.NEAR); e = m.ev; H = O2.Higher(m); end = m.joints(e["rover1"])["rover"]; G.rope(col=F.CORD); w, d, X, j, t0 = SH.anchored(e["release0"]); sc = lambda q: w.p(q) / 1000.0; x0, py = float(sc([end, 0, 0])[0]), float(sc([0, O2.MIDY, 0])[1])

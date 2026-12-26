@@ -213,7 +213,7 @@ LABELS = {k: (p, B2 + a, B2 + b) for k, (p, a, b) in dict(
 
 def dart_pose(t, seat):
     """the dart waits where bu1b left it (C1), goes to the front of the rail and in"""
-    mid = Vector((0.080, 0, 0)); q0 = (R("Z", 165) @ R("X", -12)).to_quaternion(); q1 = seat.to_quaternion() @ R("X", 360 * soft((t - B2 - 2.3) / 5.0)).to_quaternion(); u = soft((t - B2 - 0.9) / 2.4)
+    mid = Vector((0.080, 0, 0)); q0 = (R("Z", 165) @ R("X", -12)).to_quaternion(); q1 = seat.to_quaternion() @ R("X", 360 * soft((t - B2 - 2.3) / 5.0)).to_quaternion(); u = soft((t - B2 - 0.5) / 2.0)
     ax = -(seat.to_3x3() @ Vector((1, 0, 0))); s1 = seat @ mid; wait = s1 + ax * far_at(t); p = Vector(C1).lerp(wait, u); p.z += 0.10 * 4 * u * (1 - u); p.y += -0.10 * 4 * u * (1 - u)
     c = DART_IN; gap = 0.030
     if t > c - 1.7:
@@ -248,7 +248,7 @@ def camera_at(t):
         def k(t, c, az, el, dist, lens, f=7.5): K_.append((B2 + t, *c, az, el, dist, lens, f))
         c0 = C1 + V3(0, 0, 0.012)
         k(-1.0, c0, *SEAM); k(0.0, c0, *SEAM)
-        k(0.9, (c0 + P_(0, 0, 0)) / 2, -96, 15, 1.35, 55); k(2.4, P_(-30, 0, -5), -98, 16, 1.00, 45)
+        k(0.6, c0, -96, 15, 1.15, 70); k(2.0, P_(-30, 0, -5), -98, 16, 1.00, 45)
         k(4.3, P_(-20, 0, 12), -100, 17, 0.97, 45); k(6.8, P_(-20, 0, 12), -103, 17, 0.95, 45)
         k(9.0, P_(-60, -20, -30), -118, 20, 0.90, 45); k(11.3, P_(-60, -20, -30), -123, 20, 0.88, 45)
         k(12.6, P_(-55, 60, -140), 55, 50, 0.93, 52, 9); k(15.5, P_(-55, 60, -140), 66, 50, 0.90, 52, 9)
@@ -259,6 +259,8 @@ def camera_at(t):
         k(23.8, mid * 0.6 + P_(-40, 0, 80) * 0.4, -55, 9, 3.9, 34, 11); k(25.0, mid * 0.6 + P_(-40, 0, 90) * 0.4, -66, 9, 4.0, 34, 11)
         _cam = path(K_)
     v = _cam(t); c, az, el, d, lens, f = v[:3], math.radians(v[3]), math.radians(v[4]), v[5], v[6], v[7]
+    T = t - B2; w = soft((T - 0.45) / 0.45) * (1 - soft((T - 1.5) / 0.9))      # the eye follows the dart from where bu1b left it to the rail
+    if w > 0: u = soft((T - 0.5) / 2.0); q = C1 * (1 - u) + P_(120, 20, 60) * u + V3(0, -0.4, 0.4) * u * (1 - u); c = c * (1 - w) + q * w
     p = c + d * V3(math.cos(az) * math.cos(el), math.sin(az) * math.cos(el), math.sin(el)); a = np.r_[p, c, lens, f, c]; a[2] += quake(t, HIT, 0.004, 0.45)[2]; return a
 
 

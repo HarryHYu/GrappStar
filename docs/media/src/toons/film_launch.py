@@ -399,6 +399,7 @@ def ea3b_shot(o):
     def rocking(t):
         a = after(t); push = 0.45 * math.sin(math.pi * lin((t - GO) / (SEP - GO))) ** 2 if GO < t < SEP else 0.0; k = -push if a <= 0 else 2.6 * math.exp(-4.2 * a) * math.sin(2 * math.pi * 4.6 * a); c = np.array([0.075, 0, O2.DECK / 1000]); return np.array(T(*c)) @ np.array(R("Y", k)) @ np.array(T(*(-c)))
     rock = lambda t: Matrix(rocking(t) @ p.MINI); ride = lambda t: Matrix(A0 @ rocking(min(t, SEP)) @ p.MINI)          # the dart goes with the rail until it leaves it
+    fly.matrix_basis = ride(0)          # keyed() writes only place and turn: without this a piece that starts at 131 to 141 has a dart without its scale
     mm = np.diag([0.001] * 3 + [1.0]) @ MT(OFF); at = lambda t, a=80.0: (np.array(ride(t)) @ mm @ raw.dart(tm(t)) @ [a, 0, 0, 1])[:3]; base = lambda t: np.array(d.pose(t)[0]) @ np.array(rock(t)) @ mm
     near = lambda t, back, lens, c, f=4.0: (t, tuple(at(t) + c), tuple(at(t) + back), lens, f, tuple(at(t)))
     cam1 = Cam([(0, m(-0.30, -0.98, 0.42), m(0.05, 0.04, 0.240), 42, 9.0, m(0.02, 0, 0.36)), (2.6, m(-0.26, -1.02, 0.41), m(0.05, 0.04, 0.235), 42, 9.0, m(0.02, 0, 0.36)), (5.15, (0.075, -1.02, 0.150), (-0.035, 0.0, 0.130), 38, 11.0, (0.1, -0.1, 0.2)), (5.71, (0.080, -1.01, 0.150), (-0.028, 0.0, 0.132), 38, 11.0, (0.1, -0.1, 0.2))])

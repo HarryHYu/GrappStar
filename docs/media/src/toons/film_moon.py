@@ -223,8 +223,8 @@ def hand_swing(T_): return hand("R", T_)
 
 # ------------------------------------------------------------------ the helmet that floats by
 GRAB = 5.70; TOP = 5.98                                              # he has it in both hands / it is above his head
-CATCH = (0.70, 0.24, 0.90); TURN = 19.0; OVER_ = (0.92, 0.16, 2.02)          # where he catches it (his own frame, a little to his left), how it is turned there, the bow up
-FWD = 0.06; TILT = 0.0; HIGH = 0.53; SOFT = 1.55; HOLD = (0.0, 0.445, -0.17); LOOKUP = -14.0             # on the way down: a little forward past the nose, the soft collar opens this far, his hands on the sides, his head back
+CATCH = (0.85, 0.24, 0.91); TURN = 19.0; OVER_ = (1.11, 0.34, 1.99)          # where he catches it (his own frame, a little to his left), how it is turned there, the bow up
+FWD = 0.064; TILT = 3.3; HIGH = 0.70; SOFT = 1.32; HOLD = (-0.09, 0.433, -0.167); LOOKUP = -10.0             # on the way down: a little forward past the nose, the soft collar opens this far, his hands on the sides, his head back
 _g = root(GRAB) @ Vector(CATCH)
 HP = path([(0.0, -1.95, 0.32, 0.43), (2.2, -1.32, 0.31, 0.47), (3.1, -1.00, 0.30, 0.52), (4.0, -0.62, 0.27, 0.54), (4.7, -0.34, 0.13, 0.54), (5.3, -0.31, -0.08, 0.47), (GRAB, *_g)])
 HR = path([(0.0, 160, -40, 30), (2.2, 70, -28, 34), (4.0, -8, -16, 22), (4.8, -40, 14, 8), (GRAB, -66 + TURN, 0, 0)])

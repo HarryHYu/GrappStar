@@ -20,12 +20,12 @@ VOICE = {"mo6_whack": [
     (8.80, 0.80, "second, weaker spinning 'waaa' through the air"),
     (9.67, 0.20, "'ugh' as he hits the ground again"),
     (9.90, 0.50, "rattling 'ah-ah-ah' while he ploughs the furrow"),
-    (10.40, 0.60, "weak wobbly moan under the stars"),
-    (11.35, 0.45, "bright little 'Ha!' with the thumb"),
+    (10.05, 0.55, "weak wobbly moan as he props himself up"),
+    (10.70, 0.45, "bright little 'Ha!' with the thumb"),
 ]}
 
 
 def mo6_whack(t, im, m):
     i = int(round(t * 24))
     if i == FLASH: return Image.blend(im, Image.new("RGB", im.size, (255, 255, 255)), 0.90)
-    p = Pen(im); p.text(0.5, 0.100, "Oh. He's still up there.", 60, io(t, 0.5, 3.4), True); p.text(0.5, 0.100, "With so little gravity, digging in is harder.", 56, io(t, 9.5, 12.5), True); return p.done()
+    p = Pen(im); a = io(t, 9.75, 12.5); p.text(0.5, 0.085, "The rover is lighter there.", 52, a, True); p.text(0.5, 0.150, "So is our dart, so digging in is harder.", 52, io(t, 10.3, 12.5), True); return p.done()

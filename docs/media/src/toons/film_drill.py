@@ -157,47 +157,25 @@ class Riders:
         T_ = s.T = np.arange(0, clock.END + 0.02, 1 / 96); Q = [clock.pose(t) for t in T_]; b = np.array([B0 - 360 * (q["turn"] + s.start()) for q in Q]); L = np.array([max(q["depth"], 0) / math.sin(math.radians(max(q["slope"], 5))) if q["way"] > 0 else 0 for q in Q]); s.L = L
         k0 = math.floor((P.LONG - 12 * (Thread.CREST0 + b[0]) / 360) / 12); x = 12 * (Thread.CREST0 + b[:, None] - s.psi) / 360 + 6 + 12 * (k0 - 6 + s.j) + s.dq; d = P.LONG - x; s.more = r.uniform(0.5, 9.0, n); s.d = d
         out = (d > L[:, None] + s.more) & (d > 0.5); was = np.maximum.accumulate((d > 0.8) & (d < L[:, None] - 0.5), 0); go = out & was; s.off = np.where(go.any(0), T_[go.argmax(0)], 1e9); born = (d > 0.8) & (d < L[:, None] - 0.3); s.on = np.where(born.any(0), T_[born.argmax(0)], 1e9); w = r.uniform(0, 6.283, n); e = 0.0088 + 0.0065 * np.abs(r.normal(0, 0.8, n)); s.lx = EX + 0.001 + 1.35 * e * np.cos(w); s.ly = np.array(Y2)[s.side] + np.where(s.side == 0, np.abs(e * np.sin(w)) + 0.001, e * np.sin(w)); s.ly = np.where(np.abs(s.ly) < 0.016, np.sign(s.ly) * 0.016, s.ly); s.hop = r.uniform(0.001, 0.005, n); s.z = r.uniform(-0.2, 0.5, n)
-        # whose way to the heap leads through the drill? Those get smaller in the groove and come up in the heap, both over 6 pictures, instead of vanishing in one
-        s.o2 = Stones("landed", n, cake.m[0], r); s.o2.tone(np.array([q.color[:3] for q in s.o.o.data.attributes["tone"].data])); s.cross = np.zeros(n, bool)
-        for i in np.flatnonzero(s.off < clock.END):
-            x = s.at(s.off[i], np.array([i]))[0][0]; g = np.array([s.lx[i], s.ly[i], 0.003]); T1 = 0.13 + 9 * s.hop[i]
-            for u in np.linspace(0.1, 0.9, 7):
-                tip, a = drill(clock.pose(s.off[i] + u * T1)) if u in (0.1,) else (tip, a); h = x + (g - x) * np.array([u, u, u * u]); h[2] += s.hop[i] * 4 * u * (1 - u); q = h[[0, 2]] - tip; d = q @ a / MM; core = 2.95 + 0.042 * max(d - 14.5, 0) if d < 58 else 9.4
-                if 0 < d < 93 and math.hypot(q @ np.array([-a[1], a[0]]), abs(h[1]) - 0.023) < core * MM + 0.4 * s.size[i]: s.cross[i] = True; break
-        s.cross |= (s.side == 0) & (np.abs(s.psi) < 80) & (s.off < clock.END)          # in front of the near drill: the heap always lies behind it
-        print("crumbs in the thread:", n, " their way would lead through the drill:", int(s.cross.sum()))
     def start(s): return s.k.turns * 0 if isinstance(s.k, P.In) else P.WAY / P.PITCH + 0.35
     def at(s, t, i):
         """places of the crumbs i at the second t while they ride"""
         p = s.k.pose(t); tip, a = drill(p); u = t * 96; k = min(int(u), len(s.T) - 2); d = s.d[k, i] * (1 - u + k) + s.d[k + 1, i] * (u - k); core = np.where(d > 14.5, 2.95 + 0.042 * (d - 14.5), np.maximum(0.2, 2.95 * d / 14.5)); R_ = np.maximum(P.CREST(np.clip(d, 0, 92)) - 0.9, core); e = (core + s.size[i] / MM * 0.7 + s.rho[i] * np.maximum(R_ - core - s.size[i] / MM, 0)) * MM; q = np.radians(s.psi[i]); up = np.array([-a[1], a[0]]); v = e * np.sin(q); x = tip[0] + d * MM * a[0] + v * up[0]; z = tip[1] + d * MM * a[1] + v * up[1]; return np.c_[x, np.where(s.side[i] == 0, CUT - e * np.cos(q), -CUT + e * np.cos(q)), z], d
     def set(s, t, nose):
-        X, S_ = np.zeros((s.n, 3)), np.zeros(s.n); w = s.k.way(t); i = np.flatnonzero((t >= s.on) & (t < s.off + 0.25 * s.cross)); X2, S2 = np.zeros((s.n, 3)), np.zeros(s.n); m = np.flatnonzero(s.cross & (t >= s.off))
-        if len(m): X2[m] = np.c_[s.lx[m], s.ly[m], s.c.height(s.lx[m], s.ly[m], w, nose) + s.z[m] * s.size[m]]; S2[m] = s.size[m] * np.clip((t - s.off[m]) / 0.25, 0, 1)
-        s.o2.set(X2, S2)
-        if len(i): x, d = s.at(t, i); lim = float(np.interp(t, s.T, s.L)); X[i] = x; S_[i] = s.size[i] * np.clip((d - 0.6) / 3.0, 0, 1) * np.where(s.cross[i], np.clip(1 - (t - s.off[i]) / 0.25, 0, 1), d < lim + s.more[i] + 0.5)
-        for k in np.unique(np.round(s.off[(t >= s.off) & ~s.cross] * 96)):
-            j = np.flatnonzero((np.round(s.off * 96) == k) & (t >= s.off) & ~s.cross); x, _ = s.at(min(k / 96, s.k.END), j); g = np.c_[s.lx[j], s.ly[j], np.zeros(len(j))]; g[:, 2] = s.c.height(g[:, 0], g[:, 1], w, nose) + s.z[j] * s.size[j]; T_ = 0.13 + 9 * s.hop[j]; u = np.clip((t - s.off[j]) / T_, 0, 1)[:, None]; h = x + (g - x) * np.c_[u, u, u * u]; h[:, 2] += s.hop[j] * 4 * u[:, 0] * (1 - u[:, 0]); X[j] = h; S_[j] = s.size[j]
+        X, S_ = np.zeros((s.n, 3)), np.zeros(s.n); w = s.k.way(t); i = np.flatnonzero((t >= s.on) & (t < s.off))
+        if len(i): x, d = s.at(t, i); lim = float(np.interp(t, s.T, s.L)); X[i] = x; S_[i] = s.size[i] * np.clip((d - 0.6) / 3.0, 0, 1) * (d < lim + s.more[i] + 0.5)
+        for k in np.unique(np.round(s.off[(t >= s.off)] * 96)):
+            j = np.flatnonzero((np.round(s.off * 96) == k) & (t >= s.off)); x, _ = s.at(min(k / 96, s.k.END), j); g = np.c_[s.lx[j], s.ly[j], np.zeros(len(j))]; g[:, 2] = s.c.height(g[:, 0], g[:, 1], w, nose) + s.z[j] * s.size[j]; T_ = 0.13 + 9 * s.hop[j]; u = np.clip((t - s.off[j]) / T_, 0, 1)[:, None]; h = x + (g - x) * np.c_[u, u, u * u]; h[:, 2] += s.hop[j] * 4 * u[:, 0] * (1 - u[:, 0]); X[j] = h; S_[j] = s.size[j]
         s.o.set(X, S_)
 
 
 class Pops:
     """crumbs that jump up from the holes: when = [(second, how many, how fast m/s)]"""
-    def __init__(s, cake, clock, when, seed=5, x=None, y=Y2):
+    def __init__(s, cake, when, seed=5, x=None, y=Y2):
         r = np.random.default_rng(seed); s.c = cake; n = s.n = sum(q[1] for q in when); t = np.concatenate([np.full(k, a) for a, k, _ in when]); v = np.concatenate([np.full(k, c) for _, k, c in when]); s.t = t + r.uniform(0, 0.10, n); s.i = r.integers(0, len(y), n); w = r.uniform(0, 6.283, n); c = np.array(y)[s.i]; X = EX if x is None else x; near = c < CUT + 0.003; sy = np.where(near, np.abs(np.sin(w)), np.sin(w)); s.p = np.c_[X + 0.007 * np.cos(w), c + 0.006 * sy + near * 0.001, np.full(n, 0.001)]; s.v = np.c_[np.cos(w) * 0.4, sy * 0.4, np.ones(n)] * (v * r.uniform(0.3, 1.0, n))[:, None]; s.size = 0.0005 + 0.0021 * r.random(n) ** 2.4; s.T = 2 * s.v[:, 2] / 9.81 * 1.03; s.o = Stones("pops", n, cake.m[0], r); s.o.tone(cake._mixed(n, 0.72, 1.25))
-        s.e = s.p + s.v * s.T[:, None]; k = np.abs(s.e[:, 1]) < 0.0225; s.size[k & (s.i == 1)] *= 0.6; s.v[k, 1] = np.where(s.i[k] == 0, 0.02, 0.4 * np.abs(s.v[k, 1])); s.e = s.p + s.v * s.T[:, None]; s._slow(clock, v, X, np.array(y), r)
-    def _slow(s, clock, v, X, y, r):
-        """at their true speed they would be in the air for one or two pictures and only blink. So every crumb lands where and when it did, but flies 4 to 6 pictures long, and never through a drill:
-        lower and lower ways are tried, and if none is free it only comes up out of the soil where it lies"""
-        n = s.n; s.end = s.t + s.T; s.long = r.uniform(0.17, 0.24, n); c = np.c_[np.full(n, X), y[s.i]]; way = s.e[:, :2] - c; far = np.maximum(np.hypot(*way.T), 1e-6); s.a = c.copy(); s.h = np.minimum(s.v[:, 2] ** 2 / 19.6, 0.013); todo = np.ones(n, bool); ok = ~todo; T_ = np.linspace(0.05, 1, 9); TT, TA = (np.array(o) for o in zip(*[drill(clock.pose(t / 96)) for t in range(int(clock.END * 96) + 1)]))
-        for k, m in ((1.0, 0.6), (1.0, 0.8), (0.65, 0.7), (0.65, 0.88), (0.4, 0.8), (0.4, 0.95), (0.2, 0.95)):
-            free = todo.copy(); s.a[free] = (c + way * (np.minimum(0.0085 + 0.012 * (m - 0.6), m * far) / far)[:, None])[free]
-            for u in T_:
-                q = s.a + (s.e[:, :2] - s.a) * u; z = 0.001 + 4 * u * (1 - u) * s.h * k + 0.004 * (1 if isinstance(clock, P.Out) else 0)
-                j = np.clip(np.round((s.end - s.long * (1 - u)) * 96), 0, len(TT) - 1).astype(int); p = np.c_[q[:, 0], z] - TT[j]; d = (p * TA[j]).sum(1); side = p[:, 1] * TA[j, 0] - p[:, 0] * TA[j, 1]; free &= ~((d > -0.002) & (d < 0.094) & (np.hypot(side, np.abs(q[:, 1]) - 0.023) < P.CREST(np.clip(d / MM, 0, 93)) * MM + s.size * 1.1))
-            s.h[free] *= k; ok |= free; todo &= ~free
-        s.h[~ok] = 0; s.flies = ok; print("crumbs that fly:", int(s.flies.sum()), "of", n)
+        s.e = s.p + s.v * s.T[:, None]; k = np.abs(s.e[:, 1]) < 0.0225; s.size[k & (s.i == 1)] *= 0.6; s.v[k, 1] = np.where(s.i[k] == 0, 0.02, 0.4 * np.abs(s.v[k, 1])); s.e = s.p + s.v * s.T[:, None]
     def set(s, t, w, nose):
-        u = np.clip(1 - (s.end - t) / s.long, 0, 1); q = np.where(s.flies[:, None], s.a + (s.e[:, :2] - s.a) * u[:, None], s.e[:, :2]); g = s.c.height(q[:, 0], q[:, 1], w, nose) + 0.2 * s.size; s.o.set(np.c_[q, g + 4 * u * (1 - u) * s.h], s.size * np.clip(u / 0.5, 0, 1))
+        a = t - s.t; u = np.clip(a / s.T, 0, 1); q = s.p + s.v * np.minimum(np.maximum(a, 0), s.T)[:, None]; g = s.c.height(q[:, 0], q[:, 1], w, nose) + 0.2 * s.size; q[:, 2] = g + 4 * u * (1 - u) * (s.v[:, 2] ** 2 / 19.6); s.o.set(q, np.where(a > 0, s.size, 0))
 
 
 def cord_line(p, tight, t, wob, cake, w, nose):
@@ -225,7 +203,7 @@ def view(t, x, z, w, up=0.075, side=0.0, f=13.0, focus=None): c = (x, CUT, z); r
 @shot("ea6_drill", ev=0.78, noise=0.05, spp=8)
 def ea6_drill(o):
     k = P.In(); d, cake, common = _scene(k, False); cam = Cam([view(0, 0.085, 0.004, 0.36, 0.12, 0.05), view(1.5, 0.075, 0.004, 0.31, 0.10, 0.03), view(2.9, 0.074, 0.006, 0.250, 0.07), view(5.2, 0.080, 0.034, 0.335, 0.05), view(6.9, 0.034, 0.002, 0.155, 0.045), view(9.6, 0.026, -0.008, 0.165, 0.050, -0.01), view(12.5, 0.010, 0.012, 0.262, 0.060, -0.01), view(16.4, 0.006, 0.002, 0.275, 0.070), view(17.8, -0.006, 0.000, 0.305, 0.075), view(20.0, -0.002, -0.004, 0.275, 0.075)])
-    pops = [Pops(cake, k, [(k.TOUCHED, 26, 0.25)], 4, SX), Pops(cake, k, [(q, 34, 0.42) for q in np.arange(k.SPIN + 0.25, k.BITE + 0.8, 0.10)], 8, SX - 0.004), Pops(cake, k, [(q, 55, 0.50) for q in k.TUGS[2:]] + [(q, 9, 0.30) for q in np.arange(k.BITE + 0.8, k.FLAT, 0.13)] + [(k.HARD, 70, 0.45)])]; wob = [(q, 4.0, 6.5) for q in k.TUGS] + [(k.HARD, 5.0, 7.0)]
+    pops = [Pops(cake, [(k.TOUCHED, 26, 0.25)], 4, SX), Pops(cake, [(q, 34, 0.42) for q in np.arange(k.SPIN + 0.25, k.BITE + 0.8, 0.10)], 8, SX - 0.004), Pops(cake, [(q, 55, 0.50) for q in k.TUGS[2:]] + [(q, 9, 0.30) for q in np.arange(k.BITE + 0.8, k.FLAT, 0.13)] + [(k.HARD, 70, 0.45)])]; wob = [(q, 4.0, 6.5) for q in k.TUGS] + [(k.HARD, 5.0, 7.0)]
     def fr(i): s, p = common(i, wob, pops, 0.32 * P.part(s_(i), 0.35, 1.55)); cam.set(s)
     s_ = lambda i: i / FPS; fr.marks = lambda i: dict(tip=(*_xz(k.pose(i / FPS)),)); return fr
 
@@ -235,6 +213,6 @@ def _xz(p): t = drill(p)[0]; return float(t[0]), CUT, float(t[1])
 
 @shot("ea8_up", ev=0.78, noise=0.05, spp=8)
 def ea8_up(o):
-    k = P.Out(); d, cake, common = _scene(k, True); cam = Cam([view(0, 0.012, 0.000, 0.265, 0.070), view(1.4, 0.026, 0.004, 0.235, 0.060), view(2.7, 0.068, 0.034, 0.335, 0.055), view(4.1, 0.060, 0.012, 0.31, 0.070), view(5.0, 0.040, 0.006, 0.32, 0.085)]); pops = [Pops(cake, k, [(q, 20, 0.5) for q in np.arange(k.SPIN + 0.3, k.FREE - 0.3, 0.12)], 6)]; wob = [(k.PULL + 0.12, 4.0, 6.5)]; low = X0 - P.nose(k.pose(0)) * MM
+    k = P.Out(); d, cake, common = _scene(k, True); cam = Cam([view(0, 0.012, 0.000, 0.265, 0.070), view(1.4, 0.026, 0.004, 0.235, 0.060), view(2.7, 0.068, 0.034, 0.335, 0.055), view(4.1, 0.060, 0.012, 0.31, 0.070), view(5.0, 0.040, 0.006, 0.32, 0.085)]); pops = [Pops(cake, [(q, 20, 0.5) for q in np.arange(k.SPIN + 0.3, k.FREE - 0.3, 0.12)], 6)]; wob = [(k.PULL + 0.12, 4.0, 6.5)]; low = X0 - P.nose(k.pose(0)) * MM
     def fr(i): s, p = common(i, wob, pops, 0.0, 0.084); cam.set(s)
     return fr

@@ -1,7 +1,7 @@
-"""Mars and the Moon: the ground changes, the Martian, the three throws drawn to one scale, the bonk (ma1_mars, mo5_far).
+"""Mars and the Moon: the ground changes, the Martian, the three throws drawn to one scale, second version with the big rover (ma1b_mars, mo5b_far).
 
-The sum behind the bows: a free throw at 34 degrees from the end of the rail (0.56 m above the ground as the launcher stands on the rover in our drawing), no air.
-Only the speed is fitted, so that each bow comes down at the distance that is written beside it (see BOW below): Earth 4.8 m needs 6.7 m/s, Mars 14 m 7.3 m/s, the Moon 32 m 7.4 m/s; the calculated springs give 7.2 to 7.3 m/s."""
+The sum behind the bows: a free throw at 34 degrees from the end of the rail (0.75 m above the ground on the big rover), no air.
+Only the speed is fitted, so that each bow comes down at the distance that is written beside it (see BOW below; it is printed when a scene is built)."""
 import math, os
 from anim import *
 import anim as A_
@@ -12,7 +12,7 @@ from gs_mats import N, srgb
 from toon import Kit, mat, bend, colours
 
 HERE_ = os.path.dirname(os.path.abspath(__file__))
-X0, Z0 = 0.286, 0.558                                               # where the middle of the dart is when it leaves the rail (m); the metres on the ground are counted from here
+BIG = O2.BIG; X0, Z0 = 0.286, 0.558 + (O2.LIFT - 135.0) / 1000                                               # where the middle of the dart is when it leaves the rail (m); the metres on the ground are counted from here
 RAIL = math.radians(34.0); GRAV = dict(earth=9.81, mars=3.71, moon=1.62); FAR = dict(earth=4.8, mars=14.0, moon=32.0)
 
 
@@ -24,6 +24,9 @@ class Bow:
     def angle(s, t): return math.degrees(math.atan2(s.w - s.g * t, s.u))
     def line(s, n=80, t1=None): return [tuple(s.at(q)) for q in np.linspace(0, s.T if t1 is None else t1, n)]
 BOW = {k: Bow(GRAV[k], FAR[k]) for k in GRAV}
+MID_Y, HALF = (O2.MIDY - 144.5) / 1000, O2.TRACK / 1000; TRACKS = tuple((MID_Y + q * HALF, 0.036 * BIG, 0.0085, 0.066 + (O2.AXLES[2]) / 1000) for q in (1, -1))      # the rover: its middle, half its track; where its wheels stand in the ground
+BOX = (0.066 + (O2.FRONT - 510 * BIG) / 1000, 0.066 + (O2.FRONT + 38 * BIG) / 1000, MID_Y - 0.24 * BIG, MID_Y + 0.24 * BIG)      # the ground it covers
+def off_box(x, y): return np.maximum(np.maximum(BOX[0] - x, x - BOX[1]), np.maximum(BOX[2] - y, y - BOX[3]))
 
 
 def dart_pose(p, a, roll=0.0):
@@ -38,7 +41,7 @@ CRATERS = [(2.3, 2.9, 0.75, 0.14), (0.5, 2.3, 0.4, 0.07), (-1.5, 2.0, 0.5, 0.09)
 
 class Land(Q.Moon):
     """height of the ground: kind 0 paddock (flat), 1 Mars (hills far off), 2 Moon (hills and craters). Never a hill or hole where the camera or the throw goes"""
-    def __init__(s, kind, seed=14, tracks=((0.104, 0.030, 0.009, 0.24), (-0.104, 0.030, 0.009, 0.24)), near=(1.3, 1.1), step=0.004, craters=CRATERS): Q.Moon.__init__(s, seed, step=step, near=near, red=kind == MARS, tracks=tracks, hills=0.0); s.cr = list(craters) if kind == MOON else []; s.kind = kind
+    def __init__(s, kind, seed=14, tracks=TRACKS, near=(1.7, 1.5), step=0.005, craters=CRATERS): Q.Moon.__init__(s, seed, step=step, near=near, red=kind == MARS, tracks=tracks, hills=0.0); s.cr = list(craters) if kind == MOON else []; s.kind = kind
     def z(s, x, y, micro=True):
         # as Moon.z, but the fine relief ends where the mesh gets coarse (else it draws streaks); from there on longer waves
         x, y = np.asarray(x, float), np.asarray(y, float); r = np.hypot(x, y); far = np.clip((r - 1.0) / 6.0, 0, 1); q = np.maximum(np.abs(x) / s.near[0], np.abs(y) / s.near[1]); e = np.clip((1.75 - q) / 0.75, 0, 1); e = e * e * (3 - 2 * e); w = (1 - e) * np.clip((14.0 - q) / 10.0, 0, 1)
@@ -48,7 +51,7 @@ class Land(Q.Moon):
         for y0, w_, D_, x1 in s.tracks: k = np.clip(1 - np.abs(y - y0) / w_, 0, 1); m = np.clip((x1 - x) / 0.03, 0, 1) * np.clip((x + 1.7) / 0.6, 0, 1); h = h - D_ * np.minimum(k * 3, 1) * m * (0.82 + 0.18 * np.sin(x * 2 * math.pi / 0.021)) + 0.35 * D_ * m * np.exp(-((np.abs(y - y0) - w_ * 1.25) / (w_ * 0.4)) ** 2)
         if s.kind == EARTH: return h
         b = np.clip((y - 34) / 95, 0, 1) ** 1.5; a = np.arctan2(y, x - 8)
-        return h + b * ((11 + 6 * np.sin(a * 3 + 1.0) + 4 * np.sin(a * 7 + 0.4) + 1.3 * np.sin(a * 17)) if s.kind == MARS else (13 + 8 * np.sin(a * 4 + 2.2) + 4 * np.sin(a * 9 + 1.0) + 1.0 * np.sin(a * 23)))
+        return h + b * ((11 + 6 * np.sin(a * 3 + 1.0) + 4 * np.sin(a * 7 + 0.4) + 1.3 * np.sin(a * 17)) if s.kind == MARS else 0.5 * (13 + 8 * np.sin(a * 4 + 2.2) + 4 * np.sin(a * 9 + 1.0) + 1.0 * np.sin(a * 23)))
 
 
 class Wave:
@@ -113,11 +116,13 @@ class Ground:
         s.last = r; x = np.clip((r - s.L) / (0.12 * r + 0.02), -1, 1) * 0.5 + 0.5; x = x * x * (3 - 2 * x); z = s.A + (s.B - s.A) * x; h = np.minimum(0.030 * r, 0.9) * np.exp(-((s.L - r) / (0.10 * r + 0.02)) ** 2) * np.clip((r - 0.5) / 0.8, 0, 1) * np.clip((s.gy + 6) / 6, 0.10, 1); s.me.vertices.foreach_set("co", np.c_[s.gx.ravel(), s.gy.ravel(), (z + h).ravel()].astype(np.float32).ravel()); s.me.update()
 
 
-def stones(name, land, mt, n, area, smin, smax, seed, clear=0.62, lane=0.0, p=-1.6):
-    """stones lying on the land; area (x0, x1, y0, y1); lane: nothing big nearer than this to the line of the throw"""
+def stones(name, land, mt, n, area, smin, smax, seed, clear=0.62, lane=0.0, p=-1.6, free=None):
+    """stones lying on the land; area (x0, x1, y0, y1); lane: nothing big nearer than this to the line of the throw. free: places nothing big lies near; False: a view without the rover"""
     g = np.random.default_rng(seed); src = []
     for i in range(8): v, f = E.ico(3, 60 + i, 0.16, 0.7); q = E.obj("rk", E.mesh("rk", v, f, mt, smooth=0), "ENV"); q.data.shade_smooth(); src.append(q)
-    x, y = g.uniform(area[0], area[1], n), g.uniform(area[2], area[3], n); sz = (smin ** p + g.random(n) * (smax ** p - smin ** p)) ** (1 / p); d = np.maximum(np.abs(x - np.clip(x, -0.35, 0.25)), np.abs(y)); k = ((d > clear * 0.55) | (sz < 0.006)) & ((np.abs(y) > lane) | (sz < 0.012)); x, y, sz = x[k], y[k], sz[k]
+    x, y = g.uniform(area[0], area[1], n), g.uniform(area[2], area[3], n); sz = (smin ** p + g.random(n) * (smax ** p - smin ** p)) ** (1 / p); d = off_box(x, y) if free is not False else np.maximum(np.abs(x - np.clip(x, -0.35, 0.25)), np.abs(y)) - clear * 0.55; k = ((d > clear * 0.1) | (sz < 0.006)) & ((np.abs(y) > lane) | (sz < 0.012))
+    if free: k &= (np.min([np.hypot(x - q[0], y - q[1]) - (q[2] if len(q) > 2 else 0.13) for q in free], 0) > sz) | (sz < 0.012)
+    x, y, sz = x[k], y[k], sz[k]
     return E.scatter(name, src, np.c_[x, y, land.z(x, y, False) + sz * 0.15], g.uniform(0, 6.283, (len(x), 3)) * [0.2, 0.2, 1], sz, g.integers(0, 8, len(x)))
 
 
@@ -185,19 +190,20 @@ class Lens:
 
 
 # ------------------------------------------------------------------ the camera from the side
+EDGE = 1.50 if BIG > 1.5 else 0.13                                  # so much of the ground is at least to be seen left of the end of the rail
 class Side:
     """starts at a free place near the machine and pulls back so that it stands square to the throw; W = metres of ground across the picture in the plane of the throw"""
     LENS = 35.0
     def __init__(s, low=0.24, left=0.075): s.low, s.left = low, left
     def set(s, cam, W, u, near):
         """u: 0 = near (place, looks at, lens), 1 = square to the throw"""
-        d = W * s.LENS / 36.0; h = 0.36 + 0.055 * W; H = W * 9 / 16; x = -s.left * W + W / 2; p1, q1 = Vector((x, -d, h)), Vector((x, 0, h)); v = soft(u); (p0, q0, l0) = near; p = Vector(p0).lerp(p1, v) if v < 1 else p1; q = Vector(q0).lerp(q1, v) if v < 1 else q1; put(cam, p, q, l0 + (s.LENS - l0) * v); cam.data.shift_y = v * ((0.5 - s.low) * H - h) / W if v else 0.0
+        d = W * s.LENS / 36.0; h = 0.36 + 0.055 * W; H = W * 9 / 16; x = -max(EDGE, s.left * W) + W / 2; p1, q1 = Vector((x, -d, h)), Vector((x, 0, h)); v = soft(u); (p0, q0, l0) = near; p = Vector(p0).lerp(p1, v) if v < 1 else p1; q = Vector(q0).lerp(q1, v) if v < 1 else q1; put(cam, p, q, l0 + (s.LENS - l0) * v); cam.data.shift_y = v * ((0.5 - s.low) * H - h) / W if v else 0.0
         cam.data.dof.use_dof = W < 3.0 and v < 0.6; cam.data.dof.aperture_fstop = 9.0
 
 
 def follow(times, xs, zs, W0, W1, left=0.075, room=0.16, low=0.30, sm=0.20, ahead=0.24):
     """how wide the picture has to be at every moment so that the dart stays in it (smoothed): W(t)"""
-    t = np.arange(times[0] - 2, times[-1] + 2, 1 / 96); x, z = np.interp(t + ahead, times, xs), np.interp(t + ahead, times, zs); w = np.clip(np.maximum((x + 0.35) / (1 - left - room), z / ((1 - low - 0.19) * 9 / 16)), W0, W1); w = np.maximum.accumulate(w); g = np.exp(-(np.arange(-3, 3, 1 / 96) / sm) ** 2 / 2); g /= g.sum(); y = np.convolve(np.pad(np.log(w), len(g) // 2, mode="edge"), g, "same")[len(g) // 2:-(len(g) // 2)][:len(t)]; return lambda q: float(np.exp(np.interp(q, t, y)))
+    t = np.arange(times[0] - 2, times[-1] + 2, 1 / 96); x, z = np.interp(t + ahead, times, xs), np.interp(t + ahead, times, zs); w = np.clip(np.maximum(np.maximum((x + 0.35) / (1 - left - room), (x + EDGE) / (1 - room)), z / ((1 - low - 0.19) * 9 / 16)), W0, W1); w = np.maximum.accumulate(w); g = np.exp(-(np.arange(-3, 3, 1 / 96) / sm) ** 2 / 2); g /= g.sum(); y = np.convolve(np.pad(np.log(w), len(g) // 2, mode="edge"), g, "same")[len(g) // 2:-(len(g) // 2)][:len(t)]; return lambda q: float(np.exp(np.interp(q, t, y)))
 
 
 # ------------------------------------------------------------------ the Martian: toon.alien with legs that walk, lids that shut, one finger that can point
@@ -249,7 +255,7 @@ class Stage:
 
 
 # ------------------------------------------------------------------ what both shots share
-NEAR_CAM = ((0.70, -1.48, 0.37), (0.20, -0.04, 0.35), 31.0)              # the angle of ea3_shot
+NEAR_CAM = ((1.05, -3.05, 0.80), (-0.10, -0.06, 0.47), 31.0)             # the angle of ea3_shot, further away: the rover is big
 SKYCOL = {MARS: (0.60, 0.36, 0.22), MOON: (0.012, 0.013, 0.016)}
 
 
@@ -298,91 +304,86 @@ class Exposure:
     def set(s, p): bpy.context.scene.view_settings.exposure = s.a + (s.b - s.a) * soft(p)
 
 
+def field(f):
+    """shots.meadow for the big rover: the bare patch has the shape of the rover"""
+    n = lambda x, y: f._s(f.a2, x * 6, y * 6, 0.02); wh = lambda x, y: np.clip((off_box(x, y) - 0.10) / 0.60 + 0.30 * n(x, y), 0, 1) * 0.9
+    f.grass(9000, (-2.7, 2.7, -2.7, 2.7), wh, 0.046, 30, 21, "grass_near"); f.grass(11000, (-6.5, 6.5, -6.5, 6.5), lambda x, y: (np.maximum(abs(x), abs(y)) > 2.6) * 0.85, 0.055, 26, 22, "grass_mid", 0.7, 1.4, 0.03, 0.0024); f.grass(5000, (-14, 14, -14, 14), lambda x, y: (np.maximum(abs(x), abs(y)) > 6.4) * 0.9, 0.07, 16, 23, "grass_far", 0.9, 1.6, 0.07, 0.006)
+
+
 # ------------------------------------------------------------------ Mars
-ROCK = (0.14, 0.37)                                                 # middle of the rock, seen from the place where the dart lands
-def rock(x, y, name="bigrock"):
-    v, f = E.ico(5, 21, 0.10, 0.92); q = E.obj(name, E.mesh(name, v * 0.215, f, Q.dust(True, True), smooth=0), "ENV"); q.data.shade_smooth(); q.location = (x, y, 0.085); return q
+ROCK = (0.14, 0.37)                                                 # middle of the far rock, seen from the place where the dart lands
+HIDE = (1.50, 0.80)                                                 # the rock beside the machine
+def rock(x, y, name="bigrock", k=1.0, z=0.0):
+    v, f = E.ico(5, 21, 0.10, 0.92); q = E.obj(name, E.mesh(name, v * 0.215 * k, f, Q.dust(True, True), smooth=0), "ENV"); q.data.shade_smooth(); q.location = (x, y, 0.085 * k + z); return q
 
 
-@shot("ma1_mars", ev=0.5, noise=0.05, spp=14)
-def ma1_mars(o):
+@shot("ma1b_mars", ev=0.5, noise=0.05, spp=14, quick=[(101, 119, 4), (149, 168, 8), (169, 216, 4), (310, 322, 4)])
+def ma1b_mars(o):
     full = bpy.context.scene.cycles.samples                          # the grass is slow: fewer samples while it is there
-    CUT1, CUT2, FIRE, LAND_, CUT3 = 7.75, 10.0, 10.75, 14.1, 15.7; quick(); wv = Wave(); sky = Sky(EARTH, MARS); cam = E.camera(*NEAR_CAM, 9.0); cam.data.clip_start = 0.02; ex = Exposure(0.5, 0.45)
+    FIRE, LAND_, CUT = 6.2, 9.2, 11.25; quick(); wv = Wave(); sky = Sky(EARTH, MARS); cam = E.camera(*NEAR_CAM, 9.0); cam.data.clip_start = 0.02; ex = Exposure(0.5, 0.45); HX, HY = HIDE
+    # ---- his way beside the machine: in from the right, stops, sees us, round the rock, down behind it. (second, x, y), (second, yaw; 180 = towards the machine), (second, height)
+    way = path([(2.70, 2.95, 0.22), (3.50, 1.12, 0.22), (3.66, 1.00, 0.22), (4.20, 1.00, 0.22), (4.30, 0.97, 0.25), (4.55, 1.02, 0.78), (4.72, 1.17, 1.10), (4.98, HX - 0.02, HY + 0.33), (5.2, HX, HY + 0.33), (6.5, HX, HY + 0.33)]); yaw = path([(0, 180), (3.55, 180), (3.72, 196), (4.18, 196), (4.32, 92), (4.55, 78), (4.72, 30), (4.88, 2), (5.0, 2), (5.18, -118), (7, -118)]); low = path([(0, 0), (4.72, 0), (5.02, -0.28), (5.16, -0.28), (5.48, -0.010), (5.62, -0.020), (6.30, -0.020), (6.40, -0.12), (6.5, -0.01), (6.62, -0.01)])
+    XF, YF = X0 + 14 + ROCK[0] + 0.02, ROCK[1] + 0.27; HOPS, RUN0, RUN1 = 11, 6.50, 8.95                      # the shot frightens him: off he goes in long jumps, under the dart, to the next rock
+    def run(t): u = lin((t - RUN0) / (RUN1 - RUN0)); u = float(np.interp(u, (0, 0.1, 0.9, 1), (0, 0.055, 0.955, 1))); return HX + (XF - HX) * u, HY + 0.33 + (YF - HY - 0.33) * soft(u * 3), u * HOPS
     with Stage() as s1:
-        gr = Ground(EARTH, MARS, wv); f = gr.a; mars = gr.b; f.crumbs(30000, R=1.0, smax=0.011, stones=700, straws=500)
-        keep = E.horizon, E.far_grass; E.horizon, E.far_grass = (lambda **k: None), (lambda *a: None)
-        try: SH.meadow(f, clear=0.60, dense=1.7, film=True)
-        finally: E.horizon, E.far_grass = keep
-        O2.woods(h=11.0, haze=430.0, arc=(90, 60))
+        gr = Ground(EARTH, MARS, wv); f = gr.a; mars = gr.b; f.crumbs(42000, R=2.0, smax=0.011, stones=900, straws=600); field(f); O2.woods(h=11.0, haze=430.0, arc=(90, 60))
         for q in list(bpy.data.objects):
             if q.modifiers.get("scatter"): waved(q, wv, False, 0.9 if q.name.startswith("woods") else 0.45)
-        dry(wv); dry(wv, "grass_dry"); mt = skin("marsrock", wv, MARS, MARS, True); mt = Q.dust(True, True); waved(stones("rocks_near", mars, mt, 1500, (-2.5, 3.5, -1.6, 4.0), 0.004, 0.06, 12), wv, True); waved(stones("rocks_far", mars, mt, 1500, (-6, 34, -14, 30), 0.03, 0.42, 13, 1.2, 0.9, -1.9), wv, True); rk = rock(X0 + 14 + ROCK[0], ROCK[1], "rockfar"); mc = Machine()
+        trail = [tuple(way(q)) for q in np.arange(2.7, 5.0, 0.04)] + [(HX, HY), (HX + 0.15, HY), (HX - 0.15, HY)]
+        dry(wv); dry(wv, "grass_dry"); mt = Q.dust(True, True); waved(stones("rocks_near", mars, mt, 2000, (-3.0, 4.0, -2.3, 4.5), 0.004, 0.06, 12, free=trail), wv, True); waved(stones("rocks_far", mars, mt, 1500, (-6, 34, -14, 30), 0.03, 0.42, 13, 1.2, 1.3, -1.9), wv, True); rock(X0 + 14 + ROCK[0], ROCK[1], "rockfar"); near = rock(HX, HY, "rocknear", 1.05); mc = Machine()
     with Stage() as s2:
-        m2 = Land(MARS, seed=23, tracks=(), near=(0.9, 0.9)); b = Q.Moon.build(m2); b.name = "land2"; stones("rocks2", m2, Q.dust(True, True), 1100, (-3, 3, -1.2, 5), 0.003, 0.05, 31, 0.5); stones("rocks2far", m2, Q.dust(True, True), 260, (-14, 16, 3, 30), 0.03, 0.4, 32); rock(*ROCK); d2 = Q.dart_free(Matrix())
-    ln = Lens(); fl2 = ground(m2, -1.2, 1.2, -0.7, 0.9, 0.006); fl1 = ground(mars, 0.3, 3.2, -1.0, -0.1, 0.008); th = Throw(mc, BOW["mars"], FIRE, [(FIRE + 0.22, 0.0), (FIRE + 0.75, 0.13), (FIRE + 1.35, 0.60), (LAND_ - 0.5, 1.97), (LAND_, BOW["mars"].T - 0.035)]); side = Side(low=0.30); ts = np.linspace(th.t1, LAND_, 200); wide = follow(ts, [th.pos(q)[0] for q in ts], [th.pos(q)[2] for q in ts], 1.75, 17.6)
+        m2 = Land(MARS, seed=23, tracks=(), near=(0.9, 0.9), step=0.004); b = Q.Moon.build(m2); b.name = "land2"; stones("rocks2", m2, Q.dust(True, True), 1100, (-3, 3, -1.2, 5), 0.003, 0.05, 31, 0.5, free=False); stones("rocks2far", m2, Q.dust(True, True), 260, (-14, 16, 3, 30), 0.03, 0.4, 32, free=False); rock(*ROCK); d2 = Q.dart_free(Matrix())
+    ln = Lens(); fl1, fl2 = ground(mars, 0.3, 3.4, -0.4, 1.6, 0.01), ground(m2, -1.2, 1.2, -0.7, 0.9, 0.006); th = Throw(mc, BOW["mars"], FIRE, [(FIRE + 0.22, 0.0), (FIRE + 0.70, 0.13), (FIRE + 1.25, 0.62), (LAND_ - 0.5, 1.97), (LAND_, BOW["mars"].T - 0.035)]); side = Side(low=0.30); ts = np.linspace(th.t1, LAND_, 200); wide = follow(ts, [th.pos(q)[0] for q in ts], [th.pos(q)[2] for q in ts], 3.7, 18.6)
     lx = X0 + 14; lz = float(mars.z(lx, 0.0)) + 0.0175; air = th.at(LAND_ - 1e-4)
     def far_at(t):
         """the dart in the wide view: flies, drops the last bit, one small hop, lies still"""
         if t < LAND_: return th.at(t)
         a = t - LAND_; hop = 0.030 * math.sin(math.pi * lin((a - 0.05) / 0.25)); return air.lerp(T(lx, 0, lz + hop) @ dart_pose((0, 0, 0), -3), lin(a / 0.05))
-    tm = tmap((0, mc.e["fire0"] - 0.05), (1, mc.e["fire0"] - 0.05))
-    view = path([(0.0, *NEAR_CAM[0], *NEAR_CAM[1], 31), (0.6, *NEAR_CAM[0], *NEAR_CAM[1], 31), (2.4, 0.90, -2.35, 0.86, 0.30, 0.2, 0.36, 30), (3.9, 1.02, -2.12, 0.46, 0.56, -0.05, 0.285, 32), (7.75, 0.98, -1.98, 0.40, 0.58, -0.05, 0.275, 33)])
-    # ---- the Martian, first visit: his place, the way he looks (yaw, 180 = towards the machine), his pose
-    him = Actor("alien", "martian"); K0 = MBASE; STOP = 0.98
-    walk = path([(3.75, 1.92), (4.1, 1.78), (5.25, STOP + 0.03), (5.45, STOP), (6.9, STOP), (7.05, STOP - 0.05), (7.22, STOP + 0.10), (7.75, STOP + 1.7)]); yaw = path([(0, 200), (5.05, 200), (5.35, 208), (5.7, 208), (5.95, 216), (6.55, 216), (6.75, 202), (6.95, 200), (7.18, 372), (8, 372)])
-    act = Keys([(3.75, dict(head=(0, 4, 6), gaze=(1, 0.2, -0.1), lean=(0, 5, 0))), (4.6, dict(head=(0, -6, -14), gaze=(1, -0.2, 0.2))), (5.05, dict(head=(0, 4, 0), gaze=(1, 0, 0), lean=(0, 6, 0))), (5.30, dict(lean=(0, -13, 0), head=(0, -5, 0), wide=1.0, mouth=0.75, up=0.02, L=(0.06, 0.31, 0.50), R=(0.06, -0.31, 0.50)), pop), (5.78, dict(gaze=(1, 0.9, 0.0))), (6.02, dict(head=(0, 2, 56), lean=(0, -6, 6), gaze=(1, 0.1, 0.0), mouth=0.45), pop), (6.55, dict(head=(0, 2, 56), lean=(0, -5, 6), mouth=0.30, L=(0.02, 0.27, 0.30), R=(0.02, -0.27, 0.30))), (6.75, dict(head=(0, 0, 0), gaze=(1, 0, 0), mouth=0.6), pop), (6.95, dict(up=-0.06, lean=(0, 16, 0), L=(0.14, 0.20, 0.22), R=(0.14, -0.20, 0.22), mouth=1.0), brake), (7.2, dict(up=0.03, lean=(0, 24, 0), head=(0, -14, 0), L=(0.05, 0.36, 0.52), R=(0.05, -0.36, 0.52)))], MBASE)
-    way = np.array([walk(q)[0] for q in np.arange(0, 8, 1 / 96)]); gone = np.r_[0, np.cumsum(np.abs(np.diff(way)))] / GA; step = lambda t: float(np.interp(t, np.arange(0, 8, 1 / 96), gone)); SY = -0.42
-    run = [Grit("run%d" % j, (STOP + 0.02 + 0.02 * j + x, SY, 0.012), (-0.7, 0, 0.7), 1.0, 0.45, 260, 3.71, t_, 0.05, "#a9704c", (0.0018, 0.007), 40 + j, fl1, 0.03, 0.8) for j, (t_, x) in enumerate(((7.10, 0.0), (7.22, 0.10), (7.32, 0.25), (7.42, 0.52), (7.52, 0.85)))]
-    # ---- behind the rock (stage 2)
-    BX, BY = ROCK[0] + 0.02, ROCK[1] + 0.27; rise = Keys([(7.7, dict(gaze=(1, 0, 0))), (8.95, dict(head=(0, 0, -30), gaze=(1, -0.2, 0.1), wide=0.6)), (9.4, dict(head=(0, 2, -32), gaze=(1, -0.6, 0.05))), (9.62, dict(head=(0, 2, 18), gaze=(1, 0.3, 0.0)), pop), (15.6, dict(head=(0, 6, -10), gaze=(1, -0.1, -0.5), wide=0.8, mouth=0.4)), (16.4, dict(head=(0, 12, -4), wide=1.0)), (16.7, dict(head=(0, 12, 16), wide=0.6))], MBASE)
-    low = path([(7.7, -0.34), (8.70, -0.34), (9.05, -0.055), (9.40, -0.002), (9.98, -0.010), (10.0, -0.02), (15.7, -0.02), (16.05, 0.022), (16.75, 0.022), (17.0, 0.0), (30, 0)])
-    slide = [Grit("skid%d" % j, (BX - 0.20 + 0.08 * j, BY - 0.02, 0.02), (0.6, -0.2, 0.8), 1.0, 0.45, 260, 3.71, 8.02 + 0.06 * j, 0.10, "#a9704c", (0.0015, 0.0055), 60 + j, fl2, 0.05, 0.7) for j in range(3)]
-    dash = path([(7.75, -1.25, 0.30), (8.08, BX - 0.12, BY + 0.02), (8.16, BX, BY), (20, BX, BY)])
-    # ---- he comes out, one finger, gone
-    TX, TY = 0.200, 0.072; out = path([(16.85, BX, BY), (17.25, 0.42, 0.52), (17.70, 0.43, 0.32), (18.25, TX + 0.06, TY + 0.05), (18.45, TX, TY), (19.42, TX, TY), (19.62, TX + 0.10, TY - 0.02), (19.80, TX + 0.45, -0.03), (20.1, 2.3, -0.12)]); oyaw = path([(16.85, -20), (17.1, -55), (17.5, -95), (17.95, -125), (18.35, -147), (19.40, -147), (19.62, 4), (21, 4)])
-    och = Keys([(16.85, dict(head=(0, 10, 10), wide=0.6, mouth=0.2, L=(0.10, 0.12, 0.24), R=(0.10, -0.12, 0.24))), (17.6, dict(head=(0, 12, -36), gaze=(1, -0.3, -0.4), lean=(0, 6, 0))), (18.45, dict(head=(0, 16, 0), gaze=(1, 0, -0.4), lean=(0, 14, 0))), (18.62, dict(head=(0, 0, 40), gaze=(1, 0.3, 0), mouth=0.0, wide=0.3)), (18.86, dict(head=(0, 10, 0), gaze=(1, 0, -0.4), lean=(0, 24, 0), wide=0.7, point=1.0, R=(0.27, -0.04, 0.24), L=(0.17, 0.07, 0.32))), (19.06, dict(lean=(0, 34, 0), head=(0, 0, 0), R=(0.205, -0.02, 0.135))), (19.24, dict(wide=0.8, mouth=0.1)), (19.32, dict(lean=(0, -16, 0), head=(0, -8, 0), wide=1.0, mouth=1.0, up=0.0, point=0.0, L=(-0.02, 0.33, 0.55), R=(-0.02, -0.33, 0.55)), brake), (19.60, dict(lean=(0, 26, 0), head=(0, -14, 0)))], MBASE)
-    TW = 19.22; hop = lambda t: 0.055 * math.sin(math.pi * lin((t - TW - 0.03) / 0.34))              # he jumps
-    oway = np.array([out(q) for q in np.arange(16.8, 21, 1 / 96)]); ogone = np.r_[0, np.cumsum(np.linalg.norm(np.diff(oway, axis=0), axis=1))] / GA; ostep = lambda t: float(np.interp(t, np.arange(16.8, 21, 1 / 96), ogone))
-    flee = [Grit("flee%d" % j, (TX + x, TY - 0.03, 0.012), (-0.7, -0.1, 0.7), 1.0, 0.45, 420, 3.71, t_, 0.06, "#a9704c", (0.0014, 0.0060), 80 + j, fl2, 0.03, 0.8) for j, (t_, x) in enumerate(((19.60, 0.06), (19.70, 0.18), (19.80, 0.42)))]
-    puff = [Grit("puff", (0.05, 0.0, 0.02), (0.35, 0, 0.9), 1.15, 0.55, 700, 3.71, LAND_ + 1.05, 0.08, "#a9704c", (0.0012, 0.005), 90, fl2, 0.03, 0.25)]; zg = lambda x, y: float(fl2(x, y)); zd = zg(0, 0) + 0.0165
+    view = path([(0.0, *NEAR_CAM[0], *NEAR_CAM[1], 31), (0.3, *NEAR_CAM[0], *NEAR_CAM[1], 31), (2.7, 1.42, -3.45, 0.92, 0.52, 0.0, 0.42, 31), (6.0, 1.40, -3.35, 0.90, 0.54, 0.0, 0.42, 31), (7.0, 1.40, -3.35, 0.90, 0.54, 0.0, 0.42, 31)])
+    him = Actor("alien", "martian"); WILD = dict(lean=(0, 24, 0), head=(0, -14, 0), wide=1.0, mouth=1.0, L=(0.05, 0.36, 0.52), R=(0.05, -0.36, 0.52))
+    act = Keys([(2.70, dict(head=(0, 2, 8), gaze=(1, 0.2, 0.0), lean=(0, 7, 0))), (3.15, dict(head=(0, -4, -12), gaze=(1, -0.2, 0.2))), (3.50, dict(head=(0, 0, 0), gaze=(1, 0, 0.1), lean=(0, 8, 0))), (3.72, dict(lean=(0, -13, 0), head=(0, -5, 0), wide=1.0, mouth=0.75, up=0.02, L=(0.06, 0.31, 0.50), R=(0.06, -0.31, 0.50)), pop), (3.90, dict(gaze=(1, 0.8, 0.0))), (4.02, dict(head=(0, 0, 58), gaze=(1, 0.1, 0.05)), pop), (4.16, dict(head=(0, 0, 58))), (4.32, dict(WILD, up=-0.03), rush), (4.70, dict(WILD, up=0.02)), (4.84, dict(MBASE, lean=(0, 10, 0), wide=1.0)), (5.05, dict(MBASE, wide=0.7)), (5.62, dict(gaze=(1, 0.5, 0.05))), (5.76, dict(gaze=(1, -0.6, 0.05)), pop), (6.20, dict(gaze=(1, -0.6, 0.1))), (6.34, dict(wide=1.0, head=(0, -6, 0), gaze=(1, -0.5, 0.3)), pop), (6.5, dict(WILD, lean=(0, 6, 0)))], MBASE)
+    TT = np.arange(2.7, 6.6, 1 / 96); gone = np.r_[0, np.cumsum(np.linalg.norm(np.diff(np.array([way(q) for q in TT]), axis=0), axis=1))] / GA; step = lambda t: float(np.interp(t, TT, gone))
+    kick = [Grit("kick%d" % j, (*(way(t_) + np.array([0.0, -0.02])), 0.012), (0.1, -0.7, 0.6), 1.0, 0.45, 160, 3.71, t_ + 0.02, 0.05, "#a9704c", (0.0018, 0.007), 40 + j, fl1, 0.03, 0.8) for j, t_ in enumerate((4.24, 4.36, 4.48, 4.62, 4.78))]
+    for j in range(HOPS):
+        t_ = RUN0 + 0.02 if j == 0 else float(np.interp(j, [run(q)[2] for q in np.linspace(RUN0, RUN1, 300)], np.linspace(RUN0, RUN1, 300))); x, y, _ = run(t_); kick.append(Grit("hop%d" % j, (x, y, float(mars.z(x, y)) + 0.01), (-0.6, 0, 0.7), 1.5, 0.45, 110, 3.71, t_, 0.04, "#a9704c", (0.004, 0.015), 60 + j, None, 0.05, 0.9))
+    # ---- beside the dart (stage 2): over the rock, round it, one finger, gone
+    BX, BY = ROCK[0] + 0.02, ROCK[1] + 0.27; TX, TY = 0.200, 0.072; C0 = CUT; out = path([(C0 + 0.28, BX, BY), (C0 + 0.50, 0.42, 0.52), (C0 + 0.72, 0.43, 0.32), (C0 + 0.96, TX + 0.06, TY + 0.05), (C0 + 1.08, TX, TY), (C0 + 1.56, TX, TY), (C0 + 1.72, TX + 0.10, TY - 0.02), (C0 + 1.88, TX + 0.45, -0.03), (C0 + 2.15, 2.3, -0.12)]); oyaw = path([(C0, -88), (C0 + 0.20, -88), (C0 + 0.36, -35), (C0 + 0.58, -90), (C0 + 0.82, -125), (C0 + 1.04, -147), (C0 + 1.54, -147), (C0 + 1.72, 4), (C0 + 4, 4)])
+    och = Keys([(C0, dict(head=(0, 6, -10), gaze=(1, -0.1, -0.5), wide=0.8, mouth=0.4)), (C0 + 0.30, dict(head=(0, 10, 4), wide=0.6, mouth=0.2, L=(0.10, 0.12, 0.24), R=(0.10, -0.12, 0.24))), (C0 + 0.66, dict(head=(0, 12, -36), gaze=(1, -0.3, -0.4), lean=(0, 6, 0))), (C0 + 1.06, dict(head=(0, 10, 0), gaze=(1, 0, -0.4), lean=(0, 20, 0), wide=0.7, point=1.0, R=(0.27, -0.04, 0.24), L=(0.17, 0.07, 0.32))), (C0 + 1.28, dict(lean=(0, 34, 0), head=(0, 0, 0), R=(0.205, -0.02, 0.135))), (C0 + 1.38, dict(wide=0.8, mouth=0.1)), (C0 + 1.47, dict(lean=(0, -16, 0), head=(0, -8, 0), wide=1.0, mouth=1.0, point=0.0, L=(-0.02, 0.33, 0.55), R=(-0.02, -0.33, 0.55)), brake), (C0 + 1.72, dict(lean=(0, 26, 0), head=(0, -14, 0)))], MBASE)
+    TW = C0 + 1.36; hop = lambda t: 0.055 * math.sin(math.pi * lin((t - TW - 0.03) / 0.30)); OT = np.arange(C0, C0 + 3, 1 / 96); oway = np.array([out(q) for q in OT]); ogone = np.r_[0, np.cumsum(np.linalg.norm(np.diff(oway, axis=0), axis=1))] / GA; ostep = lambda t: float(np.interp(t, OT, ogone))
+    flee = [Grit("flee%d" % j, (TX + x, TY - 0.03, 0.012), (-0.7, -0.1, 0.7), 1.0, 0.45, 420, 3.71, C0 + t_, 0.06, "#a9704c", (0.0014, 0.0060), 80 + j, fl2, 0.03, 0.8) for j, (t_, x) in enumerate(((1.70, 0.06), (1.79, 0.18), (1.88, 0.42)))]; zg = lambda x, y: float(fl2(x, y)); zd = zg(0, 0) + 0.0165
     tail2 = lambda t: d2at(t) @ Vector((0.160, 0, 0)); lay = [(-0.10 - 0.16 * j, 0.05 * math.sin(j * 0.9) * min(1, j / 3) + 0.012 * j) for j in range(1, 20)]
     def d2at(t): a = t - TW; k = math.exp(-7 * a) * math.sin(38 * a) if 0 < a < 0.7 else 0; return T(0, 0, zd + (0.020 * math.sin(math.pi * lin(a / 0.16)) if 0 < a < 0.16 else 0)) @ R("Z", -7 + 7 * k) @ R("X", 13 * k) @ dart_pose((0, 0, 0), -3)
-    cam2 = path([(7.7, 0.02, -1.62, 0.40, 0.06, 0.30, 0.175, 40), (10.0, 0.05, -1.42, 0.37, 0.09, 0.30, 0.19, 42), (10.1, -0.06, -1.30, 0.34, 0.10, 0.12, 0.185, 38), (15.6, -0.06, -1.30, 0.34, 0.10, 0.12, 0.185, 38), (17.7, 0.0, -1.24, 0.31, 0.13, 0.08, 0.182, 38), (18.75, 0.07, -0.98, 0.24, 0.125, 0.04, 0.170, 38), (19.25, 0.07, -0.96, 0.24, 0.125, 0.04, 0.190, 37), (19.75, 0.06, -1.06, 0.25, 0.15, 0.05, 0.195, 37), (21.0, 0.03, -1.10, 0.25, 0.12, 0.05, 0.165, 38)])
+    cam2 = path([(C0, -0.02, -1.27, 0.33, 0.115, 0.10, 0.182, 38), (C0 + 0.3, -0.01, -1.24, 0.32, 0.12, 0.09, 0.182, 38), (C0 + 1.1, 0.07, -1.02, 0.25, 0.125, 0.04, 0.172, 38), (C0 + 1.45, 0.07, -1.00, 0.24, 0.125, 0.04, 0.190, 37), (C0 + 2.0, 0.05, -1.08, 0.25, 0.13, 0.05, 0.180, 37), (C0 + 3.0, 0.03, -1.10, 0.25, 0.12, 0.05, 0.165, 38)]); lids = lambda t, w: max([0.0] + [1 - abs(t - q) / 0.08 for q in w if abs(t - q) < 0.08])
     def fr(i):
-        t = i / FPS; bpy.context.scene.cycles.samples = min(full, 9) if t < 3.4 else full; two = CUT1 <= t < CUT2 or t >= CUT3; r = spread(t, 0.7, 3.6); wv.set(r if not two else 1e4); p = up(t, 2.45, 3.75, lin); sky.set(p); ex.set(up(t, 0.8, 3.5)); s1.show(not two); s2.show(two); ln.show(False); cam.data.dof.use_dof = True; cam.data.shift_y = 0.0
-        for q in run + slide + flee + puff: drop(q.name)
+        t = i / FPS; two = t >= CUT
+        if float(i).is_integer(): bpy.context.scene.cycles.samples = min(full, 9) if t < 2.5 else full      # film.py sets them itself for the blended pictures
+        r = spread(t, 0.30, 2.65); wv.set(r if not two else 1e4); p = up(t, 1.65, 2.75, lin); sky.set(p); ex.set(up(t, 0.4, 2.5)); s1.show(not two); s2.show(two); ln.show(False); cam.data.dof.use_dof = True; cam.data.shift_y = 0.0
+        for q in kick + flee: drop(q.name)
         if not two:
-            gr.set(r); mc.at(th.m(t)); moving(mc.d.root, i, far_at)
-            if t < CUT1:
-                a = view(t); put(cam, a[:3], a[3:6], a[6], 9.0, (0.35, -0.2, 0.3)); him.hide()
-                if t >= 3.75:
-                    q = blink(act(t), t, (4.35, 6.38)) if False else act(t); q["lid"] = max([0.0] + [1 - abs(t - w) / 0.08 for w in (4.42, 6.32) if abs(t - w) < 0.08]); q = stride(q, step(t)) if t < 5.4 or t > 7.05 else q; x = walk(t)[0]; mart(him, q, T(x, SY, float(fl1(x, SY)) + 0.001) @ R("Z", yaw(t)[0]) @ S(GA))
-                for q in run: q.set(t)
+            gr.set(r); mc.at(th.m(t)); moving(mc.d.root, i, far_at); g = up(r, 1.3, 3.0); near.scale = (1, 1, max(g, 1e-3)); near.location.z = 0.089 * g - 0.30 * (1 - g); near.hide_render = g < 0.01; W = wide(t); a = view(t); v = up(t, FIRE - 0.05, FIRE + 0.65); side.set(cam, W, v, (tuple(a[:3]), tuple(a[3:6]), a[6]))
+            if v == 0: cam.data.dof.aperture_fstop = 11.0; cam.data.dof.focus_distance = (Vector((0.4, 0.0, 0.35)) - cam.location).length
+            if t < 2.7: him.hide()
+            elif t < RUN0:
+                q = act(t); q["lid"] = lids(t, (3.30, 5.68, 6.05)); q = stride(q, step(t)) if t < 3.62 or 4.22 < t < 4.95 else q; x, y = way(t); mart(him, q, T(x, y, float(fl1(x, y)) + 0.001 + low(t)[0]) @ R("Z", yaw(t)[0]) @ S(GA))
             else:
-                W = wide(t); side.set(cam, W, up(t, FIRE - 0.10, FIRE + 0.65), NEAR_CAM); peek = dict(MBASE, head=(0, 0, -30), wide=0.7); mart(him, peek, T(X0 + 14 + BX, BY, -0.01) @ R("Z", -140) @ S(GA)); g = up(t, th.t1 + 1.20, th.t1 + 1.5, pop) * (1 - up(t, LAND_ - 0.95, LAND_ - 0.65))
+                x, y, u = run(t); c = u % 1.0; hi = math.sin(math.pi * c); e = up(t, RUN1 - 0.04, RUN1 + 0.12); sp = math.cos(math.pi * int(u)) * math.sin(math.pi * c); q = dict(MBASE, **WILD); q.update(fL=(0.03 + 0.20 * sp, 0.08, 0.05 * hi), fR=(0.03 - 0.20 * sp, -0.08, 0.05 * hi), up=0.03 * hi, L=(0.05 - 0.15 * sp, 0.34, 0.50), R=(0.05 + 0.15 * sp, -0.34, 0.50)); peek = dict(MBASE, head=(0, 0, -30), wide=0.7); q = {k: mix(q[k], peek[k], e) for k in q}
+                mart(him, q, T(x, y, float(mars.z(x, y)) + 0.30 * hi * (1 if 0 < u < HOPS else 0) - 0.01 - 0.10 * math.sin(math.pi * lin((t - RUN1) / 0.45))) @ R("Z", -2 - 138 * e if t > RUN0 + 0.12 else -118 + 116 * up(t, RUN0, RUN0 + 0.12)) @ S(GA)); g = up(t, th.t1 + 1.05, th.t1 + 1.35, pop) * (1 - up(t, LAND_ - 0.70, LAND_ - 0.42))
                 if g > 0.02: x, y, _ = seen_now(cam, th.pos(t)); ln.set(cam, (min(x, 0.90) - 0.02, min(y + 0.20, 0.57)), BOW["mars"].angle(th.f(t)), 0.066 * g, SKYCOL[MARS])
+            for q in kick:
+                if q.t.min() <= t < q.t.min() + 1.6: q.set(t)
             thin("rope", th.rope(t) if t < LAND_ else th.fallen(t, LAND_, mars, far_at(t)), cam)
         else:
-            a = cam2(t); put(cam, a[:3], a[3:6], a[6], 8.0, (0.12, 0.10 if t > 17.4 else 0.35, 0.2)); drop("rope"); vis = t >= CUT3
-            for q in d2.root.children_recursive: q.hide_render = not vis
-            if vis:
-                a = t - TW; k = math.exp(-5 * a) * abs(math.sin(24 * a)) if 0 < a < 0.8 else 0; d2.pose(leg=26 * k, augL=-220 * soft(a / 0.5), augR=220 * soft(a / 0.5)); d2.root.parent.matrix_basis = d2at(t); tl = tail2(t); thin("rope", [tl, tl + Vector((-0.02, 0.0, -0.004))] + [(x, y, zg(x, y) + 0.0012) for x, y in smooth(lay)], cam, 2.2)
-                for q in puff + flee: q.set(t)
-            else:
-                for q in slide: q.set(t)
-            if t < 16.85:
-                x, y = dash(t) if t < 9 else (BX, BY); q = rise(t); q["lid"] = max([0.0] + [1 - abs(t - w) / 0.08 for w in (9.80, 16.12, 16.55) if abs(t - w) < 0.08])
-                if t < 8.18: q = stride(dict(q, lean=(0, 26, 0), head=(0, -14, 0), wide=1, mouth=1, L=(0.05, 0.36, 0.5), R=(0.05, -0.36, 0.5)), (t - 7) * 3.8 / GA); mart(him, q, T(x, y, zg(x, y)) @ R("Z", 12) @ S(GA))
-                else: mart(him, q, T(x, y, (zg(BX, BY) + low(t)[0]) if t > 8.7 else -0.34 * brake((t - 8.16) / 0.12)) @ R("Z", -90 if t > 8.6 else 0) @ S(GA))
-            elif t < 20.1:
-                x, y = out(t); q = och(t); q = stride(q, ostep(t), 0.09 if t < 19 else 0.12) if t < 18.4 or t > 19.62 else q; k = up(t, 18.86, 19.10) * (1 - up(t, 19.24, 19.30))
+            a = cam2(t); put(cam, a[:3], a[3:6], a[6], 8.0, (0.12, 0.10 if t > C0 + 0.8 else 0.25, 0.2)); a = t - TW; k = math.exp(-5 * a) * abs(math.sin(24 * a)) if 0 < a < 0.8 else 0; d2.pose(leg=26 * k, augL=-220 * soft(a / 0.5), augR=220 * soft(a / 0.5)); d2.root.parent.matrix_basis = d2at(t); tl = tail2(t); thin("rope", [tl, tl + Vector((-0.02, 0.0, -0.004))] + [(x, y, zg(x, y) + 0.0012) for x, y in smooth(lay)], cam, 2.2)
+            for q in flee: q.set(t)
+            if t < C0 + 2.15:
+                x, y = out(t); q = och(t); q = stride(q, ostep(t), 0.09 if t < C0 + 1.3 else 0.12) if C0 + 0.28 < t < C0 + 1.06 or t > C0 + 1.70 else q; k = up(t, C0 + 1.08, C0 + 1.26) * (1 - up(t, TW + 0.01, TW + 0.07))
                 if k:                                                       # the finger really meets the soft nose
                     Rm = T(x, y, zg(x, y)) @ R("Z", oyaw(t)[0]) @ S(GA); tp = Rm.inverted() @ (d2at(t) @ Vector((0.001, 0.0, -0.002))); sh = T(0, 0, 0.20 + q["up"]) @ R("Y", q["lean"][1]) @ Vector((0, -0.10, 0.20)); h = tp - (tp - sh).normalized() * 0.135; q["R"] = tuple(u + (v - u) * k for u, v in zip(q["R"], h))
-                q["lid"] = max([0.0] + [1 - abs(t - w) / 0.08 for w in (18.14, 18.72) if abs(t - w) < 0.08]); mart(him, q, T(x, y, zg(min(x, 1.1), y) + hop(t)) @ R("Z", oyaw(t)[0]) @ S(GA))
+                q["lid"] = lids(t, (C0 + 0.14, C0 + 0.92)); mart(him, q, T(x, y, zg(min(x, 1.1), y) + hop(t) + 0.022 * (1 - up(t, C0 + 0.28, C0 + 0.45))) @ R("Z", oyaw(t)[0]) @ S(GA))
             else: him.hide()
     def marks(i):
-        t = i / FPS; m = dict(rover=(0.0, -0.1, 0.0), rovertop=(0.15, 0, 0.75), dart=(0, 0, 0.0))
-        if FIRE <= t < CUT3: bows(m, ("earth", "mars")); metres(m, 14); m["dart"] = tuple(th.pos(t))
+        t = i / FPS; m = dict(rover=(-0.35, -0.1, 0.0), rovertop=(-0.25, 0, 1.05), dart=(0, 0, 0.0))
+        if FIRE <= t < CUT: bows(m, ("earth", "mars")); metres(m, 14); m["dart"] = tuple(th.pos(t))
         return m
     fr.marks = marks; return fr
 
@@ -407,75 +408,24 @@ def stars(c, t, n=5, r=0.13, s=1.0, sp=1.5):
         a = 2 * math.pi * (i / n) + sp * t * 2; z = s * (0.030 if i % 2 else 0.024); p = (c[0] + r * math.cos(a), c[1] + r * 0.8 * math.sin(a), c[2] + 0.022 * math.sin(a * 2 + i)); k = Kit("star%d" % i, T(*p) @ R("Z", 25 * math.sin(t * 3 + i)) @ R("X", 90) @ R("Z", 60 * t + 30 * i)); k.prism([((z if j % 2 == 0 else z * 0.45) * math.cos(math.pi * j / 5 + math.pi / 2), (z if j % 2 == 0 else z * 0.45) * math.sin(math.pi * j / 5 + math.pi / 2)) for j in range(10)], 0.008, st)
 
 
-@shot("mo5_far", ev=0.3, noise=0.05, spp=14)
-def mo5_far(o):
-    FIRE, CUT, HIT, DOWN = 4.25, 9.4, 17.2, 19.55; quick(); wv = Wave(); sky = Sky(MARS, MOON); cam = E.camera(*NEAR_CAM, 9.0); cam.data.clip_start = 0.02; ex = Exposure(0.45, 0.15); bm = BOW["moon"]
-    with Stage() as s1:
-        gr = Ground(MARS, MOON, wv); red, grey = gr.a, gr.b; mr, mg = Q.dust(True, True), Q.dust(False, True); waved(stones("rocks_near", red, mr, 1500, (-2.5, 3.5, -1.6, 4.0), 0.004, 0.06, 12), wv, False); waved(stones("rocks_far", red, mr, 1500, (-6, 34, -14, 30), 0.03, 0.42, 13, 1.2, 0.9, -1.9), wv, False)
-        waved(stones("rocks_near2", grey, mg, 1300, (-2.5, 3.5, -1.6, 4.0), 0.003, 0.055, 22), wv, True); waved(stones("rocks_far2", grey, mg, 1500, (-6, 40, -20, 34), 0.03, 0.45, 25, 1.2, 0.9, -1.9), wv, True); mc = Machine()
-    with Stage() as s2:
-        m2 = Land(MOON, seed=9, tracks=(), near=(1.0, 0.9), craters=[(1.5, 2.2, 0.6, 0.12), (-0.8, 1.6, 0.35, 0.07), (-0.35, -0.85, 0.17, 0.03), (-3.5, 5.0, 1.4, 0.26), (4.5, 7.0, 2.0, 0.35), (0.0, 13.0, 3.0, 0.5)]); b = Q.Moon.build(m2); b.name = "land2"; stones("rocks2", m2, mg, 1000, (-3, 3, -1.2, 5), 0.003, 0.05, 8, 0.8); stones("rocks2far", m2, mg, 260, (-14, 16, 3, 30), 0.03, 0.4, 32); d2 = Q.dart_free(Matrix())
-    ln = Lens(); fl = ground(m2, -1.4, 1.4, -0.8, 0.8, 0.006); zf = lambda x, y: float(fl(x, y)); th = Throw(mc, bm, FIRE, [(FIRE + 0.22, 0.0), (FIRE + 0.75, 0.13), (FIRE + 1.35, 0.62), (CUT, bm.T * 0.76)]); side = Side(low=0.27); ts = np.linspace(th.t1, CUT, 200); wide = follow(ts, [th.pos(q)[0] * (1 + 0.42 * soft((q - FIRE - 1.2) / 2.2)) for q in ts], [th.pos(q)[2] for q in ts], 1.75, 38.5, room=0.115, low=0.27)
-    # ---- the man
-    him = Actor("astronaut", "him"); YAW = 215; A0 = (0.10, 0.0); root = lambda t: T(A0[0], A0[1], zf(*A0) - 0.003) @ R("Z", YAW) @ S(G3_)
+MAN = (X0 + 31.5, 0.0, 215.0)                                       # he lies here (place, yaw; G3 * BIG), the same as in mo6_whack: the dart comes down on this place
+@shot("mo5b_far", ev=0.3, noise=0.05, spp=14, quick=[(89, 108, 8)])
+def mo5b_far(o):
+    FIRE, END = 3.7, 10.0; quick(); wv = Wave(); sky = Sky(MARS, MOON); cam = E.camera(*NEAR_CAM, 9.0); cam.data.clip_start = 0.02; ex = Exposure(0.45, 0.15); bm = BOW["moon"]
+    gr = Ground(MARS, MOON, wv); red, grey = gr.a, gr.b; mr, mg = Q.dust(True, True), Q.dust(False, True); back = [(0.15 - 0.34 * q, q, 0.35 + 0.07 * q) for q in np.arange(1.5, 34, 0.7)]; waved(stones("rocks_near", red, mr, 2000, (-3.0, 4.0, -2.3, 4.5), 0.004, 0.06, 12), wv, False); waved(stones("rocks_far", red, mr, 1500, (-6, 34, -14, 30), 0.03, 0.42, 13, 1.2, 1.3, -1.9), wv, False)
+    waved(stones("rocks_near2", grey, mg, 1800, (-3.0, 4.0, -2.3, 4.5), 0.003, 0.055, 22, free=back), wv, True); waved(stones("rocks_far2", grey, mg, 1500, (-9, 40, -20, 34), 0.03, 0.45, 25, 1.2, 1.3, -1.9, free=back), wv, True); mc = Machine()
+    ln = Lens(); th = Throw(mc, bm, FIRE, [(FIRE + 0.22, 0.0), (FIRE + 0.70, 0.13), (FIRE + 1.25, 0.62), (END, bm.T * 0.88)]); side = Side(low=0.27); ts = np.linspace(th.t1, END, 240); wide = follow(ts, [th.pos(q)[0] * (1 + 0.42 * soft((q - FIRE - 1.1) / 2.2)) for q in ts], [th.pos(q)[2] for q in ts], 3.7, 38.5, room=0.115, low=0.27); him = Actor("astronaut", "him")
     LIE = dict(hip=(-0.40, 0, 0.40), lean=(0, -86, 0), head=(0, -2, 38), gaze=(1, 0, 0), fL=(0, 0.17, 0), fR=(0, -0.17, 0), kL=(0.3, 0.2, 1), kR=(0.3, -0.2, 1), L=(-0.74, 0.52, 0.12), R=(-0.74, -0.52, 0.12), eL=(0, 1, 0), eR=(0, -1, 0), helmet=True, lid=0.55, brow=0, mouth=0.0)
-    SIT = dict(hip=(-0.40, 0, 0.17), lean=(0, -4, 0), L=(-0.44, 0.46, 0.20), R=(-0.44, -0.46, 0.20)); STAND = dict(hip=(0, 0, 0.47), lean=(0, 0, 0), head=(0, 0, 18), kL=(1, 0.15, 0), kR=(1, -0.15, 0)); HIPS = dict(L=(0.03, 0.40, 0.45), R=(0.03, -0.40, 0.45), eL=(-0.5, 1, 0.1), eR=(-0.5, -1, 0.1))
-    ky = [(9.4, LIE), (9.95, dict(lid=0.95)), (10.2, dict(lid=0.10, gaze=(1, 0.25, 0.1), brow=8), pop), (10.55, dict(gaze=(1, -0.3, 0.0))), (10.75, dict(head=(0, 14, 24), gaze=(1, 0, -0.1), lean=(0, -80, 0))), (11.45, dict(SIT, lean=(0, 10, 0), head=(0, 6, 18), hip=(-0.40, 0, 0.17), brow=2)), (11.75, dict(lean=(0, -4, 0), head=(0, -2, 20))), (12.0, dict(R=(-0.30, -0.43, 0.94), eR=(0, -1, -0.4), head=(0, 4, 30), gaze=(1, 0.5, 0.25), brow=-6)), (13.05, dict(R=(-0.30, -0.43, 0.94), head=(0, 4, 4), gaze=(1, -0.5, 0.25))),
-          (13.35, dict(R=(-0.05, -0.30, 0.36), L=(-0.05, 0.30, 0.36), head=(0, 0, 14), gaze=(1, 0, 0), lean=(0, 24, 0), hip=(-0.36, 0, 0.19))), (13.75, dict(hip=(-0.13, 0, 0.27), lean=(0, 42, 0), head=(0, -20, 0), L=(0.20, 0.20, 0.42), R=(0.20, -0.20, 0.42))), (14.35, dict(STAND, L=(0.10, 0.44, 0.60), R=(0.10, -0.44, 0.60), hip=(0, 0, 0.485)), pop), (14.6, dict(lean=(0, 12, 0), head=(0, 18, 16), gaze=(1, 0, -0.35), hip=(-0.02, 0, 0.46), L=(0.16, 0.34, 0.45), R=(0.16, -0.34, 0.45))), (15.75, dict(lean=(0, 12, 0))),
-          (16.1, dict(HIPS, lean=(0, -6, 0), head=(0, -8, 26), gaze=(1, 0, 0.05), hip=(0, 0, 0.475), brow=-12, mouth=0.25, lid=0.30)), (16.55, dict(lean=(0, -8, 0), head=(0, -11, 28), gaze=(1, -0.1, 0.05))), (16.86, dict(lean=(0, -7, 0), head=(0, -10, 24), gaze=(1, -0.7, 0.28))), (16.98, dict(head=(0, -9, -14), gaze=(1, -0.1, 0.12), wide=1.0, lid=0.0, brow=26, browz=0.03, mouth=0.9, L=(0.10, 0.52, 0.72), R=(0.10, -0.52, 0.72), eL=(0, 1, -0.6), eR=(0, -1, -0.6)), pop), (HIT, dict(lean=(0, -8, 0))),
-          (HIT + 0.09, dict(lean=(0, -20, 0), head=(0, -24, -14), gaze=(1, 0.02, 0.05), cross=0.17, hip=(-0.03, 0, 0.47), L=(0.22, 0.54, 0.90), R=(0.22, -0.54, 0.96), mouth=0.6), brake), (HIT + 0.55, dict(lean=(0, -11, 4), head=(0, 6, 22), L=(0.05, 0.60, 0.62), R=(0.08, -0.60, 0.72), lid=0.35, mouth=0.25, brow=6)), (HIT + 0.95, dict(lean=(0, -17, -4), head=(0, -8, 30), lid=0.5, L=(0.10, 0.60, 0.80), R=(0.05, -0.60, 0.62))),
-          (DOWN, dict(LIE, head=(0, -6, 38), lid=0.5, mouth=0.3, brow=4, wide=0.0, cross=0.17, fL=(0.0, 0.17, 0.16), fR=(0.0, -0.17, 0.22), L=(-0.70, 0.60, 0.28), R=(-0.70, -0.60, 0.28)), rush), (DOWN + 0.22, dict(hip=(-0.40, 0, 0.425), lean=(0, -83, 0), head=(0, 4, 40), fL=(0.0, 0.17, 0.08), fR=(0.0, -0.17, 0.12)), brake), (DOWN + 0.62, dict(LIE, cross=0.17, lid=0.38, mouth=0.2)), (21.3, dict()), (21.75, dict(R=(-0.72, -0.34, 0.80), eR=(0, -1, 0.3))), (22.25, dict(R=(-0.70, -0.36, 0.82))), (22.6, dict(R=(-0.74, -0.52, 0.12), lid=0.95), rush)]
-    keys = Keys(ky, dict(helmet=True))
-    def pose(t):
-        p = dict(keys(t)); b = math.sin(t * 2.6); q = max(0.0, 1 - abs(t - HIT - 0.4) / 0.9)
-        if t < HIT: p["hip"] = (p["hip"][0], p["hip"][1], p["hip"][2] + 0.004 * b); p["lean"] = (p["lean"][0] + 0.6 * math.sin(t * 1.7), p["lean"][1] + 0.7 * b, p["lean"][2])
-        s = up(t, 11.95, 12.1) * (1 - up(t, 12.95, 13.1)); w = math.sin((t - 12.0) * 2 * math.pi * 3.1); p["R"] = (p["R"][0] + 0.06 * s * w, p["R"][1], p["R"][2] + 0.05 * s * w)
-        for sg, n, t0 in ((1, "L", 14.62), (-1, "R", 14.76)):                      # pats his legs and his front clean
-            for j in range(4):
-                a = (t - t0 - 0.28 * j) / 0.26
-                if 0 < a < 1: k = math.sin(math.pi * a); tg = ((0.17, sg * 0.24, 0.30), (0.33, sg * 0.14, 0.66))[j % 2]; p[n] = tuple(u + (v - u) * k for u, v in zip(p[n], tg))
-        return blink(p, t, (11.0, 12.45, 13.6, 14.45, 16.32))
-    q = pose(HIT); him.set(q, root(HIT)); C_ = root(HIT) @ him.k.H @ Vector((0, 0, 0.265)); IN = -31.0; di = Vector((math.cos(math.radians(IN)), 0, math.sin(math.radians(IN)))); aim = (-di + Vector((0, -0.22, 0))).normalized(); NOSE = C_ + aim * 0.374 * G3_; him.hide(); print("nose meets the visor at", NOSE[:])
-    MID = NOSE - di * 0.080; VIN = 3.3; GM = 1.62; v1 = Vector((-0.235, -0.13, 0.42)); zr = 0.0165; land = lambda: 0
-    ta = (v1.z + math.sqrt(v1.z ** 2 + 2 * GM * (MID.z - zf(MID.x - 0.4, -0.1) - zr))) / GM; P1 = MID + v1 * ta; P1.z = zf(P1.x, P1.y) + zr; print("dart falls for", ta, "to", P1[:])
-    def dart2(t):
-        a = t - HIT
-        if a < 0: return dart_pose(MID + di * VIN * a - Vector((0, 0, GM * a * a / 2)), IN)
-        if a < 0.06: return dart_pose(MID + di * 0.012 * math.sin(math.pi * a / 0.06), IN)
-        b = a - 0.06
-        if b < ta: p = MID + v1 * b - Vector((0, 0, GM * b * b / 2)); return T(*p) @ R("Z", 25 * b / ta) @ R("Y", 180 - (IN + (360 + 28) * b / ta)) @ R("X", 180) @ T(-0.080, 0, 0)
-        c = min((b - ta) / 0.45, 1); h = 0.028 * math.sin(math.pi * c) * (1 - 0.2 * c); return T(P1.x - 0.05 * brake(c), P1.y - 0.01 * c, P1.z + h) @ R("Z", 25 + 8 * soft(c)) @ R("Y", 180 - (-3 + 5 * math.sin(math.pi * c))) @ R("X", 180) @ T(-0.080, 0, 0)
-    TR0 = HIT - 0.6; tail = lambda t: np.array(dart2(t) @ Vector((0.160, 0, 0))); t0 = tail(TR0); back = np.array(-di); st = [t0 + back * 2.2 * u for u in np.linspace(0, 1, 60)]; far0 = tail(HIT) + back * 2.2
-    def ends(t):
-        q = t + TR0; a = max(q - HIT, 0)
-        if q < HIT: return tail(q), tail(q) + back * 2.2
-        z = max(far0[2] + 0.1 * a - GM * a * a / 2, 0.01); return tail(q), np.array([far0[0], far0[1], z])
-    rp = A_.Rope(st, 2.25, ends, 23 - TR0, GM, fl, 0.0, r=0.0014, n=60, stiff=0.10)
-    grit = [Grit("pat%d" % j, tuple(root(0) @ Vector(q)), (-0.75, -0.55, 0.35), 0.34, 0.6, 90, GM, t_, 0.04, "#a19d97", (0.0010, 0.0030), 20 + j, fl, 0.012) for j, (t_, q) in enumerate(((14.75, (0.17, 0.24, 0.36)), (14.89, (0.17, -0.24, 0.36)), (15.03, (0.34, 0.14, 0.68)), (15.17, (0.34, -0.14, 0.68)), (15.31, (0.17, 0.24, 0.36)), (15.45, (0.17, -0.24, 0.36))))]
-    w0 = root(0) @ Vector((-0.75, 0, 0.0)); w1 = root(0) @ Vector((-1.15, 0, 0.0)); grit += [Grit("fall%d" % j, (q.x, q.y, zf(q.x, q.y) + 0.004), (dx, dy, 0.55), 0.62, 0.50, 420, GM, DOWN - 0.03 + 0.02 * j, 0.06, "#8f8b85", (0.0012, 0.0048), 50 + j, fl, 0.05) for j, (q, dx, dy) in enumerate(((w0, 0.2, -0.9), (w1, 0.8, -0.3), (w0, -0.5, -0.7), (w1, 0.3, 0.8)))]; grit += [Grit("dartdust", (P1.x, P1.y, zf(P1.x, P1.y)), (0, 0, 1), 0.33, 0.7, 160, GM, HIT + 0.06 + ta, 0.03, "#8f8b85", (0.001, 0.003), 70, fl, 0.05), Grit("rise", tuple(root(0) @ Vector((-0.45, -0.2, 0.05))), (0, -0.5, 0.5), 0.3, 0.6, 140, GM, 13.45, 0.1, "#8f8b85", (0.001, 0.003), 71, fl, 0.05)]
-    cam2 = path([(9.4, -0.05, -1.72, 0.44, 0.20, 0.0, 0.165, 48), (11.0, -0.06, -1.72, 0.40, 0.18, 0.0, 0.185, 48), (13.9, -0.10, -1.78, 0.36, 0.04, 0.0, 0.250, 48), (17.0, -0.12, -1.66, 0.36, -0.03, 0, 0.275, 47), (18.3, -0.10, -1.70, 0.37, 0.02, 0, 0.255, 46), (19.8, -0.06, -1.66, 0.42, 0.12, 0, 0.185, 46), (23.0, -0.04, -1.55, 0.44, 0.12, 0, 0.185, 46)])
-    lying = Actor("astronaut", "afar")
-    view = path([(0.0, *NEAR_CAM[0], *NEAR_CAM[1], 31), (0.4, *NEAR_CAM[0], *NEAR_CAM[1], 31), (2.0, 0.90, -2.35, 0.80, 0.28, 0.2, 0.37, 30), (3.6, *NEAR_CAM[0], *NEAR_CAM[1], 31), (5.0, *NEAR_CAM[0], *NEAR_CAM[1], 31)])
+    view = path([(0.0, *NEAR_CAM[0], *NEAR_CAM[1], 31), (0.3, *NEAR_CAM[0], *NEAR_CAM[1], 31), (1.8, 1.30, -3.45, 0.95, 0.05, 0.0, 0.50, 30), (3.4, 1.20, -3.25, 0.85, 0.05, -0.03, 0.49, 31), (5.0, 1.20, -3.25, 0.85, 0.05, -0.03, 0.49, 31)])
     def fr(i):
-        t = i / FPS; two = t >= CUT; r = spread(t, 0.45, 3.0); wv.set(r if not two else 1e4); p = up(t, 1.95, 3.1, lin); sky.set(p, -58.0 if two else 0.0); ex.set(up(t, 0.6, 3.0)); s1.show(not two); s2.show(two); ln.show(False); cam.data.dof.use_dof = True; cam.data.shift_y = 0.0
-        for q in grit: drop(q.name)
-        for j in range(6): drop("star%d" % j)
-        if not two:
-            gr.set(r); mc.at(th.m(t)); moving(mc.d.root, i, th.at); him.hide(); a = view(t); W = wide(t); side.set(cam, W, up(t, FIRE - 0.10, FIRE + 0.65), (tuple(a[:3]), tuple(a[3:6]), a[6])); g = up(t, th.t1 + 0.55, th.t1 + 0.9, pop)
-            if t < FIRE - 0.1: cam.data.dof.focus_distance = (Vector((0.1, -0.1, 0.35)) - cam.location).length
-            if t > FIRE + 1: him.set(dict(LIE), T(X0 + 31.4 + A0[0], 0, float(grey.z(X0 + 31.5, 0.0))) @ R("Z", YAW) @ S(G3_))
-            if g > 0.02: x, y, _ = seen_now(cam, th.pos(t)); ln.set(cam, (x - 0.075 - 0.055 * up(t, 7.6, 9.2), max(y - 0.20, 0.135)), bm.angle(th.f(t)), 0.066 * g, SKYCOL[MOON])
-            thin("rope", th.rope(t), cam)
-        else:
-            a = cam2(t); put(cam, a[:3], a[3:6], a[6], 9.0, (0.05, -0.05, 0.3)); him.set(pose(t), root(t)); moving(d2.root.parent, i, dart2); vis = t > HIT - 0.55
-            for q in d2.root.children_recursive: q.hide_render = not vis
-            drop("rope")
-            if vis: thin("rope", rp.at(max(t - TR0, 0)), cam, 2.4)
-            for q in grit:
-                if t >= q.t.min(): q.set(t)
-            if t >= HIT: H = him.root @ him.k.H @ Vector((0, 0, 0.265)); a = t - HIT; u = up(t, HIT + 0.4, HIT + 1.0); stars((H.x, H.y - 0.02, H.z + 0.10 + 0.06 * u), a, 5, 0.06 + 0.075 * brake(a / 0.3), pop(a / 0.25) if a < 0.25 else 1.0, 0.75)
+        t = i / FPS; r = spread(t, 0.30, 2.5); wv.set(r); p = up(t, 1.55, 2.6, lin); sky.set(p); ex.set(up(t, 0.4, 2.5)); ln.show(False); cam.data.dof.use_dof = True; cam.data.shift_y = 0.0; gr.set(r); mc.at(th.m(t)); moving(mc.d.root, i, th.at); a = view(t); v = up(t, FIRE - 0.05, FIRE + 0.65); side.set(cam, wide(t), v, (tuple(a[:3]), tuple(a[3:6]), a[6])); g = up(t, th.t1 + 0.55, th.t1 + 0.9, pop)
+        if v == 0: cam.data.dof.aperture_fstop = 11.0; cam.data.dof.focus_distance = (Vector((0.0, -0.1, 0.45)) - cam.location).length
+        if t > FIRE + 1: him.set(dict(LIE), T(MAN[0], MAN[1], float(grey.z(MAN[0], MAN[1]))) @ R("Z", MAN[2]) @ S(G3_ * BIG))
+        else: him.hide()
+        if g > 0.02: x, y, _ = seen_now(cam, th.pos(t)); ln.set(cam, (x - 0.075 - 0.075 * up(t, 7.0, 8.6), max(y - 0.20 - 0.05 * up(t, 7.0, 9.5), 0.135)), bm.angle(th.f(t)), 0.066 * g, SKYCOL[MOON])
+        thin("rope", th.rope(t), cam)
     def marks(i):
-        t = i / FPS; m = dict(rover=(0.0, -0.1, 0.0), rovertop=(0.15, 0, 0.75))
-        if FIRE <= t < CUT: bows(m, ("earth", "mars", "moon")); metres(m, 32); m["dart"] = tuple(th.pos(t))
+        t = i / FPS; m = dict(rover=(-0.35, -0.1, 0.0), rovertop=(-0.25, 0, 1.05))
+        if FIRE <= t: bows(m, ("earth", "mars", "moon")); metres(m, 32); m["dart"] = tuple(th.pos(t))
         return m
     fr.marks = marks; return fr

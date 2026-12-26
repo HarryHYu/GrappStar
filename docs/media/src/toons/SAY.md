@@ -45,6 +45,5 @@ Say it in your own words, this is only a draft that fits the pictures. Where not
 | 4:47.8 | 4:53.4 | And on the Moon, with one sixth of the gravity, up to thirty two. |
 | 5:04.6 | 5:08.8 | The dart's lighter there too, so digging in gets harder. |
 | 5:09.6 | 5:15.2 | This is only a small prototype. It hasn't been fired yet. |
-| 5:15.8 | 5:19.0 | A bigger rover needs a bigger anchor. |
-| 5:19.6 | 5:22.8 | Next up, we try it for real. |
+| 5:16.0 | 5:22.8 | A bigger rover needs a bigger anchor. About three to six kilos for one like Spirit. |
 | 5:34.8 | 5:39.4 | Thanks for watching. |

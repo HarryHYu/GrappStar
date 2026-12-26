@@ -103,11 +103,15 @@ def desk(shots=None):
 
 
 TUNES, BEDS = 13.0, 6.0                                                              # dB that music and long sounds step back under every line of say.py
+CLOSE = 1.1                                                                          # lines nearer together than this: the music stays down between them
 def spoken():
-    """1 where the student will speak (say.py), 0 elsewhere: down within 0.25 s before the line, up again within 0.4 s after it. A shot that is played softly anyway (level) steps back less"""
+    """1 where the student will speak (say.py), 0 elsewhere: down within 0.25 s before the line, up again within 0.4 s after it, but it stays down where the next line follows soon. A shot that is played softly anyway (level) steps back less, one under "deeper" that many times as far"""
     import say
-    t = np.arange(int(END * 100) + 1) / 100; g = np.zeros(len(t)); lv = cues().get("level", {})
-    for k, a, d, _ in say.SAY: a = TL.start(k) + a; g = np.maximum(g, (1 - np.clip((-lv.get(k, 0) - 3) / 10, 0, 0.7)) * np.clip(np.minimum((t - a + 0.25) / 0.25, (a + d + 0.4 - t) / 0.4), 0, 1))
+    t = np.arange(int(END * 100) + 1) / 100; g = np.zeros(len(t)); C = cues(); lv, more = C.get("level", {}), C.get("deeper", {}); last = None
+    for a, b, v in sorted((TL.start(k) + a, TL.start(k) + a + d, (1 - np.clip((-lv.get(k, 0) - 3) / 10, 0, 0.7)) * more.get(k, 1)) for k, a, d, _ in say.SAY):
+        g = np.maximum(g, v * np.clip(np.minimum((t - a + 0.25) / 0.25, (b + 0.4 - t) / 0.4), 0, 1))
+        if last and a - last[0] < CLOSE: g = np.maximum(g, np.interp(t, [last[0], max(a, last[0] + 0.01)], [last[1], v], 0, 0))
+        last = (b, v)
     w = np.hanning(17); return np.interp(np.arange(N) / SR, t, np.convolve(np.pad(g, 8, "edge"), w / w.sum(), "valid"))
 def long_one(q):
     """a background: goes on for more than a second and is not made by him"""

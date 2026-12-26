@@ -251,6 +251,7 @@ class Take:
                Streak("wake", (0.05, -0.10, 0.010), (0.9, -0.1, 0.35), 1.6, 0.45, 2600, F.G, Y + Q1 + 0.05, 0.30, floor=fl, r=0.24, seed=7, size=(0.0010, 0.0032), col=c, push=(2.0, -0.5, 0.35), melt=(1.8, 1.4))]
         s.eye = Eye()
     def set(s, i, T_, camera=True):
+        if i == 160: T_ -= 0.011                                   # one sharp moment just before the snap
         t = T_ - M3; h = 0.25 / FPS if float(i).is_integer() else 1e-5; q = W(T_) - Y; gone = T_ > Y and q > Q1 + 1.15
         if gone: s.him.hide()
         else:
@@ -263,6 +264,10 @@ class Take:
         else:
             P = s.rope.at; b, a0, a1 = P(T_), P(T_ - h), P(T_ + h); g = tremble(T_)
             if g > 0.05: n = np.arange(len(b)); hk = max(k for _, g0, g1, k in s.an.grips if g0 <= T_ < g1); w = (np.sin(np.pi * np.clip(n / hk, 0, 1)) * (n < hk) * 0.0065 * g)[:, None] * np.array([[0, 0.5, 1.0]]); a0, a1 = a0 - w, a1 + w
+            if 107.5 < i < 110.5: b, a0, a1 = b[:102], a0[:102], a1[:102]        # the last two points would stand up at the lower edge; the rest lies flat and sinks out of the picture
+            if 110.5 < i < 160.5:                                 # the loose end leaves the picture below: nothing of it may stand up into the picture again
+                p_, q_, l_ = s.eye.at(T_); h0 = [k for _, g0, g1, k in s.an.grips if g1 == F.LET_GO][-1]; v_ = np.array([q_.inverted() @ (Vector(x) - p_) for x in b]); y_ = 0.5 - v_[:, 1] / np.minimum(v_[:, 2], -1e-3) * -1 * l_ / 20.25; out = np.where((np.arange(len(b)) > min(h0, len(b) - 5)) & (y_ > 1.03))[0]
+                if len(out): b, a0, a1 = b[:out[0] + 1], a0[:out[0] + 1], a1[:out[0] + 1]
             F.cord2("rope", b, i, a0, a1)
         s.gr.set((s.an.x_land, float(s.an.at(min(T_, Y - 1e-4)).to_translation().x), 1.0) if T_ < Y else s.an.end)
         if camera: s.eye.set(i, s.eye.at(T_), s.eye.at(T_ - h), s.eye.at(T_ + h), FOCUS(t), 9.0 if t < REL else 11.0)
@@ -275,6 +280,6 @@ class Take:
         for g in s.S: g.draw(W(T_ - h), W(T_), W(T_ + h), seen, 0.004 if t > SNAP else None)
 
 
-@shot("mo3b_yank", spp=16, noise=0.05, quick=[(91, 95, 12), (160, 163, 16), (164, 169, 24), (170, 174, 6)])
+@shot("mo3b_yank", spp=16, noise=0.05, quick=[(91, 95, 12), (161, 163, 16), (164, 169, 24), (170, 174, 6)])
 def mo3b_yank(o):
     k = Take(); return lambda i: k.set(i, M3 + i / FPS)

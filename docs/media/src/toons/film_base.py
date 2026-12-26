@@ -275,6 +275,28 @@ AWAY = (0.0, -0.55, 0.45)                                            # while the
 def aside(t): return soft((t - B2 - 11.45) / 0.75) * (1 - soft((t - B2 - 15.45) / 0.65))
 
 
+# while a group's labels stand, everything they do not name goes darker (as in bu1b): (from, to, the parts that stay bright), seconds after the beginning of bu2b
+LIT = [(4.55, 6.9, ("launch_rail", "launch_carriage", "launch_spring", "coil_")),
+       (9.0, 11.4, ("motor_", "winch_idler", "winch_gear", "launch_big_gear", "launch_drive_gear", "winch_drum", "winch_line_pack")),
+       (13.15, 15.5, ("el_computer", "el_control", "el_driver", "el_receiver")),
+       (16.6, 19.0, ("watch", "el_battery"))]
+
+
+def dimmer(fr):
+    """-> set(t): darkens what is not named. The materials of the dart are wired for this by take() already, the others here"""
+    wires = dict(el_av="el_receiver", el_red="el_battery", el_blk="el_battery", el_plug="el_battery")
+    def id_(o): n = o.name; return wires.get(n) or ("watch" if n.startswith("base_watch") else n[5:] if n.startswith("base_") else n)      # object -> id in the plan
+    dart = [x for q in fr.PD for x, *_ in q.items]; named = {x: id_(x) for q in fr.PL for x, *_ in q.items}
+    done = {m for o in dart if o.type in ("MESH", "CURVE") for m in o.data.materials}
+    from types import SimpleNamespace as N
+    looks([N(type="MESH", data=N(materials=[m for m in o.data.materials if m and m not in done])) for o in named if o.type in ("MESH", "CURVE")])
+    def set_(t):
+        u = [(soft((t - B2 - a + 0.1) / 0.35) * (1 - soft((t - B2 - b + 0.15) / 0.35)), keep) for a, b, keep in LIT]; all_ = max(x for x, _ in u)
+        for o, i in named.items(): look_of(o, dull=0.62 * max([x for x, keep in u if not i.startswith(keep)] or [0.0]))
+        for o in dart: look_of(o, dull=0.62 * all_)
+    return set_
+
+
 def lifted(t0):
     """take() of film_build, and on top of it: the mechanism and the dart go out of the way for the electronics and come back"""
     fr = take(t0, sys.modules[__name__]); size = bpy.data.objects["size"]; up_ = []
@@ -285,10 +307,11 @@ def lifted(t0):
     droot = o; lroot = fr.PL[0].items[0][0].parent; a = lifter("lift_l", lroot); b = lifter("lift_d", size)
     for o in [x for q in fr.PL if q.name not in ON_PLATE for x, *_ in q.items] + [x for x in lroot.children if x.name.startswith("rope")]: o.parent = a
     droot.parent = b
+    dim_ = dimmer(fr)
     def both(i):
         t = t0 + i / FPS; h = 0.25 / FPS; at = lambda q: Matrix.Translation(Vector(AWAY) * aside(q))
         for e in up_: move(e, i, at(t - h), at(t + h), at(t))
-        fr(i)
+        fr(i); dim_(t)
     both.marks, both.PL, both.PD = fr.marks, fr.PL, fr.PD; return both
 
 

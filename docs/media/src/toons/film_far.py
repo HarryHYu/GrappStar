@@ -280,7 +280,8 @@ class Throw:
         p[:, 2] += w * np.sin(9 * u[:, 0] * 3.1 - 7 * q); p[:, 1] += w * np.cos(7 * u[:, 0] * 3.1 - 5 * q); return np.vstack([r[:33], p])
     def fallen(s, t, since, floor, g):
         """the rope after the landing: it sinks to the ground"""
-        p = s.rope(s.end - 1e-4).copy(); k = lin((t - since) / 0.55) ** 2; q = p[33:]; lip = q[0, 2]; low = np.maximum(lip * np.clip(1 - (q[:, 0] - q[0, 0]) / 0.7, 0, 1) ** 2, 0.006); q[:, 2] = q[:, 2] * (1 - k) + low * k; q[:, 1] += 0.10 * k * np.sin(q[:, 0] * 1.7) * np.clip(q[:, 0] - 0.6, 0, 1); return p
+        p = s.rope(s.end - 1e-4).copy(); k = lin((t - since) / 0.55) ** 2; q = p[33:]; lip = q[0, 2]; sway = 0.10 * np.sin(q[:, 0] * 1.7) * np.clip(q[:, 0] - 0.6, 0, 1)
+        low = np.maximum(lip * np.clip(1 - (q[:, 0] - q[0, 0]) / 0.7, 0, 1) ** 2, 0.006 if floor is None else floor.z(q[:, 0], q[:, 1] + sway) + 0.012); q[:, 2] = q[:, 2] * (1 - k) + low * k; q[:, 1] += k * sway; return p
 
 
 def bows(mk, which, n=64):
@@ -355,7 +356,7 @@ def ma1_mars(o):
             else:
                 W = wide(t); side.set(cam, W, up(t, FIRE - 0.10, FIRE + 0.65), NEAR_CAM); peek = dict(MBASE, head=(0, 0, -30), wide=0.7); mart(him, peek, T(X0 + 14 + BX, BY, -0.01) @ R("Z", -140) @ S(GA)); g = up(t, th.t1 + 1.20, th.t1 + 1.5, pop) * (1 - up(t, LAND_ - 0.95, LAND_ - 0.65))
                 if g > 0.02: x, y, _ = seen_now(cam, th.pos(t)); ln.set(cam, (min(x, 0.90) - 0.02, min(y + 0.20, 0.57)), BOW["mars"].angle(th.f(t)), 0.066 * g, SKYCOL[MARS])
-            thin("rope", th.rope(t) if t < LAND_ else th.fallen(t, LAND_, None, 3.71), cam)
+            thin("rope", th.rope(t) if t < LAND_ else th.fallen(t, LAND_, mars, 3.71), cam)
         else:
             a = cam2(t); put(cam, a[:3], a[3:6], a[6], 8.0, (0.12, 0.10 if t > 17.4 else 0.35, 0.2)); drop("rope"); vis = t >= CUT3
             for q in d2.root.children_recursive: q.hide_render = not vis

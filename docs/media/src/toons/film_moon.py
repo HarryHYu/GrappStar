@@ -194,7 +194,7 @@ def pose(T_, arms=True, quick=False):
     w = up(T_, 2.10, 2.32) * (1 - up(T_, 2.88, 3.12))
     if w: o_ = 0.05 * abs(math.sin(math.pi * (T_ - 2.32) / 0.19)) if 2.32 < T_ < 2.89 else 0; [p.__setitem__(k, mix(p[k], tuple(H @ Vector((0.03, sg * (0.292 + o_), 0.36 + 0.3 * o_))), w)) for k, sg in (("L", 1), ("R", -1))]
     w = up(T_, GRAB - 0.17, GRAB) * (1 - up(T_, PLOP + 0.10, PLOP + 0.28))
-    if w: M = r.inverted() @ helmet_at(T_, r @ H); [p.__setitem__(k, mix(p[k], tuple(M @ Vector((0.0, sg * 0.345, -0.285))), w)) for k, sg in (("L", 1), ("R", -1))]
+    if w: M = r.inverted() @ helmet_at(T_, r @ H); [p.__setitem__(k, mix(p[k], tuple(M @ Vector((HOLD[0], sg * HOLD[1], HOLD[2]))), w)) for k, sg in (("L", 1), ("R", -1))]
     for k, sg in (("L", 1), ("R", -1)):
         if STROKES[0][0] <= T_ < HAUL_END + 0.35: p[k] = mix(haul(k, T_, sg), p[k], up(T_, HAUL_END, HAUL_END + 0.35))
     return p
@@ -208,8 +208,8 @@ def haul(k, T_, sg):
 
 
 def DUCK(T_):
-    """he puts his head down and into the helmet, then comes up with it"""
-    return 52 * up(T_, 5.76, 6.02) * (1 - up(T_, 6.10, PLOP + 0.03, rush)) if 5.7 < T_ < PLOP + 0.03 else 0.0
+    """he puts his head back and looks up into the helmet while it is above him"""
+    return LOOKUP * up(T_, 5.74, 5.94) * (1 - up(T_, 5.98, 6.14))
 
 
 def SHAKE(T_):
@@ -222,27 +222,32 @@ def hand_swing(T_): return hand("R", T_)
 
 
 # ------------------------------------------------------------------ the helmet that floats by
-GRAB = 5.70; TOP = 6.04                                              # he has it in both hands / it is above his head
-_g = root(GRAB) @ Vector((0.76, 0, 0.86))
-HP = path([(0.0, -1.95, 0.32, 0.43), (2.2, -1.32, 0.31, 0.47), (3.1, -1.00, 0.30, 0.52), (4.0, -0.62, 0.27, 0.54), (4.7, -0.34, 0.13, 0.54), (5.3, -0.33, -0.15, 0.47), (GRAB, *_g)])
-HR = path([(0.0, 160, -40, 30), (2.2, 70, -28, 34), (4.0, -8, -16, 22), (4.8, -40, 14, 8), (GRAB, -66, 84, 0)])
+GRAB = 5.70; TOP = 5.98                                              # he has it in both hands / it is above his head
+CATCH = (0.70, 0.24, 0.90); TURN = 19.0; OVER_ = (0.92, 0.16, 2.02)          # where he catches it (his own frame, a little to his left), how it is turned there, the bow up
+FWD = 0.06; TILT = 0.0; HIGH = 0.53; SOFT = 1.55; HOLD = (0.0, 0.445, -0.17); LOOKUP = -14.0             # on the way down: a little forward past the nose, the soft collar opens this far, his hands on the sides, his head back
+_g = root(GRAB) @ Vector(CATCH)
+HP = path([(0.0, -1.95, 0.32, 0.43), (2.2, -1.32, 0.31, 0.47), (3.1, -1.00, 0.30, 0.52), (4.0, -0.62, 0.27, 0.54), (4.7, -0.34, 0.13, 0.54), (5.3, -0.31, -0.08, 0.47), (GRAB, *_g)])
+HR = path([(0.0, 160, -40, 30), (2.2, 70, -28, 34), (4.0, -8, -16, 22), (4.8, -40, 14, 8), (GRAB, -66 + TURN, 0, 0)])
 
 
 def helmet_at(T_, H):
-    """loose helmet; H = his head (world). It drifts and tumbles until its opening points at him; both hands on the rim, up in a bow, down over the bowed head. At PLOP exactly where the pose switch helmet=True builds it"""
+    """loose helmet; H = his head (world). It drifts and tumbles until it is upright beside him; both hands on its sides, up in a bow over his head, then down: a little forward so that the rim passes nose and beard in clear air. At PLOP exactly where the pose switch helmet=True builds it"""
     on = H @ T(0, 0, 0.265)
     def free(t): a, b = HP(t), HR(t); return T(*a) @ R("Z", b[0]) @ R("Y", b[1]) @ R("X", b[2]) @ S(G3)
     if T_ <= GRAB: return free(T_)
-    pre = on @ T(0, 0, 0.53)
-    if T_ < TOP: u = soft((T_ - GRAB) / (TOP - GRAB)); f = free(GRAB); m = lerpM(f, pre, u); a, b, c = f.to_translation(), root(T_) @ Vector((0.98, 0, 1.50)), pre.to_translation(); m.translation = a * (1 - u) ** 2 + b * 2 * u * (1 - u) + c * u * u; return m
-    return on @ T(0, 0, 0.53 * (1 - up(T_, TOP + 0.03, PLOP - 0.02, lambda u: soft(u) * 0.5 + rush(u) * 0.5)))
+    if T_ < TOP: u = soft((T_ - GRAB) / (TOP - GRAB)); f = free(GRAB); pre = on @ T(FWD, 0, HIGH) @ R("Y", TILT); m = lerpM(f, pre, u); a, b, c = f.to_translation(), root(T_) @ Vector(OVER_), pre.to_translation(); m.translation = a * (1 - u) ** 2 + b * 2 * u * (1 - u) + c * u * u; return m
+    h = HIGH * (1 - up(T_, TOP + 0.02, PLOP - 0.02, lambda u: soft(u) * 0.7 + rush(u) * 0.3)); return on @ T(FWD * soft(h / 0.10), 0, h) @ R("Y", TILT * soft(h / 0.20))
+
+
+def loose_at(q):
+    pp = pose(q, False); return helmet_at(q, root(q) @ T(*pp["hip"]) @ R("Z", pp["lean"][2]) @ R("Y", pp["lean"][1]) @ R("X", pp["lean"][0]) @ T(0, 0, 0.54) @ R("Z", pp["head"][2]) @ R("Y", pp["head"][1]) @ R("X", pp["head"][0]))
 
 
 def open_neck(k, T_):
     """the loose helmet on its way over the head: open below, the soft collar gives way"""
     if T_ < GRAB: return
     import bmesh
-    w = 1 + 0.34 * up(T_, GRAB, GRAB + 0.2) * (1 - up(T_, PLOP - 0.09, PLOP)); parts = []
+    w = 1 + (SOFT - 1) * up(T_, GRAB, GRAB + 0.2) * (1 - up(T_, PLOP - 0.07, PLOP)); parts = []
     for o in k.parts:
         n = o.data.materials[0].name; v = np.array([q.co[:] for q in o.data.vertices]); lo, hi = v.min(0), v.max(0)
         if abs(lo[2] + 0.385) < 0.002 and hi[2] < -0.25 and "suitgrey" in n: v[:, :2] *= w; o.data.vertices.foreach_set("co", v.ravel()); o.data.update(); continue
@@ -300,9 +305,9 @@ def round_(p, k=3):
     q = np.r_[p[:1] * 2 - p[1:2], p, p[-1:] * 2 - p[-2:-1]]; a, b, c, d = q[:-3, None], q[1:-2, None], q[2:-1, None], q[3:, None]; t = (np.arange(k) / k)[None, :, None]; return np.r_[(0.5 * (2 * b + (c - a) * t + (2 * a - 5 * b + 4 * c - d) * t * t + (3 * b - a - 3 * c + d) * t ** 3)).reshape(-1, 3), p[-1:]]
 
 
-def tuck(k):
-    """hair, beard and tongue stay inside the glass"""
-    names = {"toon_" + n for n in ("hair", "mouth", "tongue", "teeth", "nose", "cheek", "cheek_blue")}; C = T(0, 0, 0.265).inverted() @ k.H.inverted()
+def tuck(k, C=None):
+    """hair, beard and tongue stay inside the glass. C: from the figure to the middle of a helmet that is still on its way down (it presses his hair flat)"""
+    names = {"toon_" + n for n in ("hair", "mouth", "tongue", "teeth", "nose", "cheek", "cheek_blue")}; C = T(0, 0, 0.265).inverted() @ k.H.inverted() if C is None else C
     for o in k.parts:
         if o.data.materials[0].name not in names: continue
         M = np.array(C @ o.matrix_basis); n = len(o.data.vertices); v = np.empty(n * 3); o.data.vertices.foreach_get("co", v); v = v.reshape(-1, 3); w = v @ M[:3, :3].T + M[:3, 3]; r = np.linalg.norm(w, axis=1)
@@ -376,11 +381,12 @@ def take(name):
             if gone: him.hide()
             else:
                 him.set(p, root(t)); tint(t); tuck(him.k) if p["helmet"] else None
+                if TOP < t < PLOP: tuck(him.k, loose_at(t).inverted() @ root(t))
                 if t > YANK or HOP[0] < t < HOP[1]: q = him.k.root; m0, m1 = root(t - h), root(t + h); move(q, i, m0, m1, root(t)); q.scale = (G3,) * 3
             # helmet and breath
             drop("loose"); drop("breath")
             if t < PLOP and t > 1.0:
-                HW = lambda q: (lambda pp: root(q) @ T(*pp["hip"]) @ R("Z", pp["lean"][2]) @ R("Y", pp["lean"][1]) @ R("X", pp["lean"][0]) @ T(0, 0, 0.54) @ R("Z", pp["head"][2]) @ R("Y", pp["head"][1]) @ R("X", pp["head"][0]))(pose(q, False)); k = K.Kit("loose"); K.helmet(k, Matrix()); open_neck(k, t); k.root.scale = (G3,) * 3; move(k.root, i, helmet_at(t - h, HW(t - h)), helmet_at(min(t + h, PLOP), HW(min(t + h, PLOP))), helmet_at(t, HW(t))); k.root.scale = (G3,) * 3
+                k = K.Kit("loose"); K.helmet(k, Matrix()); open_neck(k, t); k.root.scale = (G3,) * 3; move(k.root, i, loose_at(t - h), loose_at(min(t + h, PLOP)), loose_at(t)); k.root.scale = (G3,) * 3
             f = fogged(t)
             if f > 0.01 and not gone: k = K.Kit("breath", root(t) @ him.k.H @ T(0, 0, 0.265)); k.cap(0.361, 76, fog, (0, 0, 0), (1, 0, -0.12), 40, 16); fog.node_tree.nodes["level"].inputs[2].default_value = -1.6 + 2.25 * f
             # anchor, rope, ground, dust

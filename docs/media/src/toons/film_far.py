@@ -255,6 +255,7 @@ class Stage:
 
 
 # ------------------------------------------------------------------ what both shots share
+SHINE = 25.0                                                        # light on the leg that frightens the Martian
 NEAR_CAM = ((1.05, -3.05, 0.80), (-0.10, -0.06, 0.47), 31.0)             # the angle of ea3_shot, further away: the rover is big
 SKYCOL = {MARS: (0.60, 0.36, 0.22), MOON: (0.012, 0.013, 0.016)}
 
@@ -317,7 +318,7 @@ def rock(x, y, name="bigrock", k=1.0, z=0.0):
     v, f = E.ico(5, 21, 0.10, 0.92); q = E.obj(name, E.mesh(name, v * 0.215 * k, f, Q.dust(True, True), smooth=0), "ENV"); q.data.shade_smooth(); q.location = (x, y, 0.085 * k + z); return q
 
 
-@shot("ma1b_mars", ev=0.5, noise=0.05, spp=14, quick=[(101, 119, 4), (149, 168, 8), (169, 216, 4), (309, 318, 8)])
+@shot("ma1b_mars", ev=0.5, noise=0.05, spp=14, quick=[(101, 119, 4), (149, 168, 8), (169, 216, 12), (303, 306, 16), (316, 318, 32), (319, 325, 24)])
 def ma1b_mars(o):
     full = bpy.context.scene.cycles.samples                          # the grass is slow: fewer samples while it is there
     FIRE, LAND_, CUT = 6.2, 9.2, 11.25; quick(); wv = Wave(); sky = Sky(EARTH, MARS); cam = E.camera(*NEAR_CAM, 9.0); cam.data.clip_start = 0.02; ex = Exposure(0.5, 0.45); HX, HY = HIDE
@@ -333,6 +334,8 @@ def ma1b_mars(o):
         dry(wv); dry(wv, "grass_dry"); mt = Q.dust(True, True); waved(stones("rocks_near", mars, mt, 2000, (-3.0, 4.0, -2.3, 4.5), 0.004, 0.06, 12, free=trail), wv, True); waved(stones("rocks_far", mars, mt, 1500, (-6, 34, -14, 30), 0.03, 0.42, 13, 1.2, 1.3, -1.9), wv, True); rock(X0 + 14 + ROCK[0], ROCK[1], "rockfar"); near = rock(HX, HY, "rocknear", 1.05); mc = Machine()
     with Stage() as s2:
         m2 = Land(MARS, seed=23, tracks=(), near=(0.9, 0.9), step=0.004); b = Q.Moon.build(m2); b.name = "land2"; stones("rocks2", m2, Q.dust(True, True), 1100, (-3, 3, -1.2, 5), 0.003, 0.05, 31, 0.5, free=False); stones("rocks2far", m2, Q.dust(True, True), 260, (-14, 16, 3, 30), 0.03, 0.4, 32, free=False); rock(*ROCK); d2 = Q.dart_free(Matrix())
+        shine = bpy.data.lights.new("legshine", "SUN"); shine.angle = 0.2; shine.color = (1, 0.93, 0.84); so = bpy.data.objects.new("legshine", shine); bpy.context.scene.collection.objects.link(so); so.rotation_mode = "QUATERNION"; so.rotation_quaternion = Vector((0.55, 0.75, -0.35)).to_track_quat("-Z", "Y")          # shines on the leg of the dart only: it is black and stands before the dark side of the rock
+        lc = bpy.data.collections.new("legonly"); [lc.objects.link(q) for q in d2.g["leg"].children_recursive if q.type == "MESH"]; so.light_linking.receiver_collection = lc; so.light_linking.blocker_collection = lc
     ln = Lens(); fl1, fl2 = ground(mars, 0.3, 3.4, -0.4, 1.6, 0.01), ground(m2, -1.2, 1.2, -0.7, 0.9, 0.006); th = Throw(mc, BOW["mars"], FIRE, [(FIRE + 0.22, 0.0), (FIRE + 0.70, 0.13), (FIRE + 1.25, 0.62), (LAND_ - 0.5, 1.97), (LAND_, BOW["mars"].T - 0.035)]); side = Side(low=0.30); ts = np.linspace(th.t1, LAND_, 200); wide = follow(ts, [th.pos(q)[0] for q in ts], [th.pos(q)[2] for q in ts], 3.7, 18.6)
     lx = X0 + 14; lz = float(mars.z(lx, 0.0)) + 0.0175; air = th.at(LAND_ - 1e-4)
     def far_at(t):
@@ -346,11 +349,11 @@ def ma1b_mars(o):
     kick = [Grit("kick%d" % j, (*(way(t_) + np.array([0.0, -0.02])), 0.012), (0.1, -0.7, 0.6), 1.0, 0.45, 160, 3.71, t_ + 0.02, 0.05, "#a9704c", (0.0018, 0.007), 40 + j, fl1, 0.03, 0.8) for j, t_ in enumerate((4.24, 4.36, 4.48, 4.62, 4.78))]
     for j in range(HOPS):
         t_ = RUN0 + 0.02 if j == 0 else float(np.interp(j, [run(q)[2] for q in np.linspace(RUN0, RUN1, 300)], np.linspace(RUN0, RUN1, 300))); x, y, _ = run(t_); kick.append(Grit("hop%d" % j, (x, y, float(mars.z(x, y)) + 0.01), (-0.6, 0, 0.7), 1.5, 0.45, 110, 3.71, t_, 0.04, "#a9704c", (0.004, 0.015), 60 + j, None, 0.05, 0.9))
-    # ---- beside the dart (stage 2): over the rock, round it, one finger, gone
-    BX, BY = ROCK[0] + 0.02, ROCK[1] + 0.27; TX, TY = 0.200, 0.072; C0 = CUT; out = path([(C0 + 0.28, BX, BY), (C0 + 0.50, 0.42, 0.52), (C0 + 0.72, 0.43, 0.32), (C0 + 0.96, TX + 0.06, TY + 0.05), (C0 + 1.08, TX, TY), (C0 + 1.56, TX, TY), (C0 + 1.72, TX + 0.10, TY - 0.02), (C0 + 1.88, TX + 0.45, -0.03), (C0 + 2.15, 2.3, -0.12)]); oyaw = path([(C0, -88), (C0 + 0.20, -88), (C0 + 0.36, -35), (C0 + 0.58, -90), (C0 + 0.82, -125), (C0 + 1.04, -147), (C0 + 1.54, -147), (C0 + 1.72, 4), (C0 + 4, 4)])
-    och = Keys([(C0, dict(head=(0, 6, -10), gaze=(1, -0.1, -0.5), wide=0.8, mouth=0.4)), (C0 + 0.30, dict(head=(0, 10, 4), wide=0.6, mouth=0.2, L=(0.10, 0.12, 0.24), R=(0.10, -0.12, 0.24))), (C0 + 0.66, dict(head=(0, 12, -36), gaze=(1, -0.3, -0.4), lean=(0, 6, 0))), (C0 + 1.06, dict(head=(0, 10, 0), gaze=(1, 0, -0.4), lean=(0, 20, 0), wide=0.7, point=1.0, R=(0.27, -0.04, 0.24), L=(0.17, 0.07, 0.32))), (C0 + 1.28, dict(lean=(0, 34, 0), head=(0, 0, 0), R=(0.205, -0.02, 0.135))), (C0 + 1.38, dict(wide=0.8, mouth=0.1)), (C0 + 1.47, dict(lean=(0, -16, 0), head=(0, -8, 0), wide=1.0, mouth=1.0, point=0.0, L=(-0.02, 0.33, 0.55), R=(-0.02, -0.33, 0.55)), brake), (C0 + 1.72, dict(lean=(0, 26, 0), head=(0, -14, 0)))], MBASE)
-    TW = C0 + 1.36; hop = lambda t: 0.055 * math.sin(math.pi * lin((t - TW - 0.03) / 0.30)); OT = np.arange(C0, C0 + 3, 1 / 96); oway = np.array([out(q) for q in OT]); ogone = np.r_[0, np.cumsum(np.linalg.norm(np.diff(oway, axis=0), axis=1))] / GA; ostep = lambda t: float(np.interp(t, OT, ogone))
-    flee = [Grit("flee%d" % j, (TX + x, TY - 0.03, 0.012), (-0.7, -0.1, 0.7), 1.0, 0.45, 420, 3.71, C0 + t_, 0.06, "#a9704c", (0.0014, 0.0060), 80 + j, fl2, 0.03, 0.8) for j, (t_, x) in enumerate(((1.70, 0.06), (1.79, 0.18), (1.88, 0.42)))]; zg = lambda x, y: float(fl2(x, y)); zd = zg(0, 0) + 0.0165
+    # ---- beside the dart (stage 2): over the rock, round it, one finger; the leg shoots up right before his face (TW, 4 pictures), he stands nose to foot (4 pictures), gone. G0: C0 for all that comes after that
+    BX, BY = ROCK[0] + 0.02, ROCK[1] + 0.27; TX, TY = 0.200, 0.072; C0 = CUT; G0 = C0 + 7 / 24; out = path([(C0 + 0.28, BX, BY), (C0 + 0.50, 0.42, 0.52), (C0 + 0.72, 0.43, 0.32), (C0 + 0.96, TX + 0.06, TY + 0.05), (C0 + 1.08, TX, TY), (G0 + 1.56, TX, TY), (G0 + 1.72, TX + 0.10, TY - 0.02), (G0 + 1.88, TX + 0.45, -0.03), (G0 + 2.15, 2.3, -0.12)]); oyaw = path([(C0, -88), (C0 + 0.20, -88), (C0 + 0.36, -35), (C0 + 0.58, -90), (C0 + 0.82, -125), (C0 + 1.04, -147), (G0 + 1.54, -147), (G0 + 1.72, 4), (G0 + 4, 4)])
+    och = Keys([(C0, dict(head=(0, 6, -10), gaze=(1, -0.1, -0.5), wide=0.8, mouth=0.4)), (C0 + 0.30, dict(head=(0, 10, 4), wide=0.6, mouth=0.2, L=(0.10, 0.12, 0.24), R=(0.10, -0.12, 0.24))), (C0 + 0.66, dict(head=(0, 12, -36), gaze=(1, -0.3, -0.4), lean=(0, 6, 0))), (C0 + 1.06, dict(head=(0, 10, 0), gaze=(1, 0, -0.4), lean=(0, 20, 0), wide=0.7, point=1.0, R=(0.27, -0.04, 0.24), L=(0.17, 0.07, 0.32))), (C0 + 1.28, dict(lean=(0, 34, 0), head=(0, 0, 0), R=(0.205, -0.02, 0.135))), (C0 + 1.38, dict(wide=0.8, mouth=0.1)), (C0 + 1.50, dict(wide=1.0, mouth=0.35, gaze=(1, -0.1, 0.1)), pop), (G0 + 1.38, dict(mouth=0.35)), (G0 + 1.47, dict(lean=(0, -16, 0), head=(0, -8, 0), wide=1.0, mouth=1.0, point=0.0, L=(-0.02, 0.33, 0.55), R=(-0.02, -0.33, 0.55)), brake), (G0 + 1.72, dict(lean=(0, 26, 0), head=(0, -14, 0)))], MBASE)
+    TW = C0 + 1.36; hop = lambda t: 0.055 * math.sin(math.pi * lin((t - TW - 7 / 24 - 0.03) / 0.30)); OT = np.arange(C0, C0 + 3, 1 / 96); oway = np.array([out(q) for q in OT]); ogone = np.r_[0, np.cumsum(np.linalg.norm(np.diff(oway, axis=0), axis=1))] / GA; ostep = lambda t: float(np.interp(t, OT, ogone))
+    flee = [Grit("flee%d" % j, (TX + x, TY - 0.03, 0.012), (-0.7, -0.1, 0.7), 1.0, 0.45, 420, 3.71, G0 + t_, 0.06, "#a9704c", (0.0014, 0.0060), 80 + j, fl2, 0.03, 0.8) for j, (t_, x) in enumerate(((1.70, 0.06), (1.79, 0.18), (1.88, 0.42)))]; zg = lambda x, y: float(fl2(x, y)); zd = zg(0, 0) + 0.0165
     tail2 = lambda t: d2at(t) @ Vector((0.160, 0, 0)); lay = [(-0.10 - 0.16 * j, 0.05 * math.sin(j * 0.9) * min(1, j / 3) + 0.012 * j) for j in range(1, 20)]
     def d2at(t): a = t - TW; k = math.exp(-7 * a) * math.sin(38 * a) if 0 < a < 0.7 else 0; return T(0, 0, zd + (0.020 * math.sin(math.pi * lin(a / 0.16)) if 0 < a < 0.16 else 0)) @ R("Z", -7 + 7 * k) @ R("X", 13 * k) @ dart_pose((0, 0, 0), -3)
     cam2 = path([(C0, -0.02, -1.27, 0.33, 0.115, 0.10, 0.182, 38), (C0 + 0.3, -0.01, -1.24, 0.32, 0.12, 0.09, 0.182, 38), (C0 + 1.1, 0.07, -1.02, 0.25, 0.125, 0.04, 0.172, 38), (C0 + 1.45, 0.07, -1.00, 0.24, 0.125, 0.04, 0.190, 37), (C0 + 2.0, 0.05, -1.08, 0.25, 0.13, 0.05, 0.180, 37), (C0 + 3.0, 0.03, -1.10, 0.25, 0.12, 0.05, 0.165, 38)]); lids = lambda t, w: max([0.0] + [1 - abs(t - q) / 0.08 for q in w if abs(t - q) < 0.08])
@@ -373,10 +376,10 @@ def ma1b_mars(o):
                 if q.t.min() <= t < q.t.min() + 1.6: q.set(t)
             thin("rope", th.rope(t) if t < LAND_ else th.fallen(t, LAND_, mars, far_at(t)), cam)
         else:
-            a = cam2(t); put(cam, a[:3], a[3:6], a[6], 8.0, (0.12, 0.10 if t > C0 + 0.8 else 0.25, 0.2)); a = t - TW; k = math.exp(-5 * a) * abs(math.sin(24 * a)) if 0 < a < 0.8 else 0; d2.pose(leg=26 * k, augL=-220 * soft(a / 0.5), augR=220 * soft(a / 0.5)); d2.root.parent.matrix_basis = d2at(t); tl = tail2(t); thin("rope", [tl, tl + Vector((-0.02, 0.0, -0.004))] + [(x, y, zg(x, y) + 0.0012) for x, y in smooth(lay)], cam, 2.2)
+            a = cam2(t); put(cam, a[:3], a[3:6], a[6], 8.0, (0.12, 0.10 if t > C0 + 0.8 else 0.25, 0.2)); a = t - TW; b = a - 4 / 24; leg = 86 * soft(lin(a * 6)) + (6 * math.exp(-6 * b) * math.sin(55 * b) - 14 * soft(lin((b - 0.45) / 0.8)) if b > 0 else 0); shine.energy = SHINE * soft(lin(a * 8)); d2.pose(leg=leg, augL=-220 * soft(a / 0.5), augR=220 * soft(a / 0.5)); d2.root.parent.matrix_basis = d2at(t); tl = tail2(t); thin("rope", [tl, tl + Vector((-0.02, 0.0, -0.004))] + [(x, y, zg(x, y) + 0.0012) for x, y in smooth(lay)], cam, 2.2)
             for q in flee: q.set(t)
-            if t < C0 + 2.15:
-                x, y = out(t); q = och(t); q = stride(q, ostep(t), 0.09 if t < C0 + 1.3 else 0.12) if C0 + 0.28 < t < C0 + 1.06 or t > C0 + 1.70 else q; k = up(t, C0 + 1.08, C0 + 1.26) * (1 - up(t, TW + 0.01, TW + 0.07))
+            if t < G0 + 2.15:
+                x, y = out(t); q = och(t); q = stride(q, ostep(t), 0.09 if t < C0 + 1.3 else 0.12) if C0 + 0.28 < t < C0 + 1.06 or t > G0 + 1.70 else q; k = up(t, C0 + 1.08, C0 + 1.26) * (1 - up(t, TW + 0.01, TW + 0.07))
                 if k:                                                       # the finger really meets the soft nose
                     Rm = T(x, y, zg(x, y)) @ R("Z", oyaw(t)[0]) @ S(GA); tp = Rm.inverted() @ (d2at(t) @ Vector((0.001, 0.0, -0.002))); sh = T(0, 0, 0.20 + q["up"]) @ R("Y", q["lean"][1]) @ Vector((0, -0.10, 0.20)); h = tp - (tp - sh).normalized() * 0.135; q["R"] = tuple(u + (v - u) * k for u, v in zip(q["R"], h))
                 q["lid"] = lids(t, (C0 + 0.14, C0 + 0.92)); mart(him, q, T(x, y, zg(min(x, 1.1), y) + hop(t) + 0.022 * (1 - up(t, C0 + 0.28, C0 + 0.45))) @ R("Z", oyaw(t)[0]) @ S(GA))

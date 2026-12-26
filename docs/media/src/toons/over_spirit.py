@@ -2,8 +2,7 @@
 Every number and sentence has its source in PHOTOS.md."""
 import math
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
-SHOTS = ["sp1_wake", "sp2_made", "sp3_happy", "sp4_stuck", "sp5_alone", "sp6_dark", "sp7_still", "en2_back"]
-BOAT = (0.43, 0.565, 0.127, 0.335)                                     # first picture of pi1b_stuck: middle of the boat, its waterline, its width, the horizon (parts of the picture)
+SHOTS = ["sp1_wake", "sp2_made", "sp3_happy", "sp4_stuck", "sp5_alone", "sp6_dark", "en2_back"]
 
 
 def lin(u): return min(max(u, 0.0), 1.0)
@@ -18,7 +17,7 @@ def way(t, pts):
 
 
 # ---------------------------------------------------------------- the day counter. One day = one day on Mars (sol). The day of every real photo is met when it is on the picture
-def day3(t): return way(t, [(0, 1), (0.3, 1), (1.20, 86), (1.35, 90), (1.90, 90), (2.20, 230), (3.3, 590), (4.6, 660), (5.55, 1871), (9, 1871)])       # hills: October 2005, tracks: day 1,871
+def day3(t): return way(t, [(0, 1), (0.3, 1), (1.20, 86), (1.60, 94), (2.1, 230), (3.3, 590), (4.6, 660), (5.55, 1871), (9, 1871)])       # hills: October 2005, tracks: day 1,871
 def day4(t): return way(t, [(0, 1871), (1.0, 1886), (1.7, 1889), (3.3, 1899), (4.40, 1899), (4.401, 1925), (7, 1925)])        # got stuck from day 1,886, last try 1,899, belly 1,925
 def day5(t): return way(t, [(0, 1925), (0.5, 1930), (4.0, 2145), (6.6, 2169), (8.0, 2172), (10, 2203)])                      # last ten drives: day 2,145 to 2,169
 NUDGE = [4.10 + 0.25 * k + 0.05 * math.sin(k * 2.4) for k in range(10)]                                              # the ten last drives
@@ -37,29 +36,27 @@ def put(im, x, y, s, size, a=1.0, bold=False, col=(255, 255, 255), anchor="mm"):
     im.paste(L.convert("RGB"), (0, 0), L.getchannel("A")); return im
 def line(im, s, a=1.0, y=0.855, size=58): return put(im, 0.5, y, s, size, a)
 def hud(im, day=None, a=1.0, col=(235, 235, 235), size=44):
-    put(im, 0.066, 0.088, "SPIRIT", 46, a * 0.9, True, (235, 235, 235), "lm")                          # large enough to be read on a phone
-    return put(im, 0.066, 0.153, "DAY {:,}".format(int(day)), size * 1.5, a, True, col, "lm") if day is not None else im
+    put(im, 0.066, 0.092, "SPIRIT", 34, a * 0.85, True, (235, 235, 235), "lm")
+    return put(im, 0.066, 0.140, "DAY {:,}".format(int(day)), size, a, True, col, "lm") if day is not None else im
 def credit(im, s, a=1.0): return put(im, 0.945, 0.952, s, 26, a * 0.9, col=(205, 205, 205), anchor="rm")
 
 
 def sp1_wake(t, im, m):
-    a = soft((t - 1.0) / 0.5); hud(im, None, a); put(im, 0.066, 0.147, "a Mars rover", 46, a, anchor="lm")                    # what it is, for someone who has never heard the name
-    line(im, "MARS, JANUARY 2004", fade(t, 0.1, 2.7, 0.2), size=72); line(im, "Built to last three months.", fade(t, 2.8, 7.4), size=72); return credit(im, "Photo: NASA/JPL/Cornell", a)
+    hud(im, None, soft((t - 3.0) / 0.6)); line(im, "MARS, JANUARY 2004", fade(t, 2.9, 4.65)); line(im, "Built to last three months.", fade(t, 4.8, 7.4)); return credit(im, "Photo: NASA/JPL/Cornell", soft((t - 3.0) / 0.6))
 
 
 CUT2 = [0.0, 1.15, 2.30, 3.75, 5.30, 6.80]                         # hands, many people, rocket, space, landing, the rover on the floor
 def money(t): return int(round(1.08e9 * (1 - (1 - lin((t - 6.85) / 0.75)) ** 3) / 1e3) * 1e3) if t < 7.6 else 1080000000
 def sp2_made(t, im, m):
     c = [i for i, a in enumerate(CUT2) if t >= a][-1]; line(im, "3 years of work", fade(t, 0.15, 2.30, 0.2, 0.05)); line(im, "10 JUNE 2003", fade(t, 2.42, 3.75, 0.15, 0.05)); line(im, "487 million km", fade(t, 3.9, 5.30, 0.15, 0.05))
-    if c == 4: line(im, "Landing, wrapped in airbags.", fade(t, 5.40, 6.80, 0.12, 0.05))
     if c == 5: put(im, 0.5, 0.80, "${:,}".format(money(t)), 104, 1, True); put(im, 0.5, 0.880, "for two rovers, all years of driving included", 40, soft((t - 7.45) / 0.25))
     return credit(im, ["Photo: NASA/KSC", "Photo: NASA/KSC", "Photo: NASA/KSC", "recreated", "recreated", "Photo: NASA/KSC"][c])
 
 
 def sp3_happy(t, im, m):
-    d = day3(t); g = soft((t - 1.30) / 0.15) * (1 - soft((t - 2.00) / 0.35)); hud(im, d, 1 - soft((t - 5.5) / 0.35), tuple(int(235 + (q - 235) * g) for q in (90, 255, 120)), 44 + 24 * g)          # three months are over: the counter stops at 90 and stands large
+    d = day3(t); g = lin((t - 1.38) / 0.05) * (1 - soft((t - 1.65) / 0.35)); hud(im, d, 1 - soft((t - 5.5) / 0.35), tuple(int(235 + (q - 235) * g) for q in (90, 255, 120)), 44 + 14 * g)
     if 5.7 <= t: line(im, "It lasted six years.", fade(t, 6.3, 9.4))
-    return credit(im, "recreated" if t < 3.3 else "Photo: NASA/JPL-Caltech/Cornell Univ." if t < 4.6 else "Photo: NASA/JPL-Caltech" if t < 5.7 else "Photo: NASA/JPL/Texas A&M/Cornell, edited")
+    return credit(im, "recreated" if t < 3.3 else "Photo: NASA/JPL-Caltech/Cornell Univ." if t < 4.6 else "Photo: NASA/JPL-Caltech" if t < 5.7 else "Photo: NASA/JPL/Texas A&M/Cornell")
 
 
 def sp4_stuck(t, im, m):
@@ -73,10 +70,6 @@ def sp5_alone(t, im, m):
 def sp6_dark(t, im, m):
     hud(im, 2210, 1 - soft((t - 2.5) / 0.4)); line(im, "22 MARCH 2010", fade(t, 0.1, 2.5, 0.25, 0.4)); credit(im, "Photo: NASA/JPL-Caltech/Cornell University, sun recreated", 1 - soft((t - 2.5) / 0.4))
     put(im, 0.5, 0.47, "\u201cSpirit?\u201d", 50, fade(t, 3.45, 6.75, 0.3)); return put(im, 0.5, 0.56, "NASA kept trying for over a year.", 42, fade(t, 3.95, 6.75, 0.3), col=(200, 200, 200))
-
-
-def sp7_still(t, im, m):
-    line(im, "It is still up there.", fade(t, 1.0, 3.35, 0.4, 0.3)); line(im, "Nobody could go and pull it out.", fade(t, 3.5, 6.1, 0.3, 0.3)); line(im, "So how do you pull yourself out?", fade(t, 6.25, 8.75, 0.3, 0.3)); return credit(im, "recreated", fade(t, 0.8, 8.75, 0.5, 0.3))
 
 
 def en2_back(t, im, m): return im

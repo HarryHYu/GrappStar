@@ -1,6 +1,10 @@
-"""Writing on ma1_mars and mo5_far: the bows, the metres on the ground, the words of SHOTLIST.md"""
+"""Writing on ma1b_mars and mo5b_far: the bows, the metres on the ground, the words of SHOTLIST2.md"""
 from PIL import Image, ImageDraw, ImageFont
-SHOTS = ["ma1_mars", "mo5_far"]
+from over_window import disc
+SHOTS = ["ma1b_mars", "mo5b_far"]
+# sounds he makes: second of the shot, seconds long, what
+VOICE = {"ma1b_mars": [(3.68, 0.30, "the Martian: tiny high gasp, he sees us"), (4.24, 0.55, "the Martian: thin quick squeak, runs behind the rock, stops short when he is hidden"), (6.48, 0.40, "the Martian: frightened squeak, jumps up from behind the rock"), (6.95, 1.90, "the Martian: small hoppy squeaks, one for each jump (about 5 a second), get softer to the right"),
+                       (12.20, 0.25, "the Martian: near now, small curious hm?"), (12.64, 0.40, "the Martian: loud short squeak, the dart has moved"), (13.02, 0.45, "the Martian: the same squeak runs away to the right")]}
 FONT = "/usr/share/fonts/truetype/liberation/LiberationSans-%s.ttf"; NEW = (255, 222, 70); WHITE = (255, 255, 255)
 
 
@@ -45,21 +49,37 @@ def scale(pen, m, n, a, upto=1e9):
 def flown(P, x): return [p for p in P if p[0] < x]
 
 
-def ma1_mars(t, im, m):
-    p = Pen(im); a = io(t, 3.45, 6.75)
-    if a: x = m["rovertop"][0]; p.text(max(x, 0.225), 0.115, "A 3 kg rover feels like 1.1 kg here.", 50, a, True)
-    if 10.75 <= t < 15.7:
-        E, M = curve(m, "earth"), curve(m, "mars"); w = io(t, 11.55, 99, 0.5); scale(p, m, 14, w); dots(p, E, 0.9 * w); x = m["dart"][0] if t < 14.05 else 9.0; f = flown(M, x); p.line(f + ([m["dart"][:2]] if t < 14.05 else []), 5.0, NEW, w)
-        b = E[len(E) // 2]; p.text(E[-1][0], E[-1][1] + 0.085, "about 5 m on Earth", 54, io(t, 12.0, 99), True); p.text(M[-1][0] + 0.012, M[-1][1] + 0.085, "up to 14 m on Mars", 60, io(t, 14.1, 99, 0.12), True)
-    p.text(0.5, 0.085, "Same springs, same dart. Only gravity changed.", 54, io(t, 10.1, 12.35), True); a = io(t, 12.5, 15.7, 0.2); p.text(0.5, 0.085, "distance = speed² ÷ gravity", 58, a, True); p.text(0.5, 0.155, "without the drag of the rope", 50, a, True)
+def ma1b_mars(t, im, m):
+    p = Pen(im); a = io(t, 2.1, 5.25)
+    if a: x = m["rovertop"][0]; p.text(max(x, 0.27), 0.115, "A 30 kg rover feels like 11 kg here.", 50, a, True)
+    if 6.2 <= t < 11.25:
+        E, M = curve(m, "earth"), curve(m, "mars"); w = io(t, 6.95, 99, 0.4); scale(p, m, 14, w); dots(p, E, 0.9 * w); x = m["dart"][0] if t < 9.15 else 9.0; f = flown(M, x); p.line(f + ([m["dart"][:2]] if t < 9.15 else []), 5.0, NEW, w)
+        p.text(E[-1][0], E[-1][1] + 0.085, "about 5 m on Earth", 60, io(t, 7.4, 99), True); p.text(M[-1][0] + 0.012, M[-1][1] + 0.085, "up to 14 m on Mars", 68, io(t, 9.2, 99, 0.12), True)
+    p.text(0.5, 0.085, "Same springs, same dart. Only gravity changed.", 54, io(t, 5.35, 7.75), True); a = io(t, 7.85, 11.25, 0.2); p.text(0.5, 0.085, "distance = speed² ÷ gravity", 58, a, True); p.text(0.5, 0.155, "with a longer rope, and no drag from the rope", 50, a, True)
     return p.done()
 
 
-def mo5_far(t, im, m):
-    p = Pen(im); a = io(t, 2.1, 4.55)
-    if a: x = m["rovertop"][0]; p.text(max(x, 0.30), 0.10, "A 3 kg rover feels like 0.5 kg here.", 50, a, True)
-    if 4.25 <= t < 9.4:
-        E, M, L = curve(m, "earth"), curve(m, "mars"), curve(m, "moon"); w = io(t, 5.1, 99, 0.5); scale(p, m, 32, w); dots(p, E, 0.9 * w, 2.8, 14); dots(p, M, 0.9 * w, 2.8, 14); p.line(flown(L, m["dart"][0]) + [m["dart"][:2]], 5.0, NEW, w); g = io(t, 6.9, 99, 0.6)
+def calm(im, w):
+    """the dark side of the dart in the round window sparkles where the sun just grazes it: only its grey parts are smoothed there (w: how much, 0..1)"""
+    import numpy as np
+    from PIL import ImageFilter
+    if w <= 0: return im
+    W, H = im.size; k = W / 1920; g = np.asarray(im.convert("RGB")).astype(int)[:int(0.62 * H)]; o = (g[..., 0] > 190) & (g[..., 1] > 70) & (g[..., 1] < 135) & (g[..., 2] < 95); ys, xs = np.nonzero(o)
+    if len(xs) < 200 * k * k: return im
+    h, ey, ex = np.histogram2d(ys, xs, bins=(max(int(0.62 * H / (90 * k)), 2), int(W / (90 * k)))); i, j = np.unravel_index(h.argmax(), h.shape); x, y = (ex[j] + ex[j + 1]) / 2, (ey[i] + ey[i + 1]) / 2      # where most orange is: the drill in the window
+    for _ in range(3): n = np.hypot(xs - x, ys - y) < 130 * k; x, y = xs[n].mean(), ys[n].mean()
+    x, y = int(x), int(y); r = int(135 * k); x0, y0, x1, y1 = max(x - r, 0), max(y - r, 0), min(x + r, W), min(y + r, H); c = im.convert("RGB").crop((x0, y0, x1, y1)); q = np.asarray(c).astype(int)
+    dark = (q.max(2) - q.min(2) < 40) & (q.mean(2) > 24) & (q.mean(2) < 190); odd = lambda v: max(3, int(round(v * k)) * 2 + 1)
+    near = Image.fromarray(np.uint8(dark * 255)).filter(ImageFilter.MaxFilter(odd(2))).filter(ImageFilter.MinFilter(odd(3))).filter(ImageFilter.GaussianBlur(0.8 * k)).point(lambda v: int(v * w)); soft = c.filter(ImageFilter.MedianFilter(odd(2)))
+    b = c.filter(ImageFilter.GaussianBlur(2.2 * k)); e = np.asarray(b.convert("L")).astype(float); gy, gx = np.gradient(e); edge = Image.fromarray(np.uint8(np.clip((np.hypot(gx, gy) * k - 2.2) / 3.0, 0, 1) * 255))      # the edges of the parts stay sharp
+    im = im.convert("RGB"); im.paste(Image.composite(Image.composite(soft, soft.filter(ImageFilter.GaussianBlur(2.0 * k)), edge), c, near), (x0, y0)); return im
+
+
+def mo5b_far(t, im, m):
+    im = disc(calm(im, io(t, 8.2, 99, 0.5)), (0, 0, 1, 0.6)) if t > 3.7 else im; p = Pen(im); a = io(t, 1.7, 4.0)
+    if a: x = m["rovertop"][0]; p.text(max(x, 0.30), 0.10, "A 30 kg rover feels like 5 kg here.", 50, a, True)
+    if t >= 3.7:
+        E, M, L = curve(m, "earth"), curve(m, "mars"), curve(m, "moon"); w = io(t, 4.5, 99, 0.4); scale(p, m, 32, w); dots(p, E, 0.9 * w, 2.8, 14); dots(p, M, 0.9 * w, 2.8, 14); p.line(flown(L, m["dart"][0]) + [m["dart"][:2]], 5.0, NEW, w); g = io(t, 6.3, 99, 0.6)
         if g > 0: u = next((j for j, q in enumerate(L) if q[0] > m["dart"][0]), len(L) - 1); dots(p, L[u:], g, 2.8, 14, NEW, (0.0, g))
-        p.text(E[-1][0], E[-1][1] + 0.085, "about 5 m on Earth", 52, io(t, 5.7, 99), True); p.line([(M[-1][0], M[-1][1] + 0.035), (M[-1][0], M[-1][1] + 0.118)], 2.4, WHITE, 0.8 * io(t, 6.2, 99)); p.text(M[-1][0], M[-1][1] + 0.150, "up to 14 m on Mars", 52, io(t, 6.2, 99), True); p.text(L[-1][0] + 0.03, L[-1][1] + 0.085, "up to 32 m on the Moon", 58, io(t, 7.3, 99, 0.15), True); p.text(L[-1][0] + 0.03, L[-1][1] + 0.145, "without the drag of the rope", 40, io(t, 7.95, 99, 0.2), True)
-    a = io(t, 19.95, 22.95); p.text(0.5, 0.085, "The rover is lighter there.", 52, a, True); p.text(0.5, 0.150, "So is our dart, so digging in is harder.", 52, a, True); return p.done()
+        p.text(E[-1][0], E[-1][1] + 0.085, "about 5 m on Earth", 60, io(t, 5.1, 99), True); p.line([(M[-1][0], M[-1][1] + 0.035), (M[-1][0], M[-1][1] + 0.138)], 2.4, WHITE, 0.8 * io(t, 5.6, 99)); p.text(M[-1][0], M[-1][1] + 0.176, "up to 14 m on Mars", 60, io(t, 5.6, 99), True); p.text(L[-1][0] + 0.03, L[-1][1] + 0.085, "up to 32 m on the Moon", 68, io(t, 6.6, 99, 0.15), True); p.text(L[-1][0] + 0.03, L[-1][1] + 0.150, "with a longer rope,", 42, io(t, 7.2, 99, 0.2), True); p.text(L[-1][0] + 0.03, L[-1][1] + 0.197, "without its drag", 42, io(t, 7.2, 99, 0.2), True)
+    return p.done()

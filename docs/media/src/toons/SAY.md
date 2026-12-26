@@ -15,15 +15,15 @@ Say it in your own words, this is only a draft that fits the pictures. Where not
 | 0:38.1 | 0:42.0 | Then winter came, and its panels couldn't face the sun. |
 | 0:49.6 | 0:54.1 | It's still up there. Nobody could go and pull it out. |
 | 0:55.0 | 0:58.0 | So how do you pull yourself out? |
-| 1:00.9 | 1:03.4 | Well, sailors have a trick. |
+| 1:00.9 | 1:03.4 | Sailors have a trick. |
 | 1:08.6 | 1:12.4 | Anchor out ahead, pull yourself along. It's called kedging. |
 | 1:16.6 | 1:19.6 | Does it work on land? |
-| 1:21.7 | 1:23.0 | Works on land too. |
+| 1:21.7 | 1:23.0 | Works here too. |
 | 1:23.1 | 1:24.2 | Mostly. |
 | 1:24.2 | 1:26.0 | Now try the Moon. |
 | 1:56.6 | 2:00.3 | That anchor's coming back. In an hour forty eight. |
 | 2:00.8 | 2:04.5 | In real life, nobody's up there to throw it. |
-| 2:04.5 | 2:09.2 | So we designed one that throws itself. This is the dart. |
+| 2:04.5 | 2:09.2 | We designed one that throws itself. This is the dart. |
 | 2:09.4 | 2:13.0 | Batteries, and a board that looks after them. |
 | 2:13.5 | 2:20.5 | The brain, a sensor that feels when a drill gets stuck, and a camera with live video. |
 | 2:21.9 | 2:27.5 | Motors for the drills, the arms, and the leg that flips it over. |
@@ -34,13 +34,13 @@ Say it in your own words, this is only a draft that fits the pictures. Where not
 | 2:46.8 | 2:51.0 | The main computer runs everything and gets the dart's video. |
 | 2:51.2 | 2:53.4 | Its own camera looks ahead. |
 | 2:56.1 | 2:58.5 | GrappStar. |
-| 3:01.9 | 3:06.9 | First it has to work here. So, the rover's stuck. |
+| 3:01.9 | 3:06.9 | First it has to work here. The rover is stuck. |
 | 3:07.9 | 3:16.1 | It'll scan the ground ahead. Rocks are bad, soft soil is good, and it'll pick the best spot itself. |
-| 3:18.8 | 3:23.6 | The springs pack the energy of a cricket ball at fifty k's. |
+| 3:18.8 | 3:23.6 | The springs pack the punch of a flying cricket ball. |
 | 3:24.5 | 3:27.3 | And off it goes. |
-| 3:28.1 | 3:33.9 | The rover can't see everything, so the dart will look too. Uh oh, a rock. |
+| 3:28.1 | 3:33.9 | The rover can't see everything, so the dart will look too. A rock. Too hard. |
 | 3:34.7 | 3:42.3 | So the rope will slow it down in little tugs, and it'll land short, in the soft spot. |
-| 3:46.5 | 3:49.5 | Then the leg just flips it over. |
+| 3:46.0 | 3:50.4 | Then the leg tips it over, and the arms roll it upright. |
 | 3:52.1 | 3:59.1 | Now the important bit. The arms push down, it stands up on its drills, and they bite. |
 | 3:59.9 | 4:05.3 | The rope will give little tugs to help them settle in. |
 | 4:06.1 | 4:11.1 | That's the best case. It'll usually stop earlier. We test that next. |

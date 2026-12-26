@@ -209,7 +209,7 @@ def tricorn(k, M):
     A = np.linspace(0, 2 * math.pi, n, endpoint=False); v = [at(a, t) for t in (0, 0.5, 1) for a in A]; f = [(j * n + i, j * n + (i + 1) % n, (j + 1) * n + (i + 1) % n, (j + 1) * n + i) for j in range(2) for i in range(n)]; v2 = [(x * 0.985, y * 0.985, z + 0.013) for x, y, z in v]; k.add(v + v2, f + [tuple(q + len(v) for q in g)[::-1] for g in f], felt, M); k.tube([at(a, 1.0) for a in A], 0.013, gold, 5, True, M)
 
 def strawhat(k, M):
-    st, band = mat("straw", "#dcb45a", 0.8), mat("band", "#9c2f28"); w = lambda a, j: (1, 0.022 * math.sin(2 * a + 0.6) * (j in (0, 1)) + 0.016 * math.sin(5 * a) * (j in (0, 1))); k.lathe([(0.43, 0.012), (0.42, 0.028), (0.235, 0.018), (0.225, 0.10), (0.20, 0.17), (0.12, 0.195)], st, M, 16, wob=w); k.lathe([(0.243, 0.022), (0.241, 0.030), (0.234, 0.072), (0.230, 0.076)], band, M, 16)
+    st, band = mat("straw", "#dcb45a", 0.8), mat("band", "#9c2f28"); w = lambda a, j: (1, 0.022 * math.sin(2 * a + 0.6) * (j in (1, 2)) + 0.016 * math.sin(5 * a) * (j in (1, 2))); k.lathe([(0.232, 0.008), (0.43, 0.012), (0.42, 0.028), (0.235, 0.018), (0.225, 0.10), (0.20, 0.17), (0.12, 0.195), (0.003, 0.200)], st, M, 16, caps=False, wob=w); k.lathe([(0.243, 0.022), (0.241, 0.030), (0.234, 0.072), (0.230, 0.076)], band, M, 16, caps=False)
 
 def shine():
     """soft white streak on glass"""

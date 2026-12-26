@@ -406,7 +406,7 @@ class Furrow:
         h = s.co - 0.006 * (1 - s.e) + z * s.e; s.me.vertices.foreach_set("co", np.c_[gx.ravel(), s.gy.ravel(), h.ravel()].astype(np.float32).ravel()); s.me.attributes["moist"].data.foreach_set("value", np.clip(0.9 * on * (a < 0.07) + gauss(d), 0, 1).ravel().astype(np.float32)); s.me.update()
 
 
-@shot("ca1_cart", spp=7, noise=0.08)
+@shot("ca1_cart", spp=7, noise=0.08, quick=[(4, 32, 4), (46, 59, 4), (60, 69, 8), (70, 76, 4), (145, 150, 4), (181, 206, 4), (249, 283, 4)])      # fly out of the eye, throw, snag, jerk, fly into the eye
 def ca1(o):
     """the same trick on land. Mostly it works"""
     sec, n = 12.0, 288; c_ = bpy.context.scene.cycles; c_.adaptive_min_samples = 4; c_.max_bounces, c_.diffuse_bounces, c_.glossy_bounces, c_.transmission_bounces, c_.transparent_max_bounces = 4, 2, 2, 3, 6

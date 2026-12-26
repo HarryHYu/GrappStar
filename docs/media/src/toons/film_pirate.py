@@ -167,7 +167,7 @@ def look(p, H, tgt):
 
 
 # ================================================================== pi1b
-@shot("pi1b_stuck", spp=16, noise=0.05, quick=[(19, 38, 4), (49, 54, 4), (77, 80, 4), (92, 97, 4), (105, 108, 4)])      # camera rushes in, he blows, arms fall, turns to us, hat goes back
+@shot("pi1b_stuck", spp=16, noise=0.05, quick=[(19, 38, 4), (49, 54, 4), (50, 52, 8), (77, 80, 4), (92, 97, 4), (105, 108, 4)])      # camera rushes in, he blows, arms fall, turns to us, hat goes back
 def pi1b(o):
     """alone on a flat sea, no wind: stuck like Spirit. He blows into his own sail. Nothing. Hm? Ha!"""
     sea = Sea(amp=0.011); boat = Boat(); him = Man("pirate", "him"); sec = 5.5; light()

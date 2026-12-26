@@ -113,16 +113,30 @@ def rough(out, sound=None, w=640, h=360):
 
 
 def fetch():
-    """only the files of the film are taken out of each branch, nothing is merged"""
-    os.makedirs(PARTS, exist_ok=True); g = ["git", "-C", REPO]; rel = "docs/media/film/parts/toons/"
-    heads = [l.split("refs/heads/")[1] for l in subprocess.run(g + ["ls-remote", "--heads", "origin", "film/*"], capture_output=True, text=True, check=True).stdout.splitlines()]
+    """only the files of the film are taken out of each branch, nothing is merged. A piece that lies on several branches comes from the newest commit, and every file gets the date of its commit, so that repaired pictures win over old ones (dates from GitHub, through gh; kept in .dates)"""
+    from concurrent.futures import ThreadPoolExecutor as X
+    import calendar, time
+    os.makedirs(PARTS, exist_ok=True); g = ["git", "-C", REPO]; rel = "docs/media/film/parts/toons/"; load = lambda n: json.load(open(os.path.join(PARTS, n))) if os.path.exists(os.path.join(PARTS, n)) else {}
+    heads = [l.split("refs/heads/")[1] for l in subprocess.run(g + ["ls-remote", "--heads", "origin", "film/*"], capture_output=True, text=True, check=True).stdout.splitlines()]; subprocess.run(g + ["fetch", "-q", "--depth", "1", "origin"] + [f"+refs/heads/{b}:refs/remotes/origin/{b}" for b in heads], check=True)
+    ids, dates = load(".ids"), load(".dates"); slug = re.search(r"([^/:]+/[^/]+?)(?:\.git)?/?$", subprocess.run(g + ["remote", "get-url", "origin"], capture_output=True, text=True, check=True).stdout.strip())[1]; todo = []
     for b in heads:
-        subprocess.run(g + ["fetch", "-q", "--depth", "1", "origin", f"+refs/heads/{b}:refs/remotes/origin/{b}"], check=True); ls = subprocess.run(g + ["ls-tree", "-r", "origin/" + b, rel], capture_output=True, text=True, check=True).stdout.splitlines(); c = 0
-        for l in ls:
-            sha, p = l.split()[2], l.split("\t")[1]; q = os.path.join(PARTS, os.path.basename(p)); old = os.path.join(PARTS, ".ids"); ids = json.load(open(old)) if os.path.exists(old) else {}
-            if ids.get(os.path.basename(p)) == sha and os.path.exists(q): continue
-            open(q, "wb").write(subprocess.run(g + ["cat-file", "blob", sha], capture_output=True, check=True).stdout); ids[os.path.basename(p)] = sha; json.dump(ids, open(old, "w")); c += 1
-        print(b, len(ls), "files,", c, "new")
+        for l in subprocess.run(g + ["ls-tree", "-r", "origin/" + b, rel], capture_output=True, text=True, check=True).stdout.splitlines(): todo.append((b, l.split("\t")[1], l.split()[2]))
+    def when(q):
+        r = subprocess.run(["gh", "api", f"repos/{slug}/commits?sha={q[0]}&path={q[1]}&per_page=1", "--jq", ".[0].commit.committer.date"], capture_output=True, text=True).stdout.strip(); return calendar.timegm(time.strptime(r, "%Y-%m-%dT%H:%M:%SZ")) if r else None
+    ask = list({(os.path.basename(q[1]), q[2]): q for q in todo if f"{os.path.basename(q[1])} {q[2]}" not in dates}.values())
+    with X(12) as x:
+        for q, d in zip(ask, x.map(when, ask)):
+            if d: dates[f"{os.path.basename(q[1])} {q[2]}"] = d
+    json.dump(dates, open(os.path.join(PARTS, ".dates"), "w")); best = {}; c = {}
+    for b, p, sha in todo:
+        n = os.path.basename(p); d = dates.get(f"{n} {sha}", 0)
+        if n not in best or d > best[n][0]: best[n] = (d, sha, b)
+    for n, (d, sha, b) in best.items():
+        q = os.path.join(PARTS, n)
+        if ids.get(n) != sha or not os.path.exists(q): open(q, "wb").write(subprocess.run(g + ["cat-file", "blob", sha], capture_output=True, check=True).stdout); ids[n] = sha; c.setdefault(b, []).append(n)
+        if d: os.utime(q, (d, d))
+    json.dump(ids, open(os.path.join(PARTS, ".ids"), "w"))
+    for b in c: print(b, "new:", " ".join(sorted(n for n in c[b] if not n.endswith(".json"))))
 
 
 if __name__ == "__main__":

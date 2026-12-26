@@ -18,6 +18,8 @@ def main(what):
             for o, base, P, Pi, body in q.items:
                 k = o.name[5:].split(".")[0]
                 if k in S and k in M0: m = np.array(P @ base); m[:3, 3] *= 1000; m = m @ np.linalg.inv(M0[k]); S[k] = S[k].transform(m[:3])                          # joints as in the film
+    if what == "launcher":
+        from film_launch import EYE_AT, SH; m = C.m3.Manifold; x, y, _ = EYE_AT; g = SH.GZ; S["watch"] = m.cube((38, 36, 7)).translate((x - 24, y - 18, g)) + m.cylinder(200, 6.5).translate((x - 6, y, g + 4)) + m.cube((41, 70, 46)).translate((x - 21, y - 35, g + 200))      # the camera on its post, plain blocks
     for q in plan:
         for i in q.ids:
             if i in S: own[i] = q

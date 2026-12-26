@@ -66,7 +66,7 @@ def plan_launcher(ids, group):
             P("stand", ["winch_bracket"], t(6.0), [(0, -110, 4), (0, 0, 4)], 1.5, (-0.8, -0.8), (Y, 70), 25), P("lever 1", group("left: dart"), t(6.0), [dg(150, 15)], 1.4, (-0.3, 0.9), (Y, 70), 25), P("lever 2", group("right: sled"), t(6.0), [dg(210, 15)], 1.4, (0.4, -0.8), (Y, 70), 25),
             P("winch gear", ["winch_gear", "s:winch gear hub"], t(6.5), [(0, -70, 0)], 1.4, (-0.9, 0.2), (Y, 180), 25), P("gears", [f"winch_idler_{n}" for n in (1, 2, 3)], t(7.0), [(0, -70, 0)], 1.4, (-0.7, 0.8), (Y, 200), 25), P("bar", ["winch_idler_bar"] + k("s:gear bar"), t(7.25), [(0, -80, 0)], 1.4, (-0.9, -0.3), (Y, 60), 25),
             P("motor", gear, t(7.5), [(0, -150, 0)], 1.9, (0.85, -0.6), (Y, 80), 40, True),
-            P("lever 3", group("third lever"), t(8.25), [(109.2, -1.3, -64), (9.2, -1.3, -64), (-20.8, -1.3, -12), (0, -1.3, 0)], 1.2, (0.8, -0.8), (Y, 0), 10), P("box", group("electronics box"), t(8.0), [(-6.5, 160, 0), (-6.5, 0, 0)], 1.6, (-0.2, 0.95), (Z, 60), 10), P("box lid", ["frame_ebay_lid"], t(8.75), [(0, 150, 0)], 1.5, (-0.6, 0.95), (Z, 50), 25), P("computer", ["base_jetson"], t(8.75), [(120, 0, 4), (0, 0, 4)], 1.6, (0.95, -0.7), (Z, 80), 10),
+            P("lever 3", group("third lever"), t(8.0), [(109.2, -1.3, -64), (9.2, -1.3, -64), (-20.8, -1.3, -12), (0, -1.3, 0)], 1.2, (0.8, -0.8), (Y, 0), 10), P("box", group("electronics box"), t(8.0), [(-6.5, 160, 0), (-6.5, 0, 0)], 1.6, (-0.2, 0.95), (Z, 60), 10), P("box lid", ["frame_ebay_lid"], t(8.75), [(0, 150, 0)], 1.5, (-0.6, 0.95), (Z, 50), 25), P("computer", ["base_jetson"], t(8.25), [(120, 0, 4), (0, 0, 4)], 1.5, (0.95, -0.7), (Z, 80), 10), P("watch", ["watch"], t(8.5), [(70, -40, 0)], 1.7, (0.95, -0.35), (Z, 100), 25, True),
             P("stand screws", k("s:gear stand"), t(6.5), [(0, -60, 45), (0, 0, 45)], 0.9, (-0.6, 0.5), (Z, 0), 20, turns=2), P("motor screws", k("s:motor foot"), t(8.0), [(58, 15, 50), (0, 0, 50)], 1.1, (0.8, 0.3), (Z, 0), 20, turns=2), P("box screws", ["s:box tab", "s:box lid"], t(9.25), [(0, 0, 45)], 0.9, (-0.5, 0.9), (Z, 0), 20, turns=2),
             P("spring 1", coil("r"), t(8.5), [dg(195, 45)], 1.6, (0.8, 0.4), (Y, 50), 25), P("springs", coil("l"), t(8.5), [dg(165, 45)], 1.6, (0.5, 0.95), (Y, -50), 25), P("spring 3", coil("m"), t(9.0), [dg(195, 45)], 1.6, (0.85, 0.7), (Y, 60), 25, True),
             P("pins R", k("launch_pin_gate_r", "launch_pin_yoke_r"), t(9.5), [(0, -110, 0)], 1.3, (0.9, 0.2), (Y, 90), 25), P("pins L", k("launch_pin_gate_l", "launch_pin_yoke_l"), t(9.5), [(0, 110, 0)], 1.3, (0.9, 0.9), (Y, 90), 25),
@@ -83,7 +83,7 @@ def page():
     G_["launch way"] = dict(i=[-x for x in G_["sled with yoke"]["p"][0]]); return lambda l: list(G_[l]["i"])
 
 
-def launcher_ids(): B = json.load(open(os.path.join(SH.DATA, "base.json")))["parts"]; return [k for k in B if k not in ("crank", "ext", "crank_w", "dummy", "launch_dart", "s:crank", "s:ext", "bar")] + ["coil_l", "coil_r", "coil_m"]
+def launcher_ids(): B = json.load(open(os.path.join(SH.DATA, "base.json")))["parts"]; return [k for k in B if k not in ("crank", "ext", "crank_w", "dummy", "launch_dart", "s:crank", "s:ext", "bar")] + ["coil_l", "coil_r", "coil_m", "watch"]
 CLICKS_L = plan_launcher(launcher_ids(), page()) + [Part("dart", [], B2 + 10.0, [(-1, 0, -0.67)], big=True)]
 
 
@@ -156,7 +156,7 @@ def camera_at(t):
 
 # ------------------------------------------------------------------ the world, once for each shot
 LABELS = dict(frame=("d:frame", 2.0, 5.0), brain=("d:xiao", 4.5, 8.2), drills=("d:drill_leg_R_auger", 6.0, 9.7), leg=("d:righting_leg", 8.5, 11.4), camera=("d:camera", 10.0, 12.6), nose=("d:nose", 11.0, 12.9),
-              drum=("winch_drum", B2 + 5.0, B2 + 8.2), motor=("motor_gearbox", B2 + 7.5, B2 + 10.6), springs=("coil_r", B2 + 9.0, B2 + 10.9))      # label -> (piece, from, to)
+              drum=("winch_drum", B2 + 5.0, B2 + 7.75), watch=("watch", B2 + 8.5, B2 + 10.9), motor=("motor_gearbox", B2 + 7.5, B2 + 10.6), springs=("coil_r", B2 + 9.0, B2 + 10.9))      # label -> (piece, from, to)
 
 
 def take(t0):
@@ -179,7 +179,7 @@ def take(t0):
         if way == "bench": ob.setdefault("d:wires_bench", []).append(o)
         else: late.append((FI.growing(o, np.concatenate(U)), {"low": 3.8, "front": 4.6, "tail": 4.7, "drill": 4.7, "cam": 4.8, "arm_L": 5.5, "arm_R": 6.0}.get(way, 6.1), 0.4))
     # ---- launcher
-    L = D.Launcher(SH.DATA); J = wd.m.joints(1.0); J.pop("rover"); L.set(J); lo = {k: [o] for k, o in L.O.items()}; lo.update({"coil_" + q: [bpy.data.objects["base_coil_" + q]] for q in "lrm"}); pg = page(); PL = plan_launcher(list(lo), pg); BODY = set(pg("launcher")) | {"winch_line_pack", "launch_pin_gate_r"}; BODY &= set(lo)
+    L = D.Launcher(SH.DATA); J = wd.m.joints(1.0); J.pop("rover"); L.set(J); lo = {k: [o] for k, o in L.O.items()}; import film_launch; wt = film_launch.Watch(L.root); lo["watch"] = [wt.o, next(o for o in L.root.children if o.name.startswith("base_watch_post"))]; lo.update({"coil_" + q: [bpy.data.objects["base_coil_" + q]] for q in "lrm"}); pg = page(); PL = plan_launcher(list(lo), pg); BODY = set(pg("launcher")) | {"winch_line_pack", "launch_pin_gate_r"}; BODY &= set(lo)
     seat = D.mat(D.T(OFF + V3(0, 0, HIGH * 1000)) @ wd.m.dart(1.0)); down = Matrix.Translation((0, 0, -HIGH)) @ seat
     rq_ = FI.clean_rope(wd.m.rope(1.0)); ro = D.line_obj("rope", rq_, "LINE", 1.0); FI.growing(ro, FI.along(ro, rq_[0])); ro.parent = L.root
     for nm, plan, have in (("dart", PD, ob), ("launcher", PL, lo)):

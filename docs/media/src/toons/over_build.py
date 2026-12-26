@@ -10,7 +10,7 @@ soft = lambda u: (lambda u: u * u * (3 - 2 * u))(min(max(u, 0.0), 1.0))
 # name: (from, to, head, line, x, y of the left end of the head's base line as parts of the picture); seconds on the clock of the whole take
 L = dict(frame=(2.0, 5.0, "Frame", "takes all the force", 0.055, 0.865), brain=(4.5, 8.2, "Brain and radio", "talks to the rover", 0.055, 0.115), drills=(6.0, 9.7, "Two drills", "dig it in", 0.055, 0.865), leg=(8.5, 11.4, "Leg", "flips it the right way up", 0.055, 0.115),
          camera=(10.0, 12.6, "Camera", "looks out of the nose", 0.70, 0.115), nose=(11.0, 12.9, "Soft nose", "takes the landing", 0.70, 0.865),
-         drum=(B2 + 5.0, B2 + 8.2, "Rope drum", "reels the dart back in", 0.055, 0.20), motor=(B2 + 7.5, B2 + 10.6, "Motor", "pulls the springs, then the rope", 0.655, 0.84), springs=(B2 + 9.0, B2 + 10.9, "Springs", "throw it", 0.76, 0.46))
+         watch=(B2 + 8.5, B2 + 10.9, "Camera", "finds soft ground", 0.70, 0.665), drum=(B2 + 5.0, B2 + 7.75, "Rope drum", "reels the dart back in", 0.055, 0.125), motor=(B2 + 7.5, B2 + 10.6, "Motor", "pulls the springs, then the rope", 0.655, 0.84), springs=(B2 + 9.0, B2 + 10.9, "Springs", "throw it", 0.76, 0.46))
 HEAD, LINE = 52 / 1080, 42 / 1080
 
 

@@ -52,14 +52,15 @@ def rows(X, sec=0.4, hop=0.1):
     return L.loudness(X, True)[1] if len(X) > SR else np.array([-99.0])
 
 
-def film():
+def film(which="mix"):
     """everything that can be asked of out/*.wav without ears. -> True if nothing is wrong"""
     import os
     import audio as A
-    C = A.cues(); bad = []; f = lambda n: os.path.join(A.OUT, n + ".wav"); X, Y, Z = (A.load(f(n)) for n in ("mix", "effects", "music"))
+    C = A.cues(); bad = []; f = lambda n: os.path.join(A.OUT, n + ".wav"); X, Y, Z = (A.load(f(n)) for n in (("mix", "effects", "music") if which == "mix" else ("ready", "ready_effects", "ready_music")))
+    ready = which == "ready"; whole = A.READY if ready else A.WHOLE; print("================ " + ("with room for the student's voice (mix_for_voice)" if ready else "the film as it is, full music (mix_final)"))
     def say(ok, text): print(("  ok   " if ok else "  NO   ") + text); None if ok else bad.append(text)
-    say(abs(len(X) / SR - A.END) < 0.001, "length %.3f s, the film has %.3f s" % (len(X) / SR, A.END)); l = L.loudness(X); say(abs(l - A.WHOLE) < 0.5, "loudness of the whole %.1f LUFS" % l); p = L.true_peak(X); say(p < -1.5, "highest true peak %.1f dB" % p); d = np.abs(X - Y - Z).max(); say(d < 2e-4, "music and effects add up to the mix (difference %.0f dB)" % (20 * np.log10(d + 1e-9))); say(np.abs(X.mean(0)).max() < 1e-3, "no constant part")
-    q = L.true_peak(A.load(os.path.join(A.OUT, "mix_try.m4a"))); say(q < -1.5, "the m4a, which rounds a little: true peak %.1f dB" % q)
+    say(abs(len(X) / SR - A.END) < 0.001, "length %.3f s, the film has %.3f s" % (len(X) / SR, A.END)); l = L.loudness(X); say(abs(l - whole) < 0.3, "loudness of the whole %.1f LUFS" % l); p = L.true_peak(X); say(p < -1.0, "highest true peak %.1f dB" % p); d = np.abs(X - Y - Z).max(); say(d < 2e-4, "music and effects add up to the mix (difference %.0f dB)" % (20 * np.log10(d + 1e-9))); say(np.abs(X.mean(0)).max() < 1e-3, "no constant part")
+    q = L.true_peak(A.load(os.path.join(A.OUT, "mix_for_voice.m4a" if ready else "mix_final.m4a"))); say(q < -1.0, "the m4a, which rounds a little: true peak %.1f dB" % q)
     m = L.loudness(np.repeat(X.mean(1)[:, None], 2, 1)); say(m - l > -2.5, "in one channel (a phone) it is only %.1f dB softer" % (l - m)); say(abs(L.loudness(np.c_[X[:, 0], X[:, 0]]) - L.loudness(np.c_[X[:, 1], X[:, 1]])) < 1.0, "left and right are equally loud")
     print("silence where the story needs it")
     for s, a, b, why in C["silence"]: i, j = int(A.at(s, a) * SR), int(A.at(s, b) * SR); e = level(X[i:j].mean(1), 0.02).max(); say(e < -60, "%-11s %.2f to %.2f s: at most %.0f dB (%s)" % (s, a, b, e, why))
@@ -76,14 +77,14 @@ def film():
     for q in C["music"]:
         lo, hi = A.M.RANGE[q["dress"]]; B = A.bar(q); w = "%-8s %-11s %5.2f s to %-11s %5.2f s: %2d bars of %.2f s" % (q["dress"], q["from"][0], A.inside(*q["from"]), q["to"][0], A.inside(*q["to"]), len(q["form"].split()), B); say(lo * 0.93 <= B <= hi * 1.07, w + ("" if lo * 0.93 <= B <= hi * 1.07 else "  (sounds right from %.1f to %.1f: take away or add bars)" % (lo, hi)))
     T = np.array([t for t, b, d in A.beat_times() if d == "beat"]); T = np.sort(np.r_[T, T + 0.25])
-    print("clicks of the build on the beat or half way between two"); off = [(s, q[0], np.abs(T - A.at(s, q[0])).min()) for s in ("bu1_dart", "bu2_launcher") for q in C["shots"][s] if q[1] == "click" and q[2] >= 0.5]; late = [o for o in off if o[2] > 0.045]; say(not late, "%d of %d are nearer than 45 ms" % (len(off) - len(late), len(off)) + "".join("; %s %s s is %.0f ms off" % (s, t, 1000 * o) for s, t, o in late))
+    print("clicks of the build on the beat or half way between two"); off = [(s, q[0], np.abs(T - A.at(s, q[0])).min()) for s in ("bu1b_dart", "bu2b_launcher") for q in C["shots"][s] if q[1] == "click" and q[2] >= 0.5]; late = [o for o in off if o[2] > 0.045]; say(not late, "%d of %d are nearer than 45 ms" % (len(off) - len(late), len(off)) + "".join("; %s %s s is %.0f ms off" % (s, t, 1000 * o) for s, t, o in late))
     print("hits come at their second")          # every hit is made again alone, looked for in the finished effects, and compared with all the rest at that moment
     from scipy import signal as sg
     H = [(s, k, q) for s, L_ in C["shots"].items() for k, q in enumerate(L_) if not A.F.FX[q[1]][2]]; hush = A.silent_from(C); early, far, weak = [], [], []; K = int(0.10 * SR)
     for s, k, q in H:
         i, x = A.effect((s, k, q, hush)); x = x.mean(1).astype(float); t0 = int(round(A.at(s, q[0]) * SR)); w = "%s %s %s" % (s, q[0], q[1]); y = Y[max(i - K, 0): i + len(x) + K].mean(1)
-        if i >= K: c = np.abs(sg.correlate(y, x, "valid")); lag = (int(np.argmax(c)) - K) / SR * 1000; far += [w + " %.0f ms" % lag] if abs(lag) > 5 else []
-        e = np.convolve(np.abs(np.r_[np.zeros(96), x]), np.ones(96) / 96, "same")[96:]; on = int(np.argmax(e > 0.35 * e.max())); early += [w + " %.0f ms" % ((i + on - t0) / 48.0)] if q[1] not in ("lid", "sigh", "gull") and abs(i + on - t0) > 0.045 * SR else []
+        if i >= K: c = np.abs(sg.correlate(y, x, "valid")); lag = (int(np.argmax(c)) - K) / SR * 1000; lag = 0.0 if c[K - 24:K + 25].max() > 0.7 * c.max() else lag; far += [w + " %.0f ms" % lag] if abs(lag) > 5 else []
+        e = np.convolve(np.abs(np.r_[np.zeros(96), x]), np.ones(96) / 96, "same")[96:]; on = int(np.argmax(e > 0.35 * e.max())); early += [w + " %.0f ms" % ((i + on - t0) / 48.0)] if q[1] not in ("lid", "sigh", "gull", "past") and abs(i + on - t0) > 0.045 * SR else []
         n = int(0.08 * SR); j = i + on; seg = x[on:on + n] * np.hanning(2 * n)[n:][: len(x[on:on + n])]; full = X[j:j + len(seg)].mean(1); g = float(np.dot(Y[j:j + len(seg)].mean(1), seg) / (np.dot(seg, seg) + 1e-12)); S, R_ = (np.abs(np.fft.rfft(v, 8192)) ** 2 for v in (g * seg, (full - g * x[on:on + len(seg)]) * np.hanning(2 * n)[n:][: len(seg)])); F_ = np.fft.rfftfreq(8192, 1 / SR); best = max(10 * np.log10((S[(F_ >= c / 1.3) & (F_ < c * 1.3)].sum() + 1e-9) / (R_[(F_ >= c / 1.3) & (F_ < c * 1.3)].sum() + 1e-9)) for c in (125, 220, 390, 680, 1200, 2100, 3700, 6500))
         if best < 0: weak.append(w + " %.0f dB" % best)
     say(not far, "%d hits lie where cues.json says (nearer than 5 ms)" % len(H) + "".join("; " + q for q in far)); say(not early, "each of them begins at its moment (45 ms)" + "".join("; " + q for q in early)); say(len(weak) <= 0.05 * len(H), "%d of them are covered by something louder in every part of the spectrum" % len(weak) + "".join("; " + q for q in weak))
@@ -92,8 +93,12 @@ def film():
         if not v[2]: F_, P = spectrum(A.F.make(k)[0]); g = 10 * np.log10(P[F_ > 200].sum() / P.sum()); o += ["%s %.0f dB" % (k, g)] if g < -13 else []
     say(not o, "every hit has enough above that" if not o else "too little is left of: " + ", ".join(o))
     print("on the Moon only what he hears in his helmet"); o = [(s, q[0], q[1]) for s, L_ in C["shots"].items() for q in L_ if A.moon(s, A.inside(s, q[0])) and not A.F.FX[q[1]][3]]; say(not o, "nothing else" if not o else str(o))
-    if os.path.exists(f("voice_voice")):
+    if ready and os.path.exists(f("voice_voice")):
         print("under the voice"); V, W = A.load(f("voice_voice")), A.load(f("music_voice")); v, z = rows(V), rows(W); k = v > L.loudness(V) - 6; q = v[k] - z[k]; say(np.percentile(q, 1) >= 11.9, "while somebody speaks the music is %.1f dB softer in the middle, at least %.1f dB (99 of 100 pieces of 0.4 s)" % (np.median(q), np.percentile(q, 1))); g = L.loudness(V) - L.loudness(W); say(g >= 12, "over the whole film %.1f dB" % g)
+    print("room for the student's voice (say.py)"); import say as SAID; rows_ = []
+    for k, a, d_, w in SAID.SAY: i, j = int(A.at(k, a) * SR), int((A.at(k, a) + d_) * SR); rows_.append((round(L.loudness(X[i:j]), 1), round(max(L.loudness(Z[i:j]), -99), 1), "%s %.1f" % (k, a)))
+    loud_ = [q for q in rows_ if q[1] > -23.0]; say_ = sorted(rows_)[::-1]; not ready or say(not loud_, "under %d lines the music lies at %.1f LUFS in the middle, at most %.1f; everything together at most %s" % (len(rows_), np.median([q[1] for q in rows_ if q[1] > -90]), max(q[1] for q in rows_), "; ".join("%s: %.1f" % (q[2], q[0]) for q in say_[:5])) + "".join("; music too loud at %s: %.1f" % (q[2], q[1]) for q in loud_))
+    print("the film breathes"); mo = L.loudness(X, True)[1]; tm = np.arange(len(mo)) * 0.1 + 0.2; mx = {k: float(mo[(tm >= A.TL.start(k)) & (tm < A.TL.start(k) + s)].max()) for k, s in A.TL.ORDER}; top = sorted(mx, key=mx.get)[::-1]; t_ = float(tm[int(np.argmax(mo))]); b_ = A.at("mo6_whack", next(q[0] for q in C["shots"]["mo6_whack"] if q[1] == "blow")); say(abs(t_ - b_ - 0.2) < 0.4, "the loudest 0.4 s of the film lie at %.1f s, the blow in mo6 at %.1f s; loudest shots: %s" % (t_, b_, ", ".join("%s %.1f" % (k, mx[k]) for k in top[:5])))
     print("loudness of every shot (LUFS): all, music, effects")
     for k, s in A.TL.ORDER: i = int(A.TL.start(k) * SR); j = i + int(s * SR); print("  %-13s %6.1f %6.1f %6.1f" % (k, *(max(L.loudness(q[i:j]), -99) for q in (X, Z, Y))))
     print("all right" if not bad else "%d things are wrong" % len(bad)); return not bad

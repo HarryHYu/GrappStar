@@ -39,7 +39,7 @@ def line(im, s, a=1.0, y=0.855, size=58): return put(im, 0.5, y, s, size, a)
 def hud(im, day=None, a=1.0, col=(235, 235, 235), size=44):
     put(im, 0.066, 0.088, "SPIRIT", 46, a * 0.9, True, (235, 235, 235), "lm")                          # large enough to be read on a phone
     return put(im, 0.066, 0.153, "DAY {:,}".format(int(day)), size * 1.5, a, True, col, "lm") if day is not None else im
-def credit(im, s, a=1.0): return put(im, 0.945, 0.952, s, 26, a * 0.9, col=(205, 205, 205), anchor="rm")
+def credit(im, s, a=1.0, size=26): return put(im, 0.945, 0.952, s, size, a * 0.9, col=(205, 205, 205), anchor="rm")
 
 
 def sp1_wake(t, im, m):
@@ -52,23 +52,41 @@ def money(t): return int(round(1.08e9 * (1 - (1 - lin((t - 6.85) / 0.75)) ** 3) 
 def sp2_made(t, im, m):
     c = [i for i, a in enumerate(CUT2) if t >= a][-1]; line(im, "3 years of work", fade(t, 0.15, 2.30, 0.2, 0.05)); line(im, "10 JUNE 2003", fade(t, 2.42, 3.75, 0.15, 0.05)); line(im, "487 million km", fade(t, 3.9, 5.30, 0.15, 0.05))
     if c == 4: line(im, "Landing, wrapped in airbags.", fade(t, 5.40, 6.80, 0.12, 0.05))
-    if c == 5: put(im, 0.5, 0.80, "${:,}".format(money(t)), 104, 1, True); put(im, 0.5, 0.880, "for two rovers, all years of driving included", 40, soft((t - 7.45) / 0.25))
+    if c == 5: put(im, 0.5, 0.80, "${:,}".format(money(t)), 104, 1, True); put(im, 0.5, 0.885, "for two rovers, driving included", 50, soft((t - 6.95) / 0.25))
     return credit(im, ["Photo: NASA/KSC", "Photo: NASA/KSC", "Photo: NASA/KSC", "recreated", "recreated", "Photo: NASA/KSC"][c])
 
 
 def sp3_happy(t, im, m):
     d = day3(t); g = soft((t - 1.30) / 0.15) * (1 - soft((t - 2.00) / 0.35)); hud(im, d, 1 - soft((t - 5.5) / 0.35), tuple(int(235 + (q - 235) * g) for q in (90, 255, 120)), 44 + 24 * g)          # three months are over: the counter stops at 90 and stands large
     line(im, "Built to last three months.", fade(t, 0.15, 3.0, 0.2))
-    if 5.7 <= t: line(im, "It lasted six years.", fade(t, 6.3, 9.4))
+    if 5.7 <= t: line(im, "Five years later, it was still going.", fade(t, 6.2, 9.4))
     return credit(im, "recreated" if t < 3.3 else "Photo: NASA/JPL-Caltech/Cornell Univ." if t < 4.6 else "Photo: NASA/JPL-Caltech" if t < 5.7 else "Photo: NASA/JPL/Texas A&M/Cornell, edited")
 
 
+def tag(im, s, a, xy, to):
+    """a word with a thin line to the thing"""
+    if a <= 0.004: return im
+    W, H = im.size; k = 3; b = Image.new("L", (W * k // 2, H * k // 2), 0); d = ImageDraw.Draw(b); q = lambda p: (p[0] * b.width, p[1] * b.height); d.line([q(xy[1]), q(to)], fill=255, width=max(1, round(2.6 * H / 1080 * k / 2))); r = 6 * H / 1080 * k / 2; x, y = q(to); d.ellipse((x - r, y - r, x + r, y + r), fill=255)
+    b = b.resize((W, H), Image.LANCZOS).point(lambda v: int(v * a * 0.9)); im.paste((255, 255, 255), (0, 0), b); return put(im, *xy[0], s, 46, a, anchor=xy[2])
+
+
+def ruler(im, x, a):
+    """a small ruler that grows with him: 0 to 34 cm, a mark every ten"""
+    if a <= 0.004: return im
+    W, H = im.size; k = 2; b = Image.new("L", (W * k, H * k), 0); d = ImageDraw.Draw(b); u = 0.0062 * W * k; x0 = 0.5 * W * k - 17 * u; y = 0.806 * H * k; h = H * k / 1080
+    d.line([(x0, y), (x0 + 34 * u, y)], fill=95, width=round(3 * h)); d.line([(x0, y), (x0 + x * u, y)], fill=255, width=round(7 * h))
+    for c in (0, 10, 20, 30, 34): d.line([(x0 + c * u, y - 10 * h), (x0 + c * u, y + 10 * h)], fill=255 if x >= c - 0.3 else 95, width=round(4 * h))
+    b = b.resize((W, H), Image.LANCZOS); im.paste((0, 0, 0), (0, 0), b.filter(ImageFilter.MaxFilter(2 * max(1, round(3 * H / 1080)) + 1)).filter(ImageFilter.GaussianBlur(3 * H / 1080)).point(lambda v: int(min(255, v * 2) * 0.7 * a))); im.paste((255, 255, 255), (0, 0), b.point(lambda v: int(v * a))); return im
+
+
 def sp4_stuck(t, im, m):
+    a = fade(t, 5.05, 7.4)                                             # NASA on this photo: the dark triangle is a rock that touches, or nearly touches, Spirit's belly
+    tag(im, "its belly", a, ((0.735, 0.17), (0.727, 0.17), "lm"), (0.655, 0.105)); tag(im, "a rock", a, ((0.245, 0.60), (0.300, 0.60), "mm"), (0.42, 0.53))
     hud(im, day4(t)); line(im, "Then it got stuck.", fade(t, 2.35, 4.40, 0.25, 0.05)); line(im, "It even looked under its own belly.", fade(t, 4.75, 7.4)); return credit(im, "Photos: NASA/JPL-Caltech, flying sand recreated" if t < 4.4 else "Photo: NASA/JPL/USGS")
 
 
 def sp5_alone(t, im, m):
-    hud(im, day5(t)); a = fade(t, 4.0, 7.55); line(im, "On its last ten drives it finally moved.", a); put(im, 0.5, 0.755, "%d cm" % round(34 * moved(t)), 92, a, True); line(im, "Then winter came.", fade(t, 7.8, 10.4, 0.4)); return credit(im, "Photo: NASA/JPL-Caltech, light and shadows recreated")
+    hud(im, day5(t)); a = fade(t, 4.0, 7.55); line(im, "On its last ten drives it finally moved.", a, 0.862); ruler(im, 34 * moved(t), a); put(im, 0.5, 0.745, "%d cm" % round(34 * moved(t)), 92, a, True); line(im, "Then winter came.", fade(t, 7.8, 10.4, 0.4)); return credit(im, "Photo: NASA/JPL-Caltech, light and shadows recreated")
 
 
 def sp6_dark(t, im, m):
@@ -77,7 +95,7 @@ def sp6_dark(t, im, m):
 
 
 def sp7_still(t, im, m):
-    line(im, "It is still up there.", fade(t, 1.0, 3.35, 0.4, 0.3)); line(im, "Nobody could go and pull it out.", fade(t, 3.5, 6.1, 0.3, 0.3)); line(im, "So how do you pull yourself out?", fade(t, 6.25, 8.75, 0.3, 0.3)); return credit(im, "recreated", fade(t, 0.8, 8.75, 0.5, 0.3))
+    line(im, "It is still up there.", fade(t, 1.0, 3.35, 0.4, 0.3)); line(im, "Nobody could go and pull it out.", fade(t, 3.5, 6.1, 0.3, 0.3)); line(im, "So how do you pull yourself out?", fade(t, 6.25, 8.75, 0.3, 0.3)); return credit(im, "recreated", fade(t, 0.8, 8.75, 0.5, 0.3), size=36)
 
 
 def en2_back(t, im, m): return im

@@ -394,7 +394,8 @@ def ea3b_shot(o):
     def fr(i):
         t = i / FPS; p.m = ms[int(t > OV.DRAWN_B + 0.2)]; c = cam.set(t); p.rover(i); moving(p.mini, i, rock); p.launcher(i, tm); p.dart(i, tm); T_ = tm(t); q = np.c_[p.m.rope(T_), np.ones(len(p.m.rope(T_)))]; B = base(t); w = (q @ B.T)[:, :3] * 1000; tail = (B0 @ np.r_[(p.m.dart(T_) @ [163.5, 1.5, -3.0, 1])[:3], 1])[:3] * 1000; n_ = len(w)
         if t <= GO + 0.02: k = 10; u = np.linspace(0, 1, n_ - 10)[:, None]; q = np.vstack([w[:10], w[10] * (1 - u) + tail * u]); lip = q[33].copy(); free = False
-        else: lip = w[33].copy(); q = np.vstack([w[:34], [tail]]); free = np.linalg.norm(tail - lip) > 4 and tail[0] > lip[0]; q = q if free else np.vstack([w[:11], [tail]])
+        else:                                                          # over the roller at the tip of the rail as soon as the dart's tail has passed it; the data's own point wanders along the rail
+            lip = (B @ np.array([235.9, 140.0, 230.2, 1.0]))[:3] * 1000; along = (lip - w[10]) / np.linalg.norm(lip - w[10]); free = float((tail - lip) @ along) > 3.0; q = np.vstack([w[:11], [lip], [tail]] if free else [w[:11], [tail]]); lip = lip if free else tail
         q = F.clean_rope(q, 0.02); k = int(np.linalg.norm(q - lip, axis=1).argmin())
         if free:
             a, b = lip, tail; L_ = np.linalg.norm(b - a); w0 = up(L_, 4.0, 70.0); n = np.linspace(0, 1, 220)[:, None]; dr = (b - a) / max(L_, 1e-3); y = np.array([0, 1.0, 0]); z = np.cross(dr, y); amp = (np.sin(np.pi * n) ** 0.8) * min(17.0 / TL.BIG, 0.085 * L_) * w0; ph = 2 * np.pi * n * max(L_ / (62.0 / TL.BIG), 1.2) - 16.0 * warp(t); q = np.vstack([q[:k], a + (b - a) * n - np.array([0, 0, 1.0]) * 0.05 * L_ * w0 * 4 * n * (1 - n) + amp * np.sin(ph) * z + amp * 0.9 * np.cos(ph) * y + amp * 0.55 * np.sin(ph) * dr])

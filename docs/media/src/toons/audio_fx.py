@@ -210,9 +210,9 @@ def splash(sec, v, r):
 
 
 @fx(-29, 1.2)
-def rope_run(sec, v, r):
-    """a rope runs out over an edge, faster, then slower"""
-    n, t = T(sec + 0.1); e = np.interp(t, [0, 0.12, 0.6 * sec, sec, sec + 0.1], [0, 1, 0.7, 0.15, 0]); f = 58 * e; ph = 2 * np.pi * np.cumsum(f) / SR; return L.place(tvnoise(n, r, lambda F, q: hump(F, 1500, 7, 8)) * e * (0.55 + 0.45 * np.sin(ph)) * np.exp(0.3 * slow(n, 0.03, r)), 0), 0.0
+def rope_run(sec, v, r, turns=58.0, deep=1.0):
+    """a rope runs out over an edge, faster, then slower. turns: loops a second (in slow motion fewer), deep: 0.4 = darker"""
+    n, t = T(sec + 0.1); e = np.interp(t, [0, 0.12, 0.6 * sec, sec, sec + 0.1], [0, 1, 0.7, 0.15, 0]); f = turns * e; ph = 2 * np.pi * np.cumsum(f) / SR; return L.place(tvnoise(n, r, lambda F, q: hump(F, 1500 * deep, 7, 8)) * e * (0.55 + 0.45 * np.sin(ph)) * np.exp(0.3 * slow(n, 0.03, r)), 0), 0.0
 
 
 @fx(-24, 0.8)
@@ -528,6 +528,12 @@ def blow(sec, v, r):
     """the hardest blow of the film: glass and iron, a deep thump, and a low boom that stays. Put 40 ms of silence before it"""
     n, t = T(1.5); a = np.tanh(3.5 * tone(52 + 120 * np.exp(-t / 0.022)) * np.exp(-t / 0.16)); b = tone(38 + 8 * np.exp(-t / 0.3)) * np.exp(-t / 0.50) * np.minimum(1, t / 0.05); c = tone(235 + 160 * np.exp(-t / 0.012)) * np.exp(-t / 0.075); d = L.knock(0.0011, VISOR, r, 0.2); e = lp(r.standard_normal(n), 2600) * np.exp(-t / 0.030); f = body([412, 1030, 1790, 2680], [0.35, 0.25, 0.16, 0.10], [1, 0.8, 0.5, 0.3]); f *= np.minimum(1, np.arange(len(f)) / 30)
     y = one((a, 0, 0.60), (c, 0, 0.95), (hp(d, 200), 0, 0.9), (e, 0, 0.75), (f, 0.001, 0.40), (b, 0.03, 0.38)); y = np.tanh(2.6 * y / np.abs(y).max()) ; return L.place(y, 0), 0.0                    # pressed together: loud for longer, not only for a moment
+
+
+@fx(-20, 0.7)
+def brake(sec, v, r):
+    """time is slowed down: every note sinks, like a record that somebody holds"""
+    n, t = T(sec); u = t / sec; f = 190 * 2 ** (-2.1 * u ** 0.7); y = tone(f) + 0.6 * tone(1.5 * f) + 0.4 * tone(2.02 * f) + 0.25 * tone(3.0 * f); x = tvnoise(n, r, lambda F, q: hump(F, 1600 * 2 ** (-3.0 * np.minimum(q / sec, 1) ** 0.7), 8, 9)); return soft_ends(L.place(0.45 * y + x, 0) * (np.exp(-u * 1.2))[:, None], 0.02, 0.25), 0.0
 
 
 @fx(-12, inside=True)

@@ -212,6 +212,9 @@ def en4_anchor(o):
 
 # ------------------------------------------------------------------ en4b: the same joke, second version: now before the credits, and the blow is much harder
 B_HIT, B_FLASH, B_GO, B_OUT = 192 / FPS, 194 / FPS, 205 / FPS, 210 / FPS      # touch (2 pictures stand still), white picture, end of the slow motion, both past the camera
+SIZE0, SIZE1, TURN = 169.3 / FPS, 187 / FPS, 173.5 / FPS                  # from SIZE0 to SIZE1 it goes from size 1 (so the pictures before and after are drawn) to SHOW's size: nearer, but still growing in the picture; from TURN to the touch the anchor swings into full view beside the helmet; during the first two fast pictures it swings back
+HELMET = (-0.1228, -0.0137, 0.4186)                                                   # middle of his helmet at the touch
+SHOW = dict(right=0.105, up=0.090, deep=0.052, slant=30, trail=22, roll=35, size=0.46)  # place of its crown seen from the camera, measured from the middle of the helmet (m); how its shaft slants, leans away, how far it is rolled (degrees)
 B_CUT = 10.4                                                          # black
 
 
@@ -253,17 +256,25 @@ def en4b_anchor(o):
     w = path([(2.6, 92.0, 0.6, math.log(170)), (3.25, 93.3, 2.2, math.log(140)), (4.4, 95.0, 4.7, math.log(70)), (5.5, 96.4, 5.2, math.log(34)), (6.4, 98.2, 5.6, math.log(15)), (7.05, 100.4, 5.4, math.log(6.5)), (7.42, azh - 5.5, elh + 5.0, math.log(2.95)), (B_HIT, azh, elh, math.log(dh))])
     hipv = Vector((0, 0, 0.55)); P0 = root0 @ hipv; way = (C0 + Vector((-0.17, 0.0, -0.07)) - P0); VN = way.normalized(); LW = way.length
     def gone(t): return 0.0 if t <= B_FLASH else 0.13 * brake((t - B_FLASH) / (B_GO - B_FLASH)) if t < B_GO else 0.13 + (LW - 0.13) / (B_OUT - 0.5 / FPS - B_GO) * (t - B_GO)
-    def low(t):
+    def low0(t):
         if t >= B_HIT: return crown + VN * gone(t)
         a, b, c = w(t); a, b, c = math.radians(a), math.radians(b), math.exp(c); return C0 + Vector((math.cos(a) * math.cos(b), math.sin(a) * math.cos(b), math.sin(b))) * c
+    # one has to see at a glance that it is the anchor: its crown meets the edge of the back of the helmet, both arms, shaft and bar stand free beside it
+    HC = Vector(HELMET); vf = (HC - near).normalized(); vr = vf.cross(Vector((0, 0, 1))).normalized(); vu = vr.cross(vf); sl, tr = math.radians(SHOW["slant"]), math.radians(SHOW["trail"]); az = ((vr * math.cos(sl) + vu * math.sin(sl)) * math.cos(tr) + vf * math.sin(tr)).normalized(); ax = (vf - az * vf.dot(az)).normalized(); ay = az.cross(ax)
+    seen = (Matrix((ax, ay, az)).transposed() @ R("Z", SHOW["roll"]).to_3x3()).to_quaternion(); shift = HC + vr * SHOW["right"] + vu * SHOW["up"] + vf * SHOW["deep"] - crown
+    turn = lambda t: up(t, TURN, B_HIT - 1 / FPS); free = lambda t: 1 - up(t, B_GO, B_GO + 1.4 / FPS)
+    size = lambda t: math.exp(math.log(SHOW["size"]) * up(t, SIZE0, SIZE1) * free(t)); hang = lambda t: up(t, SIZE0, TURN) * free(t)      # hang: the rope sits on the ring as it is drawn
+    def low(t): return low0(t) + shift * (turn(t) * free(t))
     def man(t):
         s = max(0.0, t - B_GO); a = lin((t - B_FLASH) / (B_GO - B_FLASH)); trem = 0.0035 * math.sin(t * 90) * (7.44 < t < B_HIT); return T(*(P0 + VN * gone(t) + Vector((trem, 0, 0)))) @ R("Z", YAW - 5 * a) @ R("Y", 16 * a + 60 * soft(s / 0.2)) @ R("X", -10 * a - 75 * rush(s / 0.21)) @ S(G) @ T(*(-hipv))
     def big(t): return GA * max(1.0, (low(t) - C0).length / 15.0) ** 0.82
-    tab = np.arange(2.6, 12.0, 1 / 240); PT = np.array([low(t) for t in tab]); arc = np.r_[0, np.cumsum(np.linalg.norm(np.diff(PT, axis=0), axis=1))]; bk = (low(B_HIT - 0.12) - low(B_HIT - 0.01)).normalized()
-    def back(t): return (low(t - 0.02) - low(t + 0.02)).normalized() if t < B_HIT - 0.03 else bk.lerp(-VN, up(t, B_HIT, B_GO + 2 / FPS)).normalized()
-    def anc(t): return T(*low(t)) @ back(t).to_track_quat("Z", "Y").to_matrix().to_4x4() @ R("Z", 25 + 120 * (min(t, B_HIT) - B_HIT) + 260 * max(0, t - B_GO)) @ S(big(t))
+    tab = np.arange(2.6, 12.0, 1 / 240); PT0 = np.array([low0(t) for t in tab]); PT1 = np.array([turn(t) for t in tab])[:, None] * np.array(shift); bk = (low0(B_HIT - 0.12) - low0(B_HIT - 0.01)).normalized()
+    def back(t): return (low0(t - 0.02) - low0(t + 0.02)).normalized() if t < B_HIT - 0.03 else bk.lerp(-VN, up(t, B_HIT, B_GO + 2 / FPS)).normalized()
+    def anc(t):
+        q = back(t).to_track_quat("Z", "Y").to_matrix().to_4x4() @ R("Z", 25 + 120 * (min(t, B_HIT) - B_HIT) + 260 * max(0, t - B_GO)); k = turn(t) * free(t)
+        return T(*low(t)) @ (q.to_quaternion().slerp(seen, k).to_matrix().to_4x4() if k > 0 else q) @ S(big(t))
     def rope(t):
-        k = big(t) / G; c = clock(t); L = 3.6; s0 = float(np.interp(t, tab, arc)); r0 = anc(t) @ Vector((0, 0, 0.85)); off = (r0 - low(t)).length; s = np.linspace(0, L * k, 110); q = np.stack([np.interp(s0 - off - s, arc, PT[:, j]) for j in range(3)], 1); q += (np.array(r0) - q[0]) * np.exp(-s / (0.25 * k))[:, None]; u = s / (L * k); sw = up(t, B_FLASH, B_GO + 0.25); amp = k * (0.035 + 0.17 * sw * u) * np.minimum(1, u * 6); q += (amp * np.sin(u * 15 - c * 24))[:, None] * np.array([1.0, 0.1, 0]) + (amp * 0.8 * np.sin(u * 11 - c * 19 + 1))[:, None] * np.array([0, 0, 1.0])
+        k = big(t) / G; c = clock(t); PT = PT0 + PT1 * free(t); arc = np.r_[0, np.cumsum(np.linalg.norm(np.diff(PT, axis=0), axis=1))]; L = 3.6; s0 = float(np.interp(t, tab, arc)); r0 = anc(t) @ Vector((0, 0, 0.85 * mix(1.0, size(t) / big(t), hang(t)))); off = (r0 - low(t)).length; s = np.linspace(0, L * k, 110); q = np.stack([np.interp(s0 - off - s, arc, PT[:, j]) for j in range(3)], 1); q += (np.array(r0) - q[0]) * np.exp(-s / (0.25 * k))[:, None]; u = s / (L * k); sw = up(t, B_FLASH, B_GO + 0.25); amp = k * (0.035 + 0.17 * sw * u) * np.minimum(1, u * 6); q += (amp * np.sin(u * 15 - c * 24))[:, None] * np.array([1.0, 0.1, 0]) + (amp * 0.8 * np.sin(u * 11 - c * 19 + 1))[:, None] * np.array([0, 0, 1.0])
         if sw > 0:                                                   # it is a rope, no wire: round off the corner of its way
             n = 21; ker = np.hanning(n + 2)[1:-1]; ker /= ker.sum(); z = np.stack([np.convolve(np.r_[2 * q[0, j] - q[n - 1:0:-1, j], q[:, j], 2 * q[-1, j] - q[-2:-n - 1:-1, j]], ker, "same")[n - 1:-(n - 1)] for j in range(3)], 1); q = q * (1 - sw) + z * sw
         if (low(t) - C0).length < 6: q[:, 2] = np.maximum(q[:, 2], fl(np.clip(q[:, 0], -1.6, 1.6), np.clip(q[:, 1], -1.6, 1.6)) + 0.004)
@@ -285,9 +296,9 @@ def en4b_anchor(o):
             p = blink(p, t, (1.62, 5.4, 6.58)); him.set(p, man(t)); move(him.k.root, i, man(t - d), man(t + d), man(t))
         else: him.hide()
         tl = max(0.0, t - (B_GO + 2 / FPS)); q = 26 * math.exp(-0.95 * tl) * min(1, tl / 0.10); drop("flag"); j = float(down(t)[0]) if t < 2 else 0; tw = 5 * math.sin(t * 11) * (t < 1.3); flag_kit(root0 @ T(FO.x, FO.y, FO.z + j) @ R("Z", -24 + tw), (q * math.sin(2 * math.pi * 1.7 * tl), 0.5 * q * math.sin(2 * math.pi * 2.1 * tl + 0.7) if tl > 0 else 0), min(1.0, q / 16) if tl > 0 else (0.25 * (1 - up(t, 1.3, 2.4))), t)
-        for k in lit: k["Emission Strength"].default_value = 0.55 * soft(((low(t) - C0).length - 7) / 20)
+        for k in lit: k["Emission Strength"].default_value = 0.55 * soft(((low(t) - C0).length - 7) / 20) + 0.16 * turn(t) * free(t)
         on = 2.9 < t < B_OUT + 6 / FPS
-        if on: moving(an.root, i, anc)
+        if on: moving(an.root, i, anc); an.root.scale = (size(t),) * 3         # moving() keys place and turn only, never the size
         else: an.root.animation_data_clear(); an.root.matrix_basis = T(0, 0, -50)
         for k in an.parts: k.visible_shadow = i >= round(B_FLASH * FPS)
         sh.root.matrix_basis = shade(t) if 5.0 <= t and i < round(B_FLASH * FPS) else T(0, 0, -50)

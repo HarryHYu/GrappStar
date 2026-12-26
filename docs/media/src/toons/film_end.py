@@ -1,5 +1,6 @@
 """Act 9, the end: en1_size (how small the dart is, how big it would have to be), en3_card (credits), en4_anchor (the last joke: his anchor has gone round the whole Moon)"""
 import math
+import visor                                                       # keeps his face inside the helmet
 from anim import *
 from film import shot
 import scenes as Q
@@ -293,7 +294,7 @@ def en4b_anchor(o):
             if h > 0: p["mouth"] = p["mouth"] + 0.16 * h * max(0, math.sin(2 * math.pi * (t - 2.5) / BEAT)); p["lid"] = p["lid"] + 0.30 * h * up(t, 2.9, 3.2) * (1 - up(t, 4.9, 5.1))
             if 7.44 < t < B_HIT: p["mouth"] = 1.0 + 0.10 * math.sin(t * 40)
             if t < 1.62: g = FO + Vector((0, 0, float(down(t)[0]) + 0.92)); u = 1 - up(t, 1.42, 1.62); p["R"] = tuple(Vector(p["R"]).lerp(g, u)) if u < 1 else tuple(g)
-            p = blink(p, t, (1.62, 5.4, 6.58)); him.set(p, man(t)); move(him.k.root, i, man(t - d), man(t + d), man(t))
+            p = blink(p, t, (1.62, 5.4, 6.58)); him.set(p, man(t)); visor.fit(him.k, visor.ramp(t * FPS, [(36, 212)])); move(him.k.root, i, man(t - d), man(t + d), man(t))
         else: him.hide()
         tl = max(0.0, t - (B_GO + 2 / FPS)); q = 26 * math.exp(-0.95 * tl) * min(1, tl / 0.10); drop("flag"); j = float(down(t)[0]) if t < 2 else 0; tw = 5 * math.sin(t * 11) * (t < 1.3); flag_kit(root0 @ T(FO.x, FO.y, FO.z + j) @ R("Z", -24 + tw), (q * math.sin(2 * math.pi * 1.7 * tl), 0.5 * q * math.sin(2 * math.pi * 2.1 * tl + 0.7) if tl > 0 else 0), min(1.0, q / 16) if tl > 0 else (0.25 * (1 - up(t, 1.3, 2.4))), t)
         for k in lit: k["Emission Strength"].default_value = 0.55 * soft(((low(t) - C0).length - 7) / 20) + 0.16 * turn(t) * free(t)

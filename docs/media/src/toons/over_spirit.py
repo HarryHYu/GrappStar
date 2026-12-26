@@ -2,7 +2,8 @@
 Every number and sentence has its source in PHOTOS.md."""
 import math
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
-SHOTS = ["sp1_wake", "sp2_made", "sp3_happy", "sp4_stuck", "sp5_alone", "sp6_dark", "en2_back"]
+SHOTS = ["sp1_wake", "sp2_made", "sp3_happy", "sp4_stuck", "sp5_alone", "sp6_dark", "sp7_still", "en2_back"]
+BOAT = (0.43, 0.565, 0.127, 0.335)                                     # first picture of pi1b_stuck: middle of the boat, its waterline, its width, the horizon (parts of the picture)
 
 
 def lin(u): return min(max(u, 0.0), 1.0)
@@ -43,7 +44,7 @@ def credit(im, s, a=1.0): return put(im, 0.945, 0.952, s, 26, a * 0.9, col=(205,
 
 def sp1_wake(t, im, m):
     a = soft((t - 1.0) / 0.5); hud(im, None, a); put(im, 0.066, 0.147, "a Mars rover", 46, a, anchor="lm")                    # what it is, for someone who has never heard the name
-    line(im, "MARS, JANUARY 2004", fade(t, 0.1, 2.7, 0.2), size=72); line(im, "Built to last three months.", fade(t, 2.8, 7.4), size=72); return credit(im, "Photo: NASA/JPL/Cornell", a)
+    line(im, "MARS, JANUARY 2004", fade(t, 0.1, 3.4, 0.2), size=72); line(im, "Five years from now, it gets stuck.", fade(t, 4.3, 7.4), size=72); return credit(im, "Photo: NASA/JPL/Cornell", a)
 
 
 CUT2 = [0.0, 1.15, 2.30, 3.75, 5.30, 6.80]                         # hands, many people, rocket, space, landing, the rover on the floor
@@ -57,6 +58,7 @@ def sp2_made(t, im, m):
 
 def sp3_happy(t, im, m):
     d = day3(t); g = soft((t - 1.30) / 0.15) * (1 - soft((t - 2.00) / 0.35)); hud(im, d, 1 - soft((t - 5.5) / 0.35), tuple(int(235 + (q - 235) * g) for q in (90, 255, 120)), 44 + 24 * g)          # three months are over: the counter stops at 90 and stands large
+    line(im, "Built to last three months.", fade(t, 0.15, 3.0, 0.2))
     if 5.7 <= t: line(im, "It lasted six years.", fade(t, 6.3, 9.4))
     return credit(im, "recreated" if t < 3.3 else "Photo: NASA/JPL-Caltech/Cornell Univ." if t < 4.6 else "Photo: NASA/JPL-Caltech" if t < 5.7 else "Photo: NASA/JPL/Texas A&M/Cornell, edited")
 
@@ -72,6 +74,10 @@ def sp5_alone(t, im, m):
 def sp6_dark(t, im, m):
     hud(im, 2210, 1 - soft((t - 2.5) / 0.4)); line(im, "22 MARCH 2010", fade(t, 0.1, 2.5, 0.25, 0.4)); credit(im, "Photo: NASA/JPL-Caltech/Cornell University, sun recreated", 1 - soft((t - 2.5) / 0.4))
     put(im, 0.5, 0.47, "\u201cSpirit?\u201d", 50, fade(t, 3.45, 6.75, 0.3)); return put(im, 0.5, 0.56, "NASA kept trying for over a year.", 42, fade(t, 3.95, 6.75, 0.3), col=(200, 200, 200))
+
+
+def sp7_still(t, im, m):
+    line(im, "It is still up there.", fade(t, 1.0, 3.35, 0.4, 0.3)); line(im, "Nobody could go and pull it out.", fade(t, 3.5, 6.1, 0.3, 0.3)); line(im, "So how do you pull yourself out?", fade(t, 6.25, 8.75, 0.3, 0.3)); return credit(im, "recreated", fade(t, 0.8, 8.75, 0.5, 0.3))
 
 
 def en2_back(t, im, m): return im

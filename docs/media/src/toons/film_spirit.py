@@ -178,12 +178,17 @@ def sp3_happy(o):
     return fr
 
 
+def strew(a, s, o, tint=(1, 1, 1)):
+    """lays the sand s (with its transparency) over the picture a, a little out of focus"""
+    s = np.stack([np.asarray(Image.fromarray((c * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(0.0011 * o["w"])), np.float32) / 255 for c in np.moveaxis(s, -1, 0)], -1); return a * (1 - s[..., 3:]) + grey(s[..., :3], tint)
+
+
 class Spray:
     """sand that the left front wheel throws past the eye and against the glass (the right one was dead since 2006). Metres, the eye in (0, 0, 0) looks along +x"""
-    def __init__(s, times, g=3.71):
+    def __init__(s, times, g=3.71, v=1.85, n=1900, long=0.42, size=(0.0011, 0.0054)):
         E.world((0.8, 0.8, 0.8), 0.35); l = bpy.data.lights.new("sun", "SUN"); l.energy = 9.0; l.angle = 0.02; q = bpy.data.objects.new("sun", l); bpy.context.scene.collection.objects.link(q); q.rotation_euler = (0.5, 0.75, 0); s.cam = E.camera((0, 0, 0), (1, 0, 0), 20, 11.0, (0.40, 0, 0)); s.cam.data.clip_start = 0.004; s.g = []
         for k, a in enumerate(times):
-            for side in (1,): s.g.append(Grit(f"spray{k}{side}", (0.38, side * 0.18, -0.165), (-0.42, -side * 0.16, 0.80), 1.85, 0.34, 1900, g, a, 0.42, "#f0e9de", (0.0011, 0.0054), 31 + 2 * k + (side > 0), None, 0.03, 0.6))
+            for side in (1,): s.g.append(Grit(f"spray{k}{side}", (0.38, side * 0.18, -0.165), (-0.42, -side * 0.16, 0.80), v, 0.34, n, g, a, long, "#f0e9de", size, 31 + 2 * k + (side > 0), None, 0.03, 0.6))
     def at(s, t, i, sub=5):
         a = 0; sc = bpy.context.scene; W, H = sc.render.resolution_x, sc.render.resolution_y; half = W > 1000; sc.cycles.use_denoising = False
         if half: sc.render.resolution_percentage = 50                                    # the crumbs are blurred by their speed: half the size is enough
@@ -203,24 +208,25 @@ def sp4_stuck(o):
         if t < 4.4:
             go = 1 - soft((t - 0.95) / 0.35); x, y, r = drive(t, go, 2.0); sink = soft((t - 1.15) / 0.30) * 0.45 + 0.35 * soft((t - 1.8) / 0.4) + 0.20 * soft((t - 2.65) / 0.4); buzz = sum(soft((t - a) / 0.08) * (1 - soft((t - b) / 0.2)) for a, b in spin); j = jolt(t, 1.12, 1.0) + jolt(t, 2.18, 0.4) + jolt(t, 3.12, 0.4)
             P = A if t < 2.52 else B; a = P.at(504 + x * 800 + 1.6 * buzz * math.sin(t * 131), 372 + y * 1100 - 16 * sink + 14 * j + 1.8 * buzz * math.sin(t * 97), 985 - 12 * t, r - 3.4 * sink + 1.2 * j); a = grey(a, (1.03, 1.0, 0.96))
-            if 1.74 < t < 4.0: s = np.stack([np.asarray(Image.fromarray((c * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(0.0011 * o["w"])), np.float32) / 255 for c in np.moveaxis(sp.at(t, i), -1, 0)], -1); a = a * (1 - s[..., 3:]) + grey(s[..., :3], (1.03, 1.0, 0.96))
+            if 1.74 < t < 4.0: a = strew(a, sp.at(t, i), o, (1.03, 1.0, 0.96))
             return e.see(a, i, specks=1.2 * soft((t - 2.05) / 0.3) + 0.8 * soft((t - 2.9) / 0.3), film=0.08 * soft((t - 1.9) / 0.6) + sum(0.42 * soft((t - q - 0.10) / 0.35) * math.exp(-1.6 * max(0, t - q - 0.45)) for q in (1.75, 2.62)), tint=(0.60, 0.57, 0.53), lid=lin(1 - 1.02 * max(0, 1 - abs(t - 2.52) / 0.16)))
         s = t - 4.4; a = grey(belly.at(W * (0.40 + 0.10 * soft(s / 2.8)), H_ * 0.50, H_ * 1.78, 1.2 * math.sin(s * 0.9) - 1), (0.98, 1.0, 1.02)); b = 0.006 * math.exp(-s / 0.25) + 0.0025 * max(0, math.sin(s * 2.2)) ** 6
         return e.see(a, i, specks=1.5, film=0.05, blur=b, lid=lin(s / 0.22), dark=0.05)
     return fr
 
 
-@shot("sp5_alone", blur=False)
+@shot("sp5_alone", spp=8, blur=False, noise=0.1)
 def sp5_alone(o):
     """the same view for months, a tiny move, winter"""
-    e = Eye(o); B = Photo("PIA12007", o, crop=(8, 4, 1016, 1016), feather=60); w, h = o["w"], o["h"]
+    e = Eye(o); B = Photo("PIA12007", o, crop=(8, 4, 1016, 1016), feather=60); w, h = o["w"], o["h"]; sp = Spray(O.NUDGE, v=0.95, n=260, long=0.12, size=(0.0008, 0.0034))
     def light(t):
         """the sun goes over the sky once in 0.8 s: the shadow of its own neck and head runs round over the ground -> brightness h x w"""
         n = 1 - 0.55 * soft((t - 3.6) / 0.6); f = t / 0.8 if t < 4.0 else 5.0 + (t - 4.0) / 1.7; p = f % 1.0; az = math.radians(-74 + 148 * p); el = math.sin(math.pi * p); bx, by = 0.02, 1.15; L = 0.75 + 0.75 * (1 - el); hx, hy = bx + L * math.sin(az) * 1.15, by - L * math.cos(az) * 1.05
         X, Y = e.u, e.v; dx, dy = hx - bx, hy - by; k = np.clip(((X - bx) * dx + (Y - by) * dy) / (dx * dx + dy * dy), 0, 1); d = np.hypot((X - bx - k * dx) * 1.78, Y - by - k * dy); sf = 0.018 + 0.05 * k; q = np.clip((0.055 - d) / sf + 0.5, 0, 1); hd = np.maximum(np.abs((X - hx) * 1.78), np.abs(Y - hy) * 2.2); q = np.maximum(q, np.clip((0.17 - hd) / 0.09 + 0.5, 0, 1)); g = np.clip((Y + 0.42) / 0.2, 0, 1)
         day = soft(el / 0.30); return (1 - 0.46 * n * q * g * day) * (0.42 + 0.58 * day * (0.86 + 0.14 * el) if t < 4.0 else 0.80 + 0.20 * day)
     def fr(i):
-        t = i / FPS; mv = O.moved(t); st = sum(jolt(t, a, 1) for a in O.NUDGE); wi = soft((t - 7.2) / 2.4); a = B.at(504, 356 - 6 * mv + 4.5 * st, 950 + 78 * mv, -3.4 + 1.9 * mv + 0.6 * st); L = light(t); old = soft(t / 4.0); c = np.array((1.03 - 0.16 * wi, 1.0 - 0.04 * wi, 0.96 + 0.13 * wi), np.float32)
+        t = i / FPS; mv = O.moved(t); st = sum(jolt(t, a, 1) for a in O.NUDGE); wi = soft((t - 7.2) / 2.4); a = B.at(504 + 5 * st, 356 - 6 * mv + 13 * st, 950 + 78 * mv, -3.4 + 1.9 * mv + 0.7 * st); L = light(t); old = soft(t / 4.0); c = np.array((1.03 - 0.16 * wi, 1.0 - 0.04 * wi, 0.96 + 0.13 * wi), np.float32)
+        if O.NUDGE[0] - 0.05 < t < O.NUDGE[-1] + 0.9: a = strew(a, sp.at(t, i, 3), o)                         # crumbs at the wheel with every push
         a = grey(a, (1, 1, 1)) * L[..., None]; a = (a * (1 - 0.10 * old) + 0.03 * old) * c * (1 + 0.10 * mv * (1 - wi)); wind = 0.0015 * math.sin(t * 9) * wi
         return e.see(a, i, specks=2.0 + old, film=0.06 + 0.20 * old + 0.30 * wi, tint=tuple(np.array((0.46, 0.42, 0.37)) * (1 - 0.35 * wi) + np.array((0.0, 0.02, 0.06)) * wi), dark=0.12 * old - 0.08 * mv + 0.42 * wi, blur=0.0016 * wi, grain=0.013 + 0.007 * wi)
     return fr

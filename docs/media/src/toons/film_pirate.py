@@ -1,4 +1,4 @@
-"""The pirate at sea and the same man on a cart: pi1_stuck, pi2_throw, pi3_pull, ca1_cart.
+"""The pirate at sea and the same man on a cart: pi1b_stuck, pi2_throw, pi3_pull, ca1_cart.
 The sea is one function of place and time (Sea.h), the boat rides on that same function. Everything that follows late (hat, coat, sail) is a small damped spring, worked out once for the whole shot."""
 import math
 from anim import *
@@ -112,9 +112,10 @@ class Man(Actor):
         def f(t): p = keys(t); M = root(t); B, H = head_of(p); a = (M @ H).translation / k; b = (M @ B).translation / k; e = (M.to_3x3() @ H.to_3x3() @ Vector((1, 0, 0))); return (*a, *b, 0.25 * math.atan2(e.y, e.x), 0.25 * e.normalized().z)
         s.lag = Lag(f, sec, 2.3, 0.30); return s
     def set(s, p, root, t=0.0, hat=None):
-        d = s.lag.at(t) if s.lag else np.zeros(8); B, H = head_of(p); I = (root @ H).to_3x3().normalized().inverted(); q = I @ Vector(d[:3]); cl = lambda v, m: m * math.tanh(v / m); hm = T(0, 0, cl(max(q.z, 0) * 0.5, 0.10) + p.get("hl", 0)) @ R("Z", cl(d[6] * 160, 24) + p.get("hz", 0)) @ R("Y", cl(-q.x * 190 - d[7] * 90, 22) + p.get("hy", 0)) @ R("X", cl(q.y * 190, 20) + p.get("hx", 0)); o1, o2 = K.tricorn, K.strawhat; pv = T(0, 0, 0.02)
+        d = s.lag.at(t) if s.lag else np.zeros(8); B, H = head_of(p); I = (root @ H).to_3x3().normalized().inverted(); q = I @ Vector(d[:3]); cl = lambda v, m: m * math.tanh(v / m); tilt = cl(-q.x * 190 - d[7] * 90, 22); tilt = cl(tilt, 6) if p.get("fit") and tilt > 0 else tilt; hm = T(0, 0, cl(max(q.z, 0) * 0.5, 0.10) + p.get("hl", 0)) @ R("Z", cl(d[6] * 160, 24) + p.get("hz", 0)) @ R("Y", tilt + p.get("hy", 0)) @ R("X", cl(q.y * 190, 20) + p.get("hx", 0)); o1, o2 = K.tricorn, K.strawhat; pv = T(0, 0, 0.02)
         wrap = lambda f: (lambda k, M: f(k, M @ pv @ hm @ pv.inverted()))
         K.tricorn, K.strawhat = wrap(o1), wrap(o2)
+        p = {**p, "brim": (tilt + p.get("hy", 0), cl(max(q.z, 0) * 0.5, 0.10) + p.get("hl", 0))}
         try: Actor.set(s, p, root)
         finally: K.tricorn, K.strawhat = o1, o2
         k = s.k; hair = K.colours()["hair"]; mine = [o for o in k.parts if o.data.materials and o.data.materials[0] == hair]
@@ -123,11 +124,6 @@ class Man(Actor):
         sm = p.get("smile", 0); tips = [o for o in mine if len(o.data.vertices) == 30]
         for o, sg, out in zip(tips, (1, 1, -1, -1), (0, 1, 0, 1)):
             if sm: c = T(0.262, sg * 0.05, 0.17); o.matrix_basis = H @ c @ R("X", sg * (13 + 9 * out) * sm) @ c.inverted() @ H.inverted() @ o.matrix_basis
-        if p["puff"]:                                                      # cheeks grow, and he keeps his moustache
-            for o in k.parts:
-                if o.data.materials and o.data.materials[0].name == "toon_cheek": o.matrix_basis = o.matrix_basis @ S(0.62 + 0.45 * p["puff"])
-            z = 0.012 + 0.02 * p["puff"]
-            for sg in (1, -1): k.limb(H @ Vector((0.292, sg * 0.015, 0.180 + z)), H @ Vector((0.268, sg * 0.125, 0.165 + z)), 0.038, 0.032, hair, 6); k.limb(H @ Vector((0.270, sg * 0.120, 0.165 + z)), H @ Vector((0.232, sg * 0.200, 0.215 + z)), 0.032, 0.010, hair, 6)
         if s.outfit == "pirate":                                           # the tails of the coat swing
             w = (root @ B).to_3x3().normalized().inverted() @ Vector(d[3:6]); w = Vector((cl(w.x * 1.1, 0.10), cl(w.y * 1.1, 0.10), 0)); IB = B.inverted()
             for o in k.parts[1:5]:
@@ -135,7 +131,7 @@ class Man(Actor):
                 for v in o.data.vertices:
                     q = M @ v.co
                     if q.z < 0.02: u = (0.02 - q.z) / 0.22; q += w * u * u + Vector((q.x, q.y, 0)) * 0.10 * u * u; v.co = Mi @ q
-        if s.outfit == "farmer":                                           # his hair is an open shell: close it towards the face, or one looks into the dark inside
+        if s.outfit == "farmer" or p.get("fit"):                                           # his hair is an open shell: close it towards the face, or one looks into the dark inside
             v, f = [], []
             for sg in (1, -1):
                 o = len(v)
@@ -160,6 +156,7 @@ def flight(cam, him, u, t):
     a = cam.w(t); eye_flight(cam.c, him, u, a[:3], a[3:6], a[6])
 
 
+FAR = (6.90, -15.20, 1.95), (1.00, 0.44, 0.55)                          # first camera of pi1b: place, looks at (sp7_still ends with the same picture)
 def light(): Q.blue_sky(-52, 40, 4.6, 0.95); bpy.context.scene.cycles.adaptive_min_samples = 5
 DROP = "#e4f3f7"
 
@@ -169,37 +166,46 @@ def look(p, H, tgt):
     return tuple((H.inverted() @ Vector(tgt) - Vector((0.19, 0, 0.33))).normalized())
 
 
-# ================================================================== pi1
-@shot("pi1_stuck", spp=16, noise=0.05)
-def pi1(o):
-    """no wind. He blows into his own sail. Nothing. An idea"""
-    sea = Sea(amp=0.013); boat = Boat(); him = Man("pirate", "him"); N0 = 84; sec = 3.5; light()
-    base = dict(EXTRA, L=(-0.06, 0.40, 0.60), R=(-0.06, -0.40, 0.60), fL=(0.03, 0.15, 0), fR=(-0.05, -0.15, 0))
-    keys = Keys([(0.0, dict(hip=(-0.03, 0, 0.49), lean=(0, -6, 0), head=(0, -4, 0), puff=0.45, brow=6, lid=0.10, gaze=(1, 0, -0.05), L=(-0.10, 0.42, 0.68), R=(-0.10, -0.42, 0.68))),
-        (0.46, dict(hip=(-0.05, 0, 0.51), lean=(0, -17, 0), head=(0, -6, 0), puff=1.0, browz=0.025, brow=12, lid=0.0, wide=0.5, L=(-0.20, 0.44, 0.74), R=(-0.20, -0.44, 0.74))),
-        (0.60, dict(lean=(0, -18, 0))),
-        (0.74, dict(hip=(0.01, 0, 0.46), lean=(0, 16, 0), head=(0, -10, 0), puff=0.9, brow=-22, browz=-0.01, lid=0.72, low=0.35, wide=0.0, L=(-0.16, 0.40, 0.66), R=(-0.16, -0.40, 0.66)), rush),
-        (1.36, dict(hip=(0.02, 0, 0.455), lean=(0, 23, 0), head=(0, -17, 0), puff=0.35, brow=-24, lid=0.80), lin),
-        (1.46, dict(puff=0.0, mouth=0.45, brow=4, lid=0.25, low=0.0), lin),
-        (1.72, dict(hip=(0.02, 0, 0.45), lean=(0, 15, 0), head=(0, 2, 0), mouth=0.30, brow=22, browz=0.02, lid=0.30, gaze=(1, 0, 0.0), L=(0.16, 0.30, 0.46), R=(0.16, -0.30, 0.46))),
-        (2.02, dict(hip=(0.0, 0, 0.47), lean=(0, 8, 0), head=(0, 6, 0), mouth=0.10, brow=24, lid=0.45)),
-        (2.16, dict(gaze=(1, -1.3, 0.05), lid=0.30)),
-        (2.46, dict(hip=(-0.02, 0, 0.50), lean=(0, -3, -26), head=(0, 1, -42), gaze=(1, -0.05, 0.03), mouth=0.0, brow=0, browz=0.0, lid=0.24, L=(0.02, 0.38, 0.62), R=(0.05, -0.40, 0.62))),
-        (2.62, dict(lid=0.36, brow=-10)),
-        (2.80, dict(br=0.75, bl=-0.55, smile=1.0, head=(-7, -3, -42), lid=0.30, hy=-13.0, hl=0.018), pop), (3.5, dict(head=(-8, -4, -41)))], base)
-    def pose(t): p = keys(t); w = math.sin(TAU * t / 0.55) * (0.012 * up(t, 1.45, 1.6) * (1 - up(t, 1.95, 2.2))) + 0.004 * math.sin(TAU * t / 2.4); p["hip"] = (p["hip"][0], p["hip"][1], p["hip"][2] + w); return blink(p, t, (2.30,))
-    rock = lambda t: -1.6 * up(t, 0.5, 0.8) * (1 - up(t, 1.3, 2.0)) + 1.2 * up(t, 1.4, 1.7) * math.exp(-max(t - 1.7, 0) * 1.5) * math.cos((t - 1.7) * 4)
+# ================================================================== pi1b
+@shot("pi1b_stuck", spp=16, noise=0.05)
+def pi1b(o):
+    """alone on a flat sea, no wind: stuck like Spirit. He blows into his own sail. Nothing. Hm? Ha!"""
+    sea = Sea(amp=0.011); boat = Boat(); him = Man("pirate", "him"); sec = 5.5; light()
+    base = dict(EXTRA, fit=True, L=(-0.06, 0.40, 0.60), R=(-0.06, -0.40, 0.60), fL=(0.03, 0.15, 0), fR=(-0.05, -0.15, 0))
+    keys = Keys([(0.0, dict(hip=(-0.03, 0, 0.485), lean=(0, 3, 0), head=(0, -10, 0), brow=14, lid=0.30, gaze=(1, 0, 0.12), L=(0.02, 0.38, 0.56), R=(0.02, -0.38, 0.56))),
+        (1.10, dict(hip=(-0.03, 0, 0.480), lean=(0, 5, 0), head=(0, -14, 0))),
+        (1.30, dict(hip=(-0.02, 0, 0.475), lean=(0, 5, 0), head=(0, -4, 0), brow=2, lid=0.22, gaze=(1, 0, -0.02))),
+        (1.86, dict(hip=(-0.05, 0, 0.51), lean=(0, -17, 0), head=(0, -6, 0), puff=1.0, browz=0.010, brow=12, lid=0.04, wide=0.5, L=(-0.20, 0.44, 0.74), R=(-0.20, -0.44, 0.74))),
+        (2.02, dict(lean=(0, -19, 0), puff=1.08)),
+        (2.18, dict(hip=(0.01, 0, 0.46), lean=(0, 13, 0), head=(0, -8, 0), puff=0.95, brow=-22, browz=-0.008, lid=0.42, low=0.18, wide=0.0, L=(-0.16, 0.40, 0.66), R=(-0.16, -0.40, 0.66)), rush),
+        (2.84, dict(hip=(0.02, 0, 0.455), lean=(0, 17, 0), head=(0, -11, 0), puff=0.40, brow=-24, lid=0.48), lin),
+        (3.02, dict(puff=0.0, brow=2, lid=0.34, low=0.0), lin),
+        (3.16, dict(mouth=0.50, brow=10, lid=0.28)),
+        (3.32, dict(hip=(0.02, 0, 0.45), lean=(0, 8, 0), head=(0, 6, 0), mouth=0.24, brow=20, gaze=(1, 0, 0.0), L=(0.16, 0.30, 0.46), R=(0.16, -0.30, 0.46))),
+        (3.48, dict(mouth=0.46)), (3.62, dict(hip=(0.0, 0, 0.47), lean=(0, 4, 0), head=(0, 7, 0), mouth=0.20, brow=22, lid=0.40)),
+        (3.74, dict(mouth=0.24, gaze=(1, -1.2, 0.05), lid=0.30)),
+        (4.04, dict(hip=(-0.02, 0, 0.50), lean=(0, -3, -26), head=(0, 1, -42), gaze=(1, -0.05, 0.03), mouth=0.0, brow=0, lid=0.24, L=(0.02, 0.38, 0.62), R=(0.05, -0.40, 0.62))),
+        (4.20, dict(lid=0.36, brow=-8, head=(5, 1, -42))), (4.36, {}),
+        (4.60, dict(br=0.9, bl=-0.5, smile=0.7, head=(-7, -3, -42), lid=0.28, hy=-24.0, hl=0.040), pop), (4.70, dict(hip=(-0.02, 0, 0.490))),
+        (4.88, dict(hip=(-0.03, 0, 0.525), lean=(0, -8, -26), head=(-8, -7, -42), mouth=0.62, smile=1.0, lid=0.10, wide=0.25)), (5.04, dict(mouth=0.52)), (5.28, dict(hip=(-0.02, 0, 0.50), lean=(0, -4, -26), mouth=0.0, lid=0.26, wide=0.0)), (5.5, dict(head=(-8, -5, -41)))], base)
+    def pose(t): p = keys(t); w = math.sin(TAU * t / 0.33 + 1.2) * (0.012 * up(t, 3.0, 3.15) * (1 - up(t, 3.55, 3.8))) + 0.004 * math.sin(TAU * t / 2.4); p["hip"] = (p["hip"][0], p["hip"][1], p["hip"][2] + w); return blink(p, t, (0.55, 3.90))
+    rock = lambda t: -1.6 * up(t, 1.9, 2.2) * (1 - up(t, 2.8, 3.5)) + 1.2 * up(t, 2.9, 3.2) * math.exp(-max(t - 3.2, 0) * 1.5) * math.cos((t - 3.2) * 4)
     def B(t): z, a, b = sea.ride(0, 0, t); return T(0, 0, 0.09 + z) @ R("Y", a + rock(t)) @ R("X", b + 1.2 * math.sin(t * 1.9))
-    root = lambda t: B(t) @ T(-0.36, 0, 0.115); him.late(pose, root, sec); K.anchor(name="an", root=Matrix()); an = bpy.data.objects["an"]; put_an = T(-0.70, -0.12, 0.17) @ R("Z", 80) @ R("Y", 0) @ R("X", 24)
-    cam = Cam([(0, (1.95, -4.35, 1.38), (0.12, 0, 0.98), 40, 8, (0, -0.1, 1.2)), (1.9, (1.95, -4.30, 1.38), (0.12, 0, 0.98), 40.5, 8, (0, -0.1, 1.2)), (3.0, (1.70, -3.80, 1.42), (0.05, -0.02, 1.10), 43, 8, (0, -0.1, 1.2)), (3.5, (1.68, -3.76, 1.42), (0.05, -0.02, 1.10), 43, 8, (0, -0.1, 1.2))])
-    puff = [(0.80 + 0.075 * j, g) for j, g in enumerate(np.random.default_rng(4).normal(0, 1, (6, 3)))]; wh = K.mat("breath", "#ffffff", 0.95, vary=0.05, spec=0.1, emit=0.8)
+    root = lambda t: B(t) @ T(-0.385, 0, 0.115); him.late(pose, root, sec); K.anchor(name="an", root=Matrix()); an = bpy.data.objects["an"]; put_an = T(-0.86, 0, 0.17) @ R("Y", -17) @ R("Z", 28)      # stands behind him, clear of his coat
+    fo = (0, -0.1, 1.2); cam = Cam([(0, *FAR, 40, 8, fo), (3.4, (1.95, -4.30, 1.38), (0.12, 0, 0.98), 40.5, 8, fo), (4.5, (1.70, -3.80, 1.42), (0.05, -0.02, 1.10), 43, 8, fo), (5.5, (1.66, -3.72, 1.42), (0.05, -0.02, 1.11), 43, 8, fo)]); near = cam.w
+    def way(t):                                                            # from far away: nearly still at first (sp7 blends into it), then quickly up to him; the distance shrinks by the same factor in every picture
+        if t >= 3.4: return near(t)
+        u = 0.020 * lin(t / 0.7) + 0.980 * soft((t - 0.55) / 1.05); a = near(0); b = np.array(near(3.4)) + 0.0; b[0] -= 0.0; b[1] -= 0.10 * (1 - lin(t / 3.4)); r = [math.dist(q[:3], q[3:6]) for q in (a, b)]; w = (r[0] - r[0] * (r[1] / r[0]) ** u) / (r[0] - r[1]); return np.array(a) * (1 - w) + b * w
+    cam.w = way
+    puff = [(2.24 + 0.075 * j, g) for j, g in enumerate(np.random.default_rng(4).normal(0, 1, (6, 3)))]; wh = K.mat("breath", "#ffffff", 0.95, vary=0.05, spec=0.1, emit=0.8)
     def fr(i):
-        t = i / FPS; b = B(t); sea.set(t, 0, b); him.set(pose(t), root(t), t); an.matrix_basis = b @ put_an; g = up(t, 0.80, 0.98, brake) * (1 - up(t, 1.30, 1.46)) * (0.80 + 0.20 * math.sin(t * 38)); a = max(t - 1.40, 0); sw = -0.11 * math.exp(-3.4 * a) * math.sin(a * 9.5) * (a > 0); boat.set(b, t, 0.10 * g, 0.62 * g, sw, 0.9 * g, 0.0)
-        drop("puffs"); k = None
+        t = i / FPS; b = B(t); sea.set(t, 0, b); him.set(pose(t), root(t), t); an.matrix_basis = b @ put_an; g = up(t, 2.24, 2.42, brake) * (1 - up(t, 2.76, 2.96)) * (0.80 + 0.20 * math.sin(t * 38)); a = max(t - 2.86, 0); sw = -0.11 * math.exp(-3.4 * a) * math.sin(a * 9.5) * (a > 0); boat.set(b, t, 0.10 * g, 0.62 * g, sw, 0.9 * g, 0.0)
+        drop("puffs"); k = None; lips = root(t) @ him.k.H @ Vector((0.335, 0, 0.126))
         for t0, r_ in puff:                                                # his breath, as small clouds
             u = (t - t0) / 0.34
-            if 0 < u < 1: k = k or K.Kit("puffs"); m = him.mouth + (b.to_3x3() @ Vector((0.04 + 0.27 * brake(u), 0.045 * r_[1] * u, 0.03 * r_[2] * u + 0.02))); k.ball((0.016 + 0.046 * math.sin(math.pi * u ** 0.6)), wh, T(*m), 1, 0.06)
+            if 0 < u < 1: k = k or K.Kit("puffs"); m = lips + (b.to_3x3() @ Vector((0.02 + 0.27 * brake(u), 0.045 * r_[1] * u, 0.03 * r_[2] * u + 0.02 * u))); k.ball((0.012 + 0.050 * math.sin(math.pi * u ** 0.6)), wh, T(*m), 1, 0.06)
         cam.set(t)
+    fr.marks = lambda i: dict(stern=(-1.05, 0, 0.0), bow=(1.05, 0, 0.0), mast=(0.52, 0, 1.84), middle=(0, 0, 0), sea=(FAR[0][0] * -3e3, FAR[0][1] * -3e3, 0))
     return fr
 
 
@@ -400,7 +406,7 @@ class Furrow:
         h = s.co - 0.006 * (1 - s.e) + z * s.e; s.me.vertices.foreach_set("co", np.c_[gx.ravel(), s.gy.ravel(), h.ravel()].astype(np.float32).ravel()); s.me.attributes["moist"].data.foreach_set("value", np.clip(0.9 * on * (a < 0.07) + gauss(d), 0, 1).ravel().astype(np.float32)); s.me.update()
 
 
-@shot("ca1_cart", spp=7, noise=0.08, quick=[(4, 32, 4), (46, 59, 4), (60, 69, 8), (70, 76, 4), (145, 150, 4), (181, 206, 4), (249, 283, 4)])      # fly out of the eye, throw, snag, jerk, fly into the eye
+@shot("ca1_cart", spp=7, noise=0.08)
 def ca1(o):
     """the same trick on land. Mostly it works"""
     sec, n = 12.0, 288; c_ = bpy.context.scene.cycles; c_.adaptive_min_samples = 4; c_.max_bounces, c_.diffuse_bounces, c_.glossy_bounces, c_.transmission_bounces, c_.transparent_max_bounces = 4, 2, 2, 3, 6

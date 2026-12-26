@@ -102,9 +102,9 @@ def sp1_wake(o):
     """black, a crack, shut again, open; blurred, sharp; looks left and right"""
     p, e = Photo("PIA04995", o), Eye(o)
     def fr(i):
-        t = i / FPS; lid = 0.16 * soft((t - 0.12) / 0.25) * (1 - soft((t - 0.52) / 0.2)) + soft((t - 0.80) / 0.75); lid -= 0.95 * max(0, 1 - abs(t - 3.35) / 0.13); lid = lin(lid)
-        x, y = look(t, [(0, 0, 0), (3.75, -170, 10), (4.75, 240, -25), (5.95, 60, 0)]); b = 0.018 * (1 - soft((t - 1.05) / 1.0)) + 0.004 * (1 - soft((t - 3.35) / 0.35)) * (t > 3.3); z = 1960 - 14 * t
-        return e.see(p.at(1610 + x, 760 + y + 2.5 * math.sin(t * 1.3), z, 0.25 * math.sin(t * 0.7)), i, lid=lid, blur=b, dark=0.25 * (1 - soft((t - 1.0) / 1.1)))
+        t = i / FPS; lid = O.way(t, [(0, 0)]) + 0.16 * soft((t - 1.0) / 0.35) * (1 - soft((t - 1.45) / 0.22)) + soft((t - 2.05) / 0.85); lid -= 0.95 * max(0, 1 - abs(t - 3.35) / 0.13); lid = lin(lid)
+        x, y = look(t, [(0, 0, 0), (3.75, -170, 10), (4.75, 240, -25), (5.95, 60, 0)]); b = 0.018 * (1 - soft((t - 2.3) / 1.15)) + 0.004 * (1 - soft((t - 3.35) / 0.35)) * (t > 3.3); z = 1960 - 14 * t
+        return e.see(p.at(1610 + x, 760 + y + 2.5 * math.sin(t * 1.3), z, 0.25 * math.sin(t * 0.7)), i, lid=lid, blur=b, dark=0.25 * (1 - soft((t - 2.2) / 1.4)))
     return fr
 
 
@@ -128,99 +128,40 @@ def plain(y):
     return f
 
 
-class Lander:
-    """Spirit as it came down: packed in airbags, a ball of about four metres (scene at a fifth of the size) that drops in, bounces and rolls out of the picture. Seen from outside; recreated"""
-    HITS = (0.42, 1.02, 1.34)                                                                     # seconds after the cut; the sound has its blows there
-    UP = [(0.0, 2.60), (0.42, 0.33), (0.72, 1.40), (1.02, 0.33), (1.18, 0.78), (1.34, 0.33), (1.43, 0.44), (1.53, 0.34), (1.70, 0.34)]     # height of the middle
-    WAY = [(0.0, 4.9, 1.75), (0.42, 4.1, 1.30), (1.02, 2.9, 0.42), (1.34, 2.25, -0.30), (1.70, 1.25, -1.75)]
-    def __init__(s):
-        m = mars(-9.0); Q.mars_air(-125, 24, 3.6); s.cam = E.camera((0, 0, 0.42), (3.0, 0, 0.55), 26); s.cam.data.dof.use_dof = False; s.cam.data.clip_start = 0.002
-        bag = K.mat("bag", "#e4e0d4", 0.8, vary=0.07, bevel=0, spec=0.25); seam = K.mat("bagseam", "#8f887a", 0.9, vary=0, bevel=0); k = s.kit = K.Kit("bags", None, 9)
-        f = (1 + 5 ** 0.5) / 2; v = [Vector(q).normalized() for a, b in ((1, f),) for q in ((-a, b, 0), (a, b, 0), (-a, -b, 0), (a, -b, 0), (0, -a, b), (0, a, b), (0, -a, -b), (0, a, -b), (b, 0, -a), (b, 0, a), (-b, 0, -a), (-b, 0, a))]
-        near = [[w for w in v if 0.1 < (w - q).length < 1.2] for q in v]; mids = []
-        for q, n in zip(v, near):
-            for w in n:
-                for x in n:
-                    c = (q + w + x).normalized()
-                    if (w - x).length < 1.2 and w != x and all((c - d).length > 0.1 for d in mids): mids.append(c)
-        k.ball(0.27, seam, T(0, 0, 0), 3, 0.0).data.shade_smooth()
-        for q in v: k.ball(0.150, bag, T(*(q * 0.235)), 4, 0.008).data.shade_smooth()
-        for q in mids: k.ball(0.118, bag, T(*(q * 0.245)), 4, 0.008).data.shade_smooth()
-        g = np.random.default_rng(31); s.dust = []
-        for n, (hit, power) in enumerate(zip(s.HITS, (1.0, 0.75, 0.5))):
-            x, y = s.way(hit); z = float(m.z(x, y)); puffs = []
-            mat = bpy.data.materials.new(f"puff{n}"); mat.use_nodes = True; nt = mat.node_tree; nt.nodes.clear(); N = nt.nodes.new; out = N("ShaderNodeOutputMaterial"); clear = N("ShaderNodeBsdfTransparent"); red = N("ShaderNodeBsdfDiffuse"); red.inputs[0].default_value = (0.55, 0.20, 0.075, 1); mix_ = N("ShaderNodeMixShader"); face = N("ShaderNodeLayerWeight"); face.inputs[0].default_value = 0.5
-            soft_ = N("ShaderNodeMath"); soft_.operation = "SUBTRACT"; soft_.inputs[0].default_value = 1.0; nt.links.new(face.outputs["Facing"], soft_.inputs[1]); sq = N("ShaderNodeMath"); sq.operation = "POWER"; sq.inputs[1].default_value = 2.2; nt.links.new(soft_.outputs[0], sq.inputs[0]); much = N("ShaderNodeMath"); much.operation = "MULTIPLY"; nt.links.new(sq.outputs[0], much.inputs[0]); nt.links.new(much.outputs[0], mix_.inputs[0]); nt.links.new(clear.outputs[0], mix_.inputs[1]); nt.links.new(red.outputs[0], mix_.inputs[2]); glow = N("ShaderNodeEmission"); glow.inputs[0].default_value = (0.55, 0.22, 0.09, 1); glow.inputs[1].default_value = 0.35; both = N("ShaderNodeAddShader"); nt.links.new(red.outputs[0], both.inputs[0]); nt.links.new(glow.outputs[0], both.inputs[1]); nt.links.new(both.outputs[0], mix_.inputs[2]); nt.links.new(mix_.outputs[0], out.inputs[0])
-            kit = K.Kit(f"cloud{n}", None, 40 + n)
-            for j in range(16):
-                a = 6.283 * j / 16 + g.uniform(-0.2, 0.2); o = kit.ball(1.0, mat, sub=3, jit=0.10, seed=100 * n + j); o.data.shade_smooth(); o.visible_shadow = False; puffs.append((o, a, g.uniform(0.6, 1.2), g.uniform(0.7, 1.3)))
-            s.dust.append((hit, power, (x, y, z), much, puffs, Grit(f"crumbs{n}", (x, y, z + 0.02), (0, 0, 1), 2.1 * power, 0.82, int(900 * power), 3.71, hit, 0.04, "#a9532c", (0.006, 0.022), 60 + n, None, 0.16, 0.9)))
-    def way(s, q):
-        return tuple(float(np.interp(q, [a for a, *_ in s.WAY], [w[j] for w in s.WAY])) for j in (1, 2))
-    def height(s, q):
-        H = s.UP
-        for (a, p), (b, r) in zip(H, H[1:]):
-            if q <= b: u = lin((q - a) / (b - a)); return p + (r - p) * (u * u if r < p else 1 - (1 - u) ** 2)
-        return H[-1][1]
-    def put(s, q):
-        x, y = s.way(q); x0, y0 = s.way(0.0); gone = math.hypot(x - x0, y - y0); roll = gone / 0.36 * 0.6 + 0.6 * q; sq = sum(k * math.exp(-((q - h) / 0.045) ** 2) for h, k in zip(s.HITS, (0.30, 0.22, 0.14)))
-        s.kit.root.matrix_basis = T(x, y, s.height(q) - 0.36 * sq * 0.8) @ Matrix.Diagonal((1 + 0.6 * sq, 1 + 0.6 * sq, 1 - sq, 1)) @ R("Z", -38) @ R("Y", -math.degrees(roll)) @ R("X", 8 * q)
-        k = 0.012 * sum(math.exp(-9 * (q - h)) * math.sin(55 * (q - h)) for h in s.HITS if q > h); s.cam.location = (0, 0, 0.42 + k); E.look_at(s.cam, (3.0, 0, 0.55 + k))
-        for hit, power, (x, y, z), much, puffs, grit in s.dust:
-            a = q - hit; grit.set(q); much.inputs[1].default_value = 0.0 if a <= 0 else 0.85 * power * lin(a / 0.05) * math.exp(-1.7 * a)
-            for o, b, far, big in puffs:
-                o.hide_render = a <= 0; d = (0.16 + 0.95 * far * (1 - math.exp(-3.2 * max(a, 0)))) * (0.6 + 0.4 * power); r = (0.09 + 0.20 * (1 - math.exp(-3.0 * max(a, 0)))) * big * (0.55 + 0.45 * power)
-                o.matrix_basis = T(x + d * math.cos(b), y + d * math.sin(b), z + r * 0.45 + 0.20 * far * max(a, 0)) @ Matrix.Diagonal((r, r, r * 0.75, 1))
-    def at(s, q, i, moments=9):
-        """one picture, blended as light from several moments within half a picture's time: real blur for what is quick"""
-        sc = bpy.context.scene; had, own = sc.cycles.samples, sc.render.use_motion_blur; sc.render.use_motion_blur = False; sc.cycles.transparent_max_bounces = 96; sc.cycles.samples = max(3, int(had * 1.6 / moments + 0.99)); sum_ = 0
-        for j in range(moments):
-            s.put(q + ((j + 0.5) / moments - 0.5) * 0.45 / FPS); sc.cycles.seed = j; sum_ = sum_ + frame(at=i) ** 2.2
-        sc.cycles.samples, sc.cycles.seed, sc.render.use_motion_blur = had, 0, own
-        return (sum_ / moments) ** (1 / 2.2)
-
-
 @shot("sp2_made", spp=8, ev=0.1, blur=True, noise=0.1)
 def sp2_made(o):
     """memories like slides: hands, many people, rocket, space, landing (recreated), the finished rover among the people who built it"""
     e = Eye(o); stars.t = np.clip((noise(540, 960, 1.5, 3) - 0.35) / 0.35, 0, 1); C = O.CUT2 + [99]
 
     P = {0: Photo("KSC-03pd0916", o), 1: Photo("KSC-03pd0885", o), 2: (Photo("KSC-03pd1901", o, work=plain(967)), Photo("KSC-03pd1902", o, work=plain(797))), 5: Photo("KSC-03pd0787", o, hide=[(1910, 1840, 80, 55, 16), (2290, 1925, 90, 50, 16), (2657, 205, 60, 50, 14), (2887, 226, 60, 50, 14)])}
-    lander = Lander()
+    mars(-9.0); Q.mars_air(-125, 24, 3.6); cam = E.camera((0, 0, 1), (1, 0, 0.5), 20); cam.rotation_mode = "XYZ"; cam.data.clip_start = 0.002; cam.data.dof.use_dof = False
+    bag = K.mat("bag", "#cfc6b4", 0.85, vary=0.10, bevel=0, spec=0.2); kit = K.Kit("bags", None, 9)
+    for x, y, z, r in ((0.26, 0.33, -0.17, 0.155), (0.26, -0.33, -0.18, 0.155), (0.25, 0.115, -0.255, 0.125), (0.25, -0.115, -0.258, 0.125), (0.27, 0.36, 0.15, 0.13), (0.27, -0.37, 0.14, 0.13)): kit.ball(r, bag, T(x, y, z), 4, 0.02).data.shade_smooth()
+    bags = bpy.data.objects.get("bags") or kit.root; H = [(0.0, 1.55), (0.42, 0.40), (0.72, 0.80), (1.02, 0.40), (1.18, 0.54), (1.34, 0.40)]      # heights: fall, bounce, bounce
+    def z(t):
+        for (a, p), (b, q) in zip(H, H[1:]):
+            if t <= b: u = (t - a) / (b - a); return p + (q - p) * (u * u if q < p else 1 - (1 - u) ** 2)
+        return 0.40
+    hits = (0.42, 1.02, 1.34)
+    def place(t):
+        k = sum(jolt(t, q, s) for q, s in zip(hits, (5, 3, 1.5))); s = 1 - math.exp(-1.6 * t); return T(-2.2 + 1.8 * s, 0.25 * s, z(t)) @ R("Z", 26 * s - 8) @ R("Y", 30 - 14 * soft(t / 1.2) + k) @ R("X", -20 + 44 * soft(t / 1.4) + 9 * math.sin(4.2 * t) * (1 - lin(t / 1.5)) + k * 0.6)
+    look_ = Matrix(((0, 0, -1, 0), (-1, 0, 0, 0), (0, 1, 0, 0), (0, 0, 0, 1)))                              # a camera looks along -z, the lander along +x
     def fr(i):
         t = i / FPS; c = [k for k, a in enumerate(C[:-1]) if t >= a][-1]; s = t - C[c]; n = C[c + 1] - C[c]; fl = 0.92 * math.exp(-s / 0.075) if s < 0.5 else 0.0; hop = -26 * math.exp(-s / 0.05)          # the slide drops into its place
         if c == 0: a = P[0].at(1660 + 18 * s, 930 + hop, 2250 - 150 * s)
         elif c == 1: a = P[1].at(1090 + 10 * s, 1010 + hop, 2060 - 110 * s)
-        elif c == 2:
-            q = 3.2 * math.exp(-s * 1.2) + 2; u = lin((s - 0.55) * FPS / 5 + 0.5); shot_ = lambda k: P[2][k].at(1500 + q * math.sin(61 * s), (790 if k else 930) + q * math.sin(47 * s) - 40 * s, 2480 - 130 * s)
-            a = shot_(0) if u <= 0 else shot_(1) if u >= 1 else shot_(0) * (1 - u) + shot_(1) * u                              # the second photo of the launch comes over five pictures, not in one
+        elif c == 2: k = s > 0.55; q = 3.2 * math.exp(-s * 1.2) + 2; a = P[2][k].at(1500 + q * math.sin(61 * s), (790 if k else 930) + q * math.sin(47 * s) - 40 * s, 2480 - 130 * s)
         elif c == 3: a = stars(o, s / n)
-        elif c == 4: a = calm(lander.at(s, i), 0.22, 1.12)
+        elif c == 4: moving(cam, i, lambda q: place(q - C[4]) @ look_); moving(bags, i, lambda q: place(q - C[4])); a = calm(frame(at=i))
         else: a = P[5].at(1600, 1050 + hop, 2760 - 110 * brake(s / 2.4))
         return e.see(a, i, flash=fl if c else 0.0, dark=(0.12 if c == 5 else 0) + (1 - soft(s / 0.15) if c == 0 else 0), grain=0.018)
     return fr
 
 
-class Sunset:
-    """the photo of the sunset, with one thing changed: the sun goes down, behind the same flat line that already cuts it in the photo (the writing says "edited")"""
-    X, Y, R_, LINE = 1421, 1586, 17, 1595                                                        # the sun in PIA07997, in its pixels
-    def __init__(s, o):
-        s.p = Photo("PIA07997", o); im = s.p.lv[0]; x0, y0, x1, y1 = s.box = (s.X - s.R_, s.Y - s.R_, s.X + s.R_, s.Y + 2 * s.R_)
-        q = np.asarray(im.crop(s.box), np.float32); l = np.asarray(im.crop((x0 - 6, y0, x0, y1)), np.float32).mean(1); r = np.asarray(im.crop((x1, y0, x1 + 6, y1)), np.float32).mean(1); u = (np.arange(x1 - x0) / (x1 - x0 - 1))[None, :, None]; sky = l[:, None] * (1 - u) + r[:, None] * u
-        yy, xx = np.mgrid[y0:y1, x0:x1]; m = np.clip((s.R_ - np.hypot(xx - s.X, yy - s.Y)) / 3.0, 0, 1)[..., None]; s.sky = q * (1 - m) + sky * m; s.sun = q - s.sky; s.full = im
-    def at(s, down, *a):
-        """down = how far the sun has sunk, pixels of the photo"""
-        h = s.sun.shape[0]; k = int(math.floor(down)); f = down - k; move = lambda n: np.concatenate([np.zeros_like(s.sun[:n]), s.sun[:h - n]]) if n else s.sun
-        sun = move(k) * (1 - f) + move(k + 1) * f; yy = np.arange(s.box[1], s.box[3]); sun = sun * np.clip(s.LINE + 0.5 - yy, 0, 1)[:, None, None]
-        im = s.full.copy(); im.paste(Image.fromarray(np.clip(s.sky + sun + 0.5, 0, 255).astype(np.uint8)), s.box[:2]); n = len(s.p.lv); s.p.lv = [im]
-        while len(s.p.lv) < n: s.p.lv.append(s.p.lv[-1].reduce(2))                                 # the small copies too, so that previews show the same
-        return s.p.at(*a)
-
-
 @shot("sp3_happy", spp=8, ev=0.1, blur=True, noise=0.1)
 def sp3_happy(o):
     """it drives: ahead, back over its own tracks (both recreated), the hills, real tracks, the blue sunset"""
-    e = Eye(o); hill, trk, sun = Photo("PIA17760", o), Photo("PIA11990", o, crop=(12, 6, 1012, 1010), feather=60), Sunset(o)
+    e = Eye(o); hill, trk, sun = Photo("PIA17760", o), Photo("PIA11990", o, crop=(12, 6, 1012, 1010), feather=60), Photo("PIA07997", o)
     m = mars(0.0); Q.mars_air(-62, 38, 3.8); cam = E.camera((0, 0, 1), (1, 0, 0.5), 24); cam.data.dof.use_dof = False; cam.data.clip_start = 0.003
     def place(t):
         x, y, r = drive(t, 1.0, 2.0)
@@ -232,8 +173,7 @@ def sp3_happy(o):
         if t < 3.3: moving(cam, i, lambda q: place(max(q, 2.1) if t >= 2.1 else min(q, 2.0999)) @ look_); a = calm(frame(at=i))
         elif t < 4.6: s = t - 3.3; a = hill.at(1100 + 150 * s + x * 1500, 575 + y * 1700, 1900 - 20 * s, r)
         elif t < 5.7: s = t - 4.6; a = grey(trk.at(500 + x * 800, 385 + y * 1100 + 20 * s, 985 + 45 * s, r), (1.03, 1.0, 0.96))
-        else:
-            s = t - 5.7; u = lin(s / 3.3); u = 0.5 * u + 0.5 * soft(u); a = sun.at(21 * lin((s - 0.5) / 2.5), 1300 + 100 * u, 1345 + 135 * u, 2000 - 640 * u) * np.float32(0.88)        # a slow push forward, and the sun goes down
+        else: s = t - 5.7; a = sun.at(1300 + 14 * s, 1345 + 8 * s, 2000 - 60 * s) * np.float32(0.88)
         d = min(abs(t - q) for q in (2.1, 3.3, 4.6)); lid = 1 - max(0, 1 - abs(t - 5.70) / 0.17); return e.see(a, i, lid=lin(lid), dark=0.55 * max(0, 1 - d / 0.06))
     return fr
 
@@ -283,9 +223,9 @@ def sp5_alone(o):
         """the sun goes over the sky once in 0.8 s: the shadow of its own neck and head runs round over the ground -> brightness h x w"""
         n = 1 - 0.55 * soft((t - 3.6) / 0.6); f = t / 0.8 if t < 4.0 else 5.0 + (t - 4.0) / 1.7; p = f % 1.0; az = math.radians(-74 + 148 * p); el = math.sin(math.pi * p); bx, by = 0.02, 1.15; L = 0.75 + 0.75 * (1 - el); hx, hy = bx + L * math.sin(az) * 1.15, by - L * math.cos(az) * 1.05
         X, Y = e.u, e.v; dx, dy = hx - bx, hy - by; k = np.clip(((X - bx) * dx + (Y - by) * dy) / (dx * dx + dy * dy), 0, 1); d = np.hypot((X - bx - k * dx) * 1.78, Y - by - k * dy); sf = 0.018 + 0.05 * k; q = np.clip((0.055 - d) / sf + 0.5, 0, 1); hd = np.maximum(np.abs((X - hx) * 1.78), np.abs(Y - hy) * 2.2); q = np.maximum(q, np.clip((0.17 - hd) / 0.09 + 0.5, 0, 1)); g = np.clip((Y + 0.42) / 0.2, 0, 1)
-        day = soft(el / 0.30); low = 0.68 + 0.12 * soft((t - 3.6) / 0.6); return (1 - 0.46 * n * q * g * day) * (low + (1 - low) * day * (0.86 + 0.14 * el if t < 4.0 else 1.0))      # nights not too dark, or it flickers
+        day = soft(el / 0.30); return (1 - 0.46 * n * q * g * day) * (0.42 + 0.58 * day * (0.86 + 0.14 * el) if t < 4.0 else 0.80 + 0.20 * day)
     def fr(i):
-        t = i / FPS; mv = O.moved(t); st = sum(jolt(t, a, 1) for a in O.NUDGE); wi = soft((t - 7.2) / 2.4); a = B.at(504 + 5 * st, 356 - 6 * mv + 13 * st, 950 + 78 * mv, -3.4 + 1.9 * mv + 0.7 * st); L = sum(light(t + (k / 8 - 0.5) / FPS) for k in range(9)) / 9; old = soft(t / 4.0); c = np.array((1.03 - 0.16 * wi, 1.0 - 0.04 * wi, 0.96 + 0.13 * wi), np.float32)
+        t = i / FPS; mv = O.moved(t); st = sum(jolt(t, a, 1) for a in O.NUDGE); wi = soft((t - 7.2) / 2.4); a = B.at(504 + 5 * st, 356 - 6 * mv + 13 * st, 950 + 78 * mv, -3.4 + 1.9 * mv + 0.7 * st); L = light(t); old = soft(t / 4.0); c = np.array((1.03 - 0.16 * wi, 1.0 - 0.04 * wi, 0.96 + 0.13 * wi), np.float32)
         if O.NUDGE[0] - 0.05 < t < O.NUDGE[-1] + 0.9: a = strew(a, sp.at(t, i, 3), o)                         # crumbs at the wheel with every push
         a = grey(a, (1, 1, 1)) * L[..., None]; a = (a * (1 - 0.10 * old) + 0.03 * old) * c * (1 + 0.10 * mv * (1 - wi)); wind = 0.0015 * math.sin(t * 9) * wi
         return e.see(a, i, specks=2.0 + old, film=0.06 + 0.20 * old + 0.30 * wi, tint=tuple(np.array((0.46, 0.42, 0.37)) * (1 - 0.35 * wi) + np.array((0.0, 0.02, 0.06)) * wi), dark=0.12 * old - 0.08 * mv + 0.42 * wi, blur=0.0016 * wi, grain=0.013 + 0.007 * wi)

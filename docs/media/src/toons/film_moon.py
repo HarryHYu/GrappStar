@@ -428,7 +428,7 @@ def FOCUS(t, k):
     return k[2]
 
 
-QUICK = dict(mo1_noair=[(6, 40, 8), (135, 151, 4), (213, 222, 6), (223, 235, 4), (236, 251, 6)], mo2_throw=[(0, 13, 6), (14, 44, 10), (45, 56, 6)])          # real motion blur: out of the eye, the lift and pulling down of the helmet, the pick-up, the swing and the throw
+QUICK = dict(mo1_noair=[(6, 40, 8), (135, 143, 8), (144, 151, 4), (213, 222, 6), (223, 235, 4), (236, 251, 6)], mo2_throw=[(0, 13, 6), (14, 44, 10), (45, 56, 6)])          # real motion blur: out of the eye, the lift and pulling down of the helmet, the pick-up, the swing and the throw
 for _k in START: shot(_k, spp=16, noise=0.05, quick=QUICK.get(_k, ()))(take(_k))
 
 

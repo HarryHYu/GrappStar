@@ -1,6 +1,8 @@
 """What is written on the pictures of film_end.py"""
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
-SHOTS = ["en1_size", "en3_card", "en4_anchor"]
+SHOTS = ["en1_size", "en3_card", "en4_anchor", "en4b_anchor"]
+# second, seconds long, what: his voice. All of it sounds from inside the helmet (dull, near)
+VOICE = {"en4b_anchor": [(0.15, 0.15, "short grunt, pushes the flag in"), (0.65, 0.15, "short grunt"), (1.12, 0.18, "longer grunt, last push"), (1.75, 0.45, "pleased: Aaah"), (2.50, 3.45, "hums the shanty, one beat every 0.46 s, very pleased with himself; stops in the middle of a note at 5.95"), (6.40, 0.30, "Hm?"), (7.10, 0.20, "gasps"), (7.42, 0.58, "Noooo! to us, full voice; cut off dead at 8.00"), (8.12, 0.42, "the same Noooo, slow and deep like slow motion"), (8.54, 1.30, "full speed: scream comes at us, past the camera at 8.75, then falls in pitch and gets smaller behind us")]}
 FONT = "/usr/share/fonts/truetype/liberation/LiberationSans-%s.ttf"
 
 LINE = ""                                                            # the free line for the student: write it here, it comes at the bottom of the card. Empty = nothing is shown
@@ -44,3 +46,10 @@ def en3_card(t, im, m):
 def en4_anchor(t, im, m):
     if t >= 9.5: im = Image.new("RGB", im.size, (0, 0, 0))
     return write(im, [(0.30, 0.085, "1 hour 48 minutes later", 60, True, show(t, 0.15, 2.5), "mm"), (0.30, 0.085, "One lap of the Moon at 1.68 km/s. Strong guy.", 44, True, show(t, 7.7, 9.9, 0.25, 0.12), "mm")], 0.0)
+
+
+def en4b_anchor(t, im, m):
+    f_ = round(t * 24) - 194                                         # the white picture of the blow and what is left of it
+    if 0 <= f_ < 3: im = Image.blend(im, Image.new("RGB", im.size, (255, 252, 244)), (0.94, 0.42, 0.14)[f_])
+    if t >= 10.4: im = Image.new("RGB", im.size, (0, 0, 0))
+    return write(im, [(0.30, 0.085, "1 hour 48 minutes later", 60, True, show(t, 0.10, 2.7), "mm"), (0.30, 0.075, "One lap of the Moon at 1.68 km/s.", 58, True, show(t, 9.05, 10.92, 0.2, 0.12), "mm"), (0.30, 0.145, "Strong guy.", 58, True, show(t, 9.05, 10.92, 0.2, 0.12), "mm")], 0.0)

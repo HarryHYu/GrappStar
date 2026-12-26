@@ -39,7 +39,7 @@ def line(im, s, a=1.0, y=0.855, size=58): return put(im, 0.5, y, s, size, a)
 def hud(im, day=None, a=1.0, col=(235, 235, 235), size=44):
     put(im, 0.066, 0.092, "SPIRIT", 34, a * 0.85, True, (235, 235, 235), "lm")
     return put(im, 0.066, 0.140, "DAY {:,}".format(int(day)), size, a, True, col, "lm") if day is not None else im
-def credit(im, s, a=1.0): return put(im, 0.945, 0.952, s, 26, a * 0.9, col=(205, 205, 205), anchor="rm")
+def credit(im, s, a=1.0, size=26): return put(im, 0.945, 0.952, s, size, a * 0.9, col=(205, 205, 205), anchor="rm")
 
 
 def sp1_wake(t, im, m):
@@ -74,7 +74,7 @@ def sp6_dark(t, im, m):
 
 
 def sp7_still(t, im, m):
-    line(im, "It is still up there.", fade(t, 1.0, 3.35, 0.4, 0.3)); line(im, "Nobody could go and pull it out.", fade(t, 3.5, 6.1, 0.3, 0.3)); line(im, "So how do you pull yourself out?", fade(t, 6.25, 8.75, 0.3, 0.3)); return credit(im, "recreated", fade(t, 0.8, 8.75, 0.5, 0.3))
+    line(im, "It is still up there.", fade(t, 1.0, 3.35, 0.4, 0.3)); line(im, "Nobody could go and pull it out.", fade(t, 3.5, 6.1, 0.3, 0.3)); line(im, "So how do you pull yourself out?", fade(t, 6.25, 8.75, 0.3, 0.3)); return credit(im, "recreated", fade(t, 0.8, 8.75, 0.5, 0.3), 36)
 
 
 def en2_back(t, im, m): return im

@@ -145,7 +145,7 @@ def ea1b_stuck(t, im, m): return text(im, "First it has to work here.", 0.045, 0
 
 
 def ea3b_shot(t, im, m):
-    im = text(im, "Springs: 14.8 J, as much energy as\na cricket ball at 50 km/h", 0.045, 0.135, 54, seen(t, 0.4, 4.55)); return text(im, "The dart leaves at 26 km/h,\nby our sums", 0.045, 0.135, 54, seen(t, 6.4, 9.3))
+    im = text(im, "Springs: 14.8 J, as much energy as\na cricket ball at 50 km/h", 0.045, 0.135, 54, seen(t, 0.4, 4.55)); im = text(im, "by our sums", 0.045, 0.222, 38, seen(t, 0.4, 4.55)); return text(im, "The dart leaves at 26 km/h,\nby our sums", 0.045, 0.135, 54, seen(t, 6.4, 9.3))
 
 
 def pull_b(t):
@@ -154,20 +154,36 @@ def pull_b(t):
 
 
 ROPE_IN = 0.39      # height of the rope in dart_in_ground.jpg, 0 top, 1 bottom
-SLOPE = ((2.0, .100), (4.0, .125), (6.0, .162), (6.5, .170), (7.0, .188), (7.5, .210), (7.75, .220), (10.0, .240))     # second, how steeply the rope falls to the right (measured in the pictures)
+SLOPE = ((2.12, .185), (2.50, .179), (2.88, .173), (3.25, .166), (3.62, .161), (4.00, .157), (4.38, .155), (4.75, .158), (5.12, .159), (5.50, .161), (5.88, .163), (6.25, .170), (6.62, .181), (7.00, .194), (7.38, .210), (7.75, .228), (8.12, .244), (8.50, .257), (8.88, .264), (9.25, .267), (9.62, .268), (10.0, .268))     # second, how steeply the rope falls from the launcher to the window (measured in the pictures)
+EDGE_GAP, ROUND = 56, 145      # free space between the window and the edge of the picture, radius of the window (pixels at full HD); the launcher comes as far as x = 1551
+
+
+def no_rope(im, t, m, x0, a):
+    """takes the rope away to the right of x0 (pixels), where it would come out behind the window: finds it by its colour, then fills its place from just above and below"""
+    A = np.asarray(im, np.float32); H, W = A.shape[:2]; k = H / 1080; lx, ly = m["lip"][0] * W, m["lip"][1] * H; o = A[..., 0] - 0.5 * (A[..., 1] + A[..., 2]); sl = float(np.interp(t, *zip(*SLOPE))) * H / W; X, Y, N = [], [], []
+    for x in range(int(lx + 25 * k), W, max(1, int(3 * k))):
+        lo = max(int(ly + sl * (x - lx) - 45 * k), 0); c = o[lo:lo + int(90 * k), x]; w = np.clip(c - np.median(c) - 25, 0, None)
+        if w.sum() > 40: X.append(x); Y.append(lo + (w * np.arange(len(w))).sum() / w.sum()); N.append((w > 0).sum())
+    if len(X) < 12: return im
+    p = np.polyfit(X, Y, 2); h = int(round(min(np.percentile(N, 90) / 2 + 4 * k, 15 * k))) + 1; B = A.copy()
+    for x in range(max(int(x0), 0), W):
+        y = int(round(np.polyval(p, x))); u, v = y - h, y + h
+        if u < 4 or v > H - 5: continue
+        q = np.linspace(0, 1, v - u + 1)[:, None]; B[u:v + 1, x] = A[u - 3:u + 1, x].mean(0) * (1 - q) + A[v:v + 4, x].mean(0) * q
+    return Image.fromarray(np.uint8(np.clip(A + (B - A) * a + 0.5, 0, 255)))
 
 
 def far_end(im, t, m):
-    """a round window at the right edge, where the rope goes: the dart in the ground (last picture of ea6), so that both ends of the rope are seen at once"""
+    """a round window at the right, where the rope goes: the dart in the ground (last picture of ea6), so that both ends of the rope are seen at once. The rope ends at it"""
     a = ease((t - 2.15) / 0.3)
     if a <= 0 or "lip" not in m: return im
-    W, H = im.size; k = H / 1080; r = 182 * k * (0.86 + 0.14 * a); cx = W - 185 * k; lx, ly = m["lip"][:2]; x = (cx - r) / W; y = ly + float(np.interp(t, *zip(*SLOPE))) * (x - lx); q = int(2 * r)
+    W, H = im.size; k = H / 1080; r = ROUND * k * (0.86 + 0.14 * a); cx = W - (EDGE_GAP + ROUND) * k; lx, ly = m["lip"][:2]; x = (cx - r) / W; y = ly + float(np.interp(t, *zip(*SLOPE))) * (x - lx); q = int(2 * r); im = no_rope(im, t, m, cx, a)
     I = Image.open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "dart_in_ground.jpg")).resize((q, q), Image.LANCZOS); cy = y * H + (0.5 - ROPE_IN) * q; w = 5 * k; n = 4; M = Image.new("L", (q * n, q * n), 0); ImageDraw.Draw(M).ellipse((0, 0, q * n - 1, q * n - 1), fill=int(255 * a)); im = im.copy(); im.paste(I, (int(cx - q / 2), int(cy - q / 2)), M.resize((q, q), Image.LANCZOS))
     return layer(im, lambda d, u: d.ellipse([(cx - r) * u / k, (cy - r) * u / k, (cx + r) * u / k, (cy + r) * u / k], outline=(255, 255, 255, 240), width=max(1, int(w * u / k))), a)
 
 
 def ea7b_pull(t, im, m):
     im = far_end(im, t, m)
-    im = text(im, "Pull: up to 4 kg, by our sums", 0.045, 0.105, 54, seen(t, TAUT_B - 0.2, 5.8)); im = text(im, "The wheels do most, the rope adds the rest.", 0.045, 0.105, 54, seen(t, 6.0, 9.4)); a = ease((t - TAUT_B + 0.35) / 0.3) * ease((9.75 - t) / 0.3); k = pull_b(t); im = text(im, "%.1f kg" % k, 0.045, 0.200, 76, a)
+    im = text(im, "Pull: up to 4 kg", 0.045, 0.105, 54, seen(t, TAUT_B - 0.2, 5.8)); im = text(im, "The wheels do most, the rope adds the rest.", 0.045, 0.105, 54, seen(t, 6.0, 9.4)); a = ease((t - TAUT_B + 0.35) / 0.3) * ease((9.75 - t) / 0.3); k = pull_b(t); im = text(im, "%.1f kg" % k, 0.045, 0.200, 76, a); im = text(im, "by our sums", 0.170, 0.207, 38, a)
     def bar(d, q): x0, x1, y = 1920 * 0.045, 1920 * 0.045 + 300, 1080 * 0.262; d.rounded_rectangle([x0 * q, y * q, x1 * q, (y + 16) * q], 8 * q, fill=(18, 20, 24, 170)); d.rounded_rectangle([x0 * q, y * q, (x0 + max(16, 300 * min(k / 4.2, 1))) * q, (y + 16) * q], 8 * q, fill=(255, 122, 26, 255))
     return layer(im, bar, a) if a > 0.01 else im

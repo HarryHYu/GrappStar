@@ -189,7 +189,7 @@ def cord_line(p, tight, t, wob, cake, w, nose):
 
 
 def _scene(clock, out):
-    c = bpy.context.scene.cycles; c.max_bounces, c.diffuse_bounces, c.glossy_bounces, c.transmission_bounces = 4, 2, 2, 4; G.OPT["bevel_samples"] = 2; G.rope(col=CORD); d = D.Dart(dirt=0.12, inside=False); cake = Cake(out); ride = Riders(cake, clock); scoopcut.behind(); f = cake.f; f.grass(2600, (-1.7, 1.7, 0.42, 2.0), lambda x, y: np.clip((y - 0.45 + 0.10 * f._s(f.a2, x * 6, y * 6, 0.02)) / 0.5, 0, 1) * 0.85, 0.046, 30, 21, "grass_near"); E.sun_sky(292.0, 19.0, 4.4, 1.0)
+    c = bpy.context.scene.cycles; c.max_bounces, c.diffuse_bounces, c.glossy_bounces, c.transmission_bounces = 4, 2, 2, 4; G.OPT["bevel_samples"] = 2; G.rope(col=CORD); d = D.Dart(dirt=0.12, inside=False); [setattr(q.inputs["Specular IOR Level"], "default_value", 0.10) for q in G.MATS["ppacf"].node_tree.nodes if q.type == "BSDF_PRINCIPLED"]; cake = Cake(out); ride = Riders(cake, clock); scoopcut.behind(); f = cake.f; f.grass(2600, (-1.7, 1.7, 0.42, 2.0), lambda x, y: np.clip((y - 0.45 + 0.10 * f._s(f.a2, x * 6, y * 6, 0.02)) / 0.5, 0, 1) * 0.85, 0.046, 30, 21, "grass_near"); E.sun_sky(292.0, 19.0, 4.4, 1.0)
     A = [d.root] + [d.g[k] for k in ("podL", "podR", "augL", "augR", "axle")]; rp = F.Rope((330, 0)); b = lambda p: B0 - 360 * (p["turn"] + ride.start())
     def dart(s): p = clock.pose(min(max(s, 0), clock.END)); d.pose(podL=p["arm"], podR=p["arm"], augL=b(p), augR=-b(p), root=place(p))
     def common(i, wob, pops, down=0.0, nose=None):

@@ -11,9 +11,9 @@ def say(im, t, a, b, text, x, y, size, bold=True, anchor="mm"):
 
 
 def ea6_drill(t, im, m):
-    im = say(im, t, 7.9, 11.9, "Drills in by itself: 9 to 15 seconds.", 0.5, 0.855, 0.056)
-    im = say(im, t, 12.5, 16.3, "The rope tugs gently to help.", 0.5, 0.855, 0.056)
-    return say(im, t, 17.0, 20.2, "A good day. By our sums it often stops early,\nand that is what we test next.", 0.5, 0.835, 0.042, False)
+    im = say(im, t, 7.5, 11.2, "Drills in by itself: 9 to 15 seconds.", 0.5, 0.855, 0.056)
+    im = say(im, t, 11.6, 14.8, "The rope tugs gently to help.", 0.5, 0.855, 0.056)
+    return say(im, t, 15.0, 20.4, "A good day. By our sums it often stops early,\nand that is what we test next.", 0.5, 0.835, 0.056, False)
 
 
 def ea8_up(t, im, m): return say(im, t, 1.1, 4.8, "Then it lets go.", 0.5, 0.855, 0.056)

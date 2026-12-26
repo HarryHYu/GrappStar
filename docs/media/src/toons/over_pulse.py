@@ -57,6 +57,16 @@ def hull(P):
     return half(P) + half(P[::-1])
 
 
+def above(P, tail, nose, R, H):
+    """only the part of the dart that stands out of the ground hides the ring: cut off beyond the middle of the ring"""
+    T, N, C = (np.mean(q, 0) for q in (tail, nose, R)); e = (N - T) / (np.linalg.norm(N - T) + 1e-6); end = float((C - T) @ e) + 0.012 * H; s = [float((np.array(p) - T) @ e) - end for p in P]; o = []
+    for j in range(len(P)):
+        (p, a), (q, b) = (P[j - 1], s[j - 1]), (P[j], s[j])
+        if a * b < 0: u = a / (a - b); o.append((p[0] + (q[0] - p[0]) * u, p[1] + (q[1] - p[1]) * u))
+        if b <= 0: o.append(q)
+    return o if len(o) > 2 else P
+
+
 # ------------------------------------------------------------------ 1: it feels
 def feels(t, im, M):
     a = soft((t - 0.95) / 0.35) * (1 - soft((t - 2.65) / 0.25)); W, H = im.size; k = H / 1080
@@ -66,7 +76,7 @@ def feels(t, im, M):
         for c, w in (((12, 14, 16, 190), 7), ((*MINT, 255), 0)):
             q = r + w * k / 2; d.ellipse((x - q, y - q, x + q, y + q), fill=c); d.line((x, y, e[0] - u * h * 0.6, e[1] - v * h * 0.6), fill=c, width=round((11 + w) * k)); z = w * k * 0.9; d.polygon([(e[0] + u * z * 1.5, e[1] + v * z * 1.5), (e[0] - u * (h + z) - v * (h * 0.62 + z), e[1] - v * (h + z) + u * (h * 0.62 + z)), (e[0] - u * (h + z) + v * (h * 0.62 + z), e[1] - v * (h + z) - u * (h * 0.62 + z))], fill=c)
         im = lay(im, dim(L, a))
-    return text(im, 0.045, 0.905, "It feels how it flies.", 72, soft((t - 0.55) / 0.25) * (1 - soft((t - 2.85) / 0.12)))
+    a = soft((t - 0.55) / 0.25) * (1 - soft((t - 2.85) / 0.12)); return planned(text(im, 0.045, 0.905, "It feels how it flies.", 72, a), 0.045 + width("It feels how it flies.", 72) + 0.022, 0.900, a)
 
 
 # ------------------------------------------------------------------ 2: through its own camera
@@ -88,7 +98,7 @@ def sees(t, im, marks):
         c = SUN if g["kind"] == "stone" else MINT; X, Y = x * W, y * H; r = (11 + 34 * (1 - soft(a / 0.16))) * k; al = int(255 * min(1, a / 0.06) * (1 - 0.55 * bad)); d.ellipse((X - r - 2 * k, Y - r - 2 * k, X + r + 2 * k, Y + r + 2 * k), outline=(10, 14, 16, int(al * 0.55)), width=w(7)); d.ellipse((X - r, Y - r, X + r, Y + r), outline=(*c, al), width=w(3.5)); q = 3.6 * k; d.ellipse((X - q, Y - q, X + q, Y + q), fill=(*c, al))
     R = [bend(marks[f"R0_{j}"][0], marks[f"R0_{j}"][1], W, H) for j in range(36) if f"R0_{j}" in marks]; a = soft((t - 4.0) / 0.2)      # where it is going to land
     if a > 0 and len(R) == 36:
-        m = np.mean(R, 0); z = 1 + 1.6 * (1 - pop((t - 4.0) / 0.4)) + 0.10 * bad * beat; hoop(d, [((m[0] + (x - m[0]) * z) * W, (m[1] + (y - m[1]) * z) * H) for x, y in R], mix((255, 255, 255), RED, bad), k, a, 0.0, 7 + 3 * bad, 0.10 + 0.16 * bad)
+        m = np.mean(R, 0); z = 1 + 1.6 * (1 - pop((t - 4.0) / 0.4)) + 0.10 * bad * beat; low = 0.36 * (max(y for _, y in R) - min(y for _, y in R)); hoop(d, [((m[0] + (x - m[0]) * z * 1.10) * W, (m[1] + low + (y - m[1]) * z * 1.45) * H) for x, y in R], mix((255, 255, 255), RED, bad), k, a, 0.0, 7 + 3 * bad, 0.10 + 0.16 * bad)
     G, g_ = layer(im)
     if o > 0:
         q = [box[0] * W, box[1] * H, box[2] * W, box[3] * H]; g_.rounded_rectangle(q, 18 * k, fill=(9, 14, 18, int(212 * o)), outline=(*mix((235, 245, 245), RED, bad * beat), int(170 * o)), width=w(2.5 + 2 * bad)); now = [np.interp(t, [a_[0] for a_ in D["at"]], [a_[j] for a_ in D["at"]]) for j in (1, 2, 3)]; way = [p for p in D["way"] if p[0] < now[0]] + [now]; rx, ry = on_map(D["rover"], W, H, box, t); a_, b = 30 * k, 45 * k; g_.rounded_rectangle((rx - a_, ry - b, rx + a_, ry + b), 5 * k, fill=(120, 126, 134, int(255 * o)))
@@ -109,7 +119,7 @@ def sees(t, im, marks):
         if 0 < a < 1 and o > 0.3: x0, y0 = bend(*g["from"], W, H); x1, y1 = on_map(g["p"], W, H, box, t); c = SUN if g["kind"] == "stone" else MINT; f = lambda u: (lambda v: (x0 * W + (x1 - x0 * W) * v, y0 * H + (y1 - y0 * H) * v - 70 * k * math.sin(math.pi * v)))(soft(u)); d.line([f(max(0, a - 0.16 + 0.04 * j)) for j in range(5)], fill=(*c, 120), width=w(3)); x, y = f(a); r = 5.5 * k; d.ellipse((x - r, y - r, x + r, y + r), fill=(*c, 255))
     im = lay(im, L); a = soft((t - SEEN) / 0.1)
     if a > 0:                                                             # red edge, and the words
-        L, d = layer(im); d.rectangle((0, 0, W - 1, H - 1), outline=(*RED, int(255 * (0.35 + 0.5 * beat) * a)), width=w(16)); im = lay(im, L); z = 1 + 0.35 * (1 - pop((t - SEEN) / 0.3)); im = planned(text(im, 0.045, 0.185, "Stone ahead!", 104 * z, a), 0.055, 0.250, a)
+        L, d = layer(im); d.rectangle((0, 0, W - 1, H - 1), outline=(*RED, int(255 * (0.35 + 0.5 * beat) * a)), width=w(16)); im = lay(im, L); z = 1 + 0.35 * (1 - pop((t - SEEN) / 0.3)); im = planned(text(im, 0.045, 0.185, "A hidden stone!", 104 * z, a), 0.055, 0.250, a)
     return im
 
 
@@ -124,7 +134,7 @@ def pulls(t, im, M):
     if len(f) > 1 and t < 15.6: (dots(d, f, c, k, a0) if n == 0 else d.line(f, fill=(*c, int(235 * a0)), width=max(1, round(5 * k)), joint="curve"))
     flash = max(0, 1 - (t - HIT[n - 1]) / 0.5) if n else 0; hoop(d, R, c, k, a0, 1.0 if n < 2 else 0.0, 8 + 7 * flash, 0.20 + 0.35 * flash)
     B = [at(q) for q in M if q[0] == "D" and M[q][2] > 0]; m = Image.new("L", im.size, 0)
-    if len(B) > 5: ImageDraw.Draw(m).polygon(hull(B), fill=255); L.putalpha(Image.composite(Image.new("L", im.size, 0), L.getchannel("A"), m))       # the dart is in front of all lines
+    if len(B) > 5: ImageDraw.Draw(m).polygon(above(hull(B), [at(f"D2_{q}") for q in range(10)], [at(f"D0_{q}") for q in range(10)], R, H), fill=255); L.putalpha(Image.composite(Image.new("L", im.size, 0), L.getchannel("A"), m))       # the dart is in front of all lines
     im = lay(im, L); G, g = layer(im); L, d = layer(im)                                        # the waves glow
     for j in range(3):
         a = soft((t - SENT[j]) / 0.15) * (1 - soft((t - HIT[j]) / 0.2)); P = [(q, at(f"H{j}_{q}")) for q in range(41) if ok(f"H{j}_{q}")]
@@ -135,10 +145,20 @@ def pulls(t, im, M):
         a = (t - HIT[n - 1]) / 0.45; tail = np.mean([at(f"D2_{q}") for q in range(10)], 0); nose = np.mean([at(f"D0_{q}") for q in range(10)], 0); e = (tail - nose) / (np.linalg.norm(tail - nose) + 1e-6); L, d = layer(im)
         for b in (-62, -22, 22, 62): b = math.radians(b); v = np.array([e[0] * math.cos(b) - e[1] * math.sin(b), e[0] * math.sin(b) + e[1] * math.cos(b)]); p, q = tail + v * k * (22 + 50 * brake(a)), tail + v * k * (48 + 62 * brake(a)); d.line((*p, *q), fill=(255, 255, 255, int(255 * (1 - a))), width=max(1, round(7 * k)))
         im = lay(im, L)
-    out = 1 - soft((t - 12.85) / 0.2); a = soft((t - 7.8) / 0.2) * out; im = text(im, 0.045, 0.855, "The rope pulses.", 72, a); a = soft((t - 9.1) / 0.2) * out; w = "Every pulse slows it down."; im = text(im, 0.045, 0.935, w, 72, a); im = planned(im, 0.045 + width("The rope pulses.", 72) + 0.022, 0.850, soft((t - 7.8) / 0.2) * out)
-    return text(im, 0.045, 0.935, "So it lands short, in the soft spot.", 72, soft((t - 13.1) / 0.2))
+    out = 1 - soft((t - 12.85) / 0.2); a = soft((t - 7.8) / 0.2) * out; im = text(im, 0.045, 0.832, "The rope pulses.", 72, a); a = soft((t - 9.1) / 0.2) * out; w = "Every pulse slows it down."; im = text(im, 0.045, 0.912, w, 72, a); im = planned(im, 0.045 + width("The rope pulses.", 72) + 0.022, 0.827, soft((t - 7.8) / 0.2) * out)
+    a = soft((t - 13.1) / 0.2); return planned(text(im, 0.045, 0.912, "So it lands short, in the soft spot.", 72, a), 0.045 + width("So it lands short, in the soft spot.", 72) + 0.022, 0.907, a)
 
 
 def brake(u): return 1 - (1 - min(max(u, 0), 1)) ** 2
 def ea4b_flight(t, im, marks): t += 1e-6; return feels(t, im, marks) if t < CUT1 else sees(t, im, marks) if t < CUT2 else pulls(t, im, marks)
-def ea5b_flip(t, im, marks): return OF.ea5_flip(t, im, marks)
+def got_up(im, a):
+    """goes on over the cut into ea6, so that there is time to read it"""
+    return text(text(im, 0.5, 0.835, "1,409 of 1,410 simulated landings got up again.", 58, a, "ms"), 0.5, 0.890, "on flat ground", 38, a, "ms", bold=False)
+
+
+def push(t, im):
+    """the slow push while the camera stands still (2.0 to 5.0 s): without it 2.0 to 3.2 s would be one frozen picture"""
+    z = 1 + 0.12 * (soft((t - 2.0) / 1.3) - soft((t - 3.85) / 1.15)) if t >= 2.0 else 1.0
+    if z < 1.0001: return im
+    W, H = im.size; x, y = 0.54 * W * (1 - 1 / z), 0.60 * H * (1 - 1 / z); return im.resize((W, H), Image.LANCZOS, box=(x, y, x + W / z, y + H / z))
+def ea5b_flip(t, im, marks): return got_up(text(push(t, im), 0.5, 0.165, "What if it falls on its back?", 76, soft((t - 0.10) / 0.2) * (1 - soft((t - 4.0) / 0.2)), "ms"), soft((t - 5.80) / 0.2))

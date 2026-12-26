@@ -245,14 +245,14 @@ def camera_at(t):
     global _cam
     if _cam is None:
         K_ = []
-        def k(t, c, az, el, dist, lens, f=9.0): K_.append((B2 + t, *c, az, el, dist, lens, f))
+        def k(t, c, az, el, dist, lens, f=7.5): K_.append((B2 + t, *c, az, el, dist, lens, f))
         c0 = C1 + V3(0, 0, 0.012)
         k(-1.0, c0, *SEAM); k(0.0, c0, *SEAM)
-        k(0.9, (c0 + P_(0, 0, 0)) / 2, -96, 15, 1.35, 55); k(2.4, P_(-30, 0, -10), -98, 16, 1.12, 45)
-        k(4.3, P_(-20, 0, 20), -100, 17, 1.05, 45); k(6.8, P_(-20, 0, 20), -103, 17, 1.02, 45)
+        k(0.9, (c0 + P_(0, 0, 0)) / 2, -96, 15, 1.35, 55); k(2.4, P_(-30, 0, -5), -98, 16, 1.00, 45)
+        k(4.3, P_(-20, 0, 12), -100, 17, 0.97, 45); k(6.8, P_(-20, 0, 12), -103, 17, 0.95, 45)
         k(9.0, P_(-60, -20, -30), -118, 20, 0.90, 45); k(11.3, P_(-60, -20, -30), -123, 20, 0.88, 45)
-        k(12.6, P_(-55, 60, -140), 55, 50, 1.05, 52, 11); k(15.5, P_(-55, 60, -140), 66, 50, 1.02, 52, 11)
-        k(16.5, P_(-75, 50, -60), 66, 20, 1.22, 45); k(19.0, P_(-75, 50, -60), 69, 20, 1.20, 45)
+        k(12.6, P_(-55, 60, -140), 55, 50, 0.93, 52, 9); k(15.5, P_(-55, 60, -140), 66, 50, 0.90, 52, 9)
+        k(16.5, P_(-75, 50, -50), 66, 20, 1.10, 45); k(19.0, P_(-75, 50, -50), 69, 20, 1.08, 45)
         mid = own((-1.02, 0.0, 0.11))                                # the middle of the big rover, a little above its deck
         k(19.8, P_(-50, 20, -150), 62, 11, 1.85, 42); k(20.55, P_(-50, 20, -150), 60, 11, 1.85, 42)      # low and still: the machine hangs, then drops
         k(22.2, (mid + P_(-40, 0, 0)) / 2, -15, 7, 2.9, 34, 11)
@@ -297,6 +297,9 @@ def dimmer(fr):
     return set_
 
 
+KEY = 18.0                                                            # strength of that lamp (in the machine's own metres)
+
+
 def lifted(t0):
     """take() of film_build, and on top of it: the mechanism and the dart go out of the way for the electronics and come back"""
     fr = take(t0, sys.modules[__name__]); size = bpy.data.objects["size"]; up_ = []
@@ -307,11 +310,18 @@ def lifted(t0):
     droot = o; lroot = fr.PL[0].items[0][0].parent; a = lifter("lift_l", lroot); b = lifter("lift_d", size)
     for o in [x for q in fr.PL if q.name not in ON_PLATE for x, *_ in q.items] + [x for x in lroot.children if x.name.startswith("rope")]: o.parent = a
     droot.parent = b
-    dim_ = dimmer(fr)
+    dim_ = dimmer(fr); rim2 = bpy.data.objects["rim_l"]
+    # a soft lamp on the launcher only, front left of the eye wherever it goes (the same recipe as BUILD's lamp on the dart)
+    key = E.area("key_l", (0, 0, 0), (0, 0, 1), 0.8, 1.0, (1.0, 0.98, 0.95)); FI.only(key, [x for q in fr.PL for x, *_ in q.items]); key.data.use_shadow = False; key.parent = size
+    def light(t):
+        v = camera_at(t); p, c = Vector(v[:3]), Vector(v[3:6]); az = math.atan2(p.y - c.y, p.x - c.x) - math.radians(42); el = math.radians(36)
+        key.location = c + Vector((math.cos(az) * math.cos(el), math.sin(az) * math.cos(el), math.sin(el))); E.look_at(key, c)
+        key.data.energy = KEY * SZ ** 2 * soft((t - B2 - 0.2) / 2.0) + 1e-4; rim2.data.energy *= 2.0
+        for o in (key, rim2): o.hide_render = o.data.energy < 0.002
     def both(i):
         t = t0 + i / FPS; h = 0.25 / FPS; at = lambda q: Matrix.Translation(Vector(AWAY) * aside(q))
         for e in up_: move(e, i, at(t - h), at(t + h), at(t))
-        fr(i); dim_(t)
+        fr(i); dim_(t); light(t)
     both.marks, both.PL, both.PD = fr.marks, fr.PL, fr.PD; return both
 
 

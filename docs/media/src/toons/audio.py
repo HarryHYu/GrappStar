@@ -20,11 +20,11 @@ import audio_fx as F                                                            
 import audio_tune as M                                                              # noqa: E402
 from audio_inst import L, SR, add, db, hp, rng                                      # noqa: E402
 END = TL.start(TL.ORDER[-1][0]) + TL.SEC[TL.ORDER[-1][0]]; N = int(round(END * SR))
-WHOLE, TOP, UNDER = -16.0, -1.7, 13.5                                               # loudness of the whole (LUFS), highest true peak (dB), music under the voice (dB)
-MUSIC = dict(piano=-22.0, shanty=-21.0, banjo=-21.5, beat=-20.5, mission=-22.0, organ=-22.5)   # loudness of every dress on the desk, before the whole is made louder
-HALL = dict(piano=0.75, shanty=0.16, banjo=0.14, beat=0.30, mission=0.40, organ=0.45)          # how much room the music has
+WHOLE, TOP, UNDER = -16.0, -1.9, 13.5                                               # loudness of the whole (LUFS), highest true peak (dB), music under the voice (dB)
+MUSIC = dict(piano=-22.0, shanty=-21.0, banjo=-21.5, beat=-20.5, mission=-22.0, organ=-22.5, far=-28.0)   # loudness of every dress on the desk, before the whole is made louder
+HALL = dict(piano=0.75, shanty=0.16, banjo=0.14, beat=0.30, mission=0.40, organ=0.45, far=1.5)          # how much room the music has
 MOON = ("mo1_noair", "mo2_throw", "mo3_yank", "mo4_empty", "mo5_far", "en4_anchor")            # here only sounds inside his helmet
-PLACE = dict(ca="field", ea="field", bu="studio", en1="studio", ma="field")                    # the echo of a place; nothing: no echo (sea, inside Spirit, helmet)
+PLACE = dict(ca="field", ea="field", bu="studio", en1="studio", ma="field", sp="near", pi="near", en2="near")                    # the echo of a place; near: a very small room; nothing: inside his helmet
 
 
 def cues(): return json.load(open(os.path.join(HERE, "cues.json"), encoding="utf-8"))
@@ -53,13 +53,14 @@ def bar(q): return (at(*q["to"]) - at(*q["from"])) / len(q["form"].split())
 def music(q):
     """one music cue: the bars are stretched so that the last bar line lies on `to`"""
     d, B, a, b = q["dress"], bar(q), at(*q["from"]), at(*q["to"]); X = M.play(d, q["form"], B, **{k: v for k, v in q.items() if k not in ("dress", "form", "from", "to", "gain", "ring", "to_gain")})
-    w = _hall(); Z = np.stack([L.conv(0.7 * X[:, h] + 0.3 * X[:, 1 - h], w[:, h]) for h in (0, 1)], -1); Y = X + HALL[d] * Z * L.rms(X) / (L.rms(Z) + 1e-9) * 0.7; Y = np.stack([L.eq(hp(Y[:, h], 36), [(40, -7), (90, -4), (180, 0), (20000, 0)]) for h in (0, 1)], -1)         # the low end stays slim: a voice comes on top
+    X = L.in_place(X, _near() * db(3)); w = _hall(); Z = np.stack([L.conv(0.7 * X[:, h] + 0.3 * X[:, 1 - h], w[:, h]) for h in (0, 1)], -1); Y = X + HALL[d] * Z * L.rms(X) / (L.rms(Z) + 1e-9) * 0.7; Y = np.stack([L.eq(hp(Y[:, h], 36), [(40, -7), (90, -4), (180, 0), (20000, 0)]) for h in (0, 1)], -1)         # the low end stays slim: a voice comes on top
     n = int((b - a + q.get("ring", 0.8)) * SR); Y = Y[:n] if len(Y) >= n else np.r_[Y, np.zeros((n - len(Y), 2))]; m = int(q.get("ring", 0.8) * SR); m = max(m, 960); Y[-m:] *= (np.cos(np.linspace(0, np.pi / 2, m)) ** 2)[:, None]; m = 96; Y[:m] *= np.linspace(0, 1, m)[:, None]
     long = Y if len(Y) > SR else np.r_[Y, np.zeros((SR, 2))]; return int(round(a * SR)), (Y * db(MUSIC[d] + q.get("gain", 0) - L.loudness(long))).astype(np.float32)
 
 
 def _hall(): return L.reverb_ir(1.9, rng("film hall"), [(100, -18), (250, -4), (700, 0), (2000, -5), (5000, -18), (12000, -40)], 0.022)
-def _echo(kind): return dict(field=L.field, studio=L.studio)[kind]()
+def _near(): return L.reverb_ir(0.22, rng("small room"), [(150, -8), (400, 0), (1500, -3), (4000, -11), (12000, -30)], 0.003) * db(-17)                  # a small room, hardly more than a warmth
+def _echo(kind): return dict(field=L.field, studio=L.studio, near=_near)[kind]()
 
 
 def desk(shots=None):

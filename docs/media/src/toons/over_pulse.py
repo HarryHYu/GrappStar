@@ -117,9 +117,9 @@ def sees(t, im, marks):
     for g in P:
         a = (t - g["s"] - 0.14) / 0.38
         if 0 < a < 1 and o > 0.3: x0, y0 = bend(*g["from"], W, H); x1, y1 = on_map(g["p"], W, H, box, t); c = SUN if g["kind"] == "stone" else MINT; f = lambda u: (lambda v: (x0 * W + (x1 - x0 * W) * v, y0 * H + (y1 - y0 * H) * v - 70 * k * math.sin(math.pi * v)))(soft(u)); d.line([f(max(0, a - 0.16 + 0.04 * j)) for j in range(5)], fill=(*c, 120), width=w(3)); x, y = f(a); r = 5.5 * k; d.ellipse((x - r, y - r, x + r, y + r), fill=(*c, 255))
-    im = lay(im, L); a = soft((t - SEEN) / 0.1)
+    im = text(lay(im, L), 0.045, 0.150, "The dart's own camera", 72, soft((t - 3.40) / 0.2) * (1 - soft((t - SEEN + 0.12) / 0.1))); a = soft((t - SEEN) / 0.1)
     if a > 0:                                                             # red edge, and the words
-        L, d = layer(im); d.rectangle((0, 0, W - 1, H - 1), outline=(*RED, int(255 * (0.35 + 0.5 * beat) * a)), width=w(16)); im = lay(im, L); z = 1 + 0.35 * (1 - pop((t - SEEN) / 0.3)); im = planned(text(im, 0.045, 0.185, "A hidden stone!", 104 * z, a), 0.055, 0.250, a)
+        L, d = layer(im); d.rectangle((0, 0, W - 1, H - 1), outline=(*RED, int(255 * (0.35 + 0.5 * beat) * a)), width=w(16)); im = lay(im, L); z = 1 + 0.35 * (1 - pop((t - SEEN) / 0.3)); im = planned(text(im, 0.045, 0.185, "A stone! Too hard.", 104 * z, a), 0.055, 0.250, a)
     return im
 
 
@@ -156,4 +156,4 @@ def got_up(im, a):
     return text(text(im, 0.5, 0.835, "1,409 of 1,410 simulated landings got up again.", 58, a, "ms"), 0.5, 0.890, "on flat ground", 38, a, "ms", bold=False)
 
 
-def ea5b_flip(t, im, marks): return got_up(text(im, 0.5, 0.165, "What if it falls on its back?", 76, soft((t - 0.30) / 0.2) * (1 - soft((t - 2.4) / 0.2)), "ms"), soft((t - 5.90) / 0.2))
+def ea5b_flip(t, im, marks): return got_up(text(im, 0.5, 0.165, "What if it falls on its back?", 76, soft((t - 0.30) / 0.2) * (1 - soft((t - 2.4) / 0.2)), "ms"), soft((t - 5.45) / 0.2))

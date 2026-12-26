@@ -37,7 +37,7 @@ class Part:
 
 
 # the six groups: seconds in which the labels stand (the last click of a group, all gone)
-GROUPS = dict(frame=(1.5, 3.3), power=(4.6, 7.0), brain=(9.0, 11.15), eyes=(12.5, 14.5), muscles=(18.0, 20.4), outside=(23.5, 25.7)); SPIN = (25.7, 29.6)      # SPIN: the orientation sensor
+GROUPS = dict(frame=(1.5, 3.5), power=(4.6, 7.0), brain=(9.0, 11.15), eyes=(12.5, 14.5), muscles=(18.0, 20.4), outside=(24.0, 25.9)); SPIN = (25.9, 29.6)      # SPIN: the orientation sensor
 CLOSE, IN, PODS = 16.0, 17.0, 22.0                                 # upper deck sits on the lower one; both slid into the frame; the arms with the drills sit at the frame
 def _ride(keys): f = path(keys); return lambda t: np.asarray(f(t), float)
 _h1, _h2 = 52.0, 141.0
@@ -52,7 +52,7 @@ def plan_dart():
     return [P("frame", d_("frame", "contacts_front_spring", "contacts_rear_plate", "jst_loop", "jst_charge", "capacitor") + ins, 1.5, [(0, 0, 25)], 1.4, (0.3, 0.9), ((0.2, 0.3, 1), 110), 12, True),
             # power
             P("batteries", d_("cell_1", "cell_2", "contacts_mid_strip"), 4.5, [(0, 50, 45), (0, 0, 45)], 1.0, (-0.2, 0.9), (Z, -100), big=True), P("deck 2", d_("deck2"), 4.0, up(30), 0.95, (0.9, 0.5), (Z, 60), ride="deck2"),
-            P("battery board", d_("bms_2s"), 4.0, [(0, 47, 42), (0, -3, 42), (0, -3, 0)], 0.75, (-0.8, 0.6), (Z, 70), 8), P("converter", d_("mp1584"), 4.5, up(30), 1.0, (0.9, 0.6), (Z, 90), 10, True, ride="deck2"),
+            P("battery board", d_("bms_2s"), 4.0, [(0, 47, 42), (0, -3, 42), (0, -3, 0)], 0.55, (-0.8, 0.6), (Z, 70), 8), P("converter", d_("mp1584"), 4.5, up(30), 1.0, (0.9, 0.6), (Z, 90), 10, True, ride="deck2"),
             P("clamp 1", d_("cell_pad_1"), 5.0, [(0, 51, 40), (0, 1, 40), (0, 1, 0)], 1.0, (0.2, 0.95), (Z, 60), 8), P("clamp 2", d_("cell_pad_2"), 5.0, [(0, 49, 40), (0, -1, 40), (0, -1, 0)], 1.0, (-0.7, 0.8), (Z, -60), 8),
             # brain
             P("deck 1", d_("deck"), 8.0, [(0, 60, 0)], 0.85, (-0.95, 0.1), (Z, 60), ride="deck1"), P("brain", d_("xiao", "antenna", "xiao_antenna"), 8.0, up(30), 1.0, (-0.9, 0.6), (Z, 90), 10, True, ride="deck2"),
@@ -174,7 +174,7 @@ def far_at(t): return FAR + 0.12 * (1 - soft((t - DOWN - 0.1) / 1.2))           
 
 
 # from, to, middle of the picture (mm in the dart), degrees round, degrees up, width of the picture (mm), f-number
-VIEW = [(1.6, 3.5, (85, 0, -8), -102, 28, 250, 11), (4.4, 7.0, (82, 0, 12), -103, 34, 236, 11), (7.9, 11.4, (108, 0, 124), -103, 32, 196, 14), (12.1, 14.75, (70, 0, 22), -103, 32, 240, 12), (15.2, 15.6, (95, 0, 105), -102, 32, 235, 12), (17.3, 20.6, (75, 0, 2), -103, 42, 278, 12), (23.1, 25.4, (82, 0, 0), -99, 24, 262, 11)]
+VIEW = [(1.5, 3.5, (88, 0, -2), -103, 32, 222, 7), (4.0, 7.0, (84, 0, 12), -103, 34, 224, 7), (7.7, 11.4, (107, 0, 124), -103, 32, 182, 9), (12.1, 14.75, (74, 0, 23), -103, 32, 230, 7), (15.0, 15.6, (98, 0, 108), -103, 32, 205, 8), (16.45, 16.5, (125, 0, 25), -103, 34, 300, 9), (17.3, 20.6, (75, 0, 2), -103, 42, 272, 8), (23.0, 25.7, (84, 0, 0), -99, 24, 235, 7)]
 TGT = V3(-0.66, 0.0, 0.0)
 _w = None
 def camera_at(t):
@@ -186,7 +186,7 @@ def camera_at(t):
         def g(t, p, az, el, wide, f, lens=98): k(t, at_dart(*p), az, el, wide / 1000 * lens / 36, lens, f)                                   # wide: width of the picture at the target (mm)
         def hold(a, b, p, az, el, wide, f, d=3): g(a, p, az, el, wide, f); g(b, p, az + d, el, wide * 0.96, f)                               # hardly moves while one reads
         for q in VIEW: hold(*q)
-        c = C1 + V3(0, 0, 0.012); c2 = c - V3(0, 0, 0.012); k(26.0, c2, -100, 14, 0.80, 98, 8); k(28.6, c2, -98, 13, 0.78, 98, 8); k(B2 - 0.3, c, *SEAM); k(B2, c, *SEAM)
+        c = C1 + V3(0, 0, 0.012); c2 = c - V3(0, 0, 0.024); k(26.2, c2, -100, 14, 0.84, 98, 7); k(28.6, c2, -98, 13, 0.82, 98, 7); k(B2 - 0.3, c, *SEAM); k(B2, c, *SEAM)
         m = lambda x, z: (-0.66 + x, 0, z); k(B2 + 2.0, m(0.05, 0.71), -92, 14, 1.60, 37.5); k(B2 + 5.2, m(0.04, 0.68), -103, 14, 1.50, 35.5); k(B2 + 6.8, m(0.06, 0.572), -106, 14, 1.42, 40); k(B2 + 9.3, m(0.07, 0.566), -111, 13, 1.38, 40); k(B2 + 10.3, m(0.05, 0.57), -114, 11, 1.42, 37)
         k(B3 + 0.7, m(-0.02, 0.36), -114, 4, 1.45, 33); k(B3 + 1.3, m(-0.02, 0.315), -110, 2, 1.40, 33); k(B3 + 2.8, m(0.0, 0.345), -84, -6, 1.24, 30); k(B3 + 4.4, m(0.05, 0.44), -64, -9, 1.40, 30); k(END, m(0.05, 0.455), -53, -9.5, 1.46, 30); _w = path(K_)
     a = _w(t); a[2] += quake(t, HIT, 0.004, 0.45)[2]; return a
@@ -195,11 +195,11 @@ def camera_at(t):
 # ------------------------------------------------------------------ the world, once for each shot
 g_ = lambda k, t: (t, GROUPS[k][1])
 # label -> (piece, from, to, point in the dart (mm, at home) the line goes to; without: the middle of the piece)
-LABELS = dict(frame=("d:frame", *g_("frame", 1.5), (112, 17.0, 1)), cells=("d:cell_1", *g_("power", 4.5), (72, 5, -1)), cells2=("d:cell_2", *g_("power", 4.5), (116, 2, 0)), guard=("d:bms_2s", *g_("power", 4.0)), conv=("d:mp1584", *g_("power", 4.5)),
-              brain=("d:xiao", *g_("brain", 8.0)), up=("d:bno085", *g_("brain", 8.5)), amps=("d:ina219", *g_("brain", 9.0)),
+LABELS = dict(frame=("d:frame", *g_("frame", 1.5), (100, 15.0, 16)), charge=("d:jst_charge", *g_("frame", 1.5), (152, -2, -8)), cap=("d:capacitor", *g_("frame", 1.5), (143, 3, -4)), cells=("d:cell_1", *g_("power", 4.5), (72, 5, -1)), cells2=("d:cell_2", *g_("power", 4.5), (116, 2, 0)), guard=("d:bms_2s", *g_("power", 4.0)), conv=("d:mp1584", *g_("power", 4.5)),
+              brain=("d:xiao", *g_("brain", 8.0)), up=("d:bno085", *g_("brain", 8.5)), ant=("d:antenna", *g_("brain", 8.0)), amps=("d:ina219", *g_("brain", 9.0)),
               drv=("d:drv8833_1", *g_("muscles", 18.0)), drv2=("d:drv8833_2", *g_("muscles", 18.0)), legm=("d:n20_leg", *g_("muscles", 17.5), (33, 0, 18)), armm=("d:n20_deploy", *g_("muscles", 17.75), (50, 0, 14.5)), drm=("d:drill_leg_L_motor", *g_("muscles", 18.0), (81, 25, 16)),
               vtx=("d:vtx", *g_("eyes", 12.0)), camera=("d:camera", *g_("eyes", 12.5)),
-              drills=("d:drill_leg_L_auger", *g_("outside", PODS)), leg=("d:righting_leg", *g_("outside", 23.0)), nose=("d:nose", *g_("outside", 23.5)),
+              drills=("d:drill_leg_L_auger", *g_("outside", PODS), (98, 25, 20)), leg=("d:righting_leg", *g_("outside", 23.0)), nose=("d:nose", *g_("outside", 23.5)), plug=("d:jst_plug", *g_("outside", 24.0), (165, 4, -13)),
               drum=("winch_drum", B2 + 5.0, B2 + 7.75), watch=("watch", B2 + 8.5, B2 + 10.9), motor=("motor_gearbox", B2 + 7.5, B2 + 10.6), springs=("coil_r", B2 + 9.0, B2 + 10.9))      # label -> (piece, from, to)
 
 
@@ -244,9 +244,9 @@ def take(t0, S=None):
     cam = E.camera((0, 0, 1), (0, 0, 0), 34, 9.0); cam.data.clip_start = 0.002
     # ---- light: the sun of the Moon as before; a soft edge light on the parts only, that comes and goes slowly, and a flash for each click
     DO = [o for v in ob.values() for o in v] + [o for o, *_ in late] + [o for o, _ in scale]; LO = [o for v in lo.values() for o in v]
-    rim = E.area("rim_d", (0, 0, 0), (0, 0, 1), 0.35, 1.0, (0.86, 0.92, 1)); FI.only(rim, DO); rim2 = E.area("rim_l", (0, 0, 0), (0, 0, 1), 0.8, 1.0, (0.86, 0.92, 1)); FI.only(rim2, LO); rim.data.use_shadow = rim2.data.use_shadow = False; fl_ = bpy.data.lights.new("flash", "POINT"); fl_.shadow_soft_size = 0.004; flash = bpy.data.objects.new("flash", fl_); link(flash); FI.only(flash, DO + LO)
+    rim = E.area("rim_d", (0, 0, 0), (0, 0, 1), 0.35, 1.0, (0.86, 0.92, 1)); FI.only(rim, DO); key = E.area("key_d", (0, 0, 0), (0, 0, 1), 0.55, 1.0, (1.0, 0.98, 0.95)); FI.only(key, DO); key.data.use_shadow = False; rim2 = E.area("rim_l", (0, 0, 0), (0, 0, 1), 0.8, 1.0, (0.86, 0.92, 1)); FI.only(rim2, LO); rim.data.use_shadow = rim2.data.use_shadow = False; fl_ = bpy.data.lights.new("flash", "POINT"); fl_.shadow_soft_size = 0.004; flash = bpy.data.objects.new("flash", fl_); link(flash); FI.only(flash, DO + LO)
     size = bpy.data.objects.new("size", None); link(size); size.matrix_basis = SIZE
-    for o in (d.root, L.root, rim, rim2, flash): o.parent = size                 # from here on everything of the machine is 1 / BIG as large; places stay in its own metres
+    for o in (d.root, L.root, rim, rim2, key, flash): o.parent = size                 # from here on everything of the machine is 1 / BIG as large; places stay in its own metres
     ar = arrow(size); glass = looks(DO); rest = [o for o, *_ in late] + [o for o, _ in scale]
     finer(DO + LO, [bpy.data.objects["moon"], rv.body])
     dim = darker([bpy.data.objects["moon"], *new, bpy.data.objects["rocks"], *bpy.data.objects["rocks"].children_recursive, *[o for o in bpy.data.objects if o.name.startswith("rk")], rv.body, *[o for o, _ in rv.wheels]])
@@ -301,9 +301,10 @@ def take(t0, S=None):
         for g in grit: g.set(t)
         a = camera_at(t); put(cam, Vector(world(a[:3])), Vector(world(a[3:6])), a[6], a[7] * BIG, Vector(world(a[8:11])))
         # light: the Moon goes dark slowly, the parts stay in the sun; before the drop the light comes back
-        k = 1 - 0.52 * soft((t - 0.5) / 2.2) * (1 - soft((t - B2 - 9.9) / 1.4)); dim(k)
-        e = soft((t - 0.6) / 2.0) * (1 - soft((t - B2 - 0.2) / 2.0)); c = D_at(t) @ Vector((0.08, 0, 0)); rim.location = c + Vector((-0.10, 0.42, 0.34)); E.look_at(rim, c); rim.data.energy = 7.0 * SZ ** 2 * e + 1e-4; e = soft((t - B2 + 0.5) / 2.0) * (1 - soft((t - B3 + 0.2) / 1.6)); c = Vector((-0.66, 0, 0.62)); rim2.location = c + Vector((-0.35, 0.9, 0.75)); E.look_at(rim2, c); rim2.data.energy = 26.0 * SZ ** 2 * e + 1e-4
-        x = dart_looks(t, ob, rest, glass); ar.hide_render = x < 0.02
+        k = 1 - 0.40 * soft((t - 0.5) / 2.2) * (1 - soft((t - B2 - 9.9) / 1.4)); dim(k)
+        x = dart_looks(t, ob, rest, glass)
+        e = soft((t - 0.6) / 2.0) * (1 - soft((t - B2 - 0.2) / 2.0)); c = D_at(t) @ Vector((0.08, 0, 0)); rim.location = c + Vector((-0.10, 0.42, 0.34)); E.look_at(rim, c); rim.data.energy = 15.0 * SZ ** 2 * e + 1e-4; key.location = c + Vector((-0.34, -0.50, 0.44)); E.look_at(key, c); key.data.energy = 5.5 * SZ ** 2 * e * (1 - 0.6 * x) + 1e-4; e = soft((t - B2 + 0.5) / 2.0) * (1 - soft((t - B3 + 0.2) / 1.6)); c = Vector((-0.66, 0, 0.62)); rim2.location = c + Vector((-0.35, 0.9, 0.75)); E.look_at(rim2, c); rim2.data.energy = 26.0 * SZ ** 2 * e + 1e-4
+        ar.hide_render = x < 0.02
         if x >= 0.02:
             def up_at(q): p = D_at(q) @ Vector((0.1415, 0, 0.0045)); return Matrix.Translation(p) @ Matrix.Diagonal((x, x, x, 1))
             place(ar, i, t, up_at)
@@ -313,7 +314,7 @@ def take(t0, S=None):
             if s > best: best = s; w_ = (L_at(t) @ q.c if q.items and q.items[0][0].name.startswith("base") else D_at(t) @ (q.c + (Vector(RIDE[q.ride](t)) / 1000 if q.ride else Vector()))); fr.glint = w_
         if fr.glint is not None: v = (Vector(camera_at(t)[:3]) - fr.glint); flash.location = fr.glint + v.normalized() * min(0.16, v.length * 0.25) + Vector((0.03, 0, 0.07)); fl_.energy = 0.9 * SZ ** 2 * best * (1 if t < B2 else 1.7)
         else: fl_.energy = 0.0
-        for o in (rim, rim2, flash): o.hide_render = o.data.energy < 0.002                   # a lamp that is off costs no time
+        for o in (rim, rim2, key, flash): o.hide_render = o.data.energy < 0.002                   # a lamp that is off costs no time
     Dart_ = Part("dart", [], DART_IN, [(1, 0, 0)], big=True); Dart_.items, Dart_.c = [], Vector((0.02, 0, 0.0)); MORE_ = [Dart_] + more_clicks()
     for q, c in zip(MORE_[1:], ((110, 0, 70), (150, 0, 12), (50, 20, 11))): q.items, q.c = [], Vector(c) / 1000
     for q in IT: q.oc, q.done = {}, {}
@@ -329,9 +330,9 @@ def take(t0, S=None):
         def tip(o): v = FI.verts(o); w_ = v[v[:, 0] > v[:, 0].max() - 0.010]; return np.array(o.matrix_world @ Vector(w_.mean(0)))
         for k, (p, a, b, *at_) in LABELS.items():
             if a - 0.01 <= t <= b + 0.5: pts = cloud(allp[p][0], 500); out[k] = tuple(world(D_at(t) @ (Vector(np.array(at_[0]) + (RIDE[rides[p]](t) if rides.get(p) else 0)) / 1000))) if at_ else tuple(pts.mean(0)) if k not in ("drum", "leg", "springs") else tuple(pts[np.argsort(np.linalg.norm(pts - pts.mean(0), axis=1))[0]]); ends(k, pts)
-        if "drills" in out: out["drills"] = tuple(tip(ob["d:drill_leg_L_auger"][0]))
         if t < B2 + 0.5: ends("dart", np.vstack([cloud(o, 40) for q in PD if t >= q.click - 0.02 for o, *_ in q.items] or [np.zeros((1, 3))]))
         elif t > B2 + 1: ends("machine", np.vstack([cloud(o, 40) for q in PL if t >= q.click - 0.02 for o, *_ in q.items] + ([cloud(o, 40) for v in ob.values() for o in v] if t >= DART_IN else []) + ([cloud(rv.body, 100)] if t > B3 else [])))
+        if not ar.hide_render: p = D_at(t) @ Vector((0.1415, 0, 0.0045)); out["arrow0"], out["arrow1"] = tuple(world(p)), tuple(world(p + Vector((0, 0, 0.056))))
         if fr.glint is not None: out["glint"] = tuple(world(fr.glint))
         return out
     fr.marks = marks; fr.IT, fr.PD, fr.PL, fr.seat = IT, PD, PL, seat; return fr
@@ -378,7 +379,7 @@ def looks(objs):
             if not b.inputs["Emission Strength"].links and b.inputs["Emission Strength"].default_value in (0.0, 1.0) and not b.inputs["Emission Color"].links: b.inputs["Emission Color"].default_value = (0.0, 0.42, 1.0, 1); L(glow, b.inputs["Emission Strength"])
         out = next((n for n in nt.nodes if n.type == "OUTPUT_MATERIAL" and n.is_active_output), None)
         if out is None or not out.inputs["Surface"].links: continue
-        src = out.inputs["Surface"].links[0].from_socket; f = N("ShaderNodeLayerWeight"); f.inputs["Blend"].default_value = 0.35; mix = N("ShaderNodeMixShader"); tr = N("ShaderNodeBsdfTransparent"); edge = ma("MULTIPLY_ADD", ma("POWER", f.outputs["Facing"], 2.2), 0.75, 0.05); L(ma("MULTIPLY", att("ghost"), ma("SUBTRACT", 1.0, edge)), mix.inputs[0]); L(src, mix.inputs[1]); L(tr.outputs[0], mix.inputs[2]); links.append((nt, src, mix.outputs[0], out.inputs["Surface"]))
+        src = out.inputs["Surface"].links[0].from_socket; f = N("ShaderNodeLayerWeight"); f.inputs["Blend"].default_value = 0.35; mix = N("ShaderNodeMixShader"); tr = N("ShaderNodeBsdfTransparent"); edge = ma("MULTIPLY_ADD", ma("POWER", f.outputs["Facing"], 2.6), 0.62, 0.03); em = N("ShaderNodeEmission"); em.inputs[0].default_value = (0.62, 0.80, 1.0, 1); em.inputs[1].default_value = 0.55; gl = N("ShaderNodeMixShader"); L(edge, gl.inputs[0]); L(tr.outputs[0], gl.inputs[1]); L(em.outputs[0], gl.inputs[2]); L(att("ghost"), mix.inputs[0]); L(src, mix.inputs[1]); L(gl.outputs[0], mix.inputs[2]); links.append((nt, src, mix.outputs[0], out.inputs["Surface"]))
     state = [None]
     def glass(on):
         if on == state[0]: return
@@ -394,10 +395,11 @@ def look_of(o, **k):
 
 
 SHELL = ("d:frame", "d:tail_plate", "d:cover_top", "d:cover_belly", "d:hatch", "d:nose", "d:cap_L", "d:cap_R", "d:righting_leg", "d:drill_leg_L", "d:drill_leg_R", "d:drill_leg_L_auger", "d:drill_leg_R_auger", "d:leg_carrier")
+SOFT_ = ("d:nose", "d:drill_leg_L_auger", "d:drill_leg_R_auger")      # orange: keeps a little of its colour as glass
 def fade(t, a, b, w=0.35): return soft((t - a) / w) * (1 - soft((t - b) / w))
 def dart_looks(t, ob, rest, glass):
     """while labels stand, what they do not name goes darker; the frame turns to glass where it would hide a part; at the end only the orientation sensor glows"""
-    X = fade(t, SPIN[0] + 0.1, SPIN[1] - 0.35, 0.5); G2 = fade(t, 4.05, 7.0); G5 = fade(t, 17.55, 20.75); dull = 0.0; on = set()
+    X = fade(t, SPIN[0] + 0.1, SPIN[1] - 0.35, 0.5); G2 = fade(t, 4.05, 7.0); G5 = fade(t, 17.55, 20.75); G1 = fade(t, 1.5, 3.6); dull = 0.0; on = set()
     for k, (a, b) in GROUPS.items():
         u = fade(t, a - 0.1, b - 0.15, 0.4)
         if u > 0: dull = u; on = {LABELS[n][0] for n in LABELS if LABELS[n][2] == b and LABELS[n][1] < B2}
@@ -406,18 +408,18 @@ def dart_looks(t, ob, rest, glass):
     if "d:cell_1" in on: on |= {"d:contacts_mid_strip"}
     if "d:xiao" in on: on |= {"d:antenna", "d:xiao_antenna"}
     for n, v in ob.items():
-        gh = max(X if n in SHELL else 0.0, max(0.92 * G2, 0.75 * G5) if n == "d:frame" else 0.0); du = max(0.62 * dull if n not in on else 0.0, 0.80 * X if n != "d:bno085" else 0.0)
+        gh = max((0.80 if n in SOFT_ else 0.97) * X if n in SHELL else 0.0, max(0.92 * G2, 0.75 * G5, 0.72 * G1) if n == "d:frame" else 0.0); du = max(0.62 * dull if n not in on else 0.0, (0.0 if n in SHELL else 0.62) * X if n != "d:bno085" else 0.0)
         if n in ("d:cell_1", "d:cell_2"): du -= 3.0 * G2                      # black cells in a black frame: lighter while they are named
-        for o in v: look_of(o, ghost=gh, dull=du, glow=1.6 * X if n == "d:bno085" else 0.0)
-    for o in rest: look_of(o, ghost=0.0, dull=max(0.62 * dull, 0.85 * X), glow=0.0)
-    glass(max(X, G2, G5) > 0)
+        for o in v: look_of(o, ghost=gh, dull=du, glow=3.0 * X if n == "d:bno085" else 0.0)
+    for o in rest: look_of(o, ghost=0.0, dull=max(0.62 * dull, 0.66 * X), glow=0.0)
+    glass(max(X, G1, G2, G5) > 0)
     return X
 
 
 def arrow(parent):
     """points up from the orientation sensor, whatever the dart does (mm, foot at 0)"""
     n = 40; a = np.linspace(0, 2 * math.pi, n, endpoint=False); ring = lambda r_, z: np.c_[r_ * np.cos(a), r_ * np.sin(a), np.full(n, z)]; P_ = [ring(0.01, 0), ring(1.3, 0), ring(1.3, 40), ring(5.0, 40), ring(0.01, 56)]; v = np.vstack(P_) * 0.001; i = np.arange(n); j = (i + 1) % n; f = np.vstack([np.c_[i + k * n, j + k * n, j + (k + 1) * n, i + (k + 1) * n] for k in range(4)])
-    m = bpy.data.materials.new("up_arrow"); m.use_nodes = True; nt = m.node_tree; nt.nodes.clear(); e = nt.nodes.new("ShaderNodeEmission"); e.inputs[0].default_value = (0.0, 0.42, 1.0, 1); e.inputs[1].default_value = 1.5; nt.links.new(e.outputs[0], nt.nodes.new("ShaderNodeOutputMaterial").inputs[0]); o = D.obj("up_arrow", D.mesh("up_arrow", v, f, m, smooth=40), "DART", parent); o.visible_shadow = False; return o
+    m = bpy.data.materials.new("up_arrow"); m.use_nodes = True; nt = m.node_tree; nt.nodes.clear(); e = nt.nodes.new("ShaderNodeEmission"); e.inputs[0].default_value = (0.0, 0.42, 1.0, 1); e.inputs[1].default_value = 2.0; nt.links.new(e.outputs[0], nt.nodes.new("ShaderNodeOutputMaterial").inputs[0]); o = D.obj("up_arrow", D.mesh("up_arrow", v, f, m, smooth=40), "DART", parent); o.visible_shadow = False; return o
 
 
 def finer(objs, keep):

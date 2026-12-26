@@ -47,19 +47,19 @@ def flown(P, x): return [p for p in P if p[0] < x]
 
 def ma1_mars(t, im, m):
     p = Pen(im); a = io(t, 3.45, 6.75)
-    if a: x, y, _ = m["rovertop"]; p.text(max(x, 0.225), 0.115, "A 3 kg rover feels like 1.1 kg here.", 38, a); p.line([(x, 0.165), (x, y - 0.03)], 2.4, WHITE, 0.8 * a)
+    if a: x, y, _ = m["rovertop"]; p.text(max(x, 0.225), 0.115, "A 3 kg rover feels like 1.1 kg here.", 50, a, True); p.line([(x, 0.165), (x, y - 0.03)], 2.4, WHITE, 0.8 * a)
     if 10.75 <= t < 15.7:
         E, M = curve(m, "earth"), curve(m, "mars"); w = io(t, 11.55, 99, 0.5); scale(p, m, 14, w); dots(p, E, 0.9 * w); x = m["dart"][0] if t < 14.05 else 9.0; f = flown(M, x); p.line(f + ([m["dart"][:2]] if t < 14.05 else []), 5.0, NEW, w)
-        b = E[len(E) // 2]; p.text(E[-1][0], E[-1][1] + 0.085, "4.8 m on Earth", 42, io(t, 12.0, 99)); p.text(M[-1][0] + 0.012, M[-1][1] + 0.085, "14 m on Mars", 54, io(t, 14.1, 99, 0.12), True)
-    p.text(0.5, 0.085, "Same springs, same dart. Only gravity changed.", 44, io(t, 10.1, 12.35)); a = io(t, 12.5, 15.7, 0.2); p.text(0.5, 0.085, "distance = speed² ÷ gravity", 58, a, True); p.text(0.5, 0.147, "roughly", 32, a)
+        b = E[len(E) // 2]; p.text(E[-1][0], E[-1][1] + 0.085, "about 5 m on Earth", 54, io(t, 12.0, 99), True); p.text(M[-1][0] + 0.012, M[-1][1] + 0.085, "up to 14 m on Mars", 60, io(t, 14.1, 99, 0.12), True)
+    p.text(0.5, 0.085, "Same springs, same dart. Only gravity changed.", 54, io(t, 10.1, 12.35), True); a = io(t, 12.5, 15.7, 0.2); p.text(0.5, 0.085, "distance = speed² ÷ gravity", 58, a, True); p.text(0.5, 0.155, "without the drag of the rope", 50, a, True)
     return p.done()
 
 
 def mo5_far(t, im, m):
     p = Pen(im); a = io(t, 2.1, 4.55)
-    if a: x, y, _ = m["rovertop"]; p.text(max(x, 0.30), 0.10, "A 3 kg rover feels like 0.5 kg here.", 38, a); p.line([(x, 0.15), (x, y - 0.03)], 2.4, WHITE, 0.8 * a)
+    if a: x, y, _ = m["rovertop"]; p.text(max(x, 0.30), 0.10, "A 3 kg rover feels like 0.5 kg here.", 50, a, True); p.line([(x, 0.142), (x, y - 0.03)], 2.4, WHITE, 0.8 * a)
     if 4.25 <= t < 9.4:
         E, M, L = curve(m, "earth"), curve(m, "mars"), curve(m, "moon"); w = io(t, 5.1, 99, 0.5); scale(p, m, 32, w); dots(p, E, 0.9 * w, 2.8, 14); dots(p, M, 0.9 * w, 2.8, 14); p.line(flown(L, m["dart"][0]) + [m["dart"][:2]], 5.0, NEW, w); g = io(t, 6.9, 99, 0.6)
         if g > 0: u = next((j for j, q in enumerate(L) if q[0] > m["dart"][0]), len(L) - 1); dots(p, L[u:], g, 2.8, 14, NEW, (0.0, g))
-        p.text(E[-1][0], E[-1][1] + 0.085, "4.8 m on Earth", 40, io(t, 5.7, 99)); p.text(M[-1][0], M[-1][1] + 0.085, "14 m on Mars", 40, io(t, 6.2, 99)); p.text(L[-1][0] + 0.03, L[-1][1] + 0.085, "32 m on the Moon", 54, io(t, 7.3, 99, 0.15), True)
-    a = io(t, 19.95, 22.95); p.text(0.5, 0.085, "The rover is lighter there.", 40, a); p.text(0.5, 0.145, "So is our dart, so digging in is harder.", 40, a); return p.done()
+        p.text(E[-1][0], E[-1][1] + 0.085, "about 5 m on Earth", 52, io(t, 5.7, 99), True); p.line([(M[-1][0], M[-1][1] + 0.035), (M[-1][0], M[-1][1] + 0.118)], 2.4, WHITE, 0.8 * io(t, 6.2, 99)); p.text(M[-1][0], M[-1][1] + 0.150, "up to 14 m on Mars", 52, io(t, 6.2, 99), True); p.text(L[-1][0] + 0.03, L[-1][1] + 0.085, "up to 32 m on the Moon", 58, io(t, 7.3, 99, 0.15), True)
+    a = io(t, 19.95, 22.95); p.text(0.5, 0.085, "The rover is lighter there.", 52, a, True); p.text(0.5, 0.150, "So is our dart, so digging in is harder.", 52, a, True); return p.done()

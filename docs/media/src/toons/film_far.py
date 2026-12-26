@@ -62,7 +62,9 @@ class Wave:
 
 def look(n, p, kind, rock=False):
     """colour of a world (nodes)"""
-    a = n.noise(p, 1.6, 5.0, 0.62); b = n.noise(p, 22.0, 4.0, 0.68); c = n.noise(p, 260.0, 4.0, 0.72); w = n.add(n.mul(a, 0.55), n.mul(b, 0.45))
+    a = n.noise(p, 1.6, 5.0, 0.62); b = n.noise(p, 22.0, 4.0, 0.68); c = n.noise(p, 260.0, 4.0, 0.72)
+    if not rock: near = n.remap(n.node("ShaderNodeCameraData").outputs["View Distance"], 5.0, 32.0, 1.0, 0.0); b, c = (n.add(0.5, n.mul(n.sub(q, 0.5), near)) for q in (b, c)); a = n.mixf(near, n.noise(p, 0.22, 1.5, 0.5), a)      # far away the fine structure is smaller than a pixel: it fades out
+    w = n.add(n.mul(a, 0.55), n.mul(b, 0.45))
     if kind == EARTH and not rock:
         far = n.remap(n.vm("LENGTH", p), 1.2, 9.0); g = n.ramp(w, [(0.32, srgb("#33441a")), (0.5, srgb("#54652a")), (0.7, srgb("#7f8140"))]); s = n.ramp(w, [(0.32, srgb("#3a2a1d")), (0.52, srgb("#6d5039")), (0.72, srgb("#a08161"))]); return n.mix(far, s, g), c, b
     cs = {EARTH: ("#5c5249", "#857a6c", "#aca192"), MARS: ("#5a382a", "#8d5a3e", "#b98663") if not rock else ("#43291e", "#6d4632", "#94674b"), MOON: ("#4b4a49", "#6f6e6c", "#8f8d8a") if not rock else ("#4a4948", "#7a7977", "#a3a19d")}[kind]
@@ -455,7 +457,7 @@ def mo5_far(o):
             gr.set(r); mc.at(th.m(t)); moving(mc.d.root, i, th.at); him.hide(); a = view(t); W = wide(t); side.set(cam, W, up(t, FIRE - 0.10, FIRE + 0.65), (tuple(a[:3]), tuple(a[3:6]), a[6])); g = up(t, th.t1 + 0.55, th.t1 + 0.9, pop)
             if t < FIRE - 0.1: cam.data.dof.focus_distance = (Vector((0.1, -0.1, 0.35)) - cam.location).length
             if t > FIRE + 1: him.set(dict(LIE), T(X0 + 31.4 + A0[0], 0, float(grey.z(X0 + 31.5, 0.0))) @ R("Z", YAW) @ S(G3_))
-            if g > 0.02: x, y, _ = seen_now(cam, th.pos(t)); ln.set(cam, (x - 0.075, max(y - 0.20, 0.135)), bm.angle(th.f(t)), 0.066 * g, SKYCOL[MOON])
+            if g > 0.02: x, y, _ = seen_now(cam, th.pos(t)); ln.set(cam, (x - 0.075 - 0.055 * up(t, 7.6, 9.2), max(y - 0.20, 0.135)), bm.angle(th.f(t)), 0.066 * g, SKYCOL[MOON])
             thin("rope", th.rope(t), cam)
         else:
             a = cam2(t); put(cam, a[:3], a[3:6], a[6], 9.0, (0.05, -0.05, 0.3)); him.set(pose(t), root(t)); moving(d2.root.parent, i, dart2); vis = t > HIT - 0.55

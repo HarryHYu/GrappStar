@@ -214,7 +214,7 @@ class Furrow:
         s.done = far; k = np.clip((far - s.s) / 0.06 + 0.5, 0, 1) if far > 0 else 0.0; z = s.z.copy(); z[s.i] += (s.dz * k).astype(np.float32); s.co[:, 2] = z; s.me.vertices.foreach_set("co", s.co.ravel()); d_ = np.zeros(len(s.z), np.float32); d_[s.i] = s.dark * k; s.me.attributes["furrow"].data.foreach_set("value", d_); s.me.update()
 
 
-@shot("mo6_whack", ev=0.15, noise=0.05, spp=12, quick=[(132, 144, 16), (145, 154, 8), (155, 162, 4), (179, 190, 8), (191, 199, 4), (200, 210, 8), (211, 230, 4), (231, 240, 8), (241, 262, 4),
+@shot("mo6_whack", ev=0.15, noise=0.05, spp=12, quick=[(124, 144, 16), (145, 154, 8), (155, 162, 4), (179, 190, 8), (191, 199, 4), (200, 210, 8), (211, 230, 4), (231, 240, 8), (241, 262, 4),
                                                    (179, 180, 40), (226, 230, 16), (241, 246, 16), (255, 262, 16),           # redone finer: double edges
                                                    (263, 263, 4), (264, 264, 3), (265, 265, 2)])                           # the ground does not turn crisp in one picture
 def mo6_whack(o):

@@ -41,7 +41,7 @@ def mo4b_orbit(t, im, m):
     a = show(t, 6.75, 11, 0.25)
     if a > 0 and "dot" in m:                                              # a thin line from the round window to the dot
         w, h = im.size; k = 2; L = Image.new("RGBA", (w * k, h * k), (0, 0, 0, 0)); d = ImageDraw.Draw(L); x, y = 0.835, 0.29; X, Y = m["dot"][0], m["dot"][1]; dx, dy = (X - x) * 16 / 9, Y - y; r = max((dx * dx + dy * dy) ** 0.5, 1e-6); e = 0.088 * 16 / 9 * 1.05; p = (x + dx / r * e * 9 / 16, y + dy / r * e); g = max(0.0, r - e - 0.020) / r; d.line([(p[0] * w * k, p[1] * h * k), ((p[0] + (X - x) * g) * w * k, (p[1] + (Y - y) * g) * h * k)], fill=(255, 255, 255, int(170 * a)), width=max(1, int(0.0022 * h * k))); im = Image.alpha_composite(im.convert("RGBA"), L.resize((w, h), Image.LANCZOS)).convert("RGB")
-    im = words(im, [("1.68 km/s: fast enough to go round the Moon.", show(t, 6.0, 11, 0.25))], 0.876, 0.046)
+    im = words(im, [("1.68 km/s: fast enough to go round the Moon.", show(t, 6.2, 11, 0.25))], 0.876, 0.046)
     return words(im, [("It'll be back in 1 hour 48.", show(t, 7.7, 11, 0.25))], 0.930, 0.046)
 
 

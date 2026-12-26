@@ -62,7 +62,7 @@ def fisheye(im):
 
 def ea2b_scan(t, im, m):
     if t >= CUT:
-        a = seen(t, CUT + 0.15, 11.3); im = text(im, "Our prototype looks straight ahead.", 0.045, 0.885, 40, a, "lm", False); return planned(im, 0.045, 0.800, a)
+        return im
     im = fisheye(im); at = lambda n: bent(m[n][0], m[n][1]); ok = lambda n: n in m and m[n][2] > 0.05; a0 = ease((t - 0.15) / 0.3)
     def hud(d, k):
         w = int(3 * k)

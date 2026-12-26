@@ -317,7 +317,7 @@ def rock(x, y, name="bigrock", k=1.0, z=0.0):
     v, f = E.ico(5, 21, 0.10, 0.92); q = E.obj(name, E.mesh(name, v * 0.215 * k, f, Q.dust(True, True), smooth=0), "ENV"); q.data.shade_smooth(); q.location = (x, y, 0.085 * k + z); return q
 
 
-@shot("ma1b_mars", ev=0.5, noise=0.05, spp=14)
+@shot("ma1b_mars", ev=0.5, noise=0.05, spp=14, quick=[(101, 119, 4), (149, 168, 8), (169, 216, 4), (310, 322, 4)])
 def ma1b_mars(o):
     full = bpy.context.scene.cycles.samples                          # the grass is slow: fewer samples while it is there
     FIRE, LAND_, CUT = 6.2, 9.2, 11.25; quick(); wv = Wave(); sky = Sky(EARTH, MARS); cam = E.camera(*NEAR_CAM, 9.0); cam.data.clip_start = 0.02; ex = Exposure(0.5, 0.45); HX, HY = HIDE
@@ -355,7 +355,9 @@ def ma1b_mars(o):
     def d2at(t): a = t - TW; k = math.exp(-7 * a) * math.sin(38 * a) if 0 < a < 0.7 else 0; return T(0, 0, zd + (0.020 * math.sin(math.pi * lin(a / 0.16)) if 0 < a < 0.16 else 0)) @ R("Z", -7 + 7 * k) @ R("X", 13 * k) @ dart_pose((0, 0, 0), -3)
     cam2 = path([(C0, -0.02, -1.27, 0.33, 0.115, 0.10, 0.182, 38), (C0 + 0.3, -0.01, -1.24, 0.32, 0.12, 0.09, 0.182, 38), (C0 + 1.1, 0.07, -1.02, 0.25, 0.125, 0.04, 0.172, 38), (C0 + 1.45, 0.07, -1.00, 0.24, 0.125, 0.04, 0.190, 37), (C0 + 2.0, 0.05, -1.08, 0.25, 0.13, 0.05, 0.180, 37), (C0 + 3.0, 0.03, -1.10, 0.25, 0.12, 0.05, 0.165, 38)]); lids = lambda t, w: max([0.0] + [1 - abs(t - q) / 0.08 for q in w if abs(t - q) < 0.08])
     def fr(i):
-        t = i / FPS; bpy.context.scene.cycles.samples = min(full, 9) if t < 2.5 else full; two = t >= CUT; r = spread(t, 0.30, 2.65); wv.set(r if not two else 1e4); p = up(t, 1.65, 2.75, lin); sky.set(p); ex.set(up(t, 0.4, 2.5)); s1.show(not two); s2.show(two); ln.show(False); cam.data.dof.use_dof = True; cam.data.shift_y = 0.0
+        t = i / FPS; two = t >= CUT
+        if float(i).is_integer(): bpy.context.scene.cycles.samples = min(full, 9) if t < 2.5 else full      # film.py sets them itself for the blended pictures
+        r = spread(t, 0.30, 2.65); wv.set(r if not two else 1e4); p = up(t, 1.65, 2.75, lin); sky.set(p); ex.set(up(t, 0.4, 2.5)); s1.show(not two); s2.show(two); ln.show(False); cam.data.dof.use_dof = True; cam.data.shift_y = 0.0
         for q in kick + flee: drop(q.name)
         if not two:
             gr.set(r); mc.at(th.m(t)); moving(mc.d.root, i, far_at); g = up(r, 1.3, 3.0); near.scale = (1, 1, max(g, 1e-3)); near.location.z = 0.089 * g - 0.30 * (1 - g); near.hide_render = g < 0.01; W = wide(t); a = view(t); v = up(t, FIRE - 0.05, FIRE + 0.65); side.set(cam, W, v, (tuple(a[:3]), tuple(a[3:6]), a[6]))
@@ -399,7 +401,7 @@ def seen_now(cam, p): bpy.context.view_layer.update(); return seen(cam, p)
 
 # ------------------------------------------------------------------ the Moon
 MAN = (X0 + 31.5, 0.0, 215.0)                                       # he lies here (place, yaw; G3 * BIG), the same as in mo6_whack: the dart comes down on this place
-@shot("mo5b_far", ev=0.3, noise=0.05, spp=14)
+@shot("mo5b_far", ev=0.3, noise=0.05, spp=14, quick=[(89, 108, 8)])
 def mo5b_far(o):
     FIRE, END = 3.7, 10.0; quick(); wv = Wave(); sky = Sky(MARS, MOON); cam = E.camera(*NEAR_CAM, 9.0); cam.data.clip_start = 0.02; ex = Exposure(0.45, 0.15); bm = BOW["moon"]
     gr = Ground(MARS, MOON, wv); red, grey = gr.a, gr.b; mr, mg = Q.dust(True, True), Q.dust(False, True); back = [(0.15 - 0.34 * q, q, 0.35 + 0.07 * q) for q in np.arange(1.5, 34, 0.7)]; waved(stones("rocks_near", red, mr, 2000, (-3.0, 4.0, -2.3, 4.5), 0.004, 0.06, 12), wv, False); waved(stones("rocks_far", red, mr, 1500, (-6, 34, -14, 30), 0.03, 0.42, 13, 1.2, 1.3, -1.9), wv, False)

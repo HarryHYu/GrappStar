@@ -92,7 +92,7 @@ def spoken():
     """1 where the student will speak (say.py), 0 elsewhere: down within 0.25 s before the line, up again within 0.4 s after it. A shot that is played softly anyway (level) steps back less"""
     import say
     t = np.arange(int(END * 100) + 1) / 100; g = np.zeros(len(t)); lv = cues().get("level", {})
-    for k, a, d, _ in say.SAY: a = TL.start(k) + a; g = np.maximum(g, (1 - np.clip(-lv.get(k, 0) / 15, 0, 0.7)) * np.clip(np.minimum((t - a + 0.25) / 0.25, (a + d + 0.4 - t) / 0.4), 0, 1))
+    for k, a, d, _ in say.SAY: a = TL.start(k) + a; g = np.maximum(g, (1 - np.clip((-lv.get(k, 0) - 3) / 10, 0, 0.7)) * np.clip(np.minimum((t - a + 0.25) / 0.25, (a + d + 0.4 - t) / 0.4), 0, 1))
     w = np.hanning(17); return np.interp(np.arange(N) / SR, t, np.convolve(np.pad(g, 8, "edge"), w / w.sum(), "valid"))
 def long_one(q):
     """a background: goes on for more than a second and is not made by him"""

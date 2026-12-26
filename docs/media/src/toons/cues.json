@@ -498,7 +498,7 @@
  [8.12, "man", 1.0, 0, {"say": "noo_slow"}],
  [8.54, "man", 1.4, 0, {"say": "scream_past"}],
  [8.71, "past", 0.8, 0],
- [9.15, "bell", 1.0, 0]],
+ [9.15, "bell", 2.4, 0]],
 "en3_card": []
 },
 "music": [
@@ -514,7 +514,7 @@
  {"dress": "beat", "from": ["bu1b_dart", 0], "to": ["bu1b_dart", 25.0], "form": "1 2 3 4 5 6 7 8 1 2 3 4 5 6 7 8 1 2 3 4 5 6 7 7 8", "ring": 0.6},
  {"dress": "far", "from": ["bu1b_dart", 25.0], "to": ["bu2b_launcher", 0], "form": "5 6", "gain": 6, "ring": 0.3},
  {"dress": "beat", "from": ["bu2b_launcher", 0], "to": ["bu3b_drop", 0], "form": "1 2 3 4 5 6 7 8 1 2 3 4 5 6 7 8 5 6 7", "up": 2, "button": true, "ring": 0.35},
- {"dress": "beat", "from": ["bu3b_drop", 2.0], "to": ["ea1b_stuck", 0], "form": "5 6 7 8", "up": 2, "gain": 1, "ring": 0.8},
+ {"dress": "beat", "from": ["bu3b_drop", 2.0], "to": ["ea1b_stuck", 0], "form": "5 6 7 8", "up": 2, "gain": -0.5, "ring": 0.8},
  {"dress": "mission", "from": ["ea2b_scan", 0], "to": ["ea3b_shot", 3.6], "form": "1 2 3 4 5 6 3 7 4", "mood": "tense", "button": true, "ring": 0.15},
  {"dress": "mission", "from": ["ea3b_shot", 5.7], "to": ["ea4b_flight", 5.0], "form": "5 6 5 7", "mood": "float", "ring": 0.15},
  {"dress": "mission", "from": ["ea4b_flight", 5.0], "to": ["ea4b_flight", 12.1], "form": "1 2 3 7", "mood": "tense", "gain": -6, "ring": 0.3},

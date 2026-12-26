@@ -96,7 +96,7 @@ def desk(shots=None):
         if p: X = L.in_place(X, _echo(p))
         [Y, W, H][bed][:] += X
     for h in C["silence"]:                                                           # and no echo either
-        a, b = int(at(h[0], h[1]) * SR), int(at(h[0], h[2]) * SR); m = int(0.05 * SR); g = np.ones(b - a + m); g[:m] = np.cos(np.linspace(0, np.pi / 2, m)) ** 2; g[m:] = 0; g[-240:] = np.linspace(0, 1, 240); Y[a - m:b] *= g[:, None]; W[a - m:b] *= g[:, None]; H[a - m:b] *= g[:, None]
+        a, b = int(at(h[0], h[1]) * SR), int(at(h[0], h[2]) * SR); m = int(0.05 * SR); u = 240; g = np.ones(b - a + m + u); g[:m] = np.cos(np.linspace(0, np.pi / 2, m)) ** 2; g[m:] = 0; g[-u:] = np.linspace(0, 1, u); Y[a - m:b + u] *= g[:, None]; W[a - m:b + u] *= g[:, None]; H[a - m:b + u] *= g[:, None]
     Z = np.zeros((N, 2))
     for i, X in tunes: _put(Z, i, X)
     return Y, W, H, Z

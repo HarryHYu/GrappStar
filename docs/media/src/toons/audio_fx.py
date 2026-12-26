@@ -327,9 +327,9 @@ def flight(sec, v, r, a=1.0, b=0.7):
 
 
 @fx(-10)
-def flop(sec, v, r):
-    """a quarter kilo falls on grass: soft body, blades that rustle, a small hop after it"""
-    n, t = T(0.5); g = tvnoise(n, r, lambda F, q: hump(F, 2700, 7, 7)) * np.exp(-t / 0.07) * np.minimum(1, t / 0.003); h = one((thump(104, 0.15, r, 0.5), 0, 1.0), (knock(0.0022, PLAST(0.141, 0.052, 0.003, 20, 0.12), r), 0, 0.35), (g, 0, 0.6)); return L.place(one((h, 0, 1.0), (h, 0.23, 0.32), (h, 0.35, 0.12)), 0), 0.0
+def flop(sec, v, r, hops=((0.23, 0.32), (0.35, 0.12))):
+    """a quarter kilo falls on grass: soft body, blades that rustle, small hops after it (second, strength)"""
+    n, t = T(0.5); g = tvnoise(n, r, lambda F, q: hump(F, 2700, 7, 7)) * np.exp(-t / 0.07) * np.minimum(1, t / 0.003); h = one((thump(104, 0.15, r, 0.5), 0, 1.0), (knock(0.0022, PLAST(0.141, 0.052, 0.003, 20, 0.12), r), 0, 0.35), (g, 0, 0.6)); return L.place(one((h, 0, 1.0), *((h, t_, g_) for t_, g_ in hops)), 0), 0.0
 
 
 @fx(-15)

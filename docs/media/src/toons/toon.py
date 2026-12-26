@@ -89,6 +89,12 @@ def colours():
 
 REST = dict(hip=(0, 0, 0.50), lean=(0, 0, 0), head=(0, 0, 0), gaze=(1, 0, 0), lid=0.18, low=0.0, brow=0.0, browz=0.0, mouth=0.0, puff=0.0, blue=0.0, L=(0.10, 0.42, 0.62), R=(0.10, -0.42, 0.62), fL=(0.0, 0.13, 0.0), fR=(0.0, -0.13, 0.0), eL=(-0.6, 0.6, -0.5), eR=(-0.6, -0.6, -0.5), kL=(1, 0.15, 0), kR=(1, -0.15, 0), toe=(0, 0), hat=True, helmet=False, wide=0.0, cross=0.0)
 
+def ankle(b, up, W):
+    """place of a boot at the ankle b: W is how it is asked to stand; like a real ankle it bends at most 25 degrees one way (shin over the toes) and 55 the other (toes stretched). up = ankle to knee"""
+    z = (W.to_3x3() @ Vector((0, 0, 1))).normalized(); a = math.degrees(z.angle(up)); most = 25.0 if (W.to_3x3() @ Vector((1, 0, 0))).dot(up) > 0 else 55.0
+    if a > most: W = Matrix.Rotation(math.radians(a - most), 4, z.cross(up).normalized()) @ W
+    return T(*b) @ W
+
 def guy(outfit, pose=None, root=None, name="guy"):
     """the one man. outfit: pirate, farmer or astronaut. pose: see REST; hands and feet in the figure's own space"""
     p = dict(REST); p.update(pose or {}); k = Kit(name, root, 7); C = colours(); fat = 1.18 if outfit == "astronaut" else 1.0
@@ -111,8 +117,8 @@ def guy(outfit, pose=None, root=None, name="guy"):
         for sg in (1, -1): k.tube([at(-0.25, sg * 0.10, 0.14), at(-0.05, sg * 0.33, 0.06), at(0.20, sg * 0.24, 0.14), at(0.29, sg * 0.09, 0.22)], 0.017, dark, 6)
     # ---- legs, arms
     for sg, f, kn, toe in ((1, p["fL"], p["kL"], p["toe"][0]), (-1, p["fR"], p["kR"], p["toe"][1])):
-        a, b = B @ Vector((0, sg * 0.125, -0.05)), Vector(f) + Vector((0, 0, 0.13)); m = bend(a, b, 0.23, 0.22, kn); bi = B.inverted() @ b; k.hidden = getattr(k, "hidden", 0) + int(-0.12 < bi.z < 0.45 and math.hypot(bi.x / 0.9, bi.y) < 0.27 * fat); k.limb(a, m, 0.108 * fat, 0.088 * fat, leg, 8, 0.03); k.limb(m, b, 0.090 * fat, 0.085 * fat, leg, 8, 0.03); F = T(*b) @ R("Z", sg * 9) @ R("Y", toe)
-        k.lathe([(0.080 * fat, -0.13), (0.086 * fat, -0.05), (0.092 * fat, 0.05), (0.108 * fat, 0.075), (0.108 * fat, 0.10)], boot, F, 9); k.ball((0.135 * fat, 0.082 * fat, 0.075 * fat), boot, F @ T(0.075, 0, -0.068), 2, 0.03)
+        a, b = B @ Vector((0, sg * 0.125, -0.05)), Vector(f) + Vector((0, 0, 0.13)); m = bend(a, b, 0.23, 0.22, kn); bi = B.inverted() @ b; k.hidden = getattr(k, "hidden", 0) + int(-0.12 < bi.z < 0.45 and math.hypot(bi.x / 0.9, bi.y) < 0.27 * fat); k.limb(a, m, 0.108 * fat, 0.088 * fat, leg, 8, 0.03); k.limb(m, b, 0.090 * fat, 0.085 * fat, leg, 8, 0.03); F = ankle(b, (m - b).normalized(), R("Z", sg * 9) @ R("Y", toe)); U = T(*b) @ (m - b).normalized().to_track_quat("Z", "Y").to_matrix().to_4x4()
+        k.lathe([(0.080 * fat, -0.13), (0.086 * fat, -0.06), (0.080 * fat, 0.0)], boot, F, 9); k.ball(0.093 * fat, boot, T(*b), 2, 0.02); k.lathe([(0.088 * fat, 0.0), (0.095 * fat, 0.05), (0.110 * fat, 0.075), (0.110 * fat, 0.10)], boot, U, 9); k.ball((0.135 * fat, 0.082 * fat, 0.075 * fat), boot, F @ T(0.075, 0, -0.068), 2, 0.03)
         if outfit == "astronaut": k.lathe([(0.105, -0.02), (0.112, 0.0), (0.105, 0.02)], mat("suitgrey", "#9aa0a6"), T(*m), 9)
     for sg, h, e in ((1, p["L"], p["eL"]), (-1, p["R"], p["eR"])):
         a = at(0.0, sg * 0.225 * (1.12 if fat > 1 else 1), 0.415); h = Vector(h); m = bend(a, h, 0.24, 0.23, B.to_3x3() @ Vector(e)); k.ball(0.092 * fat, sleeve, T(*a), 2, 0.03); k.limb(a, m, 0.086 * fat, 0.072 * fat, sleeve, 7, 0.04); w = m.lerp(h, 0.80); k.limb(m, w, 0.074 * fat, 0.066 * fat, sleeve, 7, 0.04); d = (h - m).normalized(); Q = d.to_track_quat("X", "Z").to_matrix().to_4x4()

@@ -320,6 +320,8 @@ class Chase:
         if t > 2.3:                                                      # up and away
             h = math.exp(float(s.lh(t)[0])); v = soft((math.log(h) - math.log(90)) / (math.log(9000) - math.log(90))); a0 = 70.0 / RB; frm = (Vector((0, 0, 1)) * math.cos(a0) + DIR * math.sin(a0) + Vector((0, -7.0 / RB, 0))).normalized(); far = CEN + frm.slerp(s.end, v) * (RB + h); P = P.lerp(far, up(t, 2.35, 3.1))
             see = CEN + Vector((0, 0, 0.0)); k = soft((math.log(h) - math.log(500)) / (math.log(9000) - math.log(500))); aim = (A_ - P).to_track_quat("-Z", "Y").slerp((see - P).to_track_quat("-Z", "Y"), k); q = q.slerp(aim, up(t, 2.35, 2.9)); l = 30 + 4 * up(t, 4.5, 6.5)
+            z = up(t, 97 / FPS, 117 / FPS) * (1 - up(t, 120 / FPS, 142 / FPS))                 # looks a little higher there, so that the dot keeps away from the upper edge
+            if z: q = q @ Quat((1, 0, 0), 0.078 * z * 20.25 / l)
         return P, q, l
 
 

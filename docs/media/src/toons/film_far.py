@@ -317,7 +317,7 @@ def rock(x, y, name="bigrock", k=1.0, z=0.0):
     v, f = E.ico(5, 21, 0.10, 0.92); q = E.obj(name, E.mesh(name, v * 0.215 * k, f, Q.dust(True, True), smooth=0), "ENV"); q.data.shade_smooth(); q.location = (x, y, 0.085 * k + z); return q
 
 
-@shot("ma1b_mars", ev=0.5, noise=0.05, spp=14, quick=[(101, 119, 4), (149, 168, 8), (169, 216, 4), (310, 322, 4)])
+@shot("ma1b_mars", ev=0.5, noise=0.05, spp=14, quick=[(101, 119, 4), (149, 168, 8), (169, 216, 4), (309, 318, 8)])
 def ma1b_mars(o):
     full = bpy.context.scene.cycles.samples                          # the grass is slow: fewer samples while it is there
     FIRE, LAND_, CUT = 6.2, 9.2, 11.25; quick(); wv = Wave(); sky = Sky(EARTH, MARS); cam = E.camera(*NEAR_CAM, 9.0); cam.data.clip_start = 0.02; ex = Exposure(0.5, 0.45); HX, HY = HIDE

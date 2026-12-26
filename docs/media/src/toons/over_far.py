@@ -53,7 +53,7 @@ def ma1b_mars(t, im, m):
     if a: x = m["rovertop"][0]; p.text(max(x, 0.27), 0.115, "A 30 kg rover feels like 11 kg here.", 50, a, True)
     if 6.2 <= t < 11.25:
         E, M = curve(m, "earth"), curve(m, "mars"); w = io(t, 6.95, 99, 0.4); scale(p, m, 14, w); dots(p, E, 0.9 * w); x = m["dart"][0] if t < 9.15 else 9.0; f = flown(M, x); p.line(f + ([m["dart"][:2]] if t < 9.15 else []), 5.0, NEW, w)
-        p.text(E[-1][0], E[-1][1] + 0.085, "about 5 m on Earth", 54, io(t, 7.4, 99), True); p.text(M[-1][0] + 0.012, M[-1][1] + 0.085, "up to 14 m on Mars", 60, io(t, 9.2, 99, 0.12), True)
+        p.text(E[-1][0], E[-1][1] + 0.085, "about 5 m on Earth", 60, io(t, 7.4, 99), True); p.text(M[-1][0] + 0.012, M[-1][1] + 0.085, "up to 14 m on Mars", 68, io(t, 9.2, 99, 0.12), True)
     p.text(0.5, 0.085, "Same springs, same dart. Only gravity changed.", 54, io(t, 5.35, 7.75), True); a = io(t, 7.85, 11.25, 0.2); p.text(0.5, 0.085, "distance = speed² ÷ gravity", 58, a, True); p.text(0.5, 0.155, "without the drag of the rope", 50, a, True)
     return p.done()
 

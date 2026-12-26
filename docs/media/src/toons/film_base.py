@@ -152,9 +152,9 @@ def still(q, w=1280, h=720, cam_at=(0.42, -0.34, 0.36), to=(-0.07, 0.045, -0.14)
 
 
 # ------------------------------------------------------------------ the two shots: what comes when (t = seconds after the beginning of bu2b)
-DOWN = B2 + 3.6                                                      # the launcher's body is set down on its plate
-DART_IN = B2 + 8.6                                                   # the dart is home in the rail
-FALL = B3 + 0.95; HIT = FALL + 0.5
+DOWN = B2 + 3.5                                                      # the launcher's body is set down on its plate
+DART_IN = B2 + 8.5                                                   # the dart is home in the rail
+FALL = B3 + 1.0; HIT = FALL + 0.5                                  # on a beat of the music, as every click
 
 
 def extra(L, lo):
@@ -171,32 +171,32 @@ def plan_launcher(ids, group):
     dg = lambda az, el, n=60.0: (n * math.cos(math.radians(az)) * math.cos(math.radians(el)), n * math.sin(math.radians(az)) * math.cos(math.radians(el)), n * math.sin(math.radians(el)))
     gear = list(group("motor unit")) + ["motor_disc_screws", "motor_shear_pins"]
     return [
-        P("plate", ["frame_deck_1", "frame_deck_2"] + k("i:foot", "i:stand", "i:motor"), t(0.8), [(0, 0, -60)], 0.8, (-0.3, -0.95), (Z, 70), 20, True),
-        P("side R", ["launch_side_r"], t(1.1), [(0, -90, 0)], 1.0, (0.9, 0.4), (Y, 80), 25), P("rails", group("rear rail") + group("front rail"), t(1.4), [(0, 110, 0)], 1.1, (0.4, 0.95), (Y, -70), 25, True),
-        P("big gear", group("big gear"), t(1.6), [(0, 90, -40), (0, 0, -40)], 1.1, (-0.9, 0.7), (Y, 160), 30), P("gear axle", group("gear axle") + k("s:gear axle"), t(1.85), [(0, -110, 0)], 1.0, (0.8, -0.3), (Y, 200), 25),
-        P("drive gear", group("drive gear"), t(1.85), [(0, 90, -40), (0, 0, -40)], 1.1, (0.9, 0.7), (Y, 160), 30), P("sleeve", ["launch_sleeve"], t(2.1), [(0, -130, 0)], 1.0, (-0.8, -0.3), (Y, 90), 25), P("rings", ["launch_spacer_big", "launch_spacer_drive"], t(1.95), [(0, 60, 0)], 1.0, (0.1, 0.95), (Y, 90), 25),
-        P("side L", ["launch_side_l"], t(2.3), [(0, 120, 0)], 1.1, (0.6, 0.95), (Y, 80), 25, True), P("rail screws R", side("-1"), t(2.0), [(0, -60, 0)], 0.8, (0.7, 0.1), (Y, 0), 20, turns=2), P("rail screws L", side("1"), t(2.55), [(0, 60, 0)], 0.8, (0.7, 0.9), (Y, 0), 20, turns=2),
-        P("bumper L", ["launch_bumper_l"], t(2.75), [(-58, 60, -39.1), (-58, 0, -39.1)], 0.9, (-0.5, 0.9), (Y, 60), 25), P("bumper R", ["launch_bumper_r"], t(2.6), [(-58, -60, -39.1), (-58, 0, -39.1)], 0.9, (-0.7, -0.6), (Y, 60), 25), P("bumper screw L", ["s:bumper side +1"], t(3.0), [(0, 45, 0)], 0.6, (0.6, 0.9), (Y, 0), 20, turns=2), P("bumper screw R", ["s:bumper side -1"], t(2.9), [(0, -45, 0)], 0.6, (0.7, 0.1), (Y, 0), 20, turns=2),
+        P("plate", ["frame_deck_1", "frame_deck_2"] + k("i:foot", "i:stand", "i:motor"), t(1.0), [(0, 0, -60)], 0.8, (-0.3, -0.95), (Z, 70), 20, True),
+        P("side R", ["launch_side_r"], t(1.5), [(0, -90, 0)], 1.0, (0.9, 0.4), (Y, 80), 25), P("rails", group("rear rail") + group("front rail"), t(1.5), [(0, 110, 0)], 1.1, (0.4, 0.95), (Y, -70), 25, True),
+        P("big gear", group("big gear"), t(1.5), [(0, 90, -40), (0, 0, -40)], 1.1, (-0.9, 0.7), (Y, 160), 30), P("gear axle", group("gear axle") + k("s:gear axle"), t(2.0), [(0, -110, 0)], 1.0, (0.8, -0.3), (Y, 200), 25),
+        P("drive gear", group("drive gear"), t(2.0), [(0, 90, -40), (0, 0, -40)], 1.1, (0.9, 0.7), (Y, 160), 30), P("sleeve", ["launch_sleeve"], t(2.0), [(0, -130, 0)], 1.0, (-0.8, -0.3), (Y, 90), 25), P("rings", ["launch_spacer_big", "launch_spacer_drive"], t(2.0), [(0, 60, 0)], 1.0, (0.1, 0.95), (Y, 90), 25),
+        P("side L", ["launch_side_l"], t(2.5), [(0, 120, 0)], 1.1, (0.6, 0.95), (Y, 80), 25, True), P("rail screws R", side("-1"), t(2.0), [(0, -60, 0)], 0.8, (0.7, 0.1), (Y, 0), 20, turns=2), P("rail screws L", side("1"), t(2.5), [(0, 60, 0)], 0.8, (0.7, 0.9), (Y, 0), 20, turns=2),
+        P("bumper L", ["launch_bumper_l"], t(2.5), [(-58, 60, -39.1), (-58, 0, -39.1)], 0.9, (-0.5, 0.9), (Y, 60), 25), P("bumper R", ["launch_bumper_r"], t(2.5), [(-58, -60, -39.1), (-58, 0, -39.1)], 0.9, (-0.7, -0.6), (Y, 60), 25), P("bumper screw L", ["s:bumper side +1"], t(3.0), [(0, 45, 0)], 0.6, (0.6, 0.9), (Y, 0), 20, turns=2), P("bumper screw R", ["s:bumper side -1"], t(3.0), [(0, -45, 0)], 0.6, (0.7, 0.1), (Y, 0), 20, turns=2),
         P("sled", group("sled with yoke"), t(3.0), [al(-1.7)], 1.2, (-0.95, -0.2), (X, 40), 60, True),
-        P("last screws", k("s:launcher foot"), t(3.8), [(60, 0, 50), (0, 0, 50)], 0.7, (0.5, 0.9), (Z, 0), 20, turns=2),
-        P("spring 1", coil("r"), t(3.9), [dg(195, 45)], 1.1, (0.8, 0.4), (Y, 50), 25), P("springs", coil("l"), t(3.95), [dg(165, 45)], 1.1, (0.5, 0.95), (Y, -50), 25), P("spring 3", coil("m"), t(4.1), [dg(195, 45)], 1.1, (0.85, 0.7), (Y, 60), 25, True),
-        P("pins R", k("launch_pin_gate_r", "launch_pin_yoke_r"), t(4.2), [(0, -110, 0)], 0.8, (0.9, 0.2), (Y, 90), 25), P("pins L", k("launch_pin_gate_l", "launch_pin_yoke_l"), t(4.2), [(0, 110, 0)], 0.8, (0.9, 0.9), (Y, 90), 25), P("pin screws", k("s:spring pin"), t(4.35), [(-25.2, 0, 37.3)], 0.6, (0.8, 0.8), (Z, 0), 15, turns=2),
+        P("last screws", k("s:launcher foot"), t(4.0), [(60, 0, 50), (0, 0, 50)], 0.7, (0.5, 0.9), (Z, 0), 20, turns=2),
+        P("spring 1", coil("r"), t(4.0), [dg(195, 45)], 1.1, (0.8, 0.4), (Y, 50), 25), P("springs", coil("l"), t(4.0), [dg(165, 45)], 1.1, (0.5, 0.95), (Y, -50), 25), P("spring 3", coil("m"), t(4.0), [dg(195, 45)], 1.1, (0.85, 0.7), (Y, 60), 25, True),
+        P("pins R", k("launch_pin_gate_r", "launch_pin_yoke_r"), t(4.0), [(0, -110, 0)], 0.8, (0.9, 0.2), (Y, 90), 25), P("pins L", k("launch_pin_gate_l", "launch_pin_yoke_l"), t(4.0), [(0, 110, 0)], 0.8, (0.9, 0.9), (Y, 90), 25), P("pin screws", k("s:spring pin"), t(4.5), [(-25.2, 0, 37.3)], 0.6, (0.8, 0.8), (Z, 0), 15, turns=2),
         # motor, gears, drum
-        P("winch", group("winch") + group("square blocks") + ["winch_line_pack"] + k("s:winch frame"), t(7.6), [(-74.6, 0, -50.3)], 1.0, (-0.95, -0.4), (Y, 150), 30, True),
-        P("stand", ["winch_bracket"], t(7.5), [(0, -110, 4), (0, 0, 4)], 0.9, (-0.8, -0.8), (Y, 70), 25), P("lever 1", group("left: dart"), t(7.7), [dg(150, 15)], 0.9, (-0.3, 0.9), (Y, 70), 25), P("lever 2", group("right: sled"), t(7.7), [dg(210, 15)], 0.9, (0.4, -0.8), (Y, 70), 25),
-        P("stand screws", k("s:gear stand"), t(7.95), [(0, -60, 45), (0, 0, 45)], 0.6, (-0.6, 0.5), (Z, 0), 20, turns=2),
-        P("winch gear", ["winch_gear", "s:winch gear hub"], t(8.0), [(0, -70, 0)], 1.0, (-0.9, 0.2), (Y, 180), 25), P("gears", [f"winch_idler_{n}" for n in (1, 2, 3)], t(8.25), [(0, -70, 0)], 1.0, (-0.7, 0.8), (Y, 200), 25), P("bar", ["winch_idler_bar"] + k("s:gear bar"), t(8.45), [(0, -80, 0)], 0.9, (-0.9, -0.3), (Y, 60), 25),
-        P("motor", gear, t(8.6), [(0, -150, 0)], 1.2, (0.85, -0.6), (Y, 80), 40, True), P("motor screws", k("s:motor foot"), t(8.85), [(58, 15, 50), (0, 0, 50)], 0.6, (0.8, 0.3), (Z, 0), 20, turns=2),
-        P("lever 3", group("third lever"), t(8.85), [(109.2, -1.3, -64), (9.2, -1.3, -64), (-20.8, -1.3, -12), (0, -1.3, 0)], 0.9, (0.8, -0.8), (Y, 0), 10),
+        P("winch", group("winch") + group("square blocks") + ["winch_line_pack"] + k("s:winch frame"), t(7.5), [(-74.6, 0, -50.3)], 0.6, (-0.95, -0.4), (Y, 150), 30, True),
+        P("stand", ["winch_bracket"], t(7.5), [(0, -110, 4), (0, 0, 4)], 0.6, (-0.8, -0.8), (Y, 70), 25), P("lever 1", group("left: dart"), t(7.5), [dg(150, 15)], 0.6, (-0.3, 0.9), (Y, 70), 25), P("lever 2", group("right: sled"), t(7.5), [dg(210, 15)], 0.6, (0.4, -0.8), (Y, 70), 25),
+        P("stand screws", k("s:gear stand"), t(8.0), [(0, -60, 45), (0, 0, 45)], 0.6, (-0.6, 0.5), (Z, 0), 20, turns=2),
+        P("winch gear", ["winch_gear", "s:winch gear hub"], t(8.0), [(0, -70, 0)], 1.0, (-0.9, 0.2), (Y, 180), 25), P("gears", [f"winch_idler_{n}" for n in (1, 2, 3)], t(8.0), [(0, -70, 0)], 1.0, (-0.7, 0.8), (Y, 200), 25), P("bar", ["winch_idler_bar"] + k("s:gear bar"), t(8.5), [(0, -80, 0)], 0.9, (-0.9, -0.3), (Y, 60), 25),
+        P("motor", gear, t(8.5), [(0, -150, 0)], 1.2, (0.85, -0.6), (Y, 80), 40, True), P("motor screws", k("s:motor foot"), t(9.0), [(58, 15, 50), (0, 0, 50)], 0.6, (0.8, 0.3), (Z, 0), 20, turns=2),
+        P("lever 3", group("third lever"), t(9.0), [(109.2, -1.3, -64), (9.2, -1.3, -64), (-20.8, -1.3, -12), (0, -1.3, 0)], 0.9, (0.8, -0.8), (Y, 0), 10),
         # electronics, one after the other
-        P("box", [i for i in group("electronics box") if i not in REPLACED], t(11.75), [(-6.5, 160, 0), (-6.5, 0, 0)], 0.9, (-0.2, 0.95), (Z, 60), 10),
-        P("computer", ["el_computer"], t(12.2), [(120, 0, 4), (0, 0, 4)], 0.7, (0.95, -0.7), (Z, 80), 10, True),
-        P("control", ["el_control"], t(12.35), [(0, 0, 90)], 0.8, (-0.5, 0.9), (Z, 90), 12, True),
-        P("driver", ["el_driver"], t(12.7), [(0, 0, 90)], 0.8, (0.6, 0.9), (Z, -90), 12, True),
-        P("receiver", ["el_receiver"], t(13.05), [(90, 0, 4), (0, 0, 4)], 0.8, (0.95, 0.3), (Z, 70), 10, True),
-        P("box lid", ["frame_ebay_lid"], t(16.1), [(0, 0, 70)], 0.55, (-0.6, 0.95), (Z, 50), 20), P("box screws", ["s:box tab", "s:box lid"], t(16.3), [(0, 0, 45)], 0.6, (-0.5, 0.9), (Z, 0), 20, turns=2),
-        P("watch", ["watch"], t(16.2), [(20, -150, 0)], 0.6, (0.95, -0.35), (Z, 100), 25, True),
-        P("battery", ["el_battery"], t(16.35), [(0, 0, 90)], 0.55, (-0.95, -0.5), (Z, 80), 12, True)]
+        P("box", [i for i in group("electronics box") if i not in REPLACED], t(12.0), [(-6.5, 160, 0), (-6.5, 0, 0)], 0.6, (-0.2, 0.95), (Z, 60), 10),
+        P("computer", ["el_computer"], t(12.0), [(120, 0, 4), (0, 0, 4)], 0.6, (0.95, -0.7), (Z, 80), 10, True),
+        P("control", ["el_control"], t(12.5), [(0, 0, 90)], 0.8, (-0.5, 0.9), (Z, 90), 12, True),
+        P("driver", ["el_driver"], t(12.5), [(0, 0, 90)], 0.8, (0.6, 0.9), (Z, -90), 12, True),
+        P("receiver", ["el_receiver"], t(13.0), [(90, 0, 4), (0, 0, 4)], 0.8, (0.95, 0.3), (Z, 70), 10, True),
+        P("box lid", ["frame_ebay_lid"], t(16.0), [(0, 0, 70)], 0.55, (-0.6, 0.95), (Z, 50), 20), P("box screws", ["s:box tab", "s:box lid"], t(16.5), [(0, 0, 45)], 0.6, (-0.5, 0.9), (Z, 0), 20, turns=2),
+        P("watch", ["watch"], t(16.0), [(20, -150, 0)], 0.6, (0.95, -0.35), (Z, 100), 25, True),
+        P("battery", ["el_battery"], t(16.5), [(0, 0, 90)], 0.55, (-0.95, -0.5), (Z, 80), 12, True)]
 
 
 def ids():
@@ -205,10 +205,10 @@ def ids():
 
 
 LABELS = {k: (p, B2 + a, B2 + b) for k, (p, a, b) in dict(
-    rail=("launch_rail_rear", 4.4, 6.8), springs=("coil_m", 4.55, 6.8),
+    rail=("launch_rail_rear", 4.55, 6.9), springs=("coil_m", 4.7, 6.9),
     motor=("motor_gearbox", 9.0, 11.4), gears=("winch_idler_2", 9.15, 11.4), drum=("winch_drum", 9.3, 11.4),
     computer=("el_computer", 13.15, 15.5), control=("el_control", 13.25, 15.5), driver=("el_driver", 13.35, 15.5), receiver=("el_receiver", 13.45, 15.5),
-    watch=("watch", 16.5, 19.0), battery=("el_battery", 16.55, 19.0)).items()}
+    watch=("watch", 16.6, 19.0), battery=("el_battery", 16.65, 19.0)).items()}
 
 
 def dart_pose(t, seat):
@@ -292,9 +292,18 @@ def lifted(t0):
     both.marks, both.PL, both.PD = fr.marks, fr.PL, fr.PD; return both
 
 
-@shot("bu2b_launcher", spp=8, noise=0.1)
+def flights():
+    """the pictures of bu2b in which something shoots through: each is blended from 4 moments (film.py, rule 13)"""
+    on = [(p.click - p.dur - B2, p.click - B2) for p in plan_launcher(ids(), page())] + [(11.45, 12.2), (15.45, 16.1)]; out = []
+    for a, b in sorted((int(a * FPS), int(math.ceil(b * FPS))) for a, b in on):
+        if out and a <= out[-1][1] + 1: out[-1][1] = max(out[-1][1], b)
+        else: out.append([a, b])
+    return [(a, b, 4) for a, b in out]
+
+
+@shot("bu2b_launcher", spp=8, noise=0.1, quick=flights())
 def bu2b_launcher(o): return lifted(B2)
 
 
-@shot("bu3b_drop", spp=10, noise=0.1)
+@shot("bu3b_drop", spp=10, noise=0.1, quick=[(2, 19, 4), (24, 40, 8)])
 def bu3b_drop(o): return lifted(B3)

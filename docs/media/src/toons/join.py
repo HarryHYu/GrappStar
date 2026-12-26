@@ -134,7 +134,8 @@ def fetch():
         if n not in best or d > best[n][0]: best[n] = (d, sha, b)
     for n, (d, sha, b) in best.items():
         q = os.path.join(PARTS, n)
-        if ids.get(n) != sha or not os.path.exists(q): open(q, "wb").write(subprocess.run(g + ["cat-file", "blob", sha], capture_output=True, check=True).stdout); ids[n] = sha; c.setdefault(b, []).append(n)
+        if ids.get(n) == sha and os.path.exists(q): continue                  # also a piece made on this machine keeps its own date
+        open(q, "wb").write(subprocess.run(g + ["cat-file", "blob", sha], capture_output=True, check=True).stdout); ids[n] = sha; c.setdefault(b, []).append(n)
         if d: os.utime(q, (d, d))
     json.dump(ids, open(os.path.join(PARTS, ".ids"), "w"))
     for b in c: print(b, "new:", " ".join(sorted(n for n in c[b] if not n.endswith(".json"))))

@@ -29,7 +29,7 @@ def mo3_yank(t, im, m):
     return words(im, [("Newton's third law.", show(t, 5.62, 7.35))], 0.930, 0.056)
 
 
-def mo4_empty(t, im, m): return words(im, [("In real life, nobody's up there to throw it.", show(t, 0.70, 3.55, 0.3, 0.3))], 0.875, 0.056)
+def mo4_empty(t, im, m): return words(im, [("In real life, nobody's up there to throw it.", show(t, 0.30, 2.75, 0.3, 0.2))] if t < 3.0 else [("So we designed one that throws itself.", show(t, 3.05, 99, 0.25))], 0.875, 0.056)
 
 
 # ------------------------------------------------------------------ second version

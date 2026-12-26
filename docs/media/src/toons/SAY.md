@@ -18,7 +18,7 @@ Say it in your own words, this is only a draft that fits the pictures. Where not
 | 1:22.4 | 1:23.8 | Mostly. |
 | 1:27.6 | 1:30.8 | On the Moon it's a bit harder. |
 | 1:56.6 | 2:00.3 | That anchor's coming back. In an hour forty eight. |
-| 2:01.1 | 2:04.3 | And in real life, nobody's up there to throw it. |
+| 2:00.8 | 2:04.2 | In real life, nobody's up there to throw it. |
 | 2:04.9 | 2:09.9 | So we designed an anchor that throws itself. This is the dart. |
 | 2:10.0 | 2:13.4 | Batteries, and a board that looks after them. |
 | 2:13.5 | 2:20.5 | The brain, a sensor that feels when a drill gets stuck, and a camera with live video. |
@@ -33,7 +33,7 @@ Say it in your own words, this is only a draft that fits the pictures. Where not
 | 3:24.5 | 3:27.3 | And off it goes. |
 | 3:28.1 | 3:33.9 | The rover can't see everything, so the dart will look too. Uh oh, a rock. |
 | 3:34.7 | 3:42.3 | So the rope will pulse. Every little pulse slows it down, and it lands short, in the soft spot. |
-| 3:45.1 | 3:50.7 | If it lands on its back, the leg just flips it over. |
+| 3:45.1 | 3:50.7 | If it falls on its back, the leg just flips it over. |
 | 3:52.1 | 3:59.1 | Now the important bit. The arms push down, it stands up on its drills, and they bite. |
 | 3:59.9 | 4:05.3 | The rope gives little tugs to help them settle in. |
 | 4:06.1 | 4:11.1 | That's the best case. It'll probably stop earlier. We test that next. |
@@ -43,7 +43,8 @@ Say it in your own words, this is only a draft that fits the pictures. Where not
 | 4:33.6 | 4:38.2 | Now the same thing on Mars. Same springs, same dart. |
 | 4:38.8 | 4:46.4 | But with about a third of the gravity, it could fly up to fourteen metres instead of five. |
 | 4:47.8 | 4:53.4 | And on the Moon, with one sixth of the gravity, up to thirty two. |
-| 5:09.6 | 5:15.2 | This is only a small prototype. It hasn't been fired yet. |
-| 5:15.8 | 5:19.0 | A bigger rover needs a bigger anchor. |
+| 5:09.6 | 5:14.0 | It's only a small prototype. We're building it right now. |
+| 5:14.4 | 5:16.8 | It's far too weak for Spirit. |
+| 5:17.2 | 5:19.4 | But bigger rover, bigger anchor. |
 | 5:19.6 | 5:22.8 | Next up, we try it for real. |
 | 5:34.8 | 5:39.4 | Thanks for watching. |

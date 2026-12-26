@@ -135,6 +135,13 @@ class Man(Actor):
                 for v in o.data.vertices:
                     q = M @ v.co
                     if q.z < 0.02: u = (0.02 - q.z) / 0.22; q += w * u * u + Vector((q.x, q.y, 0)) * 0.10 * u * u; v.co = Mi @ q
+        if s.outfit == "farmer":                                           # his hair is an open shell: close it towards the face, or one looks into the dark inside
+            v, f = [], []
+            for sg in (1, -1):
+                o = len(v)
+                for r, z in ((0.247, 0.225), (0.252, 0.32), (0.236, 0.42), (0.165, 0.505), (0.05, 0.545)): y = 0.225 * math.sqrt(max(1 - (0.050 / 0.232) ** 2 - ((z - 0.265) / 0.262) ** 2, 0)); v += [(r * math.cos(math.radians(78)), sg * r * math.sin(math.radians(78)) * 0.97, z), (0.050, sg * y * 0.96, min(z, 0.52))]
+                f += [(o + 2 * j, o + 2 * j + 1, o + 2 * j + 3, o + 2 * j + 2) for j in range(4)]
+            k.add(v, f, hair, H)
         return s
 
 

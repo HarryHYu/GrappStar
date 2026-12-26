@@ -7,7 +7,7 @@ Say it in your own words, this is only a draft that fits the pictures. Where not
 | 0:00.9 | 0:04.7 | Mars, 2004. A robot called Spirit opens its eyes. |
 | 0:07.3 | 0:15.7 | Years of work, and about a billion dollars for it and its twin. All to drive around on another planet. |
 | 0:16.4 | 0:19.4 | It was built to last three months. |
-| 0:21.4 | 0:24.4 | It lasted six years. |
+| 0:21.4 | 0:24.4 | Five years later, it was still going. |
 | 0:26.6 | 0:29.0 | Then it drove into soft sand. |
 | 0:32.8 | 0:41.2 | NASA tried for months. It moved thirty four centimetres. Then winter came, and it couldn't turn its panels to the sun. |
 | 0:49.6 | 0:54.1 | It's still up there. Nobody could go and pull it out. |
@@ -18,7 +18,7 @@ Say it in your own words, this is only a draft that fits the pictures. Where not
 | 1:22.4 | 1:23.8 | Mostly. |
 | 1:27.6 | 1:30.8 | On the Moon it's a bit harder. |
 | 1:56.6 | 2:00.3 | That anchor's coming back. In an hour forty eight. |
-| 2:01.1 | 2:04.3 | And nobody's up there to throw it anyway. |
+| 2:01.1 | 2:04.3 | And in real life, nobody's up there to throw it. |
 | 2:04.9 | 2:09.9 | So we designed an anchor that throws itself. This is the dart. |
 | 2:10.0 | 2:13.4 | Batteries, and a board that looks after them. |
 | 2:13.5 | 2:20.5 | The brain, a sensor that feels when a drill gets stuck, and a camera with live video. |

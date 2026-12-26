@@ -28,7 +28,7 @@ def label(im, k, t, m):
 
 
 def draw(t, im, m):
-    if "glint" in m:
+    if "glint" in m and not B2 <= t < B2 + 1.6:                           # before that the parts click outside the picture
         import film_base as B
         if not hasattr(draw, "q"): draw.q = B.plan_launcher(B.ids(), B.page())
         s = max([B.shine(t, p) for p in draw.q] or [0])

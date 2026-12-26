@@ -58,8 +58,24 @@ def ma1b_mars(t, im, m):
     return p.done()
 
 
+def calm(im, w):
+    """the dark side of the dart in the round window sparkles where the sun just grazes it: only its grey parts are smoothed there (w: how much, 0..1)"""
+    import numpy as np
+    from PIL import ImageFilter
+    if w <= 0: return im
+    W, H = im.size; k = W / 1920; g = np.asarray(im.convert("RGB")).astype(int)[:int(0.62 * H)]; o = (g[..., 0] > 190) & (g[..., 1] > 70) & (g[..., 1] < 135) & (g[..., 2] < 95); ys, xs = np.nonzero(o)
+    if len(xs) < 200 * k * k: return im
+    h, ey, ex = np.histogram2d(ys, xs, bins=(max(int(0.62 * H / (90 * k)), 2), int(W / (90 * k)))); i, j = np.unravel_index(h.argmax(), h.shape); x, y = (ex[j] + ex[j + 1]) / 2, (ey[i] + ey[i + 1]) / 2      # where most orange is: the drill in the window
+    for _ in range(3): n = np.hypot(xs - x, ys - y) < 130 * k; x, y = xs[n].mean(), ys[n].mean()
+    x, y = int(x), int(y); r = int(135 * k); x0, y0, x1, y1 = max(x - r, 0), max(y - r, 0), min(x + r, W), min(y + r, H); c = im.convert("RGB").crop((x0, y0, x1, y1)); q = np.asarray(c).astype(int)
+    dark = (q.max(2) - q.min(2) < 40) & (q.mean(2) > 24) & (q.mean(2) < 190); odd = lambda v: max(3, int(round(v * k)) * 2 + 1)
+    near = Image.fromarray(np.uint8(dark * 255)).filter(ImageFilter.MaxFilter(odd(2))).filter(ImageFilter.MinFilter(odd(3))).filter(ImageFilter.GaussianBlur(0.8 * k)).point(lambda v: int(v * w)); soft = c.filter(ImageFilter.MedianFilter(odd(2)))
+    b = c.filter(ImageFilter.GaussianBlur(2.2 * k)); e = np.asarray(b.convert("L")).astype(float); gy, gx = np.gradient(e); edge = Image.fromarray(np.uint8(np.clip((np.hypot(gx, gy) * k - 2.2) / 3.0, 0, 1) * 255))      # the edges of the parts stay sharp
+    im = im.convert("RGB"); im.paste(Image.composite(Image.composite(soft, soft.filter(ImageFilter.GaussianBlur(2.0 * k)), edge), c, near), (x0, y0)); return im
+
+
 def mo5b_far(t, im, m):
-    p = Pen(im); a = io(t, 1.7, 4.0)
+    im = calm(im, io(t, 8.2, 99, 0.5)); p = Pen(im); a = io(t, 1.7, 4.0)
     if a: x = m["rovertop"][0]; p.text(max(x, 0.30), 0.10, "A 30 kg rover feels like 5 kg here.", 50, a, True)
     if t >= 3.7:
         E, M, L = curve(m, "earth"), curve(m, "mars"), curve(m, "moon"); w = io(t, 4.5, 99, 0.4); scale(p, m, 32, w); dots(p, E, 0.9 * w, 2.8, 14); dots(p, M, 0.9 * w, 2.8, 14); p.line(flown(L, m["dart"][0]) + [m["dart"][:2]], 5.0, NEW, w); g = io(t, 6.3, 99, 0.6)

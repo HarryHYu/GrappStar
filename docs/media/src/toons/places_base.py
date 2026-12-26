@@ -17,12 +17,13 @@ if __name__ == "__main__":
         for q in bpy.data.objects: q.hide_viewport = False
 
     WANT = dict(switch=np.array((574.0, 176.0)))                                  # its plate with the screw, not the middle of the lever
-    J = dict(fuse="base_frame_fuse_20a", sensor="base_frame_perfboard", switch="base_launch_sw_seated", power="el_red", video="el_av"); G = ((345, 312, 388, ("fuse", "sensor")), (430, 398, 456, ("switch", "power", "video")))      # picture to look for them, from, to, parts
+    J = dict(fuse="base_frame_fuse_20a", sensor="base_frame_perfboard", switch="base_launch_sw_seated", power="el_red", video="el_av", star0="el_computer", star1="el_driver", star2="el_av_end", star3="el_battery"); G = ((345, 312, 388, ("fuse", "sensor")), (430, 398, 456, ("switch", "power", "video")), (291, 286, 298, ("star0",)), (303, 298, 310, ("star1",)), (315, 310, 322, ("star2",)), (399, 394, 406, ("star3",)))      # picture to look for them, from, to, parts
     for look, first, last, ks in G:
         find(look, ks)
     for i, ks in ((i, ks) for _, a_, b_, ks in G for i in range(a_, b_)):
         fr(i); sc.frame_set(i + 10); bpy.context.view_layer.update(); r = R.setdefault(str(i), {})
         for k, n in ((k, J[k]) for k in ks):
             o = bpy.data.objects[n]; v = np.empty(len(o.data.vertices) * 3); o.data.vertices.foreach_get("co", v); P = np.array([(lambda s: (s.x, 1 - s.y))(wc(sc, cam, o.matrix_world @ Vector(x))) for x in v.reshape(-1, 3)[::max(1, len(v) // 900)]]); s = wc(sc, cam, o.matrix_world @ at[k]); r[k] = [f(s.x), f(1 - s.y)]
+            if k[:4] == "star": r["glint"] = [*r.pop(k), 1]; continue          # the click star of an electronic part: film_build.py puts it in the dart's frame, here is the right place
             for q, a, g in (("l", 0, np.argmin), ("r", 0, np.argmax), ("t", 1, np.argmin), ("b", 1, np.argmax)): j = g(P[:, a]); r[f"{k}.{q}"] = [f(P[j, 0]), f(P[j, 1])]
     json.dump(R, open(os.path.join(HERE, "over_base_places.json"), "w"), separators=(",", ":"))

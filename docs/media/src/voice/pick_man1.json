@@ -1,0 +1,410 @@
+{
+"0": {
+"file": "takes/man1/00_2.wav",
+"sec": 3.84,
+"room": 3.8,
+"same": 1.0,
+"natural": 4.49,
+"pitch": 122.1
+},
+"1": {
+"file": "takes/man1/01_2.wav",
+"sec": 3.22,
+"room": 4.4,
+"same": 1.0,
+"natural": 4.48,
+"pitch": 116.5
+},
+"2": {
+"file": "takes/man1/02_1.wav",
+"sec": 2.82,
+"room": 2.8,
+"same": 1.0,
+"natural": 4.49,
+"pitch": 126.0
+},
+"3": {
+"file": "takes/man1/03_0.wav",
+"sec": 2.21,
+"room": 3.0,
+"same": 1.0,
+"natural": 4.43,
+"pitch": 121.2
+},
+"4": {
+"file": "takes/man1/04_1.wav",
+"sec": 2.39,
+"room": 3.0,
+"same": 1.0,
+"natural": 4.49,
+"pitch": 127.0
+},
+"5": {
+"file": "takes/man1/05_0.wav",
+"sec": 1.9,
+"room": 2.4,
+"same": 1.0,
+"natural": 4.42,
+"pitch": 126.3
+},
+"6": {
+"file": "takes/man1/06_0.wav",
+"sec": 1.61,
+"room": 2.2,
+"same": 1.0,
+"natural": 4.44,
+"pitch": 130.4
+},
+"7": {
+"file": "takes/man1/07_2.wav",
+"sec": 2.01,
+"room": 2.0,
+"same": 0.75,
+"natural": 4.42,
+"pitch": 125.0
+},
+"8": {
+"file": "takes/man1/08_1.wav",
+"sec": 2.88,
+"room": 3.9,
+"same": 1.0,
+"natural": 4.44,
+"pitch": 118.2
+},
+"9": {
+"file": "takes/man1/09_0.wav",
+"sec": 3.57,
+"room": 4.5,
+"same": 1.0,
+"natural": 4.42,
+"pitch": 125.0
+},
+"10": {
+"file": "takes/man1/10_1.wav",
+"sec": 1.61,
+"room": 3.0,
+"same": 1.0,
+"natural": 4.44,
+"pitch": 134.1
+},
+"11": {
+"file": "takes/man1/11_2.wav",
+"sec": 1.5,
+"room": 2.5,
+"same": 1.0,
+"natural": 4.4,
+"pitch": 117.6
+},
+"12": {
+"file": "takes/man1/12_1.wav",
+"sec": 3.46,
+"room": 3.8,
+"same": 1.0,
+"natural": 4.46,
+"pitch": 127.0
+},
+"13": {
+"file": "takes/man1/13_1.wav",
+"sec": 1.21,
+"room": 3.0,
+"same": 1.0,
+"natural": 4.44,
+"pitch": 128.3
+},
+"14": {
+"file": "takes/man1/14_1.wav",
+"sec": 1.34,
+"room": 1.3,
+"same": 1.0,
+"natural": 4.0,
+"pitch": 137.9
+},
+"15": {
+"file": "takes/man1/15_0.wav",
+"sec": 0.66,
+"room": 1.1,
+"same": 1.0,
+"natural": 4.26,
+"pitch": 124.7
+},
+"16": {
+"file": "takes/man1/16_2.wav",
+"sec": 1.13,
+"room": 1.8,
+"same": 1.0,
+"natural": 4.42,
+"pitch": 116.5
+},
+"17": {
+"file": "takes/man1/17_0.wav",
+"sec": 3.19,
+"room": 3.7,
+"same": 1.0,
+"natural": 4.48,
+"pitch": 125.0
+},
+"18": {
+"file": "takes/man1/18_0.wav",
+"sec": 2.61,
+"room": 3.7,
+"same": 1.0,
+"natural": 4.51,
+"pitch": 122.8
+},
+"19": {
+"file": "takes/man1/19_0.wav",
+"sec": 3.34,
+"room": 4.7,
+"same": 0.91,
+"natural": 4.5,
+"pitch": 125.0
+},
+"20": {
+"file": "takes/man1/20_2.wav",
+"sec": 2.33,
+"room": 3.6,
+"same": 1.0,
+"natural": 4.4,
+"pitch": 111.9
+},
+"21": {
+"file": "takes/man1/21_1.wav",
+"sec": 5.16,
+"room": 7.0,
+"same": 0.94,
+"natural": 4.51,
+"pitch": 124.4
+},
+"22": {
+"file": "takes/man1/22_2.wav",
+"sec": 3.85,
+"room": 5.6,
+"same": 1.0,
+"natural": 4.46,
+"pitch": 125.0
+},
+"23": {
+"file": "takes/man1/23_1.wav",
+"sec": 2.87,
+"room": 4.3,
+"same": 1.0,
+"natural": 4.5,
+"pitch": 115.4
+},
+"24": {
+"file": "takes/man1/24_2.wav",
+"sec": 1.35,
+"room": 2.2,
+"same": 1.0,
+"natural": 4.41,
+"pitch": 121.8
+},
+"25": {
+"file": "takes/man1/25_2.wav",
+"sec": 1.17,
+"room": 2.2,
+"same": 1.0,
+"natural": 4.37,
+"pitch": 127.3
+},
+"26": {
+"file": "takes/man1/26_2.wav",
+"sec": 2.46,
+"room": 4.1,
+"same": 1.0,
+"natural": 4.15,
+"pitch": 120.3
+},
+"27": {
+"file": "takes/man1/27_0.wav",
+"sec": 3.13,
+"room": 4.2,
+"same": 0.9,
+"natural": 4.44,
+"pitch": 117.1
+},
+"28": {
+"file": "takes/man1/28_2.wav",
+"sec": 1.79,
+"room": 2.2,
+"same": 1.0,
+"natural": 4.39,
+"pitch": 131.9
+},
+"29": {
+"file": "takes/man1/29_1.wav",
+"sec": 0.84,
+"room": 2.4,
+"same": 1.0,
+"natural": 4.41,
+"pitch": 123.1
+},
+"30": {
+"file": "takes/man1/30_2.wav",
+"sec": 3.04,
+"room": 5.0,
+"same": 1.0,
+"natural": 4.48,
+"pitch": 125.0
+},
+"31": {
+"file": "takes/man1/31_2.wav",
+"sec": 6.32,
+"room": 8.2,
+"same": 1.0,
+"natural": 4.49,
+"pitch": 127.7
+},
+"32": {
+"file": "takes/man1/32_1.wav",
+"sec": 3.28,
+"room": 4.8,
+"same": 1.0,
+"natural": 4.46,
+"pitch": 123.1
+},
+"33": {
+"file": "takes/man1/33_1.wav",
+"sec": 1.06,
+"room": 2.8,
+"same": 1.0,
+"natural": 4.32,
+"pitch": 120.0
+},
+"34": {
+"file": "takes/man1/34_1.wav",
+"sec": 4.76,
+"room": 5.8,
+"same": 1.0,
+"natural": 4.46,
+"pitch": 134.1
+},
+"35": {
+"file": "takes/man1/35_1.wav",
+"sec": 4.36,
+"room": 7.6,
+"same": 1.0,
+"natural": 4.45,
+"pitch": 124.4
+},
+"36": {
+"file": "takes/man1/36_1.wav",
+"sec": 3.05,
+"room": 4.4,
+"same": 1.0,
+"natural": 4.38,
+"pitch": 121.8
+},
+"37": {
+"file": "takes/man1/37_0.wav",
+"sec": 5.6,
+"room": 7.0,
+"same": 1.0,
+"natural": 4.52,
+"pitch": 121.2
+},
+"38": {
+"file": "takes/man1/38_0.wav",
+"sec": 2.58,
+"room": 5.4,
+"same": 1.0,
+"natural": 4.4,
+"pitch": 121.8
+},
+"39": {
+"file": "takes/man1/39_1.wav",
+"sec": 4.03,
+"room": 5.0,
+"same": 1.0,
+"natural": 4.48,
+"pitch": 123.1
+},
+"40": {
+"file": "takes/man1/40_2.wav",
+"sec": 6.04,
+"room": 8.0,
+"same": 1.0,
+"natural": 4.49,
+"pitch": 125.3
+},
+"41": {
+"file": "takes/man1/41_1.wav",
+"sec": 2.68,
+"room": 4.2,
+"same": 1.0,
+"natural": 4.47,
+"pitch": 127.3
+},
+"42": {
+"file": "takes/man1/42_2.wav",
+"sec": 3.16,
+"room": 4.4,
+"same": 1.0,
+"natural": 4.49,
+"pitch": 126.3
+},
+"43": {
+"file": "takes/man1/43_1.wav",
+"sec": 3.53,
+"room": 4.6,
+"same": 1.0,
+"natural": 4.48,
+"pitch": 135.6
+},
+"44": {
+"file": "takes/man1/44_2.wav",
+"sec": 3.85,
+"room": 5.6,
+"same": 1.0,
+"natural": 4.42,
+"pitch": 126.6
+},
+"45": {
+"file": "takes/man1/45_0.wav",
+"sec": 3.98,
+"room": 6.0,
+"same": 1.0,
+"natural": 4.48,
+"pitch": 124.0
+},
+"46": {
+"file": "takes/man1/46_2.wav",
+"sec": 3.5,
+"room": 4.6,
+"same": 1.0,
+"natural": 4.42,
+"pitch": 120.6
+},
+"47": {
+"file": "takes/man1/47_2.wav",
+"sec": 1.62,
+"room": 2.4,
+"same": 1.0,
+"natural": 4.48,
+"pitch": 122.4
+},
+"48": {
+"file": "takes/man1/48_2.wav",
+"sec": 2.29,
+"room": 2.2,
+"same": 1.0,
+"natural": 4.34,
+"pitch": 121.2
+},
+"49": {
+"file": "takes/man1/49_2.wav",
+"sec": 1.95,
+"room": 3.2,
+"same": 1.0,
+"natural": 4.46,
+"pitch": 123.1
+},
+"50": {
+"file": "takes/man1/50_2.wav",
+"sec": 0.96,
+"room": 4.6,
+"same": 1.0,
+"natural": 4.3,
+"pitch": 125.7
+}
+}

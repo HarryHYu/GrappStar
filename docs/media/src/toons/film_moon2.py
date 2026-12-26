@@ -47,8 +47,8 @@ BODY = Keys([(k_(0.45), {}), (k_(0.66), dict(lean=(0, 2, 0), hip=(0, 0, 0.46))),
              (k_(1.40), {}), (k_(1.74), dict(lean=(0, 30, 0), hip=(-0.03, 0, 0.38), kL=(1, 0.45, 0), kR=(1, -0.45, 0))), (k_(1.84), {}), (k_(2.10), dict(lean=(0, -14, 0), hip=(-0.13, 0, 0.42)), pop), (k_(2.62), dict(lean=(0, -22, 5), hip=(-0.16, 0.01, 0.40))), (k_(2.80), dict(lean=(0, -18, -4), hip=(-0.16, 0, 0.42))), (k_(3.20), dict(lean=(0, -28, 3), hip=(-0.19, 0, 0.37))), (k_(REL), dict(lean=(0, -33, 0), hip=(-0.22, 0, 0.35)), rush),
              (k_(REL + 0.30), dict(lean=(0, 16, 0), hip=(0, 0, 0.50), fL=(-0.06, 0.18, 0.06), fR=(0.04, -0.17, 0.02), toe=(40, 30)), brake), (k_(4.8), dict(lean=(0, 8, 0), fL=(-0.22, 0.25, 0.05), fR=(0.14, -0.21, 0.15), toe=(35, 20))), (k_(SNAP), dict(lean=(6, -10, 0), fL=(0.12, 0.26, 0.18), fR=(-0.20, -0.26, 0.05), toe=(15, 40)))], _b)
 ARMS = Keys([(k_(1.40), {}), (k_(1.74), dict(L=(0.44, 0.07, 0.60), R=(0.53, -0.07, 0.62), eL=(-0.2, 1, -0.2), eR=(-0.2, -1, -0.2))), (k_(1.84), {}), (k_(2.10), dict(L=(0.17, 0.09, 0.80), R=(0.27, -0.09, 0.82), eL=(-0.6, 1, 0), eR=(-0.6, -1, 0)), pop), (k_(2.62), dict(L=(0.12, 0.09, 0.80), R=(0.22, -0.09, 0.82))), (k_(2.76), dict(L=(0.02, 0.09, 0.80), R=(0.12, -0.09, 0.82)), rush), (k_(REL), dict(L=(-0.07, 0.10, 0.78), R=(0.03, -0.10, 0.80)), rush),
-             (k_(REL + 0.22), dict(L=(0.47, 0.12, 0.98), R=(0.51, -0.12, 0.98)), brake), (F.LET_GO, dict(L=(0.45, 0.17, 1.02), R=(0.43, -0.19, 1.02))), (F.LET_GO + 0.28, dict(L=(0.30, 0.54, 1.16), R=(0.14, -0.57, 1.14), eL=(0, 1, -0.3), eR=(0, -1, -0.3)), pop), (k_(SNAP), dict(L=(0.12, 0.62, 1.12), R=(0.30, -0.56, 0.92)))], _a)
-FACE = Keys([(k_(0.40), {}), (k_(0.60), dict(lid=0.30, low=0.20, brow=-26)), (k_(1.50), {}), (k_(1.74), dict(mouth=0.35, lid=0.15)), (k_(2.10), dict(lid=0.42, low=0.38, brow=-32, mouth=0.10)), (k_(2.62), dict(lid=0.62, low=0.45)), (k_(3.20), dict(lid=0.80, low=0.50, mouth=0.28)), (k_(REL - 0.34), dict(lid=0.92, low=0.55, mouth=0.42)), (k_(REL - 0.20), dict(lid=0.12, low=0.15, mouth=0.05, brow=16, browz=0.03, wide=0.5), pop), (k_(REL), {}), (k_(REL + 0.14), dict(lid=0.0, low=0.0, mouth=0.35, wide=1.5, brow=28, browz=0.06), pop), (k_(REL + 0.9), dict(mouth=0.75)), (k_(5.45), dict(mouth=1.0, wide=1.3, brow=34)), (k_(SNAP), {})], _f)
+             (k_(REL + 0.22), dict(L=(0.47, 0.12, 0.98), R=(0.51, -0.12, 0.98)), brake), (F.LET_GO, dict(L=(0.45, 0.17, 1.02), R=(0.43, -0.19, 1.02))), (F.LET_GO + 0.28, dict(L=(0.30, 0.54, 1.16), R=(0.14, -0.57, 1.14), eL=(0, 1, -0.3), eR=(0, -1, -0.3)), pop), (k_(5.32), dict(L=(0.18, 0.60, 1.13), R=(-0.06, -0.54, 0.62))), (k_(SNAP), dict(L=(0.12, 0.62, 1.12), R=(-0.04, -0.60, 0.62)))], _a)
+FACE = Keys([(k_(0.40), {}), (k_(0.60), dict(lid=0.30, low=0.20, brow=-26)), (k_(1.50), {}), (k_(1.74), dict(mouth=0.35, lid=0.15)), (k_(2.10), dict(lid=0.42, low=0.38, brow=-32, mouth=0.10)), (k_(2.62), dict(lid=0.62, low=0.45)), (k_(3.20), dict(lid=0.80, low=0.50, mouth=0.28)), (k_(REL - 0.34), dict(lid=0.92, low=0.55, mouth=0.42)), (k_(REL - 0.20), dict(lid=0.12, low=0.15, mouth=0.05, brow=16, browz=0.03, wide=0.5), pop), (k_(REL), {}), (k_(REL + 0.14), dict(lid=0.0, low=0.0, mouth=0.35, wide=1.5, brow=28, browz=0.06), pop), (k_(REL + 0.9), dict(mouth=0.75)), (k_(5.35), dict(mouth=1.0, wide=1.3, brow=34)), (k_(SNAP), {})], _f)
 class Joined:
     """the old track until M3, then the new one"""
     def __init__(s, old, new): s.old, s.new, s.k = old, new, old.k
@@ -171,6 +171,18 @@ def flutter(k, T_):
         low = np.clip((0.24 - w[:, 2]) / 0.26, 0, 1); s = np.sign(w[:, 1]) * np.clip(np.abs(w[:, 1]) / 0.12, 0, 1); w[:, 2] -= u * 0.050 * low; w[:, 1] += u * (0.022 * s * low + 0.017 * low * np.sin(t * 31 + w[:, 2] * 26 + 1.5 * s)); w[:, 2] += u * 0.013 * low * np.sin(t * 37 + w[:, 1] * 22); I = np.linalg.inv(M); o.data.vertices.foreach_set("co", (w @ I[:3, :3].T + I[:3, 3]).ravel()); o.data.update()
 
 
+def scream(T_):
+    """0 = as before, 1 = he looks at us and screams: mouth big and dark, the visor no longer mirrors his white suit in front of it. Starts after picture 97"""
+    return up(T_, M3 + 4.10, M3 + 5.20)
+
+
+_glass = []
+def clear_glass(T_):
+    if not _glass: _glass.extend((n, i, n.inputs[i].default_value) for n in K._m["visor"].node_tree.nodes if n.type == "MATH" and n.operation == "MULTIPLY_ADD" for i in (1, 2))
+    u = scream(T_)
+    for j, (n, i, v) in enumerate(_glass): n.inputs[i].default_value = v * (1 - u * (0.45 if j < 2 else 0.94))      # first pair: the gold film, second: the mirror
+
+
 def tuck2(k, T_):
     """hair, beard, mouth stay inside the glass, the open mouth in front of the beard (film_moon.tuck puts both on the same ball). Until mo2 it is the old one"""
     u = up(T_, Y, Y + 0.12)
@@ -180,6 +192,8 @@ def tuck2(k, T_):
         n_ = o.data.materials[0].name[5:]
         if n_ not in far: continue
         M = np.array(C @ o.matrix_basis); n = len(o.data.vertices); v = np.empty(n * 3); o.data.vertices.foreach_get("co", v); v = v.reshape(-1, 3); w = v @ M[:3, :3].T + M[:3, 3]
+        if n_ == "mouth" and scream(T_) > 0:
+            md = K.mat("mouth2", "#4a1214", 0.8, vary=0, bevel=0, spec=0.05); a_, b_ = K.srgb("#4a1214")[:3], K.srgb("#160304")[:3]; [setattr(q.inputs["Base Color"], "default_value", (*mix(tuple(a_), tuple(b_), scream(T_)), 1)) for q in md.node_tree.nodes if q.type == "BSDF_PRINCIPLED"]; o.data.materials[0] = md; g_ = scream(T_); c = w.mean(0); w = c + (w - c) * [1, 1 + 0.26 * g_, 1 + 0.30 * g_]
         if n_ == "mouth": c = w.mean(0); w = c + (w - c) * [1 + 1.2 * u, 1 + 0.25 * u, 1 + 0.30 * u] + [0.05 * u, 0, 0.042 * u]
         if n_ == "tongue": w = w + [0.01 * u, 0, 0.034 * u]
         if n_ == "teeth": w = w + [0.012 * u, 0, 0.075 * u]
@@ -202,7 +216,7 @@ class Take:
         t = T_ - M3; h = 0.25 / FPS if float(i).is_integer() else 1e-5; q = W(T_) - Y; gone = T_ > Y and q > Q1 + 1.15
         if gone: s.him.hide()
         else:
-            s.him.set(F.pose(T_), root(T_)); flutter(s.him.k, T_); tuck2(s.him.k, T_)
+            s.him.set(F.pose(T_), root(T_)); flutter(s.him.k, T_); tuck2(s.him.k, T_); clear_glass(T_)
             if T_ > M3 + 1.9: r = s.him.k.root; move(r, i, root(T_ - h), root(T_ + h), root(T_)); r.scale = (G3,) * 3
         move(s.rv, i, rock(T_ - h) @ s.rv0, rock(T_ + h) @ s.rv0, rock(T_) @ s.rv0)
         if T_ > Y and q > Q1 + 1.0: s.ank.root.animation_data_clear(); s.ank.root.location = (0, 0, -9)

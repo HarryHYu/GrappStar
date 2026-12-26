@@ -40,7 +40,21 @@ def draw(t, im, m):
 
 
 def bu2b_launcher(t, im, m): return draw(t + B2, im, m)
-def bu3b_drop(t, im, m): return draw(t + B3, im, m)
+def no_earth(im, t):
+    """a few rows of the Earth look over the hill at the very top edge (pictures 96 to 105 on the right, 120 to 143 in the middle) and look like a picture error: black there, only above the edge of the hill"""
+    if t < 95.5 / 24: return im
+    import numpy as np
+    W, H = im.size; n = max(3, round(14 * H / 1080)); a = np.array(im.convert("RGB")); q = a[:n].astype(int); c = q.max(2) - q.min(2); x = np.where((c > 18).any(0))[0]
+    if len(x) == 0: return im
+    e = round(14 * H / 1080); x0, x1 = max(0, x.min() - e), min(W, x.max() + e + 1); g = q[:, x0:x1]; w = g[..., 0] - g[..., 2]; hill = (w > 1) & (w < 26) & (g.max(2) > 70)      # the hill is a warm grey, clouds and sea are bluish
+    top = np.array([n - int(np.argmin(np.r_[hill[::-1, k], False])) for k in range(x1 - x0)]); k = max(1, round(9 * H / 1080)); pad = np.pad(top, k, mode="edge"); top = np.array([int(np.median(pad[j:j + 2 * k + 1])) for j in range(x1 - x0)])      # first row of the hill in each column
+    for j, b in enumerate(top):
+        if b > 0: a[:b, x0 + j] = 0; a[b - 1, x0 + j] = a[b, x0 + j] * 0.35 if b < n else 0
+    from PIL import Image
+    return Image.fromarray(a)
+
+
+def bu3b_drop(t, im, m): return draw(t + B3, no_earth(im, t), m)
 
 
 def test():

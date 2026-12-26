@@ -158,7 +158,7 @@ def guy(outfit, pose=None, root=None, name="guy"):
     k.lathe([(0.10, -0.06), (0.10, 0.06)], skin, H, 8); k.ball((0.232, 0.225, 0.262), skin, H @ T(0, 0, 0.265), 2, 0.018); k.ball((0.070, 0.074, 0.064), C["nose"], H @ T(0.262, 0, 0.232), 2, 0.03)
     for sg in (1, -1): k.ball((0.035, 0.03, 0.055), skin, H @ T(0.0, sg * 0.235, 0.27), 1, 0.02)
     G = Vector(p["gaze"]).normalized(); re = 0.083 * (1 + 0.16 * p["wide"])
-    pf = max(p["puff"], 0.0); w = min(pf / 0.5, 1.0); w = w * w * (3 - 2 * w); fit = 1.0 if p["fit"] else w; lids = ((p["lid"] - w * max(p["lid"] - 0.50, 0), 1), (p["low"] - w * max(p["low"] - 0.20, 0), -1))      # puffed cheeks: everything comes and goes with pf, nothing is switched
+    pf = max(p["puff"], 0.0); w = min(pf / 0.5, 1.0); w = w * w * (3 - 2 * w); fit = max(float(p["fit"]), w); lids = ((p["lid"] - w * max(p["lid"] - 0.50, 0), 1), (p["low"] - w * max(p["low"] - 0.20, 0), -1))      # puffed cheeks: everything comes and goes with pf, nothing is switched
     for sg in (1, -1):
         c = Vector((0.186, sg * 0.088, 0.332)); g = (G + Vector((0, -sg * (0.05 + p["cross"]), 0))).normalized(); k.eyeball(re, C["white"], H @ T(*c)); q = 1 - 0.30 * p["wide"]
         for r_, a_, m_ in ((1.010, 35 * q, "iris"), (1.022, 20 * q, "black")): k.cap(re * r_, a_, C[m_], (0, 0, 0), g).matrix_basis = H @ T(*c) @ g.to_track_quat("Z", "Y").to_matrix().to_4x4()

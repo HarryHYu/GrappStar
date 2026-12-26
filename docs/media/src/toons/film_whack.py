@@ -176,7 +176,7 @@ class Furrow:
         s.done = far; k = np.clip((far - s.s) / 0.06 + 0.5, 0, 1) if far > 0 else 0.0; z = s.z.copy(); z[s.i] += (s.dz * k).astype(np.float32); s.co[:, 2] = z; s.me.vertices.foreach_set("co", s.co.ravel()); s.me.update()
 
 
-@shot("mo6_whack", ev=0.15, noise=0.05, spp=14, quick=[(134, 144, 4), (145, 162, 8), (179, 196, 8), (197, 250, 4)])
+@shot("mo6_whack", ev=0.15, noise=0.05, spp=12, quick=[(134, 144, 4), (145, 154, 8), (155, 162, 4), (179, 185, 8), (186, 250, 4)])
 def mo6_whack(o):
     quick(); G = SIZE
     land = Land(MOON, seed=9, tracks=(), near=(6.6, 1.9), step=0.011, craters=[(1.5, 5.2, 1.1, 0.20), (-2.6, 3.4, 0.7, 0.13), (-1.1, -1.55, 0.22, 0.035), (7.5, 4.6, 1.3, 0.24), (-7.0, 9.0, 2.2, 0.36), (3.0, 16.0, 3.0, 0.5)])
@@ -259,7 +259,7 @@ def mo6_whack(o):
         if go < 1: p = {k_: mix(hold.get(k_, v), v, go) if k_ in hold else v for k_, v in p.items()}
         w_ = up(t, 10.25, 10.62)
         if w_ > 0:
-            a = after(t); a["fR"] = leg(t)
+            a = blink(after(t), t, (10.75, 11.74), 0.20); a["fR"] = leg(t); a["hip"] = (a["hip"][0], a["hip"][1], a["hip"][2] + 0.010 * math.sin((t - 10.6) * 4.6)); a["R"] = (a["R"][0], a["R"][1], a["R"][2] + 0.022 * math.sin((t - 11.5) * 11) * up(t, 11.5, 11.65))
             if w_ >= 1: return rest_root, a
             m0 = r; q0, q1 = m0.to_quaternion(), rest_root.to_quaternion()
             body0 = m0 @ Vector((0, 0, 0.75)); body1 = rest_root @ Vector((-0.55, 0, 0.45)); rot = q0.slerp(q1, w_).to_matrix().to_4x4(); c = body0.lerp(body1, w_)
@@ -329,7 +329,7 @@ def mo6_whack(o):
             f = follow_(t); u = up(t, T_BLOW, T_BLOW + 0.50, brake); z_ = up(t, 10.0, 11.0)
             tgt1 = Vector((f.x, f.y, max(0.42, f.z * 0.7 + 0.22))).lerp(Vector((xf - 0.12, yf, 0.34)), z_); loc1 = Vector((f.x * 0.86 - 0.2, -4.5 + f.y * 0.5, 1.15)).lerp(Vector((xf - 0.5, yf - 3.3, 1.55)), z_)
             loc, tgt, lens = loc.lerp(loc1, u), tgt.lerp(tgt1, u), lens + (40 - lens) * u + 7 * z_
-        sh = np.array(quake(t, T_BLOW, 0.055, 0.45)) + np.array(quake(t, flight_t(at.landed), 0.040, 0.40, 2)) + np.array(quake(t, flight_t(t2), 0.020, 0.30, 4))
+        sh = np.array(quake(t, T_BLOW, 0.042, 0.45)) + np.array(quake(t, flight_t(at.landed), 0.040, 0.40, 2)) + np.array(quake(t, flight_t(t2), 0.020, 0.30, 4))
         s_ = Vector(sh); put(cam, loc + s_, tgt + s_ * 1.6, lens, 9.0)
 
     def fr(i):

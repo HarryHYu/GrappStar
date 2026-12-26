@@ -1,6 +1,6 @@
 # What happens when, for the sound
 
-Seconds inside the shot, as built (not as planned). Starts of the shots: timeline.py. "(open)" = the scene may still move a little.
+Seconds inside the shot, as built (not as planned). Starts of the shots: timeline.py.
 Silences that must stay: after Spirit's eye closes; the whole of mo2, mo3, mo4 except his own breath; before the thunk (ea5); before the bonk (mo5); before the last whack (en4).
 
 | Shot | Times |
@@ -14,7 +14,7 @@ Silences that must stay: after Spirit's eye closes; the whole of mo2, mo3, mo4 e
 | pi2_throw | whoosh 0.36, 1.02, 1.40, 1.71; lets go 1.75; rope runs over the bow 1.75-3.65; SPLASH 3.05; water jet 3.35-4.25; drops 3.5-4.3 |
 | pi3_pull | rope tight 0.62 (twang to 1.3); lurch and spray 0.72; sits 1.60; pulls 2.05, 2.67, 3.29, 3.91; eyebrow 4.25-4.40; flight into the eye 4.33-5.79, black |
 | ca1_cart | black to 0.17, flight out to 1.62; swings back 1.9-2.3; whoosh 2.62; THUD off screen 3.08; rope tight 3.62; scrapes 3.62-6.02, a pull every 0.44; SNAG 6.02; tugs 6.55, 6.89; cart creaks 7.1-7.55; CART JERKS 7.55, stops 7.72; hat hangs in the air 7.57-8.21; arm rows 7.6-8.4; foot down 8.5; HAT LANDS 8.61; embarrassed look 9.6; grin 9.86; flight in 10.33-11.79 |
-| mo1_noair (open) | silence 0-6.30; helmet PLOP 6.30; breath out 6.32; second breath 7.04-7.3; long sigh to 7.75; then only his breath; bends down, grunt 9.12; lands after a hop 10.02 |
+| mo1_noair | silence 0-6.30; helmet PLOP 6.30; breath out 6.32; second breath 7.04-7.3; long sigh to 7.75; then only his breath; bends down, grunt 9.12; lands after a hop 10.02 |
 | mo2_throw | swings from 0; throws 1.50 (breath of effort); anchor lands 3.20 with NO sound (he holds his breath); pulls with a puff 3.43, 3.89, 4.35, 4.73, 5.05, 5.35; turns to the camera 5.70, breath stops |
 | mo3_yank | steps 0.98, 1.38; breath in 1.60-2.12; YANK, shout 2.60, then sudden silence with the slow motion 2.62; lets go 3.32; anchor passes 4.35; looks at us 5.55 (tiny "oh"); full speed 7.35-7.65; out of the picture 8.2; then total silence |
 | mo4_empty | silent |
@@ -25,7 +25,7 @@ Silences that must stay: after Spirit's eye closes; the whole of mo2, mo3, mo4 e
 | ea2_aim | tap 1.45; line grows 1.95-2.85; strip is checked 3.05-4.55, 13 rows, one tick every 0.115 s, red ones at 3.51, 3.86, 4.09; cut 5.70; camera nods, small servo 6.35-7.55 |
 | ea3_shot | gears turn, springs stretch 0.25-3.95; silence; cut 4.45; hook lets go 5.25; slow motion shot 5.25-7.15; dart leaves the rail 7.15; rope whirrs 7.15-9.0 |
 | ea4_flight | whoosh 0.0 (fast to 0.55, then deep slow air); rush into the lens 2.9-3.45; black, silent 3.45-3.63; camera on, click and buzz 3.64; map slides in 4.02-4.32; pings 4.05-6.6 (times "s" in flight_map.json, each lands 0.52 s later); air louder 5.8-6.9; knock and noise 6.9-7.0 |
-| ea5_flip (open after 5.3) | whoosh 0.17; hard hit 0.30; nose down 1.2; slap 1.35; small knock 1.6; SILENCE 2.0-3.2 (cricket?); twitch 3.22-3.36; pause; motor strains 3.8-5.05; tips over 5.05-5.35; thump 5.35; rocking knocks 5.35-5.9; leg folds 5.75-6.55, click 6.55; arm motors 6.7-7.45 |
+| ea5_flip | whoosh 0.17; hard hit 0.30; nose down 1.2; slap 1.35; small knock 1.6; SILENCE 2.0-3.2 (cricket?); twitch 3.22-3.36; pause; motor strains 3.8-5.05; tips over 5.05-5.29; thump 5.29; rocking knocks 5.81, 6.27, 6.46; leg folds 6.21-6.92, click 6.92; arm motors 7.06-7.75; settles 7.34 |
 | ea6_drill | slice of ground sinks away 0.35-1.55; arm motor 1.70-2.75; TOUCH 2.75; arms push, dart stands up 3.00-5.05, small clunk 5.05; drill motors start 5.60; scraping and slipping 5.6-7.4; BITE 7.42; rope tugs 6.35 (finds nothing), 7.42, 8.49, 9.56, 10.63, 11.70, 12.77, 13.84, 14.91, 15.98; motors slow down from 16.05; STOP, flat on the ground 16.75; rope tightens 17.25; HARD PULL that holds 17.75 |
 | ea7_pull | winch 0.0-9.35; rope tight, twang 2.10; creaking, rising 2.1-4.2; wheels start 3.10; breaks loose 4.20; front wheels over the edge about 5.8-6.2; stands 9.35 |
 | ea8_up | rope goes loose 0.05-0.55; drills turn back 0.30-3.05; stands free on its tips 3.05; arms fold 3.12-4.20; body lands softly 3.80; rope tightens 4.22-4.47; dart begins to slide 4.38 |

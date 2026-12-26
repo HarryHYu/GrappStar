@@ -15,7 +15,7 @@ Page of a PIA number: `https://photojournal.jpl.nasa.gov/catalog/NUMBER` (leads 
 | KSC-03pd0787 | sp2 | Spirit's driving test, 21 March 2003. **Changed:** cut so that heads are outside, two faces in the lower edge blurred | NASA/KSC |
 | PIA17760 | sp3 | View to the south from the top of Husband Hill, October 2005 | NASA/JPL-Caltech/Cornell Univ. |
 | PIA11990 | sp3 | Its own tracks, day 1,871 (8 April 2009) | NASA/JPL-Caltech |
-| PIA07997 | sp3 | Sunset, day 489 (19 May 2005). The day counter is hidden here, because the sunset is older than the tracks before it | NASA/JPL/Texas A&M/Cornell |
+| PIA07997 | sp3 | Sunset, day 489 (19 May 2005). The day counter is hidden here, because the sunset is older than the tracks before it. In the film the sun is moved down until it is gone (marked "edited") | NASA/JPL/Texas A&M/Cornell |
 | PIA12002 | sp4 | It slips, day 1,889 (26 April 2009) | NASA/JPL-Caltech |
 | PIA12007 | sp4, sp5 | The same view ten days on, wheels dug in, day 1,899 (6 May 2009). In sp5 light, shadows, crumbs, dust and cold are recreated | NASA/JPL-Caltech |
 | PIA12102 | sp4 | Under its own belly, day 1,925 (2 June 2009), turned level | NASA/JPL/USGS |

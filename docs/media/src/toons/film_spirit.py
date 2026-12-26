@@ -201,10 +201,26 @@ def sp2_made(o):
     return fr
 
 
+class Sunset:
+    """the photo of the sunset, with one thing changed: the sun goes down, behind the same flat line that already cuts it in the photo (the writing says "edited")"""
+    X, Y, R_, LINE = 1421, 1586, 17, 1595                                                        # the sun in PIA07997, in its pixels
+    def __init__(s, o):
+        s.p = Photo("PIA07997", o); im = s.p.lv[0]; x0, y0, x1, y1 = s.box = (s.X - s.R_, s.Y - s.R_, s.X + s.R_, s.Y + 2 * s.R_)
+        q = np.asarray(im.crop(s.box), np.float32); l = np.asarray(im.crop((x0 - 6, y0, x0, y1)), np.float32).mean(1); r = np.asarray(im.crop((x1, y0, x1 + 6, y1)), np.float32).mean(1); u = (np.arange(x1 - x0) / (x1 - x0 - 1))[None, :, None]; sky = l[:, None] * (1 - u) + r[:, None] * u
+        yy, xx = np.mgrid[y0:y1, x0:x1]; m = np.clip((s.R_ - np.hypot(xx - s.X, yy - s.Y)) / 3.0, 0, 1)[..., None]; s.sky = q * (1 - m) + sky * m; s.sun = q - s.sky; s.full = im
+    def at(s, down, *a):
+        """down = how far the sun has sunk, pixels of the photo"""
+        h = s.sun.shape[0]; k = int(math.floor(down)); f = down - k; move = lambda n: np.concatenate([np.zeros_like(s.sun[:n]), s.sun[:h - n]]) if n else s.sun
+        sun = move(k) * (1 - f) + move(k + 1) * f; yy = np.arange(s.box[1], s.box[3]); sun = sun * np.clip(s.LINE + 0.5 - yy, 0, 1)[:, None, None]
+        im = s.full.copy(); im.paste(Image.fromarray(np.clip(s.sky + sun + 0.5, 0, 255).astype(np.uint8)), s.box[:2]); n = len(s.p.lv); s.p.lv = [im]
+        while len(s.p.lv) < n: s.p.lv.append(s.p.lv[-1].reduce(2))                                 # the small copies too, so that previews show the same
+        return s.p.at(*a)
+
+
 @shot("sp3_happy", spp=8, ev=0.1, blur=True, noise=0.1)
 def sp3_happy(o):
     """it drives: ahead, back over its own tracks (both recreated), the hills, real tracks, the blue sunset"""
-    e = Eye(o); hill, trk, sun = Photo("PIA17760", o), Photo("PIA11990", o, crop=(12, 6, 1012, 1010), feather=60), Photo("PIA07997", o)
+    e = Eye(o); hill, trk, sun = Photo("PIA17760", o), Photo("PIA11990", o, crop=(12, 6, 1012, 1010), feather=60), Sunset(o)
     m = mars(0.0); Q.mars_air(-62, 38, 3.8); cam = E.camera((0, 0, 1), (1, 0, 0.5), 24); cam.data.dof.use_dof = False; cam.data.clip_start = 0.003
     def place(t):
         x, y, r = drive(t, 1.0, 2.0)
@@ -216,7 +232,8 @@ def sp3_happy(o):
         if t < 3.3: moving(cam, i, lambda q: place(max(q, 2.1) if t >= 2.1 else min(q, 2.0999)) @ look_); a = calm(frame(at=i))
         elif t < 4.6: s = t - 3.3; a = hill.at(1100 + 150 * s + x * 1500, 575 + y * 1700, 1900 - 20 * s, r)
         elif t < 5.7: s = t - 4.6; a = grey(trk.at(500 + x * 800, 385 + y * 1100 + 20 * s, 985 + 45 * s, r), (1.03, 1.0, 0.96))
-        else: s = t - 5.7; a = sun.at(1300 + 14 * s, 1345 + 8 * s, 2000 - 60 * s) * np.float32(0.88)
+        else:
+            s = t - 5.7; u = lin(s / 3.3); u = 0.5 * u + 0.5 * soft(u); a = sun.at(21 * lin((s - 0.5) / 2.5), 1300 + 100 * u, 1345 + 135 * u, 2000 - 640 * u) * np.float32(0.88)        # a slow push forward, and the sun goes down
         d = min(abs(t - q) for q in (2.1, 3.3, 4.6)); lid = 1 - max(0, 1 - abs(t - 5.70) / 0.17); return e.see(a, i, lid=lin(lid), dark=0.55 * max(0, 1 - d / 0.06))
     return fr
 

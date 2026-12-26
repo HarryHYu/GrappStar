@@ -44,6 +44,7 @@ def draw(t, im, m):
         s = max([B.shine(t, p) for p in draw.q] or [0])
         if s > 0.02 and m["glint"][2] > 0: im = O.glint(im, m["glint"][0], m["glint"][1], s)
     for k in L: im = label(im, k, t, m)
+    im = O.tag(im, "THE LAUNCHER", soft((t - B2 - 1.2) / 0.4) * (1 - soft((t - B3) / 0.25)))
     old = O.B3; O.B3 = B3
     try: return O.title(im, t)
     finally: O.B3 = old

@@ -131,9 +131,11 @@ class Rover:
                 l = math.hypot(x1 - x0, h1 - h0); u, v = (x1 - x0) / l * 8, (h1 - h0) / l * 8; _prism(b, [(x0 - v, h0 + u), (x0 + v, h0 - u), (x1 + v, h1 - u), (x1 - v, h1 + u)], z0, z1, Q, 2.0)
             for x in (-268.0, -88.0, 92.0): _prism(b, [(x - 10, 58), (x + 10, 58), (x + 10, 118), (x - 10, 118)], z0, z1, Q, 2.0); b.cyl((x, y + sd * 146, R_ / BIG), (x, y + sd * 192, R_ / BIG), 10, Q)
         if SOLAR:                                                            # the deck behind the launcher carries solar cells, as on a real rover
-            C = G.plain("rover_cell", (0.010, 0.022, 0.085, 1), 0.20, 0.0, coat=0.6, bev=0.0004); A = G.plain("rover_cellframe", (0.42, 0.43, 0.45, 1), 0.35, 0.3, bev=0.0004, metal_=0.8); x0, x1, w_, n, k = -336.0, 0.0, 146.0, 9, 8; b.box((x0, y - w_, 141.5), (x1, y + w_, 142.6), A, 0.4); cx, cy = (x1 - x0 - 4) / n, (2 * w_ - 4) / k
+            C = G.plain("rover_cell", (0.010, 0.022, 0.085, 1), 0.20, 0.0, coat=0.6, bev=0.0004); A = G.plain("rover_cellframe", (0.42, 0.43, 0.45, 1), 0.35, 0.3, bev=0.0004, metal_=0.8); x0, x1, w_, n, k = -336.0, 0.0, 146.0, 9, 8; b.box((x0, y - w_, 141.5), (x1, y + w_, 142.6), A, 0); cx, cy = (x1 - x0 - 4) / n, (2 * w_ - 4) / k
             for i in range(n):
-                for j in range(k): b.box((x0 + 2 + i * cx + 0.8, y - w_ + 2 + j * cy + 0.8, 142.3), (x0 + 2 + (i + 1) * cx - 0.8, y - w_ + 2 + (j + 1) * cy - 0.8, 143.1), C, 0.3)
+                for j in range(k): b.box((x0 + 2 + i * cx + 0.8, y - w_ + 2 + j * cy + 0.8, 142.3), (x0 + 2 + (i + 1) * cx - 0.8, y - w_ + 2 + (j + 1) * cy - 0.8, 143.1), C, 0)      # no round edges: they make every cell bulge like a cushion
+            for j in range(k):
+                for q in (0.27, 0.73): b.box((x0 + 3, y - w_ + 2 + (j + q) * cy - 0.45, 142.9), (x1 - 3, y - w_ + 2 + (j + q) * cy + 0.45, 143.16), A, 0)      # the two thin silver lines of every cell
         s.body = b.make("rover_body", col, s.root); s.body.matrix_basis = D.mat(T((FRONT, MIDY, 0)) @ np.diag([BIG, BIG, BIG, 1.0]) @ T((-FRONT, -MIDY, 0))); s.wheels = []; w = 26.0; r0 = R_ / BIG
         prof = np.array([(48, -w + 4), (50, -w), (60, -w), (65.5, -w + 3), (68, -w + 8), (68, w - 8), (65.5, w - 3), (60, w), (50, w), (48, w - 4), (46, 4), (46, -4), (48, -w + 4)]); seg = 56; t = np.arange(seg) / seg * 2 * math.pi
         V = np.array([(q * math.cos(a), h, q * math.sin(a)) for a in t for q, h in prof]); m = len(prof); F = [[i * m + j, i * m + j + 1, ((i + 1) % seg) * m + j + 1, ((i + 1) % seg) * m + j] for i in range(seg) for j in range(m - 1)]

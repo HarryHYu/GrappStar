@@ -115,6 +115,7 @@ class Man(Actor):
         d = s.lag.at(t) if s.lag else np.zeros(8); B, H = head_of(p); I = (root @ H).to_3x3().normalized().inverted(); q = I @ Vector(d[:3]); cl = lambda v, m: m * math.tanh(v / m); hm = T(0, 0, cl(max(q.z, 0) * 0.5, 0.10) + p.get("hl", 0)) @ R("Z", cl(d[6] * 160, 24) + p.get("hz", 0)) @ R("Y", cl(-q.x * 190 - d[7] * 90, 22) + p.get("hy", 0)) @ R("X", cl(q.y * 190, 20) + p.get("hx", 0)); o1, o2 = K.tricorn, K.strawhat; pv = T(0, 0, 0.02)
         wrap = lambda f: (lambda k, M: f(k, M @ pv @ hm @ pv.inverted()))
         K.tricorn, K.strawhat = wrap(o1), wrap(o2)
+        p = {**p, "brim": (cl(-q.x * 190 - d[7] * 90, 22) + p.get("hy", 0), cl(max(q.z, 0) * 0.5, 0.10) + p.get("hl", 0))}
         try: Actor.set(s, p, root)
         finally: K.tricorn, K.strawhat = o1, o2
         k = s.k; hair = K.colours()["hair"]; mine = [o for o in k.parts if o.data.materials and o.data.materials[0] == hair]
@@ -123,11 +124,6 @@ class Man(Actor):
         sm = p.get("smile", 0); tips = [o for o in mine if len(o.data.vertices) == 30]
         for o, sg, out in zip(tips, (1, 1, -1, -1), (0, 1, 0, 1)):
             if sm: c = T(0.262, sg * 0.05, 0.17); o.matrix_basis = H @ c @ R("X", sg * (13 + 9 * out) * sm) @ c.inverted() @ H.inverted() @ o.matrix_basis
-        if p["puff"]:                                                      # cheeks grow, and he keeps his moustache
-            for o in k.parts:
-                if o.data.materials and o.data.materials[0].name == "toon_cheek": o.matrix_basis = o.matrix_basis @ S(0.62 + 0.45 * p["puff"])
-            z = 0.012 + 0.02 * p["puff"]
-            for sg in (1, -1): k.limb(H @ Vector((0.292, sg * 0.015, 0.180 + z)), H @ Vector((0.268, sg * 0.125, 0.165 + z)), 0.038, 0.032, hair, 6); k.limb(H @ Vector((0.270, sg * 0.120, 0.165 + z)), H @ Vector((0.232, sg * 0.200, 0.215 + z)), 0.032, 0.010, hair, 6)
         if s.outfit == "pirate":                                           # the tails of the coat swing
             w = (root @ B).to_3x3().normalized().inverted() @ Vector(d[3:6]); w = Vector((cl(w.x * 1.1, 0.10), cl(w.y * 1.1, 0.10), 0)); IB = B.inverted()
             for o in k.parts[1:5]:
@@ -135,7 +131,7 @@ class Man(Actor):
                 for v in o.data.vertices:
                     q = M @ v.co
                     if q.z < 0.02: u = (0.02 - q.z) / 0.22; q += w * u * u + Vector((q.x, q.y, 0)) * 0.10 * u * u; v.co = Mi @ q
-        if s.outfit == "farmer":                                           # his hair is an open shell: close it towards the face, or one looks into the dark inside
+        if s.outfit == "farmer" or p.get("fit"):                                           # his hair is an open shell: close it towards the face, or one looks into the dark inside
             v, f = [], []
             for sg in (1, -1):
                 o = len(v)

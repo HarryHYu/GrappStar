@@ -146,4 +146,9 @@ def got_up(im, a):
     return text(text(im, 0.5, 0.835, "1,409 of 1,410 simulated landings got up again.", 58, a, "ms"), 0.5, 0.890, "on smooth ground", 38, a, "ms", bold=False)
 
 
-def ea5b_flip(t, im, marks): return got_up(text(im, 0.5, 0.165, "What if it lands on its back?", 76, soft((t - 0.10) / 0.2) * (1 - soft((t - 4.0) / 0.2)), "ms"), soft((t - 5.80) / 0.2))
+def push(t, im):
+    """the slow push while the camera stands still (2.0 to 5.0 s): without it 2.0 to 3.2 s would be one frozen picture"""
+    z = 1 + 0.12 * (soft((t - 2.0) / 1.3) - soft((t - 3.85) / 1.15)) if t >= 2.0 else 1.0
+    if z < 1.0001: return im
+    W, H = im.size; x, y = 0.54 * W * (1 - 1 / z), 0.60 * H * (1 - 1 / z); return im.resize((W, H), Image.LANCZOS, box=(x, y, x + W / z, y + H / z))
+def ea5b_flip(t, im, marks): return got_up(text(push(t, im), 0.5, 0.165, "What if it lands on its back?", 76, soft((t - 0.10) / 0.2) * (1 - soft((t - 4.0) / 0.2)), "ms"), soft((t - 5.80) / 0.2))

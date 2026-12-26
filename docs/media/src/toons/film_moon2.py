@@ -243,6 +243,7 @@ class World2:
         g = np.random.default_rng(77); src = []; mr = Q.dust(False, True)                                   # stones along the way the anchor flies (nothing of them is in the pictures before)
         for i in range(6): q = E.ico(3, 160 + i, 0.16, 0.7); q = E.obj("rk2", E.mesh("rk2", *q, mr, smooth=0), "ENV"); q.data.shade_smooth(); src.append(q)
         k = 2600; a, w = 5 + 150 * g.random(k) ** 0.8, g.normal(0, 1, k); w = w * (3.5 + 0.10 * a); x = a * DIR.x - w * DIR.y; y = a * DIR.y + w * DIR.x; sz = (0.03 ** -1.7 + g.random(k) * (0.55 ** -1.7 - 0.03 ** -1.7)) ** (-1 / 1.7); E.scatter("rocks2", src, np.c_[x, y, m.z(x, y, False) + sz * 0.12], g.uniform(0, 6.283, (k, 3)) * [0.2, 0.2, 1], sz, g.integers(0, 6, k))
+        far = [E.obj("rk3", q.data, "ENV") for q in src]; ok = np.argwhere((d > 172) & (d < 1100)).ravel(); ja = np.argwhere(np.abs(np.degrees((az - AZ + math.pi) % (2 * math.pi) - math.pi)) < 48).ravel(); k = 1500; i_, j_ = g.choice(ok, k), g.choice(ja, k); sz = np.minimum((0.7 ** -1.9 + g.random(k) * (9.0 ** -1.9 - 0.7 ** -1.9)) ** (-1 / 1.9), 0.012 * d[i_] + 0.4); E.scatter("rocks3", far, p[i_, j_] + np.c_[np.zeros((k, 2)), sz * 0.1], g.uniform(0, 6.283, (k, 3)) * [0.2, 0.2, 1], sz, g.integers(0, 6, k))      # boulders on the hills behind, never in the first picture
     def height(s, n, th, az):
         """metres above the ball, and how bright (1 = like the ground at the rover)"""
         from mathutils import noise as Z
@@ -264,6 +265,7 @@ class World2:
         L = []
         for _ in range(2600): v = g.normal(size=3); v /= np.linalg.norm(v); r = 0.0095 * (1 - g.random()) ** (-1 / 1.75); L.append((min(r, 0.15), v))
         for _ in range(620): a, d = g.uniform(0, 6.283), 0.055 * (1.4 / 0.055) ** g.random(); r = d * 0.010 * (1 - 0.985 * g.random()) ** (-1 / 1.7); L.append((r, np.array([math.sin(d) * math.cos(a), math.sin(d) * math.sin(a), math.cos(d)])))
+        for _ in range(420): a, d = g.uniform(0, 6.283), 0.052 * (0.40 / 0.052) ** g.random(); r = min(d * 0.022 * (1 - 0.99 * g.random()) ** (-1 / 1.9), d * 0.16); L.append((r, np.array([math.sin(d) * math.cos(a), math.sin(d) * math.sin(a), math.cos(d)])))      # more of them where the camera climbs
         for r, c in sorted(L, key=lambda q: -q[0]):
             d = math.acos(max(-1, min(1, c[2])))
             if d - 1.3 * r < 0.045: continue                              # not on the old ground
@@ -286,7 +288,7 @@ class Way:
     def __init__(s, m):
         s.m = m; d = np.linspace(0, 520, 521); z = m.z(d * DIR.x, d * DIR.y, False); z = np.maximum.accumulate(np.convolve(np.pad(z, 12, "edge"), np.ones(25) / 25, "valid")); s.d, s.zg = d, np.where(d < 200, z, z[200]); s.last = z[200]
     def at(s, dist):
-        a = dist / RB; g = float(np.interp(dist, s.d, s.zg)) + 1.5 + 2.2 * soft(dist / 60); flat = g + dist ** 2 / (2 * RB) - C0; up_ = flat if dist < 60 else flat + (0.115 * RB - flat) * soft((a - 0.03) / 1.1); return CEN + (Vector((0, 0, 1)) * math.cos(a) + DIR * math.sin(a)) * (RB + up_)
+        a = dist / RB; g = float(np.interp(dist, s.d, s.zg)) + 1.5 + 2.2 * soft(dist / 60); n = lin((345 - dist) / 165); n = n * n * (3 - 2 * n); up_ = g + (dist ** 2 / (2 * RB) - C0) * n + 0.118 * RB * soft(a / 2.0); return CEN + (Vector((0, 0, 1)) * math.cos(a) + DIR * math.sin(a)) * (RB + up_)
 
 
 class Chase:
@@ -320,12 +322,12 @@ def mo4b_orbit(o):
         if t < 0.5: pass
         P, q, l = now; right, upw, fwd = [q @ Vector(v) for v in ((1, 0, 0), (0, 1, 0), (0, 0, -1))]; s = along(t); X = way.at(s); D_ = (X - P).length; px = lambda p, n: n * max((Vector(p) - P).dot(fwd), 0.01) * 36 / l / 1920          # n points of a full HD picture as a length at p
         # the anchor itself, then a dot
-        g = up(t, 2.9, 3.8); big = max(1.0, px(X, 230 - 170 * up(t, 2.5, 3.5)) / F.A)
+        g = up(t, 2.9, 3.8); big = max(1.0, px(X, 345 - 275 * up(t, 2.6, 3.6)) / F.A)
         if t < 0.45 or g >= 1: ank2.root.animation_data_clear(); ank2.root.location = (0, 0, -99999)
         else: M = lambda u: T(*way.at(along(u))) @ spin(u) @ S(F.A * big * (1 - 0.6 * g)) @ T(0, 0, -0.35); move(ank2.root, i, M(t - h), M(t + h), M(t)); ank2.root.scale = (F.A * big * (1 - 0.6 * g),) * 3
         drop("dot"); drop("line"); drop("arope")
         if 0.45 < t < 3.8:
-            r0 = X - DIR * 0.0; n = np.linspace(0, 1, 60); L = 1.45 * big; f = np.array([Vector(X) - DIR * (-0.16 * big) for _ in n]); w = np.minimum(n * 4, 1); W_ = 9 * t; f = np.array(X) + np.outer(0.14 * big + 0 * n, DIR) - np.outer(L * n, DIR) * 0.82 + np.outer(w * (0.15 + 0.10 * n) * np.sin(11 * n - W_) * big, (0, 0, 1)) + np.outer(w * 0.16 * np.sin(8 * n - 0.8 * W_ + 1) * big, (DIR.y, -DIR.x, 0)); K.rope(f, max(0.0052 * big, px(X, 1.6)) * (1 - 0.6 * g), "#f5b400", 6, "arope", 0); rr_ = bpy.data.objects["arope"]; move(rr_, i, T(*(way.at(along(t - h)) - X)), T(*(way.at(along(t + h)) - X)), Matrix())
+            r0 = X - DIR * 0.0; n = np.linspace(0, 1, 60); L = 0.95 * big; f = np.array([Vector(X) - DIR * (-0.16 * big) for _ in n]); w = np.minimum(n * 4, 1); W_ = 9 * t; f = np.array(X) + np.outer(0.14 * big + 0 * n, DIR) - np.outer(L * n, DIR) * 0.82 + np.outer(w * (0.10 + 0.07 * n) * np.sin(11 * n - W_) * big, (0, 0, 1)) + np.outer(w * 0.11 * np.sin(8 * n - 0.8 * W_ + 1) * big, (DIR.y, -DIR.x, 0)); K.rope(f, max(0.0042 * big, px(X, 1.6)) * (1 - 0.6 * g), "#f5b400", 6, "arope", 0); rr_ = bpy.data.objects["arope"]; move(rr_, i, T(*(way.at(along(t - h)) - X)), T(*(way.at(along(t + h)) - X)), Matrix())
         if g > 0: kk = K.Kit("dot", T(*X)); kk.ball(px(X, 9.5 * g), dotm, None, 3, 0); move(kk.root, i, T(*way.at(along(t - h))), T(*way.at(along(t + h))), T(*X))
         w = up(t, 3.2, 4.4)
         if w > 0:
@@ -337,10 +339,10 @@ def mo4b_orbit(o):
         # round window with the anchor in it, outside the ball beside the dot
         z = up(t, 6.3, 6.9, pop); rim.root.animation_data_clear(); rim.root.scale = (1e-6,) * 3; marks.clear();
         if z > 0.01:
-            y = np.array([0.845, 0.27]); near = 1.5; wd = 36 / l * near; p = P + fwd * near + right * ((y[0] - 0.5) * wd) + upw * ((0.5 - y[1]) * wd * 9 / 16); rr = 0.066 * wd * z; WM = lambda w: (lambda P_, q_, l_: Matrix.LocRotScale(P_ + q_ @ Vector(((y[0] - 0.5) * wd, (0.5 - y[1]) * wd * 9 / 16, -near)), q_, Vector((rr,) * 3)))(*w); move(rim.root, i, WM(ch.at(t - h)), WM(ch.at(t + h)), WM(now)); rim.root.scale = (rr,) * 3; lens.root.matrix_basis = R("X", 78) @ R("Y", 24) @ R("Z", 40) @ R("Y", 0) @ R("Z", 60 * t) @ S(1.35) @ T(0, 0, -0.40); marks["win"] = p
+            y = np.array([0.835, 0.29]); near = 1.5; wd = 36 / l * near; p = P + fwd * near + right * ((y[0] - 0.5) * wd) + upw * ((0.5 - y[1]) * wd * 9 / 16); rr = 0.088 * wd * z; WM = lambda w: (lambda P_, q_, l_: Matrix.LocRotScale(P_ + q_ @ Vector(((y[0] - 0.5) * wd, (0.5 - y[1]) * wd * 9 / 16, -near)), q_, Vector((rr,) * 3)))(*w); move(rim.root, i, WM(ch.at(t - h)), WM(ch.at(t + h)), WM(now)); rim.root.scale = (rr,) * 3; lens.root.matrix_basis = R("X", 78) @ R("Y", 24) @ R("Z", 40) @ R("Y", 0) @ R("Z", 60 * t) @ S(1.35) @ T(0, 0, -0.40); marks["win"] = p
         marks["dot"] = X; c.data.clip_start = 0.01
         for q_ in s_near: q_.hide_render = t > 5.0                          # stones that are smaller than a point of the picture only cost time
-    s_near = [bpy.data.objects[n] for n in ("rocks", "rocks2") if n in bpy.data.objects]; fr.marks = lambda i: dict(marks); return fr
+    s_near = [bpy.data.objects[n] for n in ("rocks", "rocks2", "rocks3") if n in bpy.data.objects]; fr.marks = lambda i: dict(marks); return fr
 
 
 def A_seen(P, q, l, X):

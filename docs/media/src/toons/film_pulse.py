@@ -145,13 +145,26 @@ HITS = 15.42                                                       # second of t
 
 
 def burst(pl):
-    """a small one where it goes into the soil: 30 clods and many crumbs, low, lying still before the shot ends. Drawn, only the fall follows gravity"""
-    B = []
-    for k, (n, up, lo, hi, y) in enumerate(((30, (1.15, 2.05), 0.0070, 0.0160, 0.036), (700, (0.80, 2.15), 0.0010, 0.0042, 0.034))):
-        q = np.random.default_rng(60 + k); b = O2.Falling(pl.d, pl.f, [(-0.066, -0.004)], (HITS, (HITS + 0.09) / 0.93), seed=70 + k, ride=0, jump=n, up=up); J = []
-        for p, v, z, t in b.J: w = q.uniform(0, 6.283); c = np.array([p[0] + y * math.cos(w), p[1] + y * math.sin(w)]); h = q.uniform(0.20, 0.95); J.append((np.r_[c, float(pl.f.z(*c)) + 0.004], np.array([h * math.cos(w), h * math.sin(w), q.uniform(*up)]), z, t))
-        b.J = J; b.size = lo + (hi - lo) * q.random(n) ** 1.7; B.append(b)
-    return B
+    """a thump where it goes into the soil: 26 dry clods and many crumbs, a low thrown-up edge round the nose; lying still before the shot ends, none in the direction of the stone. Drawn, only the fall follows gravity. The dust: haze() in over_pulse.py"""
+    n = G.N("dry_clod"); p = n.mm(); k = n.noise(p, 0.6, 4.0, 0.6); dry = n.finish(n.bsdf(base=n.mix(n.remap(k, 0.3, 0.7, 0, 1), G.srgb("#9a724c"), G.srgb("#c39c70")), rough=0.95, spec=0.15, normal=n.bump(k, 0.001, 0.8)))
+    soil, B, e = E.soil_mat, [], np.array([-0.066, -0.004]); E.soil_mat = lambda *a, **k: dry; o = pl.stone; lo_ = np.array([o.location.x - o.dimensions.x / 2, o.location.y - o.dimensions.y / 2]) - 0.05; hi_ = np.array([o.location.x + o.dimensions.x / 2 + 1.0, o.location.y + o.dimensions.y / 2]) + 0.05
+    try:
+        for k, (n, up, lo, hi, y) in enumerate(((26, (1.00, 1.75), 0.0065, 0.0145, 0.036), (600, (0.75, 1.85), 0.0010, 0.0038, 0.034))):
+            q = np.random.default_rng(60 + k); b = O2.Falling(pl.d, pl.f, [tuple(e)], (HITS, (HITS + 0.07) / 0.93), seed=70 + k, ride=0, jump=n, up=up); J = []
+            for _, _, z, t in b.J:
+                while True:
+                    w = q.uniform(0, 6.283); c = e + y * np.array([math.cos(w), math.sin(w)]); h = q.uniform(0.20, 0.90); v = np.array([h * math.cos(w), h * math.sin(w), q.uniform(*up)]); way = c + v[:2] * np.linspace(0, 0.50, 26)[:, None]
+                    if not ((way > lo_) & (way < hi_)).all(1).any(): break
+                J.append((np.r_[c, float(pl.f.z(*c)) + 0.004], v, z, t))
+            b.J = J; b.size = lo + (hi - lo) * q.random(n) ** 1.7; B.append(b)
+        q = np.random.default_rng(66); m = 150; w = q.uniform(0, 6.283, m); r = 0.030 + 0.022 * q.random(m); x, y = e[0] + 0.018 + r * np.cos(w), e[1] + r * np.sin(w); top = pl.f.z(x, y) + 0.007 * np.exp(-((r - 0.038) / 0.009) ** 2); size = 0.0025 + 0.0065 * q.random(m) ** 2; src = []
+        for i in range(6): v, g = E.ico(3, 480 + i, 0.24, 0.72); src.append(D.obj("k", D.mesh("k", v, g, dry if i % 2 else soil("crumb6", True), smooth=0), "ENV")); src[-1].data.shade_smooth()
+        edge = E.scatter("edge", src, np.c_[x, y, top], q.uniform(0, 6.283, (m, 3)), np.zeros(m), q.integers(0, 6, m), "LINE")
+    finally: E.soil_mat = soil
+    def set_(s):
+        for b in B: b.set(s)
+        u = A.brake((s - HITS) / 0.14) if s > HITS else 0.0; edge.data.vertices.foreach_set("co", np.c_[x, y, top - 0.014 * (1 - u)].astype(np.float32).ravel()); edge.data.attributes["scl"].data.foreach_set("value", (size * min(1.0, 3 * u)).astype(np.float32)); edge.data.update()
+    return set_
 
 
 @shot("ea4b_flight", ev=0.6, noise=0.04, spp=8)
@@ -167,7 +180,7 @@ def ea4b_flight(o):
     sens = d.O["bno085"]; me = bpy.data.materials.new("sensor_glow"); me.use_nodes = True; sh = me.node_tree.nodes["Principled BSDF"]; sh.inputs["Base Color"].default_value = (0.01, 0.05, 0.04, 1); sh.inputs["Emission Color"].default_value = (0.10, 1.0, 0.62, 1); old = list(sens.data.materials); mid = np.mean([(sens.matrix_local @ Vector(q))[:] for q in sens.bound_box], 0) * 1000
     ways = [[(pl.way.cg(n, t) + pl.off) / 1000 for t in np.linspace(0, pl.way.fl[n].T, 97)] for n in range(4)]
     def fr(i):
-        s = i / FPS; a, b = s < CUT1 - 1e-6, CUT1 - 1e-6 <= s < CUT2 - 1e-6; lo, hi = (0, CUT1 - 1e-4) if a else (CUT1, CUT2 - 1e-4) if b else (CUT2, END); hold = lambda q: min(max(q, lo), hi); d.pose(); FF.key(d.root, i, lambda q: mm(air.X(hold(q))), s, 0.5 if a else 0.3); d.root.scale = (air.scale(s),) * 3; [q.set(s) for q in clods]; J = m.joints(sep + air.tm(s)); J.pop("rover"); L.set(J, off=pl.off); cyc.samples = max(4, round(spp * 0.6)) if b else spp
+        s = i / FPS; a, b = s < CUT1 - 1e-6, CUT1 - 1e-6 <= s < CUT2 - 1e-6; lo, hi = (0, CUT1 - 1e-4) if a else (CUT1, CUT2 - 1e-4) if b else (CUT2, END); hold = lambda q: min(max(q, lo), hi); d.pose(); FF.key(d.root, i, lambda q: mm(air.X(hold(q))), s, 0.5 if a else 0.3); d.root.scale = (air.scale(s),) * 3; clods(s); J = m.joints(sep + air.tm(s)); J.pop("rover"); L.set(J, off=pl.off); cyc.samples = max(4, round(spp * 0.6)) if b else spp
         g = A.up(s, 0.75, 1.35) * (1 - A.up(s, 2.55, 2.95)) if a else 0.0
         for o_, q0, q1 in swap: o_.data.materials[0] = q1 if g > 0.001 else q0
         for v in front: v.default_value = -0.012 + 0.205 * g

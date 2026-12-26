@@ -127,8 +127,8 @@ def rq(m): return Matrix(m).to_quaternion()
 SEAT = None
 def dart_pose(t, seat):
     """4x4 of the dart (m), its middle carried from C1 to the front of the rail and down the rail. seat = its place in the machine"""
-    mid = Vector((0.080, 0, 0)); yaw = 205 - 40 * soft((t - 1) / 11.5); q0 = (R("Z", yaw) @ R("Y", 5 * math.sin(t * 0.7)) @ R("X", -20 + 8 * soft((t - 7) / 4) + 2 * math.sin(t * 0.9 + 1))).to_quaternion(); q1 = seat.to_quaternion(); u = soft((t - (B2 - 0.45)) / 2.7)
-    ax = -(seat.to_3x3() @ Vector((1, 0, 0))); s1 = seat @ mid; wait = s1 + ax * FAR; a = Vector(C1) + Vector((0, 0, 0.006 * math.sin(t * 1.3))); p = a.lerp(wait, u); p.z += 0.10 * 4 * u * (1 - u); p.y += -0.10 * 4 * u * (1 - u)
+    mid = Vector((0.080, 0, 0)); yaw = 205 - 40 * soft((t - 1) / 11.5); q0 = (R("Z", yaw) @ R("Y", 5 * math.sin(t * 0.7)) @ R("X", -20 + 8 * soft((t - 7) / 4) + 2 * math.sin(t * 0.9 + 1))).to_quaternion(); q1 = seat.to_quaternion() @ R("X", 360 * soft((t - B2 - 2.3) / 5.9)).to_quaternion(); u = soft((t - (B2 - 0.45)) / 2.7)
+    ax = -(seat.to_3x3() @ Vector((1, 0, 0))); s1 = seat @ mid; wait = s1 + ax * far_at(t); a = Vector(C1) + Vector((0, 0, 0.006 * math.sin(t * 1.3))); p = a.lerp(wait, u); p.z += 0.10 * 4 * u * (1 - u); p.y += -0.10 * 4 * u * (1 - u)
     c = DART_IN; gap = 0.030
     if t > c - 1.7:
         v = (t - c + 1.7) / (1.7 - 0.23); far = FAR - (FAR - gap) * soft(v) if t < c - 0.23 else gap
@@ -136,7 +136,8 @@ def dart_pose(t, seat):
         if t >= c: far = 0.0
         p = s1 + ax * far
     q = q0.slerp(q1, soft((t - B2) / 2.4)); M = Matrix.Translation(p) @ q.to_matrix().to_4x4(); return M @ Matrix.Translation(-mid)
-DART_IN = B2 + 10.0; FAR = 0.34                                       # it waits so far in front of the rail (m)
+DART_IN = B2 + 10.0; FAR = 0.25                                       # it waits so far in front of the rail (m)
+def far_at(t): return FAR + 0.12 * (1 - soft((t - DOWN - 0.1) / 1.2))                          # further away while the launcher is still lifted
 
 
 TGT = V3(-0.66, 0.0, 0.0)
@@ -147,14 +148,14 @@ def camera_at(t):
     if _w is None:
         h, g, l = W.HAND; K_ = [(0.0, *h, *g, l, 9.0, *g)]
         def k(t, c, az, el, dist, lens, f=9.0, sharp=None): a, e = math.radians(az), math.radians(el); c = V3(*c); p = c + dist * V3(math.cos(a) * math.cos(e), math.sin(a) * math.cos(e), math.sin(e)); K_.append((t, *p, *c, lens, f, *(sharp if sharp is not None else c)))
-        c = C1 + V3(0, 0, 0.012); k(2.1, c, -70, 27, 0.78, 72, 5.6); k(6.5, c, -80, 26, 0.70, 76, 5.6); k(10.5, c, -92, 17, 0.70, 76, 5.6); k(12.5, c, -97, 14, 0.74, 72, 5.6)
-        m = lambda x, z: (-0.66 + x, 0, z); k(B2 + 2.0, m(0.05, 0.71), -92, 14, 1.60, 37.5); k(B2 + 5.2, m(0.04, 0.70), -103, 14, 1.50, 36.5); k(B2 + 6.8, m(0.06, 0.62), -106, 14, 1.42, 38); k(B2 + 9.0, m(0.07, 0.61), -111, 13, 1.38, 38); k(B2 + 10.3, m(0.05, 0.57), -114, 11, 1.42, 37)
+        c = C1 + V3(0, 0, 0.012); k(2.3, c, -70, 27, 0.78, 112, 8); k(6.5, c, -80, 26, 0.70, 107, 8); k(10.5, c, -92, 17, 0.70, 97, 8); k(12.5, c, -97, 14, 0.74, 98, 8)
+        m = lambda x, z: (-0.66 + x, 0, z); k(B2 + 2.0, m(0.05, 0.71), -92, 14, 1.60, 37.5); k(B2 + 5.2, m(0.04, 0.68), -103, 14, 1.50, 35.5); k(B2 + 6.8, m(0.06, 0.572), -106, 14, 1.42, 40); k(B2 + 9.3, m(0.07, 0.566), -111, 13, 1.38, 40); k(B2 + 10.3, m(0.05, 0.57), -114, 11, 1.42, 37)
         k(B3 + 0.7, m(-0.02, 0.36), -114, 4, 1.45, 33); k(B3 + 1.3, m(-0.02, 0.315), -110, 2, 1.40, 33); k(B3 + 2.8, m(0.0, 0.345), -84, -6, 1.24, 30); k(B3 + 4.4, m(0.05, 0.44), -64, -9, 1.40, 30); k(END, m(0.05, 0.455), -53, -9.5, 1.46, 30); _w = path(K_)
     a = _w(t); a[2] += quake(t, HIT, 0.004, 0.45)[2]; return a
 
 
 # ------------------------------------------------------------------ the world, once for each shot
-LABELS = dict(frame=("d:frame", 2.0, 5.0), brain=("d:xiao", 4.5, 8.2), drills=("d:drill_leg_R_auger", 6.0, 9.7), leg=("d:righting_leg", 8.5, 11.8), camera=("d:camera", 10.0, 12.6), nose=("d:nose", 11.0, 12.9),
+LABELS = dict(frame=("d:frame", 2.0, 5.0), brain=("d:xiao", 4.5, 8.2), drills=("d:drill_leg_R_auger", 6.0, 9.7), leg=("d:righting_leg", 8.5, 11.4), camera=("d:camera", 10.0, 12.6), nose=("d:nose", 11.0, 12.9),
               drum=("winch_drum", B2 + 5.0, B2 + 8.2), motor=("motor_gearbox", B2 + 7.5, B2 + 10.6), springs=("coil_r", B2 + 9.0, B2 + 10.9))      # label -> (piece, from, to)
 
 
@@ -221,7 +222,7 @@ def take(t0):
     def fr(i):
         t = t0 + i / FPS; h = 0.25 / FPS
         # joints first (they set the groups back), then the parts
-        u = (t - 11.4) / 1.35; dig = 720 * soft(u) if 0 < u < 1 else 0.0; leg = 62 * math.sin(math.pi * soft((t - 11.55) / 1.0)) ** 1.0 if 11.55 < t < 12.55 else 0.0; d.pose(leg=max(leg, 0), augL=-dig, augR=dig); place(d.root, i, t, D_at); place(L.root, i, t, L_at)
+        u = (t - 11.4) / 1.35; dig = 720 * soft(u) if 0 < u < 1 else 0.0; leg = 38 * math.sin(math.pi * soft((t - 11.55) / 1.0)) ** 1.0 if 11.55 < t < 12.55 else 0.0; d.pose(leg=max(leg, 0), augL=-dig, augR=dig); place(d.root, i, t, D_at); place(L.root, i, t, L_at)
         for q in IT:
             on, o, a = q.off(t); mv = t < q.click + h; B_ = t < DOWN + h and any(b for *_, b in q.items)
             for ob_, base, P, Pi, body in q.items:
@@ -250,8 +251,8 @@ def take(t0):
         for g in grit: g.set(t)
         a = camera_at(t); put(cam, Vector(a[:3]), Vector(a[3:6]), a[6], a[7], Vector(a[8:11]))
         # light: the Moon goes dark slowly, the parts stay in the sun; before the drop the light comes back
-        k = 1 - 0.68 * soft((t - 0.5) / 2.2) * (1 - soft((t - B2 - 9.9) / 1.4)); dim(k)
-        e = soft((t - 0.6) / 2.0) * (1 - soft((t - B2 - 0.2) / 2.0)); c = D_at(t) @ Vector((0.08, 0, 0)); rim.location = c + Vector((-0.10, 0.42, 0.34)); E.look_at(rim, c); rim.data.energy = 2.6 * e + 1e-4; e = soft((t - B2 + 0.5) / 2.0) * (1 - soft((t - B3 + 0.2) / 1.6)); c = Vector((-0.66, 0, 0.62)); rim2.location = c + Vector((-0.35, 0.9, 0.75)); E.look_at(rim2, c); rim2.data.energy = 12.0 * e + 1e-4
+        k = 1 - 0.52 * soft((t - 0.5) / 2.2) * (1 - soft((t - B2 - 9.9) / 1.4)); dim(k)
+        e = soft((t - 0.6) / 2.0) * (1 - soft((t - B2 - 0.2) / 2.0)); c = D_at(t) @ Vector((0.08, 0, 0)); rim.location = c + Vector((-0.10, 0.42, 0.34)); E.look_at(rim, c); rim.data.energy = 7.0 * e + 1e-4; e = soft((t - B2 + 0.5) / 2.0) * (1 - soft((t - B3 + 0.2) / 1.6)); c = Vector((-0.66, 0, 0.62)); rim2.location = c + Vector((-0.35, 0.9, 0.75)); E.look_at(rim2, c); rim2.data.energy = 26.0 * e + 1e-4
         fr.glint = None; best = 0.0
         for q in IT + [Dart_]:
             s = shine(t, q)
@@ -273,8 +274,8 @@ def take(t0):
         for k, (p, a, b) in LABELS.items():
             if a - 0.01 <= t <= b + 0.5: pts = cloud(allp[p][0], 500); out[k] = tuple(pts.mean(0)) if k not in ("drum", "leg", "springs") else tuple(pts[np.argsort(np.linalg.norm(pts - pts.mean(0), axis=1))[0]]); ends(k, pts)
         if "frame" in out: out["frame"] = tuple(D_at(t) @ Vector((0.112, 0.0170, 0.001)))
-        if "drills" in out: out["drills"] = tuple(tip(ob["d:drill_leg_R_auger"][0]))
-        if 5.9 <= t <= 10.3: pts = cloud(ob["d:drill_leg_L_auger"][0]); out["drills2"] = tuple(tip(ob["d:drill_leg_L_auger"][0])); ends("drills2", pts)
+        if "drills" in out: out["drills"] = tuple(tip(ob["d:drill_leg_L_auger"][0]))
+        if 5.9 <= t <= 10.3: pts = cloud(ob["d:drill_leg_L_auger"][0]); ends("drills2", pts)
         if t < B2 + 0.5: ends("dart", np.vstack([cloud(o, 40) for q in PD if t >= q.click - 0.02 and q.name != "leg" for o, *_ in q.items] or [np.zeros((1, 3))]))
         elif t > B2 + 1: ends("machine", np.vstack([cloud(o, 40) for q in PL if t >= q.click - 0.02 for o, *_ in q.items] + ([cloud(o, 40) for v in ob.values() for o in v] if t >= DART_IN else []) + ([cloud(rv.body, 100)] if t > B3 else [])))
         if fr.glint is not None: out["glint"] = tuple(fr.glint)

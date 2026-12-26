@@ -7,6 +7,9 @@ import numpy as np, film, gs_render as Rr, film_build as B, importlib.util, toon
 _s = open(os.path.join(os.path.dirname(HERE), "check_build.py")).read().split("\nfor a in sys.argv")[0]; C = type(sys)("shapes"); C.__file__ = os.path.join(os.path.dirname(HERE), "check_build.py"); exec(compile(_s, "check_build.py", "exec"), C.__dict__); sys.argv = _a
 from mathutils import Matrix, Vector
 LIMIT = 2.0
+def about_axis(seat, deg):
+    """the dart turned round its own long axis, in the frame of the launcher (mm)"""
+    c = (seat.to_translation() - Vector(B.OFF / 1000) - Vector((0, 0, B.HIGH))) * 1000; q = seat.to_3x3(); return Matrix.Translation(c) @ (q @ Matrix.Rotation(math.radians(deg), 3, "X") @ q.transposed()).to_4x4() @ Matrix.Translation(-c)
 def main(what):
     Rr.clean(); K._m.clear(); fr = B.take(0.0); plan = fr.PD if what == "dart" else fr.PL; S = C.dart_shapes() if what == "dart" else C.launcher_shapes(); own = {}; T0, T1 = (0.0, 11.1) if what == "dart" else (B.B2, B.DART_IN)
     if what == "launcher":
@@ -22,7 +25,8 @@ def main(what):
     seat = np.array(fr.seat.to_3x3()); ax = -seat[:, 0]
     def pose(i, t):
         if i == "dart":
-            if t < B.DART_IN - 1.65: return None
+            if t < B.B2 + 2.4: return None
+            if t < B.DART_IN - 1.7: return np.array((Matrix.Translation(Vector(ax * B.far_at(t) * 1000)) @ about_axis(fr.seat, 360 * B.soft((t - B.B2 - 2.3) / 5.9))))[:3]
             c = B.DART_IN; gap = 0.030; far = gap if t > c - 0.23 else B.FAR - (B.FAR - gap) * B.soft((t - c + 1.7) / 1.47); far = gap * (1 - B.rush((t - c + 0.16) / 0.16)) if t > c - 0.16 else far; return np.c_[np.eye(3), ax * far * 1000]
         q = own[i]; on, o, a = q.off(t)
         if not on: return None

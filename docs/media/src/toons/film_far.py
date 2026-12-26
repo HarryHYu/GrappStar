@@ -427,7 +427,7 @@ def mo5b_far(o):
         if t > FIRE + 1: him.set(dict(LIE), T(MAN[0], MAN[1], float(grey.z(MAN[0], MAN[1]))) @ R("Z", MAN[2]) @ S(G3_ * BIG))
         else: him.hide()
         if g > 0.02: x, y, _ = seen_now(cam, th.pos(t)); ln.set(cam, (x - 0.075 - 0.075 * up(t, 7.0, 8.6), max(y - 0.20 - 0.05 * up(t, 7.0, 9.5), 0.135)), bm.angle(th.f(t)), 0.066 * g, SKYCOL[MOON])
-        thin("rope", th.rope(t), cam, 1.8, "#f5b400")                       # golden and as thick as in mo6_whack, which follows directly
+        thin("rope", th.rope(t), cam)
     def marks(i):
         t = i / FPS; m = dict(rover=(-0.35, -0.1, 0.0), rovertop=(-0.25, 0, 1.05))
         if FIRE <= t: bows(m, ("earth", "mars", "moon")); metres(m, 32); m["dart"] = tuple(th.pos(t))

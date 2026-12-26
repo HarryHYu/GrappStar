@@ -1,7 +1,8 @@
 """The build on the Moon: bu1b_dart, bu2b_launcher, bu3b_drop. One take without a cut, so there is one clock for all three: seconds from the beginning of bu1b (bu2b begins at B2, bu3b at B3).
 SIZE: the rover is TL.BIG times as big as the old one. Here the ground and the rover stay, and launcher, dart, camera post, rope and lamps hang on one empty ("size") that makes them 1 / BIG as large round the front edge of the deck.
 Everything about the machine (camera_at, dart_pose, height ..) is still written in its own true metres; world(p) says where that is among ground and rover. take(t0, S): S = the module with the times, the plan, the camera (film_base.py gives its own).
-PLAN_D and PLAN_L say what clicks in when, and the way of the last centimetres (from the building page, data/build.json). check_film_build.py looks whether a part goes through another one, over_build.py test looks at the labels."""
+The dart comes in six groups (GROUPS): the two decks with the boards first hang above the frame, so that one sees every board, then they close and slide in from the tail, as they really do (RIDE).
+plan_dart and plan_launcher say what clicks in when, and the way of the last centimetres (from the building page, data/build.json). check_film_build.py looks whether a part goes through another one, over_build.py test looks at the labels."""
 import math, json, os, sys
 from anim import *
 from film import shot
@@ -17,13 +18,15 @@ SIZE = Matrix.Translation(Vector(PIV)) @ Matrix.Diagonal((SZ, SZ, SZ, 1)) @ Matr
 class Part:
     """things that come together. click: second at which they are home; way: places on the last stretch (mm in the frame of dart or launcher, relative to the final place, the last one is 0);
     dur: seconds from the dark to the click; side: from which side of the picture (right, up; about -1..1) it comes; spin: (axis, degrees) it still has to turn when it appears; gap: the last mm, done with a snap"""
-    def __init__(s, name, ids, click, way, dur=1.6, side=(0.8, 0.5), spin=((0, 0, 1), 60), gap=12.0, big=False, turns=0.0): s.name, s.ids, s.click, s.dur, s.side, s.spin, s.gap, s.big, s.turns = name, ids, click, dur, side, spin, gap, big, turns; s.way = [V3(*p) for p in way] + [V3(0, 0, 0)]; q = s.way[-2] if np.linalg.norm(s.way[-2]) > 3 else s.way[0]; s.dir = -q / np.linalg.norm(q)
+    def __init__(s, name, ids, click, way, dur=1.6, side=(0.8, 0.5), spin=((0, 0, 1), 60), gap=12.0, big=False, turns=0.0, ride=None): s.ride = ride; s.name, s.ids, s.click, s.dur, s.side, s.spin, s.gap, s.big, s.turns = name, ids, click, dur, side, spin, gap, big, turns; s.way = [V3(*p) for p in way] + [V3(0, 0, 0)]; q = s.way[-2] if np.linalg.norm(s.way[-2]) > 3 else s.way[0]; s.dir = -q / np.linalg.norm(q)
     HOLD, SNAP = 0.07, 0.16
     def prepare(s, start):
         """start: where it comes from (mm, relative to its place). A bow that runs into the last stretch"""
         a, h = np.array(start, float), s.way[0]; d = h - s.way[1]; d /= np.linalg.norm(d); c = h + d * np.linalg.norm(a - h) * 0.45; u = np.linspace(0, 1, 61)[:, None]; bow = (1 - u) ** 2 * a + 2 * u * (1 - u) * c + u * u * h; s.pts = np.vstack([bow, s.way[1:]]); s.len = np.r_[0, np.cumsum(np.linalg.norm(np.diff(s.pts, axis=0), axis=1))]; s.bow = s.len[60]; s.gap = min(s.gap, s.len[-1] - s.bow if len(s.way) == 2 else s.gap)
     def off(s, t):
         """(there?, place in mm, part of the turn that is still to do)"""
+        on, o, a = s._off(t); return on, (o + RIDE[s.ride](t) if s.ride else o), a
+    def _off(s, t):
         a = t - (s.click - s.dur)
         if a < 0: return False, s.pts[0], 1.0
         L = s.len[-1]; T1 = s.dur - s.HOLD - s.SNAP
@@ -33,25 +36,43 @@ class Part:
         return True, np.array([np.interp(q, s.len, s.pts[:, c]) for c in range(3)]), (1 - min(q / s.bow, 1)) ** 1.35
 
 
+# the six groups: seconds in which the labels stand (the last click of a group, all gone)
+GROUPS = dict(frame=(1.5, 3.4), power=(4.6, 7.0), brain=(8.75, 11.2), eyes=(12.25, 14.5), muscles=(18.0, 20.7), outside=(23.25, 25.6)); SPIN = (25.6, 29.6)      # SPIN: the orientation sensor
+CLOSE, IN, PODS = 16.25, 17.0, 22.25                                 # upper deck sits on the lower one; both slid into the frame; the arms with the drills sit at the frame
+def _ride(keys): f = path(keys); return lambda t: np.asarray(f(t), float)
+_h1, _h2 = 52.0, 141.0
+_in = [(CLOSE + 0.10, 0, 0, _h1), (CLOSE + 0.42, 112, 0, _h1 * 0.55), (CLOSE + 0.66, 112, 0, 0), (IN - 0.10, 10, 0, 0), (IN, 0, 0, 0), (IN + 1, 0, 0, 0)]
+RIDE = dict(deck1=_ride([(0, 0, 0, 99), (11.25, 0, 0, 99), (11.9, 0, 0, _h1)] + _in),
+            deck2=_ride([(0, 0, 0, 58), (7.1, 0, 0, 58), (7.7, 0, 0, _h2), (CLOSE - 0.6, 0, 0, _h2), (CLOSE - 0.12, 0, 0, _h1 + 9), (CLOSE, 0, 0, _h1)] + _in),
+            podL=_ride([(0, 0, 24, 0), (PODS - 0.7, 0, 24, 0), (PODS - 0.10, 0, 8, 0), (PODS, 0, 0, 0), (PODS + 1, 0, 0, 0)]), podR=_ride([(0, 0, -21, 0), (PODS - 0.7, 0, -21, 0), (PODS - 0.10, 0, -8, 0), (PODS, 0, 0, 0), (PODS + 1, 0, 0, 0)]))
 d_ = lambda *n: ["d:" + x for x in n]
-arm = lambda q: d_(*[f"drill_leg_{q}{x}" for x in ("", "_auger", "_motor", "_shaft", "_nut", "_wire", "_lead")])
+pod = lambda q: d_(*[f"drill_leg_{q}{x}" for x in ("", "_motor", "_shaft", "_wire", "_lead")])
 def plan_dart():
-    P = Part; ins = [f"d:insert{k}" for k in range(5)]; Z = (0, 0, 1); X = (1, 0, 0); Y = (0, 1, 0)
-    return [P("frame", d_("frame", "contacts_front_spring", "contacts_rear_plate", "jst_loop", "jst_charge", "capacitor") + ins, 2.0, [(0, 0, 25)], 1.9, (0.3, 0.9), ((0.2, 0.3, 1), 110), 12, True),
-            P("leg motor", d_("leg_carrier", "n20_leg", "leg_shaft", "screw0"), 2.5, [(0, 0, -50)], 1.5, (0.7, -0.7), (Z, 90)),
-            P("arm motor", d_("n20_deploy", "deploy_shaft"), 3.0, [(0, 0, 55)], 1.5, (-0.5, 0.8), (Z, -80)),
-            P("battery board", d_("bms_2s"), 3.0, [(0, -3, 45), (0, -3, 0)], 1.4, (0.8, 0.6), (Z, 70), 8),
-            P("batteries", d_("cell_1", "cell_2", "contacts_mid_strip"), 3.5, [(0, 0, 45)], 1.5, (0.2, 0.9), (Z, -100)),
-            P("clamp 1", d_("cell_pad_1"), 3.75, [(0, 1, 45), (0, 1, 0)], 1.2, (0.7, 0.8), (Z, 60), 8), P("clamp 2", d_("cell_pad_2"), 3.75, [(0, -1, 45), (0, -1, 0)], 1.2, (-0.7, 0.8), (Z, -60), 8),
-            P("brain", d_("deck", "vtx", "ina219", "bno085", "deck2", "mp1584", "drv8833_1", "drv8833_2", "xiao", "antenna", "xiao_antenna", "wires_bench"), 4.5, [(115, 0, 0)], 1.5, (-0.95, 0.5), (X, 75), 14, True),
-            P("shaft L", d_("coupler_L"), 5.0, [(0, 45, 0)], 1.3, (0.6, 0.9), (Y, 120)), P("shaft R", d_("coupler_R"), 5.0, [(0, -45, 0)], 1.3, (0.5, -0.6), (Y, 120)),
-            P("drill L", arm("L"), 5.5, [(0, 45, 0)], 1.7, (0.95, -0.35), (X, 100), 12), P("drill R", arm("R"), 6.0, [(0, -45, 0)], 1.8, (-0.7, -0.75), (X, -110), 14, True),
-            P("cap L", d_("cap_L"), 9.5, [(0, 50, 0)], 1.2, (0.7, 0.6), (Y, 90)), P("cap R", d_("cap_R"), 9.5, [(0, -50, 0)], 1.2, (0.4, 0.9), (Y, 90)),
-            P("arm screws", d_("screw1"), 10.0, [(0, 40, 0)], 1.2, (0.2, 0.9), (Y, 60), 12, turns=2), P("arm screw", d_("screw2"), 10.0, [(0, -40, 0)], 1.2, (0.6, -0.5), (Y, 60), 12, turns=2),
-            P("lid", d_("hatch"), 6.5, [(4, 0, 40), (4, 0, 0)], 1.4, (0.6, 0.8), (Z, 80), 8), P("covers", d_("cover_top"), 7.0, [(130, 0, 0)], 1.6, (-0.95, 0.4), (X, 60), 14), P("belly", d_("cover_belly"), 7.5, [(130, 0, 0)], 1.6, (-0.95, -0.5), (X, -60), 14),
-            P("leg", d_("righting_leg"), 8.5, [(0, 0, 45)], 1.8, (0.5, 0.95), ((0.2, 0, 1), 130), 14, True), P("hex L", d_("leg_coupler_L"), 9.0, [(0, 50, 0)], 1.3, (0.5, 0.9), (Y, 90)), P("hex R", d_("leg_coupler_R"), 9.0, [(0, -50, 0)], 1.3, (0.8, -0.3), (Y, 90)),
-            P("tail", d_("tail_plate"), 9.5, [(45, 0, 0)], 1.4, (-0.95, 0.1), (X, 140), 12), P("tail screws", d_("screw3", "screw4", "jst_plug"), 10.0, [(35, 0, 0)], 1.2, (-0.95, -0.2), (X, 30), 12, turns=2),
-            P("camera", d_("camera"), 10.0, [(-20, 0, 0)], 1.6, (0.95, 0.4), (X, 90), 12, True), P("nose", d_("nose", "ballast"), 11.0, [(-45, 0, 0)], 1.8, (0.95, -0.2), (X, 160), 16, True)]
+    P = Part; ins = [f"d:insert{k}" for k in range(5)]; Z = (0, 0, 1); X = (1, 0, 0); Y = (0, 1, 0); up = lambda h=45: [(0, 0, h)]
+    return [P("frame", d_("frame", "contacts_front_spring", "contacts_rear_plate", "jst_loop", "jst_charge", "capacitor") + ins, 1.5, [(0, 0, 25)], 1.4, (0.3, 0.9), ((0.2, 0.3, 1), 110), 12, True),
+            # power
+            P("batteries", d_("cell_1", "cell_2", "contacts_mid_strip"), 4.5, [(0, 50, 45), (0, 0, 45)], 1.0, (-0.2, 0.9), (Z, -100), big=True), P("deck 2", d_("deck2"), 4.0, up(30), 0.95, (0.9, 0.5), (Z, 60), ride="deck2"),
+            P("battery board", d_("bms_2s"), 4.0, [(0, 47, 42), (0, -3, 42), (0, -3, 0)], 0.75, (-0.8, 0.6), (Z, 70), 8), P("converter", d_("mp1584"), 4.5, up(30), 1.0, (0.9, 0.6), (Z, 90), 10, True, ride="deck2"),
+            P("clamp 1", d_("cell_pad_1"), 4.8, [(0, 51, 40), (0, 1, 40), (0, 1, 0)], 1.0, (0.7, 0.8), (Z, 60), 8), P("clamp 2", d_("cell_pad_2"), 4.8, [(0, 49, 40), (0, -1, 40), (0, -1, 0)], 1.0, (-0.7, 0.8), (Z, -60), 8),
+            # brain
+            P("deck 1", d_("deck"), 7.75, [(0, 60, 0)], 0.8, (-0.95, 0.1), (Z, 60), ride="deck1"), P("brain", d_("xiao", "antenna", "xiao_antenna"), 8.0, up(30), 1.0, (-0.9, 0.6), (Z, 90), 10, True, ride="deck2"),
+            P("orientation", d_("bno085"), 8.5, [(0, 40, 16), (0, 0, 16)], 1.1, (-0.9, -0.5), (Z, 80), 8, True, ride="deck1"), P("current", d_("ina219"), 8.75, [(0, 40, 16), (0, 0, 16)], 1.1, (0.8, -0.8), (Z, -80), 8, True, ride="deck1"),
+            # muscles
+            P("driver 1", d_("drv8833_1"), 15.25, up(30), 0.9, (0.6, 0.9), (Z, 80), 10, True, ride="deck2"), P("driver 2", d_("drv8833_2"), 15.5, up(30), 0.9, (-0.6, 0.9), (Z, 80), 10, True, ride="deck2"),
+            P("leg motor", d_("leg_carrier", "n20_leg", "leg_shaft", "screw0"), 17.5, [(0, 0, -50)], 1.4, (0.7, -0.7), (Z, 90), big=True), P("arm motor", d_("n20_deploy", "deploy_shaft"), 17.25, [(0, 0, 55)], 1.4, (0.9, 0.5), (Z, -80), big=True),
+            P("motor L", pod("L"), 18.0, [(0, 20, 0)], 1.2, (-0.95, -0.15), (X, 100), 12, True, ride="podL"), P("motor R", pod("R"), 18.0, [(0, -20, 0)], 1.2, (0.95, 0.5), (X, -110), 14, ride="podR"),
+            # eyes
+            P("transmitter", d_("vtx"), 12.0, [(0, 40, 16), (0, 0, 16)], 0.75, (-0.9, -0.4), (Z, 80), 8, True, ride="deck1"), P("camera", d_("camera"), 12.25, [(-20, 0, 0)], 1.1, (0.95, 0.4), (X, 90), 12, True),
+            # outside
+            P("drill L", d_("drill_leg_L_auger", "drill_leg_L_nut"), 21.25, [(100, 0, 0)], 0.95, (-0.95, -0.4), (X, 200), 14, True, ride="podL"), P("drill R", d_("drill_leg_R_auger", "drill_leg_R_nut"), 21.5, [(100, 0, 0)], 0.95, (-0.9, 0.7), (X, -200), 14, True, ride="podR"),
+            P("shaft L", d_("coupler_L"), PODS - 0.5, [(0, 35, 0)], 1.0, (0.6, 0.9), (Y, 120)), P("shaft R", d_("coupler_R"), PODS - 0.5, [(0, -35, 0)], 1.0, (0.5, -0.6), (Y, 120)),
+            P("lid", d_("hatch"), 22.0, [(4, 0, 40), (4, 0, 0)], 1.2, (0.6, 0.8), (Z, 80), 8), P("covers", d_("cover_top"), 22.5, [(130, 0, 0)], 1.1, (-0.95, 0.4), (X, 60), 14), P("belly", d_("cover_belly"), 22.75, [(130, 0, 0)], 1.1, (-0.95, -0.5), (X, -60), 14),
+            P("leg", d_("righting_leg"), 22.5, [(0, 0, 45)], 1.5, (0.5, 0.95), ((0.2, 0, 1), 130), 14, True), P("hex L", d_("leg_coupler_L"), 22.75, [(0, 50, 0)], 1.1, (0.5, 0.9), (Y, 90)), P("hex R", d_("leg_coupler_R"), 22.75, [(0, -50, 0)], 1.1, (0.8, -0.3), (Y, 90)),
+            P("cap L", d_("cap_L"), 23.25, [(0, 50, 0)], 1.1, (0.7, 0.6), (Y, 90)), P("cap R", d_("cap_R"), 23.25, [(0, -50, 0)], 1.1, (0.4, 0.9), (Y, 90)),
+            P("tail", d_("tail_plate"), 23.0, [(45, 0, 0)], 1.2, (-0.95, 0.1), (X, 140), 12), P("tail screws", d_("screw3", "screw4", "jst_plug"), 23.5, [(35, 0, 0)], 1.0, (-0.95, -0.2), (X, 30), 12, turns=2),
+            P("arm screws", d_("screw1"), 23.5, [(0, 40, 0)], 1.1, (0.2, 0.9), (Y, 60), 12, turns=2), P("arm screw", d_("screw2"), 23.5, [(0, -40, 0)], 1.1, (0.6, -0.5), (Y, 60), 12, turns=2),
+            P("nose", d_("nose", "ballast"), 23.25, [(-45, 0, 0)], 1.5, (0.95, -0.2), (X, 160), 16, True)]
+def more_clicks(): return [Part("decks close", [], CLOSE, [(0, 0, 1)]), Part("decks in", [], IN, [(1, 0, 0)], big=True), Part("arms on", [], PODS, [(0, 1, 0)], big=True)]
 
 
 LIFT = 160.0                                                         # mm: so far above the plate the launcher itself is put together, before it is set down (building page: it is lifted on there)
@@ -130,11 +151,17 @@ def shine(t, q): a = t - q.click; return (1.0 if q.big else 0.45) * (1 - max(a, 
 C1 = own((0.25, -0.62, 0.42))                                             # the dart is put together round this point
 def rq(m): return Matrix(m).to_quaternion()
 SEAT = None
+MID = Vector((0.080, 0, 0))
+def own_turn(t):
+    """how the dart hangs in bu1b: nearly still while it is put together, then over and over (SPIN), a moment belly up, and right again"""
+    calm = 1 - soft((t - B2 + 1.2) / 0.9); a, b = SPIN; w = soft((t - a) / 0.5) * (1 - soft((t - a - 2.3) / 0.8)); roll = 540 * soft((t - a - 0.1) / 3.0) + 180 * soft((t - b + 0.95) / 0.95)
+    return R("Z", 165 + 26 * w * math.sin((t - a) * 2.3)) @ R("Y", 1.2 * math.sin(t * 0.7) * calm + 26 * w * math.sin((t - a) * 2.0)) @ R("X", -12 + 1.0 * math.sin(t * 0.9 + 1) * calm + roll)
+def at_dart(x, y=0, z=0): return np.array(Vector(C1) + (R("Z", 165) @ R("X", -12)) @ (Vector((x, y, z)) / 1000 - MID))      # a point of the hanging dart (mm)
 SEAM = (-97, 14, 0.74, 98, 8)                                          # the join bu1b -> bu2b: camera round C1 + 12 mm (degrees round, degrees up, m, lens, f), still from 0.3 s before; the dart hangs still at C1, nose to the right: Z 165, X -12 degrees
 def dart_pose(t, seat):
     """4x4 of the dart (m), its middle carried from C1 to the front of the rail and down the rail. seat = its place in the machine"""
-    mid = Vector((0.080, 0, 0)); calm = 1 - soft((t - B2 + 1.2) / 0.9); q0 = (R("Z", 205 - 40 * soft((t - 1) / 11.5)) @ R("Y", 5 * math.sin(t * 0.7) * calm) @ R("X", -20 + 8 * soft((t - 7) / 4) + 2 * math.sin(t * 0.9 + 1) * calm)).to_quaternion(); q1 = seat.to_quaternion() @ R("X", 360 * soft((t - B2 - 2.3) / 5.9)).to_quaternion(); u = soft((t - B2) / 2.7)
-    ax = -(seat.to_3x3() @ Vector((1, 0, 0))); s1 = seat @ mid; wait = s1 + ax * far_at(t); a = Vector(C1) + Vector((0, 0, 0.006 * math.sin(t * 1.3) * calm)); p = a.lerp(wait, u); p.z += 0.10 * 4 * u * (1 - u); p.y += -0.10 * 4 * u * (1 - u)
+    mid = MID; calm = 1 - soft((t - B2 + 1.2) / 0.9); q0 = own_turn(t).to_quaternion(); q1 = seat.to_quaternion() @ R("X", 360 * soft((t - B2 - 2.3) / 5.9)).to_quaternion(); u = soft((t - B2) / 2.7)
+    ax = -(seat.to_3x3() @ Vector((1, 0, 0))); s1 = seat @ mid; wait = s1 + ax * far_at(t); a = Vector(C1) + Vector((0, 0, 0.0012 * math.sin(t * 1.3) * calm)); p = a.lerp(wait, u); p.z += 0.10 * 4 * u * (1 - u); p.y += -0.10 * 4 * u * (1 - u)
     c = DART_IN; gap = 0.030
     if t > c - 1.7:
         v = (t - c + 1.7) / (1.7 - 0.23); far = FAR - (FAR - gap) * soft(v) if t < c - 0.23 else gap
@@ -146,6 +173,8 @@ DART_IN = B2 + 10.0; FAR = 0.25                                       # it waits
 def far_at(t): return FAR + 0.12 * (1 - soft((t - DOWN - 0.1) / 1.2))                          # further away while the launcher is still lifted
 
 
+# from, to, middle of the picture (mm in the dart), degrees round, degrees up, width of the picture (mm), f-number
+VIEW = [(1.6, 3.5, (85, 0, -8), -102, 28, 250, 11), (4.4, 7.0, (82, 0, 12), -103, 34, 236, 11), (7.9, 11.1, (108, 0, 124), -103, 32, 196, 14), (12.0, 14.5, (70, 0, 22), -103, 32, 240, 12), (15.2, 15.6, (95, 0, 105), -102, 32, 235, 12), (17.3, 20.6, (75, 0, 2), -103, 42, 278, 12), (23.1, 25.4, (82, 0, 0), -99, 24, 262, 11)]
 TGT = V3(-0.66, 0.0, 0.0)
 _w = None
 def camera_at(t):
@@ -154,14 +183,23 @@ def camera_at(t):
     if _w is None:
         h, g, l = W.HAND; h, g = own(h), own(g); K_ = [(0.0, *h, *g, l, 9.0 * SZ, *g)]
         def k(t, c, az, el, dist, lens, f=9.0, sharp=None): a, e = math.radians(az), math.radians(el); c = V3(*c); p = c + dist * V3(math.cos(a) * math.cos(e), math.sin(a) * math.cos(e), math.sin(e)); K_.append((t, *p, *c, lens, f, *(sharp if sharp is not None else c)))
-        c = C1 + V3(0, 0, 0.012); k(2.3, c, -70, 27, 0.78, 112, 8); k(6.5, c, -80, 26, 0.70, 107, 8); k(10.5, c, -92, 17, 0.70, 97, 8); k(12.5, c, *SEAM); k(B2 - 0.3, c, *SEAM); k(B2, c, *SEAM)
+        def g(t, p, az, el, wide, f, lens=98): k(t, at_dart(*p), az, el, wide / 1000 * lens / 36, lens, f)                                   # wide: width of the picture at the target (mm)
+        def hold(a, b, p, az, el, wide, f, d=3): g(a, p, az, el, wide, f); g(b, p, az + d, el, wide * 0.96, f)                               # hardly moves while one reads
+        for q in VIEW: hold(*q)
+        c = C1 + V3(0, 0, 0.012); c2 = c - V3(0, 0, 0.012); k(26.0, c2, -100, 14, 0.80, 98, 8); k(28.6, c2, -98, 13, 0.78, 98, 8); k(B2 - 0.3, c, *SEAM); k(B2, c, *SEAM)
         m = lambda x, z: (-0.66 + x, 0, z); k(B2 + 2.0, m(0.05, 0.71), -92, 14, 1.60, 37.5); k(B2 + 5.2, m(0.04, 0.68), -103, 14, 1.50, 35.5); k(B2 + 6.8, m(0.06, 0.572), -106, 14, 1.42, 40); k(B2 + 9.3, m(0.07, 0.566), -111, 13, 1.38, 40); k(B2 + 10.3, m(0.05, 0.57), -114, 11, 1.42, 37)
         k(B3 + 0.7, m(-0.02, 0.36), -114, 4, 1.45, 33); k(B3 + 1.3, m(-0.02, 0.315), -110, 2, 1.40, 33); k(B3 + 2.8, m(0.0, 0.345), -84, -6, 1.24, 30); k(B3 + 4.4, m(0.05, 0.44), -64, -9, 1.40, 30); k(END, m(0.05, 0.455), -53, -9.5, 1.46, 30); _w = path(K_)
     a = _w(t); a[2] += quake(t, HIT, 0.004, 0.45)[2]; return a
 
 
 # ------------------------------------------------------------------ the world, once for each shot
-LABELS = dict(frame=("d:frame", 2.0, 5.0), brain=("d:xiao", 4.5, 8.2), drills=("d:drill_leg_R_auger", 6.0, 9.7), leg=("d:righting_leg", 8.5, 11.4), camera=("d:camera", 10.0, 12.6), nose=("d:nose", 11.0, 12.9),
+g_ = lambda k, t: (t, GROUPS[k][1])
+# label -> (piece, from, to, point in the dart (mm, at home) the line goes to; without: the middle of the piece)
+LABELS = dict(frame=("d:frame", *g_("frame", 1.5), (112, 17.0, 1)), cells=("d:cell_1", *g_("power", 4.5), (72, 5, -1)), cells2=("d:cell_2", *g_("power", 4.5), (116, 2, 0)), guard=("d:bms_2s", *g_("power", 4.0)), conv=("d:mp1584", *g_("power", 4.5)),
+              brain=("d:xiao", *g_("brain", 8.0)), up=("d:bno085", *g_("brain", 8.5)), amps=("d:ina219", *g_("brain", 8.75)),
+              drv=("d:drv8833_1", *g_("muscles", 18.0)), drv2=("d:drv8833_2", *g_("muscles", 18.0)), legm=("d:n20_leg", *g_("muscles", 17.5), (33, 0, 18)), armm=("d:n20_deploy", *g_("muscles", 17.75), (50, 0, 14.5)), drm=("d:drill_leg_L_motor", *g_("muscles", 18.0), (81, 25, 16)),
+              vtx=("d:vtx", *g_("eyes", 12.0)), camera=("d:camera", *g_("eyes", 12.25)),
+              drills=("d:drill_leg_L_auger", *g_("outside", PODS)), leg=("d:righting_leg", *g_("outside", 22.5)), nose=("d:nose", *g_("outside", 23.25)),
               drum=("winch_drum", B2 + 5.0, B2 + 7.75), watch=("watch", B2 + 8.5, B2 + 10.9), motor=("motor_gearbox", B2 + 7.5, B2 + 10.6), springs=("coil_r", B2 + 9.0, B2 + 10.9))      # label -> (piece, from, to)
 
 
@@ -171,20 +209,19 @@ def take(t0, S=None):
     # ---- dart
     d = D.Dart(ways=True); mid = json.load(open(os.path.join(BP.DATA, "build.json")))["mid"]; ob, late, scale = {}, [], []; PD = plan_dart()
     for n, o in list(d.O.items()):
-        if n.startswith("dart_span"): late.append((o, 5.5 if "span_L" in n else 6.0, 0)); continue
+        if n.startswith("dart_span"): late.append((o, PODS, 0)); continue
         if n in ("screws", "inserts"): ob.update({k: [q] for k, q in FI.split(o, {k: v for k, v in mid.items() if k.startswith("d:" + n[:-1])}).items()}); continue
         if n == "tow_line": bpy.data.objects.remove(o); continue
-        if n.startswith("drill_lead_"): late.append((FI.growing(o, FI.along(o, (61, 13 if n[-1] == "L" else -13, 15))), 6.1, 0.4)); continue
+        if n.startswith("drill_lead_"): late.append((FI.growing(o, FI.along(o, (61, 13 if n[-1] == "L" else -13, 15))), PODS + 0.05, 0.4)); continue
         ob["d:" + n] = [o]
-    p, knot, tail = d._tie(parts=True); v, f = D.braid(p, 1.0); o = D.obj("dart_rope", D.mesh("rope", v * D.MM, f, G.rope(), smooth=80), "DART", d.root); n_ = len(v) // 8; late.append((FI.growing(o, np.tile(np.repeat(np.linspace(0, 1, n_ // 6), 6), 8)), 8.6, 0.4))
-    for nm, (v, f) in (("knot", knot), ("ends", tail)): scale.append((D.obj("dart_" + nm, D.mesh(nm, v * D.MM, f, G.rope(), smooth=80), "DART", d.root), 9.55))
+    p, knot, tail = d._tie(parts=True); v, f = D.braid(p, 1.0); o = D.obj("dart_rope", D.mesh("rope", v * D.MM, f, G.rope(), smooth=80), "DART", d.root); n_ = len(v) // 8; late.append((FI.growing(o, np.tile(np.repeat(np.linspace(0, 1, n_ // 6), 6), 8)), 23.1, 0.4))
+    for nm, (v, f) in (("knot", knot), ("ends", tail)): scale.append((D.obj("dart_" + nm, D.mesh(nm, v * D.MM, f, G.rope(), smooth=80), "DART", d.root), 23.5))
     kn = Vector([x * 0.001 for x in np.array(d.P["TIE"]["knot"])])
     for (way, col), L_ in d.ways.items():
         n = 0; V, F, U = [], [], []
         for v, f in L_: V.append(v); F.append(f + n); n += len(v); U.append(np.repeat(np.linspace(0, 1, len(v) // 10), 10))
         o = D.obj(f"dart_wires_{way}_{col}", D.mesh(f"w_{way}_{col}", np.vstack(V) * D.MM, np.vstack(F), G.M("wire_" + col), smooth=80), "DART", d.root); o["print_up"] = [0.0, 0.0, 1.0]
-        if way == "bench": ob.setdefault("d:wires_bench", []).append(o)
-        else: late.append((FI.growing(o, np.concatenate(U)), {"low": 3.8, "front": 4.6, "tail": 4.7, "drill": 4.7, "cam": 4.8, "arm_L": 5.5, "arm_R": 6.0}.get(way, 6.1), 0.4))
+        late.append((FI.growing(o, np.concatenate(U)), {"low": 4.3, "bench": CLOSE - 0.05, "front": IN, "tail": IN + 0.05, "drill": IN + 0.05, "cam": IN + 0.1}.get(way, PODS), 0.35, "deck1" if way == "bench" else None))
     # ---- launcher
     L = D.Launcher(SH.DATA); J = wd.m.joints(1.0); J.pop("rover"); L.set(J); lo = {k: [o] for k, o in L.O.items()}; import film_launch; wt = film_launch.Watch(L.root); lo["watch"] = [wt.o, next(o for o in L.root.children if o.name.startswith("base_watch_post"))]; lo.update({"coil_" + q: [bpy.data.objects["base_coil_" + q]] for q in "lrm"}); pg = page(); lo.update(S.extra(L, lo) if hasattr(S, "extra") else {}); PL = plan_launcher(list(lo), pg); BODY = set(pg("launcher")) | {"winch_line_pack", "launch_pin_gate_r"}; BODY &= set(lo)
     seat = D.mat(D.T(OFF + V3(0, 0, HIGH * 1000)) @ wd.m.dart(1.0)); down = Matrix.Translation((0, 0, -HIGH)) @ seat
@@ -210,6 +247,7 @@ def take(t0, S=None):
     rim = E.area("rim_d", (0, 0, 0), (0, 0, 1), 0.35, 1.0, (0.86, 0.92, 1)); FI.only(rim, DO); rim2 = E.area("rim_l", (0, 0, 0), (0, 0, 1), 0.8, 1.0, (0.86, 0.92, 1)); FI.only(rim2, LO); rim.data.use_shadow = rim2.data.use_shadow = False; fl_ = bpy.data.lights.new("flash", "POINT"); fl_.shadow_soft_size = 0.004; flash = bpy.data.objects.new("flash", fl_); link(flash); FI.only(flash, DO + LO)
     size = bpy.data.objects.new("size", None); link(size); size.matrix_basis = SIZE
     for o in (d.root, L.root, rim, rim2, flash): o.parent = size                 # from here on everything of the machine is 1 / BIG as large; places stay in its own metres
+    ar = arrow(size); glass = looks(DO); rest = [o for o, *_ in late] + [o for o, _ in scale]
     finer(DO + LO, [bpy.data.objects["moon"], rv.body])
     dim = darker([bpy.data.objects["moon"], *new, bpy.data.objects["rocks"], *bpy.data.objects["rocks"].children_recursive, *[o for o in bpy.data.objects if o.name.startswith("rk")], rv.body, *[o for o, _ in rv.wheels]])
     c_ = bpy.context.scene.cycles; c_.denoising_prefilter = "FAST"; c_.denoising_quality = "BALANCED"; c_.adaptive_min_samples = 4; c_.adaptive_threshold = 0.1          # half the time in full HD, no difference to be seen
@@ -233,9 +271,9 @@ def take(t0, S=None):
     def fr(i):
         t = t0 + i / FPS; h = 0.25 / FPS
         # joints first (they set the groups back), then the parts
-        u = (t - 11.4) / 1.35; dig = 720 * soft(u) if 0 < u < 1 else 0.0; leg = 38 * math.sin(math.pi * soft((t - 11.55) / 1.0)) ** 1.0 if 11.55 < t < 12.55 else 0.0; d.pose(leg=max(leg, 0), augL=-dig, augR=dig); place(d.root, i, t, D_at); place(L.root, i, t, L_at)
+        u = (t - 23.8) / 1.2; dig = 720 * soft(u) if 0 < u < 1 else 0.0; leg = max([(w * math.sin(math.pi * (t - a) / l) if a < t < a + l else 0.0) for a, l, w in ((28.3, 0.16, 8), (28.5, 0.18, 14))]); d.pose(leg=max(leg, 0), augL=-dig, augR=dig); place(d.root, i, t, D_at); place(L.root, i, t, L_at)
         for q in IT:
-            on, o, a = q.off(t); mv = t < q.click + h; B_ = t < DOWN + h and any(b for *_, b in q.items)
+            on, o, a = q.off(t); mv = t < q.click + h or (q.ride and t < (PODS if q.ride[:3] == "pod" else IN) + 0.1); B_ = t < DOWN + h and any(b for *_, b in q.items)
             for ob_, base, P, Pi, body in q.items:
                 ob_.hide_render = not on
                 if not on: continue
@@ -250,7 +288,8 @@ def take(t0, S=None):
                 if mv or (body and t < DOWN + h): move(ob_, i, at(t - h), at(t + h), at(t))
                 elif ob_.animation_data or not q.done.get(ob_.name): ob_.animation_data_clear(); ob_.rotation_mode = "XYZ"; ob_.matrix_basis = base
                 q.done[ob_.name] = not mv
-        for o, a, s in late:
+        for o, a, s, *rd in late:
+            if rd and rd[0]: place(o, i, t, lambda q: Matrix.Translation(Vector(RIDE[rd[0]](q)) / 1000))
             g = soft((t - a) / s) if s else float(t >= a)
             if s: FI.grown(o, g)
             else: o.hide_render = g < 0.5
@@ -264,15 +303,21 @@ def take(t0, S=None):
         # light: the Moon goes dark slowly, the parts stay in the sun; before the drop the light comes back
         k = 1 - 0.52 * soft((t - 0.5) / 2.2) * (1 - soft((t - B2 - 9.9) / 1.4)); dim(k)
         e = soft((t - 0.6) / 2.0) * (1 - soft((t - B2 - 0.2) / 2.0)); c = D_at(t) @ Vector((0.08, 0, 0)); rim.location = c + Vector((-0.10, 0.42, 0.34)); E.look_at(rim, c); rim.data.energy = 7.0 * SZ ** 2 * e + 1e-4; e = soft((t - B2 + 0.5) / 2.0) * (1 - soft((t - B3 + 0.2) / 1.6)); c = Vector((-0.66, 0, 0.62)); rim2.location = c + Vector((-0.35, 0.9, 0.75)); E.look_at(rim2, c); rim2.data.energy = 26.0 * SZ ** 2 * e + 1e-4
+        x = dart_looks(t, ob, rest, glass); ar.hide_render = x < 0.02
+        if x >= 0.02:
+            def up_at(q): p = D_at(q) @ Vector((0.1415, 0, 0.0045)); return Matrix.Translation(p) @ Matrix.Diagonal((x, x, x, 1))
+            place(ar, i, t, up_at)
         fr.glint = None; best = 0.0
-        for q in IT + [Dart_]:
+        for q in IT + MORE_:
             s = shine(t, q)
-            if s > best: best = s; w_ = (L_at(t) @ q.c if q.items and q.items[0][0].name.startswith("base") else D_at(t) @ q.c); fr.glint = w_
+            if s > best: best = s; w_ = (L_at(t) @ q.c if q.items and q.items[0][0].name.startswith("base") else D_at(t) @ (q.c + (Vector(RIDE[q.ride](t)) / 1000 if q.ride else Vector()))); fr.glint = w_
         if fr.glint is not None: v = (Vector(camera_at(t)[:3]) - fr.glint); flash.location = fr.glint + v.normalized() * min(0.16, v.length * 0.25) + Vector((0.03, 0, 0.07)); fl_.energy = 0.9 * SZ ** 2 * best * (1 if t < B2 else 1.7)
         else: fl_.energy = 0.0
         for o in (rim, rim2, flash): o.hide_render = o.data.energy < 0.002                   # a lamp that is off costs no time
-    Dart_ = Part("dart", [], DART_IN, [(1, 0, 0)], big=True); Dart_.items, Dart_.c = [], Vector((0.02, 0, 0.0))
+    Dart_ = Part("dart", [], DART_IN, [(1, 0, 0)], big=True); Dart_.items, Dart_.c = [], Vector((0.02, 0, 0.0)); MORE_ = [Dart_] + more_clicks()
+    for q, c in zip(MORE_[1:], ((110, 0, 70), (150, 0, 12), (50, 20, 11))): q.items, q.c = [], Vector(c) / 1000
     for q in IT: q.oc, q.done = {}, {}
+    rides = {i: q.ride for q in PD for i in q.ids}
     def marks(i):
         """for every label that is to be seen: the middle of its part and its four outermost points in the picture; the same for the whole dart and the whole machine"""
         t = t0 + i / FPS; out = {}; bpy.context.view_layer.update(); allp = {**ob, **lo}
@@ -282,12 +327,10 @@ def take(t0, S=None):
             for k, j in (("l", np.nanargmin(q[:, 0])), ("r", np.nanargmax(q[:, 0])), ("t", np.nanargmin(q[:, 1])), ("b", np.nanargmax(q[:, 1]))): out[f"{name}.{k}"] = tuple(pts[int(j)])
         def cloud(o, n=160): v = FI.verts(o); v = v[:: max(1, len(v) // n)]; M_ = np.array(o.matrix_world); return v @ M_[:3, :3].T + M_[:3, 3]
         def tip(o): v = FI.verts(o); w_ = v[v[:, 0] > v[:, 0].max() - 0.010]; return np.array(o.matrix_world @ Vector(w_.mean(0)))
-        for k, (p, a, b) in LABELS.items():
-            if a - 0.01 <= t <= b + 0.5: pts = cloud(allp[p][0], 500); out[k] = tuple(pts.mean(0)) if k not in ("drum", "leg", "springs") else tuple(pts[np.argsort(np.linalg.norm(pts - pts.mean(0), axis=1))[0]]); ends(k, pts)
-        if "frame" in out: out["frame"] = tuple(world(D_at(t) @ Vector((0.112, 0.0170, 0.001))))
+        for k, (p, a, b, *at_) in LABELS.items():
+            if a - 0.01 <= t <= b + 0.5: pts = cloud(allp[p][0], 500); out[k] = tuple(world(D_at(t) @ (Vector(np.array(at_[0]) + (RIDE[rides[p]](t) if rides.get(p) else 0)) / 1000))) if at_ else tuple(pts.mean(0)) if k not in ("drum", "leg", "springs") else tuple(pts[np.argsort(np.linalg.norm(pts - pts.mean(0), axis=1))[0]]); ends(k, pts)
         if "drills" in out: out["drills"] = tuple(tip(ob["d:drill_leg_L_auger"][0]))
-        if 5.9 <= t <= 10.3: pts = cloud(ob["d:drill_leg_L_auger"][0]); ends("drills2", pts)
-        if t < B2 + 0.5: ends("dart", np.vstack([cloud(o, 40) for q in PD if t >= q.click - 0.02 and q.name != "leg" for o, *_ in q.items] or [np.zeros((1, 3))]))
+        if t < B2 + 0.5: ends("dart", np.vstack([cloud(o, 40) for q in PD if t >= q.click - 0.02 for o, *_ in q.items] or [np.zeros((1, 3))]))
         elif t > B2 + 1: ends("machine", np.vstack([cloud(o, 40) for q in PL if t >= q.click - 0.02 for o, *_ in q.items] + ([cloud(o, 40) for v in ob.values() for o in v] if t >= DART_IN else []) + ([cloud(rv.body, 100)] if t > B3 else [])))
         if fr.glint is not None: out["glint"] = tuple(world(fr.glint))
         return out
@@ -309,6 +352,72 @@ def darker(objs):
         for a, sp, v in knobs:
             if abs(a.default_value[0] - k) > 1e-4: a.default_value = (k, k, k, 1); sp.default_value = v * k
     return dim
+
+
+def looks(objs):
+    """three numbers on each object: dull (0..1 darker), ghost (0..1 like glass, only its edges stay), glow (light of its own). glass(True) switches the ghost part on: it costs time"""
+    links = []
+    for m in {m for o in objs if o.type in ("MESH", "CURVE") for m in o.data.materials if m}:
+        nt = m.node_tree; N = nt.nodes.new; L = nt.links.new
+        def att(k): a = N("ShaderNodeAttribute"); a.attribute_type = "OBJECT"; a.attribute_name = k; return a.outputs["Fac"]
+        def ma(op, a, b, c=None):
+            x = N("ShaderNodeMath"); x.operation = op
+            for i, v in enumerate((a, b, c)):
+                if v is None: continue
+                if isinstance(v, (int, float)): x.inputs[i].default_value = v
+                else: L(v, x.inputs[i])
+            return x.outputs[0]
+        k = ma("SUBTRACT", 1.0, att("dull")); glow = att("glow")
+        for b in [n for n in nt.nodes if n.type == "BSDF_PRINCIPLED"]:
+            q = b.inputs["Base Color"]; x = N("ShaderNodeVectorMath"); x.operation = "SCALE"; L(k, x.inputs["Scale"])
+            if q.links: L(q.links[0].from_socket, x.inputs[0])
+            else: x.inputs[0].default_value = q.default_value[:3]
+            L(x.outputs[0], q); w = b.inputs["Specular IOR Level"]
+            if w.links: L(ma("MULTIPLY", w.links[0].from_socket, k), w)
+            else: L(ma("MULTIPLY", w.default_value, k), w)
+            if not b.inputs["Emission Strength"].links and b.inputs["Emission Strength"].default_value in (0.0, 1.0) and not b.inputs["Emission Color"].links: b.inputs["Emission Color"].default_value = (0.0, 0.42, 1.0, 1); L(glow, b.inputs["Emission Strength"])
+        out = next((n for n in nt.nodes if n.type == "OUTPUT_MATERIAL" and n.is_active_output), None)
+        if out is None or not out.inputs["Surface"].links: continue
+        src = out.inputs["Surface"].links[0].from_socket; f = N("ShaderNodeLayerWeight"); f.inputs["Blend"].default_value = 0.35; mix = N("ShaderNodeMixShader"); tr = N("ShaderNodeBsdfTransparent"); edge = ma("MULTIPLY_ADD", ma("POWER", f.outputs["Facing"], 2.2), 0.75, 0.05); L(ma("MULTIPLY", att("ghost"), ma("SUBTRACT", 1.0, edge)), mix.inputs[0]); L(src, mix.inputs[1]); L(tr.outputs[0], mix.inputs[2]); links.append((nt, src, mix.outputs[0], out.inputs["Surface"]))
+    state = [None]
+    def glass(on):
+        if on == state[0]: return
+        state[0] = on
+        for nt, a, b, c in links: nt.links.new(b if on else a, c)
+    return glass
+
+
+def look_of(o, **k):
+    for n, v in k.items():
+        v = round(float(v), 4)
+        if o.get(n) != v: o[n] = v; o.update_tag()
+
+
+SHELL = ("d:frame", "d:tail_plate", "d:cover_top", "d:cover_belly", "d:hatch", "d:nose", "d:cap_L", "d:cap_R", "d:righting_leg", "d:drill_leg_L", "d:drill_leg_R", "d:drill_leg_L_auger", "d:drill_leg_R_auger", "d:leg_carrier")
+def fade(t, a, b, w=0.35): return soft((t - a) / w) * (1 - soft((t - b) / w))
+def dart_looks(t, ob, rest, glass):
+    """while labels stand, what they do not name goes darker; the frame turns to glass where it would hide a part; at the end only the orientation sensor glows"""
+    X = fade(t, SPIN[0] + 0.1, SPIN[1] - 0.35, 0.5); G2 = fade(t, 4.05, 7.0); G5 = fade(t, 17.55, 20.75); dull = 0.0; on = set()
+    for k, (a, b) in GROUPS.items():
+        u = fade(t, a - 0.1, b - 0.15, 0.4)
+        if u > 0: dull = u; on = {LABELS[n][0] for n in LABELS if LABELS[n][2] == b and LABELS[n][1] < B2}
+    if "d:frame" in on or "d:nose" in on: dull = 0.0                       # there the whole thing is meant
+    if "d:drill_leg_L_motor" in on: on |= {f"d:drill_leg_{q}_{x}" for q in "LR" for x in ("motor", "shaft")} | {"d:deploy_shaft", "d:leg_shaft"}
+    if "d:cell_1" in on: on |= {"d:contacts_mid_strip"}
+    if "d:xiao" in on: on |= {"d:antenna", "d:xiao_antenna"}
+    for n, v in ob.items():
+        gh = max(X if n in SHELL else 0.0, max(0.92 * G2, 0.75 * G5) if n == "d:frame" else 0.0); du = max(0.62 * dull if n not in on else 0.0, 0.80 * X if n != "d:bno085" else 0.0)
+        if n in ("d:cell_1", "d:cell_2"): du -= 3.0 * G2                      # black cells in a black frame: lighter while they are named
+        for o in v: look_of(o, ghost=gh, dull=du, glow=1.6 * X if n == "d:bno085" else 0.0)
+    for o in rest: look_of(o, ghost=0.0, dull=max(0.62 * dull, 0.85 * X), glow=0.0)
+    glass(max(X, G2, G5) > 0)
+    return X
+
+
+def arrow(parent):
+    """points up from the orientation sensor, whatever the dart does (mm, foot at 0)"""
+    n = 40; a = np.linspace(0, 2 * math.pi, n, endpoint=False); ring = lambda r_, z: np.c_[r_ * np.cos(a), r_ * np.sin(a), np.full(n, z)]; P_ = [ring(0.01, 0), ring(1.3, 0), ring(1.3, 40), ring(5.0, 40), ring(0.01, 56)]; v = np.vstack(P_) * 0.001; i = np.arange(n); j = (i + 1) % n; f = np.vstack([np.c_[i + k * n, j + k * n, j + (k + 1) * n, i + (k + 1) * n] for k in range(4)])
+    m = bpy.data.materials.new("up_arrow"); m.use_nodes = True; nt = m.node_tree; nt.nodes.clear(); e = nt.nodes.new("ShaderNodeEmission"); e.inputs[0].default_value = (0.0, 0.42, 1.0, 1); e.inputs[1].default_value = 1.5; nt.links.new(e.outputs[0], nt.nodes.new("ShaderNodeOutputMaterial").inputs[0]); o = D.obj("up_arrow", D.mesh("up_arrow", v, f, m, smooth=40), "DART", parent); o.visible_shadow = False; return o
 
 
 def finer(objs, keep):

@@ -11,10 +11,10 @@ def say(im, t, a, b, text, x, y, size, bold=True, anchor="mm"):
 
 
 def ea6_drill(t, im, m):
-    if t < 2.1: import over_pulse; return over_pulse.got_up(im, 1 - over_pulse.soft((t - 1.8) / 0.25))
+    if t < 1.6: import over_pulse; return over_pulse.got_up(im, 1 - over_pulse.soft((t - 1.3) / 0.25))
     im = say(im, t, 7.5, 11.6, "Drills in by itself: 9 to 15 seconds, by our sums.", 0.5, 0.855, 0.056)
     im = say(im, t, 11.8, 14.8, "The rope tugs gently to help.", 0.5, 0.855, 0.056)
-    return say(im, t, 15.0, 20.4, "Best case. By our sums it usually stops earlier.\nWe test that next.", 0.5, 0.868, 0.054, False)
+    return say(im, t, 15.0, 20.4, "This is the best case. By our sums it usually stops earlier,\nand that is what we test next.", 0.5, 0.868, 0.052, False)
 
 
 def ea8_up(t, im, m): return say(im, t, 1.1, 4.8, "Then it lets go.", 0.5, 0.855, 0.056)

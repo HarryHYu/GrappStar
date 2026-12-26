@@ -38,7 +38,7 @@ SAY = [
  ("ea3b_shot", 6.0, 2.8, "And off it goes."),
  ("ea4b_flight", 0.6, 5.8, "The rover can't see everything, so the dart will look too. Uh oh, a rock."),
  ("ea4b_flight", 7.2, 7.6, "So the rope will slow it down in little tugs, and it'll land short, in the soft spot."),
- ("ea5b_flip", 3.0, 3.0, "Then the leg just flips it over."),
+ ("ea5b_flip", 2.5, 4.4, "Then the leg tips it over, and the arms roll it upright."),
  ("ea6_drill", 0.6, 7.0, "Now the important bit. The arms push down, it stands up on its drills, and they bite."),
  ("ea6_drill", 8.4, 5.4, "The rope will give little tugs to help them settle in."),
  ("ea6_drill", 14.6, 5.0, "That's the best case. It'll usually stop earlier. We test that next."),

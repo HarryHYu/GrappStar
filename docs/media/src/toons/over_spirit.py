@@ -36,8 +36,8 @@ def put(im, x, y, s, size, a=1.0, bold=False, col=(255, 255, 255), anchor="mm"):
     im.paste(L.convert("RGB"), (0, 0), L.getchannel("A")); return im
 def line(im, s, a=1.0, y=0.855, size=58): return put(im, 0.5, y, s, size, a)
 def hud(im, day=None, a=1.0, col=(235, 235, 235), size=44):
-    put(im, 0.066, 0.092, "SPIRIT", 34, a * 0.85, True, (235, 235, 235), "lm")
-    return put(im, 0.066, 0.140, "DAY {:,}".format(int(day)), size, a, True, col, "lm") if day is not None else im
+    put(im, 0.066, 0.088, "SPIRIT", 46, a * 0.9, True, (235, 235, 235), "lm")                          # large enough to be read on a phone
+    return put(im, 0.066, 0.153, "DAY {:,}".format(int(day)), size * 1.5, a, True, col, "lm") if day is not None else im
 def credit(im, s, a=1.0): return put(im, 0.945, 0.952, s, 26, a * 0.9, col=(205, 205, 205), anchor="rm")
 
 

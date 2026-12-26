@@ -150,7 +150,9 @@ def sp2_made(o):
         t = i / FPS; c = [k for k, a in enumerate(C[:-1]) if t >= a][-1]; s = t - C[c]; n = C[c + 1] - C[c]; fl = 0.92 * math.exp(-s / 0.075) if s < 0.5 else 0.0; hop = -26 * math.exp(-s / 0.05)          # the slide drops into its place
         if c == 0: a = P[0].at(1660 + 18 * s, 930 + hop, 2250 - 150 * s)
         elif c == 1: a = P[1].at(1090 + 10 * s, 1010 + hop, 2060 - 110 * s)
-        elif c == 2: k = s > 0.55; q = 3.2 * math.exp(-s * 1.2) + 2; a = P[2][k].at(1500 + q * math.sin(61 * s), (790 if k else 930) + q * math.sin(47 * s) - 40 * s, 2480 - 130 * s)
+        elif c == 2:
+            q = 3.2 * math.exp(-s * 1.2) + 2; u = lin((s - 0.55) * FPS / 5 + 0.5); shot_ = lambda k: P[2][k].at(1500 + q * math.sin(61 * s), (790 if k else 930) + q * math.sin(47 * s) - 40 * s, 2480 - 130 * s)
+            a = shot_(0) if u <= 0 else shot_(1) if u >= 1 else shot_(0) * (1 - u) + shot_(1) * u                              # the second photo of the launch comes over five pictures, not in one
         elif c == 3: a = stars(o, s / n)
         elif c == 4: moving(cam, i, lambda q: place(q - C[4]) @ look_); moving(bags, i, lambda q: place(q - C[4])); a = calm(frame(at=i))
         else: a = P[5].at(1600, 1050 + hop, 2760 - 110 * brake(s / 2.4))

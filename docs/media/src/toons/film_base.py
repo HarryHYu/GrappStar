@@ -18,7 +18,7 @@ def _mats():
     return dict(green=G.M("pcb_green"), blue=G.M("pcb_blue"), ic=G.M("ic"), gold=G.M("gold"), tin=G.M("tin"), black=G.M("black"),
                 alu=P("el_alu", (0.55, 0.57, 0.60, 1), 0.32, 0.6, metal_=0.9), cool=P("el_cool", (0.016, 0.016, 0.018, 1), 0.34, 0.6, metal_=0.6),
                 term=P("el_term", "#1f7a3a", 0.4), cap=P("el_cap", "#1b3f9e", 0.3, coat=0.3), white=P("el_white", "#e8e8e4", 0.4),
-                wrap=P("el_wrap", "#1556b0", 0.3, coat=0.4), label=P("el_label", "#e9b200", 0.35), red=P("el_red", "#c4140c", 0.35),
+                wrap=P("el_wrap", (0.022, 0.024, 0.028, 1), 0.45, 0.3), plate=P("el_plate", (0.040, 0.043, 0.049, 1), 0.50, 0.45, coat=0.05), label=P("el_label", "#e9b200", 0.35), red=P("el_red", "#c4140c", 0.35),
                 yellow=P("el_yellow", "#f0b000", 0.35), case=P("el_case", (0.030, 0.032, 0.036, 1), 0.36, 0.55, metal_=0.4))
 
 
@@ -103,17 +103,24 @@ def receiver(m):
     return b
 
 
-BAT = (-305.0, -259.0, 70.0, 208.0)                                               # x0, x1, y0, y1 of the battery on the deck behind the launcher's plate
+BAT = (-168.0, -30.0, 196.5, 242.5)                                               # x0, x1, y0, y1 of the battery: flat beside the launcher's plate, touching it
+UNDER = 3.0                                                                        # thickness of the thin plate under everything (mm)
+BASE = (-190.0, 148.0, -90.0, 250.0)                                               # x0, x1, y0, y1 of that plate: the launcher's plate, receiver, camera post and battery stand on it
 
 
 def battery(m):
-    """battery: the 3-cell pack in its blue wrap, a label, and the thick red and black leads with the yellow plug"""
+    """battery: the 3-cell pack in a dark grey wrap, lying flat along the plate, with a small yellow plug at its rear end"""
     b = D.Build(); x0, x1, y0, y1 = BAT; z = GZ
     b.box((x0, y0, z), (x1, y1, z + 35), m["wrap"], 4.0, 3)
-    b.box((x0 + 6, y0 + 24, z + 34.6), (x1 - 6, y1 - 30, z + 35.4), m["label"], 0.2)
-    for k, w in enumerate((30, 22, 26)): b.box((x0 + 14 + 8 * k, y0 + 34, z + 35.3), (x0 + 17 + 8 * k, y0 + 34 + w * 1.6, z + 35.6), m["black"], 0.05)
-    b.box((x0 + 2, y0 - 2, z + 6), (x1 - 2, y0 + 2, z + 30), m["black"], 1.0)
+    b.box((x0 + 30, y0 + 7, z + 34.6), (x1 - 24, y1 - 7, z + 35.4), m["case"], 0.2)
+    b.box((x0 - 2, y0 + 3, z + 6), (x0 + 2, y1 - 3, z + 30), m["black"], 1.0)
+    b.box((x0 - 16, y1 - 15, z), (x0 - 2, y1 - 1, z + 11), m["yellow"], 1.2)
     return b
+
+
+def base(m):
+    """one thin plate, the colour of the rover's deck, under everything"""
+    b = D.Build(); x0, x1, y0, y1 = BASE; b.box((x0, y0, GZ - UNDER), (x1, y1, GZ), m["plate"], 1.0); return b
 
 
 def wire(name, pts, r, mat, parent):
@@ -121,16 +128,15 @@ def wire(name, pts, r, mat, parent):
     return D.obj(name, D.mesh(name, v * D.MM, f, mat, smooth=80), "BASE", parent)
 
 
-MAKERS = dict(computer=computer, control=control, driver=driver, receiver=receiver, battery=battery)
+MAKERS = dict(computer=computer, control=control, driver=driver, receiver=receiver, battery=battery, base=base)
 
 
 def electronics(root):
     """builds them all as children of the launcher's root -> {name: [objects]}; each list moves as one part"""
     m = _mats(); out = {k: [f(m).make("el_" + k, "BASE", root)] for k, f in MAKERS.items()}
     x0, x1, y0, y1 = BAT; z = GZ
-    plug = D.Build(); plug.box((x1 - 6, y1 + 26, z), (x1 + 10, y1 + 44, z + 9), m["yellow"], 1.5); out["battery"].append(plug.make("el_plug", "BASE", root))
-    for name, c, dy in (("el_red", m["red"], 0), ("el_blk", m["black"], 8)):
-        out["battery"].append(wire(name, [(x0 + 18 + dy, y1 - 1, z + 22), (x0 + 20 + dy, y1 + 24, z + 18), (x1 - 8 + dy, y1 + 34, z + 5), (x1 + 2, y1 + 30 + dy, z + 5)], 2.6, c, root))
+    for name, c, d in (("el_red", m["red"], 0), ("el_blk", m["black"], 6)):              # short cable from the plug up into the box
+        out["battery"].append(wire(name, [(x0 - 9, y1 - 11 + d, z + 10), (x0 - 16 - d, y1 - 14, z + 30), (x0 - 16 - d, y0 + 10, z + 40), (x0 - 8 - d, 190, z + 34)], 2.4, c, root))
     out["receiver"].append(wire("el_av", [(56, 91, z + 8), (44, 88, z + 6), (50, 62, z + 6), (58, 30, z + 6), (49, 12, -148)], 2.0, m["yellow"], root))
     return out
 
@@ -171,7 +177,7 @@ def plan_launcher(ids, group):
     dg = lambda az, el, n=60.0: (n * math.cos(math.radians(az)) * math.cos(math.radians(el)), n * math.sin(math.radians(az)) * math.cos(math.radians(el)), n * math.sin(math.radians(el)))
     gear = list(group("motor unit")) + ["motor_disc_screws", "motor_shear_pins"]
     return [
-        P("plate", ["frame_deck_1", "frame_deck_2"] + k("i:foot", "i:stand", "i:motor"), t(1.0), [(0, 0, -60)], 0.8, (-0.3, -0.95), (Z, 70), 20, True),
+        P("plate", ["el_base", "frame_deck_1", "frame_deck_2"] + k("i:foot", "i:stand", "i:motor"), t(1.0), [(0, 0, -60)], 0.8, (-0.3, -0.95), (Z, 70), 20, True),
         P("side R", ["launch_side_r"], t(1.5), [(0, -90, 0)], 1.0, (0.9, 0.4), (Y, 80), 25), P("rails", group("rear rail") + group("front rail"), t(1.5), [(0, 110, 0)], 1.1, (0.4, 0.95), (Y, -70), 25, True),
         P("big gear", group("big gear"), t(1.5), [(0, 90, -40), (0, 0, -40)], 1.1, (-0.9, 0.7), (Y, 160), 30), P("gear axle", group("gear axle") + k("s:gear axle"), t(2.0), [(0, -110, 0)], 1.0, (0.8, -0.3), (Y, 200), 25),
         P("drive gear", group("drive gear"), t(2.0), [(0, 90, -40), (0, 0, -40)], 1.1, (0.9, 0.7), (Y, 160), 30), P("sleeve", ["launch_sleeve"], t(2.0), [(0, -130, 0)], 1.0, (-0.8, -0.3), (Y, 90), 25), P("rings", ["launch_spacer_big", "launch_spacer_drive"], t(2.0), [(0, 60, 0)], 1.0, (0.1, 0.95), (Y, 90), 25),
@@ -251,7 +257,7 @@ def camera_at(t):
         k(0.6, c0, -96, 15, 1.15, 70); k(2.0, P_(-30, 0, -5), -98, 16, 1.00, 45)
         k(4.3, P_(-20, 0, 12), -100, 17, 0.97, 45); k(6.8, P_(-20, 0, 12), -103, 17, 0.95, 45)
         k(9.0, P_(-60, -20, -30), -118, 20, 0.90, 45); k(11.3, P_(-60, -20, -30), -123, 20, 0.88, 45)
-        k(12.6, P_(-55, 60, -140), 55, 50, 0.93, 52, 9); k(15.5, P_(-55, 60, -140), 66, 50, 0.90, 52, 9)
+        k(12.6, P_(12, 20, -140), 55, 50, 0.93, 52, 9); k(15.5, P_(12, 20, -140), 66, 50, 0.90, 52, 9)
         k(16.5, P_(-75, 50, -50), 66, 20, 1.10, 45); k(19.0, P_(-75, 50, -50), 69, 20, 1.08, 45)
         mid = own((-1.02, 0.0, 0.11))                                # the middle of the big rover, a little above its deck
         k(19.8, P_(-50, 20, -150), 62, 11, 1.85, 42); k(20.55, P_(-50, 20, -150), 60, 11, 1.85, 42)      # low and still: the machine hangs, then drops
@@ -302,8 +308,15 @@ def dimmer(fr):
 KEY = 18.0                                                            # strength of that lamp (in the machine's own metres)
 
 
+def height(t):
+    """of the machine above the deck (m): it comes to rest on the thin plate under it"""
+    if t < FALL: return HIGH
+    return max(HIGH - G0 * (t - FALL) ** 2 / 2, UNDER / 1000)
+
+
 def lifted(t0):
     """take() of film_build, and on top of it: the mechanism and the dart go out of the way for the electronics and come back"""
+    O2.SOLAR = True                                                    # solar cells on the deck from bu2b on: the rover comes into sight only later, nobody sees them appear
     fr = take(t0, sys.modules[__name__]); size = bpy.data.objects["size"]; up_ = []
     def lifter(name, parent):
         e = bpy.data.objects.new(name, None); bpy.context.scene.collection.objects.link(e); e.parent = parent; up_.append(e); return e

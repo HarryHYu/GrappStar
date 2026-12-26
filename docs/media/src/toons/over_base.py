@@ -9,9 +9,9 @@ HEAD, LINE = O.HEAD, O.LINE
 # name: (from, to, head, line, x, y of the left end of the head's base line as parts of the picture); seconds after the beginning of bu2b
 L = {k: (B2 + a, B2 + b, h, s, x, y) for k, (a, b, h, s, x, y) in dict(
     rail=(4.55, 6.9, "Rail and sled", "guide the dart", 0.045, 0.14), springs=(4.7, 6.9, "Springs", "throw it", 0.76, 0.14),
-    motor=(9.0, 11.4, "Motor", "from a car's wipers", 0.045, 0.82), gears=(9.15, 11.4, "Gears", "first pull the springs, then the rope", 0.045, 0.12), drum=(9.3, 11.4, "Rope drum", "9 metres of rope", 0.74, 0.14),
+    motor=(9.0, 11.4, "Motor", "from a car's wipers", 0.76, 0.82), gears=(9.15, 11.4, "Gears", "first pull the springs, then the rope", 0.045, 0.12), drum=(9.3, 11.4, "Rope drum", "9 metres of rope", 0.045, 0.82),
     computer=(13.15, 15.5, "Main computer", "finds the spot, runs everything", 0.045, 0.12), control=(13.25, 15.5, "Control board", "gives the motor its orders", 0.62, 0.12),
-    driver=(13.35, 15.5, "Motor driver", "power for the motor", 0.425, 0.86), receiver=(13.45, 15.5, "Video receiver", "picks up the dart's camera", 0.68, 0.86),
+    driver=(13.35, 15.5, "Motor driver", "power for the motor", 0.76, 0.86), receiver=(13.45, 15.5, "Video receiver", "picks up the dart's camera", 0.045, 0.895),
     watch=(16.6, 19.0, "Camera", "looks ahead", 0.045, 0.14), battery=(16.65, 19.0, "Battery", "12 volts", 0.76, 0.845)).items()}
 
 

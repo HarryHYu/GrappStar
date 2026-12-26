@@ -195,7 +195,7 @@ def mo6_whack(o):
         ground2 = Q.Moon.build(land2); ground2.name = "moon_later"; dark_in_furrow(ground2)
         stones("rocks2b", land2, mg, 900, (-4, 9, -3.2, 5), 0.004, 0.06, 8, 0.8, 0.0, **open_); stones("rocks2farb", land2, mg, 320, (-16, 22, 4, 34), 0.04, 0.5, 32, **open_); stones("rocks3b", land2, mg, 420, (9, 15, -3.2, 5), 0.004, 0.06, 18, 0.8, 0.0, **open_)
         stone = Q.dust(False, True)
-        for j, (x, y, r_) in enumerate(((1.55, -1.95, 0.24), (3.7, -2.35, 0.19), (5.9, -1.55, 0.17), (6.3, -2.55, 0.25), (10.3, -1.5, 0.2), (2.7, 1.9, 0.30), (5.0, 2.9, 0.48), (7.9, 2.3, 0.34), (11.2, 1.9, 0.42))):
+        for j, (x, y, r_) in enumerate(((1.55, -1.95, 0.24), (3.7, -2.35, 0.19), (5.7, -2.95, 0.13), (6.6, -2.75, 0.2), (10.3, -1.5, 0.2), (2.7, 1.9, 0.30), (5.0, 2.9, 0.48), (7.5, 3.7, 0.34), (11.2, 1.9, 0.42))):
             v_, f_ = E.ico(5, 90 + j, 0.14, 0.85); q_ = E.obj("big%d" % j, E.mesh("big%d" % j, v_ * r_, f_, stone, smooth=0), "ENV"); q_.data.shade_smooth(); q_.location = (x, y, float(land2.z(x, y)) + r_ * 0.25); q_.rotation_euler = (0, 0, 1.7 * j)
     fl = ground(land, -5.0, 11.0, -4.0, 5.0, 0.012); fl2 = ground(land2, -5.0, 16.0, -4.5, 5.5, 0.012); zf = lambda x, y: float(fl(x, y)); zf2 = lambda x, y: float(fl2(x, y))
     Sky(MARS, MOON).set(1.0, -58.0)                              # the same sky and sun as at the end of mo5b_far
@@ -331,8 +331,8 @@ def mo6_whack(o):
     grit += [Grit("off%d" % j, tuple(f), (way.x * 0.6, way.y * 0.6, 0.8), 1.5, 0.55, 420, 1.62, flight_t(0.15), 0.05, "#a8a49d", (0.0025, 0.012), 30 + j, fl, 0.06) for j, f in enumerate(feet)]
     for j, (q, p) in enumerate(at.hits):
         big = j == 0; c_ = (p[0], p[1], zf2(p[0], p[1]) + 0.01)
-        grit.append(Grit("down%d" % j, c_, (way.x * 0.30, way.y * 0.30, 1.0), 2.7 if big else 1.6, 0.62 if big else 0.75, 1900 if big else 800, 1.62, flight_t(q), 0.07, "#a8a49d", (0.004, 0.019), 40 + j, fl2, 0.12))
-        if big: grit += [Grit("peb", c_, (way.x * 0.45, way.y * 0.45, 0.9), 2.3, 0.75, 130, 1.62, flight_t(q), 0.05, "#77736d", (0.016, 0.040), 43, fl2, 0.14), Grit("ring", c_, (0, 0, 0.25), 1.5, 1.0, 700, 1.62, flight_t(q), 0.05, "#a8a49d", (0.004, 0.016), 44, fl2, 0.12)]
+        grit.append(Grit("down%d" % j, c_, (way.x * (0.85 if big else 0.3), way.y * (0.85 if big else 0.3), 1.0), 3.5 if big else 1.6, 0.55 if big else 0.75, 2600 if big else 800, 1.62, flight_t(q), 0.12, "#c2beb6" if big else "#a8a49d", (0.007, 0.028) if big else (0.004, 0.019), 40 + j, fl2, 0.16))
+        if big: grit += [Grit("peb", c_, (way.x * 0.9, way.y * 0.9, 0.9), 3.3, 0.6, 220, 1.62, flight_t(q), 0.08, "#8a867f", (0.024, 0.055), 43, fl2, 0.18), Grit("ring", c_, (0, 0, 0.25), 1.5, 1.0, 700, 1.62, flight_t(q), 0.05, "#a8a49d", (0.004, 0.016), 44, fl2, 0.12)]
     across = np.array((-way.y, way.x))
     for j in range(11):                                                # the two walls: clods thrown to both sides as he goes
         q = t2 + 0.02 + 0.10 * j; p = trunk[int(min(q * 48, len(trunk) - 1))]; v_ = np.linalg.norm(trunk[int(min(q * 48 + 2, len(trunk) - 1))] - p) * 24

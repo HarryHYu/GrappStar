@@ -79,6 +79,9 @@ class Cake:
         # the ground behind the cut, the slice of ground in front of it, the wall behind the grains
         X = E.graded(0.03, 0.0011, 0.17, 60.0, 1.10); Y = E.graded(0.0, 0.0011, 0.10, 60.0, 1.07); Y = Y[Y >= -1e-9]; s.gx, s.gy, s.base, s.top = s._ground("ground", X, Y + CUT + 0.0006); s.slice = []
         if not out: s.slice.append(s._ground("slice", X, (CUT + 0.0005 - Y)[::-1])[3])
+        if out:                                                              # no skin of ground across the open mouth of the near hole
+            import bmesh
+            k = ((s.pit(s.gx, s.gy, 0.0) < -0.004) & (s.gy < 0)).ravel(); bm = bmesh.new(); bm.from_mesh(s.top.data); bm.faces.ensure_lookup_table(); bmesh.ops.delete(bm, geom=[q for q in bm.faces if any(k[v.index] for v in q.verts)], context="FACES_ONLY"); bm.to_mesh(s.top.data); bm.free()
         wx, wz = np.arange(s.XA + 0.002, s.XB - 0.002, 0.0008), np.r_[np.linspace(-0.26, -s.DEEP, 5)[:-1], np.arange(-s.DEEP, -0.056, 0.0016), np.linspace(-0.056, 0.0, 71)]; s.wx, s.wz = wx, wz; a, b = len(wx), len(wz); i = np.arange(b - 1)[:, None] * a + np.arange(a - 1)[None]; s.wall = D.obj("wall", D.mesh("wall", np.zeros((a * b, 3)), np.stack([i, i + a, i + a + 1, i + 1], -1).reshape(-1, 4), s.m[1], smooth=0), "ENV"); s.wall.data.shade_smooth(); attr(s.wall.data, "glow", "FLOAT", "value", np.zeros(a * b)); s.tree = cKDTree(s.P)
         W = np.stack(np.meshgrid(wx, wz), -1).reshape(-1, 2); s.wc = s.plain[s.tree.query(W)[1]]; s.wc = np.where((W[:, 1] < -s.DEEP)[:, None], s.wc * 0.5, s.wc)
         n = 74000; x, y = r.uniform(-0.27, 0.32, n), CUT + 0.0008 + 0.34 * r.random(n) ** 1.7; s._loose("loose", x, y)

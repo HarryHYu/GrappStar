@@ -1,6 +1,6 @@
 """Writing on ma1b_mars and mo5b_far: the bows, the metres on the ground, the words of SHOTLIST2.md"""
 from PIL import Image, ImageDraw, ImageFont
-from over_window import disc
+from over_window import disc, whole
 SHOTS = ["ma1b_mars", "mo5b_far"]
 # sounds he makes: second of the shot, seconds long, what
 VOICE = {"ma1b_mars": [(3.68, 0.30, "the Martian: tiny high gasp, he sees us"), (4.24, 0.55, "the Martian: thin quick squeak, runs behind the rock, stops short when he is hidden"), (6.48, 0.40, "the Martian: frightened squeak, jumps up from behind the rock"), (6.95, 1.90, "the Martian: small hoppy squeaks, one for each jump (about 5 a second), get softer to the right"),
@@ -51,7 +51,7 @@ def flown(P, x): return [p for p in P if p[0] < x]
 
 
 def ma1b_mars(t, im, m):
-    p = Pen(im); a = io(t, 1.8, 5.25)
+    im = whole(im) if 8.14 < t < 8.56 else im; p = Pen(im); a = io(t, 1.8, 5.25)
     if a: x = m["rovertop"][0]; p.text(max(x, 0.27), 0.115, "A 30 kg rover feels like 11 kg here.", 50, a, True)
     if 6.2 <= t < 11.25:
         E, M = curve(m, "earth"), curve(m, "mars"); w = io(t, 6.95, 99, 0.4); scale(p, m, 14, w); dots(p, E, 0.9 * w); x = m["dart"][0] if t < 9.15 else 9.0; f = flown(M, x); p.line(f + ([m["dart"][:2]] if t < 9.15 else []), 5.0, NEW, w)
@@ -82,5 +82,5 @@ def mo5b_far(t, im, m):
     if t >= 3.7:
         E, M, L = curve(m, "earth"), curve(m, "mars"), curve(m, "moon"); w = io(t, 4.5, 99, 0.4); scale(p, m, 32, w); dots(p, E, 0.9 * w, 2.8, 14); dots(p, M, 0.9 * w, 2.8, 14); p.line(flown(L, m["dart"][0]) + [m["dart"][:2]], 5.0, NEW, w); g = io(t, 6.3, 99, 0.6)
         if g > 0: u = next((j for j, q in enumerate(L) if q[0] > m["dart"][0]), len(L) - 1); dots(p, L[u:], g, 2.8, 14, NEW, (0.0, g))
-        p.text(E[-1][0], E[-1][1] + 0.085, "about 5 m on Earth", 60, io(t, 5.1, 99), True); p.line([(M[-1][0], M[-1][1] + 0.035), (M[-1][0], M[-1][1] + 0.138)], 2.4, WHITE, 0.8 * io(t, 5.6, 99)); p.text(M[-1][0], M[-1][1] + 0.176, "up to 14 m on Mars", 60, io(t, 5.6, 99), True); p.text(L[-1][0] + 0.03, L[-1][1] + 0.085, "up to 32 m on the Moon", 68, io(t, 6.6, 99, 0.15), True); p.text(L[-1][0] + 0.03, L[-1][1] + 0.150, "with a longer rope", 42, io(t, 7.2, 99, 0.2), True); p.text(L[-1][0] + 0.03, L[-1][1] + 0.197, "that doesn't slow it down", 42, io(t, 7.2, 99, 0.2), True); p.text(0, 0.085, SUMS, 38, io(t, 5.1, 99))
+        p.text(E[-1][0], E[-1][1] + 0.085, "about 5 m on Earth", 60, io(t, 5.1, 99), True); cut = t > 6.55 and M[-1][0] > 0.545; [p.line([(M[-1][0], M[-1][1] + u), (M[-1][0], M[-1][1] + v)], 2.4, WHITE, 0.8 * io(t, 5.6, 99)) for u, v in (((0.035, 0.052), (0.118, 0.138)) if cut else ((0.035, 0.138),))]; p.text(M[-1][0], M[-1][1] + 0.176, "up to 14 m on Mars", 60, io(t, 5.6, 99), True); p.text(L[-1][0] + 0.03, L[-1][1] + 0.085, "up to 32 m on the Moon", 68, io(t, 6.6, 99, 0.15), True); p.text(L[-1][0] + 0.03, L[-1][1] + 0.150, "with a longer rope", 42, io(t, 7.42, 99, 0.2), True); p.text(L[-1][0] + 0.03, L[-1][1] + 0.197, "that doesn't slow it down", 42, io(t, 7.42, 99, 0.2), True); p.text(0, 0.085, SUMS, 38, io(t, 5.1, 99))
     return p.done()

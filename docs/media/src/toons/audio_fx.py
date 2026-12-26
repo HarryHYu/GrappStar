@@ -663,3 +663,9 @@ def rubber(sec, v, r):
     """in slow motion the sledge meets its rubber stop: a dull knock without an edge, then the empty springs swing out, slower and slower"""
     n, t = T(0.9); w = 1 + 0.05 * np.exp(-t / 0.3) * np.sin(2 * np.pi * 13 * t); y = sum(tone(f * w) * a * np.exp(-t / d) for f, a, d in ((410, 1, 0.26), (655, 0.8, 0.22), (1090, 0.6, 0.17), (1710, 0.35, 0.11))) * (0.6 + 0.4 * np.cos(2 * np.pi * 13 * t)) * np.minimum(1, t / 0.006)
     return soft_ends(L.place(one((thump(118, 0.16, r, 0.3), 0, 1.0), (lp(knock(0.0045, WOOD(0.42, 0.10, 0.010, 24), r), 1400), 0, 0.7), (y, 0.004, 0.42)), 0), 0.0003, 0.2), 0.0
+
+
+@fx(-17)
+def loose(sec, v, r):
+    """the nose of the dart goes into loose soil on a slope: a short soft thump without a hop, crumbs jump up and trickle down for a third of a second"""
+    n, t = T(0.42); s = L.soil(1500 * np.exp(-t / 0.10) * np.minimum(1, t / 0.006), r, 0.25).mean(1); g = tvnoise(n, r, lambda F, q: hump(F, 1300, 8, 8)) * np.exp(-t / 0.045) * np.minimum(1, t / 0.002); return soft_ends(L.place(one((thump(132, 0.10, r, 0.35), 0, 1.0), (g, 0, 0.55), (s, 0.004, 0.55)), 0), 0.0003, 0.12), 0.0

@@ -9,7 +9,7 @@
 A shot:   @shot("mo3_yank")
           def mo3_yank(o): ...build the world once...; def fr(i): ...put everything where it belongs in picture i...; fr.marks = lambda i: dict(name=(x, y, z)); return fr"""
 import os, sys, json, time, glob, subprocess, importlib, math
-HERE = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [os.path.dirname(HERE), HERE]; import timeline as TL; os.environ.setdefault("GS_REPO", os.path.abspath(os.path.join(HERE, "../../../.."))); os.environ.setdefault("GS_ROVER", str(TL.rover(next((q for q in sys.argv[2:] if "=" not in q), ""))))
+HERE = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [os.path.dirname(HERE), HERE]; import timeline as TL; os.environ.setdefault("GS_REPO", os.path.abspath(os.path.join(HERE, "../../../.."))); os.environ.setdefault("GS_ROVER", str(TL.rover(next((q for q in sys.argv[2:] if "=" not in q), "")))); os.environ.setdefault("GS_SOLAR", str(int(TL.solar(next((q for q in sys.argv[2:] if "=" not in q), "")))))
 FR = os.path.join(os.environ.get("GS_FRAMES") or os.path.join(os.path.expanduser("~"), "gs_render", "frames"), "toons"); FPS = 24; SHOTS = {}; PARTS = os.path.join(os.environ["GS_REPO"], "docs/media/film/parts/toons")
 
 
@@ -27,6 +27,7 @@ def load():
 
 def moments(name, i):
     """how many moments one picture is blended from: @shot(.., quick=[(first, last, how many), ..]) for quick movements, 1 = sharp. 4 for a throw, 8 for something that shoots through the picture"""
+    if os.environ.get("GS_MOMENTS"): return int(os.environ["GS_MOMENTS"])                 # a few pictures again, blended finer: GS_MOMENTS=12 python film.py render ID from= to=
     return max([n for a, b, n in SHOTS[name].get("quick", ()) if a <= i <= b] or [1])
 
 

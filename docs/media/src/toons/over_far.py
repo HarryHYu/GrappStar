@@ -4,7 +4,7 @@ from over_window import disc
 SHOTS = ["ma1b_mars", "mo5b_far"]
 # sounds he makes: second of the shot, seconds long, what
 VOICE = {"ma1b_mars": [(3.68, 0.30, "the Martian: tiny high gasp, he sees us"), (4.24, 0.55, "the Martian: thin quick squeak, runs behind the rock, stops short when he is hidden"), (6.48, 0.40, "the Martian: frightened squeak, jumps up from behind the rock"), (6.95, 1.90, "the Martian: small hoppy squeaks, one for each jump (about 5 a second), get softer to the right"),
-                       (12.20, 0.25, "the Martian: near now, small curious hm?"), (12.64, 0.40, "the Martian: loud short squeak, the dart has moved"), (13.02, 0.45, "the Martian: the same squeak runs away to the right")]}
+                       (12.20, 0.25, "the Martian: near now, small curious hm?"), (12.93, 0.40, "the Martian: loud short squeak; the leg of the dart shot up before his nose at 12.61, he stood stiff until now"), (13.31, 0.45, "the Martian: the same squeak runs away to the right")]}
 FONT = "/usr/share/fonts/truetype/liberation/LiberationSans-%s.ttf"; NEW = (255, 222, 70); WHITE = (255, 255, 255)
 
 
@@ -50,12 +50,12 @@ def flown(P, x): return [p for p in P if p[0] < x]
 
 
 def ma1b_mars(t, im, m):
-    p = Pen(im); a = io(t, 2.1, 5.25)
+    p = Pen(im); a = io(t, 2.5, 5.25)
     if a: x = m["rovertop"][0]; p.text(max(x, 0.27), 0.115, "A 30 kg rover feels like 11 kg here.", 50, a, True)
     if 6.2 <= t < 11.25:
         E, M = curve(m, "earth"), curve(m, "mars"); w = io(t, 6.95, 99, 0.4); scale(p, m, 14, w); dots(p, E, 0.9 * w); x = m["dart"][0] if t < 9.15 else 9.0; f = flown(M, x); p.line(f + ([m["dart"][:2]] if t < 9.15 else []), 5.0, NEW, w)
         p.text(E[-1][0], E[-1][1] + 0.085, "about 5 m on Earth", 60, io(t, 7.4, 99), True); p.text(M[-1][0] + 0.012, M[-1][1] + 0.085, "up to 14 m on Mars", 68, io(t, 9.2, 99, 0.12), True)
-    p.text(0.5, 0.085, "Same springs, same dart. Only gravity changed.", 54, io(t, 5.35, 7.75), True); a = io(t, 7.85, 11.25, 0.2); p.text(0.5, 0.085, "distance = speed² ÷ gravity", 58, a, True); p.text(0.5, 0.155, "with a longer rope, and no drag from the rope", 50, a, True)
+    p.text(0.5, 0.085, "Same springs, same dart. Only gravity changed.", 54, io(t, 5.35, 7.75), True); a = io(t, 7.85, 11.25, 0.2); p.text(0.5, 0.085, "distance = speed² ÷ gravity", 58, a, True); p.text(0.5, 0.155, "with a longer rope, without its drag", 50, a, True)
     return p.done()
 
 

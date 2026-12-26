@@ -20,7 +20,7 @@ import audio_fx as F                                                            
 import audio_tune as M                                                              # noqa: E402
 from audio_inst import L, SR, add, db, hp, rng                                      # noqa: E402
 END = TL.start(TL.ORDER[-1][0]) + TL.SEC[TL.ORDER[-1][0]]; N = int(round(END * SR))
-WHOLE, TOP, UNDER = -16.0, -1.9, 13.5                                               # loudness of the whole (LUFS), highest true peak (dB), music under the voice (dB)
+WHOLE, TOP, UNDER = -16.0, -2.3, 13.5                                               # loudness of the whole (LUFS), highest true peak (dB; the m4a adds up to 1.2), music under the voice (dB)
 MUSIC = dict(piano=-22.0, shanty=-21.0, banjo=-21.5, beat=-20.5, mission=-22.0, organ=-22.5, far=-28.0)   # loudness of every dress on the desk, before the whole is made louder
 HALL = dict(piano=0.75, shanty=0.16, banjo=0.14, beat=0.30, mission=0.40, organ=0.45, far=1.5)          # how much room the music has
 MOON = ("mo1_noair", "mo2_throw", "mo3_yank", "mo4_empty", "mo5_far", "en4_anchor")            # here only sounds inside his helmet
@@ -136,7 +136,7 @@ def save_all(*Q):
 def load(f, n=None):
     """any sound file -> two channels at 48000"""
     b = subprocess.run(["ffmpeg", "-v", "error", "-i", f, "-f", "f32le", "-ac", "2", "-ar", str(SR), "-"], check=True, capture_output=True).stdout; X = np.frombuffer(b, "<f4").reshape(-1, 2).astype(float); return X if n is None else np.r_[X, np.zeros((max(0, n - len(X)), 2))][:n]
-def m4a(f, out, rate="192k"): subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", f, "-c:a", "aac", "-b:a", rate, "-movflags", "+faststart", out], check=True); print(os.path.relpath(out), "%.1f MB" % (os.path.getsize(out) / 1e6))
+def m4a(f, out, rate="192k"): subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", f, "-c:a", "aac", "-aac_coder", "fast", "-b:a", rate, "-movflags", "+faststart", out], check=True); print(os.path.relpath(out), "%.1f MB" % (os.path.getsize(out) / 1e6))
 
 
 def with_voice(Y, Z, V):

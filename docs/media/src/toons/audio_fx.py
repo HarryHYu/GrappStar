@@ -132,10 +132,10 @@ def counter(sec, v, r, a=18.0, b=18.0):
     return L.place(y, 0), 0.0
 
 
-@fx(-25, 3.0)
+@fx(-27, 3.0)
 def rocket(sec, v, r):
     """a rocket far away and heavy: a deep roar that crackles"""
-    n, t = T(sec); e = np.interp(t, [0, 0.25 * sec, 0.8 * sec, sec], [0.15, 1, 0.9, 0]); c = np.maximum(slow(n, 0.004, r), 0) ** 3; f = lambda r: tvnoise(n, r, lambda F, q: hump(F, 85, 9, 5.5)) + 0.5 * tvnoise(n, r, lambda F, q: hump(F, 700, 6, 7)) * np.clip(c, 0, 5); return bed(f, n, r) * e[:, None], 0.0
+    n, t = T(sec); e = np.interp(t, [0, 0.25 * sec, 0.8 * sec, sec], [0.15, 1, 0.9, 0]); c = np.maximum(slow(n, 0.004, r), 0) ** 3; f = lambda r: tvnoise(n, r, lambda F, q: hump(F, 85, 9, 5.5)) + 0.5 * tvnoise(n, r, lambda F, q: hump(F, 700, 6, 7)) * np.clip(c, 0, 2.5); return bed(f, n, r) * e[:, None], 0.0
 
 
 @fx(-11)

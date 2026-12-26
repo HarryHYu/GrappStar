@@ -119,7 +119,7 @@ def find_points():
 
 
 # ------------------------------------------------------------------------------------------------ ea5
-@shot("ea5_flip", ev=0.9, noise=0.04, spp=7)
+@shot("ea5_flip", ev=0.9, noise=0.04, spp=5)
 def ea5_flip(o):
     pl = Place(); d, w, m, f, X = pl.d, pl.w, pl.m, pl.f, pl.X; H = F.Landing(os.path.join(S.DATA, "landing_v48.json"))
     # the time: the fall and the hop slowed down, a second of nothing, the first push of the leg as a twitch, waiting, then the real push, faster and faster

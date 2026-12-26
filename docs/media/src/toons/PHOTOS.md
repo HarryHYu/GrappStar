@@ -21,7 +21,7 @@ Page of a PIA number: `https://photojournal.jpl.nasa.gov/catalog/NUMBER` (leads 
 | PIA12102 | sp4 | Under its own belly, day 1,925 (2 June 2009), turned level | NASA/JPL/USGS |
 | PIA12203 | sp6 | Hills round the place where it is stuck. The sky above and the sun are recreated, colours made colder | NASA/JPL-Caltech/Cornell University |
 
-Drawn by us and marked "recreated": the flight through space, the landing, driving ahead and the tracks behind it (sp3, first 3.3 s), the flying sand (sp4) and the crumbs at the wheel (sp5), the sun (sp6). en2_back is all animation. Lid, dark edge, grain and dust on the glass are ours everywhere.
+Drawn by us and marked "recreated": the flight through space, the landing, driving ahead and the tracks behind it (sp3, first 3.3 s), the flying sand (sp4) and the crumbs at the wheel (sp5), the sun (sp6). sp7_still is completely recreated (own simple rover model, no photo): how far it is tilted and how deep the wheels stand in the sand is our picture, not measured. en2_back is all animation. Lid, dark edge, grain and dust on the glass are ours everywhere.
 
 ## Sentences and numbers
 
@@ -40,6 +40,7 @@ Drawn by us and marked "recreated": the flight through space, the landing, drivi
 | Then winter came. | Parked for its fourth winter after that drive: same page |
 | DAY 2,210, 22 MARCH 2010 | "last communication received from Spirit occurred on Sol 2210 (March 22, 2010)": End of Mission Report |
 | NASA kept trying for over a year. | After the loss more than 1,400 commands were sent, search ended 13 July 2011: End of Mission Report. NASA told the public on 25 May 2011 that it was stopping: [NASA, Spirit](https://science.nasa.gov/mission/mer-spirit/) |
+| It is still up there. / Nobody could go and pull it out. | "In May 2009, the rover became embedded in soft soil at a site called "Troy"": [JPL](https://www.jpl.nasa.gov/missions/mars-exploration-rover-spirit-mer-spirit/). "NASA ended efforts to contact the marooned rover": [NASA, Spirit](https://science.nasa.gov/mission/mer-spirit/). No human being has been on Mars yet |
 
 A "day" on the picture is a day on Mars (a sol, about 40 minutes longer than ours).
 

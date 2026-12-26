@@ -29,8 +29,6 @@ Both must look the same in the end: launcher at the front of the deck, about a t
 11. **Look at every single picture of every quick movement,** not only at samples: a sheet of all neighbouring pictures (`film.py test ID from= to= n=all`). The faults he found were all of one kind: something that is there in one picture and gone or elsewhere in the next, or that goes through something else for five pictures. Anything that appears, disappears or changes shape needs at least 3 pictures to do it, or it is hidden while it does.
 12. Shots in which the man makes a sound: write a list `VOICE = {"ID": [(second, seconds long, "what"), ..]}` into your over_ file, e.g. `(2.7, 3.5, "long falling scream, goes away to the right")`. His mouth moves with it (key `mouth`, a few times a second when he talks). Helper SOUND makes the voice from it. He talks nonsense, no real words, apart from "Ha!", "Uh oh", "Oi!", "Noooo!".
 
-13. **Real motion blur for quick movements** (new in film.py): `@shot("ID", .., quick=[(first, last, how many), ..])` blends that many moments into each of these pictures. 4 for a throw or a quick turn, 8 for something that shoots through the picture or a camera that whips round. Your `fr` then gets pictures like 41.25: work with the time, not with `int` lists; chance numbers must not depend on the picture. Slow motion and standing still need none (costs time). In `test` and `preview` only with `blur=1`. It replaces the blur of your own in these pictures.
-
 ## The shots
 
 "planned" = the small word `planned` in a thin rounded frame, white at 75 %, right behind or under the line: this is not built yet. It has to be there wherever it is asked for.
@@ -53,7 +51,6 @@ Small: `recreated`. Never say that we could have saved it.
 - **mo4b:** goes on without a cut. The empty picture holds half a second, then the camera **whips round to the anchor's side** and finds it, already far away, flying flat over the hills, still going, still going. The camera goes up after it, then **zooms out, really, really far**: hills, craters, the curve of the ground, the whole Moon as a ball in black with stars, Earth small behind it. A thin orange line is drawn from a small dot (the anchor, in a small round window like in mo5) **once round the whole Moon**, about three quarters of it by the end of the shot. Moon ball: own surface (noise, craters), no photo. The change from the flat ground to the ball must not be seen.
   Words: small `1.68 km/s` at the dot, then `It'll be back in 1 hour 48.`
 - mo4_empty stays as it is and follows with a cut.
-- The best action shots breathe: one moment of nothing before (all still, no sound), then everything at once, then one small funny thing after it.
 
 ### HELMET (machine render 4): mo1_noair, only the pictures that need it
 

@@ -430,13 +430,13 @@ def ea7b_pull(o):
         q = p.line(t, tm(t)); lip = q[33].copy(); a = lip / 1000; L0 = np.linalg.norm(tie - a); sl = 0.150 - 0.030 * up(t, 0, OV.TAUT_B - 0.26) - 0.120 * up(t, OV.TAUT_B - 0.26, OV.TAUT_B, lambda u: lin(u) ** 1.4); n = 90; h = hang(a, tie, L0 * (1 + sl), n, lambda x, y: fl(np.clip(x, 0.2, 3.0), np.clip(y, -0.5, 0.6)) + 0.0045); u = np.linspace(0, 1, n); shiver = 0.0014 * up(t, OV.TAUT_B - 0.1, OV.TAUT_B + 0.2) * (1 - 0.75 * up(t, OV.LOOSE_B, OV.LOOSE_B + 1)); h[:, 2] += shiver * np.sin(np.pi * u * 5) * math.sin(97 * t) + (math.exp(-2.6 * (t - OV.TAUT_B)) * (0.026 * math.sin(30 * (t - OV.TAUT_B)) * np.sin(np.pi * u) + 0.022 * np.sin(np.pi * u) ** 0.5 * np.sin(5 * np.pi * u - 38 * (t - OV.TAUT_B))) * up(t, OV.TAUT_B, OV.TAUT_B + 0.05) if t > OV.TAUT_B else 0); return np.vstack([q[:33], h * 1000]), lip
     # the line tears itself out of the dust: a low, narrow spray only where it lay, every bit at the moment when the line leaves the ground there
     low = lambda x, y: fl(np.clip(x, 0.2, 3.0), np.clip(y, -0.5, 0.6)); lift = {}
-    for t in np.arange(OV.TAUT_B - 0.30, OV.TAUT_B + 0.01, 0.01):
+    for t in np.r_[0.1:1.6:0.25, OV.TAUT_B - 0.30:OV.TAUT_B + 0.01:0.01]:
         h = line(t)[0][33:] / 1000; on = h[:, 2] < low(h[:, 0], h[:, 1]) + 0.0065
         for x in np.arange(0.30, 1.9, 0.02):
             k = int(np.abs(h[:, 0] - x).argmin())
-            if on[k]: lift[round(float(x), 2)] = (t, h[k])
+            if on[k]: lift[round(float(x), 2)] = (max(t, OV.TAUT_B - 0.20), h[k])
     for k, (x, (t, h)) in enumerate(sorted(lift.items())):
-        for n, v, big, lo, sd in ((12, 0.82, 0.0042, 0.0011, 540), (26, 0.50, 0.0012, 0.0005, 740)): G_.append(gust((h[0], h[1], float(low(h[0], h[1])) + 0.003), (0.05, 0.05, 1.0), v, 0.20, n, t, 0.05, big, sd + k, 0.004, g_=GB, lo=lo, floor=lambda x, y: low(x, y) - 0.002))
+        for n, v, big, lo, sd in ((18, 0.90, 0.0052, 0.0016, 540), (40, 0.62, 0.0014, 0.0006, 740)): G_.append(gust((h[0], h[1], float(low(h[0], h[1])) + 0.003), (0.05, 0.05, 1.0), v, 0.20, n, t, 0.05, big, sd + k, 0.004, g_=GB, lo=lo, floor=lambda x, y: low(x, y) - 0.002))
     for sd in (-1, 1): G_ += [gust((x - 0.07, sd * TY, 0.0), (-0.85, 0.15 * sd, 0.9), 1.25, 0.28, 1500, OV.LOOSE_B - 0.02, 0.40, 0.0064, 570 + k + 4 * (sd > 0), g_=GB, lo=0.0006) for k, x in enumerate(AX)]
     cl = Streaks(G_)
     def fr(i): t = i / FPS; p.rover(i); p.soil.set(t); p.launcher(i, tm); cam.set(t); q, lip = line(t); rp.set(F.clean_rope(q, 0.02), lip); cl.set(t)

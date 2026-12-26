@@ -242,6 +242,11 @@ _far = path([(0.0, math.log(9.0)), (0.80, math.log(13.0)), (1.55, math.log(33.0)
 def along(t): return math.exp(float(_far(t)[0]))                         # metres over the ground
 
 
+def hidden(x, y):
+    """no stone of ours where the first picture looks: there mo3b shows none"""
+    p = HOME[0]; a = np.degrees(np.arctan2(np.asarray(x) - p[0], np.asarray(y) - p[1])); return np.where(np.abs(a) < 37, 1e-4, 1.0)
+
+
 class World2:
     """the ground of worlds.moon_day() goes on: hills behind the hills, craters of every size, the whole ball. One mesh round the axis through the rover, the finer the nearer"""
     def __init__(s, m):
@@ -254,8 +259,8 @@ class World2:
         old_ = bpy.data.objects["moon"].data; co = np.empty(len(old_.vertices) * 3, np.float32); old_.vertices.foreach_get("co", co); co = co.reshape(-1, 3); r_ = np.hypot(co[:, 0], co[:, 1]); co[:, 2] -= 1.6 * np.clip((r_ - 122) / 36, 0, 1) + 60 * np.clip((r_ - 168) / 8, 0, 1); s.co = co; old_.vertices.foreach_set("co", co.ravel()); old_.update()
         g = np.random.default_rng(77); src = []; mr = Q.dust(False, True)                                   # stones along the way the anchor flies (nothing of them is in the pictures before)
         for i in range(6): q = E.ico(3, 160 + i, 0.16, 0.7); q = E.obj("rk2", E.mesh("rk2", *q, mr, smooth=0), "ENV"); q.data.shade_smooth(); src.append(q)
-        k = 2600; a, w = 5 + 150 * g.random(k) ** 0.8, g.normal(0, 1, k); w = w * (3.5 + 0.10 * a); x = a * DIR.x - w * DIR.y; y = a * DIR.y + w * DIR.x; sz = (0.03 ** -1.7 + g.random(k) * (0.55 ** -1.7 - 0.03 ** -1.7)) ** (-1 / 1.7); E.scatter("rocks2", src, np.c_[x, y, m.z(x, y, False) + sz * 0.12], g.uniform(0, 6.283, (k, 3)) * [0.2, 0.2, 1], sz, g.integers(0, 6, k))
-        far = [E.obj("rk3", q.data, "ENV") for q in src]; ok = np.argwhere((d > 172) & (d < 1100)).ravel(); ja = np.argwhere(np.abs(np.degrees((az - AZ + math.pi) % (2 * math.pi) - math.pi)) < 48).ravel(); k = 1500; i_, j_ = g.choice(ok, k), g.choice(ja, k); sz = np.minimum((0.7 ** -1.9 + g.random(k) * (9.0 ** -1.9 - 0.7 ** -1.9)) ** (-1 / 1.9), 0.012 * d[i_] + 0.4); E.scatter("rocks3", far, p[i_, j_] + np.c_[np.zeros((k, 2)), sz * 0.1], g.uniform(0, 6.283, (k, 3)) * [0.2, 0.2, 1], sz, g.integers(0, 6, k))      # boulders on the hills behind, never in the first picture
+        k = 2600; a, w = 5 + 150 * g.random(k) ** 0.8, g.normal(0, 1, k); w = w * (3.5 + 0.10 * a); x = a * DIR.x - w * DIR.y; y = a * DIR.y + w * DIR.x; sz = (0.03 ** -1.7 + g.random(k) * (0.55 ** -1.7 - 0.03 ** -1.7)) ** (-1 / 1.7); sz = sz * hidden(x, y); E.scatter("rocks2", src, np.c_[x, y, m.z(x, y, False) + sz * 0.12], g.uniform(0, 6.283, (k, 3)) * [0.2, 0.2, 1], sz, g.integers(0, 6, k))
+        far = [E.obj("rk3", q.data, "ENV") for q in src]; ok = np.argwhere((d > 172) & (d < 1100)).ravel(); ja = np.argwhere(np.abs(np.degrees((az - AZ + math.pi) % (2 * math.pi) - math.pi)) < 48).ravel(); k = 1500; i_, j_ = g.choice(ok, k), g.choice(ja, k); sz = np.minimum((0.7 ** -1.9 + g.random(k) * (9.0 ** -1.9 - 0.7 ** -1.9)) ** (-1 / 1.9), 0.012 * d[i_] + 0.4); sz = sz * hidden(p[i_, j_, 0], p[i_, j_, 1]); E.scatter("rocks3", far, p[i_, j_] + np.c_[np.zeros((k, 2)), sz * 0.1], g.uniform(0, 6.283, (k, 3)) * [0.2, 0.2, 1], sz, g.integers(0, 6, k))      # boulders on the hills behind, never in the first picture
     def height(s, n, th, az):
         """metres above the ball, and how bright (1 = like the ground at the rover)"""
         from mathutils import noise as Z

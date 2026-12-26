@@ -1,6 +1,6 @@
 """The order and length of all shots of the project film. Only this file decides lengths. No Blender needed. python timeline.py prints the clock."""
 FPS = 24
-ORDER = [("sp1_wake", 7.0), ("sp2_made", 9.0), ("sp3_happy", 9.0), ("sp4_stuck", 7.0), ("sp5_alone", 10.0), ("sp6_dark", 6.0),
+ORDER = [("sp1_wake", 7.0), ("sp2_made", 9.0), ("sp3_happy", 9.0), ("sp4_stuck", 7.0), ("sp5_alone", 10.0), ("sp6_dark", 7.0),
          ("pi1_stuck", 3.5), ("pi2_throw", 4.5), ("pi3_pull", 6.0), ("ca1_cart", 12.0),
          ("mo1_noair", 10.5), ("mo2_throw", 6.0), ("mo3_yank", 9.5), ("mo4_empty", 4.0),
          ("bu1_dart", 13.0), ("bu2_launcher", 11.0), ("bu3_drop", 6.0),

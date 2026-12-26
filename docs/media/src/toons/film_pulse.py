@@ -373,7 +373,7 @@ def ea5b_flip(o):
     falls = [O2.Falling(d, f, a, (w[0], w[1] / 0.93), seed=120 + k, ride=0, jump=n, up=up) for k, (a, w, n, up) in enumerate(puff)]; shake = lambda q: sum(np.array(A.quake(q, h, z, 0.30)) for h, z in zip(hit, (0.0026, 0.0012, 0.0024, 0.0008, 0.0008)))
     def fr(i):
         s = i / FPS; edge = lambda q: min(max(q, 0.0), 8.0); F.blurred(B, i, lambda q: d.pose(root=tip.X(q), **tip.angles(q)), s, 0.5); [q.set(s) for q in falls]; e = EYE5(s); cam.data.lens = float(e[6]); cam.data.dof.focus_distance = float(np.linalg.norm(e[:3] - tip.X(s)[:3, 3] / 1000))
-        FF.key(cam, i, lambda q: FF.look(EYE5(edge(q))[:3] + shake(q), EYE5(edge(q))[3:6]), s, 0.5); line.set(F.clean_rope(rope(s)), None, cam=e[:3])
+        FF.key(cam, i, lambda q: FF.look(EYE5(edge(q))[:3] + shake(q), EYE5(edge(q))[3:6]), s, 0.5); line.set(F.clean_rope(np.vstack([rope(s), [(tip.X(s) @ [x, 3.6, -1.1, 1])[:3] for x in (168.0, 162.0)]])), None, cam=e[:3])        # the last centimetre down to the dart's end belongs to it, or it is lost in the blur
     fr.tip = tip; fr.pl = pl; return fr
 
 

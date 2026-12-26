@@ -3,23 +3,15 @@ python over_build.py test     reads the places that film.py has stored beside it
 import os, sys, json, glob, math
 from PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageChops
 import timeline as TL
-B2 = TL.SEC["bu1b_dart"]; B3 = B2 + TL.SEC["bu2b_launcher"]; T0 = dict(bu1b_dart=0.0); SHOTS = list(T0); FD = "/usr/share/fonts/truetype/liberation/LiberationSans-"; _f = {}
+B2 = TL.SEC["bu1_dart"]; B3 = B2 + TL.SEC["bu2_launcher"]; T0 = dict(bu1_dart=0.0, bu2_launcher=B2, bu3_drop=B3); SHOTS = list(T0); FD = "/usr/share/fonts/truetype/liberation/LiberationSans-"; _f = {}
 def font(px, bold=True):
     k = (round(px * 4) / 4, bold); _f.setdefault(k, ImageFont.truetype(FD + ("Bold" if bold else "Regular") + ".ttf", k[0])); return _f[k]
 soft = lambda u: (lambda u: u * u * (3 - 2 * u))(min(max(u, 0.0), 1.0))
 # name: (from, to, head, line, x, y of the left end of the head's base line as parts of the picture); seconds on the clock of the whole take
-def _times():
-    """from .. to of the labels of bu1b stand in film_build.py (LABELS); here only words and places"""
-    import film_build as B
-    return {k: (v[1], v[2]) for k, v in B.LABELS.items()}
-W_ = dict(frame=("Frame", "takes all the force", 0.66, 0.115), charge=("Charge socket", "fills the batteries", 0.055, 0.115), cap=("Capacitor", "bridges short gaps in the power", 0.055, 0.865),
-          cells=("Two batteries", "run the whole dart", 0.055, 0.865), guard=("Protection board", "looks after them", 0.60, 0.865), conv=("Voltage converter", "5 volts for the brain", 0.66, 0.115),
-          brain=("Brain and radio", "thinks, talks to the rover by WiFi", 0.055, 0.115), up=("Orientation sensor", "feels which way is up", 0.055, 0.865), ant=("Video antenna", "", 0.72, 0.18), amps=("Current sensor", "feels when a drill gets stuck", 0.60, 0.865),
-          vtx=("Video transmitter", "sends the picture live", 0.055, 0.115), camera=("Camera", "looks out of the nose", 0.66, 0.865),
-          drv=("Two motor drivers", "switch the motors", 0.055, 0.115), legm=("Leg motor", "", 0.78, 0.18), armm=("Arm motor", "swings the drills down", 0.62, 0.865), drm=("Two drill motors", "", 0.055, 0.865),
-          drills=("Two drills", "dig it in", 0.36, 0.865), leg=("Leg", "flips it the right way up", 0.055, 0.115), nose=("Soft nose", "takes the landing", 0.70, 0.865), plug=("Power plug", "in means on", 0.055, 0.865))
-_t = _times(); L = {k: (*_t[k], *v) for k, v in W_.items()}
-HEAD, LINE = 58 / 1080, 46 / 1080
+L = dict(frame=(2.0, 5.0, "Frame", "takes all the force", 0.055, 0.865), brain=(4.5, 8.2, "Brain and radio", "talks to the rover", 0.055, 0.115), drills=(6.0, 9.7, "Two drills", "dig it in", 0.055, 0.865), leg=(8.5, 11.4, "Leg", "flips it the right way up", 0.055, 0.115),
+         camera=(10.0, 12.6, "Camera", "looks out of the nose", 0.70, 0.115), nose=(11.0, 12.9, "Soft nose", "takes the landing", 0.70, 0.865),
+         watch=(B2 + 8.5, B2 + 10.9, "Camera", "finds soft ground", 0.70, 0.665), drum=(B2 + 5.0, B2 + 7.75, "Rope drum", "reels the dart back in", 0.055, 0.125), motor=(B2 + 7.5, B2 + 10.6, "Motor", "pulls the springs, then the rope", 0.655, 0.84), springs=(B2 + 9.0, B2 + 10.9, "Springs", "throw it", 0.76, 0.46))
+HEAD, LINE = 52 / 1080, 42 / 1080
 
 
 def box(k, W, H):
@@ -61,27 +53,19 @@ def title(im, t):
     u = soft((a - 1.0) / 0.5); d.text((W / 2, y + 74 * z), "an anchor that throws itself", font=font(50 * z, False), fill=(255, 255, 255, int(240 * u)), anchor="ms"); return Image.alpha_composite(im.convert("RGBA"), lay).convert("RGB")
 
 
-def sentence(im, t, a, b, text):
-    """a big and a smaller line in the middle under the picture"""
-    u = soft((t - a) / 0.3) * (1 - soft((t - b) / 0.3))
-    if u <= 0.004: return im
-    W, H = im.size; z = H / 1080; lay = Image.new("RGBA", im.size, (0, 0, 0, 0)); ImageDraw.Draw(lay).text((W / 2, 0.895 * H), text[0], font=font(66 * z), fill=(255, 255, 255, int(255 * u)), anchor="ms", stroke_width=max(1, round(2 * z)), stroke_fill=(10, 10, 12, int(255 * u))); ImageDraw.Draw(lay).text((W / 2, 0.955 * H), text[1], font=font(52 * z, False), fill=(255, 255, 255, int(255 * u)), anchor="ms", stroke_width=max(1, round(2 * z)), stroke_fill=(10, 10, 12, int(255 * u))); return Image.alpha_composite(im.convert("RGBA"), lay).convert("RGB")
-
-
 def draw(t, im, m):
     if "glint" in m:
         import film_build as B
-        if not hasattr(draw, "q"): draw.q = [(p.click, p) for p in B.plan_dart() + B.more_clicks()] + [(p.click, p) for p in B.CLICKS_L]
+        if not hasattr(draw, "q"): draw.q = [(p.click, p) for p in B.plan_dart()] + [(p.click, p) for p in B.CLICKS_L]
         s = max([B.shine(t, p) for _, p in draw.q] or [0])
         if s > 0.02 and m["glint"][2] > 0: im = glint(im, m["glint"][0], m["glint"][1], s)
     for k in L: im = label(im, k, t, m)
-    if "arrow0" in m:                                                                             # the arrow shines a little
-        W, H = im.size; S = Image.new("L", im.size, 0); a, b = [(m[k][0] * W, m[k][1] * H) for k in ("arrow0", "arrow1")]; ImageDraw.Draw(S).line([a, b], fill=255, width=max(2, round(16 * H / 1080))); S = S.filter(ImageFilter.GaussianBlur(H / 1080 * 16)).point(lambda v: min(255, int(v * 1.1))); im = ImageChops.screen(im, Image.merge("RGB", (S.point(lambda v: int(v * 0.10)), S.point(lambda v: int(v * 0.50)), S)))
-    im = sentence(im, t, 26.1, 29.6, ("Orientation sensor", "knows which way is up, however it lands"))
     return title(im, t)
 
 
-def bu1b_dart(t, im, m): return draw(t, im, m)
+def bu1_dart(t, im, m): return draw(t, im, m)
+def bu2_launcher(t, im, m): return draw(t + B2, im, m)
+def bu3_drop(t, im, m): return draw(t + B3, im, m)
 
 
 def test():

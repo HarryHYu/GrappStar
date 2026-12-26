@@ -20,10 +20,10 @@ Say it in your own words, this is only a draft that fits the pictures. Where not
 | 1:56.6 | 2:00.3 | Yeah, that one's coming back. Give it two hours. |
 | 2:01.1 | 2:04.3 | And nobody's up there to throw it anyway. |
 | 2:04.9 | 2:09.9 | So we designed an anchor that throws itself. This is the dart. |
-| 2:10.0 | 2:13.4 | Batteries, and a board that looks after them. |
-| 2:13.5 | 2:20.5 | The brain, a sensor that feels when a drill gets stuck, and a camera with live video. |
-| 2:21.9 | 2:27.5 | Motors for the drills, the arms, and the leg that flips it over. |
-| 2:29.9 | 2:34.2 | And this one knows which way is up, however it lands. |
+| 2:10.5 | 2:14.5 | Batteries, and a little board that looks after them. |
+| 2:15.0 | 2:21.6 | The brain, which talks to the rover, and sensors that feel when a drill gets stuck. |
+| 2:21.7 | 2:28.3 | Motors for the drills, the arms and the leg, and a camera that sends live video. |
+| 2:29.5 | 2:34.1 | And this one always knows which way is up. |
 | 2:34.9 | 2:42.3 | This is the launcher. Springs throw the dart, one motor pulls them back and winds in the rope. |
 | 2:43.7 | 2:52.3 | The main computer runs everything. It gets the dart's video, looks ahead with its own camera, and picks the spot. |
 | 2:56.1 | 2:58.5 | GrappStar. |
@@ -43,8 +43,7 @@ Say it in your own words, this is only a draft that fits the pictures. Where not
 | 4:33.6 | 4:38.2 | Now the same thing on Mars. Same springs, same dart. |
 | 4:38.8 | 4:46.4 | But with about a third of the gravity, it could fly up to fourteen metres instead of five. |
 | 4:47.8 | 4:53.4 | And on the Moon, with one sixth of the gravity, up to thirty two. |
-| 5:06.0 | 5:08.9 | But digging in is harder there. |
+| 5:04.6 | 5:08.8 | The dart's lighter there too, so digging in gets harder. |
 | 5:09.6 | 5:15.2 | This is only a small prototype. It hasn't been fired yet. |
-| 5:15.8 | 5:19.0 | A bigger rover needs a bigger anchor. |
-| 5:19.6 | 5:22.8 | Next up, we try it for real. |
+| 5:16.0 | 5:22.8 | A bigger rover needs a bigger anchor. About three to six kilos for one like Spirit. |
 | 5:34.8 | 5:39.4 | Thanks for watching. |

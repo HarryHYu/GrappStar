@@ -514,6 +514,12 @@ def ca1(o):
             dist = (ring - front).length; loose = 1.10 - 0.098 * up(t, 3.40, T0) if t < J else 1.0015 + (0.045 * lin((t - J) / 0.17)) * 1.0
             if t < HIT: a = (t - REL) / D_; seg = bezier(front, front + (ring - front) * 0.3 + Vector((0, 0, 0.10)), ring - (v0 - Vector((0, 0, g_ * (t - REL)))).normalized() * 0.3 * dist, ring, 40)
             else: seg = hang(front, ring, dist * loose, 40, lambda x, y: fu.low(x, y) + 0.006); tt = max(t - SNAG, 0) if t < 6.42 else (t - 6.55 if 6.55 < t < 6.89 else t - 6.89 if t < 7.2 else 9); a = np.linspace(0, 1, 40); seg[:, 1] -= 0.075 * np.sin(math.pi * a) * up(t, J + 0.02, J + 0.25); fall = 0.26 * math.exp(-((t - HIT) / 0.11) ** 1.5); seg[:, 2] += fall * np.sin(math.pi * a) ** 0.8; seg[:, 2] += (0.016 * math.exp(-6 * tt) * np.sin(math.pi * a) * math.sin(tt * 85)) * (t > SNAG and tt >= 0)
+            s = t - HIT
+            if 0 <= s < 0.295:                                             # the rope falls out of the air point by point, from its two ends to the middle; from picture 81 on it lies as before
+                low = seg.copy(); low[:, 2] -= fall * np.sin(math.pi * a) ** 0.8; e = v0 - Vector((0, 0, g_ * D_)); D0 = (tgt - front).length; A0 = bezier(front, front + (tgt - front) * 0.3 + Vector((0, 0, 0.10)), tgt - e.normalized() * 0.3 * D0, tgt, 40)
+                w = a[:, None] ** 6; k_ = soft(s / 0.27); f3 = low.copy(); f3[:, :2] = A0[:, :2] + (low[:, :2] - A0[:, :2]) * k_; f3[:, 2] = np.maximum(low[:, 2], A0[:, 2] - 0.35 * s - 4.4 * s * s); f3 = f3 * (1 - w) + low * w; q_ = f3.copy()
+                for _ in range(8): q_[1:-1] = (q_[:-2] + 2 * q_[1:-1] + q_[2:]) / 4
+                f3 = f3 + (q_ - f3) * lin(s / 0.05); f3[:, 2] = np.maximum(f3[:, 2], low[:, 2]); seg = f3 + (seg - f3) * up(s, 0.22, 0.295)
             m = [] if (front - back_).length < 0.01 else [front]; ln = [*pile, *bezier(pile[-1], pile[-1] + up_ * 0.30, back_ + Vector((-0.07, 0.02, -0.07)), back_, 14)[1:], *m, *seg[1:]]
         cord("line", ln, 0.0052); cam.set(t); a = cam.w(t); fl = (a[:3], a[3:6], a[6])
         if i < 40: eye_flight(cam.c, him, fly_out(i), *fl)

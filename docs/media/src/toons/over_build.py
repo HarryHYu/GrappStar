@@ -3,7 +3,7 @@ python over_build.py test     reads the places that film.py has stored beside it
 import os, sys, json, glob, math
 from PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageChops
 import timeline as TL
-B2 = TL.SEC["bu1b_dart"]; B3 = B2 + TL.SEC["bu2b_launcher"]; T0 = dict(bu1b_dart=0.0, bu2b_launcher=B2, bu3b_drop=B3); SHOTS = list(T0); FD = "/usr/share/fonts/truetype/liberation/LiberationSans-"; _f = {}
+B2 = TL.SEC["bu1b_dart"]; B3 = B2 + TL.SEC["bu2b_launcher"]; T0 = dict(bu1b_dart=0.0); SHOTS = list(T0); FD = "/usr/share/fonts/truetype/liberation/LiberationSans-"; _f = {}
 def font(px, bold=True):
     k = (round(px * 4) / 4, bold); _f.setdefault(k, ImageFont.truetype(FD + ("Bold" if bold else "Regular") + ".ttf", k[0])); return _f[k]
 soft = lambda u: (lambda u: u * u * (3 - 2 * u))(min(max(u, 0.0), 1.0))
@@ -16,7 +16,7 @@ W_ = dict(frame=("Frame", "takes all the force", 0.66, 0.115), charge=("Charge s
           cells=("Two batteries", "run the whole dart", 0.055, 0.865), guard=("Protection board", "looks after them", 0.60, 0.865), conv=("Voltage converter", "5 volts for the brain", 0.66, 0.115),
           brain=("Brain and radio", "thinks, talks to the rover by WiFi", 0.055, 0.115), up=("Orientation sensor", "feels which way is up", 0.055, 0.865), ant=("Video antenna", "", 0.72, 0.18), amps=("Current sensor", "feels when a drill gets stuck", 0.60, 0.865),
           vtx=("Video transmitter", "sends the picture live", 0.055, 0.115), camera=("Camera", "looks out of the nose", 0.66, 0.865),
-          drv=("Two motor drivers", "switch the motors", 0.055, 0.115), legm=("Leg motor", "", 0.78, 0.18), armm=("Arm motor", "swings the drills down", 0.62, 0.865), drm=("Two drill motors", "", 0.055, 0.865),
+          drv=("Two motor drivers", "switch the motors", 0.055, 0.115), legm=("Leg motor", "flips it over", 0.78, 0.18), armm=("Arm motor", "swings the drills down", 0.62, 0.865), drm=("Two drill motors", "turn the drills", 0.055, 0.865),
           drills=("Two drills", "dig it in", 0.36, 0.865), leg=("Leg", "flips it the right way up", 0.055, 0.115), nose=("Soft nose", "takes the landing", 0.70, 0.865), plug=("Power plug", "in means on", 0.055, 0.865))
 _t = _times(); L = {k: (*_t[k], *v) for k, v in W_.items()}
 HEAD, LINE = 58 / 1080, 46 / 1080
@@ -75,15 +75,14 @@ def draw(t, im, m):
         s = max([B.shine(t, p) for _, p in draw.q] or [0])
         if s > 0.02 and m["glint"][2] > 0: im = glint(im, m["glint"][0], m["glint"][1], s)
     for k in L: im = label(im, k, t, m)
-    if "arrow0" in m:                                                                             # the arrow shines a little
-        W, H = im.size; S = Image.new("L", im.size, 0); a, b = [(m[k][0] * W, m[k][1] * H) for k in ("arrow0", "arrow1")]; ImageDraw.Draw(S).line([a, b], fill=255, width=max(2, round(16 * H / 1080))); S = S.filter(ImageFilter.GaussianBlur(H / 1080 * 16)).point(lambda v: min(255, int(v * 1.1))); im = ImageChops.screen(im, Image.merge("RGB", (S.point(lambda v: int(v * 0.10)), S.point(lambda v: int(v * 0.50)), S)))
+    g = soft((t - 26.0) / 0.5) * (1 - soft((t - 29.25) / 0.5))                                     # how big the arrow is, as in film_build.dart_looks
+    if "arrow0" in m and g > 0.02:                                                                # the arrow shines a little
+        W, H = im.size; S = Image.new("L", im.size, 0); a, b = [(m[k][0] * W, m[k][1] * H) for k in ("arrow0", "arrow1")]; b = (a[0] + (b[0] - a[0]) * g, a[1] + (b[1] - a[1]) * g); ImageDraw.Draw(S).line([a, b], fill=255, width=max(2, round(16 * H / 1080))); S = S.filter(ImageFilter.GaussianBlur(H / 1080 * 16)).point(lambda v: min(255, int(v * 1.1 * g))); im = ImageChops.screen(im, Image.merge("RGB", (S.point(lambda v: int(v * 0.10)), S.point(lambda v: int(v * 0.50)), S)))
     im = sentence(im, t, 26.1, 29.6, ("Orientation sensor", "knows which way is up, however it lands"))
     return title(im, t)
 
 
 def bu1b_dart(t, im, m): return draw(t, im, m)
-def bu2b_launcher(t, im, m): return draw(t + B2, im, m)
-def bu3b_drop(t, im, m): return draw(t + B3, im, m)
 
 
 def test():

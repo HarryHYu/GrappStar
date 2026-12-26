@@ -1,7 +1,7 @@
 """Puts the project film together. Needs no Blender.
   python join.py fetch                  brings the finished parts of all helpers (branches film/*) into docs/media/film/parts/toons
   python join.py have                   which pictures of which shot are there, which are missing
-  python join.py rough OUT.mp4 [SOUND]  the whole film out of the small previews; a shot that is not there yet is a grey card with its name
+  python join.py rough OUT.mp4 [SOUND]  the whole film small: finished shots, else their previews; a shot that is not there yet is a grey card with its name
   python join.py shot ID [..]           full HD: parts -> writing on it -> OUT/ID.mp4
   python join.py cut OUT.mp4 [SOUND]    full HD: all shots one after the other, eye flights blended, sound under it"""
 import os, sys, glob, json, re, subprocess
@@ -9,7 +9,7 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE); import timeline as TL
 REPO = os.path.abspath(os.path.join(HERE, "../../../..")); PARTS = os.path.join(REPO, "docs/media/film/parts/toons"); OUT = os.path.join(os.path.expanduser("~"), "gs_render", "join"); FPS = TL.FPS
-HELPERS = ("spirit", "pirate", "moon", "build", "launch", "flight", "drill", "far", "end", "sound") + tuple("render%d" % i for i in range(11)); EYES = (("sp7_still", "pi1b_stuck"), ("pi3_pull", "ca1_cart"), ("ca1_cart", "mo1_noair")); HALF = 5       # pictures on each side of a cut that are blended
+HELPERS = ("spirit", "pirate", "moon", "build", "launch", "flight", "drill", "far", "end", "sound") + tuple("render%d" % i for i in range(20)); EYES = (("sp7_still", "pi1b_stuck"), ("pi3_pull", "ca1_cart"), ("ca1_cart", "mo1_noair")); HALF = 5       # pictures on each side of a cut that are blended
 NOTE = "Computer animation. Nothing has been fired yet."; NOTED = tuple(k for k, _ in TL.ORDER if k[:2] in ("ea", "ma") or k[:3] in ("mo5", "mo6"))
 FONT = "/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf"; FF = ["ffmpeg", "-hide_banner", "-loglevel", "error", "-y"]
 
@@ -35,8 +35,8 @@ def spans(q):
     return ", ".join(f"{a}-{b}" for a, b in r)
 
 
-def read(p, w=1920, h=1080):
-    f = subprocess.Popen(FF[:-1] + ["-i", p, "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], stdout=subprocess.PIPE)
+def read(p, w=1920, h=1080, small=False):
+    f = subprocess.Popen(FF[:-1] + ["-i", p] + (["-vf", f"scale={w}:{h}:flags=area"] if small else []) + ["-f", "rawvideo", "-pix_fmt", "rgb24", "-"], stdout=subprocess.PIPE)
     try:
         while True:
             b = f.stdout.read(w * h * 3)
@@ -100,29 +100,45 @@ def finish(out, sound):
 def rough(out, sound=None, w=640, h=360):
     v = write(out + ".v.mp4", w, h, 22, "veryfast"); f = ImageFont.truetype(FONT, 22); s = ImageFont.truetype(FONT, 12); last = None; eye = {b: a for a, b in EYES}
     for k, sec in TL.ORDER:
-        p = os.path.join(PARTS, f"preview_{k}.mp4"); N = TL.pictures(k); q = [np.asarray(x) for x in read(p, w, h)] if os.path.exists(p) else []
+        p = os.path.join(PARTS, f"preview_{k}.mp4"); d = os.path.join(OUT, k + ".mp4"); N = TL.pictures(k); q = [np.array(x) for x in read(d, w, h, True)] if os.path.exists(d) else []; done = len(q) == N      # the finished shot, or else its preview
+        if not done: q = [np.array(x) for x in read(p, w, h, True)] if os.path.exists(p) else []
         if not q: im = Image.new("RGB", (w, h), (70, 70, 74)); ImageDraw.Draw(im).text((w / 2, h / 2), k + "  is not there yet", font=f, anchor="mm", fill=(230, 230, 230)); q = [np.asarray(im)]
         q = (q + [q[-1]] * N)[:N]
         for i, x in enumerate(q):
             if k in eye and last is not None and i < 2 * HALF: u = (i + 1) / (2 * HALF + 1); x = (last * (1 - u) + x * u).astype(np.uint8)
             im = Image.fromarray(np.ascontiguousarray(x)); t = TL.start(k) + i / FPS
-            if k in NOTED: note(im)
+            if k in NOTED and not done: note(im)
             ImageDraw.Draw(im).text((w - 6, 4), "%s  %d:%04.1f" % (k, t // 60, t % 60), font=s, anchor="ra", fill=(255, 230, 90), stroke_width=1, stroke_fill=(0, 0, 0)); v.stdin.write(np.asarray(im).tobytes())
         last = q[-1].astype(float)
     v.stdin.close(); v.wait(); finish(out, sound); print(out, os.path.getsize(out) // 1000, "kB")
 
 
 def fetch():
-    """only the files of the film are taken out of each branch, nothing is merged"""
-    os.makedirs(PARTS, exist_ok=True); g = ["git", "-C", REPO]; rel = "docs/media/film/parts/toons/"
-    heads = [l.split("refs/heads/")[1] for l in subprocess.run(g + ["ls-remote", "--heads", "origin", "film/*"], capture_output=True, text=True, check=True).stdout.splitlines()]
+    """only the files of the film are taken out of each branch, nothing is merged. A piece that lies on several branches comes from the newest commit, and every file gets the date of its commit, so that repaired pictures win over old ones (dates from GitHub, through gh; kept in .dates)"""
+    from concurrent.futures import ThreadPoolExecutor as X
+    import calendar, time
+    os.makedirs(PARTS, exist_ok=True); g = ["git", "-C", REPO]; rel = "docs/media/film/parts/toons/"; load = lambda n: json.load(open(os.path.join(PARTS, n))) if os.path.exists(os.path.join(PARTS, n)) else {}
+    heads = [l.split("refs/heads/")[1] for l in subprocess.run(g + ["ls-remote", "--heads", "origin", "film/*"], capture_output=True, text=True, check=True).stdout.splitlines()]; subprocess.run(g + ["fetch", "-q", "--depth", "1", "origin"] + [f"+refs/heads/{b}:refs/remotes/origin/{b}" for b in heads], check=True)
+    ids, dates = load(".ids"), load(".dates"); slug = re.search(r"([^/:]+/[^/]+?)(?:\.git)?/?$", subprocess.run(g + ["remote", "get-url", "origin"], capture_output=True, text=True, check=True).stdout.strip())[1]; todo = []
     for b in heads:
-        subprocess.run(g + ["fetch", "-q", "--depth", "1", "origin", f"+refs/heads/{b}:refs/remotes/origin/{b}"], check=True); ls = subprocess.run(g + ["ls-tree", "-r", "origin/" + b, rel], capture_output=True, text=True, check=True).stdout.splitlines(); c = 0
-        for l in ls:
-            sha, p = l.split()[2], l.split("\t")[1]; q = os.path.join(PARTS, os.path.basename(p)); old = os.path.join(PARTS, ".ids"); ids = json.load(open(old)) if os.path.exists(old) else {}
-            if ids.get(os.path.basename(p)) == sha and os.path.exists(q): continue
-            open(q, "wb").write(subprocess.run(g + ["cat-file", "blob", sha], capture_output=True, check=True).stdout); ids[os.path.basename(p)] = sha; json.dump(ids, open(old, "w")); c += 1
-        print(b, len(ls), "files,", c, "new")
+        for l in subprocess.run(g + ["ls-tree", "-r", "origin/" + b, rel], capture_output=True, text=True, check=True).stdout.splitlines(): todo.append((b, l.split("\t")[1], l.split()[2]))
+    def when(q):
+        r = subprocess.run(["gh", "api", f"repos/{slug}/commits?sha={q[0]}&path={q[1]}&per_page=1", "--jq", ".[0].commit.committer.date"], capture_output=True, text=True).stdout.strip(); return calendar.timegm(time.strptime(r, "%Y-%m-%dT%H:%M:%SZ")) if r else None
+    ask = list({(os.path.basename(q[1]), q[2]): q for q in todo if f"{os.path.basename(q[1])} {q[2]}" not in dates}.values())
+    with X(12) as x:
+        for q, d in zip(ask, x.map(when, ask)):
+            if d: dates[f"{os.path.basename(q[1])} {q[2]}"] = d
+    json.dump(dates, open(os.path.join(PARTS, ".dates"), "w")); best = {}; c = {}
+    for b, p, sha in todo:
+        n = os.path.basename(p); d = dates.get(f"{n} {sha}", 0)
+        if n not in best or d > best[n][0]: best[n] = (d, sha, b)
+    for n, (d, sha, b) in best.items():
+        q = os.path.join(PARTS, n)
+        if ids.get(n) == sha and os.path.exists(q): continue                  # also a piece made on this machine keeps its own date
+        open(q, "wb").write(subprocess.run(g + ["cat-file", "blob", sha], capture_output=True, check=True).stdout); ids[n] = sha; c.setdefault(b, []).append(n)
+        if d: os.utime(q, (d, d))
+    json.dump(ids, open(os.path.join(PARTS, ".ids"), "w"))
+    for b in c: print(b, "new:", " ".join(sorted(n for n in c[b] if not n.endswith(".json"))))
 
 
 if __name__ == "__main__":

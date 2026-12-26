@@ -52,7 +52,7 @@ def flown(P, x): return [p for p in P if p[0] < x]
 
 def ma1b_mars(t, im, m):
     p = Pen(im); a = io(t, 1.8, 5.25)
-    if a: x = m["rovertop"][0]; p.text(max(x, 0.27), 0.115, "30 kg feels like 11 kg here.", 50, a, True)
+    if a: x = m["rovertop"][0]; p.text(max(x, 0.27), 0.115, "A 30 kg rover feels like 11 kg here.", 50, a, True)
     if 6.2 <= t < 11.25:
         E, M = curve(m, "earth"), curve(m, "mars"); w = io(t, 6.95, 99, 0.4); scale(p, m, 14, w); dots(p, E, 0.9 * w); x = m["dart"][0] if t < 9.15 else 9.0; f = flown(M, x); p.line(f + ([m["dart"][:2]] if t < 9.15 else []), 5.0, NEW, w)
         p.text(E[-1][0], E[-1][1] + 0.085, "about 5 m on Earth", 60, io(t, 7.4, 99), True); p.text(M[-1][0] + 0.012, M[-1][1] + 0.085, "up to 14 m on Mars", 68, io(t, 9.2, 99, 0.12), True)
@@ -78,7 +78,7 @@ def calm(im, w):
 
 def mo5b_far(t, im, m):
     im = disc(calm(im, io(t, 8.2, 99, 0.5)), (0, 0, 1, 0.6)) if t > 3.7 else im; p = Pen(im); a = io(t, 1.3, 4.0)
-    if a: x = m["rovertop"][0]; p.text(max(x, 0.30), 0.10, "30 kg feels like 5 kg here.", 50, a, True)
+    if a: x = m["rovertop"][0]; p.text(max(x, 0.30), 0.10, "A 30 kg rover feels like 5 kg here.", 50, a, True)
     if t >= 3.7:
         E, M, L = curve(m, "earth"), curve(m, "mars"), curve(m, "moon"); w = io(t, 4.5, 99, 0.4); scale(p, m, 32, w); dots(p, E, 0.9 * w, 2.8, 14); dots(p, M, 0.9 * w, 2.8, 14); p.line(flown(L, m["dart"][0]) + [m["dart"][:2]], 5.0, NEW, w); g = io(t, 6.3, 99, 0.6)
         if g > 0: u = next((j for j, q in enumerate(L) if q[0] > m["dart"][0]), len(L) - 1); dots(p, L[u:], g, 2.8, 14, NEW, (0.0, g))

@@ -76,7 +76,7 @@ class Field2:
         FF.quick(); bigger(); s.m = m = Mission(near=S.NEAR); t1 = m.ev["anchored"]; G.rope(col=F.CORD); w, d, X, j, t = S.anchored(t1); s.w, s.d = w, d; s.way = Way(m); s.L, s.rv = F._on_rover(w, t1); J = m.joints(t1); s.rx = J.pop("rover"); s.off = np.asarray(w.p((s.rx, 0, O2.LIFT)), float)
         s.off[0] += XEND * 1000 - (s.way.cg(3, 9)[0] + s.off[0]); x0 = s.off[0] / 1000; py = (O2.MIDY - w.o[1]) / 1000; s.x0, s.py = x0, py; s.spot = spot = tuple(float(q) for q in (s.way.cg(0, 9)[:2] + s.off[:2]) / 1000)
         print("free %.3f m, with the pulls %s m; they shorten it by %.2f m; the stone at %.2f" % (s.way.fl[0].range, ["%.3f" % f.range for f in s.way.fl[1:]], s.way.fl[0].range - s.way.fl[3].range, spot[0]))
-        s.f = f = E.Field(3, near=(0.62, 0.5), flat=[(-0.11, 0.09, -0.09, 0.09, 0.0022, 0.07)]); HZ.shape(f, spot); f.build(); f.crumbs(46000, R=0.70, clear=[(-0.05, 0.05, -0.04, 0.04)], track=(0.0, 0.35, 20000)); front = x0 + O2.AXLES[2] / 1000; O2.soft_ground(f, x0, py, front, x0 - 2.3, x0 + 1.2, half=0.95, step=0.007); s.stone = rock(f, spot[0] - HZ.STONE["back"], spot[1], up=0.035)
+        s.f = f = E.Field(3, near=(0.62, 0.5), flat=[(-0.11, 0.09, -0.09, 0.09, 0.0022, 0.07)]); HZ.shape(f, spot); f.build(); f.crumbs(46000, R=0.70, clear=[(-0.05, 0.05, -0.04, 0.04)], track=(0.0, 0.35, 20000)); front = x0 + O2.AXLES[2] / 1000; O2.soft_ground(f, x0, py, front, x0 - 2.3, x0 + 1.2, half=0.95, step=0.007); s.stone = rock(f, spot[0] - HZ.STONE["back"], spot[1], up=0.035, broken=False)
         strip(f, spot)
         s.L.set(J, off=s.off); s.rv.set(np.array([s.off[0], s.off[1], s.off[2] + S.GZ - O2.LIFT]), 0.0); s.sun = E.sun_sky(292.0, 17.0, 4.4, 1.0); d.set_dirt(dirt); s.t1 = t1; st = s.stone; bpy.context.view_layer.update(); s.inv = st.matrix_world.inverted()
 
@@ -141,10 +141,36 @@ def beside(air):
     return at
 
 
+HITS = 15.42                                                       # second of the shot at which its nose meets the slope
+
+
+def burst(pl):
+    """a thump where it goes into the soil: 26 dry clods and many crumbs, a low thrown-up edge round the nose; lying still before the shot ends, none in the direction of the stone. Drawn, only the fall follows gravity. The dust: haze() in over_pulse.py"""
+    n = G.N("dry_clod"); p = n.mm(); k = n.noise(p, 0.6, 4.0, 0.6); dry = n.finish(n.bsdf(base=n.mix(n.remap(k, 0.3, 0.7, 0, 1), G.srgb("#9a724c"), G.srgb("#c39c70")), rough=0.95, spec=0.15, normal=n.bump(k, 0.001, 0.8)))
+    soil, B, e = E.soil_mat, [], np.array([-0.066, -0.004]); E.soil_mat = lambda *a, **k: dry; o = pl.stone; lo_ = np.array([o.location.x - o.dimensions.x / 2, o.location.y - o.dimensions.y / 2]) - 0.05; hi_ = np.array([o.location.x + o.dimensions.x / 2 + 1.0, o.location.y + o.dimensions.y / 2]) + 0.05
+    try:
+        for k, (n, up, lo, hi, y) in enumerate(((26, (1.00, 1.75), 0.0065, 0.0145, 0.036), (600, (0.75, 1.85), 0.0010, 0.0038, 0.034))):
+            q = np.random.default_rng(60 + k); b = O2.Falling(pl.d, pl.f, [tuple(e)], (HITS, (HITS + 0.07) / 0.93), seed=70 + k, ride=0, jump=n, up=up); J = []
+            for _, _, z, t in b.J:
+                while True:
+                    w = q.uniform(0, 6.283); c = e + y * np.array([math.cos(w), math.sin(w)]); h = q.uniform(0.20, 0.90); v = np.array([h * math.cos(w), h * math.sin(w), q.uniform(*up)]); way = c + v[:2] * np.linspace(0, 0.50, 26)[:, None]
+                    if not ((way > lo_) & (way < hi_)).all(1).any(): break
+                J.append((np.r_[c, float(pl.f.z(*c)) + 0.004], v, z, t))
+            b.J = J; b.size = lo + (hi - lo) * q.random(n) ** 1.7; B.append(b)
+        q = np.random.default_rng(66); m = 150; w = q.uniform(0, 6.283, m); r = 0.030 + 0.022 * q.random(m); x, y = e[0] + 0.018 + r * np.cos(w), e[1] + r * np.sin(w); top = pl.f.z(x, y) + 0.007 * np.exp(-((r - 0.038) / 0.009) ** 2); size = 0.0025 + 0.0065 * q.random(m) ** 2; src = []
+        for i in range(6): v, g = E.ico(3, 480 + i, 0.24, 0.72); src.append(D.obj("k", D.mesh("k", v, g, dry if i % 2 else soil("crumb6", True), smooth=0), "ENV")); src[-1].data.shade_smooth()
+        edge = E.scatter("edge", src, np.c_[x, y, top], q.uniform(0, 6.283, (m, 3)), np.zeros(m), q.integers(0, 6, m), "LINE")
+    finally: E.soil_mat = soil
+    def set_(s):
+        for b in B: b.set(s)
+        u = A.brake((s - HITS) / 0.14) if s > HITS else 0.0; edge.data.vertices.foreach_set("co", np.c_[x, y, top - 0.014 * (1 - u)].astype(np.float32).ravel()); edge.data.attributes["scl"].data.foreach_set("value", (size * min(1.0, 3 * u)).astype(np.float32)); edge.data.update()
+    return set_
+
+
 @shot("ea4b_flight", ev=0.6, noise=0.04, spp=8)
 def ea4b_flight(o):
     pl = Field2(); d, L, m = pl.d, pl.L, pl.m; air = Air2(pl); way = beside(air); cam = E.camera((0, -1, 0), (0, 0, 0), 30, 9.0); cam.data.clip_start = 0.002; line = O2.Line2(cam, 2.0); sep = m.ev["sep"]; cyc = bpy.context.scene.cycles; spp = cyc.samples; cyc.transparent_max_bounces = 24
-    pts = json.load(open(MAP))["points"] if os.path.exists(MAP) and "nomap" not in o else []; rings = [ring(pl, n) for n in range(4)]
+    pts = json.load(open(MAP))["points"] if os.path.exists(MAP) and "nomap" not in o else []; rings = [ring(pl, n) for n in range(4)]; clods = burst(pl)
     # the skin that turns to glass for a moment, and the small sensor that glows
     smoke, soft = ((0.90, 0.925, 0.95), (0.14, 0.17, 0.22)), ((1.0, 0.86, 0.72), (0.90, 0.32, 0.07), 0.07, (1.0, 0.16, 0.012)); C, front, swap = {}, [], []
     for k in SKIN:
@@ -154,7 +180,7 @@ def ea4b_flight(o):
     sens = d.O["bno085"]; me = bpy.data.materials.new("sensor_glow"); me.use_nodes = True; sh = me.node_tree.nodes["Principled BSDF"]; sh.inputs["Base Color"].default_value = (0.01, 0.05, 0.04, 1); sh.inputs["Emission Color"].default_value = (0.10, 1.0, 0.62, 1); old = list(sens.data.materials); mid = np.mean([(sens.matrix_local @ Vector(q))[:] for q in sens.bound_box], 0) * 1000
     ways = [[(pl.way.cg(n, t) + pl.off) / 1000 for t in np.linspace(0, pl.way.fl[n].T, 97)] for n in range(4)]
     def fr(i):
-        s = i / FPS; a, b = s < CUT1 - 1e-6, CUT1 - 1e-6 <= s < CUT2 - 1e-6; lo, hi = (0, CUT1 - 1e-4) if a else (CUT1, CUT2 - 1e-4) if b else (CUT2, END); hold = lambda q: min(max(q, lo), hi); d.pose(); FF.key(d.root, i, lambda q: mm(air.X(hold(q))), s, 0.5 if a else 0.3); d.root.scale = (air.scale(s),) * 3; J = m.joints(sep + air.tm(s)); J.pop("rover"); L.set(J, off=pl.off); cyc.samples = max(4, round(spp * 0.6)) if b else spp
+        s = i / FPS; a, b = s < CUT1 - 1e-6, CUT1 - 1e-6 <= s < CUT2 - 1e-6; lo, hi = (0, CUT1 - 1e-4) if a else (CUT1, CUT2 - 1e-4) if b else (CUT2, END); hold = lambda q: min(max(q, lo), hi); d.pose(); FF.key(d.root, i, lambda q: mm(air.X(hold(q))), s, 0.5 if a else 0.3); d.root.scale = (air.scale(s),) * 3; clods(s); J = m.joints(sep + air.tm(s)); J.pop("rover"); L.set(J, off=pl.off); cyc.samples = max(4, round(spp * 0.6)) if b else spp
         g = A.up(s, 0.75, 1.35) * (1 - A.up(s, 2.55, 2.95)) if a else 0.0
         for o_, q0, q1 in swap: o_.data.materials[0] = q1 if g > 0.001 else q0
         for v in front: v.default_value = -0.012 + 0.205 * g
@@ -272,7 +298,17 @@ def loose(tip, f, n=150, dt=1 / 960):
             new[:, 2] = np.maximum(new[:, 2], h)
         rub = (new[:, 2] <= h + 0.3)[:, None]; old = np.where(rub, new - (new - p) * 0.35, p); p = new
         if j % 16 == 0: T_.append(q); K.append(p.copy())
-    T_, K = np.array(T_), on_top(np.array(K), n, f); np.savez_compressed(ROPE5, t=T_, p=np.round(K * 20).astype(np.int16)); return _between(T_, K)
+    T_, K = np.array(T_), on_top(np.array(K), n, f); K = slide(tip, T_, K); np.savez_compressed(ROPE5, t=T_, p=np.round(K * 20).astype(np.int16)); return _between(T_, K)
+
+
+def slide(tip, T_, K, a=THUD1, b=THUD1 + 6.5 / 24):
+    """with the first thud the rope lies on top of the dart: it slides down behind it in six pictures, not in one. Outside a to b nothing changes"""
+    at = _between(T_, K.copy()); p0 = at(a); z = lambda q, x: float(tip.X(q)[2, 3] + tip.X(q)[2, 0] * x); n = len(p0); out = K.copy()
+    for k in np.flatnonzero((T_ > a) & (T_ < b)):
+        q = T_[k]; u = (q - a) / (b - a); wy, wz = A.soft(min(1.0, 1.7 * u)), u ** 2.2 * (1 - A.soft((u - 0.75) / 0.25)) + A.soft((u - 0.75) / 0.25); p = K[k]
+        lift = np.array([z(q, np.clip(x - tip.X(q)[0, 3], 0, 160)) - z(a, np.clip(x - tip.X(a)[0, 3], 0, 160)) if x > 0 else 0.0 for x in p0[:, 0]]); m = np.c_[p0[:, 0] * (1 - wz) + p[:, 0] * wz, (p0[:, 1] + 9.0 * math.sin(math.pi * u) * (p0[:, 0] > 0)) * (1 - wy) + p[:, 1] * wy, (p0[:, 2] + lift) * (1 - wz) + p[:, 2] * wz]
+        out[k] = m + (p[-1] - m[-1]) * (np.clip((np.arange(n) - (n - 9)) / 8.0, 0, 1) ** 2)[:, None]; out[k][:, 2] = np.where(p0[:, 0] < 0, np.maximum(out[k][:, 2], p[:, 2]), out[k][:, 2])
+    return out
 
 
 def on_top(K, n, f):

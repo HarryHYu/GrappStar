@@ -28,4 +28,4 @@ VOICE = {"mo6_whack": [
 def mo6_whack(t, im, m):
     i = int(round(t * 24))
     if i == FLASH: return Image.blend(im, Image.new("RGB", im.size, (255, 255, 255)), 0.90)
-    p = Pen(im); p.text(0.5, 0.100, "Oh. He's still up there.", 60, io(t, 0.5, 3.4), True); p.text(0.5, 0.100, "Digging in is harder here.", 60, io(t, 9.6, 12.5), True); return p.done()
+    p = Pen(im); p.text(0.5, 0.100, "Oh. He's still up there.", 60, io(t, 0.5, 3.4), True); p.text(0.5, 0.100, "With so little gravity, digging in is harder.", 56, io(t, 9.5, 12.5), True); return p.done()

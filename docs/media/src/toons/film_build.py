@@ -204,7 +204,8 @@ LABELS = dict(frame=("d:frame", *g_("frame", 1.5), (100, 15.0, 16)), charge=("d:
 
 
 # parts that whip past right in front of the lens stay hidden until they have left the picture (they come in again from below, further away): name -> first time they are drawn
-LENS = {"battery board": 83.6 / FPS, "orientation": 180.6 / FPS, "current": 192.6 / FPS, "transmitter": 271.6 / FPS, "cap L": 553.6 / FPS}
+LENS = {"battery board": 83.6 / FPS, "orientation": 180.6 / FPS, "current": 192.6 / FPS, "transmitter": 271.6 / FPS, "cap L": 553.6 / FPS,
+        "gear axle": B2 + 25.6 / FPS, "spring 1": B2 + 73.6 / FPS, "springs": B2 + 73.6 / FPS, "spring 3": B2 + 73.6 / FPS, "receiver": B2 + 294.6 / FPS, "watch": B2 + 371.6 / FPS}      # bu2b
 
 
 def turning(cam, t):

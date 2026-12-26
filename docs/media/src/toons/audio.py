@@ -23,14 +23,14 @@ END = TL.start(TL.ORDER[-1][0]) + TL.SEC[TL.ORDER[-1][0]]; N = int(round(END * S
 WHOLE, TOP, UNDER = -16.0, -2.3, 13.5                                               # loudness of the whole (LUFS), highest true peak (dB; the m4a adds up to 1.2), music under the voice (dB)
 MUSIC = dict(piano=-22.0, shanty=-21.0, banjo=-21.5, beat=-20.5, mission=-22.0, organ=-22.5, far=-28.0)   # loudness of every dress on the desk, before the whole is made louder
 HALL = dict(piano=0.75, shanty=0.16, banjo=0.14, beat=0.30, mission=0.40, organ=0.45, far=1.5)          # how much room the music has
-MOON = ("mo1_noair", "mo2_throw", "mo3_yank", "mo4_empty", "mo5_far", "en4_anchor")            # here only sounds inside his helmet
+MOON = ("mo1_noair", "mo2_throw", "mo3b_yank", "mo4b_orbit", "mo4_empty", "mo5b_far", "mo6_whack", "en4b_anchor")            # here only sounds inside his helmet
 PLACE = dict(ca="field", ea="field", bu="studio", en1="studio", ma="field", sp="near", pi="near", en2="near")                    # the echo of a place; near: a very small room; nothing: inside his helmet
 
 
 def cues(): return json.load(open(os.path.join(HERE, "cues.json"), encoding="utf-8"))
 def inside(shot, t): return float(t[1:]) / TL.FPS if isinstance(t, str) else float(t) + (TL.SEC[shot] if t < 0 or str(t) == "-0.0" else 0.0)
 def at(shot, t): return TL.start(shot) + inside(shot, t)
-def moon(shot, t): return shot in MOON and not (shot == "mo5_far" and t < 1.6)
+def moon(shot, t): return shot in MOON and not (shot == "mo5b_far" and t < 1.6)
 def silent_from(C): return sorted((at(s, a), at(s, b)) for s, a, b, w in C["silence"])
 
 
@@ -40,6 +40,7 @@ def effect(job):
     shot, k, (t, name, strength, side, *o), hush = job; o = dict(o[0]) if o else {}; t0 = at(shot, t); sec = o.pop("sec", None); fade = o.pop("fade", None); until = o.pop("until", None)
     if until: sec = at(*until) - t0
     if fade: sec = (sec or F.FX[name][2]) + 0.02
+    if name == "man" and shot in MOON: o["helmet"] = True
     X, lead = F.make(name, strength, sec, rng("cue", shot, name, k), **o)
     if side: m = X.mean(1); p = np.clip(side, -1, 1); w = 1 - 0.6 * abs(p); X = np.stack([X[:, 0] * w, X[:, 1] * w], -1) + (1 - w) * L.place(m, p) * 1.3
     if fade: n = min(len(X), int(sec * SR)); X = X[:n]; e = np.minimum(1, np.minimum(np.arange(n) / (fade[0] * SR), np.arange(n)[::-1] / (fade[1] * SR))); X = X * (np.sin(e * np.pi / 2) ** 2)[:, None]

@@ -85,9 +85,49 @@ def scream_c(r):
 
 
 # ------------------------------------------------------------------------------------------------ everything else
-def hnng(r):
-    """he pulls with everything he has: lips shut, the note climbs, it trembles more and more"""
-    T = 1.9; x = say("h:.05:.6 at:.10 N:1.75", [(0, 150), (.2, 172), (1.0, 215), (1.6, 285), (1.9, 330)], r, effort=[(0, .5), (1.9, .95)], rough=[(0, .35), (1.0, .55), (1.9, .85)], breath=.10, vib=(9.5, .035), tail=.06, wander=.03); u = np.arange(len(x)) / SR; return x * (0.55 + 0.45 * u / T) * (1 + 0.22 * np.sin(2 * np.pi * 11 * u + I.slow(len(x), .1, r)) * np.clip(u / T, 0, 1))
+def push(r, sec, a, b, hard, crack=False):
+    """one push with shut lips from a to b Hz; crack: at the top the voice tips over and the mouth opens"""
+    k = f"h:.03:.5 at:.05:.45 N:{sec:.2f}" + (" E:.09:.42 _:.03:.3" if crack else ""); T = sec + .08; pit = [(0, a), (.10, a * 1.06), (.6 * T, .4 * a + .6 * b), (T, b)] + ([(T + .03, b * 1.75), (T + .12, b * 1.45)] if crack else []); x = say(k, pit, r, effort=[(0, .45 * hard), (T, hard)], rough=[(0, .25), (T, .35 + .5 * hard)], breath=.12, vib=(r.uniform(8, 11), .03), tail=.05, wander=.035); n = len(x); u = np.arange(n) / SR; tr = 10 + 2.5 * I.slow(n, .15, r); return x * (.5 + .5 * np.clip(u / T, 0, 1) ** 1.3) * (1 + .30 * hard * np.sin(2 * np.pi * np.cumsum(tr) / SR) * np.clip(u / T, 0, 1))
+def gasp(r, sec=.22): return say(f"h:{sec:.2f}", [(0, 200), (sec, 260)], r, effort=.3, breath=.5, tail=.03)
+def join(*q):
+    """[(second, sound, strength)]"""
+    n = max(int(t * SR) + len(x) for t, x, _ in q); y = np.zeros(n); [add(y, t, x, g) for t, x, g in q]; return y / (np.abs(y).max() + 1e-9)
+def hnng(r, sec=2.3):
+    """he pulls with everything he has: three pushes, every one stronger, a quick breath between them; at the top his voice cracks"""
+    k = sec / 2.3; return join((0, push(r, .42 * k, 140, 168, .5), .45), (.52 * k, gasp(r, .16), .16), (.70 * k, push(r, .50 * k, 150, 205, .72), .68), (1.30 * k, gasp(r, .14), .20), (1.46 * k, push(r, .62 * k, 165, 290, 1.0, True), 1.0))
+def hn(r, up=1.0):
+    """one short pull"""
+    return push(r, .17, 165 * up, 205 * up, .6)
+def mm(r, f=230.0, sec=.20):
+    """lips shut, cheeks full: a tiny pressed squeak"""
+    return say(f"m:{sec:.2f}", [(0, f), (.4 * sec, f * 1.35), (sec, f * 1.12)], r, effort=.5, rough=.35, breath=.04, vib=(12, .03), tail=.04)
+def heave_ho(r):
+    """Heave - ho, through his teeth, pleased with himself"""
+    return join((0, say("m:.10 N:.24 m:.08", [(0, 175), (.2, 218), (.42, 205)], r, effort=.45, rough=.4, breath=.12), .8), (.60, say("m:.08 N:.18", [(0, 180), (.26, 138)], r, effort=.5, rough=.5, breath=.14), 1.0))
+def oof(r, big=1.0):
+    """the air is knocked out of him"""
+    return say(f"at:.03 u:{.10 * big:.2f} h:{.10 * big:.2f}:.8", [(0, 230 * big), (.05, 190), (.2, 120)], r, effort=.7 * big, rough=.7, breath=.55, tail=.05)
+def rattle(r, sec=.55):
+    """ah-ah-ah, shaken by the ground"""
+    P, S, t = [], [], 0.0
+    while t < sec: d = r.uniform(.045, .07); S += [("a", d, 1 - .4 * t / sec), ("h", .025, .5)]; P += [(t, 260 - 90 * t / sec), (t + d, 215 - 80 * t / sec)]; t += d + .025
+    return say(S, P, r, effort=.6, rough=.5, breath=.25, slur=.008, tail=.05)
+def moan(r, sec=.60): return say(f"o:{.45 * sec:.2f} u:{.35 * sec:.2f} o:{.2 * sec:.2f}:.6", [(0, 150), (.3 * sec, 205), (.6 * sec, 165), (sec, 130)], r, effort=.3, rough=.3, breath=.22, vib=(5, .05))
+def groan(r, sec=.55): return say(f"N:{.3 * sec:.2f} at:{.4 * sec:.2f} o:{.3 * sec:.2f}:.7", [(0, 105), (.4 * sec, 142), (sec, 92)], r, effort=.4, rough=.75, breath=.2)
+def hup_long(r): return join((0, hup(r), 1.0), (.30, push(r, .18, 170, 150, .5), .45))
+def uh_oh_slow(r):
+    """Uh oh, while time gets slower: lower and longer"""
+    return say("at:.14 _:.10 o:.42 u:.10:.6", [(0, 265), (.14, 250), (.23, 205), (.40, 185), (.66, 92), (.78, 80)], r, effort=.45, rough=[(0, .2), (.7, .55)], breath=.16, tail=.04)
+def visor(r): return say("i:.20", [(0, 420), (.12, 700), (.2, 790)], r, effort=.5, rough=.15, breath=.2, slur=.01, tail=.02)
+def waaah(r, sec=1.4):
+    """the start of scream c, and off he goes, turning over"""
+    t = np.linspace(0, sec, 40); base = np.interp(t, [0, .10, .30, .45, sec], [280, 480, 590, 760, 300]); sp = np.sin(2 * np.pi * 3.1 * t) * np.clip(t / .4, 0, 1); x = say(f"w:.05 A:.40 a:{sec - .70:.2f} a:.25:.8", list(zip(t, base * (1 + .13 * sp))), r, effort=[(0, 1), (sec, .5)], rough=[(0, .9), (.5, .4), (sec, .5)], breath=.28, vib=(7, .02), jaw=1.05, slur=.06); u = np.arange(len(x)) / SR; g = .75 + .25 * np.sin(2 * np.pi * 3.1 * u) * np.clip(u / .4, 0, 1); return away(x * g, .45, sec - .4, .10)
+def heh(r):
+    """a small ashamed laugh"""
+    return say("h:.05:.6 E:.08 h:.05:.6 E:.09 h:.05:.5 at:.08:.7", [(0, 225), (.10, 240), (.24, 215), (.38, 178)], r, effort=.35, rough=.3, breath=.25, slur=.01)
+def noooo_c(r):
+    """en4b: Noooo! and then scream c, all the way out"""
+    a = say("n:.08 o:.15 O:.55", [(0, 210), (.15, 350), (.5, 430), (.78, 480)], r, effort=[(0, .6), (.4, 1)], rough=[(0, .3), (.7, .6)], breath=.18, vib=(6, .025), tail=.03); return join((0, a, .8), (.80, scream_c(r), 1.0))
 def noooo(r):
     """Noooo!"""
     return say("n:.10 o:.20 O:.45 o:.70 u:.25:.7", [(0, 190), (.15, 330), (.4, 410), (.9, 370), (1.5, 240), (1.75, 190)], r, effort=[(0, .6), (.3, .9), (1.7, .5)], rough=[(0, .3), (.4, .45), (1.7, .4)], breath=.16, vib=(5.8, .035), jaw=1.05)
@@ -132,16 +172,23 @@ def mumble(r, sec=1.6, mood=0.0, base=165.0):
     pit.append((t, base * (0.72 if mood < 0 else 1.55 if mood > 0 else 0.82))); return say(S, pit, r, effort=.32 + .1 * abs(mood), rough=.30 + .25 * (mood < 0), breath=.13, slur=.016)
 
 
-def hum(r, form="1 2", B=1.3, up=-12):
-    """he hums our tune, pleased with himself, lips shut, slides into the notes a little"""
+def hum(r, form="1 2", B=1.3, up=-12, pom=True):
+    """he hums our tune, pleased with himself: slides into the notes, takes a breath between the bars, misses a note now and then and mends it, and sings pom pom where a note is left over"""
     import audio_tune as M
-    b = [int(q) for q in form.split()]; e = B / 6; S, pit, t = [], [], 0.0
-    for q in b:
-        for s, note, k in M.melody(q): d = k * e; f = I.hz(note) * 2 ** (up / 12); pit += [(t + 0.045, f), (t + d - 0.03, f * r.uniform(.992, 1.006))]; S += [("m", 0.05, .55), ("m", max(d - 0.05, .03), 1.0)]; t += d
-    return say(S, pit, r, effort=.30, rough=.14, breath=.10, vib=(5.4, .012), slur=.02, wander=.006)
+    b = [int(q) for q in form.split()]; e = B / 6; Q, t = [], 0.0
+    for z, q in enumerate(b):
+        S, pit, u = [], [], 0.0; notes = M.melody(q); wrong = int(r.integers(1, max(2, len(notes) - 1)))
+        for i, (s, note, k) in enumerate(notes):
+            last = i == len(notes) - 1; d = k * e * r.uniform(.94, 1.06) - (.17 if last and k > 1 else 0); f = I.hz(note) * 2 ** (up / 12) * r.uniform(.988, 1.010); off = 2 ** (r.choice([-1.0, .8]) / 12) if i == wrong else 1.0
+            if pom and last and k == 3: S += [("p", .03, .35), ("o", .09, .20), ("m", .13, .9), ("p", .03, .35), ("o", .10, .23), ("m", max(d - .38, .06), .7)]; pit += [(u + .03, f), (u + .24, f * .97), (u + .30, f), (u + d, f * .94)]
+            else: S += [("m", .045, .45), ("m" if r.random() < .6 else "n", max(d - .045, .03), r.uniform(.8, 1.0))]; pit += [(u + .015, f * r.uniform(.92, .97)), (u + .07, f * off), (u + .55 * d, f * (off ** .5)), (u + d - .02, f)]
+            u += d
+        Q.append((t, say(S, pit, r, effort=.30, rough=.16, breath=.13, vib=(5.4, .012), slur=.018, wander=.014, tail=.04), r.uniform(.85, 1.0))); t += B
+        if z < len(b) - 1: Q.append((t - .16, gasp(r, .13), .10))
+    return join(*Q)
 
 
-VOICE = dict(scream_a=scream_a, scream_b=scream_b, scream_c=scream_c, hnng=hnng, noooo=noooo, uh_oh=uh_oh, hup=hup, heave=heave, ho=ho, whoa=whoa, ha=ha, hm=hm, oi=oi, mumble=mumble, hum=hum)
+VOICE = dict(hn=hn, mm=mm, heave_ho=heave_ho, oof=oof, rattle=rattle, moan=moan, groan=groan, hup_long=hup_long, uh_oh_slow=uh_oh_slow, visor=visor, waaah=waaah, heh=heh, noooo_c=noooo_c, gasp=gasp, scream_a=scream_a, scream_b=scream_b, scream_c=scream_c, hnng=hnng, noooo=noooo, uh_oh=uh_oh, hup=hup, heave=heave, ho=ho, whoa=whoa, ha=ha, hm=hm, oi=oi, mumble=mumble, hum=hum)
 def voice(name, r=None, **k): return VOICE[name](r or rng("voice", name), **k)
 
 

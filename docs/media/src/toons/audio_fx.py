@@ -514,6 +514,53 @@ def slab(sec, v, r):
     n, t = T(sec + 0.2); e = np.interp(t, [0, 0.15 * sec, 0.85 * sec, sec, sec + 0.2], [0, 1, 0.9, 0.3, 0]); a = tvnoise(n, r, lambda F, q: hump(F, 170, 8, 7)) * e * np.exp(0.3 * slow(n, 0.05, r)); S = L.soil(900 * e, r, 0.6); return L.place(a / np.abs(a).max(), 0) + 0.5 * S / np.abs(S).max(), 0.0
 
 
+# ------------------------------------------------------------------------------------------------ second version of the film
+@fx(-21, 1.0, True)
+def man(sec, v, r, say="hm", helmet=False, **k):
+    """his voice (audio_voice.py): say = which sound. On the Moon it always comes from inside his helmet"""
+    import audio_voice as V
+    x = V.VOICE[say](r, **k); x = in_helmet(np.r_[x, np.zeros(1500)]) if helmet else x; return L.place(x, 0), 0.0
+
+
+@fx(-4, inside=True)
+def blow(sec, v, r):
+    """the hardest blow of the film: glass and iron, a deep thump, and a low boom that stays. Put 40 ms of silence before it"""
+    n, t = T(1.5); a = np.tanh(3.5 * tone(52 + 120 * np.exp(-t / 0.022)) * np.exp(-t / 0.16)); b = tone(38 + 8 * np.exp(-t / 0.3)) * np.exp(-t / 0.50) * np.minimum(1, t / 0.05); c = tone(235 + 160 * np.exp(-t / 0.012)) * np.exp(-t / 0.075); d = L.knock(0.0011, VISOR, r, 0.2); e = lp(r.standard_normal(n), 2600) * np.exp(-t / 0.030); f = body([412, 1030, 1790, 2680], [0.35, 0.25, 0.16, 0.10], [1, 0.8, 0.5, 0.3]); f *= np.minimum(1, np.arange(len(f)) / 30)
+    return L.place(one((a, 0, 0.60), (c, 0, 0.95), (hp(d, 200), 0, 0.9), (e, 0, 0.55), (f, 0.001, 0.35), (b, 0.03, 0.38)), 0), 0.0
+
+
+@fx(-24, 1.8, True)
+def rise(sec, v, r):
+    """something comes: a low tone swells and climbs until it breaks off"""
+    n, t = T(sec); u = t / sec; f = 55 * 2 ** (1.3 * u ** 1.6); y = sum(tone(f * k * m, 1 / k ** 0.8) for k in (1, 2, 3, 4, 6) for m in (1.0, 1.006)); x = tvnoise(n, r, lambda F, q: hump(F, 180 * 2 ** (3.0 * np.minimum(q / sec, 1) ** 1.6), 9, 9)); return soft_ends(L.place((y / 6 + 1.2 * x) * u ** 2.2, 0), 0.02, 0.006), 0.0
+
+
+@fx(-15)
+def pulse(sec, v, r, f=98.0):
+    """one wave runs along the rope to the dart: the line is plucked and hums higher as it arrives; the dart is held back for a moment"""
+    n, t = T(0.75); q = f * (1 + 0.5 * np.minimum(t / 0.30, 1) ** 1.5) * (1 + 0.02 * np.sin(2 * np.pi * 21 * t) * np.exp(-t / 0.3)); ph = 2 * np.pi * np.cumsum(q) / SR; x = sum(np.sin(k * ph + 0.6 * k) / k ** 0.65 * np.exp(-t * (3.2 + 0.9 * k)) for k in range(1, 15)) * np.minimum(1, t / 0.003); w = tvnoise(n, r, lambda F, s: hump(F, 700 + 1500 * np.minimum(s / 0.3, 1), 9, 9)) * np.exp(-((t - 0.16) / 0.10) ** 2); return L.place(one((x, 0, 1.0), (w, 0, 0.30), (thump(120, 0.12, r, 0.2), 0, 0.35)), np.interp(t, [0, 0.35], [-0.7, 0.6])), 0.0
+
+
+@fx(-27, 2.5)
+def sweep(sec, v, r):
+    """a soft line of light runs over the ground from near to far"""
+    n, t = T(sec); u = t / sec; f = 330 * 2 ** (1.6 * u); y = tone(f) + 0.5 * tone(1.5 * f) + 0.3 * tone(2.01 * f); y *= 0.8 + 0.2 * np.sin(2 * np.pi * 8 * t); x = tvnoise(n, r, lambda F, q: hump(F, 900 * 2 ** (2 * np.minimum(q / sec, 1)), 13, 13)); return soft_ends(L.place(y + 1.5 * x, np.linspace(-0.3, 0.3, n)), 0.12, 0.25), 0.0
+
+
+@fx(-32, 2.5)
+def fields(sec, v, r, a=10.0, b=30.0, bad=0.25):
+    """the ground is divided into fields, every one gets its colour with a tiny click: high = good, low = bad"""
+    Y = np.zeros((int((sec + 0.2) * SR), 2)); at = 0.0
+    while at < sec: X = row(0, v, r, r.random() > bad)[0]; add(Y, at, L.place(X[:, 0], r.uniform(-0.8, 0.8)), r.uniform(0.4, 1)); at += r.uniform(0.7, 1.3) / np.interp(at, [0, sec], [a, b])
+    return Y, 0.0
+
+
+@fx(-17)
+def chosen(sec, v, r):
+    """this spot it is: one warm good tone, a fifth and an octave that open"""
+    n, t = T(1.3); return L.place(sum(g * tone(np.full(n, f)) * np.exp(-np.maximum(t - d, 0) / 0.33) * np.clip((t - d) / 0.012, 0, 1) for f, d, g in ((587.3, 0, 1.0), (880.0, 0.05, 0.7), (1174.7, 0.10, 0.55), (1762.0, 0.10, 0.12))), 0), 0.0
+
+
 def make(name, strength=1.0, sec=None, r=None, **k):
     """-> two channels at their loudness, the moment inside the sound"""
     if name not in FX: raise SystemExit(f"no effect called {name}: python audio.py fx lists them")

@@ -6,7 +6,8 @@ Music, effects and mix, all computed here. Nothing is recorded or downloaded, th
 |---|---|
 | cues.json | **the only file to change for true times:** which effect at which second of which shot, music, silence |
 | audio.py | the mixer: `python audio.py` alone prints all commands |
-| audio_inst.py, audio_tune.py, audio_fx.py | instruments, our tune in seven dresses, about 70 effects |
+| audio_inst.py, audio_tune.py, audio_fx.py | instruments, our tune in seven dresses, about 80 effects |
+| audio_voice.py | the voice of the man: `python audio_voice.py out/voice` writes every sound as a wav |
 | audio_check.py | measures and draws |
 
 ## True times

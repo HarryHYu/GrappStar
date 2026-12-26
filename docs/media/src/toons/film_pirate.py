@@ -240,7 +240,7 @@ class Splash:
         f = 0.75 * gauss((r - front) / 0.13) * math.exp(-a / 0.8) + 1.1 * gauss(r / (0.40 + 0.35 * brake(a))) * min(a / 0.1, 1) * math.exp(-a / 1.6); return z.astype(np.float32), f.astype(np.float32)
 
 
-@shot("pi2_throw", spp=16, noise=0.05, quick=[(9, 23, 4), (24, 55, 8), (56, 88, 4)])
+@shot("pi2_throw", spp=16, noise=0.05, quick=[(9, 23, 4), (24, 55, 8), (10, 27, 16), (28, 46, 24), (56, 88, 4)])
 def pi2(o):
     """round and round goes the anchor, off it flies, splash; the rope runs out over the bow"""
     light(); sec = 4.5; REL, HIT = 1.75, 3.05; E0 = (6.7, 0.35, 0.0); sp = Splash(E0, HIT); sea = Sea(fine=(-3, 9.5, -2.8, 2.8), step=0.055, amp=0.016, extra=sp.water); boat = Boat(); him = Man("pirate", "him"); an = K.anchor(name="an", root=Matrix()).root

@@ -115,9 +115,9 @@ class Streak(Grit):
     def draw(s, w0, w, w1, seen=None):
         drop(s.name); a = w - s.t; on = a >= 0
         if not on.any(): return
-        g = lambda q: s._free(np.minimum(np.maximum(q - s.t, 0), s.end))[on]; x, d = g(w), (g(w1) - g(w0)) / 2; z = s.z[on] * (1 if s.melt is None else np.clip(1 - (a[on] - s.melt[0]) / s.melt[1], 0, 1)) * (1 if seen is None else seen(x)); ok = z > 1e-6; x, d, z = x[ok], d[ok], z[ok]; m = len(x)
+        g = lambda q: s._free(np.minimum(np.maximum(q - s.t, 0), s.end))[on]; x, d = g(w), (g(w1) - g(w0)) / 2; ro = s.rot[on]; rnd = np.stack([np.cos(ro[:, 0]) * np.sin(ro[:, 1]), np.sin(ro[:, 0]) * np.sin(ro[:, 1]), np.cos(ro[:, 1])], 1); z = s.z[on] * (1 if s.melt is None else np.clip(1 - (a[on] - s.melt[0]) / s.melt[1], 0, 1)) * (1 if seen is None else seen(x)); ok = z > 1e-6; x, d, z, rnd = x[ok], d[ok], z[ok], rnd[ok]; m = len(x)
         if not m: return
-        l = np.linalg.norm(d, axis=1); u = np.where(l[:, None] > 1e-9, d / np.maximum(l, 1e-9)[:, None], [[1.0, 0, 0]]); h = np.where(np.abs(u[:, 2:3]) < 0.9, [[0, 0, 1.0]], [[1.0, 0, 0]]); p = np.cross(u, h); p /= np.linalg.norm(p, axis=1)[:, None]; q = np.cross(u, p); thin = np.clip(1.25 - l / 0.05, 0.45, 1.0) * z; ln = l + z
+        l = np.linalg.norm(d, axis=1); w_ = np.clip(l / (2 * z), 0, 1)[:, None]; u = d / np.maximum(l, 1e-9)[:, None] * w_ + rnd * (1 - w_); u /= np.maximum(np.linalg.norm(u, axis=1), 1e-6)[:, None]; h = np.where(np.abs(u[:, 2:3]) < 0.9, [[0, 0, 1.0]], [[1.0, 0, 0]]); p = np.cross(u, h); p /= np.linalg.norm(p, axis=1)[:, None]; q = np.cross(u, p); thin = np.clip(1.25 - l / 0.05, 0.45, 1.0) * z; ln = l + 0.85 * z
         V = np.stack([x + u * ln[:, None], x - u * ln[:, None], x + p * thin[:, None], x - p * thin[:, None], x + q * thin[:, None], x - q * thin[:, None]], 1); T3 = np.array([(0, 2, 4), (2, 1, 4), (1, 3, 4), (3, 0, 4), (2, 0, 5), (1, 2, 5), (3, 1, 5), (0, 3, 5)]); k = K.Kit(s.name); k.add(V.reshape(-1, 3), (T3[None] + 6 * np.arange(m)[:, None, None]).reshape(-1, 3), s.m)
 
 
@@ -195,7 +195,7 @@ class Take:
         for k, (t, l, _) in enumerate(F.STROKES):
             for j in range(3): q = t + l * (0.12 + 0.24 * j); x = float(np.interp(q, an.tab_t, an.tab)) + 0.10; s.D.append(Grit(f"drag{k}{j}", (x, L, 0.016), (-0.5, 0, 0.8), 0.72, 0.58, 420, F.G, q, l * 0.24, floor=fl, r=0.030, seed=11 + 3 * k + j, size=(0.0010, 0.0034), col=c, melt=(1.8, 1.6)))
         s.S = [Streak("give", (x1 + 0.03, L, 0.014), (-0.4, 0, 0.9), 0.50, 0.6, 500, F.G, M3 + 2.70, 0.06, floor=fl, r=0.030, seed=31, size=(0.0010, 0.0032), col=c, melt=(1.6, 1.2)), Streak("creep", (x1 + 0.02, L, 0.014), (0, 0, 1), 0.30, 0.8, 500, F.G, M3 + 2.1, 1.2, floor=fl, r=0.030, seed=32, size=(0.0009, 0.0028), col=c, melt=(1.0, 0.8)),
-               Streak("burst", (x1, L, 0.012), (-0.2, 0.05, 1.0), 1.7, 0.62, 4200, F.G, Y, 0.012, floor=fl, r=0.040, seed=5, size=(0.0010, 0.0036), col=c, push=(-1.2, 0.2, 0.2), melt=(2.2, 1.6)), Streak("torn", (x1 - 0.02, L, 0.014), (-0.8, 0, 0.45), 2.2, 0.35, 3000, F.G, Y, 0.03, floor=fl, r=0.030, seed=6, size=(0.0010, 0.0032), col=c, push=(-5.0, 0.4, 1.0), melt=(2.0, 1.4)),
+               Streak("burst", (x1, L, 0.012), (-0.2, 0.05, 1.0), 1.7, 0.62, 5200, F.G, Y, 0.012, floor=fl, r=0.040, seed=5, size=(0.0008, 0.0025), col=c, push=(-1.2, 0.2, 0.2), melt=(2.2, 1.6)), Streak("torn", (x1 - 0.02, L, 0.014), (-0.8, 0, 0.45), 2.2, 0.35, 3600, F.G, Y, 0.03, floor=fl, r=0.030, seed=6, size=(0.0008, 0.0023), col=c, push=(-5.0, 0.4, 1.0), melt=(2.0, 1.4)),
                Streak("wake", (0.05, -0.10, 0.010), (0.9, -0.1, 0.35), 1.6, 0.45, 2600, F.G, Y + Q1 + 0.05, 0.30, floor=fl, r=0.24, seed=7, size=(0.0010, 0.0032), col=c, push=(2.0, -0.5, 0.35), melt=(1.8, 1.4))]
         s.eye = Eye()
     def set(s, i, T_, camera=True):
@@ -308,12 +308,12 @@ class Chase:
 def mo4b_orbit(o):
     k = Take(); m = k.m; way = Way(m); ball = World2(m); k.gr.co[:, 2] = ball.co[:, 2]; k.gr.now = None; ch = Chase(way); eye = k.eye; c = eye.c; org = glow("wayline", (1.0, 0.22, 0.02), 2.2); dotm = glow("waydot", (1.0, 0.45, 0.10), 3.0); earth = bpy.data.objects["earth"]; e0 = earth.location.copy(); ed = e0.normalized(); er = 1500.0
     ank2 = K.anchor(root=Matrix(), name="farank"); lens = K.anchor(root=Matrix(), name="lensank"); rim = K.Kit("rim"); a = np.linspace(0, 2 * math.pi, 72, endpoint=False); rim.tube([(math.cos(q), math.sin(q), 0) for q in a], 0.030, glow("rimw", (1, 1, 1), 1.0), 6, True); rim.add([(math.cos(q), math.sin(q), -0.55) for q in a], [tuple(range(72))], glow("rimb", (0.010, 0.012, 0.016), 1.0)); lens.root.parent = rim.root
-    light = dict(toon_iron=K.mat("iron_far", "#8b96a3", 0.5, 0.15), toon_iron2=K.mat("iron2_far", "#b4bdc6", 0.45, 0.15), toon_stock=K.mat("stock_far", "#b9793f"))      # real iron mirrors only the black sky up there: he would not see it
+    light = dict(toon_iron=K.mat("iron_far", "#5d6772", 0.5, 0.15), toon_iron2=K.mat("iron2_far", "#828c97", 0.45, 0.15), toon_stock=K.mat("stock_far", "#b9793f"))      # real iron mirrors only the black sky up there: he would not see it
     for kk in (ank2, lens):
         for q in kk.parts: q.data.materials[0] = light.get(q.data.materials[0].name, q.data.materials[0])
     for q in list(rim.root.children_recursive):
         if q.type == "MESH": q.visible_shadow = q.visible_diffuse = q.visible_glossy = False
-    def spin(t): return R("Z", 172) @ R("Y", 90 + 7 * math.sin(t * 2.1)) @ R("Z", 95 * t)
+    def spin(t): return R("Z", 172) @ R("Y", 90 + 7 * math.sin(t * 2.1)) @ R("Z", 84 + 34 * math.sin(t * 2.6 - 3.0))
     marks = {}
     def fr(i):
         t = i / FPS; h = 0.25 / FPS if float(i).is_integer() else 1e-5; T_ = M4 + t; k.set(i, T_, camera=False); now = ch.at(t); eye.set(i, now, ch.at(t - h), ch.at(t + h), FOCUS(9.0), 11.0 if t < 0.5 else None)

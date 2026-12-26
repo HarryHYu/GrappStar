@@ -400,6 +400,14 @@ def seen_now(cam, p): bpy.context.view_layer.update(); return seen(cam, p)
 
 
 # ------------------------------------------------------------------ the Moon
+def stars(c, t, n=5, r=0.13, s=1.0, sp=1.5):
+    """little stars that go round the point c"""
+    st = mat("star", "#ffd23f", 0.5, emit=0.8, vary=0, bevel=0)
+    for i in range(6): drop("star%d" % i)
+    for i in range(n):
+        a = 2 * math.pi * (i / n) + sp * t * 2; z = s * (0.030 if i % 2 else 0.024); p = (c[0] + r * math.cos(a), c[1] + r * 0.8 * math.sin(a), c[2] + 0.022 * math.sin(a * 2 + i)); k = Kit("star%d" % i, T(*p) @ R("Z", 25 * math.sin(t * 3 + i)) @ R("X", 90) @ R("Z", 60 * t + 30 * i)); k.prism([((z if j % 2 == 0 else z * 0.45) * math.cos(math.pi * j / 5 + math.pi / 2), (z if j % 2 == 0 else z * 0.45) * math.sin(math.pi * j / 5 + math.pi / 2)) for j in range(10)], 0.008, st)
+
+
 MAN = (X0 + 31.5, 0.0, 215.0)                                       # he lies here (place, yaw; G3 * BIG), the same as in mo6_whack: the dart comes down on this place
 @shot("mo5b_far", ev=0.3, noise=0.05, spp=14, quick=[(89, 108, 8)])
 def mo5b_far(o):

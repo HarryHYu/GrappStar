@@ -81,6 +81,7 @@ US = 0.55                                                             # share of
 def pose(T_, arms=True, quick=False):
     p = _pose(T_, arms, quick); s = tremble(T_)
     if not quick: gaze(p, T_)
+    p["sockets"] = up(T_, Y, Y + 0.13) * (1 - 0.5 * up(T_, M3 + 4.92, M3 + 5.21) - 0.5 * up(T_, M3 + 5.21, M3 + 5.63)) if T_ > Y else 0.0      # wide open eyes stay whole and round (toon.sockets): comes with the jerk (picture 92 to 94), goes away softly (118 to 135), when he looks at us
     w = up(T_, M3 + 5.0, M3 + 5.6)
     if w:                                                             # paddles slowly as if there were water
         a = 2 * math.pi * 0.85 * (T_ - M3 - 5.0); g = lambda k, x, y, z, ph: p.__setitem__(k, tuple(Vector(p[k]) + w * Vector((x * math.cos(a + ph), y * math.sin(a + ph), z * math.sin(a + ph))))); g("L", 0.10, 0.02, 0.13, 0.0); g("R", 0.09, 0.02, 0.10, math.pi); g("fL", 0.13, 0.0, 0.05, 2.0); g("fR", 0.13, 0.0, 0.05, 2.0 + math.pi); p["mouth"] = p["mouth"] - w * 0.05 * (0.5 + 0.5 * math.sin(T_ * 23))

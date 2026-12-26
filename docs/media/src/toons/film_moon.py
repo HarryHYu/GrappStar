@@ -222,9 +222,9 @@ def hand_swing(T_): return hand("R", T_)
 
 
 # ------------------------------------------------------------------ the helmet that floats by
-GRAB = 5.70; TOP = 5.98                                              # he has it in both hands / it is above his head
-CATCH = (0.85, 0.24, 0.91); TURN = 19.0; OVER_ = (1.11, 0.34, 1.99)          # where he catches it (his own frame, a little to his left), how it is turned there, the bow up
-FWD = 0.064; TILT = 3.3; HIGH = 0.70; SOFT = 1.32; HOLD = (-0.09, 0.433, -0.167); LOOKUP = -10.0             # on the way down: a little forward past the nose, the soft collar opens this far, his hands on the sides, his head back
+GRAB = 5.70; TOP = 6.03                                              # he has it in both hands / it is above his head
+CATCH = (0.85, 0.21, 0.82); TURN = 19.0; OVER_ = (1.08, 0.43, 2.22)          # where he catches it (his own frame, a little to his left), how it is turned there, the bow up
+FWD = 0.066; TILT = 2.5; HIGH = 0.58; SOFT = 1.33; HOLD = (-0.121, 0.426, -0.168); LOOKUP = -12.7             # on the way down: a little forward past the nose, the soft collar opens this far, his hands on the sides, his head back
 _g = root(GRAB) @ Vector(CATCH)
 HP = path([(0.0, -1.95, 0.32, 0.43), (2.2, -1.32, 0.31, 0.47), (3.1, -1.00, 0.30, 0.52), (4.0, -0.62, 0.27, 0.54), (4.7, -0.34, 0.13, 0.54), (5.3, -0.31, -0.08, 0.47), (GRAB, *_g)])
 HR = path([(0.0, 160, -40, 30), (2.2, 70, -28, 34), (4.0, -8, -16, 22), (4.8, -40, 14, 8), (GRAB, -66 + TURN, 0, 0)])
@@ -307,11 +307,12 @@ def round_(p, k=3):
 
 def tuck(k, C=None):
     """hair, beard and tongue stay inside the glass. C: from the figure to the middle of a helmet that is still on its way down (it presses his hair flat)"""
-    names = {"toon_" + n for n in ("hair", "mouth", "tongue", "teeth", "nose", "cheek", "cheek_blue")}; C = T(0, 0, 0.265).inverted() @ k.H.inverted() if C is None else C
+    loose = C is not None; names = {"toon_" + n for n in ("hair", "mouth", "tongue", "teeth", "nose", "cheek", "cheek_blue")}; C = T(0, 0, 0.265).inverted() @ k.H.inverted() if C is None else C
     for o in k.parts:
         if o.data.materials[0].name not in names: continue
         M = np.array(C @ o.matrix_basis); n = len(o.data.vertices); v = np.empty(n * 3); o.data.vertices.foreach_get("co", v); v = v.reshape(-1, 3); w = v @ M[:3, :3].T + M[:3, 3]; r = np.linalg.norm(w, axis=1)
-        if r.max() > 0.350: w *= np.minimum(1, 0.350 / r)[:, None]; I = np.linalg.inv(M); o.data.vertices.foreach_set("co", (w @ I[:3, :3].T + I[:3, 3]).ravel()); o.data.update()
+        far = (r > 0.350) & (True if loose is False else w[:, 2] > -0.12)                  # on the way down only what is already up inside it
+        if far.any(): w[far] *= (0.350 / r[far])[:, None]; I = np.linalg.inv(M); o.data.vertices.foreach_set("co", (w @ I[:3, :3].T + I[:3, 3]).ravel()); o.data.update()
 
 
 def cord2(name, pts, i, before, after, r=0.0052, col="#f5b400"):

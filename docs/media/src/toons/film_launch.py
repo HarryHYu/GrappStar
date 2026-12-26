@@ -404,7 +404,7 @@ def ea3b_shot(o):
     fr.marks = marks; return fr
 
 
-@shot("ea7b_pull", spp=8, noise=0.05, ev=0.45, quick=[(43, 54, 4), (98, 105, 4)])
+@shot("ea7b_pull", spp=8, noise=0.05, ev=0.45, quick=[(43, 46, 12), (47, 54, 4), (98, 105, 4)])
 def ea7b_pull(o):
     d = ClimbB(); p = Place([(DigInB(), 8.0), (d, 10.0)], dart=False, small=True); m = p.m; e = m.ev; g = np.linspace(e["rover0"], e["rover1"], 4000); gx = np.array([m.joints(q)["rover"] for q in g]) / 1000 / TL.BIG; early = F.tmap([(0, e["tow0"] + 0.5), (OV.TAUT_B, e["taut"]), (OV.LOOSE_B, e["tension40"])])
     def tm(t): return early(t) if t < OV.LOOSE_B else float(np.interp(max(d.way(t) - d.way(OV.LOOSE_B), 0), gx, g))

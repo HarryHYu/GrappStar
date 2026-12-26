@@ -11,7 +11,8 @@ from film import shot, FPS
 import timeline as TL
 import scenes as Q, gs_models as D
 from toon import Kit, mat, glass
-from film_far import Land, MOON, stones, stars, quick
+import inspect
+from film_far import Land, MARS, MOON, Sky, stones, stars, quick
 
 # ------------------------------------------------------------------ the blow
 #        figure's own lengths (toon.guy, about 1.6 high), the man standing
@@ -175,21 +176,21 @@ class Furrow:
         s.done = far; k = np.clip((far - s.s) / 0.06 + 0.5, 0, 1) if far > 0 else 0.0; z = s.z.copy(); z[s.i] += (s.dz * k).astype(np.float32); s.co[:, 2] = z; s.me.vertices.foreach_set("co", s.co.ravel()); s.me.update()
 
 
-@shot("mo6_whack", ev=0.15, noise=0.05, spp=14)
+@shot("mo6_whack", ev=0.15, noise=0.05, spp=14, quick=[(134, 144, 4), (145, 162, 8), (179, 196, 8), (197, 250, 4)])
 def mo6_whack(o):
     quick(); G = SIZE
     land = Land(MOON, seed=9, tracks=(), near=(6.6, 1.9), step=0.011, craters=[(1.5, 5.2, 1.1, 0.20), (-2.6, 3.4, 0.7, 0.13), (-1.1, -1.55, 0.22, 0.035), (7.5, 4.6, 1.3, 0.24), (-7.0, 9.0, 2.2, 0.36), (3.0, 16.0, 3.0, 0.5)])
-    ground_ob = Q.Moon.build(land); mg = Q.dust(False, True); stones("rocks2", land, mg, 900, (-4, 9, -3.2, 5), 0.004, 0.06, 8, 0.8, 0.0); stones("rocks2far", land, mg, 320, (-16, 22, 4, 34), 0.04, 0.5, 32)
+    ground_ob = Q.Moon.build(land); mg = Q.dust(False, True); open_ = dict(free=False) if "free" in inspect.signature(stones).parameters else {}; stones("rocks2", land, mg, 900, (-4, 9, -3.2, 5), 0.004, 0.06, 8, 0.8, 0.0, **open_); stones("rocks2far", land, mg, 320, (-16, 22, 4, 34), 0.04, 0.5, 32, **open_)
     fl = ground(land, -5.0, 11.0, -4.0, 5.0, 0.012); zf = lambda x, y: float(fl(x, y))
-    Q.space(-122, 26, 5.6, (78.0, 6.6, 2.0))
+    Sky(MARS, MOON).set(1.0, -58.0)                              # the same sky and sun as at the end of mo5b_far
     cam = E.camera((-0.25, -4.1, 0.85), (-0.1, 0, 0.45), 46, 9.0); cam.data.clip_start = 0.02; cam.data.dof.use_dof = True
     him = Actor("astronaut", "him"); base = zf(0.0, 0.0) - 0.006; FACE, TURN = 250.0, 205.0
-    yaw = path([(0.0, FACE), (5.50, FACE), (5.66, FACE - 6), (6.02, TURN - 6), (6.20, TURN), (12, TURN)])
+    yaw = path([(0.0, 215.0), (2.55, 215.0), (3.20, FACE), (5.50, FACE), (5.66, FACE - 6), (6.02, TURN - 6), (6.20, TURN), (12, TURN)])
     root = lambda t: T(0, 0, base) @ R("Z", yaw(t)[0]) @ S(G)
-    LIE = dict(hip=(-0.40, 0, 0.40), lean=(0, -86, 0), head=(0, -2, 38), gaze=(1, 0, 0), fL=(0, 0.17, 0), fR=(0, -0.17, 0), kL=(0.3, 0.2, 1), kR=(0.3, -0.2, 1), L=(-0.74, 0.52, 0.12), R=(-0.74, -0.52, 0.12), eL=(0, 1, 0), eR=(0, -1, 0), helmet=True, lid=0.9, brow=0, mouth=0.0)
+    LIE = dict(hip=(-0.40, 0, 0.40), lean=(0, -86, 0), head=(0, -2, 38), gaze=(1, 0, 0), fL=(0, 0.17, 0), fR=(0, -0.17, 0), kL=(0.3, 0.2, 1), kR=(0.3, -0.2, 1), L=(-0.74, 0.52, 0.12), R=(-0.74, -0.52, 0.12), eL=(0, 1, 0), eR=(0, -1, 0), helmet=True, lid=0.55, brow=0, mouth=0.0)
     SIT = dict(hip=(-0.40, 0, 0.17), lean=(0, -4, 0), L=(-0.44, 0.46, 0.20), R=(-0.44, -0.46, 0.20)); STAND = dict(hip=(0, 0, 0.50), lean=(0, 0, 0), head=(0, 0, 14), kL=(1, 0.15, 0), kR=(1, -0.15, 0), L=(0.10, 0.44, 0.62), R=(0.10, -0.44, 0.62), eL=(-0.6, 0.6, -0.5), eR=(-0.6, -0.6, -0.5))
     keys = Keys([
-        (0.00, LIE), (0.30, dict(lid=0.35, mouth=0.55, head=(0, 6, 30), brow=-8)), (0.62, dict(mouth=0.15, gaze=(1, 0.3, 0.1))),
+        (0.00, LIE), (0.10, dict(lid=0.9)), (0.34, dict(lid=0.35, mouth=0.55, head=(0, 6, 30), brow=-8)), (0.62, dict(mouth=0.15, gaze=(1, 0.3, 0.1))),
         (1.30, dict(SIT, lean=(0, 10, 0), head=(0, 12, 14), hip=(-0.40, 0, 0.17), brow=2, mouth=0.35, lid=0.45)), (1.52, dict(lean=(0, -3, 0), head=(0, -2, 18), mouth=0.0, lid=0.2)),
         (1.78, dict(R=(-0.30, -0.43, 0.94), eR=(0, -1, -0.4), head=(0, 6, 30), gaze=(1, 0.5, 0.25), brow=-6)), (2.45, dict(head=(0, 4, 6), gaze=(1, -0.5, 0.25))),
         (2.62, dict(R=(-0.05, -0.30, 0.36), L=(-0.05, 0.30, 0.36), head=(0, 0, 10), gaze=(1, 0, 0), lean=(0, 26, 0), hip=(-0.36, 0, 0.19))), (2.86, dict(hip=(-0.13, 0, 0.30), lean=(0, 42, 0), head=(0, -20, 0), L=(0.20, 0.20, 0.42), R=(0.20, -0.20, 0.42))),

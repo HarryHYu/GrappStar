@@ -59,7 +59,7 @@ What this says:
 - **Weak point:** the 20 cm depth is worked back from the 75 N. Its makers did not state one.
 - **Flight tests agree on the direction:** in an aircraft with low gravity, the strength of Moon soil simulant hardly changed, while that of clean sand changed a lot [16].
 
-**Throwing is easy.** The present launcher (7.3 m/s) would throw 32 m on the Moon and 14 m on Mars, against about 5 m here. For 10 m on the Moon 4 m/s and 4 J are enough. The kick pushes a 20 kg rover back at 0.07 m/s, a few millimetres. But without air nothing turns the anchor in flight, so fins are useless. It must work in whatever way it lands: the measured plough rolls upright by its heavy tip [1], and that turning also gets slower with less weight.
+**Throwing is easy.** The present launcher (7.3 m/s) would throw up to 32 m on the Moon and up to 14 m on Mars, against about 5 m here (best angle, without the drag of the line; a line that brakes all the way takes much more on the Moon, because the flight lasts about five times as long). For 10 m on the Moon 4 m/s and 4 J are enough. The kick pushes a 20 kg rover back at 0.07 m/s, a few millimetres. But without air nothing turns the anchor in flight, so fins are useless. It must work in whatever way it lands: the measured plough rolls upright by its heavy tip [1], and that turning also gets slower with less weight.
 
 **Cold, vacuum, dust.** The Moon's equator goes from 95 to 390 K (minus 178 to plus 117 C) [17]. Gears of metallic glass ran without heating at about minus 173 C [18]. A Mars rover battery was kept between about minus 20 and plus 35 C [19], so ours must stay in the rover's warm box. The dust is glassy and wears lines [12].
 

@@ -181,6 +181,21 @@ class Clods:
         d = s.o.data; d.vertices.foreach_set("co", np.vstack(P).astype(np.float32).ravel()); d.attributes["scl"].data.foreach_set("value", (s.z * np.concatenate(A)).astype(np.float32)); d.attributes["rot"].data.foreach_set("vector", (s.rot + s.w * np.concatenate(B)[:, None] * 3).astype(np.float32).ravel()); d.update()
 
 
+class Streaks:
+    """the same for ea1, with motion blur (short streaks, 0.3 of the true length, else the lumps are smeared away): what is in the air is one mesh with its speed in it, what has landed are lumps that lie still"""
+    def __init__(s, gusts, seed=6):
+        s.still = Clods("landed", gusts, seed); r = np.random.default_rng(seed); s.g = gusts; s.z = s.still.z; s.S = [E.ico(1, 560 + i, 0.24, 0.80) for i in range(8)]; s.V = np.array([q[0] for q in s.S]); s.F = np.array([q[1] for q in s.S]); s.k = r.integers(0, 8, len(s.z)); s.r0, s.w = s.still.rot, s.still.w; s.m = E.soil_mat("crumb9", True); s.o = None
+    def set(s, t):
+        a = np.concatenate([t - q.t for q in s.g]); end = np.concatenate([q.end for q in s.g]); b = np.clip(a, 0, end); X = np.vstack([q._free(np.clip(t - q.t, 0, q.end)) for q in s.g]); v0 = np.vstack([q.v for q in s.g]); K_ = s.g[0].air; air = (a >= 0) & (a < end); d = s.still.o.data
+        d.vertices.foreach_set("co", X.astype(np.float32).ravel()); d.attributes["scl"].data.foreach_set("value", (s.z * (a >= end)).astype(np.float32)); d.update()
+        if s.o is not None: me = s.o.data; bpy.data.objects.remove(s.o); bpy.data.meshes.remove(me); s.o = None
+        i = np.flatnonzero(air)
+        if not len(i): return
+        e = np.exp(-K_ * b[i])[:, None]; v = v0[i] * e + np.array([0, 0, -9.81]) / K_ * (1 - e); an = s.r0[i] + s.w[i] * b[i][:, None] * 3; P = s.V[s.k[i]] * s.z[i][:, None, None]; c, q = np.cos(an), np.sin(an)
+        for ax, (m, n) in enumerate(((1, 2), (2, 0), (0, 1))): A, B = P[..., m].copy(), P[..., n].copy(); P[..., m] = A * c[:, ax, None] - B * q[:, ax, None]; P[..., n] = A * q[:, ax, None] + B * c[:, ax, None]
+        nv = P.shape[1]; F_ = (s.F[s.k[i]] + nv * np.arange(len(i))[:, None, None]).reshape(-1, 3); me = D.mesh("streaks", (P + X[i][:, None]).reshape(-1, 3), F_, s.m, smooth=0); me.shade_smooth(); me.attributes.new("velocity", "FLOAT_VECTOR", "POINT").data.foreach_set("vector", np.repeat(v * 0.30, nv, 0).astype(np.float32).ravel()); s.o = D.obj("streaks", me, "ENV")
+
+
 def gust(at, dir, v, spread, n, t0, long, big, seed, r=0.012):
     """one stream of soil; big: the largest lump (radius, m)"""
     g = Grit(f"path{seed}", at, dir, v, spread, n, 9.81, t0, long, "#6a4e38", (0.001, 0.002), seed, lambda x, y: np.zeros(np.shape(x)) + 0.004, r, air=1.3); u = np.random.default_rng(seed + 900).random(n); p = -1.3; lo = 0.0009; g.z = (lo ** p + u * (big ** p - lo ** p)) ** (1 / p); return g
@@ -204,9 +219,9 @@ def ea1_stuck(o):
     for b, (a, e, rev) in enumerate(d.B):
         for sd in (-1, 1):
             for k, x in enumerate(AX):
-                n = (800, 1300, 2000)[b] if sd < 0 else (450, 700, 1100)[b]; v = (2.0, 2.5, 3.0)[b] * (1.0 if k == 2 else 0.75); q = 100 + 10 * b + k + (sd > 0) * 5
-                G_.append(gust((x - 0.070, sd * TY, 0.022), (-0.80, 0.02 * sd, 0.95), v, 0.17, int(n * (1.6 if k == 2 else 0.7)), a + 0.06, e - a - 0.08, 0.0065, q)); G_.append(gust((x - 0.045, sd * (TY + 0.034), 0.014), (-0.62, 0.42 * sd, 0.85), v * 0.62, 0.22, int(n * 0.6), a + 0.06, e - a - 0.08, 0.005, q + 100, 0.010))
-    G_.append(gust((0.10, -TY, 0.004), (0.5, -0.2, 0.7), 0.55, 0.6, 300, 1.97, 0.06, 0.004, 7, 0.03)); cl = Clods("flying", G_); quick(); rp = O2.Line2(cam.c, 1.9)
+                n = (800, 2600, 4000)[b] if sd < 0 else (450, 1400, 2200)[b]; v = (2.0, 2.5, 3.0)[b] * (1.0 if k == 2 else 0.75); q = 100 + 10 * b + k + (sd > 0) * 5
+                G_.append(gust((x - 0.070, sd * TY, 0.022), (-0.80, 0.02 * sd, 0.95), v, 0.17, int(n * (1.6 if k == 2 else 0.7)), a + 0.06, e - a - 0.08, (0.0065, 0.0095, 0.0120)[b], q)); G_.append(gust((x - 0.045, sd * (TY + 0.034), 0.014), (-0.62, 0.42 * sd, 0.85), v * 0.62, 0.22, int(n * 0.6), a + 0.06, e - a - 0.08, (0.005, 0.007, 0.0085)[b], q + 100, 0.010))
+    G_.append(gust((0.10, -TY, 0.004), (0.5, -0.2, 0.7), 0.55, 0.6, 300, 1.97, 0.06, 0.004, 7, 0.03)); cl = Streaks(G_); quick(); rp = O2.Line2(cam.c, 1.9)
     def fr(i):
         t = i / FPS; p.rover(i); p.soil.set(t, sum(up(t, a, b, lin) * w for (a, b, _), w in zip(d.B, (0.25, 0.35, 0.40)))); cam.set(t)
         J = p.m.joints(tm(t)); J.pop("rover"); p.L.set(J, off=OFF); p.dart(i, tm); q = p.line(t, tm(t)); rp.set(F.clean_rope(q), q[33])
@@ -236,17 +251,27 @@ def ea2_aim(o):
 
 
 # ------------------------------------------------------------------ ea3
+class Steady:
+    """drawing the springs, played about twelve times as fast as it is. In truth it goes in 24 steps, a bit forward and a bit back, and the line hangs slack for a moment in each; so fast that only flickers. Here
+    everything is the mean over one step: the same way from the same beginning to the same end, all parts still fit together, and the line stays tight between drum and dart"""
+    def __init__(s, m, steps=24): s.m, s.ev, s.a, s.b = m, m.ev, m.ev["cock0"], m.ev["cocked"]; s.h = (s.b - s.a) / steps / 2
+    def _t(s, t): h = max(min(s.h, t - s.a, s.b - t), 0.0); return t + h * (np.arange(16) + 0.5 - 8) / 8 if h > 1e-3 else np.array([t])
+    def joints(s, t): J = [s.m.joints(q) for q in s._t(t)]; return {k: float(np.mean([j[k] for j in J])) for k in J[0]}
+    def dart(s, t): return np.mean([s.m.dart(q) for q in s._t(t)], 0)
+    def rope(s, t): q = s.m.rope(s.a).copy(); tail = (s.dart(t) @ [163.5, 1.5, -3.0, 1])[:3]; u = np.linspace(0, 1, len(q) - 10)[:, None]; q[10:] = q[10] * (1 - u) + tail * u; return q
+
+
 @shot("ea3_shot", spp=8, noise=0.05, ev=0.45)
 def ea3_shot(o):
     p = Place([(DigIn(), 8.0), (Stand(), 0.2)]); quick(); e = p.m.ev; p.soil.set(0); C = OV.CUT3; r = e["release"]; sep = e["sep"]
-    a = F.tmap([(0, e["cock0"]), (0.25, e["cock0"]), (OV.DRAWN, e["cocked"]), (C - 0.001, e["cocked"] + 0.2)]); b = F.tmap([(C, r - 0.10), (OV.GO, r), (OV.LEFT, sep), (9.0, sep + 0.040)]); tm = lambda t: a(min(t, C - 0.001)) if tm.k == 0 else b(max(t, C)); tm.k = 0
+    a = F.tmap([(0, e["cock0"]), (0.25, e["cock0"]), (OV.DRAWN, e["cocked"]), (C - 0.001, e["cocked"] + 0.2)]); b = F.tmap([(C, r - 0.10), (OV.GO, r), (OV.LEFT, sep), (9.0, sep + 0.040)]); tm = lambda t: a(min(t, C - 0.001)) if tm.k == 0 else b(max(t, C)); tm.k = 0; ms = (Steady(p.m), p.m)
     c1 = Cam([(0, (-0.42, -1.12, 0.47), (0.00, 0.03, 0.300), 42, 9.0, (0.0, -0.03, 0.34)), (OV.DRAWN, (-0.36, -0.98, 0.50), (0.03, 0.04, 0.330), 44, 9.0, (0.0, 0, 0.34)), (C, (-0.355, -0.97, 0.50), (0.03, 0.04, 0.330), 44, 9.0, (0.0, 0, 0.34))]); c2 = Cam([(C, (0.02, -1.42, 0.24), (0.10, 0.05, 0.300), 40, 9.0, (0.1, 0, 0.35)), (OV.LEFT - 0.2, (0.05, -1.40, 0.23), (0.17, 0.05, 0.345), 38, 9.0, (0.2, 0, 0.4)), (9, (0.12, -1.44, 0.21), (0.30, 0.05, 0.395), 34, 9.0, (0.3, 0, 0.42))], shake=lambda t: quake(t, OV.LEFT - 0.35, 0.004, 0.7)); rp = O2.Line2(c1.c, 3.2, 0.9)
     def fr(i):
-        t = i / FPS; tm.k = int(t >= C); c = (c1, c2)[tm.k].set(t); bpy.context.scene.camera = c; p.rover(i); p.launcher(i, tm); p.dart(i, tm); q = p.line(t, tm(t)); lip = q[33].copy(); q = F.clean_rope(q); k = int(np.linalg.norm(q - lip, axis=1).argmin()); u = up(t, OV.LEFT - 0.3, 9.0, lin)
+        t = i / FPS; tm.k = int(t >= C); p.m = ms[tm.k]; c = (c1, c2)[tm.k].set(t); bpy.context.scene.camera = c; p.rover(i); p.launcher(i, tm); p.dart(i, tm); q = p.line(t, tm(t)); lip = q[33].copy(); q = F.clean_rope(q); k = int(np.linalg.norm(q - lip, axis=1).argmin()); u = up(t, OV.LEFT - 0.3, 9.0, lin)
         if tm.k and u > 0 and len(q) > k + 2:                       # the line comes off the drum in loops: they run along behind the dart and get flatter to both ends
             a, b = lip, q[-1]; L_ = np.linalg.norm(b - a); n = np.linspace(0, 1, 160)[:, None]; d = (b - a) / max(L_, 1); y = np.array([0, 1.0, 0]); z = np.cross(d, y); w = (np.sin(np.pi * n) ** 0.9) * min(15.0, 0.075 * L_); ph = 2 * np.pi * n * max(L_ / 58.0, 1.2) - 9.0 * u; q = np.vstack([q[:k], a + (b - a) * n - np.array([0, 0, 1.0]) * 0.05 * L_ * 4 * n * (1 - n) + w * np.sin(ph) * z + w * 0.9 * np.cos(ph) * y + w * 0.55 * np.sin(ph) * d])
         rp.set(q, lip, cam=c.location)
-    def marks(i): t = i / FPS; tm.k = int(t >= C); B = p.base(t); X = p.m.dart(tm(t)); return dict(dart=tuple((B @ X @ [80, 0, 0, 1])[:3]), spring=tuple((B @ [90, 80, 170, 1])[:3]))
+    def marks(i): t = i / FPS; tm.k = int(t >= C); p.m = ms[tm.k]; B = p.base(t); X = p.m.dart(tm(t)); return dict(dart=tuple((B @ X @ [80, 0, 0, 1])[:3]), spring=tuple((B @ [90, 80, 170, 1])[:3]))
     fr.marks = marks; return fr
 
 

@@ -33,9 +33,10 @@ Drawn by us and marked "recreated": the flight through space, the landing, drivi
 | 3 years of work | "rapid development schedule (3 years from inception to launch)": [JPL, Mobility Performance](https://robotics.jpl.nasa.gov/media/documents/MobIDDPerf90sols.pdf) |
 | 10 JUNE 2003 | [NASA, Spirit](https://science.nasa.gov/mission/mer-spirit/) |
 | 487 million km | "Total distance traveled Earth to Mars (approximate): 487 million kilometers": [landing press kit](https://www.jpl.nasa.gov/news/press_kits/merlandings.pdf), page 8 of the file |
-| $1,080,000,000, for two rovers, all years of driving included | $744 million to build and launch, $335.8 million for 15 years of operation, together $1.08 billion for both rovers: [Planetary Society](https://www.planetary.org/space-policy/cost-of-the-mars-exploration-rovers). Rounded, not to the dollar |
-| It lasted six years. | "six years, two months and 19 days": [NASA, Spirit](https://science.nasa.gov/mission/mer-spirit/) |
+| $1,080,000,000, for two rovers, driving included | $744 million to build and launch, $335.8 million for 15 years of operation, together $1.08 billion for both rovers: [Planetary Society](https://www.planetary.org/space-policy/cost-of-the-mars-exploration-rovers). Rounded, not to the dollar |
+| Five years later, it was still going. | Landed January 2004, began to dig in in spring 2009 (day 1,886); it worked for "six years, two months and 19 days": [NASA, Spirit](https://science.nasa.gov/mission/mer-spirit/) |
 | DAY 1,886 to 1,899, Then it got stuck. | Began to dig in on day 1,886; on day 1,899 a wheel stalled and the team stopped driving: End of Mission Report, chapter 6 |
+| its belly / a rock | NASA on the later view of the same place: the dark triangle is a rock that touches, or nearly touches, the belly: [PIA12182](https://science.nasa.gov/photojournal/spirits-view-of-own-underbelly-sol-1990) |
 | It even looked under its own belly. | With the microscope camera on its arm: [NASA, PIA12102](https://science.nasa.gov/photojournal/spirit-photographs-her-underbelly-sol-1925/) |
 | On its last ten drives it finally moved. 34 cm | "The last 10 drives we did before we stopped on Sol 2169 (February 8, 2010) actually achieved 34 centimeters": [Planetary Society, February 2010](https://www.planetary.org/articles/02-28-mer-update-4) |
 | Then winter came. | Parked for its fourth winter after that drive: same page |

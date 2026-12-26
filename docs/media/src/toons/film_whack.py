@@ -158,7 +158,7 @@ def dent(him, depth):
 def thumb(him, k_):
     """the fist with the thumb up"""
     k = him.k; R = him.root.to_3x3().normalized(); upv = (R.inverted() @ Vector((0, 0, 1))).normalized(); h = Vector(him.pose["R"]); grey = mat("suitgrey", "#9aa0a6", 0.6)
-    k.limb(h + upv * 0.02, h + upv * (0.02 + 0.15 * k_), 0.038, 0.030, grey, 8); k.ball(0.032, grey, T(*(h + upv * (0.02 + 0.15 * k_))), 2, 0.02)
+    k.limb(h + upv * 0.02, h + upv * (0.02 + 0.18 * k_), 0.046, 0.036, grey, 8); k.ball(0.038, grey, T(*(h + upv * (0.02 + 0.18 * k_))), 2, 0.02)
 
 
 def dark_in_furrow(ob):
@@ -184,7 +184,7 @@ class Furrow:
         s.done = far; k = np.clip((far - s.s) / 0.06 + 0.5, 0, 1) if far > 0 else 0.0; z = s.z.copy(); z[s.i] += (s.dz * k).astype(np.float32); s.co[:, 2] = z; s.me.vertices.foreach_set("co", s.co.ravel()); d_ = np.zeros(len(s.z), np.float32); d_[s.i] = s.dark * k; s.me.attributes["furrow"].data.foreach_set("value", d_); s.me.update()
 
 
-@shot("mo6_whack", ev=0.15, noise=0.05, spp=12, quick=[(134, 144, 4), (145, 154, 8), (155, 162, 4), (179, 190, 8), (191, 199, 4), (200, 210, 8), (211, 262, 4)])
+@shot("mo6_whack", ev=0.15, noise=0.05, spp=12, quick=[(134, 144, 4), (145, 154, 8), (155, 162, 4), (179, 190, 8), (191, 199, 4), (200, 210, 8), (211, 230, 4), (231, 240, 8), (241, 262, 4)])
 def mo6_whack(o):
     quick(); G = SIZE
     land = Land(MOON, seed=9, tracks=(), near=(6.6, 1.9), step=0.011, craters=[(1.5, 5.2, 1.1, 0.20), (-2.6, 3.4, 0.7, 0.13), (-1.1, -1.55, 0.22, 0.035), (7.5, 4.6, 1.3, 0.24), (-7.0, 9.0, 2.2, 0.36), (3.0, 16.0, 3.0, 0.5)])
@@ -252,8 +252,8 @@ def mo6_whack(o):
     hd = end_p[IX["neck"]] - end_p[IX["hip"]]; hyaw = math.degrees(math.atan2(-hd[1], -hd[0]))
     rest_root = T(xf, yf, zf2(xf, yf) - 0.05) @ R("Z", hyaw) @ S(G) @ T(0.72, 0, 0)
     LIE2 = dict(LIE, head=(0, 14, 46), lid=0.55, mouth=0.25, cross=0.18, brow=6, L=(-0.62, 0.66, 0.14), R=(-0.62, -0.66, 0.14))
-    after = Keys([(10.0, LIE2), (10.55, dict(lid=0.75, mouth=0.1)), (11.10, dict(lid=0.3, cross=0.0, head=(0, 16, -18), mouth=0.0)), (11.20, dict(R=(-0.40, -0.60, 0.40))),
-                  (11.48, dict(R=(-0.28, -0.52, 0.98), eR=(0.2, -1, -0.2), brow=14, lid=0.1, mouth=0.35, gaze=(1, -0.2, 0.0)), pop), (12.0, dict(R=(-0.28, -0.52, 0.98)))], dict(helmet=True))
+    ELBOW = dict(lean=(0, -61, 0), L=(-0.80, 0.50, 0.22), eL=(0, 1, -0.9)); UP_R = (-0.56, -0.50, 0.97)          # propped on his left elbow; where the fist with the thumb goes
+    after = Keys([(10.0, LIE2), (10.18, dict()), (10.60, ELBOW, pop), (10.75, dict(lid=0.1, brow=14, mouth=0.35, gaze=(1, -0.2, 0.0))), (12.0, dict())], dict(helmet=True))
     HIPW = np.array((-0.40, -0.125, 0.40))
 
     def leg(t):
@@ -273,15 +273,21 @@ def mo6_whack(o):
         if at.landed and q > at.landed: face = dict(wide=0.0, lid=0.85, brow=-10, mouth=0.35, gaze=(1, 0, 0), cross=0.15)
         p.update(face)
         if go < 1: p = {k_: mix(hold.get(k_, v), v, go) if k_ in hold else v for k_, v in p.items()}
-        w_ = up(t, 10.25, 10.62)
+        def arm(p):                                                    # from 9.62 s the right arm comes up; at 10.7 it stands, with a tiny wobble
+            k_ = up(t, 9.62, 10.68)
+            if k_ > 0:
+                wob = 0.012 * math.sin((t - 10.7) * 12) * up(t, 10.7, 10.85); goal = (UP_R[0] + wob * 0.6, UP_R[1], UP_R[2] + wob)
+                p = dict(p, R=mix(tuple(p["R"]), goal, k_), eR=mix(tuple(p["eR"]), (0.2, -1.0, -0.2), k_))
+            return p
+        w_ = up(t, 10.15, 10.55)
         if w_ > 0:
-            a = blink(after(t), t, (10.75, 11.74), 0.20); a["fR"] = leg(t); a["hip"] = (a["hip"][0], a["hip"][1], a["hip"][2] + 0.010 * math.sin((t - 10.6) * 4.6)); a["R"] = (a["R"][0], a["R"][1], a["R"][2] + 0.022 * math.sin((t - 11.5) * 11) * up(t, 11.5, 11.65))
-            if w_ >= 1: return rest_root, a
+            a = blink(after(t), t, (10.75, 11.74), 0.20); a["fR"] = leg(t); a["hip"] = (a["hip"][0], a["hip"][1], a["hip"][2] + 0.005 * math.sin((t - 10.6) * 4.6))
+            if w_ >= 1: return rest_root, arm(a)
             m0 = r; q0, q1 = m0.to_quaternion(), rest_root.to_quaternion()
             body0 = m0 @ Vector((0, 0, 0.75)); body1 = rest_root @ Vector((-0.55, 0, 0.45)); rot = q0.slerp(q1, w_).to_matrix().to_4x4(); c = body0.lerp(body1, w_)
             local = Vector((0, 0, 0.75)).lerp(Vector((-0.55, 0, 0.45)), w_); r = T(*c) @ rot @ S(G) @ T(*(-local))
             p = {k_: mix(p[k_], a[k_], w_) if k_ in a and k_ in p else a.get(k_, p.get(k_)) for k_ in set(p) | set(a)}
-        return r, p
+        return r, arm(p)
 
     # ---- the dart: a light far behind him, comes near, presses in, springs off high, comes down beside him
     C0 = Vector((-0.25, -4.1, 0.85))
@@ -370,7 +376,7 @@ def mo6_whack(o):
         for q in early: q.hide_render = after_
         if T_HIT <= t <= T_HOLD: dent(him, DENT * up(t, T_HIT - 1e-3, T_HOLD, brake))
         elif T_HOLD < t < T_BLOW + 0.3: dent(him, DENT * math.exp(-(t - T_BLOW) * 16) * math.cos((t - T_BLOW) * 45) * (t >= T_BLOW))
-        k_ = up(t, 11.36, 11.50, pop)
+        k_ = up(t, 10.52, 10.70, pop)
         if k_ > 0: thumb(him, k_)
         fur.set(far_of(clock(t)) if t > T_BLOW else 0.0)
         for q in grit:
@@ -385,9 +391,9 @@ def mo6_whack(o):
         g = (up(t, 2.6, 3.0) * (1 - up(t, 6.0, 6.35))) * (0.55 + 0.45 * up(t, 3.0, 6.0)) * (1 + 0.25 * math.sin(t * 17))
         st.root.matrix_basis = T(*(cam.location + (c - cam.location) * 0.96)) @ (cam.location - c).to_track_quat("Z", "Y").to_matrix().to_4x4() @ R("Z", 12 + 50 * t) @ S(max(g, 1e-4) * dist_ * (0.006 + 0.012 * up(t, 3.0, 6.0)))
         st.parts[0].hide_render = g <= 0.01
-        if 10.50 <= t < 11.7:
+        if 10.50 <= t:
             Hw = r @ K_head(p) @ Vector((0, 0, 0.265)); a = t - 10.50
-            stars((Hw.x, Hw.y - 0.05, Hw.z + 0.34 * G + 0.08), a, 2, 0.20 * (1 - 0.6 * up(t, 11.3, 11.7)), 2.0 * pop(a / 0.25) * (1 - up(t, 11.45, 11.7)) + 1e-3, 0.9)
+            stars((Hw.x, Hw.y - 0.05, Hw.z + 0.34 * G + 0.08), a, 2, 0.20 * 1.0, 2.0 * pop(a / 0.25) + 1e-3, 0.9)
     fr.marks = lambda i: dict(head=tuple(man(i / FPS)[0] @ Vector((0, 0, 1.3)))); return fr
 
 

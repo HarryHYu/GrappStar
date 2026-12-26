@@ -20,8 +20,8 @@ VOICE = {"mo6_whack": [
     (8.80, 0.80, "second, weaker spinning 'waaa' through the air"),
     (9.67, 0.20, "'ugh' as he hits the ground again"),
     (9.90, 0.50, "rattling 'ah-ah-ah' while he ploughs the furrow"),
-    (10.40, 0.60, "weak wobbly moan under the stars"),
-    (11.35, 0.45, "bright little 'Ha!' with the thumb"),
+    (10.05, 0.55, "weak wobbly moan as he props himself up"),
+    (10.70, 0.45, "bright little 'Ha!' with the thumb"),
 ]}
 
 

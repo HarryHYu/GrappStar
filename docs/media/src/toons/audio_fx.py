@@ -210,9 +210,9 @@ def splash(sec, v, r):
 
 
 @fx(-29, 1.2)
-def rope_run(sec, v, r):
-    """a rope runs out over an edge, faster, then slower"""
-    n, t = T(sec + 0.1); e = np.interp(t, [0, 0.12, 0.6 * sec, sec, sec + 0.1], [0, 1, 0.7, 0.15, 0]); f = 58 * e; ph = 2 * np.pi * np.cumsum(f) / SR; return L.place(tvnoise(n, r, lambda F, q: hump(F, 1500, 7, 8)) * e * (0.55 + 0.45 * np.sin(ph)) * np.exp(0.3 * slow(n, 0.03, r)), 0), 0.0
+def rope_run(sec, v, r, turns=58.0, deep=1.0):
+    """a rope runs out over an edge, faster, then slower. turns: loops a second (in slow motion fewer), deep: 0.4 = darker"""
+    n, t = T(sec + 0.1); e = np.interp(t, [0, 0.12, 0.6 * sec, sec, sec + 0.1], [0, 1, 0.7, 0.15, 0]); f = turns * e; ph = 2 * np.pi * np.cumsum(f) / SR; return L.place(tvnoise(n, r, lambda F, q: hump(F, 1500 * deep, 7, 8)) * e * (0.55 + 0.45 * np.sin(ph)) * np.exp(0.3 * slow(n, 0.03, r)), 0), 0.0
 
 
 @fx(-24, 0.8)
@@ -327,9 +327,9 @@ def flight(sec, v, r, a=1.0, b=0.7):
 
 
 @fx(-10)
-def flop(sec, v, r):
-    """a quarter kilo falls on grass: soft body, blades that rustle, a small hop after it"""
-    n, t = T(0.5); g = tvnoise(n, r, lambda F, q: hump(F, 2700, 7, 7)) * np.exp(-t / 0.07) * np.minimum(1, t / 0.003); h = one((thump(104, 0.15, r, 0.5), 0, 1.0), (knock(0.0022, PLAST(0.141, 0.052, 0.003, 20, 0.12), r), 0, 0.35), (g, 0, 0.6)); return L.place(one((h, 0, 1.0), (h, 0.23, 0.32), (h, 0.35, 0.12)), 0), 0.0
+def flop(sec, v, r, hops=((0.23, 0.32), (0.35, 0.12))):
+    """a quarter kilo falls on grass: soft body, blades that rustle, small hops after it (second, strength)"""
+    n, t = T(0.5); g = tvnoise(n, r, lambda F, q: hump(F, 2700, 7, 7)) * np.exp(-t / 0.07) * np.minimum(1, t / 0.003); h = one((thump(104, 0.15, r, 0.5), 0, 1.0), (knock(0.0022, PLAST(0.141, 0.052, 0.003, 20, 0.12), r), 0, 0.35), (g, 0, 0.6)); return L.place(one((h, 0, 1.0), *((h, t_, g_) for t_, g_ in hops)), 0), 0.0
 
 
 @fx(-15)
@@ -514,6 +514,79 @@ def slab(sec, v, r):
     n, t = T(sec + 0.2); e = np.interp(t, [0, 0.15 * sec, 0.85 * sec, sec, sec + 0.2], [0, 1, 0.9, 0.3, 0]); a = tvnoise(n, r, lambda F, q: hump(F, 170, 8, 7)) * e * np.exp(0.3 * slow(n, 0.05, r)); S = L.soil(900 * e, r, 0.6); return L.place(a / np.abs(a).max(), 0) + 0.5 * S / np.abs(S).max(), 0.0
 
 
+# ------------------------------------------------------------------------------------------------ second version of the film
+@fx(-21, 1.0, True)
+def man(sec, v, r, say="hm", helmet=False, long=None, **k):
+    """his voice (audio_voice.py): say = which sound. On the Moon it always comes from inside his helmet"""
+    import audio_voice as V
+    if long: k["sec"] = long
+    x = V.VOICE[say](r, **k); x = in_helmet(np.r_[x, np.zeros(1500)]) if helmet else x; return L.place(x, 0), 0.0
+
+
+@fx(-4, inside=True)
+def blow(sec, v, r):
+    """the hardest blow of the film: glass and iron, a deep thump, and a low boom that stays. Put 40 ms of silence before it"""
+    n, t = T(1.5); a = np.tanh(3.5 * tone(52 + 120 * np.exp(-t / 0.022)) * np.exp(-t / 0.16)); b = tone(38 + 8 * np.exp(-t / 0.3)) * np.exp(-t / 0.50) * np.minimum(1, t / 0.05); c = tone(235 + 160 * np.exp(-t / 0.012)) * np.exp(-t / 0.17); d = L.knock(0.0011, VISOR, r, 0.2); e = lp(r.standard_normal(n), 2600) * np.exp(-t / 0.085); f = body([412, 1030, 1790, 2680], [0.35, 0.25, 0.16, 0.10], [1, 0.8, 0.5, 0.3]); f *= np.minimum(1, np.arange(len(f)) / 30)
+    y = one((a, 0, 0.60), (c, 0, 0.95), (hp(d, 200), 0, 0.9), (e, 0, 0.75), (f, 0.001, 0.40), (b, 0.03, 0.38)); y = np.tanh(5.0 * y / np.abs(y).max()) ; return L.place(y, 0), 0.0                    # pressed together: loud for longer, not only for a moment
+
+
+@fx(-50, 4.0, True)
+def faint(sec, v, r):
+    """almost nothing: a very low hum that comes and goes. Only so that nobody thinks the sound broke"""
+    n, t = T(sec); return bed(lambda r: L.noise(n, r, [(30, -40), (70, -6), (130, 0), (260, -6), (600, -20), (2000, -44), (9000, -70)]) * np.exp(0.35 * slow(n, 1.6, r)), n, r), 0.0
+
+
+@fx(-19, inside=True)
+def bell(sec, v, r):
+    """one small dry bell, like the one on a hotel desk. A joke for us, not a sound of the Moon"""
+    f = 1865.0; return L.place(body([f, f * 1.505, f * 2.44, f * 3.9], [0.55, 0.30, 0.16, 0.08], [1, 0.45, 0.35, 0.2], 0.7), 0), 0.0
+
+
+@fx(-20, 0.7)
+def brake(sec, v, r):
+    """time is slowed down: every note sinks, like a record that somebody holds"""
+    n, t = T(sec); u = t / sec; f = 190 * 2 ** (-2.1 * u ** 0.7); y = tone(f) + 0.6 * tone(1.5 * f) + 0.4 * tone(2.02 * f) + 0.25 * tone(3.0 * f); x = tvnoise(n, r, lambda F, q: hump(F, 1600 * 2 ** (-3.0 * np.minimum(q / sec, 1) ** 0.7), 8, 9)); return soft_ends(L.place(0.45 * y + x, 0) * (np.exp(-u * 1.2))[:, None], 0.02, 0.25), 0.0
+
+
+@fx(-12, inside=True)
+def past(sec, v, r):
+    """we are the camera: he and the anchor rush past us, a dull whoosh, and we get a bump. The bump is the moment"""
+    X, m = whoosh(0.42, v, r); x = lp(X.mean(1), 520, 3); b = one((thump(96, 0.22, r, 0.3), 0, 1.0), (tone(np.full(9600, 235.0)) * np.exp(-np.arange(9600) / 2200.0), 0, 0.6)); return L.place(one((x, 0, 0.55), (b, m, 1.0)), 0), m
+
+
+@fx(-24, 1.8, True)
+def rise(sec, v, r):
+    """something comes: a low tone swells and climbs until it breaks off"""
+    n, t = T(sec); u = t / sec; f = 55 * 2 ** (1.3 * u ** 1.6); y = sum(tone(f * k * m, 1 / k ** 0.8) for k in (1, 2, 3, 4, 6) for m in (1.0, 1.006)); x = tvnoise(n, r, lambda F, q: hump(F, 180 * 2 ** (3.0 * np.minimum(q / sec, 1) ** 1.6), 9, 9)); return soft_ends(L.place((y / 6 + 1.2 * x) * u ** 2.2, 0), 0.02, 0.006), 0.0
+
+
+@fx(-15)
+def pulse(sec, v, r, f=98.0, way=1.1):
+    """the rope is plucked at the rover, one wave runs along it for `way` seconds, its hum climbs; when it arrives the dart is held back with a small jerk"""
+    n, t = T(way + 0.7); u = np.minimum(t / way, 1); q = f * (1 + 0.6 * u ** 1.5) * (1 + 0.02 * np.sin(2 * np.pi * 21 * t) * np.exp(-t / 0.3)); ph = 2 * np.pi * np.cumsum(q) / SR; e = (0.30 + 0.70 * np.exp(-t / 0.22)) * np.where(t < way, 1, np.exp(-(t - way) / 0.05)); x = sum(np.sin(k * ph + 0.6 * k) / k ** 0.75 * np.exp(-t * 0.35 * k) for k in range(1, 15)) * np.minimum(1, t / 0.003) * e; w = tvnoise(n, r, lambda F, s: hump(F, 500 + 1500 * np.minimum(s / way, 1), 10, 10)) * u ** 1.5 * np.where(t < way, 1, np.exp(-(t - way) / 0.04))
+    h, a = T(0.55); ph = 2 * np.pi * np.cumsum(1.6 * f * (1 + 0.35 * np.exp(-a / 0.05))) / SR; y = sum(np.sin(k * ph) / k ** 0.65 * np.exp(-a * (5 + 1.6 * k)) for k in range(1, 13)) * np.minimum(1, a / 0.002); return L.place(one((x, 0, 0.85), (w, 0, 0.22), (thump(120, 0.10, r, 0.2), 0, 0.25), (y, way, 1.0), (thump(150, 0.12, r, 0.3), way, 0.45)), np.interp(np.arange(max(n, int(way * SR) + h)) / SR, [0, way], [-0.7, 0.6])), 0.0
+
+
+@fx(-27, 2.5)
+def sweep(sec, v, r):
+    """a soft line of light runs over the ground from near to far"""
+    n, t = T(sec); u = t / sec; f = 330 * 2 ** (1.6 * u); y = tone(f) + 0.5 * tone(1.5 * f) + 0.3 * tone(2.01 * f); y *= 0.8 + 0.2 * np.sin(2 * np.pi * 8 * t); x = tvnoise(n, r, lambda F, q: hump(F, 900 * 2 ** (2 * np.minimum(q / sec, 1)), 13, 13)); return soft_ends(L.place(y + 1.5 * x, np.linspace(-0.3, 0.3, n)), 0.12, 0.25), 0.0
+
+
+@fx(-32, 2.5)
+def fields(sec, v, r, a=10.0, b=30.0, bad=0.25):
+    """the ground is divided into fields, every one gets its colour with a tiny click: high = good, low = bad"""
+    Y = np.zeros((int((sec + 0.2) * SR), 2)); at = 0.0
+    while at < sec: X = row(0, v, r, r.random() > bad)[0]; add(Y, at, L.place(X[:, 0], r.uniform(-0.8, 0.8)), r.uniform(0.4, 1)); at += r.uniform(0.7, 1.3) / np.interp(at, [0, sec], [a, b])
+    return Y, 0.0
+
+
+@fx(-17)
+def chosen(sec, v, r):
+    """this spot it is: one warm good tone, a fifth and an octave that open"""
+    n, t = T(1.3); return L.place(sum(g * tone(np.full(n, f)) * np.exp(-np.maximum(t - d, 0) / 0.33) * np.clip((t - d) / 0.012, 0, 1) for f, d, g in ((587.3, 0, 1.0), (880.0, 0.05, 0.7), (1174.7, 0.10, 0.55), (1762.0, 0.10, 0.12))), 0), 0.0
+
+
 def make(name, strength=1.0, sec=None, r=None, **k):
     """-> two channels at their loudness, the moment inside the sound"""
     if name not in FX: raise SystemExit(f"no effect called {name}: python audio.py fx lists them")
@@ -525,3 +598,68 @@ def make(name, strength=1.0, sec=None, r=None, **k):
     else: X = X * db(level) / (np.abs(X).max() + 1e-12)
     if strength < 0.8: c = 2500 + 15000 * strength; X = np.stack([lp(X[:, h], c, 1) for h in (0, 1)], -1)             # softer is also darker
     m = min(int(0.025 * SR), len(X)); X[-m:] *= (np.cos(np.linspace(0, np.pi / 2, m)) ** 2)[:, None]; return X * strength, at                  # no hit stops with a click
+
+
+# ------------------------------------------------------------------------------------------------ third version: the close shot, the slow flip, the leg of Mars, his finger
+@fx(-20)
+def tick(sec, v, r):
+    """the latch gives way by one tooth: one dry small tick of steel on plastic"""
+    y = one((hp(knock(0.0003, PLAST(0.045, 0.030, 0.005), r), 700), 0, 1.0), (body([2350, 4120, 6300], [0.05, 0.03, 0.02], [1, 0.6, 0.35]), 0.0005, 0.45)); return L.place(y, 0), 0.0
+
+
+@fx(-12)
+def springs(sec, v, r):
+    """three steel springs snap shut, from very near: bright clatter, coil on coil, then they ring out"""
+    parts = []
+    for d, p in ((0.0, 1.0), (0.007, 1.09), (0.013, 0.93)): parts.append((body([1480 * p, 2310 * p, 3720 * p, 5230 * p, 7100 * p], [0.30, 0.22, 0.15, 0.10, 0.06], [1, 0.9, 0.7, 0.5, 0.3]), d, 0.6))
+    for i in range(9): parts.append((hp(knock(0.0003, PLAST(0.03, 0.02, 0.003), r), 1200), 0.018 * i ** 0.85, 0.7 * 0.78 ** i))
+    return soft_ends(L.place(one(*parts), 0), 0.0002, 0.1), 0.0
+
+
+@fx(-19, 0.5)
+def sledge(sec, v, r):
+    """the sledge races along the rail: a scrape that climbs as it gets faster, over the joints of the rail"""
+    n, t = T(sec); u = t / sec; x = tvnoise(n, r, lambda F, q: hump(F, 420 * 2 ** (2.4 * np.minimum(q / sec, 1) ** 0.8), 7, 8)) * (0.35 + 0.65 * u); x /= np.abs(x).max(); y = np.zeros(n + int(0.3 * SR)); y[:n] = 0.8 * soft_ends(x, 0.01, 0.008); w = WOOD(0.42, 0.10, 0.010, 24)
+    for k in range(1, 7): z = knock(0.0007, w, r); add(y, sec * (k / 7) ** 0.62, z / np.abs(z).max(), 0.28 + 0.05 * k)          # evenly spaced joints, passed faster and faster
+    return L.place(y, 0), 0.0
+
+
+@fx(-22, 0.5)
+def wobble(sec, v, r):
+    """something long stands in the soil with its nose and swings to rest, like a ruler on the edge of a table"""
+    n, t = T(sec + 0.1); u = np.clip(t / sec, 0, 1); a = (1 - u) ** 1.3; swing_ = np.sin(2 * np.pi * np.cumsum(9 + 5 * u) / SR); f = 205 * (1 + 0.10 * a * swing_); ph = 2 * np.pi * np.cumsum(f) / SR; y = sum(np.sin(k * ph) / k ** 0.8 for k in range(1, 9)) * a * (0.35 + 0.65 * np.abs(swing_)); return soft_ends(L.place(y, 0), 0.004, 0.05), 0.0
+
+
+@fx(-23, 1.4)
+def heavy(sec, v, r):
+    """a small servo in slow motion lifts the whole dart: it hums low, sinks under the load, trembles, and gets free at the end"""
+    n, t = T(sec + 0.12); u = np.clip(t / sec, 0, 1); w = np.interp(u, [0, 0.07, 0.35, 0.70, 0.90, 1], [0, 0.72, 0.50, 0.40, 0.80, 0.95]) * (1 + 0.05 * np.sin(2 * np.pi * 11 * t) * np.sin(np.pi * u)); w = smooth(w, 0.01); w[t > sec] = 0; y = conv(motor(118 * w, r, 6, 1, 100.0, tone=2.4, hiss=0.35), L.n20_case())
+    h = tone(430 * w * (1 + 0.012 * slow(n, 0.03, r))) * (t < sec); return soft_ends(L.place(one((y, 0, 1.0), (h + 0.5 * tone(860 * w) * (t < sec), 0, 0.4)), 0), 0.03, 0.12), 0.0
+
+
+@fx(-18)
+def servo_zip(sec, v, r, up=True):
+    """a leg shoots out, cheeky: a servo that runs up in no time and stops with a click. up=False: it swings back to rest, softly downwards"""
+    d = 0.17 if up else 0.24; n, t = T(d + 0.04); u = np.clip(t / d, 0, 1); f = (520 * 2 ** (1.7 * u ** 1.2)) if up else (1050 * 2 ** (-1.1 * u)); e = np.minimum(1, t / 0.008) * np.clip((d + 0.012 - t) / 0.012, 0, 1); y = (tone(f) + 0.55 * tone(2 * f) + 0.35 * tone(3.01 * f)) * e; m = conv(motor(np.where(t < d, f / 4.2, 0), r, 6, 1, 100.0, tone=2.0, hiss=0.4), L.n20_case())[:n] * e
+    return L.place(one((y, 0, 0.55), (m, 0, 1.0), (knock(0.0005, PLAST(0.08, 0.02, 0.004), r), d, 0.65 if up else 0.4)), 0), 0.0
+
+
+@fx(-24, inside=True)
+def tiny_ding(sec, v, r):
+    """an idea: one very small high bell. A sign for us, like the stars round his head, not a sound of the Moon"""
+    b = body([2093.0, 5776.0], [0.55, 0.16], [1, 0.22], 0.9); b = b * np.minimum(1, np.arange(len(b)) / 48); return soft_ends(L.place(b, 0), 0.0003, 0.2), 0.0
+
+
+@fx(-21, 0.6)
+def tremble(sec, v, r):
+    """drawn springs shake more and more: thin steel that rattles in its guides, faster and louder until something has to give"""
+    n, t = T(sec); u = t / sec; f = np.linspace(17, 34, n); ph = 2 * np.pi * np.cumsum(f) / SR; e = (0.12 + 0.88 * u ** 1.6) * (0.45 + 0.55 * np.sin(ph) ** 2); g = 150 * 2 ** (0.6 * u); y = sum(tone(g * k * (1 + 0.002 * k)) / k ** 0.6 for k in range(1, 12)) * e; q = body([1480, 2310, 3720], [0.06, 0.04, 0.03], [1, 0.8, 0.5]); y = np.r_[y / np.abs(y).max(), np.zeros(2400)]
+    for i in range(int(ph[-1] / np.pi)): k = int(np.searchsorted(ph, (i + 0.5) * np.pi)); add(y, k / SR, q / np.abs(q).max(), 0.55 * e[min(k, n - 1)] * r.uniform(0.6, 1))
+    return soft_ends(L.place(y, 0), 0.02, 0.05), 0.0
+
+
+@fx(-11)
+def rubber(sec, v, r):
+    """in slow motion the sledge meets its rubber stop: a dull knock without an edge, then the empty springs swing out, slower and slower"""
+    n, t = T(0.9); w = 1 + 0.05 * np.exp(-t / 0.3) * np.sin(2 * np.pi * 13 * t); y = sum(tone(f * w) * a * np.exp(-t / d) for f, a, d in ((410, 1, 0.26), (655, 0.8, 0.22), (1090, 0.6, 0.17), (1710, 0.35, 0.11))) * (0.6 + 0.4 * np.cos(2 * np.pi * 13 * t)) * np.minimum(1, t / 0.006)
+    return soft_ends(L.place(one((thump(118, 0.16, r, 0.3), 0, 1.0), (lp(knock(0.0045, WOOD(0.42, 0.10, 0.010, 24), r), 1400), 0, 0.7), (y, 0.004, 0.42)), 0), 0.0003, 0.2), 0.0

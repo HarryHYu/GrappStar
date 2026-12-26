@@ -245,7 +245,7 @@ def pi2(o):
     th = lambda t: -0.55 * soft(t / 0.22) + (0.55 + 3 * TAU + 0.80) * (lin((t - 0.16) / (REL - 0.16)) ** 1.75 if t > 0.16 else 0)      # how far round, from hanging down
     W0 = (0.5 + 3 * TAU + 0.80) * 1.75 / (REL - 0.16)
     grip = lambda t: Vector((0.05 + 0.07 * math.sin(th(t) + 0.9), -0.56, 1.06 - 0.06 * math.cos(th(t) + 0.9)))
-    base = dict(EXTRA, L=(0.20, 0.24, 0.68), eL=(-0.4, 1, -0.5), fL=(0.10, 0.17, 0), fR=(-0.13, -0.17, 0), eR=(-0.5, -0.8, -0.2))
+    base = dict(EXTRA, fit=True, L=(0.20, 0.24, 0.68), eL=(-0.4, 1, -0.5), fL=(0.10, 0.17, 0), fR=(-0.13, -0.17, 0), eR=(-0.5, -0.8, -0.2))
     keys = Keys([(0.0, dict(hip=(0, 0, 0.48), lean=(-6, 0, -10), head=(4, 0, -14), brow=-14, lid=0.12, gaze=(1, -0.2, 0.0), smile=0.8)),
         (0.5, dict(lean=(-9, -3, -8))), (REL - 0.20, dict(hip=(-0.05, 0.02, 0.46), lean=(-10, -10, -10), head=(4, 6, 4), brow=-24, mouth=0.35, smile=0.5, gaze=(1, 0, 0.05))),
         (REL + 0.10, dict(hip=(0.09, 0, 0.50), lean=(0, 20, 16), head=(0, -22, -10), mouth=0.9, brow=-6, lid=0.0, wide=0.4, fR=(-0.20, -0.16, 0.07), toe=(0, 38)), rush),
@@ -324,7 +324,7 @@ def pi3(o):
     def B(t):
         z, a, b = sea.ride(X(t), 0, t); d = jerk(t); p = (d > 0) * 6.5 * math.exp(-2.6 * d) * math.sin(7.5 * d) ; v = speed(t); return T(X(t), 0, 0.09 + z + 0.01 * v) @ R("Y", a + p - 2.2 * lin(v)) @ R("X", b + 1.0 * math.sin(t * 2.2))
     root = lambda t: B(t) @ T(-0.50, 0, 0.115)
-    base = dict(EXTRA, fL=(0.50, 0.17, 0), fR=(0.46, -0.17, 0), kL=(0.2, 0.3, 1), kR=(0.2, -0.3, 1), toe=(-18, -18), eL=(0, 1, -0.4), eR=(0, -1, -0.4))
+    base = dict(EXTRA, fit=True, fL=(0.50, 0.17, 0), fR=(0.46, -0.17, 0), kL=(0.2, 0.3, 1), kR=(0.2, -0.3, 1), toe=(-18, -18), eL=(0, 1, -0.4), eR=(0, -1, -0.4))
     keys = Keys([(0.0, dict(hip=(0, 0, 0.21), lean=(0, -15, -6), head=(-3, 0, -4), gaze=(1, -0.10, 0.02), lid=0.34, brow=-8, smile=0.8)),
         (Y - 0.10, dict(lean=(0, -19, -6), head=(-3, -2, -4))), (Y, dict(lean=(0, -20, -6))),
         (Y + 0.15, dict(hip=(0.12, 0, 0.27), lean=(0, 26, -14), head=(0, -20, -16), gaze=(1, 0, -0.05), wide=1.0, lid=0.0, mouth=1.0, brow=24, browz=0.02, smile=0.0, toe=(6, 6)), brake),
@@ -335,7 +335,7 @@ def pi3(o):
         (Y + 1.32, dict(hip=(0, 0, 0.21), lean=(0, -15, -6), head=(-2, 0, -10), gaze=(1, -0.6, 0.05), wide=0, mouth=0, browz=0, brow=0, lid=0.25)),
         (2.35, dict(lean=(0, -17, -6), head=(-4, -6, -8), gaze=(1, -0.1, 0.0), lid=0.40, brow=-12, smile=1.0)),
         (3.70, dict(head=(-4, -9, -10), gaze=(1, -0.1, -0.04))), (3.82, dict(gaze=(1, -1.1, 0.0), lid=0.28)),
-        (4.20, dict(lean=(0, -15, -12), head=(-3, -1, -44), gaze=(1, -0.02, 0.02), lid=0.34, brow=-14)), (4.40, dict(br=0.6, bl=-0.3, hy=-7, hl=0.008), pop), (sec, dict())], base)
+        (4.20, dict(lean=(0, -15, -12), head=(-3, -1, -44), gaze=(1, -0.02, 0.02), lid=0.34, brow=-14)), (4.40, dict(br=0.9, bl=-0.5, hy=-20, hl=0.034), pop), (sec, dict())], base)
     F, K0 = Vector((0.05, -0.085, 0.600)), Vector((-0.245, -0.115, 0.585)); BOW = Vector((1.02, -0.06, 0.525))      # the rope inside the boat (own space of the boat)
     def grips(t):
         (a, ha), (b, hb) = H.at(inn(t)); return [F.lerp(K0, a) + Vector((0, 0.02, 0.10)) * ha, F.lerp(K0, b) + Vector((0, -0.03, 0.10)) * hb], (ha, hb)

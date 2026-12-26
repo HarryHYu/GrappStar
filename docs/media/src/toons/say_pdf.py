@@ -1,12 +1,11 @@
 """The speaking script as a plain A4 PDF with what is on the screen, and the text for YouTube.   python say_pdf.py OUT_FOLDER   (needs node with playwright)"""
 import html, os, subprocess, sys
 import say as S, timeline as TL
-SCREEN = {"sp1_wake": "Mars, seen through Spirit's eye", "sp2_made": "Clean room, launch, landing", "sp3_happy": "Driving around, sunset", "sp4_stuck": "Wheels dig in", "sp5_alone": "34 cm, then winter", "sp6_dark": "Day 2,210, dark", "sp7_still": "Spirit from above, today",
-          "pi1b_stuck": "Pirate blows at his sail", "pi2_throw": "He throws the anchor", "pi3_pull": "He pulls himself along", "ca1_cart": "The cart", "mo1_noair": "No air, helmet on", "mo2_throw": "Moon: he throws the anchor", "mo3b_yank": "He yanks, both fly off",
-          "mo4b_orbit": "The anchor goes round the Moon", "mo4_empty": "Empty Moon", "bu1b_dart": "The dart, part by part", "bu2b_launcher": "The launcher, part by part", "bu3b_drop": "Thunk, title", "ea1b_stuck": "Rover digs itself in", "ea2b_scan": "It scans the ground",
-          "ea3b_shot": "Springs stretch, shot", "ea4b_flight": "Flight, dart camera, rope pulses", "ea5b_flip": "Lands on its back, flips", "ea6_drill": "Drilling, seen from the side", "ea7b_pull": "Rope pulls the rover out", "ea8_up": "Drills turn back", "ea9b_home": "Dart comes home",
-          "ma1b_mars": "Mars, the Martian", "mo5b_far": "Moon, up to 32 m", "mo6_whack": "WHACK", "en1_size": "Ruler, then Spirit and the pirate", "en4b_anchor": "The anchor comes back", "en3_card": "Credits"}
-CHAPTERS = [("sp1_wake", "The rover that got stuck"), ("pi1b_stuck", "How sailors do it"), ("mo1_noair", "Trying it on the Moon"), ("bu1b_dart", "Inside the dart and the launcher"), ("ea1b_stuck", "One mission, step by step"), ("ma1b_mars", "Mars"), ("mo5b_far", "The Moon"), ("en1_size", "What it is today")]
+SCREEN = {"sp1_wake": "Mars, seen through Spirit's eye", "sp2_made": "Clean room, launch, landing", "sp3_happy": "Driving around, sunset", "sp4_stuck": "Wheels dig in", "sp5_alone": "34 cm, then winter", "pi1_stuck": "Pirate blows at his sail",
+          "pi2_throw": "He throws the anchor", "pi3_pull": "He pulls himself along", "ca1_cart": "The cart", "mo1_noair": "No air, helmet on", "mo2_throw": "Moon: he throws the anchor", "mo3_yank": "He yanks, both fly off", "mo4_empty": "Empty Moon",
+          "bu1_dart": "The dart builds itself", "bu2_launcher": "The launcher builds itself", "bu3_drop": "Thunk, title", "ea1_stuck": "Rover digs itself in", "ea2_aim": "Glove taps the spot", "ea3_shot": "Springs stretch, shot", "ea4_flight": "Flight, dart camera, map",
+          "ea5_flip": "Lands on its back, flips", "ea6_drill": "Drilling, seen from the side", "ea7_pull": "Rope pulls the rover out", "ea8_up": "Drills turn back", "ea9_home": "Dart comes home", "ma1_mars": "Mars, the Martian", "mo5_far": "Moon, 32 m, bonk", "en1_size": "Ruler, then Spirit and the pirate", "en3_card": "Credits"}
+CHAPTERS = [("sp1_wake", "The rover that got stuck"), ("pi1_stuck", "How sailors solved it"), ("mo1_noair", "Trying it on the Moon"), ("bu1_dart", "Building GrappStar"), ("ea1_stuck", "One mission, step by step"), ("ma1_mars", "Mars"), ("mo5_far", "The Moon"), ("en1_size", "What it is today")]
 CREDITS = ["NASA/JPL/Cornell", "NASA/KSC", "NASA/JPL-Caltech/Cornell University", "NASA/JPL-Caltech", "NASA/JPL/Texas A&M/Cornell", "NASA/JPL/USGS"]
 
 
@@ -27,8 +26,8 @@ td,th{border-bottom:.6pt solid #000;padding:3.6pt 5pt;text-align:left;vertical-a
 
 def youtube(out):
     L = ["TITLE (pick one)", "", "NASA's rover got stuck forever. So we designed an anchor that throws itself.", "What a pirate can teach a Mars rover", "GrappStar: an anchor that throws itself", "", "", "DESCRIPTION", "",
-         "Spirit was built for three months on Mars. Five years later it was still going. Then it got stuck in soft sand, and nobody could go and pull it out. Sailors with no wind have known a trick for ages: throw your anchor, pull yourself along. GrappStar does that for a rover. It shoots a small dart on a rope, the dart drills itself into the ground, and the rope pulls the rover out.", "",
-         "This is a computer animation of our real design. It is a small prototype and nothing has been fired or drilled yet. The numbers are calculated: about 5 m on Earth, up to 14 m on Mars and up to 32 m on the Moon without the drag of the rope. By our sums the dart usually stops before it is fully in, and that is what we test next. Scanning the ground and pulsing the rope are planned, not built yet.", ""]
+         "Spirit was built for three months on Mars, lasted six years, and then got stuck in soft sand. Sailors have known a way out for ages: throw your anchor, pull yourself along. GrappStar does that for a rover. It shoots a small dart on a rope, the dart drills itself into the ground, and the rope pulls the rover out.", "",
+         "This is a computer animation of our real design. It is a small prototype and nothing has been fired or drilled yet. The numbers are calculated: about 5 m on Earth, up to 14 m on Mars and up to 32 m on the Moon without the drag of the rope. By our sums the dart usually stops before it is fully in, and that is what we test next.", ""]
     L += [mmss(TL.start(k)) + " " + t for k, t in CHAPTERS]
     L += ["", "Photos of Spirit and Mars: courtesy NASA (" + ", ".join(CREDITS) + "). Some photos were edited. NASA has nothing to do with this project.", "", "", "SETTINGS", "", "Audience: not made for kids. Category: Science & Technology.", "Altered or synthetic content: read YouTube's question when you upload. The film is clearly animated and says so on the picture."]
     f = os.path.join(out, "YouTube text.txt"); open(f, "w").write("\n".join(L) + "\n"); print(f)

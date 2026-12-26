@@ -233,7 +233,7 @@ def flag_kit(root, tilt, wave, t, name="flag"):
     return k
 
 
-@shot("en4b_anchor", spp=12, noise=0.06, quick=[(169, 174, 4), (175, 179, 8), (195, 197, 4), (204, 212, 8), (213, 220, 4)])
+@shot("en4b_anchor", spp=12, noise=0.06, quick=[(169, 174, 4), (175, 179, 8), (195, 197, 8), (204, 217, 8), (218, 220, 4)])
 def en4b_anchor(o):
     G = SHARE; YAW = -66; at0 = (-0.13, 0.0); m = Prints(9, craters=((1.4, 2.0, 0.6, 0.12), (-0.5, 1.5, 0.35, 0.07), (0.05, -0.75, 0.2, 0.035))); z0 = float(m.z(*at0)) - 0.009; m.sole = z0 - 0.0045; root0 = T(*at0, z0) @ R("Z", YAW) @ S(G); fl_, fr_ = (0.03, 0.155, 0.0), (0.03, -0.155, 0.0)
     m.boots = [(*(root0 @ Vector((f[0] + 0.045, f[1] + sg * 0.007, 0)))[:2], math.radians(YAW + sg * 9)) for f, sg in ((fl_, 1), (fr_, -1))]; m.build(); m.rocks(seed=8); fl = ground(m, -1.6, 1.6, -1.6, 1.6); SUN = (-122, 26)

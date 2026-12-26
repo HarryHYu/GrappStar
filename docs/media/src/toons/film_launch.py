@@ -251,17 +251,27 @@ def ea2_aim(o):
 
 
 # ------------------------------------------------------------------ ea3
+class Steady:
+    """drawing the springs, played about twelve times as fast as it is. In truth it goes in 24 steps, a bit forward and a bit back, and the line hangs slack for a moment in each; so fast that only flickers. Here
+    everything is the mean over one step: the same way from the same beginning to the same end, all parts still fit together, and the line stays tight between drum and dart"""
+    def __init__(s, m, steps=24): s.m, s.ev, s.a, s.b = m, m.ev, m.ev["cock0"], m.ev["cocked"]; s.h = (s.b - s.a) / steps / 2
+    def _t(s, t): h = max(min(s.h, t - s.a, s.b - t), 0.0); return t + h * (np.arange(16) + 0.5 - 8) / 8 if h > 1e-3 else np.array([t])
+    def joints(s, t): J = [s.m.joints(q) for q in s._t(t)]; return {k: float(np.mean([j[k] for j in J])) for k in J[0]}
+    def dart(s, t): return np.mean([s.m.dart(q) for q in s._t(t)], 0)
+    def rope(s, t): q = s.m.rope(s.a).copy(); tail = (s.dart(t) @ [163.5, 1.5, -3.0, 1])[:3]; u = np.linspace(0, 1, len(q) - 10)[:, None]; q[10:] = q[10] * (1 - u) + tail * u; return q
+
+
 @shot("ea3_shot", spp=8, noise=0.05, ev=0.45)
 def ea3_shot(o):
     p = Place([(DigIn(), 8.0), (Stand(), 0.2)]); quick(); e = p.m.ev; p.soil.set(0); C = OV.CUT3; r = e["release"]; sep = e["sep"]
-    a = F.tmap([(0, e["cock0"]), (0.25, e["cock0"]), (OV.DRAWN, e["cocked"]), (C - 0.001, e["cocked"] + 0.2)]); b = F.tmap([(C, r - 0.10), (OV.GO, r), (OV.LEFT, sep), (9.0, sep + 0.040)]); tm = lambda t: a(min(t, C - 0.001)) if tm.k == 0 else b(max(t, C)); tm.k = 0
+    a = F.tmap([(0, e["cock0"]), (0.25, e["cock0"]), (OV.DRAWN, e["cocked"]), (C - 0.001, e["cocked"] + 0.2)]); b = F.tmap([(C, r - 0.10), (OV.GO, r), (OV.LEFT, sep), (9.0, sep + 0.040)]); tm = lambda t: a(min(t, C - 0.001)) if tm.k == 0 else b(max(t, C)); tm.k = 0; ms = (Steady(p.m), p.m)
     c1 = Cam([(0, (-0.42, -1.12, 0.47), (0.00, 0.03, 0.300), 42, 9.0, (0.0, -0.03, 0.34)), (OV.DRAWN, (-0.36, -0.98, 0.50), (0.03, 0.04, 0.330), 44, 9.0, (0.0, 0, 0.34)), (C, (-0.355, -0.97, 0.50), (0.03, 0.04, 0.330), 44, 9.0, (0.0, 0, 0.34))]); c2 = Cam([(C, (0.02, -1.42, 0.24), (0.10, 0.05, 0.300), 40, 9.0, (0.1, 0, 0.35)), (OV.LEFT - 0.2, (0.05, -1.40, 0.23), (0.17, 0.05, 0.345), 38, 9.0, (0.2, 0, 0.4)), (9, (0.12, -1.44, 0.21), (0.30, 0.05, 0.395), 34, 9.0, (0.3, 0, 0.42))], shake=lambda t: quake(t, OV.LEFT - 0.35, 0.004, 0.7)); rp = O2.Line2(c1.c, 3.2, 0.9)
     def fr(i):
-        t = i / FPS; tm.k = int(t >= C); c = (c1, c2)[tm.k].set(t); bpy.context.scene.camera = c; p.rover(i); p.launcher(i, tm); p.dart(i, tm); q = p.line(t, tm(t)); lip = q[33].copy(); q = F.clean_rope(q); k = int(np.linalg.norm(q - lip, axis=1).argmin()); u = up(t, OV.LEFT - 0.3, 9.0, lin)
+        t = i / FPS; tm.k = int(t >= C); p.m = ms[tm.k]; c = (c1, c2)[tm.k].set(t); bpy.context.scene.camera = c; p.rover(i); p.launcher(i, tm); p.dart(i, tm); q = p.line(t, tm(t)); lip = q[33].copy(); q = F.clean_rope(q); k = int(np.linalg.norm(q - lip, axis=1).argmin()); u = up(t, OV.LEFT - 0.3, 9.0, lin)
         if tm.k and u > 0 and len(q) > k + 2:                       # the line comes off the drum in loops: they run along behind the dart and get flatter to both ends
             a, b = lip, q[-1]; L_ = np.linalg.norm(b - a); n = np.linspace(0, 1, 160)[:, None]; d = (b - a) / max(L_, 1); y = np.array([0, 1.0, 0]); z = np.cross(d, y); w = (np.sin(np.pi * n) ** 0.9) * min(15.0, 0.075 * L_); ph = 2 * np.pi * n * max(L_ / 58.0, 1.2) - 9.0 * u; q = np.vstack([q[:k], a + (b - a) * n - np.array([0, 0, 1.0]) * 0.05 * L_ * 4 * n * (1 - n) + w * np.sin(ph) * z + w * 0.9 * np.cos(ph) * y + w * 0.55 * np.sin(ph) * d])
         rp.set(q, lip, cam=c.location)
-    def marks(i): t = i / FPS; tm.k = int(t >= C); B = p.base(t); X = p.m.dart(tm(t)); return dict(dart=tuple((B @ X @ [80, 0, 0, 1])[:3]), spring=tuple((B @ [90, 80, 170, 1])[:3]))
+    def marks(i): t = i / FPS; tm.k = int(t >= C); p.m = ms[tm.k]; B = p.base(t); X = p.m.dart(tm(t)); return dict(dart=tuple((B @ X @ [80, 0, 0, 1])[:3]), spring=tuple((B @ [90, 80, 170, 1])[:3]))
     fr.marks = marks; return fr
 
 

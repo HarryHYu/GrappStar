@@ -77,7 +77,7 @@ def test():
                 if k not in m: bad.append((s, i, k, "its part is not known"))
                 if b[0] < 40 or b[1] < 30 or b[2] > W - 40 or b[3] > H - 30: bad.append((s, i, k, "outside"))
                 bad += [(s, i, k, "on label " + o) for o, c in on.items() if o != k and hit(b, c)] + [(s, i, k, "on " + o) for o, c in part.items() if hit(b, c)]
-            tb = (290, 90, 1630, 325)                                                        # title and the line under it
+            tb = (290, 90, 1630, 325 if t > B3 + 3.5 else 240)                                # the title, and from 3.5 s on the line under it
             if t > B3 + 2.5 and "machine" in part and hit(tb, part["machine"]): bad.append((s, i, "title", "on machine", [round(v) for v in part["machine"]]))
             if len(on) > 3: bad.append((s, i, list(on), "more than three"))
     print(n, "pictures looked at, at most", most, "labels at once;", len(bad), "faults"); [print("  ", *b) for b in bad[:40]]; return not bad

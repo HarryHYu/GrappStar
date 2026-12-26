@@ -177,8 +177,8 @@ def guy(outfit, pose=None, root=None, name="guy"):
         g = pf * swell(math.degrees(math.atan2(y, x))); q = 1 + (0.112 * g + 0.012 * pf) / math.hypot(x, y); return H @ Vector((x * q, y * q, z + (0.018 + dz) * pf))
     for sg in (1, -1): k.limb(out(0.285, sg * 0.015, 0.178), out(0.245, sg * 0.125, 0.150, 0.006), 0.040, 0.034, C["hair"], 6); k.limb(out(0.247, sg * 0.120, 0.150, 0.006), out(0.205, sg * 0.190, 0.195 + 0.02 * p["mouth"], 0.004), 0.033, 0.010, C["hair"], 6)
     if p["mouth"] > 0:
-        q = p["mouth"] * (1 - w); e = 1 - fit * (1 - min(q / 0.12, 1.0)); X = H @ T(-0.075 * (1 - e), 0, 0.02 * (1 - e)); e = max(e, 0.05)      # e: with fit the mouth opens and shuts softly instead of being there at once
-        k.ball((0.055, (0.075 + 0.02 * q) * e, (0.022 + 0.055 * q) * e), C["mouth"], X @ T(0.262, 0, 0.098 - 0.03 * q), 2, 0); k.ball((0.035, 0.05 * e, (0.02 + 0.016 * q) * e), C["tongue"], X @ T(0.288, 0, 0.070 - 0.055 * q), 2, 0); k.box(0.02, 0.085 * e, 0.020 * e, C["teeth"], X @ T(0.302, 0, 0.110 - 0.004 * q))
+        q = p["mouth"] * (1 - w); e = 1 - fit * (1 - min(q / 0.30, 1.0)); X = H @ T(-0.075 * (1 - e), 0, 0.02 * (1 - e)); e = max(e, 0.05)      # e: with fit the mouth opens and shuts softly instead of being there at once
+        k.ball((0.055, (0.075 + 0.02 * q) * e, (0.022 + 0.055 * q) * e), C["mouth"], X @ T(0.262, 0, 0.098 - 0.03 * q), 2, 0); k.ball((0.035, 0.05 * e, (0.02 + 0.016 * q) * e), C["tongue"], X @ T(0.288 - 0.05 * (1 - e), 0, 0.070 - 0.055 * q), 2, 0); k.box(0.02, 0.085 * e, 0.020 * e, C["teeth"], X @ T(0.302 - 0.05 * (1 - e), 0, 0.110 - 0.004 * q))
     if pf:
         az = [q[0] for q in edge]
         for sg in (1, -1):                                                 # the cheek: skin from the edge of the beard up to below the eye, blown out
@@ -209,7 +209,7 @@ def tricorn(k, M):
     A = np.linspace(0, 2 * math.pi, n, endpoint=False); v = [at(a, t) for t in (0, 0.5, 1) for a in A]; f = [(j * n + i, j * n + (i + 1) % n, (j + 1) * n + (i + 1) % n, (j + 1) * n + i) for j in range(2) for i in range(n)]; v2 = [(x * 0.985, y * 0.985, z + 0.013) for x, y, z in v]; k.add(v + v2, f + [tuple(q + len(v) for q in g)[::-1] for g in f], felt, M); k.tube([at(a, 1.0) for a in A], 0.013, gold, 5, True, M)
 
 def strawhat(k, M):
-    st, band = mat("straw", "#dcb45a", 0.8), mat("band", "#9c2f28"); w = lambda a, j: (1, 0.022 * math.sin(2 * a + 0.6) * (j in (0, 1)) + 0.016 * math.sin(5 * a) * (j in (0, 1))); k.lathe([(0.43, 0.012), (0.42, 0.028), (0.235, 0.018), (0.225, 0.10), (0.20, 0.17), (0.12, 0.195)], st, M, 16, wob=w); k.lathe([(0.243, 0.022), (0.241, 0.030), (0.234, 0.072), (0.230, 0.076)], band, M, 16)
+    st, band = mat("straw", "#dcb45a", 0.8), mat("band", "#9c2f28"); w = lambda a, j: (1, 0.022 * math.sin(2 * a + 0.6) * (j in (1, 2)) + 0.016 * math.sin(5 * a) * (j in (1, 2))); k.lathe([(0.232, 0.008), (0.43, 0.012), (0.42, 0.028), (0.235, 0.018), (0.225, 0.10), (0.20, 0.17), (0.12, 0.195), (0.003, 0.200)], st, M, 16, caps=False, wob=w); k.lathe([(0.243, 0.022), (0.241, 0.030), (0.234, 0.072), (0.230, 0.076)], band, M, 16, caps=False)
 
 def shine():
     """soft white streak on glass"""

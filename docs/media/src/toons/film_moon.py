@@ -185,7 +185,8 @@ def pose(T_, arms=True, quick=False):
     b = math.sin(2 * math.pi * T_ / 2.6); flying = T_ > YANK; still = 0.0 if flying else 1.0; p["hip"] = tuple(Vector(p["hip"]) + Vector((0.004 * math.sin(T_ * 1.1), 0.006 * math.sin(T_ * 0.83), 0.005 * b)) * still); p["lean"] = tuple(Vector(p["lean"]) + Vector((0.6 * math.sin(T_ * 0.9), 0.9 * b, 0)) * still)
     p["blue"] = 1.0 if T_ < PLOP + 0.17 else 0.0; p["puff"] = (1.0 + 0.10 * math.sin(T_ * 5)) * (1 - 0.5 * up(T_, 5.88, PLOP - 0.10)) * (1 - up(T_, PLOP + 0.02, PLOP + 0.19)); p["hat"] = False; p["helmet"] = T_ >= PLOP; p["mouth"] = max(p["mouth"], 0.0)
     r = root(T_); B = r @ T(*p["hip"]) @ R("Z", p["lean"][2]) @ R("Y", p["lean"][1]) @ R("X", p["lean"][0]); h = (0, 0) if quick else looks(T_, B, 0.07, 0.30); e = (0, 0) if quick else looks(T_, B, 0.0, 0.10); most = 62 if flying else 56 if T_ < PLOP else 68
-    head = (max(min(h[0], most), -most), max(min(h[1], 34), -40)); sh = SHAKE(T_); p["head"] = (sh[0], head[1] + sh[1], head[0] + sh[2]); m = (R("Z", p["head"][2]) @ R("Y", p["head"][1]) @ R("X", p["head"][0])).to_3x3(); d = R("Z", e[0]).to_3x3() @ R("Y", e[1]).to_3x3() @ Vector((1, 0, 0)); g = m.inverted() @ d; y, z = math.degrees(math.atan2(g.y, g.x)), math.degrees(math.asin(max(-1, min(1, g.z)))); lim = 24 if flying else 38; y, z = max(min(y, lim), -lim), max(min(z, 24), -20); p["gaze"] = (math.cos(math.radians(z)) * math.cos(math.radians(y)), math.cos(math.radians(z)) * math.sin(math.radians(y)), math.sin(math.radians(z)))
+    # bending for the anchor (8.8 to 9.7) he keeps his head up, or the helmet goes into his chest; only his eyes look down
+    head = (max(min(h[0], most), -most), max(min(h[1], 34 - 26 * up(T_, 8.82, 9.02) * (1 - up(T_, 9.45, 9.70))), -40)); sh = SHAKE(T_); p["head"] = (sh[0], head[1] + sh[1], head[0] + sh[2]); m = (R("Z", p["head"][2]) @ R("Y", p["head"][1]) @ R("X", p["head"][0])).to_3x3(); d = R("Z", e[0]).to_3x3() @ R("Y", e[1]).to_3x3() @ Vector((1, 0, 0)); g = m.inverted() @ d; y, z = math.degrees(math.atan2(g.y, g.x)), math.degrees(math.asin(max(-1, min(1, g.z)))); lim = 24 if flying else 38; y, z = max(min(y, lim), -lim), max(min(z, 24), -20); p["gaze"] = (math.cos(math.radians(z)) * math.cos(math.radians(y)), math.cos(math.radians(z)) * math.sin(math.radians(y)), math.sin(math.radians(z)))
     if T_ < 1.95: u = up(T_, 1.72, 1.95); p["gaze"] = tuple(unit(mix((1, -0.02, 0.02), tuple(p["gaze"]), u)))
     p = blink(p, T_, BLINKS)
     if not arms: return p
@@ -395,7 +396,7 @@ def take(name):
             if t > SLOW_END + 1.6: ank.root.location = (0, 0, -9); ank.root.animation_data_clear(); drop("rope")
             else:
                 ank.root.scale = (A,) * 3; move(ank.root, i, an.at(t - h), an.at(t + h), an.at(t)); ank.root.scale = (A,) * 3
-                P = lambda q: rope.at(max(q, 8.6)); cord2("rope", P(t), i, P(t - h), P(t + h))
+                P = lambda q: dodge(rope.at(max(q, 8.6)), q); cord2("rope", P(t), i, P(t - h), P(t + h))
             c = an.at(min(t, YANK)) @ Vector((0, 0, 0)); gr.set(None if t < LAND else (an.x_land, float(min(c.x + 0.0, an.x_land)), 1.0) if t < YANK else an.end)
             cam.set(t); c = cam.c
             for g in D:
@@ -419,7 +420,8 @@ def FOCUS(t, k):
     return k[2]
 
 
-for _k in START: shot(_k, spp=16, noise=0.05, **(dict(quick=[(135, 151, 4)]) if _k == "mo1_noair" else {}))(take(_k))          # the lift and the pulling down of the helmet: real motion blur
+QUICK = dict(mo1_noair=[(6, 40, 8), (135, 151, 4), (213, 222, 6), (223, 235, 4), (236, 251, 6)], mo2_throw=[(0, 13, 6), (14, 44, 10), (45, 56, 6)])          # real motion blur: out of the eye, the lift and pulling down of the helmet, the pick-up, the swing and the throw
+for _k in START: shot(_k, spp=16, noise=0.05, quick=QUICK.get(_k, ()))(take(_k))
 
 
 if __name__ == "__main__":

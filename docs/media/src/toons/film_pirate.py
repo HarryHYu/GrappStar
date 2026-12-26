@@ -517,7 +517,7 @@ def ca1(o):
             s = t - HIT
             if 0 <= s < 0.295:                                             # the rope falls out of the air point by point, from its two ends to the middle; from picture 81 on it lies as before
                 low = seg.copy(); low[:, 2] -= fall * np.sin(math.pi * a) ** 0.8; e = v0 - Vector((0, 0, g_ * D_)); D0 = (tgt - front).length; A0 = bezier(front, front + (tgt - front) * 0.3 + Vector((0, 0, 0.10)), tgt - e.normalized() * 0.3 * D0, tgt, 40)
-                w = a[:, None] ** 6; k_ = soft(s / 0.27); f3 = low.copy(); f3[:, :2] = A0[:, :2] + (low[:, :2] - A0[:, :2]) * k_; f3[:, 2] = np.maximum(low[:, 2], A0[:, 2] - 0.35 * s - 4.4 * s * s); f3 = f3 * (1 - w) + low * w; q_ = f3.copy()
+                w = a[:, None] ** 6; k_ = soft(s / 0.27); f3 = low.copy(); f3[:, :2] = A0[:, :2] + (low[:, :2] - A0[:, :2]) * k_; f3[:, 2] = np.maximum(low[:, 2], A0[:, 2] - 0.35 * s - 4.4 * s * s); f3 = f3 + (np.array(ring) - f3[-1]) * w; f3[:, 2] = np.maximum(f3[:, 2], low[:, 2]); q_ = f3.copy()
                 for _ in range(8): q_[1:-1] = (q_[:-2] + 2 * q_[1:-1] + q_[2:]) / 4
                 f3 = f3 + (q_ - f3) * lin(s / 0.05); f3[:, 2] = np.maximum(f3[:, 2], low[:, 2]); seg = f3 + (seg - f3) * up(s, 0.22, 0.295)
             m = [] if (front - back_).length < 0.01 else [front]; ln = [*pile, *bezier(pile[-1], pile[-1] + up_ * 0.30, back_ + Vector((-0.07, 0.02, -0.07)), back_, 14)[1:], *m, *seg[1:]]

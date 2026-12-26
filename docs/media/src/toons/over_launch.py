@@ -154,20 +154,20 @@ def pull_b(t):
 
 
 ROPE_IN = 0.39      # height of the rope in dart_in_ground.jpg, 0 top, 1 bottom
-EDGE_Y = ((2.0, .490), (2.5, .486), (3.33, .470), (4.17, .458), (5.0, .447), (5.83, .410), (6.67, .400), (7.5, .400), (8.33, .422), (9.2, .422), (10.0, .422))     # second, height at which the rope leaves the picture on the right
+SLOPE = ((2.0, .100), (4.0, .125), (6.0, .162), (6.5, .170), (7.0, .188), (7.5, .210), (7.75, .220), (10.0, .240))     # second, how steeply the rope falls to the right (measured in the pictures)
 
 
 def far_end(im, t, m):
     """a round window at the right edge, where the rope goes: the dart in the ground (last picture of ea6), so that both ends of the rope are seen at once"""
     a = ease((t - 2.15) / 0.3)
     if a <= 0 or "lip" not in m: return im
-    W, H = im.size; k = H / 1080; r = 182 * k * (0.86 + 0.14 * a); cx = W - 195 * k; lx, ly = m["lip"][:2]; ry = float(np.interp(t, *zip(*EDGE_Y))); x = (cx - r) / W; y = ly + (ry - ly) * (x - lx) / (1 - lx); q = int(2 * r)
+    W, H = im.size; k = H / 1080; r = 182 * k * (0.86 + 0.14 * a); cx = W - 185 * k; lx, ly = m["lip"][:2]; x = (cx - r) / W; y = ly + float(np.interp(t, *zip(*SLOPE))) * (x - lx); q = int(2 * r)
     I = Image.open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "dart_in_ground.jpg")).resize((q, q), Image.LANCZOS); cy = y * H + (0.5 - ROPE_IN) * q; w = 5 * k; n = 4; M = Image.new("L", (q * n, q * n), 0); ImageDraw.Draw(M).ellipse((0, 0, q * n - 1, q * n - 1), fill=int(255 * a)); im = im.copy(); im.paste(I, (int(cx - q / 2), int(cy - q / 2)), M.resize((q, q), Image.LANCZOS))
     return layer(im, lambda d, u: d.ellipse([(cx - r) * u / k, (cy - r) * u / k, (cx + r) * u / k, (cy + r) * u / k], outline=(255, 255, 255, 240), width=max(1, int(w * u / k))), a)
 
 
 def ea7b_pull(t, im, m):
     im = far_end(im, t, m)
-    im = text(im, "Pull: up to 4 kg, by our sums", 0.045, 0.105, 54, seen(t, TAUT_B - 0.2, 5.8)); im = text(im, "The wheels do most of the work.", 0.045, 0.105, 54, seen(t, 6.0, 9.4)); a = ease((t - TAUT_B + 0.35) / 0.3) * ease((9.75 - t) / 0.3); k = pull_b(t); im = text(im, "%.1f kg" % k, 0.955, 0.105, 76, a, "rm")
-    def bar(d, q): x0, x1, y = 1920 * 0.955 - 300, 1920 * 0.955, 1080 * 0.172; d.rounded_rectangle([x0 * q, y * q, x1 * q, (y + 16) * q], 8 * q, fill=(18, 20, 24, 170)); d.rounded_rectangle([x0 * q, y * q, (x0 + max(16, 300 * min(k / 4.2, 1))) * q, (y + 16) * q], 8 * q, fill=(255, 122, 26, 255))
+    im = text(im, "Pull: up to 4 kg, by our sums", 0.045, 0.105, 54, seen(t, TAUT_B - 0.2, 5.8)); im = text(im, "The wheels do most of the work.", 0.045, 0.105, 54, seen(t, 6.0, 9.4)); a = ease((t - TAUT_B + 0.35) / 0.3) * ease((9.75 - t) / 0.3); k = pull_b(t); im = text(im, "%.1f kg" % k, 0.045, 0.200, 76, a)
+    def bar(d, q): x0, x1, y = 1920 * 0.045, 1920 * 0.045 + 300, 1080 * 0.262; d.rounded_rectangle([x0 * q, y * q, x1 * q, (y + 16) * q], 8 * q, fill=(18, 20, 24, 170)); d.rounded_rectangle([x0 * q, y * q, (x0 + max(16, 300 * min(k / 4.2, 1))) * q, (y + 16) * q], 8 * q, fill=(255, 122, 26, 255))
     return layer(im, bar, a) if a > 0.01 else im

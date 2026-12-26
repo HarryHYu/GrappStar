@@ -69,7 +69,7 @@ def sp5_alone(t, im, m):
 
 def sp6_dark(t, im, m):
     hud(im, 2210, 1 - soft((t - 2.5) / 0.4)); line(im, "22 MARCH 2010", fade(t, 0.1, 2.5, 0.25, 0.4)); credit(im, "Photo: NASA/JPL-Caltech/Cornell University, sun recreated", 1 - soft((t - 2.5) / 0.4))
-    put(im, 0.5, 0.47, "\u201cSpirit?\u201d", 50, fade(t, 3.6, 6.4, 0.3)); return put(im, 0.5, 0.56, "NASA kept trying for over a year.", 42, fade(t, 4.25, 6.4, 0.3), col=(200, 200, 200))
+    put(im, 0.5, 0.47, "\u201cSpirit?\u201d", 50, fade(t, 3.45, 6.75, 0.3)); return put(im, 0.5, 0.56, "NASA kept trying for over a year.", 42, fade(t, 3.95, 6.75, 0.3), col=(200, 200, 200))
 
 
 def en2_back(t, im, m): return im

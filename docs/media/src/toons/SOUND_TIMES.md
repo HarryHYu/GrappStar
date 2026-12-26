@@ -286,18 +286,20 @@ Made by `python audio.py events` out of cues.json. The time is the hit itself, o
 | ea2b_scan | 9.95 | 3:17.45 | 4739 | servo, 0.45 s long |
 | ea3b_shot | 0.25 | 3:18.75 | 4770 | crank, 3.35 s long |
 | ea3b_shot | 1.50 | 3:20.00 | 4800 | spring_creak, 2.10 s long |
-| ea3b_shot | 4.67 | 3:23.17 | 4876 | brake, 0.50 s long |
 | ea3b_shot | 4.67 | 3:23.17 | 4876 | spring_creak, 0.53 s long |
+| ea3b_shot | 4.67 | 3:23.17 | 4876 | tremble, 0.63 s long |
 | ea3b_shot | 5.20 | 3:23.70 | 4889 | tick |
-| ea3b_shot | 5.30 | 3:23.80 | 4891 | SILENCE until 203.91 s: one breath of nothing before the shot |
-| ea3b_shot | 5.45 | 3:23.95 | 4895 | sledge, 0.50 s long |
-| ea3b_shot | 5.45 | 3:23.95 | 4895 | springs |
-| ea3b_shot | 5.45 | 3:23.95 | 4895 | twang |
-| ea3b_shot | 5.95 | 3:24.45 | 4907 | MUSIC mission, last bar line at 212.50 s |
+| ea3b_shot | 5.30 | 3:23.80 | 4891 | SILENCE until 203.88 s: one breath of nothing before the shot |
+| ea3b_shot | 5.42 | 3:23.92 | 4894 | sledge, 0.34 s long |
+| ea3b_shot | 5.42 | 3:23.92 | 4894 | springs |
+| ea3b_shot | 5.42 | 3:23.92 | 4894 | twang |
+| ea3b_shot | 5.76 | 3:24.26 | 4902 | jolt |
+| ea3b_shot | 5.76 | 3:24.26 | 4902 | rubber |
+| ea3b_shot | 5.92 | 3:24.42 | 4906 | MUSIC mission, last bar line at 212.50 s |
+| ea3b_shot | 5.92 | 3:24.42 | 4906 | whoosh, 0.40 s long |
 | ea3b_shot | 5.95 | 3:24.45 | 4907 | flight, 3.10 s long |
-| ea3b_shot | 5.95 | 3:24.45 | 4907 | jolt |
-| ea3b_shot | 5.95 | 3:24.45 | 4907 | rope_run, 3.05 s long |
-| ea3b_shot | 6.05 | 3:24.55 | 4909 | whoosh, 0.40 s long |
+| ea3b_shot | 6.04 | 3:24.54 | 4909 | brake, 0.66 s long |
+| ea3b_shot | 6.04 | 3:24.54 | 4909 | rope_run, 2.96 s long |
 | ea4b_flight | 0.00 | 3:27.50 | 4980 | flight, 3.00 s long |
 | ea4b_flight | 1.60 | 3:29.10 | 5018 | ping |
 | ea4b_flight | 3.00 | 3:30.50 | 5052 | click |

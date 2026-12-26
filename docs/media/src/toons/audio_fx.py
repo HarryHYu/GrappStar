@@ -618,10 +618,10 @@ def springs(sec, v, r):
 
 @fx(-19, 0.5)
 def sledge(sec, v, r):
-    """the sledge races along the rail: a scrape that climbs as it gets faster, over the joints of the rail, and a hard stop at the end"""
+    """the sledge races along the rail: a scrape that climbs as it gets faster, over the joints of the rail"""
     n, t = T(sec); u = t / sec; x = tvnoise(n, r, lambda F, q: hump(F, 420 * 2 ** (2.4 * np.minimum(q / sec, 1) ** 0.8), 7, 8)) * (0.35 + 0.65 * u); x /= np.abs(x).max(); y = np.zeros(n + int(0.3 * SR)); y[:n] = 0.8 * soft_ends(x, 0.01, 0.008); w = WOOD(0.42, 0.10, 0.010, 24)
     for k in range(1, 7): z = knock(0.0007, w, r); add(y, sec * (k / 7) ** 0.62, z / np.abs(z).max(), 0.28 + 0.05 * k)          # evenly spaced joints, passed faster and faster
-    z = knock(0.0020, w, r); add(y, sec, z / np.abs(z).max(), 1.0); return L.place(y, 0), 0.0
+    return L.place(y, 0), 0.0
 
 
 @fx(-22, 0.5)
@@ -648,3 +648,18 @@ def servo_zip(sec, v, r, up=True):
 def tiny_ding(sec, v, r):
     """an idea: one very small high bell. A sign for us, like the stars round his head, not a sound of the Moon"""
     b = body([2093.0, 5776.0], [0.55, 0.16], [1, 0.22], 0.9); b = b * np.minimum(1, np.arange(len(b)) / 48); return soft_ends(L.place(b, 0), 0.0003, 0.2), 0.0
+
+
+@fx(-21, 0.6)
+def tremble(sec, v, r):
+    """drawn springs shake more and more: thin steel that rattles in its guides, faster and louder until something has to give"""
+    n, t = T(sec); u = t / sec; f = np.linspace(17, 34, n); ph = 2 * np.pi * np.cumsum(f) / SR; e = (0.12 + 0.88 * u ** 1.6) * (0.45 + 0.55 * np.sin(ph) ** 2); g = 150 * 2 ** (0.6 * u); y = sum(tone(g * k * (1 + 0.002 * k)) / k ** 0.6 for k in range(1, 12)) * e; q = body([1480, 2310, 3720], [0.06, 0.04, 0.03], [1, 0.8, 0.5]); y = np.r_[y / np.abs(y).max(), np.zeros(2400)]
+    for i in range(int(ph[-1] / np.pi)): k = int(np.searchsorted(ph, (i + 0.5) * np.pi)); add(y, k / SR, q / np.abs(q).max(), 0.55 * e[min(k, n - 1)] * r.uniform(0.6, 1))
+    return soft_ends(L.place(y, 0), 0.02, 0.05), 0.0
+
+
+@fx(-11)
+def rubber(sec, v, r):
+    """in slow motion the sledge meets its rubber stop: a dull knock without an edge, then the empty springs swing out, slower and slower"""
+    n, t = T(0.9); w = 1 + 0.05 * np.exp(-t / 0.3) * np.sin(2 * np.pi * 13 * t); y = sum(tone(f * w) * a * np.exp(-t / d) for f, a, d in ((410, 1, 0.26), (655, 0.8, 0.22), (1090, 0.6, 0.17), (1710, 0.35, 0.11))) * (0.6 + 0.4 * np.cos(2 * np.pi * 13 * t)) * np.minimum(1, t / 0.006)
+    return soft_ends(L.place(one((thump(118, 0.16, r, 0.3), 0, 1.0), (lp(knock(0.0045, WOOD(0.42, 0.10, 0.010, 24), r), 1400), 0, 0.7), (y, 0.004, 0.42)), 0), 0.0003, 0.2), 0.0

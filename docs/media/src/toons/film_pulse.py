@@ -171,7 +171,7 @@ def find_points():
 
 
 # ------------------------------------------------------------------------------------------------ ea5b
-@shot("ea5b_flip", ev=0.9, noise=0.04, spp=10)
+@shot("ea5b_flip", ev=0.9, noise=0.04, spp=10, quick=[(5, 22, 4), (166, 182, 4)])
 def ea5b_flip(o):
     """ea5 as it was, with the same stone beside the place. The camera looks back along the way it came, so the stone stands a little to the side to be seen at all"""
     fr = FF.ea5_flip(o); f = fr.pl.f; h = HZ.STONE["half"]; v, g = E.ico(5, 311, 0.14, 0.70, 2.2); st = D.obj("hazard_stone", D.mesh("hazard_stone", v * np.array(h) * 1.4, g, E.stone_mat(), smooth=0), "ENV"); st.data.shade_smooth(); x, y = 0.105, 0.53; st.location = (x, y, float(f.z(x, y)) + 0.030); st.rotation_euler = (0, 0, 0.6); return fr

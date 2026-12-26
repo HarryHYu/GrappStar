@@ -27,6 +27,7 @@ def load():
 
 def moments(name, i):
     """how many moments one picture is blended from: @shot(.., quick=[(first, last, how many), ..]) for quick movements, 1 = sharp. 4 for a throw, 8 for something that shoots through the picture"""
+    if os.environ.get("GS_MOMENTS"): return int(os.environ["GS_MOMENTS"])                 # a few pictures again, blended finer: GS_MOMENTS=12 python film.py render ID from= to=
     return max([n for a, b, n in SHOTS[name].get("quick", ()) if a <= i <= b] or [1])
 
 

@@ -70,7 +70,7 @@ def jerk(a):
 class Air2:
     def __init__(s, pl):
         s.pl, s.way = pl, pl.way; T3 = s.way.fl[3].T; s.T1 = T3 - 0.004
-        s.one = A.path([(-0.1, 0.030), (0.0, 0.040), (1.5, 0.125), (3.1, 0.215)]); s.two = A.path([(2.9, 0.395), (3.0, 0.40), (5.4, 0.500), (7.1, 0.590)])
+        s.one = A.path([(-0.1, 0.030), (0.0, 0.040), (1.5, 0.125), (3.1, 0.215)]); s.two = A.path([(2.9, 0.395), (3.0, 0.40), (5.0, 0.490), (7.1, 0.640)])
         s.three = A.path([(6.9, 0.535), (7.0, 0.540), (8.95, 0.598), (9.25, 0.606), (10.55, 0.677), (10.85, 0.686), (12.05, 0.757), (12.35, 0.766), (13.5, 0.830), (14.9, 0.905), (15.75, s.T1), (16.1, s.T1 + 1e-4)])
     def tm(s, q): return float((s.one if q < CUT1 - 1e-6 else s.two if q < CUT2 - 1e-6 else s.three)(q)[0])
     def scale(s, q): return 1.0 if q < CUT2 - 1e-6 else 1.0 + 0.7 * (1 - A.soft((q - 12.6) / 2.6))      # the dart in the wide picture is drawn larger while it is far from the camera, and true when it lands
@@ -106,8 +106,8 @@ SKIN = ("frame", "tail_plate", "cover_top", "hatch", "cover_belly", "nose", "cap
 
 def beside(air):
     """the camera of the first three seconds: beside the dart, a little behind it. at(second) -> 4x4, lens, distance"""
-    w = A.path([(-0.1, -133, 13, 0.40, 28, 3), (0.0, -132, 13, 0.40, 28, 3), (1.5, -108, 17, 0.32, 31, 2), (3.0, -84, 14, 0.33, 31, -1), (3.1, -83, 14, 0.33, 31, -1)])
-    def at(q): a, e, d, lens, roll = w(q); a, e = math.radians(a), math.radians(e); c = air.cg(q) / 1000; return FF.look(c + d * np.array([math.cos(e) * math.cos(a), math.cos(e) * math.sin(a), math.sin(e)]), c + np.array([0.0, 0, 0.018]), roll), float(lens), d
+    w = A.path([(-0.1, -133, 13, 0.37, 28, 3), (0.0, -132, 13, 0.37, 28, 3), (1.3, -108, 17, 0.275, 31, 2), (3.0, -84, 14, 0.275, 31, -1), (3.1, -83, 14, 0.275, 31, -1)])
+    def at(q): a, e, d, lens, roll = w(q); a, e = math.radians(a), math.radians(e); c = air.cg(q) / 1000; return FF.look(c + d * np.array([math.cos(e) * math.cos(a), math.cos(e) * math.sin(a), math.sin(e)]), c + np.array([-0.012, 0, -0.010]), roll), float(lens), d
     return at
 
 
@@ -124,7 +124,7 @@ def ea4b_flight(o):
     sens = d.O["bno085"]; me = bpy.data.materials.new("sensor_glow"); me.use_nodes = True; sh = me.node_tree.nodes["Principled BSDF"]; sh.inputs["Base Color"].default_value = (0.01, 0.05, 0.04, 1); sh.inputs["Emission Color"].default_value = (0.10, 1.0, 0.62, 1); old = list(sens.data.materials); mid = np.mean([(sens.matrix_local @ Vector(q))[:] for q in sens.bound_box], 0) * 1000
     ways = [[(pl.way.cg(n, t) + pl.off) / 1000 for t in np.linspace(0, pl.way.fl[n].T, 97)] for n in range(4)]
     def fr(i):
-        s = i / FPS; a, b = s < CUT1 - 1e-6, CUT1 - 1e-6 <= s < CUT2 - 1e-6; lo, hi = (0, CUT1 - 1e-4) if a else (CUT1, CUT2 - 1e-4) if b else (CUT2, END); hold = lambda q: min(max(q, lo), hi); d.pose(); FF.key(d.root, i, lambda q: mm(air.X(hold(q))), s, 0.5 if a else 0.3); d.root.scale = (air.scale(s),) * 3; J = m.joints(sep + air.tm(s)); J.pop("rover"); L.set(J, off=pl.off); cyc.samples = max(4, round(spp * 0.6)) if b else spp
+        s = i / FPS; a, b = s < CUT1 - 1e-6, CUT1 - 1e-6 <= s < CUT2 - 1e-6; lo, hi = (0, CUT1 - 1e-4) if a else (CUT1, CUT2 - 1e-4) if b else (CUT2, END); hold = lambda q: min(max(q, lo), hi); d.pose(); FF.key(d.root, i, lambda q: mm(air.X(hold(q))), s, 0.5 if a else 0.3); d.root.scale = (air.scale(s),) * 3; J = m.joints(sep + air.tm(s)); J.pop("rover"); L.set(J, off=pl.off); cyc.samples = max(4, round(spp * 0.6)) if b else spp if a else max(5, round(spp * 0.8))
         g = A.up(s, 0.75, 1.35) * (1 - A.up(s, 2.55, 2.95)) if a else 0.0
         for o_, q0, q1 in swap: o_.data.materials[0] = q1 if g > 0.001 else q0
         for v in front: v.default_value = -0.012 + 0.205 * g
@@ -171,7 +171,7 @@ def find_points():
 
 
 # ------------------------------------------------------------------------------------------------ ea5b
-@shot("ea5b_flip", ev=0.9, noise=0.04, spp=10, quick=[(5, 22, 4), (166, 182, 4)])
+@shot("ea5b_flip", ev=0.9, noise=0.04, spp=10)
 def ea5b_flip(o):
     """ea5 as it was, with the same stone beside the place. The camera looks back along the way it came, so the stone stands a little to the side to be seen at all"""
     fr = FF.ea5_flip(o); f = fr.pl.f; h = HZ.STONE["half"]; v, g = E.ico(5, 311, 0.14, 0.70, 2.2); st = D.obj("hazard_stone", D.mesh("hazard_stone", v * np.array(h) * 1.4, g, E.stone_mat(), smooth=0), "ENV"); st.data.shade_smooth(); x, y = 0.105, 0.53; st.location = (x, y, float(f.z(x, y)) + 0.030); st.rotation_euler = (0, 0, 0.6); return fr

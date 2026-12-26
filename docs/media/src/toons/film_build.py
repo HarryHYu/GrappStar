@@ -1,11 +1,16 @@
-"""The build on the Moon: bu1_dart, bu2_launcher, bu3_drop. One take without a cut, so there is one clock for all three: seconds from the beginning of bu1 (bu2 begins at 13, bu3 at 24).
+"""The build on the Moon: bu1b_dart, bu2b_launcher, bu3b_drop. One take without a cut, so there is one clock for all three: seconds from the beginning of bu1b (bu2b begins at B2, bu3b at B3).
+SIZE: the rover is TL.BIG times as big as the old one. Here the ground and the rover stay, and launcher, dart, camera post, rope and lamps hang on one empty ("size") that makes them 1 / BIG as large round the front edge of the deck.
+Everything about the machine (camera_at, dart_pose, height ..) is still written in its own true metres; world(p) says where that is among ground and rover. take(t0, S): S = the module with the times, the plan, the camera (film_base.py gives its own).
 PLAN_D and PLAN_L say what clicks in when, and the way of the last centimetres (from the building page, data/build.json). check_film_build.py looks whether a part goes through another one, over_build.py test looks at the labels."""
-import math, json, os
+import math, json, os, sys
 from anim import *
 from film import shot
-import timeline as TL, scenes as Q, worlds as W, shots as SH, films as FI, gs_models as D, gs_mats as G, build_plan as BP, outside2 as O2
-B1, B2, B3 = 0.0, TL.SEC["bu1_dart"], TL.SEC["bu1_dart"] + TL.SEC["bu2_launcher"]
-END = B3 + TL.SEC["bu3_drop"]; V3 = lambda *a: np.array(a, float)
+import film, timeline as TL, scenes as Q, worlds as W, shots as SH, films as FI, gs_models as D, gs_mats as G, build_plan as BP, outside2 as O2
+B1, B2 = 0.0, TL.SEC["bu1b_dart"]; B3 = B2 + TL.SEC["bu2b_launcher"]; END = B3 + TL.SEC["bu3b_drop"]; V3 = lambda *a: np.array(a, float)
+BIG = TL.BIG; SZ = 1 / BIG; PIV = V3(W.ROVER[0] + O2.FRONT / 1000, 0.0, W.ROVER[1] + O2.LIFT / 1000)      # front edge of the deck, middle, top of the deck (m, among ground and rover)
+def world(p): return PIV + (np.array(p, float) - PIV) * SZ              # place on the machine -> place among ground and rover
+def own(p): return PIV + (np.array(p, float) - PIV) * BIG               # the other way round
+SIZE = Matrix.Translation(Vector(PIV)) @ Matrix.Diagonal((SZ, SZ, SZ, 1)) @ Matrix.Translation(-Vector(PIV))
 
 
 # ------------------------------------------------------------------ what comes when
@@ -107,7 +112,7 @@ def bounce(t):
     a = t - HIT
     if a < 0: return 0.0, 0.0, 0.0
     hop = lambda a, t0, v: max(v * (a - t0) - G0 * (a - t0) ** 2 / 2, 0.0) if a > t0 else 0.0
-    w = hop(a, 0.10, 0.17) + hop(a, 0.31, 0.075) + hop(a, 0.403, 0.035); body = -0.0065 * math.exp(-a / 0.16) * math.sin(a * 6.283 / 0.24) if a < 1.4 else 0.0; body = -0.0065 * math.exp(-a / 0.16) * math.cos((a - 0.03) * 6.283 / 0.24) * min(a / 0.03, 1); return w, body, 0.9 * math.exp(-a / 0.22) * math.sin(a * 6.283 / 0.42)
+    return 0.0, -0.0016 * math.exp(-a / 0.20) * math.cos((a - 0.03) * 6.283 / 0.34) * min(a / 0.03, 1), -0.16 * math.exp(-a / 0.26) * math.sin(a * 6.283 / 0.50)      # the rover is big and heavy: its springs give way 1.6 mm, the nose dips a little
 
 
 def kick(plan, t, size):
@@ -122,13 +127,14 @@ def kick(plan, t, size):
 def shine(t, q): a = t - q.click; return (1.0 if q.big else 0.45) * (1 - max(a, 0) / 0.32) ** 2 if -0.01 <= a < 0.32 else 0.0      # glint of a click, 0..1
 
 
-C1 = V3(0.25, -0.62, 0.42)                                             # the dart is put together round this point
+C1 = own((0.25, -0.62, 0.42))                                             # the dart is put together round this point
 def rq(m): return Matrix(m).to_quaternion()
 SEAT = None
+SEAM = (-97, 14, 0.74, 98, 8)                                          # the join bu1b -> bu2b: camera round C1 + 12 mm (degrees round, degrees up, m, lens, f), still from 0.3 s before; the dart hangs still at C1, nose to the right: Z 165, X -12 degrees
 def dart_pose(t, seat):
     """4x4 of the dart (m), its middle carried from C1 to the front of the rail and down the rail. seat = its place in the machine"""
-    mid = Vector((0.080, 0, 0)); yaw = 205 - 40 * soft((t - 1) / 11.5); q0 = (R("Z", yaw) @ R("Y", 5 * math.sin(t * 0.7)) @ R("X", -20 + 8 * soft((t - 7) / 4) + 2 * math.sin(t * 0.9 + 1))).to_quaternion(); q1 = seat.to_quaternion() @ R("X", 360 * soft((t - B2 - 2.3) / 5.9)).to_quaternion(); u = soft((t - (B2 - 0.45)) / 2.7)
-    ax = -(seat.to_3x3() @ Vector((1, 0, 0))); s1 = seat @ mid; wait = s1 + ax * far_at(t); a = Vector(C1) + Vector((0, 0, 0.006 * math.sin(t * 1.3))); p = a.lerp(wait, u); p.z += 0.10 * 4 * u * (1 - u); p.y += -0.10 * 4 * u * (1 - u)
+    mid = Vector((0.080, 0, 0)); calm = 1 - soft((t - B2 + 1.2) / 0.9); q0 = (R("Z", 205 - 40 * soft((t - 1) / 11.5)) @ R("Y", 5 * math.sin(t * 0.7) * calm) @ R("X", -20 + 8 * soft((t - 7) / 4) + 2 * math.sin(t * 0.9 + 1) * calm)).to_quaternion(); q1 = seat.to_quaternion() @ R("X", 360 * soft((t - B2 - 2.3) / 5.9)).to_quaternion(); u = soft((t - B2) / 2.7)
+    ax = -(seat.to_3x3() @ Vector((1, 0, 0))); s1 = seat @ mid; wait = s1 + ax * far_at(t); a = Vector(C1) + Vector((0, 0, 0.006 * math.sin(t * 1.3) * calm)); p = a.lerp(wait, u); p.z += 0.10 * 4 * u * (1 - u); p.y += -0.10 * 4 * u * (1 - u)
     c = DART_IN; gap = 0.030
     if t > c - 1.7:
         v = (t - c + 1.7) / (1.7 - 0.23); far = FAR - (FAR - gap) * soft(v) if t < c - 0.23 else gap
@@ -146,9 +152,9 @@ def camera_at(t):
     """place, target, lens, f-number, sharp at"""
     global _w
     if _w is None:
-        h, g, l = W.HAND; K_ = [(0.0, *h, *g, l, 9.0, *g)]
+        h, g, l = W.HAND; h, g = own(h), own(g); K_ = [(0.0, *h, *g, l, 9.0 * SZ, *g)]
         def k(t, c, az, el, dist, lens, f=9.0, sharp=None): a, e = math.radians(az), math.radians(el); c = V3(*c); p = c + dist * V3(math.cos(a) * math.cos(e), math.sin(a) * math.cos(e), math.sin(e)); K_.append((t, *p, *c, lens, f, *(sharp if sharp is not None else c)))
-        c = C1 + V3(0, 0, 0.012); k(2.3, c, -70, 27, 0.78, 112, 8); k(6.5, c, -80, 26, 0.70, 107, 8); k(10.5, c, -92, 17, 0.70, 97, 8); k(12.5, c, -97, 14, 0.74, 98, 8)
+        c = C1 + V3(0, 0, 0.012); k(2.3, c, -70, 27, 0.78, 112, 8); k(6.5, c, -80, 26, 0.70, 107, 8); k(10.5, c, -92, 17, 0.70, 97, 8); k(12.5, c, *SEAM); k(B2 - 0.3, c, *SEAM); k(B2, c, *SEAM)
         m = lambda x, z: (-0.66 + x, 0, z); k(B2 + 2.0, m(0.05, 0.71), -92, 14, 1.60, 37.5); k(B2 + 5.2, m(0.04, 0.68), -103, 14, 1.50, 35.5); k(B2 + 6.8, m(0.06, 0.572), -106, 14, 1.42, 40); k(B2 + 9.3, m(0.07, 0.566), -111, 13, 1.38, 40); k(B2 + 10.3, m(0.05, 0.57), -114, 11, 1.42, 37)
         k(B3 + 0.7, m(-0.02, 0.36), -114, 4, 1.45, 33); k(B3 + 1.3, m(-0.02, 0.315), -110, 2, 1.40, 33); k(B3 + 2.8, m(0.0, 0.345), -84, -6, 1.24, 30); k(B3 + 4.4, m(0.05, 0.44), -64, -9, 1.40, 30); k(END, m(0.05, 0.455), -53, -9.5, 1.46, 30); _w = path(K_)
     a = _w(t); a[2] += quake(t, HIT, 0.004, 0.45)[2]; return a
@@ -159,7 +165,8 @@ LABELS = dict(frame=("d:frame", 2.0, 5.0), brain=("d:xiao", 4.5, 8.2), drills=("
               drum=("winch_drum", B2 + 5.0, B2 + 7.75), watch=("watch", B2 + 8.5, B2 + 10.9), motor=("motor_gearbox", B2 + 7.5, B2 + 10.6), springs=("coil_r", B2 + 9.0, B2 + 10.9))      # label -> (piece, from, to)
 
 
-def take(t0):
+def take(t0, S=None):
+    S = S or sys.modules[__name__]; camera_at, dart_pose, plan_launcher, body_off, height, bounce, LABELS, DOWN, DART_IN, FALL, HIT = (getattr(S, k) for k in "camera_at dart_pose plan_launcher body_off height bounce LABELS DOWN DART_IN FALL HIT".split())
     m, fl = W.moon_day(rover=False); import film_moon; before = set(bpy.data.objects); film_moon.traces(m); new = [o for o in bpy.data.objects if o not in before and o.type == "MESH"]; rv = Q.rover0(*W.ROVER); G.rope(col=SH.CORD); wd = SH.World(); link = bpy.context.scene.collection.objects.link
     # ---- dart
     d = D.Dart(ways=True); mid = json.load(open(os.path.join(BP.DATA, "build.json")))["mid"]; ob, late, scale = {}, [], []; PD = plan_dart()
@@ -179,7 +186,7 @@ def take(t0):
         if way == "bench": ob.setdefault("d:wires_bench", []).append(o)
         else: late.append((FI.growing(o, np.concatenate(U)), {"low": 3.8, "front": 4.6, "tail": 4.7, "drill": 4.7, "cam": 4.8, "arm_L": 5.5, "arm_R": 6.0}.get(way, 6.1), 0.4))
     # ---- launcher
-    L = D.Launcher(SH.DATA); J = wd.m.joints(1.0); J.pop("rover"); L.set(J); lo = {k: [o] for k, o in L.O.items()}; import film_launch; wt = film_launch.Watch(L.root); lo["watch"] = [wt.o, next(o for o in L.root.children if o.name.startswith("base_watch_post"))]; lo.update({"coil_" + q: [bpy.data.objects["base_coil_" + q]] for q in "lrm"}); pg = page(); PL = plan_launcher(list(lo), pg); BODY = set(pg("launcher")) | {"winch_line_pack", "launch_pin_gate_r"}; BODY &= set(lo)
+    L = D.Launcher(SH.DATA); J = wd.m.joints(1.0); J.pop("rover"); L.set(J); lo = {k: [o] for k, o in L.O.items()}; import film_launch; wt = film_launch.Watch(L.root); lo["watch"] = [wt.o, next(o for o in L.root.children if o.name.startswith("base_watch_post"))]; lo.update({"coil_" + q: [bpy.data.objects["base_coil_" + q]] for q in "lrm"}); pg = page(); lo.update(S.extra(L, lo) if hasattr(S, "extra") else {}); PL = plan_launcher(list(lo), pg); BODY = set(pg("launcher")) | {"winch_line_pack", "launch_pin_gate_r"}; BODY &= set(lo)
     seat = D.mat(D.T(OFF + V3(0, 0, HIGH * 1000)) @ wd.m.dart(1.0)); down = Matrix.Translation((0, 0, -HIGH)) @ seat
     rq_ = FI.clean_rope(wd.m.rope(1.0)); ro = D.line_obj("rope", rq_, "LINE", 1.0); FI.growing(ro, FI.along(ro, rq_[0])); ro.parent = L.root
     for nm, plan, have in (("dart", PD, ob), ("launcher", PL, lo)):
@@ -201,16 +208,20 @@ def take(t0):
     # ---- light: the sun of the Moon as before; a soft edge light on the parts only, that comes and goes slowly, and a flash for each click
     DO = [o for v in ob.values() for o in v] + [o for o, *_ in late] + [o for o, _ in scale]; LO = [o for v in lo.values() for o in v]
     rim = E.area("rim_d", (0, 0, 0), (0, 0, 1), 0.35, 1.0, (0.86, 0.92, 1)); FI.only(rim, DO); rim2 = E.area("rim_l", (0, 0, 0), (0, 0, 1), 0.8, 1.0, (0.86, 0.92, 1)); FI.only(rim2, LO); rim.data.use_shadow = rim2.data.use_shadow = False; fl_ = bpy.data.lights.new("flash", "POINT"); fl_.shadow_soft_size = 0.004; flash = bpy.data.objects.new("flash", fl_); link(flash); FI.only(flash, DO + LO)
+    size = bpy.data.objects.new("size", None); link(size); size.matrix_basis = SIZE
+    for o in (d.root, L.root, rim, rim2, flash): o.parent = size                 # from here on everything of the machine is 1 / BIG as large; places stay in its own metres
+    finer(DO + LO, [bpy.data.objects["moon"], rv.body])
     dim = darker([bpy.data.objects["moon"], *new, bpy.data.objects["rocks"], *bpy.data.objects["rocks"].children_recursive, *[o for o in bpy.data.objects if o.name.startswith("rk")], rv.body, *[o for o, _ in rv.wheels]])
     c_ = bpy.context.scene.cycles; c_.denoising_prefilter = "FAST"; c_.denoising_quality = "BALANCED"; c_.adaptive_min_samples = 4; c_.adaptive_threshold = 0.1          # half the time in full HD, no difference to be seen
     # ---- dust: a ring round the rover, and a spurt under each wheel
-    grit = [Ring("ring", (W.ROVER[0] - 0.078, 0.0), (0.33, 0.25), fl, HIT, 16000, 11, v=(0.70, 1.25), size=(0.0006, 0.0023)), Ring("ring2", (W.ROVER[0] - 0.078, 0.0), (0.31, 0.23), fl, HIT + 0.02, 9000, 12, v=(0.2, 0.95), size=(0.0005, 0.0020))] + [Ring(f"spurt{j}{s}", (W.ROVER[0] + x / 1000, s * 0.208), (0.045, 0.032), fl, HIT, 900, 20 + j * 2 + s, v=(0.25, 0.95)) for j, x in enumerate(O2.AXLES) for s in (-1, 1)]
+    grit = S.dust(fl, HIT) if hasattr(S, "dust") else [Ring("ring", (W.ROVER[0] - 0.078, 0.0), (0.33, 0.25), fl, HIT, 16000, 11, v=(0.30, 0.62), size=(0.0006, 0.0023)), Ring("ring2", (W.ROVER[0] - 0.078, 0.0), (0.31, 0.23), fl, HIT + 0.02, 9000, 12, v=(0.1, 0.45), size=(0.0005, 0.0020))] + [Ring(f"spurt{j}{s}", (W.ROVER[0] + x / 1000, s * 0.208), (0.045, 0.032), fl, HIT, 500, 20 + j * 2 + s, v=(0.12, 0.4)) for j, x in enumerate(O2.AXLES) for s in (-1, 1)]
     wh0 = [(o, Vector(c) / 1000, o.matrix_basis.copy()) for o, c in rv.wheels]; root0 = rv.root.matrix_basis.copy(); boss = bpy.data.objects.new("carrier", None); link(boss)
     def place(o, i, t, at):
         """o goes at(t); blurred when it moves"""
         h = 0.25 / FPS; move(o, i, at(t - h), at(t + h), at(t))
-    def machine_at(t): w, b, n = bounce(t); c = Vector((W.ROVER[0], 0, 0)); return Matrix.Translation(c + Vector((0, 0, height(t) + w + b))) @ R("Y", -n) @ Matrix.Translation(-c)
-    def rover_at(t): w, b, n = bounce(t); c = Vector((W.ROVER[0], 0, 0)); return Matrix.Translation(c + Vector((0, 0, w + b))) @ R("Y", -n) @ Matrix.Translation(-c) @ root0
+    def shake(t): w, b, n = bounce(t); c = Vector((W.ROVER[0], 0, 0)); return Matrix.Translation(c + Vector((0, 0, w + b))) @ R("Y", -n) @ Matrix.Translation(-c)
+    def machine_at(t): return SIZE.inverted() @ shake(t) @ SIZE @ Matrix.Translation((0, 0, height(t)))
+    def rover_at(t): return shake(t) @ root0
     hover = lambda t: 0.004 * math.sin(t * 1.1) * soft((FALL - 0.6 - t) / 1.0)
     def L_at(t):
         k = kick(PL, t, 3.2); a = t - DART_IN
@@ -249,17 +260,17 @@ def take(t0):
         place(rv.root, i, t, rover_at)
         for o, c, b in wh0: z = -bounce(t)[1]; o.matrix_basis = Matrix.Translation((0, 0, z)) @ b
         for g in grit: g.set(t)
-        a = camera_at(t); put(cam, Vector(a[:3]), Vector(a[3:6]), a[6], a[7], Vector(a[8:11]))
+        a = camera_at(t); put(cam, Vector(world(a[:3])), Vector(world(a[3:6])), a[6], a[7] * BIG, Vector(world(a[8:11])))
         # light: the Moon goes dark slowly, the parts stay in the sun; before the drop the light comes back
         k = 1 - 0.52 * soft((t - 0.5) / 2.2) * (1 - soft((t - B2 - 9.9) / 1.4)); dim(k)
-        e = soft((t - 0.6) / 2.0) * (1 - soft((t - B2 - 0.2) / 2.0)); c = D_at(t) @ Vector((0.08, 0, 0)); rim.location = c + Vector((-0.10, 0.42, 0.34)); E.look_at(rim, c); rim.data.energy = 7.0 * e + 1e-4; e = soft((t - B2 + 0.5) / 2.0) * (1 - soft((t - B3 + 0.2) / 1.6)); c = Vector((-0.66, 0, 0.62)); rim2.location = c + Vector((-0.35, 0.9, 0.75)); E.look_at(rim2, c); rim2.data.energy = 26.0 * e + 1e-4
+        e = soft((t - 0.6) / 2.0) * (1 - soft((t - B2 - 0.2) / 2.0)); c = D_at(t) @ Vector((0.08, 0, 0)); rim.location = c + Vector((-0.10, 0.42, 0.34)); E.look_at(rim, c); rim.data.energy = 7.0 * SZ ** 2 * e + 1e-4; e = soft((t - B2 + 0.5) / 2.0) * (1 - soft((t - B3 + 0.2) / 1.6)); c = Vector((-0.66, 0, 0.62)); rim2.location = c + Vector((-0.35, 0.9, 0.75)); E.look_at(rim2, c); rim2.data.energy = 26.0 * SZ ** 2 * e + 1e-4
         fr.glint = None; best = 0.0
         for q in IT + [Dart_]:
             s = shine(t, q)
             if s > best: best = s; w_ = (L_at(t) @ q.c if q.items and q.items[0][0].name.startswith("base") else D_at(t) @ q.c); fr.glint = w_
-        if fr.glint is not None: v = (Vector(camera_at(t)[:3]) - fr.glint); flash.location = fr.glint + v.normalized() * min(0.16, v.length * 0.25) + Vector((0.03, 0, 0.07)); fl_.energy = 0.9 * best * (1 if t < B2 else 1.7)
+        if fr.glint is not None: v = (Vector(camera_at(t)[:3]) - fr.glint); flash.location = fr.glint + v.normalized() * min(0.16, v.length * 0.25) + Vector((0.03, 0, 0.07)); fl_.energy = 0.9 * SZ ** 2 * best * (1 if t < B2 else 1.7)
         else: fl_.energy = 0.0
-        for o in (rim, rim2, flash): o.hide_render = o.data.energy < 0.01                   # a lamp that is off costs no time
+        for o in (rim, rim2, flash): o.hide_render = o.data.energy < 0.002                   # a lamp that is off costs no time
     Dart_ = Part("dart", [], DART_IN, [(1, 0, 0)], big=True); Dart_.items, Dart_.c = [], Vector((0.02, 0, 0.0))
     for q in IT: q.oc, q.done = {}, {}
     def marks(i):
@@ -273,12 +284,12 @@ def take(t0):
         def tip(o): v = FI.verts(o); w_ = v[v[:, 0] > v[:, 0].max() - 0.010]; return np.array(o.matrix_world @ Vector(w_.mean(0)))
         for k, (p, a, b) in LABELS.items():
             if a - 0.01 <= t <= b + 0.5: pts = cloud(allp[p][0], 500); out[k] = tuple(pts.mean(0)) if k not in ("drum", "leg", "springs") else tuple(pts[np.argsort(np.linalg.norm(pts - pts.mean(0), axis=1))[0]]); ends(k, pts)
-        if "frame" in out: out["frame"] = tuple(D_at(t) @ Vector((0.112, 0.0170, 0.001)))
+        if "frame" in out: out["frame"] = tuple(world(D_at(t) @ Vector((0.112, 0.0170, 0.001))))
         if "drills" in out: out["drills"] = tuple(tip(ob["d:drill_leg_L_auger"][0]))
         if 5.9 <= t <= 10.3: pts = cloud(ob["d:drill_leg_L_auger"][0]); ends("drills2", pts)
         if t < B2 + 0.5: ends("dart", np.vstack([cloud(o, 40) for q in PD if t >= q.click - 0.02 and q.name != "leg" for o, *_ in q.items] or [np.zeros((1, 3))]))
         elif t > B2 + 1: ends("machine", np.vstack([cloud(o, 40) for q in PL if t >= q.click - 0.02 for o, *_ in q.items] + ([cloud(o, 40) for v in ob.values() for o in v] if t >= DART_IN else []) + ([cloud(rv.body, 100)] if t > B3 else [])))
-        if fr.glint is not None: out["glint"] = tuple(fr.glint)
+        if fr.glint is not None: out["glint"] = tuple(world(fr.glint))
         return out
     fr.marks = marks; fr.IT, fr.PD, fr.PL, fr.seat = IT, PD, PL, seat; return fr
 
@@ -300,24 +311,36 @@ def darker(objs):
     return dim
 
 
+def finer(objs, keep):
+    """bevel and bump of the materials are lengths in the world: smaller by the same factor, so that the parts look exactly as before"""
+    no = {m for o in keep for m in o.data.materials}; seen_ = set()
+    for m in {m for o in objs if o.type in ("MESH", "CURVE") for m in o.data.materials if m} - no:
+        for n in m.node_tree.nodes:
+            q = n.inputs["Radius"] if n.type == "BEVEL" else n.inputs["Distance"] if n.type == "BUMP" else None
+            if q is None: continue
+            if q.links: x = m.node_tree.nodes.new("ShaderNodeMath"); x.operation = "MULTIPLY"; x.inputs[1].default_value = SZ; m.node_tree.links.new(q.links[0].from_socket, x.inputs[0]); m.node_tree.links.new(x.outputs[0], q)
+            else: q.default_value *= SZ
+
+
 def centre(o, M_): b = np.array(o.bound_box); return M_ @ Vector((b.min(0) + b.max(0)) / 2)
 
 
 class Ring(Grit):
     """dust that is pushed out all round by the hit: every grain on its own free arc"""
     def __init__(s, name, c, half, floor, t0, n, seed, v=(0.15, 0.95), size=(0.0007, 0.0030)):
-        Grit.__init__(s, name, (*c, 0.004), n=n, t0=t0, long=0.05, size=size, seed=seed, col="#98948d"); q = np.random.default_rng(seed + 100); a = q.uniform(0, 6.283, n); e = np.c_[np.cos(a), np.sin(a)]; r = q.uniform(0.85, 1.1, n)[:, None]; s.p[:, :2] = np.array(c) + e * np.array(half) * r; s.p[:, 2] = floor(s.p[:, 0], s.p[:, 1]) + 0.001; w = v[0] + (v[1] - v[0]) * q.random(n) ** 1.7; k = np.radians(q.normal(38, 7, n)); s.v = np.c_[e * (w * np.cos(k))[:, None], np.abs(w * np.sin(k))]; s.end[:] = 1e9
+        Grit.__init__(s, name, (*c, 0.004), n=n, g=G0 * SZ, t0=t0, long=0.05, size=size, seed=seed, col="#98948d"); q = np.random.default_rng(seed + 100); a = q.uniform(0, 6.283, n); e = np.c_[np.cos(a), np.sin(a)]; r = q.uniform(0.85, 1.1, n)[:, None]; s.p[:, :2] = np.array(c) + e * np.array(half) * r; s.p[:, 2] = floor(s.p[:, 0], s.p[:, 1]) + 0.001; w = v[0] + (v[1] - v[0]) * q.random(n) ** 1.7; k = np.radians(q.normal(38, 7, n)); s.v = np.c_[e * (w * np.cos(k))[:, None], np.abs(w * np.sin(k))]; s.end[:] = 1e9
         for a in np.arange(1 / 60, 6, 1 / 60):
             x = s._free(np.full(n, a)); hit = (s.end > 1e8) & (x[:, 2] < floor(x[:, 0], x[:, 1]) + s.z * 0.4); s.end[hit] = a
 
 
-@shot("bu1_dart", spp=8, noise=0.1)
-def bu1_dart(o): return take(B1)
+@shot("bu1b_dart", spp=8, noise=0.1)
+def bu1b_dart(o): return take(B1)
 
 
-@shot("bu2_launcher", spp=8, noise=0.1)
-def bu2_launcher(o): return take(B2)
-
-
-@shot("bu3_drop", spp=10, noise=0.1)
-def bu3_drop(o): return take(B3)
+# these two belong to BASE (film_base.py): only a stand-in until his are there
+if "bu2b_launcher" not in film.SHOTS:
+    @shot("bu2b_launcher", spp=8, noise=0.1)
+    def bu2b_launcher(o): return take(B2)
+if "bu3b_drop" not in film.SHOTS:
+    @shot("bu3b_drop", spp=10, noise=0.1)
+    def bu3b_drop(o): return take(B3)

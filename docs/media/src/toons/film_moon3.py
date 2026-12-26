@@ -264,7 +264,8 @@ class Take:
         else:
             P = s.rope.at; b, a0, a1 = P(T_), P(T_ - h), P(T_ + h); g = tremble(T_)
             if g > 0.05: n = np.arange(len(b)); hk = max(k for _, g0, g1, k in s.an.grips if g0 <= T_ < g1); w = (np.sin(np.pi * np.clip(n / hk, 0, 1)) * (n < hk) * 0.0065 * g)[:, None] * np.array([[0, 0.5, 1.0]]); a0, a1 = a0 - w, a1 + w
-            if 109.5 < i < 160.5:                                 # the loose end leaves the picture below: nothing of it may stand up into the picture again
+            if 107.5 < i < 110.5: b, a0, a1 = b[:102], a0[:102], a1[:102]        # the last two points would stand up at the lower edge; the rest lies flat and sinks out of the picture
+            if 110.5 < i < 160.5:                                 # the loose end leaves the picture below: nothing of it may stand up into the picture again
                 p_, q_, l_ = s.eye.at(T_); h0 = [k for _, g0, g1, k in s.an.grips if g1 == F.LET_GO][-1]; v_ = np.array([q_.inverted() @ (Vector(x) - p_) for x in b]); y_ = 0.5 - v_[:, 1] / np.minimum(v_[:, 2], -1e-3) * -1 * l_ / 20.25; out = np.where((np.arange(len(b)) > min(h0, len(b) - 5)) & (y_ > 1.03))[0]
                 if len(out): b, a0, a1 = b[:out[0] + 1], a0[:out[0] + 1], a1[:out[0] + 1]
             F.cord2("rope", b, i, a0, a1)

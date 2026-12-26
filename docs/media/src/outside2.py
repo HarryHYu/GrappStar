@@ -8,8 +8,10 @@ from gs_mats import M, N, srgb
 from gs_models import obj, mesh, tube
 from mission import T, Rot
 
-MIDY, TRACK, R_, AXLES = 68.0, 208.0, 72.0, (-268.0, -88.0, 92.0)  # its middle beside the launcher's main shaft, half the track, wheel radius, places of the axles
-SINK, DECK = 7.0, 142.0                                           # the wheels stand this deep in the loose soil; the deck above the lowest point of the wheels (site_sources/scene/src/rover.js: DECK)
+BIG = float(os.environ.get("GS_ROVER", "1"))                      # how many times bigger the stand-in rover is (1: 0.5 m long as on the website; second version of the project film: 2.4). It grows backwards and down from the front edge of its deck, the launcher stays at the front
+FRONT = 158.0; _bx = lambda x: FRONT - BIG * (FRONT - x)
+MIDY, TRACK, R_, AXLES = 68.0, 208.0 * BIG, 72.0 * BIG, tuple(_bx(q) for q in (-268.0, -88.0, 92.0))  # its middle beside the launcher's main shaft, half the track, wheel radius, places of the axles
+SINK, DECK = 7.0 * math.sqrt(BIG), 142.0 * BIG                    # the wheels stand this deep in the loose soil; the deck above the lowest point of the wheels (site_sources/scene/src/rover.js: DECK)
 LIFT = DECK - SINK                                                # so much higher than on the ground stands the launcher (mm)
 
 
@@ -126,8 +128,8 @@ class Rover:
             z0, z1 = sorted((y + sd * 146, y + sd * 160))
             for x0, h0, x1, h1 in ((-268, 110, -88, 86), (-88, 86, 92, 110)):
                 l = math.hypot(x1 - x0, h1 - h0); u, v = (x1 - x0) / l * 8, (h1 - h0) / l * 8; _prism(b, [(x0 - v, h0 + u), (x0 + v, h0 - u), (x1 + v, h1 - u), (x1 - v, h1 + u)], z0, z1, Q, 2.0)
-            for x in AXLES: _prism(b, [(x - 10, 58), (x + 10, 58), (x + 10, 118), (x - 10, 118)], z0, z1, Q, 2.0); b.cyl((x, y + sd * 146, R_), (x, y + sd * 192, R_), 10, Q)
-        s.body = b.make("rover_body", col, s.root); s.wheels = []; w = 26.0
+            for x in (-268.0, -88.0, 92.0): _prism(b, [(x - 10, 58), (x + 10, 58), (x + 10, 118), (x - 10, 118)], z0, z1, Q, 2.0); b.cyl((x, y + sd * 146, R_ / BIG), (x, y + sd * 192, R_ / BIG), 10, Q)
+        s.body = b.make("rover_body", col, s.root); s.body.matrix_basis = D.mat(T((FRONT, MIDY, 0)) @ np.diag([BIG, BIG, BIG, 1.0]) @ T((-FRONT, -MIDY, 0))); s.wheels = []; w = 26.0; r0 = R_ / BIG
         prof = np.array([(48, -w + 4), (50, -w), (60, -w), (65.5, -w + 3), (68, -w + 8), (68, w - 8), (65.5, w - 3), (60, w), (50, w), (48, w - 4), (46, 4), (46, -4), (48, -w + 4)]); seg = 56; t = np.arange(seg) / seg * 2 * math.pi
         V = np.array([(q * math.cos(a), h, q * math.sin(a)) for a in t for q, h in prof]); m = len(prof); F = [[i * m + j, i * m + j + 1, ((i + 1) % seg) * m + j + 1, ((i + 1) % seg) * m + j] for i in range(seg) for j in range(m - 1)]
         for sd in (-1, 1):
@@ -135,13 +137,13 @@ class Rover:
                 b = D.Build(); b._add(V, F, Y); b.cyl((0, -17, 0), (0, 17, 0), 15, Q)
                 for i in range(6): c = np.array([math.cos(i * math.pi / 3), 0, math.sin(i * math.pi / 3)]); bb = D.Build(); bb.box((12, -7, -4.8), (49, 7, 4.8), Q, 1.0); vv = np.vstack(bb.v) @ np.array([[c[0], 0, c[2]], [0, 1, 0], [-c[2], 0, c[0]]]); b._add(vv, bb.f, Q)
                 for i in range(20):
-                    a = (i + 0.5) / 20 * 2 * math.pi; c = (math.cos(a), math.sin(a)); bb = D.Build(); bb.box((65.5, -w + 1, -3.0), (R_, w - 1, 3.0), Y, 0.8, 1); vv = np.vstack(bb.v) @ np.array([[c[0], 0, c[1]], [0, 1, 0], [-c[1], 0, c[0]]]); b._add(vv, bb.f, Y)
+                    a = (i + 0.5) / 20 * 2 * math.pi; c = (math.cos(a), math.sin(a)); bb = D.Build(); bb.box((65.5, -w + 1, -3.0), (r0, w - 1, 3.0), Y, 0.8, 1); vv = np.vstack(bb.v) @ np.array([[c[0], 0, c[1]], [0, 1, 0], [-c[1], 0, c[0]]]); b._add(vv, bb.f, Y)
                 o = b.make("rover_wheel", col, s.root); s.wheels.append((o, (x, y + sd * TRACK, R_)))
         s.set(np.zeros(3), 0.0)
     def set(s, p, rolled, back=0.0):
         """p: place of x = 0 on the ground (mm), rolled: way since the start (mm)"""
         s.root.matrix_basis = D.mat(T((p[0], p[1], p[2] - SINK)))
-        for i, (o, c) in enumerate(s.wheels): o.matrix_basis = D.mat(T(c) @ Rot((0, 1, 0), math.degrees(rolled / R_) + 23.0 * i))
+        for i, (o, c) in enumerate(s.wheels): o.matrix_basis = D.mat(T(c) @ Rot((0, 1, 0), math.degrees(rolled / R_) + 23.0 * i) @ np.diag([BIG, BIG, BIG, 1.0]))
 
 
 # ---------------------------------------------------------------------------------------------- ground under the rover
@@ -154,10 +156,10 @@ class Bank(E.Field):
 
 def track_z(f, x, y, px, py, front, rough=0.55, parts=False):
     """the field's height with two pressed tracks (metres). px, py: the rover's place, front: the tracks end here"""
-    lie = f.lie(x, y) if hasattr(f, "lie") else 0.0; h = f.z(x, y) - lie; d = np.maximum(np.maximum(px - 0.50 - x, x - px - 0.95), np.abs(y - py) - 0.30); w = np.clip(1 - d / 0.25, 0, 1); h = h * (1 - (1 - rough) * w * w * (3 - 2 * w)); n = f._s(f.b, x, y, f.dx)
+    lie = f.lie(x, y) if hasattr(f, "lie") else 0.0; h = f.z(x, y) - lie; d = np.maximum(np.maximum(px - 0.50 * BIG - x, x - px - 0.95), np.abs(y - py) - 0.30 * BIG); w = np.clip(1 - d / 0.25, 0, 1); h = h * (1 - (1 - rough) * w * w * (3 - 2 * w)); n = f._s(f.b, x, y, f.dx)
     e, g = np.clip((front - x) / 0.03, 0, 1), h
     for sd in (-1, 1):
-        q = np.abs(y - py - sd * TRACK / 1000); u = np.clip((0.036 - q) / 0.012, 0, 1); u = u * u * (3 - 2 * u); z = -SINK / 1000 + 0.0016 * np.sin(x * 2 * math.pi / 0.0226) + 0.0008 * n; g = g * (1 - u) + z * u + 0.0075 * np.exp(-((q - 0.043) / 0.010) ** 2) * (0.7 + 0.5 * n)
+        q = np.abs(y - py - sd * TRACK / 1000); u = np.clip((0.036 * BIG - q) / 0.012, 0, 1); u = u * u * (3 - 2 * u); z = -SINK / 1000 + 0.0016 * math.sqrt(BIG) * np.sin(x * 2 * math.pi / (0.0226 * BIG)) + 0.0008 * n; g = g * (1 - u) + z * u + 0.0075 * math.sqrt(BIG) * np.exp(-((q - 0.036 * BIG - 0.007) / 0.010) ** 2) * (0.7 + 0.5 * n)
     return (h + lie, g + lie) if parts else h + (g - h) * e + lie
 
 
@@ -167,8 +169,8 @@ def soft_ground(f, px, py, front, x0, x1, half=0.50, step=0.004, clods=9000, see
     x, y = np.arange(x0, x1, step), np.arange(py - half, py + half, step); gx, gy = np.meshgrid(x, y); i = np.clip(np.searchsorted(X, gx) - 1, 0, n - 2); j = np.clip(np.searchsorted(Yv, gy) - 1, 0, len(Yv) - 2); a, b = (gx - X[i]) / (X[i + 1] - X[i]), (gy - Yv[j]) / (Yv[j + 1] - Yv[j])
     co = (Z[j, i] * (1 - a) + Z[j, i + 1] * a) * (1 - b) + (Z[j + 1, i] * (1 - a) + Z[j + 1, i + 1] * a) * b; e = np.minimum(np.minimum(gx - x0, x1 - gx), np.minimum(gy - py + half, py + half - gy)); w = np.clip(e / 0.14, 0, 1); w = w * w * (3 - 2 * w); fa, fb = track_z(f, gx, gy, px, py, front, parts=True); h = co + (0.0015 if not tuck else -0.009 + 0.0105 * np.clip(e / 0.05, 0, 1)) + (fa - co) * w; dz = (fb - fa) * w
     t_ = 0.05 if tuck else 0.0; ix = np.array([0 < k < n - 1 and X[k - 1] >= x0 + t_ and X[k + 1] <= x1 - t_ for k in range(n)]); iy = np.array([0 < k < len(Yv) - 1 and Yv[k - 1] >= py - half + t_ and Yv[k + 1] <= py + half - t_ for k in range(len(Yv))]); Z = Z.copy(); Z[np.ix_(iy, ix)] -= 0.09; v[:, 2] = Z.ravel(); g.data.vertices.foreach_set("co", v.astype(np.float32).ravel()); g.data.update()
-    m, k = len(x), len(y); q = np.arange(k - 1)[:, None] * m + np.arange(m - 1)[None]; me = mesh("ground2", np.c_[gx.ravel(), gy.ravel(), (h + dz * np.clip((front - gx) / 0.03, 0, 1)).ravel()], np.stack([q, q + 1, q + m + 1, q + m], -1).reshape(-1, 4), g.data.materials[0], smooth=0); me.shade_smooth(); t = sum(np.exp(-((np.abs(gy - py - s * TRACK / 1000)) / 0.03) ** 2) for s in (-1, 1)) * (gx < front); me.attributes.new("moist", "FLOAT", "POINT").data.foreach_set("value", (0.55 * t).ravel().astype(np.float32)); go = obj("ground2", me, "ENV")
-    r = np.random.default_rng(seed); u = r.random(clods); p = -1.8; sz = (0.0022 ** p + u * (0.013 ** p - 0.0022 ** p)) ** (1 / p); a, b = r.uniform(x0 + 0.05, x1 - 0.05, clods), r.uniform(py - half + 0.05, py + half - 0.05, clods); q = np.minimum(np.abs(b - py - TRACK / 1000), np.abs(b - py + TRACK / 1000)); keep = ~((q < 0.030) & (a < front + 0.02) & (sz > 0.003)); a, b, sz = a[keep], b[keep], sz[keep]
+    m, k = len(x), len(y); q = np.arange(k - 1)[:, None] * m + np.arange(m - 1)[None]; me = mesh("ground2", np.c_[gx.ravel(), gy.ravel(), (h + dz * np.clip((front - gx) / 0.03, 0, 1)).ravel()], np.stack([q, q + 1, q + m + 1, q + m], -1).reshape(-1, 4), g.data.materials[0], smooth=0); me.shade_smooth(); t = sum(np.exp(-((np.abs(gy - py - s * TRACK / 1000)) / (0.03 * BIG)) ** 2) for s in (-1, 1)) * (gx < front); me.attributes.new("moist", "FLOAT", "POINT").data.foreach_set("value", (0.55 * t).ravel().astype(np.float32)); go = obj("ground2", me, "ENV")
+    r = np.random.default_rng(seed); u = r.random(clods); p = -1.8; sz = (0.0022 ** p + u * (0.013 ** p - 0.0022 ** p)) ** (1 / p); a, b = r.uniform(x0 + 0.05, x1 - 0.05, clods), r.uniform(py - half + 0.05, py + half - 0.05, clods); q = np.minimum(np.abs(b - py - TRACK / 1000), np.abs(b - py + TRACK / 1000)); keep = ~((q < 0.030 * BIG) & (a < front + 0.02) & (sz > 0.003)); a, b, sz = a[keep], b[keep], sz[keep]
     s2 = []; sm = E.soil_mat("crumb2", True)
     for i in range(8): vv, ff = E.ico(2, 170 + i, 0.24, 0.72); s2.append(obj("e", mesh("e", vv, ff, sm, smooth=0), "ENV")); s2[-1].data.shade_smooth()
     E.scatter("clods2", s2, np.c_[a, b, track_z(f, a, b, px, py, front) + sz * r.uniform(-0.2, 0.4, len(a))], r.uniform(0, 6.283, (len(a), 3)) * [0.12, 0.12, 1], sz, r.integers(0, 8, len(a)))
@@ -326,4 +328,4 @@ class Higher:
         r = s.m.rope(t); q = r + [0, 0, LIFT]; b = (s.dart(t) @ s.END)[:3]; a = math.atan2(q[33, 2] - b[2], b[0] - q[33, 0]); k = s.m.rope(float(np.interp(a, s.ang, s.ta))) if a < s.ang[-1] else r; k = k if a < s.ang[-1] else s.m.rope(float(s.ta[-1])); dx = s.m.joints(t)["rover"] - s.m.joints(float(s.ta[-1]))["rover"]; q[25:34] = k[25:34] + [dx, 0, LIFT]; u = np.linspace(0, 1, len(q) - 33)[:, None]; q[33:] = q[33] * (1 - u) + b * u; return q
 
 
-def write_json(path): json.dump(dict(what="stand-in rover of the films, same as site_sources/scene/src/rover.js; millimetres, x forward, 0 is under the launcher's main shaft", deck=DECK, deck_x=[-344, 158], deck_y=[MIDY - 158, MIDY + 158], body_x=[-352, 196], wheel_radius=R_, wheel_width=52, axles=AXLES, half_track=TRACK, middle_y=MIDY), open(path, "w"), indent=1)
+def write_json(path): json.dump(dict(what="stand-in rover of the films, same as site_sources/scene/src/rover.js; millimetres, x forward, 0 is under the launcher's main shaft", deck=DECK, deck_x=[_bx(-344), 158], deck_y=[MIDY - 158 * BIG, MIDY + 158 * BIG], body_x=[_bx(-352), _bx(196)], wheel_radius=R_, wheel_width=52 * BIG, axles=AXLES, half_track=TRACK, middle_y=MIDY), open(path, "w"), indent=1)

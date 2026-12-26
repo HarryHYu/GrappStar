@@ -101,7 +101,7 @@ def rough(out, sound=None, w=640, h=360):
     v = write(out + ".v.mp4", w, h, 22, "veryfast"); f = ImageFont.truetype(FONT, 22); s = ImageFont.truetype(FONT, 12); last = None; eye = {b: a for a, b in EYES}
     for k, sec in TL.ORDER:
         p = os.path.join(PARTS, f"preview_{k}.mp4"); d = os.path.join(OUT, k + ".mp4"); N = TL.pictures(k); q = [np.array(x) for x in read(d, w, h, True)] if os.path.exists(d) else []; done = len(q) == N      # the finished shot, or else its preview
-        if not done: q = [np.array(x) for x in read(p, w, h)] if os.path.exists(p) else []
+        if not done: q = [np.array(x) for x in read(p, w, h, True)] if os.path.exists(p) else []
         if not q: im = Image.new("RGB", (w, h), (70, 70, 74)); ImageDraw.Draw(im).text((w / 2, h / 2), k + "  is not there yet", font=f, anchor="mm", fill=(230, 230, 230)); q = [np.asarray(im)]
         q = (q + [q[-1]] * N)[:N]
         for i, x in enumerate(q):

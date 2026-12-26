@@ -145,7 +145,7 @@ def ea1b_stuck(t, im, m): return text(im, "First it has to work here.", 0.045, 0
 
 
 def ea3b_shot(t, im, m):
-    im = text(im, "Springs: 14.8 J, as much energy as\na cricket ball at 50 km/h", 0.045, 0.135, 54, seen(t, 0.4, 4.55)); return text(im, "The dart leaves at 26 km/h,\nby our sums", 0.045, 0.135, 54, seen(t, 6.4, 9.3))
+    im = text(im, "Springs: 14.8 J, like\na cricket ball at 50 km/h", 0.045, 0.135, 54, seen(t, 0.4, 5.0)); return text(im, "7.2 m/s (26 km/h)", 0.045, 0.105, 62, seen(t, 6.4, 9.3))
 
 
 def pull_b(t):
@@ -168,6 +168,6 @@ def far_end(im, t, m):
 
 def ea7b_pull(t, im, m):
     im = far_end(im, t, m)
-    im = text(im, "Pull: up to 4 kg, by our sums", 0.045, 0.105, 54, seen(t, TAUT_B - 0.2, 5.8)); im = text(im, "The wheels do most, the rope adds the rest.", 0.045, 0.105, 54, seen(t, 6.0, 9.4)); a = ease((t - TAUT_B + 0.35) / 0.3) * ease((9.75 - t) / 0.3); k = pull_b(t); im = text(im, "%.1f kg" % k, 0.045, 0.200, 76, a)
+    im = text(im, "Pull: up to 4 kg, by our sums", 0.045, 0.105, 54, seen(t, TAUT_B - 0.2, 5.8)); im = text(im, "The wheels do most of the work.", 0.045, 0.105, 54, seen(t, 6.0, 9.4)); a = ease((t - TAUT_B + 0.35) / 0.3) * ease((9.75 - t) / 0.3); k = pull_b(t); im = text(im, "%.1f kg" % k, 0.045, 0.200, 76, a)
     def bar(d, q): x0, x1, y = 1920 * 0.045, 1920 * 0.045 + 300, 1080 * 0.262; d.rounded_rectangle([x0 * q, y * q, x1 * q, (y + 16) * q], 8 * q, fill=(18, 20, 24, 170)); d.rounded_rectangle([x0 * q, y * q, (x0 + max(16, 300 * min(k / 4.2, 1))) * q, (y + 16) * q], 8 * q, fill=(255, 122, 26, 255))
     return layer(im, bar, a) if a > 0.01 else im

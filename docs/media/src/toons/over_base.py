@@ -12,7 +12,8 @@ L = {k: (B2 + a, B2 + b, h, s, x, y) for k, (a, b, h, s, x, y) in dict(
     motor=(9.0, 11.55, "Motor", "from a car's wipers", 0.76, 0.82), gears=(9.15, 11.55, "Gears", "pull the springs, then the rope", 0.045, 0.12), drum=(9.3, 11.55, "Rope drum", "9 metres of rope", 0.045, 0.82),
     computer=(13.15, 15.7, "Main computer", "runs everything", 0.045, 0.12), control=(13.25, 15.7, "Control board", "commands the motor", 0.745, 0.86),
     driver=(13.35, 15.7, "Motor driver", "power for the motor", 0.295, 0.12), fuse=(13.2, 15.35, "Fuse", "protects the motor", 0.545, 0.12), sensor=(13.3, 15.35, "Sensor board", "current and battery", 0.772, 0.12), receiver=(13.45, 15.7, "Video receiver", "gets the dart's video", 0.045, 0.865),
-    watch=(16.6, 19.0, "Camera", "looks ahead", 0.045, 0.14), battery=(16.65, 19.0, "Battery", "12 volts", 0.76, 0.845)).items()}
+    watch=(16.6, 19.0, "Camera", "looks ahead", 0.045, 0.14), battery=(16.65, 19.0, "Battery", "12 volts", 0.76, 0.86), switch=(16.7, 19.0, "Contact switch", "feels that the dart sits right", 0.575, 0.14),
+    power=(16.75, 19.0, "Power cables", "from the battery", 0.76, 0.68), video=(16.8, 19.0, "Video cable", "from the receiver", 0.045, 0.70)).items()}
 
 
 def box(k, W, H):
@@ -43,6 +44,7 @@ def draw(t, im, m):
         s = max([B.shine(t, p) for p in draw.q] or [0])
         if s > 0.02 and m["glint"][2] > 0: im = O.glint(im, m["glint"][0], m["glint"][1], s)
     for k in L: im = label(im, k, t, m)
+    im = O.tag(im, "THE LAUNCHER", soft((t - B2 - 1.2) / 0.4) * (1 - soft((t - B3) / 0.25)))
     old = O.B3; O.B3 = B3
     try: return O.title(im, t)
     finally: O.B3 = old

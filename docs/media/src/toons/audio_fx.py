@@ -516,9 +516,10 @@ def slab(sec, v, r):
 
 # ------------------------------------------------------------------------------------------------ second version of the film
 @fx(-21, 1.0, True)
-def man(sec, v, r, say="hm", helmet=False, **k):
+def man(sec, v, r, say="hm", helmet=False, long=None, **k):
     """his voice (audio_voice.py): say = which sound. On the Moon it always comes from inside his helmet"""
     import audio_voice as V
+    if long: k["sec"] = long
     x = V.VOICE[say](r, **k); x = in_helmet(np.r_[x, np.zeros(1500)]) if helmet else x; return L.place(x, 0), 0.0
 
 
@@ -536,9 +537,10 @@ def rise(sec, v, r):
 
 
 @fx(-15)
-def pulse(sec, v, r, f=98.0):
-    """one wave runs along the rope to the dart: the line is plucked and hums higher as it arrives; the dart is held back for a moment"""
-    n, t = T(0.75); q = f * (1 + 0.5 * np.minimum(t / 0.30, 1) ** 1.5) * (1 + 0.02 * np.sin(2 * np.pi * 21 * t) * np.exp(-t / 0.3)); ph = 2 * np.pi * np.cumsum(q) / SR; x = sum(np.sin(k * ph + 0.6 * k) / k ** 0.65 * np.exp(-t * (3.2 + 0.9 * k)) for k in range(1, 15)) * np.minimum(1, t / 0.003); w = tvnoise(n, r, lambda F, s: hump(F, 700 + 1500 * np.minimum(s / 0.3, 1), 9, 9)) * np.exp(-((t - 0.16) / 0.10) ** 2); return L.place(one((x, 0, 1.0), (w, 0, 0.30), (thump(120, 0.12, r, 0.2), 0, 0.35)), np.interp(t, [0, 0.35], [-0.7, 0.6])), 0.0
+def pulse(sec, v, r, f=98.0, way=1.1):
+    """the rope is plucked at the rover, one wave runs along it for `way` seconds, its hum climbs; when it arrives the dart is held back with a small jerk"""
+    n, t = T(way + 0.7); u = np.minimum(t / way, 1); q = f * (1 + 0.6 * u ** 1.5) * (1 + 0.02 * np.sin(2 * np.pi * 21 * t) * np.exp(-t / 0.3)); ph = 2 * np.pi * np.cumsum(q) / SR; e = (0.30 + 0.70 * np.exp(-t / 0.22)) * np.where(t < way, 1, np.exp(-(t - way) / 0.05)); x = sum(np.sin(k * ph + 0.6 * k) / k ** 0.75 * np.exp(-t * 0.35 * k) for k in range(1, 15)) * np.minimum(1, t / 0.003) * e; w = tvnoise(n, r, lambda F, s: hump(F, 500 + 1500 * np.minimum(s / way, 1), 10, 10)) * u ** 1.5 * np.where(t < way, 1, np.exp(-(t - way) / 0.04))
+    h, a = T(0.55); ph = 2 * np.pi * np.cumsum(1.6 * f * (1 + 0.35 * np.exp(-a / 0.05))) / SR; y = sum(np.sin(k * ph) / k ** 0.65 * np.exp(-a * (5 + 1.6 * k)) for k in range(1, 13)) * np.minimum(1, a / 0.002); return L.place(one((x, 0, 0.85), (w, 0, 0.22), (thump(120, 0.10, r, 0.2), 0, 0.25), (y, way, 1.0), (thump(150, 0.12, r, 0.3), way, 0.45)), np.interp(np.arange(max(n, int(way * SR) + h)) / SR, [0, way], [-0.7, 0.6])), 0.0
 
 
 @fx(-27, 2.5)

@@ -40,7 +40,7 @@ def effect(job):
     shot, k, (t, name, strength, side, *o), hush = job; o = dict(o[0]) if o else {}; t0 = at(shot, t); sec = o.pop("sec", None); fade = o.pop("fade", None); until = o.pop("until", None)
     if until: sec = at(*until) - t0
     if fade: sec = (sec or F.FX[name][2]) + 0.02
-    if name == "man" and shot in MOON: o["helmet"] = True
+    if name == "man": o.update({"helmet": True} if shot in MOON else {}); o.update({"long": sec} if sec else {})          # how long he speaks is his own business
     X, lead = F.make(name, strength, sec, rng("cue", shot, name, k), **o)
     if side: m = X.mean(1); p = np.clip(side, -1, 1); w = max(0.0, 1 - 2.0 * abs(p)); X = X * w + (1 - w) * L.place(m, p) * 2 ** 0.5          # from half way on it is one point in the picture
     if fade: n = min(len(X), int(sec * SR)); X = X[:n]; e = np.minimum(1, np.minimum(np.arange(n) / (fade[0] * SR), np.arange(n)[::-1] / (fade[1] * SR))); X = X * (np.sin(e * np.pi / 2) ** 2)[:, None]

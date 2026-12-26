@@ -125,6 +125,23 @@ def waaah(r, sec=1.4):
 def heh(r):
     """a small ashamed laugh"""
     return say("h:.05:.6 E:.08 h:.05:.6 E:.09 h:.05:.5 at:.08:.7", [(0, 225), (.10, 240), (.24, 215), (.38, 178)], r, effort=.35, rough=.3, breath=.25, slur=.01)
+def cut(x, sec, fade=.012): n = min(int(sec * SR), len(x)); m = int(fade * SR); y = x[:n].copy(); y[-m:] *= np.linspace(1, 0, m); return y
+def aaah(r):
+    """very pleased"""
+    return say("h:.04:.5 a:.26 a:.15:.7", [(0, 205), (.12, 232), (.45, 150)], r, effort=.3, rough=.25, breath=.25, vib=(5, .01))
+def hng_q(r): return say("N:.07 E:.05", [(0, 270), (.12, 330)], r, effort=.6, rough=.4, breath=.15, tail=.02)
+def noo_cut(r):
+    """Noooo! with everything, broken off dead"""
+    return cut(say("n:.07 o:.13 O:.48", [(0, 240), (.12, 390), (.35, 470), (.68, 500)], r, effort=[(0, .7), (.3, 1)], rough=[(0, .4), (.6, .6)], breath=.2, vib=(6.5, .02), jaw=1.05), .58)
+def noo_slow(r):
+    """the same, while time nearly stands still: deep and long"""
+    return cut(L.resample(noo_cut(r), 2.6)[int(.25 * SR):], .42, .03)
+def ooh_slow(r, sec=2.0):
+    """slow motion: a very deep stretched Oooohhh that slides up"""
+    x = say(f"u:{.3 * sec / 2.6:.2f} o:{.4 * sec / 2.6:.2f} O:{.3 * sec / 2.6:.2f}", [(0, 170), (.4 * sec / 2.6, 190), (sec / 2.6, 330)], r, effort=[(0, .5), (sec / 2.6, .9)], rough=.5, breath=.25, vib=(9, .03), tail=.03); return cut(L.resample(x, 2.6), sec, .05)
+def scream_past(r, sec=1.3, at=.21):
+    """he comes at us screaming, passes at `at` seconds, then the note drops and he gets small behind us"""
+    t = np.linspace(0, sec + .1, 60); f = np.interp(t, [0, .10, .5, sec], [560, 640, 590, 420]); d = 1.16 - .34 / (1 + np.exp(-(t - at) / .035)); x = say(f"A:.55 a:{sec - .55:.2f}", list(zip(t, f * d)), r, effort=[(0, 1), (sec, .7)], rough=[(0, .7), (.4, .45), (sec, .4)], breath=.25, vib=(7, .025), jaw=1.05, slur=.10); u = np.arange(len(x)) / SR; g = np.where(u < at, .45 + .55 * (u / at) ** 2, 1 / (1 + (np.maximum(u - at, 0) / .20) ** 1.7)); return x * g
 def noooo_c(r):
     """en4b: Noooo! and then scream c, all the way out"""
     a = say("n:.08 o:.15 O:.55", [(0, 210), (.15, 350), (.5, 430), (.78, 480)], r, effort=[(0, .6), (.4, 1)], rough=[(0, .3), (.7, .6)], breath=.18, vib=(6, .025), tail=.03); return join((0, a, .8), (.80, scream_c(r), 1.0))
@@ -172,8 +189,8 @@ def mumble(r, sec=1.6, mood=0.0, base=165.0):
     pit.append((t, base * (0.72 if mood < 0 else 1.55 if mood > 0 else 0.82))); return say(S, pit, r, effort=.32 + .1 * abs(mood), rough=.30 + .25 * (mood < 0), breath=.13, slur=.016)
 
 
-def hum(r, form="1 2", B=1.3, up=-12, pom=True):
-    """he hums our tune, pleased with himself: slides into the notes, takes a breath between the bars, misses a note now and then and mends it, and sings pom pom where a note is left over"""
+def hum(r, form="1 2", B=1.3, up=-12, pom=True, stop=None):
+    """he hums our tune, pleased with himself: slides into the notes, takes a breath between the bars, misses a note now and then and mends it, and sings pom pom where a note is left over. stop: something stops him, in the middle of a note"""
     import audio_tune as M
     b = [int(q) for q in form.split()]; e = B / 6; Q, t = [], 0.0
     for z, q in enumerate(b):
@@ -185,10 +202,10 @@ def hum(r, form="1 2", B=1.3, up=-12, pom=True):
             u += d
         Q.append((t, say(S, pit, r, effort=.30, rough=.16, breath=.13, vib=(5.4, .012), slur=.018, wander=.014, tail=.04), r.uniform(.85, 1.0))); t += B
         if z < len(b) - 1: Q.append((t - .16, gasp(r, .13), .10))
-    return join(*Q)
+    x = join(*Q); return x if stop is None else cut(x, stop)
 
 
-VOICE = dict(hn=hn, mm=mm, heave_ho=heave_ho, oof=oof, rattle=rattle, moan=moan, groan=groan, hup_long=hup_long, uh_oh_slow=uh_oh_slow, visor=visor, waaah=waaah, heh=heh, noooo_c=noooo_c, gasp=gasp, scream_a=scream_a, scream_b=scream_b, scream_c=scream_c, hnng=hnng, noooo=noooo, uh_oh=uh_oh, hup=hup, heave=heave, ho=ho, whoa=whoa, ha=ha, hm=hm, oi=oi, mumble=mumble, hum=hum)
+VOICE = dict(hn=hn, mm=mm, heave_ho=heave_ho, oof=oof, rattle=rattle, moan=moan, groan=groan, hup_long=hup_long, uh_oh_slow=uh_oh_slow, visor=visor, waaah=waaah, heh=heh, noooo_c=noooo_c, aaah=aaah, hng_q=hng_q, noo_cut=noo_cut, noo_slow=noo_slow, ooh_slow=ooh_slow, scream_past=scream_past, push=push, gasp=gasp, scream_a=scream_a, scream_b=scream_b, scream_c=scream_c, hnng=hnng, noooo=noooo, uh_oh=uh_oh, hup=hup, heave=heave, ho=ho, whoa=whoa, ha=ha, hm=hm, oi=oi, mumble=mumble, hum=hum)
 def voice(name, r=None, **k): return VOICE[name](r or rng("voice", name), **k)
 
 

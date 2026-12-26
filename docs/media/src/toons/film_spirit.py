@@ -277,3 +277,82 @@ def en2_back(o):
         dirt = np.array((0.030, 0.021, 0.015), np.float32) * (0.4 + 0.9 * rag[..., None]) * soft((t - S0) / 0.4); a = a * c + dirt * (1 - c)
         lid = 1.0 - 0.93 * max(0, 1 - abs(t - 3.02) / 0.11) - 0.75 * max(0, 1 - abs(t - 3.30) / 0.09); return e.see(a, i, lid=lin(lid), blur=0.007 * (1 - soft((t - 3.05) / 0.5)), specks=0.6, dark=0.25 * (1 - soft((t - S0) / 1.6)))
     return fr
+
+
+# ------------------------------------------------------------------ sp7: from outside
+STILL0, STILL1 = (0.57, 0.71, 0.36, 0.40), O.BOAT                   # place in the picture: middle of the rover, where it touches the ground, its width, the horizon. First and last picture
+KM = 0.2                                                            # one metre in this scene
+
+
+class Grave(Plain):
+    """the plain where it is stuck: only its own two tracks lead there; under the wheels they turn into deep ruts"""
+    def _s(s, g, x, y, dx): return Q.Moon._s(s, g, x, y, dx) * (0.15 if g is s.a else 0.30)
+    def bend(s, x): q = np.maximum(-np.asarray(x, float) - 0.5, 0); return 0.030 * q ** 2 / (1 + 0.10 * q)
+    def z(s, x, y, micro=True):
+        x, y = np.asarray(x, float), np.asarray(y, float); h = Plain.z(s, x, y, micro) - 0.80 * np.clip((np.hypot(x, y) - 1.0) / 6.0, 0, 1) * 0.045 * np.sin(x * 0.9 + 1.3 * np.sin(y * 0.5)) * np.sin(y * 0.7 + 0.8); v = y - s.bend(x); deep = np.clip((x + 0.42) / 0.25, 0, 1); end = np.clip((0.150 - x) / 0.02, 0, 1)
+        for y0, w, D_, cleat in ((0.102, 0.0175, 0.0060, 0.18), (-0.102, 0.0175, 0.0085, 0.0)):                                # the right front wheel was dead since 2006 and was dragged: smooth and deeper
+            d = np.abs(v - y0); e = np.clip((1.10 - d / w) * 4, 0, 1); D2 = D_ + 0.006 * deep; h = h - end * D2 * e * (1 - cleat * (1 - deep) * (0.5 + 0.5 * np.sin(x * 2 * math.pi / 0.021))) + end * (0.30 * D_ + 0.0085 * deep) * np.exp(-((d - w * 1.55) / (w * 0.50)) ** 2)
+        return h
+
+
+def hazy(names, col, far):
+    """things far away sink into the dust of the air"""
+    for m in bpy.data.materials:
+        if m.name.split(".")[0] in names:
+            nt = m.node_tree; N, L = nt.nodes.new, nt.links.new; out = [n for n in nt.nodes if n.type == "OUTPUT_MATERIAL"][0]; a = out.inputs[0].links[0].from_socket; c, e, x, d, p, s = N("ShaderNodeCameraData"), N("ShaderNodeEmission"), N("ShaderNodeMixShader"), N("ShaderNodeMath"), N("ShaderNodeMath"), N("ShaderNodeMath")
+            d.operation, p.operation, s.operation = "DIVIDE", "POWER", "SUBTRACT"; d.inputs[1].default_value = -far; p.inputs[0].default_value = math.e; s.inputs[0].default_value = 1.0; e.inputs[0].default_value = (*col, 1); L(c.outputs["View Distance"], d.inputs[0]); L(d.outputs[0], p.inputs[1]); L(p.outputs[0], s.inputs[1]); L(s.outputs[0], x.inputs[0]); L(a, x.inputs[1]); L(e.outputs[0], x.inputs[2]); L(x.outputs[0], out.inputs[0])
+
+
+def depth(at=0):
+    """how far away everything in the picture is, h x w, in units of the scene; sky = 1e4"""
+    sc = bpy.context.scene; vl = bpy.context.view_layer; m = bpy.data.materials.get("depth")
+    if m is None:
+        m = bpy.data.materials.new("depth"); m.use_nodes = True; nt = m.node_tree; nt.nodes.clear(); c, e, o = (nt.nodes.new(k) for k in ("ShaderNodeCameraData", "ShaderNodeEmission", "ShaderNodeOutputMaterial")); nt.links.new(c.outputs["View Distance"], e.inputs[1]); nt.links.new(e.outputs[0], o.inputs[0])
+    st = sc.render.image_settings; old = (sc.cycles.samples, sc.cycles.use_denoising, st.file_format, st.color_mode, st.color_depth); d = tempfile.mkdtemp(); p = os.path.join(d, "z.exr")
+    vl.material_override = m; sc.cycles.samples = 2; sc.cycles.use_denoising = False; sc.render.film_transparent = True; st.file_format = "OPEN_EXR"; st.color_mode = "RGBA"; st.color_depth = "32"; sc.render.filepath = p; sc.frame_set(at + 10)
+    try: bpy.ops.render.render(write_still=True)
+    finally: vl.material_override = None; sc.cycles.samples, sc.cycles.use_denoising, st.file_format, st.color_mode, st.color_depth = old
+    im = bpy.data.images.load(p); im.colorspace_settings.name = "Non-Color"; w, h = im.size; a = np.empty(w * h * 4, np.float32); im.pixels.foreach_get(a); bpy.data.images.remove(im); os.remove(p); os.rmdir(d); a = a.reshape(h, w, 4)[::-1]; return np.where(a[..., 3] > 0.5, a[..., 0] / np.maximum(a[..., 3], 1e-3), 1e4)
+
+
+@shot("sp7_still", spp=12, blur=False, noise=0.08)
+def sp7_still(o):
+    """dusk, from outside, all recreated: it stands sunk in the sand, small in a huge plain; the camera goes up and away. The last picture has the place and size of the boat in pi1b_stuck"""
+    from film_end import big_rover, rover_head
+    w, h = o["w"], o["h"]; asp = w / h; LENS = 40.0; F_ = LENS / 36; AZ = -65.6; SUN = (AZ + 180 - 15.5, 6.5)
+    m = Grave(23, red=True, hills=0.0, near=(2.2, 1.9), step=0.006); m.cr = [c for c in m.cr if math.hypot(c[0], c[1]) > 5]; m.build(); m.rocks(15000, 14.0, 0.0055, 0.050, 12)
+    for n, c, r in (("rv_white", "#a98d76", 0.9), ("rv_grey", "#80695a", 0.9), ("rv_dark", "#4a3930", 0.95), ("rv_foil", "#9a6c3e", 0.7), ("rv_cell", "#4c3a38", 0.75), ("rv_panel", "#a3836a", 0.95), ("rv_bar", "#8d7565", 0.9), ("rv_eye", "#b9a48f", 0.9)): K.mat(n, c, r, 0.0, vary=0.18, spec=0.12)      # years of dust on everything
+    z0 = float(m.z(0.0, 0.0)); RV = T(0, 0, z0 - 0.150 * KM) @ R("X", 5.5) @ R("Y", 4.0) @ S(KM); big_rover(RV); hd = rover_head(); hd.root.matrix_basis = RV @ T(0.36, 0, 1.33) @ R("Z", -16) @ R("Y", 21)
+    E.world((0.62, 0.52, 0.52), 0.26); l = bpy.data.lights.new("sun", "SUN"); l.energy = 6.0; l.angle = math.radians(0.8); l.color = (1.0, 0.80, 0.62); q = bpy.data.objects.new("sun", l); bpy.context.scene.collection.objects.link(q); d = lambda a, b: Vector((math.cos(math.radians(a)) * math.cos(math.radians(b)), math.sin(math.radians(a)) * math.cos(math.radians(b)), math.sin(math.radians(b)))); sun = d(*SUN); q.rotation_mode = "QUATERNION"; q.rotation_quaternion = (-sun).to_track_quat("-Z", "Y")
+    hazy(("marsrock", "mars"), (0.30, 0.185, 0.135), 26.0); cam = E.camera((0, 0, 1), (1, 0, 1), LENS); cam.data.dof.use_dof = False; cam.data.clip_start = 0.01; W_ = 1.75 * KM                      # how wide the rover looks from there
+    def place(t):
+        """place in the picture -> place of the camera"""
+        u = lin(t / 8.6); u = (soft(u) * 0.55 + u * 0.45) if u < 1 else 1.0; u = u - 0.10 * math.sin(math.pi * u) * (1 - u); a, b = STILL0, STILL1; U, V, H = (a[k] + (b[k] - a[k]) * u for k in (0, 1, 3)); s = a[2] * (b[2] / a[2]) ** u; rise = 0.015 * math.sin(math.pi * u ** 0.8); V, H = V + rise * 0.4, H - rise; tl = lambda v: math.atan((v - 0.5) / (F_ * asp)); D_ = W_ * F_ / s; de = tl(V) - tl(H); az = AZ - 9 * (1 - u); g = Vector((0, 0, z0)); C = g + Vector((math.cos(math.radians(az)) * D_ * math.cos(de), math.sin(math.radians(az)) * D_ * math.cos(de), D_ * math.sin(de)))
+        return C, az + 180 + math.degrees(math.atan((U - 0.5) / F_)), math.degrees(tl(H))
+    g = np.random.default_rng(4); n_ = 1024; tile = np.fft.rfft2(g.normal(size=(n_, n_))); fy, fx = np.fft.fftfreq(n_)[:, None], np.fft.rfftfreq(n_)[None]; f = np.hypot(fx * 5.0, fy); f[0, 0] = 1; tile = np.fft.irfft2(tile / (f + 0.003) ** 1.45, (n_, n_)); tile = np.clip((tile - np.quantile(tile, 0.50)) / (np.quantile(tile, 0.985) - np.quantile(tile, 0.50)), 0, 1.3).astype(np.float32)
+    lev = [tile]
+    for _ in range(5): r3 = 2 ** len(lev) // 2; c_ = np.cumsum(np.cumsum(np.tile(tile, (3, 3))[n_ - r3 - 1:2 * n_ + r3, n_ - r3 - 1:2 * n_ + r3].astype(np.float64), 0), 1); m2 = 2 * r3 + 1; lev.append(((c_[m2:, m2:] - c_[:-m2, m2:] - c_[m2:, :-m2] + c_[:-m2, :-m2]) / m2 ** 2).astype(np.float32)[:n_, :n_])       # the same dust, softer and softer, for far away
+    def wisp(X, Y, k, foot):
+        """dust that runs over the ground, drawn out along the wind; foot = how much of it one picture point covers"""
+        l_ = np.clip(np.log2(np.maximum(foot * k, 1.0)), 0, len(lev) - 1.001); i = l_.astype(int); f = l_ - i; o_ = np.zeros_like(l_)
+        for j in range(len(lev)):
+            m_ = np.where(i == j, 1 - f, 0) + np.where(i == j - 1, f, 0)
+            if m_.any(): o_ = o_ + m_ * tap(lev[j], X, Y, k)
+        return o_
+    def tap(tile, X, Y, k):
+        a, b = (X * k) % n_, (Y * k) % n_; i, j = a.astype(int), b.astype(int); p, q = a - i, b - j; i1, j1 = (i + 1) % n_, (j + 1) % n_; i, j = i % n_, j % n_; return (tile[j, i] * (1 - p) + tile[j, i1] * p) * (1 - q) + (tile[j1, i] * (1 - p) + tile[j1, i1] * p) * q
+    yy, xx = np.mgrid[0:h, 0:w].astype(np.float32); xx, yy = (xx + 0.5) / w - 0.5, (0.5 - (yy + 0.5) / h) / asp; WIND = math.radians(AZ + 78)
+    def fr(i):
+        t = i / FPS; C, yaw, pit = place(t); f_ = d(yaw, pit); cam.location = C; E.look_at(cam, C + f_); a = frame(True, i); far = depth(i); r_ = f_.cross(Vector((0, 0, 1))).normalized(); u_ = r_.cross(f_); D = np.stack([f_[k] * F_ + r_[k] * xx + u_[k] * yy for k in range(3)], -1).astype(np.float32); D /= np.linalg.norm(D, axis=-1, keepdims=True)
+        el = np.degrees(np.arcsin(D[..., 2])); c = np.clip(D @ np.array(sun, np.float32), -1, 1); an = np.degrees(np.arccos(c)); e = np.clip(el / 24, 0, 1)[..., None]
+        sky = np.array((0.60, 0.455, 0.385), np.float32) * (1 - e) ** 1.3 + np.array((0.255, 0.215, 0.235), np.float32) * (1 - (1 - e) ** 1.3); b = (0.72 * np.exp(-(an / 13.0) ** 1.35))[..., None]; sky = sky * (1 - b) + np.array((0.60, 0.70, 0.80), np.float32) * b; sky = sky + (0.30 * np.exp(-an / 2.2) + 0.9 * np.clip((0.34 - an) / 0.12 + 0.5, 0, 1))[..., None] * np.array((1.0, 0.98, 0.94), np.float32)
+        az_ = np.arctan2(D[..., 1], D[..., 0])
+        for k, (e0, e1, f1, f2, ph) in enumerate(((1.10, 0.55, 5.0, 13.0, 0.4), (0.62, 0.34, 9.0, 23.0, 2.0))):                  # two rows of low hills, very far away
+            hl = e0 + e1 * (0.6 * np.sin(az_ * f1 + ph) + 0.3 * np.sin(az_ * f2 + 1.7 * ph) + 0.1 * np.sin(az_ * 61 + ph)); q = np.clip((hl - el) / 0.07 + 0.5, 0, 1)[..., None]; sky = sky * (1 - q) + ((np.array((0.50, 0.375, 0.315), np.float32) - 0.045 * k) * (1 - 0.6 * b) + np.array((0.50, 0.52, 0.56), np.float32) * 0.6 * b) * q
+        al = a[..., 3:]; p = a[..., :3] * al + np.clip(sky, 0, 1) * (1 - al)
+        # dust on the wind: two layers over the ground, brighter towards the sun
+        for z_, k, v, s_ in ((0.012, 95.0, 0.62, 0.60), (0.050, 40.0, 0.95, 0.42)):
+            dn = np.minimum(D[..., 2], -1e-4); L_ = (z0 + z_ - C.z) / dn; ok = (D[..., 2] < -0.002) & (L_ > 0); X, Y = C.x + D[..., 0] * L_, C.y + D[..., 1] * L_; A_, B_ = X * math.cos(WIND) + Y * math.sin(WIND), -X * math.sin(WIND) + Y * math.cos(WIND); q = wisp(A_ - v * t, B_ + 0.05 * np.sin(A_ * 1.7 + t), k, L_ * L_ / (F_ * w * max(C.z - z0 - z_, 0.02)) * 0.7) * np.clip((L_ - 0.25) / 0.6, 0, 1) * np.exp(-L_ / 14.0); m_ = (np.where(ok, q, 0) * np.clip((far - L_ + 0.10) / 0.20, 0, 1) * s_ * (0.55 + 0.9 * np.exp(-an / 22)))[..., None]; m_ = np.clip(m_, 0, 0.8); p = p * (1 - m_) + np.array((0.70, 0.555, 0.47), np.float32) * m_
+        hz = (0.34 * np.exp(-np.abs(el) / 1.5) * np.clip(far / 9 - 0.3, 0.12, 1))[..., None]; p = p * (1 - hz) + (np.array((0.62, 0.50, 0.44), np.float32) * (1 - b) + np.array((0.66, 0.70, 0.74), np.float32) * b) * hz
+        vg = 1 - 0.30 * np.clip((xx / 0.5) ** 2 + (yy * asp / 0.5) ** 2 - 0.45, 0, 1.6)[..., None] * (1 - 0.6 * up(t, 7.0, 8.6)); p = np.clip(p, 0, 1) ** 0.92 * 1.08; p = p * vg * up(t, 0.15, 1.5); gr = np.random.default_rng(1000 + i).normal(0, 0.008, (h, w, 1)).astype(np.float32); return Image.fromarray((np.clip(p + gr, 0, 1) * 255 + 0.5).astype(np.uint8))
+    return fr

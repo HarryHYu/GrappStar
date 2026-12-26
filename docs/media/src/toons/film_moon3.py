@@ -81,6 +81,7 @@ US = 0.55                                                             # share of
 def pose(T_, arms=True, quick=False):
     p = _pose(T_, arms, quick); s = tremble(T_)
     if not quick: gaze(p, T_)
+    p["sockets"] = up(T_, Y, Y + 0.13) if T_ > Y else 0.0             # wide open eyes stay whole and round (toon.sockets): comes with the jerk (picture 92 to 94) and stays until he is out of the picture
     w = up(T_, M3 + 5.0, M3 + 5.6)
     if w:                                                             # paddles slowly as if there were water
         a = 2 * math.pi * 0.85 * (T_ - M3 - 5.0); g = lambda k, x, y, z, ph: p.__setitem__(k, tuple(Vector(p[k]) + w * Vector((x * math.cos(a + ph), y * math.sin(a + ph), z * math.sin(a + ph))))); g("L", 0.10, 0.02, 0.13, 0.0); g("R", 0.09, 0.02, 0.10, math.pi); g("fL", 0.13, 0.0, 0.05, 2.0); g("fR", 0.13, 0.0, 0.05, 2.0 + math.pi); p["mouth"] = p["mouth"] - w * 0.05 * (0.5 + 0.5 * math.sin(T_ * 23))
@@ -264,6 +265,19 @@ def over_edge(P, T_, an):
     A = np.array(rock(T_)); I = np.linalg.inv(A); q = P @ I[:3, :3].T + I[:3, 3]; k = (np.arange(len(P)) > m + 3) & (np.abs(q[:, 1]) < 0.165) & (q[:, 2] < 0.132); x = np.maximum(q[:, 0], np.interp(q[:, 2], *zip(*F.NOSE)) + 0.009); q[:, 0] = np.where(k, q[:, 0] + u * (x - q[:, 0]), q[:, 0]); Q = P.copy(); Q[k] = (q @ A[:3, :3].T + A[:3, 3])[k]; return Q
 
 
+def slides_up(P, T_, an):
+    """right after over_edge (pictures 97 to 105): the worked-out end would come up through the deck. The drawn one goes from the last point that is clear of the rover back to its front edge, over the lip and down, and gets shorter until its end has slid up over the edge and lies on the deck"""
+    i = (T_ - M3) * FPS
+    if not 96.4 < i < 105.4: return P
+    m = 47 + 4; A = np.array(rock(T_)); I = np.linalg.inv(A); q = P @ I[:3, :3].T + I[:3, 3]; low = np.where(q[m:, 2] < 0.1355)[0]
+    if not len(low): return P
+    f = m + low[0]; q[:, 0] += 0.045 * (1 - up(i, 97.0, 98.8)) * np.exp(-((np.arange(len(q)) - f) / 4.0) ** 2); P = q @ A[:3, :3].T + A[:3, 3]      # 97 and 98: it touches the edge first, no sudden corner on the deck
+    a, b = q[f - 1], q[f]; c = a + (b - a) * np.clip((a[2] - 0.137) / max(a[2] - b[2], 1e-6), 0, 1); y = c[1]      # where it reaches the height of the deck
+    way_ = [c] + ([np.array((-0.500, 0.5 * y + 0.034, 0.139))] if c[0] < -0.505 else []) + [np.array(v) for v in ((-0.456, 0.057, 0.119), (-0.455, 0.057, 0.090), (-0.470, 0.057, 0.050), (-0.459, 0.058, 0.011))]; way_ = np.array(way_)
+    l = np.r_[0, np.cumsum(np.linalg.norm(np.diff(way_, axis=0), axis=1))]; L = max(l[-1] * (1 - up(i, 97.6, 105.0, lin)), 0.006); g = np.linspace(0, L, len(q) - f + 1)[1:]
+    q[f:] = np.stack([np.interp(g, l, way_[:, j]) for j in range(3)], 1); Q = P.copy(); Q[f:] = (q @ A[:3, :3].T + A[:3, 3])[f:]; return Q
+
+
 class Take:
     """everything that both shots share. set(i, T) puts it where it belongs in picture i"""
     def __init__(s):
@@ -287,7 +301,7 @@ class Take:
         else: move(s.ank.root, i, s.an.at(T_ - h), s.an.at(T_ + h), s.an.at(T_)); s.ank.root.scale = (F.A,) * 3
         if T_ > M4 - 1.0: drop("rope")
         else:
-            P = lambda q: over_edge(s.rope.at(q), q, s.an); b, a0, a1 = P(T_), P(T_ - h), P(T_ + h); g = tremble(T_)
+            P = lambda q: slides_up(over_edge(s.rope.at(q), q, s.an), q, s.an); b, a0, a1 = P(T_), P(T_ - h), P(T_ + h); g = tremble(T_)
             if g > 0.05: n = np.arange(len(b)); hk = max(k for _, g0, g1, k in s.an.grips if g0 <= T_ < g1); w = (np.sin(np.pi * np.clip(n / hk, 0, 1)) * (n < hk) * 0.0065 * g)[:, None] * np.array([[0, 0.5, 1.0]]); a0, a1 = a0 - w, a1 + w
             if 107.5 < i < 110.5: b, a0, a1 = b[:102], a0[:102], a1[:102]        # the last two points would stand up at the lower edge; the rest lies flat and sinks out of the picture
             if 110.5 < i < 160.5:                                 # the loose end leaves the picture below: nothing of it may stand up into the picture again

@@ -159,7 +159,7 @@ LABELS = dict(frame=("d:frame", 2.0, 5.2), brain=("d:xiao", 4.5, 8.2), drills=("
 
 
 def take(t0):
-    m, fl = W.moon_day(rover=False); rv = Q.rover0(*W.ROVER); G.rope(col=SH.CORD); wd = SH.World(); link = bpy.context.scene.collection.objects.link
+    m, fl = W.moon_day(rover=False); import film_moon; before = set(bpy.data.objects); film_moon.traces(m); new = [o for o in bpy.data.objects if o not in before and o.type == "MESH"]; rv = Q.rover0(*W.ROVER); G.rope(col=SH.CORD); wd = SH.World(); link = bpy.context.scene.collection.objects.link
     # ---- dart
     d = D.Dart(ways=True); mid = json.load(open(os.path.join(BP.DATA, "build.json")))["mid"]; ob, late, scale = {}, [], []; PD = plan_dart()
     for n, o in list(d.O.items()):
@@ -200,7 +200,7 @@ def take(t0):
     # ---- light: the sun of the Moon as before; a soft edge light on the parts only, that comes and goes slowly, and a flash for each click
     DO = [o for v in ob.values() for o in v] + [o for o, *_ in late] + [o for o, _ in scale]; LO = [o for v in lo.values() for o in v]
     rim = E.area("rim_d", (0, 0, 0), (0, 0, 1), 0.35, 1.0, (0.86, 0.92, 1)); FI.only(rim, DO); rim2 = E.area("rim_l", (0, 0, 0), (0, 0, 1), 0.8, 1.0, (0.86, 0.92, 1)); FI.only(rim2, LO); rim.data.use_shadow = rim2.data.use_shadow = False; fl_ = bpy.data.lights.new("flash", "POINT"); fl_.shadow_soft_size = 0.004; flash = bpy.data.objects.new("flash", fl_); link(flash); FI.only(flash, DO + LO)
-    dim = darker([bpy.data.objects["moon"], bpy.data.objects["rocks"], *bpy.data.objects["rocks"].children_recursive, *[o for o in bpy.data.objects if o.name.startswith("rk")], rv.body, *[o for o, _ in rv.wheels]])
+    dim = darker([bpy.data.objects["moon"], *new, bpy.data.objects["rocks"], *bpy.data.objects["rocks"].children_recursive, *[o for o in bpy.data.objects if o.name.startswith("rk")], rv.body, *[o for o, _ in rv.wheels]])
     c_ = bpy.context.scene.cycles; c_.denoising_prefilter = "FAST"; c_.denoising_quality = "BALANCED"; c_.adaptive_min_samples = 4; c_.adaptive_threshold = 0.1          # half the time in full HD, no difference to be seen
     # ---- dust: a ring round the rover, and a spurt under each wheel
     grit = [Ring("ring", (W.ROVER[0] - 0.078, 0.0), (0.33, 0.25), fl, HIT, 16000, 11, v=(0.70, 1.25), size=(0.0006, 0.0023)), Ring("ring2", (W.ROVER[0] - 0.078, 0.0), (0.31, 0.23), fl, HIT + 0.02, 9000, 12, v=(0.2, 0.95), size=(0.0005, 0.0020))] + [Ring(f"spurt{j}{s}", (W.ROVER[0] + x / 1000, s * 0.208), (0.045, 0.032), fl, HIT, 900, 20 + j * 2 + s, v=(0.25, 0.95)) for j, x in enumerate(O2.AXLES) for s in (-1, 1)]

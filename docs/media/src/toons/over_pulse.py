@@ -172,7 +172,7 @@ def brake(u): return 1 - (1 - min(max(u, 0), 1)) ** 2
 def ea4b_flight(t, im, marks): t += 1e-6; return feels(t, im, marks) if t < CUT1 else sees(t, im, marks) if t < CUT2 else haze(t, pulls(t, im, marks), marks)
 def got_up(im, a):
     """goes on over the cut into ea6, so that there is time to read it"""
-    return text(text(im, 0.5, 0.835, "1,409 of 1,410 simulated landings got up again.", 58, a, "ms"), 0.5, 0.890, "on flat ground", 38, a, "ms", bold=False)
+    return text(text(im, 0.5, 0.835, "It got up again in 1,409 of 1,410 simulated landings.", 58, a, "ms"), 0.5, 0.890, "on flat ground", 38, a, "ms", bold=False)
 
 
 def ea5b_flip(t, im, marks): return got_up(text(im, 0.5, 0.165, "What if it falls on its back?", 76, 1 - soft((t - 2.4) / 0.2), "ms"), soft((t - 5.45) / 0.2))

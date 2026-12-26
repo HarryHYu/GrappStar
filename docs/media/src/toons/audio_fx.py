@@ -668,4 +668,5 @@ def rubber(sec, v, r):
 @fx(-17)
 def loose(sec, v, r):
     """the nose of the dart goes into loose soil on a slope: a short soft thump without a hop, crumbs jump up and trickle down for a third of a second"""
-    n, t = T(0.42); s = L.soil(1500 * np.exp(-t / 0.10) * np.minimum(1, t / 0.006), r, 0.25).mean(1); g = tvnoise(n, r, lambda F, q: hump(F, 1300, 8, 8)) * np.exp(-t / 0.045) * np.minimum(1, t / 0.002); return soft_ends(L.place(one((thump(132, 0.10, r, 0.35), 0, 1.0), (g, 0, 0.55), (s, 0.004, 0.55)), 0), 0.0003, 0.12), 0.0
+    n, t = T(0.42); s = L.soil(1500 * np.exp(-t / 0.10) * np.minimum(1, t / 0.006), r, 0.25).mean(1); g = tvnoise(n, r, lambda F, q: hump(F, 620, 9, 9)) * np.exp(-t / 0.060) * np.minimum(1, t / 0.002); f = 128 + 50 * np.exp(-t / 0.02); w = (tone(f) + 0.5 * tone(1.9 * f) + 0.25 * tone(3.1 * f)) * np.exp(-t / 0.075) * np.minimum(1, t / 0.0015)
+    x = one((w, 0, 1.0), (g, 0, 0.75), (s, 0.004, 0.40)); return soft_ends(L.place(np.tanh(2.2 * x), 0), 0.0003, 0.12), 0.0          # rounded: full, without a sharp top

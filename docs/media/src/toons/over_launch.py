@@ -10,7 +10,7 @@ DRAWN, CUT3, GO, LEFT = 3.95, 4.45, 5.25, 7.15                                  
 TAUT, HELP, LOOSE = 2.10, 3.10, 4.20; ROLL = ((5.2, 0.075), (6.4, 0.235), (7.6, 0.455), (8.7, 0.655), (9.35, 0.720), (10.0, 0.720))      # ea7: line tight, wheels start, breaks loose; how far it has rolled
 # second version (SHOTLIST2.md): slower, heavier
 BURSTS_B = ((3.05, 4.00, 0.95), (4.30, 5.40, 1.25), (5.65, 6.75, 1.45)); SIGH_B = 7.05
-DRAWN_B, GO_B, LEFT_B = 3.60, 5.45, 7.15
+DRAWN_B, GO_B, LEFT_B = 3.60, 5.45, 5.66
 TAUT_B, HELP_B, LOOSE_B = 1.90, 2.70, 4.10; ROLL_B = ((5.4, 0.070), (6.6, 0.205), (7.8, 0.400), (8.9, 0.585), (9.6, 0.660), (10.0, 0.660))
 CLICK = 5.55                                                                                        # ea9
 ROWS, COLS, LINE = 13, 3, 24
@@ -145,7 +145,7 @@ def ea1b_stuck(t, im, m): return text(im, "First it has to work here.", 0.045, 0
 
 
 def ea3b_shot(t, im, m):
-    im = text(im, "Springs: 14.8 J, like\na cricket ball at 50 km/h", 0.045, 0.135, 54, seen(t, 1.4, 4.9)); return text(im, "7.2 m/s (26 km/h)", 0.045, 0.105, 62, seen(t, LEFT_B - 0.35, 9.3))
+    im = text(im, "Springs: 14.8 J, like\na cricket ball at 50 km/h", 0.045, 0.135, 54, seen(t, 1.4, 4.9)); return text(im, "7.2 m/s (26 km/h)", 0.045, 0.105, 62, seen(t, 6.4, 9.3))
 
 
 def pull_b(t):

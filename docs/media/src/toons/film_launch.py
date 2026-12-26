@@ -220,9 +220,9 @@ class Streaks:
         nv = P.shape[1]; F_ = (s.F[s.k[i]] + nv * np.arange(len(i))[:, None, None]).reshape(-1, 3); me = D.mesh("streaks", (P + X[i][:, None]).reshape(-1, 3), F_, s.m, smooth=0); me.shade_smooth(); me.attributes.new("velocity", "FLOAT_VECTOR", "POINT").data.foreach_set("vector", np.repeat(v * 0.30, nv, 0).astype(np.float32).ravel()); s.o = D.obj("streaks", me, "ENV")
 
 
-def gust(at, dir, v, spread, n, t0, long, big, seed, r=0.012, g_=9.81, lo=0.0009):
+def gust(at, dir, v, spread, n, t0, long, big, seed, r=0.012, g_=9.81, lo=0.0009, floor=None):
     """one stream of soil; big: the largest lump (radius, m)"""
-    g = Grit(f"path{seed}", at, dir, v, spread, n, g_, t0, long, "#6a4e38", (0.001, 0.002), seed, lambda x, y: np.zeros(np.shape(x)) + 0.004, r, air=1.3); u = np.random.default_rng(seed + 900).random(n); p = -1.3; g.z = (lo ** p + u * (big ** p - lo ** p)) ** (1 / p); return g
+    g = Grit(f"path{seed}", at, dir, v, spread, n, g_, t0, long, "#6a4e38", (0.001, 0.002), seed, floor or (lambda x, y: np.zeros(np.shape(x)) + 0.004), r, air=1.3); u = np.random.default_rng(seed + 900).random(n); p = -1.3; g.z = (lo ** p + u * (big ** p - lo ** p)) ** (1 / p); return g
 
 
 def quick(bounces=(3, 2, 2, 3, 4)):
@@ -351,14 +351,14 @@ class DigInB(DigIn):
 class ClimbB(Climb):
     """ea7b: the same way out, slower at the beginning, wheels turn clearly"""
     def __init__(s):
-        super().__init__(); s.s = path([(0, 0, 0), (OV.TAUT_B, 0, 0), (OV.LOOSE_B, 0.006, 0)] + [(t, x, 0) for t, x in OV.ROLL_B]); s.t0 = DigInB().at(8.9)[2]; s.slip = path([(0, 0, 0), (OV.HELP_B, 0, 0), (OV.LOOSE_B, 150, 0), (OV.LOOSE_B + 1.8, 330, 0), (10, 330, 0)])
+        super().__init__(); s.s = path([(0, 0, 0), (OV.TAUT_B, 0, 0), (OV.LOOSE_B, 0.006, 0), (OV.LOOSE_B + 0.13, 0.026, 0), (OV.LOOSE_B + 0.45, 0.030, 0)] + [(t, x, 0) for t, x in OV.ROLL_B]); s.t0 = DigInB().at(8.9)[2]; s.slip = path([(0, 0, 0), (OV.HELP_B, 0, 0), (OV.LOOSE_B, 150, 0), (OV.LOOSE_B + 1.8, 330, 0), (10, 330, 0)])
     def at(s, t):
         g = s.way(t); low = np.array([[np.interp(g, s.S, s.L[:, k, i]) for i in range(3)] for k in range(2)]); n = up(t, OV.TAUT_B, OV.LOOSE_B) * (1 - up(t, OV.LOOSE_B, OV.LOOSE_B + 1.2)); return g, low + np.array([-0.0015, 0, 0.0015]) * n, s.t0 + math.degrees(g / RW) + float(s.slip(t)[0])
 
 
 @shot("ea1b_stuck", spp=8, noise=0.05, ev=0.45)
 def ea1b_stuck(o):
-    p = Place([(DigInB(), 8.0)], small=True); d = p.drive; tm = lambda t: p.m.ev["cock0"]; cam = Cam([(0, (0.58, -1.16, 0.200), (-0.17, 0.02, 0.120), 30, 11.0, (-0.05, -0.2, 0.1)), (2.5, (0.56, -1.10, 0.175), (-0.13, 0.02, 0.110), 30, 11.0, (0.05, -0.2, 0.08)), (5.8, (0.47, -0.94, 0.115), (-0.13, 0.0, 0.085), 30, 11.0, (0.05, -0.2, 0.05)), (8, (0.43, -0.88, 0.108), (-0.11, 0.0, 0.080), 30, 11.0, (0.05, -0.2, 0.05))], shake=lambda t: tuple(np.array(quake(t, 2.12, 0.003, 0.6)) + 0.0006 * d.gas(t) * np.array([math.sin(41 * t), 0, math.sin(53 * t)]))); G_ = []
+    p = Place([(DigInB(), 8.0)], small=True); d = p.drive; tm = lambda t: p.m.ev["cock0"]; cam = Cam([(0, (0.56, -1.02, 0.185), (-0.13, 0.02, 0.115), 30, 11.0, (-0.05, -0.2, 0.1)), (2.6, (0.50, -0.88, 0.150), (-0.10, 0.02, 0.100), 30, 11.0, (0.05, -0.2, 0.08)), (5.8, (0.40, -0.75, 0.100), (-0.095, 0.0, 0.075), 30, 11.0, (0.05, -0.2, 0.05)), (8, (0.36, -0.69, 0.092), (-0.080, 0.0, 0.070), 30, 11.0, (0.05, -0.2, 0.05))], shake=lambda t: tuple(np.array(quake(t, 2.12, 0.003, 0.6)) + 0.0006 * d.gas(t) * np.array([math.sin(41 * t), 0, math.sin(53 * t)]))); G_ = []
     for b, (a, e, rev) in enumerate(d.B):
         for sd in (-1, 1):
             for k, x in enumerate(AX):
@@ -370,31 +370,49 @@ def ea1b_stuck(o):
     fr.marks = lambda i: dict(rover=tuple(p.A(i / FPS) @ Vector((-0.05, 0, 0.3)))); return fr
 
 
-@shot("ea3b_shot", spp=8, noise=0.05, ev=0.45)
+class Kick(Stand):
+    """the stuck rover when it fires: pushed back and down at the tail by the shot, rocks a few times in its hole. w = second of the shot -> second of the rocking"""
+    def __init__(s, w): super().__init__(); s.w = w
+    def pose(s, t):
+        M, h, q = super().pose(t); a = s.w(t); k = 0 if a <= 0 else math.exp(-3.6 * a) * math.sin(2 * math.pi * 3.0 * a); return M @ T(-0.0042 * k, 0, 0) @ T(-0.268, 0, 0) @ R("Y", -0.85 * k) @ T(0.268, 0, 0), h, q
+
+
+@shot("ea3b_shot", spp=8, noise=0.05, ev=0.45, quick=[(130, 140, 6)])
 def ea3b_shot(o):
-    """one take: near on the springs, back until the whole rover is there, fire"""
-    p = Place([(DigInB(), 8.0), (Stand(), 0.2)], small=True); quick(); e = p.m.ev; p.soil.set(0); raw = p.m; ms = (Steady(raw), raw); r, sep = e["release"], e["sep"]; tm = F.tmap([(0, e["cock0"]), (0.25, e["cock0"]), (OV.DRAWN_B, e["cocked"]), (OV.DRAWN_B + 0.35, e["cocked"]), (OV.DRAWN_B + 0.75, e["fire0"]), (OV.GO_B, r), (OV.LEFT_B, sep), (9.0, sep + 0.085)])
+    """one take: near on the springs, back until the whole rover fills the picture, SNAP, then the time brakes and the camera goes with the dart"""
+    GO, OFFR = OV.GO_B, OV.LEFT_B; warp = lambda t: 0.0 if t < GO else t - GO if t < OFFR + 0.10 else OFFR + 0.10 - GO + 0.30 * (t - OFFR - 0.10)          # seconds for everything that is not the dart: brakes too
+    d = Kick(warp); p = Place([(DigInB(), 8.0), (d, 0.2)], small=True); quick(); e = p.m.ev; p.soil.set(0); raw = p.m; ms = (Steady(raw), raw); r, sep = e["release"], e["sep"]; tm = F.tmap([(0, e["cock0"]), (0.25, e["cock0"]), (OV.DRAWN_B, e["cocked"]), (OV.DRAWN_B + 0.35, e["cocked"]), (OV.DRAWN_B + 0.75, e["fire0"]), (GO, r), (OFFR, sep), (OFFR + 0.10, sep + 0.011), (OFFR + 0.35, sep + 0.0195), (9.0, sep + 0.062)])
     m = lambda x, y, z: tuple(EDGE + (np.array([x, y, z]) - EDGE) / TL.BIG)      # a point that was meant for the large launcher
-    cam = Cam([(0, m(-0.30, -0.98, 0.42), m(0.05, 0.04, 0.240), 42, 9.0, m(0.02, 0, 0.36)), (2.6, m(-0.26, -1.02, 0.41), m(0.05, 0.04, 0.235), 42, 9.0, m(0.02, 0, 0.36)), (OV.GO_B - 0.10, (-0.06, -1.24, 0.225), (0.045, 0.0, 0.165), 34, 11.0, (0.1, -0.1, 0.2)), (OV.LEFT_B, (-0.02, -1.24, 0.215), (0.085, 0.0, 0.180), 34, 11.0, (0.1, -0.1, 0.2)), (9, (0.02, -1.26, 0.205), (0.120, 0.0, 0.195), 34, 11.0, (0.15, -0.1, 0.25))], shake=lambda t: quake(t, OV.LEFT_B - 0.35, 0.0022, 0.7)); rp = Cord2(cam.c, 1.7, 0.9)
+    A0 = np.array(d.pose(0)[0]); fly = bpy.data.objects.new("fly", None); D.coll("DART").objects.link(fly); fly.matrix_basis = Matrix(A0 @ p.MINI); p.d.root.parent = fly          # the dart does not rock with the rover
+    B0 = A0 @ p.MINI @ np.diag([0.001] * 3 + [1.0]) @ MT(OFF); at = lambda t, a=80.0: (B0 @ raw.dart(tm(t)) @ [a, 0, 0, 1])[:3]; rock = lambda t: Matrix(rocking(warp(t)) @ p.MINI)
+    def rocking(a): k = 0 if a <= 0 else math.exp(-4.2 * a) * math.sin(2 * math.pi * 4.6 * a); c = np.array([0.075, 0, O2.DECK / 1000]); return np.array(T(*c)) @ np.array(R("Y", -2.6 * k)) @ np.array(T(*(-c)))
+    base = lambda t: np.array(d.pose(t)[0]) @ np.array(rock(t)) @ np.diag([0.001] * 3 + [1.0]) @ MT(OFF)
+    near = lambda t, back, lens, c: (t, tuple(at(t) + c), tuple(at(t) + back), lens, 4.0, tuple(at(t)))
+    cam = Cam([(0, m(-0.30, -0.98, 0.42), m(0.05, 0.04, 0.240), 42, 9.0, m(0.02, 0, 0.36)), (2.6, m(-0.26, -1.02, 0.41), m(0.05, 0.04, 0.235), 42, 9.0, m(0.02, 0, 0.36)), (5.15, (0.075, -1.02, 0.150), (-0.035, 0.0, 0.130), 38, 11.0, (0.1, -0.1, 0.2)), (OFFR + 0.05, (0.080, -1.01, 0.150), (-0.028, 0.0, 0.132), 38, 11.0, (0.1, -0.1, 0.2)), near(7.45, (-0.060, 0, -0.012), 46, (-0.02, -0.43, -0.030)), near(9.0, (-0.045, 0, -0.014), 50, (-0.03, -0.375, -0.034))], shake=lambda t: quake(t, GO + 0.06, 0.0045, 0.55)); rp = Cord2(cam.c, 2.6, 0.9)
+    deck = lambda x, y: np.where((np.asarray(x) < 0.17) & (np.asarray(x) > -0.35) & (np.abs(y) < 0.158), 0.0715 - 0.067 * (np.asarray(x) - 0.12), 0.0); G_ = [gust((x, y, 0.0755 - 0.067 * (x - 0.12)), (-0.15 + 0.5 * (x - 0.08), 2.2 * (y - 0.02), 1.0), 0.95, 0.45, 420, 0.03 + 0.012 * k, 0.07, 0.0034, 500 + k, 0.026, g_=GB, lo=0.0008, floor=deck) for k, (x, y) in enumerate(((0.02, -0.06), (0.02, 0.06), (0.10, -0.075), (0.10, 0.10), (0.14, 0.0), (-0.05, 0.0), (0.06, -0.11)))]
+    G_ += [gust((AX[k] - 0.05, sd * (TY + 0.03), 0.010), (-0.3, 0.4 * sd, 0.9), 0.80, 0.42, 520, 0.05, 0.10, 0.0052, 520 + k + 5 * (sd > 0), 0.03, g_=GB, lo=0.0005) for k in range(3) for sd in (-1, 1)]; cl = Streaks(G_)
     def fr(i):
-        t = i / FPS; p.m = ms[int(t > OV.DRAWN_B + 0.2)]; c = cam.set(t); p.rover(i); p.launcher(i, tm); p.dart(i, tm); T_ = tm(t); q = p.line(t, T_)
-        if t <= OV.GO_B: B = p.base(t); tail = (B @ np.r_[(raw.dart(T_) @ [163.5, 1.5, -3.0, 1])[:3], 1])[:3] * 1000 if t > OV.DRAWN_B + 0.2 else q[-1]; u = np.linspace(0, 1, len(q) - 10)[:, None]; q[10:] = q[10] * (1 - u) + tail * u          # tight between drum and dart until the hook lets go
-        lip = q[33].copy(); q = F.clean_rope(q, 0.02); k = int(np.linalg.norm(q - lip, axis=1).argmin()); u = up(t, OV.LEFT_B - 0.3, 9.0, lin)
-        if t > OV.GO_B and u > 0 and len(q) > k + 2:
-            a, b = lip, q[-1]; L_ = np.linalg.norm(b - a); w0 = up(L_, 8.0, 90.0); n = np.linspace(0, 1, 160)[:, None]; d = (b - a) / max(L_, 1e-3); y = np.array([0, 1.0, 0]); z = np.cross(d, y); w = (np.sin(np.pi * n) ** 0.9) * min(15.0 / TL.BIG, 0.075 * L_) * w0; ph = 2 * np.pi * n * max(L_ / (58.0 / TL.BIG), 1.2) - 9.0 * u; q = np.vstack([q[:k], a + (b - a) * n - np.array([0, 0, 1.0]) * 0.05 * L_ * w0 * 4 * n * (1 - n) + w * np.sin(ph) * z + w * 0.9 * np.cos(ph) * y + w * 0.55 * np.sin(ph) * d])
-        rp.set(q, lip, cam=c.location)
-    def marks(i): t = i / FPS; B = p.base(t); X = raw.dart(tm(t)); return dict(dart=tuple((B @ X @ [80, 0, 0, 1])[:3]), spring=tuple((B @ [90, 80, 170, 1])[:3]))
+        t = i / FPS; p.m = ms[int(t > OV.DRAWN_B + 0.2)]; c = cam.set(t); p.rover(i); moving(p.mini, i, rock); p.launcher(i, tm); p.dart(i, tm); T_ = tm(t); q = np.c_[p.m.rope(T_), np.ones(len(p.m.rope(T_)))]; B = base(t); w = (q @ B.T)[:, :3] * 1000; tail = (B0 @ np.r_[(p.m.dart(T_) @ [163.5, 1.5, -3.0, 1])[:3], 1])[:3] * 1000; n_ = len(w)
+        if t <= GO + 0.02: k = 10; u = np.linspace(0, 1, n_ - 10)[:, None]; q = np.vstack([w[:10], w[10] * (1 - u) + tail * u]); lip = q[33].copy(); free = False
+        else: lip = w[33].copy(); q = np.vstack([w[:34], [tail]]); free = np.linalg.norm(tail - lip) > 4 and tail[0] > lip[0]; q = q if free else np.vstack([w[:11], [tail]])
+        q = F.clean_rope(q, 0.02); k = int(np.linalg.norm(q - lip, axis=1).argmin())
+        if free:
+            a, b = lip, tail; L_ = np.linalg.norm(b - a); w0 = up(L_, 4.0, 70.0); n = np.linspace(0, 1, 220)[:, None]; dr = (b - a) / max(L_, 1e-3); y = np.array([0, 1.0, 0]); z = np.cross(dr, y); amp = (np.sin(np.pi * n) ** 0.8) * min(17.0 / TL.BIG, 0.085 * L_) * w0; ph = 2 * np.pi * n * max(L_ / (62.0 / TL.BIG), 1.2) - 16.0 * warp(t); q = np.vstack([q[:k], a + (b - a) * n - np.array([0, 0, 1.0]) * 0.05 * L_ * w0 * 4 * n * (1 - n) + amp * np.sin(ph) * z + amp * 0.9 * np.cos(ph) * y + amp * 0.55 * np.sin(ph) * dr])
+        rp.set(q, lip, cam=c.location); cl.set(warp(t) if t >= GO else -1.0)
+    def marks(i): t = i / FPS; return dict(dart=tuple(at(t)), nose=tuple(at(t, 0.0)), tail=tuple(at(t, 160.0)))
     fr.marks = marks; return fr
 
 
-@shot("ea7b_pull", spp=8, noise=0.05, ev=0.45)
+@shot("ea7b_pull", spp=8, noise=0.05, ev=0.45, quick=[(43, 54, 4), (98, 105, 4)])
 def ea7b_pull(o):
     d = ClimbB(); p = Place([(DigInB(), 8.0), (d, 10.0)], dart=False, small=True); m = p.m; e = m.ev; g = np.linspace(e["rover0"], e["rover1"], 4000); gx = np.array([m.joints(q)["rover"] for q in g]) / 1000 / TL.BIG; early = F.tmap([(0, e["tow0"] + 0.5), (OV.TAUT_B, e["taut"]), (OV.LOOSE_B, e["tension40"])])
     def tm(t): return early(t) if t < OV.LOOSE_B else float(np.interp(max(d.way(t) - d.way(OV.LOOSE_B), 0), gx, g))
-    tie = EDGE + (np.array([4.794, 0.174, 0.0]) - EDGE) / TL.BIG; tie[2] = 0.014; fl = ground(p.f, 0.2, 3.0, -0.5, 0.6, 0.012); cam = Cam([(0, (0.36, -1.30, 0.36), (0.26, 0.0, 0.150), 31, 11.0, (0.12, -0.1, 0.15)), (OV.TAUT_B, (0.32, -1.24, 0.33), (0.22, 0.0, 0.150), 31, 11.0, (0.10, -0.2, 0.10)), (OV.LOOSE_B, (0.25, -1.06, 0.25), (0.13, 0.0, 0.145), 31, 11.0, (0.10, -0.2, 0.08)), (5.6, (0.28, -1.05, 0.24), (0.17, 0.0, 0.145), 31, 11.0, (0.2, -0.2, 0.08)), (9.0, (0.62, -1.16, 0.25), (0.54, 0.0, 0.150), 31, 11.0, (0.6, -0.2, 0.08)), (10, (0.66, -1.17, 0.25), (0.58, 0.0, 0.150), 31, 11.0, (0.65, -0.2, 0.08))]); rp = Cord2(cam.c, 2.5, 1.0); G_ = []; quick()
+    tie = EDGE + (np.array([4.794, 0.174, 0.0]) - EDGE) / TL.BIG; tie[2] = 0.014; fl = ground(p.f, 0.2, 3.0, -0.5, 0.6, 0.012); cam = Cam([(0, (0.60, -0.90, 0.215), (0.03, 0.0, 0.130), 34, 11.0, (0.12, -0.2, 0.1)), (OV.TAUT_B, (0.57, -0.86, 0.205), (0.02, 0.0, 0.130), 34, 11.0, (0.10, -0.2, 0.10)), (OV.LOOSE_B, (0.53, -0.79, 0.185), (0.01, 0.0, 0.125), 34, 11.0, (0.10, -0.2, 0.08)), (5.6, (0.58, -0.79, 0.185), (0.06, 0.0, 0.130), 34, 11.0, (0.2, -0.2, 0.08)), (9.0, (1.06, -0.82, 0.200), (0.50, 0.0, 0.140), 34, 11.0, (0.65, -0.2, 0.08)), (10, (1.12, -0.83, 0.200), (0.555, 0.0, 0.140), 34, 11.0, (0.7, -0.2, 0.08))], shake=lambda t: tuple(np.array(quake(t, OV.TAUT_B, 0.0016, 0.35)) + np.array(quake(t, OV.LOOSE_B + 0.02, 0.0060, 0.6)))); rp = Cord2(cam.c, 3.6, 1.0); G_ = []; quick()
     for sd in (-1, 1): G_ += [gust((AX[2] - 0.075, sd * TY, 0.0), (-0.8, 0, 0.7), 0.44, 0.3, 1100, OV.HELP_B + 0.1, 2.8, 0.0026, 61 + sd, g_=GB, lo=0.0006), gust((AX[0] - 0.075, sd * TY, -0.01), (-0.8, 0.2 * sd, 0.8), 0.36, 0.3, 600, OV.HELP_B + 0.1, 2.4, 0.0024, 66 + sd, g_=GB, lo=0.0006), gust((AX[0] + 0.16, sd * TY, 0.012), (0.5, 0.1 * sd, 0.5), 0.24, 0.5, 420, OV.LOOSE_B + 0.6, 1.8, 0.0028, 71 + sd, 0.025, g_=GB, lo=0.0006)]
-    cl = Clods("flying", G_)
+    for k, x in enumerate(np.linspace(0.33, 1.5, 18)): y = 0.03 + (tie[1] - 0.03) * (x - 0.2) / (tie[0] - 0.2); G_.append(gust((x, y, float(p.f.z(x, y)) + 0.004), (0, 0.1, 1.0), 1.20, 0.28, 560, OV.TAUT_B - 0.20 + 0.008 * k, 0.08, 0.0066, 540 + k, 0.012, g_=GB, lo=0.0011, floor=lambda x, y: fl(np.clip(x, 0.2, 3.0), np.clip(y, -0.5, 0.6)) - 0.002))          # the line tears itself out of the dust
+    for sd in (-1, 1): G_ += [gust((x - 0.07, sd * TY, 0.0), (-0.85, 0.15 * sd, 0.9), 1.25, 0.28, 1500, OV.LOOSE_B - 0.02, 0.40, 0.0064, 570 + k + 4 * (sd > 0), g_=GB, lo=0.0006) for k, x in enumerate(AX)]
+    cl = Streaks(G_)
     def line(t):
-        q = p.line(t, tm(t)); lip = q[33].copy(); a = lip / 1000; L0 = np.linalg.norm(tie - a); sl = 0.085 * (1 - up(t, 0, OV.TAUT_B, lambda u: lin(u) ** 0.8)) ** 1.5; n = 90; h = hang(a, tie, L0 * (1 + sl), n, lambda x, y: fl(np.clip(x, 0.2, 3.0), np.clip(y, -0.5, 0.6)) + 0.0045); u = np.linspace(0, 1, n); shiver = 0.0017 * up(t, OV.TAUT_B - 0.1, OV.TAUT_B + 0.2) * (1 - 0.75 * up(t, OV.LOOSE_B, OV.LOOSE_B + 1)); h[:, 2] += shiver * np.sin(np.pi * u * 5) * math.sin(97 * t) + (0.008 * math.exp(-3.2 * max(t - OV.TAUT_B, 0)) * math.sin(41 * (t - OV.TAUT_B)) * np.sin(np.pi * u) if t > OV.TAUT_B else 0); return np.vstack([q[:33], h * 1000]), lip
+        q = p.line(t, tm(t)); lip = q[33].copy(); a = lip / 1000; L0 = np.linalg.norm(tie - a); sl = 0.150 - 0.030 * up(t, 0, OV.TAUT_B - 0.26) - 0.120 * up(t, OV.TAUT_B - 0.26, OV.TAUT_B, lambda u: lin(u) ** 1.4); n = 90; h = hang(a, tie, L0 * (1 + sl), n, lambda x, y: fl(np.clip(x, 0.2, 3.0), np.clip(y, -0.5, 0.6)) + 0.0045); u = np.linspace(0, 1, n); shiver = 0.0014 * up(t, OV.TAUT_B - 0.1, OV.TAUT_B + 0.2) * (1 - 0.75 * up(t, OV.LOOSE_B, OV.LOOSE_B + 1)); h[:, 2] += shiver * np.sin(np.pi * u * 5) * math.sin(97 * t) + (math.exp(-2.6 * (t - OV.TAUT_B)) * (0.026 * math.sin(30 * (t - OV.TAUT_B)) * np.sin(np.pi * u) + 0.022 * np.sin(np.pi * u) ** 0.5 * np.sin(5 * np.pi * u - 38 * (t - OV.TAUT_B))) * up(t, OV.TAUT_B, OV.TAUT_B + 0.05) if t > OV.TAUT_B else 0); return np.vstack([q[:33], h * 1000]), lip
     def fr(i): t = i / FPS; p.rover(i); p.soil.set(t); p.launcher(i, tm); cam.set(t); q, lip = line(t); rp.set(F.clean_rope(q, 0.02), lip); cl.set(t)
     fr.marks = lambda i: dict(lip=tuple(line(i / FPS)[1] / 1000)); return fr

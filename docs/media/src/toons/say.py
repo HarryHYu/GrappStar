@@ -41,7 +41,6 @@ SAY = [
  ("ma1b_mars", 0.6, 4.6, "Now the same thing on Mars. Same springs, same dart."),
  ("ma1b_mars", 5.8, 7.6, "But with about a third of the gravity, it could fly up to fourteen metres instead of five."),
  ("mo5b_far", 0.8, 5.6, "And on the Moon, with one sixth of the gravity, up to thirty two."),
- ("mo6_whack", 9.0, 2.9, "But digging in is harder there."),
  ("en1_size", 0.6, 5.6, "This is only a small prototype. It hasn't been fired yet."),
  ("en1_size", 6.8, 3.2, "A bigger rover needs a bigger anchor."),
  ("en1_size", 10.6, 3.2, "Next up, we try it for real."),

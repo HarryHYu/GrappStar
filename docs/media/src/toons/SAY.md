@@ -43,7 +43,6 @@ Say it in your own words, this is only a draft that fits the pictures. Where not
 | 4:33.6 | 4:38.2 | Now the same thing on Mars. Same springs, same dart. |
 | 4:38.8 | 4:46.4 | But with about a third of the gravity, it could fly up to fourteen metres instead of five. |
 | 4:47.8 | 4:53.4 | And on the Moon, with one sixth of the gravity, up to thirty two. |
-| 5:06.0 | 5:08.9 | But digging in is harder there. |
 | 5:09.6 | 5:15.2 | This is only a small prototype. It hasn't been fired yet. |
 | 5:15.8 | 5:19.0 | A bigger rover needs a bigger anchor. |
 | 5:19.6 | 5:22.8 | Next up, we try it for real. |

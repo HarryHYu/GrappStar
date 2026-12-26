@@ -29,6 +29,7 @@ Drawn by us and marked "recreated": the flight through space, the landing, drivi
 |---|---|
 | MARS, JANUARY 2004 | Landed 3 January 2004 (California time; 4 January in Europe): [NASA, Spirit](https://science.nasa.gov/mission/mer-spirit/) |
 | Built to last three months. | "prime mission designed to last three months (90 sols)": [JPL End of Mission Report](https://ntrs.nasa.gov/citations/20160001767), page 1 of the text |
+| Landing, wrapped in airbags. | "each nestled in a cluster of airbags that bounced along the surface around 30 times before coming to a stop and deflating" (both rovers): [JPL, 17 January 2024](https://www.jpl.nasa.gov/news/20-years-after-landing-how-nasas-twin-rovers-changed-mars-science/) |
 | 3 years of work | "rapid development schedule (3 years from inception to launch)": [JPL, Mobility Performance](https://robotics.jpl.nasa.gov/media/documents/MobIDDPerf90sols.pdf) |
 | 10 JUNE 2003 | [NASA, Spirit](https://science.nasa.gov/mission/mer-spirit/) |
 | 487 million km | "Total distance traveled Earth to Mars (approximate): 487 million kilometers": [landing press kit](https://www.jpl.nasa.gov/news/press_kits/merlandings.pdf), page 8 of the file |

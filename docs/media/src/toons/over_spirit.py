@@ -50,6 +50,7 @@ CUT2 = [0.0, 1.15, 2.30, 3.75, 5.30, 6.80]                         # hands, many
 def money(t): return int(round(1.08e9 * (1 - (1 - lin((t - 6.85) / 0.75)) ** 3) / 1e3) * 1e3) if t < 7.6 else 1080000000
 def sp2_made(t, im, m):
     c = [i for i, a in enumerate(CUT2) if t >= a][-1]; line(im, "3 years of work", fade(t, 0.15, 2.30, 0.2, 0.05)); line(im, "10 JUNE 2003", fade(t, 2.42, 3.75, 0.15, 0.05)); line(im, "487 million km", fade(t, 3.9, 5.30, 0.15, 0.05))
+    if c == 4: line(im, "Landing, wrapped in airbags.", fade(t, 5.40, 6.80, 0.12, 0.05))
     if c == 5: put(im, 0.5, 0.80, "${:,}".format(money(t)), 104, 1, True); put(im, 0.5, 0.880, "for two rovers, all years of driving included", 40, soft((t - 7.45) / 0.25))
     return credit(im, ["Photo: NASA/KSC", "Photo: NASA/KSC", "Photo: NASA/KSC", "recreated", "recreated", "Photo: NASA/KSC"][c])
 

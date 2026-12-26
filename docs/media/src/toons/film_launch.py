@@ -426,10 +426,18 @@ def ea7b_pull(o):
     def tm(t): return early(t) if t < OV.LOOSE_B else float(np.interp(max(d.way(t) - d.way(OV.LOOSE_B), 0), gx, g))
     tie = EDGE + (np.array([4.794, 0.174, 0.0]) - EDGE) / TL.BIG; tie[2] = 0.014; fl = ground(p.f, 0.2, 3.0, -0.5, 0.6, 0.012); cam = Cam([(0, (0.60, -0.90, 0.215), (0.03, 0.0, 0.130), 34, 11.0, (0.12, -0.2, 0.1)), (OV.TAUT_B, (0.57, -0.86, 0.205), (0.02, 0.0, 0.130), 34, 11.0, (0.10, -0.2, 0.10)), (OV.LOOSE_B, (0.53, -0.79, 0.185), (0.01, 0.0, 0.125), 34, 11.0, (0.10, -0.2, 0.08)), (5.6, (0.58, -0.79, 0.185), (0.06, 0.0, 0.130), 34, 11.0, (0.2, -0.2, 0.08)), (9.0, (1.06, -0.82, 0.200), (0.50, 0.0, 0.140), 34, 11.0, (0.65, -0.2, 0.08)), (10, (1.12, -0.83, 0.200), (0.555, 0.0, 0.140), 34, 11.0, (0.7, -0.2, 0.08))], shake=lambda t: tuple(np.array(quake(t, OV.TAUT_B, 0.0016, 0.35)) + np.array(quake(t, OV.LOOSE_B + 0.02, 0.0060, 0.6)))); rp = Cord2(cam.c, 3.6, 1.0); G_ = []; quick()
     for sd in (-1, 1): G_ += [gust((AX[2] - 0.075, sd * TY, 0.0), (-0.8, 0, 0.7), 0.44, 0.3, 1100, OV.HELP_B + 0.1, 2.8, 0.0026, 61 + sd, g_=GB, lo=0.0006), gust((AX[0] - 0.075, sd * TY, -0.01), (-0.8, 0.2 * sd, 0.8), 0.36, 0.3, 600, OV.HELP_B + 0.1, 2.4, 0.0024, 66 + sd, g_=GB, lo=0.0006), gust((AX[0] + 0.16, sd * TY, 0.012), (0.5, 0.1 * sd, 0.5), 0.24, 0.5, 420, OV.LOOSE_B + 0.6, 1.8, 0.0028, 71 + sd, 0.025, g_=GB, lo=0.0006)]
-    for k, x in enumerate(np.linspace(0.33, 1.5, 18)): y = 0.03 + (tie[1] - 0.03) * (x - 0.2) / (tie[0] - 0.2); G_.append(gust((x, y, float(p.f.z(x, y)) + 0.004), (0, 0.1, 1.0), 1.20, 0.28, 560, OV.TAUT_B - 0.20 + 0.008 * k, 0.08, 0.0066, 540 + k, 0.012, g_=GB, lo=0.0011, floor=lambda x, y: fl(np.clip(x, 0.2, 3.0), np.clip(y, -0.5, 0.6)) - 0.002))          # the line tears itself out of the dust
-    for sd in (-1, 1): G_ += [gust((x - 0.07, sd * TY, 0.0), (-0.85, 0.15 * sd, 0.9), 1.25, 0.28, 1500, OV.LOOSE_B - 0.02, 0.40, 0.0064, 570 + k + 4 * (sd > 0), g_=GB, lo=0.0006) for k, x in enumerate(AX)]
-    cl = Streaks(G_)
     def line(t):
         q = p.line(t, tm(t)); lip = q[33].copy(); a = lip / 1000; L0 = np.linalg.norm(tie - a); sl = 0.150 - 0.030 * up(t, 0, OV.TAUT_B - 0.26) - 0.120 * up(t, OV.TAUT_B - 0.26, OV.TAUT_B, lambda u: lin(u) ** 1.4); n = 90; h = hang(a, tie, L0 * (1 + sl), n, lambda x, y: fl(np.clip(x, 0.2, 3.0), np.clip(y, -0.5, 0.6)) + 0.0045); u = np.linspace(0, 1, n); shiver = 0.0014 * up(t, OV.TAUT_B - 0.1, OV.TAUT_B + 0.2) * (1 - 0.75 * up(t, OV.LOOSE_B, OV.LOOSE_B + 1)); h[:, 2] += shiver * np.sin(np.pi * u * 5) * math.sin(97 * t) + (math.exp(-2.6 * (t - OV.TAUT_B)) * (0.026 * math.sin(30 * (t - OV.TAUT_B)) * np.sin(np.pi * u) + 0.022 * np.sin(np.pi * u) ** 0.5 * np.sin(5 * np.pi * u - 38 * (t - OV.TAUT_B))) * up(t, OV.TAUT_B, OV.TAUT_B + 0.05) if t > OV.TAUT_B else 0); return np.vstack([q[:33], h * 1000]), lip
+    # the line tears itself out of the dust: a low, narrow spray only where it lay, every bit at the moment when the line leaves the ground there
+    low = lambda x, y: fl(np.clip(x, 0.2, 3.0), np.clip(y, -0.5, 0.6)); lift = {}
+    for t in np.r_[0.1:1.6:0.25, OV.TAUT_B - 0.30:OV.TAUT_B + 0.01:0.01]:
+        h = line(t)[0][33:] / 1000; on = h[:, 2] < low(h[:, 0], h[:, 1]) + 0.0065
+        for x in np.arange(0.30, 1.9, 0.02):
+            k = int(np.abs(h[:, 0] - x).argmin())
+            if on[k]: lift[round(float(x), 2)] = (max(t, OV.TAUT_B - 0.20), h[k])
+    for k, (x, (t, h)) in enumerate(sorted(lift.items())):
+        for n, v, big, lo, sd in ((18, 0.90, 0.0052, 0.0016, 540), (40, 0.62, 0.0014, 0.0006, 740)): G_.append(gust((h[0], h[1], float(low(h[0], h[1])) + 0.003), (0.05, 0.05, 1.0), v, 0.20, n, t, 0.05, big, sd + k, 0.004, g_=GB, lo=lo, floor=lambda x, y: low(x, y) - 0.002))
+    for sd in (-1, 1): G_ += [gust((x - 0.07, sd * TY, 0.0), (-0.85, 0.15 * sd, 0.9), 1.25, 0.28, 1500, OV.LOOSE_B - 0.02, 0.40, 0.0064, 570 + k + 4 * (sd > 0), g_=GB, lo=0.0006) for k, x in enumerate(AX)]
+    cl = Streaks(G_)
     def fr(i): t = i / FPS; p.rover(i); p.soil.set(t); p.launcher(i, tm); cam.set(t); q, lip = line(t); rp.set(F.clean_rope(q, 0.02), lip); cl.set(t)
     fr.marks = lambda i: dict(lip=tuple(line(i / FPS)[1] / 1000)); return fr

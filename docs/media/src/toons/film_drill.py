@@ -171,11 +171,22 @@ class Riders:
 
 class Pops:
     """crumbs that jump up from the holes: when = [(second, how many, how fast m/s)]"""
-    def __init__(s, cake, when, seed=5, x=None, y=Y2):
+    def __init__(s, cake, clock, when, seed=5, x=None, y=Y2):
         r = np.random.default_rng(seed); s.c = cake; n = s.n = sum(q[1] for q in when); t = np.concatenate([np.full(k, a) for a, k, _ in when]); v = np.concatenate([np.full(k, c) for _, k, c in when]); s.t = t + r.uniform(0, 0.10, n); s.i = r.integers(0, len(y), n); w = r.uniform(0, 6.283, n); c = np.array(y)[s.i]; X = EX if x is None else x; near = c < CUT + 0.003; sy = np.where(near, np.abs(np.sin(w)), np.sin(w)); s.p = np.c_[X + 0.007 * np.cos(w), c + 0.006 * sy + near * 0.001, np.full(n, 0.001)]; s.v = np.c_[np.cos(w) * 0.4, sy * 0.4, np.ones(n)] * (v * r.uniform(0.3, 1.0, n))[:, None]; s.size = 0.0005 + 0.0021 * r.random(n) ** 2.4; s.T = 2 * s.v[:, 2] / 9.81 * 1.03; s.o = Stones("pops", n, cake.m[0], r); s.o.tone(cake._mixed(n, 0.72, 1.25))
-        s.e = s.p + s.v * s.T[:, None]; k = np.abs(s.e[:, 1]) < 0.0225; s.size[k & (s.i == 1)] *= 0.6; s.v[k, 1] = np.where(s.i[k] == 0, 0.02, 0.4 * np.abs(s.v[k, 1])); s.e = s.p + s.v * s.T[:, None]
+        s.e = s.p + s.v * s.T[:, None]; k = np.abs(s.e[:, 1]) < 0.0225; s.size[k & (s.i == 1)] *= 0.6; s.v[k, 1] = np.where(s.i[k] == 0, 0.02, 0.4 * np.abs(s.v[k, 1])); s.e = s.p + s.v * s.T[:, None]; s._slow(clock, v, X, np.array(y), r)
+    def _slow(s, clock, v, X, y, r):
+        """at their true speed they would be in the air for one or two pictures and only blink. So every crumb lands where and when it did, but flies 6 to 8 pictures long, and never through a drill:
+        lower and lower ways are tried, and if none is free it only comes up out of the soil where it lies"""
+        n = s.n; s.end = s.t + s.T; s.long = r.uniform(0.25, 0.33, n); c = np.c_[np.full(n, X), y[s.i]]; way = s.e[:, :2] - c; far = np.maximum(np.hypot(*way.T), 1e-6); s.a = c.copy(); s.h = np.minimum(s.v[:, 2] ** 2 / 19.6, 0.013); small = v <= 0.30; small &= v > 0.26; s.h[small] = 0; todo = ~small; ok = small.copy(); T_ = np.linspace(0.05, 1, 9); TT, TA = (np.array(o) for o in zip(*[drill(clock.pose(t / 96)) for t in range(int(clock.END * 96) + 1)]))
+        for k, m in ((1.0, 0.6), (1.0, 0.8), (0.65, 0.7), (0.65, 0.88), (0.4, 0.8), (0.4, 0.95), (0.2, 0.95)):
+            free = todo.copy(); s.a[free] = (c + way * (np.minimum(0.0085 + 0.012 * (m - 0.6), m * far) / far)[:, None])[free]
+            for u in T_:
+                q = s.a + (s.e[:, :2] - s.a) * u; z = 0.001 + 4 * u * (1 - u) * s.h * k + 0.004 * (1 if isinstance(clock, P.Out) else 0)
+                j = np.clip(np.round((s.end - s.long * (1 - u)) * 96), 0, len(TT) - 1).astype(int); p = np.c_[q[:, 0], z] - TT[j]; d = (p * TA[j]).sum(1); side = p[:, 1] * TA[j, 0] - p[:, 0] * TA[j, 1]; free &= ~((d > -0.002) & (d < 0.094) & (np.hypot(side, np.abs(q[:, 1]) - 0.023) < P.CREST(np.clip(d / MM, 0, 93)) * MM + s.size * 1.1))
+            s.h[free] *= k; ok |= free; todo &= ~free
+        s.h[~ok] = 0; s.flies = ok & ~small; print("crumbs that fly:", int(s.flies.sum()), "of", n)
     def set(s, t, w, nose):
-        a = t - s.t; u = np.clip(a / s.T, 0, 1); q = s.p + s.v * np.minimum(np.maximum(a, 0), s.T)[:, None]; g = s.c.height(q[:, 0], q[:, 1], w, nose) + 0.2 * s.size; q[:, 2] = g + 4 * u * (1 - u) * (s.v[:, 2] ** 2 / 19.6); s.o.set(q, np.where(a > 0, s.size, 0))
+        u = np.clip(1 - (s.end - t) / s.long, 0, 1); q = np.where(s.flies[:, None], s.a + (s.e[:, :2] - s.a) * u[:, None], s.e[:, :2]); g = s.c.height(q[:, 0], q[:, 1], w, nose) + 0.2 * s.size; s.o.set(np.c_[q, g + 4 * u * (1 - u) * s.h], s.size * np.clip(u / 0.4, 0, 1))
 
 
 def cord_line(p, tight, t, wob, cake, w, nose):
@@ -203,7 +214,7 @@ def view(t, x, z, w, up=0.075, side=0.0, f=13.0, focus=None): c = (x, CUT, z); r
 @shot("ea6_drill", ev=0.78, noise=0.05, spp=8)
 def ea6_drill(o):
     k = P.In(); d, cake, common = _scene(k, False); cam = Cam([view(0, 0.085, 0.004, 0.36, 0.12, 0.05), view(1.5, 0.075, 0.004, 0.31, 0.10, 0.03), view(2.9, 0.074, 0.006, 0.250, 0.07), view(5.2, 0.080, 0.034, 0.335, 0.05), view(6.9, 0.034, 0.002, 0.155, 0.045), view(9.6, 0.026, -0.008, 0.165, 0.050, -0.01), view(12.5, 0.010, 0.012, 0.262, 0.060, -0.01), view(16.4, 0.006, 0.002, 0.275, 0.070), view(17.8, -0.006, 0.000, 0.305, 0.075), view(20.0, -0.002, -0.004, 0.275, 0.075)])
-    pops = [Pops(cake, [(k.TOUCHED, 26, 0.25)], 4, SX), Pops(cake, [(q, 34, 0.42) for q in np.arange(k.SPIN + 0.25, k.BITE + 0.8, 0.10)], 8, SX - 0.004), Pops(cake, [(q, 55, 0.50) for q in k.TUGS[2:]] + [(q, 9, 0.30) for q in np.arange(k.BITE + 0.8, k.FLAT, 0.13)] + [(k.HARD, 70, 0.45)])]; wob = [(q, 4.0, 6.5) for q in k.TUGS] + [(k.HARD, 5.0, 7.0)]
+    pops = [Pops(cake, k, [(k.TOUCHED, 26, 0.25)], 4, SX), Pops(cake, k, [(q, 34, 0.42) for q in np.arange(k.SPIN + 0.25, k.BITE + 0.8, 0.10)], 8, SX - 0.004), Pops(cake, k, [(q, 55, 0.50) for q in k.TUGS[2:]] + [(q, 9, 0.30) for q in np.arange(k.BITE + 0.8, k.FLAT, 0.13)] + [(k.HARD, 70, 0.45)])]; wob = [(q, 4.0, 6.5) for q in k.TUGS] + [(k.HARD, 5.0, 7.0)]
     def fr(i): s, p = common(i, wob, pops, 0.32 * P.part(s_(i), 0.35, 1.55)); cam.set(s)
     s_ = lambda i: i / FPS; fr.marks = lambda i: dict(tip=(*_xz(k.pose(i / FPS)),)); return fr
 
@@ -213,6 +224,6 @@ def _xz(p): t = drill(p)[0]; return float(t[0]), CUT, float(t[1])
 
 @shot("ea8_up", ev=0.78, noise=0.05, spp=8)
 def ea8_up(o):
-    k = P.Out(); d, cake, common = _scene(k, True); cam = Cam([view(0, 0.012, 0.000, 0.265, 0.070), view(1.4, 0.026, 0.004, 0.235, 0.060), view(2.7, 0.068, 0.034, 0.335, 0.055), view(4.1, 0.060, 0.012, 0.31, 0.070), view(5.0, 0.040, 0.006, 0.32, 0.085)]); pops = [Pops(cake, [(q, 20, 0.5) for q in np.arange(k.SPIN + 0.3, k.FREE - 0.3, 0.12)], 6)]; wob = [(k.PULL + 0.12, 4.0, 6.5)]; low = X0 - P.nose(k.pose(0)) * MM
+    k = P.Out(); d, cake, common = _scene(k, True); cam = Cam([view(0, 0.012, 0.000, 0.265, 0.070), view(1.4, 0.026, 0.004, 0.235, 0.060), view(2.7, 0.068, 0.034, 0.335, 0.055), view(4.1, 0.060, 0.012, 0.31, 0.070), view(5.0, 0.040, 0.006, 0.32, 0.085)]); pops = [Pops(cake, k, [(q, 20, 0.5) for q in np.arange(k.SPIN + 0.3, k.FREE - 0.3, 0.12)], 6)]; wob = [(k.PULL + 0.12, 4.0, 6.5)]; low = X0 - P.nose(k.pose(0)) * MM
     def fr(i): s, p = common(i, wob, pops, 0.0, 0.084); cam.set(s)
     return fr

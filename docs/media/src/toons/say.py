@@ -27,7 +27,7 @@ SAY = [
  ("ea5_flip", 1.6, 5.6, "If it lands on its back, the leg just flips it over."),
  ("ea6_drill", 0.6, 7.0, "Now the important bit. The arms push down, it stands up on its drills, and they bite."),
  ("ea6_drill", 8.4, 5.4, "The rope gives little tugs to help them settle in."),
- ("ea6_drill", 14.6, 5.0, "That's a good day. Often it'll stop halfway. We test that next."),
+ ("ea6_drill", 14.6, 5.0, "That's a good day. Usually it'll stop early. We test that next."),
  ("ea7_pull", 0.6, 8.0, "Now it's an anchor. The rope pulls, the wheels help, and the rover climbs out."),
  ("ea8_up", 0.4, 4.2, "Then the drills turn backwards and it lets go."),
  ("ea9_home", 1.4, 4.4, "It gets reeled home, ready for the next one."),

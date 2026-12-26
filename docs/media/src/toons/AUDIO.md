@@ -21,6 +21,13 @@ Music, effects and mix, all computed here. Nothing is recorded or downloaded, th
 
 ## The voice
 
-Under every line of `say.py` the music already steps back by 13 dB and long background sounds by 6 dB, also without a voice: these places are his. `mix` alone measures -17 LUFS.
+`mix` writes two versions, both at the full length of the film:
 
-`python audio.py mix voice=VOICE.wav` (as long as the film, silence where nobody speaks) lays the voice on top. The music goes at least 12 dB under it while somebody speaks and comes back in the pauses. If you lay a voice over `mix.wav` by hand, set it to about -13 LUFS and keep it to the times of say.py.
+| File in out/ | For what | Loudness |
+|---|---|---|
+| mix_final.m4a, mix.wav | the film without a spoken voice: full music everywhere | -16 LUFS |
+| mix_for_voice.m4a, ready.wav | under every line of `say.py` the music steps back by 13 dB, long background sounds and the man's own noises by about 6 dB | -17 LUFS |
+
+The finished ones lie in docs/media/film/parts/toons.
+
+`python audio.py mix voice=VOICE.wav` (as long as the film, silence where nobody speaks) lays the voice on top. The music goes at least 12 dB under it while somebody speaks and comes back in the pauses. If you lay a voice over `mix_for_voice.m4a` by hand, set it to about -13 LUFS and keep it to the times of say.py.

@@ -1,7 +1,8 @@
 """The sound of the project film: music, effects and the mix. Everything is computed here (audio_inst.py: instruments, audio_tune.py: our tune, audio_fx.py: effects); nothing is
 recorded or downloaded. What sounds when stands in cues.json, how long the shots are only in timeline.py. Python with numpy and scipy (pictures: matplotlib), ffmpeg. No Blender.
 
-  python audio.py mix [voice=VOICE.wav]     the whole film -> out/mix.wav (music and effects), out/effects.wav, out/music.wav, and out/mix_try.m4a.
+  python audio.py mix [voice=VOICE.wav]     the whole film -> out/mix.wav (full music), effects.wav, music.wav, mix_final.m4a; and the same with room for
+                                            the student under every line of say.py: ready.wav, ready_effects.wav, ready_music.wav, mix_for_voice.m4a.
                                             With voice=: the voice lies on top, the music goes at least 12 dB under it while somebody speaks -> out/mix_voice.wav
   python audio.py shot ID [film=FILM.mp4]   only this shot -> out/ID.wav; with film=: its preview with sound -> out/ID_sound.mp4. For trying out times quickly
   python audio.py check                     measures out/*.wav: loudness, peaks, clicks, silence, hits on their second, clicks of the build on the beat, music under the voice
@@ -21,7 +22,7 @@ import audio_fx as F                                                            
 import audio_tune as M                                                              # noqa: E402
 from audio_inst import L, SR, add, db, hp, rng                                      # noqa: E402
 END = TL.start(TL.ORDER[-1][0]) + TL.SEC[TL.ORDER[-1][0]]; N = int(round(END * SR))
-WHOLE, TOP, UNDER = -17.0, -1.5, 13.5                                               # loudness of the whole (LUFS), highest true peak (dB; the m4a adds up to 1.2), music under the voice (dB)
+WHOLE, READY, TOP, UNDER = -16.0, -17.0, -1.5, 13.5                                               # loudness of the whole (LUFS), highest true peak (dB; the m4a adds up to 1.2), music under the voice (dB)
 MUSIC = dict(piano=-22.0, shanty=-21.0, banjo=-21.5, beat=-20.5, mission=-22.0, organ=-22.5, far=-28.0)   # loudness of every dress on the desk, before the whole is made louder
 HALL = dict(piano=0.75, shanty=0.16, banjo=0.14, beat=0.30, mission=0.40, organ=0.45, far=1.5)          # how much room the music has
 MOON = ("mo1_noair", "mo2_throw", "mo3b_yank", "mo4b_orbit", "mo4_empty", "mo5b_far", "mo6_whack", "en4b_anchor")            # here only sounds inside his helmet
@@ -68,24 +69,23 @@ def _echo(kind): return dict(field=L.field, studio=L.studio, near=_near)[kind]()
 
 
 def desk(shots=None):
-    """-> hits and his voice, long background sounds, music: the whole length, at desk loudness. shots: only the cues of these"""
+    """-> hits, long background sounds, the man's own voice and breath, music: the whole length, at desk loudness. shots: only the cues of these"""
     from multiprocessing import Pool
     C = cues(); hush = silent_from(C); jobs = [(s, k, q, hush) for s, L_ in C["shots"].items() if not shots or s in shots or s in _before(C, shots) for k, q in enumerate(L_)]
     def hits(q): a, b = at(*q["from"]), at(*q["to"]); return not shots or any(a < TL.start(s) + TL.SEC[s] and b > TL.start(s) for s in shots)
     Q = [q for q in C["music"] if hits(q)]
     with Pool(min(4, os.cpu_count() or 1)) as P: e = P.map_async(effect, jobs, 1); tunes = P.map(music, Q, 1); e = e.get()
-    Y, W = np.zeros((N, 2)), np.zeros((N, 2)); by = {}                                        # long background sounds give way where somebody will speak, hits and his voice do not
+    Y, W, H = (np.zeros((N, 2)) for _ in range(3)); by = {}                                        # long background sounds give way where somebody will speak, hits and his voice do not
     for (s, k, q, _), (i, X) in zip(jobs, e):
-        p = next((v for h, v in PLACE.items() if s.startswith(h)), None) if not F.FX[q[1]][2] or F.FX[q[1]][2] < 5 else None; _put(by.setdefault((p, long_one(q)), np.zeros((N, 2))), i, X)
+        p = next((v for h, v in PLACE.items() if s.startswith(h)), None) if not F.FX[q[1]][2] or F.FX[q[1]][2] < 5 else None; _put(by.setdefault((p, 2 if HIS(q) else int(long_one(q))), np.zeros((N, 2))), i, X)
     for (p, bed), X in by.items():
         if p: X = L.in_place(X, _echo(p))
-        if bed: W += X
-        else: Y += X
+        [Y, W, H][bed][:] += X
     for h in C["silence"]:                                                           # and no echo either
-        a, b = int(at(h[0], h[1]) * SR), int(at(h[0], h[2]) * SR); m = int(0.05 * SR); g = np.ones(b - a + m); g[:m] = np.cos(np.linspace(0, np.pi / 2, m)) ** 2; g[m:] = 0; g[-240:] = np.linspace(0, 1, 240); Y[a - m:b] *= g[:, None]; W[a - m:b] *= g[:, None]
+        a, b = int(at(h[0], h[1]) * SR), int(at(h[0], h[2]) * SR); m = int(0.05 * SR); g = np.ones(b - a + m); g[:m] = np.cos(np.linspace(0, np.pi / 2, m)) ** 2; g[m:] = 0; g[-240:] = np.linspace(0, 1, 240); Y[a - m:b] *= g[:, None]; W[a - m:b] *= g[:, None]; H[a - m:b] *= g[:, None]
     Z = np.zeros((N, 2))
     for i, X in tunes: _put(Z, i, X)
-    return Y, W, Z
+    return Y, W, H, Z
 
 
 TUNES, BEDS = 13.0, 6.0                                                              # dB that music and long sounds step back under every line of say.py
@@ -134,16 +134,17 @@ def limiter(p, top):
     g = np.minimum(1, db(top) / np.maximum(p, 1e-9)); k = int(0.008 * SR); q = minimum_filter1d(g, 2 * k + 1); w = np.hanning(2 * k + 1); s = sg.oaconvolve(np.r_[np.ones(k), q, np.ones(k)], w / w.sum(), "valid"); w = np.hanning(int(0.12 * SR) | 1); j = len(w) // 2; r = minimum_filter1d(g, int(0.05 * SR)); r = sg.oaconvolve(np.r_[np.ones(j), r, np.ones(j)], w / w.sum(), "valid"); return np.minimum(s, np.clip(r, 0, 1))
 
 
-def step_back(Y, W, Z):
+HIM = 7.5                                                                            # and the man's own noises (6 dB in the two shots of the pirate)
+def HIS(q): return q[1] in ("man", "puff", "pant", "inhale", "breath", "huff", "sigh", "strain")
+def step_back(Y, W, H, Z):
     """where the student will speak: -> effects, music"""
-    g = spoken(); return Y + W * db(-BEDS * g)[:, None], Z * db(-TUNES * g)[:, None]
-def finish(parts, whole=WHOLE, like=None):
-    """[parts that add up to the mix] -> the same parts, so loud that together they have `whole` LUFS, peaks held, in the mix and in every part alone. The parts still add up exactly.
-    like: the film before anything stepped back for the student: that one gets `whole`, so that the empty places stay really softer"""
-    X = sum(parts); p = peaks(X); R = X if like is None else like; g = whole - L.loudness(R)
+    g = spoken(); return Y + W * db(-BEDS * g)[:, None] + H * db(-HIM * g)[:, None], Z * db(-TUNES * g)[:, None]
+def finish(parts, whole=WHOLE):
+    """[parts that add up to the mix] -> the same parts, so loud that together they have `whole` LUFS, peaks held, in the mix and in every part alone. The parts still add up exactly"""
+    X = sum(parts); p = peaks(X); g = whole - L.loudness(X)
     for q in parts: p = np.maximum(p, peaks(q))
     for _ in range(3):
-        q = limiter(p * db(g), TOP); l = L.loudness(R * (db(g) * q)[:, None])
+        q = limiter(p * db(g), TOP); l = L.loudness(X * (db(g) * q)[:, None])
         if abs(l - whole) < 0.1: break
         g += whole - l
     print("the desk is raised by %.1f dB; the limiter holds back at most %.1f dB, more than 1 dB in %.1f %% of the time" % (g, -20 * np.log10(q.min()), 100 * np.mean(q < db(-1)))); return [x * (db(g) * q)[:, None] for x in parts]
@@ -169,14 +170,15 @@ def with_voice(Y, Z, V):
 
 
 def mix(voice=None):
-    Y, W, Z = desk(); Z = make_room(Z, Y + W); g = breathe(cues()); Y, W, Z = Y * g, W * g, Z * g; full = Y + W + Z; Y, Z = step_back(Y, W, Z)
+    Y, W, H, Z = desk(); Z = make_room(Z, Y + W + H); g = breathe(cues()); Y, W, H, Z = Y * g, W * g, H * g, Z * g; full = (Y + W + H, Z); Y, Z = step_back(Y, W, H, Z)
     if voice:
-        y, z, V = with_voice(Y, Z, load(voice, N)); y, z, V = finish([y, z, V]); save_all((y + z + V, "mix_voice"), (z, "music_voice"), (V, "voice_voice")); return
-    y, z = finish([Y, Z]); m4a(save_all((y + z, "mix"), (y, "effects"), (z, "music"))[0], os.path.join(OUT, "mix_try.m4a"))
+        y, z, V = with_voice(Y, Z, load(voice, N)); y, z, V = finish([y, z, V], READY); save_all((y + z + V, "mix_voice"), (z, "music_voice"), (V, "voice_voice")); return
+    y, z = finish(list(full)); m4a(save_all((y + z, "mix"), (y, "effects"), (z, "music"))[0], os.path.join(OUT, "mix_final.m4a"), "320k")             # the film as it is: full music
+    y, z = finish([Y, Z], READY); m4a(save_all((y + z, "ready"), (y, "ready_effects"), (z, "ready_music"))[0], os.path.join(OUT, "mix_for_voice.m4a"), "320k")   # empty places for the student
 
 
 def shot(k, film=None):
-    Y, W, Z = desk([k]); Z = make_room(Z, Y + W); Y, Z = step_back(Y, W, Z); X = (Y + Z) * breathe(cues()); a, n = int(TL.start(k) * SR), int(TL.SEC[k] * SR); X = L.ends(X[a:a + n] * db(5.0), 0.005, 0.02); X = X * limiter(peaks(X), TOP)[:, None]; f = save(X, k)
+    Y, W, H, Z = desk([k]); Z = make_room(Z, Y + W + H); Y = Y + W + H; X = (Y + Z) * breathe(cues()); a, n = int(TL.start(k) * SR), int(TL.SEC[k] * SR); X = L.ends(X[a:a + n] * db(5.0), 0.005, 0.02); X = X * limiter(peaks(X), TOP)[:, None]; f = save(X, k)
     if film: o = os.path.join(OUT, k + "_sound.mp4"); subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", film, "-i", f, "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-shortest", o], check=True); print(o)
 
 
@@ -209,6 +211,6 @@ if __name__ == "__main__":
     elif A[0] == "events": events()
     elif A[0] == "fx": [print("%-13s %s  %s" % (k, "in his helmet" if v[3] else "             ", v[4])) for k, v in F.FX.items()]
     elif A[0] == "instruments": import audio_check as K; os.makedirs(OUT, exist_ok=True); sys.exit(not K.instruments(os.path.join(OUT, "instruments.png")))
-    elif A[0] == "check": import audio_check as K; sys.exit(not K.film())
+    elif A[0] == "check": import audio_check as K; a = K.film(); b = K.film("ready"); sys.exit(not (a and b))
     elif A[0] == "look": import audio_check as K; K.look(W)
     else: print(__doc__)

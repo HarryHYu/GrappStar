@@ -63,10 +63,10 @@ def title(im, t):
 
 
 def sentence(im, t, a, b, text):
-    """a big and a smaller line in the middle under the picture"""
+    """a big and a smaller line in the middle under the picture, clear of the small note at the bottom left"""
     u = soft((t - a) / 0.3) * (1 - soft((t - b) / 0.3))
     if u <= 0.004: return im
-    W, H = im.size; z = H / 1080; lay = Image.new("RGBA", im.size, (0, 0, 0, 0)); ImageDraw.Draw(lay).text((W / 2, 0.895 * H), text[0], font=font(66 * z), fill=(255, 255, 255, int(255 * u)), anchor="ms", stroke_width=max(1, round(2 * z)), stroke_fill=(10, 10, 12, int(255 * u))); ImageDraw.Draw(lay).text((W / 2, 0.955 * H), text[1], font=font(52 * z, False), fill=(255, 255, 255, int(255 * u)), anchor="ms", stroke_width=max(1, round(2 * z)), stroke_fill=(10, 10, 12, int(255 * u))); return Image.alpha_composite(im.convert("RGBA"), lay).convert("RGB")
+    W, H = im.size; z = H / 1080; lay = Image.new("RGBA", im.size, (0, 0, 0, 0)); ImageDraw.Draw(lay).text((W / 2, 0.862 * H), text[0], font=font(66 * z), fill=(255, 255, 255, int(255 * u)), anchor="ms", stroke_width=max(1, round(2 * z)), stroke_fill=(10, 10, 12, int(255 * u))); ImageDraw.Draw(lay).text((W / 2, 0.922 * H), text[1], font=font(52 * z, False), fill=(255, 255, 255, int(255 * u)), anchor="ms", stroke_width=max(1, round(2 * z)), stroke_fill=(10, 10, 12, int(255 * u))); return Image.alpha_composite(im.convert("RGBA"), lay).convert("RGB")
 
 
 def draw(t, im, m):

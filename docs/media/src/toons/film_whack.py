@@ -22,7 +22,7 @@ RAD = dict(hip=0.27, neck=0.24, sL=0.13, sR=0.13, back=0.08, hL=0.16, hR=0.16, h
 WEIGHT = dict(hip=1.6, neck=1.0, sL=0.8, sR=0.8, back=1.0, hL=0.8, hR=0.8, head=1.2, L=0.25, R=0.25, aL=0.4, aR=0.4)
 
 
-def blow(root0, way, floor=None, g=1.62, speed=2.25, rise_=0.85, spin=0.90, roll=1.0, sec=5.0, seed=3):
+def blow(root0, way, floor=None, g=1.62, speed=2.25, rise_=0.85, spin=0.90, roll=0.90, bounce=0.62, sec=5.0, seed=3):
     G = root0.to_scale()[0]; R0 = np.array(root0.to_3x3().normalized()); o = np.array(root0.translation)
     rest = np.array([(BODY.get(n) or LOOSE[n]) for n in NAMES], float); x = o + rest @ R0.T * G; v = np.zeros_like(x); n = len(x)
     w = np.array([WEIGHT[q] for q in NAMES]); rad = np.array([RAD[q] for q in NAMES]) * G
@@ -52,11 +52,12 @@ def blow(root0, way, floor=None, g=1.62, speed=2.25, rise_=0.85, spin=0.90, roll
             v[IX["head"]] += d * 0.4; stage = 3
         # ---- loose head, arms and legs: a weak pull towards where they hang, and they flail
         c = (x[:NB] * w[:NB, None]).sum(0) / w[:NB].sum(); vc = (v[:NB] * w[:NB, None]).sum(0) / w[:NB].sum()
+        r_ = x[:NB] - c; I_ = sum(w[i] * (np.dot(q, q) * np.eye(3) - np.outer(q, q)) for i, q in enumerate(r_)); om = np.linalg.solve(I_, (w[:NB, None] * np.cross(r_, v[:NB] - vc)).sum(0))      # how fast he turns
         flail = 1.0 if t > 0.15 else 0.0
         if landed is not None: flail *= math.exp(-(t - landed) * 2.2)
         for q, k, damp, f in (("head", 90.0, 6.0, 0.0), ("L", 22.0, 2.0, 9.0), ("R", 22.0, 2.0, 9.0), ("aL", 45.0, 3.0, 7.0), ("aR", 45.0, 3.0, 7.0)):
             i = IX[q]; tgt = c + R @ (np.array(LOOSE[q]) - cm) * G
-            v[i] += (k * (tgt - x[i]) - damp * (v[i] - vc)) * dt + flail * f * G * dt * np.sin(np.array((13.0, 11.0, 9.0)) * t + ph[i])
+            v[i] += (k * (tgt - x[i]) - damp * (v[i] - vc - np.cross(om, x[i] - c))) * dt + flail * f * G * dt * np.sin(np.array((13.0, 11.0, 9.0)) * t + ph[i])
         old = x.copy(); x = x + v * dt
         if t < 0.16:                                                   # his boots still stick
             for q in ("aL", "aR", "hL", "hR", "hip"):
@@ -83,9 +84,9 @@ def blow(root0, way, floor=None, g=1.62, speed=2.25, rise_=0.85, spin=0.90, roll
         if big and t > 0.5:
             vc = (v * w[:, None]).sum(0) / w.sum()
             if landed is None:                                         # first time down: he bounces and rolls over once
-                landed = t; hits.append((t, x[IX["neck"]].copy())); up_ = 0.62; v[:, 2] += up_ - vc[2]; v[:, :2] *= 0.85
-                c = x[:NB].mean(0); axis = d * roll * 2 * math.pi / (2 * up_ / g)
-                for i in range(n): v[i] += np.cross(axis, x[i] - c) * (0.8 if i >= NB else 1.0)
+                landed = t; hits.append((t, x[IX["neck"]].copy())); up_ = bounce; v[:, 2] += up_ - vc[2]; v[:, :2] *= 0.85
+                c = x[:NB].mean(0); vm = v.mean(0); axis = back * roll * 2 * math.pi       # he goes on turning backwards: heels over head, then down on his back
+                for i in range(n): v[i] = vm + np.cross(axis, x[i] - c) * (0.8 if i >= NB else 1.0)
             elif second is None and t > landed + 0.35:
                 second = t; hits.append((t, x[IX["neck"]].copy())); v[:, 2] += 0.12 - vc[2]; c = x[:NB].mean(0)
                 v = v.mean(0) * 0.6 + (v - v.mean(0)) * 0.25
@@ -117,11 +118,11 @@ def pose_of(p, R, G):
 
 # ------------------------------------------------------------------ the shot
 SIZE = Q.G3 * TL.BIG
-T_HIT = 172 / FPS                                                     # the nose touches the visor
+T_HIT = 169 / FPS                                                     # the nose touches the visor
 T_HOLD = 175 / FPS                                                    # pictures 176, 177 stand still
 T_BLOW = 178 / FPS                                                    # picture 178: white, and off he goes
-DENT = 0.046                                                          # how far the visor gives way (figure's lengths)
-NC = Vector((1.0, -0.04, 0.13)).normalized()                          # where on the visor, from the middle of his head
+DENT = 0.080                                                          # how far the visor gives way (figure's lengths)
+NC = Vector((1.0, -0.05, 0.30)).normalized()                          # where on the visor, from the middle of his head
 DIN = Vector((0.90, 0.30, -0.30)).normalized()                       # the way the dart comes in
 
 
@@ -144,8 +145,12 @@ def dent(him, depth):
         elif name != "shine": continue
         M = o.matrix_basis; Mi = M.inverted(); n = len(o.data.vertices); co = np.empty(n * 3); o.data.vertices.foreach_get("co", co); co = co.reshape(-1, 3); A = np.array(M); W = co @ A[:3, :3].T + A[:3, 3]
         e = W - np.array(Cm); e /= np.linalg.norm(e, axis=1)[:, None]; ang = np.arccos(np.clip(e @ np.array(nc), -1, 1)); s = ang * 0.368
-        push = depth * np.exp(-(s / 0.085) ** 2) - 0.22 * depth * np.exp(-((s - 0.15) / 0.045) ** 2)
+        push = depth * np.exp(-(s / 0.105) ** 2) - 0.20 * depth * np.exp(-((s - 0.19) / 0.050) ** 2)
         W = W - np.array(nc) * push[:, None]; B = np.array(Mi); o.data.vertices.foreach_set("co", (W @ B[:3, :3].T + B[:3, 3]).ravel()); o.data.update()
+    u = nc.orthogonal().normalized(); w_ = nc.cross(u); f = depth / DENT                  # creases in the rubber round the nose, so that one sees it give
+    for r_, th in ((0.075, 0.0055), (0.135, 0.0040), (0.200, 0.0028)):
+        a = r_ / 0.368; h = 0.369 - depth * math.exp(-(r_ / 0.105) ** 2) + 0.20 * depth * math.exp(-((r_ - 0.19) / 0.050) ** 2)
+        k.tube([Cm + (nc * math.cos(a) + (u * math.cos(b) + w_ * math.sin(b)) * math.sin(a)) * h for b in np.linspace(0, 2 * math.pi, 40, endpoint=False)], th * min(f, 1), mat("crease", "#fff1c9", 0.3, vary=0, bevel=0, emit=0.9), 5, True); k.parts[-1].visible_shadow = False
 
 
 def thumb(him, k_):
@@ -212,7 +217,7 @@ def mo6_whack(o):
         return blink(p, t, (0.95, 2.05, 3.75, 5.22))
 
     # ---- the blow, worked out once
-    way = Vector((1.0, 0.30, 0)).normalized(); at = blow(root(T_HOLD), (way.x, way.y), fl)
+    way = Vector((1.0, 0.30, 0)).normalized(); at = blow(root(T_HOLD), (way.x, way.y), fl, spin=0.60, roll=0.80, bounce=1.05)
     hold = standing(T_HOLD); r_hold = root(T_HOLD)
     H = K_head(hold); Cw = r_hold @ H @ Vector((0, 0, 0.265)); hr = (r_hold @ H).to_3x3().normalized(); n_w = (hr @ NC).normalized(); SKIN_AT = Cw + n_w * 0.368 * G
     print("visor at", SKIN_AT[:], "normal", n_w[:], "lands", at.landed, at.second)
@@ -230,15 +235,15 @@ def mo6_whack(o):
     hd = end_p[IX["neck"]] - end_p[IX["hip"]]; hyaw = math.degrees(math.atan2(-hd[1], -hd[0]))
     rest_root = T(xf, yf, zf(xf, yf) - 0.03) @ R("Z", hyaw) @ S(G) @ T(0.72, 0, 0)
     LIE2 = dict(LIE, head=(0, 14, 46), lid=0.55, mouth=0.25, cross=0.18, brow=6, L=(-0.62, 0.66, 0.14), R=(-0.62, -0.66, 0.14))
-    after = Keys([(10.0, LIE2), (10.55, dict(lid=0.75, mouth=0.1)), (11.00, dict(lid=0.3, cross=0.0, head=(0, 16, -18), mouth=0.0)), (11.12, dict(R=(-0.40, -0.60, 0.40))),
-                  (11.42, dict(R=(-0.28, -0.52, 0.98), eR=(0.2, -1, -0.2), brow=14, lid=0.1, mouth=0.35, gaze=(1, -0.2, 0.0)), pop), (12.0, dict(R=(-0.28, -0.52, 0.98)))], dict(helmet=True))
+    after = Keys([(10.0, LIE2), (10.55, dict(lid=0.75, mouth=0.1)), (11.10, dict(lid=0.3, cross=0.0, head=(0, 16, -18), mouth=0.0)), (11.20, dict(R=(-0.40, -0.60, 0.40))),
+                  (11.48, dict(R=(-0.28, -0.52, 0.98), eR=(0.2, -1, -0.2), brow=14, lid=0.1, mouth=0.35, gaze=(1, -0.2, 0.0)), pop), (12.0, dict(R=(-0.28, -0.52, 0.98)))], dict(helmet=True))
     HIPW = np.array((-0.40, -0.125, 0.40))
 
     def leg(t):
         """the right leg stays up, trembles, falls"""
-        u = up(t, 10.05, 10.35, pop) * (1 - up(t, 10.88, 11.08, rush)); tr = 0.030 * math.sin(t * 2 * math.pi * 9) * up(t, 10.35, 10.5) * (1 - up(t, 10.85, 10.9))
-        a = np.array((0.0, -0.17, 0.0)); b = np.array((-0.30 + tr, -0.19, 0.66)); q = a + (b - a) * u
-        if 11.08 < t < 11.30: q = q + np.array((0, 0, 0.05 * math.sin(math.pi * (t - 11.08) / 0.22)))
+        u = up(t, 10.30, 10.60, pop) * (1 - up(t, 11.02, 11.18, rush)); tr = 0.035 * math.sin(t * 2 * math.pi * 9) * up(t, 10.60, 10.70) * (1 - up(t, 10.98, 11.04))
+        a = np.array((0.0, -0.17, 0.0)); b = np.array((-0.30 + tr, -0.27, 0.72)); q = a + (b - a) * u
+        if 11.18 < t < 11.36: q = q + np.array((0, 0, 0.05 * math.sin(math.pi * (t - 11.18) / 0.18)))
         return tuple(q)
 
     def man(t):
@@ -251,7 +256,7 @@ def mo6_whack(o):
         if at.landed and q > at.landed: face = dict(wide=0.0, lid=0.85, brow=-10, mouth=0.35, gaze=(1, 0, 0), cross=0.15)
         p.update(face)
         if go < 1: p = {k_: mix(hold.get(k_, v), v, go) if k_ in hold else v for k_, v in p.items()}
-        w_ = up(t, 9.95, 10.35)
+        w_ = up(t, 10.25, 10.62)
         if w_ > 0:
             a = after(t); a["fR"] = leg(t)
             if w_ >= 1: return rest_root, a
@@ -316,12 +321,12 @@ def mo6_whack(o):
     smo = np.array([np.convolve(np.pad(lead[:, c], len(g_) // 2, mode="edge"), g_, "same")[len(g_) // 2:-(len(g_) // 2)][:len(trk_t)] for c in range(3)]).T
     follow_ = lambda t: Vector([float(np.interp(t, trk_t, smo[:, c])) for c in range(3)])
     cam1 = path([(0.0, -0.25, -4.1, 0.85, -0.12, 0, 0.42, 48), (1.3, -0.25, -4.1, 0.85, -0.12, 0, 0.45, 48), (3.3, -0.25, -4.1, 0.85, -0.04, 0, 0.66, 47), (5.1, -0.25, -4.1, 0.85, -0.04, 0, 0.70, 47), (5.6, -0.25, -4.1, 0.85, -0.22, 0, 0.74, 46), (6.15, -0.35, -3.9, 0.90, -0.62, 0.05, 0.90, 45),
-                 (6.55, -0.40, -3.7, 0.95, -0.40, 0, 0.90, 58), (7.0, -0.32, -3.5, 0.97, -0.24, 0, 0.90, 70), (T_HOLD, -0.30, -3.4, 0.97, -0.18, -0.02, 0.90, 76), (T_BLOW, -0.30, -3.5, 0.97, -0.14, 0, 0.85, 62), (13, -0.30, -3.5, 0.97, -0.14, 0, 0.85, 62)])
+                 (6.55, -0.40, -3.7, 0.95, -0.40, 0, 0.93, 62), (7.0, -0.30, -3.5, 1.00, -0.18, 0, 0.99, 88), (T_HOLD, -0.28, -3.35, 1.02, -0.11, -0.02, 1.00, 100), (T_BLOW, -0.30, -3.5, 0.97, -0.14, 0, 0.85, 62), (13, -0.30, -3.5, 0.97, -0.14, 0, 0.85, 62)])
     def camera(t):
         a = cam1(t); loc, tgt, lens = Vector(a[:3]), Vector(a[3:6]), float(a[6])
         if t > T_BLOW:
-            f = follow_(t); u = up(t, T_BLOW, T_BLOW + 0.50, brake); z_ = up(t, 9.7, 10.8)
-            tgt1 = Vector((f.x, f.y, max(0.42, f.z * 0.7 + 0.22))).lerp(Vector((xf - 0.12, yf, 0.34)), z_); loc1 = Vector((f.x * 0.86 - 0.2, -4.5 + f.y * 0.5, 1.15)).lerp(Vector((xf - 0.5, yf - 3.1, 1.9)), z_)
+            f = follow_(t); u = up(t, T_BLOW, T_BLOW + 0.50, brake); z_ = up(t, 10.0, 11.0)
+            tgt1 = Vector((f.x, f.y, max(0.42, f.z * 0.7 + 0.22))).lerp(Vector((xf - 0.12, yf, 0.34)), z_); loc1 = Vector((f.x * 0.86 - 0.2, -4.5 + f.y * 0.5, 1.15)).lerp(Vector((xf - 0.5, yf - 3.3, 1.55)), z_)
             loc, tgt, lens = loc.lerp(loc1, u), tgt.lerp(tgt1, u), lens + (40 - lens) * u + 7 * z_
         sh = np.array(quake(t, T_BLOW, 0.055, 0.45)) + np.array(quake(t, flight_t(at.landed), 0.040, 0.40, 2)) + np.array(quake(t, flight_t(t2), 0.020, 0.30, 4))
         s_ = Vector(sh); put(cam, loc + s_, tgt + s_ * 1.6, lens, 9.0)
@@ -334,7 +339,7 @@ def mo6_whack(o):
         r, p = man(t); him.set(p, r)
         if T_HIT <= t <= T_HOLD: dent(him, DENT * up(t, T_HIT - 1e-3, T_HOLD, brake))
         elif T_HOLD < t < T_BLOW + 0.3: dent(him, DENT * math.exp(-(t - T_BLOW) * 16) * math.cos((t - T_BLOW) * 45) * (t >= T_BLOW))
-        k_ = up(t, 11.30, 11.45, pop)
+        k_ = up(t, 11.36, 11.50, pop)
         if k_ > 0: thumb(him, k_)
         fur.set(far_of(clock(t)) if t > T_BLOW else 0.0)
         for q in grit:
@@ -349,9 +354,9 @@ def mo6_whack(o):
         g = (up(t, 2.6, 3.0) * (1 - up(t, 6.0, 6.35))) * (0.55 + 0.45 * up(t, 3.0, 6.0)) * (1 + 0.25 * math.sin(t * 17))
         st.root.matrix_basis = T(*(cam.location + (c - cam.location) * 0.96)) @ (cam.location - c).to_track_quat("Z", "Y").to_matrix().to_4x4() @ R("Z", 12 + 50 * t) @ S(max(g, 1e-4) * dist_ * (0.006 + 0.012 * up(t, 3.0, 6.0)))
         st.parts[0].hide_render = g <= 0.01
-        if 10.25 <= t < 11.6:
-            Hw = r @ K_head(p) @ Vector((0, 0, 0.265)); a = t - 10.25
-            stars((Hw.x, Hw.y - 0.05, Hw.z + 0.34 * G + 0.08), a, 2, 0.20 * (1 - 0.6 * up(t, 11.2, 11.6)), 2.0 * pop(a / 0.25) * (1 - up(t, 11.35, 11.6)) + 1e-3, 0.9)
+        if 10.50 <= t < 11.7:
+            Hw = r @ K_head(p) @ Vector((0, 0, 0.265)); a = t - 10.50
+            stars((Hw.x, Hw.y - 0.05, Hw.z + 0.34 * G + 0.08), a, 2, 0.20 * (1 - 0.6 * up(t, 11.3, 11.7)), 2.0 * pop(a / 0.25) * (1 - up(t, 11.45, 11.7)) + 1e-3, 0.9)
     fr.marks = lambda i: dict(head=tuple(man(i / FPS)[0] @ Vector((0, 0, 1.3)))); return fr
 
 

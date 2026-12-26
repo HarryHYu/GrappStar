@@ -185,7 +185,8 @@ def pose(T_, arms=True, quick=False):
     b = math.sin(2 * math.pi * T_ / 2.6); flying = T_ > YANK; still = 0.0 if flying else 1.0; p["hip"] = tuple(Vector(p["hip"]) + Vector((0.004 * math.sin(T_ * 1.1), 0.006 * math.sin(T_ * 0.83), 0.005 * b)) * still); p["lean"] = tuple(Vector(p["lean"]) + Vector((0.6 * math.sin(T_ * 0.9), 0.9 * b, 0)) * still)
     p["blue"] = 1.0 if T_ < PLOP + 0.17 else 0.0; p["puff"] = (1.0 + 0.10 * math.sin(T_ * 5)) * (1 - 0.5 * up(T_, 5.88, PLOP - 0.10)) * (1 - up(T_, PLOP + 0.02, PLOP + 0.19)); p["hat"] = False; p["helmet"] = T_ >= PLOP; p["mouth"] = max(p["mouth"], 0.0)
     r = root(T_); B = r @ T(*p["hip"]) @ R("Z", p["lean"][2]) @ R("Y", p["lean"][1]) @ R("X", p["lean"][0]); h = (0, 0) if quick else looks(T_, B, 0.07, 0.30); e = (0, 0) if quick else looks(T_, B, 0.0, 0.10); most = 62 if flying else 56 if T_ < PLOP else 68
-    head = (max(min(h[0], most), -most), max(min(h[1], 34), -40)); sh = SHAKE(T_); p["head"] = (sh[0], head[1] + sh[1], head[0] + sh[2]); m = (R("Z", p["head"][2]) @ R("Y", p["head"][1]) @ R("X", p["head"][0])).to_3x3(); d = R("Z", e[0]).to_3x3() @ R("Y", e[1]).to_3x3() @ Vector((1, 0, 0)); g = m.inverted() @ d; y, z = math.degrees(math.atan2(g.y, g.x)), math.degrees(math.asin(max(-1, min(1, g.z)))); lim = 24 if flying else 38; y, z = max(min(y, lim), -lim), max(min(z, 24), -20); p["gaze"] = (math.cos(math.radians(z)) * math.cos(math.radians(y)), math.cos(math.radians(z)) * math.sin(math.radians(y)), math.sin(math.radians(z)))
+    # bending for the anchor (8.8 to 9.7) he keeps his head up, or the helmet goes into his chest; only his eyes look down
+    head = (max(min(h[0], most), -most), max(min(h[1], 34 - 26 * up(T_, 8.82, 9.02) * (1 - up(T_, 9.45, 9.70))), -40)); sh = SHAKE(T_); p["head"] = (sh[0], head[1] + sh[1], head[0] + sh[2]); m = (R("Z", p["head"][2]) @ R("Y", p["head"][1]) @ R("X", p["head"][0])).to_3x3(); d = R("Z", e[0]).to_3x3() @ R("Y", e[1]).to_3x3() @ Vector((1, 0, 0)); g = m.inverted() @ d; y, z = math.degrees(math.atan2(g.y, g.x)), math.degrees(math.asin(max(-1, min(1, g.z)))); lim = 24 if flying else 38; y, z = max(min(y, lim), -lim), max(min(z, 24), -20); p["gaze"] = (math.cos(math.radians(z)) * math.cos(math.radians(y)), math.cos(math.radians(z)) * math.sin(math.radians(y)), math.sin(math.radians(z)))
     if T_ < 1.95: u = up(T_, 1.72, 1.95); p["gaze"] = tuple(unit(mix((1, -0.02, 0.02), tuple(p["gaze"]), u)))
     p = blink(p, T_, BLINKS)
     if not arms: return p
@@ -194,7 +195,7 @@ def pose(T_, arms=True, quick=False):
     w = up(T_, 2.10, 2.32) * (1 - up(T_, 2.88, 3.12))
     if w: o_ = 0.05 * abs(math.sin(math.pi * (T_ - 2.32) / 0.19)) if 2.32 < T_ < 2.89 else 0; [p.__setitem__(k, mix(p[k], tuple(H @ Vector((0.03, sg * (0.292 + o_), 0.36 + 0.3 * o_))), w)) for k, sg in (("L", 1), ("R", -1))]
     w = up(T_, GRAB - 0.17, GRAB) * (1 - up(T_, PLOP + 0.10, PLOP + 0.28))
-    if w: M = r.inverted() @ helmet_at(T_, r @ H); [p.__setitem__(k, mix(p[k], tuple(M @ Vector((HOLD[0], sg * HOLD[1], HOLD[2]))), w)) for k, sg in (("L", 1), ("R", -1))]
+    if w: M = r.inverted() @ helmet_at(T_, r @ H); [p.__setitem__(k, mix(p[k], tuple(M @ (Vector((HOLD[0], sg * HOLD[1], HOLD[2])) * (1 + 0.35 * (1 - up(T_, GRAB - 0.10, GRAB))))), w)) for k, sg in (("L", 1), ("R", -1))]
     for k, sg in (("L", 1), ("R", -1)):
         if STROKES[0][0] <= T_ < HAUL_END + 0.35: p[k] = mix(haul(k, T_, sg), p[k], up(T_, HAUL_END, HAUL_END + 0.35))
     return p
@@ -209,7 +210,7 @@ def haul(k, T_, sg):
 
 def DUCK(T_):
     """he puts his head back and looks up into the helmet while it is above him"""
-    return LOOKUP * up(T_, 5.74, 5.94) * (1 - up(T_, 5.98, 6.14))
+    return LOOKUP * up(T_, 5.68, 5.95) * (1 - up(T_, 6.05, 6.20))
 
 
 def SHAKE(T_):
@@ -222,11 +223,11 @@ def hand_swing(T_): return hand("R", T_)
 
 
 # ------------------------------------------------------------------ the helmet that floats by
-GRAB = 5.70; TOP = 6.03                                              # he has it in both hands / it is above his head
-CATCH = (0.85, 0.21, 0.82); TURN = 19.0; OVER_ = (1.08, 0.43, 2.22)          # where he catches it (his own frame, a little to his left), how it is turned there, the bow up
-FWD = 0.066; TILT = 2.5; HIGH = 0.58; SOFT = 1.33; HOLD = (-0.121, 0.426, -0.168); LOOKUP = -12.7             # on the way down: a little forward past the nose, the soft collar opens this far, his hands on the sides, his head back
+GRAB = 5.45; RAISE = 5.62; TOP = 6.00; DOWN = 6.08; SAG = 0.07              # he has it in both hands, lets it sag, lifts; it is above his head, stops there, comes down
+CATCH = (0.85, 0.14, 0.87); TURN = 19.0; OVER_ = (0.93, 0.41, 2.18)          # where he catches it (his own frame, a little to his left), how it is turned there, the bow up
+FWD = 0.068; TILT = 2.5; HIGH = 0.567; SOFT = 1.33; HOLD = (-0.135, 0.40, -0.233); LOOKUP = -10.0             # on the way down: a little forward past the nose, the soft collar opens this far, his hands on the sides, his head back
 _g = root(GRAB) @ Vector(CATCH)
-HP = path([(0.0, -1.95, 0.32, 0.43), (2.2, -1.32, 0.31, 0.47), (3.1, -1.00, 0.30, 0.52), (4.0, -0.62, 0.27, 0.54), (4.7, -0.34, 0.13, 0.54), (5.3, -0.31, -0.08, 0.47), (GRAB, *_g)])
+HP = path([(0.0, -1.95, 0.32, 0.43), (2.2, -1.32, 0.31, 0.47), (3.1, -1.00, 0.30, 0.52), (4.0, -0.62, 0.27, 0.54), (4.7, -0.34, 0.13, 0.54), (5.15, -0.31, -0.08, 0.47), (GRAB, *_g)])
 HR = path([(0.0, 160, -40, 30), (2.2, 70, -28, 34), (4.0, -8, -16, 22), (4.8, -40, 14, 8), (GRAB, -66 + TURN, 0, 0)])
 
 
@@ -235,8 +236,9 @@ def helmet_at(T_, H):
     on = H @ T(0, 0, 0.265)
     def free(t): a, b = HP(t), HR(t); return T(*a) @ R("Z", b[0]) @ R("Y", b[1]) @ R("X", b[2]) @ S(G3)
     if T_ <= GRAB: return free(T_)
-    if T_ < TOP: u = soft((T_ - GRAB) / (TOP - GRAB)); f = free(GRAB); pre = on @ T(FWD, 0, HIGH) @ R("Y", TILT); m = lerpM(f, pre, u); a, b, c = f.to_translation(), root(T_) @ Vector(OVER_), pre.to_translation(); m.translation = a * (1 - u) ** 2 + b * 2 * u * (1 - u) + c * u * u; return m
-    h = HIGH * (1 - up(T_, TOP + 0.02, PLOP - 0.02, lambda u: soft(u) * 0.7 + rush(u) * 0.3)); return on @ T(FWD * soft(h / 0.10), 0, h) @ R("Y", TILT * soft(h / 0.20))
+    if T_ < RAISE: m = free(GRAB); m.translation.z -= SAG * G3 * soft((T_ - GRAB) / (RAISE - GRAB)); return m
+    if T_ < TOP: u = soft((T_ - RAISE) / (TOP - RAISE)); f = free(GRAB); f.translation.z -= SAG * G3; pre = on @ T(FWD, 0, HIGH) @ R("Y", TILT); m = lerpM(f, pre, u); a, b, c = f.to_translation(), root(T_) @ Vector(OVER_), pre.to_translation(); m.translation = a * (1 - u) ** 2 + b * 2 * u * (1 - u) + c * u * u; return m
+    h = HIGH * (1 - up(T_, DOWN, PLOP - 0.02, lambda u: soft(u) * 0.7 + rush(u) * 0.3)); return on @ T(FWD * soft(h / 0.10), 0, h) @ R("Y", TILT * soft(h / 0.20))
 
 
 def loose_at(q):
@@ -313,6 +315,14 @@ def tuck(k, C=None):
         M = np.array(C @ o.matrix_basis); n = len(o.data.vertices); v = np.empty(n * 3); o.data.vertices.foreach_get("co", v); v = v.reshape(-1, 3); w = v @ M[:3, :3].T + M[:3, 3]; r = np.linalg.norm(w, axis=1)
         far = (r > 0.350) & (True if loose is False else w[:, 2] > -0.12)                  # on the way down only what is already up inside it
         if far.any(): w[far] *= (0.350 / r[far])[:, None]; I = np.linalg.inv(M); o.data.vertices.foreach_set("co", (w @ I[:3, :3].T + I[:3, 3]).ravel()); o.data.update()
+
+
+def dodge(P, q):
+    """as he bends for the anchor the rope he pulls up goes round the helmet, not through it and his face. Only what is drawn: the rope itself, and so mo2 and mo3, stay as they were"""
+    u = up(q, 9.13, 9.20) * (1 - up(q, 9.55, 9.70))
+    if not u: return P
+    pp = pose(q, False); c = np.array(root(q) @ T(*pp["hip"]) @ R("Z", pp["lean"][2]) @ R("Y", pp["lean"][1]) @ R("X", pp["lean"][0]) @ T(0, 0, 0.54) @ R("Z", pp["head"][2]) @ R("Y", pp["head"][1]) @ R("X", pp["head"][0]) @ Vector((0, 0, 0.265)))
+    d = P - c; l = np.maximum(np.linalg.norm(d, axis=1), 1e-9); Q = P.copy(); k = l < 0.37 * G3 + 0.020; Q[k] = c + d[k] / l[k, None] * (0.37 * G3 + 0.020); return P + (Q - P) * u
 
 
 def cord2(name, pts, i, before, after, r=0.0052, col="#f5b400"):
@@ -394,7 +404,7 @@ def take(name):
             if t > SLOW_END + 1.6: ank.root.location = (0, 0, -9); ank.root.animation_data_clear(); drop("rope")
             else:
                 ank.root.scale = (A,) * 3; move(ank.root, i, an.at(t - h), an.at(t + h), an.at(t)); ank.root.scale = (A,) * 3
-                P = lambda q: rope.at(max(q, 8.6)); cord2("rope", P(t), i, P(t - h), P(t + h))
+                P = lambda q: dodge(rope.at(max(q, 8.6)), q); cord2("rope", P(t), i, P(t - h), P(t + h))
             c = an.at(min(t, YANK)) @ Vector((0, 0, 0)); gr.set(None if t < LAND else (an.x_land, float(min(c.x + 0.0, an.x_land)), 1.0) if t < YANK else an.end)
             cam.set(t); c = cam.c
             for g in D:
@@ -418,7 +428,8 @@ def FOCUS(t, k):
     return k[2]
 
 
-for _k in START: shot(_k, spp=16, noise=0.05)(take(_k))
+QUICK = dict(mo1_noair=[(6, 40, 8), (135, 151, 4), (213, 222, 6), (223, 235, 4), (236, 251, 6)], mo2_throw=[(0, 13, 6), (14, 44, 10), (45, 56, 6)])          # real motion blur: out of the eye, the lift and pulling down of the helmet, the pick-up, the swing and the throw
+for _k in START: shot(_k, spp=16, noise=0.05, quick=QUICK.get(_k, ()))(take(_k))
 
 
 if __name__ == "__main__":

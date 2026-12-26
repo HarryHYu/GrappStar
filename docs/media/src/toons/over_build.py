@@ -3,7 +3,7 @@ python over_build.py test     reads the places that film.py has stored beside it
 import os, sys, json, glob, math
 from PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageChops
 import timeline as TL
-B2 = TL.SEC["bu1b_dart"]; B3 = B2 + TL.SEC["bu2b_launcher"]; T0 = dict(bu1b_dart=0.0); SHOTS = list(T0); FD = "/usr/share/fonts/truetype/liberation/LiberationSans-"; _f = {}
+B2 = TL.SEC["bu1b_dart"]; B3 = B2 + TL.SEC["bu2b_launcher"]; T0 = dict(bu1b_dart=0.0, bu2b_launcher=B2, bu3b_drop=B3); SHOTS = list(T0); FD = "/usr/share/fonts/truetype/liberation/LiberationSans-"; _f = {}
 def font(px, bold=True):
     k = (round(px * 4) / 4, bold); _f.setdefault(k, ImageFont.truetype(FD + ("Bold" if bold else "Regular") + ".ttf", k[0])); return _f[k]
 soft = lambda u: (lambda u: u * u * (3 - 2 * u))(min(max(u, 0.0), 1.0))
@@ -82,6 +82,8 @@ def draw(t, im, m):
 
 
 def bu1b_dart(t, im, m): return draw(t, im, m)
+def bu2b_launcher(t, im, m): return draw(t + B2, im, m)
+def bu3b_drop(t, im, m): return draw(t + B3, im, m)
 
 
 def test():

@@ -154,7 +154,7 @@ SEAT = None
 MID = Vector((0.080, 0, 0))
 def own_turn(t):
     """how the dart hangs in bu1b: nearly still while it is put together, then over and over (SPIN), a moment belly up, and right again"""
-    calm = 1 - soft((t - B2 + 1.2) / 0.9); a, b = SPIN; w = soft((t - a) / 0.5) * (1 - soft((t - a - 2.3) / 0.8)); roll = 540 * soft((t - a - 0.1) / 3.0) + 180 * soft((t - b + 0.95) / 0.95)
+    calm = 1 - soft((t - B2 + 1.2) / 0.9); a, b = SPIN; w = soft((t - a) / 0.5) * (1 - soft((t - a - 1.6) / 0.8)); roll = 540 * soft((t - a - 0.1) / 2.3) + 180 * soft((t - b + 0.95) / 0.95)
     return R("Z", 165 + 26 * w * math.sin((t - a) * 2.3)) @ R("Y", 1.2 * math.sin(t * 0.7) * calm + 26 * w * math.sin((t - a) * 2.0)) @ R("X", -12 + 1.0 * math.sin(t * 0.9 + 1) * calm + roll)
 def at_dart(x, y=0, z=0): return np.array(Vector(C1) + (R("Z", 165) @ R("X", -12)) @ (Vector((x, y, z)) / 1000 - MID))      # a point of the hanging dart (mm)
 SEAM = (-97, 14, 0.74, 98, 8)                                          # the join bu1b -> bu2b: camera round C1 + 12 mm (degrees round, degrees up, m, lens, f), still from 0.3 s before; the dart hangs still at C1, nose to the right: Z 165, X -12 degrees
@@ -237,7 +237,7 @@ def take(t0, S=None):
                 for o in have[i]: P = o.parent.matrix_world.copy(); its.append((o, o.matrix_basis.copy(), P, P.inverted(), i in BODY))
             bb = np.vstack([np.array([o.matrix_world @ Vector(c) for c in o.bound_box]) for o, *_ in its]); c = Vector((bb.min(0) + bb.max(0)) / 2)
             a = camera_at(q.click - q.dur); cp, ct = Vector(a[:3]), Vector(a[3:6]); fw = (ct - cp).normalized(); rt = fw.cross(Vector((0, 0, 1))).normalized(); up_ = rt.cross(fw); hw = (ct - cp).length * 18.0 / a[6]                                        # half the width of the picture at the target
-            home = (Matrix.Translation(Vector((OFF + V3(0, 0, HIGH * 1000)) / 1000)) if big else dart_pose(q.click, seat)); h0 = home @ c; e_ = home.to_3x3() @ Vector(q.way[0] - q.way[1]).normalized(); near = 1.35 if e_.y > 0.4 else 0.85 if q.name in ("covers", "belly") else 0.30                                    # it appears beside the lens, a little out of the picture
+            home = (Matrix.Translation(Vector((OFF + V3(0, 0, HIGH * 1000)) / 1000)) if big else dart_pose(q.click, seat)); h0 = home @ c; e_ = home.to_3x3() @ Vector(q.way[0] - q.way[1]).normalized(); near = 1.35 if e_.y > 0.4 else 0.85 if q.name in ("covers", "belly", "deck 1", "deck 2", "batteries", "clamp 1", "clamp 2") else 0.30                                    # it appears beside the lens, a little out of the picture
             st = cp + fw * (ct - cp).length * near + rt * hw * near * 1.25 * q.side[0] / max(abs(q.side[0]), abs(q.side[1])) * 1.35 + up_ * hw * near * q.side[1] / max(abs(q.side[0]), abs(q.side[1])) * 1.1; off = home.to_3x3().inverted() @ (st - h0) * 1000; s_ = np.array(off)
             if q.dir @ s_ > 0 and abs(q.dir[1]) < 0.5 and near < 1: s_ = s_ - q.dir * (q.dir @ s_) * 1.2                                    # never from the wrong side
             q.prepare(s_); q.items, q.c = its, c; objs += [o for o, *_ in its]; IT.append(q)
@@ -399,7 +399,7 @@ SOFT_ = ("d:nose", "d:drill_leg_L_auger", "d:drill_leg_R_auger")      # orange: 
 def fade(t, a, b, w=0.35): return soft((t - a) / w) * (1 - soft((t - b) / w))
 def dart_looks(t, ob, rest, glass):
     """while labels stand, what they do not name goes darker; the frame turns to glass where it would hide a part; at the end only the orientation sensor glows"""
-    X = fade(t, SPIN[0] + 0.1, SPIN[1] - 0.35, 0.5); G2 = fade(t, 4.05, 7.0); G5 = fade(t, 17.55, 20.75); G1 = fade(t, 1.5, 3.6); dull = 0.0; on = set()
+    X = fade(t, SPIN[0] + 0.1, SPIN[1] - 0.35, 0.5); G2 = fade(t, 4.05, 7.0); G5 = fade(t, 17.55, 20.75); G1 = fade(t, 1.5, 7.0); dull = 0.0; on = set()
     for k, (a, b) in GROUPS.items():
         u = fade(t, a - 0.1, b - 0.15, 0.4)
         if u > 0: dull = u; on = {LABELS[n][0] for n in LABELS if LABELS[n][2] == b and LABELS[n][1] < B2}
@@ -408,7 +408,7 @@ def dart_looks(t, ob, rest, glass):
     if "d:cell_1" in on: on |= {"d:contacts_mid_strip"}
     if "d:xiao" in on: on |= {"d:antenna", "d:xiao_antenna"}
     for n, v in ob.items():
-        gh = max((0.80 if n in SOFT_ else 0.97) * X if n in SHELL else 0.0, max(0.92 * G2, 0.75 * G5, 0.72 * G1) if n == "d:frame" else 0.0); du = max(0.62 * dull if n not in on else 0.0, (0.0 if n in SHELL else 0.62) * X if n != "d:bno085" else 0.0)
+        gh = max((0.80 if n in SOFT_ else 0.97) * X if n in SHELL else 0.0, max(0.72 * G1 + 0.20 * G2, 0.75 * G5) if n == "d:frame" else 0.0); du = max(0.62 * dull if n not in on else 0.0, (0.0 if n in SHELL else 0.62) * X if n != "d:bno085" else 0.0)
         if n in ("d:cell_1", "d:cell_2"): du -= 3.0 * G2                      # black cells in a black frame: lighter while they are named
         for o in v: look_of(o, ghost=gh, dull=du, glow=3.0 * X if n == "d:bno085" else 0.0)
     for o in rest: look_of(o, ghost=0.0, dull=max(0.62 * dull, 0.66 * X), glow=0.0)

@@ -48,10 +48,10 @@ def blue_sky(az, el, sun=4.4, sky=1.0):
 def cart_field(o):
     """the anchor has caught in the paddock: the cart jerks forward, he nearly falls off"""
     import shots as S, outside2 as O2
-    f = E.Field(5, near=(0.55, 0.55), step=0.002); f.build(); f.crumbs(30000, R=1.0, smax=0.010, stones=500, straws=500); S.meadow2(f, float(o.get("clear", 0.36)), 1.5); z = float(f.z(0.0, 0.0)); g = 0.36; B = T(0, 0, z - 0.006) @ S_(g); K.cart(B @ R("Y", -7) @ T(0, 0, 0.05)); r = B @ R("Y", -7) @ T(-0.25, 0, 0.575)
-    p = dict(hip=(0, 0, 0.17), lean=(0, 38, 0), head=(0, -26, 0), gaze=(1, 0, -0.05), wide=0.9, lid=0.0, mouth=1.0, brow=22, browz=0.03, L=(0.80, 0.09, 0.42), R=(0.86, -0.07, 0.40), eL=(0, 1, 0.2), eR=(0, -1, 0.2), fL=(0.36, 0.20, 0.30), fR=(-0.10, -0.24, 0.42), kL=(0.6, 0.5, 1), kR=(0.6, -0.5, 0.6), toe=(-30, 40), hat=False); K.guy("farmer", p, r)
-    k = K.Kit("hat", r @ T(-0.42, 0.03, 1.12) @ R("Y", -38) @ R("X", 14)); K.strawhat(k, Matrix()); a = Vector((1.05, -0.10, float(f.z(1.05, -0.10)))); K.anchor(root=T(*a) @ R("Z", 184) @ R("Y", 76) @ R("Z", 90) @ S_(g) @ T(0, 0, -0.05) if False else T(a.x, a.y, a.z + 0.035) @ R("Z", 5) @ R("Y", -74) @ R("Z", 90) @ S_(g)); ring = T(a.x, a.y, a.z + 0.035) @ R("Z", 5) @ R("Y", -74) @ R("Z", 90) @ S_(g) @ Vector((0, 0, 0.85)); h = [r @ Vector(q) for q in (p["L"], p["R"])]; K.rope([ring, h[1], h[0], h[0] + Vector((-0.05, 0.03, -0.05)), h[0] + Vector((-0.10, 0.05, -0.16))], 0.0052, smooth_=0)
-    blue_sky(-70, 30, 4.6, 1.1); E.camera((1.10, -1.86, 0.44), (0.46, 0, 0.285), 40, 7.0, (0.0, -0.1, 0.40))
+    f = E.Field(5, near=(0.55, 0.55), step=0.002); f.build(); f.crumbs(30000, R=1.0, smax=0.010, stones=500, straws=500); S.meadow2(f, float(o.get("clear", 0.36)), 1.5); z = float(f.z(0.0, 0.0)); g = 0.36; B = T(0, 0, z - 0.006) @ S_(g); K.cart(B @ R("Y", -7) @ T(0, 0, 0.05)); r = B @ R("Y", -7) @ T(-0.16, 0, 0.525)
+    p = dict(hip=(0, 0, 0.48), lean=(0, 34, 0), head=(0, -24, 0), gaze=(1, 0, -0.05), wide=0.9, lid=0.0, mouth=1.0, brow=22, browz=0.03, L=(0.76, 0.09, 0.72), R=(0.82, -0.07, 0.70), eL=(0, 1, 0.2), eR=(0, -1, 0.2), fL=(0.34, 0.17, 0.0), fR=(-0.42, -0.22, 0.36), kL=(1, 0.1, 0.4), kR=(1, -0.1, -0.6), toe=(-6, 62), hat=False); K.guy("farmer", p, r)
+    k = K.Kit("hat", r @ T(-0.30, 0.03, 1.50) @ R("Y", -38) @ R("X", 14)); K.strawhat(k, Matrix()); a = Vector((1.05, -0.10, float(f.z(1.05, -0.10)))); K.anchor(root=T(*a) @ R("Z", 184) @ R("Y", 76) @ R("Z", 90) @ S_(g) @ T(0, 0, -0.05) if False else T(a.x, a.y, a.z + 0.035) @ R("Z", 5) @ R("Y", -74) @ R("Z", 90) @ S_(g)); ring = T(a.x, a.y, a.z + 0.035) @ R("Z", 5) @ R("Y", -74) @ R("Z", 90) @ S_(g) @ Vector((0, 0, 0.85)); h = [r @ Vector(q) for q in (p["L"], p["R"])]; K.rope([ring, h[1], h[0], h[0] + Vector((-0.05, 0.03, -0.05)), h[0] + Vector((-0.10, 0.05, -0.16))], 0.0052, smooth_=0)
+    blue_sky(-70, 30, 4.6, 1.1); E.camera((1.42, -2.02, 0.62), (0.42, 0, 0.415), 41, 7.0, (0.0, -0.1, 0.50))
 
 S_ = S
 
@@ -121,13 +121,13 @@ TR = ((0.104, 0.030, 0.009, 0.30), (-0.104, 0.030, 0.009, 0.30))
 def moon_gasp(o):
     """on the rover on the Moon, no air: the helmet drifts past, he reaches for it"""
     m = Moon(5, tracks=TR, craters=((1.5, 1.7, 0.55, 0.11), (-1.6, 1.9, 0.8, 0.16), (0.75, -0.62, 0.16, 0.03))); m.build(); m.rocks(); rover0(0.09, -0.003)
-    r = T(-0.10, 0.02, 0.139) @ R("Z", -52) @ S_(G3); p = dict(hip=(0, 0, 0.17), lean=(0, -7, 6), head=(0, -6, 14), gaze=(1, 0.75, 0.12), wide=1.0, lid=0, puff=1.0, blue=0.7, brow=26, browz=0.035, L=(0.42, 0.62, 0.66), eL=(-0.2, 0.6, -0.8), R=(0.22, -0.07, 0.61), eR=(0.1, -1, -0.5), fL=(0.44, 0.17, 0), fR=(0.40, -0.19, 0), kL=(0.2, 0.4, 1), kR=(0.2, -0.4, 1), toe=(-10, -10), hat=False); K.guy("astronaut", p, r)
+    r = T(-0.10, 0.02, 0.139) @ R("Z", -52) @ S_(G3); p = dict(hip=(0, 0, 0.17), lean=(0, -12, 6), head=(0, -6, 10), gaze=(1, 0.30, 0.12), wide=1.0, lid=0, puff=1.0, blue=0.7, brow=26, browz=0.035, L=(0.42, 0.62, 0.66), eL=(-0.2, 0.6, -0.8), R=(0.22, -0.07, 0.61), eR=(0.1, -1, -0.5), fL=(0.47, 0.25, 0.0), fR=(0.47, -0.25, 0.0), kL=(0.1, 0.7, 1), kR=(0.1, -0.7, 1), toe=(-24, -24), hat=False); K.guy("astronaut", p, r)
     K.helmet(K.Kit("hel", T(0.265, -0.06, 0.42) @ R("Z", -58) @ R("Y", -14) @ R("X", 24) @ S_(G3)), Matrix()); space(-128, 26, 5.6, (99.0, 8.6, 2.3)); E.camera((0.62, -1.58, 0.36), (0.085, -0.03, 0.318), 43, 9.0, (-0.1, 0, 0.42))
 
 def newton(o):
     """he pulled too hard: he and the anchor fly at each other"""
     m = Moon(5, tracks=((0.104, 0.030, 0.009, -0.45), (-0.104, 0.030, 0.009, -0.45)), craters=((2.2, 2.7, 0.75, 0.14), (0.3, 2.1, 0.4, 0.08), (0.95, -0.55, 0.14, 0.03))); m.build(); m.rocks(); rover0(-0.66, -0.003)
-    r = T(-0.20, 0.03, 0.40) @ R("Z", -48) @ R("Y", 52) @ S_(G3); p = dict(hip=(0, 0, 0.45), lean=(0, 0, 0), head=(0, -44, 24), gaze=(1, 0.60, -0.06), wide=1.0, lid=0, mouth=1.0, brow=26, browz=0.03, L=(0.42, 0.62, 0.92), R=(0.30, -0.52, 1.12), eL=(0, 1, -0.2), eR=(0, -1, -0.2), fL=(-0.22, 0.24, 0.02), fR=(0.12, -0.20, 0.16), kL=(1, 0.4, 0), kR=(1, -0.4, 0), toe=(35, 20), helmet=True); K.guy("astronaut", p, r)
+    r = T(-0.20, 0.03, 0.40) @ R("Z", -48) @ R("Y", 52) @ S_(G3); p = dict(hip=(0, 0, 0.45), lean=(0, 0, 0), head=(0, -44, 14), gaze=(1, -0.12, -0.10), wide=1.0, lid=0, mouth=1.0, brow=26, browz=0.03, L=(0.42, 0.62, 0.92), R=(0.30, -0.52, 1.12), eL=(0, 1, -0.2), eR=(0, -1, -0.2), fL=(-0.22, 0.24, 0.02), fR=(0.12, -0.20, 0.16), kL=(1, 0.4, 0), kR=(1, -0.4, 0), toe=(35, 20), helmet=True); K.guy("astronaut", p, r)
     A = T(0.66, -0.10, 0.31) @ R("Z", 24) @ R("Y", -68) @ R("Z", 62) @ S_(G3 * 1.05); K.anchor(root=A); h = r @ Vector(p["L"]); ring = A @ Vector((0, 0, 0.85)); K.rope([h + Vector((-0.02, 0, -0.10)), h, h + Vector((0.09, -0.03, 0.05)), h + Vector((0.17, 0.0, -0.03)), ring + Vector((-0.07, 0.0, -0.045)), ring], 0.0045)
     space(-66, 27, 5.6, (113, 9.0, 2.3)); E.camera((0.42, -1.90, 0.32), (0.17, 0, 0.385), 38, 9.0, (0.0, 0, 0.42))
 
@@ -139,7 +139,7 @@ def dart_free(M, leg=0.0, pod=0.0):
 def bonk(o):
     """32 m further on he has just stood up, and here comes the dart"""
     m = Moon(9, craters=((1.4, 2.0, 0.6, 0.12), (-0.5, 1.5, 0.35, 0.07), (0.05, -0.75, 0.2, 0.035))); m.build(); m.rocks(seed=8); z = float(m.z(0.0, 0.0))
-    r = T(-0.13, 0, z - 0.004) @ R("Z", -26) @ R("Y", -15) @ S_(0.34); p = dict(hip=(0, 0, 0.47), lean=(0, -8, 0), head=(0, -10, -4), gaze=(1, 0.18, 0.06), cross=0.42, wide=1.0, lid=0, mouth=0.8, brow=24, browz=0.03, L=(0.18, 0.58, 0.80), R=(0.10, -0.60, 0.92), eL=(0, 1, -0.6), eR=(0, -1, -0.6), fL=(0.10, 0.17, 0.0), fR=(0.42, -0.15, 0.20), kL=(1, 0.3, 0), kR=(1, -0.3, 0.3), toe=(0, -28), helmet=True); k = K.guy("astronaut", p, r); v = r @ k.H @ Vector((0.385, 0.03, 0.275)); f = (r @ k.H).to_3x3() @ Vector((1, 0, 0.0)); f.normalize(); print("visor", v[:], f[:])
+    r = T(-0.13, 0, z - 0.004) @ R("Z", -26) @ R("Y", -15) @ S_(0.34); p = dict(hip=(0, 0, 0.47), lean=(0, -8, 0), head=(0, -10, -4), gaze=(1, 0.02, 0.02), cross=0.16, wide=1.0, lid=0, mouth=0.8, brow=24, browz=0.03, L=(0.18, 0.58, 0.80), R=(0.10, -0.60, 0.92), eL=(0, 1, -0.6), eR=(0, -1, -0.6), fL=(0.10, 0.17, 0.0), fR=(0.42, -0.15, 0.20), kL=(1, 0.3, 0), kR=(1, -0.3, 0.3), toe=(0, -28), helmet=True); k = K.guy("astronaut", p, r); v = r @ k.H @ Vector((0.385, 0.03, 0.275)); f = (r @ k.H).to_3x3() @ Vector((1, 0, 0.0)); f.normalize(); print("visor", v[:], f[:])
     DX = float(o.get("dx", 0.0)); q = T(*v) @ R("Z", 13) @ R("Y", -5) @ T(DX, 0, 0); d = dart_free(q); bpy.context.view_layer.update(); bb = np.array([x.matrix_world @ Vector(c) for x in d.root.children_recursive if x.type == "MESH" for c in x.bound_box]); print("dart box", bb.min(0).round(3), bb.max(0).round(3))
     tail = q @ Vector((0.160, 0, 0)); K.rope([tail, tail + Vector((0.10, 0.012, 0.004)), tail + Vector((0.30, 0.05, 0.035)), tail + Vector((0.7, 0.13, 0.06)), tail + Vector((1.6, 0.3, 0.10))], 0.0016, "#f5b400")
     st = K.mat("star", "#ffd23f", 0.5, emit=0.8)

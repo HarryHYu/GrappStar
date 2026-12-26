@@ -23,11 +23,13 @@ def mat(name, col, rough=0.72, metal=0.0, vary=0.16, spec=0.35, bevel=0.007, emi
     if emit: b.inputs["Emission Color"].default_value = c; b.inputs["Emission Strength"].default_value = emit
     _m[name] = m; return m
 
-def glass(name="visor", tint=(0.93, 0.97, 1.0), refl=0.10):
+def glass(name="visor", tint=(1.0, 0.86, 0.56), film=0.06, refl=0.10):
+    """gold visor you can still see his face through: tinted glass, a thin gold film that catches the light (more at the rim), a gold mirror on top"""
     if name in _m: return _m[name]
-    m = bpy.data.materials.new(name); m.use_nodes = True; nt = m.node_tree; nt.nodes.clear(); o = nt.nodes.new("ShaderNodeOutputMaterial"); t = nt.nodes.new("ShaderNodeBsdfTransparent"); t.inputs[0].default_value = (*tint, 1); g = nt.nodes.new("ShaderNodeBsdfGlossy"); g.inputs["Roughness"].default_value = 0.03
-    f = nt.nodes.new("ShaderNodeLayerWeight"); f.inputs[0].default_value = 0.25; k = nt.nodes.new("ShaderNodeMath"); k.operation = "MULTIPLY_ADD"; k.inputs[1].default_value = 0.55; k.inputs[2].default_value = refl; x = nt.nodes.new("ShaderNodeMixShader")
-    nt.links.new(f.outputs["Facing"], k.inputs[0]); nt.links.new(k.outputs[0], x.inputs[0]); nt.links.new(t.outputs[0], x.inputs[1]); nt.links.new(g.outputs[0], x.inputs[2]); nt.links.new(x.outputs[0], o.inputs[0]); _m[name] = m; return m
+    m = bpy.data.materials.new(name); m.use_nodes = True; nt = m.node_tree; nt.nodes.clear(); N = nt.nodes.new; L = nt.links.new; o = N("ShaderNodeOutputMaterial"); t = N("ShaderNodeBsdfTransparent"); lp = N("ShaderNodeLightPath"); c = N("ShaderNodeMix"); c.data_type = "RGBA"; c.inputs[6].default_value = (*tint, 1); c.inputs[7].default_value = (1.0, 0.95, 0.86, 1); L(lp.outputs["Is Shadow Ray"], c.inputs[0]); L(c.outputs[2], t.inputs[0])
+    f = N("ShaderNodeLayerWeight"); f.inputs[0].default_value = 0.35
+    def amount(lo, hi): k = N("ShaderNodeMath"); k.operation = "MULTIPLY_ADD"; k.inputs[1].default_value = hi - lo; k.inputs[2].default_value = lo; L(f.outputs["Facing"], k.inputs[0]); q = N("ShaderNodeMath"); q.operation = "MULTIPLY"; L(k.outputs[0], q.inputs[0]); u = N("ShaderNodeMath"); u.operation = "SUBTRACT"; u.inputs[0].default_value = 1; L(lp.outputs["Is Shadow Ray"], u.inputs[1]); L(u.outputs[0], q.inputs[1]); return q.outputs[0]
+    d = N("ShaderNodeBsdfDiffuse"); d.inputs[0].default_value = (1.0, 0.52, 0.10, 1); x = N("ShaderNodeMixShader"); L(amount(film, 0.80), x.inputs[0]); L(t.outputs[0], x.inputs[1]); L(d.outputs[0], x.inputs[2]); g = N("ShaderNodeBsdfGlossy"); g.inputs[0].default_value = (1.0, 0.74, 0.34, 1); g.inputs["Roughness"].default_value = 0.06; y = N("ShaderNodeMixShader"); L(amount(refl, 0.70), y.inputs[0]); L(x.outputs[0], y.inputs[1]); L(g.outputs[0], y.inputs[2]); L(y.outputs[0], o.inputs[0]); _m[name] = m; return m
 
 class Kit:
     """collects parts; every part has its own place, all hang on one empty"""
@@ -109,7 +111,7 @@ def guy(outfit, pose=None, root=None, name="guy"):
         for sg in (1, -1): k.tube([at(-0.25, sg * 0.10, 0.14), at(-0.05, sg * 0.33, 0.06), at(0.20, sg * 0.24, 0.14), at(0.29, sg * 0.09, 0.22)], 0.017, dark, 6)
     # ---- legs, arms
     for sg, f, kn, toe in ((1, p["fL"], p["kL"], p["toe"][0]), (-1, p["fR"], p["kR"], p["toe"][1])):
-        a, b = B @ Vector((0, sg * 0.125, -0.05)), Vector(f) + Vector((0, 0, 0.13)); m = bend(a, b, 0.23, 0.22, kn); k.limb(a, m, 0.108 * fat, 0.088 * fat, leg, 8, 0.03); k.limb(m, b, 0.090 * fat, 0.085 * fat, leg, 8, 0.03); F = T(*b) @ R("Z", sg * 9) @ R("Y", toe)
+        a, b = B @ Vector((0, sg * 0.125, -0.05)), Vector(f) + Vector((0, 0, 0.13)); m = bend(a, b, 0.23, 0.22, kn); bi = B.inverted() @ b; k.hidden = getattr(k, "hidden", 0) + int(-0.12 < bi.z < 0.45 and math.hypot(bi.x / 0.9, bi.y) < 0.27 * fat); k.limb(a, m, 0.108 * fat, 0.088 * fat, leg, 8, 0.03); k.limb(m, b, 0.090 * fat, 0.085 * fat, leg, 8, 0.03); F = T(*b) @ R("Z", sg * 9) @ R("Y", toe)
         k.lathe([(0.080 * fat, -0.13), (0.086 * fat, -0.05), (0.092 * fat, 0.05), (0.108 * fat, 0.075), (0.108 * fat, 0.10)], boot, F, 9); k.ball((0.135 * fat, 0.082 * fat, 0.075 * fat), boot, F @ T(0.075, 0, -0.068), 2, 0.03)
         if outfit == "astronaut": k.lathe([(0.105, -0.02), (0.112, 0.0), (0.105, 0.02)], mat("suitgrey", "#9aa0a6"), T(*m), 9)
     for sg, h, e in ((1, p["L"], p["eL"]), (-1, p["R"], p["eR"])):
@@ -142,6 +144,7 @@ def guy(outfit, pose=None, root=None, name="guy"):
     if outfit == "pirate" and p["hat"]: tricorn(k, H @ T(-0.01, 0, 0.415) @ R("Y", -5)); k.tube([H @ (Vector((0.01, 0.245, 0.20)) + 0.032 * Vector((math.cos(a), 0, math.sin(a)))) for a in np.linspace(0, 2 * math.pi, 10, endpoint=False)], 0.008, mat("gold", "#e0a526", 0.35, 0.9), 5, True)
     if outfit == "farmer" and p["hat"]: strawhat(k, H @ T(-0.01, 0, 0.415) @ R("Y", -7)); k.tube([H @ Vector((0.292, -0.045, 0.125)), H @ Vector((0.37, -0.10, 0.112)), H @ Vector((0.45, -0.145, 0.085))], 0.0065, mat("straw", "#dcb45a", 0.8), 5)
     if p["helmet"]: helmet(k, H @ T(0, 0, 0.265))
+    if k.hidden: print("WARNING", name, outfit, "a foot is inside the body")
     k.B, k.H = B, H; return k
 
 def tricorn(k, M):
@@ -152,10 +155,15 @@ def tricorn(k, M):
 def strawhat(k, M):
     st, band = mat("straw", "#dcb45a", 0.8), mat("band", "#9c2f28"); w = lambda a, j: (1, 0.022 * math.sin(2 * a + 0.6) * (j in (0, 1)) + 0.016 * math.sin(5 * a) * (j in (0, 1))); k.lathe([(0.43, 0.012), (0.42, 0.028), (0.235, 0.018), (0.225, 0.10), (0.20, 0.17), (0.12, 0.195)], st, M, 16, wob=w); k.lathe([(0.243, 0.022), (0.241, 0.030), (0.234, 0.072), (0.230, 0.076)], band, M, 16)
 
+def shine():
+    """soft white streak on glass"""
+    if "shine" in _m: return _m["shine"]
+    m = bpy.data.materials.new("shine"); m.use_nodes = True; nt = m.node_tree; nt.nodes.clear(); o = nt.nodes.new("ShaderNodeOutputMaterial"); t = nt.nodes.new("ShaderNodeBsdfTransparent"); e = nt.nodes.new("ShaderNodeEmission"); e.inputs[0].default_value = (1, 0.93, 0.78, 1); e.inputs[1].default_value = 0.9; x = nt.nodes.new("ShaderNodeMixShader"); x.inputs[0].default_value = 0.55; nt.links.new(t.outputs[0], x.inputs[1]); nt.links.new(e.outputs[0], x.inputs[2]); nt.links.new(x.outputs[0], o.inputs[0]); _m["shine"] = m; return m
+
 def helmet(k, M):
     """round glass in a white shell, open at the front; middle at 0"""
     sh, gr, org = mat("suit", "#eceae4", 0.65), mat("suitgrey", "#9aa0a6", 0.6), mat("suitorange", "#ff6a13", 0.55); n, q, r = 16, 9, 0.385; v = [(-r * math.cos(t), r * math.sin(t) * math.cos(b), r * math.sin(t) * math.sin(b)) for t in np.radians(np.linspace(4, 118, q)) for b in np.linspace(0, 2 * math.pi, n, endpoint=False)]; f = [(j * n + i, j * n + (i + 1) % n, (j + 1) * n + (i + 1) % n, (j + 1) * n + i) for j in range(q - 1) for i in range(n)] + [tuple(range(n))[::-1]]; o = k.add(v, f, sh, M); md = o.modifiers.new("t", "SOLIDIFY"); md.thickness = 0.022; md.offset = -1
-    t = math.radians(118); k.tube([(-r * math.cos(t) * 0.99, r * math.sin(t) * 0.99 * math.cos(b), r * math.sin(t) * 0.99 * math.sin(b)) for b in np.linspace(0, 2 * math.pi, 20, endpoint=False)], 0.024, gr, 6, True, M); k.eyeball(r * 0.955, glass(), M); k.lathe([(0.20, -0.385), (0.232, -0.37), (0.232, -0.315), (0.215, -0.30)], gr, M, 14, caps=False)
+    t = math.radians(118); k.tube([(-r * math.cos(t) * 0.99, r * math.sin(t) * 0.99 * math.cos(b), r * math.sin(t) * 0.99 * math.sin(b)) for b in np.linspace(0, 2 * math.pi, 20, endpoint=False)], 0.024, gr, 6, True, M); k.eyeball(r * 0.955, glass(), M); [k.tube([M @ (r * 0.972 * Vector((math.cos(math.radians(e_)) * math.cos(math.radians(z_)), math.cos(math.radians(e_)) * math.sin(math.radians(z_)), math.sin(math.radians(e_))))) for e_ in np.linspace(e0, e1, 9)], [w_ * math.sin(math.pi * (0.10 + 0.80 * q / 8)) for q in range(9)], shine(), 6) for z_, e0, e1, w_ in ((-41, 4, 40, 0.017), (-31, 24, 43, 0.010))]; k.lathe([(0.20, -0.385), (0.232, -0.37), (0.232, -0.315), (0.215, -0.30)], gr, M, 14, caps=False)
     for sg in (1, -1): k.lathe([(0.085, 0), (0.085, 0.035), (0.06, 0.05)], gr, M @ T(-0.03, sg * 0.365, 0) @ R("X", -sg * 90), 10); k.lathe([(0.045, 0.04), (0.045, 0.062)], org, M @ T(-0.03, sg * 0.365, 0) @ R("X", -sg * 90), 8)
     k.box(0.13, 0.05, 0.035, org, M @ T(-0.03, 0, 0.388)); k.limb(M @ Vector((-0.14, 0.17, 0.30)), M @ Vector((-0.17, 0.22, 0.47)), 0.012, 0.007, gr, 5); k.ball(0.022, org, M @ T(-0.17, 0.22, 0.48), 1, 0)
 
@@ -189,7 +197,8 @@ def boat(root=None):
     for x, w in ((-0.56, 0.78), (0.12, 0.92)): k.box(0.20, w, 0.035, W[2], T(x, 0, 0.17))
     k.limb((0.52, 0, -0.1), (0.52, 0, 1.75), 0.036, 0.022, W[1], 7); k.limb((0.52, -0.42, 1.42), (0.52, 0.42, 1.42), 0.020, 0.016, W[0], 6); sail = mat("sail", "#efe3c4", 0.9); n, m = 7, 6; v = [(0.52 + 0.045 + 0.10 * math.sin(math.pi * j / (m - 1)) * (0.6 + 0.4 * math.cos(i)), (-0.40 + 0.80 * i / (n - 1)) * (0.93 + 0.12 * j / (m - 1)), 1.40 - 0.72 * j / (m - 1) + (0.045 if (i % 2 and j == m - 1) else 0)) for j in range(m) for i in range(n)]; o = k.add(v, [(j * n + i, (j + 1) * n + i, (j + 1) * n + i + 1, j * n + i + 1) for j in range(m - 1) for i in range(n - 1)], sail); md = o.modifiers.new("t", "SOLIDIFY"); md.thickness = 0.008
     k.box(0.012, 0.17, 0.15, mat("patch", "#b8322c"), T(0.645, 0.14, 1.02) @ R("X", 12)); fl = mat("felt", "#1b1a20", 0.85); v = [(0.52 - 0.02 - 0.34 * i / 5, 0.03 * math.sin(i * 1.3), z + 0.012 * math.sin(i * 1.1)) for z in (1.72, 1.53) for i in range(6)]; o = k.add(v, [(i, i + 1, 7 + i, 6 + i) for i in range(5)], fl); md = o.modifiers.new("t", "SOLIDIFY"); md.thickness = 0.008; bone = mat("bone", "#f2eee2", 0.6)
-    for sg in (1, -1): k.ball((0.040, 0.014, 0.036), bone, T(0.335, 0.032 + sg * 0.012, 1.645), 1, 0); k.box(0.034, 0.018, 0.022, bone, T(0.335, 0.032 + sg * 0.012, 1.600)); [k.ball((0.010, 0.006, 0.010), fl, T(0.335 + e, 0.032 + sg * 0.026, 1.648), 1, 0) for e in (-0.015, 0.015)]
+    for sg in (1, -1):                                          # skull on both sides of the flag
+        X = T(0.340, 0.003, 1.640) @ R("Z", 29) @ T(0, sg * 0.010, 0); k.ball((0.066, 0.012, 0.056), bone, X, 2, 0); k.box(0.066, 0.018, 0.036, bone, X @ T(0, 0, -0.058)); [k.ball((0.018, 0.006, 0.019), fl, X @ T(e, sg * 0.011, 0.0), 1, 0) for e in (-0.026, 0.026)]; k.ball((0.007, 0.006, 0.011), fl, X @ T(0, sg * 0.011, -0.026), 1, 0)
     return k
 
 def cart(root=None):
@@ -207,16 +216,19 @@ def cart(root=None):
     return k
 
 def alien(pose=None, root=None):
-    """little green Martian: big head, three fingers, two stalks. pose: gaze, L, R, lean, mouth, wide"""
-    p = dict(gaze=(1, 0, 0), L=(0.12, 0.24, 0.22), R=(0.12, -0.24, 0.22), lean=(0, 0, 0), mouth=0.0, wide=0.0, lid=0.1, head=(0, 0, 0)); p.update(pose or {}); k = Kit("alien", root, 41); gn, gd, gl = mat("alien", "#6cc24a", 0.5), mat("alien2", "#3f8f35", 0.55), mat("alien3", "#c9f27b", 0.45, emit=0.25); C = colours(); B = T(0, 0, 0.20) @ R("Z", p["lean"][2]) @ R("Y", p["lean"][1]) @ R("X", p["lean"][0]); H = B @ T(0, 0, 0.29) @ R("Z", p["head"][2]) @ R("Y", p["head"][1]) @ R("X", p["head"][0])
+    """little green Martian: big round head, pointed chin, black almond eyes, three fingers. pose: gaze, L, R, lean, mouth, wide"""
+    p = dict(gaze=(1, 0, 0), L=(0.12, 0.24, 0.22), R=(0.12, -0.24, 0.22), lean=(0, 0, 0), mouth=0.0, wide=0.0, lid=0.1, head=(0, 0, 0)); p.update(pose or {}); k = Kit("alien", root, 41); gn, gd, gl = mat("alien", "#5fc23f", 0.5, vary=0.10), mat("alien2", "#3f8f35", 0.55), mat("alien3", "#c9f27b", 0.45, emit=0.25); C = colours(); B = T(0, 0, 0.20) @ R("Z", p["lean"][2]) @ R("Y", p["lean"][1]) @ R("X", p["lean"][0]); H = B @ T(0, 0, 0.29) @ R("Z", p["head"][2]) @ R("Y", p["head"][1]) @ R("X", p["head"][0])
     k.lathe([(0.075, -0.06), (0.125, 0.03), (0.13, 0.11), (0.095, 0.21), (0.05, 0.28)], gn, B, 9, (0.9, 1)); k.ball((0.095, 0.10, 0.12), mat("alienbelly", "#a5dd7d", 0.5), B @ T(0.040, 0, 0.085), 2, 0.02)
     for sg in (1, -1): k.limb(B @ Vector((0, sg * 0.06, -0.02)), (0.0, sg * 0.075, 0.05), 0.042, 0.036, gn, 6); k.ball((0.075, 0.05, 0.035), gd, T(0.03, sg * 0.08, 0.035), 1, 0.02); a = B @ Vector((0, sg * 0.10, 0.20)); h = Vector(p["L"] if sg > 0 else p["R"]); m = bend(a, h, 0.14, 0.14, (-0.4, sg, -0.4)); k.limb(a, m, 0.034, 0.028, gn, 6); k.limb(m, h, 0.028, 0.024, gn, 6); d = (h - m).normalized(); Q = T(*h) @ d.to_track_quat("X", "Z").to_matrix().to_4x4(); k.ball(0.036, gn, Q, 1, 0.02); [k.limb(Q @ Vector((0.01, 0.02 * i, 0)), Q @ Vector((0.075, 0.042 * i, 0.01)), 0.016, 0.013, gd, 5) for i in (-1, 0, 1)]
-    k.ball((0.205, 0.235, 0.185), gn, H @ T(0, 0, 0.17), 2, 0.02); k.ball((0.12, 0.13, 0.08), gn, H @ T(0.05, 0, 0.055), 2, 0.02); G = Vector(p["gaze"]).normalized(); re = 0.098 * (1 + 0.12 * p["wide"])
+    # head: big round skull, pointed chin; two slanted black almond eyes, one tiny mouth
+    P = [(0.012, -0.055), (0.042, -0.040), (0.082, 0.005), (0.128, 0.065), (0.176, 0.135), (0.214, 0.215), (0.233, 0.300), (0.226, 0.385), (0.190, 0.460), (0.120, 0.515), (0.035, 0.538)]; X = H @ T(0.030, 0, 0); k.lathe(P, gn, X, 14, (0.90, 1.0), jit=0.012); rz = lambda z: float(np.interp(z, [q[1] for q in P], [q[0] for q in P])); G = Vector(p["gaze"]).normalized(); w = 1 + 0.13 * p["wide"]
+    def on(az, z, out=0.0): q = rz(z) + out; return Vector((0.90 * q * math.cos(math.radians(az)), q * math.sin(math.radians(az)), z))
     for sg in (1, -1):
-        c = Vector((0.135, sg * 0.098, 0.205)); q = 1 - 0.35 * p["wide"]; k.eyeball(re, C["white"], H @ T(*c)); k.cap(re * 1.015, 27 * q, C["black"], (0, 0, 0), G).matrix_basis = H @ T(*c) @ G.to_track_quat("Z", "Y").to_matrix().to_4x4(); z = (G + Vector((0, 0.22, 0.26))).normalized(); k.cap(re * 1.03, 8, C["glint"], (0, 0, 0), z).matrix_basis = H @ T(*c) @ z.to_track_quat("Z", "Y").to_matrix().to_4x4()
-        if p["lid"] > 0: q_ = Vector((math.sin(math.radians(90 * p["lid"])) - 0.25, 0, math.cos(math.radians(90 * p["lid"])))).normalized(); k.cap(re * 1.07, 60, gd, (0, 0, 0), q_, 12, 5, False).matrix_basis = H @ T(*c) @ q_.to_track_quat("Z", "Y").to_matrix().to_4x4()
-        k.tube([H @ Vector((-0.02, sg * 0.10, 0.32)), H @ Vector((-0.03, sg * 0.15, 0.42)), H @ Vector((0.0, sg * 0.21, 0.485))], [0.018, 0.014, 0.011], gn, 6); k.ball(0.036, gl, H @ T(0.003, sg * 0.22, 0.50), 2, 0.02)
-        k.limb(H @ Vector((-0.02, sg * 0.20, 0.17)), H @ Vector((-0.05, sg * 0.32, 0.215)), 0.045, 0.010, gd, 5)
-    q = p["mouth"]; k.ball((0.03, 0.045 + 0.012 * q, 0.010 + 0.042 * q), C["mouth"], H @ T(0.152, 0, 0.060), 2, 0)
-    for a, b, c, r in ((-0.10, 0.12, 0.32, 0.028), (-0.15, -0.05, 0.28, 0.036), (-0.05, -0.12, 0.33, 0.022)): k.ball(r, gd, H @ T(a, b, c), 1, 0.02)
+        c = on(sg * 38, 0.215, -0.012); n_ = Vector((math.cos(math.radians(sg * 33)), math.sin(math.radians(sg * 33)), -0.10)).normalized(); E_ = X @ T(*c) @ n_.to_track_quat("X", "Z").to_matrix().to_4x4() @ R("X", sg * 33); nn, mm = 30, 15; v = []        # own axes: x out of the face, y along the eye
+        for i in range(mm + 1):
+            u = -1 + 2 * i / mm; th = (1 - u * u) ** 0.5 * (1 - 0.30 * (u * -sg) - 0.10 * u * u); v += [(0.040 * w * th * math.cos(b), 0.118 * w * u, 0.070 * w * (1 - 0.0 * p["lid"]) * th * math.sin(b)) for b in np.linspace(0, 2 * math.pi, nn, endpoint=False)]
+        k.add(v, [(i * nn + j_, (i + 1) * nn + j_, (i + 1) * nn + (j_ + 1) % nn, i * nn + (j_ + 1) % nn) for i in range(mm) for j_ in range(nn)][::1 if sg else 1], C["black"], E_, smooth=True); gl_ = (E_.to_3x3().inverted() @ (H.to_3x3() @ G)); a_, b_ = max(-0.5, min(0.5, 0.62 * gl_.y)), max(-0.45, min(0.45, 0.25 + 0.5 * gl_.z))
+        for da, db, rr in ((a_, b_, 0.021), (a_ - 0.20 * sg, b_ - 0.42, 0.010)): h_ = math.sqrt(max(0.05, 1 - da * da - db * db)); k.ball((0.004, rr * w, rr * w), C["glint"], E_ @ T(0.040 * w * h_ * (1 - 0.30 * (da * -sg)), 0.118 * w * da, 0.070 * w * db), 2, 0)
+        k.ball((0.004, 0.007, 0.009), gd, X @ T(*on(sg * 9, 0.095, 0.002)), 1, 0)
+    q = p["mouth"]; k.ball((0.014, 0.026 + 0.010 * q, 0.006 + 0.030 * q), C["mouth"], X @ T(*on(0, 0.030, 0.000)), 2, 0)
     k.H = H; return k

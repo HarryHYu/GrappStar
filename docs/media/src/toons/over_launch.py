@@ -67,26 +67,29 @@ def fisheye(im):
     b = (a[j, i] * (1 - p) + a[j, i + 1] * p) * (1 - q) + (a[j + 1, i] * (1 - p) + a[j + 1, i + 1] * p) * q; b = b * (1 - 0.42 * np.clip(r2 - 0.25, 0, 1) ** 1.3)[..., None] * np.array([0.97, 1.0, 1.0]); return Image.fromarray(np.clip(b, 0, 255).astype(np.uint8))
 
 
-def finger(im, x, y, press, a=1.0):
-    """a low poly finger over the screen, its tip at x, y (parts of the picture). press 0..1: near the glass"""
-    W, H = im.size; n, prof = 11, [(0.0, 0.18), (0.05, 0.42), (0.16, 0.64), (0.36, 0.77), (0.80, 0.82), (1.45, 0.88), (1.85, 0.95), (2.25, 0.93), (3.4, 0.98), (4.9, 1.07), (5.5, 1.10), (9.0, 1.16), (22.0, 1.40)]; V = []
-    for j, (h, r) in enumerate(prof):
-        for i in range(n): w = 2 * math.pi * (i + 0.5) / n; b = 0.10 * h; V.append((r * math.cos(w), h, r * 0.92 * math.sin(w) + b))
-    V = np.array(V); F = [(j * n + i, j * n + (i + 1) % n, (j + 1) * n + (i + 1) % n, (j + 1) * n + i) for j in range(len(prof) - 1) for i in range(n)] + [tuple(range(n))]; ang = math.radians(-33); c, s = math.cos(ang), math.sin(ang); big = 74 * (1.16 - 0.16 * press); P = np.c_[(V[:, 0] * c - V[:, 1] * s) * big, (V[:, 0] * s + V[:, 1] * c) * big, V[:, 2]]; li = np.array([-0.45, -0.55, 0.70]); li /= np.linalg.norm(li); r = np.random.default_rng(3); T = []
-    for f in F:
-        p = P[list(f)]; q = p * [1 / big, 1 / big, 1]; nn = np.cross(q[1] - q[0], q[2] - q[0]); nn /= np.linalg.norm(nn) + 1e-9; nn = nn if nn[2] > 0 or len(f) > 4 else -nn; T.append((p[:, 2].mean(), p, 0.52 + 0.52 * max(nn @ li, 0) + r.uniform(-0.03, 0.03)))
-    T.sort(key=lambda q: q[0]); off = 14 + 46 * (1 - press)
-    def shadow(d, k):
-        for _, p, _ in T: d.polygon([((x * 1920 + u + off * 0.8) * k, (y * 1080 + v + off) * k) for u, v, _ in p], fill=(0, 0, 0, 255))
-    L = Image.new("RGBA", (W, H), (0, 0, 0, 0)); shadow(ImageDraw.Draw(L), W / 1920); A = L.getchannel("A").filter(ImageFilter.GaussianBlur((6 + 16 * (1 - press)) * W / 1920)).point(lambda v: int(v * 0.42 * a)); im = Image.composite(Image.new("RGB", (W, H), (8, 8, 10)), im, A)
-    def draw(d, k):
-        for z, p, b in T: c = tuple(int(min(255, 255 * min(1, b * q) ** 0.9)) for q in (0.93, 0.66, 0.50)); d.polygon([((x * 1920 + u) * k, (y * 1080 + v) * k) for u, v, _ in p], fill=(*c, 255), outline=(*c, 255))
-        nail = [(-0.42, 0.20), (-0.30, 0.02), (0.0, -0.05), (0.30, 0.02), (0.42, 0.20), (0.45, 0.62), (0.30, 0.86), (-0.30, 0.86), (-0.45, 0.62)]; q = [((x * 1920 + (u * c_ - (v + 0.14) * s_) * big) * k, (y * 1080 + (u * s_ + (v + 0.14) * c_) * big) * k) for u, v in nail for c_, s_ in ((math.cos(ang), math.sin(ang)),)]; d.polygon(q, fill=(250, 205, 184, 255), outline=(214, 150, 124, 255))
-    return layer(im, draw, a)
+def hand(im, x, y, press, a=1.0):
+    """a white cartoon glove that points, tip of the index finger at x, y (parts of the picture). press 0..1: near the glass"""
+    W, H = im.size; big = 60 * (1.14 - 0.14 * press); ang = math.radians(-24); c, s = math.cos(ang), math.sin(ang); INK, WHITE, GREY = (24, 26, 32, 255), (252, 252, 250, 255), (214, 219, 228, 255); LW = 0.13
+    def draw(d, k, dx=0, dy=0, flat=None):
+        P = lambda u, v: ((x * 1920 + dx + (u * c - v * s) * big) * k, (y * 1080 + dy + (u * s + v * c) * big) * k); ink, white, grey = (flat,) * 3 if flat else (INK, WHITE, GREY)
+        def cap(p, q, r, col):
+            A, B = P(*p), P(*q); R = r * big * k; d.line([A, B], fill=col, width=max(1, int(round(2 * R)))); [d.ellipse([m[0] - R, m[1] - R, m[0] + R, m[1] + R], fill=col) for m in (A, B)]
+        def body(p, q, r): cap(p, q, r + LW, ink); cap(p, q, r, white)
+        def block(pts, r, col):
+            d.polygon([P(*q) for q in pts], fill=col); [cap(p, q, r, col) for p, q in zip(pts, pts[1:] + pts[:1])]
+        palm = [(0.02, 3.6), (2.72, 3.9), (2.35, 5.75), (0.35, 5.75)]; cuff = [(0.05, 6.75), (2.55, 6.75), (2.65, 7.45), (-0.05, 7.45)]
+        block(palm, 0.50 + LW, ink); body((-1.35, 3.35), (0.10, 4.95), 0.44); body((2.86, 3.05), (2.80, 4.2), 0.40); body((2.02, 2.72), (2.00, 4.2), 0.46); body((1.06, 2.60), (1.06, 4.2), 0.48); body((0, 0.50), (0, 3.9), 0.50); block(palm, 0.50, white)
+        if not flat:
+            for u in (0.565, 1.605, 2.545): cap((u, 3.30), (u, 3.85), 0.055, ink)                         # between the folded fingers
+            cap((-0.30, 4.55), (0.18, 5.10), 0.055, ink); cap((2.92, 4.35), (2.62, 5.75), 0.10, grey)
+            for u in (0.75, 1.40, 2.05): cap((u, 4.55), (u - 0.03, 5.15), 0.05, ink)
+        block(cuff, 0.26 + LW, ink); block(cuff, 0.26, white)
+        if not flat: cap((0.0, 7.42), (2.6, 7.42), 0.09, grey)
+    off = 12 + 40 * (1 - press); L = Image.new("RGBA", (W, H), (0, 0, 0, 0)); draw(ImageDraw.Draw(L), W / 1920, off * 0.8, off, (0, 0, 0, 255)); A = L.getchannel("A").filter(ImageFilter.GaussianBlur((6 + 16 * (1 - press)) * W / 1920)).point(lambda v: int(v * 0.42 * a)); im = Image.composite(Image.new("RGB", (W, H), (8, 8, 10)), im, A); return layer(im, draw, a, 3)
 
 
 def ea2_aim(t, im, m):
-    if t >= CUT2: return text(text(im, "It only looks straight ahead.", 0.045, 0.105, 46, seen(t, CUT2 + 0.35, 9.3)), "A bigger one would sit on a turntable.", 0.045, 0.165, 40, seen(t, CUT2 + 1.3, 9.3), bold=False)
+    if t >= CUT2: return text(text(im, "It only looks straight ahead.", 0.045, 0.100, 58, seen(t, CUT2 + 0.35, 9.3)), "A bigger one would sit\non a turntable.", 0.045, 0.205, 50, seen(t, CUT2 + 1.3, 9.3))
     im = fisheye(im); at = lambda n: bent(m[n][0], m[n][1]); ok = lambda n: n in m and m[n][2] > 0.05; a0 = ease((t - 0.15) / 0.3); goal = at("goal"); row = (t - CHECK0) / (CHECK1 - CHECK0) * ROWS
     def cells(d, k):
         for i in range(ROWS):
@@ -115,12 +118,12 @@ def ea2_aim(t, im, m):
         im = layer(im, ring)
     if t > LINE0: im = text(im, "%.1f m" % (4.8 * u), goal[0] + 0.035, goal[1] - 0.075, 66, ease((t - LINE0) / 0.2))
     f0, f1 = 0.65, TAP + 1.0
-    if f0 < t < f1: b = ease((t - f0) / (TAP - 0.12 - f0)) if t < TAP + 0.15 else 1 - ease((t - TAP - 0.15) / 0.80); pr = ease((t - TAP + 0.14) / 0.13) * (1 - ease((t - TAP - 0.12) / 0.16)); im = finger(im, goal[0] + (1 - b) * 0.62 + 0.004, goal[1] + (1 - b) * 0.75 + 0.010 + 0.035 * (1 - pr), pr)
+    if f0 < t < f1: b = ease((t - f0) / (TAP - 0.12 - f0)) if t < TAP + 0.15 else 1 - ease((t - TAP - 0.15) / 0.80); pr = ease((t - TAP + 0.14) / 0.13) * (1 - ease((t - TAP - 0.12) / 0.16)); im = hand(im, goal[0] + (1 - b) * 0.62 + 0.004, goal[1] + (1 - b) * 0.75 + 0.010 + 0.035 * (1 - pr), pr)
     return text(im, "You tap a spot.", 0.075, 0.125, 62, seen(t, 0.45, 5.4))
 
 
 def ea3_shot(t, im, m):
-    if t < CUT3: return text(im, "14.8 J, about a cricket ball\nat 50 km/h", 0.045, 0.135, 54, seen(t, 2.0, CUT3 + 0.05, 0.2))
+    if t < CUT3: return text(im, "Springs: 14.8 J, like\na cricket ball at 50 km/h", 0.045, 0.135, 54, seen(t, 2.0, CUT3 + 0.05, 0.2))
     return text(im, "7.2 m/s (26 km/h)", 0.045, 0.105, 62, seen(t, LEFT - 0.35, 9.3))
 
 

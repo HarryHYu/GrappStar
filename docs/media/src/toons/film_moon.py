@@ -326,6 +326,29 @@ def dodge(P, q):
     d = P - c; l = np.maximum(np.linalg.norm(d, axis=1), 1e-9); Q = P.copy(); k = l < 0.37 * G3 + 0.020; Q[k] = c + d[k] / l[k, None] * (0.37 * G3 + 0.020); return P + (Q - P) * u
 
 
+def clear(p, T_):
+    """hand over hand: the hand that has pulled back would sink into his belly, and the rope would come out of the belly. Only what is drawn: the hand stays in front of the belly. How far each hand is moved (in the measure of the body)"""
+    w = up(T_, 14.0, 14.08) * (1 - up(T_, 15.98, 16.04)); d = {"L": Vector((0, 0, 0)), "R": Vector((0, 0, 0))}
+    if not w: return d
+    M = R("Z", p["lean"][2]) @ R("Y", p["lean"][1]) @ R("X", p["lean"][0]); B = T(*p["hip"]) @ M; I = B.inverted(); r0, k0 = 0.36, 0.06
+    for k in d:
+        c = I @ Vector(p[k]); r = math.hypot(c.x, c.y)
+        if r < r0 + k0: r1 = max(r, r0) + max(k0 - abs(r - r0), 0) ** 2 / (4 * k0); u = Vector((c.x + 0.10 * lin((r0 + k0 - r) / 0.2), c.y, 0)).normalized() * r1; d[k] = M.to_3x3() @ (Vector((u.x, u.y, c.z)) - c) * w
+    return d
+
+
+NOSE = ((-1.0, -0.502), (0.070, -0.502), (0.086, -0.464), (0.116, -0.464), (0.126, -0.490), (0.132, -0.502))      # front of the rover as it is drawn: (height, how far it reaches)
+def beside(P, q):
+    """the drawn rope: goes with the drawn hands (clear), and its loose end hangs over the front of the rover, not through it"""
+    if not 14.0 < q < 16.25: return P
+    P = P.copy(); p = pose(q); d = clear(p, q); A = root(q).to_3x3(); n = np.arange(len(P)); G_ = [g for g in the_anchor().grips if g[1] <= q < g[2] + 0.12]
+    for k, a, b, m in G_:
+        v = np.array(A @ d[k]) * (1 - up(q, b, b + 0.12)); P += np.where(n <= m, n / m, np.exp(-((n - m) / 7.0) ** 2))[:, None] * v
+    B = np.array(root(q) @ T(*p["hip"]) @ R("Z", p["lean"][2]) @ R("Y", p["lean"][1]) @ R("X", p["lean"][0])); I = np.linalg.inv(B); c = P @ I[:3, :3].T + I[:3, 3]; f = np.stack([c[:, 0] / 0.92, c[:, 1]], 1); r = np.linalg.norm(f, axis=1); w = 0.338 * np.clip((c[:, 2] + 0.16) / 0.10, 0, 1) * np.clip((0.55 - c[:, 2]) / 0.10, 0, 1) * up(q, 14.0, 14.08) * (1 - up(q, 15.98, 16.10)); k = r < w      # round the belly, not through it
+    f[k] += [0.06, 0]; f[k] *= (w[k] / np.maximum(np.linalg.norm(f[k], axis=1), 1e-6))[:, None]; c[:, 0], c[:, 1] = f[:, 0] * 0.92, f[:, 1]; Q = c @ B[:3, :3].T + B[:3, 3]; P[k] = Q[k]
+    m = max(g[3] for g in G_); u = up(q, 14.9, 15.0) * (1 - up(q, 16.10, 16.25)); k = (n > m + 3) & (np.abs(P[:, 1]) < 0.165) & (P[:, 2] < 0.132); x = np.maximum(P[:, 0], np.interp(P[:, 2], *zip(*NOSE)) + 0.009); P[k, 0] += u * (x - P[:, 0])[k]; return P
+
+
 def cord2(name, pts, i, before, after, r=0.0052, col="#f5b400"):
     """rope for this picture, with blur: shape half a picture before and after"""
     pts, before, after = round_(pts), round_(before), round_(after); drop(name); k = K.rope(pts, r, col, 8, name, 0); o = k.parts[0]; o.data.shade_smooth()
@@ -397,6 +420,7 @@ def take(name):
             p = pose(t)
             if gone: him.hide()
             else:
+                for k_, v_ in clear(p, t).items(): p[k_] = tuple(Vector(p[k_]) + v_)
                 him.set(p, root(t)); tint(t); tuck(him.k) if p["helmet"] else None
                 if TOP < t < PLOP: tuck(him.k, loose_at(t).inverted() @ root(t))
                 if t > YANK or HOP[0] < t < HOP[1]: q = him.k.root; m0, m1 = root(t - h), root(t + h); move(q, i, m0, m1, root(t)); q.scale = (G3,) * 3
@@ -411,7 +435,7 @@ def take(name):
             if t > SLOW_END + 1.6: ank.root.location = (0, 0, -9); ank.root.animation_data_clear(); drop("rope")
             else:
                 ank.root.scale = (A,) * 3; move(ank.root, i, an.at(t - h), an.at(t + h), an.at(t)); ank.root.scale = (A,) * 3
-                P = lambda q: dodge(rope.at(max(q, 8.6)), q); cord2("rope", P(t), i, P(t - h), P(t + h))
+                P = lambda q: beside(dodge(rope.at(max(q, 8.6)), q), q); cord2("rope", P(t), i, P(t - h), P(t + h))
             c = an.at(min(t, YANK)) @ Vector((0, 0, 0)); gr.set(None if t < LAND else (an.x_land, float(min(c.x + 0.0, an.x_land)), 1.0) if t < YANK else an.end)
             cam.set(t); c = cam.c
             for g in D:

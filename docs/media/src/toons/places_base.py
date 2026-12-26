@@ -1,0 +1,23 @@
+"""places of the parts of bu2b that got a label after the pictures were made -> over_base_places.json {picture: {name: [x, y], name.l/.t/.r/.b}}.   ~/gs_render/venv/bin/python -B places_base.py"""
+if __name__ == "__main__":
+    import sys, os, json; HERE = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [os.path.dirname(HERE), HERE]; sys.argv = ["film.py", "render", "bu2b_launcher"]
+    import film, bpy, toon as K, gs_render as Rr, numpy as np; from mathutils import Vector; from bpy_extras.object_utils import world_to_camera_view as wc; film.load()
+    Rr.clean(); K._m.clear(); sc = Rr.setup(1920, 1080, 1, threads=2); fr = film.SHOTS["bu2b_launcher"]["f"](dict(w=1920, h=1080)); cam = sc.camera; R = {}; at = {}; f = lambda x: round(float(x), 4)
+    J = dict(fuse="base_frame_fuse_20a", sensor="base_frame_perfboard")
+    fr(345); sc.frame_set(355)
+    for q in bpy.data.objects: q.hide_viewport = q.hide_render
+    bpy.context.view_layer.update(); dep = bpy.context.evaluated_depsgraph_get(); c = cam.matrix_world.translation; F = cam.matrix_world.to_3x3(); tr, br, bl, tl = cam.data.view_frame(scene=sc); H = {k: [] for k in J}
+    for y in range(300, 800, 4):                                                # the middle of what the eye sees of the part
+        for x in range(1300, 1800, 4):
+            h = sc.ray_cast(dep, c, (F @ (tl + (tr - tl) * (x / 1920) + (bl - tl) * (y / 1080))).normalized())
+            for k, n in J.items():
+                if h[0] and h[4].name == n: H[k].append((x, y, *h[1]))
+    for k, n in J.items():
+        h = np.array(H[k]); m = h[np.argmin(np.linalg.norm(h[:, :2] - h[:, :2].mean(0), axis=1))]; at[k] = bpy.data.objects[n].matrix_world.inverted() @ Vector(m[2:]); print(k, len(h), m[:2])
+    for q in bpy.data.objects: q.hide_viewport = False
+    for i in range(312, 388):
+        fr(i); sc.frame_set(i + 10); bpy.context.view_layer.update(); r = R.setdefault(str(i), {})
+        for k, n in J.items():
+            o = bpy.data.objects[n]; v = np.empty(len(o.data.vertices) * 3); o.data.vertices.foreach_get("co", v); P = np.array([(lambda s: (s.x, 1 - s.y))(wc(sc, cam, o.matrix_world @ Vector(x))) for x in v.reshape(-1, 3)[::max(1, len(v) // 900)]]); s = wc(sc, cam, o.matrix_world @ at[k]); r[k] = [f(s.x), f(1 - s.y)]
+            for q, a, g in (("l", 0, np.argmin), ("r", 0, np.argmax), ("t", 1, np.argmin), ("b", 1, np.argmax)): j = g(P[:, a]); r[f"{k}.{q}"] = [f(P[j, 0]), f(P[j, 1])]
+    json.dump(R, open(os.path.join(HERE, "over_base_places.json"), "w"), separators=(",", ":"))

@@ -65,8 +65,23 @@ def shiver(T_):
 _shake = F.SHAKE; F.SHAKE = shiver; _pose = F.pose
 
 
+def sees(T_, back=4.60):
+    """1 = in the slow motion he looks with both pupils half at us, half at the anchor, and no bright strip of the visor lies over his eyes. Until the anchor lets go and from picture 119 on 0"""
+    return up(T_, Y + 0.01, Y + 0.13) * (1 - up(T_, M3 + back, M3 + 4.95)) if T_ > Y else 0.0
+
+
+def gaze(p, T_):
+    w = sees(T_)
+    if not w: return
+    H = root(T_) @ T(*p["hip"]) @ R("Z", p["lean"][2]) @ R("Y", p["lean"][1]) @ R("X", p["lean"][0]) @ T(0, 0, 0.54) @ R("Z", p["head"][2]) @ R("Y", p["head"][1]) @ R("X", p["head"][0]); I = H.inverted(); e = Vector((0.186, 0, 0.332))
+    us, an = ((I @ Vector(q) - e).normalized() for q in (tuple(CW2(T_)[:3]), AN().at(T_).to_translation())); p["gaze"] = tuple(Vector(p["gaze"]).lerp((us * US + an * (1 - US)).normalized(), w).normalized())
+US = 0.55                                                             # share of the direction to the camera, the rest to the anchor: so the nose does not cover the far pupil
+
+
 def pose(T_, arms=True, quick=False):
-    p = _pose(T_, arms, quick); s = tremble(T_); w = up(T_, M3 + 5.0, M3 + 5.6)
+    p = _pose(T_, arms, quick); s = tremble(T_)
+    if not quick: gaze(p, T_)
+    w = up(T_, M3 + 5.0, M3 + 5.6)
     if w:                                                             # paddles slowly as if there were water
         a = 2 * math.pi * 0.85 * (T_ - M3 - 5.0); g = lambda k, x, y, z, ph: p.__setitem__(k, tuple(Vector(p[k]) + w * Vector((x * math.cos(a + ph), y * math.sin(a + ph), z * math.sin(a + ph))))); g("L", 0.10, 0.02, 0.13, 0.0); g("R", 0.09, 0.02, 0.10, math.pi); g("fL", 0.13, 0.0, 0.05, 2.0); g("fR", 0.13, 0.0, 0.05, 2.0 + math.pi); p["mouth"] = p["mouth"] - w * 0.05 * (0.5 + 0.5 * math.sin(T_ * 23))
     if s: i = round(T_ * FPS * 2) / 2; p["hip"] = tuple(Vector(p["hip"]) + Vector((0.005, 0.004, 0.006)) * s * noise(i, 5)); p["mouth"] = max(0.05, p["mouth"] + 0.10 * s * noise(i, 9))
@@ -214,10 +229,13 @@ def scream(T_):
     return up(T_, M3 + 4.05, M3 + 5.0)
 
 
-_glass = []
+_glass = []; _strip = {}
 def clear_glass(T_):
     if not _glass: _glass.extend((n, i, n.inputs[i].default_value) for n in K._m["visor"].node_tree.nodes if n.type == "MATH" and n.operation == "MULTIPLY_ADD" for i in (1, 2))
-    u = scream(T_)
+    u = scream(T_); m = K._m.get("shine")
+    if m:
+        for n in m.node_tree.nodes:
+            if n.type == "MIX_SHADER": n.inputs[0].default_value = _strip.setdefault(n.name, n.inputs[0].default_value) * (1 - sees(T_, 4.76))
     for j, (n, i, v) in enumerate(_glass): n.inputs[i].default_value = v * (1 - u * (0.45 if j < 2 else 0.94))      # first pair: the gold film, second: the mirror
 
 
@@ -239,6 +257,13 @@ def tuck2(k, T_):
 
 
 # ------------------------------------------------------------------ the scene
+def over_edge(P, T_, an):
+    """the loose end of the drawn rope hangs over the front of the rover, not through it (as in film_moon.beside; the rover rocks here). The worked-out rope stays as it is"""
+    u = up(T_, M3 + 2.02, M3 + 2.20) * (1 - up(T_, M3 + 3.86, M3 + 3.94)); m = max([g[3] for g in an.grips if g[1] <= T_ < g[2]] or [999])
+    if not u: return P
+    A = np.array(rock(T_)); I = np.linalg.inv(A); q = P @ I[:3, :3].T + I[:3, 3]; k = (np.arange(len(P)) > m + 3) & (np.abs(q[:, 1]) < 0.165) & (q[:, 2] < 0.132); x = np.maximum(q[:, 0], np.interp(q[:, 2], *zip(*F.NOSE)) + 0.009); q[:, 0] = np.where(k, q[:, 0] + u * (x - q[:, 0]), q[:, 0]); Q = P.copy(); Q[k] = (q @ A[:3, :3].T + A[:3, 3])[k]; return Q
+
+
 class Take:
     """everything that both shots share. set(i, T) puts it where it belongs in picture i"""
     def __init__(s):
@@ -262,7 +287,7 @@ class Take:
         else: move(s.ank.root, i, s.an.at(T_ - h), s.an.at(T_ + h), s.an.at(T_)); s.ank.root.scale = (F.A,) * 3
         if T_ > M4 - 1.0: drop("rope")
         else:
-            P = s.rope.at; b, a0, a1 = P(T_), P(T_ - h), P(T_ + h); g = tremble(T_)
+            P = lambda q: over_edge(s.rope.at(q), q, s.an); b, a0, a1 = P(T_), P(T_ - h), P(T_ + h); g = tremble(T_)
             if g > 0.05: n = np.arange(len(b)); hk = max(k for _, g0, g1, k in s.an.grips if g0 <= T_ < g1); w = (np.sin(np.pi * np.clip(n / hk, 0, 1)) * (n < hk) * 0.0065 * g)[:, None] * np.array([[0, 0.5, 1.0]]); a0, a1 = a0 - w, a1 + w
             if 107.5 < i < 110.5: b, a0, a1 = b[:102], a0[:102], a1[:102]        # the last two points would stand up at the lower edge; the rest lies flat and sinks out of the picture
             if 110.5 < i < 160.5:                                 # the loose end leaves the picture below: nothing of it may stand up into the picture again

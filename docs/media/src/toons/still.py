@@ -40,7 +40,9 @@ def shift(a, b):
 
 def join(blur, sharp, move):
     """-> picture, mask (1 = blurred one)"""
-    H, W = blur.shape[:2]; d = np.abs(soft(blur, 3) - soft(sharp, 3)).max(2); m = smooth((d - 5) / 7); m = np.asarray(Image.fromarray(np.uint8(m * 255)).filter(ImageFilter.MaxFilter(13)).filter(ImageFilter.GaussianBlur(5)), np.float32) / 255
+    H, W = blur.shape[:2]; d = np.abs(soft(blur, 3) - soft(sharp, 3)).max(2); m = smooth((d - 5) / 7); m = Image.fromarray(np.uint8(m * 255))
+    for f in [ImageFilter.MaxFilter(13)] * 4 + [ImageFilter.MinFilter(13)] * 3: m = m.filter(f)                  # a little wider than what moves, and no holes inside somebody who moves
+    m = np.asarray(m.filter(ImageFilter.GaussianBlur(5)), np.float32) / 255
     k = Image.fromarray(np.float32(smooth((move - CALM) / (SWING - CALM)))).resize((W, H), Image.BICUBIC); m = np.clip(np.maximum(m, np.asarray(k)), 0, 1)[..., None]; return np.uint8(np.clip(sharp * (1 - m) + blur * m + 0.5, 0, 255)), m[..., 0]
 
 

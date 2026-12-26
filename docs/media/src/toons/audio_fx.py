@@ -526,8 +526,8 @@ def man(sec, v, r, say="hm", helmet=False, long=None, **k):
 @fx(-4, inside=True)
 def blow(sec, v, r):
     """the hardest blow of the film: glass and iron, a deep thump, and a low boom that stays. Put 40 ms of silence before it"""
-    n, t = T(1.5); a = np.tanh(3.5 * tone(52 + 120 * np.exp(-t / 0.022)) * np.exp(-t / 0.16)); b = tone(38 + 8 * np.exp(-t / 0.3)) * np.exp(-t / 0.50) * np.minimum(1, t / 0.05); c = tone(235 + 160 * np.exp(-t / 0.012)) * np.exp(-t / 0.075); d = L.knock(0.0011, VISOR, r, 0.2); e = lp(r.standard_normal(n), 2600) * np.exp(-t / 0.030); f = body([412, 1030, 1790, 2680], [0.35, 0.25, 0.16, 0.10], [1, 0.8, 0.5, 0.3]); f *= np.minimum(1, np.arange(len(f)) / 30)
-    y = one((a, 0, 0.60), (c, 0, 0.95), (hp(d, 200), 0, 0.9), (e, 0, 0.75), (f, 0.001, 0.40), (b, 0.03, 0.38)); y = np.tanh(2.6 * y / np.abs(y).max()) ; return L.place(y, 0), 0.0                    # pressed together: loud for longer, not only for a moment
+    n, t = T(1.5); a = np.tanh(3.5 * tone(52 + 120 * np.exp(-t / 0.022)) * np.exp(-t / 0.16)); b = tone(38 + 8 * np.exp(-t / 0.3)) * np.exp(-t / 0.50) * np.minimum(1, t / 0.05); c = tone(235 + 160 * np.exp(-t / 0.012)) * np.exp(-t / 0.17); d = L.knock(0.0011, VISOR, r, 0.2); e = lp(r.standard_normal(n), 2600) * np.exp(-t / 0.085); f = body([412, 1030, 1790, 2680], [0.35, 0.25, 0.16, 0.10], [1, 0.8, 0.5, 0.3]); f *= np.minimum(1, np.arange(len(f)) / 30)
+    y = one((a, 0, 0.60), (c, 0, 0.95), (hp(d, 200), 0, 0.9), (e, 0, 0.75), (f, 0.001, 0.40), (b, 0.03, 0.38)); y = np.tanh(5.0 * y / np.abs(y).max()) ; return L.place(y, 0), 0.0                    # pressed together: loud for longer, not only for a moment
 
 
 @fx(-50, 4.0, True)

@@ -7,6 +7,7 @@ recorded or downloaded. What sounds when stands in cues.json, how long the shots
   python audio.py check                     measures out/*.wav: loudness, peaks, clicks, silence, hits on their second, clicks of the build on the beat, music under the voice
   python audio.py look [ID ...]             level and spectrogram -> out/look_ID.png (without ID: the whole film)
   python audio.py beats [ID]                the seconds and pictures on which the beats of the music lie in a shot: let parts click in there
+  python audio.py events                    every sound with its time and picture -> SOUND_TIMES.md
   python audio.py fx | instruments          all effects with what they are for | the instruments against what is known of the real ones
 
 True times: change the seconds in cues.json (the second inside the shot; "p38" means picture 38), then mix, then check. Nothing else has to be touched: beds and music stretch along."""
@@ -20,7 +21,7 @@ import audio_fx as F                                                            
 import audio_tune as M                                                              # noqa: E402
 from audio_inst import L, SR, add, db, hp, rng                                      # noqa: E402
 END = TL.start(TL.ORDER[-1][0]) + TL.SEC[TL.ORDER[-1][0]]; N = int(round(END * SR))
-WHOLE, TOP, UNDER = -16.0, -2.3, 13.5                                               # loudness of the whole (LUFS), highest true peak (dB; the m4a adds up to 1.2), music under the voice (dB)
+WHOLE, TOP, UNDER = -17.0, -1.5, 13.5                                               # loudness of the whole (LUFS), highest true peak (dB; the m4a adds up to 1.2), music under the voice (dB)
 MUSIC = dict(piano=-22.0, shanty=-21.0, banjo=-21.5, beat=-20.5, mission=-22.0, organ=-22.5, far=-28.0)   # loudness of every dress on the desk, before the whole is made louder
 HALL = dict(piano=0.75, shanty=0.16, banjo=0.14, beat=0.30, mission=0.40, organ=0.45, far=1.5)          # how much room the music has
 MOON = ("mo1_noair", "mo2_throw", "mo3b_yank", "mo4b_orbit", "mo4_empty", "mo5b_far", "mo6_whack", "en4b_anchor")            # here only sounds inside his helmet
@@ -87,7 +88,7 @@ def desk(shots=None):
     return Y, W, Z
 
 
-TUNES, BEDS = 9.0, 5.0                                                              # dB that music and long sounds step back under every line of say.py
+TUNES, BEDS = 13.0, 6.0                                                              # dB that music and long sounds step back under every line of say.py
 def spoken():
     """1 where the student will speak (say.py), 0 elsewhere: down within 0.25 s before the line, up again within 0.4 s after it. A shot that is played softly anyway (level) steps back less"""
     import say
@@ -171,7 +172,7 @@ def mix(voice=None):
     Y, W, Z = desk(); Z = make_room(Z, Y + W); g = breathe(cues()); Y, W, Z = Y * g, W * g, Z * g; full = Y + W + Z; Y, Z = step_back(Y, W, Z)
     if voice:
         y, z, V = with_voice(Y, Z, load(voice, N)); y, z, V = finish([y, z, V]); save_all((y + z + V, "mix_voice"), (z, "music_voice"), (V, "voice_voice")); return
-    y, z = finish([Y, Z], like=full); m4a(save_all((y + z, "mix"), (y, "effects"), (z, "music"))[0], os.path.join(OUT, "mix_try.m4a"))
+    y, z = finish([Y, Z]); m4a(save_all((y + z, "mix"), (y, "effects"), (z, "music"))[0], os.path.join(OUT, "mix_try.m4a"))
 
 
 def shot(k, film=None):
@@ -193,11 +194,19 @@ def beats(only=None):
     print("second in the shot, | = bar line, (picture)")
 
 
+def events():
+    """every sound of the film with its time, for comparing with the pictures -> SOUND_TIMES.md"""
+    C = cues(); out = ["# Every sound and when it comes", "", "Made by `python audio.py events` out of cues.json. The time is the hit itself, or the beginning of something that goes on.", "", "| Shot | Second in the shot | Film | Picture | Sound |", "|---|---|---|---|---|"]
+    E = sorted([(at(s, q[0]), s, inside(s, q[0]), q[1] + (": " + q[4]["say"] if q[1] == "man" else "") + (", until %.2f s" % (at(*q[4]["until"])) if len(q) > 4 and "until" in q[4] else ", %.2f s long" % q[4]["sec"] if len(q) > 4 and "sec" in q[4] else "")) for s, L_ in C["shots"].items() for q in L_] + [(at(*q["from"]), q["from"][0], inside(*q["from"]), "MUSIC %s, last bar line at %.2f s" % (q["dress"], at(*q["to"]))) for q in C["music"]] + [(at(q[0], q[1]), q[0], q[1], "SILENCE until %.2f s: %s" % (at(q[0], q[2]), q[3])) for q in C["silence"]])
+    out += ["| %s | %.2f | %d:%05.2f | %d | %s |" % (s, u, t // 60, t % 60, round(t * TL.FPS), n) for t, s, u, n in E]; open(os.path.join(HERE, "SOUND_TIMES.md"), "w").write("\n".join(out) + "\n"); print(len(E), "lines")
+
+
 if __name__ == "__main__":
     A = sys.argv[1:] or ["help"]; O = dict(q.split("=", 1) for q in A if "=" in q); W = [q for q in A[1:] if "=" not in q]
     if A[0] == "mix": mix(O.get("voice"))
     elif A[0] == "shot": shot(W[0], O.get("film"))
     elif A[0] == "beats": beats(*W[:1])
+    elif A[0] == "events": events()
     elif A[0] == "fx": [print("%-13s %s  %s" % (k, "in his helmet" if v[3] else "             ", v[4])) for k, v in F.FX.items()]
     elif A[0] == "instruments": import audio_check as K; os.makedirs(OUT, exist_ok=True); sys.exit(not K.instruments(os.path.join(OUT, "instruments.png")))
     elif A[0] == "check": import audio_check as K; sys.exit(not K.film())

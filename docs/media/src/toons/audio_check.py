@@ -58,8 +58,8 @@ def film():
     import audio as A
     C = A.cues(); bad = []; f = lambda n: os.path.join(A.OUT, n + ".wav"); X, Y, Z = (A.load(f(n)) for n in ("mix", "effects", "music"))
     def say(ok, text): print(("  ok   " if ok else "  NO   ") + text); None if ok else bad.append(text)
-    say(abs(len(X) / SR - A.END) < 0.001, "length %.3f s, the film has %.3f s" % (len(X) / SR, A.END)); l = L.loudness(X); say(A.WHOLE - 5 < l < A.WHOLE + 0.5, "loudness of the whole %.1f LUFS, with the empty places for the student's voice; %.0f when he speaks or without the empty places" % (l, A.WHOLE)); p = L.true_peak(X); say(p < -1.5, "highest true peak %.1f dB" % p); d = np.abs(X - Y - Z).max(); say(d < 2e-4, "music and effects add up to the mix (difference %.0f dB)" % (20 * np.log10(d + 1e-9))); say(np.abs(X.mean(0)).max() < 1e-3, "no constant part")
-    q = L.true_peak(A.load(os.path.join(A.OUT, "mix_try.m4a"))); say(q < -1.5, "the m4a, which rounds a little: true peak %.1f dB" % q)
+    say(abs(len(X) / SR - A.END) < 0.001, "length %.3f s, the film has %.3f s" % (len(X) / SR, A.END)); l = L.loudness(X); say(abs(l - A.WHOLE) < 0.3, "loudness of the whole %.1f LUFS, with the empty places for the student's voice" % l); p = L.true_peak(X); say(p < -1.0, "highest true peak %.1f dB" % p); d = np.abs(X - Y - Z).max(); say(d < 2e-4, "music and effects add up to the mix (difference %.0f dB)" % (20 * np.log10(d + 1e-9))); say(np.abs(X.mean(0)).max() < 1e-3, "no constant part")
+    q = L.true_peak(A.load(os.path.join(A.OUT, "mix_try.m4a"))); say(q < -1.0, "the m4a, which rounds a little: true peak %.1f dB" % q)
     m = L.loudness(np.repeat(X.mean(1)[:, None], 2, 1)); say(m - l > -2.5, "in one channel (a phone) it is only %.1f dB softer" % (l - m)); say(abs(L.loudness(np.c_[X[:, 0], X[:, 0]]) - L.loudness(np.c_[X[:, 1], X[:, 1]])) < 1.0, "left and right are equally loud")
     print("silence where the story needs it")
     for s, a, b, why in C["silence"]: i, j = int(A.at(s, a) * SR), int(A.at(s, b) * SR); e = level(X[i:j].mean(1), 0.02).max(); say(e < -60, "%-11s %.2f to %.2f s: at most %.0f dB (%s)" % (s, a, b, e, why))

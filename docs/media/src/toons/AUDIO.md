@@ -21,6 +21,6 @@ Music, effects and mix, all computed here. Nothing is recorded or downloaded, th
 
 ## The voice
 
-Under every line of `say.py` the music already steps back by 9 dB and long background sounds by 5 dB, also without a voice: these places are his. So `mix` measures about -19 LUFS alone and about -16 with him.
+Under every line of `say.py` the music already steps back by 13 dB and long background sounds by 6 dB, also without a voice: these places are his. `mix` alone measures -17 LUFS.
 
-`python audio.py mix voice=VOICE.wav` (as long as the film, silence where nobody speaks) lays the voice on top. The music goes at least 12 dB under it while somebody speaks and comes back in the pauses. If you lay a voice over `mix.wav` by hand, set it to about -16 LUFS and keep it to the times of say.py.
+`python audio.py mix voice=VOICE.wav` (as long as the film, silence where nobody speaks) lays the voice on top. The music goes at least 12 dB under it while somebody speaks and comes back in the pauses. If you lay a voice over `mix.wav` by hand, set it to about -13 LUFS and keep it to the times of say.py.

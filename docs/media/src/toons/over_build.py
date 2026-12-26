@@ -16,7 +16,7 @@ W_ = dict(frame=("Frame", "takes all the force", 0.66, 0.115), charge=("Charge s
           cells=("Two batteries", "run the whole dart", 0.055, 0.865), guard=("Protection board", "looks after them", 0.60, 0.865), conv=("Voltage converter", "5 volts for the brain", 0.66, 0.115),
           brain=("Brain and radio", "thinks, talks to the rover by WiFi", 0.055, 0.115), up=("Orientation sensor", "feels which way is up", 0.055, 0.865), ant=("Video antenna", "", 0.72, 0.18), amps=("Current sensor", "feels when a drill gets stuck", 0.60, 0.865),
           vtx=("Video transmitter", "sends the picture live", 0.055, 0.115), camera=("Camera", "looks out of the nose", 0.66, 0.865),
-          drv=("Two motor drivers", "switch the motors", 0.055, 0.115), legm=("Leg motor", "", 0.78, 0.18), armm=("Arm motor", "swings the drills down", 0.62, 0.865), drm=("Two drill motors", "", 0.055, 0.865),
+          drv=("Two motor drivers", "switch the motors", 0.055, 0.115), legm=("Leg motor", "flips it over", 0.78, 0.18), armm=("Arm motor", "swings the drills down", 0.62, 0.865), drm=("Two drill motors", "turn the drills", 0.055, 0.865),
           drills=("Two drills", "dig it in", 0.36, 0.865), leg=("Leg", "flips it the right way up", 0.055, 0.115), nose=("Soft nose", "takes the landing", 0.70, 0.865), plug=("Power plug", "in means on", 0.055, 0.865))
 _t = _times(); L = {k: (*_t[k], *v) for k, v in W_.items()}
 HEAD, LINE = 58 / 1080, 46 / 1080

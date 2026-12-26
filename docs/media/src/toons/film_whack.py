@@ -9,7 +9,7 @@ import math
 from anim import *
 from film import shot, FPS
 import timeline as TL
-import scenes as Q, gs_models as D
+import scenes as Q, gs_models as D, visor
 from toon import Kit, mat, glass, bend
 import inspect
 from film_far import Land, MARS, MOON, Sky, Stage, stones, stars, quick
@@ -118,6 +118,7 @@ def pose_of(p, R, G):
 
 
 # ------------------------------------------------------------------ the shot
+VISOR = [(-9, 36), (104, 120), (148, 256)]                              # pictures in which the face showed through the glass; fades over 4 more
 SIZE = Q.G3 * TL.BIG
 T_HIT = 169 / FPS                                                     # the nose touches the visor
 T_HOLD = 175 / FPS                                                    # pictures 176, 177 stand still
@@ -410,6 +411,8 @@ def mo6_whack(o):
         if T_HIT <= t <= T_HOLD: dent(him, DENT * up(t, T_HIT - 1e-3, T_HOLD, brake))
         elif T_HOLD < t < T_BLOW + 0.3: dent(him, DENT * math.exp(-(t - T_BLOW) * 16) * math.cos((t - T_BLOW) * 45) * (t >= T_BLOW))
         fur.set(far_of(clock(t)) if t > T_BLOW else 0.0)
+        pressed = DENT * up(t, T_HIT - 1e-3, T_HOLD, brake) if T_HIT <= t <= T_HOLD else max(0.0, DENT * math.exp(-(t - T_BLOW) * 16) * math.cos((t - T_BLOW) * 45)) if T_BLOW <= t < T_BLOW + 0.3 else 0.0
+        visor.fit(him.k, visor.ramp(t * FPS, VISOR), pressed, tuple(NC))
         for q in grit:
             if t >= q.t.min(): q.set(t)
         camera(t)

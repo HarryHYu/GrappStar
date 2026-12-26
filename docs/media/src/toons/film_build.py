@@ -203,6 +203,10 @@ LABELS = dict(frame=("d:frame", *g_("frame", 1.5), (100, 15.0, 16)), charge=("d:
               drum=("winch_drum", B2 + 5.0, B2 + 7.75), watch=("watch", B2 + 8.5, B2 + 10.9), motor=("motor_gearbox", B2 + 7.5, B2 + 10.6), springs=("coil_r", B2 + 9.0, B2 + 10.9))      # label -> (piece, from, to)
 
 
+# parts that whip past right in front of the lens stay hidden until they have left the picture (they come in again from below, further away): name -> first time they are drawn
+LENS = {"battery board": 83.6 / FPS, "orientation": 180.6 / FPS, "current": 192.6 / FPS, "transmitter": 271.6 / FPS, "cap L": 553.6 / FPS}
+
+
 def take(t0, S=None):
     S = S or sys.modules[__name__]; camera_at, dart_pose, plan_launcher, body_off, height, bounce, LABELS, DOWN, DART_IN, FALL, HIT = (getattr(S, k) for k in "camera_at dart_pose plan_launcher body_off height bounce LABELS DOWN DART_IN FALL HIT".split())
     m, fl = W.moon_day(rover=False); import film_moon; before = set(bpy.data.objects); film_moon.traces(m); new = [o for o in bpy.data.objects if o not in before and o.type == "MESH"]; rv = Q.rover0(*W.ROVER); G.rope(col=SH.CORD); wd = SH.World(); link = bpy.context.scene.collection.objects.link
@@ -273,7 +277,7 @@ def take(t0, S=None):
         # joints first (they set the groups back), then the parts
         u = (t - 24.0) / 1.2; dig = 720 * soft(u) if 0 < u < 1 else 0.0; leg = max([(w * math.sin(math.pi * (t - a) / l) if a < t < a + l else 0.0) for a, l, w in ((28.3, 0.16, 8), (28.5, 0.18, 14))]); d.pose(leg=max(leg, 0), augL=-dig, augR=dig); place(d.root, i, t, D_at); place(L.root, i, t, L_at)
         for q in IT:
-            on, o, a = q.off(t); mv = t < q.click + h or (q.ride and t < (PODS if q.ride[:3] == "pod" else IN) + 0.1); B_ = t < DOWN + h and any(b for *_, b in q.items)
+            on, o, a = q.off(t); on = on and not t < LENS.get(q.name, 0); mv = t < q.click + h or (q.ride and t < (PODS if q.ride[:3] == "pod" else IN) + 0.1); B_ = t < DOWN + h and any(b for *_, b in q.items)
             for ob_, base, P, Pi, body in q.items:
                 ob_.hide_render = not on
                 if not on: continue

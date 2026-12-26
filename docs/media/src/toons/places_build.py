@@ -2,7 +2,7 @@
 import sys,json; T,out=sys.argv[1:3]; sys.path[:0]=[T,T+'/toons']; sys.argv=['film.py','render','bu1b_dart']
 import film,bpy,toon as K,gs_render as Rr,numpy as np; from mathutils import Vector; from bpy_extras.object_utils import world_to_camera_view as wc; film.load()
 Rr.clean(); K._m.clear(); sc=Rr.setup(1920,1080,1,threads=2); fr=film.SHOTS['bu1b_dart']['f'](dict(w=1920,h=1080)); cam=sc.camera; R={}
-J=dict(clamps='dart_cell_pad_1',clamps2='dart_cell_pad_2',drv='dart_drv8833_1',drv2='dart_drv8833_2',drm='dart_drill_leg_L_motor',drm2='dart_drill_leg_R_motor',plug='dart_jst_plug')
+J=dict(clamps='dart_cell_pad_1',clamps2='dart_cell_pad_2',drv='dart_drv8833_1',drv2='dart_drv8833_2',drm='dart_drill_leg_L_motor',drm2='dart_drill_leg_R_motor',plug='dart_jst_plug',wifi='dart_xiao_antenna')
 at={}
 def seen(o):
     c=cam.matrix_world.translation; dep=bpy.context.evaluated_depsgraph_get(); r=[]
@@ -14,7 +14,7 @@ fr(600); sc.frame_set(610)
 for q in bpy.data.objects: q.hide_viewport=q.hide_render
 bpy.context.view_layer.update(); s=seen(bpy.data.objects[J['plug']]); print('plug seen',len(s),s.min(0),s.max(0)); at['plug']=Vector((s.min(0)+s.max(0))/2)
 for q in bpy.data.objects: q.hide_viewport=False
-for a,b,ks in ((118,182,('clamps','clamps2')),(358,418,('drv','drv2')),(425,500,('drm','drm2')),(572,634,('plug',))):
+for a,b,ks in ((118,182,('clamps','clamps2')),(358,418,('drv','drv2')),(425,500,('drm','drm2')),(214,286,('wifi',)),(572,634,('plug',))):
     for i in range(a,b):
         fr(i); sc.frame_set(i+10); bpy.context.view_layer.update(); r=R.setdefault(str(i),{})
         for k in ks:

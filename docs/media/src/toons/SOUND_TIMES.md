@@ -173,9 +173,11 @@ Made by `python audio.py events` out of cues.json. The time is the hit itself, o
 | mo3b_yank | 2.05 | 1:44.55 | 2509 | man: push, 0.50 s long |
 | mo3b_yank | 2.75 | 1:45.25 | 2526 | man: push, 0.66 s long |
 | mo3b_yank | 3.50 | 1:46.00 | 2544 | man: hng_q |
-| mo3b_yank | 3.65 | 1:46.15 | 2548 | man: ooh_slow |
-| mo3b_yank | 3.90 | 1:46.40 | 2554 | rise, 1.72 s long |
-| mo3b_yank | 5.66 | 1:48.16 | 2596 | man: scream_a |
+| mo3b_yank | 3.80 | 1:46.30 | 2551 | man: hn |
+| mo3b_yank | 3.95 | 1:46.45 | 2555 | man: scream_slow |
+| mo3b_yank | 3.95 | 1:46.45 | 2555 | rise, 2.70 s long |
+| mo3b_yank | 6.67 | 1:49.17 | 2620 | man: scream_fly |
+| mo3b_yank | 6.80 | 1:49.30 | 2623 | past |
 | mo4b_orbit | 0.95 | 1:51.45 | 2675 | SILENCE until 112.05 s: the empty Moon, the scream is gone |
 | mo4b_orbit | 1.60 | 1:52.10 | 2690 | MUSIC far, last bar line at 120.50 s |
 | mo4_empty | 0.00 | 2:00.50 | 2892 | faint, 4.00 s long |

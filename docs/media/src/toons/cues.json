@@ -1,7 +1,7 @@
 {
 "how": "Every effect: [second in the shot, effect, strength, left -1 .. right 1, {options}]. The second is the moment of the hit itself. Negative = counted back from the end of the shot, \"p38\" = picture 38 of the shot. Options: sec (how long), until [shot, second], fade [in, out], and what the effect itself takes (python audio.py fx). Music: from, to = [shot, second]; the bars of form are stretched so that the last bar line lies exactly on to; ring = seconds it may ring on after that. After a changed time: python audio.py check level: how much louder or softer a whole shot is played (dB), music and effects together.",
 "times": "true for all shots, out of the helpers' lists, TIMES.md and the scene code (26 December, evening); en1_size stands as in the first version",
-"level": {"sp1_wake": -3.5, "sp4_stuck": -4, "sp5_alone": -10, "sp6_dark": -10, "sp7_still": -11, "mo1_noair": -1, "mo2_throw": -4, "mo4b_orbit": -1, "bu1b_dart": -1.5, "bu2b_launcher": -1.5, "bu3b_drop": -1.5, "ea2b_scan": -3, "ea3b_shot": -4, "ea4b_flight": -1.5, "ea5b_flip": -1.5, "ea6_drill": -5.5, "ea7b_pull": -1.5, "ea8_up": -2, "ea9b_home": -1, "ma1b_mars": -3.5, "mo5b_far": -3, "mo6_whack": 0, "en1_size": -3, "en4b_anchor": -7, "sp2_made": -2, "sp3_happy": -2, "pi1b_stuck": -4, "pi2_throw": -5, "pi3_pull": -5.5, "ca1_cart": -6, "mo3b_yank": -5.5, "en3_card": -1.5},
+"level": {"sp1_wake": -3.5, "sp4_stuck": -4, "sp5_alone": -10, "sp6_dark": -10, "sp7_still": -11, "mo1_noair": -1, "mo2_throw": -4, "mo4b_orbit": -1, "bu1b_dart": -1.5, "bu2b_launcher": -1.5, "bu3b_drop": -1.5, "ea2b_scan": -3, "ea3b_shot": -4, "ea4b_flight": -1.5, "ea5b_flip": -1.5, "ea6_drill": -5.5, "ea7b_pull": -1.5, "ea8_up": -2, "ea9b_home": -1, "ma1b_mars": -3.5, "mo5b_far": -3, "mo6_whack": 0, "en1_size": -3, "en4b_anchor": -7, "sp2_made": -2, "sp3_happy": -2, "pi1b_stuck": -4, "pi2_throw": -5, "pi3_pull": -5.5, "ca1_cart": -6, "mo3b_yank": -7, "en3_card": -1.5},
 "shots": {
 "sp1_wake": [
  [0, "wind_mars", 1.0, 0, {"sec": 7.0, "fade": [0.5, 0.08]}],
@@ -170,9 +170,11 @@
  [2.05, "man", 0.9, 0, {"say": "push", "sec": 0.5, "a": 150, "b": 185, "hard": 0.6}],
  [2.75, "man", 1.2, 0, {"say": "push", "sec": 0.66, "a": 160, "b": 300, "hard": 1.0}],
  [3.5, "man", 0.9, 0, {"say": "hng_q"}],
- [3.65, "man", 1.1, 0, {"say": "ooh_slow"}],
- [3.9, "rise", 0.7, 0, {"sec": 1.72}],
- [5.66, "man", 1.15, 0.4, {"say": "scream_a"}]],
+ [3.8, "man", 1.0, 0, {"say": "hn", "up": 1.5}],
+ [3.95, "man", 1.25, 0, {"say": "scream_slow"}],
+ [3.95, "rise", 0.7, 0, {"sec": 2.7}],
+ [6.667, "man", 1.45, 0.4, {"say": "scream_fly"}],
+ [6.8, "past", 0.45, 0.4]],
 "mo4b_orbit": [],
 "mo4_empty": [
  [0.0, "faint", 1.0, 0, {"sec": 4.0, "fade": [0.6, 0.5]}]],

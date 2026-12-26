@@ -52,4 +52,4 @@ def en4b_anchor(t, im, m):
     f_ = round(t * 24) - 194                                         # the white picture of the blow and what is left of it
     if 0 <= f_ < 3: im = Image.blend(im, Image.new("RGB", im.size, (255, 252, 244)), (0.94, 0.42, 0.14)[f_])
     if t >= 10.4: im = Image.new("RGB", im.size, (0, 0, 0))
-    return write(im, [(0.30, 0.085, "1 hour 48 minutes later", 60, True, show(t, 0.10, 2.7), "mm"), (0.30, 0.085, "One lap of the Moon at 1.68 km/s. Strong guy.", 44, True, show(t, 9.05, 10.92, 0.2, 0.12), "mm")], 0.0)
+    return write(im, [(0.30, 0.085, "1 hour 48 minutes later", 60, True, show(t, 0.10, 2.7), "mm"), (0.30, 0.075, "One lap of the Moon at 1.68 km/s.", 58, True, show(t, 9.05, 10.92, 0.2, 0.12), "mm"), (0.30, 0.145, "Strong guy.", 58, True, show(t, 9.05, 10.92, 0.2, 0.12), "mm")], 0.0)

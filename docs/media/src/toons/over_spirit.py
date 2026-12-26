@@ -2,7 +2,8 @@
 Every number and sentence has its source in PHOTOS.md."""
 import math
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
-SHOTS = ["sp1_wake", "sp2_made", "sp3_happy", "sp4_stuck", "sp5_alone", "sp6_dark", "en2_back"]
+SHOTS = ["sp1_wake", "sp2_made", "sp3_happy", "sp4_stuck", "sp5_alone", "sp6_dark", "sp7_still", "en2_back"]
+BOAT = (0.44, 0.60, 0.10, 0.50)                                      # first picture of pi1b_stuck: middle of the boat, its waterline, its width, the horizon (parts of the picture)
 
 
 def lin(u): return min(max(u, 0.0), 1.0)
@@ -70,6 +71,10 @@ def sp5_alone(t, im, m):
 def sp6_dark(t, im, m):
     hud(im, 2210, 1 - soft((t - 2.5) / 0.4)); line(im, "22 MARCH 2010", fade(t, 0.1, 2.5, 0.25, 0.4)); credit(im, "Photo: NASA/JPL-Caltech/Cornell University, sun recreated", 1 - soft((t - 2.5) / 0.4))
     put(im, 0.5, 0.47, "\u201cSpirit?\u201d", 50, fade(t, 3.45, 6.75, 0.3)); return put(im, 0.5, 0.56, "NASA kept trying for over a year.", 42, fade(t, 3.95, 6.75, 0.3), col=(200, 200, 200))
+
+
+def sp7_still(t, im, m):
+    line(im, "It is still up there.", fade(t, 1.0, 3.35, 0.4, 0.3)); line(im, "Nobody could go and pull it out.", fade(t, 3.5, 6.1, 0.3, 0.3)); line(im, "So how do you pull yourself out?", fade(t, 6.25, 8.75, 0.3, 0.3)); return credit(im, "recreated", fade(t, 0.8, 8.75, 0.5, 0.3))
 
 
 def en2_back(t, im, m): return im

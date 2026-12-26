@@ -17,14 +17,16 @@ OFF = np.array([0, -O2.MIDY, -SH.GZ + O2.DECK])                     # the launch
 SUNK = -O2.SINK / 1000 - 0.012                                      # it stands a little too deep: it is stuck
 LANE = 0.140 - O2.MIDY / 1000                                       # the middle of the rail: the dart would fly along this line
 SPOT = (HZ.PICKED, LANE)
-XE = np.geomspace(1.0, 5.6, 10); YE = np.linspace(-0.90, 0.90, 7)    # edges of the fields: rows away from the rover, columns from right to left as the camera sees it
+XE = np.r_[np.geomspace(1.0, 5.6, 10), 6.8, 8.3]; YE = np.linspace(-0.90, 0.90, 7)    # edges of the fields: rows away from the rover, columns from right to left as the camera sees it
 ROWS, COLS = len(XE) - 1, len(YE) - 1
-RED = {(1, 4), (2, 0), (3, 1), (3, 2), (5, 0), (5, 4), (6, 5), (7, 2)}                                  # fields with stones
-YELLOW = {(0, 0), (0, 5), (1, 0), (2, 5), (4, 4), (4, 5), (5, 5), (6, 0), (7, 0), (8, 0), (8, 5)}      # fields with thick grass
+RED = {(1, 4), (2, 0), (3, 1), (3, 2), (4, 1), (5, 0), (5, 2), (5, 4)}                                  # fields with stones
+YELLOW = {(0, 0), (0, 5), (1, 0), (2, 5), (4, 4), (4, 5), (5, 5), (6, 0), (7, 0), (8, 0), (3, 5)}      # fields with thick grass
 PLACES = ((SPOT[0], SPOT[1]), (3.45, -0.45), (4.20, 0.45))          # the three it thinks about; the first one stays
 assert all(0 <= i < ROWS and 0 <= j < COLS for i, j in RED | YELLOW) and not RED & YELLOW
 def field_of(x, y): return int(np.searchsorted(XE, x)) - 1, int(np.searchsorted(YE, y)) - 1
 assert all(field_of(*p) not in RED | YELLOW for p in PLACES)         # a place that it thinks about is painted green
+_i, _j = field_of(*SPOT); assert not {(i, j) for i in range(_i - 2, _i + 3) for j in range(_j - 2, _j + 3)} & (RED | YELLOW)      # two green fields on every side of the chosen one: a viewer must not ask why there
+ZOOM0, ZOOM1, ZOOM = 4.0, 6.0, 2.0                                  # we look through its eye: from, to (s), how much nearer
 
 
 # ------------------------------------------------------------------ the camera on its post (as in film_launch.py)
@@ -77,7 +79,7 @@ def ground(f):
         for q, (u, w, a) in enumerate(((0.36, 0.40, 0.068), (0.66, 0.68, 0.047), (0.62, 0.22, 0.036), (0.25, 0.75, 0.026))):
             x, y = XE[i] + (u + r.uniform(-0.08, 0.08)) * dx, YE[j] + (w + r.uniform(-0.08, 0.08)) * dy; a *= r.uniform(0.85, 1.2)
             o = D.obj(f"stone_{i}_{j}_{q}", src[r.integers(6)].copy(), "ENV"); o.scale = (a, a, a); o.location = (x, y, float(f.z(x, y)) + 0.20 * a); o.rotation_euler = (0, 0, r.uniform(0, 6.28))
-    n = 30000; x = r.uniform(0.3, 7.0, n); y = r.uniform(-0.95, 0.95, n); p = -1.9; lo, hi = 0.0030, 0.017; z = (lo ** p + r.random(n) * (hi ** p - lo ** p)) ** (1 / p); sm = E.soil_mat("crumb7", True); cl = []
+    n = 36000; x = r.uniform(0.3, 8.5, n); y = r.uniform(-0.95, 0.95, n); p = -1.9; lo, hi = 0.0030, 0.017; z = (lo ** p + r.random(n) * (hi ** p - lo ** p)) ** (1 / p); sm = E.soil_mat("crumb7", True); cl = []
     for i in range(8): v, g = E.ico(2, 190 + i, 0.24, 0.72); cl.append(D.obj("a", D.mesh("a", v, g, sm, smooth=0), "ENV")); cl[-1].data.shade_smooth()
     E.scatter("clods_a", cl, np.c_[x, y, f.z(x, y) + z * r.uniform(-0.2, 0.3, n)], r.uniform(0, 6.283, (n, 3)) * [0.15, 0.15, 1], z, r.integers(0, 8, n))
 
@@ -152,7 +154,7 @@ def ea2b_scan(o):
     def fr(i):
         t = i / FPS
         if t < OV.CUT:
-            a, b = M @ Vector((0.022, 0, 0)), M @ Vector((1.022, 0, -0.012)); s = 0.0006 * math.sin(2 * t); put(cam, a, b + Vector((0, s, s)), 24, 14.0, (3.0, 0, 0)); bpy.context.scene.camera = cam; rp.set(None); fl.set(t)
+            a, b = M @ Vector((0.022, 0, 0)), M @ Vector((1.022, 0, -0.012)); s = 0.0006 * math.sin(2 * t); u = up(t, ZOOM0, ZOOM1); d = (b - a).normalized().lerp((Vector((*SPOT, Z(*SPOT))) - a).normalized(), u).normalized(); put(cam, a, a + d + Vector((0, s, s)) * (1 - 0.5 * u), 24 * ZOOM ** u, 14.0, (3.0 + 1.8 * u, 0, 0)); bpy.context.scene.camera = cam; rp.set(None); fl.set(t)
         else:
             fl.set(t)
             for q in bpy.data.objects:

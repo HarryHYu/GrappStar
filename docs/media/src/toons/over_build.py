@@ -18,9 +18,9 @@ W_ = dict(frame=("Frame", "takes all the force", 0.66, 0.115), charge=("Charge s
           vtx=("Video transmitter", "sends the picture live", 0.055, 0.115), camera=("Camera", "looks out of the nose", 0.66, 0.865),
           drv=("Motor drivers", "switch the motors", 0.735, 0.115), legm=("Leg motor", "flips it over", 0.78, 0.18), armm=("Arm motor", "swings the drills down", 0.62, 0.865), drm=("Two drill motors", "turn the drills", 0.055, 0.865),
           drills=("Two drills", "dig it in", 0.36, 0.865), leg=("Leg", "flips it the right way up", 0.055, 0.115), nose=("Soft nose", "takes the landing", 0.70, 0.865), plug=("Power plug", "plug in to switch on", 0.055, 0.865),
-          clamps=("Soft clamps", "hold the batteries", 0.325, 0.865))
+          clamps=("Soft clamps", "hold the batteries", 0.325, 0.865), wifi=("WiFi antenna", "", 0.045, 0.485))
 _t = _times(); MORE = {3.5: 0.12, 7.0: 0.10, 11.15: 0.35, 14.5: 0.30, 20.4: 0.35}                  # the words stay a little longer than the marks say
-OWN = dict(clamps=(5.1, 7.1), drv=(15.1, 16.9), drm=(18.0, 20.05))                                  # times that differ from film_build.LABELS: the drivers while they lie free, the drill motors until the drills come
+OWN = dict(wifi=(8.9, 11.15), clamps=(5.05, 6.95), drv=(15.1, 16.9), drm=(18.0, 20.05))                                  # times that differ from film_build.LABELS: the drivers while they lie free, the drill motors until the drills come
 AT2 = dict(drv2=15.45)                                                                       # the second line comes a little later: its part is still on its way
 L = {k: (*(OWN[k] if k in OWN else (_t[k][0], _t[k][1] + MORE.get(round(_t[k][1], 2), 0))), *v) for k, v in W_.items()}
 WAY = dict(drm2=((0.115, 0.80), (0.115, 0.135), (0.47, 0.135)))                                               # corners of a line that goes round the dart and not across it
@@ -87,6 +87,12 @@ def title(im, t):
     u = soft((a - 1.0) / 0.5); d.text((W / 2, y + 74 * z), "an anchor that throws itself", font=font(50 * z, False), fill=(255, 255, 255, int(240 * u)), anchor="ms"); return Image.alpha_composite(im.convert("RGBA"), lay).convert("RGB")
 
 
+def tag(im, word, a):
+    """what is being built, small in the bottom right corner, on the line of the small note"""
+    if a <= 0.004: return im
+    W, H = im.size; z = H / 1080; lay = Image.new("RGBA", im.size, (0, 0, 0, 0)); ImageDraw.Draw(lay).text((W - 0.035 * H, 0.979 * H), word, font=font(44 * z), fill=(255, 255, 255, int(255 * a)), anchor="rs", stroke_width=max(1, round(2 * z)), stroke_fill=(10, 10, 12, int(255 * a))); return Image.alpha_composite(im.convert("RGBA"), lay).convert("RGB")
+
+
 def sentence(im, t, a, b, text):
     """a big and a smaller line in the middle under the picture, clear of the small note at the bottom left"""
     u = soft((t - a) / 0.3) * (1 - soft((t - b) / 0.3))
@@ -107,6 +113,7 @@ def draw(t, im, m):
     if "arrow0" in m and g > 0.02:                                                                # the arrow shines a little
         W, H = im.size; S = Image.new("L", im.size, 0); a, b = [(m[k][0] * W, m[k][1] * H) for k in ("arrow0", "arrow1")]; b = (a[0] + (b[0] - a[0]) * g, a[1] + (b[1] - a[1]) * g); ImageDraw.Draw(S).line([a, b], fill=255, width=max(2, round(16 * H / 1080))); S = S.filter(ImageFilter.GaussianBlur(H / 1080 * 16)).point(lambda v: min(255, int(v * 1.1 * g))); im = ImageChops.screen(im, Image.merge("RGB", (S.point(lambda v: int(v * 0.10)), S.point(lambda v: int(v * 0.50)), S)))
     im = sentence(im, t, 26.1, 29.6, ("Orientation sensor", "knows which way is up, however it lands"))
+    im = tag(im, "THE DART", soft((t - 1.5) / 0.4) * (1 - soft((t - 29.3) / 0.4)))
     return title(im, t)
 
 
@@ -124,7 +131,7 @@ def test():
                 bad += [(s, i, k, "on label " + o) for o, c in on.items() if o != k and hit(b, c)] + [(s, i, k, "on " + o) for o, c in part.items() if hit(b, c)]
             tb = (290, 90, 1630, 325 if t > B3 + 3.5 else 240)                                # the title, and from 3.5 s on the line under it
             if t > B3 + 2.5 and "machine" in part and hit(tb, part["machine"]): bad.append((s, i, "title", "on machine", [round(v) for v in part["machine"]]))
-            if len(on) > 4: bad.append((s, i, list(on), "more than four"))
+            if len(on) > 5: bad.append((s, i, list(on), "more than five"))
     print(n, "pictures looked at, at most", most, "labels at once;", len(bad), "faults"); [print("  ", *b) for b in bad[:40]]; return not bad
 
 

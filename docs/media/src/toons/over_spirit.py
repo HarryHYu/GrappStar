@@ -106,11 +106,11 @@ def sp4_stuck(t, im, m):
 
 
 def sp5_alone(t, im, m):
-    hud(im, day5(t)); a = fade(t, 4.0, 7.55); line(im, "On its last ten drives it finally moved.", a, 0.862); ruler(im, 34 * moved(t), a); put(im, 0.5, 0.745, "%d cm" % round(34 * moved(t)), 92, a, True); line(im, "Then winter came.", fade(t, 7.8, 10.4, 0.4)); return credit(im, "Photo: NASA/JPL-Caltech, light and shadows recreated")
+    hud(im, day5(t)); a = fade(t, 4.0, 7.55); line(im, "On its last ten drives it finally moved.", a, 0.862); ruler(im, 34 * moved(t), a); put(im, 0.5, 0.745, "%d cm" % round(34 * moved(t)), 92, a, True); line(im, "Then winter came: too little sun.", fade(t, 7.8, 10.4, 0.4)); return credit(im, "Photo: NASA/JPL-Caltech, light and shadows recreated")
 
 
 def sp6_dark(t, im, m):
-    hud(im, 2210, 1 - soft((t - 2.5) / 0.4)); line(im, "22 MARCH 2010", fade(t, 0.1, 2.5, 0.25, 0.4)); credit(im, "Photo: NASA/JPL-Caltech/Cornell University, sun recreated", 1 - soft((t - 2.5) / 0.4))
+    hud(im, 2210, 1 - soft((t - 2.5) / 0.4)); line(im, "Its last message: 22 March 2010", fade(t, 0.1, 2.5, 0.25, 0.4)); credit(im, "Photo: NASA/JPL-Caltech/Cornell University, sun recreated", 1 - soft((t - 2.5) / 0.4))
     put(im, 0.5, 0.47, "\u201cSpirit?\u201d", 50, fade(t, 3.45, 6.75, 0.3)); return put(im, 0.5, 0.56, "NASA kept trying for over a year.", 42, fade(t, 3.95, 6.75, 0.3), col=(200, 200, 200))
 
 

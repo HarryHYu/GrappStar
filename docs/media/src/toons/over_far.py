@@ -2,7 +2,8 @@
 from PIL import Image, ImageDraw, ImageFont
 SHOTS = ["ma1b_mars", "mo5b_far"]
 # sounds he makes: second of the shot, seconds long, what
-VOICE = {}
+VOICE = {"ma1b_mars": [(3.68, 0.30, "the Martian: tiny high gasp, he sees us"), (4.24, 0.55, "the Martian: thin quick squeak, runs behind the rock, stops short when he is hidden"), (6.48, 0.40, "the Martian: frightened squeak, jumps up from behind the rock"), (6.95, 1.90, "the Martian: small hoppy squeaks, one for each jump (about 5 a second), get softer to the right"),
+                       (12.20, 0.25, "the Martian: near now, small curious hm?"), (12.64, 0.40, "the Martian: loud short squeak, the dart has moved"), (13.02, 0.45, "the Martian: the same squeak runs away to the right")]}
 FONT = "/usr/share/fonts/truetype/liberation/LiberationSans-%s.ttf"; NEW = (255, 222, 70); WHITE = (255, 255, 255)
 
 

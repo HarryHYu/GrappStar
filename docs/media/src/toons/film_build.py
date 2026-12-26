@@ -203,6 +203,16 @@ LABELS = dict(frame=("d:frame", *g_("frame", 1.5), (100, 15.0, 16)), charge=("d:
               drum=("winch_drum", B2 + 5.0, B2 + 7.75), watch=("watch", B2 + 8.5, B2 + 10.9), motor=("motor_gearbox", B2 + 7.5, B2 + 10.6), springs=("coil_r", B2 + 9.0, B2 + 10.9))      # label -> (piece, from, to)
 
 
+# parts that whip past right in front of the lens stay hidden until they have left the picture (they come in again from below, further away): name -> first time they are drawn
+LENS = {"battery board": 83.6 / FPS, "orientation": 180.6 / FPS, "current": 192.6 / FPS, "transmitter": 271.6 / FPS, "cap L": 553.6 / FPS,
+        "gear axle": B2 + 25.6 / FPS, "spring 1": B2 + 73.6 / FPS, "springs": B2 + 73.6 / FPS, "spring 3": B2 + 73.6 / FPS, "receiver": B2 + 294.6 / FPS, "watch": B2 + 371.6 / FPS}      # bu2b
+
+
+def turning(cam, t):
+    """how far the picture slides per picture while the eye turns, as a part of its width"""
+    a, b = cam(t - 0.5 / FPS), cam(t + 0.5 / FPS); u, v = a[3:6] - a[:3], b[3:6] - b[:3]; return math.acos(min(1.0, float(u @ v) / float(np.linalg.norm(u) * np.linalg.norm(v)))) * a[6] / 36
+
+
 def take(t0, S=None):
     S = S or sys.modules[__name__]; camera_at, dart_pose, plan_launcher, body_off, height, bounce, LABELS, DOWN, DART_IN, FALL, HIT = (getattr(S, k) for k in "camera_at dart_pose plan_launcher body_off height bounce LABELS DOWN DART_IN FALL HIT".split())
     m, fl = W.moon_day(rover=False); import film_moon; before = set(bpy.data.objects); film_moon.traces(m); new = [o for o in bpy.data.objects if o not in before and o.type == "MESH"]; rv = Q.rover0(*W.ROVER); G.rope(col=SH.CORD); wd = SH.World(); link = bpy.context.scene.collection.objects.link
@@ -273,7 +283,7 @@ def take(t0, S=None):
         # joints first (they set the groups back), then the parts
         u = (t - 24.0) / 1.2; dig = 720 * soft(u) if 0 < u < 1 else 0.0; leg = max([(w * math.sin(math.pi * (t - a) / l) if a < t < a + l else 0.0) for a, l, w in ((28.3, 0.16, 8), (28.5, 0.18, 14))]); d.pose(leg=max(leg, 0), augL=-dig, augR=dig); place(d.root, i, t, D_at); place(L.root, i, t, L_at)
         for q in IT:
-            on, o, a = q.off(t); mv = t < q.click + h or (q.ride and t < (PODS if q.ride[:3] == "pod" else IN) + 0.1); B_ = t < DOWN + h and any(b for *_, b in q.items)
+            on, o, a = q.off(t); on = on and not t < LENS.get(q.name, 0); mv = t < q.click + h or (q.ride and t < (PODS if q.ride[:3] == "pod" else IN) + 0.1); B_ = t < DOWN + h and any(b for *_, b in q.items)
             for ob_, base, P, Pi, body in q.items:
                 ob_.hide_render = not on
                 if not on: continue
@@ -299,11 +309,14 @@ def take(t0, S=None):
         place(rv.root, i, t, rover_at)
         for o, c, b in wh0: z = -bounce(t)[1]; o.matrix_basis = Matrix.Translation((0, 0, z)) @ b
         for g in grit: g.set(t)
-        a = camera_at(t); put(cam, Vector(world(a[:3])), Vector(world(a[3:6])), a[6], a[7] * BIG, Vector(world(a[8:11])))
+        def eye(q): a = camera_at(q); put(cam, Vector(world(a[:3])), Vector(world(a[3:6])), a[6], a[7] * BIG, Vector(world(a[8:11]))); return cam.matrix_basis.copy()
+        w = soft((turning(camera_at, t) - 0.02) / 0.03); cam.animation_data_clear()                  # a quick swing of the eye blurs the picture, a slow one leaves it sharp
+        if w > 0: A_, B_ = eye(t - h * w), eye(t + h * w); move(cam, i, A_, B_, eye(t))
+        else: eye(t)
         # light: the Moon goes dark slowly, the parts stay in the sun; before the drop the light comes back
         k = 1 - 0.40 * soft((t - 0.5) / 2.2) * (1 - soft((t - B2 - 9.9) / 1.4)); dim(k)
         x = dart_looks(t, ob, rest, glass)
-        e = soft((t - 0.6) / 2.0) * (1 - soft((t - B2 - 0.2) / 2.0)); c = D_at(t) @ Vector((0.08, 0, 0)); rim.location = c + Vector((-0.10, 0.42, 0.34)); E.look_at(rim, c); rim.data.energy = 15.0 * SZ ** 2 * e + 1e-4; key.location = c + Vector((-0.34, -0.50, 0.44)); E.look_at(key, c); key.data.energy = 5.5 * SZ ** 2 * e * (1 - 0.6 * x) + 1e-4; e = soft((t - B2 + 0.5) / 2.0) * (1 - soft((t - B3 + 0.2) / 1.6)); c = Vector((-0.66, 0, 0.62)); rim2.location = c + Vector((-0.35, 0.9, 0.75)); E.look_at(rim2, c); rim2.data.energy = 26.0 * SZ ** 2 * e + 1e-4
+        e = soft((t - 0.6) / 2.0) * (1 - soft((t - B2 - 0.2) / 2.0)); c = D_at(t) @ Vector((0.08, 0, 0)); rim.location = c + Vector((-0.10, 0.42, 0.34)); E.look_at(rim, c); rim.data.energy = 15.0 * SZ ** 2 * e + 1e-4; key.location = c + Vector((-0.34, -0.50, 0.44)); E.look_at(key, c); key.data.energy = 5.5 * SZ ** 2 * e + 1e-4; e = soft((t - B2 + 0.5) / 2.0) * (1 - soft((t - B3 + 0.2) / 1.6)); c = Vector((-0.66, 0, 0.62)); rim2.location = c + Vector((-0.35, 0.9, 0.75)); E.look_at(rim2, c); rim2.data.energy = 26.0 * SZ ** 2 * e + 1e-4
         ar.hide_render = x < 0.02
         if x >= 0.02:
             def up_at(q): p = D_at(q) @ Vector((0.1415, 0, 0.0045)); return Matrix.Translation(p) @ Matrix.Diagonal((x, x, x, 1))
@@ -312,7 +325,7 @@ def take(t0, S=None):
         for q in IT + MORE_:
             s = shine(t, q)
             if s > best: best = s; w_ = (L_at(t) @ q.c if q.items and q.items[0][0].name.startswith("base") else D_at(t) @ (q.c + (Vector(RIDE[q.ride](t)) / 1000 if q.ride else Vector()))); fr.glint = w_
-        if fr.glint is not None: v = (Vector(camera_at(t)[:3]) - fr.glint); flash.location = fr.glint + v.normalized() * min(0.16, v.length * 0.25) + Vector((0.03, 0, 0.07)); fl_.energy = 0.9 * SZ ** 2 * best * (1 if t < B2 else 1.7)
+        if fr.glint is not None: v = (Vector(camera_at(t)[:3]) - fr.glint); flash.location = fr.glint + v.normalized() * min(0.055, v.length * 0.1) + Vector((0.01, 0, 0.022)); fl_.energy = 0.10 * SZ ** 2 * best * (1 if t < B2 else 1.7)     # close to the part and weak: a glint there, not light on the whole machine
         else: fl_.energy = 0.0
         for o in (rim, rim2, key, flash): o.hide_render = o.data.energy < 0.002                   # a lamp that is off costs no time
     Dart_ = Part("dart", [], DART_IN, [(1, 0, 0)], big=True); Dart_.items, Dart_.c = [], Vector((0.02, 0, 0.0)); MORE_ = [Dart_] + more_clicks()
@@ -397,21 +410,23 @@ def look_of(o, **k):
 SHELL = ("d:frame", "d:tail_plate", "d:cover_top", "d:cover_belly", "d:hatch", "d:nose", "d:cap_L", "d:cap_R", "d:righting_leg", "d:drill_leg_L", "d:drill_leg_R", "d:drill_leg_L_auger", "d:drill_leg_R_auger", "d:leg_carrier")
 SOFT_ = ("d:nose", "d:drill_leg_L_auger", "d:drill_leg_R_auger")      # orange: keeps a little of its colour as glass
 def fade(t, a, b, w=0.35): return soft((t - a) / w) * (1 - soft((t - b) / w))
+DEEP = 0.62                                                          # the lamps on the machine are strong and bleach its colours; this much darker, blue is blue and orange is orange
+def deep(t):
+    """how much darker than its real colour the machine is painted: the same all through bu1b and bu2b (never with the labels: that looked as if the light was pumping), slowly back to nothing while the eye goes far away in bu3b"""
+    return DEEP * (1 - soft((t - B3 - 0.6) / 2.6))
+
+
+BLACK = ("d:frame", "d:tail_plate", "d:cap_L", "d:cap_R", "d:righting_leg", "d:drill_leg_L", "d:drill_leg_R", "d:leg_carrier")
+
+
 def dart_looks(t, ob, rest, glass):
-    """while labels stand, what they do not name goes darker; the frame turns to glass where it would hide a part; at the end only the orientation sensor glows"""
-    X = fade(t, SPIN[0] + 0.1, SPIN[1] - 0.35, 0.5); G2 = fade(t, 4.05, 7.0); G5 = fade(t, 17.55, 20.75); G1 = fade(t, 1.5, 7.0); dull = 0.0; on = set()
-    for k, (a, b) in GROUPS.items():
-        u = fade(t, a - 0.1, b - 0.15, 0.4)
-        if u > 0: dull = u; on = {LABELS[n][0] for n in LABELS if LABELS[n][2] == b and LABELS[n][1] < B2}
-    if "d:frame" in on or "d:nose" in on: dull = 0.0                       # there the whole thing is meant
-    if "d:drill_leg_L_motor" in on: on |= {f"d:drill_leg_{q}_{x}" for q in "LR" for x in ("motor", "shaft")} | {"d:deploy_shaft", "d:leg_shaft"}
-    if "d:cell_1" in on: on |= {"d:contacts_mid_strip"}
-    if "d:xiao" in on: on |= {"d:antenna", "d:xiao_antenna"}
+    """the colours stay the same all the time; the frame turns to glass where it would hide a part; at the end only the orientation sensor glows"""
+    X = fade(t, SPIN[0] + 0.1, SPIN[1] - 0.35, 0.5); G2 = fade(t, 4.05, 7.0); G5 = fade(t, 17.55, 20.75); G1 = fade(t, 1.5, 7.0); dull = deep(t)
     for n, v in ob.items():
-        gh = max((0.80 if n in SOFT_ else 0.97) * X if n in SHELL else 0.0, max(0.72 * G1 + 0.20 * G2, 0.75 * G5) if n == "d:frame" else 0.0); du = max(0.62 * dull if n not in on else 0.0, (0.0 if n in SHELL else 0.62) * X if n != "d:bno085" else 0.0)
-        if n in ("d:cell_1", "d:cell_2"): du -= 3.0 * G2                      # black cells in a black frame: lighter while they are named
+        gh = max((0.80 if n in SOFT_ else 0.97) * X if n in SHELL else 0.0, max(0.72 * G1 + 0.20 * G2, 0.75 * G5) if n == "d:frame" else 0.0)
+        du = -2.0 if n in ("d:cell_1", "d:cell_2") else dull / 3 if n in BLACK else dull      # black parts would not be readable any more; black cells in a black frame: lighter
         for o in v: look_of(o, ghost=gh, dull=du, glow=3.0 * X if n == "d:bno085" else 0.0)
-    for o in rest: look_of(o, ghost=0.0, dull=max(0.62 * dull, 0.66 * X), glow=0.0)
+    for o in rest: look_of(o, ghost=0.0, dull=dull, glow=0.0)
     glass(max(X, G1, G2, G5) > 0)
     return X
 

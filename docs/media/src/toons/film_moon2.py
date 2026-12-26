@@ -219,7 +219,7 @@ class Take:
         for g in s.S: g.draw(W(T_ - h), W(T_), W(T_ + h), see)
 
 
-@shot("mo3b_yank", spp=16, noise=0.05, quick=[(90, 94, 4), (144, 153, 14), (154, 158, 6)])
+@shot("mo3b_yank", spp=16, noise=0.05, quick=[(91, 93, 12), (144, 153, 14), (154, 158, 6)])
 def mo3b_yank(o):
     k = Take(); return lambda i: k.set(i, M3 + i / FPS)
 
@@ -304,7 +304,7 @@ class Chase:
         return P, q, l
 
 
-@shot("mo4b_orbit", spp=16, noise=0.05, quick=[(12, 23, 8)])
+@shot("mo4b_orbit", spp=16, noise=0.05)
 def mo4b_orbit(o):
     k = Take(); m = k.m; way = Way(m); ball = World2(m); k.gr.co[:, 2] = ball.co[:, 2]; k.gr.now = None; ch = Chase(way); eye = k.eye; c = eye.c; org = glow("wayline", (1.0, 0.22, 0.02), 2.2); dotm = glow("waydot", (1.0, 0.45, 0.10), 3.0); earth = bpy.data.objects["earth"]; e0 = earth.location.copy(); ed = e0.normalized(); er = 1500.0
     ank2 = K.anchor(root=Matrix(), name="farank"); lens = K.anchor(root=Matrix(), name="lensank"); rim = K.Kit("rim"); a = np.linspace(0, 2 * math.pi, 72, endpoint=False); rim.tube([(math.cos(q), math.sin(q), 0) for q in a], 0.030, glow("rimw", (1, 1, 1), 1.0), 6, True); rim.add([(math.cos(q), math.sin(q), -0.55) for q in a], [tuple(range(72))], glow("rimb", (0.010, 0.012, 0.016), 1.0)); lens.root.parent = rim.root

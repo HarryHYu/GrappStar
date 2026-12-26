@@ -146,4 +146,4 @@ def got_up(im, a):
     return text(text(im, 0.5, 0.835, "1,409 of 1,410 simulated landings got up again.", 58, a, "ms"), 0.5, 0.890, "on smooth ground", 38, a, "ms", bold=False)
 
 
-def ea5b_flip(t, im, marks): return got_up(text(im, 0.5, 0.165, "What if it lands on its back?", 76, soft((t - 0.10) / 0.2) * (1 - soft((t - 4.0) / 0.2)), "ms"), soft((t - 5.80) / 0.2))
+def ea5b_flip(t, im, marks): return got_up(text(im, 0.5, 0.165, "What if it falls on its back?", 76, soft((t - 0.30) / 0.2) * (1 - soft((t - 2.4) / 0.2)), "ms"), soft((t - 5.90) / 0.2))

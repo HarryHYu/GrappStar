@@ -233,9 +233,7 @@ class Take:
         for g in s.S: g.draw(W(T_ - h), W(T_), W(T_ + h), see)
 
 
-@shot("mo3b_yank", spp=16, noise=0.05, quick=[(91, 93, 12), (144, 153, 14), (154, 158, 6)])
-def mo3b_yank(o):
-    k = Take(); return lambda i: k.set(i, M3 + i / FPS)
+# mo3b_yank itself is in film_moon3.py now (new timing); what stands here is what mo4b_orbit needs of it: the end of mo3b as it was
 
 
 # ================================================================== mo4b: after the anchor, and once round the Moon
@@ -302,13 +300,13 @@ class Way:
     def __init__(s, m):
         s.m = m; d = np.linspace(0, 520, 521); z = m.z(d * DIR.x, d * DIR.y, False); z = np.maximum.accumulate(np.convolve(np.pad(z, 12, "edge"), np.ones(25) / 25, "valid")); s.d, s.zg = d, np.where(d < 200, z, z[200]); s.last = z[200]
     def at(s, dist):
-        a = dist / RB; g = float(np.interp(dist, s.d, s.zg)) + 1.5 + 2.2 * soft(dist / 60); n = lin((345 - dist) / 165); n = n * n * (3 - 2 * n); up_ = g + (dist ** 2 / (2 * RB) - C0) * n + 0.118 * RB * soft(a / 2.0); return CEN + (Vector((0, 0, 1)) * math.cos(a) + DIR * math.sin(a)) * (RB + up_)
+        a = dist / RB; g = float(np.interp(dist, s.d, s.zg)) + 1.5 + 2.2 * soft(dist / 60); n = lin((345 - dist) / 165); n = n * n * (3 - 2 * n); up_ = g + (dist ** 2 / (2 * RB) - C0) * n + 0.078 * RB * soft(a / 1.0); return CEN + (Vector((0, 0, 1)) * math.cos(a) + DIR * math.sin(a)) * (RB + up_)
 
 
 class Chase:
     """the camera of mo4b: whips round to the anchor's side, races after it, climbs, and goes back until the whole Moon is in the picture"""
     def __init__(s, way):
-        s.w = way; p, q, l = HOME; s.p0, s.q0, s.l0 = Vector(p), Vector(q), l; s.go = path([(0.0, 0.0), (0.86, 0.0), (1.60, 27.0), (2.45, 84.0), (3.0, 104.0), (3.4, 108.0)]); a, e = math.radians(-109), math.radians(11); s.end = Vector((math.cos(a) * math.cos(e), math.sin(a) * math.cos(e), math.sin(e))); s.lh = path([(2.3, math.log(14.0)), (2.7, math.log(22.0)), (3.5, math.log(150.0)), (4.4, math.log(1100.0)), (5.3, math.log(5200.0)), (6.3, math.log(11600.0)), (7.2, math.log(12900.0)), (10.5, math.log(13600.0))])
+        s.w = way; p, q, l = HOME; s.p0, s.q0, s.l0 = Vector(p), Vector(q), l; s.go = path([(0.0, 0.0), (0.86, 0.0), (1.60, 27.0), (2.45, 84.0), (3.0, 104.0), (3.4, 108.0)]); a, e = math.radians(-98), math.radians(2.5); s.end = Vector((math.cos(a) * math.cos(e), math.sin(a) * math.cos(e), math.sin(e))); s.lh = path([(2.3, math.log(14.0)), (2.7, math.log(22.0)), (3.5, math.log(150.0)), (4.4, math.log(1100.0)), (5.3, math.log(5200.0)), (6.3, math.log(11600.0)), (7.2, math.log(12900.0)), (10.5, math.log(13600.0))])
     def at(s, t):
         A_ = s.w.at(along(max(t, 0.55))); l = s.l0 + (30 - s.l0) * up(t, 0.5, 2.0); q0 = (s.q0 - s.p0).to_track_quat("-Z", "Y")
         d = float(s.go(t)[0]); g = float(np.interp(d, s.w.d, s.w.zg)); P = s.p0 + DIR * d + Vector((0, 0, (g + 2.0) * soft(d / 14) + 0.6 * soft(d / 40))) - Vector((-DIR.y, DIR.x, 0)) * -5.0 * soft(d / 25)
@@ -323,16 +321,19 @@ class Chase:
 @shot("mo4b_orbit", spp=16, noise=0.05)
 def mo4b_orbit(o):
     k = Take(); m = k.m; way = Way(m); ball = World2(m); k.gr.co[:, 2] = ball.co[:, 2]; k.gr.now = None; ch = Chase(way); eye = k.eye; c = eye.c; org = glow("wayline", (1.0, 0.22, 0.02), 2.2); dotm = glow("waydot", (1.0, 0.45, 0.10), 3.0); earth = bpy.data.objects["earth"]; e0 = earth.location.copy(); ed = e0.normalized(); er = 1500.0
-    ank2 = K.anchor(root=Matrix(), name="farank"); lens = K.anchor(root=Matrix(), name="lensank"); rim = K.Kit("rim"); a = np.linspace(0, 2 * math.pi, 72, endpoint=False); rim.tube([(math.cos(q), math.sin(q), 0) for q in a], 0.030, glow("rimw", (1, 1, 1), 1.0), 6, True); rim.add([(math.cos(q), math.sin(q), -0.55) for q in a], [tuple(range(72))], glow("rimb", (0.010, 0.012, 0.016), 1.0)); lens.root.parent = rim.root
+    ank2 = K.anchor(root=Matrix(), name="farank"); lens = K.anchor(root=Matrix(), name="lensank"); rim = K.Kit("rim"); a = np.linspace(0, 2 * math.pi, 72, endpoint=False); rim.tube([(math.cos(q), math.sin(q), 0) for q in a], 0.030, glow("rimw", (1, 1, 1), 1.0), 6, True); rim.add([(math.cos(q), math.sin(q), -0.02) for q in a], [tuple(range(72))], glow("rimb", (0.010, 0.012, 0.016), 1.0)); lens.root.parent = rim.root
     light = dict(toon_iron=K.mat("iron_far", "#5d6772", 0.5, 0.15), toon_iron2=K.mat("iron2_far", "#828c97", 0.45, 0.15), toon_stock=K.mat("stock_far", "#b9793f"))      # real iron mirrors only the black sky up there: he would not see it
     for kk in (ank2, lens):
         for q in kk.parts: q.data.materials[0] = light.get(q.data.materials[0].name, q.data.materials[0])
     for q in list(rim.root.children_recursive):
         if q.type == "MESH": q.visible_shadow = q.visible_diffuse = q.visible_glossy = False
     def spin(t): return R("Z", 172) @ R("Y", 90 + 7 * math.sin(t * 2.1)) @ R("Z", 84 + 34 * math.sin(t * 2.6 - 3.0))
+    def lamp(name, things, energy, col):
+        l = bpy.data.lights.new(name, "SUN"); l.energy = energy; l.angle = 0.6; l.color = col; o_ = bpy.data.objects.new(name, l); bpy.context.scene.collection.objects.link(o_); c_ = bpy.data.collections.new(name + "_on"); [c_.objects.link(q) for q in things]; o_.light_linking.receiver_collection = c_; o_.rotation_mode = "QUATERNION"; return o_
+    win = lamp("winlight", lens.parts, 3.0, (0.86, 0.92, 1.0)); win2 = lamp("winlight2", lens.parts, 2.0, (1.0, 0.93, 0.85)); fill = lamp("ballfill", [ball.ob], 0.0, (0.80, 0.88, 1.0))
     marks = {}
     def fr(i):
-        t = i / FPS; h = 0.25 / FPS if float(i).is_integer() else 1e-5; T_ = M4 + t; k.set(i, T_, camera=False); now = ch.at(t); eye.set(i, now, ch.at(t - h), ch.at(t + h), FOCUS(9.0), 11.0 if t < 0.5 else None)
+        t = i / FPS; h = (0.25 / FPS if float(i).is_integer() else 1e-5) * (1 - 0.6 * up(t, 1.75, 2.05) * (1 - up(t, 3.3, 3.6))); T_ = M4 + t; k.set(i, T_, camera=False); now = ch.at(t); eye.set(i, now, ch.at(t - h), ch.at(t + h), FOCUS(9.0), 11.0 if t < 0.5 else None)
         if t < 0.5: pass
         P, q, l = now; right, upw, fwd = [q @ Vector(v) for v in ((1, 0, 0), (0, 1, 0), (0, 0, -1))]; s = along(t); X = way.at(s); D_ = (X - P).length; px = lambda p, n: n * max((Vector(p) - P).dot(fwd), 0.01) * 36 / l / 1920          # n points of a full HD picture as a length at p
         # the anchor itself, then a dot
@@ -341,19 +342,23 @@ def mo4b_orbit(o):
         else: M = lambda u: T(*way.at(along(u))) @ spin(u) @ S(F.A * big * (1 - 0.6 * g)) @ T(0, 0, -0.35); move(ank2.root, i, M(t - h), M(t + h), M(t)); ank2.root.scale = (F.A * big * (1 - 0.6 * g),) * 3
         drop("dot"); drop("line"); drop("arope")
         if 0.45 < t < 3.8:
-            r0 = X - DIR * 0.0; n = np.linspace(0, 1, 60); L = 0.95 * big; f = np.array([Vector(X) - DIR * (-0.16 * big) for _ in n]); w = np.minimum(n * 4, 1); W_ = 9 * t; f = np.array(X) + np.outer(0.14 * big + 0 * n, DIR) - np.outer(L * n, DIR) * 0.82 + np.outer(w * (0.10 + 0.07 * n) * np.sin(11 * n - W_) * big, (0, 0, 1)) + np.outer(w * 0.11 * np.sin(8 * n - 0.8 * W_ + 1) * big, (DIR.y, -DIR.x, 0)); K.rope(f, max(0.0042 * big, px(X, 1.6)) * (1 - 0.6 * g), "#f5b400", 6, "arope", 0); rr_ = bpy.data.objects["arope"]; move(rr_, i, T(*(way.at(along(t - h)) - X)), T(*(way.at(along(t + h)) - X)), Matrix())
+            r0 = X - DIR * 0.0; n = np.linspace(0, 1, 60); L = (0.95 - 0.30 * up(t, 1.7, 2.2)) * big; w = np.minimum(n * 4, 1); W_ = 9 * t; f = np.array(X) + np.outer(0.14 * big + 0 * n, DIR) - np.outer(L * n, DIR) * 0.82 + np.outer(w * (0.10 + 0.07 * n) * np.sin(11 * n - W_) * big * (1 - 0.35 * up(t, 1.7, 2.2)), (0, 0, 1)) + np.outer(w * 0.11 * np.sin(8 * n - 0.8 * W_ + 1) * big, (DIR.y, -DIR.x, 0))
+            rad = max(0.0042 * big, px(X, 1.6)) * (1 - 0.6 * g); ds = f @ np.array(DIR); gz = np.interp(ds, way.d, way.zg) - np.clip(ds, 0, None) ** 2 * 0 + 0.16 * big + 2 * rad; k_ = 0.05 * big; f[:, 2] = gz + k_ * np.log1p(np.exp(np.clip((f[:, 2] - gz) / k_, -30, 30))) if s < 330 else f[:, 2]      # never into the ground, softly
+            ar = K.rope(f, rad, "#f5b400", 10, "arope", 3); e_ = ar.parts[0]; e_.data.shade_smooth(); [ar.ball(rad * 1.02, e_.data.materials[0], T(*f[q]), 2, 0) for q in (0, -1)]; rr_ = bpy.data.objects["arope"]; move(rr_, i, T(*(way.at(along(t - h)) - X)), T(*(way.at(along(t + h)) - X)), Matrix())
         if g > 0: kk = K.Kit("dot", T(*X)); kk.ball(px(X, 9.5 * g), dotm, None, 3, 0); move(kk.root, i, T(*way.at(along(t - h))), T(*way.at(along(t + h))), T(*X))
         w = up(t, 3.2, 4.4)
         if w > 0:
             n = np.linspace(math.log(6.0), math.log(s), 90); far = list(np.arange(math.log(6.0), math.log(min(s, 600)), 0.10)); dd = [math.exp(v) for v in far] + ([v for v in np.linspace(600, s, max(int((s - 600) / 55), 2))] if s > 600 else []) + [s]; pts = [way.at(v) for v in dd]; kk = K.Kit("line"); kk.tube(pts, [max(px(p, 2.1 * w) , 1e-4) if (p - P).dot(fwd) > 0 else 1e-4 for p in pts], org, 6)
         for n_ in ("line", "dot"):
             for q_ in (bpy.data.objects[n_].children if n_ in bpy.data.objects else ()): q_.visible_shadow = False
+        for l_, v_ in ((win, (0.55, -0.35, -1.0)), (win2, (-0.8, 0.5, -0.8)), (fill, (0.95, -0.05, -0.55))): l_.rotation_quaternion = (q @ Vector(v_)).to_track_quat("-Z", "Y")
+        fill.data.energy = 0.30 * up(t, 3.6, 5.6)
         # the Earth keeps its size; at the end it stands small beside the Moon
         v = up(t, 3.4, 5.6); want = (fwd + right * ((0.115 - 0.5) * 36 / l) + upw * ((0.5 - 0.205) * 20.25 / l)).normalized(); d = ed.slerp(want, v); r = 90000.0 if t > 0.55 else er; earth.location = (P if t > 0.55 else Vector((0, 0, 0))) + d * r; earth.scale = (r / er * (1 - 0.35 * v),) * 3
         # round window with the anchor in it, outside the ball beside the dot
         z = up(t, 6.3, 6.9, pop); rim.root.animation_data_clear(); rim.root.scale = (1e-6,) * 3; marks.clear();
         if z > 0.01:
-            y = np.array([0.835, 0.29]); near = 1.5; wd = 36 / l * near; p = P + fwd * near + right * ((y[0] - 0.5) * wd) + upw * ((0.5 - y[1]) * wd * 9 / 16); rr = 0.088 * wd * z; WM = lambda w: (lambda P_, q_, l_: Matrix.LocRotScale(P_ + q_ @ Vector(((y[0] - 0.5) * wd, (0.5 - y[1]) * wd * 9 / 16, -near)), q_, Vector((rr,) * 3)))(*w); move(rim.root, i, WM(ch.at(t - h)), WM(ch.at(t + h)), WM(now)); rim.root.scale = (rr,) * 3; lens.root.matrix_basis = R("X", 78) @ R("Y", 24) @ R("Z", 40) @ R("Y", 0) @ R("Z", 60 * t) @ S(1.35) @ T(0, 0, -0.40); marks["win"] = p
+            y = np.array([0.835, 0.29]); near = 1.5; wd = 36 / l * near; p = P + fwd * near + right * ((y[0] - 0.5) * wd) + upw * ((0.5 - y[1]) * wd * 9 / 16); rr = 0.088 * wd * z; WM = lambda w: (lambda P_, q_, l_: Matrix.LocRotScale(P_ + q_ @ Vector(((y[0] - 0.5) * wd, (0.5 - y[1]) * wd * 9 / 16, -near)), q_, Vector((rr,) * 3)))(*w); move(rim.root, i, WM(ch.at(t - h)), WM(ch.at(t + h)), WM(now)); rim.root.scale = (rr,) * 3; lens.root.matrix_basis = T(0, 0, 0.55) @ R("X", 78) @ R("Y", 24) @ R("Z", 40) @ R("Y", 0) @ R("Z", 60 * t) @ S(1.35) @ T(0, 0, -0.40); marks["win"] = p
         marks["dot"] = X; c.data.clip_start = 0.01
         for q_ in s_near: q_.hide_render = t > 5.0                          # stones that are smaller than a point of the picture only cost time
     s_near = [bpy.data.objects[n] for n in ("rocks", "rocks2", "rocks3") if n in bpy.data.objects]; fr.marks = lambda i: dict(marks); return fr

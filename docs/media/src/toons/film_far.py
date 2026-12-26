@@ -6,6 +6,7 @@ import math, os
 from anim import *
 import anim as A_
 from film import shot
+from film_launch import Watch                    # the small camera on its post, as in the shots on Earth
 import scenes as Q, shots as SH, outside2 as O2, gs_models as D, gs_mats as G
 from gs_mats import N, srgb
 from toon import Kit, mat, bend, colours
@@ -156,8 +157,7 @@ class Machine:
         old = os.environ.get("GS_MISSION"); os.environ["GS_MISSION"] = os.path.join(HERE_, "..", "data", "springs"); G.rope(col=SH.CORD); s.w = SH.World(-66.0, 144.5, SH.GZ - O2.LIFT)
         if old is None: os.environ.pop("GS_MISSION")
         else: os.environ["GS_MISSION"] = old
-        s.e = s.w.m.ev; s.L = D.Launcher(SH.DATA); s.d = D.Dart(inside=True, wires=True); import film_launch; film_launch.Watch(s.L.root); s.rv = O2.Rover();      # with the camera on its post, as in act 6
-        s.rv.set(np.array([66.0, -144.5, 4.0]), 0.0); Q.clean_wheels(s.rv); s.y = (s.w.m.dart(s.e["sep"])[1, 3] - 144.5) / 1000
+        s.e = s.w.m.ev; s.L = D.Launcher(SH.DATA); Watch(s.L.root); s.d = D.Dart(inside=True, wires=True); s.rv = O2.Rover(); s.rv.set(np.array([66.0, -144.5, 4.0]), 0.0); Q.clean_wheels(s.rv); s.y = (s.w.m.dart(s.e["sep"])[1, 3] - 144.5) / 1000
     def at(s, m): J = s.w.m.joints(m); J.pop("rover"); s.L.set(J, off=s.w.p((0, 0, 0)))
     def dart(s, m): X = s.w.M(s.w.m.dart(m)); X = Matrix([[float(v) for v in r] for r in X]); X.translation *= 0.001; return X
     def rope(s, m): return SH.D.np.asarray(s.w.p(s.w.m.rope(m))) / 1000.0

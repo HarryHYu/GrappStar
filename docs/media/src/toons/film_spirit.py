@@ -102,9 +102,9 @@ def sp1_wake(o):
     """black, a crack, shut again, open; blurred, sharp; looks left and right"""
     p, e = Photo("PIA04995", o), Eye(o)
     def fr(i):
-        t = i / FPS; lid = O.way(t, [(0, 0)]) + 0.16 * soft((t - 1.0) / 0.35) * (1 - soft((t - 1.45) / 0.22)) + soft((t - 2.05) / 0.85); lid -= 0.95 * max(0, 1 - abs(t - 3.35) / 0.13); lid = lin(lid)
-        x, y = look(t, [(0, 0, 0), (3.75, -170, 10), (4.75, 240, -25), (5.95, 60, 0)]); b = 0.018 * (1 - soft((t - 2.3) / 1.15)) + 0.004 * (1 - soft((t - 3.35) / 0.35)) * (t > 3.3); z = 1960 - 14 * t
-        return e.see(p.at(1610 + x, 760 + y + 2.5 * math.sin(t * 1.3), z, 0.25 * math.sin(t * 0.7)), i, lid=lid, blur=b, dark=0.25 * (1 - soft((t - 2.2) / 1.4)))
+        t = i / FPS; lid = 0.16 * soft((t - 0.12) / 0.25) * (1 - soft((t - 0.52) / 0.2)) + soft((t - 0.80) / 0.75); lid -= 0.95 * max(0, 1 - abs(t - 3.35) / 0.13); lid = lin(lid)
+        x, y = look(t, [(0, 0, 0), (3.75, -170, 10), (4.75, 240, -25), (5.95, 60, 0)]); b = 0.018 * (1 - soft((t - 1.05) / 1.0)) + 0.004 * (1 - soft((t - 3.35) / 0.35)) * (t > 3.3); z = 1960 - 14 * t
+        return e.see(p.at(1610 + x, 760 + y + 2.5 * math.sin(t * 1.3), z, 0.25 * math.sin(t * 0.7)), i, lid=lid, blur=b, dark=0.25 * (1 - soft((t - 1.0) / 1.1)))
     return fr
 
 
@@ -128,40 +128,99 @@ def plain(y):
     return f
 
 
+class Lander:
+    """Spirit as it came down: packed in airbags, a ball of about four metres (scene at a fifth of the size) that drops in, bounces and rolls out of the picture. Seen from outside; recreated"""
+    HITS = (0.42, 1.02, 1.34)                                                                     # seconds after the cut; the sound has its blows there
+    UP = [(0.0, 2.60), (0.42, 0.33), (0.72, 1.40), (1.02, 0.33), (1.18, 0.78), (1.34, 0.33), (1.43, 0.44), (1.53, 0.34), (1.70, 0.34)]     # height of the middle
+    WAY = [(0.0, 4.9, 1.75), (0.42, 4.1, 1.30), (1.02, 2.9, 0.42), (1.34, 2.25, -0.30), (1.70, 1.25, -1.75)]
+    def __init__(s):
+        m = mars(-9.0); Q.mars_air(-125, 24, 3.6); s.cam = E.camera((0, 0, 0.42), (3.0, 0, 0.55), 26); s.cam.data.dof.use_dof = False; s.cam.data.clip_start = 0.002
+        bag = K.mat("bag", "#e4e0d4", 0.8, vary=0.07, bevel=0, spec=0.25); seam = K.mat("bagseam", "#8f887a", 0.9, vary=0, bevel=0); k = s.kit = K.Kit("bags", None, 9)
+        f = (1 + 5 ** 0.5) / 2; v = [Vector(q).normalized() for a, b in ((1, f),) for q in ((-a, b, 0), (a, b, 0), (-a, -b, 0), (a, -b, 0), (0, -a, b), (0, a, b), (0, -a, -b), (0, a, -b), (b, 0, -a), (b, 0, a), (-b, 0, -a), (-b, 0, a))]
+        near = [[w for w in v if 0.1 < (w - q).length < 1.2] for q in v]; mids = []
+        for q, n in zip(v, near):
+            for w in n:
+                for x in n:
+                    c = (q + w + x).normalized()
+                    if (w - x).length < 1.2 and w != x and all((c - d).length > 0.1 for d in mids): mids.append(c)
+        k.ball(0.27, seam, T(0, 0, 0), 3, 0.0).data.shade_smooth()
+        for q in v: k.ball(0.150, bag, T(*(q * 0.235)), 4, 0.008).data.shade_smooth()
+        for q in mids: k.ball(0.118, bag, T(*(q * 0.245)), 4, 0.008).data.shade_smooth()
+        g = np.random.default_rng(31); s.dust = []
+        for n, (hit, power) in enumerate(zip(s.HITS, (1.0, 0.75, 0.5))):
+            x, y = s.way(hit); z = float(m.z(x, y)); puffs = []
+            mat = bpy.data.materials.new(f"puff{n}"); mat.use_nodes = True; nt = mat.node_tree; nt.nodes.clear(); N = nt.nodes.new; out = N("ShaderNodeOutputMaterial"); clear = N("ShaderNodeBsdfTransparent"); red = N("ShaderNodeBsdfDiffuse"); red.inputs[0].default_value = (0.55, 0.20, 0.075, 1); mix_ = N("ShaderNodeMixShader"); face = N("ShaderNodeLayerWeight"); face.inputs[0].default_value = 0.5
+            soft_ = N("ShaderNodeMath"); soft_.operation = "SUBTRACT"; soft_.inputs[0].default_value = 1.0; nt.links.new(face.outputs["Facing"], soft_.inputs[1]); sq = N("ShaderNodeMath"); sq.operation = "POWER"; sq.inputs[1].default_value = 2.2; nt.links.new(soft_.outputs[0], sq.inputs[0]); much = N("ShaderNodeMath"); much.operation = "MULTIPLY"; nt.links.new(sq.outputs[0], much.inputs[0]); nt.links.new(much.outputs[0], mix_.inputs[0]); nt.links.new(clear.outputs[0], mix_.inputs[1]); nt.links.new(red.outputs[0], mix_.inputs[2]); glow = N("ShaderNodeEmission"); glow.inputs[0].default_value = (0.55, 0.22, 0.09, 1); glow.inputs[1].default_value = 0.35; both = N("ShaderNodeAddShader"); nt.links.new(red.outputs[0], both.inputs[0]); nt.links.new(glow.outputs[0], both.inputs[1]); nt.links.new(both.outputs[0], mix_.inputs[2]); nt.links.new(mix_.outputs[0], out.inputs[0])
+            kit = K.Kit(f"cloud{n}", None, 40 + n)
+            for j in range(16):
+                a = 6.283 * j / 16 + g.uniform(-0.2, 0.2); o = kit.ball(1.0, mat, sub=3, jit=0.10, seed=100 * n + j); o.data.shade_smooth(); o.visible_shadow = False; puffs.append((o, a, g.uniform(0.6, 1.2), g.uniform(0.7, 1.3)))
+            s.dust.append((hit, power, (x, y, z), much, puffs, Grit(f"crumbs{n}", (x, y, z + 0.02), (0, 0, 1), 2.1 * power, 0.82, int(900 * power), 3.71, hit, 0.04, "#a9532c", (0.006, 0.022), 60 + n, None, 0.16, 0.9)))
+    def way(s, q):
+        return tuple(float(np.interp(q, [a for a, *_ in s.WAY], [w[j] for w in s.WAY])) for j in (1, 2))
+    def height(s, q):
+        H = s.UP
+        for (a, p), (b, r) in zip(H, H[1:]):
+            if q <= b: u = lin((q - a) / (b - a)); return p + (r - p) * (u * u if r < p else 1 - (1 - u) ** 2)
+        return H[-1][1]
+    def put(s, q):
+        x, y = s.way(q); x0, y0 = s.way(0.0); gone = math.hypot(x - x0, y - y0); roll = gone / 0.36 * 0.6 + 0.6 * q; sq = sum(k * math.exp(-((q - h) / 0.045) ** 2) for h, k in zip(s.HITS, (0.30, 0.22, 0.14)))
+        s.kit.root.matrix_basis = T(x, y, s.height(q) - 0.36 * sq * 0.8) @ Matrix.Diagonal((1 + 0.6 * sq, 1 + 0.6 * sq, 1 - sq, 1)) @ R("Z", -38) @ R("Y", -math.degrees(roll)) @ R("X", 8 * q)
+        k = 0.012 * sum(math.exp(-9 * (q - h)) * math.sin(55 * (q - h)) for h in s.HITS if q > h); s.cam.location = (0, 0, 0.42 + k); E.look_at(s.cam, (3.0, 0, 0.55 + k))
+        for hit, power, (x, y, z), much, puffs, grit in s.dust:
+            a = q - hit; grit.set(q); much.inputs[1].default_value = 0.0 if a <= 0 else 0.85 * power * lin(a / 0.05) * math.exp(-1.7 * a)
+            for o, b, far, big in puffs:
+                o.hide_render = a <= 0; d = (0.16 + 0.95 * far * (1 - math.exp(-3.2 * max(a, 0)))) * (0.6 + 0.4 * power); r = (0.09 + 0.20 * (1 - math.exp(-3.0 * max(a, 0)))) * big * (0.55 + 0.45 * power)
+                o.matrix_basis = T(x + d * math.cos(b), y + d * math.sin(b), z + r * 0.45 + 0.20 * far * max(a, 0)) @ Matrix.Diagonal((r, r, r * 0.75, 1))
+    def at(s, q, i, moments=9):
+        """one picture, blended as light from several moments within half a picture's time: real blur for what is quick"""
+        sc = bpy.context.scene; had, own = sc.cycles.samples, sc.render.use_motion_blur; sc.render.use_motion_blur = False; sc.cycles.transparent_max_bounces = 96; sc.cycles.samples = max(3, int(had * 1.6 / moments + 0.99)); sum_ = 0
+        for j in range(moments):
+            s.put(q + ((j + 0.5) / moments - 0.5) * 0.45 / FPS); sc.cycles.seed = j; sum_ = sum_ + frame(at=i) ** 2.2
+        sc.cycles.samples, sc.cycles.seed, sc.render.use_motion_blur = had, 0, own
+        return (sum_ / moments) ** (1 / 2.2)
+
+
 @shot("sp2_made", spp=8, ev=0.1, blur=True, noise=0.1)
 def sp2_made(o):
     """memories like slides: hands, many people, rocket, space, landing (recreated), the finished rover among the people who built it"""
     e = Eye(o); stars.t = np.clip((noise(540, 960, 1.5, 3) - 0.35) / 0.35, 0, 1); C = O.CUT2 + [99]
 
     P = {0: Photo("KSC-03pd0916", o), 1: Photo("KSC-03pd0885", o), 2: (Photo("KSC-03pd1901", o, work=plain(967)), Photo("KSC-03pd1902", o, work=plain(797))), 5: Photo("KSC-03pd0787", o, hide=[(1910, 1840, 80, 55, 16), (2290, 1925, 90, 50, 16), (2657, 205, 60, 50, 14), (2887, 226, 60, 50, 14)])}
-    mars(-9.0); Q.mars_air(-125, 24, 3.6); cam = E.camera((0, 0, 1), (1, 0, 0.5), 20); cam.rotation_mode = "XYZ"; cam.data.clip_start = 0.002; cam.data.dof.use_dof = False
-    bag = K.mat("bag", "#cfc6b4", 0.85, vary=0.10, bevel=0, spec=0.2); kit = K.Kit("bags", None, 9)
-    for x, y, z, r in ((0.26, 0.33, -0.17, 0.155), (0.26, -0.33, -0.18, 0.155), (0.25, 0.115, -0.255, 0.125), (0.25, -0.115, -0.258, 0.125), (0.27, 0.36, 0.15, 0.13), (0.27, -0.37, 0.14, 0.13)): kit.ball(r, bag, T(x, y, z), 4, 0.02).data.shade_smooth()
-    bags = bpy.data.objects.get("bags") or kit.root; H = [(0.0, 1.55), (0.42, 0.40), (0.72, 0.80), (1.02, 0.40), (1.18, 0.54), (1.34, 0.40)]      # heights: fall, bounce, bounce
-    def z(t):
-        for (a, p), (b, q) in zip(H, H[1:]):
-            if t <= b: u = (t - a) / (b - a); return p + (q - p) * (u * u if q < p else 1 - (1 - u) ** 2)
-        return 0.40
-    hits = (0.42, 1.02, 1.34)
-    def place(t):
-        k = sum(jolt(t, q, s) for q, s in zip(hits, (5, 3, 1.5))); s = 1 - math.exp(-1.6 * t); return T(-2.2 + 1.8 * s, 0.25 * s, z(t)) @ R("Z", 26 * s - 8) @ R("Y", 30 - 14 * soft(t / 1.2) + k) @ R("X", -20 + 44 * soft(t / 1.4) + 9 * math.sin(4.2 * t) * (1 - lin(t / 1.5)) + k * 0.6)
-    look_ = Matrix(((0, 0, -1, 0), (-1, 0, 0, 0), (0, 1, 0, 0), (0, 0, 0, 1)))                              # a camera looks along -z, the lander along +x
+    lander = Lander()
     def fr(i):
         t = i / FPS; c = [k for k, a in enumerate(C[:-1]) if t >= a][-1]; s = t - C[c]; n = C[c + 1] - C[c]; fl = 0.92 * math.exp(-s / 0.075) if s < 0.5 else 0.0; hop = -26 * math.exp(-s / 0.05)          # the slide drops into its place
         if c == 0: a = P[0].at(1660 + 18 * s, 930 + hop, 2250 - 150 * s)
         elif c == 1: a = P[1].at(1090 + 10 * s, 1010 + hop, 2060 - 110 * s)
-        elif c == 2: k = s > 0.55; q = 3.2 * math.exp(-s * 1.2) + 2; a = P[2][k].at(1500 + q * math.sin(61 * s), (790 if k else 930) + q * math.sin(47 * s) - 40 * s, 2480 - 130 * s)
+        elif c == 2:
+            q = 3.2 * math.exp(-s * 1.2) + 2; u = lin((s - 0.55) * FPS / 5 + 0.5); shot_ = lambda k: P[2][k].at(1500 + q * math.sin(61 * s), (790 if k else 930) + q * math.sin(47 * s) - 40 * s, 2480 - 130 * s)
+            a = shot_(0) if u <= 0 else shot_(1) if u >= 1 else shot_(0) * (1 - u) + shot_(1) * u                              # the second photo of the launch comes over five pictures, not in one
         elif c == 3: a = stars(o, s / n)
-        elif c == 4: moving(cam, i, lambda q: place(q - C[4]) @ look_); moving(bags, i, lambda q: place(q - C[4])); a = calm(frame(at=i))
+        elif c == 4: a = calm(lander.at(s, i), 0.22, 1.12)
         else: a = P[5].at(1600, 1050 + hop, 2760 - 110 * brake(s / 2.4))
         return e.see(a, i, flash=fl if c else 0.0, dark=(0.12 if c == 5 else 0) + (1 - soft(s / 0.15) if c == 0 else 0), grain=0.018)
     return fr
 
 
+class Sunset:
+    """the photo of the sunset, with one thing changed: the sun goes down, behind the same flat line that already cuts it in the photo (the writing says "edited")"""
+    X, Y, R_, LINE = 1421, 1586, 17, 1595                                                        # the sun in PIA07997, in its pixels
+    def __init__(s, o):
+        s.p = Photo("PIA07997", o); im = s.p.lv[0]; x0, y0, x1, y1 = s.box = (s.X - s.R_, s.Y - s.R_, s.X + s.R_, s.Y + 2 * s.R_)
+        q = np.asarray(im.crop(s.box), np.float32); l = np.asarray(im.crop((x0 - 6, y0, x0, y1)), np.float32).mean(1); r = np.asarray(im.crop((x1, y0, x1 + 6, y1)), np.float32).mean(1); u = (np.arange(x1 - x0) / (x1 - x0 - 1))[None, :, None]; sky = l[:, None] * (1 - u) + r[:, None] * u
+        yy, xx = np.mgrid[y0:y1, x0:x1]; m = np.clip((s.R_ - np.hypot(xx - s.X, yy - s.Y)) / 3.0, 0, 1)[..., None]; s.sky = q * (1 - m) + sky * m; s.sun = q - s.sky; s.full = im
+    def at(s, down, *a):
+        """down = how far the sun has sunk, pixels of the photo"""
+        h = s.sun.shape[0]; k = int(math.floor(down)); f = down - k; move = lambda n: np.concatenate([np.zeros_like(s.sun[:n]), s.sun[:h - n]]) if n else s.sun
+        sun = move(k) * (1 - f) + move(k + 1) * f; yy = np.arange(s.box[1], s.box[3]); sun = sun * np.clip(s.LINE + 0.5 - yy, 0, 1)[:, None, None]
+        im = s.full.copy(); im.paste(Image.fromarray(np.clip(s.sky + sun + 0.5, 0, 255).astype(np.uint8)), s.box[:2]); n = len(s.p.lv); s.p.lv = [im]
+        while len(s.p.lv) < n: s.p.lv.append(s.p.lv[-1].reduce(2))                                 # the small copies too, so that previews show the same
+        return s.p.at(*a)
+
+
 @shot("sp3_happy", spp=8, ev=0.1, blur=True, noise=0.1)
 def sp3_happy(o):
     """it drives: ahead, back over its own tracks (both recreated), the hills, real tracks, the blue sunset"""
-    e = Eye(o); hill, trk, sun = Photo("PIA17760", o), Photo("PIA11990", o, crop=(12, 6, 1012, 1010), feather=60), Photo("PIA07997", o)
+    e = Eye(o); hill, trk, sun = Photo("PIA17760", o), Photo("PIA11990", o, crop=(12, 6, 1012, 1010), feather=60), Sunset(o)
     m = mars(0.0); Q.mars_air(-62, 38, 3.8); cam = E.camera((0, 0, 1), (1, 0, 0.5), 24); cam.data.dof.use_dof = False; cam.data.clip_start = 0.003
     def place(t):
         x, y, r = drive(t, 1.0, 2.0)
@@ -173,7 +232,8 @@ def sp3_happy(o):
         if t < 3.3: moving(cam, i, lambda q: place(max(q, 2.1) if t >= 2.1 else min(q, 2.0999)) @ look_); a = calm(frame(at=i))
         elif t < 4.6: s = t - 3.3; a = hill.at(1100 + 150 * s + x * 1500, 575 + y * 1700, 1900 - 20 * s, r)
         elif t < 5.7: s = t - 4.6; a = grey(trk.at(500 + x * 800, 385 + y * 1100 + 20 * s, 985 + 45 * s, r), (1.03, 1.0, 0.96))
-        else: s = t - 5.7; a = sun.at(1300 + 14 * s, 1345 + 8 * s, 2000 - 60 * s) * np.float32(0.88)
+        else:
+            s = t - 5.7; u = lin(s / 3.3); u = 0.5 * u + 0.5 * soft(u); a = sun.at(21 * lin((s - 0.5) / 2.5), 1300 + 100 * u, 1345 + 135 * u, 2000 - 640 * u) * np.float32(0.88)        # a slow push forward, and the sun goes down
         d = min(abs(t - q) for q in (2.1, 3.3, 4.6)); lid = 1 - max(0, 1 - abs(t - 5.70) / 0.17); return e.see(a, i, lid=lin(lid), dark=0.55 * max(0, 1 - d / 0.06))
     return fr
 
@@ -223,9 +283,9 @@ def sp5_alone(o):
         """the sun goes over the sky once in 0.8 s: the shadow of its own neck and head runs round over the ground -> brightness h x w"""
         n = 1 - 0.55 * soft((t - 3.6) / 0.6); f = t / 0.8 if t < 4.0 else 5.0 + (t - 4.0) / 1.7; p = f % 1.0; az = math.radians(-74 + 148 * p); el = math.sin(math.pi * p); bx, by = 0.02, 1.15; L = 0.75 + 0.75 * (1 - el); hx, hy = bx + L * math.sin(az) * 1.15, by - L * math.cos(az) * 1.05
         X, Y = e.u, e.v; dx, dy = hx - bx, hy - by; k = np.clip(((X - bx) * dx + (Y - by) * dy) / (dx * dx + dy * dy), 0, 1); d = np.hypot((X - bx - k * dx) * 1.78, Y - by - k * dy); sf = 0.018 + 0.05 * k; q = np.clip((0.055 - d) / sf + 0.5, 0, 1); hd = np.maximum(np.abs((X - hx) * 1.78), np.abs(Y - hy) * 2.2); q = np.maximum(q, np.clip((0.17 - hd) / 0.09 + 0.5, 0, 1)); g = np.clip((Y + 0.42) / 0.2, 0, 1)
-        day = soft(el / 0.30); return (1 - 0.46 * n * q * g * day) * (0.42 + 0.58 * day * (0.86 + 0.14 * el) if t < 4.0 else 0.80 + 0.20 * day)
+        day = soft(el / 0.30); low = 0.68 + 0.12 * soft((t - 3.6) / 0.6); return (1 - 0.46 * n * q * g * day) * (low + (1 - low) * day * (0.86 + 0.14 * el if t < 4.0 else 1.0))      # nights not too dark, or it flickers
     def fr(i):
-        t = i / FPS; mv = O.moved(t); st = sum(jolt(t, a, 1) for a in O.NUDGE); wi = soft((t - 7.2) / 2.4); a = B.at(504 + 5 * st, 356 - 6 * mv + 13 * st, 950 + 78 * mv, -3.4 + 1.9 * mv + 0.7 * st); L = light(t); old = soft(t / 4.0); c = np.array((1.03 - 0.16 * wi, 1.0 - 0.04 * wi, 0.96 + 0.13 * wi), np.float32)
+        t = i / FPS; mv = O.moved(t); st = sum(jolt(t, a, 1) for a in O.NUDGE); wi = soft((t - 7.2) / 2.4); a = B.at(504 + 5 * st, 356 - 6 * mv + 13 * st, 950 + 78 * mv, -3.4 + 1.9 * mv + 0.7 * st); L = sum(light(t + (k / 8 - 0.5) / FPS) for k in range(9)) / 9; old = soft(t / 4.0); c = np.array((1.03 - 0.16 * wi, 1.0 - 0.04 * wi, 0.96 + 0.13 * wi), np.float32)
         if O.NUDGE[0] - 0.05 < t < O.NUDGE[-1] + 0.9: a = strew(a, sp.at(t, i, 3), o)                         # crumbs at the wheel with every push
         a = grey(a, (1, 1, 1)) * L[..., None]; a = (a * (1 - 0.10 * old) + 0.03 * old) * c * (1 + 0.10 * mv * (1 - wi)); wind = 0.0015 * math.sin(t * 9) * wi
         return e.see(a, i, specks=2.0 + old, film=0.06 + 0.20 * old + 0.30 * wi, tint=tuple(np.array((0.46, 0.42, 0.37)) * (1 - 0.35 * wi) + np.array((0.0, 0.02, 0.06)) * wi), dark=0.12 * old - 0.08 * mv + 0.42 * wi, blur=0.0016 * wi, grain=0.013 + 0.007 * wi)
@@ -276,4 +336,83 @@ def en2_back(o):
         gz = (I @ Vector((0.0, -x * 0.10, 0.66 - y * 0.10)) - (I @ Vector((0.80, 0, 0.62)))) if t < S1 else Vector((1, 0, 0.02)); p.update(L=tuple(I @ (g + Vector((0.055, 0, 0)))), R=tuple(I @ f), gaze=tuple(gz)); al.set(p, root); cloth(g, t); a = frame(at=i); c = clean(t)[..., None]
         dirt = np.array((0.030, 0.021, 0.015), np.float32) * (0.4 + 0.9 * rag[..., None]) * soft((t - S0) / 0.4); a = a * c + dirt * (1 - c)
         lid = 1.0 - 0.93 * max(0, 1 - abs(t - 3.02) / 0.11) - 0.75 * max(0, 1 - abs(t - 3.30) / 0.09); return e.see(a, i, lid=lin(lid), blur=0.007 * (1 - soft((t - 3.05) / 0.5)), specks=0.6, dark=0.25 * (1 - soft((t - S0) / 1.6)))
+    return fr
+
+
+# ------------------------------------------------------------------ sp7: from outside
+STILL0, STILL1 = (0.57, 0.71, 0.36, 0.40), O.BOAT                   # place in the picture: middle of the rover, where it touches the ground, its width, the horizon. First and last picture
+KM = 0.2                                                            # one metre in this scene
+
+
+class Grave(Plain):
+    """the plain where it is stuck: only its own two tracks lead there; under the wheels they turn into deep ruts"""
+    def _s(s, g, x, y, dx): return Q.Moon._s(s, g, x, y, dx) * (0.15 if g is s.a else 0.30)
+    def bend(s, x): q = np.maximum(-np.asarray(x, float) - 0.5, 0); return 0.030 * q ** 2 / (1 + 0.10 * q)
+    def z(s, x, y, micro=True):
+        x, y = np.asarray(x, float), np.asarray(y, float); h = Plain.z(s, x, y, micro) - 0.80 * np.clip((np.hypot(x, y) - 1.0) / 6.0, 0, 1) * 0.045 * np.sin(x * 0.9 + 1.3 * np.sin(y * 0.5)) * np.sin(y * 0.7 + 0.8); v = y - s.bend(x); deep = np.clip((x + 0.42) / 0.25, 0, 1); end = np.clip((0.150 - x) / 0.02, 0, 1)
+        for y0, w, D_, cleat in ((0.102, 0.0175, 0.0060, 0.18), (-0.102, 0.0175, 0.0085, 0.0)):                                # the right front wheel was dead since 2006 and was dragged: smooth and deeper
+            d = np.abs(v - y0); e = np.clip((1.10 - d / w) * 4, 0, 1); D2 = D_ + 0.006 * deep; h = h - end * D2 * e * (1 - cleat * (1 - deep) * (0.5 + 0.5 * np.sin(x * 2 * math.pi / 0.021))) + end * (0.30 * D_ + 0.0085 * deep) * np.exp(-((d - w * 1.55) / (w * 0.50)) ** 2)
+        return h
+
+
+def hazy(names, col, far):
+    """things far away sink into the dust of the air"""
+    for m in bpy.data.materials:
+        if m.name.split(".")[0] in names:
+            nt = m.node_tree; N, L = nt.nodes.new, nt.links.new; out = [n for n in nt.nodes if n.type == "OUTPUT_MATERIAL"][0]; a = out.inputs[0].links[0].from_socket; c, e, x, d, p, s = N("ShaderNodeCameraData"), N("ShaderNodeEmission"), N("ShaderNodeMixShader"), N("ShaderNodeMath"), N("ShaderNodeMath"), N("ShaderNodeMath")
+            d.operation, p.operation, s.operation = "DIVIDE", "POWER", "SUBTRACT"; d.inputs[1].default_value = -far; p.inputs[0].default_value = math.e; s.inputs[0].default_value = 1.0; e.inputs[0].default_value = (*col, 1); L(c.outputs["View Distance"], d.inputs[0]); L(d.outputs[0], p.inputs[1]); L(p.outputs[0], s.inputs[1]); L(s.outputs[0], x.inputs[0]); L(a, x.inputs[1]); L(e.outputs[0], x.inputs[2]); L(x.outputs[0], out.inputs[0])
+
+
+def depth(at=0):
+    """how far away everything in the picture is, h x w, in units of the scene; sky = 1e4"""
+    sc = bpy.context.scene; vl = bpy.context.view_layer; m = bpy.data.materials.get("depth")
+    if m is None:
+        m = bpy.data.materials.new("depth"); m.use_nodes = True; nt = m.node_tree; nt.nodes.clear(); c, e, o = (nt.nodes.new(k) for k in ("ShaderNodeCameraData", "ShaderNodeEmission", "ShaderNodeOutputMaterial")); nt.links.new(c.outputs["View Distance"], e.inputs[1]); nt.links.new(e.outputs[0], o.inputs[0])
+    st = sc.render.image_settings; old = (sc.cycles.samples, sc.cycles.use_denoising, st.file_format, st.color_mode, st.color_depth); d = tempfile.mkdtemp(); p = os.path.join(d, "z.exr")
+    vl.material_override = m; sc.cycles.samples = 2; sc.cycles.use_denoising = False; sc.render.film_transparent = True; st.file_format = "OPEN_EXR"; st.color_mode = "RGBA"; st.color_depth = "32"; sc.render.filepath = p; sc.frame_set(at + 10)
+    try: bpy.ops.render.render(write_still=True)
+    finally: vl.material_override = None; sc.cycles.samples, sc.cycles.use_denoising, st.file_format, st.color_mode, st.color_depth = old
+    im = bpy.data.images.load(p); im.colorspace_settings.name = "Non-Color"; w, h = im.size; a = np.empty(w * h * 4, np.float32); im.pixels.foreach_get(a); bpy.data.images.remove(im); os.remove(p); os.rmdir(d); a = a.reshape(h, w, 4)[::-1]; return np.where(a[..., 3] > 0.5, a[..., 0] / np.maximum(a[..., 3], 1e-3), 1e4)
+
+
+@shot("sp7_still", spp=12, blur=False, noise=0.08)
+def sp7_still(o):
+    """dusk, from outside, all recreated: it stands sunk in the sand, small in a huge plain; the camera goes up and away. The last picture has the place and size of the boat in pi1b_stuck"""
+    from film_end import big_rover, rover_head
+    w, h = o["w"], o["h"]; asp = w / h; LENS = 40.0; F_ = LENS / 36; AZ = -65.6; SUN = (AZ + 180 - 15.5, 6.5)
+    m = Grave(23, red=True, hills=0.0, near=(2.2, 1.9), step=0.006); m.cr = [c for c in m.cr if math.hypot(c[0], c[1]) > 5]; m.build(); m.rocks(15000, 14.0, 0.0055, 0.050, 12)
+    for n, c, r in (("rv_white", "#a98d76", 0.9), ("rv_grey", "#80695a", 0.9), ("rv_dark", "#4a3930", 0.95), ("rv_foil", "#9a6c3e", 0.7), ("rv_cell", "#4c3a38", 0.75), ("rv_panel", "#a3836a", 0.95), ("rv_bar", "#8d7565", 0.9), ("rv_eye", "#b9a48f", 0.9)): K.mat(n, c, r, 0.0, vary=0.18, spec=0.12)      # years of dust on everything
+    z0 = float(m.z(0.0, 0.0)); RV = T(0, 0, z0 - 0.150 * KM) @ R("X", 5.5) @ R("Y", 4.0) @ S(KM); big_rover(RV); hd = rover_head(); hd.root.matrix_basis = RV @ T(0.36, 0, 1.33) @ R("Z", -16) @ R("Y", 21)
+    E.world((0.62, 0.52, 0.52), 0.26); l = bpy.data.lights.new("sun", "SUN"); l.energy = 6.0; l.angle = math.radians(0.8); l.color = (1.0, 0.80, 0.62); q = bpy.data.objects.new("sun", l); bpy.context.scene.collection.objects.link(q); d = lambda a, b: Vector((math.cos(math.radians(a)) * math.cos(math.radians(b)), math.sin(math.radians(a)) * math.cos(math.radians(b)), math.sin(math.radians(b)))); sun = d(*SUN); q.rotation_mode = "QUATERNION"; q.rotation_quaternion = (-sun).to_track_quat("-Z", "Y")
+    hazy(("marsrock", "mars"), (0.30, 0.185, 0.135), 26.0); cam = E.camera((0, 0, 1), (1, 0, 1), LENS); cam.data.dof.use_dof = False; cam.data.clip_start = 0.01; W_ = 1.75 * KM                      # how wide the rover looks from there
+    def place(t):
+        """place in the picture -> place of the camera"""
+        u = lin(t / 8.6); u = (soft(u) * 0.55 + u * 0.45) if u < 1 else 1.0; u = u - 0.10 * math.sin(math.pi * u) * (1 - u); a, b = STILL0, STILL1; U, V, H = (a[k] + (b[k] - a[k]) * u for k in (0, 1, 3)); s = a[2] * (b[2] / a[2]) ** u; rise = 0.015 * math.sin(math.pi * u ** 0.8); V, H = V + rise * 0.4, H - rise; tl = lambda v: math.atan((v - 0.5) / (F_ * asp)); D_ = W_ * F_ / s; de = tl(V) - tl(H); az = AZ - 9 * (1 - u); g = Vector((0, 0, z0)); C = g + Vector((math.cos(math.radians(az)) * D_ * math.cos(de), math.sin(math.radians(az)) * D_ * math.cos(de), D_ * math.sin(de)))
+        return C, az + 180 + math.degrees(math.atan((U - 0.5) / F_)), math.degrees(tl(H))
+    g = np.random.default_rng(4); n_ = 1024; tile = np.fft.rfft2(g.normal(size=(n_, n_))); fy, fx = np.fft.fftfreq(n_)[:, None], np.fft.rfftfreq(n_)[None]; f = np.hypot(fx * 5.0, fy); f[0, 0] = 1; tile = np.fft.irfft2(tile / (f + 0.003) ** 1.45, (n_, n_)); tile = np.clip((tile - np.quantile(tile, 0.50)) / (np.quantile(tile, 0.985) - np.quantile(tile, 0.50)), 0, 1.3).astype(np.float32)
+    lev = [tile]
+    for _ in range(5): r3 = 2 ** len(lev) // 2; c_ = np.cumsum(np.cumsum(np.tile(tile, (3, 3))[n_ - r3 - 1:2 * n_ + r3, n_ - r3 - 1:2 * n_ + r3].astype(np.float64), 0), 1); m2 = 2 * r3 + 1; lev.append(((c_[m2:, m2:] - c_[:-m2, m2:] - c_[m2:, :-m2] + c_[:-m2, :-m2]) / m2 ** 2).astype(np.float32)[:n_, :n_])       # the same dust, softer and softer, for far away
+    def wisp(X, Y, k, foot):
+        """dust that runs over the ground, drawn out along the wind; foot = how much of it one picture point covers"""
+        l_ = np.clip(np.log2(np.maximum(foot * k, 1.0)), 0, len(lev) - 1.001); i = l_.astype(int); f = l_ - i; o_ = np.zeros_like(l_)
+        for j in range(len(lev)):
+            m_ = np.where(i == j, 1 - f, 0) + np.where(i == j - 1, f, 0)
+            if m_.any(): o_ = o_ + m_ * tap(lev[j], X, Y, k)
+        return o_
+    def tap(tile, X, Y, k):
+        a, b = (X * k) % n_, (Y * k) % n_; i, j = a.astype(int), b.astype(int); p, q = a - i, b - j; i1, j1 = (i + 1) % n_, (j + 1) % n_; i, j = i % n_, j % n_; return (tile[j, i] * (1 - p) + tile[j, i1] * p) * (1 - q) + (tile[j1, i] * (1 - p) + tile[j1, i1] * p) * q
+    yy, xx = np.mgrid[0:h, 0:w].astype(np.float32); xx, yy = (xx + 0.5) / w - 0.5, (0.5 - (yy + 0.5) / h) / asp; WIND = math.radians(AZ + 78)
+    def fr(i):
+        t = i / FPS; C, yaw, pit = place(t); f_ = d(yaw, pit); cam.location = C; E.look_at(cam, C + f_); a = frame(True, i); far = depth(i); r_ = f_.cross(Vector((0, 0, 1))).normalized(); u_ = r_.cross(f_); D = np.stack([f_[k] * F_ + r_[k] * xx + u_[k] * yy for k in range(3)], -1).astype(np.float32); D /= np.linalg.norm(D, axis=-1, keepdims=True)
+        el = np.degrees(np.arcsin(D[..., 2])); c = np.clip(D @ np.array(sun, np.float32), -1, 1); an = np.degrees(np.arccos(c)); e = np.clip(el / 24, 0, 1)[..., None]
+        sky = np.array((0.60, 0.455, 0.385), np.float32) * (1 - e) ** 1.3 + np.array((0.255, 0.215, 0.235), np.float32) * (1 - (1 - e) ** 1.3); b = (0.72 * np.exp(-(an / 13.0) ** 1.35))[..., None]; sky = sky * (1 - b) + np.array((0.60, 0.70, 0.80), np.float32) * b; sky = sky + (0.30 * np.exp(-an / 2.2) + 0.9 * np.clip((0.34 - an) / 0.12 + 0.5, 0, 1))[..., None] * np.array((1.0, 0.98, 0.94), np.float32)
+        az_ = np.arctan2(D[..., 1], D[..., 0])
+        for k, (e0, e1, f1, f2, ph) in enumerate(((1.10, 0.55, 5.0, 13.0, 0.4), (0.62, 0.34, 9.0, 23.0, 2.0))):                  # two rows of low hills, very far away
+            hl = e0 + e1 * (0.6 * np.sin(az_ * f1 + ph) + 0.3 * np.sin(az_ * f2 + 1.7 * ph) + 0.1 * np.sin(az_ * 61 + ph)); q = np.clip((hl - el) / 0.07 + 0.5, 0, 1)[..., None]; sky = sky * (1 - q) + ((np.array((0.50, 0.375, 0.315), np.float32) - 0.045 * k) * (1 - 0.6 * b) + np.array((0.50, 0.52, 0.56), np.float32) * 0.6 * b) * q
+        al = a[..., 3:]; p = a[..., :3] * al + np.clip(sky, 0, 1) * (1 - al)
+        # dust on the wind: two layers over the ground, brighter towards the sun
+        for z_, k, v, s_ in ((0.012, 95.0, 0.62, 0.60), (0.050, 40.0, 0.95, 0.42)):
+            dn = np.minimum(D[..., 2], -1e-4); L_ = (z0 + z_ - C.z) / dn; ok = (D[..., 2] < -0.002) & (L_ > 0); X, Y = C.x + D[..., 0] * L_, C.y + D[..., 1] * L_; A_, B_ = X * math.cos(WIND) + Y * math.sin(WIND), -X * math.sin(WIND) + Y * math.cos(WIND); q = wisp(A_ - v * t, B_ + 0.05 * np.sin(A_ * 1.7 + t), k, L_ * L_ / (F_ * w * max(C.z - z0 - z_, 0.02)) * 0.7) * np.clip((L_ - 0.25) / 0.6, 0, 1) * np.exp(-L_ / 14.0); m_ = (np.where(ok, q, 0) * np.clip((far - L_ + 0.10) / 0.20, 0, 1) * s_ * (0.55 + 0.9 * np.exp(-an / 22)))[..., None]; m_ = np.clip(m_, 0, 0.8); p = p * (1 - m_) + np.array((0.70, 0.555, 0.47), np.float32) * m_
+        hz = (0.34 * np.exp(-np.abs(el) / 1.5) * np.clip(far / 9 - 0.3, 0.12, 1))[..., None]; p = p * (1 - hz) + (np.array((0.62, 0.50, 0.44), np.float32) * (1 - b) + np.array((0.66, 0.70, 0.74), np.float32) * b) * hz
+        vg = 1 - 0.30 * np.clip((xx / 0.5) ** 2 + (yy * asp / 0.5) ** 2 - 0.45, 0, 1.6)[..., None] * (1 - 0.6 * up(t, 7.0, 8.6)); p = np.clip(p, 0, 1) ** 0.92 * 1.08; p = p * vg * up(t, 0.15, 1.5); gr = np.random.default_rng(1000 + i).normal(0, 0.008, (h, w, 1)).astype(np.float32); return Image.fromarray((np.clip(p + gr, 0, 1) * 255 + 0.5).astype(np.uint8))
     return fr

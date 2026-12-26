@@ -286,16 +286,20 @@ Made by `python audio.py events` out of cues.json. The time is the hit itself, o
 | ea2b_scan | 9.95 | 3:17.45 | 4739 | servo, 0.45 s long |
 | ea3b_shot | 0.25 | 3:18.75 | 4770 | crank, 3.35 s long |
 | ea3b_shot | 1.50 | 3:20.00 | 4800 | spring_creak, 2.10 s long |
-| ea3b_shot | 3.95 | 3:22.45 | 4859 | crank, 1.20 s long |
-| ea3b_shot | 4.30 | 3:22.80 | 4867 | spring_creak, 0.80 s long |
-| ea3b_shot | 5.22 | 3:23.72 | 4889 | SILENCE until 203.90 s: one breath of nothing before the shot |
-| ea3b_shot | 5.45 | 3:23.95 | 4895 | twang |
-| ea3b_shot | 5.60 | 3:24.10 | 4898 | jolt |
-| ea3b_shot | 5.66 | 3:24.16 | 4900 | whoosh, 0.40 s long |
-| ea3b_shot | 5.70 | 3:24.20 | 4901 | MUSIC mission, last bar line at 212.50 s |
-| ea3b_shot | 5.70 | 3:24.20 | 4901 | brake, 0.90 s long |
-| ea3b_shot | 5.72 | 3:24.22 | 4901 | rope_run, 3.28 s long |
-| ea3b_shot | 5.75 | 3:24.25 | 4902 | flight, 3.30 s long |
+| ea3b_shot | 4.67 | 3:23.17 | 4876 | spring_creak, 0.53 s long |
+| ea3b_shot | 4.67 | 3:23.17 | 4876 | tremble, 0.63 s long |
+| ea3b_shot | 5.20 | 3:23.70 | 4889 | tick |
+| ea3b_shot | 5.30 | 3:23.80 | 4891 | SILENCE until 203.88 s: one breath of nothing before the shot |
+| ea3b_shot | 5.42 | 3:23.92 | 4894 | sledge, 0.34 s long |
+| ea3b_shot | 5.42 | 3:23.92 | 4894 | springs |
+| ea3b_shot | 5.42 | 3:23.92 | 4894 | twang |
+| ea3b_shot | 5.76 | 3:24.26 | 4902 | jolt |
+| ea3b_shot | 5.76 | 3:24.26 | 4902 | rubber |
+| ea3b_shot | 5.92 | 3:24.42 | 4906 | MUSIC mission, last bar line at 212.50 s |
+| ea3b_shot | 5.92 | 3:24.42 | 4906 | whoosh, 0.40 s long |
+| ea3b_shot | 5.95 | 3:24.45 | 4907 | flight, 3.10 s long |
+| ea3b_shot | 6.04 | 3:24.54 | 4909 | brake, 0.66 s long |
+| ea3b_shot | 6.04 | 3:24.54 | 4909 | rope_run, 2.96 s long |
 | ea4b_flight | 0.00 | 3:27.50 | 4980 | flight, 3.00 s long |
 | ea4b_flight | 1.60 | 3:29.10 | 5018 | ping |
 | ea4b_flight | 3.00 | 3:30.50 | 5052 | click |
@@ -312,27 +316,22 @@ Made by `python audio.py events` out of cues.json. The time is the hit itself, o
 | ea4b_flight | 9.55 | 3:37.05 | 5209 | pulse |
 | ea4b_flight | 10.75 | 3:38.25 | 5238 | row |
 | ea4b_flight | 11.10 | 3:38.60 | 5246 | pulse |
-| ea4b_flight | 12.10 | 3:39.60 | 5270 | MUSIC mission, last bar line at 223.80 s |
+| ea4b_flight | 12.10 | 3:39.60 | 5270 | MUSIC mission, last bar line at 223.50 s |
 | ea4b_flight | 12.25 | 3:39.75 | 5274 | chosen |
 | ea4b_flight | 13.00 | 3:40.50 | 5292 | flight, 3.05 s long |
-| ea5b_flip | 0.17 | 3:43.67 | 5368 | whoosh, 0.30 s long |
-| ea5b_flip | 0.30 | 3:43.80 | 5371 | flop |
-| ea5b_flip | 0.31 | 3:43.81 | 5371 | soil, 0.40 s long |
-| ea5b_flip | 1.20 | 3:44.70 | 5393 | tap_ground |
-| ea5b_flip | 1.35 | 3:44.85 | 5396 | flop |
-| ea5b_flip | 1.60 | 3:45.10 | 5402 | tap_ground |
-| ea5b_flip | 2.00 | 3:45.50 | 5412 | SILENCE until 226.68 s: on its back, ashamed |
-| ea5b_flip | 3.22 | 3:46.72 | 5441 | legwhirr, 0.14 s long |
-| ea5b_flip | 3.80 | 3:47.30 | 5455 | legwhirr, 1.25 s long |
-| ea5b_flip | 5.29 | 3:48.79 | 5491 | MUSIC piano, last bar line at 231.50 s |
-| ea5b_flip | 5.29 | 3:48.79 | 5491 | flop |
-| ea5b_flip | 5.81 | 3:49.31 | 5503 | tap_ground |
-| ea5b_flip | 6.21 | 3:49.71 | 5513 | legwhirr, 0.71 s long |
-| ea5b_flip | 6.27 | 3:49.77 | 5514 | tap_ground |
-| ea5b_flip | 6.46 | 3:49.96 | 5519 | tap_ground |
-| ea5b_flip | 6.92 | 3:50.42 | 5530 | click |
-| ea5b_flip | 7.06 | 3:50.56 | 5533 | legwhirr, 0.69 s long |
-| ea5b_flip | 7.34 | 3:50.84 | 5540 | tap_ground |
+| ea5b_flip | 0.00 | 3:43.50 | 5364 | wobble, 0.50 s long |
+| ea5b_flip | 1.30 | 3:44.80 | 5395 | flop |
+| ea5b_flip | 1.30 | 3:44.80 | 5395 | whoosh, 0.40 s long |
+| ea5b_flip | 1.32 | 3:44.82 | 5396 | soil, 0.40 s long |
+| ea5b_flip | 2.05 | 3:45.55 | 5413 | SILENCE until 226.30 s: on its back, ashamed |
+| ea5b_flip | 2.90 | 3:46.40 | 5434 | heavy, 1.40 s long |
+| ea5b_flip | 3.05 | 3:46.55 | 5437 | soil, 1.25 s long |
+| ea5b_flip | 3.20 | 3:46.70 | 5441 | spring_creak, 1.10 s long |
+| ea5b_flip | 4.30 | 3:47.80 | 5467 | whoosh, 1.30 s long |
+| ea5b_flip | 5.20 | 3:48.70 | 5489 | MUSIC piano, last bar line at 231.50 s |
+| ea5b_flip | 5.20 | 3:48.70 | 5489 | flop |
+| ea5b_flip | 5.22 | 3:48.72 | 5489 | soil, 0.40 s long |
+| ea5b_flip | 6.00 | 3:49.50 | 5508 | servo_zip |
 | ea6_drill | 0.35 | 3:51.85 | 5564 | slab, 1.20 s long |
 | ea6_drill | 1.00 | 3:52.50 | 5580 | MUSIC mission, last bar line at 247.48 s |
 | ea6_drill | 1.70 | 3:53.20 | 5597 | legwhirr, 1.05 s long |
@@ -432,12 +431,14 @@ Made by `python audio.py events` out of cues.json. The time is the hit itself, o
 | ma1b_mars | 9.20 | 4:42.20 | 6773 | flop |
 | ma1b_mars | 12.20 | 4:45.20 | 6845 | squeak |
 | ma1b_mars | 12.55 | 4:45.55 | 6853 | tap |
-| ma1b_mars | 12.60 | 4:45.60 | 6854 | drill, 0.22 s long |
-| ma1b_mars | 12.80 | 4:45.80 | 6859 | squeak |
-| ma1b_mars | 12.94 | 4:45.94 | 6863 | tap_ground |
-| ma1b_mars | 12.96 | 4:45.96 | 6863 | steps, 0.50 s long |
-| ma1b_mars | 12.98 | 4:45.98 | 6864 | drill, 0.30 s long |
-| ma1b_mars | 13.02 | 4:46.02 | 6864 | squeak |
+| ma1b_mars | 12.61 | 4:45.61 | 6855 | drill, 0.17 s long |
+| ma1b_mars | 12.61 | 4:45.61 | 6855 | servo_zip |
+| ma1b_mars | 12.84 | 4:45.84 | 6860 | SILENCE until 285.92 s: the foot of the dart at his nose, he stands stiff |
+| ma1b_mars | 12.93 | 4:45.93 | 6862 | squeak |
+| ma1b_mars | 13.23 | 4:46.23 | 6870 | tap_ground |
+| ma1b_mars | 13.24 | 4:46.24 | 6870 | soil, 0.25 s long |
+| ma1b_mars | 13.25 | 4:46.25 | 6870 | steps, 0.50 s long |
+| ma1b_mars | 13.31 | 4:46.31 | 6871 | squeak |
 | mo5b_far | 0.30 | 4:47.30 | 6895 | morph, 2.20 s long |
 | mo5b_far | 3.10 | 4:50.10 | 6962 | MUSIC far, last bar line at 297.00 s |
 | mo6_whack | 0.25 | 4:57.25 | 7134 | man: groan |
@@ -467,6 +468,7 @@ Made by `python audio.py events` out of cues.json. The time is the hit itself, o
 | mo6_whack | 9.90 | 5:06.90 | 7366 | man: rattle, 0.48 s long |
 | mo6_whack | 10.40 | 5:07.40 | 7378 | man: moan |
 | mo6_whack | 10.40 | 5:07.40 | 7378 | stars, 0.45 s long |
+| mo6_whack | 10.70 | 5:07.70 | 7385 | tiny_ding |
 | mo6_whack | 11.35 | 5:08.35 | 7400 | man: ha |
 | en1_size | 0.00 | 5:09.00 | 7416 | MUSIC piano, last bar line at 323.00 s |
 | en1_size | 0.00 | 5:09.00 | 7416 | room, 14.00 s long |

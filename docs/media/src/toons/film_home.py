@@ -59,8 +59,88 @@ class Clear:
     def at(s, t): return float(np.interp(t, s.T, s.x, left=0.0, right=0.0))
 
 
+# ------------------------------------------------------------------ the rope lifts the dart over the roller
+class Tip:
+    """From the moment the dart hangs from the roller: it rests its side on the rail's end, and turning goes together with sliding. It droops at least about atan(HEIGHT / depth), depth = how far
+    the rope has pulled its tail in past the place where it rests; so it lies flat only when the tail is nearly home. Early on the mission data turns it (it droops more than that anyway).
+    Timing and depth are the data's; settle() lets it down until it touches"""
+    HEIGHT, END = 26.0, np.array([163.5, 1.5, -3.0, 1.0])                        # room for the tail above the rail (mm); where the line ends in the dart's frame
+    LEVEL = (185.0, 250.0)                                                        # tail depth (mm) over which it lays itself into the rail
+    T = D_ = None
+
+    def __init__(s, m, H):
+        s.H, s.t0, s.t9 = H, H.t2, m.ev["seated"]
+        X = H.dart(s.t9); s.pitch = math.atan2(-X[2, 0], -X[0, 0])
+        rows = [s.read(t)[1:3] for t in np.arange(s.t0, s.t9, 0.02) if -2.0 < s.read(t)[0] < -0.09]          # where the data rotates it, its side touches the roller: n . C - rho = n . P
+        A = np.array([[n[0], n[1], -1.0] for n, P in rows]); b = np.array([n @ P for n, P in rows]); x = np.linalg.lstsq(A, b, rcond=None)[0]; s.C, s.rho = x[:2], -float(x[2])
+        print("roller fitted: centre %.1f %.1f, axis stands %.1f off it, misfit %.2f mm at most" % (*s.C, s.rho, np.abs(A @ x - b).max()), flush=True)
+        s.most = -s.read(s.t0)[0]; s.deep = next(s.depth(t) for t in np.arange(s.t0, s.t9, 0.02) if s.read(t)[0] > -0.009)          # tail depth at which the data has it level: its weight is behind the roller
+
+    def read(s, t):
+        """angle of the dart to the rail (nose up = plus), the upward normal of its axis and a point of the axis, side view"""
+        X = s.H.dart(t); a = math.atan2(-X[2, 0], -X[0, 0]); return (a - s.pitch + math.pi) % (2 * math.pi) - math.pi, np.array([-math.sin(a), math.cos(a)]), X[[0, 2], 3].copy()
+
+    def depth(s, t):
+        """how far behind the place where it rests on the roller the line's end is, along the dart (mm)"""
+        X = s.H.dart(t); d = -X[[0, 2], 0] / np.linalg.norm(X[[0, 2], 0]); return float((s.C - (X @ s.END)[[0, 2]]) @ d)
+
+    def settle(s, d, pose, ride, step=0.25):
+        """how far (mm) to let it down at each moment so that it really touches: measured between the surfaces of the dart and of the launcher, never into it"""
+        from mathutils.bvhtree import BVHTree
+        def soup(objs):
+            V = [np.zeros((0, 3))]; F_ = [np.zeros((0, 3), int)]; n = 0
+            for o in objs:
+                if o.type != "MESH": continue
+                me = o.data; me.calc_loop_triangles(); v = np.empty(len(me.vertices) * 3); me.vertices.foreach_get("co", v); M_ = np.array(o.matrix_world); V.append(v.reshape(-1, 3) @ M_[:3, :3].T + M_[:3, 3]); q = np.empty(len(me.loop_triangles) * 3, int); me.loop_triangles.foreach_get("vertices", q); F_.append(q.reshape(-1, 3) + n); n += len(me.vertices)
+            return np.concatenate(V), np.concatenate(F_)
+        T_ = np.r_[s.t0, np.arange(s.t0 + step, s.t9 - step, step), s.t9]; s.T, s.D_ = T_, np.zeros(len(T_)); left = []
+        # the dart (folded: one stiff body) and what can be under it, taken once; only the dart's place changes
+        ride(float(T_[len(T_) // 2])); pose(float(T_[len(T_) // 2])); bpy.context.view_layer.update()
+        V, F_ = soup([d.root, *d.root.children_recursive]); inv = np.linalg.inv(np.array(d.root.matrix_world)); V = V @ inv[:3, :3].T + inv[:3, 3]; F_ = F_.tolist()
+        lo_, hi_ = np.full(3, 1e9), np.full(3, -1e9)
+        for t in T_[::5]: pose(float(t)); bpy.context.view_layer.update(); M_ = np.array(d.root.matrix_world); q = V @ M_[:3, :3].T + M_[:3, 3]; lo_, hi_ = np.minimum(lo_, q.min(0)), np.maximum(hi_, q.max(0))
+        CUBE = 0.004; o3 = lo_ - 0.05; size = np.ceil((hi_ + 0.05 - o3) / CUBE).astype(int) + 1; some = V[np.random.default_rng(3).choice(len(V), min(2500, len(V)), replace=False)]
+        def put(q): c = np.floor((q - o3) / CUBE).astype(int); return c[((c >= 0) & (c < size)).all(1)]
+        def rail(t):
+            """what is under the dart at this moment (the carriage moves along the rail), and a grid of small cubes over it that tells which pieces of the dart are near"""
+            ride(t); bpy.context.view_layer.update(); LV, LF = soup(ride.parts); tri = LV[LF]; keep = ((tri.max(1) > lo_ - 0.03) & (tri.min(1) < hi_ + 0.03)).all(1); grid = np.zeros(size, bool); r = np.random.default_rng(4); A = LV[LF[keep]]; n_ = np.clip((np.linalg.norm(np.cross(A[:, 1] - A[:, 0], A[:, 2] - A[:, 0]), axis=1) / CUBE ** 2 * 6).astype(int) + 4, 4, 4000); k = np.repeat(np.arange(len(A)), n_); u, v = r.random((2, len(k))); w_ = u + v > 1; u[w_], v[w_] = 1 - u[w_], 1 - v[w_]
+            for q in (A[k, 0] + (A[k, 1] - A[k, 0]) * u[:, None] + (A[k, 2] - A[k, 0]) * v[:, None], A.reshape(-1, 3)): grid[tuple(put(q).T)] = True
+            for ax in (0, 1, 2) * 2: grid = grid | np.roll(grid, 1, ax) | np.roll(grid, -1, ax)
+            return BVHTree.FromPolygons(LV.tolist(), LF[keep].tolist()), grid
+        Fa = np.array(F_); A = V[Fa]; r = np.random.default_rng(6); n_ = np.clip((np.linalg.norm(np.cross(A[:, 1] - A[:, 0], A[:, 2] - A[:, 0]), axis=1) / CUBE ** 2 * 2).astype(int), 0, 4000); of = np.repeat(np.arange(len(A)), n_); u, v = r.random((2, len(of))); w_ = u + v > 1; u[w_], v[w_] = 1 - u[w_], 1 - v[w_]
+        In = np.r_[A[of, 0] + (A[of, 1] - A[of, 0]) * u[:, None] + (A[of, 2] - A[of, 0]) * v[:, None], V]; of = np.r_[of, np.full(len(V), -1)]          # points inside the faces too: a large flat face can touch far from its corners
+        def near_(R_, o_, grid):
+            c = np.floor((In @ R_.T + o_ - o3) / CUBE).astype(int); c = np.clip(c, 0, size - 1); hit = grid[tuple(c.T)]; keep = hit[len(In) - len(V):][Fa].any(1); j = of[hit]; keep[j[j >= 0]] = True; return Fa[keep].tolist()
+        for i in range(1, len(T_) - 1):
+            L_, grid = rail(float(T_[i]))
+            def look(x, near=False):
+                s.D_[i] = x; pose(float(T_[i])); bpy.context.view_layer.update(); M_ = np.array(d.root.matrix_world); R_, o_ = M_[:3, :3], M_[:3, 3]
+                q = V @ R_.T + o_; F2 = near_(R_, o_, grid); n = len(BVHTree.FromPolygons(q.tolist(), F2).overlap(L_)) if F2 else 0
+                return n, (min((L_.find_nearest(v)[3] or 9.0) for v in (some @ R_.T + o_).tolist()) * 1000.0 if near else 0.0)
+            n0, g = look(0.0, True); lo, hi = 0.0, min(g + 6.0, 14.0)
+            if not n0:
+                for _ in range(5):
+                    x = (lo + hi) / 2; lo, hi = (x, hi) if look(x)[0] == 0 else (lo, x)
+            s.D_[i] = max(lo - 0.2, 0.0); left.append(look(s.D_[i], True)[1])
+        k = np.array([0.25, 0.5, 0.25]); s.D_[1:-1] = np.minimum(s.D_[1:-1], np.convolve(s.D_, k, "same")[1:-1]); print("let down (mm): %.1f at most; gap left %.1f mm at most" % (s.D_.max(), max(left)), flush=True)
+
+    def dart(s, t):
+        X = s.H.dart(t)
+        if not s.t0 < t < s.t9: return X
+        a, n, P = s.read(t); d = max(s.depth(t), 0.0); b = math.atan2(s.HEIGHT, max(d, 1e-6)); phi = (max(-a, 0.0) ** 6 + b ** 6) ** (1 / 6)
+        ss = lambda u: (lambda v: v * v * (3 - 2 * v))(min(max(u, 0.0), 1.0))
+        phi = -a + (phi + a) * ss(d / 30.0); phi *= 1 - ss((d - s.LEVEL[0]) / (s.LEVEL[1] - s.LEVEL[0]))            # starts exactly as it hangs, ends exactly as seated
+        q = float(n @ (P - s.C)); q += (s.rho - q) * min(1.0, phi / math.radians(12))
+        if s.T is not None: q -= float(np.interp(t, s.T, s.D_, left=0.0, right=0.0)) * ss((phi - math.radians(1.0)) / math.radians(3.0))      # nearly home it is seated: nothing to let down
+        k = -phi - a; R = np.eye(3); R[0, 0] = R[2, 2] = math.cos(k); R[2, 0] = math.sin(k); R[0, 2] = -math.sin(k)
+        Y = X.copy(); Y[:3, :3] = R @ X[:3, :3]; w = s.pitch - phi; n2 = np.array([-math.sin(w), math.cos(w)])
+        along = -float((s.C - P) @ (-X[[0, 2], 0]) / np.linalg.norm(X[[0, 2], 0]) ** 2) * np.linalg.norm(X[[0, 2], 0])   # place on the dart (from its nose, towards the tail) that touches the roller
+        F = s.C + q * n2; xz = F - Y[[0, 2], 0] * along; Y[0, 3], Y[2, 3] = xz
+        return Y
+
+
 # ------------------------------------------------------------------ ea9b
-@shot("ea9b_home", spp=8, noise=0.05, ev=0.9, quick=[(104, 118, 4)])     # the dart tips over the roller
+@shot("ea9b_home", spp=8, noise=0.05, ev=0.9)
 def ea9b_home(o):
     assert O2.BIG > 1.0, "the rover has to be the big one (GS_ROVER, film.py sets it)"
     m = Mission(near=SH.NEAR); e = m.ev; H = O2.Higher(m); end = m.joints(e["rover1"])["rover"]; G.rope(col=F.CORD); w, d, X, j, t0 = SH.anchored(e["release0"]); sc = lambda q: w.p(q) / 1000.0; x0, py = float(sc([end, 0, 0])[0]), float(sc([0, O2.MIDY, 0])[1])
@@ -71,7 +151,10 @@ def ea9b_home(o):
     for k in range(len(far.vertices) // 3): far.vertices[k].co.z = -0.08
     quick(); E.sun_sky(*SUN); R_ = float(d.P["R_OUT"]) / 1000.0; wide = lambda x: np.where(np.asarray(x) > xl, 0.0168, 0.0060 + 0.0060 * np.clip((np.asarray(x) - xe) / (xl - xe), 0, 1)); tr = O2.Trail(f, wide, 0.0002, R_, float(tail[0, 0]) + 0.05, holes=[tuple(q_) for q_ in en])
     L, rv = F._on_rover(w, e["release0"]); Watch(L.root); rv.set(np.array([end, 0, SH.GZ]) - w.o, 420.0); d.set_dirt(0.14, 0.0, {k: 0.75 for k in ("drill_leg_L_auger", "drill_leg_R_auger")}); A = [d.root] + [d.g[k] for k in ("podL", "podR", "augL", "augR")]
-    def pose(t, dx=0.0): J = m.joints(t); X_ = w.M(H.dart(t)); X_[0, 3] += dx; d.pose(leg=J["dart_leg"], podL=J["dart_pod_L"], podR=J["dart_pod_R"], augL=J["dart_auger_L"], augR=J["dart_auger_R"], root=X_)
+    tip = Tip(m, H)
+    def pose(t, dx=0.0): J = m.joints(t); X_ = w.M(tip.dart(t)); X_[0, 3] += dx; d.pose(leg=J["dart_leg"], podL=J["dart_pod_L"], podR=J["dart_pod_R"], augL=J["dart_auger_L"], augR=J["dart_auger_R"], root=X_)
+    def ride(t): J = H.joints(t); x = J.pop("rover"); L.set(J, off=w.p((x, 0, O2.LIFT)))
+    ride.parts = list(L.O.values()); tip.settle(d, pose, ride)
     cl = Clear(d, m, H, pose, float(w.p([end, 0, 0])[0]))
     print("stand off (mm): %.0f at most" % cl.x.max(), flush=True)
     def dart(s): t = ta(s); pose(t, cl.at(t))
@@ -79,11 +162,12 @@ def ea9b_home(o):
     def line(t):
         """the line, always straight and tight from the roller to the dart's tail"""
         r = H.rope(t).copy(); dx = cl.at(t)
-        if dx > 0 and t < H.t2:
+        if H.t2 <= t < e["seated"]: b = (tip.dart(t) @ H.END)[:3] + [dx, 0, 0]; u = np.linspace(0, 1, len(r) - 33)[:, None]; r[33:] = r[33] * (1 - u) + b * u
+        elif dx > 0 and t < H.t2:
             b = (H.dart(t) @ H.END)[:3] + [dx, 0, 0]; u = np.linspace(0, 1, len(r) - 33)[:, None]; r[33:] = r[33] * (1 - u) + b * u
         elif dx > 0: k = np.linspace(0, 1, len(r) - 33) ** 4; r[33:, 0] += dx * k
         return w.p(r)
-    c = lambda x, y, z: (x0 + x, py + y, z); mid = lambda t: sc((H.dart(ta(t)) @ [80, 0, 0, 1])[:3]) + np.array([cl.at(ta(t)) / 1000, 0, 0])
+    c = lambda x, y, z: (x0 + x, py + y, z); mid = lambda t: sc((tip.dart(ta(t)) @ [80, 0, 0, 1])[:3]) + np.array([cl.at(ta(t)) / 1000, 0, 0])
     cam = Cam([(t, c(*p), c(*g), lens, 11.0, tuple(mid(t))) for t, p, g, lens in OV.CAM], shake=lambda t: quake(t, OV.CLICK, 0.003, 0.25)); rp = O2.Line2(cam.c, 2.5, 0.8)
     def fr(i): s = i / FPS; t = ta(s); cam.set(s); F.blurred(A, i, dart, s); F.blurred(list(L.O.values()), i, base, s); p = line(t); rp.set(F.clean_rope(p), p[33]); tr.set(front(t), 1.0)
     fr.marks = lambda i: dict(dart=tuple(mid(i / FPS))); return fr

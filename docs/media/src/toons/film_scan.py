@@ -45,6 +45,7 @@ class Watch:
 def quick():
     """less light that goes round many corners: nobody sees it in this light"""
     c = bpy.context.scene.cycles; c.max_bounces, c.diffuse_bounces, c.glossy_bounces, c.transmission_bounces, c.transparent_max_bounces = 3, 2, 2, 3, 6
+    c.denoising_quality = "BALANCED"; c.denoising_prefilter = "FAST"; c.use_light_tree = False; c.adaptive_min_samples = 3
     for m in bpy.data.materials:
         if m.name.startswith(("soil", "crumb")) and m.node_tree:
             for q in m.node_tree.nodes:
@@ -138,7 +139,7 @@ class Fields:
             for o in (o1, o2): o.hide_render = k <= 0.0
 
 
-@shot("ea2b_scan", spp=10, noise=0.05, ev=0.45)
+@shot("ea2b_scan", spp=6, noise=0.1, ev=0.45)
 def ea2b_scan(o):
     p = Place(); f = p.f; fl = Fields(f); quick(); Z = lambda x, y, h=0.02: float(f.z(x, y)) + h
     P0 = {f"l{k}": (a, LANE, Z(a, LANE)) for k, a in enumerate(np.geomspace(0.72, SPOT[0] - 0.17, OV.LINE))}; P0["goal"] = (*SPOT, Z(*SPOT))

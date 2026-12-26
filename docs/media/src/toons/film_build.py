@@ -37,13 +37,13 @@ class Part:
 
 
 # the six groups: seconds in which the labels stand (the last click of a group, all gone)
-GROUPS = dict(frame=(1.5, 3.4), power=(4.6, 7.0), brain=(8.75, 11.2), eyes=(12.25, 14.5), muscles=(18.0, 20.7), outside=(23.25, 25.6)); SPIN = (25.6, 29.6)      # SPIN: the orientation sensor
-CLOSE, IN, PODS = 16.25, 17.0, 22.25                                 # upper deck sits on the lower one; both slid into the frame; the arms with the drills sit at the frame
+GROUPS = dict(frame=(1.5, 3.3), power=(4.6, 7.0), brain=(9.0, 11.15), eyes=(12.5, 14.5), muscles=(18.0, 20.4), outside=(23.5, 25.7)); SPIN = (25.7, 29.6)      # SPIN: the orientation sensor
+CLOSE, IN, PODS = 16.0, 17.0, 22.0                                 # upper deck sits on the lower one; both slid into the frame; the arms with the drills sit at the frame
 def _ride(keys): f = path(keys); return lambda t: np.asarray(f(t), float)
 _h1, _h2 = 52.0, 141.0
 _in = [(CLOSE + 0.10, 0, 0, _h1), (CLOSE + 0.42, 112, 0, _h1 * 0.55), (CLOSE + 0.66, 112, 0, 0), (IN - 0.10, 10, 0, 0), (IN, 0, 0, 0), (IN + 1, 0, 0, 0)]
-RIDE = dict(deck1=_ride([(0, 0, 0, 99), (11.25, 0, 0, 99), (11.9, 0, 0, _h1)] + _in),
-            deck2=_ride([(0, 0, 0, 58), (7.1, 0, 0, 58), (7.7, 0, 0, _h2), (CLOSE - 0.6, 0, 0, _h2), (CLOSE - 0.12, 0, 0, _h1 + 9), (CLOSE, 0, 0, _h1)] + _in),
+RIDE = dict(deck1=_ride([(0, 0, 0, 99), (11.45, 0, 0, 99), (12.1, 0, 0, _h1)] + _in),
+            deck2=_ride([(0, 0, 0, 58), (7.0, 0, 0, 58), (7.5, 0, 0, _h2), (CLOSE - 0.6, 0, 0, _h2), (CLOSE - 0.12, 0, 0, _h1 + 9), (CLOSE, 0, 0, _h1)] + _in),
             podL=_ride([(0, 0, 24, 0), (PODS - 0.7, 0, 24, 0), (PODS - 0.10, 0, 8, 0), (PODS, 0, 0, 0), (PODS + 1, 0, 0, 0)]), podR=_ride([(0, 0, -21, 0), (PODS - 0.7, 0, -21, 0), (PODS - 0.10, 0, -8, 0), (PODS, 0, 0, 0), (PODS + 1, 0, 0, 0)]))
 d_ = lambda *n: ["d:" + x for x in n]
 pod = lambda q: d_(*[f"drill_leg_{q}{x}" for x in ("", "_motor", "_shaft", "_wire", "_lead")])
@@ -53,25 +53,25 @@ def plan_dart():
             # power
             P("batteries", d_("cell_1", "cell_2", "contacts_mid_strip"), 4.5, [(0, 50, 45), (0, 0, 45)], 1.0, (-0.2, 0.9), (Z, -100), big=True), P("deck 2", d_("deck2"), 4.0, up(30), 0.95, (0.9, 0.5), (Z, 60), ride="deck2"),
             P("battery board", d_("bms_2s"), 4.0, [(0, 47, 42), (0, -3, 42), (0, -3, 0)], 0.75, (-0.8, 0.6), (Z, 70), 8), P("converter", d_("mp1584"), 4.5, up(30), 1.0, (0.9, 0.6), (Z, 90), 10, True, ride="deck2"),
-            P("clamp 1", d_("cell_pad_1"), 4.8, [(0, 51, 40), (0, 1, 40), (0, 1, 0)], 1.0, (0.7, 0.8), (Z, 60), 8), P("clamp 2", d_("cell_pad_2"), 4.8, [(0, 49, 40), (0, -1, 40), (0, -1, 0)], 1.0, (-0.7, 0.8), (Z, -60), 8),
+            P("clamp 1", d_("cell_pad_1"), 5.0, [(0, 51, 40), (0, 1, 40), (0, 1, 0)], 1.0, (0.2, 0.95), (Z, 60), 8), P("clamp 2", d_("cell_pad_2"), 5.0, [(0, 49, 40), (0, -1, 40), (0, -1, 0)], 1.0, (-0.7, 0.8), (Z, -60), 8),
             # brain
-            P("deck 1", d_("deck"), 7.75, [(0, 60, 0)], 0.8, (-0.95, 0.1), (Z, 60), ride="deck1"), P("brain", d_("xiao", "antenna", "xiao_antenna"), 8.0, up(30), 1.0, (-0.9, 0.6), (Z, 90), 10, True, ride="deck2"),
-            P("orientation", d_("bno085"), 8.5, [(0, 40, 16), (0, 0, 16)], 1.1, (-0.9, -0.5), (Z, 80), 8, True, ride="deck1"), P("current", d_("ina219"), 8.75, [(0, 40, 16), (0, 0, 16)], 1.1, (0.8, -0.8), (Z, -80), 8, True, ride="deck1"),
+            P("deck 1", d_("deck"), 8.0, [(0, 60, 0)], 0.85, (-0.95, 0.1), (Z, 60), ride="deck1"), P("brain", d_("xiao", "antenna", "xiao_antenna"), 8.0, up(30), 1.0, (-0.9, 0.6), (Z, 90), 10, True, ride="deck2"),
+            P("orientation", d_("bno085"), 8.5, [(0, 40, 16), (0, 0, 16)], 1.1, (-0.9, -0.5), (Z, 80), 8, True, ride="deck1"), P("current", d_("ina219"), 9.0, [(0, 40, 16), (0, 0, 16)], 1.1, (0.8, -0.8), (Z, -80), 8, True, ride="deck1"),
             # muscles
-            P("driver 1", d_("drv8833_1"), 15.25, up(30), 0.9, (0.6, 0.9), (Z, 80), 10, True, ride="deck2"), P("driver 2", d_("drv8833_2"), 15.5, up(30), 0.9, (-0.6, 0.9), (Z, 80), 10, True, ride="deck2"),
-            P("leg motor", d_("leg_carrier", "n20_leg", "leg_shaft", "screw0"), 17.5, [(0, 0, -50)], 1.4, (0.7, -0.7), (Z, 90), big=True), P("arm motor", d_("n20_deploy", "deploy_shaft"), 17.25, [(0, 0, 55)], 1.4, (0.9, 0.5), (Z, -80), big=True),
+            P("driver 1", d_("drv8833_1"), 15.0, up(30), 0.9, (0.6, 0.9), (Z, 80), 10, True, ride="deck2"), P("driver 2", d_("drv8833_2"), 15.5, up(30), 0.9, (-0.6, 0.9), (Z, 80), 10, True, ride="deck2"),
+            P("leg motor", d_("leg_carrier", "n20_leg", "leg_shaft", "screw0"), 17.5, [(0, 0, -50)], 1.4, (0.7, -0.7), (Z, 90), big=True), P("arm motor", d_("n20_deploy", "deploy_shaft"), 17.5, [(0, 0, 55)], 1.4, (0.9, 0.5), (Z, -80), big=True),
             P("motor L", pod("L"), 18.0, [(0, 20, 0)], 1.2, (-0.95, -0.15), (X, 100), 12, True, ride="podL"), P("motor R", pod("R"), 18.0, [(0, -20, 0)], 1.2, (0.95, 0.5), (X, -110), 14, ride="podR"),
             # eyes
-            P("transmitter", d_("vtx"), 12.0, [(0, 40, 16), (0, 0, 16)], 0.75, (-0.9, -0.4), (Z, 80), 8, True, ride="deck1"), P("camera", d_("camera"), 12.25, [(-20, 0, 0)], 1.1, (0.95, 0.4), (X, 90), 12, True),
+            P("transmitter", d_("vtx"), 12.0, [(0, 40, 16), (0, 0, 16)], 0.75, (-0.9, -0.4), (Z, 80), 8, True, ride="deck1"), P("camera", d_("camera"), 12.5, [(-20, 0, 0)], 1.1, (0.95, 0.4), (X, 90), 12, True),
             # outside
-            P("drill L", d_("drill_leg_L_auger", "drill_leg_L_nut"), 21.25, [(100, 0, 0)], 0.95, (-0.95, -0.4), (X, 200), 14, True, ride="podL"), P("drill R", d_("drill_leg_R_auger", "drill_leg_R_nut"), 21.5, [(100, 0, 0)], 0.95, (-0.9, 0.7), (X, -200), 14, True, ride="podR"),
+            P("drill L", d_("drill_leg_L_auger", "drill_leg_L_nut"), 21.0, [(100, 0, 0)], 0.95, (-0.95, -0.4), (X, 200), 14, True, ride="podL"), P("drill R", d_("drill_leg_R_auger", "drill_leg_R_nut"), 21.5, [(100, 0, 0)], 0.95, (-0.9, 0.7), (X, -200), 14, True, ride="podR"),
             P("shaft L", d_("coupler_L"), PODS - 0.5, [(0, 35, 0)], 1.0, (0.6, 0.9), (Y, 120)), P("shaft R", d_("coupler_R"), PODS - 0.5, [(0, -35, 0)], 1.0, (0.5, -0.6), (Y, 120)),
-            P("lid", d_("hatch"), 22.0, [(4, 0, 40), (4, 0, 0)], 1.2, (0.6, 0.8), (Z, 80), 8), P("covers", d_("cover_top"), 22.5, [(130, 0, 0)], 1.1, (-0.95, 0.4), (X, 60), 14), P("belly", d_("cover_belly"), 22.75, [(130, 0, 0)], 1.1, (-0.95, -0.5), (X, -60), 14),
-            P("leg", d_("righting_leg"), 22.5, [(0, 0, 45)], 1.5, (0.5, 0.95), ((0.2, 0, 1), 130), 14, True), P("hex L", d_("leg_coupler_L"), 22.75, [(0, 50, 0)], 1.1, (0.5, 0.9), (Y, 90)), P("hex R", d_("leg_coupler_R"), 22.75, [(0, -50, 0)], 1.1, (0.8, -0.3), (Y, 90)),
-            P("cap L", d_("cap_L"), 23.25, [(0, 50, 0)], 1.1, (0.7, 0.6), (Y, 90)), P("cap R", d_("cap_R"), 23.25, [(0, -50, 0)], 1.1, (0.4, 0.9), (Y, 90)),
-            P("tail", d_("tail_plate"), 23.0, [(45, 0, 0)], 1.2, (-0.95, 0.1), (X, 140), 12), P("tail screws", d_("screw3", "screw4", "jst_plug"), 23.5, [(35, 0, 0)], 1.0, (-0.95, -0.2), (X, 30), 12, turns=2),
-            P("arm screws", d_("screw1"), 23.5, [(0, 40, 0)], 1.1, (0.2, 0.9), (Y, 60), 12, turns=2), P("arm screw", d_("screw2"), 23.5, [(0, -40, 0)], 1.1, (0.6, -0.5), (Y, 60), 12, turns=2),
-            P("nose", d_("nose", "ballast"), 23.25, [(-45, 0, 0)], 1.5, (0.95, -0.2), (X, 160), 16, True)]
+            P("lid", d_("hatch"), 22.0, [(4, 0, 40), (4, 0, 0)], 1.2, (0.6, 0.8), (Z, 80), 8), P("covers", d_("cover_top"), 22.5, [(130, 0, 0)], 1.1, (-0.95, 0.4), (X, 60), 14), P("belly", d_("cover_belly"), 23.0, [(130, 0, 0)], 1.1, (-0.95, -0.5), (X, -60), 14),
+            P("leg", d_("righting_leg"), 23.0, [(0, 0, 45)], 1.5, (0.5, 0.95), ((0.2, 0, 1), 130), 14, True), P("hex L", d_("leg_coupler_L"), 23.5, [(0, 50, 0)], 1.1, (0.5, 0.9), (Y, 90)), P("hex R", d_("leg_coupler_R"), 23.5, [(0, -50, 0)], 1.1, (0.8, -0.3), (Y, 90)),
+            P("cap L", d_("cap_L"), 24.0, [(0, 50, 0)], 1.1, (0.7, 0.6), (Y, 90)), P("cap R", d_("cap_R"), 24.0, [(0, -50, 0)], 1.1, (0.4, 0.9), (Y, 90)),
+            P("tail", d_("tail_plate"), 23.5, [(45, 0, 0)], 1.2, (-0.95, 0.1), (X, 140), 12), P("tail screws", d_("screw3", "screw4", "jst_plug"), 24.0, [(35, 0, 0)], 1.0, (-0.95, -0.2), (X, 30), 12, turns=2),
+            P("arm screws", d_("screw1"), 24.5, [(0, 40, 0)], 1.1, (0.2, 0.9), (Y, 60), 12, turns=2), P("arm screw", d_("screw2"), 24.5, [(0, -40, 0)], 1.1, (0.6, -0.5), (Y, 60), 12, turns=2),
+            P("nose", d_("nose", "ballast"), 23.5, [(-45, 0, 0)], 1.5, (0.95, -0.2), (X, 160), 16, True)]
 def more_clicks(): return [Part("decks close", [], CLOSE, [(0, 0, 1)]), Part("decks in", [], IN, [(1, 0, 0)], big=True), Part("arms on", [], PODS, [(0, 1, 0)], big=True)]
 
 
@@ -174,7 +174,7 @@ def far_at(t): return FAR + 0.12 * (1 - soft((t - DOWN - 0.1) / 1.2))           
 
 
 # from, to, middle of the picture (mm in the dart), degrees round, degrees up, width of the picture (mm), f-number
-VIEW = [(1.6, 3.5, (85, 0, -8), -102, 28, 250, 11), (4.4, 7.0, (82, 0, 12), -103, 34, 236, 11), (7.9, 11.1, (108, 0, 124), -103, 32, 196, 14), (12.0, 14.5, (70, 0, 22), -103, 32, 240, 12), (15.2, 15.6, (95, 0, 105), -102, 32, 235, 12), (17.3, 20.6, (75, 0, 2), -103, 42, 278, 12), (23.1, 25.4, (82, 0, 0), -99, 24, 262, 11)]
+VIEW = [(1.6, 3.5, (85, 0, -8), -102, 28, 250, 11), (4.4, 7.0, (82, 0, 12), -103, 34, 236, 11), (7.9, 11.4, (108, 0, 124), -103, 32, 196, 14), (12.1, 14.75, (70, 0, 22), -103, 32, 240, 12), (15.2, 15.6, (95, 0, 105), -102, 32, 235, 12), (17.3, 20.6, (75, 0, 2), -103, 42, 278, 12), (23.1, 25.4, (82, 0, 0), -99, 24, 262, 11)]
 TGT = V3(-0.66, 0.0, 0.0)
 _w = None
 def camera_at(t):
@@ -196,10 +196,10 @@ def camera_at(t):
 g_ = lambda k, t: (t, GROUPS[k][1])
 # label -> (piece, from, to, point in the dart (mm, at home) the line goes to; without: the middle of the piece)
 LABELS = dict(frame=("d:frame", *g_("frame", 1.5), (112, 17.0, 1)), cells=("d:cell_1", *g_("power", 4.5), (72, 5, -1)), cells2=("d:cell_2", *g_("power", 4.5), (116, 2, 0)), guard=("d:bms_2s", *g_("power", 4.0)), conv=("d:mp1584", *g_("power", 4.5)),
-              brain=("d:xiao", *g_("brain", 8.0)), up=("d:bno085", *g_("brain", 8.5)), amps=("d:ina219", *g_("brain", 8.75)),
+              brain=("d:xiao", *g_("brain", 8.0)), up=("d:bno085", *g_("brain", 8.5)), amps=("d:ina219", *g_("brain", 9.0)),
               drv=("d:drv8833_1", *g_("muscles", 18.0)), drv2=("d:drv8833_2", *g_("muscles", 18.0)), legm=("d:n20_leg", *g_("muscles", 17.5), (33, 0, 18)), armm=("d:n20_deploy", *g_("muscles", 17.75), (50, 0, 14.5)), drm=("d:drill_leg_L_motor", *g_("muscles", 18.0), (81, 25, 16)),
-              vtx=("d:vtx", *g_("eyes", 12.0)), camera=("d:camera", *g_("eyes", 12.25)),
-              drills=("d:drill_leg_L_auger", *g_("outside", PODS)), leg=("d:righting_leg", *g_("outside", 22.5)), nose=("d:nose", *g_("outside", 23.25)),
+              vtx=("d:vtx", *g_("eyes", 12.0)), camera=("d:camera", *g_("eyes", 12.5)),
+              drills=("d:drill_leg_L_auger", *g_("outside", PODS)), leg=("d:righting_leg", *g_("outside", 23.0)), nose=("d:nose", *g_("outside", 23.5)),
               drum=("winch_drum", B2 + 5.0, B2 + 7.75), watch=("watch", B2 + 8.5, B2 + 10.9), motor=("motor_gearbox", B2 + 7.5, B2 + 10.6), springs=("coil_r", B2 + 9.0, B2 + 10.9))      # label -> (piece, from, to)
 
 
@@ -215,7 +215,7 @@ def take(t0, S=None):
         if n.startswith("drill_lead_"): late.append((FI.growing(o, FI.along(o, (61, 13 if n[-1] == "L" else -13, 15))), PODS + 0.05, 0.4)); continue
         ob["d:" + n] = [o]
     p, knot, tail = d._tie(parts=True); v, f = D.braid(p, 1.0); o = D.obj("dart_rope", D.mesh("rope", v * D.MM, f, G.rope(), smooth=80), "DART", d.root); n_ = len(v) // 8; late.append((FI.growing(o, np.tile(np.repeat(np.linspace(0, 1, n_ // 6), 6), 8)), 23.1, 0.4))
-    for nm, (v, f) in (("knot", knot), ("ends", tail)): scale.append((D.obj("dart_" + nm, D.mesh(nm, v * D.MM, f, G.rope(), smooth=80), "DART", d.root), 23.5))
+    for nm, (v, f) in (("knot", knot), ("ends", tail)): scale.append((D.obj("dart_" + nm, D.mesh(nm, v * D.MM, f, G.rope(), smooth=80), "DART", d.root), 23.8))
     kn = Vector([x * 0.001 for x in np.array(d.P["TIE"]["knot"])])
     for (way, col), L_ in d.ways.items():
         n = 0; V, F, U = [], [], []
@@ -271,7 +271,7 @@ def take(t0, S=None):
     def fr(i):
         t = t0 + i / FPS; h = 0.25 / FPS
         # joints first (they set the groups back), then the parts
-        u = (t - 23.8) / 1.2; dig = 720 * soft(u) if 0 < u < 1 else 0.0; leg = max([(w * math.sin(math.pi * (t - a) / l) if a < t < a + l else 0.0) for a, l, w in ((28.3, 0.16, 8), (28.5, 0.18, 14))]); d.pose(leg=max(leg, 0), augL=-dig, augR=dig); place(d.root, i, t, D_at); place(L.root, i, t, L_at)
+        u = (t - 24.0) / 1.2; dig = 720 * soft(u) if 0 < u < 1 else 0.0; leg = max([(w * math.sin(math.pi * (t - a) / l) if a < t < a + l else 0.0) for a, l, w in ((28.3, 0.16, 8), (28.5, 0.18, 14))]); d.pose(leg=max(leg, 0), augL=-dig, augR=dig); place(d.root, i, t, D_at); place(L.root, i, t, L_at)
         for q in IT:
             on, o, a = q.off(t); mv = t < q.click + h or (q.ride and t < (PODS if q.ride[:3] == "pod" else IN) + 0.1); B_ = t < DOWN + h and any(b for *_, b in q.items)
             for ob_, base, P, Pi, body in q.items:

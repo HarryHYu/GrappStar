@@ -2,7 +2,7 @@
 import os
 from PIL import Image, ImageDraw, ImageFont
 from anim import soft
-SHOTS = ["mo2_throw", "mo3_yank", "mo4_empty"]
+SHOTS = ["mo2_throw", "mo3_yank", "mo4_empty", "mo3b_yank", "mo4b_orbit"]
 FONT = "/usr/share/fonts/truetype/liberation/LiberationSans-%s.ttf"
 
 
@@ -29,3 +29,18 @@ def mo3_yank(t, im, m):
 
 
 def mo4_empty(t, im, m): return words(im, [("Nobody's up there to throw it anyway.", show(t, 0.70, 3.55, 0.3, 0.3))], 0.875, 0.056)
+
+
+# ------------------------------------------------------------------ second version
+def mo3b_yank(t, im, m): return words(im, [(q, 1 - soft((t - 0.42) / 0.25)) for q in ("No water.", "No mud.", "No grip.")], 0.930, 0.056) if t < 1.0 else im      # only mo2's words fade out
+
+
+def mo4b_orbit(t, im, m):
+    a = show(t, 6.75, 11, 0.25)
+    if a > 0 and "dot" in m:                                              # a thin line from the round window to the dot
+        w, h = im.size; k = 2; L = Image.new("RGBA", (w * k, h * k), (0, 0, 0, 0)); d = ImageDraw.Draw(L); x, y = 0.835, 0.29; X, Y = m["dot"][0], m["dot"][1]; dx, dy = (X - x) * 16 / 9, Y - y; r = max((dx * dx + dy * dy) ** 0.5, 1e-6); e = 0.088 * 16 / 9 * 1.05; p = (x + dx / r * e * 9 / 16, y + dy / r * e); g = max(0.0, r - e - 0.020) / r; d.line([(p[0] * w * k, p[1] * h * k), ((p[0] + (X - x) * g) * w * k, (p[1] + (Y - y) * g) * h * k)], fill=(255, 255, 255, int(170 * a)), width=max(1, int(0.0022 * h * k))); im = Image.alpha_composite(im.convert("RGBA"), L.resize((w, h), Image.LANCZOS)).convert("RGB")
+    im = words(im, [("1.68 km/s: fast enough to go round the Moon.", show(t, 6.2, 11, 0.25))], 0.888, 0.050)
+    return words(im, [("It'll be back in 1 hour 48.", show(t, 7.7, 11, 0.25))], 0.952, 0.050)
+
+
+VOICE = {"mo3b_yank": [(1.45, 0.35, "breath in"), (2.05, 0.60, "strains: Hnn!"), (2.70, 0.76, "strains harder, through his teeth, pitch climbs: Hnnnngggg"), (3.60, 0.15, "nothing moves for a quarter of a second, tiny: Hm?"), (4.00, 1.0, "slow motion: very deep, short of words: Ooohh, slides down"), (5.04, 1.62, "mouth opens at 5.04, wide open from 5.30: the scream in slow motion, very deep and stretched, swells and slides up"), (6.667, 0.36, "the scream at full speed, very loud, Aaaaah, wobbles with his spinning, passes right by our ear to the right"), (7.03, 0.95, "same scream, smaller and smaller, far away to the right")], "mo4b_orbit": [(0.0, 0.9, "last tiny rest of the scream, very far")]}

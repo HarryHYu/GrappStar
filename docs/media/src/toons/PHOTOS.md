@@ -17,11 +17,11 @@ Page of a PIA number: `https://photojournal.jpl.nasa.gov/catalog/NUMBER` (leads 
 | PIA11990 | sp3 | Its own tracks, day 1,871 (8 April 2009) | NASA/JPL-Caltech |
 | PIA07997 | sp3 | Sunset, day 489 (19 May 2005). The day counter is hidden here, because the sunset is older than the tracks before it | NASA/JPL/Texas A&M/Cornell |
 | PIA12002 | sp4 | It slips, day 1,889 (26 April 2009) | NASA/JPL-Caltech |
-| PIA12007 | sp4, sp5 | The same view ten days on, wheels dug in, day 1,899 (6 May 2009). In sp5 light, shadows, dust and cold are recreated | NASA/JPL-Caltech |
+| PIA12007 | sp4, sp5 | The same view ten days on, wheels dug in, day 1,899 (6 May 2009). In sp5 light, shadows, crumbs, dust and cold are recreated | NASA/JPL-Caltech |
 | PIA12102 | sp4 | Under its own belly, day 1,925 (2 June 2009), turned level | NASA/JPL/USGS |
 | PIA12203 | sp6 | Hills round the place where it is stuck. The sky above and the sun are recreated, colours made colder | NASA/JPL-Caltech/Cornell University |
 
-Drawn by us and marked "recreated": the flight through space, the landing, driving ahead and the tracks behind it (sp3, first 3.3 s), the flying sand (sp4), the sun (sp6). en2_back is all animation. Lid, dark edge, grain and dust on the glass are ours everywhere.
+Drawn by us and marked "recreated": the flight through space, the landing, driving ahead and the tracks behind it (sp3, first 3.3 s), the flying sand (sp4) and the crumbs at the wheel (sp5), the sun (sp6). en2_back is all animation. Lid, dark edge, grain and dust on the glass are ours everywhere.
 
 ## Sentences and numbers
 

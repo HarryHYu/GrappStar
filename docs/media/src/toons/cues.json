@@ -145,8 +145,8 @@
  [5.45, "man", 0.23, 0, {"say": "hn", "up": 1.15}],
  [5.68, "man", 0.3, 0, {"say": "push", "sec": 0.36, "a": 165, "b": 230, "hard": 0.7}],
  [6.3, "plop", 1.0, 0],
- [6.33, "huff", 1.2, 0, {"sec": 0.65, "hard": 0.7}],
- [7.05, "huff", 1.0, 0, {"sec": 0.8, "hard": 0.0}],
+ [6.32, "huff", 0.9, 0, {"sec": 0.22, "hard": 0.7}],
+ [6.52, "huff", 2.2, 0, {"sec": 1.15, "hard": 0.0}],
  [7.95, "breath", 0.8, 0, {"sec": 1.15}],
  [9.12, "man", 0.8, 0, {"say": "hn"}],
  [10.02, "land", 0.9, 0],
@@ -174,7 +174,8 @@
  [3.9, "rise", 0.7, 0, {"sec": 1.72}],
  [5.66, "man", 1.15, 0.4, {"say": "scream_a"}]],
 "mo4b_orbit": [],
-"mo4_empty": [],
+"mo4_empty": [
+ [0.0, "faint", 1.0, 0, {"sec": 4.0, "fade": [0.6, 0.5]}]],
 "bu1b_dart": [
  [0, "room", 1.0, 0, {"until": ["bu3b_drop", 6.0], "fade": [0.5, 0.4]}],
  [1.3, "whoosh", 0.35, -0.2, {"sec": 0.55}],
@@ -352,6 +353,7 @@
  [1.65, "soil", 0.4, 0.2, {"sec": 0.22, "wet": 0.2}],
  [1.9, "rope_snap", 1.0, 0],
  [1.95, "rope_creak", 0.7, 0, {"sec": 0.75, "f": 22}],
+ [2.15, "tap", 0.6, 0.3],
  [2.7, "wheels", 0.9, 0, {"sec": 6.9}],
  [2.75, "soil", 0.3, 0, {"sec": 1.2, "rate": 350}],
  [2.85, "rope_creak", 0.9, 0, {"sec": 1.2, "f": 36}],
@@ -420,10 +422,11 @@
  [9.2, "flop", 0.7, 0.6],
  [12.2, "squeak", 0.8, 0.2, {"mood": "hm"}],
  [12.55, "tap", 0.8, 0.1],
- [12.61, "drill", 0.9, 0.1, {"sec": 0.65, "bite": [0, 0]}],
- [12.64, "squeak", 1.3, 0.1, {"mood": "eek"}],
+ [12.6, "drill", 2.6, 0.1, {"sec": 0.22, "bite": [0, 0]}],
+ [12.8, "squeak", 1.3, 0.1, {"mood": "eek"}],
  [12.94, "tap_ground", 0.7, 0],
  [12.96, "steps", 1.0, 0.5, {"sec": 0.5, "a": 12, "b": 14, "away": 0.6}],
+ [12.98, "drill", 0.8, 0.1, {"sec": 0.3, "bite": [0, 0]}],
  [13.02, "squeak", 0.9, 0.6, {"mood": "eek"}]],
 "mo5b_far": [
  [0.3, "morph", 0.9, 0, {"sec": 2.2}]],
@@ -494,7 +497,8 @@
  [8.08, "blow", 1.0, 0],
  [8.12, "man", 1.0, 0, {"say": "noo_slow"}],
  [8.54, "man", 1.4, 0, {"say": "scream_past"}],
- [8.71, "past", 0.8, 0]],
+ [8.71, "past", 0.8, 0],
+ [9.15, "bell", 1.0, 0]],
 "en3_card": []
 },
 "music": [
@@ -533,15 +537,14 @@
  ["mo2_throw", 2.85, 3.4, "the anchor lands without a sound, he holds his breath"],
  ["mo2_throw", 5.66, 6.0, "he looks at us"],
  ["mo4b_orbit", 0.95, 1.55, "the empty Moon, the scream is gone"],
- ["mo4_empty", 0.15, 4.0, "the empty Moon"],
  ["bu3b_drop", 0.45, 1.45, "the machine hangs above the rover and falls"],
  ["ea3b_shot", 5.22, 5.4, "one breath of nothing before the shot"],
  ["ea5b_flip", 2.0, 3.18, "on its back, ashamed"],
  ["mo6_whack", 7.34, 7.415, "two pictures of nothing before the blow"],
  ["en4b_anchor", 8.0, 8.07, "time stands still before the blow"],
- ["en4b_anchor", 9.95, 11.0, "nothing any more"],
  ["mo1_noair", 0, 0.28, "no air on the Moon"],
  ["mo1_noair", 3.68, 4.3, "he looks the wrong way"],
- ["mo1_noair", 6.14, 6.24, "just before the plop"]
+ ["mo1_noair", 6.14, 6.24, "just before the plop"],
+ ["en4b_anchor", 10.4, 11.0, "black"]
 ]
 }

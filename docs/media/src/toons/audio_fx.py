@@ -530,6 +530,18 @@ def blow(sec, v, r):
     y = one((a, 0, 0.60), (c, 0, 0.95), (hp(d, 200), 0, 0.9), (e, 0, 0.75), (f, 0.001, 0.40), (b, 0.03, 0.38)); y = np.tanh(2.6 * y / np.abs(y).max()) ; return L.place(y, 0), 0.0                    # pressed together: loud for longer, not only for a moment
 
 
+@fx(-50, 4.0, True)
+def faint(sec, v, r):
+    """almost nothing: a very low hum that comes and goes. Only so that nobody thinks the sound broke"""
+    n, t = T(sec); return bed(lambda r: L.noise(n, r, [(30, -40), (70, -6), (130, 0), (260, -6), (600, -20), (2000, -44), (9000, -70)]) * np.exp(0.35 * slow(n, 1.6, r)), n, r), 0.0
+
+
+@fx(-19, inside=True)
+def bell(sec, v, r):
+    """one small dry bell, like the one on a hotel desk. A joke for us, not a sound of the Moon"""
+    f = 1865.0; return L.place(body([f, f * 1.505, f * 2.44, f * 3.9], [0.55, 0.30, 0.16, 0.08], [1, 0.45, 0.35, 0.2], 0.7), 0), 0.0
+
+
 @fx(-20, 0.7)
 def brake(sec, v, r):
     """time is slowed down: every note sinks, like a record that somebody holds"""

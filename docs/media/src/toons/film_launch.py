@@ -8,7 +8,7 @@ from anim import *
 from film import shot
 import films as F, shots as SH, outside2 as O2, gs_models as D, gs_mats as G, gs_env as E
 from mission import Mission, T as MT, Rot
-import over_launch as OV
+import over_launch as OV, timeline as TL
 SPRINGS = os.path.join(os.path.dirname(os.path.abspath(F.__file__)), "data", "springs")                       # the movement with today's springs
 MY, RW, TY = O2.MIDY / 1000, O2.R_ / 1000, O2.TRACK / 1000; AX = np.array([a / 1000 for a in O2.AXLES[::-1]])     # half track TY, wheel radius RW, places of the axles from the front
 OFF = np.array([0, -O2.MIDY, -SH.GZ + O2.DECK]); FLAT = -O2.SINK / 1000                                         # the launcher in the rover's frame (mm; there the lowest point of the wheels is 0); how deep a wheel stands in good soil
@@ -64,9 +64,9 @@ class Climb(Drive):
 class Soil:
     """fine ground round the rover. Every wheel presses and digs its own way: the floor of a track is the lowest place where a wheel has ever been there. The soil that is missing lies as a rim at both sides and as a heap behind the last wheel"""
     X0, X1, HALF, ST = -1.95, 1.45, 0.52, 0.0045
-    def __init__(s, f, drives, sec, heap=1.0):
+    def __init__(s, f, drives, sec, fine=1.0):
         """drives: [DigIn(), 8.0] first; the last one is the one that runs in this shot"""
-        s.f = f; s.x = np.arange(s.X0, s.X1, s.ST); y = np.arange(-s.HALF, s.HALF, s.ST); s.nx = len(s.x); gx, gy = np.meshgrid(s.x, y); s.sub = 3; past = None; s.dug = DigIn(); s.live = len(drives) == 1
+        s.f, s.fine = f, fine; s.x = np.arange(s.X0, s.X1, s.ST); y = np.arange(-s.HALF, s.HALF, s.ST); s.nx = len(s.x); gx, gy = np.meshgrid(s.x, y); s.sub = 3; past = None; s.live = len(drives) == 1
         for k, (d, sc) in enumerate(drives): n = int(math.ceil(sc * FPS)) * s.sub + 1; s.floor = s._sweep([d.at(i / FPS / s.sub) for i in range(-24 if k == 0 else 0, n)], past); s.floor = s.floor[24:] if k == 0 else s.floor; past = s.floor[-1]; s.first = s.floor[-1] if k == 0 else s.first
         me0 = bpy.data.objects["ground"].data; v = np.empty(len(me0.vertices) * 3, np.float32); me0.vertices.foreach_get("co", v); v = v.reshape(-1, 3).astype(float); X = np.unique(v[:, 0]); n = len(X); Yv = v[::n, 1]; Z = v[:, 2].reshape(-1, n); X = v[:n, 0]; i = np.clip(np.searchsorted(X, gx) - 1, 0, n - 2); j = np.clip(np.searchsorted(Yv, gy) - 1, 0, len(Yv) - 2); a, b = (gx - X[i]) / (X[i + 1] - X[i]), (gy - Yv[j]) / (Yv[j + 1] - Yv[j]); co = (Z[j, i] * (1 - a) + Z[j, i + 1] * a) * (1 - b) + (Z[j + 1, i] * (1 - a) + Z[j + 1, i + 1] * a) * b
         e = np.minimum(np.minimum(gx - s.X0, s.X1 - gx), np.minimum(gy + s.HALF, s.HALF - gy)); w = np.clip(e / 0.10, 0, 1); s.w = (w * w * (3 - 2 * w)).ravel(); s.base = (co + (-0.009 + 0.0105 * np.clip(e / 0.05, 0, 1)) + (f.z(gx, gy) - co) * w).ravel(); s.gx, s.gy = gx.ravel(), gy.ravel(); s.q = s._around(s.gx, s.gy); m = 0.05
@@ -88,14 +88,15 @@ class Soil:
         """height of the ground and how freshly dug it is. k = moment, dig = how much soil has been thrown (0..1)"""
         fl = s.floor[k]; g = np.where(a["sd"] == 0, np.interp(x, s.x, fl[0]), np.interp(x, s.x, fl[1])); ker = np.exp(-(np.arange(-12, 13) * s.ST / 0.020) ** 2 / 2); ker /= ker.sum(); old = np.minimum(np.maximum(s.first, -0.5), 0.0) if not s.live else np.minimum(np.maximum(fl, -0.5), 0.0)
         dp = [np.convolve(np.pad(np.maximum(FLAT - o_, 0) + 0.10 * np.maximum(-o_, 0), 12, mode="edge"), ker, "valid") for o_ in old]; dp = np.where(a["sd"] == 0, np.interp(x, s.x, dp[0]), np.interp(x, s.x, dp[1])); q, n1, n2 = a["q"], a["n1"], a["n2"]
-        rim = dp * 0.62 * np.exp(-((q - 0.041 - 0.28 * dp) / (0.014 + 0.20 * dp)) ** 2) * np.clip(0.95 + 0.30 * n1 + 0.22 * n2, 0.35, 1.7) * np.where(a["inner"], 0.6, 1.0)
+        c = 1.0 if s.fine == 1 else 0.0                                      # 0: finer soil of the second version, a round lip and no spikes
+        rim = dp * (0.50 + 0.12 * c) * np.exp(-((q - 0.047 + 0.006 * c - 0.28 * dp) / (0.021 - 0.007 * c + 0.20 * dp)) ** 2) * np.clip(0.95 + (0.07 + 0.23 * c) * n1 + (0.18 + 0.04 * c) * n2, 0.35, 1.7)  * np.where(a["inner"], 0.6, 1.0)
         back = AX[2] - 0.150; hp = dig * 0.036 * np.exp(-((x - back) / np.where(x < back, 0.105, 0.050)) ** 2 - (q / 0.055) ** 2) * np.clip(1 + 0.25 * n2 + 0.22 * n1, 0.3, 1.7); fan = dig * 0.006 * np.clip(0.4 + 0.8 * n2, 0, 1.6) * np.exp(-((x + 0.42) / 0.26) ** 2 - (np.abs(y) / 0.36) ** 4); top = base + (rim + hp + fan) * w; belly = 0.0232 - 0.067 * x + 0.05 * np.clip((np.abs(y) - 0.160) / 0.02, 0, 1) + np.where((x < 0.21) & (x > -0.37), 0.0, 0.05); top = np.minimum(top, np.maximum(belly, base - 0.004))
-        lug = 0.0013 * np.sin(x * 2 * math.pi / 0.0226) * np.clip((0.027 - q) / 0.004, 0, 1); wall = np.minimum(g, 0.5) + lug + 0.0008 * n1 + np.maximum(q - 0.0275, 0) * (2.6 + 0.5 * n1) + 0.5 * np.maximum(q - 0.040, 0); u = np.clip(0.5 + (top - wall) / 0.012, 0, 1); z = top * (1 - u) + wall * u - 0.0030 * 4 * u * (1 - u) * 0.5; z = np.where(w > 0, top + (z - top) * np.minimum(1, w * 2), top); wet = np.clip((top - z) / 0.03, 0, 1) * 0.65 + 0.55 * np.clip((rim + hp) / 0.016, 0, 1) * np.clip(0.75 + 0.4 * n1, 0, 1); return z, np.clip(wet, 0, 0.85), np.minimum(g - base, 0), dp
+        lug = 0.0013 * np.sin(x * 2 * math.pi / 0.0226) * np.clip((0.027 - q) / 0.004, 0, 1); wall = np.minimum(g, 0.5) + lug + 0.0008 * n1 + np.maximum(q - 0.0275, 0) * (1.5 + 1.1 * c + (0.08 + 0.42 * c) * n1) + 0.5 * np.maximum(q - 0.040, 0); u = np.clip(0.5 + (top - wall) / (0.020 - 0.008 * c), 0, 1); z = top * (1 - u) + wall * u - 0.0030 * 4 * u * (1 - u) * 0.5; z = np.where(w > 0, top + (z - top) * np.minimum(1, w * 2), top); wet = np.clip((top - z) / 0.03, 0, 1) * 0.65 + 0.55 * np.clip((rim + hp) / 0.016, 0, 1) * np.clip(0.75 + 0.4 * n1, 0, 1); return z, np.clip(wet, 0, 0.85), np.minimum(g - base, 0), dp
     def loose(s, seed=43):
         """clods on the fine ground: some lie there from the beginning, more come with the digging"""
-        r = np.random.default_rng(seed); n = 13000; p = -1.8; lo, hi = 0.0022, 0.013; sz = (lo ** p + r.random(n) * (hi ** p - lo ** p)) ** (1 / p); x = r.uniform(s.X0 + 0.05, s.X1 - 0.05, n); y = r.uniform(-s.HALF + 0.05, s.HALF - 0.05, n); m = 6500; sg = r.choice([-1, 1], m); hx = r.random(m) < 0.38; b = np.where(hx, AX[2] - 0.150 + r.normal(0, 0.085, m), r.uniform(-0.36, 0.19, m)); q = np.where(hx, r.normal(0, 0.055, m), np.abs(r.normal(0.054, 0.018, m)) * r.choice([-1, 1], m, p=[0.35, 0.65])); lo, hi = 0.0020, 0.0115; z2 = (lo ** p + r.random(m) * (hi ** p - lo ** p)) ** (1 / p); sm = E.soil_mat("crumb2", True); src = []
+        r = np.random.default_rng(seed); n = 13000; p = -1.8; lo, hi = 0.0022, 0.013; sz = (lo ** p + r.random(n) * (hi ** p - lo ** p)) ** (1 / p); x = r.uniform(s.X0 + 0.05, s.X1 - 0.05, n); y = r.uniform(-s.HALF + 0.05, s.HALF - 0.05, n); m = 6500 if s.fine == 1 else 15000; sg = r.choice([-1, 1], m); hx = r.random(m) < 0.38; b = np.where(hx, AX[2] - 0.150 + r.normal(0, 0.085, m), r.uniform(-0.36, 0.19, m)); q = np.where(hx, r.normal(0, 0.055, m), np.abs(r.normal(0.054, 0.018, m)) * r.choice([-1, 1], m, p=[0.35, 0.65])); lo, hi = 0.0020, 0.0115; z2 = (lo ** p + r.random(m) * (hi ** p - lo ** p)) ** (1 / p); sm = E.soil_mat("crumb2", True); src = []
         for i in range(8): v, g = E.ico(2, 170 + i, 0.24, 0.72); src.append(D.obj("e", D.mesh("e", v, g, sm, smooth=0), "ENV")); src[-1].data.shade_smooth()
-        X, Y, Z = np.r_[x, b], np.r_[y, sg * (TY + q)], np.r_[sz, z2]; k = n + m; o = E.scatter("clods2", src, np.c_[X, Y, np.zeros(k)], r.uniform(0, 6.283, (k, 3)) * [0.2, 0.2, 1], Z, r.integers(0, 8, k)); s.sets = [dict(o=o, x=X, y=Y, up=Z * r.uniform(-0.25, 0.4, k), z=Z, new=np.arange(k) >= n, i=None)]
+        X, Y, Z = np.r_[x, b], np.r_[y, sg * (TY + q)], np.r_[sz, z2] * s.fine; k = n + m; o = E.scatter("clods2", src, np.c_[X, Y, np.zeros(k)], r.uniform(0, 6.283, (k, 3)) * [0.2, 0.2, 1], Z, r.integers(0, 8, k)); s.sets = [dict(o=o, x=X, y=Y, up=Z * r.uniform(-0.25, 0.4, k), z=Z, new=np.arange(k) >= n, i=None)]
         for nm in ("crumbs", "clods", "stones", "straw"):
             o = bpy.data.objects.get(nm)
             if o is None: continue
@@ -104,7 +105,7 @@ class Soil:
     def set(s, t, dig=None):
         k = int(np.clip(round(t * FPS * s.sub), 0, len(s.floor) - 1)) if s.live or t >= 0 else 0; dig = 1.0 if dig is None else dig; z, wet, _, _ = s._z(s.gx, s.gy, s.base, s.q, k, s.w, dig); s.me.vertices.foreach_set("co", np.c_[s.gx, s.gy, z].astype(np.float32).ravel()); s.moist.data.foreach_set("value", wet.astype(np.float32)); s.me.update(); s.last = z
         for q in s.sets:
-            z, _, deep, dp = s._z(q["x"], q["y"], q["base"], q["a"], k, q["w"], dig); a = q["z"] * np.where((q["a"]["q0"] < 0.031) & (deep < -0.003), np.where(q["z"] > 0.0045, 0.0, 0.5), 1.0); a = np.where(q["new"], a * np.clip(np.maximum(dp / 0.03, dig * (q["x"] < -0.30)), 0, 1), a); p = np.c_[q["x"], q["y"], z + q["up"]]; o = q["o"].data
+            z, _, deep, dp = s._z(q["x"], q["y"], q["base"], q["a"], k, q["w"], dig); a = q["z"] * np.where((q["a"]["q0"] < 0.031) & (deep < -0.003), np.where(q["z"] > 0.0045 * s.fine, 0.0, 0.5), 1.0); a = np.where(q["new"], a * np.clip(np.maximum(dp / 0.03, dig * (q["x"] < -0.30)), 0, 1), a); p = np.c_[q["x"], q["y"], z + q["up"]]; o = q["o"].data
             if q["i"] is None: o.vertices.foreach_set("co", p.astype(np.float32).ravel()); o.attributes["scl"].data.foreach_set("value", a.astype(np.float32))
             else: v = q["v"].copy(); v[q["i"]] = p; w = q["all"].copy(); w[q["i"]] = a; o.vertices.foreach_set("co", v.astype(np.float32).ravel()); o.attributes["scl"].data.foreach_set("value", w)
             o.update()
@@ -116,15 +117,15 @@ LANE = 0.140 - MY                                 # the middle of the rail: the 
 GOAL = (4.80, LANE)
 
 
-def paddock(f, ahead=False, trees=11.0):
+def paddock(f, ahead=False, trees=11.0, half=1.0):
     """the meadow with a bare way that the rover drives along; ahead: more crumbs and stones where the camera of the base looks"""
     def way(x, y): return np.clip((np.abs(y + 0.02) - 0.52 + 0.13 * f._s(f.a2, x * 5, y * 5, 0.02)) / 0.30, 0, 1)
     def near(x, y): n = f._s(f.a2, x * 6, y * 6, 0.02); return np.clip(way(x, y) + 0.30 * n * way(x, y), 0, 1) * 0.55 + 0.02 * (x > 0.7) * (np.abs(y - LANE) > 0.18)
-    f.grass(5200, (-2.6, 2.6, -1.7, 1.7), near, 0.046, 30, 21, "grass_near"); f.grass(13000, (-6.5, 7.5, -6.5, 6.5), lambda x, y: ((np.abs(x) > 2.6) | (np.abs(y) > 1.7)) * 0.85 * way(x, y), 0.055, 26, 22, "grass_mid", 0.7, 1.4, 0.03, 0.0024); f.grass(5000, (-14, 14, -14, 14), lambda x, y: (np.maximum(np.abs(x), np.abs(y)) > 6.4) * 0.9 * way(x, y), 0.07, 16, 23, "grass_far", 0.9, 1.6, 0.07, 0.006)
+    h = half; f.grass(int(5200 / h ** 1.4), (-2.6, 2.6, -1.7, 1.7), near, 0.046, 30, 21, "grass_near", 0.55 * h, 1.25 * h); f.grass(int(13000 / h), (-6.5, 7.5, -6.5, 6.5), lambda x, y: ((np.abs(x) > 2.6) | (np.abs(y) > 1.7)) * 0.85 * way(x, y), 0.055, 26, 22, "grass_mid", 0.7 * h, 1.4 * h, 0.03, 0.0024); f.grass(5000, (-14, 14, -14, 14), lambda x, y: (np.maximum(np.abs(x), np.abs(y)) > 6.4) * 0.9 * way(x, y), 0.07, 16, 23, "grass_far", 0.9 * h ** 0.6, 1.6 * h ** 0.6, 0.07, 0.006)
     E.far_grass(13.0, 330.0); fa = bpy.data.objects["farfield"].data
     for k in range(len(fa.vertices) // 3): fa.vertices[k].co.z = -0.08
     O2.field_haze(430.0); O2.woods(h=trees, haze=430.0); r = np.random.default_rng(61); st = bpy.data.materials.get("stone") or E.stone_mat()
-    for i, (x, y, a, k) in enumerate(STONES): v, g = E.ico(4, 300 + k, 0.13, 0.62, 2.6); o = D.obj(f"big_stone{i}", D.mesh("big_stone", v * a, g, st, smooth=0), "ENV"); o.data.shade_smooth(); o.location = (x, y, float(f.z(x, y)) + 0.10 * a); o.rotation_euler = (0, 0, r.uniform(0, 6.28))
+    for i, (x, y, a, k) in enumerate(STONES): a = a * (1 if h == 1 else 0.6); v, g = E.ico(4, 300 + k, 0.13, 0.62, 2.6); o = D.obj(f"big_stone{i}", D.mesh("big_stone", v * a, g, st, smooth=0), "ENV"); o.data.shade_smooth(); o.location = (x, y, float(f.z(x, y)) + 0.10 * a); o.rotation_euler = (0, 0, r.uniform(0, 6.28))
     if ahead:
         n = 26000; x = r.uniform(0.9, 7.0, n); y = r.uniform(-0.75, 0.75, n); p = -1.9; lo, hi = 0.0030, 0.017; z = (lo ** p + r.random(n) * (hi ** p - lo ** p)) ** (1 / p); sm = E.soil_mat("crumb7", True); src = []
         for i in range(8): v, g = E.ico(2, 190 + i, 0.24, 0.72); src.append(D.obj("a", D.mesh("a", v, g, sm, smooth=0), "ENV")); src[-1].data.shade_smooth()
@@ -143,12 +144,35 @@ class Watch:
 def M_glass(): return G.plain("cam_glass", (0.010, 0.012, 0.030, 1), 0.06, 0.8, coat=1.0, tex=0.0)
 
 
+EDGE = np.array([O2.FRONT / 1000, 0.0, O2.DECK / 1000])                # middle of the front edge of the deck, rover's frame (m)
+def finer(f, k):
+    """crumbs, clods, stones and straw of the field k times as large, lying on the ground as before"""
+    for nm in ("crumbs", "clods", "stones", "straw"):
+        o = bpy.data.objects.get(nm)
+        if o is None: continue
+        a = o.data.attributes["scl"].data; w = np.empty(len(a), np.float32); a.foreach_get("value", w); a.foreach_set("value", w * k); v = np.empty(3 * len(a), np.float32); o.data.vertices.foreach_get("co", v); v = v.reshape(-1, 3); z = f.z(v[:, 0], v[:, 1], False); v[:, 2] = z + (v[:, 2] - z) * k; o.data.vertices.foreach_set("co", v.ravel()); o.data.update()
+
+
+class Cord2(O2.Line2):
+    """outside2.Line2 for the small launcher: the line is truly 1 / BIG mm thick, but never thinner than px pixels at 1280 wide"""
+    def set(s, p, lip=None, name="rope", cam=None):
+        for o in [o for o in bpy.data.objects if o.name.startswith(name)]: me = o.data; bpy.data.objects.remove(o); bpy.data.meshes.remove(me)
+        if p is None or len(p) < 3: return
+        q = D.resample(p, 1.0); d0 = 1 / TL.BIG; dia = s.px * np.linalg.norm(q - np.array(cam if cam is not None else s.cam.location) * 1000, axis=1) / (s.cam.data.lens / s.cam.data.sensor_width * 1280.0)
+        if lip is not None: L = np.r_[0, np.cumsum(np.linalg.norm(np.diff(q, axis=0), axis=1))]; k = L[np.linalg.norm(q - lip, axis=1).argmin()]; dia = dia * (s.thin + (1 - s.thin) * np.clip((L - k) / 100.0, 0, 1))
+        v, f = D.tube(q, 0.5 * np.maximum(dia, d0), 8); s.o = D.obj(name, D.mesh(name, v * 0.001, f, G.rope(), smooth=80), "LINE")
+
+
 class Place:
     """field, hole, rover with launcher, camera post and dart"""
-    def __init__(s, drives, ahead=False, mission=None, dart=True, dirt=0.0):
-        G.rope(col=F.CORD); s.m = mission or Mission(SPRINGS); s.f = f = E.Field(5, near=(0.60, 0.60), step=0.003); f.build(); f.crumbs(42000, R=1.15, smax=0.011, stones=900, straws=600, track=(0.0, 0.42, 16000)); s.drive = drives[-1][0]; s.soil = Soil(f, drives, drives[-1][1]); paddock(f, ahead); E.sun_sky(*SUN)
+    def __init__(s, drives, ahead=False, mission=None, dart=True, dirt=0.0, small=False):
+        """small: second version of the film. The rover is TL.BIG times as big as launcher and dart: they, the camera post and the line are drawn 1 / BIG as large round the front edge of the deck; grass and clods get finer"""
+        G.rope(col=F.CORD); s.m = mission or Mission(SPRINGS); s.f = f = E.Field(5, near=(0.60, 0.60), step=0.003, rough=0.7 if small else 1.0); f.build(); f.crumbs(42000, R=1.15, smax=0.011, stones=900, straws=600, track=(0.0, 0.42, 16000)); s.drive = drives[-1][0]; s.small = small; finer(f, 0.5) if small else None; s.soil = Soil(f, drives, drives[-1][1], 0.55 if small else 1.0); paddock(f, ahead, half=0.5 if small else 1.0); E.sun_sky(*SUN)
         s.car = bpy.data.objects.new("car", None); D.coll("BASE").objects.link(s.car); s.L = D.Launcher(SH.DATA); s.rv = O2.Rover(); s.eye = Watch(s.L.root); s.rv.set(np.array([0, -O2.MIDY, O2.SINK]), 0.0); s.d = D.Dart(inside=True, wires=True, dirt=dirt) if dart else None
-        for r in (s.L.root, s.rv.root): r.parent = s.car
+        s.mini = bpy.data.objects.new("mini", None); D.coll("BASE").objects.link(s.mini); s.mini.parent = s.car; s.MINI = np.eye(4)
+        if small: s.MINI = np.array(T(*EDGE)) @ np.diag([1 / TL.BIG] * 3 + [1.0]) @ np.array(T(*(-EDGE)))
+        s.mini.matrix_basis = Matrix(s.MINI); s.L.root.parent = s.mini; s.rv.root.parent = s.car
+        if small and dart: s.d.root.parent = s.mini
     def A(s, t): return s.drive.pose(t)[0]
     def rover(s, i, t=None):
         """rover body and wheels at picture i with blur"""
@@ -160,10 +184,10 @@ class Place:
         t = i / FPS if t is None else t
         def set_(q): J = s.m.joints(tm(q)); J.pop("rover"); s.L.set(J, off=OFF)
         F.blurred(list(s.L.O.values()), i, set_, t)
-    def base(s, t): return np.array(s.A(t)) @ np.diag([0.001, 0.001, 0.001, 1]) @ MT(OFF)                    # launcher's frame (mm) -> scene (m)
+    def base(s, t): return np.array(s.A(t)) @ s.MINI @ np.diag([0.001, 0.001, 0.001, 1]) @ MT(OFF)                    # launcher's frame (mm) -> scene (m)
     def dart(s, i, tm, t=None):
         t = i / FPS if t is None else t; B = [s.d.root] + [s.d.g[k] for k in ("augL", "augR")]
-        def set_(q): j = s.m.joints(tm(q)); A = np.array(s.A(q)); A[:3, 3] *= 1000; s.d.pose(augL=j["dart_auger_L"], augR=j["dart_auger_R"], root=A @ MT(OFF) @ s.m.dart(tm(q)))
+        def set_(q): j = s.m.joints(tm(q)); A = np.array(s.A(q)); A[:3, 3] *= 1000; s.d.pose(augL=j["dart_auger_L"], augR=j["dart_auger_R"], root=(np.eye(4) if s.small else A) @ MT(OFF) @ s.m.dart(tm(q)))
         F.blurred(B, i, set_, t)
     def line(s, t, tm): q = s.m.rope(tm).copy(); q[:, 0] -= s.m.joints(tm)["rover"]; B = s.base(t); return (np.c_[q, np.ones(len(q))] @ B.T)[:, :3] * 1000
 
@@ -191,14 +215,14 @@ class Streaks:
         if s.o is not None: me = s.o.data; bpy.data.objects.remove(s.o); bpy.data.meshes.remove(me); s.o = None
         i = np.flatnonzero(air)
         if not len(i): return
-        e = np.exp(-K_ * b[i])[:, None]; v = v0[i] * e + np.array([0, 0, -9.81]) / K_ * (1 - e); an = s.r0[i] + s.w[i] * b[i][:, None] * 3; P = s.V[s.k[i]] * s.z[i][:, None, None]; c, q = np.cos(an), np.sin(an)
+        e = np.exp(-K_ * b[i])[:, None]; v = v0[i] * e + np.array([0, 0, -s.g[0].g]) / K_ * (1 - e); an = s.r0[i] + s.w[i] * b[i][:, None] * 3; P = s.V[s.k[i]] * s.z[i][:, None, None]; c, q = np.cos(an), np.sin(an)
         for ax, (m, n) in enumerate(((1, 2), (2, 0), (0, 1))): A, B = P[..., m].copy(), P[..., n].copy(); P[..., m] = A * c[:, ax, None] - B * q[:, ax, None]; P[..., n] = A * q[:, ax, None] + B * c[:, ax, None]
         nv = P.shape[1]; F_ = (s.F[s.k[i]] + nv * np.arange(len(i))[:, None, None]).reshape(-1, 3); me = D.mesh("streaks", (P + X[i][:, None]).reshape(-1, 3), F_, s.m, smooth=0); me.shade_smooth(); me.attributes.new("velocity", "FLOAT_VECTOR", "POINT").data.foreach_set("vector", np.repeat(v * 0.30, nv, 0).astype(np.float32).ravel()); s.o = D.obj("streaks", me, "ENV")
 
 
-def gust(at, dir, v, spread, n, t0, long, big, seed, r=0.012):
+def gust(at, dir, v, spread, n, t0, long, big, seed, r=0.012, g_=9.81, lo=0.0009):
     """one stream of soil; big: the largest lump (radius, m)"""
-    g = Grit(f"path{seed}", at, dir, v, spread, n, 9.81, t0, long, "#6a4e38", (0.001, 0.002), seed, lambda x, y: np.zeros(np.shape(x)) + 0.004, r, air=1.3); u = np.random.default_rng(seed + 900).random(n); p = -1.3; lo = 0.0009; g.z = (lo ** p + u * (big ** p - lo ** p)) ** (1 / p); return g
+    g = Grit(f"path{seed}", at, dir, v, spread, n, g_, t0, long, "#6a4e38", (0.001, 0.002), seed, lambda x, y: np.zeros(np.shape(x)) + 0.004, r, air=1.3); u = np.random.default_rng(seed + 900).random(n); p = -1.3; g.z = (lo ** p + u * (big ** p - lo ** p)) ** (1 / p); return g
 
 
 def quick(bounces=(3, 2, 2, 3, 4)):
@@ -308,3 +332,69 @@ def ea9_home(o):
     cam = Cam([(0, c(1.00, -1.22, 0.22), tuple(mid(0.35) * [0.55, 0.55, 0] + np.array(c(0.10, 0, 0.12)) * [0.45, 0.45, 1]), 30, 11.0, tuple(mid(0.3))), (1.9, c(1.00, -1.28, 0.28), c(0.34, 0.03, 0.17), 31, 11.0, tuple(mid(1.8))), (3.4, c(0.66, -1.24, 0.40), c(0.20, 0.04, 0.25), 33, 11.0, tuple(mid(3.4))), (4.8, c(0.10, -1.26, 0.52), c(0.10, 0.05, 0.34), 36, 11.0, tuple(mid(4.8))), (6.5, c(-0.22, -1.10, 0.52), c(0.06, 0.05, 0.345), 40, 11.0, tuple(mid(6.4)))], shake=lambda t: quake(t, OV.CLICK, 0.0022, 0.25)); rp = O2.Line2(cam.c, 2.5, 0.8)
     def fr(i): s = i / FPS; t = ta(s); cam.set(s); F.blurred(A, i, dart, s); F.blurred(list(L.O.values()), i, base, s); r = w.p(H.rope(t)); rp.set(F.clean_rope(r), r[33]); tr.set(front(t), 1.0)
     fr.marks = lambda i: dict(dart=tuple(mid(i / FPS))); return fr
+
+
+# ================================================================== second version: the rover is big, the launcher small (SHOTLIST2.md)
+GB = 9.81 / TL.BIG                                                    # the scene stands for one that is BIG times as large: things fall that much slower in it, that is what makes it look heavy
+
+
+class DigInB(DigIn):
+    """ea1b: the same hole, but a heavy rover: comes in slower, breaks in with its weight, swings out, digs in long slow bursts"""
+    B = OV.BURSTS_B
+    def __init__(s):
+        super().__init__(); B = s.B; s.x = path([(-1, -1.62, 0), (0, -1.12, 0), (1.70, -0.235, 0), (2.20, -0.060, 0), (2.62, -0.018, 0), (B[0][0], -0.018, 0), (B[0][1], -0.010, 0), (B[1][0], -0.010, 0), (B[1][1], -0.004, 0), (B[2][0], -0.004, 0), (B[2][1], 0, 0), (9, 0, 0)]); S_ = OV.SIGH_B
+        s.d = path([(-1, FLAT, FLAT), (1.86, FLAT, FLAT), (2.30, -0.0275, -0.005), (2.56, -0.0235, -0.0085), (2.80, -0.026, -0.007), (B[0][0], -0.026, -0.007), (B[0][1], -0.040, -0.015), (B[1][0], -0.040, -0.015), (B[1][1], -0.054, -0.028), (B[2][0], -0.054, -0.028), (B[2][1], -0.064, -0.040), (S_, -0.064, -0.040), (S_ + 0.34, -0.0702, -0.0462), (S_ + 0.62, -0.069, -0.045), (9, -0.069, -0.045)])
+    def at(s, t):
+        g = s.gas(t); f, r = s.d(t)[:2]; q = 0.0007 * g; shake = np.array([[math.sin(47 * t + 2 * i + 3 * k) + math.sin(33 * t + 5 * i + k) for i in range(3)] for k in range(2)]) * q / 2 + np.array([[1], [-1]]) * 0.0013 * g * math.sin(13 * t); x = float(s.x(t)[0]); go = 0.0009 * math.sin(6 * x / RW) * up(1.8 - t, 0, 0.3); return x + 0.0008 * g * math.sin(19 * t), sides([f, (f + r) / 2, r]) + shake + go, math.degrees((x + 1.12) / RW) + float(s.w(t)[0])
+
+
+class ClimbB(Climb):
+    """ea7b: the same way out, slower at the beginning, wheels turn clearly"""
+    def __init__(s):
+        super().__init__(); s.s = path([(0, 0, 0), (OV.TAUT_B, 0, 0), (OV.LOOSE_B, 0.006, 0)] + [(t, x, 0) for t, x in OV.ROLL_B]); s.t0 = DigInB().at(8.9)[2]; s.slip = path([(0, 0, 0), (OV.HELP_B, 0, 0), (OV.LOOSE_B, 150, 0), (OV.LOOSE_B + 1.8, 330, 0), (10, 330, 0)])
+    def at(s, t):
+        g = s.way(t); low = np.array([[np.interp(g, s.S, s.L[:, k, i]) for i in range(3)] for k in range(2)]); n = up(t, OV.TAUT_B, OV.LOOSE_B) * (1 - up(t, OV.LOOSE_B, OV.LOOSE_B + 1.2)); return g, low + np.array([-0.0015, 0, 0.0015]) * n, s.t0 + math.degrees(g / RW) + float(s.slip(t)[0])
+
+
+@shot("ea1b_stuck", spp=8, noise=0.05, ev=0.45)
+def ea1b_stuck(o):
+    p = Place([(DigInB(), 8.0)], small=True); d = p.drive; tm = lambda t: p.m.ev["cock0"]; cam = Cam([(0, (0.58, -1.16, 0.200), (-0.17, 0.02, 0.120), 30, 11.0, (-0.05, -0.2, 0.1)), (2.5, (0.56, -1.10, 0.175), (-0.13, 0.02, 0.110), 30, 11.0, (0.05, -0.2, 0.08)), (5.8, (0.47, -0.94, 0.115), (-0.13, 0.0, 0.085), 30, 11.0, (0.05, -0.2, 0.05)), (8, (0.43, -0.88, 0.108), (-0.11, 0.0, 0.080), 30, 11.0, (0.05, -0.2, 0.05))], shake=lambda t: tuple(np.array(quake(t, 2.12, 0.003, 0.6)) + 0.0006 * d.gas(t) * np.array([math.sin(41 * t), 0, math.sin(53 * t)]))); G_ = []
+    for b, (a, e, rev) in enumerate(d.B):
+        for sd in (-1, 1):
+            for k, x in enumerate(AX):
+                n = (1100, 3200, 4600)[b] if sd < 0 else (600, 1700, 2500)[b]; v = (1.30, 1.62, 1.92)[b] * (1.0 if k == 2 else 0.75); q = 300 + 10 * b + k + (sd > 0) * 5; bg = (0.0036, 0.0052, 0.0066)[b]
+                G_.append(gust((x - 0.070, sd * TY, 0.022), (-0.80, 0.02 * sd, 0.95), v, 0.17, int(n * (1.6 if k == 2 else 0.7)), a + 0.06, e - a - 0.08, bg, q, g_=GB, lo=0.0006)); G_.append(gust((x - 0.045, sd * (TY + 0.034), 0.014), (-0.62, 0.42 * sd, 0.85), v * 0.62, 0.22, int(n * 0.6), a + 0.06, e - a - 0.08, bg * 0.75, q + 100, 0.010, g_=GB, lo=0.0006))
+    G_.append(gust((0.10, -TY, 0.004), (0.5, -0.2, 0.7), 0.42, 0.6, 500, 2.10, 0.08, 0.003, 17, 0.03, g_=GB, lo=0.0006)); cl = Streaks(G_); quick(); rp = Cord2(cam.c, 1.3)
+    def fr(i):
+        t = i / FPS; p.rover(i); p.soil.set(t, sum(up(t, a, b, lin) * w for (a, b, _), w in zip(d.B, (0.25, 0.35, 0.40)))); cam.set(t); J = p.m.joints(tm(t)); J.pop("rover"); p.L.set(J, off=OFF); p.dart(i, tm); q = p.line(t, tm(t)); rp.set(F.clean_rope(q, 0.02), q[33]); cl.set(t)
+    fr.marks = lambda i: dict(rover=tuple(p.A(i / FPS) @ Vector((-0.05, 0, 0.3)))); return fr
+
+
+@shot("ea3b_shot", spp=8, noise=0.05, ev=0.45)
+def ea3b_shot(o):
+    """one take: near on the springs, back until the whole rover is there, fire"""
+    p = Place([(DigInB(), 8.0), (Stand(), 0.2)], small=True); quick(); e = p.m.ev; p.soil.set(0); raw = p.m; ms = (Steady(raw), raw); r, sep = e["release"], e["sep"]; tm = F.tmap([(0, e["cock0"]), (0.25, e["cock0"]), (OV.DRAWN_B, e["cocked"]), (OV.DRAWN_B + 0.35, e["cocked"]), (OV.DRAWN_B + 0.75, e["fire0"]), (OV.GO_B, r), (OV.LEFT_B, sep), (9.0, sep + 0.085)])
+    m = lambda x, y, z: tuple(EDGE + (np.array([x, y, z]) - EDGE) / TL.BIG)      # a point that was meant for the large launcher
+    cam = Cam([(0, m(-0.30, -0.98, 0.42), m(0.05, 0.04, 0.240), 42, 9.0, m(0.02, 0, 0.36)), (2.6, m(-0.26, -1.02, 0.41), m(0.05, 0.04, 0.235), 42, 9.0, m(0.02, 0, 0.36)), (OV.GO_B - 0.10, (-0.06, -1.24, 0.225), (0.045, 0.0, 0.165), 34, 11.0, (0.1, -0.1, 0.2)), (OV.LEFT_B, (-0.02, -1.24, 0.215), (0.085, 0.0, 0.180), 34, 11.0, (0.1, -0.1, 0.2)), (9, (0.02, -1.26, 0.205), (0.120, 0.0, 0.195), 34, 11.0, (0.15, -0.1, 0.25))], shake=lambda t: quake(t, OV.LEFT_B - 0.35, 0.0022, 0.7)); rp = Cord2(cam.c, 1.7, 0.9)
+    def fr(i):
+        t = i / FPS; p.m = ms[int(t > OV.DRAWN_B + 0.2)]; c = cam.set(t); p.rover(i); p.launcher(i, tm); p.dart(i, tm); T_ = tm(t); q = p.line(t, T_)
+        if t <= OV.GO_B: B = p.base(t); tail = (B @ np.r_[(raw.dart(T_) @ [163.5, 1.5, -3.0, 1])[:3], 1])[:3] * 1000 if t > OV.DRAWN_B + 0.2 else q[-1]; u = np.linspace(0, 1, len(q) - 10)[:, None]; q[10:] = q[10] * (1 - u) + tail * u          # tight between drum and dart until the hook lets go
+        lip = q[33].copy(); q = F.clean_rope(q, 0.02); k = int(np.linalg.norm(q - lip, axis=1).argmin()); u = up(t, OV.LEFT_B - 0.3, 9.0, lin)
+        if t > OV.GO_B and u > 0 and len(q) > k + 2:
+            a, b = lip, q[-1]; L_ = np.linalg.norm(b - a); w0 = up(L_, 8.0, 90.0); n = np.linspace(0, 1, 160)[:, None]; d = (b - a) / max(L_, 1e-3); y = np.array([0, 1.0, 0]); z = np.cross(d, y); w = (np.sin(np.pi * n) ** 0.9) * min(15.0 / TL.BIG, 0.075 * L_) * w0; ph = 2 * np.pi * n * max(L_ / (58.0 / TL.BIG), 1.2) - 9.0 * u; q = np.vstack([q[:k], a + (b - a) * n - np.array([0, 0, 1.0]) * 0.05 * L_ * w0 * 4 * n * (1 - n) + w * np.sin(ph) * z + w * 0.9 * np.cos(ph) * y + w * 0.55 * np.sin(ph) * d])
+        rp.set(q, lip, cam=c.location)
+    def marks(i): t = i / FPS; B = p.base(t); X = raw.dart(tm(t)); return dict(dart=tuple((B @ X @ [80, 0, 0, 1])[:3]), spring=tuple((B @ [90, 80, 170, 1])[:3]))
+    fr.marks = marks; return fr
+
+
+@shot("ea7b_pull", spp=8, noise=0.05, ev=0.45)
+def ea7b_pull(o):
+    d = ClimbB(); p = Place([(DigInB(), 8.0), (d, 10.0)], dart=False, small=True); m = p.m; e = m.ev; g = np.linspace(e["rover0"], e["rover1"], 4000); gx = np.array([m.joints(q)["rover"] for q in g]) / 1000 / TL.BIG; early = F.tmap([(0, e["tow0"] + 0.5), (OV.TAUT_B, e["taut"]), (OV.LOOSE_B, e["tension40"])])
+    def tm(t): return early(t) if t < OV.LOOSE_B else float(np.interp(max(d.way(t) - d.way(OV.LOOSE_B), 0), gx, g))
+    tie = EDGE + (np.array([4.794, 0.174, 0.0]) - EDGE) / TL.BIG; tie[2] = 0.014; fl = ground(p.f, 0.2, 3.0, -0.5, 0.6, 0.012); cam = Cam([(0, (0.36, -1.30, 0.36), (0.26, 0.0, 0.150), 31, 11.0, (0.12, -0.1, 0.15)), (OV.TAUT_B, (0.32, -1.24, 0.33), (0.22, 0.0, 0.150), 31, 11.0, (0.10, -0.2, 0.10)), (OV.LOOSE_B, (0.25, -1.06, 0.25), (0.13, 0.0, 0.145), 31, 11.0, (0.10, -0.2, 0.08)), (5.6, (0.28, -1.05, 0.24), (0.17, 0.0, 0.145), 31, 11.0, (0.2, -0.2, 0.08)), (9.0, (0.62, -1.16, 0.25), (0.54, 0.0, 0.150), 31, 11.0, (0.6, -0.2, 0.08)), (10, (0.66, -1.17, 0.25), (0.58, 0.0, 0.150), 31, 11.0, (0.65, -0.2, 0.08))]); rp = Cord2(cam.c, 1.8, 0.85); G_ = []; quick()
+    for sd in (-1, 1): G_ += [gust((AX[2] - 0.075, sd * TY, 0.0), (-0.8, 0, 0.7), 0.44, 0.3, 1100, OV.HELP_B + 0.1, 2.8, 0.0026, 61 + sd, g_=GB, lo=0.0006), gust((AX[0] - 0.075, sd * TY, -0.01), (-0.8, 0.2 * sd, 0.8), 0.36, 0.3, 600, OV.HELP_B + 0.1, 2.4, 0.0024, 66 + sd, g_=GB, lo=0.0006), gust((AX[0] + 0.16, sd * TY, 0.012), (0.5, 0.1 * sd, 0.5), 0.24, 0.5, 420, OV.LOOSE_B + 0.6, 1.8, 0.0028, 71 + sd, 0.025, g_=GB, lo=0.0006)]
+    cl = Clods("flying", G_)
+    def line(t):
+        q = p.line(t, tm(t)); lip = q[33].copy(); a = lip / 1000; L0 = np.linalg.norm(tie - a); sl = 0.085 * (1 - up(t, 0, OV.TAUT_B, lambda u: lin(u) ** 0.8)) ** 1.5; n = 90; h = hang(a, tie, L0 * (1 + sl), n, lambda x, y: fl(np.clip(x, 0.2, 3.0), np.clip(y, -0.5, 0.6)) + 0.0045); u = np.linspace(0, 1, n); shiver = 0.0017 * up(t, OV.TAUT_B - 0.1, OV.TAUT_B + 0.2) * (1 - 0.75 * up(t, OV.LOOSE_B, OV.LOOSE_B + 1)); h[:, 2] += shiver * np.sin(np.pi * u * 5) * math.sin(97 * t) + (0.008 * math.exp(-3.2 * max(t - OV.TAUT_B, 0)) * math.sin(41 * (t - OV.TAUT_B)) * np.sin(np.pi * u) if t > OV.TAUT_B else 0); return np.vstack([q[:33], h * 1000]), lip
+    def fr(i): t = i / FPS; p.rover(i); p.soil.set(t); p.launcher(i, tm); cam.set(t); q, lip = line(t); rp.set(F.clean_rope(q, 0.02), lip); cl.set(t)
+    fr.marks = lambda i: dict(lip=tuple(line(i / FPS)[1] / 1000)); return fr

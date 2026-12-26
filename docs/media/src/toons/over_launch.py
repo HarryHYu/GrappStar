@@ -2,12 +2,16 @@
 import math
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
-SHOTS = ["ea1_stuck", "ea2_aim", "ea3_shot", "ea7_pull", "ea9_home"]
+SHOTS = ["ea1b_stuck", "ea3b_shot", "ea7b_pull", "ea1_stuck", "ea2_aim", "ea3_shot", "ea7_pull", "ea9_home"]
 # ------------------------------------------------------------------ times (seconds in the shot)
 BURSTS = ((2.75, 3.60, 1.15), (4.00, 5.00, 1.50), (5.35, 6.50, 1.80)); SIGH = 7.05                    # ea1: full throttle from, to, turns of the wheels; it sags
 TAP, LINE0, LINE1, CHECK0, CHECK1, CUT2, NOD = 1.45, 1.95, 2.85, 3.05, 4.55, 5.70, 6.35                # ea2: finger touches, line grows, strip is checked, cut to outside, camera nods
 DRAWN, CUT3, GO, LEFT = 3.95, 4.45, 5.25, 7.15                                                       # ea3: springs long, cut, hook lets go, dart leaves the rail
 TAUT, HELP, LOOSE = 2.10, 3.10, 4.20; ROLL = ((5.2, 0.075), (6.4, 0.235), (7.6, 0.455), (8.7, 0.655), (9.35, 0.720), (10.0, 0.720))      # ea7: line tight, wheels start, breaks loose; how far it has rolled
+# second version (SHOTLIST2.md): slower, heavier
+BURSTS_B = ((3.05, 4.00, 0.95), (4.30, 5.40, 1.25), (5.65, 6.75, 1.45)); SIGH_B = 7.05
+DRAWN_B, GO_B, LEFT_B = 3.60, 5.45, 7.15
+TAUT_B, HELP_B, LOOSE_B = 1.90, 2.70, 4.10; ROLL_B = ((5.4, 0.070), (6.6, 0.205), (7.8, 0.400), (8.9, 0.585), (9.6, 0.660), (10.0, 0.660))
 CLICK = 5.55                                                                                        # ea9
 ROWS, COLS, LINE = 13, 3, 24
 
@@ -134,3 +138,22 @@ def ea7_pull(t, im, m):
 
 
 def ea9_home(t, im, m): return text(im, "Ready for the next one.", 0.045, 0.105, 62, seen(t, 4.35, 7.0))
+
+
+# ------------------------------------------------------------------ second version
+def ea1b_stuck(t, im, m): return text(im, "First it has to work here.", 0.045, 0.105, 62, seen(t, 0.5, 4.4))
+
+
+def ea3b_shot(t, im, m):
+    im = text(im, "Springs: 14.8 J, like\na cricket ball at 50 km/h", 0.045, 0.135, 54, seen(t, 1.4, 4.9)); return text(im, "7.2 m/s (26 km/h)", 0.045, 0.105, 62, seen(t, LEFT_B - 0.35, 9.3))
+
+
+def pull_b(t):
+    """kg on the line in ea7b"""
+    s = lambda a, b: (lambda u: u * u * (3 - 2 * u))(min(max((t - a) / (b - a), 0), 1)); k = 4.0 * (0.22 * s(TAUT_B - 0.25, TAUT_B + 0.35) + 0.78 * s(TAUT_B + 0.3, LOOSE_B)) - 0.9 * s(LOOSE_B + 0.2, LOOSE_B + 1.2) + 0.6 * s(5.6, 6.4) - 1.9 * s(7.1, 8.8) - 1.1 * s(9.1, 9.8); return max(k + (0.05 * math.sin(9 * t) if TAUT_B < t < 9 else 0), 0) if t > TAUT_B - 0.25 else 0.0
+
+
+def ea7b_pull(t, im, m):
+    im = text(im, "Pull: up to 4 kg, by our sums", 0.045, 0.105, 54, seen(t, TAUT_B - 0.2, 6.2)); im = text(im, "Wheels help.", 0.045, 0.105, 58, seen(t, 6.6, 9.4)); a = ease((t - TAUT_B + 0.35) / 0.3) * ease((9.75 - t) / 0.3); k = pull_b(t); im = text(im, "%.1f kg" % k, 0.955, 0.105, 76, a, "rm")
+    def bar(d, q): x0, x1, y = 1920 * 0.955 - 300, 1920 * 0.955, 1080 * 0.172; d.rounded_rectangle([x0 * q, y * q, x1 * q, (y + 16) * q], 8 * q, fill=(18, 20, 24, 170)); d.rounded_rectangle([x0 * q, y * q, (x0 + max(16, 300 * min(k / 4.2, 1))) * q, (y + 16) * q], 8 * q, fill=(255, 122, 26, 255))
+    return layer(im, bar, a) if a > 0.01 else im

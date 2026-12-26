@@ -1,7 +1,7 @@
 """Puts the project film together. Needs no Blender.
   python join.py fetch                  brings the finished parts of all helpers (branches film/*) into docs/media/film/parts/toons
   python join.py have                   which pictures of which shot are there, which are missing
-  python join.py rough OUT.mp4 [SOUND]  the whole film out of the small previews; a shot that is not there yet is a grey card with its name
+  python join.py rough OUT.mp4 [SOUND]  the whole film small: finished shots, else their previews; a shot that is not there yet is a grey card with its name
   python join.py shot ID [..]           full HD: parts -> writing on it -> OUT/ID.mp4
   python join.py cut OUT.mp4 [SOUND]    full HD: all shots one after the other, eye flights blended, sound under it"""
 import os, sys, glob, json, re, subprocess
@@ -35,8 +35,8 @@ def spans(q):
     return ", ".join(f"{a}-{b}" for a, b in r)
 
 
-def read(p, w=1920, h=1080):
-    f = subprocess.Popen(FF[:-1] + ["-i", p, "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], stdout=subprocess.PIPE)
+def read(p, w=1920, h=1080, small=False):
+    f = subprocess.Popen(FF[:-1] + ["-i", p] + (["-vf", f"scale={w}:{h}:flags=area"] if small else []) + ["-f", "rawvideo", "-pix_fmt", "rgb24", "-"], stdout=subprocess.PIPE)
     try:
         while True:
             b = f.stdout.read(w * h * 3)
@@ -100,13 +100,14 @@ def finish(out, sound):
 def rough(out, sound=None, w=640, h=360):
     v = write(out + ".v.mp4", w, h, 22, "veryfast"); f = ImageFont.truetype(FONT, 22); s = ImageFont.truetype(FONT, 12); last = None; eye = {b: a for a, b in EYES}
     for k, sec in TL.ORDER:
-        p = os.path.join(PARTS, f"preview_{k}.mp4"); N = TL.pictures(k); q = [np.asarray(x) for x in read(p, w, h)] if os.path.exists(p) else []
+        p = os.path.join(PARTS, f"preview_{k}.mp4"); d = os.path.join(OUT, k + ".mp4"); N = TL.pictures(k); q = [np.array(x) for x in read(d, w, h, True)] if os.path.exists(d) else []; done = len(q) == N      # the finished shot, or else its preview
+        if not done: q = [np.array(x) for x in read(p, w, h)] if os.path.exists(p) else []
         if not q: im = Image.new("RGB", (w, h), (70, 70, 74)); ImageDraw.Draw(im).text((w / 2, h / 2), k + "  is not there yet", font=f, anchor="mm", fill=(230, 230, 230)); q = [np.asarray(im)]
         q = (q + [q[-1]] * N)[:N]
         for i, x in enumerate(q):
             if k in eye and last is not None and i < 2 * HALF: u = (i + 1) / (2 * HALF + 1); x = (last * (1 - u) + x * u).astype(np.uint8)
             im = Image.fromarray(np.ascontiguousarray(x)); t = TL.start(k) + i / FPS
-            if k in NOTED: note(im)
+            if k in NOTED and not done: note(im)
             ImageDraw.Draw(im).text((w - 6, 4), "%s  %d:%04.1f" % (k, t // 60, t % 60), font=s, anchor="ra", fill=(255, 230, 90), stroke_width=1, stroke_fill=(0, 0, 0)); v.stdin.write(np.asarray(im).tobytes())
         last = q[-1].astype(float)
     v.stdin.close(); v.wait(); finish(out, sound); print(out, os.path.getsize(out) // 1000, "kB")

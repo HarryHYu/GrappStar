@@ -124,6 +124,19 @@ def sees(t, im, marks):
 
 
 # ------------------------------------------------------------------ 3 and 4: from the side
+PUFF = 15.42                                                       # the nose meets the slope (HITS in film_pulse.py)
+
+
+def haze(t, im, M):
+    """a little dust, low over the soil, where the dart goes in; gone before the shot ends"""
+    a = (t - PUFF) / 0.52
+    if not 0 < a < 1 or "D0_0" not in M: return im
+    W, H = im.size; k = H / 1080; mid = lambda j: np.mean([(M[f"D{j}_{q}"][0] * W, M[f"D{j}_{q}"][1] * H) for q in range(10)], 0); c = mid(0) * 0.62 + mid(2) * 0.38; r = np.random.default_rng(8); m = Image.new("L", im.size, 0); d = ImageDraw.Draw(m); go = 1 - (1 - a) ** 2.4
+    for _ in range(26):
+        w = r.uniform(0, 6.283); f = r.uniform(0.25, 1.0); s = k * (16 + 40 * go) * r.uniform(0.6, 1.2); x, y = c[0] + math.cos(w) * f * 150 * k * go, c[1] + math.sin(w) * f * 30 * k * go - r.uniform(0.1, 1.0) * 80 * k * go; d.ellipse((x - s, y - 0.72 * s, x + s, y + 0.72 * s), fill=int(r.uniform(140, 255)))
+    m = m.filter(ImageFilter.GaussianBlur(13 * k)); f = 0.70 * min(1.0, a / 0.10) * (1 - soft((a - 0.25) / 0.75)); return Image.composite(Image.new("RGB", im.size, (196, 162, 126)), im.convert("RGB"), m.point([int(v * f) for v in range(256)]))
+
+
 def pulls(t, im, M):
     W, H = im.size; k = H / 1080; D = data(); at = lambda q: (M[q][0] * W, M[q][1] * H); L, d = layer(im); n = sum(t >= h for h in HIT); now = D["clock"][min(int(round(t * 24)), len(D["clock"]) - 1)]; T = D["T"]; a0 = soft((t - 7.15) / 0.3); ok = lambda q: q in M and M[q][2] > 0.05
     ring = lambda j: [at(f"R{j}_{q}") for q in range(36) if ok(f"R{j}_{q}")]; way = lambda j, t0: [at(f"W{j}_{q}") for q in range(97) if q / 96 * T[j] >= t0 and ok(f"W{j}_{q}")]; fade = 1 - soft((t - 14.6) / 0.8)
@@ -150,7 +163,7 @@ def pulls(t, im, M):
 
 
 def brake(u): return 1 - (1 - min(max(u, 0), 1)) ** 2
-def ea4b_flight(t, im, marks): t += 1e-6; return feels(t, im, marks) if t < CUT1 else sees(t, im, marks) if t < CUT2 else pulls(t, im, marks)
+def ea4b_flight(t, im, marks): t += 1e-6; return feels(t, im, marks) if t < CUT1 else sees(t, im, marks) if t < CUT2 else haze(t, pulls(t, im, marks), marks)
 def got_up(im, a):
     """goes on over the cut into ea6, so that there is time to read it"""
     return text(text(im, 0.5, 0.835, "1,409 of 1,410 simulated landings got up again.", 58, a, "ms"), 0.5, 0.890, "on flat ground", 38, a, "ms", bold=False)

@@ -53,14 +53,14 @@ def water():
         n = N("ShaderNodeMath"); n.operation = op; n.use_clamp = clamp
         for i, q in enumerate(a): L(q, n.inputs[i]) if hasattr(q, "links") else setattr(n.inputs[i], "default_value", q)
         return n.outputs[0]
-    def noise(sc, det, speed, stretch=None):
-        n = N("ShaderNodeTexNoise"); n.noise_dimensions = "4D"; n.inputs["Scale"].default_value = sc; n.inputs["Detail"].default_value = det; L(ma("MULTIPLY", t, speed), n.inputs["W"]); L(pos, n.inputs["Vector"]); return n.outputs[0]
+    def noise(sc, det, speed, drift=0.0):                                   # speed counts in own time of the noise (Blender multiplies it by the scale); drift: the ripples run with the wind (m/s), so that neighbouring pictures fit together and nothing shimmers
+        n = N("ShaderNodeTexNoise"); n.noise_dimensions = "4D"; n.inputs["Scale"].default_value = sc; n.inputs["Detail"].default_value = det; L(ma("MULTIPLY", t, speed / sc), n.inputs["W"]); c = N("ShaderNodeCombineXYZ"); L(ma("MULTIPLY", t, 0.9 * drift), c.inputs[0]); L(ma("MULTIPLY", t, 0.42 * drift), c.inputs[1]); v = N("ShaderNodeVectorMath"); L(pos, v.inputs[0]); L(c.outputs[0], v.inputs[1]); L(v.outputs[0], n.inputs["Vector"]); return n.outputs[0]
     t = N("ShaderNodeValue").outputs[0]; pos = N("ShaderNodeNewGeometry").outputs["Position"]; sp = N("ShaderNodeSeparateXYZ"); L(pos, sp.inputs[0]); mr = N("ShaderNodeMapRange"); mr.inputs["From Min"].default_value = -0.09; mr.inputs["From Max"].default_value = 0.14; L(sp.outputs["Z"], mr.inputs["Value"])
     def mix_(f, a, c):
         x = N("ShaderNodeMix"); x.data_type = "RGBA"; i = [q for q in x.inputs if q.type == "RGBA"]; L(f, x.inputs[0]); [L(q, j) if hasattr(q, "links") else setattr(j, "default_value", (*q, 1)) for q, j in ((a, i[0]), (c, i[1]))]; return [q for q in x.outputs if q.type == "RGBA"][0]
-    col = mix_(mr.outputs[0], (0.004, 0.045, 0.075), (0.03, 0.26, 0.30)); a = N("ShaderNodeAttribute"); a.attribute_name = "foam"; fo = a.outputs["Fac"]; br = noise(7.0, 4.0, 0.5); fm = ma("MULTIPLY", ma("SUBTRACT", ma("ADD", fo, br), 0.86), 6.0, clamp=True)
+    col = mix_(mr.outputs[0], (0.004, 0.045, 0.075), (0.03, 0.26, 0.30)); a = N("ShaderNodeAttribute"); a.attribute_name = "foam"; fo = a.outputs["Fac"]; br = noise(7.0, 3.0, 0.5); fm = ma("MULTIPLY", ma("SUBTRACT", ma("ADD", fo, br), 0.86), 6.0, clamp=True)
     L(mix_(fm, col, (0.86, 0.93, 0.95)), b.inputs["Base Color"]); L(ma("ADD", 0.06, ma("MULTIPLY", fm, 0.6)), b.inputs["Roughness"]); b.inputs["IOR"].default_value = 1.33
-    hgt = ma("ADD", ma("MULTIPLY", noise(8.0, 4.0, 1.1), 1.0), ma("MULTIPLY", noise(1.3, 3.0, 0.5), 3.2)); bp = N("ShaderNodeBump"); bp.inputs["Strength"].default_value = 0.24; bp.inputs["Distance"].default_value = 0.05; L(hgt, bp.inputs["Height"]); L(bp.outputs[0], b.inputs["Normal"]); return m
+    hgt = ma("ADD", ma("MULTIPLY", noise(8.0, 3.0, 0.20, 0.07), 1.0), ma("MULTIPLY", noise(1.3, 3.0, 0.20, 0.12), 3.2)); bp = N("ShaderNodeBump"); bp.inputs["Strength"].default_value = 0.24; bp.inputs["Distance"].default_value = 0.05; L(hgt, bp.inputs["Height"]); L(bp.outputs[0], b.inputs["Normal"]); return m
 
 
 # ================================================================== the boat with a living sail
@@ -135,6 +135,13 @@ class Man(Actor):
                 for v in o.data.vertices:
                     q = M @ v.co
                     if q.z < 0.02: u = (0.02 - q.z) / 0.22; q += w * u * u + Vector((q.x, q.y, 0)) * 0.10 * u * u; v.co = Mi @ q
+        if s.outfit == "farmer":                                           # his hair is an open shell: close it towards the face, or one looks into the dark inside
+            v, f = [], []
+            for sg in (1, -1):
+                o = len(v)
+                for r, z in ((0.247, 0.225), (0.252, 0.32), (0.236, 0.42), (0.165, 0.505), (0.05, 0.545)): y = 0.225 * math.sqrt(max(1 - (0.050 / 0.232) ** 2 - ((z - 0.265) / 0.262) ** 2, 0)); v += [(r * math.cos(math.radians(78)), sg * r * math.sin(math.radians(78)) * 0.97, z), (0.050, sg * y * 0.96, min(z, 0.52))]
+                f += [(o + 2 * j, o + 2 * j + 1, o + 2 * j + 3, o + 2 * j + 2) for j in range(4)]
+            k.add(v, f, hair, H)
         return s
 
 

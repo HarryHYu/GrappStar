@@ -317,6 +317,14 @@ def tuck(k, C=None):
         if far.any(): w[far] *= (0.350 / r[far])[:, None]; I = np.linalg.inv(M); o.data.vertices.foreach_set("co", (w @ I[:3, :3].T + I[:3, 3]).ravel()); o.data.update()
 
 
+def dodge(P, q):
+    """as he bends for the anchor the rope he pulls up goes round the helmet, not through it and his face. Only what is drawn: the rope itself, and so mo2 and mo3, stay as they were"""
+    u = up(q, 9.13, 9.20) * (1 - up(q, 9.55, 9.70))
+    if not u: return P
+    pp = pose(q, False); c = np.array(root(q) @ T(*pp["hip"]) @ R("Z", pp["lean"][2]) @ R("Y", pp["lean"][1]) @ R("X", pp["lean"][0]) @ T(0, 0, 0.54) @ R("Z", pp["head"][2]) @ R("Y", pp["head"][1]) @ R("X", pp["head"][0]) @ Vector((0, 0, 0.265)))
+    d = P - c; l = np.maximum(np.linalg.norm(d, axis=1), 1e-9); Q = P.copy(); k = l < 0.37 * G3 + 0.020; Q[k] = c + d[k] / l[k, None] * (0.37 * G3 + 0.020); return P + (Q - P) * u
+
+
 def cord2(name, pts, i, before, after, r=0.0052, col="#f5b400"):
     """rope for this picture, with blur: shape half a picture before and after"""
     pts, before, after = round_(pts), round_(before), round_(after); drop(name); k = K.rope(pts, r, col, 8, name, 0); o = k.parts[0]; o.data.shade_smooth()

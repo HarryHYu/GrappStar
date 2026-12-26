@@ -319,21 +319,41 @@ Made by `python audio.py events` out of cues.json. The time is the hit itself, o
 | ea4b_flight | 12.10 | 3:39.60 | 5270 | MUSIC mission, last bar line at 223.50 s |
 | ea4b_flight | 12.25 | 3:39.75 | 5274 | chosen |
 | ea4b_flight | 13.00 | 3:40.50 | 5292 | flight, 2.42 s long |
-| ea4b_flight | 15.42 | 3:42.92 | 5350 | loose |
-| ea5b_flip | 0.00 | 3:43.50 | 5364 | wobble, 0.50 s long |
-| ea5b_flip | 1.25 | 3:44.75 | 5394 | flop |
-| ea5b_flip | 1.25 | 3:44.75 | 5394 | whoosh, 0.40 s long |
-| ea5b_flip | 1.27 | 3:44.77 | 5394 | soil, 0.40 s long |
-| ea5b_flip | 2.00 | 3:45.50 | 5412 | SILENCE until 226.40 s: on its back, ashamed |
-| ea5b_flip | 3.00 | 3:46.50 | 5436 | heavy, 1.86 s long |
-| ea5b_flip | 3.15 | 3:46.65 | 5440 | soil, 1.57 s long |
-| ea5b_flip | 3.30 | 3:46.80 | 5443 | spring_creak, 1.42 s long |
-| ea5b_flip | 4.72 | 3:48.22 | 5477 | whoosh, 0.90 s long |
-| ea5b_flip | 5.20 | 3:48.70 | 5489 | MUSIC piano, last bar line at 231.50 s |
-| ea5b_flip | 5.20 | 3:48.70 | 5489 | flop |
-| ea5b_flip | 5.22 | 3:48.72 | 5489 | soil, 0.40 s long |
-| ea5b_flip | 5.42 | 3:48.92 | 5494 | servo, 0.83 s long |
-| ea5b_flip | 6.25 | 3:49.75 | 5514 | click |
+| ea4b_flight | 15.42 | 3:42.92 | 5350 | skip |
+| ea5b_flip | 0.68 | 3:44.18 | 5380 | whoosh, 0.60 s long |
+| ea5b_flip | 0.71 | 3:44.21 | 5381 | tumble |
+| ea5b_flip | 0.97 | 3:44.47 | 5387 | tumble |
+| ea5b_flip | 0.99 | 3:44.49 | 5388 | soil, 0.30 s long |
+| ea5b_flip | 1.19 | 3:44.69 | 5393 | tumble |
+| ea5b_flip | 1.45 | 3:44.95 | 5399 | tumble |
+| ea5b_flip | 1.52 | 3:45.02 | 5400 | tumble |
+| ea5b_flip | 1.64 | 3:45.14 | 5403 | tumble |
+| ea5b_flip | 1.76 | 3:45.26 | 5406 | tumble |
+| ea5b_flip | 1.86 | 3:45.36 | 5409 | tumble |
+| ea5b_flip | 1.98 | 3:45.48 | 5412 | SILENCE until 225.90 s: on its back, ashamed |
+| ea5b_flip | 2.45 | 3:45.95 | 5423 | heavy, 1.15 s long |
+| ea5b_flip | 2.55 | 3:46.05 | 5425 | soil, 1.05 s long |
+| ea5b_flip | 2.65 | 3:46.15 | 5428 | spring_creak, 0.95 s long |
+| ea5b_flip | 3.60 | 3:47.10 | 5450 | legwhirr, 1.30 s long |
+| ea5b_flip | 3.73 | 3:47.23 | 5454 | tumble |
+| ea5b_flip | 3.73 | 3:47.23 | 5454 | whoosh, 0.30 s long |
+| ea5b_flip | 3.77 | 3:47.27 | 5454 | tumble |
+| ea5b_flip | 3.89 | 3:47.39 | 5457 | rock, 1.41 s long |
+| ea5b_flip | 3.89 | 3:47.39 | 5457 | tumble |
+| ea5b_flip | 4.01 | 3:47.51 | 5460 | tumble |
+| ea5b_flip | 4.17 | 3:47.67 | 5464 | tumble |
+| ea5b_flip | 4.25 | 3:47.75 | 5466 | tumble |
+| ea5b_flip | 4.48 | 3:47.98 | 5472 | tumble |
+| ea5b_flip | 4.92 | 3:48.42 | 5482 | tumble |
+| ea5b_flip | 5.00 | 3:48.50 | 5484 | servo, 0.88 s long |
+| ea5b_flip | 5.24 | 3:48.74 | 5490 | tumble |
+| ea5b_flip | 5.88 | 3:49.38 | 5505 | click |
+| ea5b_flip | 5.97 | 3:49.47 | 5507 | legwhirr, 0.73 s long |
+| ea5b_flip | 5.97 | 3:49.47 | 5507 | servo, 0.73 s long |
+| ea5b_flip | 6.60 | 3:50.10 | 5522 | MUSIC piano, last bar line at 231.50 s |
+| ea5b_flip | 6.60 | 3:50.10 | 5522 | tumble |
+| ea5b_flip | 6.80 | 3:50.30 | 5527 | servo, 0.42 s long |
+| ea5b_flip | 7.22 | 3:50.72 | 5537 | click |
 | ea6_drill | 0.35 | 3:51.85 | 5564 | slab, 1.20 s long |
 | ea6_drill | 1.00 | 3:52.50 | 5580 | MUSIC mission, last bar line at 247.48 s |
 | ea6_drill | 1.70 | 3:53.20 | 5597 | legwhirr, 1.05 s long |
@@ -507,11 +527,13 @@ Made by `python audio.py events` out of cues.json. The time is the hit itself, o
 | en4b_anchor | 6.40 | 5:29.40 | 7906 | man: hm |
 | en4b_anchor | 7.10 | 5:30.10 | 7922 | man: gasp |
 | en4b_anchor | 7.42 | 5:30.42 | 7930 | man: noo_cut |
+| en4b_anchor | 7.45 | 5:30.45 | 7931 | coming, 0.55 s long |
 | en4b_anchor | 8.00 | 5:31.00 | 7944 | SILENCE until 331.07 s: time stands still before the blow |
 | en4b_anchor | 8.08 | 5:31.08 | 7946 | blow |
+| en4b_anchor | 8.08 | 5:31.08 | 7946 | clonk |
 | en4b_anchor | 8.12 | 5:31.12 | 7947 | man: noo_slow |
 | en4b_anchor | 8.54 | 5:31.54 | 7957 | man: scream_past |
-| en4b_anchor | 8.71 | 5:31.71 | 7961 | past |
+| en4b_anchor | 8.79 | 5:31.79 | 7963 | past |
 | en4b_anchor | 9.15 | 5:32.15 | 7972 | bell |
 | en4b_anchor | 10.40 | 5:33.40 | 8002 | SILENCE until 334.00 s: black |
 | en3_card | 0.00 | 5:34.00 | 8016 | MUSIC shanty, last bar line at 339.60 s |

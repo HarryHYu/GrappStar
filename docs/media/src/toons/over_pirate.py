@@ -13,7 +13,7 @@ def line(im, t, text, a, b, x, y, size=0.060):
 
 def pi1b_stuck(t, im, m): return line(line(im, t, "Same problem,\nno wind.", 0.55, 2.45, 0.815, 0.20), t, "Sailors have\na trick for that.", 3.60, 9.0, 0.815, 0.20)
 def pi3_pull(t, im, m): return line(im, t, "It's called kedging.", 2.05, 4.30, 0.800, 0.20)
-def ca1_cart(t, im, m): return line(line(im, t, "Works on land too.", 2.75, 5.70, 0.740, 0.13), t, "Mostly.", 9.05, 10.45, 0.740, 0.13)
+def ca1_cart(t, im, m): return line(line(im, t, "Does it work on land?", 2.75, 5.70, 0.740, 0.13), t, "Mostly.", 9.05, 10.45, 0.740, 0.13)
 
 
 # his voice: second, how long, what (the mouth in the picture moves with it)

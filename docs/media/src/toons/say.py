@@ -2,17 +2,16 @@
 (shot, second within the shot at which the line starts, seconds it may last, words). Empty places are on purpose: the pictures speak there."""
 import timeline as TL
 SAY = [
- ("sp1_wake", 0.9, 3.8, "Mars, 2004. A robot called Spirit opens its eyes."),
- ("sp2_made", 0.3, 4.4, "Years of work."),
- ("sp2_made", 6.2, 2.8, "About a billion dollars, for two rovers."),
- ("sp3_happy", 0.4, 3.0, "It was built to last three months."),
- ("sp3_happy", 5.4, 3.0, "Five years later, it was still going."),
- ("sp4_stuck", 1.6, 2.4, "Then it drove into soft sand."),
- ("sp5_alone", 0.8, 2.2, "NASA tried for months."),
- ("sp5_alone", 3.75, 2.45, "It moved thirty four centimetres."),
- ("sp5_alone", 6.35, 3.65, "Then winter came."),
- ("sp7_still", 0.6, 4.5, "It's still up there."),
- ("sp7_still", 6.0, 3.0, "So how do you pull yourself out?"),
+ ("sp2b_made", 0.25, 1.4, "Years of work."),
+ ("sp2b_made", 1.75, 2.9, "About a billion dollars, for two rovers."),
+ ("sp1b_wake", 0.45, 4.85, "Mars, 2004. A robot called Spirit opens its eyes."),
+ ("sp3b_happy", 0.25, 2.7, "It was built to last three months."),
+ ("sp3b_happy", 3.0, 2.7, "Five years later, it was still going."),
+ ("sp4b_stuck", 0.7, 3.0, "Then it drove into soft sand."),
+ ("sp5b_alone", 0.15, 1.95, "NASA tried for months."),
+ ("sp5b_alone", 2.3, 2.4, "It moved thirty four centimetres."),
+ ("sp7b_still", 0.55, 1.6, "It's still up there."),
+ ("sp7b_still", 2.2, 2.7, "So how do you pull yourself out?"),
  ("pi1b_stuck", 2.9, 2.5, "Sailors have a trick."),
  ("pi3_pull", 0.6, 3.8, "Anchor out ahead, pull yourself along. It's called kedging."),
  ("ca1_cart", 2.6, 3.0, "Does it work on land?"),
@@ -34,6 +33,8 @@ SAY = [
  ("mo5b_far", 0.8, 6.0, "And on the Moon, with one sixth of the gravity, up to thirty two metres."),
  ("en1_size", 5.4, 2.4, "It's far too weak for Spirit."),
  ("en1_size", 8.2, 2.2, "Bigger rovers need bigger anchors."),
+ ("en5_uses", 0.25, 2.75, "It could do more than get unstuck."),
+ ("en5_uses", 3.0, 3.95, "Down into craters, up hills, or pull out a friend."),
 ]
 
 

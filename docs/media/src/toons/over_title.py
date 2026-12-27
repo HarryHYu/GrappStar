@@ -21,5 +21,5 @@ def bu4_title(t, im, m):
     f = font(SMALL * H); mask = Image.new("L", im.size, 0); d = ImageDraw.Draw(mask)
     for k in k_:
         w = WORDS[k][1:]; x = COL_X * W + (0.30 + AFTER[WORDS[k][0]] / 2) * 0.84 * CAP * H + 0.016 * H; y = (COL_Y + ROW * k + CAP) * H; u = out((t - lands(k)) / 0.26); n = d.textlength(w, font=f)
-        one = Image.new("L", im.size, 0); ImageDraw.Draw(one).text((x - (1 - u) * 0.05 * H, y), w, font=f, fill=255, anchor="ls"); cut = Image.new("L", im.size, 0); ImageDraw.Draw(cut).rectangle((x - 0.004 * H, 0, x + (n + 0.02 * H) * u, H), fill=255); mask.paste(255, (0, 0), Image.composite(one, Image.new("L", im.size, 0), cut))
+        one = Image.new("L", im.size, 0); ImageDraw.Draw(one).text((x, y), w, font=f, fill=255, anchor="ls"); cut = Image.new("L", im.size, 0); ImageDraw.Draw(cut).rectangle((x - 0.004 * H, 0, x + (n + 0.02 * H) * u, H), fill=255); mask.paste(255, (0, 0), Image.composite(one, Image.new("L", im.size, 0), cut))
     dark = mask.filter(ImageFilter.GaussianBlur(0.012 * H)).point(lambda q: min(255, int(q * 1.5))); im = Image.composite(Image.new("RGB", im.size, (4, 5, 7)), im, dark.point(lambda q: int(q * 0.80))); return Image.composite(Image.new("RGB", im.size, (240, 243, 248)), im, mask)

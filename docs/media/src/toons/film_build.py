@@ -9,6 +9,7 @@ from film import shot
 import film, timeline as TL, scenes as Q, worlds as W, shots as SH, films as FI, gs_models as D, gs_mats as G, build_plan as BP, outside2 as O2
 B1, B2 = 0.0, TL.SEC["bu1b_dart"]; B3 = B2 + TL.SEC["bu2b_launcher"]; END = B3 + TL.SEC["bu3b_drop"]; V3 = lambda *a: np.array(a, float)
 BIG = TL.BIG; SZ = 1 / BIG; PIV = V3(W.ROVER[0] + O2.FRONT / 1000, 0.0, W.ROVER[1] + O2.LIFT / 1000)      # front edge of the deck, middle, top of the deck (m, among ground and rover)
+DROP = 1.5                                                              # clock of the drop of the song
 def world(p): return PIV + (np.array(p, float) - PIV) * SZ              # place on the machine -> place among ground and rover
 def own(p): return PIV + (np.array(p, float) - PIV) * BIG               # the other way round
 SIZE = Matrix.Translation(Vector(PIV)) @ Matrix.Diagonal((SZ, SZ, SZ, 1)) @ Matrix.Translation(-Vector(PIV))

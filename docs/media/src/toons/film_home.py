@@ -150,7 +150,7 @@ def ea9b_home(o):
     f = O2.Way(3, near=(0.5, 0.42), heaps=heaps_, flat=[(-0.085, 0.045, -0.013, 0.013, -0.0012, 0.03), (-0.092, -0.06, -0.02, 0.02, -0.002, 0.02)], way=way, high=0.0074); f.build(); f.crumbs(46000, R=0.62, clear=[(-0.075, 0.07, -0.016, 0.016)], track=(0.0, 0.35, 20000)); O2.nose_clods(f); O2.soft_ground(f, x0, py, x0 + 0.07, x0 - 1.55, -0.33, half=0.80, step=0.004, clods=17000, tuck=True); F._meadow2(f, 0.36, 1.6, track=(py, 0.60)); far = bpy.data.objects["farfield"].data
     for k in range(len(far.vertices) // 3): far.vertices[k].co.z = -0.08
     quick(); E.sun_sky(*SUN); R_ = float(d.P["R_OUT"]) / 1000.0; wide = lambda x: np.where(np.asarray(x) > xl, 0.0168, 0.0060 + 0.0060 * np.clip((np.asarray(x) - xe) / (xl - xe), 0, 1)); tr = O2.Trail(f, wide, 0.0002, R_, float(tail[0, 0]) + 0.05, holes=[tuple(q_) for q_ in en])
-    L, rv = F._on_rover(w, e["release0"]); Watch(L.root); rv.set(np.array([end, 0, SH.GZ]) - w.o, 420.0); d.set_dirt(0.14, 0.0, {k: 0.75 for k in ("drill_leg_L_auger", "drill_leg_R_auger")}); A = [d.root] + [d.g[k] for k in ("podL", "podR", "augL", "augR")]
+    L, rv = F._on_rover(w, e["release0"]); import film_base; film_base.dress(L); Watch(L.root); rv.set(np.array([end, 0, SH.GZ]) - w.o, 420.0); d.set_dirt(0.14, 0.0, {k: 0.75 for k in ("drill_leg_L_auger", "drill_leg_R_auger")}); A = [d.root] + [d.g[k] for k in ("podL", "podR", "augL", "augR")]
     tip = Tip(m, H)
     def pose(t, dx=0.0): J = m.joints(t); X_ = w.M(tip.dart(t)); X_[0, 3] += dx; d.pose(leg=J["dart_leg"], podL=J["dart_pod_L"], podR=J["dart_pod_R"], augL=J["dart_auger_L"], augR=J["dart_auger_R"], root=X_)
     def ride(t): J = H.joints(t); x = J.pop("rover"); L.set(J, off=w.p((x, 0, O2.LIFT)))

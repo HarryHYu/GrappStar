@@ -168,7 +168,7 @@ class Place:
     def __init__(s, drives, ahead=False, mission=None, dart=True, dirt=0.0, small=False):
         """small: second version of the film. The rover is TL.BIG times as big as launcher and dart: they, the camera post and the line are drawn 1 / BIG as large round the front edge of the deck; grass and clods get finer"""
         G.rope(col=F.CORD); s.m = mission or Mission(SPRINGS); s.f = f = E.Field(5, near=(0.60, 0.60), step=0.003, rough=0.7 if small else 1.0); f.build(); f.crumbs(42000, R=1.15, smax=0.011, stones=900, straws=600, track=(0.0, 0.42, 16000)); s.drive = drives[-1][0]; s.small = small; finer(f, 0.5) if small else None; s.soil = Soil(f, drives, drives[-1][1], 0.55 if small else 1.0); paddock(f, ahead, half=0.5 if small else 1.0); E.sun_sky(*SUN)
-        s.car = bpy.data.objects.new("car", None); D.coll("BASE").objects.link(s.car); s.L = D.Launcher(SH.DATA); s.rv = O2.Rover(); s.eye = Watch(s.L.root); s.rv.set(np.array([0, -O2.MIDY, O2.SINK]), 0.0); s.d = D.Dart(inside=True, wires=True, dirt=dirt) if dart else None
+        s.car = bpy.data.objects.new("car", None); D.coll("BASE").objects.link(s.car); s.L = D.Launcher(SH.DATA); import film_base; film_base.dress(s.L); s.rv = O2.Rover(); s.eye = Watch(s.L.root); s.rv.set(np.array([0, -O2.MIDY, O2.SINK]), 0.0); s.d = D.Dart(inside=True, wires=True, dirt=dirt) if dart else None
         s.mini = bpy.data.objects.new("mini", None); D.coll("BASE").objects.link(s.mini); s.mini.parent = s.car; s.MINI = np.eye(4)
         if small: s.MINI = np.array(T(*EDGE)) @ np.diag([1 / TL.BIG] * 3 + [1.0]) @ np.array(T(*(-EDGE)))
         s.mini.matrix_basis = Matrix(s.MINI); s.L.root.parent = s.mini; s.rv.root.parent = s.car

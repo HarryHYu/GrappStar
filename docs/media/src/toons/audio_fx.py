@@ -540,7 +540,7 @@ def man(sec, v, r, say="hm", helmet=False, long=None, **k):
     """his voice (audio_voice.py): say = which sound. On the Moon it always comes from inside his helmet"""
     import audio_voice as V
     if long: k["sec"] = long
-    x = V.VOICE[say](r, **k); x = (light_helmet if say in ("real", "whistle") else in_helmet)(np.r_[x, np.zeros(1500)]) if helmet else x
+    x = V.VOICE[say](r, **k); x = (light_helmet if say in ("real", "whistle", "whistle_ok") else in_helmet)(np.r_[x, np.zeros(1500)]) if helmet else x
     if say == "hum": e = np.sqrt(np.maximum(smooth(x ** 2, 0.09), 1e-12)); m = np.median(e[e > 0.2 * e.max()]); x = x * (m / np.maximum(e, 0.3 * m)) ** 0.85          # the bowl swallows some notes and lifts others by 10 dB; a tune needs them all
     return L.place(x, 0), 0.0
 

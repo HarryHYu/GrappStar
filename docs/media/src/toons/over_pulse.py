@@ -23,6 +23,7 @@ def dim(L, a): return L if a >= 1 else (L.putalpha(L.getchannel("A").point(lambd
 
 def planned(im, x, y, a):
     """the word planned in a thin frame; x, y: left end of its foot line (parts of the picture)"""
+    return im                                                       # the student took all these tags out (27 Dec)
     if a <= 0: return im
     W, H = im.size; k = H / 1080; L, d = layer(im); f = font(34 * k, False); b = d.textbbox((x * W, y * H), "planned", font=f, anchor="ls"); p = 11 * k; d.rounded_rectangle((b[0] - p, b[1] - p, b[2] + p, b[3] + p), 9 * k, fill=(14, 16, 18, 90), outline=(255, 255, 255, 191), width=max(1, round(2 * k))); d.text((x * W, y * H), "planned", font=f, anchor="ls", fill=(255, 255, 255, 191)); return lay(im, dim(L, a))
 

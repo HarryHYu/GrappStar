@@ -14,6 +14,10 @@ NOTE = "Computer animation. Nothing has been fired yet."; NOTED = tuple(k for k,
 FONT = "/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf"; FF = ["ffmpeg", "-hide_banner", "-loglevel", "error", "-y"]
 
 
+HELD = {"bu4_title": 206}                                                # from this picture on the last drawn one stands (punch.py moves in on it): nobody has to draw them
+drawn = lambda k: min(HELD.get(k, 10 ** 6), TL.pictures(k))
+
+
 def parts(k):
     """[(first, last, file)] of a shot, first to last; a picture that two parts hold comes from the newer file"""
     r = []
@@ -24,7 +28,7 @@ def parts(k):
 
 
 def missing(k):
-    have = {i for a, b, _ in parts(k) for i in range(a, b + 1)}; return [i for i in range(TL.pictures(k)) if i not in have]
+    have = {i for a, b, _ in parts(k) for i in range(a, b + 1)}; return [i for i in range(drawn(k)) if i not in have]
 
 
 def spans(q):
@@ -60,20 +64,22 @@ def shot(k):
     F.load_over(); miss = missing(k)
     if miss: sys.exit(f"{k}: missing {spans(miss)}")
     os.makedirs(OUT, exist_ok=True); w = write(os.path.join(OUT, k + ".mp4")); f = F.OVER.get(k); n = 0; todo = parts(k)
-    own = [max((q for q in todo if q[0] <= i <= q[1]), key=lambda q: os.path.getmtime(q[2])) for i in range(TL.pictures(k))]      # every single picture comes from the newest piece that holds it
+    own = [max((q for q in todo if q[0] <= i <= q[1]), key=lambda q: os.path.getmtime(q[2])) for i in range(drawn(k))]      # every single picture comes from the newest piece that holds it
+    def put(n, x, m):
+        im = Image.fromarray(x); t = TL.start(k) + n / FPS
+        if f: im = f(n / FPS, im, m)
+        if punch.START <= t < punch.END: im = punch.shake(im.convert("RGB"), t - punch.ZERO)              # the build jumps with the song
+        if k in NOTED: im = note(im.convert("RGB"))
+        w.stdin.write(np.asarray(im.convert("RGB")).tobytes())
     while n < len(own):
         a, b, p = own[n]; m = json.load(open(p[:-4] + ".json")) if os.path.exists(p[:-4] + ".json") else {}; n0 = n
         for j, x in enumerate(read(p)):
             if a + j != n: continue
             if n >= len(own) or own[n][2] != p: break
-            im = Image.fromarray(x)
-            if f: im = f(n / FPS, im, m.get(str(n), {}))
-            t = TL.start(k) + n / FPS
-            if punch.START <= t < punch.END: im = punch.shake(im.convert("RGB"), t - punch.ZERO)          # the build jumps with the song
-            if k in NOTED: im = note(im.convert("RGB"))
-            w.stdin.write(np.asarray(im.convert("RGB")).tobytes()); n += 1
+            last = (x, m.get(str(n), {})); put(n, *last); n += 1
         if n == n0 or (n <= b and n < len(own) and own[n][2] == p): sys.exit(f"{k}: {p} is shorter than its name says")
-    w.stdin.close(); w.wait(); print(k, n, "pictures")
+    for n in range(len(own), TL.pictures(k)): put(n, *last)
+    w.stdin.close(); w.wait(); print(k, TL.pictures(k), "pictures")
 
 
 def ends(k):

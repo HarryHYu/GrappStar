@@ -1,9 +1,9 @@
-"""bu0c_rise: before the build. One eye flight without a cut from the lonely rover (worlds.HAND, at rest) to the first close-up of the build, while the song winds up. The empty black body of the dart comes out of the sky: a dot like a star that flashes on the song's
-first three hits, turns slowly, comes nearer, in every second bigger by the same factor, round a bow in front of the eye, and stands dead still on the drop. No other part is there. The clock is that of film_build.py (DROP); film_build.take() builds the scene and draws it.
+"""bu0c_rise: before the build. One eye flight without a cut from the lonely rover (worlds.HAND, at rest) to the first close-up of the build, while the song winds up. The empty black body of the dart comes out of the sky: a small bright dot that grows into
+the body (its own shape in the light, no glint, no rays); it always shows the side it lands with (it only rocks a little), comes nearer, in every second bigger by the same factor, round a bow in front of the eye, and stands dead still on the drop. No other part is there. The clock is that of film_build.py (DROP); film_build.take() builds the scene and draws it.
   python film_rise.py        a table of the way: place and size of the body in the picture, eye, speed (no Blender picture)"""
 from film_build import *
 import film_base as B, film_build
-DROP = B.DROP; T0 = DROP - TL.SEC["bu0c_rise"]; SONG = DROP - 4.405; HITS = tuple(SONG + a for a in (0.40, 0.99, 1.71))      # the song begins 4.405 s before its drop; its first three hits
+DROP = B.DROP; T0 = DROP - TL.SEC["bu0c_rise"]; SONG = DROP - 4.405      # the song begins 4.405 s before its drop
 plan_launcher, body_off, height, bounce, LABELS, DOWN, DART_IN, FALL, HIT = (getattr(B, k) for k in "plan_launcher body_off height bounce LABELS DOWN DART_IN FALL HIT".split())
 LONG = 0.165                                                               # m, the body is about so long (own metres)
 
@@ -12,7 +12,7 @@ LONG = 0.165                                                               # m, 
 _x = np.linspace(0, 1, 2001)
 def _ease(a, b): q = _x ** a * (1 - _x) ** b; q = np.r_[0, np.cumsum((q[1:] + q[:-1]) / 2)]; return q / q[-1]
 _go, _zoom, _look = _ease(1.8, 1.3), _ease(3.2, 1.3), _ease(5.0, 1.55)          # 0 .. 1: starts slowly, gets faster, comes softly to rest at the drop: the place of the eye, its lens, and last of all the look down
-def upward(t): a = (t - T0 - 0.55) / (DROP - 0.75 - T0 - 0.55); return math.radians(7.5) * math.sin(math.pi * a) ** 2 if 0 < a < 1 else 0.0      # the star draws the eye up a little: black sky behind the body as long as it is far away
+def upward(t): a = (t - T0 - 0.55) / (DROP - 0.75 - T0 - 0.55); return math.radians(7.5) * math.sin(math.pi * a) ** 2 if 0 < a < 1 else 0.0      # the dot draws the eye up a little: black sky behind the body as long as it is far away
 def ease(t, q=None): return float(np.interp((t - T0) / (DROP - T0), _x, _go if q is None else q))
 _e = None
 def camera_at(t):
@@ -42,10 +42,17 @@ def body(t, eye=None):
     return p + z * (f + r * (x - 0.5) * 36 / l - u * (y - 0.5) * 36 / l * 9 / 16), s, x, y
 def axes(f): r = np.cross(f, (0, 0, 1)); r /= np.linalg.norm(r); return r, np.cross(r, f)      # right and up in the picture
 SEAT0 = Matrix()                                                            # dart_pose needs the seat only after bu1
+def look(t):
+    """how the eye is turned (3x3: right, up, ahead)"""
+    a = camera_at(t); f = V3(*a[3:6]) - V3(*a[:3]); f /= np.linalg.norm(f); r, u = axes(f); return Matrix(np.c_[r, u, f].tolist())
+def with_eye(t): return look(t) @ look(DROP).transposed()                    # what stands still in the picture: a direction at the drop -> the same direction in the picture at t
+ROCK = ((V3(0, 0, 1), 11, 2.9, 0.4), (V3(1, 0, 0), 8, 2.3, 1.7), (V3(0, 1, 0), 5, 3.4, 0.9))      # axis in the picture (right, up, ahead), degrees, how fast (radians a second), beginning
 def dart_pose(t, seat):
+    """from the first dot to the drop it shows the eye the same side it lands with (front end to the right, the open trough towards us); it only rocks a little, dying out at the slam"""
     if t >= DROP: return B.dart_pose(t, seat)
-    e = B.dart_pose(DROP, seat); a = DROP - t; w = 58 * a + 55 * (1 - math.exp(-a / 0.30)); M = Matrix.Rotation(math.radians(w), 4, Vector((0.30, 0.45, 1.0)).normalized()) @ e.to_quaternion().to_matrix().to_4x4()      # turns slowly, a last twist into its place
-    return Matrix.Translation(Vector(own(body(t)[0]))) @ M @ Matrix.Translation(-MID)
+    e = B.dart_pose(DROP, seat).to_quaternion().to_matrix(); a = DROP - t; k = soft(a / 1.1); L_ = look(t); rock = Matrix.Identity(3)
+    for x, deg, w, b in ROCK: rock = rock @ Matrix.Rotation(math.radians(deg * k * math.sin(w * a + b)), 3, L_ @ Vector(x))
+    return Matrix.Translation(Vector(own(body(t)[0]))) @ (rock @ with_eye(t) @ e).to_4x4() @ Matrix.Translation(-MID)
 
 
 # ------------------------------------------------------------------ only the body, and the light
@@ -63,22 +70,21 @@ def plan_dart():
 
 
 def aura(t, dim, ob, rim, key, base=None):
-    """called by take() after it has set its own light: dark ground and an edge light on the body before the drop; in the last four pictures it runs into the light take() has just set, whatever that is"""
+    """called by take() after it has set its own light. The two lamps of the build (the big soft one from the front, the edge light from behind) go with the eye, so that the black walls look as solid all the way as after the drop; the ground gets darker while the song
+    rises, but not black, and runs into the light take() has just set, whatever that is"""
     if t >= DROP: return
     if base is None: base = dim.__closure__[[c.cell_contents.__class__ for c in dim.__closure__].index(list)].cell_contents[0][0].default_value[0]      # how bright take() has just made the ground
-    w = soft((t - DROP + 0.19) / 0.19); a = soft((t - T0 - 0.3) / 2.9); hit = max([math.exp(-(t - h) / 0.16) if t >= h else 0.0 for h in HITS]); rise = soft((t - T0 - 1.8) / 2.4)
-    dim((1 - 0.95 * a) * (1 - w) + base * w); mix = lambda mine, his: mine * (1 - w) + his * w
-    # two lamps behind the body, as seen from the eye: only its edges shine
-    m, c = body(t)[0], camera_at(t); p = world(c[:3]); f = (m - p) / np.linalg.norm(m - p); r, u = axes(f); at = Vector(own(m))
-    for lamp, d, e0, e1 in ((rim, 0.34 * f + 0.26 * r + 0.30 * u, 15.0, 1.5 + 2.4 * hit + 0.3 * rise), (key, 0.30 * f - 0.40 * r + 0.10 * u, 15.0, 0.25 + 0.35 * rise)):
-        lamp.location = (at + Vector(d)).lerp(lamp.location, w); E.look_at(lamp, at.lerp(Vector(own(m)), w)); lamp.data.energy = mix(SZ ** 2 * e0 * e1, lamp.data.energy)
+    w = soft((t - DROP + 0.55) / 0.55); a = soft((t - T0 - 0.3) / 2.9); dot = 1 - soft((t - T0 - 0.8) / 1.7); far = 1 - soft((t - T0 - 1.4) / 1.6)
+    dim((1 - (1 - DARK) * a) * (1 - w) + base * w); mix = lambda mine, his: mine * (1 - w) + his * w; m = Vector(own(body(t)[0])); T_ = with_eye(t)
+    for lamp, d, mine in ((rim, (-0.10, 0.42, 0.34), 15.0 * (0.7 + 5.0 * dot + 1.6 * far)), (key, (-0.34, -0.50, 0.44), 5.5 * (2.6 + 14.0 * dot + 3.0 * far))):      # places as in take()
+        lamp.location = m + T_ @ Vector(d); E.look_at(lamp, m); lamp.data.energy = mix(SZ ** 2 * mine * soft((t - T0) / 0.42), lamp.data.energy)      # comes up softly: the picture before this shot has no dot yet
     for v in ob.values():
-        for o in v: look_of(o, dull=mix(0.60, o.get("dull", 0.0)), ghost=mix(0.0, o.get("ghost", 0.0)), glow=0.0)
+        for o in v: look_of(o, ghost=mix(0.0, o.get("ghost", 0.0)), glow=0.0)
+DARK = 0.11                                                                # so bright stays the ground behind the body
 
 
 @shot("bu0c_rise", spp=8, noise=0.1)                                       # no quick=: body and eye are keyed, the renderer blurs them itself
-def bu0c_rise(o):
-    fr = take(T0, sys.modules[__name__]); old = fr.marks; fr.marks = lambda i: {**old(i), "star": tuple(body(T0 + i / FPS)[0])}; return fr
+def bu0c_rise(o): return take(T0, sys.modules[__name__])
 
 
 if __name__ == "__main__":

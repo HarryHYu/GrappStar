@@ -4,7 +4,7 @@ import glob, tempfile
 from anim import *
 from film import shot
 from PIL import Image, ImageFilter
-import scenes as Q, over_spirit as O
+import scenes as Q, over_spirit as O, timeline as TL
 Image.MAX_IMAGE_PIXELS = None
 PHOTOS = os.environ.get("GS_PHOTOS") or os.path.join(os.environ.get("GS_WORK") or os.path.join(os.path.expanduser("~"), "gs_render"), "nasa")
 
@@ -201,6 +201,25 @@ def sp2_made(o):
     return fr
 
 
+@shot("sp2b_made", spp=8, ev=0.1, blur=True, noise=0.1)
+def sp2b_made(o):
+    """fourth version: the film begins with this, full screen, nothing in front of it (the round view is only for what Spirit sees on Mars), in the order in which it happened: hands, many people, the finished rover and what it cost, rocket, landing (recreated)"""
+    C = O.CUT2B + [99]
+    P = {0: Photo("KSC-03pd0916", o), 1: Photo("KSC-03pd0885", o), 2: Photo("KSC-03pd0787", o, hide=[(1910, 1840, 80, 55, 16), (2290, 1925, 90, 50, 16), (2657, 205, 60, 50, 14), (2887, 226, 60, 50, 14)]), 3: (Photo("KSC-03pd1901", o, work=plain(967)), Photo("KSC-03pd1902", o, work=plain(797)))}
+    lander = Lander()
+    def fr(i):
+        t = i / FPS; c = [k for k, a in enumerate(C[:-1]) if t >= a - 1e-6][-1]; s = t - C[c]
+        if c == 0: a = P[0].at(1660 + 18 * s, 930, 2250 - 150 * s)
+        elif c == 1: a = P[1].at(1090 + 10 * s, 1010, 2060 - 110 * s)
+        elif c == 2: a = P[2].at(1600, 1050, 2760 - 70 * s)
+        elif c == 3:
+            q = 3.2 * math.exp(-s * 1.2) + 2; u = lin((s - 0.55) * FPS / 5 + 0.5); shot_ = lambda k: P[3][k].at(1500 + q * math.sin(61 * s), (790 if k else 930) + q * math.sin(47 * s) - 40 * s, 2480 - 130 * s)
+            a = shot_(0) if u <= 0 else shot_(1) if u >= 1 else shot_(0) * (1 - u) + shot_(1) * u
+        else: a = calm(lander.at(s, i), 0.22, 1.12)
+        return Image.fromarray((np.clip(np.asarray(a) * soft((t + 0.04) / 0.25), 0, 1) * 255 + 0.5).astype(np.uint8))
+    return fr
+
+
 class Sunset:
     """the photo of the sunset, with one thing changed: the sun goes down, behind the same flat line that already cuts it in the photo (the writing says "edited")"""
     X, Y, R_, LINE = 1421, 1586, 17, 1595                                                        # the sun in PIA07997, in its pixels
@@ -376,7 +395,12 @@ def depth(at=0):
 
 
 @shot("sp7_still", spp=12, blur=False, noise=0.08)
-def sp7_still(o):
+def sp7_still(o): return still(o)
+@shot("sp7b_still", spp=12, blur=False, noise=0.08)
+def sp7b_still(o): return still(o, 9.0 / TL.SEC["sp7b_still"])                                    # the same way of the camera in less time
+
+
+def still(o, fast=1.0):
     """dusk, from outside, all recreated: it stands sunk in the sand, small in a huge plain; the camera goes up and away. The last picture has the place and size of the boat in pi1b_stuck"""
     from film_end import big_rover, rover_head
     w, h = o["w"], o["h"]; asp = w / h; LENS = 40.0; F_ = LENS / 36; AZ = -65.6; SUN = (AZ + 180 - 15.5, 6.5)
@@ -403,7 +427,7 @@ def sp7_still(o):
         a, b = (X * k) % n_, (Y * k) % n_; i, j = a.astype(int), b.astype(int); p, q = a - i, b - j; i1, j1 = (i + 1) % n_, (j + 1) % n_; i, j = i % n_, j % n_; return (tile[j, i] * (1 - p) + tile[j, i1] * p) * (1 - q) + (tile[j1, i] * (1 - p) + tile[j1, i1] * p) * q
     yy, xx = np.mgrid[0:h, 0:w].astype(np.float32); xx, yy = (xx + 0.5) / w - 0.5, (0.5 - (yy + 0.5) / h) / asp; WIND = math.radians(AZ + 78)
     def fr(i):
-        t = i / FPS; C, yaw, pit = place(t); f_ = d(yaw, pit); cam.location = C; E.look_at(cam, C + f_); a = frame(True, i); far = depth(i); r_ = f_.cross(Vector((0, 0, 1))).normalized(); u_ = r_.cross(f_); D = np.stack([f_[k] * F_ + r_[k] * xx + u_[k] * yy for k in range(3)], -1).astype(np.float32); D /= np.linalg.norm(D, axis=-1, keepdims=True)
+        t = i / FPS; tp = t * fast; C, yaw, pit = place(tp); f_ = d(yaw, pit); cam.location = C; E.look_at(cam, C + f_); a = frame(True, i); far = depth(i); r_ = f_.cross(Vector((0, 0, 1))).normalized(); u_ = r_.cross(f_); D = np.stack([f_[k] * F_ + r_[k] * xx + u_[k] * yy for k in range(3)], -1).astype(np.float32); D /= np.linalg.norm(D, axis=-1, keepdims=True)
         el = np.degrees(np.arcsin(D[..., 2])); c = np.clip(D @ np.array(sun, np.float32), -1, 1); an = np.degrees(np.arccos(c)); e = np.clip(el / 24, 0, 1)[..., None]
         sky = np.array((0.60, 0.455, 0.385), np.float32) * (1 - e) ** 1.3 + np.array((0.255, 0.215, 0.235), np.float32) * (1 - (1 - e) ** 1.3); b = (0.72 * np.exp(-(an / 13.0) ** 1.35))[..., None]; sky = sky * (1 - b) + np.array((0.60, 0.70, 0.80), np.float32) * b; sky = sky + (0.30 * np.exp(-an / 2.2) + 0.9 * np.clip((0.34 - an) / 0.12 + 0.5, 0, 1))[..., None] * np.array((1.0, 0.98, 0.94), np.float32)
         az_ = np.arctan2(D[..., 1], D[..., 0])
@@ -414,5 +438,5 @@ def sp7_still(o):
         for z_, k, v, s_ in ((0.012, 95.0, 0.62, 0.60), (0.050, 40.0, 0.95, 0.42)):
             dn = np.minimum(D[..., 2], -1e-4); L_ = (z0 + z_ - C.z) / dn; ok = (D[..., 2] < -0.002) & (L_ > 0); X, Y = C.x + D[..., 0] * L_, C.y + D[..., 1] * L_; A_, B_ = X * math.cos(WIND) + Y * math.sin(WIND), -X * math.sin(WIND) + Y * math.cos(WIND); q = wisp(A_ - v * t, B_ + 0.05 * np.sin(A_ * 1.7 + t), k, L_ * L_ / (F_ * w * max(C.z - z0 - z_, 0.02)) * 0.7) * np.clip((L_ - 0.25) / 0.6, 0, 1) * np.exp(-L_ / 14.0); m_ = (np.where(ok, q, 0) * np.clip((far - L_ + 0.10) / 0.20, 0, 1) * s_ * (0.55 + 0.9 * np.exp(-an / 22)))[..., None]; m_ = np.clip(m_, 0, 0.8); p = p * (1 - m_) + np.array((0.70, 0.555, 0.47), np.float32) * m_
         hz = (0.34 * np.exp(-np.abs(el) / 1.5) * np.clip(far / 9 - 0.3, 0.12, 1))[..., None]; p = p * (1 - hz) + (np.array((0.62, 0.50, 0.44), np.float32) * (1 - b) + np.array((0.66, 0.70, 0.74), np.float32) * b) * hz
-        vg = 1 - 0.30 * np.clip((xx / 0.5) ** 2 + (yy * asp / 0.5) ** 2 - 0.45, 0, 1.6)[..., None] * (1 - 0.6 * up(t, 7.0, 8.6)); p = np.clip(p, 0, 1) ** 0.92 * 1.08; p = p * vg * up(t, 0.15, 1.5); gr = np.random.default_rng(1000 + i).normal(0, 0.008, (h, w, 1)).astype(np.float32); return Image.fromarray((np.clip(p + gr, 0, 1) * 255 + 0.5).astype(np.uint8))
+        vg = 1 - 0.30 * np.clip((xx / 0.5) ** 2 + (yy * asp / 0.5) ** 2 - 0.45, 0, 1.6)[..., None] * (1 - 0.6 * up(tp, 7.0, 8.6)); p = np.clip(p, 0, 1) ** 0.92 * 1.08; p = p * vg * up(tp, 0.15, 1.5); gr = np.random.default_rng(1000 + i).normal(0, 0.008, (h, w, 1)).astype(np.float32); return Image.fromarray((np.clip(p + gr, 0, 1) * 255 + 0.5).astype(np.uint8))
     return fr

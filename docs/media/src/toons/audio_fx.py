@@ -710,6 +710,14 @@ def rock(sec, v, r):
     n, t = T(sec); u = t / sec; ph = 2 * np.pi * np.cumsum(3.6 - 1.7 * u) / SR; sw = np.sin(ph); f = 330 * 2 ** (-0.95 * u) * (1 + 0.13 * sw); y = (tone(f) + 0.38 * tone(2 * f) + 0.20 * tone(3 * f)) * (0.25 + 0.75 * np.abs(sw)) * (1 - 0.65 * u); return soft_ends(L.place(y, 0.25 * sw), 0.03, 0.15), 0.0
 
 
+@fx(-14, inside=True)
+def stone(sec, v, r, big=1.0):
+    """a block of Moon stone comes down on dust and stones: short, dull and heavy, a bit of grit. big: 0.6 a light one, 1 a heavy one"""
+    n, t = T(0.42); p = r.uniform(0.92, 1.10) / big ** 0.6; f = 122 * p * (1 + 0.55 * np.exp(-t / 0.014)); w = (tone(f) + 0.35 * tone(2.6 * f)) * np.exp(-t / (0.060 * big ** 0.5)) * np.minimum(1, t / 0.0015)
+    k = body([410 * p, 690 * p, 1130 * p], [0.020, 0.014, 0.009], [1, 0.7, 0.4]); g = tvnoise(n, r, lambda F, q: hump(F, 640 * p, 8, 9)) * np.exp(-t / 0.045) * np.minimum(1, t / 0.002); s = L.soil(1500 * np.exp(-t / 0.09), r, 0.25).mean(1)
+    return soft_ends(L.place(np.tanh(1.7 * one((w, 0, 1.0), (k, 0, 0.75), (g, 0, 0.60), (s, 0.008, 0.25))), 0), 0.0002, 0.12), 0.0
+
+
 @fx(-17)
 def skip(sec, v, r):
     """the nose knocks on dry ground and jumps off again: a short full knock, a handful of dry crumbs sprays up and patters down, nothing scrapes"""

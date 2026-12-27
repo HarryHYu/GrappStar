@@ -68,6 +68,7 @@ def webcam(root):
 # ------------------------------------------------------------------ video receiver
 RX = (64.0, 129.0, 75.0, 155.0, 15.0)                  # x0, x1, y0, y1 and height: the 80 mm run along y, the sockets face the computer (-y), the aerial stands at the far end
 AV = (RX[0] + 7.5, 7.5)                                # the yellow plug in the socket AV OUT1: x, height above the deck
+LEAN = math.radians(38)
 SOCKETS = (7.5, 33.0, 57.0)                            # AV OUT1, AV OUT2, DC 12V: from the side at x0
 STROKES = {"R": [(0, 0, 0, 2), (0, 2, 1, 2), (1, 2, 1, 1), (1, 1, 0, 1), (0, 1, 1, 0)], "C": [(1, 2, 0, 2), (0, 2, 0, 0), (0, 0, 1, 0)],
            "8": [(0, 0, 1, 0), (1, 0, 1, 2), (1, 2, 0, 2), (0, 2, 0, 0), (0, 1, 1, 1)], "3": [(0, 2, 1, 2), (1, 2, 1, 0), (1, 0, 0, 0), (0, 1, 1, 1)],
@@ -124,7 +125,8 @@ def receiver(m):
         a = 2 * math.pi * k / 14; dx, dz = 4.7 * math.cos(a), 4.7 * math.sin(a); b.cyl((ax + dx, y1 + 9.0, az + dz), (ax + dx, y1 + 16.0, az + dz), 0.5, m["black"], seg=5)
     ky = y1 + 21.0
     b.cyl((ax, y1 + 17.0, az), (ax, ky, az), 4.0, m["black"]); b.cyl((ax - 4.6, ky, az), (ax + 4.6, ky, az), 3.6, m["black"])
-    b.cyl((ax, ky, az), (ax, ky, az + 30.0), 4.3, m["black"], r2=4.6); b.cyl((ax, ky, az + 30.0), (ax, ky, az + 96.0), 4.6, m["black"], r2=3.7); b.ball((ax, ky, az + 96.0), 3.7, m["black"])
+    at_ = lambda d: (ax + d * math.sin(LEAN), ky, az + d * math.cos(LEAN))                  # the whip leans forward at its bend: upright it would stand in the launcher's left side plate
+    b.cyl(at_(0.0), at_(30.0), 4.3, m["black"], r2=4.6); b.cyl(at_(30.0), at_(96.0), 4.6, m["black"], r2=3.7); b.ball(at_(96.0), 3.7, m["black"])
     return b
 
 

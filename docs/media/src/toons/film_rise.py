@@ -1,9 +1,9 @@
-"""bu0c_rise: before the build. One eye flight without a cut from the lonely rover (worlds.HAND, at rest) to the first close-up of the build, while the song winds up. The empty black body of the dart comes out of the sky: a dot like a star that flashes on the song's
-first three hits, always shows the side it lands with (it only rocks a little), comes nearer, in every second bigger by the same factor, round a bow in front of the eye, and stands dead still on the drop. No other part is there. The clock is that of film_build.py (DROP); film_build.take() builds the scene and draws it.
+"""bu0c_rise: before the build. One eye flight without a cut from the lonely rover (worlds.HAND, at rest) to the first close-up of the build, while the song winds up. The empty black body of the dart comes out of the sky: a small bright dot that grows into
+the body (its own shape in the light, no glint, no rays); it always shows the side it lands with (it only rocks a little), comes nearer, in every second bigger by the same factor, round a bow in front of the eye, and stands dead still on the drop. No other part is there. The clock is that of film_build.py (DROP); film_build.take() builds the scene and draws it.
   python film_rise.py        a table of the way: place and size of the body in the picture, eye, speed (no Blender picture)"""
 from film_build import *
 import film_base as B, film_build
-DROP = B.DROP; T0 = DROP - TL.SEC["bu0c_rise"]; SONG = DROP - 4.405; HITS = tuple(SONG + a for a in (0.40, 0.99, 1.71))      # the song begins 4.405 s before its drop; its first three hits
+DROP = B.DROP; T0 = DROP - TL.SEC["bu0c_rise"]; SONG = DROP - 4.405      # the song begins 4.405 s before its drop
 plan_launcher, body_off, height, bounce, LABELS, DOWN, DART_IN, FALL, HIT = (getattr(B, k) for k in "plan_launcher body_off height bounce LABELS DOWN DART_IN FALL HIT".split())
 LONG = 0.165                                                               # m, the body is about so long (own metres)
 
@@ -12,7 +12,7 @@ LONG = 0.165                                                               # m, 
 _x = np.linspace(0, 1, 2001)
 def _ease(a, b): q = _x ** a * (1 - _x) ** b; q = np.r_[0, np.cumsum((q[1:] + q[:-1]) / 2)]; return q / q[-1]
 _go, _zoom, _look = _ease(1.8, 1.3), _ease(3.2, 1.3), _ease(5.0, 1.55)          # 0 .. 1: starts slowly, gets faster, comes softly to rest at the drop: the place of the eye, its lens, and last of all the look down
-def upward(t): a = (t - T0 - 0.55) / (DROP - 0.75 - T0 - 0.55); return math.radians(7.5) * math.sin(math.pi * a) ** 2 if 0 < a < 1 else 0.0      # the star draws the eye up a little: black sky behind the body as long as it is far away
+def upward(t): a = (t - T0 - 0.55) / (DROP - 0.75 - T0 - 0.55); return math.radians(7.5) * math.sin(math.pi * a) ** 2 if 0 < a < 1 else 0.0      # the dot draws the eye up a little: black sky behind the body as long as it is far away
 def ease(t, q=None): return float(np.interp((t - T0) / (DROP - T0), _x, _go if q is None else q))
 _e = None
 def camera_at(t):
@@ -74,18 +74,17 @@ def aura(t, dim, ob, rim, key, base=None):
     rises, but not black, and runs into the light take() has just set, whatever that is"""
     if t >= DROP: return
     if base is None: base = dim.__closure__[[c.cell_contents.__class__ for c in dim.__closure__].index(list)].cell_contents[0][0].default_value[0]      # how bright take() has just made the ground
-    w = soft((t - DROP + 0.55) / 0.55); a = soft((t - T0 - 0.3) / 2.9); hit = max([math.exp(-(t - h) / 0.16) if t >= h else 0.0 for h in HITS]); far = 1 - soft((t - T0 - 1.4) / 1.6)
+    w = soft((t - DROP + 0.55) / 0.55); a = soft((t - T0 - 0.3) / 2.9); dot = 1 - soft((t - T0 - 0.8) / 1.7); far = 1 - soft((t - T0 - 1.4) / 1.6)
     dim((1 - (1 - DARK) * a) * (1 - w) + base * w); mix = lambda mine, his: mine * (1 - w) + his * w; m = Vector(own(body(t)[0])); T_ = with_eye(t)
-    for lamp, d, mine in ((rim, (-0.10, 0.42, 0.34), 15.0 * (0.7 + 2.4 * hit + 1.6 * far)), (key, (-0.34, -0.50, 0.44), 5.5 * (2.6 + 3.0 * far))):      # places as in take()
-        lamp.location = m + T_ @ Vector(d); E.look_at(lamp, m); lamp.data.energy = mix(SZ ** 2 * mine, lamp.data.energy)
+    for lamp, d, mine in ((rim, (-0.10, 0.42, 0.34), 15.0 * (0.7 + 5.0 * dot + 1.6 * far)), (key, (-0.34, -0.50, 0.44), 5.5 * (2.6 + 14.0 * dot + 3.0 * far))):      # places as in take()
+        lamp.location = m + T_ @ Vector(d); E.look_at(lamp, m); lamp.data.energy = mix(SZ ** 2 * mine * soft((t - T0) / 0.42), lamp.data.energy)      # comes up softly: the picture before this shot has no dot yet
     for v in ob.values():
         for o in v: look_of(o, ghost=mix(0.0, o.get("ghost", 0.0)), glow=0.0)
 DARK = 0.11                                                                # so bright stays the ground behind the body
 
 
 @shot("bu0c_rise", spp=8, noise=0.1)                                       # no quick=: body and eye are keyed, the renderer blurs them itself
-def bu0c_rise(o):
-    fr = take(T0, sys.modules[__name__]); old = fr.marks; fr.marks = lambda i: {**old(i), "star": tuple(body(T0 + i / FPS)[0])}; return fr
+def bu0c_rise(o): return take(T0, sys.modules[__name__])
 
 
 if __name__ == "__main__":

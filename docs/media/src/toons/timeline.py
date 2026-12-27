@@ -3,7 +3,7 @@ FPS = 24
 # second version (27 Dec 2026, after the student had seen the first): a letter b in a name = made new. SHOTLIST2.md says what happens in it
 ORDER = [("sp1_wake", 7.0), ("sp2_made", 9.0), ("sp3_happy", 9.0), ("sp4_stuck", 7.0), ("sp5_alone", 10.0), ("sp6_dark", 7.0), ("sp7_still", 9.0),
          ("pi1b_stuck", 5.5), ("pi2_throw", 4.5), ("pi3_pull", 6.0), ("ca1_cart", 12.0),
-         ("mo1_noair", 10.5), ("mo2_throw", 6.0), ("mo3b_yank", 8.0), ("mo4c_orbit", 5.0), ("mo4_empty", 4.0),
+         ("mo1_noair", 10.5), ("mo2_throw", 6.0), ("mo3b_yank", 8.0), ("mo4c_orbit", 5.0), ("mo4_empty", 6.0),
          ("bu0c_rise", 4.5), ("bu1c_dart", 17.0), ("bu2c_launcher", 17.25), ("bu3c_drop", 53 / 24), ("bu4_title", 274 / 24),      # on the beat of the song: beat.py, SHOTLIST3.md
          ("ea1b_stuck", 8.0), ("ea2b_scan", 11.0), ("ea3b_shot", 9.0), ("ea4b_flight", 16.0), ("ea5b_flip", 8.0), ("ea6_drill", 20.0), ("ea7b_pull", 10.0), ("ea8_up", 5.0), ("ea9b_home", 6.5),
          ("ma1b_mars", 14.0), ("mo5b_far", 10.0), ("mo6_whack", 12.0),

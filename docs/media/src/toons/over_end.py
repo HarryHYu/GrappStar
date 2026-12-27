@@ -27,7 +27,6 @@ def write(im, items, shade=0.0, edge=(18, 20, 24), ink=None):
 
 
 INK = (30, 33, 40)
-NEXT = ("Next:", "Fire it for real.", "Drill into real soil.", "Teach it to see.")      # comes in line by line, bottom right, under the man
 
 
 def en1_size(t, im, m):
@@ -38,12 +37,12 @@ def en1_size(t, im, m):
             k = max(1, round(w * H / 1080)); e = 0.018 + (0.0025 if w == 9 else 0); d.line((x0 * W, y * H, x1 * W, y * H), fill=col, width=k); [d.line((x * W, (y - e) * H, x * W, (y + e) * H), fill=col, width=k) for x in (x0, x1)]
         im = im.convert("RGBA"); im.alpha_composite(L); im = write(im.convert("RGB"), [(c, y - 0.052, "16 cm", 64, True, a, "mm")], ink=INK)
     p, q0, q = show(t, 0.5, 4.6), show(t, 5.3, 7.9, 0.3, 0.2), show(t, 8.15, 10.2, 0.2, 0.25)                 # too weak; then it grows (8.15): bigger rover, bigger anchor; then room for the list
-    return write(im, [(0.5, 0.865, "This is a small prototype.", 54, True, p, "mm"), (0.5, 0.930, "We're building it now. Nothing has been fired yet.", 50, True, p, "mm"), (0.5, 0.900, "This one is far too weak for Spirit.", 54, True, q0, "mm"), (0.5, 0.900, "Bigger rover, bigger anchor.", 58, True, q, "mm")] + [(0.605, 0.700 + 0.055 * j, l, 52 if j == 0 else 44, True, show(t, 10.2 + 0.3 * j, 99), "lm") for j, l in enumerate(NEXT)], ink=INK)
+    return write(im, [(0.5, 0.865, "This is a small prototype.", 54, True, p, "mm"), (0.5, 0.900, "This one is far too weak for Spirit.", 54, True, q0, "mm"), (0.5, 0.900, "Bigger rover, bigger anchor.", 58, True, q, "mm")], ink=INK)
 
 
 def en3_card(t, im, m):
     b = show(t, 5.55, 99, 0.35); k = 1 - b; a, c, e = show(t, 0.25, 99, 0.5) * k, show(t, 0.75, 99, 0.5) * k, show(t, 1.1, 99, 0.5) * k; W, H = im.size
-    r = [(0.5, 0.235, "GRAPPSTAR", 128, True, a, "mm"), (0.5, 0.435, "Animation: computer pictures of our real design.", 50, False, c, "mm"), (0.5, 0.505, "Nothing has been fired yet.", 50, True, c, "mm"), (0.5, 0.665, "Photos: courtesy NASA", 50, False, e, "mm"), (0.5, 0.732, PHOTOS[0], 36, False, e * 0.8, "mm"), (0.5, 0.772, PHOTOS[1], 36, False, e * 0.8, "mm"), (0.5, 0.885, LINE, 44, False, e if LINE else 0, "mm")]
+    r = [(0.5, 0.235, "GRAPPSTAR", 128, True, a, "mm"), (0.5, 0.435, "Thanks for watching!", 60, True, c, "mm"), (0.5, 0.515, "Animation: computer pictures of our real design.", 46, False, c, "mm"), (0.5, 0.665, "Photos: courtesy NASA", 50, False, e, "mm"), (0.5, 0.732, PHOTOS[0], 36, False, e * 0.8, "mm"), (0.5, 0.772, PHOTOS[1], 36, False, e * 0.8, "mm"), (0.5, 0.885, LINE, 44, False, e if LINE else 0, "mm")]
     im = write(im, r, edge=(0, 0, 0)); u = min(1.0, max(0.0, (t - 0.45) / 0.7)); u = 1 - (1 - u) ** 3; w = 0.075 * u; v = int(255 * k)
     if w > 0.001: ImageDraw.Draw(im).rectangle(((0.5 - w) * W, 0.336 * H, (0.5 + w) * W, 0.341 * H), fill=(v, int(v * 0.416), int(v * 0.075)))
     return im

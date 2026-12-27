@@ -1,0 +1,410 @@
+{
+"0": {
+"file": "mm/00.wav",
+"natural": 4.46,
+"pitch": 100,
+"sec": 4.46,
+"limit": 4.61,
+"heard": "Mars 2004, a robot called Spirit opens its eyes."
+},
+"1": {
+"file": "mm/01.wav",
+"natural": 4.47,
+"pitch": 97,
+"sec": 3.94,
+"limit": 5.19,
+"heard": "years of work, all to drive around on another planet."
+},
+"2": {
+"file": "mm/second/02.wav",
+"natural": 4.45,
+"pitch": 107,
+"sec": 2.61,
+"limit": 2.96,
+"heard": "about a billion dollars for two rovers."
+},
+"3": {
+"file": "mm/03.wav",
+"natural": 4.37,
+"pitch": 104,
+"sec": 2.22,
+"limit": 3.84,
+"heard": "It was built to last three months."
+},
+"4": {
+"file": "mm/04.wav",
+"natural": 4.44,
+"pitch": 96,
+"sec": 2.39,
+"limit": 3.84,
+"heard": "Five years later, it was still going."
+},
+"5": {
+"file": "mm/05.wav",
+"natural": 4.31,
+"pitch": 101,
+"sec": 2.65,
+"limit": 3.27,
+"heard": "Then it drove into soft sand."
+},
+"6": {
+"file": "mm/06.wav",
+"natural": 4.39,
+"pitch": 93,
+"sec": 1.82,
+"limit": 2.96,
+"heard": "NASA tried for months."
+},
+"7": {
+"file": "mm/second/07.wav",
+"natural": 4.42,
+"pitch": 103,
+"sec": 2.21,
+"limit": 2.38,
+"heard": "It moved 34 centimeters."
+},
+"8": {
+"file": "mm/08.wav",
+"natural": 4.42,
+"pitch": 104,
+"sec": 3.8,
+"limit": 4.71,
+"heard": "Then winter came and its panels couldn't face the sun."
+},
+"9": {
+"file": "mm/09.wav",
+"natural": 4.41,
+"pitch": 103,
+"sec": 3.36,
+"limit": 5.07,
+"heard": "It's still up there. Nobody could go and pull it out."
+},
+"10": {
+"file": "mm/10.wav",
+"natural": 4.37,
+"pitch": 94,
+"sec": 1.75,
+"limit": 3.84,
+"heard": "So how do you pull yourself out?"
+},
+"11": {
+"file": "mm/11.wav",
+"natural": 4.38,
+"pitch": 92,
+"sec": 1.52,
+"limit": 3.36,
+"heard": "Sailors have a trick."
+},
+"12": {
+"file": "mm/12.wav",
+"natural": 4.43,
+"pitch": 106,
+"sec": 4.29,
+"limit": 4.61,
+"heard": "Anchor out ahead. Pull yourself along. It's called Kedging."
+},
+"13": {
+"file": "mm/second/13.wav",
+"natural": 4.4,
+"pitch": 104,
+"sec": 1.45,
+"limit": 3.84,
+"heard": "Does it work on land?"
+},
+"14": {
+"file": "mm/14.wav",
+"natural": 4.37,
+"pitch": 109,
+"sec": 1.12,
+"limit": 1.23,
+"heard": "Works here too."
+},
+"15": {
+"file": "mm/second/15.wav",
+"natural": 4.33,
+"pitch": 95,
+"sec": 0.82,
+"limit": 0.94,
+"heard": "Mostly."
+},
+"16": {
+"file": "mm/16.wav",
+"natural": 4.36,
+"pitch": 91,
+"sec": 1.59,
+"limit": 2.69,
+"heard": "Now try the moon."
+},
+"17": {
+"file": "mm/17.wav",
+"natural": 4.42,
+"pitch": 103,
+"sec": 2.6,
+"limit": 3.92,
+"heard": "That anchor's coming back in an hour 48."
+},
+"18": {
+"file": "mm/18.wav",
+"natural": 4.43,
+"pitch": 106,
+"sec": 2.74,
+"limit": 4.51,
+"heard": "In real life, nobody's up there to throw it."
+},
+"19": {
+"file": "mm/19.wav",
+"natural": 4.49,
+"pitch": 94,
+"sec": 4.46,
+"limit": 4.59,
+"heard": "We designed one that throws itself. This is the dart."
+},
+"20": {
+"file": "mm/20.wav",
+"natural": 4.4,
+"pitch": 98,
+"sec": 2.64,
+"limit": 3.82,
+"heard": "batteries and a board that looks after them."
+},
+"21": {
+"file": "mm/21.wav",
+"natural": 4.46,
+"pitch": 104,
+"sec": 6.09,
+"limit": 7.68,
+"heard": "The brain, a sensor that feels when a drill gets stuck, and a camera with live video."
+},
+"22": {
+"file": "mm/22.wav",
+"natural": 4.45,
+"pitch": 105,
+"sec": 4.21,
+"limit": 6.34,
+"heard": "Motors for the drills, the arms and the leg that flips it over."
+},
+"23": {
+"file": "mm/23.wav",
+"natural": 4.49,
+"pitch": 103,
+"sec": 4.29,
+"limit": 5.09,
+"heard": "And this sensor knows which way is up, however it lands."
+},
+"24": {
+"file": "mm/24.wav",
+"natural": 4.43,
+"pitch": 103,
+"sec": 1.33,
+"limit": 2.57,
+"heard": "This is The Launcher."
+},
+"25": {
+"file": "mm/25.wav",
+"natural": 4.34,
+"pitch": 100,
+"sec": 1.69,
+"limit": 2.96,
+"heard": "Springs throw the dart"
+},
+"26": {
+"file": "mm/26.wav",
+"natural": 4.38,
+"pitch": 96,
+"sec": 2.75,
+"limit": 4.11,
+"heard": "One motor pulls them back and reels in the rope."
+},
+"27": {
+"file": "mm/27.wav",
+"natural": 4.49,
+"pitch": 106,
+"sec": 3.62,
+"limit": 4.11,
+"heard": "The main computer runs everything and gets the darts video."
+},
+"28": {
+"file": "mm/second/28.wav",
+"natural": 4.38,
+"pitch": 103,
+"sec": 1.78,
+"limit": 3.07,
+"heard": "its own camera looks ahead."
+},
+"29": {
+"file": "mm/29.wav",
+"natural": 4.2,
+"pitch": 107,
+"sec": 1.11,
+"limit": 3.27,
+"heard": "Grappestar."
+},
+"30": {
+"file": "mm/30.wav",
+"natural": 4.42,
+"pitch": 101,
+"sec": 3.38,
+"limit": 5.65,
+"heard": "First, it has to work here. The rover is stuck."
+},
+"31": {
+"file": "mm/31.wav",
+"natural": 4.47,
+"pitch": 96,
+"sec": 7.37,
+"limit": 8.84,
+"heard": "It'll scan the ground ahead. Rocks are bad, soft soil is good, and it'll pick the best spot itself."
+},
+"32": {
+"file": "mm/second/32.wav",
+"natural": 4.47,
+"pitch": 108,
+"sec": 3.44,
+"limit": 5.36,
+"heard": "The springs pack the punch of a flying cricket ball."
+},
+"33": {
+"file": "mm/33.wav",
+"natural": 4.33,
+"pitch": 98,
+"sec": 1.48,
+"limit": 3.34,
+"heard": "And off it goes."
+},
+"34": {
+"file": "mm/34.wav",
+"natural": 4.45,
+"pitch": 98,
+"sec": 4.75,
+"limit": 6.22,
+"heard": "The rover can't see everything, so the dart will look too, a rock too hard."
+},
+"35": {
+"file": "mm/35.wav",
+"natural": 4.43,
+"pitch": 95,
+"sec": 5.16,
+"limit": 8.26,
+"heard": "so the rope will slow it down in little tugs and it'll land short in the soft spot."
+},
+"36": {
+"file": "mm/second/36.wav",
+"natural": 4.43,
+"pitch": 97,
+"sec": 4.28,
+"limit": 5.19,
+"heard": "Then the leg tips it over and the arms roll it upright."
+},
+"37": {
+"file": "mm/37.wav",
+"natural": 4.44,
+"pitch": 104,
+"sec": 5.37,
+"limit": 7.38,
+"heard": "Now the important bit. The arms push down, it stands up on its drills, and they bite."
+},
+"38": {
+"file": "mm/38.wav",
+"natural": 4.44,
+"pitch": 105,
+"sec": 2.75,
+"limit": 5.84,
+"heard": "The rope will give little tugs to help them settle in."
+},
+"39": {
+"file": "mm/39.wav",
+"natural": 4.49,
+"pitch": 106,
+"sec": 5.17,
+"limit": 5.65,
+"heard": "That's the best case. It'll usually stop earlier. We test that next."
+},
+"40": {
+"file": "mm/40.wav",
+"natural": 4.45,
+"pitch": 108,
+"sec": 6.31,
+"limit": 8.65,
+"heard": "If it holds, it's an anchor. The wheels do most, the rope helps, and the rover climbs out."
+},
+"41": {
+"file": "mm/41.wav",
+"natural": 4.43,
+"pitch": 98,
+"sec": 3.54,
+"limit": 5.0,
+"heard": "Then the drills turn backwards and it lets go."
+},
+"42": {
+"file": "mm/42.wav",
+"natural": 4.45,
+"pitch": 100,
+"sec": 3.3,
+"limit": 5.19,
+"heard": "Then it's reeled back in, ready for the next go."
+},
+"43": {
+"file": "mm/43.wav",
+"natural": 4.43,
+"pitch": 94,
+"sec": 4.4,
+"limit": 4.88,
+"heard": "Now the same thing on Mars, same springs, same dart!"
+},
+"44": {
+"file": "mm/44.wav",
+"natural": 4.41,
+"pitch": 95,
+"sec": 3.83,
+"limit": 6.34,
+"heard": "With about a third of the gravity, it could fly up to 14 meters."
+},
+"45": {
+"file": "mm/45.wav",
+"natural": 4.53,
+"pitch": 105,
+"sec": 5.34,
+"limit": 6.72,
+"heard": "and on the moon with one-sixth of the gravity up to 32 meters."
+},
+"46": {
+"file": "mm/46.wav",
+"natural": 4.46,
+"pitch": 93,
+"sec": 4.44,
+"limit": 4.5,
+"heard": "just a small prototype still being built. Nothing's been fired yet."
+},
+"47": {
+"file": "mm/47.wav",
+"natural": 4.37,
+"pitch": 101,
+"sec": 1.88,
+"limit": 2.57,
+"heard": "It's far too weak for spirit."
+},
+"48": {
+"file": "mm/48.wav",
+"natural": 4.42,
+"pitch": 111,
+"sec": 2.14,
+"limit": 2.19,
+"heard": "Bigger rovers need bigger anchors."
+},
+"49": {
+"file": "mm/49.wav",
+"natural": 4.47,
+"pitch": 95,
+"sec": 2.7,
+"limit": 4.03,
+"heard": "Next up, we try it for real."
+},
+"50": {
+"file": "mm/50.wav",
+"natural": 4.24,
+"pitch": 95,
+"sec": 1.09,
+"limit": 4.88,
+"heard": "Thanks for watching."
+}
+}

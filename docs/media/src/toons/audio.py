@@ -25,7 +25,7 @@ END = TL.start(TL.ORDER[-1][0]) + TL.SEC[TL.ORDER[-1][0]]; N = int(round(END * S
 WHOLE, READY, TOP, UNDER = -16.0, -17.0, -1.65, 13.5                                               # loudness of the whole (LUFS), highest true peak (dB; the m4a adds up to 1.2), music under the voice (dB)
 MUSIC = dict(piano=-22.0, shanty=-21.0, banjo=-21.5, beat=-20.5, mission=-22.0, organ=-22.5, far=-28.0)   # loudness of every dress on the desk, before the whole is made louder
 HALL = dict(piano=0.75, shanty=0.16, banjo=0.14, beat=0.30, mission=0.40, organ=0.45, far=1.5)          # how much room the music has
-MOON = ("mo1_noair", "mo2_throw", "mo3b_yank", "mo4b_orbit", "mo4_empty", "mo5b_far", "mo6_whack", "en4b_anchor")            # here only sounds inside his helmet
+MOON = ("mo1_noair", "mo2_throw", "mo3b_yank", "mo4c_orbit", "mo4_empty", "mo5b_far", "mo6_whack", "en4b_anchor")            # here only sounds inside his helmet
 PLACE = dict(ca="field", ea="field", bu="studio", en1="studio", ma="field", sp="near", pi="near", en2="near")                    # the echo of a place; near: a very small room; nothing: inside his helmet
 
 
@@ -41,6 +41,11 @@ def cues():
             q[0] = when(s, q[0]); o = q[4] if len(q) > 4 else {}
             if isinstance(o.get("sec"), list): a, b = (inside(s, when(s, u)) for u in o["sec"]); assert b > a, (s, q); o["sec"] = round(b - a, 4)
             if "until" in o: o["until"][1] = when(*o["until"])
+    ZERO = TL.start("bu1c_dart")                                                             # the clicks of the build: punch.py writes them out of the plan of the scenes
+    for k, (t, w) in enumerate(json.load(open(os.path.join(HERE, "build_clicks.json")))):
+        s = next(s for s in ("bu1c_dart", "bu2c_launcher", "bu3c_drop") if t < TL.start(s) + TL.SEC[s] - ZERO); u = round(t + ZERO - TL.start(s), 4)
+        C["shots"][s].append([u, "click", {1.0: 1.0, 0.45: 0.72}.get(w, 0.40), 0.0 if w == 1 else (-0.28, 0.25, -0.12)[k % 3], {"size": 3 if w == 1 else 2 if w > 0.3 else 1}])
+        if w == 1 and u > 0.2: C["shots"][s].append([round(u - 0.2, 4), "whoosh", 0.3, 0.2 * (-1) ** k, {"sec": 0.5}])
     for q in C["music"]: q["from"][1], q["to"][1] = when(*q["from"]), when(*q["to"])
     for h in C["silence"] + C.get("lower", []): h[1], h[2] = when(h[0], h[1]), when(h[0], h[2])
     return C

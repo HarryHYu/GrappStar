@@ -1,0 +1,25 @@
+"""What is written on bu4_title: each steel letter of the column opens into its word. Needs no Blender. Places and times are film_title's (COL_X .. CAP, leaves, lands), kept here as numbers because Blender is not there: check() in film_title compares them.
+Font: Anton (SIL Open Font License, fonts/Anton-OFL.txt)."""
+import os, functools
+from PIL import Image, ImageDraw, ImageFont, ImageFilter
+import beat
+HERE = os.path.dirname(os.path.abspath(__file__)); SHOTS = ["bu4_title"]; B = beat.BEAT
+WORDS = ("Ground", "Retaining", "Anchor", "Projectile", "Placed", "Self", "Tensioning", "Auger", "Rig")
+COL_X, COL_Y, ROW, CAP = 0.050, 0.046, 0.0965, 0.080; SMALL = 0.066      # SMALL: capital height of the written part                     # as in film_title.py
+AFTER = dict(G=0.55, R=0.55, A=0.60, P=0.55, S=0.55, T=0.54)             # width of the letters there, times 0.84
+def lands(k): return B * (4 + k / 2)
+@functools.lru_cache(8)
+def font(h):
+    """so big that a capital is h pixels high"""
+    p = os.path.join(HERE, "fonts", "Anton-Regular.ttf"); f = ImageFont.truetype(p, 200); b = f.getbbox("H"); return ImageFont.truetype(p, max(8, round(200 * h / (b[3] - b[1]))))
+def out(u): u = min(max(u, 0.0), 1.0); return 1 - (1 - u) ** 3
+
+
+def bu4_title(t, im, m):
+    W, H = im.size; k_ = [k for k in range(9) if t > lands(k)]
+    if not k_: return im
+    f = font(SMALL * H); mask = Image.new("L", im.size, 0); d = ImageDraw.Draw(mask)
+    for k in k_:
+        w = WORDS[k][1:]; x = COL_X * W + (0.30 + AFTER[WORDS[k][0]] / 2) * 0.84 * CAP * H + 0.016 * H; y = (COL_Y + ROW * k + CAP) * H; u = out((t - lands(k)) / 0.26); n = d.textlength(w, font=f)
+        one = Image.new("L", im.size, 0); ImageDraw.Draw(one).text((x - (1 - u) * 0.05 * H, y), w, font=f, fill=255, anchor="ls"); cut = Image.new("L", im.size, 0); ImageDraw.Draw(cut).rectangle((x - 0.004 * H, 0, x + (n + 0.02 * H) * u, H), fill=255); mask.paste(255, (0, 0), Image.composite(one, Image.new("L", im.size, 0), cut))
+    dark = mask.filter(ImageFilter.GaussianBlur(0.012 * H)).point(lambda q: min(255, int(q * 1.5))); im = Image.composite(Image.new("RGB", im.size, (4, 5, 7)), im, dark.point(lambda q: int(q * 0.80))); return Image.composite(Image.new("RGB", im.size, (240, 243, 248)), im, mask)

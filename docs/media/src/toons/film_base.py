@@ -86,6 +86,7 @@ def driver(m):
 
 
 RX_AERIALS = ((126.0, 88.0), (126.0, 142.0))
+AV = (82.0, 8.0)                                                                   # the picture plug of the receiver: x, height above the deck
 
 
 def receiver(m):
@@ -99,7 +100,7 @@ def receiver(m):
         b.cyl((x1 - 1, y, z + 8), (x1 + 6, y, z + 8), 3.6, m["gold"]); b.cyl((x1 + 6, y, z + 5), (x1 + 6, y, z + 20), 4.4, m["black"])
         p, q = np.array((x1 + 6, y, z + 20.0)), np.array((x1 + 14, y + lean * 16, z + 92.0))
         b.cyl(p, q, 3.0, m["black"]); b.cyl(q, q + (q - p) * 0.16, 4.8, m["black"]); b.ball(q + (q - p) * 0.16, 4.8, m["black"])
-    b.cyl((x0 - 6, y0 + 16, z + 8), (x0, y0 + 16, z + 8), 4.2, m["yellow"])
+    b.cyl((AV[0], y0 - 6, z + AV[1]), (AV[0], y0, z + AV[1]), 4.2, m["yellow"])      # on the side that looks at the computer
     return b
 
 
@@ -137,7 +138,9 @@ def electronics(root):
     x0, x1, y0, y1 = BAT; z = GZ
     for name, c, d in (("el_red", m["red"], 0), ("el_blk", m["black"], 6)):              # short cable from the plug up into the box
         out["battery"].append(wire(name, [(x0 - 9, y1 - 11 + d, z + 10), (x0 - 16 - d, y1 - 14, z + 30), (x0 - 16 - d, y0 + 10, z + 40), (x0 - 8 - d, 190, z + 34)], 2.4, c, root))
-    out["receiver"].append(wire("el_av", [(56, 91, z + 8), (44, 88, z + 6), (50, 62, z + 6), (58, 30, z + 6), (49, 12, -148)], 2.0, m["yellow"], root))
+    # picture cable: straight out of a socket of the computer, over the edge of the white plate (x = 53), down on the deck, a loose bend, up into the plug. It touches nothing on its way: check_wires.py
+    out["receiver"].append(wire("el_av", [(48.4, 22, -153.7), (56, 22, -153.7), (63, 22.5, -156.5), (70, 25, -165.5), (78, 32, z + 3.0), (87, 42, z + 2.7), (87, 52, z + 3.2), (AV[0], 61, z + AV[1] - 0.3), (AV[0], 69.5, z + AV[1])], 2.0, m["yellow"], root))
+    out["receiver"].append(wire("el_av_end", [(48.4, 22, -153.7), (52, 22, -153.7), (56, 22, -153.7)], 3.1, m["black"], root))
     return out
 
 
@@ -191,7 +194,7 @@ def plan_launcher(ids, group):
         P("winch", group("winch") + group("square blocks") + ["winch_line_pack"] + k("s:winch frame"), t(7.5), [(-74.6, 0, -50.3)], 0.6, (-0.95, -0.4), (Y, 150), 30, True),
         P("stand", ["winch_bracket"], t(7.5), [(0, -110, 4), (0, 0, 4)], 0.6, (-0.8, -0.8), (Y, 70), 25), P("lever 1", group("left: dart"), t(7.5), [dg(150, 15)], 0.6, (-0.3, 0.9), (Y, 70), 25), P("lever 2", group("right: sled"), t(7.5), [dg(210, 15)], 0.6, (0.4, -0.8), (Y, 70), 25),
         P("stand screws", k("s:gear stand"), t(8.0), [(0, -60, 45), (0, 0, 45)], 0.6, (-0.6, 0.5), (Z, 0), 20, turns=2),
-        P("winch gear", ["winch_gear", "s:winch gear hub"], t(8.0), [(0, -70, 0)], 1.0, (-0.9, 0.2), (Y, 180), 25), P("gears", [f"winch_idler_{n}" for n in (1, 2, 3)], t(8.0), [(0, -70, 0)], 1.0, (-0.7, 0.8), (Y, 200), 25), P("bar", ["winch_idler_bar"] + k("s:gear bar"), t(8.5), [(0, -80, 0)], 0.9, (-0.9, -0.3), (Y, 60), 25),
+        P("winch gear", ["winch_gear", "s:winch gear hub"], t(8.0), [(0, -70, 0)], 1.0, (-0.9, 0.2), (Y, 180), 25), P("gears", [f"winch_idler_{n}" for n in (1, 2, 3)], t(8.0), [(0, -70, 0)], 1.0, (-0.7, 0.8), (Y, 200), 25), P("bar", ["winch_idler_bar"] + k("s:gear bar"), t(8.5), [(0, -75, 75), (0, -28, 0)], 0.9, (-0.7, 0.8), (Y, 60), 25),
         P("motor", gear, t(8.5), [(0, -150, 0)], 1.2, (0.85, -0.6), (Y, 80), 40, True), P("motor screws", k("s:motor foot"), t(9.0), [(58, 15, 50), (0, 0, 50)], 0.6, (0.8, 0.3), (Z, 0), 20, turns=2),
         P("lever 3", group("third lever"), t(9.0), [(109.2, -1.3, -64), (9.2, -1.3, -64), (-20.8, -1.3, -12), (0, -1.3, 0)], 0.9, (0.8, -0.8), (Y, 0), 10),
         # electronics, one after the other
@@ -283,25 +286,16 @@ AWAY = (0.0, -0.55, 0.45)                                            # while the
 def aside(t): return soft((t - B2 - 11.45) / 0.75) * (1 - soft((t - B2 - 15.45) / 0.65))
 
 
-# while a group's labels stand, everything they do not name goes darker (as in bu1b): (from, to, the parts that stay bright), seconds after the beginning of bu2b
-LIT = [(4.55, 6.9, ("launch_rail", "launch_carriage", "launch_spring", "coil_")),
-       (9.0, 11.4, ("motor_", "winch_idler", "winch_gear", "launch_big_gear", "launch_drive_gear", "winch_drum", "winch_line_pack")),
-       (13.15, 15.5, ("el_computer", "el_control", "el_driver", "el_receiver")),
-       (16.6, 19.0, ("watch", "el_battery"))]
-
-
 def dimmer(fr):
-    """-> set(t): darkens what is not named. The materials of the dart are wired for this by take() already, the others here"""
-    wires = dict(el_av="el_receiver", el_red="el_battery", el_blk="el_battery", el_plug="el_battery")
+    """-> set(t): the machine in its deep colours, the same all the time (deep() in film_build.py). The materials of the dart are wired for this by take() already, the others here"""
+    wires = dict(el_av="el_receiver", el_av_end="el_receiver", el_red="el_battery", el_blk="el_battery", el_plug="el_battery")
     def id_(o): n = o.name; return wires.get(n) or ("watch" if n.startswith("base_watch") else n[5:] if n.startswith("base_") else n)      # object -> id in the plan
     dart = [x for q in fr.PD for x, *_ in q.items]; named = {x: id_(x) for q in fr.PL for x, *_ in q.items}
     done = {m for o in dart if o.type in ("MESH", "CURVE") for m in o.data.materials}
     from types import SimpleNamespace as N
     looks([N(type="MESH", data=N(materials=[m for m in o.data.materials if m and m not in done])) for o in named if o.type in ("MESH", "CURVE")])
     def set_(t):
-        u = [(soft((t - B2 - a + 0.1) / 0.35) * (1 - soft((t - B2 - b + 0.15) / 0.35)), keep) for a, b, keep in LIT]; all_ = max(x for x, _ in u)
-        for o, i in named.items(): look_of(o, dull=0.62 * max([x for x, keep in u if not i.startswith(keep)] or [0.0]))
-        for o in dart: look_of(o, dull=0.62 * all_)
+        for o in named: look_of(o, dull=deep(t))                     # the dart: dart_looks()
     return set_
 
 
@@ -340,18 +334,9 @@ def lifted(t0):
     both.marks, both.PL, both.PD = fr.marks, fr.PL, fr.PD; return both
 
 
-def flights():
-    """the pictures of bu2b in which something shoots through: each is blended from 4 moments (film.py, rule 13)"""
-    on = [(p.click - p.dur - B2, p.click - B2) for p in plan_launcher(ids(), page())] + [(11.45, 12.2), (15.45, 16.1)]; out = []
-    for a, b in sorted((int(a * FPS), int(math.ceil(b * FPS))) for a, b in on):
-        if out and a <= out[-1][1] + 1: out[-1][1] = max(out[-1][1], b)
-        else: out.append([a, b])
-    return [(a, b, 4) for a, b in out]
-
-
-@shot("bu2b_launcher", spp=8, noise=0.1, quick=flights())
+@shot("bu2b_launcher", spp=8, noise=0.1)                                # no quick=: parts and eye are keyed, the renderer blurs them itself
 def bu2b_launcher(o): return lifted(B2)
 
 
-@shot("bu3b_drop", spp=10, noise=0.1, quick=[(2, 19, 4), (24, 40, 8)])
+@shot("bu3b_drop", spp=10, noise=0.1)
 def bu3b_drop(o): return lifted(B3)

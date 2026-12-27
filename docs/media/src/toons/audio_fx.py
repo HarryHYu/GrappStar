@@ -668,4 +668,42 @@ def rubber(sec, v, r):
 @fx(-17)
 def loose(sec, v, r):
     """the nose of the dart goes into loose soil on a slope: a short soft thump without a hop, crumbs jump up and trickle down for a third of a second"""
-    n, t = T(0.42); s = L.soil(1500 * np.exp(-t / 0.10) * np.minimum(1, t / 0.006), r, 0.25).mean(1); g = tvnoise(n, r, lambda F, q: hump(F, 1300, 8, 8)) * np.exp(-t / 0.045) * np.minimum(1, t / 0.002); return soft_ends(L.place(one((thump(132, 0.10, r, 0.35), 0, 1.0), (g, 0, 0.55), (s, 0.004, 0.55)), 0), 0.0003, 0.12), 0.0
+    n, t = T(0.42); s = L.soil(1500 * np.exp(-t / 0.10) * np.minimum(1, t / 0.006), r, 0.25).mean(1); g = tvnoise(n, r, lambda F, q: hump(F, 620, 9, 9)) * np.exp(-t / 0.060) * np.minimum(1, t / 0.002); f = 128 + 50 * np.exp(-t / 0.02); w = (tone(f) + 0.5 * tone(1.9 * f) + 0.25 * tone(3.1 * f)) * np.exp(-t / 0.075) * np.minimum(1, t / 0.0015)
+    x = one((w, 0, 1.0), (g, 0, 0.75), (s, 0.004, 0.40)); return soft_ends(L.place(np.tanh(2.2 * x), 0), 0.0003, 0.12), 0.0          # rounded: full, without a sharp top
+
+
+# ------------------------------------------------------------------------------------------------ fourth version: the calculated tumble, the anchor from the right
+@fx(-10)
+def tumble(sec, v, r, slap=0.0):
+    """the dart knocks on loose soil as it tumbles: a dull hollow plastic body, a little soil under it, every time a little different. slap: its tail smacks flat on the ground"""
+    n, t = T(0.34); a, b = r.uniform(0.120, 0.155), r.uniform(0.045, 0.060); p = r.uniform(0.86, 1.18); f0 = 138 * p * (1 + 0.45 * np.exp(-t / 0.012)); w = (tone(f0) + 0.45 * tone(2.3 * f0) + 0.22 * tone(3.7 * f0)) * np.exp(-t / (0.036 + 0.022 * slap)) * np.minimum(1, t / 0.0012)
+    k = lp(knock(r.uniform(0.0016, 0.0030), PLAST(round(a, 3), round(b, 3), 0.003, 20, 0.10), r), 3400); g = tvnoise(n, r, lambda F, q: hump(F, 900 * p, 8, 9)) * np.exp(-t / 0.030) * np.minimum(1, t / 0.0015); s = L.soil(1300 * np.exp(-t / 0.06), r, 0.2).mean(1); y = one((w, 0, 1.0), (k, 0, 0.75), (g, 0, 0.45 + 0.35 * slap), (s, 0.006, 0.22))
+    if slap: y = one((y, 0, 1.0), (tvnoise(n, r, lambda F, q: hump(F, 1500, 9, 9)) * np.exp(-t / 0.016), 0, 0.55 * slap))
+    return soft_ends(L.place(np.tanh(1.8 * y), r.uniform(-0.15, 0.15)), 0.0002, 0.10), 0.0
+
+
+@fx(-25, 1.4)
+def rock(sec, v, r):
+    """it lies on its side and rocks to and fro, each time slower, lower and softer: a small round funny tone"""
+    n, t = T(sec); u = t / sec; ph = 2 * np.pi * np.cumsum(3.6 - 1.7 * u) / SR; sw = np.sin(ph); f = 330 * 2 ** (-0.95 * u) * (1 + 0.13 * sw); y = (tone(f) + 0.38 * tone(2 * f) + 0.20 * tone(3 * f)) * (0.25 + 0.75 * np.abs(sw)) * (1 - 0.65 * u); return soft_ends(L.place(y, 0.25 * sw), 0.03, 0.15), 0.0
+
+
+@fx(-17)
+def skip(sec, v, r):
+    """the nose knocks on dry ground and jumps off again: a short full knock, a handful of dry crumbs sprays up and patters down, nothing scrapes"""
+    n, t = T(0.40); f0 = 150 + 70 * np.exp(-t / 0.014); w = (tone(f0) + 0.5 * tone(2.1 * f0) + 0.25 * tone(3.4 * f0)) * np.exp(-t / 0.055) * np.minimum(1, t / 0.0012); k = lp(knock(0.0022, PLAST(0.141, 0.052, 0.003, 20, 0.12), r), 3600); g = tvnoise(n, r, lambda F, q: hump(F, 800, 8, 9)) * np.exp(-t / 0.035) * np.minimum(1, t / 0.0015); x = np.tanh(2.2 * one((w, 0, 1.0), (k, 0, 0.6), (g, 0, 0.5))); c, at = np.zeros(n), 0.03
+    while at < 0.30: z = tvnoise(240, r, lambda F, q: hump(F, r.uniform(1800, 4200), 7, 7)) * np.exp(-np.arange(240) / 45.0); add(c, at, z / np.abs(z).max(), r.uniform(0.3, 1) * np.exp(-at / 0.13)); at += r.uniform(0.004, 0.016)
+    return soft_ends(L.place(one((x, 0, 1.0), (c, 0, 0.30)), 0), 0.0003, 0.12), 0.0
+
+
+@fx(-20, 0.55, True)
+def coming(sec, v, r):
+    """slow motion: the heavy anchor comes nearer. A dull, deep, slowed-down whoosh that grows until it is there. In his head, like the other sounds of the Moon"""
+    n, t = T(sec); u = t / sec; e = (0.10 + 0.90 * u ** 2.0) * (0.80 + 0.20 * np.sin(2 * np.pi * np.cumsum(5 + 9 * u) / SR)); x = tvnoise(n, r, lambda F, q: hump(F, 210 * 2 ** (1.7 * np.minimum(q / sec, 1) ** 1.5), 8, 9)) * e; return soft_ends(L.place(x + 0.25 * np.abs(x).max() * tone(75 * 2 ** (0.8 * u)) * e, 0), 0.06, 0.006), 0.0
+
+
+@fx(-5, inside=True)
+def clonk(sec, v, r):
+    """a cast iron anchor on a helmet: hard, metal, unmistakable. CLONK, and a short ring; the bowl round his ears answers"""
+    n, t = T(0.75); i = body([523, 1187, 1874, 2790, 3960, 5210], [0.26, 0.21, 0.15, 0.11, 0.07, 0.045], [1, 0.95, 0.75, 0.55, 0.40, 0.25]); i = i * np.minimum(1, np.arange(len(i)) / 12); k = L.knock(0.0007, VISOR, r, 0.2); h = tone(300 + 190 * np.exp(-t / 0.008)) * np.exp(-t / 0.060)
+    y = one((i, 0, 1.0), (hp(k, 250), 0, 0.85), (h, 0, 0.70), (hp(r.standard_normal(480), 1500) * np.exp(-np.arange(480) / 60.0), 0, 0.45)); return soft_ends(L.place(np.tanh(2.6 * y / np.abs(y).max()), 0), 0.0001, 0.2), 0.0

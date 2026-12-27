@@ -225,9 +225,8 @@ def en4_anchor(o):
 
 # ------------------------------------------------------------------ en4b: the same joke, second version: now before the credits, and the blow is much harder
 B_HIT, B_FLASH, B_GO, B_OUT = 192 / FPS, 194 / FPS, 205 / FPS, 210 / FPS      # touch (2 pictures stand still), white picture, end of the slow motion, both past the camera
-SIZE0, SIZE1, TURN = 169.3 / FPS, 187 / FPS, 173.5 / FPS                  # from SIZE0 to SIZE1 it goes from size 1 (so the pictures before are drawn) to SHOW's size: nearer, but still growing in the picture; from TURN to the touch the anchor swings into full view beside the helmet; during the first two fast pictures it turns back into its tumbling
-HELMET = (-0.1228, -0.0137, 0.4186)                                                   # middle of his helmet at the touch
-SHOW = dict(right=0.105, up=0.090, deep=0.052, slant=30, trail=22, roll=35, size=0.46)  # place of its crown seen from the camera, measured from the middle of the helmet (m); how its shaft slants, leans away, how far it is rolled (degrees)
+WIDE = ((0.50, -1.78, 0.115), (0.10, 0.0, 0.415), 38)                 # camera from 7 s on: low, so that his head and the anchor stand before the black sky, wide, with room on the right. Everything of the blow happens in the plane of its picture
+HITS = dict(size=0.44, slant=28, side=22, gap=0.1500, spin=136)         # the anchor beside the helmet: its size, how its shaft slants up to the right, from how far above it comes, from the middle of the helmet to the crown at the touch (m), how fast it turns on the way in (degrees a second)
 B_CUT = 10.4                                                          # black
 
 
@@ -249,45 +248,46 @@ def flag_kit(root, tilt, wave, t, name="flag"):
     return k
 
 
-@shot("en4b_anchor", spp=12, noise=0.06, quick=[(169, 174, 4), (175, 179, 8), (195, 197, 8), (204, 204, 8), (205, 207, 10), (208, 215, 24), (216, 217, 10), (218, 220, 4)])
+@shot("en4b_anchor", spp=12, noise=0.06, quick=[(169, 171, 8), (172, 191, 20), (195, 204, 8), (205, 211, 48), (212, 212, 16), (213, 226, 8)])
 def en4b_anchor(o):
     G = SHARE; YAW = -66; at0 = (-0.13, 0.0); m = Prints(9, craters=((1.4, 2.0, 0.6, 0.12), (-0.5, 1.5, 0.35, 0.07), (0.05, -0.75, 0.2, 0.035))); z0 = float(m.z(*at0)) - 0.009; m.sole = z0 - 0.0045; root0 = T(*at0, z0) @ R("Z", YAW) @ S(G); fl_, fr_ = (0.03, 0.155, 0.0), (0.03, -0.155, 0.0)
     m.boots = [(*(root0 @ Vector((f[0] + 0.045, f[1] + sg * 0.007, 0)))[:2], math.radians(YAW + sg * 9)) for f, sg in ((fl_, 1), (fr_, -1))]; m.build(); m.rocks(seed=8); fl = ground(m, -1.6, 1.6, -1.6, 1.6); SUN = (-122, 26)
-    Q.space(*SUN, 5.6, (95.0, 7.6, 2.0)); C0 = Vector((0.46, -1.60, 0.40)); near = Vector((0.27, -1.10, 0.43)); cam = Cam([(0, tuple(C0 + Vector((0.03, -0.12, 0.0))), (0.08, 0, 0.325), 38), (7.05, tuple(C0 + Vector((0, 0.03, 0))), (0.075, 0, 0.335), 38), (B_HIT - 0.10, tuple(near), (-0.045, 0, 0.42), 38), (B_FLASH, tuple(near), (-0.045, 0, 0.42), 38), (B_FLASH + 2 / FPS, tuple(near + Vector((0.05, -0.13, -0.05))), (-0.04, 0, 0.42), 38), (B_GO, tuple(near + Vector((0.07, -0.20, -0.04))), (-0.03, 0, 0.41), 38), (B_GO + 3 / FPS, tuple(C0), (0.09, 0, 0.345), 38), (11, tuple(C0), (0.09, 0, 0.345), 38)],
-        shake=lambda t: tuple(a + b + c for a, b, c in zip(quake(t, B_FLASH, 0.022, 0.40), quake(t, B_GO, 0.012, 0.25, 1), quake(t, B_OUT - 1 / FPS, 0.045, 0.75, 2))))
-    him = Actor("astronaut", "him"); K.mat("iron", "#79838d", 0.42, 0.25); K.mat("iron2", "#939da6", 0.40, 0.25); lit = [[n for n in K._m[q].node_tree.nodes if n.type == "BSDF_PRINCIPLED"][0].inputs for q in ("iron", "iron2")]; [setattr(q["Emission Color"], "default_value", (0.62, 0.66, 0.70, 1)) for q in lit]; an = K.anchor(root=Matrix()); sh = K.anchor(root=Matrix(), name="shade"); GA = G * 1.12; ink = K.mat("shadeonly", "#000000", 1, vary=0, bevel=0); sh.box(0.07, 0.52, 0.075, ink, T(0, 0, 0.62)); sh.limb((0, 0, 0), (0, 0, 0.72), 0.050, 0.042, ink)      # the shadow has to read as an anchor: cross bar in the same plane as the arms
+    Q.space(*SUN, 5.6, (95.0, 7.6, 2.0)); C0 = Vector((0.46, -1.60, 0.40)); cam = Cam([(0, tuple(C0 + Vector((0.03, -0.12, 0.0))), (0.08, 0, 0.325), 38), (7.05, tuple(C0 + Vector((0, 0.03, 0))), (0.075, 0, 0.335), 38)], shake=lambda t: tuple(a + b + c for a, b, c in zip(quake(t, B_FLASH, 0.009, 0.35), quake(t, B_GO, 0.005, 0.25, 1), quake(t, B_GO + 3 / FPS, 0.008, 0.45, 2))))
+    first = cam.w; wide = np.array([*WIDE[0], *WIDE[1], WIDE[2], 9.0, -0.10, 0.0, 0.42]); after = np.array([*(C0 + Vector((0.02, -0.06, 0))), 0.09, 0, 0.345, 38, 9.0, 0.09, 0, 0.345])
+    def view(t): u = up(t, 6.05, 7.0); q = first(t) * (1 - u) + wide * u; v = up(t, 8.95, 10.3); return q * (1 - v) + after * v           # sinks while he looks up; rises again over the empty place, so that one sees his prints
+    cam.w = view; W0, W1 = Vector(WIDE[0]), Vector(WIDE[1]); pf = (W1 - W0).normalized(); pr = pf.cross(Vector((0, 0, 1))).normalized(); pu = pr.cross(pf); turn2 = lambda deg: Matrix.Rotation(math.radians(deg), 4, -pf)      # right, up, into the picture; turn2 = against the clock in the picture
+    him = Actor("astronaut", "him"); K.mat("iron", "#79838d", 0.42, 0.25); K.mat("iron2", "#939da6", 0.40, 0.25); lit = [[n for n in K._m[q].node_tree.nodes if n.type == "BSDF_PRINCIPLED"][0].inputs for q in ("iron", "iron2")]; [setattr(q["Emission Color"], "default_value", (0.62, 0.66, 0.70, 1)) for q in lit]; an = K.anchor(root=Matrix()); sh = K.anchor(root=Matrix(), name="shade"); GA = G * 1.12; [setattr(q, "matrix_basis", R("Z", 68) @ q.matrix_basis) for q in an.parts[2:5]]; ink = K.mat("shadeonly", "#000000", 1, vary=0, bevel=0); sh.box(0.07, 0.52, 0.075, ink, T(0, 0, 0.62)); sh.limb((0, 0, 0), (0, 0, 0.72), 0.050, 0.042, ink)      # the shadow has to read as an anchor: cross bar in the same plane as the arms
     for q in sh.parts: q.visible_camera = q.visible_diffuse = q.visible_glossy = q.visible_transmission = False
     FO = Vector((0.24, -0.66, 0)); fz = (float(fl(*(root0 @ FO)[:2])) - root0.translation.z) / G; FO.z = fz; down = path([(-1, 0.32), (0.08, 0.32), (0.28, 0.18), (0.60, 0.22), (0.78, 0.075), (1.08, 0.115), (1.25, 0.0), (12, 0.0)])       # how far the stick still has to go in
     A = dict(fL=fl_, fR=fr_, helmet=True, kL=(1, 0.35, 0), kR=(1, -0.35, 0)); hipL, hipR = (0.03, 0.40, 0.56), (0.03, -0.40, 0.56); akim = dict(L=hipL, R=hipR, eL=(-0.5, 1, 0.1), eR=(-0.5, -1, 0.1))
     keys = Keys([(0.0, dict(hip=(0.0, 0, 0.47), lean=(0, 14, -26), head=(0, 10, -22), gaze=(1, -0.25, -0.15), L=(0.10, 0.46, 0.60), R=(0.24, -0.66, 0.9), brow=-16, lid=0.25, mouth=0.0, eR=(-0.2, -1, -0.4))), (1.27, dict(hip=(0.0, 0, 0.44), lean=(0, 18, -26))), (1.45, dict()), (1.75, dict(hip=(0, 0, 0.495), lean=(0, -3, -14), head=(0, 4, -30), brow=6, lid=0.30, mouth=0.25)), (2.05, akim), (2.30, dict(lean=(0, -6, 0), head=(0, -10, 0), gaze=(1, -0.02, 0.0), lid=0.46, mouth=0.0, brow=8, browz=0.015)), (5.95, dict()),
-        (6.05, dict(gaze=(1, 0.85, -0.45), lid=0.30)), (6.30, dict(head=(0, 12, 30), lean=(0, 2, 5), brow=2)), (6.42, dict(brow=20, browz=0.03, lid=0.12, mouth=0.12)), (6.72, dict()), (6.80, dict(gaze=(1, 0.9, 0.15))), (7.02, dict(head=(0, -8, 44), lean=(0, -2, 14), gaze=(1, 0.7, 0.10))), (7.12, dict(wide=1.0, lid=0.0, brow=26, browz=0.04, mouth=0.35)), (7.30, dict()), (7.44, dict(head=(0, -6, -4), lean=(0, 4, 0), gaze=(1, -0.02, 0.0), mouth=1.0, L=(0.17, 0.49, 1.15), R=(0.17, -0.49, 1.15), eL=(0.3, 1, -0.9), eR=(0.3, -1, -0.9), hip=(0.02, 0, 0.46)), pop), (B_HIT, dict(head=(0, -9, -4), L=(0.16, 0.49, 1.19), R=(0.16, -0.49, 1.19))),
-        # the blow: hips go first, the head stays behind and is thrown back, then arms and legs follow like rope
-        (B_FLASH, dict()), (B_FLASH + 2 / FPS, dict(hip=(0.13, 0, 0.50), lean=(0, -20, 0), head=(0, -34, 10), brow=30, eL=(0, 1, -0.2), eR=(0, -1, -0.2)), brake), (B_FLASH + 6 / FPS, dict(hip=(0.16, 0, 0.52), lean=(0, -32, 4), head=(0, -12, -14), cross=0.14, L=(-0.06, 0.56, 1.10), R=(-0.10, -0.58, 1.06), toe=(25, 30))), (B_GO, dict(hip=(0.18, 0, 0.54), lean=(0, -38, 6), head=(0, 2, 10), cross=0.18, L=(-0.34, 0.46, 1.10), R=(-0.38, -0.44, 1.02), fL=(-0.26, 0.26, 0.10), fR=(-0.18, -0.24, 0.05), toe=(50, 45))), (B_GO + 3 / FPS, dict(head=(0, -50, 0), L=(-0.20, 0.66, 0.90), R=(-0.44, -0.40, 0.90), fL=(-0.36, 0.30, 0.30), fR=(-0.10, -0.34, 0.12), kR=(1, -0.8, 0)))], A)
+        (6.05, dict(gaze=(1, 0.62, -0.30), lid=0.30)), (6.30, dict(head=(0, 6, 11), lean=(0, 2, 2), brow=2)), (6.42, dict(brow=20, browz=0.03, lid=0.12, mouth=0.12)), (6.72, dict()), (6.80, dict(gaze=(1, 0.56, 0.18))), (7.00, dict(head=(0, -8, 14), lean=(0, -2, 3), gaze=(1, 0.50, 0.18))), (7.10, dict(wide=1.0, lid=0.0, brow=26, browz=0.04, mouth=0.35)), (7.28, dict()),
+        (7.44, dict(head=(0, -4, 12), lean=(5, 2, 2), gaze=(1, 0.36, 0.12), mouth=1.0, L=(0.36, 0.50, 0.66), R=(0.14, -0.50, 1.20), eL=(0, 1, -0.6), eR=(0.3, -1, -0.9), hip=(0.0, -0.02, 0.46)), pop), (B_HIT, dict(head=(6, -5, 10), lean=(9, 0, 0), gaze=(1, 0.42, 0.10), hip=(0.0, -0.05, 0.45))),
+        # the blow, all in the plane of the picture: the head snaps to the left first, then the body, the feet leave the ground, arms and legs follow like rope
+        (B_FLASH, dict()), (B_FLASH + 2 / FPS, dict(head=(40, -6, 4), brow=30, cross=0.10, L=(0.30, 0.56, 0.74)), brake), (B_FLASH + 6 / FPS, dict(head=(30, -4, -4), lean=(22, 0, 0), hip=(0.0, -0.06, 0.50), cross=0.16, L=(0.24, 0.62, 0.80), R=(0.10, -0.40, 1.24), fL=(0.03, 0.22, 0.09), fR=(0.03, -0.12, 0.05), toe=(20, 25))), (B_GO, dict(head=(20, 0, 0), lean=(30, 0, 0), hip=(0.0, -0.05, 0.54), cross=0.20, L=(0.16, 0.66, 0.72), R=(0.06, -0.30, 1.30), fL=(0.05, 0.42, 0.20), fR=(0.02, 0.08, 0.14), toe=(45, 40))), (B_GO + 4 / FPS, dict(head=(8, 0, 0), L=(0.10, 0.66, 0.62), R=(0.06, -0.52, 1.10), fL=(0.06, 0.52, 0.24), fR=(-0.04, 0.10, 0.06)))], A)
     hum = lambda t: up(t, 2.45, 2.75) * (1 - up(t, 5.85, 6.0)); BEAT = 0.46                 # he rocks his head to the shanty he hums
-    # way of the anchor, as seen from the camera, and from the touch on together with him
-    crown = root0 @ Vector((-0.47, 0.05, 0.62)); e = crown - C0; azh, elh, dh = math.degrees(math.atan2(e.y, e.x)), math.degrees(math.asin(e.z / e.length)), e.length
-    w = path([(2.6, 92.0, 0.6, math.log(170)), (3.25, 93.3, 2.2, math.log(140)), (4.4, 95.0, 4.7, math.log(70)), (5.5, 96.4, 5.2, math.log(34)), (6.4, 98.2, 5.6, math.log(15)), (7.05, 100.4, 5.4, math.log(6.5)), (7.42, azh - 5.5, elh + 5.0, math.log(2.95)), (B_HIT, azh, elh, math.log(dh))])
-    hipv = Vector((0, 0, 0.55)); P0 = root0 @ hipv; way = (C0 + Vector((-0.27, 0.0, -0.07)) - P0); VN = way.normalized(); LW = way.length; way1 = (C0 + Vector((-0.17, 0.0, -0.07)) - P0); BACK = lambda t: up(t, B_OUT, 215.4 / FPS)      # they pass well beside the lens, or it gets dark for a picture; way1, BACK: from picture 216 on the end of the rope runs as in the pictures that are there already
-    def gone(t): return 0.0 if t <= B_FLASH else 0.13 * brake((t - B_FLASH) / (B_GO - B_FLASH)) if t < B_GO else 0.13 + (LW - 0.13) / (B_OUT - 0.5 / FPS - B_GO) * (t - B_GO)
-    def low0(t):
-        if t >= B_HIT: return crown + VN * gone(t)
-        a, b, c = w(t); a, b, c = math.radians(a), math.radians(b), math.exp(c); return C0 + Vector((math.cos(a) * math.cos(b), math.sin(a) * math.cos(b), math.sin(b))) * c
-    # one has to see at a glance that it is the anchor: its crown meets the edge of the back of the helmet, both arms, shaft and bar stand free beside it
-    HC = Vector(HELMET); vf = (HC - near).normalized(); vr = vf.cross(Vector((0, 0, 1))).normalized(); vu = vr.cross(vf); sl, tr = math.radians(SHOW["slant"]), math.radians(SHOW["trail"]); az = ((vr * math.cos(sl) + vu * math.sin(sl)) * math.cos(tr) + vf * math.sin(tr)).normalized(); ax = (vf - az * vf.dot(az)).normalized(); ay = az.cross(ax)
-    seen = (Matrix((ax, ay, az)).transposed() @ R("Z", SHOW["roll"]).to_3x3()).to_quaternion(); shift = HC + vr * SHOW["right"] + vu * SHOW["up"] + vf * SHOW["deep"] - crown
-    turn = lambda t: up(t, TURN, B_HIT - 1 / FPS); free = lambda t: 1 - up(t, B_GO, B_GO + 1.4 / FPS)
-    size = lambda t: math.exp(math.log(SHOW["size"]) * up(t, SIZE0, SIZE1)); hang = lambda t: up(t, SIZE0, TURN) * (1 - BACK(t))      # hang: the rope sits on the ring as it is drawn
-    def low(t): return low0(t) + shift * (turn(t) * free(t))
-    def man(t):
-        s = max(0.0, t - B_GO); a = lin((t - B_FLASH) / (B_GO - B_FLASH)); trem = 0.0035 * math.sin(t * 90) * (7.44 < t < B_HIT); return T(*(P0 + VN * gone(t) + Vector((trem, 0, 0)))) @ R("Z", YAW - 5 * a) @ R("Y", 16 * a + 60 * soft(s / 0.2)) @ R("X", -10 * a - 75 * rush(s / 0.21)) @ S(G) @ T(*(-hipv))
-    def big(t): return GA * max(1.0, (low(t) - C0).length / 15.0) ** 0.82
-    tab = np.arange(2.6, 12.0, 1 / 240); PT0 = np.array([low0(t) for t in tab]); PT2 = np.array([(way1.normalized() * way1.length / LW - VN) * gone(t) for t in tab]); PT1 = np.array([turn(t) for t in tab])[:, None] * np.array(shift); bk = (low0(B_HIT - 0.12) - low0(B_HIT - 0.01)).normalized()
-    def back(t): return (low0(t - 0.02) - low0(t + 0.02)).normalized() if t < B_HIT - 0.03 else bk.lerp(-VN, up(t, B_HIT, B_GO + 2 / FPS)).normalized()
-    def anc(t):
-        q = back(t).to_track_quat("Z", "Y").to_matrix().to_4x4() @ R("Z", 25 + 120 * (min(t, B_HIT) - B_HIT) + 260 * max(0, t - B_GO)); k = turn(t) * free(t)
-        return T(*low(t)) @ (q.to_quaternion().slerp(seen, k).to_matrix().to_4x4() if k > 0 else q) @ S(big(t))
+    # the way of the two after the touch: slowly to the left and off the ground, then away
+    hipv = Vector((0, 0, 0.55)); P0 = root0 @ hipv
+    def slow(t): return lin((t - B_FLASH) / (B_GO - B_FLASH))
+    def off(t): n = max(0.0, (t - B_GO) * FPS); a = slow(t); return pr * (-0.055 * brake(a) - (0.060 * n + 0.014 * n * n)) + pu * (0.055 * soft(a) + 0.045 * n) + pf * (0.03 * a + 0.012 * n)
+    def roll(t): return 7 * soft(slow(t)) + 60 * soft(max(0.0, t - B_GO) * FPS / 6)
+    def man(t): trem = 0.0025 * math.sin(t * 90) * (7.44 < t < B_HIT); return T(*(P0 + off(t) + pr * trem)) @ turn2(roll(t)) @ R("Z", YAW) @ S(G) @ T(*(-hipv))
+    def helm(t): p = keys(t); return man(t) @ T(*p["hip"]) @ R("Z", p["lean"][2]) @ R("Y", p["lean"][1]) @ R("X", p["lean"][0]) @ T(0, 0, 0.54) @ R("Z", p["head"][2]) @ R("Y", p["head"][1]) @ R("X", p["head"][0]) @ Vector((0, 0, 0.265))
+    # way of the anchor: far away in the sky on the right, nearer, out to the right edge, then across the picture to the side of his helmet; from the touch on it stays at the helmet
+    side = pr * math.cos(math.radians(HITS["side"])) + pu * math.sin(math.radians(HITS["side"])); hit = helm(B_HIT) + side * HITS["gap"] - pr * 0.0
+    far = path([(2.6, 88.8, 1.0, math.log(170)), (3.25, 88.6, 2.8, math.log(140)), (4.4, 88.2, 5.0, math.log(70)), (5.5, 87.8, 7.0, math.log(34)), (6.4, 86.8, 9.0, math.log(15)), (7.05, 84.0, 11.5, math.log(6.5)), (7.42, 80.0, 14.0, math.log(2.6)), (7.8, 78.0, 14.5, math.log(1.9))])
+    def low(t):
+        if t >= B_HIT: return helm(t) + (turn2(0.8 * (roll(t) - 7) * (t > B_GO)) @ side) * (HITS["gap"] + 0.02 * max(0.0, (t - B_GO) * FPS))
+        a, b, c = far(t); a, b, c = math.radians(a), math.radians(b), math.exp(c); q = W0 + Vector((math.cos(a) * math.cos(b), math.sin(a) * math.cos(b), math.sin(b))) * c; d = B_HIT - t; u = up(t, 7.05, 7.48)
+        return q.lerp(hit + pr * 1.50 * d + pu * (0.62 * d - 0.62 * d * d), u) if u > 0 else q
+    seen = path([(2.6, math.log(0.003)), (4.4, math.log(0.0135)), (5.5, math.log(0.029)), (6.4, math.log(0.060)), (7.05, math.log(0.115)), (7.42, math.log(HITS["size"] / 2.0)), (7.5, math.log(HITS["size"] / 1.8))])      # how big it looks: size over distance
+    def big(t): u = up(t, 7.2, 7.5); return HITS["size"] if u >= 1 else (math.exp(float(seen(t)[0])) * (low(t) - W0).length) * (1 - u) + HITS["size"] * u
+    tab = np.arange(2.6, 12.0, 1 / 240); PT = np.array([low(t) for t in tab]); arc = np.r_[0, np.cumsum(np.linalg.norm(np.diff(PT, axis=0), axis=1))]
+    def anc(t):                                                      # flat before us: shaft and arms in the picture, the bar almost
+        a = HITS["slant"] - HITS["spin"] * max(0.0, B_HIT - max(t, 7.2)) - 50 * max(0.0, 7.2 - t) + 6 * slow(t) + 70 * max(0.0, t - B_GO) * FPS / 6
+        z = pr * math.cos(math.radians(a)) + pu * math.sin(math.radians(a)); y = -pr * math.sin(math.radians(a)) + pu * math.cos(math.radians(a)); x = y.cross(z); return T(*low(t)) @ Matrix((x, y, z)).transposed().to_4x4() @ S(big(t))
     def rope(t):
-        k = big(t) / G; c = clock(t); PT = PT0 + PT1 * free(t) + PT2 * BACK(t); arc = np.r_[0, np.cumsum(np.linalg.norm(np.diff(PT, axis=0), axis=1))]; L = 3.6; s0 = float(np.interp(t, tab, arc)); r0 = anc(t) @ Vector((0, 0, 0.85 * mix(1.0, size(t) / big(t), hang(t)))); off = (r0 - low(t)).length; s = np.linspace(0, L * k, 110); q = np.stack([np.interp(s0 - off - s, arc, PT[:, j]) for j in range(3)], 1); q += (np.array(r0) - q[0]) * np.exp(-s / (0.25 * k))[:, None]; u = s / (L * k); sw = up(t, B_FLASH, B_GO + 0.25); amp = k * (0.035 + 0.17 * sw * u) * np.minimum(1, u * 6); q += (amp * np.sin(u * 15 - c * 24))[:, None] * np.array([1.0, 0.1, 0]) + (amp * 0.8 * np.sin(u * 11 - c * 19 + 1))[:, None] * np.array([0, 0, 1.0])
+        k = min(big(t), 1.0) / G; c = clock(t); L = 3.6; s0 = float(np.interp(t, tab, arc)); r0 = anc(t) @ Vector((0, 0, 0.85)); off_ = (r0 - low(t)).length; s = np.linspace(0, L * k, 110); q = np.stack([np.interp(s0 - off_ - s, arc, PT[:, j]) for j in range(3)], 1); q += (np.array(r0) - q[0]) * np.exp(-s / (0.25 * k))[:, None]; u = s / (L * k); sw = up(t, B_FLASH, B_GO + 0.25); amp = k * (0.035 + 0.10 * sw * u) * np.minimum(1, u * 6); q += (amp * np.sin(u * 15 - c * 24))[:, None] * np.array(pu) + (amp * 0.8 * np.sin(u * 11 - c * 19 + 1))[:, None] * np.array(pf)
         if sw > 0:                                                   # it is a rope, no wire: round off the corner of its way
             n = 21; ker = np.hanning(n + 2)[1:-1]; ker /= ker.sum(); z = np.stack([np.convolve(np.r_[2 * q[0, j] - q[n - 1:0:-1, j], q[:, j], 2 * q[-1, j] - q[-2:-n - 1:-1, j]], ker, "same")[n - 1:-(n - 1)] for j in range(3)], 1); q = q * (1 - sw) + z * sw
         if (low(t) - C0).length < 6: q[:, 2] = np.maximum(q[:, 2], fl(np.clip(q[:, 0], -1.6, 1.6), np.clip(q[:, 1], -1.6, 1.6)) + 0.004)
@@ -297,8 +297,14 @@ def en4b_anchor(o):
     zx = Vector((math.cos(math.radians(-22)), math.sin(math.radians(-22)), 0)); zx = (zx - sd * zx.dot(sd)).normalized(); yx = zx.cross(sd); face_on = Matrix(((sd.x, yx.x, zx.x, 0), (sd.y, yx.y, zx.y, 0), (sd.z, yx.z, zx.z, 0), (0, 0, 0, 1)))
     def shade(t): x, y = slide(t); return T(x, y, z0) @ T(*(sd * 1.6)) @ R("Z", 9 * math.sin(t * 1.7)) @ face_on @ S(GA, GA * 0.50, GA * 0.92) @ T(0, 0, -0.35)
     st = K.Kit("glint4"); st.add([(q * math.cos(a), q * math.sin(a), 0) for a, q in ((math.pi / 4 * j, 1.0 if j % 4 == 0 else 0.62 if j % 4 == 2 else 0.085) for j in range(8))], [(0, 1, 7), (1, 2, 3), (3, 4, 5), (5, 6, 7), (1, 3, 5, 7)], K.mat("glintstar", "#fff6dc", 0.5, vary=0, bevel=0, emit=14)); st.parts[0].visible_shadow = False
+    pop_ = [(80, 0.17, 0.040), (38, 0.21, 0.030), (118, 0.20, 0.028), (-8, 0.17, 0.034), (-42, 0.20, 0.040), (-78, 0.17, 0.026), (150, 0.15, 0.022)]          # small stars that jump off the touch: direction in the picture, how far, how big
+    def stars(t):
+        drop("stars"); a = (t - B_FLASH) * FPS
+        if not -0.3 <= a < 9: return
+        k = K.Kit("stars"); c = hit + off(t) * 0.5 - pf * 0.05; F_ = Matrix((pr, pu, -pf)).transposed().to_4x4()
+        for g, d, z in pop_: q = 0.055 + d * brake((a + 0.6) / 8); z = z * (1 - lin((a - 2) / 7) ** 2); w = math.radians(g); k.add([(z * e * math.cos(j * math.pi / 4), z * e * math.sin(j * math.pi / 4), 0) for j, e in enumerate((1.0, 0.22, 1.0, 0.22, 1.0, 0.22, 1.0, 0.22))], [(0, 1, 7), (1, 2, 3), (3, 4, 5), (5, 6, 7), (1, 3, 5, 7)], K.mat("glintstar", "#fff6dc"), T(*(c + pr * q * math.cos(w) + pu * q * math.sin(w))) @ F_ @ R("Z", g + 8 * a)).visible_shadow = False
     fw = root0 @ FO; dirt = [Grit("plant%d" % j, fw, (0, 0, 1), 0.30, 0.95, 90, 1.62, a, 0.06, "#a8a49d", (0.0010, 0.0034), 50 + j, fl, 0.010) for j, a in enumerate((0.27, 0.76, 1.22))]; H0 = B_HIT + 0.02; foot = root0 @ Vector((0.05, 0, 0.02))
-    dirt += [Grit("burst", foot, (0.25, -0.8, 0.6), 1.9, 0.60, 900, 1.62, H0, 0.05, "#a8a49d", (0.0012, 0.0050), 32, fl, 0.055), Grit("ring", foot, (0, 0, 1), 1.1, 0.97, 700, 1.62, H0, 0.03, "#98948e", (0.0010, 0.0040), 34, fl, 0.05), Grit("off", root0 @ Vector((-0.2, 0, 0.8)), (0.1, 0.2, 0.5), 1.0, 0.95, 260, 1.62, H0, 0.02, "#b3aea6", (0.0010, 0.0034), 33, fl, 0.06), Grit("drag", foot + Vector((0.10, -0.35, 0)), (0.2, -0.8, 0.6), 1.5, 0.6, 500, 1.62, clock(B_GO) + 0.05, 0.10, "#a8a49d", (0.0010, 0.0045), 35, fl, 0.10)]
+    L_ = tuple(-pr * 0.6 + pu * 0.7); dirt += [Grit("burst", foot, L_, 1.3, 0.65, 600, 1.62, H0, 0.05, "#a8a49d", (0.0012, 0.0045), 32, fl, 0.055), Grit("ring", foot, (0, 0, 1), 0.9, 0.97, 500, 1.62, H0, 0.03, "#98948e", (0.0010, 0.0036), 34, fl, 0.05), Grit("off", helm(B_HIT) - Vector((0, 0, 0.12)), L_, 0.9, 0.80, 420, 1.62, H0, 0.02, "#c4bfb6", (0.0010, 0.0034), 33, fl, 0.07), Grit("drag", foot, L_, 1.5, 0.6, 500, 1.62, clock(B_GO) + 0.03, 0.10, "#a8a49d", (0.0010, 0.0045), 35, fl, 0.08)]
     def fr(i):
         t = i / FPS; c = clock(t); d = 0.25 / FPS
         if t < B_OUT + 3 / FPS:
@@ -308,17 +314,16 @@ def en4b_anchor(o):
             if t < 1.62: g = FO + Vector((0, 0, float(down(t)[0]) + 0.92)); u = 1 - up(t, 1.42, 1.62); p["R"] = tuple(Vector(p["R"]).lerp(g, u)) if u < 1 else tuple(g)
             p = blink(p, t, (1.62, 5.4, 6.58)); him.set(p, man(t)); visor.fit(him.k, visor.ramp(t * FPS, [(36, 212)])); move(him.k.root, i, man(t - d), man(t + d), man(t))
         else: him.hide()
-        tl = max(0.0, t - (B_GO + 2 / FPS)); q = 26 * math.exp(-0.95 * tl) * min(1, tl / 0.10); drop("flag"); j = float(down(t)[0]) if t < 2 else 0; tw = 5 * math.sin(t * 11) * (t < 1.3); flag_kit(root0 @ T(FO.x, FO.y, FO.z + j) @ R("Z", -24 + tw), (q * math.sin(2 * math.pi * 1.7 * tl), 0.5 * q * math.sin(2 * math.pi * 2.1 * tl + 0.7) if tl > 0 else 0), min(1.0, q / 16) if tl > 0 else (0.25 * (1 - up(t, 1.3, 2.4))), t)
-        for k in lit: k["Emission Strength"].default_value = 0.55 * soft(((low(t) - C0).length - 7) / 20) + 0.16 * turn(t) * free(t)
+        tl = max(0.0, t - (B_GO + 2 / FPS)); q = 34 * soft((t - B_FLASH) * FPS / 7) * math.exp(-0.95 * tl); drop("flag"); j = float(down(t)[0]) if t < 2 else 0; tw = 5 * math.sin(t * 11) * (t < 1.3); flag_kit(root0 @ T(FO.x, FO.y, FO.z + j) @ R("Z", -24 + tw), (q * math.cos(2 * math.pi * 1.7 * tl), 0.4 * q * math.sin(2 * math.pi * 2.1 * tl)), min(1.0, q / 16) if q > 0 else (0.25 * (1 - up(t, 1.3, 2.4))), t)
+        for k in lit: k["Emission Strength"].default_value = 0.55 * soft(((low(t) - C0).length - 7) / 20) + 0.16 * up(t, 6.6, 7.4)
         on = 2.9 < t < B_OUT + 6 / FPS
-        if on: moving(an.root, i, anc); an.root.scale = (size(t),) * 3         # moving() keys place and turn only, never the size
+        if on: moving(an.root, i, anc); an.root.scale = (big(t),) * 3         # moving() keys place and turn only, never the size
         else: an.root.animation_data_clear(); an.root.matrix_basis = T(0, 0, -50)
         for k in an.parts: k.visible_shadow = i >= round(B_FLASH * FPS)
         sh.root.matrix_basis = shade(t) if 5.0 <= t and i < round(B_FLASH * FPS) else T(0, 0, -50)
-        if 2.9 < t < B_OUT + 1.0: cord("rope", rope(t), 0.0046 * big(t) / G, n=6 if t > 6.5 else 4)
+        if 2.9 < t < B_OUT + 1.0: cord("rope", rope(t), 0.0046 * min(big(t), 1.0) / G, n=6 if t > 6.5 else 4)
         else: drop("rope")
         g = max(0.0, 0.8 - abs(t - 3.65) / 0.20, 1 - abs(t - 5.25) / 0.17); c_ = low(t); D = (c_ - C0).length; st.root.matrix_basis = T(*(C0 + (c_ - C0) * 0.97)) @ (C0 - c_).to_track_quat("Z", "Y").to_matrix().to_4x4() @ R("Z", 12 + 60 * (t - 5.3)) @ S(max(g, 1e-4) * D * 0.034); st.parts[0].hide_render = g <= 0
         for q in dirt: q.set(c)
-        cam.set(t); a = t - (B_OUT - 1 / FPS); r = (0 if t < B_FLASH else 5 * math.exp(-(t - B_FLASH) / 0.12) * math.cos((t - B_FLASH) * 60)) + (0 if a < 0 else -5.5 + 5.5 * math.exp(-a / 0.05) - 13 * math.exp(-a / 0.22) * math.sin(a * 21))
-        if r: cam.c.rotation_mode = "QUATERNION"; cam.c.rotation_quaternion = cam.c.rotation_quaternion @ Matrix.Rotation(math.radians(r), 4, "Z").to_quaternion()      # knocked crooked, and it stays a little crooked
+        stars(t); cam.set(t)
     fr.marks = lambda i: dict(anchor=low(min(i / FPS, B_HIT))); return fr

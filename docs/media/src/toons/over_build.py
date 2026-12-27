@@ -87,6 +87,12 @@ def title(im, t):
     u = soft((a - 1.0) / 0.5); d.text((W / 2, y + 74 * z), "an anchor that throws itself", font=font(50 * z, False), fill=(255, 255, 255, int(240 * u)), anchor="ms"); return Image.alpha_composite(im.convert("RGBA"), lay).convert("RGB")
 
 
+def tag(im, word, a):
+    """what is being built, small in the bottom right corner, on the line of the small note"""
+    if a <= 0.004: return im
+    W, H = im.size; z = H / 1080; lay = Image.new("RGBA", im.size, (0, 0, 0, 0)); ImageDraw.Draw(lay).text((W - 0.035 * H, 0.979 * H), word, font=font(44 * z), fill=(255, 255, 255, int(255 * a)), anchor="rs", stroke_width=max(1, round(2 * z)), stroke_fill=(10, 10, 12, int(255 * a))); return Image.alpha_composite(im.convert("RGBA"), lay).convert("RGB")
+
+
 def sentence(im, t, a, b, text):
     """a big and a smaller line in the middle under the picture, clear of the small note at the bottom left"""
     u = soft((t - a) / 0.3) * (1 - soft((t - b) / 0.3))
@@ -102,11 +108,11 @@ def draw(t, im, m):
         s = max([B.shine(t, p) for _, p in draw.q] or [0])
         if s > 0.02 and m["glint"][2] > 0: im = glint(im, m["glint"][0], m["glint"][1], s)
     for k in L: im = label(im, k, t, m)
-    if t < 1.5: import over_moon; im = over_moon.words(im, [("So we designed one that throws itself.", 1 - soft((t - 1.15) / 0.2))], 0.875, 0.056)       # goes on over the cut
     g = soft((t - 26.0) / 0.5) * (1 - soft((t - 29.25) / 0.5))                                     # how big the arrow is, as in film_build.dart_looks
     if "arrow0" in m and g > 0.02:                                                                # the arrow shines a little
         W, H = im.size; S = Image.new("L", im.size, 0); a, b = [(m[k][0] * W, m[k][1] * H) for k in ("arrow0", "arrow1")]; b = (a[0] + (b[0] - a[0]) * g, a[1] + (b[1] - a[1]) * g); ImageDraw.Draw(S).line([a, b], fill=255, width=max(2, round(16 * H / 1080))); S = S.filter(ImageFilter.GaussianBlur(H / 1080 * 16)).point(lambda v: min(255, int(v * 1.1 * g))); im = ImageChops.screen(im, Image.merge("RGB", (S.point(lambda v: int(v * 0.10)), S.point(lambda v: int(v * 0.50)), S)))
     im = sentence(im, t, 26.1, 29.6, ("Orientation sensor", "knows which way is up, however it lands"))
+    im = tag(im, "THE DART", soft((t - 1.5) / 0.4) * (1 - soft((t - 29.3) / 0.4)))
     return title(im, t)
 
 

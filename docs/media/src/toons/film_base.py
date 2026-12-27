@@ -194,7 +194,7 @@ def plan_launcher(ids, group):
         P("winch", group("winch") + group("square blocks") + ["winch_line_pack"] + k("s:winch frame"), t(7.5), [(-74.6, 0, -50.3)], 0.6, (-0.95, -0.4), (Y, 150), 30, True),
         P("stand", ["winch_bracket"], t(7.5), [(0, -110, 4), (0, 0, 4)], 0.6, (-0.8, -0.8), (Y, 70), 25), P("lever 1", group("left: dart"), t(7.5), [dg(150, 15)], 0.6, (-0.3, 0.9), (Y, 70), 25), P("lever 2", group("right: sled"), t(7.5), [dg(210, 15)], 0.6, (0.4, -0.8), (Y, 70), 25),
         P("stand screws", k("s:gear stand"), t(8.0), [(0, -60, 45), (0, 0, 45)], 0.6, (-0.6, 0.5), (Z, 0), 20, turns=2),
-        P("winch gear", ["winch_gear", "s:winch gear hub"], t(8.0), [(0, -70, 0)], 1.0, (-0.9, 0.2), (Y, 180), 25), P("gears", [f"winch_idler_{n}" for n in (1, 2, 3)], t(8.0), [(0, -70, 0)], 1.0, (-0.7, 0.8), (Y, 200), 25), P("bar", ["winch_idler_bar"] + k("s:gear bar"), t(8.5), [(0, -80, 0)], 0.9, (-0.9, -0.3), (Y, 60), 25),
+        P("winch gear", ["winch_gear", "s:winch gear hub"], t(8.0), [(0, -70, 0)], 1.0, (-0.9, 0.2), (Y, 180), 25), P("gears", [f"winch_idler_{n}" for n in (1, 2, 3)], t(8.0), [(0, -70, 0)], 1.0, (-0.7, 0.8), (Y, 200), 25), P("bar", ["winch_idler_bar"] + k("s:gear bar"), t(8.5), [(0, -75, 75), (0, -28, 0)], 0.9, (-0.7, 0.8), (Y, 60), 25),
         P("motor", gear, t(8.5), [(0, -150, 0)], 1.2, (0.85, -0.6), (Y, 80), 40, True), P("motor screws", k("s:motor foot"), t(9.0), [(58, 15, 50), (0, 0, 50)], 0.6, (0.8, 0.3), (Z, 0), 20, turns=2),
         P("lever 3", group("third lever"), t(9.0), [(109.2, -1.3, -64), (9.2, -1.3, -64), (-20.8, -1.3, -12), (0, -1.3, 0)], 0.9, (0.8, -0.8), (Y, 0), 10),
         # electronics, one after the other

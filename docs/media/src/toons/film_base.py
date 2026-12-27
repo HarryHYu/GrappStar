@@ -39,29 +39,69 @@ def computer(m):
 
 
 def stand_in(m):
-    """main computer: carrier board, module, ribbed aluminium cooler with a fan, sockets at the front. 90.5 x 103 x 35"""
-    b = D.Build(); x0, x1, y0, y1, z = -43.2, 47.3, -55.0, 48.0, -165.0
+    """main computer, drawn by us from what public pictures of the Jetson Orin Nano developer kit show: black plate under it, dark board, a tall black finned cooler with a fan sunk into its top,
+    a row of silver sockets at the front edge (power, DisplayPort, 4 x USB, Ethernet, USB-C), black pin strips. No logo. 90.5 x 103 x 35.5, the place and height of the real one"""
+    P = G.plain; b = D.Build(); x0, x1, y0, y1, z = -43.2, 47.3, -55.0, 48.0, -165.0
+    black = P("cp_plastic", (0.012, 0.012, 0.014, 1), 0.50, 0.45); pcb = P("cp_pcb", (0.008, 0.019, 0.015, 1), 0.34, 0.55, coat=0.35, bev=0.0001)
+    cool = P("cp_cooler", (0.030, 0.032, 0.036, 1), 0.38, 0.6, metal_=0.7, bev=0.0002); steel = P("cp_steel", (0.55, 0.56, 0.58, 1), 0.28, 0.6, metal_=0.95, bev=0.0002)
+    hole = P("cp_hole", (0.004, 0.004, 0.005, 1), 0.60, 0.2); blue = P("cp_usb", (0.010, 0.040, 0.200, 1), 0.40, 0.5)
+    b.box((x0 + 1, y0 + 1, z), (x1 - 1, y1 - 1, z + 3.0), black, 1.2)                                       # the plate it stands on, and its four posts
     for x in (x0 + 5, x1 - 5):
-        for y in (y0 + 5, y1 - 5): b.cyl((x, y, z), (x, y, z + 6), 2.8, m["gold"])
-    b.box((x0, y0, z + 6), (x1, y1, z + 7.8), m["green"], 0.5)
+        for y in (y0 + 5, y1 - 5): b.cyl((x, y, z + 2.8), (x, y, z + 6), 3.2, black)
+    b.box((x0, y0, z + 6), (x1, y1, z + 7.8), pcb, 0.5)
     top = z + 7.8
-    b.box((x0 + 17, y0 + 24, top), (x1 - 27, y1 - 24, top + 5), m["ic"], 0.6)
-    b.box((x0 + 13, y0 + 20, top + 5), (x1 - 23, y1 - 20, top + 9), m["alu"], 0.6)
-    for k in range(13):                                                             # ribs of the cooler
-        y = y0 + 21 + k * (y1 - y0 - 43.6) / 12
-        b.box((x0 + 14, y, top + 9), (x1 - 24, y + 1.6, top + 24), m["alu"], 0.3)
-    cx, cy = (x0 + x1) / 2 - 5, (y0 + y1) / 2
-    b.cyl((cx, cy, top + 24), (cx, cy, top + 27.2), 23.0, m["black"], seg=40); b.cyl((cx, cy, top + 27.2), (cx, cy, top + 27.6), 8.0, m["alu"])
-    for k in range(9):
-        a = 2 * math.pi * k / 9
-        b.cyl((cx + 8 * math.cos(a), cy + 8 * math.sin(a), top + 27.3), (cx + 20 * math.cos(a + 0.45), cy + 20 * math.sin(a + 0.45), top + 27.3), 1.5, m["case"])
-    for y, w, h in ((y0 + 6, 15, 16), (y0 + 25, 15, 16), (y0 + 45, 17, 14), (y1 - 34, 16, 7), (y1 - 14, 9, 11)):      # sockets at the front edge
-        b.box((x1 - 17, y, top), (x1 + 1.0, y + w, top + h), m["alu"] if y < y1 - 20 else m["black"], 0.7)
-        b.box((x1 + 0.9, y + 2, top + 2), (x1 + 1.3, y + w - 2, top + h - 2), m["black"], 0.1)
-    for k in range(20):                                                             # pin row at the back edge
-        y = y0 + 25 + 2.54 * k
-        for x in (x0 + 4, x0 + 6.6): b.box((x - 0.35, y - 0.35, top), (x + 0.35, y + 0.35, top + 8), m["gold"], 0.1)
-        b.box((x0 + 3, y - 1.2, top), (x0 + 7.6, y + 1.2, top + 2.4), m["black"], 0.1)
+    for x in (x0 + 5, x1 - 5):
+        for y in (y0 + 4, y1 - 4): b.cyl((x, y, top), (x, y, top + 1.0), 2.4, steel, seg=20)
+
+    hx0, hx1, hy0, hy1 = x0 + 10.0, x0 + 70.0, y0 + 10.0, y1 - 12.0                                         # the module and its cooler
+    b.box((hx0 + 3, hy0 + 4, top), (hx1 - 2, hy1 - 4, top + 3.0), black, 0.4)
+    b.box((hx0 + 1, hy0 + 2, top + 3.0), (hx1 - 1, hy1 - 2, top + 4.4), pcb, 0.2)
+    b.box((hx0, hy0, top + 4.4), (hx1, hy1, top + 9.0), cool, 0.8)
+    cx, cy, R = (hx0 + hx1) / 2, (hy0 + hy1) / 2, 24.0                                                      # the fan's middle and the radius of its well
+    n = 22; pitch = (hy1 - hy0 - 1.1) / (n - 1)
+    for k in range(n):                                                                                      # thin fins, cut down where the fan sits
+        y = hy0 + k * pitch; d = abs(y + 0.55 - cy)
+        if d >= R: b.box((hx0, y, top + 9), (hx1, y + 1.1, top + 26), cool, 0.25)
+        else:
+            w = math.sqrt(R * R - d * d)
+            b.box((hx0, y, top + 9), (cx - w, y + 1.1, top + 26), cool, 0.25); b.box((cx + w, y, top + 9), (hx1, y + 1.1, top + 26), cool, 0.25)
+    b.cyl((cx, cy, top + 9), (cx, cy, top + 16), R - 0.5, hole, seg=48)
+    for k in range(56):                                                                                     # the rim of the well
+        p, q = [(cx + (R - 0.2) * math.cos(2 * math.pi * i / 56), cy + (R - 0.2) * math.sin(2 * math.pi * i / 56), top + 26.0) for i in (k, k + 1)]
+        b.cyl(p, q, 1.0, black, seg=10)
+    for k in range(11):                                                                                     # the blades: thin, curved, set on a slant
+        v = []
+        for i in range(9):
+            t = i / 8; r = 8.5 + 14.0 * t; a = 2 * math.pi * k / 11 + 0.75 * t ** 1.5; c = 0.34 + 0.08 * t
+            for q, h in ((a, 25.0), (a + c / 2, 23.6), (a + c, 21.0)): v.append((cx + r * math.cos(q), cy + r * math.sin(q), top + h))
+        b._add(v, [(3 * i + j, 3 * i + j + 3, 3 * i + j + 4, 3 * i + j + 1) for i in range(8) for j in range(2)], black)
+    b.cyl((cx, cy, top + 16), (cx, cy, top + 26.6), 9.0, black, seg=40); b.cyl((cx, cy, top + 26.6), (cx, cy, top + 27.0), 7.0, black, seg=40)
+    for x in (hx0 + 4, hx1 - 4):                                                                            # screws of the cooler
+        for y in (hy0 + 3.5, hy1 - 3.5): b.cyl((x, y, top + 26), (x, y, top + 27.0), 2.2, steel, seg=16); b.cyl((x, y, top + 27.0), (x, y, top + 27.2), 1.0, hole, seg=10)
+
+    f = x1 + 1.0                                                                                            # the sockets at the front edge
+    def shell(y, w, depth, h): b.box((x1 - depth, y, top), (f, y + w, top + h), steel, 0.6)
+    def mouth(y, w, za, zb, mat=hole): b.box((f - 0.05, y, top + za), (f + 0.25, y + w, top + zb), mat, 0.1)
+    y = y0 + 4.0                                                                                            # DC power: black, with a round hole and its pin
+    b.box((x1 - 13, y, top), (f, y + 9.5, top + 11), black, 0.6); b.cyl((f - 0.1, y + 4.75, top + 6), (f + 0.2, y + 4.75, top + 6), 3.2, hole, seg=24); b.cyl((f, y + 4.75, top + 6), (f + 0.3, y + 4.75, top + 6), 1.0, steel, seg=12)
+    y = y0 + 16.5; shell(y, 17.0, 14, 7.5); mouth(y + 1.2, 14.6, 1.5, 6.2); mouth(y + 2.5, 12.0, 3.2, 4.2, black)          # DisplayPort
+    for y in (y0 + 36.5, y0 + 51.5):                                                                        # two pairs of USB
+        shell(y, 14.2, 18, 16.0)
+        for za in (1.6, 9.0): mouth(y + 1.0, 12.2, za, za + 5.4); mouth(y + 2.0, 10.2, za + 2.9, za + 4.6, blue)
+    y = y0 + 69.0; shell(y, 16.0, 21, 13.5); mouth(y + 2.2, 11.6, 2.0, 9.5); mouth(y + 5.0, 6.0, 9.4, 11.0)                 # Ethernet
+    for k in range(8): b.box((f + 0.2, y + 3.6 + 1.2 * k, top + 7.6), (f + 0.3, y + 4.2 + 1.2 * k, top + 9.3), m["gold"], 0.05)
+    y = y0 + 89.0; shell(y, 9.2, 8, 3.4); mouth(y + 0.9, 7.4, 0.8, 2.6); mouth(y + 2.0, 5.2, 1.5, 1.9, black)              # USB-C
+
+    def pins(xa, ya, nx, ny):                                                                               # a black strip with gold pins
+        b.box((xa - 1.27, ya - 1.27, top), (xa + 2.54 * (nx - 1) + 1.27, ya + 2.54 * (ny - 1) + 1.27, top + 2.5), black, 0.15)
+        for i in range(nx):
+            for j in range(ny):
+                x, y = xa + 2.54 * i, ya + 2.54 * j; b.box((x - 0.32, y - 0.32, top + 2.4), (x + 0.32, y + 0.32, top + 8.5), m["gold"], 0.1)
+    pins(x0 + 3.0, y0 + 22.0, 2, 20); pins(x0 + 16.0, y1 - 4.0, 12, 1)
+    for x, y, w, h, t, mat in ((x0 + 74, y0 + 12, 6, 6, 1.2, "ic"), (x0 + 73, y0 + 27, 4, 7, 2.6, "ic"), (x0 + 74, y0 + 82, 5, 5, 1.0, "ic"), (x0 + 50, y1 - 8, 7, 5, 1.4, "ic"),   # parts on the board
+                             (x0 + 62, y1 - 7, 3, 3, 3.0, "alu"), (x0 + 20, y0 + 3, 14, 4, 2.6, "white"), (x0 + 42, y0 + 3, 8, 4, 2.6, "white")):
+        b.box((x, y, top), (x + w, y + h, top + t), m[mat], 0.2)
+    for k in range(14): b.box((x0 + 12 + 4.6 * k, y1 - 10.5, top), (x0 + 13.6 + 4.6 * k, y1 - 9.6, top + 0.6), m["tin"] if k % 3 else m["ic"], 0.05)
     return b
 
 

@@ -39,6 +39,7 @@ def layer(im, draw, a=1.0, ss=2):
 
 def planned(im, x, y, a):
     """the small word planned in a thin rounded frame, white at 75 %; x, y = left middle"""
+    return im                                                       # the student took all these tags out (27 Dec)
     if a <= 0.01: return im
     def draw(d, k):
         f = font(30 * k); w = d.textlength("planned", font=f); X, Y = x * 1920 * k, y * 1080 * k

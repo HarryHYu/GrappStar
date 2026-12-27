@@ -20,7 +20,7 @@ SAY = [
  ("ca1_cart", 9.1, 1.1, "Mostly."),
  ("ca1_cart", 10.2, 1.8, "Now try the Moon."),
  ("mo4_empty", 0.3, 3.7, "In real life, nobody's up there to throw it."),
- ("bu4_title", 2.86, 2.4, "GrappStar."),
+ ("bu4_title", 6.977, 3.1, "GrappStar."),
  ("ea1b_stuck", 2.4, 5.0, "First it has to work here. The rover is stuck."),
  ("ea2b_scan", 0.4, 8.2, "It'll scan the ground ahead. Rocks are bad, soft soil is good, and it'll pick the best spot itself."),
  ("ea3b_shot", 0.3, 4.8, "The springs pack the punch of a flying cricket ball."),

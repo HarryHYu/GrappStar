@@ -11,8 +11,8 @@ Say it in your own words, this is only a draft that fits the pictures. Where not
 | 0:21.4 | 0:24.4 | Five years later, it was still going. |
 | 0:26.6 | 0:29.0 | Then it drove into soft sand. |
 | 0:32.8 | 0:35.0 | NASA tried for months. |
-| 0:36.0 | 0:38.0 | It moved thirty four centimetres. |
-| 0:38.1 | 0:42.0 | Then winter came, and its panels couldn't face the sun. |
+| 0:35.8 | 0:38.2 | It moved thirty four centimetres. |
+| 0:38.4 | 0:42.0 | Then winter came, and its panels couldn't face the sun. |
 | 0:49.6 | 0:54.1 | It's still up there. Nobody could go and pull it out. |
 | 0:55.0 | 0:58.0 | So how do you pull yourself out? |
 | 1:00.9 | 1:03.4 | Sailors have a trick. |

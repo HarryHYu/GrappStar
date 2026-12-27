@@ -14,7 +14,7 @@ The student has seen the build with his song and said what he wants. This page i
 | **bu1c_dart** (17 s) | 0 to 17.0, beats 0 to 23 | lead |
 | **bu2c_launcher** (17.25 s) | 17.0 to 34.25, beats 24 to 47 | lead |
 | **bu3c_drop** (53 pictures) | 34.25 to 36.46, beats 48 to 50, then it falls; the song itself holds its breath there for a third of a second | lead |
-| **bu4_title** (206 pictures) | 36.46 to 45.04: beat 51 is its first picture, the song comes back with full force; ends on beat 63 | END |
+| **bu4_title** (274 pictures) | 36.46 to 47.87: beat 51 is its first picture, the song comes back with full force; the voice says the name when all words stand, GRAPP on beat 61 and STAR on beat 63, two beats each; ends on beat 67. From picture 206 on the last picture stands, punch.py moves in | END |
 
 What he said, in short: no jump of the camera at the start; nothing scattered, nothing floating about; the body comes **from far away while the song winds up** and is **slammed into place on the drop, with one big shake**; then the parts click in on the beat, small ones on 1, 2, 3, a big one on 4, with only a **very small** shake and a **very small, nice** flash; fast, no waiting; nobody talks; every label says **exactly which part it is** (BNO085, DRV8833 ..); no silence when the launcher falls; the title **real tough**, held longer with the beat going, then the letters flow down and open into the full name.
 
@@ -28,7 +28,7 @@ The song winds up for 4.4 s. One smooth, unbroken eye flight from the last pictu
 - Everything has to join bu1c without a jump: same pose, same light, same camera in the last picture of yours and the first one of bu1c. The big shake is added later on the finished pictures (punch.py), leave it out.
 - `film_build.DROP` holds the clock of the drop. In the code of today it is 1.5, the lead changes it to 0 in the next hours: use the name, not the number.
 
-## bu4_title (film_title.py, over_title.py, new; 206 pictures), helper END
+## bu4_title (film_title.py, over_title.py, new; 274 pictures, 206 of them drawn), helper END
 
 **The biggest moment of the film.** He wants it "more expressed, real tough". Beats of the song in this shot: k * 0.7147 s for k = 0 to 12.
 

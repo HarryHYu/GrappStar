@@ -247,6 +247,11 @@ def whistle(r, form="1 2 3 4 1 2", B=.92, up=24, stop=None, off=-1.05):
     return w * (np.sin(ph) + .035 * np.sin(2 * ph) + .012 * np.sin(3 * ph)) + .15 * (.25 * blow_ + .75 * w) * near + (.055 * (.4 * blow_ + .6 * w) + .12 * puff) * air
 
 
+def whistle_ok(r=None, a=0.0, b=5.12):
+    """the whistling Harry liked (27 Dec, "whistle is good"), always the same take; a, b: which seconds of it. A bar lasts 0.92 s"""
+    x = whistle(rng("cue", "en4b_anchor", "man", 7), stop=5.12)[int(a * SR):int(b * SR)].copy(); m = int(.012 * SR); x[-m:] *= np.linspace(1, 0, m); x[:240] *= np.linspace(0, 1, 240); return x
+
+
 REAL = {}
 def real(r=None, cut=None):
     """a sound of a real man, not computed: voice/man_real.flac, all cut from one free recording (who and where: voice/README.md). cut: its name in voice/man_real.json"""
@@ -255,7 +260,7 @@ def real(r=None, cut=None):
     a, b = REAL["t"][cut]; return REAL["x"][a:b].astype(float)
 
 
-VOICE = dict(whistle=whistle, real=real, hn=hn, mm=mm, heave_ho=heave_ho, oof=oof, rattle=rattle, moan=moan, groan=groan, hup_long=hup_long, uh_oh_slow=uh_oh_slow, visor=visor, waaah=waaah, heh=heh, noooo_c=noooo_c, aaah=aaah, hng_q=hng_q, noo_cut=noo_cut, noo_slow=noo_slow, ooh_slow=ooh_slow, scream_past=scream_past, scream_slow=scream_slow, scream_fly=scream_fly, push=push, gasp=gasp, scream_a=scream_a, scream_b=scream_b, scream_c=scream_c, hnng=hnng, noooo=noooo, uh_oh=uh_oh, hup=hup, heave=heave, ho=ho, whoa=whoa, ha=ha, hm=hm, oi=oi, mumble=mumble, hum=hum)
+VOICE = dict(whistle=whistle, whistle_ok=whistle_ok, real=real, hn=hn, mm=mm, heave_ho=heave_ho, oof=oof, rattle=rattle, moan=moan, groan=groan, hup_long=hup_long, uh_oh_slow=uh_oh_slow, visor=visor, waaah=waaah, heh=heh, noooo_c=noooo_c, aaah=aaah, hng_q=hng_q, noo_cut=noo_cut, noo_slow=noo_slow, ooh_slow=ooh_slow, scream_past=scream_past, scream_slow=scream_slow, scream_fly=scream_fly, push=push, gasp=gasp, scream_a=scream_a, scream_b=scream_b, scream_c=scream_c, hnng=hnng, noooo=noooo, uh_oh=uh_oh, hup=hup, heave=heave, ho=ho, whoa=whoa, ha=ha, hm=hm, oi=oi, mumble=mumble, hum=hum)
 def voice(name, r=None, **k): return VOICE[name](r or rng("voice", name), **k)
 
 

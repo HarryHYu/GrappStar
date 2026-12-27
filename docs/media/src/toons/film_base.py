@@ -143,7 +143,6 @@ def electronics(root):
 def dress(L, up=0.0):
     """for the scenes after the build: puts on the launcher what it carries at the end of bu2c (box with lid is the model's own; main computer, the boards in the box, receiver with its cable,
     battery with its leads, the thin plate under it all), everything a child of L.root, and takes away the model's three stand-ins so that nothing is there twice. Call it once, after D.Launcher(...)"""
-    if os.environ.get("GS_BARE"): return {}
     for n in REPLACED:
         o = L.O.pop(n, None)
         if o: bpy.data.objects.remove(o)

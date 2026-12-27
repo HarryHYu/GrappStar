@@ -209,11 +209,11 @@
 },
 "26": {
 "file": "mm/26.wav",
-"natural": 4.41,
-"pitch": 98,
-"sec": 2.85,
+"natural": 4.38,
+"pitch": 96,
+"sec": 2.75,
 "limit": 4.11,
-"heard": "One motor pulls them back and wins in the rope."
+"heard": "One motor pulls them back and reels in the rope."
 },
 "27": {
 "file": "mm/27.wav",

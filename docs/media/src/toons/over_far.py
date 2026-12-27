@@ -1,7 +1,7 @@
 """Writing on ma1b_mars and mo5b_far: the bows, the metres on the ground, the words of SHOTLIST2.md"""
 from PIL import Image, ImageDraw, ImageFont
 from over_window import disc, whole
-SHOTS = ["ma1b_mars", "mo5b_far"]
+SHOTS = ["ma1b_mars", "mo5b_far", "en5_uses"]
 # sounds he makes: second of the shot, seconds long, what
 VOICE = {"ma1b_mars": [(3.68, 0.30, "the Martian: tiny high gasp, he sees us"), (4.24, 0.55, "the Martian: thin quick squeak, runs behind the rock, stops short when he is hidden"), (6.48, 0.40, "the Martian: frightened squeak, jumps up from behind the rock"), (6.95, 1.90, "the Martian: small hoppy squeaks, one for each jump (about 5 a second), get softer to the right"),
                        (12.20, 0.25, "the Martian: near now, small curious hm?"), (12.93, 0.40, "the Martian: loud short squeak; the leg of the dart shot up before his nose at 12.61, he stood stiff until now"), (13.31, 0.45, "the Martian: the same squeak runs away to the right")]}
@@ -83,4 +83,11 @@ def mo5b_far(t, im, m):
         E, M, L = curve(m, "earth"), curve(m, "mars"), curve(m, "moon"); w = io(t, 4.5, 99, 0.4); scale(p, m, 32, w); dots(p, E, 0.9 * w, 2.8, 14); dots(p, M, 0.9 * w, 2.8, 14); p.line(flown(L, m["dart"][0]) + [m["dart"][:2]], 5.0, NEW, w); g = io(t, 6.3, 99, 0.6)
         if g > 0: u = next((j for j, q in enumerate(L) if q[0] > m["dart"][0]), len(L) - 1); dots(p, L[u:], g, 2.8, 14, NEW, (0.0, g))
         p.text(E[-1][0], E[-1][1] + 0.085, "about 5 m on Earth", 60, io(t, 5.1, 99), True); cut = t > 6.55 and M[-1][0] > 0.545; [p.line([(M[-1][0], M[-1][1] + u), (M[-1][0], M[-1][1] + v)], 2.4, WHITE, 0.8 * io(t, 5.6, 99)) for u, v in (((0.035, 0.052), (0.118, 0.138)) if cut else ((0.035, 0.138),))]; p.text(M[-1][0], M[-1][1] + 0.176, "up to 14 m on Mars", 60, io(t, 5.6, 99), True); p.text(L[-1][0] + 0.03, L[-1][1] + 0.085, "up to 32 m on the Moon", 68, io(t, 6.6, 99, 0.15), True); p.text(L[-1][0] + 0.03, L[-1][1] + 0.150, "with a longer rope", 42, io(t, 7.42, 99, 0.2), True); p.text(L[-1][0] + 0.03, L[-1][1] + 0.197, "that doesn't slow it down", 42, io(t, 7.42, 99, 0.2), True); p.text(0, 0.085, SUMS, 38, io(t, 5.1, 99))
+    return p.done()
+
+
+def en5_uses(t, im, m):
+    """three strips: one short line at the bottom of each, one after the other"""
+    p = Pen(im)
+    for k, (w, t0) in enumerate((("Into a crater", 0.4), ("Up a hill", 0.8), ("Helping a friend", 1.2))): u = io(t, t0, 99, 0.28); p.text((2 * k + 1) / 6, 0.905 + 0.018 * (1 - u) ** 2, w, 60, u, True)
     return p.done()

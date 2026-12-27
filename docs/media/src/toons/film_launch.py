@@ -134,11 +134,11 @@ def paddock(f, ahead=False, trees=11.0, half=1.0):
 
 EYE_AT = np.array([128.0, 12.0, 0.0])                               # foot of the camera post on the rover's deck, launcher's frame (mm)
 class Watch:
-    """the camera on the base: a webcam on a thin post at the front of the deck, under the rail (stand-in, as in our older drawing with the camera on a column)"""
+    """the camera on the base: the webcam (film_gear.py) on a thin post at the front of the deck, under the rail"""
     H = 226.0
     def __init__(s, parent):
-        b = D.Build(); x, y, _ = EYE_AT; g, k = G.pla("grey", "#a3a7ab", 0.38), G.plain("cam_black", (0.012, 0.012, 0.014, 1), 0.42, 0.5, bev=0.0008); b.box((x - 24, y - 18, SH.GZ), (x + 14, y + 18, SH.GZ + 7), g, 1.2); b.cyl((x - 6, y, SH.GZ + 5), (x - 6, y, SH.GZ + s.H - 22), 6.5, g); b.box((x - 15, y - 9, SH.GZ + s.H - 30), (x + 3, y + 9, SH.GZ + s.H - 18), g, 1.5); b.make("base_watch_post", "BASE", parent)
-        b = D.Build(); b.box((-20, -35, -20), (16, 35, 20), k, 7.0, 4); b.cyl((14, 0, 0), (19, 0, 0), 14.5, k); b.cyl((19, 0, 0), (19.6, 0, 0), 12.0, G.plain("cam_ring", (0.35, 0.36, 0.38, 1), 0.3, 0.5, metal_=0.8), r2=11.4); b.cyl((18, 0, 0), (20.0, 0, 0), 9.6, M_glass()); b.ball((17.5, 0, 0), 7.6, M_glass(), (0.55, 1, 1)); b.cyl((16, 26, 12), (16.7, 26, 12), 1.6, K.mat("led_on", "#38ff6a", vary=0, bevel=0, emit=4.0)); b.cyl((-6, 0, -26), (-6, 0, -16), 5.0, k); s.o = b.make("base_watch", "BASE", parent); s.set(0)
+        b = D.Build(); x, y, _ = EYE_AT; g = G.pla("grey", "#a3a7ab", 0.38); b.box((x - 24, y - 18, SH.GZ), (x + 14, y + 18, SH.GZ + 7), g, 1.2); b.cyl((x - 6, y, SH.GZ + 5), (x - 6, y, SH.GZ + s.H - 22), 6.5, g); b.box((x - 15, y - 9, SH.GZ + s.H - 30), (x + 3, y + 9, SH.GZ + s.H - 18), g, 1.5); b.make("base_watch_post", "BASE", parent)
+        import film_gear; s.o = film_gear.webcam_build().make("base_watch", "BASE", parent); s.set(0)      # the Logitech MX Brio of the prototype
     def set(s, nod): s.o.matrix_basis = s.at(nod)
     def at(s, nod): return D.mat(MT(EYE_AT + [-6 + 6, 0, SH.GZ + s.H]) @ Rot((0, 1, 0), 7.0 + nod))
 def M_glass(): return G.plain("cam_glass", (0.010, 0.012, 0.030, 1), 0.06, 0.8, coat=1.0, tex=0.0)
@@ -168,7 +168,7 @@ class Place:
     def __init__(s, drives, ahead=False, mission=None, dart=True, dirt=0.0, small=False):
         """small: second version of the film. The rover is TL.BIG times as big as launcher and dart: they, the camera post and the line are drawn 1 / BIG as large round the front edge of the deck; grass and clods get finer"""
         G.rope(col=F.CORD); s.m = mission or Mission(SPRINGS); s.f = f = E.Field(5, near=(0.60, 0.60), step=0.003, rough=0.7 if small else 1.0); f.build(); f.crumbs(42000, R=1.15, smax=0.011, stones=900, straws=600, track=(0.0, 0.42, 16000)); s.drive = drives[-1][0]; s.small = small; finer(f, 0.5) if small else None; s.soil = Soil(f, drives, drives[-1][1], 0.55 if small else 1.0); paddock(f, ahead, half=0.5 if small else 1.0); E.sun_sky(*SUN)
-        s.car = bpy.data.objects.new("car", None); D.coll("BASE").objects.link(s.car); s.L = D.Launcher(SH.DATA); s.rv = O2.Rover(); s.eye = Watch(s.L.root); s.rv.set(np.array([0, -O2.MIDY, O2.SINK]), 0.0); s.d = D.Dart(inside=True, wires=True, dirt=dirt) if dart else None
+        s.car = bpy.data.objects.new("car", None); D.coll("BASE").objects.link(s.car); s.L = D.Launcher(SH.DATA); import film_base; film_base.dress(s.L); s.rv = O2.Rover(); s.eye = Watch(s.L.root); s.rv.set(np.array([0, -O2.MIDY, O2.SINK]), 0.0); s.d = D.Dart(inside=True, wires=True, dirt=dirt) if dart else None
         s.mini = bpy.data.objects.new("mini", None); D.coll("BASE").objects.link(s.mini); s.mini.parent = s.car; s.MINI = np.eye(4)
         if small: s.MINI = np.array(T(*EDGE)) @ np.diag([1 / TL.BIG] * 3 + [1.0]) @ np.array(T(*(-EDGE)))
         s.mini.matrix_basis = Matrix(s.MINI); s.L.root.parent = s.mini; s.rv.root.parent = s.car

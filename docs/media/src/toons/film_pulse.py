@@ -1,4 +1,4 @@
-"""Second version of the flight: ea4b_flight (16 s: it feels how it flies / its camera sees the stone / the rope pulses three times and holds it back / it lands short) and ea5b_flip (it tips over onto its back, the leg pushes it over its nose onto its belly).
+"""Second version of the flight: ea4b_flight (16 s: it feels how it flies / its camera sees the stone / the rope pulses three times and holds it back / it lands short, on its nose, and jumps off it) and ea5b_flip (it tumbles onto its back, the leg tips it over, it rocks, the arms turn it upright: a calculated landing, class Wobble).
 The way is calculated: mission.Flight from the higher deck of the big rover, and three pulls of the rope, PULL newtons for LONG seconds each, towards the launcher. Every ring lies where the dart would come down
 if nothing more happened. Drawn larger than true: the waves in the rope, the small jerk of the dart when a wave arrives, and the dart in the wide picture (SCALE). 0, 0 = where it comes down.
   python film_pulse.py map        looks for the points that the nose camera finds -> pulse_map.json"""
@@ -7,7 +7,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [p for p in (H
 import copy
 import numpy as np, bpy
 from mathutils import Matrix, Vector
-import anim as A, shots as S, films as F, gs_mats as G, gs_env as E, gs_models as D, outside2 as O2, timeline as TL, ea_hazard as HZ, film_flight as FF, film_scan as SC
+import anim as A, shots as S, films as F, gs_mats as G, gs_env as E, gs_models as D, outside2 as O2, timeline as TL, ea_hazard as HZ, film_flight as FF, film_scan as SC, film_launch as FL
 from mission import Mission, Flight, T, Rot
 from film import shot
 FPS = 24; MAP = os.path.join(HERE, "pulse_map.json"); mm = D.mat
@@ -70,15 +70,45 @@ def rock(f, x, y, k=1.0, up=0.02, turn=0.6, broken=True):
     v = v + 0.012 * np.sin(v @ q.normal(size=(3, 3)) * 17); o = D.obj("hazard_stone", D.mesh("hazard_stone", v * np.array((0.165, 0.200, 0.150)) * k, g, m, smooth=24), "ENV"); o.location = (x, y, float(f.z(x, y)) + up * k); o.rotation_euler = (0.10, -0.12, turn); return o
 
 
+HOLE = (0.166, 0.108)                                              # m: how deep the front and the rear wheels are in: to the hubs, as in ea1b (film_launch.DigInB) times TL.BIG
+
+
+def dug(x, y, z, x0, py, f):
+    """the ground z (m) at x, y with the holes that the six wheels have dug, the thrown-up soil beside them and the heap behind"""
+    k = O2.BIG; R_, xs, half = O2.R_ / 1000, [x0 + a / 1000 for a in O2.AXLES], 0.029 * k; n = f._s(f.b, x, y, f.dx); m = f._s(f.a, x, y, f.dx); out = z.copy(); dep = lambda a: np.interp(a, (xs[0], xs[2]), (HOLE[1], HOLE[0])); c = 0.70 * R_; h = R_ - math.sqrt(R_ * R_ - c * c)
+    for sd in (-1, 1):
+        q = np.abs(y - py - sd * O2.TRACK / 1000) + 0.004 * m; fl = np.full(np.shape(x), 9.0)
+        for a in xs: u = np.abs(x - a); fl = np.minimum(fl, -dep(a) + np.where(u < c, R_ - np.sqrt(np.maximum(R_ * R_ - u * u, 0)), h + (u - c) * 1.0))
+        d = np.maximum(-fl, 0) * 0.55 + 0.45 * np.interp(x, (xs[0] - 0.24, xs[0] - 0.05, xs[2] + 0.05, xs[2] + 0.17), (0, HOLE[1], HOLE[0], 0)); inner = (y - py) * sd < O2.TRACK / 1000
+        rim = d * 0.42 * np.exp(-((q - half - 0.030 - 0.25 * d) / (0.026 + 0.24 * d)) ** 2) * np.clip(0.95 + 0.20 * n + 0.22 * m, 0.4, 1.6) * np.where(inner, 0.55, 1.0); back = xs[0] - R_ - 0.12; heap = 0.080 * np.exp(-((x - back) / np.where(x < back, 0.21, 0.09)) ** 2 - (q / 0.115) ** 2) * np.clip(1 + 0.22 * m + 0.20 * n, 0.4, 1.6)
+        out = np.maximum(out, z + rim + heap); wall = fl + 0.003 * n + np.maximum(q - half, 0) * 2.0; out = np.where(wall < out, np.maximum(wall, fl), out)
+    return out
+
+
+def stuck(s):
+    """the rover sits in the soil to its hubs, as before and after this shot. Rover and launcher hang on one empty; s.low: its place (m)"""
+    k = O2.BIG; xs = [s.x0 + a / 1000 for a in O2.AXLES]; a = math.asin((HOLE[0] - HOLE[1]) / (xs[2] - xs[0])); s.low = np.array(Matrix.Translation((xs[2], 0, O2.SINK / 1000 - HOLE[0])) @ Matrix.Rotation(a, 4, "Y") @ Matrix.Translation((-xs[2], 0, 0)))
+    car = bpy.data.objects.new("car", None); D.coll("BASE").objects.link(car); car.matrix_basis = Matrix(s.low); s.rv.root.parent = car; s.L.root.parent = car; FL.Watch(s.L.root).set(0.0)
+    me = bpy.data.objects["ground2"].data; v = np.empty(3 * len(me.vertices), np.float32); me.vertices.foreach_get("co", v); v = v.reshape(-1, 3).astype(float); near = lambda x, y: (np.abs(x - s.x0 + 0.2) < 1.3) & (np.abs(y - s.py) < 0.93); i = near(v[:, 0], v[:, 1]); z = v[i, 2].copy(); v[i, 2] = dug(v[i, 0], v[i, 1], z, s.x0, s.py, s.f); me.vertices.foreach_set("co", v.astype(np.float32).ravel()); me.update()
+    w = np.empty(len(v), np.float32); me.attributes["moist"].data.foreach_get("value", w); w[i] = np.maximum(w[i], np.clip(np.abs(v[i, 2] - z) / 0.05, 0, 0.6)); me.attributes["moist"].data.foreach_set("value", w)
+    for o in list(bpy.data.objects):                                   # everything that lies there goes along with the ground
+        if o.type != "MESH" or "scl" not in o.data.attributes or not o.name.startswith(("clods", "crumbs", "stones", "straw", "grass")): continue
+        p = np.empty(3 * len(o.data.vertices), np.float32); o.data.vertices.foreach_get("co", p); p = p.reshape(-1, 3); i = near(p[:, 0], p[:, 1])
+        if i.any(): b = p[i, 2].astype(float); g = s.f.z(p[i, 0].astype(float), p[i, 1].astype(float)); e = dug(p[i, 0].astype(float), p[i, 1].astype(float), g, s.x0, s.py, s.f) - g; p[i, 2] = b + e; o.data.vertices.foreach_set("co", p.ravel()); o.data.update()
+    q = np.random.default_rng(23); n = 5200; x, y = q.uniform(xs[0] - 0.75, xs[2] + 0.42, n), s.py + q.choice((-1, 1), n) * (O2.TRACK / 1000 + q.normal(0, 0.13, n)); g = s.f.z(x, y); e = dug(x, y, g, s.x0, s.py, s.f); ok = (e - g > 0.006) | (q.random(n) < 0.10) & (e - g > -0.004); x, y, e = x[ok], y[ok], e[ok]; z = 0.004 + 0.018 * q.random(len(x)) ** 2.6; src = []
+    for j in range(6): vv, ff = E.ico(2, 610 + j, 0.24, 0.72); src.append(D.obj("t", D.mesh("t", vv, ff, E.soil_mat("crumb8", True), smooth=0), "ENV")); src[-1].data.shade_smooth()
+    E.scatter("thrown", src, np.c_[x, y, e + 0.15 * z], q.uniform(0, 6.283, (len(x), 3)), z, q.integers(0, 6, len(x)))
+
+
 class Field2:
     """the field of film_flight.Place, with the big rover, the hump and the stone"""
     def __init__(s, dirt=0.0):
-        FF.quick(); bigger(); s.m = m = Mission(near=S.NEAR); t1 = m.ev["anchored"]; G.rope(col=F.CORD); w, d, X, j, t = S.anchored(t1); s.w, s.d = w, d; s.way = Way(m); s.L, s.rv = F._on_rover(w, t1); J = m.joints(t1); s.rx = J.pop("rover"); s.off = np.asarray(w.p((s.rx, 0, O2.LIFT)), float)
+        FF.quick(); bigger(); s.m = m = Mission(near=S.NEAR); t1 = m.ev["anchored"]; G.rope(col=F.CORD); w, d, X, j, t = S.anchored(t1); s.w, s.d = w, d; s.way = Way(m); s.L, s.rv = F._on_rover(w, t1); import film_base; film_base.dress(s.L); J = m.joints(t1); s.rx = J.pop("rover"); s.off = np.asarray(w.p((s.rx, 0, O2.LIFT)), float)
         s.off[0] += XEND * 1000 - (s.way.cg(3, 9)[0] + s.off[0]); x0 = s.off[0] / 1000; py = (O2.MIDY - w.o[1]) / 1000; s.x0, s.py = x0, py; s.spot = spot = tuple(float(q) for q in (s.way.cg(0, 9)[:2] + s.off[:2]) / 1000)
         print("free %.3f m, with the pulls %s m; they shorten it by %.2f m; the stone at %.2f" % (s.way.fl[0].range, ["%.3f" % f.range for f in s.way.fl[1:]], s.way.fl[0].range - s.way.fl[3].range, spot[0]))
         s.f = f = E.Field(3, near=(0.62, 0.5), flat=[(-0.11, 0.09, -0.09, 0.09, 0.0022, 0.07)]); HZ.shape(f, spot); f.build(); f.crumbs(46000, R=0.70, clear=[(-0.05, 0.05, -0.04, 0.04)], track=(0.0, 0.35, 20000)); front = x0 + O2.AXLES[2] / 1000; O2.soft_ground(f, x0, py, front, x0 - 2.3, x0 + 1.2, half=0.95, step=0.007); s.stone = rock(f, spot[0] - HZ.STONE["back"], spot[1], up=0.035, broken=False)
         strip(f, spot)
-        s.L.set(J, off=s.off); s.rv.set(np.array([s.off[0], s.off[1], s.off[2] + S.GZ - O2.LIFT]), 0.0); s.sun = E.sun_sky(292.0, 17.0, 4.4, 1.0); d.set_dirt(dirt); s.t1 = t1; st = s.stone; bpy.context.view_layer.update(); s.inv = st.matrix_world.inverted()
+        s.L.set(J, off=s.off); s.rv.set(np.array([s.off[0], s.off[1], s.off[2] + S.GZ - O2.LIFT]), 0.0); stuck(s); s.sun = E.sun_sky(292.0, 17.0, 4.4, 1.0); d.set_dirt(dirt); s.t1 = t1; st = s.stone; bpy.context.view_layer.update(); s.inv = st.matrix_world.inverted()
 
     def top(s, x, y):
         """height of the ground or of the stone on it"""
@@ -97,13 +127,22 @@ def jerk(a):
 
 class Air2:
     def __init__(s, pl):
-        s.pl, s.way = pl, pl.way; T3 = s.way.fl[3].T; s.T1 = T3 - 0.004
+        s.pl, s.way = pl, pl.way; T3 = s.way.fl[3].T
         s.one = A.path([(-0.1, 0.030), (0.0, 0.040), (1.5, 0.125), (3.1, 0.215)]); s.two = A.path([(2.9, 0.395), (3.0, 0.40), (5.0, 0.490), (7.1, 0.640)])
-        s.three = A.path([(6.9, 0.535), (7.0, 0.540), (8.95, 0.598), (9.25, 0.606), (10.55, 0.677), (10.85, 0.686), (12.05, 0.757), (12.35, 0.766), (13.5, 0.830), (14.9, 0.905), (15.75, s.T1), (16.1, s.T1 + 1e-4)])
-    def tm(s, q): return float((s.one if q < CUT1 - 1e-6 else s.two if q < CUT2 - 1e-6 else s.three)(q)[0])
+        # the landing: from the touch on it goes on as calculated (Wobble), set where the flight arrives, turned the way it flies; the small rest of the turning is gone after a quarter of a second
+        s.w = w = Wobble(); f = pl.f; R3 = lambda t: T(pl.off) @ s.way.fl[3].at(t)[0]; high = lambda t: (lambda n: n[2] - float(f.z(n[0] / 1000, n[1] / 1000)) * 1000)(R3(t)[:3, 3]); s.t0 = float(w.H.A[np.argmax(np.linalg.norm(np.diff(w.H.A[:, 1:4], axis=0), axis=1) / np.diff(w.H.A[:, 0]) < 4.5), 0]); h0 = w.H.at(s.t0)[0][2, 3]; a, b = 0.9, T3
+        for _ in range(40): m = (a + b) / 2; a, b = (m, b) if high(m) > h0 - 2.0 else (a, m)
+        s.T1 = a; s.three = A.path([(6.9, 0.535), (7.0, 0.540), (8.95, 0.598), (9.25, 0.606), (10.55, 0.677), (10.85, 0.686), (12.05, 0.757), (12.35, 0.766), (13.5, 0.830), (14.9, 0.905), (HITS, a)]); s.v0 = (a - float(s.three(HITS - 0.02)[0])) / 0.02
+        X0, Y0 = R3(a), w.H.at(s.t0)[0]; turn = lambda X: math.degrees(math.atan2(-X[1, 0], -X[0, 0])); Q = Rot((0, 0, 1), turn(X0) - turn(Y0)); s.S = T(X0[:3, 3] - (Q @ Y0)[:3, 3]) @ Q; s.rest = mm(np.linalg.inv(s.S @ Y0) @ X0).to_quaternion()
+        print("it touches at %.4f s of the flight, %.1f mm high, turned by %.1f degrees against the calculated landing" % (a, h0, math.degrees(s.rest.angle)))
+    def land(s, q):
+        """after the touch: q = second of the shot. As slow as the flight before at first, as fast as ea5b_flip begins at the end"""
+        u, U = q - HITS, END - HITS; t = s.t0 + s.v0 * u + (TIP4 - s.t0 - s.v0 * U) * (u / U) ** 2; Y = s.S @ s.w.H.at(t)[0]; Z = np.eye(4); Z[:3, :3] = np.array(s.rest.slerp(Matrix.Identity(3).to_quaternion(), A.up(u, 0, 0.25)).to_matrix()); return Y @ Z
+    def tm(s, q): return float((s.one if q < CUT1 - 1e-6 else s.two if q < CUT2 - 1e-6 else s.three)(min(q, HITS))[0])
     def scale(s, q): return 1.0 if q < CUT2 - 1e-6 else 1.0 + 0.7 * (1 - A.soft((q - 12.6) / 2.6))      # the dart in the wide picture is drawn larger while it is far from the camera, and true when it lands
     def raw(s, q): return s.way.fl[3].at(s.tm(q))
     def X(s, q):
+        if q > HITS: return s.land(q)
         Y = T(s.pl.off) @ s.raw(q)[0]
         if q < CUT1 - 1e-6: Y = Y @ T((0, 0, -4)) @ Rot((1, 0, 0), 24 * math.sin(2.1 * q + 0.3)) @ T((0, 0, 4))
         if q >= CUT2 - 1e-6:
@@ -118,6 +157,7 @@ class Air2:
         r = s.raw(q)[1].copy(); X = s.X(q); v = np.linspace(0, 1, len(r) - 33) ** 0.8; r[:33, 0] -= S.NEAR; r[33:, 0] -= S.NEAR * (1 - v); r = r + s.pl.off      # the line of the mission data counts from another place than the flight: back to the rail
         tie = (X @ [173.0, 3.6, -1.1, 1])[:3]; a = r[33:]; L = np.r_[0, np.cumsum(np.linalg.norm(np.diff(a, axis=0), axis=1))]; u = np.linspace(0, 1, 420); p = np.stack([np.interp(u * L[-1], L, a[:, c]) for c in range(3)], 1); p += (u ** 3)[:, None] * (tie - p[-1])
         if q >= CUT2 - 1e-6:                                            # from the side: a plain bow (the line follows the way of the dart), it gets straighter while it is pulled
+            low = lambda v: (np.c_[v / 1000, np.ones(len(v))] @ s.pl.low.T)[:, :3] * 1000; r[:33] = low(r[:33]); p[:1] = low(p[:1])      # from the mouth of the launcher, which sits deep
             tight = min(1.0, sum(A.up(q, z, h) * (1 - A.up(q, h + 0.15, h + 1.0)) for z, h in zip(SENT, HIT))); u = u[:, None]; e = tie - p[0]; n = np.linalg.norm(e); e = e / n; up = np.array([0, 0, 1.0]) - e * e[2]; up /= np.linalg.norm(up); side = np.cross(e, up); p = p[0] + u * (tie - p[0]) + up * 4 * u * (1 - u) * n * 0.085 * (1 - 0.65 * tight) + side * np.sin(math.pi * 3 * u + 0.7 * q) * u * (1 - u) * 60; u = u[:, 0]; edge = np.minimum(np.minimum(u / 0.05, (1 - u) / 0.05), 1.0)
             for _, c in s.waves(q):                                     # one round hump that travels; near the rover, where we look along the rope, it is longer
                 w = hump(c); k = A.soft((c + 0.06) / 0.34) * np.array([A.soft(v) for v in np.minimum(u / 0.10, (1 - u) / 0.12)]); see = p - SIDE(q)[:3] * 1000; out = np.cross(see, np.gradient(p, axis=0)); out /= np.linalg.norm(out, axis=1)[:, None]; out = out * np.sign(out[:, 2:]) + up * 1.2; out /= np.linalg.norm(out, axis=1)[:, None]; p = p + (np.exp(-((u - c) / w) ** 2) * k * (400 - 150 * c))[:, None] * out      # at right angles to the rope, as the camera sees it
@@ -141,7 +181,7 @@ def beside(air):
     return at
 
 
-HITS = 15.42                                                       # second of the shot at which its nose meets the slope
+HITS = 370 / 24                                                    # second of the shot at which its nose meets the ground
 
 
 def burst(pl):
@@ -157,7 +197,7 @@ def burst(pl):
                     if not ((way > lo_) & (way < hi_)).all(1).any(): break
                 J.append((np.r_[c, float(pl.f.z(*c)) + 0.004], v, z, t))
             b.J = J; b.size = lo + (hi - lo) * q.random(n) ** 1.7; B.append(b)
-        q = np.random.default_rng(66); m = 150; w = q.uniform(0, 6.283, m); r = 0.030 + 0.022 * q.random(m); x, y = e[0] + 0.018 + r * np.cos(w), e[1] + r * np.sin(w); top = pl.f.z(x, y) + 0.007 * np.exp(-((r - 0.038) / 0.009) ** 2); size = 0.0025 + 0.0065 * q.random(m) ** 2; src = []
+        q = np.random.default_rng(66); m = 150; w = q.uniform(0, 6.283, m); r = 0.030 + 0.022 * q.random(m); x, y = e[0] + 0.002 + r * np.cos(w), e[1] + r * np.sin(w); top = pl.f.z(x, y) + 0.007 * np.exp(-((r - 0.038) / 0.009) ** 2); size = 0.0025 + 0.0065 * q.random(m) ** 2; src = []
         for i in range(6): v, g = E.ico(3, 480 + i, 0.24, 0.72); src.append(D.obj("k", D.mesh("k", v, g, dry if i % 2 else soil("crumb6", True), smooth=0), "ENV")); src[-1].data.shade_smooth()
         edge = E.scatter("edge", src, np.c_[x, y, top], q.uniform(0, 6.283, (m, 3)), np.zeros(m), q.integers(0, 6, m), "LINE")
     finally: E.soil_mat = soil
@@ -228,56 +268,29 @@ def find_points():
 
 
 # ------------------------------------------------------------------------------------------------ ea5b
-FALL, THUD1, PUSH, OVER, THUD2, FOLD, REST = 0.50, 1.25, 3.00, 4.72, 5.20, 5.42, 6.25      # seconds: it tips over / lies on its back / the leg starts to push / past the balance / on its belly / the leg folds / it is at rest
-ROPE5 = os.path.join(HERE, "flip_rope.npz")
-LEGMAX = 112.0                                                     # degrees: so far the leg opens here (it can go to 178)
+TIP4 = 0.085                                                       # real second of the landing at which ea4b_flight ends and ea5b_flip goes on
+FILM5 = [(-0.1, 0.070), (0.0, TIP4), (0.95, 0.275), (1.20, 0.35), (1.90, 0.80), (2.30, 1.20), (2.45, 1.86), (3.50, 4.15), (3.70, 4.36), (4.00, 4.60), (5.35, 5.95), (5.60, 6.50), (5.88, 8.00), (6.00, 8.72), (6.70, 9.35), (8.2, 9.36)]      # second of the shot, real second: the fall slowed down, the waiting cut short, the rocking almost as fast as it is
+ARMS = (6.80, 7.22)                                                # then the arms fold in again (drawn, not calculated), because ea6_drill begins like that
+ROPE5 = os.path.join(HERE, "flip_rope.npz"); SINK, RIDE = 3.0, 0.8  # mm that it is pressed into the soil: at last, as ea6_drill begins, and while it tumbles (so that no crumbs cover the thin leg)
 
 
-class Tip:
-    """From nose down in the soil over its nose onto its back, and with the leg over its nose again onto its belly. All in one plane, seen from the side.
-    al = angle of the axis from the nose to the tail: 117 as at the end of ea4b, 90 upright, 0 on its back with the tail to the right, 180 on its belly with the tail to the left.
-    Geometry, not a calculated landing: the outlines of body and leg are those of the printed parts, the body stands on its nose and on the foot of the leg, so the angle of the leg gives the angle of the body.
-    Past 96 degrees the middle of the weight is over the nose: then it falls by itself."""
+class Wobble:
+    """The landing of ea4b's flight (5.5 m/s, 61 degrees steep), calculated with the dart's own program 4.8 inside, never tested on soil (export_landing.mjs, data/landing_wobble.json): it jumps off its nose, the tail comes over,
+    it spins and lies on its back; the leg tips it over, it rocks from side to side, the arms turn it upright. Only the time is stretched, and all of it is turned and moved so that it ends lying as ea6_drill begins."""
     def __init__(s, g0=0.0):
-        from scipy.spatial import ConvexHull
-        base = os.path.join(D.REPO, "kedge", "out37"); P = {p["name"]: p for p in json.load(open(os.path.join(base, "parts.json")))["parts"]}; B = []
-        for n, p in P.items():
-            if (p["group"] == "electronics" and n != "camera") or n in ("leg_shaft", "leg_carrier", "tow_line") or "coupler" in n: continue
-            v = np.load(os.path.join(base, n + ".npz"))["v"].astype(float)
-            if n == "righting_leg": L = v[:, [0, 2]]; s.piv = np.array(p["pos"], float)[[0, 2]]; continue
-            B.append((v + (np.array(p["pos"]) if n.startswith("drill_leg") and not p.get("parent") else np.array(P[p["parent"]]["pos"]) if p.get("parent") else 0))[:, [0, 2]])
-        B = np.vstack(B); s.B, s.L, s.g0 = B[ConvexHull(B).vertices], L[ConvexHull(L).vertices], g0
-        s.open = A.path([(PUSH, 0), (3.40, 13), (3.95, 50), (4.35, 84), (4.60, 103), (OVER, 109), (4.86, LEGMAX), (FOLD, LEGMAX), (5.85, 52), (6.12, 8), (REST, 0)])
-        s.t = np.arange(-0.05, 8.1, 1 / 480); s.al = np.array([s._al(q) for q in s.t]); s.th = np.array([s.leg(q) for q in s.t]); x = 0.0; s.R = []; last = None
-        for q, al in zip(s.t, s.al):                                    # it rolls over the point it stands on, without slipping
-            w = s.world(s.B, al); k = int(w[:, 1].argmin()); x = x if last is None else x + last[0][k, 0] - w[k, 0]; last = (w,); s.R.append((x, g0 - s.sink(q, al) - w[k, 1]))
-        s.R = np.array(s.R)
-    def leg(s, q): return 0.0 if q < PUSH else float(s.open(q)[0])
-    def blade(s, th): a = math.radians(th); c, d = math.cos(a), math.sin(a); return s.piv + np.c_[s.L[:, 0] * c - s.L[:, 1] * d, s.L[:, 0] * d + s.L[:, 1] * c]
-    @staticmethod
-    def world(p, al): a = math.radians(al); c, d = math.cos(a), math.sin(a); return np.c_[p[:, 0] * c + p[:, 1] * d, p[:, 0] * d - p[:, 1] * c]
-    def stand(s, th):
-        """the body's angle when it stands on its nose and on the foot of the leg"""
-        L = s.blade(th); lo, hi = -3.0, th + 4.0
-        for _ in range(40):
-            m = (lo + hi) / 2
-            if s.world(L, m)[:, 1].min() < s.world(s.B, m)[:, 1].min(): lo = m
-            else: hi = m
-        return (lo + hi) / 2
-    def _al(s, q):
-        if q < FALL: return 117.0 - 24.0 * A.up(q, 0.0, 0.42) + 3.5 * math.exp(-5 * max(q, 0)) * math.sin(30 * max(q, 0))
-        if q < THUD1: u = (q - FALL) / (THUD1 - FALL); return 93.0 * (1 - u ** 2.6) + 4 * 1.0 * u * (1 - u) * -2.0
-        if q < PUSH: a = q - THUD1; return 6.0 * math.sin(math.pi * a / 0.20) if a < 0.20 else 1.6 * math.sin(math.pi * (a - 0.20) / 0.11) if a < 0.31 else 0.0
-        if q < OVER: return max(s.stand(s.leg(q)), 0.0)
-        a0 = s.stand(s.leg(OVER)); v = (a0 - s.stand(s.leg(OVER - 0.02))) / 0.02; T_ = THUD2 - OVER
-        if q < THUD2: u = (q - OVER) / T_; return a0 + v * T_ * u + (180 - a0 - v * T_) * u ** 2.8
-        a = q - THUD2; return 180.0 - (4.5 * math.sin(math.pi * a / 0.17) if a < 0.17 else 1.2 * math.sin(math.pi * (a - 0.17) / 0.10) if a < 0.27 else 0.0)
-    def sink(s, q, al):
-        """mm that it stands in the soil: deep with its nose at first, then only pressed in a little; more while the leg pushes"""
-        return 3.0 + 33.0 * float(np.interp(al, (40, 92), (0, 1))) if q < THUD1 else 3.0 + 1.6 * A.up(q, PUSH, 3.5) * (1 - A.up(q, 5.0, THUD2))
+        s.H = F.Landing(os.path.join(S.DATA, "landing_wobble.json")); s.clock = A.path(FILM5); s.g0 = g0; E_ = s.H.at(FILM5[-2][1])[0]; s.end = np.array([[-1.0, 0, 0, -12.0], [0, -1.0, 0, 0], [0, 0, 1.0, g0 + 21.0 - SINK], [0, 0, 0, 1.0]])
+        a = math.degrees(math.atan2(-E_[1, 0], -E_[0, 0])); R = Rot((0, 0, 1), -a); p = R @ E_; s.S = T((-12.0 - p[0, 3], -p[1, 3], g0 - RIDE)) @ R
+        q = np.arange(-0.1, 8.1, 1 / 480); s.q, s.t = q, np.array([s.tm(v) for v in q]); base = os.path.join(D.REPO, "kedge", "out37"); P = {p["name"]: p for p in json.load(open(os.path.join(base, "parts.json")))["parts"]}["righting_leg"]; v = np.load(os.path.join(base, "righting_leg.npz"))["v"].astype(float); s.piv = np.array(P["pos"], float); s.blade = v[np.argmax(np.linalg.norm(v[:, [0, 2]], axis=1))]
+    def tm(s, q): return float(s.clock(q)[0])
+    def when(s, t): return float(np.interp(t, s.t, s.q))             # the second of the shot for a real second
+    def at(s, t): Y, leg, a, b = s.H.at(t); return s.S @ Y, max(leg, 0.0), max(a, 0.0), max(b, 0.0)
+    def fold(s, q): return A.up(q, *ARMS)
     def X(s, q):
-        al, x, z = (float(np.interp(q, s.t, v)) for v in (s.al, s.R[:, 0], s.R[:, 1])); a = math.radians(al); c, d = math.cos(a), math.sin(a); return np.array([[c, 0, d, x], [0, -1, 0, 0], [d, 0, -c, z], [0, 0, 0, 1.0]])
-    def foot(s, q): w = s.world(s.blade(s.leg(q)), float(np.interp(q, s.t, s.al))); k = int(w[:, 1].argmin()); return w[k] + [np.interp(q, s.t, s.R[:, 0]), np.interp(q, s.t, s.R[:, 1])]
+        Y = s.at(s.tm(q))[0]; u = A.up(q, FILM5[-3][0], ARMS[1])
+        if u <= 0: return Y
+        Z = (mm(Y).to_quaternion().slerp(mm(s.end).to_quaternion(), u)).to_matrix(); X = np.eye(4); X[:3, :3] = np.array(Z); X[:3, 3] = Y[:3, 3] * (1 - u) + s.end[:3, 3] * u; return X
+    def angles(s, q): _, leg, a, b = s.at(s.tm(q)); k = 1 - s.fold(q); return dict(leg=leg, podL=a * k, podR=b * k)
+    def foot(s, q): return (s.X(q) @ T(s.piv) @ Rot((0, 1, 0), -s.angles(q)["leg"]) @ [*s.blade, 1])[:3]
 
 
 def loose(tip, f, n=150, dt=1 / 960):
@@ -298,23 +311,13 @@ def loose(tip, f, n=150, dt=1 / 960):
             new[:, 2] = np.maximum(new[:, 2], h)
         rub = (new[:, 2] <= h + 0.3)[:, None]; old = np.where(rub, new - (new - p) * 0.35, p); p = new
         if j % 16 == 0: T_.append(q); K.append(p.copy())
-    T_, K = np.array(T_), on_top(np.array(K), n, f); K = slide(tip, T_, K); np.savez_compressed(ROPE5, t=T_, p=np.round(K * 20).astype(np.int16)); return _between(T_, K)
-
-
-def slide(tip, T_, K, a=THUD1, b=THUD1 + 6.5 / 24):
-    """with the first thud the rope lies on top of the dart: it slides down behind it in six pictures, not in one. Outside a to b nothing changes"""
-    at = _between(T_, K.copy()); p0 = at(a); z = lambda q, x: float(tip.X(q)[2, 3] + tip.X(q)[2, 0] * x); n = len(p0); out = K.copy()
-    for k in np.flatnonzero((T_ > a) & (T_ < b)):
-        q = T_[k]; u = (q - a) / (b - a); wy, wz = A.soft(min(1.0, 1.7 * u)), u ** 2.2 * (1 - A.soft((u - 0.75) / 0.25)) + A.soft((u - 0.75) / 0.25); p = K[k]
-        lift = np.array([z(q, np.clip(x - tip.X(q)[0, 3], 0, 160)) - z(a, np.clip(x - tip.X(a)[0, 3], 0, 160)) if x > 0 else 0.0 for x in p0[:, 0]]); m = np.c_[p0[:, 0] * (1 - wz) + p[:, 0] * wz, (p0[:, 1] + 9.0 * math.sin(math.pi * u) * (p0[:, 0] > 0)) * (1 - wy) + p[:, 1] * wy, (p0[:, 2] + lift) * (1 - wz) + p[:, 2] * wz]
-        out[k] = m + (p[-1] - m[-1]) * (np.clip((np.arange(n) - (n - 9)) / 8.0, 0, 1) ** 2)[:, None]; out[k][:, 2] = np.where(p0[:, 0] < 0, np.maximum(out[k][:, 2], p[:, 2]), out[k][:, 2])
-    return out
+    T_, K = np.array(T_), on_top(np.array(K), n, f); np.savez_compressed(ROPE5, t=T_, p=np.round(K * 20).astype(np.int16)); return _between(T_, K)
 
 
 def on_top(K, n, f):
     """lays the rope on the soil as it is drawn, with all its crumbs and clods: 1.5 mm above the highest thing within its width, and softly from one lump to the next"""
     from scipy.ndimage import maximum_filter1d, gaussian_filter1d, maximum_filter
-    X, Y = np.arange(-0.68, 0.24, 0.001), np.arange(-0.07, 0.13, 0.001); H = 1000 * f.z(*np.meshgrid(X, Y, indexing="ij")); V = {}
+    X, Y = np.arange(-0.68, 0.24, 0.001), np.arange(-0.26, 0.13, 0.001); H = 1000 * f.z(*np.meshgrid(X, Y, indexing="ij")); V = {}
     for q in bpy.context.evaluated_depsgraph_get().object_instances:
         o = q.object
         if o.type != "MESH" or o.name.startswith(("dart", "rope", "farfield", "grass", "hazard")) or not (q.is_instance or o.name.startswith(("ground", "stone"))): continue
@@ -338,27 +341,39 @@ def _between(T_, K):
 
 
 # from the side and low: second, camera, what it looks at (m), lens
-EYE5 = A.path([(0.0, 0.060, -0.70, 0.150, 0.050, 0.0, 0.086, 41), (1.3, 0.150, -0.62, 0.150, 0.062, 0.0, 0.070, 41), (3.0, 0.235, -0.53, 0.165, 0.058, 0.0, 0.066, 41), (4.8, 0.200, -0.535, 0.165, 0.020, 0.0, 0.072, 41), (6.2, 0.000, -0.53, 0.140, -0.068, 0.0, 0.036, 44), (8.0, -0.109, -0.50, 0.125, -0.105, 0.0, 0.002, 47)])
+EYE5 = A.path([(0.0, 0.055, -0.82, 0.165, -0.010, -0.06, 0.098, 41), (1.0, 0.045, -0.73, 0.160, -0.015, -0.08, 0.056, 41), (2.0, 0.015, -0.65, 0.155, -0.045, -0.06, 0.030, 41), (3.5, -0.020, -0.62, 0.150, -0.060, -0.03, 0.044, 41), (4.6, -0.050, -0.60, 0.145, -0.080, 0.0, 0.054, 41), (6.2, -0.090, -0.54, 0.135, -0.100, 0.0, 0.026, 44), (8.0, -0.109, -0.50, 0.125, -0.105, 0.0, 0.002, 47)])
+
+
+def swept(tip, room=0.026):
+    """no stones and clods where the dart rolls: takes away all that is thicker than 3.5 mm there"""
+    import bmesh
+    from scipy.spatial import cKDTree
+    P = np.array([(tip.X(q) @ [x, 0, 0, 1])[:3] for q in np.arange(0.1, 6.8, 0.05) for x in range(0, 176, 16)]); t = cKDTree(P[P[:, 2] < 60, :2] / 1000)
+    for o in list(bpy.data.objects):
+        if o.type != "MESH" or "scl" not in o.data.attributes or not o.name.startswith(("clods", "stones", "rocks", "crumbs")): continue
+        me = o.data; n = len(me.vertices); v = np.empty(3 * n, np.float32); me.vertices.foreach_get("co", v); v = v.reshape(-1, 3) + np.array(o.location, np.float32); z = np.empty(n, np.float32); me.attributes["scl"].data.foreach_get("value", z); bad = np.flatnonzero((z > 0.0035) & (t.query(v[:, :2])[0] < room + z))
+        if len(bad): bm = bmesh.new(); bm.from_mesh(me); bm.verts.ensure_lookup_table(); bmesh.ops.delete(bm, geom=[bm.verts[int(i)] for i in bad], context="VERTS"); bm.to_mesh(me); bm.free(); print(o.name, len(bad), "taken away")
 
 
 @shot("ea5b_flip", ev=0.75, noise=0.04, spp=10)
 def ea5b_flip(o):
-    """no quick=: blended pictures make the ground half as sharp (measured), so the blur comes from the renderer. The same dart in the same soil, nearer and from the side: it stands on its nose, tips over onto its back, lies there; the leg pushes it up and over its nose onto its belly, and folds"""
+    """no quick=: blended pictures make the ground half as sharp (measured), so the blur comes from the renderer. The same dart in the same soil, nearer and from the side: see Wobble"""
     had, field = F._meadow2, E.Field; F._meadow2 = lambda f, *a, **k: strip(f, (0.40, 0.0))
-    class Soft(field):                                               # smooth soil where it moves, a small hole under its nose
-        def __init__(s, *a, **k): field.__init__(s, 3, near=(0.5, 0.42), flat=[(-0.24, 0.20, -0.07, 0.07, 0.0022, 0.08)], dents=[(0.0, 0.0, 0.021, 0.022)])
+    class Soft(field):                                               # smooth soil where it moves
+        def __init__(s, *a, **k): field.__init__(s, 3, near=(0.5, 0.42), flat=[(-0.24, 0.20, -0.24, 0.10, 0.0022, 0.08)])
     E.Field = Soft
     try: pl = FF.Place()
     finally: F._meadow2, E.Field = had, field
-    d, f, m = pl.d, pl.f, pl.m; rock(f, 0.375, 0.14, 1.0, 0.030, broken=False); x = np.linspace(-0.17, 0.16, 40); g0 = float(np.mean([f.z(x[np.abs(x) > 0.03], 0 * x[np.abs(x) > 0.03] + y, False) for y in (-0.02, 0.0, 0.02)])) * 1000; tip = Tip(g0); rope = loose(tip, f)
-    cam = E.camera((0.0, -0.7, 0.1), (0, 0, 0.08), 40, 11.0); cam.data.dof.use_dof = True; cam.data.dof.aperture_fstop = 11.0; line = O2.Line2(cam, 2.4); B = [d.root, d.g["leg"]]
-    nose = float(tip.X(3.0)[0, 3]) / 1000; foot = float(tip.foot(3.6)[0]) / 1000; end = float(tip.X(7.0)[0, 3]) / 1000
-    puff = [([(0.004, 0.0), (-0.012, 0.012), (0.014, -0.014)], (0.02, 0.10), 60, (0.15, 0.55)), ([(0.012, -0.012), (0.018, 0.010)], (0.55, 1.05), 50, (0.05, 0.35)), ([(nose + q, y) for q in (0.03, 0.07, 0.11, 0.15) for y in (-0.034, 0.034)], (THUD1, THUD1 + 0.03), 60, (0.25, 0.95)),
-            ([(foot, -0.016), (foot, 0.016), (foot + 0.012, 0.0)], (PUSH + 0.10, 4.30), 60, (0.06, 0.34)), ([(nose, -0.018), (nose - 0.008, 0.012)], (3.3, 4.7), 45, (0.05, 0.28)), ([(end - q, y) for q in (0.02, 0.06, 0.10, 0.15) for y in (-0.034, 0.034)], (THUD2, THUD2 + 0.03), 60, (0.25, 0.95))]
-    falls = [O2.Falling(d, f, a, (w[0], w[1] / 0.93), seed=120 + k, ride=0, jump=n, up=up) for k, (a, w, n, up) in enumerate(puff)]; shake = lambda q: np.array(A.quake(q, THUD1, 0.0028, 0.30)) + np.array(A.quake(q, THUD2, 0.0028, 0.30))
+    d, f, m = pl.d, pl.f, pl.m; rock(f, 0.375, 0.14, 1.0, 0.030, broken=False); x = np.linspace(-0.17, 0.16, 40); g0 = float(np.mean([f.z(x, 0 * x + y, False) for y in (-0.12, -0.06, 0.0, 0.03)])) * 1000; tip = Wobble(g0); swept(tip); rope = loose(tip, f)
+    cam = E.camera((0.0, -0.7, 0.1), (0, 0, 0.08), 40, 11.0); cam.data.dof.use_dof = True; cam.data.dof.aperture_fstop = 11.0; line = O2.Line2(cam, 2.4); B = [d.root] + [d.g[k] for k in ("leg", "podL", "podR", "axle")]
+    def under(t, x, y=0.0): p = (tip.at(t)[0] @ [x, y, 0, 1])[:2] / 1000; return float(p[0]), float(p[1])
+    W = tip.when; hit = [W(q) for q in (0.275, 0.64, 4.52, 5.78, 9.30)]; foot = tip.foot(W(3.0))[:2] / 1000
+    puff = [([under(0.03, 0), under(0.03, 12), under(0.03, 0, 14)], (-0.12, -0.02), 70, (0.35, 0.95)), ([under(0.275, q, y) for q in (120, 158) for y in (-14, 14)], (hit[0], hit[0] + 0.04), 90, (0.25, 0.85)), ([under(0.64, q, y) for q in (30, 90, 140) for y in (-26, 26)], (hit[1], hit[1] + 0.04), 60, (0.20, 0.65)),
+            ([tuple(foot + v) for v in ((0, -0.014), (0, 0.014), (0.010, 0))], (W(1.95), W(4.2)), 60, (0.05, 0.30)), ([under(4.52, q, y) for q in (20, 70, 120, 155) for y in (-24, 24)], (hit[2], hit[2] + 0.04), 60, (0.25, 0.80)), ([under(5.78, q, 26) for q in (50, 100, 145)], (hit[3], hit[3] + 0.04), 40, (0.12, 0.45)), ([under(9.30, q, y) for q in (30, 90, 145) for y in (-30, 30)], (hit[4], hit[4] + 0.04), 40, (0.12, 0.45))]
+    falls = [O2.Falling(d, f, a, (w[0], w[1] / 0.93), seed=120 + k, ride=0, jump=n, up=up) for k, (a, w, n, up) in enumerate(puff)]; shake = lambda q: sum(np.array(A.quake(q, h, z, 0.30)) for h, z in zip(hit, (0.0026, 0.0012, 0.0024, 0.0008, 0.0008)))
     def fr(i):
-        s = i / FPS; edge = lambda q: min(max(q, 0.0), 8.0); F.blurred(B, i, lambda q: d.pose(leg=tip.leg(q), root=tip.X(q)), s, 0.5); [q.set(s) for q in falls]; e = EYE5(s); cam.data.lens = float(e[6]); cam.data.dof.focus_distance = float(np.hypot(e[1], e[0] - e[3]))
-        FF.key(cam, i, lambda q: FF.look(EYE5(edge(q))[:3] + shake(q), EYE5(edge(q))[3:6]), s, 0.5); line.set(F.clean_rope(rope(s)), None, cam=e[:3])
+        s = i / FPS; edge = lambda q: min(max(q, 0.0), 8.0); F.blurred(B, i, lambda q: d.pose(root=tip.X(q), **tip.angles(q)), s, 0.5); [q.set(s) for q in falls]; e = EYE5(s); cam.data.lens = float(e[6]); cam.data.dof.focus_distance = float(np.linalg.norm(e[:3] - tip.X(s)[:3, 3] / 1000))
+        FF.key(cam, i, lambda q: FF.look(EYE5(edge(q))[:3] + shake(q), EYE5(edge(q))[3:6]), s, 0.5); line.set(F.clean_rope(np.vstack([rope(s), [(tip.X(s) @ [x, 3.6, -1.1, 1])[:3] for x in (168.0, 162.0)]])), None, cam=e[:3])        # the last centimetre down to the dart's end belongs to it, or it is lost in the blur
     fr.tip = tip; fr.pl = pl; return fr
 
 

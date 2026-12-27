@@ -6,7 +6,7 @@ VOICE = {"en4b_anchor": [(0.15, 0.15, "short grunt, pushes the flag in"), (0.65,
 FONT = "/usr/share/fonts/truetype/liberation/LiberationSans-%s.ttf"
 
 LINE = ""                                                            # the free line for the student: write it here, it comes at the bottom of the card. Empty = nothing is shown
-PHOTOS = ("NASA/JPL/Cornell,  NASA/KSC,  NASA/JPL-Caltech,  NASA/JPL-Caltech/Cornell University,", "NASA/JPL/Texas A&M/Cornell,  NASA/JPL/USGS.  Some photos were edited.")          # the single credits of the photos in act 1, see PHOTOS.md
+PHOTOS = ("NASA/JPL/Cornell,  NASA/KSC,  NASA/JPL-Caltech,  NASA/JPL-Caltech/Cornell University,", "NASA/JPL/Texas A&M/Cornell.  Some photos were edited.")          # the single credits of the photos in act 1, see PHOTOS.md
 
 
 def f(h, px, bold=False): return ImageFont.truetype(FONT % ("Bold" if bold else "Regular"), max(6, int(round(px * h / 1080))))

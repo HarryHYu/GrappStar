@@ -112,7 +112,7 @@ BEAT = 0.62
 WHISTLE = [(0.0, 2.35), (6.30, HIT)]
 
 
-@shot("en6_wall", spp=12, noise=0.06, quick=[(173, 182, 10), (183, 192, 14), (193, 206, 6)])
+@shot("en6_wall", spp=12, noise=0.06, quick=[(173, 182, 16), (183, 192, 26), (193, 206, 14)])
 def en6_wall(o):
     m = Prints(9, craters=((1.4, 2.0, 0.6, 0.12), (-0.9, 1.7, 0.35, 0.07), (0.05, -0.75, 0.2, 0.035))); g0 = float(np.mean([m.z(x, 0.0, False) for x in np.linspace(-0.3, 0.3, 13)])); z0 = g0 - 0.005; m.sole = z0 - 0.0045; ST = T(0, 0, z0) @ S(G); unit = lambda p: ST @ Vector(p)
     # the steps: (which foot, leaves the ground, stands again, from, to), places on the stage

@@ -110,7 +110,7 @@ def desk(shots=None):
     return Y, W, H, Z
 
 
-TUNES, BEDS = 13.0, 6.0                                                              # dB that music and long sounds step back under every line of say.py
+TUNES, BEDS = 8.0, 6.0                                                               # dB that music and long sounds step back under every line of say.py
 CLOSE = 1.1                                                                          # lines nearer together than this: the music stays down between them
 def spoken():
     """1 where the student will speak (say.py), 0 elsewhere: down within 0.25 s before the line, up again within 0.4 s after it, but it stays down where the next line follows soon. A shot that is played softly anyway (level) steps back less, one under "deeper" that many times as far"""

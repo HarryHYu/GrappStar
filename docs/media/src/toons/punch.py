@@ -1,14 +1,17 @@
 """What the song does to the picture in the build part, on the finished pictures (no Blender): it trembles a little in the last moments before the drop, jumps hard on the drop, hardest when the machine lands and the title stands (beat 51); every click is only a tiny nudge, the big one on a fourth beat a bit more.
 shake(im, t): one picture (PIL) at second t of the clock of film_build.py (0 = the drop). hits(): what clicks when, also for the sounds (audio.py)."""
-import math, functools
+import json, math, functools, os
 from PIL import Image, ImageChops
 import beat, timeline as TL
 DROP, LAND = 0.0, beat.at(beat.LAND); START, END = TL.start("bu0c_rise"), TL.start("bu4_title") + TL.SEC["bu4_title"]; ZERO = TL.start("bu1c_dart")      # the clock 0 in the whole film (s)
 HARD = [(DROP, 1.0), (LAND, 1.45)]
 LETTERS = [beat.at(beat.LAND + 4 + 0.5 * k) for k in range(9)]                             # the nine letters of the title come down (film_title.py)
+CLICKS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "build_clicks.json")
 @functools.lru_cache(1)
 def hits():
-    """[(second, how big: 1 = the fourth beat, 0.45 = a small part, 0.2 = screws half a beat later)], one for each moment"""
+    """[(second, how big: 1 = the fourth beat, 0.45 = a small part, 0.2 = screws half a beat later)], one for each moment; out of the file that python punch.py writes (needs Blender, this here does not)"""
+    return [tuple(q) for q in json.load(open(CLICKS))]
+def from_the_plan():
     import film_base as B
     q = {}
     for p in B.plan_dart() + B.more_clicks() + B.plan_launcher(B.ids(), B.page()):
@@ -41,6 +44,6 @@ def shake(im, t):
     if c * H > 0.7: d = int(round(c * H)); R_, G_, B_ = o.split(); o = Image.merge("RGB", (ImageChops.offset(R_, d, 0), G_, ImageChops.offset(B_, -d, 0)))
     return Image.blend(o, Image.new("RGB", o.size, (255, 255, 255)), min(f, 0.75)) if f > 0.01 else o
 if __name__ == "__main__":
+    json.dump(from_the_plan(), open(CLICKS, "w")); hits.cache_clear()          # for the sounds (audio.py)
     for t in (-0.3, -0.05, 0, 0.042, 0.1, 0.3, beat.at(1), beat.at(3), beat.at(26.5), LAND, LAND + 0.1, LAND + 1): print("%.2f " % t, " ".join("%+.4f" % q for q in state(t)))
-    import json, os; json.dump(hits(), open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "build_clicks.json"), "w"))          # for the sounds (audio.py)
     print(len(hits()), "clicks:", " ".join(f"{t / beat.BEAT:.4g}{'*' if w == 1 else ''}" for t, w in hits()))

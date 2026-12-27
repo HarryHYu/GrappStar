@@ -115,7 +115,7 @@ F.pose = pose; F.hand.__globals__["pose"] = pose
 
 
 # ------------------------------------------------------------------ the anchor: slides, slides and tips over, is ripped out, flies to the left
-X0 = N.AN().end[1] - 0.108; D1, D2 = 0.175, 0.185; VX, VZ, VY = 6.0, 3.2, 0.45                 # where it lies at the beginning; how far the two pulls bring it; its speed to the left, upwards, towards his plane
+X0 = N.AN().x0; D1, D2 = 0.175, 0.185; VX, VZ, VY = 6.0, 3.2, 0.45                 # where it lies at the beginning; how far the two pulls bring it; its speed to the left, upwards, towards his plane
 def slid(t):
     """how far it has slid: goes with the hand that pulls, without any hold"""
     w = lambda s: soft((t - s[0] - 0.05) / (s[1] * 0.92)); return D1 * (0.45 * w(S1) + 0.55 * w(S2)) + D2 * (0.42 * w(S3) + 0.58 * w(S4))
@@ -177,12 +177,13 @@ class Rope(N.Rope3):
                         d = p[c + 1::2] - p[c:-1:2]; m = len(d); x, y = w[c:-1:2][:m], w[c + 1::2][:m]; l = np.linalg.norm(d, axis=1); e = (np.where(l > L, 1.0, 0.0) * (l - L) / np.maximum(l, 1e-9) / np.maximum(x + y, 1e-9))[:, None] * d; p[c:-1:2][:m] += e * x[:, None]; p[c + 1::2][:m] -= e * y[:, None]
                 bd = (p[:-2] + p[2:]) / 2 - p[1:-1]; p[1:-1] += stiff * min((dt * 288) ** 2, 1.5) * bd * w[1:-1, None]
                 M = root(t) @ T(*F.BODY(t)["hip"]) @ R("Y", F.BODY(t)["lean"][1])                       # it goes round him, not through him
+                soft_in = up(t, M3 + 0.10, M3 + 1.0)
                 for z_, r_ in ((-0.02, 0.098), (0.14, 0.102), (0.30, 0.098), (0.80, 0.122)):
                     c = np.array(M @ Vector((0.0, 0, z_))); d = p - c; l = np.linalg.norm(d, axis=1); q = (l < r_) & (w > 0)
                     if t > M3 + GO: q &= np.abs(np.arange(n) - anchor.m + 2) > 5; p[q, 2] = c[2] - np.sqrt(np.maximum(r_ ** 2 - d[q, 0] ** 2 - d[q, 1] ** 2, 0)); continue        # in the flight it hangs below him, never over his back or face
-                    d[q, 1] -= 0.02; l = np.linalg.norm(d, axis=1); p[q] = c + d[q] / l[q, None] * r_
-                z = floor(p[:, 0], p[:, 1]) + r; low = p[:, 2] < z; side = (np.abs(p[:, 1]) < 0.163) & (p[:, 0] > -1.004) & (p[:, 0] < -0.456); tz = top(p[:, 0]) + r; on = side & (np.maximum(p[:, 2], o[:, 2]) > tz - 0.014) & (p[:, 2] < tz); front = side & ~on & (p[:, 2] < tz) & (p[:, 2] > 0.075) & (p[:, 0] > -0.56); p[front, 0] = -0.4555
-                p[on, 2] = tz[on]; p[low & ~on, 2] = z[low & ~on]; low = on | low; o = o.copy(); o[low, :2] += grip * (p[low, :2] - o[low, :2]); v = (p - o) / dt; m = np.linalg.norm(v, axis=1); v *= np.minimum(1, (14 if t < Y else 8.5) / np.maximum(m, 1e-9))[:, None]
+                    d[q, 1] -= 0.02 * soft_in; l = np.linalg.norm(d, axis=1); p[q] = c + d[q] / l[q, None] * (l[q] + (r_ - l[q]) * soft_in)[:, None]
+                z = floor(p[:, 0], p[:, 1]) + r; low = p[:, 2] < z; side = (np.abs(p[:, 1]) < 0.163) & (p[:, 0] > -1.004) & (p[:, 0] < -0.456); tz = top(p[:, 0]) + r; on = side & (np.maximum(p[:, 2], o[:, 2]) > tz - 0.014) & (p[:, 2] < tz); front = side & ~on & (p[:, 2] < tz) & (p[:, 2] > 0.075) & (p[:, 0] > -0.56); p[front, 0] += (-0.4555 - p[front, 0]) * soft_in
+                p[on, 2] = np.where(p[on, 0] < -0.505, tz[on], p[on, 2] + (tz[on] - p[on, 2]) * soft_in); p[low & ~on, 2] = z[low & ~on]; low = on | low; o = o.copy(); o[low, :2] += grip * (p[low, :2] - o[low, :2]); v = (p - o) / dt; m = np.linalg.norm(v, axis=1); v *= np.minimum(1, (14 if t < Y else 8.5) / np.maximum(m, 1e-9))[:, None]
                 if t < Y: v *= max(0, 1 - 5.0 * dt)
             s.P.append(p.copy())
         s.P = np.array(s.P)
@@ -192,10 +193,10 @@ class Rope(N.Rope3):
 class Ground(F.Ground):
     def __init__(s):
         super().__init__(); x, y = s.co[:, 0], s.co[:, 1]; s.k2 = np.where((x > 0.0) & (x < 0.80) & (np.abs(y - F.LANE) < 0.11))[0]; s.x2, s.y2 = x[s.k2].astype(float), y[s.k2].astype(float); s.last = None
-    def scratch(s, x1, w, hole):
-        key = (round(x1, 4), round(w, 3), round(hole, 3))
+    def scratch(s, x1, w, hole, old):
+        key = (round(old, 5), round(x1, 4), round(w, 3), round(hole, 3))
         if key == s.last: return
-        s.last = key; f = (AN().x_land, AN().end[1], 1.0); s.now = None; s.set(f); x, y = s.x2, s.y2; q = 0.0035 * np.sin(x * 41) + 0.002 * np.sin(x * 97 + 1); e = np.abs(y - F.LANE - q); on = np.clip((x - x1) / 0.02, 0, 1) * np.clip((0.66 - x) / 0.05, 0, 1); h = -0.0125 * np.clip(1 - e / 0.024, 0, 1) ** 0.8 * on * (0.8 + 0.2 * np.sin(x * 130)) + 0.0065 * np.exp(-((e - 0.034) / 0.010) ** 2) * on * (0.7 + 0.3 * np.sin(x * 73)); h += 0.010 * np.exp(-((x - x1 + 0.008) / 0.018) ** 2 - ((y - F.LANE) / 0.032) ** 2) * min(abs(X0 - x1) / 0.08, 1) * (1 - hole)
+        s.last = key; f = (AN().x_land, old, 1.0); s.now = None; s.set(f); x, y = s.x2, s.y2; q = 0.0035 * np.sin(x * 41) + 0.002 * np.sin(x * 97 + 1); e = np.abs(y - F.LANE - q); on = np.clip((x - x1) / 0.02, 0, 1) * np.clip((0.66 - x) / 0.05, 0, 1); h = -0.0125 * np.clip(1 - e / 0.024, 0, 1) ** 0.8 * on * (0.8 + 0.2 * np.sin(x * 130)) + 0.0065 * np.exp(-((e - 0.034) / 0.010) ** 2) * on * (0.7 + 0.3 * np.sin(x * 73)); h += 0.010 * np.exp(-((x - x1 + 0.008) / 0.018) ** 2 - ((y - F.LANE) / 0.032) ** 2) * min(abs(X0 - x1) / 0.08, 1) * (1 - hole)
         r = np.hypot((x - x1 - 0.02) / 1.3, y - F.LANE); h += hole * (-0.022 * np.clip(1 - (r / 0.060) ** 2, 0, 1) + 0.010 * np.exp(-((r - 0.072) / 0.014) ** 2)); s.co[s.k2, 2] += h * w; s.dark[s.k2] = np.maximum(s.dark[s.k2], w * 0.75 * np.clip(np.maximum(np.clip(1.4 - e / 0.024, 0, 1) * on, hole * np.clip(1.4 - r / 0.065, 0, 1)), 0, 1)); s.me.attributes["dug"].data.foreach_set("value", s.dark); s.me.vertices.foreach_set("co", s.co.ravel()); s.me.update()
 
 
@@ -260,7 +261,9 @@ def tuck(k, T_):
 @shot("mo3c_yank", spp=16, noise=0.05)
 def mo3c_yank(o):
     m, fl = WO.moon_day(); K.glass(tint=(1.0, 0.92, 0.70), film=0.03, refl=0.06); [setattr(q.inputs[0], "default_value", 0.16) for q in K.shine().node_tree.nodes if q.type == "MIX_SHADER"]; an = AN(); gr = Ground(); him = Actor("astronaut", "him"); ank = K.anchor(root=Matrix()); rope = Rope(fl); rv = bpy.data.objects["rover"]; rv0 = rv.matrix_basis.copy(); L = F.LANE; c = F.DUST; peb = Pebbles(fl); eye = Eye(); sky = F.Skyline(m); xe = an.x(Y)
-    D = []
+    old = AN().old; D = [Grit("land", (old.x_land, L, 0.012), (0.15, 0, 0.9), 1.15, 0.66, 2600, F.G, F.LAND, 0.04, floor=fl, r=0.035, seed=2, size=(0.0010, 0.0036), col=c, melt=(2.2, 2.0)), Grit("land2", (old.x_land, L, 0.012), (-0.5, -0.2, 0.7), 0.60, 0.7, 900, F.G, F.LAND + 0.24, 0.05, floor=fl, r=0.035, seed=3, size=(0.0010, 0.0034), col=c, melt=(1.8, 1.6))]      # what still falls from mo2
+    for k, (a, l, _) in enumerate(F.STROKES):
+        for j in range(3): q = a + l * (0.12 + 0.24 * j); D.append(Grit(f"drag{k}{j}", (float(np.interp(q, old.tab_t, old.tab)) + 0.10, L, 0.016), (-0.5, 0, 0.8), 0.72, 0.58, 420, F.G, q, l * 0.24, floor=fl, r=0.030, seed=11 + 3 * k + j, size=(0.0010, 0.0034), col=c, melt=(1.8, 1.6)))
     for k, (a, l) in enumerate((S1, S2, S3, S4)):
         for j in range(4): q = k_(a + l * (0.14 + 0.17 * j)); D.append(Grit(f"slide{k}{j}", (an.x(q) + 0.09, L, 0.012), (-0.5, 0, 0.8), 0.55 + 0.12 * k, 0.6, 330 + 60 * k, F.G, q, l * 0.20, floor=fl, r=0.026, seed=111 + 4 * k + j, size=(0.0010, 0.0032), col=c, melt=(1.5, 1.2)))
     D.append(Grit("tipped", (an.x(k_(TIP[1])) + 0.08, L, 0.012), (0, 0, 0.9), 0.75, 0.6, 700, F.G, k_(TIP[1] - 0.03), 0.04, floor=fl, r=0.035, seed=140, size=(0.0010, 0.0034), col=c, melt=(1.5, 1.2)))
@@ -276,7 +279,7 @@ def mo3c_yank(o):
         if q > 1.3: drop("rope")
         else:
             b, a0, a1 = rope.at(T_), rope.at(T_ - h), rope.at(T_ + h); F.cord2("rope", b, i, a0, a1)
-        gr.scratch(an.x(min(T_, Y)) + 0.10, up(t, 0.9, 1.3) * (1 - up(t, 8.7, 10.5)), up(t, REL - 0.03, REL + 0.02)); eye.set(i, eye.at(T_), eye.at(T_ - h), eye.at(T_ + h), FOCUS(t), 9.0 + 2 * up(t, 7.2, 9))
+        gr.scratch(an.x(min(T_, Y)) + 0.10, up(t, 0.9, 1.3) * (1 - up(t, 8.7, 10.5)), up(t, REL - 0.03, REL + 0.02), max(an.end[1], float(an.at(min(T_, Y)).to_translation().x)) if t < 3 else an.end[1]); eye.set(i, eye.at(T_), eye.at(T_ - h), eye.at(T_ + h), FOCUS(t), 9.0 + 2 * up(t, 7.2, 9))
         for g in D: g.set(W(T_)) if T_ < Y + 0.3 else drop(g.name)
         cc = tuple(eye.c.location); fade = 1 - up(t, 9.6, 10.6); seen = lambda x: sky.low(cc, x) * fade * np.clip((x[:, 0] + 0.47) / 0.10, 0, 1)      # none before the black rover
         for g in ST_: g.draw(W(T_ - h), W(T_), W(T_ + h), seen, 0.0032)

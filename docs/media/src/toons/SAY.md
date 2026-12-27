@@ -19,7 +19,7 @@ Say it in your own words, this is only a draft that fits the pictures. Where not
 | 1:08.6 | 1:12.4 | Anchor out ahead, pull yourself along. It's called kedging. |
 | 1:16.6 | 1:19.6 | Does it work on land? |
 | 1:23.1 | 1:24.2 | Mostly. |
-| 1:24.2 | 1:26.0 | Now to the Moon. |
+| 1:24.7 | 1:26.0 | Now to the Moon. |
 | 1:55.8 | 1:59.7 | In real life, nobody's there to throw it anyways... |
 | 2:49.4 | 2:52.5 | GrappStar. |
 | 2:56.3 | 3:01.3 | First it has to work here. The rover is stuck. |

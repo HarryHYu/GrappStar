@@ -17,7 +17,7 @@ SAY = [
  ("pi3_pull", 0.6, 3.8, "Anchor out ahead, pull yourself along. It's called kedging."),
  ("ca1_cart", 2.6, 3.0, "Does it work on land?"),
  ("ca1_cart", 9.1, 1.1, "Mostly."),
- ("ca1_cart", 10.2, 1.8, "Now to the Moon."),
+ ("ca1_cart", 10.65, 1.35, "Now to the Moon."),
  ("mo4_empty", 0.3, 3.9, "In real life, nobody's there to throw it anyways..."),
  ("bu4_title", 6.977, 3.1, "GrappStar."),
  ("ea1b_stuck", 2.4, 5.0, "First it has to work here. The rover is stuck."),

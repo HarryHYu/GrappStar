@@ -52,7 +52,7 @@ AWAY = 4.02                                                            # from th
 def _dir(az): a = math.radians(az); return Vector((math.cos(a), math.sin(a), 0))
 EYE0 = MID + _dir(LOOK) * 1.45 + Vector((0, 0, 0.125)); FWD = -_dir(LOOK - 5.0)      # first eye and where it looks (flat); the rover stands a little to the right of the middle
 RIGHT = FWD.cross(Vector((0, 0, 1))).normalized()
-EYES = path([(0.0, *EYE0, 9.8, 0.0, 21.0), (4 * B, *(EYE0 + FWD * 0.13), 9.3, 0.0, 21.0), (7.6 * B, *(EYE0 + FWD * 0.66 + RIGHT * 0.05 + Vector((0, 0, 0.075))), 4.5, 20.0, 24.0), (12.2 * B, *(EYE0 + FWD * 0.72 + RIGHT * 0.05 + Vector((0, 0, 0.078))), 4.3, 20.4, 24.0)])      # place, degrees up, degrees turned to the left, lens
+EYES = path([(0.0, *EYE0, 9.8, 0.0, 21.0), (3.35 * B, *(EYE0 + FWD * 0.13), 9.3, 0.0, 21.0), (7.8 * B, *(EYE0 + FWD * 0.66 + RIGHT * 0.05 + Vector((0, 0, 0.075))), 4.5, 20.0, 24.0), (12.2 * B, *(EYE0 + FWD * 0.72 + RIGHT * 0.05 + Vector((0, 0, 0.078))), 4.3, 20.4, 24.0)])      # place, degrees up, degrees turned to the left, lens
 def eye(t):
     """-> 4x4 of the camera, lens"""
     v = EYES(t); up_, le = math.radians(v[3]), math.radians(v[4]); f = Matrix.Rotation(le, 3, "Z") @ FWD; f = (f * math.cos(up_) + Vector((0, 0, math.sin(up_)))).normalized(); r = f.cross(Vector((0, 0, 1))).normalized(); u = r.cross(f)
@@ -61,8 +61,8 @@ def eye(t):
 
 # the column, in parts of the picture: left edge of the letters, top of the first row, from row to row, height of the letters (16:9)
 COL_X, COL_Y, ROW, CAP = 0.050, 0.046, 0.0965, 0.080; NEAR = 0.62      # NEAR: so far before the eye (m)
-def leaves(k): return B * (4 + 0.42 * k)
-def lands(k): return leaves(k) + B * 0.62
+def lands(k): return B * (4 + k / 2)                                   # on every half beat from the fourth on; punch.py gives the picture a small thump there
+def leaves(k): return lands(k) - B * 0.62
 
 
 def standing(floor):
@@ -156,9 +156,9 @@ def stones(floor):
 
 
 def title(o, look=None):
-    q = LOOKS[look or os.environ.get("GS_LOOK", "graze")]; t0 = FB.HIT; had = FB.bounce; FB.bounce = rocking
+    q = LOOKS[look or os.environ.get("GS_LOOK", "graze")]; t0 = FB.HIT; had = FB.bounce, BU.bounce; FB.bounce = BU.bounce = rocking
     try: both = FB.lifted(t0)
-    finally: FB.bounce = had
+    finally: FB.bounce, BU.bounce = had
     sc = bpy.context.scene; cam = sc.camera; floor = _floor(); sc.cycles.transparent_max_bounces = 48
     mats = [steel("tit_face", q["face"], q["rough"]), steel("tit_edge", q["edge"], 0.24, bump=0.4), steel("tit_side", tuple(c * 0.8 for c in q["face"]), q["rough"] + 0.06)]
     L_ = [letter(c, mats) for c in NAME]; ST = standing(floor)
@@ -166,7 +166,7 @@ def title(o, look=None):
     if e_: e_.hide_render = True
     c = EYE0 + FWD * AWAY + Vector((0, 0, TALL * 0.5)); P = lambda f, r, z: c + FWD * f + RIGHT * r + Vector((0, 0, z))
     lamp = [E.area("tit_rim", P(2.2, 0, 2.6), c + Vector((0, 0, 0.3)), (7.5, 0.8), q["rim"], (0.80, 0.90, 1.0)), E.area("tit_side", P(0.4, 4.9, 0.3), c, (0.7, 2.4), q["side"], (1.0, 0.80, 0.58)), E.area("tit_front", P(-2.6, -2.2, 2.2), c, (3.6, 0.7), q["front"], (0.80, 0.88, 1.0))]
-    near = [E.area("tit_key", (0, 0, 0), (0, 0, -1), (0.10, 0.62), 1.0, (0.92, 0.96, 1.0)), E.area("tit_low", (0, 0, 0), (0, 0, -1), (0.06, 0.62), 1.0, (1.0, 0.84, 0.64))]; place_ = [((-0.60, 0.02, -0.22), 3.0), ((-0.17, 0.0, -0.40), 0.35)]
+    near = [E.area("tit_key", (0, 0, 0), (0, 0, -1), (0.14, 1.70), 1.0, (0.92, 0.96, 1.0)), E.area("tit_low", (0, 0, 0), (0, 0, -1), (0.08, 1.70), 1.0, (1.0, 0.84, 0.64))]; place_ = [((-0.60, 0.02, -0.22), 10.0), ((-0.17, 0.0, -0.40), 1.0)]
     for a in lamp + near: BU.FI.only(a, L_); a.data.use_shadow = False
     def under(o_): return any(x.name in ("rover", "size") or x.name.startswith("rover") for x in _up(o_))
     fill = E.area("tit_fill", (0, 0, 0), (0, 0, -1), 0.7, 1.0, (0.86, 0.92, 1.0)); BU.FI.only(fill, [o_ for o_ in bpy.data.objects if o_.type == "MESH" and under(o_)]); fill.data.use_shadow = False      # so that wheels and body do not drown in black
@@ -182,7 +182,7 @@ def title(o, look=None):
         t = i / FPS; h = 0.25 / FPS; both(i); cloud(t); hop(t, i); [g_.set(t) for g_ in grit]
         for k, ob in enumerate(L_): (m0, _), (m1, _), (m_, z) = flight(k, t - h, ST, base), flight(k, t + h, ST, base), flight(k, t, ST, base); move(ob, i, m0, m1, m_); ob.scale = (z,) * 3
         cam.animation_data_clear(); M, lens = eye(t); cam.rotation_mode = "QUATERNION"; cam.matrix_basis = M; cam.data.lens = lens; cam.data.dof.use_dof = False
-        lamp[0].data.energy = q["rim"] * (1 + 0.9 * pulse(t, 0, 4)); lamp[1].data.energy = q["side"] * (1 + 0.6 * pulse(t, 0, 4)); g_ = soft((t - 3.8 * B) / (0.6 * B)); lamp[2].data.energy = q["front"] * (1 - 0.65 * g_)
+        lamp[0].data.energy = q["rim"] * (1 + 0.9 * pulse(t, 0, 4)); lamp[1].data.energy = q["side"] * (1 + 0.6 * pulse(t, 0, 4)); g_ = soft((t - 3.3 * B) / (0.6 * B)); lamp[2].data.energy = q["front"] * (1 - 0.65 * g_)
         for a, (p, w) in zip(near, place_): a.matrix_basis = M @ Matrix.Translation(p) @ (Vector((-0.41, 0, -NEAR)) - Vector(p)).to_track_quat("-Z", "Y").to_matrix().to_4x4(); a.data.energy = w * g_ * (1 + 0.35 * pulse(t, 5, 12)) + 1e-4; a.hide_render = g_ <= 0
         fill.matrix_basis = M @ Matrix.Translation((0.75, 0.55, -0.1)) @ (Vector((0.15, -0.05, -0.9)) - Vector((0.75, 0.55, -0.1))).to_track_quat("-Z", "Y").to_matrix().to_4x4(); fill.data.energy = 5.0
     fr.marks = lambda i: {}; return fr

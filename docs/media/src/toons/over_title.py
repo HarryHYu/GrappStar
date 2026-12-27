@@ -7,7 +7,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); SHOTS = ["bu4_title"]; B = be
 WORDS = ("Ground", "Retaining", "Anchor", "Projectile", "Placed", "Self", "Tensioning", "Auger", "Rig")
 COL_X, COL_Y, ROW, CAP = 0.050, 0.046, 0.0965, 0.080; SMALL = 0.066      # SMALL: capital height of the written part                     # as in film_title.py
 AFTER = dict(G=0.55, R=0.55, A=0.60, P=0.55, S=0.55, T=0.54)             # width of the letters there, times 0.84
-def lands(k): return B * (4 + 0.42 * k + 0.62)
+def lands(k): return B * (4 + k / 2)
 @functools.lru_cache(8)
 def font(h):
     """so big that a capital is h pixels high"""

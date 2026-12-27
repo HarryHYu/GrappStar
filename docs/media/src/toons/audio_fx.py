@@ -40,6 +40,11 @@ def in_helmet(x):
     return y + 0.35 * conv(y, VISOR)
 
 
+def light_helmet(x):
+    """the same bowl, but most of the sound comes straight: real voices sounded like a robot through the whole bowl"""
+    y = in_helmet(x); q = lambda z: z / (np.sqrt((z ** 2).mean()) + 1e-12); return .7 * q(lp(x, 7000)) + .3 * q(y)
+
+
 # ------------------------------------------------------------------------------------------------ places that go on
 @fx(-31, 8.0)
 def wind_mars(sec, v, r, cold=0.0):
@@ -288,6 +293,21 @@ def click(sec, v, r, size=2):
     A = {1: (0.040, 0.025, 0.004), 2: (0.090, 0.050, 0.006), 3: (0.170, 0.100, 0.008)}[size]; B = {1: PLAST(0.14, 0.05, 0.003, 18), 2: WOOD(0.16, 0.11, 0.007), 3: WOOD(0.26, 0.22, 0.010, 24)}[size]; y, t0 = L.click(A, "PPA-CF", B, r, hard=1.25, loose=0.02); y /= np.abs(y).max(); low, t = T(0.16); k = tone({1: 330, 2: 190, 3: 98}[size] * (1 + 0.6 * np.exp(-t / 0.010))) * np.exp(-t / {1: 0.014, 2: 0.026, 3: 0.050}[size]) * np.minimum(1, t / 0.0015); add(y, t0, k, {1: 0.35, 2: 0.55, 3: 0.95}[size]); return L.place(y, 0), t0
 
 
+@fx(-12)
+def snap(sec, v, r):
+    """a steel letter locks into its place: short and dry, all of it above the bass and gone after a twentieth of a second, so that the beat of the song stays free"""
+    n, t = T(0.07); a = hp(r.standard_normal(n), 2600) * np.exp(-t / 0.0045); b = hp(lp(r.standard_normal(n), 2600), 750) * np.exp(-t / 0.010); c = tone(1850 * (1 + 0.5 * np.exp(-t / 0.003))) * np.exp(-t / 0.007)
+    y = hp(one((a, 0, 1.0), (b, 0, 0.55), (c, 0, 0.45)), 600); return soft_ends(wide(y, y), 0.0002, 0.02), 0.0
+
+
+@fx(-16)
+def crunch(sec, v, r):
+    """the letters bite into the ground: grit and small stones only, no boom; the hit itself is the drop of the song"""
+    n, t = T(0.42)
+    def side(r): g = hp(r.standard_normal(n), 900) * (r.uniform(0, 1, n) ** 6) * np.exp(-t / 0.085); return hp(lp(one((g, 0, 1.0), (hp(r.standard_normal(n), 1500) * np.exp(-t / 0.022), 0, 0.5)), 9000), 500)
+    return soft_ends(bed(side, n, r), 0.0004, 0.15), 0.0
+
+
 @fx(-6)
 def thunk(sec, v, r):
     """the whole machine lands on the rover: heavy and low, then the wheels rattle and come to rest"""
@@ -520,7 +540,9 @@ def man(sec, v, r, say="hm", helmet=False, long=None, **k):
     """his voice (audio_voice.py): say = which sound. On the Moon it always comes from inside his helmet"""
     import audio_voice as V
     if long: k["sec"] = long
-    x = V.VOICE[say](r, **k); x = in_helmet(np.r_[x, np.zeros(1500)]) if helmet else x; return L.place(x, 0), 0.0
+    x = V.VOICE[say](r, **k); x = (light_helmet if say in ("real", "whistle") else in_helmet)(np.r_[x, np.zeros(1500)]) if helmet else x
+    if say == "hum": e = np.sqrt(np.maximum(smooth(x ** 2, 0.09), 1e-12)); m = np.median(e[e > 0.2 * e.max()]); x = x * (m / np.maximum(e, 0.3 * m)) ** 0.85          # the bowl swallows some notes and lifts others by 10 dB; a tune needs them all
+    return L.place(x, 0), 0.0
 
 
 @fx(-4, inside=True)

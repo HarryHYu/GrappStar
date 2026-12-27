@@ -115,7 +115,7 @@ def sp6_dark(t, im, m):
 
 
 def sp7_still(t, im, m):
-    line(im, "It is still up there.", fade(t, 1.0, 3.35, 0.4, 0.3)); line(im, "Nobody could go and pull it out.", fade(t, 3.5, 6.1, 0.3, 0.3)); line(im, "So how do you pull yourself out?", fade(t, 6.25, 8.75, 0.3, 0.3)); return credit(im, "recreated", fade(t, 0.8, 8.75, 0.5, 0.3), size=36)
+    line(im, "It is still up there.", fade(t, 0.8, 4.6, 0.4, 0.3)); line(im, "So how do you pull yourself out?", fade(t, 6.25, 8.75, 0.3, 0.3)); return credit(im, "recreated", fade(t, 0.8, 8.75, 0.5, 0.3), size=36)
 
 
 def en2_back(t, im, m): return im

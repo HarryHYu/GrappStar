@@ -1,7 +1,7 @@
 """What is written on bu4_title: each steel letter of the column opens into its word. Needs no Blender. Places and times are film_title's (COL_X .. CAP, leaves, lands), kept here as numbers because Blender is not there: check() in film_title compares them.
 Font: Anton (SIL Open Font License, fonts/Anton-OFL.txt)."""
 import os, functools
-from PIL import Image, ImageDraw, ImageFont, ImageFilter
+from PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageChops
 import beat
 HERE = os.path.dirname(os.path.abspath(__file__)); SHOTS = ["bu4_title"]; B = beat.BEAT
 WORDS = ("Ground", "Retaining", "Anchor", "Projectile", "Placed", "Self", "Tensioning", "Auger", "Rig")
@@ -15,11 +15,23 @@ def font(h):
 def out(u): u = min(max(u, 0.0), 1.0); return 1 - (1 - u) ** 3
 
 
+def glint(im, x, y, r, a):
+    """a small star of light: four points and a soft middle"""
+    q = Image.new("L", im.size, 0); d = ImageDraw.Draw(q); w = r * 0.075
+    d.polygon([(x - r, y), (x, y - w), (x + r, y), (x, y + w)], fill=255); d.polygon([(x, y - r), (x + w, y), (x, y + r), (x - w, y)], fill=255); d.ellipse((x - 2.2 * w, y - 2.2 * w, x + 2.2 * w, y + 2.2 * w), fill=255)
+    q = ImageChops.lighter(q, q.filter(ImageFilter.GaussianBlur(r * 0.16)).point(lambda v: min(255, int(v * 1.6)))).point(lambda v: int(v * a)); return Image.composite(Image.new("RGB", im.size, (255, 255, 255)), im, q)
+
+
 def bu4_title(t, im, m):
     W, H = im.size; k_ = [k for k in range(9) if t > lands(k)]
     if not k_: return im
     f = font(SMALL * H); mask = Image.new("L", im.size, 0); d = ImageDraw.Draw(mask)
     for k in k_:
-        w = WORDS[k][1:]; x = COL_X * W + (0.30 + AFTER[WORDS[k][0]] / 2) * 0.84 * CAP * H + 0.016 * H; y = (COL_Y + ROW * k + CAP) * H; u = out((t - lands(k)) / 0.26); n = d.textlength(w, font=f)
+        w = WORDS[k][1:]; x = COL_X * W + (0.30 + AFTER[WORDS[k][0]] / 2) * 0.84 * CAP * H + 0.016 * H; y = (COL_Y + ROW * k + CAP) * H; u = out((t - lands(k) + 0.02) / 0.12); n = d.textlength(w, font=f)
         one = Image.new("L", im.size, 0); ImageDraw.Draw(one).text((x, y), w, font=f, fill=255, anchor="ls"); cut = Image.new("L", im.size, 0); ImageDraw.Draw(cut).rectangle((x - 0.004 * H, 0, x + (n + 0.02 * H) * u, H), fill=255); mask.paste(255, (0, 0), Image.composite(one, Image.new("L", im.size, 0), cut))
-    dark = mask.filter(ImageFilter.GaussianBlur(0.012 * H)).point(lambda q: min(255, int(q * 1.5))); im = Image.composite(Image.new("RGB", im.size, (4, 5, 7)), im, dark.point(lambda q: int(q * 0.80))); return Image.composite(Image.new("RGB", im.size, (240, 243, 248)), im, mask)
+    im = im.copy()
+    dark = mask.filter(ImageFilter.GaussianBlur(0.012 * H)).point(lambda q: min(255, int(q * 1.5))); im = Image.composite(Image.new("RGB", im.size, (4, 5, 7)), im, dark.point(lambda q: int(q * 0.80))); im = Image.composite(Image.new("RGB", im.size, (240, 243, 248)), im, mask)
+    for k in k_:                                                         # the letters on the whole beats lock with a small glint, for two pictures
+        n = int((t - lands(k)) * 24 + 1e-6)
+        if k % 2 == 0 and n < 2: im = glint(im, COL_X * W + 0.47 * CAP * H, (COL_Y + ROW * k + 0.012) * H, (0.060, 0.034)[n] * H, (1.0, 0.7)[n])
+    return im

@@ -52,7 +52,7 @@ AWAY = 4.02                                                            # from th
 def _dir(az): a = math.radians(az); return Vector((math.cos(a), math.sin(a), 0))
 EYE0 = MID + _dir(LOOK) * 1.45 + Vector((0, 0, 0.125)); FWD = -_dir(LOOK - 5.0)      # first eye and where it looks (flat); the rover stands a little to the right of the middle
 RIGHT = FWD.cross(Vector((0, 0, 1))).normalized()
-EYES = path([(0.0, *EYE0, 9.8, 0.0, 21.0), (7.15 * B, *(EYE0 + FWD * 0.15), 9.2, 0.6, 21.0), (10.2 * B, *(EYE0 + FWD * 0.69 + RIGHT * 0.05 + Vector((0, 0, 0.077))), 4.4, 20.2, 24.0), (11.3 * B, *(EYE0 + FWD * 0.72 + RIGHT * 0.05 + Vector((0, 0, 0.078))), 4.3, 20.4, 24.0), (12.2 * B, *(EYE0 + FWD * 0.72 + RIGHT * 0.05 + Vector((0, 0, 0.078))), 4.3, 20.4, 24.0)])      # place, degrees up, degrees turned to the left, lens; it turns to the rover only when the last letter is on its way
+EYES = path([(0.0, *EYE0, 9.8, 0.0, 21.0), (7.5 * B, *(EYE0 + FWD * 0.15), 9.2, 0.6, 21.0), (10.2 * B, *(EYE0 + FWD * 0.69 + RIGHT * 0.05 + Vector((0, 0, 0.077))), 4.4, 20.2, 24.0), (11.3 * B, *(EYE0 + FWD * 0.72 + RIGHT * 0.05 + Vector((0, 0, 0.078))), 4.3, 20.4, 24.0), (12.2 * B, *(EYE0 + FWD * 0.72 + RIGHT * 0.05 + Vector((0, 0, 0.078))), 4.3, 20.4, 24.0)])      # place, degrees up, degrees turned to the left, lens; it turns to the rover only when the last letter is on its way
 def eye(t):
     """-> 4x4 of the camera, lens"""
     v = EYES(t); up_, le = math.radians(v[3]), math.radians(v[4]); f = Matrix.Rotation(le, 3, "Z") @ FWD; f = (f * math.cos(up_) + Vector((0, 0, math.sin(up_)))).normalized(); r = f.cross(Vector((0, 0, 1))).normalized(); u = r.cross(f)
@@ -62,7 +62,8 @@ def eye(t):
 # the column, in parts of the picture: left edge of the letters, top of the first row, from row to row, height of the letters (16:9)
 COL_X, COL_Y, ROW, CAP = 0.050, 0.046, 0.0965, 0.080; NEAR = 0.40      # NEAR: so far before the eye (m)
 def lands(k): return B * (4 + k / 2)                                   # on every half beat from the fourth on; punch.py gives the picture a small thump there
-def leaves(k): return lands(k) - B * 0.80
+SHOT = 0.28                                                           # so long a letter is on its way (s): it leaves late, shoots and locks
+def leaves(k): return lands(k) - SHOT
 
 
 def standing(floor):
@@ -99,7 +100,7 @@ def rattle(k, t):
 
 def pulse(t, first=1, last=99):
     """1 on every beat, gone after a third of it"""
-    n = int(math.floor(t / B + 1e-6)); return math.exp(-(t - n * B) / 0.13) if first <= n <= last else 0.0
+    n = int(math.floor(t / B + 1e-6)); return math.exp(-(t - n * B) / 0.080) if first <= n <= last else 0.0
 
 
 def flight(k, s, ST, base):
@@ -108,14 +109,14 @@ def flight(k, s, ST, base):
     a, b = leaves(k), lands(k)
     if s <= a: return (*base(k, s), 1.0)
     M1, h1 = in_column(k, s)
-    if s >= b: return M1, h1 * (1 + 0.14 * math.exp(-(s - b) / 0.055)), 1.0
-    u = (s - a) / (b - a); M0, h0 = base(k, a); C, lens = eye(s); tx = 18.0 / lens; ty = tx * 9 / 16; q = C.inverted() @ M0.to_translation(); d0 = -q.z
+    if s >= b: return M1, h1 * (1 + (0.030 if k % 2 == 0 else 0.018) * math.exp(-(s - b) / 0.022)), 1.0      # locked: a dead stop
+    u = ((s - a) / (b - a)) ** 1.3; M0, h0 = base(k, a); C, lens = eye(s); tx = 18.0 / lens; ty = tx * 9 / 16; q = C.inverted() @ M0.to_translation(); d0 = -q.z
     X0 = (q.x / (d0 * tx) + 1) / 2; H0 = h0 / (2 * d0 * ty); Y0 = (1 - q.y / (d0 * ty)) / 2 - H0; X1, Y1, H1 = COL_X + 0.30 * THIN * CAP * 9 / 16, COL_Y + ROW * k, CAP      # middle, top edge, height
     Xp = min(X0, 0.37); X = X0 + (Xp - X0) * soft(u / 0.74) + (X1 - Xp) * rush((u - 0.70) / 0.30); Y = Y0 - 0.05 * math.sin(math.pi * min(u / 0.6, 1)) + (Y1 - Y0) * soft((u - 0.30) / 0.44 if Y1 > Y0 else u / 0.8); eh = u ** 1.8; H = H0 ** (1 - eh) * H1 ** eh * (1 + 0.15 * math.sin(math.pi * min(u / 0.8, 1))); d = d0 * (NEAR / d0) ** (min(u / 0.76, 1) ** 0.72)      # beside the column at the height of its row, then to the left with force
     low = 0.5 + (0.10 / d + math.tan(math.radians(float(EYES(s)[3])))) / (2 * ty); w = soft(u / 0.12); H = min(H, H * (1 - w) + max(low - Y, CAP) * w)      # never into the ground
-    p = C @ Vector(((2 * X - 1) * d * tx, (1 - 2 * (Y + H)) * d * ty, -d)); e = soft(min(u / 0.70, 1));                    # the turn is done before it slams to the left: there one has to read it
+    p = C @ Vector(((2 * X - 1) * d * tx, (1 - 2 * (Y + H)) * d * ty, -d)); e = soft(min(u / 0.70, 1));                    # no spin: it stays readable
     r_ = M0.to_quaternion().slerp(M1.to_quaternion(), e)
-    return Matrix.Translation(p) @ r_.to_matrix().to_4x4() @ R("Z", -360 * e), H * 2 * d * ty, 1 - DIM * soft(u / 0.22) * (1 - soft((u - 0.38) / 0.24))
+    return Matrix.Translation(p) @ r_.to_matrix().to_4x4() @ R("Y", -13 * math.sin(math.pi * min(u / 0.7, 1))), H * 2 * d * ty, 1 - DIM * soft(u / 0.22) * (1 - soft((u - 0.38) / 0.24))
 DIM = 0.72                                                             # so much darker is the steel in flight: turning a flat side to the sun it would flash white
 
 
@@ -199,12 +200,12 @@ def title(o, look=None):
         t = i / FPS; h = 0.25 / FPS; both(i); cloud(t); hop(t, i); [g_.set(t) for g_ in grit]
         for k, ob in enumerate(L_): (m0, *_), (m1, *_), (m_, z, dk) = flight(k, t - h, ST, base), flight(k, t + h, ST, base), flight(k, t, ST, base); move(ob, i, m0, m1, m_); ob.scale = (z,) * 3; ob.color = (dk, dk, dk, 1)
         cam.animation_data_clear(); M, lens = eye(t); cam.rotation_mode = "QUATERNION"; cam.matrix_basis = M; cam.data.lens = lens; cam.data.dof.use_dof = False
-        lamp[0].data.energy = q["rim"] * (1 + 0.9 * pulse(t, 0, 4)); lamp[1].data.energy = q["side"] * (1 + 0.6 * pulse(t, 0, 4)); g_ = soft((t - 3.3 * B) / (0.6 * B)); lamp[2].data.energy = q["front"] * (1 - 0.55 * g_)
-        for a, (p, w) in zip(near, place_): a.matrix_basis = M @ Matrix.Translation(p) @ (Vector((-0.265, 0, -NEAR)) - Vector(p)).to_track_quat("-Z", "Y").to_matrix().to_4x4(); a.data.energy = w * g_ * (1 + 0.35 * pulse(t, 5, 12)) + 1e-4; a.hide_render = g_ <= 0
+        lamp[0].data.energy = q["rim"] * (1 + 2.6 * pulse(t, 0, 3)); lamp[1].data.energy = q["side"] * (1 + 2.0 * pulse(t, 0, 3)); g_ = soft((t - 3.3 * B) / (0.6 * B)); lamp[2].data.energy = q["front"] * (1 - 0.55 * g_)
+        for a, (p, w) in zip(near, place_): a.matrix_basis = M @ Matrix.Translation(p) @ (Vector((-0.265, 0, -NEAR)) - Vector(p)).to_track_quat("-Z", "Y").to_matrix().to_4x4(); a.data.energy = w * g_ * (1 + 0.30 * pulse(t, 5, 8) + 1.3 * pulse(t, 9, 11)) + 1e-4; a.hide_render = g_ <= 0
         for k, ob in enumerate(L_):                                    # the two lamps of the column shine only on what stands there or has come close to it: before, in flight, a letter keeps its steel
-            if t >= lands(k) - 0.36 * 0.8 * B and k not in lit: lit.add(k); [a.light_linking.receiver_collection.objects.link(ob) for a in near]
-            elif t < lands(k) - 0.36 * 0.8 * B and k in lit: lit.discard(k); [a.light_linking.receiver_collection.objects.unlink(ob) for a in near]
-        fill.matrix_basis = M @ Matrix.Translation((0.75, 0.55, -0.1)) @ (Vector((0.15, -0.05, -0.9)) - Vector((0.75, 0.55, -0.1))).to_track_quat("-Z", "Y").to_matrix().to_4x4(); fill.data.energy = 5.0
+            if t >= lands(k) - 0.36 * SHOT and k not in lit: lit.add(k); [a.light_linking.receiver_collection.objects.link(ob) for a in near]
+            elif t < lands(k) - 0.36 * SHOT and k in lit: lit.discard(k); [a.light_linking.receiver_collection.objects.unlink(ob) for a in near]
+        fill.matrix_basis = M @ Matrix.Translation((0.75, 0.55, -0.1)) @ (Vector((0.15, -0.05, -0.9)) - Vector((0.75, 0.55, -0.1))).to_track_quat("-Z", "Y").to_matrix().to_4x4(); fill.data.energy = 5.0 * (1 + 1.2 * pulse(t, 9, 11))
     fr.marks = lambda i: {}; return fr
 
 

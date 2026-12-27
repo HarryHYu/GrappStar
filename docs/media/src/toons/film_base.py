@@ -178,10 +178,10 @@ def plan_launcher(ids, group):
         P("plate", ["el_base", "frame_deck_1", "frame_deck_2"] + k("i:foot", "i:stand", "i:motor"), t(25), [(0, 0, -60)], 0.75, (-0.3, -0.95), (Z, 70), 20),
         P("side R", ["launch_side_r"], t(26), [(0, -90, 0)], 0.9, (0.9, 0.4), (Y, 80), 25), P("rails", group("rear rail") + group("front rail"), t(27), [(0, 110, 0)], 1.1, (0.4, 0.95), (Y, -70), 25, True),
         P("big gear", group("big gear"), t(28), [(0, 90, -40), (0, 0, -40)], 1.0, (-0.9, 0.7), (Y, 160), 30), P("gear axle", group("gear axle") + k("s:gear axle"), t(29), [(0, -110, 0)], 0.9, (0.8, -0.3), (Y, 200), 25),
-        P("drive gear", group("drive gear"), t(28.5), [(0, 90, -40), (0, 0, -40)], 0.95, (0.9, 0.7), (Y, 160), 30), P("sleeve", ["launch_sleeve"], t(29), [(0, -130, 0)], 0.9, (-0.8, -0.3), (Y, 90), 25), P("rings", ["launch_spacer_big", "launch_spacer_drive"], t(28.5), [(0, 60, 0)], 0.9, (0.1, 0.95), (Y, 90), 25),
+        P("drive gear", group("drive gear"), t(28.5), [(0, 90, -40), (0, 0, -40)], 0.95, (0.9, 0.7), (Y, 160), 30), P("sleeve", ["launch_sleeve"], t(29.5), [(0, -130, 0)], 0.75, (-0.8, -0.3), (Y, 90), 25), P("rings", ["launch_spacer_big", "launch_spacer_drive"], t(28.8), [(0, 60, 0)], 0.75, (-0.9, 0.3), (Y, 90), 25),
         P("side L", ["launch_side_l"], t(29), [(0, 120, 0)], 1.0, (0.6, 0.95), (Y, 80), 25), P("rail screws R", side("-1"), t(26.5), [(0, -60, 0)], 0.7, (0.7, 0.1), (Y, 0), 20, turns=2), P("rail screws L", side("1"), t(29.5), [(0, 60, 0)], 0.7, (0.7, 0.9), (Y, 0), 20, turns=2),
-        P("bumper L", ["launch_bumper_l"], t(29.5), [(-58, 60, -39.1), (-58, 0, -39.1)], 0.8, (-0.95, 0.1), (Y, 60), 25), P("bumper R", ["launch_bumper_r"], t(29.5), [(-58, -60, -39.1), (-58, 0, -39.1)], 0.8, (-0.7, -0.6), (Y, 60), 25), P("bumper screw L", ["s:bumper side +1"], t(30), [(0, 45, 0)], 0.6, (0.6, 0.9), (Y, 0), 20, turns=2), P("bumper screw R", ["s:bumper side -1"], t(30), [(0, -45, 0)], 0.6, (0.7, 0.1), (Y, 0), 20, turns=2),
-        P("sled", group("sled with yoke"), t(30), [al(-1.7)], 1.1, (-0.95, -0.2), (X, 40), 60, True),
+        P("bumper L", ["launch_bumper_l"], t(30), [(-58, 60, -39.1), (-58, 0, -39.1)], 0.68, (-0.95, 0.1), (Y, 60), 25), P("bumper R", ["launch_bumper_r"], t(29.5), [(-58, -60, -39.1), (-58, 0, -39.1)], 0.8, (-0.7, -0.6), (Y, 60), 25), P("bumper screw L", ["s:bumper side +1"], t(30.5), [(0, 45, 0)], 0.6, (0.6, 0.9), (Y, 0), 20, turns=2), P("bumper screw R", ["s:bumper side -1"], t(30), [(0, -45, 0)], 0.6, (0.7, 0.1), (Y, 0), 20, turns=2),
+        P("sled", group("sled with yoke"), t(30), [al(-1.7)], 1.1, (-0.95, -0.2), (X, 40), 60),
         P("last screws", k("s:launcher foot"), t(32.5), [(60, 0, 50), (0, 0, 50)], 0.6, (0.5, 0.9), (Z, 0), 20, turns=2),
         P("spring 1", coil("r"), t(31), [dg(195, 45)], 1.1, (0.8, 0.4), (Y, 50), 25), P("springs", coil("l"), t(31), [dg(165, 45)], 1.1, (0.5, 0.95), (Y, -50), 25), P("spring 3", coil("m"), t(31), [dg(195, 45)], 1.1, (0.85, 0.7), (Y, 60), 25, True),
         P("pins R", k("launch_pin_gate_r", "launch_pin_yoke_r"), t(31), [(0, -110, 0)], 0.8, (0.9, 0.2), (Y, 90), 25), P("pins L", k("launch_pin_gate_l", "launch_pin_yoke_l"), t(31), [(0, 110, 0)], 0.8, (0.9, 0.9), (Y, 90), 25), P("pin screws", k("s:spring pin"), t(31.5), [(-25.2, 0, 37.3)], 0.6, (0.8, 0.8), (Z, 0), 15, turns=2),
@@ -209,9 +209,9 @@ def ids():
 
 
 LABELS = {**LABELS, **{k: (p, at(a), at(b)) for k, (p, a, b) in dict(                    # the first ones: of the dart (film_build.py)
-    rail=("launch_rail_rear", 27, 30.9), sled=("launch_carriage", 30, 31.9), springs=("coil_m", 31, 32.8),
-    drum=("winch_drum", 33, 35.9), gears=("winch_idler_2", 34, 36.0), motor=("motor_gearbox", 35, 36.1),
-    fuse=("frame_ebay", 37, 39.9), sensor=("frame_ebay", 37, 39.9), control=("el_control", 38, 40.0), driver=("el_driver", 38, 40.0), computer=("el_computer", 39, 40.4),
+    rail=("launch_rail_rear", 27, 30.4), sled=("launch_carriage", 30, 31.9), springs=("coil_m", 31, 32.8),
+    drum=("winch_drum", 33, 35.75), gears=("winch_idler_2", 34, 35.85), motor=("motor_gearbox", 35, 36.0),
+    fuse=("frame_fuse_20a", 37, 39.9), sensor=("frame_perfboard", 37, 39.9), control=("el_control", 38, 39.6), driver=("el_driver", 38, 39.6), computer=("el_computer", 39, 40.4),
     receiver=("el_receiver", 40, 43.0), watch=("watch", 41, 43.6), battery=("el_battery", 42, 43.9)).items()}}
 
 
@@ -234,8 +234,8 @@ AWAY = (0.0, -0.55, 0.45)                                            # while the
 
 BACK = at(44)                                                       # it is back on its plate: a clunk
 def aside(t):
-    """where the mechanism is, out of its place (m): first up, then away; back the same way"""
-    u = soft((t - at(35.75)) / 0.75) * (1 - rush((t - BACK + 0.62) / 0.62)); return Vector((AWAY[0] * u, AWAY[1] * u ** 2.2, AWAY[2] * (1 - (1 - u) ** 1.6)))
+    """where the mechanism is, out of its place (m): first straight up, then away; back the same way"""
+    u = soft((t - at(35.95)) / 0.70) * (1 - rush((t - BACK + 0.62) / 0.62)); return Vector((AWAY[0] * u, AWAY[1] * u ** 2.2, AWAY[2] * (1 - (1 - u) ** 1.6)))
 
 
 def dimmer(fr):

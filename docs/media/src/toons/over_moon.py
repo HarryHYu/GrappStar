@@ -3,7 +3,7 @@ import os
 from PIL import Image, ImageDraw, ImageFont
 from over_window import disc
 from anim import soft
-SHOTS = ["mo2_throw", "mo3_yank", "mo4_empty", "mo3b_yank", "mo4b_orbit"]
+SHOTS = ["mo2_throw", "mo3_yank", "mo4_empty", "mo3b_yank", "mo4b_orbit", "mo3c_yank"]
 FONT = "/usr/share/fonts/truetype/liberation/LiberationSans-%s.ttf"
 
 
@@ -21,7 +21,7 @@ def words(im, parts, y, size, bold=True, gap=0.30):
 def show(t, a, b, into=0.14, out=0.25): return soft((t - a) / into) * (1 - soft((t - b) / out))
 
 
-def mo2_throw(t, im, m): return words(im, [("No water.", show(t, 3.90, 9)), ("No mud.", show(t, 4.62, 9)), ("No grip.", show(t, 5.50, 9))], 0.930, 0.056)
+def mo2_throw(t, im, m): return im                                       # fourth version: the three words stand in mo3c_yank, where he feels them
 
 
 def mo3_yank(t, im, m):
@@ -34,6 +34,10 @@ def mo4_empty(t, im, m): return words(im, [("In real life, nobody's there to thr
 
 # ------------------------------------------------------------------ second version
 def mo3b_yank(t, im, m): return words(im, [(q, 1 - soft((t - 0.42) / 0.25)) for q in ("No water.", "No mud.", "No grip.")], 0.930, 0.056) if t < 1.0 else im      # only mo2's words fade out
+
+
+
+def mo3c_yank(t, im, m): return words(im, [(q, show(t, a, 4.55)) for q, a in (("No water.", 1.30), ("No mud.", 1.98), ("No grip.", 3.10))], 0.930, 0.056)
 
 
 def mo4b_orbit(t, im, m):

@@ -5,7 +5,7 @@ from PIL import Image, ImageChops
 import beat, timeline as TL
 DROP, LAND = 0.0, beat.at(beat.LAND); START, END = TL.start("bu0c_rise"), TL.start("bu4_title") + TL.SEC["bu4_title"]; ZERO = TL.start("bu1c_dart")      # the clock 0 in the whole film (s)
 HARD = [(DROP, 1.0), (LAND, 1.45)]
-LETTERS = [beat.at(beat.LAND + 4 + 0.5 * k) for k in range(9)]                             # the nine letters of the title come down (film_title.py)
+LETTERS = [beat.at(beat.LAND + 4 + 0.5 * k) for k in range(9)] + [beat.at(beat.LAND + k) for k in (10, 11, 12)]                             # the nine letters of the title come down (film_title.py); then the voice says GRAPP, STAR, and one more
 CLICKS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "build_clicks.json")
 @functools.lru_cache(1)
 def hits():
@@ -34,7 +34,9 @@ def state(t):
     for h in LETTERS:
         a = t - h + h_
         if 0 <= a < 0.4: e = math.exp(-a / 0.09); z += 0.012 * e; y += 0.0045 * e; r += 0.08 * e * _noise(round(h * 100), 7)
-    if t > LAND + 0.6: a = (t - DROP) % beat.BEAT; z += 0.006 * math.exp(-a / 0.11)                       # the title breathes with the beat
+    if t > LAND + 0.6: a = (t - DROP) % beat.BEAT; z += 0.009 * math.exp(-a / 0.11)                       # the title breathes with the beat
+    a = t - beat.at(beat.LAND + 10.6)
+    if a > 0: z += 0.012 * a * a / (a + 0.8)                                               # the eye has stopped there: from here the picture itself moves in slowly, to the cut
     return z, x, y, r, f, c
 def shake(im, t):
     z, x, y, r, f, c = state(t)

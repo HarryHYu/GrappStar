@@ -245,16 +245,17 @@ def loose_at(q):
     pp = pose(q, False); return helmet_at(q, root(q) @ T(*pp["hip"]) @ R("Z", pp["lean"][2]) @ R("Y", pp["lean"][1]) @ R("X", pp["lean"][0]) @ T(0, 0, 0.54) @ R("Z", pp["head"][2]) @ R("Y", pp["head"][1]) @ R("X", pp["head"][0]))
 
 
+OPEN = (RAISE, 5.88)                                                   # the underside opens between these seconds
 def open_neck(k, T_):
-    """the loose helmet on its way over the head: open below, the soft collar gives way"""
-    if T_ < GRAB: return
+    """the loose helmet on its way over the head: open below, the soft collar gives way. It opens little by little during the quick lift (OPEN), where one does not see it happen"""
+    if T_ <= OPEN[0]: return
     import bmesh
-    w = 1 + (SOFT - 1) * up(T_, GRAB, GRAB + 0.2) * (1 - up(T_, PLOP - 0.07, PLOP)); parts = []
+    low = -0.386 + 0.206 * up(T_, *OPEN); w = 1 + (SOFT - 1) * up(T_, *OPEN) * (1 - up(T_, PLOP - 0.07, PLOP)); parts = []
     for o in k.parts:
         n = o.data.materials[0].name; v = np.array([q.co[:] for q in o.data.vertices]); lo, hi = v.min(0), v.max(0)
         if abs(lo[2] + 0.385) < 0.002 and hi[2] < -0.25 and "suitgrey" in n: v[:, :2] *= w; o.data.vertices.foreach_set("co", v.ravel()); o.data.update(); continue
         if hi[2] - lo[2] > 0.6 and (n == "visor" or n == "toon_suit"):          # glass ball and shell: no bottom
-            b = bmesh.new(); b.from_mesh(o.data); bmesh.ops.bisect_plane(b, geom=b.verts[:] + b.edges[:] + b.faces[:], plane_co=(0, 0, -0.18), plane_no=(0, 0, -1), clear_outer=True); b.to_mesh(o.data); b.free(); o.data.update()
+            b = bmesh.new(); b.from_mesh(o.data); bmesh.ops.bisect_plane(b, geom=b.verts[:] + b.edges[:] + b.faces[:], plane_co=(0, 0, low), plane_no=(0, 0, -1), clear_outer=True); b.to_mesh(o.data); b.free(); o.data.update()
 
 
 # ------------------------------------------------------------------ floppy rope with the clock W and changing grips (copy of anim.Rope, changed)
@@ -371,13 +372,18 @@ class Skyline:
 
 # ------------------------------------------------------------------ breath on the glass, blue face
 def fog_mat():
-    m = bpy.data.materials.new("fog"); m.use_nodes = True; nt = m.node_tree; nt.nodes.clear(); N = nt.nodes.new; L = nt.links.new; o = N("ShaderNodeOutputMaterial"); t = N("ShaderNodeBsdfTransparent"); d = N("ShaderNodeBsdfDiffuse"); d.inputs[0].default_value = (0.86, 0.89, 0.92, 1); e = N("ShaderNodeEmission"); e.inputs[0].default_value = (0.8, 0.87, 0.95, 1); e.inputs[1].default_value = 0.16; ad = N("ShaderNodeAddShader"); L(d.outputs[0], ad.inputs[0]); L(e.outputs[0], ad.inputs[1])
-    tc = N("ShaderNodeTexCoord"); n = N("ShaderNodeTexNoise"); n.inputs["Scale"].default_value = 7; n.inputs["Detail"].default_value = 3; L(tc.outputs["Object"], n.inputs["Vector"]); a = N("ShaderNodeMath"); a.operation = "MULTIPLY_ADD"; a.inputs[1].default_value = 1.5; a.inputs[2].default_value = -1.5; a.name = "level"; L(n.outputs[0], a.inputs[0]); c = N("ShaderNodeClamp"); c.inputs[2].default_value = 0.93; L(a.outputs[0], c.inputs[0]); x = N("ShaderNodeMixShader"); lp = N("ShaderNodeLightPath"); s = N("ShaderNodeMath"); s.operation = "MULTIPLY"; inv = N("ShaderNodeMath"); inv.operation = "SUBTRACT"; inv.inputs[0].default_value = 1; L(lp.outputs["Is Shadow Ray"], inv.inputs[1]); L(c.outputs[0], s.inputs[0]); L(inv.outputs[0], s.inputs[1]); L(s.outputs[0], x.inputs[0]); L(t.outputs[0], x.inputs[1]); L(ad.outputs[0], x.inputs[2]); L(x.outputs[0], o.inputs[0]); return m
+    """an even, milky, slightly bluish film (bluer here than one sees it: the glass before it is amber); how thick it is stands in the points of the cap (mist)"""
+    m = bpy.data.materials.new("fog"); m.use_nodes = True; nt = m.node_tree; nt.nodes.clear(); N = nt.nodes.new; L = nt.links.new; o = N("ShaderNodeOutputMaterial"); t = N("ShaderNodeBsdfTransparent"); d = N("ShaderNodeBsdfDiffuse"); d.inputs[0].default_value = (0.50, 0.68, 1.0, 1); e = N("ShaderNodeEmission"); e.inputs[0].default_value = (0.14, 0.42, 1.0, 1); e.inputs[1].default_value = 0.34; ad = N("ShaderNodeAddShader"); L(d.outputs[0], ad.inputs[0]); L(e.outputs[0], ad.inputs[1])
+    c = N("ShaderNodeAttribute"); c.attribute_name = "mist"; x = N("ShaderNodeMixShader"); lp = N("ShaderNodeLightPath"); s = N("ShaderNodeMath"); s.operation = "MULTIPLY"; inv = N("ShaderNodeMath"); inv.operation = "SUBTRACT"; inv.inputs[0].default_value = 1; L(lp.outputs["Is Shadow Ray"], inv.inputs[1]); L(c.outputs["Fac"], s.inputs[0]); L(inv.outputs[0], s.inputs[1]); L(s.outputs[0], x.inputs[0]); L(t.outputs[0], x.inputs[1]); L(ad.outputs[0], x.inputs[2]); L(x.outputs[0], o.inputs[0]); return m
 
 
-def fogged(T_):
-    """0 = clear, 1 = white. One big breath, then two small ones"""
-    a = T_ - PLOP; f = up(a, 0.02, 0.16) * (1 - 0.78 * up(a, 0.30, 0.72)) if a > 0 else 0; return max(f, 0.62 * up(a, 0.74, 0.98) * (1 - up(a, 1.05, 1.75)), 0.0) if a < 2 else 0.0
+MOUTH_ = np.array([0.28, 0.0, -0.165]) / math.hypot(0.28, 0.165)              # from the middle of the helmet to his mouth
+def mist(T_, ang):
+    """how thick his breath stands on the glass, ang = degrees away from the mouth: one big breath, then a small one. Each spreads from the mouth outwards within six pictures and goes evenly"""
+    a = T_ - PLOP; ang = np.asarray(ang, float)
+    if not 0 < a < 1.75: return np.zeros_like(ang)
+    def spread(t0, t1): u = np.clip((8 + 142 * up(a, t0, t1, lin) - ang) / 45, 0, 1); return u * u * (3 - 2 * u)
+    return np.maximum(0.90 * up(a, 0.0, 0.10) * (1 - 0.84 * up(a, 0.36, 0.86)) * (1 - up(a, 1.05, 1.75)) * spread(0.0, 0.32), 0.48 * up(a, 0.86, 1.02) * (1 - up(a, 1.10, 1.75)) * spread(0.86, 1.12))
 
 
 def tint(T_):
@@ -422,8 +428,9 @@ def take(name):
             drop("loose"); drop("breath")
             if t < PLOP and t > 1.0:
                 k = K.Kit("loose"); K.helmet(k, Matrix()); open_neck(k, t); k.root.scale = (G3,) * 3; move(k.root, i, loose_at(t - h), loose_at(min(t + h, PLOP)), loose_at(t)); k.root.scale = (G3,) * 3
-            f = fogged(t)
-            if f > 0.01 and not gone: k = K.Kit("breath", root(t) @ him.k.H @ T(0, 0, 0.265)); k.cap(0.361, 76, fog, (0, 0, 0), (1, 0, -0.12), 40, 16); fog.node_tree.nodes["level"].inputs[2].default_value = -1.6 + 2.25 * f
+            if 0 < t - PLOP < 1.75:
+                k = K.Kit("breath", root(t) @ him.k.H @ T(0, 0, 0.265)); o = k.cap(0.361, 76, fog, (0, 0, 0), (1, 0, -0.12), 64, 40); v = np.array([(o.matrix_basis @ q.co)[:] for q in o.data.vertices]); v /= np.linalg.norm(v, axis=1)[:, None]
+                o.data.attributes.new("mist", "FLOAT", "POINT").data.foreach_set("value", mist(t, np.degrees(np.arccos(np.clip(v @ MOUTH_, -1, 1)))).astype(np.float32))
             # anchor, rope, ground, dust
             if t > SLOW_END + 1.6: ank.root.location = (0, 0, -9); ank.root.animation_data_clear(); drop("rope")
             else:
@@ -452,7 +459,7 @@ def FOCUS(t, k):
     return k[2]
 
 
-QUICK = dict(mo1_noair=[(6, 40, 8), (135, 151, 4), (213, 222, 6), (223, 235, 4), (236, 251, 6)], mo2_throw=[(0, 13, 6), (14, 44, 10), (45, 56, 6)])          # real motion blur: out of the eye, the lift and pulling down of the helmet, the pick-up, the swing and the throw
+QUICK = dict(mo1_noair=[(6, 40, 8), (135, 151, 16), (213, 222, 6), (223, 235, 4), (236, 251, 6)], mo2_throw=[(0, 13, 6), (14, 44, 10), (45, 56, 6)])          # real motion blur: out of the eye, the lift and pulling down of the helmet, the pick-up, the swing and the throw
 for _k in START: shot(_k, spp=16, noise=0.05, quick=QUICK.get(_k, ()))(take(_k))
 
 

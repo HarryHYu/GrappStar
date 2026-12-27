@@ -3,7 +3,7 @@ Every number and sentence has its source in PHOTOS.md."""
 import math
 import numpy as np
 from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageFont
-SHOTS = ["sp1_wake", "sp2_made", "sp3_happy", "sp4_stuck", "sp5_alone", "sp6_dark", "sp7_still", "en2_back"]
+SHOTS = ["sp1_wake", "sp2_made", "sp3_happy", "sp4_stuck", "sp5_alone", "sp6_dark", "sp7_still", "en2_back", "sp2b_made", "sp1b_wake", "sp3b_happy", "sp4b_stuck", "sp5b_alone", "sp7b_still"]
 BOAT = (0.43, 0.565, 0.127, 0.335)                                     # first picture of pi1b_stuck: middle of the boat, its waterline, its width, the horizon (parts of the picture)
 
 
@@ -115,7 +115,44 @@ def sp6_dark(t, im, m):
 
 
 def sp7_still(t, im, m):
-    line(im, "It is still up there.", fade(t, 1.0, 3.35, 0.4, 0.3)); line(im, "Nobody could go and pull it out.", fade(t, 3.5, 6.1, 0.3, 0.3)); line(im, "So how do you pull yourself out?", fade(t, 6.25, 8.75, 0.3, 0.3)); return credit(im, "recreated", fade(t, 0.8, 8.75, 0.5, 0.3), size=36)
+    line(im, "It is still up there.", fade(t, 0.8, 4.6, 0.4, 0.3)); line(im, "So how do you pull yourself out?", fade(t, 6.25, 8.75, 0.3, 0.3)); return credit(im, "recreated", fade(t, 0.8, 8.75, 0.5, 0.3), size=36)
+
+
+# ---------------------------------------------------------------- the short start of the fourth version. Most pictures are the finished ones of the long one, join.py takes them out (RECUT); here only what is written on them, with its own clocks
+CUT2B = [0.0, 0.75, 1.625, 3.25, 4.625]                            # hands, many people, the finished rover and its price, rocket, landing
+def sp2b_made(t, im, m):
+    c = [i for i, a in enumerate(CUT2B) if t >= a - 1e-6][-1]; shade(im, [soft(t / 0.2), 1.0, 0.0, 1.0, 0.0][c]); line(im, "3 years of work", fade(t, 0.08, 1.625, 0.15, 0.04), size=72); line(im, "10 JUNE 2003", fade(t, 3.29, 4.625, 0.10, 0.04), size=72)
+    if c == 2: u = 1 - (1 - lin((t - 1.67) / 0.6)) ** 3; put(im, 0.5, 0.80, "${:,}".format(1080000000 if u >= 1 else int(round(1.08e9 * u / 1e3) * 1e3)), 104, 1, True); put(im, 0.5, 0.885, "for two rovers, driving included", 50, soft((t - 1.72) / 0.2))
+    if c == 4: line(im, "Landing in airbags.", fade(t, 4.68, 6.0, 0.12, 0.06))
+    return credit(im, "recreated" if c == 4 else "Photo: NASA/KSC")
+
+
+def sp1b_wake(t, im, m):
+    a = soft((t - 1.0) / 0.5); hud(im, None, a); put(im, 0.066, 0.147, "a Mars rover", 46, a, anchor="lm"); line(im, "MARS, JANUARY 2004", fade(t, 0.1, 5.2, 0.2), size=72); return credit(im, "Photo: NASA/JPL/Cornell", a)
+
+
+def day3b(t): return way(t, [(0, 1), (0.3, 1), (1.20, 86), (1.35, 90), (1.90, 90), (2.125, 590), (2.85, 660), (3.50, 1871), (9, 1871)])
+def sp3b_happy(t, im, m):
+    g = soft((t - 1.30) / 0.15) * (1 - soft((t - 1.90) / 0.25)); hud(im, day3b(t), 1 - soft((t - 3.35) / 0.25), tuple(int(235 + (q - 235) * g) for q in (90, 255, 120)), 44 + 24 * g)
+    line(im, "Built to last three months.", fade(t, 0.15, 2.85, 0.2)); line(im, "Five years later, it was still going.", fade(t, 3.62, 6.2))
+    return credit(im, "recreated" if t < 2.12 else "Photo: NASA/JPL-Caltech/Cornell Univ." if t < 2.87 else "Photo: NASA/JPL-Caltech" if t < 3.58 else "Photo: NASA/JPL/Texas A&M/Cornell, edited")
+
+
+def sp4b_stuck(t, im, m):
+    q = t + 9 / 24; hud(im, day4(q)); line(im, "Then it got stuck.", fade(q, 2.35, 4.60, 0.25, 0.05)); return credit(im, "Photos: NASA/JPL-Caltech, flying sand recreated")
+
+
+def shut(im, u):
+    """its eye closes for good: the same lids as in film_spirit.Eye.see, over a finished picture"""
+    if u <= 0.004: return im
+    W, H = im.size; y, x = np.mgrid[0:H, 0:W].astype(np.float32); x, y = (x + 0.5 - W / 2) / (W / 2), (y + 0.5 - H / 2) / (H / 2); c = 1 - x ** 2; top = -1.75 + 1.98 * u + 0.52 * (1 - c) * u * (1.25 - u) + 0.10 * c * u ** 6; bot = 1.75 - 1.40 * u - 0.34 * (1 - c) * u * (1.25 - u) + 0.10 * c * u ** 6; s = 0.055 + 0.10 * (1 - u)
+    k = np.clip((y - top) / s * 0.5 + 0.5, 0, 1) * np.clip((bot - y) / s * 0.5 + 0.5, 0, 1); k = k * k * (3 - 2 * k) * (1 - soft((u - 0.80) / 0.20)); im.paste(Image.fromarray((np.asarray(im, np.float32) * k[..., None] + 0.5).astype(np.uint8)), (0, 0)); return im
+def day5b(t): return way(t, [(0, 1899), (0.1, 1899), (2.0, 2145), (4.6, 2169), (9, 2169)])
+def sp5b_alone(t, im, m):
+    q = t + 2.0; shut(im, soft((t - 4.62) / 0.30)); b = 1 - soft((t - 4.62) / 0.28); hud(im, day5b(t), b); a = fade(t, 1.95, 9, 0.25) * b; line(im, "On its last ten drives it finally moved.", a, 0.862); ruler(im, 34 * moved(q), a); put(im, 0.5, 0.745, "%d cm" % round(34 * moved(q)), 92, a, True); return credit(im, "Photo: NASA/JPL-Caltech, light and shadows recreated", b)
+
+
+def sp7b_still(t, im, m): line(im, "It is still up there.", fade(t, 0.55, 2.10, 0.25, 0.2)); line(im, "So how do you pull yourself out?", fade(t, 2.35, 4.80, 0.25, 0.25)); return credit(im, "recreated", fade(t, 0.55, 4.80, 0.4, 0.25), size=36)
 
 
 def en2_back(t, im, m): return im

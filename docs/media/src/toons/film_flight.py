@@ -29,7 +29,7 @@ class Place:
             n = lambda x, y: f._s(f.a2, x * 5, y * 5, 0.02); car = lambda x, y: np.clip((np.maximum(np.abs(y - py) - 0.42, x - x0 - 1.1) + 0.10 * n(x, y)) / 0.3, 0, 1); bare = lambda x, y: np.clip((np.hypot(x / 1.25, y) - 0.62) / 0.4 + 0.25 * n(x, y), 0, 1)
             f.grass(36000, (-7.0, 5.0, -3.5, 6.0), lambda x, y: (0.45 + 0.55 * (f._s(f.a2, x * 3, y * 3, 0.02) > -0.6)) * car(x, y) * bare(x, y), 0.055, 26, 31, "grass_way", 0.7, 1.4, 0.035, 0.0026)
             s.things(py, x0)
-        s.L, s.rv = F._on_rover(w, t1); J = m.joints(t1); s.rx = J.pop("rover"); s.off = w.p((s.rx, 0, O2.LIFT)); s.L.set(J, off=s.off); s.rv.set(np.array([s.rx, 0, S.GZ]) - w.o, 0.0); s.sun = E.sun_sky(292.0, 17.0, 4.4, 1.0); d.set_dirt(dirt); s.X, s.t1 = X, t1
+        s.L, s.rv = F._on_rover(w, t1); import film_base; film_base.dress(s.L); J = m.joints(t1); s.rx = J.pop("rover"); s.off = w.p((s.rx, 0, O2.LIFT)); s.L.set(J, off=s.off); s.rv.set(np.array([s.rx, 0, S.GZ]) - w.o, 0.0); s.sun = E.sun_sky(292.0, 17.0, 4.4, 1.0); d.set_dirt(dirt); s.X, s.t1 = X, t1
 
 
     def things(s, py, x0):

@@ -38,7 +38,7 @@ class Watch:
     H = 226.0
     def __init__(s, parent):
         b = D.Build(); x, y, _ = EYE_AT; g, k = G.pla("grey", "#a3a7ab", 0.38), G.plain("cam_black", (0.012, 0.012, 0.014, 1), 0.42, 0.5, bev=0.0008); b.box((x - 24, y - 18, SH.GZ), (x + 14, y + 18, SH.GZ + 7), g, 1.2); b.cyl((x - 6, y, SH.GZ + 5), (x - 6, y, SH.GZ + s.H - 22), 6.5, g); b.box((x - 15, y - 9, SH.GZ + s.H - 30), (x + 3, y + 9, SH.GZ + s.H - 18), g, 1.5); b.make("base_watch_post", "BASE", parent)
-        b = D.Build(); b.box((-20, -35, -20), (16, 35, 20), k, 7.0, 4); b.cyl((14, 0, 0), (19, 0, 0), 14.5, k); b.cyl((19, 0, 0), (19.6, 0, 0), 12.0, G.plain("cam_ring", (0.35, 0.36, 0.38, 1), 0.3, 0.5, metal_=0.8), r2=11.4); b.cyl((18, 0, 0), (20.0, 0, 0), 9.6, M_glass()); b.ball((17.5, 0, 0), 7.6, M_glass(), (0.55, 1, 1)); b.cyl((16, 26, 12), (16.7, 26, 12), 1.6, K.mat("led_on", "#38ff6a", vary=0, bevel=0, emit=4.0)); b.cyl((-6, 0, -26), (-6, 0, -16), 5.0, k); s.o = b.make("base_watch", "BASE", parent); s.o.matrix_basis = s.at(0)
+        import film_gear; s.o = film_gear.webcam_build().make("base_watch", "BASE", parent); s.o.matrix_basis = s.at(0)      # the Logitech MX Brio of the prototype
     def at(s, nod): return D.mat(MT(EYE_AT + [0, 0, SH.GZ + s.H]) @ Rot((0, 1, 0), 7.0 + nod))
 
 
@@ -89,7 +89,7 @@ class Place:
     def __init__(s):
         G.rope(col=F.CORD); s.m = Mission(SPRINGS); s.f = f = E.Field(5, near=(0.60, 0.60), step=0.003); HZ.shape(f, SPOT)
         HZ.build(f, SPOT); f.crumbs(42000, R=1.15, smax=0.011, stones=500, straws=600, track=(0.0, 0.50, 16000)); ground(f); HZ.stone(f, SPOT); E.sun_sky(292, 17, 4.4, 1.0)
-        s.car = bpy.data.objects.new("car", None); D.coll("BASE").objects.link(s.car); s.car.location = (0, 0, SUNK); s.L = D.Launcher(SH.DATA); s.rv = O2.Rover(); s.eye = Watch(s.L.root); s.rv.set(np.array([0, -O2.MIDY, O2.SINK]), 0.0); s.d = D.Dart(inside=True, wires=True)
+        s.car = bpy.data.objects.new("car", None); D.coll("BASE").objects.link(s.car); s.car.location = (0, 0, SUNK); s.L = D.Launcher(SH.DATA); import film_base; film_base.dress(s.L); s.rv = O2.Rover(); s.eye = Watch(s.L.root); s.rv.set(np.array([0, -O2.MIDY, O2.SINK]), 0.0); s.d = D.Dart(inside=True, wires=True)
         for r in (s.L.root, s.rv.root): r.parent = s.car
         t = s.m.ev["cock0"]; J = s.m.joints(t); J.pop("rover"); s.L.set(J, off=OFF); A = np.eye(4); s.d.pose(augL=J["dart_auger_L"], augR=J["dart_auger_R"], root=A @ MT(OFF) @ s.m.dart(t))
         s.d.root.location.z += SUNK; s.line = s.m.rope(t).copy(); s.line[:, 0] -= s.m.joints(t)["rover"]; s.line = (np.c_[s.line, np.ones(len(s.line))] @ (MT((0, 0, SUNK * 1000)) @ MT(OFF)).T)[:, :3]

@@ -22,10 +22,10 @@ import audio_fx as F                                                            
 import audio_tune as M                                                              # noqa: E402
 from audio_inst import L, SR, add, db, hp, rng                                      # noqa: E402
 END = TL.start(TL.ORDER[-1][0]) + TL.SEC[TL.ORDER[-1][0]]; N = int(round(END * SR))
-WHOLE, READY, TOP, UNDER = -16.0, -17.0, -1.5, 13.5                                               # loudness of the whole (LUFS), highest true peak (dB; the m4a adds up to 1.2), music under the voice (dB)
+WHOLE, READY, TOP, UNDER = -16.0, -17.0, -1.65, 13.5                                               # loudness of the whole (LUFS), highest true peak (dB; the m4a adds up to 1.2), music under the voice (dB)
 MUSIC = dict(piano=-22.0, shanty=-21.0, banjo=-21.5, beat=-20.5, mission=-22.0, organ=-22.5, far=-28.0)   # loudness of every dress on the desk, before the whole is made louder
 HALL = dict(piano=0.75, shanty=0.16, banjo=0.14, beat=0.30, mission=0.40, organ=0.45, far=1.5)          # how much room the music has
-MOON = ("mo1_noair", "mo2_throw", "mo3b_yank", "mo4b_orbit", "mo4_empty", "mo5b_far", "mo6_whack", "en4b_anchor")            # here only sounds inside his helmet
+MOON = ("mo1b_noair", "mo2_throw", "mo3c_yank", "mo4c_orbit", "mo4_empty", "mo5b_far", "mo6b_whack", "en6_wall")            # here only sounds inside his helmet
 PLACE = dict(ca="field", ea="field", bu="studio", en1="studio", ma="field", sp="near", pi="near", en2="near")                    # the echo of a place; near: a very small room; nothing: inside his helmet
 
 
@@ -41,8 +41,13 @@ def cues():
             q[0] = when(s, q[0]); o = q[4] if len(q) > 4 else {}
             if isinstance(o.get("sec"), list): a, b = (inside(s, when(s, u)) for u in o["sec"]); assert b > a, (s, q); o["sec"] = round(b - a, 4)
             if "until" in o: o["until"][1] = when(*o["until"])
+    ZERO = TL.start("bu1c_dart")                                                             # the clicks of the build: punch.py writes them out of the plan of the scenes
+    for k, (t, w) in enumerate(json.load(open(os.path.join(HERE, "build_clicks.json")))):
+        s = next(s for s in ("bu1c_dart", "bu2c_launcher", "bu3c_drop") if t < TL.start(s) + TL.SEC[s] - ZERO); u = round(t + ZERO - TL.start(s), 4)
+        C["shots"][s].append([u, "click", {1.0: 1.0, 0.45: 0.72}.get(w, 0.40), 0.0 if w == 1 else (-0.28, 0.25, -0.12)[k % 3], {"size": 3 if w == 1 else 2 if w > 0.3 else 1}])
+        if w == 1 and u > 0.2: C["shots"][s].append([round(u - 0.2, 4), "whoosh", 0.3, 0.2 * (-1) ** k, {"sec": 0.5}])
     for q in C["music"]: q["from"][1], q["to"][1] = when(*q["from"]), when(*q["to"])
-    for h in C["silence"]: h[1], h[2] = when(h[0], h[1]), when(h[0], h[2])
+    for h in C["silence"] + C.get("lower", []): h[1], h[2] = when(h[0], h[1]), when(h[0], h[2])
     return C
 def inside(shot, t): return float(t[1:]) / TL.FPS if isinstance(t, str) else float(t) + (TL.SEC[shot] if t < 0 or str(t) == "-0.0" else 0.0)
 def at(shot, t): return TL.start(shot) + inside(shot, t)
@@ -53,12 +58,13 @@ def silent_from(C): return sorted((at(s, a), at(s, b)) for s, a, b, w in C["sile
 # ------------------------------------------------------------------------------------------------ every cue on its own
 def effect(job):
     """one line of the cue list -> (sample at which it begins, two channels)"""
-    shot, k, (t, name, strength, side, *o), hush = job; o = dict(o[0]) if o else {}; t0 = at(shot, t); sec = o.pop("sec", None); fade = o.pop("fade", None); until = o.pop("until", None)
+    shot, k, (t, name, strength, side, *o), hush = job; o = dict(o[0]) if o else {}; t0 = at(shot, t); sec = o.pop("sec", None); fade = o.pop("fade", None); until = o.pop("until", None); to = o.pop("to", None); glide = o.pop("glide", None)          # to: it moves from `side` to there, glide: [from, till] seconds after its moment
     if until: sec = at(*until) - t0
     if fade: sec = (sec or F.FX[name][2]) + 0.02
     if name == "man": o.update({"helmet": True} if shot in MOON else {}); o.update({"long": sec} if sec else {})          # how long he speaks is his own business
     X, lead = F.make(name, strength, sec, rng("cue", shot, name, k), **o)
-    if side: m = X.mean(1); p = np.clip(side, -1, 1); w = max(0.0, 1 - 2.0 * abs(p)); X = X * w + (1 - w) * L.place(m, p) * 2 ** 0.5          # from half way on it is one point in the picture
+    if to is not None: u = np.arange(len(X)) / SR - lead; a, b = glide or (-lead, len(X) / SR - lead); X = L.place(X.mean(1), np.interp(u, [a, b], [side, to])) * 2 ** 0.5
+    elif side: m = X.mean(1); p = np.clip(side, -1, 1); w = max(0.0, 1 - 2.0 * abs(p)); X = X * w + (1 - w) * L.place(m, p) * 2 ** 0.5          # from half way on it is one point in the picture
     if fade: n = min(len(X), int(sec * SR)); X = X[:n]; e = np.minimum(1, np.minimum(np.arange(n) / (fade[0] * SR), np.arange(n)[::-1] / (fade[1] * SR))); X = X * (np.sin(e * np.pi / 2) ** 2)[:, None]
     i = int(round((t0 - lead) * SR)); stop = min([h for h, _ in hush if h > t0 and not until] + [END])                # where silence is asked for, nothing from before rings into it; a background (until) comes back after it
     for a, b in hush if until else ():
@@ -88,11 +94,13 @@ def desk(shots=None):
     C = cues(); hush = silent_from(C); jobs = [(s, k, q, hush) for s, L_ in C["shots"].items() if not shots or s in shots or s in _before(C, shots) for k, q in enumerate(L_)]
     def hits(q): a, b = at(*q["from"]), at(*q["to"]); return not shots or any(a < TL.start(s) + TL.SEC[s] and b > TL.start(s) for s in shots)
     Q = [q for q in C["music"] if hits(q)]
-    with Pool(min(4, os.cpu_count() or 1)) as P: e = P.map_async(effect, jobs, 1); tunes = P.map(music, Q, 1); e = e.get()
+    with Pool(int(os.environ.get("GS_WORKERS", min(4, os.cpu_count() or 1)))) as P: e = P.map_async(effect, jobs, 1); tunes = P.map(music, Q, 1); e = e.get()
     Y, W, H = (np.zeros((N, 2)) for _ in range(3)); by = {}                                        # long background sounds give way where somebody will speak, hits and his voice do not
     for (s, k, q, _), (i, X) in zip(jobs, e):
-        p = next((v for h, v in PLACE.items() if s.startswith(h)), None) if not F.FX[q[1]][2] or F.FX[q[1]][2] < 5 else None; _put(by.setdefault((p, 2 if HIS(q) else int(long_one(q))), np.zeros((N, 2))), i, X)
-    for (p, bed), X in by.items():
+        p = next((v for h, v in PLACE.items() if s.startswith(h)), None) if not F.FX[q[1]][2] or F.FX[q[1]][2] < 5 else None; _put(by.setdefault((p, 2 if HIS(q) else int(long_one(q))), np.zeros((N, 2), np.float32)), i, X)
+    del e
+    for p, bed in list(by):                                                          # one after the other out of the memory: each is the length of the film
+        X = by.pop((p, bed)).astype(float)
         if p: X = L.in_place(X, _echo(p))
         [Y, W, H][bed][:] += X
     for h in C["silence"]:                                                           # and no echo either
@@ -135,7 +143,14 @@ def breathe(C):
     lv = C.get("level", {}); g = np.zeros(int(END * 100) + 1)
     for k, s in TL.ORDER: a, b = int(TL.start(k) * 100), int((TL.start(k) + s) * 100); g[a:b + 1] = lv.get(k, 0.0)
     w = np.hanning(51); g = np.convolve(np.pad(g, 25, "edge"), w / w.sum(), "valid"); return db(stretch(g, N))[:, None]
-def make_room(Z, Y, most=5.0): """the music steps back a little (at most `most` dB) where effects are loud"""; d = np.clip((follow(Y) + 25.0) * 0.55, 0, most); d = np.convolve(d, np.hanning(15) / 7.0, "same"); return Z * db(-stretch(d, len(Z)))[:, None]
+def lower(n):
+    """cues.json, "lower": [shot, from, to, dB]: the music a little softer round one important moment, with slow ramps (0.25 s) outside of it"""
+    t = np.arange(int(n / SR * 100) + 2) / 100; d = np.zeros(len(t))
+    for s, a, b, k in cues().get("lower", []): a, b = at(s, a), at(s, b); u = np.clip(np.minimum((t - a + 0.25) / 0.25, (b + 0.25 - t) / 0.25), 0, 1); d = np.maximum(d, k * np.sin(np.pi / 2 * u) ** 2)
+    return db(-np.interp(np.arange(n) / SR, t, d))
+
+
+def make_room(Z, Y, most=5.0): """the music steps back a little (at most `most` dB) where effects are loud"""; d = np.clip((follow(Y) + 25.0) * 0.55, 0, most); d = np.convolve(d, np.hanning(15) / 7.0, "same"); return Z * db(-stretch(d, len(Z)))[:, None] * lower(len(Z))[:, None]
 
 
 def peaks(X):

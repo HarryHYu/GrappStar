@@ -1,12 +1,14 @@
-"""The second build, part BASE: bu2b_launcher (the launcher clicks together, then its electronics) and bu3b_drop (it drops onto the big rover).
-Built on film_build.py (BUILD): its take(), its parts and its clock; here are the times, the plan and the camera of these two shots. First: simple models of the electronics that our launcher model does not have.
-Sizes as in base/spec/ASSUMPTIONS.md (Jetson 103 x 90.5 x 35, control board 63 x 25.4, motor driver 50 x 50 with a 22 mm cooler) and docs/build/SYSTEM_ELECTRICAL.md.
+"""The second half of the build: bu2c_launcher (the launcher clicks together, then its electronics) and bu3c_drop (it drops onto the big rover).
+Built on film_build.py: its take(), its clock (0 = the drop of the song, at(n) = beat n), its camera. Here: the electronics that our launcher model does not have, and the plan of these two shots, beats 24 to 50.
+Sizes as in base/spec/ASSUMPTIONS.md (Jetson 103 x 90.5 x 35, control board 63 x 25.4, motor driver 50 x 50 with a 22 mm cooler) and docs/build/SYSTEM_ELECTRICAL.md. Webcam and video receiver: film_gear.py.
+The main computer is NVIDIA's own model, if it is on this machine (~/gs_render/private/jetson.npz, or $GS_JETSON): their file must not be in this repository, so without it a hand-built stand-in of the same size is used.
 All in millimetres in the launcher's own frame: x forward, z up, -173 is the top of the rover's deck (shots.GZ).
   python film_base.py OUT.png      a still of the launcher with the electronics, to look at"""
 import os, sys, math
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [os.path.dirname(HERE), HERE]
 os.environ.setdefault("GS_REPO", os.path.abspath(os.path.join(HERE, "../../../..")))
 from film_build import *
+import film_gear
 
 GZ = SH.GZ
 # what the launcher's own model draws of these things, to be left out when the ones here are used
@@ -22,30 +24,84 @@ def _mats():
                 yellow=P("el_yellow", "#f0b000", 0.35), case=P("el_case", (0.030, 0.032, 0.036, 1), 0.36, 0.55, metal_=0.4))
 
 
+JETSON = os.environ.get("GS_JETSON", os.path.expanduser("~/gs_render/private/jetson.npz"))
+class Real:
+    """NVIDIA's own model of the board, painted like the real one (black board, black cooler, bright sockets)"""
+    def __init__(s, m):
+        P = G.plain; s.q = np.load(JETSON); L = dict(plastic=P("jt_plastic", (0.014, 0.014, 0.016, 1), 0.50, 0.45), cooler=P("jt_cooler", (0.050, 0.052, 0.057, 1), 0.40, 0.6, metal_=0.75, bev=0.0003), pcb=P("jt_pcb", (0.012, 0.013, 0.016, 1), 0.34, 0.55, coat=0.35, bev=0.0001), tin=P("jt_tin", (0.66, 0.67, 0.69, 1), 0.24, 0.6, metal_=0.95, bev=0.0002), gold=P("jt_gold", (0.62, 0.45, 0.18, 1), 0.28, 0.6, metal_=0.95, bev=0.0001),
+            ic=P("jt_ic", (0.020, 0.020, 0.023, 1), 0.42, 0.5, bev=0.0001), brown=P("jt_brown", (0.30, 0.19, 0.10, 1), 0.45, bev=0.0001), white=P("jt_white", (0.78, 0.78, 0.76, 1), 0.45, bev=0.0002), steel=P("jt_steel", (0.42, 0.42, 0.43, 1), 0.33, 0.6, metal_=0.95, bev=0.0001), logo=P("jt_logo", (0.115, 0.118, 0.125, 1), 0.36, 0.6, metal_=0.5, bev=0.0), fan=P("jt_fan", (0.016, 0.016, 0.018, 1), 0.44, 0.5, bev=0.0003)); s.m = [L[str(k)] for k in s.q["mats"]]
+    def make(s, name, col, parent=None, matrix=None): return D.obj(name, D.mesh(name, s.q["v"] * D.MM, s.q["f"], s.m, s.q["m"], smooth=32), col, parent, matrix)
+
+
 def computer(m):
-    """main computer: carrier board, module, ribbed aluminium cooler with a fan, sockets at the front. 90.5 x 103 x 35"""
-    b = D.Build(); x0, x1, y0, y1, z = -43.2, 47.3, -55.0, 48.0, -165.0
+    if os.path.exists(JETSON): return Real(m)
+    return stand_in(m)
+
+
+def stand_in(m):
+    """main computer, drawn by us from what public pictures of the Jetson Orin Nano developer kit show: black plate under it, dark board, a tall black finned cooler with a fan sunk into its top,
+    a row of silver sockets at the front edge (power, DisplayPort, 4 x USB, Ethernet, USB-C), black pin strips. No logo. 90.5 x 103 x 35.5, the place and height of the real one"""
+    P = G.plain; b = D.Build(); x0, x1, y0, y1, z = -43.2, 47.3, -55.0, 48.0, -165.0
+    black = P("cp_plastic", (0.012, 0.012, 0.014, 1), 0.50, 0.45); pcb = P("cp_pcb", (0.008, 0.019, 0.015, 1), 0.34, 0.55, coat=0.35, bev=0.0001)
+    cool = P("cp_cooler", (0.030, 0.032, 0.036, 1), 0.38, 0.6, metal_=0.7, bev=0.0002); steel = P("cp_steel", (0.55, 0.56, 0.58, 1), 0.28, 0.6, metal_=0.95, bev=0.0002)
+    hole = P("cp_hole", (0.004, 0.004, 0.005, 1), 0.60, 0.2); blue = P("cp_usb", (0.010, 0.040, 0.200, 1), 0.40, 0.5)
+    b.box((x0 + 1, y0 + 1, z), (x1 - 1, y1 - 1, z + 3.0), black, 1.2)                                       # the plate it stands on, and its four posts
     for x in (x0 + 5, x1 - 5):
-        for y in (y0 + 5, y1 - 5): b.cyl((x, y, z), (x, y, z + 6), 2.8, m["gold"])
-    b.box((x0, y0, z + 6), (x1, y1, z + 7.8), m["green"], 0.5)
+        for y in (y0 + 5, y1 - 5): b.cyl((x, y, z + 2.8), (x, y, z + 6), 3.2, black)
+    b.box((x0, y0, z + 6), (x1, y1, z + 7.8), pcb, 0.5)
     top = z + 7.8
-    b.box((x0 + 17, y0 + 24, top), (x1 - 27, y1 - 24, top + 5), m["ic"], 0.6)
-    b.box((x0 + 13, y0 + 20, top + 5), (x1 - 23, y1 - 20, top + 9), m["alu"], 0.6)
-    for k in range(13):                                                             # ribs of the cooler
-        y = y0 + 21 + k * (y1 - y0 - 43.6) / 12
-        b.box((x0 + 14, y, top + 9), (x1 - 24, y + 1.6, top + 24), m["alu"], 0.3)
-    cx, cy = (x0 + x1) / 2 - 5, (y0 + y1) / 2
-    b.cyl((cx, cy, top + 24), (cx, cy, top + 27.2), 23.0, m["black"], seg=40); b.cyl((cx, cy, top + 27.2), (cx, cy, top + 27.6), 8.0, m["alu"])
-    for k in range(9):
-        a = 2 * math.pi * k / 9
-        b.cyl((cx + 8 * math.cos(a), cy + 8 * math.sin(a), top + 27.3), (cx + 20 * math.cos(a + 0.45), cy + 20 * math.sin(a + 0.45), top + 27.3), 1.5, m["case"])
-    for y, w, h in ((y0 + 6, 15, 16), (y0 + 25, 15, 16), (y0 + 45, 17, 14), (y1 - 34, 16, 7), (y1 - 14, 9, 11)):      # sockets at the front edge
-        b.box((x1 - 17, y, top), (x1 + 1.0, y + w, top + h), m["alu"] if y < y1 - 20 else m["black"], 0.7)
-        b.box((x1 + 0.9, y + 2, top + 2), (x1 + 1.3, y + w - 2, top + h - 2), m["black"], 0.1)
-    for k in range(20):                                                             # pin row at the back edge
-        y = y0 + 25 + 2.54 * k
-        for x in (x0 + 4, x0 + 6.6): b.box((x - 0.35, y - 0.35, top), (x + 0.35, y + 0.35, top + 8), m["gold"], 0.1)
-        b.box((x0 + 3, y - 1.2, top), (x0 + 7.6, y + 1.2, top + 2.4), m["black"], 0.1)
+    for x in (x0 + 5, x1 - 5):
+        for y in (y0 + 4, y1 - 4): b.cyl((x, y, top), (x, y, top + 1.0), 2.4, steel, seg=20)
+
+    hx0, hx1, hy0, hy1 = x0 + 10.0, x0 + 70.0, y0 + 10.0, y1 - 12.0                                         # the module and its cooler
+    b.box((hx0 + 3, hy0 + 4, top), (hx1 - 2, hy1 - 4, top + 3.0), black, 0.4)
+    b.box((hx0 + 1, hy0 + 2, top + 3.0), (hx1 - 1, hy1 - 2, top + 4.4), pcb, 0.2)
+    b.box((hx0, hy0, top + 4.4), (hx1, hy1, top + 9.0), cool, 0.8)
+    cx, cy, R = (hx0 + hx1) / 2, (hy0 + hy1) / 2, 24.0                                                      # the fan's middle and the radius of its well
+    n = 22; pitch = (hy1 - hy0 - 1.1) / (n - 1)
+    for k in range(n):                                                                                      # thin fins, cut down where the fan sits
+        y = hy0 + k * pitch; d = abs(y + 0.55 - cy)
+        if d >= R: b.box((hx0, y, top + 9), (hx1, y + 1.1, top + 26), cool, 0.25)
+        else:
+            w = math.sqrt(R * R - d * d)
+            b.box((hx0, y, top + 9), (cx - w, y + 1.1, top + 26), cool, 0.25); b.box((cx + w, y, top + 9), (hx1, y + 1.1, top + 26), cool, 0.25)
+    b.cyl((cx, cy, top + 9), (cx, cy, top + 16), R - 0.5, hole, seg=48)
+    for k in range(56):                                                                                     # the rim of the well
+        p, q = [(cx + (R - 0.2) * math.cos(2 * math.pi * i / 56), cy + (R - 0.2) * math.sin(2 * math.pi * i / 56), top + 26.0) for i in (k, k + 1)]
+        b.cyl(p, q, 1.0, black, seg=10)
+    for k in range(11):                                                                                     # the blades: thin, curved, set on a slant
+        v = []
+        for i in range(9):
+            t = i / 8; r = 8.5 + 14.0 * t; a = 2 * math.pi * k / 11 + 0.75 * t ** 1.5; c = 0.34 + 0.08 * t
+            for q, h in ((a, 25.0), (a + c / 2, 23.6), (a + c, 21.0)): v.append((cx + r * math.cos(q), cy + r * math.sin(q), top + h))
+        b._add(v, [(3 * i + j, 3 * i + j + 3, 3 * i + j + 4, 3 * i + j + 1) for i in range(8) for j in range(2)], black)
+    b.cyl((cx, cy, top + 16), (cx, cy, top + 26.6), 9.0, black, seg=40); b.cyl((cx, cy, top + 26.6), (cx, cy, top + 27.0), 7.0, black, seg=40)
+    for x in (hx0 + 4, hx1 - 4):                                                                            # screws of the cooler
+        for y in (hy0 + 3.5, hy1 - 3.5): b.cyl((x, y, top + 26), (x, y, top + 27.0), 2.2, steel, seg=16); b.cyl((x, y, top + 27.0), (x, y, top + 27.2), 1.0, hole, seg=10)
+
+    f = x1 + 1.0                                                                                            # the sockets at the front edge
+    def shell(y, w, depth, h): b.box((x1 - depth, y, top), (f, y + w, top + h), steel, 0.6)
+    def mouth(y, w, za, zb, mat=hole): b.box((f - 0.05, y, top + za), (f + 0.25, y + w, top + zb), mat, 0.1)
+    y = y0 + 4.0                                                                                            # DC power: black, with a round hole and its pin
+    b.box((x1 - 13, y, top), (f, y + 9.5, top + 11), black, 0.6); b.cyl((f - 0.1, y + 4.75, top + 6), (f + 0.2, y + 4.75, top + 6), 3.2, hole, seg=24); b.cyl((f, y + 4.75, top + 6), (f + 0.3, y + 4.75, top + 6), 1.0, steel, seg=12)
+    y = y0 + 16.5; shell(y, 17.0, 14, 7.5); mouth(y + 1.2, 14.6, 1.5, 6.2); mouth(y + 2.5, 12.0, 3.2, 4.2, black)          # DisplayPort
+    for y in (y0 + 36.5, y0 + 51.5):                                                                        # two pairs of USB
+        shell(y, 14.2, 18, 16.0)
+        for za in (1.6, 9.0): mouth(y + 1.0, 12.2, za, za + 5.4); mouth(y + 2.0, 10.2, za + 2.9, za + 4.6, blue)
+    y = y0 + 69.0; shell(y, 16.0, 21, 13.5); mouth(y + 2.2, 11.6, 2.0, 9.5); mouth(y + 5.0, 6.0, 9.4, 11.0)                 # Ethernet
+    for k in range(8): b.box((f + 0.2, y + 3.6 + 1.2 * k, top + 7.6), (f + 0.3, y + 4.2 + 1.2 * k, top + 9.3), m["gold"], 0.05)
+    y = y0 + 89.0; shell(y, 9.2, 8, 3.4); mouth(y + 0.9, 7.4, 0.8, 2.6); mouth(y + 2.0, 5.2, 1.5, 1.9, black)              # USB-C
+
+    def pins(xa, ya, nx, ny):                                                                               # a black strip with gold pins
+        b.box((xa - 1.27, ya - 1.27, top), (xa + 2.54 * (nx - 1) + 1.27, ya + 2.54 * (ny - 1) + 1.27, top + 2.5), black, 0.15)
+        for i in range(nx):
+            for j in range(ny):
+                x, y = xa + 2.54 * i, ya + 2.54 * j; b.box((x - 0.32, y - 0.32, top + 2.4), (x + 0.32, y + 0.32, top + 8.5), m["gold"], 0.1)
+    pins(x0 + 3.0, y0 + 22.0, 2, 20); pins(x0 + 16.0, y1 - 4.0, 12, 1)
+    for x, y, w, h, t, mat in ((x0 + 74, y0 + 12, 6, 6, 1.2, "ic"), (x0 + 73, y0 + 27, 4, 7, 2.6, "ic"), (x0 + 74, y0 + 82, 5, 5, 1.0, "ic"), (x0 + 50, y1 - 8, 7, 5, 1.4, "ic"),   # parts on the board
+                             (x0 + 62, y1 - 7, 3, 3, 3.0, "alu"), (x0 + 20, y0 + 3, 14, 4, 2.6, "white"), (x0 + 42, y0 + 3, 8, 4, 2.6, "white")):
+        b.box((x, y, top), (x + w, y + h, top + t), m[mat], 0.2)
+    for k in range(14): b.box((x0 + 12 + 4.6 * k, y1 - 10.5, top), (x0 + 13.6 + 4.6 * k, y1 - 9.6, top + 0.6), m["tin"] if k % 3 else m["ic"], 0.05)
     return b
 
 
@@ -85,25 +141,7 @@ def driver(m):
     return b
 
 
-RX_AERIALS = ((126.0, 88.0), (126.0, 142.0))
-AV = (82.0, 8.0)                                                                   # the picture plug of the receiver: x, height above the deck
-
-
-def receiver(m):
-    """video receiver: a flat metal box with two short aerials, a small display and the yellow picture plug"""
-    b = D.Build(); x0, x1, y0, y1, z = 62.0, 130.0, 75.0, 155.0, GZ
-    b.box((x0, y0, z), (x1, y1, z + 16), m["case"], 2.5)
-    b.box((x0 + 12, y0 + 22, z + 16), (x0 + 34, y1 - 22, z + 16.5), m["ic"], 0.2)
-    for k in range(3): b.box((x0 + 17, y0 + 27 + 9 * k, z + 16.4), (x0 + 29, y0 + 31 + 9 * k, z + 16.8), m["red"], 0.1)
-    for y in (y0 + 14, y1 - 14): b.cyl((x0 + 44, y, z + 16), (x0 + 44, y, z + 18.5), 3.2, m["tin"])
-    for (x, y), lean in zip(RX_AERIALS, (-1, 1)):
-        b.cyl((x1 - 1, y, z + 8), (x1 + 6, y, z + 8), 3.6, m["gold"]); b.cyl((x1 + 6, y, z + 5), (x1 + 6, y, z + 20), 4.4, m["black"])
-        p, q = np.array((x1 + 6, y, z + 20.0)), np.array((x1 + 14, y + lean * 16, z + 92.0))
-        b.cyl(p, q, 3.0, m["black"]); b.cyl(q, q + (q - p) * 0.16, 4.8, m["black"]); b.ball(q + (q - p) * 0.16, 4.8, m["black"])
-    b.cyl((AV[0], y0 - 6, z + AV[1]), (AV[0], y0, z + AV[1]), 4.2, m["yellow"])      # on the side that looks at the computer
-    return b
-
-
+AV = film_gear.AV                                                                  # the picture plug of the receiver: x, height above the deck
 BAT = (-168.0, -30.0, 196.5, 242.5)                                               # x0, x1, y0, y1 of the battery: flat beside the launcher's plate, touching it
 UNDER = 3.0                                                                        # thickness of the thin plate under everything (mm)
 BASE = (-190.0, 148.0, -90.0, 250.0)                                               # x0, x1, y0, y1 of that plate: the launcher's plate, receiver, camera post and battery stand on it
@@ -129,7 +167,7 @@ def wire(name, pts, r, mat, parent):
     return D.obj(name, D.mesh(name, v * D.MM, f, mat, smooth=80), "BASE", parent)
 
 
-MAKERS = dict(computer=computer, control=control, driver=driver, receiver=receiver, battery=battery, base=base)
+MAKERS = dict(computer=computer, control=control, driver=driver, receiver=film_gear.receiver, battery=battery, base=base)
 
 
 def electronics(root):
@@ -138,9 +176,19 @@ def electronics(root):
     x0, x1, y0, y1 = BAT; z = GZ
     for name, c, d in (("el_red", m["red"], 0), ("el_blk", m["black"], 6)):              # short cable from the plug up into the box
         out["battery"].append(wire(name, [(x0 - 9, y1 - 11 + d, z + 10), (x0 - 16 - d, y1 - 14, z + 30), (x0 - 16 - d, y0 + 10, z + 40), (x0 - 8 - d, 190, z + 34)], 2.4, c, root))
-    # picture cable: straight out of a socket of the computer, over the edge of the white plate (x = 53), down on the deck, a loose bend, up into the plug. It touches nothing on its way: check_wires.py
-    out["receiver"].append(wire("el_av", [(48.4, 22, -153.7), (56, 22, -153.7), (63, 22.5, -156.5), (70, 25, -165.5), (78, 32, z + 3.0), (87, 42, z + 2.7), (87, 52, z + 3.2), (AV[0], 61, z + AV[1] - 0.3), (AV[0], 69.5, z + AV[1])], 2.0, m["yellow"], root))
-    out["receiver"].append(wire("el_av_end", [(48.4, 22, -153.7), (52, 22, -153.7), (56, 22, -153.7)], 3.1, m["black"], root))
+    out["receiver"] += film_gear.cables(m, root)                    # the yellow picture cable, along the deck. It touches nothing on its way: check_wires.py
+    return out
+
+
+def dress(L, up=0.0):
+    """for the scenes after the build: puts on the launcher what it carries at the end of bu2c (box with lid is the model's own; main computer, the boards in the box, receiver with its cable,
+    battery with its leads, the thin plate under it all), everything a child of L.root, and takes away the model's three stand-ins so that nothing is there twice. Call it once, after D.Launcher(...)"""
+    for n in REPLACED:
+        o = L.O.pop(n, None)
+        if o: bpy.data.objects.remove(o)
+    out = electronics(L.root)
+    for o in out["receiver"] + out["battery"]: o.location.z = up / 1000                    # up (mm): where a scene holds the rover a little high, what stands beside the launcher goes up with its deck
+    out["base"][0].location.z = (up + 1.0) / 1000                                          # here the machine stands right on the deck: the plate 1 mm up, so that it is not inside it
     return out
 
 
@@ -160,10 +208,9 @@ def still(q, w=1280, h=720, cam_at=(0.42, -0.34, 0.36), to=(-0.07, 0.045, -0.14)
 
 
 
-# ------------------------------------------------------------------ the two shots: what comes when (t = seconds after the beginning of bu2b)
-DOWN = B2 + 3.5                                                      # the launcher's body is set down on its plate
-DART_IN = B2 + 8.5                                                   # the dart is home in the rail
-FALL = B3 + 1.0; HIT = FALL + 0.5                                  # on a beat of the music, as every click
+# ------------------------------------------------------------------ the two shots: what comes when. at(n) = beat n
+DOWN = at(32)                                                        # the launcher's body is set down on its plate
+FALL = LAND - 0.5; HIT = LAND                                       # it falls half a second (that is what 1.62 m/s2 does with 20 cm); the song holds its breath meanwhile and comes back on this hit
 
 
 def extra(L, lo):
@@ -174,38 +221,38 @@ def extra(L, lo):
 
 
 def plan_launcher(ids, group):
-    """groups: rail and springs (0 .. 4.2), motor, gears, drum (7.4 .. 8.8), electronics (11.6 .. 13), lid, camera and battery (16). Between them everything stands still under its labels"""
-    P = Part; X, Y, Z = (1, 0, 0), (0, 1, 0), (0, 0, 1); k = lambda *pre: sorted(i for i in ids if i.startswith(pre)); t = lambda q: B2 + q; side = lambda y: [i for i in k("s:rail screw") if i.endswith(f"side {y}")]; coil = lambda *q: [i for a in q for i in k(f"launch_spring_{a}") + [f"coil_{a}"]]
+    """beats 25 to 43, four to a bar, as in film_build.plan_dart: small things on 1, 2, 3, a big one on 4; screws, pins and clips half a beat later. 24: the dart whirls over to the rail; 32: the body is set down (DOWN); 36: the mechanism makes room; 44: it is back; 47: the dart slides in (DART_IN)"""
+    P = Part; X, Y, Z = (1, 0, 0), (0, 1, 0), (0, 0, 1); k = lambda *pre: sorted(i for i in ids if i.startswith(pre)); t = at; side = lambda y: [i for i in k("s:rail screw") if i.endswith(f"side {y}")]; coil = lambda *q: [i for a in q for i in k(f"launch_spring_{a}") + [f"coil_{a}"]]
     f = np.array(group("launch way")); al = lambda d: tuple(f * d)
     dg = lambda az, el, n=60.0: (n * math.cos(math.radians(az)) * math.cos(math.radians(el)), n * math.sin(math.radians(az)) * math.cos(math.radians(el)), n * math.sin(math.radians(el)))
     gear = list(group("motor unit")) + ["motor_disc_screws", "motor_shear_pins"]
     return [
-        P("plate", ["el_base", "frame_deck_1", "frame_deck_2"] + k("i:foot", "i:stand", "i:motor"), t(1.0), [(0, 0, -60)], 0.8, (-0.3, -0.95), (Z, 70), 20, True),
-        P("side R", ["launch_side_r"], t(1.5), [(0, -90, 0)], 1.0, (0.9, 0.4), (Y, 80), 25), P("rails", group("rear rail") + group("front rail"), t(1.5), [(0, 110, 0)], 1.1, (0.4, 0.95), (Y, -70), 25, True),
-        P("big gear", group("big gear"), t(1.5), [(0, 90, -40), (0, 0, -40)], 1.1, (-0.9, 0.7), (Y, 160), 30), P("gear axle", group("gear axle") + k("s:gear axle"), t(2.0), [(0, -110, 0)], 1.0, (0.8, -0.3), (Y, 200), 25),
-        P("drive gear", group("drive gear"), t(2.0), [(0, 90, -40), (0, 0, -40)], 1.1, (0.9, 0.7), (Y, 160), 30), P("sleeve", ["launch_sleeve"], t(2.0), [(0, -130, 0)], 1.0, (-0.8, -0.3), (Y, 90), 25), P("rings", ["launch_spacer_big", "launch_spacer_drive"], t(2.0), [(0, 60, 0)], 1.0, (0.1, 0.95), (Y, 90), 25),
-        P("side L", ["launch_side_l"], t(2.5), [(0, 120, 0)], 1.1, (0.6, 0.95), (Y, 80), 25, True), P("rail screws R", side("-1"), t(2.0), [(0, -60, 0)], 0.8, (0.7, 0.1), (Y, 0), 20, turns=2), P("rail screws L", side("1"), t(2.5), [(0, 60, 0)], 0.8, (0.7, 0.9), (Y, 0), 20, turns=2),
-        P("bumper L", ["launch_bumper_l"], t(2.5), [(-58, 60, -39.1), (-58, 0, -39.1)], 0.9, (-0.5, 0.9), (Y, 60), 25), P("bumper R", ["launch_bumper_r"], t(2.5), [(-58, -60, -39.1), (-58, 0, -39.1)], 0.9, (-0.7, -0.6), (Y, 60), 25), P("bumper screw L", ["s:bumper side +1"], t(3.0), [(0, 45, 0)], 0.6, (0.6, 0.9), (Y, 0), 20, turns=2), P("bumper screw R", ["s:bumper side -1"], t(3.0), [(0, -45, 0)], 0.6, (0.7, 0.1), (Y, 0), 20, turns=2),
-        P("sled", group("sled with yoke"), t(3.0), [al(-1.7)], 1.2, (-0.95, -0.2), (X, 40), 60, True),
-        P("last screws", k("s:launcher foot"), t(4.0), [(60, 0, 50), (0, 0, 50)], 0.7, (0.5, 0.9), (Z, 0), 20, turns=2),
-        P("spring 1", coil("r"), t(4.0), [dg(195, 45)], 1.1, (0.8, 0.4), (Y, 50), 25), P("springs", coil("l"), t(4.0), [dg(165, 45)], 1.1, (0.5, 0.95), (Y, -50), 25), P("spring 3", coil("m"), t(4.0), [dg(195, 45)], 1.1, (0.85, 0.7), (Y, 60), 25, True),
-        P("pins R", k("launch_pin_gate_r", "launch_pin_yoke_r"), t(4.0), [(0, -110, 0)], 0.8, (0.9, 0.2), (Y, 90), 25), P("pins L", k("launch_pin_gate_l", "launch_pin_yoke_l"), t(4.0), [(0, 110, 0)], 0.8, (0.9, 0.9), (Y, 90), 25), P("pin screws", k("s:spring pin"), t(4.5), [(-25.2, 0, 37.3)], 0.6, (0.8, 0.8), (Z, 0), 15, turns=2),
+        P("plate", ["el_base", "frame_deck_1", "frame_deck_2"] + k("i:foot", "i:stand", "i:motor"), t(25), [(0, 0, -60)], 0.75, (-0.3, -0.95), (Z, 70), 20),
+        P("side R", ["launch_side_r"], t(26), [(0, -90, 0)], 0.9, (0.9, 0.4), (Y, 80), 25), P("rails", group("rear rail") + group("front rail"), t(27), [(0, 110, 0)], 1.1, (0.4, 0.95), (Y, -70), 25, True),
+        P("big gear", group("big gear"), t(28), [(0, 90, -40), (0, 0, -40)], 1.0, (-0.9, 0.7), (Y, 160), 30), P("gear axle", group("gear axle") + k("s:gear axle"), t(29), [(0, -110, 0)], 0.9, (0.8, -0.3), (Y, 200), 25),
+        P("drive gear", group("drive gear"), t(28.5), [(0, 90, -40), (0, 0, -40)], 0.95, (0.9, 0.7), (Y, 160), 30), P("sleeve", ["launch_sleeve"], t(29.5), [(0, -130, 0)], 0.75, (-0.8, -0.3), (Y, 90), 25), P("rings", ["launch_spacer_big", "launch_spacer_drive"], t(28.8), [(0, 60, 0)], 0.75, (-0.9, 0.3), (Y, 90), 25),
+        P("side L", ["launch_side_l"], t(29), [(0, 120, 0)], 1.0, (0.6, 0.95), (Y, 80), 25), P("rail screws R", side("-1"), t(26.5), [(0, -60, 0)], 0.7, (0.7, 0.1), (Y, 0), 20, turns=2), P("rail screws L", side("1"), t(29.5), [(0, 60, 0)], 0.7, (0.7, 0.9), (Y, 0), 20, turns=2),
+        P("bumper L", ["launch_bumper_l"], t(30), [(-58, 60, -39.1), (-58, 0, -39.1)], 0.68, (-0.95, 0.1), (Y, 60), 25), P("bumper R", ["launch_bumper_r"], t(29.5), [(-58, -60, -39.1), (-58, 0, -39.1)], 0.8, (-0.7, -0.6), (Y, 60), 25), P("bumper screw L", ["s:bumper side +1"], t(30.5), [(0, 45, 0)], 0.6, (0.6, 0.9), (Y, 0), 20, turns=2), P("bumper screw R", ["s:bumper side -1"], t(30), [(0, -45, 0)], 0.6, (0.7, 0.1), (Y, 0), 20, turns=2),
+        P("sled", group("sled with yoke"), t(30), [al(-1.7)], 1.1, (-0.95, -0.2), (X, 40), 60),
+        P("last screws", k("s:launcher foot"), t(32.5), [(60, 0, 50), (0, 0, 50)], 0.6, (0.5, 0.9), (Z, 0), 20, turns=2),
+        P("spring 1", coil("r"), t(31), [dg(195, 45)], 1.1, (0.8, 0.4), (Y, 50), 25), P("springs", coil("l"), t(31), [dg(165, 45)], 1.1, (0.5, 0.95), (Y, -50), 25), P("spring 3", coil("m"), t(31), [dg(195, 45)], 1.1, (0.85, 0.7), (Y, 60), 25, True),
+        P("pins R", k("launch_pin_gate_r", "launch_pin_yoke_r"), t(31), [(0, -110, 0)], 0.8, (0.9, 0.2), (Y, 90), 25), P("pins L", k("launch_pin_gate_l", "launch_pin_yoke_l"), t(31), [(0, 110, 0)], 0.8, (0.9, 0.9), (Y, 90), 25), P("pin screws", k("s:spring pin"), t(31.5), [(-25.2, 0, 37.3)], 0.6, (0.8, 0.8), (Z, 0), 15, turns=2),
         # motor, gears, drum
-        P("winch", group("winch") + group("square blocks") + ["winch_line_pack"] + k("s:winch frame"), t(7.5), [(-74.6, 0, -50.3)], 0.6, (-0.95, -0.4), (Y, 150), 30, True),
-        P("stand", ["winch_bracket"], t(7.5), [(0, -110, 4), (0, 0, 4)], 0.6, (-0.8, -0.8), (Y, 70), 25), P("lever 1", group("left: dart"), t(7.5), [dg(150, 15)], 0.6, (-0.3, 0.9), (Y, 70), 25), P("lever 2", group("right: sled"), t(7.5), [dg(210, 15)], 0.6, (0.4, -0.8), (Y, 70), 25),
-        P("stand screws", k("s:gear stand"), t(8.0), [(0, -60, 45), (0, 0, 45)], 0.6, (-0.6, 0.5), (Z, 0), 20, turns=2),
-        P("winch gear", ["winch_gear", "s:winch gear hub"], t(8.0), [(0, -70, 0)], 1.0, (-0.9, 0.2), (Y, 180), 25), P("gears", [f"winch_idler_{n}" for n in (1, 2, 3)], t(8.0), [(0, -70, 0)], 1.0, (-0.7, 0.8), (Y, 200), 25), P("bar", ["winch_idler_bar"] + k("s:gear bar"), t(8.5), [(0, -80, 0)], 0.9, (-0.9, -0.3), (Y, 60), 25),
-        P("motor", gear, t(8.5), [(0, -150, 0)], 1.2, (0.85, -0.6), (Y, 80), 40, True), P("motor screws", k("s:motor foot"), t(9.0), [(58, 15, 50), (0, 0, 50)], 0.6, (0.8, 0.3), (Z, 0), 20, turns=2),
-        P("lever 3", group("third lever"), t(9.0), [(109.2, -1.3, -64), (9.2, -1.3, -64), (-20.8, -1.3, -12), (0, -1.3, 0)], 0.9, (0.8, -0.8), (Y, 0), 10),
+        P("winch", group("winch") + group("square blocks") + ["winch_line_pack"] + k("s:winch frame"), t(33), [(-74.6, 0, -50.3)], 0.62, (-0.95, -0.4), (Y, 150), 30),
+        P("stand", ["winch_bracket"], t(33), [(0, -110, 4), (0, 0, 4)], 0.62, (0.3, -0.95), (Y, 70), 25), P("lever 1", group("left: dart"), t(33), [dg(150, 15)], 0.62, (-0.3, 0.9), (Y, 70), 25), P("lever 2", group("right: sled"), t(33), [dg(210, 15)], 0.62, (0.4, -0.8), (Y, 70), 25),
+        P("stand screws", k("s:gear stand"), t(33.5), [(0, -60, 45), (0, 0, 45)], 0.6, (-0.6, 0.5), (Z, 0), 20, turns=2),
+        P("winch gear", ["winch_gear", "s:winch gear hub"], t(34), [(0, -70, 0)], 1.0, (-0.9, 0.2), (Y, 180), 25), P("gears", [f"winch_idler_{n}" for n in (1, 2, 3)], t(34), [(0, -70, 0)], 1.0, (-0.7, 0.8), (Y, 200), 25), P("bar", ["winch_idler_bar"] + k("s:gear bar"), t(34.5), [(0, -75, 75), (0, -28, 0)], 0.9, (-0.7, 0.8), (Y, 60), 25),
+        P("motor", gear, t(35), [(0, -150, 0)], 1.15, (0.85, -0.6), (Y, 80), 40, True), P("motor screws", k("s:motor foot"), t(35.5), [(58, 15, 50), (0, 0, 50)], 0.6, (0.8, 0.3), (Z, 0), 20, turns=2),
+        P("lever 3", group("third lever"), t(35.5), [(109.2, -1.3, -64), (9.2, -1.3, -64), (-20.8, -1.3, -12), (0, -1.3, 0)], 0.7, (0.8, -0.8), (Y, 0), 10),
         # electronics, one after the other
-        P("box", [i for i in group("electronics box") if i not in REPLACED], t(12.0), [(-6.5, 160, 0), (-6.5, 0, 0)], 0.6, (-0.2, 0.95), (Z, 60), 10),
-        P("computer", ["el_computer"], t(12.0), [(120, 0, 4), (0, 0, 4)], 0.6, (0.95, -0.7), (Z, 80), 10, True),
-        P("control", ["el_control"], t(12.5), [(0, 0, 90)], 0.8, (-0.5, 0.9), (Z, 90), 12, True),
-        P("driver", ["el_driver"], t(12.5), [(0, 0, 90)], 0.8, (0.6, 0.9), (Z, -90), 12, True),
-        P("receiver", ["el_receiver"], t(13.0), [(90, 0, 4), (0, 0, 4)], 0.8, (0.95, 0.3), (Z, 70), 10, True),
-        P("box lid", ["frame_ebay_lid"], t(16.0), [(0, 0, 70)], 0.55, (-0.6, 0.95), (Z, 50), 20), P("box screws", ["s:box tab", "s:box lid"], t(16.5), [(0, 0, 45)], 0.6, (-0.5, 0.9), (Z, 0), 20, turns=2),
-        P("watch", ["watch"], t(16.0), [(20, -150, 0)], 0.6, (0.95, -0.35), (Z, 100), 25, True),
-        P("battery", ["el_battery"], t(16.5), [(0, 0, 90)], 0.55, (-0.95, -0.5), (Z, 80), 12, True)]
+        P("box", [i for i in group("electronics box") if i not in REPLACED], t(37), [(-6.5, 160, 0), (-6.5, 0, 0)], 0.62, (-0.2, 0.95), (Z, 60), 10),
+        P("computer", ["el_computer"], t(39), [(120, 0, 4), (0, 0, 4)], 0.85, (0.95, -0.7), (Z, 80), 10, True),
+        P("control", ["el_control"], t(38), [(0, 0, 90)], 0.8, (-0.5, 0.9), (Z, 90), 12),
+        P("driver", ["el_driver"], t(38), [(0, 0, 90)], 0.8, (0.6, 0.9), (Z, -90), 12),
+        P("receiver", ["el_receiver"], t(40), [(90, 0, 4), (0, 0, 4)], 0.85, (0.95, 0.3), (Z, 70), 10),
+        P("box lid", ["frame_ebay_lid"], t(43), [(0, 0, 70)], 0.8, (-0.6, 0.95), (Z, 50), 20, True), P("box screws", ["s:box tab", "s:box lid"], t(43.5), [(0, 0, 45)], 0.6, (-0.5, 0.9), (Z, 0), 20, turns=2),
+        P("watch", ["watch"], t(41), [(20, -150, 0)], 0.85, (0.95, 0.6), (Z, 100), 25),
+        P("battery", ["el_battery"], t(42), [(0, 0, 90)], 0.8, (-0.95, -0.5), (Z, 80), 12)]
 
 
 def ids():
@@ -213,64 +260,18 @@ def ids():
     return [i for i in launcher_ids() if i not in REPLACED] + ["el_" + k for k in MAKERS]
 
 
-LABELS = {k: (p, B2 + a, B2 + b) for k, (p, a, b) in dict(
-    rail=("launch_rail_rear", 4.55, 6.9), springs=("coil_m", 4.7, 6.9),
-    motor=("motor_gearbox", 9.0, 11.4), gears=("winch_idler_2", 9.15, 11.4), drum=("winch_drum", 9.3, 11.4),
-    computer=("el_computer", 13.15, 15.5), control=("el_control", 13.25, 15.5), driver=("el_driver", 13.35, 15.5), receiver=("el_receiver", 13.45, 15.5),
-    watch=("watch", 16.6, 19.0), battery=("el_battery", 16.65, 19.0)).items()}
-
-
-def dart_pose(t, seat):
-    """the dart waits where bu1b left it (C1), goes to the front of the rail and in"""
-    mid = Vector((0.080, 0, 0)); q0 = (R("Z", 165) @ R("X", -12)).to_quaternion(); q1 = seat.to_quaternion() @ R("X", 360 * soft((t - B2 - 2.3) / 5.0)).to_quaternion(); u = soft((t - B2 - 0.5) / 2.0)
-    ax = -(seat.to_3x3() @ Vector((1, 0, 0))); s1 = seat @ mid; wait = s1 + ax * far_at(t); p = Vector(C1).lerp(wait, u); p.z += 0.10 * 4 * u * (1 - u); p.y += -0.10 * 4 * u * (1 - u)
-    c = DART_IN; gap = 0.030
-    if t > c - 1.7:
-        v = (t - c + 1.7) / (1.7 - 0.23); far = FAR - (FAR - gap) * soft(v) if t < c - 0.23 else gap
-        if t > c - 0.16: far = gap * (1 - rush((t - c + 0.16) / 0.16))
-        if t >= c: far = 0.0
-        p = s1 + ax * far
-    q = q0.slerp(q1, soft((t - B2) / 2.4)); M = Matrix.Translation(p) @ q.to_matrix().to_4x4(); return M @ Matrix.Translation(-mid)
-
-
-def far_at(t): return FAR + 0.12 * (1 - soft((t - DOWN - 0.1) / 1.2))
+LABELS = {**LABELS, **{k: (p, at(a), at(b)) for k, (p, a, b) in dict(                    # the first ones: of the dart (film_build.py)
+    rail=("launch_rail_rear", 27, 30.4), sled=("launch_carriage", 30, 31.9), springs=("coil_m", 31, 32.8),
+    drum=("winch_drum", 33, 35.75), gears=("winch_idler_2", 34, 35.85), motor=("motor_gearbox", 35, 36.0),
+    fuse=("frame_fuse_20a", 37, 39.9), sensor=("frame_perfboard", 37, 39.9), control=("el_control", 38, 39.6), driver=("el_driver", 38, 39.6), computer=("el_computer", 39, 40.4),
+    receiver=("el_receiver", 40, 43.0), watch=("watch", 41, 43.6), battery=("el_battery", 42, 43.9)).items()}}
 
 
 def body_off(t):
     """the body is put together above its plate, then set down (as on the building page)"""
-    a = DOWN - t
+    a = (DOWN - t) * 1.25
     if a <= 0: return np.zeros(3), 0.0
     k = path([(0.0, 22.2, LIFT, 0.0), (0.45, 22.2, LIFT * 0.93, 1.2), (0.85, 22.2, 0.65, 2.45), (1.03, 0.2, 0.05, 2.45), (1.15, 0.0, 0.0, 0.0)])(1.15 - a); return V3(k[0], 0, k[1]), float(k[2])
-
-
-def P_(x, y, z):
-    """a place in the launcher's frame (mm) while the machine hangs -> the frame of the machine (m)"""
-    return V3(OFF[0] + x, OFF[1] + y, OFF[2] + z + HIGH * 1000) / 1000
-
-
-_cam = None
-def camera_at(t):
-    """place, target, lens, f-number, sharp at. The keys are round a target (degrees round, degrees up, distance), so that the camera goes round the machine and not through it"""
-    global _cam
-    if _cam is None:
-        K_ = []
-        def k(t, c, az, el, dist, lens, f=7.5): K_.append((B2 + t, *c, az, el, dist, lens, f))
-        c0 = C1 + V3(0, 0, 0.012)
-        k(-1.0, c0, *SEAM); k(0.0, c0, *SEAM)
-        k(0.6, c0, -96, 15, 1.15, 70); k(2.0, P_(-30, 0, -5), -98, 16, 1.00, 45)
-        k(4.3, P_(-20, 0, 12), -100, 17, 0.97, 45); k(6.8, P_(-20, 0, 12), -103, 17, 0.95, 45)
-        k(9.0, P_(-60, -20, -30), -118, 20, 0.90, 45); k(11.3, P_(-60, -20, -30), -123, 20, 0.88, 45)
-        k(12.6, P_(12, 20, -140), 55, 50, 0.93, 52, 9); k(15.5, P_(12, 20, -140), 66, 50, 0.90, 52, 9)
-        k(16.5, P_(-75, 50, -50), 66, 20, 1.10, 45); k(19.0, P_(-75, 50, -50), 69, 20, 1.08, 45)
-        mid = own((-1.02, 0.0, 0.11))                                # the middle of the big rover, a little above its deck
-        k(19.8, P_(-50, 20, -150), 62, 11, 1.85, 42); k(20.55, P_(-50, 20, -150), 60, 11, 1.85, 42)      # low and still: the machine hangs, then drops
-        k(22.2, (mid + P_(-40, 0, 0)) / 2, -15, 7, 2.9, 34, 11)
-        k(23.8, mid * 0.6 + P_(-40, 0, 80) * 0.4, -55, 9, 3.9, 34, 11); k(25.0, mid * 0.6 + P_(-40, 0, 90) * 0.4, -66, 9, 4.0, 34, 11)
-        _cam = path(K_)
-    v = _cam(t); c, az, el, d, lens, f = v[:3], math.radians(v[3]), math.radians(v[4]), v[5], v[6], v[7]
-    T = t - B2; w = soft((T - 0.45) / 0.45) * (1 - soft((T - 1.5) / 0.9))      # the eye follows the dart from where bu1b left it to the rail
-    if w > 0: u = soft((T - 0.5) / 2.0); q = C1 * (1 - u) + P_(120, 20, 60) * u + V3(0, -0.4, 0.4) * u * (1 - u); c = c * (1 - w) + q * w
-    p = c + d * V3(math.cos(az) * math.cos(el), math.sin(az) * math.cos(el), math.sin(el)); a = np.r_[p, c, lens, f, c]; a[2] += quake(t, HIT, 0.004, 0.45)[2]; return a
 
 
 def dust(floor, hit):
@@ -283,7 +284,10 @@ ON_PLATE = ("plate", "box", "computer", "control", "driver", "receiver", "box li
 AWAY = (0.0, -0.55, 0.45)                                            # while the electronics go in, the mechanism waits there (m, its own metres), out of the way of the eye
 
 
-def aside(t): return soft((t - B2 - 11.45) / 0.75) * (1 - soft((t - B2 - 15.45) / 0.65))
+BACK = at(44)                                                       # it is back on its plate: a clunk
+def aside(t):
+    """where the mechanism is, out of its place (m): first straight up, then away; back the same way"""
+    u = soft((t - at(35.95)) / 0.70) * (1 - rush((t - BACK + 0.62) / 0.62)); return Vector((AWAY[0] * u, AWAY[1] * u ** 2.2, AWAY[2] * (1 - (1 - u) ** 1.6)))
 
 
 def dimmer(fr):
@@ -310,7 +314,7 @@ def height(t):
 
 def lifted(t0):
     """take() of film_build, and on top of it: the mechanism and the dart go out of the way for the electronics and come back"""
-    O2.SOLAR = True                                                    # solar cells on the deck from bu2b on: the rover comes into sight only later, nobody sees them appear
+    O2.SOLAR = True                                                    # solar cells on the deck from the build on: the rover comes into sight only at its end, nobody sees them appear
     fr = take(t0, sys.modules[__name__]); size = bpy.data.objects["size"]; up_ = []
     def lifter(name, parent):
         e = bpy.data.objects.new(name, None); bpy.context.scene.collection.objects.link(e); e.parent = parent; up_.append(e); return e
@@ -328,15 +332,19 @@ def lifted(t0):
         key.data.energy = KEY * SZ ** 2 * soft((t - B2 - 0.2) / 2.0) + 1e-4; rim2.data.energy *= 2.0
         for o in (key, rim2): o.hide_render = o.data.energy < 0.002
     def both(i):
-        t = t0 + i / FPS; h = 0.25 / FPS; at = lambda q: Matrix.Translation(Vector(AWAY) * aside(q))
+        t = t0 + i / FPS; h = 0.25 / FPS; at = lambda q: Matrix.Translation(aside(q))
         for e in up_: move(e, i, at(t - h), at(t + h), at(t))
         fr(i); dim_(t); light(t)
     both.marks, both.PL, both.PD = fr.marks, fr.PL, fr.PD; return both
 
 
-@shot("bu2b_launcher", spp=8, noise=0.1)                                # no quick=: parts and eye are keyed, the renderer blurs them itself
-def bu2b_launcher(o): return lifted(B2)
+@shot("bu1c_dart", spp=8, noise=0.1)                                    # no quick=: parts and eye are keyed, the renderer blurs them itself
+def bu1c_dart(o): return lifted(B1)
 
 
-@shot("bu3b_drop", spp=10, noise=0.1)
-def bu3b_drop(o): return lifted(B3)
+@shot("bu2c_launcher", spp=8, noise=0.1)
+def bu2c_launcher(o): return lifted(B2)
+
+
+@shot("bu3c_drop", spp=10, noise=0.1)
+def bu3c_drop(o): return lifted(B3)

@@ -4,54 +4,36 @@ Say it in your own words, this is only a draft that fits the pictures. Where not
 
 | Start | Until | You say |
 |---|---|---|
-| 0:00.9 | 0:04.7 | Mars, 2004. A robot called Spirit opens its eyes. |
-| 0:07.3 | 0:11.7 | Years of work, all to drive around on another planet. |
-| 0:13.2 | 0:16.0 | About a billion dollars, for two rovers. |
-| 0:16.4 | 0:19.4 | It was built to last three months. |
-| 0:21.4 | 0:24.4 | Five years later, it was still going. |
-| 0:26.6 | 0:29.0 | Then it drove into soft sand. |
-| 0:32.8 | 0:35.0 | NASA tried for months. |
-| 0:36.0 | 0:38.0 | It moved thirty four centimetres. |
-| 0:38.1 | 0:42.0 | Then winter came, and its panels couldn't face the sun. |
-| 0:49.6 | 0:54.1 | It's still up there. Nobody could go and pull it out. |
-| 0:55.0 | 0:58.0 | So how do you pull yourself out? |
-| 1:00.9 | 1:03.4 | Well, sailors have a trick. |
-| 1:08.6 | 1:12.4 | Anchor out ahead, pull yourself along. It's called kedging. |
-| 1:16.6 | 1:19.6 | Does it work on land? |
-| 1:21.7 | 1:23.0 | Works on land too. |
-| 1:23.1 | 1:24.2 | Mostly. |
-| 1:24.2 | 1:26.0 | Now try the Moon. |
-| 1:56.6 | 2:00.3 | That anchor's coming back. In an hour forty eight. |
-| 2:00.8 | 2:04.5 | In real life, nobody's up there to throw it. |
-| 2:04.5 | 2:09.2 | So we designed one that throws itself. This is the dart. |
-| 2:09.4 | 2:13.0 | Batteries, and a board that looks after them. |
-| 2:13.5 | 2:20.5 | The brain, a sensor that feels when a drill gets stuck, and a camera with live video. |
-| 2:21.9 | 2:27.5 | Motors for the drills, the arms, and the leg that flips it over. |
-| 2:29.9 | 2:34.2 | And this sensor knows which way is up, however it lands. |
-| 2:36.4 | 2:38.6 | This is the launcher. |
-| 2:39.2 | 2:41.4 | Springs throw the dart. |
-| 2:42.4 | 2:46.5 | One motor pulls them back and winds in the rope. |
-| 2:46.8 | 2:51.0 | The main computer runs everything and gets the dart's video. |
-| 2:51.2 | 2:53.4 | Its own camera looks ahead. |
-| 2:56.1 | 2:58.5 | GrappStar. |
-| 3:01.9 | 3:06.9 | First it has to work here. So, the rover's stuck. |
-| 3:07.9 | 3:16.1 | It'll scan the ground ahead. Rocks are bad, soft soil is good, and it'll pick the best spot itself. |
-| 3:18.8 | 3:23.6 | The springs pack the energy of a cricket ball at fifty k's. |
-| 3:24.5 | 3:27.3 | And off it goes. |
-| 3:28.1 | 3:33.9 | The rover can't see everything, so the dart will look too. Uh oh, a rock. |
-| 3:34.7 | 3:42.3 | So the rope will slow it down in little tugs, and it'll land short, in the soft spot. |
-| 3:46.5 | 3:49.5 | Then the leg just flips it over. |
-| 3:52.1 | 3:59.1 | Now the important bit. The arms push down, it stands up on its drills, and they bite. |
-| 3:59.9 | 4:05.3 | The rope will give little tugs to help them settle in. |
-| 4:06.1 | 4:11.1 | That's the best case. It'll usually stop earlier. We test that next. |
-| 4:12.1 | 4:20.1 | If it holds, it's an anchor. The wheels do most, the rope helps, and the rover climbs out. |
-| 4:21.9 | 4:26.1 | Then the drills turn backwards and it lets go. |
-| 4:27.9 | 4:32.3 | Then it's reeled back in, ready for the next go. |
-| 4:33.6 | 4:38.2 | Now the same thing on Mars. Same springs, same dart. |
-| 4:38.8 | 4:44.4 | With about a third of the gravity, it could fly up to fourteen metres. |
-| 4:47.8 | 4:53.8 | And on the Moon, with one sixth of the gravity, up to thirty two metres. |
-| 5:09.6 | 5:14.2 | Just a small prototype, still being built. Nothing's been fired yet. |
-| 5:14.4 | 5:16.8 | It's far too weak for Spirit. |
-| 5:17.2 | 5:19.4 | Bigger rovers need bigger anchors. |
-| 5:19.6 | 5:22.8 | Next up, we try it for real. |
-| 5:34.8 | 5:39.4 | Thanks for watching. |
+| 0:00.2 | 0:01.6 | Years of work. |
+| 0:01.8 | 0:04.7 | About a billion dollars, for two rovers. |
+| 0:06.5 | 0:11.3 | Mars, 2004. A robot called Spirit opens its eyes. |
+| 0:11.8 | 0:14.4 | It was built to last three months. |
+| 0:14.5 | 0:17.2 | Five years later, it was still going. |
+| 0:17.9 | 0:20.9 | Then it drove into soft sand. |
+| 0:21.4 | 0:23.3 | NASA tried for months. |
+| 0:23.6 | 0:25.9 | It moved thirty four centimetres. |
+| 0:26.8 | 0:28.4 | It's still up there. |
+| 0:28.4 | 0:31.1 | So how do you pull yourself out? |
+| 0:34.1 | 0:36.6 | Sailors have a trick. |
+| 0:41.9 | 0:45.6 | Anchor out ahead, pull yourself along. It's called kedging. |
+| 0:49.9 | 0:52.9 | Does it work on land? |
+| 0:56.4 | 0:57.5 | Mostly. |
+| 0:57.9 | 0:59.2 | Now to the Moon. |
+| 1:26.0 | 1:30.0 | In real life, nobody's there to throw it anyways... |
+| 2:19.7 | 2:22.8 | GrappStar. |
+| 2:26.5 | 2:31.5 | First it has to work here. The rover is stuck. |
+| 2:32.5 | 2:40.7 | It'll scan the ground ahead. |
+| 2:49.1 | 2:51.9 | And off it goes. |
+| 2:52.7 | 2:58.5 | The rover can't see everything, so the dart will look too. |
+| 2:59.3 | 3:06.9 | So the rope will slow it down in little tugs. |
+| 3:10.6 | 3:15.0 | Then the leg tips it over, and the arms roll it upright. |
+| 3:16.7 | 3:23.7 | The arms push down, it stands up on its drills, and they bite. |
+| 3:24.5 | 3:29.9 | The rope will give little tugs to help them settle in. |
+| 3:55.4 | 3:57.5 | Ready for the next go. |
+| 3:58.2 | 4:02.8 | Now to Mars. |
+| 4:03.4 | 4:09.0 | With about a third of the gravity, it could fly up to fourteen metres. |
+| 4:12.4 | 4:18.4 | And on the Moon, with one sixth of the gravity, up to thirty two metres. |
+| 4:40.0 | 4:42.4 | It's far too weak for Spirit. |
+| 4:42.8 | 4:45.0 | Bigger rovers need bigger anchors. |
+| 4:48.9 | 4:51.6 | It could do more than get unstuck. |
+| 4:51.6 | 4:55.6 | Down into craters, up hills, or pull out a friend. |

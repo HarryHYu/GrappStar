@@ -170,8 +170,8 @@ def stills(out):
         cam = E.camera(cam_at, to, lens); cam.data.clip_start = 0.005; bpy.context.scene.camera = cam
         bpy.context.scene.render.filepath = os.path.join(out, name); bpy.ops.render.render(write_still=True)
     scene((0.21, 0.095, 0.060), (-0.004, 0.0, -0.004), 75, "still_brio.png", "brio")
-    scene((0.205, -0.105, -0.030), (0.094, 0.122, -0.155), 62, "still_rc832.png", "rc")
-    scene((0.56, 0.36, 0.20), (0.000, 0.050, -0.075), 58, "still_gear.png", "all")
+    scene((0.305, -0.200, 0.010), (0.096, 0.130, -0.122), 56, "still_rc832.png", "rc")
+    scene((0.80, 0.66, 0.30), (-0.015, 0.045, -0.035), 62, "still_gear.png", "all")
     from PIL import Image
     for n in ("still_brio", "still_rc832", "still_gear"):
         Image.open(os.path.join(out, n + ".png")).convert("RGB").save(os.path.join(out, n + ".jpg"), quality=92); os.remove(os.path.join(out, n + ".png"))

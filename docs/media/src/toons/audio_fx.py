@@ -40,6 +40,11 @@ def in_helmet(x):
     return y + 0.35 * conv(y, VISOR)
 
 
+def light_helmet(x):
+    """the same bowl, but most of the sound comes straight: real voices sounded like a robot through the whole bowl"""
+    y = in_helmet(x); q = lambda z: z / (np.sqrt((z ** 2).mean()) + 1e-12); return .7 * q(lp(x, 7000)) + .3 * q(y)
+
+
 # ------------------------------------------------------------------------------------------------ places that go on
 @fx(-31, 8.0)
 def wind_mars(sec, v, r, cold=0.0):
@@ -288,6 +293,21 @@ def click(sec, v, r, size=2):
     A = {1: (0.040, 0.025, 0.004), 2: (0.090, 0.050, 0.006), 3: (0.170, 0.100, 0.008)}[size]; B = {1: PLAST(0.14, 0.05, 0.003, 18), 2: WOOD(0.16, 0.11, 0.007), 3: WOOD(0.26, 0.22, 0.010, 24)}[size]; y, t0 = L.click(A, "PPA-CF", B, r, hard=1.25, loose=0.02); y /= np.abs(y).max(); low, t = T(0.16); k = tone({1: 330, 2: 190, 3: 98}[size] * (1 + 0.6 * np.exp(-t / 0.010))) * np.exp(-t / {1: 0.014, 2: 0.026, 3: 0.050}[size]) * np.minimum(1, t / 0.0015); add(y, t0, k, {1: 0.35, 2: 0.55, 3: 0.95}[size]); return L.place(y, 0), t0
 
 
+@fx(-12)
+def snap(sec, v, r):
+    """a steel letter locks into its place: short and dry, all of it above the bass and gone after a twentieth of a second, so that the beat of the song stays free"""
+    n, t = T(0.07); a = hp(r.standard_normal(n), 2600) * np.exp(-t / 0.0045); b = hp(lp(r.standard_normal(n), 2600), 750) * np.exp(-t / 0.010); c = tone(1850 * (1 + 0.5 * np.exp(-t / 0.003))) * np.exp(-t / 0.007)
+    y = hp(one((a, 0, 1.0), (b, 0, 0.55), (c, 0, 0.45)), 600); return soft_ends(wide(y, y), 0.0002, 0.02), 0.0
+
+
+@fx(-16)
+def crunch(sec, v, r):
+    """the letters bite into the ground: grit and small stones only, no boom; the hit itself is the drop of the song"""
+    n, t = T(0.42)
+    def side(r): g = hp(r.standard_normal(n), 900) * (r.uniform(0, 1, n) ** 6) * np.exp(-t / 0.085); return hp(lp(one((g, 0, 1.0), (hp(r.standard_normal(n), 1500) * np.exp(-t / 0.022), 0, 0.5)), 9000), 500)
+    return soft_ends(bed(side, n, r), 0.0004, 0.15), 0.0
+
+
 @fx(-6)
 def thunk(sec, v, r):
     """the whole machine lands on the rover: heavy and low, then the wheels rattle and come to rest"""
@@ -520,7 +540,9 @@ def man(sec, v, r, say="hm", helmet=False, long=None, **k):
     """his voice (audio_voice.py): say = which sound. On the Moon it always comes from inside his helmet"""
     import audio_voice as V
     if long: k["sec"] = long
-    x = V.VOICE[say](r, **k); x = in_helmet(np.r_[x, np.zeros(1500)]) if helmet else x; return L.place(x, 0), 0.0
+    x = V.VOICE[say](r, **k); x = (light_helmet if say in ("real", "whistle") else in_helmet)(np.r_[x, np.zeros(1500)]) if helmet else x
+    if say == "hum": e = np.sqrt(np.maximum(smooth(x ** 2, 0.09), 1e-12)); m = np.median(e[e > 0.2 * e.max()]); x = x * (m / np.maximum(e, 0.3 * m)) ** 0.85          # the bowl swallows some notes and lifts others by 10 dB; a tune needs them all
+    return L.place(x, 0), 0.0
 
 
 @fx(-4, inside=True)
@@ -663,3 +685,47 @@ def rubber(sec, v, r):
     """in slow motion the sledge meets its rubber stop: a dull knock without an edge, then the empty springs swing out, slower and slower"""
     n, t = T(0.9); w = 1 + 0.05 * np.exp(-t / 0.3) * np.sin(2 * np.pi * 13 * t); y = sum(tone(f * w) * a * np.exp(-t / d) for f, a, d in ((410, 1, 0.26), (655, 0.8, 0.22), (1090, 0.6, 0.17), (1710, 0.35, 0.11))) * (0.6 + 0.4 * np.cos(2 * np.pi * 13 * t)) * np.minimum(1, t / 0.006)
     return soft_ends(L.place(one((thump(118, 0.16, r, 0.3), 0, 1.0), (lp(knock(0.0045, WOOD(0.42, 0.10, 0.010, 24), r), 1400), 0, 0.7), (y, 0.004, 0.42)), 0), 0.0003, 0.2), 0.0
+
+
+@fx(-17)
+def loose(sec, v, r):
+    """the nose of the dart goes into loose soil on a slope: a short soft thump without a hop, crumbs jump up and trickle down for a third of a second"""
+    n, t = T(0.42); s = L.soil(1500 * np.exp(-t / 0.10) * np.minimum(1, t / 0.006), r, 0.25).mean(1); g = tvnoise(n, r, lambda F, q: hump(F, 620, 9, 9)) * np.exp(-t / 0.060) * np.minimum(1, t / 0.002); f = 128 + 50 * np.exp(-t / 0.02); w = (tone(f) + 0.5 * tone(1.9 * f) + 0.25 * tone(3.1 * f)) * np.exp(-t / 0.075) * np.minimum(1, t / 0.0015)
+    x = one((w, 0, 1.0), (g, 0, 0.75), (s, 0.004, 0.40)); return soft_ends(L.place(np.tanh(2.2 * x), 0), 0.0003, 0.12), 0.0          # rounded: full, without a sharp top
+
+
+# ------------------------------------------------------------------------------------------------ fourth version: the calculated tumble, the anchor from the right
+@fx(-10)
+def tumble(sec, v, r, slap=0.0):
+    """the dart knocks on loose soil as it tumbles: a dull hollow plastic body, a little soil under it, every time a little different. slap: its tail smacks flat on the ground"""
+    n, t = T(0.34); a, b = r.uniform(0.120, 0.155), r.uniform(0.045, 0.060); p = r.uniform(0.86, 1.18); f0 = 138 * p * (1 + 0.45 * np.exp(-t / 0.012)); w = (tone(f0) + 0.45 * tone(2.3 * f0) + 0.22 * tone(3.7 * f0)) * np.exp(-t / (0.036 + 0.022 * slap)) * np.minimum(1, t / 0.0012)
+    k = lp(knock(r.uniform(0.0016, 0.0030), PLAST(round(a, 3), round(b, 3), 0.003, 20, 0.10), r), 3400); g = tvnoise(n, r, lambda F, q: hump(F, 900 * p, 8, 9)) * np.exp(-t / 0.030) * np.minimum(1, t / 0.0015); s = L.soil(1300 * np.exp(-t / 0.06), r, 0.2).mean(1); y = one((w, 0, 1.0), (k, 0, 0.75), (g, 0, 0.45 + 0.35 * slap), (s, 0.006, 0.22))
+    if slap: y = one((y, 0, 1.0), (tvnoise(n, r, lambda F, q: hump(F, 1500, 9, 9)) * np.exp(-t / 0.016), 0, 0.55 * slap))
+    return soft_ends(L.place(np.tanh(1.8 * y), r.uniform(-0.15, 0.15)), 0.0002, 0.10), 0.0
+
+
+@fx(-25, 1.4)
+def rock(sec, v, r):
+    """it lies on its side and rocks to and fro, each time slower, lower and softer: a small round funny tone"""
+    n, t = T(sec); u = t / sec; ph = 2 * np.pi * np.cumsum(3.6 - 1.7 * u) / SR; sw = np.sin(ph); f = 330 * 2 ** (-0.95 * u) * (1 + 0.13 * sw); y = (tone(f) + 0.38 * tone(2 * f) + 0.20 * tone(3 * f)) * (0.25 + 0.75 * np.abs(sw)) * (1 - 0.65 * u); return soft_ends(L.place(y, 0.25 * sw), 0.03, 0.15), 0.0
+
+
+@fx(-17)
+def skip(sec, v, r):
+    """the nose knocks on dry ground and jumps off again: a short full knock, a handful of dry crumbs sprays up and patters down, nothing scrapes"""
+    n, t = T(0.40); f0 = 150 + 70 * np.exp(-t / 0.014); w = (tone(f0) + 0.5 * tone(2.1 * f0) + 0.25 * tone(3.4 * f0)) * np.exp(-t / 0.055) * np.minimum(1, t / 0.0012); k = lp(knock(0.0022, PLAST(0.141, 0.052, 0.003, 20, 0.12), r), 3600); g = tvnoise(n, r, lambda F, q: hump(F, 800, 8, 9)) * np.exp(-t / 0.035) * np.minimum(1, t / 0.0015); x = np.tanh(2.2 * one((w, 0, 1.0), (k, 0, 0.6), (g, 0, 0.5))); c, at = np.zeros(n), 0.03
+    while at < 0.30: z = tvnoise(240, r, lambda F, q: hump(F, r.uniform(1800, 4200), 7, 7)) * np.exp(-np.arange(240) / 45.0); add(c, at, z / np.abs(z).max(), r.uniform(0.3, 1) * np.exp(-at / 0.13)); at += r.uniform(0.004, 0.016)
+    return soft_ends(L.place(one((x, 0, 1.0), (c, 0, 0.30)), 0), 0.0003, 0.12), 0.0
+
+
+@fx(-20, 0.55, True)
+def coming(sec, v, r):
+    """slow motion: the heavy anchor comes nearer. A dull, deep, slowed-down whoosh that grows until it is there. In his head, like the other sounds of the Moon"""
+    n, t = T(sec); u = t / sec; e = (0.10 + 0.90 * u ** 2.0) * (0.80 + 0.20 * np.sin(2 * np.pi * np.cumsum(5 + 9 * u) / SR)); x = tvnoise(n, r, lambda F, q: hump(F, 210 * 2 ** (1.7 * np.minimum(q / sec, 1) ** 1.5), 8, 9)) * e; return soft_ends(L.place(x + 0.25 * np.abs(x).max() * tone(75 * 2 ** (0.8 * u)) * e, 0), 0.06, 0.006), 0.0
+
+
+@fx(-5, inside=True)
+def clonk(sec, v, r):
+    """a cast iron anchor on a helmet: hard, metal, unmistakable. CLONK, and a short ring; the bowl round his ears answers"""
+    n, t = T(0.75); i = body([523, 1187, 1874, 2790, 3960, 5210], [0.26, 0.21, 0.15, 0.11, 0.07, 0.045], [1, 0.95, 0.75, 0.55, 0.40, 0.25]); i = i * np.minimum(1, np.arange(len(i)) / 12); k = L.knock(0.0007, VISOR, r, 0.2); h = tone(300 + 190 * np.exp(-t / 0.008)) * np.exp(-t / 0.060)
+    y = one((i, 0, 1.0), (hp(k, 250), 0, 0.85), (h, 0, 0.70), (hp(r.standard_normal(480), 1500) * np.exp(-np.arange(480) / 60.0), 0, 0.45)); return soft_ends(L.place(np.tanh(2.6 * y / np.abs(y).max()), 0), 0.0001, 0.2), 0.0

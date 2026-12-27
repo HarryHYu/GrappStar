@@ -1,7 +1,7 @@
 """What is written and drawn on ea4b_flight and ea5b_flip. Needs no Blender. Every ring, dot and line sits on a point of the scene (fr.marks of film_pulse.py), so all of it can be changed without rendering again."""
 import json, math, os
 import numpy as np
-from PIL import Image, ImageDraw, ImageFilter
+from PIL import Image, ImageChops, ImageDraw, ImageFilter
 import over_flight as OF
 from over_flight import text, soft, pop, bend, raw, torn, font, SUN, MINT, LINE, BOX
 HERE = os.path.dirname(os.path.abspath(__file__)); SHOTS = ["ea4b_flight", "ea5b_flip"]
@@ -23,6 +23,7 @@ def dim(L, a): return L if a >= 1 else (L.putalpha(L.getchannel("A").point(lambd
 
 def planned(im, x, y, a):
     """the word planned in a thin frame; x, y: left end of its foot line (parts of the picture)"""
+    return im                                                       # the student took all these tags out (27 Dec)
     if a <= 0: return im
     W, H = im.size; k = H / 1080; L, d = layer(im); f = font(34 * k, False); b = d.textbbox((x * W, y * H), "planned", font=f, anchor="ls"); p = 11 * k; d.rounded_rectangle((b[0] - p, b[1] - p, b[2] + p, b[3] + p), 9 * k, fill=(14, 16, 18, 90), outline=(255, 255, 255, 191), width=max(1, round(2 * k))); d.text((x * W, y * H), "planned", font=f, anchor="ls", fill=(255, 255, 255, 191)); return lay(im, dim(L, a))
 
@@ -84,6 +85,9 @@ def on_map(p, W, H, box, t):
     X0 = -5.45 + 1.9 * soft((t - 3.9) / 1.8); s = (box[3] - box[1]) * H * 0.93 / (1.5 - X0); return (box[0] + box[2]) / 2 * W - (p[1] - 0.05) * s, box[3] * H - (box[3] - box[1]) * H * 0.035 - (p[0] - X0) * s
 
 
+def noted(x, y): return x < 0.40 and 0.905 < y < 0.990                 # here join.py writes its small note: no marks under it
+
+
 def sees(t, im, marks):
     W, H = im.size; k = H / 1080; s = t - CUT1; im = raw(im, t)
     if s < 0.29:                                                         # the camera switches itself on: a bright line opens
@@ -94,7 +98,7 @@ def sees(t, im, marks):
     for key, (x, y, z) in marks.items():
         if key[0] == "R": continue
         g = P[int(key)]; a = t - g["s"]; x, y = bend(x, y, W, H)
-        if a < 0 or not (0 < x < 0.72 and 0 < y < 1) or z <= 0: continue
+        if a < 0 or not (0 < x < 0.72 and 0 < y < 1) or z <= 0 or noted(x, y): continue
         c = SUN if g["kind"] == "stone" else MINT; X, Y = x * W, y * H; r = (11 + 34 * (1 - soft(a / 0.16))) * k; al = int(255 * min(1, a / 0.06) * (1 - 0.55 * bad)); d.ellipse((X - r - 2 * k, Y - r - 2 * k, X + r + 2 * k, Y + r + 2 * k), outline=(10, 14, 16, int(al * 0.55)), width=w(7)); d.ellipse((X - r, Y - r, X + r, Y + r), outline=(*c, al), width=w(3.5)); q = 3.6 * k; d.ellipse((X - q, Y - q, X + q, Y + q), fill=(*c, al))
     R = [bend(marks[f"R0_{j}"][0], marks[f"R0_{j}"][1], W, H) for j in range(36) if f"R0_{j}" in marks]; a = soft((t - 4.0) / 0.2)      # where it is going to land
     if a > 0 and len(R) == 36:
@@ -116,14 +120,30 @@ def sees(t, im, marks):
     if B[2] > B[0]: L.paste(Image.alpha_composite(L.crop(B), G.crop(B)), B[:2])
     for g in P:
         a = (t - g["s"] - 0.14) / 0.38
-        if 0 < a < 1 and o > 0.3: x0, y0 = bend(*g["from"], W, H); x1, y1 = on_map(g["p"], W, H, box, t); c = SUN if g["kind"] == "stone" else MINT; f = lambda u: (lambda v: (x0 * W + (x1 - x0 * W) * v, y0 * H + (y1 - y0 * H) * v - 70 * k * math.sin(math.pi * v)))(soft(u)); d.line([f(max(0, a - 0.16 + 0.04 * j)) for j in range(5)], fill=(*c, 120), width=w(3)); x, y = f(a); r = 5.5 * k; d.ellipse((x - r, y - r, x + r, y + r), fill=(*c, 255))
-    im = lay(im, L); a = soft((t - SEEN) / 0.1)
+        if 0 < a < 1 and o > 0.3: x0, y0 = bend(*g["from"], W, H); x1, y1 = on_map(g["p"], W, H, box, t); c = SUN if g["kind"] == "stone" else MINT; f = lambda u: (lambda v: (x0 * W + (x1 - x0 * W) * v, y0 * H + (y1 - y0 * H) * v - 70 * k * math.sin(math.pi * v)))(soft(u)); d.line([f(max(0, a - 0.16 + 0.04 * j)) for j in range(5)], fill=(*c, 120), width=w(3)) if not noted(f(max(0, a - 0.16))[0] / W, f(max(0, a - 0.16))[1] / H) else None; x, y = f(a); r = 5.5 * k; d.ellipse((x - r, y - r, x + r, y + r), fill=(*c, 0 if noted(x / W, y / H) else 255))
+    o = soft((t - 3.40) / 0.2) * (1 - soft((t - SEEN + 0.12) / 0.1)); im = planned(text(lay(im, L), 0.045, 0.150, "The dart's own camera", 72, o), 0.045 + width("The dart's own camera", 72) + 0.022, 0.145, o); a = soft((t - SEEN) / 0.1)
     if a > 0:                                                             # red edge, and the words
-        L, d = layer(im); d.rectangle((0, 0, W - 1, H - 1), outline=(*RED, int(255 * (0.35 + 0.5 * beat) * a)), width=w(16)); im = lay(im, L); z = 1 + 0.35 * (1 - pop((t - SEEN) / 0.3)); im = planned(text(im, 0.045, 0.185, "A hidden stone!", 104 * z, a), 0.055, 0.250, a)
+        L, d = layer(im); d.rectangle((0, 0, W - 1, H - 1), outline=(*RED, int(255 * (0.35 + 0.5 * beat) * a)), width=w(16)); im = lay(im, L); z = 1 + 0.35 * (1 - pop((t - SEEN) / 0.3)); b = soft((t - SEEN - 0.45) / 0.2); w = "Hidden from the rover by a hump."; im = planned(text(im, 0.045, 0.185, "A stone! Too hard.", 104 * z, a), 0.055, 0.330, a); im = text(im, 0.047, 0.258, w, 54, b)
     return im
 
 
 # ------------------------------------------------------------------ 3 and 4: from the side
+PUFF = 15.42                                                       # the nose meets the slope (HITS in film_pulse.py)
+
+
+def haze(t, im, M):
+    """dry dust where the dart goes in: rises at once, about as high as the dart and twice as wide, thins out, gone at the end of the shot. After three pictures the dart is clear in front of it"""
+    a = (t - PUFF) / 0.54
+    if not 0 < a < 1 or "D0_0" not in M: return im
+    W, H = im.size; k = H / 1080; P = lambda j: np.array([(M[f"D{j}_{q}"][0] * W, M[f"D{j}_{q}"][1] * H) for q in range(10)]); n0, n2 = P(0).mean(0), P(2).mean(0); c = n0 * 0.78 + n2 * 0.22; r = np.random.default_rng(8); go = 1 - (1 - min(a / 0.42, 1.0)) ** 2.2; up = go + 0.10 * a
+    x0, y0, x1, y1 = [int(v) for v in (max(c[0] - 320 * k, 0), max(c[1] - 330 * k, 0), min(c[0] + 320 * k, W), min(c[1] + 90 * k, H))]; m = Image.new("L", (x1 - x0, y1 - y0), 0); lit = Image.new("L", m.size, 0)
+    for i in range(46):                                               # soft balls, higher in the middle than at the sides
+        f = r.uniform(-1, 1); s = k * (9 + 36 * go) * r.uniform(0.6, 1.25); x, y = c[0] - x0 + f * 165 * k * go, c[1] - y0 + 10 * k - r.uniform(0.0, 1.0) * (1 - 0.72 * f * f) * 185 * k * up; b = Image.new("L", m.size, 0); ImageDraw.Draw(b).ellipse((x - s, y - 0.85 * s, x + s, y + 0.85 * s), fill=int(r.uniform(90, 185))); b = b.filter(ImageFilter.GaussianBlur(0.80 * s)); m = ImageChops.screen(m, b); lit = ImageChops.screen(lit, ImageChops.offset(b, int(-0.35 * s), int(-0.40 * s)))
+    g = np.asarray(m, float) / 255; l = np.asarray(lit, float) / 255; n = np.asarray(Image.fromarray(np.uint8(r.uniform(0, 255, (12, 17)))).resize(m.size, Image.BICUBIC), float) / 255; g = g * (0.62 + 0.55 * n) * 0.88 * min(1.0, a / 0.07) * (1 - soft((a - 0.16) / 0.84)) ** 1.25
+    d = Image.new("L", im.size, 0); ImageDraw.Draw(d).polygon(hull([tuple(p) for p in np.vstack([P(0), P(1), P(2)])]), fill=255); d = np.asarray(d.filter(ImageFilter.GaussianBlur(3 * k)).crop((x0, y0, x1, y1)), float) / 255; g = np.clip(g * (1 - d * (0.35 + 0.45 * soft((a - 0.08) / 0.2))), 0, 1)[..., None]
+    col = np.array([176, 146, 112.0]) + (np.array([238, 214, 178.0]) - [176, 146, 112]) * np.clip(1.25 * l - 0.15, 0, 1)[..., None]; im = im.convert("RGB"); B = np.asarray(im.crop((x0, y0, x1, y1)), float); im.paste(Image.fromarray(np.uint8(B * (1 - g) + col * g)), (x0, y0)); return im
+
+
 def pulls(t, im, M):
     W, H = im.size; k = H / 1080; D = data(); at = lambda q: (M[q][0] * W, M[q][1] * H); L, d = layer(im); n = sum(t >= h for h in HIT); now = D["clock"][min(int(round(t * 24)), len(D["clock"]) - 1)]; T = D["T"]; a0 = soft((t - 7.15) / 0.3); ok = lambda q: q in M and M[q][2] > 0.05
     ring = lambda j: [at(f"R{j}_{q}") for q in range(36) if ok(f"R{j}_{q}")]; way = lambda j, t0: [at(f"W{j}_{q}") for q in range(97) if q / 96 * T[j] >= t0 and ok(f"W{j}_{q}")]; fade = 1 - soft((t - 14.6) / 0.8)
@@ -150,10 +170,10 @@ def pulls(t, im, M):
 
 
 def brake(u): return 1 - (1 - min(max(u, 0), 1)) ** 2
-def ea4b_flight(t, im, marks): t += 1e-6; return feels(t, im, marks) if t < CUT1 else sees(t, im, marks) if t < CUT2 else pulls(t, im, marks)
+def ea4b_flight(t, im, marks): t += 1e-6; return feels(t, im, marks) if t < CUT1 else sees(t, im, marks) if t < CUT2 else haze(t, pulls(t, im, marks), marks)
 def got_up(im, a):
     """goes on over the cut into ea6, so that there is time to read it"""
-    return text(text(im, 0.5, 0.835, "1,409 of 1,410 simulated landings got up again.", 58, a, "ms"), 0.5, 0.890, "on flat ground", 38, a, "ms", bold=False)
+    return text(text(im, 0.5, 0.835, "It got up again in 1,409 of 1,410 simulated landings.", 58, a, "ms"), 0.5, 0.890, "on flat ground", 38, a, "ms", bold=False)
 
 
-def ea5b_flip(t, im, marks): return got_up(text(im, 0.5, 0.165, "What if it falls on its back?", 76, soft((t - 0.30) / 0.2) * (1 - soft((t - 2.4) / 0.2)), "ms"), soft((t - 5.90) / 0.2))
+def ea5b_flip(t, im, marks): return got_up(text(im, 0.5, 0.165, "What if it falls on its back?", 76, 1 - soft((t - 2.4) / 0.2), "ms"), soft((t - 6.45) / 0.2))

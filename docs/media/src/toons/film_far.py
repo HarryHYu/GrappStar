@@ -162,7 +162,7 @@ class Machine:
         old = os.environ.get("GS_MISSION"); os.environ["GS_MISSION"] = os.path.join(HERE_, "..", "data", "springs"); G.rope(col=SH.CORD); s.w = SH.World(-66.0, 144.5, SH.GZ - O2.LIFT)
         if old is None: os.environ.pop("GS_MISSION")
         else: os.environ["GS_MISSION"] = old
-        s.e = s.w.m.ev; s.L = D.Launcher(SH.DATA); Watch(s.L.root); s.d = D.Dart(inside=True, wires=True); s.rv = O2.Rover(); s.rv.set(np.array([66.0, -144.5, 4.0]), 0.0); Q.clean_wheels(s.rv); s.y = (s.w.m.dart(s.e["sep"])[1, 3] - 144.5) / 1000
+        s.e = s.w.m.ev; s.L = D.Launcher(SH.DATA); import film_base; film_base.dress(s.L, 4.0); Watch(s.L.root); s.d = D.Dart(inside=True, wires=True); s.rv = O2.Rover(); s.rv.set(np.array([66.0, -144.5, 4.0]), 0.0); Q.clean_wheels(s.rv); s.y = (s.w.m.dart(s.e["sep"])[1, 3] - 144.5) / 1000
     def at(s, m): J = s.w.m.joints(m); J.pop("rover"); s.L.set(J, off=s.w.p((0, 0, 0)))
     def dart(s, m): X = s.w.M(s.w.m.dart(m)); X = Matrix([[float(v) for v in r] for r in X]); X.translation *= 0.001; return X
     def rope(s, m): return SH.D.np.asarray(s.w.p(s.w.m.rope(m))) / 1000.0
@@ -427,7 +427,7 @@ def mo5b_far(o):
         if t > FIRE + 1: him.set(dict(LIE), T(MAN[0], MAN[1], float(grey.z(MAN[0], MAN[1]))) @ R("Z", MAN[2]) @ S(G3_ * BIG))
         else: him.hide()
         if g > 0.02: x, y, _ = seen_now(cam, th.pos(t)); ln.set(cam, (x - 0.075 - 0.075 * up(t, 7.0, 8.6), max(y - 0.20 - 0.05 * up(t, 7.0, 9.5), 0.135)), bm.angle(th.f(t)), 0.066 * g, SKYCOL[MOON])
-        thin("rope", th.rope(t), cam)
+        thin("rope", th.rope(t), cam, 1.8, "#f5b400")                       # golden and as thick as in mo6_whack, which follows directly
     def marks(i):
         t = i / FPS; m = dict(rover=(-0.35, -0.1, 0.0), rovertop=(-0.25, 0, 1.05))
         if FIRE <= t: bows(m, ("earth", "mars", "moon")); metres(m, 32); m["dart"] = tuple(th.pos(t))

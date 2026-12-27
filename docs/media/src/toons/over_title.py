@@ -15,11 +15,10 @@ def font(h):
 def out(u): u = min(max(u, 0.0), 1.0); return 1 - (1 - u) ** 3
 
 
-def glint(im, x, y, r, a):
-    """a small star of light: four points and a soft middle"""
-    q = Image.new("L", im.size, 0); d = ImageDraw.Draw(q); w = r * 0.075
-    d.polygon([(x - r, y), (x, y - w), (x + r, y), (x, y + w)], fill=255); d.polygon([(x, y - r), (x + w, y), (x, y + r), (x - w, y)], fill=255); d.ellipse((x - 2.2 * w, y - 2.2 * w, x + 2.2 * w, y + 2.2 * w), fill=255)
-    q = ImageChops.lighter(q, q.filter(ImageFilter.GaussianBlur(r * 0.16)).point(lambda v: min(255, int(v * 1.6)))).point(lambda v: int(v * a)); return Image.composite(Image.new("RGB", im.size, (255, 255, 255)), im, q)
+def light(im, x, y, w, h, a):
+    """the steel letter in this box lights up for a moment: no star, no rays, only its own steel brighter"""
+    q = Image.new("L", im.size, 0); ImageDraw.Draw(q).rectangle((x, y, x + w, y + h), fill=int(255 * a)); q = q.filter(ImageFilter.GaussianBlur(0.10 * h))
+    return Image.composite(im.point(lambda v: min(255, int(v * 1.9 + (18 if v > 40 else 0)))), im, q)
 
 
 def bu4_title(t, im, m):
@@ -31,7 +30,7 @@ def bu4_title(t, im, m):
         one = Image.new("L", im.size, 0); ImageDraw.Draw(one).text((x, y), w, font=f, fill=255, anchor="ls"); cut = Image.new("L", im.size, 0); ImageDraw.Draw(cut).rectangle((x - 0.004 * H, 0, x + (n + 0.02 * H) * u, H), fill=255); mask.paste(255, (0, 0), Image.composite(one, Image.new("L", im.size, 0), cut))
     im = im.copy()
     dark = mask.filter(ImageFilter.GaussianBlur(0.012 * H)).point(lambda q: min(255, int(q * 1.5))); im = Image.composite(Image.new("RGB", im.size, (4, 5, 7)), im, dark.point(lambda q: int(q * 0.80))); im = Image.composite(Image.new("RGB", im.size, (240, 243, 248)), im, mask)
-    for k in k_:                                                         # the letters on the whole beats lock with a small glint, for two pictures
+    for k in k_:                                                         # each letter lights up as it locks, for three pictures: on the whole beats fully, between them less
         n = int((t - lands(k)) * 24 + 1e-6)
-        if k % 2 == 0 and n < 2: im = glint(im, COL_X * W + 0.47 * CAP * H, (COL_Y + ROW * k + 0.012) * H, (0.060, 0.034)[n] * H, (1.0, 0.7)[n])
+        if n < 3: im = light(im, COL_X * W - 0.004 * H, (COL_Y + ROW * k) * H, AFTER[WORDS[k][0]] * 0.84 * CAP * H + 0.030 * H, CAP * H, (1.0, 0.7, 0.35)[n] * (1.0 if k % 2 == 0 else 0.6))
     return im

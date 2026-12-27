@@ -224,11 +224,11 @@ def en4_anchor(o):
 
 
 # ------------------------------------------------------------------ en4b: the same joke, second version: now before the credits, and the blow is much harder
-B_HIT, B_SEEN = 192 / FPS, 152 / FPS                                 # the hit (no picture stands still); from B_SEEN on the anchor is there, a bright dot low on the right
+B_HIT, B_SEEN = 192 / FPS, 166 / FPS                                 # the hit (no picture stands still); at B_SEEN the front of the anchor comes in at the right edge
 B_OUT, B_ROPE = B_HIT + 9 / FPS, B_HIT + 18 / FPS                     # he is long gone; the rope's end too
 WIDE = ((0.50, -1.78, 0.115), (0.10, 0.0, 0.415), 38)                 # camera from 6 s on: low, so that his head and the anchor stand before the black sky, wide, with room on the right
-FAR = (0.97, -0.50, 12.5)                                            # where the anchor is first seen: across the picture (-1 left edge, 1 right), up (-1 bottom, 1 top), how deep (m). From there ONE straight line into him
-SIZE = 0.58                                                          # the anchor, never scaled: it grows by perspective alone
+FAR = (1.04, 2.05)                                                   # where its front is at B_SEEN: across the picture (-1 left edge, 1 right), how deep (m). From there ONE straight level line into him, nearly across the picture
+SIZE = 0.50                                                          # the anchor, never scaled
 B_CUT = 10.4                                                          # black
 
 
@@ -242,7 +242,7 @@ def flag_kit(root, tilt, wave, t, name="flag"):
     return k
 
 
-@shot("en4b_anchor", spp=12, noise=0.06, quick=[(176, 185, 4), (186, 192, 10), (193, 200, 16), (201, 210, 8)])
+@shot("en4b_anchor", spp=12, noise=0.06, quick=[(166, 185, 4), (186, 192, 10), (193, 200, 16), (201, 210, 8)])
 def en4b_anchor(o):
     G = SHARE; YAW = -66; at0 = (-0.13, 0.0); m = Prints(9, craters=((1.4, 2.0, 0.6, 0.12), (-0.5, 1.5, 0.35, 0.07), (0.05, -0.75, 0.2, 0.035))); z0 = float(m.z(*at0)) - 0.009; m.sole = z0 - 0.0045; root0 = T(*at0, z0) @ R("Z", YAW) @ S(G); fl_, fr_ = (0.03, 0.155, 0.0), (0.03, -0.155, 0.0)
     m.boots = [(*(root0 @ Vector((f[0] + 0.045, f[1] + sg * 0.007, 0)))[:2], math.radians(YAW + sg * 9)) for f, sg in ((fl_, 1), (fr_, -1))]; m.build(); m.rocks(seed=8); fl = ground(m, -1.6, 1.6, -1.6, 1.6); SUN = (-122, 26)
@@ -256,20 +256,21 @@ def en4b_anchor(o):
     FO = Vector((0.24, -0.66, 0)); fz = (float(fl(*(root0 @ FO)[:2])) - root0.translation.z) / G; FO.z = fz; down = path([(-1, 0.32), (0.08, 0.32), (0.28, 0.18), (0.60, 0.22), (0.78, 0.075), (1.08, 0.115), (1.25, 0.0), (12, 0.0)])       # how far the stick still has to go in
     A = dict(fL=fl_, fR=fr_, helmet=True, kL=(1, 0.35, 0), kR=(1, -0.35, 0)); hipL, hipR = (0.03, 0.40, 0.56), (0.03, -0.40, 0.56); akim = dict(L=hipL, R=hipR, eL=(-0.5, 1, 0.1), eR=(-0.5, -1, 0.1))
     keys = Keys([(0.0, dict(hip=(0.0, 0, 0.47), lean=(0, 14, -26), head=(0, 10, -22), gaze=(1, -0.25, -0.15), L=(0.10, 0.46, 0.60), R=(0.24, -0.66, 0.9), brow=-16, lid=0.25, mouth=0.0, eR=(-0.2, -1, -0.4))), (1.27, dict(hip=(0.0, 0, 0.44), lean=(0, 18, -26))), (1.45, dict()), (1.75, dict(hip=(0, 0, 0.495), lean=(0, -3, -14), head=(0, 4, -30), brow=6, lid=0.30, mouth=0.25)), (2.05, akim), (2.30, dict(lean=(0, -6, 0), head=(0, -10, 0), gaze=(1, -0.02, 0.0), lid=0.46, mouth=0.0, brow=8, browz=0.015)), (5.95, dict()),
-        (7.56, dict()), (7.66, dict(gaze=(1, 0.60, -0.02), lid=0.05, brow=16)), (7.80, dict(head=(0, -4, 30), lean=(0, -2, 6), gaze=(1, 0.42, -0.04), wide=1.0, lid=0.0, brow=26, browz=0.04, mouth=0.45)), (B_HIT, dict(head=(0, -6, 34), mouth=1.0, L=(0.20, 0.48, 0.66), R=(0.20, -0.48, 0.66), eL=(0, 1, -0.6), eR=(0, -1, -0.6))),
+        (6.45, dict()), (6.85, dict(head=(0, 2, 0), lid=0.66, mouth=0.10)), (7.30, dict(head=(0, -10, 0), lid=0.46, mouth=0.0)),      # a slow, contented nod
+        (7.62, dict()), (7.71, dict(gaze=(1, 0.60, -0.02), lid=0.05, brow=16)), (7.85, dict(head=(0, -4, 30), lean=(0, -2, 6), gaze=(1, 0.42, -0.04), wide=1.0, lid=0.0, brow=26, browz=0.04, mouth=0.45)), (B_HIT, dict(head=(0, -6, 34), mouth=1.0, L=(0.20, 0.48, 0.66), R=(0.20, -0.48, 0.66), eL=(0, 1, -0.6), eR=(0, -1, -0.6))),
         # the hit: in the belly, from the right. His hips go first; head, arms and legs stay behind, all toward the right: folded round it
         (B_HIT + 1 / FPS, dict(lean=(-30, 8, 4), head=(-28, 10, 20), brow=30, cross=0.14, L=(0.26, 0.66, 0.66), R=(0.34, 0.06, 0.70), fL=(0.04, 0.42, 0.08), fR=(0.04, 0.02, 0.06)), brake),
         (B_HIT + 4 / FPS, dict(lean=(-48, 14, 6), head=(-34, 16, 16), L=(0.24, 0.72, 0.60), R=(0.38, 0.24, 0.66), fL=(0.06, 0.56, 0.22), fR=(0.06, 0.24, 0.16), toe=(45, 40)))], A)
     hum = lambda t: up(t, 2.45, 2.75) * (1 - up(t, 5.85, 6.0)); BEAT = 0.46                 # he rocks his head to the shanty he hums
     # the line of the anchor: straight from far away on the right into his belly, at one speed. After the hit the two of them go on along the same line: toward us and out at the left
-    hipv = Vector((0, 0, 0.55)); P0 = root0 @ hipv; th = math.tan(math.atan(18.0 / WIDE[2])); S0 = W0 + (pf + pr * (FAR[0] * th) + pu * (FAR[1] * th * 9 / 16)) * FAR[2]
+    hipv = Vector((0, 0, 0.55)); P0 = root0 @ hipv; th = math.tan(math.atan(18.0 / WIDE[2]))
     def travel(t): n = max(0.0, (t - B_HIT) * FPS); return 0.19 * n + 0.012 * n * n          # metres gone since the hit
     def off(t): return d_ * travel(t)
     def into(t): return soft((t - B_HIT) * FPS / 2)                  # he folds round it: the anchor sinks into his middle and comes in front of him
     def roll(t): return 24 * soft((t - B_HIT) * FPS / 5)
     def man(t): return T(*(P0 + off(t) + (pf * 0.11 - pr * 0.02) * into(t))) @ turn2(roll(t)) @ R("Z", YAW) @ S(G) @ T(*(-hipv))
     bk = keys(B_HIT); belly = T(*(P0)) @ R("Z", YAW) @ S(G) @ T(*(-hipv)) @ Vector((bk["hip"][0] + 0.02, bk["hip"][1], bk["hip"][2] + 0.14))
-    belly += pr * 0.085 - pf * 0.02; u_ = (S0 - belly).normalized(); H = belly + u_ * 0.02; d_ = (-pr - pf * 0.30 + pu * 0.10).normalized(); V = (S0 - H).length / (B_HIT - B_SEEN)     # u_: back along the way of the anchor; H: where its crown is at the hit
+    belly += pr * 0.085 - pf * 0.02; S0 = W0 + pf * FAR[1] + pr * (FAR[0] * th * FAR[1]) + pu * (belly - W0).dot(pu); u_ = (S0 - belly).normalized(); H = belly + u_ * 0.02; d_ = -u_; V = (S0 - H).length / (B_HIT - B_SEEN)     # u_: back along the way of the anchor; H: where its crown is at the hit
     def helm(t): p = keys(t); return man(t) @ T(*p["hip"]) @ R("Z", p["lean"][2]) @ R("Y", p["lean"][1]) @ R("X", p["lean"][0]) @ T(0, 0, 0.54) @ R("Z", p["head"][2]) @ R("Y", p["head"][1]) @ R("X", p["head"][0]) @ Vector((0, 0, 0.265))
     def low(t): return H + u_ * (V * (B_HIT - t)) if t <= B_HIT else H + off(t)      # the front of the anchor (its crown)
     ay = pf.cross(u_).normalized(); ax = ay.cross(u_); face = Matrix((ax, ay, u_)).transposed().to_4x4() @ R("Z", 28)      # flukes in front, shank and ring behind; the arms face us, and it does not turn
@@ -298,7 +299,7 @@ def en4b_anchor(o):
         else: him.hide()
         tl = max(0.0, t - (B_HIT + 2 / FPS)); q = 34 * soft((t - B_HIT) * FPS / 7) * math.exp(-0.95 * tl); drop("flag"); j = float(down(t)[0]) if t < 2 else 0; tw = 5 * math.sin(t * 11) * (t < 1.3); flag_kit(root0 @ T(FO.x, FO.y, FO.z + j) @ R("Z", -24 + tw), (q * math.cos(2 * math.pi * 1.7 * tl), 0.4 * q * math.sin(2 * math.pi * 2.1 * tl)), min(1.0, q / 16) if q > 0 else (0.25 * (1 - up(t, 1.3, 2.4))), t)
         D = (low(t) - C0).length
-        for k in lit: k["Emission Strength"].default_value = 0.16 * up(t, 6.2, 6.4) + 2.6 * soft((D - 3.0) / 7)        # far away it shines, a bright dot; near it is iron again
+        for k in lit: k["Emission Strength"].default_value = 0.04 * up(t, 6.2, 6.4)        # far away it shines, a bright dot; near it is iron again
         on = B_SEEN - 0.5 / FPS <= t < B_OUT
         if on: moving(an.root, i, anc); an.root.scale = (SIZE,) * 3
         else: an.root.animation_data_clear(); an.root.matrix_basis = T(0, 0, -50)

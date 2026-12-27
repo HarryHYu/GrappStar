@@ -2,7 +2,7 @@
 first three hits, turns slowly, comes nearer, in every second bigger by the same factor, round a bow in front of the eye, and stands dead still on the drop. No other part is there. The clock is that of film_build.py (DROP); film_build.take() builds the scene and draws it.
   python film_rise.py        a table of the way: place and size of the body in the picture, eye, speed (no Blender picture)"""
 from film_build import *
-import film_build as B
+import film_base as B, film_build
 DROP = B.DROP; T0 = DROP - TL.SEC["bu0c_rise"]; SONG = DROP - 4.405; HITS = tuple(SONG + a for a in (0.40, 0.99, 1.71))      # the song begins 4.405 s before its drop; its first three hits
 plan_launcher, body_off, height, bounce, LABELS, DOWN, DART_IN, FALL, HIT = (getattr(B, k) for k in "plan_launcher body_off height bounce LABELS DOWN DART_IN FALL HIT".split())
 LONG = 0.165                                                               # m, the body is about so long (own metres)
@@ -56,9 +56,8 @@ class Alone:
     def __call__(s, t): return s.there, np.zeros(3), 0.0
 
 
-_plan = B.plan_dart
-def plan():
-    P = _plan()
+def plan_dart():
+    P = film_build.plan_dart()
     for q in P: q.cloud = Alone(q.name == "frame")
     return P
 
@@ -79,14 +78,11 @@ def aura(t, dim, ob, rim, key, base=None):
 
 @shot("bu0c_rise", spp=8, noise=0.1)                                       # no quick=: body and eye are keyed, the renderer blurs them itself
 def bu0c_rise(o):
-    B.plan_dart = plan
-    try: fr = take(T0, sys.modules[__name__])
-    finally: B.plan_dart = _plan
-    old = fr.marks; fr.marks = lambda i: {**old(i), "star": tuple(body(T0 + i / FPS)[0])}; return fr
+    fr = take(T0, sys.modules[__name__]); old = fr.marks; fr.marks = lambda i: {**old(i), "star": tuple(body(T0 + i / FPS)[0])}; return fr
 
 
 if __name__ == "__main__":
     print(" t-DROP   size     x      y   | pixels long, eye turns (parts of the width per picture), eye m/s, body m from the eye"); l = None
     for i in range(0, 109, 3):
         t = T0 + i / FPS; m, s, x, y = body(t); a = camera_at(t); p = world(a[:3]); v = np.linalg.norm(world(camera_at(t + 0.01)[:3]) - p) / 0.01 if t < DROP else 0
-        print(f"{t - DROP:7.3f} {s:7.4f} {x:6.3f} {y:6.3f} | {s * 1920:6.0f} {B.turning(camera_at, t):6.3f} {v:6.2f} {np.linalg.norm(m - p):7.2f}   lens {a[6]:5.1f}  body at", np.round(m, 2), "eye", np.round(p, 2))
+        print(f"{t - DROP:7.3f} {s:7.4f} {x:6.3f} {y:6.3f} | {s * 1920:6.0f} {turning(camera_at, t):6.3f} {v:6.2f} {np.linalg.norm(m - p):7.2f}   lens {a[6]:5.1f}  body at", np.round(m, 2), "eye", np.round(p, 2))

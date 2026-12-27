@@ -7,7 +7,7 @@ SCREEN = {"sp2b_made": "Clean room, launch, landing", "sp1b_wake": "Mars, seen t
           "ea3b_shot": "Springs stretch, shot", "ea4b_flight": "Flight, dart camera, rope pulses", "ea5b_flip": "Tumbles on its back, wobbles, gets up", "ea6_drill": "Drilling, seen from the side", "ea7b_pull": "Rope pulls the rover out", "ea8_up": "Drills turn back", "ea9b_home": "Dart comes home",
           "ma1b_mars": "Mars, the Martian", "mo5b_far": "Moon, up to 32 m", "mo6b_whack": "WHACK, he swears at it", "en1_size": "Ruler, then Spirit and the pirate", "en5_uses": "Crater, hill, helping a friend", "en6_wall": "Last brick, then the anchor comes back", "en3_card": "Credits"}
 CHAPTERS = [("sp2b_made", "The rover that got stuck"), ("pi1b_stuck", "How sailors do it"), ("mo1b_noair", "Trying it on the Moon"), ("bu0c_rise", "Inside the dart and the launcher"), ("ea1b_stuck", "One mission, step by step"), ("ma1b_mars", "Mars"), ("mo5b_far", "The Moon"), ("en1_size", "What it is today")]
-CREDITS = ["NASA/JPL/Cornell", "NASA/KSC", "NASA/JPL-Caltech/Cornell University", "NASA/JPL-Caltech", "NASA/JPL/Texas A&M/Cornell", "NASA/JPL/USGS"]
+CREDITS = ["NASA/JPL/Cornell", "NASA/KSC", "NASA/JPL-Caltech/Cornell University", "NASA/JPL-Caltech", "NASA/JPL/Texas A&M/Cornell"]
 
 
 def mmss(t): return "%d:%02d" % (t // 60, t % 60)

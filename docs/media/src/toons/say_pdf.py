@@ -1,12 +1,12 @@
 """The speaking script as a plain A4 PDF with what is on the screen, and the text for YouTube.   python say_pdf.py OUT_FOLDER   (needs node with playwright)"""
 import html, os, subprocess, sys
 import say as S, timeline as TL
-SCREEN = {"sp1_wake": "Mars, seen through Spirit's eye", "sp2_made": "Clean room, launch, landing", "sp3_happy": "Driving around, sunset", "sp4_stuck": "Wheels dig in", "sp5_alone": "34 cm, then winter", "sp6_dark": "Day 2,210, dark", "sp7_still": "Spirit from above, today",
-          "pi1b_stuck": "Pirate blows at his sail", "pi2_throw": "He throws the anchor", "pi3_pull": "He pulls himself along", "ca1_cart": "The cart", "mo1_noair": "No air, helmet on", "mo2_throw": "Moon: he throws the anchor", "mo3b_yank": "He yanks, both fly off",
+SCREEN = {"sp2b_made": "Clean room, launch, landing", "sp1b_wake": "Mars, seen through Spirit's eye", "sp3b_happy": "Driving around, sunset", "sp4b_stuck": "Wheels dig in", "sp5b_alone": "34 cm, its eye closes", "sp7b_still": "Spirit from above, today",
+          "pi1b_stuck": "Pirate blows at his sail", "pi2_throw": "He throws the anchor", "pi3_pull": "He pulls himself along", "ca1_cart": "The cart", "mo1b_noair": "He grabs his helmet", "mo2_throw": "Moon: he throws the anchor", "mo3c_yank": "It slides, he yanks, both fly off",
           "mo4c_orbit": "The anchor goes round the Moon", "mo4_empty": "Empty Moon", "bu0c_rise": "The empty body comes out of the dark", "bu1c_dart": "The dart, part by part, on the beat", "bu2c_launcher": "The launcher, part by part, on the beat", "bu3c_drop": "The launcher lands", "bu4_title": "GRAPPSTAR in steel, then the words", "ea1b_stuck": "Rover digs itself in", "ea2b_scan": "It scans the ground",
           "ea3b_shot": "Springs stretch, shot", "ea4b_flight": "Flight, dart camera, rope pulses", "ea5b_flip": "Tumbles on its back, wobbles, gets up", "ea6_drill": "Drilling, seen from the side", "ea7b_pull": "Rope pulls the rover out", "ea8_up": "Drills turn back", "ea9b_home": "Dart comes home",
-          "ma1b_mars": "Mars, the Martian", "mo5b_far": "Moon, up to 32 m", "mo6_whack": "WHACK", "en1_size": "Ruler, then Spirit and the pirate", "en4b_anchor": "The anchor comes back", "en3_card": "Credits"}
-CHAPTERS = [("sp1_wake", "The rover that got stuck"), ("pi1b_stuck", "How sailors do it"), ("mo1_noair", "Trying it on the Moon"), ("bu0c_rise", "Inside the dart and the launcher"), ("ea1b_stuck", "One mission, step by step"), ("ma1b_mars", "Mars"), ("mo5b_far", "The Moon"), ("en1_size", "What it is today")]
+          "ma1b_mars": "Mars, the Martian", "mo5b_far": "Moon, up to 32 m", "mo6b_whack": "WHACK, he swears at it", "en1_size": "Ruler, then Spirit and the pirate", "en5_uses": "Crater, hill, helping a friend", "en6_wall": "Last brick, then the anchor comes back", "en3_card": "Credits"}
+CHAPTERS = [("sp2b_made", "The rover that got stuck"), ("pi1b_stuck", "How sailors do it"), ("mo1b_noair", "Trying it on the Moon"), ("bu0c_rise", "Inside the dart and the launcher"), ("ea1b_stuck", "One mission, step by step"), ("ma1b_mars", "Mars"), ("mo5b_far", "The Moon"), ("en1_size", "What it is today")]
 CREDITS = ["NASA/JPL/Cornell", "NASA/KSC", "NASA/JPL-Caltech/Cornell University", "NASA/JPL-Caltech", "NASA/JPL/Texas A&M/Cornell", "NASA/JPL/USGS"]
 
 

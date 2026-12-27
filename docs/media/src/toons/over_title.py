@@ -21,7 +21,7 @@ def light(im, x, y, w, h, a):
     return Image.composite(im.point(lambda v: min(255, int(v * 1.9 + (18 if v > 40 else 0)))), im, q)
 
 
-SPOKEN = (10, 11)                                                        # the voice says the name when the last word stands: GRAPP on this beat, STAR on the next (say.py)
+SPOKEN = (10, 12)                                                        # the voice says the name when the last word stands: GRAPP for two beats from here, STAR for two beats from there (say.py)
 def bu4_title(t, im, m):
     W, H = im.size; k_ = [k for k in range(9) if t > lands(k)]
     if not k_: return im
@@ -35,5 +35,5 @@ def bu4_title(t, im, m):
         n = int((t - lands(k)) * 24 + 1e-6)
         if n < 3: im = light(im, COL_X * W - 0.004 * H, (COL_Y + ROW * k) * H, AFTER[WORDS[k][0]] * 0.84 * CAP * H + 0.030 * H, CAP * H, (1.0, 0.7, 0.35)[n] * (1.0 if k % 2 == 0 else 0.6))
         a = t - B * SPOKEN[k > 4] + 0.5 / 24                             # and again while the voice says it: first G R A P P, then S T A R
-        if 0 <= a < 0.9: im = light(im, COL_X * W - 0.004 * H, (COL_Y + ROW * k) * H, AFTER[WORDS[k][0]] * 0.84 * CAP * H + 0.030 * H, CAP * H, 0.9 * 2.718 ** (-a / 0.28))
+        if 0 <= a < 1.4: im = light(im, COL_X * W - 0.004 * H, (COL_Y + ROW * k) * H, AFTER[WORDS[k][0]] * 0.84 * CAP * H + 0.030 * H, CAP * H, 0.9 * 2.718 ** (-a / 0.42))
     return im

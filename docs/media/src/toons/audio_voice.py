@@ -200,19 +200,18 @@ def mumble(r, sec=1.6, mood=0.0, base=165.0):
     pit.append((t, base * (0.72 if mood < 0 else 1.55 if mood > 0 else 0.82))); return say(S, pit, r, effort=.32 + .1 * abs(mood), rough=.30 + .25 * (mood < 0), breath=.13, slur=.016)
 
 
-def hum(r, form="1 2", B=1.3, up=-12, pom=True, stop=None):
-    """he hums our tune, pleased with himself: slides into the notes, takes a breath between the bars, misses a note now and then and mends it, and sings pom pom where a note is left over. stop: something stops him, in the middle of a note"""
+def hum(r, form="1 2", B=1.75, up=-12, stop=None):
+    """he hums our tune, pleased with himself, and hums it right: every note of the melody, in time, in the key of the piano (Harry, 27 Dec: the old one missed a note in every bar on purpose, ran twice as fast as the music and put pom pom between, nobody knew the tune again).
+    He slides a little into every note and takes a breath between the bars. B: seconds a bar. stop: something stops him, in the middle of a note"""
     import audio_tune as M
-    b = [int(q) for q in form.split()]; e = B / 6; Q, t = [], 0.0
+    b = [int(q) for q in form.split()]; e = B / 6; Q = []
     for z, q in enumerate(b):
-        S, pit, u = [], [], 0.0; notes = M.melody(q); wrong = int(r.integers(1, max(2, len(notes) - 1)))
+        S, pit = [], []; notes = M.melody(q)
         for i, (s, note, k) in enumerate(notes):
-            last = i == len(notes) - 1; d = k * e * r.uniform(.94, 1.06) - (.17 if last and k > 1 else 0); f = I.hz(note) * 2 ** (up / 12) * r.uniform(.988, 1.010); off = 2 ** (r.choice([-1.0, .8]) / 12) if i == wrong else 1.0
-            if pom and last and k == 3: S += [("p", .03, .35), ("o", .09, .20), ("m", .13, .9), ("p", .03, .35), ("o", .10, .23), ("m", max(d - .38, .06), .7)]; pit += [(u + .03, f), (u + .24, f * .97), (u + .30, f), (u + d, f * .94)]
-            else: S += [("m", .045, .45), ("m" if r.random() < .6 else "n", max(d - .045, .03), r.uniform(.8, 1.0))]; pit += [(u + .015, f * r.uniform(.92, .97)), (u + .07, f * off), (u + .55 * d, f * (off ** .5)), (u + d - .02, f)]
-            u += d
-        Q.append((t, say(S, pit, r, effort=.30, rough=.16, breath=.13, vib=(5.4, .012), slur=.018, wander=.014, tail=.04), r.uniform(.85, 1.0))); t += B
-        if z < len(b) - 1: Q.append((t - .16, gasp(r, .13), .10))
+            u = s * e; last = i == len(notes) - 1; d = k * e - (.17 if last and z < len(b) - 1 else 0); f = I.hz(note) * 2 ** (up / 12)
+            S += [("m", .05, .30), ("m" if i % 2 else "n", d - .05, r.uniform(.9, 1.0))] + ([("_", .17, 0)] if last and z < len(b) - 1 else []); pit += [(u + .005, f * .972), (u + .05, f), (u + d - .012, f)]
+        Q.append((z * B, say(S, pit, r, effort=.30, rough=.10, breath=.11, vib=(5.2, .007), slur=.018, wander=.003, tail=.04), r.uniform(.93, 1.0)))
+        if z < len(b) - 1: Q.append(((z + 1) * B - .16, gasp(r, .13), .10))
     x = join(*Q); return x if stop is None else cut(x, stop)
 
 

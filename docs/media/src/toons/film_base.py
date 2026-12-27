@@ -140,6 +140,18 @@ def electronics(root):
     return out
 
 
+def dress(L, up=0.0):
+    """for the scenes after the build: puts on the launcher what it carries at the end of bu2c (box with lid is the model's own; main computer, the boards in the box, receiver with its cable,
+    battery with its leads, the thin plate under it all), everything a child of L.root, and takes away the model's three stand-ins so that nothing is there twice. Call it once, after D.Launcher(...)"""
+    for n in REPLACED:
+        o = L.O.pop(n, None)
+        if o: bpy.data.objects.remove(o)
+    out = electronics(L.root)
+    for o in out["receiver"] + out["battery"]: o.location.z = up / 1000                    # up (mm): where a scene holds the rover a little high, what stands beside the launcher goes up with its deck
+    out["base"][0].location.z = (up + 1.0) / 1000                                          # here the machine stands right on the deck: the plate 1 mm up, so that it is not inside it
+    return out
+
+
 def still(q, w=1280, h=720, cam_at=(0.42, -0.34, 0.36), to=(-0.07, 0.045, -0.14), lens=62):
     import bpy, gs_render as Rr, gs_env as E
     Rr.clean(); Rr.setup(w, h, 8, noise=0.1, exposure=0.0, look="AgX - Medium High Contrast")

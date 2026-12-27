@@ -122,7 +122,7 @@ def own_turn(t):
     calm = 1 - soft((t - at(23.6)) / 0.6); return R("Z", 165) @ R("Y", 1.2 * math.sin(t * 0.7) * calm) @ R("X", -12 + 1.0 * math.sin(t * 0.9 + 1) * calm)
 def at_dart(x, y=0, z=0): return np.array(Vector(C1) + (R("Z", 165) @ R("X", -12)) @ (Vector((x, y, z)) / 1000 - MID))      # a point of the hanging dart (mm)
 FAR = 0.25; DART_IN = at(47); GO = at(23.9)                          # it waits so far in front of the rail (m); it is home in the rail; it leaves the place where it was put together
-def far_at(t): return FAR + 0.12 * (1 - soft((t - at(30.7)) / 1.0))                             # further away while the launcher is still lifted
+def far_at(t): return FAR + 1.05 * (1 - soft((t - at(44.3)) / 0.95))                              # right out of the picture until the machine is whole, then back in front of the rail
 def dart_pose(t, seat):
     """4x4 of the dart (m): hangs round C1 (at_dart), whirls over to the front of the rail, waits there turning slowly, goes in. seat = its place in the machine"""
     mid = MID; calm = 1 - soft((t - at(23.6)) / 0.6); u = soft((t - GO) / 1.75); q0 = own_turn(t).to_quaternion(); q1 = seat.to_quaternion() @ R("X", 360 * soft((t - at(27)) / 8.0)).to_quaternion()

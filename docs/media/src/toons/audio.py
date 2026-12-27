@@ -22,7 +22,7 @@ import audio_fx as F                                                            
 import audio_tune as M                                                              # noqa: E402
 from audio_inst import L, SR, add, db, hp, rng                                      # noqa: E402
 END = TL.start(TL.ORDER[-1][0]) + TL.SEC[TL.ORDER[-1][0]]; N = int(round(END * SR))
-WHOLE, READY, TOP, UNDER = -16.0, -17.0, -1.5, 13.5                                               # loudness of the whole (LUFS), highest true peak (dB; the m4a adds up to 1.2), music under the voice (dB)
+WHOLE, READY, TOP, UNDER = -16.0, -17.0, -1.65, 13.5                                               # loudness of the whole (LUFS), highest true peak (dB; the m4a adds up to 1.2), music under the voice (dB)
 MUSIC = dict(piano=-22.0, shanty=-21.0, banjo=-21.5, beat=-20.5, mission=-22.0, organ=-22.5, far=-28.0)   # loudness of every dress on the desk, before the whole is made louder
 HALL = dict(piano=0.75, shanty=0.16, banjo=0.14, beat=0.30, mission=0.40, organ=0.45, far=1.5)          # how much room the music has
 MOON = ("mo1_noair", "mo2_throw", "mo3b_yank", "mo4b_orbit", "mo4_empty", "mo5b_far", "mo6_whack", "en4b_anchor")            # here only sounds inside his helmet
@@ -41,6 +41,9 @@ def cues():
             q[0] = when(s, q[0]); o = q[4] if len(q) > 4 else {}
             if isinstance(o.get("sec"), list): a, b = (inside(s, when(s, u)) for u in o["sec"]); assert b > a, (s, q); o["sec"] = round(b - a, 4)
             if "until" in o: o["until"][1] = when(*o["until"])
+    import beat                                                                            # the build runs on the beat of the song: beat.py
+    for s, t0 in (("bu1b_dart", 0.0), ("bu2b_launcher", TL.SEC["bu1b_dart"])):
+        for q in C["shots"][s]: q[0] = round(beat.film(t0 + inside(s, q[0])) - t0, 4)
     for q in C["music"]: q["from"][1], q["to"][1] = when(*q["from"]), when(*q["to"])
     for h in C["silence"] + C.get("lower", []): h[1], h[2] = when(h[0], h[1]), when(h[0], h[2])
     return C
@@ -53,12 +56,13 @@ def silent_from(C): return sorted((at(s, a), at(s, b)) for s, a, b, w in C["sile
 # ------------------------------------------------------------------------------------------------ every cue on its own
 def effect(job):
     """one line of the cue list -> (sample at which it begins, two channels)"""
-    shot, k, (t, name, strength, side, *o), hush = job; o = dict(o[0]) if o else {}; t0 = at(shot, t); sec = o.pop("sec", None); fade = o.pop("fade", None); until = o.pop("until", None)
+    shot, k, (t, name, strength, side, *o), hush = job; o = dict(o[0]) if o else {}; t0 = at(shot, t); sec = o.pop("sec", None); fade = o.pop("fade", None); until = o.pop("until", None); to = o.pop("to", None); glide = o.pop("glide", None)          # to: it moves from `side` to there, glide: [from, till] seconds after its moment
     if until: sec = at(*until) - t0
     if fade: sec = (sec or F.FX[name][2]) + 0.02
     if name == "man": o.update({"helmet": True} if shot in MOON else {}); o.update({"long": sec} if sec else {})          # how long he speaks is his own business
     X, lead = F.make(name, strength, sec, rng("cue", shot, name, k), **o)
-    if side: m = X.mean(1); p = np.clip(side, -1, 1); w = max(0.0, 1 - 2.0 * abs(p)); X = X * w + (1 - w) * L.place(m, p) * 2 ** 0.5          # from half way on it is one point in the picture
+    if to is not None: u = np.arange(len(X)) / SR - lead; a, b = glide or (-lead, len(X) / SR - lead); X = L.place(X.mean(1), np.interp(u, [a, b], [side, to])) * 2 ** 0.5
+    elif side: m = X.mean(1); p = np.clip(side, -1, 1); w = max(0.0, 1 - 2.0 * abs(p)); X = X * w + (1 - w) * L.place(m, p) * 2 ** 0.5          # from half way on it is one point in the picture
     if fade: n = min(len(X), int(sec * SR)); X = X[:n]; e = np.minimum(1, np.minimum(np.arange(n) / (fade[0] * SR), np.arange(n)[::-1] / (fade[1] * SR))); X = X * (np.sin(e * np.pi / 2) ** 2)[:, None]
     i = int(round((t0 - lead) * SR)); stop = min([h for h, _ in hush if h > t0 and not until] + [END])                # where silence is asked for, nothing from before rings into it; a background (until) comes back after it
     for a, b in hush if until else ():

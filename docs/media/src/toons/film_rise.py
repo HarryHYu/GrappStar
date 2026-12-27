@@ -1,5 +1,5 @@
 """bu0_rise: before the build. To the song's build-up the Moon goes dark, the black frame of the dart hangs in the edge light, its parts float in from all sides and slowly draw together; on the drop (DROP = the first click of bu1b) the frame slams into place,
-the light comes back and the shock throws the loose parts out of the picture: from there on bu1b brings them back one by one. The clock is that of film_build.py; it starts at T0 = -3.0. Pictures 0 to 71 are bu0_rise, 72 to 117 replace the first 46 of bu1b_dart."""
+the light comes back and the shock throws the loose parts out of the picture: from there on bu1b brings them back one by one. The clock is that of film_build.py; it starts at T0 = -3.0. bu1b_open: the first 46 pictures of bu1b_dart, they replace the old ones."""
 from film_build import *
 import film_build as B
 T0, DROP = -3.0, 1.5; HITS = (T0 + 0.50, T0 + 1.09, T0 + 1.81)                              # the song's first three hits: the frame appears on the first
@@ -62,15 +62,22 @@ def camera_at(t):
 def aura(t, dim, ob, rim, key):
     if t >= DROP + 0.4: return
     a = soft((t - T0) / 0.55); b = 1.0 if t < DROP else 1 - soft((t - DROP) / 0.4); hit = max([math.exp(-(t - h) / 0.28) if t >= h else 0 for h in HITS]); rise = soft((t - T0 - 2.4) / 2.1)
-    k = 1 - 0.86 * a if t < DROP else 1 - 0.173 * (1 - b) + 0.12 * b; dim(k)                                        # the ground: dark, back with the drop (a little too bright for a moment)
+    k = 1 - 0.86 * a if t < DROP else 1 - 0.40 * soft((t - 0.5) / 2.2) * (1 - b) + 0.12 * b; dim(k)                                        # the ground: dark, back with the drop (a little too bright for a moment)
     if t < DROP:
         for v in ob.values():
             for o in v: look_of(o, dull=0.80 - 0.10 * rise, ghost=0.0, glow=0.0)
-    c = Vector(C1); w = 0.9 * math.sin((t - T0) * 1.1 - 0.8); rim.location = c + Vector((-0.10 + 0.35 * w, 0.42, 0.34)); E.look_at(rim, c); rim.data.energy = SZ ** 2 * (15.0 * (0.10 + 2.6 * hit + 2.2 * rise) if t < DROP else 15.0 * (0.43 + 1.6 * b)); key.data.energy = 5.5 * SZ ** 2 * (0.02 if t < DROP else 0.43 + 0.5 * b)
+    c = Vector(C1); w = 0.9 * math.sin((t - T0) * 1.1 - 0.8); rim.location = c + Vector((-0.10 + 0.35 * w, 0.42, 0.34)); E.look_at(rim, c); rim.data.energy = SZ ** 2 * (15.0 * (0.10 + 2.6 * hit + 2.2 * rise) if t < DROP else 15.0 * (soft((t - 0.6) / 2.0) + 1.6 * b)); key.data.energy = 5.5 * SZ ** 2 * (0.02 if t < DROP else soft((t - 0.6) / 2.0) + 0.5 * b)
 
 
-@shot("bu0_rise", sec=4.9, spp=8, noise=0.1)
-def bu0_rise(o):
+def opened(t0):
     B.plan_dart = plan
-    try: return take(T0, sys.modules[__name__])
+    try: return take(t0, sys.modules[__name__])
     finally: B.plan_dart = _plan
+
+
+@shot("bu0_rise", spp=8, noise=0.1)
+def bu0_rise(o): return opened(T0)
+
+
+@shot("bu1b_open", sec=46 / 24, spp=8, noise=0.1)                       # the first 46 pictures of bu1b_dart
+def bu1b_open(o): return opened(0.0)

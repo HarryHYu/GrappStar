@@ -1,5 +1,5 @@
 import sys,json,glob,numpy as np,soundfile as sf,re; sys.path.insert(0,"/home/user/grappstar/docs/media/src/toons"); import say, timeline as TL; from score import mos; from tough import an
-j=json.load(open(glob.glob("mm/*.json")[0]))["lines"]; ST=[TL.start(k)+a for k,a,d,_ in say.SAY]+[340]; a,b=int(sys.argv[1]),int(sys.argv[2]); P={}
+j=json.load(open(glob.glob("mm/*.json")[0]))["lines"]; ST=[TL.start(k)+a for k,a,d,_ in say.SAY]+[TL.start("en3_card")+6]; a,b=int(sys.argv[1]),int(sys.argv[2]); P={}
 for i in range(a,b):
     k,_,d,s=say.SAY[i]; c=[]; lim=min(d+1,ST[i+1]-ST[i]-.12)/1.041
     if j["%02d"%i]["text"]!=s: print("OTHER WORDS",i,j["%02d"%i]["text"],"|",s)

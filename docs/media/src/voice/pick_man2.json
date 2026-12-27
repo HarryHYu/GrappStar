@@ -25,9 +25,9 @@
 },
 "3": {
 "file": "mm/03.wav",
-"natural": 4.46,
-"pitch": 112,
-"sec": 2.92,
+"natural": 4.37,
+"pitch": 104,
+"sec": 2.22,
 "limit": 3.84,
 "heard": "It was built to last three months."
 },
@@ -56,11 +56,11 @@
 "heard": "NASA tried for months."
 },
 "7": {
-"file": "mm/07.wav",
-"natural": 4.41,
-"pitch": 115,
-"sec": 2.33,
-"limit": 1.9,
+"file": "mm/second/07.wav",
+"natural": 4.42,
+"pitch": 103,
+"sec": 2.21,
+"limit": 2.38,
 "heard": "It moved 34 centimeters."
 },
 "8": {
@@ -73,9 +73,9 @@
 },
 "9": {
 "file": "mm/09.wav",
-"natural": 4.46,
-"pitch": 109,
-"sec": 3.26,
+"natural": 4.41,
+"pitch": 103,
+"sec": 3.36,
 "limit": 5.07,
 "heard": "It's still up there. Nobody could go and pull it out."
 },
@@ -98,8 +98,8 @@
 "12": {
 "file": "mm/12.wav",
 "natural": 4.43,
-"pitch": 118,
-"sec": 4.18,
+"pitch": 106,
+"sec": 4.29,
 "limit": 4.61,
 "heard": "Anchor out ahead. Pull yourself along. It's called Kedging."
 },
@@ -113,9 +113,9 @@
 },
 "14": {
 "file": "mm/14.wav",
-"natural": 4.43,
-"pitch": 112,
-"sec": 1.19,
+"natural": 4.37,
+"pitch": 109,
+"sec": 1.12,
 "limit": 1.23,
 "heard": "Works here too."
 },
@@ -145,10 +145,10 @@
 },
 "18": {
 "file": "mm/18.wav",
-"natural": 4.45,
-"pitch": 113,
-"sec": 2.7,
-"limit": 3.44,
+"natural": 4.43,
+"pitch": 106,
+"sec": 2.74,
+"limit": 4.51,
 "heard": "In real life, nobody's up there to throw it."
 },
 "19": {
@@ -273,11 +273,11 @@
 },
 "34": {
 "file": "mm/34.wav",
-"natural": 4.47,
-"pitch": 110,
-"sec": 5.95,
+"natural": 4.45,
+"pitch": 98,
+"sec": 4.75,
 "limit": 6.22,
-"heard": "The rover can't see everything, so the dart will look too, a rock, too hard."
+"heard": "The rover can't see everything, so the dart will look too, a rock too hard."
 },
 "35": {
 "file": "mm/35.wav",
@@ -321,9 +321,9 @@
 },
 "40": {
 "file": "mm/40.wav",
-"natural": 4.48,
-"pitch": 116,
-"sec": 6.68,
+"natural": 4.45,
+"pitch": 108,
+"sec": 6.31,
 "limit": 8.65,
 "heard": "If it holds, it's an anchor. The wheels do most, the rope helps, and the rover climbs out."
 },
@@ -361,9 +361,9 @@
 },
 "45": {
 "file": "mm/45.wav",
-"natural": 4.49,
-"pitch": 106,
-"sec": 4.74,
+"natural": 4.53,
+"pitch": 105,
+"sec": 5.34,
 "limit": 6.72,
 "heard": "and on the moon with one-sixth of the gravity up to 32 meters."
 },

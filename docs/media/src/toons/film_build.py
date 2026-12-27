@@ -70,10 +70,10 @@ def plan_dart():
             P("covers", d_("cover_top"), at(20.5), [(130, 0, 0)], 0.95, (-0.95, 0.4), (X, 60), 14), P("belly", d_("cover_belly"), at(20.5), [(130, 0, 0)], 0.95, (-0.95, -0.5), (X, -60), 14), P("leg", d_("righting_leg"), at(21), up(45), 1.0, (0.5, 0.95), ((0.2, 0, 1), 130), 14),
             P("hex L", d_("leg_coupler_L"), at(21.5), [(0, 50, 0)], 0.8, (0.5, 0.9), (Y, 90)), P("hex R", d_("leg_coupler_R"), at(21.5), [(0, -50, 0)], 0.8, (0.8, -0.6), (Y, 90)), P("nose", d_("nose", "ballast"), at(22), [(-45, 0, 0)], 1.0, (0.95, -0.2), (X, 160), 16), P("cap L", d_("cap_L"), at(22.5), [(0, 50, 0)], 0.8, (0.7, 0.8), (Y, 90)), P("cap R", d_("cap_R"), at(22.5), [(0, -50, 0)], 0.8, (0.7, -0.8), (Y, 90)),
             P("tail", d_("tail_plate", "screw3", "screw4", "jst_plug"), at(23), [(45, 0, 0)], 1.0, (-0.95, 0.1), (X, 140), 16, True), P("arm screws", d_("screw1"), at(23), [(0, 40, 0)], 0.7, (0.5, 0.9), (Y, 60), 12, turns=2), P("arm screw", d_("screw2"), at(23), [(0, -40, 0)], 0.7, (0.6, -0.8), (Y, 60), 12, turns=2)]
-def more_clicks(): return [Part("decks close", [], CLOSE, [(0, 0, 1)], big=True), Part("decks in", [], IN, [(1, 0, 0)])]
+def more_clicks(): return [Part("decks close", [], CLOSE, [(0, 0, 1)], big=True), Part("decks in", [], IN, [(1, 0, 0)], big=True)]
 
 
-LIFT = 160.0                                                         # mm: so far above the plate the launcher itself is put together, before it is set down (building page: it is lifted on there)
+LIFT = 90.0                                                         # mm: so far above the plate the launcher itself is put together, before it is set down (building page: it is lifted on there)
 
 
 def page():
@@ -122,7 +122,7 @@ def own_turn(t):
     calm = 1 - soft((t - at(23.6)) / 0.6); return R("Z", 165) @ R("Y", 1.2 * math.sin(t * 0.7) * calm) @ R("X", -12 + 1.0 * math.sin(t * 0.9 + 1) * calm)
 def at_dart(x, y=0, z=0): return np.array(Vector(C1) + (R("Z", 165) @ R("X", -12)) @ (Vector((x, y, z)) / 1000 - MID))      # a point of the hanging dart (mm)
 FAR = 0.25; DART_IN = at(47); GO = at(23.9)                          # it waits so far in front of the rail (m); it is home in the rail; it leaves the place where it was put together
-def far_at(t): return FAR + 0.12 * (1 - soft((t - at(30.7)) / 1.0))                             # further away while the launcher is still lifted
+def far_at(t): return FAR + 1.05 * (1 - soft((t - at(44.3)) / 0.95))                              # right out of the picture until the machine is whole, then back in front of the rail
 def dart_pose(t, seat):
     """4x4 of the dart (m): hangs round C1 (at_dart), whirls over to the front of the rail, waits there turning slowly, goes in. seat = its place in the machine"""
     mid = MID; calm = 1 - soft((t - at(23.6)) / 0.6); u = soft((t - GO) / 1.75); q0 = own_turn(t).to_quaternion(); q1 = seat.to_quaternion() @ R("X", 360 * soft((t - at(27)) / 8.0)).to_quaternion()
@@ -145,14 +145,14 @@ def keys():
     g = lambda n, p, az, el, wide, f, lens=98: k(n, at_dart(*p), az, el, wide / 1000 * lens / 36, lens, f)      # p: mm in the dart, wide: width of the picture there (mm)
     g(0, (88, 0, -2), -103, 32, 222, 7); g(3.3, (84, 0, 4), -101, 33, 216, 7); g(6.2, (82, 0, 8), -98, 34, 212, 7)
     g(7.3, (107, 0, 112), -101, 31, 188, 9); g(10.3, (107, 0, 114), -104, 32, 180, 9); g(11.2, (107, 0, 124), -105, 32, 184, 9); g(14.3, (107, 0, 121), -107, 32, 178, 9)
-    g(14.95, (116, 0, 74), -105, 32, 270, 9); g(16.05, (112, 0, 14), -103, 35, 288, 9); g(16.9, (80, 0, 2), -102, 40, 258, 8); g(19.2, (75, 0, 2), -99, 42, 246, 8)
+    g(15.0, (126, 0, 70), -105, 32, 298, 9); g(16.05, (118, 0, 14), -103, 35, 296, 9); g(16.9, (80, 0, 2), -102, 40, 258, 8); g(19.2, (75, 0, 2), -99, 42, 246, 8)
     g(20.3, (84, 0, 0), -98, 27, 240, 7); g(23.6, (84, 0, 0), -93, 23, 226, 7)
-    k(24.7, C1 + V3(-0.05, 0.02, 0.05), -94, 16, 1.10, 62); k(25.6, P_(-30, 0, -10), -97, 16, 1.02, 45); k(28.0, P_(-20, 0, 10), -101, 17, 0.97, 45); k(31.4, P_(-20, 0, 12), -106, 18, 0.93, 45)
-    k(32.4, P_(-55, -20, -28), -117, 20, 0.90, 45); k(35.15, P_(-60, -20, -30), -123, 20, 0.86, 45)
-    k(36.75, P_(12, 20, -140), 52, 50, 0.93, 52, 9); k(38.4, P_(10, 18, -142), 59, 50, 0.89, 52, 9); k(39.4, P_(4, 8, -146), 63, 48, 0.80, 52, 9)
-    k(40.8, P_(-40, 45, -80), 65, 27, 1.02, 47); k(43.2, P_(-70, 48, -52), 66, 20, 1.10, 45); k(45.2, P_(-45, 25, -20), 54, 15, 1.18, 43)
+    k(24.15, C1 + V3(-0.03, 0.02, 0.03), -94, 18, 0.85, 72); k(25.15, P_(-4, 0, 50), -96, 16, 1.46, 45); k(26.5, P_(-4, 0, 66), -98, 16, 1.52, 45); k(29.0, P_(-2, 0, 66), -101, 16, 1.48, 45); k(31.2, P_(-6, 0, 56), -106, 17, 1.40, 45)
+    k(32.5, P_(-30, -10, 32), -112, 18, 1.24, 45); k(34.0, P_(-56, -20, -22), -119, 20, 0.94, 45); k(35.6, P_(-60, -20, -28), -123, 20, 0.88, 45)
+    k(37.0, P_(12, 20, -148), 52, 50, 0.93, 52, 9); k(38.4, P_(10, 18, -150), 59, 50, 0.88, 52, 9); k(39.5, P_(4, 6, -152), 63, 47, 0.78, 52, 9)
+    k(40.9, P_(-40, 45, -112), 65, 27, 1.06, 47); k(43.1, P_(-62, 48, -88), 66, 20, 1.14, 45); k(45.3, P_(38, 14, 80), 55, 14, 1.36, 43)
     mid = own((-1.02, 0.0, 0.11))                                    # the middle of the big rover, a little above its deck
-    k(47.15, P_(-25, 14, -6), 47, 13, 1.12, 43); k(49.3, (mid + P_(-40, 0, 20)) / 2, 2, 7.5, 2.75, 34, 10); k(50.7, (mid + P_(-40, 0, 20)) / 2, -8, 6.5, 3.0, 34, 11); k(52, (mid + P_(-40, 0, 20)) / 2, -9, 6.5, 3.0, 34, 11); return K_
+    k(47.15, P_(24, 12, 70), 47, 13, 1.24, 43); k(49.3, mid * 0.35 + P_(-30, 0, 0) * 0.65, 29, 8, 2.05, 36, 10); k(50.7, mid * 0.35 + P_(-30, 0, -10) * 0.65, 25, 6, 2.15, 36, 11); k(52, mid * 0.35 + P_(-30, 0, -10) * 0.65, 24.5, 6, 2.15, 36, 11); return K_
 _cam = None
 def camera_at(t):
     """place, target, lens, f-number, sharp at. The keys go round a target, so that the camera goes round the machine and not through it"""
@@ -165,7 +165,7 @@ def camera_at(t):
 # label -> (piece, first beat, last beat, point in the dart (mm, at home) the line goes to; without: the middle of the piece). The words: over_build.py. A label comes with the click of its part and stays until its bar is done; the one of the fourth beat a beat longer
 LABELS = {k: (v[0], at(v[1]), at(v[2]), *v[3:]) for k, v in dict(
     frame=("d:frame", 0.15, 3.5, (100, 15.0, 16)), cap=("d:capacitor", 1, 3.9), charge=("d:jst_charge", 1, 3.9), guard=("d:bms_2s", 2, 4.0), cells=("d:cell_1", 3, 5.6, (72, 5, -1)), cells2=("d:cell_2", 3, 5.6, (116, 2, 0)),
-    camera=("d:camera", 4, 6.9), clamps=("d:cell_pad_1", 5, 7.1), clamps2=("d:cell_pad_2", 6, 7.1),
+    camera=("d:camera", 4, 6.5), clamps=("d:cell_pad_1", 5, 6.6), clamps2=("d:cell_pad_2", 6, 6.6),
     vtx=("d:vtx", 8, 11.6), up=("d:bno085", 9, 12.0), amps=("d:ina219", 10, 12.2),
     conv=("d:mp1584", 12, 16.0), brain=("d:xiao", 13, 16.3), ant=("d:antenna", 13.3, 16.0), drv=("d:drv8833_1", 14, 16.4), drv2=("d:drv8833_2", 14, 16.4),
     legm=("d:n20_leg", 17, 19.9, (33, 0, 18)), armm=("d:n20_deploy", 18, 20.1, (50, 0, 14.5)), drm=("d:drill_leg_L_motor", 19, 21.0, (81, 25, 16)),
@@ -285,7 +285,7 @@ def take(t0, S=None):
         fr.glint = None; best = 0.0
         for q in IT + MORE_:
             s = shine(t, q)
-            if s > best: best = s; w_ = (L_at(t) @ q.c if q.items and q.items[0][0].name.startswith("base") else D_at(t) @ (q.c + (Vector(RIDE[q.ride](t)) / 1000 if q.ride else Vector()))); fr.glint = w_
+            if s > best: best = s; w_ = (L_at(t) @ q.c if q in PL else D_at(t) @ (q.c + (Vector(RIDE[q.ride](t)) / 1000 if q.ride else Vector()))); fr.glint = w_
         if fr.glint is not None: v = (Vector(camera_at(t)[:3]) - fr.glint); flash.location = fr.glint + v.normalized() * min(0.055, v.length * 0.1) + Vector((0.01, 0, 0.022)); fl_.energy = 0.045 * SZ ** 2 * best * (1 if t < B2 else 1.7)     # close to the part and very weak: a glint there, not light on the whole machine
         else: fl_.energy = 0.0
         for o in (rim, rim2, key, flash): o.hide_render = o.data.energy < 0.002                   # a lamp that is off costs no time

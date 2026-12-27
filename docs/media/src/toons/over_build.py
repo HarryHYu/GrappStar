@@ -17,10 +17,10 @@ W_ = dict(
     conv=("Voltage converter", "MP1584, 5 V", Z_, TOP), brain=("Brain and radio", "Seeed XIAO ESP32S3", M_, TOP), ant=("Video antenna", "BetaFPV 5.8 GHz", A_, TOP), drv=("Motor drivers", "2x DRV8833", M_, LOW),
     legm=("Leg motor", "N20 worm gear, 12 V", Z_, TOP), armm=("Arm motor", "N20 worm gear, 12 V", M_, LOW), drm=("Drill motors", "2x N20, 12 V, 100 rpm", A_, LOW),
     drills=("Drills", "3D printed, PPA-CF", A_, TOP), leg=("Leg", "3D printed, PPA-CF", M_, TOP), nose=("Nose", "3D printed, soft TPU", Z_, LOW), plug=("Power plug", "JST-XH", A_, LOW),
-    rail=("Rail", "3D printed, PLA", A_, TOP), sled=("Sled", "3D printed, PPA-CF", A_, LOW), springs=("Springs", "3 springs, 14.8 J by our sums", Z_, TOP),
+    rail=("Rail", "3D printed, PLA", A_, TOP), sled=("Sled", "3D printed, PPA-CF", A_, LOW), springs=("Springs", "3 springs, 14.8 J by our sums", A_, TOP),
     drum=("Rope drum", "9 m of 1 mm Dyneema", A_, LOW), gears=("Gears", "3D printed, PLA and PPA-CF", A_, TOP), motor=("Motor", "12 V car wiper motor", Z_, LOW),
-    fuse=("Fuse", "20 A", M_, TOP), sensor=("Sensor board", "made by hand", Z_, TOP), control=("Control board", "ESP32-S3 DevKitC-1", Z_, LOW), driver=("Motor driver", "BTS7960", M_, LOW), computer=("Main computer", "NVIDIA Jetson Orin Nano Super", A_, TOP),
-    receiver=("Video receiver", "RC832, 5.8 GHz", A_, LOW), watch=("Camera", "Logitech MX Brio, 4K", A_, TOP), battery=("Battery", "Zeee 3S LiPo, 5200 mAh", Z_, LOW))
+    fuse=("Fuse", "20 A", 0.47, TOP), sensor=("Sensor board", "made by hand", Z_, TOP), control=("Control board", "ESP32-S3 DevKitC-1", Z_, LOW), driver=("Motor driver", "BTS7960", M_, LOW), computer=("Main computer", "NVIDIA Jetson Orin Nano Super", A_, TOP),
+    receiver=("Video receiver", "RC832, 5.8 GHz", A_, LOW), watch=("Camera", "Logitech MX Brio, 4K", M_, TOP), battery=("Battery", "Zeee 3S LiPo, 5200 mAh", Z_, TOP))
 AT2 = dict(clamps2=beat.at(6))                                                               # the second line comes a little later: its part is still on its way
 WAY = {}                                                                                     # corners of a line that has to go round something: name=((x, y), ..)
 RING = ("plug", "fuse")                                                                      # small part: a bright ring round it

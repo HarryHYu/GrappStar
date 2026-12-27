@@ -139,7 +139,11 @@ def cable_points():
 def cables(m, root):
     """-> [the yellow cable, its black plug in the computer], named as film_base names them"""
     import film_base as B
-    return [B.wire("el_av", cable_points(), 2.0, m["yellow"], root), B.wire("el_av_end", [(48.4, 22, -153.7), (52, 22, -153.7), (56, 22, -153.7)], 3.1, m["black"], root)]
+    pts, end = cable_points(), [(48.4, 22, -153.7), (52, 22, -153.7), (56, 22, -153.7)]
+    if not os.path.exists(B.JETSON):        # our own drawing of the computer has its USB sockets 18 mm further to the right as seen from in front: the plug goes there, not into its Ethernet socket
+        pts = [(48.4, 4, -153.7), (56, 4.5, -153.7), (63, 8, -156.5), (68, 16, -165.5), (71, 30, GZ + 3.0)] + pts[5:]
+        end = [(48.4, 4, -153.7), (52, 4, -153.7), (56, 4, -153.7)]
+    return [B.wire("el_av", pts, 2.0, m["yellow"], root), B.wire("el_av_end", end, 3.1, m["black"], root)]
 
 
 # ------------------------------------------------------------------ the stills

@@ -327,14 +327,16 @@ class Chase:
 
 class Clock:
     """second of the shot -> second of the lap as it was planned for mo4b (u), and how far the anchor is then (al). film_moon4.py has a quicker one"""
-    window = True
+    window = True; DOT, WARM, COL = 9.5, 3.0, (1.0, 0.45, 0.10)                                      # with window and orange line; the dot: how big, how bright
+    def way(s, m): return Way(m)
+    def path(s, ts, way, px): pass
     def u(s, t): return t
     def al(s, u): return along(u)
 
 
 @shot("mo4b_orbit", spp=16, noise=0.05)
 def mo4b_orbit(o, C=None, Ch=None):
-    C = C or Clock(); along = C.al; k = Take(); m = k.m; way = Way(m); ball = World2(m); k.gr.co[:, 2] = ball.co[:, 2]; k.gr.now = None; ch = (Ch or Chase)(way); eye = k.eye; c = eye.c; org = glow("wayline", (1.0, 0.22, 0.02), 2.2); dotm = glow("waydot", (1.0, 0.45, 0.10), 3.0); earth = bpy.data.objects["earth"]; e0 = earth.location.copy(); ed = e0.normalized(); er = 1500.0
+    C = C or Clock(); along = C.al; k = Take(); m = k.m; way = C.way(m); ball = World2(m); k.gr.co[:, 2] = ball.co[:, 2]; k.gr.now = None; ch = (Ch or Chase)(way); eye = k.eye; c = eye.c; org = glow("wayline", (1.0, 0.22, 0.02), 2.2); dotm = glow("waydot", C.COL, C.WARM); earth = bpy.data.objects["earth"]; e0 = earth.location.copy(); ed = e0.normalized(); er = 1500.0
     ank2 = K.anchor(root=Matrix(), name="farank"); lens = K.anchor(root=Matrix(), name="lensank"); rim = K.Kit("rim"); a = np.linspace(0, 2 * math.pi, 72, endpoint=False); rim.tube([(math.cos(q), math.sin(q), 0) for q in a], 0.030, glow("rimw", (1, 1, 1), 1.0), 6, True); rim.add([(math.cos(q), math.sin(q), -0.02) for q in a], [tuple(range(72))], glow("rimb", (0.010, 0.012, 0.016), 1.0)); lens.root.parent = rim.root
     light = dict(toon_iron=K.mat("iron_far", "#5d6772", 0.5, 0.15), toon_iron2=K.mat("iron2_far", "#828c97", 0.45, 0.15), toon_stock=K.mat("stock_far", "#b9793f"))      # real iron mirrors only the black sky up there: he would not see it
     for kk in (ank2, lens):
@@ -360,9 +362,9 @@ def mo4b_orbit(o, C=None, Ch=None):
             rad = max(0.0042 * big, px(X, 1.6)) * (1 - 0.6 * g); ds = f @ np.array(DIR); gz = np.interp(ds, way.d, way.zg) - np.clip(ds, 0, None) ** 2 * 0 + 0.16 * big + 2 * rad; k_ = 0.05 * big; f[:, 2] = gz + k_ * np.log1p(np.exp(np.clip((f[:, 2] - gz) / k_, -30, 30))) if s < 330 else f[:, 2]      # never into the ground, softly
             if not C.window: f = np.array(X) + (f - np.array(X)) * (1 - up(t, 2.7, 3.45))        # the rope shrinks into the dot
             ar = K.rope(f, rad, "#f5b400", 10, "arope", 3); e_ = ar.parts[0]; e_.data.shade_smooth(); [ar.ball(rad * 1.02, e_.data.materials[0], T(*f[q]), 2, 0) for q in (0, -1)]; rr_ = bpy.data.objects["arope"]; move(rr_, i, T(*(way.at(along(t0)) - X)), T(*(way.at(along(t1)) - X)), Matrix())
-        if g > 0: kk = K.Kit("dot", T(*X)); kk.ball(px(X, 9.5 * g), dotm, None, 3, 0); move(kk.root, i, T(*way.at(along(t0))), T(*way.at(along(t1))), T(*X))
-        w = up(t, 3.2, 4.4)
-        if w > 0:
+        if g > 0: kk = K.Kit("dot", T(*X)); kk.ball(px(X, C.DOT * g), dotm, None, 3, 0); move(kk.root, i, T(*way.at(along(t0))), T(*way.at(along(t1))), T(*X))
+        w = up(t, 3.2, 4.4); C.path(ts, way, px)
+        if w > 0 and C.window:
             n = np.linspace(math.log(6.0), math.log(s), 90); far = list(np.arange(math.log(6.0), math.log(min(s, 600)), 0.10)); dd = [math.exp(v) for v in far] + ([v for v in np.linspace(600, s, max(int((s - 600) / 55), 2))] if s > 600 else []) + [s]; pts = [way.at(v) for v in dd]; kk = K.Kit("line"); kk.tube(pts, [max(px(p, 2.1 * w) , 1e-4) if (p - P).dot(fwd) > 0 else 1e-4 for p in pts], org, 6)
         for n_ in ("line", "dot"):
             for q_ in (bpy.data.objects[n_].children if n_ in bpy.data.objects else ()): q_.visible_shadow = False

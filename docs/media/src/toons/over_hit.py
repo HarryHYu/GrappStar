@@ -36,7 +36,7 @@ def wide(what): return {"!": 0.42, "?": 0.68, "bolt": 0.62, "skull": 1.02, "spir
 def bubble(im, t, m, a, b, key, big, n):
     """white, black edge, spikes all round, the longest one points at his mouth"""
     W, H = im.size; k = W / 1920 * 2; u = (t - a) / 0.16; z = 0 if u <= 0 else (1.16 * math.sin(min(u, 1) * 1.9) / math.sin(1.9) if u < 1 else 1.0) if u < 1 else 1 + 0.16 * math.exp(-(t - a - 0.16) * 14); z *= max(0.0, min(1.0, (b - t) / 0.08))
-    if z <= 0.02: return im
+    if z <= 0.35: return im
     L = Image.new("RGBA", (W * 2, H * 2), (0, 0, 0, 0)); d = ImageDraw.Draw(L); mx, my = m["mouth"][0] * W * 2, m["mouth"][1] * H * 2; s = SIGNS[key]; h = 104 * k * big ** 0.5 * z; total = sum(wide(q) + 0.10 for q in s) * h
     rx, ry = total / 2 + 62 * k * z, h * 0.98 + 14 * k * z; f = math.floor(t * 12); cx, cy = mx - (175 * k + rx * 0.98), my - (170 * k + ry * 0.85); cx = max(cx, rx * 1.26 + 24 * k); cy = max(cy, ry * 1.42 + 14 * k); jx, jy = 5 * k * math.sin(f * 2.4), 5 * k * math.sin(f * 3.7 + 1); cx += jx; cy += jy      # it shakes with him, twelve times a second
     P, tail = [], math.atan2((my - cy) / ry, (mx - cx) / rx); step = 2 * math.pi / n

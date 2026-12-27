@@ -41,6 +41,9 @@ def cues():
             q[0] = when(s, q[0]); o = q[4] if len(q) > 4 else {}
             if isinstance(o.get("sec"), list): a, b = (inside(s, when(s, u)) for u in o["sec"]); assert b > a, (s, q); o["sec"] = round(b - a, 4)
             if "until" in o: o["until"][1] = when(*o["until"])
+    import beat                                                                            # the build runs on the beat of the song: beat.py
+    for s, t0 in (("bu1b_dart", 0.0), ("bu2b_launcher", TL.SEC["bu1b_dart"])):
+        for q in C["shots"][s]: q[0] = round(beat.film(t0 + inside(s, q[0])) - t0, 4)
     for q in C["music"]: q["from"][1], q["to"][1] = when(*q["from"]), when(*q["to"])
     for h in C["silence"] + C.get("lower", []): h[1], h[2] = when(h[0], h[1]), when(h[0], h[2])
     return C

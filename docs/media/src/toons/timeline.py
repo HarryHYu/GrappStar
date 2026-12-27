@@ -4,7 +4,7 @@ FPS = 24
 ORDER = [("sp1_wake", 7.0), ("sp2_made", 9.0), ("sp3_happy", 9.0), ("sp4_stuck", 7.0), ("sp5_alone", 10.0), ("sp6_dark", 7.0), ("sp7_still", 9.0),
          ("pi1b_stuck", 5.5), ("pi2_throw", 4.5), ("pi3_pull", 6.0), ("ca1_cart", 12.0),
          ("mo1_noair", 10.5), ("mo2_throw", 6.0), ("mo3b_yank", 8.0), ("mo4b_orbit", 10.0), ("mo4_empty", 4.0),
-         ("bu1b_dart", 30.0), ("bu2b_launcher", 19.0), ("bu3b_drop", 6.0),
+         ("bu0_rise", 3.0), ("bu1b_dart", 30.0), ("bu2b_launcher", 19.0), ("bu3b_drop", 6.0),
          ("ea1b_stuck", 8.0), ("ea2b_scan", 11.0), ("ea3b_shot", 9.0), ("ea4b_flight", 16.0), ("ea5b_flip", 8.0), ("ea6_drill", 20.0), ("ea7b_pull", 10.0), ("ea8_up", 5.0), ("ea9b_home", 6.5),
          ("ma1b_mars", 14.0), ("mo5b_far", 10.0), ("mo6_whack", 12.0),
          ("en1_size", 14.0), ("en4b_anchor", 11.0), ("en3_card", 6.0)]

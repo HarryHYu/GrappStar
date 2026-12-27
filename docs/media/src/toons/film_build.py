@@ -25,7 +25,9 @@ class Part:
         a, h = np.array(start, float), s.way[0]; d = h - s.way[1]; d /= np.linalg.norm(d); c = h + d * np.linalg.norm(a - h) * 0.45; u = np.linspace(0, 1, 61)[:, None]; bow = (1 - u) ** 2 * a + 2 * u * (1 - u) * c + u * u * h; s.pts = np.vstack([bow, s.way[1:]]); s.len = np.r_[0, np.cumsum(np.linalg.norm(np.diff(s.pts, axis=0), axis=1))]; s.bow = s.len[60]; s.gap = min(s.gap, s.len[-1] - s.bow if len(s.way) == 2 else s.gap)
     def off(s, t):
         """(there?, place in mm, part of the turn that is still to do)"""
+        if s.cloud and t < s.cloud.end: return s.cloud(t)                       # film_rise.py: it floats in before the first click
         on, o, a = s._off(t); return on, (o + RIDE[s.ride](t) if s.ride else o), a
+    cloud = None
     def _off(s, t):
         a = t - (s.click - s.dur)
         if a < 0: return False, s.pts[0], 1.0
@@ -283,12 +285,12 @@ def take(t0, S=None):
         # joints first (they set the groups back), then the parts
         u = (t - 24.0) / 1.2; dig = 720 * soft(u) if 0 < u < 1 else 0.0; leg = max([(w * math.sin(math.pi * (t - a) / l) if a < t < a + l else 0.0) for a, l, w in ((28.3, 0.16, 8), (28.5, 0.18, 14))]); d.pose(leg=max(leg, 0), augL=-dig, augR=dig); place(d.root, i, t, D_at); place(L.root, i, t, L_at)
         for q in IT:
-            on, o, a = q.off(t); on = on and not t < LENS.get(q.name, 0); mv = t < q.click + h or (q.ride and t < (PODS if q.ride[:3] == "pod" else IN) + 0.1); B_ = t < DOWN + h and any(b for *_, b in q.items)
+            on, o, a = q.off(t); on = on and not t < LENS.get(q.name, -99); mv = t < q.click + h or (q.ride and t < (PODS if q.ride[:3] == "pod" else IN) + 0.1); B_ = t < DOWN + h and any(b for *_, b in q.items)
             for ob_, base, P, Pi, body in q.items:
                 ob_.hide_render = not on
                 if not on: continue
                 def at(s, base=base, P=P, Pi=Pi, body=body):
-                    _, o, a = q.off(max(s, q.click - q.dur)); X = Matrix.Translation(Vector(o) / 1000 + q.c) @ Matrix.Rotation(math.radians(q.spin[1]) * a, 4, Vector(q.spin[0]).normalized()) @ Matrix.Translation(-q.c)
+                    _, o, a = q.off(s if q.cloud and s < q.cloud.end else max(s, q.click - q.dur)); X = Matrix.Translation(Vector(o) / 1000 + q.c) @ Matrix.Rotation(math.radians(q.spin[1]) * a, 4, Vector(q.spin[0]).normalized()) @ Matrix.Translation(-q.c)
                     if q.turns:
                         r = q.turns * 360 * (np.linalg.norm(o) / 60 if np.linalg.norm(o) < 60 else 1.0); c = (P @ base).to_translation() if not ob_.data else q.oc.setdefault(ob_.name, centre(ob_, P @ base)); X = X @ Matrix.Translation(c) @ Matrix.Rotation(math.radians(r), 4, Vector(q.dir)) @ Matrix.Translation(-c)
                     if body:
@@ -317,6 +319,7 @@ def take(t0, S=None):
         k = 1 - 0.40 * soft((t - 0.5) / 2.2) * (1 - soft((t - B2 - 9.9) / 1.4)); dim(k)
         x = dart_looks(t, ob, rest, glass)
         e = soft((t - 0.6) / 2.0) * (1 - soft((t - B2 - 0.2) / 2.0)); c = D_at(t) @ Vector((0.08, 0, 0)); rim.location = c + Vector((-0.10, 0.42, 0.34)); E.look_at(rim, c); rim.data.energy = 15.0 * SZ ** 2 * e + 1e-4; key.location = c + Vector((-0.34, -0.50, 0.44)); E.look_at(key, c); key.data.energy = 5.5 * SZ ** 2 * e + 1e-4; e = soft((t - B2 + 0.5) / 2.0) * (1 - soft((t - B3 + 0.2) / 1.6)); c = Vector((-0.66, 0, 0.62)); rim2.location = c + Vector((-0.35, 0.9, 0.75)); E.look_at(rim2, c); rim2.data.energy = 26.0 * SZ ** 2 * e + 1e-4
+        if hasattr(S, "aura"): S.aura(t, dim, ob, rim, key)                           # film_rise.py: dark before the first click, only edges of light
         ar.hide_render = x < 0.02
         if x >= 0.02:
             def up_at(q): p = D_at(q) @ Vector((0.1415, 0, 0.0045)); return Matrix.Translation(p) @ Matrix.Diagonal((x, x, x, 1))

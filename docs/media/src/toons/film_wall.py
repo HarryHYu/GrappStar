@@ -109,7 +109,7 @@ def bend_round(a, b, l1, l2, hint):
 
 
 BEAT = 0.62
-WHISTLE = [(0.0, 2.35), (6.30, HIT)]
+WHISTLE = [(0.0, 3.64), (6.30, HIT)]
 
 
 @shot("en6_wall", spp=12, noise=0.06, quick=[(173, 182, 16), (183, 192, 26), (193, 206, 14)])
@@ -165,7 +165,7 @@ def en6_wall(o):
         az, el, off = path([(4.30, 45, 0, 0.22), (4.58, 6, 25, 0.0), (4.90, 72, 27, 0.0), (5.00, 72, 27, 0.012), (5.26, 8, 23, 0.0), (5.36, 8, 23, 0.004), (5.52, 40, 6, 0.20)])(t); a, e = math.radians(az), math.radians(el); return Vector((math.cos(a) * math.cos(e), math.sin(a) * math.cos(e), math.sin(e))) * (0.385 + 0.058 + off)
     def grip(t, sg):                                                   # his hands on the ends of the last block, then flat on top for the pats
         B = lastblock(t); e = -1 if sg > 0 else 1; h = B @ Vector((e * 0.250, -0.075 if sg > 0 else 0, -0.05 if sg > 0 else -0.01)); p = 0.055 * sum(max(0, 1 - abs(t - q) / 0.13) for q in (1.72, 2.02)); q = B @ Vector((e * 0.10 - 0.02, 0, 0.155 + p)); return h.lerp(q, up(t, 1.46, 1.62))
-    def whistling(t): return max(up(t, a, a + 0.12) * (1 - up(t, b - 0.10, b)) if b < HIT else up(t, a, a + 0.15) * (t < HIT) for a, b in ((-1, 2.35), WHISTLE[1]))
+    def whistling(t): return max(up(t, a, a + 0.12) * (1 - up(t, b - 0.10, b)) if b < HIT else up(t, a, a + 0.15) * (t < HIT) for a, b in ((-1, WHISTLE[0][1]), WHISTLE[1]))
     def pose(t):
         p = keys(t); h = whistling(t); ph = math.pi * t / BEAT; b = math.sin(ph); M = man(t).inverted(); sway = 1.0 if t > 6 else 0.35
         p["hip"] = tuple(np.array(p["hip"]) + (0, 0.010 * h * b * sway, 0.003 * math.sin(t * 2.6))); p["head"] = tuple(np.array(p["head"]) + (6.5 * h * b, 1.8 * h * abs(b), 2 * h * b))

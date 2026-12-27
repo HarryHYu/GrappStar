@@ -40,6 +40,11 @@ def in_helmet(x):
     return y + 0.35 * conv(y, VISOR)
 
 
+def light_helmet(x):
+    """the same bowl, but most of the sound comes straight: real voices sounded like a robot through the whole bowl"""
+    y = in_helmet(x); q = lambda z: z / (np.sqrt((z ** 2).mean()) + 1e-12); return .7 * q(lp(x, 7000)) + .3 * q(y)
+
+
 # ------------------------------------------------------------------------------------------------ places that go on
 @fx(-31, 8.0)
 def wind_mars(sec, v, r, cold=0.0):
@@ -535,7 +540,7 @@ def man(sec, v, r, say="hm", helmet=False, long=None, **k):
     """his voice (audio_voice.py): say = which sound. On the Moon it always comes from inside his helmet"""
     import audio_voice as V
     if long: k["sec"] = long
-    x = V.VOICE[say](r, **k); x = in_helmet(np.r_[x, np.zeros(1500)]) if helmet else x
+    x = V.VOICE[say](r, **k); x = (light_helmet if say in ("real", "whistle") else in_helmet)(np.r_[x, np.zeros(1500)]) if helmet else x
     if say == "hum": e = np.sqrt(np.maximum(smooth(x ** 2, 0.09), 1e-12)); m = np.median(e[e > 0.2 * e.max()]); x = x * (m / np.maximum(e, 0.3 * m)) ** 0.85          # the bowl swallows some notes and lifts others by 10 dB; a tune needs them all
     return L.place(x, 0), 0.0
 

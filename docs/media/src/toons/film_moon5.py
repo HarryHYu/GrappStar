@@ -156,6 +156,14 @@ class Rope(N.Rope3):
         h = hashlib.md5(b"".join(open(os.path.join(HERE, q), "rb").read() for q in ("film_moon.py", "film_moon3.py", "film_moon5.py"))).hexdigest()[:12]; f = os.path.join(film.FR, "moon_rope5_%s.npy" % h); s.T0, s.fps = M3, FPS * 4
         if os.path.exists(f): s.P = np.load(f); return
         old = N.Rope3(floor); p = np.array(old.at(M3)); v = (p - np.array(old.at(M3 - 1 / 96))) * 96; s.run(p, v, M3, M4 - 0.4, AN(), floor); os.makedirs(film.FR, exist_ok=True); t = f"{f}.{os.getpid()}.npy"; np.save(t, s.P); os.replace(t, f)
+    def at(s, t):
+        """the loose end below his hands: between 2.1 and 3.7 s it glides over the ground instead of being whipped up into the air (only pictures 51 to 87 differ from the worked-out rope)"""
+        p = super().at(t); a, b = M3 + 51 / FPS, M3 + 88 / FPS
+        if not a < t < b: return p
+        if not hasattr(s, "ab"): s.ab = super().at(a), super().at(b)
+        q = s.ab[0] + (s.ab[1] - s.ab[0]) * soft((t - a) / (28 / FPS)); g = soft((t - a) / 0.12) * soft((b - t) / 0.25); n = np.arange(len(p)); z0 = q[:, 2].copy()
+        for _ in range(14): q[42:-1] = 0.25 * q[41:-2] + 0.5 * q[42:-1] + 0.25 * q[43:]
+        q[:, 2] = np.where(z0 < 0.03, np.minimum(q[:, 2], np.maximum(z0, q[:, 2] * 0.6)), q[:, 2]); u = np.clip((n - 41) / 15.0, 0, 1); return p + (q - p) * (u * u * (3 - 2 * u))[:, None] * g
     def run(s, p, v, T0, T1, anchor, floor, r=0.0052, stiff=0.10, grip=0.75):
         s.T0, s.fps = T0, FPS * 4; s.P = [p.copy()]; n = F.NODES; L = F.SEG; G_ = np.array([0, 0, -F.G]); off = {}; kicked = loose = False; rng = np.random.default_rng(4); fr = np.arange(n) / (n - 1); top = lambda x: np.interp(x, [-1.0, -0.504, -0.488, -0.462, -0.458], [F.DECK, F.DECK, 0.126, 0.114, 0.112])
         for i in range(int(round((T1 - T0) * s.fps))):

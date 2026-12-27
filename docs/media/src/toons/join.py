@@ -7,11 +7,17 @@
 import os, sys, glob, json, re, subprocess
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
-HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE); import timeline as TL
+HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE); import timeline as TL, punch
 REPO = os.path.abspath(os.path.join(HERE, "../../../..")); PARTS = os.path.join(REPO, "docs/media/film/parts/toons"); OUT = os.path.join(os.path.expanduser("~"), "gs_render", "join"); FPS = TL.FPS
-HELPERS = ("spirit", "pirate", "moon", "build", "launch", "flight", "drill", "far", "end", "sound") + tuple("render%d" % i for i in range(20)); EYES = (("sp7_still", "pi1b_stuck"), ("pi3_pull", "ca1_cart"), ("ca1_cart", "mo1_noair")); HALF = 5       # pictures on each side of a cut that are blended
-NOTE = "Computer animation. Nothing has been fired yet."; NOTED = tuple(k for k, _ in TL.ORDER if k[:2] in ("ea", "ma") or k[:3] in ("mo5", "mo6"))
+HELPERS = ("spirit", "pirate", "moon", "build", "launch", "flight", "drill", "far", "end", "sound") + tuple("render%d" % i for i in range(20)); EYES = (("sp7b_still", "pi1b_stuck"), ("pi3_pull", "ca1_cart"), ("ca1_cart", "mo1b_noair")); HALF = 5       # pictures on each side of a cut that are blended
+NOTE = "Computer animation"; NOTED = tuple(k for k, _ in TL.ORDER if k[:2] in ("bu", "ea", "ma") or k[:3] in ("mo5", "mo6", "en5"))
 FONT = "/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf"; FF = ["ffmpeg", "-hide_banner", "-loglevel", "error", "-y"]
+
+
+HELD = {"bu4_title": 206, "mo4_empty": 96, "en6_wall": 250}                                                # from this picture on the last drawn one stands (punch.py moves in on it): nobody has to draw them
+drawn = lambda k: min(HELD.get(k, 10 ** 6), TL.pictures(k))
+RECUT = {"sp1b_wake": [("sp1_wake", 0, 131)], "sp3b_happy": [("sp3_happy", 0, 50), ("sp3_happy", 80, 97), ("sp3_happy", 120, 188)], "sp4b_stuck": [("sp4_stuck", 9, 104)], "sp5b_alone": [("sp5_alone", 48, 167)], "mo6b_whack": [("mo6_whack", 0, 119), ("mo6b_whack", 120, 311)]}      # the short start: these pictures of finished shots, one after the other (film/spirit has them)
+def recut(k): return [(q, i) for q, a, b in RECUT[k] for i in range(a, b + 1)]
 
 
 def parts(k):
@@ -24,7 +30,8 @@ def parts(k):
 
 
 def missing(k):
-    have = {i for a, b, _ in parts(k) for i in range(a, b + 1)}; return [i for i in range(TL.pictures(k)) if i not in have]
+    if k in RECUT: s = recut(k); assert len(s) == TL.pictures(k), (k, len(s), TL.pictures(k)); have = {q: {i for a, b, _ in parts(q) for i in range(a, b + 1)} for q, _ in s}; return [n for n, (q, i) in enumerate(s) if i not in have[q]]
+    have = {i for a, b, _ in parts(k) for i in range(a, b + 1)}; return [i for i in range(drawn(k)) if i not in have]
 
 
 def spans(q):
@@ -52,7 +59,7 @@ def write(p, w=1920, h=1080, crf=12, preset="fast"):
 
 def note(im, a=0.62):
     """the small honest line, bottom left"""
-    h = im.height; f = ImageFont.truetype(FONT, int(h * 0.0245)); d = ImageDraw.Draw(im, "RGBA"); d.text((int(h * 0.035), int(h * 0.952)), NOTE, font=f, fill=(255, 255, 255, int(255 * a)), stroke_width=max(1, h // 700), stroke_fill=(0, 0, 0, int(200 * a))); return im
+    h = im.height; f = ImageFont.truetype(FONT, int(h * 0.028)); d = ImageDraw.Draw(im, "RGBA"); d.text((int(h * 0.035), int(h * 0.952)), NOTE, font=f, fill=(255, 255, 255, int(255 * a)), stroke_width=max(1, h // 700), stroke_fill=(0, 0, 0, int(200 * a))); return im
 
 
 def shot(k):
@@ -60,18 +67,31 @@ def shot(k):
     F.load_over(); miss = missing(k)
     if miss: sys.exit(f"{k}: missing {spans(miss)}")
     os.makedirs(OUT, exist_ok=True); w = write(os.path.join(OUT, k + ".mp4")); f = F.OVER.get(k); n = 0; todo = parts(k)
-    own = [max((q for q in todo if q[0] <= i <= q[1]), key=lambda q: os.path.getmtime(q[2])) for i in range(TL.pictures(k))]      # every single picture comes from the newest piece that holds it
+    own = [] if k in RECUT else [max((q for q in todo if q[0] <= i <= q[1]), key=lambda q: os.path.getmtime(q[2])) for i in range(drawn(k))]      # every single picture comes from the newest piece that holds it
+    def put(n, x, m):
+        im = Image.fromarray(x); t = TL.start(k) + n / FPS
+        if f: im = f(n / FPS, im, m)
+        if punch.START <= t < punch.END: im = punch.shake(im.convert("RGB"), t - punch.ZERO)              # the build jumps with the song
+        if k in NOTED: im = note(im.convert("RGB"))
+        w.stdin.write(np.asarray(im.convert("RGB")).tobytes())
+    if k in RECUT:
+        src = recut(k); n = 0
+        while n < len(src):
+            q, i = src[n]; best = lambda q, i: max((z for z in parts(q) if z[0] <= i <= z[1]), key=lambda z: os.path.getmtime(z[2])); a, b, p = best(q, i); m = json.load(open(p[:-4] + ".json")) if os.path.exists(p[:-4] + ".json") else {}; n0 = n
+            for j, x in enumerate(read(p)):
+                if n < len(src) and n > n0 and (src[n][0] != q or best(*src[n])[2] != p): break
+                if n < len(src) and src[n] == (q, a + j): put(n, x, m.get(str(a + j), {})); n += 1
+            if n == n0: sys.exit(f"{k}: {p} is shorter than its name says")
+        w.stdin.close(); w.wait(); print(k, n, "pictures, out of", ", ".join(q for q, _, _ in RECUT[k])); return
     while n < len(own):
         a, b, p = own[n]; m = json.load(open(p[:-4] + ".json")) if os.path.exists(p[:-4] + ".json") else {}; n0 = n
         for j, x in enumerate(read(p)):
             if a + j != n: continue
             if n >= len(own) or own[n][2] != p: break
-            im = Image.fromarray(x)
-            if f: im = f(n / FPS, im, m.get(str(n), {}))
-            if k in NOTED: im = note(im.convert("RGB"))
-            w.stdin.write(np.asarray(im.convert("RGB")).tobytes()); n += 1
+            last = (x, m.get(str(n), {})); put(n, *last); n += 1
         if n == n0 or (n <= b and n < len(own) and own[n][2] == p): sys.exit(f"{k}: {p} is shorter than its name says")
-    w.stdin.close(); w.wait(); print(k, n, "pictures")
+    for n in range(len(own), TL.pictures(k)): put(n, *last)
+    w.stdin.close(); w.wait(); print(k, TL.pictures(k), "pictures")
 
 
 def ends(k):
@@ -101,7 +121,7 @@ def rough(out, sound=None, w=640, h=360):
     v = write(out + ".v.mp4", w, h, 22, "veryfast"); f = ImageFont.truetype(FONT, 22); s = ImageFont.truetype(FONT, 12); last = None; eye = {b: a for a, b in EYES}
     for k, sec in TL.ORDER:
         p = os.path.join(PARTS, f"preview_{k}.mp4"); d = os.path.join(OUT, k + ".mp4"); N = TL.pictures(k); q = [np.array(x) for x in read(d, w, h, True)] if os.path.exists(d) else []; done = len(q) == N      # the finished shot, or else its preview
-        if not done: q = [np.array(x) for x in read(p, w, h)] if os.path.exists(p) else []
+        if not done: q = [np.array(x) for x in read(p, w, h, True)] if os.path.exists(p) else []
         if not q: im = Image.new("RGB", (w, h), (70, 70, 74)); ImageDraw.Draw(im).text((w / 2, h / 2), k + "  is not there yet", font=f, anchor="mm", fill=(230, 230, 230)); q = [np.asarray(im)]
         q = (q + [q[-1]] * N)[:N]
         for i, x in enumerate(q):
@@ -134,7 +154,8 @@ def fetch():
         if n not in best or d > best[n][0]: best[n] = (d, sha, b)
     for n, (d, sha, b) in best.items():
         q = os.path.join(PARTS, n)
-        if ids.get(n) != sha or not os.path.exists(q): open(q, "wb").write(subprocess.run(g + ["cat-file", "blob", sha], capture_output=True, check=True).stdout); ids[n] = sha; c.setdefault(b, []).append(n)
+        if ids.get(n) == sha and os.path.exists(q): continue                  # also a piece made on this machine keeps its own date
+        open(q, "wb").write(subprocess.run(g + ["cat-file", "blob", sha], capture_output=True, check=True).stdout); ids[n] = sha; c.setdefault(b, []).append(n)
         if d: os.utime(q, (d, d))
     json.dump(ids, open(os.path.join(PARTS, ".ids"), "w"))
     for b in c: print(b, "new:", " ".join(sorted(n for n in c[b] if not n.endswith(".json"))))

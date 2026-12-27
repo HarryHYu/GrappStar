@@ -90,7 +90,7 @@ SKIN, HAIR = "#e8a987", "#b9501f"
 def colours(): 
     return dict(skin=mat("skin", SKIN, 0.6), nose=mat("nose", "#e27f63", 0.55), hair=mat("hair", HAIR, 0.8), white=mat("eye", "#fbfaf5", 0.25, vary=0, bevel=0), iris=mat("iris", "#2f7fa8", 0.3, vary=0, bevel=0), black=mat("pupil", "#050505", 0.15, vary=0, bevel=0), glint=mat("glint", "#ffffff", 0.2, vary=0, bevel=0, emit=1.2), mouth=mat("mouth", "#4a1214", 0.7), tongue=mat("tongue", "#d9606a", 0.6), teeth=mat("teeth", "#f7f3e6", 0.4, vary=0.03))
 
-REST = dict(hip=(0, 0, 0.50), lean=(0, 0, 0), head=(0, 0, 0), gaze=(1, 0, 0), lid=0.18, low=0.0, brow=0.0, browz=0.0, mouth=0.0, puff=0.0, blue=0.0, L=(0.10, 0.42, 0.62), R=(0.10, -0.42, 0.62), fL=(0.0, 0.13, 0.0), fR=(0.0, -0.13, 0.0), eL=(-0.6, 0.6, -0.5), eR=(-0.6, -0.6, -0.5), kL=(1, 0.15, 0), kR=(1, -0.15, 0), toe=(0, 0), hat=True, helmet=False, wide=0.0, cross=0.0, fit=False)
+REST = dict(hip=(0, 0, 0.50), lean=(0, 0, 0), head=(0, 0, 0), gaze=(1, 0, 0), lid=0.18, low=0.0, brow=0.0, browz=0.0, mouth=0.0, puff=0.0, blue=0.0, L=(0.10, 0.42, 0.62), R=(0.10, -0.42, 0.62), fL=(0.0, 0.13, 0.0), fR=(0.0, -0.13, 0.0), eL=(-0.6, 0.6, -0.5), eR=(-0.6, -0.6, -0.5), kL=(1, 0.15, 0), kR=(1, -0.15, 0), toe=(0, 0), hat=True, helmet=False, wide=0.0, cross=0.0, fit=False, sockets=0.0)
 
 def ankle(b, up, W):
     """place of a boot at the ankle b: W is how it is asked to stand; like a real ankle it bends at most 25 degrees one way (shin over the toes) and 55 the other (toes stretched). up = ankle to knee"""
@@ -100,6 +100,36 @@ def ankle(b, up, W):
 
 def swell(az): return math.exp(-((abs(az) - 50) / 25) ** 2)                 # how much of a puffed cheek there is at this angle from the nose
 def ring(r, w, n, m): return [((r + w * math.cos(b)) * math.cos(a), (r + w * math.cos(b)) * math.sin(a), w * math.sin(b)) for a in np.linspace(0, 2 * math.pi, n, endpoint=False) for b in np.linspace(0, 2 * math.pi, m, endpoint=False)], [(i * m + j, (i + 1) % n * m + j, (i + 1) % n * m + (j + 1) % m, i * m + (j + 1) % m) for i in range(n) for j in range(m)]
+
+
+def no_shadow(m, u):
+    """the same material, whose shadow goes away with u = 0..1"""
+    n = m.name + "_noshadow"
+    if n not in _m:
+        q = _m[n] = m.copy(); q.name = n; nt = q.node_tree; o = [x for x in nt.nodes if x.type == "OUTPUT_MATERIAL"][0]; f = o.inputs[0].links[0].from_socket; N = nt.nodes.new; L = nt.links.new; lp = N("ShaderNodeLightPath"); a = N("ShaderNodeMath"); a.operation = "MULTIPLY"; a.name = "gone"; t = N("ShaderNodeBsdfTransparent"); x = N("ShaderNodeMixShader"); L(lp.outputs["Is Shadow Ray"], a.inputs[0]); L(a.outputs[0], x.inputs[0]); L(f, x.inputs[1]); L(t.outputs[0], x.inputs[2]); L(x.outputs[0], o.inputs[0])
+    _m[n].node_tree.nodes["gone"].inputs[1].default_value = u; return _m[n]
+
+
+def sockets(k, H, re, u):
+    """wide open eyes grow into the angular forehead and hair, which then cut jagged notches out of them. This hollows both out round the eyeballs (radius re), u = 0..1 how far: the eyes stay whole and round.
+    Brows and fringe throw no shadow then (from u = 0.5 on none at all): in hard light it lies on the white of the eyes and looks like a torn piece"""
+    import bmesh
+    C = [Vector((0.186, sg * 0.088, 0.332)) for sg in (1, -1)]; I = H.inverted()
+    for o in k.parts:
+        if o.data.materials[0].name not in ("toon_skin", "toon_skin_blue", "toon_hair"): continue
+        if o.data.materials[0].name == "toon_hair" and min((I @ o.matrix_basis @ v.co).z for v in o.data.vertices) > 0.36: o.material_slots[0].link = "OBJECT"; o.material_slots[0].material = no_shadow(o.data.materials[0], min(2 * u, 1))
+        M = I @ o.matrix_basis; q = [M @ v.co for v in o.data.vertices]
+        if len(q) < 40 or max(v.x for v in q) < 0.15 or max(v.z for v in q) < 0.36: continue      # only the head and the fringe, not brows, ears, moustache, beard
+        deep = 0.010 if "skin" in o.data.materials[0].name else 0.0          # the skin a little deeper than the hair, or the two would lie in each other between the eyes and look frayed
+        b = bmesh.new(); b.from_mesh(o.data); bmesh.ops.delete(b, geom=[f for f in b.faces if len(f.verts) > 4 and sum((M @ v.co).z for v in f.verts) / len(f.verts) < 0.45], context="FACES_ONLY"); near = [e for e in b.edges if min((M @ v.co).z for v in e.verts) > 0.20 and max((M @ v.co).x for v in e.verts) > 0.05]; bmesh.ops.subdivide_edges(b, edges=near, cuts=11, use_grid_fill=True); Mi = M.inverted()
+        for v in b.verts:
+            p = M @ v.co
+            if p.x < 0.05: continue
+            for c in C:
+                h = math.hypot(p.y - c.y, p.z - c.z) / re; lim = c.x - 0.030 - deep + 0.60 * max(h - 1.10, 0) ** 1.5      # behind the middle of the eyeball as far as it reaches, then back to the old shape
+                if p.x > lim: p.x += (lim - p.x) * u
+            v.co = Mi @ p
+        b.to_mesh(o.data); b.free(); o.data.update()
 
 
 def cheek(blue):
@@ -158,7 +188,7 @@ def guy(outfit, pose=None, root=None, name="guy"):
     k.lathe([(0.10, -0.06), (0.10, 0.06)], skin, H, 8); k.ball((0.232, 0.225, 0.262), skin, H @ T(0, 0, 0.265), 2, 0.018); k.ball((0.070, 0.074, 0.064), C["nose"], H @ T(0.262, 0, 0.232), 2, 0.03)
     for sg in (1, -1): k.ball((0.035, 0.03, 0.055), skin, H @ T(0.0, sg * 0.235, 0.27), 1, 0.02)
     G = Vector(p["gaze"]).normalized(); re = 0.083 * (1 + 0.16 * p["wide"])
-    pf = max(p["puff"], 0.0); w = min(pf / 0.5, 1.0); w = w * w * (3 - 2 * w); fit = 1.0 if p["fit"] else w; lids = ((p["lid"] - w * max(p["lid"] - 0.50, 0), 1), (p["low"] - w * max(p["low"] - 0.20, 0), -1))      # puffed cheeks: everything comes and goes with pf, nothing is switched
+    pf = max(p["puff"], 0.0); w = min(pf / 0.5, 1.0); w = w * w * (3 - 2 * w); fit = max(float(p["fit"]), w); lids = ((p["lid"] - w * max(p["lid"] - 0.50, 0), 1), (p["low"] - w * max(p["low"] - 0.20, 0), -1))      # puffed cheeks: everything comes and goes with pf, nothing is switched
     for sg in (1, -1):
         c = Vector((0.186, sg * 0.088, 0.332)); g = (G + Vector((0, -sg * (0.05 + p["cross"]), 0))).normalized(); k.eyeball(re, C["white"], H @ T(*c)); q = 1 - 0.30 * p["wide"]
         for r_, a_, m_ in ((1.010, 35 * q, "iris"), (1.022, 20 * q, "black")): k.cap(re * r_, a_, C[m_], (0, 0, 0), g).matrix_basis = H @ T(*c) @ g.to_track_quat("Z", "Y").to_matrix().to_4x4()
@@ -177,8 +207,8 @@ def guy(outfit, pose=None, root=None, name="guy"):
         g = pf * swell(math.degrees(math.atan2(y, x))); q = 1 + (0.112 * g + 0.012 * pf) / math.hypot(x, y); return H @ Vector((x * q, y * q, z + (0.018 + dz) * pf))
     for sg in (1, -1): k.limb(out(0.285, sg * 0.015, 0.178), out(0.245, sg * 0.125, 0.150, 0.006), 0.040, 0.034, C["hair"], 6); k.limb(out(0.247, sg * 0.120, 0.150, 0.006), out(0.205, sg * 0.190, 0.195 + 0.02 * p["mouth"], 0.004), 0.033, 0.010, C["hair"], 6)
     if p["mouth"] > 0:
-        q = p["mouth"] * (1 - w); e = 1 - fit * (1 - min(q / 0.30, 1.0)); X = H @ T(-0.075 * (1 - e), 0, 0.02 * (1 - e)); e = max(e, 0.05)      # e: with fit the mouth opens and shuts softly instead of being there at once
-        k.ball((0.055, (0.075 + 0.02 * q) * e, (0.022 + 0.055 * q) * e), C["mouth"], X @ T(0.262, 0, 0.098 - 0.03 * q), 2, 0); k.ball((0.035, 0.05 * e, (0.02 + 0.016 * q) * e), C["tongue"], X @ T(0.288 - 0.05 * (1 - e), 0, 0.070 - 0.055 * q), 2, 0); k.box(0.02, 0.085 * e, 0.020 * e, C["teeth"], X @ T(0.302 - 0.05 * (1 - e), 0, 0.110 - 0.004 * q))
+        q = p["mouth"] * (1 - w); e = 1 - fit * (1 - min(q / 0.30, 1.0)); back = (1 - e) ** (2 if p.get("clear") else 1); X = H @ T(-0.075 * back, 0, 0.02 * (1 - e)); e = max(e, 0.05)      # e: with fit the mouth opens and shuts softly instead of being there at once
+        k.ball((0.055, (0.075 + 0.02 * q) * e, (0.022 + 0.055 * q) * e), C["mouth"], X @ T(0.262, 0, 0.098 - 0.03 * q), 2, 0); k.ball((0.035, 0.05 * e, (0.02 + 0.016 * q) * e), C["tongue"], X @ T(0.288 - 0.05 * back, 0, 0.070 - 0.055 * q), 2, 0); k.box(0.02, 0.085 * e, 0.020 * e, C["teeth"], X @ T(0.302 - 0.05 * back, 0, 0.110 - 0.004 * q))
     if pf:
         az = [q[0] for q in edge]
         for sg in (1, -1):                                                 # the cheek: skin from the edge of the beard up to below the eye, blown out
@@ -200,6 +230,7 @@ def guy(outfit, pose=None, root=None, name="guy"):
     if outfit == "pirate" and p["hat"]: tricorn(k, H @ T(-0.01, 0, 0.415) @ R("Y", -5)); k.tube([H @ (Vector((0.01, 0.245, 0.20)) + 0.032 * Vector((math.cos(a), 0, math.sin(a)))) for a in np.linspace(0, 2 * math.pi, 10, endpoint=False)], 0.008, mat("gold", "#e0a526", 0.35, 0.9), 5, True)
     if outfit == "farmer" and p["hat"]: strawhat(k, H @ T(-0.01, 0, 0.415) @ R("Y", -7)); k.tube([H @ Vector((0.292, -0.045, 0.125)), H @ Vector((0.37, -0.10, 0.112)), H @ Vector((0.45, -0.145, 0.085))], 0.0065, mat("straw", "#dcb45a", 0.8), 5)
     if p["helmet"]: helmet(k, H @ T(0, 0, 0.265))
+    if p["sockets"] > 0: sockets(k, H, re, p["sockets"])
     if k.hidden: print("WARNING", name, outfit, "a foot is inside the body")
     k.B, k.H = B, H; return k
 

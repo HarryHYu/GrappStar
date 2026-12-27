@@ -1,7 +1,7 @@
 """bu0_rise: before the build. To the song's build-up the Moon goes dark, the black frame of the dart hangs in the edge light, its parts float in from all sides and slowly draw together; on the drop (DROP = the first click of bu1b) the frame slams into place,
 the light comes back and the shock throws the loose parts out of the picture: from there on bu1b brings them back one by one. The clock is that of film_build.py; it starts at T0 = -3.0. bu1b_open: the first 46 pictures of bu1b_dart, they replace the old ones."""
 from film_build import *
-import film_build as B
+import film_base as B
 T0, DROP = -3.0, 1.5; HITS = (T0 + 0.50, T0 + 1.09, T0 + 1.81)                              # the song's first three hits: the frame appears on the first
 plan_launcher, body_off, height, bounce, LABELS, DOWN, DART_IN, FALL, HIT, dart_pose = (getattr(B, k) for k in "plan_launcher body_off height bounce LABELS DOWN DART_IN FALL HIT dart_pose".split())
 VX, VY, VZ = None, None, None

@@ -43,11 +43,9 @@ def dissolve(im, n):
 def ea6_drill(t, im, m):
     im = dissolve(im, round(t * 24))
     if t < 2.1: import over_pulse; return over_pulse.got_up(im, 1 - over_pulse.soft((t - 1.8) / 0.25))
-    im = say(im, t, 7.5, 11.6, "Drills in by itself: 9 to 15 seconds, by our sums.", 0.5, 0.855, 0.056)
-    if 11.8 < t < 14.8:                                                 # not built yet: the word planned behind it; both together stand in the middle
-        import over_pulse; w = "The rope tugs gently to help."; k = ImageFont.truetype(D + "Bold.ttf", 60).getlength(w) / 1920; tag = 0.082; x = 0.5 - tag / 2
-        im = over_pulse.planned(say(im, t, 11.8, 14.8, w, x, 0.855, 0.056), x + k / 2 + 0.020, 0.872, min((t - 11.8) / 0.30, (14.8 - t) / 0.30, 1))
-    return say(im, t, 15.0, 20.4, "Best case. By our sums it usually stops earlier.\nWe test that next.", 0.5, 0.868, 0.054, False)
+    im = say(im, t, 7.5, 11.6, "It drills itself in.", 0.5, 0.855, 0.056)
+    im = say(im, t, 11.8, 14.8, "The rope tugs gently to help.", 0.5, 0.855, 0.056)
+    return im
 
 
 def ea8_up(t, im, m): return say(im, t, 1.1, 4.8, "Then it lets go.", 0.5, 0.855, 0.056)

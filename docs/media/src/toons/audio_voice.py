@@ -200,23 +200,62 @@ def mumble(r, sec=1.6, mood=0.0, base=165.0):
     pit.append((t, base * (0.72 if mood < 0 else 1.55 if mood > 0 else 0.82))); return say(S, pit, r, effort=.32 + .1 * abs(mood), rough=.30 + .25 * (mood < 0), breath=.13, slur=.016)
 
 
-def hum(r, form="1 2", B=1.3, up=-12, pom=True, stop=None):
-    """he hums our tune, pleased with himself: slides into the notes, takes a breath between the bars, misses a note now and then and mends it, and sings pom pom where a note is left over. stop: something stops him, in the middle of a note"""
+def hum(r, form="1 2", B=1.75, up=-12, stop=None):
+    """he hums our tune, pleased with himself, and hums it right: every note of the melody, in time, in the key of the piano (Harry, 27 Dec: the old one missed a note in every bar on purpose, ran twice as fast as the music and put pom pom between, nobody knew the tune again).
+    He slides a little into every note and takes a breath between the bars. B: seconds a bar. stop: something stops him, in the middle of a note"""
     import audio_tune as M
-    b = [int(q) for q in form.split()]; e = B / 6; Q, t = [], 0.0
+    b = [int(q) for q in form.split()]; e = B / 6; Q = []
     for z, q in enumerate(b):
-        S, pit, u = [], [], 0.0; notes = M.melody(q); wrong = int(r.integers(1, max(2, len(notes) - 1)))
+        S, pit = [], []; notes = M.melody(q)
         for i, (s, note, k) in enumerate(notes):
-            last = i == len(notes) - 1; d = k * e * r.uniform(.94, 1.06) - (.17 if last and k > 1 else 0); f = I.hz(note) * 2 ** (up / 12) * r.uniform(.988, 1.010); off = 2 ** (r.choice([-1.0, .8]) / 12) if i == wrong else 1.0
-            if pom and last and k == 3: S += [("p", .03, .35), ("o", .09, .20), ("m", .13, .9), ("p", .03, .35), ("o", .10, .23), ("m", max(d - .38, .06), .7)]; pit += [(u + .03, f), (u + .24, f * .97), (u + .30, f), (u + d, f * .94)]
-            else: S += [("m", .045, .45), ("m" if r.random() < .6 else "n", max(d - .045, .03), r.uniform(.8, 1.0))]; pit += [(u + .015, f * r.uniform(.92, .97)), (u + .07, f * off), (u + .55 * d, f * (off ** .5)), (u + d - .02, f)]
-            u += d
-        Q.append((t, say(S, pit, r, effort=.30, rough=.16, breath=.13, vib=(5.4, .012), slur=.018, wander=.014, tail=.04), r.uniform(.85, 1.0))); t += B
-        if z < len(b) - 1: Q.append((t - .16, gasp(r, .13), .10))
+            u = s * e; last = i == len(notes) - 1; d = k * e - (.17 if last and z < len(b) - 1 else 0); f = I.hz(note) * 2 ** (up / 12)
+            S += [("m", .05, .30), ("m" if i % 2 else "n", d - .05, r.uniform(.9, 1.0))] + ([("_", .17, 0)] if last and z < len(b) - 1 else []); pit += [(u + .005, f * .972), (u + .05, f), (u + d - .012, f)]
+        Q.append((z * B, say(S, pit, r, effort=.30, rough=.10, breath=.11, vib=(5.2, .007), slur=.018, wander=.003, tail=.04), r.uniform(.93, 1.0)))
+        if z < len(b) - 1: Q.append(((z + 1) * B - .16, gasp(r, .13), .10))
     x = join(*Q); return x if stop is None else cut(x, stop)
 
 
-VOICE = dict(hn=hn, mm=mm, heave_ho=heave_ho, oof=oof, rattle=rattle, moan=moan, groan=groan, hup_long=hup_long, uh_oh_slow=uh_oh_slow, visor=visor, waaah=waaah, heh=heh, noooo_c=noooo_c, aaah=aaah, hng_q=hng_q, noo_cut=noo_cut, noo_slow=noo_slow, ooh_slow=ooh_slow, scream_past=scream_past, scream_slow=scream_slow, scream_fly=scream_fly, push=push, gasp=gasp, scream_a=scream_a, scream_b=scream_b, scream_c=scream_c, hnng=hnng, noooo=noooo, uh_oh=uh_oh, hup=hup, heave=heave, ho=ho, whoa=whoa, ha=ha, hm=hm, oi=oi, mumble=mumble, hum=hum)
+def whistle(r, form="1 2 3 4 1 2", B=.92, up=24, stop=None, off=-1.05):
+    """he whistles our tune instead of humming it, without thinking about it (Harry, 27 Dec: "more swingy like unintentional whistling vibrato between and on notes", and the high one has to be heard off).
+    One pure tone with much breath round it. The short notes come late (swing), he slides from note to note, a loose uneven shake runs through notes and slides alike. The highest note of the tune is a
+    stretch for him: he starts well under it, pushes, and never gets there. off: how far under it he ends, in half tones"""
+    import audio_tune as M
+    from scipy.signal import butter, sosfiltfilt
+    b = [int(q) for q in form.split()]; e = B / 6; N = []; stop = stop or len(b) * B
+    late = {1: .16, 2: .30, 4: .16, 5: .34}                                                                                                   # parts of an eighth that the light notes come late
+    for z, q in enumerate(b):
+        m = M.melody(q)
+        for i, (s, note, k) in enumerate(m):
+            u = z * B + (s + late.get(s, 0)) * e + r.uniform(-.010, .016); end = z % 2 == 1 and i == len(m) - 1
+            if u < stop - .1: N.append([max(0, u), 0, 12 * np.log2(I.hz(note) / 440) + 69 + up, k, end, (z * B + (s + k) * e)])
+    for i, q in enumerate(N): q[1] = min(q[5] - .13 if q[4] else N[i + 1][0] if i + 1 < len(N) else q[5], stop); q[4] = q[4] or q[1] >= stop
+    soft = lambda x, f: sosfiltfilt(butter(1, f, "lp", fs=SR, output="sos"), x); rnd = lambda f: (lambda d: d / d.std())(soft(r.standard_normal(n), f))
+    hi = max(q[2] for q in N); n = int(stop * SR); t = np.arange(n) / SR; p = np.full(n, N[0][2]); w = np.zeros(n); puff = np.zeros(n); deep = np.zeros(n)
+    for i, (u, v, m, k, end, _) in enumerate(N):
+        first = i == 0 or N[i - 1][4]; s = np.maximum(t - u, 0); on = (t >= u) & (t <= v); high = m == hi and len(N) > 3; step = 0 if first else m - N[i - 1][2]; L = .15 if high else r.uniform(.075, .11) + .004 * abs(step)
+        g = np.clip((t - u + .050) / L, 0, 1); g = g * g * (3 - 2 * g); lap = .16 * step * np.exp(-((s - L * .75) / .035) ** 2) * on * (not high)       # slides, and shoots a little past the note
+        p = np.where(t >= u - .02, m - 4.0 * np.exp(-np.maximum(t - u, 0) / .026), p) if first else p * (1 - g) + m * g + lap
+        if high: x = np.clip(s / max(v - u, .1), 0, 1); p = p + (t > u - .055) * g * (off - .45 * np.clip(1 - x / .55, 0, 1)) * np.clip((v + .05 - t) / .05, 0, 1)
+        if end: p = p - 2.6 * np.clip((t - v + .13) / .13, 0, 1) ** 2 * (t <= v + .02)
+        deep = np.maximum(deep, np.clip((t - u + .02) / .06, 0, 1) * (t <= v + .03) * ((.34 if high else .46 if k > 1 else .17) * r.uniform(.8, 1.2)))
+        q = np.clip(s / .03, 0, 1) * np.clip((v - t) / (.09 if end else .012), 0, 1) * on * r.uniform(.78, 1.0) * (1 if first else 1 - .22 * np.exp(-s / .04)); w = np.maximum(w, q)
+        if first: puff += np.exp(-((t - u - .004) / .022) ** 2)
+    rate = 6.1 + .55 * rnd(1.2); shake = np.sin(2 * np.pi * np.cumsum(rate) / SR + r.uniform(0, 6)); deep = soft(deep, 12) * np.clip(1 + .30 * rnd(2.0), .35, 1.7)
+    p = p + deep * shake + .08 * rnd(3); w = soft(w, 45) * (1 + .20 * deep / .5 * np.roll(shake, int(.02 * SR))) * (1 + .10 * rnd(14)); w = np.maximum(w, 0)
+    ph = 2 * np.pi * np.cumsum(440 * 2 ** ((p - 69) / 12)) / SR; near = soft(r.standard_normal(n), 230) * np.cos(ph) + soft(r.standard_normal(n), 230) * np.sin(ph); near /= near.std()
+    air = sosfiltfilt(butter(2, [1400, 7500], "bp", fs=SR, output="sos"), r.standard_normal(n)); air /= air.std(); blow_ = np.clip(soft(w, 9), 0, 1)
+    return w * (np.sin(ph) + .035 * np.sin(2 * ph) + .012 * np.sin(3 * ph)) + .15 * (.25 * blow_ + .75 * w) * near + (.055 * (.4 * blow_ + .6 * w) + .12 * puff) * air
+
+
+REAL = {}
+def real(r=None, cut=None):
+    """a sound of a real man, not computed: voice/man_real.flac, all cut from one free recording (who and where: voice/README.md). cut: its name in voice/man_real.json"""
+    import json, os, soundfile
+    if not REAL: d = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "voice", "man_real"); REAL["t"] = json.load(open(d + ".json")); REAL["x"] = soundfile.read(d + ".flac")[0]
+    a, b = REAL["t"][cut]; return REAL["x"][a:b].astype(float)
+
+
+VOICE = dict(whistle=whistle, real=real, hn=hn, mm=mm, heave_ho=heave_ho, oof=oof, rattle=rattle, moan=moan, groan=groan, hup_long=hup_long, uh_oh_slow=uh_oh_slow, visor=visor, waaah=waaah, heh=heh, noooo_c=noooo_c, aaah=aaah, hng_q=hng_q, noo_cut=noo_cut, noo_slow=noo_slow, ooh_slow=ooh_slow, scream_past=scream_past, scream_slow=scream_slow, scream_fly=scream_fly, push=push, gasp=gasp, scream_a=scream_a, scream_b=scream_b, scream_c=scream_c, hnng=hnng, noooo=noooo, uh_oh=uh_oh, hup=hup, heave=heave, ho=ho, whoa=whoa, ha=ha, hm=hm, oi=oi, mumble=mumble, hum=hum)
 def voice(name, r=None, **k): return VOICE[name](r or rng("voice", name), **k)
 
 

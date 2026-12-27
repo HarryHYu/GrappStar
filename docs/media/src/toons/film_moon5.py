@@ -192,11 +192,11 @@ class Rope(N.Rope3):
 # ------------------------------------------------------------------ the scratch in the dust: shallow, for nothing holds; the falling dust fills it again until mo4c begins
 class Ground(F.Ground):
     def __init__(s):
-        super().__init__(); x, y = s.co[:, 0], s.co[:, 1]; s.k2 = np.where((x > 0.0) & (x < 0.80) & (np.abs(y - F.LANE) < 0.11))[0]; s.x2, s.y2 = x[s.k2].astype(float), y[s.k2].astype(float); s.last = None
+        super().__init__(); x, y = s.co[:, 0], s.co[:, 1]; s.k2 = np.where((x > 0.0) & (x < 0.80) & (np.abs(y - F.LANE) < 0.11))[0]; s.x2, s.y2 = x[s.k2].astype(float), y[s.k2].astype(float); s.last = None; s.b2, s.d2 = s.co[s.k2, 2].copy(), s.dark[s.k2].copy()
     def scratch(s, x1, w, hole, old):
         key = (round(old, 5), round(x1, 4), round(w, 3), round(hole, 3))
         if key == s.last: return
-        s.last = key; f = (AN().x_land, old, 1.0); s.now = None; s.set(f); x, y = s.x2, s.y2; q = 0.0035 * np.sin(x * 41) + 0.002 * np.sin(x * 97 + 1); e = np.abs(y - F.LANE - q); on = np.clip((x - x1) / 0.02, 0, 1) * np.clip((0.66 - x) / 0.05, 0, 1); h = -0.0125 * np.clip(1 - e / 0.024, 0, 1) ** 0.8 * on * (0.8 + 0.2 * np.sin(x * 130)) + 0.0065 * np.exp(-((e - 0.034) / 0.010) ** 2) * on * (0.7 + 0.3 * np.sin(x * 73)); h += 0.010 * np.exp(-((x - x1 + 0.008) / 0.018) ** 2 - ((y - F.LANE) / 0.032) ** 2) * min(abs(X0 - x1) / 0.08, 1) * (1 - hole)
+        s.last = key; f = (AN().x_land, old, 1.0); s.now = None; s.co[s.k2, 2] = s.b2; s.dark[s.k2] = s.d2; s.set(f); x, y = s.x2, s.y2; q = 0.0035 * np.sin(x * 41) + 0.002 * np.sin(x * 97 + 1); e = np.abs(y - F.LANE - q); on = np.clip((x - x1) / 0.02, 0, 1) * np.clip((0.66 - x) / 0.05, 0, 1); h = -0.0125 * np.clip(1 - e / 0.024, 0, 1) ** 0.8 * on * (0.8 + 0.2 * np.sin(x * 130)) + 0.0065 * np.exp(-((e - 0.034) / 0.010) ** 2) * on * (0.7 + 0.3 * np.sin(x * 73)); h += 0.010 * np.exp(-((x - x1 + 0.008) / 0.018) ** 2 - ((y - F.LANE) / 0.032) ** 2) * min(abs(X0 - x1) / 0.08, 1) * (1 - hole)
         r = np.hypot((x - x1 - 0.02) / 1.3, y - F.LANE); h += hole * (-0.022 * np.clip(1 - (r / 0.060) ** 2, 0, 1) + 0.010 * np.exp(-((r - 0.072) / 0.014) ** 2)); s.co[s.k2, 2] += h * w; s.dark[s.k2] = np.maximum(s.dark[s.k2], w * 0.75 * np.clip(np.maximum(np.clip(1.4 - e / 0.024, 0, 1) * on, hole * np.clip(1.4 - r / 0.065, 0, 1)), 0, 1)); s.me.attributes["dug"].data.foreach_set("value", s.dark); s.me.vertices.foreach_set("co", s.co.ravel()); s.me.update()
 
 

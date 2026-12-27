@@ -139,6 +139,7 @@ SIZE = Q.G3 * TL.BIG
 T_HIT = 169 / FPS                                                     # the nose touches the visor
 T_HOLD = 175 / FPS                                                    # pictures 176, 177 stand still
 T_BLOW = 178 / FPS                                                    # picture 178: white, and off he goes
+DART_PX = 22.0                                                        # the dart still far off in the sky: drawn at least this long (pictures of 1920), so that one sees it come
 DENT = 0.080                                                          # how far the visor gives way (figure's lengths)
 NC = Vector((1.0, -0.05, 0.30)).normalized()                          # where on the visor, from the middle of his head
 DIN = Vector((0.90, 0.30, -0.30)).normalized()                       # the way the dart comes in
@@ -166,10 +167,6 @@ def dent(him, depth):
         e = W - np.array(Cm); e /= np.linalg.norm(e, axis=1)[:, None]; ang = np.arccos(np.clip(e @ np.array(nc), -1, 1)); s = ang * 0.368
         push = depth * np.exp(-(s / 0.105) ** 2) - 0.20 * depth * np.exp(-((s - 0.19) / 0.050) ** 2)
         W = W - np.array(nc) * push[:, None]; B = np.array(Mi); o.data.vertices.foreach_set("co", (W @ B[:3, :3].T + B[:3, 3]).ravel()); o.data.update()
-    u = nc.orthogonal().normalized(); w_ = nc.cross(u); f = depth / DENT                  # creases in the rubber round the nose, so that one sees it give
-    for r_, th in ((0.075, 0.0055), (0.135, 0.0040), (0.200, 0.0028)):
-        a = r_ / 0.368; h = 0.369 - depth * math.exp(-(r_ / 0.105) ** 2) + 0.20 * depth * math.exp(-((r_ - 0.19) / 0.050) ** 2)
-        k.tube([Cm + (nc * math.cos(a) + (u * math.cos(b) + w_ * math.sin(b)) * math.sin(a)) * h for b in np.linspace(0, 2 * math.pi, 40, endpoint=False)], th * min(f, 1), mat("crease", "#fff1c9", 0.3, vary=0, bevel=0, emit=0.9), 5, True); k.parts[-1].visible_shadow = False
 
 
 def thumb(him, k_, size, eye):
@@ -353,7 +350,6 @@ def mo6_whack(o):
         b -= TD; h = 0.07 * math.sin(math.pi * min(b / 0.40, 1)) * (b < 0.40)
         return T(aim.x + 0.10 * brake(b / 0.5), aim.y, aim.z + h) @ flat.to_matrix().to_4x4() @ R("X", 40 * math.sin(14 * b) * math.exp(-5 * b)) @ T(-0.08, 0, 0)
     d2 = Q.dart_free(Matrix()); tail = lambda t: np.array(dart_at(t) @ Vector((0.160, 0, 0)))
-    st = Kit("glint6"); st.add([(q * math.cos(a), q * math.sin(a), 0) for a, q in ((math.pi / 4 * j, 1.0 if j % 4 == 0 else 0.62 if j % 4 == 2 else 0.085) for j in range(8))], [(0, 1, 7), (1, 2, 3), (3, 4, 5), (5, 6, 7), (1, 3, 5, 7)], mat("glintstar", "#fff6dc", 0.5, vary=0, bevel=0, emit=14)); st.parts[0].visible_shadow = False
     BACK = Vector((-4.0, 2.2, zf(-4.0, 2.2) + 0.02))
     def rope(t):
         e = tail(t)
@@ -420,7 +416,6 @@ def mo6_whack(o):
         t = i / FPS
         if T_HOLD < t < T_BLOW: t = T_HOLD                                  # the picture stands
         for q in grit: drop(q.name)
-        drop("star0"); drop("star1")
         r, p = man(t); him.set(p, r); after_ = t >= T_BLOW - 0.01
         for q in later.ob:
             o_ = bpy.data.objects.get(q)
@@ -436,18 +431,13 @@ def mo6_whack(o):
         camera(t)
         size = up(t, 10.27, 10.60)
         if size > 0: bpy.context.view_layer.update(); thumb(him, up(t, 10.45, 10.70, pop), size, cam.location)
-        see = t > 6.05
+        see = t > 2.6
         for q in d2.root.children_recursive: q.hide_render = not see
         moving(d2.root.parent, i, dart_at) if not (T_HOLD - 0.05 < t < T_BLOW + 0.05) else move(d2.root.parent, i, dart_at(t), dart_at(t))
-        if see: thin_rope("rope", on_ground(rope(t), t), cam)
+        k_ = max(1.0, DART_PX / (0.24 * cam.data.lens / 36.0 * 1920 / (tip(t) - cam.location).length)) if t < 6.05 else 1.0
+        d2.root.parent.scale = (k_, k_, k_)          # far off it is a speck: never shorter than DART_PX in a full HD picture
+        if t > 6.05: thin_rope("rope", on_ground(rope(t), t), cam)
         else: drop("rope")
-        c = tip(min(t, T_HIT)); dist_ = (c - cam.location).length
-        g = (up(t, 2.6, 3.0) * (1 - up(t, 6.0, 6.35))) * (0.55 + 0.45 * up(t, 3.0, 6.0)) * (1 + 0.25 * math.sin(t * 17))
-        st.root.matrix_basis = T(*(cam.location + (c - cam.location) * 0.96)) @ (cam.location - c).to_track_quat("Z", "Y").to_matrix().to_4x4() @ R("Z", 12 + 50 * t) @ S(max(g, 1e-4) * dist_ * (0.006 + 0.012 * up(t, 3.0, 6.0)))
-        st.parts[0].hide_render = g <= 0.01
-        if 10.50 <= t:
-            Hw = r @ K_head(p) @ Vector((0, 0, 0.265)); a = t - 10.50
-            stars((Hw.x, Hw.y - 0.05, Hw.z + 0.34 * G + 0.08), a, 2, 0.20 * 1.0, 2.0 * pop(a / 0.25) + 1e-3, 0.9)
     fr.marks = lambda i: dict(head=tuple(man(i / FPS)[0] @ Vector((0, 0, 1.3)))); return fr
 
 

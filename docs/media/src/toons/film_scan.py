@@ -89,7 +89,7 @@ class Place:
     def __init__(s):
         G.rope(col=F.CORD); s.m = Mission(SPRINGS); s.f = f = E.Field(5, near=(0.60, 0.60), step=0.003); HZ.shape(f, SPOT)
         HZ.build(f, SPOT); f.crumbs(42000, R=1.15, smax=0.011, stones=500, straws=600, track=(0.0, 0.50, 16000)); ground(f); HZ.stone(f, SPOT); E.sun_sky(292, 17, 4.4, 1.0)
-        s.car = bpy.data.objects.new("car", None); D.coll("BASE").objects.link(s.car); s.car.location = (0, 0, SUNK); s.L = D.Launcher(SH.DATA); s.rv = O2.Rover(); s.eye = Watch(s.L.root); s.rv.set(np.array([0, -O2.MIDY, O2.SINK]), 0.0); s.d = D.Dart(inside=True, wires=True)
+        s.car = bpy.data.objects.new("car", None); D.coll("BASE").objects.link(s.car); s.car.location = (0, 0, SUNK); s.L = D.Launcher(SH.DATA); import film_base; film_base.dress(s.L); s.rv = O2.Rover(); s.eye = Watch(s.L.root); s.rv.set(np.array([0, -O2.MIDY, O2.SINK]), 0.0); s.d = D.Dart(inside=True, wires=True)
         for r in (s.L.root, s.rv.root): r.parent = s.car
         t = s.m.ev["cock0"]; J = s.m.joints(t); J.pop("rover"); s.L.set(J, off=OFF); A = np.eye(4); s.d.pose(augL=J["dart_auger_L"], augR=J["dart_auger_R"], root=A @ MT(OFF) @ s.m.dart(t))
         s.d.root.location.z += SUNK; s.line = s.m.rope(t).copy(); s.line[:, 0] -= s.m.joints(t)["rover"]; s.line = (np.c_[s.line, np.ones(len(s.line))] @ (MT((0, 0, SUNK * 1000)) @ MT(OFF)).T)[:, :3]

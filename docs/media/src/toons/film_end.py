@@ -224,7 +224,7 @@ def en4_anchor(o):
 
 
 # ------------------------------------------------------------------ en4b: the same joke, second version: now before the credits, and the blow is much harder
-B_HIT, B_SEEN = 192 / FPS, 166 / FPS                                 # the hit (no picture stands still); at B_SEEN the front of the anchor comes in at the right edge
+B_HIT, B_SEEN = 192 / FPS, 178 / FPS                                 # the hit (no picture stands still); at B_SEEN the front of the anchor comes in at the right edge
 B_OUT, B_ROPE = B_HIT + 9 / FPS, B_HIT + 18 / FPS                     # he is long gone; the rope's end too
 WIDE = ((0.50, -1.78, 0.115), (0.10, 0.0, 0.415), 38)                 # camera from 6 s on: low, so that his head and the anchor stand before the black sky, wide, with room on the right
 FAR = (1.04, 2.05)                                                   # where its front is at B_SEEN: across the picture (-1 left edge, 1 right), how deep (m). From there ONE straight level line into him, nearly across the picture
@@ -264,7 +264,7 @@ def en4b_anchor(o):
     hum = lambda t: up(t, 2.45, 2.75) * (1 - up(t, 5.85, 6.0)); BEAT = 0.46                 # he rocks his head to the shanty he hums
     # the line of the anchor: straight from far away on the right into his belly, at one speed. After the hit the two of them go on along the same line: toward us and out at the left
     hipv = Vector((0, 0, 0.55)); P0 = root0 @ hipv; th = math.tan(math.atan(18.0 / WIDE[2]))
-    def travel(t): n = max(0.0, (t - B_HIT) * FPS); return 0.19 * n + 0.012 * n * n          # metres gone since the hit
+    def travel(t): n = max(0.0, (t - B_HIT) * FPS); return V / FPS * n + 0.014 * n * n       # metres gone since the hit: with the speed the anchor came with, then a little faster
     def off(t): return d_ * travel(t)
     def into(t): return soft((t - B_HIT) * FPS / 2)                  # he folds round it: the anchor sinks into his middle and comes in front of him
     def roll(t): return 24 * soft((t - B_HIT) * FPS / 5)

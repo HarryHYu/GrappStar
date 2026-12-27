@@ -94,11 +94,13 @@ def desk(shots=None):
     C = cues(); hush = silent_from(C); jobs = [(s, k, q, hush) for s, L_ in C["shots"].items() if not shots or s in shots or s in _before(C, shots) for k, q in enumerate(L_)]
     def hits(q): a, b = at(*q["from"]), at(*q["to"]); return not shots or any(a < TL.start(s) + TL.SEC[s] and b > TL.start(s) for s in shots)
     Q = [q for q in C["music"] if hits(q)]
-    with Pool(min(4, os.cpu_count() or 1)) as P: e = P.map_async(effect, jobs, 1); tunes = P.map(music, Q, 1); e = e.get()
+    with Pool(int(os.environ.get("GS_WORKERS", min(4, os.cpu_count() or 1)))) as P: e = P.map_async(effect, jobs, 1); tunes = P.map(music, Q, 1); e = e.get()
     Y, W, H = (np.zeros((N, 2)) for _ in range(3)); by = {}                                        # long background sounds give way where somebody will speak, hits and his voice do not
     for (s, k, q, _), (i, X) in zip(jobs, e):
-        p = next((v for h, v in PLACE.items() if s.startswith(h)), None) if not F.FX[q[1]][2] or F.FX[q[1]][2] < 5 else None; _put(by.setdefault((p, 2 if HIS(q) else int(long_one(q))), np.zeros((N, 2))), i, X)
-    for (p, bed), X in by.items():
+        p = next((v for h, v in PLACE.items() if s.startswith(h)), None) if not F.FX[q[1]][2] or F.FX[q[1]][2] < 5 else None; _put(by.setdefault((p, 2 if HIS(q) else int(long_one(q))), np.zeros((N, 2), np.float32)), i, X)
+    del e
+    for p, bed in list(by):                                                          # one after the other out of the memory: each is the length of the film
+        X = by.pop((p, bed)).astype(float)
         if p: X = L.in_place(X, _echo(p))
         [Y, W, H][bed][:] += X
     for h in C["silence"]:                                                           # and no echo either

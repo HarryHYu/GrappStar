@@ -184,6 +184,6 @@ def far_end(im, t, m):
 
 def ea7b_pull(t, im, m):
     im = far_end(im, t, m)
-    im = text(im, "Pull: up to 4 kg", 0.045, 0.105, 54, seen(t, TAUT_B - 0.2, 5.8)); im = text(im, "The wheels do most, the rope adds the rest.", 0.045, 0.105, 54, seen(t, 6.0, 9.4)); a = ease((t - TAUT_B + 0.35) / 0.3) * ease((9.75 - t) / 0.3); k = pull_b(t); im = text(im, "%.1f kg" % k, 0.045, 0.200, 76, a); im = text(im, "by our sums", 0.170, 0.207, 38, a)
-    def bar(d, q): x0, x1, y = 1920 * 0.045, 1920 * 0.045 + 300, 1080 * 0.262; d.rounded_rectangle([x0 * q, y * q, x1 * q, (y + 16) * q], 8 * q, fill=(18, 20, 24, 170)); d.rounded_rectangle([x0 * q, y * q, (x0 + max(16, 300 * min(k / 4.2, 1))) * q, (y + 16) * q], 8 * q, fill=(255, 122, 26, 255))
+    im = text(im, "The rope could hold 60 kg.\nThe dirt lets go at about 4 kg.", 0.045, 0.125, 54, seen(t, TAUT_B - 0.2, 5.8)); im = text(im, "The wheels do most, the rope adds the rest.", 0.045, 0.155, 54, seen(t, 6.0, 9.4)); a = ease((t - TAUT_B + 0.35) / 0.3) * ease((9.75 - t) / 0.3); k = pull_b(t); im = text(im, "%.1f kg" % k, 0.045, 0.250, 76, a); im = text(im, "by our sums", 0.170, 0.257, 38, a)
+    def bar(d, q): x0, x1, y = 1920 * 0.045, 1920 * 0.045 + 300, 1080 * 0.312; d.rounded_rectangle([x0 * q, y * q, x1 * q, (y + 16) * q], 8 * q, fill=(18, 20, 24, 170)); d.rounded_rectangle([x0 * q, y * q, (x0 + max(16, 300 * min(k / 4.2, 1))) * q, (y + 16) * q], 8 * q, fill=(255, 122, 26, 255))
     return layer(im, bar, a) if a > 0.01 else im

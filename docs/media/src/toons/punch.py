@@ -36,8 +36,8 @@ def state(t):
         if 0 <= a < 1.0: e = math.exp(-a / 0.17) * w; z += 0.12 * e; x += 0.032 * e * _noise(i, 4); y += 0.038 * e * _noise(i, 5); r += 1.5 * e * _noise(i, 6); f += 0.60 * min(w, 1.15) * math.exp(-a / 0.045); c += 0.009 * w * math.exp(-a / 0.12)
     a, w = _beat(t)
     if w and not any(0 <= t - h + h_ < 0.5 for h, _ in HARD):                              # every beat: the picture jumps at the eye, rattles and calms down before the next one
-        e, q = math.exp(-a / 0.085) * w, math.exp(-a / 0.14) * w; g = 0.75 if t > LAND else 1.0; z += 0.021 * e * g; y += (0.0060 * e + 0.0065 * q * _rattle(i, 8)) * g; x += 0.0052 * q * _rattle(i, 9) * g; r += 0.22 * q * _rattle(i, 10) * g; c += 0.0016 * e * (w > 1)
-    if DROP < t < QUIET: x += 0.0007 * _noise(i, 11); y += 0.0009 * _noise(i, 12)          # and never quite still while the song plays
+        e, q = math.exp(-a / 0.095) * w, math.exp(-a / 0.19) * w; g = 0.75 if t > LAND else 1.0; z += 0.028 * e * g; y += (0.0080 * e + 0.0090 * q * _rattle(i, 8)) * g; x += 0.0075 * q * _rattle(i, 9) * g; r += 0.30 * q * _rattle(i, 10) * g; c += 0.0016 * e * (w > 1)
+    if DROP < t < QUIET: x += 0.0014 * _noise(i, 11); y += 0.0017 * _noise(i, 12)          # and never quite still while the song plays
     for h, w in hits():
         a = t - h + h_
         if 0 <= a < 0.35: e = math.exp(-a / 0.075) * w; z += 0.012 * e; y += 0.0050 * e * (1 if round(h * 8) % 2 else -1); r += 0.16 * e * _noise(round(h * 100), 7)
@@ -49,7 +49,7 @@ def state(t):
     return z, x, y, r, f, c
 def shake(im, t):
     z, x, y, r, f, c = state(t)
-    if z < 1e-4 and f < 0.01: return im
+    if z < 1e-4 and f < 0.01 and max(abs(x), abs(y)) < 1e-4: return im
     W, H = im.size; m = 2 * max(abs(x), abs(y)) + abs(math.radians(r)) * W / H; k = 1 / ((1 + z) * (1 + m)); a = math.radians(r); C, S = math.cos(a) * k, math.sin(a) * k
     o = im.transform((W, H), Image.AFFINE, (C, S, W / 2 - C * W / 2 - S * H / 2 + x * H * k, -S, C, H / 2 + S * W / 2 - C * H / 2 + y * H * k), Image.BICUBIC)
     if c * H > 0.7: d = int(round(c * H)); R_, G_, B_ = o.split(); o = Image.merge("RGB", (ImageChops.offset(R_, d, 0), G_, ImageChops.offset(B_, -d, 0)))

@@ -5,7 +5,7 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 from over_title import font
 SHOTS = ["en3c_card"]; YEAR = 2026; END = 6.0
-LINES = ("Animation: computer pictures of our real design.", "Photos: courtesy NASA/JPL/Cornell, NASA/KSC, NASA/JPL-Caltech, NASA/JPL-Caltech/Cornell University, NASA/JPL/Texas A&M/Cornell. Some were edited.", "The dive to Earth: NASA, Copernicus Sentinel-2 (EOX), © State of New South Wales (Spatial Services).")
+LINES = ("Animation: computer pictures of our real design.", "Photos: courtesy NASA/JPL/Cornell, NASA/KSC, NASA/JPL-Caltech, NASA/JPL-Caltech/Cornell University, NASA/JPL/Texas A&M/Cornell. Some were edited.")
 FONT = "/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf"
 
 

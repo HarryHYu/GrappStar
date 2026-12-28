@@ -135,6 +135,21 @@ def one(t, W, H, title, field):
     return out
 
 
+def rate(t):
+    """how fast the picture grows (log a second) and slides (half heights a second) at second t"""
+    d = 1e-3; up = lambda t: math.log(6170 / 180) * (lambda u: 0.35 * u ** 2 + 0.65 * soft(u))(lin((t - UP[0]) / (UP[1] - UP[0]))); dn = lambda t: -math.log(16450 / 1.545) * (lambda u: 0.10 * u + 0.90 * softer(u ** 0.96))(lin((t - DIVE[0]) / (DIVE[1] - DIVE[0]))); f = up if t < (WHIP[0] + WHIP[1]) / 2 else dn
+    p = lambda t: softer((t - WHIP[0]) / (WHIP[1] - WHIP[0])); return -(f(t + d) - f(t - d)) / (2 * d), -4.6 * (p(t + d) - p(t - d)) / (2 * d)
+
+
+def smear(x, t, step):
+    """fills the gaps between the moments of one picture, step seconds apart: otherwise fast things stand there as rows of dots. x: light, (h, w, 3)"""
+    g, v = rate(t); H, W = x.shape[:2]; far = max(abs(g) * step * W / 2, abs(v) * step * H / 2); n = min(int(far / 1.5) + 1, 16)
+    if n < 2: return x
+    yy, xx = np.mgrid[0:H, 0:W].astype(np.float32); S = 0
+    for j in range(n): q = (j + 0.5) / n - 0.5; k = math.exp(-g * step * q); S = S + take(x, (yy - H / 2) * k + H / 2, (xx - W / 2) * k + W / 2 - v * step * q * H / 2)
+    return S / n
+
+
 @shot("tr1_dive")
 def tr1_dive(o):
     import join as J
@@ -145,5 +160,5 @@ def tr1_dive(o):
     def fr(i):
         t = i / FPS; a, b = ends(); n = 1 if t < HOLD - 0.03 or t > LAND[1] + 0.03 else 14; S = 0
         for j in range(n): S = S + one(t + ((j + 0.5) / n - 0.5) * 0.62 / FPS * (n > 1), W, H, a, b)
-        x = np.clip(S / n, 0, 1) ** (1 / 2.2) * 255; return Image.fromarray(np.uint8(np.clip(x + np.random.default_rng(i).uniform(0, 1, x.shape[:2])[..., None], 0, 255)))
+        S = smear(np.float32(S / n), t, 0.62 / FPS / n) if n > 1 else S / n; x = np.clip(S, 0, 1) ** (1 / 2.2) * 255; return Image.fromarray(np.uint8(np.clip(x + np.random.default_rng(i).uniform(0, 1, x.shape[:2])[..., None], 0, 255)))
     fr.marks = lambda i: {}; return fr

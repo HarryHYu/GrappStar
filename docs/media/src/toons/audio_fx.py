@@ -742,4 +742,4 @@ def clonk(sec, v, r):
 @fx(-14, 2.5)
 def boom(sec, v, r):
     """the end: one deep, calm hit that dies away. Nothing rattles, nothing rings"""
-    n, t = T(2.6); f = 44 + 26 * np.exp(-t / 0.06); ph = 2 * np.pi * np.cumsum(f) / SR; y = sum(np.sin(k * ph) / k ** 1.5 * np.exp(-t * (1.3 + 0.9 * k)) for k in (1, 2, 3, 4)) * np.minimum(1, t / 0.006); x = lp(r.standard_normal(n), 260) * np.exp(-t / 0.10); return soft_ends(L.place(np.tanh(1.5 * one((y, 0, 1.0), (x, 0, 0.35))), 0), 0.001, 0.6), 0.0
+    n, t = T(2.6); f = 44 + 26 * np.exp(-t / 0.06); ph = 2 * np.pi * np.cumsum(f) / SR; y = sum(np.sin(k * ph) / k * np.exp(-t * (1.1 + 0.5 * k)) for k in (1, 2, 3, 4, 5)) * np.minimum(1, t / 0.006); x = lp(r.standard_normal(n), 260) * np.exp(-t / 0.10); return soft_ends(L.place(np.tanh(1.5 * one((y, 0, 1.0), (x, 0, 0.35))), 0), 0.001, 0.6), 0.0

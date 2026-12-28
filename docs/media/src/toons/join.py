@@ -16,7 +16,7 @@ FONT = "/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf"; FF = [
 
 HELD = {"bu4_title": 206, "mo4_empty": 96, "en6_wall": 250}                                                # from this picture on the last drawn one stands (punch.py moves in on it): nobody has to draw them
 drawn = lambda k: min(HELD.get(k, 10 ** 6), TL.pictures(k))
-RECUT = {"sp1b_wake": [("sp1_wake", 0, 131)], "sp3b_happy": [("sp3_happy", 0, 50), ("sp3_happy", 80, 97), ("sp3_happy", 120, 188)], "sp4b_stuck": [("sp4_stuck", 9, 104)], "sp5b_alone": [("sp5_alone", 48, 167)], "mo6b_whack": [("mo6_whack", 0, 119), ("mo6b_whack", 120, 311)]}      # the short start: these pictures of finished shots, one after the other (film/spirit has them)
+RECUT = {"in1_wipe": [("en2_back", 12, 137)], "sp1b_wake": [("sp1_wake", 0, 131)], "sp3b_happy": [("sp3_happy", 0, 50), ("sp3_happy", 80, 97), ("sp3_happy", 120, 188)], "sp4b_stuck": [("sp4_stuck", 9, 104)], "sp5b_alone": [("sp5_alone", 48, 167)], "mo6b_whack": [("mo6_whack", 0, 119), ("mo6b_whack", 120, 311)]}      # the short start: these pictures of finished shots, one after the other (film/spirit has them)
 def recut(k): return [(q, i) for q, a, b in RECUT[k] for i in range(a, b + 1)]
 
 

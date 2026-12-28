@@ -26,7 +26,7 @@ WHOLE, READY, TOP, UNDER = -16.0, -17.0, -1.65, 13.5                            
 MUSIC = dict(piano=-22.0, shanty=-21.0, banjo=-21.5, beat=-20.5, mission=-22.0, organ=-22.5, far=-28.0)   # loudness of every dress on the desk, before the whole is made louder
 HALL = dict(piano=0.75, shanty=0.16, banjo=0.14, beat=0.30, mission=0.40, organ=0.45, far=1.5)          # how much room the music has
 MOON = ("mo1b_noair", "mo2_throw", "mo3c_yank", "mo4c_orbit", "mo4_empty", "mo5b_far", "mo6b_whack", "en6_wall")            # here only sounds inside his helmet
-PLACE = dict(ca="field", ea="field", bu="studio", en1="studio", ma="field", sp="near", pi="near", en2="near")                    # the echo of a place; near: a very small room; nothing: inside his helmet
+PLACE = dict(ca="field", ea="field", bu="studio", en1="studio", ma="field", sp="near", pi="near", en2="near", in1="near")                  # the echo of a place; near: a very small room; nothing: inside his helmet
 
 
 def cues():

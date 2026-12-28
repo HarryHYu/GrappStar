@@ -1,7 +1,7 @@
 """The order and length of all shots of the project film. Only this file decides lengths. No Blender needed. python timeline.py prints the clock."""
 FPS = 24
 # second version (27 Dec 2026, after the student had seen the first): a letter b in a name = made new. SHOTLIST2.md says what happens in it
-ORDER = [("in0_name", 4.25),                                  # sixth version: black, the title and a name, the main tune (intro.py)
+ORDER = [("in1_wipe", 5.25),                                  # seventh version: black, the Martian wipes it off the camera, the main tune (pictures 12 to 137 of en2_back)
          ("sp2b_made", 6.0), ("sp1b_wake", 5.5), ("sp3b_happy", 5.75), ("sp4b_stuck", 4.0), ("sp5b_alone", 5.0), ("sp7b_still", 5.0),      # fourth version (SHOTLIST4.md): the start in half the time, in the order in which it happened
          ("pi1b_stuck", 5.5), ("pi2_throw", 4.5), ("pi3_pull", 6.0), ("ca1_cart", 12.0),
          ("mo1b_noair", 4.5), ("mo2_throw", 6.0), ("mo3c_yank", 11.0), ("mo4c_orbit", 5.0), ("mo4_empty", 6.0),

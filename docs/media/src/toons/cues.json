@@ -520,7 +520,7 @@
  [9.17, "bell", 2.0, 0],
  [9.3, "stone", 0.25, -0.05, {"big": 0.6}]],
 "en3c_card": [
- [0.25, "boom", 1.0, 0]]},
+ [0.25, "boom", 0.5, 0]]},
 "music": [
  {"dress": "shanty", "from": ["in1_wipe", 0], "to": ["sp2b_made", 0], "form": "1 2 3 4", "gain": 1.5, "ring": 0.35},
  {"dress": "piano", "from": ["sp2b_made", 0], "to": ["sp1b_wake", 0], "form": "1 2 3 4", "minor": false, "busy": 1.0, "gain": 4, "ring": 0.3},

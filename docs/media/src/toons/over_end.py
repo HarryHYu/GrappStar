@@ -6,7 +6,7 @@ VOICE = {"en4b_anchor": [(0.15, 0.15, "short grunt, pushes the flag in"), (0.65,
 FONT = "/usr/share/fonts/truetype/liberation/LiberationSans-%s.ttf"
 
 LINE = ""                                                            # the free line for the student: write it here, it comes at the bottom of the card. Empty = nothing is shown
-PHOTOS = ("NASA/JPL/Cornell,  NASA/KSC,  NASA/JPL-Caltech,  NASA/JPL-Caltech/Cornell University,", "NASA/JPL/Texas A&M/Cornell.  Some photos were edited.")          # the single credits of the photos in act 1, see PHOTOS.md
+PHOTOS = ("NASA/JPL/Cornell,  NASA/KSC,  NASA/JPL-Caltech,  NASA/JPL-Caltech/Cornell University,", "NASA/JPL/Texas A&M/Cornell.  Some photos were edited.", "The dive to Earth: NASA,  Copernicus Sentinel-2 (EOX),  © State of New South Wales (Spatial Services).")          # the single credits of the photos in act 1, see PHOTOS.md
 
 
 def f(h, px, bold=False): return ImageFont.truetype(FONT % ("Bold" if bold else "Regular"), max(6, int(round(px * h / 1080))))
@@ -36,13 +36,14 @@ def en1_size(t, im, m):
         for w, col in ((5, (*INK, q)),):
             k = max(1, round(w * H / 1080)); e = 0.018 + (0.0025 if w == 9 else 0); d.line((x0 * W, y * H, x1 * W, y * H), fill=col, width=k); [d.line((x * W, (y - e) * H, x * W, (y + e) * H), fill=col, width=k) for x in (x0, x1)]
         im = im.convert("RGBA"); im.alpha_composite(L); im = write(im.convert("RGB"), [(c, y - 0.052, "16 cm", 64, True, a, "mm")], ink=INK)
-    p, q0, q = show(t, 0.5, 4.6), show(t, 5.3, 7.9, 0.3, 0.2), show(t, 8.15, 10.2, 0.2, 0.25)                 # too weak; then it grows (8.15): bigger rover, bigger anchor; then room for the list
-    return write(im, [(0.5, 0.865, "This is a small prototype.", 54, True, p, "mm"), (0.5, 0.900, "This one is far too weak for Spirit.", 54, True, q0, "mm"), (0.5, 0.900, "Bigger rover, bigger anchor.", 58, True, q, "mm")], ink=INK)
+    p, q0, q, z = show(t, 0.5, 4.6), show(t, 5.3, 7.9, 0.3, 0.2), show(t, 8.15, 10.2, 0.2, 0.25), show(t, 10.45, 13.85, 0.25, 0.15)                 # too weak; then it grows (8.15): bigger rover, bigger anchor; then room for the list
+    return write(im, [(0.5, 0.865, "This is a small prototype.", 54, True, p, "mm"), (0.5, 0.900, "It holds about 4 kg. Far too weak for Spirit.", 54, True, q0, "mm"), (0.5, 0.900, "Bigger rover, bigger anchor.", 58, True, q, "mm"),
+                      (0.5, 0.845, "2.5 times as long: holds about 20 kg", 54, True, z, "mm"), (0.5, 0.902, "4 times as long: holds about 50 kg", 54, True, z, "mm"), (0.5, 0.954, "in garden soil, by our sums", 38, False, z, "mm")], ink=INK)          # SCALE.md: how they were worked out
 
 
 def en3_card(t, im, m):
     b = show(t, 5.55, 99, 0.35); k = 1 - b; a, c, e = show(t, 0.25, 99, 0.5) * k, show(t, 0.75, 99, 0.5) * k, show(t, 1.1, 99, 0.5) * k; W, H = im.size
-    r = [(0.5, 0.235, "GRAPPSTAR", 128, True, a, "mm"), (0.5, 0.435, "Thanks for watching!", 60, True, c, "mm"), (0.5, 0.515, "Animation: computer pictures of our real design.", 46, False, c, "mm"), (0.5, 0.665, "Photos: courtesy NASA", 50, False, e, "mm"), (0.5, 0.732, PHOTOS[0], 36, False, e * 0.8, "mm"), (0.5, 0.772, PHOTOS[1], 36, False, e * 0.8, "mm"), (0.5, 0.885, LINE, 44, False, e if LINE else 0, "mm")]
+    r = [(0.5, 0.235, "GRAPPSTAR", 128, True, a, "mm"), (0.5, 0.435, "Thanks for watching!", 60, True, c, "mm"), (0.5, 0.515, "Animation: computer pictures of our real design.", 46, False, c, "mm"), (0.5, 0.665, "Photos: courtesy NASA", 50, False, e, "mm"), (0.5, 0.732, PHOTOS[0], 36, False, e * 0.8, "mm"), (0.5, 0.772, PHOTOS[1], 36, False, e * 0.8, "mm"), (0.5, 0.812, PHOTOS[2], 36, False, e * 0.8, "mm"), (0.5, 0.885, LINE, 44, False, e if LINE else 0, "mm")]
     im = write(im, r, edge=(0, 0, 0)); u = min(1.0, max(0.0, (t - 0.45) / 0.7)); u = 1 - (1 - u) ** 3; w = 0.075 * u; v = int(255 * k)
     if w > 0.001: ImageDraw.Draw(im).rectangle(((0.5 - w) * W, 0.336 * H, (0.5 + w) * W, 0.341 * H), fill=(v, int(v * 0.416), int(v * 0.075)))
     return im

@@ -358,6 +358,45 @@ def en2_back(o):
     return fr
 
 
+@shot("in1_wipe", spp=14, ev=0.25, blur=False, noise=0.06)
+def in1_wipe(o):
+    """the start of the film: black. The little green Martian wipes the whole picture clean, four strokes on the beat, puts the cloth away on its own side, leans in, tilts his head, waves with the other hand. A plain picture, not the rover's eye: no round edge, no lids"""
+    w, h = o["w"], o["h"]; m = Q.Moon(23, red=True, hills=0.8, near=(1.6, 1.6)); m.cr = []; m.build(); m.rocks(1500, 7.0, seed=12, clear=0.9); Q.mars_air(-150, 30, 3.6); E.area("face", (0.2, 0.5, 1.2), (0.95, 0, 0.6), 0.8, 7, (1, 0.90, 0.78))
+    E.camera((0, 0, 0.66), (1, 0, 0.66), 26, 9.0, (0.75, 0, 0.66)); al = Actor("alien", "alien"); cl = K.mat("cloth", "#d9d2c3", 0.95, vary=0.05, bevel=0, spec=0.05); D_ = 0.36; tx = 0.5 * 36 / 26; BEAT = 17 / 32
+    S0, S1 = BEAT, 5 * BEAT; hw, hh = 960, 540; yy, xx = np.mgrid[0:hh, 0:hw].astype(np.float32); U, V = (xx + 0.5 - hw / 2) / (hw / 2), (yy + 0.5 - hh / 2) / (hw / 2); rag = noise(hh, hw, 1.3, 14); ROW = [(0.0, 0.0), (0.72, 0.0), (1.22, -0.40), (1.75, -0.41), (2.25, 0.41), (2.78, 0.42), (3.25, 0.30), (4.0, 0.02)]
+    def hand(t):
+        """where the cloth is on the glass, parts of half the width, right and down: from the right to the left and back, twice; middle, top, bottom, middle"""
+        u = 4 * lin((t - S0) / (S1 - S0)); k = max(j for j, q in enumerate(ROW[:-1]) if q[0] <= u); (a, p), (b, q) = ROW[k], ROW[k + 1]; return 0.93 * math.cos(math.pi * u), p + (q - p) * soft((u - a) / (b - a))
+    way = [(t, *hand(t)) for t in np.linspace(S0 - 0.10, S1, 230)]
+    def clean(t):
+        c = np.zeros((hh, hw), np.float32)
+        for k, x, y in way:
+            if k > t: break
+            r = 0.262 * lin((t - S0 + 0.10) / 0.12); y0, y1, x0, x1 = (int(np.clip(q, 0, n)) for q, n in (((y - 0.33) * hw / 2 + hh / 2, hh), ((y + 0.33) * hw / 2 + hh / 2, hh), ((x - 0.33) * hw / 2 + hw / 2, hw), ((x + 0.33) * hw / 2 + hw / 2, hw))); b = np.s_[y0:y1, x0:x1]
+            c[b] = np.maximum(c[b], np.clip((r + 0.09 * (rag[b] - 0.5) - np.hypot(U[b] - x, V[b] - y)) / 0.050, 0, 1))
+        c = c * c * (3 - 2 * c); c = np.maximum(c, soft((t - S1 + 0.10) / 0.40)); return np.asarray(Image.fromarray((c * 255).astype(np.uint8)).resize((w, h), Image.BICUBIC), np.float32)[..., None] / 255
+    def cloth(p, t):
+        """a rag in his hand, pressed flat on the glass (x towards him)"""
+        drop("rag"); k = K.Kit("rag"); n = 13; g = np.linspace(-1, 1, n); v = []
+        for a in g:
+            for b in g: r_ = 0.080 * (1 - 0.10 * abs(a * b)); f = max(abs(a), abs(b)); v.append((p[0] - 0.040 + 0.018 * f ** 2 + 0.008 * math.sin(5 * a + 3 * b + 9 * t), p[1] + r_ * (a + 0.08 * math.sin(3 * b + 7 * t)), p[2] + 0.92 * r_ * (b + 0.10 * math.sin(4 * a + 6 * t)) - 0.012 * f))
+        k.add(v, [(i * n + j, i * n + j + 1, (i + 1) * n + j + 1, (i + 1) * n + j) for i in range(n - 1) for j in range(n - 1)], cl, smooth=True)
+    P = Keys([(0.0, dict(lean=(0, 10, 0), head=(0, 4, 0), gaze=(1, 0, 0), wide=0.0, mouth=0.0, near=0.0)), (S1, dict()), (2.92, dict(lean=(0, -2, 0), wide=0.5), brake), (3.28, dict(lean=(0, 16, 0), head=(0, 2, 0), wide=1.0, near=1.0)), (3.60, dict()), (3.95, dict(head=(-20, 2, 0), mouth=0.15, near=0.65, lean=(0, 9, 0)), pop), (4.35, dict(lean=(0, 3, 0), near=0.25, mouth=0.55, wide=0.55)), (5.5, dict(head=(-14, 0, 0), near=0.2, mouth=0.7))], dict(mouth=0.0))
+    def one(t):
+        p = P(t); x, y = hand(t); work = 1 - soft((t - S1) / 0.35); root = T(0.80 - 0.10 * p.pop("near"), -0.11 * x * work * up(t, S0 - 0.3, S0) - 0.055 * up(t, 3.6, 4.4), 0.055 + 0.006 * math.sin(4.2 * t)) @ R("Z", 180); I = root.inverted(); g = Vector((D_, -x * tx * D_, 0.66 - y * tx * D_)).lerp(Vector((0.62, -0.36, 0.38)), soft((t - S1) / 0.42))
+        q = 0.055 * math.sin(2 * math.pi * 1.9 * (t - 4.45)) * up(t, 4.4, 4.6); f = Vector((0.60, 0.33, 0.38)).lerp(Vector((0.52, 0.205 + q, 0.70 + 0.02 * math.cos(2 * math.pi * 1.9 * (t - 4.45)))), up(t, 4.05, 4.45))
+        to = I @ Vector((0.0, -x * 0.10, 0.66 - y * 0.10)) - I @ Vector((0.80, 0, 0.62)); p.update(L=tuple(I @ (g + Vector((0.085, 0, 0)))), R=tuple(I @ f), gaze=tuple(to.normalized().lerp(Vector((1, 0, 0.02)), 1 - work))); al.set(p, root); cloth(g, t); c = clean(t)
+        if c.max() <= 0: return np.zeros((h, w, 3), np.float32)
+        a = np.nonzero(c.max((1, 2)) > 0)[0]; l = np.nonzero(c.max((0, 2)) > 0)[0]; r = bpy.context.scene.render; r.use_border = True; r.use_crop_to_border = False; r.border_min_x, r.border_max_x, r.border_min_y, r.border_max_y = l[0] / w, (l[-1] + 1) / w, 1 - (a[-1] + 1) / h, 1 - a[0] / h                   # what is still black is not worked out
+        return (frame(at=int(t * FPS)) * c) ** 2.2
+    def fr(i):
+        t = i / FPS
+        if t < S0 - 0.13: return Image.new("RGB", (w, h))
+        n = (5 if w > 1900 else 4) if t < S1 + 0.45 and w > 1200 else 1; sc = bpy.context.scene; had = sc.cycles.samples; sc.cycles.samples = max(4, math.ceil(had * 1.6 / n)) if n > 1 else had; a = sum(one(t + ((j + 0.5) / n - 0.5) * 0.5 / FPS) for j in range(n)) / n; sc.cycles.samples = had
+        return Image.fromarray((np.clip(a, 0, 1) ** (1 / 2.2) * 255 + 0.5).astype(np.uint8))
+    return fr
+
+
 # ------------------------------------------------------------------ sp7: from outside
 STILL0, STILL1 = (0.57, 0.71, 0.36, 0.40), O.BOAT                   # place in the picture: middle of the rover, where it touches the ground, its width, the horizon. First and last picture
 KM = 0.2                                                            # one metre in this scene

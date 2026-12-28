@@ -1,7 +1,7 @@
-"""Act 9, the end: en6_wall. He finishes his wall against the dart, steps back, wipes his "forehead" on the outside of the helmet, feels safe, and his own anchor, once round the Moon, gets him from behind and takes him through the wall.
+"""Act 9, the end: en6_wall. He finishes his wall against the dart (tall, only a little wider than he is, a chair stands ready), steps back, wipes his "forehead" on the outside of the helmet, feels safe, and his own anchor, once round the Moon, gets him from behind and takes him through the wall.
 How the wall falls is worked out once by Blender's rigid bodies and lies in wall_fall.npz:   python film_wall.py bake
 Lengths of the stage are his own (G metres each): x = to the right in the picture, y = away from the camera, z = up."""
-import math, os
+import math, os, sys
 import bpy
 import visor
 from mathutils import Quaternion
@@ -14,24 +14,27 @@ G = 0.34
 HIT = 182 / FPS                                                      # the anchor is in his back
 V = 0.072 * FPS / G                                                   # its speed on the stage, a second
 CUT = 10.4                                                          # black
-A0, B0 = (-0.30, 0.0), (0.45, 0.0)                                      # where he stands at the wall, and three steps back
-YA, YB, YC = 205.0, 226.0, 216.0                                       # which way he faces: at the wall, for us, over his wall
-WA = math.radians(20); WD = Vector((math.sin(WA), math.cos(WA), 0)); WN = Vector((math.cos(WA), -math.sin(WA), 0))      # along the wall (away from us), out of it towards him
-W0 = Vector((A0[0], A0[1], 0)) + 0.52 * Vector((math.cos(math.radians(200)), math.sin(math.radians(200)), 0)) - WD * 0.06      # the middle of the last block
-BL, BW, BH = 0.45, 0.22, 0.215; ROWS = 4
-TIP = 8.30                                                          # the last block that still stands begins to rock
+A0 = (-0.25, 0.0)                                                     # where he stands at the wall: right in front of its middle
+YA, YB, YC = 172.0, 214.0, 208.0                                       # which way he faces: at the wall, for us, over his wall
+WA = math.radians(38); WD = Vector((math.sin(WA), math.cos(WA), 0)); WN = Vector((math.cos(WA), -math.sin(WA), 0))      # along the wall (away from us), out of it towards him
+FAR = 0.90                                                           # from him on the ground to the middle of the wall; the wall is higher than he is, so he has to jump
+W0 = Vector((A0[0], A0[1], 0)) - WN * FAR                               # the middle of the wall, and of the last block
+B0 = (0.38, W0.y)                                                     # three steps back: now the anchor, he and the middle of the wall lie on one line across the picture
+GU = 1.62 / G; OFF, UP = 0.50, 0.85; LAND = OFF + 2 * UP                  # the Moon's pull on the stage; when he takes off, how long he rises, when he lands
+BL, BW, BH = 0.45, 0.22, 0.215; ROWS = 13
+TIP = 8.08                                                          # the last block that still stands begins to rock
 SEE = 96                                                             # pictures a second in wall_fall.npz
 FALL = os.path.join(HERE, "wall_fall.npz")
 
 
 def stones():
-    """[(place, (length, width, height))], the last one is the one he puts on"""
+    """[(place, (length, width, height))], the last one is the one he puts on. The wall is three blocks wide: a little wider than he is"""
     r = np.random.default_rng(12); out = []
     for c in range(ROWS):
-        row = [(0.45 * i, BL) for i in range(4)] if (ROWS - 1 - c) % 2 == 0 else [(-0.1125, BL / 2)] + [(0.225 + 0.45 * i, BL) for i in range(3)] + [(1.4625, BL / 2)]
+        row = [(-BL, BL), (0, BL), (BL, BL)] if (ROWS - 1 - c) % 2 == 0 else [(-1.25 * BL, BL / 2), (-BL / 2, BL), (BL / 2, BL), (1.25 * BL, BL / 2)]
         for s, l in row:
-            last = c == ROWS - 1 and s == 0; a, b, w = r.uniform(-0.008, 0.008), r.uniform(-0.014, 0.014), r.uniform(-2.6, 2.6) * (0.4 if last else 1)
-            p = W0 + WD * (s + a) + WN * b; out.append((T(p.x, p.y, BH * (c + 0.5)) @ R("Z", 90 - math.degrees(WA) + w), (l - 0.012, BW - 0.006 + r.uniform(-0.012, 0.008), BH - 0.003)))
+            top = c == ROWS - 1 and abs(s) < 0.1; a, b, w = r.uniform(-0.006, 0.006) * (0.2 if top else 1), r.uniform(-0.008, 0.008) * (0.4 if top else 1), r.uniform(-1.7, 1.7) * (0.2 if top else 1)
+            p = W0 + WD * (s + a) + WN * b; out.append((T(p.x, p.y, BH * (c + 0.5)) @ R("Z", 90 - math.degrees(WA) + w), (l - 0.012, BW - 0.006 + r.uniform(-0.007, 0.005), BH - 0.003)))
     k = [i for i, (m, _) in enumerate(out) if m.translation.z > (ROWS - 1) * BH and (m.translation.xy - W0.xy).length < 0.1][0]; out.append(out.pop(k)); return out
 
 
@@ -40,33 +43,40 @@ def gone(t):
     n = max(0.0, (t - HIT) * FPS); return V / FPS * n + 0.030 * n * n
 
 
-def bake():
-    sc = bpy.context.scene; [bpy.data.objects.remove(o) for o in list(sc.objects)]; sc.render.fps = SEE; sc.gravity = (0, 0, -1.62 / G); bpy.ops.rigidbody.world_add(); w = sc.rigidbody_world; w.substeps_per_frame = 12; w.solver_iterations = 40
+CROSS = W0                                                            # the anchor's line goes through the middle of the wall
+WALL = min((k / 480 for k in range(int(HIT * 480), int(HIT * 480) + 400) if gone(k / 480) > B0[0] - CROSS.x - 0.64), default=9)      # he is at the wall
+
+
+def jump(t):
+    """how high he floats, how far he has drifted to the wall"""
+    a = t - OFF; z = GU * UP * a - GU * a * a / 2 if 0 < a < 2 * UP else 0.0; return z, float(path([(-1, 0), (OFF, 0), (1.12, 0.08), (1.32, 0.27), (1.62, 0.27), (LAND, 0), (12, 0)])(t)[0])
+
+
+BAKE = dict(rub=0.45, bounce=0.10, short=0.97, rad=0.40, high=1.80, speed=1.0, side=0.0, seed=1)      # found by trying (see bake)
+
+
+def bake(out_=None, **o):
+    """the whole wall is loose. rub, bounce: of the blocks; short: they are this much shorter than one sees, so that they do not jam; rad, high: he and the anchor, who push; speed: how much of his speed the push has; side: how far beside the middle"""
+    o = {**BAKE, **o}
+    sc = bpy.context.scene; [bpy.data.objects.remove(q) for q in list(sc.objects)]; sc.render.fps = SEE; sc.gravity = (0, 0, -1.62 / G); bpy.ops.rigidbody.world_remove() if sc.rigidbody_world else None; bpy.ops.rigidbody.world_add(); w = sc.rigidbody_world; w.substeps_per_frame = 12; w.solver_iterations = 40
     t0 = HIT; N = int((CUT + 0.1 - t0) * SEE); w.point_cache.frame_start = 1; w.point_cache.frame_end = N + 2; sc.frame_end = N + 2
     def body(o, kind, shape, mass=1.0):
         bpy.context.view_layer.objects.active = o; o.select_set(True); bpy.ops.rigidbody.object_add(type=kind); q = o.rigid_body; q.collision_shape = shape; q.mass = mass; q.friction = 0.75; q.restitution = 0.12; q.use_margin = True; q.collision_margin = 0.002; o.select_set(False); return q
     def cube(m, s):
         bpy.ops.mesh.primitive_cube_add(size=1); o = bpy.context.object; o.scale = s; bpy.ops.object.transform_apply(location=False, rotation=False, scale=True); o.select_set(False); o.rotation_mode = "QUATERNION"; o.location, o.rotation_quaternion = m.translation, m.to_quaternion(); return o
     fl = cube(T(0, 0, -0.5), (60, 60, 1)); body(fl, "PASSIVE", "BOX").friction = 0.9; B = []
-    for m, s in stones(): o = cube(m, s); q = body(o, "ACTIVE", "BOX", s[0] * s[1] * s[2] * 40); q.linear_damping = 0.0; q.angular_damping = 0.05; q.use_deactivation = True; q.use_start_deactivated = True; B.append(o)
-    bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=3, radius=1); man = bpy.context.object; man.scale = (0.42, 0.34, 0.46); bpy.ops.object.transform_apply(location=False, rotation=False, scale=True); body(man, "PASSIVE", "CONVEX_HULL").kinematic = True
+    for m, s in stones():
+        c = cube(m, (s[0] * o["short"], s[1] * 0.97, s[2])); q = body(c, "ACTIVE", "BOX", s[0] * s[1] * s[2] * 40); q.linear_damping = 0.0; q.angular_damping = 0.05; q.use_deactivation = False; q.friction, q.restitution = o["rub"], o["bounce"]; B.append(c)
+    bpy.ops.mesh.primitive_cylinder_add(vertices=24, radius=o["rad"], depth=o["high"]); man = bpy.context.object; body(man, "PASSIVE", "CONVEX_HULL").kinematic = True; man.rigid_body.friction = 0.1; man.rigid_body.restitution = 0      # he and the anchor: push out what stands in the way; what is above that only comes down
+    for q in B + [fl, man]: q.rigid_body.collision_collections = [q is not man, q is not fl] + [False] * 18
     for f in range(1, N + 3):
-        t = t0 + (f - 1) / SEE; man.location = (B0[0] - 0.10 - gone(t), 0.0, 0.58) if gone(t) < 9 else (-9 - B0[0], 30, 5); man.keyframe_insert("location", frame=f)
-    dg = bpy.context.evaluated_depsgraph_get(); frame = lambda t: int(round((t - t0) * SEE)) + 1
-    def run(n):
-        out = np.zeros((n, len(B), 7))
-        for f in range(1, n + 1):
-            sc.frame_set(f)
-            for j, o in enumerate(B): m = o.evaluated_get(dg).matrix_world; out[f - 1, j] = (*m.translation, *m.to_quaternion())
-        return out
-    # the topmost block of the ruin: rocks twice on its right edge, then over; from there on it falls by itself
-    f0, f1 = frame(TIP), frame(TIP + 1.02); one = run(f0)[-1]; rest = [j for j in range(len(B)) if abs(one[j, 0]) < 1.5]; top = max(rest, key=lambda j: one[j, 2]); print("topmost:", top, one[top, :3].round(2)); M0 = T(*one[top, :3]) @ Quaternion(one[top, 3:]).to_matrix().to_4x4(); q = B[top]; q.rotation_mode = "QUATERNION"
-    s = stones()[top][1]; cs = [M0 @ Vector((a * s[0] / 2, b * s[1] / 2, c * s[2] / 2)) for a in (-1, 1) for b in (-1, 1) for c in (-1, 1)]; low_ = sorted(cs, key=lambda v: v.z)[:4]; edge = sorted(low_, key=lambda v: -v.x)[:2]; mid = (edge[0] + edge[1]) / 2; ax = (edge[1] - edge[0]).normalized(); ax = ax if ax.y > 0 else -ax; print("edge", [tuple(round(v, 2) for v in e) for e in edge])
-    tilt = path([(TIP, 0), (TIP + 0.16, 7), (TIP + 0.32, 0), (TIP + 0.50, 15), (TIP + 0.68, 2), (TIP + 1.04, 52)])
-    for f in range(f0, f1 + 1): m = T(*mid) @ Matrix.Rotation(math.radians(float(tilt(t0 + (f - 1) / SEE)[0])), 4, ax) @ T(*(-mid)) @ M0; q.location, q.rotation_quaternion = m.translation, m.to_quaternion(); q.keyframe_insert("location", frame=f); q.keyframe_insert("rotation_quaternion", frame=f)
-    for f, v in ((1, False), (f0 - 1, False), (f0, True), (f1, True), (f1 + 1, False)): q.rigid_body.kinematic = v; q.rigid_body.keyframe_insert("kinematic", frame=f)
-    sc.frame_set(1); bpy.ops.ptcache.free_bake_all(); out = run(N)
-    print("still up at the end:", [(j, [round(float(v), 2) for v in out[-1, j, :3]]) for j in range(len(B)) if out[-1, j, 2] > 0.2 and abs(out[-1, j, 0]) < 3]); np.savez_compressed(FALL, p=out.astype(np.float32)); print(FALL, out.shape, os.path.getsize(FALL) // 1000, "kB"); print("the topmost:", [(round(t0 + f / SEE, 2), *out[f, top, :3].round(2)) for f in range(f0 - 4, N, 9)])
+        t = t0 + (f - 1) / SEE; x = B0[0] - (gone(min(t, WALL)) + o["speed"] * (gone(t) - gone(min(t, WALL)))); man.location = (x, B0[1] + o["side"], 0.05 + o["high"] / 2 if gone(t) < 9 else 60); man.keyframe_insert("location", frame=f)
+    dg = bpy.context.evaluated_depsgraph_get(); out = np.zeros((N, len(B), 7))
+    for f in range(1, N + 1):
+        sc.frame_set(f)
+        for j, q in enumerate(B): m = q.evaluated_get(dg).matrix_world; out[f - 1, j] = (*m.translation, *m.to_quaternion())
+    if out_ is not None: return out
+    np.savez_compressed(FALL, p=out.astype(np.float32)); print(FALL, out.shape, os.path.getsize(FALL) // 1000, "kB")
 
 
 class Fall:
@@ -76,11 +86,11 @@ class Fall:
         return T(*(a[:3] * (1 - u) + b[:3] * u)) @ Quaternion(q).to_matrix().to_4x4()
 
 
-def block_mat():
+def block_mat(name="moonblock", k=("#66645f", "#8f8c86", "#b1aea7")):
     """grey Moon stone, cut by hand. The grain sticks to the block"""
     from gs_mats import N, srgb
-    n = N("moonblock"); tc = n.node("ShaderNodeTexCoord").outputs["Object"]; o = n.node("ShaderNodeObjectInfo").outputs["Random"]; p = n.vm("ADD", tc, n.node("ShaderNodeObjectInfo").outputs["Location"]) if False else tc
-    a, b, c = n.noise(p, 9.0, 4.0, 0.62), n.noise(p, 30.0, 4.0, 0.68), n.noise(p, 110.0, 3.0, 0.7); w = n.add(n.mul(a, 0.55), n.mul(b, 0.45)); col = n.ramp(w, [(0.30, srgb("#66645f")), (0.52, srgb("#8f8c86")), (0.74, srgb("#b1aea7"))]); col = n.mix(n.mul(o, 0.30), col, srgb("#6d6b67")); return n.finish(n.bsdf(base=col, rough=0.95, spec=0.08, normal=n.bump(n.add(c, n.mul(b, 2.0)), 0.004, 0.8)))
+    n = N(name); tc = n.node("ShaderNodeTexCoord").outputs["Object"]; o = n.node("ShaderNodeObjectInfo").outputs["Random"]; p = n.vm("ADD", tc, n.node("ShaderNodeObjectInfo").outputs["Location"]) if False else tc
+    a, b, c = n.noise(p, 9.0, 4.0, 0.62), n.noise(p, 30.0, 4.0, 0.68), n.noise(p, 110.0, 3.0, 0.7); w = n.add(n.mul(a, 0.55), n.mul(b, 0.45)); col = n.ramp(w, [(0.30, srgb(k[0])), (0.52, srgb(k[1])), (0.74, srgb(k[2]))]); col = n.mix(n.mul(o, 0.30), col, srgb("#6d6b67")); return n.finish(n.bsdf(base=col, rough=0.95, spec=0.08, normal=n.bump(n.add(c, n.mul(b, 2.0)), 0.004, 0.8)))
 
 
 def block(j, s, m, st):
@@ -108,45 +118,59 @@ def bend_round(a, b, l1, l2, hint):
     return m
 
 
+def chair(root):
+    """a plain wooden chair, for later. Forward = +x, the seat at 0.46"""
+    k = K.Kit("chair", root, 17); W = [K.mat("plank%d" % i, c, 0.75) for i, c in enumerate(("#9a6338", "#8a5530", "#a8703f", "#7d4b2a"))]
+    for i in range(4): k.box(0.52, 0.130, 0.040, W[i % 4], T(0.0, -0.210 + 0.140 * i, 0.46) @ R("Z", 0.8 * ((i * 5) % 3 - 1)))
+    for y in (-0.235, 0.235):
+        k.box(0.055, 0.055, 0.46, W[1], T(0.21, y, 0.215)); k.box(0.055, 0.055, 0.46, W[3], T(-0.22, y, 0.215)); k.box(0.050, 0.055, 0.66, W[1], T(-0.275, y, 0.755) @ R("Y", -9)); k.box(0.40, 0.030, 0.045, W[3], T(0, y, 0.19)); k.box(0.46, 0.036, 0.055, W[3], T(0, y, 0.412))
+    k.box(0.036, 0.44, 0.055, W[3], T(0.215, 0, 0.412)); k.box(0.030, 0.44, 0.045, W[0], T(-0.22, 0, 0.25))
+    for z, w in ((0.68, 1), (0.83, 2), (0.99, 0)): k.box(0.034, 0.56, 0.095, W[w], T(-0.263 - 0.158 * (z - 0.68) + 0.020, 0, z) @ R("Y", -9) @ R("X", 0.8 * (w - 1)))
+    return k
+
+
 BEAT = 0.62
-WHISTLE = [(0.0, 2.35), (6.30, HIT)]
+WHISTLE = [(0.0, 3.64), (6.30, HIT)]
 
 
-@shot("en6_wall", spp=12, noise=0.06, quick=[(173, 182, 16), (183, 192, 26), (193, 206, 14)])
+@shot("en6_wall", spp=12, noise=0.06, quick=[(168, 182, 16), (183, 192, 26), (193, 206, 14)])
 def en6_wall(o):
-    m = Prints(9, craters=((1.4, 2.0, 0.6, 0.12), (-0.9, 1.7, 0.35, 0.07), (0.05, -0.75, 0.2, 0.035))); g0 = float(np.mean([m.z(x, 0.0, False) for x in np.linspace(-0.3, 0.3, 13)])); z0 = g0 - 0.005; m.sole = z0 - 0.0045; ST = T(0, 0, z0) @ S(G); unit = lambda p: ST @ Vector(p)
+    m = Prints(9, near=(1.5, 1.4), craters=((1.4, 2.0, 0.6, 0.12), (-0.9, 1.7, 0.35, 0.07), (0.05, -0.75, 0.2, 0.035))); g0 = float(np.mean([m.z(x, 0.0, False) for x in np.linspace(-0.3, 0.3, 13)])); z0 = g0 - 0.005; m.sole = z0 - 0.0045; ST = T(0, 0, z0) @ S(G); unit = lambda p: ST @ Vector(p)
     # the steps: (which foot, leaves the ground, stands again, from, to), places on the stage
     def spot(c, yaw, sg): a = math.radians(yaw); return Vector((c[0] + 0.03 * math.cos(a) - sg * 0.155 * math.sin(a), c[1] + 0.03 * math.sin(a) + sg * 0.155 * math.cos(a), 0))
-    mid = ((A0[0] + B0[0]) / 2 + 0.05, 0.0); steps = {1: [(2.76, 3.06, spot(A0, YA, 1), spot(B0, YB, 1))], -1: [(2.42, 2.72, spot(A0, YA, -1), spot(mid, YA + 8, -1)), (3.10, 3.38, spot(mid, YA + 8, -1), spot(B0, YB, -1))]}
+    mid = ((A0[0] + B0[0]) / 2 + 0.05, (A0[1] + B0[1]) / 2); steps = {1: [(2.76, 3.06, spot(A0, YA, 1), spot(B0, YB, 1))], -1: [(2.50, 2.72, spot(A0, YA, -1), spot(mid, YA + 8, -1)), (3.10, 3.38, spot(mid, YA + 8, -1), spot(B0, YB, -1))]}
     def foot(sg, t):
         p, z = steps[sg][0][2], 0.0
         for a, b, p0, p1 in steps[sg]:
             u = lin((t - a) / (b - a))
             if u > 0: p = p0.lerp(p1, soft(u)); z = 0.10 * math.sin(math.pi * u)
-        return Vector((p.x, p.y, z))
-    way = path([(0, 0), (2.36, 0), (2.76, 0.34), (3.08, 0.70), (3.42, 1.0), (12, 1.0)]); yaw = path([(0, YA), (2.45, YA), (3.40, YB), (6.15, YB), (6.55, YC), (12, YC)])
+        h, d = jump(t); return Vector((p.x, p.y, z + h)) - WN * d
+    way = path([(0, 0), (2.44, 0), (2.76, 0.34), (3.08, 0.70), (3.42, 1.0), (12, 1.0)]); yaw = path([(0, YA), (2.48, YA), (3.40, YB), (6.15, YB), (6.55, YC), (12, YC)])
     r = np.random.default_rng(3); P_ = [(spot(c, y, sg), y + sg * 9) for c, y in ((A0, YA), (B0, YB)) for sg in (1, -1)] + [(spot(mid, YA + 8, -1), YA - 1)]
     for j in range(11):                                              # he has walked about here for a while
         c = (r.uniform(-0.3, 1.9), r.uniform(-0.8, 1.2)); y = r.uniform(0, 360); q = [spot(c, y, sg) for sg in (1, -1)]; P_ += [(p, y) for p in q if min((p - a).length for a, _ in P_) > 0.36]
-    m.boots = [(*(unit(p + Vector((0.045 * math.cos(math.radians(y)), 0.045 * math.sin(math.radians(y)), 0))))[:2], math.radians(y)) for p, y in P_]; m.build(); m.rocks(seed=8, clear=0.75); fl = ground(m, -2.6, 1.6, -1.2, 1.6); SUN = (-122, 26); Q.space(*SUN, 5.6, (76.0, 15.5, 1.9))
+    m.boots = [(*(unit(p + Vector((0.045 * math.cos(math.radians(y)), 0.045 * math.sin(math.radians(y)), 0))))[:2], math.radians(y)) for p, y in P_]; m.build(); m.rocks(seed=8, clear=0.75); fl = ground(m, -2.6, 1.8, -1.4, 1.8); SUN = (-108, 27); Q.space(*SUN, 5.6, (68.5, 9.5, 1.9))
     # the camera stands in front of the stage and looks straight along y: across the picture is x and nothing else
     def eye(x, z, y, tz): return np.array([x, y, z, x, 0.0, tz, 38, 9.0, x, 0.0, 0.42])
-    WIDE, NEAR = eye(0.045, 0.150, -1.86, 0.375), eye(0.105, 0.245, -1.28, 0.395); cam = Cam([(0, (0, -1.8, 0.15), (0, 0, 0.38), 38), (1, (0, -1.8, 0.15), (0, 0, 0.38), 38)], shake=lambda t: tuple(sum(q) for q in zip(quake(t, HIT, 0.012, 0.40), quake(t, HIT + 3 / FPS, 0.014, 0.55, 2))))
-    cam.w = lambda t: WIDE + (NEAR - WIDE) * (0.16 * soft(t / 2.4) * (1 - up(t, 6.0, 7.1)) + (1 - 0.16) * up(t, 2.9, 4.5) * (1 - up(t, 5.95, 7.1)))
+    WIDE, NEAR, MID = eye(0.090, 0.170, -3.00, 0.600), eye(0.030, 0.300, -1.80, 0.420), eye(0.030, 0.170, -2.26, 0.460); cam = Cam([(0, (0, -1.8, 0.15), (0, 0, 0.38), 38), (1, (0, -1.8, 0.15), (0, 0, 0.38), 38)], shake=lambda t: tuple(sum(q) for q in zip(quake(t, HIT, 0.012, 0.40), quake(t, WALL, 0.016, 0.60, 2))))
+    def view(t): a, b = up(t, 2.55, 4.5), up(t, 5.95, 7.1); q = WIDE * (1 - a) + NEAR * a; return q * (1 - b) + MID * b
+    cam.w = view
     him = Actor("astronaut", "him"); K.mat("iron", "#79838d", 0.42, 0.25); K.mat("iron2", "#939da6", 0.40, 0.25); an = K.anchor(root=Matrix()); SIZE = 0.50
     # ---- the wall
-    bm = block_mat(); ST_ = stones(); fall = Fall() if os.path.exists(FALL) else None; BK = [block(j, s, bm, None) for j, (_, s) in enumerate(ST_)]; LAST = len(BK) - 1; MW = ST_[LAST][0]
+    bm = block_mat(); ST_ = stones(); fall = Fall() if os.path.exists(FALL) else None; BK = [block(j, s, bm, None) for j, (_, s) in enumerate(ST_)]; LAST = len(BK) - 1; BK[LAST].data.materials[0] = block_mat("moonblock_last", ("#8f8c84", "#bdb9b0", "#dad6cc")); MW = ST_[LAST][0]
     def lastblock(t):
         """in his hands, down onto the wall, pushed straight"""
-        dz = float(path([(-1, 0.20), (0.0, 0.19), (0.18, 0.18), (0.62, 0.0), (12, 0)])(t)[0]); a = float(path([(-1, 22), (0.2, 20), (0.62, 11), (0.95, 11), (1.12, 4), (1.22, 4), (1.42, 0), (12, 0)])(t)[0]); b = float(path([(-1, 0.045), (0.95, 0.045), (1.12, 0.015), (1.22, 0.015), (1.42, 0), (12, 0)])(t)[0]); ro = 7 * (1 - up(t, 0.50, 0.66, rush))
-        return T(*(WN * b)) @ T(0, 0, dz) @ MW @ R("Z", a) @ R("X", ro * 0.7)
+        z, d = jump(t); on = up(t, 1.11, 1.27); rel = float(path([(-1, 0.82), (0.08, 0.82), (0.36, 0.68), (0.52, 0.93), (0.95, 1.11), (12, 1.11)])(t)[0]); top = float(path([(-1, 0.07), (1.23, 0.07), (1.34, 0.0), (12, 0)])(t)[0]); n = float(path([(-1, FAR - 0.53), (OFF, FAR - 0.53), (1.12, 0.29), (1.30, 0.0), (12, 0)])(t)[0]); p = MW.translation
+        return T(p.x + WN.x * n, p.y + WN.y * n, (z + rel) * (1 - on) + (p.z + top) * on) @ MW.to_3x3().to_4x4() @ R("Z", 26 * (1 - up(t, 0.50, 1.10))) @ R("X", 5 * math.sin(t * 7) * (1 - up(t, 0.5, 0.9)))
     def blk(j, t):
         if t >= HIT and fall: return fall.at(j, t)
         return lastblock(t) if j == LAST else ST_[j][0]
     # ---- the man
     akim = dict(L=(0.03, 0.40, 0.56), R=(0.03, -0.40, 0.56), eL=(-0.5, 1, 0.1), eR=(-0.5, -1, 0.1)); hold = dict(eL=(-0.2, 1, -0.6), eR=(-0.2, -1, -0.6)); side = dict(L=(0.10, 0.44, 0.60), R=(0.10, -0.44, 0.60), eL=(-0.6, 0.6, -0.5), eR=(-0.6, -0.6, -0.5))
-    keys = Keys([(0.0, dict(hip=(0.03, 0, 0.485), lean=(0, 10, 0), head=(0, 4, 24), gaze=(1, -0.35, -0.10), lid=0.34, brow=6, **hold)), (0.62, dict(hip=(0.05, 0, 0.465), lean=(0, 16, 0), head=(0, 8, 24))), (0.95, dict()), (1.12, dict(hip=(0.06, 0, 0.465), lean=(0, 18, -5))), (1.22, dict()), (1.42, dict(lean=(0, 18, 5))), (1.62, dict(hip=(0.03, 0, 0.485), lean=(0, 11, 0), head=(0, -4, 28))), (2.32, dict()),
-        (2.62, dict(hip=(0, 0, 0.475), lean=(0, -1, 0), head=(0, 2, 26), gaze=(1, -0.30, -0.08), **side)), (3.35, dict(lean=(0, 2, 0), head=(0, 0, 16))), (3.60, dict(hip=(0, 0, 0.495), lean=(0, -5, 0), head=(0, -6, 12), lid=0.40, brow=9, browz=0.015, **akim)), (3.72, dict(head=(0, -9, 12))), (3.88, dict(head=(0, 9, 12), hip=(0, 0, 0.485))), (4.08, dict(head=(0, -8, 12), hip=(0, 0, 0.495))), (4.22, dict()),
+    air = dict(toe=(28, 34))
+    keys = Keys([(0.0, dict(hip=(0.0, 0, 0.485), lean=(0, 4, -6), head=(0, -4, 46), gaze=(1, -0.30, 0.10), lid=0.30, brow=6, **hold)), (0.08, dict()), (0.36, dict(hip=(-0.05, 0, 0.335), lean=(0, 24, -8), head=(0, -16, 48), lid=0.45, brow=-4)), (OFF, dict(hip=(0.02, 0, 0.545), lean=(0, 2, -10), head=(0, -6, 52), lid=0.10, brow=14), rush), (1.12, dict(hip=(0, 0, 0.50), lean=(0, 4, -16), head=(0, 8, 58), gaze=(1, -0.45, -0.25), lid=0.22)), (1.34, dict(lean=(0, 3, -18), head=(0, 12, 60))), (1.68, dict(lid=0.36, brow=8)), (1.96, dict(lean=(0, 0, -8), head=(0, -2, 52), gaze=(1, -0.1, -0.35), eL=(-0.2, 1, -0.4), eR=(-0.2, -1, -0.4))), (LAND, dict(hip=(0, 0, 0.50), head=(0, 4, 48))),
+        (LAND + 0.11, dict(hip=(-0.05, 0, 0.345), lean=(0, 20, -4), head=(0, -10, 44), lid=0.6)), (LAND + 0.30, dict(hip=(0, 0, 0.49), lean=(0, 0, 0), head=(0, -4, 42), lid=0.30)),
+        (2.72, dict(hip=(0, 0, 0.475), lean=(0, -1, 0), head=(0, -4, 34), gaze=(1, -0.30, -0.08), **side)), (3.35, dict(lean=(0, 0, 0), head=(0, -6, 16))), (3.60, dict(hip=(0, 0, 0.495), lean=(0, -5, 0), head=(0, -6, 12), lid=0.40, brow=9, browz=0.015, **akim)), (3.72, dict(head=(0, -9, 12))), (3.88, dict(head=(0, 9, 12), hip=(0, 0, 0.485))), (4.08, dict(head=(0, -8, 12), hip=(0, 0, 0.495))), (4.22, dict()),
         (4.55, dict(head=(-14, 10, 10), lean=(-3, 3, 0), gaze=(1, 0.10, 0.45), lid=0.45, brow=4, browz=0.0)), (5.36, dict(head=(-10, 8, 14), lid=0.60)),
         (5.56, dict(head=(0, 8, 20), lean=(0, 2, 0), gaze=(1, 0.40, -0.35), lid=0.16, brow=14, browz=0.02)), (5.80, dict()), (5.90, dict(head=(10, 0, 6), gaze=(1, 0.05, 0.02), brow=20, browz=0.03, hip=(0, 0, 0.503))), (6.06, dict()), (6.22, dict(head=(0, 2, 10), hip=(0, 0, 0.485), brow=6, browz=0.0, gaze=(1, 0.2, -0.2), lid=0.3))
         , (6.52, dict(hip=(0, 0, 0.495), lean=(0, -7, 0), head=(0, -4, 14), gaze=(1, -0.42, -0.04), lid=0.50, brow=8, browz=0.012, **akim)), (HIT, dict()),
@@ -157,26 +181,28 @@ def en6_wall(o):
     hipv = Vector((0, 0, 0.55))
     def man(t):
         """his own space on the stage"""
-        u = float(way(t)[0]); c = Vector((A0[0] + (B0[0] - A0[0]) * u, 0, 0)); M = T(*c) @ R("Z", float(yaw(t)[0]) - (8 * soft((t - HIT) * FPS / 3) if t > HIT else 0))
+        u = float(way(t)[0]); z, d = jump(t); c = Vector((A0[0] + (B0[0] - A0[0]) * u, A0[1] + (B0[1] - A0[1]) * u, z)) - WN * d; M = T(*c) @ R("Z", float(yaw(t)[0]) - (8 * soft((t - HIT) * FPS / 3) if t > HIT else 0))
         if t > HIT: n = (t - HIT) * FPS; M = T(-gone(t), 0, 0.05 * soft(n / 4)) @ T(*c) @ T(*hipv) @ R("Y", -20 * soft(n / 6)) @ T(*(-hipv)) @ T(*(-c)) @ M
         return M
     def wiping(t):
         """the glove on the glass: angle round the head, how high, how far off the glass"""
         az, el, off = path([(4.30, 45, 0, 0.22), (4.58, 6, 25, 0.0), (4.90, 72, 27, 0.0), (5.00, 72, 27, 0.012), (5.26, 8, 23, 0.0), (5.36, 8, 23, 0.004), (5.52, 40, 6, 0.20)])(t); a, e = math.radians(az), math.radians(el); return Vector((math.cos(a) * math.cos(e), math.sin(a) * math.cos(e), math.sin(e))) * (0.385 + 0.058 + off)
     def grip(t, sg):                                                   # his hands on the ends of the last block, then flat on top for the pats
-        B = lastblock(t); e = -1 if sg > 0 else 1; h = B @ Vector((e * 0.250, -0.075 if sg > 0 else 0, -0.05 if sg > 0 else -0.01)); p = 0.055 * sum(max(0, 1 - abs(t - q) / 0.13) for q in (1.72, 2.02)); q = B @ Vector((e * 0.10 - 0.02, 0, 0.155 + p)); return h.lerp(q, up(t, 1.46, 1.62))
-    def whistling(t): return max(up(t, a, a + 0.12) * (1 - up(t, b - 0.10, b)) if b < HIT else up(t, a, a + 0.15) * (t < HIT) for a, b in ((-1, 2.35), WHISTLE[1]))
+        B = lastblock(t); e = -1 if sg > 0 else 1; h = B @ Vector((e * 0.250, -0.075 if sg > 0 else 0, -0.04)); h = h.lerp(B @ Vector((e * 0.13, -0.176, 0.02)), up(t, 1.06, 1.20)); p = 0.075 * (up(t, 1.44, 1.51) - up(t, 1.51, 1.57, rush)); q = B @ Vector((e * 0.10 - 0.02, -0.110, 0.205 + p * (sg > 0))); return h.lerp(q, up(t, 1.36, 1.46)) + Vector((0, 0, 0.06 * math.sin(math.pi * up(t, 1.34, 1.47)))) + WN * 0.05 * math.sin(math.pi * up(t, 1.34, 1.47))
+    def whistling(t): return max(up(t, a, a + 0.12) * (1 - up(t, b - 0.10, b)) if b < HIT else up(t, a, a + 0.15) * (t < HIT) for a, b in ((-1, WHISTLE[0][1]), WHISTLE[1]))
     def pose(t):
         p = keys(t); h = whistling(t); ph = math.pi * t / BEAT; b = math.sin(ph); M = man(t).inverted(); sway = 1.0 if t > 6 else 0.35
         p["hip"] = tuple(np.array(p["hip"]) + (0, 0.010 * h * b * sway, 0.003 * math.sin(t * 2.6))); p["head"] = tuple(np.array(p["head"]) + (6.5 * h * b, 1.8 * h * abs(b), 2 * h * b))
         if t <= HIT:
-            fL, fR = M @ foot(1, t), M @ foot(-1, t); p["fL"], p["fR"] = tuple(fL), tuple(fR); p["toe"] = (-170 * fL.z * 0.6, -170 * fR.z * 0.6); w = up(t, 2.5, 2.7) * (1 - up(t, 3.2, 3.4)); p["hip"] = (p["hip"][0], p["hip"][1], p["hip"][2] - 0.012 * w + 0.016 * w * abs(math.sin(math.pi * (t - 2.42) / 0.33)))
+            fL, fR = M @ foot(1, t), M @ foot(-1, t); p["fL"], p["fR"] = tuple(fL), tuple(fR); p["toe"] = (-100 * fL.z, -100 * fR.z) if t > LAND else (0, 0); w = up(t, 2.5, 2.7) * (1 - up(t, 3.2, 3.4)); p["hip"] = (p["hip"][0], p["hip"][1], p["hip"][2] - 0.012 * w + 0.016 * w * abs(math.sin(math.pi * (t - 2.50) / 0.30)))
             if t > 6.4: p["toe"] = (-17 * h * max(0, b), 0)                     # taps with one foot
         else:
             n = (t - HIT) * FPS; k = soft(n / 4); p["fL"] = tuple(Vector((0.03, 0.16, 0)).lerp(Vector((-0.36, 0.26, 0.10)), k)); p["fR"] = tuple(Vector((0.03, -0.16, 0)).lerp(Vector((-0.28, -0.24, 0.02)), k)); p["toe"] = (45 * k, 38 * k)
-        if t < 2.62:
-            u = 1 - up(t, 2.30, 2.62)
-            for sg, q in ((1, "L"), (-1, "R")): p[q] = tuple(Vector(p[q]).lerp(M @ grip(t, sg), u))
+        if OFF - 0.06 < t < LAND + 0.05:                                # in the air: the legs hang loose, toes down
+            k = up(t, OFF - 0.06, OFF + 0.12) * (1 - up(t, LAND - 0.12, LAND)); p["fL"] = tuple(Vector(p["fL"]) + Vector((-0.05, 0.02, 0.045)) * k); p["fR"] = tuple(Vector(p["fR"]) + Vector((-0.13, -0.02, 0.10)) * k); p["toe"] = (24 * max(k, up(t, OFF - 0.12, OFF) * (t < OFF)), 34 * max(k, up(t, OFF - 0.12, OFF) * (t < OFF)))
+        if t < 1.92:
+            u = 1 - up(t, 1.60, 1.84)
+            for sg, q in ((1, "L"), (-1, "R")): p[q] = tuple(Vector(p[q]).lerp(M @ grip(t, sg), u) + Vector((-0.10, 0.08 * sg, 0.10)) * math.sin(math.pi * u) * (t > 1.5))
         if 4.22 < t < 6.6:
             w = up(t, 4.24, 4.56) * (1 - up(t, 5.36, 5.56)); H = headof(p) @ wiping(t); look = Vector((0.44, 0.20, 0.86)); shr = up(t, 5.82, 5.94, pop) * (1 - up(t, 6.04, 6.10)); fk = up(t, 6.08, 6.14) ; fo = up(t, 6.14, 6.22, rush); u = up(t, 5.36, 5.56) * (1 - up(t, 6.32, 6.55)); L = look.lerp(Vector((0.26, 0.56, 0.86)), shr).lerp(Vector((0.30, 0.42, 0.92)), fk).lerp(Vector((0.36, 0.62, 0.44)), fo)
             base = Vector(p["L"]); p["L"] = tuple(base.lerp(L, u).lerp(H, w)); p["eL"] = mix(p["eL"], (-0.2, 1, -0.5), max(u, w)); p["R"] = tuple(Vector(p["R"]).lerp(Vector((0.26, -0.56, 0.86)), shr)); p["eR"] = mix(p["eR"], (-0.2, -1, -0.5), shr)
@@ -189,13 +215,13 @@ def en6_wall(o):
     def anc(t): return T(*low(t)) @ face @ S(SIZE)
     def rope(t):
         L = 3.4; s = np.linspace(0, L, 120); r0 = anc(t) @ Vector((0, 0, 0.85)); w = s / L; h = up(t, HIT, HIT + 4 / FPS); q = np.array(r0) + s[:, None] * np.array(u_); amp = (0.012 + 0.10 * h * w) * np.minimum(1, w * 8); q += (amp * np.sin(w * 17 - t * 24))[:, None] * np.array(ay) + (amp * 0.5 * np.sin(w * 12 - t * 19 + 1))[:, None] * np.array(ax); q[:, 2] = np.maximum(q[:, 2], fl(q[:, 0], q[:, 1]) + 0.004); return q
-    OUT, ROPE = HIT + 13 / FPS, HIT + 32 / FPS; SEEN = HIT - 11 / FPS
+    OUT, ROPE = HIT + 13 / FPS, HIT + 32 / FPS; SEEN = HIT - 14 / FPS
     # ---- dust
-    wall = HIT + 3 / FPS; mw = W0 + WD * 0.38; lft = (-0.85, -0.05, 0.42); D = "#a8a49d"
-    dirt = [Grit("set", unit((W0.x, W0.y, (ROWS - 1) * BH)), (0, 0, 1), 0.16, 0.95, 60, 1.62, 0.62, 0.03, D, (0.0008, 0.0024), 61, fl, 0.030), Grit("pat1", unit((W0.x, W0.y, ROWS * BH)), (0, 0, 1), 0.14, 0.9, 40, 1.62, 1.72, 0.03, D, (0.0008, 0.0022), 62, fl, 0.022), Grit("pat2", unit((W0.x, W0.y, ROWS * BH)), (0, 0, 1), 0.14, 0.9, 40, 1.62, 2.02, 0.03, D, (0.0008, 0.0022), 63, fl, 0.022)]
+    wall = WALL; mw = CROSS; lft = (-0.85, -0.05, 0.42); D = "#a8a49d"
+    dirt = [Grit("set", unit((W0.x, W0.y, (ROWS - 1) * BH)), (0, 0, 1), 0.16, 0.95, 60, 1.62, 1.34, 0.03, D, (0.0008, 0.0024), 61, fl, 0.030), Grit("pat1", unit((W0.x, W0.y, ROWS * BH)), (0, 0, 1), 0.14, 0.9, 50, 1.62, 1.57, 0.03, D, (0.0008, 0.0022), 62, fl, 0.022), Grit("off_", unit((A0[0], A0[1], 0.02)), (0, 0, 1), 0.30, 0.95, 160, 1.62, OFF, 0.05, D, (0.0010, 0.0034), 63, fl, 0.040), Grit("land", unit((A0[0], A0[1], 0.02)), (0, 0, 1), 0.36, 0.96, 240, 1.62, LAND, 0.05, D, (0.0010, 0.0036), 64, fl, 0.045)]
     dirt += [Grit("step%d" % j, unit(p), (0.4, 0, 1), 0.20, 0.9, 50, 1.62, a, 0.04, D, (0.0008, 0.0028), 70 + j, fl, 0.022) for j, (a, p) in enumerate([(b, q) for sg in (1, -1) for a_, b, _, q in steps[sg]])]
     fk = man(6.18) @ Vector((0.36, 0.60, 0.55)); dirt += [Grit("flick", unit(fk), man(6.18).to_3x3() @ Vector((0.3, 1, -0.5)), 0.55, 0.35, 90, 1.62, 6.17, 0.04, "#c4bfb6", (0.0010, 0.0030), 80, fl, 0.012)]
-    dirt += [Grit("off", unit(bk), (-0.7, -0.2, 0.6), 0.9, 0.8, 380, 1.62, HIT, 0.02, "#c4bfb6", (0.0010, 0.0034), 33, fl, 0.06), Grit("feet", unit((B0[0], 0, 0.02)), (-0.7, 0, 0.7), 1.1, 0.7, 420, 1.62, HIT, 0.05, D, (0.0010, 0.0042), 34, fl, 0.05)]
+    dirt += [Grit("off", unit(bk), (-0.7, -0.2, 0.6), 0.9, 0.8, 380, 1.62, HIT, 0.02, "#c4bfb6", (0.0010, 0.0034), 33, fl, 0.06), Grit("feet", unit((B0[0], B0[1], 0.02)), (-0.7, 0, 0.7), 1.1, 0.7, 420, 1.62, HIT, 0.05, D, (0.0010, 0.0042), 34, fl, 0.05)]
     dirt += [Grit("burst%d" % j, unit((mw.x, mw.y, z)), lft, v_, 0.62, n, 1.62, wall, 0.05, c, s_, 40 + j, fl, 0.06) for j, (z, v_, n, c, s_) in enumerate(((0.75, 1.9, 700, "#98948e", (0.0010, 0.0040)), (0.45, 1.4, 700, D, (0.0010, 0.0040)), (0.95, 1.5, 120, "#8b8781", (0.003, 0.009)), (0.05, 1.0, 600, D, (0.0010, 0.0040))))]
     if fall:                                                          # every block that comes down hard kicks up a little
         n = 0
@@ -204,23 +230,23 @@ def en6_wall(o):
             for i in hits:
                 if i - at > 20 and n < 26: at = i; n += 1; dirt.append(Grit("down%d" % n, unit((fall.p[i, j, 0], fall.p[i, j, 1], 0.02)), (0, 0, 1), 0.30, 0.95, 70, 1.62, HIT + i / SEE, 0.04, D, (0.0010, 0.0034), 200 + n, fl, 0.035))
     for q in dirt: q.v[:, 1] = np.where(q.v[:, 1] < -0.30, -q.v[:, 1], q.v[:, 1])      # nothing right in front of the lens
-    FO = unit((-2.0, 1.75, 0)); FO.z = float(fl(FO.x, FO.y)); cm = K.mat("cord#f5b400", "#f5b400", 0.75, vary=0.22); cb = [n for n in cm.node_tree.nodes if n.type == "BSDF_PRINCIPLED"][0].inputs; cb["Emission Color"].default_value = (0.9, 0.45, 0.01, 1); cb["Emission Strength"].default_value = 0.45
+    FO = unit((2.45, 1.75, 0)); CH = unit((1.46, 1.45, 0)); CH.z = float(fl(CH.x, CH.y)) - 0.004; chair(T(*CH) @ S(G) @ R("Z", 222))
+    FO.z = float(fl(FO.x, FO.y)); cm = K.mat("cord#f5b400", "#f5b400", 0.75, vary=0.22); cb = [n for n in cm.node_tree.nodes if n.type == "BSDF_PRINCIPLED"][0].inputs; cb["Emission Color"].default_value = (0.9, 0.45, 0.01, 1); cb["Emission Strength"].default_value = 0.45
     def fr(i):
         t = i / FPS; d = 0.25 / FPS
         if t < OUT:
-            p, h = pose(t); p = blink(p, t, (0.80, 2.50, 4.36, 5.72)) if t < 6 else p; M = lambda q: ST @ man(q); K.bend = bend_round; him.set(p, M(t)); K.bend = _bend; lips(him.k, h, 1 + 0.10 * math.sin(math.floor(t / (BEAT / 2)) * 2.4) if h > 0 else 1); visor.fit(him.k, 1.0); move(him.k.root, i, M(t - d), M(t + d), M(t))
+            p, h = pose(t); p = blink(p, t, (0.26, 1.76, 2.60, 4.36, 5.72)) if t < 6 else p; M = lambda q: ST @ man(q); K.bend = bend_round; him.set(p, M(t)); K.bend = _bend; lips(him.k, h, 1 + 0.10 * math.sin(math.floor(t / (BEAT / 2)) * 2.4) if h > 0 else 1); visor.fit(him.k, 1.0); move(him.k.root, i, M(t - d), M(t + d), M(t))
         else: him.hide()
         for j, q in enumerate(BK): moving(q, i, lambda s, j=j: ST @ blk(j, s)); q.scale = (G,) * 3
         if SEEN < t < OUT: moving(an.root, i, anc); an.root.scale = (SIZE,) * 3
         else: an.root.animation_data_clear(); an.root.matrix_basis = T(0, 0, -50)
         if SEEN < t < ROPE and (rope(t)[0][0] > -9): cord("rope", rope(t), 0.0062, n=6)
         else: drop("rope")
-        tl = max(0.0, t - wall); q = 26 * soft(tl * FPS / 6) * math.exp(-0.95 * tl); drop("flag"); flag_kit(T(*FO) @ S(G) @ R("Z", 62), (0.4 * q * math.sin(2 * math.pi * 1.9 * tl), -q * math.cos(2 * math.pi * 1.6 * tl)), min(1.0, q / 16), t)
+        tl = max(0.0, t - wall); q = 26 * soft(tl * FPS / 6) * math.exp(-0.95 * tl); drop("flag"); flag_kit(T(*FO) @ S(G) @ R("Z", 80), (0.4 * q * math.sin(2 * math.pi * 1.9 * tl), -q * math.cos(2 * math.pi * 1.6 * tl)), min(1.0, q / 16), t)
         for q in dirt: q.set(t)
         cam.set(t)
     fr.marks = lambda i: {}; return fr
 
 
 if __name__ == "__main__":
-    import sys
     if "bake" in sys.argv: bake()

@@ -3,7 +3,7 @@ Every number and sentence has its source in PHOTOS.md."""
 import math
 import numpy as np
 from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageFont
-SHOTS = ["sp1_wake", "sp2_made", "sp3_happy", "sp4_stuck", "sp5_alone", "sp6_dark", "sp7_still", "en2_back", "sp2b_made", "sp1b_wake", "sp3b_happy", "sp4b_stuck", "sp5b_alone", "sp7b_still"]
+SHOTS = ["sp1_wake", "sp2_made", "sp3_happy", "sp4_stuck", "sp5_alone", "sp6_dark", "sp7_still", "en2_back", "in1_wipe", "sp2b_made", "sp1b_wake", "sp3b_happy", "sp4b_stuck", "sp5b_alone", "sp7b_still"]
 BOAT = (0.43, 0.565, 0.127, 0.335)                                     # first picture of pi1b_stuck: middle of the boat, its waterline, its width, the horizon (parts of the picture)
 
 
@@ -156,3 +156,4 @@ def sp7b_still(t, im, m): line(im, "It is still up there.", fade(t, 0.55, 2.10, 
 
 
 def en2_back(t, im, m): return im
+def in1_wipe(t, im, m): return im

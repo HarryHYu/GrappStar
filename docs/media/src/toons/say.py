@@ -26,7 +26,7 @@ SAY = [
  ("ea4b_flight", 7.2, 7.6, "So the rope will slow it down in little tugs."),
  ("ea5b_flip", 2.5, 4.4, "Then the leg tips it over, and the arms roll it upright."),
  ("ea6_drill", 0.6, 7.0, "The arms push down, it stands up on its drills, and they bite."),
- ("ea6_drill", 8.4, 5.4, "The rope will give little tugs to help them settle in."),
+ ("ea6_drill", 9.0, 5.0, "As it goes deeper, the rope stands it up."),
  ("ea9b_home", 4.3, 2.1, "Ready for the next go."),
  ("ma1b_mars", 0.6, 4.6, "Now to Mars."),
  ("ma1b_mars", 5.8, 5.6, "With about a third of the gravity, it could fly up to fourteen metres."),

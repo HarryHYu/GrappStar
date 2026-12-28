@@ -737,3 +737,9 @@ def clonk(sec, v, r):
     """a cast iron anchor on a helmet: hard, metal, unmistakable. CLONK, and a short ring; the bowl round his ears answers"""
     n, t = T(0.75); i = body([523, 1187, 1874, 2790, 3960, 5210], [0.26, 0.21, 0.15, 0.11, 0.07, 0.045], [1, 0.95, 0.75, 0.55, 0.40, 0.25]); i = i * np.minimum(1, np.arange(len(i)) / 12); k = L.knock(0.0007, VISOR, r, 0.2); h = tone(300 + 190 * np.exp(-t / 0.008)) * np.exp(-t / 0.060)
     y = one((i, 0, 1.0), (hp(k, 250), 0, 0.85), (h, 0, 0.70), (hp(r.standard_normal(480), 1500) * np.exp(-np.arange(480) / 60.0), 0, 0.45)); return soft_ends(L.place(np.tanh(2.6 * y / np.abs(y).max()), 0), 0.0001, 0.2), 0.0
+
+
+@fx(-14, 2.5)
+def boom(sec, v, r):
+    """the end: one deep, calm hit that dies away. Nothing rattles, nothing rings"""
+    n, t = T(2.6); f = 44 + 26 * np.exp(-t / 0.06); ph = 2 * np.pi * np.cumsum(f) / SR; y = sum(np.sin(k * ph) / k * np.exp(-t * (1.1 + 0.5 * k)) for k in (1, 2, 3, 4, 5)) * np.minimum(1, t / 0.006); x = lp(r.standard_normal(n), 260) * np.exp(-t / 0.10); return soft_ends(L.place(np.tanh(1.5 * one((y, 0, 1.0), (x, 0, 0.35))), 0), 0.001, 0.6), 0.0

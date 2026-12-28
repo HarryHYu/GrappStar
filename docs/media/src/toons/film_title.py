@@ -61,8 +61,8 @@ def eye(t):
 
 # the column, in parts of the picture: left edge of the letters, top of the first row, from row to row, height of the letters (16:9)
 COL_X, COL_Y, ROW, CAP = 0.050, 0.046, 0.0965, 0.080; NEAR = 0.40      # NEAR: so far before the eye (m)
-def lands(k): return B * (4 + k / 2)                                   # on every half beat from the fourth on; punch.py gives the picture a small thump there
-SHOT = 0.28                                                           # so long a letter is on its way (s): it leaves late, shoots and locks
+def lands(k): return beat.lock(k) - 0.26 / FPS                         # on every half beat from the fourth on, already sharp in the picture of the hit; punch.py gives the picture a thump there
+SHOT = 0.19                                                           # so long a letter is on its way (s): it leaves late, shoots and locks
 def leaves(k): return lands(k) - SHOT
 
 

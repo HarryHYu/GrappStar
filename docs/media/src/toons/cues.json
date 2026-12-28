@@ -12,16 +12,12 @@
 "shots": {
 "in1_wipe": [
  [0, "wind_mars", 0.5, 0, {"sec": 5.2, "fade": [0.5, 0.2]}],
- [0.25, "wipe", 0.5, -0.2, {"sec": 0.34, "up": true}],
- [0.6, "wipe", 0.5, 0.2, {"sec": 0.34, "up": false}],
- [0.95, "wipe", 0.5, -0.2, {"sec": 0.34, "up": true}],
- [1.3, "wipe", 0.5, 0.2, {"sec": 0.34, "up": false}],
- [1.65, "wipe", 0.5, -0.2, {"sec": 0.34, "up": true}],
- [2.0, "wipe", 0.5, 0.2, {"sec": 0.34, "up": false}],
- [2.52, "lid", 1.0, 0, {"open": false}],
- [2.85, "lid", 1.0, 0, {"open": true}],
- [3.5, "squeak", 0.8, 0, {"mood": "hm"}],
- [4.22, "squeak", 1.0, 0, {"mood": "hello"}]],
+ [0.53, "wipe", 0.55, 0.0, {"sec": 0.46, "up": true}],
+ [1.06, "wipe", 0.55, 0.0, {"sec": 0.46, "up": false}],
+ [1.59, "wipe", 0.55, 0.0, {"sec": 0.46, "up": true}],
+ [2.12, "wipe", 0.55, 0.0, {"sec": 0.46, "up": false}],
+ [3.62, "squeak", 0.8, 0, {"mood": "hm"}],
+ [4.35, "squeak", 1.0, 0, {"mood": "hello"}]],
 "sp2b_made": [
  [0.2, "click", 0.35, -0.4, {"size": 1}],
  [0.55, "click", 0.35, 0.3, {"size": 2}],

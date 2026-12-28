@@ -24,6 +24,6 @@ def en3c_card(o):
     [BU.FI.only(l, L_) for l in (rim, front, sweep)]
     cam = sc.camera or E.camera((0, -7, 0.5), (0, 0, 0.5), 35); cam.data.dof.use_dof = False; put(cam, (0.0, -7.6, 0.42), (0.0, 0, 0.36), 36)
     def fr(i):
-        t = min(i / FPS, 3.0); on = soft(t / 1.6); k = lin((t - GO[0]) / (GO[1] - GO[0])); sx = -4.6 + 9.2 * k; sweep.location = (sx, -2.6, 1.2); E.look_at(sweep, (sx * 0.9, 0, 0.5)); sweep.data.energy = 95 * math.sin(math.pi * k) ** 0.5 + 1e-4
+        t = min(i / FPS, 3.0); on = soft(t / 1.6); k = lin((t - GO[0]) / (GO[1] - GO[0])); sx = -4.6 + 9.2 * k; sweep.location = (sx, -2.6, 1.2); E.look_at(sweep, (sx * 0.9, 0, 0.5)); sweep.data.energy = 95 * math.sin(math.pi * k) ** 0.5 * soft(k / 0.2) * soft((1 - k) / 0.2) + 1e-4
         top.data.energy = 90 * on; rim.data.energy = 260 * on; front.data.energy = 230 * on
     fr.marks = lambda i: {}; return fr

@@ -7,7 +7,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); SHOTS = ["bu4_title"]; B = be
 WORDS = ("Ground", "Retaining", "Anchor", "Projectile", "Placed", "Self", "Tensioning", "Auger", "Rig")
 COL_X, COL_Y, ROW, CAP = 0.050, 0.046, 0.0965, 0.080; SMALL = 0.066      # SMALL: capital height of the written part                     # as in film_title.py
 AFTER = dict(G=0.55, R=0.55, A=0.60, P=0.55, S=0.55, T=0.54)             # width of the letters there, times 0.84
-def lands(k): return B * (4 + k / 2)
+def lands(k): return beat.lock(k) - 0.26 / 24
 @functools.lru_cache(8)
 def font(h):
     """so big that a capital is h pixels high"""
@@ -27,7 +27,7 @@ def bu4_title(t, im, m):
     if not k_: return im
     f = font(SMALL * H); mask = Image.new("L", im.size, 0); d = ImageDraw.Draw(mask)
     for k in k_:
-        w = WORDS[k][1:]; x = COL_X * W + (0.30 + AFTER[WORDS[k][0]] / 2) * 0.84 * CAP * H + 0.016 * H; y = (COL_Y + ROW * k + CAP) * H; u = out((t - lands(k) + 0.02) / 0.12); n = d.textlength(w, font=f)
+        w = WORDS[k][1:]; x = COL_X * W + (0.30 + AFTER[WORDS[k][0]] / 2) * 0.84 * CAP * H + 0.016 * H; y = (COL_Y + ROW * k + CAP) * H; u = out((t - lands(k) + 0.025) / 0.065); n = d.textlength(w, font=f)
         one = Image.new("L", im.size, 0); ImageDraw.Draw(one).text((x, y), w, font=f, fill=255, anchor="ls"); cut = Image.new("L", im.size, 0); ImageDraw.Draw(cut).rectangle((x - 0.004 * H, 0, x + (n + 0.02 * H) * u, H), fill=255); mask.paste(255, (0, 0), Image.composite(one, Image.new("L", im.size, 0), cut))
     im = im.copy()
     dark = mask.filter(ImageFilter.GaussianBlur(0.012 * H)).point(lambda q: min(255, int(q * 1.5))); im = Image.composite(Image.new("RGB", im.size, (4, 5, 7)), im, dark.point(lambda q: int(q * 0.80))); im = Image.composite(Image.new("RGB", im.size, (240, 243, 248)), im, mask)

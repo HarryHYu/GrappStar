@@ -1,4 +1,4 @@
-"""The most important scene: the dart stands up on its drill tips and screws itself down (ea6_drill), and comes out again (ea8_up). The movement is geometry, see drill_pose.py and its test.
+"""The most important scene: the dart stands up on its drill tips and screws itself down (ea6_drill), and comes out again (ea8_up). The movement is geometry, see drill_pose.py and its test: in slanted and straight, lifted twice by the rope.
 The ground is cut open through the axis of the near drill; dart and drill are whole. Metres here, the rope pulls to the left (-x).
 From the drawing: every place of the dart, the thread and its hand, the hole, how crumbs climb in the thread. Drawn, not calculated: how many crumbs, how high the heaps get, layers, stones, roots."""
 import math
@@ -10,8 +10,8 @@ from film import shot
 import films as F, shots as SH, gs_mats as G, gs_models as D, drill_pose as P, scoopcut
 from drillcut import material, layers, PAL
 from scoopcut import Stones, ss, rgb, attr
-CORD = F.CORD; MM = 0.001; CUT = -0.023; Y2 = (CUT, -CUT); X0 = 0.100 + P.SLIDE * MM; B0 = -28.0 - 12.0          # B0: the drills are turned so that a crest of the thread lies on the ground when they touch
-EX = X0 - (P._V[-1] + P.stand(0, P.FULL)[3] - P._H[-1] / math.tan(math.radians(P.FULL))) * MM                      # where the drills go through the ground
+CORD = F.CORD; MM = 0.001; CUT = -0.023; Y2 = (CUT, -CUT); X0 = 0.1768; B0 = -28.0 - 12.0          # B0: the drills are turned so that a crest of the thread lies on the ground when they touch
+EXW = lambda w: X0 - P.CROSS(w) * MM; EX = EXW(P.W4)                             # where the drills go through the ground at every way (the rope moves the place a little); EX: during the last straight way, the middle of the heaps
 SX = X0 - P.pose(P.FULL)["tip"][0] * MM + 0.0135; NW = 260; WS = np.linspace(0, P.WAY, NW); SOFT = ("#6b4d34", "#7c5a3c", "#8e6a47", "#5d4330", "#9b7650")
 
 
@@ -102,7 +102,7 @@ class Cake:
         """the ground before anything happens: rough soil, nearly flat where the dart lies and slides"""
         x = np.asarray(x, float); y = np.broadcast_to(np.asarray(y, float), x.shape); z = s.f.z(x, y, micro); d = np.maximum(np.maximum(EX - 0.10 - x, x - X0 - 0.005), np.abs(y) - 0.027); w = 1 - ss(0.0, 0.03, d); return z * (1 - w) + w * (-0.0003 + 0.10 * np.minimum(z, 0))
     def _slope(s, w): i = int(np.clip(np.searchsorted(WS, w), 0, NW - 1)); return float(s.hole.slope[i])
-    def grown(s, w): return P.part(w, 1.5, P.WAY * 0.95) ** 0.8 if not s.out else 1.0
+    def grown(s, w): return P.part(w, 5.0, P.WAY * 0.97) ** 0.8 if not s.out else 1.0
     def lift(s, x, y, w):
         """how high the soil has come up round the two holes. It stays low enough to pass under the round body"""
         x, y = np.asarray(x, float), np.asarray(y, float); u = s.grown(w); lump = 1 + 0.16 * np.sin(x * 520 + 1) * np.sin(y * 610) + 0.12 * np.sin(x * 1130 + y * 840); z = 0
@@ -110,10 +110,10 @@ class Cake:
         a = np.minimum(np.abs(y), 0.0205); return np.minimum(z, np.where(np.abs(y) < 0.0205, 0.75 * (0.021 - np.sqrt(0.021 ** 2 - a ** 2)), 1.0))
     def pit(s, x, y, w):
         """how much deeper the ground is inside the holes"""
-        if w < 0.6 and not s.out: return 0 * np.asarray(x, float)
-        k = math.sin(s._slope(P.WAY if s.out else w)); z = 0
-        for c in Y2: d = np.hypot((np.asarray(x, float) - EX) * k, np.asarray(y, float) - c); z = z + (1 - ss(0.0066, 0.0092, d))
-        return -z * (0.055 if s.out else 0.0075 * P.part(w, 0.6, 7.0) + 0.045 * P.part(w, 12.0, P.WAY))
+        if w < 6.5 and not s.out: return 0 * np.asarray(x, float)
+        k = math.sin(s._slope(P.WAY if s.out else w)); x0 = EXW(P.WAY if s.out else w); z = 0
+        for c in Y2: d = np.hypot((np.asarray(x, float) - x0) * k, np.asarray(y, float) - c); z = z + (1 - ss(0.0066, 0.0092, d))
+        return -z * (0.055 if s.out else 0.0075 * P.part(w, 6.5, 13.0) + 0.045 * P.part(w, 18.0, P.WAY))
     def scrape(s, x, y, u):
         """while it still slips, the first turn of the thread scrapes a shallow dish and pushes a little soil out of it. u: 0 to 1"""
         z = 0
@@ -166,7 +166,7 @@ class Riders:
                 if 0 < d < 93 and math.hypot(q @ np.array([-a[1], a[0]]), abs(h[1]) - 0.023) < core * MM + 0.4 * s.size[i]: s.cross[i] = True; break
         s.cross |= (s.side == 0) & (np.abs(s.psi) < 80) & (s.off < clock.END)          # in front of the near drill: the heap always lies behind it
         print("crumbs in the thread:", n, " their way would lead through the drill:", int(s.cross.sum()))
-    def start(s): return s.k.turns * 0 if isinstance(s.k, P.In) else P.WAY / P.PITCH + 0.35
+    def start(s): return 0.0 if isinstance(s.k, P.In) else s.k.full
     def at(s, t, i):
         """places of the crumbs i at the second t while they ride"""
         p = s.k.pose(t); tip, a = drill(p); u = t * 96; k = min(int(u), len(s.T) - 2); d = s.d[k, i] * (1 - u + k) + s.d[k + 1, i] * (u - k); core = np.where(d > 14.5, 2.95 + 0.042 * (d - 14.5), np.maximum(0.2, 2.95 * d / 14.5)); R_ = np.maximum(P.CREST(np.clip(d, 0, 92)) - 0.9, core); e = (core + s.size[i] / MM * 0.7 + s.rho[i] * np.maximum(R_ - core - s.size[i] / MM, 0)) * MM; q = np.radians(s.psi[i]); up = np.array([-a[1], a[0]]); v = e * np.sin(q); x = tip[0] + d * MM * a[0] + v * up[0]; z = tip[1] + d * MM * a[1] + v * up[1]; return np.c_[x, np.where(s.side[i] == 0, CUT - e * np.cos(q), -CUT + e * np.cos(q)), z], d
@@ -215,7 +215,7 @@ def _scene(clock, out):
     A = [d.root] + [d.g[k] for k in ("podL", "podR", "augL", "augR", "axle")]; rp = F.Rope((330, 0)); b = lambda p: B0 - 360 * (p["turn"] + ride.start())
     def dart(s): p = clock.pose(min(max(s, 0), clock.END)); d.pose(podL=p["arm"], podR=p["arm"], augL=b(p), augR=-b(p), root=place(p))
     def common(i, wob, pops, down=0.0, nose=None):
-        s = i / FPS; p = clock.pose(s); n = X0 - P.nose(p) * MM if nose is None else nose; F.blurred(A, i, dart, s, 0.5); cake.set(p, n, down, 0.0 if out else P.part(s, clock.SPIN + 0.1, clock.BITE) ); ride.set(s, n); [q.set(s, p["way"], n) for q in pops]; g = 0.10 + 0.55 * min(P.WAY if out else p["way"], 40) / 40; d.set_dirt(0.12, 0.0, {q: g for q in ("drill_leg_L_auger", "drill_leg_R_auger")}); rp.set(F.clean_rope(cord_line(p, clock.rope(s), s, wob, cake, p["way"], n) / MM)); return s, p
+        s = i / FPS; p = clock.pose(s); n = X0 - clock.trace(s) * MM if nose is None else nose; F.blurred(A, i, dart, s, 0.5); cake.set(p, n, down, 0.0 if out else P.part(s, clock.SPIN + 0.1, clock.BITE) ); ride.set(s, n); [q.set(s, p["way"], n) for q in pops]; g = 0.10 + 0.55 * min(P.WAY if out else p["way"], 40) / 40; d.set_dirt(0.12, 0.0, {q: g for q in ("drill_leg_L_auger", "drill_leg_R_auger")}); rp.set(F.clean_rope(cord_line(p, clock.rope(s), s, wob, cake, p["way"], n) / MM)); return s, p
     return d, cake, common
 
 
@@ -224,17 +224,20 @@ def view(t, x, z, w, up=0.075, side=0.0, f=13.0, focus=None): c = (x, CUT, z); r
 
 @shot("ea6_drill", ev=0.78, noise=0.05, spp=8)
 def ea6_drill(o):
-    k = P.In(); d, cake, common = _scene(k, False); cam = Cam([view(0, 0.085, 0.004, 0.36, 0.12, 0.05), view(1.5, 0.075, 0.004, 0.31, 0.10, 0.03), view(2.9, 0.074, 0.006, 0.250, 0.07), view(5.2, 0.080, 0.034, 0.335, 0.05), view(6.9, 0.034, 0.002, 0.155, 0.045), view(9.6, 0.026, -0.008, 0.165, 0.050, -0.01), view(12.5, 0.010, 0.012, 0.262, 0.060, -0.01), view(16.4, 0.006, 0.002, 0.275, 0.070), view(17.8, -0.006, 0.000, 0.305, 0.075), view(20.0, -0.002, -0.004, 0.275, 0.075)])
-    pops = [Pops(cake, k, [(k.TOUCHED, 26, 0.25)], 4, SX), Pops(cake, k, [(q, 34, 0.42) for q in np.arange(k.SPIN + 0.25, k.BITE + 0.8, 0.10)], 8, SX - 0.004), Pops(cake, k, [(q, 55, 0.50) for q in k.TUGS[2:]] + [(q, 9, 0.30) for q in np.arange(k.BITE + 0.8, k.FLAT, 0.13)] + [(k.HARD, 70, 0.45)])]; wob = [(q, 4.0, 6.5) for q in k.TUGS] + [(k.HARD, 5.0, 7.0)]
+    k = P.In(); d, cake, common = _scene(k, False); cam = Cam([view(0, 0.085, 0.004, 0.36, 0.12, 0.05), view(1.5, 0.075, 0.004, 0.31, 0.10, 0.03), view(2.9, 0.074, 0.006, 0.250, 0.07), view(5.2, 0.080, 0.034, 0.335, 0.05), view(6.6, 0.040, 0.004, 0.180, 0.045), view(7.7, 0.038, 0.002, 0.185, 0.048, -0.01), view(8.9, 0.056, 0.022, 0.285, 0.055, -0.01), view(11.5, 0.050, 0.018, 0.275, 0.058, -0.01), view(13.4, 0.044, 0.022, 0.290, 0.060), view(16.2, 0.032, 0.006, 0.268, 0.065), view(17.3, 0.026, 0.004, 0.270, 0.070), view(20.0, 0.020, -0.002, 0.255, 0.072)])
+    gave = [(k.LIFT1 + 0.35, 40, 0.35), (k.LIFT2 + 0.45, 80, 0.45), (k.TOW + 0.25, 90, 0.5), (k.TOW + 0.55, 60, 0.4)]          # where the soil gives way under the pull
+    pops = [Pops(cake, k, [(k.TOUCHED, 26, 0.25)], 4, SX), Pops(cake, k, [(q, 34, 0.42) for q in np.arange(k.SPIN + 0.25, k.BITE + 0.8, 0.10)], 8, SX - 0.004), Pops(cake, k, gave + [(q, 9, 0.30) for q in np.concatenate([np.arange(k.BITE + 0.8, k.IN1, 0.13), np.arange(k.UP1, k.IN2, 0.13), np.arange(k.UP2, k.IN3, 0.11)])])]; wob = [(k.LIFT1 - 0.05, 3.0, 6.5), (k.LIFT2 - 0.05, 4.0, 6.5), (k.TOW, 5.0, 7.0)]
     def fr(i): s, p = common(i, wob, pops, 0.32 * P.part(s_(i), 0.35, 1.55)); cam.set(s)
-    s_ = lambda i: i / FPS; fr.marks = lambda i: dict(tip=(*_xz(k.pose(i / FPS)),)); return fr
+    s_ = lambda i: i / FPS; fr.marks = lambda i: _marks(k.pose(i / FPS)); return fr
 
 
-def _xz(p): t = drill(p)[0]; return float(t[0]), CUT, float(t[1])
+def _marks(p):
+    """the tip, the place where the near drill goes through the ground, and one 10 cm to the right of it on the ground and one 10 cm up along the drill: for the angle that is written on the picture (over_drill.py)"""
+    t, a = drill(p); e = t + a * max(-t[1], 0) / a[1]; return dict(tip=(float(t[0]), CUT, float(t[1])), ground=(float(e[0]), CUT, 0.0), flat=(float(e[0]) + 0.1, CUT, 0.0), along=(float(e[0] + 0.1 * a[0]), CUT, float(0.1 * a[1])))
 
 
 @shot("ea8_up", ev=0.78, noise=0.05, spp=8)
 def ea8_up(o):
-    k = P.Out(); d, cake, common = _scene(k, True); cam = Cam([view(0, 0.012, 0.000, 0.265, 0.070), view(1.4, 0.026, 0.004, 0.235, 0.060), view(2.7, 0.068, 0.034, 0.335, 0.055), view(4.1, 0.060, 0.012, 0.31, 0.070), view(5.0, 0.040, 0.006, 0.32, 0.085)]); pops = [Pops(cake, k, [(q, 20, 0.5) for q in np.arange(k.SPIN + 0.3, k.FREE - 0.3, 0.12)], 6)]; wob = [(k.PULL + 0.12, 4.0, 6.5)]; low = X0 - P.nose(k.pose(0)) * MM
-    def fr(i): s, p = common(i, wob, pops, 0.0, 0.084); cam.set(s)
+    k = P.Out(); d, cake, common = _scene(k, True); cam = Cam([view(0, 0.008, 0.002, 0.265, 0.070), view(1.3, 0.018, 0.012, 0.280, 0.060), view(2.5, 0.038, 0.028, 0.325, 0.055), view(3.2, 0.062, 0.022, 0.335, 0.055), view(4.1, 0.070, 0.012, 0.31, 0.070), view(5.0, 0.050, 0.006, 0.32, 0.085)]); pops = [Pops(cake, k, [(q, 20, 0.5) for q in np.arange(k.SPIN + 0.3, k.TIPS, 0.12)] + [(k.TIPS + 0.25, 60, 0.4)], 6, EXW(P.WAY))]; wob = [(k.PULL + 0.12, 4.0, 6.5)]
+    def fr(i): s, p = common(i, wob, pops, 0.0, X0 - P.In().trace(20.0) * MM); cam.set(s)
     return fr

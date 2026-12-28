@@ -385,7 +385,9 @@ def in1_wipe(o):
     def one(t):
         p = P(t); x, y = hand(t); work = 1 - soft((t - S1) / 0.35); root = T(0.80 - 0.10 * p.pop("near"), -0.11 * x * work * up(t, S0 - 0.3, S0) - 0.055 * up(t, 3.6, 4.4), 0.055 + 0.006 * math.sin(4.2 * t)) @ R("Z", 180); I = root.inverted(); g = Vector((D_, -x * tx * D_, 0.66 - y * tx * D_)).lerp(Vector((0.62, -0.36, 0.38)), soft((t - S1) / 0.42))
         q = 0.055 * math.sin(2 * math.pi * 1.9 * (t - 4.45)) * up(t, 4.4, 4.6); f = Vector((0.60, 0.33, 0.38)).lerp(Vector((0.52, 0.205 + q, 0.70 + 0.02 * math.cos(2 * math.pi * 1.9 * (t - 4.45)))), up(t, 4.05, 4.45))
-        to = I @ Vector((0.0, -x * 0.10, 0.66 - y * 0.10)) - I @ Vector((0.80, 0, 0.62)); p.update(L=tuple(I @ (g + Vector((0.085, 0, 0)))), R=tuple(I @ f), gaze=tuple(to.normalized().lerp(Vector((1, 0, 0.02)), 1 - work))); al.set(p, root); cloth(g, t); c = clean(t); a = np.nonzero(c.max((1, 2)) > 0)[0]; l = np.nonzero(c.max((0, 2)) > 0)[0]; r = bpy.context.scene.render; r.use_border = True; r.use_crop_to_border = False; r.border_min_x, r.border_max_x, r.border_min_y, r.border_max_y = l[0] / w, (l[-1] + 1) / w, 1 - (a[-1] + 1) / h, 1 - a[0] / h                   # what is still black is not worked out
+        to = I @ Vector((0.0, -x * 0.10, 0.66 - y * 0.10)) - I @ Vector((0.80, 0, 0.62)); p.update(L=tuple(I @ (g + Vector((0.085, 0, 0)))), R=tuple(I @ f), gaze=tuple(to.normalized().lerp(Vector((1, 0, 0.02)), 1 - work))); al.set(p, root); cloth(g, t); c = clean(t)
+        if c.max() <= 0: return np.zeros((h, w, 3), np.float32)
+        a = np.nonzero(c.max((1, 2)) > 0)[0]; l = np.nonzero(c.max((0, 2)) > 0)[0]; r = bpy.context.scene.render; r.use_border = True; r.use_crop_to_border = False; r.border_min_x, r.border_max_x, r.border_min_y, r.border_max_y = l[0] / w, (l[-1] + 1) / w, 1 - (a[-1] + 1) / h, 1 - a[0] / h                   # what is still black is not worked out
         return (frame(at=int(t * FPS)) * c) ** 2.2
     def fr(i):
         t = i / FPS

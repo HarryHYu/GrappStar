@@ -1,5 +1,5 @@
 """What is written on the two drill shots"""
-import os
+import functools, math, os
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 SHOTS = ["ea6_drill", "ea8_up"]; D = "/usr/share/fonts/truetype/liberation/LiberationSans-"
@@ -40,11 +40,31 @@ def dissolve(im, n):
     return Image.blend(bent(old, lambda q: q - s * d(q)), bent(im, lambda q: q + (1 - s) * d(q)), s)
 
 
+def angle(im, m, a, deg):
+    """how steep the drill stands: a thin line on the ground, one along the drill, a bow between them and the number. Out of the places that film_drill.py gives (fr.marks)"""
+    if a <= 0 or "along" not in m: return im
+    W, H = im.size; q = 3; o = np.array(m["ground"][:2]) * (W, H); f, g = (np.array(m[k][:2]) * (W, H) - o for k in ("flat", "along")); R = 0.205 * H; f, g = f / np.hypot(*f), g / np.hypot(*g); b0, b1 = math.degrees(math.atan2(f[1], f[0])), math.degrees(math.atan2(g[1], g[0]))
+    L = Image.new("RGBA", (W * q, H * q), (0, 0, 0, 0)); d = ImageDraw.Draw(L); w = max(1, round(H * 0.0036))
+    for col, ww in (((20, 14, 10, int(150 * a)), w * 2.2), ((255, 255, 255, int(245 * a)), w)):
+        for v, r in ((f, 1.32), (g, 1.32)): d.line([tuple((o + v * R * 0.30) * q), tuple((o + v * R * r) * q)], fill=col, width=int(ww * q))
+        d.arc([*((o - R) * q), *((o + R) * q)], b1, b0, fill=col, width=int(ww * q))
+    im = Image.alpha_composite(im.convert("RGBA"), L.resize((W, H), Image.LANCZOS)); c = f + g; c = c / np.hypot(*c); p = o + c * R * 1.36
+    n = ImageFont.truetype(D + "Bold.ttf", int(H * 0.062)); T = Image.new("RGBA", (W, H), (0, 0, 0, 0)); ImageDraw.Draw(T).text(tuple(p), "%d\u00b0" % round(deg), font=n, fill=(255, 255, 255, int(255 * a)), anchor="mm", stroke_width=max(1, round(H * 0.0036)), stroke_fill=(20, 14, 10, int(235 * a))); return Image.alpha_composite(im, T).convert("RGB")
+
+
+@functools.lru_cache(1)
+def clock(): import drill_pose as P; return P.In()
+def seen(t, a, b, r=0.3): return max(0.0, min(1.0, (t - a) / r, (b - t) / r))
+
+
 def ea6_drill(t, im, m):
     im = dissolve(im, round(t * 24))
     if t < 2.1: import over_pulse; return over_pulse.got_up(im, 1 - over_pulse.soft((t - 1.8) / 0.25))
-    im = say(im, t, 7.5, 11.6, "It drills itself in.", 0.5, 0.855, 0.056)
-    im = say(im, t, 11.8, 14.8, "The rope tugs gently to help.", 0.5, 0.855, 0.056)
+    k = clock(); im = angle(im, m, seen(t, k.BITE + 0.5, 19.8), k.pose(t)["slope"])
+    im = say(im, t, 6.5, k.LIFT1 + 0.05, "It drills in slanted.", 0.5, 0.855, 0.056)
+    im = say(im, t, k.LIFT1 + 0.1, k.LIFT2 - 0.05, "Its tilt sensor tells the brain when to pull.", 0.5, 0.855, 0.056)
+    im = say(im, t, k.LIFT2, k.TOW - 0.15, "The deeper it sits, the more the rope stands it up.", 0.5, 0.855, 0.056)
+    im = say(im, t, k.TOW - 0.05, 19.8, "The pull squeezes the soil and stands it all the way up.", 0.5, 0.855, 0.056)
     return im
 
 

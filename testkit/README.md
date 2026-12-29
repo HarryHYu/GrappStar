@@ -1,5 +1,7 @@
 # Test kit: real numbers in one weekend
 
+**What can I test today?** Open [`today.html`](today.html) on the phone: four taps and it shows one test.
+
 Ten small tests with things found at home, to put measured numbers next to the calculated ones of [GrappStar](../README.md), a rover that should pull itself out with a thrown anchor.
 
 - **State:** **nobody has done these tests yet.** Every number of the project is still calculated or guessed.

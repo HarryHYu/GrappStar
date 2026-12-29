@@ -77,7 +77,7 @@ Made by `docs/build/test_same_numbers.py` from its list. **Change nothing here b
 | Measured by others: the 2025 plough, average, lowest, highest | **75 / 58 / 90 N** | README_long.md, ONE_SCOOP.md, GrappStar_Report.md |
 | One scoop is dead: under, on average in dry sand | **4.3 kg** | one_scoop/TEST_SHEET.pdf, ONE_SCOOP.md |
 | One scoop is dead: nose down in so many of 10 drops or fewer | **5** | one_scoop/TEST_SHEET.pdf, ONE_SCOOP.md |
-| Dart hold at the depth the drills reach by themselves, settled soil, two sums | **2 / 10 N** | GrappStar_Report.md, SHORT_REPORT.md, paper.tex |
+| Dart hold at the depth the drills reach by themselves, settled soil, two sums | **2 / 5 N** | GrappStar_Report.md, SHORT_REPORT.md, paper.tex |
 | Dart hold with the drills all the way in: settled soil, dry sand (calculated) | **38 / 6 N** | GrappStar_Report.md, SHORT_REPORT.md, paper.tex |
 | Imagined places, 3 kg rover: no machine, scoop, small screw | **58 / 32 / 10 of 100** | GrappStar_Report.md, SHORT_REPORT.md, WHAT_WOULD_CHANGE_THE_ANSWER.md |
 | What turns the answer: turned cart under | **2.5 kg** | WHAT_WOULD_CHANGE_THE_ANSWER.md, what_would_change.txt |

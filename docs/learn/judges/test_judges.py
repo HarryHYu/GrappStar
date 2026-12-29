@@ -45,7 +45,7 @@ OTHER = [
     ("40 teams", "", ["Australian rover contest for 2027"], PRACTICE, "40 teams are on the list of the Australian contest for 2027"), ("2027", "", ["Australian rover contest"], PRACTICE, "the Australian contest for 2027"),
     ("10 percent", "", ["price of help"], PRACTICE, "10 percent in Australia, 20 percent in Utah"), ("20 percent", "", ["In Utah"], PRACTICE, "10 percent in Australia, 20 percent in Utah"),
     ("A$50", "g", ["cheap tests"], PRACTICE, "cost under A$50"),
-    ("2 or 10 N", "c", ["really stop"], LIST, "2 or 10 N, by two sums"), ("2 cm", "c", ["dry ground hardly ever"], REPORT, "it is roughly 10 to 30 of 100 places by three sums, in lawns in 4 to 11, in dry ground hardly ever"),
+    ("2 or 5 N", "c", ["really stop"], LIST, "2 or 5 N, by two sums"), ("2 cm", "c", ["dry ground hardly ever"], REPORT, "it is roughly 10 to 30 of 100 places by three sums, in lawns in 4 to 11, in dry ground hardly ever"),
     ("149 to 202 N", "c", ["Without the program"], LIST, "pulls 149 to 202 N"), ("258 g", "c", ["the black dart"], "docs/build/DART_NUMBERS.md", "257.6 g is written as 258 g"),
     ("3.6 to 5.2 m", "c", ["brake on the drum"], REPORT, "the distance falls from 5.2 to 3.6 m"),
     ("0.8 kg", "c", ["lighter launcher", "at most"], REPORT, "at most 0.8 kg for a rover of up to 5 kg, the line 12 cm above the sand or lower"), ("5 kg", "c", ["up to 5 kg"], REPORT, "at most 0.8 kg for a rover of up to 5 kg"), ("12 cm", "c", ["above the sand"], REPORT, "the line 12 cm above the sand or lower"),

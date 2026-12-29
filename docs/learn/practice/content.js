@@ -284,7 +284,7 @@ const QUESTIONS = [
     pts: ['First: it is calculated. Nothing has been pulled yet.',
       'Settled, moist garden soil: about 38 N, likely 20 to 60.',
       'A freshly dug bed: about 17 N. Dry sand: only about 6 N.',
-      'All of that only with the drills all the way in. Where they really stop in garden soil it is 2 or 10 N, by two sums.',
+      'All of that only with the drills all the way in. Where they really stop in garden soil it is 2 or 5 N, by two sums.',
       'A test of 20 minutes by hand says if a drill goes in. Then only pulls with a scale count.'],
     f: ['How sure are you about the 38?', 'Not very. The drills may stop after a few millimetres. If they get in: a factor of 1.5 up or down. One drill in the hand decides the first part.'],
     trap: 'Do not say that it holds 49 N. That number was typed into a program. And nothing has been pulled yet.' },

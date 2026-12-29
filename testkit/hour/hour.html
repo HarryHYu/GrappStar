@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>One hour, ten pulls</title>
+<style>
+body{font:18px/1.45 system-ui,sans-serif;max-width:30em;margin:0 auto;padding:12px;color:#111;background:#fff}
+h1{font-size:1.35em;margin:.2em 0}h2{font-size:1.2em;margin:.4em 0}
+button{font:inherit;padding:14px;border:1px solid #777;border-radius:10px;background:#eee;color:#111}
+.go{display:block;width:100%;background:#146c2e;color:#fff;border:0;font-weight:700;margin:10px 0}
+.go:disabled{background:#aaa}
+label{display:block;margin:12px 0 2px}input{font:inherit;width:100%;box-sizing:border-box;padding:12px;border:1px solid #777;border-radius:8px}
+.hole{font-size:1.5em;font-weight:800;padding:8px 12px;border-radius:10px;background:#ffe9a8}
+#shown{font-size:2.4em;font-weight:800;text-align:center;min-height:1.5em;border-bottom:3px solid #146c2e}
+.keys{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:8px}.keys button{font-size:1.6em;padding:8px}
+.warn{background:#fde2e2;border-radius:8px;padding:8px}.small{font-size:.85em;color:#444}
+svg{width:100%;height:auto}#car2 svg{max-width:20em;display:block;margin:auto}textarea{width:100%;height:12em;font:13px monospace;box-sizing:border-box}
+td,th{border:1px solid #999;padding:4px 10px;text-align:right}table{border-collapse:collapse}
+#word{font-size:2.2em;font-weight:900}ol,ul{padding-left:1.3em}
+</style>
+<body>
+<h1>One hour, ten pulls</h1>
+<div id="app">This page needs JavaScript. Open the file in a browser.</div>
+<script>
+"use strict";
+// ---- the rule: the same as verdict() in docs/report/paper/where_it_helps/experiment/hour.py ----
+const T95 = {4:2.776, 5:2.571, 6:2.447, 7:2.365, 8:2.306}, ROOM = Math.log(1.5);
+const mean = a => a.reduce((s, v) => s + v, 0) / a.length;
+function verdict(low, high, want) {
+  const x = low.map(Math.log), y = high.map(Math.log), n = x.length + y.length - 2;
+  if (x.length < 3 || y.length < 3) return {v: "open"};
+  const mx = mean(x), my = mean(y), d = mx - my, w = Math.log(want);
+  const ss = x.reduce((s, v) => s + (v - mx) ** 2, 0) + y.reduce((s, v) => s + (v - my) ** 2, 0);
+  const half = Math.sqrt(ss / n * (1 / x.length + 1 / y.length)) * T95[Math.min(n, 8)], a = d - half, b = d + half;
+  const v = a > w - ROOM && b < w + ROOM ? "holds" : b < w - ROOM || a > w + ROOM ? "WRONG" : "open";
+  return {v, d: Math.exp(d), a: Math.exp(a), b: Math.exp(b)};
+}
+
+// ---- what is kept on the phone ----
+const KEY = "hour1", EMPTY = () => ({step: "car", car: "", axle: "", hl: "", hh: "", order: [], g: [], fix: -1});
+let S = EMPTY(), kept = true, typed = "", asked = "";
+try { const o = JSON.parse(localStorage.getItem(KEY)); if (o && Array.isArray(o.order) && Array.isArray(o.g)) S = Object.assign(S, o); } catch (e) {}
+function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { kept = false; } }
+try { localStorage.setItem(KEY + "t", "1"); localStorage.removeItem(KEY + "t"); } catch (e) { kept = false; }
+const num = s => { s = String(s).trim().replace(",", "."); return /^(\d+\.?\d*|\.\d+)$/.test(s) ? +s : NaN; };
+function draw() {                                   // 5 low and 5 high, shuffled
+  const c = Array(5).fill("low").concat(Array(5).fill("high"));
+  const rnd = n => { if (window.crypto && crypto.getRandomValues) return crypto.getRandomValues(new Uint32Array(1))[0] % n; return Math.floor(Math.random() * n); };
+  for (let i = 9; i > 0; i--) { const j = rnd(i + 1); [c[i], c[j]] = [c[j], c[i]]; }
+  return c;
+}
+
+// ---- the small drawing of one pull ----
+function setup(hole) {
+  const hi = hole === "high", y = hi ? 62 : 104, books = hi ? 4 : 0;
+  let s = `<svg viewBox="0 30 320 162" role="img" aria-label="car on the table, string from the ${hole} hole over a pen to a bottle">`;
+  const r = (x, y, w, h, f) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}" stroke="#333"/>`;
+  const t = (x, y, v, a) => `<text x="${x}" y="${y}" font-size="13" text-anchor="${a || "middle"}">${v}</text>`;
+  s += `<path d="M5 130H232V180" fill="none" stroke="#333" stroke-width="3"/>`;
+  s += r(30, 100, 110, 18, "#7aa7e0") + r(112, 45, 8, 56, "#c8a26a") + `<circle cx="48" cy="120" r="10" fill="#333"/><circle cx="124" cy="120" r="10" fill="#333"/>`;
+  s += r(136, 126, 12, 4, "#888") + t(150, 146, "2 mm strip") + r(30, 130, 36, 3, "#fff") + t(48, 148, "paper slip");
+  for (let i = 0; i < books; i++) s += r(210, y + 10 + i * 9, 32, 9, "#d9c2e8");
+  if (!hi) s += r(210, 114, 26, 16, "#d9c2e8");
+  s += `<circle cx="228" cy="${y + 5}" r="5" fill="#ffd84d" stroke="#333"/>`;
+  s += `<circle cx="116" cy="62" r="3" fill="${hi ? "#c00" : "#fff"}" stroke="#333"/><circle cx="116" cy="104" r="3" fill="${hi ? "#fff" : "#c00"}" stroke="#333"/>`;
+  s += `<path d="M116 ${y}H230Q245 ${y} 245 ${y + 16}V142" fill="none" stroke="#c00" stroke-width="2.5"/>`;
+  s += r(234, 142, 22, 34, "#bfe0ff") + r(216, 181, 58, 7, "#eee") + t(286, 162, "bottle") + t(296, 188, "towel");
+  s += t(172, y - 7, "level");
+  return s + "</svg>";
+}
+
+// ---- screens ----
+const app = document.getElementById("app");
+const go = step => { S.step = step; typed = ""; asked = ""; save(); render(); window.scrollTo(0, 0); };
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
+function btn(id, fn) { const e = document.getElementById(id); if (e) e.onclick = fn; }
+function csv() {
+  const rows = ["try,hole,h_cm,car_g,balance_cm,pull_g,note"];
+  S.order.forEach((k, i) => rows.push([i + 1, k, k === "low" ? S.hl : S.hh, S.car, "", S.g[i] === undefined ? "" : S.g[i], i ? "" : "axles " + S.axle + " cm apart"].join(",")));
+  return rows.join("\n") + "\n";
+}
+function screenCar() {
+  app.innerHTML = `<p><b>Question:</b> when the string pulls higher, the car tips at less pull. Does the pull go down the way the lever rule says?</p>
+<p>About one hour. A toy car (best under 500 g, wheels that roll), cardboard strip with two holes (at 3 and 12 cm), string, a round pen, books, a 0.5 to 1.5 litre bottle, a mug of water, a teaspoon, a towel, a slip of paper, a ruler, a kitchen scale.</p>
+<p><a href="../tip_test/TIP_SHEET.pdf">How to build it: steps 1 to 4 of the tow sheet</a></p>
+<label for="car">Weight of the car with the cardboard on it, in grams</label><input id="car" inputmode="decimal" value="${esc(S.car)}">
+<label for="axle">From front axle to rear axle, in cm</label><input id="axle" inputmode="decimal" value="${esc(S.axle)}">
+<p>Now the two holes. Measure from the <b>top of the 2 mm strip</b> (not from the table) to the middle of the hole, twice, to the millimetre.</p>
+<label for="hl">Low hole, cm</label><input id="hl" inputmode="decimal" value="${esc(S.hl)}">
+<label for="hh">High hole, cm</label><input id="hh" inputmode="decimal" value="${esc(S.hh)}">
+<p id="bad" class="warn" hidden></p><button class="go" id="next">Draw the order</button>
+<p class="small">Nothing is sent anywhere. All stays on this phone.</p>`;
+  btn("next", () => {
+    const v = {}; for (const k of ["car", "axle", "hl", "hh"]) { v[k] = num(document.getElementById(k).value); S[k] = isNaN(v[k]) ? document.getElementById(k).value : String(v[k]); }
+    let m = "";
+    if (!(v.car > 0 && v.axle > 0 && v.hl > 0 && v.hh > 0)) m = "All four boxes need a number.";
+    else if (v.car < 20 || v.car > 5000) m = "The car's weight is in grams, between 20 and 5000.";
+    else if (v.axle < 2 || v.axle > 60) m = "The axle distance is in cm, between 2 and 60.";
+    else if (!(v.hl >= 1 && v.hh <= 40 && v.hh > v.hl * 1.5)) m = "The heights are in cm: low hole about 3, high hole about 12.";
+    if (m) { const b = document.getElementById("bad"); b.textContent = m; b.hidden = false; save(); return; }
+    if (S.order.length !== 10) S.order = draw();
+    go("practice");
+  });
+}
+function screenPractice() {
+  app.innerHTML = `<h2>Your order, drawn now</h2><p><b>${S.order.join(", ")}</b></p>
+<h2>Get ready once</h2><ul>
+<li>Build <b>two stacks</b> for the pen, one for each hole, so the string is level. Then you only swap stacks.</li>
+<li>Kitchen scale in grams. Zero it with <b>nothing</b> on it.</li>
+<li>Towel under the bottle. The bottle must hang free: not on the floor, not against the table.</li>
+<li>Hang it by a loop or a peg, so it comes off in a second. A wide mouth is much faster than a narrow neck. A funnel? Then weigh it too.</li>
+<li>Tie the end of the string to a toothpick: through the hole, turn it crosswise. Changing holes then takes seconds.</li>
+<li>Cap off and out of the way, also on the scale. Phone away from the water.</li></ul>
+<h2>Three practice pulls (they do not count)</h2>${setup("low")}
+<p>Pour slowly, the last part by teaspoon, until the slip of paper under a <b>rear</b> wheel pulls out freely. Practise both holes. Notice how much water each hole <b>surely</b> holds: later pour that much at once.</p>
+<p>Keep a finger above the back of the car, not touching it, so it cannot fall over.</p>
+<p>Bottle full and the car still down? Take a lighter car or a bigger bottle.</p>
+<button class="go" id="next">Three done, start pull 1</button><button id="back">Back</button>`;
+  btn("next", () => go("pull")); btn("back", () => go("car"));
+}
+function screenPull() {
+  const i = S.fix >= 0 ? S.fix : S.g.length, k = S.order[i];
+  app.innerHTML = `<p>${S.fix >= 0 ? "Correct the number of" : "Pull"} <b>${i + 1}</b> of 10</p><div class="hole">${k === "low" ? "LOW hole, low stack" : "HIGH hole, high stack"}</div><div id="car2">${setup(k)}</div>
+<p class="small">String in the ${k} hole · ${k} stack · string level · car against the strip, straight · paper under a rear wheel · bottle empty and free.</p>
+<p>Pour until the paper comes free. Weigh <b>bottle and water together</b>. Grams:</p>
+<div id="shown" aria-live="polite">${typed}</div><p id="bad" class="warn" hidden></p>
+<div class="keys">${[1, 2, 3, 4, 5, 6, 7, 8, 9, ".", 0, "⌫"].map(c => `<button data-k="${c}">${c}</button>`).join("")}</div>
+<button class="go" id="ok">OK</button><button id="back">${S.fix >= 0 ? "Cancel" : S.g.length ? "Fix the last number" : "Back"}</button>
+<p class="small">String slipped or bottle touched something? Pull again before you type. Never repeat a pull because the number looks odd.</p>`;
+  app.querySelector(".keys").onclick = e => {
+    const c = e.target.dataset.k; if (c === undefined) return;
+    if (c === "⌫") typed = typed.slice(0, -1); else if (typed.length < 6 && !(c === "." && typed.includes("."))) typed += c;
+    document.getElementById("shown").textContent = typed;
+  };
+  const say = m => { const b = document.getElementById("bad"); b.textContent = m; b.hidden = false; };
+  btn("ok", () => {
+    const v = num(typed); if (!(v > 0)) return say("Type the grams first.");
+    const same = S.g.filter((g, j) => j !== i && S.order[j] === k).sort((a, b) => a - b), m = same[same.length >> 1];
+    if ((v < 10 || v > 5000 || (same.length && (v > 3 * m || v < m / 3))) && asked !== typed) { asked = typed; return say(v + " g? That looks like a typing slip. If the scale really says it, press OK again."); }
+    S.g[i] = v; S.fix = -1;
+    go(S.g.length >= 10 ? "check" : "pull");
+  });
+  btn("back", () => { if (S.fix >= 0) { S.fix = -1; return go(S.g.length >= 10 ? "check" : "pull"); } if (!S.g.length) return go("practice"); S.fix = S.g.length - 1; go("pull"); });
+}
+function screenCheck() {
+  app.innerHTML = `<h2>Check your ten numbers</h2><p>Only typing slips. Tap a number to change it. After the answer nothing can be changed.</p>
+<table><tr><th>Pull</th><th>Hole</th><th>Grams</th></tr>${S.order.map((k, i) => `<tr><td>${i + 1}</td><td>${k}</td><td><button data-i="${i}">${S.g[i]}</button></td></tr>`).join("")}</table>
+<button class="go" id="next">Show the answer</button>`;
+  app.querySelector("table").onclick = e => { const i = e.target.dataset.i; if (i !== undefined) { S.fix = +i; go("pull"); } };
+  btn("next", () => go("result"));
+}
+function picture(low, high, hl, hh, want) {
+  const gl = Math.exp(mean(low.map(Math.log))), line = h => gl * hl / h;          // the lever rule, hung on the middle of the low pulls
+  const abs = h => num(S.car) * num(S.axle) / 2 / h;                            // weight x half the axle distance / height
+  const X = h => 40 + 265 * h / (hh * 1.1), top = 1.15 * Math.max(...low, ...high, line(hl)), Y = g => 200 - 185 * g / top;
+  const path = f => { let d = ""; for (let h = hl * .85; h <= hh * 1.08; h += (hh - hl) / 80) if (f(h) <= top) d += (d ? "L" : "M") + X(h).toFixed(1) + " " + Y(f(h)).toFixed(1); return d; };
+  const t = (x, y, v, a) => `<text x="${x}" y="${y}" font-size="12" text-anchor="${a || "middle"}">${v}</text>`;
+  let s = `<svg viewBox="0 0 320 232" role="img" aria-label="ten pulls in grams against string height, with the lever rule line"><path d="M40 10V200H312" fill="none" stroke="#333"/>`;
+  for (let j = 0; j <= 4; j++) s += `<path d="M36 ${Y(top * j / 4)}H40" stroke="#333"/>` + t(34, Y(top * j / 4) + 4, Math.round(top * j / 4), "end");
+  s += t(X(hl), 214, hl + " cm") + t(X(hh), 214, hh + " cm") + t(175, 229, "height of the string") + t(44, 12, "g", "start");
+  s += `<path id="forecast" d="${path(line)}" fill="none" stroke="#146c2e" stroke-width="2"/><path d="${path(abs)}" fill="none" stroke="#888" stroke-dasharray="5 4"/>`;
+  [[low, hl], [high, hh]].forEach(([a, h]) => a.forEach((g, i) => { s += `<circle cx="${X(h) + (i - 2) * 4}" cy="${Y(g)}" r="4" fill="none" stroke="#c00" stroke-width="2"/>`; }));
+  return s + `</svg><p class="small">Circles: your ten pulls. Green: the forecast that is judged, the lever rule drawn through your low pulls. Grey dashed: from your car's weight, if it balances halfway between the axles; not judged.</p>`;
+}
+function screenResult() {
+  const of = k => S.order.map((x, i) => [x, S.g[i]]).filter(p => p[0] === k).map(p => p[1]);
+  const low = of("low"), high = of("high"), hl = num(S.hl), hh = num(S.hh), want = hh / hl, R = verdict(low, high, want);
+  const say = {holds: "HOLDS for this car on this table", WRONG: "is WRONG for this car on this table", open: "stays OPEN"}[R.v];
+  const spread = Math.max(...[low, high].map(a => Math.max(...a) / Math.min(...a)));
+  app.innerHTML = `<div id="word">${{holds: "HOLDS", WRONG: "WRONG", open: "OPEN"}[R.v]}</div><p><b>The lever rule ${say}.</b></p>
+<p id="nums">At the low hole the car stood <b>${R.d.toFixed(2)}</b> times the pull of the high hole (95 of 100 sure: ${R.a.toFixed(2)} to ${R.b.toFixed(2)}). The lever rule says ${want.toFixed(2)}.</p>
+<p class="small">Holds: surely between ${(want / 1.5).toFixed(2)} and ${(want * 1.5).toFixed(2)}. Wrong: surely outside. Else open.${spread > 4 / 3 ? " Your pulls at one hole differ by more than a third: that makes OPEN likely." : ""}</p>
+${picture(low, high, hl, hh, want)}
+<p class="small">One toy car on one table. It says nothing about sand or a real rover. The string rubs on the pen, so every pull reads a little high.</p>
+<h2>Your table</h2><textarea id="txt" readonly>${esc(csv())}</textarea><button class="go" id="copy">Copy the table</button>
+<p><button id="again">Start again (rubs this out)</button></p>`;
+  btn("copy", () => {
+    const t = document.getElementById("txt"), done = () => { document.getElementById("copy").textContent = "Copied"; };
+    const old = () => { t.focus(); t.select(); try { if (document.execCommand("copy")) done(); } catch (e) {} };
+    if (navigator.clipboard) navigator.clipboard.writeText(t.value).then(done, old); else old();
+  });
+  let sure = false;
+  btn("again", () => { if (!sure) { sure = true; document.getElementById("again").textContent = "Really rub out? Tap again"; return; } S = EMPTY(); go("car"); });
+}
+function render() {
+  if (S.step !== "car" && S.order.length !== 10) S.step = "car";
+  if ((S.step === "check" || S.step === "result") && S.g.filter(g => g > 0).length !== 10) S.step = "pull";
+  ({car: screenCar, practice: screenPractice, pull: screenPull, check: screenCheck, result: screenResult}[S.step] || screenCar)();
+  if (!kept) app.insertAdjacentHTML("afterbegin", `<p class="warn">This phone does not let the page keep anything. Do not close or reload it, and write the numbers on paper too.</p>`);
+}
+render();
+</script>
+</body>
+</html>

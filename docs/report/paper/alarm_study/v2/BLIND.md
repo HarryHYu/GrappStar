@@ -15,3 +15,17 @@ Not a fully new source: same robot, same site, same days as the pulls already us
 2. Events: 0, 1 or 2. An event at a sill comes suddenly, so it is more likely late than in time.
 3. Other calls: a few in total, 0 to 5; per 10 minutes anywhere from 0 to 30, because the driving time is only minutes.
 4. The fixed rule calls at least as often as the old 1 s rule.
+
+## Outcome (added after the run; the text above is unchanged)
+
+`blind.txt`. 13 of 17 runs fell out (12 without an RTK fix, 1 marked invalid). Used: 4 short sill crossings, 1.2 min forward.
+
+| | events | in time | late | other calls | per 10 min |
+|---|---|---|---|---|---|
+| fixed rule (0.3 s, quiet 3 s) | 1 | 0 | 1 | 4 | 32 |
+| old plan rule (1 s) | 1 | 0 | 1 | 1 | 8 |
+
+Forecasts 1, 2 and 4 held. Forecast 3 held for the number of calls (4, expected 0 to 5) and missed for the rate (32, expected up to 30). **The fixed rule did worse here than the old one:** as late on the one event, four extra calls instead of one. One event and 72 s say very little either way.
+
+    python3 blind_fetch.py . FOLDER     (about 124 MB; blind.sha256)
+    python3 blind.py FOLDER

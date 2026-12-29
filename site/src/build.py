@@ -108,8 +108,8 @@ def shot(m):                                                              # a pi
     f,alt,i,box,salt=m.group(1).split('|')
     return pic(re.match('(.*)',f'{f}|{alt}|Computer picture, not a photograph. Nobody has done this test yet.')) if have(f) else f'<svg class="draw" id="{i}" viewBox="{box}" role="img" aria-label="{salt}"></svg>'
 MADE={'o_scoop_cut':'Animation from our own calculation, not a test. No second calculation has checked it.',
-      'p_drill_cut':'Animation from our own calculation, not a test. It shows a good case: in loose, freshly dug soil the drills get all the way in in about 6 to 21 of 100 tries.',
-      'r_two_grounds':'Animation from our own calculation, not a test. It follows the kinder of our two sums. All the way in: about 6 to 21 of 100 tries in freshly dug soil, 0 to about 16 of 100 in settled garden soil; both rest on a guess about the first 5 cm.'}          # what stands under a film; all others:
+      'p_drill_cut':'Animation from our own calculation, not a test. It shows a good case: in loose, freshly dug soil the drills get all the way in in 0 to 54 of 100 tries, by our guesses.',
+      'r_two_grounds':'Animation from our own calculation, not a test. It follows the kinder of our two sums. All the way in: 0 to 54 of 100 tries in freshly dug soil, 0 to about 16 of 100 in settled garden soil; both rest on a guess about the first 5 cm.'}          # what stands under a film; all others:
 made=lambda n: MADE.get(n,'Computer picture from a calculation. Not filmed, not a test.')
 def film(m):
     n,alt,note=(m.group(1).split('|')+['',''])[:3]
@@ -183,7 +183,7 @@ def front(name,meta,body,tit):
 </main>
 <footer class="foot">
   <nav aria-label="All pages">{''.join(f'<a href="{n if "#" in n else n+".html"}">{t}</a>' for n,t in [('index','Home'),('table-test','Test it on your table'),('dart','The dart'),('launcher','The launcher'),('proof','What is proven'),('why','Who needs it'),('build','Build it'),('next','What comes next'),('data','Open data'),('help.html#press','Press'),('game/index','Play'),('rescue/index','Would it get out?'),('explore/index','Take it apart'),('alarm','The alarm study')])}</nav>
-  <p>A student project. No complete machine exists yet, nothing has been fired, and no drill has been in soil. Pictures are rendered from the drawings, not photographs. An AI tool made most of the drawings, the programs and the sums.</p>
+  <p>A student project. No complete machine exists yet, nothing has been fired, and no drill has been in soil. Pictures are rendered from the drawings, not photographs. A student directs and builds; an AI tool made most drawings, programs and sums.</p>
 </footer>
 <script>{LOOPS}</script>
 </body>
@@ -271,7 +271,7 @@ def page(name):
   <a class="nextup" href="{nx[0]}.html"><span class="dim">{ftxt}</span><b>{nx[1]}</b></a>
   <div class="hole" aria-hidden="true"></div>
   <div class="cols">
-    <div class="small dim m"><p>State of 24 December 2026. No complete machine exists yet, nothing has ever been fired, and no drill has been in soil. Hollow figures on this site are calculated, solid ones are real.</p><p>Pictures are rendered from the drawings. An AI tool made most of the drawings, the programs and the sums.</p></div>
+    <div class="small dim m"><p>State of 29 December 2026. No complete machine exists yet, nothing has ever been fired, and no drill has been in soil. Hollow figures on this site are calculated, solid ones are real.</p><p>Pictures are rendered from the drawings. A student directs and builds; an AI tool made most drawings, programs and sums.</p></div>
     <ul class="small">{''.join(f'<li><a href="{n}.html">{t}</a></li>' for n,t in NAV[:len(NAV)//2])}</ul>
     <ul class="small">{''.join(f'<li><a href="{n}.html">{t}</a></li>' for n,t in NAV[len(NAV)//2:])}<li><a href="proof.html#made">How it was made</a></li><li><a href="story.html">How it got here</a></li><li><a href="data.html">Open data</a></li></ul>
   </div>

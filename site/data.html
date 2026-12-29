@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" class="nojs">
+<html lang="en" class="nojs" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -7,7 +7,7 @@
 <meta name="claude:search" content="Open data for robot teams: a table of public reports of stuck robots with ground, mass, how it ended and what would have helped, and a table of measured small anchors with mass, soil, direction, force and source. A third table gives the pull on stuck vehicles divided by their weight, measured or as a rule of thumb. All can be sorted, filtered and downloaded as CSV. It could also be found as a data set, a collection of cases or a reference list.">
 <meta name="description" content="Three open tables: public reports of robots that got stuck, small anchors that somebody measured, and how hard stuck vehicles must be pulled, each line with its source, to sort, filter and download.">
 <meta name="theme-color" content="#141210">
-<link rel="icon" href="media/icon.svg" type="image/svg+xml">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
 <link rel="stylesheet" href="css/fonts.css">
 <link rel="stylesheet" href="css/edges.css">
 <link rel="stylesheet" href="css/site.css">
@@ -17,23 +17,25 @@
 <body class="p-data" data-kg="6" data-ready="6.6">
 <a class="skip" href="#main">Skip to the text</a>
 <header class="bar">
-  <a class="name" href="index.html">GrappStar</a>
+  <a class="name" href="index.html"><img src="logo.svg" alt="" width="28" height="28" style="display:inline-block;vertical-align:-6px;margin-right:9px">GrappStar</a>
   <button class="menu" type="button" aria-expanded="false" aria-controls="nav" onclick="var n=document.getElementById('nav'),o=n.classList.toggle('open');this.setAttribute('aria-expanded',o);this.textContent=o?'Close':'Menu'">Menu</button>
-  <nav id="nav" aria-label="Pages"><ul><li><a href="dart.html">Dart</a></li><li><a href="launcher.html">Launcher</a></li><li><a href="films.html">Films</a></li><li><a href="proof.html">Proven?</a></li><li><a href="why.html">Why</a></li><li><a href="build.html">Build</a></li><li><a href="next.html">Next</a></li><li><a href="try.html">Try it</a></li></ul></nav>
+  <nav id="nav" aria-label="Pages"><ul><li><a href="machine.html">Machine</a></li><li><a href="where.html">Where</a></li><li><a href="help.html">Help us</a></li><li><a href="dart.html">Dart</a></li><li><a href="launcher.html">Launcher</a></li><li><a href="proof.html">Proven?</a></li></ul></nav>
   <div class="tow" aria-hidden="true"></div>
 </header>
 <main id="main">
 <section class="band topsoil">
   <div class="in"><div class="head"><h1>Stuck robots and small anchors</h1>
+    <img src="media/photo-night.webp" alt="Computer picture: the dart on dark ground" width="1800" height="1012" style="width:100%;max-height:30vh;object-fit:cover;margin:18px 0">
     <p class="lead">This is a collection, not a survey: 25 public reports of robots that got stuck, and 24 anchors that somebody pulled and measured. It does not show how often anything happens. A third table says how hard stuck vehicles had to be pulled.</p>
     <p class="lead">We searched the web in English in December 2026, opened every page and wrote down what it says. An AI tool did this reading. What is our own judgement is marked as ours.</p>
     <p class="lead">You found a mistake, or a case is missing? Tell the person who showed you this page, and give a link to a public source.</p>
     <p style="margin-top:22px"><a href="#robots">The robots</a> &nbsp; <a href="#anchors">The anchors</a> &nbsp; <a href="#pulls">The pulls</a></p></div></div>
 </section>
 
+<details class="fold"><summary><span>Robots that got stuck</span></summary>
 <section class="band loam ground" id="robots">
   <div class="in one">
-    <div class="head"><h2>Robots that got stuck</h2>
+    <div class="head"><h2 class="vh">Robots that got stuck</h2>
       <p class="lead">5 of the 25 were never recovered. <span class="js">Press a bar to see only those lines.</span></p></div>
     <ul class="bars" id="f-ground" aria-label="What the robots were stuck on, number of cases"></ul><noscript><p class="lead">Stuck on: hard things: rubble, rails, pipes, gratings 9; mud or soft wet soil 5; snow or ice 3; loose soil 3; under water in a field or mine 2; not stated 1; forest plants and logs 1; soft sea floor 1.</p></noscript>
     <div class="tools" hidden><label>Search<input type="search" id="q-stuck" autocomplete="off"></label><label>Stuck on<select id="p-ground" data-by="ground"><option value="">everything</option><option>hard things: rubble, rails, pipes, gratings</option><option>mud or soft wet soil</option><option>loose soil</option><option>snow or ice</option><option>under water in a field or mine</option><option>soft sea floor</option><option>forest plants and logs</option><option>not stated</option></select></label><label>How it ended<select id="p-end" data-by="end"><option value="">all</option><option>people at the machine</option><option>own drive</option><option>another robot</option><option>special equipment or digging</option><option>never, machine lost</option><option>source does not say</option></select></label></div>
@@ -89,10 +91,12 @@ no,who,when,mass_kg,mass_group,ground,ground_group,what_happened,cost,how_free,f
 </textarea></details>
   </div>
 </section>
+</details>
 
+<details class="fold"><summary><span>Small anchors, measured</span></summary>
 <section class="band plastic" id="anchors">
   <div class="in one">
-    <div class="head"><h2>Small anchors, measured</h2>
+    <div class="head"><h2 class="vh">Small anchors, measured</h2>
       <p class="lead">How much force did it hold, and how heavy is the part in the ground? Every solid mark was measured by others. The hollow ones are our own designs. They are only calculated.</p></div>
     <p class="marks"><span><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><circle cx="8" cy="8" r="5.500" fill="currentColor"/></svg>measured, pulled level</span><span><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M8 1L14.500 13H1.500Z" fill="currentColor"/></svg>measured, pulled up</span><span><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><circle cx="8" cy="8" r="5.500" fill="none" stroke="var(--rope)" stroke-width="2"/></svg>ours, calculated, never tested</span></p>
     <svg class="draw scatter" id="f-force" role="img" aria-label="Force over own mass for 24 measured anchors and 6 designs of ours. A tent stake of 14 g held 243 N in loam, a thrown plough of 250 g held 75 N in dry sand. All numbers are in the table below."></svg><noscript><p class="capn">This drawing needs JavaScript. It shows: Force over own mass for 24 measured anchors and 6 designs of ours. A tent stake of 14 g held 243 N in loam, a thrown plough of 250 g held 75 N in dry sand. All numbers are in the table below.</p></noscript>
@@ -155,10 +159,12 @@ Sentinel 40,boat anchor,measured,22.68,"50 lb, weighed",1.512e+04,9786,1.779e+04
 </textarea></details>
   </div>
 </section>
+</details>
 
+<details class="fold"><summary><span>How hard must a stuck vehicle be pulled?</span></summary>
 <section class="band clay ground g2" id="pulls">
   <div class="in one">
-    <div class="head"><h2>How hard must a stuck vehicle be pulled?</h2>
+    <div class="head"><h2 class="vh">How hard must a stuck vehicle be pulled?</h2>
       <p class="lead">17 lines, 9 of them measured, the rest rules of thumb. 9 are about something that was stuck, the others are there to compare.</p>
       <p class="lead"><b>A collection, not a survey. None of it is from us, and none is a small dug in rover.</b> That number is still missing.</p></div>
     <div class="tools" hidden><label>Search<input type="search" id="q-pulls" autocomplete="off"></label><label>Kind<select id="p-kind" data-by="state"><option value="">both</option><option>measured</option><option>rule of thumb</option></select></label><label>Was it stuck<select id="p-was" data-by="stuck"><option value="">all lines</option><option>yes</option><option>no</option></select></label></div>
@@ -208,17 +214,20 @@ no,name,kind,state,mass_kg,mass_as_printed,share,low_share,high_share,share_as_p
     <p class="small dim" style="max-width:52em;margin-top:26px">Each number belongs to the source beside it. We have not chosen a licence for our own words yet. In the files, every column is explained at the top, and what is our judgement says so.</p>
   </div>
 </section>
+</details>
 </main>
 <footer class="foot sky">
   <a class="nextup" href="proof.html"><span class="dim">What was checked, what broke, and what nobody has tested yet.</span><b>What is proven</b></a>
   <div class="hole" aria-hidden="true"></div>
   <div class="cols">
     <div class="small dim m"><p>State of 24 December 2026. No complete machine exists yet, nothing has ever been fired, and no drill has been in soil. Hollow figures on this site are calculated, solid ones are real.</p><p>Pictures are rendered from the drawings. An AI tool made most of the drawings, the programs and the sums.</p></div>
-    <ul class="small"><li><a href="dart.html">Dart</a></li><li><a href="launcher.html">Launcher</a></li><li><a href="films.html">Films</a></li><li><a href="proof.html">Proven?</a></li></ul>
-    <ul class="small"><li><a href="why.html">Why</a></li><li><a href="build.html">Build</a></li><li><a href="next.html">Next</a></li><li><a href="try.html">Try it</a></li><li><a href="proof.html#made">How it was made</a></li><li><a href="story.html">How it got here</a></li><li><a href="data.html">Open data</a></li></ul>
+    <ul class="small"><li><a href="machine.html">Machine</a></li><li><a href="where.html">Where</a></li><li><a href="films.html">Films</a></li><li><a href="help.html">Help us</a></li><li><a href="dart.html">Dart</a></li></ul>
+    <ul class="small"><li><a href="launcher.html">Launcher</a></li><li><a href="proof.html">Proven?</a></li><li><a href="why.html">Why</a></li><li><a href="build.html">Build</a></li><li><a href="next.html">Next</a></li><li><a href="proof.html#made">How it was made</a></li><li><a href="story.html">How it got here</a></li><li><a href="data.html">Open data</a></li></ul>
   </div>
 </footer>
 <script src="app/site.js" data-run="js/data-page.js" defer onerror="document.documentElement.className='broken'"></script>
 
+<script>(function(){function go(){var i=decodeURIComponent(location.hash.slice(1)),t=i&&document.getElementById(i),d=t&&t.closest('details.fold'),any=0;for(;d;d=d.parentElement.closest('details.fold'))if(!d.open){d.open=true;any=1}if(any)setTimeout(function(){t.scrollIntoView()},60)}
+addEventListener('hashchange',go);go();[].forEach.call(document.querySelectorAll('details.fold'),function(d){d.addEventListener('toggle',function(){if(d.open)dispatchEvent(new Event('resize'))})})})();</script>
 </body>
 </html>

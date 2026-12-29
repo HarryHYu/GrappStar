@@ -1,0 +1,44 @@
+CALCULATED FROM GUESSES with ../system/chain.py. Dry sand, alarm and reversing first, then ONE throw, rope 3 cm over the deck, wheels turning.  python target.py -> target.txt, target.csv
+
+Newtons, middle value. Columns: save 10 sits 40, save 10 sits 60, save 10 sits 80, save 20 sits 80, save 20 sits 90, save 30 sits 90, save 30 sits 95 | most that a perfect anchor saves. '-' = no strength is enough
+set 1    5 kg, kit 0.5 kg      20    11     8    22    19     -    68  | 34.1
+set 1    5 kg, kit 1.0 kg      22    12     9    24    20     -    74  | 34.1
+set 1    7 kg, kit 0.5 kg      27    15    11    30    25   130    77  | 34.7
+set 1    7 kg, kit 1.0 kg      29    16    12    32    27   141    80  | 34.7
+set 1    7 kg, kit 2.0 kg      33    18    14    36    30   161    93  | 34.7
+set 1   10 kg, kit 0.5 kg      38    21    16    42    35   126    94  | 35.5
+set 1   10 kg, kit 1.0 kg      39    22    17    43    37   129    98  | 35.5
+set 1   10 kg, kit 2.0 kg      43    24    18    47    40   147   109  | 35.5
+set 2    5 kg, kit 0.5 kg      33    18    14    36    29     -     -  | 30.2
+set 2    5 kg, kit 1.0 kg      36    20    15    39    32     -     -  | 30.2
+set 2    7 kg, kit 0.5 kg      42    23    18    45    37     -     -  | 31.6
+set 2    7 kg, kit 1.0 kg      45    25    19    48    39     -     -  | 31.6
+set 2    7 kg, kit 2.0 kg      50    28    21    54    44     -     -  | 31.6
+set 2   10 kg, kit 0.5 kg      54    29    22    57    48     -     -  | 31.7
+set 2   10 kg, kit 1.0 kg      57    31    23    60    50     -     -  | 31.7
+set 2   10 kg, kit 2.0 kg      63    33    25    66    55     -     -  | 31.7
+
+ONE GUESS CHANGED, 7 kg, kit 1 kg, save 20, sits 90, newtons: set 1 / set 2
+  as written                                           27 / 39
+  drag x 1.5                                           38 / -
+  drag x 0.67                                          21 / 24
+  half of the tipping pull usable, not two thirds      31 / 78
+  all of it                                            26 / 35
+  blade whole 56 of 100, not 80                        73 / -
+  blade whole 88                                       23 / 34
+  all slopes up                                        62 / 78
+  all down                                             16 / 24
+
+INCHING (net pull + 0.08 or 0.10 of the weight, or push x 1.32 or 1.37; 400 kg vehicle, 2015). Of 100 that need more than reversing: alarm and reversing | anchor on top | both
+  set 1 rolling       16.3 |  17.1 |  33.5
+  set 1 inch + 0.10   30.1 |  13.4 |  43.4
+  set 1 inch + 0.08   27.6 |  14.0 |  41.6
+  set 1 inch x 1.37   26.5 |  14.5 |  41.0
+  set 1 inch x 1.32   25.1 |  14.8 |  40.0
+  set 1 the wheels WHILE the rope pulls, anchor adds: all blocked 3.0, hold 4 turn 2 6.1, hold 2 turn 4 11.0, all rolling freely 12.9, all turning slowly 17.1
+  set 2 rolling        6.3 |  15.2 |  21.5
+  set 2 inch + 0.10   15.1 |  14.7 |  29.7
+  set 2 inch + 0.08   13.2 |  14.8 |  28.1
+  set 2 inch x 1.37   19.4 |  14.2 |  33.6
+  set 2 inch x 1.32   17.5 |  14.4 |  31.9
+  set 2 the wheels WHILE the rope pulls, anchor adds: all blocked 0.0, hold 4 turn 2 0.6, hold 2 turn 4 5.3, all rolling freely 4.2, all turning slowly 15.2

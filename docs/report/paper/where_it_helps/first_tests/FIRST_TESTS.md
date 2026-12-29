@@ -21,6 +21,8 @@ There is a second way to count: let all guesses vary at once. Then the answer li
 
 ## Test 1 without a scale: ten minutes
 
+**Read this first.** The column "grain simulation" is their pull FORWARD times our own guess for going back. Backwards is not simulated yet. And [WHY_BACK](../why_back/WHY_BACK.md) shows that one more thing decides: how much deeper the wheels stand than their own track. **So always measure both depths.** A third sum with that in it gives 47 of 100 at 0.4, right between the two. So "4 to 6 of 10" is a likely result, and a useful one.
+
 The two sets disagree so much that a yes or no is enough. Roll a motor car forward one car length through dry sand, so that it has a track. Press all wheels in to the same mark, then let it drive back slowly in its own track, 2 seconds.
 
 | Wheels in, share of the wheel radius | Drives back out by itself, of 100: our guesses | Grain simulation, 5 kg | 10 kg |
@@ -29,13 +31,13 @@ The two sets disagree so much that a yes or no is enough. Roll a motor car forwa
 | 0.6 | 45 | 2 | 10 |
 | 0.8 | 16 | 0 | 1 |
 
-Try each depth 10 times, smooth the sand in between. One car is one case, and the table is about many different ones. So this is a hint, not a proof. **At 0.4: 7 or more of 10 speaks for our guesses, 3 or fewer for the simulation, 4 to 6 decides nothing.**
+Try each depth 10 times, smooth the sand in between. One car is one case, and the table is about many different ones. So this is a hint, not a proof. **At 0.4: 7 or more of 10 speaks for our guesses, 3 or fewer for the simulation, 4 to 6 speaks for the third sum.** Write down for every try: depth of the wheel, depth of the track behind it, out or not. The third sum says: out if the wheel stands less than about 0.15 to 0.2 of its radius deeper than the track.
 
 ## Tests 1 and 2 with a kitchen scale
 
 A kitchen scale can only be pressed. So put a full bottle on it, tie the string to the bottle, lead it over a smooth round pencil and level to the car. **What the scale loses is the pull.** The bottle must be heavier than the pull.
 
-1. Weigh the car. Dry sand at least three wheel radii deep. Mark the wheels at 0.4 and at 1.0 of the radius.
+1. Weigh the car. Measure the depth of the track too, every time. Dry sand at least three wheel radii deep. Mark the wheels at 0.4 and at 1.0 of the radius.
 2. Roll the car forward one car length, so that it has a track, and press it in to the mark. Wheels turn slowly in the direction of the pull. Pull until it moves. Write down the largest loss.
 3. Ten times back, ten times forward, at both depths, in an order drawn by lot. 40 pulls, about an hour and a half.
 4. Divide by the weight of the car.

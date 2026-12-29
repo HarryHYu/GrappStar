@@ -64,7 +64,7 @@ def ring(picture, camera, spot):
     return picture
 
 
-def screen(picture, camera, labels, spot, note="", show_horizon=False, why="no good spot seen"):
+def screen(picture, camera, labels, spot, note="", show_horizon=False, why="no good spot seen", warn=""):
     h, w = picture.shape[:2]
     grid(picture, camera, labels)
     if spot is not None:
@@ -77,6 +77,8 @@ def screen(picture, camera, labels, spot, note="", show_horizon=False, why="no g
         if 0 <= y < h:
             cv2.line(picture, (0, y), (w, y), (255, 255, 255), 1, cv2.LINE_AA)
             words(picture, "this line must lie where flat ground would end", w * 0.02, y - 8, 0.8)
+    if warn:                                           # stays as long as something weaker than wanted is running
+        words(picture, warn, w * 0.02, h * 0.965, 0.8)
     if note:
         words(picture, note, w * 0.02, h * 0.05, 0.9)
     return picture

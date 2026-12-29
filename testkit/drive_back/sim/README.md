@@ -7,3 +7,5 @@ FORECAST.md: `python forecast.py` then `python report.py` (also needs scipy).
 NOSE.md: `python nose.py` and `python nose_more.py`.
 
 ROVERS.md: `python gen.py 5`, `python gen.py 17`, `python real.py`.
+
+DEEP.md: `python six.py`. Sideways pulls: `python side.py`.

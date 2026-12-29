@@ -15,13 +15,15 @@ def run(q):
     r = q["rw"] * B; a = q["a"] * B; shift = B / 2 - a                      # balance point ahead of the middle of the axles
     T.XML = XML0.replace('pos="0 0 {cz}"', 'pos="%.4f 0 {cz}"' % shift)
     c = T.Car(MASS, 2 * r, 1, q["seed"], wb_rel=B / (2 * r), clear=1.15)
-    c.run(.5, "free"); T.bury(c, q["dep"]); c.run(.6, "free")
+    c.run(.5, "free")
+    if q["dep"] > 0: T.bury(c, q["dep"]); c.run(.6, "free")
+    mode = q.get("mode", "free")
     m, d = c.model, c.d; dt = m.opt.timestep
     h, nose, up = q["h"] * B, q["n"] * B, q["c"] * B; sgn = -1.0 if q.get("back") else 1.0
     low = up - r
     xs = c.a + np.linspace(0, nose, 1 + int(math.ceil(nose / .006)))[1:] if nose > 0 else np.zeros(0)
     ax = (nose / len(xs)) * c.b * 1.4 if len(xs) else 0.0
-    if len(xs):                                                             # a sunk rover has pressed the sand under its nose too
+    if len(xs) and q["dep"] > 0:
         gx = T.X0 + T.DX * np.arange(T.NX); x, z = float(d.qpos[0]), float(d.qpos[1])
         mk = (gx > x + c.a) & (gx < x + c.a + nose + .004)
         c.h[mk] = np.minimum(c.h[mk], z + low + .08 * r)
@@ -44,7 +46,7 @@ def run(q):
                 Fx += ft; Fz += N; M += rz * ft - rx * N
             v = np.array([Fx, 0.0, Fz]); d.xfrc_applied[1, :3] += v
             d.xfrc_applied[1, 3:] += np.array([0.0, M, 0.0]) + np.cross(d.xpos[1] - d.xipos[1], v)
-        c.step("free", 0.0, 0.0)
+        c.step(mode, .02 if mode == "drive" else 0.0, 0.0)
         if i % 8 == 0: T.relax(c.h, 2)
         Fs += (float(np.linalg.norm(f)) - Fs) * dt / .2; best = max(best, Fs)
         if i % 20 == 0:

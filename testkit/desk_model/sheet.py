@@ -16,7 +16,7 @@ SETTINGS = [("Printer", "Bambu X2D, 0.4 mm nozzle, PLA"), ("Layers", "0.2 mm, 2 
             ("Time and weight", "about 4 and a half hours, 75 g (four plates)"), ("All in one colour", "plate_all_one_colour.3mf: about 4 hours, 75 g")]
 PLATES = "Plates: black, grey, blue, orange. Each file is one plate_....3mf."
 STEPS = ["Press the letters into the front edge of the deck until they click.",
-         "Slide the blue frame into its groove from the solar cell end, up to the stop. It clicks.",
+         "Slide the blue frame into the deck's groove from its open end, up to the stop. It clicks.",
          "Push the motor's foot down into the square hole until it clicks.",
          "Rail between the two sides of the frame. Gears on the front: small peg in the small hole.",
          "Push the long pin through gears, frame, rail and frame until its two hooks snap out.",

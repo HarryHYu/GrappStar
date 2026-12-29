@@ -1,0 +1,38 @@
+{
+ "drill_left": {
+  "layers": 24,
+  "narrowest_line_mm": 0.36,
+  "outline_without_plastic_percent": 0.0,
+  "worst_layer_percent": 0.0
+ },
+ "drill_right": {
+  "layers": 24,
+  "narrowest_line_mm": 0.36,
+  "outline_without_plastic_percent": 0.0,
+  "worst_layer_percent": 0.0
+ },
+ "leg": {
+  "layers": 15,
+  "narrowest_line_mm": 0.38,
+  "outline_without_plastic_percent": 0.0,
+  "worst_layer_percent": 0.0
+ },
+ "gears": {
+  "layers": 29,
+  "narrowest_line_mm": 0.38,
+  "outline_without_plastic_percent": 0.02,
+  "worst_layer_percent": 0.3
+ },
+ "pivot_pin": {
+  "layers": 29,
+  "narrowest_line_mm": 0.37,
+  "outline_without_plastic_percent": 0.1,
+  "worst_layer_percent": 12.2
+ },
+ "axle": {
+  "layers": 16,
+  "narrowest_line_mm": 0.36,
+  "outline_without_plastic_percent": 2.35,
+  "worst_layer_percent": 33.8
+ }
+}

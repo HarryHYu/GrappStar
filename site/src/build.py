@@ -307,17 +307,19 @@ MOVED={'mission.html':'films.html','machine.html':'dart.html','where.html':'why.
 def rem(m): return re.sub(r'([\d.]+)px(?=[/ ;}])',lambda n:f'{float(n[1])/16:.4g}rem',m[0],count=1)
 def paper():
     """the short paper, made into one page from its source: drawings inside it, readable on a phone"""
-    d='docs/report/paper/where_it_helps/note/'
+    d='docs/report/paper/where_it_helps/note_2/'
     if not os.path.exists(d+'paper.html'): return
     t=open(d+'paper.html').read()
     t=re.sub(r'<img (?![^>]*alt=)','<img alt="Drawing, explained by the text under it" ',t)
     t=re.sub(r'src="(\w+)\.svg"',lambda m:'src="data:image/svg+xml;base64,'+base64.b64encode(open(d+m[1]+'.svg','rb').read()).decode()+'"',t)
     t=re.sub(r'(?<![/\w.])([\w-]+(\.[\w-]+)+/[\w/.-]+\.pdf)',r'https://\1',t)
     t=t.replace('</body>',ask('pull-low','../')+'</body>') if '</body>' in t else t+ask('pull-low','../')
-    t=t.replace('<style>','<meta name="viewport" content="width=device-width,initial-scale=1">\n<meta name="description" content="A draft paper: pull low and let the wheels turn. A calculation from guesses, nothing tested.">\n<link rel="icon" href="../logo.svg" type="image/svg+xml">\n'+share('','Pull low and let the wheels turn','A draft paper about small stuck rovers. Calculated from guesses, nothing tested.','../')+'\n<style>',1)
+    t=t.replace('<style>','<meta name="viewport" content="width=device-width,initial-scale=1">\n<meta name="description" content="A draft paper: first lower the line, then strengthen the anchor. A calculation from guesses, nothing tested.">\n<link rel="icon" href="../logo.svg" type="image/svg+xml">\n'+share('','First lower the line, then the anchor','A draft paper about small stuck rovers. Calculated from guesses, nothing tested. For anchors of 20 N or more.','../')+'\n<style>',1)
     t=t.replace('</style>','@media screen{body{font-size:1.0625rem;line-height:1.5;max-width:44rem;margin:0 auto;padding:16px;background:#fff;overflow-wrap:break-word}p{text-align:left}h1{font-size:1.5rem}h2{font-size:1.15rem;margin-top:20px}.by,.cap,figcaption,.ref li{font-size:.9rem}table{display:block;overflow-x:auto;font-size:.85rem}a{text-decoration:underline}}\n</style>\n<p><a href="../index.html">Back to GrappStar</a></p>',1)
-    a='<h2>5. Main result'; assert a in t
-    b=t.index('</h2>',t.index(a))+5; t=t[:b]+'\n<p><b>For a rover with a short nose</b> (its front end no more than half the axle distance ahead of the front axle).</p>'+t[b:]
+    # the limit the paper's own repairs found (note_2/REPAIRS.md), said where the headline is
+    lim='<p style="border-left:4px solid #c4481a;padding-left:10px"><b>Read this with it:</b> the line comes before the strength only for an anchor that holds about 20 N or more. At 10 N or less the anchor must first get stronger, and our own dart holds about 6 N in dry sand by our sums. All of it for a rover with a short nose.</p>'
+    assert '</h1>' in t
+    t=t.replace('</h1>','</h1>\n'+lim,1)
     a='<h2>8. Limits'; assert a in t
     t=t.replace(a,'<p><a href="../table-test.html">Try the tipping part on your kitchen table</a> (ten minutes, a toy car).</p>\n'+a,1)
     os.makedirs(S+'pull-low',exist_ok=True); open(S+'pull-low/index.html','w').write('<main>\n'.join(t.split('<h1>',1)[:1]+['<h1>'+t.split('<h1>',1)[1]])+'\n</main>\n')

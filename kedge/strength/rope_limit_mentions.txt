@@ -1,0 +1,991 @@
+base/cad/parts/_frame_calc.py:43:    tow = float((getattr(P, "REEL", {}) or {}).get("tow_limit_n", 50.0))
+base/cad/parts/launch.py:1180:        # printed PPA-CF peg lying on its side (layers along the pin): 40 N at 6 mm on d8 is about 5 MPa; 1.3 g each
+base/cad/parts/launch.py:1285:                              "40 N in double shear; 1.4 g moving instead of 7 g of steel), pressed in"))
+base/cad/parts/launch.py:568:        # Load: spring 40 N at w 60 -> the front of the ring (w 62..69) bears about 60 N, the rear wall near the rod
+base/cad/parts/launch.py:570:        # 14.6 x 11.3 round the hole, open at the front, Z 209 mm3: 40 N * 13.2 mm / 209 = 2.5 MPa at w 73.2.
+base/cad/parts/launch.py:608:    the pusher's rear face, which takes the spring pull (40 N at full cock, 17 mm over the pusher top: 1.6 MPa)."""
+base/cad/parts/reel_calc.py:32:    tow_limit_n=100.0,
+base/cad/parts/test_reel_calc.py:203:    assert d["tow_limit_n"] < tr["line_n_at_stall"] < d["line_break_n"]
+base/cad/parts/test_reel_calc.py:69:    assert tail * rc.capstan_ratio(d["mu_min"], d["wraps"]) > 2 * d["tow_limit_n"]
+base/cad/parts/test_reel_calc.py:70:    assert rc.wraps_needed(d["tow_limit_n"], tail, d["mu_min"]) <= d["wraps"]
+base/physics/FINDINGS.md:152:  angular impulse is small. With an ASSUMED rover (4 kg, pivot 0.30 m above ground, wheels 0.15 m behind and ahead of
+base/physics/FINDINGS.md:186:6. Rover rock during the stroke (pitching ~1.8 rad/s at release with a braked 4 kg rover): -0.1 to -0.3 m at 36 deg.
+base/physics/FINDINGS.md:27:- Recoil rock (ASSUMED 4 kg rover): about 5 deg at 6 deg pitch braked, 0.5 deg at 36. No tip.
+base/physics/FINDINGS.md:31:  over the load rating (spec v1.2 and later use 265 mm, 40 N) (our A228 static limit with SF 1.2 is 43.6 N at 1.4 mm wire, about 41 N at 1.37 mm). For a few
+base/physics/FINDINGS.md:32:  hundred shots this is acceptable; the hang test decides: keep the force at full cock at or under about 40 N
+base/physics/REPORT.md:81:  are assumed (4 kg, 0.30 m, 0.15 m).
+base/physics/calib.py:19:SOFT_LIMIT_N = 41.0         # A228 static limit with SF 1.2 at 1.37 mm wire (hook torsion); D30 accepts about 40 N
+base/physics/capstan.py:235:def fw_trip(p: Params, tow_limit: float | None = None, overspeed: float | None = None, gear: dict | None = None) -> dict:
+base/physics/capstan.py:238:    tow_limit = p.capstan["tow_limit_n"] if tow_limit is None else tow_limit
+base/physics/capstan.py:242:    cl = current_limit_for(tow_limit, p, overspeed)
+base/physics/capstan.py:313:    tow = c["tow_limit_n"] if tow is None else tow
+base/physics/capstan.py:358:        limiter["tow_limit_max_spec_n"] = c.get("tow_limit_max_n")
+base/physics/capstan.py:378:        at_tow_cap=tow_point(c.get("tow_limit_max_n", tow), p, b.v_nom, overspeed),   # D39 cap (70 N)
+base/physics/capstan.py:398:    if lm.get("f_tow_max_n") is not None and lm.get("tow_limit_max_spec_n") is not None \
+base/physics/capstan.py:399:            and lm["tow_limit_max_spec_n"] > lm["f_tow_max_n"]:
+base/physics/capstan.py:400:        w.append(f"tow limit cap {lm['tow_limit_max_spec_n']:.0f} N is above what the train can pull before the tow trip / "
+base/physics/common.py:346:        d=0.040, ratio=22 / 50, eta=0.85, wraps=7, path_gain=1.5, takeup_n=3.0, tow_limit_n=50.0,   # ratio = wiper turns per capstan turn (spec v1.0: REEL 50 T -> capsta [... omitted end of long line]
+base/physics/d51.py:464:    A(f"A strong pull with the dart close and low pushes the carriage back off its place: keep it under 40 N inside {d_cap(40.0, pre2=c3['preload_n']):.1f} m and under 50 [... omitted end of long line]
+base/physics/drivetrain.py:242:    tow_n = p.capstan["tow_limit_n"]
+base/physics/drivetrain.py:307:        print(f"tow {r['functions']['tow']['t_peak']:.2f} N m at {load_params().capstan['tow_limit_n']:.0f} N (dart side): {tw['i_peak']:.2f} A, {tw['rpm_mean']:.1f} wipe [... omitted end of long line]
+base/physics/motor_chain.py:125:    for k, T in (("three springs", c3), ("two springs", c2), ("tow 40 N", 40.0 * 1.09 * 0.027 * 1.5 / 0.65), ("tow 50 N", 50.0 * 1.09 * 0.027 * 1.5 / 0.65)):
+base/physics/retrieve.py:36:    n20_torque_nm=0.20,     # N20 worm output torque you can count on at 9 V (ASSUMED: 1 to 4 kg cm class; MEASURE)
+base/physics/spec_bridge.py:167:        if rl.get("tow_limit_max_n") is not None:
+base/physics/spec_bridge.py:168:            p.capstan["tow_limit_max_n"] = float(rl["tow_limit_max_n"])
+base/physics/spec_bridge.py:169:        if rl.get("tow_limit_n") is not None:
+base/physics/spec_bridge.py:170:            p.capstan["tow_limit_n"] = float(rl["tow_limit_n"])
+base/physics/spec_bridge.py:44:    "tow_limit_n": ("capstan", "tow_limit_n", 1.0),
+base/physics/test_phys_spec.py:56:    for f_tow in sorted({50.0, float(p.capstan["tow_limit_n"])}):
+base/print_sets/BUILD_IN_3D.html:61:<script>window.B3D={"mesh":[],"items":{"frame_ebay":{"g":0,"n":"electronics box","c":"#9aa4ae","m":[-0.0,1.0,0.0,-181.5,-1.0,-0.0,0.0,184.0,0.0,0.0,1.0,-165.0]},"frame_eb [... omitted end of long line]
+base/site/index.html:68:<tr><td>A1 Output shaft diameter</td><td>Caliper across the round part of the shaft, 3 places, take the smallest</td><td>`WIPER.shaft_d`</td><td>Wiper shaft coupler (drum [... omitted end of long line]
+base/site/index_body.html:66:<tr><td>A1 Output shaft diameter</td><td>Caliper across the round part of the shaft, 3 places, take the smallest</td><td>`WIPER.shaft_d`</td><td>Wiper shaft coupler (drum [... omitted end of long line]
+base/spec/ASSUMPTIONS.md:103:| Strength of PPA-CF along the layers, across them | 60 and 30 N per mm2 for one strong pull; 25 and 15 for many | fair, half of the data sheet | wet filament loses a thi [... omitted end of long line]
+base/spec/ASSUMPTIONS.md:121:| **Everything** | **4.4 kg** | **892 g** | **51 g** | **157 h** |
+base/spec/ASSUMPTIONS.md:84:| How slippery the floor is, for the tests without a board | friction 0.3, like wood on a smooth floor. Then 2 kg on the deck hold the launcher for one spring, 4 kg for t [... omitted end of long line]
+base/spec/ASSUMPTIONS.md:85:| Does it tip the rover | the shot does not (a wheel hops about 1 cm at most on level ground, and up to 1.6 cm on a 20 degree slope (3 kg rover, three springs)). **The ro [... omitted end of long line]
+base/spec/BASE_SPEC.md:279:  40 N, cap 50 N at the dart) -> release -> REEL_IN -> APPROACH (slow, until SW_SEATED; 20 N stop). No de-cock. Trips:
+base/spec/D51.md:146:| 8 | TOW | BACKWARD | pull reaches the limit (40 N, never over 50) | the worm holds |
+base/spec/D51.md:156:While towing, the line turns over the nose of the sled and pushes the sled back a little. The pull must stay under 40 N when the dart is nearer than 2.0 m
+base/spec/DECISIONS.md:103:| D54d | Tow limits by distance: 40 N from 2.0 m, 50 N from 3.6 m (were 0.9 and 1.2) | The line turns over the sled's nose now (no roller) and only two springs are certai [... omitted end of long line]
+base/spec/DECISIONS.md:137:| D62 | SIDE PLATES ALWAYS SOLID (24 Dec 2026, weight study `docs/review/launcher_weight.md`). D55e allowed 4 walls and 30 % for both side plates; nobody had checked thei [... omitted end of long line]
+base/spec/DECISIONS.md:38:| D30 | Springs: the Bunnings part is Century C-243 (5/8 x 6-1/2 in, 0.054 in = 1.37 mm wire), rated 38.4 N max safe load and 302 mm max deflection. Full cock is now 265  [... omitted end of long line]
+base/spec/DECISIONS.md:42:| D34 | The rail pivot pulley is cad-launch's part (launch_pulley_piv: groove r 6 on a 693ZZ, M3 axle from the inboard cheek), centre at pitch 0 world (0, 119, -44), axis [... omitted end of long line]
+base/spec/DECISIONS.md:47:| D39 | Tow limit capped at 70 N (params REEL tow_limit_max_n; firmware refuses higher `max_n` / `tow_limit_n`): the 6.5 A tow trip is about 75 N at the line (17 N/A mode [... omitted end of long line]
+base/spec/DECISIONS.md:54:| D46 | The cup-ring roller is not in v1 (it would rebuild Harry's v7 cup): the ring stays a plain eye, pulleys at the exit eye and the storage guide only. Path gain 1.30 [... omitted end of long line]
+base/spec/DECISIONS.md:72:| D51c | No spring guard in the MVP. The springs stay at the D30 full cock (265 mm, about 40 N each, 4 percent over the catalogue's 100k-cycle rating); rules instead: saf [... omitted end of long line]
+base/spec/DECISIONS.md:73:| D51d | Tow limit 40 N default, cap 50 N at the dart; tension law T_dart = 11.7 (D51g; was 13.2) x (25.5 / r_pack) x (I - I_free) - 1.5 (physics base/physics/d51.py, cal [... omitted end of long line]
+base/spec/REVIEW_D58.md:235:- **Energy and force.** 40 N per spring at full draw, 120 N for three. 6 N m at the big gear, 4.6 N m at the main shaft with friction.
+base/spec/panel/A_faithful.md:385:  measured: design value 0.2 N m stall at 10 V (MEASURE; the dart notes give 1 to 4 kg cm).
+base/spec/panel/B_reliable.md:345:0.10 N m continuous, 0.25 N m stall (the dart notes give "rated 1 to 4 kg cm"). Through 5:1 at 0.9: 0.45 N m continuous,
+base/spec/panel/C_compact.md:255:| Available: N20 worm 0.2 N m (assumed, kedge rating 1 to 4 kg cm) x 4 x 0.85 | 0.68 N m, margin 1.8 |
+base/spec/panel/C_compact.md:453:| Spring rate, F0, safe max extension | hang test: 1, 2, 3, 4 kg, record length; stop at 300 mm | x0 hole, range table |
+base/spec/panel/D_perform.md:664:   - Hang 1, 2, 3, 4 kg and record the extension: gives k and F0.
+base/spec/params.py:252:    tow_limit_n=50.0,                         # firmware default
+base/spec/params.py:253:    tow_limit_max_n=55.0,                     # D39/D46/D50: tension AT THE DART; path gain 1.18 keeps 0.8 x the pin above 60 N: cap stays 55
+base/spec/params.py:257:                           note="D50: dart-side line N = 14.4 x (I - I_free) - 2.5 (capstan side 17.0 / -3.0 through the unchanged 50/22 ratio, D42, divided by path_gain  [... omitted end of long line]
+base/spec/params.py:466:    tension=dict(k_n_per_a=16.6, offset_n=-1.5, takeup_n=5.0, approach_n=20.0, tow_limit_n=40.0, tow_limit_max_n=50.0,
+base/spec/params.py:55:    max_ext=265.0,                     # D30: force at full cock about 40 N (catalogue 38.4 N, low cycle count); was 280
+base/spec/params.py:618:    REEL = dict(owner="winch", winch=D51["reel"], tow_limit_n=D51["tension"]["tow_limit_n"],
+base/spec/params.py:619:                tow_limit_max_n=D51["tension"]["tow_limit_max_n"], current_trips_a=D51["trips_a"],
+base/spec/proposals/D49_rail_reel_layout.md:211:Spool d40 / d64 x 20 (PLA) on 2 x 608: I full 19.4 kg mm2, r full 27.4 mm, equivalent line mass 26.8 g (today 45 g).
+base/stages/4_launcher/img/4_launcher.md:78:**No board, no screws?** Leave them out in step 9 and stand the launcher on the floor with weight on the deck: at least **2 kg for one spring, 4 kg for two, 6 kg for thre [... omitted end of long line]
+base/tools/build3d_steps.py:333:        step("Tail cover", "Both rope ends through the slot in the middle, cover on, <b>2 screws</b>. Then tie the rope to itself close behind the dart. In the PLA test b [... omitted end of long line]
+base/tools/explainer_sims.py:1385:    ("launch_spring_l", "cock", "Spring, left", "A long pull spring. Drawn, it pulls with about 40 N (4 kg)."),
+base/tools/explainer_sims.py:1386:    ("launch_spring_r", "cock", "Spring, right", "A long pull spring. Drawn, it pulls with about 40 N (4 kg)."),
+base/tools/explainer_sims.py:143:            hold_text or "The motor stops with the sled about 23 cm back and each spring pulling about 40 N (4 kg). The "
+base/tools/stages.py:705:        ("p", "**No board, no screws?** Leave them out in step 9 and stand the launcher on the floor with weight on the deck: at least **2 kg for one spring, 4 kg for two [... omitted end of long line]
+base/tools/system_landing.py:43:HELD_MIN = 40.0                                     # N: the landing sim holds 40-45 N in loam; the D51 tow limit is 40 N
+base/tools/system_sim.py:1211:            return dict(p=p, R=R, leg=0.0, podL=pod, podR=pod, augL=jL, augR=jR, T=max(T_DRAG, B.tow_limit * (1 - relax)))
+base/tools/system_sim.py:1285:                d["T"] = B.tow_limit
+base/tools/system_sim.py:1844:      f"the {B.tow_limit:.0f} N tow limit (the rover at {c['rover_travel_m'] / max(1e-6, ev['rover1'] - ev['rover0']):.3f} m/s). That is a "
+base/tools/system_sim.py:1848:      f"{c['sim']['pitch_at_40n_deg']:.1f} deg nose up at 40 N"
+base/tools/system_sim.py:1852:         f"{c['cap_tow']['roller_at_base']['moved_at_n'] - c['cap_tow']['roller_at_cap']['moved_at_n']:.1f} N of holding, still above the 40 N limit "
+base/tools/system_sim.py:1854:      + f" The D51 tow cap is {B.tow_cap_m:.1f} m at 40 N now (three springs hold the carriage on its stop).")
+base/tools/system_sim.py:22:- After the anchor (D51 TIMELINE tow -> reel_in -> approach): the rover winches itself toward the anchor at the 40 N
+base/tools/system_sim.py:236:        self.tow_limit = d51["tension"]["tow_limit_n"]
+base/tools/system_sim.py:472:        k40 = int(np.argmax(Tc >= self.B.tow_limit))
+base/tools/system_sim.py:703:        f"tow 40 N at sim {M.sim_t40:.2f} s")
+base/tools/system_sim.py:787:    # toward the anchor at the 40 N tow limit until the tow cap (1.6 m), hold
+base/tools/system_sim.py:804:    tq40 = B.tow_limit / (B.d51["tension"]["k_n_per_a"]) * 0.909      # wiper N m at the limit (11.7 N/A, 0.909 N m/A)
+base/tools/system_sim.py:815:        ramp_t.append(ramp_t[-1] + dd / v_line(dT / B.tow_limit * tq40))
+base/tools/system_sim.py:855:            f"{t_take:.1f} s), the tension builds to the {B.tow_limit:.0f} N tow limit in {ramp_t[-1] - ramp_t[0]:.2f} s (line stretch + "
+base/tools/system_sim.py:857:            f"{v40:.3f} m/s until the dart is {B.tow_cap_m:.1f} m off the lip roller (tow cap at 40 N), and holds (the worm).")
+docs/LOG.md:21:| 8 Dec 2026 | Base firmware, Jetson | D51g params regenerated (in-line reel through a bevel pair: k_n_per_a 11.7, offset -1.5, rotor 1.25 in the wiper's sense, cock stop [... omitted end of long line]
+docs/LOG.md:53:| 23 Dec 2026, night | Safety file, soil, business | `docs/safety`: hazard analysis, risk form for a school, one page cards for the test day, for an emergency and for the [... omitted end of long line]
+docs/NUMBERS.md:21:| Pull limit in the program | **40 N, at most 50 N** | set by us | [params.py](../base/spec/params.py) | 8 Dec 2026 |
+docs/NUMBERS.md:56:| strong dart, drills in the ground: stop at 8 kg | 4 kg. Only the test of the rope's post still goes to 8 kg: a hand holds the body, the drills carry nothing |
+docs/README_dec2026_old.md:65:| Print pack | `base/out/base/pack`: PLA 108 parts on 13 plates (about 3.8 kg, 104 h), PPA-CF 48 parts on 4 plates (about 1.4 kg, 67 h); test coupons first (`base/pack/co [... omitted end of long line]
+docs/README_dec2026_old.md:78:- Tow on a very stiff short line can overshoot a 40 N limit by up to about 10 percent (systest F21); calibrate on the bench first (CALIBRATION.md) and keep the first fiel [... omitted end of long line]
+docs/README_long.md:88:| Hold in settled, moist garden soil | **2 or 10 N** at the depth the drills are expected to reach, newest count rather 2 or 5: two sums that do not agree ([hold against  [... omitted end of long line]
+docs/README_long.md:93:| Pull limit in the program | 40 N normally, 50 N at most | set by us |
+docs/build/GrappStar_Build_Guide.md:1013:**No board, no screws?** Leave them out in step 9 and stand the launcher on the floor with weight on the deck: at least **2 kg for one spring, 4 kg for two, 6 kg for thre [... omitted end of long line]
+docs/build/GrappStar_Build_Guide.md:143:| Strength of the wiper motor | 6 N m, that is 4 kg on the scale | less than 2.2 kg on the scale: two springs instead of three | the scale test on the second building she [... omitted end of long line]
+docs/build/GrappStar_Build_Guide.md:212:turns upright and drills itself in while the base winds very gently; `tow` winds the rope up to the set pull (40 N, never over 50); the dart unscrews;
+docs/build/GrappStar_Build_Guide.md:2866:`rover_cam`, `dart_cam`, `fourcc`, `rover_fourcc`, `rover_size`, `dart_size`, `tow_limit`, `tip_pull_n` (tipping test, section 9.9; 0 = not tested), `range_m` (measured l [... omitted end of long line]
+docs/build/GrappStar_Build_Guide.md:3060:- **Tow limit** at the dart: 4 kg (40 N) at most, the same as the hand pull. More (50 N) only after the drills are proven:
+docs/build/GrappStar_Build_Guide.md:3155:      tips onto its nose before 40 N. No program notices that: the pull falls while the rover tips. Enter the lowest scale reading (not
+docs/build/GrappStar_Build_Guide.md:3164:      (`settings.json` key `tow_limit`, or `serve --tow-limit <N>`, or the page's "Tow limit N at the dart" field).
+docs/build/GrappStar_Build_Guide.md:3165:      The default 40 N is only a start.
+docs/build/GrappStar_Build_Guide.md:3318:7. Check, again from a loose line: `{"id":9,"cmd":"tow","max_n":20}`. The scale should show 1.6 to 2.4 kg. If not: steps 4 to 6 once more.
+docs/build/GrappStar_Build_Guide.md:3568:Write the lowest number of B3 here: ____ N. The base's limit is 80 % of it, never over 40 N for the first pulls. On the rover a second limit comes on top: the tipping tes [... omitted end of long line]
+docs/build/GrappStar_Build_Guide.md:590:All stages together: PLA 4.4 kg in 116 h, PPA-CF 892 g in 37 h, TPU 51 g in 4 h.
+docs/build/NUMBERS_YOU_WRITE.md:34:| Dry run D and S | thin page 11 | D 1.0 to 2.4 kg, S 0 to 1.0 more than D | S smaller than D: measure again |
+docs/build/REPORT.md:143:  tow at 40 N with a 35 to 45 N band (D46), spring test never over 3.5 kg (rating 38.4 N), bench magnet taped
+docs/build/REPORT.md:62:  frame counting formula, stall test arm at 90 degrees, spring 4 kg load limit, defined FORWARD in test stage 1.
+docs/build/REPORT.md:68:  spring 4 kg limit 160 mm, INA219 library dropped. Sent to fw-dart (their files): antenna before power, B2 order,
+docs/build/START_HERE.md:126:| Strength of the wiper motor | 6 N m, that is 4 kg on the scale | less than 2.2 kg on the scale: two springs instead of three | the scale test on the second building she [... omitted end of long line]
+docs/build/TEST_NUMBERS.md:15:| Stop: plastic (PLA) dart | **4 kg** | T2_pull_out.md, T2_pull_out.pdf, testkit/README.md, DART_PULLTEST.md, enter_words.js, GrappStar_Report.md |
+docs/build/TEST_NUMBERS.md:16:| Stop: strong black dart, drills in the ground | **4 kg** | T2_pull_out.md, T2_pull_out.pdf, testkit/README.md, DART_PULLTEST.md, enter_words.js, round37.py, BLACK_CARD. [... omitted end of long line]
+docs/build/TEST_NUMBERS.md:25:| Stop: two fork screws, plain plastic / with steel rods | **1.5 / 4 kg** | GARDEN_PULL_TEST.md, ANCHOR_B.md |
+docs/build/TEST_NUMBERS.md:75:| Expected: dart in dry sand | **0.6 / 0.3 / 1.4 kg** | T2_pull_out.md, testkit/README.md |
+docs/build/TEST_NUMBERS.md:84:| What turns the answer: scoop holds at least | **4.4 kg** | WHAT_WOULD_CHANGE_THE_ANSWER.md, what_would_change.txt |
+docs/build/TEST_PLAN.md:35:Write the lowest number of B3 here: ____ N. The base's limit is 80 % of it, never over 40 N for the first pulls. On the rover a second limit comes on top: the tipping tes [... omitted end of long line]
+docs/build/dart_one_evening/REHEARSAL.md:93:- **My judgement, for the dart's owner to confirm:** the limits 8 mm, 43 to 49 mm, 110 g, and 2 kg at the paperclip (half of the 4 kg that plain plastic may take).
+docs/build/dart_one_evening/REHEARSAL.md:97:[SHOW_IT.pdf](SHOW_IT.pdf), half a page: what gives way first when a judge or a friend takes the finished plastic dart. Numbers `show_it.py`, `show_it.txt`; page `show_it [... omitted end of long line]
+docs/build/dart_one_evening/second_page.py:35:     ("Rope", "Only if the rope is in. <b>Glasses on, towel over the dart, nobody in line.</b> Pull it straight back, slowly to <b>4 kg, not more.</b>", "no crack, no sou [... omitted end of long line]
+docs/build/dart_one_evening/show_it.py:2:Shapes MEASURED in the drawing. Strength GUESSED: PLA 40 N/mm2 along the lines, 15 across the layers (the dart team's own values, kedge/phys37, round11/checks). Hand sums [... omitted end of long line]
+docs/build/dart_one_evening/show_it.py:37:    print("ROPE POST in PLA 93 N (attack_dart11/evidence/loads.py), the sheets allow 40 N")
+docs/build/dart_one_evening/show_it.txt:18:  arm pushed on past its stop: stop horn reaches 40 N/mm2 at 274 N on the stop, 14.6 mm from the pivot: 39 N at the tip
+docs/build/dart_one_evening/show_it.txt:29:ROPE POST in PLA 93 N (attack_dart11/evidence/loads.py), the sheets allow 40 N
+docs/build/dart_one_evening/show_it_page.py:21:         ("bends a drill sideways, or turns an arm past its stop", "the drill's thick end (the arm's own stop holds 4 kg)", "1.5 kg", "drill cracks, its paperclip can fal [... omitted end of long line]
+docs/build/fix_it/SOURCES.md:1188:| `lj1y` | Answer: Screw it down or put weight on the deck | base/print_sets/BOOK_3_springs_and_shots.pdf page 1 | least 2 kg for one spring, 4 kg for two, 6 kg for three [... omitted end of long line]
+docs/build/fix_it/SOURCES.md:1548:|  |  | kedge/DART_PULLTEST.md:45 | \| Dry sand \| 3 to 14 N \| 0.3 to 1.4 kg \| |
+docs/build/fix_it/SOURCES.md:1550:| `gs2y` | Answer: This is what we expect. It is a good result | testkit/protocols/T2_pull_out.md:54 | 4 kg on PLA, 4 kg on the strong dart. Never more. |
+docs/build/fix_it/SOURCES.md:1931:| `e2_rp` | Answer: Stop at once. Write the kg | docs/build/dart_one_evening/SECOND_EVENING.pdf page 2 | back, slowly to 4 kg, not more. |
+docs/build/fix_it/SOURCES.md:938:|  |  | kedge/pack_v39/img/KEDGE_round11_build_in_pictures.md:224 | On the test dart pull no more than 4 kg. |
+docs/build/fix_it/fix_it.html:103:<script type="application/json" id="tree">{"start":"home","danger":"danger","faults":[{"t":"It smokes, hisses, swells or burns","go":"x_fire","m":"Danger now","w":["fire" [... omitted end of long line]
+docs/build/fix_it/tree_a.py:606:E("mr3", "Is the rope frayed? Take a new piece", ["Look at the 2 cm where it runs round the post.", "Rough inside? Pull a 2 mm strip of fine sandpaper through, 20 times b [... omitted end of long line]
+docs/build/fix_it/tree_b.py:140:E("lj1y", "Screw it down or put weight on the deck", ["Best: deck screwed to a board, a heavy crate on the rear of the board.", "No board: 2 kg on the deck for each sprin [... omitted end of long line]
+docs/build/fix_it/tree_b.py:326:Q("gs2_", "Did it hold about this much before it slipped?", ["Dug bed: 1.0 to 2.9 kg. Settled moist soil: 2 to 6 kg. Dry sand: 0.3 to 1.4 kg. Damp sand: 0.8 to 2.5 kg.",  [... omitted end of long line]
+docs/build/fix_it/tree_b.py:327:E("gs2y", "This is what we expect. It is a good result", ["Every anchor lets go at some pull. Write the number down.", "Limit: 4 kg, plain or strong black dart. Never mor [... omitted end of long line]
+docs/build/fix_it/tree_d.py:104:E("e2_rp", "Stop at once. Write the kg", ["Crack or sound: rope slack. Glasses on.", "Pull straight back, slowly, to <b>4 kg, not more</b>.", "Look at the thin post the r [... omitted end of long line]
+docs/build/machine_numbers.py:115:          "| \"the winch stalls at about 75 N\" | only the program keeps the pull low |", "| rope test 150 N | 80 N |", "| strong dart, drills in the ground: stop at 8 kg [... omitted end of long line]
+docs/build/machine_numbers.py:33:    ("Pull limit in the program", "40 N, at most 50 N", L, "base/spec/params.py", r"tow_limit_n=40\.0, tow_limit_max_n=50\.0", "8 Dec 2026"),
+docs/build/machine_numbers.py:62:    (r"150 N[^.|]{0,40}rope test|rope test[^.|]{0,40}150 N", "rope test 80 N"), (r"strong (?:black )?dart[^.|]{0,40}\b8 kg|\b8 kg[^.|]{0,20}strong (?:black )?(?:dart|one) [... omitted end of long line]
+docs/build/make_guide.py:370:    return min(push / max(p["P_PHYS_LINE_GAIN"] - math.cos(a), 1e-3), p["P_D51_TENSION_TOW_LIMIT_MAX_N"])
+docs/build/src/01_system.md:28:turns upright and drills itself in while the base winds very gently; `tow` winds the rope up to the set pull (40 N, never over 50); the dart unscrews;
+docs/build/test_25_facts.py:41:           ("Push on a drill in the hand", "Never push harder than 2 kg"), ("Dart, drills in the ground", "4 kg on PLA, 8 kg on the strong dart"), ("Winch", "only its pro [... omitted end of long line]
+docs/build/test_four_papers.py:70:@pytest.mark.parametrize("paper, a, b", [(SHORT, "In 58 of 100", "In 39 of 100"), (WAY, "Scoop under 4.3 kg", "Scoop under 3.4 kg"), (SHORT, "wheels free 2.8 kilograms",  [... omitted end of long line]
+docs/build/test_honest_words.py:47:    assert re.search(CLAIM, "The anchor holds 40 N.") and not re.search(HEDGE, "The anchor holds 40 N.")
+docs/build/test_honest_words.py:48:    assert re.search(HEDGE, "By our sums the anchor holds 40 N.")
+docs/build/test_same_numbers.py:114:    ("One number alone, no machine: scoop good / not good", (32, 90), "of 100", [(CHANGE, r"scoop 4\.4 kg or more / under \| (\d+) / (\d+)")]),
+docs/build/test_same_numbers.py:120:    (r"strong (?:black )?dart[^.|]{0,40}\b8 kg|\b8 kg[^.|]{0,20}strong (?:black )?(?:dart|one)\b", "the strong dart stops at 4 kg with its drills in the ground"),
+docs/build/test_same_numbers.py:237:    monkeypatch.setitem(globals(), "text", lambda q: real(q).replace("**Its limit is 4 kg.**", "") if q == T2 else real(q))
+docs/build/test_same_numbers.py:37:    ("Stop: plastic (PLA) dart", (4,), "kg", [(T2, rf"\*\*Its limit is {X} kg\.\*\*"), (T2P, rf"{X} kg on PLA"), (KIT, rf"PLA dart: never over {X} kg"), (DP, rf"the stop  [... omitted end of long line]
+docs/build/today_page/facts.py:115:    ask=dict(take=["the dart, the hex key, a pencil, the sheet", "later, only when we ask for page 2: ruler, luggage scale, kitchen scale, 1 m of cord, glasses"], stop=[" [... omitted end of long line]
+docs/build/today_page/facts.py:150:    adult=("No plans: only 5 cm deep", "The day it was sent.", 3), account=("It wants money? Ask an adult","The list of all boxes that must be filled.", 0), plans=("Not c [... omitted end of long line]
+docs/build/today_page/today.html:43:<script type="application/json" id="data">{"drill":{"spot":1,"bucket":1,"take":["one of the two big pointed screws of the plastic dart, already printed, support pulled of [... omitted end of long line]
+docs/learn/KNOW_YOUR_MACHINE.md:379:This comes from the drawing (volume x density), not from a scale. [A university launcher of 2025](https://doi.org/10.1109/ICRA55743.2025.11128100) weighs 0.543 kg; ours i [... omitted end of long line]
+docs/learn/KNOW_YOUR_MACHINE.md:413:| Its own weight | about 6 kg, needs 40 N on 30 degrees | How much pull does it use up for itself? What could be lighter? |
+docs/learn/KNOW_YOUR_MACHINE.md:479:33. Why must the pull stay under 40 N when the dart is nearer than 2 m?
+docs/learn/KNOW_YOUR_MACHINE.md:564:42. It needs about 40 N only for itself, more than we expect to hold. It must get lighter, or the wheels must help.
+docs/learn/KNOW_YOUR_MACHINE.md:57:| 10 Tow | the winch pulls the rover toward the dart | the motor's current shows the pull | 40 N, never over 50 N |
+docs/learn/KNOW_YOUR_MACHINE.pdf: WARNING: stopped searching binary file after match (found "\0" byte around offset 1598459)
+docs/learn/KNOW_YOUR_MACHINE.pdf:271:Gb",k"]uIE)hpXE5XNEWmV`!i`5G^C_!^XY^i',;m_W#k!!,q^"9c\1rTldh7K6HGhr?[8J?nOY554_T>WZTEba^[L43[TGM=9=&zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzznGW"DdrQf<"pV*O[W(1lO_=L\jmc [... omitted end of long line]
+docs/learn/NOT_YET.md:10:4. **A short dip of the battery is no problem in the simulation.** After 3 seconds of low voltage and "Retry" it pulls with 40 N again. A battery that stays weak was not  [... omitted end of long line]
+docs/learn/NOT_YET.md:5:![Three pairs of bars: the dart slides 236 cm before the screen says a word, 5 cm would be allowed; after a power cut 11 N are left, 28 N are needed; after a short batter [... omitted end of long line]
+docs/learn/judges/judges.html:235:       ["40 N", "limit in the winch program, never over 50 N. Without the program 149 to 202 N, calculated", "d"],
+docs/learn/judges/test_judges.py:24:    ("40 N", "d", ["limit in the winch program"]), ("50 N", "d", ["program allows", "never over 50 N"]),
+docs/learn/make_learn.py:406:    box(ax, 8, 1, 30, 9.5, "drill in"), box(ax, 48, 1, 60, 9.5, "test pull 15 N for 2 s:\ndoes the line stay still?"), box(ax, 118, 1, 54, 9.5, "tow with 40 N, watch if\n [... omitted end of long line]
+docs/learn/practice/content.js:205:      'Most of it is solid printed plastic, about 4 kg, and a car wiper motor.',
+docs/learn/practice/content.js:206:      'On a 30 degree slope it needs about 40 N only for itself. That is all the pull we expect.',
+docs/learn/practice/content.js:208:    f: ['Why not just print it thinner?', 'About 2.4 kg are not printed at all. So thinner plastic is not enough. It needs smaller motors and a smaller frame.'],
+docs/learn/practice/content.js:330:    trap: 'The plastic test dart may only be pulled to 4 kg. If nothing moves by then, say "at least 4 kg", not more.' },
+docs/learn/practice/content.js:467:    f: ['Did you learn anything from it?', 'Yes. On a very short line a test pull of 15 N jumped to nearly 40 N, because the line went tight at full speed. That was repai [... omitted end of long line]
+docs/learn/practice/draw.js:127:    say: s => s.F < 3 ? 'Every ground in our sums should hold this.' : s.F <= 14 ? 'Dry sand lets go somewhere here.' : s.F < 20 ? 'Dry sand is gone. Damp sand and a dug  [... omitted end of long line]
+docs/learn/practice/index.html:1021:    mean: (p, a) => a > 51 ? 'The program does not allow this. It stops at 40 N, and never asks for more than 50 N.' : a > 40 ? 'The program normally stops at 40 N. 50 N  [... omitted end of long line]
+docs/learn/practice/index.html:1056:    ref: { m: 5, b: 30 }, real: 'With 30 cm between the axles: 22 N for a 3 kg rover, 27 N for 5 kg, 40 N for 10 kg, 53 N for 15 kg. Calculated.',
+docs/learn/practice/index.html:1291:    say: s => s.F < 3 ? 'Every ground in our sums should hold this.' : s.F <= 14 ? 'Dry sand lets go somewhere here.' : s.F < 20 ? 'Dry sand is gone. Damp sand and a dug  [... omitted end of long line]
+docs/learn/practice/index.html:443:      'Most of it is solid printed plastic, about 4 kg, and a car wiper motor.',
+docs/learn/practice/index.html:444:      'On a 30 degree slope it needs about 40 N only for itself. That is all the pull we expect.',
+docs/learn/practice/index.html:446:    f: ['Why not just print it thinner?', 'About 2.4 kg are not printed at all. So thinner plastic is not enough. It needs smaller motors and a smaller frame.'],
+docs/learn/practice/index.html:568:    trap: 'The plastic test dart may only be pulled to 4 kg. If nothing moves by then, say "at least 4 kg", not more.' },
+docs/learn/practice/index.html:705:    f: ['Did you learn anything from it?', 'Yes. On a very short line a test pull of 15 N jumped to nearly 40 N, because the line went tight at full speed. That was repai [... omitted end of long line]
+docs/learn/practice/sums.js:134:    mean: (p, a) => a > 51 ? 'The program does not allow this. It stops at 40 N, and never asks for more than 50 N.' : a > 40 ? 'The program normally stops at 40 N. 50 N  [... omitted end of long line]
+docs/learn/practice/sums.js:169:    ref: { m: 5, b: 30 }, real: 'With 30 cm between the axles: 22 N for a 3 kg rover, 27 N for 5 kg, 40 N for 10 kg, 53 N for 15 kg. Calculated.',
+docs/media/src/sounds/tracks.py:233:    """the slack goes, the line jumps out of the dust, its note climbs with the pull from 0 to 40 N, the dart leans back, the drills bite; then the launcher comes nearer, [... omitted end of long line]
+docs/media/src/sounds/tracks.py:234:    D = anchor_scene("f_pull"); F, n, t, r = D.F, D.n, D.t, D.r; T0, T1, T2 = (F.at(F.e[k]) for k in ("tow0", "taut", "tension40")); H = hull(); D.log = [(T0, "motor star [... omitted end of long line]
+docs/media/src/toons/SCALE.md:27:- When the length doubles, the hold grows about 8 times in dry sand and 4 to 5 times in garden soil. The weight grows 8 times: today 0.26 kg, at 2.5 times about 4 kg, at  [... omitted end of long line]
+docs/media/src/toons/SCALE.md:9:| The dart in settled, moist garden soil, both drills all the way in | about 4 kg (38 N, 20 to 60 N) | `kedge/soil/SOIL_CHECK.md` |
+docs/media/src/toons/SHOTLIST.md:86:| ea7_pull | Rope tightens slowly, a small number counts the pull (0 to 4 kg), wheels turn slowly along, the rover climbs out of its hole and rolls | Pull: up to 4 kg / W [... omitted end of long line]
+docs/media/src/toons/SHOTLIST2.md:93:Way 2 for the size. The same scenes as before with the big rover. ea1b: heavier, slower, it really digs itself in. ea3b: the camera starts near on the springs, so that on [... omitted end of long line]
+docs/media/src/toons/over_end.py:40:    return write(im, [(0.5, 0.865, "This is a small prototype.", 54, True, p, "mm"), (0.5, 0.900, "It holds about 4 kg. Far too weak for Spirit.", 54, True, q0, "mm"), (0 [... omitted end of long line]
+docs/media/src/toons/over_launch.py:135:    im = text(im, "Pull: up to 4 kg,\nby our sums", 0.045, 0.135, 54, seen(t, TAUT - 0.2, 6.3)); im = text(im, "Wheels help.", 0.045, 0.105, 58, seen(t, 6.6, 9.4)); a = e [... omitted end of long line]
+docs/media/src/toons/over_launch.py:187:    im = text(im, "The rope could hold 60 kg.\nThe dirt lets go at about 4 kg.", 0.045, 0.125, 54, seen(t, TAUT_B - 0.2, 5.8)); im = text(im, "The wheels do most, the rop [... omitted end of long line]
+docs/next_version/NEXT_VERSION.md:190:| 1 | 16 J springs, 10 J in the air for 4 m | 0.15 to 0.40 N m each drill | 6 | 45 |
+docs/next_version/NEXT_VERSION.md:62:| 55 cm (today, 6 kg set) | 27 N | 40 N | 58 N |
+docs/next_version/SYSTEM_SUM.md:161:| Two shorter screws | not better: by the kit's numbers two at 5 cm hold 4.4 kg, one at 10 cm holds 6 | twice the parts |
+docs/next_version/SYSTEM_SUM.md:27:| half way, 3.4 kg | 0.39 | 0.33 | 0.25 | 0.16 | no | no | no | no |
+docs/next_version/SYSTEM_SUM.md:45:| **0.6, careful** | 1.4 kg | 0.4 | no | no |
+docs/next_version/anchor_a/ANCHOR_A.md:23:2. **A thrown thing cannot press.** It weighs 1 to 2 N. A peg needs about 4 N in dry sand and 40 N in a lawn to go 10 cm deep (guessed soil hardness). So the pull of the  [... omitted end of long line]
+docs/next_version/anchor_a/LIGHT_SET.md:15:| Pull tests | yes: by hand with the scale, later the present winch up to its 40 N limit |
+docs/next_version/anchor_a/LIGHT_SET.md:42:- Team C's blade over 40 N: my sums are wrong for flat blades. Take theirs, it is lighter and also works lying flat in their sums.
+docs/next_version/anchor_b/ANCHOR_B.md:83:- **Strength at 80 N pull (40 N a rod):** 270 MPa in the steel rod. Buy hard drill rod or spring wire (above about 500 MPa, from memory), not soft rod. Gear teeth 15 MPa, [... omitted end of long line]
+docs/next_version/anchor_b/ANCHOR_B.md:95:3. **Does it hold?** Both screws fully in, 30 mm apart, leaning 20 degrees toward you. Tie the line round both at the ground and pull level. **Stop at 1.5 kg, plastic bre [... omitted end of long line]
+docs/next_version/anchor_b/sums/extra.txt:34:   settled loam  hold 56 N moves, all together, on a 30 degree slope with freely rolling wheels (drag 0.2): 8.4 kg; 15 degrees loose (0.3): 10.3 kg
+docs/next_version/anchor_b/sums/extra.txt:3:   settled loam: pull 40 N on one rod: 1.68 N m, 267 MPa (cheap drill rod or spring wire yields above about 500: from memory)
+docs/next_version/anchor_b/sums/extra.txt:5:   firm lawn: pull 40 N on one rod: 1.54 N m, 246 MPa (cheap drill rod or spring wire yields above about 500: from memory)
+docs/next_version/anchor_c/ANCHOR_C.md:128:| Our guess | 1.2 kg (0.6 to 2) | **3.4 kg (2 to 6.5)** | 7 kg (4 to 13) |
+docs/next_version/anchor_tests/FREE_TRICKS.md:59:- **Damp the dry sand.** Our guess is 0.4 kg dry and 2.1 kg damp (C). Damp, not soaked: in the stake tests above the hold fell as the ground got wetter (M).
+docs/next_version/anchor_tests/GARDEN_PULL_TEST.md:158:*Only if you happen to have them:* two straight steel rods 4 mm thick and at least 175 mm long, for example steel knitting needles or thin tent pegs. Push one into the ho [... omitted end of long line]
+docs/next_version/anchor_tests/GUIDE.tpl.md:139:*Only if you happen to have them:* two straight steel rods 4 mm thick and at least 175 mm long, for example steel knitting needles or thin tent pegs. Push one into the ho [... omitted end of long line]
+docs/next_version/anchor_tests/ONE_HOUR.md:3:**Calculated, nobody has pulled yet. Which piece holds more? Not in one hour:** 4 pairs of pulls find our guessed difference in 10 of 100 gardens. **How many kg does ONE  [... omitted end of long line]
+docs/next_version/anchor_tests/SLACK.md:32:**A stick beside a scoop: no.** It adds 8 % at most (0.4 kg to 5.5), and it is out of the sand long before the scoop has dug in. **Two scoops: yes, but it is a second pri [... omitted end of long line]
+docs/next_version/anchor_tests/first_numbers/pretend/PRETEND_GrappStar_tests_2026-12-28.txt:84:Wheels free, 2.5 cm in the sand: 1 kg 45/2, 1.1 kg 45/2, 1.2 kg 45/2, 1.3 kg 12/2, 1.4 kg 45/2
+docs/next_version/anchor_tests/first_numbers/small_tests.py:14:    set_short=(SET, "2 of 3 hold 2.5 kg: passed, print the slide. That is the mark for a 3 kg rover."), set_long=(SET, "If not: three more with the long point, and now al [... omitted end of long line]
+docs/next_version/anchor_tests/first_numbers/small_tests.py:77:    k, low = sum(x >= mark for x in s), sum(x >= mark for x in l); notes = [f"{w} point: {', '.join(f'{x:.1f}' for x in v)} kg." for w, v in (("Short", s), ("Long", l)) i [... omitted end of long line]
+docs/next_version/anchor_tests/hands/hands.txt:7:   dart_drill    in earth  2.4 times; worst:  5 kg: 29.9 MPa at 58 mm under the ground (sand), 0.8 times to break =   4 kg; groove of the cord  2.9 MPa; 15 % grid, only t [... omitted end of long line]
+docs/next_version/anchor_tests/low_end.txt:29:   dug bed       half of the stickiness, top 1 cm lost    low  sum:  0.4 kg,   0 of 100
+docs/next_version/anchor_tests/results/ENTER_PULLS.html:438:  if (r.way === "sand") { if (half(r.piece) && good(r) && !r.kg_60_to_120cm) return "The highest kg up to 10 cm is empty. It stands in the film."; if (good(r) && FELL.tes [... omitted end of long line]
+docs/next_version/anchor_tests/results/app.js:137:  if (r.way === "sand") { if (half(r.piece) && good(r) && !r.kg_60_to_120cm) return "The highest kg up to 10 cm is empty. It stands in the film."; if (good(r) && FELL.tes [... omitted end of long line]
+docs/next_version/anchor_tests/results/browser_test.js:27:  await setup(); await p.click('#morn button:has-text("morning 2")'); for (let i = 7; i <= 11; i++) for (const [x, a, z] of (l => i === 8 || i === 9 ? l.reverse() : l)([[ [... omitted end of long line]
+docs/next_version/anchor_tests/tests/test_all.py:145:    for s, K, w in (("settled soil", (5.9, 7.1, 4.4, 6.6, 2.8), "all over 2.7 kg. Nearer to our high sum (6.4 kg)"), ("settled soil", (1.2, 2.1, 2.7, 1.9, 1.4, .9), "none [... omitted end of long line]
+docs/next_version/anchor_tests/tests/test_all.py:32:    for q in P["long_screw_strength"].values(): assert q["with_rod_pair_kg"] > 8 and q["rod_MPa_at_4_kg"] < 235 and q["alone_pair_kg"] > 1.5      # the guide: 4 kg with t [... omitted end of long line]
+docs/next_version/anchor_tests/tests/test_six_rounds.py:19:    for page, mv in (("0.8 kg less", "-0.8"), ("0.4 kg less", "-0.4"), ("the same", "+0.0"), ("0.4 kg more", "+0.4"), ("0.8 kg more", "+0.8")):
+docs/next_version/drill_bite/BITE_TEST.md:13:**2. Learn the push.** Cardboard on the scale, set it to zero. Press the point on it, upright, until it shows **150 g**. Then **300 g**, then **1 kg**. **Before every try [... omitted end of long line]
+docs/next_version/drill_bite/PULL_IT_THERE.md:39:- **5 cm deep, over 2 kg:** the dart should hold 4 kg or more there. The soil is good enough, only the depth is the problem.
+docs/next_version/drill_bite/pull_there/make_sheet.py:51:- **5 cm deep, over 2 kg:** the dart should hold 4 kg or more there. The soil is good enough, only the depth is the problem.
+docs/next_version/drill_bite/second.txt:12:  d two cutting lips, open thread          LOW (mine) 0-0  0-12  0-80  7-100  78-100   | HIGH (theirs), own hardness 0 67 96 100 100, book hardness 0 22 63 87 100 | push  [... omitted end of long line]
+docs/next_version/drill_bite/second.txt:7:  e steel wire, double corkscrew, 10 mm    LOW (mine) 0-2  7-72  60-93  90-100  100-100   | HIGH (theirs), own hardness 54 100 100 100 100, book hardness 34 90 99 100 100 [... omitted end of long line]
+docs/next_version/faster_print/black/BLACK_DRYING.md:37:| Drill's sleeve, 4 kg on the rope | 8 to 14 | holds, 2.1 to 3.8 times | **can break, if one drill holds alone** |
+docs/next_version/faster_print/black/card.py:27:{row(B, "<b>3 Rope</b>", "luggage scale 30 cm behind the tail, towel over the rope. Somebody holds the body. Pull straight back, slowly, to <b>8 kg</b>, 5 seconds. Never  [... omitted end of long line]
+docs/next_version/faster_print/good_piece/GOOD_PIECE.md:36:| **A line around, a crack or a step, about in the middle** | 3 to 4 cm under the ground the pull bends the piece most. There it breaks in one jump. A good long screw sho [... omitted end of long line]
+docs/next_version/faster_print/risks/PRINT_RISKS.md:40:| 11b | 6 h 37 | No. Frame and crank both end in the last minutes, but they stand very firmly (40 N). |
+docs/next_version/faster_print/supports/README.md:28:| **The lid's tabs snapped** when the supports came off | half: "leave them alone", no thickness, no force | tongues marked, 1.6 mm, about 1.4 kg |
+docs/next_version/feel_the_slide/FEEL.md:19:- **Which slide is the likely one?** By the project's own sum of the forces the nose comes up first in every soil that was tried ([SOIL_CHECK](../../../kedge/soil/SOIL_CH [... omitted end of long line]
+docs/next_version/hand_or_thing/HAND_OR_THING.md:135:- [22 nurses, a push of 30 to 40 N held for a minute](https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0227805): in range 31 % of the time without lookin [... omitted end of long line]
+docs/next_version/hand_or_thing/nail_says.txt:10:     3 to   4 kg:  43   (60 places)
+docs/next_version/hand_or_thing/nail_says.txt:22:     3 to   4 kg:  49   (37 places)
+docs/next_version/hand_or_thing/nail_says.txt:34:     3 to   4 kg:  12   (60 places)
+docs/next_version/hand_or_thing/nail_says.txt:46:     3 to   4 kg:  38   (37 places)
+docs/next_version/hand_or_thing/nail_says.txt:58:     3 to   4 kg: 100   (60 places)
+docs/next_version/hand_or_thing/nail_says.txt:70:     3 to   4 kg: 100   (37 places)
+docs/next_version/light_launcher/LIGHT_LAUNCHER.md:124:The project's own older sum gives 27 and 40 N for today, close to mine. Guessed rover: 30 cm between the axles, weight in the middle, front edge 5 cm ahead of the front a [... omitted end of long line]
+docs/next_version/light_launcher/LIGHT_LAUNCHER.md:64:4. **Pull.** Clutch and pawl fall back in by themselves (spring from a ball pen). From about 40 N on the barrel lies flat. The pawl holds without current.
+docs/next_version/light_launcher/LIGHT_LAUNCHER.md:78:- **On this drum:** 43 N for long, 85 N for short. 40 N at 7 to 8 cm/s and 0.9 A, 80 N at 6 to 7 cm/s and 1.5 A. Drawing the rubber needs 95 % of the short limit, for abo [... omitted end of long line]
+docs/next_version/light_launcher/round2/ROUND2.md:113:| Tongue of the winch | 40 N on the line | 4.8 |
+docs/next_version/light_launcher/round2/ROUND2.md:41:| **Winding by motor** | **no** | needs one gear motor of 47 g, about [US$32](https://www.pololu.com/product/3485). On this drum its gears allow about 40 N when the drum  [... omitted end of long line]
+docs/next_version/light_launcher/round2/ROUND2.md:69:**A soft landing?** Not by hand: the last 50 cm of the flight take 0.1 s, a hand needs 0.2 s only to react. But the line can do it alone, if its last 50 cm run through so [... omitted end of long line]
+docs/next_version/light_launcher/round2/sums.py:32:st("winch: tongue on the deck, 40 N", bend(40*40, 32, 6), ALONG); print(f"   its three screws together {40*40/18:.0f} N pulling out of the deck (insert in PLA: over 300 N [... omitted end of long line]
+docs/next_version/light_launcher/src/sums.py:161:T_side = 40*math.sin(math.radians(30))*.36; st("carbon tubes' glue in the breech, 40 N pulled 30 deg sideways", T_side*1000/60/(math.pi*10*22), 3, "epoxy on PETG 3 MPa GU [... omitted end of long line]
+docs/next_version/moon_mars/src/flight.py:31:     "warm up a 0.4 kg winch motor from 120 K to 220 K (steel, 400 J/kg K)": .4 * 400 * 100, "computer and cameras 10 W for 15 minutes": 9000}
+docs/next_version/one_scoop/NOSE.md:47:| Keel 2 x thicker | 24 N, 83 % | 28 N, 82 % | 40 N, 92 % | 30 N, 82 % |
+docs/next_version/one_scoop/SMALLEST.md:28:- **Locked wheels, with safety 1.5:** 40 N for 3 kg (the 141 g scoop, probably), 66 N for 5 kg (none of ours).
+docs/next_version/one_scoop/SMALLEST.md:62:Team A's solid model (`../anchor_a/sums/strength_joint.py`), run by me for these sizes. Worst pull is the nose caught, cord 15 degrees to the side: 23 MPa at 8 kg for the [... omitted end of long line]
+docs/next_version/rope_from_the_start/sums.txt:63:    2 kg just slipping           2 (1 to 4)   corners: 2 / 4 / 6   bag that stays put on the ground if the rover winches itself, no corner: 0.4 kg
+docs/next_version/rope_hook/README.md:31:**Height above the ground.** On the test cart the bar is 64 mm high, because it lies on the deck. A 3 kg cart then tips at 45 N, so the test stops at 4 kg. Under the edge [... omitted end of long line]
+docs/next_version/rope_hook/sheet.py:21:        ("box", "**STOP at 4 kg on the scale with the 3 kg cart** (2 kg cart: 2.5, 5 kg cart: 6.5). Above that the rear wheels can lift. Glasses on, an adult is there, no [... omitted end of long line]
+docs/next_version/scoop_checked/README.md:15:**Decided on 24 December: morning 2 keeps the 140 g scoop,** because the first use is [laid out by hand before the crossing](../use_the_scoop/USE_THE_SCOOP.md). ~~The 104 [... omitted end of long line]
+docs/next_version/scoop_checked/bite.txt:24:  light 104 g   edge filed to 0.3 mm     strict   2 (44 N)   half   0 (40 N)
+docs/next_version/scoop_checked/with_wedge.txt:25:  light 104 g, dry sand, edge half as hard to push: after 66 cm 40.0 (32.4 to 52.6), never 5 N 0 of 100, those that hold: 40 N, nose 80 mm
+docs/next_version/scoop_edge/blunt.txt:2:light 104 g   edge 0.30 mm:   4 (43 N)     0 (42 N)     0 (40 N)
+docs/next_version/set_before/TEST_SHEET.md:17:- 2 of 3 hold 2.5 kg: passed, print the slide. That is the mark for a 3 kg rover. For 2 kg it is 1.8 kg. A 5 kg rover would need 4 kg, and only the short point may be pul [... omitted end of long line]
+docs/next_version/set_before/machine/FIRST_HOUR.md:53:**Needed pull: 2.5 kg for a 3 kg rover, 1.8 kg for a 2 kg rover.** That is one and a half times what the rover needs on level ground if its wheels need half of the weight [... omitted end of long line]
+docs/next_version/set_before/machine/MACHINE.md:112:**If 1, 2, 3 or 4 kill it:** a person sets the same screw with the hand key, pressing with about 4 kg, and hooks the line in. Then only drum, motor box and a short tower  [... omitted end of long line]
+docs/next_version/set_before/machine/MACHINE.md:31:- **A person sets it:** pressing with 4 kg brings it all the way in about 9 times of 10, and then it holds.
+docs/next_version/set_before/machine/deeper.txt:118:     0.6 kg: 100 mm (100 to 100), 7 cm in 100 %,  3.9 kg, 1.5 kg in  97 %, 0.027 N m, breaks at 11.4 kg
+docs/next_version/set_before/machine/deeper.txt:119:     0.9 kg: 100 mm (100 to 100), 7 cm in 100 %,  3.9 kg, 1.5 kg in  97 %, 0.027 N m, breaks at 11.4 kg
+docs/next_version/set_before/machine/deeper.txt:11:     1.5 kg: 100 mm (56 to 100), 7 cm in  53 %,  5.0 kg, 1.5 kg in  79 %, 0.057 N m, breaks at 11.4 kg
+docs/next_version/set_before/machine/deeper.txt:120:     1.5 kg: 100 mm (100 to 100), 7 cm in 100 %,  3.9 kg, 1.5 kg in  97 %, 0.027 N m, breaks at 11.4 kg
+docs/next_version/set_before/machine/deeper.txt:124:     1.5 kg:  62 mm (48 to 100), 7 cm in  38 %,  2.4 kg, 1.5 kg in  62 %, 0.013 N m, breaks at  4.7 kg
+docs/next_version/set_before/machine/deeper.txt:33:     0.6 kg:  28 mm (22 to 36), 7 cm in   4 %,  0.4 kg, 1.5 kg in  13 %, 0.004 N m, breaks at  2.8 kg
+docs/next_version/set_before/machine/deeper.txt:42:     0.9 kg:  62 mm (54 to 100), 7 cm in  36 %,  3.4 kg, 1.5 kg in  80 %, 0.034 N m, breaks at  4.7 kg
+docs/next_version/set_before/machine/deeper.txt:57:     0.6 kg: 100 mm (100 to 100), 7 cm in 100 %,  5.0 kg, 1.5 kg in 100 %, 0.069 N m, breaks at 11.4 kg
+docs/next_version/set_before/machine/deeper.txt:58:     0.9 kg: 100 mm (100 to 100), 7 cm in 100 %,  5.0 kg, 1.5 kg in 100 %, 0.070 N m, breaks at 11.4 kg
+docs/next_version/set_before/machine/deeper.txt:59:     1.5 kg: 100 mm (100 to 100), 7 cm in 100 %,  5.0 kg, 1.5 kg in 100 %, 0.070 N m, breaks at 11.4 kg
+docs/next_version/set_before/machine/deeper.txt:61:     0.6 kg:  12 mm (8 to 14), 7 cm in   0 %,  0.1 kg, 1.5 kg in   0 %, 0.000 N m, breaks at  2.4 kg
+docs/next_version/set_before/machine/deeper.txt:68:     1.5 kg: 100 mm (100 to 100), 7 cm in  86 %,  3.4 kg, 1.5 kg in  83 %, 0.030 N m, breaks at 19.8 kg
+docs/next_version/set_before/machine/deeper.txt:70:     0.6 kg: 100 mm (54 to 100), 7 cm in  55 %,  2.1 kg, 1.5 kg in  56 %, 0.022 N m, breaks at 11.4 kg
+docs/next_version/set_before/machine/deeper.txt:71:     0.9 kg: 100 mm (100 to 100), 7 cm in  80 %,  3.4 kg, 1.5 kg in  79 %, 0.030 N m, breaks at 11.4 kg
+docs/next_version/set_before/machine/deeper.txt:72:     1.5 kg: 100 mm (100 to 100), 7 cm in  98 %,  3.8 kg, 1.5 kg in  94 %, 0.033 N m, breaks at 11.4 kg
+docs/next_version/set_before/machine/deeper.txt:74:     0.6 kg: 100 mm (100 to 100), 7 cm in  79 %,  3.4 kg, 1.5 kg in  78 %, 0.031 N m, breaks at  7.2 kg
+docs/next_version/set_before/machine/deeper.txt:90:     0.6 kg:  58 mm (44 to 100), 7 cm in  35 %,  1.0 kg, 1.5 kg in  42 %, 0.019 N m, breaks at  4.4 kg
+docs/next_version/set_before/machine/holds.py:56:    for t_, P_, T_, nm in (("as it is", lift(3)*2/3-0, .13, "settled loam"), ("all the push there is, wheels just not lifting", lift(3)*.95-0, .13, "settled loam"), ("a p [... omitted end of long line]
+docs/next_version/set_before/machine/holds.txt:52:  a person, 40 N by hand                                     100 mm, in  89 %, holds 100 %
+docs/next_version/soil_hardness/NAIL_TEST.md:36:| 2 to 4 kg | 0.5 to 1 kg | no | with hammering perhaps, often part way |
+docs/next_version/soil_hardness/books.txt:87:   dug bed       0.20 MPa = 0.26 kg on a 4 mm rod, 1.03 kg on 8 mm: dart 300 g 0/8, fork no hammer 45/95, fork 98/98 (deeper than 60 mm 98/98, hold 40/40 N), hand screw f [... omitted end of long line]
+docs/next_version/system_sum/limits.py:9:SETS = [('today, 6.5 kg', 6.50, (0, 31, 52), 55, 40), ('half way, 3.4 kg', 3.40, (0, 31, 52), 15, 40),
+docs/next_version/system_sum/limits.txt:3:half way, 3.4 kg            0 deg | 2 kg  0.39 anchor (weak anchor, no reserve  0.00) | 3 kg  0.33 anchor (weak anchor, no reserve  0.00) | 5 kg  0.25 anchor (weak anchor [... omitted end of long line]
+docs/next_version/system_sum/limits.txt:4:half way, 3.4 kg           15 deg | 2 kg -0.01 anchor (weak anchor, no reserve -0.26) | 3 kg -0.04 anchor (weak anchor, no reserve -0.26) | 5 kg -0.10 anchor (weak anchor [... omitted end of long line]
+docs/next_version/system_sum/picture.py:14:names = ['today, 6.5 kg', 'half way, 3.4 kg', 'light, short throw 2.1 m', 'light, long throw 3.6 m']
+docs/next_version/system_sum/reached.txt:40:      2 kg, rear: 100 mm 36 N 0.93/0.86 | 100 mm 40 N 0.98/0.91
+docs/next_version/system_sum/reached.txt:41:      3 kg, rear: 100 mm 38 N 0.94/0.83 | 100 mm 40 N 0.97/0.87
+docs/next_version/system_sum/reached.txt:45:      2 kg, rear: 100 mm 36 N 0.93/0.86 | 100 mm 40 N 0.98/0.91
+docs/next_version/system_sum/reached.txt:46:      3 kg, rear: 100 mm 38 N 0.94/0.83 | 100 mm 40 N 0.97/0.87
+docs/next_version/system_sum/reached.txt:50:      2 kg, rear: 100 mm 36 N 0.93/0.86 | 100 mm 40 N 0.98/0.91
+docs/next_version/system_sum/reached.txt:51:      3 kg, rear: 100 mm 38 N 0.94/0.83 | 100 mm 40 N 0.97/0.87
+docs/next_version/system_sum/reached.txt:5:  dug bed       10.0 N: 100 mm  77 %  38 N | 100 mm  83 %  40 N
+docs/next_version/system_sum/reached.txt:61:      3 kg, rear: 100 mm 40 N 0.97/0.87 | 100 mm 43 N 0.99/0.89
+docs/next_version/system_sum/reached_harsh.txt:14:   2 kg: depth 100 / 100 mm, hold 36 / 40 N, harsh 15 / 15 N; level yes (0.93 to 0.98, harsh 0.81); uphill open (0.86 to 0.91, harsh 0.47)
+docs/next_version/system_sum/reached_harsh.txt:15:   3 kg: depth 100 / 100 mm, hold 38 / 40 N, harsh 15 / 15 N; level yes (0.94 to 0.97, harsh 0.71); uphill open (0.83 to 0.87, harsh 0.21)
+docs/next_version/system_sum/reached_harsh.txt:18:   2 kg: depth 100 / 100 mm, hold 36 / 40 N, harsh 15 / 15 N; level yes (0.93 to 0.98, harsh 0.81); uphill open (0.86 to 0.91, harsh 0.49)
+docs/next_version/system_sum/reached_harsh.txt:19:   3 kg: depth 100 / 100 mm, hold 38 / 40 N, harsh 15 / 16 N; level yes (0.94 to 0.97, harsh 0.71); uphill open (0.83 to 0.87, harsh 0.26)
+docs/next_version/system_sum/set_before.txt:15:   15 deg, back is downhill   dead    2 kg green (31 N, 0.85) | 3 kg open (40 N, 0.72) | 5 kg open (56 N, 0.44) | 10 kg NO (98 N, 0.05)
+docs/next_version/system_sum/set_before.txt:22:   15 deg, back is downhill   dead    2 kg NO (31 N, 0.18) | 3 kg NO (40 N, 0.06) | 5 kg NO (56 N, 0.00) | 10 kg NO (98 N, 0.00)
+docs/next_version/system_sum/set_before.txt:29:   15 deg, back is downhill   dead    2 kg green (31 N, 0.91) | 3 kg open (40 N, 0.74) | 5 kg open (56 N, 0.38) | 10 kg NO (98 N, 0.02)
+docs/next_version/system_sum/set_before.txt:36:   15 deg, back is downhill   dead    2 kg NO (31 N, 0.00) | 3 kg NO (40 N, 0.00) | 5 kg NO (56 N, 0.00) | 10 kg NO (98 N, 0.00)
+docs/next_version/system_sum/set_before_first_guess.txt:15:   15 deg, back is downhill   dead    2 kg green (31 N, 0.91) | 3 kg green (40 N, 0.82) | 5 kg open (56 N, 0.58) | 10 kg NO (98 N, 0.12)
+docs/next_version/system_sum/set_before_first_guess.txt:22:   15 deg, back is downhill   dead    2 kg open (31 N, 0.26) | 3 kg NO (40 N, 0.10) | 5 kg NO (56 N, 0.01) | 10 kg NO (98 N, 0.00)
+docs/next_version/system_sum/set_before_first_guess.txt:29:   15 deg, back is downhill   dead    2 kg green (31 N, 0.91) | 3 kg open (40 N, 0.74) | 5 kg open (56 N, 0.38) | 10 kg NO (98 N, 0.02)
+docs/next_version/system_sum/set_before_first_guess.txt:36:   15 deg, back is downhill   dead    2 kg NO (31 N, 0.00) | 3 kg NO (40 N, 0.00) | 5 kg NO (56 N, 0.00) | 10 kg NO (98 N, 0.00)
+docs/next_version/system_sum/system.txt:46:  winch 40 N at 2 cm/s: 0.8 W of pull, on a 10 mm drum radius 0.40 N m
+docs/next_version/test_cart/SIX_ROUNDS.md:48:- Never push the sticks while a pin is in: about 1.4 kg at the top of one stick can break a thin spoke. Turning in sand needs about 0.2.
+docs/next_version/test_cart/SIX_ROUNDS.md:58:| 0.4 kg less | 85 | 2 | 14 |
+docs/next_version/test_cart/SIX_ROUNDS.md:60:| 0.4 kg more | 73 | 5 | 23 |
+docs/next_version/test_cart/SIX_ROUNDS.md:63:**Good enough:** four wheels, 8 to 12 cm high, smooth, that do not swivel. We guess they stay within 0.4 kg. No sum can say it for turned wheels ([ours failed its exam](. [... omitted end of long line]
+docs/next_version/test_cart/six_rounds.txt:12:  sticks tied to two thin spokes: a spoke breaks at 4.0 N m = 1.4 kg at the top of ONE stick. Normal turning needs 0.6 N m = 0.22 kg
+docs/next_version/test_cart/six_rounds.txt:23:  -0.4 kg   85 / 2 / 14
+docs/next_version/test_cart/six_rounds.txt:27:  +0.4 kg   73 / 5 / 23
+docs/next_version/tests/WEEKEND_TEST.md:59:4. 10 tries, a new spot each time. **Stop a try at 4 kg on the scale or 8 kg of push.**
+docs/next_version/tests/WEEKEND_TEST.md:70:**Our guess:** 0.8 to 2.1 kg on the scale at 20 cm, 1 to 3 kg of push. **Go on if** it gets 20 cm deep in 8 of 10 tries with under 2.5 kg on the scale and under 5 kg of p [... omitted end of long line]
+docs/next_version/use_the_scoop/make_pdf.py:43:<p>Smaller scoop (104 g with coins): stop at 2.5 kg too, never over 4 kg. It should reach 2.5 kg in only about 7 of 10.</p>"""
+docs/next_version/use_the_scoop/use.txt:30:  2 kg: 0 deg uphill 12 N, test 1.8 kg, 5 deg uphill 14 N, test 2.2 kg, 10 deg uphill 16 N, test 2.4 kg, 15 deg uphill 18 N, test 2.7 kg | wheel share 0.3, level: 7 N; lo [... omitted end of long line]
+docs/next_version/use_the_scoop/use.txt:31:  3 kg: 0 deg uphill 17 N, test 2.6 kg, 5 deg uphill 20 N, test 3.0 kg, 10 deg uphill 23 N, test 3.4 kg, 15 deg uphill 25 N, test 3.8 kg | wheel share 0.3, level: 10 N; l [... omitted end of long line]
+docs/next_version/wheel_test/turned.py:13:    print('correction in the sand: add 4 kg x (S - D) / D =', round(4*R/.28, 2), 'kg; its own error from T/R:', [round(5*(t-.8)*R/.28, 2) for t in (TR[0], TR[2])], 'kg')
+docs/next_version/wheel_test/turned.txt:10:correction in the sand: add 4 kg x (S - D) / D = 0.68 kg; its own error from T/R: [-0.42, 0.25] kg
+docs/next_version/wheels_first/WHEELS_FIRST.md:20:**But one input was wrong.** For four of the ten the weight was missing in the [slides](https://ewh.ieee.org/conf/icra/2010/workshops/PlanetaryRovers/05-Yoshida-Traction/ [... omitted end of long line]
+docs/next_version/which_ground/ASKED_BACK.md:10:| 4 | **Nearly half of the "turned" number is the helper's push. Where does that come from?** | Not from the sand: from a dry run on a smooth floor ([sheet](SAND_DAY.md)) [... omitted end of long line]
+docs/next_version/which_ground/PULL_SECOND_OPINION.md:65:In short, on level dry sand the scoop should free **about 4 kg with dead wheels, and 7 to 19 kg with turning wheels**. The dart's drills free nothing useful in dry sand.
+docs/next_version/which_ground/PULL_SECOND_OPINION.md:67:Two limits that have nothing to do with the sand: the program stops the winch at 40 N (50 at most), so even a good scoop cannot give its 55 N today. And with the rope 55  [... omitted end of long line]
+docs/next_version/which_ground/SAND_ANSWERS.md:32:**Example 3: the scoop slips.** 0, 1.2, 0, 2.1, 0.4. Middle one **0.4 kg**. **Under 4.3: no.** Never change anything between the rounds. At home, look at films and scoop: [... omitted end of long line]
+docs/next_version/which_ground/SAND_DAY.md:210:With wheels that do not turn, a small rover in dry sand needs roughly 0.5 to 1.2 times its weight. One wheel alone was measured at 0.9, 0.77 and 0.6 in three laboratories [... omitted end of long line]
+docs/next_version/which_ground/SAND_DAY.md:82:9. **One pull with a plain stick, under 5 minutes: the last pull of morning 1, if you are still fresh. Not done? After the scoop on morning 2.** Straight wooden stick, 2  [... omitted end of long line]
+docs/next_version/which_ground/SAND_DAY.md:99:- **Never by the top of the wheel.** Who pushes there pushes the cart with the same force, about 4 kg for four wheels (calculated, `../wheel_test/turned.py`). The scale d [... omitted end of long line]
+docs/next_version/which_ground/WHICH_GROUND.md:111:| 40 N, today's limit in the program | 3 kg (1 to 5) | 14 kg (5 or more) | 7 kg |
+docs/next_version/which_ground/WHICH_GROUND.md:112:| **55 N, our scoop** (30 to 90 N, simulated) | **4 kg (2 to 7)** | **19 kg (7 or more)** | **9 kg** |
+docs/next_version/which_ground/WHICH_GROUND.md:14:**Make the anchor for:** dry, loose sand, with a rover of **about 4 kg if its wheels are dead, and perhaps 7 to 19 kg if its wheels turn slowly** while the winch pulls. ( [... omitted end of long line]
+docs/next_version/which_ground/careful.txt:4:  40 N: 13.6 / 6.8 / 5.1
+docs/next_version/which_ground/locked_from_half.txt:38:   40 N: 3  (5 / 8)
+docs/next_version/which_ground/make_sand_pdf.py:38:<p><b>Why sticks?</b> Who pushes on the top of a wheel pushes the whole cart with the same force: about 4 kg for four wheels (calculated). The scale would not see it, and [... omitted end of long line]
+docs/next_version/which_way/README.md:59:| 5 kg | 1.5 kg | no: it would need 4 kg, the plastic stops at 3 | |
+docs/next_version/which_way/RULES.md:14:1. **First hour, small screw by hand,** long point. Column "long, hand" for the press of this rover. Needed: 17.7 N (1.8 kg) for a 2 kg rover, 24.5 N (2.5 kg) for 3 kg. F [... omitted end of long line]
+docs/next_version/which_way/SCOOP_AGAINST_A_SHIP.md:49:| Halfway, 40 N | 10 | 41 | 49 |
+docs/next_version/which_way/WHEELS_MEASURED.md:25:| **Whole small rover, 4 wheels**, loose poppy seeds | about 14 N (1.4 kg), our sum from 350 g on one wheel | driven, only spinning | **minus 0.09** | [Science Robotics 2 [... omitted end of long line]
+docs/next_version/which_way/WHERE_THE_DART.md:15:Need: pull in N, first with a light winch only (3.45 kg), then with the dart's whole machine (9.6 kg). The others give: person with a rope up to about 150 N, second rover [... omitted end of long line]
+docs/next_version/which_way/WHERE_THE_DART.md:52:- **Dart holds 40 N or more in 8 of 10 pulls in settled soil, by hand.** Then the bank and the slope down come back, but still behind a tree.
+docs/next_version/which_way/make_page.py:19:{gate(1, 'First hour: small screw, by hand', '1 h, ten more tries 1 h. Print 46 min, 21 g: file 02_small_screw_and_key, sheet Small_screw. Settled garden soil', '2 of 3 h [... omitted end of long line]
+docs/next_version/which_way/one_rule.py:2:Long point only.  Wheel door 0.49 of the weight for 2 and 3 kg.  2 of the first 3 hold the kilos, then 8 of 10 more, all by hand.  No screw for 5 kg and more: it would ne [... omitted end of long line]
+docs/next_version/which_way/second_look/my_tree.txt:15:4 kg                                                                     none  43   scoop by hand  27   screw  30   pull needed, middle   15 N
+docs/next_version/who_gets_stuck/CASES.md:120:| 2 | German space agency, small Moon test rover on the volcano Etna | June or July 2022 | about 40 | loose volcanic soil, steep crater wall | On the way up the rope was  [... omitted end of long line]
+docs/next_version/who_gets_stuck/CASES.md:79:- **Teams that test rovers on loose ground** (case 2). They built their own 4 kg winch. This is the group closest to our ground. It is small, and each team builds its own [... omitted end of long line]
+docs/next_version/who_gets_stuck/CASES.md:9:- **None of the 25 fits our anchor as it is today.** By our own sums it can help in loose sand, up to about 4 kg with dead wheels and about 7 to 19 kg with wheels that tu [... omitted end of long line]
+docs/next_version/who_gets_stuck/cases.csv:3:2,"German space agency, small Moon test rover on the volcano Etna",June or July 2022,about 40,10 to 60,"loose volcanic soil, steep crater wall",loose soil,On the way up t [... omitted end of long line]
+docs/next_version/who_gets_stuck/point_of_no_return/POINT_OF_NO_RETURN.md:154:- **Look at 0 turns first. 0.8 kg or more: sum 1 is better. 0.4 kg or less: sum 2 is better. Between: neither.** Before it, pull the cart once over a smooth table and tak [... omitted end of long line]
+docs/next_version/who_gets_stuck/point_of_no_return/src/page.template.md:98:- **Look at 0 turns first. 0.8 kg or more: sum 1 is better. 0.4 kg or less: sum 2 is better. Between: neither.** Before it, pull the cart once over a smooth table and tak [... omitted end of long line]
+docs/next_version/who_gets_stuck/point_of_no_return/src/sheet.html:24:<li><b>Which sum? Look at 0 turns first</b> (minus the table pull). 0.8 kg or more: sum 1 is better. 0.4 kg or less: sum 2 is better. Between: neither.</li>
+docs/next_version/who_gets_stuck/src/CASES.tpl.md:50:- **Teams that test rovers on loose ground** (case 2). They built their own 4 kg winch. This is the group closest to our ground. It is small, and each team builds its own [... omitted end of long line]
+docs/next_version/who_gets_stuck/src/CASES.tpl.md:9:- **None of the 25 fits our anchor as it is today.** By our own sums it can help in loose sand, up to about 4 kg with dead wheels and about 7 to 19 kg with wheels that tu [... omitted end of long line]
+docs/next_version/who_gets_stuck/src/build.py:14: "On the way up the rope was slack for some seconds; the wheels dug in","the first try at the crater","a person freed the wheels and pushed it onto firmer gravel. Its own [... omitted end of long line]
+docs/next_version/who_gets_stuck/src/judges.html:17:<li><b>All three in loose soil were too heavy for our anchor today.</b> They weigh 40, 104 and 470 kg. By our sums we can help up to about 4 kg with dead wheels, and abou [... omitted end of long line]
+docs/next_version/who_gets_stuck/what_would_help/WHAT_WOULD_HELP.md:125:- **Mass:** a ring on the robot if the person pulls. The volcano winch weighed 4 kg on a 40 kg rover, a tenth.
+docs/next_version/who_gets_stuck/what_would_help/src/HELP.template.md:83:- **Mass:** a ring on the robot if the person pulls. The volcano winch weighed 4 kg on a 40 kg rover, a tenth.
+docs/next_version/who_gets_stuck/what_would_help/src/pages.html:53:<h2>Length and weight</h2><p>The rope must be as long as the whole way in. If a person pulls, the robot carries only a ring. The winch on the volcano weighed 4 kg, a tent [... omitted end of long line]
+docs/next_version/winch_rescue/README.md:73:- **Only up to about 4 kg.** Bottles do not fit beside the winch. Three bags of sand do, about 3 to 3.5 kg (volume times 1.6, GUESSED). 5 kg is not solved.
+docs/next_version/winch_rescue/sums.txt:52:  4 kg on the scale, 16 N at the crank: press 0.8 kg on the front left corner (70 mm left), 2.4 kg on the front bag
+docs/next_version/winch_rescue/sums.txt:53:  5 kg on the scale, 20 N at the crank: press 1.4 kg on the front left corner (70 mm left), 4.3 kg on the front bag
+docs/report/FILMING_PLAN.md:132:| BB9 | Bench tow: luggage scale on a post at least 5 m away, 30 N then 40 N | close-up on the scale display; CAM B side-on | 60 | tension estimate against the scale (pho [... omitted end of long line]
+docs/report/FILMING_PLAN.md:236:- [ ] Preflight on the operator page; `require_seated` true; tow limit set by the stage 8 rule (never over 40 N for
+docs/report/GrappStar_Report.md:198:By our sums the shot does little: a wheel hops about 1 cm at most on level ground, and up to 1.6 cm on a 20 degree slope (3 kg rover, three springs). The pull is not harm [... omitted end of long line]
+docs/report/GrappStar_Report.md:285:**A pull limit hides the answer.** The frame in plain plastic (PLA) may be pulled with 4 kg (40 N), and the strong black dart too: that is all our winch ever pulls. At th [... omitted end of long line]
+docs/report/GrappStar_Report.md:89:6. **Tow.** The same motor, turned backward, should wind in the line. The program is written to stop at 40 N, and at 50 N at most.
+docs/report/HOW_HARD_SOURCES.md:73:- **What it leaves for the set, clear yes, Earth:** at 40 N a 5 kg rover has 0.1 kg left, 10 and 20 kg rovers have nothing. With the plough of the 2025 team 2.4 kg are le [... omitted end of long line]
+docs/report/HOW_HARD_SOURCES.md:74:- **Sets to compare:** ours today 6.6 kg (C). Half way version about 3.4 kg (C, G). [Light version](../next_version/SYSTEM_SUM.md) 0.84 kg, its 104 g scoop holds about 30 [... omitted end of long line]
+docs/report/HOW_HARD_SOURCES.md:80:Level loose ground, wheels turning, **with a set of 0.8 kg on top** (C from G). "40 N": if an anchor held that. "Plough": what the 2025 plough holds there, if the winch p [... omitted end of long line]
+docs/report/HOW_HARD_SOURCES.md:82:| | Rover | Mass (M) | Wheels (M) | Where it drove, and was it stuck? | 40 N | Plough |
+docs/report/HOW_HARD_TO_PULL.md:16:- **Choose rope and scale for more than that:** 4 kg is still inside our guess for turning wheels, 11.5 kg for wheels that stand still. Wheels that turn slower than you p [... omitted end of long line]
+docs/report/HOW_HARD_TO_PULL.md:27:**By our sums ours of today frees nothing in dry sand.** As drawn it weighs 6.6 kg, and its dart should hold about 0.6 kg on the scale, enough for 0.8 kg in all. It must  [... omitted end of long line]
+docs/report/HOW_HARD_TO_PULL.md:37:| An anchor that holds 4 kg, where our winch stops | 5 kg | 14 kg | 7 kg |
+docs/report/HOW_HARD_TO_PULL.md:39:| A 250 g plough of another team, 6 to 9 kg measured in beach sand | 7.4 kg | 20 kg | 10 kg |
+docs/report/HOW_HARD_TO_PULL.md:7:| **turn,** a little faster than you pull | **1.5 kg**, careful **3 kg** | 0 to 4 kg |
+docs/report/STAKE.md:27:- **Depth decides, not thickness.** 2 cm stick in dry sand: 8 cm deep 0.4 kg, 20 cm deep 2.4, 30 cm deep 6.2 (C).
+docs/report/STAKE.md:35:- The rover needs a winch and a low rope, and it must let the rope out all the way. Our winch stops at about 4 kg.
+docs/report/STAKE.md:49:**This changed our number.** For 24 published lines in dry sand at 14 to 50 cm our own formula was too kind: measured is 0.7 of it in the middle (0.35 to 1.9). So the tab [... omitted end of long line]
+docs/report/STAKE.md:62:**Our guess: 2.4 kg (1.1 to 6.6). 3 kg or more:** it holds what a careful person asks for a 5 kg cart with turning wheels. **Under 3 kg:** not enough, next time 30 cm dee [... omitted end of long line]
+docs/report/STRANGER_SENTENCES.md:235:| about 38 N, 20 to 60 N is likely, only if the drills get in | the weight of 4 kg, no more |
+docs/report/WHAT_IS_EACH_TEST_WORTH.md:74:**After the last round of the cart, in the same sand:** a straight wooden stick, 2 cm thick, 40 cm long, upright, 20 cm deep, in a freshly loosened lane. Cord right at th [... omitted end of long line]
+docs/report/WHAT_IS_IT_FOR.md:11:"Our pull" is at most 40 N, the limit in our program, and never more than the anchor holds (part 2).
+docs/report/WHAT_IS_IT_FOR.md:35:| The pull limit in our program | 40 N | a setting |
+docs/report/WHAT_IS_IT_FOR.md:36:| If an anchor held 40 N in level loose sand here on Earth, it would free | 3 kg (1 to 5) with dead wheels, 14 kg (5 or more) with turning wheels. **That is everything th [... omitted end of long line]
+docs/report/WHAT_WOULD_CHANGE_THE_ANSWER.md:11:| **C. Scoop** | [Sand morning 2](../next_version/which_ground/SAND_DAY.md): the heavier scoop, laid out by hand. The middle of the five rounds | **holds 4.4 kg or more** [... omitted end of long line]
+docs/report/WHAT_WOULD_CHANGE_THE_ANSWER.md:47:| scoop 4.4 kg or more / under | 32 / 90 |
+docs/report/is_it_normal/pulls_of_others.csv:13:Christensen,1961,https://www.geo.dk/media/1390/geodgibulletinno12.pdf,"PDF p14 (printed p14), Table I, test 16 and 24",printed,"wooden stick, square 50 x 50 mm, upright,  [... omitted end of long line]
+docs/report/make_report.py:407:    ax.text(40.8, 0.62, "normal pull limit of the program, 40 N", fontsize=9, va="center")
+docs/report/make_year_2027.py:28:  ("18 April", "The black dart (no battery cell goes into the plastic one), laid down by hand, has been drilled in and pulled 10 times beside the plough, stopping at 4 kg [... omitted end of long line]
+docs/report/measure_it/club.py:44:    f = go(t); o = say(read(f)); assert "middle one 1.25" in o[0] and "3 pulls" in o[0] and "At the end 0.75" in o[0] and "for 5 kg" in o[0] and "middle one 0.30" in o[1] [... omitted end of long line]
+docs/report/paper/RULES_CHECKED.md:21:| **Big scoop** | average of 5 is 4.3 kg or more | 7 (if it really holds 3.4 kg) | 2 (we guess 5.5) | no |
+docs/report/paper/anchors_table.csv:31:"Our light scoop, dry sand",scoop,calculated,0.070,59 g + about 11 g of coins,33.34,5.884,49.03,3.4 kg (0.6 to 5) on a luggage scale,,level,dry sand,,this project,2026,do [... omitted end of long line]
+docs/report/paper/grains/scale/RESULT.md:17:| Settled, moist garden soil (about 3 to 5 kPa) | **3.7 to 4.4 kg** | 10.9 kg | **33 to 36 kg** | **99 to 107 kg** |
+docs/report/paper/grains/scale/RESULT.md:41:- A **20 kg rover** on the Moon needs about 20 N on the slope and 42 N dug in. Today's dart does not reach that. Simulated in the same dust: 1.5 times as long 19 N, **2 t [... omitted end of long line]
+docs/report/paper/rules_checked.txt:52:   true 3.4 kg (the older scoop)                 1 | 7 | 15
+docs/report/paper/second_method/RESULT.md:23:- **Likely range of (b) in settled moist loam: 20 to 40 N** for a cohesion of 3 to 8 kPa. On published leaning blades (b) lies up to a quarter under the published sum, so [... omitted end of long line]
+docs/report/paper/second_method/RESULT.md:24:- **In loam only the stickiness counts.** From 1 to 8 kPa the simulated hold goes from 10 to 40 N. A friction angle of 27 or 33 degrees instead of 30 changes nothing.
+docs/report/paper/second_method/RESULT.md:5:**Answer: with the drills all the way in, the simulated hold is about 28 N in settled moist loam (20 to 40 N, perhaps 50), 15 N in a dug bed, 11 N in damp sand, 5 N in fi [... omitted end of long line]
+docs/report/paper/where_it_helps/ATTACK.md:11:1. **The big anchors are too light on paper.** 1000 N for 4 kg is rosy, most of all in mud. This moves the 10 to 30 kg boxes most.
+docs/report/paper/where_it_helps/ATTACK.md:31:| 200 N for 1.5 to 4 kg | **keep in sand; mud 2 to 5** | Anchor alone: 0.7 kg plough in dry sand, 1.2 to 1.5 kg scoop in mud (sums below) | MINE from MEASURED |
+docs/report/paper/where_it_helps/ATTACK.md:54:- **Winch for 1000 to 1250 N:** I found no product page in this class. The nearest ones: 6.7 kg for 907 kg of pull ([11]), 11 kg for 450 kg ([12]). 2 to 4 kg is my guess. [... omitted end of long line]
+docs/report/paper/where_it_helps/INPUTS.md:44:| 40 N | 0.8 to 1.5 | light scoop set 0.84 kg (P) |
+docs/report/paper/where_it_helps/RESULT.md:19:3. **Heavy rovers with a light anchor: 1 to 5 of 100** from 20 kg up with 40 N, on Earth.
+docs/report/paper/where_it_helps/RESULT.md:37:2. **40 N for 5 kg and 75 N for 7 to 10 kg is enough.** With a low rope, tipping stops the rescue in only about 10 of 100 cases (28 before the correction). With the rope  [... omitted end of long line]
+docs/report/paper/where_it_helps/RESULT.md:9:**In a calculation from guesses: a rover of 5 to 10 kg in loose dry sand, on level or nearly level ground, wheels still turning slowly, a set of at most a third of its we [... omitted end of long line]
+docs/report/paper/where_it_helps/checks.txt:15:  mud          5 kg,   40 N:  19 |   0 |  24 |  10 |  29 |  18
+docs/report/paper/where_it_helps/checks.txt:17:  Moon dust   10 kg,   40 N:  26 |   0 |  20 |   8 |   4 |  42
+docs/report/paper/where_it_helps/checks.txt:20:  dry sand    30 kg,   40 N:  27 |   0 |  11 |   8 |  51 |   3
+docs/report/paper/where_it_helps/checks.txt:23:  dry sand     5 kg,   40 N:   2 (15 degrees uphill), 23, 44 (level ground)
+docs/report/paper/where_it_helps/checks.txt:8:  dry sand     5 kg,   40 N:  26 |   0 |  11 |  10 |  29 |  23
+docs/report/paper/where_it_helps/experiment/PLAN.md:12:| low, taped | 5 cm | taped, cannot turn | 15 | comes free at 3.0 to 6.4 kg, or tips near 7 kg |
+docs/report/paper/where_it_helps/experiment/PLAN.md:13:| middle, turning | 18 cm | roll freely | 8 | in between: tips at about 1.4 kg |
+docs/report/paper/where_it_helps/helps.py:69:    o.append("\nneeded pull, middle, N, light set (40 N): "+"  ".join(f"{g}: "+"/".join(f"{mean(t, 'need_middle_N', ground=g, kg=k, anchor_N=40):.0f}" for k in (5, 10, 30 [... omitted end of long line]
+docs/report/paper/where_it_helps/note/map.svg:98:      <text style="font-size: 9px; font-family: 'Liberation Sans'; text-anchor: end" x="45.071289" y="128.851648" transform="rotate(-0 45.071289 128.851648)">40 N</text>
+docs/report/paper/where_it_helps/numbers.txt:12:anchor holds 40 N           2    3    5    7   10   15   20   30   45   60  kg
+docs/report/paper/where_it_helps/numbers.txt:40:THREE WAYS, mean of all weights: wheels only | 6 N rope only / with wheels | 40 N rope only / with wheels | 75 N rope only / with wheels | 200 N rope only / with wheels | [... omitted end of long line]
+docs/report/paper/where_it_helps/numbers.txt:47:needed pull, middle, N, light set (40 N): dry sand: 34/61/169/332  moist sand: 26/46/134/252  garden soil: 29/52/144/290  mud: 41/68/168/308  Moon dust: 5/10/28/53  at 5/ [... omitted end of long line]
+docs/report/paper/where_it_helps/second_program.py:113:        ("4 Moon dust 10 kg, axles, 40 N does not sit", "Moon dust", 10,
+docs/report/paper/where_it_helps/system/RESULT.md:38:| 5 kg, 75 N (40 N the same in set 1, 27 in set 2) | 44 | 32 |
+docs/report/paper/where_it_helps/system/RULES.md:50:| **Today** | 6.26 (P) | 40 N (P, limit of the program) | 55 cm above the ground | dart, 1 throw |
+docs/report/paper/where_it_helps/system/two_sets.txt:27:   5 kg    40 N     36 |   25      level   44 |   27
+docs/report/paper/where_it_helps/system/two_sets.txt:31:   7 kg    40 N     28 |   20      level   35 |   21
+docs/report/paper/where_it_helps/system/two_sets.txt:35:  10 kg    40 N     21 |   14      level   26 |   15
+docs/report/paper/where_it_helps/system/two_sets.txt:39:  15 kg    40 N     14 |   10      level   18 |   11
+docs/report/paper/where_it_helps/system/two_sets.txt:43:  20 kg    40 N     11 |    9      level   14 |    8
+docs/report/paper/where_it_helps/system/two_sets.txt:47:  30 kg    40 N      7 |    6      level    9 |    6
+docs/report/paper/where_it_helps/target/TARGET_NOW.md:36:| **Launcher, line straight from the top, 55 cm** (program stops at 40 N) | 33 to 36 N ([LOW_ROPE](../../../../rover/LOW_ROPE.md)) | tips first | tips first | tips first  [... omitted end of long line]
+docs/report/paper/where_it_helps/target/TARGET_NOW.md:41:- **So the limit of the launcher is its program (40 N) and the bends, not the pins.** The pins of today's reel break at 149 N (full drum) to 202 N (empty), at the reel it [... omitted end of long line]
+docs/report/paper/where_it_helps/target/TARGET_NOW.md:49:2. Winch: 40 N at the rover for 5 and 7 kg, 70 N for 10 kg, line at 8 cm, as few bends as possible.
+docs/report/paper/where_it_helps/yard_check.txt:8:  40 N          4139   25.2 |  25.3 |  65.9
+docs/report/predictions/LAST_GUESSES.md:43:- **The wooden stick:** the old guess, 2.4 kg, is for loosened dry sand. Now the stick stands beside the trench, in sand that nobody stirred and that is damp below. There [... omitted end of long line]
+docs/report/predictions/README.md:69:3. **The pull after one turn on the spot** (40 and 45 %): 1.6 kg or 0.4 kg, the two sums are 4 times apart. At least one must be wrong.
+docs/report/predictions/WHICH_SUM_WINS.md:28:| 3 | 2 kg cart, wheels turned on the spot | 1.0 to 1.6 kg, or 0.2 to 0.4 kg | **The pull at 0 turns: 0.8 kg or more, or 0.4 kg or less** | The pull yes. The sheet judged [... omitted end of long line]
+docs/report/predictions/WHICH_SUM_WINS.md:55:- **Changed by its owner on 24 December, before any test** (`docs/next_version/who_gets_stuck/point_of_no_return/TURN_TEST.pdf` and `POINT_OF_NO_RETURN.md`; the table pul [... omitted end of long line]
+docs/report/predictions/collect.py:87:sand("stick", "5", "Wooden stick 2 cm thick, upright, 20 cm deep in loosened dry sand, cord at the ground: highest pull in the first 5 cm?", "one pull, stopped at 6", "kg [... omitted end of long line]
+docs/report/predictions/predictions.csv:299:SAND-stick,2026-12-24,SAND_DAY,5,"Wooden stick 2 cm thick, upright, 20 cm deep in loosened dry sand, cord at the ground: highest pull in the first 5 cm?","one pull, stopp [... omitted end of long line]
+docs/report/predictions/pretend/RESULT.md:103:| SAND-free-end | 0.5 to 4 kg | 1.8 | 6 | right |
+docs/report/predictions/pretend/RESULT.md:117:| TURN-0-sum2 | 0.1 to 0.4 kg | 1.09 | 3 | **wrong** |
+docs/report/predictions/pretend/RESULT.md:61:| 2 kg cart, two wheels turned 0 times on the spot, pulled back: highest pull? Sum 2 (TURN_TEST) | 0.1 to 0.4 kg | **1.09** | 2.7 times the top end |
+docs/report/predictions/pretend/RESULT.md:91:| GARDEN-middle_stick-settled_soil | 1.2 to 9.4 kg | 6.5 | 12 | right |
+docs/report/predictions/pretend/first_ten/RESULT.md:58:| GARDEN-middle_stick-settled_soil | 1.2 to 9.4 kg | 7.1 | 12 | right |
+docs/report/stake/BY_ITSELF.md:10:| **Pressed by 3 kg:** depth, then holds | 10 to 17 cm, 0.3 to 0.7 kg | 7 to 12 cm, 0.9 to 2.1 kg | 2 to 20 cm, 0.1 to 3.4 kg | **under 1 cm, nothing** |
+docs/report/stake/BY_ITSELF.md:11:| **Pressed by 5 kg:** depth, then holds | 17 to 20 cm, 0.7 to 1.1 kg | 12 to 20 cm, 2.1 to 4.6 kg | 20 cm, 3.4 kg | **0 to 3 cm, nearly nothing** |
+docs/report/stake/by_itself.txt:10:  10 mm, dry sand: | 3 kg x 0.3: 4 (20, 1) cm, 0.0 kg | 3 kg x 0.5: 6 (20, 1) cm, 0.1 kg | 5 kg x 0.3: 6 (20, 1) cm, 0.1 kg | 5 kg x 0.5: 10 (20, 2) cm, 0.4 kg 
+docs/report/stake/by_itself.txt:26:  6 mm: dry sand 2 (0 to 49), then holds 1.1 kg; damp sand 5 (0 to 37), then holds 4.7 kg; dug bed 2 (0 to 17), then holds 3.4 kg; settled soil 21 (6 to 50), then holds 1 [... omitted end of long line]
+docs/report/stake/by_itself.txt:28:  20 mm: dry sand 92 (8 to 637), then holds 2.4 kg; damp sand 132 (29 to 508), then holds 9.7 kg; dug bed 125 (50 to 293), then holds 7.8 kg; settled soil 338 (171 to 656 [... omitted end of long line]
+docs/report/stake/by_itself.txt:8:  6 mm, dug bed: | 3 kg x 0.3: 2 (20, 0) cm, 0.1 kg | 3 kg x 0.5: 20 (20, 0) cm, 3.4 kg | 5 kg x 0.3: 20 (20, 0) cm, 3.4 kg | 5 kg x 0.5: 20 (20, 4) cm, 3.4 kg 
+docs/report/tests_worth.py:33:# --- a plain stick, 2 cm thick, 20 cm deep, on the cart morning: enough for this cart? 2.4 kg (1.1 to 6.6, STAKE.md), against what the turned wheels need on the same mor [... omitted end of long line]
+docs/report/tests_worth.py:76:    for k in (1, 3): c, t, r = plain(k); print(f"PLAIN STICK, {k} pull{'s' if k > 1 else ''}: enough in {t:.0f} of 100, we say no in {c:.0f}, right in {r:.0f}. With the c [... omitted end of long line]
+docs/report/tests_worth.txt:37:PLAIN STICK, 1 pull: enough in 68 of 100, we say no in 33, right in 90. With the cart alone and our guess of 2.4 kg: 78. Turned wheels need, middle: 1.7 kg
+docs/report/tests_worth.txt:38:PLAIN STICK, 3 pulls: enough in 68 of 100, we say no in 33, right in 92. With the cart alone and our guess of 2.4 kg: 78. Turned wheels need, middle: 1.7 kg
+docs/report/what_would_change.txt:19:none falls under 50 when the scoop holds at least: 4.4 kg
+docs/report/where_is_it_a_yes/map.py:37:    o.append("\nROVERS, level, nothing on them: turning / dead at 10, 20, 40 N; need turning low, best, high")
+docs/report/where_is_it_a_yes/map.py:39:        g = G[w]; o.append(f"{n} {m} kg {w:6s} "+"  ".join(f"{p}: {verdict(p,m,g,0,True)}/{verdict(p,m,g,0,False)}" for p in PULLS)+"   "+"/".join(f"{need(m,g,0,k,True):. [... omitted end of long line]
+docs/report/where_is_it_a_yes/map.py:43:    o.append("\nROVERS with 0.8 kg on them, level, turning: need at the high end; verdict for the plough. If the high end were 1.0 of the weight and not 0.8: at 40 N")
+docs/report/where_is_it_a_yes/map.py:45:        q = need(m+.8, G[w], 0, 2, True); lo, hi = HOLD["2025 plough, 250 g"][w]; o.append(f"{n} {w:6s}{q:.1f} N, plough: {'yes' if q <= lo else 'perhaps'}; with 1.0: {q/ [... omitted end of long line]
+docs/report/where_is_it_a_yes/numbers.txt:10:turning Moon    0 deg  10 N: 7.72 / 20.58 / inf   20 N: 15.43 / 41.15 / inf   40 N: 30.86 / 82.30 / inf
+docs/report/where_is_it_a_yes/numbers.txt:11:turning Moon    5 deg  10 N: 6.98 / 15.99 / 70.83   20 N: 13.96 / 31.98 / 141.65   40 N: 27.93 / 63.96 / 283.30
+docs/report/where_is_it_a_yes/numbers.txt:12:turning Moon   10 deg  10 N: 6.42 / 13.16 / 35.55   20 N: 12.84 / 26.32 / 71.10   40 N: 25.68 / 52.64 / 142.19
+docs/report/where_is_it_a_yes/numbers.txt:13:turning Moon   15 deg  10 N: 5.98 / 11.25 / 23.85   20 N: 11.97 / 22.50 / 47.70   40 N: 23.94 / 45.01 / 95.40
+docs/report/where_is_it_a_yes/numbers.txt:14:dead    Earth   0 deg  10 N: 0.34 / 0.65 / 1.11   20 N: 0.68 / 1.29 / 2.25   40 N: 1.36 / 2.75 / 5.10
+docs/report/where_is_it_a_yes/numbers.txt:15:dead    Earth   5 deg  10 N: 0.33 / 0.61 / 1.02   20 N: 0.66 / 1.23 / 2.04   40 N: 1.33 / 2.57 / 4.55
+docs/report/where_is_it_a_yes/numbers.txt:16:dead    Earth  10 deg  10 N: 0.33 / 0.59 / 0.94   20 N: 0.65 / 1.18 / 1.89   40 N: 1.30 / 2.44 / 4.14
+docs/report/where_is_it_a_yes/numbers.txt:17:dead    Earth  15 deg  10 N: 0.32 / 0.57 / 0.89   20 N: 0.65 / 1.14 / 1.78   40 N: 1.29 / 2.35 / 3.83
+docs/report/where_is_it_a_yes/numbers.txt:18:dead    Mars    0 deg  10 N: 0.90 / 1.71 / 3.13   20 N: 1.80 / 3.92 / 6.74   40 N: 4.54 / 8.86 / 13.48
+docs/report/where_is_it_a_yes/numbers.txt:19:dead    Mars    5 deg  10 N: 0.88 / 1.62 / 2.81   20 N: 1.75 / 3.65 / 6.10   40 N: 4.34 / 8.23 / 12.19
+docs/report/where_is_it_a_yes/numbers.txt:20:dead    Mars   10 deg  10 N: 0.86 / 1.56 / 2.57   20 N: 1.72 / 3.44 / 5.61   40 N: 4.19 / 7.75 / 11.21
+docs/report/where_is_it_a_yes/numbers.txt:21:dead    Mars   15 deg  10 N: 0.85 / 1.51 / 2.40   20 N: 1.71 / 3.29 / 5.23   40 N: 4.11 / 7.38 / 10.45
+docs/report/where_is_it_a_yes/numbers.txt:22:dead    Moon    0 deg  10 N: 2.08 / 4.67 / 7.72   20 N: 5.42 / 10.34 / 15.43   40 N: 12.05 / 23.67 / 30.86
+docs/report/where_is_it_a_yes/numbers.txt:23:dead    Moon    5 deg  10 N: 2.01 / 4.33 / 6.98   20 N: 5.22 / 9.58 / 13.96   40 N: 11.54 / 21.60 / 27.93
+docs/report/where_is_it_a_yes/numbers.txt:24:dead    Moon   10 deg  10 N: 1.97 / 4.07 / 6.42   20 N: 5.07 / 9.01 / 12.84   40 N: 11.16 / 20.07 / 25.68
+docs/report/where_is_it_a_yes/numbers.txt:25:dead    Moon   15 deg  10 N: 1.96 / 3.88 / 5.98   20 N: 4.97 / 8.58 / 11.97   40 N: 10.90 / 18.91 / 23.94
+docs/report/where_is_it_a_yes/numbers.txt:2:turning Earth   0 deg  10 N: 1.27 / 3.40 / inf   20 N: 2.55 / 6.80 / inf   40 N: 5.10 / 13.59 / inf
+docs/report/where_is_it_a_yes/numbers.txt:31:Earth  40 N  5 kg rover: +0.10 / +8.59   10 kg rover: -4.90 / +3.59   20 kg rover: -14.90 / -6.41
+docs/report/where_is_it_a_yes/numbers.txt:38:Mars   40 N  5 kg rover: +8.48 / +30.94   10 kg rover: +3.48 / +25.94   20 kg rover: -6.52 / +15.94
+docs/report/where_is_it_a_yes/numbers.txt:3:turning Earth   5 deg  10 N: 1.15 / 2.64 / 11.70   20 N: 2.31 / 5.28 / 23.39   40 N: 4.61 / 10.56 / 46.78
+docs/report/where_is_it_a_yes/numbers.txt:45:Moon   40 N  5 kg rover: +25.86 / +77.30   10 kg rover: +20.86 / +72.30   20 kg rover: +10.86 / +62.30
+docs/report/where_is_it_a_yes/numbers.txt:4:turning Earth  10 deg  10 N: 1.06 / 2.17 / 5.87   20 N: 2.12 / 4.35 / 11.74   40 N: 4.24 / 8.69 / 23.48
+docs/report/where_is_it_a_yes/numbers.txt:52:Earth  set 3.4 kg  5 kg: 66 (25)   10 kg: 105 (39)   20 kg: 184 (69)
+docs/report/where_is_it_a_yes/numbers.txt:55:Mars   set 3.4 kg  5 kg: 25 (9)   10 kg: 40 (15)   20 kg: 69 (26)
+docs/report/where_is_it_a_yes/numbers.txt:58:Moon   set 3.4 kg  5 kg: 11 (4)   10 kg: 17 (7)   20 kg: 30 (11)
+docs/report/where_is_it_a_yes/numbers.txt:5:turning Earth  15 deg  10 N: 0.99 / 1.86 / 3.94   20 N: 1.98 / 3.72 / 7.88   40 N: 3.95 / 7.43 / 15.75
+docs/report/where_is_it_a_yes/numbers.txt:63:half way, 104 g scoop              3.4 kg, 30 N: +0.4 / +6.8
+docs/report/where_is_it_a_yes/numbers.txt:68:ROVERS, level, nothing on them: turning / dead at 10, 20, 40 N; need turning low, best, high
+docs/report/where_is_it_a_yes/numbers.txt:69:A 4.7 kg Earth  10: perhaps/no  20: perhaps/no  40: yes/perhaps   0/14/37 N; with 0.8 kg on it at 40 N: perhaps
+docs/report/where_is_it_a_yes/numbers.txt:6:turning Mars    0 deg  10 N: 3.37 / 8.98 / inf   20 N: 6.74 / 17.97 / inf   40 N: 13.48 / 35.94 / inf
+docs/report/where_is_it_a_yes/numbers.txt:70:B 10 kg Earth  10: perhaps/no  20: perhaps/no  40: perhaps/no   0/29/78 N; with 0.8 kg on it at 40 N: perhaps
+docs/report/where_is_it_a_yes/numbers.txt:71:C 10.9 kg Earth  10: perhaps/no  20: perhaps/no  40: perhaps/no   0/32/86 N; with 0.8 kg on it at 40 N: perhaps
+docs/report/where_is_it_a_yes/numbers.txt:72:D 15 kg Earth  10: perhaps/no  20: perhaps/no  40: perhaps/no   0/44/118 N; with 0.8 kg on it at 40 N: perhaps
+docs/report/where_is_it_a_yes/numbers.txt:73:E 10.6 kg Mars   10: perhaps/no  20: perhaps/no  40: yes/perhaps   0/12/31 N; with 0.8 kg on it at 40 N: yes
+docs/report/where_is_it_a_yes/numbers.txt:74:F 0.228 kg Moon   10: yes/yes  20: yes/yes  40: yes/yes   0/0/0 N; with 0.8 kg on it at 40 N: yes
+docs/report/where_is_it_a_yes/numbers.txt:75:G 5 kg Moon   10: yes/perhaps  20: yes/yes  40: yes/yes   0/2/6 N; with 0.8 kg on it at 40 N: yes
+docs/report/where_is_it_a_yes/numbers.txt:76:H 10 kg Moon   10: perhaps/no  20: yes/perhaps  40: yes/yes   0/5/13 N; with 0.8 kg on it at 40 N: yes
+docs/report/where_is_it_a_yes/numbers.txt:77:I 26 kg Moon   10: perhaps/no  20: perhaps/no  40: yes/perhaps   0/13/34 N; with 0.8 kg on it at 40 N: yes
+docs/report/where_is_it_a_yes/numbers.txt:7:turning Mars    5 deg  10 N: 3.05 / 6.98 / 30.93   20 N: 6.10 / 13.97 / 61.85   40 N: 12.19 / 27.93 / 123.71
+docs/report/where_is_it_a_yes/numbers.txt:87:ROVERS with 0.8 kg on them, level, turning: need at the high end; verdict for the plough. If the high end were 1.0 of the weight and not 0.8: at 40 N
+docs/report/where_is_it_a_yes/numbers.txt:88:A Earth 43.2 N, plough: yes; with 1.0: 54.0 N, 40 N: perhaps
+docs/report/where_is_it_a_yes/numbers.txt:89:B Earth 84.8 N, plough: perhaps; with 1.0: 105.9 N, 40 N: perhaps
+docs/report/where_is_it_a_yes/numbers.txt:8:turning Mars   10 deg  10 N: 2.80 / 5.75 / 15.52   20 N: 5.61 / 11.49 / 31.04   40 N: 11.21 / 22.98 / 62.09
+docs/report/where_is_it_a_yes/numbers.txt:90:C Earth 91.8 N, plough: perhaps; with 1.0: 114.8 N, 40 N: perhaps
+docs/report/where_is_it_a_yes/numbers.txt:91:D Earth 124.0 N, plough: perhaps; with 1.0: 155.0 N, 40 N: perhaps
+docs/report/where_is_it_a_yes/numbers.txt:92:E Mars  33.8 N, plough: perhaps; with 1.0: 42.3 N, 40 N: perhaps
+docs/report/where_is_it_a_yes/numbers.txt:93:F Moon  1.3 N, plough: yes; with 1.0: 1.7 N, 40 N: yes
+docs/report/where_is_it_a_yes/numbers.txt:94:G Moon  7.5 N, plough: yes; with 1.0: 9.4 N, 40 N: yes
+docs/report/where_is_it_a_yes/numbers.txt:95:H Moon  14.0 N, plough: yes; with 1.0: 17.5 N, 40 N: yes
+docs/report/where_is_it_a_yes/numbers.txt:96:I Moon  34.7 N, plough: perhaps; with 1.0: 43.4 N, 40 N: perhaps
+docs/report/where_is_it_a_yes/numbers.txt:9:turning Mars   15 deg  10 N: 2.61 / 4.91 / 10.41   20 N: 5.23 / 9.83 / 20.83   40 N: 10.45 / 19.65 / 41.66
+docs/review/attack_beginner/ATTACK_BEGINNER.md:35:| 11 | **WORST** | `testkit/README.md:35` | "Not possible in PLA: ... shots with 2 or 3 springs." So one spring is possible? The table above it and building sheet 1 say:  [... omitted end of long line]
+docs/review/attack_claims/ATTACK_CLAIMS.md:133:**Right (my sum within a few percent):** spring energy 14.8 J, 7.2 m/s, 4.8 m, 6.7 J in the dart, tipping at 22, 27, 40 and 53 N, 40 N for 6 kg on 30 degrees, winch curre [... omitted end of long line]
+docs/review/attack_claims/ATTACK_CLAIMS.md:68:| `T8_springs.md:29` | spring stays closed below 0.7 kg | 0.4 kg (that is 4 N) |
+docs/review/attack_claims/claims.csv:107:106,docs/report/GrappStar_Report.md,200,Launcher uses 4.4 kg PLA,plates.json,slicer,yes,site 3.3 and 0.64,4.29 / 0.576 for the clean set,settle on one
+docs/review/attack_claims/claims.csv:149:148,docs/rover/ROVER_FIT.md,10,"Tips at 27, limit 40 N",sum,calculated,yes,,27.6,ok
+docs/review/attack_claims/claims.csv:23:22,site/src/facts.txt,34,3.3 kg plain plastic,unclear,calculated,no,"ready.json 4.29 kg, BOM 3.0 kg, GrappStar_Report.md 200 4.4 kg",4.29 kg by the 15 plates,CORRECT
+docs/review/attack_claims/claims.csv:59:58,site/src/pages/why.html,116,Cannot pull itself up 30 degrees,own sum,calculated,yes,,"needs 40 N (44 N ready), has 38","ok, strongest honest line on the site"
+docs/review/attack_claims/sums.py:106:info(f"winch power at 40 N and 5 cm/s: {40*.05:.1f} W")
+docs/review/attack_claims/sums.py:92:    info(f"{m:2d} kg rover + launcher on 30 degrees, freely rolling wheels: needs {need(m+6.25,30):.0f} N, tips at about {tip(m,30):.0f} N, dart holds 38 N, program stops [... omitted end of long line]
+docs/review/attack_dart/ATTACK_DART.md:84:| 40 N | 26 MPa | 15 MPa |
+docs/review/attack_dart/ATTACK_DART.md:91:**Smallest repair.** Print the two drills in the black nylon too (about 14 g, 1 hour). It is about twice as strong across the layers, and it does not go soft in a hot car [... omitted end of long line]
+docs/review/attack_dart/ATTACK_DART.md:93:**10 minute test.** One PLA drill on its arm, arm in a vice, a bucket on a string 78 mm from the hinge. 2 kg is a 40 N pull, 3.8 kg a 75 N pull. Ten times each. No crack  [... omitted end of long line]
+docs/review/attack_dart/evidence/landing_real.txt:24:q 1.5 v 6.1 body 70 nose down: arm 0.40 N m, cells 322 g, contact open in all 450 ms (weak spring) 450 (strong), left open by 2.1 / 2.1 mm, ends at 742 deg
+docs/review/attack_dart/evidence/sums.txt:15:   q 0.50, holds   any: v6.1 a-25 2.07 N m  v6.1 a-15 1.40 N m  v6.1 a-5 0.23 N m  v7.3 a-25 2.36 N m  v7.3 a-15 1.56 N m  v7.3 a-5 0.27 N m
+docs/review/attack_dart11/ATTACK_DART11.md:42:> **Repaired the same evening:** the drill's socket is stronger now, 11 to 14 MPa instead of 27 to 37 with one drill alone at 40 N ([SOCKET](../../../kedge/round11/socket [... omitted end of long line]
+docs/review/attack_dart11/ATTACK_DART11.md:54:| **SHOULD 5** | **The drill's sleeve is the first thing to break, at the end of the arm's neck, 17 mm from its open end.** Rope pull at its limit: 40 to 57 N if both dri [... omitted end of long line]
+docs/review/attack_dart11/ATTACK_DART11.md:72:| Rope, 4 kg | **too good** | uses 43 % of the plastic post's limit; 8 kg on the black one use 65 %. The same proof would need 6 kg on plastic |
+docs/review/attack_dart11/ATTACK_DART11.md:73:| Paperclip ring, 2 kg along the drill | **too good** | presses the ring with 0.6 MPa. In the ground the pull comes from the side: 15 MPa at 4 kg |
+docs/review/attack_dart11/ATTACK_DART11.md:94:**How hard can it pull?** With the program: 40 N, never over 50. Without it: about 175 N with a full drum (131 to 350), 236 N with a nearly empty one (177 to 472). But th [... omitted end of long line]
+docs/review/attack_dart11/ATTACK_DART11.md:98:| Soil lets go | 3 to 14 dry sand, 10 to 28 dug bed, 20 to 60 settled | the whole dart comes back along the rope: 1.7 m/s from 40 N, 2.6 from 60 N |
+docs/review/attack_dart11/evidence/loads.py:11:print("   the program stops the winch at 40 N, never over 50; without it: pull_chain.py. The sheets allow 40 N on PLA, 80 N on black\n")
+docs/review/attack_dart11/evidence/loads.py:12:print("WHAT 4 kg ON THE PLASTIC DART SAY ABOUT 8 kg ON THE BLACK ONE")
+docs/review/attack_dart11/evidence/loads.py:13:print(f"   rope post: 40 N use {post*40/15*100:.0f} % of the PLA's limit, 80 N use {post*80/20*100:.0f} % of the black one's. To say the same the plastic post would have  [... omitted end of long line]
+docs/review/attack_dart11/evidence/loads.py:14:print(f"   sleeve: old PLA at 40 N {ring9*40/15*100:.0f} %, black at 80 N {ring11*80/20*100:.0f} %")
+docs/review/attack_dart11/evidence/loads.py:15:print("   pull ALONG the drill (second evening, number 11), 2 kg: ring behind the groove %.2f MPa across the layers. The real load is SIDEWAYS: %.1f MPa at 4 kg of rope\n [... omitted end of long line]
+docs/review/attack_dart11/evidence/loads.py:20:print(f"   the soft drum finger brakes with a few newtons: no problem. Rope needed to stop 8.2 m/s gently, at 40 N: {m*8.16**2/2/40*1000:.0f} mm of give\n")
+docs/review/attack_dart11/evidence/out/loads.txt:10:   the program stops the winch at 40 N, never over 50; without it: pull_chain.py. The sheets allow 40 N on PLA, 80 N on black
+docs/review/attack_dart11/evidence/out/loads.txt:12:WHAT 4 kg ON THE PLASTIC DART SAY ABOUT 8 kg ON THE BLACK ONE
+docs/review/attack_dart11/evidence/out/loads.txt:13:   rope post: 40 N use 43 % of the PLA's limit, 80 N use 65 % of the black one's. To say the same the plastic post would have to hold 60 N
+docs/review/attack_dart11/evidence/out/loads.txt:14:   sleeve: old PLA at 40 N 99 %, black at 80 N 125 %
+docs/review/attack_dart11/evidence/out/loads.txt:15:   pull ALONG the drill (second evening, number 11), 2 kg: ring behind the groove 0.59 MPa across the layers. The real load is SIDEWAYS: 14.9 MPa at 4 kg of rope
+docs/review/attack_dart11/evidence/out/loads.txt:21:   the soft drum finger brakes with a few newtons: no problem. Rope needed to stop 8.2 m/s gently, at 40 N: 211 mm of give
+docs/review/attack_dart11/evidence/out/pull_chain.txt:23:    40 N:  0.4 J, dart, soil lets go at the program's limit   1.7 m/s
+docs/review/attack_dart11/evidence/out/pull_chain.txt:35:   pull 40 N, full drum   1.14   one bit: factor 1.2 to 1.7   two bits: 2.4 to 3.4
+docs/review/attack_dart11/evidence/pull_chain.py:28:for nm, t in (("draw 1 spring", one), ("draw 2 springs", M["cases"]["two springs"]["T_pinion"]), ("draw 3 springs", M["cases"]["three springs"]["T_pinion"]), ("pull 30 N, [... omitted end of long line]
+docs/review/attack_launcher/WHICH_BLACK_ANSWER.md:35:| 4 kg stays on | 4.6 | under both papers |
+docs/review/attack_launcher/WHICH_BLACK_ANSWER.md:71:| The same four, first day with the rope | After the first full pull at 4 kg: plug out, thermometer on the cover, again after 5 minutes. Write the air too | Over 60 degre [... omitted end of long line]
+docs/review/attack_launcher/WHICH_BLACK_ANSWER.md:9:| Part | Black, g | Pull 4 kg | Pull 5 kg | Three springs hang on the line | Filament breaks | Plain? |
+docs/review/attack_launcher/WORST_TEN_SPRINGS.md:31:| 4 | **40 N at once** | was right already: 10, then 25 N, on a post, never on the dart |
+docs/review/attack_launcher/by_hand/LINE_ON_DRUM.md:12:| Launcher, 9 m wound with 5 N, the last 2.2 m pulled in with 40 N | 3.4 | 12 | 13 to 45 |
+docs/review/attack_launcher/by_hand/LINE_ON_DRUM.md:13:| All 9 m pulled in with 40 N (nobody plans that) | 12.2 | **43** | **26 to 87** |
+docs/review/attack_launcher/by_hand/LINE_ON_DRUM.md:17:**Formulas.** One layer presses with p = T / (R x d): 40 N / (20 mm x 1 mm) = 2.0 N/mm² = 2.0 MPa. Layers add up, p = sum of T / (R x d). That is too high on purpose, inn [... omitted end of long line]
+docs/review/attack_launcher/by_hand/LINE_ON_DRUM.md:25:**Yes, as soon as there is a gap.** A tight turn lies in the valley between two turns under it and pushes them apart with T/R x tan(30°)/2 = 0.52 N for each mm at 40 N. R [... omitted end of long line]
+docs/review/attack_launcher/by_hand/LINE_ON_DRUM.md:33:| Of 40 N the knot feels | 16 to 29 N | 2 to 16 | 0.4 to 8 | **0 to 3** |
+docs/review/attack_launcher/by_hand/drum_line.py:22:    show("one bare layer at 40 N", 1200, d, lambda k: 40)
+docs/review/attack_launcher/by_hand/drum_line.py:24:    n4 = len(layers(6800, d)[0]); show("9 m: 6.8 m wound with 5 N, 2.2 m pulled in with 40 N on top", 9000, d, lambda k, n4=n4: 5 if k < n4 else 40)
+docs/review/attack_launcher/by_hand/drum_line.py:25:    show("9 m, everything pulled in with 40 N", 9000, d, lambda k: 40)
+docs/review/attack_launcher/by_hand/drum_line.py:28:    print(f"  mu {mu:.3f} ({w}): of 40 N at the knot after 1, 3, 5, 7, 10 turns " + ", ".join(f"{40 * exp(-2 * pi * mu * n):.1f}" for n in (1, 3, 5, 7, 10)) + f" N; under [... omitted end of long line]
+docs/review/attack_launcher/by_hand/out_drum.txt:10:9 m, everything pulled in with 40 N, line 1.25 mm: 8 layers, to radius 30.2 of 31.5; core 11.4 MPa outside, hoop at the bore 40.6 MPa; bore gets smaller by 0.20 (PLA) or  [... omitted end of long line]
+docs/review/attack_launcher/by_hand/out_drum.txt:12:one bare layer at 40 N, line 1.5 mm: 2 layers, to radius 22.3 of 31.5; core  1.8 MPa outside, hoop at the bore  6.4 MPa; bore gets smaller by 0.03 (PLA) or 0.01 mm (PPA-C [... omitted end of long line]
+docs/review/attack_launcher/by_hand/out_drum.txt:14:9 m: 6.8 m wound with 5 N, 2.2 m pulled in with 40 N on top, line 1.5 mm: 8 layers, to radius 33.8 of 31.5; core  2.5 MPa outside, hoop at the bore  8.9 MPa; bore gets sm [... omitted end of long line]
+docs/review/attack_launcher/by_hand/out_drum.txt:15:9 m, everything pulled in with 40 N, line 1.5 mm: 8 layers, to radius 33.8 of 31.5; core 10.7 MPa outside, hoop at the bore 38.0 MPa; bore gets smaller by 0.19 (PLA) or 0 [... omitted end of long line]
+docs/review/attack_launcher/by_hand/out_drum.txt:18:  mu 0.050 (wet or waxed, GUESSED): of 40 N at the knot after 1, 3, 5, 7, 10 turns 29.2, 15.6, 8.3, 4.4, 1.7 N; under 5 N from 6.6 turns on
+docs/review/attack_launcher/by_hand/out_drum.txt:19:  mu 0.085 (Dyneema on aluminium, measured by others): of 40 N at the knot after 1, 3, 5, 7, 10 turns 23.4, 8.1, 2.8, 1.0, 0.2 N; under 5 N from 3.9 turns on
+docs/review/attack_launcher/by_hand/out_drum.txt:20:  mu 0.150 (GUESSED): of 40 N at the knot after 1, 3, 5, 7, 10 turns 15.6, 2.4, 0.4, 0.1, 0.0 N; under 5 N from 2.2 turns on
+docs/review/attack_launcher/by_hand/out_drum.txt:27:  40 N over 5 N, mu 0.050: pushes 0.52 N/mm, rubbing holds 0.11: bites, unless the turns beside it stand rim to rim without a gap
+docs/review/attack_launcher/by_hand/out_drum.txt:28:  40 N over 5 N, mu 0.085: pushes 0.52 N/mm, rubbing holds 0.20: bites, unless the turns beside it stand rim to rim without a gap
+docs/review/attack_launcher/by_hand/out_drum.txt:29:  40 N over 5 N, mu 0.150: pushes 0.52 N/mm, rubbing holds 0.34: bites, unless the turns beside it stand rim to rim without a gap
+docs/review/attack_launcher/by_hand/out_drum.txt:2:one bare layer at 40 N, line 1 mm: 1 layers, to radius 21.1 of 31.5; core  1.9 MPa outside, hoop at the bore  6.6 MPa; bore gets smaller by 0.03 (PLA) or 0.01 mm (PPA-CF) [... omitted end of long line]
+docs/review/attack_launcher/by_hand/out_drum.txt:30:  40 N over 2 N, mu 0.050: pushes 0.52 N/mm, rubbing holds 0.10: bites, unless the turns beside it stand rim to rim without a gap
+docs/review/attack_launcher/by_hand/out_drum.txt:31:  40 N over 2 N, mu 0.085: pushes 0.52 N/mm, rubbing holds 0.17: bites, unless the turns beside it stand rim to rim without a gap
+docs/review/attack_launcher/by_hand/out_drum.txt:32:  40 N over 2 N, mu 0.150: pushes 0.52 N/mm, rubbing holds 0.30: bites, unless the turns beside it stand rim to rim without a gap
+docs/review/attack_launcher/by_hand/out_drum.txt:4:9 m: 6.8 m wound with 5 N, 2.2 m pulled in with 40 N on top, line 1 mm: 7 layers, to radius 27.0 of 31.5; core  3.4 MPa outside, hoop at the bore 12.2 MPa; bore gets smal [... omitted end of long line]
+docs/review/attack_launcher/by_hand/out_drum.txt:5:9 m, everything pulled in with 40 N, line 1 mm: 7 layers, to radius 27.0 of 31.5; core 12.2 MPa outside, hoop at the bore 43.4 MPa; bore gets smaller by 0.21 (PLA) or 0.1 [... omitted end of long line]
+docs/review/attack_launcher/by_hand/out_drum.txt:7:one bare layer at 40 N, line 1.25 mm: 2 layers, to radius 21.6 of 31.5; core  1.8 MPa outside, hoop at the bore  6.5 MPa; bore gets smaller by 0.03 (PLA) or 0.01 mm (PPA- [... omitted end of long line]
+docs/review/attack_launcher/by_hand/out_drum.txt:9:9 m: 6.8 m wound with 5 N, 2.2 m pulled in with 40 N on top, line 1.25 mm: 8 layers, to radius 30.2 of 31.5; core  3.0 MPa outside, hoop at the bore 10.7 MPa; bore gets s [... omitted end of long line]
+docs/review/attack_launcher/evidence/out/plate_heat.txt:1:40 N cool    3.5 min: motor + 13; plate where the cover touches + 0.0 now, + 1.9 at most in the hour after; hole's wall + 20 by 0.47 W of rubbing, 3 mm deeper + 10
+docs/review/attack_launcher/evidence/out/plate_heat.txt:2:40 N cool   10.0 min: motor + 32; plate where the cover touches + 0.5 now, + 5.3 at most in the hour after; hole's wall + 31 by 0.47 W of rubbing, 3 mm deeper + 20
+docs/review/attack_launcher/evidence/out/plate_heat.txt:3:40 N middle  3.5 min: motor + 17; plate where the cover touches + 0.0 now, + 4.3 at most in the hour after; hole's wall + 22 by 0.58 W of rubbing, 3 mm deeper + 11
+docs/review/attack_launcher/evidence/out/plate_heat.txt:4:40 N middle 10.0 min: motor + 43; plate where the cover touches + 2.1 now, +12.1 at most in the hour after; hole's wall + 35 by 0.58 W of rubbing, 3 mm deeper + 23
+docs/review/attack_launcher/evidence/out/plate_heat.txt:5:40 N warm    3.5 min: motor + 24; plate where the cover touches + 0.4 now, + 9.8 at most in the hour after; hole's wall + 33 by 0.97 W of rubbing, 3 mm deeper + 18
+docs/review/attack_launcher/evidence/out/plate_heat.txt:6:40 N warm   10.0 min: motor + 62; plate where the cover touches + 8.5 now, +27.9 at most in the hour after; hole's wall + 52 by 0.97 W of rubbing, 3 mm deeper + 35
+docs/review/attack_light/ATTACK.md:74:- **More than 40 N by hand?** No. Draw 25 N (34), plus rubbing in the slot (not measured), crank 11 N, cord of a loaded hook 6 to 12 N.
+docs/review/attack_winch/ATTACK_WINCH.md:24:| **P2** | nothing held the crank on without its screw | **a springy tongue on the crank, 2.2 mm thick, 12 mm tall, clicks into a groove round the shaft.** It holds by sh [... omitted end of long line]
+docs/review/dart11/DRY_WET_HOT.md:5:**Answer: yes, since the drill's socket was made stronger the same evening ([SOCKET](../../../kedge/round11/socket/SOCKET.md)). Dry, damp or 50 degrees warm every place k [... omitted end of long line]
+docs/review/dart11/DRY_WET_HOT.md:7:"Times" = how many times stronger the plastic is than it must be. Rope 40 N (4 kg), **both drills hold**.
+docs/review/dart11/dry_wet_hot.py:11:# place: (along or across, lowest and highest stress at 40 N, both drills hold; None: the drawing does not load it that way)
+docs/review/dart11/dry_wet_hot.py:23:    print("| At 40 N of rope, both drills hold | Presses or pulls, MPa | " + " | ".join(s[0].upper() + s[1:] for s in LEFT) + " |\n|" + "---|" * (len(LEFT) + 2))
+docs/review/dart11/dry_wet_hot.py:30:    print("badly dried roll, 12 MPa (GUESSED), at 40 N: socket {:.1f} to {:.1f}, bar {:.1f} to {:.1f} times".format(12 / 10, 12 / 8, *(12 / x for x in PLACES["Bar in the  [... omitted end of long line]
+docs/review/dart11/dry_wet_hot.py:31:    print("one drill alone, 11 to 14 MPa at 40 N: " + ", ".join("{} {:.1f} to {:.1f}".format(s, strength("across", s)[0] / 14, strength("across", s)[1] / 11) for s in LEF [... omitted end of long line]
+docs/review/dart11/dry_wet_hot.py:3:Loads: kedge/phys39/calc37.json (75 N of rope, scaled) and kedge/round11/socket/SOCKET.md (the drill's socket at 40 N, stronger shape of 24 December). Strengths: the shee [... omitted end of long line]
+docs/review/firmware_base.md:236:| Pull with a right current reading, 10 to 40 N, soft and stiff lines (`t7`) | 48 tows | at most 0.8 N over the order; `retrieve` against a jammed dart 24.7 N at most (or [... omitted end of long line]
+docs/review/launcher_weight.md:176:- The hand cranked launcher without its motor side is the light one: 2.9 kg now, 2.3 kg after A. Bare it hops 30 mm and slides 70 mm with 3 springs. With the sheet's 2, 4 [... omitted end of long line]
+docs/review/launcher_weight.md:208:Free and first: **weigh the wiper motor and the bearings.** The guess is open by 0.2 to 0.4 kg, more than all of B.
+docs/review/page_check/BIG_GUIDE.md:24:- 79 (against 94, 95) | Pull allowed when the dart is close: 40 N from 2.3 m, or 40 N only inside 1.9 m as the limit; two springs 25, 27 or 30 N. | fairly sure | One smal [... omitted end of long line]
+docs/review/page_check/NEXT_VERSION.md:13:- who_gets_stuck/what_would_help/START_AGAIN.pdf p2 against SAND_DAY p1 and WHEEL_TEST p2 | 5 kg, dug to the axles, wheels dead: 64 N (about 6.5 kg); the sand sheets say  [... omitted end of long line]
+docs/review/second_sums.md:111:So 40 N is not allowed at any distance the machine can throw with two springs. With three springs the old limits are right (20.2 N). **Correction:** put the measured rest [... omitted end of long line]
+docs/review/second_sums.md:126:| `base/physics/common.py:123` | The spring's strength is that of piano wire (2100 MPa). Shops say hard drawn wire (about 1650) | use 1650; the hook is then at its limit  [... omitted end of long line]
+docs/review/second_sums/d_machine.py:110:print("draw %.2f, gentle %.2f, tow 2.2 m at 40 N %.2f, wind home 6 m %.2f: together %.2f Wh (range %.1f to %.1f)" % (draw[3], gentle, tow, wind, one, .7 * one, 1.7 * one) [... omitted end of long line]
+docs/review/second_sums/d_out.txt:16:2 minutes at 40 N: 2.8 kJ of heat, whole motor (1.28 kg, 460 J/kg K) +5 K, winding and core alone (0.3 kg) at most +11 K
+docs/review/second_sums/d_out.txt:28:  10 kg: tips at 40 N (line 60 / 50 cm high: 37 / 44) | 30 deg slope: tips at 58, needs 92 firm (0.1), 106 (0.2), 119 loose (0.3) | level, stuck: 0.3: 47, 0.6: 94, 1.0: 1 [... omitted end of long line]
+docs/review/second_sums/d_out.txt:32:draw 0.40, gentle 0.22, tow 2.2 m at 40 N 0.47, wind home 6 m 0.54: together 1.63 Wh (range 1.1 to 2.8)
+docs/rover/LOW_ROPE.md:12:2. **By hand into a low hook: no.** The rope would bend by 144 degrees round the nose and by 108 at the hook. Of 40 N from the winch only 13 to 21 N arrive at the dart (f [... omitted end of long line]
+docs/rover/LOW_ROPE.md:14:4. **With rollers beside the nose: possible, not better.** An arm on the rail with one roller, another roller low in front: no push on the sled, little friction. But it h [... omitted end of long line]
+docs/rover/LOW_ROPE.md:20:| Rover, 30 cm between axles | tips now | allowed now | tips with sticks | allowed with sticks | both shoes carry at 40 N |
+docs/rover/LOW_ROPE.md:23:| 5 kg | 27 N | 18 N | 69 N | 40 N | 36 N |
+docs/rover/LOW_ROPE.md:24:| 10 kg | 40 N | 27 N | 101 N | 40 N | 0, it doesn't tip |
+docs/rover/LOW_ROPE.md:26:Allowed is two thirds of the tipping pull, never over 40 N. Level ground, dart 4 m away. How much the dart itself holds is another question: 38 N in settled soil, 6 N in  [... omitted end of long line]
+docs/rover/LOW_ROPE.md:38:- One 22 mm stick could take the whole load: 6 N/mm² in the wood at 40 N, pine breaks at about 40.
+docs/rover/LOW_ROPE.md:5:**Answer: leave the rope where it is. Put two sticks under the rover, each with a flat shoe on its end.** A 5 kg rover (30 cm between its axles) then tips at 69 N, not at [... omitted end of long line]
+docs/rover/MOUNTING_SHEET.html:71:<p style="margin-top:3px"><b>Still tips too early?</b> Tie two wooden sticks under the rover, left and right, at least 10 cm beside the rope. Let them reach 20 cm ahead o [... omitted end of long line]
+docs/rover/ROVER_FIT.md:10:| Does the winch throw it over? | **Yes, it can.** The rope pulls 55 cm above the ground. A 5 kg rover with 30 cm wheel base tips forward at about 27 N. The program's lim [... omitted end of long line]
+docs/rover/ROVER_FIT.md:227:| Pull 2.2 m at 15 / 27 / 40 N | 41 / 45 / 49 s | 0.31 / 0.44 / 0.60 Wh | 2.4 / 3.1 / 3.8 A |
+docs/rover/ROVER_FIT.md:243:| Way with 40 N | 0 | 0 | 2.6 m |
+docs/rover/sums/low_rope.py:79:    # 40 N and 50 N, 5 kg, all of it on ONE stick 22 x 22 mm, 300 mm from its last knot: bending in the wood (pine breaks at about 40 N/mm2 along the grain)
+docs/rover/sums/low_rope_draw.py:49:b += arrow(300, z(-176), 470, z(-199), RED, 6) + t(300, 95, f"of 40 N from the winch|only {n(f1['at_the_dart_of_40_hook'])} to {n(f2['at_the_dart_of_40_hook'])} N arrive: [... omitted end of long line]
+docs/rover/sums/low_rope_draw.py:57:c += rope([(-216, -30), (291, 208), (690, 208 - 399 * 0.132)]) + arrow(390, z(208 - 99 * .132), 560, z(208 - 269 * .132), RED, 10) + t(360, -240, "40 N, and it stands.|Ti [... omitted end of long line]
+docs/rover/sums/pull.py:88:    print("\nT6 total weight that 40 N / 50 N moves (kg), level and slopes, drag 0.1 0.2 0.4")
+docs/rover/sums/sheet.py:84:<p style="margin-top:3px"><b>Still tips too early?</b> Tie two wooden sticks under the rover, left and right, at least 10 cm beside the rope. Let them reach 20 cm ahead o [... omitted end of long line]
+docs/safety/HAZARD_ANALYSIS.md:65:| Pull | the anchor lets go without warning, dart and rope fly back. It can happen at ANY pull: calculated 20 to 60 N in settled moist loam only if the drills get in (ope [... omitted end of long line]
+docs/safety/READER_24_DEC.md:29:| 17 | Rope pull on the plastic dart, 4 kg, indoors. `SECOND_EVENING` p2 row 15 | The rope post breaks and a splinter flies at the person who pulls | medium (it is the qu [... omitted end of long line]
+docs/safety/READER_24_DEC.md:56:Not on the card: the 4 kg rope pull of `SECOND_EVENING` and the 4.5 kg push of `NAIL_TEST`. They do not contradict anything, but the card is the paper on the wall.
+docs/safety/RISK_ASSESSMENT.md:20:| **Tight rope** | The anchor lets go at any pull, without warning: dart and rope fly back, a rover on a slope rolls down. Rope cuts a hand | 4 x 3 = 12 HIGH | Pull limit [... omitted end of long line]
+docs/safety/SMALL_TESTS_CARD.md:26:| Garden, the two fork screws | **1.5 kg**, with steel rods **4 kg** | the same |
+docs/safety/THE_25_FACTS.md:20:| 14 | Dart, drills in the ground | stop at 4 kg, also the strong black one | T2_pull_out.md | none found |  |
+docs/safety/THE_25_FACTS.md:21:| 15 | Winch | its program stops at 40 N, never over 50 N | DART_PULLTEST.md | none found |  |
+docs/safety/THE_25_FACTS.md:22:| 16 | Scoop in the sand | the one scoop: stop at 7 kg. The smaller one (104 g with its coins): never over 4 kg | TEST_SHEET.pdf, USE_THE_SCOOP.pdf, THIN_FOLDER.pdf | non [... omitted end of long line]
+docs/safety/facts_25.py:39:    ("Dart, drills in the ground", "stop at 4 kg, also the strong black one", [("testkit/protocols/T2_pull_out.md", r"4 kg on PLA, 4 kg on the strong dart\. Never more")] [... omitted end of long line]
+docs/safety/facts_25.py:40:    ("Winch", "its program stops at 40 N, never over 50 N", [(PULL, r"only its program stops it, at 40 N, never over 50 N")], r"program stops it, at (?!40 N)\d+ N"),
+docs/safety/facts_25.py:41:    ("Scoop in the sand", "the one scoop: stop at 7 kg. The smaller one (104 g with its coins): never over 4 kg", [(SCOOP, r"Stop at 7 kg"), (N + "use_the_scoop/USE_THE_S [... omitted end of long line]
+docs/test_runs/2026-12-23_run1.log:564:  ok   2 spring(s), 4 kg on the deck: crank push 28 N needs 0.2 kg (over the top 5.7); hops (mm) rear right 2.7, rear left 2.0, front right 0.7, front left 0.3; slides 9. [... omitted end of long line]
+docs/test_runs/2026-12-24_dart_round11.md:103:**Why:** at 40 N of rope one drill alone put 27 to 37 MPa between the layers of its thin sleeve. Good black layers hold about 30.
+docs/test_runs/2026-12-24_dart_round11.md:40:- One file for both plastics. **Black PPA-CF for everything that pulls. PLA only for dry tries and up to 40 N (4 kg).**
+docs/test_runs/2026-12-24_dart_round11.md:49:Rope test 80 N instead of 150 N, with the reason (150 N gives up to 24 MPa where 20 is allowed). *Corrected on 24 December: here stood "the winch stalls at about 75 N". T [... omitted end of long line]
+docs/test_runs/FORCE_LIMITS.md:13:| Launcher: pull limit if none is sent (`reel`, `tow`) | 40 | 4.1 | `config.h` `limitN` (`params` `TENSION_TOW_LIMIT_N`) |
+docs/test_runs/FORCE_LIMITS.md:19:| Rover: tow limit (page: 1 to 40) | 40 | 4.1 | `mission.py` `tow_limit_n`, `pull_ceiling_n` |
+docs/test_runs/FORCE_LIMITS.md:50:| The hardest pull, 4 kg (40 N) | **yes**, since the decision of 24 December |
+docs/test_runs/FORCE_LIMITS.md:52:**What changed in the rover program.** The page and `--tow-limit` take 40 N at most, and say why. No pull of the rover goes
+docs/test_runs/FORCE_LIMITS.md:57:pull may be more than 40 N.
+docs/test_runs/FORCE_LIMITS.md:6:**Decided on 24 December: one limit, 4 kg (40 N), for as long as the dart's drills are in the ground.** The rover program now
+docs/test_runs/HARD_GROUND.md:138:- **Does the rover pull?** Yes, if the student chooses to. Up to 40 N when only `tail_up` is shown. 5 N at most when the arms stopped early.
+docs/test_runs/HARD_GROUND.md:195:### 4. "Tow anyway" leads to a 40 N tow on an anchor that is not in
+docs/test_runs/HARD_GROUND.md:198:less than 15 N, the check usually catches it (see finding 5). If it holds 20 N, the check passes, the tow command goes to 40 N, the dart is dragged along,
+docs/test_runs/HARD_GROUND.md:254:| `d_half_spin` | 20 N | Tow anyway. 40 N command, dragged to 0.5 m, asked, DONE |
+docs/test_runs/HARD_GROUND.md:55:| `d_half_spin` | 40 N command, dragged, DONE | not_sure, 5 N on a tight line, DONE |
+firmware/base/CALIBRATION.md:83:7. Check, again from a loose line: `{"id":9,"cmd":"tow","max_n":20}`. The scale should show 1.6 to 2.4 kg. If not: steps 4 to 6 once more.
+firmware/base/PROTOCOL.md:125:  (by `line_m`, about 0.3 m of the line lies inside the launcher): 11 N with `line_m` unknown, 13 N at 0.5 m, 23 N at 1 m, 31 N at 1.5 m, 40 N from 2.3 m, 50 N from 3.9 m [... omitted end of long line]
+firmware/base/grappstar_base/config.h:129:  float limitN = P_D51_TENSION_TOW_LIMIT_N;    // default max_n for reel and tow
+firmware/base/grappstar_base/config.h:130:  float limitMaxN = P_D51_TENSION_TOW_LIMIT_MAX_N;   // absolute cap at the dart (BAD_ARG above)
+firmware/base/grappstar_base/params_gen.h:85:#define P_D51_TENSION_TOW_LIMIT_N 40.0f
+firmware/base/grappstar_base/params_gen.h:86:#define P_D51_TENSION_TOW_LIMIT_MAX_N 50.0f
+firmware/base/test/test_base.cpp:669:  char m[80]; snprintf(m, sizeof m, "a tow at 40 N then pulls 34 to 50 N (%.1f to %.1f)", lo, hi);
+firmware/base/test/test_base.cpp:756:  CHECK(S.peakTension < 40 * 1.15 && S.tension() > 28, "plant: within 15 percent of the 40 N limit, and close to it");
+firmware/base/test/test_base.cpp:783:  printf("    stiff 5.6 kN/m line: peak %.1f N for a 40 N limit\n", S.peakTension);
+firmware/base/test/test_base.cpp:800:// (params tension.tow_cap_m: 40 N and 50 N only beyond the two distances there)
+firmware/base/test/test_base.cpp:809:    printf("    cap: %.1f N at line 0.5 m, %.1f at the 40 N point, %.1f at the 50 N point, %.1f at 6 m\n", c05, c40, c50, c6);
+firmware/base/test/test_base.cpp:810:    CHECK(fabs(capAt(m40) - 40) < 1.5 && fabs(capAt(m50) - 50) < 1.5, "40 N at tow_cap_m n40, 50 N at n50 (plus the line inside the base; those distances are rounded)");
+firmware/dart/kedge_dart/kedge_dart.ino:339:if(j.phase==='ANCHORED')return j.arms_on_stops&&j.ground==='in'?'Arms are down. Nobody by the rope, then pull gently and watch. 4 kg (40 N) at most.':j.ground==='not_in'? [... omitted end of long line]
+jetson/README.md:358:`rover_cam`, `dart_cam`, `fourcc`, `rover_fourcc`, `rover_size`, `dart_size`, `tow_limit`, `tip_pull_n` (tipping test, section 9; 0 = not tested), `range_m` (measured lan [... omitted end of long line]
+jetson/README.md:552:- **Tow limit** at the dart: 4 kg (40 N) at most, the same as the hand pull. More (50 N) only after the drills are proven:
+jetson/README.md:647:      tips onto its nose before 40 N. No program notices that: the pull falls while the rover tips. Enter the lowest scale reading (not
+jetson/README.md:656:      (`settings.json` key `tow_limit`, or `serve --tow-limit <N>`, or the page's "Tow limit N at the dart" field).
+jetson/README.md:657:      The default 40 N is only a start.
+jetson/REPORT.md:44:`dart_video_latency_s` 0.06, `dart_hfov_deg` 135, `imu_axes`, `deck_height`, `tow_limit` 40 N (use what the dart really held by hand, minus
+jetson/docs/CODE_GUIDE.md:149:| `set` {key, val} | page settings: `tow_limit_n`, `tip_pull_n`, `check_n`, `retrieve_limit_n`, `range_m`, `drag_in` |
+jetson/docs/JETSON_SETUP.md:342:| `tow_limit` | 40 | pull limit at the dart, N (1 to 50) |
+jetson/grappstar/app.py:318:            "config": {"tow_limit_n": self.cfg.mission.tow_limit_n, "range_m": self.cfg.mission.range_m,
+jetson/grappstar/app.py:320:                       "pull_max_n": min(self.cfg.mission.tow_limit_n, tip_cap_n(self.cfg.mission), pull_ceiling_n(self.cfg.mission)),
+jetson/grappstar/app.py:615:        """Mission settings from the page only (review r2_H #1): tow_limit_n (max 40 N = 4 kg at the dart, 50 with the
+jetson/grappstar/app.py:619:        limits = {"tow_limit_n": (1, top), "check_n": (1, top), "retrieve_limit_n": (1, top), "range_m": (0, 12),
+jetson/grappstar/app.py:631:        if self._busy() and key not in ("tow_limit_n", "tip_pull_n"):
+jetson/grappstar/app.py:639:                        ": 4 kg (40 N) is the most the dart's drills are asked to hold" if limits[key][1] == DART_MAX_N else "")}
+jetson/grappstar/cli.py:128:    if not 1.0 <= a.tow_limit <= 50.0:
+jetson/grappstar/cli.py:129:        print(f"--tow-limit {a.tow_limit}: must be 1 to 50 N (pull at the dart; the base refuses more)")
+jetson/grappstar/cli.py:139:        print(f'--drills-proven {a.drills_proven!r}: must be the day and the kilos held, like "2027-01-10 5.2" (4 kg or more)')
+jetson/grappstar/cli.py:142:    cfg.mission.tow_limit_n = min(a.tow_limit, pull_ceiling_n(cfg.mission))
+jetson/grappstar/cli.py:143:    if cfg.mission.tow_limit_n < a.tow_limit:
+jetson/grappstar/cli.py:144:        print(f"tow limit {a.tow_limit:g} N: 4 kg (40 N) is the most until the drills are proven (--drills-proven). Using {cfg.mission.tow_limit_n:g} N.")
+jetson/grappstar/cli.py:570:    s.add_argument("--tow-limit", type=float, default=40.0, help="tow tension limit, N: 40 (4 kg) at most")
+jetson/grappstar/cli.py:67:    "tow_limit": (_between(1, 50), "1 to 40 (N), 50 with drills_proven"),
+jetson/grappstar/comms/base.py:60:TOW_LIMIT_MAX_N = 50.0  # most a tow may pull at the dart (the firmware caps it lower with the dart close)
+jetson/grappstar/comms/mock_base.py:123:LIMIT_N = _p("P_D51_TENSION_TOW_LIMIT_N", 40.0)
+jetson/grappstar/comms/mock_base.py:124:LIMIT_MAX_N = _p("P_D51_TENSION_TOW_LIMIT_MAX_N", 50.0)
+jetson/grappstar/mission.py:1690:        """max_n for a pull: the wanted tension, at most pull_ceiling_n (40 N = 4 kg), at most what the rover stands without tipping (tip_cap_n),
+jetson/grappstar/mission.py:1724:            r = hook(self, self.tow_max_n(self.cfg.tow_limit_n)) if hook else "go"
+jetson/grappstar/mission.py:1735:            n_tow = self.tow_max_n(self.cfg.tow_limit_n)
+jetson/grappstar/mission.py:277:DART_MAX_N = 40.0          # "4 kg (40 N)": the hand pull of the papers. The one limit while the dart's drills are in the ground
+jetson/grappstar/mission.py:293:    """The most any pull on an anchored dart may be. 40 N; with the drills proven, the measured pull, 50 N at most."""
+jetson/grappstar/mission.py:303:    tow_limit_n: float = 40.0       # tension at the dart, at most pull_ceiling_n: 40 N = 4 kg
+jetson/grappstar/ui/static/app.js:249:  $("cfg-info").textContent = "Now: the line pulls with " + fmt(cfg.pull_max_n) + " N at most (tow limit " + fmt(cfg.tow_limit_n) + " N), the shot lands about " + num(cfg [... omitted end of long line]
+jetson/grappstar/ui/static/index.html:89:      <label>Tow limit N at the dart (4 kg = 40 N is the most: the dart's drills) <input id="in-tow" type="number" inputmode="decimal" min="1" max="40" step="1" data-key= [... omitted end of long line]
+jetson/grappstar/ui/static/index.html:90:      <button data-set="tow_limit_n">Set tow limit</button>
+jetson/tests/test_app_sim.py:49:    assert not app.action("set", {"key": "tow_limit_n", "val": 500})["ok"]
+jetson/tests/test_app_sim.py:50:    assert app.action("set", {"key": "tow_limit_n", "val": 35})["ok"]
+jetson/tests/test_app_unit.py:73:    assert a.act_set("tow_limit_n", 20)["ok"]
+jetson/tests/test_app_unit.py:78:    """One limit at the dart, 4 kg (40 N); 50 N only with the drills proven."""
+jetson/tests/test_app_unit.py:81:            tow_limit_n = 40.0
+jetson/tests/test_app_unit.py:86:    assert a.act_set("tow_limit_n", 40)["ok"] and a.cfg.mission.tow_limit_n == 40.0
+jetson/tests/test_app_unit.py:87:    r = a.act_set("tow_limit_n", 41)
+jetson/tests/test_app_unit.py:88:    assert not r["ok"] and "1 to 40" in r["msg"] and "4 kg (40 N)" in r["msg"]
+jetson/tests/test_app_unit.py:91:    assert a.act_set("tow_limit_n", 50)["ok"] and not a.act_set("tow_limit_n", 51)["ok"]
+jetson/tests/test_arms_halfway.py:80:            mission.cfg.tow_limit_n = 50.0           # the page allows this during a mission
+jetson/tests/test_cli.py:46:    p.write_text(_j.dumps({"imu_axes": "y,-x,z", "tow_limit": 25, "range-m": 5.5, "drag": 0.25}))
+jetson/tests/test_cli.py:52:    assert seen["tow_limit"] == 30.0          # the command line wins
+jetson/tests/test_cli.py:92:    assert ex["tow_limit"] == seen["tow_limit"] == MissionConfig().tow_limit_n
+jetson/tests/test_comms_base.py:17:    tel_carriage_home, TOW_LIMIT_MAX_N, STATES, PHASES, FAULTS, ERRORS, EVENTS, BASE_FW, DART_FW, base_fw_text, fw_age
+jetson/tests/test_comms_base.py:352:    assert err_of(c.tow, max_n=TOW_LIMIT_MAX_N + 1) == "BAD_ARG"   # tow cap at the dart (D51.md section 8)
+jetson/tests/test_comms_base.py:379:    tow or reel in is capped by the line out (three springs: 40 N only from about 2.3 m, 50 N from about 3.8 m; two hold two thirds of that)."""
+jetson/tests/test_mission.py:412:    assert m.tow_max_n(40) == 40 and m.tow_max_n(60) == 40       # one limit, 4 kg, while the drills are in the ground
+jetson/tests/test_review6_findings.py:414:    {"rover_size": "big"}, {"tow_limit": None}, {"dart_size": 720}, {"imu_axes": "y,x,z"}, {"deck_height": 15},
+jetson/tests/test_review6_findings.py:443:    assert cfg.mission.tow_limit_n == 40.0 and cfg.mission.range_m == 0.0 and cfg.deck_height_m == 0.15
+jetson/tests/test_review6_findings.py:451:    f.write_text('{"tow_limit": 25,}')                                # a comma too many
+jetson/tests/test_rover_tips.py:45:    c = MissionConfig(tip_pull_n=tip, tow_limit_n=limit)
+jetson/tests/test_rover_tips.py:46:    assert min(c.tow_limit_n, tip_cap_n(c)) == cap
+jetson/tests/test_rover_tips.py:70:def test_a_firm_rover_pulls_with_the_tow_limit(make):
+jetson/tests/test_ui_page.py:165:def test_tow_limit_is_4_kg():
+jetson/tests/test_ui_page.py:166:    """One limit at the dart while the drills are in the ground: 4 kg (40 N)."""
+jetson/tests/test_ui_page.py:167:    m = re.search(r'<label>([^<]*)<input[^>]*data-key="tow_limit_n"[^>]*>', HTML)
+jetson/tests/test_ui_page.py:168:    assert m and "40 N" in m.group(1) and "4 kg" in m.group(1)
+jetson/tests/test_ui_page.py:60:    assert keys == set(re.findall(r'data-key="([a-z_]+)"', HTML)) == {"tow_limit_n", "tip_pull_n", "range_m"}
+jetson/tests/test_ui_page.py:63:        r = app.act_set(key=k, val=12.0 if k == "tow_limit_n" else 5.5)
+jetson/tests/test_ui_page.py:65:    assert app.cfg.mission.tow_limit_n == 12.0 and app.cfg.mission.range_m == 5.5
+jetson/tests/test_ui_page.py:67:    assert not app.act_set(key="tow_limit_n", val=500)["ok"]
+jetson/tests/test_ui_page.py:81:    for field in ("results", "target", "config", "cams", "mission", "log", "tow_limit_n", "range_m", "drag_in", "expected_m",
+jetson/tests/test_xcheck_findings.py:53:    assert LIMIT_MAX_N == TOW_LIMIT_MAX_N == 50     # the tow cap at the dart (D51.md section 8; the client checks it too)
+jetson/tests/test_xcheck_findings.py:54:    assert c.get("limit_n")["val"] == LIMIT_N and err_of(c.set, "limit_n", TOW_LIMIT_MAX_N + 1) == "OUT_OF_RANGE"
+jetson/tests/test_xcheck_findings.py:9:from grappstar.comms.base import BASE_FW, BaseError, TOW_LIMIT_MAX_N
+jetson_smart/SCREWS.md:56:- **Calculated by the machine's designer, corrected 24 December:** set by a 3 kg rover the screw holds in 23 of 100 settled soils, 56 dug beds, 94 damp sands. Pressed by  [... omitted end of long line]
+jetson_smart/SMART_ROVER.md:59:- Never over the present limits: 40 N, two thirds of the tipping test, and **15 N when no tipping test was done**.
+jetson_smart/smart_rover/pull.py:104:        self.top = min(cfg.tow_limit_n, cfg.hard_limit_n, program_cap_n if program_cap_n is not None else 1e9)
+jetson_smart/smart_rover/pull.py:53:    tow_limit_n: float = 40.0        # the program's limits (jetson/grappstar/mission.py, NUMBERS)
+jetson_smart/smart_rover/sim/compare.py:6:40 N, or two thirds of the tipping test, or 15 N when the test was not done. It stops when the dart says it moves, or when a person
+jetson_smart/smart_rover/sim/screws.py:24:    good_hand: float = .89               # the same when a person presses with 4 kg: all the way in 89 of 100, then it holds (holds.txt)
+jetson_smart/smart_rover/sim/which_wheel.py:5:   First version (morning of 24 December): ten wheels, a root in place of ln, one weight wrong (4 kg, it was 6). Corrected after an attack by another
+kedge/CLAUDE.md:172:- DRILL SOCKET, evening of 24 Dec (`round11/socket/SOCKET.md`): the sleeve broke across its layers where the end of the arm's neck pressed from inside (27 to 37 MPa, one  [... omitted end of long line]
+kedge/CLAUDE.md:177:- DRILLS: 0.35 x 0.7 bevel inside the mouth; LW_RB is a fixed number now (7.45), so the drill's file does not depend on FIT run. The ring over the lock wire's groove STAY [... omitted end of long line]
+kedge/CLAUDE.md:221:luggage scale pull test 40 N on a PLA frame, 150 N on PPA-CF. The line never touches the cover (1.11 clear), which carries no tow. Tail
+kedge/DART_PHYSICS34.md:3:Geometry and masses: out34 as committed on 9 Nov (249.4 g, folded CG x 87.32, z -0.15; pitch / yaw inertia 3.38e-4 / 3.79e-4 kg m2
+kedge/DART_PULLTEST.md:104:| Soil | Pull | Peak (kg) | Peak (N = kg x 9.8) | What stopped it (slid / nose up / held 4 kg) | Auger depth before (mm) | Stick at 1.5 kg: sideways (mm), to which side | [... omitted end of long line]
+kedge/DART_PULLTEST.md:45:| Dry sand | 3 to 14 N | 0.3 to 1.4 kg |
+kedge/DART_PULLTEST.md:63:| Damp sand | 33 N (3.4 kg) | 9 to 63 N |
+kedge/DART_PULLTEST.md:72:- The line pull test at the end of run sheet section 9 done first (40 N on a PLA frame, 80 N on PPA-CF; not 150 N any more: that could start a crack you do not see, up to [... omitted end of long line]
+kedge/DART_PULLTEST.md:94:   Under 1 cm: go on. **Over 1 cm: only one drill holds, the one the tip moved away from. Do not pull harder,** write it down, new spot. One drill alone slips early, and  [... omitted end of long line]
+kedge/DART_PULLTEST.md:98:   - the scale reaches **4 kg (about 40 N), black or plastic dart**: stop there and write "held 4 kg". That is all the winch's program ever pulls. Above it nobody has tri [... omitted end of long line]
+kedge/DART_V31_NOTES.md:72:  the 40 N first-tow advice drags it. (2026-11-07 dart-physics)
+kedge/V36_TEST_NOTES.md:42:    -> v37 round 4b: threading made easy: the first time with the tail cover off, a paperclip bent round the coupon's post into a half ring, the line taped along its outs [... omitted end of long line]
+kedge/V37_PROGRESS.md:522:    mouths and the window), so the run sheet has a luggage scale pull test: 40 N at most on a PLA test frame, 150 N on PPA-CF.
+kedge/afterprint37.py:113:     ("p", "**Easy to break:** the lid's two thin tongues, the thin tongues at the ends of the trays (never pull a tray by them), the points of the drills, the long lips  [... omitted end of long line]
+kedge/buildsheet37.py:273:       "Then tie the rope to itself close behind the dart, with a loop knot that does not slip (a bowline). On the test dart pull no more than 4 kg." + (" **The black dar [... omitted end of long line]
+kedge/calc37.py:137:             "window): run sheet section 9 has a luggage scale pull test, 40 N on a PLA test frame, 150 N on PPA-CF")
+kedge/dart_anchor.py:38:TOW_CAP_N = 55.0             # base/spec REEL tow_limit_max_n (at the dart)
+kedge/filepics37.py:39:        ABOUT["E_PLA_augers"] = ("The two new drills, only for the new body. One file for both plastics: <b>black PPA-CF for everything that pulls</b>, PLA only to try th [... omitted end of long line]
+kedge/fw/kedge_dart/kedge_dart.ino:339:if(j.phase==='ANCHORED')return j.arms_on_stops&&j.ground==='in'?'Arms are down. Nobody by the rope, then pull gently and watch. 4 kg (40 N) at most.':j.ground==='not_in'? [... omitted end of long line]
+kedge/out30.phys.log:278:  "note": "worm N20s of this size are typically rated 1-4 kg.cm; the swing is light. Planting the foot is done by spinning the foot auger WHILE the kick drives 180 -> sto [... omitted end of long line]
+kedge/out39.calc.log:168:  "note": "no free way to stiffen it (a lower tunnel moves the line, a higher block meets deck 1, a thicker post moves the mouths and the window): run sheet section 9 has [... omitted end of long line]
+kedge/report.py:106:      p(f"Kick: the leg family weighs {k['leg_mass_g']} g with its centre {k['cg_radius_mm']} mm from the pivot, so gravity asks at most {k['max_gravity_torque_kgcm']} kg [... omitted end of long line]
+kedge/reports/make_findings_report.py:1266:        ["Soil pull test", "DART_PULLTEST.md part B: pull in 5 N steps, 10 s holds, peg at the tail, log force and movement", f"The loam cohesion (Table {tno('coh')} row) [... omitted end of long line]
+kedge/reports/make_findings_report.py:942:                   f"above the {AN['33']['assumptions']['tow_cap_N']:.0f} N cap. The old 40 N first tow would drag a loam anchor of the "
+kedge/review/V35_REVIEW.md:118:0.21 N m stall; fixed arrival paths max 2.37; named poses 2.27. Leg worm: 1.40 N m loam, 1.66 poses (not in the
+kedge/review/V35_REVIEW.md:59:  wet-slick ground v35 drops to about the base's 40 N default tow limit.
+kedge/round10/checks/drill_drive.py:6:    # bending of the bare drill: the ground's reaction in the middle of the buried part, 40 N on one drill pair -> 20 N a drill, 75 N -> 37.5
+kedge/round10/checks/drill_drive.py:7:    for F,what in ((20,"40 N on the dart"),(37.5,"75 N on the dart (design pull)")):
+kedge/round10/checks/drill_strength.txt:10:   40 N on the dart                 at x 60: core 8.49, bending 286 N mm, plastic alone 4.8 MPa, with the steel shaft inside 2.3 MPa (layers of PLA hold about 15)
+kedge/round10/checks/drill_strength.txt:2:   40 N on the dart                 at x 47: core 9.47, bending 506 N mm, plastic alone 6.1 MPa, with the steel shaft inside 3.6 MPa (layers of PLA hold about 15)
+kedge/round10/checks/drill_strength.txt:3:   40 N on the dart                 at x 60: core 8.39, bending 246 N mm, plastic alone 4.3 MPa, with the steel shaft inside 2.0 MPa (layers of PLA hold about 15)
+kedge/round10/checks/drill_strength.txt:9:   40 N on the dart                 at x 47: core 9.48, bending 546 N mm, plastic alone 6.6 MPa, with the steel shaft inside 3.9 MPa (layers of PLA hold about 15)
+kedge/round11/ONE_DRILL_ALONE.md:16:5. During the rest of the pull up to 40 N: nose more than **15 degrees** higher than at `H0`, or leaning more than **6 degrees** sideways: ease off.
+kedge/round11/ONE_DRILL_ALONE.md:33:| 40 N | 2.8° | | 9 / |
+kedge/round11/ONE_DRILL_ALONE.md:52:- **A weak drill.** If one holds 40 percent of the other, nothing shows at 15 N (0 of 24). It shows only when it slips: at 40 N the nose goes up by about 26 degrees. That [... omitted end of long line]
+kedge/round11/ONE_DRILL_ALONE.md:9:**Why it matters:** at 40 N of rope one drill alone puts 11 to 14 MPa on its sleeve, limit 15 (`socket/SOCKET.md`, the stronger shape since 24 December; before it was 28  [... omitted end of long line]
+kedge/round11/WHICH_BLACK_DART.md:11:| Part | Black, g | Rope, 4 kg in the ground | Hard landing | Warm shed, 35 degrees | Plain? | When it breaks, whose hand is near? |
+kedge/round11/checks/PROOF_LOAD.md:11:| 4 kg | 11 to 13 | a badly dried roll (12 is a guess) breaks about here |
+kedge/round11/checks/PROOF_LOAD.md:12:| **5 kg** | **12 to 15** | **what one drill alone sees when the rope pulls with 40 N. Layers of 30 have 2 times that or more** |
+kedge/round11/checks/PROOF_LOAD.md:27:- **All four hold, no white line:** the layers of this drill carry what 40 N of rope can do, also with one drill alone. It does not say how much is left above that.
+kedge/round11/checks/SLEEVE_OWN.md:19:| 40 N | 28 | 10 | 47 |
+kedge/round11/checks/SLEEVE_OWN.md:46:At the program's rope limit of 40 N: 13 to 20 MPa with both, 28 to 38 MPa with one alone.
+kedge/round11/checks/SLEEVE_OWN.md:57:**No. "The drill's sleeve is the fuse, it costs 5 g" is an honest answer, as long as the rope stays at 40 N or less and people stand to the side, because the dart comes b [... omitted end of long line]
+kedge/round11/checks/WORDS_NOW_WRONG.md:13:| `kedge/CLAUDE.md` 174, `docs/test_runs/2026-12-24_dart_round11.md` 41 | PLA drills up to 40 N; a thicker ring helps little | PLA reaches its 15 MPa at 31 to 44 N with b [... omitted end of long line]
+kedge/round11/checks/WORDS_NOW_WRONG.md:8:| same line | 2 kg is a 40 N pull, 3.8 kg a 75 N pull | the drill leans: 2 kg is 30 to 40 N of rope, 3.8 kg 57 to 75, with both drills |
+kedge/round11/checks/layers.txt:21:   the same, 40 N of rope, both drills, best case (8 MPa, SOCKET.md)                                               3.75    2.50    1.50 
+kedge/round11/checks/layers.txt:22:   the same, 40 N of rope, both drills, worst case (10 MPa)                                                        3.00    2.00    1.20 
+kedge/round11/checks/layers.txt:23:   the same, 40 N of rope, ONE drill alone, best case (11 MPa)                                                     2.73    1.82    1.09!
+kedge/round11/checks/layers.txt:24:   the same, 40 N of rope, ONE drill alone, worst case (14 MPa)                                                    2.14    1.43    0.86!
+kedge/round11/checks/ring_wall.txt:2:  0.61 mm            |  40 N     |  27.5              |  14.9
+kedge/round11/checks/ring_wall.txt:4:  0.75 mm            |  40 N     |  26.4              |  14.4
+kedge/round11/checks/ring_wall.txt:6:  0.85 mm            |  40 N     |  25.5              |  14.1
+kedge/round11/checks/ring_wall.txt:8:  0.90 mm            |  40 N     |  25.0              |  14.0
+kedge/round11/checks/which_black.txt:10:drill, sleeve, 4 kg, one alone, best                                 28.0 MPa of 15.0:  0.54 times   UNDER 1.5
+kedge/round11/checks/which_black.txt:15:round shaft, bending, 4 kg                                            3.2 MPa of 35.0: 10.97 times
+kedge/round11/checks/which_black.txt:16:hinge cap, bore pressed, 4 kg                                         4.2 MPa of 35.0:  8.36 times
+kedge/round11/checks/which_black.txt:1:body, rope's post, 4 kg                                               6.3 MPa of 15.0:  2.37 times
+kedge/round11/checks/which_black.txt:6:arm, horn, 4 kg, both drills                                         15.1 MPa of 35.0:  2.32 times
+kedge/round11/checks/which_black.txt:7:arm, horn, 4 kg, one drill alone                                     30.1 MPa of 35.0:  1.16 times   UNDER 1.5
+kedge/round11/checks/which_black.txt:8:drill, sleeve, 4 kg, both drills, best                               13.0 MPa of 15.0:  1.15 times   UNDER 1.5
+kedge/round11/checks/which_black.txt:9:drill, sleeve, 4 kg, both drills, worst                              20.0 MPa of 15.0:  0.75 times   UNDER 1.5
+kedge/round11/first_pull/make_card.py:23:<p>About 40 minutes, two people, one of them an adult. <b>Never more than 4 kg (40 N).</b> Nothing here was tried before: all numbers are calculated or simulated.</p>
+kedge/round11/first_pull/make_card.py:3:Numbers: stop 4 kg and stick 1 cm as in docs/build/test_same_numbers.py; loads in ../socket/SOCKET.md, stick in ../ONE_DRILL_ALONE.md. All calculated or simulated."""
+kedge/round11/first_pull/make_card.py:42:{row("4 kg", "The same. <b>Then rope slack: the end, also if it holds</b>")}</table>
+kedge/round11/first_pull/make_card.py:49:<p style="margin-top:1.5mm">{B} held 4 kg: write "at least 4" &nbsp; or let go at _____ kg: &nbsp;{B} slid {B} nose up {B} one drill {B} broke: ______ &nbsp; Tip moved {B [... omitted end of long line]
+kedge/round11/layers.py:12:for n, m in (("40 N of rope, both drills, best case (8 MPa, SOCKET.md)", 8.), ("40 N of rope, both drills, worst case (10 MPa)", 10.), ("40 N of rope, ONE drill alone, be [... omitted end of long line]
+kedge/round11/socket/SOCKET.md:10:**Hand sum.** One drill alone at 40 N of rope is pushed sideways with 40 to 52 N, 78 to 85 mm from the hinge. The drill's thin sleeve sits on the arm's round neck like a  [... omitted end of long line]
+kedge/round11/socket/SOCKET.md:11:- As a plain tube: 40 N x (78 - 26) mm = 2080 N mm, divided by 319 mm3 = 6.5 MPa. That would be nothing.
+kedge/round11/socket/SOCKET.md:22:## How strong is it now? (rope 40 N, layers 30 MPa)
+kedge/round11/socket/SOCKET.md:42:**The pull limit stays 4 kg, warm or damp 2 kg.** By this sum 4 kg would also do when it is only damp or only warm. We keep the 2 until somebody has measured the black la [... omitted end of long line]
+kedge/round11/socket/SOCKET.md:5:**Answer: yes, it works without a bigger case. One drill alone at 40 N of rope now has 2.1 to 2.7 times (before: 0.8 to 1.1). Both drills: 3 to 3.8 times, damp 2.4, at 50 [... omitted end of long line]
+kedge/round11/socket/SOCKET.md:71:5 kg at 78 mm put 12 MPa between the layers (15 if the drill is stiffer). That is what one drill alone sees at 40 N. Plain plastic drills stay at 2 kg. How: [PROOF_LOAD]( [... omitted end of long line]
+kedge/round11/socket/picture.py:29:    for row, (D, t) in enumerate(((OLD, "Before: thin sleeve, short neck. 40 N on one drill alone: 27 to 37 MPa between the layers"), (NEW, "Now: thicker sleeve, two long [... omitted end of long line]
+kedge/round11/socket/socket_fe.py:90:LOADS = ((20., 78.), (26.2, 85.), (40., 78.), (52.4, 78.), (52.4, 85.))                # both drills at 40 N of rope: 20 to 26 N each; one alone: 40 to 52
+kedge/round11/socket/socket_fe.txt:1:socket_fe.py, all cases, 24 December 2026, final shape. CALCULATED. Side force on one drill: 40 N of rope gives 20 to 26 N each when both hold, 40 to 52 N when one holds  [... omitted end of long line]
+kedge/round11/socket/socket_fe.txt:39:BUCKET TEST: 2, 3, 4, 5, 6 kg at 78 mm; the last line is both drills at 40 N of rope, worse case
+kedge/round11/socket/socket_fe.txt:48:BUCKET TEST: 2, 3, 4, 5, 6 kg at 78 mm; the last line is both drills at 40 N of rope, worse case
+kedge/round11/which_black.py:10:horn = g("arm horn root")["sigma_MPa"]; say("arm, horn, 4 kg, both drills", horn * R4, AL); say("arm, horn, 4 kg, one drill alone", 2 * horn * R4, AL)
+kedge/round11/which_black.py:11:for t, m in (("both drills, best", 8.), ("both drills, worst", 10.), ("one alone, best", 11.), ("one alone, worst", 14.)): say("drill, sleeve, 4 kg, " + t, m, AC)
+kedge/round11/which_black.py:14:say("round shaft, twist at a hard landing", g("coupler torsion at landing")["tau_MPa"], SH); say("round shaft, bending, 4 kg", g("coupler bending")["sigma_MPa"] * R4, AL) [... omitted end of long line]
+kedge/round11/which_black.py:15:say("hinge cap, bore pressed, 4 kg", g("cap bore bearing")["p_MPa"] * R4, AL); say("hinge cap, flank on a lawn, 770 N on 183 mm2, pressed only", 770 / 183, AL)
+kedge/round11/which_black.py:8:post = g("line tie post, the range")["sigma_pinned_MPa"]; say("body, rope's post, 4 kg", post * R4, AC); say("body, rope's post, 8 kg by hand", post * R8, AC)
+kedge/round37.py:54:PULL80 = "80 N (8 kg) on the PPA-CF frame; hold 5 s. Glasses on, nobody in line with the rope, a towel over it. This is the test of how well the black layers stick: the p [... omitted end of long line]
+kedge/round37.py:81:     "(2) DRILL: <b>only with a second drill printed, before any motor is in the arm</b> (its steel shaft would hide a weak sleeve). One drill on its arm, paperclip in, t [... omitted end of long line]
+kedge/runsheet37.py:122:        "the tail cover fits with its two screws (heat-set inserts in PLA at about 220 °C), and the line threads round the post with the paperclip (step 4.%d; the pull te [... omitted end of long line]
+kedge/runsheet37.py:303:            "LINE PULL TEST (once, before the first launch): hook a luggage scale on the line about 30 cm behind the tail, hold the dart by its body and pull straight bac [... omitted end of long line]
+kedge/sim_righting/v34_check/v34_shared_worm.md:11:  one worm. 40 N m/rad was also run; it is the stiffest the sim's 1 ms explicit springs allow and gives numerical spikes at impact in
+kedge/sim_righting/v34_check/v34_shared_worm.md:29:| 40 N m/rad, no play (sensitivity) | 80/80, 20/20 | 79 | 0.156 / 0.133 / 0 | 0.126 / 0.108 / 0 |
+kedge/sim_righting/v34_check/v34_shared_worm.md:30:| 40 N m/rad, 1.5 deg play (sensitivity) | 80/80, 20/20 | 77 | 0.439 / 0.251 / 50 | 0.201 / 0.141 / 0 |
+kedge/soil/SOIL_CHECK.md:200:**49 N frees** a 5 kg rover in nearly every case. Sunk to the hubs on the flat is right at the limit, and sunk to the hubs on a slope is too much. It frees 10 kg only on  [... omitted end of long line]
+kedge/soil/SOIL_CHECK.md:249:**Test C, the whole dart and the luggage scale**, three pulls in each soil. On a plastic (PLA) frame stop at 4 kg.
+kedge/soil/SOIL_CHECK.md:255:| Dry sand | 3 to 14 N (0.3 to 1.4 kg) | 17 N | 16 N or more: the project is right |
+kedge/soil/need.py:18:print("\nbending of the printed drill at the ground line, 25 / 40 N a drill spread over the length: %.0f / %.0f MPa" % tuple(F * L / 2 * 1e0 / (math.pi * .0095 ** 3 / 32) [... omitted end of long line]
+kedge/work/reel7/README.txt:25:  Snap a crank onto the back end: line up its flat with the axle's, push until it clicks (about 40 N). The lip is behind the head; it cannot walk off.
+kedge/work/reel7/README.txt:47:  about 40 N to click on, the square shoulder of the head stops them coming off, the flat in the lip takes the torque.
+originals/grappstar_reel_full_v7/README.txt:25:  Snap a crank onto the back end: line up its flat with the axle's, push until it clicks (about 40 N). The lip is behind the head; it cannot walk off.
+originals/grappstar_reel_full_v7/README.txt:47:  about 40 N to click on, the square shoulder of the head stops them coming off, the flat in the lip takes the torque.
+originals/reel-handover.md:35:- Cranks: round bore, 7.9 lip carrying the D flat inside four slotted leaves 2.25 thick x 10.5 long, 0.15 interference, ~40 N to click on, the head shoulder stops them co [... omitted end of long line]
+render/motion/README.md:55:its own tumble, the leg used, righted, both drills in, at least 40 N held (v34 held 55, v35 40-45 N in loam: twice the
+review/OPEN_ITEMS.md:127:| medium | partly fixed | r2_K_mechanism_feasibility.md #7 | Tow limits above about 75 N are accepted, but the shear pin breaks at the same torque as the 6.5 A tow trip ( [... omitted end of long line]
+review/r1_G_build_docs.md:180:Evidence: MEASURE_LIST.md:34 "The coordinator's design value is 35 mm stretch at rest and 280 mm at full cock"; params.py:51 "max_ext=265.0, # D30: force at full cock abo [... omitted end of long line]
+review/r1_G_build_docs.md:184:> Skeptic (confirmed): I checked the claim and it holds. docs/build/MEASURE_LIST.md:34 (B4) says "35 mm stretch at rest and 280 mm at full cock", and the build guide repe [... omitted end of long line]
+review/r2_D2_base_firmware.md:411:DECISIONS D34: 'Tow trip computed in firmware: I_trip = (tow_limit_n + 10.4) / 17.0 + I_free'
+review/r2_D2_base_firmware.md:417:> Skeptic (confirmed): I could not refute this. The code says what the claim says. base_logic.h:801 sets the tow trip to the fixed c.towTripA, and config.h:63 sets that t [... omitted end of long line]
+review/r2_F2_physics.md:23:- Now (863d58d): **moot** at `base/spec/DECISIONS.md:47`. D39 now caps the tow limit at 70 N (params.py:228 has tow_limit_max_n=70.0, and the firmware refuses higher max_ [... omitted end of long line]
+review/r2_F2_physics.md:29:Scenario: The firmware tow limit is adjustable from 2 to 110 N (params REEL.tow_limit_n comment) and Harry sets 100 N for clay. By hand, at 100 N with FIRM take-up: F_eff [... omitted end of long line]
+review/r2_F2_physics.md:31:Evidence: capstan.py:322 `tow_frac=t_tow / lim, slips_at_tow=t_tow > LIMITER_FRAC_MAX * lim)` (t_tow at the single 50 N input); params.py:224 `tow_limit_n=50.0,  # firmwa [... omitted end of long line]
+review/r2_F2_physics.md:33:Fix: In capstan.run, add f_tow_max = line_from_wiper(min(LIMITER_FRAC_MAX x limiter_nm(p), kt x (I_trip_tow - i_free)), p). That is about 60 N with 0.8 x 5 N m. Return it [... omitted end of long line]
+review/r2_F2_physics.md:38:- In base/physics/capstan.py run() (lines 314-321), t_tow = wiper_torque_for(tow) is computed once, at the single `tow` input. That input defaults to c["tow_limit_n"] = 5 [... omitted end of long line]
+review/r2_F2_physics.md:40:- The range is real and reachable. params.py REEL.tow_limit_n is commented "adjustable 2..110". Firmware config.h sets limitMaxN =
+review/r2_F2_physics.md:44:1) The model only checks the default. capstan.run (capstan.py:277-321) sets tow = c["tow_limit_n"] (50 N) and works out tow_frac and slips_at_tow at that one value. drive [... omitted end of long line]
+review/r2_H_jetson_app_mission_ui.md:175:Scenario: The anchor pulls out during a tow round and the line drags the dart back until the seated contact closes. tow() raises StepFailed with choices=['Retry'], so _do [... omitted end of long line]
+review/r2_H_jetson_app_mission_ui.md:182:> Skeptic (confirmed): I checked the claim against the code and it holds. In mission.py:850-854, tow() raises StepFailed(..., choices=["Retry"]) when the dart comes home. [... omitted end of long line]
+review/r2_H_jetson_app_mission_ui.md:186:1. Mission code. tow() at jetson/grappstar/mission.py:850-854 raises StepFailed with choices=["Retry"] when SEATED arrives or sw S is closed. _do (lines 332-334) replaces [... omitted end of long line]
+review/r2_H_jetson_app_mission_ui.md:28:- Now (863d58d): **fixed** at `jetson/grappstar/app.py:359`. Fixed. act_set now accepts only drag_n, tow_limit_n, check_n and retrieve_limit_n, and returns "unknown setti [... omitted end of long line]
+review/r2_H_jetson_app_mission_ui.md:34:Scenario: Only drag_n, tow_limit_n, check_n and retrieve_limit_n are checked. Any other key falls through to `self.base.set(key, val)`, and unlike jog, aim and mode this  [... omitted end of long line]
+review/r2_H_jetson_app_mission_ui.md:36:Evidence: app.py:345-357 `def act_set(self, key: str, val: Any) -> dict: ... if key in ("drag_n", "tow_limit_n", "check_n", "retrieve_limit_n"): ... return ...` then `sel [... omitted end of long line]
+review/r2_H_jetson_app_mission_ui.md:40:> Skeptic (confirmed): I read the code and could not refute the claim. jetson/grappstar/app.py:345-358: only drag_n, tow_limit_n, check_n and retrieve_limit_n are checked [... omitted end of long line]
+review/r2_H_jetson_app_mission_ui.md:44:> Skeptic (confirmed): The core claim holds. In jetson/grappstar/app.py:345-358, act_set only handles drag_n, tow_limit_n, check_n and retrieve_limit_n itself. Every othe [... omitted end of long line]
+review/r2_J_builder_dry_run.md:119:Scenario: The generated step 19 'Launcher 7: springs' hooks both springs on during base assembly. Launcher 8 then has the builder turn the drive gear by hand until the ca [... omitted end of long line]
+review/r2_K_mechanism_feasibility.md:183:- Now (863d58d): **partly fixed** at `base/spec/params.py:228 (tow_limit_max_n=70.0, D39); base/spec/params.py:162 (torque_limiter_nm=5.0); base/physics/capstan.py:284,32 [... omitted end of long line]
+review/r2_K_mechanism_feasibility.md:191:Evidence: params.py:221 `tow_limit_n=50.0,  # firmware default, adjustable 2..110`; params.py:223 `current_trips_a=dict(aim=5.0, reel_in=5.0, cock=6.5, tow=6.5, ...)`; fi [... omitted end of long line]
+review/r2_K_mechanism_feasibility.md:193:Fix: physics: model the limiter at the torque its geometry gives (about 4.57 N m), and add a check over the whole allowed tow range: f_max = line_from_wiper(LIMITER_FRAC_ [... omitted end of long line]
+review/r2_K_mechanism_feasibility.md:72:1) Load. params.SPRING has F0_n=7.0, k=0.125 and max_ext=265 (D30), so each spring pulls 7 + 0.125*265 = 40.1 N at full cock. The comment in params says "about 40 N".
+review/r2_K_mechanism_feasibility.md:87:Evidence: reel_NOTES.md:99-100 "BRAKE INPUT: push rod d 5.6, rear end face at R (-85, -35, -24), pushed along +Z by 4.0 mm for FIRM ... cad-drum's track is radial (lift 0 [... omitted end of long line]
+review/r2_L_systest.md:12:| 1 | medium | `firmware/base/test/sim.h:23` | systest | Anchored line modelled as a 40 N/m spring, about 60x softer than the 1 mm Dyneema tether: tow-limit overshoot is  [... omitted end of long line]
+review/r2_L_systest.md:28:## 1. Anchored line modelled as a 40 N/m spring, about 60x softer than the 1 mm Dyneema tether: tow-limit overshoot is hidden, so c_tow_limit cannot catch it
+review/r2_L_systest.md:34:Scenario: In every tow scenario (nominal, ref_*, usb_unplug_tow, power_tow, brownout_tow) the harness sets only anchorTautAt (harness.py:370) and leaves anchorK at its de [... omitted end of long line]
+review/r2_L_systest.md:39:harness.py:902-905 c_tow_limit `return mx <= lim * 1.15`
+review/r2_L_systest.md:42:Fix: Derive the anchor stiffness from the line. In Rig._world, when ANCHORED is set, also send `anchorK = EA / max(d, 0.5)` with EA about 20000 N (1 mm Dyneema braid, abo [... omitted end of long line]
+review/r2_L_systest.md:44:> Skeptic (confirmed): The claim holds up. The cited line numbers in harness.py are stale: the file is systest/harness.py, the ANCHORED hook is at line 357 and c_tow_limi [... omitted end of long line]
+review/r2_L_systest.md:48:> Skeptic (confirmed): The core of the claim holds, though some citations are off. The harness is systest/harness.py, not firmware/base/test/harness.py. The anchor set is [... omitted end of long line]
+review/r3_P_launcher.md:101:Scenario: The yoke prints w-up: best_bed returns identity (scratch yoke.py: local w maps to print z), so each peg axis is the print z axis. At full cock (D30: 265 mm exte [... omitted end of long line]
+review/r3_P_launcher.md:35:Scenario: At full cock each spring pulls 40.1 N (F0 7 + 0.125 x 264.7; launch_kin.spring_force gives 80.2 N for both). The yoke's print_tf=best_bed(yk) puts w up. The peg [... omitted end of long line]
+scripts/after_a_test.py:298:    if len(raw) >= 3 and 2 * sum(x in ("4", "4.0", "4.00") for x in raw) >= len(raw): raise Stop("Turned wheels: 4 stands there again and again. 4 is the way in cm and th [... omitted end of long line]
+scripts/make_site.py:134:        ("Tow limit (firmware default)", f"{get(reel, 'tow_limit_n', default=50)} N"),
+scripts/reproduce/NOT_REMADE.md:136:| 11. What comes first | 4 39 | LIMIT chosen for the test | `kedge/DART_PULLTEST.md`, `testkit/README.md`, `testkit/protocols/T2_pull_out.md` | The frame in plain plastic [... omitted end of long line]
+scripts/reproduce/NOT_REMADE.md:38:| 3. How it is drawn to work, step | 40 50 | LIMIT in the program | `base/spec/D51.md`, `firmware/base/PROTOCOL.md`, `docs/safety/HAZARD_ANALYSIS.md` | The program is wri [... omitted end of long line]
+scripts/reproduce/NOT_REMADE.md:88:| 7.6 Does the rover stay on its w | 30 | LENGTH CHOSEN for the sum | `docs/rover/ROVER_FIT.md`, `docs/rover/sums/tipover.py` | With 30 cm between the axles the rear whee [... omitted end of long line]
+scripts/reproduce/sources.txt:118:stops? at 40 N|40 to 50 N => LIMIT in the program @ base/spec/D51.md firmware/base/PROTOCOL.md docs/safety/HAZARD_ANALYSIS.md
+scripts/reproduce/sources.txt:120:pulled with 4 kg|at least 39 N => LIMIT chosen for the test @ kedge/DART_PULLTEST.md testkit/README.md testkit/protocols/T2_pull_out.md
+scripts/test_after_a_test.py:168:    for two in ("3.1", "2.0 lb", "4.4 kg"): assert "Ask before you use one number" in stop(root, give(tmp_path, "b.csv", eve(1, two)))
+site/app/site.js:1238:// how hard the launcher's program pulls: 40 N, and less near the launcher, because the steep rope would push the sled off its
+site/app/site.js:2044:    say.innerHTML = `Together ${f(all)} kg. ${yes.length ? `<b>Our dart would clearly be enough on ${list(yes)}.</b>` : '<b>Our dart is clearly enough nowhere.</b>'} ${fo [... omitted end of long line]
+site/app/site.js:2047:      return `<div class="world"><h3>${name}</h3><p class="small">Needs about ${f(q[1])} N, at worst ${f(q[2])}</p>` + [['Dart, ' + +YES.dart[w].toFixed(1) + ' N', YES.da [... omitted end of long line]
+site/app/site.js:227:      : F <= 40 ? 'Settled, moist garden soil should let go somewhere between 20 and 60 N. Best guess 38, the weight of about 4 kg.'
+site/app/site.js:228:      : F <= 60 ? 'The program aims at 40 N, and at 50 N at most. A short, stiff rope can overshoot by 10 to 18 N. A good soil might still hold here.'
+site/data.html:114:    <table class="open" id="t-anchors"><caption>24 measured anchors, then 6 designs of ours that are only calculated. Mass in kg, force in newtons</caption><thead><tr><th [... omitted end of long line]
+site/data.html:165:"Our light scoop, dry sand",scoop,calculated,0.070,59 g + about 11 g of coins,33.34,5.884,49.03,3.4 kg (0.6 to 5) on a luggage scale,,level,dry sand,,this project,2026,do [... omitted end of long line]
+site/data.html:50:    <table class="open" id="t-stuck"><caption>25 robots that got stuck. Mass in kg</caption><thead><tr><th scope="col" data-by="name">Robot</th><th scope="col" class="r"  [... omitted end of long line]
+site/data.html:74:2,"German space agency, small Moon test rover on the volcano Etna",June or July 2022,about 40,10 to 60,"loose volcanic soil, steep crater wall",loose soil,On the way up t [... omitted end of long line]
+site/data/small_anchors.csv:49:"Our light scoop, dry sand",scoop,calculated,0.070,59 g + about 11 g of coins,33.34,5.884,49.03,3.4 kg (0.6 to 5) on a luggage scale,,level,dry sand,,this project,2026,do [... omitted end of long line]
+site/data/stuck_robots.csv:21:2,"German space agency, small Moon test rover on the volcano Etna",June or July 2022,about 40,10 to 60,"loose volcanic soil, steep crater wall",loose soil,On the way up t [... omitted end of long line]
+site/index.html:41:      <li id="pull"><div><span class="n">4</span><h2>Pull</h2><p class="lead">The motor winds the rope. The harder it pulls, the harder the drill arms press on their stop [... omitted end of long line]
+site/js/dart-page.js:45:      : F <= 40 ? 'Settled, moist garden soil should let go somewhere between 20 and 60 N. Best guess 38, the weight of about 4 kg.'
+site/js/dart-page.js:46:      : F <= 60 ? 'The program aims at 40 N, and at 50 N at most. A short, stiff rope can overshoot by 10 to 18 N. A good soil might still hold here.'
+site/js/physics.js:181:// how hard the launcher's program pulls: 40 N, and less near the launcher, because the steep rope would push the sled off its
+site/js/why-page.js:22:    say.innerHTML = `Together ${f(all)} kg. ${yes.length ? `<b>Our dart would clearly be enough on ${list(yes)}.</b>` : '<b>Our dart is clearly enough nowhere.</b>'} ${fo [... omitted end of long line]
+site/js/why-page.js:25:      return `<div class="world"><h3>${name}</h3><p class="small">Needs about ${f(q[1])} N, at worst ${f(q[2])}</p>` + [['Dart, ' + +YES.dart[w].toFixed(1) + ' N', YES.da [... omitted end of long line]
+site/proof.html:72:        <tr><th scope="row">Pull that lifts the rover's rear wheels</th><td data-l="Tries:">3, before any winch pull</td><td data-l="Model:">27 N for 5 kg, 40 N for 10 kg [... omitted end of long line]
+site/src/check_physics.py:316:if not re.search(r'\*\*1\.5 kg\*\*, careful \*\*3 kg\*\* \| 0 to 4 kg', hard) or not re.search(r'\*\*6\.5 kg\*\* \| 2\.5 to 11\.5 kg', hard): bad9.append('HOW_HARD_TO_PUL [... omitted end of long line]
+site/src/pages/index.html:22:      <li id="pull"><div><span class="n">4</span><h2>Pull</h2><p class="lead">The motor winds the rope. The harder it pulls, the harder the drill arms press on their stop [... omitted end of long line]
+site/src/pages/proof.html:44:        <tr><th scope="row">Pull that lifts the rover's rear wheels</th><td data-l="Tries:">3, before any winch pull</td><td data-l="Model:">27 N for 5 kg, 40 N for 10 kg [... omitted end of long line]
+site/src/pages/why.html:148:      <li><b>It is weak for its weight.</b> About 4 kg of pull, calculated, and only if the drills get in (open question), from a launcher that weighs {{=launcher_weight} [... omitted end of long line]
+site/src/pages/why.html:44:    <noscript><p class="lead">On Earth a pull of 40 N is clearly enough only up to 5 kg, launcher included. Ours weighs 6.6 kg alone, and in dry sand our dart holds about [... omitted end of long line]
+site/why.html:192:      <li><b>It is weak for its weight.</b> About 4 kg of pull, calculated, and only if the drills get in (open question), from a launcher that weighs about 6 kg empty. O [... omitted end of long line]
+site/why.html:74:    <noscript><p class="lead">On Earth a pull of 40 N is clearly enough only up to 5 kg, launcher included. Ours weighs 6.6 kg alone, and in dry sand our dart holds about [... omitted end of long line]
+systest/REPORT.md:114:- After a tow the mission sends stop and the next tow in one moment. The base then said "holding at 40 N" from the memory of the
+systest/REPORT.md:119:- With a very short, stiff line a check pull of 15 N peaked near 40 N, because the line went tight at full speed. The loose line now
+systest/REPORT.md:18:| `usb_unplug_tow` | 40 N instead of 14 N | the moment when the cable comes out: when the winch was turning, the launcher forgets how much rope is out and pulls weakly |  [... omitted end of long line]
+systest/REPORT.md:30:  goes on with 40 N. So the test is weak here, not the machine.
+systest/harness.py:1034:                    ("never pulled over the limit", c_tow_limit), ("mission DONE", c_done), ("dart released", c_released),
+systest/harness.py:1073:                        ("launcher at rest, no fault", c_rest), ("tow limit respected", c_tow_limit),
+systest/harness.py:1090:                    ("tow limit respected", c_tow_limit), ("base restarted and the Jetson saw it", c_reset_seen)]))
+systest/harness.py:1122:                    ("tow limit respected", c_tow_limit), ("no dry fire", c_no_dry)]))
+systest/harness.py:1143:                          ("tow limit respected", c_tow_limit)]))
+systest/harness.py:589:        k = self.sc.line_ea_n / max(d, 0.5) if stiff else 40.0     # 40 N/m = sim.h default (lenient, until F20)
+systest/harness.py:649:        self.stiff = kw.get("stiff", False)              # strict line: 1 mm Dyneema stiffness (else the sim.h 40 N/m)
+systest/harness.py:760:def c_tow_limit(rig, res):
+systest/harness.py:763:    lim = rig.app.cfg.mission.tow_limit_n
+systest/harness.py:880:            ("tow pulled", c_tow_pulled), ("tow limit respected", c_tow_limit),
+systest/known_gaps.py:127:        o.append(f"- **What a repair of the power cut would need:** the launcher allows 11.1 N when it does not know how much rope is out, {NEED['pull_n']} N from 1.3 m o [... omitted end of long line]
+systest/results/COMPARED.md:16:| `stall_cock` | passed | passed | **same** | 40 N |  |
+systest/results/COMPARED.md:17:| `power_cock` | passed | passed | **same** | 40 N |  |
+systest/results/COMPARED.md:18:| `power_cock_late` | passed | passed | **same** | 40 N |  |
+systest/results/COMPARED.md:21:| `power_hold` | passed | passed | **same** | 40 N |  |
+systest/results/COMPARED.md:29:| `serial_garbage` | passed | passed | **same** | 40 N |  |
+systest/results/COMPARED.md:31:| `dart_wifi_drop` | passed | passed | **same** | 40 N |  |
+systest/results/COMPARED.md:34:| `coast_40ms` | passed | passed | **same** | 40 N |  |
+systest/results/COMPARED_REAL_TIME.md:13:| `no_drag_in` | passed | passed | **same** | 40 N |  |
+systest/results/COMPARED_REAL_TIME.md:16:| `stall_cock` | passed | passed | **passes, another way** | 40 N | the launcher's reports: gone nothing, new STALL |
+systest/results/COMPARED_REAL_TIME.md:17:| `power_cock` | passed | passed | **passes, another way** | 40 N | steps: gone nothing, new COCK |
+systest/results/COMPARED_REAL_TIME.md:21:| `power_hold` | passed | passed | **passes, another way** | 40 N | steps: gone nothing, new TOW |
+systest/results/COMPARED_REAL_TIME.md:22:| `power_retrieve` | passed | passed | **passes, another way** | 40 N | steps: gone nothing, new RETRIEVE |
+systest/results/COMPARED_REAL_TIME.md:26:| `snag_retrieve` | passed | FAILED | **worse** | 40 N | now fails: DART_STUCK reported in RETRIEVE: []<br>steps: gone RETRIEVE, new nothing<br>the launcher's reports: go [... omitted end of long line]
+systest/results/COMPARED_REAL_TIME.md:27:| `usb_unplug_tow` | passed | passed | **same** | 40 N |  |
+systest/results/COMPARED_REAL_TIME.md:31:| `dart_wifi_drop` | passed | passed | **same** | 40 N |  |
+systest/results/KNOWN_GAPS.md:16:- **What a repair of the power cut would need:** the launcher allows 11.1 N when it does not know how much rope is out, 28 N from 1.3 m of rope on and 40 N from 2.3 m on  [... omitted end of long line]
+testkit/README.md:122:- **Main question 1, chosen before the first pull: number 2 in settled moist soil, dart against plough, with the strong dart.** The plastic dart stops at 4 kg, that is wh [... omitted end of long line]
+testkit/README.md:129:**What we expect in dry sand, written down before the first pull: the dart loses.** Our sums give it 0.6 kg (0.3 to 1.4), and only if the drills get in. They give the one [... omitted end of long line]
+testkit/README.md:155:- PLA dart: never over 4 kg. Strong dart: never over 4 kg too, with its drills in the ground: the drill's sleeve is thin. The plough in sand: never over 3 kg.
+testkit/README.md:50:| [T2](protocols/T2_pull_out.md) | How hard can you pull? Dart against plough, in dry sand also against the scoop | 2 hours a soil, 3 in dry sand, 1 hour for the films |  [... omitted end of long line]
+testkit/README.md:56:**Not possible in PLA:** pulls over 4 kg, so the full number in settled soil, and **every shot, also with one spring**. Both need the strong black parts.
+testkit/README.md:91:| damp sand | 14 N, likely 8 to 25 N (1.4 kg) | 33 N, likely 9 to 63 N |
+testkit/analyse.py:1470:            o += ["**Limit for the winch** (80 % of the lowest pull, number 1 where it is known, never over 40 N for the first pulls): " + "; ".join(f"soil {w['soil_no']: [... omitted end of long line]
+testkit/analyse.py:627:    The long point may only be pulled to 3 kg, so it cannot show the 4 kg of a 5 kg rover. A line without a rover was pressed with 1.5 kg (the older page), that is a 5 kg [... omitted end of long line]
+testkit/check_me/REPEAT.md:42:2. Same anchor, same soil, a fresh spot half a metre from every old track. Limit 4 kg.
+testkit/drive_back/PREDICTION.md:107:2. The free pull backwards is **under 0.4 kg or over 1.1 kg** (we say about 0.7).
+testkit/drive_back/ROVERS.md:29:| Traxxas TRX-4 Defender toy car, 3.4 kg | 32.4 | 13.1 | 8 | 11.5\* | [2] length 58.6, axles, clearance |
+testkit/enter.html:1735:    const name = z => z.tip === "short" ? "Short point" : "Long point", next = { few: "Too few screws. 3 are needed for a verdict.", slide: "Passed. Print the slide for p [... omitted end of long line]
+testkit/enter.html:1804:    if (w && full) out.more.push("For the winch: at most " + w.n.toFixed(0) + " N here. That is 80 % of the lowest pull, never over 40 N.");
+testkit/enter.html:1881:    if (q.g.some(r => r.scale_kg > 4)) out.stop.push("Over 4 kg on the scale. Never more than 4.");
+testkit/enter.html:1939:    : id === "T6" && part === "pull" ? (num(r.scale_kg) > 4 ? "Over 4 kg on the scale. Never more than 4." : num(r.shown_n) > 0 && num(r.scale_kg) * G > 2 * num(r.shown_n [... omitted end of long line]
+testkit/enter.html:199:const SHEET = {"T0":"# T0 Check your scale, your phone and the mass\n\n**Why:** every other test leans on these tools, so first find out how wrong they are.\n\n**Now?** Y [... omitted end of long line]
+testkit/enter.html:2095:      if (id === "T2" && n === "limit_kg") return put(el("div", { "class": "f", id: "box_limit_kg" }, el("div", { "class": "lab", text: "The limit, for every anchor. Tap  [... omitted end of long line]
+testkit/enter.html:660:  /* a line without a rover was pressed with 1.5 kg (the older page): a 5 kg rover. The long point may only be pulled to 3 kg, so it cannot show the 4 kg of a 5 kg rover  [... omitted end of long line]
+testkit/enter.html:882:    kilos: "Stop at 4 kg, with the plain PLA dart and with the strong black one. The others get the same limit.",
+testkit/enter.html:886:    safe: ["PLA dart: never over 4 kg. Strong black dart: never over 4 kg too, its drill's sleeve is thin. The others get the same limit.", "Both arms fully down on their [... omitted end of long line]
+testkit/enter.html:924:      speed: { kilos: "Stop at 4 kg on the scale.", name: "Speed with the motor", now: "Possible when the motor side is bench tested.", unit: "runs", setup: ["rope_on_dru [... omitted end of long line]
+testkit/enter.html:925:        steps: ["Launcher on the ground, rope to the scale, scale to a box 4 m away.", "Two marks of tape on the rope, 1 m apart.", "First without a box, then an empty bo [... omitted end of long line]
+testkit/enter.html:927:        flow: [{ do: v => ({ title: v._label, lines: ["Wind the rope in.", "Start the watch when the first mark goes in, stop it at the second."], stop: "Beside the rope, [... omitted end of long line]
+testkit/enter.html:928:      pull: { kilos: "Stop at 4 kg on the scale.", name: "Scale against current", now: "Needs two springs on the launcher, so the answer about the law comes first.", unit [... omitted end of long line]
+testkit/enter.html:929:        steps: ["In a row: launcher, 5 m of rope, scale, bungee cord, post.", "Measure the current with a loose rope first.", "Pull with 10, 15, 20, 25, 30 and 35 N, alwa [... omitted end of long line]
+testkit/enter.html:931:        flow: [{ do: v => ({ title: "tow " + v._tow + " N", lines: ["Start from a loose rope.", "Wait until it stops by itself."], stop: "Beside the rope, never in line.  [... omitted end of long line]
+testkit/protocols/T2_pull_out.md:22:1. Once: line pull test (dart run sheet, 9), 4 kg for PLA. Each day: 5 stick pulls before and after.
+testkit/protocols/T2_pull_out.md:54:- 4 kg on PLA, 4 kg on the strong dart. Never more. The others get the same limit.
+testkit/protocols/T2_pull_out.md:5:**Now?** Only after T1 part B, which wants the black dart: the plastic dart of the first evenings never gets a cell. **Its limit is 4 kg.** Worked out, never tested: dry  [... omitted end of long line]
+testkit/protocols/T6_winch.md:19:- Never over 4 kg.
+testkit/protocols/T6_winch.md:42:- The scale shows 4 kg, or twice what the screen says.
+testkit/protocols/T9_stick.md:32:- Worked out before any test, for a 20 mm stick: dry sand 0.3 to 1.6 kg, damp sand 0.9 to 6.4 kg, dug bed 0.9 to 5.6 kg, settled moist soil 2.1 to 17 kg, hard lawn 4.6 to [... omitted end of long line]
+testkit/sled/SLED.md:119:| 1 clamp | none | out | 4 kg | nothing moves |
+testkit/sled/SLED.md:124:| 5 anchor | none | in, then out | 1.5 kg motor, 4 kg by hand | 5 tries |
+testkit/sled/SLED.md:23:- **Test:** lift the launcher at its deck. The board must come up with it. Then pull at the deck with 4 kg on the scale: nothing may move.
+testkit/sled/SLED.md:74:It still holds? Then plug out, hook the scale into the rope near the launcher (the rope behind it hangs loose) and go on **by hand with the scale**, as in test sheet T2,  [... omitted end of long line]
+testkit/sled/sled.py:165:    ax.text(LIMIT_N, len(have) - 0.42, "limit in the program, 40 N", ha="center", va="bottom", fontsize=9, color="black")
+testkit/tests/enter_app_test.js:75:    if (i === 0) assert.strictEqual(say, "Your first pull holds 1.4 kg. We had predicted 0.9 to 5.6 kg. It lies inside. One pull proves nothing yet.");
+testkit/tests/make_made_up.py:66:    # T2: PLA dart and a plough of the same mass, both with the limit of 4 kg. Two numbers for each pull: before 5 cm, and up to 120 cm.
+testkit/tests/small_tests_test.js:124:  await S3(screw("short", [3, 3, 3.9], [], "5"), /Not passed/, "S3 a 5 kg rover needs 4 kg"); await S3(screw("short", [4, 4.1, 1], [], "5"), /^Passed\. Print/, "S3 5 kg") [... omitted end of long line]
+testkit/tests/test_testkit.py:144:    for words in ("**Its limit is 4 kg.**", "4 kg on PLA, 4 kg on the strong dart. Never more.", "Nobody in line with the rope", "Cord from the scale round the stake", "P [... omitted end of long line]
+testkit/tests/test_testkit.py:183:    assert g["sand_dry", "dart"]["x"] and max(g["loam_settled", "dart"]["x"]) < 4.0 * 9.81               # 4 kg shown is a little less in truth
+testkit/tests/test_testkit.py:534:    """1.5 kg of push is a 5 kg rover, and that one has to be held with 4 kg, not with 2.5"""
+testkit/tests/test_testkit.py:634:    assert "0.6 kg for a 2 kg rover, 0.9 kg for 3 kg, 1.5 kg for 5 kg" in s and "For 2 kg it is 1.8 kg. A 5 kg rover would need 4 kg" in s and "2.5 kg: passed" in s and " [... omitted end of long line]
+testkit/tools/enter_app.js:630:    const name = z => z.tip === "short" ? "Short point" : "Long point", next = { few: "Too few screws. 3 are needed for a verdict.", slide: "Passed. Print the slide for p [... omitted end of long line]
+testkit/tools/enter_app.js:699:    if (w && full) out.more.push("For the winch: at most " + w.n.toFixed(0) + " N here. That is 80 % of the lowest pull, never over 40 N.");
+testkit/tools/enter_app.js:776:    if (q.g.some(r => r.scale_kg > 4)) out.stop.push("Over 4 kg on the scale. Never more than 4.");
+testkit/tools/enter_app.js:834:    : id === "T6" && part === "pull" ? (num(r.scale_kg) > 4 ? "Over 4 kg on the scale. Never more than 4." : num(r.shown_n) > 0 && num(r.scale_kg) * G > 2 * num(r.shown_n [... omitted end of long line]
+testkit/tools/enter_app.js:990:      if (id === "T2" && n === "limit_kg") return put(el("div", { "class": "f", id: "box_limit_kg" }, el("div", { "class": "lab", text: "The limit, for every anchor. Tap  [... omitted end of long line]
+testkit/tools/enter_sums.js:461:  /* a line without a rover was pressed with 1.5 kg (the older page): a 5 kg rover. The long point may only be pulled to 3 kg, so it cannot show the 4 kg of a 5 kg rover  [... omitted end of long line]
+testkit/tools/enter_words.js:110:    kilos: "Stop at 4 kg, with the plain PLA dart and with the strong black one. The others get the same limit.",
+testkit/tools/enter_words.js:114:    safe: ["PLA dart: never over 4 kg. Strong black dart: never over 4 kg too, its drill's sleeve is thin. The others get the same limit.", "Both arms fully down on their [... omitted end of long line]
+testkit/tools/enter_words.js:152:      speed: { kilos: "Stop at 4 kg on the scale.", name: "Speed with the motor", now: "Possible when the motor side is bench tested.", unit: "runs", setup: ["rope_on_dru [... omitted end of long line]
+testkit/tools/enter_words.js:153:        steps: ["Launcher on the ground, rope to the scale, scale to a box 4 m away.", "Two marks of tape on the rope, 1 m apart.", "First without a box, then an empty bo [... omitted end of long line]
+testkit/tools/enter_words.js:155:        flow: [{ do: v => ({ title: v._label, lines: ["Wind the rope in.", "Start the watch when the first mark goes in, stop it at the second."], stop: "Beside the rope, [... omitted end of long line]
+testkit/tools/enter_words.js:156:      pull: { kilos: "Stop at 4 kg on the scale.", name: "Scale against current", now: "Needs two springs on the launcher, so the answer about the law comes first.", unit [... omitted end of long line]
+testkit/tools/enter_words.js:157:        steps: ["In a row: launcher, 5 m of rope, scale, bungee cord, post.", "Measure the current with a loose rope first.", "Pull with 10, 15, 20, 25, 30 and 35 N, alwa [... omitted end of long line]
+testkit/tools/enter_words.js:159:        flow: [{ do: v => ({ title: "tow " + v._tow + " N", lines: ["Start from a loose rope.", "Wait until it stops by itself."], stop: "Beside the rope, never in line.  [... omitted end of long line]

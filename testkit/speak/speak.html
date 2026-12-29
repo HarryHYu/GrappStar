@@ -4,7 +4,7 @@
 main{max-width:640px;margin:0 auto;padding:14px} h1{font-size:25px;margin:4px 0 10px}
 button,select,input,textarea{font:inherit;color:#fff;background:#1c1c1c;border:2px solid #666;border-radius:10px;padding:10px 12px}
 button{cursor:pointer;min-height:52px} button.on,button.go{background:#fff;color:#000;border-color:#fff;font-weight:bold}
-textarea{width:100%;height:30vh;min-height:130px} input[type=range]{width:100%;padding:0;border:0;min-height:44px} input[type=number]{width:110px}
+textarea{width:100%;height:22vh;min-height:110px} .dock{position:sticky;bottom:0;background:#000;padding:8px 0;margin:0;z-index:2} #start{flex:2} input[type=range]{width:100%;padding:0;border:0;min-height:44px} input[type=number]{width:110px}
 .tabs,.row{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0;align-items:center} .tabs button{flex:1} .row button{flex:1}
 label{display:block;margin:12px 0 4px;color:#ccc} .msg{color:#ffa31a;min-height:1.4em;margin:8px 0}
 [hidden]{display:none!important}
@@ -35,7 +35,7 @@ label{display:block;margin:12px 0 4px;color:#ccc} .msg{color:#ffa31a;min-height:
 <label>Camera is at the top</label><div class="row" id="side"><button data-side="left">Left</button><button data-side="middle">Middle</button><button data-side="right">Right</button></div>
 <label>Wanted time</label><div class="row" id="want"><button data-want="60">60 s</button><button data-want="180">3 min</button><button data-want="300">5 min</button><input type="number" id="own" min="5" max="3600" placeholder="sec" aria-label="other time in seconds"></div>
 <label>Letter size</label><input type="range" id="fs" min="24" max="64" step="2">
-<div class="row"><button id="mirror">Mirror: off</button><button id="start" class="go">Start</button></div>
+<div class="row dock"><button id="mirror">Mirror: off</button><button id="start" class="go">Start</button></div>
 <div class="row" id="ttsrow" hidden><button id="read">Read it to me</button><button id="hush">Stop reading</button></div>
 </section>
 <section id="t-cards" hidden>

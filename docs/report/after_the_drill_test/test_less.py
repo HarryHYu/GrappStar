@@ -25,7 +25,7 @@ def test_drill_numbers():
 
 
 def test_facts_of_the_report():
-    r = rd("report/GrappStar_Report.md"); s = "the black dart gets past 2 cm in roughly 10 to 30 of 100 places"; assert s in flat and s in r and "nine faults found" in r and "v37 | printed, not put together yet" in r and "All five motors" in r
+    r = rd("report/GrappStar_Report.md"); s = "the black dart may get past 2 cm hardly ever"; assert s in flat and "gets past 2 cm somewhere between hardly ever and nearly always" in r and "nine faults found" in r and "v37 | printed, not put together yet" in r and "All five motors" in r
     assert "Two real tests?" in rd("build/today_page/facts.py") and "two real tests" in T
 
 

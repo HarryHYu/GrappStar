@@ -166,7 +166,7 @@ def front(name,meta,body,tit):
 {body.strip()}
 </main>
 <footer class="foot">
-  <nav aria-label="All pages">{''.join(f'<a href="{n}.html">{t}</a>' for n,t in [('index','Home'),('mission','The mission in 3D'),('dart','The dart'),('launcher','The launcher'),('proof','What is proven'),('why','Who needs it'),('build','Build it'),('next','What comes next'),('data','Open data'),('press','Press'),('game/index','Play'),('rescue/index','Would it get out?'),('explore/index','Take it apart'),('rescue/teachers','For teachers')])}</nav>
+  <nav aria-label="All pages">{''.join(f'<a href="{n}.html">{t}</a>' for n,t in [('index','Home'),('drive-back','Does it drive back out?'),('mission','The mission in 3D'),('dart','The dart'),('launcher','The launcher'),('proof','What is proven'),('why','Who needs it'),('build','Build it'),('next','What comes next'),('data','Open data'),('press','Press'),('game/index','Play'),('rescue/index','Would it get out?'),('explore/index','Take it apart'),('rescue/teachers','For teachers')])}</nav>
   <p>A student project. No complete machine exists yet, nothing has been fired, and no drill has been in soil. Pictures are rendered from the drawings, not photographs. An AI tool made most of the drawings, the programs and the sums.</p>
 </footer>
 <script>{LOOPS}</script>
@@ -196,7 +196,7 @@ def fold(name,body):
         sec=body[start:m.end()]; out.append(body[last:start]); last=m.end(); n+=1
         tag=sec[:sec.index('>')]; ident=(re.search(r'\bid="([^"]+)"',tag) or [0,''])[1]
         h=re.search(r'<h2([^>]*)>(.*?)</h2>',sec,re.S); words=len(re.sub(r'<svg.*?</svg>|<[^>]+>',' ',sec,flags=re.S).split())
-        if n==1 or 'class="inshort"' in tag or 'class="bench' in tag or ident in FOLD[name] or words<45: out.append(sec); continue
+        if n==1 or 'class="inshort' in tag or 'class="bench' in tag or ident in FOLD[name] or words<45: out.append(sec); continue
         if h:
             title=re.sub(r'<[^>]+>','',h.group(2)).strip()
             a=h.group(1); a=a.replace('class="','class="vh ') if 'class="' in a else a+' class="vh"'

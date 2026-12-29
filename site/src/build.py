@@ -196,7 +196,7 @@ def fold(name,body):
         sec=body[start:m.end()]; out.append(body[last:start]); last=m.end(); n+=1
         tag=sec[:sec.index('>')]; ident=(re.search(r'\bid="([^"]+)"',tag) or [0,''])[1]
         h=re.search(r'<h2([^>]*)>(.*?)</h2>',sec,re.S); words=len(re.sub(r'<svg.*?</svg>|<[^>]+>',' ',sec,flags=re.S).split())
-        if n==1 or 'class="inshort"' in tag or ident in FOLD[name] or words<45: out.append(sec); continue
+        if n==1 or 'class="inshort"' in tag or 'class="bench' in tag or ident in FOLD[name] or words<45: out.append(sec); continue
         if h:
             title=re.sub(r'<[^>]+>','',h.group(2)).strip()
             a=h.group(1); a=a.replace('class="','class="vh ') if 'class="' in a else a+' class="vh"'

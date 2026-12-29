@@ -89,7 +89,7 @@ So up to 10 degrees nothing is lost, at 20 degrees 10 to 30 %. A line 12 cm abov
 | Small screw 10 cm, dry sand | about 10 g (guess) | 4 N | not fair | turned by hand | calculated |
 | Two screws on a fork, dry sand | 133 g | 6 N | 5 | drilled | calculated |
 | Stick 2 cm thick, 20 cm deep, dry sand | not weighed | 24 N (before 24 December 34) | | hammered by a person | calculated |
-| Tent peg 23 cm, sandy soil | 14 g | 108 N | 770 | hammered by a person | **measured** |
+| Tent peg 23 cm, sandy soil | 14 g | 108 N sideways (lever); 37 N along its axis | 770 | a person; how is not stated | **measured** |
 | Root-like device, loose dry soil, 45 cm deep | 300 g | 119 N upward | 40 | grows in, pump not counted | **measured** |
 | Digging soft robot, loose grains, 30 cm deep | 27 g | 35 N upward | 130 | digs, pump not counted | **measured** |
 

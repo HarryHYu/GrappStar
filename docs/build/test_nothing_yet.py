@@ -8,7 +8,7 @@ After it (after_a_test.py has kept a file, docs/report/measured/days.json): red 
 import json, os, re, sys
 ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
 LIST = os.path.join(ROOT, "docs/report/NOTHING_YET.md")
-PAPERS = ["README.md", "docs/report/GrappStar_Report.md", "docs/report/short/SHORT_REPORT.md", "docs/report/paper/paper/paper.tex", "docs/report/paper/cart_paper/cart_paper.tex",
+PAPERS = ["README.md", "docs/README_long.md", "docs/report/GrappStar_Report.md", "docs/report/short/SHORT_REPORT.md", "docs/report/paper/paper/paper.tex", "docs/report/paper/cart_paper/cart_paper.tex",
           "docs/report/paper/garden_pulls/garden_pulls.tex", "docs/next_version/anchor_tests/results/ABSTRACT_POSTER.md", "docs/report/WHAT_WOULD_CHANGE_THE_ANSWER.md", "docs/report/WHAT_THE_TESTS_MUST_ANSWER.md"]
 NOT_YET = re.compile(r"(?i)\bnothing\b[^.|]{0,60}\b(tested|measured|tried|built|pulled)\b|\bnobody\b[^.|]{0,40}\b(pulled|tried|measured|tested|weighed)\b|\bnot (yet )?(been )?(tested|measured|pulled|tried|weighed)\b|\bnever (been )?(tested|pulled|measured)\b"
                      r"|\bno (drill|shot|pull|test|result)\b[^.|]{0,50}\b(yet|been)\b|\bbefore field tests\b|\bno result yet\b|\buntested\b|\bcomes from a calculation\b|\babstract is a plan\b|\bthis is the plan\b|\bbefore the first test\b")

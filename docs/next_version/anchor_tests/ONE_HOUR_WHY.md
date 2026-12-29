@@ -4,7 +4,7 @@ The page to print is [ONE_HOUR](ONE_HOUR.md) ([PDF](ONE_HOUR.pdf)).
 
 ## How sure is that? (all calculated or guessed)
 
-From [one_hour.txt](one_hour.txt), 6000 invented hours for each line. One pull takes 4.5 to 8 minutes (guess, from five readers who played on paper), one in 10 is spoiled (guess). One pull scatters by 28 % (road posts, pulled by others).
+From [one_hour.txt](one_hour.txt), 6000 invented hours for each line. One pull takes 4.5 to 8 minutes (guess, from five readers who played on paper), one in 10 is spoiled (guess). One pull scatters by 28 % (our assumption; our sum from pairs of one timber and one steel road post gives this, but these are not repeated pulls).
 
 - **How many pulls:** at least 5 that count in 87 of 100 hours, 6 in 52, 7 in 4. The adult ten minutes late: 76. Late and slow: 60. Twenty minutes late: 8. Nothing done the day before: 0.
 - **If one of the two sums is right** (settled soil): right answer in 80 of 100 hours when the high one is true, 61 when the low one is. Not decided 8 and 26. Too few pulls 13. Wrong: under 1. If the ground may be half or twice as strong as we assume, wrong in 1 to 3 of 100.

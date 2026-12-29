@@ -1,0 +1,31 @@
+CALCULATED, NOT TESTED. d = depth of the wheels in wheel radii. Middle values, level ground, share of the weight
+MEASURED by Onafeko and Reece, free wheel 1.2 m, loose sand, read off figure 10 of Hambleton and Drescher: pull / load 0.27 at d 0.15, 0.43 at d 0.27, 0.48 at d 0.37
+   5 kg d 0.4: rolling forward, set 1 0.16, set 2 0.61, geometry 0.50 | push of the wheels 0.22, 0.35 | back = 0.85 x drag - push: -0.09, 0.16
+   5 kg d 0.6: rolling forward, set 1 0.27, set 2 0.75, geometry 0.65 | push of the wheels 0.22, 0.30 | back = 0.85 x drag - push: 0.01, 0.32
+   5 kg d 0.8: rolling forward, set 1 0.44, set 2 0.88, geometry 0.82 | push of the wheels 0.22, 0.26 | back = 0.85 x drag - push: 0.15, 0.48
+   5 kg d 1.0: rolling forward, set 1 0.65, set 2 1.43, geometry 1.00 | push of the wheels 0.22, 0.53 | back = 0.85 x drag - push: 0.32, 0.67
+  10 kg d 0.4: rolling forward, set 1 0.16, set 2 0.55, geometry 0.50 | push of the wheels 0.22, 0.43 | back = 0.85 x drag - push: -0.09, 0.03
+  10 kg d 0.6: rolling forward, set 1 0.27, set 2 0.67, geometry 0.65 | push of the wheels 0.22, 0.37 | back = 0.85 x drag - push: 0.01, 0.20
+  10 kg d 0.8: rolling forward, set 1 0.44, set 2 0.79, geometry 0.82 | push of the wheels 0.22, 0.30 | back = 0.85 x drag - push: 0.15, 0.36
+  10 kg d 1.0: rolling forward, set 1 0.65, set 2 1.28, geometry 1.00 | push of the wheels 0.22, 0.51 | back = 0.85 x drag - push: 0.32, 0.56
+
+WHICH NUMBER MAKES IT? 5 kg, d 0.4, drives back out alone, of 100
+  set 1                              83
+  set 1 with the drag of set 2        1
+  set 1 with the push of set 2      100
+  set 2                              13
+
+THIRD SUM (guess): back only out of the part deeper than the own track. Drives back out alone, of 100, at d 0.4 / 0.6 / 0.8 / 1.0
+  pressed in, or no track: 0                            5 /   0 /   0 /   0
+  track 0.1 to 0.3 radii deep, push 0.20 to 0.45       47 /   6 /   0 /   0
+  the same, weak push 0.09 to 0.35 (set 1)             16 /   0 /   0 /   0
+  the same, strong push 0.35 to 0.55 (set 2)           87 /  33 /   5 /   0
+  as deep as the hole                                 100 / 100 / 100 / 100
+
+THE CHAIN with it: rovers out of 100, by reversing (with the alarm), by the thrown anchor
+  set 1                                                 43 =  29 +  15
+  set 2                                                 27 =  12 +  14
+  pressed in, or no track: 0                            25 =   6 +  18
+  track 0.1 to 0.3 radii deep, push 0.20 to 0.45        33 =  19 +  14
+  the same, weak push 0.09 to 0.35 (set 1)              25 =  11 +  14
+  the same, strong push 0.35 to 0.55 (set 2)            42 =  30 +  12

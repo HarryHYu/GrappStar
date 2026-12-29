@@ -1,7 +1,7 @@
 """How sure is it when much less is tested than planned?   python less.py > less.txt     CALCULATED, seconds. Numbers of LESS.md. Garden: t range on the logs of the pairs, as docs/report/paper/experiment/one_morning.py. Drill: exact 95 % range for a count (Clopper and Pearson)."""
 import math
 from scipy import stats
-S = .28          # scatter of one pull: pairs of road posts pulled twice by others (docs/next_version/anchor_tests/howmany.py)
+S = .28          # scatter of one pull, assumed: pairs of one timber and one steel road post of others (docs/next_version/anchor_tests/howmany.py)
 
 
 def factor(n, s=S, pair=True): return math.exp(stats.t.ppf(.975, n - 1) * s * (2 ** .5 if pair else 1) / n ** .5)

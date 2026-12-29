@@ -40,7 +40,7 @@ It works if number 2 beats number 1 by the rule on the sheet: in all 5 rounds, a
 | 2 | Mars rover Opportunity 2005, 174 kg | soft ripple 0.3 m high, 2.5 m wide; wheels over 10 cm deep | - | own wheels, over 5 weeks. Told to drive 10 m, it moved 5 cm | [2] [6] |
 | 3 | Opportunity 2006 | "unexpectedly deep and very fine-grained ripple" | - | own wheels, free by day 9 | [7] |
 | 4 | Lunokhod 2, 1973 | sank to the wheel hubs in loose rock, several times | - | drove on | [8] |
-| 5 | Apollo 15 car, 1971 | soft loose soil, wheels spun | - | **moved by hand** | [9] |
+| 5 | Apollo 15 car, 1971 | soft loose soil, wheels spun | - | **backed out within a minute; one report says moved by hand** | [9] |
 | 6 | Wheeled test rover, White Sands dunes | loose gypsum sand | route under 15° | with a soil map it avoided the place | [10] |
 | 7 | Student rover, 4.7 kg | sand-like test surface: wheels dug a hole | - | not said: stronger motors were wanted, but there was no money and no time | [11] |
 | 8 | Student rover, Great Sand Dunes | stuck in sand, one side's motors dead | - | new motor and batteries | [12] |
@@ -123,7 +123,7 @@ On wet grass the need is smaller (43 N for 10 kg if the wheels roll, 80 N if the
 2. The test ground: beach or sandpit before lawn.
 3. **The winch and the wheels must work together.** By our sums that helps more than a better anchor. The program does not do it yet.
 4. Two new questions for the anchor teams: does it go through a **crust**, and does it bite on **firm sand beside the trap**?
-5. In 4 of the 22 cases a person simply freed the machine by hand. An anchor is worth its weight only where nobody can walk to the rover.
+5. In 3 of the 22 cases a person simply freed the machine by hand (4 if the Apollo 15 car was moved by hand after all). An anchor is worth its weight only where nobody can walk to the rover.
 
 **Not opened, so not used:** two JPL news pages (they refuse programs) and the army recovery manual (link dead). Their facts are taken from other pages.
 

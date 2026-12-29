@@ -289,9 +289,23 @@ HAND=dict([
  ('stop_in_time/index.html',('Stop in time: a small rover game','Drive, stop before the wheels dig in, back out. A game, not a simulation of the real machine.')),
  ('explore/index.html',('GrappStar in 3D','Turn the machine and take it apart. A computer model, not a photograph.')),
  ('explore_desk/index.html',('GrappStar desk model in 3D','The desk model, to turn and take apart. A computer model, not a photograph.')),
+ ('explore/pull_low.html',('Pull low: how high may the rope leave a stuck rover?','Drag the rope up and down and watch when the rover tips over. Calculated from guesses.')),
+ ('rescue/teachers.html',('A stuck rover: guess, play, compare','A 20 minute lesson with two small rover games.')),
  ('explore_rover/index.html',('GrappStar toy rover in 3D','The toy rover, to turn and take apart. A computer model, not a photograph.'))])
 def rem(m): return re.sub(r'([\d.]+)px(?=[/ ;}])',lambda n:f'{float(n[1])/16:.4g}rem',m[0],count=1)
+def paper():
+    """the short paper, made into one page from its source: drawings inside it, readable on a phone"""
+    d='docs/report/paper/where_it_helps/note/'
+    if not os.path.exists(d+'paper.html'): return
+    t=open(d+'paper.html').read()
+    t=re.sub(r'<img (?![^>]*alt=)','<img alt="Drawing, explained by the text under it" ',t)
+    t=re.sub(r'src="(\w+)\.svg"',lambda m:'src="data:image/svg+xml;base64,'+base64.b64encode(open(d+m[1]+'.svg','rb').read()).decode()+'"',t)
+    t=re.sub(r'(?<![/\w.])([\w-]+(\.[\w-]+)+/[\w/.-]+\.pdf)',r'https://\1',t)
+    t=t.replace('<style>','<meta name="viewport" content="width=device-width,initial-scale=1">\n<meta name="description" content="A draft paper: pull low and let the wheels turn. A calculation from guesses, nothing tested.">\n<link rel="icon" href="../logo.svg" type="image/svg+xml">\n'+share('','Pull low and let the wheels turn','A draft paper about small stuck rovers. Calculated from guesses, nothing tested.','../')+'\n<style>',1)
+    t=t.replace('</style>','@media screen{body{font-size:1.0625rem;line-height:1.5;max-width:44rem;margin:0 auto;padding:16px;background:#fff;overflow-wrap:break-word}p{text-align:left}h1{font-size:1.5rem}h2{font-size:1.15rem;margin-top:20px}.by,.cap,figcaption,.ref li{font-size:.9rem}table{display:block;overflow-x:auto;font-size:.85rem}a{text-decoration:underline}}\n</style>\n<p><a href="../index.html">Back to GrappStar</a></p>',1)
+    os.makedirs(S+'pull-low',exist_ok=True); open(S+'pull-low/index.html','w').write('<main>\n'.join(t.split('<h1>',1)[:1]+['<h1>'+t.split('<h1>',1)[1]])+'\n</main>\n')
 def stamp():
+    paper()
     for f,(tit,desc) in HAND.items():
         p=S+f
         if not os.path.exists(p): continue
@@ -299,7 +313,7 @@ def stamp():
         if 'og:title' not in t: t=t.replace('<title>',share('',tit,desc,'../')+'\n<title>',1)
         if '<noscript' not in t:
             t=t.replace('<body>','<body>\n<noscript><p style="position:relative;z-index:99;max-width:32em;margin:0 auto;padding:16px;background:#181513;color:#f4efe8;font:1rem/1.5 system-ui,sans-serif">This page needs JavaScript. <a href="../machine.html" style="color:#E8622C">See the pictures and numbers instead</a>, or go <a href="../index.html" style="color:#E8622C">back to the start</a>.</p></noscript>',1)
-        if not f.startswith('rescue/') and '<main' not in t:
+        if f!='rescue/index.html' and '<main' not in t:
             t=t.replace('<body>','<body>\n<main style="display:contents">',1)
             i=t.find('<script',t.find('<body>')+6)
             while t[i-1000:i].count('<noscript')>t[i-1000:i].count('</noscript>'): i=t.find('<script',i+1)

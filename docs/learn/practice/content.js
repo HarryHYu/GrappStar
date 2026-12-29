@@ -127,7 +127,7 @@ const QUESTIONS = [
     nudge: 'What presses the tip against the soil? How much does the dart weigh, and what does the line do?',
     pts: ['We do not know yet. This is the biggest doubt in the dart.',
       'By our sums the weight alone presses each tip like 26 g. With the long leg out in front it is about 47 g.',
-      'By three sums the drills get past 2 cm in only 10 to 30 of 100 places in settled, moist garden soil. All the way in: 0 or 1.',
+      'By our sums the drills get past 2 cm in settled garden soil somewhere between hardly ever and nearly always. It depends on how hard the first 5 cm are. All the way in: rare.',
       'A gentle pull on the line would help a little more. But the winch cannot hold so gentle a pull, and a hard pull makes the tips skate.',
       'The cheap test: one printed drill, turned into the garden by hand, 20 minutes.'],
     f: ['What do you expect on a hard, dry crust?', 'It will only scratch. Then the dart has to come home and be thrown somewhere else.'],

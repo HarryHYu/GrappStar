@@ -26,4 +26,5 @@
 - [Pictures and films](media/README.md)
 - [Is there a business in it?](business/AFTER_THE_FINDINGS.md) Short answer: sell nothing, publish
 - [What changed when](LOG.md), newest at the bottom, and [records of the computer checks](test_runs)
+- [The long front page](README_long.md): more pictures, all the questions and answers, how to run the programs
 - Old, do not build from them: [front page of early December](README_dec2026_old.md), [front page of September](README_sep2026.md)

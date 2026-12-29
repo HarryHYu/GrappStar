@@ -34,7 +34,7 @@ Date, time: ____________ Weather, days since rain: ____________ Soil name: _____
 
 ## What this can show, and what not
 
-Calculated by `one_morning.py plan` (invented experiments, and a formula as a second way: same numbers). The scatter of one pull is not known. Pairs of road posts pulled by others give 28 %.
+Calculated by `one_morning.py plan` (invented experiments, and a formula as a second way: same numbers). The scatter of one pull is not known. We assume 28 %: that is what pairs of one timber and one steel road post of others give by our sum; they are not repeated pulls of one post.
 
 | Scatter of one pull | The 95 % range, 12 rounds | Sees a screw that holds 1.5 times as much | Sees one that holds 1.25 times | Sees 0.82 times |
 |---|---|---|---|---|

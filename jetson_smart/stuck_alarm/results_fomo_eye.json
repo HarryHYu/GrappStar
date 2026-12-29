@@ -1,0 +1,90 @@
+{
+ "dig_ins": 18,
+ "speed": {
+  "the project's eye": {
+   "answered": 0.452,
+   "error_m_s_median": 0.061,
+   "error_share_median": 0.192,
+   "wrong_of_answers": 0.268,
+   "says_stopped_while_driving": 0.157
+  },
+  "the project's eye, 1 s": {
+   "answered": 0.443,
+   "error_m_s_median": 0.097,
+   "error_share_median": 0.369,
+   "wrong_of_answers": 0.413,
+   "says_stopped_while_driving": 0.288
+  }
+ },
+ "alarm": {
+  "satellite (as before)": {
+   "project, before": {
+    "in_time": 8,
+    "late": 4,
+    "never": 6,
+    "seconds_ahead_median": 1.6,
+    "alarms_before_any_slip": 0
+   },
+   "project, after": {
+    "in_time": 10,
+    "late": 4,
+    "never": 4,
+    "seconds_ahead_median": 1.5,
+    "alarms_before_any_slip": 0
+   },
+   "half of the way lost": {
+    "in_time": 12,
+    "late": 6,
+    "never": 0,
+    "seconds_ahead_median": 1.3,
+    "alarms_before_any_slip": 2
+   }
+  },
+  "the project's eye": {
+   "project, before": {
+    "in_time": 4,
+    "late": 1,
+    "never": 13,
+    "seconds_ahead_median": 1.1,
+    "alarms_before_any_slip": 1
+   },
+   "project, after": {
+    "in_time": 6,
+    "late": 6,
+    "never": 6,
+    "seconds_ahead_median": 1.1,
+    "alarms_before_any_slip": 1
+   },
+   "half of the way lost": {
+    "in_time": 9,
+    "late": 9,
+    "never": 0,
+    "seconds_ahead_median": 1.1,
+    "alarms_before_any_slip": 8
+   }
+  },
+  "the project's eye, 1 s": {
+   "project, before": {
+    "in_time": 2,
+    "late": 1,
+    "never": 15,
+    "seconds_ahead_median": 9.1,
+    "alarms_before_any_slip": 1
+   },
+   "project, after": {
+    "in_time": 4,
+    "late": 7,
+    "never": 7,
+    "seconds_ahead_median": 1.3,
+    "alarms_before_any_slip": 4
+   },
+   "half of the way lost": {
+    "in_time": 8,
+    "late": 9,
+    "never": 1,
+    "seconds_ahead_median": 1.3,
+    "alarms_before_any_slip": 9
+   }
+  }
+ }
+}

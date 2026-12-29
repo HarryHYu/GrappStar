@@ -59,7 +59,6 @@ Read by `test_honest_words.py`. Each one is true as it stands: a thing somebody 
 - `docs/report/GrappStar_Report.md` built and measured
 - `docs/report/short/SHORT_REPORT.md` ## What will be measured in January
 - `docs/report/short/SHORT_REPORT.md` *A project about an anchor that a robot can throw, and about finding out where our own sums were wrong.
-- `docs/report/short/SHORT_REPORT.md` - A plain tent stake of 14 grams, set by hand, held 108 N in sandy soil and 243 N in firmer garden soil (one article, means of 6 pulls [R28]).
 - `docs/report/short/SHORT_REPORT.md` - In 2025 a university team working with NASA built a robot that throws a small plough [R1].
 - `docs/report/short/SHORT_REPORT.md` A car driver who is stuck gets out, hammers something into the ground, hooks a rope to it and winds the car free.
 - `docs/report/short/SHORT_REPORT.md` A first plastic dart was really printed, and its parts were tried for fit.
@@ -69,5 +68,4 @@ Read by `test_honest_words.py`. Each one is true as it stands: a thing somebody 
 - `docs/report/short/SHORT_REPORT.md` Only the black marks are measured, by other people.
 - `docs/report/short/SHORT_REPORT.md` That works surprisingly well.
 - `docs/report/short/SHORT_REPORT.md` There it was: a line that said that each drill can hold 25 N.
-- `docs/report/short/SHORT_REPORT.md` Two plastic darts were printed, the parts of one were tried for fit.
 - `docs/report/short/SHORT_REPORT.md` We tried our camera warning on other people's films: it came in time in 1 of 8 cases at best.

@@ -33,7 +33,7 @@ NUMBERS = [
     ("Pull limit in the program", "40 N, at most 50 N", L, "base/spec/params.py", r"tow_limit_n=40\.0, tow_limit_max_n=50\.0", "8 Dec 2026"),
     ("The winch without a program", "pulls 149 to 202 N, then pins break or the motor stops", C, RANGE, r"149 N \(full drum\) to 202 N \(empty\)", D),
     ("Rope test of the black dart", "80 N, 5 seconds", L, "kedge/round37.py", r"80 N \(8 kg\) on the PPA-CF frame; hold 5 s", D),
-    ("Drills get past 2 cm in settled, moist garden soil", "roughly 10 to 30 of 100 places, all the way in 0 or 1", C + " by three sums, for the leg out in front", "docs/next_version/drill_bite/second_chance/SECOND_CHANCE.md", r"past 2 cm in roughly 10 to 30 of 100 places by three sums, in lawns in 4 to 11, in dry ground hardly ever, and all the way in in 0 or 1", "24 Dec 2026"),
+    ("Drills get past 2 cm in settled, moist garden soil", "hardly ever to nearly always, by how hard the top 5 cm are (10 to 30 of 100 with the old guess); all the way in 0 to about 16", C + ", for the leg out in front", "docs/next_version/drill_bite/second_chance/SECOND_CHANCE.md", r"somewhere between hardly ever and nearly always by our sums", "29 Dec 2026"),
     ("Hold in settled, moist soil, drills all the way in", "38 N (20 to 60)", C, SOIL, r"Settled moist loam \| \*\*38 N\*\* \| 20 to 60 N", D),
     ("Hold in a dug bed, all the way in", "17 N (10 to 28)", C, SOIL, r"Freshly dug garden bed \| \*\*17 N\*\* \| 10 to 28 N", D),
     ("Hold in damp sand, all the way in", "14 N (8 to 25)", C, SOIL, r"Damp sand \| \*\*14 N\*\* \| 8 to 25 N", D),
@@ -50,7 +50,7 @@ NUMBERS = [
     ("Missions with the thrown 104 g scoop, 3 kg rover", "9 to 13 of 100 free it", C + ", two of the four factors guessed", "docs/next_version/scoop_tips/missions.txt", r"0\.3 3 kg 9 to 13;.*0\.5 3 kg 9 to 13", "24 Dec 2026"),
     ("Of 100 imagined places, 3 kg rover", "no machine 58, scoop laid by hand 32, screw 10", C + " from guesses", "docs/next_version/which_way/README.md", r"most likely none: 58 of 100 imagined places\. A scoop comes next with 32[\s\S]*The small screw has 10", "24 Dec 2026"),
     ("Whole missions with all three programs, dart program 5.1", "23 of 23 pass: 22 to the end, 1 stops on purpose", "simulated, a pretend machine", "systest/results/COMPARED.md", r"\*\*Now:\*\* dart program 5\.1, launcher program 3\.0\.8.*\*\*23 of 23 passed\.\*\*[\s\S]*in 22 the mission ran to its end[\s\S]*In 1 the right answer is to stop", "24 Dec 2026"),
-    ("Plough of a university team, dry sand", "75 N (58 to 90)", M, "README.md", r"\*\*measured\*\* 75 N on average \(five level pulls, 58 to 90 N", "2025"),
+    ("Plough of a university team, dry sand", "75 N (58 to 90)", M, "docs/README_long.md", r"\*\*measured\*\* 75 N on average \(five level pulls, 58 to 90 N", "2025"),
 ]
 
 # old words | what counts today
@@ -62,7 +62,7 @@ OLD = [
     (r"150 N[^.|]{0,40}rope test|rope test[^.|]{0,40}150 N", "rope test 80 N"), (r"strong (?:black )?dart[^.|]{0,40}\b8 kg|\b8 kg[^.|]{0,20}strong (?:black )?(?:dart|one)\b", "4 kg with the drills in the ground; 8 kg only for the rope's post, a hand holding the body"), (r"\b04_wheels_and_scoops\b|\bprint 04\b", "the salt cart left the plan on 24 December"),
     (r"\b[Aa]ll together about half\b|half of (?:them|it) (?:only laid out by hand|may be thrown)|\b78 of 100 in a simulation on hard ground", "a thrown scoop holds after 12 to 17 of 100 throws, a mission works in 9 to 13, and all 32 places are for a scoop laid by hand"),
     (r"\b86 (?:to|and) 100 of 100\b|[Ll]aid (?:down )?by hand[^.|]{0,60}\b86 (?:to|and) 100\b", "laid down by hand it holds in 10 to 100 of 100, we plan with 85"),
-    (r"\b9 (?:to|and) 21 of 100\b|past 2 cm in (?:only )?(?:15 to 2[456]|40 to 81)\b", "past 2 cm in roughly 10 to 30 of 100 places in settled, moist garden soil by three sums"),
+    (r"\b9 (?:to|and) 21 of 100\b|past 2 cm in (?:only )?(?:15 to 2[456]|40 to 81)\b", "past 2 cm somewhere between hardly ever and nearly always in settled, moist garden soil, by how hard the first 5 cm are"),
     (r"\bfive by five pulls\b|\b5 x 5 pulls\b", "6 rounds of 3 pulls, 18 a morning"),
 ]
 # the same digits, but another thing: file | words that must stand in the line
@@ -113,7 +113,7 @@ def table():
     o += ["", "\"Since\" is the day the number came into that file in this form.", "", "## Old numbers", "", "You find one of these in a paper, and it does not say \"old\"? Then the paper is behind.", "", "| Old | Today |", "|---|---|",
           "| 18.1 J, 8.2 m/s, 5.8 m with three springs | 14.8 J, 7.2 m/s, 4.8 m |", "| 12.1 J, 6.85 m/s (the launcher of November) | that launcher is gone |", "| holds 49 N in settled soil, 17 N in dry sand | 38 N and 6 N, only with the drills all the way in |",
           "| \"the winch stalls at about 75 N\" | only the program keeps the pull low |", "| rope test 150 N | 80 N |", "| strong dart, drills in the ground: stop at 8 kg | 4 kg. Only the test of the rope's post still goes to 8 kg: a hand holds the body, the drills carry nothing |", "| stands up in all 170, or all 125 landings | 1409 or 1410 of 1410 on smooth ground, less on rough ground |", "| the small cart in salt, print 04 | left the plan |",
-          "| a thrown scoop frees the rover in about half of the missions, 54 of 100 | 9 to 13 of 100 with today's light scoop |", "| of the scoop's 32 places 16 are for throwing | none, all 32 are laid down by hand |", "| a scoop laid down by hand holds in 86 to 100 of 100 | 10 to 100 of 100, we plan with 85 |", "| the drills get past 2 cm in 9 to 21 of 100 settled garden soils | roughly 10 to 30 of 100 places, settled and moist, by three sums |"]
+          "| a thrown scoop frees the rover in about half of the missions, 54 of 100 | 9 to 13 of 100 with today's light scoop |", "| of the scoop's 32 places 16 are for throwing | none, all 32 are laid down by hand |", "| a scoop laid down by hand holds in 86 to 100 of 100 | 10 to 100 of 100, we plan with 85 |", "| the drills get past 2 cm in 9 to 21 of 100 settled garden soils | hardly ever to nearly always, settled and moist, by how hard the first 5 cm are |"]
     return "\n".join(o) + "\n"
 
 

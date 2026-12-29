@@ -1,0 +1,57 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Does it drive back out?</title>
+<style>
+[hidden]{display:none!important} *{box-sizing:border-box} body{font:19px/1.4 Arial,Helvetica,sans-serif;margin:0;padding:12px;color:#111;max-width:560px}
+h1{font-size:25px;margin:2px 0 8px} ol{margin:6px 0;padding-left:22px} a{color:#06c}
+#n{font-size:46px;font-weight:bold;text-align:center;line-height:1.15;margin:6px 0 0} #try{text-align:center;margin:0 0 6px}
+.b{display:grid;grid-template-columns:1fr 1fr;gap:10px} button{font:inherit;border:3px solid #111;border-radius:14px;background:#fff;color:#111;padding:8px;min-height:48px;cursor:pointer}
+.d{display:flex;gap:6px;align-items:center;margin:6px 0} .d span{flex:0 0 76px;font-size:15px;line-height:1.15} .d button{flex:1;padding:4px 0;border-width:2px} .d button.on{background:#111;color:#fff}
+.b button{min-height:96px;font-size:28px;font-weight:bold} #yes{background:#111;color:#fff}
+#dots{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:10px 0} #dots i{width:26px;height:26px;border-radius:50%;border:3px solid #111} #dots i.y{background:#111} #dots i.x{border-color:#bbb}
+#say{border-left:6px solid #c50;background:#fff0e6;padding:10px;margin:10px 0} .small{font-size:16px;color:#444} .row{display:flex;gap:8px;margin:8px 0} .row button{flex:1}
+</style>
+<h1>Does it drive back out?</h1>
+<ol><li>Roll it forward one car length.</li><li>Let it spin in to the tape mark.</li><li>Tap both depths. Then slowly backwards, and tap what happened.</li></ol>
+<p class="small"><a href="DRIVE_BACK.pdf">Drawing and rules</a>. Radio car only; pushing by hand is no answer.</p>
+<div id="n" aria-live="polite"></div><p id="try"></p>
+<div class="d" id="wheel"><span>Wheel deep, mm</span></div><div class="d" id="track"><span>Track behind, mm</span></div>
+<div class="b"><button id="yes">OUT</button><button id="no">NOT OUT</button></div>
+<div id="dots"></div>
+<div id="say" hidden></div>
+<div class="row"><button id="undo">Undo last</button><button id="clear">Start again</button></div>
+<p class="small">A first hint in ten minutes. A toy car is much lighter than a 5 kg rover. Works without internet; stays on this phone.</p>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const DEPTHS = {wheel:[5,10,15,20,25], track:[0,5,10,15,20]};
+let L = [], pick = {wheel:null, track:null};
+try { const o = JSON.parse(localStorage.getItem("back2")); if (Array.isArray(o)) L = o.filter(x => x && (x.out === 0 || x.out === 1) && DEPTHS.wheel.includes(x.wheel) && DEPTHS.track.includes(x.track)).slice(0, 10); } catch (e) {}
+const save = () => { try { localStorage.setItem("back2", JSON.stringify(L)); } catch (e) {} };
+for (const k in DEPTHS) for (const v of DEPTHS[k]) {                       // the depths stay chosen for the next try: tap only what changed
+  const b = document.createElement("button"); b.textContent = v; b.onclick = () => { pick[k] = v; show(); }; b.dataset.v = v; $(k).appendChild(b);
+}
+function show() {
+  const n = L.length, out = L.reduce((s, x) => s + x.out, 0), done = n >= 10, ready = pick.wheel !== null && pick.track !== null;
+  for (const k in DEPTHS) $(k).querySelectorAll("button").forEach(b => b.classList.toggle("on", +b.dataset.v === pick[k]));
+  $("n").textContent = `${out} out of ${n}`;
+  $("try").textContent = done ? "Done." : ready ? `Try ${n + 1} of 10` : `Try ${n + 1} of 10: tap both depths`;
+  $("yes").disabled = $("no").disabled = done || !ready;
+  $("dots").innerHTML = Array.from({length:10}, (_, i) => `<i class="${i >= n ? "x" : L[i].out ? "y" : ""}"></i>`).join("");
+  let t = "";
+  if (done) {
+    t = out >= 7 ? `<b>Out ${out} of 10:</b> this speaks for our guess, that a dug-in car mostly drives back out.`
+      : out <= 3 ? `<b>Out ${out} of 10:</b> this speaks for the other set, built on the grain simulation, that it mostly stays stuck.`
+      : `<b>Out ${out} of 10:</b> this speaks for a third sum in between. A likely result, and a useful one.`;
+    const by = {};
+    for (const x of L) { const d = x.wheel - x.track; const g = by[d] || (by[d] = [0, 0]); g[0] += x.out; g[1]++; }
+    t += " Wheel deeper than its track: " + Object.keys(by).map(Number).sort((a, b) => a - b).map(d => `by ${d} mm, out ${by[d][0]} of ${by[d][1]}`).join("; ") + ".";
+    t += " A first hint: one toy, one sand.";
+  }
+  $("say").hidden = !t; $("say").innerHTML = t;
+}
+const add = o => { if (L.length >= 10 || pick.wheel === null || pick.track === null) return; L.push({out:o, wheel:pick.wheel, track:pick.track}); save(); show(); };
+$("yes").onclick = () => add(1); $("no").onclick = () => add(0);
+$("undo").onclick = () => { L.pop(); save(); show(); };
+$("clear").onclick = () => { if (confirm("Empty all tries?")) { L = []; save(); show(); } };
+show();
+</script>
+</html>

@@ -56,6 +56,7 @@ h3{font-size:14px;text-transform:uppercase;color:var(--o);letter-spacing:.05em}
 #acts button{touch-action:none;font-size:14px;padding:6px 10px;min-height:40px}#acts button.on{background:var(--o);border-color:var(--o);color:#1b0d06}
 textarea{width:100%;margin-top:10px;background:#1a1410;color:var(--bone);border:2px solid #4a3a30;border-radius:10px;padding:8px;font:500 14px/1.4 system-ui,sans-serif;resize:none}
 body:has(.screen:not([hidden])) #note{display:none}
+@media (min-width:1000px) and (min-height:650px){#hint{font-size:28px;width:min(80vw,960px)}.hud b{font-size:28px}button{font-size:22px;min-height:60px}.card{width:min(100%,620px)}p{font-size:22px}.grid button{font-size:24px;min-height:70px}h3{font-size:20px}#note{font-size:16px}}
 #heads button.look{animation:look .7s ease-in-out infinite alternate}
 @keyframes look{from{box-shadow:0 0 0 0 #ffd23f}to{box-shadow:0 0 0 7px #ffd23f66;border-color:#ffd23f}}
 @media (max-height:500px){
@@ -63,6 +64,9 @@ body:has(.screen:not([hidden])) #note{display:none}
   h1{font-size:30px}h3{font-size:12px}#grid2{grid-template-columns:repeat(6,1fr)}#grid2 button{min-height:40px}#acts{bottom:calc(58px + env(safe-area-inset-bottom))}.grid{grid-template-columns:repeat(10,1fr);gap:4px;margin:8px 0}.card{width:min(100%,560px)}p{margin:4px 0}.row{margin-top:8px}.stars{font-size:40px}
 }
 @media (max-width: 380px) { #title { font-size: 13px } }
+@media (max-width: 340px) { #title { font-size: 11px; white-space: normal } .hud { gap: 5px } .hud button { padding: 6px 9px; min-width: 42px } }
+/* one thumb: on an upright phone the choice buttons sit at the bottom, under the rover */
+@media (orientation:portrait){#heads{top:auto;bottom:calc(30px + env(safe-area-inset-bottom))}#acts{bottom:calc(28px + env(safe-area-inset-bottom));gap:6px}}
 </style>
 </head>
 <body>
@@ -84,7 +88,7 @@ body:has(.screen:not([hidden])) #note{display:none}
   <div class="row"><button class="go" id="bPlay">Play</button><button id="bDaily">Daily throw</button><button id="bMute2">Sound: on</button></div>
   <p><button id="bDel" hidden>Delete best times</button></p>
   <p style="font-size:12px">A game, not a simulation of the real machine.</p>
-  <p style="font-size:13px"><a href="../index.html" style="color:var(--dim);pointer-events:auto">← Back to GrappStar</a></p>
+  <p style="font-size:13px"><a href="../index.html" style="color:var(--dim);pointer-events:auto;display:inline-block;padding:12px">← Back to GrappStar</a></p>
 </div></div>
 <div class="screen" id="result" hidden><div class="card">
   <h2 id="rTitle"></h2><div class="stars" id="rStars"></div><p id="rText"></p>

@@ -4,7 +4,7 @@ import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
 import { toCreasedNormals, mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 
-const M = window.GS_MODEL, V3 = THREE.Vector3, M4 = THREE.Matrix4, $ = q => document.querySelector(q);
+const M = window.GS_MODEL, CFG = M.config, VIEWS = Object.fromEntries(CFG.views.map(v => [v.id, v])), V3 = THREE.Vector3, M4 = THREE.Matrix4, $ = q => document.querySelector(q);
 const HOT = new THREE.Color("#e8622c"), clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), ease = x => (x = clamp(x), x * x * (3 - 2 * x)), seg = (t, a, b) => ease((t - a) / (b - a)), lerp = (a, b, t) => a + (b - a) * t;
 
 async function unpack() {
@@ -23,9 +23,11 @@ const controls = new OrbitControls(camera, canvas); controls.enableDamping = tru
 
 let dirty = true; const redraw = () => { dirty = true; };
 const parts = [], pick = [], machine = new THREE.Group(), world = new THREE.Group(); scene.add(world, machine);
-const piv = {}; for (const [k, p] of Object.entries(M.piv)) piv[k.slice(5)] = new V3(...p.at);
-const EX = new V3(...M.piv.dart_leg.x).normalize(), EY = new V3(...M.piv.dart_leg.y).normalize(), EZ = new V3().crossVectors(EX, EY).normalize();
-const AIM = new V3(M.R[0][0], M.R[1][0], M.R[2][0]).normalize();          // the way the rail points: forward and up
+// the joints of the machine that "how it works" moves (only a machine that has them shows that button)
+const piv = {}; for (const [k, p] of Object.entries(M.piv ?? {})) piv[k.slice(5)] = new V3(...p.at);
+function frameOf(name) { const p = M.piv?.[name]; if (!p) return [new V3(1, 0, 0), new V3(0, 1, 0), new V3(0, 0, 1)]; const x = new V3(...p.x).normalize(), y = new V3(...p.y).normalize(); return [x, y, new V3().crossVectors(x, y).normalize()]; }
+const [EX, EY, EZ] = frameOf("dart_leg");
+const AIM = M.R ? new V3(M.R[0][0], M.R[1][0], M.R[2][0]).normalize() : new V3(1, 0, 0);   // the way the rail points: forward and up
 
 const mats = {};
 function material(key, ghost = 0, hot = false) {
@@ -50,26 +52,19 @@ function build(buf) {
 }
 
 // ------------------------------------------------------------------ apart
+// Each group spreads out from its own middle: along its axes by "spread", then up by "lift". A part may add "shift" (along the same axes) or set "off" (its whole way).
 let dartC, launchC;
 function layout() {
-  const bd = new THREE.Box3(), bl = new THREE.Box3(); for (const p of parts) (p.g === "dart" ? bd : bl).union(p.box);
-  dartC = bd.getCenter(new V3()); launchC = bl.getCenter(new V3());
+  const boxes = {}; for (const p of parts) (boxes[p.g] ??= new THREE.Box3()).union(p.box);
+  const mids = Object.fromEntries(Object.entries(boxes).map(([g, b]) => [g, b.getCenter(new V3())]));
+  dartC = mids.dart; launchC = mids.launcher;
   const n = parts.length;
   parts.forEach((p, i) => {
-    p.order = i / (n - 1);
-    const r = p.c.clone().sub(p.g === "dart" ? dartC : launchC), off = new V3();
-    if (p.g === "dart") {                                                   // along the dart a little, away from its middle line a lot, and all of it above the rail
-      off.addScaledVector(EX, r.dot(EX) * 1.15).addScaledVector(EY, r.dot(EY) * 2.8).addScaledVector(EZ, r.dot(EZ) * 3.1);
-      const lift = { frame: [0, 0], wires: [0, -62], dline: [70, 0], covers: [0, 58], lid: [28, 66], tray1: [-30, -40], tray2: [30, 40], cells: [0, 44], caps: [0, -34] }[p.k];
-      if (lift) off.addScaledVector(EX, lift[0]).addScaledVector(EZ, lift[1]);
-      off.z += 170;
-    } else {
-      off.copy(r).multiplyScalar(0.62); off.z *= 1.3;
-      if (p.k === "plate") off.set(0, 0, -90);
-      if (p.k === "deck") off.z -= 40;
-      const up = { screws: 115, linserts: -45, springs: 130, blid: 150, ebox: 20, computer: 110 }[p.k]; if (up) off.z += up;
-    }
-    p.off = off;
+    p.order = i / Math.max(1, n - 1);
+    if (p.way) { p.off = new V3(...p.way); return; }
+    const g = CFG.groups[p.g] ?? {}, axes = frameOf(g.axes), spread = g.spread ?? [0.7, 0.7, 0.8], r = p.c.clone().sub(mids[p.g]), off = new V3();
+    axes.forEach((a, k) => off.addScaledVector(a, r.dot(a) * spread[k] + (p.shift?.[k] ?? 0)));
+    p.off = off.add(new V3(...(g.lift ?? [0, 0, 0])));
   });
 }
 let apart = 0;
@@ -84,7 +79,7 @@ function visibleBox(e) {
 
 // ------------------------------------------------------------------ camera
 let fly = null;
-const VIEW = { all: [0.55, -1, 0.55], dart: [0.45, -1, 0.5], launcher: [0.55, -1, 0.55], electronics: [0.25, -0.75, 1], how: [0.1, -1, 0.28] };
+const camDir = v => (v === "how" ? [0.1, -1, 0.28] : VIEWS[v].camera);
 function fit(boxes, dir, fill = 1, quick = false) {
   const list = [boxes].flat(), all = list.reduce((a, b) => a.union(b), new THREE.Box3());
   const d = new V3(...dir).normalize(), c = all.getCenter(new V3()), x = new V3().crossVectors(new V3(0, 0, 1), d).normalize(), y = new V3().crossVectors(d, x);
@@ -130,22 +125,37 @@ function show() {                                                            // 
 }
 
 // ------------------------------------------------------------------ views
-let view = "all", selected = null;
+let view = CFG.views[0].id, selected = null, ready = false;
 function setView(v, quick = false) {
   if (view === "how" && v !== "how") leaveHow();
   view = v; selected = null; $("#card").hidden = true;
   document.querySelectorAll("nav button").forEach(b => b.setAttribute("aria-pressed", b.dataset.view === v));
-  $("#how").hidden = v !== "how"; $("#slide").hidden = v === "how";
+  $("#how").hidden = v !== "how"; $("#slide").hidden = v === "how"; arLink();
+  const def = VIEWS[v] ?? {};                                        // a view shows one group, or all; "electric" makes the rest a ghost
   for (const p of parts) {
-    p.shown = v === "dart" ? p.g === "dart" : v === "launcher" ? p.g === "launcher" : true;
-    p.ghost = v !== "electronics" ? 0 : !p.e ? 0.035 : p.k === "ebox" || p.k === "blid" || p.k === "frame" ? 0.16 : 0;
-    p.faint = v === "electronics" && !p.e;
+    p.shown = !def.group || p.g === def.group;
+    p.ghost = !def.electric ? 0 : !p.e ? 0.035 : p.shell ? 0.16 : 0;
+    p.faint = !!def.electric && !p.e;
   }
   show();
   if (v === "how") { apart = 0; $("#apart").value = 0; place(0); enterHow(quick); }
-  else { place(apart); fit(visibleBox(apart), VIEW[v], 1.02, quick); }
+  else { place(apart); fit(visibleBox(apart), camDir(v), 1.02, quick); }
   redraw();
 }
+// ------------------------------------------------------------------ on your table: iPhone and iPad open the .usdz, Android the .glb (needs https), a computer shows nothing
+const ios = document.createElement("a").relList?.supports?.("ar"), android = /Android/i.test(navigator.userAgent) && location.protocol === "https:";
+if (ios || android) {
+  const label = '<svg xmlns="http://www.w3.org/2000/svg" width="304" height="80"><rect x="1" y="1" width="302" height="78" rx="6" fill="#14171c" stroke="#e8622c" stroke-width="2"/><text x="152" y="49" text-anchor="middle" font-family="-apple-system,system-ui,Roboto,sans-serif" font-size="25" font-weight="700" letter-spacing="1.5" fill="#eef1f4">ON YOUR TABLE</text></svg>';
+  const img = new Image(); img.alt = ""; img.src = "data:image/svg+xml," + encodeURIComponent(label); $("#ar").append(img); $("#ar").hidden = false;
+}
+function arLink() {
+  const list = CFG.ar ?? [], f = (list.find(a => a.group && a.group === VIEWS[view]?.group) ?? list.find(a => !a.group))?.file, a = $("#ar");
+  if (!f) { a.hidden = true; return; }
+  if (ios) a.href = `ar/${f}.usdz#allowsContentScaling=0`;                  // true size
+  else if (android) a.href = "intent://arvr.google.com/scene-viewer/1.0?file=" + encodeURIComponent(new URL(`ar/${f}.glb`, location.href).href) + "&mode=ar_preferred&resizable=false&title=" + encodeURIComponent(CFG.name)
+    + "#Intent;scheme=https;package=com.google.android.googlequicksearchbox;action=android.intent.action.VIEW;S.browser_fallback_url=" + encodeURIComponent(location.href) + ";end;";
+}
+
 // ------------------------------------------------------------------ a tapped part
 function select(p) {
   selected = p; const card = $("#card"); if (parts.length) show();
@@ -167,24 +177,18 @@ addEventListener("pointerup", e => {
   down = null;
 });
 $("#card button").onclick = () => select(null);
-document.querySelectorAll("nav button").forEach(b => b.onclick = () => setView(b.dataset.view));
+document.querySelectorAll("nav button").forEach(b => b.onclick = () => ready && setView(b.dataset.view));
 $("#apart").addEventListener("input", e => {
   apart = e.target.value / 1000; place(apart); show();
   fit(visibleBox(apart), camera.position.clone().sub(controls.target).toArray(), 1.02, true);
 });
 const zoom = k => { fly = null; camera.position.sub(controls.target).multiplyScalar(k).clampLength(controls.minDistance, controls.maxDistance).add(controls.target); redraw(); };
 $("#in").onclick = () => zoom(0.8); $("#out").onclick = () => zoom(1.25);
-$("#home").onclick = () => { if (view === "how") return step(cur, false); fit(visibleBox(apart), VIEW[view], 1.02); };
+$("#home").onclick = () => { if (view === "how") return step(cur, false); fit(visibleBox(apart), camDir(view), 1.02); };
 addEventListener("keydown", e => { if (e.key === "Escape") select(null); });
 controls.addEventListener("change", redraw);
 
 // ------------------------------------------------------------------ pulled apart: thin lines with the names of the most important parts
-const NAMES = {
-  all: "drills leg camera cells springs sled rail big motor drum computer battery",
-  dart: "frame drills drm leg nose cells camera brain vtx armm covers tail",
-  launcher: "rail sled springs big drive motor drum sider three wframe watch computer",
-  electronics: "computer control driver receiver watch battery ebox brain cells camera vtx up",
-};
 const svg = $("#names"), tags = new Map();
 function tag(p) {
   if (tags.has(p)) return tags.get(p);
@@ -198,7 +202,7 @@ function names() {
   if (!a) return;
   const w = innerWidth, h = innerHeight, wide = w >= 900, top = $("header").offsetHeight + 4, low = h - $("footer").offsetHeight - 4 - (wide ? 0 : 0), v = new V3();
   camera.updateMatrixWorld();
-  const list = NAMES[view].split(" ").map(k => parts.find(p => p.k === k && p.shown && !p.faint)).filter(Boolean).map(p => {
+  const list = (VIEWS[view].names ?? "").split(" ").map(k => parts.find(p => p.k === k && p.shown && !p.faint)).filter(Boolean).map(p => {
     v.copy(p.c).add(p.group.position).project(camera); return { p, x: (v.x + 1) / 2 * w, y: (1 - v.y) / 2 * h };
   }).sort((a, b) => a.x - b.x);
   const half = Math.ceil(list.length / 2), gap = wide ? 30 : 24;
@@ -368,7 +372,7 @@ function step(i, play = true) {
   cur = i; select(null);
   document.querySelectorAll(".step").forEach((b, k) => b.setAttribute("aria-pressed", k === i));
   $("#how h2").textContent = `${i + 1}. ${STEPS[i][0]}`; $("#how p").textContent = STEPS[i][1];
-  fit(howBox(i), i === 0 ? [-0.15, -1, 0.3] : i === 4 ? [0.8, -1, 0.3] : i >= 2 && i <= 3 ? [0.3, -1, 0.2] : VIEW.how, 1.0);
+  fit(howBox(i), i === 0 ? [-0.15, -1, 0.3] : i === 4 ? [0.8, -1, 0.3] : i >= 2 && i <= 3 ? [0.3, -1, 0.2] : camDir("how"), 1.0);
   t0 = performance.now() + 650; playing = play; frame(i, play ? 0 : 1);
 }
 function enterHow(quick) { extras.visible = rover.visible = rope.visible = true; step(0); if (quick && fly) fly.t -= 1000; }
@@ -376,14 +380,14 @@ function leaveHow() {
   extras.visible = rover.visible = rope.visible = crumbs.visible = shadow.visible = false; playing = false;
   for (const p of parts) for (const mesh of p.meshes) { mesh.matrix.identity(); mesh.matrixWorldNeedsUpdate = true; mesh.visible = true; }
 }
-STEPS.forEach((s, i) => { const b = document.createElement("button"); b.className = "step"; b.textContent = i + 1; b.setAttribute("aria-label", s[0]); b.onclick = () => step(i); $("#how .steps").append(b); });
+if (CFG.how) STEPS.forEach((s, i) => { const b = document.createElement("button"); b.className = "step"; b.textContent = i + 1; b.setAttribute("aria-label", s[0]); b.onclick = () => step(i); $("#how .steps").append(b); });
 
 // ------------------------------------------------------------------ run
 let lastW = 0, lastH = 0, bench = false, quickLoop = false, balls = null;
 const LOOP_EL = 0.45;
 function loopFrame(u) {                                                       // u = 0..1, the last picture leads back into the first
   if (!quickLoop) {
-    quickLoop = true; setView("all", true); document.body.classList.add("loop"); resize(); controls.enableDamping = false;
+    quickLoop = true; setView(CFG.views[0].id, true); document.body.classList.add("loop"); resize(); controls.enableDamping = false;
     balls = [0, 1].map(e => {                                                   // how far the camera must be so that no part leaves the picture at any angle
       const boxes = visibleBox(e), c = boxes.reduce((a, b) => a.union(b), new THREE.Box3()).getCenter(new V3()), tv = Math.tan(camera.fov * Math.PI / 360), o = new V3(), z = new V3(0, 0, 1);
       let far = 0;
@@ -405,7 +409,7 @@ function loopFrame(u) {                                                       //
 function resize() {
   const w = innerWidth, h = innerHeight; if (w === lastW && h === lastH) return; lastW = w; lastH = h;
   renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix();
-  if (parts.length) { if (view === "how") step(cur, false); else fit(visibleBox(apart), VIEW[view], 1.02, true); }
+  if (parts.length) { if (view === "how") step(cur, false); else fit(visibleBox(apart), camDir(view), 1.02, true); }
   redraw();
 }
 addEventListener("resize", resize);
@@ -423,7 +427,7 @@ function tick(now) {
   const started = performance.now();
   try { build(await unpack()); }
   catch (e) { $("#load").textContent = "This browser cannot show the model"; throw e; }
-  stage(); resize(); setView("all", true); $("#load").hidden = true;
+  if (CFG.how) stage(); resize(); ready = true; setView(CFG.views[0].id, true); renderer.render(scene, camera); $("#load").hidden = true; $("#poster").hidden = true;
   requestAnimationFrame(tick);
   window.GS = {                                                                   // for the tests and the loop
     ready: performance.now() - started, parts, select, setView, step, loopFrame, camera, frame: (i, t) => { playing = false; window.GS.settle(); frame(i, t); },

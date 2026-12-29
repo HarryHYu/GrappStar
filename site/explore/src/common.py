@@ -1,9 +1,8 @@
-"""Shared by build.py (the page) and ar.py (the files for a real table): colours, which piece belongs to which part, and the thinning."""
+"""Shared by build.py (the page) and ar.py (the files for a real table): colours, reading a machine (config + models), and the thinning."""
 import os, sys, json
 import numpy as np
 import meshoptimizer as mo
-HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
-import parts as PARTS
+HERE = os.path.dirname(os.path.abspath(__file__))
 
 # colours of the page, by the film's material names: (colour, metalness, roughness, opacity)
 C = dict(ppacf=("#23262b", .15, .62), pla_blue=("#2456c9", .05, .45), pla_grey=("#9da3ab", .05, .5), pla_white=("#e6e6e1", 0, .5), pla_drill=("#e8622c", .05, .45),
@@ -20,25 +19,42 @@ C = dict(ppacf=("#23262b", .15, .62), pla_blue=("#2456c9", .05, .45), pla_grey=(
          brio_alu=("#b9bdc4", .85, .3), brio_black=("#141518", .2, .45), brio_soft=("#24262a", 0, .7), brio_glass=("#0b1226", .5, .08), brio_iris=("#1c2c55", .4, .2), brio_led=("#7ef0a0", 0, .4),
          rc_case=("#9096a0", .75, .4), rc_end=("#c0c4ca", .75, .35), rc_glass=("#0e1620", .3, .1), rc_digit=("#ff453a", 0, .4), rc_ink=("#d8dbe0", 0, .5))
 
-table = [(r, "dart", r[0] in PARTS.DART_ELECTRIC) for r in PARTS.DART] + [(r, "launcher", False) for r in PARTS.LAUNCHER] + [(r, "launcher", True) for r in PARTS.ELECTRONICS]
-
-
 def look(name):
     """materials that look the same share one name (fewer draw calls)"""
     return next(k for k, v in C.items() if v == C[name])
 
 
-def load(path):
-    src = np.load(path); meta = json.loads(str(src["meta"])); owner = {}
+def stl(path):
+    """one .stl (binary or text) -> points, triangles"""
+    raw = open(path, "rb").read(); n = int.from_bytes(raw[80:84], "little")
+    if len(raw) == 84 + 50 * n: v = np.frombuffer(raw, np.dtype([("n", "<f4", 3), ("v", "<f4", (3, 3)), ("a", "<u2")]), n, 84)["v"].reshape(-1, 3)
+    else: v = np.array([l.split()[1:4] for l in raw.decode("ascii", "replace").splitlines() if l.strip().startswith("vertex")], np.float32)
+    return v.astype(np.float32), np.arange(len(v), dtype=np.int32).reshape(-1, 3)
+
+
+def load(config, models):
+    """-> config, arrays, meta, {index of a piece: index of its part}. models: the .npz of export.py or a folder of .stl files"""
+    cfg = json.load(open(config))
+    for name, (colour, metal, rough, *alpha) in cfg.get("colours", {}).items(): C[name] = (colour, metal, rough, *alpha)
+    if os.path.isdir(models):
+        src, names = {}, sorted(f for f in os.listdir(models) if f.lower().endswith(".stl"))
+        objects = [dict(name=f[:-4], where="", mats=[None], joint="") for f in names]
+        for i, f in enumerate(names): src[f"v{i}"], src[f"f{i}"] = stl(os.path.join(models, f)); src[f"m{i}"] = np.zeros(len(src[f"f{i}"]), np.int32)
+        meta = dict(objects=objects, extra={})
+    else:
+        src = np.load(models); meta = json.loads(str(src["meta"]))
+    owner = {}
     for i, o in enumerate(meta["objects"]):
         hits = []
-        for n, (row, grp, el) in enumerate(table):
-            for pat in row[4].split():
+        for n, row in enumerate(cfg["parts"]):
+            for pat in row["pieces"].split():
                 if pat == o["name"]: hits.append((2, n))
                 elif pat.endswith("*") and o["name"].startswith(pat[:-1]): hits.append((1, n))
-        if not hits: sys.exit("no part for " + o["name"])
-        owner[i] = max(hits)[1]
-    return src, meta, owner
+        if not hits: sys.exit("no part takes the piece " + o["name"] + " (add it to \"pieces\" of a part in the config)")
+        owner[i] = max(hits)[1]; row = cfg["parts"][owner[i]]
+        if o["mats"] == [None]:
+            o["mats"] = [row.get("colour", "pla_grey")]; o["where"] = row.get("group", "all"); o["own"] = True
+    return cfg, src, meta, owner
 
 
 def weld(v, f, tol=0.002):
@@ -58,13 +74,13 @@ def ribbed(v, sides=12, pitch=3.1):
     return V.astype(np.float32), np.array(F, np.int64)
 
 
-def thin(name, v, f, lean=1.0):
+def thin(name, v, f, lean=1.0, own=False):
     """fewer triangles, the shape kept within err millimetres"""
     if name.startswith("base_coil"): return ribbed(v)
     v, f = weld(v, f)
-    dart = name.startswith("dart_"); thread = name == "rope" or name.startswith(("dart_wires", "dart_rope", "dart_knot", "dart_ends"))
+    dart = own or name.startswith("dart_"); thread = name == "rope" or name.startswith(("dart_wires", "dart_rope", "dart_knot", "dart_ends"))
     err = (0.2 if dart else 0.6) * lean
-    cap = 11000 if name == "dart_frame" else 1800 if dart else 1900
+    cap = 6000 if own else 11000 if name == "dart_frame" else 1800 if dart else 1900
     if name == "rope": cap, err = 2600, 0.6
     elif name.startswith("dart_wires"): cap, err = 380, 0.3
     elif name in ("dart_rope", "dart_knot", "dart_ends"): cap, err = 260, 0.25
@@ -97,7 +113,7 @@ def pieces(src, meta, lean=1.0):
             sel = f[mi == k] if len(o["mats"]) > 1 else f
             if not len(sel): continue
             used, inv = np.unique(sel, return_inverse=True)
-            tv, tf = thin(o["name"], v[used], inv.reshape(-1, 3), lean)
+            tv, tf = thin(o["name"], v[used], inv.reshape(-1, 3), lean, o.get("own", False))
             if not len(tf): continue
             if mat not in C: sys.exit("no colour for " + mat)
             yield i, look(mat), tv, tf

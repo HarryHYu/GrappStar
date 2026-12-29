@@ -1,13 +1,17 @@
 """The same models in true size for a real table: ar/*.glb (Android) and ar/*.usdz (iPhone, iPad). Metres, y up, standing on the floor.
-    <python with numpy, meshoptimizer, usd-core> site/explore/src/ar.py MACHINE.npz"""
+    <python with numpy, meshoptimizer, usd-core> src/ar.py machine.json MODELS [OUTFOLDER]"""
 import os, sys, json, struct, tempfile, zipfile
 import numpy as np
-from common import C, HERE, load, pieces
+from common import C, load, pieces
 from pxr import Usd, UsdGeom, UsdShade, UsdUtils, Sdf, Gf, Vt
 
-src, meta, owner = load(sys.argv[1]); objs = meta["objects"]; P = meta["extra"]["piv"]["dart_leg"]
-EX, EY = np.array(P["x"]), np.array(P["y"]); EZ = np.cross(EX, EY); LEVEL = np.stack([-EX, -EY, EZ])     # the dart lying level, nose along +x
-OUT = os.path.join(HERE, "..", "ar"); os.makedirs(OUT, exist_ok=True)
+CFG, src, meta, owner = load(sys.argv[1], sys.argv[2]); objs = meta["objects"]
+OUT = os.path.join(os.path.abspath(sys.argv[3] if len(sys.argv) > 3 else os.path.dirname(os.path.abspath(sys.argv[1]))), "ar"); os.makedirs(OUT, exist_ok=True)
+
+
+def lying(pivot):
+    """turns the group that has this joint level, nose along +x"""
+    p = meta["extra"]["piv"][pivot]; x, y = np.array(p["x"]), np.array(p["y"]); return np.stack([-x, -y, np.cross(x, y)])
 linear = lambda h: [((c / 12.92) if c <= 0.04045 else ((c + 0.055) / 1.055) ** 2.4) for c in (int(h[i:i + 2], 16) / 255 for i in (1, 3, 5))]
 
 
@@ -25,18 +29,18 @@ def creased(v, f, angle=48.0):
     return v[corner_v[first]], out[first], inv.reshape(-1, 3)
 
 
-def model(which, lean):
+def model(group, lean, level=None):
     """-> {material: (points in metres, normals, triangles)}"""
     groups = {}
     for i, mat, v, f in pieces(src, meta, lean):
-        if which == "dart" and objs[i]["where"] != "dart": continue
+        if group and CFG["parts"][owner[i]].get("group") != group: continue
         groups.setdefault(mat, []).append((v.astype(float), f))
     out = {}
     for mat, g in sorted(groups.items()):
         V, F, n = [], [], 0
         for v, f in g: V.append(v); F.append(f + n); n += len(v)
         v, f = np.vstack(V), np.vstack(F)
-        if which == "dart": v = v @ LEVEL.T
+        if level: v = v @ lying(level).T
         out[mat] = [np.stack([v[:, 0], v[:, 2], -v[:, 1]], 1) / 1000.0, f]
     lo = np.min([v.min(0) for v, _ in out.values()], 0); hi = np.max([v.max(0) for v, _ in out.values()], 0)
     move = np.array([(lo[0] + hi[0]) / 2, lo[1], (lo[2] + hi[2]) / 2])
@@ -57,7 +61,7 @@ def glb(path, m):
         prims.append(dict(attributes=dict(POSITION=put(v.astype(np.float32), "VEC3", 5126, 34962, True), NORMAL=put(n.astype(np.float32), "VEC3", 5126, 34962)),
                           indices=put(f.astype(np.uint16 if small else np.uint32).reshape(-1), "SCALAR", 5123 if small else 5125, 34963), material=len(mats) - 1))
     while len(blob) % 4: blob.append(0)
-    j = json.dumps(dict(asset=dict(version="2.0", generator="GrappStar ar.py"), scene=0, scenes=[dict(nodes=[0])], nodes=[dict(mesh=0, name="GrappStar")], meshes=[dict(primitives=prims)],
+    j = json.dumps(dict(asset=dict(version="2.0", generator="ar.py"), scene=0, scenes=[dict(nodes=[0])], nodes=[dict(mesh=0, name=CFG["name"])], meshes=[dict(primitives=prims)],
                         materials=mats, accessors=acc, bufferViews=views, buffers=[dict(byteLength=len(blob))]), separators=(",", ":")).encode()
     j += b" " * (-len(j) % 4)
     open(path, "wb").write(struct.pack("<4sII", b"glTF", 2, 28 + len(j) + len(blob)) + struct.pack("<I4s", len(j), b"JSON") + j + struct.pack("<I4s", len(blob), b"BIN\0") + bytes(blob))
@@ -66,14 +70,14 @@ def glb(path, m):
 def usdz(path, m):
     with tempfile.TemporaryDirectory() as d:
         usdc = os.path.join(d, "model.usdc"); st = Usd.Stage.CreateNew(usdc); UsdGeom.SetStageMetersPerUnit(st, 1.0); UsdGeom.SetStageUpAxis(st, UsdGeom.Tokens.y)
-        root = UsdGeom.Xform.Define(st, "/GrappStar"); st.SetDefaultPrim(root.GetPrim()); Usd.ModelAPI(root.GetPrim()).SetKind("component")
+        root = UsdGeom.Xform.Define(st, "/Machine"); st.SetDefaultPrim(root.GetPrim()); Usd.ModelAPI(root.GetPrim()).SetKind("component")
         for name, (v, n, f) in m.items():
             colour, metal, rough, *alpha = C[name]
-            mat = UsdShade.Material.Define(st, f"/GrappStar/Materials/{name}"); sh = UsdShade.Shader.Define(st, f"/GrappStar/Materials/{name}/Surface"); sh.CreateIdAttr("UsdPreviewSurface")
+            mat = UsdShade.Material.Define(st, f"/Machine/Materials/{name}"); sh = UsdShade.Shader.Define(st, f"/Machine/Materials/{name}/Surface"); sh.CreateIdAttr("UsdPreviewSurface")
             sh.CreateInput("diffuseColor", Sdf.ValueTypeNames.Color3f).Set(Gf.Vec3f(*linear(colour))); sh.CreateInput("metallic", Sdf.ValueTypeNames.Float).Set(float(metal)); sh.CreateInput("roughness", Sdf.ValueTypeNames.Float).Set(float(rough))
             if alpha: sh.CreateInput("opacity", Sdf.ValueTypeNames.Float).Set(float(alpha[0]))
             mat.CreateSurfaceOutput().ConnectToSource(sh.ConnectableAPI(), "surface")
-            g = UsdGeom.Mesh.Define(st, f"/GrappStar/{name}"); pts = Vt.Vec3fArray.FromNumpy(v.astype(np.float32))
+            g = UsdGeom.Mesh.Define(st, f"/Machine/{name}"); pts = Vt.Vec3fArray.FromNumpy(v.astype(np.float32))
             g.CreatePointsAttr(pts); g.CreateFaceVertexCountsAttr(Vt.IntArray.FromNumpy(np.full(len(f), 3, np.int32))); g.CreateFaceVertexIndicesAttr(Vt.IntArray.FromNumpy(f.astype(np.int32).reshape(-1)))
             g.CreateNormalsAttr(Vt.Vec3fArray.FromNumpy(n.astype(np.float32))); g.SetNormalsInterpolation(UsdGeom.Tokens.vertex); g.CreateSubdivisionSchemeAttr(UsdGeom.Tokens.none); g.CreateDoubleSidedAttr(True)
             g.CreateExtentAttr(UsdGeom.PointBased.ComputeExtent(pts)); UsdShade.MaterialBindingAPI.Apply(g.GetPrim()).Bind(mat)
@@ -95,8 +99,8 @@ def check(path):
 
 
 if __name__ == "__main__":
-    for name, which, lean in (("grappstar_dart", "dart", 1.6), ("grappstar", "all", 3.5)):
-        m, size = model(which, lean); a, b = os.path.join(OUT, name + ".glb"), os.path.join(OUT, name + ".usdz")
+    for one in CFG.get("ar", []):
+        name = one["file"]; m, size = model(one.get("group"), one.get("thin", 2.0), one.get("level")); a, b = os.path.join(OUT, name + ".glb"), os.path.join(OUT, name + ".usdz")
         glb(a, m); usdz(b, m); box = check(b)
         print(f"{name}: {sum(len(f) for _, _, f in m.values())} triangles, {len(m)} materials, size x y z {np.round(size * 1000).astype(int).tolist()} mm, floor {box.GetMin()[1]:.4f} m, "
               f"glb {os.path.getsize(a) / 1e6:.2f} MB, usdz {os.path.getsize(b) / 1e6:.2f} MB")

@@ -1,31 +1,41 @@
 # GrappStar in 3D
 
-- **What lies here:** one page on which a visitor turns the machine, takes it apart, taps a part for its name, and sees in six steps how it is meant to work. **State:** draft, not online.
+- **What lies here:** one page on which a visitor turns the machine, takes it apart, taps a part for its name, and sees in six steps how it is meant to work. Also the kit that makes the same page for another machine. **State:** draft, not online.
 - **What is old:** nothing here.
 - **Where to begin:** open `index.html` with a double click. It asks nothing from outside and needs a browser of 2023 or later.
 
-The model is our own part files (dart `kedge/out37`, launcher `docs/media/src/data`) as the film assembles them, thinned to about 126,000 triangles (under 90 draw calls on a phone).
+The model is our own part files (dart `kedge/out37`, launcher `docs/media/src/data`) as the film assembles them, thinned to about 126,000 triangles.
 The main computer is a plain block of our own, not the maker's model. Numbers come from `docs/NUMBERS.md`. Nothing has been thrown, drilled or pulled yet, and the page says so.
 The movements in "how it works" are simplified and the throwing distance is shortened.
 
-## For a real table (AR, true size in metres, standing on the floor)
+## Feed a new machine (ten lines)
 
-| File | For | What |
-|---|---|---|
-| `ar/grappstar.usdz` / `.glb` | iPhone / Android | launcher with dart, 50 × 41 × 34 cm |
-| `ar/grappstar_dart.usdz` / `.glb` | iPhone / Android | the dart alone, 160 mm body (173 mm with the rope end behind) |
+1. Make a folder, say `site/explore-blade/`, with a folder `stl/` in it: one `.stl` per piece, in millimetres, z up, all in one common frame.
+2. Copy `machine.json`. Set `name`, `description`, `hint`, `note`; set `how` to `false` (the six steps are GrappStar's own, written in `src/main.js`).
+3. `parts`, one line each: `key`, `name`, `detail`, `text`, `pieces` (file names without `.stl`, `*` at the end takes all that begin so), `group`, `colour`.
+4. `colour` is a name from `src/common.py` (`ppacf`, `pla_blue`, `pla_grey`, `zinc` ...) or your own under `"colours": {"x": ["#aabbcc", metal, roughness]}`.
+5. `groups`: each spreads from its own middle. `spread` = how far along x, y, z (0.6 is calm), `lift` = the whole group moved as it opens.
+6. One part more: `"shift": [x, y, z]` adds to its way, `"off": [x, y, z]` sets its whole way. `views` are the buttons (`group`, `camera`, `names` = up to 12 keys).
+7. `ar`: the files for a real table (`file`, `group` or none for all, `thin` = 1 fine to 4 rough).
+8. `python site/explore/src/build.py DIR/machine.json DIR/stl` (needs numpy, meshoptimizer) writes `index.html` and `model.js`; copy `app.js` and `LICENSE_three.txt` beside them.
+9. `python site/explore/src/ar.py DIR/machine.json DIR/stl` (also usd-core) writes `ar/` and checks the `.usdz` against Apple's rules.
+10. `node site/explore/src/poster.js DIR` (the picture shown while loading), then if wanted `node site/explore/src/loop.js DIR`.
 
-An iPhone opens a `.usdz` straight from a message. Not yet tried on a real phone.
-`media/loop.mp4` (6 s, 720 × 720, poster `loop.jpg`) is the page's own loop, turning and coming apart.
-
-## Make it again
+## GrappStar's own models
 
 ```
 <python with bpy, the film's environment>  site/explore/src/export.py /tmp/machine.npz     # about a minute
-<python with numpy and meshoptimizer>      site/explore/src/build.py  /tmp/machine.npz     # -> model.js
-<python with numpy, meshoptimizer and usd-core>  site/explore/src/ar.py /tmp/machine.npz     # -> ar/
-npm i three@0.188.0 esbuild && npx esbuild src/main.js --bundle --minify --format=iife --outfile=app.js
+python site/explore/src/build.py site/explore/machine.json /tmp/machine.npz               # -> model.js, index.html (from src/page.html)
+python site/explore/src/ar.py    site/explore/machine.json /tmp/machine.npz               # -> ar/
+node site/explore/src/poster.js site/explore && node site/explore/src/loop.js site/explore
+npm i three@0.188.0 esbuild && npx esbuild site/explore/src/main.js --bundle --minify --format=iife --outfile=site/explore/app.js    # only if main.js changed
 ```
 
-The loop is 144 pictures of `GS.loopFrame(i / 144)` in a 720 × 720 window, put together with ffmpeg at 24 a second.
-`src/parts.py` holds the names and sentences. `app.js` contains [three.js](https://threejs.org) (MIT licence, `LICENSE_three.txt`).
+## On a real table, and when it goes online
+
+- `ar/grappstar.usdz` / `.glb`: launcher with dart, 50 × 41 × 34 cm. `ar/grappstar_dart.usdz` / `.glb`: the dart, 160 mm body (173 mm with the rope end). **Not yet tried on a real phone.**
+- The button "On your table" shows on iPhone and iPad, and on Android only when the page comes by https. A computer shows none.
+- The server must send `.usdz` as `model/vnd.usdz+zip` and `.glb` as `model/gltf-binary`, and should compress `.js` (946 kB then, 1.7 MB without).
+- Measured in a browser slowed to 3G (1.6 Mbit/s): title at 0.3 s, picture at 1.1 s, model ready at 7 s (22 s at 400 kbit/s).
+
+`app.js` contains [three.js](https://threejs.org) (MIT licence, `LICENSE_three.txt`).

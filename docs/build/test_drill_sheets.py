@@ -6,14 +6,14 @@ D = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "next_version
 pages = lambda f: [re.sub(r"\s+", " ", p.extract_text()) for p in PdfReader(os.path.join(D, f)).pages]
 read = lambda f: open(os.path.join(D, f), encoding="utf-8").read()
 
-@pytest.mark.parametrize("name, n", [("BITE_TEST.pdf", 3), ("PULL_IT_THERE.pdf", 1), ("expect/EXPECT.pdf", 1), ("plate/DRILL_ENDS_TEST.pdf", 2), ("tricks/THREE_TRICKS.pdf", 1)])
+@pytest.mark.parametrize("name, n", [("BITE_TEST.pdf", 4), ("PULL_IT_THERE.pdf", 1), ("expect/EXPECT.pdf", 1), ("plate/DRILL_ENDS_TEST.pdf", 2), ("tricks/THREE_TRICKS.pdf", 1)])
 def test_pages(name, n):
     assert len(pages(name)) == n
 
 def test_the_hand_test_is_whole_on_page_1():
     p = pages("BITE_TEST.pdf")
     assert "Never push harder than 1 kg" in p[0] and "EXPECT.pdf" in p[0] and "WRONG way" in p[0], "page 1 has run over: shorten a sentence"
-    assert p[1].startswith("The same test with the printed guide")
+    assert p[1].startswith("What if?") and p[2].startswith("The same test with the printed guide")
 
 def test_pull_sheet_stops_at_3_kg_and_has_the_numbers_of_the_sum():
     J, t = json.loads(read("pull_there/pull.json")), read("PULL_IT_THERE.md")

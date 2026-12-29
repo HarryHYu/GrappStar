@@ -8,9 +8,11 @@ mm = lambda x: "61" if x > 60 else f"{x:.0f}"
 cell = lambda v, i: mm(v["q"][1][i]) + (f" ({mm(v['q'][0][i])} to {mm(v['q'][2][i])})" if mm(v["q"][0][i]) != mm(v["q"][2][i]) else "")
 A = "\n".join(f"| {'**'+n+'**' if w == 'first' else ''} | {'A' if w == 'first' else 'B'} | " + " | ".join(cell(d(g, w), i) for i in range(4)) + f" | {d(g, w)['past20'][2]:.0f} |" for n, g in SO for w in ("first", "second"))
 B = "\n".join(f"| {n} | " + " | ".join(cell(d(g, w, l), 2) for l in ("300|45", "1000|45") for w in ("first", "second")) + " |" for n, g in SO[:3])
-lim = lambda g, l, i=2: int(min(d(g, w, l)["q"][0][i] for w in ("first", "second")))      # under this: outside the 8 of 10 of BOTH sums
-rows = [("Dry sand", "dry sand", "150|45", "150 g"), ("Damp sand", "damp sand", "150|45", "150 g"), ("Bed", "dug bed", "300|45", "300 g"), ("Bed", "dug bed", "1000|45", "1 kg"), ("Ordinary ground", "settled loam", "1000|45", "1 kg"), ("Lawn, hard ground", "firm lawn", "1000|45", "1 kg")]
-W = "\n".join(f"| {n} | {p} | **{lim(g, l)} mm** | |" for n, g, l, p in rows)
+lim = lambda g, l, i: (min if i == 0 else max)(d(g, w, l)["q"][i][2] for w in ("first", "second"))      # 0: under this is outside the 8 of 10 of BOTH sums; 2: over this
+rows = [("Ordinary ground", "settled loam", "150|45", "150 g"), ("Ordinary, WRONG way", "settled loam", "150|45|wrong", "150 g"), ("Ordinary ground", "settled loam", "300|45", "300 g"), ("Ordinary ground", "settled loam", "1000|45", "1 kg"),
+        ("Bed, just dug", "dug bed", "150|45", "150 g"), ("Bed, just dug", "dug bed", "300|45", "300 g"), ("Bed, just dug", "dug bed", "1000|45", "1 kg"), ("Lawn, hard ground", "firm lawn", "150|45", "150 g"), ("Lawn, hard ground", "firm lawn", "1000|45", "1 kg"),
+        ("Damp sand", "damp sand", "150|45", "150 g"), ("Dry sand", "dry sand", "150|45", "150 g")]
+W = "\n".join(f"| {n} | {p} | {'**under ' + str(int(lim(g, l, 0))) + '**'} | {int(lim(g, l, 0))} to {'61' if lim(g, l, 2) >= 60.5 else int(lim(g, l, 2) + .5)} | {'it cannot be' if lim(g, l, 2) >= 60.5 else '**over ' + str(int(lim(g, l, 2) + .5)) + '**'} | | |" for n, g, l, p in rows)
 wr = lambda g, w: cell(d(g, w, '150|45|wrong'), 2) + ' mm'
 b = lambda w: d("settled loam", w)["q"]
 md = f"""# What we expect in your garden before you try
@@ -31,21 +33,20 @@ md = f"""# What we expect in your garden before you try
 |---|---|---|---|---|
 {B}
 
-## What proves us wrong
+## What proves us wrong: your number beside ours
 
-Under this depth after 40 turns, **both** sums are wrong there. One line can be bad luck: 1 garden in 10 is harder than our range. **Two lines or more: our sums are wrong, and we write that down.**
+Write your **middle of 3** after 40 turns, in mm, only for the lines you did. Then tick the word: **too high** (we promised more than your ground gave), **right** (inside what 8 of 10 gardens should give), **too low**. One line can be bad luck: 1 garden in 10 is harder than our range. **Two lines or more outside: our sums are wrong, and we write that down.**
 
-| Ground | Push | Both wrong if under | You measured, mm |
-|---|---|---|---|
+| Ground | Push | Our sum too HIGH | Right | Too LOW | You, mm | So it was |
+|---|---|---|---|---|---|---|
 {W}
 
 - **Ordinary ground at 150 g cannot prove us both wrong.** The range goes from {b('first')[0][2]:.0f} mm to all the way in. That is how little we know. But it can choose: **under {b('second')[0][2]:.0f} mm speaks against B.** The hole after **10 turns** chooses better than after 40: **15 mm or more speaks against A, under 10 mm against B.** Going in all the way does not refute A, it only makes A unlikely.
 - **Turned the wrong way, 150 g, 40 turns:** ordinary ground {wr('settled loam','first')} (A), {wr('settled loam','second')} (B). A yes there: about 0 in 100. Of 100 ordinary gardens with a yes the right way, {J['hand|settled loam|first|150|45|wrong']['deeper']} and {J['hand|settled loam|second|150|45|wrong']['deeper']} go at least 1 cm deeper than the wrong way. **If the wrong way goes as deep, the test says nothing about the thread.**
-- **From 40 to 90 turns** we expect 5 mm or more only in {d('settled loam','first')['more5']:.0f} (A) to {d('settled loam','second')['more5']:.0f} (B) of 100 ordinary gardens. Most others stand still by then, or are all the way in.
 - **One garden is one soil.** So expect nearly all tries yes, or nearly all no. Half and half would surprise us.
 
-**Guessed in here:** how hard the top 2 cm are, how much turning helps in loam, how well a hand keeps its push. The real dart lies flatter, pulls with two drills, and can slide away. It will do worse than your hand.
+**The one guess behind all of this:** nobody knows how hard the first 5 cm of your garden are (we took half as hard at the top). A crust, or as hard at the top as below: a "too high" is then no surprise. Soft, loose top: a "too low" is none. The push test (a stick and a kitchen scale) finds out: curve ________. Also guessed: how much turning helps, how well a hand keeps its push. The real dart lies flatter and can slide: it will do worse than your hand.
 
 Ground: ________________ Days since rain: ____ Read before the first try, date and time: ________________ Initials: ______ / ______
 """
-open(H + "/EXPECT.md", "w").write(md); import sheet; sheet.CSS = sheet.CSS.replace("font:9.9pt/1.29","font:9.3pt/1.24").replace("height:16pt","height:11pt").replace("padding:2.6pt 5pt","padding:1.6pt 5pt").replace("margin:12mm 15mm","margin:10mm 14mm"); sheet.pdf("expect/EXPECT")
+open(H + "/EXPECT.md", "w").write(md); import sheet; sheet.CSS += "@page{margin:9mm 13mm}body{font-size:9pt;line-height:1.2}h1{font-size:16pt}h2{font-size:11pt;margin:5pt 0 1pt}table{font-size:8.6pt;margin:3pt 0}td{height:9.5pt}td,th{padding:.7pt 4pt}p,li{margin:2pt 0}"; sheet.pdf("expect/EXPECT")

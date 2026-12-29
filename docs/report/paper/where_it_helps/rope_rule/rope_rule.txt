@@ -1,0 +1,26 @@
+CALCULATED, NOT TESTED. Centimetres above the floor on hard ground. Model rover, kit of 1 kg in the middle of the deck. Middle pull, wheels in to the axles, turning.
+  kg wheelbase axle deck | a third | level, 10, 20 degrees: set 1 | set 2 | winch 60 N | really tips at a third, of 100: set 1 level, 20 deg, blocked | set 2 the same
+   3     25      5   13 |    8    |  20  16  14 |   8   8   8 |   6 |   1   0  43   8   5 100
+   5     30      6   15 |   10    |  23  19  16 |  11  11  10 |  10 |   1   0  34   4   3  99
+   7     34      7   17 |   11    |  26  21  18 |  13  13  12 |  15 |   1   0  29   2   2  94
+  10     38      7   19 |   13    |  29  24  20 |  16  15  14 |  23 |   1   0  24   1   1  73
+  20     48      9   24 |   16    |  37  30  25 |  28  24  21 |  55 |   1   1  16   0   0  55
+  30     55     10   27 |   18    |  42  34  29 |  39  32  28 |  92 |   1   1  12   0   0  42
+
+CHAIN, light launcher cocked by hand, of 100 that need more than reversing: the anchor saves
+  set 1: 55 cm 9.5, 21 cm 16.4, 18 cm 17.4, 12 cm 18.8, 10 cm 19.0, 8 cm 19.1, a third 19.0
+  set 2: 55 cm 5.4, 21 cm 14.4, 18 cm 15.5, 12 cm 17.2, 10 cm 17.4, 8 cm 17.5, a third 17.4
+
+AGAINST pull.py (today's launcher, 11 kg, a 14.3 cm, rope 55 cm up), N: level and 20 degrees
+  anchor 4 m away: pull.py 27.2 and 38.7, formula 27.2 and 38.7
+  anchor 1 m away: pull.py 27.7 and 39.3, formula 27.7 and 39.3
+
+TWO ROVERS FROM THEIR MAKERS' FILES (wheelbase, balance point, mass; no measured tipping pull found)
+  Husky: 46 kg, a 25.5 cm; a third 17 cm, by its own balance point 17 cm; from 30 cm it would tip at 384 N = 0.85 of its weight
+  Jackal: 18 kg, a 11.9 cm; a third 9 cm, by its own balance point 8 cm; from 30 cm it would tip at 72 N = 0.40 of its weight
+
+WHERE THE ROPE LEAVES, anchor 2 cm deep: lever in cm for an exit 10 cm ahead of the front axle, over it, 10 cm behind it
+  30 cm high, anchor 4 m away: 30.7, 29.9, 29.1
+  30 cm high, anchor 1 m away: 31.6, 28.6, 25.5
+  18 cm high, anchor 4 m away: 18.5, 18.0, 17.5
+  18 cm high, anchor 1 m away: 19.6, 17.7, 15.7

@@ -1,0 +1,81 @@
+{
+ "drives": 51,
+ "half_lost": {
+  "dig_ins": 18,
+  "in_time": 13,
+  "late": 5,
+  "seconds_ahead_median": 0.8,
+  "no_trouble_per_hour": 4.5,
+  "slipping_but_got_through_per_hour": 16.7,
+  "hours": 9.7
+ },
+ "lost_70_percent": {
+  "dig_ins": 18,
+  "in_time": 3,
+  "late": 15,
+  "seconds_ahead_median": 2.2,
+  "no_trouble_per_hour": 0.9,
+  "slipping_but_got_through_per_hour": 9.2,
+  "hours": 9.7
+ },
+ "20": {
+  "rule": {
+   "dig_ins": 18,
+   "in_time": 0,
+   "late": 1,
+   "seconds_ahead_median": 0,
+   "no_trouble_per_hour": 0.0,
+   "slipping_but_got_through_per_hour": 0.1,
+   "hours": 9.7
+  },
+  "learned": {
+   "dig_ins": 18,
+   "in_time": 0,
+   "late": 2,
+   "seconds_ahead_median": 0,
+   "no_trouble_per_hour": 0.0,
+   "slipping_but_got_through_per_hour": 0.5,
+   "hours": 9.7
+  }
+ },
+ "40": {
+  "rule": {
+   "dig_ins": 18,
+   "in_time": 0,
+   "late": 3,
+   "seconds_ahead_median": 0,
+   "no_trouble_per_hour": 0.0,
+   "slipping_but_got_through_per_hour": 0.1,
+   "hours": 9.7
+  },
+  "learned": {
+   "dig_ins": 18,
+   "in_time": 1,
+   "late": 4,
+   "seconds_ahead_median": 0.4,
+   "no_trouble_per_hour": 5.1,
+   "slipping_but_got_through_per_hour": 2.1,
+   "hours": 9.7
+  }
+ },
+ "70": {
+  "rule": {
+   "dig_ins": 18,
+   "in_time": 0,
+   "late": 11,
+   "seconds_ahead_median": 0,
+   "no_trouble_per_hour": 0.0,
+   "slipping_but_got_through_per_hour": 1.4,
+   "hours": 9.7
+  },
+  "learned": {
+   "dig_ins": 18,
+   "in_time": 3,
+   "late": 10,
+   "seconds_ahead_median": 0.3,
+   "no_trouble_per_hour": 27.1,
+   "slipping_but_got_through_per_hour": 4.3,
+   "hours": 9.7
+  }
+ }
+}

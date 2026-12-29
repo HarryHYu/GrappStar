@@ -45,7 +45,7 @@ So "they threw a plough and measured it" was not exact. It mixes two tests.
 A person should open these. How and what to look for: [REFERENCES_CHECKED](REFERENCES_CHECKED.md), "Closed to programs".
 
 - Locked wheel in dry sand, 0.84 to 0.97 of its weight (R26). Read off figures.
-- Tent stake, 108 and 243 N (R28). One web article.
+- Tent stake, 108 and 243 N sideways (lever), 37 and 54 N along its axis (R28). One web article.
 - Ribs on a wheel, 6 against 24.
 - A wheel that does not turn, 0.51 to 0.68 (R30).
 - Friction on turning probes in real soil: we have only the summary.

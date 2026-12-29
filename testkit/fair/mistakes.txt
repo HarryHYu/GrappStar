@@ -1,0 +1,13 @@
+mistake | equal world: false HOLDS of my guess | equal world: false WRONG of my guess | equal world: false depth/width | sum world: depth still found | sum world: width claimed | checks that fire (equal world)
+none | 0.0 % | 1.7 % | 1.3 % | 100 % | 0.0 % | weak 1 %
+drift | 0.0 % | 0.5 % | 0.6 % | 100 % | 0.0 % | weak 1 %
+drift, no lots | 1.0 % | 27.6 % | 28.6 % | 100 % | 0.0 % | order 100 %, weak 1 %
+other salt on evening 2 | 0.0 % | 0.2 % | 0.3 % | 100 % | 0.0 % | evenings 49 %, weak 1 %
+card goes soft | 0.0 % | 7.8 % | 1.1 % | 100 % | 0.0 % | evenings 2 %, weak 20 %
+card goes soft, new cards on evening 2 | 0.0 % | 1.7 % | 1.3 % | 100 % | 0.0 % | weak 1 %
+thread 5 degrees up, evening 2 | 0.0 % | 1.6 % | 1.1 % | 100 % | 0.0 % | weak 1 %
+quietly repeats 'bad' pulls | 1.1 % | 0.2 % | 5.0 % | 100 % | 0.0 % | weak 1 %
+scale read early, always | 0.0 % | 1.5 % | 1.2 % | 100 % | 0.0 % | weak 1 %
+scale read early, only the others | 0.9 % | 0.1 % | 3.9 % | 100 % | 0.0 % | weak 1 %
+out of time after 38 | 0.1 % | 4.3 % | 3.4 % | 100 % | 0.0 % | evenings 3 %, weak 3 %
+one anchor 2 mm too wide | 0.0 % | 2.3 % | 1.6 % | 100 % | 0.0 % | weak 1 %

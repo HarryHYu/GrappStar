@@ -1,7 +1,7 @@
 """Which single wiring faults of the two trays does the paper find, step by step?   python3 coverage.py [all]
 A pretended dart: wires.h and the parts of test/pretend.h, the meter as ohms between two pads (diodes left out), the check program itself for "t".
 First time only: after step D10, before D11 (no cells, no motors, no capacitor). Prints how many faults each step finds and names the ones that nobody finds."""
-import os, re, subprocess, sys, tempfile
+import os, re, subprocess, tempfile
 H = os.path.dirname(os.path.abspath(__file__))
 WIRES = {int(n): (c, a, b) for n, c, a, b in re.findall(r'\{(\d+), "([^"]+)", "([^"]+)", "([^"]+)"\}', open(H + "/harness_check/wires.h").read())}
 LATER = {1, 2, 3, 4, 5, 6, 7, 8, 12, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48}; HERE = [n for n in WIRES if n not in LATER and n not in (16, 20, 21, 22)]      # 16 is the diode's own leg, the camera may come later

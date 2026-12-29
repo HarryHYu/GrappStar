@@ -236,7 +236,7 @@ bench($('.bench'), 'dart');
 
 // ---------- how it stands up: 80 simulated landings, each at the angle it came to rest, further out = slower.
 // The dart in the middle, seen end on, lies the way it landed and does the push of the leg, about four times as fast as calculated.
-{
+if ($('.stand')) {
   const small = matchMedia('(max-width:640px)').matches ? 13 : 8.5;
   const svg = $('.stand svg'), tip = $('.stand .say'), R = t => 26 + t * 7.2;
   const at = (roll, t) => { const a = (roll + 90) * Math.PI / 180; return [Math.cos(a) * R(t), Math.sin(a) * R(t)]; };
@@ -399,7 +399,7 @@ for (const table of $$('table.open')) {
 });
 grappstar.def('js/data-sheets.js', (__out, __use, __load, fetch) => { 'use strict';
 // Made by src/build.py: the pages of the paper sheets, width and height in pixels.
-__out.default = {"know-your-machine":{"title":"Know your machine","pages":[[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500]],"from":"1e8cfac4ecc1"},"test-sheets":{"title":"Test sheets","pages":[[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500]],"from":"d37cb46c8ed9"},"mounting-sheet":{"title":"The launcher on the rover","pages":[[1060,1500],[1060,1500]],"from":"0bf88ceb823f"},"test-day-card":{"title":"Test day card","pages":[[1061,1500]],"from":"5a4b383ad1e7"},"table-test":{"title":"Does the small scoop bite?","pages":[[1060,1500]],"from":"efd48eb8c9f6"},"hazards":{"title":"What can go wrong","pages":[[1725,1220],[1725,1220],[1725,1220],[1725,1220],[1725,1220]],"from":"e76dde74e7ed"},"wheels-in-sand":{"title":"Small wheels in dry sand","pages":[[1060,1500]],"from":"7d3018e25105"},"how-hard":{"title":"How hard must I pull?","pages":[[1060,1500],[1060,1500]],"from":"5b32300b696d"},"is-it-normal":{"title":"Is my number normal?","pages":[[1060,1500]],"from":"8fe676a0071b"}};
+__out.default = {"know-your-machine":{"title":"Know your machine","pages":[[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500]],"from":"554eb6a91817"},"test-sheets":{"title":"Test sheets","pages":[[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500]],"from":"d37cb46c8ed9"},"mounting-sheet":{"title":"The launcher on the rover","pages":[[1060,1500],[1060,1500]],"from":"0bf88ceb823f"},"test-day-card":{"title":"Test day card","pages":[[1061,1500]],"from":"5a4b383ad1e7"},"table-test":{"title":"Does the small scoop bite?","pages":[[1060,1500]],"from":"efd48eb8c9f6"},"hazards":{"title":"What can go wrong","pages":[[1725,1220],[1725,1220],[1725,1220],[1725,1220],[1725,1220]],"from":"e76dde74e7ed"},"wheels-in-sand":{"title":"Small wheels in dry sand","pages":[[1060,1500]],"from":"7d3018e25105"},"how-hard":{"title":"How hard must I pull?","pages":[[1060,1500],[1060,1500]],"from":"5b32300b696d"},"is-it-normal":{"title":"Is my number normal?","pages":[[1060,1500]],"from":"8fe676a0071b"}};
 });
 grappstar.def('js/data-throws.js', (__out, __use, __load, fetch) => { 'use strict';
 // Made with physics.js: 1, 2 and 3 springs, rail at 34 degrees. p = path of the dart, f = the rope every 0.04 s, all in metres.
@@ -768,7 +768,7 @@ function mechanism(root) {
   const dark = (k, id = k) => g(id, c[k] || c.big, path(k, `fill="${BLACK}" ${line}`) + '<circle r="4.5" fill="#141210"/>');
   // the 13 missing teeth: a piece of a ring on the layer that touches the sled
   const arc = (r, a) => `${(r * Math.cos(a * DEG)).toFixed(2)} ${(r * Math.sin(a * DEG)).toFixed(2)}`, gap = `<path data-gap d="M${arc(47.4, 144.5)}L${arc(53, 144.5)}A53 53 0 0 1 ${arc(53, 257)}L${arc(47.4, 257)}A47.4 47.4 0 0 0 ${arc(47.4, 144.5)}Z" fill="#ff6a1f"/>`;
-  svg.innerHTML = `<defs><linearGradient id="away" gradientUnits="userSpaceOnUse" x1="250" x2="352" y1="0" y2="0"><stop stop-color="#ff5a1f"/><stop offset="1" stop-color="#ff5a1f" stop-opacity="0"/></linearGradient></defs>
+  svg.innerHTML = `<defs><linearGradient id="away" gradientUnits="userSpaceOnUse" x1="250" x2="352" y1="0" y2="0"><stop stop-color="#E8622C"/><stop offset="1" stop-color="#E8622C" stop-opacity="0"/></linearGradient></defs>
     ${path('deck', `fill="${GREY}"`)}${path('side', `fill="${BLUE}" fill-opacity=".13" stroke="${BLUE}" stroke-width="1.6"`)}
     ${path('stand', 'fill="#5d6166"')}${path('rail', 'fill="#6c7176" stroke="#a3a7ab" stroke-width="1"')}
     ${path('gearbox', 'fill="#b9bdc2"')}${path('bumper', 'fill="#f56b13"')}
@@ -778,7 +778,7 @@ function mechanism(root) {
     <path data-g="spring" fill="none" stroke="#d9d2c6" stroke-width="2.6" stroke-linejoin="round"/>
     <circle cx="${c.launch_pin_gate_r[0]}" cy="${c.launch_pin_gate_r[1]}" r="6" fill="#d9d2c6"/>
     <g class="t-launch">${g('big_full', c.big, path('big_full', 'fill="#292c31" stroke="#6b717a" stroke-width="1"'))}${g('big_sector', c.big, gap + path('big_sector', `fill="${BLACK}" ${line}`) + '<circle r="5" fill="#141210"/>')}</g>
-    <g class="t-winch">${wheel('i1', BLUE)}${wheel('i2', BLUE)}${wheel('i3', BLUE)}${dark('drum')}<circle cx="${c.drum[0]}" cy="${c.drum[1]}" r="${RD}" fill="none" stroke="#ff5a1f" stroke-width="4"/>${dark('wgear')}</g>
+    <g class="t-winch">${wheel('i1', BLUE)}${wheel('i2', BLUE)}${wheel('i3', BLUE)}${dark('drum')}<circle cx="${c.drum[0]}" cy="${c.drum[1]}" r="${RD}" fill="none" stroke="#E8622C" stroke-width="4"/>${dark('wgear')}</g>
     <g class="t-motor">${wheel('main', '#2f7bf0')}${dark('pinion')}</g>
     <g class="t-launch">${dark('drive')}</g>`;
   const el = {};
@@ -916,8 +916,10 @@ $('#g-low').innerHTML = `<path d="M-400 0H1040V70H-400Z" fill="#3b2a20"/><g opac
 
 // The screw anchor, 1 unit = 1 mm, but the screw itself is drawn three times as big: 10 cm would hardly be seen. The rover turns it in on firm ground, pulls to test it, drives on, sinks, winds itself back.
 // The screw leans 15 degrees away from the pull.
+const slim = innerWidth < 760;
+if ($('.ahead')) {
 const ahead = $('.ahead'), acts = $$('.acts li'), WIDE = 3600, bury = 95;
-const slim = innerWidth < 760, from = slim ? 1150 : 0, post = slim ? 1400 : 700;
+const from = slim ? 1150 : 0, post = slim ? 1400 : 700;
 const ground = x => x < 2150 ? 0 : x < 2700 ? 20 * (1 - Math.cos((x - 2150) / 550 * Math.PI)) : 40;
 const ribs = Array.from({ length: 24 }, (_, i) => `M-34 ${-410 + i * 30}l68-17v10l-68 17z`).join('');
 ahead.setAttribute('viewBox', `${from} -620 ${WIDE - from} 990`);
@@ -963,6 +965,7 @@ else {
   put(HOME, 0, UP, UP);
   whileSeen(ahead, () => { last = 0; run = requestAnimationFrame(step); }, () => cancelAnimationFrame(run));
 }
+}
 
 // the small tests, not to scale
 const soil = `<defs><linearGradient id="down" x2="0" y2="1"><stop offset=".45" stop-color="#2a1a10"/><stop offset="1" stop-color="#2a1a10" stop-opacity="0"/></linearGradient></defs><path d="M0 92l38-3 24 2 61-3 18 3 77-1 30 2 52-4 26 3 90 0 22-3 47 3 63-2 19 3 58-2 75 1V430H0Z" fill="url(#down)"/>`;
@@ -981,21 +984,21 @@ const first = {
   'f-garden': () => `${floor(330, '#2a1a10')}<path d="M92 34h40V240l-20 26-20-26z" fill="#d3bfa6"/><path d="M570 34h22V240l-11 26-11-26z" fill="#d3bfa6"/><g transform="translate(300 0)"><path d="M-11 34h22V240L0 266l-11-26z" fill="var(--rope)"/><path d="${Array.from({ length: 6 }, (_, i) => `M-28 ${118 + i * 22}l56-12v8l-56 12z`).join('')}" fill="var(--rope)"/></g>
     <path d="M311 58H372" stroke="var(--rope-sky)" stroke-width="4"/>${scale(372, 58)}${words([[56, 306, 'thick stick'], [264, 306, 'screw'], [slim ? 496 : 516, 306, 'middle stick']], '#f7ead7')}`,
   'f-table': () => `<path d="M0 210H500V236H0Z" fill="#8a6a48"/><path d="M44 130H496V204H44Z" fill="#fbf6ea"/><path d="M40 96V206H500V96" fill="none" stroke="#4c4138" stroke-width="8"/>
-    <g transform="translate(110 46) rotate(-14) scale(.62)" opacity=".4"><path d="M0 0L36-54L142-114L168-80Z" fill="var(--rope)" transform="translate(0 60)"/></g><path d="M178 60v40m-9-12l9 13 9-13" fill="none" stroke="${ink}" stroke-width="4"/>
+    
     <path d="M0 0L36-54L142-114L168-80Z" transform="translate(150 172) scale(-.62 .62) rotate(12) translate(-168 0)" fill="var(--rope)"/>
     <path d="M250 122L508 82Q532 82 532 104V226" fill="none" stroke="var(--rope-sky)" stroke-width="3"/><circle cx="510" cy="100" r="17" fill="#4c4138"/><path d="M500 226h68l-10 72h-48z" fill="var(--rope)"/>
-    ${words([[60, 190, 'salt'], [206, 62, '30 cm'], [582, 256, 'cup of'], [582, 256 + big * 1.25, '50 g']])}`,
+    ${words([[60, 190, 'salt'], [582, 256, 'cup of'], [582, 256 + big * 1.25, '50 g']])}`,
   'g-cart': () => `<g transform="translate(190 104) scale(.42)" color="#4c4138"><path d="M-300-300h360v150h-360z" fill="none" stroke="#4c4138" stroke-width="12"/><g transform="translate(0 30)">${rover()}</g></g>${floor(210, '#a87f4c')}
     ${pull(262, 56, 470).replaceAll('--rope', '--rope-sky')}${scale(482, 56)}${words([[60, 140, 'sunk to the axles'], [60, 140 + big * 1.3, 'wheels blocked, then free']], '#1d120a')}`,
 };
 for (const [id, draw] of Object.entries(first)) if ($('#' + id)) $('#' + id).innerHTML = draw();
-$('#g-turn').innerHTML = `${soil}<g transform="translate(150 0)"><path d="M-8 58h16V318L0 344l-8-26z" fill="var(--rope)"/><path d="${flight}" fill="var(--rope)"/>
+if ($('#g-turn')) $('#g-turn').innerHTML = `${soil}<g transform="translate(150 0)"><path d="M-8 58h16V318L0 344l-8-26z" fill="var(--rope)"/><path d="${flight}" fill="var(--rope)"/>
   <path d="M-46 58h92v10h-92z" fill="#d8b27a"/>${bottle(-34)}${bottle(8)}</g>${pull(200, 82, 378)}
   <g font-size="20"><text x="215" y="40">press as the rover can</text><text x="402" y="89">then pull, scale</text><text x="215" y="230">10 cm screw</text></g>`;
 
 // the scoop: it lies on the ground, is dragged to the left and goes down as it goes
 const share = (x, y, a, o) => `<path d="M0 0L36-54L142-114L168-80Z" transform="translate(${x} ${y}) rotate(${a})" fill="var(--rope)" opacity="${o}"/>`;
-$('#g-plough').innerHTML = `${soil}<path d="M520 88Q400 120 250 330" fill="none" stroke="#d3bfa6" stroke-width="2.500" stroke-dasharray="7 8"/>${share(508, 86, 27, .3)}${share(392, 176, 14, .55)}
+if ($('#g-plough')) $('#g-plough').innerHTML = `${soil}<path d="M520 88Q400 120 250 330" fill="none" stroke="#d3bfa6" stroke-width="2.500" stroke-dasharray="7 8"/>${share(508, 86, 27, .3)}${share(392, 176, 14, .55)}
   <path d="M345 246L262 92L120 84" fill="none" stroke="#d3bfa6" stroke-width="10" stroke-linejoin="round"/>${share(250, 330, 0, 1)}
   <path d="M120 84H34" stroke="var(--rope)" stroke-width="4"/><path d="M38 76l-16 8 16 8z" fill="var(--rope)"/>
   <g font-size="20"><text x="${slim ? 400 : 452}" y="282">digs itself in</text><text x="${slim ? 400 : 452}" y="${slim ? 320 : 308}">while it is dragged</text></g>`;
@@ -1909,7 +1912,7 @@ const meter = (fill = 1) => {
   $('.push', box).innerHTML = `<div class="hrow"><b>Each drill can push <span>${span(B.push)}</span></b><div class="lane"><i class="has" style="width:${pc(p[1])}"></i><i class="has sure" style="width:${pc(p[0])}"></i></div></div>${need('It needs, first sum', B.one)}${need('It needs, second sum', B.two)}
     <div class="hrow axis" aria-hidden="true"><b></b><div class="lane">${[0, 2, 4, 6].map(k => `<span style="left:${pc(k)}">${k}${k === TOP ? ' N' : ''}</span>`).join('')}</div></div>`;
   const row = (t, s) => `<div class="ten"><span>${t}</span><span class="dots" aria-hidden="true">${Array.from({ length: 10 }, (_, i) => `<i${i < tens(s.past) ? ' class="y"' : ''}></i>`).join('')}</span><b>${s.past} of 100</b></div>`;
-  $('.fate', box).innerHTML = fill < 1 ? '<h3>Does it get in?</h3>' : `<h3>${TELL[B.end]}</h3>` + (B.one ? `<p>In how many of 100 places like ${G.short} do the drills get past 2 cm?</p>${row('First sum', B.one)}${row('Second sum', B.two)}<p class="dim" style="margin-top:12px">All the way in: ${both(B.one.all, B.two.all)} of 100.</p>` : '<p>Neither sum covers hard, dry ground. It is harder than a lawn, and in a lawn the drills already mostly fail. So we count it as a no.</p>');
+  $('.fate', box).innerHTML = fill < 1 ? '<h3>Does it get in?</h3>' : `<h3>${TELL[B.end]}</h3>` + (B.one ? `<p>In how many of 100 places like ${G.short} do the drills get past 2 cm?</p>${row('First sum', B.one)}${row('Second sum', B.two)}<p class="dim" style="margin-top:12px">All the way in: ${both(B.one.all, B.two.all)} of 100. That is with one guess, a surface half as hard as 5 cm down; with others, in settled soil, 0 to about 16.</p>` : '<p>Neither sum covers hard, dry ground. It is harder than a lawn, and in a lawn the drills already mostly fail. So we count it as a no.</p>');
 };
 const decided = () => {
   const { B, G, leg } = S;

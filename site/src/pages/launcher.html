@@ -5,9 +5,10 @@
 <section class="shot right">
   <picture><source media="(max-width:640px)" srcset="media/photo-launcher-tall.webp" width="1080" height="1920"><img src="media/head-launcher.webp" alt="The launcher on the flat deck of a rover, a field behind it, springs drawn, the dart in its half pipe, blue gears and a silver motor in front" width="1920" height="1080" fetchpriority="high"></picture><!--loop head-launcher once wide-->
   <div class="in"><h1>One motor, two jobs</h1>
-    <p class="lead">The plan: a motor that once moved a car's wipers draws the springs, throws the dart and winds the rope back in. The way it turns decides what it does. <b>No launcher has been built yet.</b></p></div>
+    <p class="lead">One motor draws the springs, throws the dart and winds the rope back in. <b>No launcher has been built yet.</b></p></div>
   <p class="made"><!--if head-launcher-->Computer picture, calculated, not filmed<span class="wideonly">. About 8 to 11 times faster than calculated</span><!--fi--><!--unless head-launcher-->Rendered from the drawings, not a photograph<!--fi--></p>
 </section>
+
 
 <section class="bench plastic" aria-label="The launcher, close up">
   <div class="view">
@@ -78,36 +79,8 @@
         <tr><th scope="row">Two</th><td>9.9 J</td><td>{{=speed2}} m/s</td><td>{{=dist2}} m</td><td data-l="In the air:">0.77 s</td><td data-l="Highest point:">1.01 m</td><td data-l="Push:">15 times its own weight</td></tr>
         <tr><th scope="row">Three</th><td>14.8 J</td><td>{{=speed3}} m/s</td><td>{{=dist3}} m</td><td data-l="In the air:">0.88 s</td><td data-l="Highest point:">1.25 m</td><td data-l="Push:">21 times its own weight</td></tr>
       </tbody></table>
-    <p style="margin-top:30px"><a class="go" href="try.html">Change springs, angle and ground yourself</a></p>
+    <p style="margin-top:30px"><a class="go" href="rescue/index.html">Set a rover and the ground yourself</a></p>
   </div>
 </section>
 
 <!--wide m_glass_launcher|The plates of the launcher become clear like glass and show the gears, the shafts, the springs, the battery and the boards while it turns|With walls of glass|The plates turn clear, so you can look at the gears, the shafts, the battery and the boards behind them. The real one is to be printed in solid plastic.-->
-<section class="band topsoil ground">
-  <div class="in">
-    <!--pic media/photo-night.webp|The launcher from the motor side in front of black: a silver wiper motor, a row of blue gears, long springs along the slanted rail, the orange and black dart in its half pipe|The motor side. The silver motor turns the blue gears. The long coil beside the rail is one of the springs. Rendered from the drawings, not a photograph.-->
-    <!--pic media/photo-sticks.webp|The launcher on a flat rover with six dark wheels in a field. Two wooden sticks are tied to the rover and reach out in front, each with a flat orange shoe on the ground|The rope leaves high up, so a hard pull tips a light rover on to its nose. Two sticks with flat shoes in front should stop that. The rover is a stand-in. Drawn, not built, not tested.-->
-  </div>
-  <div class="in two">
-    <div class="head" style="margin:0"><h2>How it fits together</h2>
-      <p class="lead">Two flat side plates are to carry the rail and the axles. Square lugs sit in square holes, so the shape takes the load and the screws only keep things in place.</p>
-      <p class="dim">Nobody has measured the motor. Three springs ask it for about 2 newton metres. We guess that it can give 6, until somebody hangs a scale on it. If it turns out weak, two springs should do. By our sums five shots warm it by about 33 degrees, so after five it is to rest for half an hour.</p>
-      <p><b>The rope pulls too high up.</b> It leaves the launcher about 55 cm above the ground, so by our sums a light rover tips on to its nose before the full pull. That was found in December, after the parts were drawn.</p>
-      <p><b>It is too heavy.</b> By the drawings it weighs {{=launcher_weight}} empty, {{=launcher_ready}} with battery and dart. That can only sit on a rover that is much heavier than our dart can pull. Making it lighter is the first goal of the next version.</p></div>
-    <table>
-      <caption>By the drawing, {{=launcher_date}}</caption>
-      <tbody>
-        <tr><th scope="row">Weight, empty</th><td class="r">{{=launcher_weight}}</td></tr>
-        <tr><th scope="row">With battery and dart</th><td class="r">{{=launcher_ready}}, not weighed yet</td></tr>
-        <tr><th scope="row">Floor plate</th><td class="r">{{=launcher_plate}}</td></tr>
-        <tr><th scope="row">Rail</th><td class="r">fixed at 34 degrees</td></tr>
-        <tr><th scope="row">Rope</th><td class="r">9 m, 1 mm thick, straight from drum to dart</td></tr>
-        <tr><th scope="row">Pull</th><td class="r">40, 27 or 14 N with three, two or one spring, dart 2 m away</td></tr>
-        <tr><th scope="row">Winding</th><td class="r">5 to 7 cm a second</td></tr>
-        <tr><th scope="row">Screws</th><td class="r">{{=launcher_screws}}, all the same size</td></tr>
-        <tr><th scope="row">Plastic for all plates, first tries included</th><td class="r">{{=launcher_pla}} plain, {{=launcher_nylon}} nylon with carbon fibre</td></tr>
-        <tr><th scope="row">Print time</th><td class="r">{{=launcher_hours}} hours in {{=launcher_plates}} plates</td></tr>
-        <tr><th scope="row">Turned through in the computer</th><td class="r">{{=launcher_positions}} positions in the run of {{=launcher_positions_on}}, no part hit another. Some shapes changed since, so it has to run again</td></tr>
-      </tbody></table>
-  </div>
-</section>

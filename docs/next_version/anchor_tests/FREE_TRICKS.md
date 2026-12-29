@@ -63,7 +63,7 @@ Long screw: the same, a little less sure (one 42 to 46, two 74 to 85), because n
 
 - **The 15 % for uneven sharing** was a guess. A sum with guessed curves says: fair with a tight cord. With 1 cm of slack and bad luck you have little more than one stick ([SLACK](SLACK.md)).
 - The factors come from long, slender piles that bend. Ours are short, stiff and tip over. The army posts are the nearest, but they are tied another way, and their number is a round one.
-- "Of 100" rests on scatter from road posts, 28 % from pull to pull (M), and a guessed 17 % error of the formula.
+- "Of 100" rests on an assumed scatter of 28 % from pull to pull (G; our sum from pairs of one timber and one steel road post, not repeated pulls), and a guessed 17 % error of the formula.
 - Two pieces do not help against a wrong name for the soil. Both stand in the same ground.
 
 Program: [free_tricks.py](free_tricks.py), numbers: [free_tricks.txt](free_tricks.txt).

@@ -58,7 +58,7 @@ By our sums the wide stick holds only 1.21 times as much as the narrow one. So t
 | One pull scatters by | Right answer | Not decided at the end | Gardens that need step 2 | Smallest difference found in 80 of 100 gardens |
 |---|---|---|---|---|
 | 20 % (our hope for one small patch) | 74 of 100 | 24 | 42 | 1.23 times |
-| 28 % (road posts, pulled by others) | 46 | 52 | 48 | 1.33 times |
+| 28 % (assumed, from timber and steel road posts in pairs) | 46 | 52 | 48 | 1.33 times |
 | 40 % (wooden stakes, pulled by others) | 25 | 73 | 43 | 1.51 times |
 
 **Those are gardens where nothing goes wrong.** With what does go wrong (12 of 100 pulls lost, rain between the days, two slips swapped in every second garden, one lost decimal point in 100) the right answer comes in only 47 / 28 / 13 of 100 at 20 / 28 / 40 % scatter, and 51 / 70 / 85 stay undecided. False sentences do not become more: at most 4 of 100 for pieces that differ as calculated (`whole_way.py`, `whole_way.txt`: 2000 invented gardens for each line, through the real program). If one piece really holds 1.4 times as much as the thick stick, or the other way round, a false sentence comes in under 1 of 100, and the right side is found in 91 (stick better) and 64 (screw better) of 100 at 28 %, rough 65 and 46. **One case is worse than 5:** if all three pieces held the same, one of the two sentences would be false in about 7 of 100. We do not expect that.

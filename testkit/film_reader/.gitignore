@@ -1,2 +1,5 @@
 scale.json
 scale_CHECK.png
+__pycache__/
+*_result/
+*_mark.html

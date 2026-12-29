@@ -10,31 +10,51 @@ the flight, and takes commands over WiFi.
 
 **A. Once, on the Mac**
 
+0. The files, if you have none yet (Terminal, about 280 MB, wait for `DONE`):
+   `curl -fsSL https://raw.githubusercontent.com/HarryHYu/GrappStar/dart-v1/scripts/get.sh | bash -s mac`
 1. Install Arduino IDE 2 (arduino.cc).
 2. File > Preferences (Mac: Settings) > Additional boards manager URLs, paste:
    `https://espressif.github.io/arduino-esp32/package_esp32_index.json`
-3. Tools > Board > Boards Manager: search `esp32`, install **esp32 by Espressif Systems** (3.3.x).
+3. Tools > Board > Boards Manager: search `esp32`, install **esp32 by Espressif Systems** (3.3.x). 4.0.0, what Install gives on 29 December
+   2026, builds too. Big: about 2 GB to fetch and 7 GB on the disk (seen on Linux).
 4. Tools > Manage Libraries: install **Adafruit BNO08x** and say yes to its extra libraries.
 
 **B. Flash**
 
 1. Plug OUT. USB-C cable (one that carries data) from the Mac to the XIAO.
-2. File > Open `firmware/dart/kedge_dart/kedge_dart.ino`. A second tab, `kedge_logic.h`, opens with it.
+2. File > Open `firmware/dart/kedge_dart/kedge_dart.ino` (in your `GrappStar` folder). A second tab, `kedge_logic.h`, opens with it.
 3. Tools > Board > esp32 > **XIAO_ESP32S3**. Tools > Port: the one that appeared (`/dev/cu.usbmodem...`). Change nothing
    else.
-4. Click the arrow (Upload). You should see: `Done uploading` or `Hard resetting via RTS pin`.
+4. Click the arrow (Upload). The first build takes a while (39 seconds on a 4 core Linux machine; a Mac was not timed). You should see: `Done uploading` or `Hard resetting via RTS pin`.
    No port, or an error: hold the tiny **B** button on the XIAO, tap **R**, let go of B, upload again, then tap R once.
 
-**C. First look, still on USB**
+**C. First sign of life, still on USB.** A bare board is enough.
 
-| Do | You should see | If not |
+Tools > Serial Monitor, 115200 baud, "No line ending", tap R. Then type `h`, Enter.
+**Good:** `KEDGE v5.2 (v37) ready. 1/! pods down/up  2/@ leg out/back  3/# drills in/out`
+
+| Then | Bare board (nothing soldered) | Wired dart |
 |---|---|---|
-| Tools > Serial Monitor, 115200 baud, "No line ending", tap R | `KEDGE v5.2 (v37) ready. 1/! pods down/up  2/@ leg out/back  3/# drills in/out` | wrong port, or not 115200 |
-| type `z`, Enter | bare board: `0 device(s). Expect ...`. Wired dart: `I2C device at 0x40` (current sensor) and `0x4a` or `0x4b` (tilt sensor) | plug and USB out, check wires 25 to 32 |
-| type `b`, Enter (wired dart) | roll, pitch and about `1.00 g` when still | as above |
-| type `4`, Enter | `refused: no foot on this dart` | |
+| on start, or after tapping R (may scroll past) | `INA219 not found: ...` and `BNO085 not found: ...`; later `I2C bus stuck: recovered ...` again and again. **All three are right** | neither "not found" line |
+| `z`, Enter | `0 device(s). Expect 0x40 (INA219) and 0x4a or 0x4b (BNO085).` | `I2C device at 0x40` (current sensor) and `0x4a` or `0x4b` (tilt sensor) |
+| `b`, Enter (tilt) | nothing to read | roll, pitch and about `1.00 g` when still |
+| `4`, Enter | `refused: no foot on this dart` | the same |
 
-Nothing can move on USB alone: the motors get power only from the battery side.
+Nothing can move on USB alone: the motors get power only from the battery side. A wired dart that does not answer like
+the right column: USB out, loop plug out, check wires 25 to 32.
+
+**Red text? The five likeliest, word for word**
+
+| You read | Cure |
+|---|---|
+| `fatal error: Adafruit_BNO08x.h: No such file or directory` | A, step 4 |
+| `fatal error: kedge_logic.h: No such file or directory` | open the `.ino` inside its folder `kedge_dart`, with both files in it |
+| `#error "Set Tools > USB CDC On Boot: Enabled. ...` | wrong board: B, step 3. USB CDC On Boot must say Enabled |
+| `A fatal error occurred: Could not open /dev/..., the port is busy or doesn't exist.` | close the Serial Monitor, plug in again, pick the port again |
+| `A fatal error occurred: Failed to connect to ESP32-S3: No serial data received.` | hold **B**, tap **R**, let go of B, upload, then tap R once |
+
+Empty Serial Monitor and no red text: the port, 115200, then `h` again.
+These messages were made on Linux with arduino-cli and esp32 4.0.0. Upload, port and Serial Monitor were **not** tried: that needs the board.
 
 **D. First look on its own power** (wired and meter-checked, WIRING.md; run sheet step 4.11: the lid and all covers are still off)
 
@@ -107,8 +127,8 @@ refuses to compile, on purpose).
   motors coast.
 - Every manual run has a deadman (350 ms on WiFi, 1.5 s per Serial key) and a total hold cap (8 s, 2 s without the
   INA219). A motor driven into an end stop stops on stall.
-- WiFi client gone: manual motors stop at once. A running anchor or release sequence carries on (it is autonomous and
-  has its own limits).
+- WiFi client gone: manual motors stop at once. An anchor or release that was started over WiFi stops after 3 s without a word (below).
+  The anchor on landing and one started over USB carry on (they have their own limits).
 - Over-current trip 2000 mA, low rail (under 5.6 V while driving), sequence time limits, jam detection in release.
 - All safety runs in its own task every 5 ms with a 2 s watchdog; a stuck web client or Serial port cannot block it.
 - After a brownout or watchdog reset the dart boots with motors off and reports `FAULT` until `/stop`, `/auto`, `/release` or `/arm`.
@@ -170,7 +190,7 @@ Needs Linux, g++, make, pthread, python3, and for the page check node 18+ with P
 (`npm i playwright && npx playwright install chromium`).
 
 ```
-cd firmware/dart/sim && make && python3 test_sim.py      # 19 HTTP tests against the real sketch
+cd firmware/dart/sim && make && python3 test_sim.py      # 23 HTTP tests against the real sketch
 python3 test_jetson_client.py                            # 10 tests: the Jetson's own dart client against the real sketch (C2)
 node test_page.js                                        # 13 checks of the web page in headless Chromium (one logged 409 is expected)
 ./kedge_sim --port 8790                                  # then open http://localhost:8790 (the real web page)

@@ -1,10 +1,13 @@
 # Test kit: real numbers in one weekend
 
-- **What lies here:** ten tests with sheets to print, and a program that compares your numbers with the predictions. **Nobody has done these tests yet.**
-- **What is old:** nothing.
-- **Where to begin:** without any machine, with [the stick test](protocols/T9_stick.md); before it: [are scale and phone right?](protocols/T0_check_tools.md)
+**What can I test today?** Open [`today.html`](today.html) on the phone: four taps and it shows one test. **Tapped on GitHub, a `.html` page shows only its code:** ask in the chat to be sent the file and open that, or read the PDF sheet beside it.
 
-Nothing of the present dart and launcher has been measured yet. Every number in this project is calculated. This kit changes that with things found at home: luggage scale, kitchen scale, bottles, tape measure, phone, bucket, a wooden stick. Nothing has to be bought.
+Ten small tests, three of them (T0, T7, T9) only with things found at home, to put measured numbers next to the calculated ones of [GrappStar](../README.md), a rover that should pull itself out with a thrown anchor.
+
+- **State:** **nobody has done these tests yet.** Every number of the project is still calculated or guessed.
+- **You need:** luggage scale, kitchen scale, bottles, tape measure, phone, bucket, a wooden stick. Nothing has to be bought.
+- **Begin without any machine:** [are scale and phone right?](protocols/T0_check_tools.md), then [the stick test](protocols/T9_stick.md).
+- **Also here:** sheets to print, and a program that compares your numbers with the predictions.
 
 ## What is in here
 
@@ -15,6 +18,17 @@ Nothing of the present dart and launcher has been measured yet. Every number in 
 | S1 to S9 | the small tests. Only in `enter.html` and `analyse.py`. Their paper sheets stand elsewhere, see below |
 | `enter.html` | page for the phone, one file, no internet needed. It leads through every try, has the stopwatch, shows at once how your numbers compare with the prediction, and keeps everything |
 | [`film_reader/`](film_reader/) | a program that reads the kilos off the film of a pull, and the printed board for it (`FILM_BOARD.pdf`, page 2: how to). By eye stays the rule until 10 real films were compared. Tried only on made-up films: `RESULTS.md` there |
+| [`drive_back/`](drive_back/) | does a dug-in radio toy car drive back out by itself? Ten tries, no scale, a counter for the phone. **A first hint in ten minutes** |
+| [`stuck_car/`](stuck_car/) | what pull frees it: backwards in its own track, forwards, wheels blocked. A luggage or kitchen scale |
+| [`classroom/`](classroom/) | a small rover with a hand winch, an anchor, a high and a low hole for the rope: nine printed parts, no screws, no glue, one lesson with answers. Not printed yet |
+| [`hour/`](hour/hour.html) | ten pulls on the kitchen table, about an hour: does the pull that tips a toy car go down with the string height as the lever rule says? One page for the phone, it says holds, wrong or open only after the last pull |
+| [`check_me/`](check_me/README.md) | for a friend or teacher: put in a filled table of drive back, tow test, ten pulls, science fair, classroom or T2; it says which rows to ask about, and how to repeat the test in five lines. A phone page and a program |
+| [`car_film/`](car_film/README.md) | film a toy car from the side; a program reads how fast the wheel turns and how fast the car moves, and when the alarm should call. Tried on drawn films only |
+| [`fair/`](fair/) | a science fair experiment for one student in two evenings: which small card anchor holds most in salt, 54 pulls, forecast before the first pull, logbook, risk sheet, a program that says holds, wrong or open. Its numbers are calculated and wait in a sheet to open after the forecast |
+| [`push_test/`](push_test/) | how hard are the first 5 cm of the ground? One blunt stick, one kitchen scale, 15 minutes. It decides whether the drills can bite there. One page to print, one page for the phone |
+| [`tip_test/`](tip_test/) | how high may the rope be before a pulled rover tips up? A toy car, a cardboard mast and a bottle of water on the kitchen table, 15 minutes |
+| [`speak/`](speak/speak.html) | speaking helper for the phone: paste a text, it runs next to the camera; cards to learn it by heart; questions with answers |
+| [`desk_model/`](desk_model/) | a small model to hold in the hand, 13 printed parts, no spring, no motor. It throws nothing and measures nothing: for talks and for the desk |
 | [`templates/`](templates/) | empty CSV tables, if you like a spreadsheet better. `COLUMNS.md` explains every column |
 | [`data/`](data/) | here go the real numbers, and nothing else |
 | [`analyse.py`](analyse.py) | does the sums, compares with the prediction, fills tables 11.4 and 11.5 of the report, draws figures |
@@ -26,12 +40,13 @@ In this order. The times are guesses, nobody has done the tests yet.
 
 | Test | Question | Time | Possible now? |
 |---|---|---|---|
+| [drive_back](drive_back/) | Does a dug-in toy car back out by itself? | 10 minutes | **yes, today** |
 | [T0](protocols/T0_check_tools.md) | Are scale and phone right? | 1 hour | **yes, today** |
 | [T8](protocols/T8_springs.md) | How stiff are the springs? | 1.5 hours | **no, only after a yes from the police** |
 | [T7](protocols/T7_soil.md) | What soil is it? | 1 hour a soil, the jar stands 2 days | **yes, today** |
-| [T9](protocols/T9_stick.md) | How strong is the soil? A stick and a scale | half an hour a soil | **yes, today** |
-| [T1](protocols/T1_drill_bite.md) part A | Does one drill bite? | 45 minutes a soil | when a drill sits on its motor and arm, and the small supply board is set to 8.0 V |
-| [T1](protocols/T1_drill_bite.md) part B | Does the whole dart drill in? | 1 hour a soil | when the plastic (PLA) dart is wired and has passed its bench test |
+| [T9](protocols/T9_stick.md) | How strong is the soil? A stick and a scale | half an hour a soil | yes, once the plans of cables and pipes are there: it goes 10 cm deep |
+| [T1](protocols/T1_drill_bite.md) part A | Does one drill bite? | 45 minutes a soil | when a drill sits on its motor and arm, and the small supply board is set to 8.0 V. Not before both competitions are handed in |
+| [T1](protocols/T1_drill_bite.md) part B | Does the whole dart drill in? | 1 hour a soil | when the strong black dart is wired and has passed its bench test. **Never a battery cell in the plastic (PLA) dart** |
 | [T2](protocols/T2_pull_out.md) | How hard can you pull? Dart against plough, in dry sand also against the scoop | 2 hours a soil, 3 in dry sand, 1 hour for the films | same, and the printed plough. **PLA only up to 4 kg.** Enough for sand and a dug bed, not for settled soil |
 | [T3](protocols/T3_righting.md) | Does it turn upright? | 1.5 hours | same, laid down by hand |
 | [T6](protocols/T6_winch.md) part A | What does the winch lift by hand? | half an hour | when the winch of the launcher is built |
@@ -77,7 +92,7 @@ In this order. The times are guesses, nobody has done the tests yet.
 | hard lawn | no single number, 10 to 60 N, the drills may stop half way | 230 N, likely 45 to 420 N (stop at 15 kg) |
 | dry hard ground, gravel | no number, the drills may not bite | no number |
 
-**Calculated, never tested. The hold counts only if the drills get into the ground, and the first 2 cm are the open question. In settled, moist garden soil the black dart gets past 2 cm in roughly 10 to 30 of 100 places by three sums, in lawns in 4 to 11, in dry ground hardly ever, and all the way in in 0 or 1. Nothing is tested. In freshly dug beds it is 31 to 71 of 100, in damp sands 86 to 100, by two sums. All with the leg out in front and the rope loose. The program does not swing the leg out yet: with it as it is, 2 to 8 of 100 settled soils. The 38 N are for drills about 5 cm deep. Where they really stop, even with a gentle pull while drilling, only 6 to 8 of 100 settled soils hold that much, 14 to 42 if the top 2 cm are firm. (Corrected on 24 December with turning tests by others.) A test of 20 minutes by hand decides it.** (`docs/next_version/soil_hardness/HARDNESS.md` and `docs/review/attack_dart/SOIL_SECOND_OPINION.md`.) So T1 comes before T2. In T2 a dart that does not get in counts as 0, also in the main question.
+**Calculated, never tested. The hold counts only if the drills get into the ground, and the first 2 cm are the open question. In settled, moist garden soil the black dart gets past 2 cm somewhere between hardly ever and nearly always by our sums; it depends on how hard the first 5 cm are. (With the surface half as hard as 5 cm down, as we guessed before, it is roughly 10 to 30 of 100 places by three sums, in lawns in 4 to 11, in dry ground hardly ever.) All the way in stays rare there, 0 to about 16 of 100. A blunt stick and a kitchen scale show which in five minutes: testkit/push_test. Nothing is tested. With that guess, in freshly dug beds it is 31 to 71 of 100, in damp sands 86 to 100, by two sums. All with the leg out in front and the rope loose. The program does not swing the leg out yet: with it as it is, 2 to 8 of 100 settled soils. The 38 N are for drills about 5 cm deep. Where they really stop, even with a gentle pull while drilling, only 6 to 8 of 100 settled soils hold that much, 14 to 42 if the top 2 cm are firm. (Corrected on 24 December with turning tests by others.) A test of 20 minutes by hand decides it.** (`docs/next_version/soil_hardness/HARDNESS.md` and `docs/review/attack_dart/SOIL_SECOND_OPINION.md`.) So T1 comes before T2. In T2 a dart that does not get in counts as 0, also in the main question.
 
 These results would prove the sums wrong: a dug bed over 35 N, settled soil under 20 N, dry sand 16 N or more. `analyse.py` says so by itself. A wrong prediction is a good result too. Do not change the prediction afterwards.
 
@@ -111,7 +126,7 @@ The anchor to compare with is the printed plough in `docs/next_version/tests` (t
 
 **Why a second main question.** We collected 22 cases of stuck robots and rovers (`docs/next_version/which_ground/WHICH_GROUND.md`). All 8 from space, dunes and sand tests sat in loose sand or loose Moon soil. None of the 14 others did. The machine is meant for the first kind, so it has to be tested there. Question 1 is unchanged, and **both answers are reported, whatever comes out.** So nobody can say that we moved the goal. These are cases we found, not a count of what happens.
 
-**What we expect in dry sand, written down before the first pull: the dart loses.** Our sums give it 0.6 kg (0.3 to 1.4), and only if the drills get in. They give the one scoop 5.5 kg (3 to 7, where it has to stop) between 60 and 120 cm. **Beside the plastic dart all of them stop at 4 kg, so most scoop pulls should end at the stop.** That still answers the question if the dart holds less than 4 kg. The published plough of 250 g held 7.6 kg there on average, measured by its makers. For our own plough there is no sum. The scoop is pulled as it is, about 140 g with its coins, not filled up to the mass of the dart. So if it wins, it wins with less weight. If it loses, that is no proof against a bigger one. *Changed on 24 December 2026, before any pull: the one scoop instead of the light scoop. It is the piece that is printed anyway, and its arm is stronger.*
+**What we expect in dry sand, written down before the first pull: the dart loses.** Our sums give it 0.6 kg (0.3 to 1.4), and only if the drills get in. They give the one scoop 5.5 kg (3 to 7, where it has to stop) between 60 and 120 cm. **Beside the plastic dart all of them stop at 4 kg, the plough at 3, so most scoop pulls should end at the stop.** That still answers the question if the dart holds less than 3 kg. The published plough of 250 g held 7.6 kg there on average, measured by its makers. For our own plough there is no sum. The scoop is pulled as it is, about 140 g with its coins, not filled up to the mass of the dart. So if it wins, it wins with less weight. If it loses, that is no proof against a bigger one. *Changed on 24 December 2026, before any pull: the one scoop instead of the light scoop. It is the piece that is printed anyway, and its arm is stronger.*
 
 The sand has to be loose and dry, at least 18 cm deep, in a free lane for each pull. The program compares the dart with each of the others. It does not compare plough and scoop.
 
@@ -137,7 +152,7 @@ Too much for one weekend? Leave out the side rows of T2 first, then T3. Never do
 
 - **Both arms of the dart fully down on their stops before anybody pulls harder than half a kilo.** Else the pull lands on the small gear of the arm motor.
 - The scoop: the same limit as the dart, and never over 7 kg.
-- PLA dart: never over 4 kg. Strong dart: never over 4 kg too, with its drills in the ground: the drill's sleeve is thin. The plough gets the same limit as the dart.
+- PLA dart: never over 4 kg. Strong dart: never over 4 kg too, with its drills in the ground: the drill's sleeve is thin. The plough in sand: never over 3 kg.
 - Never stand in line with a rope that is pulled. In T2 the cord goes round a stake and you pull from the side. Glasses for springs and sticks.
 - No spring on the launcher before the written answer about the law and an adult beside you.
 
@@ -156,6 +171,13 @@ Open `enter.html` on the phone or on a laptop. Choose a test, press the big butt
 The numbers stay in that browser. If the page cannot keep them, it says so at the top: then copy before you close it. On an iPhone a page opened from the Files app may show up but not work. Then use a laptop, or open the page from a website.
 
 ## Do the sums
+
+Once, from the top folder of the project (Python 3.12 or 3.13):
+
+```
+(cd kedge && python3 -m venv .venv)
+kedge/.venv/bin/python -m pip install -r testkit/requirements.txt
+```
 
 ```
 python3 testkit/analyse.py                     tables, needs numpy
@@ -179,6 +201,7 @@ Words: `protocols/*.md` above the mark. Columns: `schema.json`. Paper tables: `t
 
 ```
 kedge/.venv/bin/python testkit/tools/make_sheets.py
+# the .js tests need Node 20 or newer and, once: npm install playwright && npx playwright install chromium
 cd testkit && ../kedge/.venv/bin/python -m pytest -q tests
 node testkit/tests/enter_sums_test.js          the sums of the page against analyse.py
 node testkit/tests/enter_app_test.js           two whole T2 and T9 as on a phone, and in a locked frame

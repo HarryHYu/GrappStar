@@ -7,12 +7,11 @@ Nothing here blocks or crashes when a device is missing: links retry in the back
 """
 from __future__ import annotations
 
-import json
 import logging
 import os
 import threading
 import time
-from dataclasses import asdict, dataclass, field
+from dataclasses import dataclass, field
 from typing import Any, Dict, Optional
 
 from .ballistics import Ballistics

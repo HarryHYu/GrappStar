@@ -48,7 +48,6 @@ from .rover import OperatorRover, RoverDrive
 
 STEPS = ["PREFLIGHT", "AIM", "COCK", "ARM", "FIRE", "FLIGHT", "LANDING_ZONE", "ANCHOR", "CHECK", "TOW", "RELEASE",
          "RETRIEVE", "DONE"]
-RESHOOT_STEPS = ["RELEASE", "RETRIEVE"]
 SKIPPABLE = {"CHECK", "LANDING_ZONE"}
 MOTOR_STEPS = ("COCK", "FIRE", "ANCHOR", "CHECK", "TOW", "RELEASE", "RETRIEVE")     # the steps that turn a motor by themselves
 PHONE_GONE = {"stop": ("stop at once", "If this phone goes away (locked, no WiFi, battery): everything stops within 3 seconds, the gearbox holds the line, and it "
@@ -89,13 +88,6 @@ DART_FAULT_HELP = {
 # fold its arms nor let go. Only the dart can say it (status arms_on_stops, dart firmware v4.7): true, false or null (not known,
 # always so after a restart). The rule: more than gentle_pull_n ONLY with true. Hence pull_cap_n and arms_out below.
 HALFWAY_WARNINGS = ("depth_limited", "pods_time_limit")
-DART_WARN_HELP = {
-    "tail_up": "The dart's tail is still in the air: the drills are probably not in the ground",
-    "depth_limited": "The drills turned heavily and stopped early, so that they can still be unscrewed: not as deep as normal",
-    "pods_time_limit": "The arms with the drills may not be all the way down",
-    "drills_stalled": "A drill was stopped by something hard (a stone?)",
-    "drills_free": "The drills turned as if there was nothing to bite",
-}
 
 # Dart firmware 4.9 says whether it is in the ground: status "ground" = "in", "not_sure" or "not_in", with "ground_why".
 # phase ANCHORED alone proves nothing (the arms are out, that is all).
@@ -395,7 +387,6 @@ class Mission:
         self.error = ""
         self.prompt: Optional[Prompt] = None
         self._pcv = threading.Condition()
-        self._pid = 0
         self.cancel = threading.Event()
         self.fire_lock = threading.RLock()
         self.away = ""                   # why the mission was paused: the phone is gone (pause)
@@ -899,7 +890,6 @@ class Mission:
     # ------------------------------------------------ steps
     def preflight(self) -> None:
         problems, warnings = [], []
-        self.base_live_confirmed = False
         try:
             r = self.base.ping(timeout=1.5)
             self.log.info(f"base {r.get('fw', 'firmware ?')}")

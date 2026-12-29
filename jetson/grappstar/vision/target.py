@@ -37,8 +37,8 @@ from __future__ import annotations
 
 import json
 import math
-from dataclasses import dataclass, field, asdict
-from typing import List, Optional, Sequence, Tuple
+from dataclasses import dataclass, asdict
+from typing import List, Optional, Tuple
 
 import cv2
 import numpy as np

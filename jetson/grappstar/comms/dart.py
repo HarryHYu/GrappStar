@@ -28,7 +28,7 @@ from typing import Callable, Dict, List, Optional
 
 KEYS = {"1": "pods down", "!": "pods up", "2": "leg out", "@": "leg back", "3": "drills in", "#": "drills out"}
 PHASES = ("IDLE", "ARMED", "FLIGHT", "LANDED", "ANCHORING", "ANCHORED", "RELEASING", "FAULT")
-WIFI_GAP_S = 10.0       # a wait gives up after this long with no answer at all (the dart's own steps run on)
+WIFI_GAP_S = 10.0       # a wait gives up after this long with no answer at all (the dart stops its own step after 3 s of that)
 STATUS_MIN_PERIOD_S = 0.2   # API.md: never poll /status faster than 5 Hz in total
 
 
@@ -237,14 +237,9 @@ class Dart:
         self._log("dart_tx", {"release": True})
         return self._get("/release", retries=0)
 
-    def arm_landing(self, auto: bool = True) -> bool:
-        """Arm the landing detector (auto=True: anchor by itself on landing)."""
-        return bool(self.arm(True, auto).get("armed"))
-
     def flightlog(self, timeout: float = 4.0, tries: int = 3, busy_wait_s: float = 45.0) -> dict:
         """GET /flightlog. 503 (no memory on the dart) is retried. 409 "busy" (motors running: auto-anchor right
         after landing) is retried with backoff for up to busy_wait_s; other refusals (armed, in flight) raise."""
-        last: Optional[Exception] = None
         t_end = time.time() + busy_wait_s
         delay = 0.5
         while True:

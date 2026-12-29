@@ -46,7 +46,6 @@ TEL_OLD_S = 3.0         # nothing at all from the base for this long: the link c
 
 # telemetry "state": IDLE shows READY when the launcher is cocked and the loose line is wound in
 STATES = ("IDLE", "READY", "COCK", "FIRE", "REEL", "TOW", "RETRIEVE", "CREEP", "HOLD", "JOG", "FAULT")
-REST_STATES = ("IDLE", "READY", "HOLD", "FAULT")
 PHASES = ("REST", "COCKING", "COCKED", "FIRING", "RESETTING")
 EVENTS = ("HELLO", "BOOT", "COCKED", "READY", "FIRED", "RESET", "SEATED", "STALL", "LIMIT", "CREEP", "ABORTED",
           "FAULT", "OVERFLOW")
@@ -737,13 +736,6 @@ class BaseClient:
         return {"connected": self.connected and not silent, "port": self.port_name, "tel_age_s": age,
                 "stop_owed": self.stop_owed, "silent": silent,
                 "errors": self.errors, "reconnects": self.reconnects, "last_error": self.last_error}
-
-
-def open_base(port: str, **kw) -> BaseClient:
-    """Convenience: BaseClient(port).start() and wait briefly for the link."""
-    c = BaseClient(port, **kw).start()
-    c.wait_connected(3.0)
-    return c
 
 
 if os.environ.get("GRAPPSTAR_DEBUG"):

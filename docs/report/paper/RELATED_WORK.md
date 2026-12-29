@@ -43,8 +43,9 @@ Opened on 23 and 24 December 2026 by the AI helper. **"Text"** means: the whole 
 
 | # | Source | Opened | What they measured |
 |---|---|---|---|
+| first | Kreft, [anchoring device, German patent DE 36 17 566](https://patents.google.com/patent/DE3617566A1/en), filed 1986, expired | text, machine translation | Nothing measured. The closest earlier machine: thrown anchor on a rope, legs stand it up, a charge drives a screw in, the vehicle's winch pulls it up a river bank |
 | 20 | Kainth and others 2025, [Resettable land anchor launcher](https://aschepelmann.github.io/papers/ICRA2025.pdf) | text | A thrown plough in dry beach sand: 75 N level on average (five pulls: about 58, 70, 77, 79 and 90 N, read off figure 9), about 11 N straight up. Each value is the highest force during up to 60 cm of pulling, after a first 60 cm of dragging to bury it |
-| 28 | Liao and Qian 2026, [Legged robots on granular slopes](https://arxiv.org/pdf/2603.06928) | text | Loose sand on a tilting bed: pushing in stays nearly as hard on a slope, but the sideways force at 20 degrees was only about 40 % of that on level sand |
+| 28 | Liao and Qian 2026, [Legged robots on granular slopes](https://arxiv.org/pdf/2603.06928) | text | Loose sand on a tilting bed: pushing in stays nearly as hard on a slope, but a small flat plate dragged downslope at 20 degrees met only about 40 % of the force on level sand |
 | 21 | Kerimoglu and others 2025, [Tip-extending robotic anchors](https://arxiv.org/pdf/2511.10901) | text | A 300 g root-like device held 120 N on average from 45 cm deep in loose soil made to be like that of Mars |
 | 22 | Shaharear and others 2023, [Rotating helical penetrator](https://par.nsf.gov/servlets/purl/10468702) | text | Printed screw shaped bodies pushed into beads and sand: turning lowers the push |
 | 23 | Tucker and Sychterz 2024, [Shell-like deployable anchors](https://par.nsf.gov/servlets/purl/10582124) | text | Printed anchors with flaps that open in sand when turned: opening tests and pull tests on single flaps |

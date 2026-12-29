@@ -87,7 +87,7 @@ def frame_quality(img: np.ndarray, prev: Optional[np.ndarray] = None) -> dict:
     sub = img[::max(1, img.shape[1] // TARGET_W), ::max(1, img.shape[1] // TARGET_W)]
     side = np.minimum(sub[:, :3].reshape(sub.shape[0], -1).max(1), sub[:, -3:].reshape(sub.shape[0], -1).max(1))
     side_frac = float((side < 16).mean())
-    if std > 8 and float(np.median(row_means := gi.mean(axis=1))) > 40 and side_frac > 0.08:
+    if std > 8 and float(np.median(gi.mean(axis=1))) > 40 and side_frac > 0.08:
         tear_score = max(tear_score, _ramp(side_frac, 0.08, 0.2))
 
     # --- vertical roll: a band of black, flat rows (the blanking interval) inside an

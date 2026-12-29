@@ -125,8 +125,6 @@ class SimWorld:
         self._ready = threading.Event()
         self.landing_class = landing_class
         self.dart_size = dart_size
-        self.rendered_pitch = None
-        self._rendering = False
         threading.Thread(target=self._prerender, name="sim-render", daemon=True).start()
         self._stop = threading.Event()
         threading.Thread(target=self._sync, name="sim-sync", daemon=True).start()
@@ -134,16 +132,11 @@ class SimWorld:
     def _prerender(self, pitch: float = 34.0) -> None:
         """Render the dart flight for the fixed 34 deg rail."""
         from .flight_video import render_flight, table_speed
-        self._rendering = True
-        try:
-            frames, truth = render_flight(seed=self.seed, fps=self.fps, landing_class=self.landing_class,
-                                          size=self.dart_size, dropouts=True, landed_s=3.0,
-                                          pitch_deg=pitch, v0=table_speed(pitch), rest="flat")
-        finally:
-            self._rendering = False
+        frames, truth = render_flight(seed=self.seed, fps=self.fps, landing_class=self.landing_class,
+                                      size=self.dart_size, dropouts=True, landed_s=3.0,
+                                      pitch_deg=pitch, v0=table_speed(pitch), rest="flat")
         if self.t_fire is not None and self._ready.is_set():
             return                      # a shot is playing: never swap the video under it
-        self.rendered_pitch = pitch
         self.flight, self.truth = frames, truth
         tl = truth["t_launch"]
         self._rail = [f for f in frames if f.t < tl - 0.05] or frames[:1]
@@ -213,11 +206,6 @@ class SimWorld:
             self._sync_last = ph
         if self.t_fire is not None and self.world.dart == "seated" and time.time() - self.t_fire > 5.0:
             self._rearm_video()
-
-    def rover_advance(self, m: float) -> None:
-        """The rover drove m metres toward the dart: slack appears in the line."""
-        self.world.slack_m += m
-        self.mock_base.tension = 1.0
 
     # ------------------------------------------------ cameras
     def _dart_frame(self) -> np.ndarray:

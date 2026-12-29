@@ -127,7 +127,7 @@ probes off the BMS and off the 3-pin charge socket.** Everything below is measur
 
 Camera and VTX use about two thirds of the battery while the dart waits. With this switch the Jetson (or the web page
 buttons `video on` / `video off`) can turn them off between shots; the firmware also turns them off when the battery
-is critical and back on when the dart is armed. Without the switch nothing changes: the video is always on and the
+is low (6.8 V) and back on when the dart is armed. Without the switch nothing changes: the video is always on and the
 firmware's D10 output drives nothing.
 
 Parts: one AO3400A N-channel MOSFET (SOT-23; on a small SOT-23 adapter board it is much easier to solder), one 100 ohm

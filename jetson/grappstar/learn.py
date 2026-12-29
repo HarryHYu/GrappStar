@@ -234,7 +234,6 @@ def flight_tune(tape_csv: str, write: bool = True, out: Optional[str] = None) ->
 
 def _real_accuracy(real: Dict[str, list]) -> Optional[float]:
     from .vision import terrain
-    import numpy as np
     n = ok = 0
     for c, vs in real.items():
         for v in vs:

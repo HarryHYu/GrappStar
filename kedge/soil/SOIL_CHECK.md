@@ -25,13 +25,26 @@ Measured in the meshes of the drawing (geom.py).
 | Item | Value |
 |---|---|
 | Dart mass, length | 255 g (2.5 N), 160 mm |
-| Drill thread outside, core | 16.0 mm, 9.6 falling to 5.8 mm |
+| Drill thread outside, core | 16.0 mm in the sums of this page (**since round 11 the drawing has 13.0 mm**, see below the table), 9.6 falling to 5.8 mm |
 | Thread pitch, point | 12 mm, last 14 mm taper to a 0.6 mm point |
 | Arm angle fully out | 49.75 degrees below level, tips lean back toward the rover |
-| Drill length in the soil, depth of the tip | 61 mm, 46 mm (round 11: 65 mm, 50 mm, not summed again; deeper holds a little more) |
+| Drill length in the soil, depth of the tip | 61 mm, 46 mm (round 11: 65 mm, 50 mm) |
 | Distance between the two drills | 46 mm |
 | Rope leaves the dart | 18 mm above the ground, 3 to 8 degrees upward |
 | Drill motor | stall 0.13 to 0.18 N m (worked out from current, never measured), 100 turns a minute at 12 V |
+
+**The newer drill, summed again on 29 December 2026** (same soils, same program, 13 mm thread, 65 mm in the soil). It is thinner but deeper, and both nearly cancel. The best estimates of part 1 stay as they are.
+
+| 10 % / middle / 90 %, N | Old drill, 16 mm | New drill, 13 mm |
+|---|---|---|
+| Dry loose sand | 3 / 4 / 5 | 3 / 4 / 5 |
+| Dry firm sand | 5 / 6 / 8 | 5 / 7 / 9 |
+| Damp sand | 10 / 14 / 19 | 10 / 15 / 20 |
+| Dug loose bed | 12 / 17 / 23 | 13 / 18 / 24 |
+| Settled moist loam | 26 / 38 / 53 | 27 / 39 / 54 |
+| Firm lawn, if fully drilled in | 59 / 85 / 115 | 59 / 86 / 116 |
+
+All other sums on this page still use the 16 mm drill. Run it: `docs/report/paper/grains/scale/thirteen.py`.
 
 ![One drill from the side with its sizes, the wedge of soil it pushes up, and the rope](wedge.png)
 

@@ -1,0 +1,32 @@
+# nose_grains.py: box M5 as in cases.txt, box X5: pack d=5.3 mupack=0.3 rollpack=0 front=190
+pull d_base pack=M5 mu=0.5 roll=0.25 free=1 gamma=0 way=12 
+pull s_base pack=M5 mu=0.5 roll=0.25 free=1 gamma=15.2 way=14 
+pull d_low10 pack=M5 mu=0.5 roll=0.25 free=1 gamma=0 way=12 ropez=8
+pull s_low10 pack=M5 mu=0.5 roll=0.25 free=1 gamma=15.2 way=14 ropez=8
+pull d_low20 pack=M5 mu=0.5 roll=0.25 free=1 gamma=0 way=12 ropez=-2
+pull s_low20 pack=M5 mu=0.5 roll=0.25 free=1 gamma=15.2 way=14 ropez=-2
+pull d_mid pack=M5 mu=0.5 roll=0.25 free=1 gamma=0 way=12 ropex=11
+pull s_mid pack=M5 mu=0.5 roll=0.25 free=1 gamma=15.2 way=14 ropex=11
+pull d_mid10 pack=M5 mu=0.5 roll=0.25 free=1 gamma=0 way=12 ropex=11 ropez=8
+pull s_mid10 pack=M5 mu=0.5 roll=0.25 free=1 gamma=15.2 way=14 ropex=11 ropez=8
+pull d_mid20 pack=M5 mu=0.5 roll=0.25 free=1 gamma=0 way=12 ropex=11 ropez=-2
+pull s_mid20 pack=M5 mu=0.5 roll=0.25 free=1 gamma=15.2 way=14 ropex=11 ropez=-2
+pull d_piv pack=M5 mu=0.5 roll=0.25 free=1 gamma=0 way=12 ropex=-27 ropez=32
+pull s_piv pack=M5 mu=0.5 roll=0.25 free=1 gamma=15.2 way=14 ropex=-27 ropez=32
+pull d_piv10 pack=M5 mu=0.5 roll=0.25 free=1 gamma=0 way=12 ropex=-27 ropez=22
+pull s_piv10 pack=M5 mu=0.5 roll=0.25 free=1 gamma=15.2 way=14 ropex=-27 ropez=22
+pull d_piv20 pack=M5 mu=0.5 roll=0.25 free=1 gamma=0 way=12 ropex=-27 ropez=12
+pull s_piv20 pack=M5 mu=0.5 roll=0.25 free=1 gamma=15.2 way=14 ropex=-27 ropez=12
+pull d_up0 pack=M5 mu=0.5 roll=0.25 free=1 gamma=0 way=12 up=0
+pull s_up0 pack=M5 mu=0.5 roll=0.25 free=1 gamma=15.2 way=14 up=0
+pull d_up15 pack=M5 mu=0.5 roll=0.25 free=1 gamma=0 way=12 up=15
+pull s_up15 pack=M5 mu=0.5 roll=0.25 free=1 gamma=15.2 way=14 up=15
+pull d_foot pack=M5 mu=0.5 roll=0.25 free=1 gamma=0 way=12 foot=1
+pull s_foot pack=M5 mu=0.5 roll=0.25 free=1 gamma=15.2 way=14 foot=1
+pull d_nose pack=M5 mu=0.5 roll=0.25 free=1 gamma=0 way=12 nosew=0.1
+pull s_nose pack=M5 mu=0.5 roll=0.25 free=1 gamma=15.2 way=14 nosew=0.1
+pull d_held pack=M5 mu=0.5 roll=0.25 gamma=0 way=12
+pull s_held pack=M5 mu=0.5 roll=0.25 gamma=15.2 way=14
+pull d_long pack=X5 mu=0.5 roll=0.25 free=1 gamma=0 way=12 tail=159 ropex=163
+pull s_long pack=X5 mu=0.5 roll=0.25 free=1 gamma=15.2 way=14 tail=159 ropex=163
+pull s_baseX pack=X5 mu=0.5 roll=0.25 free=1 gamma=15.2 way=14

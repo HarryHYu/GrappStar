@@ -22,6 +22,7 @@ import numpy as np
 
 from .backout import ASK, BACK, DRIVE, FREE, REST, STOPPED, BackOut, PretendMotors, Probe, Rule
 from .camera_motion import MotionEye
+from . import desk
 from .desk import camera
 from .early import DigInWatch
 from .still import StillEye
@@ -527,8 +528,8 @@ def main(argv=None, show="demo"):
             if n != last:
                 last, fresh = n, time.monotonic()
                 screen = demo.step(img, t)
-                if src.note:
-                    words(screen, src.note, 30, 50 if show in ("demo", "watch", "ruler") else 230 if show == "slip" else 130, 28, (0, 225, 255))
+                if src.note or desk.LENS_NOTE:
+                    words(screen, src.note or desk.LENS_NOTE, 30, 50 if show in ("demo", "watch", "ruler") else 230 if show == "slip" else 130, 28, (0, 225, 255))
                 word = demo.word
             elif src.state == "ended":
                 break

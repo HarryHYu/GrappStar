@@ -56,7 +56,7 @@ SHEETS = [("Small_dart_plate.pdf", "kedge/pack_v39/print_now/TRY_TODAY_small_pla
           ("Drill_test.pdf", N + "faster_print/first_week/Drill_test.pdf"), ("Garden_pull.pdf", N + "faster_print/first_week/Garden_pull.pdf"),
           # sheets that other papers of the student send him to on a test day, under the name these papers use (docs/build/test_named_sheets.py finds the next one)
           ("SAND_EVENING.pdf", N + "which_ground/SAND_EVENING.pdf"), ("PULL_FORM_page_2.pdf", N + "faster_print/first_week/PULL_FORM_page_2.pdf"), 
-          ("T0_check_tools.pdf", "testkit/protocols/T0_check_tools.pdf"), ("T7_soil.pdf", "testkit/protocols/T7_soil.pdf"), ("T9_stick.pdf", "testkit/protocols/T9_stick.pdf"), ("MOTOR_LEAD.pdf", "docs/build/MOTOR_LEAD.pdf"), ("BLACK_DRYING.pdf", N + "faster_print/black/BLACK_DRYING.pdf"), ("WINCH_EVENING.pdf", "docs/build/winch_evening/WINCH_EVENING.pdf")]
+          ("T0_check_tools.pdf", "testkit/protocols/T0_check_tools.pdf"), ("T7_soil.pdf", "testkit/protocols/T7_soil.pdf"), ("T9_stick.pdf", "testkit/protocols/T9_stick.pdf"), ("MOTOR_LEAD.pdf", "docs/build/MOTOR_LEAD.pdf"), ("Drill_print_check.pdf", N + "drill_bite/print/PRINT_CHECK.pdf"), ("BLACK_DRYING.pdf", N + "faster_print/black/BLACK_DRYING.pdf"), ("WINCH_EVENING.pdf", "docs/build/winch_evening/WINCH_EVENING.pdf")]
 # The small download, First_week.zip: the plates of the first group (folder "") and these sheets. Everything else lies only in the big one
 SMALL = "Drill_test.pdf Small_screw.pdf Garden_pull.pdf Take_the_supports_off.pdf PULL_WITHOUT_A_SCALE.pdf".split(); ZIP_SMALL = os.path.join(H, "First_week.zip"); TOP_SMALL = "First week, " + TOP.split(", ")[1]
 # These sheets lie in Later.zip, with the prints of the third group (folder after_15_January). The two big zips have no file in common
@@ -67,7 +67,7 @@ def content(P):
 def is_late(a): return a.startswith(LATER) or a.startswith("sheets/") and a[7:] in LATE
 def everything(P):
     """THE list, of both big zips"""
-    return [(p["file"] if not p["folder"] else os.path.join(p["folder"], p["file"]), file(p), group(p) == 0) for p in P] + [("sheets/" + n, f"{OUT}/sheets/{n}", n in SMALL) for n, _ in SHEETS] + [(n, f, False) for n, f in spares()]
+    return [(p["file"] if not p["folder"] else os.path.join(p["folder"], p["file"]), file(p), group(p) == 0) for p in P] + [("sheets/" + n, f"{OUT}/sheets/{n}", n in SMALL) for n, _ in SHEETS] + [(n, f, False) for n, f in spares()] + [("drill_for_the_hand_test/HAND_TEST_one_drill_PLA.3mf", os.path.join(ROOT, N + "drill_bite/print/HAND_TEST_one_drill_PLA.3mf"), False)]
 def spares():
     """the folder spare_dart_pieces: made by spares/make.py, one page and the ready files, not in the order list"""
     d = os.path.join(H, "spares"); return [("spare_dart_pieces/00_THIS_BROKE.pdf", d + "/SPARE_PIECES.pdf")] + [("spare_dart_pieces/" + q["file"], f"{d}/ready/{q['file']}") for q in json.load(open(d + "/spares.json"))["files"]]

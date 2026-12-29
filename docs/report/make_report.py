@@ -357,6 +357,8 @@ def chart_range(plt):
     ax.annotate(f"{one:.1f} m, 1 spring (only worked out at this angle)", (rail, one), xytext=(10, 7),
                 textcoords="offset points")
     ax.text(rail, 0.15, "the rail stands at 34 degrees", ha="center", va="bottom", fontsize=9)
+    ax.set_title("Throw distance, calculated. Nothing has been fired.", loc="left", fontsize=11, fontweight="bold")
+    ax.text(x[0] - 0.4, 0.7, "upright bars: a weaker to a stronger brake on the drum (0.25 to 1.5 N)", fontsize=9)
     ax.set_xlabel("angle of the rail (degrees)")
     ax.set_ylabel("distance on level ground (m)")
     ax.set_ylim(0, 7.2)

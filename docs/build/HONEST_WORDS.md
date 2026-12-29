@@ -37,14 +37,16 @@ Read by `test_honest_words.py`. Each one is true as it stands: a thing somebody 
 - `docs/classpack/TRIAL_WITH_FRIENDS.md` Explain to me why the ground holds the anchor.<br>&nbsp;<br>&nbsp;
 - `docs/classpack/TRIAL_WITH_FRIENDS.md` They like it, but cannot say why the ground holds
 - `docs/classpack/TRIAL_WITH_FRIENDS.md` Water it a little until a ball of soil just holds.
+- `docs/report/GrappStar_Report.md` A dug in cart of 5 kg that needs much less than 0.3 of its weight with turning wheels, or a small anchor that holds it after a throw far more often than 15 times in 100.
 - `docs/report/GrappStar_Report.md` A root-like device that pushes itself into the soil and holds about 120 N upward: 2025 [R4].
 - `docs/report/GrappStar_Report.md` A spring launcher on a rover of half a metre throws a 250 g plough on a line.
 - `docs/report/GrappStar_Report.md` A winch winds the springs, pulls the rover and brings the plough home.
+- `docs/report/GrappStar_Report.md` All numbers in this report are for a rover of a few kilograms on Earth; none of them carries over to the Moon or Mars.
 - `docs/report/GrappStar_Report.md` Five equal screws hold the dart together.
 - `docs/report/GrappStar_Report.md` Hold in dry sand
 - `docs/report/GrappStar_Report.md` It was built and tested.
 - `docs/report/GrappStar_Report.md` Section 10 lists the few things that were built and measured.
-- `docs/report/GrappStar_Report.md` So the speed of the wheels must be measured.
+- `docs/report/GrappStar_Report.md` So the speed of the wheels must be measured, and even then it is short: in 12 dig-ins from two public recordings, half of the way lost came 1.1 s before standstill in the middle, and the simplest wheel speed rule warned at least 1 s ahead in 5 of 12 (its setting chosen on 9 of them) [S63].
 - `docs/report/GrappStar_Report.md` Still, in dry sand the plough is clearly better, simpler and proven.
 - `docs/report/GrappStar_Report.md` The big gear comes to a gap without teeth, the sled is free, the springs throw the dart.
 - `docs/report/GrappStar_Report.md` The closest work is the Resettable Land Anchor Launcher of 2025 [R1].
@@ -54,7 +56,9 @@ Read by `test_honest_words.py`. Each one is true as it stands: a thing somebody 
 - `docs/report/GrappStar_Report.md` This works only when the arms are all the way down.
 - `docs/report/GrappStar_Report.md` Those three weigh 40, 104 and 470 kg, too heavy for our anchor.
 - `docs/report/GrappStar_Report.md` Turn upright.
+- `docs/report/GrappStar_Report.md` Two darts were printed in plastic and some electronics ran on a table (section 10).
 - `docs/report/GrappStar_Report.md` What is left as different is small: *electric drills that turn against each other and can turn out again, so the anchor comes home, and a check of the hold before the pull.
+- `docs/report/GrappStar_Report.md` What is measured.
 - `docs/report/GrappStar_Report.md` built and measured
 - `docs/report/short/SHORT_REPORT.md` ## What will be measured in January
 - `docs/report/short/SHORT_REPORT.md` *A project about an anchor that a robot can throw, and about finding out where our own sums were wrong.

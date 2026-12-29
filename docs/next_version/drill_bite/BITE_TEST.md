@@ -60,11 +60,11 @@
 
 </div>
 
-**Printing the drill** (Print_these_next.zip, folder spare_dart_pieces, file right_drill_and_arm; about 80 minutes, not yet printed by anybody). The drill stands 94 mm tall on a thin ring.
+**Printing the drill** (Print_these_next.zip, folder drill_for_the_hand_test, file HAND_TEST_one_drill_PLA; about an hour, a guess; nobody has printed it). The thin ring beside the drill only cools it: throw it away. No support.
 
-- **It falls over or comes loose** (a lying drill, loose threads of plastic): wash the plate with soap, print again with the brim it has.
-- **The last 1 cm is blunt, rough or bent** (each layer there is too small to cool): 1 mm blunt is fine. Bent or soft: print again with left_drill_and_arm from the same folder on the same plate, then each cools while the other prints.
-- **The back end is full of red support, and it is thin** (0.6 mm in the groove): tweezers, pull straight, never lever (Take_the_supports_off, drills).
+- **Before you go out:** the sheet Drill_print_check (folder sheets), two minutes. The older right_drill_and_arm file is the spare for the dart, not for this test.
+- **It comes loose** (loose threads of plastic): wash the plate with soap, print again.
+- **Point soft or bent, no time to print again?** A yes still counts, a no does not (a guess).
 
 <div class="pb"></div>
 

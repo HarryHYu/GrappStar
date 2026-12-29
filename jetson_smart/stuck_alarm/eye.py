@@ -33,10 +33,10 @@ class Steady:
     over a second the nods cancel (they go back), the way does not. Blind when too few pictures of that second could be used."""
 
     def __init__(self, eye, window_s: float = 1.0, share: float = .4):
-        self.eye, self.window, self.share, self.q = eye, window_s, share, []
+        self.eye, self.window, self.share, self.q, self.raw = eye, window_s, share, [], Motion()
 
     def update(self, img, t: float) -> Motion:
-        m = self.eye.update(img, t)
+        m = self.raw = self.eye.update(img, t)              # raw: this pair of pictures alone (the ruler test adds these up)
         self.q = [x for x in self.q if x[0] > t - self.window] + [(t, m.ok, float(m.v) if m.ok else 0.0)]
         good = [v for _, ok, v in self.q if ok]
         if len(good) < max(3, self.share * len(self.q)):

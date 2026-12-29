@@ -44,6 +44,7 @@ def state(t):
     for k, h in enumerate(LETTERS):
         a = t - h + 1e-6
         if 0 <= a < 0.4: e = math.exp(-a / 0.085); z += 0.024 * e; y += 0.0105 * e; x -= 0.0060 * e * (k < 9); r += 0.22 * e * (1 if k % 2 else -1); c += 0.0018 * e
+    if LETTERS[0] - 0.01 < t < QUIET: x = min(x, 0.0); y = min(y, -0.50 * z)               # the words stand at the top left: from the first one on the jumps go down and right, no word leaves the screen
     a = t - beat.at(beat.LAND + 10.6)
     if a > 0: z += 0.012 * a * a / (a + 0.8)                                               # the eye has stopped there: from here the picture itself moves in slowly, to the cut
     return z, x, y, r, f, c

@@ -107,8 +107,8 @@ refuses to compile, on purpose).
   motors coast.
 - Every manual run has a deadman (350 ms on WiFi, 1.5 s per Serial key) and a total hold cap (8 s, 2 s without the
   INA219). A motor driven into an end stop stops on stall.
-- WiFi client gone: manual motors stop at once. An anchor or release that was started over WiFi stops after 3 s of silence
-  (below); the anchor that starts by itself on landing carries on, with its own limits.
+- WiFi client gone: manual motors stop at once. An anchor or release that was started over WiFi stops after 3 s without a word (below).
+  The anchor on landing and one started over USB carry on (they have their own limits).
 - Over-current trip 2000 mA, low rail (under 5.6 V while driving), sequence time limits, jam detection in release.
 - All safety runs in its own task every 5 ms with a 2 s watchdog; a stuck web client or Serial port cannot block it.
 - After a brownout or watchdog reset the dart boots with motors off and reports `FAULT` until `/stop`, `/auto`, `/release` or `/arm`.
@@ -170,7 +170,7 @@ Needs Linux, g++, make, pthread, python3, and for the page check node 18+ with P
 (`npm i playwright && npx playwright install chromium`).
 
 ```
-cd firmware/dart/sim && make && python3 test_sim.py      # 19 HTTP tests against the real sketch
+cd firmware/dart/sim && make && python3 test_sim.py      # 20 HTTP tests against the real sketch
 python3 test_jetson_client.py                            # 10 tests: the Jetson's own dart client against the real sketch (C2)
 node test_page.js                                        # 13 checks of the web page in headless Chromium (one logged 409 is expected)
 ./kedge_sim --port 8790                                  # then open http://localhost:8790 (the real web page)

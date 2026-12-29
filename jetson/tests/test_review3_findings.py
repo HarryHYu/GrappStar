@@ -1,6 +1,5 @@
 """Review round 3: tests that show real bugs in grappstar/mission.py against the base firmware (basesim) and the
 mock base. Each test FAILS on the code as reviewed and passes once the finding is fixed."""
-import threading
 import time
 
 import pytest
@@ -12,16 +11,6 @@ import test_mission_realsim as RS
 from basesim_transport import find_basesim
 
 needs_basesim = pytest.mark.skipif(find_basesim() is None, reason="basesim not built")
-
-
-def _tx_log(base):
-    out = []
-
-    def on_line(d, o):
-        if d == "tx" or "evt" in o or ("id" in o and o.get("ok") is False):
-            out.append((d, o))
-    base.on_line = on_line
-    return out
 
 
 # ------------------------------------------------------------------ F2: tow rounds with the rover driving in

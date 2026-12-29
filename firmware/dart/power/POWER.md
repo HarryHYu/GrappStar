@@ -10,7 +10,7 @@ MEASURED = on the bench. DATA SHEET = from the maker. CALCULATED = by `power.py`
 2. **The motors stop before the computer does.** On nearly empty cells a worn clip of about 0.6 ohm ends an anchor with `LOW_RAIL`. The computer would need 2.3 ohm.
 3. **The dangerous contact is one that opens, not one that is worn.** The capacitor carries the computer for 1 to 11 thousandths of a second. A longer gap at any of the contacts in the battery line restarts it: the arming is forgotten, and the dart does not start the anchor by itself. **Part 6 says what to do about it: nothing needs to be bought and no wire changes.** The front spring, the strip between the cells, the rear plate and the ON plug are all in that one line. The spring and the plate are the ones that the impact moves; the new body's contacts stayed closed in all its calculated landings, but nobody has tried it. BENCH_TEST step 1.5 (the bump test) is the test for it.
 4. **One charge gives about 6 to 9 landings** with 10 minutes of video each. The video uses more than the motors.
-5. **The dart may start an anchor that it can not take back.** Today `/auto` is refused only under 6.4 V. By then about 4 % is left; a hard landing needs about 16 %. See part 4.
+5. **The dart may start an anchor that it can not take back.** Before program 5.0 `/auto` was refused only under 6.4 V: about 4 % is left then, a hard landing needs about 16 %. Now it is refused under 6.6 V (just enough without video), and arming under 7.0 V. See part 4.
 6. **A hanging sensor bus is handled well.** Nothing runs away, STOP answers, nothing restarts. A hang under about 0.25 s is not even noticed.
 
 ## 1. What the page should show when the plug goes in
@@ -110,17 +110,17 @@ At rest the page reads a little low, because computer and video are still drawin
 <!-- refuse -->
 | Page shows, at rest | Real rest voltage | Charge left | Hard landing: anchor and let go, 10 min video | Program now |
 |---|---|---|---|---|
-| 6.4 V | 6.53 V | 27 mAh (4 %) | needs 100 mAh: NOT enough | /auto refused under this |
-| 6.6 V | 6.73 V | 45 mAh (7 %) | needs 100 mAh: NOT enough | /arm refused under this |
-| 6.8 V | 6.93 V | 71 mAh (11 %) | needs 100 mAh: NOT enough | says battery low under this |
-| 7.0 V | 7.13 V | 139 mAh (22 %) | needs 100 mAh: enough | goes on |
+| 6.4 V | 6.53 V | 27 mAh (4 %) | needs 100 mAh: NOT enough | /auto refused |
+| 6.6 V | 6.73 V | 45 mAh (7 %) | needs 100 mAh: NOT enough | /auto refused under this |
+| 6.8 V | 6.93 V | 71 mAh (11 %) | needs 100 mAh: NOT enough | says battery low, video off under this |
+| 7.0 V | 7.13 V | 139 mAh (22 %) | needs 100 mAh: enough | /arm with anchor on landing refused under this |
 | 7.2 V | 7.33 V | 233 mAh (37 %) | needs 100 mAh: enough | goes on; paper says charge |
 | 7.4 V | 7.53 V | 326 mAh (52 %) | needs 100 mAh: enough | goes on |
 <!-- end -->
 
-**Proposal, for the owner of the program to decide:**
+**These three lines are in the program since 5.0:**
 
-| | Now | Better | Why |
+| | Before 5.0 | Now | Why |
 |---|---|---|---|
 | `/arm` with anchor on landing | 6.6 V | **7.0 V** | on the ground it costs nothing to say no. This is the real decision: after the shot it is too late |
 | `/auto` | 6.4 V | **6.6 V** | a hard anchor and letting go takes 43 mAh without video. At 6.4 V about 27 are left, at 6.6 V about 45, so just enough |

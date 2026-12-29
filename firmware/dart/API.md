@@ -78,7 +78,7 @@ JSON, always 200. Example (written by the host test to `test/out/status_anchorin
 | `arms_on_stops` | bool or null | are the drill arms down on their printed stops? `true`: the anchor pushed them down until the motor stalled where the count expects the stop. `false`: folded, on the way, or stopped before the end. `null`: not known (after every restart, after the arms were moved by hand, or when the count cannot tell). It stays through `/stop` and with time, until the arms move again. Only with `true` may the cable pull hard: with `false`, `null` or without the field a pull loads the small gear of the arm motor instead of the printed stops. There is no sensor on the arms: in soil that holds them in the last fifth of the swing, `true` can be said from about 40 of the 49.75 deg |
 | `warnings` | array of strings | what went less than perfectly in the last `/auto` or `/release`, empty when clean: `drills_stalled` (stone or full depth), `pods_time_limit` (it is not sure that the arms are on their stops: firm soil, a time limit, no stall seen, or a count that cannot tell; after `/release`: look whether the arms are up), `depth_limited` (v4.2: the deploy guard stopped the pods part way, firm soil or a stone), `tail_up` (v4.5: the drills are finished but the tail is still in the air, so the screws are not all the way in). `ANCHORED` with warnings may be a weak anchor. `ANCHORED` without `pods_time_limit` and `depth_limited` always has `arms_on_stops` true. `drills_free` (v4.9: the drills turned as if there was nothing to bite, although nothing else warned). **`ANCHORED` does not say that the dart is in the ground: see `ground`.** (`foot_stalled`, `kick_plant_time_limit`, `kick_already_down` belong to v4.2 and are never set any more) |
 | `video` | bool | v4.1: camera + VTX power wanted on (the optional switch on D10; without it the video is always on) |
-| `batt` | string | v4.1: battery at rest (no motor for 1 s): `ok`, `low` (under 6.8 V: about 10 % left), `critical` (under 6.6 V: `/auto` refused, video switched off, `/release` and keys still work), `none` (rail under 3 V: plug out), `unknown` (no reading yet). 0.1 V hysteresis |
+| `batt` | string | v4.1: battery at rest (no motor for 1 s): `ok`, `low` (under 6.8 V: about 10 % left, video switched off), `critical` (under 6.6 V: `/auto` refused, `/release` and keys still work), `none` (rail under 3 V: plug out), `unknown` (no reading yet). 0.1 V hysteresis |
 | `batt_V` | number | v4.1: the resting battery voltage behind `batt` (-1 before the first reading) |
 | `orient` | string | v4.1: from the BNO085 accelerometer while still: `upright`, `leaning` (roll 10 to 60 deg), `side`, `inverted`, `nose_down`, `nose_up`, `unknown` (IMU silent or moving). Until the nose axis is set (`imuNoseAxis`, BENCH_TEST step 7) only `upright` / `side` / `inverted` from the tilt (70 / 120 deg). Report only: the v4.3 righting decides on `tilt_deg` |
 | `tilt_deg` | number | v4.1: angle between the dart's up axis and straight up (0 when `orient` is unknown). v4.3: `/auto` rights the dart first when this is 15 or more |
@@ -206,7 +206,7 @@ righted loam 40/40, sand 20/20) on v34's hardware, where one deploy worm drives 
    this step, 165 mA for the leg while it lifts the dart, 150 mA everywhere else).
 5. `drills finishing`: the screws pull themselves in and the tail comes back down while the dart slides backwards (about
    110 mm, toward the rover). The drills run at least 5 s and until the tilt is back under 5 deg (or under the tilt the
-   dart had before the pods moved plus 1 deg, on a slope) for 0.5 s, at most 25 s. A tail that is still up then gives the
+   dart had before the pods moved plus 1 deg, on a slope) for 2 s, at most 25 s. A tail that is still up then gives the
    warning `tail_up` (event `auto: anchored, but the tail is up (N deg): drills not all in`). Without the BNO085 the
    drills run the full 25 s. Known: after a pod roll on a slope of more than 5 deg the program does not know the slope, so the
    drills run the full 25 s and `tail_up` comes even when the tail is down. Look at the video.
@@ -304,7 +304,7 @@ event `pods held in soil, milling up`) and only give `PODS_JAM` after 5 s withou
 ### GET /video?on=1 | on=0
 
 v4.1. Switches the camera and VTX power (the optional MOSFET on D10, WIRING.md). Always 200. `video` in `/status` shows
-the wanted state. The dart also switches the video on at boot and when armed, and off when the battery goes critical.
+the wanted state. The dart also switches the video on at boot and when armed, and off when the battery goes low (under 6.8 V at rest).
 Without the switch fitted the call does nothing physical (the video stays on). 400 without `on`.
 
 ### GET /flightlog

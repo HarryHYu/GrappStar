@@ -14,7 +14,7 @@
 | Only if the test is ended for good: the list of all 18 pulls in kg, each one, with "ended after 6 of 12, for lack of time" | "No difference", "the same", "in soil". It was one garden |
 | That the guesses were written down before | Anything about the dart, the drills or a rover |
 
-**How sure, and why 6 are too few** (calculated, one pull scatters by 28 % as road posts of others did)
+**How sure, and why 6 are too few** (calculated, assuming one pull scatters by 28 %; our sum from pairs of one timber and one steel road post, not repeated pulls)
 - Screw against stick would be known only to a factor of **1.52** up or down, with 12 rounds 1.29. If one really holds 1.5 times as much, 6 rounds show it in **53 of 100** tests, 12 in 90.
 - One piece alone: its typical hold is known to a factor of **1.34** up or down, for this garden on this day.
 - All 6 rounds won by the same piece? Luck does that in 3 of 100 tests, and then you would be tempted to stop. That is why nobody looks before round 12. The answer comes after 12 rounds, not earlier. At least 8 of them whole.

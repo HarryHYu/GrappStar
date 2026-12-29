@@ -31,13 +31,13 @@ Made by `docs/build/test_same_numbers.py` from its list. **Change nothing here b
 | Drill test, turns by hand at most | **40 turns** | BITE_TEST.md, TODAY.md, TODAY.pdf, DRILL_ENDS_TEST.pdf, PLAN_NO.md, THREE_DOORS.pdf |
 | The same with the motor | **40 seconds** | T1_drill_bite.md, T1_drill_bite.pdf, enter_words.js, enter_app.js, TEST_PLAN.md, KEDGE_round10_run_sheet.pdf |
 | First push on one drill by hand, more than the dart has at the start | **150 g** | BITE_TEST.md, TODAY.md, DRILL_ENDS_TEST.pdf, PLAN_YES.md |
-| Black dart past 2 cm: moist garden soil, lawns, all the way in (one sentence, the same words) | **10 / 30 / 4 / 11 / 0 / 1 of 100** | README.md, testkit/README.md, AGAINST.md, KNOW_YOUR_MACHINE.md, HARDNESS.md, WHAT_THE_TESTS_MUST_ANSWER.md, WHAT_IS_IT_FOR.md, WHICH_SUM_WINS.md, LEG_OUT_PROGRAM.md |
+| Black dart past 2 cm: moist garden soil, lawns, all the way in (one sentence, the same words) | **10 / 30 / 4 / 11 / 0 / 1 of 100** | README_long.md, testkit/README.md, AGAINST.md, KNOW_YOUR_MACHINE.md, HARDNESS.md, WHAT_THE_TESTS_MUST_ANSWER.md, WHAT_IS_IT_FOR.md, WHICH_SUM_WINS.md, LEG_OUT_PROGRAM.md |
 | Garden: when the answer comes, and how many rounds must be whole (one sentence, the same words) | **12 / 8 rounds** | GARDEN_DAY.md, GARDEN_PULL_TEST.md, evening_chart.py, make_guide.py, HOW_TO.md, from_phone.py, LESS.md, garden_pulls/README.md, rows.py, tree_c.py, facts.py, garden_analyse.py, core.js, eight_whole.py |
 | The first two sums alone, settled moist garden soil | **9 / 21 of 100** | WHAT_MAKES_A_YES.md, LEG_OUT_PROGRAM.md, HOW_WE_WORKED.md |
-| Black dart past 2 cm in a freshly dug bed | **31 / 71 of 100** | README.md, testkit/README.md, AGAINST.md, HARDNESS.md |
-| The same in damp sand | **86 / 100 of 100** | README.md, testkit/README.md, AGAINST.md |
+| Black dart past 2 cm in a freshly dug bed | **31 / 71 of 100** | README_long.md, testkit/README.md, AGAINST.md, HARDNESS.md |
+| The same in damp sand | **86 / 100 of 100** | README_long.md, testkit/README.md, AGAINST.md |
 | Flat line of the drill test | **20 degrees** | BITE_TEST.md, T1_drill_bite.md, enter_words.js |
-| Time of the drill test by hand | **20 minutes** | BITE_TEST.md, TODAY.md, START_HERE.md, FOR_A_PARENT.md, testkit/README.md, README.md, index.html, GrappStar_Report.md, KNOW_YOUR_MACHINE.md |
+| Time of the drill test by hand | **20 minutes** | BITE_TEST.md, TODAY.md, START_HERE.md, FOR_A_PARENT.md, testkit/README.md, README_long.md, index.html, GrappStar_Report.md, KNOW_YOUR_MACHINE.md |
 | Pull on the rope while the dart drills | **200 / 300 g** | T1_drill_bite.md, DART_PULLTEST.md, START_HERE.md, TEST_PLAN.md, enter_words.js |
 | Way of the first number | **5 cm** | GARDEN_PULL_TEST.md, T2_pull_out.md, testkit/README.md, anchor_c/TEST_SHEET.pdf, SAND_DAY.md, ONE_MORNING.md |
 | Ploughs and scoops: way to dig in, end of the pull | **60 / 120 cm** | GARDEN_PULL_TEST.md, anchor_c/TEST_SHEET.pdf, ONE_SCOOP.md, one_scoop/TEST_SHEET.pdf, SAND_DAY.md, SAND_DAY.pdf, HOW_TO.md |
@@ -74,7 +74,7 @@ Made by `docs/build/test_same_numbers.py` from its list. **Change nothing here b
 | Expected: one scoop in dry sand, best, lowest, highest until the stop | **5.5 / 3 / 7 kg** | testkit/README.md, prediction_one_scoop.json, SAND_DAY.md, LONG_TEST.pdf, one_scoop/TEST_SHEET.pdf |
 | Expected: dart in dry sand | **0.6 / 0.3 / 1.4 kg** | T2_pull_out.md, testkit/README.md |
 | Expected: dart in settled soil | **38 / 20 / 60 N** | testkit/README.md, analyse.py |
-| Measured by others: the 2025 plough, average, lowest, highest | **75 / 58 / 90 N** | README.md, ONE_SCOOP.md, GrappStar_Report.md |
+| Measured by others: the 2025 plough, average, lowest, highest | **75 / 58 / 90 N** | README_long.md, ONE_SCOOP.md, GrappStar_Report.md |
 | One scoop is dead: under, on average in dry sand | **4.3 kg** | one_scoop/TEST_SHEET.pdf, ONE_SCOOP.md |
 | One scoop is dead: nose down in so many of 10 drops or fewer | **5** | one_scoop/TEST_SHEET.pdf, ONE_SCOOP.md |
 | Dart hold at the depth the drills reach by themselves, settled soil, two sums | **2 / 10 N** | GrappStar_Report.md, SHORT_REPORT.md, paper.tex |

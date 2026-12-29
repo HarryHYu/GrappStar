@@ -1,4 +1,34 @@
-# A strict referee reads the paper
+# What a reviewer would attack first
+
+29 December 2026, for the paper "Pull low and let the wheels turn". **All of it is calculated, nothing was tested.** Numbers: `paper_numbers.txt`, three sets in the order our guesses, grain simulation, published drag.
+
+## 1. "Your main result is a school book formula. You did not need 40,000 rovers."
+
+**True in part.** That a high rope tips a rover over is a lever, and anybody can work it out on paper. The new part is smaller: how much it costs compared with everything else, and that this does not depend on which of our three sets for the sand is right. With the line at 55 cm, twice the strength of the anchor gives nothing (9.5, 5.4, 5.2 becomes 9.6, 5.5, 5.2 of 100). We had spent weeks on the strength of the anchor. The big sum showed us that we looked at the wrong part.
+
+**What is weak in the answer:** the rule "a third of the wheelbase" holds for a needed pull equal to the weight. That is our choice, not a measurement.
+
+## 2. "Nothing is measured, and the crowd of rovers is invented. What is '29 of 100' worth?"
+
+**Alone, almost nothing.** It is no prediction. We use it only to compare one change with another. The comparison stays when we change the crowd: all slopes up 7, 3, 2 against 21, 20, 20; all slopes down 20, 13, 12 against 37, 34, 36; no reserve in tipping 17, 13, 13 against 29, 27, 28.
+
+**What is weak in the answer:** all these looks use the same model. If the model misses something, all of them miss it. Two examples we know: a line at 8 cm can end up under the sand, and a real wheel may ride up on the sand when it is pulled. Only a pull in a sand box answers this point.
+
+## 3. "Your two programs and your three sets are not independent."
+
+**Right.** One kind of AI tool wrote both programs from the same rules. Once both had the same mistake, and they agreed perfectly. The three sets differ in the drag and the push of the wheels, but share the slopes, the depths, the dead motors, the anchor and the rule for tipping. Set 3 is called "published drag", but the push of its wheels and the depth of its track are our guesses, and the published points come from one wheel of 1.2 m.
+
+**So the agreement shows two things only:** few typing mistakes (27 values, largest difference 1.2 of 100), and that the drag in sand does not change the main result. It does not show that the main result is true.
+
+## The one sentence to keep ready
+
+"We do not know how many rovers it saves. We know that in our calculation a high line spoils every anchor, and we can test the tipping part with a toy car in ten minutes."
+
+---
+
+# An older review: ten hard questions
+
+*Written for an earlier version of the paper, which had the alarm as its main result. Its numbers are older than the paper. The questions still help to practise.*
 
 **Corrected 29 December: tipping was counted too hard.** This review was written before that. Its questions still hold. Numbers in it that changed, old and now: thrown anchor of 100 that need more help 15 / 13, now 17 / 15; anchor alone 16 / 10, now 19 / 12; arm 42 and 30, now 44 and 33; launcher 42 and 25, now 44 and 27; anchor range 6 to 19, now 8 to 22; map at 7 kg 47 and 32, now 54 and 38. Alarm and reversing do not change.
 
@@ -6,7 +36,7 @@
 
 **What happened after this review:** it speaks about the first draft. Points 1 to 9 of part 3 are worked into the paper now (numbers in `fair.txt`; the thrown anchor with no alarm is counted there too). Point 10, a measurement of our own, is open, and so is the student's own part in question 10. Reasons 2 and 5 of the verdict still stand.
 
-## 1. Verdict
+## Verdict
 
 **Reject as a result, invite again as a short "what should be measured first" paper.** The sums are clean and the limits are written down openly, but the headline comes from how the crowd was chosen and in which order the steps are counted.
 
@@ -18,7 +48,7 @@ Reasons, strongest first:
 4. **The map and the chain are two different models.** At 7 kg the map says 47, the chain about 12. The map has level ground, a stronger anchor that sits more often, nothing that jams, and a **much lower rope**. The paper does not say the last two.
 5. **There is no measurement of our own.** The one number that decides could be measured in an afternoon with a sand box, and the paper says so itself.
 
-## 2. Ten hard questions, with honest answers
+## Ten hard questions, with honest answers
 
 **1. If a rover can simply drive back out, why do you call it stuck for good?**
 That wording is wrong. Our rule is "cannot drive on forward". 15 of 100 in set 1 and 6 in set 2 get out by reverse alone, without the alarm. We should show them as their own group.
@@ -50,7 +80,7 @@ Not with one pull. The middle values are 21 N and 44 N. But 90 of 100 rovers lie
 **10. What did you do yourself, if tools wrote the programs, the attack and the first draft?**
 The paper says so openly, and that must stay. *The student must add in own words what was his or her part: the question, the choices, what was checked by hand.* I can explain the formula N = W (x cos b + sin b) and work out one rover on paper. If I cannot explain a line, I say "I do not know" and take it out.
 
-## 3. What must change before it is sent anywhere
+## What had to change before it is sent anywhere
 
 1. **Change the question** to "rovers that cannot drive on forward", also in the box at the top. Show "only had to reverse" (15 and 6) and "saved by the alarm" (14 and 6) as two numbers, everywhere.
 2. **Take "the anchor again adds 13" out of the box,** or say beside it that it is chance and runs from 6 to 19.

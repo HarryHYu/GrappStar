@@ -44,6 +44,7 @@ python any_film.py myfilm.mp4 --corrections corrections.json
 python any_film.py FOLDER_WITH_THE_FILMS
 ```
 
+**Expect most lines to say "read it by eye":** on drawn films it was sure enough of the highest value in only 0 to 2 of 60.
 It reads every film and writes `CHECK_FIRST_T2_pull_out.csv` into that folder, with the columns of the pull test
 ([COLUMNS.md](../templates/COLUMNS.md)). `peak_kg` is filled only where nothing speaks against the number; else the note says
 "read it by eye". Look at each `..._result/peak.jpg`, fill the columns the program cannot know (date, soil, anchor, ...), then

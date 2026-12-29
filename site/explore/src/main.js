@@ -1,0 +1,356 @@
+// The 3D page. Bundled with three.js into ../app.js (see README.md). All lengths in millimetres, z up, as in the launcher's own frame.
+import * as THREE from "three";
+import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
+import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
+import { toCreasedNormals } from "three/examples/jsm/utils/BufferGeometryUtils.js";
+
+const M = window.GS_MODEL, V3 = THREE.Vector3, M4 = THREE.Matrix4, $ = q => document.querySelector(q);
+const HOT = new THREE.Color("#e8622c"), clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), ease = x => (x = clamp(x), x * x * (3 - 2 * x)), seg = (t, a, b) => ease((t - a) / (b - a)), lerp = (a, b, t) => a + (b - a) * t;
+
+async function unpack() {
+  const raw = atob(window.GS_DATA), b = new Uint8Array(raw.length); for (let i = 0; i < raw.length; i++) b[i] = raw.charCodeAt(i);
+  return new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream("gzip"))).arrayBuffer();
+}
+
+const canvas = $("#c"), renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: "high-performance" });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
+const scene = new THREE.Scene(); scene.background = new THREE.Color("#0b0d10");
+const camera = new THREE.PerspectiveCamera(30, 1, 5, 20000); camera.up.set(0, 0, 1);
+scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture; scene.environmentIntensity = 0.55;
+scene.add(new THREE.HemisphereLight("#dfe8ff", "#20242c", 0.7));
+for (const [c, i, p] of [["#fff4e8", 2.0, [300, -500, 700]], ["#8fb4ff", 1.1, [-500, 500, 250]]]) { const l = new THREE.DirectionalLight(c, i); l.position.set(...p); scene.add(l); }
+const controls = new OrbitControls(camera, canvas); controls.enableDamping = true; controls.dampingFactor = 0.09; controls.minDistance = 60; controls.maxDistance = 6000; controls.rotateSpeed = 0.9;
+
+let dirty = true; const redraw = () => { dirty = true; };
+const parts = [], pick = [], machine = new THREE.Group(), world = new THREE.Group(); scene.add(world, machine);
+const piv = {}; for (const [k, p] of Object.entries(M.piv)) piv[k.slice(5)] = new V3(...p.at);
+const EX = new V3(...M.piv.dart_leg.x).normalize(), EY = new V3(...M.piv.dart_leg.y).normalize(), EZ = new V3().crossVectors(EX, EY).normalize();
+const AIM = new V3(M.R[0][0], M.R[1][0], M.R[2][0]).normalize();          // the way the rail points: forward and up
+
+function build(buf) {
+  const mats = {};
+  const material = (key, part) => {
+    const id = key + "|" + part; if (mats[id]) return mats[id];
+    const [c, metal, rough, alpha] = M.mats[key];
+    return (mats[id] = new THREE.MeshStandardMaterial({ color: c, metalness: metal, roughness: rough, transparent: alpha !== undefined, opacity: alpha ?? 1, depthWrite: alpha === undefined, side: THREE.DoubleSide }));
+  };
+  M.parts.forEach((p, i) => { const g = new THREE.Group(); machine.add(g); parts.push({ ...p, i, group: g, meshes: [], box: new THREE.Box3(), mats: new Set() }); });
+  for (const [pi, mat, joint, vo, vn, io, ic] of M.meshes) {
+    const q = new Int16Array(buf, vo, vn * 3), pos = new Float32Array(vn * 3);
+    for (let i = 0; i < pos.length; i++) pos[i] = q[i] * M.step + M.mid[i % 3];
+    let geo = new THREE.BufferGeometry(); geo.setAttribute("position", new THREE.BufferAttribute(pos, 3)); geo.setIndex(new THREE.BufferAttribute(new Uint16Array(buf, io, ic).slice(), 1));
+    geo = toCreasedNormals(geo, Math.PI * 38 / 180);
+    const p = parts[pi], m = material(mat, pi), mesh = new THREE.Mesh(geo, m); mesh.matrixAutoUpdate = false; mesh.userData = { part: p, joint, mat };
+    p.group.add(mesh); p.meshes.push(mesh); p.mats.add(m); geo.computeBoundingBox(); p.box.union(geo.boundingBox); pick.push(mesh);
+  }
+  for (const p of parts) p.c = p.box.getCenter(new V3());
+  layout();
+}
+
+// ------------------------------------------------------------------ apart
+let dartC, launchC;
+function layout() {
+  const bd = new THREE.Box3(), bl = new THREE.Box3(); for (const p of parts) (p.g === "dart" ? bd : bl).union(p.box);
+  dartC = bd.getCenter(new V3()); launchC = bl.getCenter(new V3());
+  const n = parts.length;
+  parts.forEach((p, i) => {
+    p.order = i / (n - 1);
+    const r = p.c.clone().sub(p.g === "dart" ? dartC : launchC), off = new V3();
+    if (p.g === "dart") {                                                   // along the dart a little, away from its middle line a lot, and all of it above the rail
+      off.addScaledVector(EX, r.dot(EX) * 1.15).addScaledVector(EY, r.dot(EY) * 2.8).addScaledVector(EZ, r.dot(EZ) * 3.1);
+      const lift = { frame: [0, 0], wires: [0, -62], dline: [70, 0], covers: [0, 58], lid: [28, 66], tray1: [-30, -40], tray2: [30, 40], cells: [0, 44], caps: [0, -34] }[p.k];
+      if (lift) off.addScaledVector(EX, lift[0]).addScaledVector(EZ, lift[1]);
+      off.z += 170;
+    } else {
+      off.copy(r).multiplyScalar(0.62); off.z *= 1.3;
+      if (p.k === "plate") off.set(0, 0, -90);
+      if (p.k === "deck") off.z -= 40;
+      const up = { screws: 190, linserts: -55, springs: 130, blid: 150, ebox: 20, computer: 110 }[p.k]; if (up) off.z += up;
+    }
+    p.off = off;
+  });
+}
+let apart = 0;
+function place(e) {
+  for (const p of parts) { const q = ease(e * 1.7 - (1 - p.order) * 0.7); p.group.position.copy(p.off).multiplyScalar(q); }
+}
+function visibleBox(e) {
+  const out = [];
+  for (const p of parts) if (p.group.visible && !p.ghost) { const q = ease(e * 1.7 - (1 - p.order) * 0.7); out.push(p.box.clone().translate(p.off.clone().multiplyScalar(q))); }
+  return out;
+}
+
+// ------------------------------------------------------------------ camera
+let fly = null;
+const VIEW = { all: [0.55, -1, 0.55], dart: [0.45, -1, 0.5], launcher: [0.55, -1, 0.55], electronics: [0.25, -0.75, 1], how: [0.1, -1, 0.28] };
+function fit(boxes, dir, fill = 1, quick = false) {
+  const list = [boxes].flat(), all = list.reduce((a, b) => a.union(b), new THREE.Box3());
+  const d = new V3(...dir).normalize(), c = all.getCenter(new V3()), x = new V3().crossVectors(new V3(0, 0, 1), d).normalize(), y = new V3().crossVectors(d, x);
+  const w = innerWidth, h = innerHeight, wide = w >= 900, how = view === "how", top = $("header").offsetHeight - 6, bottom = how ? (wide ? 60 : $("#how").offsetHeight + 56) : wide ? 90 : 92;
+  const left = wide && how ? 440 : 8, right = wide ? (how ? 30 : 60) : 8, usew = (w - left - right) / w, useh = Math.max(0.25, (h - top - bottom) / h);
+  const tv = Math.tan(camera.fov * Math.PI / 360), th = tv * w / h;
+  const pts = []; for (const b of list) for (let i = 0; i < 8; i++) pts.push(new V3(i & 1 ? b.max.x : b.min.x, i & 2 ? b.max.y : b.min.y, i & 4 ? b.max.z : b.min.z).sub(c));
+  const mid = new V3(); let dist = 0;
+  for (let pass = 0; pass < 3; pass++) {                                        // closest distance at which all corners are inside the free room, then centred in it
+    dist = 0; for (const p0 of pts) { const p = p0.clone().sub(mid); dist = Math.max(dist, p.dot(d) + Math.max(Math.abs(p.dot(x)) / (th * usew), Math.abs(p.dot(y)) / (tv * useh))); }
+    let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
+    for (const p0 of pts) { const p = p0.clone().sub(mid), z = dist - p.dot(d), u = p.dot(x) / z, v = p.dot(y) / z; x0 = Math.min(x0, u); x1 = Math.max(x1, u); y0 = Math.min(y0, v); y1 = Math.max(y1, v); }
+    mid.addScaledVector(x, (x0 + x1) / 2 * dist).addScaledVector(y, (y0 + y1) / 2 * dist);
+  }
+  dist *= fill;
+  const target = c.clone().add(mid).addScaledVector(y, (top - bottom) / h * dist * tv).addScaledVector(x, (right - left) / w * dist * th);
+  const pos = target.clone().addScaledVector(d, dist);
+  if (quick) { camera.position.copy(pos); controls.target.copy(target); controls.update(); fly = null; }
+  else fly = { t: performance.now(), p0: camera.position.clone(), c0: controls.target.clone(), p1: pos, c1: target };
+  redraw();
+}
+
+// ------------------------------------------------------------------ views
+let view = "all", selected = null;
+function setView(v, quick = false) {
+  if (view === "how" && v !== "how") leaveHow();
+  view = v; select(null);
+  document.querySelectorAll("nav button").forEach(b => b.setAttribute("aria-pressed", b.dataset.view === v));
+  $("#how").hidden = v !== "how"; $("#slide").hidden = v === "how";
+  for (const p of parts) {
+    p.group.visible = v === "dart" ? p.g === "dart" : v === "launcher" ? p.g === "launcher" : true;
+    p.ghost = v === "electronics" && !p.e;
+    for (const m of p.mats) ghost(m, p.ghost ? 0.035 : v === "electronics" && (p.k === "ebox" || p.k === "blid" || p.k === "frame") ? 0.16 : 0);
+  }
+  if (v === "how") { apart = 0; $("#apart").value = 0; place(0); enterHow(quick); }
+  else { place(apart); fit(visibleBox(apart), VIEW[v], 1.02, quick); }
+  redraw();
+}
+function ghost(m, a) {
+  if (!m.userData.base) m.userData.base = { o: m.opacity, t: m.transparent, d: m.depthWrite };
+  const b = m.userData.base; m.opacity = a || b.o; m.transparent = !!a || b.t; m.depthWrite = a ? false : b.d; m.needsUpdate = true;
+}
+
+// ------------------------------------------------------------------ a tapped part
+function select(p) {
+  if (selected) for (const m of selected.mats) { m.emissive.set(0); if (m.userData.color) m.color.copy(m.userData.color); }
+  selected = p; const card = $("#card");
+  if (!p) { card.hidden = true; redraw(); return; }
+  for (const m of p.mats) { m.userData.color ??= m.color.clone(); m.color.copy(HOT); m.emissive.copy(HOT); m.emissiveIntensity = 0.25; }
+  card.hidden = false; card.querySelector("h2").textContent = p.n; card.querySelector("small").textContent = p.d; card.querySelector("div").textContent = p.s; redraw();
+}
+const ray = new THREE.Raycaster(); let down = null, fingers = 0;
+function partAt(x, y) {
+  ray.setFromCamera(new THREE.Vector2(x / innerWidth * 2 - 1, 1 - y / innerHeight * 2), camera);
+  const hits = ray.intersectObjects(pick.filter(m => m.userData.part.group.visible && !m.userData.part.ghost && m.visible), false);
+  const solid = hits.find(h => h.object.userData.mat !== "petg");                // a tap goes through the clear covers to what one sees behind them
+  return (solid && hits[0] && solid.distance - hits[0].distance < 45 ? solid : hits[0])?.object.userData.part ?? null;
+}
+canvas.addEventListener("pointerdown", e => { fingers++; down = fingers === 1 ? [e.clientX, e.clientY, performance.now()] : null; fly = null; });
+addEventListener("pointercancel", () => { fingers = 0; down = null; });
+addEventListener("pointerup", e => {
+  fingers = Math.max(0, fingers - 1); if (!down || e.target !== canvas) return;
+  if (Math.hypot(e.clientX - down[0], e.clientY - down[1]) < 8 && performance.now() - down[2] < 600) select(partAt(e.clientX, e.clientY));
+  down = null;
+});
+$("#card button").onclick = () => select(null);
+document.querySelectorAll("nav button").forEach(b => b.onclick = () => setView(b.dataset.view));
+$("#apart").addEventListener("input", e => {
+  apart = e.target.value / 1000; place(apart);
+  fit(visibleBox(apart), camera.position.clone().sub(controls.target).toArray(), 1.02, true);
+});
+const zoom = k => { fly = null; camera.position.sub(controls.target).multiplyScalar(k).clampLength(controls.minDistance, controls.maxDistance).add(controls.target); redraw(); };
+$("#in").onclick = () => zoom(0.8); $("#out").onclick = () => zoom(1.25);
+$("#home").onclick = () => { if (view === "how") return step(cur, false); fit(visibleBox(apart), VIEW[view], 1.02); };
+addEventListener("keydown", e => { if (e.key === "Escape") select(null); });
+controls.addEventListener("change", redraw);
+
+// ------------------------------------------------------------------ how it works
+const STEPS = [
+  ["Load", "The motor draws the sled back against three springs. They then hold 14.8 J, by our sums.", 3.2],
+  ["Throw", "The sled snaps forward. The dart leaves at 7.2 m/s and pulls its rope along: 4.8 m from the rover, by our sums. Here the distance is shortened.", 3.0],
+  ["Land", "The soft nose takes the hit. The dart can come to rest on any side.", 2.2],
+  ["Stand up", "The leg swings out and rolls the dart upright. By our sums it works in 1409 or 1410 of 1410 simulated landings on smooth ground.", 3.4],
+  ["Drill", "The arms fold down and the drills screw in, in 9 to 15 seconds. By our sums they pass 2 cm in only 10 to 30 of 100 garden places, and go all the way in in 0 or 1.", 4.0],
+  ["Pull", "The drum winds the rope in. Drills all the way in would hold 38 N (20 to 60) in settled, moist soil, by our sums. Today this would not free a rover stuck in sand.", 3.6],
+];
+let cur = 0, t0 = 0, playing = false;
+const LEN = 2 * 120 + 0, GROUND = -318, LAND = 980;
+let soil = null;
+const rover = new THREE.Group(), wheels = [], extras = new THREE.Group(); world.add(extras);
+function stage() {
+  const dark = new THREE.MeshStandardMaterial({ color: "#20242b", roughness: 0.6, metalness: 0.4 }), tyre = new THREE.MeshStandardMaterial({ color: "#0e0f12", roughness: 0.9 }), rim = new THREE.MeshStandardMaterial({ color: "#e8622c", roughness: 0.45 });
+  const body = new THREE.Mesh(new THREE.BoxGeometry(360, 300, 56), dark); body.position.set(-20, 80, -208); rover.add(body);
+  for (const x of [-150, -20, 110]) for (const y of [-100, 260]) {
+    const w = new THREE.Group(), t = new THREE.Mesh(new THREE.CylinderGeometry(58, 58, 40, 24), tyre), h = new THREE.Mesh(new THREE.BoxGeometry(70, 44, 14), rim);
+    w.add(t, h); w.position.set(x, y, GROUND + 58); rover.add(w); wheels.push(w);
+  }
+  machine.add(rover);
+  soil = new THREE.Mesh(new THREE.PlaneGeometry(6000, 3000), new THREE.MeshStandardMaterial({ color: "#2b241e", roughness: 1 })); soil.position.z = GROUND; extras.add(soil);
+  const grid = new THREE.GridHelper(6000, 60, 0x4a3b2e, 0x3a3027); grid.rotation.x = Math.PI / 2; grid.position.z = GROUND + 0.6; extras.add(grid);
+  extras.visible = rover.visible = false;
+}
+const shadow = (() => {
+  const c = document.createElement("canvas"); c.width = c.height = 128; const g = c.getContext("2d"), r = g.createRadialGradient(64, 64, 8, 64, 64, 64);
+  r.addColorStop(0, "rgba(0,0,0,.8)"); r.addColorStop(1, "rgba(0,0,0,0)"); g.fillStyle = r; g.fillRect(0, 0, 128, 128);
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(250, 110), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(c), transparent: true, depthWrite: false })); m.visible = false; world.add(m); return m;
+})();
+const N = 90, ropeGeo = new THREE.BufferGeometry(); ropeGeo.setAttribute("position", new THREE.BufferAttribute(new Float32Array(N * 3), 3));
+const rope = new THREE.Line(ropeGeo, new THREE.LineBasicMaterial({ color: "#f0b429" })); rope.frustumCulled = false; rope.visible = false; world.add(rope);
+const crumbs = (() => {
+  const g = new THREE.TetrahedronGeometry(2.6), m = new THREE.MeshStandardMaterial({ color: "#6b5341", roughness: 1 }), im = new THREE.InstancedMesh(g, m, 90); im.visible = false; im.frustumCulled = false; world.add(im); return im;
+})();
+function setRope(points) {                                                   // through the points, the last stretch hanging
+  const p = ropeGeo.attributes.position, n = points.length - 1, v = new V3();
+  for (let i = 0; i < N; i++) {
+    const u = i / (N - 1) * n, k = Math.min(n - 1, Math.floor(u)), f = u - k; v.lerpVectors(points[k], points[k + 1], f);
+    if (k === n - 1) v.z = Math.max(GROUND + 3, v.z - ropeSag * Math.sin(Math.PI * f));
+    p.setXYZ(i, v.x, v.y, v.z);
+  }
+  p.needsUpdate = true;
+}
+let ropeSag = 0;
+const byKey = k => parts.find(p => p.k === k);
+function about(c, axis, a) { return new M4().makeTranslation(c.x, c.y, c.z).multiply(new M4().makeRotationAxis(axis, a)).multiply(new M4().makeTranslation(-c.x, -c.y, -c.z)); }
+const move = v => new M4().makeTranslation(v.x, v.y, v.z);
+const tailPoint = () => piv.pod.clone();
+// the dart on the ground: level, nose forward, rolled by roll degrees round its own length
+const LEVEL = new M4().makeBasis(new V3(-1, 0, 0), new V3(0, -1, 0), new V3(0, 0, 1)).multiply(new M4().makeBasis(EX, EY, EZ).transpose());
+function lying(x, z, roll, pitch = 0) {
+  return new M4().makeTranslation(x, 140, z).multiply(new M4().makeRotationY(pitch)).multiply(new M4().makeRotationX(roll)).multiply(LEVEL).multiply(new M4().makeTranslation(-dartC.x, -dartC.y, -dartC.z));
+}
+let feet = null;
+function height(roll) {                                                      // how far the dart's lowest point is under its middle, rolled by roll
+  if (!feet) {
+    feet = []; const v = new V3();
+    for (const p of parts) if (p.g === "dart" && p.k !== "dline") for (const m of p.meshes) if (!m.userData.joint) { const a = m.geometry.attributes.position; for (let i = 0; i < a.count; i += 17) feet.push(v.fromBufferAttribute(a, i).clone()); }
+  }
+  const R = new M4().makeRotationX(roll).multiply(LEVEL).multiply(new M4().makeTranslation(-dartC.x, -dartC.y, -dartC.z)), v = new V3(); let low = 0;
+  for (const q of feet) low = Math.min(low, v.copy(q).applyMatrix4(R).z);
+  return -low;
+}
+function pose({ sled = 0, dart = null, leg = 0, pod = 0, spin = 0, drive = 0, drum = 0, roverX = 0 }) {
+  const back = AIM.clone().multiplyScalar(-M.stroke * sled), sledM = move(back), carried = dart === null;
+  const D = dart ?? sledM.clone(), R = move(new V3(roverX, 0, 0));
+  const jm = { "": new M4(), axle: new M4(),
+    leg: about(piv.leg, EY, -leg * Math.PI / 180), podL: about(piv.podL, EY, pod * Math.PI / 180), podR: about(piv.podR, EY, pod * Math.PI / 180) };
+  jm.augL = jm.podL.clone().multiply(about(piv.augL, EX, spin)); jm.augR = jm.podR.clone().multiply(about(piv.augR, EX, -spin));
+  for (const p of parts) {
+    let own = null;
+    if (p.g === "launcher") {
+      if (p.k === "sled" || p.k === "yoke") own = R.clone().multiply(sledM);
+      else if (p.k === "springs") {                                              // they stretch from their front ends
+        const a = new V3(164, p.c.y, 199), k = 1 + M.stroke * sled / 180, d = AIM, s = new M4().set(
+          1 + (k - 1) * d.x * d.x, (k - 1) * d.x * d.y, (k - 1) * d.x * d.z, 0, (k - 1) * d.y * d.x, 1 + (k - 1) * d.y * d.y, (k - 1) * d.y * d.z, 0, (k - 1) * d.z * d.x, (k - 1) * d.z * d.y, 1 + (k - 1) * d.z * d.z, 0, 0, 0, 0, 1);
+        own = R.clone().multiply(move(a)).multiply(s).multiply(move(a.clone().negate()));
+      }
+      else if (p.k === "big" || p.k === "drive" || p.k === "wgear" || p.k === "drum") {
+        const a = p.k === "big" ? drive : p.k === "drive" ? -drive * 1.55 : drum; own = R.clone().multiply(about(p.c, new V3(0, 1, 0), a));
+      } else own = R.clone();
+    }
+    for (const mesh of p.meshes) { mesh.matrix.copy(p.g === "dart" ? D.clone().multiply(jm[mesh.userData.joint] ?? jm[""]) : own); mesh.matrixWorldNeedsUpdate = true; }
+    if (p.k === "rope") for (const mesh of p.meshes) mesh.visible = mesh.userData.mat !== "rope";
+  }
+  rover.position.x = roverX; wheels.forEach(w => w.rotation.y = roverX / 58);
+  // rope: drum -> over the front of the rail -> the dart's tail
+  const tail = new V3(11, 139.5, 106).applyMatrix4(D.clone()); if (carried) tail.x += roverX;
+  const drumAt = new V3(-228 + roverX, 138, -60), front = new V3(178 + roverX, 139.5, 196);
+  setRope(carried ? [drumAt, front.clone().add(back), tail] : [drumAt, front, tail]);
+}
+
+// flight from the rail to the ground, shortened
+function flight(u) {
+  const a = dartC.clone(), b = new V3(LAND, 140, rest(0)), p = a.clone().lerp(b, u); p.z += 4 * 330 * u * (1 - u);
+  const slope = (b.z - a.z + 4 * 330 * (1 - 2 * u)) / (b.x - a.x), pitch = -Math.atan(slope);
+  const along = lying(p.x, p.z, 0, pitch);
+  const start = new M4(), k = ease(u * 6);                                     // out of the rail first, then along its path
+  if (k >= 1) return along;
+  const q0 = new THREE.Quaternion(), q1 = new THREE.Quaternion().setFromRotationMatrix(along), q = q0.slerp(q1, k);
+  const rot = new M4().makeRotationFromQuaternion(q);
+  const c = dartC.clone().addScaledVector(AIM, u * 900).lerp(p, k);
+  return start.copy(move(c)).multiply(rot).multiply(move(dartC.clone().negate()));
+}
+
+const rest = roll => GROUND + height(roll);
+function frame(i, t) {                                                        // t: 0..1 of the step
+  crumbs.visible = false; ropeSag = 0;
+  shadow.visible = i >= 2; shadow.position.set(LAND + (i === 2 ? seg(t, 0, 0.75) * 60 : 60), 140, GROUND + 1.5);
+  if (i === 0) { const k = seg(t, 0.08, 0.85); pose({ sled: k, drive: k * 9, drum: 0 }); }
+  if (i === 1) { const s = 1 - seg(t, 0.12, 0.2), u = clamp((t - 0.17) / 0.75); ropeSag = 40 * u; pose({ sled: s, dart: t < 0.17 ? null : flight(u), drive: 9, drum: -u * 25 }); }
+  if (i === 2) {
+    const u = seg(t, 0.0, 0.75), bounce = Math.abs(Math.sin(u * Math.PI * 2)) * 60 * (1 - u); ropeSag = 120;
+    const roll = seg(t, 0.05, 0.8) * 1.92; pose({ dart: lying(LAND + u * 60, rest(roll) + bounce, roll, 0.25 * (1 - u)) });
+  }
+  if (i === 3) {
+    const out = seg(t, 0.05, 0.6), inn = seg(t, 0.68, 0.95), leg = 150 * out * (1 - inn), roll = 1.92 * (1 - seg(t, 0.22, 0.62)); ropeSag = 120;
+    pose({ dart: lying(LAND + 60, rest(roll), roll), leg });
+  }
+  if (i === 4) {
+    const k = seg(t, 0.05, 0.45), d = seg(t, 0.4, 0.95); ropeSag = 120;
+    pose({ dart: lying(LAND + 60, rest(0) - 12 * d, 0), pod: 49.75 * k, spin: d * 60 });
+    if (d > 0 && d < 1) {
+      crumbs.visible = true; const m = new M4(), holes = byKey("drills").meshes.map(mesh => {             // where each drill's axis goes into the ground
+        const b = mesh.geometry.boundingBox, c = b.getCenter(new V3()), ends = [b.min.x, b.max.x].map(x => new V3(x, c.y, c.z).applyMatrix4(mesh.matrix)), [lo, hi] = ends.sort((p, q) => p.z - q.z);
+        return lo.clone().lerp(hi, clamp((GROUND - lo.z) / Math.max(1, hi.z - lo.z)));
+      });
+      for (let j = 0; j < crumbs.count; j++) {
+        const c = holes[j % holes.length], h = (j * 0.618 + t * 3.1) % 1, a = j * 2.4, r = 6 + 26 * h * (0.4 + Math.abs(Math.sin(a * 3)));
+        m.makeRotationZ(a + h * 5).setPosition(c.x + 8 + Math.cos(a) * r, c.y + Math.sin(a) * r, GROUND + 4 * 9 * h * (1 - h) + 1); crumbs.setMatrixAt(j, m);
+      }
+      crumbs.instanceMatrix.needsUpdate = true;
+    }
+  }
+  if (i === 5) {
+    const k = seg(t, 0.1, 0.92); ropeSag = 120 * (1 - seg(t, 0, 0.12));
+    pose({ dart: lying(LAND + 60, rest(0) - 12, 0), pod: 49.75, roverX: k * 330, drum: k * 30, drive: 0 });
+  }
+  const open = i >= 4; if (soil.material.transparent !== open) { soil.material.transparent = open; soil.material.opacity = open ? 0.55 : 1; soil.material.depthWrite = !open; soil.material.needsUpdate = true; }
+  redraw();
+}
+function howBox(i) {
+  if (i === 0) return new THREE.Box3(new V3(-270, -30, GROUND), new V3(250, 300, 230));
+  if (i === 1) return new THREE.Box3(new V3(-250, 0, GROUND), new V3(LAND + 80, 280, 390));
+  if (i === 5) return new THREE.Box3(new V3(-230, 0, GROUND), new V3(LAND + 140, 280, 230));
+  return new THREE.Box3(new V3(LAND - 45, 100, GROUND - (i === 4 ? 45 : 0)), new V3(LAND + 160, 180, GROUND + 95));
+}
+function step(i, play = true) {
+  cur = i; select(null);
+  document.querySelectorAll(".step").forEach((b, k) => b.setAttribute("aria-pressed", k === i));
+  $("#how h2").textContent = `${i + 1}. ${STEPS[i][0]}`; $("#how p").textContent = STEPS[i][1];
+  fit(howBox(i), i === 0 ? [-0.15, -1, 0.3] : i === 4 ? [0.8, -1, 0.3] : i >= 2 && i <= 3 ? [0.3, -1, 0.2] : VIEW.how, 1.0);
+  t0 = performance.now() + 650; playing = play; frame(i, play ? 0 : 1);
+}
+function enterHow(quick) { extras.visible = rover.visible = rope.visible = true; step(0); if (quick && fly) fly.t -= 1000; }
+function leaveHow() {
+  extras.visible = rover.visible = rope.visible = crumbs.visible = shadow.visible = false; playing = false;
+  for (const p of parts) for (const mesh of p.meshes) { mesh.matrix.identity(); mesh.matrixWorldNeedsUpdate = true; mesh.visible = true; }
+}
+STEPS.forEach((s, i) => { const b = document.createElement("button"); b.className = "step"; b.textContent = i + 1; b.setAttribute("aria-label", s[0]); b.onclick = () => step(i); $("#how .steps").append(b); });
+
+// ------------------------------------------------------------------ run
+let lastW = 0, lastH = 0, bench = false;
+function resize() {
+  const w = innerWidth, h = innerHeight; if (w === lastW && h === lastH) return; lastW = w; lastH = h;
+  renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix();
+  if (parts.length) { if (view === "how") step(cur, false); else fit(visibleBox(apart), VIEW[view], 1.02, true); }
+  redraw();
+}
+addEventListener("resize", resize);
+function tick(now) {
+  if (fly) {
+    const u = ease((now - fly.t) / 650); camera.position.lerpVectors(fly.p0, fly.p1, u); controls.target.lerpVectors(fly.c0, fly.c1, u); if (u >= 1) fly = null; dirty = true;
+  }
+  if (playing) { const t = (now - t0) / (STEPS[cur][2] * 1000); frame(cur, clamp(t)); if (t >= 1.35) t0 = now + 200; }      // each step runs again and again
+  controls.update();
+  if (dirty || bench) { dirty = false; renderer.render(scene, camera); }
+  requestAnimationFrame(tick);
+}
+
+(async () => {
+  const started = performance.now();
+  try { build(await unpack()); }
+  catch (e) { $("#load").textContent = "This browser cannot show the model"; throw e; }
+  stage(); resize(); setView("all", true); $("#load").hidden = true;
+  requestAnimationFrame(tick);
+  window.GS = {                                                                   // for the tests
+    ready: performance.now() - started, parts, select, setView, step, frame: (i, t) => { playing = false; window.GS.settle(); frame(i, t); },
+    settle: () => { if (fly) { camera.position.copy(fly.p1); controls.target.copy(fly.c1); fly = null; controls.update(); } dirty = true; },
+    apart: v => { $("#apart").value = v * 1000; $("#apart").dispatchEvent(new Event("input")); }, partAt, info: () => renderer.info.render,
+    fps: ms => new Promise(res => { let n = 0; const t = performance.now(); bench = true; const c = () => { camera.position.sub(controls.target).applyAxisAngle(new V3(0, 0, 1), 0.02).add(controls.target); n++; if (performance.now() - t < ms) requestAnimationFrame(c); else { bench = false; res(n * 1000 / (performance.now() - t)); } }; requestAnimationFrame(c); }),
+  };
+})();

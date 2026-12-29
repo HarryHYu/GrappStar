@@ -34,16 +34,25 @@ p{margin:8px 0;color:var(--dim);font-weight:500}
 .row{display:flex;gap:10px;justify-content:center;margin-top:14px;flex-wrap:wrap}
 .stars{font-size:52px;color:var(--o);letter-spacing:6px}
 .stars i{color:#4a3a30;font-style:normal}
+.stars b{display:inline-block;animation:land .45s cubic-bezier(.3,1.6,.5,1) both}
+@keyframes land{from{opacity:0;transform:translateY(-60px) scale(2.6) rotate(-50deg)}to{opacity:1;transform:none}}
+#result{background:#0d0b0ca8}
+#heads{position:fixed;left:50%;transform:translateX(-50%);top:calc(60px + env(safe-area-inset-top));display:flex;gap:8px;white-space:nowrap}
+#heads[hidden]{display:none}
+#heads button.on{background:var(--o);border-color:var(--o);color:#1b0d06}
+textarea{width:100%;margin-top:10px;background:#1a1410;color:var(--bone);border:2px solid #4a3a30;border-radius:10px;padding:8px;font:500 14px/1.4 system-ui,sans-serif;resize:none}
 body:has(.screen:not([hidden])) #note{display:none}
 @media (max-height:500px){
   #hint{font-size:13px;padding:5px 10px;bottom:calc(22px + env(safe-area-inset-bottom));width:min(70vw,520px)}
   h1{font-size:34px}.grid{grid-template-columns:repeat(10,1fr);gap:4px;margin:8px 0}.card{width:min(100%,560px)}p{margin:4px 0}.row{margin-top:8px}.stars{font-size:40px}
 }
+@media (max-width: 380px) { #title { font-size: 13px } }
 </style>
 </head>
 <body>
 <canvas id="c" aria-label="Game field. Swipe to throw, tap to drill, hold to winch. The space bar taps and holds too."></canvas>
 <div class="hud" id="hud" hidden><button id="bMenu" aria-label="Levels">☰</button><b id="title"></b><button id="bAgain" aria-label="Start this level again">↻</button><button id="bMute" aria-label="Sound on or off">🔊</button></div>
+<div id="heads" hidden><button id="hDrill">▼ Drill head</button><button id="hBlade">◣ Blade head</button></div>
 <div id="hint" role="status"></div>
 <div id="note">A game, not a simulation of the real machine.</div>
 <div class="screen" id="menu"><div class="card">
@@ -51,11 +60,12 @@ body:has(.screen:not([hidden])) #note{display:none}
   <p>Your rover is stuck. Throw the anchor, drill it in, winch yourself out.</p>
   <div class="grid" id="grid"></div>
   <p id="total"></p>
-  <div class="row"><button class="go" id="bPlay">Play</button><button id="bMute2">Sound: on</button></div>
+  <div class="row"><button class="go" id="bPlay">Play</button><button id="bDaily">Daily throw</button><button id="bMute2">Sound: on</button></div>
   <p style="font-size:12px">A game, not a simulation of the real machine.</p>
 </div></div>
 <div class="screen" id="result" hidden><div class="card">
   <h2 id="rTitle"></h2><div class="stars" id="rStars"></div><p id="rText"></p>
+  <div id="share" hidden><textarea id="shareText" rows="3" readonly aria-label="Your result"></textarea><div class="row"><button id="bCopy">Copy result</button></div></div>
   <div class="row"><button id="rMenu">Levels</button><button id="rAgain">Again</button><button class="go" id="rNext">Next</button></div>
 </div></div>
 <script>
@@ -64,7 +74,7 @@ body:has(.screen:not([hidden])) #note{display:none}
 const $ = id => document.getElementById(id), cv = $("c"), cx = cv.getContext("2d");
 const clamp = (v, a, b) => v < a ? a : v > b ? b : v, lerp = (a, b, t) => a + (b - a) * t;
 const hash = n => { const s = Math.sin(n * 127.1 + 311.7) * 43758.5453; return s - Math.floor(s); };
-const OR = "#E8622C", BLUE = "#2f6fe0";
+const OR = "#E8622C", BLUE = "#2f6fe0", M = 1.25;          // M: rover and dart are drawn and thrown this much larger
 
 /* ---------- places ---------- */
 const PLACES = {
@@ -80,17 +90,28 @@ const SPEED = [0, 3.8, 6.0, 7.2];      // m/s with 1, 2, 3 springs (calculated f
    need/top: the pull must stay between them (0..1)  dig: how fast the rover sinks when the pull is too weak
    see: how much of the flight path is shown  pulses: rope pulses in flight  beat: seconds of the drill beat  */
 const LEVELS = [
-  { name: "The wet field", place: "field", springs: 2, soft: [[.9, 9, 1]], stones: [], who: [], need: .18, top: 1.3, dig: .05, see: .75, pulses: 0, beat: 1.05, goal: 1.1, surge: 0, wind: 0, tip: "Swipe up and to the right, then let go." },
-  { name: "Stones", place: "field", springs: 2, soft: [[2.0, 3.6, 1], [3.9, 5, .8]], stones: [[1.55, .2], [3.75, .17]], who: [], need: .28, top: .9, dig: .09, see: .65, pulses: 0, beat: 1.0, goal: 1.3, surge: 0, wind: 0, tip: "Land on the dark, soft soil. Stones do not take the drills." },
-  { name: "Mind the neighbour", place: "field", springs: 3, soft: [[3.7, 5.3, 1]], stones: [[2.7, .2], [5.7, .24]], who: [["astro", 2.0, 3.1, .45]], need: .32, top: .86, dig: .1, see: .55, pulses: 1, beat: .95, goal: 1.5, surge: 0, wind: 0, tip: "Throw over him. In flight, tap once: the rope pulses and the dart falls shorter." },
-  { name: "Damp sand", place: "beach", springs: 2, soft: [[2.4, 3.5, .92]], stones: [[1.7, .2], [4.0, .22]], who: [["pirate", 4.6, 5.3, .3]], need: .36, top: .84, dig: .12, see: .5, pulses: 1, beat: .92, goal: 1.5, surge: 0, wind: 0, tip: "Sand holds less. Keep the needle in the green." },
-  { name: "Sea wind", place: "beach", springs: 3, soft: [[3.0, 4.2, .85]], stones: [[2.4, .25], [4.8, .28]], who: [["pirate", 1.5, 2.0, .35]], need: .4, top: .82, dig: .13, see: .42, pulses: 2, beat: .88, goal: 1.7, surge: .03, wind: -.9, tip: "The wind pushes the dart back." },
-  { name: "Red ground", place: "mars", springs: 2, soft: [[6.6, 9, 1]], stones: [[4.6, .45], [10, .5]], who: [["martian", 3.0, 4.0, .7]], need: .38, top: .82, dig: .11, see: .42, pulses: 2, beat: .9, goal: 2.2, surge: .04, wind: 0, tip: "Mars pulls less: everything flies farther." },
-  { name: "Behind the hump", place: "mars", springs: 3, soft: [[7.6, 9.4, .92]], stones: [[6.5, .55], [10.4, .7], [12, .5]], who: [["martian", 4.0, 6.0, 1.3]], need: .42, top: .8, dig: .13, see: .34, pulses: 3, beat: .84, goal: 2.4, surge: .05, wind: 0, tip: "A good spot between two rocks. Pulses help you stop short." },
-  { name: "One sixth", place: "moon", springs: 2, soft: [[13, 17, 1]], stones: [[9.5, .7], [19, .9]], who: [["astro", 6, 8, .7]], need: .4, top: .8, dig: .1, see: .34, pulses: 3, beat: .9, goal: 3, surge: .04, wind: 0, tip: "On the Moon it flies a long way. Do not swipe TOO hard." },
-  { name: "Crater rim", place: "moon", springs: 3, soft: [[15, 17.6, .9]], stones: [[13.6, 1], [19, 1.1], [23, .9]], who: [["astro", 8, 11, 1.1]], need: .47, top: .75, dig: .15, see: .27, pulses: 3, beat: .8, goal: 3.4, surge: .08, wind: 0, tip: "Small patch, deep dust." },
-  { name: "The long night", place: "moon", springs: 3, soft: [[19.2, 21, .84]], stones: [[9, .8], [17.8, 1.1], [22.6, 1.2], [26, 1]], who: [["astro", 5.5, 8, 1.5], ["martian", 12, 15.5, 1.8]], need: .52, top: .71, dig: .18, see: .2, pulses: 3, beat: .74, goal: 4.4, surge: .12, wind: 0, tip: "Everything you have learned." }
+  { name: "The wet field", place: "field", springs: 2, easy: 1, soft: [[.9, 9, 1]], stones: [], who: [], need: .18, top: 1.3, dig: 0, see: .75, pulses: 0, beat: 1.05, goal: 1.1, surge: 0, wind: 0, tip: "Swipe up and to the right, then let go." },
+  { name: "Stones", place: "field", springs: 2, easy: 1, soft: [[1.7, 3.6, 1], [3.9, 5.2, .9]], stones: [[1.45, .17], [3.75, .16]], who: [], need: .25, top: 1.3, dig: 0, see: .7, pulses: 0, beat: 1.0, goal: 1.3, surge: 0, wind: 0, tip: "Land on the soft soil. Stones do not take the drills." },
+  { name: "Mind the neighbour", place: "field", springs: 3, easy: 1, soft: [[3.2, 6, 1]], stones: [[2.7, .18], [6.3, .24]], who: [["astro", 2.0, 2.6, .35]], need: .28, top: 1.3, dig: 0, see: .65, pulses: 1, beat: .95, goal: 1.4, surge: 0, wind: 0, tip: "Throw over him. In flight, tap once: the rope pulses and the dart falls shorter." },
+  { name: "Dry sand", place: "beach", springs: 2, heads: 1, soft: [[2.2, 3.7, .95, "sand"]], stones: [[1.7, .18], [4.2, .22]], who: [["pirate", 4.8, 5.5, .3]], need: .34, top: .86, dig: .1, see: .55, pulses: 1, beat: .92, goal: 1.4, surge: 0, wind: 0, tip: "Loose sand: drills do not hold. Choose the BLADE head." },
+  { name: "Wet shore", place: "beach", springs: 3, heads: 1, soft: [[2.8, 4.4, .9]], stones: [[2.4, .22], [5.0, .28]], who: [["pirate", 1.5, 2.0, .35]], need: .38, top: .83, dig: .12, see: .45, pulses: 2, beat: .9, goal: 1.6, surge: .02, wind: -.9, tip: "Firm ground: a blade skates on it. Pick the head. The wind pushes back." },
+  { name: "Red drift", place: "mars", springs: 2, heads: 1, soft: [[6.4, 9, 1, "sand"]], stones: [[4.6, .45], [10, .5]], who: [["martian", 3.0, 4.0, .7]], need: .38, top: .83, dig: .11, see: .45, pulses: 2, beat: .9, goal: 2.2, surge: .03, wind: 0, tip: "A loose drift. Which head holds in it?" },
+  { name: "Behind the hump", place: "mars", springs: 3, heads: 1, soft: [[7.2, 8.4, .92, "sand"], [8.6, 9.8, .92]], stones: [[6.4, .55], [10.6, .7], [12, .5]], who: [["martian", 3.6, 5.6, 1.2]], need: .4, top: .81, dig: .12, see: .38, pulses: 3, beat: .86, goal: 2.4, surge: .04, wind: 0, tip: "Two patches, sand and soil. Land in one with the right head." },
+  { name: "One sixth", place: "moon", springs: 2, heads: 1, soft: [[13, 17, 1]], stones: [[9.5, .7], [19, .9]], who: [["astro", 6, 8, .7]], need: .4, top: .81, dig: .1, see: .38, pulses: 3, beat: .9, goal: 3, surge: .03, wind: 0, tip: "On the Moon it flies a long way. Do not swipe TOO hard." },
+  { name: "Crater rim", place: "moon", springs: 3, heads: 1, soft: [[14.8, 18, .9, "sand"]], stones: [[13.4, 1], [19.4, 1.1], [23, .9]], who: [["astro", 8, 11, 1.1]], need: .42, top: .82, dig: .11, see: .34, pulses: 3, beat: .86, goal: 3.2, surge: .04, wind: 0, tip: "Deep dust. You know which head." },
+  { name: "The long night", place: "moon", springs: 3, heads: 1, soft: [[18.8, 21.4, .86]], stones: [[9, .8], [17.6, 1.1], [23, 1.2], [26, 1]], who: [["astro", 5.5, 8, 1.5], ["martian", 12, 15.5, 1.8]], need: .44, top: .8, dig: .12, see: .28, pulses: 3, beat: .8, goal: 3.6, surge: .05, wind: 0, tip: "Everything you have learned." }
 ];
+
+/* ---------- the daily throw: the same place for everybody, made from the date ---------- */
+const today = () => new Date().toISOString().slice(0, 10);
+function dailyLevel(date) {
+  let n = 0; for (const c of date) n = (n * 31 + c.charCodeAt(0)) % 100003;
+  const r = () => hash(n++ * 1.37), place = ["field", "beach", "mars", "moon"][Math.floor(r() * 4)], springs = r() < .5 ? 2 : 3;
+  const P = PLACES[place], reach = SPEED[springs] ** 2 / P.g, k = P.k, far = Number(date.slice(-2)) % 2 === 1, sand = r() < .4;
+  const a = reach * (far ? .5 : .45 + r() * .2), b = reach * (far ? 1.02 : Math.min(1, a / reach + .24));
+  return { name: far ? "longest rope" : "fastest rescue", far, date, place, springs, heads: 1, soft: [[a, b, .92, sand ? "sand" : ""]], stones: [[a - .5 * k, .18 * k], [b + .55 * k, .24 * k]], who: [[["astro", "pirate", "martian"][Math.floor(r() * 3)], reach * .2, reach * .34, .4 * k]],
+    need: .38, top: .83, dig: .11, see: .36, pulses: 2, beat: .9, goal: 1.3 + k, surge: .03, wind: place === "beach" ? -.6 : 0, tip: far ? "Today: the LONGEST rope that still gets you out." : "Today: the FASTEST rescue." };
+}
 
 /* ---------- kept in the browser ---------- */
 let save = { best: {}, mute: false };
@@ -124,7 +145,7 @@ const SFX = {
   slip: () => { tone(140, .15, "square", .1, 90); },
   snap: () => { noise(.4, 3000, .6); tone(600, .4, "sawtooth", .2, 60); },
   beep: () => { for (let i = 0; i < 4; i++) tone(1000, .09, "square", .12, 0, i * .12); },
-  star: i => tone([523, 659, 880][i], .3, "triangle", .2, 0, i * .18),
+  star: i => { tone([523, 659, 880][i], .3, "triangle", .2); noise(.12, 500, .4); },
   sink: () => { tone(120, .8, "sawtooth", .2, 35); noise(.8, 200, .5); },
   tick: () => tone(1500, .03, "square", .05)
 };
@@ -139,17 +160,20 @@ function hum(level) {                                      // the winch motor, l
 let G = null, W = 0, H = 0, DPR = 1, cam = { x: 2, y: 1, z: 60 }, clock = 0;
 const place = () => PLACES[G.L.place];
 const land = x => { const k = place().k; return (Math.sin(x * 1.7 / k) * .045 + Math.sin(x * .63 / k + 2) * .07 - .06) * k * clamp((x - .9 * k) / k, 0, 1); };
-const origin = () => { const k = place().k; return { x: G.rx + .28 * k, y: .86 * k - G.sink * .14 * k }; };
+const origin = () => { const k = place().k; return { x: G.rx + .28 * k * M, y: (.86 - G.sink * .14) * k * M }; };
 
-function start(i) {
-  const L = LEVELS[i];
-  G = { i, L, state: "aim", rx: 0, sink: 0, t: 0, throws: 0, hitSomeone: false, depth: 0, taps: 0, T: 0, strain: 0, holding: false, drag: null, dart: null, trail: [], pulses: L.pulses, waves: [], bits: [], say: null, pulled: 0, msg: "", wait: 0, wheel: 0, idle: 0, orbit: 0,
+function start(i, date) {
+  const L = i < 0 ? dailyLevel(date || today()) : LEVELS[i], head = G && G.i === i ? G.head : "drill";
+  G = { i, L, head, shake: 0, landed: 0, state: "aim", rx: 0, sink: 0, t: 0, throws: 0, hitSomeone: false, depth: 0, taps: 0, T: 0, strain: 0, holding: false, drag: null, dart: null, trail: [], pulses: L.pulses, waves: [], bits: [], say: null, pulled: 0, msg: "", wait: 0, wheel: 0, idle: 0, orbit: 0,
     who: L.who.map(([kind, a, b, v], j) => ({ kind, a, b, v, x: (a + b) / 2, dir: j % 2 ? -1 : 1, jump: 0, curse: 0 })) };
   $("menu").hidden = $("result").hidden = true; $("hud").hidden = false;
-  $("title").textContent = `${i + 1}. ${L.name}  ·  ${L.springs} spring${L.springs > 1 ? "s" : ""}`;
-  hint(L.tip); camTo(true);
+  $("title").textContent = i < 0 ? `Daily: ${L.name}` : `${i + 1}. ${L.name}  ·  ${L.springs} springs`;
+  hint(L.tip); heads(); camTo(true);
 }
 function hint(t) { $("hint").textContent = t; }
+function heads() { const on = !!(G && G.L.heads && G.state === "aim"); if ($("heads").hidden === on) $("heads").hidden = !on; if (G) { $("hDrill").classList.toggle("on", G.head === "drill"); $("hBlade").classList.toggle("on", G.head === "blade"); } }
+function pick(h) { if (!G || G.state !== "aim") return; G.head = h; heads(); SFX.tick(); hint(h === "drill" ? "Drill head: holds in firm soil, hardly in loose sand." : "Blade head: drag it in gently. Holds in sand, skates on firm ground."); }
+function sparks(x, y, n) { const k = place().k; for (let i = 0; i < n; i++) { const a = .2 + Math.random() * 2.7, v = (1 + Math.random() * 2.2) * k; G.bits.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, t: .15 + Math.random() * .25, col: Math.random() < .5 ? "#fff1c4" : "#ffab3d", r: .012 * k, spark: 1 }); } }
 function bubble(x, y, text, sec = 1.8) { G.say = { x, y, text, t: sec }; }
 function crumbs(x, y, n, col, up = 2) { const k = place().k; for (let i = 0; i < n; i++) G.bits.push({ x, y, vx: (Math.random() - .5) * up * k, vy: Math.random() * up * k, t: .5 + Math.random() * .7, col, r: (.015 + Math.random() * .03) * k }); }
 
@@ -197,13 +221,33 @@ function fly(dt) {
   G.sinceTrail += ts; if (G.sinceTrail > .02) { G.trail.push([d.x, d.y]); G.sinceTrail = 0; }
 }
 function touch() {
-  const d = G.dart, k = place().k; d.y = land(d.x) + .07 * k; d.ang = -.12;
-  const patch = G.L.soft.find(([a, b]) => d.x >= a && d.x <= b);
-  crumbs(d.x, d.y, 26, rgb(place().ground, 1.35)); SFX.thud();
-  if (d.x - G.rx < 1.0 * k) return miss("Too close: no room to pull. Throw farther.");
-  if (!patch) return miss("Hard ground, the drills cannot get in. Aim for the dark patches.");
-  G.grip = patch[2]; G.state = "drill"; G.depth = 0; G.taps = 0; G.beat = 0; G.flash = null;
-  hint("Tap when the closing ring meets the orange ring.");
+  const d = G.dart, k = place().k; d.y = land(d.x) + .07 * k * M; d.ang = -.12;
+  let patch = G.L.soft.find(([a, b]) => d.x >= a && d.x <= b);
+  crumbs(d.x, d.y, 34, rgb(place().ground, 1.35), 2.6); SFX.thud(); G.shake = .3;
+  if (d.x - G.rx < 1.0 * k * M) return miss("Too close: no room to pull. Throw farther.");
+  if (!patch && G.L.easy) patch = [0, 0, .8];                              // the first levels forgive
+  if (!patch) return miss("Hard ground: nothing gets in. Aim for the soft patches.");
+  const sand = patch[3] === "sand";
+  G.grip = patch[2]; G.patch = patch; G.depth = 0; G.taps = 0; G.beat = 0; G.flash = null;
+  if (G.head === "blade") { G.state = "set"; G.T = 0; G.skate = 0; G.firm = !sand; hint("Hold gently to drag the blade in. Let go before the red."); return; }
+  if (sand) return miss("The drills spin in loose sand and hold nothing. Try the BLADE head.", SFX.slip);
+  G.state = "drill"; hint("Tap when the closing ring meets the orange ring.");
+}
+function toWinch() {
+  G.state = "winch"; G.T = 0; G.strain = 0; G.idle = 0; G.holding = false;
+  hint(G.L.top > 1 ? "Hold to winch. The wheels help." : "Hold to winch, let go to rest. Keep the needle in the green.");
+}
+function setBlade(dt) {                                                  // the blade digs in while it is dragged gently
+  const d = G.dart, k = place().k;
+  G.T = clamp(G.T + (G.holding ? .5 : -.85) * dt, 0, 1); G.shown = G.T; G.need = .14; G.top = .68;
+  hum(G.holding ? .2 + G.T * .6 : 0);
+  if (G.T > G.need && G.T <= G.top) {
+    d.x -= dt * .14 * k; d.ang = -.12 + G.depth * .35; d.y = land(d.x) + (.07 - G.depth * .05) * k * M;
+    if (Math.random() < dt * 30) crumbs(d.x - .2 * k, land(d.x), 2, rgb(place().soft, 1.5), 1.2);
+    if (G.firm) { G.skate += dt; if (Math.random() < dt * 25) sparks(d.x, land(d.x), 2); if (G.skate > 1.1) { hum(0); G.holding = false; return miss("The blade skates over firm ground. Try the DRILL head.", SFX.clank); } }
+    else { const was = G.depth; G.depth = Math.min(1, G.depth + dt * .55); if (Math.floor(was * 4) < Math.floor(G.depth * 4)) SFX.good(); }
+  } else if (G.T > G.top) { G.depth = Math.max(0, G.depth - dt * .5); G.shake = .12; if (Math.random() < dt * 8) SFX.slip(); }
+  if (G.depth >= 1) { SFX.good(); G.shake = .25; toWinch(); }
 }
 
 /* ---------- drilling: tap on the beat ---------- */
@@ -217,11 +261,8 @@ function drillTap() {
   else if (off < .2) { gain = .18; word = "Good"; SFX.good(); }
   else { gain = .09; word = "Slipped"; SFX.slip(); }
   G.depth = Math.min(1, G.depth + gain); G.flash = { text: word, t: .6 };
-  const d = G.dart; crumbs(d.x, d.y, 8, rgb(place().soft, 1.4), 1.4);
-  if (G.depth >= 1 || G.taps >= 8) {
-    G.state = "winch"; G.T = 0; G.strain = 0; G.idle = 0;
-    hint(G.L.top > 1 ? "Hold to winch. The wheels help." : "Hold to winch, let go to rest. Keep the needle in the green.");
-  }
+  const d = G.dart; crumbs(d.x, d.y, 12, rgb(place().soft, 1.5), 1.8); sparks(d.x, land(d.x) + .03, gain > .2 ? 26 : gain > .1 ? 14 : 4); G.shake = gain > .2 ? .24 : .14;
+  if (G.depth >= 1 || G.taps >= 8) toWinch();
 }
 
 /* ---------- winching ---------- */
@@ -236,12 +277,12 @@ function winch(dt) {
   if (G.shown > top) { G.strain += dt * (1 + (G.shown - top) * 7); if (Math.random() < dt * 14) { crumbs(G.dart.x - .2 * k, land(G.dart.x), 2, rgb(place().soft, 1.3), 1); SFX.tick(); } }
   else G.strain = Math.max(0, G.strain - dt * .8);
   if (G.strain > .85) {
-    G.T = 0; G.strain = 0; hum(0); G.holding = false; SFX.snap(); crumbs(G.dart.x, G.dart.y, 30, rgb(place().soft, 1.3), 3); G.dart.x -= .5 * k; G.dart.ang = .7;
+    G.T = 0; G.strain = 0; hum(0); G.holding = false; G.shake = .4; SFX.snap(); crumbs(G.dart.x, G.dart.y, 30, rgb(place().soft, 1.3), 3); G.dart.x -= .5 * k; G.dart.ang = .7;
     return miss("It ripped out! Pull more gently. Throw again.");
   }
   if (G.shown >= need) {
     const v = (.24 + (G.shown - need) * .55) * (.5 + L.goal * .22);
-    G.pulled += v * dt; G.rx += v * dt * .55 * Math.min(1, (G.dart.x - G.rx - 1.1 * k) > 0 ? 1 : 0); G.sink = Math.max(0, G.sink - dt * .25); G.wheel += dt * 9; G.idle = 0;
+    G.pulled += v * dt; G.rx += v * dt * .55 * Math.min(1, (G.dart.x - G.rx - 1.1 * k * M) > 0 ? 1 : 0); G.sink = Math.max(0, G.sink - dt * .25); G.wheel += dt * 9; G.idle = 0;
     if (Math.random() < dt * 20) crumbs(G.rx - .5 * k, .05 * k, 2, rgb(place().ground, 1.2), 1.6);
   } else {
     G.idle += dt;
@@ -258,7 +299,7 @@ function finish(won) {
   if (won) crumbs(G.rx, .1, 40, rgb(place().ground, 1.3), 3);
 }
 function showResult() {
-  const i = G.i, won = G.won;
+  const i = G.i, L = G.L, won = G.won, daily = i < 0;
   let stars = 0, why = [];
   if (won) {
     stars = 3;
@@ -266,21 +307,29 @@ function showResult() {
     if (G.hitSomeone) { stars--; why.push("someone got hit"); }
     if (G.depth < .92) { stars--; why.push("drills not fully in"); }
     stars = Math.max(1, stars);
-    const old = save.best[i];
-    if (!old || stars > old.s || (stars === old.s && G.t < old.t)) { save.best[i] = { s: stars, t: Math.round(G.t * 10) / 10 }; keep(); }
+    if (!daily) { const old = save.best[i]; if (!old || stars > old.s || (stars === old.s && G.t < old.t)) { save.best[i] = { s: stars, t: Math.round(G.t * 10) / 10 }; keep(); } }
   }
-  G.stars = stars; G.state = "over";
+  G.stars = stars; G.state = "over"; heads();
   $("result").hidden = false; $("hint").textContent = "";
   $("rTitle").textContent = won ? (i === LEVELS.length - 1 ? "You made it home" : "Out!") : "Stuck fast";
-  $("rStars").innerHTML = "★".repeat(stars) + "<i>" + "★".repeat(3 - stars) + "</i>";
-  $("rText").textContent = won ? `${G.t.toFixed(1)} s${why.length ? " · " + why.join(", ") : " · clean run"}${save.best[i] ? " · best " + "★".repeat(save.best[i].s) + " " + save.best[i].t + " s" : ""}` : "Too little pull and the wheels dig the rover in. Hold the winch a bit longer.";
-  $("rNext").hidden = !won || i === LEVELS.length - 1;
+  $("rStars").innerHTML = Array.from({ length: 3 }, (_, n) => n < stars ? `<b style="animation-delay:${n * .35}s">★</b>` : "<i>★</i>").join("");
+  let text = won ? `${G.t.toFixed(1)} s${why.length ? " · " + why.join(", ") : " · clean run"}` : "Too little pull and the wheels dig the rover in. Hold the winch a bit longer.";
+  if (won && !daily && save.best[i]) text += ` · best ${"★".repeat(save.best[i].s)} ${save.best[i].t} s`;
+  $("share").hidden = !(daily && won);
+  if (daily && won) {
+    const val = L.far ? G.rope : G.t, old = save.daily;
+    if (!old || old.d !== L.date || (L.far ? val > old.v : val < old.v)) { save.daily = { d: L.date, v: Math.round(val * 10) / 10 }; keep(); }
+    text = `Rope ${G.rope.toFixed(1)} m · ${G.t.toFixed(1)} s · best today ${save.daily.v} ${L.far ? "m" : "s"}`;
+    $("shareText").value = `GrappStar daily ${L.date}: ${L.name} on the ${L.place === "moon" ? "Moon" : L.place === "mars" ? "Mars" : L.place}. Rope ${G.rope.toFixed(1)} m, out in ${G.t.toFixed(1)} s, ${"★".repeat(stars)}${"☆".repeat(3 - stars)}, ${G.throws} throw${G.throws > 1 ? "s" : ""}.`; $("bCopy").textContent = "Copy result";
+  }
+  $("rText").textContent = text;
+  $("rNext").hidden = daily || !won || i === LEVELS.length - 1;
   (won ? $("rNext").hidden ? $("rMenu") : $("rNext") : $("rAgain")).focus({ preventScroll: true });
-  for (let s = 0; s < stars; s++) SFX.star(s);
+  for (let n = 0; n < stars; n++) setTimeout(() => SFX.star(n), n * 350 + 200);
 }
 const open = i => i === 0 || !!save.best[i - 1];
 function menu() {
-  hum(0); $("menu").hidden = false; $("result").hidden = true; $("hud").hidden = true; hint("");
+  hum(0); $("menu").hidden = false; $("result").hidden = true; $("hud").hidden = true; $("heads").hidden = true; hint("");
   const grid = $("grid"); grid.textContent = "";
   LEVELS.forEach((L, i) => {
     const b = document.createElement("button"), s = save.best[i] ? save.best[i].s : 0;
@@ -295,7 +344,9 @@ function menu() {
 function step(dt) {
   clock += dt;
   if (!G) return;
+  G.shake = Math.max(0, G.shake - dt); heads();
   if (G.state !== "over" && G.state !== "won" && G.state !== "lost") G.t += dt;
+  if (G.state === "winch") G.rope = Math.max(G.rope || 0, G.dart.x - G.rx);
   for (const w of G.who) {
     w.curse = Math.max(0, w.curse - dt); w.jump = Math.max(0, w.jump - dt * 2);
     if (!w.curse && w.b > w.a) { w.x += w.dir * w.v * dt; if (w.x > w.b) { w.x = w.b; w.dir = -1; } if (w.x < w.a) { w.x = w.a; w.dir = 1; } }
@@ -308,6 +359,7 @@ function step(dt) {
   if (G.state === "fly") fly(dt);
   else if (G.state === "miss") { if ((G.wait -= dt) <= 0) { G.state = "aim"; G.dart = null; G.trail = []; hint("Swipe to throw again."); } }
   else if (G.state === "drill") { const before = G.beat % G.L.beat; G.beat += dt; const after = G.beat % G.L.beat, at = .8 * G.L.beat; if (before < at && after >= at) tone(220, .06, "sine", .12); }
+  else if (G.state === "set") setBlade(dt);
   else if (G.state === "winch") winch(dt);
   else if (G.state === "orbit") {
     const before = G.orbit; G.orbit += dt;
@@ -324,14 +376,15 @@ function step(dt) {
 
 /* ---------- camera ---------- */
 function view() {
-  const k = place().k, tall = H > W, ground = H < 500 ? .64 : tall ? .66 : .76;
-  const reach = SPEED[G.L.springs] ** 2 / place().g * 1.15;            // no need to show more than the arm can throw
-  const far = Math.min(reach, Math.max(...G.L.soft.map(s => Math.min(s[1], s[0] + 6 * k)), ...G.L.stones.map(s => s[0] + s[1])));
-  let x0 = -1.0 * k, x1 = far + .6 * k, top = Math.max((x1 - x0) * .42, 3.2 * k);
-  if (G.state === "fly" && G.dart) { x1 = Math.max(x1, G.dart.x + 1.2 * k); top = Math.max(top, G.dart.y + .8 * k); }
+  const k = place().k, tall = H > W, ground = H < 500 ? .64 : tall ? .68 : .76, reach = SPEED[G.L.springs] ** 2 / place().g * 1.15;
+  const soft = G.L.soft, all = Math.min(reach, Math.max(...soft.map(s => Math.min(s[1], s[0] + 6 * k)), ...G.L.stones.map(s => s[0] + s[1])));
+  // upright phone: aim close up, only as far as the soft ground; the flight zooms out by itself
+  const near = G.L.heads && soft.length > 1 ? soft[soft.length - 1][1] : Math.min(soft[0][1], soft[0][0] + 1.8 * k);
+  let x0 = -.95 * k * M, x1 = (tall ? Math.max(2.7 * k, near) : Math.max(all, near)) + .45 * k, top = Math.max((x1 - x0) * .42, (tall ? 2.6 : 3.2) * k);
+  if (G.state === "fly" && G.dart) { x1 = Math.max(x1, G.dart.x + 1.2 * k, tall ? all : 0); top = Math.max(top, G.dart.y + .8 * k); }
   if (G.state === "orbit") { x0 = -4 * k; x1 = 12 * k; top = 7 * k; }
-  if (G.state === "drill") { const c = G.dart.x, w = (tall ? 2.0 : 3.4) * k; x0 = c - w / 2; x1 = c + w / 2; top = 1.6 * k; }
-  if (G.state === "winch") { x0 = G.rx - .9 * k; x1 = G.dart.x + .7 * k; top = 2.4 * k; }
+  if (G.state === "drill" || G.state === "set") { const c = G.dart.x, w = (tall ? 2.1 : 3.4) * k * M; x0 = c - w / 2; x1 = c + w / 2; top = 1.6 * k; }
+  if (G.state === "winch") { x0 = G.rx - .9 * k * M; x1 = G.dart.x + .7 * k; top = 2.4 * k; }
   if (G.state === "won" || G.state === "lost" || G.state === "over") { x0 = G.rx - 2.2 * k; x1 = G.rx + 2.2 * k; top = 2.4 * k; }
   const z = Math.min(W / (x1 - x0), H * (ground - .14) / top);
   return { x: (x0 + x1) / 2, y: (ground - .5) * H / z, z };
@@ -347,7 +400,7 @@ function gem(x, y, r, n, col, turn = 0, sq = 1) {                  // a faceted 
   const p = ngon(x, y, r, n, turn, sq), c = [x - r * .18, y + r * .2 * sq];
   for (let i = 0; i < n; i++) { const a = p[i], b = p[(i + 1) % n], mx = (a[0] + b[0]) / 2 - x, my = (a[1] + b[1]) / 2 - y; poly([c, a, b], rgb(col, 1 + (my - mx * .6) / r * .28)); }
 }
-const at = (x, y, s, rot, fn) => { cx.save(); cx.translate(SX(x), SY(y)); cx.scale(cam.z * s, -cam.z * s); if (rot) cx.rotate(rot); fn(); cx.restore(); };   // local metres, y up
+const at = (x, y, s, rot, fn) => { const j = G.shake > 0 ? G.shake * 16 : 0; cx.save(); cx.translate(SX(x) + Math.sin(clock * 95 + x * 7) * j, SY(y) + Math.cos(clock * 83 + x * 3) * j * .6); cx.scale(cam.z * s, -cam.z * s); if (rot) cx.rotate(rot); fn(); cx.restore(); };   // local metres, y up
 
 function sky() {
   const P = place(), g = cx.createLinearGradient(0, 0, 0, H * .8); g.addColorStop(0, P.sky[0]); g.addColorStop(1, P.sky[1]); cx.fillStyle = g; cx.fillRect(0, 0, W, H);
@@ -371,37 +424,43 @@ function ground() {
     const A = [SX(a) + (r ? ja : 0), SY(land(a)) + depth[r]], B = [SX(b) + (r ? jb : 0), SY(land(b)) + depth[r]], C = [SX(b) + jd, SY(land(b)) + depth[r + 1]], D = [SX(a) + jc, SY(land(a)) + depth[r + 1]];
     const f = 1.08 - r * .2; poly([A, B, C], rgb(P.ground, f + (hash(i * 7 + r * 31) - .5) * .16)); poly([A, C, D], rgb(P.ground, f - .07 + (hash(i * 11 + r * 17) - .5) * .16));
   }
-  for (const [a, b, grip] of G.L.soft) {
+  for (const [a, b, grip, kind] of G.L.soft) {
+    const sand = kind === "sand", col = sand ? (G.L.place === "mars" ? [214, 128, 72] : G.L.place === "moon" ? [196, 190, 176] : [232, 204, 134]) : P.soft;
     const n = Math.max(3, Math.round((b - a) / (.22 * k))), top = [], low = [];
     for (let i = 0; i <= n; i++) { const x = lerp(a, b, i / n), e = i === 0 || i === n; top.push([SX(x), SY(land(x)) - (e ? 0 : 2 + hash(i + a) * 5)]); low.push([SX(x), SY(land(x)) + (e ? 3 : 24 + hash(i + b) * 14)]); }
-    poly([...top, ...low.reverse()], rgb(P.soft, .55 + grip * .25));
-    for (let i = 0; i < n * 2; i++) { const x = lerp(a, b, hash(i + a * 9)); gem(SX(x), SY(land(x)) + hash(i + 40) * 18, 2 + hash(i) * 3, 5, P.soft, i, .8); }
+    poly([...top, ...low.reverse()], rgb(col, sand ? 1 : .55 + grip * .25));
+    if (sand) { cx.strokeStyle = rgb(col, .7); cx.lineWidth = 2; for (let j = 0; j < 3; j++) { cx.beginPath(); for (let i = 0; i <= n * 3; i++) { const x = lerp(a, b, i / n / 3), y = SY(land(x)) + 4 + j * 7 + Math.sin(i * 1.4 + j) * 2.5; i ? cx.lineTo(SX(x), y) : cx.moveTo(SX(x), y); } cx.stroke(); } }
+    for (let i = 0; i < n * 2; i++) { const x = lerp(a, b, hash(i + a * 9)); gem(SX(x), SY(land(x)) + hash(i + 40) * 18, (sand ? 1 : 2) + hash(i) * (sand ? 1.5 : 3), 5, col, i, .8); }
     cx.strokeStyle = OR; cx.lineWidth = 3; cx.setLineDash([9, 7]); cx.beginPath(); for (let i = 0; i <= n; i++) { const x = lerp(a, b, i / n); i ? cx.lineTo(SX(x), SY(land(x)) - 8) : cx.moveTo(SX(x), SY(land(x)) - 8); } cx.globalAlpha = G.state === "aim" ? .8 : .25; cx.stroke(); cx.setLineDash([]); cx.globalAlpha = 1;
     if (G.state === "aim") {                                                  // an arrow and a word over the soft ground
       const m = Math.min((a + b) / 2, a + 1.6 * k), x = SX(m), y = SY(land(m)) - 26 - Math.abs(Math.sin(clock * 2.5)) * 6;
-      poly([[x - 9, y - 10], [x + 9, y - 10], [x, y + 4]], OR); cx.font = "700 12px system-ui,sans-serif"; cx.textAlign = "center"; cx.fillStyle = "#f7ead7"; cx.fillText("SOFT", x, y - 15);
+      poly([[x - 9, y - 10], [x + 9, y - 10], [x, y + 4]], OR); cx.font = "700 12px system-ui,sans-serif"; cx.textAlign = "center"; cx.fillStyle = "#f7ead7"; cx.fillText(!G.L.heads ? "SOFT" : sand ? "LOOSE SAND" : "FIRM SOIL", x, y - 15);
     }
   }
   for (const [sx, r] of G.L.stones) at(sx, land(sx) + r * .42, 1, 0, () => { gem(0, 0, r * 1.08, 7, P.stone, hash(sx) * 3, .82); gem(-r * .28, r * .2, r * .5, 5, P.stone.map(v => v * 1.12), 1, .8); });
 }
 function rover() {
   const k = place().k, dip = G.sink * .16;
-  at(G.rx, 0, k, 0, () => {
+  at(G.rx, 0, k * M, 0, () => {
     const wheel = x => { const y = .15 - dip; gem(x, y, .16, 9, [34, 30, 30], -G.wheel); gem(x, y, .075, 6, [105, 108, 114], -G.wheel); for (let i = 0; i < 6; i++) { const a = -G.wheel + i * 1.047; poly([[x + Math.cos(a) * .14, y + Math.sin(a) * .14], [x + Math.cos(a + .25) * .19, y + Math.sin(a + .25) * .19], [x + Math.cos(a + .5) * .14, y + Math.sin(a + .5) * .14]], "#171313"); } };
     [-.42, -.05, .32].forEach(wheel);
     cx.translate(0, -dip);
     poly([[-.62, .22], [.52, .22], [.62, .34], [.48, .42], [-.62, .42]], "#2b2a2e"); poly([[-.62, .42], [.48, .42], [.62, .34], [.5, .45], [-.6, .45]], "#4a4a52");
     poly([[-.58, .45], [.0, .45], [-.02, .485], [-.56, .485]], "#1b3a70"); for (let i = 1; i < 6; i++) poly([[-.58 + i * .093, .45], [-.572 + i * .093, .45], [-.57 + i * .093, .485], [-.578 + i * .093, .485]], "#6d92d8");
     poly([[.06, .45], [.14, .45], [.2, .68], [.15, .7]], "#2a5fc4"); poly([[.34, .45], [.26, .45], [.22, .68], [.28, .7]], "#3d7ef0");
-    cx.save(); cx.translate(.22, .7); cx.rotate(.62); poly([[-.36, -.035], [.34, -.035], [.34, .035], [-.36, .035]], "#d5d8de"); poly([[-.36, -.035], [.34, -.035], [.34, -.005], [-.36, -.005]], "#9aa0a9"); poly([[.0, .03], [.14, .03], [.14, .085], [.0, .085]], OR); if (G.state === "aim") dartShape(.2, .085, 0); cx.restore();
+    cx.save(); cx.translate(.22, .7); cx.rotate(.62); poly([[-.36, -.035], [.34, -.035], [.34, .035], [-.36, .035]], "#d5d8de"); poly([[-.36, -.035], [.34, -.035], [.34, -.005], [-.36, -.005]], "#9aa0a9"); poly([[.0, .03], [.14, .03], [.14, .085], [.0, .085]], OR); if (G.state === "aim") dartShape(.2, .085, 0, G.head); cx.restore();
     gem(.22, .68, .085, 8, [50, 105, 215]); gem(.22, .68, .032, 6, [30, 30, 34]);
     poly([[.44, .45], [.465, .45], [.465, .72], [.44, .72]], "#b8bcc4"); poly([[.41, .72], [.5, .72], [.5, .79], [.41, .79]], "#1d1b1f"); gem(.49, .755, .018, 6, [120, 220, 160]);
   });
 }
-function dartShape(x, y, ang) {
+function dartShape(x, y, ang, head) {
   cx.save(); cx.translate(x, y); cx.rotate(ang);
-  poly([[-.2, -.055], [.14, -.055], [.14, .055], [-.2, .055]], "#2a2526"); poly([[-.2, .02], [.14, .02], [.14, .055], [-.2, .055]], "#4a4346"); poly([[.14, -.055], [.23, -.025], [.23, .025], [.14, .055]], OR);
-  for (const s of [1, -1]) { poly([[-.19, s * .055], [.06, s * .055], [.06, s * .085], [-.19, s * .085]], "#b9481c"); for (let i = 0; i < 4; i++) poly([[-.19 + i * .06, s * .055], [-.13 + i * .06, s * .1], [-.14 + i * .06, s * .055]], OR); }
+  poly([[-.2, -.055], [.14, -.055], [.14, .055], [-.2, .055]], "#2a2526"); poly([[-.2, .02], [.14, .02], [.14, .055], [-.2, .055]], "#4a4346");
+  if (head === "blade") { poly([[.12, .055], [.2, .09], [.3, -.13], [.2, -.14], [.12, -.055]], "#9aa3ae"); poly([[.2, .09], [.3, -.13], [.25, -.12]], "#d8dee6"); poly([[.1, -.06], [.16, -.06], [.16, .06], [.1, .06]], OR); }
+  else {
+    poly([[.14, -.055], [.23, -.025], [.23, .025], [.14, .055]], OR);
+    for (const s of [1, -1]) { poly([[-.19, s * .055], [.06, s * .055], [.06, s * .085], [-.19, s * .085]], "#b9481c"); for (let i = 0; i < 4; i++) poly([[-.19 + i * .06, s * .055], [-.13 + i * .06, s * .1], [-.14 + i * .06, s * .055]], OR); }
+  }
   cx.restore();
 }
 function ropeLine(pts, waves) {
@@ -413,20 +472,21 @@ function ropeLine(pts, waves) {
 }
 function rope() {
   if (!G.dart) return;
-  const o = origin(), d = G.dart, k = place().k, tail = [d.x - Math.cos(d.ang) * .2 * k, d.y - Math.sin(d.ang) * .2 * k];
+  const o = origin(), d = G.dart, k = place().k, tail = [d.x - Math.cos(d.ang) * .2 * k * M, d.y - Math.sin(d.ang) * .2 * k * M];
   let pts;
   if (G.state === "fly" || G.state === "orbit") pts = [[o.x, o.y], ...G.trail.slice(1).map((p, i, a) => { const u = (i + 1) / (a.length + 1); return [p[0], p[1] - Math.sin(u * Math.PI) * .12 * k + Math.sin(u * 17 + clock * 14) * .025 * k * Math.sin(u * Math.PI)]; }), tail];
   else {
-    const taut = G.state === "winch" ? clamp(G.T * 1.7, 0, 1) : G.state === "won" ? .3 : 0, n = 40;
+    const taut = G.state === "winch" || G.state === "set" ? clamp(G.T * 1.7, 0, 1) : G.state === "won" ? .3 : 0, n = 40;
     pts = Array.from({ length: n + 1 }, (_, i) => { const u = i / n, x = lerp(o.x, tail[0], u), line = lerp(o.y, tail[1], u), lie = Math.max(land(x) + .03 * k, lerp(o.y, tail[1], Math.min(1, u * 3.2))); let y = lerp(Math.min(line, lie), line, taut); if (G.state === "winch" && G.shown > G.top) y += Math.sin(u * 40 + clock * 60) * .025 * k * Math.sin(u * Math.PI); return [x, y]; });
   }
   ropeLine(pts, G.waves);
 }
 function dart() {
   if (!G.dart) return;
-  const d = G.dart, k = place().k, sunk = G.state === "drill" || G.state === "winch" || G.state === "won" ? G.depth : 0, strain = G.state === "winch" ? G.strain : 0;
-  at(d.x + Math.sin(clock * 70) * strain * .03 * k, d.y, k, d.ang, () => dartShape(0, 0, 0));
-  if (sunk) at(d.x, land(d.x), k, 0, () => {                       // the two drills going into the soil, in a cut view
+  const d = G.dart, k = place().k, sunk = G.head === "drill" && (G.state === "drill" || G.state === "winch" || G.state === "won") ? G.depth : 0, strain = G.state === "winch" ? G.strain : 0;
+  at(d.x + Math.sin(clock * 70) * strain * .03 * k, d.y, k * M, d.ang, () => dartShape(0, 0, 0, G.head));
+  if (G.head === "blade" && (G.state === "set" || G.state === "winch") && G.depth > .1) at(d.x + .16 * k, land(d.x), k * M, 0, () => gem(0, 0, .05 + G.depth * .09, 8, G.patch && G.patch[3] === "sand" ? [200, 165, 105] : [110, 80, 55], 0, .5));
+  if (sunk) at(d.x, land(d.x), k * M, 0, () => {                       // the two drills going into the soil, in a cut view
     const len = .28 * sunk; poly([[-.2, 0], [.2, 0], [.14, -len - .08], [-.14, -len - .08]], "rgba(0,0,0,.35)");
     for (const x of [-.08, .08]) { poly([[x - .018, 0], [x + .018, 0], [x + .006, -len], [x - .006, -len]], "#b9481c"); for (let y = .03; y < len; y += .05) { const s = Math.sin(y * 60 - clock * (G.state === "drill" ? 8 : 0)) * .006; poly([[x - .045, -y + s], [x + .045, -y - .025 + s], [x, -y - .03 + s]], OR); } }
   });
@@ -437,11 +497,14 @@ function beardFace(x, y, r) {
   gem(x + r * .12, y - r * .06, r * .22, 7, [226, 127, 99]);
 }
 function person(w) {
-  const k = place().k, y = land(w.x) + Math.abs(Math.sin(w.jump * 3.14)) * .35 * k, walk = w.curse ? 0 : Math.sin(clock * w.v * 9);
-  at(w.x, y, k * 1.0, 0, () => {
-    cx.scale(w.dir, 1);
+  const k = place().k, won = G.state === "won" || (G.state === "over" && G.won), near = G.state === "fly" && Math.abs(G.dart.x - w.x) < 1.3 * k;
+  const up = w.curse || won || near, y = land(w.x) + Math.abs(Math.sin(w.jump * 3.14)) * .35 * k + (won ? Math.abs(Math.sin(clock * 7)) * .18 * k : 0), walk = up || G.state === "miss" ? 0 : Math.sin(clock * w.v * 9);
+  at(w.x, y, k, 0, () => {
+    cx.scale(w.dir, near ? .84 : 1);                                       // he ducks
+    if (G.state === "miss" && !w.curse) cx.rotate(Math.sin(clock * 9) * .05);   // and laughs at a bad throw
     const leg = (x, s, col) => poly([[x - .07, .36], [x + .07, .36], [x + .075 + s * .06, .0], [x - .055 + s * .06, .0]], col);
-    const arm = (x, up, col, hand) => { const hy = w.curse ? .95 : .42, hx = x * (w.curse ? 1.9 : 1.55) + up; poly([[x - .06, .68], [x + .06, .68], [hx + .045, hy], [hx - .045, hy]], col); gem(hx, hy, .055, 6, hand); };
+    const raise = w.curse || won || near;
+    const arm = (x, swing, col, hand) => { const hy = raise ? .98 : .42, hx = x * (raise ? 1.9 : 1.55) + swing; poly([[x - .06, .68], [x + .06, .68], [hx + .045, hy], [hx - .045, hy]], col); gem(hx, hy, .055, 6, hand); };
     if (w.kind === "astro") {
       leg(-.1, walk, "#b9bdc4"); leg(.1, -walk, "#eceae4"); poly([[-.3, .42], [-.2, .42], [-.2, .8], [-.3, .76]], "#9aa0a6"); gem(0, .53, .25, 10, [236, 234, 228], 0, 1.05);
       poly([[-.02, .56], [.17, .56], [.17, .66], [-.02, .66]], "#9aa0a6"); ["#ff3b30", "#ffd23f", "#3ddc84"].forEach((c, i) => poly([[.0 + i * .055, .59], [.035 + i * .055, .59], [.035 + i * .055, .625], [.0 + i * .055, .625]], c));
@@ -472,20 +535,20 @@ function preview() {
   cx.fillText(over ? "TOO STRONG?" : `${aim.v.toFixed(1)} m/s`, SX(o.x), SY(o.y) - 46);
 }
 function meter() {
-  if (G.state !== "winch") return;
-  const w = Math.min(W * .86, 420), x = (W - w) / 2, y = (H < 500 ? 80 : 92) + Math.max(0, (H - 700) * .06), px = v => x + clamp(v, 0, 1) * w;
+  if (G.state !== "winch" && G.state !== "set") return;
+  const set = G.state === "set", w = Math.min(W * .86, 420), x = (W - w) / 2, y = (H < 500 ? 80 : 92) + Math.max(0, (H - 700) * .06), px = v => x + clamp(v, 0, 1) * w;
   cx.fillStyle = "#000b"; cx.fillRect(x - 8, y - 22, w + 16, 80);
-  cx.font = "700 13px system-ui,sans-serif"; cx.textAlign = "left"; cx.fillStyle = "#f7ead7"; cx.fillText("ROPE PULL", x, y - 7);
-  cx.textAlign = "right"; cx.fillStyle = G.shown > G.top ? "#ff6a50" : G.shown >= G.need ? "#7ee08a" : "#e8c07a"; cx.fillText(G.shown > G.top ? "RIPPING OUT!" : G.shown >= G.need ? "MOVING" : G.sink > .02 ? "DIGGING IN" : "TOO WEAK", x + w, y - 7);
+  cx.font = "700 13px system-ui,sans-serif"; cx.textAlign = "left"; cx.fillStyle = "#f7ead7"; cx.fillText(set ? "DIG IT IN" : "ROPE PULL", x, y - 7);
+  cx.textAlign = "right"; cx.fillStyle = G.shown > G.top ? "#ff6a50" : G.shown >= G.need ? "#7ee08a" : "#e8c07a"; cx.fillText(set ? (G.shown > G.top ? "TOO HARD, IT SKIPS" : G.shown >= G.need ? (G.firm ? "SKATING" : "DIGGING IN") : "PULL A LITTLE") : G.shown > G.top ? "RIPPING OUT!" : G.shown >= G.need ? "MOVING" : G.sink > .02 ? "DIGGING IN" : "TOO WEAK", x + w, y - 7);
   cx.fillStyle = "#6a5230"; cx.fillRect(x, y, w, 18); cx.fillStyle = "#2f8f45"; cx.fillRect(px(G.need), y, px(G.top) - px(G.need), 18); if (G.top < 1) { cx.fillStyle = "#a8321e"; cx.fillRect(px(G.top), y, x + w - px(G.top), 18); }
   poly([[px(G.shown) - 6, y - 5], [px(G.shown) + 6, y - 5], [px(G.shown) + 2, y + 24], [px(G.shown) - 2, y + 24]], "#fff");
-  cx.fillStyle = "#3a2e28"; cx.fillRect(x, y + 28, w, 8); cx.fillStyle = OR; cx.fillRect(x, y + 28, w * clamp(G.pulled / G.L.goal, 0, 1), 8);
+  cx.fillStyle = "#3a2e28"; cx.fillRect(x, y + 28, w, 8); cx.fillStyle = OR; cx.fillRect(x, y + 28, w * clamp(set ? G.depth : G.pulled / G.L.goal, 0, 1), 8);
   cx.fillRect(x, y + 41, w * clamp(G.strain / .85, 0, 1), 4);
-  cx.textAlign = "left"; cx.font = "600 11px system-ui,sans-serif"; cx.fillStyle = "#bfab93"; cx.fillText("way out", x, y + 55); if (G.sink > .02) { cx.textAlign = "right"; cx.fillStyle = "#e8c07a"; cx.fillText(`sunk ${Math.round(G.sink * 100)}%`, x + w, y + 55); }
+  cx.textAlign = "left"; cx.font = "600 11px system-ui,sans-serif"; cx.fillStyle = "#bfab93"; cx.fillText(set ? "blade in" : "way out", x, y + 55); if (G.sink > .02) { cx.textAlign = "right"; cx.fillStyle = "#e8c07a"; cx.fillText(`sunk ${Math.round(G.sink * 100)}%`, x + w, y + 55); }
 }
 function drillRing() {
   if (G.state !== "drill") return;
-  const k = place().k, x = SX(G.dart.x), y = SY(land(G.dart.x) + .12 * k), R = Math.min(W, H) * .13, p = beatPhase();
+  const k = place().k, x = SX(G.dart.x), y = SY(land(G.dart.x) + .12 * k * M), R = Math.min(W, H) * .13, p = beatPhase();
   const r = p <= .8 ? lerp(R * 2.1, R, p / .8) : lerp(R, R * .62, (p - .8) / .2);
   cx.lineWidth = 7; cx.strokeStyle = OR; cx.beginPath(); cx.arc(x, y, R, 0, 7); cx.stroke();
   cx.lineWidth = 4; cx.strokeStyle = Math.abs(p - .8) * G.L.beat < .2 ? "#fff" : "rgba(247,234,215,.55)"; cx.beginPath(); cx.arc(x, y, r, 0, 7); cx.stroke();
@@ -498,7 +561,10 @@ function draw() {
   sky(); ground();
   for (const w of G.who) person(w);
   rope(); rover(); dart();
-  for (const b of G.bits) { cx.fillStyle = b.col; cx.fillRect(SX(b.x), SY(b.y), Math.max(2, b.r * cam.z), Math.max(2, b.r * cam.z)); }
+  for (const b of G.bits) {
+    if (b.spark) { cx.strokeStyle = b.col; cx.lineWidth = 2.5; cx.beginPath(); cx.moveTo(SX(b.x), SY(b.y)); cx.lineTo(SX(b.x - b.vx * .045), SY(b.y - b.vy * .045)); cx.stroke(); }
+    else { cx.fillStyle = b.col; cx.fillRect(SX(b.x), SY(b.y), Math.max(2, b.r * cam.z), Math.max(2, b.r * cam.z)); }
+  }
   preview(); drillRing(); meter();
   if (G.state === "aim" && !G.drag && G.i === 0 && G.throws === 0) {             // show the swipe
     const u = (clock % 1.6) / 1.6, o = origin(), x = SX(o.x) + 20 + u * 90, y = SY(o.y) - 10 - u * 75;
@@ -517,7 +583,7 @@ function press(x, y) {
   if (G.state === "aim") G.drag = { x0: x, y0: y, x, y };
   else if (G.state === "fly") pulse();
   else if (G.state === "drill") drillTap();
-  else if (G.state === "winch") G.holding = true;
+  else if (G.state === "winch" || G.state === "set") G.holding = true;
 }
 function move(x, y) { if (G && G.drag) { G.drag.x = x; G.drag.y = y; } }
 function lift() {
@@ -534,6 +600,7 @@ let key = { a: .75, p: .75 };
 addEventListener("keydown", e => {
   if (!G || !$("menu").hidden || !$("result").hidden) return;
   if (e.target.tagName === "BUTTON" && (e.code === "Space" || e.code === "Enter")) return;
+  if (e.code === "KeyD" || e.code === "KeyB") { if (G.L.heads) pick(e.code === "KeyD" ? "drill" : "blade"); return; }
   if (G.state === "aim" && /^Arrow/.test(e.code)) {                             // arrows aim, space throws
     e.preventDefault(); if (e.code === "ArrowUp") key.a = Math.min(1.4, key.a + .05); if (e.code === "ArrowDown") key.a = Math.max(.14, key.a - .05); if (e.code === "ArrowRight") key.p = Math.min(1, key.p + .04); if (e.code === "ArrowLeft") key.p = Math.max(.1, key.p - .04);
     const len = key.p * Math.min(W, H) * .42; G.drag = { x0: 0, y0: 0, x: Math.cos(key.a) * len, y: -Math.sin(key.a) * len, keys: true }; return;
@@ -548,7 +615,10 @@ addEventListener("blur", () => { if (G) { G.holding = false; G.drag = null; } fi
 function muted() { $("bMute").textContent = save.mute ? "🔇" : "🔊"; $("bMute2").textContent = "Sound: " + (save.mute ? "off" : "on"); if (save.mute) hum(0); }
 $("bMute").onclick = $("bMute2").onclick = () => { save.mute = !save.mute; keep(); muted(); };
 $("bMenu").onclick = $("rMenu").onclick = () => { G = null; menu(); };
-$("bAgain").onclick = $("rAgain").onclick = () => start(G.i);
+$("bAgain").onclick = $("rAgain").onclick = () => start(G.i, G.L.date);
+$("hDrill").onclick = () => pick("drill"); $("hBlade").onclick = () => pick("blade");
+$("bDaily").onclick = () => { audio(); start(-1); };
+$("bCopy").onclick = async () => { const t = $("shareText"); try { await navigator.clipboard.writeText(t.value); } catch (e) { t.select(); document.execCommand("copy"); } $("bCopy").textContent = "Copied"; };
 $("rNext").onclick = () => start(Math.min(G.i + 1, LEVELS.length - 1));
 $("bPlay").onclick = () => { audio(); let i = LEVELS.findIndex((_, j) => !save.best[j]); start(i < 0 ? 0 : i); };
 
@@ -564,7 +634,7 @@ function frame(now) {
 size(); muted(); menu(); requestAnimationFrame(frame);
 
 // for tests only: a page opened with #test can be driven without a clock
-if (location.hash === "#test") window.TEST = { get G() { return G; }, LEVELS, start, fire, step, drillTap, pulse, beatPhase, save, SPEED, hold: h => { G.holding = h; }, aimAt: () => ({ W, H }), draw: () => { camTo(true); draw(); } };
+if (location.hash === "#test") window.TEST = { get G() { return G; }, LEVELS, pick, dailyLevel, today, start, fire, step, drillTap, pulse, beatPhase, save, SPEED, hold: h => { G.holding = h; }, aimAt: () => ({ W, H }), draw: () => { camTo(true); draw(); } };
 })();
 </script>
 </body>

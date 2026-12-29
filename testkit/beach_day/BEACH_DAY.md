@@ -2,7 +2,7 @@
 
 **What does a small anchor hold in dry and in damp sand: a stick, a screw shape, a plate, a dragged blade?** Make them at the house. On the sand about 2 hours, 32 pulls.
 
-**Safe:** an adult is there. **Ask the council or owner and wait for a yes** (no yes: a big box of sand at the house). Never in dunes. Glasses, gloves, closed shoes, hat, water. Stand **beside** the string, never in line, never round a hand, no jerks. Pushed pieces go **5 cm** deep, no more. **Stop at 5 kg**, blade at **3 kg**, and write "5+" or "3+". Before 10 or after 4, never at 35 °C. Fill every hole.
+**Safe:** an adult is there. **Ask the council or owner and wait for a yes** (no yes: a big box of sand at the house). Never in dunes. Glasses, gloves, closed shoes, hat, water. Stand **beside** the string, never in line, never round a hand, no jerks. Pushed pieces go **5 cm** deep, no more. **Stop every pull at 3 kg** and write "3+". Before 10 or after 4, never at 35 °C. Fill every hole.
 
 **Take:** string 3 m (**not nylon, not stretchy**) · tape · card · ruler · 3 thumb-thick sticks, 1 of 35 cm · jam jar lid · pointed garden trowel (ask first, do not bend) · cork or 4 cm block · 6 one-dollar coins · big bucket (10 L) · 4 bottles · 5 L water · cup · carry bag · shoe box · paper, pen, phone · a scale if there is one.
 
@@ -51,7 +51,9 @@ Most: ______ Least: ______ Damp holds ____ times dry. **Photograph it.**
 | C plate | | | | | |
 | D blade | | | | | |
 
-**Middle** = the middle two, added, halved. D dives (yes/no) dry __ __ __ __ damp __ __ __ __
+**Middle** = the middle two, added, halved.
+
+**D, each pull:** sits at the start (**U** upright, **S** side, **B** back) / dives (y or n). Write like "U y". dry: \_\_\_ \_\_\_ \_\_\_ \_\_\_ damp: \_\_\_ \_\_\_ \_\_\_ \_\_\_
 
 **Stuck rover, if time:** shoe box with a bag of sand, 2 cm down. Drag it: ___ kg. Then a stick through two holes in the box, string tied to it: **turn the stick**. Does the box pull itself to your best anchor? yes / no
 

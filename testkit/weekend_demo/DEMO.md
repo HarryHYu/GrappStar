@@ -3,7 +3,7 @@
 **Can a stuck cart wind itself out, and on which anchor? Does our printed blade D dive, or only ride?**
 **Status: drawn and calculated. Nothing here has been printed or tested yet.**
 
-**Before you start** ([small tests card](../../docs/safety/SMALL_TESTS_CARD.md)). An adult is there for every pull. Beach (above the water line, never dunes): **ask the council or owner first and wait for a yes.** Not in a garden: the anchors go deeper than 5 cm. Glasses, gloves, closed shoes. Stand **beside** the cord, never in line, never the cord round a hand, no jerks. Before 10 or after 4, never at 35 °C or more. **Stop every pull at 3 kg.** Fill your holes.
+**Before you start** ([small tests card](../../docs/safety/SMALL_TESTS_CARD.md)). An adult is there for every pull. Beach (above the water line, never dunes): **ask the council or owner first and wait for a yes.** Not in a garden: the anchors go deeper than 5 cm. Glasses, gloves, closed shoes. Stand **beside** the cord, never in line, never the cord round a hand, no jerks. Before 10 or after 4, never at 35 °C or more. **Stop every pull, the winch too, at 3 kg.** Fill your holes.
 
 ## On the day (beach, one afternoon)
 
@@ -29,12 +29,13 @@
 
 ### Does D dive? 20 drags of 60 cm
 
-**Dives** = the blade goes right under. Cord slack first, then look; measure how deep the point is. At 3 kg stop and write "3+". Then try 22° if there is time.
+**Sits** = how D lies when the pull begins: **U** upright, **S** side, **B** back. **Dives** = the blade goes right under. Cord slack first, then look; measure how deep the point is. At 3 kg stop and write "3+". Then try 22° if there is time.
 
 **30°**
 
 |  | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15 | 16 | 17 | 18 | 19 | 20 |
 |:--|--|--|--|--|--|--|--|--|--|--|--|--|--|--|--|--|--|--|--|--|
+| sits U/S/B |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | dives? |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | cm deep |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | best kg |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
@@ -43,6 +44,7 @@
 
 |  | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15 | 16 | 17 | 18 | 19 | 20 |
 |:--|--|--|--|--|--|--|--|--|--|--|--|--|--|--|--|--|--|--|--|--|
+| sits U/S/B |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | dives? |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | cm deep |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | best kg |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |

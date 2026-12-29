@@ -3,7 +3,8 @@ Only sums. The rover's weight and its middle of weight come from check.json (wei
 import os, json, math, itertools
 HERE = os.path.dirname(os.path.abspath(__file__))
 C = json.load(open(os.path.join(HERE, "check.json")))
-W, AXLE, FRONT = 65.0, 17.5, 44.0                     # rover g; axle height; front axle x
+W = float(round(json.load(open(os.path.join(HERE, "slices.json")))["school_rover"]["grams"], -1))   # rover g, about: it changes with the printer
+AXLE, FRONT = 17.5, 44.0                              # axle height; front axle x
 D = FRONT - C["centre_of_mass"][0]                    # the weight sits this far behind the front axle
 HIGH, LOW = (52.0, 97.0), (57.0, 27.0)                # where the thread leaves (x, height)
 COIN, CUP = 5.0, 6.0
@@ -18,6 +19,9 @@ def tip(start, edge_ahead, end_h, pivot_h=AXLE, w=W, d=D):
 out = []
 def say(t): out.append(t); print(t)
 say(f"weight {W:.0f} g, {D:.0f} mm behind the front axle")
+for w in (55, 65, 70, 75, 85):
+    h, l = tip(HIGH, 150, 0, w=w), tip(LOW, 150, 0, w=w)
+    say(f"rover {w} g: high {h:.0f} g = {math.ceil((h - CUP) / COIN)} coins, low {l:.0f} g = {math.ceil((l - CUP) / COIN)} coins")
 say(f"set up as written (edge 15 cm ahead of the nose): high {tip(HIGH, 150, 0):.0f} g, low {tip(LOW, 150, 0):.0f} g")
 for name, start in (("high", HIGH), ("low", LOW)):
     v = [tip(start, e, h, w=W * m, d=D + dd) for e, h, m, dd in itertools.product((80, 150, 300), (-20, 0, 15), (0.9, 1.1), (-5, 5))]

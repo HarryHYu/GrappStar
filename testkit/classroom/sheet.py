@@ -148,10 +148,10 @@ def teacher():
               "All three go equally deep, so here the face that meets the salt decides: the plate wins."):
         text(t)
     y[0] -= 3; text("Lesson 2: HIGH line first, then LOW line (the same order on every page)", 10.5, True, 14)
-    for t in ("High first because it needs about 5 coins: a quick success that teaches the paper strip. Low needs about 30.",
-              "High line: the back lifts at about 30 g, before the anchor (85 g) gives way. Low line: the anchor gives way",
-              "first; the back would need about 190 g. Why: the rover (about 65 g, its weight 35 mm behind the front axle)",
-              "turns about that axle. The high line passes 75 mm from it, the low line about 1 cm: a much shorter lever."):
+    for t in ("High first because it needs about 6 coins: a quick success that teaches the paper strip. Low needs more than 30.",
+              "Weigh your rover: at 70 g the back lifts at about 33 g on the high line and 205 g on the low line (other weights:",
+              "lesson_45, page 2). The anchor (85 g) comes between. Why: the rover's weight, 34 mm behind the front axle, holds it",
+              "down; it turns about that axle. The high line passes 72 mm from it, the low line 12 mm: a much shorter lever."):
         text(t)
     y[0] -= 3; text("Lesson 3, the contest", 10.5, True, 14)
     text("Its answers are on contest_teacher.pdf only. Say nothing about shapes or depth before the groups have drawn.")
@@ -176,15 +176,29 @@ def start_here():
     for t in ("About 15 kg of table salt (or rice) and 8 boxes about 20 x 12 cm and 10 cm deep, each filled 6 cm. 1 spare box. 8 trays.",
               "8 spoons, 8 rulers, 8 paper cups and 8 spare, 8 bottles of water, tape, toothpicks, 8 threads of 1 m cut beforehand.",
               "At least 2 kitchen scales: one for four groups. Lesson 2 also: 250 coins or washers of one kind, 16 matchboxes.",
-              "Lesson 3: cereal card, 8 glue sticks, scissors."):
+              "Lesson 3: cereal card, 8 glue sticks, scissors. In the cupboard in case a printer fails: 8 flat cereal boxes, 16 pencils."):
         y = flow(c, y, "-  " + t, after=3)
     y = flow(c, y - 4, "A week before", 12, True, after=3)
-    for t in ("Print 8 sets: plate_draft_all.3mf takes about 3 1/2 hours a set, about 28 printer hours in all. No printer: lesson_45 page 3.",
+    for t in ("Print 8 sets: plate_draft_all.3mf takes about 3 h 26 a set: 27 printer hours for 8, 103 for 30 (slicer estimate). No printer: lesson_45 page 3.",
               "The evening before lesson 1 or 2: put the rovers together (how_it_goes_together), about 40 minutes for eight.",
               "draw_your_own_card is an extra for those who want to print their own anchor. It is not the contest."):
         y = flow(c, y, "-  " + t, after=3)
     y = flow(c, y - 4, "In every lesson", 12, True, after=3)
     y = flow(c, y, "Water and salt stay apart: the cup hangs below the table edge over a bowl. Wet salt clumps: swap in the spare box.", after=3)
+    assert y > M, y; c.showPage()
+    y = flow(c, H - M - 16, "The morning two printers are dead", 16, True, after=4)
+    y = flow(c, y, "Played through on paper, not in a class. Count the complete printed sets (rover and three anchors).", after=8)
+    y = flow(c, y, "Lesson 1 (needs printed anchors)", 12, True, after=3)
+    for t in ("6 or 7 sets: groups share a set and take turns, each with its own salt box. A sharing group does 2 tries, not 3.",
+              "5 sets or fewer: teach lesson 3, the contest, today. It is all card. Keep lesson 1 for another day."):
+        y = flow(c, y, "-  " + t, after=3)
+    y = flow(c, y - 4, "Lesson 2 (needs rovers)", 12, True, after=3)
+    for t in ("Groups with a printed rover use it. The others build the card rover: lesson_45 page 3; copy page 4, one sheet for two groups.",
+              "Each building group: a cereal box, glue stick, scissors, 2 pencils, drawing pin, tape.",
+              "0 - 5 guess.   5 - 25 card groups build, printed groups measure their anchor.   25 - 37 everybody: HIGH, then LOW, 2 tries.",
+              "37 - 45 class table, why, tidy. A card group copies the anchor number from a printed group.",
+              "Card and printed rovers lift at different numbers of coins. Compare high with low inside one rover, never across."):
+        y = flow(c, y, "-  " + t, after=3)
     assert y > M, y; c.showPage(); c.save()
 
 def flow(c, y, t, size=10, bold=False, x=M, width=W - 2 * M, lead=1.28, after=2):
@@ -224,23 +238,27 @@ def lesson():
     assert y > M, y; c.showPage()
     y = flow(c, H - M - 16, "Before the lesson, about an hour", 14, True, after=4)
     for t in ("Put each rover together (how_it_goes_together.pdf). Lift its back with a finger: it must rock freely on the wheels and fall back. If it sticks, the low line will lift it far too early.",
-              "Kitchen scale: weigh 10 coins (we count with 5 g each) and one paper cup (about 6 g). Washers or nuts do as well. Each group needs 30. Weigh one rover: about 65 g.",
+              "Kitchen scale: weigh 10 coins (we count with 5 g each) and one paper cup (about 6 g). Washers or nuts do as well. Each group needs 30.",
+              "Weigh your rover (it depends on the printer), then expect this many coins: see the table below.",
               "Per group: rover, flat plate anchor, 1 m thread cut in two, cup, 30 coins, 2 matchboxes, tape, a strip of paper, a box with 6 cm of table salt or rice (no dry sand indoors).",
-              "Do the three measurements once yourself. Expect about: high 5 coins, low more than 30, anchor 15."):
+              "Do the three measurements once yourself. Anchor: about 16 coins."):
         y = flow(c, y, "-  " + t, after=4)
+    y = boxes(c, y - 2, [("your rover weighs", "55 g", "65 g", "70 g", "75 g", "85 g"), ("HIGH line lifts it at", "4 coins", "5 coins", "6 coins", "6 coins", "7 coins"),
+                         ("LOW line lifts it at", "31 coins", "more than 30", "more than 30", "more than 30", "more than 30")], [130, 77, 77, 77, 77, 77], 9, 15)
+    y = flow(c, y - 2, "Coins of 5 g, cup of 6 g. Other coins: grams = rover weight x 0.47 (high) or x 2.9 (low); coins = (grams - cup) / one coin.", 9, after=6)
     y = flow(c, y - 6, "The two mistakes every group will make", 14, True, after=4)
     for t in ("The rover rolls instead of tipping: the matchboxes do not touch the front wheels, or slide. Tape them down. Ask: 'what stops your wheels?'",
               "The anchor number jumps: the salt was not stirred, levelled and tapped, or the plate is not at the third ring. Ask: 'what did you keep the same?'"):
         y = flow(c, y, "-  " + t, after=4)
     y = flow(c, y - 6, "Why, with numbers", 14, True, after=4)
-    for t in ("Turning effect = pull x distance of the thread from the front axle. The rover's weight holds its back down: 65 g x 3.4 cm = 221.",
-              "High line: 221 / 7.2 cm = about 30 g. Low line: 221 / 1.2 cm = about 190 g. The anchor holds about 85 g: more than 30, less than 190. So with the high line the back lifts first, and with the low line the anchor gives way first.",
+    for t in ("Turning effect = pull x distance of the thread from the front axle. The rover's weight holds its back down: for a 70 g rover 70 x 3.4 cm = 238.",
+              "High line: 238 / 7.2 cm = about 33 g. Low line: 238 / 1.16 cm = about 205 g. The anchor holds about 85 g: more than 33, less than 205. So with the high line the back lifts first, and with the low line the anchor gives way first.",
               "Our paper on self-rescue says the same for a 5 to 10 kg rover: the rope should leave no higher than about a third of the distance between the axles. Here that is 2.8 cm, and the low bar is at 2.7 cm. The paper is calculated, not measured."):
         y = flow(c, y, t, after=5)
     y = flow(c, y - 6, "The clever question, answered", 14, True, after=4)
-    y = flow(c, y, "For a level thread both happen at once when A x (h - 1.8 cm) = 65 g x 3.4 cm; 1.8 cm is the height of the axle. So h = 1.8 + 221 / A. For A = 85 g: h = 4.4 cm. A stronger anchor needs a LOWER thread. Students check with their own A; 'it depends on the anchor' is already a good answer.", after=5)
+    y = flow(c, y, "For a level thread both happen at once when A x (h - 1.8 cm) = W x 3.4 cm; W is the rover's weight, 1.8 cm the height of the axle. So h = 1.8 + 3.4 x W / A. For W = 70 g and A = 85 g: h = 4.5 cm. A stronger anchor needs a LOWER thread. Students check with their own A; 'it depends on the anchor' is already a good answer.", after=5)
     y = flow(c, y - 6, "If the class numbers are different", 14, True, after=4)
-    y = flow(c, y, "By our sums a sloppy group still reads 20 to 50 g high and 115 g or more low: at least twice as much. The anchor may well be half or double. If an anchor holds less than 50 g, push it one ring deeper.", after=5)
+    y = flow(c, y, "By our sums a sloppy group with a 70 g rover still reads 25 to 55 g high and 125 g or more low: at least twice as much. The anchor may well be half or double. If an anchor holds less than 50 g, push it one ring deeper.", after=5)
     y = flow(c, y - 6, "Where it sits in the NSW Science 7-10 Syllabus (2023), taught from 2026", 14, True, after=4)
     for t in ("Stage 5 outcomes it touches: SC5-WS-04 'follows a planned procedure to undertake safe, ethical, valid and reliable investigations'; SC5-WS-06 'analyses data from investigations to identify trends, patterns and relationships, and draws conclusions'.",
               "The levers are in STAGE 4, not Stage 5: SC4-FOR-01 'describes the effects of forces in everyday contexts', and the content 'Investigate how simple machines, such as levers and pulleys, are used to change the magnitude of force needed when performing a task'.",
@@ -283,7 +301,7 @@ def student():
     y = flow(c, y - 4, "4.  Why? Use the word lever.", 12, True, after=14)
     for _ in range(3): c.line(M, y, W - M, y); y -= 22
     y = flow(c, y - 4, "5.  For the clever ones: where is the turning point?", 12, True, after=5)
-    y = flow(c, y, "How high may the thread leave the rover so that the back lifts just when your anchor gives way? Rover: 65 g, its weight 3.4 cm behind the front axle, the axle 1.8 cm over the table. Thread level.", 11, after=14)
+    y = flow(c, y, "How high may the thread leave the rover so that the back lifts just when your anchor gives way? Rover: ______ g (weigh it), its weight 3.4 cm behind the front axle, the axle 1.8 cm over the table. Thread level.", 11, after=14)
     for _ in range(3): c.line(M, y, W - M, y); y -= 22
     assert y > M - 22, y; c.showPage(); c.save()
 
@@ -354,6 +372,11 @@ def contest_teacher():
     y = flow(c, y, "'A rover can carry only 100 g of anchor. Where would you put the metal, and what would you want to know about the ground first?'", 9.5, after=6)
     y = flow(c, y, "Be honest with them", 11, True, after=3)
     y = flow(c, y, "Hands move a score by about 0.2. In our simulation the truly best of six wins only about half of the contests, and the winner is within a tenth of the best in about three of four. So a close result is a draw, and 'how sure are we?' is part of the lesson.", 9.5, after=6)
-    assert y > H / 2 - 40, y; c.showPage(); c.save()
+    y = flow(c, y, "The class table on a phone", 11, True, after=3)
+    y = flow(c, y, "After the pulls, each group opens results.html, types its group number, anchor, weight and ten pulls, and copies the text to you. Paste the texts into the second box for the class table and a chart to print; it needs no internet.", 9.5, after=10)
+    c.rect(M, y - 52, 330, 56); put(c, M + 8, y - 12, "OUR CLASS TABLE (cut out, one a group)", 10, True, 310)
+    put(c, M + 8, y - 27, "Open the file the teacher sent: results.html", 10, False, 310)
+    put(c, M + 8, y - 42, "In the project: testkit/classroom/results.html", 10, False, 310)
+    assert y - 52 > 40, y; c.showPage(); c.save()
 
 if __name__ == "__main__": table_sheet(); together(); card(); teacher(); lesson(); student(); contest(); contest_teacher(); start_here()

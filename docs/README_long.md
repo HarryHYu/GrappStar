@@ -199,11 +199,11 @@ On Windows type `py` instead of `python3`, use the program Git Bash, and `. .ven
 |---|---|---|
 | Program of the launcher | `sh firmware/base/test/run_tests.sh` | about 3 minutes |
 | Program of the dart | `sh firmware/dart/test/run_tests.sh` | a few minutes |
-| Program of the rover's computer | `cd jetson && python3 -m pytest -q` | about 15 minutes |
+| Program of the rover's computer | `cd jetson && python3 -m pytest -q` | 30 to 40 minutes |
 | Whole missions, all three programs together | `sh systest/batch.sh 2` | about 40 minutes |
 | All of these and the drawing tools | `scripts/check_all.sh` | about 75 minutes |
 
-The small copy from START_HERE (280 MB) was tried with the upper two rows and with the simulator; the last row needs the whole repository. They need Linux or a Mac with Python 3 and a C++ compiler (g++), and take longer on a busy computer. On 24 December 23 of 23 simulated missions passed, with launcher 3.0.8 and dart 5.0 ([table](../systest/results/COMPARED.md)). New program: `python3 systest/again.py`. A passed test shows that the programs do what
+The small copy from START_HERE (`scripts/get.sh`, 800 MB) was tried with the upper two rows and with the simulator; the last row needs the whole repository. They need Linux or a Mac with Python 3 and a C++ compiler (g++), and take longer on a busy computer. On 24 December 23 of 23 simulated missions passed, with launcher 3.0.8 and dart 5.0 ([table](../systest/results/COMPARED.md)). New program: `python3 systest/again.py`. A passed test shows that the programs do what
 their tests ask. It does not show that the machine works.
 
 The drawings are programs too. `kedge/run_all37.sh` makes the dart again (about 65 minutes, up to 11 GB of memory), `bash base/run_all.sh d51` the launcher (about an hour). Both need the

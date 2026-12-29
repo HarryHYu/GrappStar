@@ -83,9 +83,72 @@ sub("Do not count on an alarm to leave you time to think.", "Do not count on an 
 sub('<h2>Sources</h2>', '<h2>Who did what</h2>\n<p>An AI tool did the search for recordings, wrote the programs and wrote the first draft and this one. The repairs of this draft answer comments of readers. A person still has to check the numbers and the sources before it is handed in.</p>\n<h2>Sources</h2>')
 sub("<li>This project: docs/next_version/who_gets_stuck/point_of_no_return and jetson_smart/HOW_LONG_SPIN.md.</li></ol>",
     "<li>This project: docs/next_version/who_gets_stuck/point_of_no_return and jetson_smart/HOW_LONG_SPIN.md.</li>\n<li>A. P. Lines, J. Elliott, L. E. Ray, \"Incipient immobilization detection for lightweight rovers operating in deformable terrain\", J. Autonomous Vehicles and Systems 2(3), 031001, 2022. doi.org/10.1115/1.4056408.</li></ol>")
-sub("<i>node make.js</i> makes this PDF.", "<i>node make.js</i> makes this PDF. For this draft: <i>v2/study2.py</i>, <i>v2/curve.py</i> (Figure 3), <i>v2/blind.py</i>, <i>v2/paper2.py</i>, <i>v2/make.js</i>.")
+sub("<i>node make.js</i> makes this PDF.", "<i>node make.js</i> makes this PDF. For this draft: <i>v2/study2.py</i>, <i>v2/curve.py</i> (Figure 3), <i>v2/blind.py</i>, <i>v2/check3.py</i>, <i>v2/check3b.py</i>, <i>v2/paper2.py</i>, <i>v2/make.js</i>.")
 
-fill = dict(N=len(b), UNDER2=int((b < 2).sum()), UNDER1=int((b < 1).sum()), MED=f"{np.median(b):.1f}", MARGINS=mt, RULES=P.rules_table(R), PULLING=P.pulling_table(R), EVENTS=events,
+
+K = json.load(open(os.path.join(HERE, "check3.json")))
+L = json.load(open(os.path.join(HERE, "check3b.json")))
+one = K["one at a time"]
+shares = [100 * x["in_time"] / x["events"] for x in one.values()]
+meds = [x["median_from_half"] for x in one.values()]
+ok05 = [e["mark"] for e in L["events"] if e["lead"] is not None and e["lead"] >= .5]
+ok10 = [e["mark"] for e in L["events"] if e["lead"] is not None and e["lead"] >= 1.0]
+
+
+def definitions_table():
+    s = ["<table><tr><th>What was changed (one thing at a time)</th><th class=n>Events</th><th class=n>In time</th><th class=n>Half lost to nearly standing, middle</th></tr>"]
+    for label, x in [("nothing: the plan", K["plan"])] + list(one.items()):
+        s.append(f'<tr><td>{label}</td><td class=n>{x["events"]}</td><td class=n>{x["in_time"]}</td><td class=n>{x["median_from_half"]:.2f} s</td></tr>')
+    return "".join(s) + "</table>"
+
+
+def moments_table():
+    s = ["<table><tr><th>Event</th>" + "".join(f"<th class=n>{e['mark']}</th>" for e in L["events"]) + "</tr>"]
+    for label, f in (("call before nearly standing, s", lambda e: "" if e["lead"] is None else e["lead"]), ("our moment is late by, s", lambda e: "" if e["clock_late"] is None else e["clock_late"])):
+        s.append(f"<tr><td>{label}</td>" + "".join(f"<td class=n>{f(e)}</td>" for e in L["events"]) + "</tr>")
+    return "".join(s) + "</table>"
+
+
+# "also older" as its own column of Table 4
+rules = P.rules_table(R)
+parts = rules.replace("<th class=n>Missed</th>", "<th class=n>Missed</th><th class=n>of these: also older</th>").split("</tr>")
+older = [L["older"][label][k] for label in R["rules"] for k, _ in P.SETS]
+for i, n in enumerate(older):
+    row = parts[i + 1]
+    cells = row.split("<td class=n>")                 # in time, late, missed, false with slip, ...
+    cells.insert(4, f"{n}</td>")
+    parts[i + 1] = "<td class=n>".join(cells)
+rules = "</tr>".join(parts)
+
+t3 = one and L["events"][2]
+o = L["other_calls"]
+lim = K["limit 0.3"]
+a = T.index('<div class="abs">')
+b_ = T.index("<h2>1.")
+T = T[:a] + (f'<div class="abs"><b>In short: a simple alarm gives about one second.</b> Of {len(b)} moments in two public recordings where a robot nearly stood with turning wheels, <b>8 are a robot on tracks in winter</b>, 3 the same robot on tyres and 1 a six-wheeled rover pulling a rope. '
+             f'From "half of the way lost" to nearly standing took {np.median(b):.1f} s in the middle ({min(meds):.1f} to {max(meds):.1f} s when one definition is changed). How often a call came at least 1 s ahead is <b>not</b> a firm number: '
+             f'{w1["in_time"]} of {w1["events"]} with the plan\'s definitions, between {min(shares):.0f} and {max(shares):.0f} % with other fair ones, {w3["in_time"]} of {w3["events"]} with a look-back of 0.3 s at about twice the other calls. '
+             f'The idea is not new [8]. Motor current was logged too slowly to be judged. No rule can be called the best.</div>\n\n') + T[b_:]
+
+sub(f'With 0.5 s instead, {N["need"]["0.5"]["in_time"]} of 12 calls of "half lost" count as in time, with 2 s only {N["need"]["2.0"]["in_time"]}.',
+    f'Timed by the speed around each moment, which no alarm can know, only {len(ok05)} of 12 calls came even 0.5 s before the robot nearly stood (part 4c).')
+sub("<b>Standstill</b> is the first of those moments.", "<b>Standstill</b> is the first of those moments; read it as <b>nearly standing (85 % lost)</b>. It is not always a dig-in.")
+
+new = (f'<h2>4c. Looked at afterwards, not in the plan</h2>\n<p>A reader recomputed the results from the raw recordings and asked for these. Each was checked again here (<i>v2/check3.py</i>, <i>check3b.py</i>).</p>\n'
+       f'<p class="cap"><b>Table 7.</b> "Half lost, 50 %" with other fair definitions. With all of them changed together ({K["all together"]["cases"]} combinations) the share in time runs from {K["all together"]["share_lo"]:.0f} to {K["all together"]["share_hi"]:.0f} %, on anything from {K["all together"]["events_lo"]} to {K["all together"]["events_hi"]} events.</p>\n'
+       f'{definitions_table()}\n'
+       f'<p><b>Two events are weak.</b> T3 was no dig-in: the robot was under 0.1 m/s for {L["events"][2]["under_01_s"]} s, then came free with turning wheels and drove {L["events"][2]["way_after_m"]:.0f} m. In C2 it crept on at about 0.2 m/s for some 3 s. Without T3, "half lost" was in time in 4 of 11.</p>\n'
+       f'<p><b>Our moment is late.</b> A 1 s window that looks only backwards notes the stop after it happened. With the speed from 0.25 s before to 0.25 s after each moment:</p>\n'
+       f'<p class="cap"><b>Table 8.</b> Seconds from the "half lost" call of the plan to nearly standing, timed this way (C2: the call that counted as missed). At least 0.5 s ahead: {len(ok05)} of 12; at least 1 s: {len(ok10)} of 12.</p>\n{moments_table()}\n'
+       f'<p><b>"Other calls" are not all false.</b> Of {o["all"]} calls of "half lost" away from any event, within 3 s the robot nearly stood (under 0.1 m/s for half a second) after {o["nearly_stood"]}, the driver stopped the wheels after {o["driver_stopped"]} more, and neither happened after {o["neither"]}.</p>\n'
+       f'<p><b>A lower limit.</b> "More than 0.3 lost" in place of 0.5 is in time in {lim["in_time"]} of {lim["events"]}, with {lim["other"]} other calls in place of {K["plan"]["other"]}.</p>\n'
+       f'<p><b>This study cannot judge motor current:</b> it was recorded once a second.</p>\n')
+sub("<p><b>One blind run.</b>", new + "<p><b>One blind run.</b>")
+sub("that with a 1 s look-back warning times of about a second occur often, mostly on a tracked robot in snow,", "that a simple alarm gives about a second, mostly seen on a tracked robot in snow,")
+
+sub("and that a current threshold alone cries on ordinary drives.", "and that a current threshold on this once-a-second log called often on ordinary drives, which says little about a faster one.")
+
+fill = dict(N=len(b), UNDER2=int((b < 2).sum()), UNDER1=int((b < 1).sum()), MED=f"{np.median(b):.1f}", MARGINS=mt, RULES=rules, PULLING=P.pulling_table(R), EVENTS=events,
             HS_T=half["tune"]["false_slip"], HS_C=half["count"]["false_slip"], RUNS_T=R["sets"]["tune"]["runs"], RUNS_C=R["sets"]["count"]["runs"], MIN_T=R["sets"]["tune"]["minutes"], MIN_C=R["sets"]["count"]["minutes"],
             RADIUS=R["artemis_radius_m"], NORTK=R["artemis_left_out"].get("no RTK position", 0), PULLS=R["sets"]["artemis"]["runs"], STRAIGHT=R["sets"]["artemis_straight"]["runs"])
 for k, v in fill.items():

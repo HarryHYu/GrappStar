@@ -140,7 +140,8 @@ def claims(F):
         return [f"slides in {a} of 100 dry sands with an edge of 0.5 mm and in {b} with the new one"]
 
     def wedge():
-        q = [float(x) for x in F.find("kedge/soil/dart_hold.py.printed", r"wedge   drill friction 18\.8 deg:([^\n]*)").split()][:4]; return [f"it gives {min(q):.0f} to {max(q):.0f} N"]
+        p = F.text("kedge/soil/dart_hold.py.printed").split("own loam")[1].split("dart + wedge")[0]          # all three drill frictions, 0 to 10 degrees nose up
+        q = [float(x) for row in re.findall(r"wedge   drill friction[^:]*:([^\n]*)", p) for x in row.split()[:4]]; return [f"it gives {min(q):.0f} to {max(q):.0f} N"]
 
     def shallow():
         q = [int(re.search(rf"^\s+{k}\s+point, 3 kg rover\s*:\s+(\d+) \(", F.text(W + "which_way/places.txt").split("settled garden soil")[1], re.M)[1]) for k in ("short", "long")]

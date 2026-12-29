@@ -4,6 +4,7 @@
 
 | You are | Open this one file |
 |---|---|
+| new to the project | [one hour that counts](NEW_TEAMMATE.md) |
 | a judge | [the short report](report/short/SHORT_REPORT.md), 8 minutes |
 | a robot or soil researcher | [the full report](report/GrappStar_Report.md), with sources and sums |
 | a parent | [is it dangerous?](safety/FOR_A_PARENT.md), 4 minutes |

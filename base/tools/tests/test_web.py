@@ -5,6 +5,7 @@ import json
 import math
 import os
 import re
+import subprocess
 
 import numpy as np
 import pytest
@@ -19,8 +20,20 @@ HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 EM = "—"
 
 
+def _browser():
+    """can Node open a browser here? The tests that need one are skipped where it can not."""
+    try: return subprocess.run(["node", "-e", "require('playwright').chromium.launch().then(b=>b.close())"], capture_output=True, timeout=90, env=render._node_env()).returncode == 0
+    except (OSError, subprocess.SubprocessError): return False
+
+
+NO_BROWSER = "can not run here: needs Node with Playwright and its browser"
+BROWSER = _browser()
+needs_browser = pytest.mark.skipif(not BROWSER, reason=NO_BROWSER)
+
+
 @pytest.fixture(scope="module")
 def out(tmp_path_factory):
+    if not BROWSER: pytest.skip(NO_BROWSER)
     d = str(tmp_path_factory.mktemp("web"))
     assert render.main([d, "--only", "demo"]) == 0
     sim.build(d, ["demo"], dt=0.1)
@@ -138,6 +151,7 @@ def _expected(asm, states, s):
     return {n: JW.get(p.joint, np.eye(4)) @ p.place for n, p in asm.parts.items()}, v
 
 
+@needs_browser
 def test_synthetic_pose_accuracy(syn):
     """Nested chain and a joint turning > 180 deg per sample: the page matches Assembly.world at the samples and the
     joint-value interpolation between them (no wrong-way motion, nested joints stay on their pivots)."""
@@ -166,6 +180,7 @@ def test_synthetic_pose_accuracy(syn):
     assert worst < 0.01, worst
 
 
+@needs_browser
 def test_synthetic_tether(syn):
     asm, states = syn["asm"], syn["states"]
     L = syn["data"]["tracks"]["line"]
@@ -196,6 +211,7 @@ def test_track_box_and_hull(syn):
     assert np.abs(np.array(D["box_track"]) - [lo, hi]).max() < 0.05
 
 
+@needs_browser
 def test_size_limits(syn, tmp_path, monkeypatch):
     """Large data moves to web/*_ext_*.json with single arrays split across files; the page reassembles it; pages or
     files over the limits fail with a clear message."""

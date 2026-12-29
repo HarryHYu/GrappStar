@@ -4,7 +4,7 @@
 
 **Today: open [`docs/student`](../student) and print `0_THE_THIN_FOLDER.pdf`, 12 pages. Page 1 says what comes today. Want to know more? Folder `1_NOW_the_first_three_days`. This page is for looking things up.**
 
-**Get the files, one line.** On the Mac, in the Terminal (about 280 MB, 2 minutes on a line of 20 Mbit per second):
+**Get the files, one line.** On the Mac, in the Terminal (about 800 MB on the disk, 300 MB of it over the line, 2 minutes on a line of 20 Mbit per second):
 
 ```
 curl -fsSL https://raw.githubusercontent.com/HarryHYu/GrappStar/dart-v1/scripts/get.sh | bash -s mac

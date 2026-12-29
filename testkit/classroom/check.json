@@ -1,0 +1,111 @@
+{
+ "parts": {
+  "side_wheel_side": {
+   "closed": true,
+   "bodies": 1,
+   "size_mm": [
+    120.0,
+    86.0,
+    40.1
+   ],
+   "longest_mm": 120.0,
+   "overhang_mm2": 0.0
+  },
+  "side_pawl_side": {
+   "closed": true,
+   "bodies": 1,
+   "size_mm": [
+    120.0,
+    86.0,
+    4.5
+   ],
+   "longest_mm": 120.0,
+   "overhang_mm2": 17.1
+  },
+  "wheels_rear": {
+   "closed": true,
+   "bodies": 1,
+   "size_mm": [
+    28.0,
+    28.0,
+    70.2
+   ],
+   "longest_mm": 70.2,
+   "overhang_mm2": 92.1
+  },
+  "wheels_front": {
+   "closed": true,
+   "bodies": 1,
+   "size_mm": [
+    28.0,
+    28.0,
+    70.2
+   ],
+   "longest_mm": 70.2,
+   "overhang_mm2": 92.1
+  },
+  "winch": {
+   "closed": true,
+   "bodies": 1,
+   "size_mm": [
+    31.3,
+    31.3,
+    52.0
+   ],
+   "longest_mm": 52.0,
+   "overhang_mm2": 76.4
+  },
+  "pawl": {
+   "closed": true,
+   "bodies": 1,
+   "size_mm": [
+    46.5,
+    9.8,
+    4.0
+   ],
+   "longest_mm": 46.5,
+   "overhang_mm2": 0.0
+  },
+  "anchor_peg": {
+   "closed": true,
+   "bodies": 1,
+   "size_mm": [
+    22.0,
+    22.0,
+    87.0
+   ],
+   "longest_mm": 87.0,
+   "overhang_mm2": 128.5
+  },
+  "anchor_screw": {
+   "closed": true,
+   "bodies": 1,
+   "size_mm": [
+    22.0,
+    22.0,
+    87.0
+   ],
+   "longest_mm": 87.0,
+   "overhang_mm2": 420.2
+  },
+  "anchor_plate": {
+   "closed": true,
+   "bodies": 1,
+   "size_mm": [
+    28.0,
+    88.0,
+    8.0
+   ],
+   "longest_mm": 88.0,
+   "overhang_mm2": 0.0
+  }
+ },
+ "overlaps": {},
+ "all_loose_parts_over_45mm": true,
+ "pawl_weight_on_the_nose_side_mm": 4.7,
+ "centre_of_mass": [
+  6.2,
+  -1.4,
+  26.9
+ ]
+}

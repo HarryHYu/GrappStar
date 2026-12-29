@@ -1,0 +1,17 @@
+{
+ "slicer": "PrusaSlicer-2.7.2+UNKNOWN based on Slic3r (with GUI support)",
+ "plate_1_rover.3mf": {
+  "time": "3h 12m 22s",
+  "grams": 57.22,
+  "layers": 351,
+  "support": false,
+  "slicer_said": []
+ },
+ "plate_2_anchors.3mf": {
+  "time": "1h 25m 25s",
+  "grams": 21.46,
+  "layers": 435,
+  "support": false,
+  "slicer_said": []
+ }
+}

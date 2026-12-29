@@ -25,3 +25,10 @@ The published formula is for a wheel that rolls steadily at one depth. A critica
 ## 4. What would change the claim
 
 If with rules 2 or 3 in any set the best height is not the lowest or second lowest, or the line at 55 cm saves more than at 18 cm, the paper must say that the main result does not stand.
+
+---
+
+**Added after the first run, 05:40 UTC.** The main chat told us where 1.3 and 1.8 come from: a critical reader's own simple sum, no source. We did it again (`climb.py`, `climb.txt`): 1.2 to 1.3 at 0.4 radii and 1.6 to 1.9 at the axle, depending on how the pressure in the sand grows with depth. So the numbers of rule 2 stay as they are. A third of the wheelbase becomes 2/3 x 0.5 / (1.8 - 0.325) = 0.23 of it. The pull falls again as the wheel rises; that is not in the rules (too strict).
+
+**Added after the second program, 05:45 UTC.** Its author agreed on the numbers (110 new values, see `build.py`) but attacked the tipping rule: the sand pushes on a turning wheel through its axle. So a rover with turning wheels tips over the front **axle**, with the lever *height minus wheel radius*. Our rule (a point 0.6 of the sinking under the surface) fits blocked wheels and is too hard on high lines. We run this as another case (part 3b), not instead of the old one. We claim "strength gives almost nothing" only for heights where it is under 0.5 with **both** pivots.
+Also from there: the angle is taken only at the start and grows as the rover comes nearer (kind to high lines); a line at 8 cm touches the sand, and no cost is counted (kind to low lines); if the wall of the hole were as hard as a kerb, climbing would cost far more than 1.8 times, so our numbers for climbing are no upper limit.

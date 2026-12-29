@@ -36,7 +36,7 @@ The heights are shares of the distance between the axles (22 cm): 0.23, 0.8 and 
    - **tips:** the two wheels far from the winch hang a finger above the sand and the car has not moved 5 cm;
    - **stop:** 12 kg on the scale, or something slips, bends or breaks.
 6. **New tape for every taped try**, so that no single tape job hits a whole case.
-7. Write down the highest pull, the result and how far it moved. **Every try goes into the table**, the bad ones too, with the reason. Each bad one is repeated once, at the end, on a new line.
+7. Write down the highest pull (mostly the first jerk), the result and how far it moved. Read the film for the pull after 5 cm too (`pull_5cm_g`): climbing out may need much more at the start than later. **Every try goes into the table**, the bad ones too, with the reason. Each bad one is repeated once, at the end, on a new line.
 
 Safety: glasses on, nobody stands in the line of the pull, no stretchy rope, wind only as far as needed.
 
@@ -86,7 +86,7 @@ Three cases: low turning 8, low taped 8, high turning 10 tries. **26 tries, a bi
 
 ## 8. After the day
 
-`python read.py my_table.csv` gives the three answers and the figure. Fill in per try: weight, distance from the front axle (winch side) to the balance point, axles, wheel radius, hole, highest pull in grams, `free` / `tips` / `stop`, cm moved.
+`python read.py my_table.csv` gives the three answers and the figure. Fill in per try: weight, distance from the front axle (winch side) to the balance point, axles, wheel radius, hole, highest pull and pull after 5 cm in grams, `free` / `tips` / `stop`, cm moved.
 `try_it.py` checked the reading program with **invented** data, once with the paper right and once wrong: it gave the right answers. That says nothing about sand. Invented tables get INVENTED DATA across the figure and are deleted at once.
 
 ## 9. Is the calculation right?
@@ -111,5 +111,6 @@ Both are **calculated, nothing is measured**. The second comes from a separate s
 
 - With the pulls of the simulation and our spread of 30 %, both versions of the plan (48 and 26 tries) would see both effects in more than 99 of 100 played experiments.
 - That the tipping pulls agree means little: both use the same lever. **The middle line is where the two differ,** so these 8 tries tell us most about which sums are better.
+- **Where does the car tip?** Our lever rule fits wheels that stand still. Turning wheels should tip the car over its axle: then it tips at 0.85 (middle) and 0.31 (high), not 0.70 and 0.29. The simulation gives about 0.78 and 0.31. So the middle line tests this too. `read.py` keeps the old rule; the factor of 1.5 leaves room for both.
 - In the simulation **fast spinning** wheels drive the car out alone, with any line. Its author trusts this least: real sand would crumble and the car would more likely dig in. It is in neither version of the plan.
 - One hour only? [HOUR.md](HOUR.md): ten pulls on a table.

@@ -48,7 +48,6 @@ from .rover import OperatorRover, RoverDrive
 
 STEPS = ["PREFLIGHT", "AIM", "COCK", "ARM", "FIRE", "FLIGHT", "LANDING_ZONE", "ANCHOR", "CHECK", "TOW", "RELEASE",
          "RETRIEVE", "DONE"]
-RESHOOT_STEPS = ["RELEASE", "RETRIEVE"]
 SKIPPABLE = {"CHECK", "LANDING_ZONE"}
 MOTOR_STEPS = ("COCK", "FIRE", "ANCHOR", "CHECK", "TOW", "RELEASE", "RETRIEVE")     # the steps that turn a motor by themselves
 PHONE_GONE = {"stop": ("stop at once", "If this phone goes away (locked, no WiFi, battery): everything stops within 3 seconds, the gearbox holds the line, and it "
@@ -89,13 +88,6 @@ DART_FAULT_HELP = {
 # fold its arms nor let go. Only the dart can say it (status arms_on_stops, dart firmware v4.7): true, false or null (not known,
 # always so after a restart). The rule: more than gentle_pull_n ONLY with true. Hence pull_cap_n and arms_out below.
 HALFWAY_WARNINGS = ("depth_limited", "pods_time_limit")
-DART_WARN_HELP = {
-    "tail_up": "The dart's tail is still in the air: the drills are probably not in the ground",
-    "depth_limited": "The drills turned heavily and stopped early, so that they can still be unscrewed: not as deep as normal",
-    "pods_time_limit": "The arms with the drills may not be all the way down",
-    "drills_stalled": "A drill was stopped by something hard (a stone?)",
-    "drills_free": "The drills turned as if there was nothing to bite",
-}
 
 # Dart firmware 4.9 says whether it is in the ground: status "ground" = "in", "not_sure" or "not_in", with "ground_why".
 # phase ANCHORED alone proves nothing (the arms are out, that is all).
@@ -235,6 +227,8 @@ def placement(target: Optional[dict], expected_m: float, tol_m: float) -> str:
     """How to move the rover so that the fixed rail lands the dart on the target ("" = it stands right)."""
     t = target or {}
     out, rng, b = [], float(t.get("range_m") or 0), t.get("bearing_deg")
+    if not rng > 0:                     # tapped on the sky, or no target at all
+        return "This target has no distance (tapped on the sky?)."
     if b is not None and abs(b) >= 1.0:
         out.append(f"Turn the rover {abs(b):.0f} degrees {'right' if b > 0 else 'left'}.")
     if rng and abs(rng - expected_m) > tol_m:
@@ -395,7 +389,6 @@ class Mission:
         self.error = ""
         self.prompt: Optional[Prompt] = None
         self._pcv = threading.Condition()
-        self._pid = 0
         self.cancel = threading.Event()
         self.fire_lock = threading.RLock()
         self.away = ""                   # why the mission was paused: the phone is gone (pause)
@@ -899,7 +892,6 @@ class Mission:
     # ------------------------------------------------ steps
     def preflight(self) -> None:
         problems, warnings = [], []
-        self.base_live_confirmed = False
         try:
             r = self.base.ping(timeout=1.5)
             self.log.info(f"base {r.get('fw', 'firmware ?')}")
@@ -1108,6 +1100,7 @@ class Mission:
                                      "manual dart keys, then Retry")
             self.shot["dart_phase_at_arm"] = s["phase"]
             self.shot["dart_t_ms_at_arm"] = s.get("t_ms")
+            self.shot["dart_restarts"] = getattr(self.dart, "restarts", 0)
             if not s.get("armed"):
                 raise StepFailed("dart did not arm")
         except DartRefused as e:
@@ -1196,6 +1189,8 @@ class Mission:
 
     def wait_landing(self) -> None:
         """Landed when the dart says so, or the line has stopped paying out (and the dart video is still)."""
+        if self.cfg.auto_anchor_on_landing:     # it anchors by itself: true until a release, also when it goes silent or restarts
+            self.dart_anchored = self.shot["arms_out"] = True
         t_fire = self.shot.get("t_fire", time.time())
         mono0 = time.monotonic() - max(0.0, min(5.0, time.time() - t_fire))     # the shot on the clock nobody can set
         t_end = time.monotonic() + self.cfg.land_timeout_s
@@ -1444,10 +1439,14 @@ class Mission:
         self.shot["rope_asked"] = bool(self.cfg.drag_in)
         if self.cfg.drag_in:
             self.rope_clear(DRILLS_PULL)
-        rebooted = self.shot.pop("dart_rebooted", False)
+        s = self.dart.status()
+        # a restart takes the dart's WiFi with it, so wait_landing may have missed it: the count tells it too
+        n = getattr(self.dart, "restarts", 0)
+        rebooted = self.shot.pop("dart_rebooted", False) or n != self.shot.get("dart_restarts", n)
+        self.shot["dart_restarts"] = n
         if rebooted:
             self.dart.safe_stop()              # clears a reboot FAULT before /auto
-        s = self.dart.status()
+            s = self.dart.status()
         if s["phase"] == "FLIGHT":
             # /auto is refused in FLIGHT: the dart's own landing decision ends it (15 s timeout at worst)
             self.log.info("dart still in FLIGHT: waiting for its landing decision")
@@ -1603,6 +1602,10 @@ class Mission:
         line1 = t1.get("line_m") or 0.0
         n1 = e.get("tension_n", t1.get("tension_n"))
         self.sleep(self.cfg.check_hold_s)
+        age = time.time() - self.base.tel_t
+        if age > 1.0:                       # the same old line read twice would say "the line stands still"
+            raise StepFailed(f"no telemetry from the launcher for {age:.1f} s during the hold, so nobody knows whether the dart held. Check the "
+                             "USB cable, then Retry")
         t = self.tel()
         n2, line2 = t.get("tension_n"), t.get("line_m")
         # a hold counts only if the pull was really there and the line is not running
@@ -1780,12 +1783,16 @@ class Mission:
 
     def _anchor_moving(self) -> bool:
         """Dart API v4.1 `moving`: while ANCHORED the dart tilted over 2 deg from where it anchored, or felt more
-        than 0.15 g, for 200 ms: the anchor is moving under the tow. Read from the poller's status."""
+        than 0.15 g, for 200 ms: the anchor is moving under the tow. Read from the poller's status. One short try: the
+        gentle wind-in (take_up) ends when the base hears nothing for 1.5 s, and a lost WiFi is no reason for that."""
         try:
-            s = self.dart.status_cached(0.3) if hasattr(self.dart, "status_cached") else self.dart.status()
+            s = self.dart.status_cached(0.3, timeout=0.5, retries=0) if hasattr(self.dart, "status_cached") else self.dart.status()
         except DartError:
             return False
-        return bool(s.get("moving")) and s.get("phase") == "ANCHORED"
+        # `moving` lasts only as long as the jerk and can fall between two answers. A dart that was surely in when the pull began
+        # (else pull_cap_n is set) and is not any more has moved too
+        lost = not self.shot.get("pull_cap_n") and ground_of(s)[0] != "in"
+        return s.get("phase") == "ANCHORED" and (bool(s.get("moving")) or lost)
 
     def _wait_limit_watching_anchor(self, mark: int, timeout: float) -> dict:
         """Wait for the tow's LIMIT (or SEATED) event, and stop the reel at once if the dart says its anchor is

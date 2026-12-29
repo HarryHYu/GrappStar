@@ -194,7 +194,7 @@ def need(kind, minutes):
 def table_refuse():
     sag = I_VID * (R_GOOD + R_IN)
     L = ["| Page shows, at rest | Real rest voltage | Charge left | Hard landing: anchor and let go, 10 min video | Program now |", "|---|---|---|---|---|"]
-    now = {6.4: "/auto refused under this", 6.6: "/arm refused under this", 6.8: "says battery low under this", 7.0: "goes on", 7.2: "goes on; paper says charge", 7.4: "goes on"}
+    now = {6.4: "/auto refused", 6.6: "/auto refused under this", 6.8: "says battery low, video off under this", 7.0: "/arm with anchor on landing refused under this", 7.2: "goes on; paper says charge", 7.4: "goes on"}
     for v, t in now.items():
         m = left(v + sag) * MAH; n = need(2, 10)
         L.append(f"| {v:.1f} V | {v+sag:.2f} V | {m:.0f} mAh ({left(v+sag)*100:.0f} %) | needs {n:.0f} mAh: {'enough' if m >= 1.25*n else 'just' if m >= n else 'NOT enough'} | {t} |")

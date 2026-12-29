@@ -67,9 +67,19 @@ class Bno : public Adafruit_BNO08x {
 Bno bno;
 bool inaPresent = false, bnoPresent = false;
 float roll = 0, pitch = 0;
-float quat[4] = {1, 0, 0, 0}, accV[3] = {0, 0, 9.81f};
-uint32_t lastImuMs = 0, lastImuRetry = 0, imuNow = 0;   // imuNow: the tick's time, used for every IMU event
-WebServer web(80);
+float quat[4] = {1, 0, 0, 0}, accV[3] = {0, 0, 0};   // zeros: no tilt before the first real reading
+uint32_t lastImuMs = 0, lastQuatMs = 0, lastImuRetry = 0, imuNow = 0;   // imuNow: the tick's time, used for every IMU event
+// The web server holds one connection at a time, and one that sends nothing (browsers open spare ones) for 5 s. Meanwhile no STOP
+// comes through, and a running step stops itself after 3 s without a request. So such a connection is closed after 1 s.
+class Web : public WebServer {
+ public:
+  Web() : WebServer(80) {}
+  void serve() {
+    if (_currentStatus == HC_WAIT_READ && !_currentClient.available() && millis() - _statusChange > 1000) _currentClient.stop();
+    handleClient();
+  }
+};
+Web web;
 kedge::Kedge K;
 // v5.0: kept over a restart. The drill motors' rest in flash (also over a pulled plug: it then starts where it was); "launch seen"
 // in RTC memory, which keeps through a short restart only, so a check word says whether it can be believed
@@ -176,7 +186,7 @@ void imuEvent(void*, sh2_SensorEvent_t* e) {
   if (v.sensorId == SH2_GAME_ROTATION_VECTOR) {
     float r = v.un.gameRotationVector.real, i = v.un.gameRotationVector.i, j = v.un.gameRotationVector.j, k = v.un.gameRotationVector.k;
     if (!(r == r && i == i && j == j && k == k)) return;
-    lastImuMs = now;
+    lastQuatMs = now;
     quat[0] = r; quat[1] = i; quat[2] = j; quat[3] = k;
     roll = atan2f(2 * (r * i + j * k), 1 - 2 * (i * i + j * j)) * 57.2958f;
     pitch = asinf(constrain(2 * (r * j - k * i), -1.0f, 1.0f)) * 57.2958f;
@@ -193,10 +203,12 @@ void readImu(uint32_t now) {                          // tick task, mtx held
   if (bno.wasReset()) enableImuReports();
   imuNow = now;
   for (int i = 0; i < 3; i++) sh2_service();          // calls imuEvent for every report waiting (one transfer per call)
+  // the accelerometer alone counts: launch, landing and tilt come from it. Attitude reports with it dead must not keep an old tilt alive
   bool fresh = (int32_t)(now - lastImuMs) < 1000;
+  bool quatFresh = (int32_t)(now - lastQuatMs) < 1000;
   if (fresh != K.imuOk) { K.imuOk = fresh; K.ev(fresh ? "BNO085 data back" : "BNO085 silent for 1 s"); }   // in /status event too
   if (fresh) K.imuSample(now, quat, accV);
-  else if (now - lastImuRetry > 2000) { lastImuRetry = now; enableImuReports(); }   // at most 3 short I2C writes (bnoWrite), never a re-begin here
+  if ((!fresh || !quatFresh) && now - lastImuRetry > 2000) { lastImuRetry = now; enableImuReports(); }   // at most 3 short I2C writes (bnoWrite), never a re-begin here
 }
 
 void scanI2C() {
@@ -400,7 +412,7 @@ void setup() {
   bnoPresent = bno.begin_I2C(0x4A) || bno.begin_I2C(0x4B);
   if (bnoPresent) { sh2_setSensorCallback(imuEvent, nullptr); enableImuReports(); }
   else Serial.println("BNO085 not found: no attitude, no flight log, arming refused");
-  K.imuOk = bnoPresent; lastImuMs = millis();
+  K.imuOk = bnoPresent; lastImuMs = lastQuatMs = millis();
   bool wasFlying = esp_reset_reason() != ESP_RST_POWERON && flightNote == FLIGHT_NOTE;
   K.boot(rf, millis(), esp_reset_reason() == ESP_RST_POWERON, wasFlying, prefs.getUInt("rest", 0));   // only a power-on means "legs stowed"
   Serial.printf("reset reason: %s\n", resetName);
@@ -484,7 +496,7 @@ void setup() {
 void loop() {
   loopBeat = millis();
   if (Serial.available()) { char c = Serial.read(); if (c != '\n' && c != '\r') { reply = ""; handleKey(c, K.tu.serialRunMs); } }
-  web.handleClient();
+  web.serve();
   ArduinoOTA.handle();
   reply = ""; drainLog();                              // print sequence events from the tick task
   delay(1);

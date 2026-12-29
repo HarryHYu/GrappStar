@@ -7,7 +7,7 @@ sys.path.append(os.path.join(H, "../ten_days")); import play as TD          # th
 def swap(t, L):
     for a, b in L: assert len(re.findall(a, t)) == 1 or "STRIP" in a, ("the source has changed", a, len(re.findall(a, t))); t = re.sub(a, lambda m: b, t)
     return t
-DRILL = [(r"Circle the tries that are a yes\. \*\*NO counts", "Circle the tries that are a yes.\n\n**NO counts"), (r" \*\*Two teams of sums disagree about the first 2 cm\. You decide it\.\*\*", ""), (r"\*\*Want it steadier\?\*\*[^\n]*\n", ""), (r"\*\*`PULL_IT_THERE\.pdf`\*\* \(Drill_test page 2\)", "**page 2 of this sheet**"), (r"Sign `EXPECT\.pdf` first \(Drill_test page 3, First_week\.zip\)", "Read and sign page 3 first")]
+DRILL = [(r"Page 2: What if\.", "Page 4: What if."), (r"Circle the tries that are a yes\. \*\*NO counts", "Circle the tries that are a yes.\n\n**NO counts"), (r" \*\*Two teams of sums disagree about the first 2 cm\. You decide it\.\*\*", ""), (r"\*\*Want it steadier\?\*\*[^\n]*\n", ""), (r"\*\*`PULL_IT_THERE\.pdf`\*\* \(Drill_test page 2\)", "**page 2 of this sheet**"), (r"Sign `EXPECT\.pdf` first \(Drill_test page 3, First_week\.zip\)", "Read and sign page 3 first")]
 PULL = [(r" The thin stick of PULL_WITHOUT_A_SCALE, folder docs/build/HAVE_IT\.", " The thin stick of the sheet PULL_WITHOUT_A_SCALE.")]
 EXPECT = [(r"\(`BITE_TEST\.pdf`; 90 turns only in its last row\)", "(page 1; the 90 turns are not in this test)"), (r"## Push 150 g, like the dart with a gentle pull on the rope", "## Push 150 g, more than the dart has at the start")]
 GARDEN = [(r"Write on the garden test form \([^)]*\), one sheet each day\.", "Write on the form, page 3. Print page 3 twice, one for each morning."), (r"( The first round in pictures: STRIP\.pdf\.| Only if you like pictures better: \S*STRIP\.pdf\.)", ""), (r" It is the file `ENTER_PULLS\.html`\.", ""),
@@ -19,17 +19,18 @@ def sheets():
     with tempfile.TemporaryDirectory() as d:
         for q in ("img", "pull_there", "guide", "tricks"): os.symlink(f"{N}/drill_bite/{q}", f"{d}/{q}")
         css = sheet.CSS; sheet.HERE = d
-        one = text("drill_bite/BITE_TEST.md").split('<div class="pb">')[0]
+        one, what_if = text("drill_bite/BITE_TEST.md").split('<div class="pb"></div>')[:2]
         # letters and margins as in the long papers, written behind the shared style: a change of that style can not make a page run over unseen
         for n, t, c in (("a", swap(one, DRILL), css + "@page{margin:9mm 12mm}"),
                         ("b", swap(text("drill_bite/PULL_IT_THERE.md"), PULL), css + 'body{font-size:9.6pt;line-height:1.25}td{height:15pt}img[src*="pull.png"]{width:70%}'),
-                        ("c", swap(text("drill_bite/expect/EXPECT.md"), EXPECT), css + "@page{margin:10mm 14mm}body{font-size:9.2pt;line-height:1.22}td{height:11pt}td,th{padding:1.6pt 5pt}")):
+                        ("c", swap(text("drill_bite/expect/EXPECT.md"), EXPECT), css + "@page{margin:9mm 13mm}body{font-size:9pt;line-height:1.2}h1{font-size:16pt}h2{font-size:11pt;margin:5pt 0 1pt}table{font-size:8.6pt;margin:3pt 0}td{height:9.5pt}td,th{padding:.7pt 4pt}p,li{margin:2pt 0}"),
+                        ("d", what_if.split("**Printing the drill**")[0], css + "@page{margin:10mm 14mm}")):
             open(f"{d}/{n}.md", "w", encoding="utf-8").write(t.replace("](pull_there/", f"]({d}/pull_there/")); 
             for size in ([11., 10.8, 10.6, 10.4, 10.2, 10., 9.8] if n == "a" else [0]):          # page 1 is read in the garden: the largest letters that still fit on one page
                 sheet.CSS = c + (f"body{{font-size:{size}pt}}" if size else ""); sheet.pdf(n)
                 if pages(f"{d}/{n}.pdf") == 1: break
             assert pages(f"{d}/{n}.pdf") == 1, (n, "runs over")
-        join(H + "/Drill_test.pdf", *[f"{d}/{n}.pdf" for n in "abc"])
+        join(H + "/Drill_test.pdf", *[f"{d}/{n}.pdf" for n in "abcd"])
     with tempfile.TemporaryDirectory() as d:
         for q in os.listdir(N + "/test_days"):
             if not q.startswith("GARDEN_DAY") and q != "make_pdf.py": os.symlink(f"{N}/test_days/{q}", f"{d}/{q}")

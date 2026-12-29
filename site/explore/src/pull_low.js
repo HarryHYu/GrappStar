@@ -121,5 +121,8 @@ grip.addEventListener("keydown", e => { const d = { ArrowUp: 1, ArrowDown: -1, A
 new ResizeObserver(() => { frameCamera(); change(); }).observe(stage);
 addEventListener("pagehide", () => { renderer.dispose(); renderer.forceContextLoss(); }); addEventListener("pageshow", e => { if (e.persisted) location.reload(); });
 if (top === self) $("#back").hidden = false;
+// twice on the drawing: everything back as it was at the start
+let tap = 0;
+canvas.addEventListener("click", () => { if (performance.now() - tap < 340) { Object.assign(state, { kg: 5, h: 30, pull: 40 }); $("#h").value = 30; $("#p").value = 40; frameCamera(); change(); tap = 0; } else tap = performance.now(); });
 makeRover(); frameCamera(); words(); draw();
 window.PL = { state, facts, set(o) { Object.assign(state, o); $("#h").value = state.h; $("#p").value = state.pull; frameCamera(); change(); }, angle: () => angle };

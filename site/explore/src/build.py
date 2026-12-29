@@ -72,7 +72,7 @@ if CFG.get("row"):
         pic = base64.b64encode(open(os.path.join(HERE, "thumbs", m["id"] + ".jpg"), "rb").read()).decode()
         here = ' aria-current="page"' if m["id"] == CFG["row"] else ""
         cards.append(f'<a href="../{m["id"]}/index.html"{here}><img src="data:image/jpeg;base64,{pic}" alt="">{html.escape(m["name"])}</a>')
-    row = '<nav id="models" aria-label="The three models">' + "".join(cards) + "</nav>"
+    row = '<nav id="models" aria-label="The three models">' + "".join(cards) + "</nav>" + row      # the first thing to do stays under it
 for k, v in dict(row=row, name=html.escape(CFG["name"]), brand=brand, description=html.escape(CFG.get("description", "")), note=html.escape(CFG.get("note", "")), buttons=buttons, **{"try": TRY if CFG.get("try") else ""}).items():
     page = page.replace("{{" + k + "}}", v)
 open(os.path.join(OUT, "index.html"), "w").write(page)

@@ -6,6 +6,12 @@
 <meta name="theme-color" content="#0b0d10">
 <title>{{name}} in 3D</title>
 <meta name="description" content="{{description}}">
+<meta property="og:type" content="website">
+<meta property="og:title" content="{{name}} in 3D">
+<meta property="og:description" content="{{description}}">
+<meta property="og:image" content="share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="app.js" as="script">
 <link rel="icon" href="data:,">
 <style>
 :root{--bg:#0b0d10;--panel:#14171c;--line:#2a2f37;--ink:#eef1f4;--soft:#98a1ad;--hot:#e8622c}
@@ -18,7 +24,7 @@ header{position:fixed;left:0;right:0;top:0;padding:max(10px,env(safe-area-inset-
 header>*{pointer-events:auto}
 h1{font:900 24px/1 "Arial Narrow","Roboto Condensed",system-ui,sans-serif;font-stretch:condensed;letter-spacing:.09em;text-transform:uppercase}
 h1 b{color:var(--hot)}
-header p{color:var(--soft);font-size:12px;margin:3px 0 9px}
+header p{color:var(--ink);font-size:13px;font-weight:700;margin:3px 0 7px}
 #models{display:flex;gap:5px;margin:7px 0 6px;max-width:520px}#models a{flex:1;display:flex;align-items:center;gap:6px;padding:3px;border:1px solid var(--line);border-radius:3px;background:var(--panel);color:var(--ink);text-decoration:none;font-size:11px;font-weight:700;line-height:1.15}
 #models img{width:40px;height:30px;border-radius:2px;flex:none}#models a[aria-current]{border-color:var(--hot);color:var(--hot)}
 nav{display:flex;flex-wrap:wrap;gap:5px}
@@ -66,7 +72,7 @@ body.loop::after{content:"Computer drawing";position:fixed;left:14px;bottom:12px
   #how{position:fixed;left:24px;bottom:56px;width:400px}
   #zoom{position:fixed;right:24px;bottom:56px;max-width:none;width:auto;flex-direction:column;align-items:flex-end}
 }
-@media (max-height:520px) and (max-width:899px){header p,#models,#note,#zoom button{display:none}}
+@media (max-height:520px) and (max-width:899px){#models img{display:none}#models{margin:3px 0;max-width:430px}#models a{justify-content:center;min-height:30px}#note,#zoom button{display:none}}
 @media (max-height:520px) and (orientation:landscape) and (max-width:1000px){
   #how{position:fixed;left:8px;bottom:8px;width:44%;max-width:none}#how:has(#walk:not([hidden])) .steps{display:none}#how p,#walk:not([hidden])~*,#how:has(#walk:not([hidden])) p{min-height:0;font-size:13px}
   #try{position:fixed;left:8px;bottom:8px;width:46%;max-width:none;padding:8px 10px}#try p{min-height:0;font-size:12px;margin:2px 0}#try .row{margin-top:3px}#try .step{min-height:32px}#try input{height:28px}

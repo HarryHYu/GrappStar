@@ -177,18 +177,21 @@ function select(p) {
   if (!p) { card.hidden = true; redraw(); return; }
   card.hidden = false; card.querySelector("h2").textContent = p.n; card.querySelector("small").textContent = p.d; card.querySelector("div").textContent = p.s; redraw();
 }
-const ray = new THREE.Raycaster(); let down = null, fingers = 0;
+const ray = new THREE.Raycaster(); let down = null, fingers = 0, tapped = [0, 0, -1e9];
 function partAt(x, y) {
   ray.setFromCamera(new THREE.Vector2(x / innerWidth * 2 - 1, 1 - y / innerHeight * 2), camera);
   const hits = ray.intersectObjects(pick.filter(m => m.userData.part.shown && !m.userData.part.faint && m.visible && (!special(view) || m.parent.visible)), false);
   const solid = hits.find(h => h.object.userData.mat !== "petg");                // a tap goes through the clear covers to what one sees behind them
   return (solid && hits[0] && solid.distance - hits[0].distance < 45 ? solid : hits[0])?.object.userData.part ?? null;
 }
-canvas.addEventListener("pointerdown", e => { fingers++; down = fingers === 1 ? [e.clientX, e.clientY, performance.now()] : null; fly = null; });
+canvas.addEventListener("pointerdown", e => { fingers++; down = fingers === 1 ? [e.clientX, e.clientY, e.timeStamp] : null; fly = null; });
 addEventListener("pointercancel", () => { fingers = 0; down = null; });
 addEventListener("pointerup", e => {
   fingers = Math.max(0, fingers - 1); if (!down || e.target !== canvas) return;
-  if (ready && Math.hypot(e.clientX - down[0], e.clientY - down[1]) < 8 && performance.now() - down[2] < 600) select(partAt(e.clientX, e.clientY));
+  if (ready && Math.hypot(e.clientX - down[0], e.clientY - down[1]) < 8 && e.timeStamp - down[2] < 600) {
+    if (e.timeStamp - tapped[2] < 400 && Math.hypot(e.clientX - tapped[0], e.clientY - tapped[1]) < 30) { tapped = [0, 0, -1e9]; select(null); $("#home").click(); }     // twice: back to the start view
+    else { tapped = [e.clientX, e.clientY, e.timeStamp]; select(partAt(e.clientX, e.clientY)); }
+  }
   down = null;
 });
 $("#card button").onclick = () => select(null);
@@ -200,7 +203,8 @@ $("#apart").addEventListener("input", e => {
 });
 const zoom = k => { fly = null; camera.position.sub(controls.target).multiplyScalar(k).clampLength(controls.minDistance, controls.maxDistance).add(controls.target); redraw(); };
 $("#in").onclick = () => zoom(0.8); $("#out").onclick = () => zoom(1.25);
-$("#home").onclick = () => { if (view === "how") return step(cur, false); if (view === "steps") return buildStep(bs); if (view === "try") return fit(tryIt.box(), camDir("try"), 1.0); fit(visibleBox(apart), camDir(view), 1.02); };
+$("#home").onclick = () => { controls.enableDamping = false; controls.update(); controls.enableDamping = true;      // no spin left over from the last drag
+  if (view === "how") return step(cur, false); if (view === "steps") return buildStep(bs); if (view === "try") return fit(tryIt.box(), camDir("try"), 1.0); fit(visibleBox(apart), camDir(view), 1.02); };
 addEventListener("keydown", e => { if (e.key === "Escape") select(null); });
 controls.addEventListener("change", redraw);
 

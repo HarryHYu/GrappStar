@@ -37,7 +37,17 @@ for name in ("explore", "explore_desk", "explore_rover"):
             shutil.copy(os.path.join(src, "LICENSE_three.txt"), to)        # pull_low.html names it
             page, n = re.subn(r'(<div id="note">[^<]*)</div>', r'\1 The table view files are in the project folder, site_sources/explore_ar.</div>', page); assert n == 1
         else:
-            assert page.count('src="app.js"') == 1; page = page.replace('src="app.js"', 'src="../explore/app.js"'); gone(to, "app.js")
+            assert page.count('src="app.js"') == 1; page = page.replace('src="app.js"', 'src="../explore/app.js"').replace('href="app.js"', 'href="../explore/app.js"'); gone(to, "app.js")
     open(os.path.join(to, "index.html"), "w").write(page)
     files = [os.path.join(d, f) for d, _, fs in os.walk(to) for f in fs]
     print(name, len(files), "files", round(sum(map(os.path.getsize, files)) / 1e6, 2), "MB")
+
+# the pictures a chat shows for a link (1200 x 630). The website may hold 250 files: copied only as far as there is room,
+# and a page without its own picture shows one the website already has.
+LIMIT = 250
+for folder, page, pic in (("explore", "index.html", "share.jpg"), ("explore_rover", "index.html", "share.jpg"), ("explore", "pull_low.html", "share_pull_low.jpg"), ("explore_desk", "index.html", "share.jpg")):
+    path, to = os.path.join(OUT, folder, page), os.path.join(OUT, folder, pic); text = open(path).read(); tag = f'<meta property="og:image" content="{pic}">'
+    assert text.count(tag) == 1, path
+    count = sum(len(fs) for _, _, fs in os.walk(OUT))
+    if os.path.exists(to) or count < LIMIT: shutil.copy(os.path.join(SITE, folder, pic), to); print("share picture", folder, pic)
+    else: open(path, "w").write(text.replace(tag, '<meta property="og:image" content="../media/press/grappstar-dart-holding.jpg">')); print("no room for", folder, pic)

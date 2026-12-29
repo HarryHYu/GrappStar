@@ -5,6 +5,11 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Pull low · GrappStar</title>
 <meta name="description" content="Drag the point where the rope leaves a stuck rover up and down and watch when it tips over. Calculated from guesses.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Pull low: how high may the rope leave a stuck rover?">
+<meta property="og:description" content="Drag the rope up and down and watch when the rover tips over. Calculated from guesses.">
+<meta property="og:image" content="share_pull_low.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:,">
 <style>
 :root{--bg:#0b0d10;--panel:#14171c;--line:#2a2f37;--ink:#eef1f4;--soft:#98a1ad;--hot:#e8622c}
@@ -30,10 +35,16 @@ button[aria-pressed=true]{background:var(--hot);border-color:var(--hot);color:#1
 #curve{display:block;width:100%;max-width:420px;height:auto;font:700 9px system-ui,sans-serif;fill:var(--ink)}#curve .soft{fill:var(--soft);font-weight:400}
 .rule{font-weight:800;font-size:15px;margin-top:6px}.rule span{color:#f0b429;white-space:nowrap}
 .honest{color:var(--soft);font-size:11px;margin-top:3px}
+#stage{touch-action:pan-y}
+@media (orientation:landscape) and (max-height:520px){
+  body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:10px;max-width:none;align-content:start;grid-auto-rows:min-content}
+  header{grid-column:1}#stage{grid-column:1;grid-row:2/span 6;margin:4px 0;height:calc(100vh - 92px);min-height:200px}
+  body>.row,body>.box,body>p{grid-column:2}body>:nth-child(3){grid-row:1}.sub{font-size:11px}
+}
 </style>
 </head>
 <body>
-<header><a id="back" href="../index.html" hidden>&larr; Back to GrappStar</a><h1>Pull <b>low</b></h1><p class="sub">A stuck rover winds in its rope. Drag the yellow ring up or down.</p></header>
+<header><a id="back" href="../index.html" hidden>&larr; Back to GrappStar</a><h1>Pull <b>low</b></h1><p class="sub">Drag the yellow ring. A stuck rover is winding in its rope.</p></header>
 <div id="stage"><canvas id="c" aria-hidden="true"></canvas><svg id="over" aria-hidden="true"></svg><div id="grip" role="slider" tabindex="0" aria-label="Height of the rope, centimetres" aria-valuemin="5" aria-valuemax="55" aria-valuenow="30"></div></div>
 <div class="row" role="group" aria-label="Weight of the rover"><span>Rover</span><button data-kg="5">5 kg</button><button data-kg="7">7 kg</button><button data-kg="10">10 kg</button></div>
 <label class="row"><span>Height</span><input type="range" id="h" min="5" max="55" value="30" aria-label="Height of the rope"><span id="hv"></span></label>

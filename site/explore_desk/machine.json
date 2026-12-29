@@ -2,7 +2,7 @@
   "row": "explore_desk",
   "name": "GrappStar desk model",
   "description": "Put the GrappStar desk model together, step by step, and turn it with a finger.",
-  "hint": "Drag to turn. Press Next.",
+  "hint": "Press Next to build it.",
   "note": "A small model to print: it throws nothing. Drawings from the print files; not printed yet.",
   "how": false,
   "colours": {"desk_black": ["#2a2c31", 0.05, 0.5], "desk_blue": ["#2353c4", 0.05, 0.45], "desk_grey": ["#b9bdc2", 0.05, 0.5], "desk_orange": ["#e8622c", 0.05, 0.45]},

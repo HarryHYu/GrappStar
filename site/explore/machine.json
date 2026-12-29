@@ -2,7 +2,7 @@
   "row": "explore",
   "name": "GrappStar",
   "description": "Turn GrappStar with a finger, take it apart, tap a part to see what it does. A computer drawing of a student's rover anchor.",
-  "hint": "Drag to turn. Pinch to zoom. Tap a part.",
+  "hint": "Turn it. Tap a part.",
   "note": "Computer drawing from our own part files. Nothing thrown, drilled or pulled yet.",
   "how": true,
   "groups": {"dart": {"axes": "dart_leg", "spread": [1.15, 2.8, 3.1], "lift": [0, 0, 170]}, "launcher": {"spread": [0.62, 0.62, 0.806]}},

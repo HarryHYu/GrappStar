@@ -1,0 +1,31 @@
+sets {"tune": {"runs": 15, "events": 9, "minutes": 165.4}, "count": {"runs": 36, "events": 2, "minutes": 434.2}, "artemis": {"runs": 6, "events": 1, "minutes": 1.0}, "artemis_straight": {"runs": 7, "events": 0, "minutes": 2.4}}
+ARTEMIS wheel radius from free driving 0.138 m, left out {'no RTK position': 23, 'a file is missing': 3, 'marked INVALID by its makers': 2}
+
+Half lost, 50 % as it stands  {'L': 0.5}
+    tune              in time  3/ 9  late  6  missed  0  false with slip  7.44  for nothing  0.00 /10min  median 1.9 s, 1.81 m
+    count             in time  1/ 2  late  0  missed  1  false with slip  1.57  for nothing  0.00 /10min  median 3.6 s, 4.44 m
+    artemis           in time  1/ 1  late  0  missed  0  false with slip 57.60  for nothing  0.00 /10min  median 2.1 s, 0.63 m
+    artemis_straight  in time  0/ 0  late  0  missed  0  false with slip  0.00  for nothing  0.00 /10min  median None s, None m
+Half lost, tuned  {'L': 0.7}  (no setting under the budget)
+    tune              in time  0/ 9  late  9  missed  0  false with slip  4.05  for nothing  0.00 /10min  median None s, None m
+    count             in time  1/ 2  late  1  missed  0  false with slip  0.60  for nothing  0.00 /10min  median 8.0 s, 7.75 m
+    artemis           in time  1/ 1  late  0  missed  0  false with slip 48.00  for nothing  0.00 /10min  median 1.3 s, 0.39 m
+    artemis_straight  in time  0/ 0  late  0  missed  0  false with slip  0.00  for nothing  0.00 /10min  median None s, None m
+Motor current, tuned  {'k': 2.2}  (no setting under the budget)
+    tune              in time  4/ 9  late  0  missed  5  false with slip  1.93  for nothing 18.92 /10min  median 2.5 s, 4.5 m
+    count             in time  0/ 2  late  0  missed  2  false with slip  0.41  for nothing 28.77 /10min  median None s, None m
+    artemis           in time  0/ 1  late  0  missed  1  false with slip  0.00  for nothing  9.60 /10min  median None s, None m
+    artemis_straight  in time  0/ 0  late  0  missed  0  false with slip  0.00  for nothing  0.00 /10min  median None s, None m
+Half lost and current, tuned  {'L': 0.5, 'k': 1.5}
+    tune              in time  0/ 9  late  6  missed  3  false with slip  3.39  for nothing  0.00 /10min  median None s, None m
+    count             in time  1/ 2  late  1  missed  0  false with slip  0.92  for nothing  0.00 /10min  median 3.6 s, 4.44 m
+    artemis           in time  1/ 1  late  0  missed  0  false with slip 28.80  for nothing  0.00 /10min  median 1.8 s, 0.54 m
+    artemis_straight  in time  0/ 0  late  0  missed  0  false with slip  0.00  for nothing  0.00 /10min  median None s, None m
+Wheels and current up together, tuned  {'a': 0.2, 'b': 0.5}  (no setting under the budget)
+    tune              in time  2/ 9  late  0  missed  7  false with slip  0.66  for nothing  9.07 /10min  median 1.1 s, 2.42 m
+    count             in time  0/ 2  late  0  missed  2  false with slip  0.14  for nothing  9.67 /10min  median None s, None m
+    artemis           in time  0/ 1  late  0  missed  1  false with slip  9.60  for nothing  9.60 /10min  median None s, None m
+    artemis_straight  in time  0/ 0  late  0  missed  0  false with slip  0.00  for nothing  0.00 /10min  median None s, None m
+margin tune: n 9  from 0.2: median 2.4 s (1.8 to 7.5), under 2 s 3   from 0.5: median 1.0 s (0.6 to 2.4), under 2 s 8, under 1 s 4
+margin count: n 2  from 0.2: median 13.9 s (6.8 to 21.0), under 2 s 0   from 0.5: median 8.8 s (3.8 to 13.7), under 2 s 0, under 1 s 0
+margin artemis: n 1  from 0.2: median 3.8 s (3.8 to 3.8), under 2 s 0   from 0.5: median 2.3 s (2.3 to 2.3), under 2 s 0, under 1 s 0

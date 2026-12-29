@@ -211,7 +211,7 @@ ok:   lowest speed: a free-running leg is not taken as stalled
 ok:   a key tapped in FLIGHT and its keyup stop (disarm=0) do not cancel auto on landing
 ok:   landed, then a manual motor runs: phase IDLE, not LANDED
 ok:   ...and LANDED again when it stops
-ok:   release right after a power-on, legs stowed: ends by itself, no leg step, and says to look at the pods
+ok:   release right after a power-on, legs stowed: ends by itself, the leg pressed to its stop once (nobody measured it either), and says to look at the pods
 ok:   ...the next release knows them folded: the pods stop within 2.5 s, no warning
 ok:   auto stopped in the middle of a righting flip and retried: leg folded first, righted again, anchored
 

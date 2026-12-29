@@ -402,7 +402,7 @@ def test_what_left_for_the_zip_is_whole_in_the_zip():
     small = {os.path.basename(n) for n in zipfile.ZipFile(R("docs/next_version/faster_print/First_week.zip")).namelist()}
     assert {n + ".pdf" for n in MS.in_small_zip()} <= small
     drill = pages("docs/next_version/faster_print/print_these_next/sheets/Drill_test.pdf")
-    assert len(drill) == 3 and "Pull it there" in drill[1][:60] and "Stop at 3 kg" in drill[1] and "What we expect in your garden before you try" in drill[2][:80] and "What proves us wrong" in drill[2], "the covers and the plans send him to pages 2 and 3 of Drill_test"
+    assert len(drill) == 4 and "What if" in drill[3][:40] and "Pull it there" in drill[1][:60] and "Stop at 3 kg" in drill[1] and "What we expect in your garden before you try" in drill[2][:80] and "What proves us wrong" in drill[2], "the covers and the plans send him to pages 2 and 3 of Drill_test"
     assert set(MS.GONE) <= {f[0].lstrip("+") for s in MS.SETS for f in s["files"]}
     for w in MS.GONE:
         assert MS.where(w) in ("not needed", "the phone page Garden pull test") or re.match(r"First_week.zip, |Later.zip, |the big zip |the thin folder, page ", MS.where(w)), w

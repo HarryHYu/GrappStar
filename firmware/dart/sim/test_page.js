@@ -324,7 +324,7 @@ async function check4d(note) {
   const slow = trials.filter((t) => t.http > 1000);
   note(`STOP arrived after ${got} of ${trials.length} navigations (events: ${trials.map((t) => t.ev).join(', ')})`);
   note(`first HTTP answer after the navigation took: ${trials.map((t) => t.http + ' ms').join(', ')}`);
-  if (slow.length) note(`${slow.length} of ${trials.length}: the server was held about 2 s by a connection the browser opened but never sent a request on (the sim's 2 s head timeout; the ESP32 WebServer waits up to 5 s)`);
+  if (slow.length) note(`${slow.length} of ${trials.length}: the server was held about 1 s by a connection the browser opened but never sent a request on (the sketch closes it then)`);
   assert(got === trials.length, 'the page\'s pagehide STOP did not reach the dart every time; only the firmware deadman stopped the motor');
 }
 

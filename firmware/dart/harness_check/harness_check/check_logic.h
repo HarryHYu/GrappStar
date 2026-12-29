@@ -188,7 +188,6 @@ struct Check {
       if (!any) more(t);
     }
   }
-  bool anyTouch(int p) const { for (int q = 0; q < NP; q++) if (touch[p][q]) return true; return false; }
 
   int looks() const { int k = 0; for (int n = 1; n < 49; n++) k += say[n] == S_LOOK; return k; }
   void line(int n, char* b, size_t z) const {

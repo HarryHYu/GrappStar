@@ -1,0 +1,19 @@
+MADE-UP tables, 100 of each. 'Asks' = the program names at least one row or the table.
+
+Clean tables, one honest student: how often it asks for nothing (aim: under 5 of 100)
+  test             hands scatter 8 %    15 %    25 %
+  drive_back                       0       0       0
+  tip                              0       1       5
+  hour                             2       0       0
+  fair                             0       1       8
+  classroom                        0       0       2
+  t2                               2       1       4
+
+One slip in each table, hands scatter 15 %: how many of 100 it asks about
+  test                  ten times (12.0 for 1.20)                  kilos for grams  the numbers of two rows swapped          two whole lines swapped
+  drive_back                                  100                              100                                0                              100
+  tip                                         100                              100                               28                              100
+  hour                                        100                              100                               53                              100
+  fair                                        100                              100                               42                              100
+  classroom                                   100                              100                               31                              100
+  t2                                          100                              100                               75                               95

@@ -19,8 +19,10 @@ $('#g-low').innerHTML = `<path d="M-400 0H1040V70H-400Z" fill="#3b2a20"/><g opac
 
 // The screw anchor, 1 unit = 1 mm, but the screw itself is drawn three times as big: 10 cm would hardly be seen. The rover turns it in on firm ground, pulls to test it, drives on, sinks, winds itself back.
 // The screw leans 15 degrees away from the pull.
+const slim = innerWidth < 760;
+if ($('.ahead')) {
 const ahead = $('.ahead'), acts = $$('.acts li'), WIDE = 3600, bury = 95;
-const slim = innerWidth < 760, from = slim ? 1150 : 0, post = slim ? 1400 : 700;
+const from = slim ? 1150 : 0, post = slim ? 1400 : 700;
 const ground = x => x < 2150 ? 0 : x < 2700 ? 20 * (1 - Math.cos((x - 2150) / 550 * Math.PI)) : 40;
 const ribs = Array.from({ length: 24 }, (_, i) => `M-34 ${-410 + i * 30}l68-17v10l-68 17z`).join('');
 ahead.setAttribute('viewBox', `${from} -620 ${WIDE - from} 990`);
@@ -66,6 +68,7 @@ else {
   put(HOME, 0, UP, UP);
   whileSeen(ahead, () => { last = 0; run = requestAnimationFrame(step); }, () => cancelAnimationFrame(run));
 }
+}
 
 // the small tests, not to scale
 const soil = `<defs><linearGradient id="down" x2="0" y2="1"><stop offset=".45" stop-color="#2a1a10"/><stop offset="1" stop-color="#2a1a10" stop-opacity="0"/></linearGradient></defs><path d="M0 92l38-3 24 2 61-3 18 3 77-1 30 2 52-4 26 3 90 0 22-3 47 3 63-2 19 3 58-2 75 1V430H0Z" fill="url(#down)"/>`;
@@ -92,13 +95,13 @@ const first = {
     ${pull(262, 56, 470).replaceAll('--rope', '--rope-sky')}${scale(482, 56)}${words([[60, 140, 'sunk to the axles'], [60, 140 + big * 1.3, 'wheels blocked, then free']], '#1d120a')}`,
 };
 for (const [id, draw] of Object.entries(first)) if ($('#' + id)) $('#' + id).innerHTML = draw();
-$('#g-turn').innerHTML = `${soil}<g transform="translate(150 0)"><path d="M-8 58h16V318L0 344l-8-26z" fill="var(--rope)"/><path d="${flight}" fill="var(--rope)"/>
+if ($('#g-turn')) $('#g-turn').innerHTML = `${soil}<g transform="translate(150 0)"><path d="M-8 58h16V318L0 344l-8-26z" fill="var(--rope)"/><path d="${flight}" fill="var(--rope)"/>
   <path d="M-46 58h92v10h-92z" fill="#d8b27a"/>${bottle(-34)}${bottle(8)}</g>${pull(200, 82, 378)}
   <g font-size="20"><text x="215" y="40">press as the rover can</text><text x="402" y="89">then pull, scale</text><text x="215" y="230">10 cm screw</text></g>`;
 
 // the scoop: it lies on the ground, is dragged to the left and goes down as it goes
 const share = (x, y, a, o) => `<path d="M0 0L36-54L142-114L168-80Z" transform="translate(${x} ${y}) rotate(${a})" fill="var(--rope)" opacity="${o}"/>`;
-$('#g-plough').innerHTML = `${soil}<path d="M520 88Q400 120 250 330" fill="none" stroke="#d3bfa6" stroke-width="2.500" stroke-dasharray="7 8"/>${share(508, 86, 27, .3)}${share(392, 176, 14, .55)}
+if ($('#g-plough')) $('#g-plough').innerHTML = `${soil}<path d="M520 88Q400 120 250 330" fill="none" stroke="#d3bfa6" stroke-width="2.500" stroke-dasharray="7 8"/>${share(508, 86, 27, .3)}${share(392, 176, 14, .55)}
   <path d="M345 246L262 92L120 84" fill="none" stroke="#d3bfa6" stroke-width="10" stroke-linejoin="round"/>${share(250, 330, 0, 1)}
   <path d="M120 84H34" stroke="var(--rope)" stroke-width="4"/><path d="M38 76l-16 8 16 8z" fill="var(--rope)"/>
   <g font-size="20"><text x="${slim ? 400 : 452}" y="282">digs itself in</text><text x="${slim ? 400 : 452}" y="${slim ? 320 : 308}">while it is dragged</text></g>`;

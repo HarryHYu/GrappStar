@@ -2,7 +2,7 @@
 // in stubs/ and the simulated hardware in sim_world.cpp, with the dart's HTTP API on a local TCP port.
 //
 //   ./kedge_sim [--port N] [--reset poweron|software|brownout|panic|task_wdt|int_wdt|wdt|reset_pin|deepsleep|other]
-//               [--no-ina] [--no-bno] [--millis-start N]
+//               [--no-ina] [--no-bno] [--no-acc] [--millis-start N]
 //
 // Simulator control (GET, handled before the sketch sees the request, only for paths under /sim/):
 //   /sim/state                      plant positions, motor drive and currents, INA219 registers, IMU, knobs (JSON)
@@ -30,7 +30,7 @@ extern esp_reset_reason_t simResetReason;
 namespace {
 
 void usage() {
-  fprintf(stderr, "usage: kedge_sim [--port N] [--reset REASON] [--no-ina] [--no-bno] [--millis-start N]\n");
+  fprintf(stderr, "usage: kedge_sim [--port N] [--reset REASON] [--no-ina] [--no-bno] [--no-acc] [--millis-start N]\n");
   exit(2);
 }
 
@@ -112,6 +112,7 @@ int main(int argc, char** argv) {
     else if (a == "--reset" && more) { if (!parseReset(argv[++i], simResetReason)) usage(); }
     else if (a == "--no-ina") boot.inaPresent = false;
     else if (a == "--no-bno") boot.bnoPresent = false;
+    else if (a == "--no-acc") boot.accPresent = false;
     else if (a == "--millis-start" && more) millisStart = (uint32_t)strtoul(argv[++i], nullptr, 0);
     else usage();
   }

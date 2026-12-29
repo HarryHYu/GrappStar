@@ -544,6 +544,38 @@ class SimTest(unittest.TestCase):
         finally:
             self.sim_set(imu_gone=0); self.get("/stop")
 
+    def test_175_accelerometer_reports_missing_is_no_live_sensor(self):
+        """The request for the accelerometer reports was lost (chip reset, bad moment on the bus) while the attitude reports came
+        back. The old gravity must not pass for a live reading: a dart on its back was then "upright" and drilled into the air,
+        and an armed dart could not see its launch."""
+        self.get("/stop"); self.sim_set(kick_pos=0, deploy_pos=0, pose=0); time.sleep(1.0)
+        try:
+            self.sim_set(acc_dead=1); self.sim_set(pose=180); time.sleep(1.6)
+            s = self.get_status()
+            self.assertFalse(s["imu_ok"], s)
+            self.assertNotEqual(s["orient"], "upright", s)
+            self.assertRefused("/arm?auto=0", "no IMU")
+            self.sim_set(acc_dead=0)                         # heard at the next try (every 2 s)
+            s = self.wait_for(lambda s: s["imu_ok"], 5.0, "accelerometer asked for again", poll=0.1)
+            time.sleep(0.5); self.assertGreater(self.get_status()["tilt_deg"], 150)
+        finally:
+            self.sim_set(acc_dead=0, pose=0); self.get("/stop"); self.get("/arm?on=0"); time.sleep(2.5)
+
+    def test_176_no_tilt_before_the_first_accelerometer_report(self):
+        """Power-on and the accelerometer never reports: the start value must not read as "belly down, 0 deg"."""
+        port = free_port()
+        p = subprocess.Popen([SIM, "--port", str(port), "--no-acc"], stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        try:
+            seen = set(); t0 = time.time()
+            while time.time() - t0 < 6:
+                try:
+                    with urllib.request.urlopen(f"http://127.0.0.1:{port}/status", timeout=2) as r: seen.add(json.loads(r.read())["orient"])
+                except OSError: pass
+                time.sleep(0.05)
+            self.assertEqual(seen, {"unknown"})
+        finally:
+            p.terminate(); p.wait(5)
+
     def test_18_stuck_i2c_bus_leaves_the_web_server_alive(self):
         """A data line held low: every transfer takes 20 ms and fails, so a tick is longer than its 5 ms period."""
         self.get("/stop"); time.sleep(0.6)
@@ -560,6 +592,26 @@ class SimTest(unittest.TestCase):
         finally:
             self.sim_set(bus_stuck=0)
         self.wait_for(lambda s: s["ina_ok"] and s["imu_ok"], 5.0, "both sensors back", poll=0.2)
+
+    def test_185_a_silent_connection_blocks_neither_stop_nor_the_anchor(self):
+        """A browser opens a spare connection and sends nothing on it. The ESP32 web server then serves nobody else for 5 s: STOP
+        came through late, and a running anchor, asked for all the time, heard nothing for 3 s and stopped half way."""
+        self.get("/stop"); self.sim_set(kick_pos=0, deploy_pos=0, pose=0, ground=1e9); time.sleep(1.0)
+        spare = []
+        try:
+            self.assertEqual(self.get("/auto")[0], 200); time.sleep(0.5)
+            spare.append(socket.create_connection(("127.0.0.1", self.port)))
+            t0 = time.time()
+            while time.time() - t0 < 5.0:                    # the Jetson goes on asking
+                s = self.get("/status", timeout=8); time.sleep(0.2)
+            s = self.get_status()
+            self.assertIsNone(s["link_stopped"], s); self.assertEqual(s["phase"], "ANCHORING", s)
+            spare.append(socket.create_connection(("127.0.0.1", self.port))); time.sleep(0.1)
+            t = time.time(); self.assertEqual(self.get("/stop", timeout=8)[0], 200)
+            self.assertLess(time.time() - t, 1.5, "STOP behind a silent connection")
+        finally:
+            for c in spare: c.close()
+            self.get("/stop"); self.sim_set(ground=-1, deploy_pos=0)
 
     def test_190_v51_a_step_stops_when_nothing_is_heard(self):
         self.get("/stop"); self.sim_set(kick_pos=0, deploy_pos=0, pose=0, ground=1e9)

@@ -1,5 +1,6 @@
 // Host implementation of the WebServer stub: a small blocking HTTP/1.1 server on a POSIX socket.
-// One request per handleClient() call, served on the calling thread (the sketch's loop), then the connection closes.
+// One request per handleClient() call, served on the calling thread (the sketch's loop), then the connection closes. As in the
+// ESP32 core one connection is held at a time: while it sends nothing, nobody else is served, for up to HTTP_MAX_DATA_WAIT.
 #include "WebServer.h"
 #include <arpa/inet.h>
 #include <errno.h>
@@ -89,13 +90,21 @@ bool WebServer::readRequest(int fd) {
   return true;
 }
 
+// true when something can be read, also the end of a connection that was closed
+bool WebServer::ClientRef::available() { pollfd p = {w->client_, POLLIN, 0}; return w->client_ >= 0 && poll(&p, 1, 0) > 0; }
+
 void WebServer::handleClient() {
   if (listenFd_ < 0) return;
-  int fd = accept(listenFd_, nullptr, nullptr);
-  if (fd < 0) return;
-  int one = 1; setsockopt(fd, IPPROTO_TCP, TCP_NODELAY, &one, sizeof one);
-  client_ = fd; sent_ = chunked_ = streaming_ = false; contentLength_ = CONTENT_LENGTH_NOT_SET;
-  if (readRequest(fd)) {
+  if (_currentStatus == HC_NONE) {
+    client_ = accept(listenFd_, nullptr, nullptr);
+    if (client_ < 0) return;
+    int one = 1; setsockopt(client_, IPPROTO_TCP, TCP_NODELAY, &one, sizeof one);
+    _currentStatus = HC_WAIT_READ; _statusChange = millis();
+  }
+  if (!_currentClient.available() && millis() - _statusChange <= HTTP_MAX_DATA_WAIT) return;   // held, nobody else is served
+  int fd = client_; _currentStatus = HC_NONE;
+  sent_ = chunked_ = streaming_ = false; contentLength_ = CONTENT_LENGTH_NOT_SET;
+  if (_currentClient.available() && readRequest(fd)) {
     String u(uri_);
     bool done = false;
     if (simHook && u.startsWith("/sim/")) done = simHook(*this, u);   // simulator control, before the sketch

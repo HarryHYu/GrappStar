@@ -30,8 +30,14 @@ def verdict_height(a, n, b, m):
     return "WRONG" if span(a, n, b, m)[1] < .35 else "open"
 
 
+def ratio(turn, tape):
+    """taped / turning, middle (geometric) and 95 % interval, Welch. At least 3 % error of one reading"""
+    x, y = np.log(turn), np.log(tape); a, b = max(np.var(x, ddof=1), .03**2)/len(x), max(np.var(y, ddof=1), .03**2)/len(y); v = (a+b)**2/(a*a/(len(x)-1)+b*b/(len(y)-1)); z = 1.96; t = z+(z**3+z)/4/v+(5*z**5+16*z**3+3*z)/96/v**2+(3*z**7+19*z**5+17*z**3-15*z)/384/v**3
+    d, s = y.mean()-x.mean(), t*math.sqrt(a+b); return math.exp(d), math.exp(d-s), math.exp(d+s)
+
+
 def verdict_wheels(turn, tape, r, tipped=0.):
-    """pulls at the low line; tipped: share of the taped tries that tipped, their true pull is higher, so many of them forbid the word WRONG"""
+    """pulls at the low line; tipped: share of tries that tipped, the larger of the two groups; their true pull is higher, so many of them forbid the word WRONG"""
     if len(turn) < 3 or len(tape) < 3: return "open"
     if shuffled(turn, tape, r) <= LIMIT: return "holds"
-    d = np.log(tape).mean()-np.log(turn).mean(); se = math.sqrt(np.var(np.log(turn), ddof=1)/len(turn)+np.var(np.log(tape), ddof=1)/len(tape)); return "WRONG" if d+2.1*se < math.log(1.5) and tipped <= .2 else "open"
+    return "WRONG" if ratio(turn, tape)[2] < 1.5 and tipped <= .2 else "open"

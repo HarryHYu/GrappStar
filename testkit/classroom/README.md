@@ -8,6 +8,7 @@ The whole idea on a table: **a rover pulls itself towards an anchor.** Indoors t
 
 | Paper | |
 |---|---|
+| **A teacher starts here** | [start_here.pdf](start_here.pdf): three lessons, copies, shopping list for 30 students |
 | For the table | [classroom_sheet.pdf](classroom_sheet.pdf), one page: "Which anchor holds most?", 3 anchors, 3 tries, three tricks |
 | For building | [how_it_goes_together.pdf](how_it_goes_together.pdf), one page, five pictures and the click |
 | The fourth anchor | [draw_your_own_card.pdf](draw_your_own_card.pdf) (two cards on a page) and [draw_your_own.scad](draw_your_own.scad) |
@@ -16,16 +17,17 @@ The whole idea on a table: **a rover pulls itself towards an anchor.** Indoors t
 
 ## Print
 
-**A school, eight sets:** [`plate_draft_all.3mf`](plate_draft_all.3mf), all nine parts on one bed, **2 h 56, 91 g** a set.
-0.4 mm nozzle, **0.28 mm layers**, 2 walls, 5 % infill, 3 top and bottom layers, 0.55 mm lines, no brim, no supports.
-Only 4 minutes under three hours, by PrusaSlicer's estimate; the exact settings are in `draft.py` and `slices.json`. Another slicer or a slower printer will differ.
+**Every plate file carries its settings** (PLA): the **rover 3 walls and 20 % infill**, the **anchors 100 %** (their shape and weight stay the same for everybody). Times and grams are PrusaSlicer's estimate (`slices.json`), not Bambu Studio's.
 
-| Finer | Parts | Time | Grams |
+| File | What | Time | Grams |
 |---|---|---|---|
-| `plate_1_rover.3mf` | two sides, two wheel pairs, winch, catch | 3 h 22 | 64 |
-| `plate_2_anchors.3mf` | the three anchors | 1 h 46 | 30 |
+| `plate_draft_all.3mf` (a school: all nine, 0.28 mm) | 1 set | **3 h 26** | 122 |
+| | 8 sets | 27 h | 1.0 kg |
+| | 30 sets | 103 h | 3.7 kg |
+| `plate_1_rover.3mf` (0.2 mm) | rover | 3 h 40 | 71 |
+| `plate_2_anchors.3mf` (0.2 mm) | three anchors | 2 h 04 | 52 |
 
-Finer: PLA, 0.2 mm layers, 2 walls, 15 % infill, 3 mm outer brim. No supports, no screws, no glue. PrusaSlicer 2.7.2 gave no warnings.
+The school figure is the rover parts and the anchors sliced apart and added (the plate sets the rover parts lighter one by one; not checked in Bambu Studio). Changing plates is not counted. That the rover is strong enough at 20 % is judged from the shape (3 walls fill most of every bar, plate and shaft), **not tested**.
 
 The fourth anchor is printed by itself: draw it, save the STL, print it standing on the knob. `stl/anchor_yours_example.stl` is the example in the template.
 
@@ -61,6 +63,10 @@ All are over 32 mm; the closest is the catch at 33.3 mm. Wheels are 35 mm, the h
 
 `anchor_sim.py` plays 20 000 classes of 6 groups with 3 tries (`anchor_sim.txt`). **All spreads of the hands are our assumptions.** With them, depth, filling and saying "now it has given way" make the numbers jump most; a tape flag, stir-level-tap and a toothpick each cut that by about half or more. The plate is top in at least 5 of 6 groups in 94 of 100 classes before and 100 after; in all 6 groups in 65 before and 99 after. If the real plate holds only 1.3 times the screw, 5 of 6 falls to 82.
 
+## A contest
+
+[contest.md](contest.md): "draw your own anchor" with the same 48 squares of card for everyone, simulated under four rules.
+
 ## No printer
 
 The same lesson with a rover from card: page 3 of the lesson, cutting sheet [no_printer_sheet.pdf](no_printer_sheet.pdf) (A4, print at 100 %, two groups). `no_printer.py` draws it and plays the measurements through (`no_printer_check.txt`). By our sums only; nobody has built one.
@@ -75,9 +81,9 @@ The same lesson with a rover from card: page 3 of the lesson, cutting sheet [no_
 
 ## The sums behind the sheet
 
-- Rover about 65 g, its middle of weight about 35 mm behind the front axle (front wheels at the book).
+- Rover about 70 g as sliced (**weigh yours**), its middle of weight about 34 mm behind the front axle (front wheels at the book).
 - The body turns about the front axle. The back lifts when pull x (distance of the line from the axle) is more than weight x 35 mm.
-- Rover on books, level with the salt. High line: about 75 mm from the axle, so **about 30 g**. Low line: about 1 cm, so **about 190 g**.
+- Rover on the table, the thread over the table edge to the cup, 15 cm ahead. High line: about 75 mm from the axle, so **about 33 g**. Low line: about 1 cm, so **about 205 g**.
 - Anchors, 45 mm deep in table salt, pulled sideways about 35 mm over the sand (Broms' sum for a short pile): flat plate 34 mm **about 85 g**, screw 16 mm **about 40 g**, peg 10 mm **about 25 g** (rice: two thirds). Half or double would not surprise us.
 
 ## Not checked
@@ -93,4 +99,5 @@ Nothing is printed. That the clicks are neither too stiff nor too loose, that th
     python lesson_check.py                # lesson_check.txt
     python no_printer.py                  # the cutting sheet and its sums
     python anchor_sim.py                  # pictures/spread.webp, anchor_sim.txt
+    python contest_sim.py                 # contest_sim.txt
     python sheet.py                       # the other .pdf                (reportlab, pillow, Liberation Sans)

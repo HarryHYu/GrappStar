@@ -87,5 +87,30 @@ class Films(unittest.TestCase):
             shutil.rmtree(d)
 
 
+class Folder(unittest.TestCase):
+    def test_folder_table_has_the_columns_and_no_doubtful_number(self):
+        import csv, os, shutil, subprocess, tempfile, cv2
+        d = tempfile.mkdtemp()
+        try:
+            v = cv2.VideoWriter(os.path.join(d, "IMG_1.mp4"), cv2.VideoWriter_fourcc(*"mp4v"), 30, (640, 480))
+            for _ in range(20): v.write(np.full((480, 640, 3), 90, np.uint8))
+            v.release()
+            rows = R.folder(d)
+            with open(os.path.join(d, "CHECK_FIRST_T2_pull_out.csv"), encoding="utf-8") as f: table = list(csv.DictReader(f))
+            self.assertEqual(table[0]["film"], "IMG_1.mp4")
+            self.assertEqual(table[0]["peak_kg"], "")                # nothing to read: no number
+            self.assertIn("by eye", table[0]["note"])
+            self.assertIn("stopped_by", table[0])
+        finally:
+            shutil.rmtree(d)
+
+    def test_a_doubtful_highest_value_is_not_put_in_the_table(self):
+        s = dict(peak=3.0, doubt_near_peak=0, blind=0.0)
+        self.assertAlmostEqual(R.surely_highest(dict(summary=s, unit="kg")), 3.0)
+        self.assertIsNone(R.surely_highest(dict(summary=dict(s, doubt_near_peak=2), unit="kg")))
+        self.assertIsNone(R.surely_highest(dict(summary=dict(s, blind=1.0), unit="kg")))
+        self.assertIsNone(R.surely_highest(dict(summary=s, unit=None)))
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -54,8 +54,9 @@ double ground = -1, tipIn = 0, scratchMs = 0;   // ground knob; mm the tips are 
 double tilt = 0, flankRest = 0, invRest = 175, rollFrom = -1; int side = 1; bool inv = false, attOn = false;
 uint64_t lastAdvanceUs = 0;
 struct Knobs {
-  bool inaDead = false, legAir = false, drillJam = false, kickJam = false, deployJam = false, imuDead = false;
+  bool inaDead = false, legAir = false, drillJam = false, kickJam = false, deployJam = false, imuDead = false, accDead = false;
   bool imuGone = false, busStuck = false;
+  double drillMa = 1e9;                        // drill_ma=X: the drills draw X mA at full duty (bench: 0 = no motor, under 0 = VIN+/VIN- swapped); 1e9 = the plant
   double railV = 7.6, accelNoise = 0.02, soilAt = -1;   // soilAt: v4.1 soil, see soilStuck
   bool drillGearReverse = false;                // v32 as built: direct drive (a tip planetary would reverse the sleeves)
   uint32_t imuXferUs = 0;
@@ -126,7 +127,7 @@ double motorMa(int m) {
       ma = stalled ? STALL : (dir > 0 && rollFrom >= 0 ? DEPLOY_ROLL : dir > 0 && tailMm() > 0 ? DEPLOY_TAIL : DEPLOY_FREE);
       break;
     }
-    case DRILLS: ma = K.drillJam ? DRILL_JAM : dir < 0 ? DRILL_REV : (deployPos >= DEPLOY_DIG ? DRILL_DIG : DRILL_AIR); break;
+    case DRILLS: ma = K.drillMa < 1e9 ? K.drillMa : K.drillJam ? DRILL_JAM : dir < 0 ? DRILL_REV : (deployPos >= DEPLOY_DIG ? DRILL_DIG : DRILL_AIR); break;
     case FOOT: ma = 0; break;                  // nothing on DRV#2 B
   }
   return ma * (d / 255.0) * (d / 255.0);   // slow decay: supply current ~ duty squared
@@ -218,7 +219,7 @@ ImuReport makeReport(uint8_t sensor, uint64_t t) {
 }
 void collect(Sensor& s, uint8_t id, uint64_t now, std::vector<ImuReport>& out) {
   if (!s.intervalUs) return;
-  if (!s.nextUs || K.imuDead || K.imuGone) { s.nextUs = now + s.intervalUs; return; }
+  if (!s.nextUs || K.imuDead || K.imuGone || (id == 0x01 && K.accDead)) { s.nextUs = now + s.intervalUs; return; }
   int n = 0;
   while (s.nextUs <= now && n < 80) { out.push_back(makeReport(id, s.nextUs)); s.nextUs += s.intervalUs; n++; }
   if (s.nextUs <= now) s.nextUs = now + s.intervalUs;   // far behind (debugger pause): the chip drops reports too
@@ -267,7 +268,7 @@ bool imuAcks() { Lock l(mu); return bnoPresent && !K.imuGone && !K.busStuck; }
 bool busStuck() { Lock l(mu); return K.busStuck; }
 bool imuEnable(uint8_t sensor, uint32_t intervalUs) {
   Lock l(mu);
-  if (!bnoPresent || K.imuDead || K.imuGone) return false;
+  if (!bnoPresent || K.imuDead || K.imuGone || (sensor == 0x01 && K.accDead)) return false;
   Sensor* s = sensor == 0x01 ? &accel : (sensor == 0x08 ? &grv : nullptr);
   if (!s) return false;
   s->intervalUs = intervalUs; s->nextUs = 0;
@@ -332,7 +333,7 @@ std::vector<TraceStep> launchTrace(double pushMs, double flightMs, bool impact) 
 
 void boot(const BootOptions& o) {
   Lock l(mu);
-  bnoPresent = o.bnoPresent; K.inaDead = !o.inaPresent;
+  bnoPresent = o.bnoPresent; K.inaDead = !o.inaPresent; K.accDead = !o.accPresent;
   inaPowerOn(); lastAdvanceUs = nowUs();
 }
 
@@ -351,6 +352,7 @@ static bool parseBool(const std::string& v, bool& out) {
 //   rail_v=<volts>   motor rail voltage read by the INA219 (default 7.6)
 //   kick_pos=<0..3800>, deploy_pos=<0..1550>        put the leg / the pods somewhere
 //   imu_dead=0|1     BNO085 stops sending reports
+//   acc_dead=0|1     only the accelerometer reports stop (asking for them was not heard); the attitude goes on
 //   imu_gone=0|1     BNO085 off the bus (wire open, no power): no acknowledge. Back to 0 = it starts again after a reset
 //   bus_stuck=0|1    a data line held low: every I2C transfer fails after 20 ms
 //   bno_reset=1      BNO085 resets: all reports off until re-enabled, wasReset() true once
@@ -374,6 +376,7 @@ bool setKnob(const std::string& key, const std::string& v, std::string& err) {
   }
   if (key == "ina_brownout") { inaPowerOn(); return true; }
   if (key == "imu_dead") { if (!parseBool(v, b)) { err = "imu_dead: want 0 or 1"; return false; } K.imuDead = b; return true; }
+  if (key == "acc_dead") { if (!parseBool(v, b)) { err = "acc_dead: want 0 or 1"; return false; } K.accDead = b; if (b) accel = Sensor(); return true; }
   if (key == "bus_stuck") { if (!parseBool(v, b)) { err = "bus_stuck: want 0 or 1"; return false; } K.busStuck = b; return true; }
   if (key == "imu_gone") {
     if (!parseBool(v, b)) { err = "imu_gone: want 0 or 1"; return false; }
@@ -383,6 +386,7 @@ bool setKnob(const std::string& key, const std::string& v, std::string& err) {
   if (key == "bno_reset") { accel = Sensor(); grv = Sensor(); fifo.clear(); imuResetPending = true; return true; }
   if (!num) { err = "unknown knob or not a number: " + key + "=" + v; return false; }
   if (key == "rail_v") { K.railV = x; return true; }
+  if (key == "drill_ma") { K.drillMa = x; return true; }
   if (key == "pose") { setPose(std::max(0.0, std::min(180.0, x)), side); adopted = false; return true; }
   if (key == "side") { side = x < 0 ? -1 : 1; attOn = true; adopted = false; return true; }
   if (key == "kick_pos") { kickPos = std::max(0.0, std::min(KICK_TRAVEL, x)); return true; }

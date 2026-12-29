@@ -1,11 +1,13 @@
-"""A very small learned judge (a forest of decision trees, OpenCV only), taught on real photos by train_tiny.py.
+"""A very small learned judge (a forest of decision trees, walked with numpy), taught on real photos by train_tiny.py.
 Use: scanner.py --net tiny_net.py. It says SOFT only when most trees agree; in doubt it says "do not know"."""
 import os
 
 import cv2
 import numpy as np
 
-MODEL = os.path.join(os.path.dirname(os.path.abspath(__file__)), "tiny_forest.yml.gz")
+from forest import Forest
+
+MODEL = os.path.join(os.path.dirname(os.path.abspath(__file__)), "tiny_forest.npz")
 SOFT_SURE = 0.75          # this share of the trees must say soft. Set on the "tune" photos of real_test.py
 GRASS_SURE = 0.45
 STONE_SURE = 0.65          # higher: smooth sand is then more often grey than red
@@ -35,11 +37,7 @@ def features(square):
 
 def shares(forest, x):
     """share of the trees for soft, grass, stone"""
-    votes = forest.getVotes(x, 0)
-    names, counts = votes[0].astype(int), votes[1:].astype(np.float32)
-    out = np.zeros((len(x), 4), np.float32)
-    out[:, names] = counts / counts.sum(1, keepdims=True)
-    return out[:, 1:4]
+    return forest.shares(x)
 
 
 def decide(p):
@@ -56,6 +54,6 @@ def decide(p):
 def classify(squares):
     global _forest
     if _forest is None:
-        _forest = cv2.ml.RTrees_load(MODEL)
+        _forest = Forest(MODEL)
     x = np.stack([features(s) for s in squares])
     return [decide(p) for p in shares(_forest, x)]

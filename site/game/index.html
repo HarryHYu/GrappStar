@@ -71,7 +71,7 @@ body:has(.screen:not([hidden])) #note{display:none}
 </head>
 <body>
 <main style="display:contents">
-<noscript><p style="position:relative;z-index:99;max-width:32em;margin:0 auto;padding:16px;background:#181513;color:#f4efe8;font:1rem/1.5 system-ui,sans-serif">This page needs JavaScript. <a href="../machine.html" style="color:#E8622C">See the pictures and numbers instead</a>, or go <a href="../index.html" style="color:#E8622C">back to the start</a>.</p></noscript>
+<noscript><p style="position:relative;z-index:99;max-width:32em;margin:0 auto;padding:16px;background:#181513;color:#f4efe8;font:1rem/1.5 system-ui,sans-serif">This page needs JavaScript. <a href="../dart.html" style="color:#E8622C">See the pictures and numbers instead</a>, or go <a href="../index.html" style="color:#E8622C">back to the start</a>.</p></noscript>
 <canvas id="c" aria-label="Game field. Swipe to throw, tap to drill, hold to winch. The space bar taps and holds too."></canvas>
 <div class="hud" id="hud" hidden><button id="bMenu" aria-label="Levels">☰</button><b id="title"></b><button id="bAgain" aria-label="Start this level again">↻</button><button id="bMute" aria-label="Sound on or off">🔊</button></div>
 <div id="heads" hidden><button id="hDrill">▼ Drill head</button><button id="hBlade">◣ Blade head</button></div>
@@ -93,7 +93,7 @@ body:has(.screen:not([hidden])) #note{display:none}
 <div class="screen" id="result" hidden><div class="card">
   <h2 id="rTitle"></h2><div class="stars" id="rStars"></div><p id="rText"></p>
   <div id="share" hidden><textarea id="shareText" rows="3" readonly aria-label="Your result"></textarea><div class="row"><button id="bCopy">Share</button></div></div>
-  <p id="rStop" hidden><a href="../stop_in_time/index.html" style="color:var(--o);font-weight:700;pointer-events:auto">▶ One more game: STOP IN TIME</a></p>
+  <p id="rStop" hidden><a href="../rescue/index.html" style="color:var(--o);font-weight:700;pointer-events:auto;display:inline-block;padding:8px">Next: would a real rover get out? ▶</a><br><a href="../films.html" style="color:var(--dim);pointer-events:auto;display:inline-block;padding:8px">Real: films of the machine</a></p>
   <div class="row"><button id="rMenu">Levels</button><button id="rAgain">Again</button><button class="go" id="rNext">Next</button></div>
 </div></div>
 </main>
@@ -455,7 +455,7 @@ function showResult() {
   }
   if (L.lesson) text = won ? L.learn : "Wheels without the pull only dig. Try again.";
   $("rText").textContent = text;
-  $("rStop").hidden = !(won && (i === LEVELS.length - 1 || i === 105));   // the end of the big game
+  $("rStop").hidden = !(won && (i >= 2 || daily));                          // the way on, after a few levels
   $("rNext").hidden = daily || !won || i === LEVELS.length - 1 || i === 105;
   (won ? $("rNext").hidden ? $("rMenu") : $("rNext") : $("rAgain")).focus({ preventScroll: true });
   for (let n = 0; n < stars; n++) setTimeout(() => SFX.star(n), n * 350 + 200);

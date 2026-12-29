@@ -24,7 +24,7 @@ except ImportError as e:
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 from draw import screen                                   # noqa: E402
-from ground import Camera, ROWS                           # noqa: E402
+from ground import CELL_PX, COLS, Camera, ROWS                           # noqa: E402
 from judge import UNKNOWN, Steady, best_spot, judge, load_network  # noqa: E402
 
 NAME = "ground scanner (q = quit)"
@@ -127,7 +127,7 @@ class Film:
         self.writer = cv2.VideoWriter(self.path, cv2.VideoWriter_fourcc(*"mp4v"), FILM_FPS, (1920, 1080))
         if not self.writer.isOpened():
             raise OSError("cannot write " + self.path)
-        self.start, self.written = None, 0
+        self.start, self.written, self.broken = None, 0, ""
         # writing runs beside the picture; if the disk or the encoder is slow, pictures are left out, the screen never waits
         self.todo = queue.Queue(maxsize=4)
         self.thread = threading.Thread(target=self._write, daemon=True)
@@ -139,9 +139,15 @@ class Film:
             if item is None:
                 return
             picture, times = item
-            big = fit(picture, 1920, 1080)
-            for _ in range(times):
-                self.writer.write(big)
+            if self.broken:
+                continue
+            try:
+                big = fit(picture, 1920, 1080)
+                for _ in range(times):
+                    self.writer.write(big)
+            except Exception as e:
+                self.broken = "RECORDING BROKE: %s (press f twice to start again)" % str(e).split("\n")[0][:80]
+                print(self.broken)
 
     def add(self, picture, now):
         self.start = now if self.start is None else self.start
@@ -233,13 +239,31 @@ def hide(labels, camera, boxes, w, h):
     return labels
 
 
+def get_judge(wanted):
+    """-> (judge, how often it looks, one line if the wanted one cannot run). Falls back: wanted -> start judge -> rules"""
+    problem = ""
+    for path in dict.fromkeys([wanted, NET] if wanted else [None]):
+        if path is None:
+            break
+        try:
+            net = load_network(path)
+            px = net.px                                       # one trial on a plain picture: does it really run here?
+            trial = np.random.default_rng(0).integers(60, 120, (ROWS * px, COLS * px, 3), np.uint8)
+            net(trial, np.full(trial.shape[:2], 255, np.uint8), [100.0] * ROWS)
+            return net, 3, problem
+        except Exception as e:
+            print("%s cannot run here: %s" % (os.path.basename(path), str(e).strip().split("\n")[0][:150]))
+            problem = "%s cannot run here, using %s" % (os.path.basename(path), "the start judge" if path != NET else "the rules")
+    return judge, 1, problem
+
+
 class Scanner:
     """one picture in, one finished screen out"""
     def __init__(self, camera, network=None, people=None):
         self.camera, self.people = camera, people
-        self.every, self.n = (3 if network else 1), 0       # the learned judge is slower: it looks at every 3rd picture
-        self.steady = Steady(3 if network else 5)
-        self.judge = load_network(network) if network else judge
+        self.judge, self.every, self.warning = get_judge(network)
+        self.n = 0                                          # the learned judge is slower: it looks at every 3rd picture
+        self.steady = Steady(3 if self.every > 1 else 5)
         self.labels, self.spot = None, None
 
     def __call__(self, frame, note="", show_horizon=False):
@@ -248,7 +272,7 @@ class Scanner:
         h, w = frame.shape[:2]
         now = (self.camera.height, self.camera.tilt, w, h)
         if self.labels is None or self.n % self.every == 0 or now != self.seen:
-            view, inside = self.camera.top_view(frame)
+            view, inside = self.camera.top_view(frame, getattr(self.judge, "px", CELL_PX))
             widths = [self.camera.pixels_per_cell(r, w, h) for r in range(ROWS)]
             self.judged = self.steady(self.judge(view, inside, widths))
             self.seen = now
@@ -258,7 +282,8 @@ class Scanner:
         if boxes:
             self.labels = hide(self.labels.copy(), self.camera, boxes, w, h)
         self.spot = None if why else best_spot(self.labels, self.camera, w, h)
-        return screen(frame, self.camera, self.labels, self.spot, note, show_horizon, why or "no good spot seen")
+        return screen(frame, self.camera, self.labels, self.spot, note, show_horizon, why or "no good spot seen",
+                      "  |  ".join(t for t in (self.warning, getattr(self.camera, "problem", "")) if t))
 
 
 def key(k, camera):
@@ -279,7 +304,9 @@ def which_judge(a):
     """the file that judges, or None for the colour and outline rules"""
     if a.net:
         return a.net
-    if a.rules or not hasattr(cv2, "ml") or not os.path.exists(os.path.join(HERE, "tiny_forest.yml.gz")):
+    if a.fine:
+        return os.path.join(HERE, "ground_net.py")          # second learned judge: finer squares, slower (README)
+    if a.rules:
         return None
     return NET
 
@@ -297,7 +324,7 @@ def check(a):
     cap, frame, n = got
     cap.release()
     s = Scanner(Camera.load(a.settings, height=a.height, tilt=a.tilt, hfov=a.hfov), which_judge(a), People(True))
-    print("judge    %s" % (os.path.basename(which_judge(a)) if which_judge(a) else "rules"))
+    print("judge    %s" % (s.warning or (os.path.basename(which_judge(a)) if which_judge(a) else "rules")))
     t = time.perf_counter()
     for _ in range(20):
         s(frame.copy())
@@ -317,6 +344,7 @@ def main(argv=None):
     p.add_argument("--tilt", type=float, help="camera looks down by this many degrees")
     p.add_argument("--hfov", type=float, help="opening of the lens from left to right, degrees (standard 72)")
     p.add_argument("--net", help="a python file with classify(squares) to judge the squares")
+    p.add_argument("--fine", action="store_true", help="the second learned judge: better grass, less wrong red on earth, slower")
     p.add_argument("--rules", action="store_true", help="the colour and outline rules instead of the small learned judge")
     p.add_argument("--check", action="store_true")
     p.add_argument("--save", help="write the scanned film to this file and open no window")
@@ -348,6 +376,8 @@ def main(argv=None):
             out = scanner(frame, message if now < message_until else "", now < set_until)
             if film:
                 film.add(out, now)
+                if film.broken:
+                    message, message_until = film.broken, now + 2
             shown = out
             if film:                                        # the red dot is only on the screen, not in the film
                 shown = out.copy()

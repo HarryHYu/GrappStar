@@ -1,0 +1,46 @@
+dry loose sand       RFT scaled 3.7 / 5.6 / 7.5, raw 11 | soil program 4.2 | old (3, 4, 5)
+dry firm sand        RFT scaled 8.1 / 11.6 / 17.7, raw 28 | soil program 6.0 | old (5, 6, 8)
+damp sand            RFT scaled 17.8 / 24.1 / 31.7, raw 81 | soil program 11.8 | old (10, 14, 19)
+dug bed              RFT scaled 13.9 / 18.8 / 24.5, raw 61 | soil program 15.2 | old (12, 17, 23)
+settled moist loam   RFT scaled 33.6 / 47.0 / 63.7, raw 172 | soil program 28.5 | old (26, 38, 53)
+
+rope angle, soil program:
+  loose {0: 4.1, 6: 4.2, 15: 4.5, 30: 4.4}
+  damp {0: 11.5, 6: 11.8, 15: 12.3, 30: 13.2}
+  loam {0: 27.3, 6: 28.5, 15: 30.4, 30: 32.9}
+
+checks:
+  c_0.4              c 0.40 phi 30 dx 4 mu 0.35 v 0.10: 7.0 N
+  c_1                c 1.00 phi 30 dx 4 mu 0.35 v 0.10: 10.8 N
+  c_12               c 12.00 phi 30 dx 4 mu 0.35 v 0.10: 55.7 N
+  c_2.5              c 2.50 phi 30 dx 4 mu 0.35 v 0.10: 17.9 N
+  c_20               c 20.00 phi 30 dx 4 mu 0.35 v 0.10: 82.3 N
+  c_8                c 8.00 phi 30 dx 4 mu 0.35 v 0.10: 40.7 N
+  chk_loam_E3        c 5.00 phi 30 dx 4 mu 0.35 v 0.10: 30.7 N
+  chk_loam_K0        c 5.00 phi 30 dx 4 mu 0.35 v 0.10: 28.5 N
+  chk_loam_dx3       c 5.00 phi 30 dx 3 mu 0.35 v 0.10: 28.4 N
+  chk_loam_dx5       c 5.00 phi 30 dx 5 mu 0.35 v 0.10: 26.9 N
+  chk_loam_mu2       c 5.00 phi 30 dx 4 mu 0.20 v 0.10: 26.3 N
+  chk_loam_mu5       c 5.00 phi 30 dx 4 mu 0.55 v 0.10: 30.6 N
+  chk_loam_phi27     c 5.00 phi 27 dx 4 mu 0.35 v 0.10: 28.4 N
+  chk_loam_phi33     c 5.00 phi 33 dx 4 mu 0.35 v 0.10: 28.4 N
+  chk_loam_phi45     c 5.00 phi 45 dx 5 mu 0.35 v 0.10: 23.6 N
+  chk_loam_phi5      c 5.00 phi 5 dx 5 mu 0.35 v 0.10: 19.6 N
+  chk_loam_slow      c 5.00 phi 30 dx 4 mu 0.35 v 0.05: 28.5 N
+  chk_loose_E        c 0.00 phi 32 dx 4 mu 0.35 v 0.10: 4.7 N
+  chk_loose_dx3      c 0.00 phi 32 dx 3 mu 0.35 v 0.10: 4.6 N
+  chk_loose_dx5      c 0.00 phi 32 dx 5 mu 0.35 v 0.10: 4.9 N
+  chk_loose_slow     c 0.00 phi 32 dx 4 mu 0.35 v 0.05: 4.2 N
+  ring_bed           c 2.00 phi 28 dx 4 mu 0.35 v 0.10: 14.5 N
+  ring_loam          c 5.00 phi 30 dx 4 mu 0.35 v 0.10: 26.6 N
+  wet_g13            c 2.50 phi 30 dx 4 mu 0.35 v 0.10: 17.7 N
+  wet_g19            c 2.50 phi 30 dx 4 mu 0.35 v 0.10: 17.9 N
+  lug_10             at 2 to 5 mm 0.25, end 0.28 N
+  lug_20             at 2 to 5 mm 0.61, end 0.72 N
+  lug_30             at 2 to 5 mm 1.72, end 1.91 N
+  lug_40             at 2 to 5 mm 3.06, end 3.39 N
+  chi_90_fine        at 2 to 5 mm 96.95, end 367.37 N
+  chi_60             at 2 to 5 mm 173.27, end 231.99 N
+  chi_45             at 2 to 5 mm 131.32, end 171.21 N
+
+hold against cohesion, phi 30, 16 kN/m3: [(0.4, 7.0), (1, 10.8), (2.5, 17.9), (5, 28.5), (8, 40.7), (12, 55.7), (20, 82.3)]

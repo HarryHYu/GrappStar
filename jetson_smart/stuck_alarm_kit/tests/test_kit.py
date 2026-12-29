@@ -38,6 +38,11 @@ def vectors():
     for k in range(300):
         r = random.Random(k)
         wild.append([(r.choice([0, 29, 30, 200, -200, r.randrange(-900, 900)]), r.choice([None, 0, r.randrange(-900, 900), 100])) for _ in range(120)])
+    fixed += [[(w, g) for _, w, g in R.read(os.path.join(KIT, "tricky", n))] for n in sorted(os.listdir(os.path.join(KIT, "tricky")))]
+    for k in range(200):                  # small numbers: creeping, changes of direction, holes
+        r = random.Random(1000 + k)
+        w = r.choice([12, 25, -25, 200])
+        fixed.append([(w if r.random() < .97 else -w, r.choice([None, 0, 5, w, w // 3, w // 3, 60])) for _ in range(150)])
     return fixed + wild + [F.drive(k, dig=k % 2 == 0, seconds=30)[0] for k in range(100)]
 
 
@@ -115,3 +120,16 @@ def test_the_webcam_way_on_drawn_pictures():
     out = io.StringIO()
     s = W.log_from(((img, t) for img, t, _ in T.demo_pictures(plan)), E.eye(), .2, out)
     assert set(s[10:28]) == {"fine"} and s[-1] == "stop now" and out.getvalue().startswith("t_s,wheel_mm_s,ground_mm_s,state")
+
+
+# the right answer for each drive in tricky/; the last four are answers the program still gets WRONG, see TRICKY.md
+TRICKY = {"01_creeping_on_a_slope": True, "02_stuck_from_the_start": True, "03_sliding_back_uphill": True, "04_start_from_standstill": False,
+          "05_braking_downhill": False, "07_reverse_without_stopping": False, "09_stuck_but_data_has_holes": True, "12_half_a_second_missing": True,
+          "06_bump_of_half_a_second": True, "08_ground_sensor_frozen_low": True, "10_wheel_sensor_frozen": True, "11_one_other_wheel_spins": False}
+
+
+@pytest.mark.parametrize("name, shouts", TRICKY.items())
+def test_the_tricky_drives(name, shouts):
+    path = os.path.join(KIT, "tricky", name + ".csv")
+    assert any(s != "fine" for s in states([(w, g) for _, w, g in R.read(path)])) == shouts
+    assert R.main([path]) == 0

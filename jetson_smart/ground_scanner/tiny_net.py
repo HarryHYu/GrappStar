@@ -6,9 +6,9 @@ import cv2
 import numpy as np
 
 MODEL = os.path.join(os.path.dirname(os.path.abspath(__file__)), "tiny_forest.yml.gz")
-SOFT_SURE = 0.55          # this share of the trees must say soft. Set on the "tune" photos of real_test.py
+SOFT_SURE = 0.75          # this share of the trees must say soft. Set on the "tune" photos of real_test.py
 GRASS_SURE = 0.45
-STONE_SURE = 0.45
+STONE_SURE = 0.65          # higher: smooth sand is then more often grey than red
 _forest = None
 
 

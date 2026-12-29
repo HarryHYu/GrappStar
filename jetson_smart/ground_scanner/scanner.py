@@ -236,7 +236,9 @@ def hide(labels, camera, boxes, w, h):
 class Scanner:
     """one picture in, one finished screen out"""
     def __init__(self, camera, network=None, people=None):
-        self.camera, self.steady, self.people = camera, Steady(), people
+        self.camera, self.people = camera, people
+        self.every, self.n = (3 if network else 1), 0       # the learned judge is slower: it looks at every 3rd picture
+        self.steady = Steady(3 if network else 5)
         self.judge = load_network(network) if network else judge
         self.labels, self.spot = None, None
 
@@ -244,9 +246,14 @@ class Scanner:
         if frame.shape[1] > 1280:
             frame = fit(frame, 1280, int(round(frame.shape[0] * 1280 / frame.shape[1])))
         h, w = frame.shape[:2]
-        view, inside = self.camera.top_view(frame)
-        widths = [self.camera.pixels_per_cell(r, w, h) for r in range(ROWS)]
-        self.labels = self.steady(self.judge(view, inside, widths))
+        now = (self.camera.height, self.camera.tilt, w, h)
+        if self.labels is None or self.n % self.every == 0 or now != self.seen:
+            view, inside = self.camera.top_view(frame)
+            widths = [self.camera.pixels_per_cell(r, w, h) for r in range(ROWS)]
+            self.judged = self.steady(self.judge(view, inside, widths))
+            self.seen = now
+        self.n += 1
+        self.labels = self.judged
         why, boxes = self.people(frame) if self.people else ("", [])
         if boxes:
             self.labels = hide(self.labels.copy(), self.camera, boxes, w, h)
@@ -265,6 +272,18 @@ def key(k, camera):
     return True
 
 
+NET = os.path.join(HERE, "tiny_net.py")          # the start setting: it did better than the rules on real photos (README)
+
+
+def which_judge(a):
+    """the file that judges, or None for the colour and outline rules"""
+    if a.net:
+        return a.net
+    if a.rules or not hasattr(cv2, "ml") or not os.path.exists(os.path.join(HERE, "tiny_forest.yml.gz")):
+        return None
+    return NET
+
+
 def check(a):
     print("python  ", sys.version.split()[0])
     print("opencv  ", cv2.__version__)
@@ -277,7 +296,8 @@ def check(a):
         return 1
     cap, frame, n = got
     cap.release()
-    s = Scanner(Camera.load(a.settings, height=a.height, tilt=a.tilt, hfov=a.hfov), people=People(True))
+    s = Scanner(Camera.load(a.settings, height=a.height, tilt=a.tilt, hfov=a.hfov), which_judge(a), People(True))
+    print("judge    %s" % (os.path.basename(which_judge(a)) if which_judge(a) else "rules"))
     t = time.perf_counter()
     for _ in range(20):
         s(frame.copy())
@@ -296,7 +316,8 @@ def main(argv=None):
     p.add_argument("--height", type=float, help="camera above the ground, metres")
     p.add_argument("--tilt", type=float, help="camera looks down by this many degrees")
     p.add_argument("--hfov", type=float, help="opening of the lens from left to right, degrees (standard 72)")
-    p.add_argument("--net", help="a python file with classify(squares), used instead of the rules")
+    p.add_argument("--net", help="a python file with classify(squares) to judge the squares")
+    p.add_argument("--rules", action="store_true", help="the colour and outline rules instead of the small learned judge")
     p.add_argument("--check", action="store_true")
     p.add_argument("--save", help="write the scanned film to this file and open no window")
     p.add_argument("--window", action="store_true", help="a window, not full screen")
@@ -306,7 +327,7 @@ def main(argv=None):
         return check(a)
     camera = Camera.load(a.settings, height=a.height, tilt=a.tilt, hfov=a.hfov)
     source = Source(a.video, a.camera)
-    scanner = Scanner(camera, a.net, People(source.live))
+    scanner = Scanner(camera, which_judge(a), People(source.live))
     if a.save:
         return to_file(scanner, source, a.save)
 

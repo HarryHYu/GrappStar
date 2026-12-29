@@ -101,13 +101,23 @@ def load_network(path):
         raise ValueError(path + " has no classify(squares)")
 
     def with_net(view, inside, cell_widths):
-        out = judge(view, inside, cell_widths)
+        rules = judge(view, inside, cell_widths)
+        out = rules.copy()
+        core = cv2.erode(inside, np.ones((5, 5), np.uint8)) > 0
+        v = cv2.cvtColor(view, cv2.COLOR_BGR2HSV)[..., 2]
+        if core.any() and cv2.Laplacian(cv2.cvtColor(view, cv2.COLOR_BGR2GRAY), cv2.CV_32F)[core].var() < SHARP:
+            return np.full_like(out, UNKNOWN)
         where = [(r, c) for r in range(ROWS) for c in range(COLS) if cell_widths[r] >= MIN_CELL_PIXELS
                  and (inside[r * CELL_PX:(r + 1) * CELL_PX, c * CELL_PX:(c + 1) * CELL_PX] > 0).mean() >= MIN_INSIDE]
         if where:
             got = mod.classify([view[r * CELL_PX:(r + 1) * CELL_PX, c * CELL_PX:(c + 1) * CELL_PX].copy() for r, c in where])
             for (r, c), k in zip(where, got):
-                out[r, c] = k if k in NAMES else UNKNOWN
+                k = k if k in NAMES else UNKNOWN
+                sl = (slice(r * CELL_PX, (r + 1) * CELL_PX), slice(c * CELL_PX, (c + 1) * CELL_PX))
+                dim = v[sl][inside[sl] > 0].mean() < DARK
+                if (dim and k != GRASS) or (k == SOFT and rules[r, c] == STONE):   # in doubt it is never soft
+                    k = UNKNOWN
+                out[r, c] = k
         return out
     return with_net
 

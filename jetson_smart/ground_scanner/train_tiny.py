@@ -17,6 +17,11 @@ import real_test as R                          # noqa: E402
 import tiny_net as N                           # noqa: E402
 
 EACH = 500                                     # squares per group
+SOFT_EACH = 1500                               # more earth and sand: with 500 it hardly ever dared to say soft
+
+
+def quota(g):
+    return SOFT_EACH if g == "soft earth or sand" else EACH
 
 
 def pick(work):
@@ -33,13 +38,13 @@ def pick(work):
     ids = {g: [c["id"] for c in cats if c["name"] in v] for g, v in R.GROUPS.items()}
     want = {g: [] for g in R.GROUPS}
     for num in free:
-        if all(len(v) >= EACH for v in want.values()):
+        if all(len(v) >= quota(g) for g, v in want.items()):
             break
         if num not in names:
             continue
         lab = np.array(Image.open(io.BytesIO(maps.read(names[num]))))
         for g in R.GROUPS:
-            if len(want[g]) >= EACH:
+            if len(want[g]) >= quota(g):
                 continue
             stony = g == "stones or gravel"
             m = np.pad(np.isin(lab, ids[g]).astype(np.uint8), 1)
@@ -47,7 +52,7 @@ def pick(work):
                 d = cv2.distanceTransform(m, cv2.DIST_C, 3)
                 d[: int(d.shape[0] * (0.25 if stony else 0.4))] = 0
                 side = min(int(2 * d.max()) - 1, 192)
-                if side < (48 if stony else 80) or len(want[g]) >= EACH:
+                if side < (48 if stony else 80) or len(want[g]) >= quota(g):
                     break
                 i, j = np.unravel_index(d.argmax(), d.shape)
                 y, x = max(0, int(i) - 1 - side // 2), max(0, int(j) - 1 - side // 2)

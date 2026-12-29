@@ -20,7 +20,7 @@ Wait for the word DONE. The files are then in the folder `GrappStar` in your hom
 
 **Which plate may be printed?**
 
-**Until 28 December this small one is enough: [`First_week.zip`](../next_version/faster_print/First_week.zip)**, three prints and their sheets.
+**Printing needs a computer with Bambu Studio; a phone is not enough.**
 
 **The easy way: one folder with the next prints in order, plain names, every setting inside:** [`Print_these_next.zip`](../next_version/faster_print/Print_these_next.zip). The page in front shows each one with time and weight. What must wait lies in the folder "wait", with the reason in its name.
 
@@ -52,12 +52,12 @@ Look at the table above first: it says when. All files in the folder `ready` ope
 | 1 | [`3_dart_test_build_PLA.3mf`](../../kedge/pack_v37/3_dart_test_build_PLA.3mf) (printed) | PLA, tree supports, brim on six parts, see below | | done | every hard part of the dart, on one plate |
 | 2 | [`3_dart_soft_parts_TPU.3mf`](../../base/print_sets/ready/3_dart_soft_parts_TPU.3mf) | TPU | | 40 min | the dart's rubbery nose and two battery clamps |
 | 3 | [`measuring_card.3mf`](../../base/stages/0_measuring_card/measuring_card.3mf) (measuring card) | PLA, light colour, 0.2 mm layers | | 1 h | you lay the open wiper motor in it and take photos, that measures it |
-| 4 | [`1_launcher_by_hand_PLA`](../../base/print_sets/ready), 12 prints, the longest 11 h 35 | PLA | 2.8 kg | 73 h | the whole launcher and its winch, turned by hand: no motor, no wires |
-| 5 | [`2_launcher_soft_parts_TPU`](../../base/print_sets/ready/2_launcher_soft_parts_TPU.3mf) | TPU | 51 g | 3 h 55 | two soft bumpers, two soft fingers |
-| 6 | [`3_launcher_motor_side_PLA`](../../base/print_sets/ready), 5 prints | PLA | 1.3 kg | 33 h | gears, stands, electronics box |
-| 7 | [`4_launcher_after_motor_photos_PLA`](../../base/print_sets/ready/4_launcher_after_motor_photos_PLA.3mf) | PLA | 0.21 kg | 5 h 25 | **waits for the photos of row 3**: the parts that touch the wiper motor, and four small helpers for its first test |
-| 8 | [`5_launcher_strong_parts_PPACF`](../../base/print_sets/ready), 3 prints | PPA-CF | 0.46 kg | 6 h 15, 10 h 25, 5 h 40 | the loaded parts again in strong plastic, once the PLA ones fit and turn well. a and b go in **before the first spring**, c is for the motor |
-| 9 | [`6_motor_strong_parts_PPACF`](../../base/print_sets/ready/6_motor_strong_parts_PPACF.3mf) | PPA-CF | 0.12 kg | 5 h 20 | **last, after the photos too**: the three parts on the wiper motor in strong plastic |
+| 4 | **Not now: only after a written yes from the police.** [`1_launcher_by_hand_PLA`](../../base/print_sets/ready), 12 prints, the longest 11 h 35 | PLA | 2.8 kg | 73 h | the whole launcher and its winch, turned by hand: no motor, no wires |
+| 5 | **Not now: only after a written yes from the police.** [`2_launcher_soft_parts_TPU`](../../base/print_sets/ready/2_launcher_soft_parts_TPU.3mf) | TPU | 51 g | 3 h 55 | two soft bumpers, two soft fingers |
+| 6 | **Not now: only after a written yes from the police.** [`3_launcher_motor_side_PLA`](../../base/print_sets/ready), 5 prints | PLA | 1.3 kg | 33 h | gears, stands, electronics box |
+| 7 | **Not now: only after a written yes from the police.** [`4_launcher_after_motor_photos_PLA`](../../base/print_sets/ready/4_launcher_after_motor_photos_PLA.3mf) | PLA | 0.21 kg | 5 h 25 | **waits for the photos of row 3**: the parts that touch the wiper motor, and four small helpers for its first test |
+| 8 | **Not now: only after a written yes from the police.** [`5_launcher_strong_parts_PPACF`](../../base/print_sets/ready), 3 prints | PPA-CF | 0.46 kg | 6 h 15, 10 h 25, 5 h 40 | the loaded parts again in strong plastic, once the PLA ones fit and turn well. a and b go in **before the first spring**, c is for the motor |
+| 9 | **Not now: only after a written yes from the police.** [`6_motor_strong_parts_PPACF`](../../base/print_sets/ready/6_motor_strong_parts_PPACF.3mf) | PPA-CF | 0.12 kg | 5 h 20 | **last, after the photos too**: the three parts on the wiper motor in strong plastic |
 
 **The best order for row 4 and 5 is not the order of the numbers.** By hand 1a and 1b, then the soft bumpers, then by hand 6a, 6b, 4, 3, 7a, 7b, 5a, 5b, 5c and 2. Start each print at 7 in the morning, nobody sleeps while it prints. So the winch should work after two days, and the gears should turn after 26 hours of printing. What to look at while it prints, when to stop and what to save: [`PRINT_DOCTOR.pdf`](../next_version/faster_print/doctor/PRINT_DOCTOR.pdf). The big flat tile, which can wait, comes last. Two pages for every plate show what to clean, what to check, what to build and how to test it: [`BOOK_1_launcher_by_hand.pdf`](../../base/print_sets/BOOK_1_launcher_by_hand.pdf).
 

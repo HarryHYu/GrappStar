@@ -11,12 +11,33 @@ M = {"today": dict(way="dart", mass=(6.26, 6.26), winch=40., rope=.55, test=Fals
      "arm": dict(way="C", mass=(1.4, 1.6), winch=80., rope=3, test=True), "person lays it": dict(way="D", mass=(.4, .7), winch=80., rope=3, test=True)}
 
 
-def rovers(n, seed, q):
+# set 2, grain simulation: weight -> S, F, X at d = 0.4, 0.8, 1. Rows of 5 and 30 kg: the middle depth has the shape of 10 kg
+T10 = np.array([[1.05, 1.45, 1.62], [.55, .79, 1.21], [.12, .49, .70]])
+def _mid(a, c, r): return a+(c-a)*(r[1]-r[0])/(r[2]-r[0])
+GRAIN = {5.: np.array([[a, _mid(a, c, r), c] for (a, c), r in zip(((1.13, 2.31), (.61, 1.36), (.26, .83)), T10)]), 10.: T10, 30.: np.array([[r[0]*c/r[2], r[1]*c/r[2], c] for c, r in zip((1.35, .87, .39), T10)])}
+
+
+def grain(kg, d):
+    """S, F, X in the middle of set 2"""
+    kg, d = np.broadcast_arrays(np.asarray(kg, float), np.asarray(d, float)); at = {}
+    for m, t in GRAIN.items(): at[m] = np.array([np.where(d <= 1, np.maximum(np.where(d < .8, r[0]+(r[1]-r[0])*(d-.4)/.4, r[1]+(r[2]-r[1])*(d-.8)/.2), 0), r[2]*(1+(d-1)/.5)) for r in t])
+    lo, hi = np.log(kg/5)/np.log(2), np.log(kg/10)/np.log(3); return np.where(kg <= 10, at[5.]*(1-lo)+at[10.]*lo, at[10.]*(1-hi)+at[30.]*hi)
+
+
+def ground(w, d):
+    """S, D, T at depth d: set 1, or set 2 if the rovers were drawn for it"""
+    if "zg" not in w: return np.maximum(grow(d, w["s0"], w["s1"], 2), w["s0"]), grow(d, w["d0"], w["d1"], 2), w["T"]
+    S, F, X = grain(w["kg"], d); f = span((1., .7, 1.4), w["zg"]); B = w["belly"]*np.clip((d-.8)/.7, 0, None); return S*f+B, F*f*w["dt"]+B, (F-X+w["dT"])*w["push"]
+
+
+def rovers(n, seed, q, weights=(5., 7., 10.), two=False):
     """n rovers that would be stuck for good going forward"""
     r = np.random.default_rng(seed); keep = []; have = 0
     while have < n:
-        k = 2*n; kg = r.choice([5., 7., 10.], k); d = r.uniform(.3, 1.5, k); b = np.radians(np.where(r.random(k) < .5, r.uniform(0, 2, k), r.uniform(2, 20, k)))*q["slope"]; zs = r.standard_normal(k); s0 = span((.72, .5, .97), zs); s1 = (5/kg)**.15*span(S1, zs)
-        d0 = r.uniform(.05, .2, k); d1 = q["drag_turning"]*span(D1, r.standard_normal(k)); T = q["push"]*r.uniform(*PUSH, k); dead = r.random(k) < q["dead"]; i = np.flatnonzero(dead | ((grow(d, d0, d1, 2)-T)*np.cos(b)+np.sin(b) > 0)); w = dict(kg=kg, d=d, b=b, s0=s0, s1=s1, d0=d0, d1=d1, T=T, dead=dead); keep.append({a: v[i] for a, v in w.items()}); have += len(i)
+        k = 2*n; kg = r.choice(weights, k); d = r.uniform(.3, 1.5, k); b = np.radians(np.where(r.random(k) < .5, r.uniform(0, 2, k), r.uniform(2, 20, k)))*q["slope"]; zs = r.standard_normal(k); s0 = span((.72, .5, .97), zs); s1 = (5/kg)**.15*span(S1, zs)
+        d0 = r.uniform(.05, .2, k); d1 = q["drag_turning"]*span(D1, r.standard_normal(k)); T = q["push"]*r.uniform(*PUSH, k); dead = r.random(k) < q["dead"]; w = dict(kg=kg, d=d, b=b, s0=s0, s1=s1, d0=d0, d1=d1, T=T, dead=dead)
+        if two: w.update(zg=r.standard_normal(k), dT=r.uniform(-.13, .13, k), belly=r.uniform(.1, .4, k), dt=np.full(k, q["drag_turning"]), push=np.full(k, q["push"]))
+        _, D, T = ground(w, d); i = np.flatnonzero(dead | ((D-T)*np.cos(b)+np.sin(b) > 0)); keep.append({a: v[i] for a, v in w.items()}); have += len(i)
     w = {a: np.concatenate([p[a] for p in keep])[:n] for a in keep[0]}
     w.update(ua=r.random(n), ustop=r.uniform(0, 1, n), k=r.uniform(*q["back"], n), um=r.random(n), z1=r.standard_normal(n), z2=r.standard_normal((n, 3)), zp=r.standard_normal(n), us=r.random((n, 3)), ul=r.random((n, 3)), uw=r.random((n, 3)), ut=r.uniform(*q["throw_part"], (n, 3)), zd=r.standard_normal((n, 3)), ux=r.random(n), uthere=r.random(n))
     return w
@@ -25,14 +46,14 @@ def rovers(n, seed, q):
 def play(w, q, way, mass, winch, rope, test, alarm=True, back=True, wheels=True, anchor=True):
     """-> dict of masks, every rover in exactly one"""
     n = len(w["kg"]); kg, b = w["kg"], w["b"]; c, s = np.cos(b), np.sin(b); L = .3*(kg/5)**(1/3); R = .06*(kg/5)**.29
-    def at(d): return np.maximum(grow(d, w["s0"], w["s1"], 2), w["s0"]), grow(d, w["d0"], w["d1"], 2)
     intime = (w["ua"] < q["alarm"]) & ~w["dead"] if alarm else np.zeros(n, bool); u = q["stop"][0]+(q["stop"][1]-q["stop"][0])*w["ustop"]
-    d = np.where(intime, .3+(w["d"]-.3)*u, w["d"]); S, D = at(d); _, Dl = at(w["d"]); f = lambda D: ~w["dead"] & ((w["k"]*D-w["T"])*c-s <= 0); late = f(Dl) & back; out1 = f(D) & back
+    d = np.where(intime, .3+(w["d"]-.3)*u, w["d"]); S, D, Tw = ground(w, d); _, Dl, Tl = ground(w, w["d"]); f = lambda D, T: ~w["dead"] & ((w["k"]*D-T)*c-s <= 0); late = f(Dl, Tl) & back; out1 = f(D, Tw) & back
     W = (kg+mass[0]+(mass[1]-mass[0])*w["um"])*G; rear = way in "CD"
-    off = W*(S*c-s if rear else S*c+s)*q["need"]; turn = W*((w["k"]*D-w["T"])*c-s if rear else (D-w["T"])*c+s)*q["need"]; N = np.maximum(np.where(w["dead"] | (not wheels), off, np.minimum(off, turn)), 0)
+    off = W*(S*c-s if rear else S*c+s)*q["need"]; turn = W*((w["k"]*D-Tw)*c-s if rear else (D-Tw)*c+s)*q["need"]; N = np.maximum(np.where(w["dead"] | (not wheels), off, np.minimum(off, turn)), 0)
     deck = .15*(kg/5)**(1/3); lever = rope if rope < 1 else deck+rope/100; lever = lever+.6*d*R; tip = W*(.5*L*c-.35*L*s if rear else .5*L*c+.35*L*s)/lever*q["tipping"]
     slope = np.ones(n) if rear else 1-np.tan(b)/np.tan(np.radians(35)); p = np.clip(SITS[way]+q["corr"]*w["zp"], .02, .98) if way != "dart" else np.ones(n)
     H_ = np.zeros(n); sat = np.zeros(n, bool); done = np.zeros(n, bool); broken = np.zeros(n, bool); passed = np.zeros(n, bool); short = np.zeros(n, bool); mid = 6. if way == "dart" else q["hold"]
+    need = np.minimum(1.5*N, np.minimum(np.minimum(winch, tip), W*(S*c+(-s if rear else s)))) if test == "hard" else q["test"]
     if way == "C": broken |= w["ux"] > q["arm"]
     for t in range(q["tries"] if test else 1):
         go = ~done & ~broken; sits = w["us"][:, t] < p; h = np.where(sits, mid*np.exp(q["rho"]*w["z1"]+q["new"]*w["z2"][:, t]), min(q["on_top"], mid))*slope
@@ -41,14 +62,14 @@ def play(w, q, way, mass, winch, rope, test, alarm=True, back=True, wheels=True,
         else: ran = np.ones(n, bool); sh = np.zeros(n, bool)
         H_ = np.where(go, h, H_); sat = np.where(go, sits & ran & ~sh, sat); short = np.where(go, sh | ~ran, short)
         if not rear: br = go & (w["uw"][:, t] > q["whole"]); broken |= br; H_ = np.where(br, 0, H_)
-        ok = go & ~broken & (H_ >= q["test"]) if test else go; passed |= ok; done |= ok
-    miss = (w["uthere"] > q["there"]) if rear else np.zeros(n, bool); H_ = np.where(miss | broken | (not anchor), 0, H_); stay = rear & test & ~passed & ~miss & ~broken if rear else np.zeros(n, bool)
+        ok = go & ~broken & (H_ >= need) if test else go; passed |= ok; done |= ok
+    given_up = ~passed & ~broken if test == "hard" and not rear else np.zeros(n, bool); miss = (w["uthere"] > q["there"]) if rear else np.zeros(n, bool); H_ = np.where(miss | broken | given_up | (not anchor), 0, H_); stay = rear & test & ~passed & ~miss & ~broken if rear else np.zeros(n, bool)
     if way == "C": stay = test & ~passed & ~miss & ~broken
     if rear and test: H_ = np.where(stay, 0, H_)
     F = np.minimum(np.minimum(H_, winch), tip); free = F >= N; free &= (H_ > 0) if anchor else False; left = ~out1 & ~stay if anchor else ~out1; o = {}
     if anchor and rear and test: o["stays out, safe"] = stay; out1 = out1 & ~stay; late = late & ~stay
     o["backs out, also without the alarm"] = out1 & late; o["backs out because of the alarm"] = out1 & ~late; o["anchor"] = left & free; left = left & ~free
-    for nm, m in (("no anchor there", miss), ("breaks or line jams", broken | (short & ~sat)), ("would tip over", tip < N), ("anchor does not sit", ~sat), ("pull too weak", np.ones(n, bool))): m = m if anchor else np.ones(n, bool); o[nm if anchor else "stuck"] = o.get(nm if anchor else "stuck", np.zeros(n, bool)) | (left & m); left = left & ~m
+    for nm, m in (("no anchor there", miss), ("breaks or line jams", broken | (short & ~sat)), ("would tip over", tip < N), ("gives up, no anchor passed the test", given_up), ("anchor does not sit", ~sat), ("pull too weak", np.ones(n, bool))): m = m if anchor else np.ones(n, bool); o[nm if anchor else "stuck"] = o.get(nm if anchor else "stuck", np.zeros(n, bool)) | (left & m); left = left & ~m
     return o
 
 

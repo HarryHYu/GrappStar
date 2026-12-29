@@ -37,7 +37,7 @@ Marks: **any** false after any first number. **drill, screw, garden, cart, scoop
 - [scoop] `docs/report/short/SHORT_REPORT.md` Nobody has tested that yet.
 - [program] `docs/report/paper/paper/paper.tex` Red text marks what is still missing.\else\textbf{Skeleton, not a paper.} Nothing has been measured.
 - [stays] `docs/report/paper/paper/paper.tex` This is the plan of a test, with our sums made before it.
-- [stays] `docs/report/paper/paper/paper.tex` …ess for every anchor we have drawn, but ours stand less deep and were never pulled.} So a stake set by hand is the honest control for any small anchor.…
+- [stays] `docs/report/paper/paper/paper.tex` The sideways load is more than our sums give for any anchor we have drawn, and ours were never pulled.
 - [stays] `docs/report/paper/paper/paper.tex` The mass is always that of the part in the ground: the plough needs a launcher of 543\,g more, our dart one of about 6\,kg (designed, not weighed).
 - [stays] `docs/report/paper/paper/paper.tex` Hollow: our designs, \emph{calculated}, never tested, with the calculated range.
 - [stays] `docs/report/paper/paper/paper.tex` Whether the thread helps to get the pin in is not tested here.

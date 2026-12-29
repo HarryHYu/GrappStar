@@ -26,7 +26,7 @@ Engineering report. A design study of a small rover recovery system, before fiel
 
 **Where further runs of the AI tool found mistakes.** Our springs were counted too strong. Our holding force was an input, not a result. Our number for the pull that a stuck rover needs was too low by half, by our newer sums. Section 6 tells the rest, because it is the most useful part of the report.
 
-**What it means.** As drawn, the present machine would weigh about 6 kg and pull from too high up. By our own sums it probably cannot free a small rover from sand. It is a test bench for the idea, not a rescue tool. A plain tent stake of 14 g, set by hand 23 cm deep, held 243 N in loam in a test by others [R28]. That is more than any anchor we have drawn.
+**What it means.** As drawn, the present machine would weigh about 6 kg and pull from too high up. By our own sums it probably cannot free a small rover from sand. It is a test bench for the idea, not a rescue tool. A plain tent stake 23 cm long, upright in loam, took a sideways (lever) load of 243 N in a test by others, but only 54 N along its own axis; the article does not say how deep it stood [R28]. The sideways load is more than our sums give for any anchor we have drawn.
 
 **What comes first.** Not more design. One drill of the dart turned into the garden by hand, 20 minutes. The small screw the same way, and pulled, one hour. Printed sticks and a screw pulled out of the garden on two mornings. A stuck cart of 5 kg in dry sand on two more, then the scoop and ribs on the wheels. These tests decide which machine is worth building, or that none is. More than 200 guesses for them were written down before the first test.
 
@@ -543,7 +543,7 @@ Paths start at the top of the project folder. S34, S50, S53 and S57 name every m
 - [R23] J. J. Page and others, The robustness of tether friction in non-idealized terrains, 2022. https://arxiv.org/pdf/2208.10646 (abstract and field test read)
 - [R25] W. A. Vinycomb, US patent 3,828,497, ground anchors, rocket thrown and self righting, 1974, expired. https://patents.google.com/patent/US3828497A/en (read in part)
 - [R26] D. Fujiwara and others, resistance of a locked wheel pulled through dry sand, ROBOMECH Journal 7, 38, 2020. https://link.springer.com/article/10.1186/s40648-020-00183-0 (the two numbers were read off its figures 15 to 17 on 23 December; the site is closed to programs, so a person should look again)
-- [R28] R. Jordan, how tent stakes hold in soil, web article, 2024, mean of 6 pulls. https://backpackinglight.com/how-do-tent-stakes-interact-with-soils-to-create-holding-power/ (closed to programs since, so a person should look again)
+- [R28] R. Jordan, how tent stakes hold in soil, web article, 2024, mean of 6 pulls. https://backpackinglight.com/how-do-tent-stakes-interact-with-soils-to-create-holding-power/ (read again on 29 Dec 2026: 243 and 108 N are the sideways, lever, loads; along the axis 54 and 37 N; depth not stated)
 - [R29] L. Ding and others, slip and skid of planetary rover wheels, IROS 2013, figure 5: 0.71 to 0.82, read off. https://vigir.missouri.edu/~gdesouza/Research/Conference_CDs/IEEE_IROS_2013/media/files/0376.pdf
 - [R30] Z. Jia and others, planetary rover with a faulty drive wheel, Aerospace 11, 838, 2024, section 2.3: 0.51 to 0.68. https://www.mdpi.com/2226-4310/11/10/838 (read on 24 December in the morning; closed to programs since)
 

@@ -43,7 +43,7 @@
 |---|---|---|---|
 | Steel bars and pipe 1.6 cm, 21.6 cm deep, level | dry sand, medium / dense | 1.2 to 2.5 / 2.2 to 4.2 kg | [2021](https://cot.unhas.ac.id/journals/index.php/ialt_lti/article/download/1074/855), read off a figure after 3 mm of movement |
 | Wooden sticks 5 cm, 25 cm deep, level | dry sand, loose / dense | 3.8 to 8.2 / 10 to 16 kg | [1961](https://www.geo.dk/media/1390/geodgibulletinno12.pdf) |
-| Tent peg, thin tube, 23 cm, level, 6 pulls | "sandy" / loamy soil | 11 / 25 kg | [2024](https://backpackinglight.com/how-do-tent-stakes-interact-with-soils-to-create-holding-power/), read earlier by another team of ours |
+| Tent peg, thin tube, 23 cm long (depth not stated), sideways (lever), 6 pulls; along its axis only 4 / 6 kg | "sandy" / loamy soil | 11 / 25 kg | [2024](https://backpackinglight.com/how-do-tent-stakes-interact-with-soils-to-create-holding-power/), read earlier by another team of ours |
 | Steel peg 18 cm, 3 mm, straight **up**, middle of 5 | loose topsoil / clay | 9 / 33 kg | [a tent seller, 2023](https://www.seasonstouringproducts.com/news/carport-tent-wind-damage-what-47-anchor-system-failures-taught-us-over-3-years-of-field-returns/). It also says about 6 kg in dry dune sand, without a method. We do not use that one |
 
 **This changed our number.** For 24 published lines in dry sand at 14 to 50 cm our own formula was too kind: measured is 0.7 of it in the middle (0.35 to 1.9). So the table has 2.4 kg and not 3.4, and the formula itself was changed ([SOIL_CHECK](../../kedge/soil/SOIL_CHECK.md), part 7). With it 22 of the 24 lie inside our range. Two more pages with pulls in dry and wet sand refused us or were gone.

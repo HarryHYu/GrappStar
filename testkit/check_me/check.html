@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Check a table</title>
+<style>
+body{font:18px/1.45 system-ui,sans-serif;max-width:34em;margin:0 auto;padding:12px;color:#111;background:#fff}
+h1{font-size:1.35em;margin:.2em 0}textarea{width:100%;height:14em;font:13px monospace;box-sizing:border-box}
+button{font:inherit;padding:12px;border:1px solid #777;border-radius:10px;background:#eee;color:#111;margin:4px 0}
+#go{display:block;width:100%;background:#146c2e;color:#fff;border:0;font-weight:700}
+#out p{background:#fff3cd;border-radius:8px;padding:8px}#out p.head{background:none;padding:0;font-weight:700}
+.small{font-size:.85em;color:#444}
+</style>
+<body>
+<h1>Check a table of our tests</h1>
+<p>Paste the whole table, first line included, or open the file. The page says which rows to <b>ask about</b>. An odd row is a question, not a verdict, and most have a simple answer. Nothing is sent anywhere.</p>
+<p><input type="file" id="file" accept=".csv,.txt" aria-label="open a table file"></p>
+<textarea id="txt" aria-label="the table" spellcheck="false" placeholder="try,hole,h_cm,car_g,balance_cm,pull_g,note&#10;1,low,3,300,,610,"></textarea>
+<button id="go">Check</button>
+<div id="out" aria-live="polite"></div>
+<p>No table yet? Put an empty one in the box, fill it, check it:<br><span id="empty"></span></p>
+<p><a href="REPEAT.md">How to repeat a test, in five lines</a></p>
+<p class="small">It cannot see everything: numbers made up with care pass, and so do two numbers swapped between rows of one kind. The only real check is to do some rows again.</p>
+<script>
+"use strict";
+// ---- the same rules as check.py, rule by rule ----
+const NAMES = {drive_back: "Does the stuck car drive back out?", tip: "Tow test (tip_test)", hour: "One hour, ten pulls", fair: "Science fair: anchors in salt", classroom: "Classroom: which anchor holds most?", t2: "T2 pull test"};
+function kindOf(head) {
+  const has = (...a) => a.every(x => head.includes(x));
+  return has("wheel_mm", "track_mm", "out") ? "drive_back" : has("peak_kg", "anchor") ? "t2" : has("hole", "pull_g") ? "hour" : has("set", "pull_g") ? "tip" : has("evening", "anchor", "grams") ? "fair" : has("anchor", "grams") ? "classroom" : null;
+}
+function read(text) {
+  text = text.replace(/^\ufeff/, "");
+  const first = text.split("\n")[0], sep = first.split(";").length > first.split(",").length ? ";" : ",";
+  const rows = text.split(/\r\n|\r|\n/).map(line => {
+    const c = []; let cell = "", q = false;
+    for (let i = 0; i < line.length; i++) {
+      const ch = line[i];
+      if (q) { if (ch === '"') { if (line[i + 1] === '"') { cell += '"'; i++; } else q = false; } else cell += ch; }
+      else if (ch === '"' && cell === "") q = true; else if (ch === sep) { c.push(cell); cell = ""; } else cell += ch;
+    }
+    c.push(cell); return c;
+  }).filter(c => c.some(x => x.trim()));
+  const head = rows.length ? rows[0].map(c => c.trim().toLowerCase()) : [];
+  return [head, rows.slice(1).map(r => Object.fromEntries(head.map((k, i) => [k, i < r.length ? r[i].trim() : ""])))];
+}
+const num = s => { s = (s || "").trim().replace(",", "."); return /^-?(\d+\.?\d*|\.\d+)$/.test(s) ? +s : null; };
+const median = a => { const s = [...a].sort((x, y) => x - y), n = s.length; return n % 2 ? s[n >> 1] : (s[n / 2 - 1] + s[n / 2]) / 2; };
+const show = v => String(+v.toPrecision(6));
+function check(text) {
+  const [head, R] = read(text), k = kindOf(head), out = [], say = (row, t) => out.push([row, t]);
+  if (k === null) return [null, R.length, [[0, "I do not know this table. The first line must hold the column names of one of our six tests."]]];
+  if (!R.length) return [k, 0, [[0, "The table has no rows."]]];
+  const column = {t2: "peak_kg", hour: "pull_g", tip: "pull_g", fair: "grams", classroom: "grams", drive_back: null}[k];
+  const group = {t2: ["soil_no", "anchor", "leg"], hour: ["hole"], tip: ["set"], fair: ["anchor"], classroom: ["anchor"], drive_back: []}[k];
+  const low = (r, c) => (r[c] || "").toLowerCase(), G = new Map(); let left = 0;
+  R.forEach((r, j) => {
+    const i = j + 1;
+    if (low(r, "left_out") === "yes") { left++; return; }
+    if (k === "drive_back") {
+      for (const [c, ok] of [["wheel_mm", [5, 10, 15, 20, 25]], ["track_mm", [0, 5, 10, 15, 20]]]) if (!ok.includes(num(r[c]))) say(i, `${c} is '${r[c]}'; the sheet knows only ${ok.join(", ")} mm.`);
+      if (!["yes", "no", "1", "0"].includes(low(r, "out"))) say(i, `'out' is '${r.out}', not yes or no.`);
+      return;
+    }
+    if (k === "t2" && ["arms_short", "not_in"].includes(r.stopped_by)) return;
+    const v = num(r[column]);
+    if (v === null) { say(i, `there is no number in ${column}.`); return; }
+    if (k === "t2") {
+      const lim = num(r.limit_kg), v5 = num(r.peak5_kg);
+      if (v > 12 || v <= 0) say(i, `${show(v)} kg is outside what this test can read (above 0, up to 12).`);
+      else if (lim !== null && v > lim + 1) say(i, `${show(v)} kg is well over the limit of ${show(lim)} kg at which the pull should stop.`);
+      if (v5 !== null && v5 > v + .001) say(i, `the pull in the first 5 cm (${show(v5)} kg) is higher than the highest of the whole pull (${show(v)} kg).`);
+    } else if (v > 5000 || v < 5) say(i, `${show(v)} g: a kitchen scale of this test reads 5 to 5000 g. Grams or kilos?`);
+    if (v > 0) { const key = group.map(c => low(r, c)).join("|"); if (!G.has(key)) G.set(key, []); G.get(key).push([i, v]); }
+  });
+  if (4 * left > R.length) say(0, `${left} of ${R.length} rows are marked left out. Ask why.`);
+  const groups = [...G.values()];
+  for (const a of groups) if (a.length >= 3) for (const [i, v] of a) {
+    const others = median(a.filter(p => p[0] !== i).map(p => p[1]));
+    if (Math.max(v / others, others / v) > 2.5) say(i, `${show(v)} is far from the other rows of the same kind (middle of the others: ${show(others)}).`);
+  }
+  for (const a of groups) for (const v of [...new Set(a.map(p => p[1]))].sort((x, y) => x - y)) {
+    const rows = a.filter(p => p[1] === v).map(p => p[0]);
+    const everywhere = rows.length === a.length && a.length >= (k !== "t2" && v >= 100 ? 3 : 4);
+    const mostOfThem = k !== "t2" && v >= 100 && rows.length >= 3 && 2 * rows.length > a.length;
+    if (everywhere || mostOfThem) say(rows[0], `the number ${show(v)} stands ${rows.length} times in rows of one kind.`);
+  }
+  const values = groups.flatMap(a => a.map(p => p[1])), step = k === "t2" ? .5 : 10;
+  if (values.length >= 5 && values.every(v => Math.abs(v / step - Math.round(v / step)) < 1e-9)) say(0, `every number is a round one (steps of ${show(step)}). Ask how the scale was read.`);
+  let s = 0, vr = 0;
+  for (const a of groups) { a.forEach(([, v], n) => a.slice(n + 1).forEach(([, w]) => { s += (w > v) - (w < v); })); vr += a.length * (a.length - 1) * (2 * a.length + 5) / 18; }
+  if (values.length >= 8 && vr && Math.abs(s) / Math.sqrt(vr) > 2.8) say(0, `the numbers ${s > 0 ? "climb" : "fall"} as the test goes on. Ask whether something changed: practice, damp, a string that wore.`);
+  const col = {hour: "try", tip: "try", fair: "pull", classroom: "try", drive_back: "try", t2: "nr"}[k], seen = new Map();
+  R.forEach((r, j) => {
+    const n = num(r[col]); if (n === null) return;
+    const key = k === "t2" ? [...group.map(c => low(r, c)), r.date || ""].join("|") : "all";
+    if (seen.has(key) && n <= seen.get(key) && !(k === "fair" && n === 1)) say(j + 1, `${col} ${show(n)} comes after ${col} ${show(seen.get(key))}. Were rows moved or typed twice?`);
+    seen.set(key, n);
+  });
+  if ((k === "hour" || k === "drive_back") && R.length !== 10) say(0, `the plan has 10 rows, the table has ${R.length}.`);
+  if (k === "hour" && R.length === 10) {
+    const holes = R.map(r => low(r, "hole")), n = holes.filter(h => h === "low").length;
+    if (n !== 5) say(0, `the plan has 5 low and 5 high pulls; here ${n} are low.`);
+    else if (new Set(holes.slice(0, 5)).size === 1) say(0, "all five pulls of one hole came first. Was the drawn order followed?");
+  }
+  if (k === "fair") {
+    let block = [], evening = null;
+    R.forEach((r, j) => {
+      if (r.evening !== evening) { block = []; evening = r.evening; }
+      const a = r.anchor.toUpperCase(); if (a === "H") return;
+      if (block.includes(a)) say(j + 1, `anchor ${a} comes twice in one round of four. Were the slips drawn?`);
+      block = block.length === 3 ? [] : block.concat(a);
+    });
+  }
+  if (k === "classroom") { const a = R.map(r => low(r, "anchor")); for (let i = 2; i < a.length; i++) if (a[i] === a[i - 1] && a[i] === a[i - 2]) say(i + 1, "one anchor three times in a row; the sheet says take them in turn."); }
+  let last = null; const films = new Map();
+  R.forEach((r, j) => {
+    const i = j + 1, m = (r.time || "").match(/^(\d\d?):(\d\d)(?::(\d\d))?$/);
+    if (m) { const t = 3600 * m[1] + 60 * +m[2] + +(m[3] || 0); if (last && t - last[1] < 45) say(i, `its time (${r.time}) is less than 45 s after row ${last[0]}, or before it. Can two tries overlap?`); last = [i, t]; }
+    const f = low(r, "film"); if (f) { if (films.has(f)) say(i, `the same film name as row ${films.get(f)}.`); films.set(f, i); }
+  });
+  return [k, R.length, out];
+}
+function report(text) {
+  const [k, n, found] = check(text);
+  const lines = [k ? `${NAMES[k]}: ${n} rows.` : "Unknown table."];
+  for (const [row, t] of [...found].sort((a, b) => a[0] - b[0])) lines.push(row ? `Ask about row ${row}: ${t}` : `Ask about the whole table: ${t}`);
+  if (!found.length) lines.push("Nothing to ask about. That does not prove the numbers are right; to know more, repeat some rows (REPEAT.md).");
+  return lines.join("\n");
+}
+
+// ---- the page ----
+const $ = id => document.getElementById(id);
+const EMPTY = {
+  "Drive back": "try,wheel_mm,track_mm,out\n" + Array.from({length: 10}, (_, i) => `${i + 1},,,`).join("\n"),
+  "Tow test": "try,set,h_cm,pull_g\n" + ["h3,3", "h6,6", "h12,12", "front,6", "rear,6"].flatMap((s, j) => [1, 2, 3].map(i => `${3 * j + i},${s},`)).join("\n"),
+  "Ten pulls": "try,hole,h_cm,car_g,balance_cm,pull_g,note\n" + "low high low high high low high high low low".split(" ").map((h, i) => `${i + 1},${h},,,,,`).join("\n"),
+  "Science fair": "pull,evening,anchor,grams,note\n1,1,,,",
+  "Classroom": "try,anchor,grams\n" + Array.from({length: 9}, (_, i) => `${i + 1},${["plate", "screw", "peg"][i % 3]},`).join("\n"),
+  "T2": "date,soil_no,anchor,leg,limit_kg,nr,peak5_kg,peak_kg,stopped_by,film\n,1,dart,on,4,1,,,,"
+};
+for (const name in EMPTY) { const b = document.createElement("button"); b.textContent = name; b.onclick = () => { if (!$("txt").value.trim() || confirm("Replace what is in the box?")) $("txt").value = EMPTY[name] + "\n"; }; $("empty").append(b, " "); }
+$("go").onclick = () => {
+  $("out").replaceChildren(...report($("txt").value).split("\n").map((l, i) => { const p = document.createElement("p"); p.textContent = l; if (!i) p.className = "head"; return p; }));
+};
+$("file").onchange = e => { const f = e.target.files[0]; if (f) f.text().then(t => { $("txt").value = t; $("go").onclick(); }); };
+</script>
+</body>
+</html>

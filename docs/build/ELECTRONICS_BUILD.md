@@ -718,7 +718,7 @@ Once, in the Arduino IDE 2 on the Mac:
 
 1. Arduino IDE > Settings > Additional boards manager URLs:
    `https://espressif.github.io/arduino-esp32/package_esp32_index.json`
-2. Tools > Board > Boards Manager: install **esp32 by Espressif Systems** (3.3.12 tested; 2.0.17 also compiles).
+2. Tools > Board > Boards Manager: install **esp32 by Espressif Systems** (3.3.12 and 4.0.0 build it; 2.0.17 also compiles).
 3. Tools > Manage Libraries: install **Adafruit BNO08x** (1.2.7 tested) and say yes to its dependencies (Adafruit
    BusIO, Adafruit Unified Sensor). The INA219 library is not needed (the sketch reads the chip directly).
 4. File > Open `firmware/dart/kedge_dart/kedge_dart.ino` (the folder name must stay `kedge_dart`; `kedge_logic.h`

@@ -2,8 +2,10 @@
 
 ![Computer animation: a dart flies from a rover on a thin line, its drills go into the soil, the rover winds itself toward it, and the springs throw the dart](docs/media/front_loop.webp)
 
+*Computer animation. The drill film shows the good case: by our sums the drills seldom get so far.*
+
 **GrappStar is a student's design for a rover that pulls itself out when its wheels spin: it throws a small anchor on a line and winds itself toward it.**
-The moving pictures are made by computer. In real life nothing has been thrown, drilled or pulled yet.
+The moving pictures are made by computer. In real life nothing has been thrown, drilled or pulled yet. The drill film shows the good case: by our sums the drills seldom get so far.
 
 ## How it should work
 
@@ -28,6 +30,7 @@ Calculated from guesses. **Our own sums say that this machine cannot free a smal
 
 | You want | Open |
 |---|---|
+| new here and want to help: one hour, five kinds of job | [New here?](docs/NEW_TEAMMATE.md) |
 | something to test today, no machine needed | [the test kit](testkit/README.md) |
 | the whole story, with sums and mistakes | [the report](docs/report/GrappStar_Report.md), or [the short one](docs/report/short/SHORT_REPORT.md) |
 | more pictures, films and details | [the long front page](docs/README_long.md), [a 15 MB film](docs/media/film/cut60.mp4) |

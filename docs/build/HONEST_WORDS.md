@@ -43,7 +43,6 @@ Read by `test_honest_words.py`. Each one is true as it stands: a thing somebody 
 - `docs/report/GrappStar_Report.md` Five equal screws hold the dart together.
 - `docs/report/GrappStar_Report.md` Hold in dry sand
 - `docs/report/GrappStar_Report.md` It was built and tested.
-- `docs/report/GrappStar_Report.md` It works in made-up clips [S48].
 - `docs/report/GrappStar_Report.md` Section 10 lists the few things that were built and measured.
 - `docs/report/GrappStar_Report.md` So the speed of the wheels must be measured.
 - `docs/report/GrappStar_Report.md` Still, in dry sand the plough is clearly better, simpler and proven.
@@ -55,7 +54,6 @@ Read by `test_honest_words.py`. Each one is true as it stands: a thing somebody 
 - `docs/report/GrappStar_Report.md` This works only when the arms are all the way down.
 - `docs/report/GrappStar_Report.md` Those three weigh 40, 104 and 470 kg, too heavy for our anchor.
 - `docs/report/GrappStar_Report.md` Turn upright.
-- `docs/report/GrappStar_Report.md` Where further runs of the AI tool found mistakes.
 - `docs/report/GrappStar_Report.md` built and measured
 - `docs/report/short/SHORT_REPORT.md` ## What will be measured in January
 - `docs/report/short/SHORT_REPORT.md` *A project about an anchor that a robot can throw, and about finding out where our own sums were wrong.

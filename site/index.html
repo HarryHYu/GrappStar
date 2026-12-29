@@ -24,10 +24,9 @@
 <section class="hero">
   <div>
     <h1>A design for a robot that pulls <em>itself</em> out.</h1>
-    <p class="lead">GrappStar is a student project: a stuck rover throws an anchor on a rope; it should drill into the ground so the rover can winch itself free.</p>
+    <p class="lead">On loose ground a robot can dig itself in, with nobody there to push. GrappStar is a student project: a stuck rover throws an anchor on a rope; it should drill into the ground so the rover can winch itself free.</p>
     <p class="state">Designed and simulated, first parts printed. Nothing has been fired or tested in soil yet.</p>
-    <p class="small" style="margin-top:10px"><a href="#new">What is new</a> &nbsp;·&nbsp; <a href="proof.html">What is proven</a> &nbsp;·&nbsp; <a href="press.html">Press</a></p>
-    <div class="btns"><a class="btn hot" href="#how">See how</a><a class="btn" href="game/index.html">Play</a><a class="btn" href="explore/index.html">Take it apart</a></div>
+    <div class="btns"><a class="btn hot" href="#how">See how</a><a class="btn" href="stop_in_time/index.html">Play</a><a class="btn" href="explore/index.html">Take it apart</a></div>
   </div>
   <figure><video data-loop src="media/story/throw.mp4" poster="media/story/throw.webp" muted loop playsinline preload="none" width="720" height="404" aria-label="A six wheeled rover throws a dart on a rope"></video><figcaption>Computer animation of the plan.</figcaption></figure>
 </section>
@@ -47,22 +46,19 @@
   <div class="btns" style="margin:0 0 56px"><a class="btn" href="mission.html">The whole mission in 3D</a></div>
 </section>
 <section class="sec" id="try">
+  <div class="head"><h2>What you can do now</h2></div>
   <ul class="cards">
-    <li style="padding:0"><a class="card" href="game/index.html" style="display:block;padding:24px;text-decoration:none"><h2 style="font-size:20px;line-height:1.25;margin-bottom:10px">Play</h2><p class="dim">A small game: your rover is stuck. Get it out.</p></a></li>
-    <li style="padding:0"><a class="card" href="rescue/index.html" style="display:block;padding:24px;text-decoration:none"><h2 style="font-size:20px;line-height:1.25;margin-bottom:10px">Would it get out?</h2><p class="dim">Set your rover and the ground, and see what our sums say.</p></a></li>
-    <li style="padding:0"><a class="card" href="explore/index.html" style="display:block;padding:24px;text-decoration:none"><h2 style="font-size:20px;line-height:1.25;margin-bottom:10px">Take it apart</h2><p class="dim">Turn the whole machine in 3D, pull it apart and tap a part.</p></a></li>
+    <li style="padding:0"><a class="card" href="table-test.html" style="display:block;padding:24px;text-decoration:none"><h3>Try it on your kitchen table</h3><p class="dim">A toy car, a string and a scale. Ten minutes.</p></a></li>
+    <li style="padding:0"><a class="card" href="drive-back.html" style="display:block;padding:24px;text-decoration:none"><h3>Does it drive back out?</h3><p class="dim">The most useful open question of this project. A toy car and some sand.</p></a></li>
+    <li style="padding:0"><a class="card" href="rescue/index.html" style="display:block;padding:24px;text-decoration:none"><h3>Would it get out?</h3><p class="dim">Set your own rover and ground, and see what our sums say.</p></a></li>
   </ul>
-</section>
-<section class="sec">
-  <div class="head" style="margin:0"><h2>Have a toy car and some sand?</h2><p class="lead">Then you can answer the most useful open question of this project. Fifteen minutes.</p></div>
-  <div class="btns"><a class="btn hot" href="drive-back.html">Does it drive back out?</a></div>
 </section>
 <section class="sec" id="low">
   <div class="two">
     <div><h2>Pull low</h2>
     <p class="lead">With the same anchor, a line that leaves the rover 8 cm up and not 55 cm saves about 28 instead of 7 to 14 of 100 rovers that reversing does not free.</p>
-    <p class="dim" style="margin-top:10px">Calculated from guesses, nothing tested. A high line tips the rover before it pulls free.</p>
-    <div class="btns"><a class="btn hot" href="explore/pull_low.html">Try the height</a><a class="btn" href="pull-low/index.html">Read the paper</a></div></div>
+    <p class="dim" style="margin-top:10px">Calculated from guesses, nothing tested.</p>
+    <div class="btns"><a class="btn hot" href="explore/pull_low.html">Try the height</a><a class="btn" href="pull-low/index.html">Read the paper</a><a class="btn" href="pull_low/index.html">Play it</a></div></div>
     <div><svg viewBox="0 0 360 230" role="img" aria-label="A rover with a line to an anchor. A high line, 55 cm up, tips it over. A low line, 8 cm up, pulls it out." style="width:100%;height:auto;max-width:440px;font:700 17px system-ui,sans-serif;fill:currentColor">
       <path d="M0 196H360V230H0Z" fill="#b89463"/>
       <rect x="30" y="160" width="110" height="18" fill="#2456c9"/><circle cx="46" cy="186" r="19" fill="#55575e"/><circle cx="124" cy="186" r="19" fill="#55575e"/><rect x="128" y="40" width="5" height="122" fill="#8d929a"/>
@@ -75,8 +71,9 @@
 <section class="sec alt" id="new">
   <div class="two">
     <div><h2>What is new here</h2></div>
-    <div><p class="lead">Our design: a thrown anchor that should screw itself in, hold, let go and be wound home. We found no published design that does all of this.</p>
-    <p class="dim" style="margin-top:14px">The idea of throwing an anchor is not ours. In 2025 a university team working with NASA <a href="https://doi.org/10.1109/ICRA55743.2025.11128100" rel="noopener">built a small rover that throws a plough and pulls itself up a slope</a>, and it has been tested. Ours has not.</p></div>
+    <div><p class="lead">The idea is not new. A <a href="https://patents.google.com/patent/DE3617566A1/en" rel="noopener">German patent filed in 1986</a> (DE 36 17 566, expired) already has it: a vehicle that cannot climb a river bank throws an anchor on a rope, legs stand it up, a powder charge drives a screw in, and the winch pulls the vehicle up.</p>
+    <p style="margin-top:14px">What we found left as different: electric drills meant to turn out again, so the anchor comes home, and a test of the hold before the pull.</p>
+    <p class="dim" style="margin-top:14px">In 2025 a university team working with NASA <a href="https://doi.org/10.1109/ICRA55743.2025.11128100" rel="noopener">built and tested a small rover that throws a plough</a>. Ours has not been tested.</p></div>
   </div>
 </section>
 <section class="sec" id="stands">
@@ -86,18 +83,11 @@
     <li><span class="big">23/23</span><h3>simulated missions</h3><p class="dim">With the real programs, including power cuts, a jammed drill and a lost radio link.</p></li>
     <li><span class="big">0</span><h3>shots and soil tests</h3><p class="dim">The first test is one drill, turned by hand. <a href="next.html#first">What we test first</a></p></li>
   </ul>
-  <div class="btns"><a class="btn" href="proof.html">What is proven and what is not</a><a class="btn" href="next.html#first">The test plan</a></div>
-</section>
-<section class="sec">
-  <ul class="cards">
-    <li style="padding:0"><a class="card" href="machine.html" style="display:block;padding:24px;text-decoration:none"><h3>The machine</h3><p class="dim">The dart and the launcher in numbers.</p></a></li>
-    <li style="padding:0"><a class="card" href="where.html" style="display:block;padding:24px;text-decoration:none"><h3>Where it could go</h3><p class="dim">Field robots first. The Moon and Mars need more than we have.</p></a></li>
-    <li style="padding:0"><a class="card" href="help.html" style="display:block;padding:24px;text-decoration:none"><h3>Help us</h3><p class="dim">A sand box, a mentor or a motor would move this on.</p></a></li>
-  </ul>
+  <div class="btns"><a class="btn" href="proof.html">What is proven and what is not</a></div>
 </section>
 </main>
 <footer class="foot">
-  <nav aria-label="All pages"><a href="index.html">Home</a><a href="drive-back.html">Does it drive back out?</a><a href="mission.html">The mission in 3D</a><a href="dart.html">The dart</a><a href="launcher.html">The launcher</a><a href="proof.html">What is proven</a><a href="why.html">Who needs it</a><a href="build.html">Build it</a><a href="next.html">What comes next</a><a href="data.html">Open data</a><a href="press.html">Press</a><a href="game/index.html">Play</a><a href="rescue/index.html">Would it get out?</a><a href="explore/index.html">Take it apart</a><a href="rescue/teachers.html">For teachers</a></nav>
+  <nav aria-label="All pages"><a href="index.html">Home</a><a href="drive-back.html">Does it drive back out?</a><a href="table-test.html">Try it on your table</a><a href="mission.html">The mission in 3D</a><a href="dart.html">The dart</a><a href="launcher.html">The launcher</a><a href="proof.html">What is proven</a><a href="why.html">Who needs it</a><a href="build.html">Build it</a><a href="next.html">What comes next</a><a href="data.html">Open data</a><a href="press.html">Press</a><a href="game/index.html">Play</a><a href="rescue/index.html">Would it get out?</a><a href="explore/index.html">Take it apart</a><a href="rescue/teachers.html">For teachers</a></nav>
   <p>A student project. No complete machine exists yet, nothing has been fired, and no drill has been in soil. Pictures are rendered from the drawings, not photographs. An AI tool made most of the drawings, the programs and the sums.</p>
 </footer>
 <script>(function(){var v=[].slice.call(document.querySelectorAll('video[data-loop]'));if(!v.length)return;

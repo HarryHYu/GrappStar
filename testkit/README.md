@@ -21,6 +21,7 @@ Ten small tests, three of them (T0, T7, T9) only with things found at home, to p
 | [`drive_back/`](drive_back/) | does a dug-in radio toy car drive back out by itself? Ten tries, no scale, a counter for the phone. **A first hint in ten minutes** |
 | [`stuck_car/`](stuck_car/) | what pull frees it: backwards in its own track, forwards, wheels blocked. A luggage or kitchen scale |
 | [`classroom/`](classroom/) | a small rover with a hand winch, an anchor, a high and a low hole for the rope: nine printed parts, no screws, no glue, one lesson with answers. Not printed yet |
+| [`fair/`](fair/) | a science fair experiment for one student in two evenings: which small card anchor holds most in salt, 54 pulls, forecast before the first pull, logbook, risk sheet, a program that says holds, wrong or open. All its numbers are calculated |
 | [`push_test/`](push_test/) | how hard are the first 5 cm of the ground? One blunt stick, one kitchen scale, 15 minutes. It decides whether the drills can bite there. One page to print, one page for the phone |
 | [`tip_test/`](tip_test/) | how high may the rope be before a pulled rover tips up? A toy car, a cardboard mast and a bottle of water on the kitchen table, 15 minutes |
 | [`speak/`](speak/speak.html) | speaking helper for the phone: paste a text, it runs next to the camera; cards to learn it by heart; questions with answers |
@@ -167,6 +168,13 @@ The numbers stay in that browser. If the page cannot keep them, it says so at th
 
 ## Do the sums
 
+Once, from the top folder of the project (Python 3.12 or 3.13):
+
+```
+(cd kedge && python3 -m venv .venv)
+kedge/.venv/bin/python -m pip install -r testkit/requirements.txt
+```
+
 ```
 python3 testkit/analyse.py                     tables, needs numpy
 kedge/.venv/bin/python testkit/analyse.py      tables and figures
@@ -189,6 +197,7 @@ Words: `protocols/*.md` above the mark. Columns: `schema.json`. Paper tables: `t
 
 ```
 kedge/.venv/bin/python testkit/tools/make_sheets.py
+# the .js tests need Node 20 or newer and, once: npm install playwright && npx playwright install chromium
 cd testkit && ../kedge/.venv/bin/python -m pytest -q tests
 node testkit/tests/enter_sums_test.js          the sums of the page against analyse.py
 node testkit/tests/enter_app_test.js           two whole T2 and T9 as on a phone, and in a locked frame

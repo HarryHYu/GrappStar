@@ -15,6 +15,7 @@
 **Everything else, only if you want to know more:**
 
 - [Repeat our numbers yourself](REPEAT_OUR_NUMBERS.md): twelve of them, by one program
+- [New here and want to help?](NEW_TEAMMATE.md) One hour, five kinds of job
 - [All numbers of the machine in one list](NUMBERS.md), and [those of the tests](build/TEST_NUMBERS.md)
 - [What the machine cannot do yet](learn/NOT_YET.md), one page with numbers from the simulation
 - [The best argument against it](learn/AGAINST.md), and [every sum done by hand](learn/KNOW_YOUR_MACHINE.md)

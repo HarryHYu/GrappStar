@@ -29,6 +29,8 @@ h2{font-size:28px;margin-bottom:6px;text-transform:uppercase}
 p{margin:8px 0;color:var(--dim);font-weight:500}
 .grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:14px 0}
 .grid button{padding:6px 0;min-height:56px;line-height:1.1}
+.grid em{display:block;font-style:normal;font-size:10px;color:var(--dim)}
+#bDel{font-size:13px;padding:5px 10px;min-height:34px}
 .grid small{display:block;font-size:11px;color:var(--o);letter-spacing:1px}
 .grid button:disabled{opacity:.35;cursor:default}
 .row{display:flex;gap:10px;justify-content:center;margin-top:14px;flex-wrap:wrap}
@@ -69,12 +71,13 @@ body:has(.screen:not([hidden])) #note{display:none}
   <h3>Stuck for real</h3>
   <div class="grid" id="grid2"></div>
   <div class="row"><button class="go" id="bPlay">Play</button><button id="bDaily">Daily throw</button><button id="bMute2">Sound: on</button></div>
+  <p><button id="bDel" hidden>Delete best times</button></p>
   <p style="font-size:12px">A game, not a simulation of the real machine.</p>
   <p style="font-size:13px"><a href="../index.html" style="color:var(--dim);pointer-events:auto">← Back to GrappStar</a></p>
 </div></div>
 <div class="screen" id="result" hidden><div class="card">
   <h2 id="rTitle"></h2><div class="stars" id="rStars"></div><p id="rText"></p>
-  <div id="share" hidden><textarea id="shareText" rows="3" readonly aria-label="Your result"></textarea><div class="row"><button id="bCopy">Copy result</button></div></div>
+  <div id="share" hidden><textarea id="shareText" rows="3" readonly aria-label="Your result"></textarea><div class="row"><button id="bCopy">Share</button></div></div>
   <div class="row"><button id="rMenu">Levels</button><button id="rAgain">Again</button><button class="go" id="rNext">Next</button></div>
 </div></div>
 <script>
@@ -130,23 +133,26 @@ const PACK = [
 
 /* ---------- the daily throw: the same place for everybody, made from the date ---------- */
 const today = () => new Date().toISOString().slice(0, 10);
-function dailyLevel(date) {
-  let n = 0; for (const c of date) n = (n * 31 + c.charCodeAt(0)) % 100003;
+const groundOf = date => { let h = 2166136261; for (const c of date) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return (h >>> 0) % 200; };
+function dailyLevel(date, no = groundOf(date)) {                 // 200 grounds; the date picks one, the same for everybody
+  let n = no * 97 + 11;
   const r = () => hash(n++ * 1.37), place = ["field", "beach", "mars", "moon"][Math.floor(r() * 4)], springs = r() < .5 ? 2 : 3;
-  const P = PLACES[place], reach = SPEED[springs] ** 2 / P.g, k = P.k, far = Number(date.slice(-2)) % 2 === 1, sand = r() < .4;
+  const P = PLACES[place], reach = SPEED[springs] ** 2 / P.g, k = P.k, far = no % 2 === 1, sand = r() < .4;
   const a = reach * (far ? .5 : .45 + r() * .2), b = reach * (far ? 1.02 : Math.min(1, a / reach + .24));
-  return { name: far ? "longest rope" : "fastest rescue", far, date, place, springs, heads: 1, soft: [[a, b, .92, sand ? "sand" : ""]], stones: [[a - .5 * k, .18 * k], [b + .55 * k, .24 * k]], who: [[["astro", "pirate", "martian"][Math.floor(r() * 3)], reach * .2, reach * .34, .4 * k]],
+  return { name: far ? "longest rope" : "fastest rescue", far, date, no, place, springs, heads: 1, soft: [[a, b, .92, sand ? "sand" : ""]], stones: [[a - .5 * k, .18 * k], [b + .55 * k, .24 * k]], who: [[["astro", "pirate", "martian"][Math.floor(r() * 3)], reach * .2, reach * .34, .4 * k]],
     need: .38, top: .83, dig: .11, see: .36, pulses: 2, beat: .9, goal: 1.3 + k, surge: .03, wind: place === "beach" ? -.6 : 0, tip: far ? "Today: the LONGEST rope that still gets you out." : "Today: the FASTEST rescue." };
 }
 
 /* ---------- kept in the browser ---------- */
 let save = { best: {}, mute: false };
 try { save = Object.assign(save, JSON.parse(localStorage.getItem("grappstar-game")) || {}); } catch (e) {}
+if (!save.time) save.time = Object.fromEntries(Object.entries(save.best).filter(([, b]) => b.t).map(([i, b]) => [i, b.t]));
 const keep = () => { try { localStorage.setItem("grappstar-game", JSON.stringify(save)); } catch (e) {} };
 
 /* ---------- sound, all made here ---------- */
-let ac = null, motor = null;
-const audio = () => { if (!ac) { try { ac = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { return null; } } if (ac.state === "suspended") ac.resume(); return ac; };
+let ac = null, motor = null, tapped = false;
+for (const n of ["pointerdown", "keydown"]) addEventListener(n, () => { tapped = true; }, true);
+const audio = () => { if (!tapped) return null; if (!ac) { try { ac = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { return null; } } if (ac.state === "suspended") ac.resume(); return ac; };
 function tone(f, dur, type = "sine", vol = .2, to = 0, at = 0) {
   const a = audio(); if (!a || save.mute) return;
   const t = a.currentTime + at, o = a.createOscillator(), g = a.createGain();
@@ -171,7 +177,10 @@ const SFX = {
   slip: () => { tone(140, .15, "square", .1, 90); },
   snap: () => { noise(.4, 3000, .6); tone(600, .4, "sawtooth", .2, 60); },
   beep: () => { for (let i = 0; i < 4; i++) tone(1000, .09, "square", .12, 0, i * .12); },
-  star: i => { tone([523, 659, 880][i], .3, "triangle", .2); noise(.12, 500, .4); },
+  star: i => { const f = [988, 1175, 1397][i]; tone(f, .07, "square", .1); tone(f * 1.335, .28, "square", .1, 0, .07); },     // a coin
+  hit: () => { noise(.12, 1500, .6); tone(220, .16, "square", .2, 80); },
+  out: () => { tone(280, .35, "triangle", .3, 1100); noise(.2, 1200, .25); },
+  tip: () => { tone(240, .45, "sawtooth", .2, 50); noise(.45, 700, .8, .15); },
   sink: () => { tone(120, .8, "sawtooth", .2, 35); noise(.8, 200, .5); },
   tick: () => tone(1500, .03, "square", .05)
 };
@@ -193,7 +202,7 @@ function start(i, date) {
   G = { i, L, head, shake: 0, landed: 0, state: "aim", rx: 0, sink: 0, t: 0, throws: 0, hitSomeone: false, depth: 0, taps: 0, T: 0, strain: 0, holding: false, drag: null, dart: null, trail: [], pulses: L.pulses, waves: [], bits: [], say: null, pulled: 0, msg: "", wait: 0, wheel: 0, idle: 0, orbit: 0,
     who: L.who.map(([kind, a, b, v], j) => ({ kind, a, b, v, x: (a + b) / 2, dir: j % 2 ? -1 : 1, jump: 0, curse: 0 })) };
   $("menu").hidden = $("result").hidden = true; $("hud").hidden = false;
-  $("title").textContent = i < 0 ? `Daily: ${L.name}` : i >= 100 ? `Real ${i - 99}. ${L.name}` : `${i + 1}. ${L.name}  ·  ${L.springs} springs`;
+  $("title").textContent = i < 0 ? `Daily ${L.no + 1}: ${L.name}` : i >= 100 ? `Real ${i - 99}. ${L.name}` : `${i + 1}. ${L.name}  ·  ${L.springs} springs`;
   Object.assign(G, { sink: L.sink || 0, maxSink: 0, fails: 0, rev: false, reversed: false, dir: 1, tilt: 0, phase: 0, big: null, high: L.lesson === "rope" || L.lesson === "all" ? true : undefined });
   if (L.preset) place0();
   hint(L.tip); heads(); acts(); camTo(true);
@@ -254,7 +263,7 @@ function pulsing(dt) {                                     // the winch pulls in
   if (G.sink >= 1) { hum(0); SFX.sink(); return finish(false); }
   if (G.pulled >= L.goal) { hum(0); return finish(true); }
 }
-function tipped() { G.fails++; G.holding = false; G.T = 0; hum(0); SFX.clank(); G.shake = .4; shout("TIPPED OVER"); G.state = "tipped"; G.wait = 1.2; }
+function tipped() { G.fails++; G.holding = false; G.T = 0; hum(0); SFX.tip(); G.shake = .4; shout("TIPPED OVER"); G.state = "tipped"; G.wait = 1.2; }
 function hint(t) { if (G && G.L.lesson && t && t !== G.L.tip) return; $("hint").textContent = t; }
 function heads() { const on = !!(G && G.L.heads && !G.L.lesson && G.state === "aim"); if ($("heads").hidden === on) $("heads").hidden = !on; if (G) { $("hDrill").classList.toggle("on", G.head === "drill"); $("hBlade").classList.toggle("on", G.head === "blade"); } }
 function pick(h) { if (!G || G.state !== "aim") return; G.head = h; heads(); SFX.tick(); hint(h === "drill" ? "Drill head: holds in firm soil, hardly in loose sand." : "Blade head: drag it in gently. Holds in sand, skates on firm ground."); }
@@ -295,7 +304,7 @@ function fly(dt) {
     for (const w of G.who) {
       if (Math.hypot(d.x - w.x, d.y - (land(w.x) + .62 * k)) < .34 * k) {
         w.curse = 2.2; w.jump = 1; G.hitSomeone = true; bubble(w.x, land(w.x) + 1.55 * k, "#@%&*!", 2);
-        d.vx = -d.vx * .15; return miss("Ouch. That costs a star. Throw again.", () => { SFX.clank(); SFX.beep(); });
+        d.vx = -d.vx * .15; return miss("Ouch. That costs a star. Throw again.", () => { SFX.hit(); SFX.beep(); });
       }
     }
     for (const [sx, r] of G.L.stones) {
@@ -387,7 +396,7 @@ function winch(dt) {
 /* ---------- the end of a level ---------- */
 function finish(won) {
   G.state = won ? "won" : "lost"; G.wait = won ? 1.1 : .9; hint(won ? "Free!" : "Dug in to the axles."); G.won = won;
-  if (won) crumbs(G.rx, .1, 40, rgb(place().ground, 1.3), 3);
+  if (won) { SFX.out(); crumbs(G.rx, .1, 40, rgb(place().ground, 1.3), 3); }
 }
 function showResult() {
   const i = G.i, L = G.L, won = G.won, daily = i < 0;
@@ -398,7 +407,7 @@ function showResult() {
     if (G.hitSomeone) { stars--; why.push("someone got hit"); }
     if (G.depth < .92) { stars--; why.push("drills not fully in"); }
     stars = Math.max(1, stars);
-    if (!daily && !L.lesson) { const old = save.best[i]; if (!old || stars > old.s || (stars === old.s && G.t < old.t)) { save.best[i] = { s: stars, t: Math.round(G.t * 10) / 10 }; keep(); } }
+    if (!daily && !L.lesson) { const old = save.best[i]; if (!old || stars > old.s) save.best[i] = { s: stars }; }
   }
   if (L.lesson && won) {
     stars = 3 - Math.min(2, G.fails);
@@ -406,20 +415,22 @@ function showResult() {
     if (L.lesson === "wheels" || L.lesson === "all") stars -= G.maxSink > .65 ? 2 : G.maxSink > .3 ? 1 : 0;
     if (L.lesson === "all" && !G.reversed) stars--;
     stars = Math.max(1, stars);
-    const old = save.best[i]; if (!old || stars > old.s) { save.best[i] = { s: stars, t: Math.round(G.t * 10) / 10 }; keep(); }
+    const old = save.best[i]; if (!old || stars > old.s) save.best[i] = { s: stars };
   }
+  if (won && !daily) { const t = Math.round(G.t * 10) / 10; if (!save.time[i] || t < save.time[i]) save.time[i] = t; keep(); }
   G.stars = stars; G.state = "over"; heads(); acts();
   $("result").hidden = false; $("hint").textContent = "";
   $("rTitle").textContent = won ? (i === LEVELS.length - 1 || i === 105 ? "You made it home" : "Out!") : "Stuck fast";
   $("rStars").innerHTML = Array.from({ length: 3 }, (_, n) => n < stars ? `<b style="animation-delay:${n * .35}s">★</b>` : "<i>★</i>").join("");
   let text = won ? `${G.t.toFixed(1)} s${why.length ? " · " + why.join(", ") : " · clean run"}` : "Too little pull and the wheels dig the rover in. Hold the winch a bit longer.";
-  if (won && !daily && !L.lesson && save.best[i]) text += ` · best ${"★".repeat(save.best[i].s)} ${save.best[i].t} s`;
+  if (won && !daily && !L.lesson) text += ` · best time ${save.time[i]} s`;
   $("share").hidden = !(daily && won);
   if (daily && won) {
     const val = L.far ? G.rope : G.t, old = save.daily;
     if (!old || old.d !== L.date || (L.far ? val > old.v : val < old.v)) { save.daily = { d: L.date, v: Math.round(val * 10) / 10 }; keep(); }
     text = `Rope ${G.rope.toFixed(1)} m · ${G.t.toFixed(1)} s · best today ${save.daily.v} ${L.far ? "m" : "s"}`;
-    $("shareText").value = `GrappStar daily ${L.date}: ${L.name} on the ${L.place === "moon" ? "Moon" : L.place === "mars" ? "Mars" : L.place}. Rope ${G.rope.toFixed(1)} m, out in ${G.t.toFixed(1)} s, ${"★".repeat(stars)}${"☆".repeat(3 - stars)}, ${G.throws} throw${G.throws > 1 ? "s" : ""}.`; $("bCopy").textContent = "Copy result";
+    $("shareText").value = [`GrappStar daily ${L.date}, ground ${L.no + 1}`, "🟥".repeat(Math.min(G.throws - 1, 9)) + "🟩  throws: " + G.throws,
+      "🟨".repeat(stars) + "⬜".repeat(3 - stars) + "  " + (L.far ? `rope ${G.rope.toFixed(1)} m` : `${G.t.toFixed(1)} s`)].join("\n"); $("bCopy").textContent = "Share";
   }
   if (L.lesson) text = won ? L.learn : "Wheels without the pull only dig. Try again.";
   $("rText").textContent = text;
@@ -428,18 +439,22 @@ function showResult() {
   for (let n = 0; n < stars; n++) setTimeout(() => SFX.star(n), n * 350 + 200);
 }
 const open = i => i === 0 || !!save.best[i - 1];
+const timeTag = i => save.time[i] ? `<em>${save.time[i]} s</em>` : "";
+let sure = 0;
+function delButton() { const any = Object.keys(save.time).length || save.daily; $("bDel").hidden = !any; $("bDel").textContent = sure ? "Tap again to delete" : "Delete best times"; }
 function menu() {
+  sure = 0; delButton();
   hum(0); $("menu").hidden = false; $("result").hidden = true; $("hud").hidden = true; $("heads").hidden = true; hint("");
   const grid = $("grid"); grid.textContent = "";
   LEVELS.forEach((L, i) => {
     const b = document.createElement("button"), s = save.best[i] ? save.best[i].s : 0;
-    b.innerHTML = `${i + 1}<small>${"★".repeat(s) || (open(i) ? "·" : "🔒")}</small>`; b.disabled = !open(i); b.title = L.name; b.setAttribute("aria-label", `Level ${i + 1}, ${L.name}${open(i) ? "" : ", locked"}`);
+    b.innerHTML = `${i + 1}<small>${"★".repeat(s) || (open(i) ? "·" : "🔒")}</small>${timeTag(i)}`; b.disabled = !open(i); b.title = L.name; b.setAttribute("aria-label", `Level ${i + 1}, ${L.name}${open(i) ? "" : ", locked"}`);
     b.onclick = () => { audio(); start(i); }; grid.appendChild(b);
   });
   const g2 = $("grid2"); g2.textContent = ""; $("acts").hidden = true; $("acts").dataset.key = "";
   PACK.forEach((L, i) => {
     const b = document.createElement("button"), s = save.best[100 + i] ? save.best[100 + i].s : 0;
-    b.innerHTML = `${i + 1}<small>${"★".repeat(s) || "·"}</small>`; b.title = L.name; b.setAttribute("aria-label", `Stuck for real ${i + 1}, ${L.name}`);
+    b.innerHTML = `${i + 1}<small>${"★".repeat(s) || "·"}</small>${timeTag(100 + i)}`; b.title = L.name; b.setAttribute("aria-label", `Stuck for real ${i + 1}, ${L.name}`);
     b.onclick = () => { audio(); start(100 + i); }; g2.appendChild(b);
   });
   const sum = LEVELS.reduce((a, _, i) => a + (save.best[i] ? save.best[i].s : 0), 0);
@@ -745,6 +760,7 @@ $("bMute").onclick = $("bMute2").onclick = () => { save.mute = !save.mute; keep(
 $("bMenu").onclick = $("rMenu").onclick = () => { G = null; menu(); };
 $("bAgain").onclick = $("rAgain").onclick = () => start(G.i, G.L.date);
 $("hDrill").onclick = () => pick("drill"); $("hBlade").onclick = () => pick("blade");
+$("bDel").onclick = () => { if (!sure) { sure = 1; return delButton(); } save.time = {}; delete save.daily; keep(); menu(); };
 $("bDaily").onclick = () => { audio(); start(-1); };
 $("bCopy").onclick = async () => { const t = $("shareText"); try { await navigator.clipboard.writeText(t.value); } catch (e) { t.select(); document.execCommand("copy"); } $("bCopy").textContent = "Copied"; };
 $("rNext").onclick = () => start(G.i >= 100 ? Math.min(G.i + 1, 105) : Math.min(G.i + 1, LEVELS.length - 1));
@@ -762,7 +778,7 @@ function frame(now) {
 size(); muted(); menu(); requestAnimationFrame(frame);
 
 // for tests only: a page opened with #test can be driven without a clock
-if (location.hash === "#test") window.TEST = { get G() { return G; }, PACK, act, LEVELS, pick, dailyLevel, today, start, fire, step, drillTap, pulse, beatPhase, save, SPEED, hold: h => { G.holding = h; }, aimAt: () => ({ W, H }), draw: () => { camTo(true); draw(); } };
+if (location.hash === "#test") window.TEST = { get G() { return G; }, PACK, act, LEVELS, pick, dailyLevel, groundOf, today, start, fire, step, drillTap, pulse, beatPhase, save, SPEED, hold: h => { G.holding = h; }, aimAt: () => ({ W, H }), draw: () => { camTo(true); draw(); } };
 })();
 </script>
 </body>

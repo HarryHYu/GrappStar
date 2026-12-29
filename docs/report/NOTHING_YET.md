@@ -18,12 +18,10 @@ Marks: **any** false after any first number. **drill, screw, garden, cart, scoop
 - [drill] `docs/report/GrappStar_Report.md` No drill of the dart has been in soil.
 - [stays] `docs/report/GrappStar_Report.md` So every number for distance, turning upright and holding force in this report comes from a calculation or a simulation.
 - [stays] `docs/report/GrappStar_Report.md` …All calculated from guesses, nothing tested. ## Summary **The answer today: most likely, build none of our machin…
-- [stays] `docs/report/GrappStar_Report.md` These are guesses, not measured chances.
+- [stays] `docs/report/GrappStar_Report.md` These are guesses, not measured chances (section 8).
 - [drill] `docs/report/GrappStar_Report.md` Nothing is tested.
 - [drill] `docs/report/GrappStar_Report.md` nobody has tried one drill yet
-- [stays] `docs/report/GrappStar_Report.md` More than 200 guesses for them were written down before the first test. ## 1.
 - [stays] `docs/report/GrappStar_Report.md` Hollow: our designs, calculated, never tested.
-- [stays] `docs/report/GrappStar_Report.md` Nothing was tried on a real launcher or dart
 - [stays] `docs/report/GrappStar_Report.md` Not tested with a real dart.](fig/fig16_ground.png "170 mm") Program 4.7 compared its tilt with level ground.
 - [screw] `docs/report/GrappStar_Report.md` Nobody we found has measured a small turning screw in garden soil.
 - [any] `docs/report/GrappStar_Report.md` Nothing of ours is measured yet.

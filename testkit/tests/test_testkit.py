@@ -151,12 +151,10 @@ def test_the_sheet_says_how_to_read_both_numbers():
         assert words in t, words
 
 
-def test_report_tables_have_the_same_heads():
+def test_report_sends_the_reader_to_the_tables_of_the_kit():
+    """the empty tables 11.4 and 11.5 stand in the test kit only, the report names them (29 December 2026)"""
     rep = open(os.path.join(A.ROOT, "docs", "report", "GrappStar_Report.md"), encoding="utf-8").read()
-    for head in (A.HEAD_114, A.HEAD_115):
-        assert "| " + " | ".join(head) + " |" in rep
-    part = rep[rep.index("| " + " | ".join(A.HEAD_114)):]
-    assert re.findall(r"^\| (\d+[a-h]?) \|", part[:part.index("\n\n")], re.M) == A.ROWS_114
+    assert "tables 11.4 and 11.5 of the test kit" in rep
 
 
 def test_free_flight():

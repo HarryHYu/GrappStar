@@ -1,0 +1,51 @@
+name=dry_45_p0.25 angle=45 st=0 push=0.25
+name=moist_45_p1.25 angle=45 st=3000 push=1.25
+name=settled_45_p1.25 angle=45 st=10000 push=1.25
+name=moist_45_p0.25 angle=45 st=3000 push=0.25
+name=hard_dry angle=90 st=0 push=0 rpm=0 vset=0.02 lmax=0.045 time=2.2 stopearly=0
+name=hard_3k angle=90 st=3000 push=0 rpm=0 vset=0.02 lmax=0.045 time=2.2 stopearly=0
+name=hard_10k angle=90 st=10000 push=0 rpm=0 vset=0.02 lmax=0.045 time=2.2 stopearly=0
+name=hard_30k angle=90 st=30000 push=0 rpm=0 vset=0.02 lmax=0.045 time=2.2 stopearly=0
+name=hard_30k_stiff angle=90 st=30000 push=0 rpm=0 vset=0.02 lmax=0.045 time=2.2 stopearly=0 k=1.0e7
+name=cone_dry angle=90 st=0 push=0 rpm=0 vset=0.02 lmax=0.045 time=2.2 stopearly=0 cone=1
+name=cone_3k angle=90 st=3000 push=0 rpm=0 vset=0.02 lmax=0.045 time=2.2 stopearly=0 cone=1
+name=cone_10k angle=90 st=10000 push=0 rpm=0 vset=0.02 lmax=0.045 time=2.2 stopearly=0 cone=1
+name=conef_dry angle=90 push=0 rpm=0 vset=0.025 lmax=0.034 time=1.3 stopearly=0 cone=1 mu=0.7 mur=0.4 st=0
+name=conef_30k angle=90 push=0 rpm=0 vset=0.025 lmax=0.034 time=1.3 stopearly=0 cone=1 mu=0.7 mur=0.4 st=30000 k=1.0e7
+name=conef_100k angle=90 push=0 rpm=0 vset=0.025 lmax=0.034 time=1.3 stopearly=0 cone=1 mu=0.7 mur=0.4 st=100000 k=1.0e7
+name=conef_300k angle=90 push=0 rpm=0 vset=0.025 lmax=0.034 time=1.3 stopearly=0 cone=1 mu=0.7 mur=0.4 st=300000 k=3.0e7
+name=bed_45_p1.25 angle=45 push=1.25 st=100000 k=1.0e7 mu=0.7 mur=0.4 time=6
+name=bed_45_p2.75 angle=45 push=2.75 st=100000 k=1.0e7 mu=0.7 mur=0.4 time=6
+name=bed_45_p0.25 angle=45 push=0.25 st=100000 k=1.0e7 mu=0.7 mur=0.4 time=6
+name=moist_27_p1.25 angle=27 st=3000 push=1.25
+name=moist_90_p1.25 angle=90 st=3000 push=1.25
+name=set_45_p0.25 angle=45 push=0.25 st=8570 muprep=0.3 mur=0.25 mudrill=0.4 time=7.5
+name=dense_45_p0.25 angle=45 push=0.25 st=0 muprep=0.1 mur=0.25 mudrill=0.4
+name=set_45_p1.25 angle=45 push=1.25 st=8570 muprep=0.3 mur=0.25 mudrill=0.4
+name=set_27_p1.25 angle=27 push=1.25 st=8570 muprep=0.3 mur=0.25 mudrill=0.4
+name=set_90_p1.25 angle=90 push=1.25 st=8570 muprep=0.3 mur=0.25 mudrill=0.4
+name=firm_45_p1.25 angle=45 push=1.25 st=300000 k=3.0e7 mu=0.7 mur=0.4 time=4.5
+name=firm_45_p2.75 angle=45 push=2.75 st=300000 k=3.0e7 mu=0.7 mur=0.4 time=4.5
+name=set_45_p0.25_fine angle=45 push=0.25 st=8570 muprep=0.3 mur=0.25 mudrill=0.4 d=0.0021 time=6
+name=dense_45_p1.25 angle=45 push=1.25 st=0 muprep=0.1 mur=0.25 mudrill=0.4
+name=bed_steps_p1.25 angle=27 angle2=45 push=1.25 s1=0.022 a1=35 s2=0.040 a2=45 st=100000 k=1.0e7 mu=0.7 mur=0.4 time=6
+name=set_45_p0 angle=45 push=0 st=8570 muprep=0.3 mur=0.25 mudrill=0.4 time=7.5
+name=bed_45_p1.25_noturn angle=45 push=1.25 st=100000 k=1.0e7 mu=0.7 mur=0.4 time=6 rpm=0
+name=set_45_p1.25_noturn angle=45 push=1.25 st=8570 muprep=0.3 mur=0.25 mudrill=0.4 rpm=0
+name=set_steps_p1.25 angle=27 angle2=45 push=1.25 s1=0.022 a1=35 s2=0.040 a2=45 st=8570 muprep=0.3 mur=0.25 mudrill=0.4
+name=medium_45_p0.25 angle=45 push=0.25 st=0 muprep=0.3 mur=0.25 mudrill=0.4
+name=dug_45_p0.25 angle=45 push=0.25 st=2860 muprep=0.5 mur=0.25 mudrill=0.4
+name=set_70_p1.25 angle=70 push=1.25 st=8570 muprep=0.3 mur=0.25 mudrill=0.4
+name=set_35_p1.25 angle=35 push=1.25 st=8570 muprep=0.3 mur=0.25 mudrill=0.4
+name=set_50_p1.25 angle=50 push=1.25 st=8570 muprep=0.3 mur=0.25 mudrill=0.4
+name=dense_45_p0.25_fine angle=45 push=0.25 st=0 muprep=0.1 mur=0.25 mudrill=0.4 d=0.0021
+name=set_45_p1.25_50rpm angle=45 push=1.25 st=8570 muprep=0.3 mur=0.25 mudrill=0.4 rpm=50 time=10
+name=set_45_p1.25_200rpm angle=45 push=1.25 st=8570 muprep=0.3 mur=0.25 mudrill=0.4 rpm=200 time=4
+name=bed_27_p1.25 angle=27 push=1.25 st=100000 k=1.0e7 mu=0.7 mur=0.4 time=6
+name=bed_90_p1.25 angle=90 push=1.25 st=100000 k=1.0e7 mu=0.7 mur=0.4 time=6
+name=bed_45_p0.65 angle=45 push=0.65 st=100000 k=1.0e7 mu=0.7 mur=0.4 time=6
+name=cone_set angle=90 push=0 rpm=0 vset=0.025 lmax=0.034 time=1.3 stopearly=0 cone=1 st=8570 muprep=0.3 mur=0.25 mudrill=0.4
+name=cone_dense angle=90 push=0 rpm=0 vset=0.025 lmax=0.034 time=1.3 stopearly=0 cone=1 st=0 muprep=0.1 mur=0.25 mudrill=0.4
+name=set_45_p1.25_seed2 angle=45 push=1.25 st=8570 muprep=0.3 mur=0.25 mudrill=0.4 seed=2
+name=set_45_p1.25_wall3D angle=45 push=1.25 st=8570 muprep=0.3 mur=0.25 mudrill=0.4 wall=0.056
+name=bed_45_p3.75 angle=45 push=3.75 st=100000 k=1.0e7 mu=0.7 mur=0.4 time=6

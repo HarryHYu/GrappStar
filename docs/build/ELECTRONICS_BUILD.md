@@ -206,12 +206,14 @@ without unsoldering them. You can do steps D1 to D4 at any time: they are done o
 
 #### 4.0 A. Plastic test body: the two small motors, without cells
 
+**Not before both competitions are handed in: no motor runs from a battery until then. The plastic dart never gets a battery cell inside.**
+
 You need the helper converter at 8.0 V (D3) and about 1.5 hours (a guess). Nothing of this goes to waste: the motors with their wires move to the new body.
 
 1. **Step D5** for the two small motors: tabs, wires, one second of running each. Four pieces of the thinnest wire (28 AWG): 39 red 110 mm, 40 black 125 mm, 41 red 175 mm, 42 black 185 mm.
 2. Both motors into the body (run sheet steps 4.3 and 4.4; 4.3 also shortens the leg motor's shaft). A pen dot on the end of each shaft, so that you see it turn. Their four wires come out at the front on the right. **Nothing on the motor shafts:** no arms, no leg, no round shafts. The one exception is the sheet `docs/build/one_motor/ONE_MOTOR.pdf`: there the leg alone lifts the plastic dart, fed by a cable, no cell.
 3. A finger on top of the motor that lowers the drills: nothing holds it down yet.
-4. Which way do they turn? Helper converter, big battery out. Red clip on the motor's RED wire, black clip on its BLACK wire. Battery in for **one second**, battery out.
+4. Which way do they turn? Set up as on the sheet MOTOR_LEAD: 10 A fuse, glasses, motor taped down, an adult in the room. Helper converter, big battery out. Red clip on the motor's RED wire, black clip on its BLACK wire. Battery in for **one second**, battery out.
    Look from the dart's LEFT side (nose to your right):
    - wires 39 and 40: the shaft turns **anticlockwise**
    - wires 41 and 42: the shaft turns **clockwise**
@@ -505,7 +507,7 @@ unplug the LiPo and take its input leads off lead #1 (the dart buck gets its inp
   ground for the motors from OUT-. If they do not beep on your board, solder wire 13 to **IN-** instead (same pad as 12), cut
   it 100 mm long and lay it back along the MP1584's left edge.
 
-**D5. POWER OFF. Motor leads and a one-second motor test.**
+**D5. POWER OFF. Motor leads and a one-second motor test.** The test of point 4 only when both competitions are handed in: no motor runs from a battery until then.
 1. All four motors, before any old wire comes off: **a pen dot on the tab of the old RED wire**. Nothing is printed on the motors, and red in the list means this tab.
 2. The two right-angle N20s (deploy, leg): melt the old solder and wires off, cut each of the two metal tabs to about 2 mm
    and bend it flat against the motor's back, pointing OUTWARD, away from the little round bump in the middle. Solder a
@@ -530,7 +532,7 @@ nothing in the frame is live while you solder. A pad that takes two wires gets b
    it in its place. Black frame: meter on the highest ohms, probes 10 mm apart on a scratched spot: `OL`. A number: Kapton under spring and plate.
 2. Charge socket (3 pins, right): BMS B- to pin 1 (4, black), BM to pin 2 (5, white), B+ to pin 3 (6, red). Lead the wires
    through the window in the rear wall and on **out through the socket's own square hole at the tail**, then solder the socket on out there and let it hang. Pin 1 is the pin marked with the small
-   triangle or "1" on the housing: write down which end it is.
+   triangle or "1" on the housing. **Look before you solder:** hold each socket as it will sit (pins forward, the two slots toward the middle, dart on its belly) and see whether its pin 1 is at the top or at the bottom. It need not be the same on both. Write both down: the card BEFORE_THE_FIRST_BATTERY goes by these marks, not by height.
 3. Power loop socket (2 pins, left), the same way, out through its square hole: BMS P+ to pin 1 (7, red 22 AWG). Pin 2 gets wire 8 (red 22 AWG), which goes round
    behind the rear wall to the RIGHT and forward beside the cells.
 4. 12 (black 22 AWG) on BMS **P-**. The free ends of 8 and 12 go up over the front wall and wait there. A bit of tape over
@@ -613,13 +615,13 @@ Every line passes, or you do not go on. Look over every joint with the magnifier
 **Then ask the wires themselves, on USB only:** `firmware/dart/harness_check/HARNESS_CHECK.pdf`. A small program tests the signal wires, the sensors' wires and the grounds, and names the wire that is
 missing, swapped or touching another one. It cannot see everything, the back of its sheet has the meter list for the rest. No LOOK HERE, all ticks: go on. Afterwards load the dart's program again (4.7).
 
-**D11. First power of the two decks alone, on the bench supply.** First measurements 1 to 8 of the card `BEFORE_THE_FIRST_BATTERY.pdf`, all ticked. Then section 4.8, part A, still in the racks. A mistake is easy to
+**D11. First power of the two decks alone, on the bench supply.** First measurements 1 to 7 of the card `BEFORE_THE_FIRST_BATTERY.pdf`, with no battery, all ticked. Then section 4.8, part A, still in the racks: measurement 8 is taken there, with steps 2 to 4. A mistake is easy to
 mend here, and only here you reach the video sender's button. Then LiPo out, clips off, and slide the racks off at the front end.
 
 **D12. Loop plug OUT, USB out, LiPo away. Now the cells, the two soft clamps and the voltage checks** (run sheet steps 4.7 and 4.8). (**Plastic test body: never. NEW BODY: with step N12, section 4.12.**) Only now: both decks are wired, metered
 and were powered once.
-1. First the beep check of D6 once more, still without cells: spring to charge pin 1, strip to pin 2, rear plate to pin 3, and no beep between the three pins.
-   Then each cell in your hand, volts: these are measurements 9 and 10 of the card `BEFORE_THE_FIRST_BATTERY.pdf`.
+1. First the beep check of D6 once more, still without cells (measurement 9 of the card `BEFORE_THE_FIRST_BATTERY.pdf`): spring to charge pin 1, strip to pin 2, rear plate to pin 3, and no beep between the three pins.
+   Then each cell in your hand, volts (measurement 10).
 2. **A ring of Kapton round the button of each cell**, over the whole rim, only the button free. The rim is minus, and the strip and the rear plate reach across it. Two layers.
    Rings to cut out in their true size, and what to take without Kapton: `docs/review/attack_wiring/plug_key/FIX_SHEET.pdf`, page 1.
 3. Tape over the bare ends of 8 and 12. The cap is on the 3-pin socket. The shorting plug is OUT. Push wires 3, 4, 6 and 8 out to the walls, so that the bay is open from above.
@@ -892,6 +894,8 @@ the charge socket. First throws: the soft dummy in the camera's place, not the c
 
 ## 5. Base station
 
+**Not before both competitions are handed in: no motor runs from a battery until then.**
+
 ### 5.0 What it is and in which order
 
 One motor, one motor driver board, one computer board, a small hole board (three of the six resistors and a capacitor sit on it), and three printed
@@ -1059,7 +1063,7 @@ goes; touch the GPIO40 wire to GND: `I` comes. Put them back. Unplug USB.
 **B11. First power-on.** Section 5.8.
 
 **B12. Bench test with the bare motor.** `firmware/base/BENCH_TEST.md` Part 1, twelve steps. **One hand on the yellow plug:** the program does not notice when the Mac goes
-silent, and closing the Serial Monitor does not stop the motor. Pulling the USB cable does.
+silent, and closing the Serial Monitor does not stop the motor. Stop it with the yellow plug of lead #2, never by pulling another cable.
 
 **B13. Into the base** (`base/stages/5_all_together`, page "Electronics"). POWER OFF. ESP32 into its place in the box, sockets to the
 outside, the small bar over its end; motor driver on its two pins, 2 screws; hole board into its two grooves; the fuse with a cable tie.

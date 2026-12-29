@@ -3,6 +3,7 @@
 - **What lies here:** all papers for building and wiring the machine, and the programs that make them.
 - **What is old:** `README_draft.md` and `REPORT.md`, of November. Do not build from them.
 - **Where to begin:** with [START_HERE.md](START_HERE.md): what to print now, what must wait.
+- **Printing needs a computer.** The plastic dart is printed already. The next files, in order: [Print_these_next.zip](../next_version/faster_print/Print_these_next.zip). **The dart first, the launcher later.**
 
 | You want | Open |
 |---|---|

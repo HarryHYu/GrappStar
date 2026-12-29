@@ -1,6 +1,6 @@
 # Test kit: real numbers in one weekend
 
-**What can I test today?** Open [`today.html`](today.html) on the phone: four taps and it shows one test.
+**What can I test today?** Open [`today.html`](today.html) on the phone: four taps and it shows one test. **Tapped on GitHub, a `.html` page shows only its code:** ask in the chat to be sent the file and open that, or read the PDF sheet beside it.
 
 Ten small tests, three of them (T0, T7, T9) only with things found at home, to put measured numbers next to the calculated ones of [GrappStar](../README.md), a rover that should pull itself out with a thrown anchor.
 
@@ -18,8 +18,9 @@ Ten small tests, three of them (T0, T7, T9) only with things found at home, to p
 | S1 to S9 | the small tests. Only in `enter.html` and `analyse.py`. Their paper sheets stand elsewhere, see below |
 | `enter.html` | page for the phone, one file, no internet needed. It leads through every try, has the stopwatch, shows at once how your numbers compare with the prediction, and keeps everything |
 | [`film_reader/`](film_reader/) | a program that reads the kilos off the film of a pull, and the printed board for it (`FILM_BOARD.pdf`, page 2: how to). By eye stays the rule until 10 real films were compared. Tried only on made-up films: `RESULTS.md` there |
-| [`drive_back/`](drive_back/) | does a dug-in radio toy car drive back out by itself? Ten tries, no scale, a counter for the phone. **The first thing to find out** |
+| [`drive_back/`](drive_back/) | does a dug-in radio toy car drive back out by itself? Ten tries, no scale, a counter for the phone. **A first hint in ten minutes** |
 | [`stuck_car/`](stuck_car/) | what pull frees it: backwards in its own track, forwards, wheels blocked. A luggage or kitchen scale |
+| [`classroom/`](classroom/) | a small rover with a hand winch, an anchor, a high and a low hole for the rope: nine printed parts, no screws, no glue, one lesson with answers. Not printed yet |
 | [`push_test/`](push_test/) | how hard are the first 5 cm of the ground? One blunt stick, one kitchen scale, 15 minutes. It decides whether the drills can bite there. One page to print, one page for the phone |
 | [`tip_test/`](tip_test/) | how high may the rope be before a pulled rover tips up? A toy car, a cardboard mast and a bottle of water on the kitchen table, 15 minutes |
 | [`speak/`](speak/speak.html) | speaking helper for the phone: paste a text, it runs next to the camera; cards to learn it by heart; questions with answers |
@@ -86,7 +87,7 @@ In this order. The times are guesses, nobody has done the tests yet.
 | hard lawn | no single number, 10 to 60 N, the drills may stop half way | 230 N, likely 45 to 420 N (stop at 15 kg) |
 | dry hard ground, gravel | no number, the drills may not bite | no number |
 
-**Calculated, never tested. The hold counts only if the drills get into the ground, and the first 2 cm are the open question. In settled, moist garden soil the black dart gets past 2 cm in roughly 10 to 30 of 100 places by three sums, in lawns in 4 to 11, in dry ground hardly ever, and all the way in in 0 or 1. Nothing is tested. In freshly dug beds it is 31 to 71 of 100, in damp sands 86 to 100, by two sums. All with the leg out in front and the rope loose. The program does not swing the leg out yet: with it as it is, 2 to 8 of 100 settled soils. The 38 N are for drills about 5 cm deep. Where they really stop, even with a gentle pull while drilling, only 6 to 8 of 100 settled soils hold that much, 14 to 42 if the top 2 cm are firm. (Corrected on 24 December with turning tests by others.) A test of 20 minutes by hand decides it.** (`docs/next_version/soil_hardness/HARDNESS.md` and `docs/review/attack_dart/SOIL_SECOND_OPINION.md`.) So T1 comes before T2. In T2 a dart that does not get in counts as 0, also in the main question.
+**Calculated, never tested. The hold counts only if the drills get into the ground, and the first 2 cm are the open question. In settled, moist garden soil the black dart gets past 2 cm somewhere between hardly ever and nearly always by our sums; it depends on how hard the first 5 cm are. (With the surface half as hard as 5 cm down, as we guessed before, it is roughly 10 to 30 of 100 places by three sums, in lawns in 4 to 11, in dry ground hardly ever.) All the way in stays rare there, 0 to about 16 of 100. A blunt stick and a kitchen scale show which in five minutes: testkit/push_test. Nothing is tested. With that guess, in freshly dug beds it is 31 to 71 of 100, in damp sands 86 to 100, by two sums. All with the leg out in front and the rope loose. The program does not swing the leg out yet: with it as it is, 2 to 8 of 100 settled soils. The 38 N are for drills about 5 cm deep. Where they really stop, even with a gentle pull while drilling, only 6 to 8 of 100 settled soils hold that much, 14 to 42 if the top 2 cm are firm. (Corrected on 24 December with turning tests by others.) A test of 20 minutes by hand decides it.** (`docs/next_version/soil_hardness/HARDNESS.md` and `docs/review/attack_dart/SOIL_SECOND_OPINION.md`.) So T1 comes before T2. In T2 a dart that does not get in counts as 0, also in the main question.
 
 These results would prove the sums wrong: a dug bed over 35 N, settled soil under 20 N, dry sand 16 N or more. `analyse.py` says so by itself. A wrong prediction is a good result too. Do not change the prediction afterwards.
 

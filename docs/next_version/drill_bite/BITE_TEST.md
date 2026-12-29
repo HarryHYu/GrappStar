@@ -4,7 +4,7 @@
 
 **You need:** one drill, a kitchen scale, a thick piece of cardboard, a ruler, a phone, somebody to film. **Where? An adult shows a spot without cables or pipes, or use a bucket of garden soil. No cable plans yet: at 5 cm stop, that is enough and a yes.**
 
-**Want it steadier?** Pages 2 and 3 show a printed guide: a water bottle pushes for you.
+**Want it steadier?** A guide with a water bottle: `Drill_guide.pdf` in Print_these_next.zip, pages 2 and 3.
 
 ![Which way to turn, and how to push](img/bite.png)
 
@@ -14,7 +14,7 @@
 
 **3. Try it.** Point on the ground, drill leaning about 45 degrees. Push along the drill and turn slowly, always with the same push, **up to 40 turns**. Write how deep the point is after **10, 20 and 40 turns**, in mm along the drill. New spot for every try, 10 cm from the last one. For the lines "flat" hold the drill much lower, about 20 degrees to the ground, like the dart.
 
-**4. Order.** Ordinary ground first, while your fingers are fresh. Draw lots which line comes next, also for the wrong way, rest when your fingers get tired. **The bed (dug that day, one spade deep; no cable plans yet: a bucket) on another day,** but before you choose what to build next. **Film** every try from the side, with the ruler. Before you take the drill out: **`PULL_IT_THERE.pdf`**.
+**4. Order.** Ordinary ground first, while your fingers are fresh. Draw lots which line comes next, also for the wrong way, rest when your fingers get tired. **The bed (dug that day, one spade deep; no cable plans yet: a bucket) on another day,** but before you choose what to build next. **Film** every try from the side, with the ruler. Before you take the drill out: **`PULL_IT_THERE.pdf`** (Drill_test page 2).
 
 **YES** = past **2 cm** and still going. Go on to 40 turns all the same. **NO** = still under **1 cm** after 40 turns. Anything between: only write the mm. Circle the tries that are a yes. **NO counts only if the drill was also tried in moist or watered ground.** Both grounds dry: **Too dry to say. Water one spot (one can, two evenings before) and try again.**
 
@@ -36,7 +36,7 @@
 - **Mostly yes at 150 g:** the thread works. **A yes counts only if the right way got 1 cm deeper than the wrong way.** Compare after 40 turns: the **middle** of the 3 tries in line 1 with the middle of the 3 WRONG ones. Else your hand pushed it in, not the thread. (Dry sand: both go in.)
 - **Bed, yes only at 300 g:** a gamble. **Only at 1 kg:** the push is missing. **No even at 1 kg:** wrong tip for this soil.
 
-**Careful:** glasses on, garden glove on the other hand, the point is sharp, keep the other hand out of its way. 6 to 10 in the morning or after 4, hat, water. Never push harder than 1 kg. Stone hit? Do that try again. *Numbers: calculated. One garden is mostly all yes or all no. Sign `EXPECT.pdf` first.*
+**Careful:** glasses on, garden glove on the other hand, the point is sharp, keep the other hand out of its way. 6 to 10 in the morning or after 4, hat, water. Never push harder than 1 kg. Stone hit? Do that try again. *Numbers: calculated. One garden is mostly all yes or all no. Sign `EXPECT.pdf` first (Drill_test page 3, First_week.zip).*
 
 <div class="pb"></div>
 

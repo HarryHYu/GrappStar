@@ -28,7 +28,7 @@ COMMON = [
     ("14.8 J", "c", ["three springs"]), ("18.1 J", "c", ["old sum"]), ("6.7 J", "c", ["flying dart with three springs"]),
     ("38.4 N", "", ["maker's limit"]), ("302 mm", "", ["maker's limit"]),
     ("55 cm", "c", ["above the ground"]), ("27 N", "c", ["rear wheels of a 5 kg rover with 30 cm between the axles"]), ("5 kg", "c", ["rear wheels"]), ("30 cm", "c", ["between the axles"]),
-    ("20 x 10 m", "", ["free zone"]), ("9 m", "", ["line on the drum"]), ("A$956", "", ["parts"]), ("A$2,420", "g", ["work and failed prints"]), 
+    ("20 x 10 m", "", ["free zone"]), ("9 m", "", ["line on the drum"]), ("A$932", "", ["parts"]), ("A$2,420", "g", ["work and failed prints"]), 
     ("24 December 2026", "", ["nothing"]),
 ]
 # Numbers that are not in the common list. The last entry is how the public file of the project writes them.

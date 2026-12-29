@@ -6,6 +6,8 @@ measured. 1 kg on the luggage scale is about 9.8 N.
 **Decided on 24 December: one limit, 4 kg (40 N), for as long as the dart's drills are in the ground.** The rover program now
 keeps it: see the end.
 
+**First the hang test with one spare arm (10 minutes, testkit/hang_test). Until a black arm has held 6 litres: stop at 2.5 kg with the black dart, 2 kg with the plastic one. Calculated, nothing broken yet.**
+
 ## Programs
 
 | Limit | N | kg | Where |

@@ -34,7 +34,7 @@ launcher_screws = 57
 # what the 15 plates use, first tries in plain plastic included (base/print_sets/ready/ready.json: 4295 g and 576 g)
 launcher_pla = 4.3 kg
 launcher_nylon = 0.58 kg
-launcher_hours = 142
+launcher_hours = 143
 launcher_plates = 15
 launcher_parts = 94
 launcher_positions = 37,036

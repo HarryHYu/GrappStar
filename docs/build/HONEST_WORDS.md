@@ -48,10 +48,11 @@ Read by `test_honest_words.py`. Each one is true as it stands: a thing somebody 
 - `docs/report/GrappStar_Report.md` Section 10 lists the few things that were built and measured.
 - `docs/report/GrappStar_Report.md` Still, in dry sand the plough is clearly better, simpler and proven.
 - `docs/report/GrappStar_Report.md` The big gear comes to a gap without teeth, the sled is free, the springs throw the dart.
-- `docs/report/GrappStar_Report.md` The closest work is the Resettable Land Anchor Launcher of 2025 [R1].
+- `docs/report/GrappStar_Report.md` The closest machine that was built and tested is the Resettable Land Anchor Launcher of 2025 [R1].
 - `docs/report/GrappStar_Report.md` The dart must work however it lands
 - `docs/report/GrappStar_Report.md` The hold of 75 N below was measured apart from the throw, by dragging the plough through beach sand.
 - `docs/report/GrappStar_Report.md` The line runs off the drum.
+- `docs/report/GrappStar_Report.md` The oldest close idea is a German patent of 1986 [R31]: a vehicle throws an anchor on a rope, it is screwed in, a winch pulls.
 - `docs/report/GrappStar_Report.md` This works only when the arms are all the way down.
 - `docs/report/GrappStar_Report.md` Those three weigh 40, 104 and 470 kg, too heavy for our anchor.
 - `docs/report/GrappStar_Report.md` Turn upright.

@@ -1,10 +1,10 @@
 # The DART on the table: the first hour, one part at a time
 
-**Before you start.** The program is on the small board (XIAO). Arduino IDE: Serial Monitor, **115200**, "No line ending"; type the letter, press Enter. **Type only `h z b i 3 # s`.** Never `a A r`: they can start motors by themselves. **USB cable out and motor power off before you move any wire.** The XIAO is fed by USB only. Glasses on, hair tied, sleeves up. **Battery rule: no motor on a battery until both competitions are handed in** (only Diamond: until Diamond is). Motor power is a bench supply, **8.0 V, limit 0.5 A**. No supply: stop after stage 3. A battery cell never goes into the plastic dart.
+**Before you start.** The program is on the small board (XIAO). Arduino IDE: Serial Monitor, **115200**, "No line ending"; type the letter, press Enter. **Type only `h z b i 3 # s c C`.** Never `a A r`: they can start motors by themselves. **USB cable out and motor power off before you move any wire.** The XIAO is fed by USB only. Glasses on, hair tied, sleeves up. **Battery rule: no motor on a battery until both competitions are handed in** (only Diamond: until Diamond is). Motor power is a bench supply, **8.0 V, limit 0.5 A**. No supply: stop after stage 3. A battery cell never goes into the plastic dart.
 
 ## 1. The board alone (USB only)
 **Add:** nothing. **Type:** `h`, then `z`.
-**Right:** `KEDGE v5.2 (v37) ready.` and two lines of keys (a higher number is fine). Then `0 device(s). Expect 0x40 (INA219) and 0x4a or 0x4b (BNO085).` and `stop`. Every few seconds `I2C bus stuck: recovered (9 clocks, Wire restart)`: **right here**, it looks for its two chips.
+**Right:** `KEDGE v5.3 (v37) ready.` and two lines of keys (a higher number is fine). Then `0 device(s). Expect 0x40 (INA219) and 0x4a or 0x4b (BNO085).` and `stop`. Every few seconds `I2C bus stuck: recovered (9 clocks, Wire restart)`: **right here**, it looks for its two chips.
 
 | Wrong | It means |
 |---|---|
@@ -67,7 +67,7 @@
 | both turn the same way (the program says nothing) | swap the two wires of one motor |
 | `stalled: drills at 700 mA, stopped`, or `LOW RAIL: …` | both are blocked (the supply's 0.5 A may give way first). Free them, type `s`, wait 3 s. Sooner: `refused: stalled: release the key first` |
 
-**One dead motor gives no message** (the other one's current is enough): look at both, and `i` shows about half.
+**`3` says nothing about one dead motor.** So when both turn right, type `C` once: `drill check: good value stored, 70 mA`. Before any later drilling, drills in air, type `c`: `…looks right`, or `WARNING drills 35 mA, good 70: one motor dead?`, or `… one blocked?`. It only warns, and its limits come from a model: still look at both.
 **Stop here if** one does not turn, or either gets warm in one run.
 
 *The program's answers on this page were asked of the program itself on a computer with pretended parts (`firmware/dart/sim/bench_first_hour.py`); the mA are our earlier figures, not measured on your motors. Not shown that way: silence, an old version, turning direction, and what a wrong wire on the driver looks like beyond "no current".*

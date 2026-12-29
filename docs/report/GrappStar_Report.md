@@ -15,7 +15,7 @@ Engineering report. A design study of a small rover recovery system, before fiel
 | How far does it fly? | 1.7, 3.5 and 4.8 m with 1, 2 and 3 springs | the springs were never weighed |
 | Does it turn upright? | after 1409 or 1410 of 1410 simulated landings on smooth ground up to 15 degrees, in soil that lets the drills in | in the same simulation only 45 of 60 on bumps of 20 mm and 42 of 90 in furrows |
 | Do the drills get in? | settled garden soil, past 2 cm: from hardly ever to nearly always, by how hard the top 5 cm are; all the way in 0 to about 16 of 100 | nobody has tried one drill yet |
-| How hard does it hold in settled soil? | **2 or 5 N** (10 N: the weight of a litre of water) where the drills stop [S52] | about 38 N, 20 to 60 N is likely, only if something presses them in all the way; the stickiness of the soil is a guess |
+| How hard does it hold in settled soil? | **2 or 5 N** (5 N: the weight of half a litre of water) where the drills stop [S52] | about 38 N, 20 to 60 N is likely, only if something presses them in all the way; the stickiness of the soil is a guess |
 | How hard in dry sand? | about 6 N, 3 to 14 N is likely, only if the drills get in | a plough of the same mass was **measured** at 75 N by others, after being dragged in |
 | Does the rover stay on its wheels? | with our launcher on top, line at 55 cm, a 5 kg rover tips at 27 N | a lower line needs another launcher |
 
@@ -47,7 +47,7 @@ The student's goals:
 | The dart must come back and be used again | drills that unscrew, a tail that slides into the launcher |
 | Printed on one hobby printer, from parts already in hand | plain screws of one size, no bought gears, a fuse made of printer filament |
 
-**Does anybody need it?** Too late, after most of the design was done, we read 25 public reports of robots that got stuck [S36]. Five were never recovered. But 9 were caught on hard things such as rails and pipes, 5 were in mud, and **only 3 in loose soil**. Those three weigh 40, 104 and 470 kg, too heavy for our anchor. Nobody in these reports asks for a thrown anchor. These are collections, not counts of how often things happen. Mars, the Moon, dunes and sand tests are left out of this list on purpose; they stand in another one [S34]. So it says: around us robots mostly get stuck on other ground than the loose sand that our anchor was drawn for, and there it holds least.
+**Does anybody need it?** Too late, after most of the design was done, we read 25 public reports of robots that got stuck [S36]. Five were never recovered, none of them in soft ground. And 9 were caught on hard things such as rails and pipes, 5 were in mud, and **only 3 in loose soil**. Those three weigh 40, 104 and 470 kg, too heavy for our anchor. Nobody in these reports asks for a thrown anchor. These are collections, not counts of how often things happen. Mars, the Moon, dunes and sand tests are left out of this list on purpose; they stand in another one [S34]. So it says: around us robots mostly get stuck on other ground than the loose sand that our anchor was drawn for, and there it holds least.
 
 **Not getting stuck is better.** A rover that compares the turning of its wheels with the way it really moved can stop in time, but it must be quick [S46]. A warning from the camera alone was bad on real recordings by others: the warning came in time in 1 of 8 cases when the wheel speed was known, and in 0 of 8 with the webcam alone [S55]. So the speed of the wheels must be measured, and even then it is short: in 12 events that others recorded, 8 of them on tracks, about one second lay between half of the way lost and nearly standing [S63]. A thrown anchor is a last resort, where nobody can walk.
 
@@ -55,7 +55,7 @@ The student's goals:
 
 This section rests on web searches in English, not on a professional patent search. A specialist may know more.
 
-**The closest work is the Resettable Land Anchor Launcher of 2025** [R1]. A spring launcher on a rover of half a metre throws a 250 g plough on a line. A winch winds the springs, pulls the rover and brings the plough home. It was built and tested. The hold of 75 N below was measured apart from the throw, by dragging the plough through beach sand. With the anchor the rover climbed a 17 degree slope of artificial Moon soil, without it 15 degrees.
+**The oldest close idea is a German patent of 1986 [R31]: a vehicle throws an anchor on a rope, it is screwed in, a winch pulls. The closest machine that was built and tested is the Resettable Land Anchor Launcher of 2025** [R1]. A spring launcher on a rover of half a metre throws a 250 g plough on a line. A winch winds the springs, pulls the rover and brings the plough home. It was built and tested. The hold of 75 N below was measured apart from the throw, by dragging the plough through beach sand. With the anchor the rover climbed a 17 degree slope of artificial Moon soil, without it 15 degrees.
 
 | | The 2025 launcher [R1] | This project |
 |---|---|---|
@@ -347,7 +347,7 @@ The full rules are in `docs/safety`: hazard analysis, risk form and one page car
 | Screws M3 x 8, brass inserts | 5 and 7 | 57 and 20 | [S10] [S11] |
 | Print time | about 10 h | about 143 h | [S10] [S15] |
 | Plastic | about 140 g with supports | about 5.1 kg | [S10] [S15] |
-| Shop price of all parts together | about A$956 used, no labour, no postage. Our own list, no open source | | [S29] |
+| Shop price of all parts together | about A$932 used, A$1,211 at the till, no labour, no postage. Our own list, no open source | | [S29] |
 
 The older versions and why each was left stand in the project's log [S22].
 

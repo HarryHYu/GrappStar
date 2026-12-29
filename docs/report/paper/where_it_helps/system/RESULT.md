@@ -14,7 +14,7 @@
    *Added after a referee read it:* 15 (set 1) or 6 (set 2) of these only had to reverse and needed no alarm. Of 100 rovers that need **more** help, the alarm saves 16 or 6 and a thrown anchor after it 17 or 15 (`../note/fair.txt`). So the alarm is the cheapest part, not surely the strongest.
 2. **An anchor with a winch gets 14 to 23 more of 100 out, and only if the wheels turn slowly in the pull.** With standing wheels it is 0 to 3.
 3. **Light launcher or arm: no winner.** They change places when one guess changes. It depends on whether the arm set its anchor before exactly this hole.
-4. **Today's launcher is a test bench, too heavy for a rover of 5 to 10 kg** (6.3 kg, our limit is a third of the rover). In the sum its dart frees 0 to 1 of 100. With alarm and backing out it is 30, and 29 of these come from the alarm and the wheels.
+4. **Today's launcher is a test bench, too heavy for a rover of 5 to 10 kg** (about 6.6 kg ready to shoot, our limit is a third of the rover). In the sum its dart frees 0 to 1 of 100. With alarm and backing out it is 30, and 29 of these come from the alarm and the wheels.
 5. **Many rovers stay stuck with every machine:** light launcher 54 or 71 of 100, arm 38 or 49 (it keeps another 18 out of the hole).
 
 ## Two sets of inputs, side by side, never mixed
@@ -46,7 +46,7 @@ It stays at about 7 kg with 75 N and shrinks by a third in set 2. 5 and 10 kg ar
 
 | Machine (set on the rover) | Out, set 1 | of these by the anchor | Stays out | Out, set 2 | by the anchor | Stays out |
 |---|---|---|---|---|---|---|
-| Today's launcher, a test bench, too heavy to carry (6.3 kg) | 1 | 1 | | 0 | 0 | |
+| Today's launcher, a test bench, too heavy to carry (6.6 kg) | 1 | 1 | | 0 | 0 | |
 | Today with alarm and backing out | 30 | 1 | | 13 | 1 | |
 | No anchor, alarm and backing out only | 29 | | | 12 | | |
 | Light launcher, blade as our scoop | 34 | 5 | | 17 | 5 | |
@@ -92,7 +92,7 @@ Parts help each other, so the lines do not add up. **Whole kits against "alarm a
 | Bought arm, sets every 4 m | 15 / 21 | 1700 | 102 | 0.15 / 0.20 | 0.9 to 1.2 |
 | Bought arm, camera chooses | 6 / 8 | 1700 | 102 | 0.06 / 0.08 | 0.3 to 0.5 |
 
-**In this order, then: back out, alarm, wheels turning, blade, low rope.** The alarm goes second because it helps without any anchor. With these five on today's launcher, one throw, the sum gives 39 (set 1) or 20 (set 2), against 44 and 27 with a light launcher cocked by hand (`five.txt`). But 29 and 12 of these come from the alarm and the way back. Today's launcher is a test bench: it weighs 6.3 kg, far over the limit of a third, and the sum hardly punishes weight. Nobody has checked that the blade fits it. A launcher that cocks itself is hardly worth its hours over one cocked by hand.
+**In this order, then: back out, alarm, wheels turning, blade, low rope.** The alarm goes second because it helps without any anchor. With these five on today's launcher, one throw, the sum gives 39 (set 1) or 20 (set 2), against 44 and 27 with a light launcher cocked by hand (`five.txt`). But 29 and 12 of these come from the alarm and the way back. Today's launcher is a test bench: it weighs about 6.6 kg, far over the limit of a third, and the sum hardly punishes weight. Nobody has checked that the blade fits it. A launcher that cocks itself is hardly worth its hours over one cocked by hand.
 
 **What no number here shows:** before anybody builds a launcher: read the box at the top of [LIGHT_LAUNCHER](../../../../next_version/light_launcher/LIGHT_LAUNCHER.md). The arm that sets every 4 m sets 14 to 25 times for one stuck rover, and the blade must come home each time. An anchor behind brings the rover back, not across.
 

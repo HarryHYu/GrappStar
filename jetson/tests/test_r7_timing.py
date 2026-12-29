@@ -2,6 +2,9 @@
 import json
 import threading
 
+import pytest
+
+from grappstar.comms.base import BaseDisconnected
 from grappstar.comms.dart import Dart, DartError
 from mission_harness import Rig
 
@@ -129,5 +132,31 @@ def test_the_check_pull_is_not_judged_on_old_telemetry(tmp_path):
         m = r.run(120)
         assert not (m.shot.get("check") or {}).get("held"), "the check counts although no data came during it"
         assert said and "telemetry" in said[0], said
+    finally:
+        r.close()
+
+
+@pytest.mark.parametrize("lost", ["k_n_per_a", "tension_cal"])
+def test_a_launcher_that_does_not_answer_is_not_called_uncalibrated(tmp_path, lost):
+    """The power goes just when the tow begins (seen in systest power_hold). "Not calibrated, calibrate it" sends the student to
+    the wrong repair: nobody could ask."""
+    r = Rig(tmp_path)
+    real, said = r.base.get, []
+
+    def get(key, *a, **k):
+        if r.m.step == "TOW" and key == lost and not said:
+            raise BaseDisconnected("base not connected")
+        return real(key, *a, **k)
+    r.base.get = get
+
+    def failed(p):
+        said.append(p.text)
+        return "Retry"
+    r.policy["TOW failed"] = failed
+    r.policy["TOW refused"] = failed
+    try:
+        m = r.run(120)
+        assert said and "calibrat" not in said[0] and "does not answer" in said[0], said
+        assert m.step == "DONE", m.step
     finally:
         r.close()

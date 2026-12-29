@@ -90,6 +90,7 @@ RTC_NOINIT_ATTR uint32_t flightNote;
 const uint32_t FLIGHT_NOTE = 0x464C5947;
 Preferences prefs;
 void hwSaveRest(uint32_t ms) { prefs.putUInt("rest", ms); }
+void hwSaveDrillGood(float ma) { prefs.putUInt("dgood", (uint32_t)(ma * 10 + 0.5f)); }
 void hwNoteFlight(bool flying) { flightNote = flying ? FLIGHT_NOTE : 0; }
 volatile float railCache = -1;
 volatile bool linkLostFlag = false;
@@ -222,6 +223,7 @@ void scanI2C() {
 void help() {
   say("KEDGE v" KEDGE_FW_NUMBER " (v37) ready. 1/! pods down/up  2/@ leg out/back  3/# drills in/out");
   say("space/s STOP  +/- speed  i current  b attitude  z I2C scan  p status  f flight log  a auto-anchor  r release  A arm");
+  say("c check drills (in air)  C store two good drills");
 }
 
 // runs a key under the lock; returns the refusal reason or nullptr
@@ -396,7 +398,7 @@ void setup() {
   pinMode(kedge::PIN_VIDEO_GPIO, OUTPUT); hwVideo(true);   // video on (does nothing when the optional switch is not fitted)
   mtx = xSemaphoreCreateMutex();
   prefs.begin("kedge", false);
-  K.io = {hwSetMotor, hwCurrent, hwRail, hwLog, hwVideo, hwSaveRest, hwNoteFlight};
+  K.io = {hwSetMotor, hwCurrent, hwRail, hwLog, hwVideo, hwSaveRest, hwNoteFlight, hwSaveDrillGood};
   int rf = resetFault();
   Serial.begin(115200);
 #if ARDUINO_USB_CDC_ON_BOOT
@@ -415,6 +417,7 @@ void setup() {
   K.imuOk = bnoPresent; lastImuMs = lastQuatMs = millis();
   bool wasFlying = esp_reset_reason() != ESP_RST_POWERON && flightNote == FLIGHT_NOTE;
   K.boot(rf, millis(), esp_reset_reason() == ESP_RST_POWERON, wasFlying, prefs.getUInt("rest", 0));   // only a power-on means "legs stowed"
+  K.drillGood = prefs.getUInt("dgood", 0) / 10.0f;
   Serial.printf("reset reason: %s\n", resetName);
   WiFi.mode(WIFI_AP);
   WiFi.softAP("KEDGE", "grappstar");

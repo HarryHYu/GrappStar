@@ -51,7 +51,7 @@ namespace kedge {
 
 // THE number of this program, written here and nowhere else in the code. docs/build/test_dart_version.py goes red when a paper or a
 // page that tells somebody what to expect names another one
-#define KEDGE_FW_NUMBER "5.2"
+#define KEDGE_FW_NUMBER "5.3"
 // THE LEG OUT IN FRONT (v5.0), a switch that is OFF. Set it to 1 and flash again only after BOTH: the 10 minute table test in
 // kedge/round11/LEG_HOLD.md (the worm does not creep) AND a yes in docs/next_version/drill_bite/TABLE_CHECK.md
 #ifndef KEDGE_LEG_FRONT
@@ -103,6 +103,7 @@ struct Io {
   void (*setVideo)(bool on);                        // optional video power switch (may be nullptr)
   void (*saveRest)(uint32_t ms);                    // v5.0: the drill motors' rest that is left, kept over a restart (may be nullptr)
   void (*noteFlight)(bool flying);                  // v5.0: "launch seen", in memory that survives a short restart (may be nullptr)
+  void (*saveDrillGood)(float ma);                  // bench key C: what two good drills took (may be nullptr)
 };
 
 // Replace the current numbers with bench values (BENCH_TEST.md steps 3 to 6, written in at step 10). Currents are the total read by
@@ -227,6 +228,9 @@ struct Tuning {
   // than the drills can back them out of after standing (release margin 1.15). Anchor ends ANCHORED, warning depth_limited.
   // (Replaces the v4.1 85 % "drill relax" pause, which this lower line always reached first.)
   float drillPairStallMa = 700, drillGuardFrac = 0.67f;
+  // bench drill check (keys c / C), drills in air. One sensor sees both motors: under chkLo of the stored good value one
+  // is taken for dead, over chkHi for blocked. From a model, not from real motors. It only says so, it blocks nothing
+  float chkLo = 0.70f, chkHi = 1.5f, chkGoodMin = 45, chkGoodMax = 250;
   // v4.9 ground verdict. GUESSES, not measured: two drills turning free take about 70 mA on the bench and are assumed under 250 mA
   // when they only scrape hard ground; in soil about 420 mA is assumed. "Like soil" is from soilInMa up to the depth guard, and
   // it has to add up to soilInMs while the drills turn forward. All currents at refV. Set both from BENCH_TEST with real soil
@@ -960,11 +964,42 @@ struct Kedge {
     return nullptr;
   }
 
+  float drillGood = 0;                              // mA at refV, 0 = none stored
+  bool chkOn = false, chkStore = false; uint32_t chkT0 = 0; float chkSum = 0; int chkN = 0;
+  const char* drillCheck(bool store, uint32_t now) {
+    if (running()) return "stop the motors first";
+    if (armed) return "disarm first (A)";
+    if (!inaOk) return "no current sensor";
+    if (spd != 255) return "drill check needs full speed (+)";
+    if (!store && !(drillGood > 0)) return "no good value yet: C with two good motors";
+    const char* why = key('3', 1500, now);
+    if (!why) { chkOn = true; chkStore = store; chkT0 = now; chkSum = 0; chkN = 0; }
+    return why;
+  }
+  void drillCheckTick(float ma, uint32_t now) {     // ma: this tick's reading, NAN when it failed
+    if (!chkOn) return;
+    uint32_t t = now - chkT0;
+    if (dir[DRILLS] != 1 || dir[DEPLOY] || dir[KICK] || seqRunning()) { chkOn = false; ev("drill check: not finished, nothing judged"); return; }
+    if (t >= 400 && ma == ma) { chkSum += ma / vScale(); chkN++; }   // after the start surge
+    if (t < 1400) return;
+    chkOn = false;
+    if (chkN < 50) { ev("drill check: not finished, nothing judged"); return; }
+    float avg = chkSum / chkN; char b[64];
+    if (chkStore) {
+      if (avg < tu.chkGoodMin || avg > tu.chkGoodMax) snprintf(b, sizeof b, "drill check: %.0f mA, NOT stored (two motors?)", avg);
+      else { drillGood = avg; if (io.saveDrillGood) io.saveDrillGood(avg); snprintf(b, sizeof b, "drill check: good value stored, %.0f mA", avg); }
+    } else if (avg < tu.chkLo * drillGood) snprintf(b, sizeof b, "WARNING drills %.0f mA, good %.0f: one motor dead?", avg, drillGood);
+    else if (avg > tu.chkHi * drillGood) snprintf(b, sizeof b, "WARNING drills %.0f mA, good %.0f: one blocked?", avg, drillGood);
+    else snprintf(b, sizeof b, "drill check: %.0f mA, good %.0f: looks right", avg, drillGood);
+    ev(b);
+  }
+
   // manual key: 1/! deploy, 2/@ leg (the kick channel), 3/# drills, space/s stop, +/- speed, a auto, r release, A arm
   // toggle. 4/$ (the old foot) is refused: this dart has none (DRV#2 B is not wired)
   const char* key(char c, uint32_t runMs, uint32_t now) {
     if (c == '4' || c == '$') return "no foot on this dart";
     if (c == ' ' || c == 's' || c == 'S') return stop(now);
+    if (c == 'c' || c == 'C') return drillCheck(c == 'C', now);
     if (c == 'a') return startAuto(now);
     if (c == 'r') return startRelease(now);
     if (c == 'A') return armed ? arm(false, true, now) : arm(true, true, now);
@@ -1080,6 +1115,7 @@ struct Kedge {
     if (curOk) { lastMa = ma; if (ma > peakMa) peakMa = ma; fMa += 0.3f * (ma - fMa); if (!running()) fMa = ma; }
     float v = io.rail_V ? io.rail_V() : -1;
     railV = v;
+    drillCheckTick(ma, now);
     battUpdate(curOk ? v : NAN, now);
     {                                                 // leg travel bookkeeping (only while the leg is really driven)
       uint32_t dt = tickSeen ? now - lastTickT : 0; lastTickT = now; tickSeen = true; if (dt > 50) dt = 50;

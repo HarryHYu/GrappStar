@@ -1,5 +1,7 @@
 # "My rover weighs 5 kg and sits in dry sand to the axles. How hard must I pull?"
 
+**Newer sums of 29 December say more for turning wheels: 2.3 / 3.4 / 4.6 kg (three sets of guesses). The table is the older guess.**
+
 **Hook in a luggage scale and pull low and slowly. By our guess it shows:**
 
 | Wheels of the 5 kg rover | Best guess | Could be |

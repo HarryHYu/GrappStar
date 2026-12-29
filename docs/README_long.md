@@ -167,7 +167,7 @@ is decision D51, so its files still carry "d51" in their names. What changed whe
 **This part is for the student who builds it.** For everybody else: no licence has been chosen, so you may read along, but not copy or build from these files yet (see [Licence](#licence)). And the law on spring launchers is not settled (see [Safety](#safety)).
 
 You need a 3D printer with a bed of 256 mm, PLA, PPA-CF, PETG and TPU, a 12 V car wiper motor, pull springs, two one-way bearings and hobby electronics. The parts are worth about
-A$956 in shops (our own price list of December 2026). What parts: [the list](build/GrappStar_Build_Guide.md#3-parts). One kind of screw is used everywhere: M3 x 8.
+A$932 used up, A$1,211 at the till (our own price list of December 2026). What parts: [the list](build/GrappStar_Build_Guide.md#3-parts). One kind of screw is used everywhere: M3 x 8.
 
 1. Read [docs/build/START_HERE.md](build/START_HERE.md): what to print, in which order, and what to test before the next step.
 2. Dart: the sheet with pictures, [KEDGE_v37_build_in_pictures.pdf](../kedge/pack_v37/KEDGE_v37_build_in_pictures.pdf).

@@ -14,7 +14,7 @@ two small motors only and **never a battery cell**. The slot in the tail cover i
 Electronics only. The printed parts have their own guides (`base/stages/` for the base, the run sheet in `kedge/pack_v38` for the dart).
 Where a step depends on a printed part, it names the page.
 
-State of the sources (24 Dec 2026): dart firmware v5.2 (`firmware/dart`), dart CAD v37, print round 10 (`kedge/pack_v38`), base spec
+State of the sources (24 Dec 2026): dart firmware v5.3 (`firmware/dart`), dart CAD v37, print round 10 (`kedge/pack_v38`), base spec
 `base/spec/D51.md` with decisions up to D59, base firmware `firmware/base`, Jetson software as in
 `jetson/README.md`. Every pin and voltage here was checked against the firmware source. Section 8 lists every place
 where the documents disagree and which one this guide follows.
@@ -501,7 +501,7 @@ The meter can not see these, so look twice: INA219 VIN+ and VIN- swapped (to the
 - Check: every reading above as stated; INA219 says R100; you know which pad is SLP on each driver.
 
 **D2. Flash the bare XIAO (USB only, nothing soldered to it).** Section 4.7. Click the FPC antenna on first.
-- Check: Serial Monitor shows `KEDGE v5.2 (v37) ready.` (a higher number is fine); `z` finds `0 device(s)`;
+- Check: Serial Monitor shows `KEDGE v5.3 (v37) ready.` (a higher number is fine); `z` finds `0 device(s)`;
   your phone sees the WiFi network `KEDGE`. This proves the XIAO, the cable and the IDE before any soldering. Unplug
   USB.
 
@@ -696,6 +696,9 @@ open: **keep a finger on top of the deploy motor while it runs**, so it stays do
    or `@` until the leg stubs' flat sides face about UP. Loop plug out. Then the two round shafts (step 4.13).
 2. On the table (step 4.14): thin 28 AWG silicone wire, at most 1.3 mm thick outside. Push the two wires down through the arm's hole, solder them
    to the drill motor's two tabs (red on the tab with the pen dot from D5), heat shrink on each. Mark both wires with a pen at the lengths the run sheet gives, and leave them long.
+**The first time a drill motor meets the driver:** [BENCH_FIRST_HOUR.md](BENCH_FIRST_HOUR.md), stages 5 and 6, says what the program
+answers. When both turn right, type `C` once; later `c`, drills in air, warns of one dead or blocked motor.
+
 3. On the dart (step 4.15): the wires go in from outside through the narrow slot in the side rail, one above the other, the arm onto its shaft, the
    cap on. From inside pull each wire until its pen mark sits at the slot's outer edge. A loop of about 35 mm beside the boards, then to DRV#2:
    - RIGHT drill: red to **AOUT1** (43), black to **AOUT2** (44).
@@ -740,7 +743,7 @@ Upload over USB:
 3. Upload. Wait for "Hard resetting via RTS pin".
    No port, or the upload fails: hold the XIAO's **B** (boot) button, tap **R** (reset), release B, upload again, then
    tap R once.
-4. Tools > Serial Monitor, 115200 baud, "No line ending". Expect `KEDGE v5.2 (v37) ready. 1/! pods down/up  2/@ leg out/back  3/# drills in/out`. Type `z`, Enter: on a wired dart `0x40` and `0x4a` (or `0x4b`).
+4. Tools > Serial Monitor, 115200 baud, "No line ending". Expect `KEDGE v5.3 (v37) ready. 1/! pods down/up  2/@ leg out/back  3/# drills in/out`. Type `z`, Enter: on a wired dart `0x40` and `0x4a` (or `0x4b`).
    Blank monitor: right port, 115200, tap R.
 
 Upload over WiFi (OTA, no need to open anything): USB out, loop plug in, join `KEDGE` (password

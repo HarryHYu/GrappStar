@@ -24,7 +24,7 @@
 |---|---|---|---|
 | **A. Warning: "you are beginning to dig in"** | [Tractor radar](https://marketplace.koenigequipment.com/products/aa41337-true-ground-speed-radar-ii-sensor) that shows wheel slip. [A mower with four driven wheels](https://au.mammotion.com/products/luba-mini-awd-robot-lawn-mower), sold with the words "Never Stuck". [A free program](https://github.com/UMich-CURLY/slip_detection_DOB) that finds slip, shown on a research robot | US$1,127. A$2,499. Free | **Not a product.** Built in, or free. See below |
 | **B. Boards under the wheels** | [Boards for cars](https://www.bcf.com.au/p/maxtrax-mkii-recovery-boards/592031.html). We found none for small robots | A$250 | **No.** A person has to lay them, and that person can lift a 3 kg rover |
-| **C. Winch, with a person at the firm end** | [Small 12 V winch](https://www.arb.com.au/product/w92000-warn-2000dc-2000lb-electric-winch-with-steel-cable). [Pull line on a reel](https://www.eod-gear.com/250-foot-remote-pull-line-with-reel/) | A$309. US$330 | **No.** The A$309 one is stronger and cheaper than our parts (A$956) |
+| **C. Winch, with a person at the firm end** | [Small 12 V winch](https://www.arb.com.au/product/w92000-warn-2000dc-2000lb-electric-winch-with-steel-cable). [Pull line on a reel](https://www.eod-gear.com/250-foot-remote-pull-line-with-reel/) | A$309. US$330 | **No.** The A$309 one is stronger and cheaper than our parts (A$932) |
 | **D. Farm robots** | [A small weeding robot](https://futurefarming.com/naio-oz-mechanical-weeding-robot-and-farmhand) | €30,000 without tools | **No.** Their trouble is wet soil and mud, and the maker must solve it |
 | **E. Inspection robots** | [An 80 kg robot for outdoor research](https://www.generationrobots.com/en/286-husky-a200-ugv-mobile-base). [Crawlers for pipes](https://www.jiutaiendoscope.com/news/cctv-pipe-crawler-system-price-guide-2026-cost-range-key-factors/) | from €22,500 before tax. US$6,000 to 60,000 | **No.** Pipes, rails and rubble. Nothing to dig into |
 | **F. Army ground robots** | [A supply robot](https://www.kyivpost.com/post/65742). One country ordered [over 22,000](https://mod.gov.ua/en/news/over-22-000-ug-vs-contracted-since-the-start-of-2026-nearly-double-the-total-for-all-of-last-year) by July 2026 | about US$22,000 | **No, and do not ask.** Mud, hundreds of kilos and war. Not a school project |
@@ -82,7 +82,7 @@ Hours are guesses (g) for the whole team.
 | **2. Teaching kit, free, and one afternoon in a club** | 20 to 30 | A$8.40 of plastic for five kits, 12.6 h of printing. Scales are extra | the adult who runs it needs a check to work with children. Use a club with a room and insurance |
 | 3. Sell the kit | 60 to 100 before the first sale | insurance about A$1,380 a year. If A$20 is left from each kit, **69 kits a year only pay the insurance** | all of the list below |
 | 4. Sell the warning | 200 and more, then answering strangers for years | a robot with wheels, and sand | the same. It must do what you say it does |
-| 5. Sell the launcher | 77 h of printing and about 15 h of work for the hand version alone | parts A$956 for each whole set | the same, and the police. **Do not** |
+| 5. Sell the launcher | 77 h of printing and about 15 h of work for the hand version alone | parts A$932 for each whole set | the same, and the police. **Do not** |
 
 **The law, in plain words. This is not legal advice. "Ask" means that we do not know.**
 
@@ -145,4 +145,4 @@ Questions for the team. Answer them without this folder open:
 
 **Seen only in a search extract, check before you quote it:** the [tracked robot for mines](https://movesea.nl/products/unmanned-ground-vehicle-onyx-deep-trekker). The page did not open.
 
-**From our own papers:** A$956 for all parts and 77 h of printing ([for a parent](../safety/FOR_A_PARENT.md)); A$8.40, that is A$5.20 + 3.20, and 7 h 50 min + 4 h 45 min for five kits ([class pack](../classpack/README.md)).
+**From our own papers:** A$932 for all parts and 77 h of printing ([for a parent](../safety/FOR_A_PARENT.md)); A$8.40, that is A$5.20 + 3.20, and 7 h 50 min + 4 h 45 min for five kits ([class pack](../classpack/README.md)).

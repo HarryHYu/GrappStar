@@ -25,6 +25,7 @@
 - [Everything about results and reports](report/README.md): plans, guesses before the tests, logbook, papers
 - [What checkers found wrong](review/README.md)
 - [All building papers](build/README.md), and [the folders of sheets to print](student/README.md)
+- [The DART's electronics on the table, the first hour](build/BENCH_FIRST_HOUR.md), one part at a time, one side
 - [Safety cards and forms](safety), [the launcher on the rover](rover/ROVER_FIT.md)
 - [Pictures and films](media/README.md)
 - [Is there a business in it?](business/AFTER_THE_FINDINGS.md) Short answer: sell nothing, publish

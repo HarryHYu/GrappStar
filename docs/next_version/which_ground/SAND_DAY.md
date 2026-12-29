@@ -249,5 +249,5 @@ Divide second by first, five times, and take the middle one. **Near 1:** the tra
 Only true until the test is done. After it, put your numbers in.
 
 - **10 words:** Sand has trapped Mars rovers. Our anchor is for sand.
-- **25 words:** Loose sand trapped Spirit for good and held Opportunity for five weeks. Our anchor is made for such sand, and it has not been tested.
+- **25 words:** Loose sand trapped Spirit for good and held Opportunity for almost six weeks. Our anchor is made for such sand, and it has not been tested.
 - **50 words:** On Mars, loose sand trapped Spirit for good and held Opportunity for over five weeks. Our anchor is made for such ground. By our sums it does not hold in a firm lawn, and the ground beside a sand trap may be too firm. We have not tested it yet.

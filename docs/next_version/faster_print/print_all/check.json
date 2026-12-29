@@ -1,0 +1,1679 @@
+[
+{
+"file": "docs/next_version/faster_print/print_these_next/01a_garden_first_three.3mf",
+"settings": true,
+"parts": 3,
+"plastic": "PLA",
+"layer": 0.28,
+"walls": 4,
+"fill": "100%",
+"brim": 8.0,
+"support": false,
+"air": [],
+"thin": [
+1.75,
+"long_screw at 100 mm"
+],
+"tall": [
+101.5,
+384,
+"long_screw"
+],
+"low": [
+101.5,
+204,
+"middle_stick"
+],
+"minutes": 316,
+"grams": 113.5,
+"first_mm2": 3020,
+"support_cm3": 0.0,
+"top_layer_s": 5.7,
+"size": [
+142,
+25,
+102
+],
+"bed": true
+},
+{
+"file": "docs/next_version/faster_print/print_these_next/02_small_screw_and_key.3mf",
+"settings": true,
+"parts": 2,
+"plastic": "PLA",
+"layer": 0.28,
+"walls": 4,
+"fill": "100%",
+"brim": 5.0,
+"support": false,
+"air": [],
+"thin": [
+0.5,
+"red_screw at 2 mm"
+],
+"tall": [
+14.0,
+1035,
+"hand_key"
+],
+"low": [
+10.7,
+752,
+"red_screw"
+],
+"minutes": 83,
+"grams": 21.6,
+"first_mm2": 4294,
+"support_cm3": 0.0,
+"top_layer_s": 13.0,
+"size": [
+118,
+119,
+14
+],
+"bed": true
+},
+{
+"file": "docs/next_version/faster_print/print_these_next/03_white_card.3mf",
+"settings": true,
+"parts": 1,
+"plastic": "PLA",
+"layer": 0.2,
+"walls": 4,
+"fill": "100%",
+"brim": 0,
+"support": false,
+"air": [],
+"thin": [
+99.0,
+""
+],
+"tall": [
+1.2,
+15732,
+"measuring_card"
+],
+"low": [
+1.2,
+15732,
+"measuring_card"
+],
+"minutes": 200,
+"grams": 23.8,
+"first_mm2": 16120,
+"support_cm3": 0.0,
+"top_layer_s": 99.0,
+"size": [
+229,
+199,
+1
+],
+"bed": true
+},
+{
+"file": "docs/next_version/drill_bite/print/HAND_TEST_one_drill_PLA.3mf",
+"settings": true,
+"parts": 2,
+"plastic": "PLA",
+"layer": 0.2,
+"walls": 4,
+"fill": "100%",
+"brim": 8.0,
+"support": false,
+"air": [],
+"thin": [
+0.61,
+"drill_leg_R_auger at 3 mm"
+],
+"tall": [
+94.0,
+79,
+"cooling_ring_throw_away"
+],
+"low": [
+93.9,
+49,
+"drill_leg_R_auger"
+],
+"minutes": 135,
+"grams": 17.6,
+"first_mm2": 1643,
+"support_cm3": 0.0,
+"top_layer_s": 7.6,
+"size": [
+60,
+30,
+94
+],
+"bed": true
+},
+{
+"file": "kedge/pack_v37/1_dart_fit_test_PLA.3mf",
+"settings": false,
+"parts": 31,
+"plastic": "PLA",
+"layer": 0.2,
+"walls": 2,
+"fill": "15%",
+"brim": 0,
+"support": false,
+"air": [],
+"thin": [
+0.6,
+"coupon_G_ring_2 at 1 mm"
+],
+"tall": [
+35.0,
+132,
+"coupon_motor_gauge"
+],
+"low": [
+1.4,
+17,
+"coupon_line_threader_1"
+],
+"minutes": 381,
+"grams": 54.0,
+"first_mm2": 8386,
+"support_cm3": 0.0,
+"top_layer_s": 6.8,
+"size": [
+229,
+177,
+35
+],
+"bed": true
+},
+{
+"file": "kedge/pack_v37/1_dart_fit_test_socket_piece_only_PLA.3mf",
+"settings": false,
+"parts": 1,
+"plastic": "PLA",
+"layer": 0.2,
+"walls": 2,
+"fill": "15%",
+"brim": 0,
+"support": false,
+"air": [],
+"thin": [
+1.72,
+"coupon_bar_M_socket at 2 mm"
+],
+"tall": [
+10.0,
+193,
+"coupon_bar_M_socket"
+],
+"low": [
+10.0,
+193,
+"coupon_bar_M_socket"
+],
+"minutes": 12,
+"grams": 1.3,
+"first_mm2": 198,
+"support_cm3": 0.0,
+"top_layer_s": 7.2,
+"size": [
+25,
+8,
+10
+],
+"bed": true
+},
+{
+"file": "kedge/pack_v37/1_dart_fit_test_soft_pieces_TPU.3mf",
+"settings": false,
+"parts": 3,
+"plastic": "TPU",
+"layer": 0.2,
+"walls": 2,
+"fill": "15%",
+"brim": 0,
+"support": false,
+"air": [],
+"thin": [
+1.3,
+"coupon_F_tpu_ring_2 at 1 mm"
+],
+"tall": [
+5.0,
+162,
+"coupon_F_tpu_ring_3"
+],
+"low": [
+5.0,
+162,
+"coupon_F_tpu_ring_2"
+],
+"minutes": 18,
+"grams": 3.3,
+"first_mm2": 470,
+"support_cm3": 0.0,
+"top_layer_s": 0.0,
+"size": [
+147,
+41,
+5
+],
+"bed": true
+},
+{
+"file": "kedge/pack_v37/2_dart_drills_PLA.3mf",
+"settings": false,
+"parts": 2,
+"plastic": "PLA",
+"layer": 0.2,
+"walls": 2,
+"fill": "15%",
+"brim": 0,
+"support": false,
+"air": [],
+"thin": [
+0.61,
+"drill_leg_R_auger at 3 mm"
+],
+"tall": [
+93.9,
+49,
+"drill_leg_R_auger"
+],
+"low": [
+93.9,
+49,
+"drill_leg_L_auger"
+],
+"minutes": 160,
+"grams": 16.9,
+"first_mm2": 99,
+"support_cm3": 0.0,
+"top_layer_s": 0.7,
+"size": [
+51,
+19,
+94
+],
+"bed": true
+},
+{
+"file": "kedge/pack_v37/3_dart_soft_parts_TPU.3mf",
+"settings": false,
+"parts": 3,
+"plastic": "TPU",
+"layer": 0.2,
+"walls": 2,
+"fill": "15%",
+"brim": 0,
+"support": false,
+"air": [],
+"thin": [
+1.2,
+"cell_pad_1 at 2 mm"
+],
+"tall": [
+20.0,
+245,
+"nose"
+],
+"low": [
+3.0,
+98,
+"cell_pad_1"
+],
+"minutes": 43,
+"grams": 6.1,
+"first_mm2": 458,
+"support_cm3": 0.0,
+"top_layer_s": 12.2,
+"size": [
+94,
+41,
+20
+],
+"bed": true
+},
+{
+"file": "kedge/pack_v37/3_dart_test_build_PLA.3mf",
+"settings": false,
+"parts": 30,
+"plastic": "PLA",
+"layer": 0.2,
+"walls": 2,
+"fill": "15%",
+"brim": 0,
+"support": false,
+"air": [
+"drill_leg_L",
+"drill_leg_R",
+"frame"
+],
+"thin": [
+0.04,
+"frame at 4 mm"
+],
+"tall": [
+135.7,
+35,
+"cover_belly"
+],
+"low": [
+5.5,
+17,
+"leg_coupler_L"
+],
+"minutes": 839,
+"grams": 116.7,
+"first_mm2": 9165,
+"support_cm3": 0.0,
+"top_layer_s": 3.0,
+"size": [
+236,
+201,
+136
+],
+"bed": true
+},
+{
+"file": "kedge/pack_v37/5_dart_real_covers_PETG.3mf",
+"settings": false,
+"parts": 3,
+"plastic": "PETG",
+"layer": 0.2,
+"walls": 2,
+"fill": "15%",
+"brim": 0,
+"support": false,
+"air": [],
+"thin": [
+1.2,
+"cover_top at 2 mm"
+],
+"tall": [
+135.7,
+35,
+"cover_belly"
+],
+"low": [
+135.7,
+35,
+"cover_belly"
+],
+"minutes": 111,
+"grams": 15.3,
+"first_mm2": 359,
+"support_cm3": 0.0,
+"top_layer_s": 3.0,
+"size": [
+81,
+26,
+136
+],
+"bed": true
+},
+{
+"file": "docs/next_version/faster_print/spares/ready/all_small_pieces.3mf",
+"settings": true,
+"parts": 13,
+"plastic": "PLA",
+"layer": 0.2,
+"walls": 4,
+"fill": "100%",
+"brim": 0,
+"support": true,
+"air": [],
+"thin": [
+1.69,
+"leg_coupler_spare_2 at 3 mm"
+],
+"tall": [
+26.5,
+218,
+"leg_carrier"
+],
+"low": [
+5.5,
+17,
+"leg_coupler_L"
+],
+"minutes": 172,
+"grams": 21.1,
+"first_mm2": 7299,
+"support_cm3": 0.41,
+"top_layer_s": 8.0,
+"size": [
+132,
+118,
+27
+],
+"bed": true
+},
+{
+"file": "docs/next_version/faster_print/spares/ready/belly_cover.3mf",
+"settings": true,
+"parts": 1,
+"plastic": "PLA",
+"layer": 0.2,
+"walls": 4,
+"fill": "100%",
+"brim": 12.0,
+"support": true,
+"air": [],
+"thin": [
+1.21,
+"cover_belly at 135 mm"
+],
+"tall": [
+135.7,
+35,
+"cover_belly"
+],
+"low": [
+135.7,
+35,
+"cover_belly"
+],
+"minutes": 82,
+"grams": 8.2,
+"first_mm2": 1165,
+"support_cm3": 0.09,
+"top_layer_s": 3.0,
+"size": [
+8,
+26,
+136
+],
+"bed": true
+},
+{
+"file": "docs/next_version/faster_print/spares/ready/hinge_caps.3mf",
+"settings": true,
+"parts": 2,
+"plastic": "PLA",
+"layer": 0.2,
+"walls": 4,
+"fill": "100%",
+"brim": 0,
+"support": true,
+"air": [],
+"thin": [
+3.95,
+"cap_R at 5 mm"
+],
+"tall": [
+17.2,
+219,
+"cap_R"
+],
+"low": [
+17.2,
+219,
+"cap_L"
+],
+"minutes": 26,
+"grams": 2.8,
+"first_mm2": 511,
+"support_cm3": 0.02,
+"top_layer_s": 8.4,
+"size": [
+60,
+15,
+17
+],
+"bed": true
+},
+{
+"file": "docs/next_version/faster_print/spares/ready/holder_of_the_leg_motor.3mf",
+"settings": true,
+"parts": 1,
+"plastic": "PLA",
+"layer": 0.2,
+"walls": 4,
+"fill": "100%",
+"brim": 0,
+"support": true,
+"air": [],
+"thin": [
+2.23,
+"leg_carrier at 26 mm"
+],
+"tall": [
+26.5,
+218,
+"leg_carrier"
+],
+"low": [
+26.5,
+218,
+"leg_carrier"
+],
+"minutes": 32,
+"grams": 2.8,
+"first_mm2": 268,
+"support_cm3": 0.02,
+"top_layer_s": 7.9,
+"size": [
+19,
+15,
+27
+],
+"bed": true
+},
+{
+"file": "docs/next_version/faster_print/spares/ready/left_drill_and_arm.3mf",
+"settings": true,
+"parts": 2,
+"plastic": "PLA",
+"layer": 0.2,
+"walls": 4,
+"fill": "100%",
+"brim": 8.0,
+"support": true,
+"air": [
+"drill_leg_L"
+],
+"thin": [
+0.61,
+"drill_leg_L_auger at 3 mm"
+],
+"tall": [
+93.9,
+49,
+"drill_leg_L_auger"
+],
+"low": [
+93.9,
+49,
+"drill_leg_L_auger"
+],
+"minutes": 131,
+"grams": 14.5,
+"first_mm2": 1960,
+"support_cm3": 0.85,
+"top_layer_s": 0.1,
+"size": [
+34,
+66,
+94
+],
+"bed": true
+},
+{
+"file": "docs/next_version/faster_print/spares/ready/leg.3mf",
+"settings": true,
+"parts": 1,
+"plastic": "PLA",
+"layer": 0.2,
+"walls": 4,
+"fill": "100%",
+"brim": 8.0,
+"support": true,
+"air": [],
+"thin": [
+1.91,
+"righting_leg at 11 mm"
+],
+"tall": [
+12.1,
+474,
+"righting_leg"
+],
+"low": [
+12.1,
+474,
+"righting_leg"
+],
+"minutes": 38,
+"grams": 6.0,
+"first_mm2": 3028,
+"support_cm3": 0.3,
+"top_layer_s": 6.5,
+"size": [
+131,
+36,
+12
+],
+"bed": true
+},
+{
+"file": "docs/next_version/faster_print/spares/ready/lid.3mf",
+"settings": true,
+"parts": 1,
+"plastic": "PLA",
+"layer": 0.2,
+"walls": 4,
+"fill": "100%",
+"brim": 0,
+"support": false,
+"air": [],
+"thin": [
+1.88,
+"hatch at 1 mm"
+],
+"tall": [
+2.4,
+287,
+"hatch"
+],
+"low": [
+2.4,
+287,
+"hatch"
+],
+"minutes": 5,
+"grams": 0.6,
+"first_mm2": 290,
+"support_cm3": 0.0,
+"top_layer_s": 0.0,
+"size": [
+25,
+22,
+2
+],
+"bed": true
+},
+{
+"file": "docs/next_version/faster_print/spares/ready/lower_tray.3mf",
+"settings": true,
+"parts": 1,
+"plastic": "PLA",
+"layer": 0.2,
+"walls": 4,
+"fill": "100%",
+"brim": 0,
+"support": false,
+"air": [],
+"thin": [
+99.0,
+""
+],
+"tall": [
+1.2,
+2114,
+"deck"
+],
+"low": [
+1.2,
+2114,
+"deck"
+],
+"minutes": 24,
+"grams": 3.2,
+"first_mm2": 2137,
+"support_cm3": 0.0,
+"top_layer_s": 99.0,
+"size": [
+101,
+22,
+1
+],
+"bed": true
+},
+{
+"file": "docs/next_version/faster_print/spares/ready/right_drill_and_arm.3mf",
+"settings": true,
+"parts": 2,
+"plastic": "PLA",
+"layer": 0.2,
+"walls": 4,
+"fill": "100%",
+"brim": 8.0,
+"support": true,
+"air": [
+"drill_leg_R"
+],
+"thin": [
+0.61,
+"drill_leg_R_auger at 3 mm"
+],
+"tall": [
+93.9,
+49,
+"drill_leg_R_auger"
+],
+"low": [
+93.9,
+49,
+"drill_leg_R_auger"
+],
+"minutes": 131,
+"grams": 14.5,
+"first_mm2": 1959,
+"support_cm3": 0.85,
+"top_layer_s": 0.1,
+"size": [
+34,
+66,
+94
+],
+"bed": true
+},
+{
+"file": "docs/next_version/faster_print/spares/ready/round_shafts.3mf",
+"settings": true,
+"parts": 2,
+"plastic": "PLA",
+"layer": 0.2,
+"walls": 4,
+"fill": "100%",
+"brim": 0,
+"support": false,
+"air": [],
+"thin": [
+5.89,
+"coupler_R at 7 mm"
+],
+"tall": [
+8.4,
+86,
+"coupler_R"
+],
+"low": [
+8.4,
+86,
+"coupler_L"
+],
+"minutes": 17,
+"grams": 3.2,
+"first_mm2": 176,
+"support_cm3": 0.0,
+"top_layer_s": 10.1,
+"size": [
+24,
+22,
+8
+],
+"bed": true
+},
+{
+"file": "docs/next_version/faster_print/spares/ready/six_sided_pieces.3mf",
+"settings": true,
+"parts": 4,
+"plastic": "PLA",
+"layer": 0.2,
+"walls": 4,
+"fill": "100%",
+"brim": 0,
+"support": false,
+"air": [],
+"thin": [
+1.69,
+"leg_coupler_spare_2 at 3 mm"
+],
+"tall": [
+5.5,
+17,
+"leg_coupler_spare_2"
+],
+"low": [
+5.5,
+17,
+"leg_coupler_L"
+],
+"minutes": 8,
+"grams": 0.6,
+"first_mm2": 66,
+"support_cm3": 0.0,
+"top_layer_s": 0.0,
+"size": [
+42,
+6,
+6
+],
+"bed": true
+},
+{
+"file": "docs/next_version/faster_print/spares/ready/tail_cover.3mf",
+"settings": true,
+"parts": 1,
+"plastic": "PLA",
+"layer": 0.2,
+"walls": 4,
+"fill": "100%",
+"brim": 0,
+"support": false,
+"air": [],
+"thin": [
+12.12,
+"tail_plate at 3 mm"
+],
+"tall": [
+4.0,
+936,
+"tail_plate"
+],
+"low": [
+4.0,
+936,
+"tail_plate"
+],
+"minutes": 31,
+"grams": 4.5,
+"first_mm2": 956,
+"support_cm3": 0.0,
+"top_layer_s": 0.0,
+"size": [
+38,
+42,
+4
+],
+"bed": true
+},
+{
+"file": "docs/next_version/faster_print/spares/ready/top_cover.3mf",
+"settings": true,
+"parts": 1,
+"plastic": "PLA",
+"layer": 0.2,
+"walls": 4,
+"fill": "100%",
+"brim": 12.0,
+"support": true,
+"air": [],
+"thin": [
+1.2,
+"cover_top at 2 mm"
+],
+"tall": [
+93.9,
+35,
+"cover_top"
+],
+"low": [
+93.9,
+35,
+"cover_top"
+],
+"minutes": 64,
+"grams": 6.8,
+"first_mm2": 1199,
+"support_cm3": 0.03,
+"top_layer_s": 3.7,
+"size": [
+8,
+26,
+94
+],
+"bed": true
+},
+{
+"file": "docs/next_version/faster_print/spares/ready/upper_tray.3mf",
+"settings": true,
+"parts": 1,
+"plastic": "PLA",
+"layer": 0.2,
+"walls": 4,
+"fill": "100%",
+"brim": 0,
+"support": false,
+"air": [],
+"thin": [
+99.0,
+""
+],
+"tall": [
+1.2,
+2028,
+"deck2"
+],
+"low": [
+1.2,
+2028,
+"deck2"
+],
+"minutes": 24,
+"grams": 3.0,
+"first_mm2": 2049,
+"support_cm3": 0.0,
+"top_layer_s": 99.0,
+"size": [
+99,
+22,
+1
+],
+"bed": true
+},
+{
+"file": "docs/next_version/faster_print/print_all/fixed/1_dart_fit_test_PLA.3mf",
+"settings": true,
+"parts": 31,
+"plastic": "PLA",
+"layer": 0.2,
+"walls": 4,
+"fill": "100%",
+"brim": 5.0,
+"support": false,
+"air": [],
+"thin": [
+0.6,
+"coupon_G_ring_2 at 1 mm"
+],
+"tall": [
+35.0,
+132,
+"coupon_motor_gauge"
+],
+"low": [
+1.4,
+17,
+"coupon_line_threader_1"
+],
+"minutes": 463,
+"grams": 68.7,
+"first_mm2": 22810,
+"support_cm3": 0.0,
+"top_layer_s": 6.8,
+"size": [
+229,
+177,
+35
+],
+"bed": true
+},
+{
+"file": "docs/next_version/faster_print/print_all/fixed/1_dart_fit_test_socket_piece_only_PLA.3mf",
+"settings": true,
+"parts": 1,
+"plastic": "PLA",
+"layer": 0.2,
+"walls": 4,
+"fill": "100%",
+"brim": 0,
+"support": false,
+"air": [],
+"thin": [
+1.72,
+"coupon_bar_M_socket at 2 mm"
+],
+"tall": [
+10.0,
+193,
+"coupon_bar_M_socket"
+],
+"low": [
+10.0,
+193,
+"coupon_bar_M_socket"
+],
+"minutes": 11,
+"grams": 1.2,
+"first_mm2": 197,
+"support_cm3": 0.0,
+"top_layer_s": 6.8,
+"size": [
+25,
+8,
+10
+],
+"bed": true
+},
+{
+"file": "docs/next_version/faster_print/print_all/fixed/1_dart_fit_test_soft_pieces_TPU.3mf",
+"settings": true,
+"parts": 3,
+"plastic": "TPU",
+"layer": 0.2,
+"walls": 4,
+"fill": "100%",
+"brim": 0,
+"support": false,
+"air": [],
+"thin": [
+1.3,
+"coupon_F_tpu_ring_2 at 1 mm"
+],
+"tall": [
+5.0,
+162,
+"coupon_F_tpu_ring_3"
+],
+"low": [
+5.0,
+162,
+"coupon_F_tpu_ring_2"
+],
+"minutes": 18,
+"grams": 3.3,
+"first_mm2": 470,
+"support_cm3": 0.0,
+"top_layer_s": 0.0,
+"size": [
+147,
+41,
+5
+],
+"bed": true
+},
+{
+"file": "docs/next_version/faster_print/print_all/fixed/2_dart_drills_PLA.3mf",
+"settings": true,
+"parts": 3,
+"plastic": "PLA",
+"layer": 0.2,
+"walls": 4,
+"fill": "100%",
+"brim": 8.0,
+"support": false,
+"air": [],
+"thin": [
+0.61,
+"drill_leg_R_auger at 3 mm"
+],
+"tall": [
+94.0,
+79,
+"cooling_ring_throw_away"
+],
+"low": [
+93.9,
+49,
+"drill_leg_L_auger"
+],
+"minutes": 220,
+"grams": 26.2,
+"first_mm2": 2305,
+"support_cm3": 0.0,
+"top_layer_s": 7.4,
+"size": [
+92,
+30,
+94
+],
+"bed": true
+},
+{
+"file": "docs/next_version/faster_print/print_all/fixed/3_dart_soft_parts_TPU.3mf",
+"settings": true,
+"parts": 3,
+"plastic": "TPU",
+"layer": 0.2,
+"walls": 4,
+"fill": "100%",
+"brim": 0,
+"support": false,
+"air": [],
+"thin": [
+1.2,
+"cell_pad_2 at 2 mm"
+],
+"tall": [
+20.0,
+245,
+"nose"
+],
+"low": [
+3.0,
+98,
+"cell_pad_1"
+],
+"minutes": 52,
+"grams": 7.0,
+"first_mm2": 450,
+"support_cm3": 0.0,
+"top_layer_s": 12.1,
+"size": [
+94,
+41,
+20
+],
+"bed": true
+},
+{
+"file": "docs/next_version/faster_print/print_all/fixed/3_dart_test_build_PLA.3mf",
+"settings": true,
+"parts": 30,
+"plastic": "PLA",
+"layer": 0.2,
+"walls": 4,
+"fill": "100%",
+"brim": 8.0,
+"support": true,
+"air": [
+"drill_leg_L",
+"drill_leg_R",
+"frame"
+],
+"thin": [
+0.04,
+"frame at 4 mm"
+],
+"tall": [
+135.7,
+35,
+"cover_belly"
+],
+"low": [
+5.5,
+17,
+"leg_coupler_L"
+],
+"minutes": 1076,
+"grams": 150.9,
+"first_mm2": 34851,
+"support_cm3": 13.25,
+"top_layer_s": 3.0,
+"size": [
+236,
+201,
+136
+],
+"bed": true
+},
+{
+"file": "docs/next_version/faster_print/print_all/fixed/5_dart_real_covers_PETG.3mf",
+"settings": true,
+"parts": 3,
+"plastic": "PETG",
+"layer": 0.2,
+"walls": 4,
+"fill": "100%",
+"brim": 12.0,
+"support": false,
+"air": [],
+"thin": [
+1.2,
+"cover_top at 2 mm"
+],
+"tall": [
+135.7,
+35,
+"cover_belly"
+],
+"low": [
+135.7,
+35,
+"cover_belly"
+],
+"minutes": 113,
+"grams": 16.2,
+"first_mm2": 4275,
+"support_cm3": 0.0,
+"top_layer_s": 3.0,
+"size": [
+81,
+26,
+136
+],
+"bed": true
+},
+{
+"file": "docs/next_version/faster_print/print_all/fixed/plate_1_rover.3mf",
+"settings": true,
+"parts": 6,
+"plastic": "PLA",
+"layer": 0.2,
+"walls": 2,
+"fill": "15%",
+"brim": 3.0,
+"support": false,
+"air": [],
+"thin": [
+2.6,
+"pawl at 6 mm"
+],
+"tall": [
+71.2,
+226,
+"wheels_rear"
+],
+"low": [
+71.2,
+226,
+"wheels_rear"
+],
+"minutes": 465,
+"grams": 62.9,
+"first_mm2": 12895,
+"support_cm3": 0.0,
+"top_layer_s": 26.9,
+"size": [
+202,
+223,
+71
+],
+"bed": true
+},
+{
+"file": "docs/next_version/faster_print/print_all/fixed/plate_2_anchors.3mf",
+"settings": true,
+"parts": 3,
+"plastic": "PLA",
+"layer": 0.2,
+"walls": 2,
+"fill": "15%",
+"brim": 3.0,
+"support": false,
+"air": [],
+"thin": [
+0.48,
+"anchor_screw at 81 mm"
+],
+"tall": [
+91.0,
+651,
+"anchor_screw"
+],
+"low": [
+91.0,
+651,
+"anchor_peg"
+],
+"minutes": 236,
+"grams": 30.0,
+"first_mm2": 5581,
+"support_cm3": 0.0,
+"top_layer_s": 2.6,
+"size": [
+120,
+92,
+91
+],
+"bed": true
+},
+{
+"file": "docs/next_version/faster_print/print_all/fixed/plate_draft_all.3mf",
+"settings": true,
+"parts": 9,
+"plastic": "PLA",
+"layer": 0.28,
+"walls": 2,
+"fill": "5%",
+"brim": 0,
+"support": false,
+"air": [],
+"thin": [
+0.48,
+"anchor_screw at 81 mm"
+],
+"tall": [
+91.0,
+651,
+"anchor_screw"
+],
+"low": [
+71.2,
+226,
+"wheels_rear"
+],
+"minutes": 577,
+"grams": 93.1,
+"first_mm2": 13273,
+"support_cm3": 0.0,
+"top_layer_s": 2.9,
+"size": [
+204,
+227,
+91
+],
+"bed": true
+},
+{
+"file": "testkit/desk_model/keyring_dart.3mf",
+"settings": true,
+"parts": 1,
+"plastic": "PLA",
+"layer": 0.2,
+"walls": 2,
+"fill": "15%",
+"brim": 3.0,
+"support": false,
+"air": [],
+"thin": [
+1.53,
+"keyring at 6 mm"
+],
+"tall": [
+12.8,
+697,
+"keyring"
+],
+"low": [
+12.8,
+697,
+"keyring"
+],
+"minutes": 31,
+"grams": 5.0,
+"first_mm2": 1274,
+"support_cm3": 0.0,
+"top_layer_s": 7.0,
+"size": [
+65,
+22,
+13
+],
+"bed": true
+},
+{
+"file": "testkit/desk_model/plate_all_one_colour.3mf",
+"settings": true,
+"parts": 13,
+"plastic": "PLA",
+"layer": 0.2,
+"walls": 2,
+"fill": "15%",
+"brim": 3.0,
+"support": false,
+"air": [],
+"thin": [
+0.24,
+"deck at 12 mm"
+],
+"tall": [
+69.2,
+1303,
+"aframe"
+],
+"low": [
+13.0,
+19,
+"nose"
+],
+"minutes": 488,
+"grams": 74.6,
+"first_mm2": 19883,
+"support_cm3": 0.0,
+"top_layer_s": 3.4,
+"size": [
+215,
+147,
+69
+],
+"bed": true
+},
+{
+"file": "testkit/desk_model/plate_black.3mf",
+"settings": true,
+"parts": 4,
+"plastic": "PLA",
+"layer": 0.2,
+"walls": 2,
+"fill": "15%",
+"brim": 3.0,
+"support": false,
+"air": [],
+"thin": [
+0.24,
+"deck at 12 mm"
+],
+"tall": [
+46.0,
+112,
+"dart_body"
+],
+"low": [
+3.2,
+41,
+"axle"
+],
+"minutes": 234,
+"grams": 38.2,
+"first_mm2": 10186,
+"support_cm3": 0.0,
+"top_layer_s": 7.4,
+"size": [
+210,
+69,
+46
+],
+"bed": true
+},
+{
+"file": "testkit/desk_model/plate_blue.3mf",
+"settings": true,
+"parts": 3,
+"plastic": "PLA",
+"layer": 0.2,
+"walls": 2,
+"fill": "15%",
+"brim": 3.0,
+"support": false,
+"air": [],
+"thin": [
+1.8,
+"pivot_pin at 5 mm"
+],
+"tall": [
+69.2,
+1303,
+"aframe"
+],
+"low": [
+5.9,
+98,
+"pivot_pin"
+],
+"minutes": 150,
+"grams": 16.9,
+"first_mm2": 3478,
+"support_cm3": 0.0,
+"top_layer_s": 3.4,
+"size": [
+130,
+49,
+69
+],
+"bed": true
+},
+{
+"file": "testkit/desk_model/plate_grey.3mf",
+"settings": true,
+"parts": 2,
+"plastic": "PLA",
+"layer": 0.2,
+"walls": 2,
+"fill": "15%",
+"brim": 3.0,
+"support": false,
+"air": [],
+"thin": [
+0.9,
+"rail at 4 mm"
+],
+"tall": [
+15.6,
+1568,
+"rail"
+],
+"low": [
+9.3,
+504,
+"motor"
+],
+"minutes": 84,
+"grams": 16.0,
+"first_mm2": 4382,
+"support_cm3": 0.0,
+"top_layer_s": 15.3,
+"size": [
+162,
+40,
+16
+],
+"bed": true
+},
+{
+"file": "testkit/desk_model/plate_orange.3mf",
+"settings": true,
+"parts": 4,
+"plastic": "PLA",
+"layer": 0.2,
+"walls": 2,
+"fill": "15%",
+"brim": 3.0,
+"support": false,
+"air": [],
+"thin": [
+1.56,
+"letters at 2 mm"
+],
+"tall": [
+13.0,
+19,
+"nose"
+],
+"low": [
+13.0,
+19,
+"nose"
+],
+"minutes": 32,
+"grams": 3.5,
+"first_mm2": 1836,
+"support_cm3": 0.0,
+"top_layer_s": 4.9,
+"size": [
+111,
+38,
+13
+],
+"bed": true
+},
+{
+"file": "testkit/classroom/plate_1_rover.3mf",
+"settings": false,
+"parts": 6,
+"plastic": "PLA",
+"layer": 0.2,
+"walls": 2,
+"fill": "15%",
+"brim": 0,
+"support": false,
+"air": [],
+"thin": [
+2.6,
+"pawl at 6 mm"
+],
+"tall": [
+71.2,
+226,
+"wheels_rear"
+],
+"low": [
+71.2,
+226,
+"wheels_rear"
+],
+"minutes": 463,
+"grams": 61.9,
+"first_mm2": 9021,
+"support_cm3": 0.0,
+"top_layer_s": 26.8,
+"size": [
+202,
+223,
+71
+],
+"bed": true
+},
+{
+"file": "testkit/classroom/plate_2_anchors.3mf",
+"settings": false,
+"parts": 3,
+"plastic": "PLA",
+"layer": 0.2,
+"walls": 2,
+"fill": "15%",
+"brim": 0,
+"support": false,
+"air": [],
+"thin": [
+0.48,
+"anchor_screw at 81 mm"
+],
+"tall": [
+91.0,
+651,
+"anchor_screw"
+],
+"low": [
+91.0,
+651,
+"anchor_peg"
+],
+"minutes": 235,
+"grams": 29.7,
+"first_mm2": 4252,
+"support_cm3": 0.0,
+"top_layer_s": 2.5,
+"size": [
+120,
+92,
+91
+],
+"bed": true
+},
+{
+"file": "testkit/classroom/plate_draft_all.3mf",
+"settings": false,
+"parts": 9,
+"plastic": "PLA",
+"layer": 0.2,
+"walls": 2,
+"fill": "15%",
+"brim": 0,
+"support": false,
+"air": [],
+"thin": [
+0.48,
+"anchor_screw at 81 mm"
+],
+"tall": [
+91.0,
+651,
+"anchor_screw"
+],
+"low": [
+71.2,
+226,
+"wheels_rear"
+],
+"minutes": 694,
+"grams": 91.7,
+"first_mm2": 13273,
+"support_cm3": 0.0,
+"top_layer_s": 2.6,
+"size": [
+204,
+227,
+91
+],
+"bed": true
+},
+{
+"file": "testkit/sled/sled_clamp_PLA.3mf",
+"settings": true,
+"parts": 9,
+"plastic": "PLA",
+"layer": 0.28,
+"walls": 4,
+"fill": "10%",
+"brim": 0,
+"support": false,
+"air": [],
+"thin": [
+2.0,
+"cross_bar_3 at 17 mm"
+],
+"tall": [
+18.0,
+2993,
+"cross_bar_3"
+],
+"low": [
+8.0,
+500,
+"wedge_1"
+],
+"minutes": 360,
+"grams": 110.5,
+"first_mm2": 12193,
+"support_cm3": 0.0,
+"top_layer_s": 199.2,
+"size": [
+246,
+246,
+18
+],
+"bed": true
+}
+]

@@ -640,7 +640,7 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 | `dl3n` | Answer: Choose the right board | firmware/dart/README.md:18 | install **esp32 by Espressif Systems** (3.3.x) |
 | `dl4` | Answer: Start the board in loading mode | firmware/dart/README.md:29 | hold the tiny **B** button on the XIAO, tap **R**, let go of B, upload again, then tap R once |
 | `de1` | Question: Is it set to 115200, and is the right port chosen? | firmware/dart/README.md:33 | Tools > Serial Monitor, 115200 baud, "No line ending", tap R |
-| `de1n` | Answer: Set both, then tap R | firmware/dart/README.md:34 | KEDGE v5.2 (v37) ready. |
+| `de1n` | Answer: Set both, then tap R | firmware/dart/README.md:34 | KEDGE v5.3 (v37) ready. |
 |  |  | docs/build/ELECTRONICS_BUILD.md:504 | a higher number is fine |
 | `de2` | Question: Tap the tiny button R. Does text appear now? | docs/build/ELECTRONICS_BUILD.md:744 | Blank monitor: right port, 115200, tap R. |
 | `de2y` | Answer: It works. You only missed the first line | docs/build/ELECTRONICS_BUILD.md:853 | wrong port or baud; missed the start text |
@@ -648,7 +648,7 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 |  |  | firmware/dart/BENCH_TEST.md:118 | the page comes back within about 10 s |
 | `dw2` | Question: Is the small flat antenna clicked onto the small computer? | docs/build/ELECTRONICS_BUILD.md:869 | XIAO not running, or its FPC antenna is off |
 | `dw2n` | Answer: Click the antenna on | docs/build/ELECTRONICS_BUILD.md:282 | Click the FPC antenna onto the u.FL socket before any WiFi test |
-| `dw3` | Question: With the USB cable: does it write KEDGE ready? | firmware/dart/README.md:34 | KEDGE v5.2 (v37) ready. |
+| `dw3` | Question: With the USB cable: does it write KEDGE ready? | firmware/dart/README.md:34 | KEDGE v5.3 (v37) ready. |
 |  |  | firmware/dart/WIRING.md:19 | Never have USB and the power loop plug in at the same time. |
 | `dw3y` | Answer: The program runs. Look at the phone | docs/build/ELECTRONICS_BUILD.md:505 | your phone sees the WiFi network `KEDGE` |
 | `dw3n` | Answer: The program is not on it | firmware/dart/README.md:25 | File > Open `firmware/dart/kedge_dart/kedge_dart.ino` |
@@ -660,7 +660,7 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 | `dg3` | Question: Is another phone or computer open on the dart too? | firmware/dart/FAILURE_MODES.md:69 | one phone on the dart at a time |
 | `dg3y` | Answer: Close the page on all other devices | firmware/dart/FAILURE_MODES.md:69 | one phone on the dart at a time |
 | `dg3n` | Answer: Restart the dart | firmware/dart/BENCH_TEST.md:118 | the page comes back within about 10 s |
-|  |  | firmware/dart/README.md:148 | **Power on with the leg and the pods folded** |
+|  |  | firmware/dart/README.md:160 | **Power on with the leg and the pods folded** |
 | `di1` | Question: Was it fine at first, and missing only after a motor ran? | firmware/dart/BENCH_TEST.md:109 | swapped: the firmware then treats the sensor as failed (`INA219 MISSING`). |
 | `di1y` | Answer: Two wires are swapped at the current sensor | docs/build/ELECTRONICS_BUILD.md:856 | swap wires 9 and 10 at the INA219 |
 |  |  | docs/build/ELECTRONICS_BUILD.md:580 | 9 on **VIN+**, 10 on **VIN-** |
@@ -773,12 +773,12 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 | `r5` | Question: Hold key 3. Do the ridges of BOTH drills crawl from the point toward the motor? | firmware/dart/BENCH_TEST.md:198 | from the sharp tip toward the motor |
 | `r5y` | Answer: The drills are right | firmware/dart/WIRING.md:13 | **LEFT is your left when the NOSE POINTS AT YOU.** |
 | `r5n` | Answer: Look at each drill alone | kedge/pack_v39/KEDGE_round11_run_sheet.pdf page 11 | One is wrong? Count the dimples first: one = left, two = right. |
-| `ds1` | Question: Did it stop because it reached its end? | firmware/dart/README.md:129 | A motor driven into an end stop stops on stall. |
+| `ds1` | Question: Did it stop because it reached its end? | firmware/dart/README.md:141 | A motor driven into an end stop stops on stall. |
 |  |  | kedge/pack_v39/img/KEDGE_round11_build_in_pictures.md:258 | Swing both arms down until they stop (about 50 degrees) |
-| `ds1y` | Answer: This is normal | firmware/dart/README.md:129 | A motor driven into an end stop stops on stall. |
+| `ds1y` | Answer: This is normal | firmware/dart/README.md:141 | A motor driven into an end stop stops on stall. |
 | `ds2` | Question: Does the page go away or start again from the beginning? | firmware/dart/kedge_dart/kedge_logic.h:733 | ev("boot, motors off") |
-| `ds3` | Question: Does it always stop after about 2 seconds? | firmware/dart/README.md:128 | a total hold cap (8 s, 2 s without the |
-| `ds3y` | Answer: The current sensor is missing | firmware/dart/README.md:128 | a total hold cap (8 s, 2 s without the |
+| `ds3` | Question: Does it always stop after about 2 seconds? | firmware/dart/README.md:140 | a total hold cap (8 s, 2 s without the |
+| `ds3y` | Answer: The current sensor is missing | firmware/dart/README.md:140 | a total hold cap (8 s, 2 s without the |
 |  |  | firmware/dart/FAILURE_MODES.md:40 | hand keys only, 2 s at most |
 | `ds4` | Question: Does it always stop after about 8 seconds? | firmware/dart/BENCH_TEST.md:214 | a hold is capped at 8 s |
 | `ds4y` | Answer: This is normal: press again | firmware/dart/BENCH_TEST.md:214 | a hold is capped at 8 s: if it is not there yet |
@@ -789,7 +789,7 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 | `ds7` | Question: Does it write: over current, or LOW RAIL? | firmware/dart/kedge_dart/kedge_logic.h:1144 | TRIP: over current, all stopped |
 | `ds7b` | Question: Is it LOW RAIL? | firmware/dart/kedge_dart/kedge_logic.h:1145 | LOW RAIL: motor power under 5.6 V (flat or off), all stopped |
 | `ds8` | Answer: It ran against something half way | firmware/dart/BENCH_TEST.md:149 | `stalled: deploy at ... mA, stopped` |
-|  |  | firmware/dart/README.md:169 | are guesses from motor data and older bench |
+|  |  | firmware/dart/README.md:181 | are guesses from motor data and older bench |
 | `dr1` | Question: Is the battery above 7.4 volts? | firmware/dart/WIRING.md:99 | Under 7.4 V: charge first. |
 | `dr2` | Question: Shake the dart gently, no motor running. Does it restart too? | firmware/dart/BENCH_TEST.md:117 | **A bump must not switch it off** |
 | `dr2y` | Answer: A weak contact at the cells or the loop plug | docs/build/ELECTRONICS_BUILD.md:860 | press the cells, check the plug; check the capacitor (47, 48) |

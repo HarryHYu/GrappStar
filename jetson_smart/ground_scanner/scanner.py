@@ -24,7 +24,7 @@ except ImportError as e:
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 from draw import screen                                   # noqa: E402
-from ground import Camera, ROWS                           # noqa: E402
+from ground import CELL_PX, Camera, ROWS                           # noqa: E402
 from judge import UNKNOWN, Steady, best_spot, judge, load_network  # noqa: E402
 
 NAME = "ground scanner (q = quit)"
@@ -248,7 +248,7 @@ class Scanner:
         h, w = frame.shape[:2]
         now = (self.camera.height, self.camera.tilt, w, h)
         if self.labels is None or self.n % self.every == 0 or now != self.seen:
-            view, inside = self.camera.top_view(frame)
+            view, inside = self.camera.top_view(frame, getattr(self.judge, "px", CELL_PX))
             widths = [self.camera.pixels_per_cell(r, w, h) for r in range(ROWS)]
             self.judged = self.steady(self.judge(view, inside, widths))
             self.seen = now

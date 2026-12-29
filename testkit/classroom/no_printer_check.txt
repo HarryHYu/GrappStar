@@ -1,0 +1,8 @@
+card 6.0 g, cargo 6 coins: weight x distance = 223 g cm (5 g coins)
+as drawn: high 32 g, low 166 g, 5.1 times
+sloppy: high 5 to 11 coins, low 22 to 108 coins
+inside one group (same rover, same coins), worst case: low is 3.6 times high
+one group's lowest LOW against another group's highest HIGH: 1.9 times (10 coins apart)
+sloppy means: each hole +-3 mm, table edge 10 to 30 cm away, a pencil on the edge or not, pivot 3.5 to 8 mm, cargo +-1 cm, card 0.7 to 1.5 times, edge friction up to +25 %
+turning point, level thread: h = 0.4 + 45 / A cm, A = what the anchor holds in coins of 5 g; A = 22 gives 2.4 cm
+one strip: 277.6 mm long, 50 mm wide; two strips and two anchors on one A4

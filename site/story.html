@@ -34,9 +34,10 @@
   </div>
 </section>
 
+<details class="fold"><summary><span>The dart</span></summary>
 <section class="band topsoil ground">
   <div class="in">
-    <div class="head"><h2>The dart</h2></div>
+    <div class="head"><h2 class="vh">The dart</h2></div>
     <div class="story">
       <div class="stage"><div class="view" role="img" aria-label="The dart, version 29"><img data-v="29" data-src="media/story-v29.webp" alt="" width="730" height="730" decoding="async"><img data-v="30" data-src="media/story-v30.webp" alt="" width="730" height="730" decoding="async"><img data-v="31" data-src="media/story-v31.webp" alt="" width="730" height="730" decoding="async"><img data-v="32" data-src="media/story-v32.webp" alt="" width="730" height="730" decoding="async"><img data-v="33" data-src="media/story-v33.webp" alt="" width="730" height="730" decoding="async"><img data-v="34" data-src="media/story-v34.webp" alt="" width="730" height="730" decoding="async"><img data-v="35" data-src="media/story-v35.webp" alt="" width="730" height="730" decoding="async"><img data-v="36" data-src="media/story-v36.webp" alt="" width="730" height="730" decoding="async"><img data-v="37" data-src="media/story-v37.webp" alt="" width="730" height="730" decoding="async"></div>
         <p class="name" aria-live="polite">Version 29</p><div class="vers"><button type="button" data-pick="29" aria-label="Version 29">29</button><button type="button" data-pick="30" aria-label="Version 30">30</button><button type="button" data-pick="31" aria-label="Version 31">31</button><button type="button" data-pick="32" aria-label="Version 32">32</button><button type="button" data-pick="33" aria-label="Version 33">33</button><button type="button" data-pick="34" aria-label="Version 34">34</button><button type="button" data-pick="35" aria-label="Version 35">35</button><button type="button" data-pick="36" aria-label="Version 36">36</button><button type="button" data-pick="37" aria-label="Version 37">37</button></div>
@@ -134,10 +135,12 @@
     </div>
   </div>
 </section>
+</details>
 
+<details class="fold"><summary><span>The launcher and its program</span></summary>
 <section class="band loam ground g2">
   <div class="in">
-    <div class="head"><h2>The launcher and its program</h2></div>
+    <div class="head"><h2 class="vh">The launcher and its program</h2></div>
     <ol class="told cards">
       <li>
         <p class="when"><b>8 December</b><span class="tag choice">A design choice</span></p>
@@ -183,6 +186,7 @@
     <p class="m" style="margin-top:40px">What is checked and what is still untested: <a href="proof.html">the proof page</a>. Dates come from the project's version history, in universal time.</p>
   </div>
 </section>
+</details>
 </main>
 <footer class="foot sky">
   <a class="nextup" href="proof.html"><span class="dim">What was checked, what broke, and what nobody has tested yet.</span><b>What is proven</b></a>
@@ -195,5 +199,7 @@
 </footer>
 <script src="app/site.js" data-run="js/story-page.js" defer onerror="document.documentElement.className='broken'"></script>
 
+<script>(function(){function go(){var i=decodeURIComponent(location.hash.slice(1)),t=i&&document.getElementById(i),d=t&&t.closest('details.fold'),any=0;for(;d;d=d.parentElement.closest('details.fold'))if(!d.open){d.open=true;any=1}if(any)setTimeout(function(){t.scrollIntoView()},60)}
+addEventListener('hashchange',go);go();[].forEach.call(document.querySelectorAll('details.fold'),function(d){d.addEventListener('toggle',function(){if(d.open)dispatchEvent(new Event('resize'))})})})();</script>
 </body>
 </html>

@@ -26,9 +26,7 @@
 <section class="band sky ask" id="ask">
   <div class="in"><div class="head" style="margin-bottom:22px"><h1>Will an anchor free my rover?</h1>
     <p class="lead">Tell us how it is stuck, and we say what our sums say. Often that is: no machine needed, or nobody knows. Everything is calculated or guessed. We have measured nothing.</p>
-    <div class="howhard"><h2>"My rover weighs 5 kg and sits in dry sand to the axles. How hard must I pull?"</h2>
-      <p>Its wheels turn: <b>about 1.5 kg on a luggage scale, careful 3 kg.</b> They do not turn: <b>about 6.5 kg.</b> It could be anything from 0 to 4 kg, or from 2.5 to 11.5.</p>
-      <p><b>A guess, nobody we found has measured it.</b> <a href="#sheet-how-hard">Where the numbers come from, two pages</a></p></div>
+
     <noscript><div id="plain"><h2 style="margin-top:34px">This page calculates, so it needs JavaScript</h2><p class="lead" style="margin:14px 0">Here is its answer for one rover: 3 kg, four smooth wheels, sunk to their middle in dry sand.</p>
       <ul class="rows lead"><li><b>Can somebody walk to it?</b> Then no machine is needed. Stop the wheels, then one short, slow try straight back. Still stuck: lift it out or pull by hand.</li>
       <li><b>Nobody can go?</b> No anchor of ours is clearly enough. Whether the scoop, the screw, the stick or our dart would do it, nobody knows.</li></ul>
@@ -46,15 +44,21 @@
     </div>
     <div class="because"><div><h2>What to do</h2><div id="r-now"></div></div>
       <div><h2>Pull against hold, calculated</h2><p class="small dim">Striped: the pull it needs. Solid: what the help gives, the line is the best guess. Good is when the solid bar lies right of the striped one. If they overlap, nobody knows.</p><div id="r-ways"></div></div></div>
+    <details class="more"><summary>An example: 5 kg in dry sand, and more</summary>
+    <div class="howhard"><h2>"My rover weighs 5 kg and sits in dry sand to the axles. How hard must I pull?"</h2>
+      <p>Its wheels turn: <b>about 1.5 kg on a luggage scale, careful 3 kg.</b> They do not turn: <b>about 6.5 kg.</b> It could be anything from 0 to 4 kg, or from 2.5 to 11.5.</p>
+      <p><b>A guess, nobody we found has measured it.</b> <a href="#sheet-how-hard">Where the numbers come from, two pages</a></p></div>
     <p class="small dim" id="r-note" style="margin-top:26px;max-width:52em"></p>
     <p style="margin-top:18px;max-width:44em"><b>Not stuck yet?</b> Stop at the first slip and drive back the way you came. <a href="wheels-in-sand.html">Will it get stuck in dry sand at all?</a> A small calculator for your wheels, from tests that others published.</p>
     <figure class="late"><img src="media/photo-ribs.webp" alt="Two wheels in sand: on the left a smooth black wheel that has dug itself in up to its axle, with a heap behind it. On the right the same wheel with an orange ring of ribs, which leaves a track" width="1240" height="698" loading="lazy" decoding="async"><figcaption>A smooth wheel digs itself in, one with ribs leaves a track. Computer picture: this is how we imagine it, not tested.</figcaption></figure>
+    </details>
   </div>
 </section>
 
+<details class="fold"><summary><span>The details: today's launcher</span></summary>
 <section class="band sky toy" id="toy">
   <div class="in">
-    <div class="head" style="margin-bottom:26px"><h2>The details: today's launcher</h2>
+    <div class="head" style="margin-bottom:26px"><h2 class="vh">The details: today's launcher</h2>
       <p class="lead">Set it up, then throw. These are the project's own formulas, the same ones the drawings rest on. Everything here is calculated. No throw and no pull has been tested. Whether the drills get into the ground is the big open question, so the page asks it first.</p></div>
   </div>
   <div class="in">
@@ -82,10 +86,12 @@
     <div class="ctl"><div class="two-btn"><button class="btn hot throw" type="button">Throw</button><button class="btn line haul" type="button" hidden>If it gets in: pull</button></div><p class="verdict" aria-live="polite">Pick springs, ground and slope. Then press Throw.</p></div>
   </div>
 </section>
+</details>
 
+<details class="fold"><summary><span>What the sums do</span></summary>
 <section class="band loam ground">
   <div class="in two">
-    <div class="head" style="margin:0"><h2>What the sums do</h2></div>
+    <div class="head" style="margin:0"><h2 class="vh">What the sums do</h2></div>
     <div>
       <p><b>The throw</b> pushes a 255 g dart and a 152 g sled with springs as we guess them, because nobody has measured them yet, lets a drum speed up, and pulls a rope through the air behind the dart. On the launcher we have drawn the rail is fixed at 34 degrees. The slider shows why: between 30 and 42 it hardly matters.</p>
       <p><b>The pull</b> is what the rope must carry to move the rover slowly:</p>
@@ -101,6 +107,7 @@
     </div>
   </div>
 </section>
+</details>
 </main>
 <footer class="foot sky">
   <a class="nextup" href="index.html"><span class="dim">Back to the beginning.</span><b>Home</b></a>
@@ -113,5 +120,7 @@
 </footer>
 <script src="app/site.js" data-run="js/try.js" defer onerror="document.documentElement.className='broken'"></script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+<script>(function(){function go(){var i=decodeURIComponent(location.hash.slice(1)),t=i&&document.getElementById(i),d=t&&t.closest('details.fold'),any=0;for(;d;d=d.parentElement.closest('details.fold'))if(!d.open){d.open=true;any=1}if(any)setTimeout(function(){t.scrollIntoView()},60)}
+addEventListener('hashchange',go);go();[].forEach.call(document.querySelectorAll('details.fold'),function(d){d.addEventListener('toggle',function(){if(d.open)dispatchEvent(new Event('resize'))})})})();</script>
 </body>
 </html>

@@ -32,9 +32,10 @@
 
 <section class="inshort"><h2>In short</h2><ul><li>The print files in order, the parts and their price, the safety rules.</li><li>What is not bought comes out of one hobby printer.</li><li>Drawn springs store energy that can take out an eye: nobody stands in front.</li></ul></section>
 
+<details class="fold"><summary><span>Print in this order</span></summary>
 <section class="band topsoil ground">
   <div class="in">
-    <div class="head"><h2>Print in this order</h2>
+    <div class="head"><h2 class="vh">Print in this order</h2>
       <p class="lead">Bars show hours on the printer. The first plate is printed.</p></div>
     <ol class="prints" id="prints">
       <li class="pla" style="--h:9.75"><b>The plastic test dart</b><span>Every hard part of the dart on one plate, in plain plastic. Finds out what fits.</span><i>9 h 45</i></li>
@@ -53,10 +54,12 @@
     <p class="m" style="margin-top:14px"><b>Ready to print.</b> For all 15 plates of the launcher and for the dart's soft parts there is a file that opens in Bambu Studio with every setting inside. They lie in the project folder, in base/print_sets/ready, and cannot be loaded from this site. They are made for a Bambu Lab X2D.</p>
   </div>
 </section>
+</details>
 
+<details class="fold"><summary><span>What the parts cost</span></summary>
 <section class="band sand ground g2">
   <div class="in two">
-    <div class="head" style="margin:0"><h2>What the parts cost</h2>
+    <div class="head" style="margin:0"><h2 class="vh">What the parts cost</h2>
       <div class="num" style="margin-top:14px"><small style="margin:0 .15em 0 0">A$</small><span>956</span></div>
       <p class="lead">for what ends up in one launcher and one dart. At the till it is A$1,211, because shops sell whole rolls and packs. Two kinds of plastic were in a sale. At normal prices the till says about A$1,420.</p>
       <p class="small dim">Shop prices of December 2026, a third of them seen only in a search and not on the shop's own page. No postage, labour, power, tools or failed prints. The rover's own computer and camera would bring it to about A$2,275.</p></div>
@@ -72,10 +75,12 @@
       <p class="capn">The weak line is the wiper motor. A used motor is different in every car, and the printed parts fit only the one that was measured.</p></div>
   </div>
 </section>
+</details>
 
+<details class="fold"><summary><span>15 joules can take out an eye</span></summary>
 <section class="band clay ground g3" id="safety">
   <div class="in">
-    <div class="head"><h2>15 joules can take out an eye</h2>
+    <div class="head"><h2 class="vh">15 joules can take out an eye</h2>
       <p class="lead">That is what three drawn springs hold, by our sums. The dart should leave with about 7 of them, and the sled can break a finger. So these rules stand before every test. They are the short list. The test day card further down has all of them, and with one empty box on it there is no shot.</p></div>
     <ul class="screws rules">
       <li><b>The yellow plug in the motor's battery wire is the emergency switch.</b> It hangs outside the box, with a string of 3 metres on it. One pull and the motor has no current. A drawn launcher stays loaded, though.</li>
@@ -95,10 +100,12 @@
     <p class="lead m" style="margin-top:44px"><b>The law comes first.</b> In some places a machine that throws something with a spring can count as a weapon, whatever it is for. This is not settled for ours. Before the first spring goes on, an adult asks the responsible police office in writing and waits for the answer. Do the same where you live.</p>
   </div>
 </section>
+</details>
 
+<details class="fold"><summary><span>The papers behind it</span></summary>
 <section class="band plastic">
   <div class="in">
-    <div class="head"><h2>The papers behind it</h2>
+    <div class="head"><h2 class="vh">The papers behind it</h2>
       <p class="lead">Written for the bench, not for a shelf. Each opens right here. Tap a page to make it bigger.</p></div>
     <ul class="papers">
       <li><a href="#sheet-know-your-machine"><img src="media/paper-know.webp" alt="" width="424" height="600" loading="lazy"><b>Know your machine</b><span>How every part works, ten sums by hand, fifty questions. 18 pages.</span></a></li>
@@ -110,15 +117,18 @@
     </ul>
   </div>
 </section>
+</details>
 
+<details class="fold"><summary><span>May I copy it?</span></summary>
 <section class="band loam ground">
   <div class="in two">
-    <div class="head" style="margin:0"><h2>May I copy it?</h2></div>
+    <div class="head" style="margin:0"><h2 class="vh">May I copy it?</h2></div>
     <div><p class="lead">Not yet decided. No licence has been chosen, and without one the plain rule is: look, learn, ask, but do not copy.</p>
       <p>An open licence is the likely way, because the people who need this are student teams who share their designs. It cannot be taken back, though, so it is chosen once and with care, after the question of a patent is settled.</p>
       <p>And nothing here has been tested. If you build from it, you build an experiment.</p></div>
   </div>
 </section>
+</details>
 </main>
 <footer class="foot sky">
   <a class="nextup" href="next.html"><span class="dim">Four small tests first, then the machine, and three ways to do better.</span><b>What comes next</b></a>
@@ -131,5 +141,7 @@
 </footer>
 <script src="app/site.js" data-run="" defer onerror="document.documentElement.className='broken'"></script>
 
+<script>(function(){function go(){var i=decodeURIComponent(location.hash.slice(1)),t=i&&document.getElementById(i),d=t&&t.closest('details.fold'),any=0;for(;d;d=d.parentElement.closest('details.fold'))if(!d.open){d.open=true;any=1}if(any)setTimeout(function(){t.scrollIntoView()},60)}
+addEventListener('hashchange',go);go();[].forEach.call(document.querySelectorAll('details.fold'),function(d){d.addEventListener('toggle',function(){if(d.open)dispatchEvent(new Event('resize'))})})})();</script>
 </body>
 </html>

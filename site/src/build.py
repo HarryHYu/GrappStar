@@ -166,7 +166,7 @@ def front(name,meta,body,tit):
 {body.strip()}
 </main>
 <footer class="foot">
-  <nav aria-label="All pages">{''.join(f'<a href="{n}.html">{t}</a>' for n,t in [('index','Home'),('mission','The mission in 3D'),('dart','The dart'),('launcher','The launcher'),('proof','What is proven'),('why','Who needs it'),('build','Build it'),('next','What comes next'),('try','Try the numbers'),('data','Open data')])}</nav>
+  <nav aria-label="All pages">{''.join(f'<a href="{n}.html">{t}</a>' for n,t in [('index','Home'),('mission','The mission in 3D'),('dart','The dart'),('launcher','The launcher'),('proof','What is proven'),('why','Who needs it'),('build','Build it'),('next','What comes next'),('try','Try the numbers'),('data','Open data'),('press','Press')])}</nav>
   <p>A student project. No complete machine exists yet, nothing has been fired, and no drill has been in soil. Pictures are rendered from the drawings, not photographs. An AI tool made most of the drawings, the programs and the sums.</p>
 </footer>
 <script>{LOOPS}</script>
@@ -182,6 +182,32 @@ if(calm){v.forEach(function(x){x.controls=true});return}
 if(!('IntersectionObserver'in window)){v.forEach(function(x){x.autoplay=true;x.play()});return}
 var o=new IntersectionObserver(function(es){es.forEach(function(e){var x=e.target;if(e.isIntersecting){var p=x.play();if(p)p.catch(function(){x.controls=true})}else x.pause()})},{threshold:.25});
 v.forEach(function(x){o.observe(x)})})();"""
+# the long pages: the head, "In short" and the sections named here stay open, every other section lies behind its heading
+FOLD=dict(mission=(),dart=(),launcher=('gears',),proof=(),why=(),build=(),next=(),story=(),data=(),films=(),**{'try':()})
+def fold(name,body):
+    if name not in FOLD: return body
+    out,depth,start,last,n=[],0,0,0,0
+    for m in re.finditer(r'<section\b|</section>',body):
+        if m.group()!='</section>':
+            if depth==0: start=m.start()
+            depth+=1; continue
+        depth-=1
+        if depth: continue
+        sec=body[start:m.end()]; out.append(body[last:start]); last=m.end(); n+=1
+        tag=sec[:sec.index('>')]; ident=(re.search(r'\bid="([^"]+)"',tag) or [0,''])[1]
+        h=re.search(r'<h2([^>]*)>(.*?)</h2>',sec,re.S); words=len(re.sub(r'<svg.*?</svg>|<[^>]+>',' ',sec,flags=re.S).split())
+        if n==1 or 'class="inshort"' in tag or ident in FOLD[name] or words<45: out.append(sec); continue
+        if h:
+            title=re.sub(r'<[^>]+>','',h.group(2)).strip()
+            a=h.group(1); a=a.replace('class="','class="vh ') if 'class="' in a else a+' class="vh"'
+            sec=sec[:h.start()]+f'<h2{a}>{h.group(2)}</h2>'+sec[h.end():]                     # the heading is in the fold's bar already
+        else: title='More'
+        out.append(f'<details class="fold"><summary><span>{title}</span></summary>\n{sec}\n</details>')
+    out.append(body[last:])
+    return ''.join(out)
+# a link to a place inside a closed fold opens it; drawings measure themselves again when a fold opens
+FOLDS="""<script>(function(){function go(){var i=decodeURIComponent(location.hash.slice(1)),t=i&&document.getElementById(i),d=t&&t.closest('details.fold'),any=0;for(;d;d=d.parentElement.closest('details.fold'))if(!d.open){d.open=true;any=1}if(any)setTimeout(function(){t.scrollIntoView()},60)}
+addEventListener('hashchange',go);go();[].forEach.call(document.querySelectorAll('details.fold'),function(d){d.addEventListener('toggle',function(){if(d.open)dispatchEvent(new Event('resize'))})})})();</script>"""
 def page(name):
     src=open(f'{W}/pages/{name}.html').read()
     meta=dict(re.findall(r'^@(\w+) (.*)$',src,re.M)); body=re.sub(r'^@\w+ .*\n','',src,flags=re.M)
@@ -190,6 +216,7 @@ def page(name):
     body=re.sub(r'\{\{=(\w+)\}\}',lambda m:FACT[m.group(1)],body)
     body=re.sub(r'\{\{(.*?)\}\}',lambda m:next((f for f in m.group(1).split(',') if have(f)),m.group(1).split(',')[-1]),body)
     body=tables.fill(body)
+    if 'front' not in meta: body=fold(name,body)
     cur=lambda n:' aria-current="page"' if n==name else ''
     nav=''.join(f'<li><a href="{n}.html"{cur(n)}>{t}</a></li>' for n,t in NAV if n in MENU)
     at=[f[0] for f in FLOW]; nx=FLOW[(at.index(name)+1)%len(FLOW)] if name in at else FLOW[at.index('proof')]   # a page outside the round leads to Proof
@@ -233,6 +260,7 @@ def page(name):
 </footer>
 <script src="app/site.js" data-run="{meta.get('run','')}" defer onerror="document.documentElement.className='broken'"></script>
 {meta.get('script','')}
+{FOLDS if name in FOLD else ''}
 </body>
 </html>
 '''

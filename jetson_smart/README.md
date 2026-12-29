@@ -1,6 +1,7 @@
 # The rover's thinking part
 
 - **What lies here:** programs for the rover's computer with a webcam: does it move, is it digging in?
+- **New:** [stuck_alarm](stuck_alarm/README.md) says ok, warning or stop when the rover seems to dig itself in. Tried in simulation and on recordings of another robot, never on ours.
 - **What is old:** nothing, all of December 2026.
 - **Where to begin:** [HOW_TO.md](HOW_TO.md), five minutes, with a Jetson and a webcam. Without them read [REAL_SLIP.md](REAL_SLIP.md).
 

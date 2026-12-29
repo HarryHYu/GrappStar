@@ -77,7 +77,7 @@ function render() {
     if (can.length) card(can[skip % can.length], can.length);
     else {
       const near = here.slice().sort((a,b) => missing(a).length - missing(b).length)[0];
-      c.innerHTML = near ? `<h2>Nothing fits yet</h2><p>Closest: <b>${near.name}</b>. Still missing: ${missing(near).join(", ")}.</p>` : "<h2>All done here</h2><p>Every test for this place is ticked. Try another place.</p>";
+      c.innerHTML = near ? `<h2>Nothing fits yet</h2><p>Closest: <b>${near.name.replace(/\?$/,"")}</b>. Still missing: ${missing(near).join(", ")}.</p>` : "<h2>All done here</h2><p>Every test for this place is ticked. Try another place.</p>";
     }
   }
   const ids = Object.keys(S.done);

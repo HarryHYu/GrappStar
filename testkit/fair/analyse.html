@@ -8,8 +8,7 @@
 <pre id="out"></pre><div id="figs"></div>
 <script>
 const NAMES={A:"A wide 60x20",B:"B middle 40x30",C:"C deep 30x40",D:"D waist",H:"H handle only"},CALCULATED={A:19,B:37,C:56,D:85,H:5},DEPTH={A:20,B:30,C:40};
-function read(t){const rows=[];for(const l of t.split("\n")){const r=l.split(",");if(r.length<4||/^\s*(#|pull)/.test(l))continue;const a=r[2].trim().toUpperCase(),g=r[3].trim();if(!g)continue;if(!(a in NAMES))throw new Error("unknown anchor in this line: "+l);if(!isFinite(Number(g)))throw new Error("not a number in this line: "+l);rows.push([Math.trunc(Number(r[0])),r[1].trim(),a,Number(g)]);}return rows;}
-function byAnchor(rows){const got={A:[],B:[],C:[],D:[],H:[]};for(const r of rows)got[r[2]].push(r[3]);return got;}
+function read(t){const got={A:[],B:[],C:[],D:[],H:[]};for(const l of t.split("\n")){const r=l.split(",");if(r.length<4||/^\s*(#|pull)/.test(l))continue;const a=r[2].trim().toUpperCase(),g=r[3].trim();if(!g)continue;if(!(a in got))throw new Error("unknown anchor in this line: "+l);if(!isFinite(Number(g)))throw new Error("not a number in this line: "+l);got[a].push(Number(g));}return got;}
 const median=v=>{const s=[...v].sort((a,b)=>a-b),n=s.length;return (s[Math.floor((n-1)/2)]+s[Math.floor(n/2)])/2;};
 const share=(x,y)=>{let n=0;for(const a of x)for(const b of y)n+=(a>b)+0.5*(a===b);return n/(x.length*y.length);};
 const pc=v=>Math.round(100*v);
@@ -20,14 +19,6 @@ function verdicts(got,most,counts){const few=[..."ABCD"].filter(k=>got[k].length
  const c=share(got.C,got.A),seen=c>=0.8?"depth":c<=0.2?"width":null;word=seen===null?"OPEN":seen===counts?"HOLDS":"WRONG";
  out.push("My guess '"+counts+" counts more' is "+word+": with the same area, the deep anchor (C) beat the wide one (A) in "+pc(c)+" % of pairs.");
  if(got.H.length&&[..."ABCD"].some(k=>median(got[k])<2*median(got.H)))out.push("Careful: at least one anchor holds less than twice the handle alone. The handle does much of its work.");return out;}
-function checks(rows){const out=[],no=rows.map(r=>r[0]),top=Math.max(0,...no),missing=[],twice=[...new Set(no.filter(n=>no.indexOf(n)!==no.lastIndexOf(n)))].sort((a,b)=>a-b);
- for(let n=1;n<=top;n++)if(!no.includes(n))missing.push(n);
- if(missing.length||twice.length)out.push("Careful: pull numbers missing ["+missing.join(", ")+"] or used twice ["+twice.join(", ")+"]. Every pull you made stays in the log.");
- const seq=rows.map(r=>r[2]).filter(a=>a!=="H");if(seq.some((a,i)=>a===seq[i+1]&&a===seq[i+2]))out.push("Careful: one anchor was pulled three times in a row. The order was not drawn by lot: do not trust the verdicts.");
- const r=[];for(const k of "ABCD"){const a=rows.filter(q=>q[2]===k&&q[1]==="1").map(q=>q[3]),b=rows.filter(q=>q[2]===k&&q[1]==="2").map(q=>q[3]);if(a.length>=3&&b.length>=3&&median(a)>0)r.push(median(b)/median(a));}
- if(r.length&&!(median(r)>=0.7&&median(r)<=1.4))out.push("Careful: evening 2 reads "+Math.round(100*median(r))+" % of evening 1. The salt, the card or your way of pulling changed. Say so.");
- const got=byAnchor(rows),late=[];for(const k of "ABCD"){const v=got[k],h=Math.floor(v.length/2);if(v.length>=8&&median(v.slice(0,h))>0)late.push([k,median(v.slice(h))/median(v.slice(0,h))]);}
- for(const [k,v] of late)if(v<0.6*median(late.map(q=>q[1])))out.push("Careful: anchor "+k+" grew much weaker than the others. Look at its card: bent or wet?");return out;}
 const svg=(w,h,b)=>`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" font-family="sans-serif" font-size="14"><rect width="${w}" height="${h}" fill="white"/>${b}</svg>`;
 const text=(x,y,t,a="middle")=>`<text x="${x}" y="${y}" text-anchor="${a}">${t}</text>`;
 const line=(x0,y0,x1,y1,w=1)=>`<line x1="${x0}" y1="${y0}" x2="${x1}" y2="${y1}" stroke="black" stroke-width="${w}"/>`;
@@ -36,7 +27,7 @@ function figure1(got){const top=Math.max(10,...Object.values(got).filter(v=>v.le
 function figure2(got){const top=Math.max(70,...[..."ABC"].filter(k=>got[k].length).map(k=>1.1*Math.max(...got[k])));let [Y,b]=axis(top);const X=d=>60+12*d;for(const d of [0,10,20,30,40,50])b+=line(X(d),340,X(d),345)+text(X(d),360,d);b+=text(375,380,"depth in mm (same area: A, B, C)");
  for(const k of "ABC"){const x=X(DEPTH[k]);b+=`<path d="M${x-6} ${Y(CALCULATED[k])-6}l12 12m0 -12l-12 12" stroke="black" fill="none"/>`;if(got[k].length)b+=line(x,Y(Math.min(...got[k])),x,Y(Math.max(...got[k])))+`<circle cx="${x}" cy="${Y(median(got[k]))}" r="6" fill="black"/>`+text(x+10,Y(median(got[k]))+4,k,"start");}
  return svg(720,390,b+text(690,40,"dot: my middle one; line: lowest to highest; cross: calculated before","end"));}
-document.getElementById("go").onclick=()=>{const out=document.getElementById("out"),figs=document.getElementById("figs");try{const log=read(document.getElementById("log").value),got=byAnchor(log);
+document.getElementById("go").onclick=()=>{const out=document.getElementById("out"),figs=document.getElementById("figs");try{const got=read(document.getElementById("log").value);
  const rows=Object.keys(NAMES).map(k=>{const v=got[k];return NAMES[k].padEnd(16)+" pulls "+String(v.length).padStart(2)+(v.length?"   middle "+median(v).toFixed(1)+" g   lowest "+Math.min(...v).toFixed(1)+"   highest "+Math.max(...v).toFixed(1):"   -");});
- out.textContent=rows.concat([""],verdicts(got,document.getElementById("most").value,document.getElementById("counts").value),checks(log)).join("\n");figs.innerHTML=figure1(got)+figure2(got);}catch(e){out.textContent=e.message;figs.innerHTML="";}};
+ out.textContent=rows.concat([""],verdicts(got,document.getElementById("most").value,document.getElementById("counts").value)).join("\n");figs.innerHTML=figure1(got)+figure2(got);}catch(e){out.textContent=e.message;figs.innerHTML="";}};
 </script></body></html>

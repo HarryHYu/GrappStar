@@ -32,6 +32,7 @@ import traceback
 from typing import Callable, Optional
 
 import cv2
+import numpy as np
 
 from .deinterlace import deinterlace as _deinterlace, normalize_mode
 from .frame import Frame
@@ -64,7 +65,6 @@ class _Packed:
         return len(self.data)
 
     def unpack(self) -> Frame:
-        import numpy as np
         img = cv2.imdecode(np.frombuffer(self.data, np.uint8), cv2.IMREAD_COLOR)
         return Frame(img=img, t=self.t, idx=self.idx, quality=self.quality, bad=self.bad)
 
@@ -125,6 +125,7 @@ class Camera:
         self._dropped_held = 0          # held frames lost anyway (HELD_MAX_MB reached)
         self._stats = collections.deque()  # (receive time, bad) over STATS_WINDOW_S
         self._last_rx = 0.0             # time.time() of the newest frame
+        self._new_t = 0.0               # ... of the newest frame that was not a bit-identical repeat
         self._next_due = 0.0            # max_fps schedule: the next frame is kept from about this time
         self._due_last = 0.0            # time of the last frame offered: a clock set back restarts the schedule
         self._frames = 0
@@ -272,8 +273,12 @@ class Camera:
             q = frame_quality(f.img, self._prev_img)
             f.quality = q["score"]
             f.bad = q["score"] < BAD_BELOW
+        # a live camera always has some noise: the very same picture again means that the camera or its driver hangs
+        p = self._prev_img
+        same = p is not None and p.shape == f.img.shape and np.array_equal(p[::4, ::4], f.img[::4, ::4])
         rec = None
         with self._lock:
+            self._new_t = self._new_t if same else now
             self._prev_img = f.img
             self._latest = f
             self._latest_q = q
@@ -480,7 +485,7 @@ class Camera:
                 "bad_frac": round(sum(stats) / len(stats), 3) if stats else None,
                 "recording": self._recorder.requested_path if self._recorder and not self._recorder.full else None,
                 "resolution": None if f is None else [int(f.img.shape[1]), int(f.img.shape[0])],
-                "age_s": None if f is None else round(now - self._last_rx, 3),
+                "age_s": None if f is None else round(now - self._new_t, 3),   # of the picture: repeats do not make it new
                 "buffer_frames": len(self._ring),
                 "buffer_mb": round(self._ring_bytes / (1024.0 * 1024.0), 1),
                 "buffer_s": round(self._ring[-1][0] - self._ring[0][0], 2) if self._ring else 0.0,

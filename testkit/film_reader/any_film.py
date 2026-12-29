@@ -1,5 +1,6 @@
 """Read the number off a luggage scale in a film, without the printed board (with the board: read_film.py).
 
+    python any_film.py FOLDER            all films of a folder -> one table
     python any_film.py FILM.mp4                     -> folder FILM_result: table.csv, curve.png, peak.jpg, review.html, summary.txt
     python any_film.py FILM.mp4 --unit kg           if the program is not sure whether it is kg or lb
     python any_film.py FILM.mp4 --corrections corrections.json       after you looked at review.html
@@ -219,6 +220,9 @@ def read_display(panel, net, dark_digits):
         r.unit = read_unit(ink[y0:y1, x0:x1])
     # glare: a white patch can wipe out a bar (8 looks like 0, 12.3 looks like 2.3)
     two_decimals = len(dots) == 1 and sum(1 for c in main if c["x"] + c["w"] / 2 > dots[0]["x"]) == 2
+    # 0.53 must not become 0.5: unless two digits follow the dot, there must be room for one more digit inside the picture
+    if not two_decimals and PW - (last["x"] + last["w"]) < 0.8 * dh:
+        r.reason = "number too close to the edge: a digit may be cut off"; return r
     zone = (slice(max(0, int(base - 1.05 * dh)), min(PH, int(base + 0.05 * dh))), slice(max(0, int(first["x"] - 0.9 * dh)), min(PW, int(last["x"] + last["w"] + (4 if two_decimals else 0.8 * dh)))))      # also where a hidden digit would stand
     # glare makes a place brighter than the display itself can be. With two digits after the dot nothing can follow
     z = img[zone].astype(np.float32)
@@ -231,6 +235,9 @@ def read_display(panel, net, dark_digits):
         k = int(p.argmax())
         if d is None or k != d or p[k] < 0.9 or cl < 0.15: return r
         text += str(k)
+    # 11.83 must not become 1.83: a "1" stands at the right of its place, so a hidden "1" before it stands far off
+    if text[0] == "1" and first["x"] < 1.0 * dh:
+        r.reason = "number too close to the edge: a digit may be cut off"; return r
     if len(dots) > 1: r.reason = "two dots"; return r
     if dots:
         cx = dots[0]["x"] + dots[0]["w"] / 2
@@ -477,11 +484,53 @@ def run(path, out=None, unit=None, corrections=None, corners=None, quiet=False):
     return dict(values=values, why=why, unit=unit, decimals=decimals, summary=s, fps=fps)
 
 
+def surely_highest(got):
+    """the highest value in kg, only if nothing speaks against it; else None"""
+    s = got["summary"]
+    if not s or got["unit"] is None or s["doubt_near_peak"] or s["blind"] > 0.5: return None
+    return s["peak"] * (LB if got["unit"] == "lb" else 1.0)
+
+
+def folder(path, unit=None):
+    """all films of a folder -> one table with the columns of the pull test T2 (testkit/templates/COLUMNS.md)"""
+    from read_film import films                                        # leaves out copies and empty files of a phone
+    names, left = films(path)
+    for x in left: print("Left out: " + x + ".")
+    if not names: sys.exit("There is no film in this folder.")
+    with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "templates", "T2_pull_out.csv"), encoding="utf-8-sig") as f:
+        columns = next(csv.reader(f))
+    rows, sure = [], 0
+    for name in names:
+        stem = os.path.splitext(name)[0].replace(os.sep, "_")
+        out = os.path.join(path, stem + "_result")
+        typed = os.path.join(out, "corrections.json")                 # saved from review.html
+        got = run(os.path.join(path, name), out, unit, json.load(open(typed)) if os.path.exists(typed) else None, quiet=True)
+        kg, s = surely_highest(got), got["summary"]
+        if kg is not None:
+            sure += 1
+            note = "peak_kg by any_film.py: compare with peak.jpg before you use it"
+        else:
+            note = "NOT SURE, read it by eye"
+            if s and got["unit"]: note += " (at least %.2f kg)" % (s["peak"] * (LB if got["unit"] == "lb" else 1.0))
+        row = dict.fromkeys(columns, "")
+        row.update(film=name, peak_kg="" if kg is None else "%.2f" % kg, note=note)
+        rows.append(row)
+        print("%s: %s" % (name, "%.2f kg" % kg if kg is not None else note))
+    table = os.path.join(path, "CHECK_FIRST_T2_pull_out.csv")
+    with open(table, "w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, columns); w.writeheader(); w.writerows(rows)
+    print("\n%d of %d films have a number. Table: %s" % (sure, len(rows), table))
+    print("Check every picture, fill the empty columns (date, soil, anchor, ...), then copy the table into testkit/data.")
+    return rows
+
+
 if __name__ == "__main__":
     a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    a.add_argument("film"); a.add_argument("--out"); a.add_argument("--unit", choices=["kg", "lb"]); a.add_argument("--corrections"); a.add_argument("--corners"); a.add_argument("--mark", action="store_true")
+    a.add_argument("film", help="one film, or a folder of films"); a.add_argument("--out"); a.add_argument("--unit", choices=["kg", "lb"]); a.add_argument("--corrections"); a.add_argument("--corners"); a.add_argument("--mark", action="store_true")
     o = a.parse_args()
     if o.mark:
         p = os.path.splitext(o.film)[0] + "_mark.html"; open(p, "w").write(mark_page(o.film)); print("open " + p)
+    elif os.path.isdir(o.film):
+        folder(o.film, o.unit)
     else:
         run(o.film, o.out, o.unit, json.load(open(o.corrections)) if o.corrections else None, [float(x) for x in o.corners.split(",")] if o.corners else None)

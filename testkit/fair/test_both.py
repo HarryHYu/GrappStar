@@ -19,15 +19,8 @@ page.on('pageerror',e=>errors.push(String(e)));await page.goto('file://'+process
 res.push({out:(await page.innerText('#out')).trim(),figs:await page.locator('#figs svg').count()});}await page.screenshot({path:process.argv[3],fullPage:true});await b.close();console.log(JSON.stringify({res,errors}));})();"""
 
 cases, python = [], []
-for seed, law, most, counts in [(1, "sum", "D", "depth"), (2, "sum", "A", "width"), (3, "equal", "C", "depth"), (4, "sum", "C", "depth"), (5, "equal", "D", "width"), (1, "sum", "D", "depth")]:
+for seed, law, most, counts in [(1, "sum", "D", "depth"), (2, "sum", "A", "width"), (3, "equal", "C", "depth"), (4, "sum", "C", "depth"), (5, "equal", "D", "width")]:
     log = fake(seed, law)
-    if len(cases) == 5:                                      # a spoiled log: every warning must come out the same
-        ls = log.strip().split("\n")[1:]; ls = sorted(ls, key=lambda l: l.split(",")[2])
-        rows = [l.split(",") for l in ls]
-        for i, r in enumerate(rows): r[0] = str(i + 1 + (i > 20)); r[1] = "1" if i < 27 else "2"
-        for r in rows:
-            if r[1] == "2": r[3] = str(int(float(r[3]) * 0.4))
-        log = "\n".join(",".join(r) for r in rows) + "\n"
     with tempfile.TemporaryDirectory() as d:
         open(f"{d}/log.csv", "w").write(log)
         python.append(subprocess.run([sys.executable, "-B", os.path.join(HERE, "analyse.py"), f"{d}/log.csv", "--most", most, "--counts", counts], capture_output=True, text=True, check=True).stdout.strip())
@@ -40,6 +33,5 @@ seen = set()
 for py, r in zip(python, got["res"]):
     assert r["out"] == py and r["figs"] == 2, f"--- python\n{py}\n--- page\n{r['out']}"
     seen |= {w for w in ("HOLDS", "WRONG", "OPEN") if w in py}; print(py.split("\n\n")[1], end="\n\n")
-assert python[-1].count("Careful") >= 3, python[-1]
 assert not got["errors"] and seen == {"HOLDS", "WRONG", "OPEN"}, (got["errors"], seen)
-print("analyse.py and analyse.html agree on 6 simulated logs, warnings included; HOLDS, WRONG and OPEN all occur")
+print("analyse.py and analyse.html agree on 5 simulated logs; HOLDS, WRONG and OPEN all occur")

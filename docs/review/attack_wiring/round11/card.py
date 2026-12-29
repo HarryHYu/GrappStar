@@ -36,10 +36,10 @@ t(17, by0 + 20.6, "WIDE socket (charging)", 8.5, "B"); t(75, by0 + 20.6, "NARROW
 c.setLineWidth(.6); px, py = 139, by0 + 6.8
 c.setFillGray(.93); c.rect(px * mm, (py - 5) * mm, 17 * mm, 10 * mm, fill=1); c.rect((px + 17) * mm, (py - 1.7) * mm, 1.2 * mm, 3.4 * mm, fill=1); c.rect((px + 21) * mm, (py - 5) * mm, 17 * mm, 10 * mm, fill=1); c.rect((px + 38) * mm, (py - 1.7) * mm, 1.2 * mm, 3.4 * mm, fill=1); c.setFillGray(0)
 t(px + 8.5, py - 1, "cell 1", 8, "A", "c"); t(px + 29.5, py - 1, "cell 2", 8, "A", "c"); t(134.5, by0 + 20.6, "The two cells, buttons to the TAIL", 8.5, "B"); t(px - 3, py + 7.5, "nose", 8, "A", "c"); t(px + 43, py + 7.5, "tail", 8, "A", "c"); t(px - 1.4, py - 1, "-", 11, "B", "r"); t(px + 41, py - 1, "+", 11, "B")
-t(14, by0 - 6.6, "Both sockets seen from behind, dart on its belly: pin 1 is the lowest. Always one probe after the other.", 8)
+t(14, by0 - 6.6, "Hold both real sockets side by side, slots facing you: write down where pin 1 is on each (D6). Go by that mark, not height.", 8)
 # ---- the list
 ROWS = [
- ("A", "Upper and lower deck on the table, all wires on, nothing else connected. BEFORE the big battery feeds them (step D11).", None),
+ ("A", "Upper and lower deck on the table, all wires on, nothing else connected. BEFORE the big battery feeds them (step D11). Only 8 needs it: take 8 in 4.8 part A.", None),
  (1, "beep", "IN+", "VIN (1), then VIN (2)", "BEEP, both", "board turned round; wire 9, 10 or 11"),
  (2, "beep", "IN+", "IN-", "no beep", "plus and minus joined"),
  (3, "beep", "IN-", "square pad GND (2)", "BEEP", "a ground wire is missing"),
@@ -51,7 +51,7 @@ ROWS = [
  ("B", "The frame, NO cell in it, ON plug out. BEFORE the cells go in (step D12). Only the NEW body (slot in the tail cover): the plastic test body never gets cells.", None),
  (9, "beep", "wide 1, 2, 3", "spring, strip, plate", "each its own", "1 spring, 2 strip, 3 plate. Other pairs: no beep"),
  (10, "volts", "cell's button", "cell's flat end", "3.7 to 4.2", "same within 0.05; tape ring first, on wood"),
- ("C", "Cells in, last joints done, ON plug still out. BEFORE the ON plug goes in (step D15). Volts only.", None),
+ ("C", "Cells in, last joints done, ON plug still out. BEFORE the ON plug goes in (step D15). Volts only, one probe after the other.", None),
  (11, "volts", "wide 2; then wide 3", "wide 1; then wide 2", "3.7 to 4.2 each", "minus or 0: that cell is the wrong way round"),
  (12, "volts", "narrow 1; then 2", "IN-", "7.4 to 8.4; then 0", "first 0: board asleep. Second not 0: stop"),
 ]

@@ -285,8 +285,8 @@ def test_sheet_numbers_on_today_and_the_covers():
     c = {s["folder"][0]: " ".join([s["goal"], s["not_yet"], s.get("more", ""), *s["when"]]) for s in MS.SETS}
     top = {f[0]: f[3] for s in MS.SETS for f in s["files"] if len(f) > 3}
     card, bat, emer = n("1", "Small_tests_card_read_before_you_pull"), n("4", "Battery_card"), n("4", "Emergency_card")
-    says = [(t, [f"First read sheet {card}, the safety card, and sign sheet {n('1', 'Sign_this_before_the_drill_test')}.", f"Sheets {n('1', 'Does_one_drill_bite')} and {n('1', 'Pull_it_before_you_take_it_out')}.", f"(sheet {n('1', 'Print_this_first')})", f"sheet {n('1', 'Small_screw_for_a_free_hour')}, is for a free hour",
-                 f"For an adult today: sheet {n('1', 'For_a_parent')}.", "The launcher waits: " + MS.where("3"), "Your plan: " + MS.where("2")]),
+    says = [(t, [f"First read 0{card}_Small_tests_card (safety) and sign Drill_test page 3.", f"Form: 0{n('1', 'Does_one_drill_bite')}_Does_one_drill_bite.", "(its list: 00_READ_THIS_FIRST)", "sheet Small_screw, is for a free hour",
+                 f"For an adult today: 0{n('1', 'For_a_parent')}_For_a_parent.", "The launcher waits: " + MS.where("3"), "Your plan: " + MS.where("2")]),
             (c["1"], [f"Today: sheets {card}, {n('1', 'Does_one_drill_bite')} and {n('1', 'Photos_of_the_wiper_motor')}.", f"sheet {n('1', 'For_a_parent')}. Sheet {n('1', 'For_an_adult_letter_to_the_police')}, the letter: first ask a lawyer"]),
             (c["2"], [MS.where("Does_one_drill_bite"), "sheet 2, 3 or 4", "Page 5 of the thin folder", f"(sheet {n('2', 'Four_new_drill_ends')})", MS.where("Ten_drops_of_the_small_scoop"), MS.where("Small_tests_card_read_before_you_pull")]),
             (c["3"], [f"for the launcher (sheets {n('3', 'Start_the_launcher')} to {n('3', 'BOOK_1_the_rules')}): the police have said yes in writing", f"sheets {n('3', 'Start_the_launcher')} to {n('3', 'BOOK_1_the_rules')} alone", f"sheets {n('3', 'Sand_test_two_mornings')} and {n('3', 'Sand_days_step_by_step')}, with the safety card ({MS.where('Small_tests_card_read_before_you_pull')})"]),

@@ -206,12 +206,14 @@ without unsoldering them. You can do steps D1 to D4 at any time: they are done o
 
 #### 4.0 A. Plastic test body: the two small motors, without cells
 
+**Not before both competitions are handed in: no motor runs from a battery until then. The plastic dart never gets a battery cell inside.**
+
 You need the helper converter at 8.0 V (D3) and about 1.5 hours (a guess). Nothing of this goes to waste: the motors with their wires move to the new body.
 
 1. **Step D5** for the two small motors: tabs, wires, one second of running each. Four pieces of the thinnest wire (28 AWG): 39 red 110 mm, 40 black 125 mm, 41 red 175 mm, 42 black 185 mm.
 2. Both motors into the body (run sheet steps 4.3 and 4.4; 4.3 also shortens the leg motor's shaft). A pen dot on the end of each shaft, so that you see it turn. Their four wires come out at the front on the right. **Nothing on the motor shafts:** no arms, no leg, no round shafts. The one exception is the sheet `docs/build/one_motor/ONE_MOTOR.pdf`: there the leg alone lifts the plastic dart, fed by a cable, no cell.
 3. A finger on top of the motor that lowers the drills: nothing holds it down yet.
-4. Which way do they turn? Helper converter, big battery out. Red clip on the motor's RED wire, black clip on its BLACK wire. Battery in for **one second**, battery out.
+4. Which way do they turn? Set up as on the sheet MOTOR_LEAD: 10 A fuse, glasses, motor taped down, an adult in the room. Helper converter, big battery out. Red clip on the motor's RED wire, black clip on its BLACK wire. Battery in for **one second**, battery out.
    Look from the dart's LEFT side (nose to your right):
    - wires 39 and 40: the shaft turns **anticlockwise**
    - wires 41 and 42: the shaft turns **clockwise**
@@ -468,6 +470,22 @@ every joint, and the USB plug goes straight into the XIAO.
 
 Each step starts POWER OFF (section 2 rule 1). "Check" lines must all pass before the next step.
 
+**Eight mistakes that somebody who never soldered is likely to make.** Iron in one hand, solder in the other: the board and the wire must hold still by
+themselves (helping hands or tape). All checks are on the meter, the first seven with the ON plug out. The values come from the circuit, nothing was measured.
+
+| Mistake | Put the probes | Right | Wrong | Else it breaks |
+|---|---|---|---|---|
+| Solder joins two neighbour pads | beep: each pad and the one next to it | silent (GND to 3V3 may chirp) | steady beep, about 0 ohm | wrong motor runs; 5V to GND: the converter is shorted |
+| A joint that does not hold | beep: the pad and the far end of its wire | steady beep | silent, or beeps only when pressed | that motor or sensor is dead |
+| Driver pads counted from the wrong end or row | beep: XIAO D0 and the pad named AIN1 (the map in D8) | beeps | silent there, beeps on another pad | the wrong motor moves |
+| The 3V3 wire on VIN or VMM instead of SLP | beep: XIAO 3V3 and each driver's VIN and VMM | silent | beeps | 8 V on 3.3 V: small computer and sensors die |
+| Converter pads taken by their place, not their print | beep: XIAO GND and the pads printed OUT- and OUT+ | OUT- beeps, OUT+ does not | the other way round | 5 V reversed: small computer and video sender die |
+| Diode turned round | diode test: red on OUT+, black on XIAO 5V | 0.15 to 0.45 V | OL | nothing powers up; a diode bridged reads 0 and USB pushes into the converter |
+| Wires 8 and 12 crossed at the last joints | beep: ON socket pin 2 and IN+, then IN- (the check in D13) | IN+ beeps, IN- does not | the other way round | the battery the wrong way round on every board: they burn |
+| A cell turned round (volts, cells in) | charge socket: pin 2 to pin 1, pin 3 to pin 2 (D12) | 3.7 to 4.2 V each | minus or 0 | the spring shorts the cell |
+
+The meter can not see these, so look twice: INA219 VIN+ and VIN- swapped (to the meter the big resistor is a wire), the capacitor turned round, a motor's two wires swapped.
+
 **D1. POWER OFF. Parts check and prep (no soldering to each other yet).**
 - Meter each board on beep: the INA219 VIN+ to VIN- reads almost 0 ohm (that is the shunt, correct); every other pair
   of power pads must not beep steadily: DRV8833 VM to GND, MP1584 IN+ to IN-, MP1584 OUT+ to OUT-, BMS P+ to P-.
@@ -505,7 +523,7 @@ unplug the LiPo and take its input leads off lead #1 (the dart buck gets its inp
   ground for the motors from OUT-. If they do not beep on your board, solder wire 13 to **IN-** instead (same pad as 12), cut
   it 100 mm long and lay it back along the MP1584's left edge.
 
-**D5. POWER OFF. Motor leads and a one-second motor test.**
+**D5. POWER OFF. Motor leads and a one-second motor test.** The test of point 4 only when both competitions are handed in: no motor runs from a battery until then.
 1. All four motors, before any old wire comes off: **a pen dot on the tab of the old RED wire**. Nothing is printed on the motors, and red in the list means this tab.
 2. The two right-angle N20s (deploy, leg): melt the old solder and wires off, cut each of the two metal tabs to about 2 mm
    and bend it flat against the motor's back, pointing OUTWARD, away from the little round bump in the middle. Solder a
@@ -530,7 +548,7 @@ nothing in the frame is live while you solder. A pad that takes two wires gets b
    it in its place. Black frame: meter on the highest ohms, probes 10 mm apart on a scratched spot: `OL`. A number: Kapton under spring and plate.
 2. Charge socket (3 pins, right): BMS B- to pin 1 (4, black), BM to pin 2 (5, white), B+ to pin 3 (6, red). Lead the wires
    through the window in the rear wall and on **out through the socket's own square hole at the tail**, then solder the socket on out there and let it hang. Pin 1 is the pin marked with the small
-   triangle or "1" on the housing: write down which end it is.
+   triangle or "1" on the housing. **Look before you solder:** hold each socket as it will sit (pins forward, the two slots toward the middle, dart on its belly) and see whether its pin 1 is at the top or at the bottom. It need not be the same on both. Write both down: the card BEFORE_THE_FIRST_BATTERY goes by these marks, not by height.
 3. Power loop socket (2 pins, left), the same way, out through its square hole: BMS P+ to pin 1 (7, red 22 AWG). Pin 2 gets wire 8 (red 22 AWG), which goes round
    behind the rear wall to the RIGHT and forward beside the cells.
 4. 12 (black 22 AWG) on BMS **P-**. The free ends of 8 and 12 go up over the front wall and wait there. A bit of tape over
@@ -577,6 +595,8 @@ solder from above. No wire longer than the list says: every spare loop has to fi
 2. 23: to DRV#1 **SLP** (the pad you found in D1; never VIN or VMM), together with 24, which goes on to DRV#2 SLP. Both are fitted.
 3. 33 to 36: D0, D1, D2, D3 to DRV#1 AIN1, AIN2, BIN1, BIN2 (purple, grey, purple, grey).
 4. 37, 38: D8, D9 to DRV#2 AIN1, AIN2 only. No bridge to BIN1 / BIN2. DRV#2 BIN1, BIN2, BOUT1, BOUT2 stay empty.
+- **Check (beep), the map,** before anything else: one probe stays on the XIAO pin, the other on the driver pad by its NAME. D0 to AIN1, D1 to AIN2, D2 to BIN1,
+  D3 to BIN2 (all DRV#1), D8 to AIN1, D9 to AIN2 (DRV#2). Each beeps at its own pad and at none of the other names.
 - Check (beep): 3V3 beeps to both SLP pads. SLP does NOT beep to VIN on either board. D0 to D1, D1 to D2, D2 to D3, D4 to D5,
   D8 to D9: none beep. DRV#2 AIN1 to BIN1 and AIN2 to BIN2: none beep. XIAO D6 and D7 beep to nothing. 3V3 to GND: no
   steady beep.
@@ -591,6 +611,7 @@ solder from above. No wire longer than the list says: every spare loop has to fi
    the square ones: one for the wire in, the other for the wire on). If IN- and OUT- did not beep in D4, 13 goes to IN-.
 3. MP1584 **OUT+**: 15 and 18 together. 15 goes to the Schottky anode (the end WITHOUT the stripe). 16: Schottky cathode
    (stripe) to XIAO **5V**, short: the diode sits at the XIAO. Heat shrink over the diode and both joints.
+- **Check (beep), before you go on:** XIAO GND beeps to the pad PRINTED **OUT-** and not to OUT+ (one short chirp is the capacitor).
 - Check (diode test): red probe on MP1584 OUT+, black on XIAO 5V: 0.15 to 0.45 V. Probes swapped: a much higher
   reading or `OL` (in the circuit the other boards can give some reading; the loose-diode test in D1 is the real one).
 
@@ -613,13 +634,13 @@ Every line passes, or you do not go on. Look over every joint with the magnifier
 **Then ask the wires themselves, on USB only:** `firmware/dart/harness_check/HARNESS_CHECK.pdf`. A small program tests the signal wires, the sensors' wires and the grounds, and names the wire that is
 missing, swapped or touching another one. It cannot see everything, the back of its sheet has the meter list for the rest. No LOOK HERE, all ticks: go on. Afterwards load the dart's program again (4.7).
 
-**D11. First power of the two decks alone, on the bench supply.** First measurements 1 to 8 of the card `BEFORE_THE_FIRST_BATTERY.pdf`, all ticked. Then section 4.8, part A, still in the racks. A mistake is easy to
+**D11. First power of the two decks alone, on the bench supply.** First measurements 1 to 7 of the card `BEFORE_THE_FIRST_BATTERY.pdf`, with no battery, all ticked. Then section 4.8, part A, still in the racks: measurement 8 is taken there, with steps 2 to 4. A mistake is easy to
 mend here, and only here you reach the video sender's button. Then LiPo out, clips off, and slide the racks off at the front end.
 
 **D12. Loop plug OUT, USB out, LiPo away. Now the cells, the two soft clamps and the voltage checks** (run sheet steps 4.7 and 4.8). (**Plastic test body: never. NEW BODY: with step N12, section 4.12.**) Only now: both decks are wired, metered
 and were powered once.
-1. First the beep check of D6 once more, still without cells: spring to charge pin 1, strip to pin 2, rear plate to pin 3, and no beep between the three pins.
-   Then each cell in your hand, volts: these are measurements 9 and 10 of the card `BEFORE_THE_FIRST_BATTERY.pdf`.
+1. First the beep check of D6 once more, still without cells (measurement 9 of the card `BEFORE_THE_FIRST_BATTERY.pdf`): spring to charge pin 1, strip to pin 2, rear plate to pin 3, and no beep between the three pins.
+   Then each cell in your hand, volts (measurement 10).
 2. **A ring of Kapton round the button of each cell**, over the whole rim, only the button free. The rim is minus, and the strip and the rear plate reach across it. Two layers.
    Rings to cut out in their true size, and what to take without Kapton: `docs/review/attack_wiring/plug_key/FIX_SHEET.pdf`, page 1.
 3. Tape over the bare ends of 8 and 12. The cap is on the 3-pin socket. The shorting plug is OUT. Push wires 3, 4, 6 and 8 out to the walls, so that the bay is open from above.
@@ -639,6 +660,7 @@ named below. **A piece of card over the cells while you solder and cut; shake th
 the right. **One layer of Kapton over wires 3, 4 and 6 on the cells**, and a finger along the lower deck's underside: no sharp point.
 Both decks slide in from the tail together (run sheet step 4.9), never by force. Then charge pin 3 to pin 1 once more: the volts of D12, cells cold, cap back on. Then, on top of deck 2 (step 4.10; which way each wire lies: 4.4):
 1. 8 to MP1584 **IN+** (same pad as 9). 12 to MP1584 **IN-**.
+   **Check (beep) now, before anything lies on top,** ON plug out: ON socket **pin 2** (not pin 1, that one is live) beeps to IN+ and not to IN-.
 2. Deploy motor: 39 (red) to DRV#1 AOUT1, 40 (black) to AOUT2, back along the MP1584's RIGHT edge.
 3. Leg motor: 41 (red) to DRV#1 BOUT1, 42 (black) to BOUT2: across in front of deck 2, back along the MP1584's LEFT edge, then across
    between the two boards.
@@ -892,6 +914,8 @@ the charge socket. First throws: the soft dummy in the camera's place, not the c
 
 ## 5. Base station
 
+**Not before both competitions are handed in: no motor runs from a battery until then.**
+
 ### 5.0 What it is and in which order
 
 One motor, one motor driver board, one computer board, a small hole board (three of the six resistors and a capacitor sit on it), and three printed
@@ -1059,7 +1083,7 @@ goes; touch the GPIO40 wire to GND: `I` comes. Put them back. Unplug USB.
 **B11. First power-on.** Section 5.8.
 
 **B12. Bench test with the bare motor.** `firmware/base/BENCH_TEST.md` Part 1, twelve steps. **One hand on the yellow plug:** the program does not notice when the Mac goes
-silent, and closing the Serial Monitor does not stop the motor. Pulling the USB cable does.
+silent, and closing the Serial Monitor does not stop the motor. Stop it with the yellow plug of lead #2, never by pulling another cable.
 
 **B13. Into the base** (`base/stages/5_all_together`, page "Electronics"). POWER OFF. ESP32 into its place in the box, sockets to the
 outside, the small bar over its end; motor driver on its two pins, 2 screws; hole board into its two grooves; the fuse with a cable tie.

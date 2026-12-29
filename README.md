@@ -17,16 +17,18 @@ The moving pictures are made by computer. In real life nothing has been thrown, 
 
 | | Today |
 |---|---|
-| **Exists** | A plastic test print of the dart, not put together. Motors on a breadboard, bare circuit boards on a table. Drawings, programs and simulations. The launcher is only drawn. |
-| **Only calculated** | Dart 160 mm, 255 g. Launcher about 6 kg. Throw about 1.7, 3.5 or 4.8 m with 1, 2 or 3 springs. On smooth ground the dart turns upright after 1409 of 1410 landings (simulated). Hold about 38 N in settled, moist soil, **only with the drills all the way in** (0 or 1 of 100 places). |
+| **Exists** | Two darts printed in plastic: the parts of one tried for fit, the other not put together; neither has flown or drilled. Motors on a breadboard, bare circuit boards on a table. Drawings, programs and simulations. The launcher is only drawn. |
+| **Only calculated** | Dart 160 mm, 255 g. Launcher about 6 kg empty, about 6.6 kg with battery and dart. Throw about 1.7, 3.5 or 4.8 m with 1, 2 or 3 springs. On smooth ground the dart turns upright after 1409 of 1410 landings (simulated). Hold about 38 N in settled, moist soil, **only with the drills all the way in** (rare: 0 to about 16 of 100 places; past the first 2 cm: hardly ever to nearly always, by how hard the top 5 cm are). |
 | **Comes next** | Small soil trials by hand: can a drill get in at all? Put the plastic dart together and weigh it. Weigh the springs and the motor, the two biggest guesses. |
 
-**Our own sums say that this machine cannot free a small rover from sand.** It is a test bench for the idea. All numbers, and where each comes from: [docs/NUMBERS.md](docs/NUMBERS.md). The idea is not new: a university team built a spring-thrown anchor and [measured](https://doi.org/10.1109/ICRA55743.2025.11128100) 75 N in dry beach sand.
+**Changed 29 December:** a newer sum says a light anchor, not built, could get about 14 to 17 more of 100 stuck 5 to 10 kg rovers out of dry sand.
+Calculated from guesses. **Our own sums say that this machine cannot free a small rover from sand.** It is a test bench for the idea. All numbers, and where each comes from: [docs/NUMBERS.md](docs/NUMBERS.md). The idea is not new: a university team built a spring-thrown anchor. Dragged 60 cm to bury it, [it held](https://doi.org/10.1109/ICRA55743.2025.11128100) 75 N in dry beach sand.
 
 ## You want ... open ...
 
 | You want | Open |
 |---|---|
+| something to test today, no machine needed | [the test kit](testkit/README.md) |
 | the whole story, with sums and mistakes | [the report](docs/report/GrappStar_Report.md), or [the short one](docs/report/short/SHORT_REPORT.md) |
 | more pictures, films and details | [the long front page](docs/README_long.md), [a 15 MB film](docs/media/film/cut60.mp4) |
 | the dart | [kedge](kedge) |

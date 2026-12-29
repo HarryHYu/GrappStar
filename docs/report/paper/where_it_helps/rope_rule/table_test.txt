@@ -1,0 +1,19 @@
+SIMULATED, NOT TESTED. Pull in grams at which the rear wheels lift. String at 3, 6, 12 cm
+by hand, over the touching point of a round pencil:    733    330    157
+by hand, as if the pencil were a square strip 7 mm:    794    345    162
+by hand, over the table (no strip):                    500    250    125
+
+wheels taped, stiff mast                737 tips       336 tips       161 tips   
+string 5 degrees down                   782 tips       346 tips       163 tips   
+string 5 degrees up                     703 tips       330 tips       160 tips   
+mast foot soft, 0.5 N m/rad             737 tips      5 deg    341 tips     13 deg    166 tips     17 deg
+mast foot very soft, 0.15 N m/rad       742 tips     16 deg    395 tips     40 deg    234 tips     52 deg
+slippery table and pencil, 0.2          737 tips       336 tips       152 tips   
+rough table and pencil, 0.8             738 tips       336 tips       163 tips   
+tape lets the pencil go at 3 N          229 PENCIL     222 PENCIL     133 tips   
+wheels NOT taped                        326 CLIMBS     318 tips       144 tips   
+balance point 5 mm further back         796 tips       363 tips       175 tips   
+balance point 5 mm further front        678 tips       309 tips       147 tips   
+car 330 g                               811 tips       369 tips       177 tips   
+
+A CAREFUL TEST, all small errors at once, 90 of 100 readings lie between: 668 and 814 (forecast 733: -9 to +11 %),  311 and 352 (forecast 330: -6 to +7 %),  146 and 169 (forecast 157: -7 to +7 %)

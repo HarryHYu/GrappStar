@@ -292,12 +292,6 @@ def plates():
         settings(f, layer=.28 if "draft" in name else .2, walls=3 if rover_only else 2, infill=20 if rover_only else 100, brim=0 if "draft" in name else 3)
         if "draft" in name: lighter(f, [n for n in names if not n.startswith("anchor")])
         print(name, "size", [round(float(v), 1) for v in sc.extents])
-    sys.path.insert(0, os.path.join(HERE, "..", "..", "docs", "next_version", "faster_print")); from settings_inside import add      # last: every setting inside the files
-    for name in PLATES:
-        f = os.path.join(HERE, f"{name}.3mf")
-        if name != "plate_draft_all": add(f, layer=.2, walls=2, infill=15, brim=3); continue
-        add(f, layer=.28, walls=2, infill=5, brim=0, top_shell_layers="3", bottom_shell_layers="3", line_width="0.55", outer_wall_line_width="0.5",
-            inner_wall_line_width="0.55", sparse_infill_line_width="0.6", internal_solid_infill_line_width="0.55", top_surface_line_width="0.5")
 
 def dump(path):
     out = {}

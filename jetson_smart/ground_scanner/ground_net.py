@@ -1,5 +1,5 @@
-"""The learned judge, second version. For every square: texture numbers from inside the project's small detector (models/yolox_nano.onnx, looked at
-from above at 64 points a square, so grain stays visible) plus colour and roughness numbers (tiny_net.features), then a very small network (numpy).
+"""The learned judge, second version. For every square: texture numbers from the beginning of the project's small detector (ground_features.onnx,
+cut out of models/yolox_nano.onnx by make_feature_model.py; looked at from above at 64 points a square, so grain stays visible) plus colour and roughness numbers (tiny_net.features), then a very small network (numpy).
 It says SOFT only when it is very sure. Taught by train_ground.py."""
 import os
 
@@ -10,16 +10,16 @@ import tiny_net
 
 PX = 64                                     # points per square that it wants to see
 HERE = os.path.dirname(os.path.abspath(__file__))
-YOLOX = os.path.join(HERE, "..", "models", "yolox_nano.onnx")
+CUT = os.path.join(HERE, "ground_features.onnx")
 MODEL = os.path.join(HERE, "ground_net.npz")
-LAYERS = (("onnx_node!Concat_66", 4), ("onnx_node!Concat_112", 8))     # name, how much smaller than the picture
+SMALLER = (4, 8)                            # its two outputs are this much smaller than the picture
 _cnn, _model = None, None
 
 
 def cnn():
     global _cnn
     if _cnn is None:
-        _cnn = cv2.dnn.readNetFromONNX(YOLOX)
+        _cnn = cv2.dnn.readNetFromONNX(CUT)
     return _cnn
 
 
@@ -27,11 +27,11 @@ def cell_features(view, cells):
     """view: picture from above, sides are multiples of 32; cells: [(row, col)] of PX x PX squares -> one row of numbers each"""
     net = cnn()
     net.setInput(view.transpose(2, 0, 1)[None].astype(np.float32))
-    maps = net.forward([n for n, _ in LAYERS])
+    maps = net.forward(net.getUnconnectedOutLayersNames())        # normal outputs: OpenCV 4 and 5 both give them
     out = []
     for r, c in cells:
         f = []
-        for m, (_, s) in zip(maps, LAYERS):
+        for m, s in zip(maps, SMALLER):
             a = m[0, :, r * PX // s:(r + 1) * PX // s, c * PX // s:(c + 1) * PX // s].reshape(m.shape[1], -1)
             f += [a.mean(1), a.std(1)]
         f.append(tiny_net.features(cv2.resize(view[r * PX:(r + 1) * PX, c * PX:(c + 1) * PX], (32, 32), interpolation=cv2.INTER_AREA)))

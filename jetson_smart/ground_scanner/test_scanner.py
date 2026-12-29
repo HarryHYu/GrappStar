@@ -250,3 +250,17 @@ def test_the_second_judge_runs_and_sees_finer_squares():
     s = scanner.Scanner(Camera(), os.path.join(os.path.dirname(os.path.abspath(__file__)), "ground_net.py"))
     s(plain(EARTH))
     assert set(s.labels.ravel().tolist()) <= set(NAMES)
+
+
+def test_a_judge_that_cannot_run_falls_back_and_says_so(tmp_path):
+    bad = tmp_path / "bad.py"
+    bad.write_text("def classify(squares):\n    raise RuntimeError('layer not found')\n")
+    s = scanner.Scanner(Camera(), str(bad))
+    assert "cannot run" in s.warning and "start judge" in s.warning
+    s(plain(EARTH))
+    assert s.labels is not None
+
+
+def test_no_judge_needs_cv2_ml(monkeypatch):
+    monkeypatch.delattr(cv2, "ml", raising=False)
+    assert scanner.get_judge(scanner.NET)[2] == ""

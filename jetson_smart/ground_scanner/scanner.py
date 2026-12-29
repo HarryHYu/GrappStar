@@ -24,7 +24,7 @@ except ImportError as e:
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 from draw import screen                                   # noqa: E402
-from ground import CELL_PX, Camera, ROWS                           # noqa: E402
+from ground import CELL_PX, COLS, Camera, ROWS                           # noqa: E402
 from judge import UNKNOWN, Steady, best_spot, judge, load_network  # noqa: E402
 
 NAME = "ground scanner (q = quit)"
@@ -233,13 +233,31 @@ def hide(labels, camera, boxes, w, h):
     return labels
 
 
+def get_judge(wanted):
+    """-> (judge, how often it looks, one line if the wanted one cannot run). Falls back: wanted -> start judge -> rules"""
+    problem = ""
+    for path in dict.fromkeys([wanted, NET] if wanted else [None]):
+        if path is None:
+            break
+        try:
+            net = load_network(path)
+            px = net.px                                       # one trial on a plain picture: does it really run here?
+            trial = np.random.default_rng(0).integers(60, 120, (ROWS * px, COLS * px, 3), np.uint8)
+            net(trial, np.full(trial.shape[:2], 255, np.uint8), [100.0] * ROWS)
+            return net, 3, problem
+        except Exception as e:
+            print("%s cannot run here: %s" % (os.path.basename(path), str(e).strip().split("\n")[0][:150]))
+            problem = "%s cannot run here, using %s" % (os.path.basename(path), "the start judge" if path != NET else "the rules")
+    return judge, 1, problem
+
+
 class Scanner:
     """one picture in, one finished screen out"""
     def __init__(self, camera, network=None, people=None):
         self.camera, self.people = camera, people
-        self.every, self.n = (3 if network else 1), 0       # the learned judge is slower: it looks at every 3rd picture
-        self.steady = Steady(3 if network else 5)
-        self.judge = load_network(network) if network else judge
+        self.judge, self.every, self.warning = get_judge(network)
+        self.n = 0                                          # the learned judge is slower: it looks at every 3rd picture
+        self.steady = Steady(3 if self.every > 1 else 5)
         self.labels, self.spot = None, None
 
     def __call__(self, frame, note="", show_horizon=False):
@@ -281,7 +299,7 @@ def which_judge(a):
         return a.net
     if a.fine:
         return os.path.join(HERE, "ground_net.py")          # second learned judge: finer squares, slower (README)
-    if a.rules or not hasattr(cv2, "ml") or not os.path.exists(os.path.join(HERE, "tiny_forest.yml.gz")):
+    if a.rules:
         return None
     return NET
 
@@ -299,7 +317,7 @@ def check(a):
     cap, frame, n = got
     cap.release()
     s = Scanner(Camera.load(a.settings, height=a.height, tilt=a.tilt, hfov=a.hfov), which_judge(a), People(True))
-    print("judge    %s" % (os.path.basename(which_judge(a)) if which_judge(a) else "rules"))
+    print("judge    %s" % (s.warning or (os.path.basename(which_judge(a)) if which_judge(a) else "rules")))
     t = time.perf_counter()
     for _ in range(20):
         s(frame.copy())
@@ -340,6 +358,8 @@ def main(argv=None):
         cv2.setWindowProperty(NAME, cv2.WND_PROP_FULLSCREEN, cv2.WINDOW_FULLSCREEN)
     film, set_until, message, message_until = None, 0.0, "", 0.0
     seen_window = False
+    if scanner.warning:
+        message, message_until = scanner.warning, time.monotonic() + 12
     try:
         while True:
             frame = source.read()

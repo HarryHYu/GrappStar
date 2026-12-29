@@ -138,10 +138,10 @@ seen from above goes in, a list of numbers comes out (0 do not know, 1 soft, 2 g
 |---|---|
 | `scanner.py` | camera, keys, recording |
 | `ground.py` | where the ground is in the picture (the perspective) |
-| `tiny_net.py`, `tiny_forest.yml.gz` | the small learned judge (a forest of decision trees, OpenCV only) |
+| `tiny_net.py`, `tiny_forest.npz`, `forest.py` | the small learned judge (a forest of decision trees; OpenCV 4 or 5) |
 | `train_tiny.py`, `real_test.py` | teaching it and counting on real photos |
-| `make_demo.py` | the ten second demo film |
-| `ground_net.py`, `ground_net.npz`, `train_ground.py` | the second judge (`--fine`) |
+| `make_demo.py` | makes a ten second demo film from test photos (the film is not in here: its photographers are not named yet) |
+| `ground_net.py`, `ground_net.npz`, `ground_features.onnx`, `make_feature_model.py`, `train_ground.py` | the second judge (`--fine`) |
 | `squares.py`, `count_ground.py`, `fetch_sets.sh`, `SOURCES.md` | the labelled photo sets and the counting |
 | `judge.py` | colour and outline rules, the best spot |
 | `draw.py` | squares, circle, words |

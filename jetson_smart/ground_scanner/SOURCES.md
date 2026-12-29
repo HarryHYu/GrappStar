@@ -13,3 +13,6 @@
 
 Looked at and not used: AI4Mars (CC0, sand and soil on Mars, but black and white: our judge looks at colour too);
 INSA soil images and UNISA off-road (CC BY 4.0, what their labels mean was not checked); Moon sets (grey, no soil kinds).
+
+The start judge `tiny_forest.npz` was taught on COCO train2017 photos with COCO-Stuff labels (CC BY 4.0).
+`ground_features.onnx` is the beginning of YOLOX-nano (Apache 2.0, `../models/README.md`).

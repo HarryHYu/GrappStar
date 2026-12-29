@@ -14,4 +14,4 @@ Picked as examples, they are not a test. Because some are BY-SA, `demo.mp4` is s
 open each link's photo page on Flickr and add the names here, or film your own ground instead (better).
 
 The squares of the other test photos and the training photos (same source, same licences) are not kept in this project.
-The model `tiny_forest.yml.gz` was taught on COCO train2017 photos with COCO-Stuff labels (CC BY 4.0).
+The model `tiny_forest.npz` was taught on COCO train2017 photos with COCO-Stuff labels (CC BY 4.0).

@@ -11,3 +11,15 @@
 shade, and what colour was wrong. A stone shown green matters most.
 
 It is a computer guess, not a measurement. It moves nothing.
+
+## Tonight in your room, without any sand
+
+Camera half a metre up, looking down at the floor. **What it should show was only tried on drawn pictures.** Film it anyway.
+
+| lay down | start with | what the screen should show |
+|---|---|---|
+| a towel, brown or beige, spread flat; then put 3 dark things on it (a shoe, a book) | `... start.py scan --rules` | green squares and a circle; red where the things lie, the circle keeps away. It is fooled: a towel is not soil |
+| a doormat | first without, then with `--rules` | without: mostly grey, no circle. With `--rules`: green, some red at rough places |
+| a tray or baking sheet with salt | `... start.py scan` | grey, maybe some red at the rim, no circle: it does not know salt. A stone in the salt may turn red |
+
+`...` means `python3 ~/GrappStar/jetson_smart/`. A blue or white cloth stays grey, a green one turns yellow ("grass").

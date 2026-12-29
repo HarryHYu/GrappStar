@@ -227,7 +227,7 @@ def take(t0, S=None):
     c_ = bpy.context.scene.cycles; c_.denoising_prefilter = "FAST"; c_.denoising_quality = "BALANCED"; c_.adaptive_min_samples = 4; c_.adaptive_threshold = 0.1          # half the time in full HD, no difference to be seen
     # ---- what dances with the song (party.py)
     def half(q): b = [np.array([o.matrix_world @ Vector(c) for c in o.bound_box]) for o, *_ in q.items]; b = np.vstack(b); return float((b.max(0) - b.min(0)).max()) * BIG / 2
-    bpy.context.view_layer.update(); PT.ways(PD, 0.26, half); PT.ways(PL, 1.3, half); wheel = {o.name: (centre(o, P @ b), max(o.dimensions[0], o.dimensions[2]) / 2) for q in PL for o, b, P, *_ in q.items if o.name in PT.GEARS}
+    bpy.context.view_layer.update(); PT.ways(PD, 0.26, 0.085); PT.ways(PL, 0.9, 0.10); wheel = {o.name: (centre(o, P @ b), max(o.dimensions[0], o.dimensions[2]) / 2) for q in PL for o, b, P, *_ in q.items if o.name in PT.GEARS}
     ground = [o for o in [bpy.data.objects["moon"], *new, *bpy.data.objects["rocks"].children_recursive, *[o for o in bpy.data.objects if o.name.startswith("rk")], rv.body, *[o for o, _ in rv.wheels]] if o.type == "MESH"]; lamps = PT.Lamps(DO + LO, ground, size); sparks = PT.Sparks(size); waves = PT.Wave("wave", PT.BLUE, size)
     motes = [PT.Motes("mote_d", C1, V3(0.150, 0.120, 0.085), 0.222, 260, DROP - 2.6, at(23.9), size, 5), PT.Motes("mote_l", P_(-20, 20, -10), V3(0.70, 0.60, 0.36), 1.17, 420, at(23.9), at(46.6), size, 6)]
     # ---- dust: a ring round the rover, and a spurt under each wheel
@@ -241,15 +241,16 @@ def take(t0, S=None):
     def rover_at(t): return shake(t) @ root0
     hover = lambda t: 0.004 * math.sin(t * 1.1) * soft((FALL - 0.6 - t) / 1.0)
     def at_eye(t, p, k): return (Vector(camera_at(t)[:3]) - p) * (k * DN.leap(t))             # on every hit it jumps at the eye: a part of the way, so that it looks 5 per cent bigger for a moment
+    def eye_axes(t): q = V3(*camera_at(t)[3:6]) - V3(*camera_at(t)[:3]); q /= np.linalg.norm(q); x = np.cross(q, (0, 0, 1)); x /= np.linalg.norm(x); return x, np.cross(x, q), q      # right, up and away in the picture
     def L_at(t):
         k = kick(PL, t, 3.2); a = t - DART_IN
         if 0 < a < 0.6: k = k + V3(-0.83, 0, -0.56) * 4.5 * math.exp(-a / 0.085) * math.sin(a * 6.283 / 0.30)
         x = Matrix.Translation(Vector(OFF / 1000) + Vector((0, 0, hover(t))) + Vector(k) / 1000)
-        if B2 - 0.5 < t < FALL: g = min((FALL - t) / 0.25, 1.0); u, n = PT.nod(t, g * min(PT.wide(camera_at(t)), 1.3), 0.0120, 1.0 * g); c = Vector((-0.04, 0.02, 0.0)); x = Matrix.Translation(at_eye(t, Vector(OFF / 1000), 0.045 * min((FALL - t) / 0.25, 1.0))) @ x @ Matrix.Translation(u + c) @ n @ Matrix.Translation(-c)      # while it hangs in the air every beat makes it nod
+        if B2 - 0.5 < t < FALL: g = min((FALL - t) / 0.25, 1.0); wd = g * min(PT.wide(camera_at(t)), 2.2); n = PT.nod(t, wd, 0.0, 1.3 * g)[1]; v, y = PT.rattle(t, wd, eye_axes(t), 0.022, 0.006, 2.0 * g); c = Vector((-0.04, 0.02, 0.0)); x = Matrix.Translation(at_eye(t, Vector(OFF / 1000), 0.040 * g) + v + Vector((0, 0, (0.021 * DN.hop(t) if t > 0 else 0.0) * wd))) @ x @ Matrix.Translation(c) @ y @ n @ Matrix.Translation(-c)      # while it hangs in the air every beat throws it up and rattles it
         return machine_at(t) @ x
     def D_at(t):
         if t >= DART_IN: return L_at(t) @ Matrix.Translation(-Vector(OFF / 1000)) @ down
-        M_ = dart_pose(t, seat); u, n = PT.nod(t, min(PT.wide(camera_at(t)), 0.26)); return Matrix.Translation(u + at_eye(t, M_ @ MID, 0.055)) @ M_ @ Matrix.Translation(MID + Vector(kick(PD, t, 1.5)) / 1000) @ n @ Matrix.Translation(-MID)
+        M_ = dart_pose(t, seat); wd = min(PT.wide(camera_at(t)), 0.26); u, n = PT.nod(t, wd); v, y = PT.rattle(t, wd, eye_axes(t), 0.015, 0.006, 1.2); return Matrix.Translation(u + v + at_eye(t, M_ @ MID, 0.055)) @ Matrix.Translation(M_ @ MID) @ y @ Matrix.Translation(-(M_ @ MID)) @ M_ @ Matrix.Translation(MID + Vector(kick(PD, t, 1.5)) / 1000) @ n @ Matrix.Translation(-MID)
     def fr(i):
         t = t0 + i / FPS; h = 0.25 / FPS
         # joints first (they set the groups back), then the parts

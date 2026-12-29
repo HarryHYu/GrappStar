@@ -24,9 +24,9 @@ When you are done, give what you made to the person who showed you this page. A 
 - **You end with:** your text, the clip, and **three sentences from the report that you did not understand** (those are worth as much as the clip).
 
 ### You program: break the warning
-- **Open:** [stuck_alarm.py](../jetson_smart/stuck_alarm_kit/stuck_alarm.py), about 40 lines, and [its page](../jetson_smart/stuck_alarm_kit/README.md)
-- **Do:** it gets two numbers ten times a second (wheel speed, real speed) and warns when the rover digs itself in. Find three drives where it stays quiet and should shout, or shouts and should not. Reading it on a phone is enough.
-- **You end with:** for each drive, a few lines `t_s,wheel_mm_s,ground_mm_s` and one sentence why. With a computer you can check them with `replay.py`.
+- **Open:** [stuck_alarm.py](../jetson_smart/stuck_alarm_kit/stuck_alarm.py), about 55 lines, and [the drives that still fool it](../jetson_smart/stuck_alarm_kit/TRICKY.md)
+- **Do:** it gets two numbers ten times a second (wheel speed, real speed) and warns when the rover digs itself in. Four drives still fool it, because two numbers are not enough. **Choose one cheap third number** (motor current, tilt, a second wheel, what you like), write your rule in words or in Python, and then **break your own rule**. Nobody has solved this here.
+- **You end with:** your third number, your rule, which of the four drives it cures and which not, and one new drive that fools *you*. Reading and writing on a phone is enough.
 
 ### You like maths: check a sum we lean on
 - **Open:** [WHY_BACK.md](report/paper/where_it_helps/why_back/WHY_BACK.md)

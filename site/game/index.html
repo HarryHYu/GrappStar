@@ -81,6 +81,7 @@ body:has(.screen:not([hidden])) #note{display:none}
 <div class="screen" id="result" hidden><div class="card">
   <h2 id="rTitle"></h2><div class="stars" id="rStars"></div><p id="rText"></p>
   <div id="share" hidden><textarea id="shareText" rows="3" readonly aria-label="Your result"></textarea><div class="row"><button id="bCopy">Share</button></div></div>
+  <p id="rStop" hidden><a href="../stop_in_time/index.html" style="color:var(--o);font-weight:700;pointer-events:auto">▶ One more game: STOP IN TIME</a></p>
   <div class="row"><button id="rMenu">Levels</button><button id="rAgain">Again</button><button class="go" id="rNext">Next</button></div>
 </div></div>
 <script>
@@ -441,6 +442,7 @@ function showResult() {
   }
   if (L.lesson) text = won ? L.learn : "Wheels without the pull only dig. Try again.";
   $("rText").textContent = text;
+  $("rStop").hidden = !(won && (i === LEVELS.length - 1 || i === 105));   // the end of the big game
   $("rNext").hidden = daily || !won || i === LEVELS.length - 1 || i === 105;
   (won ? $("rNext").hidden ? $("rMenu") : $("rNext") : $("rAgain")).focus({ preventScroll: true });
   for (let n = 0; n < stars; n++) setTimeout(() => SFX.star(n), n * 350 + 200);

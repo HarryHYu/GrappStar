@@ -1,0 +1,29 @@
+set,machine,test,out_all,out_by_anchor,stays_out,gives_up,would_tip,too_weak_or_not_sitting
+1,today,none,3.6,3.6,0,0.0,64.9,12.8
+1,today + alarm + back out,none,56.0,1.0,0,0.0,30.0,5.5
+1,"light launcher, heavy nose",none,64.0,9.0,0,0.0,22.6,4.9
+1,"light launcher, heavy nose",25 N,67.1,12.1,0,0.0,22.7,1.9
+1,"light launcher, heavy nose",hard,66.8,11.8,0,2.0,21.3,0.0
+1,"light launcher, blade as our scoop",none,58.3,3.3,0,0.0,22.6,10.5
+1,"light launcher, blade as our scoop",25 N,60.1,5.1,0,0.0,19.7,6.9
+1,"light launcher, blade as our scoop",hard,59.7,4.7,0,7.4,19.2,0.0
+1,arm,none,68.7,13.7,0,0.0,16.7,3.9
+1,arm,25 N,67.5,15.7,5.9,0.0,15.4,0.5
+1,arm,hard,71.2,16.2,4.7,0.0,13.4,0.0
+1,person lays it,none,70.8,15.8,0,0.0,17.8,2.8
+1,person lays it,25 N,70.7,18.9,6.0,0.0,18.5,0.4
+1,person lays it,hard,74.4,19.4,4.3,0.0,16.8,0.0
+2,today,none,0.6,0.6,0,0.0,77.1,3.7
+2,today + alarm + back out,none,27.7,0.4,0,0.0,54.5,4.3
+2,"light launcher, heavy nose",none,41.3,14.0,0,0.0,34.9,10.3
+2,"light launcher, heavy nose",25 N,46.9,19.6,0,0.0,34.9,4.8
+2,"light launcher, heavy nose",hard,45.8,18.5,0,5.0,32.8,0.0
+2,"light launcher, blade as our scoop",none,31.2,3.9,0,0.0,34.9,20.4
+2,"light launcher, blade as our scoop",25 N,34.9,7.5,0,0.0,30.2,13.6
+2,"light launcher, blade as our scoop",hard,34.1,6.8,0,14.1,29.6,0.0
+2,arm,none,51.4,24.1,0,0.0,23.0,8.4
+2,arm,25 N,54.7,28.9,6.0,0.0,21.2,1.0
+2,arm,hard,56.5,29.1,7.9,0.0,18.4,0.0
+2,person lays it,none,55.9,28.6,0,0.0,24.4,6.1
+2,person lays it,25 N,60.5,34.8,6.2,0.0,25.2,0.8
+2,person lays it,hard,62.6,35.3,7.0,0.0,23.0,0.0

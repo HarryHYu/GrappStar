@@ -62,3 +62,27 @@ There is no carrying limit here; it is written beside the result where the set w
 4. The three unknown numbers that move the answer most: each number once at its low and once at its high end.
 
 40,000 rovers a machine. A second program is written from this page alone, and an attacker looks for what is too kind.
+
+## Changes after the attack, written before the second run
+
+A second program from this page alone agreed with the first run (by the anchor, light launcher 12.7 against 12.1, arm 15.9 against 15.7, person 17.4 against 18.9 of 100). The attack ([ATTACK.md](ATTACK.md)) looked at the rules, not at the sum. First run kept in `first_run_*`. These rules now count, for both sets of inputs:
+
+| | Before | Now | Why |
+|---|---|---|---|
+| Slopes | all uphill | **half uphill, half downhill** (b negative; all formulas keep their form) | uphill only is an accident of the first study and helps an anchor behind |
+| Hold on a slope | less only for the front anchor | less for whichever anchor stands uphill of the rover | follows from it |
+| Smallest need | 0 | **0.1 of the weight** | a need of 0 counted as a rescue even with a useless anchor |
+| Alarm in time | 0.72 | **0.60** | 13 of 18, but the rule was chosen after seeing those 18, and on a big robot |
+| Stop depth u | 0 to 0.6 | **0 to 1** | warned only 0.8 s ahead in the middle. Blind number; both ends are shown |
+| Anchor behind was set before this place | 0.9 | **0.9 only if it is set every 4 m; 0.35 if a camera or probe chooses.** Two rows | the picture cannot see soft sand |
+| Arm, lever: line free | not there | 0.9 | forgotten, helped the arm |
+| B2 heavy nose | sits 0.70, holds 50 N, whole 0.9 | **sits 0.60, holds 47 N, whole 0.8** | 0.70 and 50 N belonged to two different blades |
+| B1, A: our scoop | 50 N | **30 N** | that is what it is calculated to hold |
+| Arm sits | 0.75 | **0.60** (0.3 to 0.85) | by hand 0.85 is a guess already |
+| 2nd and 3rd throw | like the first | **works with 0.6** | sand in the rail, blade comes home turned |
+| Throw | 4.6 m | **3.0 m** | drawn launcher 2.4 m, another study 4.6 m |
+| Pull test | 25 N | **5 N for each kg of rover; 1 bad anchor in 20 passes** | 25 N was made for a 3 kg rover |
+| Set weights | launcher 0.85 to 1.2, arm 1.4 to 1.6 | **0.95 to 1.25, 1.5 to 1.9** | motor, driver, holder, battery, mount |
+| New machines | | **lever**: one simple lever that lays one blade behind, 0.9 to 1.1 kg with winch and blade, sits and works like the arm; **light launcher cocked by hand**: one throw, no test | the honest rivals; three throws need a launcher that cocks itself, and that is not drawn |
+
+Not taken in, only said: an anchor behind brings the rover **back**, one in front brings it **on**; about 15 of 100 pulled on would be stuck again at once. An arm that sets every 4 m sets 14 to 25 times for one stuck rover, and the blade must come home each time or five are carried (+1.2 kg). The launcher needs a written yes from the police registry first.

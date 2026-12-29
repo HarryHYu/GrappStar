@@ -1,11 +1,25 @@
-part,added_to_today,taken_out_of_best
-alarm,15.5,26.4
-back straight out,23.1,16.0
-alarm and back out,52.4,36.7
-wheels turn slowly in the pull,0.0,11.6
-pull test and new tries,-0.5,3.1
-"blade with a heavy nose, not the dart",7.4,10.2
-"rope 3 cm over the deck, not 55 cm up",0.0,6.0
-rope 5 cm over the GROUND (added to the best),0.0,3.7
-"launcher 0.7 kg, not 6 (weight only)",2.2,2.0
-"winch 80 N, not 40",0.0,0.6
+set,part,added_to_today,taken_out_of_best,grams,per_100_g,hours,per_hour,per_hour_low,per_hour_high
+1,alarm,15.5,26.4,0,,6,4.4,1.76,8.8
+1,back straight out,23.1,16.0,0,,1,15.98,7.99,31.97
+1,alarm and back out,52.4,36.7,0,,7,5.24,2.16,9.16
+1,wheels turn slowly in the pull,0.0,11.6,0,,2,5.8,2.32,11.6
+1,pull test and new tries,-0.5,3.1,0,,5,0.62,0.26,1.04
+1,"blade with a heavy nose, not the dart",7.4,10.2,300,3.4,12,0.85,0.34,1.71
+1,"rope 3 cm over the deck, not 55 cm up",0.0,6.0,30,19.9,6,0.99,0.4,1.99
+1,rope 5 cm over the GROUND,0.0,3.7,40,9.1,8,0.46,0.18,0.91
+1,"launcher 0.7 kg, not 6 (weight only)",2.2,2.0,-5400,,50,0.04,0.02,0.07
+1,"winch 80 N, not 40",0.0,0.6,100,0.6,8,0.07,0.03,0.14
+1,"light launcher, blade, low rope, wheels, test (all together)",,12.1,1025,1.2,80,0.15,0.07,0.24
+1,"arm, blade, low rope, wheels, test (all together)",,12.5,1500,0.8,60,0.21,0.09,0.36
+2,alarm,2.8,25.0,0,,6,4.17,1.67,8.35
+2,back straight out,10.9,12.3,0,,1,12.33,6.16,24.66
+2,alarm and back out,27.1,31.4,0,,7,4.48,1.85,7.85
+2,wheels turn slowly in the pull,0.0,19.6,0,,2,9.8,3.92,19.59
+2,pull test and new tries,-0.1,5.6,0,,5,1.13,0.47,1.88
+2,"blade with a heavy nose, not the dart",2.2,18.7,300,6.2,12,1.56,0.62,3.12
+2,"rope 3 cm over the deck, not 55 cm up",0.0,15.3,30,51.0,6,2.55,1.02,5.1
+2,rope 5 cm over the GROUND,0.0,5.5,40,13.9,8,0.69,0.28,1.39
+2,"launcher 0.7 kg, not 6 (weight only)",0.5,5.5,-5400,,50,0.11,0.05,0.18
+2,"winch 80 N, not 40",0.0,1.3,100,1.3,8,0.17,0.07,0.33
+2,"light launcher, blade, low rope, wheels, test (all together)",,19.6,1025,1.9,80,0.24,0.11,0.39
+2,"arm, blade, low rope, wheels, test (all together)",,27.4,1500,1.8,60,0.46,0.2,0.78

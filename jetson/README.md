@@ -1,6 +1,8 @@
 # GrappStar rover software (Jetson)
 
-**State, December 2026:** installed and tried on the real Jetson with its webcam and with bare boards. A whole mission ran only against simulated machines. **Where to begin:** without a Jetson with [the simulator](../README.md#try-it-without-any-hardware), with one with [section 1](#1-get-the-code).
+The program of the rover's own small computer: it looks through the cameras, aims the launcher, runs the whole mission and shows the operator a web page.
+
+**State, December 2026:** installed and tried on the real Jetson with its webcam and with bare boards. A whole mission ran only against simulated machines. **Where to begin:** without a Jetson with [the simulator](../docs/README_long.md#try-it-without-any-hardware), with one with [section 1](#1-get-the-code).
 
 This folder is the software that runs on the rover's Jetson Orin Nano. It talks to the base station (USB serial),
 the KEDGE dart (WiFi), and two cameras, and it serves the operator page in a web browser.

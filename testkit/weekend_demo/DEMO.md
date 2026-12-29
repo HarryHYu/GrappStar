@@ -3,13 +3,13 @@
 **Can a stuck cart wind itself out, and on which anchor? Does our printed blade D dive, or only ride?**
 **Status: drawn and calculated. Nothing here has been printed or tested yet.**
 
-**Before you start** ([small tests card](../../docs/safety/SMALL_TESTS_CARD.md)). An adult is there for every pull. Beach (above the water line, never dunes): **ask the council or owner first and wait for a yes.** Not in a garden: the anchors go deeper than 5 cm. Glasses, gloves, closed shoes. Stand **beside** the cord, never in line, never the cord round a hand, no jerks. Before 10 or after 4, never at 35 °C or more. **Stop every pull, the winch too, at 3 kg.** Fill your holes.
+**Before you start** ([small tests card](../../docs/safety/SMALL_TESTS_CARD.md)). An adult is there for every pull. Beach (never dunes): **ask the council or owner first and wait for a yes.** **Push at most 5 cm** unless the cable plans, or the owner's word that nothing lies there, say you may. D dives by itself and may go deeper: drag it on the sand **below the high water line**, with the owner's yes, where no pipes lie. Glasses, gloves, closed shoes. Stand **beside** the cord, never in line, never the cord round a hand, no jerks. Before 10 or after 4, never at 35 °C or more. **Stop every pull, the winch too, at 3 kg.** Fill your holes.
 
 ## On the day (beach, one afternoon)
 
 <p><img src="img/setup.jpg" width="49%"> <img src="img/anchors.jpg" width="49%"></p>
 
-**A stick** and **B dart shape** (and **C plate**, if you printed it or tape a jar lid to a stick): push in **8 cm**, string at sand level. **D blade:** set it on its keel, point toward the pull, and **drag it 60 cm**, slowly (1 cm a second), hand at most 12 cm high. New smooth dry sand every time.
+**A stick** and **B dart shape** (and **C plate**, if you printed it or tape a jar lid to a stick): push in **5 cm**, string through the lower hole, at sand level (**8 cm**, upper hole, only with plans or the owner's word). **D blade:** set it on its keel, point toward the pull, and **drag it 60 cm**, slowly (1 cm a second), hand at most 12 cm high. New smooth dry sand every time.
 **Stuck** = wheels wriggled down until the rails touch the sand. **Holds** = anchor moves under 2 cm while the cart moves 10 cm. Anchor about 40 cm in front of the cart.
 
 ### 10 pulls
@@ -79,14 +79,14 @@ PLA, 0.4 nozzle, **0.28 mm layers, 2 walls, 10 % infill, 4 mm brim**, no support
 | File | Parts | Slicer estimate* |
 |---|---|---|
 | `plate_1_cart.3mf` | deck, 4 wheels, 2 axles, 2 winch sides, drum, spindle, crank, 3 washers | 3 h 55 min, 161 g |
-| `plate_2_anchors.3mf` | A stick, B dart shape, D blade (blade, shank, cup) | 2 h 04 min, 81 g |
+| `plate_2_anchors.3mf` | A stick, B dart shape, D blade (blade, shank, cup) | 2 h 05 min, 81 g |
 | `plate_3_optional.3mf` | C plate, only if there is time | 33 min, 26 g |
 
-\*PrusaSlicer, not Bambu Studio. Plates 1 and 2: **5 h 59 min, 242 g**; with the plate 6 h 32 min, 268 g. Check Bambu's own number.
+\*PrusaSlicer, not Bambu Studio. Plates 1 and 2: **6 h 00 min, 241 g**; with the plate 6 h 34 min, 267 g. Check Bambu's own number.
 
 <p><img src="img/plate_1_cart.jpg" width="49%"> <img src="img/plate_2_anchors.jpg" width="49%"></p>
 
-**Also needed:** screws 7× M3×10, 2× M3×16, 2× M3×12, 4 M3 nuts · 3 m cord that hardly stretches (under 2 mm, no nylon) · a luggage or fishing scale (0.1 kg steps or finer) · 6 one-dollar coins · a bag with up to 600 g of sand · 2 big rubber bands · long ruler · phone.
+**Also needed:** screws 7× M3×10, 2× M3×16, 2× M3×12, 4 M3 nuts · 3 m cord that hardly stretches (under 2 mm, no nylon) · a luggage or fishing scale (0.01 kg steps if you can) · 6 one-dollar coins · a bag with up to 600 g of sand · 2 big rubber bands · long ruler · phone.
 
 ### Build the cart in 6 steps (about 30 minutes)
 
@@ -112,16 +112,16 @@ A tight fit: sand it a little. A loose wheel: a strip of tape on the axle. The f
 
 ## At the back: the sums
 
-**The cart** (about 160 g printed, plus the bag). Dug in to the axles with locked wheels, dragging it takes about **0.8 to 2.3 times its weight** (guess, from our test cart notes). So you **set the weight**: add sand to the bag until dragging the cart by the scale takes **0.5 to 0.7 kg**. Say in your report that you chose it.
+**The cart** (about 160 g printed, plus the bag). Dug in to the axles with locked wheels, dragging it takes about **0.8 to 2.3 times its weight** (guess, from our test cart notes). So you **set the weight** with the bag (0 to 150 g at 5 cm) until dragging the cart by the scale takes **0.2 to 0.3 kg**; at 8 cm, 0.5 to 0.7 kg. Say in your report that you chose it.
 
-**Stick, dart and plate**, pushed 80 mm, line at sand level. Short-pile formula (Broms): force = ½ × γ × d × L² × Kp, γ = 15.7 kN/m³, L = 0.08 m, Kp = 3.7 (sand weight and friction angle 35° are guesses). These can easily be half or double.
+**Stick, dart and plate**, line at sand level. Short-pile formula (Broms): force = ½ × γ × d × L² × Kp, γ = 15.7 kN/m³, L = depth, Kp = 3.7 (sand weight and friction angle 35° are guesses). These can easily be half or double. Small numbers: use a scale that shows 0.01 kg, or the water bag of [the beach sheet](../beach_day/BEACH_DAY.md).
 
-| Anchor | width d | calculated | with a 0.6 kg cart |
-|---|---|---|---|
-| A stick | 12 mm | 0.23 kg | should give way |
-| B dart shape | about 40 mm | 0.75 kg | **open: may hold or not** |
-| C plate | 90 mm | about 1.2 kg | should hold |
-| D blade | 110 mm | **no number** | dives: should hold · rides: may not |
+| Anchor | width d | at 5 cm | with a 0.25 kg cart | at 8 cm |
+|---|---|---|---|---|
+| A stick | 12 mm | 0.09 kg | should give way | 0.23 kg |
+| B dart shape | about 40 mm | 0.3 kg | **open: may hold or not** | 0.75 kg |
+| C plate | 90 mm | about 0.5 kg | should hold | about 1.2 kg |
+| D blade | 110 mm | **no number** | dives: should hold · rides: may not | |
 
 **The blade.** Others measured about 75 N (7.6 kg) with a bought 250 g plough anchor with a weighted point, after dragging it 60 cm, which buried it on all 20 tries in dry beach sand ([paper](https://aschepelmann.github.io/papers/ICRA2025.pdf), not our test). Ours is printed, much lighter and another shape, so **nothing is promised**. Damp sand holds much more: use **dry** sand, all pulls on one day.
 

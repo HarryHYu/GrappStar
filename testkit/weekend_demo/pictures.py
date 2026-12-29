@@ -128,8 +128,8 @@ if __name__ == "__main__":
     # ---- the three anchors side by side, cut free of the sand, with the mark
     clean()
     anchor("stick", (0, 0, 0), 0); anchor("dart", (75, 0, 0), 0); put(M.plate().translate((180, 0, 0)), WHITE, "plate"); plough((480, 0, 145), 0, 0)
-    put(M.box(130, 1.5, 1.5, (45, -22, 80)), RED, "mark"); put(M.box(110, 1.5, 1.5, (180, -22, 80)), RED, "mark")
-    shoot("anchors", (230, 0, 65), (230, -900, 165), ortho=540, w=1400, h=700, marks=[((0, 0, 150), "A  stick"), ((75, 0, 150), "B  dart shape"), ((180, 0, 150), "C  plate (optional)"), ((360, 0, 165), "D  blade (dragged)"), ((45, -22, 68), "80 mm")])
+    put(M.box(130, 1.5, 1.5, (45, -22, 50)), RED, "mark"); put(M.box(110, 1.5, 1.5, (180, -22, 50)), RED, "mark")
+    shoot("anchors", (230, 0, 65), (230, -900, 165), ortho=540, w=1400, h=700, marks=[((0, 0, 150), "A  stick"), ((75, 0, 150), "B  dart shape"), ((180, 0, 150), "C  plate (optional)"), ((360, 0, 165), "D  blade (dragged)"), ((45, -22, 38), "50 mm")])
     # ---- the parts as they lie on the two plates
     for name, items in list(M.PLATES.items())[:2]:
         clean(); P = M.parts(); put(M.box(256, 256, 1, (128, 128, -0.5)), (0.12, 0.12, 0.13), "bed", 0.8); marks = []

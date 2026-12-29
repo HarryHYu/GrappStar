@@ -1,5 +1,5 @@
 """Draws the parts of the weekend demo (mm) and writes the two print plates.  python make.py   (needs numpy, manifold3d, trimesh, networkx, lxml)
-Cart: deck with rails, 4 lugged wheels that cannot turn, 2 square axles, a hand-cranked drum. Anchors: A stick, B dart shape, C plate (optional) pushed 80 mm in; D blade dragged 60 cm (does it dive?)."""
+Cart: deck with rails, 4 lugged wheels that cannot turn, 2 square axles, a hand-cranked drum. Anchors: A stick, B dart shape, C plate (optional) pushed 50 mm in (80 mm only with cable plans); D blade dragged 60 cm (does it dive?)."""
 import math, os
 import numpy as np, trimesh
 from manifold3d import Manifold, CrossSection
@@ -95,17 +95,17 @@ def crank():
 def stick():
     point = Manifold.extrude(CrossSection([[(-2, 0), (2, 0), (6.6, 10), (6.6, 121), (-6.6, 121), (-6.6, 10)]]), 14).rotate((90, 0, 90)).translate((-7, 0, 0))     # pointed from two sides only: the third side stays flat on the bed
     s = octa(12, 120) ^ point
-    s -= along_x(cyl(4.5, 30, (0, 0, -15))).translate((0, 0, 80))                             # hole for the line at 80 mm
+    for z in (50, 80): s -= along_x(cyl(4.5, 30, (0, 0, -15))).translate((0, 0, z))              # holes for the line at 5 and 8 cm
     return s
 
 
 def dart():
     """the SHAPE of our dart (body, nose, two screws at the sides). It is pushed in here, it does not drill"""
-    b = Manifold.cylinder(26, 2, 13) + cyl(26, 74, (0, 0, 26))
+    b = Manifold.cylinder(26, 2, 13) + cyl(26, 70, (0, 0, 26))
     for s in (1, -1):
         rib = Manifold.extrude(CrossSection([[(-1, -1.2), (6.5, -1.2), (6.5, 1.2), (-1, 1.2)]]), 40, n_divisions=40, twist_degrees=720 * s).translate((s * 15, 0, 40))
-        b += cyl(8, 76, (s * 15, 0, 24)) + rib + Manifold.cylinder(8, 0.6, 4).translate((s * 15, 0, 16)) + box(5, 6, 70, (s * 12.5, 0, 65))      # up to the tail: printed tail down, nothing hangs
-    b -= along_y(cyl(5, 40, (0, 0, -20))).translate((0, 0, 80))                              # hole for the line at 80 mm
+        b += cyl(8, 72, (s * 15, 0, 24)) + rib + Manifold.cylinder(8, 0.6, 4).translate((s * 15, 0, 16)) + box(5, 6, 66, (s * 12.5, 0, 63))      # up to the tail: printed tail down, nothing hangs
+    for z in (50, 80): b -= along_y(cyl(5, 40, (0, 0, -20))).translate((0, 0, z))               # holes for the line at 5 and 8 cm
     return b
 
 
@@ -115,7 +115,7 @@ def plate():
     p = CrossSection([[(0, 0), (45, 22), (45, 96), (-45, 96), (-45, 22)]])
     p = Manifold.extrude(p, 4).rotate((90, 0, 0)).translate((0, 2, 0))                        # x wide, z up, y thick
     p += box(12, 8.9, 108, (0, 2.45, 62)) + box(40, 8.9, 8, (0, 2.45, 110))                         # stem on the back, grip bar to pull it out
-    p -= along_y(cyl(5, 20, (0, 0, -10))).translate((0, 0, 80))
+    for z in (50, 80): p -= along_y(cyl(5, 20, (0, 0, -10))).translate((0, 0, z))
     return p
 
 

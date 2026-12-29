@@ -316,10 +316,6 @@ def paper():
     t=t.replace('</body>',ask('pull-low','../')+'</body>') if '</body>' in t else t+ask('pull-low','../')
     t=t.replace('<style>','<meta name="viewport" content="width=device-width,initial-scale=1">\n<meta name="description" content="A draft paper: first lower the line, then strengthen the anchor. A calculation from guesses, nothing tested.">\n<link rel="icon" href="../logo.svg" type="image/svg+xml">\n'+share('','First lower the line, then the anchor','A draft paper about small stuck rovers. Calculated from guesses, nothing tested. For anchors of 20 N or more.','../')+'\n<style>',1)
     t=t.replace('</style>','@media screen{body{font-size:1.0625rem;line-height:1.5;max-width:44rem;margin:0 auto;padding:16px;background:#fff;overflow-wrap:break-word}p{text-align:left}h1{font-size:1.5rem}h2{font-size:1.15rem;margin-top:20px}.by,.cap,figcaption,.ref li{font-size:.9rem}table{display:block;overflow-x:auto;font-size:.85rem}a{text-decoration:underline}}\n</style>\n<p><a href="../index.html">Back to GrappStar</a></p>',1)
-    # the limit the paper's own repairs found (note_2/REPAIRS.md), said where the headline is
-    lim='<p style="border-left:4px solid #c4481a;padding-left:10px"><b>Read this with it:</b> the line comes before the strength only for an anchor that holds about 20 N or more. At 10 N or less the anchor must first get stronger, and our own dart holds about 6 N in dry sand by our sums. All of it for a rover with a short nose.</p>'
-    assert '</h1>' in t
-    t=t.replace('</h1>','</h1>\n'+lim,1)
     a='<h2>8. Limits'; assert a in t
     t=t.replace(a,'<p><a href="../table-test.html">Try the tipping part on your kitchen table</a> (ten minutes, a toy car).</p>\n'+a,1)
     os.makedirs(S+'pull-low',exist_ok=True); open(S+'pull-low/index.html','w').write('<main>\n'.join(t.split('<h1>',1)[:1]+['<h1>'+t.split('<h1>',1)[1]])+'\n</main>\n')

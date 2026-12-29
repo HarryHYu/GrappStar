@@ -12,7 +12,7 @@
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:var(--ink);color:var(--bone);font:500 15px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 header{background:var(--ink);border-bottom:1px solid var(--line);padding:8px 12px;display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center}
-.back{width:100%;color:var(--dim);font-size:13px;text-decoration:none}
+.back{width:100%;color:var(--dim);font-size:13px;text-decoration:none;padding:8px 0}
 h1{font-size:19px;text-transform:uppercase;letter-spacing:.02em;flex:1}h1 span{color:var(--o)}
 button,select{font:inherit;font-weight:700;color:var(--bone);background:#241c19;border:2px solid #4a3a30;border-radius:10px;padding:7px 12px;min-height:40px;cursor:pointer}
 button.on,button.go{background:var(--o);border-color:var(--o);color:#1b0d06}
@@ -29,6 +29,7 @@ canvas{width:100%;display:block;border-radius:10px}#c{height:30vh;height:30svh;m
 .small{color:var(--dim);font-size:13px}
 #dots{display:grid;grid-template-columns:repeat(20,1fr);gap:3px;margin:8px 0}
 #dots button{min-height:0;padding:0;aspect-ratio:1;border:0;border-radius:50%}
+#dots button{color:#0d0b0c;font-size:10px;line-height:1;font-weight:900;overflow:hidden}
 #dots button.sel{outline:2px solid var(--bone)}
 #key{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:13px;color:var(--dim)}
 #key i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:4px}
@@ -75,6 +76,7 @@ table{border-collapse:collapse;width:100%;font-size:12px}td,th{border:1px solid 
 <p class="small" id="extra" style="margin-top:8px"></p>
 </section>
 <section>
+<p class="small">Newest check: we probably guessed the drag of the wheels too low, so real numbers are likely lower.</p>
 <p class="small">Calculated, not measured</p>
 <p><a href="../stop_in_time/index.html" style="color:var(--o);font-weight:700">▶ Stop in time: can you beat the alarm?</a></p>
 <details><summary>How is this calculated?</summary>
@@ -91,7 +93,7 @@ table{border-collapse:collapse;width:100%;font-size:12px}td,th{border:1px solid 
 <label for="rrope">Rope height <output id="o_rrope"></output></label><input type="range" id="rrope" min="5" max="60" step="1">
 <label for="rpull">Pull on the rope <output id="o_rpull"></output></label><input type="range" id="rpull" min="0" max="100" step="1" value="40">
 <p class="small">Tipping pull = weight × (distance from the front axle to the balance point) / (height of the rope above the ground the wheels stand on). Here the balance point is in the middle. At one third of the wheelbase the rover stands a pull of one and a half times its weight. Rover weight as set above.</p>
-<p><a href="teachers.html" style="color:var(--o)">For teachers: three tasks, 20 minutes</a></p>
+<p><a href="teachers.html" style="color:var(--o)">For teachers: a lesson of 20 minutes</a></p>
 </section>
 <script>
 "use strict";
@@ -156,6 +158,7 @@ const notStuck = R => R.stuckShare < .05;
 
 /* ---------- words ---------- */
 const COL = { out: "#3ddc84", rip: "#E8622C", tip: "#ffd23f", stall: "#8a6cff", heavy: "#7a6f6a" };
+const SIGN = { out: "✓", rip: "✕", tip: "↻", stall: "■", heavy: "▼" };
 const NAME = { out: "comes out", rip: "anchor gives way", tip: "rover tips over", stall: "winch stops", heavy: "anchor too heavy to carry" };
 const N0 = v => v < 10 ? v.toFixed(1).replace(/\.0$/, "") : Math.round(v).toString();
 function why(s, R) {
@@ -189,8 +192,8 @@ function show(chain) {
   if (stuck) { const [lo, hi] = spread(S); $("spread").textContent = lo === hi ? "The same even if one of our guesses is well off." : `If one of our guesses is well off: anywhere from ${lo} to ${hi}.`; } else $("spread").textContent = "";
   $("why").textContent = why(S, RES);
   const list = stuck ? RES.cases.slice(0, 100) : [];
-  list.forEach((c, i) => { const d = document.createElement("button"); d.style.background = COL[c.res]; d.setAttribute("aria-label", `Case ${i + 1}: ${NAME[c.res]}`); d.onclick = () => choose(i); dots.append(d); });
-  $("key").innerHTML = stuck ? Object.keys(COL).filter(k => RES[k] >= .5).map(k => `<span><i style="background:${COL[k]}"></i>${NAME[k]} ${Math.round(RES[k])}</span>`).join("") : "";
+  list.forEach((c, i) => { const d = document.createElement("button"); d.style.background = COL[c.res]; d.textContent = SIGN[c.res]; d.setAttribute("aria-label", `Case ${i + 1}: ${NAME[c.res]}`); d.onclick = () => choose(i); dots.append(d); });
+  $("key").innerHTML = stuck ? Object.keys(COL).filter(k => RES[k] >= .5).map(k => `<span><i style="background:${COL[k]}"></i>${SIGN[k]} ${NAME[k]} ${Math.round(RES[k])}</span>`).join("") : "";
   const bits = [];
   if (stuck && RES.stuckShare < .5) bits.push(`Only about ${Math.round(100 * RES.stuckShare)} in 100 rovers like this are stuck at all; the rest drive on. The number above counts the stuck ones.`);
   if (stuck && S.wheels) bits.push(`${Math.round(RES.back)} of 100 could also have just reversed out; ${Math.round(RES.only)} get out only because of the anchor.`);

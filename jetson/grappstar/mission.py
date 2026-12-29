@@ -1785,9 +1785,10 @@ class Mission:
 
     def _anchor_moving(self) -> bool:
         """Dart API v4.1 `moving`: while ANCHORED the dart tilted over 2 deg from where it anchored, or felt more
-        than 0.15 g, for 200 ms: the anchor is moving under the tow. Read from the poller's status."""
+        than 0.15 g, for 200 ms: the anchor is moving under the tow. Read from the poller's status. One short try: the
+        gentle wind-in (take_up) ends when the base hears nothing for 1.5 s, and a lost WiFi is no reason for that."""
         try:
-            s = self.dart.status_cached(0.3) if hasattr(self.dart, "status_cached") else self.dart.status()
+            s = self.dart.status_cached(0.3, timeout=0.5, retries=0) if hasattr(self.dart, "status_cached") else self.dart.status()
         except DartError:
             return False
         return bool(s.get("moving")) and s.get("phase") == "ANCHORED"

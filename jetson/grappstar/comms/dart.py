@@ -133,7 +133,7 @@ class Dart:
                 pass
 
     # ------------------------------------------------ API
-    def status(self) -> dict:
+    def status(self, timeout: Optional[float] = None, retries: Optional[int] = None) -> dict:
         """GET /status, always a fresh reply. Requests from every caller (the poller, the mission, the page) are
         spaced at least STATUS_MIN_PERIOD_S apart (API.md: at most 5 Hz in total): a caller that comes too soon
         waits the rest of the period."""
@@ -143,7 +143,7 @@ class Dart:
                 time.sleep(wait)
             self._status_sent = time.monotonic()
         self._try.t = time.monotonic()
-        body = self._get("/status")
+        body = self._get("/status", timeout, retries)
         t1, asked = time.time(), self._try.t
         took = time.monotonic() - asked
         try:
@@ -165,7 +165,7 @@ class Dart:
                 self._clock_sample(s.get("t_ms"), t1 - took, t1)
         return s
 
-    def status_cached(self, max_age: float = 0.3, newer_than: float = 0.0) -> dict:
+    def status_cached(self, max_age: float = 0.3, newer_than: float = 0.0, **get) -> dict:
         """The latest /status when it is under max_age s old and was asked for after newer_than (time.time(); a wait passes
         its start, so a status from before the command it waits on never counts, however late it came), else a new GET. The App's DartPoller
         keeps it fresh at 5 Hz. API.md: the dart serves one request at a time and must not be polled faster than 5 Hz
@@ -174,7 +174,7 @@ class Dart:
             s, t, asked_t = self.last, self.last_t, self.last_t - self._took
         if s is not None and asked_t > newer_than and time.time() - t < max_age:
             return dict(s)
-        return self.status()
+        return self.status(**get)
 
     def _clock_sample(self, t_ms, t0: float, t1: float) -> None:
         """Dart millis to Jetson time: offset = jetson_time - t_ms / 1000, taken from the fastest recent replies."""

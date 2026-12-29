@@ -154,3 +154,43 @@ def test_a_restart_at_the_impact_that_nobody_heard_is_seen_before_the_anchor(mak
     assert m.shot["landing_sources"] == ["operator"]
     assert [p for _, p, _ in r.md.requests if p in ("/auto", "/release")] == ["/release", "/auto", "/release"]
     assert not [t for t, _ in r.answers if "or pull gently" in t]
+
+
+# ------------------------------------------------------------------ the WiFi is away for two seconds
+class GentleBase:
+    """Only the base's gentle wind-in: feels the line after 4 s, and ends it itself after 1.5 s without a word (PROTOCOL.md)."""
+    tel = {"state": "IDLE", "phase": "REST", "line_m": 3.0, "sw": "H"}
+
+    def __init__(self):
+        self.t0 = self.word = 0.0
+        self.end = None
+
+    def event_mark(self):
+        return 0
+
+    def creep(self, slack=None, max_n=None):
+        now = time.monotonic()
+        if slack is not None:
+            self.t0, self.end = now, None
+        elif now - self.word > 1.5:
+            self.end = self.end or "host silent"
+        self.word = now
+
+    def events(self, mark):
+        if not self.end and time.monotonic() - self.t0 > 4.0:
+            self.end = "tension"
+        return [{"evt": "CREEP", "why": self.end, "wound_m": 0.1, "tension_n": 5.0}] if self.end else []
+
+
+def test_a_short_wifi_gap_in_a_gentle_tow_does_not_condemn_the_anchor(md):
+    """The gentle wind-in lives on a word every 1.5 s. The question "does the anchor move?" must not hold that up."""
+    md.seq = "anchored"
+    d = Dart(md.host, timeout=1.0)                              # as in the App
+    p = DartPoller(d).start()
+    m = Mission(GentleBase(), d, {}, None, Quiet())
+    m.shot["pull_cap_n"] = 5.0
+    threading.Timer(0.5, lambda: setattr(md, "gap_until", time.time() + 2.5)).start()
+    try:
+        assert m.take_up(5.0, moving=True, rover_moved=True)["evt"] == "LIMIT"
+    finally:
+        p.stop()

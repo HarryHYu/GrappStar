@@ -1100,6 +1100,7 @@ class Mission:
                                      "manual dart keys, then Retry")
             self.shot["dart_phase_at_arm"] = s["phase"]
             self.shot["dart_t_ms_at_arm"] = s.get("t_ms")
+            self.shot["dart_reset_at_arm"] = s.get("reset")
             if not s.get("armed"):
                 raise StepFailed("dart did not arm")
         except DartRefused as e:
@@ -1440,6 +1441,9 @@ class Mission:
         if rebooted:
             self.dart.safe_stop()              # clears a reboot FAULT before /auto
         s = self.dart.status()
+        if not rebooted and self._dart_restarted(s):       # its WiFi came back only after the landing was decided
+            self.log.warn(f"the dart has restarted since it was armed (reset {s.get('reset')})")
+            rebooted = True
         if s["phase"] == "FLIGHT":
             # /auto is refused in FLIGHT: the dart's own landing decision ends it (15 s timeout at worst)
             self.log.info("dart still in FLIGHT: waiting for its landing decision")
@@ -1510,6 +1514,11 @@ class Mission:
         self.dart_anchored = True
         self.shot["arms_out"] = True
         return self._judge(s)
+
+    def _dart_restarted(self, s: dict) -> bool:
+        """This status comes from a dart that has restarted since it was armed for this shot."""
+        t, t_arm, why = s.get("t_ms"), self.shot.get("dart_t_ms_at_arm"), self.shot.get("dart_reset_at_arm")
+        return isinstance(t_arm, (int, float)) and ((isinstance(t, (int, float)) and t < t_arm) or s.get("reset") != why)
 
     def _judge(self, s: dict) -> Optional[str]:
         """What the anchor is worth. None: go on (full pull, or capped by shot["pull_cap_n"]). Else the operator's choice."""

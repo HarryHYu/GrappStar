@@ -3,6 +3,7 @@ import json
 import threading
 
 from grappstar.comms.dart import Dart, DartError
+from mission_harness import Rig
 
 
 class SlowDart(Dart):
@@ -73,3 +74,30 @@ def test_a_new_stop_is_not_taken_for_answered_by_the_reply_to_an_old_one():
     slow.set()
     th.join(2.0)
     assert d.stop_owed, "the new STOP was forgotten: nobody sends it again"
+
+
+def test_a_restart_at_the_impact_is_found_although_the_wifi_comes_back_late(tmp_path):
+    """The dart restarts in the landing and its WiFi is back only after the line said "landed". The mission still has to know
+    that the dart forgot where its arms are: it folds them before the anchor, as it does when it sees the restart at once."""
+    r = Rig(tmp_path)
+    real, gone = r.dart._get, []
+
+    def land():
+        gone.append(1)
+        r.md.reboot("brownout")
+        r.world.dart = "free"
+    r._land = land
+
+    def get(path, timeout=None, retries=None):
+        if gone and r.m.step in ("FIRE", "FLIGHT"):
+            raise DartError("no answer")
+        return real(path, timeout, retries)
+    r.dart._get = get
+    try:
+        m = r.run(120)
+        paths = [p for _, p, _ in r.md.requests]
+        first = [p for p in paths if p in ("/auto", "/release")][0]
+        assert first == "/release", "the anchor started with arms that the dart knows nothing about"
+        assert m.state == "DONE" and not m.shot.get("pull_cap_n"), m.error
+    finally:
+        r.close()

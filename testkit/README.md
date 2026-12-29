@@ -167,6 +167,13 @@ The numbers stay in that browser. If the page cannot keep them, it says so at th
 
 ## Do the sums
 
+Once, from the top folder of the project (Python 3.12 or 3.13):
+
+```
+(cd kedge && python3 -m venv .venv)
+kedge/.venv/bin/python -m pip install -r testkit/requirements.txt
+```
+
 ```
 python3 testkit/analyse.py                     tables, needs numpy
 kedge/.venv/bin/python testkit/analyse.py      tables and figures
@@ -189,6 +196,7 @@ Words: `protocols/*.md` above the mark. Columns: `schema.json`. Paper tables: `t
 
 ```
 kedge/.venv/bin/python testkit/tools/make_sheets.py
+# the .js tests need Node 20 or newer and, once: npm install playwright && npx playwright install chromium
 cd testkit && ../kedge/.venv/bin/python -m pytest -q tests
 node testkit/tests/enter_sums_test.js          the sums of the page against analyse.py
 node testkit/tests/enter_app_test.js           two whole T2 and T9 as on a phone, and in a locked frame

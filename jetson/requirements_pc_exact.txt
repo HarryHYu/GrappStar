@@ -1,0 +1,6 @@
+# Exact versions that ran the pretend mission on a PC, 29 December 2026. Python 3.10 to 3.12.
+# The Jetson itself uses requirements.txt and setup/install.sh.
+numpy==1.26.4
+opencv-python-headless==4.11.0.86
+pyserial==3.5
+pytest==9.2.0

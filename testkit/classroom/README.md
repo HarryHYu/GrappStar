@@ -1,6 +1,6 @@
 # The classroom set
 
-The whole idea on a table: **a rover pulls itself towards an anchor in sand.** A hand winch, no motor, no spring, nothing is thrown.
+The whole idea on a table: **a rover pulls itself towards an anchor.** Indoors the anchor stands in table salt, or rice; no dry sand. A hand winch, no motor, no spring, nothing is thrown.
 
 **Nothing of it is printed or tried yet.** The files are drawn by a program, checked by it and sliced with PrusaSlicer. All forces below are by our sums.
 
@@ -8,7 +8,7 @@ The whole idea on a table: **a rover pulls itself towards an anchor in sand.** A
 
 | Paper | |
 |---|---|
-| For the table | [classroom_sheet.pdf](classroom_sheet.pdf), one page: "20 minutes, 4 people" |
+| For the table | [classroom_sheet.pdf](classroom_sheet.pdf), one page: "Which anchor holds most?", 3 anchors, 3 tries, three tricks |
 | For building | [how_it_goes_together.pdf](how_it_goes_together.pdf), one page, five pictures and the click |
 | The fourth anchor | [draw_your_own_card.pdf](draw_your_own_card.pdf) (two cards on a page) and [draw_your_own.scad](draw_your_own.scad) |
 | For the teacher | [teacher_answers.pdf](teacher_answers.pdf), half a page |
@@ -55,6 +55,16 @@ All are over 32 mm; the closest is the catch at 33.3 mm. Wheels are 35 mm, the h
 
 **Age: meant for students of 12 and older, not a toy for children under three** (a snapped bar, axle, shaft or mast tip can be a small part; not tested to any toy standard). The thread is 1 m long.
 
+## Will a class see the winner?
+
+![the spread before and after](pictures/spread.webp)
+
+`anchor_sim.py` plays 20 000 classes of 6 groups with 3 tries (`anchor_sim.txt`). **All spreads of the hands are our assumptions.** With them, depth, filling and saying "now it has given way" make the numbers jump most; a tape flag, stir-level-tap and a toothpick each cut that by about half or more. The plate is top in at least 5 of 6 groups in 94 of 100 classes before and 100 after; in all 6 groups in 65 before and 99 after. If the real plate holds only 1.3 times the screw, 5 of 6 falls to 82.
+
+## A contest
+
+[contest.md](contest.md): "draw your own anchor" with the same 48 squares of card for everyone, simulated under four rules.
+
 ## No printer
 
 The same lesson with a rover from card: page 3 of the lesson, cutting sheet [no_printer_sheet.pdf](no_printer_sheet.pdf) (A4, print at 100 %, two groups). `no_printer.py` draws it and plays the measurements through (`no_printer_check.txt`). By our sums only; nobody has built one.
@@ -71,8 +81,8 @@ The same lesson with a rover from card: page 3 of the lesson, cutting sheet [no_
 
 - Rover about 65 g, its middle of weight about 35 mm behind the front axle (front wheels at the book).
 - The body turns about the front axle. The back lifts when pull x (distance of the line from the axle) is more than weight x 35 mm.
-- Rover on books, level with the sand. High line: about 75 mm from the axle, so **about 30 g**. Low line: about 1 cm, so **about 190 g**.
-- Anchors, 45 mm deep in dry sand, pulled sideways about 35 mm over the sand (Broms' sum for a short pile): flat plate 34 mm **about 110 g**, screw 16 mm **about 55 g**, peg 10 mm **about 35 g**. Half or double would not surprise us.
+- Rover on books, level with the salt. High line: about 75 mm from the axle, so **about 30 g**. Low line: about 1 cm, so **about 190 g**.
+- Anchors, 45 mm deep in table salt, pulled sideways about 35 mm over the sand (Broms' sum for a short pile): flat plate 34 mm **about 85 g**, screw 16 mm **about 40 g**, peg 10 mm **about 25 g** (rice: two thirds). Half or double would not surprise us.
 
 ## Not checked
 
@@ -86,4 +96,6 @@ Nothing is printed. That the clicks are neither too stiff nor too loose, that th
     python pictures.py TMPDIR             # pictures/*.webp
     python lesson_check.py                # lesson_check.txt
     python no_printer.py                  # the cutting sheet and its sums
+    python anchor_sim.py                  # pictures/spread.webp, anchor_sim.txt
+    python contest_sim.py                 # contest_sim.txt
     python sheet.py                       # the other .pdf                (reportlab, pillow, Liberation Sans)

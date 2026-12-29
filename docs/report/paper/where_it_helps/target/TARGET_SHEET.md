@@ -1,5 +1,7 @@
 # Target sheet: what must the anchor do?
 
+**Newer:** [TARGET_NOW](TARGET_NOW.md), with a third sum after measured wheels, and the winch.
+
 29 December 2026. **Calculated from guesses, nothing tested. Read every number as "about":** one changed guess moves a box from 16 to 73 newtons, or makes it impossible.
 
 **Corrected 29 December: tipping was counted too hard** (the rope exit sinks with the rover). Old, now, for a 1 kg kit, save 20, sits 90, set 1 / set 2: 5 kg 24 / 50, now 20 / 32 N; 7 kg 32 / 56, now 27 / 39 N; 10 kg 42 / 66, now 37 / 50 N. The old sentence "saving 30 is not possible" was wrong.

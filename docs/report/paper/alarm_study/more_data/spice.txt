@@ -1,0 +1,11 @@
+B_fast   up axis Y  top wheel 0.35 m/s  fix 100%  forward    10 s  lost median 0.08  events 0  calls 1
+B_slow   up axis Y  top wheel 0.06 m/s  fix 100%  forward    42 s  lost median 0.05  events 0  calls 0
+C_fast   up axis Y  top wheel 0.34 m/s  fix 100%  forward     8 s  lost median 0.04  events 0  calls 0
+C_slow   up axis Y  top wheel 0.05 m/s  fix 100%  forward    46 s  lost median 0.03  events 0  calls 1
+D_fast   up axis Y  top wheel 0.38 m/s  fix 100%  forward    12 s  lost median 0.13  events 0  calls 2
+D_slow   up axis Y  top wheel 0.06 m/s  fix 100%  forward    30 s  lost median 0.07  events 0  calls 0
+E_fast   up axis Y  top wheel 0.01 m/s  fix 99%  forward     0 s  lost median nan  events 0  calls 0
+E_slow   up axis Y  top wheel 0.01 m/s  fix 100%  forward     0 s  lost median nan  events 0  calls 0
+
+runs 8, forward driving 2.5 min, events 0: in time 0, late 0, missed 0; calls with slip 16.32/10 min, for nothing 0.0/10 min
+lost: median 0.048, 5th..95th -0.209 .. 0.429, share over 0.5 0.0437, 1328 samples

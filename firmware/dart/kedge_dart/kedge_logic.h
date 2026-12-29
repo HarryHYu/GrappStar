@@ -565,7 +565,7 @@ struct Kedge {
     if (b == B_CRIT) { snprintf(m, sizeof m, "battery critical (%.2f V at rest): charge it", battV); ev(m); }
     else if (b == B_LOW) { snprintf(m, sizeof m, "battery low (%.2f V at rest)", battV); ev(m); }
     else if (b == B_OK) { snprintf(m, sizeof m, "battery ok (%.2f V at rest)", battV); ev(m); }
-    else ev("no battery (rail under 3 V: power loop plug out?)");
+    else ev("no battery (under 3 V: motor power off or plug out?)");
   }
 
   bool seqRunning() const { return anchoring() || releasing(); }
@@ -1142,7 +1142,7 @@ struct Kedge {
       return;
     }
     if (heldT(run && ma > tu.tripMa, tripOn, tripT, tu.tripHoldMs, now)) { setFault(F_OVERCURRENT, "TRIP: over current, all stopped", now); return; }
-    if (heldT(run && v >= 0.f && v < tu.lowRailV, lowOn, lowT, tu.lowRailMs, now)) { setFault(F_LOW_RAIL, "LOW RAIL: battery flat, all stopped", now); return; }
+    if (heldT(run && v >= 0.f && v < tu.lowRailV, lowOn, lowT, tu.lowRailMs, now)) { setFault(F_LOW_RAIL, "LOW RAIL: motor power under 5.6 V (flat or off), all stopped", now); return; }
 
     for (int m = 0; m < NMOT; m++) if (dir[m] && (int32_t)(now - until[m]) >= 0) {
       if (m == KICK && seq == RT_LEG_BACK) { setFault(F_KICK_TIMEOUT, "auto: leg did not reach its fold stop", now); return; }

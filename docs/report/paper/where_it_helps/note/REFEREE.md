@@ -4,9 +4,9 @@
 
 ## 1. "Your main result is a school book formula. You did not need 40,000 rovers."
 
-**True in part.** That a high rope tips a rover over is a lever, and anybody can work it out on paper. The new part is smaller: how much it costs compared with everything else, and that this does not depend on which of our three sets for the sand is right. With the line at 55 cm, twice the strength of the anchor gives nothing (9.5, 5.4, 5.2 becomes 9.6, 5.5, 5.2 of 100). We had spent weeks on the strength of the anchor. The big sum showed us that we looked at the wrong part.
+**True in part.** The tipping rule is old. Tractor drivers learn it, a thesis measured it, a paper of 2023 has it for a robot on a line on slopes, and a university lesson shows it with a toy tractor. The paper says so in its first part. The part that might be new is smaller: how much it costs compared with everything else, and that this does not depend on which of our three sets for the sand is right. With the line at 55 cm, twice the strength of the anchor gives nothing (9.5, 5.4, 5.2 becomes 9.6, 5.5, 5.2 of 100). We had spent weeks on the strength of the anchor. The big sum showed us that we looked at the wrong part.
 
-**What is weak in the answer:** the rule "a third of the wheelbase" holds for a needed pull equal to the weight. That is our choice, not a measurement.
+**What is weak in the answer:** our search was short, and the paper of 2023, the nearest one, would not open. The student must read it before saying "new". Also, the rule "a third of the wheelbase" holds for a needed pull equal to the weight. That is our choice, not a measurement.
 
 ## 2. "Nothing is measured, and the crowd of rovers is invented. What is '29 of 100' worth?"
 

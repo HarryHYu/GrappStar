@@ -1,6 +1,7 @@
 import fe,numpy as np,trimesh,tetgen,sys,manifold3d as mf
 h=float(sys.argv[1]); CUT=float(sys.argv[2])
-m=trimesh.load(fe.OUT+'/drill_leg_L_auger.stl')
+import os
+m=trimesh.load(os.environ.get('AUGER', fe.OUT+'/drill_leg_L_auger.stl'))
 M=mf.Manifold(mf.Mesh(vert_properties=np.asarray(m.vertices,np.float32),tri_verts=np.asarray(m.faces,np.uint32))).trim_by_plane((-1,0,0),-CUT).simplify(0.02).to_mesh()
 v,f=np.asarray(M.vert_properties)[:,:3].astype(float),np.asarray(M.tri_verts).astype(np.int32)
 print('faces',len(f))

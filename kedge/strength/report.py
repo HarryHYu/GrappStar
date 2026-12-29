@@ -10,14 +10,14 @@ for p, h in H.items():
     if os.path.exists(f): info[p] = json.load(open(f)); models[p] = fe.Model(p, h)
 def U(part, name): return fe.get(f"{part}_{name}", models[part])
 def spring(k_Nmm, m=M): return V * math.sqrt(k_Nmm * 1000 * m)          # peak force of a mass on a spring hitting at V
-rows = []; store = {}
+rows = []; store = {}; SKIP = {}
 def add(part, load, force, terms, note="", signs=False):
     """terms: list of (unit name, factor). signs: a load that can act both ways, the worse is kept"""
     got = [U(part, n) for n, _ in terms]; rs = [g[0] for g in got]; skip = np.unique(np.concatenate([g[1] for g in got])); best = None
     for sg in ((1, -1) if signs else (1,)):
         r = fe.combine(rs, [sg * w for _, w in terms]); pk = r.peak(skip); mat = STUFF[part]; sfa = MAT(mat)[2] / max(pk["along"], 1e-6); sfx = MAT(mat)[3] / max(pk["across"], 1e-6)
         if best is None or min(sfa, sfx) < min(best[0], best[1]): best = (sfa, sfx, pk, r)
-    sfa, sfx, pk, r = best; key = f"{part}|{load}"; store[key] = (r, pk)
+    sfa, sfx, pk, r = best; key = f"{part}|{load}"; store[key] = (r, pk); SKIP[key] = skip
     rows.append(dict(part=part, load=load, force=force, material=STUFF[part], along=pk["along"], across=pk["across"], along_peak=pk["along_peak"], across_peak=pk["across_peak"], along_at=pk["along_at"], across_at=pk["across_at"],
                      sf_along=sfa, sf_across=sfx, pla_along=39 / max(pk["along"], 1e-6), pla_across=35 / max(pk["across"], 1e-6), note=note))
 MAT = lambda m: fe.MAT[m]

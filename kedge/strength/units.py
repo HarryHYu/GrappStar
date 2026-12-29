@@ -1,11 +1,13 @@
 """One CalculiX run for each unit load of each part; the results are kept and combined in report.py.   python units.py PART [h_factor]"""
-import sys, json, numpy as np, fe
+import sys, os, json, numpy as np, fe
 part = sys.argv[1]; k = float(sys.argv[2]) if len(sys.argv) > 2 else 1.0; tag = "" if k == 1 else f"@{k:g}"
 H = dict(frame=1.5, drill_leg_L=.9, drill_leg_L_auger=1.1, cap_L=.9, leg_carrier=.9, righting_leg=1.0, cover_top=1.1, cover_belly=1.1, tail_plate=1.0, hatch=.8)
 if part == "drill_leg_L_auger" and k != 1: sys.exit("auger: make its mesh with augmesh.py")
 m = fe.Model(part, round(H[part] * k, 3)); X = m.X; info = {"nodes": len(X), "elements": len(m.T), "h": round(H[part] * k, 3)}; print(part, info, flush=True)
 def nodes(pred): return np.flatnonzero(pred(X[:, 0], X[:, 1], X[:, 2]))
 def solve(name, P, fix, skip, mat="PPA-CF", radial=None):
+    if os.environ.get("ONLY") and name not in os.environ["ONLY"].split(): return None
+    mat = os.environ.get("MATERIAL", mat)
     r = m.solve(f"{part}{tag}_{name}", P, mat, fix, radial); fe.keep(f"{part}{tag}_{name}", r, skip); print(name, r.peak(skip), flush=True); return r
 ALL = (1, 2, 3)
 
@@ -28,6 +30,7 @@ if part == "frame":
     def hit(name, faces, force, weight=None):
         P = m.load(faces, force, weight); F = P.sum(0); Mo = np.cross(r_, P).sum(0); a = F / mass.sum(); al = np.linalg.solve(I, Mo); P = P - mass[:, None] * (a + np.cross(al, r_))
         r = solve(name, P, f321, np.r_[m.nodes(faces), fixn])
+        if r is None: return
         # give of the hit spot: its movement after the whole body's rigid movement is taken away
         W = mass; u = r.U; tm = (W[:, None] * u).sum(0) / W.sum(); rot = np.linalg.solve(I, (W[:, None] * np.cross(r_, u - tm)).sum(0)); d = u - tm - np.cross(rot, r_)
         sp = m.nodes(faces); give = float(d[sp].mean(0) @ (np.array(force) / np.linalg.norm(force))); c = X[sp].mean(0); e = np.array(force) / np.linalg.norm(force)
@@ -139,5 +142,5 @@ if part in ("cover_top", "cover_belly", "hatch", "tail_plate"):
         sup = [(edge, (3,)), ([int(edge[X[edge, 0].argmin()])], (1, 2)), ([int(edge[X[edge, 0].argmax()])], (2,))]
         solve("shoe", m.load(heel, [0, 0, -500 * s]), sup, np.r_[edge, m.nodes(heel)], mat="PETG")
         solve("stone", m.load(dot, [0, 0, -100 * s]), sup, np.r_[edge, m.nodes(dot)], mat="PETG")
-        r, _ = fe.get(f"{part}{tag}_stone", m); info["stone_give_mm"] = float(-s * r.U[m.nodes(dot), 2].mean())
+        if not os.environ.get("ONLY"): r, _ = fe.get(f"{part}{tag}_stone", m); info["stone_give_mm"] = float(-s * r.U[m.nodes(dot), 2].mean())
 json.dump(info, open(f"{fe.WORK}/info_{part}{tag}.json", "w")); print("INFO", json.dumps(info))

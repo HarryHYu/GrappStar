@@ -9,6 +9,9 @@ NORMAL = {"frame": (0, 0, 1), "righting_leg": (0, 0, 1), "drill_leg_L": (0, 1, 0
           "cover_top": (1, 0, 0), "cover_belly": (1, 0, 0), "hatch": (0, 0, 1), "tail_plate": (1, 0, 0), "leg_coupler_L": (0, 0, 1)}
 
 
+if os.environ.get("NORM"): NORMAL = {k: tuple(map(float, os.environ["NORM"].split(","))) for k in NORMAL}          # "what if it were printed standing another way"
+
+
 def mesh(part, h, fine=()):
     """fine: list of (x, y, z, radius, size). Cached."""
     f = f"{WORK}/{part}_{h:g}_{abs(hash(str(fine))) % 10**6 if fine else 0}.npz"
@@ -97,6 +100,7 @@ class Model:
                     i = int(l[3:13]) - 1; k = 3 if cur == "DISP" else 6; v = [float(l[13 + 12 * q:25 + 12 * q]) for q in range(k)]
                     (U if cur == "DISP" else S)[i] = v
                 elif l.startswith(" -3"): cur = None
+        assert np.abs(S).max() > 0 or not np.abs(P).sum(), "empty result: the solver was stopped (memory?)"
         for x in ("job.frd", "job.inp", "job.dat", "job.cvg", "job.sta", "job.12d"):
             if os.path.exists(f"{d}/{x}"): os.remove(f"{d}/{x}")
         return Result(s, U, S, n)
@@ -148,11 +152,11 @@ def clean(X, T):
     """merge nodes that lie on each other, drop elements that have collapsed"""
     from scipy.spatial import cKDTree
     root = np.arange(len(X))
-    for i, j in sorted(cKDTree(X).query_pairs(1.2e-2)):
+    for i, j in sorted(cKDTree(X).query_pairs(1e-6)):
         a, b = root[i], root[j]
         if a != b: root[root == max(a, b)] = min(a, b)
     T = root[T]; c = np.sort(T[:, :4], 1); ok = (np.diff(c, axis=1) != 0).all(1)
-    v = np.einsum("ij,ij->i", np.cross(X[T[:, 1]] - X[T[:, 0]], X[T[:, 2]] - X[T[:, 0]]), X[T[:, 3]] - X[T[:, 0]]) / 6; T = T[ok & (v > 2e-6)]
+    v = np.einsum("ij,ij->i", np.cross(X[T[:, 1]] - X[T[:, 0]], X[T[:, 2]] - X[T[:, 0]]), X[T[:, 3]] - X[T[:, 0]]) / 6; T = T[ok & (v > 1e-13)]
     # middle nodes afresh, one for each edge
     C = T[:, :4]; E = ((0, 1), (1, 2), (2, 0), (0, 3), (1, 3), (2, 3)); ed = np.sort(np.concatenate([C[:, list(e)] for e in E]), 1); u, inv = np.unique(ed, axis=0, return_inverse=True)
     T = np.c_[C, (len(X) + inv.reshape(6, -1)).T]; X = np.r_[X, (X[u[:, 0]] + X[u[:, 1]]) / 2]

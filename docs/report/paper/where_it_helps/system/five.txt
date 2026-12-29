@@ -1,16 +1,16 @@
 SET 1
   as it is                                              0.8  anchor  0.8
-  + back out                                           15.8  anchor  0.6
+  + back out                                           15.9  anchor  0.6
   + alarm                                              30.0  anchor  0.9
-  + heavy nosed blade                                  36.5  anchor  7.3
-  + rope 3 cm over the deck                            38.7  anchor  9.6
+  + heavy nosed blade                                  36.9  anchor  7.8
+  + rope 3 cm over the deck                            38.8  anchor  9.6
   + test and up to 3 throws (it cannot cock itself)    39.8  anchor 10.7
-  light launcher, cocked by hand 41.8
+  light launcher, cocked by hand 43.6
 SET 2
   as it is                                              0.3  anchor  0.3
   + back out                                            6.6  anchor  0.2
   + alarm                                              12.8  anchor  0.5
-  + heavy nosed blade                                  16.8  anchor  4.5
+  + heavy nosed blade                                  17.1  anchor  4.8
   + rope 3 cm over the deck                            19.6  anchor  7.3
   + test and up to 3 throws (it cannot cock itself)    20.8  anchor  8.4
-  light launcher, cocked by hand 24.8
+  light launcher, cocked by hand 26.5

@@ -6,3 +6,4 @@ the rover stands deeper when it stops                            53.6   -5.9 | 4
 blade sits 60 not 70 or 75, breaks more often                    48.2   -5.4 | 45.5   -3.3 (+13)
 2nd and 3rd throw work less often, shorter throw                 45.5   -2.8 | 45.5   +0.0 (+13)
 the rest: smallest need, stronger test, heavier sets             43.1   -2.4 | 41.6   -3.9 (+18)
+the rope exit sinks with the rover: tipping was counted too hard 45.6   +2.5 | 44.3   +2.7 (+18)

@@ -1,109 +1,109 @@
 set,T_doubles,reading,machine,test,backs_out,anchor,stayed_out,lost
 1,False,base,"today, alarm + back out",5 N/kg,29.64,1.03,0.00,69.33
 1,False,base,"today, without both",5 N/kg,0.00,0.89,0.00,99.11
-1,False,base,"launcher cocks itself (B2, 3 throws)",5 N/kg,29.64,14.61,0.00,55.76
-1,False,base,"launcher cocked by hand (B2, 1, no test)",5 N/kg,29.64,12.62,0.00,57.74
-1,False,base,arm every 4 m (0.9),5 N/kg,24.23,17.18,19.77,38.83
-1,False,base,"arm, camera chooses (0.35)",5 N/kg,27.46,6.54,7.79,58.22
-1,False,base,"lever (0.9, 3 tries)",5 N/kg,24.23,17.30,19.77,38.70
-1,False,base,person (0.9),5 N/kg,25.93,24.07,14.58,35.42
-1,False,base,"lever, 1 try",5 N/kg,16.94,10.46,43.65,28.95
-1,False,base,"lever, 0.35",5 N/kg,27.46,6.58,7.79,58.17
+1,False,base,"launcher cocks itself (B2, 3 throws)",5 N/kg,29.64,17.15,0.00,53.22
+1,False,base,"launcher cocked by hand (B2, 1, no test)",5 N/kg,29.64,14.39,0.00,55.97
+1,False,base,arm every 4 m (0.9),5 N/kg,24.23,19.87,19.77,36.13
+1,False,base,"arm, camera chooses (0.35)",5 N/kg,27.46,7.47,7.79,57.27
+1,False,base,"lever (0.9, 3 tries)",5 N/kg,24.23,20.37,19.77,35.63
+1,False,base,person (0.9),5 N/kg,25.93,28.49,14.58,31.00
+1,False,base,"lever, 1 try",5 N/kg,16.94,12.23,43.65,27.18
+1,False,base,"lever, 0.35",5 N/kg,27.46,7.67,7.79,57.09
 1,False,base,"today, alarm + back out",hard,29.64,1.03,0.00,69.33
 1,False,base,"today, without both",hard,0.00,0.89,0.00,99.11
-1,False,base,"launcher cocks itself (B2, 3 throws)",hard,29.64,16.56,0.00,53.80
-1,False,base,"launcher cocked by hand (B2, 1, no test)",hard,29.64,12.62,0.00,57.74
-1,False,base,arm every 4 m (0.9),hard,26.98,19.64,18.59,34.80
-1,False,base,"arm, camera chooses (0.35)",hard,28.44,7.55,7.49,56.52
-1,False,base,"lever (0.9, 3 tries)",hard,27.00,20.02,17.17,35.81
-1,False,base,person (0.9),hard,29.04,26.87,10.31,33.78
-1,False,base,"lever, 1 try",hard,20.16,12.96,39.31,27.57
-1,False,base,"lever, 0.35",hard,28.45,7.73,6.88,56.95
-1,False,broken arm = stays out,arm every 4 m (0.9),5 N/kg,20.20,17.18,33.31,29.31
-1,False,broken arm = stays out,"arm, camera chooses (0.35)",5 N/kg,25.91,6.54,13.04,54.52
-1,False,broken arm = stays out,"lever (0.9, 3 tries)",5 N/kg,20.20,17.30,33.31,29.19
-1,False,broken arm = stays out,person (0.9),5 N/kg,25.93,24.07,14.58,35.42
-1,False,broken arm = stays out,"lever, 1 try",5 N/kg,12.91,10.46,57.20,19.44
-1,False,broken arm = stays out,"lever, 0.35",5 N/kg,25.91,6.58,13.04,54.47
-1,False,broken arm = stays out,arm every 4 m (0.9),hard,22.95,19.64,32.13,25.28
-1,False,broken arm = stays out,"arm, camera chooses (0.35)",hard,26.89,7.55,12.73,52.82
-1,False,broken arm = stays out,"lever (0.9, 3 tries)",hard,22.96,20.02,30.71,26.30
-1,False,broken arm = stays out,person (0.9),hard,29.04,26.87,10.31,33.78
-1,False,broken arm = stays out,"lever, 1 try",hard,16.12,12.96,52.86,18.05
-1,False,broken arm = stays out,"lever, 0.35",hard,26.90,7.73,12.12,53.25
-1,False,stay counted after backing,arm every 4 m (0.9),5 N/kg,29.64,17.18,14.37,38.83
-1,False,stay counted after backing,"arm, camera chooses (0.35)",5 N/kg,29.64,6.54,5.62,58.22
-1,False,stay counted after backing,"lever (0.9, 3 tries)",5 N/kg,29.64,17.30,14.37,38.70
-1,False,stay counted after backing,person (0.9),5 N/kg,29.64,24.07,10.87,35.42
-1,False,stay counted after backing,"lever, 1 try",5 N/kg,29.64,10.46,30.95,28.95
-1,False,stay counted after backing,"lever, 0.35",5 N/kg,29.64,6.58,5.62,58.17
-1,False,stay counted after backing,arm every 4 m (0.9),hard,29.64,19.64,15.93,34.80
-1,False,stay counted after backing,"arm, camera chooses (0.35)",hard,29.64,7.55,6.29,56.52
-1,False,stay counted after backing,"lever (0.9, 3 tries)",hard,29.64,20.02,14.53,35.81
-1,False,stay counted after backing,person (0.9),hard,29.64,26.87,9.71,33.78
-1,False,stay counted after backing,"lever, 1 try",hard,29.64,12.96,29.84,27.57
-1,False,stay counted after backing,"lever, 0.35",hard,29.64,7.73,5.68,56.95
-2,False,base,"today, alarm + back out",5 N/kg,12.75,0.52,0.00,86.73
-2,False,base,"today, without both",5 N/kg,0.00,0.32,0.00,99.68
-2,False,base,"launcher cocks itself (B2, 3 throws)",5 N/kg,12.75,14.37,0.00,72.89
-2,False,base,"launcher cocked by hand (B2, 1, no test)",5 N/kg,12.75,12.46,0.00,74.79
-2,False,base,arm every 4 m (0.9),5 N/kg,10.20,19.04,20.30,50.45
-2,False,base,"arm, camera chooses (0.35)",5 N/kg,11.69,6.99,7.83,73.50
-2,False,base,"lever (0.9, 3 tries)",5 N/kg,10.20,19.29,20.30,50.20
-2,False,base,person (0.9),5 N/kg,10.91,26.75,15.39,46.95
-2,False,base,"lever, 1 try",5 N/kg,7.06,11.26,44.45,37.23
-2,False,base,"lever, 0.35",5 N/kg,11.69,7.08,7.83,73.41
-2,False,base,"today, alarm + back out",hard,12.75,0.52,0.00,86.73
-2,False,base,"today, without both",hard,0.00,0.32,0.00,99.68
-2,False,base,"launcher cocks itself (B2, 3 throws)",hard,12.75,15.36,0.00,71.89
-2,False,base,"launcher cocked by hand (B2, 1, no test)",hard,12.75,12.46,0.00,74.79
-2,False,base,arm every 4 m (0.9),hard,11.50,20.67,23.16,44.67
-2,False,base,"arm, camera chooses (0.35)",hard,12.21,7.54,8.86,71.40
-2,False,base,"lever (0.9, 3 tries)",hard,11.52,21.29,21.29,45.91
-2,False,base,person (0.9),hard,12.46,29.00,14.03,44.51
-2,False,base,"lever, 1 try",hard,8.54,13.01,43.46,34.99
-2,False,base,"lever, 0.35",hard,12.21,7.75,8.25,71.79
-2,False,broken arm = stays out,arm every 4 m (0.9),5 N/kg,8.66,19.04,33.75,38.55
-2,False,broken arm = stays out,"arm, camera chooses (0.35)",5 N/kg,11.04,6.99,12.84,69.14
-2,False,broken arm = stays out,"lever (0.9, 3 tries)",5 N/kg,8.66,19.29,33.75,38.30
-2,False,broken arm = stays out,person (0.9),5 N/kg,10.91,26.75,15.39,46.95
-2,False,broken arm = stays out,"lever, 1 try",5 N/kg,5.52,11.26,57.89,25.33
-2,False,broken arm = stays out,"lever, 0.35",5 N/kg,11.04,7.08,12.84,69.04
-2,False,broken arm = stays out,arm every 4 m (0.9),hard,9.96,20.67,36.60,32.77
-2,False,broken arm = stays out,"arm, camera chooses (0.35)",hard,11.56,7.54,13.87,67.03
-2,False,broken arm = stays out,"lever (0.9, 3 tries)",hard,9.98,21.29,34.73,34.00
-2,False,broken arm = stays out,person (0.9),hard,12.46,29.00,14.03,44.51
-2,False,broken arm = stays out,"lever, 1 try",hard,7.00,13.01,56.91,23.09
-2,False,broken arm = stays out,"lever, 0.35",hard,11.56,7.75,13.27,67.42
-2,False,stay counted after backing,arm every 4 m (0.9),5 N/kg,12.75,19.04,17.75,50.45
-2,False,stay counted after backing,"arm, camera chooses (0.35)",5 N/kg,12.75,6.99,6.76,73.50
-2,False,stay counted after backing,"lever (0.9, 3 tries)",5 N/kg,12.75,19.29,17.75,50.20
-2,False,stay counted after backing,person (0.9),5 N/kg,12.75,26.75,13.55,46.95
-2,False,stay counted after backing,"lever, 1 try",5 N/kg,12.75,11.26,38.76,37.23
-2,False,stay counted after backing,"lever, 0.35",5 N/kg,12.75,7.08,6.76,73.41
-2,False,stay counted after backing,arm every 4 m (0.9),hard,12.75,20.67,21.91,44.67
-2,False,stay counted after backing,"arm, camera chooses (0.35)",hard,12.75,7.54,8.31,71.40
-2,False,stay counted after backing,"lever (0.9, 3 tries)",hard,12.75,21.29,20.05,45.91
-2,False,stay counted after backing,person (0.9),hard,12.75,29.00,13.74,44.51
-2,False,stay counted after backing,"lever, 1 try",hard,12.75,13.01,39.25,34.99
-2,False,stay counted after backing,"lever, 0.35",hard,12.75,7.75,7.71,71.79
-2,True,base,"today, alarm + back out",5 N/kg,12.87,0.53,0.00,86.61
+1,False,base,"launcher cocks itself (B2, 3 throws)",hard,29.64,18.36,0.00,52.01
+1,False,base,"launcher cocked by hand (B2, 1, no test)",hard,29.64,14.39,0.00,55.97
+1,False,base,arm every 4 m (0.9),hard,26.98,21.93,23.57,27.51
+1,False,base,"arm, camera chooses (0.35)",hard,28.44,8.30,9.33,53.93
+1,False,base,"lever (0.9, 3 tries)",hard,27.00,22.61,21.91,28.49
+1,False,base,person (0.9),hard,29.04,30.84,15.85,24.27
+1,False,base,"lever, 1 try",hard,20.16,14.11,42.81,22.93
+1,False,base,"lever, 0.35",hard,28.45,8.59,8.66,54.30
+1,False,broken arm = stays out,arm every 4 m (0.9),5 N/kg,20.20,19.87,33.31,26.61
+1,False,broken arm = stays out,"arm, camera chooses (0.35)",5 N/kg,25.91,7.47,13.04,53.58
+1,False,broken arm = stays out,"lever (0.9, 3 tries)",5 N/kg,20.20,20.37,33.31,26.11
+1,False,broken arm = stays out,person (0.9),5 N/kg,25.93,28.49,14.58,31.00
+1,False,broken arm = stays out,"lever, 1 try",5 N/kg,12.91,12.23,57.20,17.66
+1,False,broken arm = stays out,"lever, 0.35",5 N/kg,25.91,7.67,13.04,53.38
+1,False,broken arm = stays out,arm every 4 m (0.9),hard,22.95,21.93,37.12,18.00
+1,False,broken arm = stays out,"arm, camera chooses (0.35)",hard,26.89,8.30,14.57,50.23
+1,False,broken arm = stays out,"lever (0.9, 3 tries)",hard,22.96,22.61,35.45,18.98
+1,False,broken arm = stays out,person (0.9),hard,29.04,30.84,15.85,24.27
+1,False,broken arm = stays out,"lever, 1 try",hard,16.12,14.11,56.36,13.41
+1,False,broken arm = stays out,"lever, 0.35",hard,26.90,8.59,13.90,50.60
+1,False,stay counted after backing,arm every 4 m (0.9),5 N/kg,29.64,19.87,14.37,36.13
+1,False,stay counted after backing,"arm, camera chooses (0.35)",5 N/kg,29.64,7.47,5.62,57.27
+1,False,stay counted after backing,"lever (0.9, 3 tries)",5 N/kg,29.64,20.37,14.37,35.63
+1,False,stay counted after backing,person (0.9),5 N/kg,29.64,28.49,10.87,31.00
+1,False,stay counted after backing,"lever, 1 try",5 N/kg,29.64,12.23,30.95,27.18
+1,False,stay counted after backing,"lever, 0.35",5 N/kg,29.64,7.67,5.62,57.09
+1,False,stay counted after backing,arm every 4 m (0.9),hard,29.64,21.93,20.92,27.51
+1,False,stay counted after backing,"arm, camera chooses (0.35)",hard,29.64,8.30,8.13,53.93
+1,False,stay counted after backing,"lever (0.9, 3 tries)",hard,29.64,22.61,19.27,28.49
+1,False,stay counted after backing,person (0.9),hard,29.64,30.84,15.26,24.27
+1,False,stay counted after backing,"lever, 1 try",hard,29.64,14.11,33.34,22.93
+1,False,stay counted after backing,"lever, 0.35",hard,29.64,8.59,7.47,54.30
+2,False,base,"today, alarm + back out",5 N/kg,12.75,0.53,0.00,86.72
+2,False,base,"today, without both",5 N/kg,0.00,0.33,0.00,99.67
+2,False,base,"launcher cocks itself (B2, 3 throws)",5 N/kg,12.75,16.70,0.00,70.56
+2,False,base,"launcher cocked by hand (B2, 1, no test)",5 N/kg,12.75,14.05,0.00,73.19
+2,False,base,arm every 4 m (0.9),5 N/kg,10.20,21.21,20.30,48.28
+2,False,base,"arm, camera chooses (0.35)",5 N/kg,11.69,7.78,7.83,72.71
+2,False,base,"lever (0.9, 3 tries)",5 N/kg,10.20,21.76,20.30,47.73
+2,False,base,person (0.9),5 N/kg,10.91,30.43,15.39,43.27
+2,False,base,"lever, 1 try",5 N/kg,7.06,12.79,44.45,35.70
+2,False,base,"lever, 0.35",5 N/kg,11.69,7.99,7.83,72.50
+2,False,base,"today, alarm + back out",hard,12.75,0.53,0.00,86.72
+2,False,base,"today, without both",hard,0.00,0.33,0.00,99.67
+2,False,base,"launcher cocks itself (B2, 3 throws)",hard,12.75,16.82,0.00,70.43
+2,False,base,"launcher cocked by hand (B2, 1, no test)",hard,12.75,14.05,0.00,73.19
+2,False,base,arm every 4 m (0.9),hard,11.50,22.05,30.16,36.29
+2,False,base,"arm, camera chooses (0.35)",hard,12.21,8.02,11.61,68.17
+2,False,base,"lever (0.9, 3 tries)",hard,11.52,22.98,27.68,37.83
+2,False,base,person (0.9),hard,12.46,31.80,21.47,34.27
+2,False,base,"lever, 1 try",hard,8.54,13.85,47.93,29.68
+2,False,base,"lever, 0.35",hard,12.21,8.37,10.68,68.75
+2,False,broken arm = stays out,arm every 4 m (0.9),5 N/kg,8.66,21.21,33.75,36.38
+2,False,broken arm = stays out,"arm, camera chooses (0.35)",5 N/kg,11.04,7.78,12.84,68.34
+2,False,broken arm = stays out,"lever (0.9, 3 tries)",5 N/kg,8.66,21.76,33.75,35.83
+2,False,broken arm = stays out,person (0.9),5 N/kg,10.91,30.43,15.39,43.27
+2,False,broken arm = stays out,"lever, 1 try",5 N/kg,5.52,12.79,57.89,23.80
+2,False,broken arm = stays out,"lever, 0.35",5 N/kg,11.04,7.99,12.84,68.13
+2,False,broken arm = stays out,arm every 4 m (0.9),hard,9.96,22.05,43.60,24.39
+2,False,broken arm = stays out,"arm, camera chooses (0.35)",hard,11.56,8.02,16.62,63.80
+2,False,broken arm = stays out,"lever (0.9, 3 tries)",hard,9.98,22.98,41.12,25.92
+2,False,broken arm = stays out,person (0.9),hard,12.46,31.80,21.47,34.27
+2,False,broken arm = stays out,"lever, 1 try",hard,7.00,13.85,61.38,17.78
+2,False,broken arm = stays out,"lever, 0.35",hard,11.56,8.37,15.69,64.39
+2,False,stay counted after backing,arm every 4 m (0.9),5 N/kg,12.75,21.21,17.75,48.28
+2,False,stay counted after backing,"arm, camera chooses (0.35)",5 N/kg,12.75,7.78,6.76,72.71
+2,False,stay counted after backing,"lever (0.9, 3 tries)",5 N/kg,12.75,21.76,17.75,47.73
+2,False,stay counted after backing,person (0.9),5 N/kg,12.75,30.43,13.55,43.27
+2,False,stay counted after backing,"lever, 1 try",5 N/kg,12.75,12.79,38.76,35.70
+2,False,stay counted after backing,"lever, 0.35",5 N/kg,12.75,7.99,6.76,72.50
+2,False,stay counted after backing,arm every 4 m (0.9),hard,12.75,22.05,28.91,36.29
+2,False,stay counted after backing,"arm, camera chooses (0.35)",hard,12.75,8.02,11.06,68.17
+2,False,stay counted after backing,"lever (0.9, 3 tries)",hard,12.75,22.98,26.45,37.83
+2,False,stay counted after backing,person (0.9),hard,12.75,31.80,21.18,34.27
+2,False,stay counted after backing,"lever, 1 try",hard,12.75,13.85,43.72,29.68
+2,False,stay counted after backing,"lever, 0.35",hard,12.75,8.37,10.13,68.75
+2,True,base,"today, alarm + back out",5 N/kg,12.87,0.54,0.00,86.59
 2,True,base,"today, without both",5 N/kg,0.00,0.33,0.00,99.67
-2,True,base,"launcher cocks itself (B2, 3 throws)",5 N/kg,12.87,14.42,0.00,72.72
-2,True,base,"launcher cocked by hand (B2, 1, no test)",5 N/kg,12.87,12.49,0.00,74.64
-2,True,base,arm every 4 m (0.9),5 N/kg,10.27,19.61,20.39,49.73
-2,True,base,"arm, camera chooses (0.35)",5 N/kg,11.78,7.22,7.83,73.17
-2,True,base,"lever (0.9, 3 tries)",5 N/kg,10.27,19.89,20.39,49.46
-2,True,base,person (0.9),5 N/kg,11.02,27.59,15.40,45.99
-2,True,base,"lever, 1 try",5 N/kg,7.12,11.61,44.44,36.83
-2,True,base,"lever, 0.35",5 N/kg,11.78,7.32,7.83,73.07
-2,True,base,"today, alarm + back out",hard,12.87,0.53,0.00,86.61
+2,True,base,"launcher cocks itself (B2, 3 throws)",5 N/kg,12.87,16.91,0.00,70.22
+2,True,base,"launcher cocked by hand (B2, 1, no test)",5 N/kg,12.87,14.19,0.00,72.95
+2,True,base,arm every 4 m (0.9),5 N/kg,10.27,22.27,20.39,47.08
+2,True,base,"arm, camera chooses (0.35)",5 N/kg,11.78,8.15,7.83,72.23
+2,True,base,"lever (0.9, 3 tries)",5 N/kg,10.27,22.88,20.39,46.47
+2,True,base,person (0.9),5 N/kg,11.02,31.97,15.40,41.62
+2,True,base,"lever, 1 try",5 N/kg,7.12,13.48,44.44,34.95
+2,True,base,"lever, 0.35",5 N/kg,11.78,8.38,7.83,72.00
+2,True,base,"today, alarm + back out",hard,12.87,0.54,0.00,86.59
 2,True,base,"today, without both",hard,0.00,0.33,0.00,99.67
-2,True,base,"launcher cocks itself (B2, 3 throws)",hard,12.87,15.41,0.00,71.72
-2,True,base,"launcher cocked by hand (B2, 1, no test)",hard,12.87,12.49,0.00,74.64
-2,True,base,arm every 4 m (0.9),hard,11.59,21.30,23.11,43.99
-2,True,base,"arm, camera chooses (0.35)",hard,12.31,7.81,8.79,71.09
-2,True,base,"lever (0.9, 3 tries)",hard,11.61,21.95,21.25,45.18
-2,True,base,person (0.9),hard,12.57,29.95,13.96,43.52
-2,True,base,"lever, 1 try",hard,8.61,13.43,43.39,34.58
-2,True,base,"lever, 0.35",hard,12.31,8.03,8.20,71.47
+2,True,base,"launcher cocks itself (B2, 3 throws)",hard,12.87,16.99,0.00,70.14
+2,True,base,"launcher cocked by hand (B2, 1, no test)",hard,12.87,14.19,0.00,72.95
+2,True,base,arm every 4 m (0.9),hard,11.59,23.11,29.87,35.43
+2,True,base,"arm, camera chooses (0.35)",hard,12.31,8.40,11.46,67.83
+2,True,base,"lever (0.9, 3 tries)",hard,11.61,24.07,27.40,36.92
+2,True,base,person (0.9),hard,12.57,33.37,21.18,32.88
+2,True,base,"lever, 1 try",hard,8.61,14.52,47.70,29.18
+2,True,base,"lever, 0.35",hard,12.31,8.76,10.54,68.39

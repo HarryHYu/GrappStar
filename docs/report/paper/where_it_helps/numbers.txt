@@ -7,63 +7,63 @@ anchor holds 6 N           2    3    5    7   10   15   20   30   45   60  kg
   moist sand               4    4    2    1    0    0    0    0    0    0
   garden soil              4    4    2    1    1    0    0    0    0    0
   mud                      3    3    1    1    0    0    0    0    0    0
-  Moon dust               17   22   18   14    9    6    4    2    1    1
+  Moon dust               22   27   20   14    9    6    4    2    1    1
 
 anchor holds 40 N           2    3    5    7   10   15   20   30   45   60  kg
-  dry sand                 0    8   22   17   12    8    5    2    2    1
-  moist sand               0    7   18   14   11    6    4    2    1    1
-  garden soil              0    7   19   15   11    6    5    3    1    1
-  mud                      0    6   17   13    9    6    4    3    1    1
-  Moon dust                0   10   33   32   30   29   26   21   17   11
+  dry sand                 0   10   24   17   12    8    5    2    2    1
+  moist sand               0    8   20   15   11    6    4    2    1    1
+  garden soil              0    8   21   15   11    6    5    3    1    1
+  mud                      0    8   18   13    9    6    4    3    1    1
+  Moon dust                0   14   48   44   42   38   33   24   17   11
 
 anchor holds 75 N           2    3    5    7   10   15   20   30   45   60  kg
-  dry sand                 0    6   22   27   23   16   12    6    4    3
-  moist sand               0    5   18   23   19   13   10    6    3    2
-  garden soil              0    5   19   24   20   13   10    6    3    2
-  mud                      0    0   11   18   18   13    9    6    4    2
-  Moon dust                0    6   27   35   34   33   31   28   26   22
+  dry sand                 0    8   28   32   25   16   12    6    4    3
+  moist sand               0    6   22   27   20   13   10    6    3    2
+  garden soil              0    7   23   27   22   13   10    6    3    2
+  mud                      0    0   14   22   20   13    9    6    4    2
+  Moon dust                0    9   38   49   48   46   43   35   31   24
 
 anchor holds 200 N           2    3    5    7   10   15   20   30   45   60  kg
-  dry sand                 0    0    2   12   25   31   27   21   15   10
-  moist sand               0    0    2   10   21   24   23   18   11    9
-  garden soil              0    0    2   10   22   27   25   19   12    9
-  mud                      0    0    0    3   13   27   24   19   13    9
-  Moon dust                0    0    2   14   29   40   36   34   34   33
+  dry sand                 0    0    4   17   33   39   32   22   15   10
+  moist sand               0    0    3   13   27   30   27   19   11    9
+  garden soil              0    0    3   13   29   32   29   20   12    9
+  mud                      0    0    0    5   18   34   29   20   13    9
+  Moon dust                0    0    4   21   42   54   51   48   47   43
 
 anchor holds 1000 N           2    3    5    7   10   15   20   30   45   60  kg
-  dry sand                 0    0    0    0    0    0    9   27   38   35
-  moist sand               0    0    0    0    0    0    8   24   31   28
-  garden soil              0    0    0    0    0    0    9   24   32   32
-  mud                      0    0    0    0    0    0    3   17   34   32
-  Moon dust                0    0    0    0    0    0   10   29   43   43
+  dry sand                 0    0    0    0    0    0   13   37   50   45
+  moist sand               0    0    0    0    0    0   11   31   40   36
+  garden soil              0    0    0    0    0    0   12   32   42   40
+  mud                      0    0    0    0    0    0    4   24   45   40
+  Moon dust                0    0    0    0    0    0   15   43   61   58
 
 THREE WAYS, mean of all weights: wheels only | 6 N rope only / with wheels | 40 N rope only / with wheels | 75 N rope only / with wheels | 200 N rope only / with wheels | 1000 N rope only / with wheels
-  dry sand        26 |   0 /   5 |   1 /  16 |   3 /  23 |   6 /  25 |   8 /  18
-  moist sand      36 |   0 /   6 |   1 /  18 |   3 /  24 |   5 /  26 |   7 /  18
-  garden soil     31 |   0 /   5 |   1 /  16 |   3 /  22 |   6 /  25 |   8 /  17
-  mud             22 |   0 /   3 |   1 /  12 |   2 /  15 |   5 /  18 |   7 /  14
-  Moon dust       26 |   2 /  19 |  10 /  37 |  13 /  41 |  14 /  37 |  10 /  20
+  dry sand        26 |   0 /   5 |   1 /  17 |   5 /  24 |   9 /  28 |  14 /  22
+  moist sand      36 |   0 /   6 |   1 /  18 |   4 /  25 |   9 /  28 |  13 /  21
+  garden soil     31 |   0 /   5 |   2 /  16 |   5 /  23 |  10 /  27 |  14 /  20
+  mud             22 |   0 /   3 |   1 /  12 |   3 /  16 |   7 /  20 |  11 /  16
+  Moon dust       26 |   3 /  21 |  19 /  43 |  26 /  49 |  28 /  45 |  18 /  25
 
 needed pull, middle, N, light set (40 N): dry sand: 34/61/169/332  moist sand: 26/46/134/252  garden soil: 29/52/144/290  mud: 41/68/168/308  Moon dust: 5/10/28/53  at 5/10/30/60 kg
 
 IF ONE THING IS DIFFERENT: free only because of the anchor, mean over all grounds and weights | the same for 5 to 15 kg in dry sand
-  as written in INPUTS.md                       3    9   13   14   10  |    1   14   22   16    0
-  thrown as today: sits in 15 of 100            1    3    5    5    5  |    0    3    5    5    0
-  sits always                                   4   12   17   18   12  |    1   17   26   19    0
-  rope 0.55 m up, as our launcher of today      1    4    5    5    4  |    1    5    6    4    0
-  carries half of its weight                    3   12   15   18   14  |    1   14   24   26    3
-  carries anything                              3   14   19   27   37  |    1   14   24   33   39
+  as written in INPUTS.md                       3   11   15   18   13  |    1   14   25   22    0
+  thrown as today: sits in 15 of 100            1    3    5    6    6  |    0    3    6    6    0
+  sits always                                   4   15   20   23   17  |    1   17   29   27    0
+  rope 0.55 m up, as our launcher of today      1    4    5    6    5  |    1    6    6    4    0
+  carries half of its weight                    3   14   19   23   19  |    1   14   27   35    5
+  carries anything                              3   17   25   37   52  |    1   14   27   45   57
   tipping never matters                         3   11   16   19   14  |    1   14   25   24    0
-  level ground                                  7   19   24   25   16  |    4   30   41   29    0
-  15 degrees uphill                             0    1    2    3    4  |    0    1    3    5    0
-  wheels in 0.3 to 0.7 of the radius            4   10   12   12    8  |    2   17   20   15    0
-  wheels in to the axles and deeper             1    7   10   12   10  |    0    9   16   13    0
-  motors never dead                             3   11   14   15   10  |    1   17   24   18    0
-  motors always dead                            1    3    6    8    8  |    0    2    8   10    0
-  drag of turning wheels 1.5 times              2    8   11   13    9  |    1   11   18   14    0
-  drag of turning wheels two thirds             3   11   14   15   10  |    2   17   24   18    0
-  own push of the wheels half                   3   11   15   17   11  |    1   18   25   19    0
-  backing out easier, k 0.3 to 0.8              1    5    7    8    6  |    0    7   13   11    0
-  backing out harder, k 0.7 to 1.1              3   10   14   15   11  |    1   15   23   17    0
-  all needed pulls 1.5 times                    2    6    8    9    6  |    0    9   14   10    0
-  all needed pulls two thirds                   5   14   19   21   14  |    2   22   32   25    0
+  level ground                                  7   21   27   29   20  |    4   31   44   35    0
+  15 degrees uphill                             0    2    4    6    7  |    0    1    4    8    0
+  wheels in 0.3 to 0.7 of the radius            4   10   13   13    8  |    2   17   21   16    0
+  wheels in to the axles and deeper             2   10   15   18   15  |    0   10   22   24    0
+  motors never dead                             3   12   16   18   13  |    1   17   27   24    0
+  motors always dead                            1    5    9   13   14  |    0    3   11   17    0
+  drag of turning wheels 1.5 times              2   10   14   17   14  |    1   11   21   21    0
+  drag of turning wheels two thirds             4   12   16   17   12  |    2   18   26   22    0
+  own push of the wheels half                   4   13   18   20   15  |    1   18   29   25    0
+  backing out easier, k 0.3 to 0.8              1    6   10   12    9  |    0    7   16   17    0
+  backing out harder, k 0.7 to 1.1              3   12   16   19   14  |    1   15   26   23    0
+  all needed pulls 1.5 times                    2    7   10   12   10  |    0    9   16   15    0
+  all needed pulls two thirds                   5   16   21   23   16  |    2   23   35   29    0

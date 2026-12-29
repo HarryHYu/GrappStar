@@ -1,5 +1,7 @@
 # A strict referee reads the paper
 
+**Corrected 29 December: tipping was counted too hard.** This review was written before that. Its questions still hold. Numbers in it that changed, old and now: thrown anchor of 100 that need more help 15 / 13, now 17 / 15; anchor alone 16 / 10, now 19 / 12; arm 42 and 30, now 44 and 33; launcher 42 and 25, now 44 and 27; anchor range 6 to 19, now 8 to 22; map at 7 kg 47 and 32, now 54 and 38. Alarm and reversing do not change.
+
 29 December 2026. **Everything here is about a calculation. Nothing was tested.** Numbers marked (R) are new small runs of `system/chain.py` with 40,000 rovers for this review; all others are in the files of this folder.
 
 **What happened after this review:** it speaks about the first draft. Points 1 to 9 of part 3 are worked into the paper now (numbers in `fair.txt`; the thrown anchor with no alarm is counted there too). Point 10, a measurement of our own, is open, and so is the student's own part in question 10. Reasons 2 and 5 of the verdict still stand.

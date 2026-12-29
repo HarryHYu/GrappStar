@@ -6,11 +6,13 @@ plt.rcParams.update({"font.family": "Liberation Sans", "font.size": 9, "hatch.li
 # name, columns of the sum, fill, sign inside the square
 KIND = [("only had to reverse", ("backs out, also without the alarm",), "#1c5cab", "", "w"), ("reverses in time because of the alarm", ("backs out because of the alarm",), "#1c5cab", "o", "w"), ("pulled out with the anchor", ("anchor",), "#7ed0b8", "+", INK), ("stays out of the hole", ("stays out, safe",), "#ffe3a3", "-", INK),
         ("lost: would tip over", ("would tip over",), "#ffffff", "/", INK), ("lost: line, blade, arm or anchor fails", ("breaks or line jams", "gives up, no anchor passed the test", "anchor does not sit", "pull too weak"), "#ffffff", "x", INK), ("lost: no anchor here", ("no anchor there", "stuck"), "#ffffff", "", INK)]
-SHOW = [("today", "Today's machine"), ("none", "Alarm, no anchor"), ("light launcher, cocked by hand", "Light launcher"), ("arm, sets every 4 m", "Arm, sets every 4 m"), ("arm, camera chooses where", "Arm, camera chooses")]
+SHOW = [("today", "Today's launcher"), ("none", "Alarm, no anchor"), ("light launcher, cocked by hand", "Light launcher"), ("arm, sets every 4 m", "Arm, sets every 4 m"), ("arm, camera chooses where", "Arm, camera chooses")]
 
 
 def whole(v):
-    f = np.floor(v).astype(int); [f.__setitem__(i, f[i]+1) for i in np.argsort(f-v)[:100-f.sum()]]; return f
+    """whole rovers that add up to 100, and the first three (all that come out) to their own rounded sum"""
+    def share(x, n): f = np.floor(x).astype(int); [f.__setitem__(i, f[i]+1) for i in np.argsort(f-x)[:max(0, n-f.sum())]]; return f
+    out = int(round(v[:3].sum())); return np.concatenate([share(v[:3], out), share(v[3:], 100-out)])
 
 
 def square(ax, x, y, k, s=.84):

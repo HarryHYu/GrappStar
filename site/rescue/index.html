@@ -21,7 +21,7 @@ main{max-width:1100px;margin:0 auto;padding:10px;display:grid;gap:10px;grid-temp
 section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;min-width:0}
 #scene{position:sticky;top:0;z-index:3;padding:6px}
 canvas{width:100%;height:30vh;height:30svh;min-height:170px;display:block;border-radius:10px}
-#presets{margin-bottom:4px}#presets button{flex:1;padding:6px 4px;font-size:14px}
+#presets{margin-bottom:4px}#presets button{flex:1 1 44%;padding:6px 4px;font-size:14px}
 .big{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}
 .big b{font-size:64px;line-height:1;color:var(--o);font-variant-numeric:tabular-nums}
 .big span{font-size:18px;font-weight:700}
@@ -50,7 +50,7 @@ table{border-collapse:collapse;width:100%;font-size:12px}td,th{border:1px solid 
 <main id="main">
 <section id="scene"><canvas id="c" role="img" aria-label="A rover on the ground pulling itself on a rope towards its anchor"></canvas><p id="caption" class="small" aria-live="polite"></p></section>
 <section id="controls" aria-label="Settings">
-<div class="row" id="presets"><button id="p0">Our launcher today</button><button id="p1">Low rope</button><button id="p2">Best case</button></div>
+<div class="row" id="presets"><button id="p0">Our launcher today</button><button id="p1">Low rope</button><button id="p2">Best case</button><button id="p3">Today's launcher + five changes</button></div>
 <label for="kg">Rover weight <output id="o_kg"></output></label><input type="range" id="kg" min="0" max="58" step="1">
 <label for="ground">Ground</label><select id="ground"></select>
 <label for="depth">How deep it sits <output id="o_depth"></output></label><input type="range" id="depth" min="3" max="15" step="1">
@@ -155,15 +155,16 @@ function why(s, R) {
 }
 
 /* ---------- the settings on screen ---------- */
-let S = { kg: 7, ground: 0, depth: 1, slope: 3, rope: 10, anchor: "dive", wheels: true }, RES = null, pick = 0, t0 = 0, quiz = null;
+let CHAIN = false, S = { kg: 7, ground: 0, depth: 1, slope: 3, rope: 10, anchor: "dive", wheels: true }, RES = null, pick = 0, t0 = 0, quiz = null;
 GROUNDS.forEach((g, i) => $("ground").add(new Option(g[0], i)));
 KEYS.forEach(k => $("anchor").add(new Option(ANCHORS[k].name, k)));
 $("tab").innerHTML = "<tr><th>Anchor</th>" + GROUNDS.map(g => `<th>${g[0]}</th>`).join("") + "<th>Set, kg</th></tr>" + KEYS.map(k => `<tr><th>${ANCHORS[k].name}</th>${ANCHORS[k].hold.map(v => `<td>${v ?? "nobody knows"}</td>`).join("")}<td>${ANCHORS[k].kg[1] ? [...new Set(ANCHORS[k].kg)].join(" to ") : "not counted"}</td></tr>`).join("");
 const depthWord = d => d <= .5 ? "a little" : d < .95 ? "well in" : d <= 1.05 ? "up to the axles" : "belly drags";
-function show() {
+function show(chain) {
+  CHAIN = chain === true;
   $("kg").value = kgIndex(S.kg); $("ground").value = S.ground; $("depth").value = Math.round(S.depth * 10); $("slope").value = S.slope; $("rope").value = S.rope; $("anchor").value = S.anchor;
   $("o_kg").textContent = `${S.kg} kg`; $("o_depth").textContent = depthWord(S.depth); $("o_slope").textContent = `${S.slope}°`; $("o_rope").textContent = `${S.rope} cm high`;
-  PRESETS.forEach((p, i) => $("p" + i).classList.toggle("on", Object.keys(p).every(k => p[k] === S[k]))); $("wYes").classList.toggle("on", S.wheels); $("wNo").classList.toggle("on", !S.wheels);
+  PRESETS.forEach((p, i) => $("p" + i).classList.toggle("on", Object.keys(p).every(k => p[k] === S[k]))); $("p3").classList.remove("on"); $("wYes").classList.toggle("on", S.wheels); $("wNo").classList.toggle("on", !S.wheels);
   $("anote").textContent = ANCHORS[S.anchor].note;
   RES = solve(S); t0 = performance.now();
   const dots = $("dots"); dots.textContent = ""; $("key").textContent = "";
@@ -181,12 +182,22 @@ function show() {
   if (stuck && S.rope !== 55) { const hi = solve({ ...S, rope: 55 }), lo = solve({ ...S, rope: 10 }); bits.push(`Rope at 10 cm: ${Math.round(lo.out)}. Rope at 55 cm, as on our launcher today: ${Math.round(hi.out)}.`); }
   if (stuck && !ANCHORS[S.anchor].hand) bits.push(`This is with the anchor laid down well. Thrown as today (it sits about 15 times in 100): ${Math.round(solve(S, { sits: .15 }).out)}.`);
   $("extra").textContent = bits.join(" ");
+  if (CHAIN) return showChain();
   const common = ["out", "rip", "tip", "stall", "heavy"].sort((a, b) => RES[b] - RES[a])[0];
   choose(stuck ? Math.max(0, list.findIndex(c => c.res === common)) : -1);
 }
 function choose(i) {
   pick = i; t0 = performance.now();
   [...$("dots").children].forEach((d, j) => d.classList.toggle("sel", j === i));
+}
+
+function showChain() {                    // from where_it_helps/system/RESULT.md of the study: its whole chain, not the sum of the sliders
+  $("num").textContent = "21 to 40"; $("of").textContent = "of 100 get out";
+  $("spread").textContent = "21 with the pull from a simulation of sand grains, 40 with our guessed pull.";
+  $("why").textContent = "Back straight out, an alarm, wheels turning, a diving blade, a low rope.";
+  $("dots").textContent = ""; $("key").textContent = ""; pick = -1;
+  $("extra").textContent = "Rovers of 5 to 10 kg stuck in loose dry sand. Today's launcher as it is: 0 to 1. This comes from the study's whole chain, so the sliders cannot show it; move one to go back to them.";
+  PRESETS.forEach((p, i) => $("p" + i).classList.remove("on")); $("p3").classList.add("on"); t0 = performance.now();
 }
 
 /* ---------- the picture ---------- */
@@ -197,6 +208,7 @@ const gem = (x, y, r, n, col, turn = 0) => { for (let i = 0; i < n; i++) { const
 const noise = i => { const v = Math.sin(i * 127.1) * 43758.5; return v - Math.floor(v); };
 function outcome() {
   if (quiz && !quiz.open) return "wait";
+  if (CHAIN) return "out";
   if (!RES) return "none";
   if (notStuck(RES)) return "drive";
   return RES.cases[pick]?.res ?? "wait";
@@ -247,7 +259,8 @@ function draw(now) {
   if (kind === "heavy") drawAnchor(A, rx0 - L * 1.05, -6, u, 0);
   else if (kind !== "drive" && kind !== "none") {
     cx.strokeStyle = "#E8622C"; cx.lineWidth = 2.6; cx.beginPath(); cx.moveTo(px, py);
-    cx.quadraticCurveTo((px + bx) / 2, (py + by) / 2 + (1 - taut) * u * .8, bx, by - 4); cx.stroke();
+    const [hx, hy] = { dive: [-23, -6], slide: [-23, -8], dart: [-19, -6], stick: [0, -12], screw: [0, -18] }[A], tx = bx + hx * u / 52, ty = by + hy * u / 52;
+    cx.quadraticCurveTo((px + tx) / 2, (py + ty) / 2 + (1 - taut) * u * .8, tx, ty); cx.stroke();
     if (!(kind === "rip" && go > 0)) drawAnchor(A, bx, by, u, 0);
   }
   if (kind === "rip" && go > 0) {          // the anchor ploughs back through the ground: a furrow behind, a heap in front
@@ -261,8 +274,8 @@ function draw(now) {
   // words on the picture
   const label = { out: "OUT!", drive: "IT DRIVES ON BY ITSELF", tip: "IT TIPS OVER", rip: A === "slide" ? "THE BLADE SLIDES HOME" : "THE ANCHOR GIVES WAY", stall: "THE WINCH STALLS", heavy: "TOO HEAVY TO CARRY", wait: quiz ? "WHAT IS YOUR GUESS?" : "", none: "NOBODY KNOWS" }[kind];
   if (label && (T > 1.3 || kind === "wait" || kind === "none" || kind === "heavy")) { cx.font = `800 ${Math.min(26, W / 17)}px system-ui,sans-serif`; cx.textAlign = "center"; cx.lineWidth = 5; cx.strokeStyle = "#0d0b0c"; cx.strokeText(label, W / 2, 28); cx.fillStyle = COL[kind] || (kind === "drive" ? COL.out : "#f7ead7"); cx.fillText(label, W / 2, 28); }
-  if (RES && !notStuck(RES) && (!quiz || quiz.open)) {
-    const t = `${Math.round(RES.out)} of 100 get out`; cx.font = "800 20px system-ui,sans-serif"; cx.textAlign = "right"; cx.lineWidth = 5; cx.strokeStyle = "#0d0b0c"; cx.strokeText(t, W - 8, H - 10); cx.fillStyle = "#ff8a4c"; cx.fillText(t, W - 8, H - 10);
+  if (CHAIN || RES && !notStuck(RES) && (!quiz || quiz.open)) {
+    const t = `${CHAIN ? "21 to 40" : Math.round(RES.out)} of 100 get out`; cx.font = "800 20px system-ui,sans-serif"; cx.textAlign = "right"; cx.lineWidth = 5; cx.strokeStyle = "#0d0b0c"; cx.strokeText(t, W - 8, H - 10); cx.fillStyle = "#ff8a4c"; cx.fillText(t, W - 8, H - 10);
   }
 }
 function drawAnchor(a, x, y, u, flip) {
@@ -271,11 +284,11 @@ function drawAnchor(a, x, y, u, flip) {
   if (a === "stick") { poly(P([[-3, -22], [3, -22], [3, 16], [0, 26], [-3, 16]]), "#c99a5b"); }
   else if (a === "screw") { poly(P([[-3, -16], [3, -16], [3, 40], [0, 50], [-3, 40]]), "#9aa3ae"); for (let i = 0; i < 6; i++) poly(P([[-13, i * 7], [13, i * 7 + 4], [13, i * 7 + 7], [-13, i * 7 + 3]]), "#c6ccd4"); gem(0, -18 * s, 7 * s, 7, "#E8622C"); }
   else if (a === "dart") { poly(P([[-20, -12], [16, -12], [16, 0], [-20, 0]]), "#2a2526"); poly(P([[16, -12], [28, -6], [16, 0]]), "#E8622C"); for (const q of [-13, 7]) { poly(P([[q, 0], [q + 6, 0], [q + 4, 28], [q + 2, 28]]), "#b9481c"); for (let i = 0; i < 4; i++) poly(P([[q - 3, 4 + i * 6], [q + 9, 7 + i * 6], [q + 9, 9 + i * 6], [q - 3, 6 + i * 6]]), "#b9481c"); } }
-  else if (a === "dive") { poly(P([[-24, -10], [4, -6], [2, 2], [-24, -3]]), "#2a2526"); poly(P([[-4, -10], [14, -14], [34, 24], [16, 22]]), "#9aa3ae"); poly(P([[14, -14], [34, 24], [26, 18]]), "#d8dee6"); }
-  else { poly(P([[-24, -12], [2, -9], [2, -3], [-24, -5]]), "#2a2526"); poly(P([[-2, -10], [34, -6], [30, 1], [-2, 0]]), "#9aa3ae"); poly(P([[-2, -10], [34, -6], [20, -5]]), "#d8dee6"); }
+  else if (a === "dive") { poly(P([[-24, -10], [4, -6], [2, 2], [-24, -3]]), "#6d666a"); poly(P([[-4, -10], [14, -14], [34, 24], [16, 22]]), "#9aa3ae"); poly(P([[14, -14], [34, 24], [26, 18]]), "#d8dee6"); }
+  else { poly(P([[-24, -12], [2, -9], [2, -3], [-24, -5]]), "#6d666a"); poly(P([[-2, -10], [34, -6], [30, 1], [-2, 0]]), "#9aa3ae"); poly(P([[-2, -10], [34, -6], [20, -5]]), "#d8dee6"); }
   cx.restore();
 }
-const frame = now => { draw(now); $("caption").textContent = !quiz && RES && pick >= 0 && !notStuck(RES) ? `Showing case ${pick + 1} of 100: ${NAME[RES.cases[pick].res]}. It needs ${N0(RES.cases[pick].need)} N; anchor ${N0(RES.cases[pick].hold)} N, tipping at ${N0(RES.cases[pick].tip)} N. Tap a dot for another one.` : ""; requestAnimationFrame(frame); };
+const frame = now => { draw(now); $("caption").textContent = !quiz && !CHAIN && RES && pick >= 0 && !notStuck(RES) ? `Showing case ${pick + 1} of 100: ${NAME[RES.cases[pick].res]}. It needs ${N0(RES.cases[pick].need)} N; anchor ${N0(RES.cases[pick].hold)} N, tipping at ${N0(RES.cases[pick].tip)} N. Tap a dot for another one.` : ""; requestAnimationFrame(frame); };
 
 /* ---------- your turn ---------- */
 function randomCase() {
@@ -323,6 +336,7 @@ const PRESETS = [
   { kg: 7, ground: 0, depth: 1, slope: 0, rope: 10, anchor: "dive", wheels: true },
   { kg: 10, ground: 0, depth: .8, slope: 0, rope: 5, anchor: "screw", wheels: true }];
 PRESETS.forEach((p, i) => $("p" + i).onclick = () => { Object.assign(S, p); show(); });
+$("p3").onclick = () => { Object.assign(S, PRESETS[1]); show(true); };
 $("wYes").onclick = () => { S.wheels = true; show(); }; $("wNo").onclick = () => { S.wheels = false; show(); };
 show(); requestAnimationFrame(frame);
 if (location.hash === "#test") window.TEST = { solve, spread, ANCHORS, GROUNDS, get S() { return S; }, set: s => { Object.assign(S, s); show(); }, get R() { return RES; }, choose, outcome, get quiz() { return quiz; } };

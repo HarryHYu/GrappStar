@@ -156,7 +156,7 @@ def missing(j):
             if not os.path.exists(os.path.join(ROOT, w[5:])):
                 return f"the file {w[5:]} is not in this copy"
         elif w.startswith("node:"):
-            if not shutil.which("node") or subprocess.run(["node", "-e", f"require('{w[5:]}')"], capture_output=True, cwd=ROOT, env=dict(os.environ, NODE_PATH=NODE)).returncode:
+            if not shutil.which("node") or subprocess.run(["node", "-e", "require('playwright').chromium.launch().then(b=>b.close())" if w[5:] == "playwright" else f"require('{w[5:]}')"], capture_output=True, cwd=ROOT, env=dict(os.environ, NODE_PATH=NODE)).returncode:
                 return f"node or its package {w[5:]} is missing"
         elif not shutil.which(w):
             return f"the program {w} is missing"

@@ -1,0 +1,133 @@
+{
+ "plan": {
+  "events": 12,
+  "in_time": 5,
+  "late": 6,
+  "missed": 1,
+  "also_older": 1,
+  "median_from_half": 1.1,
+  "other": 197,
+  "per10": 3.3
+ },
+ "one at a time": {
+  "standing means 80 % lost": {
+   "events": 13,
+   "in_time": 3,
+   "late": 9,
+   "missed": 1,
+   "also_older": 1,
+   "median_from_half": 0.9,
+   "other": 195,
+   "per10": 3.2
+  },
+  "standing means 90 % lost": {
+   "events": 8,
+   "in_time": 6,
+   "late": 2,
+   "missed": 0,
+   "also_older": 0,
+   "median_from_half": 1.35,
+   "other": 202,
+   "per10": 3.4
+  },
+  "held 0.3 s": {
+   "events": 13,
+   "in_time": 5,
+   "late": 7,
+   "missed": 1,
+   "also_older": 1,
+   "median_from_half": 1.1,
+   "other": 195,
+   "per10": 3.2
+  },
+  "held 1.0 s": {
+   "events": 8,
+   "in_time": 3,
+   "late": 4,
+   "missed": 1,
+   "also_older": 1,
+   "median_from_half": 1.05,
+   "other": 202,
+   "per10": 3.4
+  },
+  "look-back 0.5 s": {
+   "events": 12,
+   "in_time": 7,
+   "late": 4,
+   "missed": 1,
+   "also_older": 1,
+   "median_from_half": 0.45,
+   "other": 261,
+   "per10": 4.3
+  },
+  "look-back 1.5 s": {
+   "events": 6,
+   "in_time": 4,
+   "late": 1,
+   "missed": 1,
+   "also_older": 1,
+   "median_from_half": 1.75,
+   "other": 154,
+   "per10": 2.6
+  },
+  "look-back 2.0 s": {
+   "events": 5,
+   "in_time": 4,
+   "late": 0,
+   "missed": 1,
+   "also_older": 1,
+   "median_from_half": 1.5,
+   "other": 123,
+   "per10": 2.0
+  },
+  "position clock 0.2 s earlier": {
+   "events": 10,
+   "in_time": 7,
+   "late": 3,
+   "missed": 0,
+   "also_older": 0,
+   "median_from_half": 1.1,
+   "other": 205,
+   "per10": 3.4
+  },
+  "position clock 0.2 s later": {
+   "events": 8,
+   "in_time": 5,
+   "late": 2,
+   "missed": 1,
+   "also_older": 1,
+   "median_from_half": 1.25,
+   "other": 235,
+   "per10": 3.9
+  },
+  "without 'came along for 2 s'": {
+   "events": 32,
+   "in_time": 20,
+   "late": 11,
+   "missed": 1,
+   "also_older": 1,
+   "median_from_half": 1.1,
+   "other": 169,
+   "per10": 2.8
+  }
+ },
+ "all together": {
+  "cases": 108,
+  "share_lo": 20.0,
+  "share_hi": 100.0,
+  "median_lo": 0.3,
+  "median_hi": 7.5,
+  "events_lo": 1,
+  "events_hi": 27
+ },
+ "limit 0.3": {
+  "events": 12,
+  "in_time": 11,
+  "late": 0,
+  "missed": 1,
+  "also_older": 1,
+  "median_from_half": 1.1,
+  "other": 380,
+  "per10": 6.3
+ }
+}

@@ -136,7 +136,7 @@ def decide(d, S, level, delay=5, seed=5):
     r = np.random.default_rng(seed)
     E = np.where(d["ponr"] >= 0)[0]
     W = d["mass"][E] * sim.G
-    anchor = r.uniform(10, 49, len(E)) / W * (r.random(len(E)) < .7)          # GUESS: catches in 7 of 10, holds 10 to 49 N (49 N was the old sum for the dart, now 38 N)
+    anchor = r.uniform(10, 38, len(E)) / W * (r.random(len(E)) < .7)          # GUESS: catches in 7 of 10, holds 10 to 38 N (38 N: our sum for good soil, drills all the way in)
     ti = np.full(len(E), -1)
     for k, i in enumerate(E):
         a = max(0, d["ponr"][i] - 150)

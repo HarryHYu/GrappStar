@@ -66,4 +66,6 @@ if __name__ == "__main__":
             for key in ("ok", "touch"): q = paired(T0, B, key, sel); print(f"{part} {v:14s} {key:6s} n {q[0]}  lost {q[1]} won {q[2]}  change {down(q[3]):+.1f} points ({q[4]:+.1f} to {q[5]:+.1f})", end="   ")
             K = [k for k in T0 if k in B and sel(T0[k])]; bk = lambda R: sum(R[k]["rest"] == "back" for k in K); wr = lambda R: sum(R[k]["wrap"] for k in K); sl = lambda R: med([R[k]["slide"] for k in K])[0]; cg = lambda R: sum(R[k]["caught"] for k in K)
             print(f"on back {bk(T0)}->{bk(B)} rope round {wr(T0)}->{wr(B)} caught {cg(T0)}->{cg(B)}"); 
-            if part == "MAIN": print("   ", v, "good", pc([r for r in B.values() if sel(r)], "ok")); [print(f"      {CL[c]:20s} {pc([r for r in B.values() if sel(r) and r['cls'] == c], 'ok')}   change %+.1f (%+.1f to %+.1f)" % (lambda q: (down(q[0]), q[1], q[2]))(paired(T0, B, "ok", lambda r: sel(r) and r["cls"] == c)[3:])) for c in range(5)]
+            if part == "MAIN":
+                print("   ", v, "good", pc([r for r in B.values() if sel(r)], "ok"))
+                for c in range(5): q = paired(T0, B, "ok", lambda r: sel(r) and r["cls"] == c); print(f"      {CL[c]:20s} {pc([r for r in B.values() if sel(r) and r['cls'] == c], 'ok')}   change {down(q[3]):+.1f} ({q[4]:+.1f} to {q[5]:+.1f})")

@@ -163,7 +163,7 @@ def follow(LB, fr, pts):
             assert np.abs(np.array(o) - np.array(w)).max() < 2e-4, ("not the calm places the labels were made with", k, key)
             if q not in new: miss += 1; continue
             d = [mid(new[q], n) - mid(fr[q], n) for n in L["n"] if n in fr[q][2] and n in new[q][2]]; far = max(far, max(float(np.hypot(*(x * [16 / 9, 1]))) for x in d)); n_ += 1
-            old[k]["way"][key] = [[round(float(c + e), 4) for c, e in zip(p, x)] for p, x in zip(o, d)]
+            old[k]["way"][key] = [[round(float(c + e if not 0.006 < c < 0.994 else min(max(c + e, 0.006), 0.994)), 4) for c, e in zip(p, x)] for p, x in zip(o, d)]      # a line never leaves the picture
     json.dump(old, open(os.environ.get("OUT", OUT), "w"), separators=(",", ":")); print(n_, "places follow the dance,", miss, "without a new place, furthest", round(far, 3), "of the height")
 
 

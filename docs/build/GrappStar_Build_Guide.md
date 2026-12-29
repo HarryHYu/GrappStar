@@ -4,7 +4,7 @@ One guide from parts to first mission: print, wire, flash, calibrate, test. Ever
 wiring step starts with the battery unplugged.
 
 
-Built 2026-12-25 08:36 Sydney time from commit `8ade31a19`.
+Built 2026-12-29 15:52 Sydney time from commit `faf63dcc`.
 
 
 How to use it: read section 1 and 2 first, then work through the "Order of work" list in section 1. Where a section
@@ -37,7 +37,7 @@ Wait for the word DONE. The files are then in the folder `GrappStar` in your hom
 
 **Which plate may be printed?**
 
-**Until 28 December this small one is enough: [`First_week.zip`](../next_version/faster_print/First_week.zip)**, three prints and their sheets.
+**First three prints: [`First_week.zip`](../next_version/faster_print/First_week.zip)**, with their sheets.
 
 **The easy way: one folder with the next prints in order, plain names, every setting inside:** [`Print_these_next.zip`](../next_version/faster_print/Print_these_next.zip). The page in front shows each one with time and weight. What must wait lies in the folder "wait", with the reason in its name.
 
@@ -2525,6 +2525,8 @@ below 2 and do not pip install opencv-python (both broke things in August).
 *From `jetson/README.md`:*
 
 ## GrappStar rover software (Jetson)
+
+The program of the rover's own small computer: it looks through the cameras, aims the launcher, runs the whole mission and shows the operator a web page.
 
 **State, December 2026:** installed and tried on the real Jetson with its webcam and with bare boards. A whole mission ran only against simulated machines. **Where to begin:** without a Jetson with the simulator, with one with section 9.1.
 

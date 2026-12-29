@@ -20,7 +20,7 @@ Wait for the word DONE. The files are then in the folder `GrappStar` in your hom
 
 **Which plate may be printed?**
 
-**Until 28 December this small one is enough: [`First_week.zip`](../next_version/faster_print/First_week.zip)**, three prints and their sheets.
+**First three prints: [`First_week.zip`](../next_version/faster_print/First_week.zip)**, with their sheets.
 
 **The easy way: one folder with the next prints in order, plain names, every setting inside:** [`Print_these_next.zip`](../next_version/faster_print/Print_these_next.zip). The page in front shows each one with time and weight. What must wait lies in the folder "wait", with the reason in its name.
 

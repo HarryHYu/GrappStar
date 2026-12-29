@@ -7,7 +7,7 @@ sys.path.append(os.path.join(H, "../ten_days")); import play as TD          # th
 def swap(t, L):
     for a, b in L: assert len(re.findall(a, t)) == 1 or "STRIP" in a, ("the source has changed", a, len(re.findall(a, t))); t = re.sub(a, lambda m: b, t)
     return t
-DRILL = [(r"Circle the tries that are a yes\. \*\*NO counts", "Circle the tries that are a yes.\n\n**NO counts"), (r" \*\*Two teams of sums disagree about the first 2 cm\. You decide it\.\*\*", ""), (r"\*\*Want it steadier\?\*\*[^\n]*\n", ""), (r"\*\*`PULL_IT_THERE\.pdf`\*\*", "**page 2 of this sheet**"), (r"Sign `EXPECT\.pdf` first", "Read and sign page 3 first")]
+DRILL = [(r"Circle the tries that are a yes\. \*\*NO counts", "Circle the tries that are a yes.\n\n**NO counts"), (r" \*\*Two teams of sums disagree about the first 2 cm\. You decide it\.\*\*", ""), (r"\*\*Want it steadier\?\*\*[^\n]*\n", ""), (r"\*\*`PULL_IT_THERE\.pdf`\*\* \(Drill_test page 2\)", "**page 2 of this sheet**"), (r"Sign `EXPECT\.pdf` first \(Drill_test page 3, First_week\.zip\)", "Read and sign page 3 first")]
 PULL = [(r" The thin stick of PULL_WITHOUT_A_SCALE, folder docs/build/HAVE_IT\.", " The thin stick of the sheet PULL_WITHOUT_A_SCALE.")]
 EXPECT = [(r"\(`BITE_TEST\.pdf`; 90 turns only in its last row\)", "(page 1; the 90 turns are not in this test)"), (r"## Push 150 g, like the dart with a gentle pull on the rope", "## Push 150 g, more than the dart has at the start")]
 GARDEN = [(r"Write on the garden test form \([^)]*\), one sheet each day\.", "Write on the form, page 3. Print page 3 twice, one for each morning."), (r"( The first round in pictures: STRIP\.pdf\.| Only if you like pictures better: \S*STRIP\.pdf\.)", ""), (r" It is the file `ENTER_PULLS\.html`\.", ""),

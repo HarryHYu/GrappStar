@@ -3,7 +3,7 @@
 For the [drive back](../drive_back/README.md) and [stuck car](../stuck_car/README.md) tries: a phone film from the side gives,
 ten times a second, how fast the wheel rim goes, how fast the car really goes, and how deep it has sunk. No scale needed.
 
-**Only tried on films drawn by a computer, never on a real car.** It only reads a film; it touches no motor.
+**Only tried on films drawn by a computer, never on a real car.** Some lines are wrong without saying so (table below). It only reads a film; it touches no motor.
 
 ## How to film it
 
@@ -54,7 +54,18 @@ known, it is deaf there: it starts again after each of them. Its rule was chosen
 every second one has more shake, a shadow, a sun spot, sand on the dots and blur. Right means: speeds within 15 mm/s or 10 %,
 way within 5 mm or 3 %, sinkage within 3 mm.
 
-RESULTS
+29 December 2026, 60 films not used while building (`python made_car_films.py 60 200`):
+
+| What (every 0.1 s) | right | wrong | not sure |
+|---|---|---|---|
+| wheel rim speed | 96.3 % | 1.8 % | 1.9 % |
+| car speed | 96.9 % | 0.1 % | 3.0 % |
+| way | 97.0 % | 0.0 % | 3.0 % |
+| sinkage | 94.3 % | 2.7 % | 3.0 % |
+
+The alarm's "stop now", fed from the film instead of the truth: the same in 56 of 60 films (36 quiet in both, 20 calls within
+half a second), 2 calls missed, 2 at another time, none false. Most wrong sinkage lines are in two hard films, where it was
+more than 3 mm off for over 3 seconds: **a few millimetres of sinkage are not safe to quote.**
 
 A drawn car is far easier than a real one: flat colours, a wheel that stays round, a phone that does not lean, sand that does
 not fly. **The first real film decides.** Then check one thing by hand: push the car 20 cm along a ruler and see if `way_mm`

@@ -20,7 +20,15 @@ ten times a second, how fast the wheel rim goes, how fast the car really goes, a
 
 With an adult; ask the owner of the ground first; never dig deeper than 5 cm; fingers away from turning wheels.
 
-## One command
+## Only a phone: `car_film.html`
+
+Put [car_film.html](car_film.html) on the phone and open it in the browser. No internet, nothing leaves the phone.
+Type the wheel's size, choose a film, look at the rings (a colour without one: press its button, tap the dot once), press
+**Read the film**. It plays the film with the slip curve and the moment "stop now"; **Share** or **Copy** gives the table.
+It reads after filming, not live. A slow phone reads 15 pictures a second instead of 30 and says so. It was tried in Chromium on a
+computer only, not on a real phone. How close it is to the program: [LIMITS_page.md](LIMITS_page.md).
+
+## With a computer: one command
 
 ```
 pip install opencv-python-headless numpy          (once)

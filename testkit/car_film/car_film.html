@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; media-src blob:; img-src data: blob:">
+<title>Film the toy car</title>
+<style>
+body{font:18px/1.35 system-ui,Arial,sans-serif;margin:0 auto;max-width:520px;padding:10px;color:#111;background:#fff}
+h1{font-size:24px;margin:4px 0 8px}p{margin:8px 0}.hide{display:none!important}
+button,.pick{font:600 19px system-ui,Arial;padding:13px;border:2px solid #111;border-radius:10px;background:#fff;color:#111;width:100%;margin:5px 0;box-sizing:border-box;text-align:center;display:block;cursor:pointer}
+button.main,.pick.main{background:#111;color:#fff}button.on{outline:4px solid #e8a000}
+.row{display:flex;gap:6px}.row button{flex:1;padding:12px 2px;font-size:16px}
+canvas{display:block;width:100%;border-radius:6px;background:#eee}
+input[type=number]{font:20px system-ui;padding:10px;border:2px solid #111;border-radius:8px;width:100%;box-sizing:border-box}
+video{width:1px;height:1px;opacity:0;position:absolute}
+textarea{width:100%;height:100px;font:13px monospace;box-sizing:border-box}
+#state{font:700 30px system-ui;text-align:center;padding:8px;border-radius:8px;border:2px solid #111;margin:6px 0}
+#state.stop{background:#b02a1a;color:#fff}#state.slip{background:#f0b000}
+small{color:#444}
+</style></head><body>
+<h1>Film the toy car</h1>
+<video id="v" muted playsinline preload="auto"></video>
+
+<section id="start">
+<p>Dots: <b>green</b> body, <b>blue</b> hubs, <b>pink</b> near each tyre, two <b>red</b> 20 cm apart on a flat stick. <small>Nothing leaves your phone.</small></p>
+<label>Wheel over the tyre, cm<input id="wheel" type="number" step="0.1" value="5" inputmode="decimal"></label>
+<label class="pick main">Choose a film<input id="file" type="file" accept="video/*" class="hide"></label>
+<label class="pick">Film now with the camera<input id="cam" type="file" accept="video/*" capture="environment" class="hide"></label>
+<p><small>The page reads a film after you have taken it. It does not watch the camera live.</small></p>
+<p id="msg" role="status"></p>
+</section>
+
+<section id="check" class="hide">
+<p id="found"></p>
+<canvas id="c"></canvas>
+<p><small>A colour with no ring around its dot? Press its button, then tap that dot in the picture, once.</small></p>
+<div class="row" id="colours"><button data-c="green">green</button><button data-c="blue">blue</button><button data-c="pink">pink</button><button data-c="red">red</button></div>
+<button class="main" id="go">Read the film</button>
+<button id="other">Another picture</button>
+<p id="progress" role="status"></p>
+</section>
+
+<section id="result" class="hide">
+<p id="state">fine</p>
+<p id="said"></p>
+<canvas id="play"></canvas>
+<canvas id="chart"></canvas>
+<p><small>Black line: share of the wheel's way that is lost, 0 to 100 %. Red line: "stop now". Orange ticks: not sure.</small></p>
+<button id="replay">Play again</button>
+<button class="main" id="share">Share the table (CSV)</button>
+<button id="copy">Copy the table</button>
+<textarea id="csv" readonly></textarea>
+<button id="next">Next film</button>
+<p><small>Tried only on drawn films. A 0 in a line with wheel_known 0 is not a measurement.</small></p>
+</section>
+
+<script>
+"use strict";
+const $=id=>document.getElementById(id), v=$("v");
+const STEP=0.1, HALF=0.15;
+const HUES={red:[[0,8],[173,180]],green:[[40,90]],blue:[[95,130]],pink:[[138,171]]};
+const NAMES=Object.keys(HUES);
+let own={};                                   // a colour the user tapped: {h,s,v}
+let F=null;
+
+/* ---------- the same reading as car_film.py ---------- */
+function hsvOf(r,g,b){const mx=Math.max(r,g,b),mn=Math.min(r,g,b),d=mx-mn;let h=0;
+  if(d){if(mx===r)h=60*(g-b)/d;else if(mx===g)h=120+60*(b-r)/d;else h=240+60*(r-g)/d;if(h<0)h+=360}
+  return[Math.round(h/2)%180,mx?Math.round(255*d/mx):0,mx]}
+function masks(img){
+  const {data,width:W,height:H}=img, lab=new Uint8Array(W*H);
+  const minS=Math.min(105,...Object.values(own).map(o=>o.s)), minV=Math.min(55,...Object.values(own).map(o=>o.v));
+  for(let i=0,p=0;i<W*H;i++,p+=4){
+    const r=data[p],g=data[p+1],b=data[p+2],mx=r>g?(r>b?r:b):(g>b?g:b),mn=r<g?(r<b?r:b):(g<b?g:b);
+    if(mx<=minV||255*(mx-mn)<=(minS-0.5)*mx)continue;
+    const [h,s,val]=hsvOf(r,g,b);
+    for(let k=0;k<4;k++){const n=NAMES[k],o=own[n];
+      let hit=false;
+      if(o){const d=Math.abs(h-o.h);hit=Math.min(d,180-d)<=9&&s>o.s&&val>o.v}
+      else if(s>105&&val>55){for(const [a,z] of HUES[n])if(h>=a&&h<z){hit=true;break}}
+      if(hit){lab[i]=k+1;break}}
+  }
+  return lab;
+}
+function blobs(lab,W,H){
+  const out={red:[],green:[],blue:[],pink:[]};
+  const m=new Uint8Array(W*H), stack=new Int32Array(W*H);
+  for(let k=0;k<4;k++){
+    const c=k+1;let x0=W,y0=H,x1=-1,y1=-1;
+    for(let i=0;i<W*H;i++)if(lab[i]===c){const x=i%W,y=(i-x)/W;if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}
+    if(x1<0)continue;
+    x0=Math.max(0,x0-2);y0=Math.max(0,y0-2);x1=Math.min(W-1,x1+2);y1=Math.min(H-1,y1+2);
+    /* close 3x3: grow, then shrink */
+    const bw=x1-x0+1,bh=y1-y0+1,a=new Uint8Array(bw*bh),d=new Uint8Array(bw*bh);
+    for(let y=0;y<bh;y++)for(let x=0;x<bw;x++)if(lab[(y+y0)*W+x+x0]===c)
+      for(let q=Math.max(0,y-1);q<=Math.min(bh-1,y+1);q++)for(let p=Math.max(0,x-1);p<=Math.min(bw-1,x+1);p++)d[q*bw+p]=1;
+    for(let y=0;y<bh;y++)for(let x=0;x<bw;x++){let all=d[y*bw+x];
+      for(let q=Math.max(0,y-1);all&&q<=Math.min(bh-1,y+1);q++)for(let p=Math.max(0,x-1);p<=Math.min(bw-1,x+1);p++)if(!d[q*bw+p]){all=0;break}
+      a[y*bw+x]=all}
+    for(let s=0;s<bw*bh;s++){
+      if(!a[s])continue;
+      let n=0,sx=0,sy=0,ax=bw,ay=bh,zx=0,zy=0,top=0;stack[top++]=s;a[s]=0;
+      while(top){const i=stack[--top],x=i%bw,y=(i-x)/bw;n++;sx+=x;sy+=y;if(x<ax)ax=x;if(x>zx)zx=x;if(y<ay)ay=y;if(y>zy)zy=y;
+        for(let q=y-1;q<=y+1;q++)for(let p=x-1;p<=x+1;p++)if(p>=0&&q>=0&&p<bw&&q<bh&&a[q*bw+p]){a[q*bw+p]=0;stack[top++]=q*bw+p}}
+      const w=zx-ax+1,h=zy-ay+1;
+      if(n<25||n>0.01*W*H||Math.max(w,h)>1.9*Math.min(w,h)||n<0.55*w*h)continue;
+      out[NAMES[k]].push([sx/n+x0,sy/n+y0,Math.sqrt(n/Math.PI)]);
+    }
+  }
+  return out;
+}
+const dist=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
+function median(a){const s=a.slice().sort((x,y)=>x-y),n=s.length;return n%2?s[(n-1)/2]:(s[n/2-1]+s[n/2])/2}
+class Tracker{
+  constructor(marks,wheel){this.marks=marks;this.R=wheel/2;this.stick=null;this.scale=[];this.last={};this.age={};this.off={}}
+  findStick(reds){let best=null;
+    for(let i=0;i<reds.length;i++)for(let j=i+1;j<reds.length;j++){
+      const [p,q]=[reds[i],reds[j]].sort((a,b)=>a[0]-b[0]||a[1]-b[1]),dx=q[0]-p[0],dy=q[1]-p[1];
+      if(dx<100||Math.abs(dy)>0.25*dx||Math.max(p[2],q[2])>1.6*Math.min(p[2],q[2]))continue;
+      const score=this.stick?-(dist(p,this.stick[0])+dist(q,this.stick[1])):dx;
+      if(!best||score>best[0])best=[score,p,q]}
+    return best&&[best[1],best[2]]}
+  near(name,found,gate){
+    if(this.last[name]&&(this.age[name]||0)<6){let best=null;
+      for(const p of found){const d=dist(p,this.last[name]);if(d<gate*(1+(this.age[name]||0))&&(!best||d<best[0]))best=[d,p]}
+      return best&&best[1]}
+    return found.length===1?found[0]:null}
+  frame(spots){
+    const stick=this.findStick(spots.red);
+    for(const k in this.age)this.age[k]++;
+    if(!stick)return{};
+    const [a,b]=stick,len=dist(a,b);
+    if(this.scale.length>=10&&Math.abs(len/median(this.scale)-1)>0.05)return{};
+    this.scale.push(len);this.scale=this.scale.slice(-90);this.stick=stick;
+    const small=0.5*(a[2]+b[2])/2;                 // specks of the background are far smaller than a dot
+    spots={green:spots.green.filter(q=>q[2]>small),blue:spots.blue.filter(q=>q[2]>small),pink:spots.pink.filter(q=>q[2]>small)};
+    const ux=(b[0]-a[0])/len,uy=(b[1]-a[1])/len,ppm=len/this.marks;
+    const to=s=>[((s[0]-a[0])*ux+(s[1]-a[1])*uy)/ppm,((s[0]-a[0])*-uy+(s[1]-a[1])*ux)/ppm];
+    const got={},R=this.R;
+    const body=this.near("body",spots.green.map(to),25);if(body)got.body=body;
+    const blue=spots.blue.map(to),pink=spots.pink.map(to);let hubs={};
+    if(["left","right"].every(n=>this.last[n]&&(this.age[n]||0)<6)){
+      for(const n of ["left","right"]){const p=this.near(n,blue,25);if(p)hubs[n]=p}
+    }else{
+      let best=null;
+      blue.forEach((p,i)=>blue.forEach((q,j)=>{if(p[0]<q[0]-2*R&&Math.abs(p[1]-q[1])<R){const k=[Math.abs(p[1]-q[1]),i,j];if(!best||k[0]<best[0])best=k}}));
+      if(best)hubs={left:blue[best[1]],right:blue[best[2]]};
+      else if(body)for(const p of blue){const dx=p[0]-body[0],dy=p[1]-body[1];
+        if(R<Math.abs(dx)&&Math.abs(dx)<6*R&&dy>0&&dy<4*R&&pink.some(q=>{const d=dist(q,p);return d>0.35*R&&d<1.1*R}))hubs[dx<0?"left":"right"]=p}
+    }
+    if(body)for(const n in hubs)this.off[n]=[hubs[n][0]-body[0],hubs[n][1]-body[1]];
+    for(const n of ["left","right"]){
+      let h=hubs[n];
+      if(!h&&body&&this.off[n])h=[body[0]+this.off[n][0],body[1]+this.off[n][1]];
+      if(!h)continue;
+      if(hubs[n])got[n]=h;
+      const rim=pink.filter(p=>{const d=dist(p,h);return d>0.35*R&&d<1.1*R});
+      if(rim.length===1){got[n+"_rim"]=rim[0];got[n]=h}
+    }
+    for(const n of ["body","left","right"])if(got[n]){this.last[n]=got[n];this.age[n]=0}
+    return got;
+  }
+}
+function numbers(seen,fps,wheel){
+  const n=seen.length,R=wheel/2,turns=[];
+  for(const w of ["left","right"]){
+    const arm=seen.map(s=>s[w+"_rim"]?[s[w+"_rim"][0]-s[w][0],s[w+"_rim"][1]-s[w][1]]:null);
+    const lengths=arm.filter(a=>a).map(a=>Math.hypot(a[0],a[1])),usual=lengths.length?median(lengths):0;
+    const ang=arm.map(a=>!a||Math.abs(Math.hypot(a[0],a[1])/usual-1)>0.2?null:Math.atan2(a[1],a[0]));
+    const step=new Array(n).fill(NaN);
+    for(let i=1;i<n;i++){
+      if(ang[i]===null)continue;
+      const gap=[1,2].find(g=>i>=g&&ang[i-g]!==null);if(!gap)continue;
+      const T=2*Math.PI,d=(((ang[i]-ang[i-gap]+Math.PI)%T)+T)%T-Math.PI;
+      if(Math.abs(d)<(gap===1?2.1:1.6))for(let j=i-gap+1;j<=i;j++)step[j]=d/gap;
+    }
+    turns.push(step);
+  }
+  const body=seen.map(s=>s.body||null);
+  const first=body.slice(0,Math.floor(0.8*fps)).filter(b=>b);
+  const x0=first.length>=5?median(first.map(b=>b[0])):null,y0=first.length>=5?median(first.map(b=>b[1])):null;
+  const rows=[];let total=0;const half=Math.max(2,Math.round(HALF*fps));
+  for(let k=0;k<=Math.floor((n-1)/fps/STEP);k++){
+    const t=k*STEP,c=Math.round(t*fps),lo=Math.max(0,c-half),hi=Math.min(n,c+half+1),speeds=[];
+    for(const step of turns){
+      const part=step.slice(lo+1,hi),good=part.filter(x=>!Number.isNaN(x));
+      if(part.length&&good.length>=Math.max(3,0.7*part.length)){
+        const m=median(good);if(good.length>2&&Math.max(...good.map(x=>Math.abs(x-m)))>1.2)continue;
+        speeds.push(good.reduce((a,b)=>a+b,0)/good.length*fps*R)}
+    }
+    const wheelv=speeds.length?speeds.reduce((a,b)=>Math.abs(b)>Math.abs(a)?b:a):null;
+    const ok=[];for(let i=lo;i<hi;i++)if(body[i])ok.push(i);
+    let ground=null,way=null,sink=null;
+    if(ok.length>=Math.max(4,0.7*(hi-lo))){
+      const mt=ok.reduce((a,i)=>a+i/fps,0)/ok.length,mx=ok.reduce((a,i)=>a+body[i][0],0)/ok.length;
+      let num=0,den=0;for(const i of ok){num+=(i/fps-mt)*(body[i][0]-mx);den+=(i/fps-mt)**2}
+      ground=num/den;
+      if(x0!==null){way=median(ok.map(i=>body[i][0]-x0-ground*(i/fps-t)));sink=median(ok.map(i=>body[i][1]))-y0}
+    }
+    if(wheelv!==null)total+=wheelv*STEP/(2*Math.PI*R);
+    rows.push({t_s:Math.round(t*10)/10,wheel:wheelv,ground,way,sink,turns:total});
+  }
+  return rows;
+}
+function csvOf(rows){
+  const out=["t_s,wheel_mm_s,ground_mm_s,wheel_known,way_mm,sink_mm,turns"];
+  for(const r of rows){const known=r.wheel!==null;
+    out.push([r.t_s.toFixed(1),known?Math.round(r.wheel):0,r.ground===null||!known?"":Math.round(r.ground),known?1:0,
+      r.way===null?"":Math.round(r.way),r.sink===null?"":r.sink.toFixed(1),r.turns.toFixed(2)].join(","))}
+  return out.join("\n")+"\n";
+}
+/* ---------- the stuck alarm, the rule of jetson_smart/stuck_alarm_kit/stuck_alarm.py with its settings ---------- */
+function alarm(rows){
+  const S={lost:50,hold:3,long:10,deep:85,start:10,slow:10,missing:10};
+  let ring,run,bad,worse,way,blind;const reset=()=>{ring=[];run=bad=worse=way=blind=0};reset();
+  return rows.map(r=>{
+    const wheel=r.wheel===null?0:Math.round(r.wheel);
+    let ground=r.ground===null||r.wheel===null?null:Math.round(r.ground);
+    if(Math.abs(wheel)<S.slow||wheel*way<0)reset();
+    if(Math.abs(wheel)<S.slow)return"fine";
+    way=wheel>0?1:-1;if(ground!==null)ground*=way;
+    ring=ring.concat([[Math.abs(wheel),ground]]).slice(-10);run++;
+    const known=ring.filter(p=>p[1]!==null);
+    if(!(run>=S.start&&known.length>=5)){blind++;if(blind>=10)bad=worse=0;return"fine"}
+    blind=0;
+    const sw=known.reduce((a,p)=>a+p[0],0),sg=known.reduce((a,p)=>a+p[1],0);
+    const short=sw-sg>S.missing*known.length;
+    const speeding=5*(known.slice(-3).reduce((a,p)=>a+p[1],0)-known.slice(0,3).reduce((a,p)=>a+p[1],0))>3*known[known.length-1][0];
+    const lost=short&&!(speeding&&run<20);
+    bad=lost&&100*sg<(100-S.lost)*sw?bad+1:0;
+    worse=lost&&100*sg<(100-S.deep)*sw?worse+1:0;
+    if(worse>=S.hold||bad>=S.hold+S.long)return"stop now";
+    return bad>=S.hold?"slipping":"fine";
+  });
+}
+
+/* ---------- the film ---------- */
+function wait(el,ev,ms){return new Promise(ok=>{const f=()=>{clearTimeout(h);el.removeEventListener(ev,f);ok(true)};const h=setTimeout(()=>{el.removeEventListener(ev,f);ok(false)},ms);el.addEventListener(ev,f)})}
+async function seek(t){if(Math.abs(v.currentTime-t)<1e-4)return true;const w=wait(v,"seeked",5000);v.currentTime=t;return w}
+const work=document.createElement("canvas"),wg=work.getContext("2d",{willReadFrequently:true});
+function grab(){wg.drawImage(v,0,0,work.width,work.height);return wg.getImageData(0,0,work.width,work.height)}
+function spotsNow(){const img=grab();return blobs(masks(img),work.width,work.height)}
+
+async function open(file){
+  if(!file)return;
+  $("msg").textContent="Opening...";
+  const ready=new Promise(ok=>{const h=setTimeout(()=>ok(false),15000);v.onloadeddata=()=>{clearTimeout(h);ok(true)};v.onerror=()=>{clearTimeout(h);ok(false)}});
+  v.src=URL.createObjectURL(file);v.load();try{await v.play();v.pause()}catch(e){}
+  if(!await ready||!v.videoWidth){$("msg").textContent="This browser cannot open this film. Set the phone camera to H.264 (\"most compatible\") and film again.";return}
+  if(!isFinite(v.duration)){const w=wait(v,"durationchange",5000);v.currentTime=1e7;await w}
+  if(!isFinite(v.duration)||v.duration<=0){$("msg").textContent="This browser cannot open this film.";return}
+  const k=Math.min(1,1280/Math.max(v.videoWidth,v.videoHeight));
+  work.width=Math.round(v.videoWidth*k);work.height=Math.round(v.videoHeight*k);
+  F={name:file.name,dur:Math.min(v.duration,60),look:0};own={};
+  $("msg").textContent="";$("start").classList.add("hide");$("check").classList.remove("hide");$("progress").textContent="";
+  await seek(Math.min(0.5,F.dur/2));checkPicture();
+}
+$("file").onchange=e=>open(e.target.files[0]);$("cam").onchange=e=>open(e.target.files[0]);
+const INK={red:"#d00",green:"#0a0",blue:"#05f",pink:"#e0a"};
+function checkPicture(){
+  const c=$("c");c.width=work.width;c.height=work.height;const g=c.getContext("2d");g.drawImage(v,0,0,c.width,c.height);
+  const s=spotsNow(),big=s.red.length?0.5*Math.max(...s.red.map(q=>q[2])):0;
+  for(const n of NAMES)s[n]=s[n].filter(q=>q[2]>big);g.lineWidth=Math.max(3,c.width/250);g.font="bold "+Math.round(c.width/36)+"px Arial";
+  for(const n of NAMES)for(const [x,y,r] of s[n]){g.strokeStyle="#000";g.beginPath();g.arc(x,y,r+8,0,7);g.stroke();g.fillStyle="#000";g.fillText(n,x+r+8,y-r-4)}
+  $("found").textContent="Found: "+NAMES.map(n=>n+" "+s[n].length).join(", ")+". A full picture has green 1, blue 2, pink 2, red 2.";
+}
+let tapping=null;
+for(const b of $("colours").children)b.onclick=()=>{tapping=b.dataset.c;for(const x of $("colours").children)x.classList.toggle("on",x===b)};
+$("c").onclick=e=>{if(!tapping||!F)return;
+  const r=$("c").getBoundingClientRect(),x=Math.round((e.clientX-r.left)/r.width*work.width),y=Math.round((e.clientY-r.top)/r.height*work.height);
+  grab();const d=wg.getImageData(Math.max(0,x-3),Math.max(0,y-3),7,7).data;const h=[],s=[],val=[];
+  for(let p=0;p<d.length;p+=4){const q=hsvOf(d[p],d[p+1],d[p+2]);h.push(q[0]);s.push(q[1]);val.push(q[2])}
+  let hm=median(h);if(Math.max(...h)-Math.min(...h)>90)hm=median(h.map(x=>(x+90)%180))-90;
+  if(median(s)<60){$("progress").textContent="That spot has hardly any colour. Tap the middle of a dot.";return}
+  own[tapping]={h:(hm+180)%180,s:Math.round(median(s)*0.65),v:Math.round(median(val)*0.45)};
+  $("progress").textContent="";tapping=null;for(const x of $("colours").children)x.classList.remove("on");checkPicture()};
+$("other").onclick=async()=>{F.look=(F.look+1)%5;await seek(F.dur*(0.1+0.2*F.look));checkPicture()};
+
+$("go").onclick=async()=>{
+  const wheel=parseFloat($("wheel").value.replace(",","."))*10;
+  if(!(wheel>5&&wheel<500)){$("progress").textContent="Type the wheel's size in cm first (on the first screen).";$("check").classList.add("hide");$("start").classList.remove("hide");$("msg").textContent="Type the wheel's size in cm, then choose the film again.";return}
+  $("go").disabled=true;
+  let fps=30;const seen=[],t=new Tracker(200,wheel),began=performance.now();
+  for(let i=0;;i++){
+    const at=(i+0.5)/fps;if(at>F.dur)break;
+    await seek(at);seen.push(t.frame(spotsNow()));
+    if(i===19&&fps===30&&(window.FORCE_SLOW||(performance.now()-began)/20>250)){fps=15;F.slow=true;i=-1;seen.length=0;Object.assign(t,new Tracker(200,wheel))}
+    if(i%10===0)$("progress").textContent=(fps===15?"Slow phone: reading 15 pictures a second. ":"")+"Reading... "+Math.round(100*at/F.dur)+" %";
+  }
+  F.fps=fps;F.rows=numbers(seen,fps,wheel);F.states=alarm(F.rows);F.csv=csvOf(F.rows);
+  $("go").disabled=false;$("check").classList.add("hide");$("result").classList.remove("hide");finish();
+};
+function lostShare(r){if(r.wheel===null||r.ground===null||Math.abs(r.wheel)<10)return null;return Math.max(0,Math.min(1,1-r.ground*Math.sign(r.wheel)/Math.abs(r.wheel)))}
+function chart(upto){
+  const c=$("chart"),g=c.getContext("2d");c.width=760;c.height=300;
+  const end=Math.max(F.rows[F.rows.length-1].t_s,0.1),X=t=>40+700*t/end,Y=s=>260-230*s;
+  g.font="20px Arial";g.fillStyle="#444";g.strokeStyle="#bbb";g.lineWidth=2;
+  for(const s of [0,0.5,1]){g.beginPath();g.moveTo(40,Y(s));g.lineTo(740,Y(s));g.stroke();g.fillText(100*s,2,Y(s)+7)}
+  g.fillText("0 s",40,292);g.fillText(end.toFixed(1)+" s",690,292);
+  g.strokeStyle="#f80";
+  F.rows.forEach(r=>{if(r.t_s<=upto&&(r.wheel===null||r.ground===null)){g.beginPath();g.moveTo(X(r.t_s),264);g.lineTo(X(r.t_s),278);g.stroke()}});
+  g.strokeStyle="#111";g.lineWidth=5;g.beginPath();let pen=false;
+  F.rows.forEach(r=>{if(r.t_s>upto)return;const s=lostShare(r);
+    if(s===null){pen=false;return}
+    pen?g.lineTo(X(r.t_s),Y(s)):g.moveTo(X(r.t_s),Y(s));pen=true});
+  g.stroke();
+  const i=F.states.indexOf("stop now");
+  if(i>=0&&F.rows[i].t_s<=upto){g.strokeStyle="#b02a1a";g.lineWidth=5;g.beginPath();g.moveTo(X(F.rows[i].t_s),20);g.lineTo(X(F.rows[i].t_s),260);g.stroke();g.fillStyle="#b02a1a";g.fillText("stop now "+F.rows[i].t_s.toFixed(1)+" s",Math.min(X(F.rows[i].t_s)+6,560),22)}
+}
+function drawPlay(){
+  const c=$("play");c.width=work.width;c.height=work.height;c.getContext("2d").drawImage(v,0,0,c.width,c.height);
+  const k=Math.min(F.rows.length-1,Math.max(0,Math.round(v.currentTime/STEP))),s=F.states[k];
+  $("state").textContent=F.rows[k].wheel===null||F.rows[k].ground===null?"not sure":s;
+  $("state").className=s==="stop now"?"stop":s==="slipping"?"slip":"";
+  chart(v.currentTime+0.05);
+}
+function verdict(){                            /* when the film has played: what happened in it */
+  const stop=F.states.includes("stop now"),slip=F.states.includes("slipping"),blind=F.rows.filter(r=>r.wheel===null||r.ground===null).length>0.2*F.rows.length;
+  $("state").textContent=stop?"stop now":slip?"slipping":blind?"not sure":"fine";$("state").className=stop?"stop":slip?"slip":"";chart(1e9);
+}
+function finish(){
+  const n=F.rows.length,known=F.rows.filter(r=>r.wheel!==null&&r.ground!==null).length,i=F.states.indexOf("stop now");
+  const deep=F.rows.filter(r=>r.sink!==null).map(r=>r.sink);
+  $("said").textContent=(i>=0?"\"Stop now\" at "+F.rows[i].t_s.toFixed(1)+" s. ":known?"No \"stop now\". ":"")
+    +"Both speeds known in "+known+" of "+n+" lines."+(deep.length?" Sunk at most about "+Math.round(Math.max(0,...deep))+" mm.":"")
+    +(F.fps===15?" Your phone is slow, so only 15 pictures a second were read.":"")
+    +(known<0.8*n?" Much is not sure: do not trust the alarm here. Check the dots and film again.":"");
+  $("csv").value=F.csv;play();
+}
+let timer=null,run=0;                          /* run: which playing is the live one */
+function halt(){run++;clearInterval(timer);v.pause()}
+async function play(){
+  halt();const mine=run;await seek(0);if(mine!==run)return;
+  try{v.currentTime=0;await v.play()}catch(e){if(mine!==run)return;await seek(F.dur-0.05);if(mine!==run)return;drawPlay();verdict();return}
+  if(mine!==run)return;
+  timer=setInterval(()=>{drawPlay();if(v.ended||v.currentTime>=F.dur-0.05){clearInterval(timer);verdict()}},100);
+}
+$("replay").onclick=play;
+async function copy(){try{await navigator.clipboard.writeText(F.csv);return true}catch(e){$("csv").select();return document.execCommand("copy")}}
+$("copy").onclick=async()=>{$("copy").textContent=await copy()?"Copied":"Press and hold the text below, then copy"};
+$("share").onclick=async()=>{
+  const file=new File([F.csv],"drive.csv",{type:"text/csv"});
+  try{
+    if(navigator.canShare&&navigator.canShare({files:[file]}))await navigator.share({files:[file]});
+    else if(navigator.share)await navigator.share({title:"drive.csv",text:F.csv});
+    else $("share").textContent=await copy()?"No share here: copied instead":"No share here: copy the text below";
+  }catch(e){if(e.name!=="AbortError")$("share").textContent=await copy()?"Could not share: copied instead":"Copy the text below"}
+};
+$("next").onclick=()=>{halt();F=null;$("file").value="";$("cam").value="";$("result").classList.add("hide");$("start").classList.remove("hide")};
+</script>
+</body></html>

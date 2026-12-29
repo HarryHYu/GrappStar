@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; media-src blob:; img-src data: blob:">
+<title>Read your film by eye</title>
+<style>
+body{font:18px/1.35 system-ui,Arial,sans-serif;margin:0 auto;max-width:520px;padding:10px;color:#111;background:#fff}
+h1{font-size:24px;margin:4px 0 10px}p{margin:8px 0}.hide{display:none!important}
+button,.pick{font:600 20px system-ui,Arial;padding:14px;border:2px solid #111;border-radius:10px;background:#fff;color:#111;width:100%;margin:5px 0;box-sizing:border-box;text-align:center;display:block;cursor:pointer}
+button.main,.pick{background:#111;color:#fff}
+.row{display:flex;gap:8px}.row button{flex:1;padding:12px 4px}
+canvas{display:block;width:100%;background:#000;border-radius:6px;touch-action:manipulation}
+input,select{font:20px system-ui,Arial;padding:10px;border:2px solid #111;border-radius:8px;width:100%;box-sizing:border-box}
+#kg{font:700 40px system-ui,Arial;text-align:center;margin:6px 0}
+label{display:block;margin-top:8px;font-size:16px}
+video{width:1px;height:1px;opacity:0;position:absolute}
+textarea{width:100%;height:110px;font:13px monospace;box-sizing:border-box}
+input[type=range]{padding:0;border:0;height:44px}
+small{color:#444}
+</style></head><body>
+<h1>Read your film by eye</h1>
+<video id="v" muted playsinline preload="auto"></video>
+
+<section id="start">
+<p>Choose the film of one pull. The page picks the moments, you type the number you see. <small>Nothing leaves your phone.</small></p>
+<label class="pick">Choose the film<input id="file" type="file" accept="video/*" class="hide"></label>
+<p id="msg" role="status"></p>
+<div id="nofilm" class="hide"><label>Watch it in your gallery, drag its slider, and type the highest number here<input id="hand" inputmode="decimal"></label>
+<button class="main" id="handgo">Use this number</button></div>
+</section>
+
+<section id="read" class="hide">
+<p id="count"></p>
+<canvas id="c"></canvas>
+<input id="kg" inputmode="decimal" autocomplete="off" aria-label="the number you see" placeholder="number">
+<button class="main" id="next">Next</button>
+<div class="row"><button id="before">&#8592; earlier</button><button id="after">later &#8594;</button></div>
+<div class="row"><button id="skip">Can't read it</button><button id="turn">Turn</button><button id="whole">Whole picture</button></div>
+<p><small>Tap on the number in the picture to make it large.</small></p>
+<button id="bySlider">Look myself with the slider</button>
+</section>
+
+<section id="slide" class="hide">
+<p>Drag to any moment. If you see a <b>higher</b> number than <b id="best">-</b>, type it.</p>
+<canvas id="c2"></canvas>
+<input id="range" type="range" min="0" max="1000" value="0" aria-label="moment in the film">
+<p id="at"></p>
+<input id="higher" inputmode="decimal" placeholder="higher number (else leave empty)">
+<button class="main" id="done">Finish</button>
+</section>
+
+<section id="end" class="hide">
+<p id="result"></p>
+<label>Unit of your scale<select id="unit"><option value="kg">kg</option><option value="lb">lb (the row is turned into kg)</option></select></label>
+<details id="more"><summary>Fill the rest of the row. It counts only then. Kept for the next film</summary><div id="fields"></div></details>
+<p><b>Your table</b> <small>(one row for each film you read)</small></p>
+<textarea id="csv" readonly></textarea>
+<button class="main" id="copy">Copy the table</button>
+<button id="save">Save as file</button>
+<button id="again">Next film</button>
+<button id="clear">Empty the table</button>
+</section>
+
+<script>
+const COLS="date,place,soil_no,soil_kind,anchor,leg,rope_height_cm,rope_dist_cm,limit_kg,nr,guess,depth_mm,tip_side_mm,peak5_kg,peak_kg,stopped_by,slide_mm,came_free,film,note,left_out,why_left_out,spoiled_when,odd_ok,row_id,who,entered,asked,changed".split(",");
+const ASK=[["soil_no","Soil number"],["soil_kind","Which soil",["bed_dug","loam_settled","sand_dry","sand_damp","lawn_hard","ground_dry","other"]],["anchor","Which anchor",["dart","plough","scoop","plain"]],["leg","The dart's leg",["on","off","none"]],["rope_height_cm","Height of the hook, cm"],["rope_dist_cm","Hook to anchor, cm"],["limit_kg","Your limit, kg"],["nr","Number of this try"],["peak5_kg","Highest before it moved 5 cm, kg"],["stopped_by","What ended the pull",["nose_up","slid","moved_120","limit","broke","arms_short","not_in"]]];
+const $=id=>document.getElementById(id), v=$("v");
+let S=null;                                   // the film being read
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,x){try{localStorage.setItem(k,JSON.stringify(x))}catch(e){}}};
+const show=id=>["start","read","slide","end"].forEach(s=>$(s).classList.toggle("hide",s!==id));
+const num=t=>{t=String(t).trim().replace(",",".");return /^\d{1,3}(\.\d{0,3})?$|^\.\d{1,3}$/.test(t)?Number(t):null};
+const fmt=s=>s.toFixed(1)+" s";
+function wait(el,ev,ms){return new Promise(ok=>{const f=()=>{clearTimeout(h);el.removeEventListener(ev,f);ok(true)};const h=setTimeout(()=>{el.removeEventListener(ev,f);ok(false)},ms);el.addEventListener(ev,f)})}
+async function seek(t){t=Math.max(0,Math.min(t,S.dur-0.05));if(Math.abs(v.currentTime-t)<0.001)return true;const w=wait(v,"seeked",4000);v.currentTime=t;return w}
+
+function cannot(name){$("msg").textContent="This browser cannot open this film.";$("nofilm").classList.remove("hide");S={name,hand:true,reads:[]};}
+
+$("file").onchange=async e=>{
+  const f=e.target.files[0];if(!f)return;
+  $("nofilm").classList.add("hide");$("msg").textContent="Opening...";
+  const ready=new Promise(ok=>{const h=setTimeout(()=>ok(false),15000);v.onloadeddata=()=>{clearTimeout(h);ok(true)};v.onerror=()=>{clearTimeout(h);ok(false)}});
+  v.src=URL.createObjectURL(f);v.load();
+  try{await v.play();v.pause()}catch(x){}
+  if(!await ready||!v.videoWidth)return cannot(f.name);
+  if(!isFinite(v.duration)){const w=wait(v,"durationchange",5000);v.currentTime=1e7;await w;}
+  if(!isFinite(v.duration)||v.duration<=0)return cannot(f.name);
+  S={name:f.name,dur:v.duration,reads:[],turn:0,zoom:null};
+  S.queue=await find();S.first=S.queue.length;S.i=0;S.round=1;
+  $("msg").textContent="";show("read");await picture();
+};
+
+/* look through the film: how much changes from one small picture to the next (the shake of the hand taken out) */
+async function find(){
+  const step=Math.max(0.25,S.dur/240), w=160, h=Math.max(40,Math.round(w*v.videoHeight/v.videoWidth));
+  const c=document.createElement("canvas");c.width=w;c.height=h;const g=c.getContext("2d",{willReadFrequently:true});
+  const T=[],D=[];let prev=null;
+  for(let t=0.05;t<S.dur-0.03;t+=step){
+    await seek(t);g.drawImage(v,0,0,w,h);const p=g.getImageData(0,0,w,h).data,a=new Float32Array(w*h);
+    for(let i=0;i<w*h;i++)a[i]=(p[4*i]+p[4*i+1]*2+p[4*i+2])/4;
+    let d=0;
+    if(prev){d=1e9;for(let dy=-4;dy<=4;dy+=2)for(let dx=-4;dx<=4;dx+=2){const hist=new Uint32Array(256);let n=0;
+      for(let y=8;y<h-8;y+=1)for(let x=8;x<w-8;x+=1){hist[Math.min(255,Math.abs(a[y*w+x]-prev[(y+dy)*w+x+dx]))|0]++;n++}
+      let left=Math.ceil(n*0.02),sum=0;for(let k=255,m=left;k>0&&m>0;k--){const q=Math.min(m,hist[k]);sum+=q*k;m-=q}
+      d=Math.min(d,sum/left)}}
+    prev=a;T.push(t);D.push(d);
+    if(T.length%8==0)$("msg").textContent="Looking through the film... "+Math.round(100*t/S.dur)+" %";
+  }
+  return choose(T,D,10);
+}
+function choose(T,D,many){
+  const n=T.length;if(n<=many)return T.slice();
+  const s=D.slice().sort((a,b)=>a-b),low=s[Math.floor(n*0.2)],high=s[Math.floor(n*0.95)],thr=low+0.25*(high-low);
+  const act=D.map((d,i)=>d>thr?i:-1).filter(i=>i>=0);
+  let a=act.length?Math.max(0,act[0]-2):0,b=act.length?Math.min(n-1,act[act.length-1]+2):n-1;
+  if(b-a<many){a=0;b=n-1}
+  const picks=[];const gap=Math.max(1,Math.floor((b-a)/(many*2)));
+  const add=i=>{i=Math.max(0,Math.min(n-1,i));if(picks.length<many&&picks.every(j=>Math.abs(j-i)>=gap))picks.push(i)};
+  /* just before the three biggest changes: a slip or a let-go follows the highest pull */
+  const big=D.map((d,i)=>[d,i]).sort((x,y)=>y[0]-x[0]);const jumps=[];
+  for(const [d,i] of big){if(jumps.length>=3||d<=thr)break;if(jumps.every(j=>Math.abs(j-i)>gap*2)){jumps.push(i);add(i-1)}}
+  const rest=many-picks.length;
+  for(let k=0;k<rest;k++){const mid=Math.round(a+(b-a)*(k+0.5)/rest);
+    let best=mid;for(let i=mid-1;i<=mid+1;i++)if(i>=0&&i<n&&D[i]<D[best])best=i;add(best)}
+  for(let k=0;picks.length<many&&k<n;k++)add(a+Math.floor((b-a)*(k%many+0.25)/many)+Math.floor(k/many));
+  return picks.sort((x,y)=>x-y).map(i=>T[i]);
+}
+
+/* the picture, very large; turned and zoomed if asked */
+function draw(cv){
+  const turn=S.turn%4, W=turn%2?v.videoHeight:v.videoWidth, H=turn%2?v.videoWidth:v.videoHeight;
+  const full=document.createElement("canvas");const k=Math.min(1,1920/Math.max(W,H));full.width=W*k;full.height=H*k;
+  const f=full.getContext("2d");f.translate(full.width/2,full.height/2);f.rotate(turn*Math.PI/2);
+  f.drawImage(v,-v.videoWidth*k/2,-v.videoHeight*k/2,v.videoWidth*k,v.videoHeight*k);
+  let sx=0,sy=0,sw=full.width,sh=full.height;
+  if(S.zoom){sw=full.width/2.5;sh=Math.min(full.height,sw*0.75);sx=Math.max(0,Math.min(full.width-sw,S.zoom[0]*full.width-sw/2));sy=Math.max(0,Math.min(full.height-sh,S.zoom[1]*full.height-sh/2))}
+  cv.width=Math.min(1080,Math.round(sw));cv.height=Math.round(cv.width*sh/sw);
+  cv.getContext("2d").drawImage(full,sx,sy,sw,sh,0,0,cv.width,cv.height);
+}
+async function picture(){
+  const t=S.queue[S.i];await seek(t);draw($("c"));S.t=t;
+  $("count").textContent="Picture "+(S.i+1)+" of "+S.queue.length+(S.round==2?" (close to your highest)":"")+" \u00b7 "+fmt(t);
+  $("kg").value="";$("kg").focus();
+}
+$("c").onclick=e=>{if(S.zoom)return;const r=$("c").getBoundingClientRect();S.zoom=[(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height];draw($("c"))};
+$("whole").onclick=()=>{S.zoom=null;draw($("c"))};
+$("turn").onclick=()=>{S.turn++;S.zoom=null;draw($("c"))};
+$("before").onclick=async()=>{S.queue[S.i]=Math.max(0,S.queue[S.i]-0.1);const x=$("kg").value;await picture();$("kg").value=x};
+$("after").onclick=async()=>{S.queue[S.i]=Math.min(S.dur-0.05,S.queue[S.i]+0.1);const x=$("kg").value;await picture();$("kg").value=x};
+const best=()=>S.reads.reduce((m,r)=>m===null||r.kg>m.kg?r:m,null);
+async function forward(){
+  if(++S.i<S.queue.length)return picture();
+  if(S.round==1&&best()){                       /* second look: between the pictures beside the highest one */
+    const b=best(),seen=S.queue.slice().sort((x,y)=>x-y);
+    const lo=Math.max(0,...seen.filter(t=>t<b.t-0.05)),hi=Math.min(S.dur,...seen.filter(t=>t>b.t+0.05));
+    const more=[];for(let k=1;k<=7;k++){const t=lo+(hi-lo)*k/8;if(Math.abs(t-b.t)>(hi-lo)/20&&more.length<6)more.push(t)}
+    S.queue=more;S.i=0;S.round=2;if(more.length)return picture();
+  }
+  slider();
+}
+$("next").onclick=()=>{const x=num($("kg").value);
+  if(x===null){$("kg").placeholder="type a number, or Can't read it";$("kg").value="";$("kg").focus();return}
+  S.reads.push({t:S.t,kg:x});forward()};
+$("skip").onclick=forward;
+$("kg").onkeydown=e=>{if(e.key=="Enter")$("next").click()};
+$("bySlider").onclick=()=>slider();
+
+async function slider(){
+  const b=best();show("slide");$("best").textContent=b?b.kg:"(nothing yet)";$("higher").value="";
+  $("range").value=b?Math.round(1000*b.t/S.dur):0;await at();
+}
+let busy=false,again=false;
+async function at(){
+  if(busy){again=true;return}busy=true;
+  do{again=false;S.t=$("range").value/1000*S.dur;await seek(S.t);draw($("c2"));$("at").textContent=fmt(Math.min(S.t,S.dur))}while(again);
+  busy=false;
+}
+$("range").oninput=at;
+$("done").onclick=()=>{const x=num($("higher").value);if($("higher").value.trim()&&x===null){$("higher").value="";$("higher").placeholder="not a number";return}
+  if(x!==null)S.reads.push({t:S.t,kg:x});finish()};
+$("handgo").onclick=()=>{const x=num($("hand").value);if(x===null){$("hand").value="";$("hand").placeholder="type a number";return}S.reads.push({t:null,kg:x});finish()};
+
+/* the row */
+function today(){const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function table(){
+  const rows=store.get("byeye_rows",[]),q=x=>/[",\n]/.test(x)?'"'+String(x).replace(/"/g,'""')+'"':x;
+  return [COLS.join(",")].concat(rows.map(r=>COLS.map(c=>q(r[c]??"")).join(","))).join("\n")+"\n";
+}
+function row(){
+  const b=best(),kept=store.get("byeye_fields",{}),k=$("unit").value=="lb"?0.45359237:1;
+  const r={date:today(),film:S.name,peak_kg:b?(b.kg*k).toFixed(2):"",note:b?(b.t===null?"highest read by eye in the gallery":"highest read by eye at "+fmt(b.t)+", "+S.reads.length+" pictures read"):"not readable"};
+  for(const [c] of ASK)if(kept[c])r[c]=kept[c];
+  return r;
+}
+function update(){
+  const rows=store.get("byeye_rows",[]);rows[S.at]=row();store.set("byeye_rows",rows);S.mem=rows;
+  $("csv").value=table();
+  const b=best();$("result").innerHTML="";$("result").append(b?"Highest: "+b.kg+" "+$("unit").value+(b.t===null?"":" at "+fmt(b.t))+". It may have been higher between the pictures you saw.":"No number read.");
+}
+function finish(){
+  show("end");S.at=store.get("byeye_rows",[]).length;$("unit").value=store.get("byeye_unit","kg");
+  const kept=store.get("byeye_fields",{});$("fields").innerHTML="";
+  for(const [c,text,choices] of ASK){
+    const l=document.createElement("label");l.textContent=text;const e=document.createElement(choices?"select":"input");
+    if(choices)for(const o of [""].concat(choices)){const p=document.createElement("option");p.textContent=o;e.append(p)}else e.inputMode="decimal";
+    e.value=kept[c]||"";e.onchange=()=>{const k=store.get("byeye_fields",{});k[c]=e.value;store.set("byeye_fields",k);update()};
+    l.append(e);$("fields").append(l);
+  }
+  update();
+}
+$("unit").onchange=()=>{store.set("byeye_unit",$("unit").value);update()};
+$("copy").onclick=async()=>{try{await navigator.clipboard.writeText($("csv").value)}catch(e){$("csv").select();document.execCommand("copy")}$("copy").textContent="Copied"};
+$("save").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([$("csv").value],{type:"text/csv"}));a.download="T2_pull_out_by_eye.csv";a.click()};
+$("again").onclick=()=>{S=null;$("file").value="";$("msg").textContent="";$("copy").textContent="Copy the table";$("nofilm").classList.add("hide");show("start")};
+$("clear").onclick=()=>{if(confirm("Empty the table? Copy or save it first.")){store.set("byeye_rows",[]);$("csv").value=COLS.join(",")+"\n"}};
+</script>
+</body></html>

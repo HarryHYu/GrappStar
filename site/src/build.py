@@ -182,7 +182,7 @@ def front(name,meta,body,tit):
 {ask(name)}
 </main>
 <footer class="foot">
-  <nav aria-label="All pages">{''.join(f'<a href="{n if "#" in n else n+".html"}">{t}</a>' for n,t in [('index','Home'),('table-test','Test it on your table'),('dart','The dart'),('launcher','The launcher'),('proof','What is proven'),('why','Who needs it'),('build','Build it'),('next','What comes next'),('data','Open data'),('help.html#press','Press'),('game/index','Play'),('rescue/index','Would it get out?'),('explore/index','Take it apart'),('alarm','The alarm study')])}</nav>
+  <nav aria-label="All pages">{''.join(f'<a href="{n if "#" in n else n+".html"}">{t}</a>' for n,t in [('index','Home'),('table-test','Test it on your table'),('dart','The dart'),('launcher','The launcher'),('proof','What is proven'),('why','Who needs it'),('build','Build it'),('next','What comes next'),('data','Open data'),('help.html#press','Press'),('game/index','Play'),('rescue/index','Would it get out?'),('explore/index','Take it apart')])}</nav>
   <p>A student project. No complete machine exists yet, nothing has been fired, and no drill has been in soil. Pictures are rendered from the drawings, not photographs. A student directs and builds; an AI tool made most drawings, programs and sums.</p>
 </footer>
 <script>{LOOPS}</script>
@@ -303,7 +303,7 @@ HAND=dict([
 # pages that were joined into another: the old address leads on
 MOVED={'mission.html':'films.html','machine.html':'dart.html','where.html':'why.html#field','press.html':'help.html#press',
  'drive-back.html':'table-test.html#sand','rescue/teachers.html':'help.html#teachers','where-it-helps/index.html':'pull-low/index.html',
- 'pull_low/index.html':'explore/pull_low.html','try.html':'rescue/index.html','wheels-in-sand.html':'rescue/index.html'}
+ 'pull_low/index.html':'explore/pull_low.html','alarm.html':'proof.html','try.html':'rescue/index.html','wheels-in-sand.html':'rescue/index.html'}
 def rem(m): return re.sub(r'([\d.]+)px(?=[/ ;}])',lambda n:f'{float(n[1])/16:.4g}rem',m[0],count=1)
 def paper():
     """the short paper, made into one page from its source: drawings inside it, readable on a phone"""
@@ -316,6 +316,8 @@ def paper():
     t=t.replace('</body>',ask('pull-low','../')+'</body>') if '</body>' in t else t+ask('pull-low','../')
     t=t.replace('<style>','<meta name="viewport" content="width=device-width,initial-scale=1">\n<meta name="description" content="A draft paper: pull low and let the wheels turn. A calculation from guesses, nothing tested.">\n<link rel="icon" href="../logo.svg" type="image/svg+xml">\n'+share('','Pull low and let the wheels turn','A draft paper about small stuck rovers. Calculated from guesses, nothing tested.','../')+'\n<style>',1)
     t=t.replace('</style>','@media screen{body{font-size:1.0625rem;line-height:1.5;max-width:44rem;margin:0 auto;padding:16px;background:#fff;overflow-wrap:break-word}p{text-align:left}h1{font-size:1.5rem}h2{font-size:1.15rem;margin-top:20px}.by,.cap,figcaption,.ref li{font-size:.9rem}table{display:block;overflow-x:auto;font-size:.85rem}a{text-decoration:underline}}\n</style>\n<p><a href="../index.html">Back to GrappStar</a></p>',1)
+    a='<h2>5. Main result'; assert a in t
+    b=t.index('</h2>',t.index(a))+5; t=t[:b]+'\n<p><b>For a rover with a short nose</b> (its front end no more than half the axle distance ahead of the front axle).</p>'+t[b:]
     a='<h2>8. Limits'; assert a in t
     t=t.replace(a,'<p><a href="../table-test.html">Try the tipping part on your kitchen table</a> (ten minutes, a toy car).</p>\n'+a,1)
     os.makedirs(S+'pull-low',exist_ok=True); open(S+'pull-low/index.html','w').write('<main>\n'.join(t.split('<h1>',1)[:1]+['<h1>'+t.split('<h1>',1)[1]])+'\n</main>\n')

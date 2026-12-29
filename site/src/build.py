@@ -76,11 +76,11 @@ def wheel_page():
     t = t.replace(a, a + '\n<p><a href="rescue/index.html" style="display:inline-block;padding:10px 0;color:#111">Back to GrappStar</a></p>').replace('How to test your own rover, and all sources: WHEELS_IN_SAND.pdf.', 'How to test your own rover, and all sources: <a href="next.html#sheet-wheels-in-sand" style="color:#111">the paper</a>.').replace('The sheet WHEELS_IN_SAND.pdf has', 'The paper "Small wheels in dry sand" has')
     t = t.replace('</style></head>', '</style>\n<meta name="description" content="Will a small rover get stuck in dry sand? A calculator from tests that others published.">\n<meta property="og:title" content="Small wheels in dry sand">\n<meta property="og:description" content="A calculator from tests that others published.">\n<meta property="og:image" content="media/press/grappstar-dart-holding.jpg">\n<meta name="twitter:card" content="summary_large_image">\n</head>')
     if not os.path.exists(to) or open(to).read() != t: open(to, 'w').write(t)
-wheel_page()
+# wheel_page(): the small calculator is no page of its own any more, its address leads on (MOVED)
 bundle.write()
-NAV=[('machine','Machine'),('where','Where'),('help','Help us'),('dart','Dart'),('launcher','Launcher'),('proof','Proven?'),('why','Why'),('build','Build'),('next','Next')]
-MENU=['machine','where','help','dart','launcher','proof']           # in the bar of the old pages; the rest is at the foot
-FLOW=[('index','Home',''),('mission','The mission in 3D','Scroll or play: the whole plan, thrown, drilled and wound home.'),('dart','The dart','160 mm long, 255 g, and it has to stand up by itself.'),('launcher','The launcher','One motor draws, fires and winds in.'),('proof','What is proven','What was checked, what broke, and what nobody has tested yet.'),
+NAV=[('help','Help us'),('dart','Dart'),('launcher','Launcher'),('proof','Proven?'),('why','Why'),('build','Build'),('next','Next')]
+MENU=['dart','launcher','proof','why','help']           # in the bar of the old pages; the rest is at the foot
+FLOW=[('index','Home',''),('dart','The dart','160 mm long, 255 g, and it has to stand up by itself.'),('launcher','The launcher','One motor draws, fires and winds in.'),('proof','What is proven','What was checked, what broke, and what nobody has tested yet.'),
 ('why','Who needs it','The problem, the people who have it, and who came close before.'),('build','Build it','The print files in order, the price of the parts, the safety limits.'),('next','What comes next','Four small tests first, then the machine, and three ways to do better.')]
 have=lambda f: os.path.exists(S+f)
 FACT=dict(re.findall(r'^(\w+) = (.*?)\s*$',open(f'{W}/facts.txt').read(),re.M))
@@ -142,8 +142,15 @@ def quiet(html):
     soils=re.findall(r"\bname: '([^']+)'[^}]*?\blo: ([\d.]+)[^}]*?\bhold: ([\d.]+)[^}]*?\bhi: ([\d.]+)",open(S+'js/physics.js').read())
     html=re.sub(r'(<div class="holds[^>]*id="holds">)</div>',lambda m:m.group(1)+'<noscript><ul>'+''.join(f'<li>{n}: about {b} N, somewhere between {a} and {c}</li>' for n,a,b,c in soils if float(b))+'</ul></noscript></div>',html) if soils else html
     return html.replace('</head>',f'<noscript><style>video[data-play],svg.draw:empty,body:not(.p-try) label.c,body:not(.p-try) .seg,.bench .open,.bench .told,.bench .pick,.again,.arrows,.stage,.pick.big,.cap .pick{{display:none!important}}[data-for][hidden]{{display:block!important}}</style></noscript>\n</head>')
-FRONT=[('machine','The machine'),('where','Where it could go'),('help','Help us')]
-SHORT=dict(machine='Machine',where='Where',help='Help')
+FRONT=[('dart','The machine'),('why','Who needs it'),('help','Help us')]
+SHORT=dict(dart='Machine',why='Why',help='Help')
+# every page ends with the one thing we ask: play, test it on your table, or help
+ASK=dict(play=('game/index.html','Play it','and see what stops a rover'),test=('table-test.html','Test it on your table','ten minutes with a toy car, a string and a scale'),help=('help.html','Help us','get it out of the computer and into real sand'))
+WANT=dict({'index':'test','table-test':'test','proof':'test','pull-low':'test','films':'play','story':'play','dart':'play','explore':'test'})
+def ask(name,up=''):
+    u,w,why=ASK[WANT.get(name,'help')]
+    if name==u.split('.')[0]: u,w,why=ASK['play' if name=='table-test' else 'test']
+    return f'<p class="ask" style="max-width:40em;margin:32px auto;padding:0 20px;font-size:1.125rem"><b>What we want from you:</b> <a href="{up}{u}">{w}</a>, {why}.</p>'
 # The picture a shared link shows. Most services want a whole address: write it in facts.txt (site_url = https://.../) once the site is online.
 SHARE='media/press/grappstar-dart-holding.jpg'
 def share(name,tit,desc,up=''):
@@ -172,9 +179,10 @@ def front(name,meta,body,tit):
 <header class="top"><a class="name" href="index.html"><img src="logo.svg" alt="" width="32" height="32">GrappStar</a><nav aria-label="Pages">{nav}</nav></header>
 <main id="main">
 {body.strip()}
+{ask(name)}
 </main>
 <footer class="foot">
-  <nav aria-label="All pages">{''.join(f'<a href="{n}.html">{t}</a>' for n,t in [('index','Home'),('drive-back','Does it drive back out?'),('table-test','Try it on your table'),('mission','The mission in 3D'),('dart','The dart'),('launcher','The launcher'),('proof','What is proven'),('why','Who needs it'),('build','Build it'),('next','What comes next'),('data','Open data'),('press','Press'),('game/index','Play'),('rescue/index','Would it get out?'),('explore/index','Take it apart'),('rescue/teachers','For teachers')])}</nav>
+  <nav aria-label="All pages">{''.join(f'<a href="{n}.html">{t}</a>' for n,t in [('index','Home'),('table-test','Test it on your table'),('dart','The dart'),('launcher','The launcher'),('proof','What is proven'),('why','Who needs it'),('build','Build it'),('next','What comes next'),('data','Open data'),('help.html#press','Press'),('game/index','Play'),('rescue/index','Would it get out?'),('explore/index','Take it apart'),('alarm','The alarm study')])}</nav>
   <p>A student project. No complete machine exists yet, nothing has been fired, and no drill has been in soil. Pictures are rendered from the drawings, not photographs. An AI tool made most of the drawings, the programs and the sums.</p>
 </footer>
 <script>{LOOPS}</script>
@@ -257,6 +265,7 @@ def page(name):
 </header>
 <main id="main">
 {body.strip()}
+{ask(name)}
 </main>
 <footer class="foot sky">
   <a class="nextup" href="{nx[0]}.html"><span class="dim">{ftxt}</span><b>{nx[1]}</b></a>
@@ -290,9 +299,11 @@ HAND=dict([
  ('explore/index.html',('GrappStar in 3D','Turn the machine and take it apart. A computer model, not a photograph.')),
  ('explore_desk/index.html',('GrappStar desk model in 3D','The desk model, to turn and take apart. A computer model, not a photograph.')),
  ('explore/pull_low.html',('Pull low: how high may the rope leave a stuck rover?','Drag the rope up and down and watch when the rover tips over. Calculated from guesses.')),
- ('rescue/teachers.html',('A stuck rover: guess, play, compare','A 20 minute lesson with two small rover games.')),
- ('pull_low/index.html',('Pull low: a small rover game','Set the height of the rope, then pull. A game, not a simulation of the real machine.')),
  ('explore_rover/index.html',('GrappStar toy rover in 3D','The toy rover, to turn and take apart. A computer model, not a photograph.'))])
+# pages that were joined into another: the old address leads on
+MOVED={'mission.html':'films.html','machine.html':'dart.html','where.html':'why.html#field','press.html':'help.html#press',
+ 'drive-back.html':'table-test.html#sand','rescue/teachers.html':'help.html#teachers','where-it-helps/index.html':'pull-low/index.html',
+ 'pull_low/index.html':'explore/pull_low.html','try.html':'rescue/index.html','wheels-in-sand.html':'rescue/index.html'}
 def rem(m): return re.sub(r'([\d.]+)px(?=[/ ;}])',lambda n:f'{float(n[1])/16:.4g}rem',m[0],count=1)
 def paper():
     """the short paper, made into one page from its source: drawings inside it, readable on a phone"""
@@ -302,6 +313,7 @@ def paper():
     t=re.sub(r'<img (?![^>]*alt=)','<img alt="Drawing, explained by the text under it" ',t)
     t=re.sub(r'src="(\w+)\.svg"',lambda m:'src="data:image/svg+xml;base64,'+base64.b64encode(open(d+m[1]+'.svg','rb').read()).decode()+'"',t)
     t=re.sub(r'(?<![/\w.])([\w-]+(\.[\w-]+)+/[\w/.-]+\.pdf)',r'https://\1',t)
+    t=t.replace('</body>',ask('pull-low','../')+'</body>') if '</body>' in t else t+ask('pull-low','../')
     t=t.replace('<style>','<meta name="viewport" content="width=device-width,initial-scale=1">\n<meta name="description" content="A draft paper: pull low and let the wheels turn. A calculation from guesses, nothing tested.">\n<link rel="icon" href="../logo.svg" type="image/svg+xml">\n'+share('','Pull low and let the wheels turn','A draft paper about small stuck rovers. Calculated from guesses, nothing tested.','../')+'\n<style>',1)
     t=t.replace('</style>','@media screen{body{font-size:1.0625rem;line-height:1.5;max-width:44rem;margin:0 auto;padding:16px;background:#fff;overflow-wrap:break-word}p{text-align:left}h1{font-size:1.5rem}h2{font-size:1.15rem;margin-top:20px}.by,.cap,figcaption,.ref li{font-size:.9rem}table{display:block;overflow-x:auto;font-size:.85rem}a{text-decoration:underline}}\n</style>\n<p><a href="../index.html">Back to GrappStar</a></p>',1)
     a='<h2>8. Limits'; assert a in t
@@ -315,15 +327,18 @@ def stamp():
         t=old=open(p).read()
         if 'og:title' not in t: t=t.replace('<title>',share('',tit,desc,'../')+'\n<title>',1)
         if '<noscript' not in t:
-            t=t.replace('<body>','<body>\n<noscript><p style="position:relative;z-index:99;max-width:32em;margin:0 auto;padding:16px;background:#181513;color:#f4efe8;font:1rem/1.5 system-ui,sans-serif">This page needs JavaScript. <a href="../machine.html" style="color:#E8622C">See the pictures and numbers instead</a>, or go <a href="../index.html" style="color:#E8622C">back to the start</a>.</p></noscript>',1)
+            t=t.replace('<body>','<body>\n<noscript><p style="position:relative;z-index:99;max-width:32em;margin:0 auto;padding:16px;background:#181513;color:#f4efe8;font:1rem/1.5 system-ui,sans-serif">This page needs JavaScript. <a href="../dart.html" style="color:#E8622C">See the pictures and numbers instead</a>, or go <a href="../index.html" style="color:#E8622C">back to the start</a>.</p></noscript>',1)
         if f!='rescue/index.html' and '<main' not in t:
             t=t.replace('<body>','<body>\n<main style="display:contents">',1)
             i=t.find('<script',t.find('<body>')+6)
             while t[i-1000:i].count('<noscript')>t[i-1000:i].count('</noscript>'): i=t.find('<script',i+1)
             t=t[:i]+'</main>\n'+t[i:]
         if '<h1' not in t: t=t.replace('<body>',f'<body>\n<h1 style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)">{tit}</h1>',1)
-        if f=='pull_low/index.html' and 'table-test' not in t:
-            t=t.replace('<button id="again">','<p class="small"><a href="../table-test.html" style="color:#f0b429">Now try it on your kitchen table</a></p><button id="again">',1)
+        if 'What we want from you' not in t:
+            if f=='rescue/index.html': t=t.replace('</main>',ask('rescue','../')+'\n</main>',1)
+            elif f.startswith('explore'): t=re.sub(r'(<div id="note">[^<]*)</div>',r'\1 <b>What we want from you:</b> <a href="../table-test.html" style="color:#E8622C">test it on your table</a>.</div>',t,count=1)
+        for o,n in MOVED.items():                              # links to a joined page go straight to its new place
+            t=t.replace(f'href="../{o}"',f'href="../{n}"').replace(f"'../{o}'",f"'../{n}'")
         t=t.replace('<h3>Stuck for real</h3>','<h3 role="heading" aria-level="2">Stuck for real</h3>')
         if f.split('/')[0] in ('rescue','stop_in_time','pull_low'):      # letters that grow with the reader's own setting
             t=re.sub(r'(?s)<style>.*?</style>',lambda s:re.sub(r'(font-size:|font:\s*(?:\d{3} )?)[\d.]+px[/ ;}]',rem,s[0]),t)
@@ -333,11 +348,11 @@ def stamp():
     if os.path.exists(g):
         t=open(p).read(); t,n=re.subn(r'<a href="files/classroom_sheet\.pdf">[^<]*</a>','<span>Lesson sheet: folder testkit/classroom of the project</span>',t); assert n==1
         open(p,'w').write(t); os.remove(g); print('removed lesson PDF')
-    # the study page: its three drawings go inside it, to keep under the upload limit of files
-    p=S+'where-it-helps/index.html'; t=open(p).read()
-    for n in ('squares','map','moves'):
-        g=S+f'where-it-helps/{n}.svg'
-        if os.path.exists(g):
-            t=t.replace(f'src="{n}.svg"','src="data:image/svg+xml;base64,'+base64.b64encode(open(g,'rb').read()).decode()+'"'); os.remove(g); print('inlined',n)
-    open(p,'w').write(t)
+
+def forward():
+    for old,new in MOVED.items():
+        u='../'*old.count('/')+new; os.makedirs(os.path.dirname(S+old) or S,exist_ok=True)
+        open(S+old,'w').write(f'<!DOCTYPE html>\n<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>This page has moved, GrappStar</title><meta http-equiv="refresh" content="0; url={u}"><meta name="description" content="This page is now part of another page."><main><h1>This page has moved</h1><p><a href="{u}">Go on to its new place</a></p></main></html>\n')
+
 stamp()
+forward()

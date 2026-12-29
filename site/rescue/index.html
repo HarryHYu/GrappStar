@@ -57,7 +57,7 @@ table{border-collapse:collapse;width:100%;font-size:12px}td,th{border:1px solid 
 <label for="ground">Ground</label><select id="ground"></select>
 <label for="depth">How deep it sits <output id="o_depth"></output></label><input type="range" id="depth" min="3" max="15" step="1">
 <label for="slope">Slope, uphill to the anchor <output id="o_slope"></output></label><input type="range" id="slope" min="0" max="20" step="1">
-<label for="rope">Rope leaves the rover at <output id="o_rope"></output></label><input type="range" id="rope" min="5" max="60" step="1">
+<label for="rope">Rope height on hard ground <output id="o_rope"></output></label><input type="range" id="rope" min="5" max="60" step="1">
 <p class="small"><a href="#rule" style="color:var(--o)">Why does the rope height matter? See the rope rule ↓</a></p>
 <label for="anchor">Anchor</label><select id="anchor"></select><p class="small" id="anote"></p>
 <label>Wheels helping</label><div class="row"><button id="wYes">Yes, turning slowly</button><button id="wNo">No, they stand still</button></div>
@@ -126,7 +126,7 @@ function solve(s, o = {}) {               // s: the settings; o: one guess chang
   const G = GROUNDS[s.ground], A = ANCHORS[s.anchor], size = A.hold[s.ground];
   if (size == null) return null;
   const kg = s.kg, g = G[1], b = s.slope * Math.PI / 180, c = Math.cos(b), sn = Math.sin(b), d = s.depth, f = (5 / kg) ** .15, L = .3 * (kg / 5) ** (1 / 3);
-  const h = s.rope / 100 + .6 * d * .06 * (kg / 5) ** .29, p = A.hand ? 1 : o.sits ?? (s.ground === 0 ? .85 : .7);
+  const sunk = d * .06 * (kg / 5) ** .29, h = Math.max(s.rope / 100 - sunk, 0) + .6 * sunk, p = A.hand ? 1 : o.sits ?? (s.ground === 0 ? .85 : .7);
   const cases = []; let drawn = 0, drove = 0;
   for (const r of DRAWS) {
     if (cases.length >= N) break; drawn++;

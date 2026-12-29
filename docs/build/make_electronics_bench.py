@@ -249,7 +249,7 @@ dart-v1/scripts/get.sh | bash -s mac</pre>
 {rows(["", "Do this", "You should see"],
       ["1", "File, Open: your home folder, GrappStar, firmware, dart, kedge_dart, kedge_dart.ino", "two tabs on top: kedge_dart.ino, kedge_logic.h"],
       ["2", "Arduino IDE, Settings, Additional boards manager URLs. Paste, OK:<br>" + c("https://espressif.github.io/arduino-esp32/package_esp32_index.json"), "the window closes"],
-      ["3", "Tools, Board, Boards Manager: search esp32, <b>esp32 by Espressif Systems</b>, Install. Version 3.3 or 4.0", "Installed. It is big: this can take long"],
+      ["3", "Tools, Board, Boards Manager: search esp32, <b>esp32 by Espressif Systems</b>, Install. Version 3.3 or 4.0", "Installed. Big: about 2 GB to fetch"],
       ["4", "Tools, Manage Libraries: search <b>Adafruit BNO08x</b>, Install, then <b>Install all</b>", "Installed"],
       ["5", "Antenna on. USB cable: small board to Mac", "nothing special, maybe a question of the Mac: Allow"],
       ["6", "Tools, Board, esp32, <b>XIAO_ESP32S3</b>. The list is long. Take exactly this name", "the name at the top of the window"],
@@ -257,10 +257,10 @@ dart-v1/scripts/get.sh | bash -s mac</pre>
       ["8", "The round button with the arrow, top left. Many lines run by. The first time takes minutes", "at the end <b>Hard resetting via RTS pin</b>. Done: back to page 3, step 2"])}
 {rows(["Not good", "Do this"],
       ["<b>only Bluetooth</b> in the list", "Another cable: many only charge. Still nothing: hold the tiny button <b>B</b> on the board, tap <b>R</b>, let go of B. The two buttons are beside the USB socket. Look at the list again."],
-      ["red: <b>Adafruit_BNO08x.h: No such file</b>", "Line 4 is missing. Do it, then the arrow again."],
+      ["red: <b>Adafruit_BNO08x.h</b> or <b>kedge_logic.h: No such file</b>", "First: line 4 is missing. Second: open the .ino in its folder kedge_dart (line 1)."],
       ["red: <b>USB CDC On Boot</b>, or D0 not declared", "Wrong board in line 6. With the right board, Tools, USB CDC On Boot must say <b>Enabled</b>."],
-      ["red: <b>Failed to connect</b>, or No serial data", "Hold B, tap R, let go of B. Look at the port again (line 7). Arrow. When it is done, tap R once."],
-      ["red: <b>port is busy</b>", "Close the Serial Monitor and every other window that uses the board. Arrow again."],
+      ["red: <b>Failed to connect to ESP32-S3: No serial data received</b>", "Hold B, tap R, let go of B. Look at the port again (line 7). Arrow. When it is done, tap R once."],
+      ["red: <b>port is busy or doesn't exist</b>", "Close the Serial Monitor. Port again (line 7). Arrow."],
       ["another red text", "Not good. Photo of the red text for whoever helps you. Enough for today."])}
 <h2>2. Your copy on the Jetson is an old one: put it aside, get a new one (5 minutes, home WiFi)</h2>
 <pre>mv -T ~/GrappStar ~/GrappStar_old

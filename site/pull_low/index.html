@@ -25,7 +25,7 @@ button,a.ic{font:inherit;color:#f7ead7;background:#241c19;border:2px solid #4a3a
 canvas{flex:1;min-height:0;width:100%;display:block;touch-action:none;cursor:ns-resize}
 #panel{padding:6px 12px calc(10px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:6px}
 #say{min-height:2.6em;text-align:center;font-weight:700;display:flex;align-items:center;justify-content:center}
-label{display:flex;justify-content:space-between;font-size:0.8125rem;color:#bfab93}
+#pv{font-size:1.5rem;color:#f7ead7}label{align-items:baseline;display:flex;justify-content:space-between;font-size:0.8125rem;color:#bfab93}
 input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:30px;background:transparent}
 input[type=range]::-webkit-slider-runnable-track{height:12px;border-radius:6px;background:linear-gradient(90deg,#8a6a40 0 var(--a,60%),#a8321e var(--a,60%) 100%)}
 input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;border-radius:50%;background:#f7ead7;margin-top:-9px}
@@ -35,10 +35,11 @@ input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;bac
 #wheels{min-height:56px;flex:0 0 42%;font-weight:700}#wheels.on{background:#1f4d33;border-color:#3ddc84}
 #go{flex:1;min-height:56px;font-size:1.375rem;font-weight:900;background:#E8622C;border-color:#E8622C;color:#1b0d06}
 #go:disabled,#wheels:disabled{opacity:.5}
-#end{position:fixed;inset:0;background:#0d0b0cf2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:20px;text-align:center}
+#end{position:fixed;inset:0;overflow:auto;background:#0d0b0cf2;display:flex;flex-direction:column;align-items:center;justify-content:safe center;gap:10px;padding:16px;text-align:center}
 #end[hidden]{display:none}
 #score{font-size:2.5rem;font-weight:900;color:#E8622C}
 #rule{font-size:1.312rem;max-width:360px}
+#end a.next{color:#f7ead7;border:2px solid #E8622C;border-radius:10px;padding:10px 18px;font-weight:900;text-decoration:none}#end a.real{color:#E8622C;padding:8px}
 #again{min-height:60px;padding:0 30px;font-size:1.25rem;background:#E8622C;border-color:#E8622C;color:#1b0d06;font-weight:900}
 .small{font-size:0.75rem;color:#bfab93}
 @media (max-height:600px){body{font-size:0.8125rem}#panel{gap:3px;padding:2px 10px 6px}#go,#wheels{min-height:44px}#go{font-size:1.188rem}#say{min-height:2.5em}header{padding:3px 8px}input[type=range]{height:26px}}
@@ -49,14 +50,14 @@ input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;bac
 <main style="display:contents">
 <noscript><p style="position:relative;z-index:99;max-width:32em;margin:0 auto;padding:16px;background:#181513;color:#f4efe8;font:1rem/1.5 system-ui,sans-serif">This page needs JavaScript. <a href="../machine.html" style="color:#E8622C">See the pictures and numbers instead</a>, or go <a href="../index.html" style="color:#E8622C">back to the start</a>.</p></noscript>
 <header><a class="ic" href="../index.html" aria-label="Back to GrappStar">←</a><b id="head">PULL LOW</b><button class="ic" id="snd" aria-label="Sound on or off">🔇</button></header>
-<canvas id="c" tabindex="0" role="slider" aria-label="Where the rope leaves the rover. Drag up or down, or use the arrow keys." aria-valuemin="2" aria-valuemax="40" aria-valuenow="20"></canvas>
+<canvas id="c" tabindex="0" role="slider" aria-label="Where the rope leaves the rover. Drag up or down, or use the arrow keys." aria-valuemin="2" aria-valuemax="30" aria-valuenow="20"></canvas>
 <div id="panel">
   <div id="say" role="status"></div>
-  <label for="pull"><span>Pull: <b id="pv"></b></span><span>red: the anchor comes out</span></label>
+  <label for="pull"><span>Pull <b id="pv"></b> <small id="pn"></small></span><span>red: the anchor comes out</span></label>
   <input type="range" id="pull" min="10" max="200" step="2" value="28">
   <div class="row"><button id="wheels" class="on" aria-pressed="true">Wheels turn</button><button id="go">PULL</button></div>
 </div>
-<div id="end" hidden role="dialog" aria-label="Result"><div id="score"></div><p id="rule"></p><p class="small">By our sums. Nothing was tested.</p><button id="again">Again ↻</button></div>
+<div id="end" hidden role="dialog" aria-label="Result"><div id="score"></div><p id="rule"></p><p class="small">By our sums. Nothing was tested.</p><p class="small"><a href="../table-test.html" style="color:#f0b429">Now try it on your kitchen table</a></p><button id="again">Again ↻</button><a class="next" href="../game/index.html">Next game: throw the anchor ▶</a><a class="real" href="../pull-low/index.html">Real: the paper behind this</a></div>
 </main>
 <script>
 "use strict";
@@ -96,25 +97,26 @@ function newGame() { n = 0; results = []; got = []; ring = 18; wheels = true; pu
 function next() {
   R = makeRover(n); tries = 0; state = "choose"; t = 0; bits = [];
   if (n) pull = Math.round(clamp(pull, 10, 200));
+  ring = Math.min(ring, hiRing()); cv.setAttribute("aria-valuemax", hiRing());
   say(n ? "" : "Drag the yellow ring. Then PULL.");
   controls();
 }
 function say(s) { $("say").textContent = s; }
 function controls() {
   $("head").textContent = `Rover ${Math.min(n + 1, 10)} of 10 · out: ${results.filter(Boolean).length}`;
-  $("pull").value = pull; $("pv").textContent = `${pull} N`; $("pull").style.setProperty("--a", `${clamp((R.hold - 10) / 190 * 100, 0, 100)}%`);
+  $("pull").value = pull; $("pv").textContent = `${(pull / 9.81).toFixed(1)} kg`; $("pn").textContent = `${pull} N`; $("pull").style.setProperty("--a", `${clamp((R.hold - 10) / 190 * 100, 0, 100)}%`);
   $("wheels").classList.toggle("on", wheels); $("wheels").textContent = wheels ? "Wheels turn" : "Wheels still"; $("wheels").setAttribute("aria-pressed", wheels);
   $("go").disabled = $("wheels").disabled = state !== "choose"; cv.setAttribute("aria-valuenow", ring);
 }
 function go() {
   if (state !== "choose") return;
-  got.last = verdict(R, ring, pull, wheels); state = got.last; t = 0; tries++; say(""); controls(); note(200, .5, 0, "sawtooth", 320);
+  got.last = verdict(R, ring, pull, wheels); state = got.last; got.why = got.last === "weak" && !wheels && pull >= need(R, true) ? "still" : got.last; t = 0; tries++; say(""); controls(); note(200, .5, 0, "sawtooth", 320);
 }
 function settle() {
   const left = 3 - tries;
   if (state === "out") { results.push(true); got.push({ h: ring, L: R.L }); say("OUT!"); note(660, .1); note(990, .25, .1); }
   else {
-    const why = { tip: "It tipped over its nose.", rip: "Too hard: the anchor came out.", weak: "Nothing moves." }[state];
+    const why = { tip: "Ring too high: it tipped.", rip: "Too hard: anchor came out.", weak: "Too soft: pull harder.", still: "Wheels stand still: turn them." }[got.why];
     if (state === "tip") { note(300, .4, 0, "sawtooth", 50); note(90, .3, .4, "square"); } else note(160, .25, 0, "square", 90);
     if (!left) results.push(false);
     say(left ? `${why} ${left} ${left > 1 ? "tries" : "try"} left.` : `${why} This one stays in the sand.`);
@@ -159,8 +161,7 @@ function draw() {
   cx.setTransform(dpr, 0, 0, dpr, 0, 0);
   const sky = cx.createLinearGradient(0, 0, 0, H); sky.addColorStop(0, "#10161f"); sky.addColorStop(1, "#4d332a"); cx.fillStyle = sky; cx.fillRect(0, 0, W, H);
   gem(W - 34, 62, 16, 9, [240, 170, 90]);
-  const ground = H * .8, m = Math.min(W * .0090, (H - 80) / 46);            // pixels for one centimetre
-  const Lp = R.L * m * Math.min(1, W * .45 / (R.L * m)), s = Lp / R.L, wr = Lp * .2, cxr = W * .36, front = cxr + Lp / 2;
+  const ground = H * .72, Lp = Math.min(W * .48, H * .72 - 92), s = Lp / R.L, wr = Lp * .2, cxr = W * .37, front = cxr + Lp / 2;   // every rover big; s pixels for one centimetre
   V = { ground, s, cxr, Lp };
   const moved = state === "out" ? Math.min(1, t / DUR.out) : state === "shown:out" ? 1 : 0;
   const tipped = state === "tip" ? Math.min(1, (t / .8) ** 2) : state === "shown:tip" ? 1 : 0;
@@ -168,11 +169,11 @@ function draw() {
   cx.save(); cx.translate(cxr, ground); cx.rotate(-R.b); cx.translate(-cxr, -ground);
   poly([[-W, ground], [W * 2, ground], [W * 2, H * 2], [-W, H * 2]], "#c29a62");
   for (let k = -4; k < W / 40 + 6; k++) { const a = k * 40; poly([[a, ground], [a + 40, ground], [a + hash(k) * 40, ground + 16 + hash(k + 3) * 18]], `rgb(${[206, 168, 108].map(v => v * (1.02 + (hash(k + 5) - .5) * .14) | 0)})`); poly([[a, ground + 26], [a + hash(k + 9) * 40, ground + 10], [a + 40, ground + 30 + hash(k) * 20]], "#b08a58"); }
-  const sink = R.depth * wr * (1 - moved), dx = moved * Lp * .55;
+  const sink = R.depth * wr * (1 - moved), dx = moved * Lp * .38;
   poly([[cxr - Lp * .75, ground], [cxr + Lp * .75, ground], [cxr + Lp * .5, ground + R.depth * wr], [cxr - Lp * .5, ground + R.depth * wr]], "#8d6e46");
   const hy = ground + sink * .4 - ring * s;                       // the ring, above what the wheels stand on
   // the anchor
-  const away = state === "rip" ? Math.min(1, t / .8) : state === "shown:rip" ? 1 : 0, ax = W * .9 - away * W * .28;
+  const away = state === "rip" ? Math.min(1, t / .8) : state === "shown:rip" ? 1 : 0, ax = W * .95 - away * W * .2;
   poly([[ax - 22, ground - 8 - away * 10], [ax, ground - 10 - away * 16], [ax + 10, ground + 14 - away * 26], [ax - 4, ground + 12 - away * 24]], "#9aa3ae");
   // the rover: it turns over the front wheel when it tips
   cx.save(); cx.translate(front + dx + strain, ground + sink - wr); cx.rotate(tipped * 1.75); cx.translate(-Lp / 2, 0);
@@ -180,11 +181,12 @@ function draw() {
   poly([[-X - wr * .9, -wr * .3], [-X - wr * .5, -wr * 1.7], [X - wr * .1, -wr * 1.7], [X + wr * 1.2, -wr * .8], [X + wr * .4, -wr * .1]], "#3a3438");
   poly([[-X - wr * .5, -wr * 1.7], [X - wr * .1, -wr * 1.7], [X - wr * .4, -wr * 2.05], [-X - wr * .3, -wr * 2.05]], "#24407a");
   for (const wx of [-X, X]) { gem(wx, 0, wr, 10, [44, 38, 40], spin); gem(wx, 0, wr * .42, 6, [150, 146, 156], spin); for (let i = 0; i < 6; i++) { const a = spin + i * 1.047; poly([[wx + Math.cos(a) * wr * .9, Math.sin(a) * wr * .9], [wx + Math.cos(a + .2) * wr * 1.2, Math.sin(a + .2) * wr * 1.2], [wx + Math.cos(a + .4) * wr * .9, Math.sin(a + .4) * wr * .9]], "#171313"); } }
-  const top = -Math.max(wr * 2.05, 40 * s * .9), ry = hy - (ground + sink - wr);       // mast and ring
+  const top = -(hiRing() * s + wr * .2), ry = hy - (ground + sink - wr);       // mast and ring
   cx.fillStyle = "#2f6fe0"; cx.fillRect(-4, top, 8, wr * .3 - top);
   const face = state.includes("tip") ? "x" : state.includes("out") ? "^" : "."; gem(X * .55, -wr * 2.5, wr * .5, 8, [232, 98, 44]);
   cx.strokeStyle = cx.fillStyle = "#0d0b0c"; cx.lineWidth = 2; for (const q of [-.16, .16]) { const ex = X * .55 + q * wr, ey = -wr * 2.52, e = wr * .09; cx.beginPath(); if (face === "x") { cx.moveTo(ex - e, ey - e); cx.lineTo(ex + e, ey + e); cx.moveTo(ex + e, ey - e); cx.lineTo(ex - e, ey + e); cx.stroke(); } else if (face === "^") { cx.moveTo(ex - e, ey + e); cx.lineTo(ex, ey - e); cx.lineTo(ex + e, ey + e); cx.stroke(); } else { cx.arc(ex, ey, e, 0, 7); cx.fill(); } }
-  cx.lineWidth = 6; cx.strokeStyle = "#ffd23f"; cx.beginPath(); cx.arc(0, ry, 11, 0, 7); cx.stroke();
+  cx.lineWidth = 8; cx.strokeStyle = "#ffd23f"; cx.beginPath(); cx.arc(0, ry, 17, 0, 7); cx.stroke();
+  if (state === "choose" && !drag) for (const d of [-1, 1]) poly([[-9, ry + d * 27], [9, ry + d * 27], [0, ry + d * 39]], "#ffd23f");
   const M = cx.getTransform(), px = (M.a * 0 + M.c * ry + M.e) / dpr, py = (M.b * 0 + M.d * ry + M.f) / dpr;
   cx.restore();
   // sand over the wheels
@@ -198,14 +200,15 @@ function draw() {
   cx.textAlign = "left"; cx.font = `700 ${W < 360 ? 13 : 15}px system-ui,sans-serif`; cx.fillStyle = "#f7ead7";
   cx.fillText(`${R.kg} kg · axles ${R.L} cm apart`, 12, 20); cx.fillStyle = "#bfab93"; cx.fillText(`${R.depth < .6 ? "a little sunk" : R.depth < .85 ? "deep" : "up to the axles"}${R.b > .03 ? ` · uphill ${Math.round(R.b * 57.3)}°` : ""}`, 12, 40);
   cx.fillStyle = "#ffd23f"; cx.font = "900 22px system-ui,sans-serif"; cx.fillText(`ring ${ring} cm`, 12, 68);
-  if (state.startsWith("shown") || state === "tip") { const good = state === "shown:out", text = good ? "OUT!" : state.includes("tip") ? "NOSE FIRST!" : state.includes("rip") ? "YOINK!" : "..."; cx.textAlign = "center"; cx.font = "900 34px system-ui,sans-serif"; cx.lineWidth = 6; cx.strokeStyle = "#0d0b0c"; cx.strokeText(text, W / 2, H * .3); cx.fillStyle = good ? "#3ddc84" : "#ffd23f"; cx.fillText(text, W / 2, H * .3); }
+  if (state.startsWith("shown") || state === "tip") { const good = state === "shown:out", text = good ? "OUT!" : state.includes("tip") ? "NOSE FIRST!" : state.includes("rip") ? "YOINK!" : got.why === "still" ? "WHEELS STILL" : "TOO SOFT"; cx.textAlign = "center"; cx.font = "900 34px system-ui,sans-serif"; cx.lineWidth = 6; cx.strokeStyle = "#0d0b0c"; cx.strokeText(text, W / 2, H * .3); cx.fillStyle = good ? "#3ddc84" : "#ffd23f"; cx.fillText(text, W / 2, H * .3); }
 }
 
 /* ---------- one thumb ---------- */
 let drag = null;
-const setRing = v => { if (state !== "choose") return; ring = Math.round(clamp(v, 2, 40)); cv.setAttribute("aria-valuenow", ring); };
+const hiRing = () => Math.min(50, R.L);
+const setRing = v => { if (state !== "choose") return; ring = Math.round(clamp(v, 2, hiRing())); cv.setAttribute("aria-valuenow", ring); };
 cv.addEventListener("pointerdown", e => { e.preventDefault(); drag = { y: e.clientY, ring }; try { cv.setPointerCapture(e.pointerId); } catch (x) {} });
-cv.addEventListener("pointermove", e => { if (drag && V) setRing(drag.ring + (drag.y - e.clientY) / Math.max(3.5, V.s)); });
+cv.addEventListener("pointermove", e => { if (drag && V) setRing(drag.ring + (drag.y - e.clientY) / V.s); });
 for (const k of ["pointerup", "pointercancel"]) cv.addEventListener(k, () => { drag = null; });
 addEventListener("keydown", e => { if (e.target.tagName === "INPUT" || e.target.tagName === "BUTTON") return; if (e.code === "ArrowUp" || e.code === "ArrowDown") { e.preventDefault(); setRing(ring + (e.code === "ArrowUp" ? 1 : -1)); } if (e.code === "Enter" || e.code === "Space") { e.preventDefault(); go(); } });
 $("pull").oninput = e => { if (state === "choose") pull = +e.target.value; controls(); };
@@ -220,7 +223,7 @@ let last = 0, manual = false;
 function frame(now) { const dt = Math.min(.05, (now - last) / 1000 || 0); last = now; if (!document.hidden && !manual) step(dt); draw(); requestAnimationFrame(frame); }
 newGame(); requestAnimationFrame(frame);
 // for tests only
-if (location.hash === "#test") window.TEST = { newGame, step, go, manual: m => { manual = m; }, set: (h, p, w) => { ring = Math.round(clamp(h, 2, 40)); pull = Math.round(clamp(p, 10, 200) / 2) * 2; wheels = w; controls(); }, tipAt, need, seed: s => { rnd = () => { s = (s * 48271) % 2147483647; return s / 2147483647; }; }, get g() { return { n, tries, state, results: results.slice(), ring, pull, wheels, R, last: got.last, rule: sentence() }; } };
+if (location.hash === "#test") window.TEST = { newGame, step, go, manual: m => { manual = m; }, set: (h, p, w) => { ring = Math.round(clamp(h, 2, hiRing())); pull = Math.round(clamp(p, 10, 200) / 2) * 2; wheels = w; controls(); }, tipAt, need, seed: s => { rnd = () => { s = (s * 48271) % 2147483647; return s / 2147483647; }; }, get g() { return { n, tries, state, results: results.slice(), ring, pull, wheels, R, last: got.last, rule: sentence() }; } };
 })();
 </script>
 </body>

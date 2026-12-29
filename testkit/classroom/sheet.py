@@ -262,4 +262,73 @@ def student():
     for _ in range(3): c.line(M, y, W - M, y); y -= 22
     assert y > M - 22, y; c.showPage(); c.save()
 
-if __name__ == "__main__": table_sheet(); together(); card(); teacher(); lesson(); student()
+def template(c, x, y_top, filled=None, label=""):
+    """one anchor blank, true size: the handle over the salt, under it 14 x 9 squares of 5 mm"""
+    q = 5 * mm; gx = x; gy = y_top - 46 * mm
+    c.setLineWidth(1.2); c.rect(gx + 27.5 * mm, gy, 15 * mm, 46 * mm)
+    hy = y_top - 12 * mm; c.circle(gx + 35 * mm, hy, 1.3 * mm); c.line(gx + 32 * mm, hy, gx + 38 * mm, hy); c.line(gx + 35 * mm, hy - 3 * mm, gx + 35 * mm, hy + 3 * mm)
+    if filled:
+        w, h = filled; c.setFillColorRGB(0.82, 0.82, 0.82); c.rect(gx + (14 - w) / 2 * q, gy - h * q, w * q, h * q, stroke=0, fill=1); c.setFillColorRGB(0, 0, 0)
+    c.setLineWidth(0.3); c.setStrokeColorRGB(0.6, 0.6, 0.6)
+    for i in range(15): c.line(gx + i * q, gy, gx + i * q, gy - 9 * q)
+    for j in range(10): c.line(gx, gy - j * q, gx + 14 * q, gy - j * q)
+    c.setStrokeColorRGB(0, 0, 0); c.setLineWidth(1.6); c.line(gx - 4 * mm, gy, gx + 74 * mm, gy); c.setLineWidth(1)
+    put(c, gx, gy + 1.5 * mm, "SALT LINE", 7, True, 60); put(c, gx + 35 * mm, gy - 45 * mm - 11, label, 10, True, 80 * mm, True)
+
+def contest():
+    c = new("contest_sheet.pdf", "The anchor contest")
+    y = [H - M - 14]
+    def text(t, size=10, bold=False, gap=13): put(c, M, y[0], t, size, bold); y[0] -= gap
+    def head(t): y[0] -= 4; text(t, 12, True, 15)
+    text("The anchor contest: same card for everyone, who holds most?", 16, True, 17)
+    head("Rules")
+    for t in ("1.  Shade AT MOST 48 squares under the salt line. That is all the anchor you get.",
+              "2.  One piece, hanging on the handle. Each row of squares is one unbroken run: no holes, no slots.",
+              "3.  Shape, width and depth are yours. First everyone draws alone, then the group picks ONE and says why."):
+        text(t)
+    head("Make two anchors: yours and the PLAIN one  (print this page at 100 %)")
+    text("Glue the page on cereal card, cut both out, glue two more layers behind, tape a toothpick down each handle.", gap=8)
+    top = y[0]; template(c, M + 12, top, None, "OURS: ______________"); template(c, M + 12 + 90 * mm, top, (6, 8), "PLAIN (48 squares, do not change)")
+    y[0] = top - 91 * mm - 30
+    head("Test, the same way every time")
+    for t in ("A.  Stir the salt, level it with a ruler, tap the box 10 times.   B.  Push in until the SALT LINE is at the salt.",
+              "C.  Toothpick one finger in front of the handle.   D.  Pour water slowly into the cup until they touch.",
+              "E.  Weigh cup and water. Do ours, plain, ours, plain, ours, plain: 3 tries each."):
+        text(t)
+    cols = [M, M + 130, M + 205, M + 280, M + 355, W - M]; y[0] -= 2
+    for row in (("grams", "try 1", "try 2", "try 3", "middle one"), ("ours", "", "", "", ""), ("plain", "", "", "", "")):
+        for x, t in zip(cols, row): put(c, x + 4, y[0] - 12, t, 10, row[0] == "grams", 80)
+        for x0, x1 in zip(cols, cols[1:]): c.rect(x0, y[0] - 17, x1 - x0, 18, stroke=1, fill=0)
+        y[0] -= 18
+    y[0] -= 20; text("Our SCORE = middle of ours : middle of plain = __________     (over 1 means: better than plain)", 11, True)
+    assert y[0] > M - 24, y[0]; c.showPage()
+    y[0] = H - M - 30
+    put(c, M, y[0], "THE ANCHOR CONTEST", 30, True); y[0] -= 26
+    put(c, M, y[0], "Same salt, same 48 squares. Score = ours : plain. Scores closer than 0.2 are a DRAW.", 13); y[0] -= 34
+    cols = [M, M + 62, M + 232, M + 300, M + 368, M + 436, W - M]
+    rows = [("group", "name of the anchor", "ours", "plain", "score", "final")] + [(str(i), "", "", "", "", "") for i in range(1, 9)]
+    for k, row in enumerate(rows):
+        h = 26 if k == 0 else 52
+        for x0, x1, t in zip(cols, cols[1:], row):
+            c.rect(x0, y[0] - h, x1 - x0, h); put(c, x0 + 6, y[0] - h / 2 - 5, t, 15 if k else 12, True, x1 - x0 - 8)
+        y[0] -= h
+    y[0] -= 30
+    put(c, M, y[0], "Final: the two best scores make three more tries each. Middle of all six tries counts.", 12); y[0] -= 34
+    put(c, M, y[0], "Winner: ______________________     Why did it win? ________________________________", 12)
+    c.showPage(); c.save()
+
+def contest_teacher():
+    c = new("contest_teacher.pdf", "The contest: for the teacher")
+    y = flow(c, H - M - 14, "The anchor contest: for the teacher", 14, True, after=4)
+    y = flow(c, y, "45 minutes: draw 10, cut and glue 12, test 14, the final 6, wall and talk 3. All by our sums and simulated hands; not tried.", 9.5, after=6)
+    y = flow(c, y, "What they discover", 11, True, after=3)
+    y = flow(c, y, "With the same amount of card, the widest anchor does not win. Width counts most in the MIDDLE of the buried part, and an anchor still has to reach deep. By our sum a narrow neck, a wide band half way down and a tail holds 1.5 times the plain one. A wide flat plate near the top is among the worst.", 9.5, after=6)
+    y = flow(c, y, "The word for it: TRADE-OFF", 11, True, after=3)
+    y = flow(c, y, "More width in one place means less somewhere else. Choosing where is optimisation: the best you can do with what you have.", 9.5, after=6)
+    y = flow(c, y, "One question that opens the talk about rovers", 11, True, after=3)
+    y = flow(c, y, "'A rover can carry only 100 g of anchor. Where would you put the metal, and what would you want to know about the ground first?'", 9.5, after=6)
+    y = flow(c, y, "Be honest with them", 11, True, after=3)
+    y = flow(c, y, "Hands move a score by about 0.2. In our simulation the truly best of six wins only about half of the contests, and the winner is within a tenth of the best in about three of four. So a close result is a draw, and 'how sure are we?' is part of the lesson.", 9.5, after=6)
+    assert y > H / 2 - 40, y; c.showPage(); c.save()
+
+if __name__ == "__main__": table_sheet(); together(); card(); teacher(); lesson(); student(); contest(); contest_teacher()

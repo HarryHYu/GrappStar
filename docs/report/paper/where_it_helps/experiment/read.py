@@ -18,7 +18,7 @@ def read(p):
 def answer(R, r):
     g = lambda h, w: [q for q in R if q["line"] == h and q["wheels"] == w]; lo, hi, tape = g("low", "turning"), g("high", "turning"), g("low", "taped"); o = {}
     if lo and hi: a, b = sum(q["free"] for q in lo), sum(q["free"] for q in hi); s = span(a, len(lo), b, len(hi)); o["height"] = verdict_height(a, len(lo), b, len(hi)), f"low line: {a} of {len(lo)} came free, high line: {b} of {len(hi)}. Difference {100*(a/len(lo)-b/len(hi)):.0f} points (95 of 100 sure: {100*s[0]:.0f} to {100*s[1]:.0f})"
-    if len(lo) > 2 and len(tape) > 2: x, y = [q["share"] for q in lo], [q["share"] for q in tape]; o["wheels"] = verdict_wheels(x, y, r, np.mean([not q["free"] for q in tape])), f"low line, middle pull: wheels turning {np.median(x):.2f} of the weight, taped {np.median(y):.2f} ({sum(not q['free'] for q in tape)} of the taped tries tipped and would have needed even more)"
+    if len(lo) > 2 and len(tape) > 2: x, y = [q["share"] for q in lo], [q["share"] for q in tape]; o["wheels"] = verdict_wheels(x, y, r, max(np.mean([not q["free"] for q in v]) for v in (lo, tape))), f"low line, middle pull: wheels turning {np.median(x):.2f} of the weight, taped {np.median(y):.2f}. Ratio {ratio(x, y)[0]:.2f} (95 of 100 sure: {ratio(x, y)[1]:.2f} to {ratio(x, y)[2]:.2f}); {sum(not q['free'] for q in tape)} of the taped tries tipped and would have needed even more"
     t = [q for q in R if not q["free"]]; f = [q["share"]*(q["line_cm"]-.4*q["hole_cm"])/q["balance_cm"] for q in t]
     if len(t) > 3: m = math.exp(np.log(f).mean()); o["lever"] = "holds" if 2/3 < m < 1.5 else "WRONG", f"{len(t)} tries that tipped: measured pull / pull from the lever rule = {m:.2f}"
     return o

@@ -1,0 +1,64 @@
+lag of body behind wheels (s): FoMo tune 0.0, FoMo count 0.0, ARTEMIS pulls 0.3, ARTEMIS straight 0.3, Argo 0.2, SPICE -0.3
+
+== as it is
+  FoMo tune         events  9: in time  3 late  6 missed  0 | other calls 123 (0 for nothing) in 165.4 min
+  FoMo count        events  2: in time  1 late  0 missed  1 | other calls  68 (0 for nothing) in 434.2 min
+  ARTEMIS pulls     events  1: in time  1 late  0 missed  0 | other calls   6 (0 for nothing) in   1.0 min
+  ARTEMIS straight  events  0: in time  0 late  0 missed  0 | other calls   0 (0 for nothing) in   2.4 min
+  Argo              events  0: in time  0 late  0 missed  0 | other calls   7 (0 for nothing) in  12.2 min
+  SPICE             events  0: in time  0 late  0 missed  0 | other calls   4 (0 for nothing) in   2.5 min
+  ALL: events 12: in time 5 late 6 missed 1 | other calls 208 (0 for nothing) in 618 min = 20 per hour (95 %: 18 to 23)
+
+== quiet 1 s after start
+  FoMo tune         events  9: in time  3 late  6 missed  0 | other calls 121 (0 for nothing) in 165.4 min
+  FoMo count        events  2: in time  1 late  0 missed  1 | other calls  67 (0 for nothing) in 434.2 min
+  ARTEMIS pulls     events  1: in time  1 late  0 missed  0 | other calls   6 (0 for nothing) in   1.0 min
+  ARTEMIS straight  events  0: in time  0 late  0 missed  0 | other calls   0 (0 for nothing) in   2.4 min
+  Argo              events  0: in time  0 late  0 missed  0 | other calls   7 (0 for nothing) in  12.2 min
+  SPICE             events  0: in time  0 late  0 missed  0 | other calls   4 (0 for nothing) in   2.5 min
+  ALL: events 12: in time 5 late 6 missed 1 | other calls 205 (0 for nothing) in 618 min = 20 per hour (95 %: 17 to 23)
+
+== quiet 2 s after start
+  FoMo tune         events  9: in time  3 late  6 missed  0 | other calls 107 (0 for nothing) in 165.4 min
+  FoMo count        events  2: in time  1 late  0 missed  1 | other calls  53 (0 for nothing) in 434.2 min
+  ARTEMIS pulls     events  1: in time  1 late  0 missed  0 | other calls   6 (0 for nothing) in   1.0 min
+  ARTEMIS straight  events  0: in time  0 late  0 missed  0 | other calls   0 (0 for nothing) in   2.4 min
+  Argo              events  0: in time  0 late  0 missed  0 | other calls   1 (0 for nothing) in  12.2 min
+  SPICE             events  0: in time  0 late  0 missed  0 | other calls   3 (0 for nothing) in   2.5 min
+  ALL: events 12: in time 5 late 6 missed 1 | other calls 170 (0 for nothing) in 618 min = 17 per hour (95 %: 14 to 19)
+
+== quiet 3 s after start
+  FoMo tune         events  9: in time  3 late  6 missed  0 | other calls  89 (0 for nothing) in 165.4 min
+  FoMo count        events  2: in time  1 late  0 missed  1 | other calls  45 (0 for nothing) in 434.2 min
+  ARTEMIS pulls     events  1: in time  1 late  0 missed  0 | other calls   6 (0 for nothing) in   1.0 min
+  ARTEMIS straight  events  0: in time  0 late  0 missed  0 | other calls   0 (0 for nothing) in   2.4 min
+  Argo              events  0: in time  0 late  0 missed  0 | other calls   0 (0 for nothing) in  12.2 min
+  SPICE             events  0: in time  0 late  0 missed  0 | other calls   3 (0 for nothing) in   2.5 min
+  ALL: events 12: in time 5 late 6 missed 1 | other calls 143 (0 for nothing) in 618 min = 14 per hour (95 %: 12 to 16)
+
+== must hold 1 s
+  FoMo tune         events  9: in time  1 late  8 missed  0 | other calls  70 (0 for nothing) in 165.4 min
+  FoMo count        events  2: in time  1 late  0 missed  1 | other calls  41 (0 for nothing) in 434.2 min
+  ARTEMIS pulls     events  1: in time  1 late  0 missed  0 | other calls   5 (0 for nothing) in   1.0 min
+  ARTEMIS straight  events  0: in time  0 late  0 missed  0 | other calls   0 (0 for nothing) in   2.4 min
+  Argo              events  0: in time  0 late  0 missed  0 | other calls   1 (0 for nothing) in  12.2 min
+  SPICE             events  0: in time  0 late  0 missed  0 | other calls   1 (0 for nothing) in   2.5 min
+  ALL: events 12: in time 3 late 8 missed 1 | other calls 118 (0 for nothing) in 618 min = 11 per hour (95 %: 9 to 14)
+
+== wheels not speeding up
+  FoMo tune         events  9: in time  3 late  6 missed  0 | other calls 106 (0 for nothing) in 165.4 min
+  FoMo count        events  2: in time  2 late  0 missed  0 | other calls  55 (0 for nothing) in 434.2 min
+  ARTEMIS pulls     events  1: in time  1 late  0 missed  0 | other calls   6 (0 for nothing) in   1.0 min
+  ARTEMIS straight  events  0: in time  0 late  0 missed  0 | other calls   0 (0 for nothing) in   2.4 min
+  Argo              events  0: in time  0 late  0 missed  0 | other calls   0 (0 for nothing) in  12.2 min
+  SPICE             events  0: in time  0 late  0 missed  0 | other calls   3 (0 for nothing) in   2.5 min
+  ALL: events 12: in time 6 late 6 missed 0 | other calls 170 (0 for nothing) in 618 min = 17 per hour (95 %: 14 to 19)
+
+== wheels 0.5 s late
+  FoMo tune         events  9: in time  4 late  5 missed  0 | other calls 164 (35 for nothing) in 165.4 min
+  FoMo count        events  2: in time  2 late  0 missed  0 | other calls 109 (43 for nothing) in 434.2 min
+  ARTEMIS pulls     events  1: in time  1 late  0 missed  0 | other calls   6 (0 for nothing) in   1.0 min
+  ARTEMIS straight  events  0: in time  0 late  0 missed  0 | other calls   0 (0 for nothing) in   2.4 min
+  Argo              events  0: in time  0 late  0 missed  0 | other calls   2 (0 for nothing) in  12.2 min
+  SPICE             events  0: in time  0 late  0 missed  0 | other calls   4 (0 for nothing) in   2.5 min
+  ALL: events 12: in time 7 late 5 missed 0 | other calls 285 (78 for nothing) in 618 min = 28 per hour (95 %: 25 to 31)

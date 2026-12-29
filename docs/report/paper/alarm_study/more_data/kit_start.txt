@@ -1,0 +1,27 @@
+
+== kit as it is
+  FoMo tune         events  9: in time  3 late  6 missed  0 | other calls 124 in 165.4 min
+  FoMo count        events  2: in time  1 late  0 missed  1 | other calls  65 in 434.2 min
+  ARTEMIS pulls     events  1: in time  1 late  0 missed  0 | other calls   6 in   1.0 min
+  ARTEMIS straight  events  0: in time  0 late  0 missed  0 | other calls   0 in   2.4 min
+  Argo              events  0: in time  0 late  0 missed  0 | other calls   2 in  12.2 min
+  SPICE             events  0: in time  0 late  0 missed  0 | other calls   1 in   2.5 min
+  ALL: events 12: in time 5 late 6 missed 1 | other calls 198 in 618 min = 19 per hour (95 %: 17 to 22); of them within 3 s of a start: 88
+
+== kit, start=20 (quiet 2 s)
+  FoMo tune         events  9: in time  3 late  6 missed  0 | other calls 110 in 165.4 min
+  FoMo count        events  2: in time  1 late  0 missed  1 | other calls  58 in 434.2 min
+  ARTEMIS pulls     events  1: in time  1 late  0 missed  0 | other calls   6 in   1.0 min
+  ARTEMIS straight  events  0: in time  0 late  0 missed  0 | other calls   0 in   2.4 min
+  Argo              events  0: in time  0 late  0 missed  0 | other calls   2 in  12.2 min
+  SPICE             events  0: in time  0 late  0 missed  0 | other calls   1 in   2.5 min
+  ALL: events 12: in time 5 late 6 missed 1 | other calls 177 in 618 min = 17 per hour (95 %: 15 to 20); of them within 3 s of a start: 67
+
+== kit, start=30 (quiet 3 s)
+  FoMo tune         events  9: in time  3 late  6 missed  0 | other calls  93 in 165.4 min
+  FoMo count        events  2: in time  1 late  0 missed  1 | other calls  48 in 434.2 min
+  ARTEMIS pulls     events  1: in time  1 late  0 missed  0 | other calls   6 in   1.0 min
+  ARTEMIS straight  events  0: in time  0 late  0 missed  0 | other calls   0 in   2.4 min
+  Argo              events  0: in time  0 late  0 missed  0 | other calls   0 in  12.2 min
+  SPICE             events  0: in time  0 late  0 missed  0 | other calls   1 in   2.5 min
+  ALL: events 12: in time 5 late 6 missed 1 | other calls 148 in 618 min = 14 per hour (95 %: 12 to 17); of them within 3 s of a start: 13

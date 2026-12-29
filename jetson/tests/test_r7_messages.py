@@ -227,3 +227,24 @@ def test_a_jerk_of_the_anchor_between_two_answers_stops_the_tow(make):
         r.m._wait_limit_watching_anchor(r.base.event_mark(), 4.0)
     r.m.shot["pull_cap_n"] = 5.0                                # a gentle pull on a dart that was never sure: goes on
     assert not r.m._anchor_moving()
+
+
+def test_a_dart_that_anchored_by_itself_and_restarted_is_released_first(make):
+    """Told to anchor on landing, it did, then its plug bounced: it says IDLE and knows nothing. The program must remember."""
+    r = make(verdict="NO_GO", cfg=MissionConfig(auto_anchor_on_landing=True))
+    pulls = []
+    r.base.on_line = lambda d, o: pulls.append((r.world.dart, o["max_n"])) if o.get("until") == "seated" else None
+
+    def verdict(p):
+        if pulls:
+            return "Abort"
+        while r.world.dart != "anchored":
+            time.sleep(0.01)
+        r.md.reboot("poweron")
+        time.sleep(0.5)
+        return "Retrieve and reshoot"
+    r.policy["Landing zone:"] = verdict
+    r.policy["Dart is home"] = "Abort"
+    r.policy["RETRIEVE failed"] = "Abort"
+    r.run(120)
+    assert pulls and pulls[0][0] != "anchored", f"pulled at (dart, N): {pulls}"

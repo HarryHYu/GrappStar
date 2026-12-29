@@ -1197,6 +1197,8 @@ class Mission:
 
     def wait_landing(self) -> None:
         """Landed when the dart says so, or the line has stopped paying out (and the dart video is still)."""
+        if self.cfg.auto_anchor_on_landing:     # it anchors by itself: true until a release, also when it goes silent or restarts
+            self.dart_anchored = self.shot["arms_out"] = True
         t_fire = self.shot.get("t_fire", time.time())
         mono0 = time.monotonic() - max(0.0, min(5.0, time.time() - t_fire))     # the shot on the clock nobody can set
         t_end = time.monotonic() + self.cfg.land_timeout_s
@@ -1896,8 +1898,7 @@ class Mission:
             ph = self.dart.status()["phase"]
         except DartError:
             ph = None
-        # a silent dart that was told to anchor on landing: it probably did, so no pull before it has let go
-        if ph in ("ANCHORING", "ANCHORED") or self.dart_anchored or (ph is None and self.cfg.auto_anchor_on_landing):
+        if ph in ("ANCHORING", "ANCHORED") or self.dart_anchored:
             self.dart_anchored = True
             self._do("RELEASE", self.release_dart)
         self.bring_home()

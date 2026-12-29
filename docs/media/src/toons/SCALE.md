@@ -26,3 +26,18 @@ Both ways of `docs/next_version/anchor_b/sums/hold.py` (they share no code), two
 - This way gives 2.7 kg for today's dart, the other check 3.9 kg. So the bigger numbers are rather low than high.
 - When the length doubles, the hold grows about 8 times in dry sand and 4 to 5 times in garden soil. The weight grows 8 times: today 0.26 kg, at 2.5 times about 4 kg, at 4 times about 16 kg if everything simply grows.
 - Whether the drills get all the way in is another question. In firm lawn they probably stop half way.
+
+## Corrected on 29 December 2026: the drill is 13 mm now, not 16
+
+The table above was summed with the older drill (16 mm wide, 63 mm in the soil). The drawing has 13 mm and 65 mm since round 11. The same two ways again, the middle of both, in kg:
+
+| As long as today's dart | Garden soil (range) | Firm lawn | Damp sand |
+|---|---|---|---|
+| 1 | 2.5 (1.5 to 3.9) | 5.7 | 0.8 |
+| 2 | 11 (6.5 to 16) | 24 | 4.2 |
+| 2.5 (the one in the film) | 17 (11 to 26) | 38 | 7.3 |
+| 3 | 26 (16 to 39) | 55 | 12 |
+| 4 | 49 (31 to 72) | 101 | 24 |
+
+- About 8 % less than before. The film's "about 20 kg" and "about 50 kg" stay: both are well inside the range.
+- **A grain simulation grows faster than these sums** ([RESULT.md](../../../report/paper/grains/scale/RESULT.md), simulated, not measured): 3.7 to 4.4 kg today, 33 to 36 kg at 2.5 times, 99 to 107 kg at 4 times. Its hold grows with the length to the power 2.35, our sums with 2.15. That is no reason to raise the film's numbers: drilling in is left out there, and nobody has shown that a big dart gets its drills in.

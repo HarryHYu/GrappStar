@@ -1,9 +1,11 @@
 """The pages for paper.   python sheet.py     (needs reportlab, pillow, Liberation Sans; run pictures.py first)
-classroom_sheet.pdf, how_it_goes_together.pdf, draw_your_own_card.pdf, teacher_answers.pdf"""
+classroom_sheet.pdf, how_it_goes_together.pdf, draw_your_own_card.pdf, teacher_answers.pdf,
+lesson_45_minutes.pdf (teacher), lesson_student_page.pdf"""
 import io, os
 from PIL import Image
 from reportlab.lib.pagesizes import A4, landscape
 from reportlab.lib.units import mm
+from reportlab.lib.utils import simpleSplit
 from reportlab.lib.utils import ImageReader
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
@@ -52,14 +54,14 @@ def table_sheet():
     y[0] -= 13
     head("Step 2: high line or low line?  (7 minutes)")
     for t in ("1.  Best anchor in the sand. Rover on books beside the box, as high as the sand.",
-              "2.  Thread: from the drum over the LOW bar to the anchor. A book stands against the front wheels.",
+              "2.  Thread: from the drum over the LOW bar to the anchor. A matchbox against each front wheel, thread between.",
               "3.  Turn the wheel. (Lift the yellow catch: undo.) What happens first: the anchor moves, or the back of the",
               "     rover lifts?  Low line: ______________",
               "4.  The same with the thread over the HIGH bar.  High line: ______________"):
         text(t)
     head("What most people guess wrong (read only now)")
     for t in ("The high line does not pull harder. The winch is the same. It only has a longer lever: by our sums the back",
-              "lifts at about 30 g with the high line, and only above 200 g with the low line. So a rover should pull low.",
+              "lifts at about 30 g with the high line, and only at about 190 g with the low line. So a rover should pull low.",
               "A screw does not hold best just because it is a screw. Pulled sideways, the width that faces the pull counts most:",
               "we expect the flat plate, then the screw, then the peg. These are sums and guesses, not tested. Your coins decide."):
         text(t)
@@ -149,7 +151,7 @@ def teacher():
               "The screw's thread helps against pulling it OUT; here it is pulled sideways. The thread only makes it wider."):
         text(t)
     y[0] -= 3; text("Step 2: high line or low line", 10.5, True, 14)
-    for t in ("High line: the back lifts first, at about 30 g. Low line: the anchor moves first; the back would need over 200 g.",
+    for t in ("High line: the back lifts first, at about 30 g. Low line: the anchor moves first; the back would need about 190 g.",
               "Why: the rover (about 65 g, its weight 35 mm behind the front axle) turns about the front axle. The high line",
               "passes about 75 mm from that axle, the low line about 1 cm: the same pull turns it seven or more times as much."):
         text(t)
@@ -160,4 +162,81 @@ def teacher():
     assert y[0] > H / 2 - 20, y[0]
     c.showPage(); c.save()
 
-if __name__ == "__main__": table_sheet(); together(); card(); teacher()
+def flow(c, y, t, size=10, bold=False, x=M, width=W - 2 * M, lead=1.28, after=2):
+    """wrapped text; returns the next y"""
+    font = "LSB" if bold else "LS"
+    for line in simpleSplit(t, font, size, width): c.setFont(font, size); c.drawString(x, y, line); y -= size * lead
+    return y - after
+
+def boxes(c, y, rows, widths, size=10, h=19, bold_first=True):
+    for k, row in enumerate(rows):
+        x = M
+        for t, w in zip(row, widths):
+            c.rect(x, y - h + 4, w, h, stroke=1, fill=0); put(c, x + 4, y - h + 10, t, size, bold_first and k == 0, w - 6); x += w
+        y -= h
+    return y - 4
+
+PLAN = [
+    ("0 - 5", "Guess first", "Show the rover: thread over the LOW bar, then over the HIGH bar. Ask: with which one do the back wheels lift with FEWER coins? Hands up: high, low, no difference. Write the three counts on the board. Say nothing about the answer."),
+    ("5 - 8", "Set up", "Groups of 4: Setter (rover and thread), Coins, Watcher (paper strip under one back wheel), Writer. Everybody writes a guess. Rover on the table about 15 cm from the edge, a matchbox taped against each front wheel."),
+    ("8 - 16", "High hole", "Loop the thread round the middle of the HIGH bar, over the table edge, cup hanging free. One coin at a time, gently. Stop when the paper strip comes free. Three tries."),
+    ("16 - 24", "Low hole", "The same over the LOW bar, the thread between the matchboxes. Stop at 30 coins and write 'more than 30'. Three tries."),
+    ("24 - 31", "The anchor", "Flat plate, pushed to the third ring, flat side to the pull. Thread from its hole over the edge of the box to the cup. Coins until it leans one ring's width. Two tries, each in smoothed sand."),
+    ("31 - 36", "Class table", "Each Writer puts three numbers in grams on the board: high, low, anchor. Circle the middle one of each column. Compare with the hands-up count."),
+    ("36 - 40", "Why", "The same thread, the same cup: only the height changed. The high line passes 7 cm from the front axle, the low line 1 cm. A longer lever turns the rover with less pull. A stuck rover needs: anchor, winch and its own weight all stronger than the drag. The weakest one decides."),
+    ("40 - 43", "For the clever ones", "Where is the turning point? Your anchor holds A grams. How high may the thread leave the rover before the back lifts first?"),
+    ("43 - 45", "Tidy up", "Lids on the sand boxes, thread rolled up, coins counted back into the cup, rover and plate into the bag. Look at each part for cracks."),
+]
+
+def lesson():
+    c = new("lesson_45_minutes.pdf", "45 minutes: where to pull")
+    y = flow(c, H - M - 16, "45 minutes: where should a stuck rover pull from?", 17, True, after=4)
+    y = flow(c, y, "For students of 12 and older. No class has tried it and nothing is printed yet: every number is by our sums.", after=8)
+    for when, what, how in PLAN:
+        flow(c, y, when, 10, True, M, 50); flow(c, y, what, 10, True, M + 52, 88)
+        y = flow(c, y, how, 10, False, M + 142, W - 2 * M - 142, after=9)
+    assert y > M, y; c.showPage()
+    y = flow(c, H - M - 16, "Monday, 30 minutes, before the lesson", 14, True, after=4)
+    for t in ("Put each rover together (how_it_goes_together.pdf). Lift its back with a finger: it must rock freely on the wheels and fall back. If it sticks, the low line will lift it far too early.",
+              "Kitchen scale: weigh 10 coins (we count with 5 g each) and one paper cup (about 6 g). Washers or nuts do as well. Each group needs 30. Weigh one rover: about 65 g.",
+              "Per group: rover, flat plate anchor, 1 m thread cut in two, cup, 30 coins, 2 matchboxes, tape, a strip of paper, a lunch box with 6 cm of dry sand.",
+              "Do the three measurements once yourself. Expect about: high 5 coins, low more than 30, anchor 20."):
+        y = flow(c, y, "-  " + t, after=4)
+    y = flow(c, y - 6, "The two mistakes every group will make", 14, True, after=4)
+    for t in ("The rover rolls instead of tipping: the matchboxes do not touch the front wheels, or slide. Tape them down. Ask: 'what stops your wheels?'",
+              "The anchor number jumps: the sand was not smoothed, or the plate is not at the third ring. Ask: 'what did you keep the same?'"):
+        y = flow(c, y, "-  " + t, after=4)
+    y = flow(c, y - 6, "Why, with numbers", 14, True, after=4)
+    for t in ("Turning effect = pull x distance of the thread from the front axle. The rover's weight holds its back down: 65 g x 3.4 cm = 221.",
+              "High line: 221 / 7.2 cm = about 30 g. Low line: 221 / 1.2 cm = about 190 g. The anchor holds about 110 g: more than 30, less than 190. So with the high line the back lifts first, and with the low line the anchor gives way first.",
+              "Our paper on self-rescue says the same for a 5 to 10 kg rover: the rope should leave no higher than about a third of the distance between the axles. Here that is 2.8 cm, and the low bar is at 2.7 cm. The paper is calculated, not measured."):
+        y = flow(c, y, t, after=5)
+    y = flow(c, y - 6, "The clever question, answered", 14, True, after=4)
+    y = flow(c, y, "For a level thread both happen at once when A x (h - 1.8 cm) = 65 g x 3.4 cm; 1.8 cm is the height of the axle. So h = 1.8 + 221 / A. For A = 110 g: h = 3.8 cm. A stronger anchor needs a LOWER thread. Students check with their own A; 'it depends on the anchor' is already a good answer.", after=5)
+    y = flow(c, y - 6, "If the class numbers are different", 14, True, after=4)
+    y = flow(c, y, "By our sums a sloppy group still reads 20 to 50 g high and 115 g or more low: at least twice as much. The anchor may well be half or double. If an anchor holds less than 50 g, push it one ring deeper.", after=5)
+    assert y > M, y; c.showPage(); c.save()
+
+def student():
+    c = new("lesson_student_page.pdf", "Where should a stuck rover pull from?")
+    y = flow(c, H - M - 16, "Where should a stuck rover pull from?", 18, True, after=6)
+    y = flow(c, y, "Names: ______________________________        Group: ______", 11, after=12)
+    y = flow(c, y, "1.  Guess before you touch anything", 12, True, after=5)
+    y = flow(c, y, "The back wheels lift with fewer coins when the thread is   HIGH  /  LOW  /  no difference,", 11)
+    y = flow(c, y, "because ______________________________________________________________", 11, after=10)
+    y = flow(c, y, "2.  Measure.  One coin = ______ g      The cup = ______ g", 12, True, after=6)
+    y = boxes(c, y, [("coins in the cup", "try 1", "try 2", "try 3", "middle one", "in grams with cup"),
+                     ("HIGH bar: back lifts", "", "", "", "", ""), ("LOW bar: back lifts", "", "", "", "", ""), ("flat plate: leans", "", "", "", "", "")],
+              [133, 58, 58, 58, 80, 128], 10, 24)
+    y = flow(c, y - 6, "grams = coins x grams of one coin + the cup", 10, after=10)
+    y = flow(c, y, "3.  What moves first? (compare your grams)", 12, True, after=6)
+    for t in ("With the HIGH bar the  back lifts  /  anchor moves  first.", "With the LOW bar the  back lifts  /  anchor moves  first."):
+        y = flow(c, y, t, 11, after=6)
+    y = flow(c, y - 4, "4.  Why? Use the word lever.", 12, True, after=14)
+    for _ in range(3): c.line(M, y, W - M, y); y -= 22
+    y = flow(c, y - 4, "5.  For the clever ones: where is the turning point?", 12, True, after=5)
+    y = flow(c, y, "How high may the thread leave the rover so that the back lifts just when your anchor gives way? Rover: 65 g, its weight 3.4 cm behind the front axle, the axle 1.8 cm over the table. Thread level.", 11, after=14)
+    for _ in range(3): c.line(M, y, W - M, y); y -= 22
+    assert y > M - 22, y; c.showPage(); c.save()
+
+if __name__ == "__main__": table_sheet(); together(); card(); teacher(); lesson(); student()

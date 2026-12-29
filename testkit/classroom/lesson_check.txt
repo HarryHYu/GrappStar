@@ -1,0 +1,10 @@
+weight 65 g, 34 mm behind the front axle
+set up as written (edge 15 cm ahead of the nose): high 31 g, low 190 g
+sloppy (edge 8 to 30 cm, pencil or lower edge, weight +-10 %, its place +-5 mm): high 21 to 51 g
+sloppy (edge 8 to 30 cm, pencil or lower edge, weight +-10 %, its place +-5 mm): low 115 to 278 g
+if the axles do not turn in their slots (the rover tips about where the wheel touches): high 25 g, low 76 g
+in 5 g coins with a 6 g cup: high 5 coins, low 37 coins (we stop at 30 coins = 156 g)
+the worst sloppy pair: high 51 g against low 115 g, still 2.2 times; 13 coins apart
+anchor holds 55 g: turning point for a level thread = 5.8 cm over the table
+anchor holds 110 g: turning point for a level thread = 3.8 cm over the table
+anchor holds 220 g: turning point for a level thread = 2.8 cm over the table

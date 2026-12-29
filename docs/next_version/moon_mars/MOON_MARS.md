@@ -21,7 +21,7 @@
 | Opportunity, 2016, slope of 32 degrees: wheels turned for 20 m, rover moved 9 cm, third try, target given up [5] | Too steep for wheels | **The best case.** A few centimetres were missing. But the soil may be too thin for an anchor |
 | Curiosity, 2015: too much slip in three of four drives, new route [6] | Sand ripples | **No.** Driving round was cheaper, and it is a very heavy rover |
 | Lunokhod 2, Moon, 1973: wheels sank over 20 cm near a crater [7]. It failed after its lid touched a crater wall and soil got onto its radiators [8] | Dust and heat | **No.** An anchor that throws up dust could even do harm |
-| Moon car, Apollo 15: spun its wheels in loose soil [7] | Soft spot | Two astronauts carried it. The Moon handbook says: then "a winch and another vehicle come in handy" [7] |
+| Moon car, Apollo 15: spun its wheels in loose soil [7] | Soft spot | Free within a minute: the crew later said they backed out, the Moon handbook says they moved it by hand. It adds: then "a winch and another vehicle come in handy" [7] |
 
 **Where people want to go next is steeper.** The walls of Shackleton crater slope 30.5 degrees on average [9]. The VIPER rover is made for 15 degrees, and 25 to 30 only when it must [10]. Pits and caves are vertical: there you need an anchor you can trust with the whole rover. Axel and DuAxel do that with a second half that stays on top as the anchor [11], and a Moon pit plan uses the lander [12]. **A thrown plough must never carry a hanging rover.**
 

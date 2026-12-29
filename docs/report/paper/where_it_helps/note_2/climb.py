@@ -1,5 +1,5 @@
 """First pull of a free wheel that sits deeper than its load explains: a critical reader's sum, done again by us. OUR OWN SIMPLE SUM, NO TEST.  python climb.py -> climb.txt
-Rim pressure = k x depth^n towards the axle. k and n from 6 measured rolling depths (given to us by the reader from a report of Hambleton and Drescher, 2008, table 5.5; we have not seen the report).
+Rim pressure = k x depth^n towards the axle. k and n from 6 measured rolling depths (report of Hambleton and Drescher, 2008, table 5.5, loose sand; read and compared).
 Then: contact only from the angle t1 up to the surface of the sand, t1 so that the sand carries just the load; pull = the backward part of the same pressure."""
 import os, numpy as np; H = os.path.dirname(os.path.abspath(__file__)); R, B = .0575, .038; LOAD = np.array([3.8, 4.4, 7.1, 10., 13.1, 15.1]); DEPTH = np.array([2., 2.7, 5.3, 8.7, 10.7, 13.8])/1000
 def forces(k, n, d, t1=0., m=4000):

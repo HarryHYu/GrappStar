@@ -1,0 +1,230 @@
+{
+ "gooseex": {
+  "squares": {
+   "earth or sand": 200,
+   "grass": 88,
+   "stones or gravel": 101,
+   "hard floor or road": 42
+  },
+  "judges": {
+   "small judge": {
+    "earth or sand": {
+     "do_not_know": 116,
+     "soft": 0,
+     "grass": 0,
+     "stone": 84
+    },
+    "grass": {
+     "do_not_know": 60,
+     "soft": 0,
+     "grass": 0,
+     "stone": 28
+    },
+    "stones or gravel": {
+     "do_not_know": 76,
+     "soft": 0,
+     "grass": 0,
+     "stone": 25
+    },
+    "hard floor or road": {
+     "do_not_know": 1,
+     "soft": 0,
+     "grass": 0,
+     "stone": 41
+    }
+   },
+   "small judge, --fine": {
+    "earth or sand": {
+     "do_not_know": 139,
+     "soft": 0,
+     "grass": 27,
+     "stone": 34
+    },
+    "grass": {
+     "do_not_know": 21,
+     "soft": 0,
+     "grass": 64,
+     "stone": 3
+    },
+    "stones or gravel": {
+     "do_not_know": 43,
+     "soft": 1,
+     "grass": 15,
+     "stone": 42
+    },
+    "hard floor or road": {
+     "do_not_know": 15,
+     "soft": 0,
+     "grass": 0,
+     "stone": 27
+    }
+   },
+   "our network, square only": {
+    "earth or sand": {
+     "do_not_know": 105,
+     "soft": 88,
+     "grass": 1,
+     "stone": 6
+    },
+    "grass": {
+     "do_not_know": 46,
+     "soft": 10,
+     "grass": 32,
+     "stone": 0
+    },
+    "stones or gravel": {
+     "do_not_know": 91,
+     "soft": 9,
+     "grass": 0,
+     "stone": 1
+    },
+    "hard floor or road": {
+     "do_not_know": 42,
+     "soft": 0,
+     "grass": 0,
+     "stone": 0
+    }
+   },
+   "our network, whole photo": {
+    "earth or sand": {
+     "do_not_know": 2,
+     "soft": 158,
+     "grass": 5,
+     "stone": 35
+    },
+    "grass": {
+     "do_not_know": 1,
+     "soft": 3,
+     "grass": 83,
+     "stone": 1
+    },
+    "stones or gravel": {
+     "do_not_know": 0,
+     "soft": 19,
+     "grass": 0,
+     "stone": 82
+    },
+    "hard floor or road": {
+     "do_not_know": 1,
+     "soft": 0,
+     "grass": 0,
+     "stone": 41
+    }
+   }
+  }
+ },
+ "coco_val": {
+  "squares": {
+   "earth or sand": 112,
+   "grass": 88,
+   "stones or gravel": 31,
+   "hard floor or road": 91
+  },
+  "judges": {
+   "small judge": {
+    "earth or sand": {
+     "do_not_know": 65,
+     "soft": 14,
+     "grass": 0,
+     "stone": 33
+    },
+    "grass": {
+     "do_not_know": 16,
+     "soft": 1,
+     "grass": 69,
+     "stone": 2
+    },
+    "stones or gravel": {
+     "do_not_know": 10,
+     "soft": 0,
+     "grass": 2,
+     "stone": 19
+    },
+    "hard floor or road": {
+     "do_not_know": 40,
+     "soft": 2,
+     "grass": 2,
+     "stone": 47
+    }
+   },
+   "small judge, --fine": {
+    "earth or sand": {
+     "do_not_know": 89,
+     "soft": 13,
+     "grass": 4,
+     "stone": 6
+    },
+    "grass": {
+     "do_not_know": 9,
+     "soft": 0,
+     "grass": 78,
+     "stone": 1
+    },
+    "stones or gravel": {
+     "do_not_know": 11,
+     "soft": 1,
+     "grass": 6,
+     "stone": 13
+    },
+    "hard floor or road": {
+     "do_not_know": 29,
+     "soft": 1,
+     "grass": 2,
+     "stone": 59
+    }
+   },
+   "our network, square only": {
+    "earth or sand": {
+     "do_not_know": 78,
+     "soft": 25,
+     "grass": 5,
+     "stone": 4
+    },
+    "grass": {
+     "do_not_know": 21,
+     "soft": 3,
+     "grass": 62,
+     "stone": 2
+    },
+    "stones or gravel": {
+     "do_not_know": 21,
+     "soft": 0,
+     "grass": 3,
+     "stone": 7
+    },
+    "hard floor or road": {
+     "do_not_know": 69,
+     "soft": 12,
+     "grass": 0,
+     "stone": 10
+    }
+   },
+   "our network, whole photo": {
+    "earth or sand": {
+     "do_not_know": 5,
+     "soft": 91,
+     "grass": 5,
+     "stone": 11
+    },
+    "grass": {
+     "do_not_know": 7,
+     "soft": 8,
+     "grass": 73,
+     "stone": 0
+    },
+    "stones or gravel": {
+     "do_not_know": 4,
+     "soft": 8,
+     "grass": 0,
+     "stone": 19
+    },
+    "hard floor or road": {
+     "do_not_know": 8,
+     "soft": 14,
+     "grass": 0,
+     "stone": 69
+    }
+   }
+  }
+ }
+}

@@ -5,7 +5,7 @@ Try it. One command runs the calculations behind the numbers in `docs/report` (r
 ## What you need
 
 - Linux or a Mac. It was tried on Linux only.
-- Python 3.11, 3.12 or 3.13, `git`, `make`, a C and a C++ compiler (`gcc` and `g++`, on a Mac: `xcode-select --install`).
+- Python 3.12 or 3.13 (not 3.11: `numpy` 2.5.5 on the package list needs 3.12), `git`, `make`, a C and a C++ compiler (`gcc` and `g++`, on a Mac: `xcode-select --install`).
 - Node 20 or newer with `npm`, for the landings and some tests. `pdftotext` (package `poppler-utils`, on a Mac `brew install poppler`), for tests that read our PDFs. Without them those lines say "can not run here", the rest runs.
 - About 15 GB of free disk, about 8 GB of memory, the internet for the first start.
 

@@ -8,7 +8,8 @@
 |---|---|
 | [where_it_helps/one_picture](where_it_helps/one_picture/README.md) | 100 stuck rovers, seven ways out: the answer in one picture |
 | [where_it_helps/RESULT.md](where_it_helps/RESULT.md), [paper.pdf](where_it_helps/note/paper.pdf) | the map, the sweet spot, three places where it is useless; four pages as a note |
-| [where_it_helps/first_tests](where_it_helps/first_tests/FIRST_TESTS.md) | which test closes the biggest gap: does a dug in car drive back out by itself? Ten tries, no scale |
+| [where_it_helps/first_tests](where_it_helps/first_tests/FIRST_TESTS.md) | which test narrows the biggest gap: does a dug in rover drive back out by itself? A toy car gives a first hint in ten minutes |
+| [where_it_helps/why_back](where_it_helps/why_back/WHY_BACK.md) | why our two sets of numbers differ so much, what others measured, and our honest odds |
 | [where_it_helps/rope_rule](where_it_helps/rope_rule/ROPE_RULE.md) | how high the rope may leave the rover: a third of the wheelbase |
 
 | The cart: how hard must you pull it out of dry sand, wheels locked and free? | |

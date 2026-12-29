@@ -1,5 +1,5 @@
 """Makes demo.mp4: the scanner on four free photos (picked as examples), two and a half seconds each, squares appearing from near to far.
-    python make_demo.py PHOTO_FOLDER        (photos from COCO val2017 or your own; needs ffmpeg; name the photographers when you show the film)"""
+    python make_demo.py PHOTO_FOLDER        (the photos of CREDITS.md, from COCO val2017; needs ffmpeg)"""
 import os
 import subprocess
 import sys
@@ -47,7 +47,7 @@ def main(folder):
             else:
                 done = i >= 18
                 frame = screen(photo.copy(), cam, shown, spot if done else None, why="no good spot seen" if done else "looking at the ground")
-            words(frame, "example photo COCO %d (CC BY / BY-SA). Camera height and angle estimated." % num, W * 0.012, H * 0.965, 0.6)
+            words(frame, "example photo COCO %d (CC BY / BY-SA, see CREDITS.md). Camera height and angle estimated." % num, W * 0.012, H * 0.965, 0.6)
             ff.stdin.write(frame.tobytes())
         print(num, {int(k): int(v) for k, v in zip(*np.unique(labels, return_counts=True))}, "spot", spot)
     ff.stdin.close()

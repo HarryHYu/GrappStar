@@ -15,11 +15,11 @@ label{display:block;margin:6px 0 2px} #say{border-left:5px solid #c50;background
 <label>10 turns of thread round the stick's tip, unwound: length in cm</label><input type="text" inputmode="decimal" id="len" placeholder="e.g. 19">
 <label>Weight of board + kitchen scale, in grams</label><input type="text" inputmode="numeric" id="own" placeholder="e.g. 450">
 <label id="dugrow"><input type="checkbox" id="dug"> this bed was dug in the last month</label>
-<p class="small">Grams on the display at each mark. <b>s</b> = sank under its own weight. <b>o</b> = over 4.5 kg.</p>
+<p class="small">Grams on the display at each mark (1.2 kg is 1200). <b>0</b> or s = sank under its own weight. <b>9999</b> or o = over 4.5 kg.</p>
 <table id="grid"></table>
 <h2>What it says</h2><div id="say">Type at least 5 spots.</div>
 <div id="plot"></div><div id="more" class="small"></div>
-<h2>Send the numbers</h2>
+<h2>Send the numbers</h2><p class="small">Tap the button, select all, copy, and paste it into the chat.</p>
 <button class="act" id="copy">Show as text</button><button class="act" id="clear">Empty this ground</button><textarea id="out" hidden readonly></textarea>
 <p class="small">The drill numbers are our sums run again with four shapes of hardness (rope 1 N, 90 s). Two teams give two numbers. Calculated: no drill of ours has been in soil. Your hardness is good to about 15 % (guessed). A thin blunt stick reads a little low near the surface; the drill's core is about as thin and feels the same.</p>
 <script>
@@ -37,17 +37,18 @@ const num = s => { const x = parseFloat(String(s).replace(",", ".")); return isF
 function build() {
   $("tabs").innerHTML = G.map(x => `<button data-k="${x[0]}" class="${x[0]===cur?"on":""}">${x[1]}</button>`).join("");
   const d = g(); $("len").value = d.len; $("own").value = d.own; $("dug").checked = d.dug; $("dugrow").style.display = cur === "bed" ? "block" : "none";
-  $("grid").innerHTML = "<tr><th></th>" + Z.map(z => `<th>${z} cm</th>`).join("") + "</tr>" + d.v.map((r,i) => `<tr><th>${i+1}</th>` + r.map((v,j) => `<td><input type="text" inputmode="text" autocapitalize="off" data-i="${i}" data-j="${j}" value="${String(v).replace(/"/g,"")}" aria-label="spot ${i+1} at ${j+1} cm"></td>`).join("") + "</tr>").join("");
+  $("grid").innerHTML = "<tr><th></th>" + Z.map(z => `<th>${z} cm</th>`).join("") + "</tr>" + d.v.map((r,i) => `<tr><th>${i+1}</th>` + r.map((v,j) => `<td><input type="text" inputmode="numeric" autocapitalize="off" data-i="${i}" data-j="${j}" value="${String(v).replace(/"/g,"")}" aria-label="spot ${i+1} at ${j+1} cm"></td>`).join("") + "</tr>").join("");
   $("out").hidden = true; show();
 }
 function medians() {
   const d = g(), len = num(d.len), own = num(d.own);
   if (!(len > 8 && len < 40)) return {err:"Type the thread length (10 turns) in cm. A 6 mm stick gives about 19."};
   if (!(own > 0 && own < 3000)) return {err:"Type the weight of board + scale in grams."};
+  if (d.v.flat().some(c => { const x = num(c); return x !== null && x > 0 && x < 20; })) return {err:"A number under 20 looks like kilos. Type grams: 1.2 kg is 1200."};
   const mm = len * 10 / (10 * Math.PI), A = Math.PI * mm * mm / 4;
   const q = grams => (grams + own) / 1000 * 9.81 / A;          // MPa
   const pts = Z.map((z,j) => {
-    const a = d.v.map(r => String(r[j]).trim().toLowerCase()).map(s => s === "s" ? -Infinity : s === "o" ? Infinity : (num(s) !== null && num(s) >= 0 ? num(s) : null)).filter(x => x !== null).sort((x,y) => x < y ? -1 : x > y ? 1 : 0);
+    const a = d.v.map(r => String(r[j]).trim().toLowerCase()).map(s => s === "s" || s === "0" ? -Infinity : s === "o" || num(s) > 4500 ? Infinity : (num(s) !== null && num(s) >= 0 ? num(s) : null)).filter(x => x !== null).sort((x,y) => x < y ? -1 : x > y ? 1 : 0);
     if (a.length < 5) return {z, n:a.length};
     const m = a.length, med = m % 2 ? a[(m-1)/2] : (a[m/2-1] + a[m/2]) / 2;
     const fin = a.filter(isFinite);

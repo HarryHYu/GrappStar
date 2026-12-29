@@ -124,7 +124,7 @@ seen from above goes in, a list of numbers comes out (0 do not know, 1 soft, 2 g
 | `ground.py` | where the ground is in the picture (the perspective) |
 | `tiny_net.py`, `tiny_forest.yml.gz` | the small learned judge (a forest of decision trees, OpenCV only) |
 | `train_tiny.py`, `real_test.py` | teaching it and counting on real photos |
-| `make_demo.py` | makes a ten second demo film from a folder of photos (put your own ground in) |
+| `make_demo.py` | makes a ten second demo film from test photos (the film is not in here: its photographers are not named yet) |
 | `judge.py` | colour and outline rules, the best spot |
 | `draw.py` | squares, circle, words |
 | `make_test_ground.py` | drawn test ground, counting |

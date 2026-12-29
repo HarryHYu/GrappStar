@@ -28,6 +28,7 @@ Calculated from guesses. **Our own sums say that this machine cannot free a smal
 
 | You want | Open |
 |---|---|
+| something to test today, no machine needed | [the test kit](testkit/README.md) |
 | the whole story, with sums and mistakes | [the report](docs/report/GrappStar_Report.md), or [the short one](docs/report/short/SHORT_REPORT.md) |
 | more pictures, films and details | [the long front page](docs/README_long.md), [a 15 MB film](docs/media/film/cut60.mp4) |
 | the dart | [kedge](kedge) |

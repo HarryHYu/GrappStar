@@ -1,6 +1,6 @@
 """The three built pages -> a folder ready to lie in the website: fewer files, no AR files, a way back home.
     python site/explore/src/for_site.py OUTFOLDER        (reads site/explore, site/explore_desk, site/explore_rover)
-OUTFOLDER/explore gets index.html, model.js, app.js and the licence; the other two index.html and model.js only (8 files in all)."""
+OUTFOLDER/explore gets index.html, model.js, app.js, pull_low.html and the licence; the other two index.html and model.js only (9 files in all)."""
 import os, sys, re, json, base64, shutil
 SITE = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); OUT = sys.argv[1]
 BACK = '<a href="../index.html" style="display:inline-block;pointer-events:auto;color:#E8622C;font-size:13px;line-height:24px">&larr; Back to GrappStar</a>\n  '
@@ -14,7 +14,7 @@ for name in ("explore", "explore_desk", "explore_rover"):
         page, n = re.subn('="' + re.escape(f) + '"', '="' + data + '"', page); assert n == 1
         if os.path.exists(os.path.join(to, f)): os.remove(os.path.join(to, f))
     if name == "explore":                                        # the one copy of the program
-        for f in ("app.js", "LICENSE_three.txt"): shutil.copy(os.path.join(src, f), to)
+        for f in ("app.js", "LICENSE_three.txt", "pull_low.html"): shutil.copy(os.path.join(src, f), to)
         page, n = re.subn(r'(<div id="note">[^<]*)</div>', r'\1 The table view files are in the project folder, site_sources/explore_ar.</div>', page); assert n == 1
     else:
         assert page.count('src="app.js"') == 1; page = page.replace('src="app.js"', 'src="../explore/app.js"')

@@ -31,10 +31,16 @@ node site/explore/src/poster.js site/explore && node site/explore/src/loop.js si
 npm i three@0.188.0 esbuild && npx esbuild site/explore/src/main.js --bundle --minify --format=iife --outfile=site/explore/app.js    # only if main.js changed
 ```
 
+## Pull low
+
+`pull_low.html` is one file on its own (563 kB, works offline): drag the height of the rope and see when a stuck rover tips over, and how many of 100 get out. Calculated from guesses. Numbers: `docs/report/paper/where_it_helps/rope_rule/ROPE_RULE.md` and `target/target_now.txt`.
+To put it inside another page: `<iframe src="explore/pull_low.html" title="Pull low" style="width:100%;height:860px;border:0"></iframe>`.
+Make it again: `python site/explore/src/pull_low.py <folder with node_modules: three, esbuild>` (from `src/pull_low.js` and `src/pull_low.page.html`).
+
 ## Three pages and the website
 
 A row at the top leads from each page to the other two (`row` in `machine.json`, `src/models.json`, `src/thumbs/`).
-`python site/explore/src/for_site.py <website folder>` writes the copy that lies online: 8 files, no AR files (so no button), a way back home.
+`python site/explore/src/for_site.py <website folder>` writes the copy that lies online: 9 files, no AR files (so no button), a way back home.
 On a slow phone: the shapes are prepared in slices, a moving step rests after three runs, slow drawing lowers the resolution, leaving a page frees WebGL.
 
 ## On a real table, and when it goes online

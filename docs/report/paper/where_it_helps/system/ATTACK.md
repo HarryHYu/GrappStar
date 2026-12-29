@@ -80,7 +80,6 @@ All work hours are MINE, plus or minus half. Printer hours: R = repository, G = 
 | Arm, printed | 30 | 30 | 25 | **85** (55 to 140) | 25 G | |
 | Single lever with winch | 20 | 8 | 15 | **43** (30 to 70) | 11.3 for the drawn "set before" machine (R), about 12 G | |
 
-**The launcher has a wait that no hour shows:** no spring before a written yes from the police registry (own rule). Arm and lever have none. Write it in the machine table.
 
 ## Keep as it is
 Dry sand only, backing out k 0.6 to 1.1, tipping at two thirds, lever with 0.6 of the depth, 80 N short limit for the winch (gear data allow 78 to 85 N short, about 40 for long: **not** for a slow pull of a minute; 40 costs under 1 of 100), same rovers for all.

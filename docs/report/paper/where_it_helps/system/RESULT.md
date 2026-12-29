@@ -6,9 +6,11 @@
 
 **Corrected 29 December: tipping was counted too hard.** The rover sinks with its wheels, and the rope with it; the sum had forgotten that. Old, now (set 1): light launcher that cocks itself 43, now 46; cocked by hand 42, now 44; arm 42, now 44. Set 2: 26, now 29; 25, now 27; 30, now 33. Backing out and the alarm do not change.
 
+**How often an anchor sits: three numbers, three cases.** Thrown as today it sits in about 15 of 100. Here a new blade with a heavy nose is thrown, 60 of 100, or an arm sets it, also 60. The first study ([map](../RESULT.md)) and the calculator on the rescue page use 85, for an anchor that a person lays down with care. All three are calculated or guessed.
+
 ## The answer
 
-1. **Warn early and drive straight back out. That is the cheapest rescue: 0 grams, about 30 hours of work, 29 of 100 (our guesses) or 12 of 100 (grain simulation).**
+1. **Warn early and drive straight back out. That is the cheapest rescue: 0 grams if the rover already has a camera and measures its wheel speed, about 30 hours of work, 29 of 100 (our guesses) or 12 of 100 (grain simulation).**
    *Added after a referee read it:* 15 (set 1) or 6 (set 2) of these only had to reverse and needed no alarm. Of 100 rovers that need **more** help, the alarm saves 16 or 6 and a thrown anchor after it 17 or 15 (`../note/fair.txt`). So the alarm is the cheapest part, not surely the strongest.
 2. **An anchor with a winch gets 14 to 23 more of 100 out, and only if the wheels turn slowly in the pull.** With standing wheels it is 0 to 3.
 3. **Light launcher or arm: no winner.** They change places when one guess changes. It depends on whether the arm set its anchor before exactly this hole.
@@ -60,7 +62,7 @@ The lever counts as able to lift its blade and lay it again, up to 3 times. With
 "Stays out": no anchor passed the test, so the rover did not drive in. Safe, but not across.
 
 - **What stops the light launcher:** 35 (set 2: 43) break or jam, 15 (23) would tip over (19 and 27 before the correction).
-- **The rope must leave low.** 3 cm over the deck 46, 9 cm 43, 55 cm over the ground 38. At a third of the wheelbase, below the deck, 48. For the arm 45, 42, 35 and 46. The rule: [ROPE_RULE](../rope_rule/ROPE_RULE.md).
+- **The rope must leave low.** Light launcher that **cocks itself**, set 1: 3 cm over the deck 46, 9 cm 43, 55 cm over the ground 38, at a third of the wheelbase, below the deck, 48. **Cocked by hand**: 44, 42 and 37 for the first three. For the arm 45, 42, 35 and 46. The rule: [ROPE_RULE](../rope_rule/ROPE_RULE.md).
 - **Pull test:** of 100 pulls that neither tip nor break, 51 fail without a test because the anchor gives way, 23 with a light test (5 N for each kg of rover), 6 with a hard one (1.5 times the need). But each failed test costs a throw, and a throw can jam: it adds only 1 to 3 rovers. **With an anchor set before the hole it is worth more: it keeps 17 to 18 rovers out.** The "33 to 2" of another helper is for anchors that creep. Ours do not, so this sum cannot confirm it.
 - **Weights:** today's set is more than a third of every rover here; the arm is at the limit at 5 kg (1.67 kg allowed). Weight itself costs little in this sum, because it also helps against tipping. A real heavy rover digs in more often. That is not in it.
 
@@ -92,7 +94,7 @@ Parts help each other, so the lines do not add up. **Whole kits against "alarm a
 
 **In this order, then: back out, alarm, wheels turning, blade, low rope.** The alarm goes second because it helps without any anchor. With these five on today's launcher, one throw, the sum gives 39 (set 1) or 20 (set 2), against 44 and 27 with a light launcher cocked by hand (`five.txt`). But 29 and 12 of these come from the alarm and the way back. Today's launcher is a test bench: it weighs 6.3 kg, far over the limit of a third, and the sum hardly punishes weight. Nobody has checked that the blade fits it. A launcher that cocks itself is hardly worth its hours over one cocked by hand.
 
-**What no number here shows:** the launcher needs a written yes from the police registry first. The arm that sets every 4 m sets 14 to 25 times for one stuck rover, and the blade must come home each time. An anchor behind brings the rover back, not across.
+**What no number here shows:** before anybody builds a launcher: read the box at the top of [LIGHT_LAUNCHER](../../../../next_version/light_launcher/LIGHT_LAUNCHER.md). The arm that sets every 4 m sets 14 to 25 times for one stuck rover, and the blade must come home each time. An anchor behind brings the rover back, not across.
 
 ## Three measurements that would move the answer most
 

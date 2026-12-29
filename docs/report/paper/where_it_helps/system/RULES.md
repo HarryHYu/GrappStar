@@ -85,7 +85,7 @@ A second program from this page alone agreed with the first run (by the anchor, 
 | Set weights | launcher 0.85 to 1.2, arm 1.4 to 1.6 | **0.95 to 1.25, 1.5 to 1.9** | motor, driver, holder, battery, mount |
 | New machines | | **lever**: one simple lever that lays one blade behind, 0.9 to 1.1 kg with winch and blade, sits and works like the arm; **light launcher cocked by hand**: one throw, no test | the honest rivals; three throws need a launcher that cocks itself, and that is not drawn |
 
-Not taken in, only said: an anchor behind brings the rover **back**, one in front brings it **on**; about 15 of 100 pulled on would be stuck again at once. An arm that sets every 4 m sets 14 to 25 times for one stuck rover, and the blade must come home each time or five are carried (+1.2 kg). The launcher needs a written yes from the police registry first.
+Not taken in, only said: an anchor behind brings the rover **back**, one in front brings it **on**; about 15 of 100 pulled on would be stuck again at once. An arm that sets every 4 m sets 14 to 25 times for one stuck rover, and the blade must come home each time or five are carried (+1.2 kg).
 
 ## Corrected on 29 December 2026: tipping was counted too hard
 

@@ -6,7 +6,7 @@
 
 ## The sweet spot, in one sentence
 
-**A rover of 5 to 10 kg in loose dry sand, on level or nearly level ground, wheels still turning slowly, a set of at most a third of its weight, a rope that leaves low, and an anchor that really holds 40 N (5 kg) to 75 N (7 to 10 kg): of 100 stuck rovers 43 to 54 come out only because of it on level ground, and 23 to 32 over our whole mixture of slopes up to 20 degrees.**
+**In a calculation from guesses: a rover of 5 to 10 kg in loose dry sand, on level or nearly level ground, wheels still turning slowly, a set of at most a third of its weight, a rope that leaves low, and an anchor that really holds 40 N (5 kg) to 75 N (7 to 10 kg): of 100 stuck rovers 43 to 54 come out only because of it on level ground (27 to 38 if the pull comes from the grain simulation), and 23 to 32 over our whole mixture of slopes up to 20 degrees.**
 
 **Corrected 29 December: tipping was counted too hard.** When the wheels dig in, the whole rover sinks and the rope with it; the first sum had left the rope at its old height. Old and new: 7 kg with 75 N 27, now 32; on level ground 47, now 54; best box on Earth 38, now 50; Moon 33 to 43, now 48 to 61. The order of the boxes hardly changes.
 

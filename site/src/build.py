@@ -174,7 +174,7 @@ def front(name,meta,body,tit):
 {body.strip()}
 </main>
 <footer class="foot">
-  <nav aria-label="All pages">{''.join(f'<a href="{n}.html">{t}</a>' for n,t in [('index','Home'),('drive-back','Does it drive back out?'),('mission','The mission in 3D'),('dart','The dart'),('launcher','The launcher'),('proof','What is proven'),('why','Who needs it'),('build','Build it'),('next','What comes next'),('data','Open data'),('press','Press'),('game/index','Play'),('rescue/index','Would it get out?'),('explore/index','Take it apart'),('rescue/teachers','For teachers')])}</nav>
+  <nav aria-label="All pages">{''.join(f'<a href="{n}.html">{t}</a>' for n,t in [('index','Home'),('drive-back','Does it drive back out?'),('table-test','Try it on your table'),('mission','The mission in 3D'),('dart','The dart'),('launcher','The launcher'),('proof','What is proven'),('why','Who needs it'),('build','Build it'),('next','What comes next'),('data','Open data'),('press','Press'),('game/index','Play'),('rescue/index','Would it get out?'),('explore/index','Take it apart'),('rescue/teachers','For teachers')])}</nav>
   <p>A student project. No complete machine exists yet, nothing has been fired, and no drill has been in soil. Pictures are rendered from the drawings, not photographs. An AI tool made most of the drawings, the programs and the sums.</p>
 </footer>
 <script>{LOOPS}</script>
@@ -304,6 +304,8 @@ def paper():
     t=re.sub(r'(?<![/\w.])([\w-]+(\.[\w-]+)+/[\w/.-]+\.pdf)',r'https://\1',t)
     t=t.replace('<style>','<meta name="viewport" content="width=device-width,initial-scale=1">\n<meta name="description" content="A draft paper: pull low and let the wheels turn. A calculation from guesses, nothing tested.">\n<link rel="icon" href="../logo.svg" type="image/svg+xml">\n'+share('','Pull low and let the wheels turn','A draft paper about small stuck rovers. Calculated from guesses, nothing tested.','../')+'\n<style>',1)
     t=t.replace('</style>','@media screen{body{font-size:1.0625rem;line-height:1.5;max-width:44rem;margin:0 auto;padding:16px;background:#fff;overflow-wrap:break-word}p{text-align:left}h1{font-size:1.5rem}h2{font-size:1.15rem;margin-top:20px}.by,.cap,figcaption,.ref li{font-size:.9rem}table{display:block;overflow-x:auto;font-size:.85rem}a{text-decoration:underline}}\n</style>\n<p><a href="../index.html">Back to GrappStar</a></p>',1)
+    a='<h2>8. Limits'; assert a in t
+    t=t.replace(a,'<p><a href="../table-test.html">Try the tipping part on your kitchen table</a> (ten minutes, a toy car).</p>\n'+a,1)
     os.makedirs(S+'pull-low',exist_ok=True); open(S+'pull-low/index.html','w').write('<main>\n'.join(t.split('<h1>',1)[:1]+['<h1>'+t.split('<h1>',1)[1]])+'\n</main>\n')
 def stamp():
     paper()
@@ -320,10 +322,17 @@ def stamp():
             while t[i-1000:i].count('<noscript')>t[i-1000:i].count('</noscript>'): i=t.find('<script',i+1)
             t=t[:i]+'</main>\n'+t[i:]
         if '<h1' not in t: t=t.replace('<body>',f'<body>\n<h1 style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)">{tit}</h1>',1)
+        if f=='pull_low/index.html' and 'table-test' not in t:
+            t=t.replace('<button id="again">','<p class="small"><a href="../table-test.html" style="color:#f0b429">Now try it on your kitchen table</a></p><button id="again">',1)
         t=t.replace('<h3>Stuck for real</h3>','<h3 role="heading" aria-level="2">Stuck for real</h3>')
         if f.split('/')[0] in ('rescue','stop_in_time','pull_low'):      # letters that grow with the reader's own setting
             t=re.sub(r'(?s)<style>.*?</style>',lambda s:re.sub(r'(font-size:|font:\s*(?:\d{3} )?)[\d.]+px[/ ;}]',rem,s[0]),t)
         if t!=old: open(p,'w').write(t); print('stamped',f)
+    # no PDF in the site (a framed page cannot open one): the toy rover page names the folder of the lesson sheet
+    p=S+'explore_rover/index.html'; g=S+'explore_rover/files/classroom_sheet.pdf'
+    if os.path.exists(g):
+        t=open(p).read(); t,n=re.subn(r'<a href="files/classroom_sheet\.pdf">[^<]*</a>','<span>Lesson sheet: folder testkit/classroom of the project</span>',t); assert n==1
+        open(p,'w').write(t); os.remove(g); print('removed lesson PDF')
     # the study page: its three drawings go inside it, to keep under the upload limit of files
     p=S+'where-it-helps/index.html'; t=open(p).read()
     for n in ('squares','map','moves'):

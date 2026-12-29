@@ -466,7 +466,8 @@ dart goes from `FLIGHT` straight to `ANCHORING`. A client waiting for `ANCHORED`
   `true`; a missing field (older firmware) counts as not known.
 - `pods_time_limit` now comes whenever it is not sure that the arms are on their stops. Before, an anchor in soil that held
   the arms at 27 to 32 deg could end with no warning.
-- `/release` after a power-on can end `released` with the warning `pods_time_limit`: look whether the arms are up.
+- `/release` after a power-on can end `released` with the warning `pods_time_limit`: look whether the arms are up. It also drives
+  the leg to its fold stop once (about 2 s): the power may have gone while the leg was out.
 - The leg has up to 20 s to lift the dart (was 9 s, too short under about 7.3 V), the arms 6 to 9 s, longer when the battery is low (was 6 s).
 - A sensor that drops off the wires no longer stops the motor checks or the web server.
 

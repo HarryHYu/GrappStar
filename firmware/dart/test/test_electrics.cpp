@@ -26,6 +26,13 @@ int main() {
     K.stop(NOW); K.startRelease(NOW); run(30000);
     char b[160]; snprintf(b, sizeof b, "%d moves, fault '%s', then release: fault '%s', seq %s, leg at %.0f", moves, f.c_str(), faultName(K.fault), seqName(K.seq), P.kick);
     CHECK(f == "NOT_UPRIGHT" && K.seq == RELEASED && P.kick == 0, b); }
+  section("the battery contact opens while the leg is out: power-on, then STOP, RELEASE, AUTO");
+  { fresh(); P.pose(175, 1); run(500); K.startAuto(NOW); while (P.kick < 2300 && NOW < 20000) run(5);
+    for (int m = 0; m < 4; m++) P.mdir[m] = 0; auto io = K.io; K = Kedge(); K.io = io; K.boot(F_NONE, NOW, true); run(1000);
+    K.stop(NOW); K.startRelease(NOW); run(30000); double k = P.kick; std::string sq = seqName(K.seq);
+    K.startAuto(NOW); bool both = false; for (int i = 0; i < 10000; i++) { run(5); both |= P.kick > 200 && P.mdir[DEPLOY] > 0; }
+    char b[160]; snprintf(b, sizeof b, "after the release (%s) the leg is at %.0f; arms driven with the leg out: %d; %s", sq.c_str(), k, both, ph().c_str());
+    CHECK(sq == "released" && k == 0 && !both, b); }
   printf("\n%s (%d checks, %d failed)\n", fails ? "FAILED" : "ALL PASS", checks, fails);
   return fails ? 1 : 0;
 }

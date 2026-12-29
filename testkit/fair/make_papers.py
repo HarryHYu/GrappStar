@@ -60,7 +60,7 @@ def logbook():
             for _ in range(4): n += 1; rows.append((str(n), str(evening), "", "", ""))
             if r % 2 == 0: n += 1; rows.append((str(n), str(evening), "H", "", "the handle alone"))
         p.table(rows, [38, 48, 52, 118, W - 2 * M - 256], h=23, size=10)
-        p.flow("Never rub out. A pull that went wrong stays in the book: cross it once, say why in the note, do it again underneath.", 9)
+        p.flow("Never rub out. A bad pull stays in the book: cross it once, say why in the note, do it again underneath, with the same pull number. Read the scale after the pouring has stopped and the number stands still.", 9)
     p.save()
 
 def risk():
@@ -80,11 +80,11 @@ def risk():
     p.save()
 
 def table():
-    p = Page("4_table.pdf", "Table of results", "My results   (open this page AFTER the forecast is written and signed)")
-    p.flow("The column 'calculated' is our sum, not a measurement and not the right answer. Your pulls are the measurement.", after=8)
-    rows = [("anchor", "width", "depth", "calculated", "my middle", "lowest", "highest")]
-    for n, r in design.ANCHORS.items(): rows.append((n, f"{max(r) * 5} mm", f"{len(r) * 5} mm", f"{design.grams(r):.0f} g", "", "", ""))
-    p.table(rows, [110, 58, 58, 72, 72, 60, W - 2 * M - 430], h=22)
+    p = Page("4_table.pdf", "Table of results", "My results")
+    p.flow("Your pulls are the measurement. Our calculated numbers are on page 7: open it last.", after=8)
+    rows = [("anchor", "width", "depth", "my middle", "lowest", "highest")]
+    for n, r in design.ANCHORS.items(): rows.append((n, f"{max(r) * 5} mm", f"{len(r) * 5} mm", "", "", ""))
+    p.table(rows, [130, 70, 70, 90, 80, W - 2 * M - 440], h=22)
     p.y -= 8; p.flow("Counting pairs by hand", 12, True)
     p.flow("To compare anchor X with anchor Y: for each of X's 12 numbers count how many of Y's 12 numbers are smaller (an equal one counts half). Add the 12 counts. There are 144 pairs.")
     p.one("MORE THAN 115: X holds more.    LESS THAN 29: Y holds more.    In between: OPEN.", after=10)
@@ -96,7 +96,7 @@ def table():
 
 def cut():
     p = Page("5_anchors_to_cut.pdf", "Anchors, true size", "Cut these out   (print at 100 %: the handle is exactly 15 mm wide)")
-    p.flow("Glue on cereal card, cut, glue two more layers behind, tape one toothpick down each handle to 1 cm below the salt line. Prick the hole with a drawing pin.", after=4)
+    p.flow("Make TWO sets: the second set is for evening 2 (wet card goes soft). Glue on cereal card, cut, glue two more layers behind, tape one toothpick down each handle to 1 cm below the salt line. Prick the hole with a drawing pin.", after=4)
     c = p.c
     def anchor(x, top, name, rows):
         """x = the middle, top = the handle's top, mm from the page's bottom left"""
@@ -115,6 +115,16 @@ def cut():
     anchor(60, 140, "D waist", a["D waist"]); anchor(125, 140, "H handle", a["H handle"])
     p.y = 50; p.flow("Check with a ruler before you cut: from the handle's top to its salt line is 46 mm.", 10, True); p.save()
 
+def calculated():
+    p = Page("7_calculated_open_after_the_forecast.pdf", "Calculated numbers", "STOP. Open only after your forecast is written and signed.")
+    p.y -= 420
+    p.flow("Our sum (Broms' sum for a short pile, table salt). Not a measurement and not the right answer.", after=8)
+    rows = [("anchor", "width", "depth", "calculated")]
+    for n, r in design.ANCHORS.items(): rows.append((n, f"{max(r) * 5} mm", f"{len(r) * 5} mm", f"{design.grams(r):.0f} g"))
+    p.table(rows, [180, 100, 100, W - 2 * M - 380], h=22)
+    p.flow(f"By the sum, depth counts more than width: C holds {design.grams(design.ANCHORS['C deep']) / design.grams(design.ANCHORS['A wide']):.1f} times as much as A, with the same area. D holds most. Your pulls may say otherwise: then report what you got.")
+    p.save()
+
 def own_words():
     p = Page("6_in_your_own_words.pdf", "In your own words", "What must be in YOUR words (and your handwriting or typing)")
     for t in ("Why this question matters to you.", "Your forecast and the reason for it, written before the first pull.", "What you did, as if telling a friend: not copied from these papers.",
@@ -125,4 +135,4 @@ def own_words():
     p.flow("You should be able to explain every step without this paper: why lots are drawn, why the handle is pulled alone, why the salt is stirred and tapped, what a middle value is, and how you counted the pairs.", 11)
     p.save()
 
-if __name__ == "__main__": forecast(); logbook(); risk(); table(); cut(); own_words()
+if __name__ == "__main__": forecast(); logbook(); risk(); table(); cut(); calculated(); own_words()

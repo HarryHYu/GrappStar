@@ -1,0 +1,36 @@
+soil,c_kPa,phi_deg,gamma_kN_m3,rope_deg,scale,hold_N_soil_filled_thread,way
+dry loose sand,0.0,32,15.2,6,0.17,3.71,slides flat
+dry loose sand,0.0,32,15.2,0,0.3,5.82,nose up
+dry loose sand,0.0,32,15.2,6,0.3,5.63,slides
+dry loose sand,0.0,32,15.2,15,0.3,5.38,slides flat
+dry loose sand,0.0,32,15.2,30,0.3,5.28,slides flat
+dry loose sand,0.0,32,15.2,6,0.55,7.55,nose up
+dry loose sand,0.0,32,15.2,6,1.0,10.97,nose up
+dry firm sand,0.15,37.5,16.4,6,0.17,8.05,nose up
+dry firm sand,0.15,37.5,16.4,0,0.3,11.92,nose up
+dry firm sand,0.15,37.5,16.4,6,0.3,11.61,nose up
+dry firm sand,0.15,37.5,16.4,15,0.3,11.38,nose up
+dry firm sand,0.15,37.5,16.4,30,0.3,11.6,nose up
+dry firm sand,0.15,37.5,16.4,6,0.55,17.73,nose up
+dry firm sand,0.15,37.5,16.4,6,1.0,27.98,nose up
+damp sand,1.25,35,17.0,6,0.17,17.78,nose up
+damp sand,1.25,35,17.0,0,0.25,24.47,nose up
+damp sand,1.25,35,17.0,6,0.25,24.09,nose up
+damp sand,1.25,35,17.0,15,0.25,23.91,nose up
+damp sand,1.25,35,17.0,30,0.25,24.67,nose up
+damp sand,1.25,35,17.0,6,0.35,31.71,nose up
+damp sand,1.25,35,17.0,6,1.0,80.96,nose up
+dug bed,2.0,28,12.5,6,0.17,13.94,nose up
+dug bed,2.0,28,12.5,0,0.25,19.19,nose up
+dug bed,2.0,28,12.5,6,0.25,18.75,nose up
+dug bed,2.0,28,12.5,15,0.25,18.47,nose up
+dug bed,2.0,28,12.5,30,0.25,18.91,nose up
+dug bed,2.0,28,12.5,6,0.35,24.53,nose up
+dug bed,2.0,28,12.5,6,1.0,60.7,nose up
+settled moist loam,5.0,30,16.0,6,0.17,33.57,nose up
+settled moist loam,5.0,30,16.0,0,0.25,47.64,nose up
+settled moist loam,5.0,30,16.0,6,0.25,46.97,nose up
+settled moist loam,5.0,30,16.0,15,0.25,46.9,nose up
+settled moist loam,5.0,30,16.0,30,0.25,49.11,nose up
+settled moist loam,5.0,30,16.0,6,0.35,63.7,nose up
+settled moist loam,5.0,30,16.0,6,1.0,172.17,nose up

@@ -1,7 +1,7 @@
 """A bridge between VIN- and VIN+ of the current sensor, or wire 9 on VIN-: what does the dart's own, unchanged program do?   python3 shunt_bridge.py
 It builds firmware/dart/sim in a temporary folder, lets the pretended sensor read only a part of the real current, and holds the keys. About 1 minute.
 Part = bridge / (bridge + 0.1 ohm): a solder drop of 0.005 ohm leaves 5 %, a hair 3.5 mm long and 0.1 mm thick (0.06 ohm, calculated) leaves 39 %."""
-import json, os, re, shutil, socket, subprocess, tempfile, time, urllib.parse, urllib.request
+import json, os, shutil, socket, subprocess, tempfile, time, urllib.parse, urllib.request
 H = os.path.dirname(os.path.abspath(__file__)); D = os.path.dirname(H)
 def build():
     T = tempfile.mkdtemp(); [shutil.copytree(f"{D}/{x}", f"{T}/{x}", ignore=shutil.ignore_patterns("build", "kedge_sim")) for x in ("sim", "kedge_dart")]

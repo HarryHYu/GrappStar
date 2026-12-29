@@ -523,7 +523,7 @@ int main() {
     K.arm(true, true, NOW); run(3500); CHECK(K.landed && std::string(K.flight.how) == "impact" && ph() == "ANCHORING", "tumbling flight (1.1 to 1.7 g): impact landing, auto starts"); }
 
   { fresh(); for (int i = 0; i < 4; i++) { K.key('3', 350, NOW); run(150); } P.railV = 5.0f; for (int i = 0; i < 8; i++) { K.key('3', 350, NOW); run(150); }
-    CHECK(P.mdir[DRILLS] == 0 && std::string(faultName(K.fault)) == "LOW_RAIL" && !logged("LOW RAIL: battery flat, all stopped\n"), "fault while a key is held: the held key does not restart the motor");
+    CHECK(P.mdir[DRILLS] == 0 && std::string(faultName(K.fault)) == "LOW_RAIL" && !logged("LOW RAIL: motor power under 5.6 V (flat or off), all stopped\n"), "fault while a key is held: the held key does not restart the motor");
     int trips = 0; for (auto& l : LOG) if (l.find("LOW RAIL") != std::string::npos) trips++; CHECK(trips == 1, "...exactly one LOW_RAIL trip during the hold"); }
   { fresh(); K.arm(true, true, NOW); ACC = [](uint32_t t) { return t < 1000 ? 1.0f : t < 1030 ? 8.0f : t < 1800 ? 0.3f : t < 1815 ? 8.0f : 1.0f; };
     run(1010); for (int i = 0; i < 6; i++) { NOW += 5; K.onAccel(8.0f, NOW + 1); K.tick(NOW); }   // IMU event stamped 1 ms after the tick time
@@ -576,8 +576,8 @@ int main() {
     K.key('2', 1500, NOW); run(100); CHECK(ph() == "IDLE", "landed, then a manual motor runs: phase IDLE, not LANDED"); run(1500); CHECK(ph() == "LANDED", "...and LANDED again when it stops"); }
 
   { fresh(); K.startRelease(NOW); run(20000);         // right after a power-on nobody has measured the pods: they push for 5 s in pulses
-    CHECK(K.seq == RELEASED && K.fault == F_NONE && allOff() && when("look: are") < 12500 && !logged("leg folding") && (K.warn & Kedge::W_PODS_LIMIT) && logged("look: are the pods up?"),
-          "release right after a power-on, legs stowed: ends by itself, no leg step, and says to look at the pods");
+    CHECK(K.seq == RELEASED && K.fault == F_NONE && allOff() && when("look: are") < 14500 && logged("leg folding") && P.kick == 0 && (K.warn & Kedge::W_PODS_LIMIT) && logged("look: are the pods up?"),
+          "release right after a power-on, legs stowed: ends by itself, the leg pressed to its stop once (nobody measured it either), and says to look at the pods");
     LOG.clear(); uint32_t t0 = NOW; K.startRelease(NOW); while (K.seqRunning() && NOW - t0 < 30000) run(5);
     CHECK(K.seq == RELEASED && K.warn == 0 && NOW - t0 < 6000 + 2500, "...the next release knows them folded: the pods stop within 2.5 s, no warning"); }
   { fresh(); P.pose(175, 1); run(500); K.startAuto(NOW); while (K.seq != RT_LEG_OUT && NOW < 5000) run(5); run(1500); K.stop(NOW); run(500);   // stopped mid flip

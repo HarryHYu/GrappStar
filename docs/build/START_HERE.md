@@ -111,7 +111,7 @@ tube and the groove round it (the paperclip runs there). Trim the brim of both c
 - The launcher's giant gear wheel is gone. Three small gears, held on both sides, are to carry the turn from the motor to the winch. They turn on three plain posts, so these need vaseline. If you kept older launcher files, throw them away.
 - The order of building the dart is new: you switch it on and test the motors while everything is still open. The lid, the covers and the tail go on after that.
 - By our sums the dart is too light to push its drills into the ground. A gentle pull on the rope (200 to 300 g) should help the tips a little, so the
-  program winds in slowly while the dart drills. By our newest sums the winch cannot hold so gentle a pull, and in most garden soil the drills will not get in. Nothing is tested.
+  program winds in slowly while the dart drills. By our newest sums the winch cannot hold so gentle a pull, and whether the drills get in hangs on the first 5 cm of soil. Nothing is tested.
 - The base uses only the white wheel of your wiper motor: a printed cover replaces the steel one, a disc sits on the wheel. One motor is to do it all: one way
   it draws and fires the springs, the other way it winds the rope.
 

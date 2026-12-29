@@ -25,7 +25,7 @@
 <header class="bar">
   <a class="name" href="index.html"><img src="logo.svg" alt="" width="28" height="28" style="display:inline-block;vertical-align:-6px;margin-right:9px">GrappStar</a>
   <button class="menu" type="button" aria-expanded="false" aria-controls="nav" onclick="var n=document.getElementById('nav'),o=n.classList.toggle('open');this.setAttribute('aria-expanded',o);this.textContent=o?'Close':'Menu'">Menu</button>
-  <nav id="nav" aria-label="Pages"><ul><li><a href="machine.html">Machine</a></li><li><a href="where.html">Where</a></li><li><a href="help.html">Help us</a></li><li><a href="dart.html">Dart</a></li><li><a href="launcher.html">Launcher</a></li><li><a href="proof.html">Proven?</a></li></ul></nav>
+  <nav id="nav" aria-label="Pages"><ul><li><a href="help.html">Help us</a></li><li><a href="dart.html">Dart</a></li><li><a href="launcher.html">Launcher</a></li><li><a href="proof.html">Proven?</a></li><li><a href="why.html">Why</a></li></ul></nav>
   <div class="tow" aria-hidden="true"></div>
 </header>
 <main id="main">
@@ -146,7 +146,7 @@
     <div class="goal"><div class="holds" id="g-hold"></div>
       <div><h3>An anchor that holds 50 N in dry sand, and wheels that help</h3><p class="dim">The bars show what our drills and the new scoops should hold there. The big scoop is too fragile to be thrown. The wheels have to turn slowly while the winch pulls. With locked wheels, by our sums, every machine we have drawn fails in sand.</p></div></div>
     <h3 id="who" style="margin-top:clamp(30px,4vw,54px)">Which rover would come free? Nobody knows</h3>
-    <p class="lead" style="max-width:40em">That hangs on one number: the pull that moves the stuck rover, as a share of its weight. For slowly turning wheels we guess 0.3. Nobody has measured it, and it could be anything from 0 to 0.8. Two numbers of others, <a href="https://unsealed4x4.com.au/the-recovery-special/" rel="noopener">one jerk on a stuck car</a> and <a href="https://archive.org/details/Fm430.31RECOVERYANDBATTLEDAMAGEASSESSMENTANDREPAIR2006" rel="noopener">an army rule</a> for tracks in mud, are about 0.6. If that is right for a small rover too, a pull frees only half the weight. Each box says how large it may be at most.</p>
+    <p class="lead" style="max-width:40em">That hangs on one number: the pull that moves the stuck rover, as a share of its weight. For slowly turning wheels we now guess 0.43, and a simulation of sand says 0.8 to 0.9. Nobody has measured it. The boxes below still use 0.3. Two numbers of others, <a href="https://unsealed4x4.com.au/the-recovery-special/" rel="noopener">one jerk on a stuck car</a> and <a href="https://archive.org/details/Fm430.31RECOVERYANDBATTLEDAMAGEASSESSMENTANDREPAIR2006" rel="noopener">an army rule</a> for tracks in mud, are about 0.6. If that is right for a small rover too, a pull frees only half the weight. Each box says how large it may be at most.</p>
     <table class="fit"><caption>Dry sand, sunk to the axles. Calculated, with half as much again in reserve</caption>
       <thead><tr><th scope="col">Rover, without launcher</th><th scope="col">2 kg</th><th scope="col">3 kg</th><th scope="col">5 kg</th><th scope="col">10 kg</th></tr></thead>
       <tbody>
@@ -163,7 +163,7 @@
 <details class="fold"><summary><span>Three ways to do better</span></summary>
 <section class="band sky idea" id="turn">
   <div class="in head"><h2 class="vh">Three ways to do better</h2>
-    <p class="lead">Each one is a drawing with its sums. None of them is built, and by our newest sum most likely none should be. The first throws nothing at all, and the picture shows how it would work.</p>
+    <p class="lead">Each one is a drawing with its sums. None of them is built. For a 3 kg rover most likely none pays; for 5 to 10 kg a light one might. The first throws nothing at all, and the picture shows how it would work.</p>
     <p class="lead" style="margin-top:14px">We took a rover of 3 kg on level sand and let a program walk through our own tests in 100 imagined places. <b>In 58 of them the answer was that no machine is worth building, in 32 a scoop that a person lays out by hand first, and in 10 the screw.</b> By the lower of our two sums for soil the screw has none. These are guesses pushed through a sum, not chances. On 23 December the screw was still in front, with 41.</p></div>
   <svg class="draw ahead" role="img" aria-label="Drawing of the plan: a rover turns an anchor screw into firm ground, tests it with a pull, drives on into loose sand, gets stuck and winds itself back"></svg><noscript><p class="capn">This drawing needs JavaScript. It shows: Drawing of the plan: a rover turns an anchor screw into firm ground, tests it with a pull, drives on into loose sand, gets stuck and winds itself back</p></noscript>
 </section>
@@ -254,14 +254,15 @@
   </div>
 </section>
 </details>
+<p class="ask" style="max-width:40em;margin:32px auto;padding:0 20px;font-size:1.125rem"><b>What we want from you:</b> <a href="help.html">Help us</a>, get it out of the computer and into real sand.</p>
 </main>
 <footer class="foot sky">
   <a class="nextup" href="index.html"><span class="dim">Back to the beginning.</span><b>Home</b></a>
   <div class="hole" aria-hidden="true"></div>
   <div class="cols">
-    <div class="small dim m"><p>State of 24 December 2026. No complete machine exists yet, nothing has ever been fired, and no drill has been in soil. Hollow figures on this site are calculated, solid ones are real.</p><p>Pictures are rendered from the drawings. An AI tool made most of the drawings, the programs and the sums.</p></div>
-    <ul class="small"><li><a href="machine.html">Machine</a></li><li><a href="where.html">Where</a></li><li><a href="films.html">Films</a></li><li><a href="help.html">Help us</a></li><li><a href="dart.html">Dart</a></li></ul>
-    <ul class="small"><li><a href="launcher.html">Launcher</a></li><li><a href="proof.html">Proven?</a></li><li><a href="why.html">Why</a></li><li><a href="build.html">Build</a></li><li><a href="next.html">Next</a></li><li><a href="proof.html#made">How it was made</a></li><li><a href="story.html">How it got here</a></li><li><a href="data.html">Open data</a></li></ul>
+    <div class="small dim m"><p>State of 29 December 2026. No complete machine exists yet, nothing has ever been fired, and no drill has been in soil. Hollow figures on this site are calculated, solid ones are real.</p><p>Pictures are rendered from the drawings. A student directs and builds; an AI tool made most drawings, programs and sums.</p></div>
+    <ul class="small"><li><a href="help.html">Help us</a></li><li><a href="dart.html">Dart</a></li><li><a href="films.html">Films</a></li><li><a href="launcher.html">Launcher</a></li></ul>
+    <ul class="small"><li><a href="proof.html">Proven?</a></li><li><a href="why.html">Why</a></li><li><a href="build.html">Build</a></li><li><a href="next.html">Next</a></li><li><a href="proof.html#made">How it was made</a></li><li><a href="story.html">How it got here</a></li><li><a href="data.html">Open data</a></li></ul>
   </div>
 </footer>
 <script src="app/site.js" data-run="js/next-page.js" defer onerror="document.documentElement.className='broken'"></script>

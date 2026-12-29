@@ -70,7 +70,9 @@ def display(job):
                 elif s["peak"] < top and any(abs(s["peak"] - a) < 0.005 for a, _ in seen): new = "too low"
                 else: new = "a number never shown"
                 if warned and new != "right": new += ", warned"
-            out.append(dict(seed=seed, film=f, kind=kind, old=old, new=new, pictures=dict(pictures), wrong=wrong))
+            table = None                                          # what the folder command would write into its table
+            if A.surely_highest(got) is not None: table = "right" if abs(s["peak"] - max(a for a, _ in seen)) <= 0.05 else "wrong"
+            out.append(dict(seed=seed, film=f, kind=kind, old=old, new=new, pictures=dict(pictures), wrong=wrong, table=table))
         return out
     finally:
         if not keep: shutil.rmtree(folder, ignore_errors=True)
@@ -84,6 +86,8 @@ if __name__ == "__main__":
     c = collections.Counter(r["old"] for r in rows)
     print("read_film.py, highest value of the first 5 cm: right %d, wrong %d, not sure %d" % (c["right"], c["wrong"], c["not sure"]))
     print("any_film.py, highest value of the film:", dict(collections.Counter(r["new"] for r in rows)))
+    t = collections.Counter(r["table"] for r in rows)
+    print("any_film.py on a folder: a number in the table for %d films (right %d, wrong %d), %d left to the eye" % (t["right"] + t["wrong"], t["right"], t["wrong"], t[None]))
     p = sum((collections.Counter(r["pictures"]) for r in rows), collections.Counter()); n = sum(p.values())
     print("any_film.py, single pictures: right %.1f %%, wrong %.2f %%, not sure %.1f %%  (of %d)" % (100 * p["right"] / n, 100 * p["wrong"] / n, 100 * p["not sure"] / n, n))
     for r in rows:

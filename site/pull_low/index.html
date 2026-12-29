@@ -35,10 +35,11 @@ input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;bac
 #wheels{min-height:56px;flex:0 0 42%;font-weight:700}#wheels.on{background:#1f4d33;border-color:#3ddc84}
 #go{flex:1;min-height:56px;font-size:1.375rem;font-weight:900;background:#E8622C;border-color:#E8622C;color:#1b0d06}
 #go:disabled,#wheels:disabled{opacity:.5}
-#end{position:fixed;inset:0;background:#0d0b0cf2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:20px;text-align:center}
+#end{position:fixed;inset:0;overflow:auto;background:#0d0b0cf2;display:flex;flex-direction:column;align-items:center;justify-content:safe center;gap:10px;padding:16px;text-align:center}
 #end[hidden]{display:none}
 #score{font-size:2.5rem;font-weight:900;color:#E8622C}
 #rule{font-size:1.312rem;max-width:360px}
+#end a.next{color:#f7ead7;border:2px solid #E8622C;border-radius:10px;padding:10px 18px;font-weight:900;text-decoration:none}#end a.real{color:#E8622C;padding:8px}
 #again{min-height:60px;padding:0 30px;font-size:1.25rem;background:#E8622C;border-color:#E8622C;color:#1b0d06;font-weight:900}
 .small{font-size:0.75rem;color:#bfab93}
 @media (max-height:600px){body{font-size:0.8125rem}#panel{gap:3px;padding:2px 10px 6px}#go,#wheels{min-height:44px}#go{font-size:1.188rem}#say{min-height:2.5em}header{padding:3px 8px}input[type=range]{height:26px}}
@@ -56,7 +57,7 @@ input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;bac
   <input type="range" id="pull" min="10" max="200" step="2" value="28">
   <div class="row"><button id="wheels" class="on" aria-pressed="true">Wheels turn</button><button id="go">PULL</button></div>
 </div>
-<div id="end" hidden role="dialog" aria-label="Result"><div id="score"></div><p id="rule"></p><p class="small">By our sums. Nothing was tested.</p><p class="small"><a href="../table-test.html" style="color:#f0b429">Now try it on your kitchen table</a></p><button id="again">Again ↻</button></div>
+<div id="end" hidden role="dialog" aria-label="Result"><div id="score"></div><p id="rule"></p><p class="small">By our sums. Nothing was tested.</p><p class="small"><a href="../table-test.html" style="color:#f0b429">Now try it on your kitchen table</a></p><button id="again">Again ↻</button><a class="next" href="../game/index.html">Next game: throw the anchor ▶</a><a class="real" href="../pull-low/index.html">Real: the paper behind this</a></div>
 </main>
 <script>
 "use strict";

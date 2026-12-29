@@ -14,7 +14,8 @@ def tables(files):
         try:
             with open(f, encoding="utf-8-sig", newline="") as h:
                 yield [r for r in csv.DictReader(x for x in h if x.strip() and not x.startswith("#"))]
-        except OSError:
+        except (OSError, UnicodeDecodeError) as e:
+            print("I cannot read %s, it is left out (%s)." % (f, type(e).__name__), flush=True)
             continue
 
 
@@ -52,8 +53,10 @@ def text(folder=FOLDER):
             n = [x.strip()[:200] for x in f if x.strip()][:12]
         if n:
             out += ["NOTES"] + ["  " + x for x in n] + [""]
-    except (OSError, UnicodeDecodeError):
-        pass
+    except FileNotFoundError:
+        pass                                             # no notes is normal
+    except (OSError, UnicodeDecodeError) as e:
+        print("I cannot read NOTE.txt, the notes are left out (%s)." % type(e).__name__, flush=True)
     return out + ["Measured on a table with one webcam. It does not say that it saves a rover."], day
 
 

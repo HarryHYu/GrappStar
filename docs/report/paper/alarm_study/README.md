@@ -1,6 +1,8 @@
 # The alarm study
 
-**[paper.pdf](paper.pdf), 4 pages: how early can a simple slip alarm warn a wheeled robot? On public records: mostly too late.** 12 events; "half lost" to standstill 1.1 s in the middle. Too few events to rank rules.
+**Newest: [v2/paper.pdf](v2/paper.pdf), five pages. How early can a simple slip alarm warn a robot?** 12 events that others recorded: 8 on tracks, 3 on tyres, 1 on a rope. From "half lost" to standstill 1.1 s in the middle. Speed averaged over 1 s: in time in 5 of 12. Over 0.3 s: 10 of 12, with false calls up from 3.3 to 7.1 per 10 minutes (added after the results were known). Too few events to rank rules.
+
+Version 1 ([paper.pdf](paper.pdf), four pages) said "a wheeled robot" and "mostly too late". Two strict readers showed that both go too far; it stays here as it was.
 
 [PLAN.md](PLAN.md) was committed before new recordings were opened. Made again:
 

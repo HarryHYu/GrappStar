@@ -12,7 +12,7 @@ struct StuckAlarm {
   int16_t hold = 3;     // for so many samples in a row
   int16_t longer = 10;  // and this many more: STOP_NOW
   int16_t deep = 85;    // this much missing: STOP_NOW without waiting longer
-  int16_t start = 10;   // nothing in the first samples after the wheels begin to turn
+  int16_t start = 30;   // nothing in the first samples after the wheels begin to turn
   int16_t slow = 10;    // mm/s: slower wheels count as standing
   int16_t missing = 10; // mm/s that must be missing too, or a creeping rover would shout at every wobble
 

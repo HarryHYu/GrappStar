@@ -267,11 +267,14 @@ def main():
     print(json.dumps(rep, indent=1))
 
 def plates():
+    sys.path.insert(0, os.path.join(HERE, "..", "..", "docs", "next_version", "faster_print"))
+    from settings_inside import add as settings                 # PLA, layers, walls, infill and brim go into the print file itself
     for name, names in PLATES.items():
         sc = trimesh.Scene()
         for n, t, x, y in pack([(n, tm(printing(n))) for n in names]):
             T = np.eye(4); T[0, 3], T[1, 3] = x, y; sc.add_geometry(t, node_name=n, geom_name=n, transform=T)
         sc.export(os.path.join(HERE, f"{name}.3mf"))
+        settings(os.path.join(HERE, f"{name}.3mf"), layer=.28 if "draft" in name else .2, walls=2, infill=100, brim=0 if "draft" in name else 3)
         print(name, "size", [round(float(v), 1) for v in sc.extents])
 
 def dump(path):

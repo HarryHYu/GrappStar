@@ -10,6 +10,7 @@ HELP = """The warning "digging in" is NOT to be relied on. On real recordings of
 (On made-up dig-ins it looks much better. Details: REAL_SLIP.md)
 
 python3 -m smart_rover check     what can this machine do?
+python3 -m smart_rover health    every eye and judge: GREEN the real one, YELLOW a weaker one, GREY not plugged in
 python3 -m smart_rover demo      the desk demo: MOVING, STUCK, CANNOT TELL
 python3 -m smart_rover scan      the ground scanner: green, yellow, red squares lying on the ground, r records (ground_scanner/README.md)
 python3 -m smart_rover box       the black box: keeps the last 30 seconds of the camera, SPACE saves them
@@ -104,11 +105,17 @@ def main(argv):
     if not argv or what in ("help", "-h"):
         say(HELP)
         return 0
-    if what not in ("scan", "check", "demo", "rescue", "probe", "ruler", "slip", "watch", "digin", "box", "result") and not what.startswith("-"):
+    if what not in ("health", "scan", "check", "demo", "rescue", "probe", "ruler", "slip", "watch", "digin", "box", "result") and not what.startswith("-"):
         say("I don't know the word \"%s\". These work:\n%s" % (what, HELP))
         return 2
     try:
-        if what == "scan":
+        if what == "health":
+            m = missing()
+            if m:
+                say("YELLOW  " + m)
+                return 1
+            from smart_rover.health import main as go
+        elif what == "scan":
             m = missing()
             if m:
                 say(m)
@@ -129,6 +136,9 @@ def main(argv):
             if m:
                 say(m)
                 return 2
+            if what == "digin" and not {"--film", "--help", "-h"} & {q.split("=")[0] for q in argv}:
+                say("Say which film: %s digin --film x.mp4   How to make that film: DIG_IN.md" % START)
+                return 2
             if what == "box":
                 from smart_rover.box import main as go
             elif what == "digin":
@@ -142,7 +152,7 @@ def main(argv):
                 from smart_rover.desk import main as go
         signal.signal(signal.SIGINT, signal.default_int_handler)
         sys.unraisablehook = _quiet                              # Ctrl+C in a moment where Python can only print it: start the stop again
-        r = go(argv[1:] if what in ("scan", "check", "demo", "rescue", "probe", "ruler", "slip", "watch", "digin", "box", "result") else argv)
+        r = go(argv[1:] if what in ("health", "scan", "check", "demo", "rescue", "probe", "ruler", "slip", "watch", "digin", "box", "result") else argv)
         return r if isinstance(r, int) else 0
     except KeyboardInterrupt:
         say("Stopped.")

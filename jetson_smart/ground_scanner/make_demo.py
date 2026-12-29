@@ -1,4 +1,4 @@
-"""Makes demo.mp4: the scanner on five free photos, two seconds each, squares appearing from near to far.
+"""Makes demo.mp4: the scanner on four free photos (picked as examples), two and a half seconds each, squares appearing from near to far.
     python make_demo.py PHOTO_FOLDER        (the photos of CREDITS.md, from COCO val2017; needs ffmpeg)"""
 import os
 import subprocess
@@ -14,8 +14,8 @@ from ground import COLS, ROWS, Camera                       # noqa: E402
 from judge import UNKNOWN, best_spot, judge, load_network   # noqa: E402
 
 # photo number, camera height (m) and tilt (degrees): ESTIMATED by eye, nobody measured them
-SHOTS = [(152465, 1.3, 30), (343315, 1.5, 28), (359855, 1.1, 40), (314541, 1.5, 20), (209972, 1.6, 18)]
-FPS, EACH = 15, 30
+SHOTS = [(343315, 1.5, 28), (152465, 1.3, 30), (314541, 1.5, 20), (359855, 1.1, 40)]
+FPS, EACH = 15, 38
 W, H = 1280, 720
 
 
@@ -47,7 +47,7 @@ def main(folder):
             else:
                 done = i >= 18
                 frame = screen(photo.copy(), cam, shown, spot if done else None, why="no good spot seen" if done else "looking at the ground")
-            words(frame, "photo: COCO %d, free licence. Camera height and angle estimated." % num, W * 0.012, H * 0.965, 0.6)
+            words(frame, "example photo COCO %d (CC BY / BY-SA, see CREDITS.md). Camera height and angle estimated." % num, W * 0.012, H * 0.965, 0.6)
             ff.stdin.write(frame.tobytes())
         print(num, {int(k): int(v) for k, v in zip(*np.unique(labels, return_counts=True))}, "spot", spot)
     ff.stdin.close()

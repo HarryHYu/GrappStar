@@ -83,17 +83,24 @@ For a film or photo say how it was taken: `--height 0.6 --tilt 30`.
 
 ## How good is it?
 
-Only on **drawn** ground, never yet on a real garden. Squares counted one by one against what was really drawn there:
+**Real photos** (squares cut from free photos of the COCO collection, one kind of ground each, sorted by its labels).
+The numbers of the judge were set on other photos than these:
 
-| test | right | wrong |
-|---|---|---|
-| 24 drawn gardens with grey stones, not used for setting the rules | 1916 of 2075 (92 %) | 159 |
-| 10 harder ones, the stones have the colour of the earth | 443 of 471 (94 %) | 28 |
+| 242 test squares | right | wrong | do not know | stone or hard floor called **soft** |
+|---|---|---|---|---|
+| the colour and outline rules (`--rules`) | 125 | 50 | 67 | 9 of 119 |
+| the small learned judge (start setting) | 133 | 22 | 87 | **3 of 119** |
 
-The second number hides the weak point: of the **29 earth-coloured stones squares, 9 were called soft**. Grey stones:
-8 of 182 were called soft. Real ground will be harder than drawings: count on more mistakes.
+**What this means for you:**
+- It is careful: a stone is rarely shown green. Grass is found well (59 of 72), stones and hard floor mostly.
+- **It rarely says soft: only 5 of 51 real earth or sand squares.** On bare earth expect much grey, and often no circle.
+  12 of those 51 were even red. Smooth wet sand looks like a hard floor to it.
+- These are squares from other people's photos, not from your webcam. Your five films will tell more.
 
-Speed on a 4 core test computer: 15 to 20 pictures a second. Not measured on the Jetson (`--check` says it).
+**Drawn ground** (rules only, `--rules`): 1916 of 2075 squares right on 24 drawn gardens, but 9 of 29 earth-coloured
+stone squares were called soft. The learned judge does badly on drawings (it was taught photos).
+
+Speed on a 4 core test computer: about 15 pictures a second (rules 20). Not measured on the Jetson (`--check` says it).
 
 To draw the test ground and count again (needs Blender as a Python module, so not on the Jetson):
 
@@ -103,9 +110,10 @@ python make_test_ground.py /tmp/ground --count
 python -m pytest test_scanner.py
 ```
 
-## A network instead of the rules
+## Another judge
 
-`python3 ~/GrappStar/jetson_smart/start.py scan --net my_net.py` — the file needs `classify(squares)`: a list of 32 x 32 pictures of the squares
+`python3 ~/GrappStar/jetson_smart/start.py scan --rules` uses the colour and outline rules instead of the learned judge.
+`... start.py scan --net my_net.py` takes another judge: the file needs `classify(squares)`: a list of 32 x 32 pictures of the squares
 seen from above goes in, a list of numbers comes out (0 do not know, 1 soft, 2 grass, 3 stone).
 
 ## The files
@@ -114,6 +122,9 @@ seen from above goes in, a list of numbers comes out (0 do not know, 1 soft, 2 g
 |---|---|
 | `scanner.py` | camera, keys, recording |
 | `ground.py` | where the ground is in the picture (the perspective) |
+| `tiny_net.py`, `tiny_forest.yml.gz` | the small learned judge (a forest of decision trees, OpenCV only) |
+| `train_tiny.py`, `real_test.py` | teaching it and counting on real photos |
+| `make_demo.py`, `demo.mp4`, `CREDITS.md` | the ten second demo film |
 | `judge.py` | colour and outline rules, the best spot |
 | `draw.py` | squares, circle, words |
 | `make_test_ground.py` | drawn test ground, counting |

@@ -9,7 +9,7 @@ import pytest
 
 from grappstar.comms.dart import Dart, DartError, DartPoller
 from grappstar.comms.mock_dart import MockDart
-from grappstar.mission import Mission, MissionConfig
+from grappstar.mission import Mission, MissionConfig, StepFailed
 from mission_harness import Rig
 
 
@@ -213,3 +213,17 @@ def test_a_silent_dart_that_anchors_by_itself_is_not_pulled(make):
     r.policy["RETRIEVE failed"] = "Abort"
     r.run(120)
     assert pulls and pulls[0][0] != "ANCHORED", f"pulled at (dart phase, N): {pulls}"
+
+
+def test_a_jerk_of_the_anchor_between_two_answers_stops_the_tow(make):
+    """`moving` is true only while the dart shakes (from 0.2 s on). When that falls between two answers, the dart still says
+    afterwards that it is no longer surely in: the round must not pull on to its limit."""
+    r = make()
+    r.dart.auto()
+    assert r.dart.wait_phase("ANCHORED", 10)["ground"] == "in"
+    r.md.gap_until = time.time() + 0.6                          # it jerks now, and nobody hears it
+    r.md.ground, r.md.ground_why = "not_sure", "it moved when it was pulled"
+    with pytest.raises(StepFailed, match="MOVING"):
+        r.m._wait_limit_watching_anchor(r.base.event_mark(), 4.0)
+    r.m.shot["pull_cap_n"] = 5.0                                # a gentle pull on a dart that was never sure: goes on
+    assert not r.m._anchor_moving()

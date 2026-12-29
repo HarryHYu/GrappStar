@@ -1791,7 +1791,10 @@ class Mission:
             s = self.dart.status_cached(0.3, timeout=0.5, retries=0) if hasattr(self.dart, "status_cached") else self.dart.status()
         except DartError:
             return False
-        return bool(s.get("moving")) and s.get("phase") == "ANCHORED"
+        # `moving` lasts only as long as the jerk and can fall between two answers. A dart that was surely in when the pull began
+        # (else pull_cap_n is set) and is not any more has moved too
+        lost = not self.shot.get("pull_cap_n") and ground_of(s)[0] != "in"
+        return s.get("phase") == "ANCHORED" and (bool(s.get("moving")) or lost)
 
     def _wait_limit_watching_anchor(self, mark: int, timeout: float) -> dict:
         """Wait for the tow's LIMIT (or SEATED) event, and stop the reel at once if the dart says its anchor is

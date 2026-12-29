@@ -29,6 +29,7 @@ def cell(x):
 
 
 mt, all_ = P.margin_table(R)
+mt = mt.replace(" (3.8 to 3.8)", "").replace(" (2.3 to 2.3)", "")
 b = np.array([x["from_05"] for x in all_])
 half = R["rules"][HALF]
 w1, w3 = N["window_rates"]["1.0 s"]["all"], N["window_rates"]["0.3 s"]["all"]
@@ -156,4 +157,7 @@ for k, v in fill.items():
 assert "{{" not in T
 for f in ("margins.svg", "traces.svg"):
     shutil.copy(os.path.join(UP, f), os.path.join(HERE, f))
+import repairs  # noqa: E402
+repairs.figure2(R, json.load(open(os.path.join(HERE, "check4.json"))))
+T = repairs.apply(T, R, K, L)
 open(os.path.join(HERE, "paper.html"), "w").write(T)

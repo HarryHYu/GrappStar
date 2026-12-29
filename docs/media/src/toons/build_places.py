@@ -30,7 +30,7 @@ def dump(name, a, b, every=6, n=200):
     for z, i in enumerate(I):
         fr(i); sc.frame_set(i + 10); bpy.context.view_layer.update(); cam = sc.camera; CM.append(np.array(cam.matrix_world)); LE.append(cam.data.lens)
         for j, k in enumerate(names): MW[z, j] = np.array(obs[k].matrix_world); HI[z, j] = obs[k].hide_render
-        if i % every: continue
+        if not every or i % every: continue                                # every=0: only the places (for build_labels.py follow)
         for k in names: obs[k].hide_viewport = obs[k].hide_render
         dg = bpy.context.evaluated_depsgraph_get(); e = cam.matrix_world.translation.copy()
         for j, k in enumerate(names):

@@ -8,6 +8,7 @@ The whole idea on a table: **a rover pulls itself towards an anchor.** Indoors t
 
 | Paper | |
 |---|---|
+| **A teacher starts here** | [start_here.pdf](start_here.pdf): three lessons, copies, shopping list for 30 students |
 | For the table | [classroom_sheet.pdf](classroom_sheet.pdf), one page: "Which anchor holds most?", 3 anchors, 3 tries, three tricks |
 | For building | [how_it_goes_together.pdf](how_it_goes_together.pdf), one page, five pictures and the click |
 | The fourth anchor | [draw_your_own_card.pdf](draw_your_own_card.pdf) (two cards on a page) and [draw_your_own.scad](draw_your_own.scad) |
@@ -16,16 +17,15 @@ The whole idea on a table: **a rover pulls itself towards an anchor.** Indoors t
 
 ## Print
 
-**A school, eight sets:** [`plate_draft_all.3mf`](plate_draft_all.3mf), all nine parts on one bed, **2 h 56, 91 g** a set.
-0.4 mm nozzle, **0.28 mm layers**, 2 walls, 5 % infill, 3 top and bottom layers, 0.55 mm lines, no brim, no supports.
-Only 4 minutes under three hours, by PrusaSlicer's estimate; the exact settings are in `draft.py` and `slices.json`. Another slicer or a slower printer will differ.
+**Every plate file carries its settings:** PLA, 2 walls, **100 % infill**, so nothing prints hollow by accident (times by PrusaSlicer, `slices.json`).
 
-| Finer | Parts | Time | Grams |
-|---|---|---|---|
-| `plate_1_rover.3mf` | two sides, two wheel pairs, winch, catch | 3 h 22 | 64 |
-| `plate_2_anchors.3mf` | the three anchors | 1 h 46 | 30 |
+| File | Parts | Layers | Time | Grams |
+|---|---|---|---|---|
+| `plate_draft_all.3mf` (a school: all nine) | 9 | 0.28 mm, no brim | **3 h 33** | 141 |
+| `plate_1_rover.3mf` | two sides, two wheel pairs, winch, catch | 0.2 mm, 3 mm brim | 3 h 56 | 91 |
+| `plate_2_anchors.3mf` | the three anchors | 0.2 mm, 3 mm brim | 2 h 04 | 52 |
 
-Finer: PLA, 0.2 mm layers, 2 walls, 15 % infill, 3 mm outer brim. No supports, no screws, no glue. PrusaSlicer 2.7.2 gave no warnings.
+The draft plate was 2 h 56 (91 g) at 5 % infill: **at 100 % it no longer prints in under 3 hours.** No supports, no screws, no glue.
 
 The fourth anchor is printed by itself: draw it, save the STL, print it standing on the knob. `stl/anchor_yours_example.stl` is the example in the template.
 
@@ -81,7 +81,7 @@ The same lesson with a rover from card: page 3 of the lesson, cutting sheet [no_
 
 - Rover about 65 g, its middle of weight about 35 mm behind the front axle (front wheels at the book).
 - The body turns about the front axle. The back lifts when pull x (distance of the line from the axle) is more than weight x 35 mm.
-- Rover on books, level with the salt. High line: about 75 mm from the axle, so **about 30 g**. Low line: about 1 cm, so **about 190 g**.
+- Rover on the table, the thread over the table edge to the cup, 15 cm ahead. High line: about 75 mm from the axle, so **about 30 g**. Low line: about 1 cm, so **about 190 g**.
 - Anchors, 45 mm deep in table salt, pulled sideways about 35 mm over the sand (Broms' sum for a short pile): flat plate 34 mm **about 85 g**, screw 16 mm **about 40 g**, peg 10 mm **about 25 g** (rice: two thirds). Half or double would not surprise us.
 
 ## Not checked

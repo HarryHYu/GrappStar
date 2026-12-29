@@ -227,7 +227,7 @@ def take(t0, S=None):
     c_ = bpy.context.scene.cycles; c_.denoising_prefilter = "FAST"; c_.denoising_quality = "BALANCED"; c_.adaptive_min_samples = 4; c_.adaptive_threshold = 0.1          # half the time in full HD, no difference to be seen
     # ---- what dances with the song (party.py)
     def half(q): b = [np.array([o.matrix_world @ Vector(c) for c in o.bound_box]) for o, *_ in q.items]; b = np.vstack(b); return float((b.max(0) - b.min(0)).max()) * BIG / 2
-    bpy.context.view_layer.update(); PT.ways(PD, 0.26, 0.085); PT.ways(PL, 0.9, 0.10); wheel = {o.name: (centre(o, P @ b), max(o.dimensions[0], o.dimensions[2]) / 2) for q in PL for o, b, P, *_ in q.items if o.name in PT.GEARS}
+    bpy.context.view_layer.update(); PT.ways(PD, 0.26, 0.085); PT.ways(PL, 0.9, 0.10, 0.045); wheel = {o.name: (centre(o, P @ b), max(o.dimensions[0], o.dimensions[2]) / 2) for q in PL for o, b, P, *_ in q.items if o.name in PT.GEARS}
     ground = [o for o in [bpy.data.objects["moon"], *new, *bpy.data.objects["rocks"].children_recursive, *[o for o in bpy.data.objects if o.name.startswith("rk")], rv.body, *[o for o, _ in rv.wheels]] if o.type == "MESH"]; lamps = PT.Lamps(DO + LO, ground, size); sparks = PT.Sparks(size); waves = PT.Wave("wave", PT.BLUE, size)
     motes = [PT.Motes("mote_d", C1, V3(0.150, 0.120, 0.085), 0.222, 260, DROP - 2.6, at(23.9), size, 5), PT.Motes("mote_l", P_(-20, 20, -10), V3(0.70, 0.60, 0.36), 1.17, 420, at(23.9), at(46.6), size, 6)]
     # ---- dust: a ring round the rover, and a spurt under each wheel

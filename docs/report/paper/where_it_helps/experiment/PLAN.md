@@ -85,3 +85,22 @@ Three cases (low turning, low taped, high turning), 8 tries each, **24 tries, ab
 
 `python read.py my_table.csv` gives the three answers and the figure. Fill in per try: weight, distance from the front axle (winch side) to the balance point, axles, wheel radius, hole, highest pull in grams, `free` / `tips` / `stop`, cm moved.
 `try_it.py` checked the reading program with **invented** data, once with the paper right and once wrong: it gave the right answers. That says nothing about sand. Invented tables get INVENTED DATA across the figure and are deleted at once.
+
+## 9. Two forecasts in one table
+
+Both are **calculated, nothing is measured**. The second comes from a separate simulation of this car (`testkit/drive_back/FORECAST.md`): a physics program with a made-up law for the sand force, 40 runs per case. Its author had seen our sums before, but did not change the sand law. Pull as a share of the weight; times 2 gives kg on the scale.
+
+| Line | Wheels | In the plan? | Our sums, sets 1 / 2 / 3 | Simulation | Do they agree? |
+|---|---|---|---|---|---|
+| low, 5 cm | turning | yes | 0.67 / 1.57 / 1.00, free | 0.75, free | yes |
+| low | taped | yes | 1.49 / 3.22 / 1.49, free; set 2 tips in 44 of 100 | 2.43, free; tips in 2 of 40 | yes |
+| low | driven slowly | no | 0.43 / 1.00 / 0.68, free | 0.51, free | yes |
+| middle, 18 cm | turning | yes | tips at 0.70; free in 54 / 3 / 20 of 100 | 0.75, free in 40 of 40 | **no:** a close call, tipping at about 0.78 there |
+| middle | taped | no | tips at 0.70 | 0.78, tips | yes |
+| high, 40 cm | turning | yes | tips at 0.29 | 0.31, tips | yes |
+| high | driven slowly | no | tips at 0.29; set 1 comes free in 18 of 100 | 0.34, tips | yes |
+
+- With the pulls of the simulation and our spread of 30 %, both versions of the plan (46 and 24 tries) would see both effects in more than 99 of 100 played experiments.
+- That the tipping pulls agree means little: both use the same lever. **The middle line is where the two differ,** so these 8 tries tell us most about which sums are better.
+- In the simulation **fast spinning** wheels drive the car out alone, with any line. Its author trusts this least: real sand would crumble and the car would more likely dig in. It is in neither version of the plan.
+- One hour only? [HOUR.md](HOUR.md): ten pulls on a table.

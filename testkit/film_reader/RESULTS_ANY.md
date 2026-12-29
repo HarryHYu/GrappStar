@@ -29,7 +29,20 @@ The reader with the board (`read_film.py`) gives nothing on these films: it need
 
 ## Both readers on the same films with the board
 
-COMPARE
+`python compare.py 4 2000`: 60 films of 4 displays from [made_films.py](made_films.py).
+
+| Highest value of a film | `read_film.py` (board, learning film) | `any_film.py` (only the film) |
+|---|---|---|
+| right | 24 | 10 |
+| too low, and the program said so | 0 | 34 |
+| too low, not said | 0 | 0 |
+| a number the display never showed | 0 | 0 |
+| no number | 36 | 16 |
+
+- `any_film.py`, picture by picture (17822 pictures): right 15.5 %, **wrong 0.00 %**, not sure 84.5 %.
+- So on these films it reads little. They are long, the display is small in the picture and there are many troubles.
+  Where it shows a too low highest value, it warns. **For a highest value you want to use, take the board.**
+- The two are not quite the same question: `read_film.py` gives the highest of the first 5 cm, `any_film.py` of the whole film.
 
 ## What nobody knows yet
 

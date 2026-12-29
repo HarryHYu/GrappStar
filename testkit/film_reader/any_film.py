@@ -343,7 +343,11 @@ def summarise(values, fps, unit):
         if len(window) >= 5: after = float(np.median(window))
     lo, hi = max(0, peak_i - int(fps)), min(len(values), peak_i + int(fps))
     doubt = sum(1 for v in values[lo:hi] if v is None)
-    return dict(peak=peak, peak_frame=peak_i, after=after, doubt_near_peak=doubt, share_sure=len(known) / len(values))
+    gap = run = 0                                             # the longest stretch without a number, anywhere
+    for v in values:
+        run = run + 1 if v is None else 0
+        gap = max(gap, run)
+    return dict(peak=peak, peak_frame=peak_i, after=after, doubt_near_peak=doubt, blind=gap / fps, share_sure=len(known) / len(values))
 
 
 def curve_picture(times, kg, s, label):
@@ -429,6 +433,7 @@ def run(path, out=None, unit=None, corrections=None, corners=None, quiet=False):
         lines.append("after slipping: " + ("%.*f %s" % (decimals, s["after"], unit or "") if s["after"] is not None else "no clear drop seen, or not sure"))
         lines.append("pictures with a sure number: %d of %d" % (round(s["share_sure"] * len(values)), len(values)))
         if s["doubt_near_peak"]: lines.append("CHECK: %d doubtful pictures within 1 s of the highest value. It could have been higher. Open review.html." % s["doubt_near_peak"])
+        elif s["blind"] > 0.5: lines.append("CHECK: for %.1f s no number could be read. The highest value could be there. Open review.html." % s["blind"])
         for i, (frame, _, _) in enumerate(load(path)):
             if i == s["peak_frame"]:
                 cv2.putText(frame, "%.*f %s at %.2f s" % (decimals, s["peak"], unit or "?", times[i]), (20, 40), cv2.FONT_HERSHEY_SIMPLEX, 1.0, (0, 0, 255), 2, cv2.LINE_AA)

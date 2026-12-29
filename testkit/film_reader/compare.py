@@ -65,7 +65,7 @@ def display(job):
             if not s: new = "not sure"
             else:
                 top = max(a for a, _ in seen)
-                warned = bool(s["doubt_near_peak"]) or got["unit"] is None
+                warned = bool(s["doubt_near_peak"]) or s["blind"] > 0.5 or got["unit"] is None
                 if abs(s["peak"] - top) <= 0.05: new = "right"
                 elif s["peak"] < top and any(abs(s["peak"] - a) < 0.005 for a, _ in seen): new = "too low"
                 else: new = "a number never shown"

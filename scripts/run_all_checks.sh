@@ -12,11 +12,11 @@ cd "$(dirname "$0")/.."
 OUT=.reproduce
 PY=${PYTHON:-}
 if [ -z "$PY" ]; then
-  for p in python3.13 python3.12 python3.11 python3; do
-    if command -v $p >/dev/null 2>&1 && $p -c 'import sys; sys.exit(not (3, 11) <= sys.version_info[:2] <= (3, 13))' 2>/dev/null; then PY=$p; break; fi
+  for p in python3.13 python3.12 python3; do
+    if command -v $p >/dev/null 2>&1 && $p -c 'import sys; sys.exit(not (3, 12) <= sys.version_info[:2] <= (3, 13))' 2>/dev/null; then PY=$p; break; fi
   done
 fi
-if [ -z "$PY" ]; then echo "STOP: I need Python 3.11, 3.12 or 3.13. See REPRODUCE.md."; exit 2; fi
+if [ -z "$PY" ]; then echo "STOP: I need Python 3.12 or 3.13. See REPRODUCE.md."; exit 2; fi
 mkdir -p $OUT
 env_for() {     # env_for NAME: an environment of its own, made once, made again when the list of packages changes
   list=scripts/reproduce/packages_$1.txt; dir=$OUT/env_$1

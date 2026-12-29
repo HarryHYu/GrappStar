@@ -1,0 +1,12 @@
+run,what,weight_g,sand,grain_mm,highest_N,highest_at_cm,highest_N_per_100g,point_deepest_mm,point_mm_at_20cm,point_mm_at_40cm,point_mm_at_60cm,pull_N_at_20cm,pull_N_at_40cm,pull_N_at_60cm,rolled_deg_at_end,dragged_cm,friction,rolling,friction_plastic,stiffness_k,time_step_s,pull_speed_m_s,rope_deg,can_roll,runs
+a_dry,"two slanted screws, like the dart's (standard shape)",80,medium,8,5.9,0.8,7.4,47,9.2,,,0.6,,,42,30,0.5,0.25,0.4,300000.0,6e-05,0.25,7,yes,1
+b_dry,one big screw,80,medium,8,36.8,2.9,46.0,177,9.4,,,3.9,,,-105,30,0.5,0.25,0.4,300000.0,6e-05,0.25,7,yes,1
+c_dry,"80 g scoop, flat, free to roll",80,medium,8,2.7,0.4,3.3,17,7.2,,,0.6,,,55,32,0.5,0.25,0.4,300000.0,6e-05,0.25,7,yes,1
+d_dry,turning plate,80,medium,8,56.8,1.8,71.0,148,-10.4,,,0.7,,,178,30,0.5,0.25,0.4,300000.0,6e-05,0.25,7,yes,1
+r_plough_dry,"published plough, rebuilt, free to roll",250,medium,8,16.8,55.3,6.7,49,43.4,44.8,38.4,8.1,9.5,12.7,76,76,0.5,0.25,0.4,300000.0,6e-05,0.25,3,yes,1
+r_plough_upright,"published plough, held upright",250,medium,8,33.1,103.1,13.2,72,48.0,50.0,58.3,9.5,10.0,19.1,0,104,0.5,0.25,0.4,300000.0,6e-05,0.3,3,no,1
+m15_medium_top,"our 175 g sand head, flat on top",175,medium,4,23.8,47.5,13.6,67,48.2,65.7,55.9,10.4,19.8,19.5,45,61,0.5,0.25,0.4,300000.0,4e-05,0.4,0,yes,1
+m15_medium_in20,"our 175 g sand head, point 2 cm in",175,medium,4,46.2,22.5,26.4,50,47.6,43.5,12.9,39.3,23.4,4.6,-99,60,0.5,0.25,0.4,300000.0,4e-05,0.4,0,yes,1
+m15_dense_top,"our 175 g sand head, flat on top, dense",175,dense,4,5.8,46.5,3.3,19,14.3,11.7,12.0,2.3,1.7,1.2,57,61,0.5,0.25,0.4,300000.0,4e-05,0.4,0,yes,1
+m15_loose_top,"our 175 g sand head, flat on top, loose",175,loose,4,33.8,34.1,19.3,80,65.3,78.1,77.0,15.7,26.8,26.9,14,61,0.5,0.25,0.4,300000.0,4e-05,0.4,0,yes,1
+m15_dense_top_upright,"our 175 g sand head, flat on top, dense, held upright",175,dense,4,22.3,46.9,12.7,60,38.0,56.8,57.2,6.6,14.8,18.4,0,61,0.5,0.25,0.4,300000.0,4e-05,0.4,0,no,1

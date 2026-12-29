@@ -355,46 +355,46 @@
   "test": {
    "person_alone": {
     "reverse_frees": 0.488,
-    "reverse_then_anchor": 0.743,
-    "anchor_needed": 0.255
+    "reverse_then_anchor": 0.731,
+    "anchor_needed": 0.243
    },
    "with_rule": {
     "reverse_frees": 0.573,
-    "reverse_then_anchor": 0.807,
-    "anchor_needed": 0.234
+    "reverse_then_anchor": 0.8,
+    "anchor_needed": 0.226
    },
    "with_learned": {
     "reverse_frees": 0.594,
-    "reverse_then_anchor": 0.836,
-    "anchor_needed": 0.242
+    "reverse_then_anchor": 0.825,
+    "anchor_needed": 0.23
    },
    "with_half_lost": {
     "reverse_frees": 0.777,
-    "reverse_then_anchor": 0.915,
-    "anchor_needed": 0.138
+    "reverse_then_anchor": 0.912,
+    "anchor_needed": 0.135
    },
    "freed_if_never_stopped": 0.0
   },
   "new_soils": {
    "person_alone": {
     "reverse_frees": 0.418,
-    "reverse_then_anchor": 0.764,
-    "anchor_needed": 0.346
+    "reverse_then_anchor": 0.753,
+    "anchor_needed": 0.335
    },
    "with_rule": {
     "reverse_frees": 0.48,
-    "reverse_then_anchor": 0.81,
-    "anchor_needed": 0.33
+    "reverse_then_anchor": 0.8,
+    "anchor_needed": 0.32
    },
    "with_learned": {
     "reverse_frees": 0.482,
-    "reverse_then_anchor": 0.814,
-    "anchor_needed": 0.332
+    "reverse_then_anchor": 0.805,
+    "anchor_needed": 0.323
    },
    "with_half_lost": {
     "reverse_frees": 0.552,
-    "reverse_then_anchor": 0.85,
-    "anchor_needed": 0.298
+    "reverse_then_anchor": 0.839,
+    "anchor_needed": 0.287
    },
    "freed_if_never_stopped": 0.0
   }

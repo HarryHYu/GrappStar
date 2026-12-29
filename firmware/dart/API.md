@@ -29,7 +29,7 @@ v4.1 adds, for `/auto`: `motors hot after a long milling: wait 60 s` and `batter
 (the v4.1 / v4.2 `not upright: ...` refusals are gone in v4.3: the dart rights itself). Keys `4` / `$` answer `no foot on this dart`.
 
 **One request at a time.** If a client opens a connection and never sends a request (a browser tab closing mid
-request can do this), the ESP32 web server waits up to 5 s for it before serving anyone else. Motors are not affected
+request can do this), nobody else is served until the dart closes it after 1 s (before: 5 s). Motors are not affected
 (the deadman and all safety run in their own task), but a `/stop` sent in that window is answered late. Use short
 timeouts and retry `/stop`.
 

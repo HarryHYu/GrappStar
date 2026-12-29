@@ -21,7 +21,7 @@ There is a second way to count: let all guesses vary at once. Then the answer li
 
 ## Test 1 without a scale: ten minutes
 
-The two sets disagree so much that a yes or no is enough. Press all wheels of a motor car into dry sand to the same mark, then let it drive back slowly in its own track, 2 seconds.
+The two sets disagree so much that a yes or no is enough. Roll a motor car forward one car length through dry sand, so that it has a track. Press all wheels in to the same mark, then let it drive back slowly in its own track, 2 seconds.
 
 | Wheels in, share of the wheel radius | Drives back out by itself, of 100: our guesses | Grain simulation, 5 kg | 10 kg |
 |---|---|---|---|
@@ -36,7 +36,7 @@ Try each depth 10 times, smooth the sand in between. One car is one case, and th
 A kitchen scale can only be pressed. So put a full bottle on it, tie the string to the bottle, lead it over a smooth round pencil and level to the car. **What the scale loses is the pull.** The bottle must be heavier than the pull.
 
 1. Weigh the car. Dry sand at least three wheel radii deep. Mark the wheels at 0.4 and at 1.0 of the radius.
-2. Press the car in to the mark. Wheels turn slowly in the direction of the pull. Pull until it moves. Write down the largest loss.
+2. Roll the car forward one car length, so that it has a track, and press it in to the mark. Wheels turn slowly in the direction of the pull. Pull until it moves. Write down the largest loss.
 3. Ten times back, ten times forward, at both depths, in an order drawn by lot. 40 pulls, about an hour and a half.
 4. Divide by the weight of the car.
 

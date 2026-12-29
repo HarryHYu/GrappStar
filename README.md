@@ -1,6 +1,6 @@
 # GrappStar
 
-![Computer animation: a launcher on a small rover throws a dart on a thin line, the dart lands in the soil, and the line is wound in](docs/media/front_loop.webp)
+![Computer animation: a dart flies from a rover on a thin line, its drills go into the soil, the rover winds itself toward it, and the springs throw the dart](docs/media/front_loop.webp)
 
 **GrappStar is a student's design for a rover that pulls itself out when its wheels spin: it throws a small anchor on a line and winds itself toward it.**
 The moving pictures are made by computer. In real life nothing has been thrown, drilled or pulled yet.
@@ -15,11 +15,11 @@ The moving pictures are made by computer. In real life nothing has been thrown, 
 
 ## Where it stands
 
-| What exists | What is only calculated | What comes next |
-|---|---|---|
-| A plastic test print of the dart, not put together | Dart 160 mm, 255 g. Launcher about 6 kg | Small soil trials by hand: can a drill get in at all? |
-| Motors on a breadboard, bare circuit boards on a table | Throw about 1.7, 3.5 or 4.8 m with 1, 2 or 3 springs. On smooth ground the dart turns upright after 1409 of 1410 landings (simulated) | Put the plastic dart together and weigh it |
-| Drawings, programs and simulations. The launcher is only drawn | Hold about 38 N in settled, moist soil, **only with the drills all the way in** (0 or 1 of 100 places) | Weigh the springs and the motor, the two biggest guesses |
+| | Today |
+|---|---|
+| **Exists** | A plastic test print of the dart, not put together. Motors on a breadboard, bare circuit boards on a table. Drawings, programs and simulations. The launcher is only drawn. |
+| **Only calculated** | Dart 160 mm, 255 g. Launcher about 6 kg. Throw about 1.7, 3.5 or 4.8 m with 1, 2 or 3 springs. On smooth ground the dart turns upright after 1409 of 1410 landings (simulated). Hold about 38 N in settled, moist soil, **only with the drills all the way in** (0 or 1 of 100 places). |
+| **Comes next** | Small soil trials by hand: can a drill get in at all? Put the plastic dart together and weigh it. Weigh the springs and the motor, the two biggest guesses. |
 
 **Our own sums say that this machine cannot free a small rover from sand.** It is a test bench for the idea. All numbers, and where each comes from: [docs/NUMBERS.md](docs/NUMBERS.md). The idea is not new: a university team built a spring-thrown anchor and [measured](https://doi.org/10.1109/ICRA55743.2025.11128100) 75 N in dry beach sand.
 

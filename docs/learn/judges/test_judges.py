@@ -45,7 +45,7 @@ OTHER = [
     ("40 teams", "", ["Australian rover contest for 2027"], PRACTICE, "40 teams are on the list of the Australian contest for 2027"), ("2027", "", ["Australian rover contest"], PRACTICE, "the Australian contest for 2027"),
     ("10 percent", "", ["price of help"], PRACTICE, "10 percent in Australia, 20 percent in Utah"), ("20 percent", "", ["In Utah"], PRACTICE, "10 percent in Australia, 20 percent in Utah"),
     ("A$50", "g", ["cheap tests"], PRACTICE, "cost under A$50"),
-    ("2 or 10 N", "c", ["really stop"], LIST, "2 or 10 N, by two sums"), ("2 cm", "c", ["dry ground hardly ever"], REPORT, "gets past 2 cm in roughly 10 to 30 of 100 places by three sums, in lawns in 4 to 11, in dry ground hardly ever"),
+    ("2 or 10 N", "c", ["really stop"], LIST, "2 or 10 N, by two sums"), ("2 cm", "c", ["dry ground hardly ever"], REPORT, "it is roughly 10 to 30 of 100 places by three sums, in lawns in 4 to 11, in dry ground hardly ever"),
     ("149 to 202 N", "c", ["Without the program"], LIST, "pulls 149 to 202 N"), ("258 g", "c", ["the black dart"], "docs/build/DART_NUMBERS.md", "257.6 g is written as 258 g"),
     ("3.6 to 5.2 m", "c", ["brake on the drum"], REPORT, "the distance falls from 5.2 to 3.6 m"),
     ("0.8 kg", "c", ["lighter launcher", "at most"], REPORT, "at most 0.8 kg for a rover of up to 5 kg, the line 12 cm above the sand or lower"), ("5 kg", "c", ["up to 5 kg"], REPORT, "at most 0.8 kg for a rover of up to 5 kg"), ("12 cm", "c", ["above the sand"], REPORT, "the line 12 cm above the sand or lower"),
@@ -60,7 +60,7 @@ OTHER = [
     ("45 of 60", "c", ["bumps"], REPORT, "only 45 of 60 on bumps of 20 mm and 42 of 90 in furrows"), ("20 mm", "c", ["bumps"], REPORT, "on bumps of 20 mm"), ("42 of 90", "c", ["furrows"], REPORT, "42 of 90 in furrows"),
     ("3 of 100", "c", ["plain luck"], LESS, "Luck does that in 3 of 100 tests"), ("53 of 100", "c", ["half as much again"], LESS, "6 rounds show it in 53 of 100 tests, 12 in 90"), ("90", "c", ["Twelve rounds"], LESS, "12 in 90"), ("18 pulls", "", ["no winner"], LESS, "the list of all 18 pulls"),
     ("29 to 100", "c", ["Three good tries"], LESS, "| True may be, of 100 | 29 to 100 |"), ("100", "c", ["Three good tries"], LESS, "29 to 100"), ("25 of 100", "c", ["half the time"], LESS, "gets a YES in 25 of 100 cases. With the ten more in 10"), ("10", "c", ["ten more tries"], LESS, "With the ten more in 10"),
-    ("0.3", "g", ["slowly turning wheels"], REPORT, "we use 0.3 times the weight. That number is our judgement (0 to 0.8)"), ("0 to 0.8", "g", ["Judged"], REPORT, "our judgement (0 to 0.8)"), ("89 of 100", "c", ["as much as locked ones"], WAY, "rises to 89 or 98 if turned wheels need as much as blocked ones"), ("58", "c", ["Now: 58"], WAY, "No machine, 58"),
+    ("0.3", "g", ["slowly turning wheels"], REPORT, "here we used 0.3 times the weight (our judgement, 0 to 0.8)"), ("0 to 0.8", "g", ["Judged"], REPORT, "our judgement, 0 to 0.8"), ("89 of 100", "c", ["as much as locked ones"], WAY, "rises to 89 or 98 if turned wheels need as much as blocked ones"), ("58", "c", ["Now: 58"], WAY, "No machine, 58"),
     ("5 kg", "", ["the cart"], REPORT, "A stuck cart of 5 kg in dry sand"),
 ]
 TABLE = COMMON + [o[:3] for o in OTHER]

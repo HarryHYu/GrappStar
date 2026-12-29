@@ -14,7 +14,7 @@
 
 A small robot that is stuck in soil could pull itself out if something in the ground held its rope. But who gets stuck? In 25 public reports of stuck robots, 3 were in loose soil, 9 on hard things and 5 in mud. So we plan for a small part of the problem.
 
-Others have pulled small anchors. A thrown plough of 250 g held 75 N on average in dry beach sand. A plain tent stake of 14 g, set by hand, held 243 N in loam. Our own sums were wrong more than once: 49 N for our anchor became 38 N in settled soil, and that is still only calculated. So the next step is a test and not one more sum.
+Others have pulled small anchors. A thrown plough of 250 g held 75 N on average in dry beach sand. An upright 14 g tent stake took a sideways (lever) load of 243 N in loam, but only 54 N along its own axis. Our own sums were wrong more than once: 49 N for our anchor became 38 N in settled soil, and that is still only calculated. So the next step is a test and not one more sum.
 
 We ask whether a thread helps when the rope pulls level. A stick and a screw with the same outside width (25 mm) will be pushed or turned 80 mm deep into the soil of one garden. In each of 12 rounds both will be pulled level with a luggage scale, in fresh ground, and lots decide which comes first. We will write down the highest pull in the first 5 cm.
 

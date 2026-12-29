@@ -1,0 +1,222 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="color-scheme" content="dark"><title>Speaking helper</title>
+<style>
+*{box-sizing:border-box} html,body{margin:0;background:#000;color:#fff;font:19px/1.4 Arial,Helvetica,sans-serif}
+main{max-width:640px;margin:0 auto;padding:14px} h1{font-size:25px;margin:4px 0 10px}
+button,select,input,textarea{font:inherit;color:#fff;background:#1c1c1c;border:2px solid #666;border-radius:10px;padding:10px 12px}
+button{cursor:pointer;min-height:52px} button.on,button.go{background:#fff;color:#000;border-color:#fff;font-weight:bold}
+textarea{width:100%;height:22vh;min-height:110px} .dock{position:sticky;bottom:0;background:#000;padding:8px 0;margin:0;z-index:2} #start{flex:2} input[type=range]{width:100%;padding:0;border:0;min-height:44px} input[type=number]{width:110px}
+.tabs,.row{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0;align-items:center} .tabs button{flex:1} .row button{flex:1}
+label{display:block;margin:12px 0 4px;color:#ccc} .msg{color:#ffa31a;min-height:1.4em;margin:8px 0}
+[hidden]{display:none!important}
+.full{position:fixed;inset:0;background:#000;z-index:5;overflow:hidden;touch-action:manipulation;user-select:none}
+#bar{position:absolute;left:0;right:0;bottom:0;height:12px;background:#333} #fill{height:100%;width:0;background:#4caf50} #bar.over #fill{background:#ff8c00}
+#win{position:absolute;top:env(safe-area-inset-top,0);bottom:74px;width:88%;overflow:hidden} #roll{position:relative;will-change:transform;padding:0 6px}
+.left #win{left:env(safe-area-inset-left,0)} .middle #win{left:6%} .right #win{right:env(safe-area-inset-right,0)}
+@media (orientation:landscape){#win{width:62%} .middle #win{left:19%}}
+.ln{font-size:var(--fs);line-height:1.22;font-weight:bold;color:#666;padding:.12em 0;text-align:center;overflow-wrap:anywhere} .ln.now{color:#fff} .ln.next{color:#bbb}
+.mirror #roll,.mirror #count{transform-origin:center} .mirror #win{transform:scaleX(-1)}
+#ctl{position:absolute;left:0;right:0;bottom:14px;display:flex;gap:6px;padding:0 8px;align-items:center} #ctl button{min-height:48px;padding:6px 10px;background:#111;color:#bbb;border-color:#444}
+#clock{flex:1;text-align:center;color:#bbb;font-variant-numeric:tabular-nums;font-size:18px} #clock.over{color:#ff8c00;font-weight:bold}
+#count{position:absolute;top:8vh;left:0;right:0;text-align:center;font-size:30vmin;font-weight:bold;pointer-events:none}
+#paused{position:absolute;bottom:80px;left:0;right:0;text-align:center;color:#ff8c00;pointer-events:none}
+.card{min-height:38vh;display:flex;align-items:center;justify-content:center;text-align:center;font-size:clamp(30px,8vmin,56px);font-weight:bold;line-height:1.2;padding:12px;border:2px solid #444;border-radius:16px;margin:10px 0;overflow-wrap:anywhere;width:100%}
+.hid{color:#777;font-size:26px;font-weight:normal} #ans{color:#7fe07f} .small{font-size:16px;color:#999}
+@media (orientation:landscape) and (max-height:500px){.card{min-height:30vh;font-size:34px} textarea{height:40vh} h1{font-size:20px}}
+</style>
+<main id="home">
+<h1>Speaking helper</h1>
+<div class="tabs"><button data-tab="speak" class="on">Speak</button><button data-tab="cards">Cards</button><button data-tab="quiz">Questions</button></div>
+<section id="t-text">
+<label for="text">Your text</label><textarea id="text" placeholder="Paste or type your text here."></textarea>
+<div class="small" id="info"></div>
+</section>
+<section id="t-speak">
+<label>Speed: <b id="wpmv"></b> words a minute</label><input type="range" id="wpm" min="110" max="170" step="5">
+<label>Camera is at the top</label><div class="row" id="side"><button data-side="left">Left</button><button data-side="middle">Middle</button><button data-side="right">Right</button></div>
+<label>Wanted time</label><div class="row" id="want"><button data-want="60">60 s</button><button data-want="180">3 min</button><button data-want="300">5 min</button><input type="number" id="own" min="5" max="3600" placeholder="sec" aria-label="other time in seconds"></div>
+<label>Letter size</label><input type="range" id="fs" min="24" max="64" step="2">
+<div class="row dock"><button id="mirror">Mirror: off</button><button id="start" class="go">Start</button></div>
+<div class="row" id="ttsrow" hidden><button id="read">Read it to me</button><button id="hush">Stop reading</button></div>
+</section>
+<section id="t-cards" hidden>
+<div class="row"><button id="cstart" class="go">Start cards</button></div>
+<p class="small">One short line on each card. First it is hidden: say it, tap to see it, tap for the next.</p>
+</section>
+<section id="t-quiz" hidden>
+<label for="qa">One line each: question = answer</label><textarea id="qa" placeholder="What is the capital of France? = Paris"></textarea>
+<div class="row"><button id="qstart" class="go">Start questions</button></div>
+</section>
+<div class="msg" id="msg" role="status"></div>
+<p class="small">Everything stays on this phone.</p>
+</main>
+
+<div class="full" id="stage" hidden>
+<div id="win"><div id="roll"></div></div><div id="count"></div><div id="paused" hidden>paused: tap to go on</div>
+<div id="ctl"><button id="exit">Close</button><button id="again">Restart</button><span id="clock"></span><button id="slower">&minus;</button><button id="faster">+</button></div>
+<div id="bar"><div id="fill"></div></div>
+</div>
+
+<main id="cards" hidden>
+<div class="small" id="cn"></div><button class="card" id="card"></button>
+<div class="row"><button id="cback">Back</button><button id="csay" hidden>Read aloud</button><button id="cexit">Close</button></div>
+</main>
+
+<main id="quiz" hidden>
+<div class="small" id="qn"></div><div class="card" id="q"></div>
+<div class="small" id="qt"></div><div class="card" id="ans" hidden></div>
+<div class="row" id="qshow"><button id="show" class="go">Show answer</button></div>
+<div class="row" id="qmark" hidden><button id="good" class="go">Good</button><button id="bad">Again</button></div>
+<div class="row"><button id="qsay" hidden>Read aloud</button><button id="qexit">Close</button></div>
+</main>
+
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const KEY = "speak1";
+let S = {text:"", qa:"", wpm:130, side:"middle", want:60, fs:38, mirror:false, tab:"speak"};
+try { const o = JSON.parse(localStorage.getItem(KEY)); if (o && typeof o === "object") for (const k in S) if (typeof o[k] === typeof S[k]) S[k] = o[k]; } catch (e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { say("This phone does not let the page save."); } };
+const say = t => { $("msg").textContent = t; };
+const tts = "speechSynthesis" in window && typeof SpeechSynthesisUtterance === "function";
+const speak = t => { if (!tts) return; speechSynthesis.cancel(); for (const part of String(t).match(/[^.!?\n]+[.!?]*/g) || []) speechSynthesis.speak(new SpeechSynthesisUtterance(part)); };
+const hush = () => { if (tts) speechSynthesis.cancel(); };
+const mmss = s => Math.floor(s / 60) + ":" + String(Math.floor(s % 60)).padStart(2, "0");
+
+// short lines: break after punctuation, then at most 7 words, long pieces cut into even parts
+function lines(text) {
+  const out = [];
+  for (const piece of String(text).split(/\n+|(?<=[.!?,;:…])["')\]]*\s+|\s+[–—]\s+/)) {
+    const w = (piece || "").trim().split(/\s+/).filter(Boolean);
+    if (!w.length) continue;
+    const n = Math.ceil(w.length / 7);
+    for (let i = 0, at = 0; i < n; i++) { const len = Math.ceil((w.length - at) / (n - i)); out.push(w.slice(at, at + len).join(" ")); at += len; }
+  }
+  return out;
+}
+const words = l => l.split(/\s+/).length;
+const secs = L => L.reduce((s, l) => s + words(l), 0) / S.wpm * 60;
+
+function setup() {
+  $("text").value = S.text; $("qa").value = S.qa; $("wpm").value = S.wpm; $("fs").value = S.fs;
+  if (![60,180,300].includes(S.want)) $("own").value = S.want;
+  if (tts) { $("ttsrow").hidden = false; $("csay").hidden = false; $("qsay").hidden = false; }
+  tab(S.tab); refresh();
+}
+function refresh() {
+  $("wpmv").textContent = S.wpm; $("mirror").textContent = "Mirror: " + (S.mirror ? "on" : "off"); $("mirror").classList.toggle("on", S.mirror);
+  document.querySelectorAll("[data-side]").forEach(b => b.classList.toggle("on", b.dataset.side === S.side));
+  document.querySelectorAll("[data-want]").forEach(b => b.classList.toggle("on", +b.dataset.want === S.want));
+  const L = lines(S.text), t = secs(L);
+  $("info").textContent = L.length ? `${L.reduce((s, l) => s + words(l), 0)} words, ${L.length} lines, about ${mmss(t)}` + (t > S.want ? ` : longer than ${mmss(S.want)}` : "") : "";
+  $("info").style.color = t > S.want ? "#ff8c00" : "";
+}
+function tab(t) {
+  S.tab = ["speak","cards","quiz"].includes(t) ? t : "speak";
+  document.querySelectorAll("[data-tab]").forEach(b => b.classList.toggle("on", b.dataset.tab === S.tab));
+  $("t-text").hidden = S.tab === "quiz"; $("t-speak").hidden = S.tab !== "speak"; $("t-cards").hidden = S.tab !== "cards"; $("t-quiz").hidden = S.tab !== "quiz"; say("");
+}
+const page = id => { for (const p of ["home","stage","cards","quiz"]) $(p).hidden = p !== id; window.scrollTo(0, 0); };
+
+// ---------------------------------------------------------------- speaking
+let P = null, lock = null;
+async function wake(on) { try { if (on && navigator.wakeLock) lock = await navigator.wakeLock.request("screen"); else if (lock) { await lock.release(); lock = null; } } catch (e) {} }
+function start() {
+  const L = lines(S.text);
+  if (!L.length) return say("Type or paste some text first.");
+  hush(); page("stage"); wake(true);
+  $("stage").className = "full " + S.side + (S.mirror ? " mirror" : ""); $("stage").style.setProperty("--fs", S.fs + "px");
+  $("roll").textContent = ""; for (const l of L) { const d = document.createElement("div"); d.className = "ln"; d.textContent = l; $("roll").appendChild(d); }
+  cancelAnimationFrame(P && P.raf);
+  P = {L, i:0, f:0, t:0, last:null, paused:false, count:3, raf:0, total:L.reduce((s, l) => s + words(l), 0)};
+  $("paused").hidden = true; P.raf = requestAnimationFrame(tick);
+}
+function tick(now) {
+  if (!P) return;
+  const dt = P.last === null ? 0 : Math.min(0.25, (now - P.last) / 1000); P.last = now;
+  if (!P.paused) {
+    if (P.count > 0) P.count -= dt;
+    else if (P.i < P.L.length) {
+      P.t += dt; P.f += dt / (words(P.L[P.i]) / S.wpm * 60);
+      while (P.f >= 1 && P.i < P.L.length) { const spare = (P.f - 1) * words(P.L[P.i]); P.i++; P.f = P.i < P.L.length ? spare / words(P.L[P.i]) : 0; }
+    }
+  }
+  draw(); P.raf = requestAnimationFrame(tick);
+}
+function draw() {
+  $("count").textContent = P.count > 0 ? Math.ceil(P.count) : "";
+  const k = $("roll").children, i = Math.min(P.i, P.L.length - 1);
+  for (let j = 0; j < k.length; j++) { const c = "ln" + (j === i ? " now" : j === i + 1 ? " next" : ""); if (k[j].className !== c) k[j].className = c; }
+  $("roll").style.transform = `translateY(${S.fs * 1.1 - (k[i].offsetTop + (P.i < P.L.length ? P.f : 0) * k[i].offsetHeight)}px)`;   // the line being read stays just under the camera
+  const left = P.L.slice(P.i).reduce((s, l, j) => s + words(l) * (j ? 1 : 1 - P.f), 0) / S.wpm * 60, total = P.t + left;
+  const done = P.L.slice(0, P.i).reduce((s, l) => s + words(l), 0) + (P.i < P.L.length ? P.f * words(P.L[P.i]) : 0);
+  const over = total > S.want + 0.5;
+  $("fill").style.width = (100 * done / P.total).toFixed(1) + "%"; $("bar").classList.toggle("over", over); $("clock").classList.toggle("over", over);
+  $("clock").textContent = `${mmss(P.t)} / ${mmss(Math.round(total))} (${mmss(S.want)})`;
+}
+function stop() { if (P) cancelAnimationFrame(P.raf); P = null; wake(false); page("home"); refresh(); }
+const pause = v => { if (!P) return; P.paused = v; $("paused").hidden = !v; };
+const speed = d => { S.wpm = Math.min(170, Math.max(110, S.wpm + d)); $("wpm").value = S.wpm; save(); };
+$("stage").addEventListener("click", e => { if (e.target.closest("#ctl")) return; if (P && P.i >= P.L.length) return stop(); pause(!P.paused); });
+$("exit").onclick = stop; $("again").onclick = start; $("slower").onclick = () => speed(-5); $("faster").onclick = () => speed(5);
+document.addEventListener("visibilitychange", () => { if (document.hidden) pause(true); else if (P) { P.last = null; wake(true); } });
+
+// ---------------------------------------------------------------- cards
+let C = null;
+function cards() {
+  const L = lines(S.text);
+  if (!L.length) return say("Type or paste some text first.");
+  C = {L, i:0, shown:false}; page("cards"); card();
+}
+function card() {
+  const end = C.i >= C.L.length;
+  $("cn").textContent = end ? "" : `card ${C.i + 1} of ${C.L.length}`;
+  $("card").textContent = end ? "Done. Tap to start again." : C.shown ? C.L[C.i] : "Say the line, then tap";
+  $("card").classList.toggle("hid", !end && !C.shown);
+}
+$("card").onclick = () => { if (C.i >= C.L.length) { C.i = 0; C.shown = false; } else if (C.shown) { C.i++; C.shown = false; } else C.shown = true; hush(); card(); };
+$("cback").onclick = () => { C.i = Math.max(0, C.i - 1); C.shown = false; card(); };
+$("csay").onclick = () => { if (C.i < C.L.length) { C.shown = true; card(); speak(C.L[C.i]); } };
+$("cexit").onclick = () => { hush(); page("home"); };
+
+// ---------------------------------------------------------------- questions
+let Q = null, timer = 0;
+const pairs = t => String(t).split("\n").map(l => { const m = l.match(/^(.*?)\s+=\s+(.*)$/) || l.match(/^([^=]*)=(.*)$/); return m && m[1].trim() && m[2].trim() ? {q:m[1].trim(), a:m[2].trim()} : null; });
+function quiz() {
+  const raw = S.qa.split("\n").filter(l => l.trim()), list = pairs(S.qa).filter(Boolean);
+  if (!list.length) return say("Write lines like: question = answer");
+  for (let i = list.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [list[i], list[j]] = [list[j], list[i]]; }
+  Q = {list, n:list.length, good:0, agains:0, skipped:raw.length - list.length}; page("quiz"); ask();
+}
+function ask() {
+  clearInterval(timer); hush();
+  const x = Q.list[0];
+  $("ans").hidden = true; $("qmark").hidden = true; $("qshow").hidden = !x;
+  if (!x) { $("qn").textContent = ""; $("q").textContent = `All ${Q.n} good. Asked again: ${Q.agains}.`; $("qt").textContent = ""; return; }
+  $("qn").textContent = `${Q.good} of ${Q.n} good` + (Q.skipped ? ` (${Q.skipped} line(s) without "=" left out)` : "");
+  $("q").textContent = x.q;
+  const end = Date.now() + 30000;
+  const step = () => { const s = Math.ceil((end - Date.now()) / 1000); if (s <= 0) return reveal(); $("qt").textContent = s + " seconds"; };
+  timer = setInterval(step, 250); step();
+}
+function reveal() { clearInterval(timer); if (!Q || !Q.list[0]) return; $("qt").textContent = "Answer:"; $("ans").textContent = Q.list[0].a; $("ans").hidden = false; $("qshow").hidden = true; $("qmark").hidden = false; }
+$("show").onclick = reveal;
+$("good").onclick = () => { Q.list.shift(); Q.good++; ask(); };
+$("bad").onclick = () => { const x = Q.list.shift(); Q.list.splice(Math.min(Q.list.length, 3), 0, x); Q.agains++; ask(); };
+$("qsay").onclick = () => { if (Q && Q.list[0]) speak($("ans").hidden ? Q.list[0].q : Q.list[0].a); };
+$("qexit").onclick = () => { clearInterval(timer); hush(); Q = null; page("home"); };
+
+// ---------------------------------------------------------------- home
+document.querySelectorAll("[data-tab]").forEach(b => b.onclick = () => { tab(b.dataset.tab); save(); });
+document.querySelectorAll("[data-side]").forEach(b => b.onclick = () => { S.side = b.dataset.side; save(); refresh(); });
+document.querySelectorAll("[data-want]").forEach(b => b.onclick = () => { S.want = +b.dataset.want; $("own").value = ""; save(); refresh(); });
+$("own").oninput = e => { const v = Math.round(+e.target.value); if (v >= 5 && v <= 3600) { S.want = v; save(); refresh(); } };
+$("text").oninput = e => { S.text = e.target.value; say(""); save(); refresh(); };
+$("qa").oninput = e => { S.qa = e.target.value; say(""); save(); };
+$("wpm").oninput = e => { S.wpm = +e.target.value; save(); refresh(); };
+$("fs").oninput = e => { S.fs = +e.target.value; save(); };
+$("mirror").onclick = () => { S.mirror = !S.mirror; save(); refresh(); };
+$("start").onclick = start; $("cstart").onclick = cards; $("qstart").onclick = quiz;
+$("read").onclick = () => S.text.trim() ? speak(S.text) : say("Type or paste some text first."); $("hush").onclick = hush;
+setup();
+</script>
+</html>

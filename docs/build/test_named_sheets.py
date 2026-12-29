@@ -65,7 +65,7 @@ def papers():
 
 def held():
     """names under which he holds a sheet: the one on the file, and the one it has in the project"""
-    own = {re.sub(r"^\d+[a-c]?_", "", stem(h)) for h in hand()}
+    own = {re.sub(r"^\d+[a-c]?_", "", stem(h)) for h in hand()} | {stem(h) for h in hand()}
     return own | {stem(f[1]) for s in MS.SETS for _, f in MS.names(s)} | {stem(q) for q in MS.in_zip()}
 
 

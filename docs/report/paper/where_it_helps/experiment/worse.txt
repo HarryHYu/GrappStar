@@ -1,0 +1,23 @@
+SIMULATED, chance in % that the experiment says 'holds' (height / wheels)
+                                                       as planned (30 %)               spread 50 %         2 of 8 tries lost     10 tries, spread 50 %
+  set 1, our guesses                                           100 / 100                  98 /  83                  99 /  98                 100 /  92
+  set 2, grain simulation (stretched to 2 kg)                  100 /  97                  98 /  59                  98 /  91                  99 /  71
+  set 3, published drag                                        100 /  68                 100 /  31                 100 /  54                 100 /  38
+
+THE FULL PLAN (15 tries each with the low line, 10 with the high one) and THE AFTERNOON (8, 8, 10): height / wheels, in %
+  set 1, our guesses                           100 / 100    100 / 100
+  set 2, grain simulation (stretched to 2 kg)  100 / 100    100 /  97
+  set 3, published drag                        100 /  95    100 /  68
+  paper wrong in both: says WRONG              100 /  94    100 /  71
+  paper wrong in both: says holds                0 /   3      0 /   3
+
+Height does not matter, but every try has the same chance to tip by accident: says 'WRONG' / 'open' / wrongly 'holds', in %
+  tips by accident   0 of 100:   8 tries  100 /   0 /   0     12 tries  100 /   0 /   0     20 tries  100 /   0 /   0
+  tips by accident   5 of 100:   8 tries   69 /  31 /   0     12 tries   71 /  29 /   0     20 tries   97 /   3 /   0
+  tips by accident  10 of 100:   8 tries   51 /  49 /   0     12 tries   65 /  35 /   0     20 tries   90 /   9 /   1
+  tips by accident  20 of 100:   8 tries   40 /  59 /   0     12 tries   60 /  39 /   1     20 tries   83 /  16 /   1
+
+  tips by accident   0 of 100:   full plan  100 /   0 /   0     afternoon  100 /   0 /   0
+  tips by accident   5 of 100:   full plan   77 /  23 /   0     afternoon   71 /  29 /   0
+  tips by accident  10 of 100:   full plan   70 /  30 /   0     afternoon   61 /  39 /   0
+  tips by accident  20 of 100:   full plan   57 /  42 /   1     afternoon   52 /  47 /   0

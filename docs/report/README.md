@@ -2,6 +2,7 @@
 
 - **What lies here:** two reports, the guesses written down before the first test, and frames for papers. **No result yet: nothing was tested.**
 - **What is old:** `FILMING_PLAN.md`. The present one is [FILMING_PLAN_2.md](FILMING_PLAN_2.md).
+- **To run the programs here:** `python3 -m pip install -r docs/report/requirements.txt`, in a virtual environment.
 - **Where to begin:** with [the short report](short/SHORT_REPORT.md) ([to print](short/SHORT_REPORT.pdf)), then [the full one](GrappStar_Report.md).
 
 | Question | Open |

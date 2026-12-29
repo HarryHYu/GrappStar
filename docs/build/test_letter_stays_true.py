@@ -21,7 +21,7 @@ def test_the_letter_says_what_the_table_quotes():
     assert "May the hand winch, a crank and a drum for a line, without spring or motor, be printed before your answer?" in a
 
 
-@pytest.mark.parametrize("f,say", [("docs/build/winch_evening/WINCH_EVENING.pdf", "only after the police have answered the letter"), ("docs/safety/WINCH_FOR_A_PARENT.pdf", "Not before a yes from the police"),
+@pytest.mark.parametrize("f,say", [("docs/build/winch_evening/WINCH_EVENING.pdf", "only after a yes from the police and both competitions are handed in"), ("docs/safety/WINCH_FOR_A_PARENT.pdf", "Not before a yes from the police"),
                                    ("base/print_sets/BOOK_1_launcher_by_hand.pdf", "Before plate 1: the police have answered? Then 0_try_the_keys_first"), ("base/print_sets/HOW_TO_BUILD_2_motor_side.pdf", "only after the police have answered"),
                                    ("docs/build/TODAY_2.pdf", "and a written yes from the police, also not the keys"), ("docs/build/START_HERE.md", "only after a yes from the police and both competitions are handed in. Then it is the first launcher print"), ("base/print_sets/TRY_THE_KEYS_FIRST.pdf", "Only after the police have answered the letter"),
                                    ("docs/next_version/faster_print/PRINT_THESE_NEXT.pdf", "Only after a yes from the police."), ("docs/build/thin/THIN_FOLDER.pdf", "Nothing of the launcher without a yes from the police"), ("docs/build/thin/ONLY_DIAMOND.pdf", "the launcher only with a yes from the police"),

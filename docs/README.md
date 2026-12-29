@@ -14,6 +14,8 @@
 
 **Everything else, only if you want to know more:**
 
+- [Repeat our numbers yourself](REPEAT_OUR_NUMBERS.md): twelve of them, by one program
+- [New here and want to help?](NEW_TEAMMATE.md) One hour, five kinds of job
 - [All numbers of the machine in one list](NUMBERS.md), and [those of the tests](build/TEST_NUMBERS.md)
 - [What the machine cannot do yet](learn/NOT_YET.md), one page with numbers from the simulation
 - [The best argument against it](learn/AGAINST.md), and [every sum done by hand](learn/KNOW_YOUR_MACHINE.md)
@@ -26,4 +28,5 @@
 - [Pictures and films](media/README.md)
 - [Is there a business in it?](business/AFTER_THE_FINDINGS.md) Short answer: sell nothing, publish
 - [What changed when](LOG.md), newest at the bottom, and [records of the computer checks](test_runs)
+- [The long front page](README_long.md): more pictures, all the questions and answers, how to run the programs
 - Old, do not build from them: [front page of early December](README_dec2026_old.md), [front page of September](README_sep2026.md)

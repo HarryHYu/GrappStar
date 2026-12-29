@@ -10,6 +10,8 @@ State 24 December 2026. **Until today the warning had seen only made-up dig-ins.
 4. **Real dig-ins are fast:** half of them took under 2.6 seconds from the first slip to the stop.
 5. **Best next step: measure wheel speed and motor current.** Not a better camera program.
 
+**29 December, tried and left off (`EarlyConfig.half`, default 0):** with half of the wheels' way lost as a floor, 12 of 18 in place of 10, but 116 calls in place of 38 for slips that passed, and no gain on the 5 never tuned on (3 before and after). Two more on the part it was tried on do not pay for three times the calls, so it is not the default.
+
 ## The data
 
 [FoMo](https://registry.opendata.aws/fomo-norlab/): a robot of about 1.6 m drives through a Canadian forest, a quarry and up to 1 m of snow. True path from satellites, wheel speed, motor current and camera. It really got stuck. Boxan et al. 2026, Norlab, Université Laval, [paper](https://arxiv.org/abs/2603.08433), CC BY 4.0. An open store made for programs.

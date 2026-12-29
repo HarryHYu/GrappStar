@@ -54,12 +54,12 @@ def drawing():
 def page():
     img = base64.b64encode(PNG.read_bytes()).decode()
     return f"""<h1>The motor lead</h1>
-<p class="big">Every small motor on the table gets its power this way, and no other way. <b>Never straight from a cell of the dart or from the rover's battery. Never without the fuse.</b> The only exception: one normal AA battery (1.5 V) for a moment, to turn a shaft a little.</p>
+<p class="big">Every small motor on the table gets its power this way, and no other way. <b>Never straight from a cell of the dart or from the rover's battery. Never without the fuse.</b> The only exception: one normal AA battery (1.5 V) for a moment, to turn a shaft a little. <b>Not before both competitions are handed in: no motor runs from a battery until then. The plastic dart never gets a battery cell inside.</b></p>
 <img src="data:image/png;base64,{img}" style="width:100%;display:block">
 {drawing()}
 <h2>In this order</h2>
-<p><b>Plug out.</b> Meter once a day: 8.0 volts at the converter's OUT, no minus sign (evening C shows how to set it). Plug out again. Clips on: battery side, converter side, motor last. No bare metal touches other bare metal: tape. Motor taped down, hands and hair away, glasses on, an adult in the room.
-<b>A helper holds the yellow plug and does nothing else.</b> "In!" and "Out!" are the only words.</p>
+<p><b>Motor not clipped on.</b> Once a day: meter on OUT, plug in: 8.0 volts, no minus (evening C shows how). Turn the screw only then. Plug out. Clips on: battery side, converter side, motor last. No bare metal touches other bare metal: tape. Motor taped down, hands and hair away, glasses on, an adult in the room.
+<b>A helper holds the yellow plug of the 10 A lead (read the fuse) and does nothing else.</b> "In!" and "Out!" are the only words.</p>
 {rows(["", "Small motors: drill motor, the one with the sideways shaft", "The big wiper motor"],
       ["Battery wire", "the one with the <b>10 A</b> fuse", "the one with the <b>20 A</b> fuse"], ["Converter", "yes, 8.0 volts", "no, straight from the fused wire"],
       ["Joints", "clip leads", "<b>no clip leads, they get hot.</b> Twist 2 cm of bare wire together, tape round each joint by itself"],

@@ -4,7 +4,7 @@ import math, os
 import numpy as np
 from anim import *
 from film import shot
-import film_base as FB, film_build as BU, beat, worlds as W, outside2 as O2
+import film_base as FB, film_build as BU, party as PT, dance as DN, beat, worlds as W, outside2 as O2
 
 WORDS = ("Ground", "Retaining", "Anchor", "Projectile", "Placed", "Self", "Tensioning", "Auger", "Rig")
 B = beat.BEAT                                                          # one beat; the picture i of this shot is at i / FPS seconds after the blow (beat 0)
@@ -98,6 +98,14 @@ def rattle(k, t):
     return a * e * math.cos(max(t, 0) * 6.283 / 0.21), b * e * math.cos(max(t, 0) * 6.283 / 0.17 + 0.5)
 
 
+def hop(k, s):
+    """between the beats a letter flies up and slams down exactly on the next one (its weight on the Moon and the length of a beat say how high: 10 cm); on every other beat it makes two small hops instead -> height (m), tilt sideways, forward (degrees)"""
+    n = int(math.floor((s + DN.EARLY) / B)); g = FB.G0
+    if n < 1: return 0.0, 0.0, 0.0
+    T_ = B if n % 4 == 3 or (n + k) % 2 == 0 else B / 2; a = (s + DN.EARLY - n * B) % T_; w = 1 if (n * 5 + k * 3) % 4 < 2 else -1; j = 3.2 * math.exp(-a / 0.10) * math.sin(6.2832 * a / 0.17)      # thrown up; still ringing from the blow
+    return (g * T_ / 2) * a - g * a * a / 2, w * 2.6 * (T_ / B) * math.sin(math.pi * a / T_) + j, w * -2.2 * (T_ / B) * math.sin(math.pi * a / T_)
+
+
 def pulse(t, first=1, last=99):
     """1 on every beat, gone after a third of it"""
     n = int(math.floor(t / B + 1e-6)); return math.exp(-(t - n * B) / 0.080) if first <= n <= last else 0.0
@@ -109,7 +117,8 @@ def flight(k, s, ST, base):
     a, b = leaves(k), lands(k)
     if s <= a: return (*base(k, s), 1.0)
     M1, h1 = in_column(k, s)
-    if s >= b: return M1, h1 * (1 + (0.030 if k % 2 == 0 else 0.018) * math.exp(-(s - b) / 0.022)), 1.0      # locked: a dead stop
+    if s >= b:                                                         # locked: a dead stop; then it dances with the others: every hit makes it bigger for a moment and twists it on its foot
+        T = FB.HIT + s; on = min((s - b) / 0.08, 1.0); return M1 @ R("Z", 17 * on * DN.jerk(T, k)) @ R("Y", 3.0 * on * DN.tremble(T, k)[0]), h1 * (1 + (0.030 if k % 2 == 0 else 0.018) * math.exp(-(s - b) / 0.022) + 0.085 * DN.swing(round(T, 5), FB.HIT + b - 0.1, k)), 1.0
     u = ((s - a) / (b - a)) ** 1.3; M0, h0 = base(k, a); C, lens = eye(s); tx = 18.0 / lens; ty = tx * 9 / 16; q = C.inverted() @ M0.to_translation(); d0 = -q.z
     X0 = (q.x / (d0 * tx) + 1) / 2; H0 = h0 / (2 * d0 * ty); Y0 = (1 - q.y / (d0 * ty)) / 2 - H0; X1, Y1, H1 = COL_X + 0.30 * THIN * CAP * 9 / 16, COL_Y + ROW * k, CAP      # middle, top edge, height
     Xp = min(X0, 0.37); X = X0 + (Xp - X0) * soft(u / 0.74) + (X1 - Xp) * rush((u - 0.70) / 0.30); Y = Y0 - 0.05 * math.sin(math.pi * min(u / 0.6, 1)) + (Y1 - Y0) * soft((u - 0.30) / 0.44 if Y1 > Y0 else u / 0.8); eh = u ** 1.8; H = H0 ** (1 - eh) * H1 ** eh * (1 + 0.15 * math.sin(math.pi * min(u / 0.8, 1))); d = d0 * (NEAR / d0) ** (min(u / 0.76, 1) ** 0.72)      # beside the column at the height of its row, then to the left with force
@@ -124,7 +133,11 @@ def rocking(t):
     """the rover under the blow, seen big: wheels up, body against the wheels, nose up (as film_build.bounce)"""
     a = t - FB.HIT
     if a < 0: return 0.0, 0.0, 0.0
-    v = 0.17; hop = max(v * a - FB.G0 * a * a / 2, 0.0); a2 = max(a - 2 * v / FB.G0, 0.0); return hop, -0.006 * math.exp(-a2 / 0.22) * math.cos(a2 * 6.283 / 0.30), 1.5 * math.exp(-a / 0.30) * math.sin(a * 6.283 / 0.42)
+    v = 0.17; hop = max(v * a - FB.G0 * a * a / 2, 0.0); a2 = max(a - 2 * v / FB.G0, 0.0); b, n = -0.006 * math.exp(-a2 / 0.22) * math.cos(a2 * 6.283 / 0.30), 1.5 * math.exp(-a / 0.30) * math.sin(a * 6.283 / 0.42)
+    k = int(math.floor((a + DN.EARLY) / B))
+    if k >= 1 and t < DN.QUIET + 0.3 and k < 16:                       # and on every beat it jumps again, nose up on one, nose down on the next
+        a = a + DN.EARLY - k * B; v = 0.30 if k % 4 == 3 else 0.21; T_ = 2 * v / FB.G0; hop += max(v * a - FB.G0 * a * a / 2, 0.0); a2 = max(a - T_, 0.0); e = math.exp(-a2 / 0.12); b -= 0.008 * (v / 0.3) * e * math.sin(6.283 * a2 / 0.24) if a2 > 0 else 0.0; n += (1 if k % 2 else -1) * (2.0 if k % 4 == 3 else 1.3) * (math.sin(math.pi * a / T_) if a < T_ else -0.4 * e * math.sin(6.283 * a2 / 0.24))
+    return hop, b, n
 
 
 def fine_dust(real):
@@ -188,24 +201,29 @@ def title(o, look=None):
     lit = set()
     def under(o_): return any(x.name in ("rover", "size") or x.name.startswith("rover") for x in _up(o_))
     fill = E.area("tit_fill", (0, 0, 0), (0, 0, -1), 0.7, 1.0, (0.86, 0.92, 1.0)); BU.FI.only(fill, [o_ for o_ in bpy.data.objects if o_.type == "MESH" and under(o_)]); fill.data.use_shadow = False      # so that wheels and body do not drown in black
-    stars(cam); cloud = clouds(ST); hop = stones(floor)
+    stars(cam); cloud = clouds(ST); jump = stones(floor); mach = [o_ for o_ in bpy.data.objects if o_.type in ("MESH", "CURVE") and under(o_)]; lamps = PT.Lamps(mach, [o_ for o_ in bpy.data.objects if o_.type == "MESH" and (o_.name in ("moon", "rocks") or o_.name.startswith("rk"))], None)
+    motes = PT.Motes("mote_t", EYE0 + FWD * 2.3 + Vector((0, 0, 0.55)), np.array((2.2, 2.2, 0.62)), 2.4, 520, t0 - 1.2, DN.QUIET - 0.6, None, 7); wave = PT.Wave("wave_t", (0.62, 0.80, 1.0), None); mid = np.array(MID) + np.array((0, 0, float(floor(MID.x, MID.y)) + 0.035)); tint = [a.data.color[:] for a in lamp + near]
+    def hue(a, was, to, u): a.data.color = tuple(w * (1 - u) + c_ * u for w, c_ in zip(was, to))
     grit = []
     for k, (p, r_) in enumerate(ST):
         for s_ in (1, -1): grit.append(Grit("tit_wall%d%d" % (k, s_), p + r_ @ Vector((0, -s_ * 0.22, 0.05)), r_ @ Vector((0, -s_ * 0.9, 0.9)), 2.1, 0.50, 1900 if s_ > 0 else 900, FB.G0, 0.0, 0.05, "#85827c", (0.0022, 0.0085), 200 + k * 2 + s_, floor, 0.13))
-        for n in range(1, 4): grit.append(Grit("tit_puff%d%d" % (k, n), p + r_ @ Vector((0, -0.2, 0.04)), r_ @ Vector((0, -0.6, 1.0)), 0.55, 0.6, 160, FB.G0, n * B, 0.03, "#85827c", (0.002, 0.006), 300 + k * 4 + n, floor, 0.13))
+        for n in range(1, int((leaves(k) + 0.05) / B) + 1): grit.append(Grit("tit_puff%d%d" % (k, n), p + r_ @ Vector((0, -0.2, 0.04)), r_ @ Vector((0, -0.6, 1.0)), 0.75 if n % 4 == 3 else 0.6, 0.6, 330, FB.G0, n * B - DN.EARLY, 0.03, "#85827c", (0.002, 0.006), 300 + k * 10 + n, floor, 0.13))
         grit.append(Grit("tit_off%d" % k, p + r_ @ Vector((0, 0, 0.05)), (0, 0, 1), 0.9, 0.55, 500, FB.G0, leaves(k), 0.05, "#85827c", (0.002, 0.007), 400 + k, floor, 0.13))
     def base(k, s):
-        p, r_ = ST[k]; a, b = rattle(k, s); z = max(0.0, -s) * 9.0 - 0.02 * math.exp(-max(s, 0) / 0.05) * (s >= 0); return Matrix.Translation(p + Vector((0, 0, z))) @ r_.to_matrix().to_4x4() @ R("Y", a) @ R("X", b), TALL
+        p, r_ = ST[k]; a, b = rattle(k, s); z, y, x = hop(k, s); a, b = a + y, b + x; z += max(0.0, -s) * 9.0 - 0.02 * math.exp(-max(s, 0) / 0.05) * (s >= 0); return Matrix.Translation(p + Vector((0, 0, z)) - FWD * (0.24 if k % 2 == (int(s / B + 0.05)) % 2 or s < 0.5 else 0.15) * (DN.leap(FB.HIT + s) if s >= -DN.EARLY else 0.0)) @ r_.to_matrix().to_4x4() @ R("Y", a) @ R("X", b), TALL
     def fr(i):
-        t = i / FPS; h = 0.25 / FPS; both(i); cloud(t); hop(t, i); [g_.set(t) for g_ in grit]
+        t = i / FPS; h = 0.25 / FPS; both(i); cloud(t); jump(t, i); [g_.set(t) for g_ in grit]
         for k, ob in enumerate(L_): (m0, *_), (m1, *_), (m_, z, dk) = flight(k, t - h, ST, base), flight(k, t + h, ST, base), flight(k, t, ST, base); move(ob, i, m0, m1, m_); ob.scale = (z,) * 3; ob.color = (dk, dk, dk, 1)
         cam.animation_data_clear(); M, lens = eye(t); cam.rotation_mode = "QUATERNION"; cam.matrix_basis = M; cam.data.lens = lens; cam.data.dof.use_dof = False
-        lamp[0].data.energy = q["rim"] * (1 + 2.6 * pulse(t, 0, 3)); lamp[1].data.energy = q["side"] * (1 + 2.0 * pulse(t, 0, 3)); g_ = soft((t - 3.3 * B) / (0.6 * B)); lamp[2].data.energy = q["front"] * (1 - 0.55 * g_)
-        for a, (p, w) in zip(near, place_): a.matrix_basis = M @ Matrix.Translation(p) @ (Vector((-0.265, 0, -NEAR)) - Vector(p)).to_track_quat("-Z", "Y").to_matrix().to_4x4(); a.data.energy = w * g_ * (1 + 0.30 * pulse(t, 5, 8) + 1.3 * pulse(t, 9, 11)) + 1e-4; a.hide_render = g_ <= 0 or t < lands(0) - 0.36 * SHOT      # a lamp without anything to shine on would light everything
+        T = t0 + t; s0, s1 = DN.side(T, 0), DN.side(T, 1); lamp[0].data.energy = q["rim"] * (0.9 + 3.0 * s0); lamp[1].data.energy = q["side"] * (0.9 + 3.0 * s1); hue(lamp[0], tint[0], PT.BLUE, min(0.75 * s0, 0.75)); hue(lamp[1], tint[1], PT.WARM, min(0.75 * s1, 0.75)); hue(near[0], tint[3], PT.BLUE, min(0.6 * s0, 0.6)); hue(near[1], tint[4], PT.WARM, min(0.6 * s1, 0.6)); motes.set(T); at_ = cam.matrix_basis; p_ = np.array(at_.to_translation()); f_ = -np.array(at_.to_3x3().col[2]); lamps.set(T, np.r_[p_, p_ + f_ * max(float((np.array(MID) - p_) @ f_), 0.5), lens], lambda x: np.array(x, float), 0.8)
+        if t < 0.9: u = 1 - (1 - t / 0.9) ** 2.0; wave.set(mid, 0.35 + 5.0 * u, 0.22 + 0.5 * u, 3.0 * (1 - t / 0.9) ** 1.6)
+        else: wave.set(mid, 1, 1, 0)
+        g_ = soft((t - 3.3 * B) / (0.6 * B)); lamp[2].data.energy = q["front"] * (1 - 0.55 * g_)
+        for a, (p, w) in zip(near, place_): a.matrix_basis = M @ Matrix.Translation(p) @ (Vector((-0.265, 0, -NEAR)) - Vector(p)).to_track_quat("-Z", "Y").to_matrix().to_4x4(); a.data.energy = w * g_ * (0.95 + 1.3 * (s0 if a is near[0] else s1)) + 1e-4; a.hide_render = g_ <= 0 or t < lands(0) - 0.36 * SHOT      # a lamp without anything to shine on would light everything
         for k, ob in enumerate(L_):                                    # the two lamps of the column shine only on what stands there or has come close to it: before, in flight, a letter keeps its steel
             if t >= lands(k) - 0.36 * SHOT and k not in lit: lit.add(k); [a.light_linking.receiver_collection.objects.link(ob) for a in near]
             elif t < lands(k) - 0.36 * SHOT and k in lit: lit.discard(k); [a.light_linking.receiver_collection.objects.unlink(ob) for a in near]
-        fill.matrix_basis = M @ Matrix.Translation((0.75, 0.55, -0.1)) @ (Vector((0.15, -0.05, -0.9)) - Vector((0.75, 0.55, -0.1))).to_track_quat("-Z", "Y").to_matrix().to_4x4(); fill.data.energy = 5.0 * (1 + 1.2 * pulse(t, 9, 11))
+        fill.matrix_basis = M @ Matrix.Translation((0.75, 0.55, -0.1)) @ (Vector((0.15, -0.05, -0.9)) - Vector((0.75, 0.55, -0.1))).to_track_quat("-Z", "Y").to_matrix().to_4x4(); fill.data.energy = 5.0 * (1 + 0.8 * DN.loud(T))
     fr.marks = lambda i: {}; return fr
 
 

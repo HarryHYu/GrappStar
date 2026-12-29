@@ -62,6 +62,8 @@ Half the outlines are assumptions (\*). The nose has no weight and does not bend
 
 ## Sources
 
+Opened and read: 1 to 5. **6 to 9, and the press length for the Open Source Rover, are taken from a web search's summary; we did not open those pages.** Check them before they go into a paper.
+
 1. <https://docs.clearpathrobotics.com/docs_robots/outdoor_robots/husky/a200/user_manual_husky>
 2. <https://traxxas.com/trx-4-land-rover-defender-82256-4>
 3. Wilcox and Nguyen, "Sojourner on Mars", <https://www-robotics.jpl.nasa.gov/media/documents/ICESpaper.pdf>

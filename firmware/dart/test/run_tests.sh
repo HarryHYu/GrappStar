@@ -52,9 +52,12 @@ PY
 
 # Host simulator of the real sketch, the Jetson client and the web page (about 2.5 min). Skip with: ./run_tests.sh --quick
 if [ "$1" != "--quick" ] && command -v make >/dev/null; then
-  if ( cd ../sim && make -s && python3 test_sim.py && python3 test_jetson_client.py && { ! command -v node >/dev/null || node test_page.js; } ) > out/sim.log 2>&1; then
+  PAGE=no
+  if command -v node >/dev/null && node -e "require('playwright').chromium.launch().then(b=>b.close())" >/dev/null 2>&1; then PAGE=yes; fi
+  if ( cd ../sim && make -s && python3 test_sim.py && python3 test_jetson_client.py && { [ "$PAGE" = no ] || node test_page.js; } ) > out/sim.log 2>&1; then
     grep -E "^Ran|^OK|passed, " out/sim.log
-    echo "dart firmware: host logic checks ALL PASS, simulator HTTP tests OK, Jetson client tests OK, web page browser checks OK"
+    echo "dart firmware: host logic checks ALL PASS, simulator HTTP tests OK, Jetson client tests OK"
+    if [ "$PAGE" = yes ]; then echo "web page browser checks OK"; else echo "web page browser checks: can not run here (needs Node with Playwright and its browser)"; fi
   else
     tail -30 out/sim.log; echo "SIMULATOR TESTS FAILED"; exit 1
   fi

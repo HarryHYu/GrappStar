@@ -101,3 +101,33 @@ def test_a_restart_at_the_impact_is_found_although_the_wifi_comes_back_late(tmp_
         assert m.state == "DONE" and not m.shot.get("pull_cap_n"), m.error
     finally:
         r.close()
+
+
+def test_the_check_pull_is_not_judged_on_old_telemetry(tmp_path):
+    """The launcher's data stops coming right after the test pull is reached (its USB hangs, the port stays open). Two looks at
+    the same old line say "the line stands still": nobody has seen whether the anchor held."""
+    r = Rig(tmp_path)
+    real, after, back = r.base._handle_line, [], []
+
+    def line(raw):
+        o = json.loads(raw) if raw.strip().startswith(b"{") else {}
+        if r.m.step == "CHECK" and (o.get("evt") == "LIMIT" or (after and "tel" in o and "id" not in o)):
+            after.append(1)
+            if len(after) > 3 and not back:     # the pull is reached, two lines more, then nothing
+                return
+        real(raw)
+    r.base._handle_line = line
+    said = []
+
+    def failed(p):
+        back.append(1)                  # the data is back
+        said.append(p.text)
+        return "Abort"
+    r.policy["CHECK failed"] = failed
+    r.policy["CHECK stopped"] = failed
+    try:
+        m = r.run(120)
+        assert not (m.shot.get("check") or {}).get("held"), "the check counts although no data came during it"
+        assert said and "telemetry" in said[0], said
+    finally:
+        r.close()

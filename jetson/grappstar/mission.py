@@ -1604,6 +1604,10 @@ class Mission:
         line1 = t1.get("line_m") or 0.0
         n1 = e.get("tension_n", t1.get("tension_n"))
         self.sleep(self.cfg.check_hold_s)
+        age = time.time() - self.base.tel_t
+        if age > 1.0:                       # the same old line read twice would say "the line stands still"
+            raise StepFailed(f"no telemetry from the launcher for {age:.1f} s during the hold, so nobody knows whether the dart held. Check the "
+                             "USB cable, then Retry")
         t = self.tel()
         n2, line2 = t.get("tension_n"), t.get("line_m")
         # a hold counts only if the pull was really there and the line is not running

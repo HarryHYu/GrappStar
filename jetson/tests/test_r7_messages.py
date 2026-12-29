@@ -113,3 +113,19 @@ def test_answers_in_the_wrong_order_are_not_a_restart(md, line):
         assert d.wait_phase("ANCHORED", 10, restart_fails=True)["phase"] == "ANCHORED"
     finally:
         p.stop()
+
+
+# ------------------------------------------------------------------ the dart restarts between two messages
+@pytest.mark.parametrize("up_s", [30.0, 4.0])
+def test_a_restart_before_the_first_answer_of_the_wait_is_seen(md, up_s):
+    """The motors start, the plug bounces, no status in between. The dart is IDLE and stays so: say it now, not after 260 s.
+    up_s 4: on again longer than it had been on before, so its clock alone does not go back."""
+    md.t_boot -= up_s
+    d = Dart(md.host, timeout=0.3, retries=0)
+    d.status()
+    d.auto()
+    md.reboot("poweron")
+    if up_s < 9:                             # it runs again, but the WiFi needs longer
+        md.gap_until = time.time() + 5.0
+    with pytest.raises(DartError, match="restarted"):
+        d.wait_phase("ANCHORED", 9.0, restart_fails=True)

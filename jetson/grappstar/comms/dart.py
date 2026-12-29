@@ -89,6 +89,7 @@ class Dart:
         self.stop_owed = False          # a /stop was asked for and the dart has not answered it yet
         self._clock: list = []
         self._last_tms = None
+        self.restarts = 0               # how often the dart was seen to have restarted
 
     # ------------------------------------------------ http
     def _get(self, path: str, timeout: Optional[float] = None, retries: Optional[int] = None) -> str:
@@ -155,6 +156,11 @@ class Dart:
         s["phase"] = derive_phase(s)
         with self._lock:
             if asked >= self._asked:        # a slow answer that comes in after a newer one is old: not kept
+                t_ms = s.get("t_ms")
+                if isinstance(t_ms, (int, float)) and self._last_tms is not None:
+                    # its clock went back, or it is more than 3 s behind ours (on again longer than it had been on before)
+                    if t_ms < self._last_tms - 500 or (asked - self._asked) * 1000.0 - (t_ms - self._last_tms) > 3000:
+                        self.restarts += 1
                 self.last, self.last_t, self._took, self._asked = s, t1, took, asked
                 self._clock_sample(s.get("t_ms"), t1 - took, t1)
         return s
@@ -357,10 +363,10 @@ class Dart:
         DartPoller running no extra GETs are sent (fw-10).
         on_poll is called with every status read here, and with None when a poll got no answer.
         restart_fails: a dart that restarts (its clock t_ms runs from 0 again) has forgotten its sequence and would stay IDLE:
-        raise at once instead of waiting for the time limit."""
+        raise at once instead of waiting for the time limit. Counted from the last status before the wait on."""
         if isinstance(phases, str):
             phases = (phases,)
-        t0, t_ms = time.time(), None
+        t0, restarts = time.time(), self.restarts
         t_end = time.monotonic() + timeout          # a clock that is set by the network must not end (or stretch) the wait
         last_ev = None
         last_ok = time.monotonic()
@@ -382,10 +388,8 @@ class Dart:
             if log and s.get("event") != last_ev:
                 last_ev = s.get("event")
                 log(f"dart {s['phase']}: {last_ev}")
-            if restart_fails and isinstance(s.get("t_ms"), (int, float)):
-                if t_ms is not None and s["t_ms"] < t_ms - 500:
-                    raise DartError(f"the dart restarted ({s.get('reset')}): it has forgotten what it was doing")
-                t_ms = s["t_ms"]
+            if restart_fails and self.restarts != restarts:
+                raise DartError(f"the dart restarted ({s.get('reset')}): it has forgotten what it was doing")
             if s["phase"] in phases and (want_seq is None or s.get("seq") == want_seq):
                 return s
             if s["phase"] in fail and s["phase"] not in phases:

@@ -104,7 +104,7 @@ struct Plant {
   }
   // v37 ground (kedge/entry37.py), in about 60 % of the episodes: from 18.2 of the 49.75 deg the tips carry the tail; the
   // deploy worm then draws tailMa and turns at tailRate, until the drills (once they bite) have pulled the tail down
-  bool tail = false; float tailMa = 112, tailRate = 0.45f, sinkRate = 8; double bite = 0, tipIn = 0, tailOffset = 0;
+  bool tail = false; float tailMa = 112, tailRate = 0.45f, sinkRate = 8; double bite = 0, tipIn = 0;
   double tipAt(double p) const { return 106.6 * sin(49.75 * p / deployEnd * 0.0174533) - 32; }   // mm under the belly plane
   double tipBelow() const { return tipAt(lowest()); }
   bool carrying() const { return tailMm() > 0 && ((pushes(0) && tipAt(pod(0)) > tipIn) || (pushes(1) && tipAt(pod(1)) > tipIn)); }
@@ -218,7 +218,7 @@ static long TICKS = 0, EP_TICKS = 0, CMDS = 0, EPISODES = 0, NOMINAL = 0; static
 static long VIOL[13], VIOLN[13], CHECKS[13];   // VIOLN: violations inside nominal missions
 static uint32_t PLAIN = 0;   // longest limit of the pods step before milling, in the running step
 struct Stats { long launches = 0, impactLandings = 0, fallbackLandings = 0, autoByCmd = 0, autoByLanding = 0, anchored = 0, released = 0,
-               nomAnch = 0, nomRighted = 0, tailUp = 0, nomRel = 0, nomRelJam = 0, stallStops = 0, pairPauses = 0, holdsCapped = 0, faults[F_NFAULT] = {}, maxRun[4] = {};
+               nomAnch = 0, nomRighted = 0, tailUp = 0, nomRel = 0, nomRelJam = 0, stallStops = 0, pairPauses = 0, faults[F_NFAULT] = {}, maxRun[4] = {};
                long pushArmed = 0, pushMissed = 0, jsonStatus = 0, jsonLog = 0; float pushLongestMissed = 0;
                long manOutside = 0, manOutsideOver = 0; uint32_t manOutsideMax = 0; long knownPods = 0; uint32_t knownPodsMax = 0; long knownLow = 0, depthLimited = 0; } ST;
 

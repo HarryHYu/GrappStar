@@ -11,6 +11,7 @@ States: *idea* = text and sums. *Drawn* = the shape exists. *Printable* = a prin
 | Question | The paper that counts | State | What the student does |
 |---|---|---|---|
 | Does today's drill pull itself in? | [BITE_TEST](drill_bite/BITE_TEST.md), sums in [DRILL_BITE](drill_bite/DRILL_BITE.md), **predictions to sign first: [EXPECT](drill_bite/expect/EXPECT.md)** | needs no print | **test, first of all** (folder `1_NOW_the_first_three_days`) |
+| Which way of printing the one drill keeps its point whole? | [SLICES](drill_bite/print/SLICES.md), the check of two minutes: [PDF](drill_bite/print/PRINT_CHECK.pdf) | sliced, nothing printed | print `HAND_TEST_one_drill_PLA.3mf`, then look at it, before the drill test |
 | What does one drill hold where it stopped? | [PULL_IT_THERE](drill_bite/PULL_IT_THERE.md), the back side of the drill test | needs no print | **3 pulls, right after the drill test,** same garden visit |
 | The ground is dry and hard: does the test still count? | [DRY_GROUND](dry_ground/DRY_GROUND.md) | sums and published tables | water one spot two evenings before, then test. Dry ground alone never counts as a no |
 | Which shape holds best in the garden? | [GARDEN_PULL_TEST](anchor_tests/GARDEN_PULL_TEST.md), phone page [HOW_TO](anchor_tests/results/HOW_TO.md) | printable, 5 h (solid) | **print and test** (print now, test on the day your plan names, folder `2_AFTER_THE_DRILL_TEST`) |
@@ -21,6 +22,7 @@ States: *idea* = text and sums. *Drawn* = the shape exists. *Printable* = a prin
 | Can the program help the drills without a new part? | [THREE_TRICKS](drill_bite/tricks/THREE_TRICKS.md), sums in [DETAILS](drill_bite/tricks/DETAILS.md) | idea | nothing yet. Drill test first |
 | What would give the drills more push in the first 2 cm? | [MORE_PUSH](drill_bite/MORE_PUSH.md): every way in order, best one: leg out in front and 1 N on the rope | sums | [TABLE_CHECK](drill_bite/TABLE_CHECK.md), 15 minutes with the plastic dart |
 | How would the dart's program put the leg out in front first? | [LEG_OUT_PROGRAM](drill_bite/LEG_OUT_PROGRAM.md): order, currents, what if the leg finds no ground | written down, not coded | nothing |
+| In which order do rope and drills work, so that the dart never has to swing round in the soil? | [DRILL_ORDER](drill_bite/DRILL_ORDER.md): the student's idea, two lifts by the rope, the tilt sensor decides | idea | nothing yet. Drill test first |
 | What would make a yes in settled garden soil? | [WHAT_MAKES_A_YES](drill_bite/WHAT_MAKES_A_YES.md): point, weight, water, a hole first, a person | sums | nothing yet, first the flat line with 50 g |
 | Is a small hole under the points really worth so much? | [FIRST_HOLE](drill_bite/FIRST_HOLE.md): our own number attacked | sums | five pairs on page 3 of the drill sheet, second day |
 | Does a second, independent sum say the same about the drills? | [SECOND_CHANCE](drill_bite/second_chance/SECOND_CHANCE.md) | calculated, nothing tested | nothing now; write moist or dry and the days since rain beside the drill test |

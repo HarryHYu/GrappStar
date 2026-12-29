@@ -1,0 +1,121 @@
+soil,hardness_MPa,push_N,angle_deg,scale,thread_grips_mm_along_drill,stopped_by,torque_Nm
+dry loose sand,strength only,0.26,27,0.3,60,all in,0.0028
+dry loose sand,strength only,0.26,40,0.3,60,all in,0.0031
+dry loose sand,strength only,0.26,49.75,0.3,60,all in,0.0031
+dry loose sand,strength only,0.26,60,0.3,60,all in,0.0033
+dry loose sand,strength only,0.26,75,0.3,60,all in,0.0035
+dry loose sand,strength only,0.26,90,0.3,60,all in,0.0035
+dry loose sand,strength only,0.46,27,0.3,60,all in,0.0028
+dry loose sand,strength only,0.46,40,0.3,60,all in,0.0031
+dry loose sand,strength only,0.46,49.75,0.3,60,all in,0.0031
+dry loose sand,strength only,0.46,60,0.3,60,all in,0.0033
+dry loose sand,strength only,0.46,75,0.3,60,all in,0.0035
+dry loose sand,strength only,0.46,90,0.3,60,all in,0.0035
+dry firm sand,strength only,0.26,27,0.3,60,all in,0.0114
+dry firm sand,strength only,0.26,40,0.3,60,all in,0.0112
+dry firm sand,strength only,0.26,49.75,0.3,60,all in,0.0106
+dry firm sand,strength only,0.26,60,0.3,60,all in,0.0106
+dry firm sand,strength only,0.26,75,0.3,60,all in,0.011
+dry firm sand,strength only,0.26,90,0.3,60,all in,0.0107
+dry firm sand,strength only,0.46,27,0.3,60,all in,0.0114
+dry firm sand,strength only,0.46,40,0.3,60,all in,0.0112
+dry firm sand,strength only,0.46,49.75,0.3,60,all in,0.0106
+dry firm sand,strength only,0.46,60,0.3,60,all in,0.0106
+dry firm sand,strength only,0.46,75,0.3,60,all in,0.011
+dry firm sand,strength only,0.46,90,0.3,60,all in,0.0107
+damp sand,strength only,0.26,27,0.25,60,all in,0.0339
+damp sand,strength only,0.26,40,0.25,60,all in,0.0294
+damp sand,strength only,0.26,49.75,0.25,60,all in,0.0264
+damp sand,strength only,0.26,60,0.25,60,all in,0.0243
+damp sand,strength only,0.26,75,0.25,60,all in,0.0241
+damp sand,strength only,0.26,90,0.25,60,all in,0.0227
+damp sand,strength only,0.46,27,0.25,60,all in,0.0339
+damp sand,strength only,0.46,40,0.25,60,all in,0.0294
+damp sand,strength only,0.46,49.75,0.25,60,all in,0.0264
+damp sand,strength only,0.46,60,0.25,60,all in,0.0243
+damp sand,strength only,0.46,75,0.25,60,all in,0.0241
+damp sand,strength only,0.46,90,0.25,60,all in,0.0227
+dug bed,strength only,0.26,27,0.25,60,all in,0.026
+dug bed,strength only,0.26,40,0.25,60,all in,0.022
+dug bed,strength only,0.26,49.75,0.25,60,all in,0.0195
+dug bed,strength only,0.26,60,0.25,60,all in,0.0175
+dug bed,strength only,0.26,75,0.25,60,all in,0.0172
+dug bed,strength only,0.26,90,0.25,60,all in,0.0159
+dug bed,strength only,0.46,27,0.25,60,all in,0.026
+dug bed,strength only,0.46,40,0.25,60,all in,0.022
+dug bed,strength only,0.46,49.75,0.25,60,all in,0.0195
+dug bed,strength only,0.46,60,0.25,60,all in,0.0175
+dug bed,strength only,0.46,75,0.25,60,all in,0.0172
+dug bed,strength only,0.46,90,0.25,60,all in,0.0159
+dug bed,0.1,0.26,27,0.398,60,all in,0.0415
+dug bed,0.1,0.26,40,0.398,60,all in,0.0351
+dug bed,0.1,0.26,49.75,0.398,60,all in,0.031
+dug bed,0.1,0.26,60,0.398,60,all in,0.0279
+dug bed,0.1,0.26,75,0.398,60,all in,0.0274
+dug bed,0.1,0.26,90,0.398,60,all in,0.0254
+dug bed,0.1,0.46,27,0.398,60,all in,0.0415
+dug bed,0.1,0.46,40,0.398,60,all in,0.0351
+dug bed,0.1,0.46,49.75,0.398,60,all in,0.031
+dug bed,0.1,0.46,60,0.398,60,all in,0.0279
+dug bed,0.1,0.46,75,0.398,60,all in,0.0274
+dug bed,0.1,0.46,90,0.398,60,all in,0.0254
+dug bed,0.3,0.26,27,1.194,45,motor,0.0882
+dug bed,0.3,0.26,40,1.194,51,motor,0.089
+dug bed,0.3,0.26,49.75,1.194,57,motor,0.093
+dug bed,0.3,0.26,60,1.194,60,all in,0.0837
+dug bed,0.3,0.26,75,1.194,60,all in,0.0823
+dug bed,0.3,0.26,90,1.194,60,all in,0.0761
+dug bed,0.3,0.46,27,1.194,45,motor,0.0882
+dug bed,0.3,0.46,40,1.194,51,motor,0.089
+dug bed,0.3,0.46,49.75,1.194,57,motor,0.093
+dug bed,0.3,0.46,60,1.194,60,all in,0.0837
+dug bed,0.3,0.46,75,1.194,60,all in,0.0823
+dug bed,0.3,0.46,90,1.194,60,all in,0.0761
+settled moist loam,strength only,0.26,27,0.25,60,all in,0.0775
+settled moist loam,strength only,0.26,40,0.25,60,all in,0.0653
+settled moist loam,strength only,0.26,49.75,0.25,60,all in,0.0576
+settled moist loam,strength only,0.26,60,0.25,60,all in,0.0516
+settled moist loam,strength only,0.26,75,0.25,60,all in,0.0506
+settled moist loam,strength only,0.26,90,0.25,60,all in,0.0469
+settled moist loam,strength only,0.46,27,0.25,60,all in,0.0775
+settled moist loam,strength only,0.46,40,0.25,60,all in,0.0653
+settled moist loam,strength only,0.46,49.75,0.25,60,all in,0.0576
+settled moist loam,strength only,0.46,60,0.25,60,all in,0.0516
+settled moist loam,strength only,0.46,75,0.25,60,all in,0.0506
+settled moist loam,strength only,0.46,90,0.25,60,all in,0.0469
+settled moist loam,0.4,0.26,27,0.543,30,motor,0.0889
+settled moist loam,0.4,0.26,40,0.543,42,motor,0.0968
+settled moist loam,0.4,0.26,49.75,0.543,48,motor,0.0881
+settled moist loam,0.4,0.26,60,0.543,51,motor,0.0911
+settled moist loam,0.4,0.26,75,0.543,51,motor,0.0893
+settled moist loam,0.4,0.26,90,0.543,54,motor,0.0941
+settled moist loam,0.4,0.46,27,0.543,30,motor,0.0889
+settled moist loam,0.4,0.46,40,0.543,42,motor,0.0968
+settled moist loam,0.4,0.46,49.75,0.543,48,motor,0.0881
+settled moist loam,0.4,0.46,60,0.543,51,motor,0.0911
+settled moist loam,0.4,0.46,75,0.543,51,motor,0.0893
+settled moist loam,0.4,0.46,90,0.543,54,motor,0.0941
+settled moist loam,0.6,0.26,27,0.815,21,motor,0.0927
+settled moist loam,0.6,0.26,40,0.815,27,motor,0.0939
+settled moist loam,0.6,0.26,49.75,0.815,33,motor,0.0955
+settled moist loam,0.6,0.26,60,0.815,33,motor,0.0884
+settled moist loam,0.6,0.26,75,0.815,36,motor,0.097
+settled moist loam,0.6,0.26,90,0.815,36,motor,0.0903
+settled moist loam,0.6,0.46,27,0.815,21,motor,0.0927
+settled moist loam,0.6,0.46,40,0.815,27,motor,0.0939
+settled moist loam,0.6,0.46,49.75,0.815,33,motor,0.0955
+settled moist loam,0.6,0.46,60,0.815,33,motor,0.0884
+settled moist loam,0.6,0.46,75,0.815,36,motor,0.097
+settled moist loam,0.6,0.46,90,0.815,36,motor,0.0903
+settled moist loam,0.9,0.26,27,1.222,15,motor,0.1066
+settled moist loam,0.9,0.26,40,1.222,2,push,0.0037
+settled moist loam,0.9,0.26,49.75,1.222,2,push,0.0024
+settled moist loam,0.9,0.26,60,1.222,24,motor,0.1064
+settled moist loam,0.9,0.26,75,1.222,24,motor,0.1017
+settled moist loam,0.9,0.26,90,1.222,24,motor,0.0938
+settled moist loam,0.9,0.46,27,1.222,15,motor,0.1066
+settled moist loam,0.9,0.46,40,1.222,18,motor,0.0926
+settled moist loam,0.9,0.46,49.75,1.222,21,motor,0.0896
+settled moist loam,0.9,0.46,60,1.222,24,motor,0.1064
+settled moist loam,0.9,0.46,75,1.222,24,motor,0.1017
+settled moist loam,0.9,0.46,90,1.222,24,motor,0.0938

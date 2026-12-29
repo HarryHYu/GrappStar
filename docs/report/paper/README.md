@@ -4,6 +4,16 @@
 
 **Which one first? The cart.** The report (section 11) puts the wheel test before all pulls on anchors, because it decides if a light anchor can help at all. It is 28 pulls and two prints.
 
+| New, 29 December: where does an anchor help at all? A calculation from guesses | |
+|---|---|
+| [where_it_helps/one_picture](where_it_helps/one_picture/README.md) | 100 stuck rovers, seven ways out: the answer in one picture |
+| [where_it_helps/RESULT.md](where_it_helps/RESULT.md), [paper.pdf, second version](where_it_helps/note_2/paper.pdf) | the map, the sweet spot, three places where it is useless; four pages as a note. The [first version](where_it_helps/note/README.md) is kept and replaced; [what still has to be repaired](where_it_helps/note_2/REPAIRS.md) |
+| [where_it_helps/first_tests](where_it_helps/first_tests/FIRST_TESTS.md) | which test narrows the biggest gap: does a dug in rover drive back out by itself? A toy car gives a first hint in ten minutes |
+| [where_it_helps/why_back](where_it_helps/why_back/WHY_BACK.md) | why our two sets of numbers differ so much, what others measured, and our honest odds |
+| [alarm_study](alarm_study/README.md) | how early a simple slip alarm warns, on 12 events that others recorded |
+| [grains/scale](grains/scale/RESULT.md) | the dart on the Moon, on Mars and up to four times as long, simulated grain by grain; keeping the nose down is worth more than a longer drill |
+| [where_it_helps/rope_rule](where_it_helps/rope_rule/ROPE_RULE.md) | how high the rope may leave the rover: a third of the wheelbase |
+
 | The cart: how hard must you pull it out of dry sand, wheels locked and free? | |
 |---|---|
 | **CART_PAPER_PROTOCOL.md, .pdf** | two pages: has somebody done it, hypothesis, lot, number of pulls, error bar, what would make it worthless |

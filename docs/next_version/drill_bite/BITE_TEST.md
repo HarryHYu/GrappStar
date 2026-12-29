@@ -4,7 +4,7 @@
 
 **You need:** one drill, a kitchen scale, a thick piece of cardboard, a ruler, a phone, somebody to film. **Where? An adult shows a spot without cables or pipes, or use a bucket of garden soil. No cable plans yet: at 5 cm stop, that is enough and a yes.**
 
-**Want it steadier?** Pages 2 and 3 show a printed guide: a water bottle pushes for you.
+**Want it steadier?** A guide with a water bottle: `Drill_guide.pdf` in Print_these_next.zip, pages 2 and 3.
 
 ![Which way to turn, and how to push](img/bite.png)
 
@@ -14,7 +14,7 @@
 
 **3. Try it.** Point on the ground, drill leaning about 45 degrees. Push along the drill and turn slowly, always with the same push, **up to 40 turns**. Write how deep the point is after **10, 20 and 40 turns**, in mm along the drill. New spot for every try, 10 cm from the last one. For the lines "flat" hold the drill much lower, about 20 degrees to the ground, like the dart.
 
-**4. Order.** Ordinary ground first, while your fingers are fresh. Draw lots which line comes next, also for the wrong way, rest when your fingers get tired. **The bed (dug that day, one spade deep; no cable plans yet: a bucket) on another day,** but before you choose what to build next. **Film** every try from the side, with the ruler. Before you take the drill out: **`PULL_IT_THERE.pdf`**.
+**4. Order.** Ordinary ground first, while your fingers are fresh. Draw lots which line comes next, also for the wrong way, rest when your fingers get tired. **The bed (dug that day, one spade deep; no cable plans yet: a bucket) on another day,** but before you choose what to build next. **Film** every try from the side, with the ruler. Before you take the drill out: **`PULL_IT_THERE.pdf`** (Drill_test page 2).
 
 **YES** = past **2 cm** and still going. Go on to 40 turns all the same. **NO** = still under **1 cm** after 40 turns. Anything between: only write the mm. Circle the tries that are a yes. **NO counts only if the drill was also tried in moist or watered ground.** Both grounds dry: **Too dry to say. Water one spot (one can, two evenings before) and try again.**
 
@@ -31,12 +31,40 @@
 
 10, 20, 40 are the turns. "Ordinary" = not dug, no thick grass. Date ______ Dents ___ Broken? ___ **At 8 cm deep (no plans yet: 5): dry / moist / wet** (bed or bucket: **dry / moist / wet**). **Water: none / rain ____ days ago / I watered.**
 
+**It does something else, or you want to know what your numbers mean?** Page 2: What if.
+
+**Careful:** glasses on, garden glove on the other hand, the point is sharp, keep the other hand out of its way. 6 to 10 in the morning or after 4, hat, water. Never push harder than 1 kg. *Numbers: calculated. One garden is mostly all yes or all no. Sign `EXPECT.pdf` first (Drill_test page 3, First_week.zip).*
+
+<div class="pb"></div>
+
+# What if?
+
 **What it means.** 150 g is more than the dart has: about 25 g today, about 50 g at best, with its leg out (calculated).
 
-- **Mostly yes at 150 g:** the thread works. **A yes counts only if the right way got 1 cm deeper than the wrong way.** Compare after 40 turns: the **middle** of the 3 tries in line 1 with the middle of the 3 WRONG ones. Else your hand pushed it in, not the thread. (Dry sand: both go in.)
+- **Mostly yes at 150 g:** the thread works. **A yes counts only if the right way got 1 cm deeper than the wrong way.** Compare after 40 turns: the **middle** of the 3 tries in line 1 with the middle of the 3 WRONG ones.
 - **Bed, yes only at 300 g:** a gamble. **Only at 1 kg:** the push is missing. **No even at 1 kg:** wrong tip for this soil.
 
-**Careful:** glasses on, garden glove on the other hand, the point is sharp, keep the other hand out of its way. 6 to 10 in the morning or after 4, hat, water. Never push harder than 1 kg. Stone hit? Do that try again. *Numbers: calculated. One garden is mostly all yes or all no. Sign `EXPECT.pdf` first.*
+<div class="wi">
+
+| You see | For the machine | Try next | Write down |
+|---|---|---|---|
+| **Turns, does not go in** | The thread finds no grip. The dart pushes even less than you. | Dents right? Then 300 g, then 1 kg. Water one spot, two evenings before. | Push, mm at 10, 20, 40; soil dry or moist |
+| **Goes in, does not hold** | It would drag under the rover's pull. Depth or soil is the problem. | Turn past 40. Cord right at the ground. | kg, depth, tilted or came out |
+| **Wrong way goes as deep** | Your hand pushed it in, not the thread. | 3 more each way, lighter push. (Dry sand: both go in.) | Both middles |
+| **Point snaps or bends** | A thin printed point fails before the soil does. | Stop that line. The other drill, turned the other way. Keep the pieces. | mm from the point, turns, stone? Photo |
+| **Comes out with a core of soil** in the thread | The soil sticks. The motor would turn a clog. Not a failure. | Brush it off before the next try. | Photo beside the ruler |
+| **The scale jumps** | The soil breaks in steps, or a stone. | Pull slower. Read the film frame by frame. | The highest number, and "jumped" |
+| **Ground dry, hard crust** | A no says nothing about moist ground. | Water one spot (one can, two evenings before). | Days since rain |
+| **Ground wet, turns very easily** | A yes comes easier than usual, the hold is often small. | The same spots again on a drier day. | "wet", when it rained |
+| **Stone or root:** it stops dead or clicks | That try says nothing. | Do not force. New spot 10 cm away, same line. | "stone" or "root" |
+
+</div>
+
+**Printing the drill** (Print_these_next.zip, folder drill_for_the_hand_test, file HAND_TEST_one_drill_PLA; about an hour, a guess; nobody has printed it). The thin ring beside the drill only cools it: throw it away. No support.
+
+- **Before you go out:** the sheet Drill_print_check (folder sheets), two minutes. The older right_drill_and_arm file is the spare for the dart, not for this test.
+- **It comes loose** (loose threads of plastic): wash the plate with soap, print again.
+- **Point soft or bent, no time to print again?** A yes still counts, a no does not (a guess).
 
 <div class="pb"></div>
 

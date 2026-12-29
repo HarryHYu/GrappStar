@@ -1,5 +1,5 @@
 """How many pulls are needed to see a difference of 30 %?  python howmany.py   (a few seconds)
-Scatter: 8 pairs of road posts, pulled twice in the same prepared soil by others (measured, reports 343-1 and 405-1, the pairs stand in kedge/soil/stick.py).
+Scatter, assumed: 8 pairs of one timber and one steel road post at the same depth in the same prepared soil, not repeated pulls (report 405-1; the pairs stand in kedge/soil/stick.py).
 A garden may be better or worse, so the first ten pulls of your own replace this number."""
 import math, numpy as np
 from scipy import stats

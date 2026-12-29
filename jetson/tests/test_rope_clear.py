@@ -41,13 +41,6 @@ def answer(r, a):
     return f
 
 
-def wait_prompt(r, text, s=60):
-    t0 = time.time()
-    while not (r.m.prompt and text in r.m.prompt.text):
-        assert r.m.running() and time.time() - t0 < s, (r.m.step, r.m.error)
-        time.sleep(0.005)
-
-
 def test_yes_comes_before_each_pull(make):
     r = make(drill_s=20.0)
     r.policy[ROPE_Q] = answer(r, "Pull")

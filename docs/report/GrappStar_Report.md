@@ -1,38 +1,41 @@
-# GrappStar: a thrown anchor that screws itself into the ground
+# GrappStar: can a thrown anchor screw itself in and free a small rover?
 
-Engineering report. A design study of a small rover recovery system, before field tests. State of 24 December 2026.
-
-> **Read this first.** No complete system has been built. No shot has ever been fired. No drill of the dart has been in soil. So every number for distance, turning upright and holding force in this report comes from a calculation or a simulation. Section 10 lists the few things that were built and measured. Most of the drawings, sums and texts were made by an AI tool under the direction of one student (section 14). Where it says "we read" or "we calculated", the AI tool did the reading or the sum. This is a draft: two gaps marked [GAP] wait for the student's photos and own words.
-
-<!-- contents -->
+Engineering report. A design study of a small rover recovery system, before field tests. State of 29 December 2026.
 
 ## Summary
 
-**The answer today: most likely, build none of our machines.** For a rover of 3 kg we put all our guesses into one sum. In 58 of 100 imagined places no machine of ours is worth building, in 32 it is a scoop that a person lays out by hand before the crossing, and in 10 a small screw that is also set before. Nothing thrown is among them: neither the dart nor the scoop. These are guesses, not measured chances. An "imagined place" is one draw of all the guessed numbers at once. "Worth building" means that it would pass our own strict test marks: in about half of the 58 the scoop or the screw might still have held, by the same sum. By our sums good wheels help more than any of the machines (section 8).
+**The question.** A small rover whose wheels only spin: can it throw an anchor on a line and wind itself out? We drew one: a dart of 160 mm that should turn itself upright, screw two drills into the ground, and later unscrew them and come home.
 
-**What we wanted.** A stuck small rover should throw an anchor on a line and wind itself out. The anchor, a dart of 160 mm, should turn itself upright, screw two drills into the ground, and later unscrew itself and come home.
+**What is measured.** Nothing of ours. Nothing has been thrown, drilled or pulled. Two darts were printed in plastic and some electronics ran on a table (section 10). Every number here is calculated, simulated, or measured by others and marked so.
 
 **What we calculated.**
 
 | Question | The sums say | What speaks against it |
 |---|---|---|
 | How far does it fly? | 1.7, 3.5 and 4.8 m with 1, 2 and 3 springs | the springs were never weighed |
-| Does it turn upright? | on smooth ground, level or sloping by up to 15 degrees, in soil that lets the drills in: after 1409 or 1410 of 1410 simulated landings (one landing on a slope hangs on the last digits) | in the same simulation only 45 of 60 on bumps of 20 mm and 42 of 90 in furrows |
-| Do the drills get in? | In settled, moist garden soil the black dart gets past 2 cm in roughly 10 to 30 of 100 places by three sums, in lawns in 4 to 11, in dry ground hardly ever, and all the way in in 0 or 1. Nothing is tested. | nobody has tried one drill yet |
-| How hard in settled, moist garden soil? | **2 or 10 N** (newtons; 10 N is about the weight of a litre of water) at the depth the drills reach, by two sums (two separate calculations) [S52] | about 38 N, 20 to 60 N is likely, only if something presses them in all the way |
-| How hard in dry sand? | about 6 N, 3 to 14 N is likely, calculated, only if the drills get in | a plough of the same mass was **measured** at 75 N by others |
-| Does the rover stay on its wheels? | a 5 kg rover with our launcher on top would tip onto its nose at 27 N | the line would leave 55 cm above the ground |
-| Do our guesses fit pulls that others measured? | for our test sticks in dry sand yes | settled soil hardly tested, firm lawn and damp sand do not fit, the dart was not compared (section 7.5) |
+| Does it turn upright? | after 1409 or 1410 of 1410 simulated landings on smooth ground up to 15 degrees, in soil that lets the drills in | in the same simulation only 45 of 60 on bumps of 20 mm and 42 of 90 in furrows |
+| Do the drills get in? | settled garden soil, past 2 cm: from hardly ever to nearly always, by how hard the top 5 cm are; all the way in 0 to about 16 of 100 | nobody has tried one drill yet |
+| How hard does it hold in settled soil? | **2 or 10 N** (10 N: the weight of a litre of water) where the drills stop [S52] | about 38 N, 20 to 60 N is likely, only if something presses them in all the way; the stickiness of the soil is a guess |
+| How hard in dry sand? | about 6 N, 3 to 14 N is likely, only if the drills get in | a plough of the same mass was **measured** at 75 N by others, after being dragged in |
+| Does the rover stay on its wheels? | with our launcher on top, line at 55 cm, a 5 kg rover tips at 27 N | a lower line needs another launcher |
 
-**Where further runs of the AI tool found mistakes.** Our springs were counted too strong. Our holding force was an input, not a result. Our number for the pull that a stuck rover needs was too low by half, by our newer sums. Section 6 tells the rest, because it is the most useful part of the report.
+**What we found. Most likely, build none of our machines.** For a rover of 3 kg we put all our guesses into one sum. In 58 of 100 imagined places no machine of ours is worth building, in 32 it is a scoop that a person lays out by hand before the crossing, and in 10 a small screw that is also set before. Nothing thrown is among them. These are guesses, not measured chances (section 8). The idea is not new: a patent of 1986 already has it [R31]. As drawn, the present machine would weigh about 6 kg empty, about 6.6 kg with battery and dart, and its line leaves 55 cm above the ground: by our own sums it probably cannot free a small rover from sand. It is a test bench for the idea, not a rescue tool.
 
-**What it means.** As drawn, the present machine would weigh about 6 kg and pull from too high up. By our own sums it probably cannot free a small rover from sand. It is a test bench for the idea, not a rescue tool. A plain tent stake of 14 g, set by hand 23 cm deep, held 243 N in loam in a test by others [R28]. That is more than any anchor we have drawn.
+**What would prove us wrong.** A printed drill turned by hand that bites nearly every time in settled soil, or never in dug soil. A dug in cart of 5 kg that needs much less than 0.3 of its weight with turning wheels, or a small anchor that holds it after a throw far more often than 15 times in 100.
 
-**What comes first.** Not more design. One drill of the dart turned into the garden by hand, 20 minutes. The small screw the same way, and pulled, one hour. Printed sticks and a screw pulled out of the garden on two mornings. A stuck cart of 5 kg in dry sand on two more, then the scoop and ribs on the wheels. These tests decide which machine is worth building, or that none is. More than 200 guesses for them were written down before the first test.
+**What comes first.** Not more design. One drill of the dart turned into the garden by hand, 20 minutes, then pulls in the garden. A stuck cart of 5 kg in dry sand comes after that (section 11).
+
+@@pagebreak
+
+> **Read this first.** No complete system has been built. No shot has ever been fired. No drill of the dart has been in soil. So every number for distance, turning upright and holding force in this report comes from a calculation or a simulation. Section 10 lists the few things that were built and measured. Most of the drawings, sums and texts were made by an AI tool under the direction of one student (section 14). Where it says "we read" or "we calculated", the AI tool did the reading or the sum. This is a draft: two gaps marked [GAP] wait for the student's photos and own words.
+
+> **What changed on 29 December 2026.** A newer sum (the study where_it_helps) for rovers of 5 to 10 kg in dry sand says that a light anchor, which is not built, could get about 14 to 17 more of 100 out, after stopping early and backing out, and only with the wheels turning slowly and a line that leaves the rover low. For the machines that are drawn the answer stays no. The drill numbers now say what they rest on: how hard the first 5 cm are. All calculated from guesses, nothing tested.
+
+<!-- contents -->
 
 ## 1. What we wanted
 
-Wheels need the ground to push against. In loose sand or on a wet bank they only dig a hole. The Mars rover Opportunity was stuck in a small dune in 2005 for more than five weeks [R12]. Spirit drove into a hidden crater full of soft sand in 2009 and never got out [R13] [R14]. On Earth a driver walks out with a ground anchor and a winch line. A robot has nobody who can do that.
+Wheels need the ground to push against. In loose sand or on a wet bank they only dig a hole. The Mars rover Opportunity was stuck in a small dune in 2005 for more than five weeks [R12]. Spirit drove into a hidden crater full of soft sand in 2009 and never got out [R13] [R14]. On Earth a driver walks out with a ground anchor and a winch line. A robot often has nobody there to do that. All numbers in this report are for a rover of a few kilograms on Earth; none of them carries over to the Moon or Mars.
 
 The student's goals:
 
@@ -46,7 +49,7 @@ The student's goals:
 
 **Does anybody need it?** Too late, after most of the design was done, we read 25 public reports of robots that got stuck [S36]. Five were never recovered. But 9 were caught on hard things such as rails and pipes, 5 were in mud, and **only 3 in loose soil**. Those three weigh 40, 104 and 470 kg, too heavy for our anchor. Nobody in these reports asks for a thrown anchor. These are collections, not counts of how often things happen. Mars, the Moon, dunes and sand tests are left out of this list on purpose; they stand in another one [S34]. So it says: around us robots mostly get stuck on other ground than the loose sand that our anchor was drawn for, and there it holds least.
 
-**Not getting stuck is better.** A rover that compares the way its wheels turned with the way it really moved can stop in time. But it must be quick: by our sums a small rover in loose sand can no longer back out after a tenth of a turn of its wheels, or after several. Which of the two depends on how hard its motor pushes [S46]. A program that warns from the camera picture alone exists. It works in made-up clips [S48]. **On real recordings by others it was bad:** a big robot in snow and forest dug itself in. With the real pictures the warning came in time in 1 of 8 cases when the wheel speed was known, and in 0 of 8 with the webcam alone. Half of the dig-ins took under 2.6 seconds [S55]. So the speed of the wheels must be measured. A thrown anchor is a last resort, where nobody can walk.
+**Not getting stuck is better.** A rover that compares the turning of its wheels with the way it really moved can stop in time, but it must be quick [S46]. A warning from the camera alone was bad on real recordings by others: the warning came in time in 1 of 8 cases when the wheel speed was known, and in 0 of 8 with the webcam alone [S55]. So the speed of the wheels must be measured, and even then it is short: in 12 dig-ins from two public recordings, half of the way lost came 1.1 s before standstill in the middle, and the simplest wheel speed rule warned at least 1 s ahead in 5 of 12 (its setting chosen on 9 of them) [S63]. A thrown anchor is a last resort, where nobody can walk.
 
 ## 2. What others did
 
@@ -58,21 +61,21 @@ This section rests on web searches in English, not on a professional patent sear
 |---|---|---|
 | State | **built and measured** | drawn and calculated |
 | Anchor | plough, no motor, no battery | two drills, 4 small motors, battery, electronics |
-| Mass of launcher and winch | 543 g | about 6 kg |
+| Mass of launcher and winch | 543 g | about 6 kg empty (6.6 kg with battery and dart) |
 | Hold in dry sand | 75 N on average, 58 to 90 N (read off its figure 9) | about 6 N, 3 to 14 N |
 | How that number was made | five level pulls: dragged 60 cm to bury it, then the highest force in up to 60 cm more | calculated pull at which the dart **starts** to move |
 
-The two forces are not made in the same way. Still, in dry sand the plough is clearly better, simpler and proven.
+Still, in dry sand the plough is clearly better, simpler and proven.
 
-**Nearly every single idea is older.** A thrown rescue projectile with arms and a line: Germany 1923 [R20]. A rocket thrown anchor that rights itself, so that an armoured vehicle can winch itself out: 1974, expired [R25]. A launched anchor that turns upright and drills in, so that nobody has to walk there: a US application that was abandoned [R2]. Two drills, one inside the other, that turn against each other: 1965 [R8]. Hinged spikes that a pull drives deeper: 2022 [R17]. A root-like device that pushes itself into the soil and holds about 120 N upward: 2025 [R4]. Robots have also helped themselves without any anchor in the soil, by inching [R21], by walking on their wheels [R22], and with a line round a tree [R23].
+**Nearly every single idea is older, and so is the whole chain.** In a German patent filed in 1986 [R31], a vehicle that cannot climb a river bank throws an anchor on a rope across, legs stand it up, a powder or rocket charge drives a screw in and may turn it, and the winch pulls the vehicle up. Older parts: a thrown rescue projectile with arms and a line: Germany 1923 [R20]. A rocket thrown anchor that rights itself, so that an armoured vehicle can winch itself out: 1974, expired [R25]. A launched anchor that turns upright and drills in, so that nobody has to walk there: a US application that was abandoned [R2]. Two drills, one inside the other, that turn against each other: 1965 [R8]. Hinged spikes that a pull drives deeper: 2022 [R17]. A root-like device that pushes itself into the soil and holds about 120 N upward: 2025 [R4]. Robots have also helped themselves without any anchor in the soil, by inching [R21], by walking on their wheels [R22], and with a line round a tree [R23].
 
-What may be claimed today is narrow: *we combine a thrown, self righting, self drilling anchor with one that unscrews itself and is reeled home for reuse, in a small machine drawn for a home printer. As far as we know nobody has published this combination, but we searched in English only.* This is a claim about a design, not about a machine that works.
+What is left as different is small: *electric drills that turn against each other and can turn out again, so the anchor comes home, and a check of the hold before the pull. As far as we know nobody has published these together with a thrown anchor, but we searched in English only and found the 1986 patent late.* This is a claim about a design, not about a machine that works.
 
 **How does a small anchor compare at all?** Figure 1 shows forces that others measured, against the mass of the part in the ground.
 
 ![Figure 1. Force held against own mass. Filled: measured by others, in different soils and depths. Hollow: our designs, calculated, never tested. Grey lines: equal force for each kilogram. Table with all sources: docs/report/paper/anchors_table.csv.](fig/fig15_anchors.png "170 mm")
 
-It shows that weight alone does not make an anchor, and that a stake set by hand beats all our drawings. It does **not** show which shape is best: soil, depth and direction change from point to point. A stake needs somebody who pushes it in. That push is what a light thrown thing does not have.
+It shows that weight alone does not make an anchor, and that in loam a stake set by hand, loaded sideways, held more than our sums give any of our drawings [R28]. Soils, depths and pull directions differ from point to point, so this is a hint and not a comparison. It does **not** show which shape is best: soil, depth and direction change from point to point. A stake needs somebody who pushes it in. That push is what a light thrown thing does not have.
 
 ## 3. How it is drawn to work, step by step (none of it has run)
 
@@ -114,11 +117,10 @@ On 23 and 24 December several further runs of the AI tool were told to attack th
 |---|---|---|---|
 | Three springs store 18.1 J, the dart flies 5.8 m | **14.8 J and 4.8 m** | second sums from the start: our spring law did not fit the maker's own two limits [S38] | check an input against its source before the sum |
 | The dart holds 49 N in loam and 17 N in dry sand. Older papers and films may still say so | **38 N and 6 N**, with wide ranges, and only with the drills all the way in | 25 N and 7 N for each drill had been typed into the simulation as inputs. It gave them back [S30] | a simulation cannot find out what you tell it |
-| The drills go in | **open, mostly no in settled soil.** In settled, moist garden soil the black dart gets past 2 cm in roughly 10 to 30 of 100 places by three sums, in lawns in 4 to 11, in dry ground hardly ever, and all the way in in 0 or 1. Nothing is tested. (With the leg out in front and the rope loose. With a gentle steady pull on the rope two of the sums give a little more, but the winch cannot pull so gently.) First they said 0 and 50 | real garden soil, measured by others, is 2 to 5 times as hard as we had guessed [S32] [S33]. Then we used turning tests by others [S50] | the first 2 cm decide everything |
+| The drills go in | **open.** In settled, moist garden soil the black dart gets past 2 cm somewhere between hardly ever and nearly always by our sums; it depends on how hard the first 5 cm are. (With the surface half as hard as 5 cm down, as we guessed before, it is roughly 10 to 30 of 100 places by three sums, in lawns in 4 to 11, in dry ground hardly ever.) All the way in stays rare there, 0 to about 16 of 100. A blunt stick and a kitchen scale show which in five minutes: testkit/push_test. Nothing is tested. (With the leg out in front and the rope loose. With a gentle steady pull on the rope two of the sums give a little more, but the winch cannot pull so gently.) First they said 0 and 50 | real garden soil, measured by others, is 2 to 5 times as hard as we had guessed [S32] [S33]. Then we used turning tests by others [S50] | the first 2 cm decide everything |
 | It turns upright in all 170 runs | on slopes of 10 to 15 degrees only 414 of 880, with program 4.7 | a simulation with the dart's real program on slopes and rough ground [S35] | flat ground proves little |
 | The drills need 5.5 s | 9 to 15 s, a careful guess | the motor's speed was the one at 12 V, the dart has 7.4 V [S38] | |
 | A stuck 10 kg rover needs 56 N | **about 118 N with locked wheels,** about 30 N if they turn slowly | two separate runs of the AI tool found the same mistake: the old number came from one car pulled out with a jerk [S34] | the wheels matter more than the anchor |
-| Turning wheels save 40 % | withdrawn | the source says it for tracks and says that it does not hold for wheels | read the sentence after the one you like |
 | Our drills are tested against a plough, stop at 60 cm | both up to 120 cm, best pull of each | the rivals began to measure only after 60 cm [R1] [S39] | our rule had nearly decided the result |
 | The launcher's program passed all its tests | with one sticking contact 112 of 610 draws ended in a shot nobody had ordered. None in 2,440 after the repair | a second run of the AI tool wrote its own model of the machine [S40] | the same head wrote program and tests |
 | A light launcher with a scoop holds 55 N in dry sand | **about 30 N.** 55 N belongs to a bigger scoop that this launcher cannot throw | two sums for the small one give 25 and 38 N, and in some sands it does not dig in at all [S41] | compare the parts that belong together |
@@ -129,15 +131,7 @@ Reality found more. The student printed an earlier dart and found nine things th
 
 **Four referees, the same kind of tool, read this report too** [S42]. What only a test can answer stands in `docs/report/WHAT_THE_TESTS_MUST_ANSWER.md`.
 
-### What we got wrong and how we noticed
-
-Three mistakes, from the history of the repository. All three were found and changed on 24 December 2026.
-
-| What we had | How we noticed | What changed |
-|---|---|---|
-| A thrown scoop would free the rover in about half of the missions, 54 of 100 | a newer sum in 3D: the old table counted a scoop as standing on its nose even when it leaned over by 50 degrees | about 10 of 100 missions (9 to 13), by the new sum [S58] |
-| The drills get past 2 cm in settled soil in 0 of 100 places by one sum and 50 by the other | hardness of real garden soil and turning tests, both measured by others, then a third sum made apart | 10 to 30 of 100 places, by three sums [S32] [S33] [S50] |
-| STOP should stop every part of the machine | in pretend missions a STOP that overtook the dart's anchor command left the dart anchoring, in 5 of about 100 | the program now remembers the crossing and stops the dart too: 0 of 234 pretend missions. Nothing was tried on a real launcher or dart |
+**Two more, from 24 December.** A thrown scoop was to free the rover in about half of the missions (54 of 100); a newer sum in 3D says about 10 (9 to 13) [S58]. A STOP that overtook the dart's anchor command left the dart anchoring in about 5 of 100 pretend missions; after the repair in 0 of 234.
 
 ## 7. What we calculated
 
@@ -165,7 +159,7 @@ Program 4.7 compared its tilt with level ground. On a slope it did not see that 
 
 ### 7.3 Do the drills bite?
 
-This is the largest doubt. Only the weight of the dart pushes a drill, along the drill about 0.2 N, the weight of 20 g. With 1 N on the line it is 0.2 to 0.6 N, with 3 N 1.3 to 1.8 N. **But more than about 1 N at the start is not useful, because the dart then slides away.** On 24 December both sums were corrected with 17 measurements by others of how much turning helps [S50]. Now they say, for 90 seconds with 1 N, later 2 N, on the line:
+This is the largest doubt. Only the weight of the dart pushes a drill, along the drill about 0.2 N, the weight of 20 g. With 1 N on the line it is 0.2 to 0.6 N, with 3 N 1.3 to 1.8 N. **But more than about 1 N at the start is not useful, because the dart then slides away.** On 24 December both sums were corrected with 17 measurements by others of how much turning helps [S50]. Now they say, for 90 seconds with 1 N, later 2 N, on the line, **with the surface guessed half as hard as 5 cm down** (with other guesses the soil rows move a great deal, section 6):
 
 | Ground | First sum: past 2 cm | all the way in | Second sum: past 2 cm | all the way in |
 |---|---|---|---|---|
@@ -179,22 +173,13 @@ Nobody we found has measured a small turning screw in garden soil. **Read the ta
 
 ### 7.4 How hard does the dart hold?
 
-A drill that leans in the ground pushes a wedge of soil up and back. Its weight, its stickiness (cohesion) and its friction give the force. Then the whole dart is balanced: weight, belly, tail, both drills and the line, for 200 random soils of each kind [S30]. In garden soil nearly all of the hold is stickiness: with 28 degrees of friction our sum gives 4 N without any, 26 N with 3 kPa and 61 N with 8. The line is taken as rising by 6 degrees. At 28 degrees, with the rover 1 m away, the hold falls by only 6 %.
+A drill that leans in the ground pushes a wedge of soil up and back. Its weight, its stickiness (cohesion) and its friction give the force. Then the whole dart is balanced: weight, belly, tail, both drills and the line, for 200 random soils of each kind [S30]. In garden soil nearly all of the hold is stickiness: with 28 degrees of friction our sum gives 4 N without any, 26 N with 3 kPa and 61 N with 8. **We have not measured the stickiness of any soil**, so read 38 N as anywhere in that span. The line is taken as rising by 6 degrees. At 28 degrees, with the rover 1 m away, the hold falls by only 6 %.
 
 ![Figure 7. Calculated pull at which the dart starts to move, drills all the way in. At the depth the drills would reach by themselves, the middle hold in settled soil is only 2 or 10 N (section 7.3). The plough was measured by others (R1), as the highest force after 60 cm of dragging, so the two are not made in the same way.](fig/fig11_soil.png "168 mm")
 
 A second set of sums by the same kind of tool gave 35 N instead of 38 and 4.5 instead of 6 [S38]. That checks the sums, not the soil. Harder ground is not always better: by our sums the drills stop part of the way in there. In the simulated tow the dart may also slide 3 to 5 cm once, with a jerk, before it holds [S56].
 
-**Dry or wet?** All numbers above are for *moist* soil, about a day or two after rain. The same two sums for other days [S52]:
-
-| Settled garden soil | All the way in, N | Gets past 2 cm, of 100 | Holds where it stops, N |
-|---|---|---|---|
-| after long rain | 25 (16 to 35) | 17 / 40 | 2 / 9 |
-| **moist, as above** | **38 (26 to 51)** | **14 / 24** | **2 / 5** |
-| some dry days | 47 (25 to 73) | 10 / 20 | 2 / 4 |
-| dry summer (guessed) | 107 (62 to 169) | 2 / 10 | 2 / 2 |
-
-Wet soil lets the drills in and holds less, dry soil would hold more and does not let them in. So the weather does not save the dart. How the stickiness changes was measured by others on seven ploughed fields, for the first three rows. That the hardness goes with it, and the whole last row, are guesses. **A correction came out of it:** the "10 N" of the second sum hung on only 80 drawn soils. With 800 the middle is about 5 N (between 1 and 48 in 8 of 10 soils). Read every "2 or 10 N" in this report as 2 or 5.
+**Dry or wet?** All numbers above are for *moist* soil, about a day or two after rain. By the same two sums, wet soil lets the drills in and holds less, dry soil would hold more and does not let them in, so the weather does not save the dart [S52]. With 800 drawn soils and not 80, the second sum's "2 or 10 N" is 2 or 5: read it so everywhere in this report.
 
 ### 7.5 How our guesses compare with measured pulls of others
 
@@ -214,7 +199,7 @@ By our sums the shot does little: a wheel hops about 1 cm at most on level groun
 
 ## 8. How much pull does a stuck rover need, and what follows
 
-`need = weight x (drag + slope)`. The drag is the open number. One locked wheel, dragged through dry sand in a laboratory, needed 0.84 to 0.97 times its weight, **measured by others** [R26]. Rover wheels in two other laboratories needed less, 0.5 to 0.8 times [R29] [R30]. A wheel on a gear motor without power is such a locked wheel. For wheels that turn slowly while the winch pulls we use 0.3 times the weight. **That number is our judgement (0 to 0.8). Nobody we found has measured it on a rover that is dug in.**
+`need = weight x (drag + slope)`. The drag is the open number, and it is not a constant of the soil: it grows with the depth of the wheels and when the belly touches. One locked wheel, dragged through dry sand in a laboratory, needed 0.84 to 0.97 times its weight, **measured by others** [R26]. Rover wheels in two other laboratories needed less, 0.5 to 0.8 times [R29] [R30]. A wheel on a gear motor without power is such a locked wheel. For wheels that turn slowly while the winch pulls, here we used 0.3 times the weight (our judgement, 0 to 0.8). The newer study uses 0.43 for a rover of 5 or 10 kg sunk to the axles, and a simulation of sand grains says 0.8 to 0.9 there. **Nobody we found has measured it on a rover that is dug in.**
 
 | Pull in N, rover dug in to the axles, level dry sand | 2 kg | 10 kg |
 |---|---|---|
@@ -226,16 +211,18 @@ If the two other laboratories fit better, the low ends for locked wheels are 10 
 1. **Turn the wheels slowly, or it does not work.** With locked wheels every machine we have drawn fails in sand.
 2. **The present launcher probably cannot free a small rover from sand.** With its 6 kg on top, rovers of 3, 5 and 10 kg tip first, unless turning wheels need less than 0.25 of the weight. A better anchor does not change that.
 3. **The next machine must be light and pull low:** at most 0.8 kg for a rover of up to 5 kg, the line 12 cm above the sand or lower.
-4. **All of this hangs on the judged 0.3.** The sand test comes first.
+4. **All of this hangs on the judged 0.3.** With 0.43 the light scoop below still passes for 2 and 3 kg and fails for 5 kg; with 0.8 it passes for none. The sand test comes first.
 
-![Figure 9. What gets a small rover out of dry, loose sand, by our sums. Only the darkest field rests on a measurement, and that one by others. Dashed fields rest on the judged number for turning wheels.](fig/fig17_map.png "170 mm")
+![Figure 9. What gets a small rover out of dry, loose sand, by our sums, drawn with the older guess of 0.3 for turning wheels. Only the darkest field rests on a measurement, and that one by others. Dashed fields rest on the judged number for turning wheels.](fig/fig17_map.png "170 mm")
+
+**Pull low** [S62]. A newer study, calculated from three sets of guesses, asks how many of 100 stuck rovers of 5 to 10 kg a thrown anchor saves. With the line at 55 cm above the ground: 14, 8 and 7. With the line at 8 cm: 29, 27 and 28, but a line that low can end up under the sand. With wheels standing still during the pull the anchor saves only 4, 0 and 3, not the 18, 17 and 17 it saves with turning wheels. In all three sets the high line is much worse than the low one. That a high line tips a vehicle is old knowledge from tractors; the nearest paper on robots (2023) would not open. The same study found a mistake in its own tipping rule and two wrong headlines, and says what a strict reader would still attack.
 
 Two next machines are drawn, none is built.
 
 - **A light launcher** [S41] by our sums throws a scoop of 104 g for 3.0 m with one steel spring. It would weigh about 0.8 kg and pull 12 cm above the sand. The scoop should hold about 30 N by our sums, not 55, if it digs in. **Whether so light a blade digs in is open:** by our strictest sum it slides in 77 of 100 dry sands with an edge of 0.5 mm and in 10 with the new one of 0.32 mm. We count 15. On hard ground a simulated scoop also tips onto one edge. **Thrown it is worse:** the same simulation, now in sand, lets it hold after only 12 to 17 of 100 throws. Laid down by hand, by our sums the heavier one should hold in 10 to 100 of 100, we plan with 85. With 120 g of coins taped on the blade, 60 g on each side, and a hand on it until the cord is tight, the same sums give 71 to 100. What decides it: a sharp front edge, how firm the sand is, and whether it is laid straight. Of 100 missions with the launcher about 10 would work, not half as we first wrote. Ten drops of a small one come first [S58]. If it holds, by our sums it frees a rover of 2, 3 or 5 kg on the level only if turning wheels need less than 0.72, 0.53 or 0.35 of the weight, with half as much hold again in reserve. On a slope of 15 degrees it is not enough.
 - **A screw that the rover sets before it drives in** throws nothing and can only pull the rover back. The weak point is the depth: by our newest sums a rover of 3 kg gets it only 2 to 4 cm into settled soil [S50].
 
-**The likeliest answer is: none of them.** We put our guesses for a rover of 3 kg into one sum. In 58 of 100 imagined places no machine of ours is worth building, in 32 it is the scoop, always laid out by hand, and in 10 the screw [S51]. Until 24 December we counted half of the 32 for a thrown scoop. That was wrong [S58]. "Worth building" means that it would pass the marks of our test sheets. If one guess changes, "none" lies between 40 and 74. The 10 of the screw stand only with the higher of our two sums for the hold in soil. With the lower one the screw has 0 and "none" 63 [S61]. If the scoop holds 30 % less, only 17 of its 32 are left. One day earlier the screw was in front with 41, until measurements by others showed that turning helps it less than we had thought. A person with a rope is better.
+**The likeliest answer is: none of them.** In 58 of 100 imagined places no machine of ours is worth building, in 32 it is the scoop, always laid out by hand, and in 10 the screw [S51]. If one guess changes, "none" lies between 40 and 74 of 100 places. The 10 of the screw stand only with the higher of our two sums for the hold in soil; with the lower one the screw has 0 and "none" 63 [S61]. If the scoop holds 30 % less, only 17 of its 32 are left. A person with a rope is better.
 
 **Good wheels may make the anchor needless in sand.** By a sum that fits 18 measurements by others, a rover of 3 kg on ribbed wheels 15 cm high and 5 cm wide would need help in at most about 1 of 100 gentle crossings, on the narrow smooth wheels of our cart in about half of them (42 to 84) [S53]. A printed ring of ribs would bring the narrow wheel to about 8 (8 to 46). It must have many ribs: on a slope of 12 degrees a smooth wheel lost 84 % of its way, with 6 low ribs 75 %, with 24 ribs 34 %, **measured by others** [S59]. Over 15 degrees of loose sand no wheel here is safe.
 
@@ -270,6 +257,8 @@ The same tool wrote programs and tests. When the program was told the wrong numb
 | Dart board over WiFi, 40 s | 127 answers, 0 errors (bare board, older program). The board was very hot after 40 minutes, cause unknown | [S22] |
 | **Full size plastic print of dart v36** | parts tried for fit by the student, nine faults found | [S21] |
 | Full size plastic print of dart v37 | printed, not put together yet | [S3] |
+
+So two darts are printed in plastic: the parts of one were tried for fit, the other is not put together. Neither has flown or drilled.
 
 **The first real print taught more than all simulations before it.** The leg motor sat loose, small tabs broke off, there was no room for the wires. The next version answers each point. Nothing of the launcher is printed yet.
 
@@ -360,17 +349,7 @@ The full rules are in `docs/safety`: hazard analysis, risk form and one page car
 | Plastic | about 140 g with supports | about 5.1 kg | [S10] [S15] |
 | Shop price of all parts together | about A$956 used, no labour, no postage. Our own list, no open source | | [S29] |
 
-| Version | What was new | Why it was left |
-|---|---|---|
-| Dart v26 to v31, November | a kick leg planted a third drill | could not lie on its belly by itself, drills swept sideways through the soil |
-| Dart v32 to v34 | motors inside the drills, slim points, the righting leg | tips pointed forward, so the tow pulled the arms off their stops |
-| Dart v35 | arms turned round, like a tent peg | the shell of two halves carried the load |
-| Dart v36, December | one frame for all forces | printed for real, nine faults |
-| Launcher D50 | aims up and down | 202 printed pieces (197 different parts), 213 hours of printing |
-| Launcher D51 to D59, December | fixed rail, the motor's direction picks the job | important parts hung on bits of filament, gears bound |
-| Launcher D65, now, with small changes up to D69 | stronger plates after stress sums, room for every screw | too heavy, pulls too high (section 8) |
-
-![Figure A1. OLD dart versions, for history only. None of these is the present design.](fig/fig12_old_darts.jpg "150 mm")
+The older versions and why each was left stand in the project's log [S22].
 
 ## Appendix B. The models, and sums to do again
 
@@ -403,7 +382,7 @@ C = c z (1 + cot b cot(b + f)) (w + s)         stickiness on its base
 r = z (cot a + cot b)    s = z root(cot2 b + 2 cot a cot b)
 ```
 
-z depth 46 mm, w width 16 mm, a lean 50 degrees, d friction on the drill (0 to 0.67 f), b the slip angle that gives the smallest H, c stickiness 3 to 8 kPa, f friction angle 27 to 33 degrees, g soil weight. The drills stand 46 mm apart, and where one shared wedge is weaker than two, it counts. The nose then tips up before both drills reach H, because the line pulls 18 mm above the ground and the drills hold below it. That last step needs the program: `kedge/soil/dart_hold.py`. For c 5 kPa and f 28 degrees it gives 30 to 43 N for the whole dart. Checked against six forces that others worked out with the paper's method (Chi and Kushwaha 1989): the paper's way gives four of them within 1 %, one within 7 %, and misses one, a flat and deep blade, by 40 %. Our program differed from the paper in one point: it looked for b only up to b + f = 89 degrees. For a smooth drill that is up to a third too much, for the 200 random soils it changes nothing: 38.5 N stays 38.5 N (`kedge/soil/wedge_check.txt`).
+z depth 46 mm, w width 16 mm, a lean 50 degrees, d friction on the drill (0 to 0.67 f), b the slip angle that gives the smallest H, c stickiness 3 to 8 kPa, f friction angle 27 to 33 degrees, g soil weight. The drills stand 46 mm apart, and where one shared wedge is weaker than two, it counts. The nose then tips up before both drills reach H, because the line pulls 18 mm above the ground and the drills hold below it. That last step needs the program: `kedge/soil/dart_hold.py`. For c 5 kPa and f 28 degrees it gives 30 to 43 N for the whole dart. Checked against six forces that others worked out with the paper's method (Chi and Kushwaha 1989): the paper's way gives four of them within 1 %, one within 7 %, and misses one, a flat and deep blade, by 40 %.
 
 ### Do it again yourself
 
@@ -435,46 +414,7 @@ The numbers 0 to 11 are those of the test kit (`testkit`). "Model says" was fill
 | 10 | Whole cycle without a hand on it | full mission | 20 in a row | 23 of 23 in software |
 | 11 | Damage | look at every printed part | after 20 cycles | unknown |
 
-**Results (table 11.4 of the test kit)**
-
-| No. | Mean or count | Standard deviation | 95 % interval | Failures | Date, video |
-|---|---|---|---|---|---|
-| 0 | | | | | |
-| 1a | | | | | |
-| 1b | | | | | |
-| 1c | | | | | |
-| 1d | | | | | |
-| 1e | | | | | |
-| 1f | | | | | |
-| 1g | | | | | |
-| 1h | | | | | |
-| 2a | | | | | |
-| 2b | | | | | |
-| 2c | | | | | |
-| 3a | | | | | |
-| 3b | | | | | |
-| 3c | | | | | |
-| 4a | | | | | |
-| 4b | | | | | |
-| 5a | | | | | |
-| 5b | | | | | |
-| 6 | | | | | |
-| 7 | | | | | |
-| 8 | | | | | |
-| 9 | | | | | |
-| 10 | | | | | |
-| 11 | | | | | |
-
-**The soil, every time (table 11.5 of the test kit)**
-
-| No. | Day and spot | Soil name | Wet mass (g) | Dry mass (g) | Water (%) | Volume (mL) | Density (g/mL) | Simple strength | Weather |
-|---|---|---|---|---|---|---|---|---|---|
-| 1 | | | | | | | | | |
-| 2 | | | | | | | | | |
-| 3 | | | | | | | | | |
-| 4 | | | | | | | | | |
-
-Water in percent is the lost mass divided by the dry mass, times 100. For the simple strength, drop the same steel rod from the same height five times and measure how deep it goes. Without these columns nobody can repeat the test.
+Results and the soil of every pull are written into tables 11.4 and 11.5 of the test kit. For the soil: weigh it wet and dry, and drop the same steel rod from the same height five times. Without this nobody can repeat the test.
 
 ## Appendix D. Where the numbers come from
 
@@ -512,7 +452,6 @@ Paths start at the top of the project folder. S34, S50, S53 and S57 name every m
 | S45 | `docs/next_version/which_ground/SAND_DAY.md`, `docs/next_version/drill_bite/BITE_TEST.md` | the first two tests |
 | S46 | `POINT_OF_NO_RETURN.md` in `docs/next_version/who_gets_stuck/point_of_no_return` | after how many turns a rover cannot back out |
 | S47 | `docs/next_version/wheel_test/WHEEL_TEST.md` | the wheel test |
-| S48 | `jetson_smart/WEBCAM_ALONE.md` | early warning with the camera alone, simulated |
 | S49 | `docs/next_version/drill_bite/timeline/LIFE_OF_THE_HOLE.md`, `docs/next_version/drill_bite/tricks/THREE_TRICKS.md` | the drill hole second by second, tricks for the drills |
 | S50 | `docs/next_version/drill_bite/turning/TURNING.md` | how much turning helps, measured by others; the corrected depths |
 | S52 | `docs/next_version/drill_bite/hold_there/HOLD_THERE.md` | the hold at the depth really reached, beside a peg, the small screw and the scoop |
@@ -526,6 +465,8 @@ Paths start at the top of the project folder. S34, S50, S53 and S57 name every m
 | S59 | `docs/next_version/wheels_first/RIBS.md` | ribs for wheels |
 | S60 | `docs/next_version/anchor_tests/GARDEN_PULL_TEST.md` | the garden pulls |
 | S61 | `docs/next_version/anchor_tests/LOW_END.md` | our two sums for the hold in soil, and which decisions stand with both |
+| S62 | `docs/report/paper/where_it_helps/note/paper.pdf`, `REFEREE.md` in the same folder | pull low: line height and turning wheels |
+| S63 | `docs/report/paper/alarm_study/paper.pdf` | how early a slip alarm can warn, on public recordings |
 
 ## Appendix E. References
 
@@ -543,8 +484,9 @@ Paths start at the top of the project folder. S34, S50, S53 and S57 name every m
 - [R23] J. J. Page and others, The robustness of tether friction in non-idealized terrains, 2022. https://arxiv.org/pdf/2208.10646 (abstract and field test read)
 - [R25] W. A. Vinycomb, US patent 3,828,497, ground anchors, rocket thrown and self righting, 1974, expired. https://patents.google.com/patent/US3828497A/en (read in part)
 - [R26] D. Fujiwara and others, resistance of a locked wheel pulled through dry sand, ROBOMECH Journal 7, 38, 2020. https://link.springer.com/article/10.1186/s40648-020-00183-0 (the two numbers were read off its figures 15 to 17 on 23 December; the site is closed to programs, so a person should look again)
-- [R28] R. Jordan, how tent stakes hold in soil, web article, 2024, mean of 6 pulls. https://backpackinglight.com/how-do-tent-stakes-interact-with-soils-to-create-holding-power/ (closed to programs since, so a person should look again)
+- [R28] R. Jordan, how tent stakes hold in soil, web article, 2024, mean of 6 pulls. https://backpackinglight.com/how-do-tent-stakes-interact-with-soils-to-create-holding-power/ (read again on 29 Dec 2026: 243 and 108 N are the sideways, lever, loads; along the axis 54 and 37 N; depth not stated)
 - [R29] L. Ding and others, slip and skid of planetary rover wheels, IROS 2013, figure 5: 0.71 to 0.82, read off. https://vigir.missouri.edu/~gdesouza/Research/Conference_CDs/IEEE_IROS_2013/media/files/0376.pdf
 - [R30] Z. Jia and others, planetary rover with a faulty drive wheel, Aerospace 11, 838, 2024, section 2.3: 0.51 to 0.68. https://www.mdpi.com/2226-4310/11/10/838 (read on 24 December in the morning; closed to programs since)
+- [R31] F.-H. Kreft, anchoring device, German patent DE 36 17 566, filed 1986, granted 1990, expired. https://patents.google.com/patent/DE3617566A1/en (machine translation read on 29 December 2026)
 
 The AI tool opened all links between 22 and 24 December 2026; no person has gone through them yet. On 24 December the tool held every sentence that names one of them, and every source of S32, S34, S50, S53 and S57 that a program may open, against its source again: `docs/report/REFERENCES_CHECKED.md`. A name stands here only where we read it on the page or in the register of papers.

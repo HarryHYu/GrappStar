@@ -18,7 +18,7 @@
 | Anchor | Mass | Held | Pulled | N per 100 g | How it gets in | Comes out again by itself? |
 |---|---|---|---|---|---|---|
 | Long plastic screw, 58 cm ([test](https://rvdaily.com.au/?p=138246), [mass](https://getawayoutdoorsbalcatta.com.au/products/peg-blue-screw-large-2pk-ozten)) | 150 g by the shop. It sells two, and does not say if that is one or both | 150 kg on the scale | up | **about 980**, or double, if this size was tested. There is also one of 31 cm | turned in by hand | no, turned out |
-| Tent peg, thin tube, 23 cm ([2024](https://backpackinglight.com/how-do-tent-stakes-interact-with-soils-to-create-holding-power/)) | 14 g | 108 N, six pulls | level | **775** | pushed or hammered, "sandy soil" | no |
+| Tent peg, thin tube, 23 cm ([2024](https://backpackinglight.com/how-do-tent-stakes-interact-with-soils-to-create-holding-power/)) | 14 g (shop value) | 108 N sideways (lever); 37 N along its axis; six pulls | level, sideways | **775**, along the axis about 270 | not stated, "sandy soil" | no |
 | Plastic screw peg, 31 cm (same test, [mass](https://www.frankana.de/en/pp-screw-peg-long-610-123.html)) | 75 g with hook, half of a pack of two | 30 kg / 40 kg | 45 degrees / up | **about 390 / 520**, if this size was tested | drill | no, turned out |
 | Wide plastic screw peg, 40 cm (same test, [mass](https://groundgrabba.com.au/products/groundgrabba-lite)) | 170 g by the maker, whose page also says 250 g with packing or so | 40 kg / 135 kg | 45 degrees / up | **about 230 / 780**, if this one was tested and not the steel one | drill | no, turned out |
 

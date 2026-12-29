@@ -1,0 +1,30 @@
+true force by the sum, g: salt: plate 85, screw 40, peg 25;  rice: plate 55, screw 26, peg 16
+
+how much a single try of the plate jumps, one source at a time (spread / middle), in salt:
+  depth       32.6 %
+  fill        25.4 %
+  stop        20.2 %
+  direction   14.4 %
+  speed        6.7 %
+  count        3.3 %
+the three biggest: depth, fill, stop
+  trick for depth: 32.6 % -> 13.4 %
+  trick for fill: 25.4 % -> 12.1 %
+  trick for stop: 20.2 % -> 9.1 %
+
+share of simulated classes (6 groups, 3 tries) where the plate is top in at least 5 of 6 groups (in brackets: in all 6)
+  salt  as before                 93.9 %  (65.1 %)
+  salt  three tricks             100.0 %  (98.4 %)
+  salt  three tricks and water   100.0 %  (99.6 %)
+  rice  as before                 92.5 %  (60.9 %)
+  rice  three tricks             100.0 %  (97.2 %)
+  rice  three tricks and water   100.0 %  (99.5 %)
+
+if the real anchors differ less than our sum says (salt, three tricks and water):
+  plate only 1.8 x the screw:  99.9 %  (96.2 %)
+  plate only 1.5 x the screw:  97.8 %  (78.0 %)
+  plate only 1.3 x the screw:  82.5 %  (44.3 %)
+
+if hands are half as unsteady again (every spread x 1.5, after the tricks too):
+  as before                 69.8 %  (29.9 %)
+  three tricks and water    99.5 %  (89.2 %)

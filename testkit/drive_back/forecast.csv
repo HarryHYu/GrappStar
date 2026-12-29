@@ -1,0 +1,13 @@
+line,wheels,pull_share,result,spread,note
+low,turning,0.75,free,0.75 to 0.75,"SIMULATION, sand as a force law (no grains), 40 runs, tips in 0; LAUNCH car (2 kg, axles 22 cm, radius 4.6, hole 4.6 pressed)"
+low,taped,2.43,free,2.16 to 2.84,"SIMULATION, sand as a force law (no grains), 40 runs, tips in 2; LAUNCH car (2 kg, axles 22 cm, radius 4.6, hole 4.6 pressed)"
+low,driven,0.51,free,0.51 to 0.52,"SIMULATION, sand as a force law (no grains), 40 runs, tips in 0; LAUNCH car (2 kg, axles 22 cm, radius 4.6, hole 4.6 pressed)"
+low,fast,0.00,free,0.00 to 0.15,"SIMULATION, sand as a force law (no grains), 40 runs, tips in 0; LAUNCH car (2 kg, axles 22 cm, radius 4.6, hole 4.6 pressed)"
+middle,turning,0.75,free,0.75 to 0.78,"SIMULATION, sand as a force law (no grains), 40 runs, tips in 0; LAUNCH car (2 kg, axles 22 cm, radius 4.6, hole 4.6 pressed)"
+middle,taped,0.78,tips,0.77 to 0.79,"SIMULATION, sand as a force law (no grains), 40 runs, tips in 40; LAUNCH car (2 kg, axles 22 cm, radius 4.6, hole 4.6 pressed)"
+middle,driven,0.52,free,0.52 to 0.52,"SIMULATION, sand as a force law (no grains), 40 runs, tips in 0; LAUNCH car (2 kg, axles 22 cm, radius 4.6, hole 4.6 pressed)"
+middle,fast,0.00,free,0.00 to 0.12,"SIMULATION, sand as a force law (no grains), 40 runs, tips in 0; LAUNCH car (2 kg, axles 22 cm, radius 4.6, hole 4.6 pressed)"
+high,turning,0.31,tips,0.31 to 0.31,"SIMULATION, sand as a force law (no grains), 40 runs, tips in 40; LAUNCH car (2 kg, axles 22 cm, radius 4.6, hole 4.6 pressed)"
+high,taped,0.33,tips,0.32 to 0.33,"SIMULATION, sand as a force law (no grains), 40 runs, tips in 40; LAUNCH car (2 kg, axles 22 cm, radius 4.6, hole 4.6 pressed)"
+high,driven,0.34,tips,0.34 to 0.34,"SIMULATION, sand as a force law (no grains), 40 runs, tips in 40; LAUNCH car (2 kg, axles 22 cm, radius 4.6, hole 4.6 pressed)"
+high,fast,0.00,free,0.00 to 0.10,"SIMULATION, sand as a force law (no grains), 40 runs, tips in 0; LAUNCH car (2 kg, axles 22 cm, radius 4.6, hole 4.6 pressed)"

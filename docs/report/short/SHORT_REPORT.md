@@ -1,9 +1,11 @@
 # What gets a small stuck robot out of sand?
 
 <!-- DECIDE (any): the line under the title says nothing was tried. What was tried, on which day, in how many gardens and sandboxes? -->
-*A project about an anchor that a robot can throw, and about finding out where our own sums were wrong. December 2026. Two plastic darts were printed, the parts of one were tried for fit. Nothing has been tried in soil or sand yet. The pictures are made by a computer. An AI tool (Claude) made most drawings, the sums and this text. No expert has checked them.*
+*A project about an anchor that a robot can throw, and about finding out where our own sums were wrong. December 2026. Two darts were printed in plastic, the parts of one were tried for fit, the other was not put together, neither has flown or drilled. Nothing has been tried in soil or sand yet. The pictures are made by a computer. An AI tool (Claude) made most drawings, the sums and this text. No expert has checked them.*
 
-Sand is a trap for wheels. A car driver who is stuck gets out, hammers something into the ground, hooks a rope to it and winds the car free. A robot on Mars has nobody who can get out. In 2009 the Mars robot Spirit broke into soft sand and never left it. Its twin Opportunity needed more than five weeks to climb out of one small dune.
+> **What changed on 29 December 2026.** A newer sum (the study where_it_helps) for rovers of 5 to 10 kg in dry sand says that a light anchor, which is not built, could get about 14 to 17 more of 100 out, after stopping early and backing out, and only with the wheels turning slowly. For the machines that are drawn the answer stays no. The drill numbers now say what they rest on: how hard the first 5 cm are. All calculated from guesses, nothing tested.
+
+Sand is a trap for wheels. A car driver who is stuck gets out, hammers something into the ground, hooks a rope to it and winds the car free. A robot often has nobody there to do that. In 2009 the Mars robot Spirit broke into soft sand and never left it. Its twin Opportunity needed more than five weeks to climb out of one small dune.
 
 <!-- DECIDE (any): is today's answer still "probably not"? Which of your numbers speaks for it, which against it? -->
 So here is the question: **can a small robot carry its own anchor, throw it, and pull itself out?** Our answer today: **by our own sums, probably not.** Good wheels, stopping early and a person with a rope come first, and for a small rover the best machine may be none. We have not tested this yet. Here is how a project about an anchor came to argue against its own idea.
@@ -16,7 +18,7 @@ The anchor looks like a small torpedo, 16 centimetres long, about as long as a p
 
 ![The dart, folded as it flies. The ribbed screws along its sides are the drills. A computer picture.](pic_dart.jpg "right")
 
-All of it is made to come out of a hobby 3D printer. A first plastic dart was really printed, and its parts were tried for fit. It showed nine faults that no computer had seen: a motor sat loose, small tabs broke off, there was no room for the wires. The next version is printed too. The launcher is only a drawing.
+All of it is made to come out of a hobby 3D printer. A first plastic dart was really printed, and its parts were tried for fit. It showed nine faults that no computer had seen: a motor sat loose, small tabs broke off, there was no room for the wires. The next version is printed too and not put together. Neither has flown or drilled. The launcher is only a drawing.
 
 Is it a good idea? On paper it looked like one. Then we began to check, and our own sums took it apart, piece by piece.
 
@@ -47,10 +49,11 @@ Only the black marks are measured, by other people. The white ones are our guess
 <!-- DECIDE (cart): the chart shows guesses. Where do your cart numbers lie against them, and will you add them as marks of their own? -->
 ![Needed: our test cart of 5 kilograms, sunk to its axles in level dry sand. Black marks: measured by others. White marks: our own guesses and sums, never tested. The bars show how far each number may be off. The light scoop here is not the heavier one of the table below.](fig_short.png "full")
 
+- The idea is old: a [German patent of 1986](https://patents.google.com/patent/DE3617566A1/en) already has a thrown anchor that legs stand up, a screw driven in and a winch [R31].
 - In 2025 a university team working with NASA built a robot that throws a small plough [R1]. Dragged, not thrown, it held **75 N** on average (58 to 90) in dry sand. Our sums give our dart less.
-- A plain tent stake of 14 grams, set by hand, held **108 N** in sandy soil and 243 N in firmer garden soil (one article, means of 6 pulls [R28]). By our sums nothing we have drawn holds that much. But a person must push it in.
+- A plain tent stake of 14 grams (shop value), upright, took a sideways (lever) load of **108 N** in sandy soil and 243 N in loam, but only 37 and 54 N along its own axis (one article, means of 6 pulls, depth not stated [R28]). By our sums nothing we have drawn holds as much as the sideways load. But a person must push it in.
 - We put our guesses for sticks and screws beside 96 pulls that others measured. In dry sand and settled soil ours lie inside theirs; in lawn and damp sand they do not. Why: how well does soil stick to itself?
-- Others measured that a wheel which is locked and dragged through dry sand needs 0.84 to 0.97 of its weight as pull [R26]. Two others: 0.5 to 0.8 [R29, R30]. Sunk in, we guess as much or more.
+- Others measured that a wheel which is locked and dragged through dry sand needs 0.84 to 0.97 of its weight as pull [R26] (a second reading of ours: 0.78 to 1.07, not checked). Two others: 0.5 to 0.8 [R29, R30]. Sunk in, we guess as much or more.
 
 <!-- DECIDE (cart): you have now measured turned wheels on a dug-in cart, with a helper and not a motor. What does "May" become? -->
 The last number changed our view. By our sums a robot whose wheels are locked is very hard to free with anything we have drawn. If the wheels roll freely, it may need about two thirds as much, and if something turns them slowly while the rope pulls, less than half. **May**, because we found nobody who measured it on a robot that is dug in.
@@ -65,7 +68,7 @@ By everything we know today, in this order:
 3. **A person,** wherever a person can walk. 
 4. **Slowly turning wheels and a light pull together.** The pull: a scoop, a small shovel that should dig in. Laid straight by hand, by our sums it then digs in and holds in 10 to 100 of 100 sands; we plan with 85 (71 to 100 with 120 g of coins taped on the blade and a hand on it until the cord is tight). Thrown, by our sums, it holds only about 1 time in 7. When it digs in, it should hold about 30 N. Nobody has tested that yet.
 5. **A small screw, set before the crossing.** The robot sets it in firm ground, drives on, and should wind itself back if stuck. By our sums a robot of 3 kilograms gets it only 2 to 4 centimetres deep.
-6. **Not our present machine.** As drawn it would weigh about 6 kilograms, and its line would pull so high up that a small robot would tip over.
+6. **Not our present machine.** As drawn it would weigh about 6 kilograms empty, 6.6 with battery and dart, and its line would pull so high up that a small robot would tip over.
 
 **So the likeliest answer is: build none of them.** We put all our guesses for a robot of 3 kilograms into one sum. In 58 of 100 imagined places no machine of ours is worth building, in 32 it is the scoop, in 10 the screw (a "place" is one draw of all our guesses; "worth building": it would pass our test marks). Both must be set before it gets stuck. These are guesses: if the scoop holds 30 percent less, only 17 of its 32 are left. By the lower of our two sums for soil the screw has 0. For heavier robots it looks worse.
 
@@ -95,4 +98,4 @@ Our ranges, in kilograms: stick 1.5 to 11; cart locked 2.5 to 11.5, free 1.3 to 
 
 @@STUDENT What did the tests show, and what will I do next? (after January; with photos)
 
-*A student set the goals, decided, printed and built. An AI tool (Claude) made most drawings, sums and this text; the student must check it. Sources (R1 to R30) and nine more mistakes: long report.*
+*A student set the goals, decided, printed and built. An AI tool (Claude) made most drawings, sums and this text; the student must check it. Sources (R1 to R31) and nine more mistakes: long report.*

@@ -97,16 +97,38 @@ class DartLens:
     def load(cls, path: str) -> "DartLens":
         with open(path) as f:
             d = json.load(f)
-        return cls(d["K"], d.get("D"), tuple(d["size"]), d.get("model", "fisheye"),
+        lens = cls(d["K"], d.get("D"), tuple(d["size"]), d.get("model", "fisheye"),
                    source=f"calibration {os.path.basename(path)}", rms=d.get("rms"))
+        lens.check()
+        return lens
+
+    def check(self) -> None:
+        """ValueError when no real lens has these numbers (NaN from a calibration that went wrong, another picture size).
+        Such a lens turns every picture black or into a smear, and good ground gets NO GO."""
+        w, h = self.size
+        if not (np.isfinite(self.K).all() and np.isfinite(self.D).all()):
+            raise ValueError("it holds a value that is not a number")
+        if not (w > 0 and h > 0 and self.K[0, 0] > 0 and self.K[1, 1] > 0 and 0 < self.K[0, 2] < w and 0 < self.K[1, 2] < h):
+            raise ValueError("the focal length or the picture centre is impossible")
+        # up to 55 deg from the middle (the corner of the view the analysis uses) the picture must not fold back
+        if self.model == "fisheye" and np.any(np.diff(self._distort_theta(np.linspace(0, 0.96, 60))) <= 0):
+            raise ValueError("the bend of the lens is impossible")
+        if not 20 <= self.hfov_deg() <= 200:
+            raise ValueError(f"a view of {self.hfov_deg():.0f} degrees is impossible")
 
     @classmethod
     def from_settings(cls, calib_path: Optional[str] = None, hfov_deg: Optional[float] = None,
                       lens: Optional[str] = None, aspect=None,
                       size: Tuple[int, int] = DEFAULT_SIZE) -> "DartLens":
-        """The dart lens from settings: a calibration file when it exists, else lens + hfov_deg, else the default."""
+        """The dart lens from settings: a calibration file when it exists, else lens + hfov_deg, else the default.
+        A file that cannot be right counts as missing; .source then says why."""
         if calib_path and os.path.exists(calib_path):
-            return cls.load(calib_path)
+            try:
+                return cls.load(calib_path)
+            except (OSError, ValueError, KeyError, TypeError, AttributeError, ZeroDivisionError) as e:
+                guess = cls.from_settings(None, hfov_deg, lens, aspect, size)
+                guess.source += f"; {os.path.basename(calib_path)} IS NOT USED ({type(e).__name__}: {e}), calibrate again"
+                return guess
         if (lens or "fisheye") == "pinhole":
             return cls.pinhole(hfov_deg or CANON_HFOV_DEG, size, aspect=aspect)
         return cls.equidistant(hfov_deg or DEFAULT_HFOV_DEG, size, aspect or DEFAULT_ASPECT)

@@ -25,12 +25,21 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 LENS = os.path.normpath(os.path.join(HERE, "..", "..", "jetson", "calib", "intrinsics.json"))
 
 
+LENS_NOTE = ""                      # filled when the lens file cannot be used: windows show it, the terminal gets it once
+
+
 def camera(height, pitch, size):
+    global LENS_NOTE
     import json
     try:
-        d = json.load(open(LENS))
+        with open(LENS) as f:
+            d = json.load(f)
         c = CameraModel(d["fx"], d["fy"], d["cx"], d["cy"], height, pitch, dist=d.get("dist"), calib_size=tuple(d["calib_size"]))
-    except (OSError, KeyError, ValueError):
+        LENS_NOTE = ""
+    except (OSError, KeyError, ValueError, TypeError):
+        if not LENS_NOTE:
+            LENS_NOTE = "no lens calibration: standard lens numbers, distances are rough"
+            print("I find " + LENS_NOTE + " (file jetson/calib/intrinsics.json).", flush=True)
         c = CameraModel(861.1, 859.1, 641.3, 362.2, height, pitch, calib_size=(1280, 720))
     return c.for_size(*size)
 
@@ -149,6 +158,7 @@ def main(argv=None):
             spot_s = time.time() - c0
             out = panel(spot_picture(img, cam, S), [
                 (f"camera moves {m.v:+.2f} m/s, turns {np.degrees(m.yaw):+.0f} deg/s" if m.ok else f"camera motion: {m.why}", WHITE),
+                *([(LENS_NOTE, WHITE)] if LENS_NOTE else []),
                 (f"stuck? {100 * ans.p:.0f} %  {ans.state} {ans.kind}  {ans.why}", RED if ans.state == "stuck" else WHITE),
                 (S.text, GREEN if S.spot else YELLOW)], 190)
             folder.add(f"{t:08.1f}.jpg", out)

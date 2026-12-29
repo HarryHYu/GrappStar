@@ -28,7 +28,7 @@ The builder's parts: record real clips and compare (README section "Re-learn on 
 from __future__ import annotations
 
 import math
-from dataclasses import dataclass, field, replace
+from dataclasses import dataclass, replace
 from typing import Optional
 
 import cv2
@@ -143,7 +143,6 @@ class AnalogChain:
     def field(self, scene_lin: np.ndarray, ae: dict, landed: bool) -> np.ndarray:
         """One field: scene (linear float32 0..1, maybe exposure-averaged) -> camera output, float32 0..1 BGR."""
         c = self.cfg
-        rng = self.rng
         x = scene_lin * (c.light * ae["amp"])
         if c.shot_noise > 0 or c.read_noise > 0:
             # shot noise is set by the light actually collected (before the AGC gain)

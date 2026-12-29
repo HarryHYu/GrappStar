@@ -28,6 +28,22 @@ for h in HEIGHTS:
     for i in range(3): D[f"axle{100*h:.0f}_{i+1}"], D[f"axle{100*h:.0f}x2_{i+1}"], D[f"axlegood{100*h:.0f}_{i+1}"] = v[0][i], v[1][i], v[2][i]
 o.append("\n4. BOTH TOGETHER, set 3 (climbing, sloping line, hold falls, exit over the front axle): "); w, k = crowd(3, "climbing")
 for nm, q in (("sits 90, 55 N", dict(sits=.9)), ("sits 60, 55 N", {}), ("sits 60, 110 N", dict(hold=110.))): v = [saved(w, k, h=h, slope=True, loss=True, **q)[0] for h in HEIGHTS]; o.append(f"    {nm:16s}"+"".join(f"{x:6.1f}" for x in v)); D.update({f"both_{nm.split()[1].strip(',')}_{nm.split()[2]}_{100*h:.0f}": x for h, x in zip(HEIGHTS, v)})
+o.append("\n6. WEAK ANCHORS, line at 55 cm, sits 60. More saved by twice the strength | by the line at 8 cm; the same if turning wheels tip over the axle | and pulling back in place of forward: see 7")
+for H in (6, 8, 10, 12, 15, 20, 27.5, 55):
+    r = []
+    for ax in (False, True): b, t, l = ([x[0] for x in three(axle=ax, **q)] for q in (dict(h=.55, hold=H), dict(h=.55, hold=2.*H), dict(h=.08, hold=H))); r += [[y-x for x, y in zip(b, t)], [y-x for x, y in zip(b, l)]]
+    o.append(f"  {H:4g} N "+" | ".join(f"{show(v):>22s}" for v in r)+"   first: "+", ".join("line" if all(y > x for x, y in zip(*r[i:i+2])) else "strength" if all(y < x for x, y in zip(*r[i:i+2])) else "mixed" for i in (0, 2)))
+    for i in range(3): D[f"weak{H:g}_two_{i+1}"], D[f"weak{H:g}_line_{i+1}"] = r[0][i], r[1][i]
+o.append("\n7. Of 100 that need more than reversing: need more than two thirds of the tipping pull | more than all of it | the same two over the axle"); 
+for h in (.55, .18, .08):
+    v = [[x[1] for x in three(h=h, part=p, axle=a)] for a in (False, True) for p in (2/3, 1.)]; o.append(f"  {100*h:4.0f} cm "+" | ".join(f"{show(x):>22s}" for x in v))
+    for i in range(3): D[f"need{100*h:.0f}_{i+1}"], D[f"needall{100*h:.0f}_{i+1}"] = v[0][i], v[1][i]
+o.append("  Anchor behind the rover, sits 90, 55 N, line at 18 and 8 cm:")
+for h in (.18, .08): v = [x[0] for x in three(h=h, sits=.9, rear=True)]; o.append(f"  {100*h:4.0f} cm {show(v)}"); D.update({f"rear{100*h:.0f}_{i+1}": v[i] for i in range(3)})
+v = []
+for c in (1, 2, 3): crowd(c, n=100); v.append(good(pc(play(A[c][0], P, **M["today + alarm + back out"])))); D[f"todayalarm{c}"] = v[-1]
+o.append(f"  today's launcher with alarm and reversing, of 100 that cannot go on forward: {show(v)}"); t = lambda a: np.tan(np.radians(a))
+for kg in (5, 10, 20): f = kg*G*(np.sin(np.radians(17))-t(15)*np.cos(np.radians(17)))/(1-t(17)/t(35)); D[f"real{kg}"] = f; o.append(f"  the one real machine, if it had {kg} kg: a level hold of {f:.1f} N is enough for 17 in place of 15 degrees")
 P["alarm"] = 1/3; o.append("\n5. THE ALARM IS IN TIME IN 33 AND NOT 60 OF 100, sets 1 / 2 / 3"); B = {c: crowd(c) for c in (1, 2, 3)}; L = M["light launcher, cocked by hand"]; back = []
 for c in B: w = crowd(c)[0]; x = play(w, P, **L); back.append(100*(x[B1] | x[B2]).mean()); D[f"back33_{c}"] = back[-1]
 o.append(f"  alarm and driving back, of 100 that cannot go on forward: {show(back)}")

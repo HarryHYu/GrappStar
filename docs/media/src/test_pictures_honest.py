@@ -18,6 +18,6 @@ def test_the_line_is_there(f, words):
 
 
 def test_every_picture_and_film_is_in_the_readme():
-    t = read("docs/media/README.md"); names = [n for d in ("", "film") for n in os.listdir(os.path.join(ROOT, "docs/media", d)) if n.endswith((".mp4", ".webp", ".png") + ((".jpg",) if not d else ()))]
+    t = read("docs/media/README.md"); names = [n for d in ("", "film") if os.path.isdir(os.path.join(ROOT, "docs/media", d)) for n in os.listdir(os.path.join(ROOT, "docs/media", d)) if n.endswith((".mp4", ".webp", ".png") + ((".jpg",) if not d else ()))]
     assert not [n for n in names if n not in t]
     assert not [q for q in re.findall(r"^\*\*(\w+): what is calculated", t, re.M) if len(re.findall(rf"^\*\*{q}: what is calculated", t, re.M)) > 1], "told twice"

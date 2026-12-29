@@ -89,3 +89,5 @@ The free dart lifts its nose and slides up out of its holes. The screws could ca
 ## Files
 
 `scale_grains.py` the program (its head says how to run it), `cases.txt` all runs, `results.csv` all pulls with their settings, `shear.csv` the shear box, `exponents.txt` the powers and the runs behind each, `analyse.py` and `slice.py` tables and figures.
+
+**Why the free dart is weak, and what helps: [NOSE.md](NOSE.md).**

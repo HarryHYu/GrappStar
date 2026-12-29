@@ -372,6 +372,11 @@ def contest_teacher():
     y = flow(c, y, "'A rover can carry only 100 g of anchor. Where would you put the metal, and what would you want to know about the ground first?'", 9.5, after=6)
     y = flow(c, y, "Be honest with them", 11, True, after=3)
     y = flow(c, y, "Hands move a score by about 0.2. In our simulation the truly best of six wins only about half of the contests, and the winner is within a tenth of the best in about three of four. So a close result is a draw, and 'how sure are we?' is part of the lesson.", 9.5, after=6)
-    assert y > H / 2 - 40, y; c.showPage(); c.save()
+    y = flow(c, y, "The class table on a phone", 11, True, after=3)
+    y = flow(c, y, "After the pulls, each group opens results.html, types its group number, anchor, weight and ten pulls, and copies the text to you. Paste the texts into the second box for the class table and a chart to print; it needs no internet.", 9.5, after=10)
+    c.rect(M, y - 52, 330, 56); put(c, M + 8, y - 12, "OUR CLASS TABLE (cut out, one a group)", 10, True, 310)
+    put(c, M + 8, y - 27, "Open the file the teacher sent: results.html", 10, False, 310)
+    put(c, M + 8, y - 42, "In the project: testkit/classroom/results.html", 10, False, 310)
+    assert y - 52 > 40, y; c.showPage(); c.save()
 
 if __name__ == "__main__": table_sheet(); together(); card(); teacher(); lesson(); student(); contest(); contest_teacher(); start_here()

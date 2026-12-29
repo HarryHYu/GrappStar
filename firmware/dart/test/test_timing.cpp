@@ -43,6 +43,15 @@ static void run(uint32_t ms) { for (uint32_t t = 0; t < ms; t += 5) step(); }
 template <class F> static bool until(F f, uint32_t ms) { for (uint32_t t = 0; t < ms; t += 5) { if (f()) return true; step(); } return f(); }
 
 int main() {
+  // Settling after a righting move (here the leg fold): the dart slides on, shaking, and rolls onto its back. The tilt from before the
+  // slide is not where it lies now
+  { fresh(); K.kickPos = 500; leg = 500; run(500); K.startAuto(NOW);
+    CHECK(until([] { return K.seq == RT_SETTLE; }, 5000), "leg folded, settling");
+    IMU = [](float a[3]) { lying(a, 90, (NOW / 40) % 5 == 4 ? 1.0f : (NOW / 40) % 2 ? 1.6f : 0.5f); }; run(1200);
+    IMU = [](float a[3]) { lying(a, 175); }; run(1000);
+    CHECK(K.seq == RT_LEG_OUT, "on its back after the slide: righted first, not drilled into the air");
+    printf("     seq \"%s\"\n", seqName(K.seq)); }
+
   // STOP in flight ends the flight: a restart later must not say "restarted in flight"
   { fresh(); K.arm(true, false, NOW); run(100);
     IMU = [](float a[3]) { lying(a, 0, 8); }; run(40); IMU = [](float a[3]) { lying(a, 0, 0.2f); }; run(300);

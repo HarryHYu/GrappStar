@@ -214,7 +214,7 @@ struct Tuning {
   // any pause. The copper sits on the iron of the rotor (taken as 2 g, 0.9 J/K): 24 K in six tries, plus the lifts themselves. The two
   // masses are guesses, nobody opened a motor: after a NOT_UPRIGHT on its back feel the leg motor before the next try
   uint32_t legOverMs = 600, legStallMs = 3000, legOutMaxMs = 20000, rollStallMs = 1000, rollMaxMs = 10000;
-  uint32_t rightSettleMs = 600, rightSettleMaxMs = 4000; int rightTries = 6;
+  uint32_t rightSettleMs = 600, rightSettleMaxMs = 4000, stillMs = 300; int rightTries = 6;
   // anchoring in soil (dart-physics 7 Nov): the augers sweep sideways through soil, so the deploy worm stalls in soil
   // long before its end stop. A deploy stall before podsDownFrac of podsTravelMs is soil: the deploy pauses millOffMs while
   // the drills keep cutting, then pushes again (milling). Travel is motor time at full speed (loadedMs() says how much of
@@ -470,6 +470,7 @@ struct Kedge {
   bool video = true;                                   // video power (camera + VTX), see PIN_VIDEO_GPIO
   float battV = -1; bool videoLow = false; int batt = B_UNKNOWN; uint32_t lastRunT = 0; bool runSeen = false;   // battery at rest
   float upF = 1; int upN = 0; uint32_t upT = 0;        // orientation: filtered cosine of the tilt, still samples, last one
+  uint32_t shakeT = 0; bool shakeSeen = false;         // the last sample that was not still: the tilt is older than that
   bool upSeen = false;                                 // the attitude was known at least once since power-on: the sensor is there
   float gF[3] = {0, 0, 1};                             // filtered gravity direction (unit vector, chip axes) while still
   // v4.1 anchoring and release state
@@ -514,6 +515,7 @@ struct Kedge {
     float n = sqrtf(a[0] * a[0] + a[1] * a[1] + a[2] * a[2]) / 9.80665f;
     if (seq == DONE) motionCheck(n, now); else { moving = moveOn = false; g0ok = false; }
     int ax = tu.imuUpAxis < 0 ? -tu.imuUpAxis : tu.imuUpAxis;
+    if (!(n > 0.85f && n < 1.15f)) { shakeT = now; shakeSeen = true; }
     if (!(n > 0.85f && n < 1.15f) || ax < 1 || ax > 3) return;   // only while still (|a| near 1 g)
     float c = axisVal(a, tu.imuUpAxis) / (n * 9.80665f), u[3] = {a[0] / (n * 9.80665f), a[1] / (n * 9.80665f), a[2] / (n * 9.80665f)};
     if (upN == 0 || (int32_t)(now - upT) > 2000) { upF = c; upN = 0; for (int i = 0; i < 3; i++) gF[i] = u[i]; }
@@ -1256,7 +1258,8 @@ struct Kedge {
         break;
       case RT_SETTLE:      // still a moment, then read the tilt again (a fresh still reading, at most rightSettleMaxMs)
         if (t < tu.rightSettleMs) break;
-        if (!tiltKnown(now) && t < tu.rightSettleMaxMs) break;
+        // still shaking or sliding: the tilt is from before that, and the filter needs about 0.3 s after it
+        if ((!tiltKnown(now) || (shakeSeen && now - shakeT < tu.stillMs)) && t < tu.rightSettleMaxMs) break;
         assess(now);
         break;
       case D_DEPLOY: {  // pods swing down while the augers cut

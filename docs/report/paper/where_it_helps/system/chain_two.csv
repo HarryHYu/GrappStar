@@ -2,46 +2,63 @@ set,machine,test,out_all,out_by_anchor,stays_out,gives_up,would_tip,too_weak_or_
 1,today,none,0.8,0.8,0,0.0,64.4,16.1
 1,today + alarm + back out,none,30.0,0.9,0,0.0,42.9,13.9
 1,"light launcher, cocks itself",none,41.8,12.6,0,0.0,26.8,10.6
-1,"light launcher, cocks itself",5 N per kg,43.2,14.0,0,0.0,19.2,3.0
-1,"light launcher, cocks itself",hard,44.9,15.8,0,2.1,18.8,0.8
+1,"light launcher, cocks itself",5 N per kg,43.1,14.0,0,0.0,19.1,3.1
+1,"light launcher, cocks itself",hard,44.8,15.7,0,2.1,18.7,0.8
 1,"light launcher, cocked by hand",none,41.8,12.6,0,0.0,26.8,10.6
-1,"light launcher, cocked by hand",5 N per kg,43.2,14.0,0,0.0,19.2,3.0
-1,"light launcher, cocked by hand",hard,44.9,15.8,0,2.1,18.8,0.8
 1,"light launcher, blade as our scoop",none,33.0,3.8,0,0.0,30.2,22.2
-1,"light launcher, blade as our scoop",5 N per kg,33.3,4.1,0,0.0,17.3,10.9
-1,"light launcher, blade as our scoop",hard,34.7,5.6,0,8.5,17.2,2.0
+1,"light launcher, blade as our scoop",5 N per kg,33.2,4.0,0,0.0,17.6,10.9
+1,"light launcher, blade as our scoop",hard,34.6,5.5,0,8.5,17.5,2.1
 1,"arm, sets every 4 m",none,42.5,13.3,0,0.0,23.3,12.0
-1,"arm, sets every 4 m",5 N per kg,41.6,17.1,17.7,0.0,16.9,1.5
-1,"arm, sets every 4 m",hard,46.5,19.2,14.4,0.0,15.6,1.3
+1,"arm, sets every 4 m",5 N per kg,41.6,17.1,17.8,0.0,17.0,1.4
+1,"arm, sets every 4 m",hard,39.5,15.6,21.2,0.0,15.8,1.3
 1,"arm, camera chooses where",none,34.3,5.1,0,0.0,9.0,4.7
-1,"arm, camera chooses where",5 N per kg,34.0,6.6,6.9,0.0,6.5,0.6
-1,"arm, camera chooses where",hard,35.8,7.3,5.7,0.0,6.0,0.5
+1,"arm, camera chooses where",5 N per kg,34.0,6.6,6.9,0.0,6.6,0.6
+1,"arm, camera chooses where",hard,33.2,6.0,8.2,0.0,6.1,0.5
 1,"lever, sets every 4 m",none,42.7,13.5,0,0.0,23.3,11.8
-1,"lever, sets every 4 m",5 N per kg,41.7,17.2,17.7,0.0,16.9,1.4
-1,"lever, sets every 4 m",hard,46.9,19.6,13.3,0.0,16.4,1.2
+1,"lever, sets every 4 m",5 N per kg,41.7,17.2,17.8,0.0,17.0,1.3
+1,"lever, sets every 4 m",hard,40.9,16.4,19.1,0.0,16.5,1.3
 1,person lays it,none,51.4,22.3,0,0.0,27.5,7.7
-1,person lays it,5 N per kg,50.8,26.0,16.9,0.0,24.3,0.9
-1,person lays it,hard,57.3,29.0,10.5,0.0,24.3,0.8
+1,person lays it,5 N per kg,50.8,26.0,16.9,0.0,24.3,0.8
+1,person lays it,hard,50.8,25.6,16.9,0.0,24.3,0.8
 2,today,none,0.3,0.3,0,0.0,74.8,6.1
 2,today + alarm + back out,none,12.8,0.5,0,0.0,61.7,8.9
 2,"light launcher, cocks itself",none,24.8,12.5,0,0.0,38.1,11.1
-2,"light launcher, cocks itself",5 N per kg,26.4,14.1,0,0.0,27.0,3.2
-2,"light launcher, cocks itself",hard,27.2,14.9,0,2.4,26.3,0.8
+2,"light launcher, cocks itself",5 N per kg,26.5,14.1,0,0.0,27.0,3.2
+2,"light launcher, cocks itself",hard,27.3,15.0,0,2.4,26.3,0.8
 2,"light launcher, cocked by hand",none,24.8,12.5,0,0.0,38.1,11.1
-2,"light launcher, cocked by hand",5 N per kg,26.4,14.1,0,0.0,27.0,3.2
-2,"light launcher, cocked by hand",hard,27.2,14.9,0,2.4,26.3,0.8
 2,"light launcher, blade as our scoop",none,15.7,3.4,0,0.0,42.8,23.3
 2,"light launcher, blade as our scoop",5 N per kg,16.4,4.1,0,0.0,24.7,11.3
-2,"light launcher, blade as our scoop",hard,17.1,4.8,0,9.1,24.5,2.2
+2,"light launcher, blade as our scoop",hard,16.9,4.6,0,9.1,24.5,2.2
 2,"arm, sets every 4 m",none,27.2,14.9,0,0.0,31.2,14.6
-2,"arm, sets every 4 m",5 N per kg,30.1,20.0,18.1,0.0,22.8,1.9
-2,"arm, sets every 4 m",hard,32.8,21.3,17.6,0.0,21.0,1.6
+2,"arm, sets every 4 m",5 N per kg,30.1,20.0,18.2,0.0,22.8,1.9
+2,"arm, sets every 4 m",hard,27.8,18.0,22.6,0.0,20.9,1.6
 2,"arm, camera chooses where",none,18.1,5.8,0,0.0,12.1,5.6
-2,"arm, camera chooses where",5 N per kg,19.2,7.7,7.0,0.0,8.9,0.7
-2,"arm, camera chooses where",hard,20.3,8.3,6.8,0.0,8.2,0.6
+2,"arm, camera chooses where",5 N per kg,19.2,7.7,7.0,0.0,8.9,0.8
+2,"arm, camera chooses where",hard,18.3,7.0,8.7,0.0,8.2,0.7
 2,"lever, sets every 4 m",none,27.5,15.2,0,0.0,31.2,14.2
-2,"lever, sets every 4 m",5 N per kg,30.3,20.2,18.1,0.0,22.8,1.7
-2,"lever, sets every 4 m",hard,33.4,21.9,16.1,0.0,22.0,1.5
+2,"lever, sets every 4 m",5 N per kg,30.4,20.2,18.2,0.0,22.8,1.7
+2,"lever, sets every 4 m",hard,29.2,19.0,20.3,0.0,21.9,1.6
 2,person lays it,none,37.4,25.1,0,0.0,36.7,9.6
-2,person lays it,5 N per kg,40.1,29.9,17.7,0.0,32.4,1.1
-2,person lays it,hard,44.2,32.2,14.0,0.0,32.2,1.0
+2,person lays it,5 N per kg,40.2,30.0,17.7,0.0,32.4,1.1
+2,person lays it,hard,39.5,29.1,18.8,0.0,32.1,1.0
+2 with the push of set 1,today,none,0.1,0.1,0,0.0,78.4,2.7
+2 with the push of set 1,today + alarm + back out,none,4.2,0.2,0,0.0,72.6,5.1
+2 with the push of set 1,"light launcher, cocks itself",none,15.2,11.2,0,0.0,44.4,12.2
+2 with the push of set 1,"light launcher, cocks itself",5 N per kg,17.1,13.2,0,0.0,31.5,3.7
+2 with the push of set 1,"light launcher, cocks itself",hard,17.2,13.3,0,2.9,30.6,1.0
+2 with the push of set 1,"light launcher, cocked by hand",none,15.2,11.2,0,0.0,44.4,12.2
+2 with the push of set 1,"light launcher, blade as our scoop",none,6.8,2.9,0,0.0,49.9,23.5
+2 with the push of set 1,"light launcher, blade as our scoop",5 N per kg,7.6,3.6,0,0.0,28.6,11.6
+2 with the push of set 1,"light launcher, blade as our scoop",hard,7.8,3.8,0,9.4,28.3,2.3
+2 with the push of set 1,"arm, sets every 4 m",none,17.7,13.8,0,0.0,37.8,14.8
+2 with the push of set 1,"arm, sets every 4 m",5 N per kg,22.3,18.9,18.2,0.0,27.7,2.2
+2 with the push of set 1,"arm, sets every 4 m",hard,20.4,17.0,23.1,0.0,25.2,1.7
+2 with the push of set 1,"arm, camera chooses where",none,9.4,5.5,0,0.0,14.7,5.7
+2 with the push of set 1,"arm, camera chooses where",5 N per kg,11.2,7.4,6.9,0.0,10.8,0.8
+2 with the push of set 1,"arm, camera chooses where",hard,10.4,6.7,8.9,0.0,9.9,0.6
+2 with the push of set 1,"lever, sets every 4 m",none,18.3,14.3,0,0.0,37.8,14.2
+2 with the push of set 1,"lever, sets every 4 m",5 N per kg,22.7,19.3,18.2,0.0,27.7,1.8
+2 with the push of set 1,"lever, sets every 4 m",hard,21.4,18.0,21.0,0.0,26.4,1.6
+2 with the push of set 1,person lays it,none,27.4,23.4,0,0.0,44.5,10.2
+2 with the push of set 1,person lays it,5 N per kg,32.0,28.6,17.9,0.0,39.4,1.3
+2 with the push of set 1,person lays it,hard,31.1,27.6,19.7,0.0,38.7,1.0

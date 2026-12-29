@@ -53,22 +53,34 @@ CHAIN, SET 1: out in all | by the anchor | stays out | gives up. Test: none / 5 
   without any anchor, alarm and back out: 29; back out without alarm: 15
   today                                 1 |  0.8 |   0 |   0
   today + alarm + back out             30 |  0.9 |   0 |   0
-  light launcher, cocks itself         42 | 12.6 |   0 |   0   /    43 | 14.0 |   0 |   0   /    45 | 15.8 |   0 |   2
-  light launcher, cocked by hand       42 | 12.6 |   0 |   0   /    43 | 14.0 |   0 |   0   /    45 | 15.8 |   0 |   2
-  light launcher, blade as our scoop   33 |  3.8 |   0 |   0   /    33 |  4.1 |   0 |   0   /    35 |  5.6 |   0 |   8
-  arm, sets every 4 m                  42 | 13.3 |   0 |   0   /    42 | 17.1 |  18 |   0   /    46 | 19.2 |  14 |   0
-  arm, camera chooses where            34 |  5.1 |   0 |   0   /    34 |  6.6 |   7 |   0   /    36 |  7.3 |   6 |   0
-  lever, sets every 4 m                43 | 13.5 |   0 |   0   /    42 | 17.2 |  18 |   0   /    47 | 19.6 |  13 |   0
-  person lays it                       51 | 22.3 |   0 |   0   /    51 | 26.0 |  17 |   0   /    57 | 29.0 |  11 |   0
+  light launcher, cocks itself         42 | 12.6 |   0 |   0   /    43 | 14.0 |   0 |   0   /    45 | 15.7 |   0 |   2
+  light launcher, cocked by hand       42 | 12.6 |   0 |   0
+  light launcher, blade as our scoop   33 |  3.8 |   0 |   0   /    33 |  4.0 |   0 |   0   /    35 |  5.5 |   0 |   8
+  arm, sets every 4 m                  42 | 13.3 |   0 |   0   /    42 | 17.1 |  18 |   0   /    40 | 15.6 |  21 |   0
+  arm, camera chooses where            34 |  5.1 |   0 |   0   /    34 |  6.6 |   7 |   0   /    33 |  6.0 |   8 |   0
+  lever, sets every 4 m                43 | 13.5 |   0 |   0   /    42 | 17.2 |  18 |   0   /    41 | 16.4 |  19 |   0
+  person lays it                       51 | 22.3 |   0 |   0   /    51 | 26.0 |  17 |   0   /    51 | 25.6 |  17 |   0
 
 CHAIN, SET 2: out in all | by the anchor | stays out | gives up. Test: none / 5 N per kg / hard (1.5 times the need)
   without any anchor, alarm and back out: 12; back out without alarm: 6
   today                                 0 |  0.3 |   0 |   0
   today + alarm + back out             13 |  0.5 |   0 |   0
-  light launcher, cocks itself         25 | 12.5 |   0 |   0   /    26 | 14.1 |   0 |   0   /    27 | 14.9 |   0 |   2
-  light launcher, cocked by hand       25 | 12.5 |   0 |   0   /    26 | 14.1 |   0 |   0   /    27 | 14.9 |   0 |   2
-  light launcher, blade as our scoop   16 |  3.4 |   0 |   0   /    16 |  4.1 |   0 |   0   /    17 |  4.8 |   0 |   9
-  arm, sets every 4 m                  27 | 14.9 |   0 |   0   /    30 | 20.0 |  18 |   0   /    33 | 21.3 |  18 |   0
-  arm, camera chooses where            18 |  5.8 |   0 |   0   /    19 |  7.7 |   7 |   0   /    20 |  8.3 |   7 |   0
-  lever, sets every 4 m                28 | 15.2 |   0 |   0   /    30 | 20.2 |  18 |   0   /    33 | 21.9 |  16 |   0
-  person lays it                       37 | 25.1 |   0 |   0   /    40 | 29.9 |  18 |   0   /    44 | 32.2 |  14 |   0
+  light launcher, cocks itself         25 | 12.5 |   0 |   0   /    26 | 14.1 |   0 |   0   /    27 | 15.0 |   0 |   2
+  light launcher, cocked by hand       25 | 12.5 |   0 |   0
+  light launcher, blade as our scoop   16 |  3.4 |   0 |   0   /    16 |  4.1 |   0 |   0   /    17 |  4.6 |   0 |   9
+  arm, sets every 4 m                  27 | 14.9 |   0 |   0   /    30 | 20.0 |  18 |   0   /    28 | 18.0 |  23 |   0
+  arm, camera chooses where            18 |  5.8 |   0 |   0   /    19 |  7.7 |   7 |   0   /    18 |  7.0 |   9 |   0
+  lever, sets every 4 m                28 | 15.2 |   0 |   0   /    30 | 20.2 |  18 |   0   /    29 | 19.0 |  20 |   0
+  person lays it                       37 | 25.1 |   0 |   0   /    40 | 30.0 |  18 |   0   /    40 | 29.1 |  19 |   0
+
+CHAIN, SET 2 with the push of set 1: out in all | by the anchor | stays out | gives up. Test: none / 5 N per kg / hard (1.5 times the need)
+  without any anchor, alarm and back out: 4; back out without alarm: 2
+  today                                 0 |  0.1 |   0 |   0
+  today + alarm + back out              4 |  0.2 |   0 |   0
+  light launcher, cocks itself         15 | 11.2 |   0 |   0   /    17 | 13.2 |   0 |   0   /    17 | 13.3 |   0 |   3
+  light launcher, cocked by hand       15 | 11.2 |   0 |   0
+  light launcher, blade as our scoop    7 |  2.9 |   0 |   0   /     8 |  3.6 |   0 |   0   /     8 |  3.8 |   0 |   9
+  arm, sets every 4 m                  18 | 13.8 |   0 |   0   /    22 | 18.9 |  18 |   0   /    20 | 17.0 |  23 |   0
+  arm, camera chooses where             9 |  5.5 |   0 |   0   /    11 |  7.4 |   7 |   0   /    10 |  6.7 |   9 |   0
+  lever, sets every 4 m                18 | 14.3 |   0 |   0   /    23 | 19.3 |  18 |   0   /    21 | 18.0 |  21 |   0
+  person lays it                       27 | 23.4 |   0 |   0   /    32 | 28.6 |  18 |   0   /    31 | 27.6 |  20 |   0

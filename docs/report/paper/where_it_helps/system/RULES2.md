@@ -17,7 +17,7 @@ Dry sand, level, all four wheels dug in, belly free. Pull as a share of the weig
 
 How I read it (all G, guessed now):
 
-- **D = F** (drag), **T = F - X** (what the turning wheels push). In set 1 T was 0.09 to 0.35 and the same at all depths; here it is 0.35 to 0.53.
+- **D = F** (drag), **T = F - X** (what the turning wheels push). In set 1 T was 0.09 to 0.35 and the same at all depths; here it is 0.30 to 0.53, up and down with depth, probably noise of the simulation.
 - Between depths: straight line. Between weights: straight line in the logarithm of the weight. Missing points (5 kg at 60 mm, 30 kg at 30 and 60 mm) take the shape of the 10 kg rover between its ends. Under 10 kg to 5 kg, over 10 to 30 kg; nothing outside.
 - Below 30 mm: the line goes on to d = 0.3, never under 0. Over the axles: twice the value at d = 1.5, as in set 1.
 - Every rover is different: S and F each x (0.7 to 1.4, 90 of 100, one draw for both); T + a draw from -0.13 to 0.13 (the width T has in set 1).

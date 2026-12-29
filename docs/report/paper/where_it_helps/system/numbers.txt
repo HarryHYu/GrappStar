@@ -27,10 +27,10 @@ light launcher, cocks itself: out 43
     13.8  backs out because of the alarm
     14.0  anchor
      0.0  no anchor there
-    34.6  breaks or line jams
-    19.2  would tip over
+    34.7  breaks or line jams
+    19.1  would tip over
      0.0  gives up, no anchor passed the test
-     2.6  anchor does not sit
+     2.7  anchor does not sit
      0.4  pull too weak
 
 light launcher, cocked by hand: out 42
@@ -47,25 +47,25 @@ light launcher, cocked by hand: out 42
 light launcher, blade as our scoop: out 33
     15.3  backs out, also without the alarm
     13.8  backs out because of the alarm
-     4.1  anchor
+     4.0  anchor
      0.0  no anchor there
-    38.5  breaks or line jams
-    17.3  would tip over
+    38.3  breaks or line jams
+    17.6  would tip over
      0.0  gives up, no anchor passed the test
-    10.5  anchor does not sit
+    10.4  anchor does not sit
      0.5  pull too weak
 
 arm, sets every 4 m: out 42, stays out 18
-    17.7  stays out, safe
+    17.8  stays out, safe
     12.9  backs out, also without the alarm
     11.6  backs out because of the alarm
     17.1  anchor
      7.2  no anchor there
     15.0  breaks or line jams
-    16.9  would tip over
+    17.0  would tip over
      0.0  gives up, no anchor passed the test
      1.1  anchor does not sit
-     0.4  pull too weak
+     0.3  pull too weak
 
 arm, camera chooses where: out 34, stays out 7
      6.9  stays out, safe
@@ -74,27 +74,27 @@ arm, camera chooses where: out 34, stays out 7
      6.6  anchor
     46.1  no anchor there
      5.9  breaks or line jams
-     6.5  would tip over
+     6.6  would tip over
      0.0  gives up, no anchor passed the test
      0.4  anchor does not sit
-     0.2  pull too weak
+     0.1  pull too weak
 
 lever, sets every 4 m: out 42, stays out 18
-    17.7  stays out, safe
+    17.8  stays out, safe
     12.9  backs out, also without the alarm
     11.6  backs out because of the alarm
     17.2  anchor
      7.2  no anchor there
     15.0  breaks or line jams
-    16.9  would tip over
+    17.0  would tip over
      0.0  gives up, no anchor passed the test
      1.1  anchor does not sit
-     0.3  pull too weak
+     0.2  pull too weak
 
 person lays it: out 51, stays out 17
     16.9  stays out, safe
     13.1  backs out, also without the alarm
-    11.8  backs out because of the alarm
+    11.7  backs out because of the alarm
     26.0  anchor
      7.2  no anchor there
      0.0  breaks or line jams
@@ -104,11 +104,11 @@ person lays it: out 51, stays out 17
      0.3  pull too weak
 
 ALL WAYS, weight of the light set, winch 80 N. Out in all (by the anchor); + s = stays out. Columns: rope 3 / 9 cm over the deck / 55 cm over the ground
-  A   test     wheels turning   33 ( 4)  /   33 ( 4)  /   32 ( 3)
+  A   test     wheels turning   33 ( 4)  /   33 ( 4)  /   32 ( 2)
   A   test     wheels off       30 ( 0)  /   29 ( 0)  /   29 ( 0)
   A   no test  wheels turning   33 ( 4)  /   33 ( 4)  /   32 ( 3)
   A   no test  wheels off       29 ( 0)  /   29 ( 0)  /   29 ( 0)
-  B1  test     wheels turning   33 ( 4)  /   33 ( 4)  /   32 ( 3)
+  B1  test     wheels turning   33 ( 4)  /   33 ( 4)  /   32 ( 2)
   B1  test     wheels off       30 ( 0)  /   29 ( 0)  /   29 ( 0)
   B1  no test  wheels turning   33 ( 4)  /   33 ( 4)  /   32 ( 3)
   B1  no test  wheels off       29 ( 0)  /   29 ( 0)  /   29 ( 0)
@@ -116,8 +116,8 @@ ALL WAYS, weight of the light set, winch 80 N. Out in all (by the anchor); + s =
   B2  test     wheels off       31 ( 2)  /   30 ( 1)  /   29 ( 0)
   B2  no test  wheels turning   42 (13)  /   40 (11)  /   37 ( 8)
   B2  no test  wheels off       30 ( 1)  /   30 ( 0)  /   29 ( 0)
-  C   test     wheels turning   42 (17) +18  /   40 (15) +18  /   34 ( 9) +18
-  C   test     wheels off       26 ( 1) +18  /   25 ( 0) +18  /   25 ( 0) +18
+  C   test     wheels turning   42 (17) +18  /   39 (15) +18  /   34 (10) +18
+  C   test     wheels off       26 ( 1) +18  /   25 ( 0) +18  /   24 ( 0) +18
   C   no test  wheels turning   43 (13)  /   41 (12)  /   37 ( 8)
   C   no test  wheels off       30 ( 1)  /   29 ( 0)  /   29 ( 0)
   D   test     wheels turning   51 (26) +17  /   47 (23) +17  /   39 (14) +17

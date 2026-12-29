@@ -97,10 +97,17 @@ def load_network(path):
     spec = importlib.util.spec_from_file_location("ground_net", path)
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
-    if not callable(getattr(mod, "classify", None)):
+    if not callable(getattr(mod, "classify", None)) and not callable(getattr(mod, "classify_view", None)):
         raise ValueError(path + " has no classify(squares)")
 
+    px = getattr(mod, "PX", CELL_PX)                      # a judge may want to see the squares finer than the rules do
+    whole = getattr(mod, "classify_view", None)
+
     def with_net(view, inside, cell_widths):
+        fine = view
+        if view.shape[0] != ROWS * CELL_PX:
+            view = cv2.resize(view, (COLS * CELL_PX, ROWS * CELL_PX), interpolation=cv2.INTER_AREA)
+            inside = cv2.resize(inside, (COLS * CELL_PX, ROWS * CELL_PX), interpolation=cv2.INTER_NEAREST)
         rules = judge(view, inside, cell_widths)
         out = rules.copy()
         core = cv2.erode(inside, np.ones((5, 5), np.uint8)) > 0
@@ -110,7 +117,10 @@ def load_network(path):
         where = [(r, c) for r in range(ROWS) for c in range(COLS) if cell_widths[r] >= MIN_CELL_PIXELS
                  and (inside[r * CELL_PX:(r + 1) * CELL_PX, c * CELL_PX:(c + 1) * CELL_PX] > 0).mean() >= MIN_INSIDE]
         if where:
-            got = mod.classify([view[r * CELL_PX:(r + 1) * CELL_PX, c * CELL_PX:(c + 1) * CELL_PX].copy() for r, c in where])
+            if whole:
+                got = whole(fine, where)
+            else:
+                got = mod.classify([view[r * CELL_PX:(r + 1) * CELL_PX, c * CELL_PX:(c + 1) * CELL_PX].copy() for r, c in where])
             for (r, c), k in zip(where, got):
                 k = k if k in NAMES else UNKNOWN
                 sl = (slice(r * CELL_PX, (r + 1) * CELL_PX), slice(c * CELL_PX, (c + 1) * CELL_PX))
@@ -119,6 +129,7 @@ def load_network(path):
                     k = UNKNOWN
                 out[r, c] = k
         return out
+    with_net.px = px
     return with_net
 
 

@@ -97,6 +97,22 @@ The numbers of the judge were set on other photos than these:
   12 of those 51 were even red. Smooth wet sand looks like a hard floor to it.
 - These are squares from other people's photos, not from your webcam. Your five films will tell more.
 
+**A second judge (`--fine`)**, taught also on German off-road photos, counted on a set that taught neither judge
+(GOOSE-Ex: dark wet building-site earth, an excavator's and a robot's cameras):
+
+| squares, GOOSE-Ex | start judge | `--fine` |
+|---|---|---|
+| earth called soft (of 200) | 0 | 0 |
+| earth called red (of 200) | 84 | 34 |
+| grass called grass (of 88) | 0 | 64 |
+| stone or hard floor called soft (of 143) | 0 | 1 |
+
+It is **not** better at finding soft ground, and it is slower (11 pictures a second on the test computer, against 19;
+on the Jetson probably too slow). So it is not the start setting.
+
+**Dry sand, wet sand, a floor:** from one picture the judges cannot tell wet sand from a floor. Two pictures a hand
+apart might (the shine moves on wet ground): not built, there was nothing to test it with.
+
 **Drawn ground** (rules only, `--rules`): 1916 of 2075 squares right on 24 drawn gardens, but 9 of 29 earth-coloured
 stone squares were called soft. The learned judge does badly on drawings (it was taught photos).
 
@@ -122,9 +138,11 @@ seen from above goes in, a list of numbers comes out (0 do not know, 1 soft, 2 g
 |---|---|
 | `scanner.py` | camera, keys, recording |
 | `ground.py` | where the ground is in the picture (the perspective) |
-| `tiny_net.py`, `tiny_forest.yml.gz` | the small learned judge (a forest of decision trees, OpenCV only) |
+| `tiny_net.py`, `tiny_forest.npz`, `forest.py` | the small learned judge (a forest of decision trees; OpenCV 4 or 5) |
 | `train_tiny.py`, `real_test.py` | teaching it and counting on real photos |
 | `make_demo.py` | makes a ten second demo film from test photos (the film is not in here: its photographers are not named yet) |
+| `ground_net.py`, `ground_net.npz`, `ground_features.onnx`, `make_feature_model.py`, `train_ground.py` | the second judge (`--fine`) |
+| `squares.py`, `count_ground.py`, `fetch_sets.sh`, `SOURCES.md` | the labelled photo sets and the counting |
 | `judge.py` | colour and outline rules, the best spot |
 | `draw.py` | squares, circle, words |
 | `make_test_ground.py` | drawn test ground, counting |

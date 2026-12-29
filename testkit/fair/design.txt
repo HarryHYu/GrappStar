@@ -1,0 +1,20 @@
+CALCULATED grams (table salt, thread 34 mm over the salt):
+  A wide    60 mm wide, 20 mm deep, 48 squares:  19.2 g
+  B middle  40 mm wide, 30 mm deep, 48 squares:  36.5 g
+  C deep    30 mm wide, 40 mm deep, 48 squares:  56.1 g
+  D waist   60 mm wide, 45 mm deep, 48 squares:  84.9 g
+  H handle  15 mm wide, 20 mm deep, 12 squares:   4.8 g
+
+pulls: 12 for each of A to D, 6 with the handle alone = 54; two evenings
+
+chance that the rule names the stronger one (and the chance that it names the wrong one), 12 pulls each:
+  truly stronger by | hands as assumed | hands 1.5 x worse | hands 2 x worse
+   3.0 x            | 100 % (0.0 %) | 100 % (0.0 %) |  98 % (0.0 %)
+   1.5 x            |  78 % (0.0 %) |  38 % (0.0 %) |  20 % (0.0 %)
+   1.3 x            |  33 % (0.0 %) |  14 % (0.0 %) |   7 % (0.1 %)
+   1.2 x            |  15 % (0.0 %) |   6 % (0.1 %) |   4 % (0.1 %)
+   1.0 x            |   1 % (0.4 %) |   1 % (0.5 %) |   1 % (0.5 %)
+  (at 1.0 x both are wrong answers: that row is the chance to be fooled)
+C deep against A wide (same area): by the sum 2.9 x, seen with 1.5 x worse hands in 100 % of experiments
+D waist against C deep: by the sum 1.5 x, seen with 1.5 x worse hands in 59 % of experiments
+C deep against B middle: by the sum 1.5 x, seen with 1.5 x worse hands in 53 % of experiments

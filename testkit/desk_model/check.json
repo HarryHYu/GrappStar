@@ -9,8 +9,8 @@
     69.0,
     14.6
    ],
-   "grams_est": 32.7,
-   "overhang_mm2": 335.5
+   "grams_est": 32.6,
+   "overhang_mm2": 338.8
   },
   "letters": {
    "colour": "orange",
@@ -22,7 +22,7 @@
     3.4
    ],
    "grams_est": 1.0,
-   "overhang_mm2": 50.8
+   "overhang_mm2": 51.0
   },
   "aframe": {
    "colour": "blue",
@@ -30,11 +30,11 @@
    "bodies": 1,
    "size_mm": [
     50.0,
-    22.5,
+    26.3,
     69.2
    ],
-   "grams_est": 11.4,
-   "overhang_mm2": 194.6
+   "grams_est": 12.0,
+   "overhang_mm2": 63.9
   },
   "rail": {
    "colour": "grey",
@@ -45,8 +45,8 @@
     39.6,
     15.6
    ],
-   "grams_est": 13.4,
-   "overhang_mm2": 1305.4
+   "grams_est": 13.3,
+   "overhang_mm2": 588.1
   },
   "gears": {
    "colour": "blue",
@@ -55,10 +55,22 @@
    "size_mm": [
     59.7,
     48.7,
-    28.1
+    5.8
    ],
-   "grams_est": 3.8,
-   "overhang_mm2": 122.6
+   "grams_est": 3.3,
+   "overhang_mm2": 98.8
+  },
+  "pivot_pin": {
+   "colour": "blue",
+   "closed": true,
+   "bodies": 1,
+   "size_mm": [
+    8.0,
+    30.0,
+    5.9
+   ],
+   "grams_est": 0.7,
+   "overhang_mm2": 0.0
   },
   "motor": {
    "colour": "grey",
@@ -70,7 +82,7 @@
     9.3
    ],
    "grams_est": 2.7,
-   "overhang_mm2": 0.0
+   "overhang_mm2": 0.1
   },
   "dart_body": {
    "colour": "black",
@@ -82,7 +94,7 @@
     46.0
    ],
    "grams_est": 3.8,
-   "overhang_mm2": 170.6
+   "overhang_mm2": 172.4
   },
   "nose": {
    "colour": "orange",
@@ -102,7 +114,7 @@
    "bodies": 1,
    "size_mm": [
     3.9,
-    25.7,
+    22.8,
     3.2
    ],
    "grams_est": 0.2,
@@ -114,11 +126,11 @@
    "bodies": 1,
    "size_mm": [
     7.2,
-    6.8,
-    37.8
+    37.8,
+    4.8
    ],
-   "grams_est": 0.9,
-   "overhang_mm2": 96.9
+   "grams_est": 0.8,
+   "overhang_mm2": 1.1
   },
   "drill_right": {
    "colour": "orange",
@@ -126,11 +138,11 @@
    "bodies": 1,
    "size_mm": [
     7.2,
-    6.8,
-    37.8
+    37.8,
+    4.8
    ],
-   "grams_est": 0.9,
-   "overhang_mm2": 91.0
+   "grams_est": 0.8,
+   "overhang_mm2": 1.1
   },
   "leg": {
    "colour": "black",
@@ -145,21 +157,27 @@
    "overhang_mm2": 0.0
   }
  },
- "overlaps": {
-  "deck+aframe": 0.84,
-  "axle+drill_right": 0.66
- },
+ "overlaps": {},
  "clearance": {
   "drill_left swinging, overlap with the body mm3": 0.0,
   "drill_right swinging, overlap with the body mm3": 0.0,
   "leg swinging, overlap with the body mm3": 0.24
  },
  "centre_of_mass": [
-  1.6,
-  -3.4,
-  18.5
+  0.6,
+  -3.5,
+  18.6
  ],
- "stand_margin_mm": 27.4,
- "grams_total_est": 72.0,
- "part_count": 12
+ "stand_margin_mm": 27.5,
+ "grams_total_est": 72.4,
+ "part_count": 13,
+ "keyring": {
+  "closed": true,
+  "bodies": 1,
+  "size_mm": [
+   64.9,
+   22.2,
+   12.8
+  ]
+ }
 }

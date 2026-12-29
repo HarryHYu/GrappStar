@@ -56,7 +56,7 @@ if "views" in WHAT:
         sc = reset(); sc.cycles.samples = 16; assembled(); studio(sc, -7.05); camera(sc, (4, 0, 40), az, el, 560, 90, 800, 700, os.path.join(OUT, f"view_{n}.png"))
 if "exploded" in WHAT:
     a = math.radians(38); up = np.array([-math.sin(a), 0, math.cos(a)]); fw = np.array([math.cos(a), 0, math.sin(a)])
-    o = dict(deck=(0, 0, -30), letters=(0, -28, -44), aframe=(0, 0, 0), rail=up * 34, gears=(0, -48, 0), motor=(-18, -78, -4),
+    o = dict(deck=(0, 0, -30), letters=(0, -28, -44), aframe=(0, 0, 0), rail=up * 34, gears=(0, -48, 0), pivot_pin=(0, -96, 6), motor=(-18, -78, -4),
              dart_body=up * 78, nose=up * 78 + fw * 22, axle=up * 78 + np.array([0, -52, 0]), drill_left=up * 78 + np.array([0, -30, 0]), drill_right=up * 78 + np.array([0, 34, 0]) + up * 14, leg=up * 104)
     sc = reset(); assembled(o); studio(sc, -75); camera(sc, (-4, -14, 68), 34, 24, 860, 85, 1600, 1400, os.path.join(OUT, "exploded.png"))
 if "plates" in WHAT:
@@ -66,8 +66,11 @@ if "plates" in WHAT:
         v = np.array([(0, 0, -1.0), (256, 0, -1.0), (256, 256, -1.0), (0, 256, -1.0)], float); add("bed" + col, v, np.array([[0, 1, 2, 3]]), bedm, (bx, by, 0))
         x = y = row = 0.0
         for n, c in keys("print:"):
-            if c != col: continue
+            if c != col or n == "print:keyring": continue
             v, f = Z[f"{n}|{c}|v"], Z[f"{n}|{c}|f"]; w, d = v[:, 0].max() - v[:, 0].min(), v[:, 1].max() - v[:, 1].min()
             if x + w > 236: x, y, row = 0.0, y + row + 8, 0.0
             add(n, v, f, mats[c], (bx + 10 + x + w / 2, by + 10 + y + d / 2, 0)); x += w + 8; row = max(row, d)
     light((-200, -600, 700), 0.8e7, 350); light((700, 100, 500), 0.4e7, 350); camera(sc, (268, -40, 0), 0, 62, 1250, 70, 1600, 1300, os.path.join(OUT, "plates.png"))
+if "keyring" in WHAT:
+    sc = reset(); k = [k for k in Z.files if k.startswith("print:keyring") and k.endswith("|v")][0]
+    add("keyring", Z[k], Z[k[:-1] + "f"], material("orange", HEX["orange"])); studio(sc, -0.05); camera(sc, (0, 0, 5), 24, 38, 190, 85, 1200, 750, os.path.join(OUT, "keyring.png"))

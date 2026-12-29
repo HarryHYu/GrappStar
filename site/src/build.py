@@ -74,6 +74,7 @@ def wheel_page():
     if not os.path.exists(src): return
     t = open(src).read(); a = '</style></head><body>'; assert t.count(a) == 1
     t = t.replace(a, a + '\n<p><a href="rescue/index.html" style="display:inline-block;padding:10px 0;color:#111">Back to GrappStar</a></p>').replace('How to test your own rover, and all sources: WHEELS_IN_SAND.pdf.', 'How to test your own rover, and all sources: <a href="next.html#sheet-wheels-in-sand" style="color:#111">the paper</a>.').replace('The sheet WHEELS_IN_SAND.pdf has', 'The paper "Small wheels in dry sand" has')
+    t = t.replace('</style></head>', '</style>\n<meta name="description" content="Will a small rover get stuck in dry sand? A calculator from tests that others published.">\n<meta property="og:title" content="Small wheels in dry sand">\n<meta property="og:description" content="A calculator from tests that others published.">\n<meta property="og:image" content="media/press/grappstar-dart-holding.jpg">\n<meta name="twitter:card" content="summary_large_image">\n</head>')
     if not os.path.exists(to) or open(to).read() != t: open(to, 'w').write(t)
 wheel_page()
 bundle.write()
@@ -143,6 +144,12 @@ def quiet(html):
     return html.replace('</head>',f'<noscript><style>video[data-play],svg.draw:empty,body:not(.p-try) label.c,body:not(.p-try) .seg,.bench .open,.bench .told,.bench .pick,.again,.arrows,.stage,.pick.big,.cap .pick{{display:none!important}}[data-for][hidden]{{display:block!important}}</style></noscript>\n</head>')
 FRONT=[('machine','The machine'),('where','Where it could go'),('help','Help us')]
 SHORT=dict(machine='Machine',where='Where',help='Help')
+# The picture a shared link shows. Most services want a whole address: write it in facts.txt (site_url = https://.../) once the site is online.
+SHARE='media/press/grappstar-dart-holding.jpg'
+def share(name,tit,desc,up=''):
+    base=FACT.get('site_url','') or up
+    return (f'<meta property="og:type" content="website">\n<meta property="og:title" content="{tit}">\n<meta property="og:description" content="{desc}">\n'
+            f'<meta property="og:image" content="{base}{SHARE}">\n<meta property="og:image:alt" content="Computer picture: the dart holding in dark soil">\n<meta name="twitter:card" content="summary_large_image">')
 def front(name,meta,body,tit):
     """the four pages a stranger meets first: their own light frame, css/front.css and a few lines of script, nothing else"""
     nav=''.join(f'<a href="{n}.html" aria-label="{t}"{" aria-current=\'page\'" if n==name else ""}><span class="long">{t}</span><span class="short">{SHORT[n]}</span></a>' for n,t in FRONT)
@@ -156,6 +163,7 @@ def front(name,meta,body,tit):
 <meta name="description" content="{meta['desc']}">
 <meta name="theme-color" content="#0f0d0c">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
+{share(name,tit,meta['desc'])}
 <link rel="stylesheet" href="css/fonts.css">
 <link rel="stylesheet" href="css/front.css">
 </head>
@@ -233,6 +241,7 @@ def page(name):
 <meta name="description" content="{meta['desc']}">
 <meta name="theme-color" content="#141210">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
+{share(name,tit,meta['desc'])}
 <link rel="stylesheet" href="css/fonts.css">
 <link rel="stylesheet" href="css/edges.css">
 <link rel="stylesheet" href="css/site.css">

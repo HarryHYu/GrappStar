@@ -1,18 +1,19 @@
 look,all_6N,all_40N,all_75N,all_200N,all_1000N,drysand_5to15kg_6N,drysand_5to15kg_40N,drysand_5to15kg_75N,drysand_5to15kg_200N,drysand_5to15kg_1000N
-as written in INPUTS.md,3.3,14.0,18.8,22.0,19.9,0.7,12.9,25.0,29.4,8.0
-thrown as today: sits in 15 of 100,0.6,3.7,5.7,7.6,10.0,0.1,2.7,5.5,8.4,4.7
-sits always,3.8,16.2,21.6,25.0,22.1,0.7,15.6,29.5,34.4,8.6
-"rope 0.55 m up, as our launcher of today",1.1,3.5,4.5,5.6,5.0,0.7,4.2,4.5,4.0,1.1
-carries a third of its weight at most,2.9,10.7,15.6,17.6,15.0,0.7,12.9,23.0,19.0,1.5
-carries anything,3.3,16.4,23.3,32.8,42.3,0.7,12.9,25.0,36.5,42.6
+as written in INPUTS.md,3.4,14.8,20.1,23.8,22.1,0.7,13.0,26.2,32.1,8.9
+thrown as today: sits in 15 of 100,0.7,3.9,6.0,8.0,10.8,0.1,2.8,5.7,8.7,4.7
+sits always,3.9,17.2,23.1,27.2,24.6,0.7,15.7,30.9,37.5,9.7
+"rope 0.55 m up, as our launcher of today",1.1,3.6,4.7,5.9,5.3,0.7,4.4,4.8,4.2,1.2
+carries a third of its weight at most,3.0,11.3,16.6,18.9,16.6,0.7,13.0,24.1,20.6,1.6
+carries anything,3.4,17.4,25.1,35.8,47.0,0.7,13.0,26.2,40.2,47.1
+tipping never matters,3.6,16.9,23.5,28.4,27.5,0.7,13.1,28.2,39.8,11.7
 level ground,7.5,26.5,33.2,37.1,32.3,2.8,28.2,45.0,47.6,13.3
-15 degrees uphill,0.4,2.4,4.0,5.4,6.4,0.0,0.4,4.6,8.6,2.6
-wheels in 0.3 to 0.7 of the radius,3.7,11.4,13.8,14.4,12.2,1.3,13.3,18.6,18.9,5.0
-wheels in to the axles and deeper,2.3,12.8,18.0,22.4,22.5,0.1,9.6,22.6,29.7,8.8
-motors never dead,3.7,15.2,19.9,22.7,19.9,0.8,15.2,26.3,30.8,8.6
-motors always dead,1.1,7.4,11.9,16.7,20.0,0.0,3.0,12.9,21.5,6.8
-drag of turning wheels 1.5 times,2.6,12.3,16.9,20.5,20.1,0.4,10.4,21.3,26.2,7.3
-drag of turning wheels two thirds,3.8,14.4,18.7,21.0,18.1,0.8,15.8,26.1,27.8,7.4
-own push of the wheels half,4.3,17.5,22.7,25.9,23.2,1.0,17.0,29.7,32.6,8.8
-all needed pulls 1.5 times,1.8,8.5,11.6,13.9,13.5,0.2,7.3,15.3,18.7,5.0
-all needed pulls two thirds,5.5,21.3,27.2,30.5,25.3,1.3,22.4,37.0,39.3,10.4
+15 degrees uphill,0.7,4.4,7.2,9.8,11.9,0.0,0.8,7.7,15.7,4.5
+wheels in 0.3 to 0.7 of the radius,3.8,11.9,14.5,15.4,13.4,1.3,13.3,19.1,20.3,5.5
+wheels in to the axles and deeper,2.5,14.0,19.9,25.2,25.9,0.1,9.7,24.2,34.6,10.2
+motors never dead,3.8,16.0,21.1,24.3,21.7,0.8,15.4,27.8,33.9,9.5
+motors always dead,1.2,8.7,14.3,20.2,24.5,0.0,3.1,14.8,26.9,8.2
+drag of turning wheels 1.5 times,2.7,13.3,18.6,22.8,22.8,0.4,10.6,22.9,30.0,8.8
+drag of turning wheels two thirds,3.9,15.1,19.8,22.4,19.7,0.8,15.9,27.1,30.0,8.0
+own push of the wheels half,4.4,18.4,24.1,27.9,25.7,1.0,17.1,31.1,36.2,9.6
+all needed pulls 1.5 times,1.9,9.0,12.5,15.2,15.2,0.2,7.3,15.8,20.8,5.8
+all needed pulls two thirds,5.6,22.1,28.4,32.0,26.9,1.3,22.6,38.0,41.6,11.1

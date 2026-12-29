@@ -49,10 +49,14 @@ Small rovers need more for each kilogram: s1 x (5/M)^0.15 in all grounds (P: 1.6
 - **The size is the hold in the ground of the map row.** It is not the same piece of metal in all rows: a 250 g plough that holds 75 N in dry sand holds 20 to 26 N on the Moon (P).
 - True hold = size x exp(0.4 z) (P). **It sits at all** in 85 of 100 cases (P: laid by a person; thrown today 12 to 17 of 100). If not, 0.1 of the size.
 - The winch pulls at most 1.25 x the size.
-- The rope leaves low, 0.15 to 0.5 of the wheel base above the ground (G). It tips at (M + m) g (0.5 L cos b - 0.35 L sin b)/height; the pull may reach two thirds of that. Second look: rope 0.55 m up, as our launcher of today.
+- The rope leaves low, 0.15 to 0.5 of the wheel base above the ground (G). It tips at (M + m) g (0.5 L cos b + 0.35 L sin b)/height; the pull may reach two thirds of that. Second look: rope 0.55 m up, as our launcher of today.
 - **A rover carries at most half of its own weight.** More: this anchor is no help. Second look: a third, and no limit.
 - Free by rope if the smallest of hold, winch and tipping limit is at least N.
 
 ## The question
 
 Of 100 stuck rovers: how many does the anchor free (rope and slowly turning wheels, or rope only, whichever this case allows) that "wheels only" does not free? Map: weight across, ground up. At least 1000 stuck rovers in each of the 50 boxes, all five anchors and three ways on the same rovers.
+
+## Changed after the first run
+
+1. **Tipping on a slope: plus, not minus.** The first version said 0.5 L cos b - 0.35 L sin b. The writer of the second program saw that the rope tips the rover over its uphill wheels, so the slope holds it back. The project's own tipping sum says the same (`jetson_smart/smart_rover/pull.py`: 27 N on the level, 39 N at 20 degrees). It lifts the means by 0 to 2 of 100.

@@ -7,7 +7,7 @@ KG = (2, 3, 5, 7, 10, 15, 20, 30, 45, 60); SIZE = (6, 40, 75, 200, 1000)
 GROUND = {"dry sand": (9.81, (1.3, .5, 2.3), (.65, .3, 1.2), (.09, .35), 0), "moist sand": (9.81, (1., .5, 2.), (.5, .25, 1.), (.14, .30), 0),
           "garden soil": (9.81, (.9, .4, 1.8), (.55, .25, 1.1), (.15, .40), 0), "mud": (9.81, (1., .5, 2.), (.8, .4, 1.6), (.05, .25), 1), "Moon dust": (1.62, (1.3, .5, 2.3), (.65, .3, 1.2), (.09, .35), 0)}
 KIT = {6: (.4, .8), 40: (.8, 1.5), 75: (.8, 2.), 200: (1.5, 4.), 1000: (4., 10.)}
-BASE = dict(sits=.85, carry=.5, rope=None, dead=.15, spread=.4, need=1., slope=None, depth=(.3, 1.5), drag=1., push=1.)
+BASE = dict(sits=.85, carry=.5, rope=None, dead=.15, spread=.4, tipping=2/3, need=1., slope=None, depth=(.3, 1.5), drag=1., push=1.)
 
 
 def span(mid, z):
@@ -41,7 +41,7 @@ def pull(w, size):
     """same rovers, one anchor: (rope only frees, rope and turning wheels free, limit N, need N of the best way)"""
     q, kg, b = w["q"], w["kg"], w["b"]; lo, hi = KIT[size]; m = lo+(hi-lo)*w["um"]; W = (kg+m)*w["g"]; L = .3*(kg/5)**(1/3); c, s = np.cos(b), np.sin(b)
     hold = np.where(w["usit"] < q["sits"], size*np.exp(q["spread"]*w["zh"]), .1*size); h = w["uh"]*L if q["rope"] is None else q["rope"]
-    tip = np.maximum(W*(.5*L*c-.35*L*s)/h, 0)*2/3; F = np.minimum(np.minimum(hold, 1.25*size), tip)
+    tip = W*(.5*L*c+.35*L*s)/h*q["tipping"]; F = np.minimum(np.minimum(hold, 1.25*size), tip)
     F = np.where(m <= q["carry"]*kg, F, -1.); A = q["need"]*W*(w["S"]*c+s); B = np.where(w["dead"], A, np.minimum(A, q["need"]*W*(w["x"]*c+s))); return F >= A, F >= B, F, B
 
 
@@ -55,7 +55,7 @@ def box(kg, ground, n, seed, **o):
 def table(n, seed=1, **o): return [q for g in GROUND for kg in KG for q in box(kg, g, n, seed, **o)]
 def mean(t, k="only_because_of_anchor", **w): v = [q[k] for q in t if all(q[a] in (b if isinstance(b, tuple) else (b,)) for a, b in w.items())]; return float(np.mean(v))
 LOOKS = [("as written in INPUTS.md", {}), ("thrown as today: sits in 15 of 100", dict(sits=.15)), ("sits always", dict(sits=1.)), ("rope 0.55 m up, as our launcher of today", dict(rope=.55)), ("carries a third of its weight at most", dict(carry=1/3)), ("carries anything", dict(carry=1e9)),
-         ("level ground", dict(slope=0)), ("15 degrees uphill", dict(slope=15)), ("wheels in 0.3 to 0.7 of the radius", dict(depth=(.3, .7))), ("wheels in to the axles and deeper", dict(depth=(1., 1.5))), ("motors never dead", dict(dead=0.)), ("motors always dead", dict(dead=1.)),
+         ("tipping never matters", dict(tipping=1e9)), ("level ground", dict(slope=0)), ("15 degrees uphill", dict(slope=15)), ("wheels in 0.3 to 0.7 of the radius", dict(depth=(.3, .7))), ("wheels in to the axles and deeper", dict(depth=(1., 1.5))), ("motors never dead", dict(dead=0.)), ("motors always dead", dict(dead=1.)),
          ("drag of turning wheels 1.5 times", dict(drag=1.5)), ("drag of turning wheels two thirds", dict(drag=2/3)), ("own push of the wheels half", dict(push=.5)), ("all needed pulls 1.5 times", dict(need=1.5)), ("all needed pulls two thirds", dict(need=2/3))]
 if __name__ == "__main__":
     n = int(sys.argv[1]) if len(sys.argv) > 1 else 4000; t = table(n)

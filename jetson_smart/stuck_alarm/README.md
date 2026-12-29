@@ -1,10 +1,29 @@
 # Stuck alarm: know that the rover is digging itself in
 
-**Answer: watch one thing, the way that is lost (ground speed from the camera against wheel speed). "Half of the way is lost" is the best rule we found. On real dig-ins of a big robot it came in time in 13 of 18, about 0.8 s ahead. In the simulation it warns 94 % of the rovers that would get stuck, in the middle 3 wheel turns (9 to 10 s) before there is no way back. The price: it also calls often (real robot: 17 an hour while really slipping but getting through, 4.5 an hour for nothing).**
+**Answer: watch the way that is lost (camera ground speed against wheel speed). The project's warning (`smart_rover/early.py`) now also calls when half of the wheels' way is gone: on real dig-ins of a big robot 12 of 18 in place of 10, false alarms almost the same (0.55 in place of 0.51 in 10 minutes), but three times as many calls for slips that passed (116 in place of 38). On the 5 dig-ins never tuned on: 3, as before. In the simulation it hardly changes.**
 
-**A learned detector is not worth it.** At the same number of alarms it beats a 10-line rule by a few points at most, and on the real recordings it is as poor as the strict rule.
+**A learned detector is not worth it.** At the same number of alarms it beats a 10-line rule by a few points at most.
+
+**"Half of the way lost, alone" is not new:** [REAL_SLIP](../REAL_SLIP.md) had it already (15 of 18, 4.1 false alarms in 10 minutes). It catches the most and calls the most.
 
 **All of it is SIMULATED or taken from another robot. Nothing was measured on our rover.**
+
+## The project's warning, before and after
+
+| | Before | After |
+|---|---|---|
+| Real, wheel speed measured: in time, of 18 | 10 | **12** |
+| ... of the 5 never tuned on | 3 | 3 |
+| Real: false alarms in 10 minutes | 0.51 | 0.55 |
+| Real: calls for a slip that passed (583 minutes) | 38 | 116 |
+| Real, only the order known (webcam alone) | 9 | 9 |
+| Simulated, trained soils: warned before no return | 54 % | 56 % |
+| Simulated, other soils | 39 % | 41 % |
+| Simulated, other soils: nothing wrong and it called, per hour | 5 | 8 |
+
+With the motor current as a second witness (`amps_more=1.3`, off as set): one more dig-in on the part tuned on, three times the false alarms. Not worth it.
+
+**Why it stays far behind "half lost alone" in the simulation** (96 %): it compares with what is usual and waits until it has seen good driving. On ground that always slips it says nothing, on purpose.
 
 ## What to do when it calls
 
@@ -13,7 +32,7 @@
 | Simulated: of the rovers that would get stuck | Backing out frees | With the anchor after it |
 |---|---|---|
 | Nobody calls, a person sees it stand (1.5 s late) | 49 % (new soils 42 %) | 74 % (76 %) |
-| **Alarm "half of the way is lost"** | **78 % (55 %)** | **92 % (85 %)** |
+| **Alarm "half of the way is lost", alone** | **78 % (55 %)** | **92 % (85 %)** |
 | Stricter rule, fewer alarms | 57 % (48 %) | 81 % (81 %) |
 | Learned detector | 59 % (48 %) | 84 % (81 %) |
 
@@ -82,6 +101,7 @@ It needs numpy only, commands nothing, and never ran on a rover. `rule=False` ta
 
 ```bash
 python3 -m pytest -q tests          # 11 tests
+python3 present.py                  # the project's warning, before and after (results_present.json)
 python3 study.py                    # everything simulated again, about 2 minutes (figures need matplotlib)
 python3 ../tools/fetch_slip.py F && python3 real.py F      # the real recordings, 160 MB, needs OpenCV too
 ```

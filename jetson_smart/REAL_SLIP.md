@@ -10,6 +10,8 @@ State 24 December 2026. **Until today the warning had seen only made-up dig-ins.
 4. **Real dig-ins are fast:** half of them took under 2.6 seconds from the first slip to the stop.
 5. **Best next step: measure wheel speed and motor current.** Not a better camera program.
 
+**29 December: one addition to the warning.** With a measured wheel speed it now also warns when half of the wheels' way is gone, even right after a change of speed. Same drives: **12 of 18** in place of 10, false alarms 0.55 in place of 0.51 in 10 minutes, warnings for a real slip that passed 116 in place of 38. **On the 5 never tuned on: 3, as before.** The tables below are without it. More: [stuck_alarm](stuck_alarm/README.md).
+
 ## The data
 
 [FoMo](https://registry.opendata.aws/fomo-norlab/): a robot of about 1.6 m drives through a Canadian forest, a quarry and up to 1 m of snow. True path from satellites, wheel speed, motor current and camera. It really got stuck. Boxan et al. 2026, Norlab, Université Laval, [paper](https://arxiv.org/abs/2603.08433), CC BY 4.0. An open store made for programs.

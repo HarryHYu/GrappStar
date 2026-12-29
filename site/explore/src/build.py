@@ -3,6 +3,7 @@
 MODELS is the .npz of export.py, or a folder of .stl files (millimetres, z up), one per piece. OUTFOLDER: the folder of the config."""
 import os, sys, json, gzip, base64, html
 import numpy as np
+import meshoptimizer as mo
 from common import C, HERE, load, pieces
 
 CFG, src, meta, owner = load(sys.argv[1], sys.argv[2]); objs = meta["objects"]; extra = meta["extra"]; table = CFG["parts"]
@@ -15,7 +16,14 @@ for i, mat, tv, tf in pieces(src, meta, 1.35):
     groups.setdefault((owner[i], mat, j), []).append((tv, tf))
 
 lo = np.min([v.min(0) for g in groups.values() for v, _ in g], 0); hi = np.max([v.max(0) for g in groups.values() for v, _ in g], 0)
-mid, step = (lo + hi) / 2, float((hi - lo).max() / 65000)
+mid, step = (lo + hi) / 2, max(float((hi - lo).max() / 65000), 0.04)      # 0.04 mm: far below a screen dot
+# packed so that it compresses well: points and corners in the order they are used, stored as differences, low and high bytes apart
+shuffled = lambda a: a.astype(np.uint16).view(np.uint8).reshape(-1, 2).T.reshape(-1).copy()
+def packed_mesh(q, f):
+    f = f.reshape(-1).astype(np.uint32); order = np.zeros_like(f); mo.optimize_vertex_cache(order, f, vertex_count=len(q)); f = order
+    used = np.array(list(dict.fromkeys(f.tolist())), np.int64); new = np.empty(len(q), np.int64); new[used] = np.arange(len(used)); q, f = q[used].astype(np.int32), new[f]
+    d = np.diff(f, prepend=0)
+    return q, shuffled(np.diff(q, axis=0, prepend=0).T.reshape(-1) & 0xffff), shuffled(np.where(d >= 0, 2 * d, -2 * d - 1) & 0xffff)
 blob, meshes, tris = bytearray(), [], 0
 def put(a):
     while len(blob) % 4: blob.append(0)
@@ -28,7 +36,8 @@ for (p, mat, j), pieces in sorted(groups.items()):
         global tris, V, F, n
         if not V: return
         v = np.vstack(V); f = np.vstack(F); q = np.round((v - mid) / step).astype(np.int16); tris += len(f)
-        meshes.append([index[p], mat, j, put(q), len(q), put(f.astype(np.uint16)), len(f) * 3])
+        q, pos, idx = packed_mesh(q, f)
+        meshes.append([index[p], mat, j, put(pos), len(q), put(idx), len(f) * 3])
         V, F, n = [], [], 0
     for v, f in pieces:
         if len(v) > 65535: sys.exit("piece too big")
@@ -43,7 +52,7 @@ for p in order:
         if a in r: d[b] = r[a]
     out_parts.append(d)
 used = {m[1] for m in meshes}
-head = dict(mid=mid.round(4).tolist(), step=step, config={k: v for k, v in CFG.items() if k != "parts"}, parts=out_parts, meshes=meshes, mats={k: C[k] for k in used}, **{k: extra[k] for k in ("piv", "stroke", "R") if k in extra})
+head = dict(enc=1, mid=mid.round(4).tolist(), step=step, config={k: v for k, v in CFG.items() if k != "parts"}, parts=out_parts, meshes=meshes, mats={k: C[k] for k in used}, **{k: extra[k] for k in ("piv", "stroke", "R") if k in extra})
 packed = gzip.compress(bytes(blob), 9, mtime=0)
 js = "/* made by site/explore/src/build.py from our own part files; do not edit */\nwindow.GS_MODEL=" + json.dumps(head, separators=(",", ":"), ensure_ascii=False) + ";\nwindow.GS_DATA=\"" + base64.b64encode(packed).decode() + "\";\n"
 os.makedirs(OUT, exist_ok=True); open(os.path.join(OUT, "model.js"), "w").write(js)

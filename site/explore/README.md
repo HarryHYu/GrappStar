@@ -43,6 +43,8 @@ A row at the top leads from each page to the other two (`row` in `machine.json`,
 `python site/explore/src/for_site.py <website folder>` writes the copy that lies online: 7 files, no AR files (so no button), a way back home.
 On a slow phone: the shapes are prepared in slices, a moving step rests after three runs, slow drawing lowers the resolution, leaving a page frees WebGL.
 
+`python site/explore/src/slim.py <website>/site` (run last) makes the website's films and pictures lighter without a visible change; a second run does nothing. `src/SIZES.md` lists every file of the website by size.
+
 ## On a real table, and when it goes online
 
 - `ar/grappstar.usdz` / `.glb`: launcher with dart, 50 × 41 × 34 cm. `ar/grappstar_dart.usdz` / `.glb`: the dart, 160 mm body (173 mm with the rope end). **Not yet tried on a real phone.**

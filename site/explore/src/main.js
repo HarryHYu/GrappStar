@@ -42,9 +42,12 @@ async function build(buf) {
   let since = performance.now();
   M.parts.forEach((p, i) => { const g = new THREE.Group(); machine.add(g); parts.push({ ...p, i, group: g, meshes: [], box: new THREE.Box3(), shown: true, ghost: 0 }); });
   for (const [pi, mat, joint, vo, vn, io, ic] of M.meshes) {
-    const q = new Int16Array(buf, vo, vn * 3), pos = new Float32Array(vn * 3);
-    for (let i = 0; i < pos.length; i++) pos[i] = q[i] * M.step + M.mid[i % 3];
-    let geo = new THREE.BufferGeometry(); geo.setAttribute("position", new THREE.BufferAttribute(pos, 3)); geo.setIndex(new THREE.BufferAttribute(new Uint16Array(buf, io, ic).slice(), 1));
+    // stored as differences, low and high bytes apart (build.py)
+    const words = (at, n) => { const b = new Uint8Array(buf, at, n * 2), w = new Uint16Array(n); for (let i = 0; i < n; i++) w[i] = b[i] | b[n + i] << 8; return w; };
+    const d = words(vo, vn * 3), pos = new Float32Array(vn * 3), idx = words(io, ic);
+    for (let k = 0; k < 3; k++) { let sum = 0; for (let i = 0; i < vn; i++) { sum = (sum + d[k * vn + i]) << 16 >> 16; pos[i * 3 + k] = sum * M.step + M.mid[k]; } }
+    for (let i = 0, last = 0; i < ic; i++) { const z = idx[i]; last += z & 1 ? -((z + 1) >> 1) : z >> 1; idx[i] = last; }
+    let geo = new THREE.BufferGeometry(); geo.setAttribute("position", new THREE.BufferAttribute(pos, 3)); geo.setIndex(new THREE.BufferAttribute(idx, 1));
     geo = toCreasedNormals(geo, Math.PI * 38 / 180);
     const p = parts[pi], mesh = new THREE.Mesh(geo, material(mat)); mesh.matrixAutoUpdate = false; mesh.userData = { part: p, joint, mat };
     p.group.add(mesh); p.meshes.push(mesh); geo.computeBoundingBox(); p.box.union(geo.boundingBox); pick.push(mesh);

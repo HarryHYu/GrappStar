@@ -1,0 +1,41 @@
+{
+  "name": "GrappStar desk model",
+  "description": "Put the GrappStar desk model together, step by step, and turn it with a finger.",
+  "hint": "Drag to turn. Press Next.",
+  "note": "A small model to print: it throws nothing. Drawings from the print files; not printed yet.",
+  "how": false,
+  "colours": {"desk_black": ["#2a2c31", 0.05, 0.5], "desk_blue": ["#2353c4", 0.05, 0.45], "desk_grey": ["#b9bdc2", 0.05, 0.5], "desk_orange": ["#e8622c", 0.05, 0.45]},
+  "groups": {"model": {"spread": [0.6, 0.6, 0.8]}},
+  "views": [
+    {"id": "steps", "label": "Build it", "steps": true, "camera": [0.45, -1, 0.5]},
+    {"id": "all", "label": "The model", "camera": [0.55, -1, 0.5], "names": "deck letters aframe rail gears motor pivot_pin dart_body nose leg drill_left axle"}
+  ],
+  "steps": [
+    {"title": "Name", "text": "Press the letters into the front edge of the deck until they click.", "move": {"letters": [0, -16, 14]}, "camera": [0.25, -1, 0.7]},
+    {"title": "Frame", "text": "Slide the blue frame into the deck's groove from its open end, up to the stop. It clicks.", "move": {"aframe": [52, 0, 0]}, "camera": [0.8, -1, 0.65]},
+    {"title": "Motor", "text": "Push the motor's foot down into the square hole until it clicks.", "move": {"motor": [0, 0, 34]}, "camera": [0.3, -1, 0.6]},
+    {"title": "Rail and gears", "text": "Put the rail between the two sides of the frame. Gears on the front: small peg in the small hole.", "move": {"rail": [0, 0, 46], "gears": [0, -32, 0, 0.35]}, "camera": [0.55, -1, 0.45]},
+    {"title": "Long pin", "text": "Push the long pin through gears, frame, rail and frame until its two hooks snap out.", "move": {"pivot_pin": [0, -46, 0]}, "camera": [0.75, -1, 0.35]},
+    {"title": "Nose and leg", "text": "Dart: push the nose into the body. Lay the leg into the slot on its back.", "move": {"dart_body": [0, 0, 0], "nose": [14.2, 0, 11.1], "leg": [-11.1, 0, 14.2, 0.35]}, "camera": [0.45, -1, 0.55], "hold": {"parts": "dart_body nose leg drill_left drill_right axle", "at": [-24.6, 0, 31.5]}, "fit": "dart_body nose leg"},
+    {"title": "Drills", "text": "Hold one drill on each side. Push the thin pin through drill, body, leg and drill until it snaps.", "move": {"drill_left": [0, -20, 0], "drill_right": [0, 20, 0], "axle": [0, -40, 0, 0.45]}, "camera": [0.85, -1, 0.55], "hold": {"parts": "dart_body nose leg drill_left drill_right axle", "at": [-24.6, 0, 31.5]}, "fit": "dart_body nose leg drill_left drill_right axle"},
+    {"title": "Dart on the rail", "text": "Set the dart on the rail: its small hole goes over the peg. Press until it clicks.", "move": {"dart_body": [-24.6, 0, 31.5], "nose": [-24.6, 0, 31.5], "leg": [-24.6, 0, 31.5], "drill_left": [-24.6, 0, 31.5], "drill_right": [-24.6, 0, 31.5], "axle": [-24.6, 0, 31.5]}, "camera": [0.45, -1, 0.45]}
+  ],
+  "ar": [
+    {"file": "desk_model", "thin": 1.3}
+  ],
+  "parts": [
+    {"key": "deck", "name": "Deck with wheels", "detail": "black part", "text": "The piece of rover deck everything stands on.", "pieces": "deck", "group": "model", "colour": "desk_black", "off": [0, 0, -24], "triangles": 12000},
+    {"key": "letters", "name": "Name", "detail": "orange part", "text": "GrappStar, on the front edge of the deck.", "pieces": "letters", "group": "model", "colour": "desk_orange", "off": [0, -30, -34], "triangles": 9000},
+    {"key": "aframe", "name": "Frame", "detail": "blue part", "text": "Holds the rail up and lets it tilt.", "pieces": "aframe", "group": "model", "colour": "desk_blue", "off": [0, 0, 0]},
+    {"key": "rail", "name": "Rail with springs", "detail": "grey part", "text": "Carries the dart. The springs are only ribbed bars.", "pieces": "rail", "group": "model", "colour": "desk_grey", "off": [-18.5, 0, 23.6], "triangles": 18000},
+    {"key": "gears", "name": "Gears", "detail": "blue part", "text": "They only look like the drive. Nothing turns them.", "pieces": "gears", "group": "model", "colour": "desk_blue", "off": [0, -38, 0]},
+    {"key": "motor", "name": "Motor", "detail": "grey part", "text": "A shape, not a motor.", "pieces": "motor", "group": "model", "colour": "desk_grey", "off": [-18, -62, -4]},
+    {"key": "pivot_pin", "name": "Long pin", "detail": "blue part", "text": "Holds gears, frame and rail together.", "pieces": "pivot_pin", "group": "model", "colour": "desk_blue", "off": [0, -74, 6]},
+    {"key": "dart_body", "name": "Dart body", "detail": "black part", "text": "The middle of the dart.", "pieces": "dart_body", "group": "model", "colour": "desk_black", "off": [-40.6, 0, 52.0]},
+    {"key": "nose", "name": "Nose", "detail": "orange part", "text": "The front of the dart.", "pieces": "nose", "group": "model", "colour": "desk_orange", "off": [-24.8, 0, 64.3]},
+    {"key": "leg", "name": "Leg", "detail": "black part", "text": "It opens to stand the dart up.", "pieces": "leg", "group": "model", "colour": "desk_black", "off": [-55.4, 0, 70.9]},
+    {"key": "drill_left", "name": "Left drill", "detail": "orange part", "text": "It swings down.", "pieces": "drill_left", "group": "model", "colour": "desk_orange", "off": [-40.6, -24, 52.0]},
+    {"key": "drill_right", "name": "Right drill", "detail": "orange part", "text": "It swings down.", "pieces": "drill_right", "group": "model", "colour": "desk_orange", "off": [-45.6, 28, 58.3]},
+    {"key": "axle", "name": "Thin pin", "detail": "black part", "text": "Holds both drills and the leg.", "pieces": "axle", "group": "model", "colour": "desk_black", "off": [-40.6, -44, 52.0]}
+  ]
+}

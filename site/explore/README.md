@@ -15,7 +15,7 @@ The movements in "how it works" are simplified and the throwing distance is shor
 3. `parts`, one line each: `key`, `name`, `detail`, `text`, `pieces` (file names without `.stl`, `*` at the end takes all that begin so), `group`, `colour`.
 4. `colour` is a name from `src/common.py` (`ppacf`, `pla_blue`, `pla_grey`, `zinc` ...) or your own under `"colours": {"x": ["#aabbcc", metal, roughness]}`.
 5. `groups`: each spreads from its own middle. `spread` = how far along x, y, z (0.6 is calm), `lift` = the whole group moved as it opens.
-6. One part more: `"shift": [x, y, z]` adds to its way, `"off": [x, y, z]` sets its whole way. `views` are the buttons (`group`, `camera`, `names` = up to 12 keys).
+6. One part more: `"shift": [x, y, z]` adds to its way, `"off": [x, y, z]` sets its whole way. `views` are the buttons (`group`, `camera`, `names` = up to 12 keys). Step by step with Next: a view with `"steps": true` and a `steps` list, as in `../explore_desk/machine.json`.
 7. `ar`: the files for a real table (`file`, `group` or none for all, `thin` = 1 fine to 4 rough).
 8. `python site/explore/src/build.py DIR/machine.json DIR/stl` (needs numpy, meshoptimizer) writes `index.html` and `model.js`; copy `app.js` and `LICENSE_three.txt` beside them.
 9. `python site/explore/src/ar.py DIR/machine.json DIR/stl` (also usd-core) writes `ar/` and checks the `.usdz` against Apple's rules.

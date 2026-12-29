@@ -83,9 +83,10 @@ const camDir = v => (v === "how" ? [0.1, -1, 0.28] : VIEWS[v].camera);
 function fit(boxes, dir, fill = 1, quick = false) {
   const list = [boxes].flat(), all = list.reduce((a, b) => a.union(b), new THREE.Box3());
   const d = new V3(...dir).normalize(), c = all.getCenter(new V3()), x = new V3().crossVectors(new V3(0, 0, 1), d).normalize(), y = new V3().crossVectors(d, x);
-  const w = innerWidth, h = innerHeight, wide = w >= 900, how = view === "how", top = $("header").offsetHeight - 8, bottom = how ? (wide ? 60 : $("#how").offsetHeight + 56) : $("footer").offsetHeight - 14;
+  const w = innerWidth, h = innerHeight, wide = w >= 900, how = view === "how" || view === "steps", top = $("header").offsetHeight - 8, bottom = view === "steps" ? (wide ? 60 : $("footer").offsetHeight - 14) : how ? (wide ? 60 : $("#how").offsetHeight + 56) : $("footer").offsetHeight - 14;
   const names = how || quickLoop ? 0 : seg(apart, 0.3, 0.8) * (wide ? 150 : 46);
-  const left = wide && how ? 440 : 8 + names, right = (wide ? (how ? 30 : 60) : 8) + names, usew = (w - left - right) / w, useh = Math.max(0.25, (h - top - bottom) / h);
+  const side = how && matchMedia("(max-height:520px) and (orientation:landscape) and (max-width:1000px)").matches;          // a phone held sideways: the text stands beside the model
+  const left = side ? $("#how").offsetWidth + 16 : wide && how ? 440 : 8 + names, right = (side ? 40 : wide ? (how ? 30 : 60) : 8) + names, usew = (w - left - right) / w, useh = Math.max(0.25, (h - top - (side ? 50 : bottom)) / h);
   const tv = Math.tan(camera.fov * Math.PI / 360), th = tv * w / h;
   const pts = []; for (const b of list) for (let i = 0; i < 8; i++) pts.push(new V3(i & 1 ? b.max.x : b.min.x, i & 2 ? b.max.y : b.min.y, i & 4 ? b.max.z : b.min.z).sub(c));
   const mid = new V3(); let dist = 0;
@@ -96,7 +97,7 @@ function fit(boxes, dir, fill = 1, quick = false) {
     mid.addScaledVector(x, (x0 + x1) / 2 * dist).addScaledVector(y, (y0 + y1) / 2 * dist);
   }
   dist *= fill;
-  const target = c.clone().add(mid).addScaledVector(y, (top - bottom) / h * dist * tv).addScaledVector(x, (right - left) / w * dist * th);
+  const target = c.clone().add(mid).addScaledVector(y, (top - (side ? 50 : bottom)) / h * dist * tv).addScaledVector(x, (right - left) / w * dist * th);
   const pos = target.clone().addScaledVector(d, dist);
   if (quick) { camera.position.copy(pos); controls.target.copy(target); controls.update(); fly = null; }
   else fly = { t: performance.now(), p0: camera.position.clone(), c0: controls.target.clone(), p1: pos, c1: target };
@@ -113,7 +114,7 @@ function mergedFor(v) {
   machine.add(g); return (merged[v] = g);
 }
 function show() {                                                            // which meshes are drawn now
-  joined = view !== "how" && apart < 0.002;
+  joined = view !== "how" && view !== "steps" && apart < 0.002;
   if (joined) mergedFor(view);
   for (const [v, g] of Object.entries(merged)) g.visible = joined && v === view;
   for (const p of parts) {
@@ -121,6 +122,7 @@ function show() {                                                            // 
     p.group.visible = p.shown && (!joined || hot);
     for (const m of p.meshes) m.material = material(m.userData.mat, hot ? 0 : p.ghost, hot);
   }
+  if (view === "steps") buildFrame(bs, bt);
   redraw();
 }
 
@@ -128,9 +130,10 @@ function show() {                                                            // 
 let view = CFG.views[0].id, selected = null, ready = false;
 function setView(v, quick = false) {
   if (view === "how" && v !== "how") leaveHow();
+  if (view === "steps" && v !== "steps") playing = false;
   view = v; selected = null; $("#card").hidden = true;
   document.querySelectorAll("nav button").forEach(b => b.setAttribute("aria-pressed", b.dataset.view === v));
-  $("#how").hidden = v !== "how"; $("#slide").hidden = v === "how"; arLink();
+  const panel = v === "how" || v === "steps"; $("#how").hidden = !panel; $("#slide").hidden = panel; $("#walk").hidden = v !== "steps"; arLink();
   const def = VIEWS[v] ?? {};                                        // a view shows one group, or all; "electric" makes the rest a ghost
   for (const p of parts) {
     p.shown = !def.group || p.g === def.group;
@@ -138,7 +141,9 @@ function setView(v, quick = false) {
     p.faint = !!def.electric && !p.e;
   }
   show();
-  if (v === "how") { apart = 0; $("#apart").value = 0; place(0); enterHow(quick); }
+  if (panel) { apart = 0; $("#apart").value = 0; place(0); }
+  if (v === "how") enterHow(quick);
+  else if (v === "steps") buildStep(bs, quick);
   else { place(apart); fit(visibleBox(apart), camDir(v), 1.02, quick); }
   redraw();
 }
@@ -165,7 +170,7 @@ function select(p) {
 const ray = new THREE.Raycaster(); let down = null, fingers = 0;
 function partAt(x, y) {
   ray.setFromCamera(new THREE.Vector2(x / innerWidth * 2 - 1, 1 - y / innerHeight * 2), camera);
-  const hits = ray.intersectObjects(pick.filter(m => m.userData.part.shown && !m.userData.part.faint && m.visible), false);
+  const hits = ray.intersectObjects(pick.filter(m => m.userData.part.shown && !m.userData.part.faint && m.visible && (view !== "steps" || m.parent.visible)), false);
   const solid = hits.find(h => h.object.userData.mat !== "petg");                // a tap goes through the clear covers to what one sees behind them
   return (solid && hits[0] && solid.distance - hits[0].distance < 45 ? solid : hits[0])?.object.userData.part ?? null;
 }
@@ -184,7 +189,7 @@ $("#apart").addEventListener("input", e => {
 });
 const zoom = k => { fly = null; camera.position.sub(controls.target).multiplyScalar(k).clampLength(controls.minDistance, controls.maxDistance).add(controls.target); redraw(); };
 $("#in").onclick = () => zoom(0.8); $("#out").onclick = () => zoom(1.25);
-$("#home").onclick = () => { if (view === "how") return step(cur, false); fit(visibleBox(apart), camDir(view), 1.02); };
+$("#home").onclick = () => { if (view === "how") return step(cur, false); if (view === "steps") return buildStep(bs); fit(visibleBox(apart), camDir(view), 1.02); };
 addEventListener("keydown", e => { if (e.key === "Escape") select(null); });
 controls.addEventListener("change", redraw);
 
@@ -197,7 +202,7 @@ function tag(p) {
   const t = { g, line, dot, text, w: 0 }; tags.set(p, t); return t;
 }
 function names() {
-  const a = view === "how" || quickLoop ? 0 : seg(apart, 0.45, 0.8);
+  const a = view === "how" || view === "steps" || quickLoop ? 0 : seg(apart, 0.45, 0.8);
   svg.style.opacity = a; svg.style.display = a ? "" : "none"; for (const t of tags.values()) t.g.style.display = "none";
   if (!a) return;
   const w = innerWidth, h = innerHeight, wide = w >= 900, top = $("header").offsetHeight + 4, low = h - $("footer").offsetHeight - 4 - (wide ? 0 : 0), v = new V3();
@@ -382,12 +387,52 @@ function leaveHow() {
 }
 if (CFG.how) STEPS.forEach((s, i) => { const b = document.createElement("button"); b.className = "step"; b.textContent = i + 1; b.setAttribute("aria-label", s[0]); b.onclick = () => step(i); $("#how .steps").append(b); });
 
+// ------------------------------------------------------------------ build it, step by step (a config with "steps")
+// A step: "move": {key: [x, y, z, start]} the parts that are new or move now, from that offset into place (start: 0..1, later ones wait);
+// "hold": {"parts": "a b", "at": [x, y, z]} these are put together away from their place; "fit": keys the camera looks at; "camera": from where.
+const BUILD = CFG.steps ?? [], FIRST = {}, glows = [], glowing = {};
+BUILD.forEach((s, i) => { for (const k of Object.keys(s.move ?? {})) FIRST[k] ??= i; });
+let bs = 0, bt = 1, bt0 = 0;
+function glow(key) {
+  if (!glowing[key]) { const m = material(key).clone(); const hsl = m.color.getHSL({}); if (hsl.l < 0.06) m.emissive.set("#a04a10"); else m.emissive.copy(m.color); glows.push(glowing[key] = m); }
+  return glowing[key];
+}
+const heldAt = (s, k) => new V3(...(s.hold?.parts.split(" ").includes(k) ? s.hold.at : [0, 0, 0]));
+function buildFrame(i, t) {
+  const s = BUILD[i]; bt = t;
+  for (const p of parts) {
+    const mv = s.move?.[p.k], at = heldAt(s, p.k), there = (FIRST[p.k] ?? -1) <= i;
+    if (mv) { const d = mv[3] ?? 0; at.addScaledVector(new V3(mv[0], mv[1], mv[2]), 1 - ease((t - d) / (1 - d))); }
+    p.group.position.copy(at); p.group.visible = there && (!s.fit || s.fit.split(" ").includes(p.k));      // a close-up shows only its own parts
+    for (const m of p.meshes) m.material = p === selected ? material(m.userData.mat, 0, true) : mv ? glow(m.userData.mat) : material(m.userData.mat);
+  }
+  redraw();
+}
+function buildStep(i, quick = false) {
+  bs = clamp(i, 0, BUILD.length - 1); selected = null; $("#card").hidden = true;
+  const s = BUILD[bs];
+  document.querySelectorAll(".step").forEach((b, k) => b.setAttribute("aria-pressed", k === bs));
+  $("#how h2").textContent = `${bs + 1}. ${s.title}`; $("#how p").textContent = s.text;
+  $("#back").disabled = bs === 0; $("#next").textContent = bs === BUILD.length - 1 ? "Start again" : "Next";
+  const look = s.fit ? s.fit.split(" ") : parts.filter(p => (FIRST[p.k] ?? -1) <= bs).map(p => p.k), boxes = [];
+  for (const p of parts) if (look.includes(p.k)) {
+    const at = heldAt(s, p.k), mv = s.move?.[p.k];
+    boxes.push(p.box.clone().translate(at)); if (mv) boxes.push(p.box.clone().translate(at.clone().add(new V3(mv[0], mv[1], mv[2]))));
+  }
+  fit(boxes, s.camera ?? camDir("steps"), 1.04, quick);
+  playing = true; bt0 = performance.now() + 500; buildFrame(bs, 0);
+}
+if (BUILD.length && !CFG.how) BUILD.forEach((s, i) => { const b = document.createElement("button"); b.className = "step"; b.textContent = i + 1; b.setAttribute("aria-label", s.title); b.onclick = () => buildStep(i); $("#how .steps").append(b); });
+$("#back").onclick = () => buildStep(bs - 1);
+$("#next").onclick = () => buildStep(bs === BUILD.length - 1 ? 0 : bs + 1);
+addEventListener("keydown", e => { if (view === "steps" && (e.key === "ArrowRight" || e.key === "ArrowLeft")) buildStep(bs + (e.key === "ArrowRight" ? 1 : -1)); });
+
 // ------------------------------------------------------------------ run
 let lastW = 0, lastH = 0, bench = false, quickLoop = false, balls = null;
 const LOOP_EL = 0.45;
 function loopFrame(u) {                                                       // u = 0..1, the last picture leads back into the first
   if (!quickLoop) {
-    quickLoop = true; setView(CFG.views[0].id, true); document.body.classList.add("loop"); resize(); controls.enableDamping = false;
+    quickLoop = true; setView(CFG.views.find(v => !v.steps).id, true); document.body.classList.add("loop"); resize(); controls.enableDamping = false;
     balls = [0, 1].map(e => {                                                   // how far the camera must be so that no part leaves the picture at any angle
       const boxes = visibleBox(e), c = boxes.reduce((a, b) => a.union(b), new THREE.Box3()).getCenter(new V3()), tv = Math.tan(camera.fov * Math.PI / 360), o = new V3(), z = new V3(0, 0, 1);
       let far = 0;
@@ -409,7 +454,7 @@ function loopFrame(u) {                                                       //
 function resize() {
   const w = innerWidth, h = innerHeight; if (w === lastW && h === lastH) return; lastW = w; lastH = h;
   renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix();
-  if (parts.length) { if (view === "how") step(cur, false); else fit(visibleBox(apart), camDir(view), 1.02, true); }
+  if (parts.length) { if (view === "how") step(cur, false); else if (view === "steps") buildStep(bs, true); else fit(visibleBox(apart), camDir(view), 1.02, true); }
   redraw();
 }
 addEventListener("resize", resize);
@@ -417,7 +462,11 @@ function tick(now) {
   if (fly) {
     const u = ease((now - fly.t) / 650); camera.position.lerpVectors(fly.p0, fly.p1, u); controls.target.lerpVectors(fly.c0, fly.c1, u); if (u >= 1) fly = null; dirty = true;
   }
-  if (playing) { const t = (now - t0) / (STEPS[cur][2] * 1000); frame(cur, clamp(t)); if (t >= 1.35) t0 = now + 200; }      // each step runs again and again
+  if (view === "steps") {                                                    // the new part slides in, rests, and does it again; it glows all the time
+    if (playing) { const u = (now - bt0) / 1700; buildFrame(bs, clamp(u)); if (u >= 2.2) bt0 = now + 150; dirty = true; }
+    for (const m of glows) m.emissiveIntensity = 0.32 + 0.3 * Math.sin(now / 230);
+  }
+  else if (view === "how" && playing) { const t = (now - t0) / (STEPS[cur][2] * 1000); frame(cur, clamp(t)); if (t >= 1.35) t0 = now + 200; }      // each step runs again and again
   controls.update();
   if (dirty || bench) { dirty = false; renderer.render(scene, camera); names(); }
   requestAnimationFrame(tick);
@@ -430,7 +479,7 @@ function tick(now) {
   if (CFG.how) stage(); resize(); ready = true; setView(CFG.views[0].id, true); renderer.render(scene, camera); $("#load").hidden = true; $("#poster").hidden = true;
   requestAnimationFrame(tick);
   window.GS = {                                                                   // for the tests and the loop
-    ready: performance.now() - started, parts, select, setView, step, loopFrame, camera, frame: (i, t) => { playing = false; window.GS.settle(); frame(i, t); },
+    ready: performance.now() - started, parts, select, setView, step, loopFrame, buildStep, buildShow: t => { playing = false; window.GS.settle(); buildFrame(bs, t); }, at: () => bs, camera, frame: (i, t) => { playing = false; window.GS.settle(); frame(i, t); },
     settle: () => { if (fly) { camera.position.copy(fly.p1); controls.target.copy(fly.c1); fly = null; controls.update(); } dirty = true; },
     apart: v => { $("#apart").value = v * 1000; $("#apart").dispatchEvent(new Event("input")); }, partAt, info: () => renderer.info.render,
     fps: ms => new Promise(res => { let n = 0; const t = performance.now(); bench = true; const c = () => { camera.position.sub(controls.target).applyAxisAngle(new V3(0, 0, 1), 0.02).add(controls.target); n++; if (performance.now() - t < ms) requestAnimationFrame(c); else { bench = false; res(n * 1000 / (performance.now() - t)); } }; requestAnimationFrame(c); }),

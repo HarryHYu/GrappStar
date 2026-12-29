@@ -33,8 +33,10 @@ footer>*{pointer-events:auto;width:100%;max-width:560px}
 #card small{display:block;color:var(--hot);font-size:12px;margin:1px 0 3px}
 #card button{position:absolute;right:6px;top:6px;width:34px;height:34px;border:0;font-size:18px}
 #how p{color:#d5dae0;margin-top:4px;min-height:66px}
+#walk:not([hidden])~*,#how:has(#walk:not([hidden])) p{min-height:44px}
 #how .steps{display:flex;gap:4px;margin-bottom:8px}
 #how .step{flex:1;padding:6px 0;font-size:13px}
+#walk{display:flex;gap:6px;margin-top:6px}#walk button{min-height:44px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}#back{flex:1}#back:disabled{opacity:.35}#next{flex:2;background:var(--hot);border-color:var(--hot);color:#111}
 #slide{display:flex;align-items:center;gap:10px;font-weight:700;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--soft)}
 input[type=range]{flex:1;height:34px;accent-color:var(--hot);background:transparent}
 #ar{margin-right:auto;pointer-events:auto;display:block;height:40px}#ar img{display:block;width:152px;height:40px}
@@ -57,6 +59,10 @@ body.loop::after{content:"Computer drawing";position:fixed;left:14px;bottom:12px
   #zoom{position:fixed;right:24px;bottom:56px;max-width:none;width:auto;flex-direction:column;align-items:flex-end}
 }
 @media (max-height:520px) and (max-width:899px){header p,#note,#zoom button{display:none}}
+@media (max-height:520px) and (orientation:landscape) and (max-width:1000px){
+  #how{position:fixed;left:8px;bottom:8px;width:44%;max-width:none}#how:has(#walk:not([hidden])) .steps{display:none}#how p,#walk:not([hidden])~*,#how:has(#walk:not([hidden])) p{min-height:0;font-size:13px}
+  #zoom{position:fixed;right:8px;bottom:8px;width:auto;max-width:none}#zoom button{display:none}
+}
 </style>
 </head>
 <body>
@@ -83,7 +89,7 @@ body.loop::after{content:"Computer drawing";position:fixed;left:14px;bottom:12px
   <button id="home" aria-label="Back to the start view">&#8962;</button>
 </div>
   <div id="card" hidden aria-live="polite"><h2></h2><small></small><div></div><button aria-label="Close">&times;</button></div>
-  <div id="how" hidden><div class="steps"></div><h2></h2><p aria-live="polite"></p></div>
+  <div id="how" hidden><div class="steps"></div><h2></h2><p aria-live="polite"></p><div id="walk" hidden><button id="back">Back</button><button id="next">Next</button></div></div>
   <label id="slide">Together <input type="range" id="apart" min="0" max="1000" value="0" aria-label="Take the machine apart"> Apart</label>
   <div id="note">Computer drawing from our own part files. Nothing thrown, drilled or pulled yet.</div>
 </footer>

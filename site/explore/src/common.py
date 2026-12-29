@@ -53,7 +53,7 @@ def load(config, models):
         if not hits: sys.exit("no part takes the piece " + o["name"] + " (add it to \"pieces\" of a part in the config)")
         owner[i] = max(hits)[1]; row = cfg["parts"][owner[i]]
         if o["mats"] == [None]:
-            o["mats"] = [row.get("colour", "pla_grey")]; o["where"] = row.get("group", "all"); o["own"] = True
+            o["mats"] = [row.get("colour", "pla_grey")]; o["where"] = row.get("group", "all"); o["own"] = True; o["cap"] = row.get("triangles", 6000)
     return cfg, src, meta, owner
 
 
@@ -74,13 +74,13 @@ def ribbed(v, sides=12, pitch=3.1):
     return V.astype(np.float32), np.array(F, np.int64)
 
 
-def thin(name, v, f, lean=1.0, own=False):
+def thin(name, v, f, lean=1.0, own=0):
     """fewer triangles, the shape kept within err millimetres"""
     if name.startswith("base_coil"): return ribbed(v)
     v, f = weld(v, f)
     dart = own or name.startswith("dart_"); thread = name == "rope" or name.startswith(("dart_wires", "dart_rope", "dart_knot", "dart_ends"))
     err = (0.2 if dart else 0.6) * lean
-    cap = 6000 if own else 11000 if name == "dart_frame" else 1800 if dart else 1900
+    cap = own if own else 11000 if name == "dart_frame" else 1800 if dart else 1900
     if name == "rope": cap, err = 2600, 0.6
     elif name.startswith("dart_wires"): cap, err = 380, 0.3
     elif name in ("dart_rope", "dart_knot", "dart_ends"): cap, err = 260, 0.25
@@ -113,7 +113,7 @@ def pieces(src, meta, lean=1.0):
             sel = f[mi == k] if len(o["mats"]) > 1 else f
             if not len(sel): continue
             used, inv = np.unique(sel, return_inverse=True)
-            tv, tf = thin(o["name"], v[used], inv.reshape(-1, 3), lean, o.get("own", False))
+            tv, tf = thin(o["name"], v[used], inv.reshape(-1, 3), lean, o.get("cap", 6000) if o.get("own") else 0)
             if not len(tf): continue
             if mat not in C: sys.exit("no colour for " + mat)
             yield i, look(mat), tv, tf

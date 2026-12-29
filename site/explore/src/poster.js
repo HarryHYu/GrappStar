@@ -6,7 +6,7 @@ const { chromium } = require('playwright'), path = require('path'), fs = require
     const p = await b.newPage({ viewport: { width, height }, deviceScaleFactor: scale }), png = path.join(dir, name + '.png');
     for (const f of ['poster.jpg', 'poster_wide.jpg']) if (!fs.existsSync(path.join(dir, f))) fs.writeFileSync(path.join(dir, f), '');
     await p.goto('file://' + dir + '/index.html'); await p.waitForFunction(() => window.GS, null, { timeout: 60000 });
-    await p.addStyleTag({ content: 'header,footer,#names{visibility:hidden}' }); await p.evaluate(() => GS.settle()); await p.waitForTimeout(500);
+    await p.evaluate(() => { if (document.querySelector('#walk') && !document.querySelector('#walk').hidden) GS.buildShow(1); }); await p.addStyleTag({ content: 'header,footer,#names{visibility:hidden}' }); await p.evaluate(() => GS.settle()); await p.waitForTimeout(500);
     await p.screenshot({ path: png }); execFileSync('convert', [png, '-interlace', 'JPEG', '-quality', '72', path.join(dir, name + '.jpg')]); fs.unlinkSync(png); await p.close();
   }
   await b.close();

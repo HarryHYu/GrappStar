@@ -172,7 +172,7 @@ class Wheel:
         words(im, "Why wheels dig in", 0.5, 0.10, (62 if square else 76) * k, ramp(t, 0.4, 0.8))
         al = int(255 * ramp(t, 3.6, 4.0))
         if al:
-            L = Image.new("RGBA", im.size, (0, 0, 0, 0)); d = ImageDraw.Draw(L); x2, y2 = P(s.x + 0.088, 0.004); y1 = y2 - 0.12 * H
+            L = Image.new("RGBA", im.size, (0, 0, 0, 0)); d = ImageDraw.Draw(L); x2, y2 = P(s.x + 0.088, 0.004); y1 = y2 - (0.23 if square else 0.12) * H
             d.line([(x2 + 30 * k, y1), (x2, y2 - 16 * k)], fill=(255, 196, 70, al), width=max(3, int(9 * k))); d.polygon([(x2 - 4 * k, y2 + 4 * k), (x2 - 8 * k, y2 - 26 * k), (x2 + 20 * k, y2 - 14 * k)], fill=(255, 196, 70, al)); im.alpha_composite(L)
             words(im, "wall ahead", min(x2 + 55 * k, W - 135 * k) / W, (y1 - 36 * k) / H, 48 * k, al / 255, (255, 222, 160))
 
@@ -180,7 +180,7 @@ class Wheel:
 class Rope:
     """the same pull twice: the rope tied high tips the rover over, tied low it gets it out"""
     name, sec, blend = "rope", 7.0, 0.6
-    W, C = 2.06, (0.075, 0.07)
+    W, C = 2.08, (0.075, 0.056)
     HI, LO = 0.0, -0.40
     anchor = 0.60
 
@@ -244,7 +244,7 @@ class Rope:
                 while x_ < q[0]: d.line([(x_, p1[1]), (x_ + 9 * k, p1[1])], fill=(255, 214, 90, al), width=max(1, int(3 * k))); x_ += 18 * k
         yy = int(P(0, s.HI - 0.075)[1]); d.line([(0, yy), (W, yy)], fill=(24, 18, 14, 255), width=max(3, int(6 * k))); im.alpha_composite(L)
         words(im, "tips!", 0.83 if square else 0.76, 0.27, 66 * k, ramp(t, 3.1, 3.4), (255, 112, 80))
-        words(im, "out!", 0.83 if square else 0.76, 0.77, 66 * k, ramp(t, 3.7, 4.0), (130, 230, 120))
+        words(im, "out!", 0.83 if square else 0.76, 0.69, 66 * k, ramp(t, 3.7, 4.0), (130, 230, 120))
 
 
 class Anchor:
@@ -289,6 +289,7 @@ class Anchor:
     def draw(s, im, t, square):
         W, H = im.size; k = H / 720
         words(im, "Deeper holds more", 0.5, 0.085, (64 if square else 72) * k, ramp(t, 0.3, 0.7))
+        words(im, "by our sums", 0.975, 0.95, 28 * k, ramp(t, 1.4, 1.8), anchor="rm")
         L = Image.new("RGBA", im.size, (0, 0, 0, 0)); d = ImageDraw.Draw(L); px = 1280 / s.W * k; c9 = math.cos(math.radians(9))
         def P(x, z): return (W / 2 + (x - s.C[0]) * px, H / 2 - (z - s.C[1]) * px * c9)
         pull = s.F[2] * lin((t - 0.8) / 4.0); tall = 0.20 * H; base = P(0, 0.035)[1]

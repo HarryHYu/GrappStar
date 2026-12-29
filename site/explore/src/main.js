@@ -2,6 +2,7 @@
 import * as THREE from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
+import { makeTry } from "./try.js";
 import { toCreasedNormals, mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 
 const M = window.GS_MODEL, CFG = M.config, VIEWS = Object.fromEntries(CFG.views.map(v => [v.id, v])), V3 = THREE.Vector3, M4 = THREE.Matrix4, $ = q => document.querySelector(q);
@@ -69,8 +70,10 @@ function layout() {
 }
 let apart = 0;
 function place(e) {
-  for (const p of parts) { const q = ease(e * 1.7 - (1 - p.order) * 0.7); p.group.position.copy(p.off).multiplyScalar(q); }
+  for (const p of parts) { p.group.quaternion.identity(); const q = ease(e * 1.7 - (1 - p.order) * 0.7); p.group.position.copy(p.off).multiplyScalar(q); }
 }
+const special = v => v === "how" || v === "steps" || v === "try";           // views with their own panel; parts are not drawn as one
+let tryIt = null;
 function visibleBox(e) {
   const out = [];
   for (const p of parts) if (p.shown && !p.faint) { const q = ease(e * 1.7 - (1 - p.order) * 0.7); out.push(p.box.clone().translate(p.off.clone().multiplyScalar(q))); }
@@ -83,10 +86,10 @@ const camDir = v => (v === "how" ? [0.1, -1, 0.28] : VIEWS[v].camera);
 function fit(boxes, dir, fill = 1, quick = false) {
   const list = [boxes].flat(), all = list.reduce((a, b) => a.union(b), new THREE.Box3());
   const d = new V3(...dir).normalize(), c = all.getCenter(new V3()), x = new V3().crossVectors(new V3(0, 0, 1), d).normalize(), y = new V3().crossVectors(d, x);
-  const w = innerWidth, h = innerHeight, wide = w >= 900, how = view === "how" || view === "steps", top = $("header").offsetHeight - 8, bottom = view === "steps" ? (wide ? 60 : $("footer").offsetHeight - 14) : how ? (wide ? 60 : $("#how").offsetHeight + 56) : $("footer").offsetHeight - 14;
+  const w = innerWidth, h = innerHeight, wide = w >= 900, how = special(view), top = $("header").offsetHeight - 8, bottom = view === "steps" || view === "try" ? (wide ? 60 : $("footer").offsetHeight - 14) : how ? (wide ? 60 : $("#how").offsetHeight + 56) : $("footer").offsetHeight - 14;
   const names = how || quickLoop ? 0 : seg(apart, 0.3, 0.8) * (wide ? 150 : 46);
   const side = how && matchMedia("(max-height:520px) and (orientation:landscape) and (max-width:1000px)").matches;          // a phone held sideways: the text stands beside the model
-  const left = side ? $("#how").offsetWidth + 16 : wide && how ? 440 : 8 + names, right = (side ? 40 : wide ? (how ? 30 : 60) : 8) + names, usew = (w - left - right) / w, useh = Math.max(0.25, (h - top - (side ? 50 : bottom)) / h);
+  const left = side ? $(view === "try" ? "#try" : "#how").offsetWidth + 16 : wide && how ? 440 : 8 + names, right = (side ? 40 : wide ? (how ? 30 : 60) : 8) + names, usew = (w - left - right) / w, useh = Math.max(0.25, (h - top - (side ? 50 : bottom)) / h);
   const tv = Math.tan(camera.fov * Math.PI / 360), th = tv * w / h;
   const pts = []; for (const b of list) for (let i = 0; i < 8; i++) pts.push(new V3(i & 1 ? b.max.x : b.min.x, i & 2 ? b.max.y : b.min.y, i & 4 ? b.max.z : b.min.z).sub(c));
   const mid = new V3(); let dist = 0;
@@ -114,7 +117,7 @@ function mergedFor(v) {
   machine.add(g); return (merged[v] = g);
 }
 function show() {                                                            // which meshes are drawn now
-  joined = view !== "how" && view !== "steps" && apart < 0.002;
+  joined = !special(view) && apart < 0.002;
   if (joined) mergedFor(view);
   for (const [v, g] of Object.entries(merged)) g.visible = joined && v === view;
   for (const p of parts) {
@@ -123,6 +126,7 @@ function show() {                                                            // 
     for (const m of p.meshes) m.material = material(m.userData.mat, hot ? 0 : p.ghost, hot);
   }
   if (view === "steps") buildFrame(bs, bt);
+  if (view === "try") tryIt.frame();
   redraw();
 }
 
@@ -133,7 +137,7 @@ function setView(v, quick = false) {
   if (view === "steps" && v !== "steps") playing = false;
   view = v; selected = null; $("#card").hidden = true;
   document.querySelectorAll("nav button").forEach(b => b.setAttribute("aria-pressed", b.dataset.view === v));
-  const panel = v === "how" || v === "steps"; $("#how").hidden = !panel; $("#slide").hidden = panel; $("#walk").hidden = v !== "steps"; arLink();
+  const panel = special(v); $("#how").hidden = !panel || v === "try"; $("#slide").hidden = panel; $("#walk").hidden = v !== "steps"; if ($("#try")) $("#try").hidden = v !== "try"; tryIt?.show(v === "try"); arLink();
   const def = VIEWS[v] ?? {};                                        // a view shows one group, or all; "electric" makes the rest a ghost
   for (const p of parts) {
     p.shown = !def.group || p.g === def.group;
@@ -144,6 +148,7 @@ function setView(v, quick = false) {
   if (panel) { apart = 0; $("#apart").value = 0; place(0); }
   if (v === "how") enterHow(quick);
   else if (v === "steps") buildStep(bs, quick);
+  else if (v === "try") { fit(tryIt.box(), camDir("try"), 1.0, quick); }
   else { place(apart); fit(visibleBox(apart), camDir(v), 1.02, quick); }
   redraw();
 }
@@ -170,7 +175,7 @@ function select(p) {
 const ray = new THREE.Raycaster(); let down = null, fingers = 0;
 function partAt(x, y) {
   ray.setFromCamera(new THREE.Vector2(x / innerWidth * 2 - 1, 1 - y / innerHeight * 2), camera);
-  const hits = ray.intersectObjects(pick.filter(m => m.userData.part.shown && !m.userData.part.faint && m.visible && (view !== "steps" || m.parent.visible)), false);
+  const hits = ray.intersectObjects(pick.filter(m => m.userData.part.shown && !m.userData.part.faint && m.visible && (!special(view) || m.parent.visible)), false);
   const solid = hits.find(h => h.object.userData.mat !== "petg");                // a tap goes through the clear covers to what one sees behind them
   return (solid && hits[0] && solid.distance - hits[0].distance < 45 ? solid : hits[0])?.object.userData.part ?? null;
 }
@@ -189,7 +194,7 @@ $("#apart").addEventListener("input", e => {
 });
 const zoom = k => { fly = null; camera.position.sub(controls.target).multiplyScalar(k).clampLength(controls.minDistance, controls.maxDistance).add(controls.target); redraw(); };
 $("#in").onclick = () => zoom(0.8); $("#out").onclick = () => zoom(1.25);
-$("#home").onclick = () => { if (view === "how") return step(cur, false); if (view === "steps") return buildStep(bs); fit(visibleBox(apart), camDir(view), 1.02); };
+$("#home").onclick = () => { if (view === "how") return step(cur, false); if (view === "steps") return buildStep(bs); if (view === "try") return fit(tryIt.box(), camDir("try"), 1.0); fit(visibleBox(apart), camDir(view), 1.02); };
 addEventListener("keydown", e => { if (e.key === "Escape") select(null); });
 controls.addEventListener("change", redraw);
 
@@ -202,7 +207,7 @@ function tag(p) {
   const t = { g, line, dot, text, w: 0 }; tags.set(p, t); return t;
 }
 function names() {
-  const a = view === "how" || view === "steps" || quickLoop ? 0 : seg(apart, 0.45, 0.8);
+  const a = special(view) || quickLoop ? 0 : seg(apart, 0.45, 0.8);
   svg.style.opacity = a; svg.style.display = a ? "" : "none"; for (const t of tags.values()) t.g.style.display = "none";
   if (!a) return;
   const w = innerWidth, h = innerHeight, wide = w >= 900, top = $("header").offsetHeight + 4, low = h - $("footer").offsetHeight - 4 - (wide ? 0 : 0), v = new V3();
@@ -403,9 +408,10 @@ function buildFrame(i, t) {
   for (const p of parts) {
     const mv = s.move?.[p.k], at = heldAt(s, p.k), there = (FIRST[p.k] ?? -1) <= i;
     if (mv) { const d = mv[3] ?? 0; at.addScaledVector(new V3(mv[0], mv[1], mv[2]), 1 - ease((t - d) / (1 - d))); }
-    p.group.position.copy(at); p.group.visible = there && (!s.fit || s.fit.split(" ").includes(p.k));      // a close-up shows only its own parts
+    p.group.quaternion.identity(); p.group.position.copy(at); p.group.visible = there && (!s.fit || s.fit.split(" ").includes(p.k));      // a close-up shows only its own parts
     for (const m of p.meshes) m.material = p === selected ? material(m.userData.mat, 0, true) : mv ? glow(m.userData.mat) : material(m.userData.mat);
   }
+  tryIt?.loose(!!s.thread);
   redraw();
 }
 function buildStep(i, quick = false) {
@@ -454,7 +460,7 @@ function loopFrame(u) {                                                       //
 function resize() {
   const w = innerWidth, h = innerHeight; if (w === lastW && h === lastH) return; lastW = w; lastH = h;
   renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix();
-  if (parts.length) { if (view === "how") step(cur, false); else if (view === "steps") buildStep(bs, true); else fit(visibleBox(apart), camDir(view), 1.02, true); }
+  if (parts.length) { if (view === "how") step(cur, false); else if (view === "steps") buildStep(bs, true); else if (view === "try") fit(tryIt.box(), camDir("try"), 1.0, true); else fit(visibleBox(apart), camDir(view), 1.02, true); }
   redraw();
 }
 addEventListener("resize", resize);
@@ -476,10 +482,10 @@ function tick(now) {
   const started = performance.now();
   try { build(await unpack()); }
   catch (e) { $("#load").textContent = "This browser cannot show the model"; throw e; }
-  if (CFG.how) stage(); resize(); ready = true; setView(CFG.views[0].id, true); renderer.render(scene, camera); $("#load").hidden = true; $("#poster").hidden = true;
+  if (CFG.how) stage(); if (CFG.try) tryIt = makeTry(CFG.try, scene, parts, redraw); resize(); ready = true; setView(CFG.views[0].id, true); renderer.render(scene, camera); $("#load").hidden = true; $("#poster").hidden = true;
   requestAnimationFrame(tick);
   window.GS = {                                                                   // for the tests and the loop
-    ready: performance.now() - started, parts, select, setView, step, loopFrame, buildStep, buildShow: t => { playing = false; window.GS.settle(); buildFrame(bs, t); }, at: () => bs, camera, frame: (i, t) => { playing = false; window.GS.settle(); frame(i, t); },
+    ready: performance.now() - started, parts, select, setView, step, loopFrame, buildStep, tryIt: () => tryIt, buildShow: t => { playing = false; window.GS.settle(); buildFrame(bs, t); }, at: () => bs, camera, frame: (i, t) => { playing = false; window.GS.settle(); frame(i, t); },
     settle: () => { if (fly) { camera.position.copy(fly.p1); controls.target.copy(fly.c1); fly = null; controls.update(); } dirty = true; },
     apart: v => { $("#apart").value = v * 1000; $("#apart").dispatchEvent(new Event("input")); }, partAt, info: () => renderer.info.render,
     fps: ms => new Promise(res => { let n = 0; const t = performance.now(); bench = true; const c = () => { camera.position.sub(controls.target).applyAxisAngle(new V3(0, 0, 1), 0.02).add(controls.target); n++; if (performance.now() - t < ms) requestAnimationFrame(c); else { bench = false; res(n * 1000 / (performance.now() - t)); } }; requestAnimationFrame(c); }),

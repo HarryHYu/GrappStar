@@ -1,0 +1,37 @@
+{
+  "name": "GrappStar toy rover",
+  "brand": "Grapp<b>Star</b> toy rover",
+  "description": "Build the toy rover, then pull: high line or low line, which anchor? A classroom experiment to print.",
+  "hint": "Build it, then try it.",
+  "note": "Forces by our sums and guesses; nothing printed or tried yet. Drawn with the sand level with the table.",
+  "how": false,
+  "colours": {"toy_blue": ["#2456c9", 0.05, 0.45], "toy_orange": ["#e8622c", 0.05, 0.45], "toy_yellow": ["#e9bd1f", 0.05, 0.45], "toy_black": ["#26282e", 0.05, 0.5], "toy_grey": ["#b9bdc2", 0.05, 0.5]},
+  "groups": {"rover": {"spread": [0, 0, 0]}, "anchors": {"spread": [0.6, 0, 0]}},
+  "try": {"rover": ["side_wheel_side", "side_pawl_side", "winch", "pawl", "wheels_rear", "wheels_front"], "anchor_x": 152, "lift_high": 0.2, "anchors": {"anchor_plate": {"name": "Plate", "hold": 0.74, "says": "The plate: we expect it to hold most."}, "anchor_screw": {"name": "Screw", "hold": 0.56, "says": "The screw: we expect it between plate and peg."}, "anchor_peg": {"name": "Peg", "hold": 0.38, "says": "The peg: we expect it to hold least."}}},
+  "views": [
+    {"id": "steps", "label": "Build it", "steps": true, "camera": [0.45, -1, 0.5]},
+    {"id": "try", "label": "Try it", "camera": [0.12, -1, 0.2]},
+    {"id": "all", "label": "All parts", "camera": [0.5, -1, 1.0], "names": "side_wheel_side side_pawl_side winch pawl wheels_rear wheels_front anchor_plate anchor_screw anchor_peg"}
+  ],
+  "steps": [
+    {"title": "Catch", "text": "Lay the side plate with the bars flat, bars up (drawn standing here). Put the catch on the bar with the collar.", "move": {"side_wheel_side": [0, 0, 0], "pawl": [0, 34, 0]}, "camera": [0.45, 1, 0.45], "fit": "side_wheel_side pawl"},
+    {"title": "Second side", "text": "Press the other side plate on, all five bars, until they click.", "move": {"side_pawl_side": [0, 46, 0]}, "camera": [0.8, 0.8, 0.55], "fit": "side_wheel_side pawl side_pawl_side"},
+    {"title": "Winch", "text": "Lift the catch and press the winch down into the middle slots, hand wheel outside the plate that carries the bars.", "move": {"winch": [0, 0, 48]}, "camera": [0.4, -1, 0.7], "fit": "side_wheel_side pawl side_pawl_side winch"},
+    {"title": "Wheels", "text": "Press the two wheel sets up into the slots underneath.", "move": {"wheels_rear": [0, 0, -30], "wheels_front": [0, 0, -30]}, "camera": [0.5, -1, 0.25], "fit": "side_wheel_side side_pawl_side winch pawl wheels_rear wheels_front"},
+    {"title": "Thread", "text": "Tie the thread through the hole in the drum. Turn the wheel so that the thread winds on from the top.", "move": {}, "camera": [0.55, -1, 0.55], "fit": "side_wheel_side side_pawl_side winch pawl wheels_rear wheels_front", "thread": true}
+  ],
+  "ar": [
+    {"file": "toy_rover", "thin": 1.3}
+  ],
+  "parts": [
+    {"key": "side_wheel_side", "name": "Side plate with the bars", "detail": "blue part", "text": "The five round bars on it hold the two sides together.", "pieces": "side_wheel_side", "group": "rover", "colour": "toy_blue", "off": [0, -48, 0]},
+    {"key": "side_pawl_side", "name": "Other side plate", "detail": "blue part", "text": "Clicks onto the bars.", "pieces": "side_pawl_side", "group": "rover", "colour": "toy_blue", "off": [0, 48, 0]},
+    {"key": "winch", "name": "Hand winch", "detail": "orange part", "text": "Hand wheel, drum and ratchet in one piece. Your hand is the motor.", "pieces": "winch", "group": "rover", "colour": "toy_orange", "off": [0, -80, 42]},
+    {"key": "pawl", "name": "Catch", "detail": "yellow part", "text": "Lies on the teeth and stops the winch turning back. Lift it to undo.", "pieces": "pawl", "group": "rover", "colour": "toy_yellow", "off": [0, 0, 74]},
+    {"key": "wheels_rear", "name": "Rear wheels", "detail": "black part", "text": "Two wheels and their axle in one.", "pieces": "wheels_rear", "group": "rover", "colour": "toy_black", "off": [-24, 0, -34]},
+    {"key": "wheels_front", "name": "Front wheels", "detail": "black part", "text": "A book in front of them stops the rover rolling.", "pieces": "wheels_front", "group": "rover", "colour": "toy_black", "off": [24, 0, -34]},
+    {"key": "anchor_plate", "name": "Flat plate", "detail": "anchor", "text": "28 mm wide towards the pull. We expect it to hold most. Not tested.", "pieces": "anchor_plate", "group": "anchors", "colour": "toy_grey", "off": [0, -45, 0]},
+    {"key": "anchor_screw", "name": "Screw", "detail": "anchor", "text": "14 mm wide. We expect it to hold less than the plate. Not tested.", "pieces": "anchor_screw", "group": "anchors", "colour": "toy_grey", "off": [0, -45, 0]},
+    {"key": "anchor_peg", "name": "Round peg", "detail": "anchor", "text": "9 mm wide. We expect it to hold least. Not tested.", "pieces": "anchor_peg", "group": "anchors", "colour": "toy_grey", "off": [0, -45, 0]}
+  ]
+}

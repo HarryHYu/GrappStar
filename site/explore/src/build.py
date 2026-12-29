@@ -6,6 +6,8 @@ import numpy as np
 from common import C, HERE, load, pieces
 
 CFG, src, meta, owner = load(sys.argv[1], sys.argv[2]); objs = meta["objects"]; extra = meta["extra"]; table = CFG["parts"]
+measured = os.path.join(sys.argv[2], "geom.json")                  # where the things are that "try it" moves, written with the .stl files
+if "try" in CFG and os.path.exists(measured): CFG["try"].update(json.load(open(measured)))
 OUT = os.path.abspath(sys.argv[3] if len(sys.argv) > 3 else os.path.dirname(os.path.abspath(sys.argv[1])))
 groups = {}                                                       # (part, material, joint) -> [(v, f)]
 for i, mat, tv, tf in pieces(src, meta, 1.35):
@@ -45,11 +47,15 @@ head = dict(mid=mid.round(4).tolist(), step=step, config={k: v for k, v in CFG.i
 packed = gzip.compress(bytes(blob), 9, mtime=0)
 js = "/* made by site/explore/src/build.py from our own part files; do not edit */\nwindow.GS_MODEL=" + json.dumps(head, separators=(",", ":"), ensure_ascii=False) + ";\nwindow.GS_DATA=\"" + base64.b64encode(packed).decode() + "\";\n"
 os.makedirs(OUT, exist_ok=True); open(os.path.join(OUT, "model.js"), "w").write(js)
+TRY = '''<div id="try" hidden><h2 id="tryh"></h2><p id="tryp" aria-live="polite"></p>
+    <div class="row"><span>Line</span><button class="step" data-line="high">High, 9 cm</button><button class="step" data-line="low">Low, 2 cm</button></div>
+    <div class="row" id="anchors"><span>Anchor</span></div>
+    <label class="row"><span>Pull</span><input type="range" id="pull" min="0" max="1000" value="0" aria-label="Pull the line"></label></div>'''
 page = open(os.path.join(HERE, "page.html")).read()
 brand = CFG.get("brand") or html.escape(CFG["name"]).replace("Star", "<b>Star</b>")
 views = CFG["views"] + ([dict(id="how", label="How it works")] if CFG.get("how") else [])
 buttons = "\n".join(f'    <button data-view="{v["id"]}" aria-pressed="{str(i == 0).lower()}">{html.escape(v["label"])}</button>' for i, v in enumerate(views))
-for k, v in dict(name=html.escape(CFG["name"]), brand=brand, description=html.escape(CFG.get("description", "")), hint=html.escape(CFG.get("hint", "")), note=html.escape(CFG.get("note", "")), buttons=buttons).items():
+for k, v in dict(name=html.escape(CFG["name"]), brand=brand, description=html.escape(CFG.get("description", "")), hint=html.escape(CFG.get("hint", "")), note=html.escape(CFG.get("note", "")), buttons=buttons, **{"try": TRY if CFG.get("try") else ""}).items():
     page = page.replace("{{" + k + "}}", v)
 open(os.path.join(OUT, "index.html"), "w").write(page)
 print(f"parts {len(out_parts)}  meshes {len(meshes)}  triangles {tris}  raw {len(blob)/1e6:.2f} MB  gz {len(packed)/1e6:.2f} MB  model.js {len(js)/1e6:.2f} MB")

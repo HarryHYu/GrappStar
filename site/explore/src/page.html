@@ -36,6 +36,12 @@ footer>*{pointer-events:auto;width:100%;max-width:560px}
 #walk:not([hidden])~*,#how:has(#walk:not([hidden])) p{min-height:44px}
 #how .steps{display:flex;gap:4px;margin-bottom:8px}
 #how .step{flex:1;padding:6px 0;font-size:13px}
+#try{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--hot);border-radius:3px;padding:10px 12px}
+#try h2{font:800 17px/1.2 "Arial Narrow","Roboto Condensed",system-ui,sans-serif;letter-spacing:.05em;text-transform:uppercase}
+#try p{color:#d5dae0;font-size:14px;margin:3px 0 6px;min-height:62px}
+#try .row{display:flex;gap:4px;margin-top:5px;align-items:center}#try .row span{width:58px;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--soft)}
+#try .step{flex:1;min-height:38px;font-size:12px}#try .step[aria-pressed=true]{background:var(--hot);border-color:var(--hot);color:#111}#try label{display:flex;gap:10px;align-items:center}
+@media (min-width:900px){#try{position:fixed;left:24px;bottom:56px;width:400px}}
 #walk{display:flex;gap:6px;margin-top:6px}#walk button{min-height:44px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}#back{flex:1}#back:disabled{opacity:.35}#next{flex:2;background:var(--hot);border-color:var(--hot);color:#111}
 #slide{display:flex;align-items:center;gap:10px;font-weight:700;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--soft)}
 input[type=range]{flex:1;height:34px;accent-color:var(--hot);background:transparent}
@@ -61,6 +67,7 @@ body.loop::after{content:"Computer drawing";position:fixed;left:14px;bottom:12px
 @media (max-height:520px) and (max-width:899px){header p,#note,#zoom button{display:none}}
 @media (max-height:520px) and (orientation:landscape) and (max-width:1000px){
   #how{position:fixed;left:8px;bottom:8px;width:44%;max-width:none}#how:has(#walk:not([hidden])) .steps{display:none}#how p,#walk:not([hidden])~*,#how:has(#walk:not([hidden])) p{min-height:0;font-size:13px}
+  #try{position:fixed;left:8px;bottom:8px;width:46%;max-width:none;padding:8px 10px}#try p{min-height:0;font-size:12px;margin:2px 0}#try .row{margin-top:3px}#try .step{min-height:32px}#try input{height:28px}
   #zoom{position:fixed;right:8px;bottom:8px;width:auto;max-width:none}#zoom button{display:none}
 }
 </style>
@@ -86,6 +93,7 @@ body.loop::after{content:"Computer drawing";position:fixed;left:14px;bottom:12px
 </div>
   <div id="card" hidden aria-live="polite"><h2></h2><small></small><div></div><button aria-label="Close">&times;</button></div>
   <div id="how" hidden><div class="steps"></div><h2></h2><p aria-live="polite"></p><div id="walk" hidden><button id="back">Back</button><button id="next">Next</button></div></div>
+  {{try}}
   <label id="slide">Together <input type="range" id="apart" min="0" max="1000" value="0" aria-label="Take the machine apart"> Apart</label>
   <div id="note">{{note}}</div>
 </footer>

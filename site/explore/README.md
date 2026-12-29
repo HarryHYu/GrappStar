@@ -39,7 +39,7 @@ Make it again: `python site/explore/src/pull_low.py <folder with node_modules: t
 
 ## For somebody with a phone and one minute
 
-One finger turns, two move and zoom, a double tap goes back to the start view. Each page says what to do first in a few words. The rover page has "Take it apart". Each page has a picture for chats (`share.jpg`, `share_pull_low.jpg`; 1200 x 630); `for_site.py` copies them as far as the website's limit of 250 files allows.
+One finger turns, two move and zoom, a double tap goes back to the start view. Each page says what to do first in a few words. The rover page has "Take it apart". Each page has a picture for chats (`share.jpg`, `share_pull_low.jpg`; 1200 x 630); `for_site.py` copies them as far as the website's limit of 249 files allows.
 
 ## Three pages and the website
 

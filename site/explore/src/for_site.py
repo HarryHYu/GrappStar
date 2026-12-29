@@ -42,9 +42,9 @@ for name in ("explore", "explore_desk", "explore_rover"):
     files = [os.path.join(d, f) for d, _, fs in os.walk(to) for f in fs]
     print(name, len(files), "files", round(sum(map(os.path.getsize, files)) / 1e6, 2), "MB")
 
-# the pictures a chat shows for a link (1200 x 630). The website may hold 250 files: copied only as far as there is room,
+# the pictures a chat shows for a link (1200 x 630). The website may hold 249 files: copied only as far as there is room,
 # and a page without its own picture shows one the website already has.
-LIMIT = 250
+LIMIT = 249                  # the website's own check fails at 250
 for folder, page, pic in (("explore", "index.html", "share.jpg"), ("explore_rover", "index.html", "share.jpg"), ("explore", "pull_low.html", "share_pull_low.jpg"), ("explore_desk", "index.html", "share.jpg")):
     path, to = os.path.join(OUT, folder, page), os.path.join(OUT, folder, pic); text = open(path).read(); tag = f'<meta property="og:image" content="{pic}">'
     assert text.count(tag) == 1, path

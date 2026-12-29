@@ -2,7 +2,7 @@
 import json
 import threading
 
-from grappstar.comms.dart import Dart
+from grappstar.comms.dart import Dart, DartError
 
 
 class SlowDart(Dart):
@@ -48,3 +48,28 @@ def test_a_status_from_before_the_command_does_not_end_the_wait():
     cancel.is_set = old_reply_arrives
     s = d.wait_phase("ANCHORED", 5.0, poll=0.05, cancel=cancel, on_poll=seen.append)
     assert s["phase"] == "ANCHORED" and [x["seq"] for x in seen if x] == ["anchored"]
+
+
+def test_a_new_stop_is_not_taken_for_answered_by_the_reply_to_an_old_one():
+    """An owed STOP is on its way (the poller). The dart takes it, its reply is slow. Meanwhile a release starts and a
+    second STOP does not get through: that one is still owed when the first reply comes in."""
+    slow, went = threading.Event(), threading.Event()
+    n = []
+
+    def stop():
+        n.append(1)
+        if len(n) == 1:
+            went.set()
+            slow.wait(3.0)              # the reply to the owed stop
+            return "ok"
+        raise DartError("no answer")    # the new STOP does not get through
+
+    d = SlowDart({"/stop": stop})
+    d.stop_owed = True
+    th = threading.Thread(target=d.pay_stop, daemon=True)
+    th.start()
+    assert went.wait(2.0)
+    assert d.safe_stop(fast=True) is False and d.stop_owed
+    slow.set()
+    th.join(2.0)
+    assert d.stop_owed, "the new STOP was forgotten: nobody sends it again"

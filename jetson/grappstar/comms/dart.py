@@ -85,6 +85,7 @@ class Dart:
         self._rate_lock = threading.Lock()
         self._status_sent = -1e9        # time.monotonic(): a clock that is set back must not make a caller wait
         self.stop_owed = False          # a /stop was asked for and the dart has not answered it yet
+        self._stop_n = 0                # counts them: an answer to an old /stop does not settle a newer one
         self._clock: list = []
         self._last_tms = None
 
@@ -197,17 +198,23 @@ class Dart:
     def stop(self, disarm: bool = True) -> str:
         """All motors off, abort any sequence. v4: also disarms unless disarm=False."""
         self._log("dart_tx", {"stop": True, "disarm": disarm})
+        n = self._stop_n
         r = self._get("/stop" if disarm else "/stop?disarm=0", retries=2)
-        self.stop_owed = False
+        self._stop_paid(n)
         return r
+
+    def _stop_paid(self, n: int) -> None:
+        if n == self._stop_n:           # else somebody asked for another STOP meanwhile, and that one is not answered yet
+            self.stop_owed = False
 
     def pay_stop(self) -> None:
         """Send a STOP that did not get through (stop_owed). The DartPoller calls this at every poll; every command
         that starts something calls it first, so an old STOP can never end a newer sequence. Raises DartError when the
         dart still does not answer."""
         if self.stop_owed:
+            n = self._stop_n
             self._get("/stop", timeout=0.8, retries=0)
-            self.stop_owed = False
+            self._stop_paid(n)
             self._log("dart_tx", {"stop": True, "owed": True})
 
     def arm(self, on: bool = True, auto: bool = False) -> dict:
@@ -275,11 +282,13 @@ class Dart:
     def safe_stop(self, fast: bool = False) -> bool:
         """Best-effort stop that never raises. fast=True: one short try (for ESTOP paths). A stop that does not get
         through stays owed: the poller sends it again until the dart answers."""
+        self._stop_n += 1
+        n = self._stop_n
         self.stop_owed = True
         try:
             if fast:
                 self._get("/stop", timeout=0.4, retries=0)
-                self.stop_owed = False
+                self._stop_paid(n)
             else:
                 self.stop()
             return True

@@ -60,3 +60,36 @@ def test_stuck_attitude_does_not_bend_the_range(quat):
     assert res.range_m == pytest.approx(good.range_m, rel=0.12), (res.range_m, res.launch_pitch_deg, res.v0)
     assert res.launch_pitch_deg == pytest.approx(34.0, abs=1.0), (res.range_m, res.launch_pitch_deg, res.v0)
     assert res.v0 == pytest.approx(good.v0, rel=0.12)
+
+
+# ---------------------------------------------------------------- calibration files with nonsense
+
+def _dart_file(**kw):
+    return dict({"model": "fisheye", "K": [[305.6, 0, 359.5], [0, 271.6, 239.5], [0, 0, 1]], "D": [0, 0, 0, 0],
+                 "size": [720, 480]}, **kw)
+
+
+@pytest.mark.parametrize("d", [
+    _dart_file(K=[[float("nan"), 0, 359.5], [0, 271.6, 239.5], [0, 0, 1]]),
+    _dart_file(K=[[None, 0, 359.5], [0, 271.6, 239.5], [0, 0, 1]]),
+    _dart_file(K=[[0, 0, 359.5], [0, 271.6, 239.5], [0, 0, 1]]),
+    _dart_file(K=[[305.6, 0, 5000], [0, 271.6, 239.5], [0, 0, 1]]),
+    _dart_file(D=[float("nan")] * 4),
+    _dart_file(size=[7200, 4800]),
+    _dart_file(size=[0, 0]),
+    {"fx": 900, "fy": 900},
+], ids=["nan", "null", "zero", "centre outside", "nan bend", "wrong size", "no size", "rover file"])
+def test_broken_dart_lens_file_is_not_used(tmp_path, d):
+    """A calibration that went wrong writes NaN. Every picture then turned black: NO GO, "flat black screen", for each
+    landing, however good. Such a file counts as missing, and the page says so."""
+    from grappstar.vision.lens import DartLens
+    p = tmp_path / "dartcam.json"
+    p.write_text(json.dumps(d))
+    a = App(AppConfig(runs_dir=str(tmp_path), dart_cam_calib=str(p)))
+    a._load_dart_lens()
+    lens = a.cfg.mission.dart_lens
+    assert lens is not None and lens.hfov_deg() == pytest.approx(DartLens.equidistant().hfov_deg(), abs=0.5), \
+        lens and lens.hfov_deg()
+    assert any("dartcam.json" in n for n in a.cfg.notes)
+    ground = np.random.default_rng(1).integers(60, 200, (480, 720, 3), dtype=np.uint8)
+    assert lens.rectify(ground).mean() > 40

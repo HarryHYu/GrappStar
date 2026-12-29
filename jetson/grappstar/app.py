@@ -61,7 +61,7 @@ class AppConfig:
     dart_hfov_deg: Optional[float] = None  # without a calibration: the Caddx Ant guess (vision.lens.DEFAULT_HFOV_DEG)
     dart_aspect: str = "4:3"
     dart_video_latency_s: float = 0.06    # capture delay of the dart video (MEASURE: learn latency)
-    notes: list = field(default_factory=list)   # what is wrong with settings.json, for the page (cli.site_settings)
+    notes: list = field(default_factory=list)   # what is wrong with settings.json or a calibration file, for the page (cli.site_settings)
     mission: MissionConfig = field(default_factory=MissionConfig)
 
 
@@ -154,6 +154,8 @@ class App:
             c.mission.dart_lens = lens
             c.mission.video_latency_s = 0.0 if self.sim else float(c.dart_video_latency_s)
             self.syslog.info(f"dart lens: {lens.source}, horizontal FOV {lens.hfov_deg():.0f} deg")
+            if "IS NOT USED" in lens.source:
+                self.cfg.notes.append(f"dart camera: {lens.source.split('; ')[-1]}.")
             if "not measured" in lens.source:
                 self.syslog.warn("dart camera lens not calibrated: python3 -m grappstar.vision.calibrate dart "
                                  "(README section 7b)")

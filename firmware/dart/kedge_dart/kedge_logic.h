@@ -1218,6 +1218,7 @@ struct Kedge {
         // a stall is its far stop (in air once the dart is over: normal) or a dart it cannot lift: either way fold it
         bool st = soloStalled(KICK, now, tu.legStallMs);
         if (st || !dir[KICK] || (overT && now - overT >= tu.legOverMs)) {
+          if (!st && !overT && tk) kickKnown = false;   // time over, not lifted (a weak motor just under the stall line): the count is no travel, its first stall is the fold stop
           startLegFold(now, st ? "righting: leg stalled (its far stop or a load), folding" : "righting: leg folding");
         }
         break;

@@ -1,0 +1,173 @@
+bed_a35_p100_r5 bed d=5 v=.08 pack=p5_loose.bin angle=35 part=1 rope=5
+bed_a50_p100_r5 bed d=5 v=.08 pack=p5_loose.bin angle=50 part=1 rope=5
+bed_a50_p50_r5 bed d=5 v=.08 pack=p5_loose.bin angle=50 part=0.5 rope=5
+bed_a70_p100_r5 bed d=5 v=.08 pack=p5_loose.bin angle=70 part=1 rope=5
+damp_a35_p100_r5 damp d=5 v=.08 pack=p5_1.bin angle=35 part=1 rope=5
+damp_a50_p100_r5 damp d=5 v=.08 pack=p5_1.bin angle=50 part=1 rope=5
+damp_a50_p50_r5 damp d=5 v=.08 pack=p5_1.bin angle=50 part=0.5 rope=5
+damp_a70_p100_r5 damp d=5 v=.08 pack=p5_1.bin angle=70 part=1 rope=5
+dense_a35_p100_r5 sand d=5 v=.08 pack=p5_dense.bin angle=35 part=1 rope=5
+dense_a45_p100_r5 sand d=5 v=.08 pack=p5_dense.bin angle=45 part=1 rope=5
+dense_a50_p100_r5 sand d=5 v=.08 pack=p5_dense.bin angle=50 part=1 rope=5
+dense_a50_p50_r5 sand d=5 v=.08 pack=p5_dense.bin angle=50 part=0.5 rope=5
+dense_a70_p100_r5 sand d=5 v=.08 pack=p5_dense.bin angle=70 part=1 rope=5
+loose_a35_p100_r5 sand d=5 v=.08 pack=p5_loose.bin angle=35 part=1 rope=5
+loose_a45_p100_r5 sand d=5 v=.08 pack=p5_loose.bin angle=45 part=1 rope=5
+loose_a50_p100_r5 sand d=5 v=.08 pack=p5_loose.bin angle=50 part=1 rope=5
+loose_a50_p50_r5 sand d=5 v=.08 pack=p5_loose.bin angle=50 part=0.5 rope=5
+loose_a70_p100_r5 sand d=5 v=.08 pack=p5_loose.bin angle=70 part=1 rope=5
+moist_a35_p100_r0_s1 moist d=5 v=.08 pack=p5_1.bin angle=35 part=1 rope=0
+moist_a35_p100_r10_s1 moist d=5 v=.08 pack=p5_1.bin angle=35 part=1 rope=10
+moist_a35_p100_r20_s1 moist d=5 v=.08 pack=p5_1.bin angle=35 part=1 rope=20
+moist_a35_p100_r30_s1 moist d=5 v=.08 pack=p5_1.bin angle=35 part=1 rope=30
+moist_a35_p100_r5_lock moist d=5 v=.08 pack=p5_1.bin rope=5 angle=35 lock=1
+moist_a35_p100_r5_s1 moist d=5 v=.08 pack=p5_1.bin angle=35 part=1 rope=5 snap=runs/snap_moist_a35_p100_r5
+moist_a35_p100_r5_s2 moist d=5 v=.08 pack=p5_2.bin angle=35 rope=5 part=1
+moist_a35_p100_r5_s3 moist d=5 v=.08 pack=p5_3.bin angle=35 rope=5 part=1
+moist_a35_p50_r0_s1 moist d=5 v=.08 pack=p5_1.bin angle=35 part=0.5 rope=0
+moist_a35_p50_r10_s1 moist d=5 v=.08 pack=p5_1.bin angle=35 part=0.5 rope=10
+moist_a35_p50_r20_s1 moist d=5 v=.08 pack=p5_1.bin angle=35 part=.5 rope=20
+moist_a35_p50_r20_s1 moist d=5 v=.08 pack=p5_1.bin angle=35 part=0.5 rope=20
+moist_a35_p50_r30_s1 moist d=5 v=.08 pack=p5_1.bin angle=35 part=0.5 rope=30
+moist_a35_p50_r5_s1 moist d=5 v=.08 pack=p5_1.bin angle=35 part=0.5 rope=5 snap=runs/snap_moist_a35_p50_r5
+moist_a45_p100_r0_s1 moist d=5 v=.08 pack=p5_1.bin angle=45 part=1 rope=0
+moist_a45_p100_r10_s1 moist d=5 v=.08 pack=p5_1.bin angle=45 part=1 rope=10
+moist_a45_p100_r20_s1 moist d=5 v=.08 pack=p5_1.bin angle=45 part=1 rope=20
+moist_a45_p100_r30_s1 moist d=5 v=.08 pack=p5_1.bin angle=45 part=1 rope=30
+moist_a45_p100_r5_s1 moist d=5 v=.08 pack=p5_1.bin angle=45 part=1 rope=5 snap=runs/snap_moist_a45_p100_r5
+moist_a45_p100_r5_s2 moist d=5 v=.08 pack=p5_2.bin angle=45 rope=5 part=1
+moist_a45_p100_r5_s3 moist d=5 v=.08 pack=p5_3.bin angle=45 rope=5 part=1
+moist_a45_p50_r0_s1 moist d=5 v=.08 pack=p5_1.bin angle=45 part=0.5 rope=0
+moist_a45_p50_r10_s1 moist d=5 v=.08 pack=p5_1.bin angle=45 part=0.5 rope=10
+moist_a45_p50_r20_s1 moist d=5 v=.08 pack=p5_1.bin angle=45 part=.5 rope=20
+moist_a45_p50_r20_s1 moist d=5 v=.08 pack=p5_1.bin angle=45 part=0.5 rope=20
+moist_a45_p50_r30_s1 moist d=5 v=.08 pack=p5_1.bin angle=45 part=0.5 rope=30
+moist_a45_p50_r5_s1 moist d=5 v=.08 pack=p5_1.bin angle=45 part=0.5 rope=5 snap=runs/snap_moist_a45_p50_r5
+moist_a50_p100_r0_s1 moist d=5 v=.08 pack=p5_1.bin angle=50 part=1 rope=0
+moist_a50_p100_r10_s1 moist d=5 v=.08 pack=p5_1.bin angle=50 part=1 rope=10
+moist_a50_p100_r20_ropex120 moist d=5 v=.08 pack=p5_1.bin ropex=120 angle=50 rope=20
+moist_a50_p100_r20_ropex140 moist d=5 v=.08 pack=p5_1.bin ropex=140 angle=50 rope=20
+moist_a50_p100_r20_s1 moist d=5 v=.08 pack=p5_1.bin angle=50 part=1 rope=20
+moist_a50_p100_r30_s1 moist d=5 v=.08 pack=p5_1.bin angle=50 part=1 rope=30
+moist_a50_p100_r5_E5 moist d=5 v=.08 pack=p5_1.bin E=5e6 angle=50 rope=5
+moist_a50_p100_r5_lock moist d=5 v=.08 pack=p5_1.bin rope=5 angle=50 lock=1 snap=runs/snap_moist_a50_p100_r5_lock
+moist_a50_p100_r5_lock_nobody moist d=5 v=.08 pack=p5_1.bin rope=5 angle=50 lock=1 body=0
+moist_a50_p100_r5_m1000 moist d=5 v=.08 pack=p5_1.bin rope=5 m=1.0 angle=50
+moist_a50_p100_r5_muw2 moist d=5 v=.08 pack=p5_1.bin muw=.2 angle=50 rope=5
+moist_a50_p100_r5_muw6 moist d=5 v=.08 pack=p5_1.bin muw=.6 angle=50 rope=5
+moist_a50_p100_r5_nobody moist d=5 v=.08 pack=p5_1.bin rope=5 angle=50 body=0
+moist_a50_p100_r5_ropex120 moist d=5 v=.08 pack=p5_1.bin ropex=120 angle=50 rope=5
+moist_a50_p100_r5_ropex120_s2 moist d=5 v=.08 pack=p5_2.bin ropex=120 angle=50 rope=5
+moist_a50_p100_r5_ropex120_s3 moist d=5 v=.08 pack=p5_3.bin ropex=120 angle=50 rope=5
+moist_a50_p100_r5_ropex140 moist d=5 v=.08 pack=p5_1.bin ropex=140 angle=50 rope=5
+moist_a50_p100_r5_ropez5 moist d=5 v=.08 pack=p5_1.bin rope=5 ropez=5 angle=50
+moist_a50_p100_r5_ropez5_s2 moist d=5 v=.08 pack=p5_2.bin ropez=5 angle=50 rope=5
+moist_a50_p100_r5_ropez5_s3 moist d=5 v=.08 pack=p5_3.bin ropez=5 angle=50 rope=5
+moist_a50_p100_r5_rpm-100 moist d=5 v=.08 pack=p5_1.bin rope=5 angle=50 rpm=-100
+moist_a50_p100_r5_rpm-400 moist d=5 v=.08 pack=p5_1.bin rope=5 angle=50 rpm=-400
+moist_a50_p100_r5_rpm100 moist d=5 v=.08 pack=p5_1.bin rope=5 angle=50 rpm=100
+moist_a50_p100_r5_rpm400 moist d=5 v=.08 pack=p5_1.bin rope=5 angle=50 rpm=400
+moist_a50_p100_r5_s1 moist d=5 v=.08 pack=p5_1.bin angle=50 part=1 rope=5 snap=runs/snap_moist_a50_p100_r5
+moist_a50_p100_r5_s2 moist d=5 v=.08 pack=p5_2.bin angle=50 rope=5 part=1
+moist_a50_p100_r5_s3 moist d=5 v=.08 pack=p5_3.bin angle=50 rope=5 part=1
+moist_a50_p100_r5_v04 moist d=5 v=.04 pack=p5_1.bin angle=50 rope=5
+moist_a50_p100_r5_v16 moist d=5 v=.16 pack=p5_1.bin angle=50 rope=5
+moist_a50_p50_r0_s1 moist d=5 v=.08 pack=p5_1.bin angle=50 part=0.5 rope=0
+moist_a50_p50_r10_s1 moist d=5 v=.08 pack=p5_1.bin angle=50 part=0.5 rope=10
+moist_a50_p50_r20_s1 moist d=5 v=.08 pack=p5_1.bin angle=50 part=0.5 rope=20
+moist_a50_p50_r30_s1 moist d=5 v=.08 pack=p5_1.bin angle=50 part=0.5 rope=30
+moist_a50_p50_r5_lock moist d=5 v=.08 pack=p5_1.bin rope=5 angle=50 part=.5 lock=1
+moist_a50_p50_r5_s1 moist d=5 v=.08 pack=p5_1.bin angle=50 part=0.5 rope=5 snap=runs/snap_moist_a50_p50_r5
+moist_a50_p50_r5_s2 moist d=5 v=.08 pack=p5_2.bin angle=50 rope=5 part=0.5
+moist_a50_p50_r5_s3 moist d=5 v=.08 pack=p5_3.bin angle=50 rope=5 part=0.5
+moist_a70_p100_r0_s1 moist d=5 v=.08 pack=p5_1.bin angle=70 part=1 rope=0
+moist_a70_p100_r10_s1 moist d=5 v=.08 pack=p5_1.bin angle=70 part=1 rope=10
+moist_a70_p100_r20_s1 moist d=5 v=.08 pack=p5_1.bin angle=70 part=1 rope=20
+moist_a70_p100_r30_s1 moist d=5 v=.08 pack=p5_1.bin angle=70 part=1 rope=30
+moist_a70_p100_r5_lock moist d=5 v=.08 pack=p5_1.bin rope=5 angle=70 lock=1
+moist_a70_p100_r5_s1 moist d=5 v=.08 pack=p5_1.bin angle=70 part=1 rope=5 snap=runs/snap_moist_a70_p100_r5
+moist_a70_p100_r5_s2 moist d=5 v=.08 pack=p5_2.bin angle=70 rope=5 part=1
+moist_a70_p100_r5_s3 moist d=5 v=.08 pack=p5_3.bin angle=70 rope=5 part=1
+moist_a70_p50_r0_s1 moist d=5 v=.08 pack=p5_1.bin angle=70 part=0.5 rope=0
+moist_a70_p50_r10_s1 moist d=5 v=.08 pack=p5_1.bin angle=70 part=0.5 rope=10
+moist_a70_p50_r20_s1 moist d=5 v=.08 pack=p5_1.bin angle=70 part=.5 rope=20
+moist_a70_p50_r20_s1 moist d=5 v=.08 pack=p5_1.bin angle=70 part=0.5 rope=20
+moist_a70_p50_r30_s1 moist d=5 v=.08 pack=p5_1.bin angle=70 part=0.5 rope=30
+moist_a70_p50_r5_s1 moist d=5 v=.08 pack=p5_1.bin angle=70 part=0.5 rope=5 snap=runs/snap_moist_a70_p50_r5
+moistsmooth_a50_p100_r5 moistsmooth d=5 v=.08 pack=p5_1.bin angle=50 rope=5
+moistsmooth_a70_p100_r5 moistsmooth d=5 v=.08 pack=p5_1.bin angle=70 rope=5
+sand_a35_p100_r0_s1 sand d=5 v=.08 pack=p5_1.bin angle=35 part=1 rope=0
+sand_a35_p100_r10_s1 sand d=5 v=.08 pack=p5_1.bin angle=35 part=1 rope=10
+sand_a35_p100_r20_s1 sand d=5 v=.08 pack=p5_1.bin angle=35 part=1 rope=20
+sand_a35_p100_r30_s1 sand d=5 v=.08 pack=p5_1.bin angle=35 part=1 rope=30
+sand_a35_p100_r5_lock sand d=5 v=.08 pack=p5_1.bin rope=5 angle=35 lock=1
+sand_a35_p100_r5_s1 sand d=5 v=.08 pack=p5_1.bin angle=35 part=1 rope=5 snap=runs/snap_sand_a35_p100_r5
+sand_a35_p100_r5_s2 sand d=5 v=.08 pack=p5_2.bin angle=35 rope=5 part=1
+sand_a35_p100_r5_s3 sand d=5 v=.08 pack=p5_3.bin angle=35 rope=5 part=1
+sand_a35_p50_r0_s1 sand d=5 v=.08 pack=p5_1.bin angle=35 part=0.5 rope=0
+sand_a35_p50_r10_s1 sand d=5 v=.08 pack=p5_1.bin angle=35 part=0.5 rope=10
+sand_a35_p50_r20_s1 sand d=5 v=.08 pack=p5_1.bin angle=35 part=0.5 rope=20
+sand_a35_p50_r30_s1 sand d=5 v=.08 pack=p5_1.bin angle=35 part=0.5 rope=30
+sand_a35_p50_r5_s1 sand d=5 v=.08 pack=p5_1.bin angle=35 part=0.5 rope=5 snap=runs/snap_sand_a35_p50_r5
+sand_a45_p100_r0_s1 sand d=5 v=.08 pack=p5_1.bin angle=45 part=1 rope=0
+sand_a45_p100_r10_s1 sand d=5 v=.08 pack=p5_1.bin angle=45 part=1 rope=10
+sand_a45_p100_r20_s1 sand d=5 v=.08 pack=p5_1.bin angle=45 part=1 rope=20
+sand_a45_p100_r30_s1 sand d=5 v=.08 pack=p5_1.bin angle=45 part=1 rope=30
+sand_a45_p100_r5_s1 sand d=5 v=.08 pack=p5_1.bin angle=45 part=1 rope=5 snap=runs/snap_sand_a45_p100_r5
+sand_a45_p100_r5_s2 sand d=5 v=.08 pack=p5_2.bin angle=45 rope=5 part=1
+sand_a45_p100_r5_s3 sand d=5 v=.08 pack=p5_3.bin angle=45 rope=5 part=1
+sand_a45_p50_r0_s1 sand d=5 v=.08 pack=p5_1.bin angle=45 part=0.5 rope=0
+sand_a45_p50_r10_s1 sand d=5 v=.08 pack=p5_1.bin angle=45 part=0.5 rope=10
+sand_a45_p50_r20_s1 sand d=5 v=.08 pack=p5_1.bin angle=45 part=0.5 rope=20
+sand_a45_p50_r30_s1 sand d=5 v=.08 pack=p5_1.bin angle=45 part=0.5 rope=30
+sand_a45_p50_r5_s1 sand d=5 v=.08 pack=p5_1.bin angle=45 part=0.5 rope=5 snap=runs/snap_sand_a45_p50_r5
+sand_a50_p100_r0_s1 sand d=5 v=.08 pack=p5_1.bin angle=50 part=1 rope=0
+sand_a50_p100_r10_s1 sand d=5 v=.08 pack=p5_1.bin angle=50 part=1 rope=10
+sand_a50_p100_r20_ropex120 sand d=5 v=.08 pack=p5_1.bin ropex=120 angle=50 rope=20
+sand_a50_p100_r20_ropex140 sand d=5 v=.08 pack=p5_1.bin ropex=140 angle=50 rope=20
+sand_a50_p100_r20_s1 sand d=5 v=.08 pack=p5_1.bin angle=50 part=1 rope=20
+sand_a50_p100_r30_s1 sand d=5 v=.08 pack=p5_1.bin angle=50 part=1 rope=30
+sand_a50_p100_r5_E5 sand d=5 v=.08 pack=p5_1.bin E=5e6 angle=50 rope=5
+sand_a50_p100_r5_lock sand d=5 v=.08 pack=p5_1.bin rope=5 angle=50 lock=1 snap=runs/snap_sand_a50_p100_r5_lock
+sand_a50_p100_r5_lock_nobody sand d=5 v=.08 pack=p5_1.bin rope=5 angle=50 lock=1 body=0
+sand_a50_p100_r5_m1000 sand d=5 v=.08 pack=p5_1.bin rope=5 m=1.0 angle=50
+sand_a50_p100_r5_muw2 sand d=5 v=.08 pack=p5_1.bin muw=.2 angle=50 rope=5
+sand_a50_p100_r5_muw6 sand d=5 v=.08 pack=p5_1.bin muw=.6 angle=50 rope=5
+sand_a50_p100_r5_nobody sand d=5 v=.08 pack=p5_1.bin rope=5 angle=50 body=0
+sand_a50_p100_r5_ropex120 sand d=5 v=.08 pack=p5_1.bin ropex=120 angle=50 rope=5
+sand_a50_p100_r5_ropex120_s2 sand d=5 v=.08 pack=p5_2.bin ropex=120 angle=50 rope=5
+sand_a50_p100_r5_ropex120_s3 sand d=5 v=.08 pack=p5_3.bin ropex=120 angle=50 rope=5
+sand_a50_p100_r5_ropex140 sand d=5 v=.08 pack=p5_1.bin ropex=140 angle=50 rope=5
+sand_a50_p100_r5_ropez5 sand d=5 v=.08 pack=p5_1.bin rope=5 ropez=5 angle=50
+sand_a50_p100_r5_ropez5_s2 sand d=5 v=.08 pack=p5_2.bin ropez=5 angle=50 rope=5
+sand_a50_p100_r5_ropez5_s3 sand d=5 v=.08 pack=p5_3.bin ropez=5 angle=50 rope=5
+sand_a50_p100_r5_rpm-100 sand d=5 v=.08 pack=p5_1.bin rope=5 angle=50 rpm=-100
+sand_a50_p100_r5_rpm-400 sand d=5 v=.08 pack=p5_1.bin rope=5 angle=50 rpm=-400
+sand_a50_p100_r5_rpm100 sand d=5 v=.08 pack=p5_1.bin rope=5 angle=50 rpm=100
+sand_a50_p100_r5_rpm400 sand d=5 v=.08 pack=p5_1.bin rope=5 angle=50 rpm=400
+sand_a50_p100_r5_s1 sand d=5 v=.08 pack=p5_1.bin angle=50 part=1 rope=5 snap=runs/snap_sand_a50_p100_r5
+sand_a50_p100_r5_s2 sand d=5 v=.08 pack=p5_2.bin angle=50 rope=5 part=1
+sand_a50_p100_r5_s3 sand d=5 v=.08 pack=p5_3.bin angle=50 rope=5 part=1
+sand_a50_p100_r5_v04 sand d=5 v=.04 pack=p5_1.bin angle=50 rope=5
+sand_a50_p100_r5_v16 sand d=5 v=.16 pack=p5_1.bin angle=50 rope=5
+sand_a50_p50_r0_s1 sand d=5 v=.08 pack=p5_1.bin angle=50 part=0.5 rope=0
+sand_a50_p50_r10_s1 sand d=5 v=.08 pack=p5_1.bin angle=50 part=0.5 rope=10
+sand_a50_p50_r20_s1 sand d=5 v=.08 pack=p5_1.bin angle=50 part=0.5 rope=20
+sand_a50_p50_r30_s1 sand d=5 v=.08 pack=p5_1.bin angle=50 part=0.5 rope=30
+sand_a50_p50_r5_lock sand d=5 v=.08 pack=p5_1.bin rope=5 angle=50 part=.5 lock=1
+sand_a50_p50_r5_s1 sand d=5 v=.08 pack=p5_1.bin angle=50 part=0.5 rope=5 snap=runs/snap_sand_a50_p50_r5
+sand_a50_p50_r5_s2 sand d=5 v=.08 pack=p5_2.bin angle=50 rope=5 part=0.5
+sand_a50_p50_r5_s3 sand d=5 v=.08 pack=p5_3.bin angle=50 rope=5 part=0.5
+sand_a70_p100_r0_s1 sand d=5 v=.08 pack=p5_1.bin angle=70 part=1 rope=0
+sand_a70_p100_r10_s1 sand d=5 v=.08 pack=p5_1.bin angle=70 part=1 rope=10
+sand_a70_p100_r20_s1 sand d=5 v=.08 pack=p5_1.bin angle=70 part=1 rope=20
+sand_a70_p100_r30_s1 sand d=5 v=.08 pack=p5_1.bin angle=70 part=1 rope=30
+sand_a70_p100_r5_lock sand d=5 v=.08 pack=p5_1.bin rope=5 angle=70 lock=1
+sand_a70_p100_r5_s1 sand d=5 v=.08 pack=p5_1.bin angle=70 part=1 rope=5 snap=runs/snap_sand_a70_p100_r5
+sand_a70_p100_r5_s2 sand d=5 v=.08 pack=p5_2.bin angle=70 rope=5 part=1
+sand_a70_p100_r5_s3 sand d=5 v=.08 pack=p5_3.bin angle=70 rope=5 part=1
+sand_a70_p50_r0_s1 sand d=5 v=.08 pack=p5_1.bin angle=70 part=0.5 rope=0
+sand_a70_p50_r10_s1 sand d=5 v=.08 pack=p5_1.bin angle=70 part=0.5 rope=10
+sand_a70_p50_r20_s1 sand d=5 v=.08 pack=p5_1.bin angle=70 part=0.5 rope=20
+sand_a70_p50_r30_s1 sand d=5 v=.08 pack=p5_1.bin angle=70 part=0.5 rope=30
+sand_a70_p50_r5_s1 sand d=5 v=.08 pack=p5_1.bin angle=70 part=0.5 rope=5 snap=runs/snap_sand_a70_p50_r5

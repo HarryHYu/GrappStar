@@ -22,7 +22,7 @@
 
 ## The one sentence to keep ready
 
-"We do not know how many rovers it saves. We know that in our calculation a high line spoils every anchor, and we can test the tipping part with a toy car in ten minutes."
+"We do not know how many rovers it saves. We know that in our calculation a high line spoils every anchor of 20 N or more, and we can test the tipping part with a toy car in ten minutes."
 
 ---
 

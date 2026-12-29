@@ -16,7 +16,7 @@ Newtons it must hold, middle value. 10 N is about 1 kg on a luggage scale.
 
 In brackets: our old guesses / the grain simulation. **The third sum lands beside the simulation, not beside our guesses.** So plan with the higher number of each pair. If the real drag is a quarter higher still, the 10 kg rover needs about 85 N. Only a pull in sand can tell.
 
-**A lower line gives more than a stronger anchor.** Same anchor (55 N, sits 90), line at 55, 18 and 8 cm over hard ground: 5 kg saves 6, 25, 34. 7 kg: 7, 25, 29. 10 kg: 9, 22, 23.
+**From 55 cm, a lower line gives more than a stronger anchor, if the anchor holds about 20 N or more.** At 18 cm twice the strength is worth at least as much, and at 10 N or less strength comes first ([second version of the paper](../note_2/paper.pdf)). Same anchor (55 N, sits 90), line at 55, 18 and 8 cm over hard ground: 5 kg saves 6, 25, 34. 7 kg: 7, 25, 29. 10 kg: 9, 22, 23.
 
 ## The winch: what must arrive at the rover, line at 8 cm?
 

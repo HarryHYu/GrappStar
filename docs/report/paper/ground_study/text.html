@@ -1,0 +1,70 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Can a webcam tell a small rover where the ground is soft?</title>
+<style>
+@page{size:A4;margin:15mm 16mm 15mm}
+body{font:9.3pt/1.28 'Liberation Serif',Times,serif;color:#111;margin:0}
+h1{font:bold 16pt/1.15 'Liberation Sans',Arial;margin:0 0 3pt}h2{font:bold 10.4pt/1.2 'Liberation Sans',Arial;margin:7pt 0 2pt;break-after:avoid}
+.by{font-size:9pt;color:#333;margin:0 0 5pt}.abs{border:.6pt solid #444;padding:4pt 7pt;margin:0 0 5pt}p{margin:0 0 4pt;text-align:justify;hyphens:auto}
+table{border-collapse:collapse;width:100%;font-size:8.4pt;line-height:1.2;margin:3pt 0 5pt;break-inside:avoid}th{text-align:left;vertical-align:bottom;border-top:.9pt solid #111;border-bottom:.6pt solid #111;padding:1.6pt 4pt}td{padding:1.4pt 4pt;vertical-align:top}tr:last-child td{border-bottom:.9pt solid #111}
+td.n,th.n{text-align:right}figure{margin:4pt 0 6pt;break-inside:avoid}figure img{width:100%;display:block}figcaption,.cap{font-size:8.6pt;line-height:1.22;margin:2pt 0 0}.cap{margin:5pt 0 1pt;break-after:avoid}ol{margin:2pt 0 4pt;padding-left:15pt}li{margin:0 0 2pt}.ref li{font-size:8.2pt;line-height:1.2}a{color:#111;text-decoration:none}
+</style>
+<h1>Can a webcam tell a small rover<br>where the ground is soft?</h1>
+<p class="by">Draft of 29 December 2026, a school project. No picture in this note comes from our rover: every measurement was made on photo sets that others took and marked.</p>
+<div class="abs"><b>In short: it can paint the ground, but it cannot yet pick a landing spot.</b> A small network got {eve_px} of the pixels right on everyday photos and {rob_px} on pictures from a walking robot. On the walking robot's {rob_n} pictures, {rob_had} had a good landing spot according to the people who marked them. The network found <b>{rob_good}</b> of these. It suggested {rob_given} spots there, and none was on soft ground. A good pixel score can hide a useless decision.</div>
+
+<h2>1. The question, and when it was fixed</h2>
+<p>A rover throws an anchor ahead of itself to pull itself out. The anchor should land on soft soil or sand, away from stones. Can one picture from a cheap camera say where that is, 3 to 5 m ahead?</p>
+<p><b>Not everything here was fixed before looking.</b> The network was built first, and its pixel scores and spot counts were measured before this note was planned. Fixed in writing and committed before they were run (<i>PLAN.md</i>): the count of good spots that existed (Table 2), the comparison with a second judge (Table 4) and the learning curve (Table 5).</p>
+
+<h2>2. The network and the rule</h2>
+<p>The network is MobileNetV3-Large with a light segmentation head [5], 3.2 million weights, started from ImageNet weights and trained on an ordinary processor for about 100 minutes. It gives every point one of four answers: soft soil or sand, grass, stones or hard ground, unknown. One picture takes {ms4} ms on four cores of the test computer and {ms1} ms on one. It was not timed on the rover's computer.</p>
+<p><b>The landing rule</b> assumes flat ground. It looks 3 to 5 m ahead for a disc of 30 cm radius of which at least three quarters are soft, with the network 85 % sure, and no stones or hard ground within 60 cm. If there is none it says "no good spot". A spot <b>was soft</b> if at least three quarters of its disc are marked soft by people. A picture <b>had a good spot</b> if the same rule, run on the people's marks, finds one. The camera of these photo sets is not ours, so one camera was assumed (0.5 m high, 10 degrees down, 73 degrees wide). The distances in metres are therefore not real; the rule was tested on a region of the picture.</p>
+
+<h2>3. Four test sets</h2>
+<p class="cap"><b>Table 1.</b> Pictures the network never trained on.</p>
+{sets}
+<p>Training used 1300 other GOOSE pictures, 1400 other COCO photos (the same licences) and 510 GOOSE-Ex pictures from other scenarios than the test ones. Another 90 of those served to choose the sureness needed by the rule. The last two test sets come from the same two machines as part of the training, and places can recur.</p>
+
+<h2>4. What a pixel score hides</h2>
+<p class="cap"><b>Table 2.</b> Point by point, and then the decision.</p>
+{hidden}
+<p>On everyday photos the network is right about most points, and {eve_good} of its {eve_given} spots were soft; {eve_had} pictures had one. On the excavator it gave {exc_given} spots, {exc_good} of them soft, and {exc_had} pictures had one. <b>On the walking robot, the set nearest to a small rover in height, the decision fails completely</b>, although {rob_px} of the points are right: most points there are sky, trees and other things that are easy and do not matter for the throw. The count of spots given there is very small, so "none was soft" alone would say little. The stronger number is that {rob_had} pictures had a good spot and the network found {rob_good}.</p>
+
+<h2>5. Dark gravel and dark soil look alike</h2>
+<p class="cap"><b>Table 3.</b> What the network says for each kind of ground, percent of points, both GOOSE-Ex machines together.</p>
+{conf}
+<figure><img src="confusion.jpg"><figcaption><b>Figure 1.</b> Photo, people's marks, network. Orange soft, red stones or hard. Rough, dark, stony ground is painted as soil. These two are among the worst of all test pictures, chosen to show the mistake, not typical ones. GOOSE-Ex [4], CC BY-SA 4.0, resized and painted over.</figcaption></figure>
+<p>This is the dangerous direction: an anchor sent to "soft" ground that is stone. In grey light, wet and dark, colour and grain are nearly the same, and one picture holds no other clue.</p>
+
+<h2>6. Against a much smaller judge</h2>
+<p>Another part of this project made a small judge for single squares of ground [6]: decision trees on colour and roughness, and a second version with features from a small pretrained network. Its own program cut squares of one kind of ground each, and all answered the same squares.</p>
+<p class="cap"><b>Table 4.</b> The same squares. "Earth" includes sand.</p>
+{compare}
+<p>The small judge is careful: on the excavator squares it <b>never</b> calls earth soft, and calls a stone soft at most once. That is safe there and of no use for finding soft ground. Our network with the whole photo finds most of the earth, and pays with stone and hard squares called soft. <b>It is not an even contest:</b> our network learned from far more pictures, among them other scenarios of the same excavator, while the small judge never saw that set. And our network was built to see the whole photo: given only the square it finds far less soft ground.</p>
+
+<h2>7. What 300 pictures of our own would add</h2>
+<p>We cannot run that experiment: there are no pictures from our rover. What we could measure is what pictures from the <i>test machines</i> (other scenarios) add.</p>
+<p class="cap"><b>Table 5.</b> Learning curve. One run for each line, from the same first network.</p>
+{curve}
+<figure><img src="curve.svg"><figcaption><b>Figure 2.</b> The lines "0" to "510" of Table 5, six minutes of further training each.</figcaption></figure>
+{curvetext}
+
+<h2>8. Honest limits</h2>
+<ol>
+<li><b>Looks are not firmness.</b> "Soft" means that it looks like soil or sand. A crust, packed clay or a flat stone under dust can look the same. Whether an anchor holds there was not measured at all.</li>
+<li><b>No picture from our rover</b>, our camera or our garden, and nothing ran on the rover's computer.</li>
+<li><b>Distances are not checked</b>: the camera of the test pictures was assumed, not known.</li>
+<li>Sand is hardly in the sets and was not scored on its own.</li>
+<li>The robot and excavator results were looked at once half-way, after which low-view training pictures were added. They are a little hopeful for that reason.</li>
+<li>One training run per setting; differences of a few points mean nothing.</li></ol>
+<p><b>What follows for a builder.</b> Show the painting as a help for a person who aims, and let the program say "no good spot" rather than throw. Before any automatic throw, photograph your own ground from your own camera, hold some places back for testing, and count the decisions, not the pixels. A second view a hand's width apart, or a poke with something, would tell stone from soil where one picture cannot.</p>
+
+<h2>Sources</h2>
+<ol class="ref">
+<li>T.-Y. Lin et al., "Microsoft COCO: Common Objects in Context", ECCV 2014. cocodataset.org.</li>
+<li>H. Caesar, J. Uijlings, V. Ferrari, "COCO-Stuff: Thing and Stuff Classes in Context", CVPR 2018. github.com/nightrome/cocostuff.</li>
+<li>P. Mortimer et al., "The GOOSE Dataset for Perception in Unstructured Environments", ICRA 2024. arxiv.org/abs/2310.16788; goose-dataset.de, CC BY-SA 4.0.</li>
+<li>R. Hagmanns et al., "Excavating in the Wild: The GOOSE-Ex Dataset for Semantic Segmentation". arxiv.org/abs/2409.18788; CC BY-SA 4.0.</li>
+<li>A. Howard et al., "Searching for MobileNetV3", ICCV 2019; weights and head as in torchvision.</li>
+<li>This project: jetson_smart/ground_scanner (commit b86e68320). The network of this note: jetson_smart/ground_eye.</li></ol>
+<p class="cap">To make the numbers again: <i>jetson_smart/ground_eye</i> holds the fetching, training and counting programs and their result files; here <i>measure.py</i> makes the three new measurements, <i>paper.py</i> puts every number of the tables and of the summary from those files into the note, <i>node make.js</i> makes the PDF. No photo set and no network is in this folder.</p>
+</html>

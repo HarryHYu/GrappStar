@@ -9,8 +9,9 @@ for r in rows:
     f = r["force"] if isinstance(r["force"], str) else f"{r['force']:.0f}"
     table.append(f"| {names[r['part']]} ({r['material']}) | {r['load']} | {f} | {r['along']:.0f} | {r['across']:.0f} | {fmt(r['sf_along'])} | {fmt(r['sf_across'])} | {fmt(r['pla_along'])} / {fmt(r['pla_across'])} |")
 rep = []
-for f in ("repairs_drill", "repairs_arm_drill", "repairs_arm_covers", "repairs_keel"):
+for f in ("repairs_drill", "repairs_arm_drill", "repairs_arm_covers", "repairs_keel", "repairs_frame_walls_1", "repairs_frame_walls_2"):
     for o in json.load(open(f + ".json")):
+        if "side walls" in o["tag"] and o["tag"].startswith("arm with"): continue        # wrong model, see the text
         if f == "repairs_arm_drill" and o["tag"].startswith("drill"): continue                   # read again without the cut face in repairs_drill
         rep.append(f"| {o['tag']} | {o['along']:.0f} | {o['across']:.0f} | {fmt(o['sf_along'])} | {fmt(o['sf_across'])} |")
 text = open("text.md").read().replace("@@TABLE@@", "\n".join(table)).replace("@@REPAIRS@@", "\n".join(["| repaired shape and load | along MPa | across MPa | SF along | SF across |", "|---|---|---|---|---|"] + rep)).replace("@@MESH@@", open("mesh_check.md").read())

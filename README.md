@@ -24,7 +24,7 @@ The moving pictures are made by computer. In real life nothing has been thrown, 
 | **Comes next** | Small soil trials by hand: can a drill get in at all? Put the plastic dart together and weigh it. Weigh the springs and the motor, the two biggest guesses. |
 
 **Changed 29 December:** a newer sum says a light anchor, not built, could get about 14 to 17 more of 100 stuck 5 to 10 kg rovers out of dry sand.
-Calculated from guesses. **Our own sums say that this machine cannot free a small rover from sand.** It is a test bench for the idea. All numbers, and where each comes from: [docs/NUMBERS.md](docs/NUMBERS.md). The idea is not new: a university team built a spring-thrown anchor. Dragged 60 cm to bury it, [it held](https://doi.org/10.1109/ICRA55743.2025.11128100) 75 N in dry beach sand.
+Calculated from guesses. **Our own sums say that this machine cannot free a small rover from sand.** It is a test bench for the idea. All numbers, and where each comes from: [docs/NUMBERS.md](docs/NUMBERS.md). The idea is not new: a [German patent of 1986](https://patents.google.com/patent/DE3617566A1/en) already has a thrown, screwed-in anchor and a winch, and a university team built a spring-thrown anchor. Dragged 60 cm to bury it, [it held](https://doi.org/10.1109/ICRA55743.2025.11128100) 75 N in dry beach sand.
 
 ## You want ... open ...
 

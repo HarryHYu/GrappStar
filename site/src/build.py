@@ -73,14 +73,14 @@ def wheel_page():
     src, to = ROOT + 'docs/next_version/wheels_first/one_page/WHEELS_IN_SAND_calculator.html', S + 'wheels-in-sand.html'
     if not os.path.exists(src): return
     t = open(src).read(); a = '</style></head><body>'; assert t.count(a) == 1
-    t = t.replace(a, a + '\n<p><a href="try.html" style="display:inline-block;padding:10px 0;color:#111">Back to GrappStar</a></p>').replace('How to test your own rover, and all sources: WHEELS_IN_SAND.pdf.', 'How to test your own rover, and all sources: <a href="next.html#sheet-wheels-in-sand" style="color:#111">the paper</a>.').replace('The sheet WHEELS_IN_SAND.pdf has', 'The paper "Small wheels in dry sand" has')
+    t = t.replace(a, a + '\n<p><a href="rescue/index.html" style="display:inline-block;padding:10px 0;color:#111">Back to GrappStar</a></p>').replace('How to test your own rover, and all sources: WHEELS_IN_SAND.pdf.', 'How to test your own rover, and all sources: <a href="next.html#sheet-wheels-in-sand" style="color:#111">the paper</a>.').replace('The sheet WHEELS_IN_SAND.pdf has', 'The paper "Small wheels in dry sand" has')
     if not os.path.exists(to) or open(to).read() != t: open(to, 'w').write(t)
 wheel_page()
 bundle.write()
-NAV=[('machine','Machine'),('where','Where'),('help','Help us'),('dart','Dart'),('launcher','Launcher'),('proof','Proven?'),('why','Why'),('build','Build'),('next','Next'),('try','Try it')]
-MENU=['machine','where','help','dart','launcher','proof','try']           # in the bar of the old pages; the rest is at the foot
+NAV=[('machine','Machine'),('where','Where'),('help','Help us'),('dart','Dart'),('launcher','Launcher'),('proof','Proven?'),('why','Why'),('build','Build'),('next','Next')]
+MENU=['machine','where','help','dart','launcher','proof']           # in the bar of the old pages; the rest is at the foot
 FLOW=[('index','Home',''),('mission','The mission in 3D','Scroll or play: the whole plan, thrown, drilled and wound home.'),('dart','The dart','160 mm long, 255 g, and it has to stand up by itself.'),('launcher','The launcher','One motor draws, fires and winds in.'),('proof','What is proven','What was checked, what broke, and what nobody has tested yet.'),
-('why','Who needs it','The problem, the people who have it, and who came close before.'),('build','Build it','The print files in order, the price of the parts, the safety limits.'),('next','What comes next','Four small tests first, then the machine, and three ways to do better.'),('try','Try the numbers','Will an anchor free your rover? Weight, wheels and ground, and an honest answer.')]
+('why','Who needs it','The problem, the people who have it, and who came close before.'),('build','Build it','The print files in order, the price of the parts, the safety limits.'),('next','What comes next','Four small tests first, then the machine, and three ways to do better.')]
 have=lambda f: os.path.exists(S+f)
 FACT=dict(re.findall(r'^(\w+) = (.*?)\s*$',open(f'{W}/facts.txt').read(),re.M))
 FILMS=['cut15','cut60','a_draw','b_shot','c_flight','d_righting','e_drills','f_pull','g_home','h_build_dart','i_build_launcher']                # what the page Films can show
@@ -166,7 +166,7 @@ def front(name,meta,body,tit):
 {body.strip()}
 </main>
 <footer class="foot">
-  <nav aria-label="All pages">{''.join(f'<a href="{n}.html">{t}</a>' for n,t in [('index','Home'),('mission','The mission in 3D'),('dart','The dart'),('launcher','The launcher'),('proof','What is proven'),('why','Who needs it'),('build','Build it'),('next','What comes next'),('try','Try the numbers'),('data','Open data'),('press','Press'),('game/index','Play'),('rescue/index','Would it get out?'),('explore/index','Take it apart'),('rescue/teachers','For teachers')])}</nav>
+  <nav aria-label="All pages">{''.join(f'<a href="{n}.html">{t}</a>' for n,t in [('index','Home'),('mission','The mission in 3D'),('dart','The dart'),('launcher','The launcher'),('proof','What is proven'),('why','Who needs it'),('build','Build it'),('next','What comes next'),('data','Open data'),('press','Press'),('game/index','Play'),('rescue/index','Would it get out?'),('explore/index','Take it apart'),('rescue/teachers','For teachers')])}</nav>
   <p>A student project. No complete machine exists yet, nothing has been fired, and no drill has been in soil. Pictures are rendered from the drawings, not photographs. An AI tool made most of the drawings, the programs and the sums.</p>
 </footer>
 <script>{LOOPS}</script>
@@ -183,7 +183,7 @@ if(!('IntersectionObserver'in window)){v.forEach(function(x){x.autoplay=true;x.p
 var o=new IntersectionObserver(function(es){es.forEach(function(e){var x=e.target;if(e.isIntersecting){var p=x.play();if(p)p.catch(function(){x.controls=true})}else x.pause()})},{threshold:.25});
 v.forEach(function(x){o.observe(x)})})();"""
 # the long pages: the head, "In short" and the sections named here stay open, every other section lies behind its heading
-FOLD=dict(mission=(),dart=(),launcher=('gears',),proof=(),why=(),build=(),next=(),story=(),data=(),films=(),**{'try':()})
+FOLD=dict(mission=(),dart=(),launcher=('gears',),proof=(),why=(),build=(),next=(),story=(),data=(),films=())
 def fold(name,body):
     if name not in FOLD: return body
     out,depth,start,last,n=[],0,0,0,0

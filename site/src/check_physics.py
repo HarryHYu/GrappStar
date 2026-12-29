@@ -87,8 +87,7 @@ m = re.search(r'In settled, moist garden soil the black dart gets past 2 cm in r
 soil3 = f'roughly {m[1]} of 100 places in settled, moist garden soil, in {m[2]} in lawns, in dry ground hardly ever'
 gentle = round(max(expect[f'dart|dug bed|{w}|1|True']['full'] for w in ('first', 'second')))
 own = nums(row(third, 'Settled garden soil, moist', 'SECOND_CHANCE.md')[1]); allbed = '%d to %d' % tuple(sorted(want['bed'][s]['out'][1] for s in ('one', 'two')))
-for page, words in {'mission': [f'roughly {m[1]} of 100 places in settled, moist garden soil, {m[2]} in lawns, hardly any in dry ground'], 'dart': [soil3, 'only {today} of 100 in settled, moist soil', '{bed} of 100, in damp sand {damp}', allbed + f' in a dug bed, up to {gentle} with a gentle pull'], 'proof': [soil3 + '. In a freshly dug bed {bed}, in damp sand {damp}'], 'build': [f'about {allbed.split()[0]} to {gentle} of 100 tries'],
-                    'try': ['A third sum, made later on its own, says %d to %d of 100 there, so all three together say roughly %s. In lawns it is %s' % (*own, m[1], m[2])]}.items():
+for page, words in {'mission': [f'roughly {m[1]} of 100 places in settled, moist garden soil, {m[2]} in lawns, hardly any in dry ground'], 'dart': [soil3, 'only {today} of 100 in settled, moist soil', '{bed} of 100, in damp sand {damp}', allbed + f' in a dug bed, up to {gentle} with a gentle pull'], 'proof': [soil3 + '. In a freshly dug bed {bed}, in damp sand {damp}'], 'build': [f'about {allbed.split()[0]} to {gentle} of 100 tries']}.items():
     text = open(f'{SITE}/src/build.py' if page == 'build' else f'{SITE}/src/pages/{page}.html', encoding='utf8').read(); sp = lambda k, how='out': '%d to %d' % tuple(sorted(want[k][s][how][0] for s in ('one', 'two')))
     for w in words:
         count += 1; w = w.format(loam=sp('loam'), bed=sp('bed'), damp=sp('damp'), today=sp('loam', 'back'))
@@ -303,9 +302,7 @@ if len(re.findall('<tbody ', pg)) != len(S1) + len(S3) + len(S4): bad8.append('t
 own = re.search(r'const D = .*?(?=if \(typeof document)', read('next_version/which_way/anchor_page/WILL_AN_ANCHOR_HELP.html'), re.S)[0].strip()
 if own not in open(SITE + '/js/data-anchor.js', encoding='utf8').read(): bad8.append('js/data-anchor.js is not the sum of WILL_AN_ANCHOR_HELP.html any more, run build.py')
 plain = json.loads(subprocess.run(['node', '--input-type=module', '-e', f'import {{answer}} from "file://{SITE}/js/data-anchor.js"; const w = answer(3, 4, 100, 50, false, "half", "dry").ways; console.log(JSON.stringify(Object.fromEntries(Object.entries(w).map(([k, v]) => [k, v.says]))))'], capture_output=True, text=True, check=True).stdout)
-t8 = open(SITE + '/try.html', encoding='utf8').read(); t8 = flat(t8[t8.index('id="plain"'):t8.index('More numbers are on')])
-if plain != dict(friend='yes', ribs='open', scoop='open', screw='open', stick='open', dart='open') or 'Then no machine is needed' not in t8 or 'No anchor of ours is clearly enough. Whether the scoop, the screw, the stick or our dart would do it, nobody knows.' not in t8: bad8.append(f'Try it without JavaScript: the sum says {plain}')
-print(f'open data: {len(S1)} robots, {len(S3)} anchors, {len(S4)} pulls, the three files and the plain answer of Try it, {len(bad8)} different', *bad8, sep='\n  ')
+print(f'open data: {len(S1)} robots, {len(S3)} anchors, {len(S4)} pulls, the three files, {len(bad8)} different', *bad8, sep='\n  ')
 ok = ok and not bad8
 # ---- 9. "Where would it be a yes?" on the page Why: the shares, the gravity and the holds of docs/report/where_is_it_a_yes/map.py, and what WHAT_IS_IT_FOR.md counts
 sys.path.insert(0, DOCS + '/report/where_is_it_a_yes')
@@ -315,9 +312,8 @@ bad9 = [] if line9 in open(SITE + '/js/why-page.js', encoding='utf8').read() els
 if '**The count: nine times no, once not needed, twice it cannot be told. In none would our pull clearly have mattered.**' not in read('report/WHAT_IS_IT_FOR.md'): bad9.append('WHAT_IS_IT_FOR.md counts in another way')
 if 'Nine times no. Once it was not needed. Twice nobody can tell.' not in flat(open(SITE + '/why.html', encoding='utf8').read()): bad9.append('why.html does not give the count of the twelve machines')
 if not math.isclose(MP.limit(40, 9.81, 0, 2, True), 40 / 9.81 / MP.TURN[2], rel_tol=1e-6): bad9.append('map.py works in another way')
-hard, tryp = read('report/HOW_HARD_TO_PULL.md'), flat(open(SITE + '/try.html', encoding='utf8').read())
-if not re.search(r'\*\*1\.5 kg\*\*, careful \*\*3 kg\*\* \| 0 to 4 kg', hard) or not re.search(r'\*\*6\.5 kg\*\* \| 2\.5 to 11\.5 kg', hard): bad9.append('HOW_HARD_TO_PULL.md has other numbers now, look at the top of try.html')
-if 'about 1.5 kg on a luggage scale, careful 3 kg.' not in tryp or 'A guess, nobody we found has measured it.' not in tryp: bad9.append('try.html does not say the first answer of HOW_HARD_TO_PULL.md')
+hard = read('report/HOW_HARD_TO_PULL.md')
+if not re.search(r'\*\*1\.5 kg\*\*, careful \*\*3 kg\*\* \| 0 to 4 kg', hard) or not re.search(r'\*\*6\.5 kg\*\* \| 2\.5 to 11\.5 kg', hard): bad9.append('HOW_HARD_TO_PULL.md has other numbers now, look at the sheet How hard must I pull')
 if '**On paper the stake wins in damp sand and in soil, clearly. In dry sand it does not: there it is about level with our light scoop' not in read('report/STAKE.md') or 'clearly wins on paper in damp sand and in soil. In dry sand it is about level with our light scoop.' not in flat(open(SITE + '/why.html', encoding='utf8').read()): bad9.append('STAKE.md and why.html do not say the same about the stake')
 print(f'where would it be a yes, and how hard must I pull: {len(bad9)} different', *bad9, sep='\n  ')
 ok = ok and not bad9

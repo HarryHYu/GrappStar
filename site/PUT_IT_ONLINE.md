@@ -15,7 +15,7 @@ The project on GitHub is public already. A website only makes it much easier to 
 ## Way A: drag the folder (the quick way)
 
 You need the newest folder `site` on your Mac. If your copy of the project has none, open Terminal in the project folder and type `git sparse-checkout add site`, then `git pull origin dart-v1`.
-It has about 250 files and 55 MB. Netlify advises to stay under 50 MB: if it refuses, leave out the folder `explore/ar` (9 MB, only the "put it on your table" view).
+It has about 245 files and 46 MB. Netlify advises to stay under 50 MB. The "put it on your table" files are not in it: they lie in `site_sources/explore_ar`.
 
 **Netlify**
 1. Make a free account at https://app.netlify.com and stay logged in.

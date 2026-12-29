@@ -142,7 +142,7 @@ state = Alarm(height_m=0.20, tilt_deg=60).update(picture, t, wheel)     # or "bl
 `check` needs numpy only. Nothing commands anything, and never ran on a rover. `rule=False` takes the small net in `model.json`.
 
 ```bash
-python3 -m pytest -q tests          # 23 tests
+python3 -m pytest -q tests          # 26 tests
 python3 present.py                  # the project's warning, before and after (results_present.json)
 python3 study.py                    # everything simulated again, about 2 minutes (figures need matplotlib)
 python3 ../tools/fetch_slip.py F && python3 real.py F      # the real recordings, 160 MB, needs OpenCV too

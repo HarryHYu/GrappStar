@@ -2,7 +2,7 @@
 
 **What can I test today?** Open [`today.html`](today.html) on the phone: four taps and it shows one test.
 
-Ten small tests with things found at home, to put measured numbers next to the calculated ones of [GrappStar](../README.md), a rover that should pull itself out with a thrown anchor.
+Ten small tests, three of them (T0, T7, T9) only with things found at home, to put measured numbers next to the calculated ones of [GrappStar](../README.md), a rover that should pull itself out with a thrown anchor.
 
 - **State:** **nobody has done these tests yet.** Every number of the project is still calculated or guessed.
 - **You need:** luggage scale, kitchen scale, bottles, tape measure, phone, bucket, a wooden stick. Nothing has to be bought.
@@ -36,9 +36,9 @@ In this order. The times are guesses, nobody has done the tests yet.
 | [T0](protocols/T0_check_tools.md) | Are scale and phone right? | 1 hour | **yes, today** |
 | [T8](protocols/T8_springs.md) | How stiff are the springs? | 1.5 hours | **no, only after a yes from the police** |
 | [T7](protocols/T7_soil.md) | What soil is it? | 1 hour a soil, the jar stands 2 days | **yes, today** |
-| [T9](protocols/T9_stick.md) | How strong is the soil? A stick and a scale | half an hour a soil | **yes, today** |
-| [T1](protocols/T1_drill_bite.md) part A | Does one drill bite? | 45 minutes a soil | when a drill sits on its motor and arm, and the small supply board is set to 8.0 V |
-| [T1](protocols/T1_drill_bite.md) part B | Does the whole dart drill in? | 1 hour a soil | when the plastic (PLA) dart is wired and has passed its bench test |
+| [T9](protocols/T9_stick.md) | How strong is the soil? A stick and a scale | half an hour a soil | yes, once the plans of cables and pipes are there: it goes 10 cm deep |
+| [T1](protocols/T1_drill_bite.md) part A | Does one drill bite? | 45 minutes a soil | when a drill sits on its motor and arm, and the small supply board is set to 8.0 V. Not before both competitions are handed in |
+| [T1](protocols/T1_drill_bite.md) part B | Does the whole dart drill in? | 1 hour a soil | when the strong black dart is wired and has passed its bench test. **Never a battery cell in the plastic (PLA) dart** |
 | [T2](protocols/T2_pull_out.md) | How hard can you pull? Dart against plough, in dry sand also against the scoop | 2 hours a soil, 3 in dry sand, 1 hour for the films | same, and the printed plough. **PLA only up to 4 kg.** Enough for sand and a dug bed, not for settled soil |
 | [T3](protocols/T3_righting.md) | Does it turn upright? | 1.5 hours | same, laid down by hand |
 | [T6](protocols/T6_winch.md) part A | What does the winch lift by hand? | half an hour | when the winch of the launcher is built |

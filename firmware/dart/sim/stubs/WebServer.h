@@ -15,6 +15,8 @@
 
 #define CONTENT_LENGTH_UNKNOWN ((size_t)-1)
 #define CONTENT_LENGTH_NOT_SET ((size_t)-2)
+#define HTTP_MAX_DATA_WAIT 5000   // as in the ESP32 core 2.0.17 and 3.1.0: a connection that sends nothing keeps the server this long
+enum HTTPClientStatus { HC_NONE, HC_WAIT_READ, HC_WAIT_CLOSE };
 
 class WebServer;
 typedef std::function<bool(WebServer& server, const String& uri)> SimHttpHook;   // true = handled
@@ -45,8 +47,13 @@ class WebServer {
   void sendContent(const String& s) { sendContent(s.c_str(), s.length()); }
   void sendContent(const char* data, size_t len);
   // web.client().stop(): the sketch cuts off a client that stopped reading; here it shuts the socket down
-  struct ClientRef { WebServer* w; void stop() { if (w->client_ >= 0) ::shutdown(w->client_, 2); } };
+  struct ClientRef { WebServer* w; bool available(); void stop() { if (w->client_ >= 0) ::shutdown(w->client_, 2); } };
   ClientRef client() { return ClientRef{this}; }
+
+ protected:                                          // the names of the ESP32 core, so that the sketch can look at them
+  ClientRef _currentClient{this};
+  HTTPClientStatus _currentStatus = HC_NONE;
+  unsigned long _statusChange = 0;
 
  private:
   struct Route { std::string uri; THandlerFunction fn; };

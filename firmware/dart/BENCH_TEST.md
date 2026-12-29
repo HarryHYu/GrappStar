@@ -263,7 +263,7 @@ armed dart can start the auto sequence by itself after a knock.
 ## Step 9. Anchor and release on soil (closed dart)
 
 1. **Battery unplugged.** Leg and pods folded. Lay the dart on the damp soil, belly down, nose clear of the tray wall. Plug in.
-2. Page: press `AUTO anchor`. **Does the WiFi break off now? Hands off:** the dart goes on to its end by itself. Wait until it has been still for one minute, then connect again.
+2. Page: press `AUTO anchor`. **Does the WiFi break off now? Hands off:** the dart stops by itself after 3 seconds, with its arms where they are. Wait until it has been still for one minute, then connect again: the page says what to press.
    This is what you should see:
    - `auto: upright (tilt N deg)` (no righting). The pods start to swing down and stop for a moment at about 10 deg while
      the drills come up to speed.

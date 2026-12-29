@@ -398,7 +398,8 @@ Full contract: [`firmware/dart/API.md`](../../firmware/dart/API.md) (firmware `k
   righting leg out/fold, `3`/`#` drills in/out (`4`/`$` refused: no foot).
 - **IMU axes**: the flight log is in the BNO085's own axes; `remap_flightlog(fl, imu_axes)` turns it into dart body
   axes (x nose, y left, z up) with the `imu_axes` setting from the bench test.
-- **WiFi gaps**: waits give up only after 10 s with no answer at all; the dart's own sequences keep running.
+- **WiFi gaps**: waits give up only after 10 s with no answer at all. The dart itself stops a sequence that was started over WiFi after
+  3 s without a request (`seq` `aborted`), and the wait then ends with that.
 
 ## 8. Video capture
 

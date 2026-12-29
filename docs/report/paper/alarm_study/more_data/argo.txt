@@ -1,0 +1,10 @@
+exp1 no continuous position, left out
+exp2 no continuous position, left out
+runs 20, forward driving 12.2 min, events 0, calls with slip 5.76/10 min, calls for nothing 0.0/10 min
+lost: median -0.003, 5th..95th -0.215 .. 0.193, share over 0.5 0.0092, 7080 samples
+exp12 calls at [(np.float64(3.0), 0.53, 0.34)]
+exp13 calls at [(np.float64(9.3), 0.84, 0.25)]
+exp15 calls at [(np.float64(6.5), 0.77, 0.32), (np.float64(92.5), 0.6, 0.49)]
+exp6 calls at [(np.float64(13.5), 0.7, 0.66)]
+exp7 calls at [(np.float64(7.9), 0.77, 0.24)]
+exp9 calls at [(np.float64(4.8), 0.71, 0.41)]

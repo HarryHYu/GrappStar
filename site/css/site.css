@@ -757,3 +757,10 @@ table.guess{margin:18px 0 14px;font-size:16px}.guess caption{padding-bottom:4px}
 .toy{display:flex;flex-direction:column}.toy>.in{order:0;width:100%}.toy>.field{order:1}.toy>.field~*,.toy>.in:has(.knobs){order:2}.toy .knobs input,.toy .knobs .seg{scroll-margin:min(520px,68vh) 0 20px}
 /* on a phone only the answer stays in sight, not the picture above it */
 @media(max-width:759px){.ask .tell{display:contents}.ask .tell svg{margin-inline:calc(var(--gut)*-1);width:calc(100% + 2*var(--gut));background:linear-gradient(var(--sky2),var(--sky3))}#r-say{position:sticky;top:62px;z-index:4;min-height:0;margin-inline:calc(var(--gut)*-1);font-size:16px;padding-block:8px}.ask .knobs input{scroll-margin:170px 0 20px}}
+
+/* "In short": three lines right under the head of a long page */
+.inshort{background:#14110f;color:#f4efe8;padding:26px var(--gut) 28px;border-bottom:3px solid var(--rope)}
+.inshort h2{font-size:18px;margin-bottom:12px}
+.inshort ul{margin:0;padding-left:20px;max-width:46em}
+.inshort li{margin-bottom:6px}
+.inshort li::marker{color:var(--rope)}

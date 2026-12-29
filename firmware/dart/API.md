@@ -430,7 +430,7 @@ dart goes from `FLIGHT` straight to `ANCHORING`. A client waiting for `ANCHORED`
 
 - `fw` is `kedge-dart-v5.1`. One new status field, `link_stopped` (string or null).
 - A sequence started by `/auto` or `/release` (or the keys `a`, `r`) over WiFi needs to be asked for at least every 3 s, any request will do
-  (`/status` is enough). Else the motors stop, `seq` is `aborted`, `link_stopped` names the step, and `/auto` or `/release` goes on. A one-shot
+  (`/status` is enough). Else the motors stop, `seq` is `aborted`, `link_stopped` names the step (until `/stop`, `/auto`, `/release` or `/arm`), and `/auto` or `/release` goes on. A one-shot
   client that sends `/auto` and then nothing gets 3 s of motor. Not affected: the anchor on landing, the USB console, manual keys.
 
 ## Changes from v4.9 to v5.0 (24 Dec 2026, for client authors)

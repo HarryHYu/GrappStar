@@ -28,4 +28,11 @@ for h in HEIGHTS:
     for i in range(3): D[f"axle{100*h:.0f}_{i+1}"], D[f"axle{100*h:.0f}x2_{i+1}"], D[f"axlegood{100*h:.0f}_{i+1}"] = v[0][i], v[1][i], v[2][i]
 o.append("\n4. BOTH TOGETHER, set 3 (climbing, sloping line, hold falls, exit over the front axle): "); w, k = crowd(3, "climbing")
 for nm, q in (("sits 90, 55 N", dict(sits=.9)), ("sits 60, 55 N", {}), ("sits 60, 110 N", dict(hold=110.))): v = [saved(w, k, h=h, slope=True, loss=True, **q)[0] for h in HEIGHTS]; o.append(f"    {nm:16s}"+"".join(f"{x:6.1f}" for x in v)); D.update({f"both_{nm.split()[1].strip(',')}_{nm.split()[2]}_{100*h:.0f}": x for h, x in zip(HEIGHTS, v)})
+P["alarm"] = 1/3; o.append("\n5. THE ALARM IS IN TIME IN 33 AND NOT 60 OF 100, sets 1 / 2 / 3"); B = {c: crowd(c) for c in (1, 2, 3)}; L = M["light launcher, cocked by hand"]; back = []
+for c in B: w = crowd(c)[0]; x = play(w, P, **L); back.append(100*(x[B1] | x[B2]).mean()); D[f"back33_{c}"] = back[-1]
+o.append(f"  alarm and driving back, of 100 that cannot go on forward: {show(back)}")
+for nm, q in (("a33g55", dict(h=.55)), ("a33g18", {}), ("a33g18x2", dict(hold=110.)), ("a33g8", dict(h=.08)), ("a33good55", dict(h=.55, sits=.9)), ("a33good8", dict(h=.08, sits=.9))):
+    v = []
+    for c in (1, 2, 3): crowd(c, n=100); v.append(saved(*B[c], **q)[0]); D[f"{nm}_{c}"] = v[-1]
+    o.append(f"  {nm:10s} {show(v)}")
 o = "CALCULATED FROM GUESSES\n"+"\n".join(o); print(o); open(HERE+"/new_numbers.txt", "w").write(o+"\n"); json.dump({a: round(float(b), 3) for a, b in D.items()}, open(HERE+"/new_numbers.json", "w"), indent=0)

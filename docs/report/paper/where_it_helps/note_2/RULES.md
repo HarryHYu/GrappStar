@@ -34,3 +34,5 @@ If with rules 2 or 3 in any set the best height is not the lowest or second lowe
 **Nose** (added 05:50 UTC, from `testkit/drive_back/NOSE.md`, simulation of the 2 kg toy car with axles 22 cm apart): up to 10 cm of nose in front of the front axle the high line takes the car over, from 15 cm on it leans on the nose and is dragged out. 10 of 22 is about half of the wheelbase, 15 of 22 two thirds. Our rovers have no nose that carries.
 
 Also from there (the second program's author): the angle is taken only at the start and grows as the rover comes nearer (kind to high lines); a line at 8 cm touches the sand, and no cost is counted (kind to low lines); if the wall of the hole were as hard as a kerb, climbing would cost far more than 1.8 times, so our numbers for climbing are no upper limit.
+
+**Alarm** (added 06:05 UTC). The helper who runs the alarm study counted again: of the 18 recorded cases our rule spoke before the robot stood in 13, but at least 1 s before in only 6. The 60 of 100 in our rules came from the 13. New case, part 5: in time in 33 of 100 (6 of 18). No second program for it.

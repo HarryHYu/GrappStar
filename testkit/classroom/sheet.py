@@ -148,10 +148,10 @@ def teacher():
               "All three go equally deep, so here the face that meets the salt decides: the plate wins."):
         text(t)
     y[0] -= 3; text("Lesson 2: HIGH line first, then LOW line (the same order on every page)", 10.5, True, 14)
-    for t in ("High first because it needs about 6 coins: a quick success that teaches the paper strip. Low needs more than 30.",
-              "Weigh your rover: at 70 g the back lifts at about 33 g on the high line and 205 g on the low line (other weights:",
-              "lesson_45, page 2). The anchor (85 g) comes between. Why: the rover's weight, 34 mm behind the front axle, holds it",
-              "down; it turns about that axle. The high line passes 72 mm from it, the low line 12 mm: a much shorter lever."):
+    for t in ("High first because it needs about 5 coins: a quick success that teaches the paper strip. Low needs about 30.",
+              "High line: the back lifts at about 30 g, before the anchor (85 g) gives way. Low line: the anchor gives way",
+              "first; the back would need about 190 g. Why: the rover (about 65 g, its weight 35 mm behind the front axle)",
+              "turns about that axle. The high line passes 75 mm from it, the low line about 1 cm: a much shorter lever."):
         text(t)
     y[0] -= 3; text("Lesson 3, the contest", 10.5, True, 14)
     text("Its answers are on contest_teacher.pdf only. Say nothing about shapes or depth before the groups have drawn.")
@@ -176,29 +176,15 @@ def start_here():
     for t in ("About 15 kg of table salt (or rice) and 8 boxes about 20 x 12 cm and 10 cm deep, each filled 6 cm. 1 spare box. 8 trays.",
               "8 spoons, 8 rulers, 8 paper cups and 8 spare, 8 bottles of water, tape, toothpicks, 8 threads of 1 m cut beforehand.",
               "At least 2 kitchen scales: one for four groups. Lesson 2 also: 250 coins or washers of one kind, 16 matchboxes.",
-              "Lesson 3: cereal card, 8 glue sticks, scissors. In the cupboard in case a printer fails: 8 flat cereal boxes, 16 pencils."):
+              "Lesson 3: cereal card, 8 glue sticks, scissors."):
         y = flow(c, y, "-  " + t, after=3)
     y = flow(c, y - 4, "A week before", 12, True, after=3)
-    for t in ("Print 8 sets: plate_draft_all.3mf takes about 3 h 26 a set: 27 printer hours for 8, 103 for 30 (slicer estimate). No printer: lesson_45 page 3.",
+    for t in ("Print 8 sets: plate_draft_all.3mf takes about 3 1/2 hours a set, about 28 printer hours in all. No printer: lesson_45 page 3.",
               "The evening before lesson 1 or 2: put the rovers together (how_it_goes_together), about 40 minutes for eight.",
               "draw_your_own_card is an extra for those who want to print their own anchor. It is not the contest."):
         y = flow(c, y, "-  " + t, after=3)
     y = flow(c, y - 4, "In every lesson", 12, True, after=3)
     y = flow(c, y, "Water and salt stay apart: the cup hangs below the table edge over a bowl. Wet salt clumps: swap in the spare box.", after=3)
-    assert y > M, y; c.showPage()
-    y = flow(c, H - M - 16, "The morning two printers are dead", 16, True, after=4)
-    y = flow(c, y, "Played through on paper, not in a class. Count the complete printed sets (rover and three anchors).", after=8)
-    y = flow(c, y, "Lesson 1 (needs printed anchors)", 12, True, after=3)
-    for t in ("6 or 7 sets: groups share a set and take turns, each with its own salt box. A sharing group does 2 tries, not 3.",
-              "5 sets or fewer: teach lesson 3, the contest, today. It is all card. Keep lesson 1 for another day."):
-        y = flow(c, y, "-  " + t, after=3)
-    y = flow(c, y - 4, "Lesson 2 (needs rovers)", 12, True, after=3)
-    for t in ("Groups with a printed rover use it. The others build the card rover: lesson_45 page 3; copy page 4, one sheet for two groups.",
-              "Each building group: a cereal box, glue stick, scissors, 2 pencils, drawing pin, tape.",
-              "0 - 5 guess.   5 - 25 card groups build, printed groups measure their anchor.   25 - 37 everybody: HIGH, then LOW, 2 tries.",
-              "37 - 45 class table, why, tidy. A card group copies the anchor number from a printed group.",
-              "Card and printed rovers lift at different numbers of coins. Compare high with low inside one rover, never across."):
-        y = flow(c, y, "-  " + t, after=3)
     assert y > M, y; c.showPage(); c.save()
 
 def flow(c, y, t, size=10, bold=False, x=M, width=W - 2 * M, lead=1.28, after=2):

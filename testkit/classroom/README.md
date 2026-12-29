@@ -17,17 +17,15 @@ The whole idea on a table: **a rover pulls itself towards an anchor.** Indoors t
 
 ## Print
 
-**Every plate file carries its settings** (PLA): the **rover 3 walls and 20 % infill**, the **anchors 100 %** (their shape and weight stay the same for everybody). Times and grams are PrusaSlicer's estimate (`slices.json`), not Bambu Studio's.
+**Every plate file carries its settings:** PLA, 2 walls, **100 % infill**, so nothing prints hollow by accident (times by PrusaSlicer, `slices.json`).
 
-| File | What | Time | Grams |
-|---|---|---|---|
-| `plate_draft_all.3mf` (a school: all nine, 0.28 mm) | 1 set | **3 h 26** | 122 |
-| | 8 sets | 27 h | 1.0 kg |
-| | 30 sets | 103 h | 3.7 kg |
-| `plate_1_rover.3mf` (0.2 mm) | rover | 3 h 40 | 71 |
-| `plate_2_anchors.3mf` (0.2 mm) | three anchors | 2 h 04 | 52 |
+| File | Parts | Layers | Time | Grams |
+|---|---|---|---|---|
+| `plate_draft_all.3mf` (a school: all nine) | 9 | 0.28 mm, no brim | **3 h 33** | 141 |
+| `plate_1_rover.3mf` | two sides, two wheel pairs, winch, catch | 0.2 mm, 3 mm brim | 3 h 56 | 91 |
+| `plate_2_anchors.3mf` | the three anchors | 0.2 mm, 3 mm brim | 2 h 04 | 52 |
 
-The school figure is the rover parts and the anchors sliced apart and added (the plate sets the rover parts lighter one by one; not checked in Bambu Studio). Changing plates is not counted. That the rover is strong enough at 20 % is judged from the shape (3 walls fill most of every bar, plate and shaft), **not tested**.
+The draft plate was 2 h 56 (91 g) at 5 % infill: **at 100 % it no longer prints in under 3 hours.** No supports, no screws, no glue.
 
 The fourth anchor is printed by itself: draw it, save the STL, print it standing on the knob. `stl/anchor_yours_example.stl` is the example in the template.
 
@@ -83,7 +81,7 @@ The same lesson with a rover from card: page 3 of the lesson, cutting sheet [no_
 
 - Rover about 70 g as sliced (**weigh yours**), its middle of weight about 34 mm behind the front axle (front wheels at the book).
 - The body turns about the front axle. The back lifts when pull x (distance of the line from the axle) is more than weight x 35 mm.
-- Rover on the table, the thread over the table edge to the cup, 15 cm ahead. High line: about 75 mm from the axle, so **about 33 g**. Low line: about 1 cm, so **about 205 g**.
+- Rover on the table, the thread over the table edge to the cup, 15 cm ahead. High line: about 75 mm from the axle, so **about 30 g**. Low line: about 1 cm, so **about 190 g**.
 - Anchors, 45 mm deep in table salt, pulled sideways about 35 mm over the sand (Broms' sum for a short pile): flat plate 34 mm **about 85 g**, screw 16 mm **about 40 g**, peg 10 mm **about 25 g** (rice: two thirds). Half or double would not surprise us.
 
 ## Not checked

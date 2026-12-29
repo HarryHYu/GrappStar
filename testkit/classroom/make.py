@@ -288,9 +288,7 @@ def plates():
         for n, t, x, y in pack([(n, tm(printing(n))) for n in names]):
             T = np.eye(4); T[0, 3], T[1, 3] = x, y; sc.add_geometry(t, node_name=n, geom_name=n, transform=T)
         sc.export(os.path.join(HERE, f"{name}.3mf"))
-        rover_only, f = name == "plate_1_rover", os.path.join(HERE, f"{name}.3mf")
-        settings(f, layer=.28 if "draft" in name else .2, walls=3 if rover_only else 2, infill=20 if rover_only else 100, brim=0 if "draft" in name else 3)
-        if "draft" in name: lighter(f, [n for n in names if not n.startswith("anchor")])
+        settings(os.path.join(HERE, f"{name}.3mf"), layer=.28 if "draft" in name else .2, walls=2, infill=100, brim=0 if "draft" in name else 3)
         print(name, "size", [round(float(v), 1) for v in sc.extents])
 
 def dump(path):

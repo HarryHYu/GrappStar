@@ -37,6 +37,12 @@ npm i three@0.188.0 esbuild && npx esbuild site/explore/src/main.js --bundle --m
 To put it inside another page: `<iframe src="explore/pull_low.html" title="Pull low" style="width:100%;height:860px;border:0"></iframe>`.
 Make it again: `python site/explore/src/pull_low.py <folder with node_modules: three, esbuild>` (from `src/pull_low.js` and `src/pull_low.page.html`).
 
+## Fast first touch, and "How does it work?"
+
+`build.py` writes a light model into `model.js` (16,000 triangles, no small screws; it lies inside the page online) and the rest into `model_full.js`: only the points not sent yet, and the full corners. The view and every part's size are the same for both, so nothing jumps. Reflections come with the full model.
+Measured at 4x slower processor and slow 4G in a test browser: first useful touch 7.2 s before, 3.0 s now; full model 8.2 s. Not measured on a real phone.
+The button "How does it work?" plays six steps on the model (stuck, aim, throw, drill in, pull, home), marked as computer animation, nothing tested.
+
 ## For somebody with a phone and one minute
 
 One finger turns, two move and zoom, a double tap goes back to the start view. Each page says what to do first in a few words. The rover page has "Take it apart". Each page has a picture for chats (`share.jpg`, `share_pull_low.jpg`; 1200 x 630); `for_site.py` copies them as far as the website's limit of 249 files allows.
@@ -44,7 +50,7 @@ One finger turns, two move and zoom, a double tap goes back to the start view. E
 ## Three pages and the website
 
 A row at the top leads from each page to the other two (`row` in `machine.json`, `src/models.json`, `src/thumbs/`).
-`python site/explore/src/for_site.py <website folder>` writes the copy that lies online: 7 files, no AR files (so no button), a way back home.
+`python site/explore/src/for_site.py <website folder>` writes the copy that lies online: no AR files (so no button), a way back home.
 On a slow phone: the shapes are prepared in slices, a moving step rests after three runs, slow drawing lowers the resolution, leaving a page frees WebGL.
 
 `python site/explore/src/slim.py <website>/site` (run last) makes the website's films and pictures lighter without a visible change; a second run does nothing. `src/SIZES.md` lists every file of the website by size.

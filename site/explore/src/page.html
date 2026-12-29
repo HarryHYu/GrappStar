@@ -50,6 +50,7 @@ footer>*{pointer-events:auto;width:100%;max-width:560px}
 #try .row{display:flex;gap:4px;margin-top:5px;align-items:center}#try .row span{width:58px;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--soft)}
 #try .step{flex:1;min-height:38px;font-size:12px}#try .step[aria-pressed=true]{background:var(--hot);border-color:var(--hot);color:#111}#try label{display:flex;gap:10px;align-items:center}
 @media (min-width:900px){#try{position:fixed;left:24px;bottom:56px;width:400px}}
+#mark{display:block;color:var(--hot);font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin-top:4px}#how:has(#walk:not([hidden])) #mark{display:none}
 #walk{display:flex;gap:6px;margin-top:6px}#walk button{min-height:44px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}#back{flex:1}#back:disabled{opacity:.35}#next{flex:2;background:var(--hot);border-color:var(--hot);color:#111}
 #slide{display:flex;align-items:center;gap:10px;font-weight:700;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--soft)}
 input[type=range]{flex:1;height:34px;accent-color:var(--hot);background:transparent}
@@ -100,12 +101,12 @@ body.loop::after{content:"Computer drawing";position:fixed;left:14px;bottom:12px
   <button id="home" aria-label="Back to the start view">&#8962;</button>
 </div>
   <div id="card" hidden aria-live="polite"><h2></h2><small></small><div></div><button aria-label="Close">&times;</button></div>
-  <div id="how" hidden><div class="steps"></div><h2></h2><p aria-live="polite"></p><div id="walk" hidden><button id="back">Back</button><button id="next">Next</button></div></div>
+  <div id="how" hidden><div class="steps"></div><h2></h2><p aria-live="polite"></p><small id="mark">Computer animation. Nothing tested.</small><div id="walk" hidden><button id="back">Back</button><button id="next">Next</button></div></div>
   {{try}}
   <label id="slide">Together <input type="range" id="apart" min="0" max="1000" value="0" aria-label="Take the machine apart"> Apart</label>
   <div id="note">{{note}}</div>
 </footer>
-<script src="model.js" defer></script>
-<script src="app.js" defer></script>
+<script src="model.js"></script>
+<script src="app.js" async></script>
 </body>
 </html>

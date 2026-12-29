@@ -2,14 +2,13 @@
 import * as THREE from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
-import { makeTry } from "./try.js";
 import { toCreasedNormals, mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 
 const M = window.GS_MODEL, CFG = M.config, VIEWS = Object.fromEntries(CFG.views.map(v => [v.id, v])), V3 = THREE.Vector3, M4 = THREE.Matrix4, $ = q => document.querySelector(q);
 const HOT = new THREE.Color("#e8622c"), clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), ease = x => (x = clamp(x), x * x * (3 - 2 * x)), seg = (t, a, b) => ease((t - a) / (b - a)), lerp = (a, b, t) => a + (b - a) * t;
 
-async function unpack() {
-  const raw = atob(window.GS_DATA), b = new Uint8Array(raw.length); for (let i = 0; i < raw.length; i++) b[i] = raw.charCodeAt(i);
+async function unpack(data = window.GS_DATA) {
+  const raw = atob(data), b = new Uint8Array(raw.length); for (let i = 0; i < raw.length; i++) b[i] = raw.charCodeAt(i);
   return new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream("gzip"))).arrayBuffer();
 }
 
@@ -17,12 +16,14 @@ const canvas = $("#c"), renderer = new THREE.WebGLRenderer({ canvas, antialias: 
 renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
 const scene = new THREE.Scene(); scene.background = new THREE.Color("#0b0d10");
 const camera = new THREE.PerspectiveCamera(30, 1, 5, 20000); camera.up.set(0, 0, 1);
-scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture; scene.environmentIntensity = 0.55;
-scene.add(new THREE.HemisphereLight("#dfe8ff", "#20242c", 0.7));
+const sky = new THREE.HemisphereLight("#dfe8ff", "#20242c", 0.7); scene.add(sky);
 for (const [c, i, p] of [["#fff4e8", 2.0, [300, -500, 700]], ["#8fb4ff", 1.1, [-500, 500, 250]]]) { const l = new THREE.DirectionalLight(c, i); l.position.set(...p); scene.add(l); }
 const controls = new OrbitControls(camera, canvas); controls.enableDamping = true; controls.dampingFactor = 0.09; controls.minDistance = 60; controls.maxDistance = 6000; controls.rotateSpeed = 0.9;
 
 let dirty = true; const redraw = () => { dirty = true; };
+// the reflections take a weak phone a second to make: the light model does with brighter lamps, they come with the full one
+function reflections() { scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture; scene.environmentIntensity = 0.55; sky.intensity = 0.7; sky.groundColor.set("#20242c"); dirty = true; }
+if (M.meshes[0].length > 7) { sky.intensity = 2.1; sky.groundColor.set("#8a857c"); } else reflections();
 const parts = [], pick = [], machine = new THREE.Group(), world = new THREE.Group(); scene.add(world, machine);
 // the joints of the machine that "how it works" moves (only a machine that has them shows that button)
 const piv = {}; for (const [k, p] of Object.entries(M.piv ?? {})) piv[k.slice(5)] = new V3(...p.at);
@@ -38,20 +39,29 @@ function material(key, ghost = 0, hot = false) {
   if (hot) { m.color.copy(HOT); m.emissive.copy(HOT); m.emissiveIntensity = 0.25; m.polygonOffset = true; m.polygonOffsetFactor = -2; m.polygonOffsetUnits = -2; }
   return (mats[id] = m);
 }
+// numbers stored as differences, low and high bytes apart (build.py)
+const words = (buf, at, n) => { const b = new Uint8Array(buf, at, n * 2), w = new Uint16Array(n); for (let i = 0; i < n; i++) w[i] = b[i] | b[n + i] << 8; return w; };
+function points(buf, at, n, into, from) {
+  const d = words(buf, at, n * 3);
+  for (let k = 0; k < 3; k++) { let sum = 0; for (let i = 0; i < n; i++) { sum = (sum + d[k * n + i]) << 16 >> 16; into[(from + i) * 3 + k] = sum * M.step + M.mid[k]; } }
+}
+function shape(pos, buf, io, ic) {
+  if (!ic) { const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.BufferAttribute(new Float32Array(0), 3)); g.setAttribute("normal", new THREE.BufferAttribute(new Float32Array(0), 3)); return g; }
+  const idx = words(buf, io, ic); for (let i = 0, last = 0; i < ic; i++) { const z = idx[i]; last += z & 1 ? -((z + 1) >> 1) : z >> 1; idx[i] = last; }
+  const geo = new THREE.BufferGeometry(); geo.setAttribute("position", new THREE.BufferAttribute(pos, 3)); geo.setIndex(new THREE.BufferAttribute(idx, 1));
+  return toCreasedNormals(geo, Math.PI * 38 / 180);
+}
+const list = [];                                                            // the meshes in the order of the data
+const breathe = since => performance.now() - since > 40 ? new Promise(r => setTimeout(() => r(performance.now()))) : since;
 async function build(buf) {
   let since = performance.now();
-  M.parts.forEach((p, i) => { const g = new THREE.Group(); machine.add(g); parts.push({ ...p, i, group: g, meshes: [], box: new THREE.Box3(), shown: true, ghost: 0 }); });
-  for (const [pi, mat, joint, vo, vn, io, ic] of M.meshes) {
-    // stored as differences, low and high bytes apart (build.py)
-    const words = (at, n) => { const b = new Uint8Array(buf, at, n * 2), w = new Uint16Array(n); for (let i = 0; i < n; i++) w[i] = b[i] | b[n + i] << 8; return w; };
-    const d = words(vo, vn * 3), pos = new Float32Array(vn * 3), idx = words(io, ic);
-    for (let k = 0; k < 3; k++) { let sum = 0; for (let i = 0; i < vn; i++) { sum = (sum + d[k * vn + i]) << 16 >> 16; pos[i * 3 + k] = sum * M.step + M.mid[k]; } }
-    for (let i = 0, last = 0; i < ic; i++) { const z = idx[i]; last += z & 1 ? -((z + 1) >> 1) : z >> 1; idx[i] = last; }
-    let geo = new THREE.BufferGeometry(); geo.setAttribute("position", new THREE.BufferAttribute(pos, 3)); geo.setIndex(new THREE.BufferAttribute(idx, 1));
-    geo = toCreasedNormals(geo, Math.PI * 38 / 180);
-    const p = parts[pi], mesh = new THREE.Mesh(geo, material(mat)); mesh.matrixAutoUpdate = false; mesh.userData = { part: p, joint, mat };
-    p.group.add(mesh); p.meshes.push(mesh); geo.computeBoundingBox(); p.box.union(geo.boundingBox); pick.push(mesh);
-    if (performance.now() - since > 40) { await new Promise(r => setTimeout(r)); since = performance.now(); }
+  M.parts.forEach((p, i) => { const g = new THREE.Group(); machine.add(g); parts.push({ ...p, i, group: g, meshes: [], box: new THREE.Box3(), shown: true, ghost: 0 }); if (p.box) parts[i].box.set(new V3(...p.box.slice(0, 3)), new V3(...p.box.slice(3))); });
+  for (const [pi, mat, joint, vo, vn, io, ic] of M.meshes) {                  // with a light model, these are its points and corners
+    const pos = new Float32Array(vn * 3); points(buf, vo, vn, pos, 0);
+    const geo = shape(pos, buf, io, ic), p = parts[pi], mesh = new THREE.Mesh(geo, material(mat)); mesh.matrixAutoUpdate = false; mesh.userData = { part: p, joint, mat };
+    p.group.add(mesh); p.meshes.push(mesh); list.push(mesh); pick.push(mesh);
+    if (!p.fixed && !M.parts[pi].box) { geo.computeBoundingBox(); p.box.union(geo.boundingBox); }
+    since = await breathe(since);
   }
   for (const p of parts) p.c = p.box.getCenter(new V3());
   layout();
@@ -242,20 +252,20 @@ function names() {
 
 // ------------------------------------------------------------------ how it works
 const STEPS = [
-  ["Load", "The motor draws the sled back against three springs. They then hold 14.8 J, by our sums.", 3.2],
-  ["Throw", "The sled snaps forward. The dart leaves at 7.2 m/s and pulls its rope along: 4.8 m from the rover, by our sums. Here the distance is shortened.", 3.0],
-  ["Land", "The soft nose takes the hit. The dart can come to rest on any side.", 2.2],
-  ["Stand up", "The leg swings out and rolls the dart upright. By our sums it works in 1409 or 1410 of 1410 simulated landings on smooth ground.", 3.4],
-  ["Drill", "The arms fold down and the drills screw in, in 9 to 15 seconds. By our sums they pass 2 cm in only 10 to 30 of 100 garden places, and go all the way in in 0 or 1.", 4.0],
-  ["Pull", "The drum winds the rope in. Drills all the way in would hold 38 N (20 to 60) in settled, moist soil, by our sums. Today this would not free a rover stuck in sand.", 3.6],
+  ["Stuck", "The rover is stuck: its wheels only dig deeper.", 2.6],
+  ["Aim", "A camera looks for a spot ahead, and one motor draws back three springs.", 3.2],
+  ["Throw", "The springs throw the dart and its rope, 4.8 m by our sums (drawn shorter here).", 3.6],
+  ["Drill in", "The dart is meant to stand itself up and screw two drills into the soil, and by our sums they often do not get deep.", 5.0],
+  ["Pull", "If the anchor holds, the motor winds the rope in, today from 55 cm up, which can tip a rover, so a lower rope is what we work on.", 4.0],
+  ["Home", "The drills are meant to turn out again, so that the winch can bring the dart back.", 4.2],
 ];
 let cur = 0, t0 = 0, playing = false, runs = 0;
-const LEN = 2 * 120 + 0, GROUND = -318, LAND = 980;
+const GROUND = -354, LAND = 980, SUNK = 34;        // the rope leaves the launcher 55 cm over the ground, as today
 let soil = null;
 const rover = new THREE.Group(), wheels = [], extras = new THREE.Group(); world.add(extras);
 function stage() {
   const dark = new THREE.MeshStandardMaterial({ color: "#20242b", roughness: 0.6, metalness: 0.4 }), tyre = new THREE.MeshStandardMaterial({ color: "#0e0f12", roughness: 0.9 }), rim = new THREE.MeshStandardMaterial({ color: "#e8622c", roughness: 0.45 });
-  const body = new THREE.Mesh(new THREE.BoxGeometry(360, 300, 56), dark); body.position.set(-20, 80, -208); rover.add(body);
+  const body = new THREE.Mesh(new THREE.BoxGeometry(360, 300, 92), dark); body.position.set(-20, 80, -226); rover.add(body);
   for (const x of [-150, -20, 110]) for (const y of [-100, 260]) {
     const w = new THREE.Group(), t = new THREE.Mesh(new THREE.CylinderGeometry(58, 58, 40, 24), tyre), h = new THREE.Mesh(new THREE.BoxGeometry(70, 44, 14), rim);
     w.add(t, h); w.position.set(x, y, GROUND + 58); rover.add(w); wheels.push(w);
@@ -347,57 +357,68 @@ function flight(u) {
 }
 
 const rest = roll => GROUND + height(roll);
+const sight = (() => { const g = new THREE.BufferGeometry().setFromPoints([new V3(), new V3()]), l = new THREE.Line(g, new THREE.LineDashedMaterial({ color: "#8fd0ff", dashSize: 22, gapSize: 16 })); l.visible = false; l.frustumCulled = false; world.add(l); return l; })();
+function dirt(spots, t, spread, back = 0) {                                  // crumbs thrown up at these places
+  crumbs.visible = true; const m = new M4();
+  for (let j = 0; j < crumbs.count; j++) {
+    const c = spots[j % spots.length], h = (j * 0.618 + t * 3.1) % 1, a = j * 2.4, r = 6 + spread * h * (0.4 + Math.abs(Math.sin(a * 3)));
+    m.makeRotationZ(a + h * 5).setPosition(c.x + 8 + Math.cos(a) * r - back * h, c.y + Math.sin(a) * r, GROUND + 4 * 11 * h * (1 - h) + 2); crumbs.setMatrixAt(j, m);
+  }
+  crumbs.instanceMatrix.needsUpdate = true;
+}
+function sink(by) { machine.position.z = -by; }                              // rover and launcher sit this much deeper
 function frame(i, t) {                                                        // t: 0..1 of the step
-  crumbs.visible = false; ropeSag = 0;
-  shadow.visible = i >= 2; shadow.position.set(LAND + (i === 2 ? seg(t, 0, 0.75) * 60 : 60), 140, GROUND + 1.5);
-  if (i === 0) { const k = seg(t, 0.08, 0.85); pose({ sled: k, drive: k * 9, drum: 0 }); }
-  if (i === 1) { const s = 1 - seg(t, 0.12, 0.2), u = clamp((t - 0.17) / 0.75); ropeSag = 40 * u; pose({ sled: s, dart: t < 0.17 ? null : flight(u), drive: 9, drum: -u * 25 }); }
-  if (i === 2) {
-    const u = seg(t, 0.0, 0.75), bounce = Math.abs(Math.sin(u * Math.PI * 2)) * 60 * (1 - u); ropeSag = 120;
-    const roll = seg(t, 0.05, 0.8) * 1.92; pose({ dart: lying(LAND + u * 60, rest(roll) + bounce, roll, 0.25 * (1 - u)) });
+  crumbs.visible = false; sight.visible = false; ropeSag = 0; sink(0);
+  shadow.visible = i >= 2; shadow.position.set(LAND + 60, 140, GROUND + 1.5);
+  if (i === 0) {                                                             // wheels spin, the rover digs itself in
+    const k = seg(t, 0.05, 0.9); pose({}); sink(SUNK * k); wheels.forEach((w, n) => w.rotation.y = t * 40 + n);
+    if (t > 0.05 && t < 0.95) dirt([...wheels].map(w => new V3(w.position.x - 40, w.position.y, 0)), t, 30, 90);
   }
-  if (i === 3) {
-    const out = seg(t, 0.05, 0.6), inn = seg(t, 0.68, 0.95), leg = 150 * out * (1 - inn), roll = 1.92 * (1 - seg(t, 0.22, 0.62)); ropeSag = 120;
-    pose({ dart: lying(LAND + 60, rest(roll), roll), leg });
+  if (i === 1) {
+    const k = seg(t, 0.3, 0.92); pose({ sled: k, drive: k * 9 }); sink(SUNK);
+    const p = sight.geometry.attributes.position, eye = byKey("watch").c; p.setXYZ(0, eye.x, eye.y, eye.z - SUNK); const u = seg(t, 0, 0.3); p.setXYZ(1, lerp(eye.x, LAND + 60, u), lerp(eye.y, 140, u), lerp(eye.z - SUNK, GROUND + 4, u)); p.needsUpdate = true; sight.computeLineDistances(); sight.visible = true;
   }
-  if (i === 4) {
-    const k = seg(t, 0.05, 0.45), d = seg(t, 0.4, 0.95); ropeSag = 120;
-    pose({ dart: lying(LAND + 60, rest(0) - 12 * d, 0), pod: 49.75 * k, spin: d * 60 });
-    if (d > 0 && d < 1) {
-      crumbs.visible = true; const m = new M4(), holes = byKey("drills").meshes.map(mesh => {             // where each drill's axis goes into the ground
-        const b = mesh.geometry.boundingBox, c = b.getCenter(new V3()), ends = [b.min.x, b.max.x].map(x => new V3(x, c.y, c.z).applyMatrix4(mesh.matrix)), [lo, hi] = ends.sort((p, q) => p.z - q.z);
-        return lo.clone().lerp(hi, clamp((GROUND - lo.z) / Math.max(1, hi.z - lo.z)));
-      });
-      for (let j = 0; j < crumbs.count; j++) {
-        const c = holes[j % holes.length], h = (j * 0.618 + t * 3.1) % 1, a = j * 2.4, r = 6 + 26 * h * (0.4 + Math.abs(Math.sin(a * 3)));
-        m.makeRotationZ(a + h * 5).setPosition(c.x + 8 + Math.cos(a) * r, c.y + Math.sin(a) * r, GROUND + 4 * 9 * h * (1 - h) + 1); crumbs.setMatrixAt(j, m);
-      }
-      crumbs.instanceMatrix.needsUpdate = true;
-    }
+  if (i === 2) {                                                             // out of the rail, through the air, down
+    sink(SUNK);
+    if (t < 0.66) { const s = 1 - seg(t, 0.08, 0.14), u = clamp((t - 0.12) / 0.54); ropeSag = 40 * u; pose({ sled: s, dart: t < 0.12 ? null : flight(u), drive: 9, drum: -u * 25 }); shadow.visible = false; }
+    else { const u = seg(t, 0.66, 0.92), bounce = Math.abs(Math.sin(u * Math.PI * 2)) * 60 * (1 - u), roll = u * 1.92; ropeSag = 120; pose({ dart: lying(LAND + u * 60, rest(roll) + bounce, roll, 0.25 * (1 - u)) }); shadow.position.x = LAND + u * 60; }
   }
-  if (i === 5) {
-    const k = seg(t, 0.1, 0.92); ropeSag = 120 * (1 - seg(t, 0, 0.12));
-    pose({ dart: lying(LAND + 60, rest(0) - 12, 0), pod: 49.75, roverX: k * 330, drum: k * 30, drive: 0 });
+  if (i === 3) {                                                             // stands up with its leg, folds the arms down, drills
+    sink(SUNK); ropeSag = 120;
+    const out = seg(t, 0.03, 0.3), inn = seg(t, 0.36, 0.48), leg = 150 * out * (1 - inn), roll = 1.92 * (1 - seg(t, 0.1, 0.32)), k = seg(t, 0.45, 0.66), d = seg(t, 0.63, 0.96);
+    pose({ dart: lying(LAND + 60, rest(roll) - 12 * d, roll), leg, pod: 49.75 * k, spin: d * 60 });
+    if (d > 0 && d < 1) dirt(byKey("drills").meshes.map(mesh => { mesh.geometry.computeBoundingBox(); const b = mesh.geometry.boundingBox, c = b.getCenter(new V3()), ends = [b.min.x, b.max.x].map(x => new V3(x, c.y, c.z).applyMatrix4(mesh.matrix)), [lo, hi] = ends.sort((p, q) => p.z - q.z); return lo.clone().lerp(hi, clamp((GROUND - lo.z) / Math.max(1, hi.z - lo.z))); }), t, 26);
   }
-  const open = i >= 4; if (soil.material.transparent !== open) { soil.material.transparent = open; soil.material.opacity = open ? 0.55 : 1; soil.material.depthWrite = !open; soil.material.needsUpdate = true; }
+  if (i === 4) {                                                             // the rope comes tight, the rover climbs out
+    const k = seg(t, 0.18, 0.92); ropeSag = 120 * (1 - seg(t, 0, 0.16));
+    pose({ dart: lying(LAND + 60, rest(0) - 12, 0), pod: 49.75, roverX: k * 330, drum: k * 30 }); sink(SUNK * (1 - seg(t, 0.18, 0.5)));
+  }
+  if (i === 5) {                                                             // drills out, the winch fetches the dart onto its rail
+    const out = seg(t, 0.04, 0.36), u = seg(t, 0.42, 0.94); ropeSag = 90 * (1 - u);
+    const dart = t < 0.42 ? lying(LAND + 60, rest(0) - 12 * (1 - out), 0) : u >= 1 ? move(new V3(330, 0, 0)) : move(new V3(lerp(60, 330, u), 0, 0)).multiply(flight(1 - u));
+    pose({ dart, pod: 49.75 * (1 - seg(t, 0.2, 0.42)), spin: -out * 60, roverX: 330, drum: 30 + u * 25 }); shadow.visible = u < 0.3;
+    if (out > 0 && out < 1) dirt([new V3(LAND + 40, 125, 0), new V3(LAND + 40, 155, 0)], t, 22);
+  }
+  const open = i === 3 || i >= 4; if (soil.material.transparent !== open) { soil.material.transparent = open; soil.material.opacity = open ? 0.55 : 1; soil.material.depthWrite = !open; soil.material.needsUpdate = true; }
   redraw();
 }
 function howBox(i) {
-  if (i === 0) return new THREE.Box3(new V3(-270, -30, GROUND), new V3(250, 300, 230));
-  if (i === 1) return new THREE.Box3(new V3(-250, 0, GROUND), new V3(LAND + 80, 280, 390));
-  if (i === 5) return new THREE.Box3(new V3(-230, 0, GROUND), new V3(LAND + 140, 280, 230));
-  return new THREE.Box3(new V3(LAND - 45, 100, GROUND - (i === 4 ? 45 : 0)), new V3(LAND + 160, 180, GROUND + 95));
+  if (i === 0) return new THREE.Box3(new V3(-260, -140, GROUND - 60), new V3(200, 300, 170));
+  if (i === 1) return new THREE.Box3(new V3(-260, -30, GROUND), new V3(420, 300, 230));
+  if (i === 2) return new THREE.Box3(new V3(-250, 0, GROUND), new V3(LAND + 80, 280, 390));
+  if (i === 3) return new THREE.Box3(new V3(LAND - 45, 100, GROUND - 45), new V3(LAND + 160, 180, GROUND + 95));
+  return new THREE.Box3(new V3(-230, 0, GROUND), new V3(LAND + 140, 280, 230));
 }
 function step(i, play = true) {
   cur = i; select(null);
   document.querySelectorAll(".step").forEach((b, k) => b.setAttribute("aria-pressed", k === i));
   $("#how h2").textContent = `${i + 1}. ${STEPS[i][0]}`; $("#how p").textContent = STEPS[i][1];
-  fit(howBox(i), i === 0 ? [-0.15, -1, 0.3] : i === 4 ? [0.8, -1, 0.3] : i >= 2 && i <= 3 ? [0.3, -1, 0.2] : camDir("how"), 1.0);
+  fit(howBox(i), i < 2 ? [-0.15, -1, 0.3] : i === 3 ? [0.55, -1, 0.3] : camDir("how"), 1.0);
   t0 = performance.now() + 650; playing = play; runs = 3; frame(i, play ? 0 : 1);
 }
 function enterHow(quick) { extras.visible = rover.visible = rope.visible = true; step(0); if (quick && fly) fly.t -= 1000; }
 function leaveHow() {
-  extras.visible = rover.visible = rope.visible = crumbs.visible = shadow.visible = false; playing = false;
+  extras.visible = rover.visible = rope.visible = crumbs.visible = shadow.visible = sight.visible = false; playing = false; sink(0);
   for (const p of parts) for (const mesh of p.meshes) { mesh.matrix.identity(); mesh.matrixWorldNeedsUpdate = true; mesh.visible = true; }
 }
 if (CFG.how) STEPS.forEach((s, i) => { const b = document.createElement("button"); b.className = "step"; b.textContent = i + 1; b.setAttribute("aria-label", s[0]); b.onclick = () => step(i); $("#how .steps").append(b); });
@@ -504,16 +525,32 @@ function tick(now) {
   requestAnimationFrame(tick);
 }
 
+// the second half: only the points the light model did not have, and the full corners; the shapes change where they stand
+async function refine(light) {
+  await new Promise((done, fail) => { if (window.GS_FULL) return done(); const tag = document.createElement("script"); tag.src = "model_full.js"; tag.onload = done; tag.onerror = fail; document.body.append(tag); });
+  const buf = await unpack(window.GS_FULL); let since = performance.now(); const made = [];
+  for (let n = 0; n < M.meshes.length; n++) {
+    const [, , , vo, nc, , , vo2, vn, io2, ic] = M.meshes[n], pos = new Float32Array(vn * 3);
+    points(light, vo, nc, pos, 0); points(buf, vo2, vn - nc, pos, nc); made.push(shape(pos, buf, io2, ic));
+    since = await breathe(since);
+  }
+  list.forEach((mesh, n) => { mesh.geometry.dispose(); mesh.geometry = made[n]; });
+  for (const [v, g] of Object.entries(merged)) { machine.remove(g); g.children.forEach(m => m.geometry.dispose()); delete merged[v]; }
+  feet = null; window.GS_FULL = null; show(); reflections(); window.GS.full = true;
+}
+
 (async () => {
   const started = performance.now();
-  try { await build(await unpack()); }
+  let light;
+  try { light = await unpack(); await build(light); }
   catch (e) { $("#load").textContent = "This browser cannot show the model"; throw e; }
-  if (CFG.how) stage(); if (CFG.try) tryIt = makeTry(CFG.try, scene, parts, redraw); resize(); await new Promise(r => setTimeout(r)); ready = true; setView(CFG.views[0].id, true); await new Promise(r => setTimeout(r)); await renderer.compileAsync(scene, camera); renderer.render(scene, camera); $("#load").hidden = true; $("#poster").hidden = true;
+  if (CFG.how) stage(); resize(); await new Promise(r => setTimeout(r)); ready = true; setView(CFG.views[0].id, true); await new Promise(r => setTimeout(r)); await renderer.compileAsync(scene, camera); renderer.render(scene, camera); $("#load").hidden = true; $("#poster").hidden = true;
   requestAnimationFrame(tick);
   window.GS = {                                                                   // for the tests and the loop
-    ready: performance.now() - started, parts, select, setView, step, loopFrame, buildStep, sharp: () => sharp, tryIt: () => tryIt, buildShow: t => { playing = false; window.GS.settle(); buildFrame(bs, t); }, at: () => bs, camera, frame: (i, t) => { playing = false; window.GS.settle(); frame(i, t); },
+    full: M.meshes[0].length < 8, ready: performance.now() - started, parts, select, setView, step, loopFrame, buildStep, sharp: () => sharp, tryIt: () => tryIt, buildShow: t => { playing = false; window.GS.settle(); buildFrame(bs, t); }, at: () => bs, camera, frame: (i, t) => { playing = false; window.GS.settle(); frame(i, t); },
     settle: () => { if (fly) { camera.position.copy(fly.p1); controls.target.copy(fly.c1); fly = null; controls.update(); } dirty = true; },
     apart: v => { $("#apart").value = v * 1000; $("#apart").dispatchEvent(new Event("input")); }, partAt, info: () => renderer.info.render,
     fps: ms => new Promise(res => { let n = 0; const t = performance.now(); bench = true; const c = () => { camera.position.sub(controls.target).applyAxisAngle(new V3(0, 0, 1), 0.02).add(controls.target); n++; if (performance.now() - t < ms) requestAnimationFrame(c); else { bench = false; res(n * 1000 / (performance.now() - t)); } }; requestAnimationFrame(c); }),
   };
+  if (!window.GS.full) refine(light).catch(e => console.error("the full model did not come", e));
 })();

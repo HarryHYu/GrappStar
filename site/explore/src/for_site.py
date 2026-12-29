@@ -1,6 +1,6 @@
 """The three built pages -> a folder ready to lie in the website: fewer files, no AR files, a way back home.
     python site/explore/src/for_site.py OUTFOLDER        (reads site/explore, site/explore_desk, site/explore_rover)
-OUTFOLDER/explore gets index.html, app.js, pull_low.html and the licence; explore_desk one index.html; explore_rover index.html and the print plate (7 files in all)."""
+OUTFOLDER/explore gets index.html, model_full.js, app.js, pull_low.html and the licence; explore_desk one index.html; explore_rover index.html and the print plate (7 files in all)."""
 import os, sys, re, json, base64, shutil
 SITE = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); OUT = sys.argv[1]
 BACK = '<a href="../index.html" style="display:inline-block;pointer-events:auto;color:#E8622C;font-size:13px;line-height:24px">&larr; Back to GrappStar</a>\n  '
@@ -28,12 +28,17 @@ for name in ("explore", "explore_desk", "explore_rover"):
         for f in ("poster.jpg", "poster_wide.jpg"):
             data = "data:image/jpeg;base64," + base64.b64encode(open(os.path.join(src, f), "rb").read()).decode()
             page, n = re.subn('="' + re.escape(f) + '"', '="' + data + '"', page); assert n == 1
-        tag = '<script src="model.js" defer></script>'; assert page.count(tag) == 1
+        tag = '<script src="model.js"></script>'; assert page.count(tag) == 1
         page = page.replace(tag, inline(model))                   # the model goes into the page
         if name == "explore":
+            # the wide screen's loading picture goes to the very end, so that a phone does not wait for it
+            wide = re.search(r'(<source media="[^"]*" )srcset="(data:image/jpeg;base64,[^"]*)">', page); assert wide
+            page = page[:wide.start()] + wide.group(1) + 'srcset="">' + page[wide.end():]
+            page = page.replace("</body>", '<script>document.querySelector("#poster source").srcset="' + wide.group(2) + '"</script>\n</body>')
             licence = open(os.path.join(src, "LICENSE_three.txt")).read().replace("*/", "* /")
             open(os.path.join(to, "app.js"), "w").write("/*\n" + licence + "*/\n" + open(os.path.join(src, "app.js")).read())
             shutil.copy(os.path.join(src, "pull_low.html"), to)
+            shutil.copy(os.path.join(src, "model_full.js"), to)           # the second half of the model (model.js, the light one, is in the page)
             shutil.copy(os.path.join(src, "LICENSE_three.txt"), to)        # pull_low.html names it
             page, n = re.subn(r'(<div id="note">[^<]*)</div>', r'\1 The table view files are in the project folder, site_sources/explore_ar.</div>', page); assert n == 1
         else:
@@ -45,9 +50,10 @@ for name in ("explore", "explore_desk", "explore_rover"):
 # the pictures a chat shows for a link (1200 x 630). The website may hold 249 files: copied only as far as there is room,
 # and a page without its own picture shows one the website already has.
 LIMIT = 249                  # the website's own check fails at 250
+for old in ("explore/share.jpg", "explore_rover/share.jpg", "explore/share_pull_low.jpg", "explore_desk/share.jpg"): gone(OUT, old)
 for folder, page, pic in (("explore", "index.html", "share.jpg"), ("explore_rover", "index.html", "share.jpg"), ("explore", "pull_low.html", "share_pull_low.jpg"), ("explore_desk", "index.html", "share.jpg")):
     path, to = os.path.join(OUT, folder, page), os.path.join(OUT, folder, pic); text = open(path).read(); tag = f'<meta property="og:image" content="{pic}">'
     assert text.count(tag) == 1, path
     count = sum(len(fs) for _, _, fs in os.walk(OUT))
-    if os.path.exists(to) or count < LIMIT: shutil.copy(os.path.join(SITE, folder, pic), to); print("share picture", folder, pic)
+    if count < LIMIT: shutil.copy(os.path.join(SITE, folder, pic), to); print("share picture", folder, pic)
     else: open(path, "w").write(text.replace(tag, '<meta property="og:image" content="../media/press/grappstar-dart-holding.jpg">')); print("no room for", folder, pic)

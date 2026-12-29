@@ -1,4 +1,5 @@
 {
+  "lite": {"keep": 0.09, "skip": "inserts linserts screws dscrews nuts pins legax shafts safety contacts wires rings sockets cap"},
   "row": "explore",
   "name": "GrappStar",
   "description": "Turn GrappStar with a finger, take it apart, tap a part to see what it does. A computer drawing of a student's rover anchor.",

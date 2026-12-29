@@ -38,7 +38,21 @@ It would rather say **not sure** than guess. After typing in `review.html`, put 
 python any_film.py myfilm.mp4 --corrections corrections.json
 ```
 
+## A whole morning of films: one command
+
+```
+python any_film.py FOLDER_WITH_THE_FILMS
+```
+
+It reads every film and writes `CHECK_FIRST_T2_pull_out.csv` into that folder, with the columns of the pull test
+([COLUMNS.md](../templates/COLUMNS.md)). `peak_kg` is filled only where nothing speaks against the number; else the note says
+"read it by eye". Look at each `..._result/peak.jpg`, fill the columns the program cannot know (date, soil, anchor, ...), then
+copy the table into `testkit/data`. A film you corrected in `review.html`: put `corrections.json` into its `..._result` folder
+and run again.
+
 ## How to film
+
+**On the phone: [FILM_CARD.png](FILM_CARD.png), five pictures.**
 
 - The scale may be upside down in the picture, as long as kg or lb can be seen.
 - Phone **upright over the display or straight in front**, display big: at least a quarter of the width of the picture.

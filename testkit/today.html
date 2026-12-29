@@ -8,6 +8,7 @@ button.on{background:#111;color:#fff;border-color:#111} a.go{display:block;text-
 a{color:#06c} #card{border:3px solid #111;border-radius:14px;padding:12px;margin:16px 0} #card h2{margin:0 0 6px;font-size:23px}
 .safe{background:#fff0e6;border-left:6px solid #c50;padding:8px 10px;margin:8px 0;font-size:17px} .small{font-size:16px;color:#444}
 input[type=text]{font:inherit;width:100%;padding:10px;border:2px solid #777;border-radius:8px} label.x{display:flex;gap:10px;align-items:center;margin:8px 0;font-size:17px} input[type=checkbox]{width:26px;height:26px;flex:none}
+#jump{position:fixed;left:10px;right:10px;bottom:10px;background:#c50;color:#fff;border:0;font-weight:bold;box-shadow:0 2px 12px rgba(0,0,0,.35)}
 #done li{margin:6px 0} #done button{min-height:36px;font-size:15px;padding:2px 8px;margin-left:6px}
 </style>
 <h1>What can I test today?</h1>
@@ -18,6 +19,7 @@ input[type=text]{font:inherit;width:100%;padding:10px;border:2px solid #777;bord
 <h2>4. Is an adult there?</h2><div class="g g3" id="adult"></div>
 <label class="x" id="plansrow" hidden><input type="checkbox" id="plans">The adult has the cable plans, or the owner's word that nothing lies there</label>
 <div id="card" aria-live="polite"></div>
+<button id="jump" hidden></button>
 <h2>So far</h2><ul id="done"></ul>
 <p class="small">Never alone: somebody is within calling distance. Before anything outside, read the <a href="../docs/safety/SMALL_TESTS_CARD.pdf">small tests card</a>. Not at 35 °C or more.</p>
 <script>
@@ -78,7 +80,15 @@ function render() {
   }
   const ids = Object.keys(S.done);
   $("done").innerHTML = ids.length ? ids.map(id => { const t = T.find(x => x.id === id); return t ? `<li>${S.done[id] ? ADDS[id].replace("@", () => esc(S.done[id])) : `<b>${t.name}</b>: done, no result written`} <button data-undo="${id}">undo</button></li>` : ""; }).join("") : "<li>Nothing ticked yet: every number of the project is still calculated or guessed.</li>";
+  jump();
 }
+// while the chosen test is still below the screen, a button at the bottom names it and takes you there
+function jump() {
+  const h = $("card").querySelector("h2"), show = !!$("tick") && $("card").getBoundingClientRect().top > window.innerHeight - 120;
+  $("jump").hidden = !show; if (show) $("jump").textContent = "\u2193 Your test: " + h.textContent;
+}
+window.addEventListener("scroll", jump, {passive:true}); window.addEventListener("resize", jump);
+$("jump").onclick = () => $("card").scrollIntoView({behavior:"smooth"});
 function card(t, n) {
   const links = t.links.concat(t.alt && !S.have.includes(t.alt.lack) ? [t.alt.link] : []);
   $("card").innerHTML = `<h2>${t.name}</h2><p>${t.why}</p><p><b>Number you get:</b> ${t.num}</p><div class="safe">${t.safe}${S.where === "b" ? " On a beach: an adult is there, and the council or owner said yes." : ""}</div>` +

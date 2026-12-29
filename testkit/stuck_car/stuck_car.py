@@ -30,7 +30,7 @@ HOW = f"""<h1>The stuck toy car: what pull frees it?</h1>
 <p>One afternoon in dry sand, at the beach or in a box (sand at least three wheel radii deep). A toy car or cart on wheels, up to 5 kg with its load. Tie the load on. <b>Weigh car and load together.</b> The same car and the same sand for everything.</p>
 <p><b>Safe:</b> an adult is there. Ask the owner or council first; no yes, no digging (use a box of sand). Never in dunes. Never dig deeper than 5 cm: wheels 10 cm high at most. Glasses, closed shoes, gloves. Before 10 or after 4. Stand beside the string, never in line with it. No jerks, never round a hand. <b>Stop</b> at <b>6 kg</b> for a car up to 2 kg, at <b>15 kg</b> for a heavier one (towel over the string above 5 kg); stop if anything bends or cracks. Fill your holes.</p>
 <h2>1. Make a track, then dig in</h2>{dig}
-<p>Stick a tape mark on one wheel at 0.4 and at 1.0 of its radius. <b>Roll the car forward one car length</b> through smooth sand, so that it has its own track. Then press it in until the sand reaches the mark on <b>all four</b> wheels.</p>
+<p>Stick a tape mark on one wheel at 0.4 and at 1.0 of its radius. <b>Roll the car forward one car length</b> through smooth sand, so that it has its own track. Then press it in until the sand reaches the mark on <b>all four</b> wheels. Measure how deep the wheel stands <b>and how deep the track right behind it is</b>.</p>
 <h2>2. In this order</h2>
 <p><b>Back:</b> string on the back, pull the car backwards in its own track, wheels turning slowly backwards (radio car, a little throttle). <b>Forward:</b> the same, string on the front. They take turns in the list. <b>Then blocked:</b> wheels taped so they cannot turn, pull forward.</p>
 <p><b>No radio car?</b> Back and forward with turning wheels cannot be done: turning them by hand or pushing is not the same. Do the blocked rows, and say that the others were not done.</p>
@@ -44,7 +44,7 @@ rng = random.Random(7); b, f, k = depths(), depths(), depths()
 rows = [x for i in range(10) for x in (("back", b[i]), ("forward", f[i]))] + [("blocked", d) for d in k]
 car = "".join(f"<tr><td>{i}</td><td>{s}</td><td>{d}</td>" + "<td></td>" * 4 + "</tr>" for i, (s, d) in enumerate(rows, 1))
 TABLE = f"""<h1>Car pulls</h1><p>Sand: dry / damp &nbsp;&nbsp; Date: ______ &nbsp;&nbsp; Wheel height: ____ cm &nbsp;&nbsp; Scale: ______________</p>
-<table class="car"><tr><th>No.</th><th>pull</th><th>depth aimed (wheel radii)</th><th>depth measured</th><th>weight kg</th><th>highest pull kg</th><th>pull ÷ weight</th></tr>{car}</table>
+<table class="car"><tr><th>No.</th><th>pull</th><th>depth aimed (wheel radii)</th><th>measured cm: wheel / track</th><th>weight kg</th><th>highest pull kg</th><th>pull ÷ weight</th></tr>{car}</table>
 <p>Afterwards you may say: "A __ kg toy car, dug in to __ of its wheels in dry sand, took about __ times its weight to pull out (middle of __ pulls, back / forward / blocked)." One car and one beach: say so.</p>"""
 
 nums = "".join(f"<th>{i}</th>" for i in range(1, 11))

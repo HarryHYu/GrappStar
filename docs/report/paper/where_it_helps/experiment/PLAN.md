@@ -17,7 +17,7 @@ The heights are shares of the distance between the axles (22 cm): 0.23, 0.8 and 
 
 ## 2. Things needed
 
-- A toy car or a board with four wheels: **2 kg** with sand bags, axles 22 cm apart, wheels 9 cm across. Its belly must stay clear of the sand. Another size is fine: change `common.py` first and run `sizes.py`, `worse.py` and `order.py` again.
+- A toy car or a board with four wheels: **2 kg** with sand bags, axles 22 cm apart, wheels 9 cm across. Its belly must stay clear of the sand, and **no part of it may stick out in front of the front wheels**: a long nose carries the car (section 10). Another size is fine: change `common.py` first and run `sizes.py`, `worse.py` and `order.py` again.
 - A stiff **mast of 45 cm that always stays on the car**, with three hooks. So weight and balance are the same in every case. A mast that bends lowers the line.
 - A hand winch, or a line wound round a stick, on a post. Three marks on the post, so that **the line is level** each time. At 5 cm, draw a finger-deep groove for the line.
 - A luggage scale that **keeps the highest value**, between line and winch. Check it with water bottles of 0.5, 1, 2 and 5 kg before and after.
@@ -31,9 +31,9 @@ The heights are shares of the distance between the axles (22 cm): 0.23, 0.8 and 
 2. **Make the hole:** set the car down and press it straight in until the depth stick shows that the sand reaches the axles (4.6 cm, 0.5 cm more or less). If it is outside, start again. A spinning wheel makes a truer hole but a less equal one; do that later as a series of its own.
 3. Hook the line as the **list drawn beforehand** says. Do not look at earlier results.
 4. Wind slowly, about 1 cm per second, without a jerk.
-5. **Stop** at the first of these:
-   - **free:** the car has moved 5 cm forward (a stick in the sand shows it);
-   - **tips:** the two wheels far from the winch hang a finger above the sand and the car has not moved 5 cm;
+5. **Watch** for the first of these:
+   - **free:** the car has moved 5 cm forward with all wheels on the sand (a stick in the sand shows it);
+   - **the two wheels far from the winch hang a finger above the sand:** note `rear_lift` = yes and **go on pulling**. It goes over: **tips**. It is dragged 15 cm forward without going over: **free**;
    - **stop:** 12 kg on the scale, or something slips, bends or breaks.
 6. **New tape for every taped try**, so that no single tape job hits a whole case.
 7. Write down the highest pull (mostly the first jerk), the result and how far it moved. Read the film for the pull after 5 cm too (`pull_5cm_g`): climbing out may need much more at the start than later. **Every try goes into the table**, the bad ones too, with the reason. Each bad one is repeated once, at the end, on a new line.
@@ -112,5 +112,6 @@ Both are **calculated, nothing is measured**. The second comes from a separate s
 - With the pulls of the simulation and our spread of 30 %, both versions of the plan (48 and 26 tries) would see both effects in more than 99 of 100 played experiments.
 - That the tipping pulls agree means little: both use the same lever. **The middle line is where the two differ,** so these 8 tries tell us most about which sums are better.
 - **Where does the car tip?** Our lever rule fits wheels that stand still. Turning wheels should tip the car over its axle: then it tips at 0.85 (middle) and 0.31 (high), not 0.70 and 0.29. The simulation gives about 0.78 and 0.31. So the middle line tests this too. `read.py` keeps the old rule; the factor of 1.5 leaves room for both.
+- **A long nose saves the high line.** In the same simulation (`testkit/drive_back/NOSE.md`) the toy went over with a nose of up to 10 cm in front of the front axle. From 15 cm on it leaned on its nose and was dragged out at 0.5 to 0.7. So our claim is only for short noses, and lifted rear wheels alone do not count as "tips".
 - In the simulation **fast spinning** wheels drive the car out alone, with any line. Its author trusts this least: real sand would crumble and the car would more likely dig in. It is in neither version of the plan.
 - One hour only? [HOUR.md](HOUR.md): ten pulls on a table.

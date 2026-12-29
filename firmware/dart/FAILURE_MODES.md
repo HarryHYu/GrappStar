@@ -64,7 +64,7 @@ A fault stays on (phase `FAULT`, everything off, disarmed) until `/stop`, `/auto
 | Program crash, or the safety task hangs for 2 s | watchdog | restarts with motors off, fault `WATCHDOG` | `/stop`, look at `reset` | sim |
 | Web page part hangs | 30 s without a sign of life, nothing moving, not armed | restarts. Until then key-driven motors stop on their own timer | wait | code |
 | WiFi lost while a key is held | station gone, or no repeat for 350 ms | motor stops | connect again | logic, sim |
-| WiFi lost during an anchor or release | the same | **carries on to the end by itself**, with all its limits | connect again, read `/status` | logic, sim |
+| WiFi lost during an anchor or release | no request at all for 3 s | started over WiFi: **stops**, `seq` `aborted`, `link_stopped` names the step. The anchor on landing and a step from USB **carry on to the end by themselves**, with all their limits | connect again, read `/status`, then `/auto` or `/release` | logic, sim |
 | A phone or program opens a connection and sends nothing | nothing | the web server waits for it up to 5 s, so a STOP can come through late; current, stall and time limits keep working | send STOP again; one phone on the dart at a time | sim |
 | Two people press different things | the last stop wins: a key still held elsewhere is locked until it is let go | `409` | agree who drives | logic |
 | Armed and dropped | free fall before the hit | not taken as a launch | still: disarm before carrying it | logic, fuzz |

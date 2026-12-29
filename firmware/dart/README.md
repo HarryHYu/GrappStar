@@ -107,8 +107,8 @@ refuses to compile, on purpose).
   motors coast.
 - Every manual run has a deadman (350 ms on WiFi, 1.5 s per Serial key) and a total hold cap (8 s, 2 s without the
   INA219). A motor driven into an end stop stops on stall.
-- WiFi client gone: manual motors stop at once. A running anchor or release sequence carries on (it is autonomous and
-  has its own limits).
+- WiFi client gone: manual motors stop at once. An anchor or release that was started over WiFi stops
+  after 3 s without any request; the anchor on landing and one started from USB carry on (with their own limits).
 - Over-current trip 2000 mA, low rail (under 5.6 V while driving), sequence time limits, jam detection in release.
 - All safety runs in its own task every 5 ms with a 2 s watchdog; a stuck web client or Serial port cannot block it.
 - After a brownout or watchdog reset the dart boots with motors off and reports `FAULT` until `/stop`, `/auto`, `/release` or `/arm`.

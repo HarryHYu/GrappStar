@@ -1010,7 +1010,7 @@ struct Kedge {
     if (cont) motT0[m] = keepT0;
     return nullptr;
   }
-  // WiFi station left: manual (hold-to-run) motors stop at once; a running sequence carries on (it is autonomous)
+  // WiFi station left: manual (hold-to-run) motors stop at once; a running sequence is left to linkCheck()
   void linkLost(uint32_t now) { if (!seqRunning() && running()) { stopAll(now); ev("WiFi client lost, motors stopped"); } }
   // the web page let go of its last held key (or lost focus): stop the manual motors only. A running sequence carries on
   // and a latched fault stays (the key itself was refused; lifting a finger must not abort an anchor)

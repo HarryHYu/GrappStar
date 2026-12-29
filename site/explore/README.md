@@ -40,7 +40,7 @@ Make it again: `python site/explore/src/pull_low.py <folder with node_modules: t
 ## Three pages and the website
 
 A row at the top leads from each page to the other two (`row` in `machine.json`, `src/models.json`, `src/thumbs/`).
-`python site/explore/src/for_site.py <website folder>` writes the copy that lies online: 9 files, no AR files (so no button), a way back home.
+`python site/explore/src/for_site.py <website folder>` writes the copy that lies online: 7 files, no AR files (so no button), a way back home.
 On a slow phone: the shapes are prepared in slices, a moving step rests after three runs, slow drawing lowers the resolution, leaving a page frees WebGL.
 
 ## On a real table, and when it goes online

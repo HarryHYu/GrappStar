@@ -1,6 +1,6 @@
 """The three built pages -> a folder ready to lie in the website: fewer files, no AR files, a way back home.
     python site/explore/src/for_site.py OUTFOLDER        (reads site/explore, site/explore_desk, site/explore_rover)
-OUTFOLDER/explore gets index.html, model.js, app.js, pull_low.html and the licence; the other two index.html and model.js only (9 files in all)."""
+OUTFOLDER/explore gets index.html, model.js, app.js, pull_low.html and the licence; the other two a single index.html each (7 files in all)."""
 import os, sys, re, json, base64, shutil
 SITE = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); OUT = sys.argv[1]
 BACK = '<a href="../index.html" style="display:inline-block;pointer-events:auto;color:#E8622C;font-size:13px;line-height:24px">&larr; Back to GrappStar</a>\n  '
@@ -18,6 +18,10 @@ for name in ("explore", "explore_desk", "explore_rover"):
         page, n = re.subn(r'(<div id="note">[^<]*)</div>', r'\1 The table view files are in the project folder, site_sources/explore_ar.</div>', page); assert n == 1
     else:
         assert page.count('src="app.js"') == 1; page = page.replace('src="app.js"', 'src="../explore/app.js"')
+        tag = '<script src="model.js" defer></script>'; assert page.count(tag) == 1             # the small models go into the page: one file each
+        page = page.replace(tag, "<script>" + model.replace("</", "<\\/") + "</script>")
+        if os.path.exists(os.path.join(to, "model.js")): os.remove(os.path.join(to, "model.js"))
     if os.path.exists(os.path.join(to, "machine.json")): os.remove(os.path.join(to, "machine.json"))      # a build input, not needed online
-    open(os.path.join(to, "index.html"), "w").write(page); open(os.path.join(to, "model.js"), "w").write(model)
+    open(os.path.join(to, "index.html"), "w").write(page); 
+    if name == "explore": open(os.path.join(to, "model.js"), "w").write(model)
     print(name, len(os.listdir(to)), "files", round(sum(os.path.getsize(os.path.join(to, f)) for f in os.listdir(to)) / 1e6, 2), "MB")

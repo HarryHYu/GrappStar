@@ -29,7 +29,7 @@ def words(t): return Counter(re.findall(r"[a-z]+|[0-9]+", t.lower().replace("\u0
 def plain(t):
     for a, b in ((r"<!--.*?-->|<style.*?</style>|!\[[^\]]*\]\([^)]*\)|<img[^>]*>", " "), (r"\[([^\]]*)\]\([^)]*\)", r"\1"), (r"<[^>]+>", " ")): t = re.sub(a, b, t, flags=re.S)
     return html.unescape(t)
-def printed(f): return subprocess.run(["pdftotext", f, "-"], capture_output=True, text=True, check=True).stdout
+def printed(f): return re.sub("[\u2010\u00ad]\n", "", subprocess.run(["pdftotext", f, "-"], capture_output=True, text=True, check=True).stdout)          # a word that the print broke with a hyphen is one word
 def tracked():
     """every PDF of the repository that has a text beside it: not the copies in docs/student, not the packed print sheets of base/out, whose tables break inside words"""
     a = subprocess.run(["git", "ls-files", "*.pdf"], cwd=R, capture_output=True, text=True).stdout.split("\n"); return [(f, e) for f in a if f and not f.startswith(("docs/student/", "base/out/")) for e in (".md", ".html") if os.path.exists(os.path.join(R, f[:-4] + e))]

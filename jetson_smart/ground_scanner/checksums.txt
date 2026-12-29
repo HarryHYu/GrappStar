@@ -1,0 +1,4 @@
+113a836d90195ee1f884e704da6304dfaaecff1f023f49b6ca93c4aaae470268  coco/ann.zip
+64d200fe31602f44c70ee4395fd123d748d66140cf64af78f51b44b9bc8e3dcb  coco/stuff.zip
+9fed0dacfef36fa18c866dc724e63ea7a42796244fdd998bc91330555ed071d1  goose/goose_val.zip
+39238c4213425da2c60d9e283a652fafcfd75d0e22943e81ea0a514aa8bfeeb1  goose/gooseex_val.zip

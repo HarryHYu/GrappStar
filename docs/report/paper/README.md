@@ -13,6 +13,7 @@
 | [alarm_study](alarm_study/README.md) | how early a simple slip alarm warns, on 12 events that others recorded |
 | [grains/hold](grains/hold/RESULT.md), [proof](grains/proof/RESULT.md), [settings](grains/proof/SETTINGS.md) | how much the two drills hold, grain by grain, in four soils; a rope tied lower on the dart holds more |
 | [grains/scale](grains/scale/RESULT.md) | the dart on the Moon, on Mars and up to four times as long, simulated grain by grain; keeping the nose down is worth more than a longer drill |
+| [grains/after_slip](grains/after_slip/RESULT.md) | the anchor slips: stop early, drill in again on the spot, and most of the hold comes back in moist soil |
 | [grains/drill_in](grains/drill_in/RESULT.md) | does the drill get in: in loose ground yes, in a soft dug bed most of the way, in harder ground not |
 | [grains/heads](grains/heads/RESULT.md) | five anchor heads pulled through dry sand; the heads tip over in dense sand |
 | [landings](landings/RESULT.md) | 5200 simulated landings of the dart on five kinds of hard ground |

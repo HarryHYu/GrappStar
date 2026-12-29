@@ -4,7 +4,7 @@
 
 ## 1. The board alone (USB only)
 **Add:** nothing. **Type:** `h`, then `z`.
-**Right:** `KEDGE v5.2 (v37) ready.` and two lines of keys (a higher number is fine). Then `0 device(s). Expect 0x40 (INA219) and 0x4a or 0x4b (BNO085).` and `stop`. Every few seconds `I2C bus stuck: recovered (9 clocks, Wire restart)`: **right here**, it looks for its two chips.
+**Right:** `KEDGE v5.3 (v37) ready.` and two lines of keys (a higher number is fine). Then `0 device(s). Expect 0x40 (INA219) and 0x4a or 0x4b (BNO085).` and `stop`. Every few seconds `I2C bus stuck: recovered (9 clocks, Wire restart)`: **right here**, it looks for its two chips.
 
 | Wrong | It means |
 |---|---|

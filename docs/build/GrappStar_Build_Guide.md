@@ -4,7 +4,7 @@ One guide from parts to first mission: print, wire, flash, calibrate, test. Ever
 wiring step starts with the battery unplugged.
 
 
-Built 2026-12-29 16:38 Sydney time from commit `e6a76b75`.
+Built 2026-12-29 20:20 Sydney time from commit `a080b73`.
 
 
 How to use it: read section 1 and 2 first, then work through the "Order of work" list in section 1. Where a section
@@ -128,7 +128,7 @@ tube and the groove round it (the paperclip runs there). Trim the brim of both c
 - The launcher's giant gear wheel is gone. Three small gears, held on both sides, are to carry the turn from the motor to the winch. They turn on three plain posts, so these need vaseline. If you kept older launcher files, throw them away.
 - The order of building the dart is new: you switch it on and test the motors while everything is still open. The lid, the covers and the tail go on after that.
 - By our sums the dart is too light to push its drills into the ground. A gentle pull on the rope (200 to 300 g) should help the tips a little, so the
-  program winds in slowly while the dart drills. By our newest sums the winch cannot hold so gentle a pull, and in most garden soil the drills will not get in. Nothing is tested.
+  program winds in slowly while the dart drills. By our newest sums the winch cannot hold so gentle a pull, and whether the drills get in hangs on the first 5 cm of soil. Nothing is tested.
 - The base uses only the white wheel of your wiper motor: a printed cover replaces the steel one, a disc sits on the wheel. One motor is to do it all: one way
   it draws and fires the springs, the other way it winds the rope.
 
@@ -1341,7 +1341,7 @@ Power loop plug OUT before any wire moves, before USB goes in, and whenever the 
 
 *From `firmware/dart/WIRING.md`:*
 
-### KEDGE dart wiring (firmware v5.2, dart v37)
+### KEDGE dart wiring (firmware v5.3, dart v37)
 
 This sheet is the pin map and the checks. The soldering itself, joint by joint with a picture of every pad, is in
 `docs/build/ELECTRONICS_BUILD.md` section 4. The wire list is `kedge/pack_v38/wire_cut_list.csv`: 48 wires, 47 of them laid
@@ -1369,7 +1369,7 @@ solder on its first 3 mm only. A soft ring lies over each cell's rim, on top of 
 
 #### Pins
 
-Pin map (firmware v5.2, dart v37):
+Pin map (firmware v5.3, dart v37):
 
 | XIAO pin | Goes to | What it drives |
 |---|---|---|
@@ -1470,7 +1470,7 @@ probes off the BMS and off the 3-pin charge socket.** Everything below is measur
 
 Camera and VTX use about two thirds of the battery while the dart waits. With this switch the Jetson (or the web page
 buttons `video on` / `video off`) can turn them off between shots; the firmware also turns them off when the battery
-is critical and back on when the dart is armed. Without the switch nothing changes: the video is always on and the
+is low (6.8 V) and back on when the dart is armed. Without the switch nothing changes: the video is always on and the
 firmware's D10 output drives nothing.
 
 Parts: one AO3400A N-channel MOSFET (SOT-23; on a small SOT-23 adapter board it is much easier to solder), one 100 ohm
@@ -1609,7 +1609,7 @@ Which way each wire runs inside the dart: the run sheet and the 3D wire guide sh
 
 *From `firmware/dart/BENCH_TEST.md`:*
 
-### KEDGE dart bench test (firmware v5.2, dart v37)
+### KEDGE dart bench test (firmware v5.3, dart v37)
 
 Goal: every motor turns the right way and stops on its own, both sensors work, the current limits are real numbers, the
 dart rights itself from its back and its sides, and one full anchor and release runs on soil. About 1 hour.
@@ -1629,10 +1629,10 @@ Monitor, **115200 baud**, "No line ending". Type a letter and press Enter.
 
 | Check | Do | Good (bare board) | If not |
 |---|---|---|---|
-| Is it alive, and which version? | type `h` | two lines of keys, the first starting `KEDGE v5.2 (v37) ready.` | silent: other port, 115200, tap the tiny R button. An older number: flash again |
+| Is it alive, and which version? | type `h` | two lines of keys, the first starting `KEDGE v5.3 (v37) ready.` | silent: other port, 115200, tap the tiny R button. An older number: flash again |
 | What does it feel? | type `z` | `0 device(s). Expect 0x40 ...`, then `stop` (it stops the motors before it looks) | a wired dart shows `0x40` and `0x4a` or `0x4b` |
 | Does it answer stop? | type `s` | `stop` | |
-| Does the page open? | phone: WiFi `KEDGE`, password `grappstar` ("no internet" is normal), open `http://192.168.4.1` | heading `KEDGE dart v5.2 (v37)`; `IDLE`, `INA219 MISSING`, `BNO085 MISSING` (`rail -1.00 V` and `battery unknown` are normal here) | antenna not clicked on; turn mobile data off |
+| Does the page open? | phone: WiFi `KEDGE`, password `grappstar` ("no internet" is normal), open `http://192.168.4.1` | heading `KEDGE dart v5.3 (v37)`; `IDLE`, `INA219 MISSING`, `BNO085 MISSING` (`rail -1.00 V` and `battery unknown` are normal here) | antenna not clicked on; turn mobile data off |
 | Does the phone's STOP arrive? | press **STOP** on the page | a **new** line `stop` comes in the Serial Monitor | |
 
 On a bare board the line `I2C bus stuck: recovered (9 clocks, Wire restart)` comes again every few seconds. That is right: it looks
@@ -1874,7 +1874,7 @@ armed dart can start the auto sequence by itself after a knock.
 #### Step 9. Anchor and release on soil (closed dart)
 
 1. **Battery unplugged.** Leg and pods folded. Lay the dart on the damp soil, belly down, nose clear of the tray wall. Plug in.
-2. Page: press `AUTO anchor`. **Does the WiFi break off now? Hands off:** the dart goes on to its end by itself. Wait until it has been still for one minute, then connect again.
+2. Page: press `AUTO anchor`. **Does the WiFi break off now? Hands off:** the dart stops by itself after 3 seconds, with its arms where they are. Wait until it has been still for one minute, then connect again: the page says what to press.
    This is what you should see:
    - `auto: upright (tilt N deg)` (no righting). The pods start to swing down and stop for a moment at about 10 deg while
      the drills come up to speed.
@@ -2387,7 +2387,7 @@ scan finds nothing: 0x40 and 0x4a only appear once the two sensors are wired.
 
 *From `firmware/dart/README.md`:*
 
-### KEDGE dart firmware v5.2 (dart v37, also runs v35 and v36)
+### KEDGE dart firmware v5.3 (dart v37, also runs v35 and v36)
 
 This is the program for the small computer in the dart (a Seeed XIAO ESP32S3, the thumbnail-sized board with the USB-C
 socket). After landing it turns the dart onto its belly if needed, drills it in, holds, lets go again when asked, records
@@ -2399,31 +2399,51 @@ the flight, and takes commands over WiFi.
 
 **A. Once, on the Mac**
 
+0. The files, if you have none yet (Terminal, about 280 MB, wait for `DONE`):
+   `curl -fsSL https://raw.githubusercontent.com/HarryHYu/GrappStar/dart-v1/scripts/get.sh | bash -s mac`
 1. Install Arduino IDE 2 (arduino.cc).
 2. File > Preferences (Mac: Settings) > Additional boards manager URLs, paste:
    `https://espressif.github.io/arduino-esp32/package_esp32_index.json`
-3. Tools > Board > Boards Manager: search `esp32`, install **esp32 by Espressif Systems** (3.3.x).
+3. Tools > Board > Boards Manager: search `esp32`, install **esp32 by Espressif Systems** (3.3.x). 4.0.0, what Install gives on 29 December
+   2026, builds too. Big: about 2 GB to fetch and 7 GB on the disk (seen on Linux).
 4. Tools > Manage Libraries: install **Adafruit BNO08x** and say yes to its extra libraries.
 
 **B. Flash**
 
 1. Plug OUT. USB-C cable (one that carries data) from the Mac to the XIAO.
-2. File > Open `firmware/dart/kedge_dart/kedge_dart.ino`. A second tab, `kedge_logic.h`, opens with it.
+2. File > Open `firmware/dart/kedge_dart/kedge_dart.ino` (in your `GrappStar` folder). A second tab, `kedge_logic.h`, opens with it.
 3. Tools > Board > esp32 > **XIAO_ESP32S3**. Tools > Port: the one that appeared (`/dev/cu.usbmodem...`). Change nothing
    else.
-4. Click the arrow (Upload). You should see: `Done uploading` or `Hard resetting via RTS pin`.
+4. Click the arrow (Upload). The first build takes a while (39 seconds on a 4 core Linux machine; a Mac was not timed). You should see: `Done uploading` or `Hard resetting via RTS pin`.
    No port, or an error: hold the tiny **B** button on the XIAO, tap **R**, let go of B, upload again, then tap R once.
 
-**C. First look, still on USB**
+**C. First sign of life, still on USB.** A bare board is enough.
 
-| Do | You should see | If not |
+Tools > Serial Monitor, 115200 baud, "No line ending", tap R. Then type `h`, Enter.
+**Good:** `KEDGE v5.3 (v37) ready. 1/! pods down/up  2/@ leg out/back  3/# drills in/out`
+
+| Then | Bare board (nothing soldered) | Wired dart |
 |---|---|---|
-| Tools > Serial Monitor, 115200 baud, "No line ending", tap R | `KEDGE v5.2 (v37) ready. 1/! pods down/up  2/@ leg out/back  3/# drills in/out` | wrong port, or not 115200 |
-| type `z`, Enter | bare board: `0 device(s). Expect ...`. Wired dart: `I2C device at 0x40` (current sensor) and `0x4a` or `0x4b` (tilt sensor) | plug and USB out, check wires 25 to 32 |
-| type `b`, Enter (wired dart) | roll, pitch and about `1.00 g` when still | as above |
-| type `4`, Enter | `refused: no foot on this dart` | |
+| on start, or after tapping R (may scroll past) | `INA219 not found: ...` and `BNO085 not found: ...`; later `I2C bus stuck: recovered ...` again and again. **All three are right** | neither "not found" line |
+| `z`, Enter | `0 device(s). Expect 0x40 (INA219) and 0x4a or 0x4b (BNO085).` | `I2C device at 0x40` (current sensor) and `0x4a` or `0x4b` (tilt sensor) |
+| `b`, Enter (tilt) | nothing to read | roll, pitch and about `1.00 g` when still |
+| `4`, Enter | `refused: no foot on this dart` | the same |
 
-Nothing can move on USB alone: the motors get power only from the battery side.
+Nothing can move on USB alone: the motors get power only from the battery side. A wired dart that does not answer like
+the right column: USB out, loop plug out, check wires 25 to 32.
+
+**Red text? The five likeliest, word for word**
+
+| You read | Cure |
+|---|---|
+| `fatal error: Adafruit_BNO08x.h: No such file or directory` | A, step 4 |
+| `fatal error: kedge_logic.h: No such file or directory` | open the `.ino` inside its folder `kedge_dart`, with both files in it |
+| `#error "Set Tools > USB CDC On Boot: Enabled. ...` | wrong board: B, step 3. USB CDC On Boot must say Enabled |
+| `A fatal error occurred: Could not open /dev/..., the port is busy or doesn't exist.` | close the Serial Monitor, plug in again, pick the port again |
+| `A fatal error occurred: Failed to connect to ESP32-S3: No serial data received.` | hold **B**, tap **R**, let go of B, upload, then tap R once |
+
+Empty Serial Monitor and no red text: the port, 115200, then `h` again.
+These messages were made on Linux with arduino-cli and esp32 4.0.0. Upload, port and Serial Monitor were **not** tried: that needs the board.
 
 **D. First look on its own power** (wired and meter-checked, WIRING.md; run sheet step 4.11: the lid and all covers are still off)
 
@@ -2448,6 +2468,18 @@ Both small boards side by side on the table, nothing connected, not lying on met
 | Same sketch on both, 15 minutes each, standing free in the air | both get equally hot | one gets much hotter: use the other |
 | Meter on volts, plugged in: 5V to GND, 3V3 to GND | 4.75 to 5.25 V, and 3.2 to 3.4 V | 5V higher: another cable or socket. 3V3 wrong: this board is broken |
 
+#### What is new in 5.3 (29 December 2026)
+
+Found by checking the program on a computer. None of it was tried on a real dart.
+
+- **Lying on its back, it no longer believes "upright"** when the tilt sensor sends only half of its data, or when it still slides.
+- **STOP gets through faster.** One forgotten browser window could hold it up for 5 seconds, now 1 second. It also no longer stops a running anchor.
+- **AUTO works again after you made the motors slower with `-`.** Before, it stopped with "wire open" although no wire was open.
+- **A stuck leg can be cleared by hand:** hold `@` until the leg stops. Before, only pulling the plug helped. So look at the leg: the dart now believes you.
+- **A weak leg motor** ends in "cannot turn over", no longer in a leg fault that stays.
+- **RELEASE after switching on also folds the leg.** It may have been out when the power went. The leg motor runs for about 2 seconds.
+- **The page no longer shows old advice** ("press AUTO") when the dart is armed, or "restarted in flight" when it did not.
+
 #### Flashing again later over WiFi
 
 USB unplugged, power loop plug in, Mac on WiFi `KEDGE`. Tools > Port > network port `kedge`, Upload. All motors stop and
@@ -2470,8 +2502,8 @@ the dart disarms when the upload starts.
   motors coast.
 - Every manual run has a deadman (350 ms on WiFi, 1.5 s per Serial key) and a total hold cap (8 s, 2 s without the
   INA219). A motor driven into an end stop stops on stall.
-- WiFi client gone: manual motors stop at once. A running anchor or release sequence carries on (it is autonomous and
-  has its own limits).
+- WiFi client gone: manual motors stop at once. An anchor or release that was started over WiFi stops after 3 s without a word (below).
+  The anchor on landing and one started over USB carry on (they have their own limits).
 - Over-current trip 2000 mA, low rail (under 5.6 V while driving), sequence time limits, jam detection in release.
 - All safety runs in its own task every 5 ms with a 2 s watchdog; a stuck web client or Serial port cannot block it.
 - After a brownout or watchdog reset the dart boots with motors off and reports `FAULT` until `/stop`, `/auto`, `/release` or `/arm`.
@@ -2847,7 +2879,7 @@ python3 -m grappstar dart release           # release sequence
 python3 -m grappstar dart flightlog         # download the last flight log
 ```
 
-Dart keys (firmware v5.2): `1` pods down, `!` pods up, `2` righting leg out (over the nose), `@` leg back (fold), `3` drills in,
+Dart keys (firmware v5.3): `1` pods down, `!` pods up, `2` righting leg out (over the nose), `@` leg back (fold), `3` drills in,
 `#` drills out. Quote the symbols in the shell, e.g. `dart key '!' --hold 1.0`. `4` and `$` do nothing: `no foot on this dart`.
 
 #### Tell the Jetson how the IMU sits in the dart

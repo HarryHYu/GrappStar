@@ -1,4 +1,4 @@
-# KEDGE dart firmware v5.2 (dart v37, also runs v35 and v36)
+# KEDGE dart firmware v5.3 (dart v37, also runs v35 and v36)
 
 This is the program for the small computer in the dart (a Seeed XIAO ESP32S3, the thumbnail-sized board with the USB-C
 socket). After landing it turns the dart onto its belly if needed, drills it in, holds, lets go again when asked, records
@@ -31,7 +31,7 @@ the flight, and takes commands over WiFi.
 **C. First sign of life, still on USB.** A bare board is enough.
 
 Tools > Serial Monitor, 115200 baud, "No line ending", tap R. Then type `h`, Enter.
-**Good:** `KEDGE v5.2 (v37) ready. 1/! pods down/up  2/@ leg out/back  3/# drills in/out`
+**Good:** `KEDGE v5.3 (v37) ready. 1/! pods down/up  2/@ leg out/back  3/# drills in/out`
 
 | Then | Bare board (nothing soldered) | Wired dart |
 |---|---|---|
@@ -78,6 +78,18 @@ Both small boards side by side on the table, nothing connected, not lying on met
 | Plug it in. A finger on the silver lid for the first minute | warm at most | too hot to touch within one minute: this board is broken, use the other |
 | Same sketch on both, 15 minutes each, standing free in the air | both get equally hot | one gets much hotter: use the other |
 | Meter on volts, plugged in: 5V to GND, 3V3 to GND | 4.75 to 5.25 V, and 3.2 to 3.4 V | 5V higher: another cable or socket. 3V3 wrong: this board is broken |
+
+## What is new in 5.3 (29 December 2026)
+
+Found by checking the program on a computer. None of it was tried on a real dart.
+
+- **Lying on its back, it no longer believes "upright"** when the tilt sensor sends only half of its data, or when it still slides.
+- **STOP gets through faster.** One forgotten browser window could hold it up for 5 seconds, now 1 second. It also no longer stops a running anchor.
+- **AUTO works again after you made the motors slower with `-`.** Before, it stopped with "wire open" although no wire was open.
+- **A stuck leg can be cleared by hand:** hold `@` until the leg stops. Before, only pulling the plug helped. So look at the leg: the dart now believes you.
+- **A weak leg motor** ends in "cannot turn over", no longer in a leg fault that stays.
+- **RELEASE after switching on also folds the leg.** It may have been out when the power went. The leg motor runs for about 2 seconds.
+- **The page no longer shows old advice** ("press AUTO") when the dart is armed, or "restarted in flight" when it did not.
 
 ## Flashing again later over WiFi
 

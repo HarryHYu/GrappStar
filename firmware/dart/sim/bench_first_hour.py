@@ -35,7 +35,7 @@ def knob(want=(), wait=0.8, **k): return ("set", k, wait, list(want))
 
 
 NOBUS = "I2C bus stuck: recovered (9 clocks, Wire restart)"
-READY = "KEDGE v5.2 (v37) ready."
+READY = "KEDGE v5.3 (v37) ready."
 NODRAW = "drills draws no current: wire open or shorted"
 EXPECT = "device(s). Expect 0x40 (INA219) and 0x4a or 0x4b (BNO085)."
 

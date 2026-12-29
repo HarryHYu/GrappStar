@@ -1711,10 +1711,13 @@ class Mission:
     def tow(self, start: bool = True) -> None:
         # tension_n is an estimate from the motor current (also while it is shown in HOLD): no trust without a calibration
         try:
-            k = self.base.get("k_n_per_a").get("val")
-        except (BaseError, BaseTimeout):
-            k = None
-        if self.tension_uncalibrated() and not self.cfg.allow_uncalibrated_tow:
+            k, cal = (self.base.get(key).get("val") for key in ("k_n_per_a", "tension_cal"))
+        except BaseError as e:          # it answers, but does not say it: cannot tell = not calibrated
+            k, cal = e, None
+        except (BaseTimeout, BaseDisconnected) as e:
+            raise StepFailed(f"TOW: the launcher does not answer ({e}). Check its power and the USB cable, then Retry; or release the dart.",
+                             choices=["Retry", "Release the dart"])
+        if cal is not True and not self.cfg.allow_uncalibrated_tow:
             raise StepFailed(f"TOW refused: the pull measurement is not calibrated (k_n_per_a {k}), so the tension limit "
                              "cannot be trusted. Calibrate it (firmware/base/CALIBRATION.md), then Retry; or release "
                              "the dart.",

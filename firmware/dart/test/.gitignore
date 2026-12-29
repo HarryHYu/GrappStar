@@ -3,3 +3,4 @@ out/
 fuzz_logic
 test_electrics
 test_timing
+test_messages

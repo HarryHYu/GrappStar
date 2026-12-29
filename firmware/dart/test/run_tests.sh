@@ -15,6 +15,8 @@ g++ -std=c++17 -O1 -Wall -Wextra -I../kedge_dart -o test_electrics test_electric
 ./test_electrics
 g++ -std=c++17 -O1 -Wall -Wextra -I../kedge_dart -o test_timing test_timing.cpp
 ./test_timing
+g++ -std=c++17 -O1 -Wall -Wextra -I../kedge_dart -o test_messages test_messages.cpp
+./test_messages
 g++ -std=c++17 -O2 -Wall -Wextra -I../kedge_dart -o fuzz_logic fuzz_logic.cpp
 # randomized property test, 1000 episodes on each of two seeds (full run: ./fuzz_logic [seed]). The output goes to a
 # file first so a failure is not hidden by the pipe to tail.

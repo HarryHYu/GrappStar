@@ -77,23 +77,27 @@ class Dart:
         self.on_line = on_line
         self.last: Optional[dict] = None     # latest status
         self.last_t = 0.0
-        self.last_rtt = 0.0                  # s that status took to come: it was asked for at last_t - last_rtt
         self.ok_t = 0.0
         self.fails = 0
         self.last_error = ""
         self._lock = threading.Lock()
         self._rate_lock = threading.Lock()
+        self._took = 0.0                # s from the question to the answer of the latest status
+        self._asked = -1e9              # when it was asked for (time.monotonic())
+        self._try = threading.local()   # when this thread sent its last request (the last try counts)
         self._status_sent = -1e9        # time.monotonic(): a clock that is set back must not make a caller wait
         self.stop_owed = False          # a /stop was asked for and the dart has not answered it yet
         self._stop_n = 0                # counts them: an answer to an old /stop does not settle a newer one
         self._clock: list = []
         self._last_tms = None
+        self.restarts = 0               # how often the dart was seen to have restarted
 
     # ------------------------------------------------ http
     def _get(self, path: str, timeout: Optional[float] = None, retries: Optional[int] = None) -> str:
         tries = 1 + (self.retries if retries is None else retries)
         err: Optional[Exception] = None
         for i in range(tries):
+            self._try.t = time.monotonic()
             try:
                 with urllib.request.urlopen(self.base + path, timeout=timeout or self.timeout) as r:
                     body = r.read().decode("utf-8", errors="replace")
@@ -130,7 +134,7 @@ class Dart:
                 pass
 
     # ------------------------------------------------ API
-    def status(self) -> dict:
+    def status(self, timeout: Optional[float] = None, retries: Optional[int] = None) -> dict:
         """GET /status, always a fresh reply. Requests from every caller (the poller, the mission, the page) are
         spaced at least STATUS_MIN_PERIOD_S apart (API.md: at most 5 Hz in total): a caller that comes too soon
         waits the rest of the period."""
@@ -139,9 +143,10 @@ class Dart:
             if wait > 0:
                 time.sleep(wait)
             self._status_sent = time.monotonic()
-        t0 = time.time()
-        body = self._get("/status")
-        t1 = time.time()
+        self._try.t = time.monotonic()
+        body = self._get("/status", timeout, retries)
+        t1, asked = time.time(), self._try.t
+        took = time.monotonic() - asked
         try:
             s = json.loads(body)
         except ValueError as e:
@@ -151,21 +156,26 @@ class Dart:
             raise DartError("status is not a JSON object")
         s["phase"] = derive_phase(s)
         with self._lock:
-            self.last, self.last_t, self.last_rtt = s, t1, t1 - t0
-            self._clock_sample(s.get("t_ms"), t0, t1)
+            if asked >= self._asked:        # a slow answer that comes in after a newer one is old: not kept
+                t_ms = s.get("t_ms")
+                if isinstance(t_ms, (int, float)) and self._last_tms is not None:
+                    # its clock went back, or it is more than 3 s behind ours (on again longer than it had been on before)
+                    if t_ms < self._last_tms - 500 or (asked - self._asked) * 1000.0 - (t_ms - self._last_tms) > 3000:
+                        self.restarts += 1
+                self.last, self.last_t, self._took, self._asked = s, t1, took, asked
+                self._clock_sample(s.get("t_ms"), t1 - took, t1)
         return s
 
-    def status_cached(self, max_age: float = 0.3, newer_than: float = 0.0) -> dict:
+    def status_cached(self, max_age: float = 0.3, newer_than: float = 0.0, **get) -> dict:
         """The latest /status when it is under max_age s old and was asked for after newer_than (time.time(); a wait passes
-        its start, so a status from before the command it waits on never counts, also when its reply came in late), else a
-        new GET. The App's DartPoller
+        its start, so a status from before the command it waits on never counts, however late it came), else a new GET. The App's DartPoller
         keeps it fresh at 5 Hz. API.md: the dart serves one request at a time and must not be polled faster than 5 Hz
         in total, so every wait on the dart reads through this instead of adding its own GETs on top of the poller."""
         with self._lock:
-            s, t, rtt = self.last, self.last_t, self.last_rtt
-        if s is not None and t - rtt > newer_than and time.time() - t < max_age:
+            s, t, asked_t = self.last, self.last_t, self.last_t - self._took
+        if s is not None and asked_t > newer_than and time.time() - t < max_age:
             return dict(s)
-        return self.status()
+        return self.status(**get)
 
     def _clock_sample(self, t_ms, t0: float, t1: float) -> None:
         """Dart millis to Jetson time: offset = jetson_time - t_ms / 1000, taken from the fastest recent replies."""
@@ -363,10 +373,10 @@ class Dart:
         DartPoller running no extra GETs are sent (fw-10).
         on_poll is called with every status read here, and with None when a poll got no answer.
         restart_fails: a dart that restarts (its clock t_ms runs from 0 again) has forgotten its sequence and would stay IDLE:
-        raise at once instead of waiting for the time limit."""
+        raise at once instead of waiting for the time limit. Counted from the last status before the wait on."""
         if isinstance(phases, str):
             phases = (phases,)
-        t0, t_ms = time.time(), None
+        t0, restarts = time.time(), self.restarts
         t_end = time.monotonic() + timeout          # a clock that is set by the network must not end (or stretch) the wait
         last_ev = None
         last_ok = time.monotonic()
@@ -388,10 +398,8 @@ class Dart:
             if log and s.get("event") != last_ev:
                 last_ev = s.get("event")
                 log(f"dart {s['phase']}: {last_ev}")
-            if restart_fails and isinstance(s.get("t_ms"), (int, float)):
-                if t_ms is not None and s["t_ms"] < t_ms - 500:
-                    raise DartError(f"the dart restarted ({s.get('reset')}): it has forgotten what it was doing")
-                t_ms = s["t_ms"]
+            if restart_fails and self.restarts != restarts:
+                raise DartError(f"the dart restarted ({s.get('reset')}): it has forgotten what it was doing")
             if s["phase"] in phases and (want_seq is None or s.get("seq") == want_seq):
                 return s
             if s["phase"] in fail and s["phase"] not in phases:

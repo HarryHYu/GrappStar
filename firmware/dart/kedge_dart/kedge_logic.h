@@ -953,7 +953,7 @@ struct Kedge {
     if (withAuto && !inaOk) return "no current sensor";
     if (withAuto && !running() && railV >= 0.f && railV < tu.armMinV) return "battery low";   // includes 0 V (plug out); log-only arm still allowed
     // the moment of arming counts as still, so a shot right after the arm is still seen
-    forget(); flight.reset(); flight.armedAt(now); armT = now; log.unfreeze(); landed = false; landedFresh = false; peakG = 0; armed = true; autoOnLanding = withAuto; fault = F_NONE;
+    forget(); linkStopped = nullptr; flight.reset(); flight.armedAt(now); armT = now; log.unfreeze(); landed = false; landedFresh = false; peakG = 0; armed = true; autoOnLanding = withAuto; fault = F_NONE;
     if (seq == ABORTED || seq == RELEASED) seq = IDLE;   // a new shot
     ev(withAuto ? "armed: auto-anchor on landing" : "armed: log only");
     if (!video) setVideo(true, "armed: the flight is filmed");
@@ -1015,7 +1015,7 @@ struct Kedge {
     if (cont) motT0[m] = keepT0;
     return nullptr;
   }
-  // WiFi station left: manual (hold-to-run) motors stop at once; a running sequence carries on (it is autonomous)
+  // WiFi station left: manual (hold-to-run) motors stop at once; a running sequence is left to linkCheck()
   void linkLost(uint32_t now) { if (!seqRunning() && running()) { stopAll(now); ev("WiFi client lost, motors stopped"); } }
   // the web page let go of its last held key (or lost focus): stop the manual motors only. A running sequence carries on
   // and a latched fault stays (the key itself was refused; lifting a finger must not abort an anchor)

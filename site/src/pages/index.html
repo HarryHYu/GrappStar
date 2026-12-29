@@ -1,11 +1,11 @@
 @front 1
 @title GrappStar
-@desc A student project: a stuck rover throws an anchor dart on a rope, the dart drills into the ground and the rover winches itself free. Designed and simulated, not tested in soil yet.
+@desc A student project: a stuck rover throws an anchor on a rope; it should drill into the ground so the rover can winch itself free. Designed and simulated, not tested in soil yet.
 @search The home page of GrappStar, a student engineering project about a robot that frees itself with a thrown anchor dart and a winch. Short looping animations tell it in five steps: stuck, throw, drill, pull, go on.
 <section class="hero">
   <div>
-    <h1>A robot that pulls <em>itself</em> out.</h1>
-    <p class="lead">GrappStar is a student project: a stuck rover throws an anchor on a rope, the anchor drills into the ground, and the rover winches itself free.</p>
+    <h1>A design for a robot that pulls <em>itself</em> out.</h1>
+    <p class="lead">GrappStar is a student project: a stuck rover throws an anchor on a rope; it should drill into the ground so the rover can winch itself free.</p>
     <p class="state">Designed and simulated, first parts printed. Nothing has been fired or tested in soil yet.</p>
     <p class="small" style="margin-top:10px"><a href="#new">What is new</a> &nbsp;·&nbsp; <a href="proof.html">What is proven</a> &nbsp;·&nbsp; <a href="press.html">Press</a></p>
     <div class="btns"><a class="btn hot" href="#how">See how</a><a class="btn" href="game/index.html">Play</a><a class="btn" href="explore/index.html">Take it apart</a></div>
@@ -14,7 +14,7 @@
 </section>
 <section class="sec alt" id="how" style="padding-block:0">
   <ol class="steps">
-      <li id="stuck"><div><span class="n">1</span><h2>Stuck</h2><p class="lead">Wheels need ground to push against. In loose soil they dig their own hole. A driver can get out with a rope. A robot has nobody.</p></div>
+      <li id="stuck"><div><span class="n">1</span><h2>Stuck</h2><p class="lead">Wheels need ground to push against. In loose soil they dig their own hole. A driver can get out with a rope. A robot often has nobody there.</p></div>
         <figure><video data-loop src="media/story/stuck.mp4" poster="media/story/stuck.webp" muted loop playsinline preload="none" width="720" height="404" aria-label="A rover digging its wheels into loose soil"></video><figcaption>Computer animation: a small rover with its wheels spinning.</figcaption></figure></li>
       <li id="throw"><div><span class="n">2</span><h2>Throw</h2><p class="lead">Springs, drawn by one motor, throw a dart on a rope. A person gives the order, and nobody stands in front.</p><p class="fact">{{=dist1}} to {{=dist3}} m <span>with one to three springs, by our sums</span></p></div>
         <figure><video data-loop src="media/story/throw.mp4" poster="media/story/throw.webp" muted loop playsinline preload="none" width="720" height="404" aria-label="The launcher on the rover throws the dart"></video><figcaption>Computer animation from a calculation. Nothing has been fired.</figcaption></figure></li>
@@ -37,14 +37,14 @@
 <section class="sec alt" id="new">
   <div class="two">
     <div><h2>What is new here</h2></div>
-    <div><p class="lead">A thrown anchor that screws itself in, holds, lets go again and is wound home. We did not find that anywhere.</p>
+    <div><p class="lead">Our design: a thrown anchor that should screw itself in, hold, let go and be wound home. We found no published design that does all of this.</p>
     <p class="dim" style="margin-top:14px">The idea of throwing an anchor is not ours. In 2025 a university team working with NASA <a href="https://doi.org/10.1109/ICRA55743.2025.11128100" rel="noopener">built a small rover that throws a plough and pulls itself up a slope</a>, and it has been tested. Ours has not.</p></div>
   </div>
 </section>
 <section class="sec" id="stands">
   <div class="head"><h2>Where it stands</h2><p class="lead">What is real is short. That is why we say it first.</p></div>
   <ul class="cards">
-    <li><span class="big">1 dart</span><h3>printed and tried</h3><p class="dim">One full size dart printed, its parts tried for fit. It showed nine faults the computer had not.</p></li>
+    <li><span class="big">2 darts</span><h3>printed in plastic</h3><p class="dim">The parts of one were tried for fit, the other is not put together. Trying them showed nine faults the computer had not.</p></li>
     <li><span class="big">{{=missions}}</span><h3>simulated missions</h3><p class="dim">With the real programs, including power cuts, a jammed drill and a lost radio link.</p></li>
     <li><span class="big">0</span><h3>shots and soil tests</h3><p class="dim">The first test is one drill, turned by hand. <a href="next.html#first">What we test first</a></p></li>
   </ul>

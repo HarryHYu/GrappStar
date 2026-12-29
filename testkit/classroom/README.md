@@ -61,6 +61,10 @@ All are over 32 mm; the closest is the catch at 33.3 mm. Wheels are 35 mm, the h
 
 `anchor_sim.py` plays 20 000 classes of 6 groups with 3 tries (`anchor_sim.txt`). **All spreads of the hands are our assumptions.** With them, depth, filling and saying "now it has given way" make the numbers jump most; a tape flag, stir-level-tap and a toothpick each cut that by about half or more. The plate is top in at least 5 of 6 groups in 94 of 100 classes before and 100 after; in all 6 groups in 65 before and 99 after. If the real plate holds only 1.3 times the screw, 5 of 6 falls to 82.
 
+## A contest
+
+[contest.md](contest.md): "draw your own anchor" with the same 48 squares of card for everyone, simulated under four rules.
+
 ## No printer
 
 The same lesson with a rover from card: page 3 of the lesson, cutting sheet [no_printer_sheet.pdf](no_printer_sheet.pdf) (A4, print at 100 %, two groups). `no_printer.py` draws it and plays the measurements through (`no_printer_check.txt`). By our sums only; nobody has built one.
@@ -93,4 +97,5 @@ Nothing is printed. That the clicks are neither too stiff nor too loose, that th
     python lesson_check.py                # lesson_check.txt
     python no_printer.py                  # the cutting sheet and its sums
     python anchor_sim.py                  # pictures/spread.webp, anchor_sim.txt
+    python contest_sim.py                 # contest_sim.txt
     python sheet.py                       # the other .pdf                (reportlab, pillow, Liberation Sans)

@@ -798,7 +798,8 @@ struct Kedge {
   // the anchor proper: pods down with the drills spinning (milling, deploy guard), drills finishing, anchored
   void startDeploy(uint32_t now, const char* why) {
     podsExact = false;
-    stopAll(now); drive(DEPLOY, +1, tu.deployMaxMs, now); podLead = true; seq = D_DEPLOY; armsOnStops = 0; seqT0 = now; pairReset(now); deployOutOk = deployPos;
+    stopAll(now); seq = D_DEPLOY; drive(DEPLOY, +1, tu.deployMaxMs, now); podLead = true; armsOnStops = 0;   // seq first: duty() is the '-' key's speed until a sequence runs
+    seqT0 = now; pairReset(now); deployOutOk = deployPos;
     deployTilt0 = tiltKnown(now) && !rollOut ? tiltDeg() : 0;   // pods out after a roll: the tilt may be the tail they hold up, not a slope
     tailOn = podsLoaded = false; soilLoadMs = 0; soilPeak = 0; soilReadT = lastReadT;
     gDepOk = tiltKnown(now); for (int i = 0; i < 3; i++) gDep[i] = gF[i];

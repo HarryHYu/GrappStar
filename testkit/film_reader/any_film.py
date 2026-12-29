@@ -1,9 +1,9 @@
-"""Read the number off a luggage scale in a film.
+"""Read the number off a luggage scale in a film, without the printed board (with the board: read_film.py).
 
-    python read.py FILM.mp4                     -> folder FILM_result: table.csv, curve.png, peak.jpg, review.html, summary.txt
-    python read.py FILM.mp4 --unit kg           if the program is not sure whether it is kg or lb
-    python read.py FILM.mp4 --corrections corrections.json       after you looked at review.html
-    python read.py FILM.mp4 --corners x1,y1,x2,y2,x3,y3,x4,y4    if it does not find the display (--mark helps to get them)
+    python any_film.py FILM.mp4                     -> folder FILM_result: table.csv, curve.png, peak.jpg, review.html, summary.txt
+    python any_film.py FILM.mp4 --unit kg           if the program is not sure whether it is kg or lb
+    python any_film.py FILM.mp4 --corrections corrections.json       after you looked at review.html
+    python any_film.py FILM.mp4 --corners x1,y1,x2,y2,x3,y3,x4,y4    if it does not find the display (--mark helps to get them)
 
 A number counts only if two different readers agree on every digit, nothing else is in the way, and a picture next to it says
 the same. Everything else is "not sure". No internet is used."""
@@ -401,7 +401,7 @@ def mark_page(path):
 <p id="o" style="font:18px monospace"></p><img id="i" style="max-width:100%%" src="data:image/jpeg;base64,%s">
 <script>const p=[];i.onclick=e=>{const r=i.getBoundingClientRect(),k=i.naturalWidth/r.width;
 p.push(Math.round((e.clientX-r.left)*k),Math.round((e.clientY-r.top)*k));if(p.length>8)p.splice(0,2);
-o.textContent=p.length==8?'python read.py FILM --corners '+p.join(','):p.length/2+' corners'}</script>""" % data
+o.textContent=p.length==8?'python any_film.py FILM --corners '+p.join(','):p.length/2+' corners'}</script>""" % data
 
 
 def run(path, out=None, unit=None, corrections=None, corners=None, quiet=False):

@@ -1,15 +1,15 @@
-"""Draws films of a luggage scale with a known number in every picture, and measures how well read.py reads them.
+"""Draws films of a luggage scale with a known number in every picture, and measures how well any_film.py reads them.
 
-    python make_films.py               60 films -> prints right / wrong / not sure, writes RESULTS.md
-    python make_films.py --films 6     a quick try
-    python make_films.py --keep DIR    keeps the films
+    python made_any_films.py               60 films -> prints right / wrong / not sure, writes RESULTS.md
+    python made_any_films.py --films 6     a quick try
+    python made_any_films.py --keep DIR    keeps the films
 
 These are DRAWN films made by the same hands as the reader. Real films will be harder. The drawing differs from the training
 pictures of the network (full scale, its own digit shapes, camera, glare, compression), but that is not the same as real."""
 import argparse, json, math, os, shutil, subprocess, sys, tempfile
 import cv2
 import numpy as np
-import read as R
+import any_film as R
 
 W, H, FPS = 960, 720, 30
 
@@ -177,5 +177,5 @@ if __name__ == "__main__":
     none = [r["k"] for r in rows if r["right"] == 0]
     print("films with no number at all: %d %s" % (len(none), none[:20]))
     if o.write:
-        json.dump(rows, open(os.path.join(R.os.path.dirname(os.path.abspath(__file__)), "results.json"), "w"))
+        json.dump(rows, open(os.path.join(R.os.path.dirname(os.path.abspath(__file__)), "results_any_films.json"), "w"))
     if not o.keep: shutil.rmtree(folder)

@@ -10,7 +10,7 @@ A picture where a dot is missing or unclear is "not sure". A pull beyond your bi
 import argparse, csv, os, sys
 import cv2
 import numpy as np
-import read as R
+import any_film as R
 
 COLOURS = {"red": [((0, 110, 60), (9, 255, 255)), ((170, 110, 60), (180, 255, 255))], "green": [((40, 90, 50), (90, 255, 255))]}
 

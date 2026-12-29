@@ -1,10 +1,10 @@
-"""python -m unittest test_scale_reader      (about a minute; needs ffmpeg for the drawn films)"""
+"""python -m unittest test_any_film      (about a minute; needs ffmpeg for the drawn films)"""
 import os, shutil, tempfile, unittest
 import cv2
 import numpy as np
 import digits as D
-import make_films as M
-import read as R
+import made_any_films as M
+import any_film as R
 import spring as S
 
 

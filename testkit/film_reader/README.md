@@ -1,16 +1,25 @@
 # Read the scale from a film
 
-You pull an anchor out of the ground with a digital luggage scale and film the display with a phone. This program reads the
-numbers and gives you a table and a curve: kilograms over time, the highest value, the value after it slipped, and the
-picture of the highest moment.
+You pull an anchor out of the ground with a digital luggage scale and film the display with a phone. These programs read the
+numbers from the film.
 
-**It has only been tried on films drawn by a computer, never on a real one. Check the highest value with your own eyes.**
+**Both have only been tried on films drawn by a computer, never on a real one. Look at the highest value with your own eyes.**
+By eye stays the rule until 10 real films were compared (see [RESULTS.md](RESULTS.md), "The rule").
 
-## One command
+## Which one?
+
+| | `read_film.py` (first choice for the pulls of the project) | `any_film.py` |
+|---|---|---|
+| You need | the printed board and slips ([FILM_BOARD.pdf](FILM_BOARD.pdf), page 2: how to) and a learning film | only a film |
+| You get | highest value in the first 5 cm, centimetres moved | whole curve, highest value, value after slipping, picture of that moment |
+| When it is unsure | "READ IT YOURSELF" | "not sure", and you can type the numbers in a browser page |
+| Drawn films | 600 films: 0 wrong numbers ([RESULTS.md](RESULTS.md)) | it reads more kinds of film, but can be wrong ([RESULTS_ANY.md](RESULTS_ANY.md)) |
+
+## Without the board: one command
 
 ```
 pip install -r requirements.txt          (once)
-python read.py myfilm.mp4
+python any_film.py myfilm.mp4
 ```
 
 Then open the folder `myfilm_result`:
@@ -26,7 +35,7 @@ Then open the folder `myfilm_result`:
 It would rather say **not sure** than guess. After typing in `review.html`, put `corrections.json` next to the film and run:
 
 ```
-python read.py myfilm.mp4 --corrections corrections.json
+python any_film.py myfilm.mp4 --corrections corrections.json
 ```
 
 ## How to film
@@ -41,8 +50,8 @@ python read.py myfilm.mp4 --corrections corrections.json
 
 | What you see | What to do |
 |---|---|
-| "kg or lb? not sure" | `python read.py myfilm.mp4 --unit kg` |
-| almost everything is not sure | `python read.py myfilm.mp4 --mark`, open the page it names, click the 4 corners of the display, run the command it shows |
+| "kg or lb? not sure" | `python any_film.py myfilm.mp4 --unit kg` |
+| almost everything is not sure | `python any_film.py myfilm.mp4 --mark`, open the page it names, click the 4 corners of the display, run the command it shows |
 | still nothing | use `review.html`, or read the film by eye |
 
 ## No digital scale: spring or rubber band
@@ -57,7 +66,7 @@ python spring.py myfilm.mp4 --cal 1.0=0 --cal 4.0=2
 Beyond your biggest weight it is a guess, and it says so. A rubber band stretches unevenly and creeps: weigh before **and**
 after, use three weights, and trust it less than a spring.
 
-## How it reads (for the curious)
+## How `any_film.py` reads (for the curious)
 
 1. Looks for the lit panel (or a clump of bright digits), straightens it, and follows it as your hand shakes.
 2. Cuts out each digit. **Two readers** look at it: a tiny network (trained on digits this program draws itself, `digits.py`)
@@ -65,7 +74,8 @@ after, use three weights, and trust it less than a spring.
 3. Says "not sure" if there is glare, a half lit bar, ink where nothing belongs, or a digit near the edge.
 4. A number counts only if a picture next to it says the same. A lost first digit (12.35 -> 2.35) is looked for.
 
-## How well
+## Try them yourself
 
-`python make_films.py` draws films with known numbers and counts. The last full run is in [RESULTS.md](RESULTS.md).
-Tests: `python -m unittest test_scale_reader` (needs ffmpeg).
+- `python made_any_films.py` draws films without a board with known numbers, and counts.
+- `python compare.py` runs both readers on the same films with the board.
+- Tests: `python -m unittest test_any_film` and `python -m pytest test_film_reader.py` (need ffmpeg).

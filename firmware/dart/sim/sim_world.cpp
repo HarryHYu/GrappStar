@@ -56,6 +56,7 @@ uint64_t lastAdvanceUs = 0;
 struct Knobs {
   bool inaDead = false, legAir = false, drillJam = false, kickJam = false, deployJam = false, imuDead = false, accDead = false;
   bool imuGone = false, busStuck = false;
+  double drillMa = 1e9;                        // drill_ma=X: the drills draw X mA at full duty (bench: 0 = no motor, under 0 = VIN+/VIN- swapped); 1e9 = the plant
   double railV = 7.6, accelNoise = 0.02, soilAt = -1;   // soilAt: v4.1 soil, see soilStuck
   bool drillGearReverse = false;                // v32 as built: direct drive (a tip planetary would reverse the sleeves)
   uint32_t imuXferUs = 0;
@@ -126,7 +127,7 @@ double motorMa(int m) {
       ma = stalled ? STALL : (dir > 0 && rollFrom >= 0 ? DEPLOY_ROLL : dir > 0 && tailMm() > 0 ? DEPLOY_TAIL : DEPLOY_FREE);
       break;
     }
-    case DRILLS: ma = K.drillJam ? DRILL_JAM : dir < 0 ? DRILL_REV : (deployPos >= DEPLOY_DIG ? DRILL_DIG : DRILL_AIR); break;
+    case DRILLS: ma = K.drillMa < 1e9 ? K.drillMa : K.drillJam ? DRILL_JAM : dir < 0 ? DRILL_REV : (deployPos >= DEPLOY_DIG ? DRILL_DIG : DRILL_AIR); break;
     case FOOT: ma = 0; break;                  // nothing on DRV#2 B
   }
   return ma * (d / 255.0) * (d / 255.0);   // slow decay: supply current ~ duty squared
@@ -385,6 +386,7 @@ bool setKnob(const std::string& key, const std::string& v, std::string& err) {
   if (key == "bno_reset") { accel = Sensor(); grv = Sensor(); fifo.clear(); imuResetPending = true; return true; }
   if (!num) { err = "unknown knob or not a number: " + key + "=" + v; return false; }
   if (key == "rail_v") { K.railV = x; return true; }
+  if (key == "drill_ma") { K.drillMa = x; return true; }
   if (key == "pose") { setPose(std::max(0.0, std::min(180.0, x)), side); adopted = false; return true; }
   if (key == "side") { side = x < 0 ? -1 : 1; attOn = true; adopted = false; return true; }
   if (key == "kick_pos") { kickPos = std::max(0.0, std::min(KICK_TRAVEL, x)); return true; }

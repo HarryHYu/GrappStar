@@ -40,9 +40,9 @@ P = dict(
 GROUP = dict(WIRES=("dart_wires",), ROPE1=("dart_rope", "rope"), DSCREW=("dart_screw",), LSCREW=("base_s:rail screw",), LINSERT=("base_i:foot", "base_i:motor", "base_i:stand"), DART=("dart_nose", "dart_drill_leg_L_auger", "dart_cover_top"))
 
 
-def data():
+def data(at_=None):
     """{picture on the clock: (camera matrix, lens, {piece: 4x4}, hidden)}, points, what is seen"""
-    D = os.path.join(os.environ.get("GS_FRAMES") or os.path.expanduser("~/gs_render/frames"), "toons", "places"); fr, pts, vis = {}, {}, {}
+    D = os.path.join(at_ or os.environ.get("GS_FRAMES") or os.path.expanduser("~/gs_render/frames"), "toons", "places"); fr, pts, vis = {}, {}, {}
     for s, t0 in T0.items():
         for q in sorted(glob.glob(os.path.join(D, s + "_[0-9]*.npz"))):
             z = np.load(q); nm = [str(x) for x in z["names"]]; v = json.loads(str(z["vis"])); MW, HI = z["MW"], z["HI"]
@@ -86,6 +86,8 @@ def main():
         if out_ and out_[0] - 0.26 < b: b = max(a + 0.3, out_[0] - 0.26); b - a < 0.8 and print("  short: %s %.2f s" % (k, b - a))
         way = {q: w for q, w in way.items() if time[q] <= b + 0.30}
         LB[k] = dict(h=h, s=s, a=a, b=b, w=(max(f.getlength(h), g.getlength(s) if s else 0) + 12) / 1920, t=(0.82 * HEAD * 1080 + 4) / 1080, d=(0.02 if not s else 1.42 * LINE), way=way, late=[e[3] for e in ends], seen=[round(float(e[2]), 2) for e in ends])
+        LB[k]["n"] = [e[0] for e in ends]
+    if len(sys.argv) > 1 and sys.argv[1] == "follow": return follow(LB, fr, pts)
     # ---- where they stand: few columns and rows, found by trying
     N = list(LB); X = [0.030, 0.215, 0.400, 0.585, 0.770]; Y = [0.075, 0.170, 0.265, 0.360, 0.455, 0.550, 0.645, 0.740, 0.835, 0.925]; S = [(x, y) for x in X for y in Y] + [(-1, y) for y in Y]      # x = -1: ends at the right edge
     S = [q for q in S if not (q[0] == 0.030 and q[1] > 0.90)]
@@ -148,6 +150,21 @@ def main():
         if bad or own_ > 45 or min(L["seen"] or [0]) < 0.3: print("  %-9s place %s own %.0f seen %s %s" % (k, S[st[i]], own_, L["seen"], "ON " + str(bad) if bad else ""))
         out[k] = dict(h=L["h"], s=L["s"], a=round(L["a"], 3), b=round(L["b"], 3), x=round(BX[k][st[i]][0] + 6 / 1920, 4), y=S[st[i]][1], late=[round(v, 3) for v in L["late"]], ring=[int(v < 0.3) for v in L["seen"]], way={f"{q[0]}|{q[1]}": [[round(float(c), 4) for c in p] for p in w] for q, w in L["way"].items()})
     json.dump(out, open(os.environ.get("OUT", OUT), "w"), separators=(",", ":")); print(OUT, os.path.getsize(OUT) // 1000, "kB,", len(out), "labels")
+
+
+def follow(LB, fr, pts):
+    """python build_labels.py follow DIR: the writing stays where it is, but the end of every line jumps with its part (dance.py). fr: the calm places, as when the labels were set; DIR: the places of the dance (build_places.py dump with GS_FRAMES somewhere else)"""
+    new, _, _ = data(sys.argv[2]); old = json.load(open(OUT)); far = 0.0; n_ = miss = 0
+    mid = lambda f, n: project(f[0], f[1], (pts[n].mean(0) @ f[3][f[2].index(n)][:3, :3].T + f[3][f[2].index(n)][:3, 3]))[:2]
+    for k, L in LB.items():
+        for q, w in L["way"].items():
+            key = f"{q[0]}|{q[1]}"; o = old[k]["way"].get(key)
+            if o is None: continue
+            assert np.abs(np.array(o) - np.array(w)).max() < 2e-4, ("not the calm places the labels were made with", k, key)
+            if q not in new: miss += 1; continue
+            d = [mid(new[q], n) - mid(fr[q], n) for n in L["n"] if n in fr[q][2] and n in new[q][2]]; far = max(far, max(float(np.hypot(*(x * [16 / 9, 1]))) for x in d)); n_ += 1
+            old[k]["way"][key] = [[round(float(c + e), 4) for c, e in zip(p, x)] for p, x in zip(o, d)]
+    json.dump(old, open(os.environ.get("OUT", OUT), "w"), separators=(",", ":")); print(n_, "places follow the dance,", miss, "without a new place, furthest", round(far, 3), "of the height")
 
 
 if __name__ == "__main__": main()

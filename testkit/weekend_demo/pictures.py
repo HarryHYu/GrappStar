@@ -89,7 +89,7 @@ def anchor(kind, at, turn=90):
     f, c = {"stick": (M.stick, WHITE), "dart": (M.dart, ORANGE)}[kind]; put(f().rotate((0, 0, turn)).translate(at), c, kind)
 
 
-def plough(at, tilt, turn=180, angle=32):
+def plough(at, tilt, turn=180, angle=30):
     """`at` = where the eye at the end of the shank is; tilt 0 = keel level (as put down), tilt = angle = shank level, point down (as it digs)"""
     eye = Manifold.cube((0.1, 0.1, 0.1), True).translate((M.SHANK, 0, 0)).rotate((0, -angle, 0)).translate((M.PIVOT[0], 0, M.PIVOT[1])).rotate((0, tilt, 0)).rotate((0, 0, turn)).bounding_box()
     move = [at[i] - (eye[i] + eye[i + 3]) / 2 for i in range(3)]
@@ -116,10 +116,10 @@ def scene(name, kind="plough", marks=True, cam=((345, 0, -10), (800, -1080, 610)
     for o in list(bpy.context.collection.objects):
         if o.type in ("MESH", "CURVE"): o.location.x += moved
     sand(sz, dig=((moved - 55, 50, 40, 22, 9), (moved - 55, -50, 40, 22, 9), (moved + 55, 50, 40, 22, 9), (moved + 55, -50, 40, 22, 9)))
-    if kind == "plough": plough((AX - 10, 0, sz + 1), 32)
+    if kind == "plough": plough((AX - 10, 0, sz + 1), 30)
     luggage_scale(360, 0, sz + 1)
     tube([(M.DRUM_X + moved, 0, M.DRUM_Z - 9), (64 + moved, 0, 0), (69 + moved, 0, -18), (78 + moved, 0, -18), (298, 0, sz + 11)], 1.6, RED); tube([(424, 0, sz + 5), (AX - 10, 0, sz + 1) if kind else (460, 60, sz + 2)], 1.6, RED)
-    mk = [((0, 0, 100), "cart, wheels locked"), ((-90, -60, -5), "bag of sand"), ((360, -90, -10), "luggage scale: read this"), ((AX + 150, 0, 90), "plough, dived"), ((230, -40, -10), "line")] if marks else []
+    mk = [((0, 0, 100), "cart, wheels locked"), ((-90, -60, -5), "bag of sand"), ((360, -90, -10), "luggage scale: read this"), ((AX + 150, 0, 90), "D blade, dived"), ((230, -40, -10), "line")] if marks else []
     shoot(name, cam[0], cam[1], ortho=ortho, lens=55, marks=mk)
 
 
@@ -127,13 +127,13 @@ if __name__ == "__main__":
     scene("setup")
     # ---- the three anchors side by side, cut free of the sand, with the mark
     clean()
-    anchor("stick", (0, 0, 0), 0); anchor("dart", (80, 0, 0), 0); plough((370, 0, 140), 0, 0)
-    put(M.box(130, 1.5, 1.5, (45, -22, 80)), RED, "mark")
-    shoot("anchors", (175, 0, 65), (175, -900, 165), ortho=430, w=1400, h=700, marks=[((0, 0, 150), "A  stick"), ((80, 0, 150), "B  dart shape"), ((250, 0, 160), "C  plough (dragged)"), ((45, -22, 68), "80 mm")])
+    anchor("stick", (0, 0, 0), 0); anchor("dart", (75, 0, 0), 0); put(M.plate().translate((180, 0, 0)), WHITE, "plate"); plough((480, 0, 145), 0, 0)
+    put(M.box(130, 1.5, 1.5, (45, -22, 80)), RED, "mark"); put(M.box(110, 1.5, 1.5, (180, -22, 80)), RED, "mark")
+    shoot("anchors", (230, 0, 65), (230, -900, 165), ortho=540, w=1400, h=700, marks=[((0, 0, 150), "A  stick"), ((75, 0, 150), "B  dart shape"), ((180, 0, 150), "C  plate (optional)"), ((360, 0, 165), "D  blade (dragged)"), ((45, -22, 68), "80 mm")])
     # ---- the parts as they lie on the two plates
-    for name, items in M.PLATES.items():
+    for name, items in list(M.PLATES.items())[:2]:
         clean(); P = M.parts(); put(M.box(256, 256, 1, (128, 128, -0.5)), (0.12, 0.12, 0.13), "bed", 0.8); marks = []
-        nm = dict(deck="deck", wheel="wheel x4", axle="axle x2", upright="side x2", washer="washer x3", drum="drum", spindle="spindle", crank="crank", blade="C blade", shank="C shank", cup="C cup", dart="B dart shape", stick="A stick")
+        nm = dict(deck="deck", wheel="wheel x4", axle="axle x2", upright="side x2", washer="washer x3", drum="drum", spindle="spindle", crank="crank", blade="D blade", shank="D shank", cup="D cup", dart="B dart shape", stick="A stick")
         for k, n, at in items:
             for x, y in at: put(P[k].translate((x + 2, y + 2, 0)), {"plate_1_cart": GREY, "plate_2_anchors": ORANGE}[name], k)
             b = P[k].bounding_box(); marks.append(((at[0][0] + 2 + b[3] / 2 - (-42 if k == "washer" else 0), at[0][1] + 2 + b[4] / 2, b[5] + 5), nm[k]))
@@ -148,6 +148,6 @@ if __name__ == "__main__":
     scene("shot_stuck", "plough", marks=False, cam=((0, 0, -5), (250, -360, 180)))
     scene("shot_loose", None, marks=False)
     scene("shot_out", "plough", marks=False, moved=200.0)
-    for name, z, tilt in (("plough_put", -24 + 1, 0), ("plough_dived", -24, 32)):
-        clean(); sand(-24, x0=-260, x1=260, y0=-200, y1=200, rough=0.5); plough((-130, 0, z + (129 if tilt == 0 else 0)), tilt); tube([(-130, 0, z + (129 if tilt == 0 else 4)), (-260, 0, -12)], 1.6, RED)
+    for name, z, tilt in (("plough_put", -24 + 1, 0), ("plough_dived", -24, 30)):
+        clean(); sand(-24, x0=-260, x1=260, y0=-200, y1=200, rough=0.5); plough((-130, 0, z + (133 if tilt == 0 else 0)), tilt); tube([(-130, 0, z + (133 if tilt == 0 else 4)), (-260, 0, -12)], 1.6, RED)
         shoot(name, (0, 0, 20), (-170, -520, 260), lens=70, w=800, h=480)

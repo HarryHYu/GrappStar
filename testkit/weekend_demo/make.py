@@ -1,5 +1,5 @@
 """Draws the parts of the weekend demo (mm) and writes the two print plates.  python make.py   (needs numpy, manifold3d, trimesh, networkx, lxml)
-Cart: deck with rails, 4 lugged wheels that cannot turn, 2 square axles, a hand-cranked drum. Anchors: stick and dart shape (pushed 80 mm in) and a plough (dragged; does it dive?)."""
+Cart: deck with rails, 4 lugged wheels that cannot turn, 2 square axles, a hand-cranked drum. Anchors: A stick, B dart shape, C plate (optional) pushed 80 mm in; D blade dragged 60 cm (does it dive?)."""
 import math, os
 import numpy as np, trimesh
 from manifold3d import Manifold, CrossSection
@@ -109,10 +109,20 @@ def dart():
     return b
 
 
-# ------------------------------------------------------------------ C the plough: keel along x (point forward, +x), keel underside at z = 0
+# C the plate (optional third print)
+def plate():
+    """flat plate 90 wide with a pointed end and a stem; line hole at 80 mm"""
+    p = CrossSection([[(0, 0), (45, 22), (45, 96), (-45, 96), (-45, 22)]])
+    p = Manifold.extrude(p, 4).rotate((90, 0, 0)).translate((0, 2, 0))                        # x wide, z up, y thick
+    p += box(12, 8.9, 108, (0, 2.45, 62)) + box(40, 8.9, 8, (0, 2.45, 110))                         # stem on the back, grip bar to pull it out
+    p -= along_y(cyl(5, 20, (0, 0, -10))).translate((0, 0, 80))
+    return p
+
+
+# ------------------------------------------------------------------ D the dragged blade: keel along x (point forward, +x), keel underside at z = 0
 V = math.tan(math.radians(18))                      # each wing rises 18 degrees from the keel
 T = 2.2                                             # blade thickness
-PIVOT, LINK, ANGLES, SHANK = (20, 15), 35, (32, 22), 220
+PIVOT, LINK, ANGLES, SHANK = (20, 15), 35, (30, 22), 236
 
 
 def along(pts, length):
@@ -126,7 +136,8 @@ def across(pts, width):
 
 
 def blade():
-    """pointed V blade 130 x 110, half ring over the back (it rolls the plough upright), two cheeks for the shank; printed standing on its back"""
+    """nothing flat under it, point 2 mm, 30 or 22 degrees to the shank, line 20 cm from the middle of the blade
+    pointed V blade 130 x 110, half ring over the back (it rolls the plough upright), two cheeks for the shank; printed standing on its back"""
     plan = Manifold.extrude(CrossSection([[(0, -55), (45, -55), (130, -1), (130, 1), (45, 55), (0, 55)]]), 60).translate((0, 0, -10))
     b = along([(-55, 55 * V), (0, 0), (55, 55 * V), (55, 55 * V + T), (0, T), (-55, 55 * V + T)], 130) ^ plan
     ring = [(55 * math.cos(math.radians(a)), 55 * V + 55 * math.sin(math.radians(a))) for a in range(0, 181, 5)]
@@ -142,7 +153,7 @@ def blade():
 
 
 def shank():
-    """from the pivot along +x, 220 mm; printed flat"""
+    """from the pivot along +x, printed flat"""
     s = across([(-6, -3), (-3, -6), (45, -6), (SHANK, -4.5), (SHANK + 6, -2), (SHANK + 6, 2), (SHANK, 4.5), (45, 6), (-3, 6), (-6, 3)], 6)
     for x, d in ((0, 3.4), (LINK, 3.4), (SHANK, 4.5)): s -= along_y(cyl(d, 20, (0, 0, -10))).translate((x, 0, 0))
     return s
@@ -152,12 +163,12 @@ CUP_X = 94
 
 
 def cup():
-    """the weight in the point: a cup upside down over coins or bolts, two M3 screws with nuts"""
-    c = cyl(30, 23, (CUP_X, 0, 0))
+    """the weight in the point (6 one-dollar coins, 54 g): a cup upside down over them, two M3 screws with nuts"""
+    c = cyl(30, 26, (CUP_X, 0, 0))
     for s in (1, -1):
         ear = box(10, 10, 9, (CUP_X + s * 19, 0, 4.5)); gusset = box(1, 10, 1, (CUP_X + s * 14.2, 0, 17))
         c += Manifold.batch_hull([ear, gusset])
-    c -= cyl(26.5, 21, (CUP_X, 0, 0))
+    c -= cyl(26.5, 24, (CUP_X, 0, 0))
     for s in (1, -1): c -= cyl(3.4, 40, (CUP_X + s * 19, 0, -5))
     for s in (1, -1): c -= cyl(6.5, 30, (CUP_X + s * 19.8, 0, 7))                        # room for the screw head
     return c - along([(-40, -20), (40, -20), (40, 40 * V + T), (0, T), (-40, 40 * V + T)], 140)
@@ -177,12 +188,13 @@ def lay(m, rot=None):
 def parts():
     up = lay(upright(), (90, 0, 0))
     return dict(deck=lay(deck(), (180, 0, 0)), wheel=lay(wheel()), axle=lay(axle()), upright=up, washer=lay(washer()), drum=lay(drum()), spindle=lay(spindle()), crank=lay(crank()),
-                stick=lay(stick(), (0, 90, 0)), dart=lay(dart(), (180, 0, 0)), blade=lay(blade(), (0, -90, 0)), shank=lay(shank(), (90, 0, 0)), cup=lay(cup(), (180, 0, 0)))
+                stick=lay(stick(), (0, 90, 0)), dart=lay(dart(), (180, 0, 0)), blade=lay(blade(), (0, -90, 0)), shank=lay(shank(), (90, 0, 0)), cup=lay(cup(), (180, 0, 0)), plate=lay(plate(), (90, 0, 0)))
 
 
 PLATES = {"plate_1_cart": [("deck", 1, [(5, 5)]), ("wheel", 4, [(175, 5), (175, 85), (5, 100), (85, 100)]), ("axle", 2, [(5, 180), (5, 193)]), ("upright", 2, [(170, 170), (195, 170)]),
                            ("washer", 3, [(170, 232), (187, 232), (204, 232)]), ("drum", 1, [(222, 170)]), ("spindle", 1, [(5, 207)]), ("crank", 1, [(80, 210)])],
-          "plate_2_anchors": [("blade", 1, [(5, 5)]), ("dart", 1, [(125, 5)]), ("cup", 1, [(185, 5)]), ("stick", 1, [(5, 130)]), ("shank", 1, [(5, 150)])]}
+          "plate_2_anchors": [("blade", 1, [(5, 5)]), ("dart", 1, [(125, 5)]), ("cup", 1, [(185, 5)]), ("stick", 1, [(5, 130)]), ("shank", 1, [(5, 150)])],
+          "plate_3_optional": [("plate", 1, [(5, 5)])]}
 
 
 def mesh(m):

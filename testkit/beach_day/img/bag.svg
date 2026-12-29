@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 135" font-family="Arial,sans-serif" font-size="15" font-weight="bold">
+<rect x="0" y="108" width="400" height="27" fill="#e9cf9c"/>
+<path d="M38 104 L32 70" stroke="#333" stroke-width="7" stroke-linecap="round"/><path d="M38 104 L43 132" stroke="#333" stroke-width="7" stroke-linecap="round"/>
+<path d="M39 108 L292 34 Q316 24 322 42 L322 66" fill="none" stroke="#c00" stroke-width="2.5"/>
+<path d="M272 45 L314 45 L307 108 L279 108 Z" fill="#999" stroke="#333"/><ellipse cx="304" cy="37" rx="12" ry="9" fill="#9cd" stroke="#333"/>
+<path d="M322 66 L308 76 M322 66 L336 76" stroke="#c00" stroke-width="2"/><path d="M306 76 L340 76 L336 100 L310 100 Z" fill="#fff" stroke="#333" stroke-width="2"/>
+<text x="4" y="60">anchor</text><text x="96" y="52">string, 2 m</text><text x="212" y="126">bucket of sand</text><text x="258" y="18">lying bottle</text><text x="346" y="86">bag in</text><text x="346" y="102">the air</text><text x="54" y="128">5 cm deep</text>
+</svg>

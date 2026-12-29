@@ -11,6 +11,7 @@
 | [where_it_helps/first_tests](where_it_helps/first_tests/FIRST_TESTS.md) | which test narrows the biggest gap: does a dug in rover drive back out by itself? A toy car gives a first hint in ten minutes |
 | [where_it_helps/why_back](where_it_helps/why_back/WHY_BACK.md) | why our two sets of numbers differ so much, what others measured, and our honest odds |
 | [alarm_study](alarm_study/README.md) | how early a simple slip alarm warns, on 12 events that others recorded |
+| [grains/hold](grains/hold/RESULT.md), [settings and proof](grains/proof/SETTINGS.md) | how much the two drills hold, grain by grain, in four soils; a rope tied lower on the dart holds more |
 | [grains/scale](grains/scale/RESULT.md) | the dart on the Moon, on Mars and up to four times as long, simulated grain by grain; keeping the nose down is worth more than a longer drill |
 | [where_it_helps/rope_rule](where_it_helps/rope_rule/ROPE_RULE.md) | how high the rope may leave the rover: a third of the wheelbase |
 

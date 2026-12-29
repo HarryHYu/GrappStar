@@ -70,12 +70,12 @@ With the motor current as a second witness (`amps_more=1.3`, off as set): one mo
 
 | Simulated: of the rovers that would get stuck | Backing out frees | With the anchor after it |
 |---|---|---|
-| Nobody calls, a person sees it stand (1.5 s late) | 49 % (new soils 42 %) | 74 % (76 %) |
-| **Alarm "half of the way is lost", alone** | **78 % (55 %)** | **92 % (85 %)** |
-| Stricter rule, fewer alarms | 57 % (48 %) | 81 % (81 %) |
-| Learned detector | 59 % (48 %) | 84 % (81 %) |
+| Nobody calls, a person sees it stand (1.5 s late) | 49 % (new soils 42 %) | 73 % (75 %) |
+| **Alarm "half of the way is lost", alone** | **78 % (55 %)** | **91 % (84 %)** |
+| Stricter rule, fewer alarms | 57 % (48 %) | 80 % (80 %) |
+| Learned detector | 59 % (48 %) | 82 % (80 %) |
 
-**The anchor's share rests on a guess** (it catches 7 times in 10 and holds 10 to 49 N). Do not fire it first: backing out is free and often enough.
+**The anchor's share rests on a guess** (it catches 7 times in 10 and holds 10 to 38 N; 38 N is our sum for good soil with the drills all the way in). Do not fire it first: backing out is free and often enough.
 
 ## How good, at how many alarms
 

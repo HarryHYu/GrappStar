@@ -65,10 +65,12 @@ def main(folder, write=False):
     for i in want:
         name = "/".join(i.filename.split("/")[-4:])
         out = os.path.join(folder, name)
-        if not os.path.exists(out):
+        if not os.path.exists(out) or os.path.getsize(out) != i.file_size:     # also repairs a half-written file
             os.makedirs(os.path.dirname(out), exist_ok=True)
-            with open(out, "wb") as f:
-                f.write(z.read(i))
+            data = z.read(i)
+            with open(out + ".part", "wb") as f:
+                f.write(data)
+            os.replace(out + ".part", out)
         with open(out, "rb") as f:
             sums[name] = hashlib.sha256(f.read()).hexdigest()
     lst = os.path.join(HERE, "robival.sha256")

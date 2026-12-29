@@ -23,6 +23,11 @@ def burst(t):
     for h, w, n in near(HITS, t): v = w * spring(t - h); l += v * (1.0 if w > 0.99 or n % 2 else 0.5); r += v * (1.0 if w > 0.99 or not n % 2 else 0.5)
     for h, w, n in near(HALF, t): v = w * 0.7 * spring(t - h, 0.09, 0.22); l += v; r += v
     return l, r
+@functools.lru_cache(4096)
+def swing(t, home=-9.0, k=0):
+    """how far one thing (a word beside the letters) is out at the second t. home: when it came: it joins in with the next hit. k: its number: on the plain beats the even and the odd ones take turns, on the hard ones all go"""
+    s = sum(w * (1.0 if w > 0.99 or (n + k) % 2 == 0 else 0.45) * spring(t - h) for h, w, n in near(HITS, t) if h > home + 0.10)
+    return s + sum(w * (1.0 if k % 3 == 0 else 0.25) * spring(t - h, 0.09, 0.22) for h, w, n in near(HALF, t) if h > home + 0.10)
 def loud(t):
     """how strong the drum still sounds (0 .. 1.5): for lamps, trembling, glow"""
     return max([w * math.exp(-(t - h) / 0.17) for h, w, n in near(HITS, t)] or [0.0]) if t < QUIET else 0.0

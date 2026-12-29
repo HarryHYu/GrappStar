@@ -1,0 +1,107 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>What can I test today?</title>
+<style>
+[hidden]{display:none!important} *{box-sizing:border-box} body{font:19px/1.4 Arial,Helvetica,sans-serif;margin:0;padding:14px;color:#111;background:#fff;max-width:600px}
+h1{font-size:26px;margin:4px 0 8px} h2{font-size:19px;margin:16px 0 6px}
+.g{display:flex;flex-wrap:wrap;gap:8px} .g button{flex:1 1 40%} .g3 button{flex:1 1 28%}
+button{font:inherit;min-height:52px;border:2px solid #555;background:#fff;color:#111;border-radius:10px;padding:8px 10px;cursor:pointer}
+button.on{background:#111;color:#fff;border-color:#111} a.go{display:block;text-align:center;background:#c50;color:#fff;text-decoration:none;font-weight:bold;border-radius:10px;padding:14px;margin:8px 0}
+a{color:#06c} #card{border:3px solid #111;border-radius:14px;padding:12px;margin:16px 0} #card h2{margin:0 0 6px;font-size:23px}
+.safe{background:#fff0e6;border-left:6px solid #c50;padding:8px 10px;margin:8px 0;font-size:17px} .small{font-size:16px;color:#444}
+input[type=text]{font:inherit;width:100%;padding:10px;border:2px solid #777;border-radius:8px} label.x{display:flex;gap:10px;align-items:center;margin:8px 0;font-size:17px} input[type=checkbox]{width:26px;height:26px;flex:none}
+#jump{position:fixed;left:10px;right:10px;bottom:10px;background:#c50;color:#fff;border:0;font-weight:bold;box-shadow:0 2px 12px rgba(0,0,0,.35)}
+#done li{margin:6px 0} #done button{min-height:36px;font-size:15px;padding:2px 8px;margin-left:6px}
+</style>
+<h1>What can I test today?</h1>
+<p class="small">Four taps, one test. Works without internet; your ticks stay on this phone.</p>
+<h2>1. Where am I?</h2><div class="g" id="where"></div>
+<h2>2. How long?</h2><div class="g g3" id="mins"></div>
+<h2>3. What do I have?</h2><div class="g" id="have"></div>
+<h2>4. Is an adult there?</h2><div class="g g3" id="adult"></div>
+<label class="x" id="plansrow" hidden><input type="checkbox" id="plans">The adult has the cable plans, or the owner's word that nothing lies there</label>
+<div id="card" aria-live="polite"></div>
+<button id="jump" hidden></button>
+<h2>So far</h2><ul id="done"></ul>
+<p class="small">Never alone: somebody is within calling distance. Before anything outside, read the <a href="../docs/safety/SMALL_TESTS_CARD.pdf">small tests card</a>. Not at 35 °C or more.</p>
+<script>
+"use strict";
+// Order = what teaches most comes first. where: k kitchen, g garden, b beach, d desk. min: shortest of 15, 30, 60. need: all of these; any: one of these.
+const T = [
+ {id:"push", name:"Push test: how hard are the first 5 cm?", where:"gb", min:15, need:["kitchen","stick"], why:"Whether the drills can get into the ground at all hangs on this, and nobody has measured it.", num:"Which of four hardness curves fits, and the hardness at 5 cm.", safe:"Owner's yes. Never deeper than 5 cm. Kitchen scale up to 4.5 kg.", links:[["Open the phone page","push_test/push_test.html"],["The sheet","push_test/PUSH_TEST.pdf"]], ask:"Which curve fitted, and how many MPa?"},
+ {id:"car", name:"The stuck toy car", where:"b", min:60, need:["car"], any:["luggage","kitchen"], adult:true, why:"It shows what pull really frees a dug-in vehicle, which every anchor has to beat.", num:"The pull as a multiple of the car's weight.", safe:"Ask owner or council first. Wheels at most 10 cm high, so never deeper than 5 cm. Stop at 6 kg (car over 2 kg: 15 kg; a helper turning the wheels: 6 kg).", links:[["The sheet","stuck_car/STUCK_CAR.pdf"]], ask:"Pull divided by weight?"},
+ {id:"bite", name:"Does one drill pull itself in?", where:"kg", min:30, need:["kitchen","dart"], why:"Two sums disagree about the first 2 cm, and one drill turned by hand decides it.", num:"How deep it is after 10, 20 and 40 turns.", safe:"No battery, no motor: your fingers. Push at most 1 kg. Without cable plans stop at 5 cm, or use a bucket of soil.", links:[["The sheet","../docs/next_version/drill_bite/BITE_TEST.pdf"]], ask:"YES or NO, and the mm after 40 turns?"},
+ {id:"tip", name:"Tow test: how high may the rope be?", where:"kd", min:15, need:["kitchen","car"], why:"A rover that tips up its back cannot winch itself out, and this finds the height that is safe.", num:"Grams of pull that lift the rear wheels, against your guess.", safe:"On the table. A towel under the bottle.", links:[["Open the phone page","tip_test/tip_test.html"],["The sheet","tip_test/TIP_SHEET.pdf"]], ask:"Measured as % of the guess?"},
+ {id:"stick", name:"The stick test (T9)", where:"gb", min:30, need:["stick"], adult:true, deep:true, why:"It says how strong this ground is, so that any later pull can be compared.", num:"Kilos that tip a stick pushed 10 cm in.", safe:"Deeper than 5 cm: only with cable plans and an adult. Glasses. Level pull, nobody behind. Stop at 15 kg in soil, 6 kg in sand.", links:[["The sheet","protocols/T9_stick.pdf"],["Type the numbers","enter.html"]], alt:{lack:"luggage",link:["No luggage scale? Read this","../docs/build/HAVE_IT/PULL_WITHOUT_A_SCALE.pdf"]}, ask:"Middle of your pulls, in kg?"},
+ {id:"beach", name:"One hour at the beach: peg, spoon, stick", where:"b", min:60, need:[], any:["luggage","kitchen"], adult:true, why:"A first real number from real sand, with things from the house.", num:"Kilos each one holds, 4 pulls each.", safe:"Never deeper than 5 cm. Stop at 5 kg. A tent peg, a spoon and a stick.", links:[["The sheet","beach_hour/BEACH_HOUR.pdf"]], ask:"Which held most, and how many kg?"},
+ {id:"tools", name:"Are scale and phone right? (T0)", where:"kd", min:60, need:["kitchen","luggage"], why:"Every other number leans on these tools, so find out how wrong they are.", num:"The error of each scale and of the phone's slow motion.", safe:"No feet under the hanging bag. A really strong bag for 10 kg.", links:[["The sheet","protocols/T0_check_tools.pdf"],["Type the numbers","enter.html"]], ask:"How far off is the luggage scale?"},
+ {id:"table", name:"Kitchen table: which small anchor digs in?", where:"kd", min:30, need:["printed"], why:"It shows in salt which shape digs and which only slides, before anything big is printed.", num:"For each piece: digs in, too little, or slides.", safe:"Grams only. No salt in the eyes.", links:[["The sheet","../docs/next_version/table_test/TABLE_TEST_SHEET.pdf"],["Type the numbers","enter.html"]], ask:"Which piece dug in best?"},
+ {id:"bitescoop", name:"Does the small scoop bite?", where:"kd", min:30, need:["kitchen","printed"], why:"It decides whether the big scoop is worth printing.", num:"Bites out of 10, laid down by hand (row B of the sheet).", safe:"In a tin of dry salt or sand on the table. Glasses, no salt in the eyes. Needs the small printed scoop.", links:[["The sheet","../docs/next_version/which_way/DOES_IT_DIG_IN.pdf"]], ask:"How many bites in row B?"},
+ {id:"hour", name:"One hour in the garden: one printed stick", where:"g", min:60, need:["luggage","printed"], adult:true, deep:true, why:"It gives the first real pull in soil and says which of two sums is nearer.", num:"Kilos from 5 to 7 pulls.", safe:"Cable plans and an adult. Glasses, nobody in line with the cord. Stop at 15 kg. Needs the printed thick stick.", links:[["The sheet","../docs/next_version/anchor_tests/ONE_HOUR.pdf"],["Type the pulls","../docs/next_version/anchor_tests/results/ENTER_PULLS.html"],["The full garden test","../docs/next_version/anchor_tests/GARDEN_PULL_TEST.pdf"]], ask:"Middle pull in kg?"},
+ {id:"soil", name:"What soil is it? (T7)", where:"kg", min:60, need:["kitchen"], adult:true, why:"A pull without a soil sheet cannot be repeated by anyone.", num:"Sand, clay, water and weight of your soil.", safe:"Ask before the oven goes on; tin and oven are hot. The jar stands 2 days.", links:[["The sheet","protocols/T7_soil.pdf"],["Type the numbers","enter.html"]], ask:"Which soil was it?"},
+ {id:"morning", name:"One morning: does the thread help?", where:"g", min:60, need:["luggage","printed","helper"], adult:true, deep:true, why:"24 pulls can answer one question well enough to put in a paper.", num:"How many times as much a screw holds as a plain stick.", safe:"3 to 4 hours. Cable plans and an adult. Glasses for both. Stop at 15 kg. Needs the printed thick stick and long screw.", links:[["The sheet","../docs/report/paper/ONE_MORNING.pdf"],["Type the pulls","../docs/next_version/anchor_tests/results/ENTER_PULLS.html"]], ask:"Screw divided by stick, and the range?"},
+ {id:"film", name:"Can the program read the scale from a film?", where:"d", min:30, need:["luggage","helper"], why:"If it reads 10 real films as well as you do, later pulls are read without guessing.", num:"Your reading and the program's, film by film.", safe:"Pull a bag of bottles, not the ground. No feet under it.", links:[["Print the board (how to on page 2)","film_reader/FILM_BOARD.pdf"]], ask:"How far apart were you and the program?"},
+ {id:"print", name:"Start a print: the stick for one hour in the garden", where:"d", min:15, need:[], why:"Nothing is measured today, but the first real pull in soil needs this piece.", num:"No number yet: a printed stick and its spare.", safe:"Check the time in Bambu Studio first. The sheet says which plate (01a, print it twice).", links:[["The sheet","../docs/next_version/anchor_tests/ONE_HOUR.pdf"]], ask:"Printed?"},
+];
+// what a written result adds up to; @ is what was typed. Never more than one test can carry.
+const ADDS = {push:"Ground: @. From your spots on your days only.", car:"A dug-in toy car needed @ times its weight. One car, one beach.", bite:"One drill by hand: @. Says nothing yet about the motor.",
+ tip:"Toy car tipped at @ of the guess: the rope-height rule on a table, not on a rover.", stick:"This ground tips the stick at about @ kg: compare later pulls with it.", beach:"Held most in your sand: @. One beach, one hour, not our dart.",
+ tools:"Luggage scale off by @: write it beside every pull.", table:"In salt, @ dug in best. Salt is not soil.", bitescoop:"Small scoop: @ bites of 10 in a tin.", hour:"One printed stick in your garden: @ kg.",
+ soil:"Your ground: @. Put it beside every pull.", morning:"Screw against stick in one garden: @.", film:"Film reading against yours: @.", print:"Parts: @."};
+const WHERE = [["k","Kitchen"],["g","Garden"],["b","Beach"],["d","Desk with printer"]], MINS = [[15,"15 min"],[30,"30 min"],[60,"1 hour or more"]];
+const HAVE = [["kitchen","kitchen scale"],["luggage","luggage scale"],["stick","stick"],["car","toy car"],["dart","plastic dart"],["printed","printed scoop, plate or pieces"],["helper","helper"]], ADULT = [["y","Yes"],["n","No"]];
+const NAME = Object.fromEntries(HAVE);
+const $ = id => document.getElementById(id);
+let S = {where:"", min:0, have:[], adult:"", plans:false, done:{}};
+try { const o = JSON.parse(localStorage.getItem("today1")); if (o && typeof o === "object") for (const k in S) if (typeof o[k] === typeof S[k] && Array.isArray(o[k]) === Array.isArray(S[k]) && o[k] !== null) S[k] = o[k]; } catch (e) {}
+const save = () => { try { localStorage.setItem("today1", JSON.stringify(S)); } catch (e) {} };
+let skip = 0;
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const buttons = (id, list, on) => { $(id).innerHTML = list.map(([v,t]) => `<button data-v="${v}" class="${on(v)?"on":""}">${t}</button>`).join(""); };
+// what is missing for a test, as words; [] = can do it now
+function missing(t) {
+  const m = (t.need || []).filter(x => !S.have.includes(x)).map(x => "a " + NAME[x]);
+  if (t.any && !t.any.some(x => S.have.includes(x))) m.push("a " + t.any.map(x => NAME[x]).join(" or "));
+  if ((t.adult || (S.where === "b")) && S.adult !== "y") m.push("an adult");
+  if (t.deep && S.adult === "y" && !S.plans) m.push("the cable plans");
+  if (t.min > S.min) m.push(t.min === 60 ? "an hour" : t.min + " minutes");
+  return m;
+}
+function render() {
+  buttons("where", WHERE, v => v === S.where); buttons("mins", MINS, v => v === S.min); buttons("have", HAVE, v => S.have.includes(v)); buttons("adult", ADULT, v => v === S.adult);
+  $("plansrow").hidden = !(S.adult === "y" && (S.where === "g" || S.where === "b")); $("plans").checked = S.plans;
+  const c = $("card");
+  if (!S.where || !S.min || !S.adult) c.innerHTML = "<h2>Tap where, how long, and whether an adult is there.</h2><p>Then tick what you have.</p>";
+  else {
+    const here = T.filter(t => t.where.includes(S.where) && !(t.id in S.done)), can = here.filter(t => !missing(t).length);
+    if (can.length) card(can[skip % can.length], can.length);
+    else {
+      const near = here.slice().sort((a,b) => missing(a).length - missing(b).length)[0];
+      c.innerHTML = near ? `<h2>Nothing fits yet</h2><p>Closest: <b>${near.name}</b>. Still missing: ${missing(near).join(", ")}.</p>` : "<h2>All done here</h2><p>Every test for this place is ticked. Try another place.</p>";
+    }
+  }
+  const ids = Object.keys(S.done);
+  $("done").innerHTML = ids.length ? ids.map(id => { const t = T.find(x => x.id === id); return t ? `<li>${S.done[id] ? ADDS[id].replace("@", () => esc(S.done[id])) : `<b>${t.name}</b>: done, no result written`} <button data-undo="${id}">undo</button></li>` : ""; }).join("") : "<li>Nothing ticked yet: every number of the project is still calculated or guessed.</li>";
+  jump();
+}
+// while the chosen test is still below the screen, a button at the bottom names it and takes you there
+function jump() {
+  const h = $("card").querySelector("h2"), show = !!$("tick") && $("card").getBoundingClientRect().top > window.innerHeight - 120;
+  $("jump").hidden = !show; if (show) $("jump").textContent = "\u2193 Your test: " + h.textContent;
+}
+window.addEventListener("scroll", jump, {passive:true}); window.addEventListener("resize", jump);
+$("jump").onclick = () => $("card").scrollIntoView({behavior:"smooth"});
+function card(t, n) {
+  const links = t.links.concat(t.alt && !S.have.includes(t.alt.lack) ? [t.alt.link] : []);
+  $("card").innerHTML = `<h2>${t.name}</h2><p>${t.why}</p><p><b>Number you get:</b> ${t.num}</p><div class="safe">${t.safe}${S.where === "b" ? " On a beach: an adult is there, and the council or owner said yes." : ""}</div>` +
+    links.map(([txt, href], i) => i ? `<p><a href="${href}">${txt}</a></p>` : `<a class="go" href="${href}">${txt}</a>`).join("") +
+    `<label for="res">${t.ask}</label><input type="text" id="res" maxlength="80"><p><button id="tick">Done: tick it</button> ${n > 1 ? '<button id="next">Another one</button>' : ""}</p>`;
+  $("tick").onclick = () => { S.done[t.id] = $("res").value.trim(); skip = 0; save(); render(); };
+  if (n > 1) $("next").onclick = () => { skip++; render(); $("card").scrollIntoView(); };
+}
+const pick = (id, fn) => $(id).addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; fn(b.dataset.v); skip = 0; save(); render(); });
+pick("where", v => S.where = v); pick("mins", v => S.min = +v); pick("adult", v => { S.adult = v; if (v === "n") S.plans = false; });
+pick("have", v => S.have = S.have.includes(v) ? S.have.filter(x => x !== v) : S.have.concat(v));
+$("plans").onchange = e => { S.plans = e.target.checked; skip = 0; save(); render(); };
+$("done").addEventListener("click", e => { const id = e.target.dataset.undo; if (id) { delete S.done[id]; save(); render(); } });
+render();
+</script>
+</html>

@@ -1,0 +1,132 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Push test</title>
+<style>
+body{font:16px/1.4 Arial,sans-serif;margin:0;padding:12px;color:#111;max-width:560px}
+h1{font-size:21px;margin:0 0 6px} #first{border:2px solid #111;border-radius:8px;padding:8px 10px} #first ol{margin:4px 0;padding-left:20px} h2{font-size:17px;margin:16px 0 6px}
+input[type=text]{font-size:16px;width:100%;box-sizing:border-box;padding:6px 2px;border:1px solid #999;border-radius:4px;text-align:center}
+.tabs{display:flex;gap:4px;margin:10px 0}.tabs button{flex:1;font-size:14px;padding:10px 2px;border:1px solid #333;background:#fff;border-radius:6px}.tabs button.on{background:#111;color:#fff}
+table{border-collapse:collapse;width:100%;table-layout:fixed} td,th{padding:2px;font-size:13px;text-align:center} th:first-child{width:28px}
+label{display:block;margin:6px 0 2px} #say{border-left:5px solid #c50;background:#fff5ee;padding:8px 10px;margin:8px 0;font-size:17px}
+.small{font-size:13px;color:#444} svg{display:block;width:100%;height:auto} button.act{font-size:15px;padding:8px 12px;margin:4px 6px 4px 0} textarea{width:100%;height:90px;box-sizing:border-box}
+</style>
+<h1>Push test: how hard is the top 5 cm?</h1>
+<p class="small">Works without internet. Numbers stay on this phone. Never push deeper than 5 cm.</p>
+<div id="first"><b>Ask the owner. Then:</b><ol><li>Take a blunt stick as thick as a pencil. Mark it at 1, 2, 3, 4 and 5 cm.</li><li>Stand a small board and the kitchen scale on top of it.</li><li>Push it straight in and type the grams at each mark, one row for each spot.</li></ol><a href="PUSH_TEST.pdf">Drawing and how to weigh the board</a></div>
+<div class="tabs" id="tabs"></div>
+<label>10 turns of thread round the stick's tip, unwound: length in cm</label><input type="text" inputmode="decimal" id="len" placeholder="e.g. 19">
+<label>Weight of board + kitchen scale, in grams</label><input type="text" inputmode="numeric" id="own" placeholder="e.g. 450">
+<label id="dugrow"><input type="checkbox" id="dug"> this bed was dug in the last month</label>
+<p class="small">Grams on the display at each mark. <b>s</b> = sank under its own weight. <b>o</b> = over 4.5 kg.</p>
+<table id="grid"></table>
+<h2>What it says</h2><div id="say">Type at least 5 spots.</div>
+<div id="plot"></div><div id="more" class="small"></div>
+<h2>Send the numbers</h2>
+<button class="act" id="copy">Show as text</button><button class="act" id="clear">Empty this ground</button><textarea id="out" hidden readonly></textarea>
+<p class="small">The drill numbers are our sums run again with four shapes of hardness (rope 1 N, 90 s). Two teams give two numbers. Calculated: no drill of ours has been in soil. Your hardness is good to about 15 % (guessed). A thin blunt stick reads a little low near the surface; the drill's core is about as thin and feels the same.</p>
+<script>
+const C = {"q":[0.05,0.1,0.2,0.4,0.7,1.2,2.0,3.5],"shapes":{"crust":1.5,"full":1.0,"half":0.5,"zero":0.02},"table":{"damp sand":{"zero":{"0.05":[[100,100],[94,51]],"0.1":[[100,99],[94,51]],"0.2":[[100,76],[94,28]],"0.4":[[100,27],[94,4]],"0.7":[[100,5],[94,1]],"1.2":[[90,0],[89,1]],"2.0":[[61,0],[74,1]],"3.5":[[29,0],[66,1]]}},"dry sand":{"zero":{"0.05":[[100,100],[100,100]],"0.1":[[100,64],[100,19]],"0.2":[[100,11],[100,0]],"0.4":[[100,0],[100,0]],"0.7":[[100,0],[100,0]],"1.2":[[81,0],[86,0]],"2.0":[[29,0],[39,0]],"3.5":[[0,0],[0,0]]}},"dug bed":{"crust":{"0.05":[[99,96],[86,24]],"0.1":[[58,44],[69,14]],"0.2":[[11,9],[49,9]],"0.4":[[1,0],[42,9]],"0.7":[[0,0],[41,9]],"1.2":[[0,0],[40,9]],"2.0":[[0,0],[40,9]],"3.5":[[0,0],[40,9]]},"full":{"0.05":[[100,99],[90,42]],"0.1":[[84,72],[84,22]],"0.2":[[38,29],[69,12]],"0.4":[[4,2],[54,9]],"0.7":[[1,0],[48,9]],"1.2":[[0,0],[41,9]],"2.0":[[0,0],[40,9]],"3.5":[[0,0],[40,9]]},"half":{"0.05":[[100,100],[90,55]],"0.1":[[100,92],[90,41]],"0.2":[[87,59],[88,28]],"0.4":[[41,22],[82,9]],"0.7":[[16,2],[72,9]],"1.2":[[5,0],[49,9]],"2.0":[[1,0],[40,9]],"3.5":[[0,0],[40,9]]},"zero":{"0.05":[[100,100],[90,59]],"0.1":[[100,100],[90,59]],"0.2":[[100,94],[90,53]],"0.4":[[100,54],[90,12]],"0.7":[[99,10],[90,9]],"1.2":[[82,1],[72,9]],"2.0":[[54,0],[43,9]],"3.5":[[22,0],[40,9]]}},"firm lawn":{"crust":{"0.05":[[100,14],[88,19]],"0.1":[[98,10],[67,6]],"0.2":[[60,2],[32,1]],"0.4":[[20,0],[6,0]],"0.7":[[1,0],[0,0]],"1.2":[[0,0],[0,0]],"2.0":[[0,0],[0,0]],"3.5":[[0,0],[0,0]]},"full":{"0.05":[[100,14],[98,33]],"0.1":[[100,14],[84,13]],"0.2":[[89,6],[57,3]],"0.4":[[42,1],[24,0]],"0.7":[[11,0],[8,0]],"1.2":[[0,0],[1,0]],"2.0":[[0,0],[0,0]],"3.5":[[0,0],[0,0]]},"half":{"0.05":[[100,14],[100,52]],"0.1":[[100,14],[99,33]],"0.2":[[100,9],[91,18]],"0.4":[[85,4],[68,1]],"0.7":[[50,1],[44,0]],"1.2":[[26,0],[11,0]],"2.0":[[1,0],[0,0]],"3.5":[[0,0],[0,0]]},"zero":{"0.05":[[100,15],[100,56]],"0.1":[[100,14],[100,54]],"0.2":[[100,12],[100,48]],"0.4":[[100,9],[100,4]],"0.7":[[100,2],[100,1]],"1.2":[[100,1],[79,0]],"2.0":[[90,0],[42,0]],"3.5":[[55,0],[23,0]]}},"settled loam":{"crust":{"0.05":[[100,98],[57,17]],"0.1":[[89,81],[40,5]],"0.2":[[37,25],[19,1]],"0.4":[[2,0],[13,1]],"0.7":[[0,0],[12,1]],"1.2":[[0,0],[11,1]],"2.0":[[0,0],[11,1]],"3.5":[[0,0],[11,1]]},"full":{"0.05":[[100,98],[61,32]],"0.1":[[99,92],[55,16]],"0.2":[[64,49],[39,6]],"0.4":[[16,6],[25,1]],"0.7":[[1,0],[19,1]],"1.2":[[0,0],[12,1]],"2.0":[[0,0],[11,1]],"3.5":[[0,0],[11,1]]},"half":{"0.05":[[100,98],[61,49]],"0.1":[[100,97],[61,34]],"0.2":[[99,86],[59,21]],"0.4":[[66,32],[52,2]],"0.7":[[32,6],[43,1]],"1.2":[[11,0],[20,1]],"2.0":[[1,0],[11,1]],"3.5":[[0,0],[11,1]]},"zero":{"0.05":[[100,98],[61,51]],"0.1":[[100,98],[61,51]],"0.2":[[100,95],[61,46]],"0.4":[[100,76],[61,5]],"0.7":[[100,28],[61,1]],"1.2":[[99,3],[43,1]],"2.0":[[83,0],[14,1]],"3.5":[[41,0],[11,1]]}}}};
+const G = [["lawn","Lawn","firm lawn"],["bed","Flower bed","settled loam"],["dry","Beach dry","dry sand"],["wet","Beach damp","damp sand"]];
+const Z = [1,2,3,4,5];
+const S = {full:["full from the top", z=>1, ""], half:["half at surface (ours)", z=>.5+.1*z, "8 4"], zero:["grows from zero", z=>z/5, "2 4"], crust:["hard crust", z=>1.5-.1*z, "12 3 2 3"]};
+const col = {full:"#c00", half:"#000", zero:"#06c", crust:"#080"};
+let D = {}; try { D = JSON.parse(localStorage.getItem("push1")) || {}; } catch (e) {}
+let cur = "lawn";
+const $ = id => document.getElementById(id);
+const g = () => D[cur] || (D[cur] = {len:"", own:"", dug:false, v:Array.from({length:10},()=>["","","","",""])});
+const save = () => { try { localStorage.setItem("push1", JSON.stringify(D)); } catch (e) {} };
+const num = s => { const x = parseFloat(String(s).replace(",", ".")); return isFinite(x) ? x : null; };
+function build() {
+  $("tabs").innerHTML = G.map(x => `<button data-k="${x[0]}" class="${x[0]===cur?"on":""}">${x[1]}</button>`).join("");
+  const d = g(); $("len").value = d.len; $("own").value = d.own; $("dug").checked = d.dug; $("dugrow").style.display = cur === "bed" ? "block" : "none";
+  $("grid").innerHTML = "<tr><th></th>" + Z.map(z => `<th>${z} cm</th>`).join("") + "</tr>" + d.v.map((r,i) => `<tr><th>${i+1}</th>` + r.map((v,j) => `<td><input type="text" inputmode="text" autocapitalize="off" data-i="${i}" data-j="${j}" value="${String(v).replace(/"/g,"")}" aria-label="spot ${i+1} at ${j+1} cm"></td>`).join("") + "</tr>").join("");
+  $("out").hidden = true; show();
+}
+function medians() {
+  const d = g(), len = num(d.len), own = num(d.own);
+  if (!(len > 8 && len < 40)) return {err:"Type the thread length (10 turns) in cm. A 6 mm stick gives about 19."};
+  if (!(own > 0 && own < 3000)) return {err:"Type the weight of board + scale in grams."};
+  const mm = len * 10 / (10 * Math.PI), A = Math.PI * mm * mm / 4;
+  const q = grams => (grams + own) / 1000 * 9.81 / A;          // MPa
+  const pts = Z.map((z,j) => {
+    const a = d.v.map(r => String(r[j]).trim().toLowerCase()).map(s => s === "s" ? -Infinity : s === "o" ? Infinity : (num(s) !== null && num(s) >= 0 ? num(s) : null)).filter(x => x !== null).sort((x,y) => x < y ? -1 : x > y ? 1 : 0);
+    if (a.length < 5) return {z, n:a.length};
+    const m = a.length, med = m % 2 ? a[(m-1)/2] : (a[m/2-1] + a[m/2]) / 2;
+    const fin = a.filter(isFinite);
+    const o = {z, n:m, lo:fin.length ? q(fin[0]) : null, hi:fin.length ? q(fin[fin.length-1]) : null};
+    if (med === -Infinity) o.below = q(0); else if (med === Infinity) o.above = q(4500); else if (isFinite(med)) o.q = q(med);
+    return o;
+  });
+  return {pts, mm, floor:q(0)};
+}
+function fit(pts) {
+  const u = pts.filter(p => p.q);
+  if (u.length < 3) return null;
+  return Object.keys(S).map(k => {
+    const r = u.map(p => Math.log(p.q / S[k][1](p.z))), m = r.reduce((a,b) => a+b, 0) / r.length;
+    return {k, Q:Math.exp(m), err:Math.sqrt(r.reduce((a,b) => a + (b-m)**2, 0) / r.length)};
+  }).sort((a,b) => a.err - b.err);
+}
+function drill(ground, shape, Q) {
+  const t = C.table[ground][shape], qs = C.q;
+  const x = Math.min(Math.max(Q, qs[0]), qs[qs.length-1]);
+  let i = 0; while (i < qs.length-2 && x > qs[i+1]) i++;
+  const w = Math.log(x/qs[i]) / Math.log(qs[i+1]/qs[i]);
+  const at = (j,s) => t[String(qs[j]) ] ? t[String(qs[j])][s][0] : t[qs[j].toFixed(1)][s][0];
+  const v = [0,1].map(s => Math.round(at(i,s)*(1-w) + at(i+1,s)*w));
+  return [Math.min(...v), Math.max(...v)];
+}
+const often = v => { const m = (v[0]+v[1])/2; return m >= 80 ? "almost always" : m >= 50 ? "more often than not" : m >= 20 ? "sometimes" : "seldom or never"; };
+const places = v => v[0] === v[1] ? `${v[0]}` : `${v[0]} to ${v[1]}`;
+function show() {
+  const R = medians(); $("plot").innerHTML = ""; $("more").innerHTML = "";
+  if (R.err) { $("say").textContent = R.err; return; }
+  const d = g(), ground = cur === "bed" && d.dug ? "dug bed" : G.find(x => x[0] === cur)[2], sand = cur === "dry" || cur === "wet";
+  const have = R.pts.filter(p => p.q || p.below || p.above);
+  if (!have.length) { $("say").textContent = "Type at least 5 spots."; return; }
+  const F = fit(R.pts);
+  if (!F) {
+    const hard = R.pts.filter(p => p.above), soft = R.pts.filter(p => p.below);
+    $("say").textContent = hard.length ? `Too hard for this stick from ${hard[0].z} cm: over ${hard[0].above.toFixed(1)} MPa. No curve can be fitted: use a thinner stick.` : soft.length >= 3 ? `Too soft for this scale: most spots sink under ${R.floor.toFixed(2)} MPa. No curve can be fitted. A 16 mm drill should get in (calculated).` : "Not enough yet: 5 spots at 3 depths or more.";
+    plot(R.pts, []); return;
+  }
+  const best = F[0], tie = F.filter((f,i) => i > 0 && f.err - best.err < 0.1);
+  const use = sand ? "zero" : best.k, Q = sand ? (F.find(f => f.k === "zero").Q) : best.Q;
+  const v = drill(ground, use, Q);
+  let text = `<b>Closest curve: ${S[best.k][0]}</b>` + (tie.length ? ` (but ${tie.map(f => S[f.k][0]).join(" and ")} fit${tie.length > 1 ? "" : "s"} nearly as well)` : "") + `. Hardness at 5 cm: about ${best.Q.toFixed(2)} MPa.<br>`;
+  const all = [best, ...tie].map(f => drill(ground, sand ? "zero" : f.k, sand ? F.find(x => x.k === "zero").Q : f.Q));
+  const span = [Math.min(...all.map(a => a[0])), Math.max(...all.map(a => a[1]))];
+  text += `A 16 mm drill would get past 2 cm in about <b>${places(span)} of 100</b> places like this (${often(span)}).`;
+  if (sand && best.k !== "zero") text += " The sand sum assumes hardness that grows from zero; your readings do not look like that, so trust this less.";
+  $("say").innerHTML = text;
+  plot(R.pts, F);
+  $("more").innerHTML = `Stick ${R.mm.toFixed(1)} mm. ` + (sand ? "" : "If each curve were the true one: " + F.map(f => `${S[f.k][0]}: ${places(drill(ground, f.k, f.Q))}`).join("; ") + " of 100.");
+}
+function plot(pts, F) {
+  const W = 360, H = 300, L = 30, T = 10, B = 70;
+  const vals = pts.flatMap(p => [p.q, p.hi, p.above, p.below]).filter(x => x).concat(F.map(f => f.Q * Math.max(S[f.k][1](1), S[f.k][1](5))));
+  const max = (Math.max(...vals) || 1) * 1.05;
+  const X = q => L + q / max * (W - L - 8), Y = z => T + z / 5 * (H - T - B);
+  let s = `<svg viewBox="0 0 ${W} ${H}" font-size="11" font-family="Arial"><path d="M${L} ${T}V${Y(5)}H${W-8}" fill="none" stroke="#000"/>`;
+  for (let z = 0; z <= 5; z++) s += `<text x="${L-5}" y="${Y(z)+4}" text-anchor="end">${z}</text>`;
+  for (let i = 1; i <= 4; i++) { const q = max * i / 4; s += `<text x="${X(q)}" y="${Y(5)+14}" text-anchor="${i === 4 ? "end" : "middle"}">${q.toFixed(q < 1 ? 2 : 1)}</text>`; }
+  s += `<text x="${(W+L)/2}" y="${Y(5)+28}" text-anchor="middle">hardness, MPa</text><text x="9" y="${Y(2.5)}" transform="rotate(-90 9 ${Y(2.5)})" text-anchor="middle">depth, cm</text>`;
+  F.forEach(f => { s += `<polyline fill="none" stroke="${col[f.k]}" stroke-width="2" stroke-dasharray="${S[f.k][2]}" points="${[0,1,2,3,4,5].map(z => `${X(Math.min(max, f.Q * S[f.k][1](z)))},${Y(z)}`).join(" ")}"/>`; });
+  pts.forEach(p => {
+    if (p.lo !== null && p.lo !== undefined) s += `<path d="M${X(p.lo)} ${Y(p.z)}H${X(p.hi)}" stroke="#777" stroke-width="3" opacity=".6"/>`;
+    if (p.q) s += `<circle cx="${X(p.q)}" cy="${Y(p.z)}" r="5" fill="#111"/>`;
+    if (p.above) s += `<text x="${X(p.above)}" y="${Y(p.z)+4}">&gt;</text>`;
+    if (p.below) s += `<text x="${X(p.below)}" y="${Y(p.z)+4}">&lt;</text>`;
+  });
+  Object.keys(S).forEach((k,i) => { const x = i % 2 ? 180 : 6, y = H - 20 + Math.floor(i/2) * 15; s += `<path d="M${x} ${y-4}h24" stroke="${col[k]}" stroke-width="2" stroke-dasharray="${S[k][2]}"/><text x="${x+29}" y="${y}">${S[k][0]}</text>`; });
+  $("plot").innerHTML = s + "</svg>";
+}
+$("tabs").addEventListener("click", e => { const k = e.target.dataset.k; if (k) { const old = g(); cur = k; const n = g(); if (!n.len) n.len = old.len; if (!n.own) n.own = old.own; save(); build(); } });
+document.addEventListener("input", e => {
+  const t = e.target, d = g();
+  if (t.dataset.i !== undefined) d.v[+t.dataset.i][+t.dataset.j] = t.value;
+  else if (t.id === "len") d.len = t.value; else if (t.id === "own") d.own = t.value; else if (t.id === "dug") d.dug = t.checked; else return;
+  save(); show();
+});
+$("copy").onclick = () => { const o = $("out"); o.hidden = false; o.value = G.filter(x => D[x[0]]).map(x => { const d = D[x[0]]; return `${x[1]}; thread ${d.len} cm; board+scale ${d.own} g${d.dug ? "; dug" : ""}\n` + d.v.map((r,i) => `${i+1}; ${r.join("; ")}`).join("\n"); }).join("\n\n"); o.select(); };
+$("clear").onclick = () => { if (confirm("Empty all numbers of this ground?")) { delete D[cur]; save(); build(); } };
+build();
+</script>

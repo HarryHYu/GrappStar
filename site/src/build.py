@@ -73,13 +73,14 @@ def wheel_page():
     src, to = ROOT + 'docs/next_version/wheels_first/one_page/WHEELS_IN_SAND_calculator.html', S + 'wheels-in-sand.html'
     if not os.path.exists(src): return
     t = open(src).read(); a = '</style></head><body>'; assert t.count(a) == 1
-    t = t.replace(a, a + '\n<p><a href="try.html" style="display:inline-block;padding:10px 0;color:#111">Back to GrappStar</a></p>').replace('How to test your own rover, and all sources: WHEELS_IN_SAND.pdf.', 'How to test your own rover, and all sources: <a href="next.html#sheet-wheels-in-sand" style="color:#111">the paper</a>.').replace('The sheet WHEELS_IN_SAND.pdf has', 'The paper "Small wheels in dry sand" has')
+    t = t.replace(a, a + '\n<p><a href="rescue/index.html" style="display:inline-block;padding:10px 0;color:#111">Back to GrappStar</a></p>').replace('How to test your own rover, and all sources: WHEELS_IN_SAND.pdf.', 'How to test your own rover, and all sources: <a href="next.html#sheet-wheels-in-sand" style="color:#111">the paper</a>.').replace('The sheet WHEELS_IN_SAND.pdf has', 'The paper "Small wheels in dry sand" has')
     if not os.path.exists(to) or open(to).read() != t: open(to, 'w').write(t)
 wheel_page()
 bundle.write()
-NAV=[('dart','Dart'),('launcher','Launcher'),('proof','Proven?'),('why','Why'),('build','Build'),('next','Next'),('try','Try it')]
-FLOW=[('index','Home',''),('dart','The dart','160 mm long, 255 g, and it has to stand up by itself.'),('launcher','The launcher','One motor draws, fires and winds in.'),('proof','What is proven','What was checked, what broke, and what nobody has tested yet.'),
-('why','Who needs it','The problem, the people who have it, and who came close before.'),('build','Build it','The print files in order, the price of the parts, the safety limits.'),('next','What comes next','Four small tests first, then the machine, and three ways to do better.'),('try','Try the numbers','Will an anchor free your rover? Weight, wheels and ground, and an honest answer.')]
+NAV=[('machine','Machine'),('where','Where'),('help','Help us'),('dart','Dart'),('launcher','Launcher'),('proof','Proven?'),('why','Why'),('build','Build'),('next','Next')]
+MENU=['machine','where','help','dart','launcher','proof']           # in the bar of the old pages; the rest is at the foot
+FLOW=[('index','Home',''),('mission','The mission in 3D','Scroll or play: the whole plan, thrown, drilled and wound home.'),('dart','The dart','160 mm long, 255 g, and it has to stand up by itself.'),('launcher','The launcher','One motor draws, fires and winds in.'),('proof','What is proven','What was checked, what broke, and what nobody has tested yet.'),
+('why','Who needs it','The problem, the people who have it, and who came close before.'),('build','Build it','The print files in order, the price of the parts, the safety limits.'),('next','What comes next','Four small tests first, then the machine, and three ways to do better.')]
 have=lambda f: os.path.exists(S+f)
 FACT=dict(re.findall(r'^(\w+) = (.*?)\s*$',open(f'{W}/facts.txt').read(),re.M))
 FILMS=['cut15','cut60','a_draw','b_shot','c_flight','d_righting','e_drills','f_pull','g_home','h_build_dart','i_build_launcher']                # what the page Films can show
@@ -140,6 +141,73 @@ def quiet(html):
     soils=re.findall(r"\bname: '([^']+)'[^}]*?\blo: ([\d.]+)[^}]*?\bhold: ([\d.]+)[^}]*?\bhi: ([\d.]+)",open(S+'js/physics.js').read())
     html=re.sub(r'(<div class="holds[^>]*id="holds">)</div>',lambda m:m.group(1)+'<noscript><ul>'+''.join(f'<li>{n}: about {b} N, somewhere between {a} and {c}</li>' for n,a,b,c in soils if float(b))+'</ul></noscript></div>',html) if soils else html
     return html.replace('</head>',f'<noscript><style>video[data-play],svg.draw:empty,body:not(.p-try) label.c,body:not(.p-try) .seg,.bench .open,.bench .told,.bench .pick,.again,.arrows,.stage,.pick.big,.cap .pick{{display:none!important}}[data-for][hidden]{{display:block!important}}</style></noscript>\n</head>')
+FRONT=[('machine','The machine'),('where','Where it could go'),('help','Help us')]
+SHORT=dict(machine='Machine',where='Where',help='Help')
+def front(name,meta,body,tit):
+    """the four pages a stranger meets first: their own light frame, css/front.css and a few lines of script, nothing else"""
+    nav=''.join(f'<a href="{n}.html" aria-label="{t}"{" aria-current=\'page\'" if n==name else ""}><span class="long">{t}</span><span class="short">{SHORT[n]}</span></a>' for n,t in FRONT)
+    html=f'''<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{tit}</title>
+<meta name="claude:search" content="{meta['search']}">
+<meta name="description" content="{meta['desc']}">
+<meta name="theme-color" content="#0f0d0c">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/front.css">
+</head>
+<body class="p-{name}">
+<a class="skip" href="#main">Skip to the text</a>
+<header class="top"><a class="name" href="index.html"><img src="logo.svg" alt="" width="32" height="32">GrappStar</a><nav aria-label="Pages">{nav}</nav></header>
+<main id="main">
+{body.strip()}
+</main>
+<footer class="foot">
+  <nav aria-label="All pages">{''.join(f'<a href="{n}.html">{t}</a>' for n,t in [('index','Home'),('mission','The mission in 3D'),('dart','The dart'),('launcher','The launcher'),('proof','What is proven'),('why','Who needs it'),('build','Build it'),('next','What comes next'),('data','Open data'),('press','Press'),('game/index','Play'),('rescue/index','Would it get out?'),('explore/index','Take it apart'),('rescue/teachers','For teachers')])}</nav>
+  <p>A student project. No complete machine exists yet, nothing has been fired, and no drill has been in soil. Pictures are rendered from the drawings, not photographs. An AI tool made most of the drawings, the programs and the sums.</p>
+</footer>
+<script>{LOOPS}</script>
+</body>
+</html>
+'''
+    assert '\u2014' not in html and '\u2013' not in html, name
+    open(S+name+'.html','w').write(html); return len(html)
+# a loop plays while it is on the screen. With "less motion" set it waits for a tap.
+LOOPS="""(function(){var v=[].slice.call(document.querySelectorAll('video[data-loop]'));if(!v.length)return;
+var calm=matchMedia('(prefers-reduced-motion: reduce)').matches||(navigator.connection&&navigator.connection.saveData);
+if(calm){v.forEach(function(x){x.controls=true});return}
+if(!('IntersectionObserver'in window)){v.forEach(function(x){x.autoplay=true;x.play()});return}
+var o=new IntersectionObserver(function(es){es.forEach(function(e){var x=e.target;if(e.isIntersecting){var p=x.play();if(p)p.catch(function(){x.controls=true})}else x.pause()})},{threshold:.25});
+v.forEach(function(x){o.observe(x)})})();"""
+# the long pages: the head, "In short" and the sections named here stay open, every other section lies behind its heading
+FOLD=dict(mission=(),dart=(),launcher=('gears',),proof=(),why=(),build=(),next=(),story=(),data=(),films=())
+def fold(name,body):
+    if name not in FOLD: return body
+    out,depth,start,last,n=[],0,0,0,0
+    for m in re.finditer(r'<section\b|</section>',body):
+        if m.group()!='</section>':
+            if depth==0: start=m.start()
+            depth+=1; continue
+        depth-=1
+        if depth: continue
+        sec=body[start:m.end()]; out.append(body[last:start]); last=m.end(); n+=1
+        tag=sec[:sec.index('>')]; ident=(re.search(r'\bid="([^"]+)"',tag) or [0,''])[1]
+        h=re.search(r'<h2([^>]*)>(.*?)</h2>',sec,re.S); words=len(re.sub(r'<svg.*?</svg>|<[^>]+>',' ',sec,flags=re.S).split())
+        if n==1 or 'class="inshort"' in tag or 'class="bench' in tag or ident in FOLD[name] or words<45: out.append(sec); continue
+        if h:
+            title=re.sub(r'<[^>]+>','',h.group(2)).strip()
+            a=h.group(1); a=a.replace('class="','class="vh ') if 'class="' in a else a+' class="vh"'
+            sec=sec[:h.start()]+f'<h2{a}>{h.group(2)}</h2>'+sec[h.end():]                     # the heading is in the fold's bar already
+        else: title='More'
+        out.append(f'<details class="fold"><summary><span>{title}</span></summary>\n{sec}\n</details>')
+    out.append(body[last:])
+    return ''.join(out)
+# a link to a place inside a closed fold opens it; drawings measure themselves again when a fold opens
+FOLDS="""<script>(function(){function go(){var i=decodeURIComponent(location.hash.slice(1)),t=i&&document.getElementById(i),d=t&&t.closest('details.fold'),any=0;for(;d;d=d.parentElement.closest('details.fold'))if(!d.open){d.open=true;any=1}if(any)setTimeout(function(){t.scrollIntoView()},60)}
+addEventListener('hashchange',go);go();[].forEach.call(document.querySelectorAll('details.fold'),function(d){d.addEventListener('toggle',function(){if(d.open)dispatchEvent(new Event('resize'))})})})();</script>"""
 def page(name):
     src=open(f'{W}/pages/{name}.html').read()
     meta=dict(re.findall(r'^@(\w+) (.*)$',src,re.M)); body=re.sub(r'^@\w+ .*\n','',src,flags=re.M)
@@ -148,13 +216,15 @@ def page(name):
     body=re.sub(r'\{\{=(\w+)\}\}',lambda m:FACT[m.group(1)],body)
     body=re.sub(r'\{\{(.*?)\}\}',lambda m:next((f for f in m.group(1).split(',') if have(f)),m.group(1).split(',')[-1]),body)
     body=tables.fill(body)
+    if 'front' not in meta: body=fold(name,body)
     cur=lambda n:' aria-current="page"' if n==name else ''
-    nav=''.join(f'<li><a href="{n}.html"{cur(n)}>{t}</a></li>' for n,t in NAV)
+    nav=''.join(f'<li><a href="{n}.html"{cur(n)}>{t}</a></li>' for n,t in NAV if n in MENU)
     at=[f[0] for f in FLOW]; nx=FLOW[(at.index(name)+1)%len(FLOW)] if name in at else FLOW[at.index('proof')]   # a page outside the round leads to Proof
     ftxt=nx[2] or 'Back to the beginning.'
     tit='GrappStar, a student project: an anchor that a stuck rover throws for itself' if name=='index' else meta['title']+', GrappStar'
+    if 'front' in meta: return front(name,meta,body,tit)
     html=f'''<!DOCTYPE html>
-<html lang="en" class="nojs">
+<html lang="en" class="nojs" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -162,7 +232,7 @@ def page(name):
 <meta name="claude:search" content="{meta['search']}">
 <meta name="description" content="{meta['desc']}">
 <meta name="theme-color" content="#141210">
-<link rel="icon" href="media/icon.svg" type="image/svg+xml">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
 <link rel="stylesheet" href="css/fonts.css">
 <link rel="stylesheet" href="css/edges.css">
 <link rel="stylesheet" href="css/site.css">
@@ -171,7 +241,7 @@ def page(name):
 <body class="p-{name}" data-kg="{FACT['launcher_kg']}" data-ready="{FACT['launcher_ready_kg']}">
 <a class="skip" href="#main">Skip to the text</a>
 <header class="bar">
-  <a class="name" href="index.html"{cur('index')}>GrappStar</a>
+  <a class="name" href="index.html"{cur('index')}><img src="logo.svg" alt="" width="28" height="28" style="display:inline-block;vertical-align:-6px;margin-right:9px">GrappStar</a>
   <button class="menu" type="button" aria-expanded="false" aria-controls="nav" onclick="var n=document.getElementById('nav'),o=n.classList.toggle('open');this.setAttribute('aria-expanded',o);this.textContent=o?'Close':'Menu'">Menu</button>
   <nav id="nav" aria-label="Pages"><ul>{nav}</ul></nav>
   <div class="tow" aria-hidden="true"></div>
@@ -190,6 +260,7 @@ def page(name):
 </footer>
 <script src="app/site.js" data-run="{meta.get('run','')}" defer onerror="document.documentElement.className='broken'"></script>
 {meta.get('script','')}
+{FOLDS if name in FOLD else ''}
 </body>
 </html>
 '''

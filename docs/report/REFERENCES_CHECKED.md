@@ -30,7 +30,7 @@
 They carry the most weight. Each takes some minutes.
 
 1. **[Locked wheel in dry sand](https://link.springer.com/article/10.1186/s40648-020-00183-0)** (R26). Look at figures 15 to 17: is the pull 0.84 to 0.97 of the weight on the wheel? Our whole sum for a stuck rover begins there.
-2. **[Tent stakes](https://backpackinglight.com/how-do-tent-stakes-interact-with-soils-to-create-holding-power/)** (R28). 54.7 pounds in loam, 24.2 in sandy soil, six pulls each? "More than any anchor we have drawn" hangs on it.
+2. **[Tent stakes](https://backpackinglight.com/how-do-tent-stakes-interact-with-soils-to-create-holding-power/)** (R28). 54.7 pounds in loam, 24.2 in sandy soil, six pulls each? "More than any anchor we have drawn" hangs on it. **Looked at on 29 Dec 2026:** these are the sideways (lever) loads; along the axis 12.2 and 8.4 pounds; the depth is not stated.
 3. **[Ribs on a wheel, 2012](https://www.jstage.jst.go.jp/article/jsmermd/2012/0/2012__1A2-L06_1/_article/-char/en)**, the PDF behind "Download", figure 5. At 12 degrees: 84 % slip smooth, 75 with 6 ribs, 34 with 24? (Only the summary page is open to programs.)
 4. **[Friction on metal probes in soil, 1997](https://www.ovid.com/journals/ejss/abstract/00041465-199712000-00004~estimating-soil-frictional-resistance-to-metal-probes-and)**. **We have only the summary.** It is the one measurement of a turning point in real field soil, and it stands behind "do the drills bite". It costs money: ask a library.
 5. **[A rover wheel that does not turn, 2024](https://www.mdpi.com/2226-4310/11/10/838)** (R30), section 2.3. 42.4 to 56.4 N under 8.5 kg? This one speaks against number 1.

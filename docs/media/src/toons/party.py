@@ -62,13 +62,14 @@ class Motes:
         s.two = [(j, Streaks(f"{name}{j}", len(q), shine_mat(f"{name}{j}", col, 1.0), parent), q) for j, (col, q) in enumerate(((BLUE, np.arange(0, n, 2)), (WARM, np.arange(1, n, 2))))]
     def at(s, t):
         push = sum(w * (1 - math.exp(-(t - h) / 0.05)) * math.exp(-(t - h) / 0.45) for h, w, _ in DN.PRE + DN.PREH + DN.HITS if 0 <= t - h < 2.2 and h < s.b); a = max(-t, 0.0) if s.a < 0 else 0.0; g = 1 + 2.4 * (a / 1.7) ** 1.25; return s.c + s.p * g + 0.02 * s.wd * np.sin(s.f * t + s.w) + s.d * s.k * push * 0.045 * s.wd
-    def set(s, t):
+    def set(s, t, eye=None, most=0.0011):
+        """eye: place of the camera; then no grain looks bigger than a dot of light, however near it is"""
         e = soft((t - s.a) / 1.2) * (1 - soft((t - s.b) / 0.6)); h = 0.25 / FPS
         if e <= 0:
             for _, q, _ in s.two: q.o.hide_render = True
             return
-        x0, x1 = s.at(t - h), s.at(t + h)
-        for j, q, i in s.two: q.set(x0[i], x1[i], s.z[i] * e, (0.8 + 9.0 * DN.side(t, j) + 2.5 * DN.loud(t) + (5.0 * max(0.0, 1 + t / 1.5) ** 1.5 if t < 0 else 0.0)))
+        x0, x1 = s.at(t - h), s.at(t + h); z = s.z if eye is None else np.minimum(s.z, most * np.linalg.norm((x0 + x1) / 2 - np.array(eye), axis=1))
+        for j, q, i in s.two: q.set(x0[i], x1[i], z[i] * e, (0.8 + 9.0 * DN.side(t, j) + 2.5 * DN.loud(t) + (5.0 * max(0.0, 1 + t / 1.5) ** 1.5 if t < 0 else 0.0)))
 
 
 class Sparks:

@@ -28,6 +28,6 @@ say(f"in {COIN:.0f} g coins with a {CUP:.0f} g cup: high {(hi - CUP) / COIN:.0f}
 worst_high = tip(HIGH, 300, -20, w=W * 1.1, d=D + 5); worst_high = max(tip(HIGH, e, h, w=W * 1.1, d=D + 5) for e in (80, 150, 300) for h in (-20, 0, 15))
 worst_low = min(tip(LOW, e, h, w=W * 0.9, d=D - 5) for e in (80, 150, 300) for h in (-20, 0, 15))
 say(f"the worst sloppy pair: high {worst_high:.0f} g against low {worst_low:.0f} g, still {worst_low / worst_high:.1f} times; {(worst_low - worst_high) / COIN:.0f} coins apart")
-for a in (55, 110, 220):
+for a in (40, 85, 170):
     say(f"anchor holds {a} g: turning point for a level thread = {(AXLE + W * D / a) / 10:.1f} cm over the table")
 open(os.path.join(HERE, "lesson_check.txt"), "w").write("\n".join(out) + "\n")

@@ -35,7 +35,7 @@ HOW = f"""<h1>The stuck toy car: what pull frees it?</h1>
 <p><b>Back:</b> string on the back, pull the car backwards in its own track, wheels turning slowly backwards (radio car, a little throttle). <b>Forward:</b> the same, string on the front. They take turns in the list. <b>Then blocked:</b> wheels taped so they cannot turn, pull forward.</p>
 <p><b>No radio car?</b> Back and forward with turning wheels cannot be done: turning them by hand or pushing is not the same. Do the blocked rows, and say that the others were not done.</p>
 <h2>3. Pull</h2>{pull}{above}
-<p>Zero the scale lying level. Pull <b>slowly</b> (about 1 cm a second) until the car has moved one wheel height. Film the display: a scale that freezes its first number is no good. <b>Only a kitchen scale:</b> stand a full bottle on it, lead a string from the bottle over a smooth pencil and level to the car, and pull the car's other string: <b>what the scale loses is the pull</b> (the bottle must be heavier than the pull).</p>
+<p>Zero the scale lying level. Pull <b>slowly</b> (about 1 cm a second) until the car has moved one wheel height. Film the display: a scale that freezes its first number is no good. <b>Only a kitchen scale:</b> lead the string level to a bottle lying on a bucket of sand, over it, and down to a bag that hangs in the air. Pour water into the bag until the car moves, then <b>weigh the bag: that is the pull</b> (a little high, the bottle takes some).</p>
 <p><b>Keep the order of the list.</b> Smooth the sand the same way every time. Write every pull, also the odd ones (and why). <b>Film once:</b> digging in, one pull, the scale.</p>"""
 
 def depths():

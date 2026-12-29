@@ -8,6 +8,7 @@
 <meta property="og:title" content="Would it get out? A stuck rover calculator">
 <meta property="og:description" content="Set a rover and the ground and see how many of 100 get out, by our sums. Calculated, not measured.">
 <meta property="og:image" content="../media/press/grappstar-dart-holding.jpg">
+<meta property="og:image:alt" content="Computer picture: the dart holding in dark soil">
 <meta name="twitter:card" content="summary_large_image">
 <title>Would it get out? A stuck rover calculator</title>
 <meta name="description" content="Set a stuck rover, the ground and the anchor, and see how many of 100 get out. Calculated, nothing measured yet.">
@@ -18,7 +19,7 @@
 body{background:var(--ink);color:var(--bone);font:500 0.9375rem/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 header{background:var(--ink);border-bottom:1px solid var(--line);padding:8px 12px;display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center}
 .back{width:100%;color:var(--dim);font-size:0.8125rem;text-decoration:none}
-h1{font-size:1.1875rem;text-transform:uppercase;letter-spacing:.02em;flex:1}h1 span{color:var(--o)}
+h1{font-size:1.188rem;text-transform:uppercase;letter-spacing:.02em;flex:1}h1 span{color:var(--o)}
 button,select{font:inherit;font-weight:700;color:var(--bone);background:#241c19;border:2px solid #4a3a30;border-radius:10px;padding:7px 12px;min-height:40px;cursor:pointer}
 button.on,button.go{background:var(--o);border-color:var(--o);color:#1b0d06}
 :focus-visible{outline:3px solid var(--bone);outline-offset:2px}
@@ -30,7 +31,7 @@ canvas{width:100%;display:block;border-radius:10px}#c{height:30vh;height:30svh;m
 .big{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}
 .big b{font-size:4rem;line-height:1;color:var(--o);font-variant-numeric:tabular-nums}
 .big span{font-size:1.125rem;font-weight:700}
-#why{font-size:1.0625rem;font-weight:700;margin:6px 0}
+#why{font-size:1.062rem;font-weight:700;margin:6px 0}
 .small{color:var(--dim);font-size:0.8125rem}
 #dots{display:grid;grid-template-columns:repeat(20,1fr);gap:3px;margin:8px 0}
 #dots button{min-height:0;padding:0;aspect-ratio:1;border:0;border-radius:50%}
@@ -44,7 +45,7 @@ select{width:100%}
 details{margin-top:8px}summary{cursor:pointer;font-weight:700;padding:4px 0}
 table{border-collapse:collapse;width:100%;font-size:0.75rem}td,th{border:1px solid var(--line);padding:3px 4px;text-align:left}
 #rule{max-width:1080px;margin:0 auto 14px;scroll-margin-top:8px}@media(max-width:1100px){#rule{margin:0 10px 14px}}
-#rule h2{font-size:1.1875rem;text-transform:uppercase}#r{height:250px;margin:8px 0}#rsay{font-weight:700;min-height:2.8em}
+#rule h2{font-size:1.188rem;text-transform:uppercase}#r{height:250px;margin:8px 0}#rsay{font-weight:700;min-height:2.8em}
 #quiz{display:none}.quiz #quiz{display:block}
 .quiz .answer{display:none}.quiz.open .answer{display:block}
 .quiz #controls input,.quiz #controls select,.quiz #controls button{pointer-events:none;opacity:.8}
@@ -53,7 +54,7 @@ table{border-collapse:collapse;width:100%;font-size:0.75rem}td,th{border:1px sol
 </style>
 </head>
 <body>
-<noscript><p style="position:relative;z-index:99;max-width:32em;margin:0 auto;padding:16px;background:#181513;color:#f4efe8;font:1rem/1.5 system-ui,sans-serif">This calculator needs JavaScript. <a href="../machine.html" style="color:#E8622C">See the pictures and numbers instead</a>, or go <a href="../index.html" style="color:#E8622C">back to GrappStar</a>.</p><style>#load,#menu,#result{display:none!important}</style></noscript>
+<noscript><p style="position:relative;z-index:99;max-width:32em;margin:0 auto;padding:16px;background:#181513;color:#f4efe8;font:1rem/1.5 system-ui,sans-serif">This page needs JavaScript. <a href="../machine.html" style="color:#E8622C">See the pictures and numbers instead</a>, or go <a href="../index.html" style="color:#E8622C">back to the start</a>.</p></noscript>
 <header><a class="back" href="../index.html">← Back to GrappStar</a><h1>Would it <span>get out?</span></h1><div class="row"><button id="mExplore" class="on">Explore</button><button id="mQuiz">Your turn</button></div></header>
 <main id="main">
 <section id="scene"><canvas id="c" role="img" aria-label="A rover on the ground pulling itself on a rope towards its anchor"></canvas><p id="caption" class="small" aria-live="polite"></p></section>
@@ -82,6 +83,7 @@ table{border-collapse:collapse;width:100%;font-size:0.75rem}td,th{border:1px sol
 </section>
 <section>
 <p class="small">Calculated, not measured</p>
+<p><a href="../stop_in_time/index.html" style="color:var(--o);font-weight:700">▶ Stop in time: can you beat the alarm?</a></p>
 <details><summary>How is this calculated?</summary>
 <p class="small">The sum is the one of the study "Where does an anchor plus winch really help?" in this project (folder <code>docs/report/paper/where_it_helps</code>). We do not know the ground or the anchor exactly, so the page imagines 1,000 rovers like yours, each with slightly different soil, hold and luck, and counts who gets out. A rover gets out when the smallest of three pulls (what the anchor holds, what the winch can do, what the rover stands without tipping) is at least what it needs. Ranges come from other people's measurements, rules of thumb and our guesses. Tipping: the rope pulls the rover over its front wheels, and we allow two thirds of the pull that would tip it (docs/rover/LOW_ROPE.md). It is one try, with no rocking and no second throw.</p>
 <p class="small" style="margin-top:6px">Hold of each anchor, in newtons, middle value, laid down or set by a person. "Nobody knows" means just that: we do not make a number up.</p><div style="overflow-x:auto"><table id="tab"></table></div>

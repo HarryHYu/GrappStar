@@ -1,6 +1,6 @@
 # Settings for the grain simulations
 
-29 December 2026, 04:02 UTC. **FIRST VERSION, dry sand only. Simulated, not measured.** The moist soils follow; please do not guess them.
+29 December 2026, 04:06 UTC. **Second version: dry sand and moist soils. Simulated, not measured.**
 
 | | Dry sand, all states |
 |---|---|
@@ -22,10 +22,25 @@
 
 Why these: a flat plate of 50.8 mm, buried 2 plate widths deep and pulled up, 8 grains across the plate. Breakout number N = force / (weight of the sand column above it):
 
-| | Simulated | Measured by others (Fadl 1981, 76 mm plate) |
-|---|---|---|
-| Loose | 3.2 | 3.8 |
-| Dense | 10.0 | 8.3 (medium 5.2) |
+| Depth | Packing | Simulated | Measured by others (Fadl 1981, 76 mm plate) |
+|---|---|---|---|
+| 1 plate width | loose | 2.8 | 2.5 |
+| 1 | dense (0.2) | 3.5 | 3.8 (medium 3.2) |
+| 2 | loose | 3.2 | 3.8 |
+| 2 | very dense (0.1) | 10.0 | 8.3 (medium 5.2) |
+
+## Moist soils
+
+Same grains, plus a constant pull at every contact that breaks when the grains part (`dmt`). Stickiness **k** = pull / grain diameter^2, so finer grains keep the same soil: `cohesion of LAMMPS = k * d / pi`. Damping here `viscoelastic` with `1 * sqrt(E / rho) / d^2` (6 times more makes the soil too weak, tsuji and coeff_restitution are refused). Settle with k = 0, then switch it on.
+
+| Ground | k (Pa) | Friction while settling | Gives cohesion | Friction angle | Goal, from kedge/soil/SOIL_CHECK.md |
+|---|---|---|---|---|---|
+| Damp sand | **1300** (700 to 2700) | 0.3 | 1.0 kPa (0.6 to 1.8) | 30 | 0.5 to 2 kPa. Moist sand measured by others: 0.6 kPa from 3 % water on (Richefeu 2006) |
+| Dug bed | **3000** (1300 to 5000) | 0.5 | about 2 kPa (1 to 3) | 30 (settled looser, not tested yet) | 1 to 3 kPa, 25 to 31 degrees |
+| Settled moist garden soil | **9000** (5000 to 15000) | 0.3 | 5 kPa (3 to 8) | 32 | 3 to 8 kPa, 27 to 33 degrees |
+| The same, by the Danish fields | **21000** | 0.3 | 11 kPa | 33 | 9.7 to 16.8 kPa |
+
+From 8 squeeze tests at 3 and 9 kPa (`element.csv`, 2000 grains, one run each): k 1000 / 3000 / 8000 / 20000 gives 0.8 / 1.9 / 4.5 / 10.5 kPa. **Checked only in the squeeze test, not on a tool.** The model knows no water, no roots, no crumbs, no crust, and soil once broken sticks again when the grains touch: that is kind to the hold.
 
 **Known faults**
 - Only right for **about 8 grains across the tool** (the drill of 16 mm: grains of 2 mm). Finer or coarser grains change the answer; this is being measured now.

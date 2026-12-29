@@ -12,8 +12,8 @@ class Sim:
         for q in ("units si", "atom_style sphere", f"boundary {bound}", "newton off", "comm_modify vel yes"): s.c(q)
     def law(s, mu, mur, k):
         m = s.d ** 3 * math.pi / 6 * RHO; kr = s.KR * s.E * s.d / 60; gr = 0.25 * math.sqrt(m * kr); gam = k * s.d / math.pi
-        n = f"dmt {s.E} {6 * math.sqrt(s.E / RHO) / s.d ** 2} {s.nu} {gam}" if k > 0 else f"hertz/material {s.E} {s.cor} {s.nu}"
-        return f"{n} tangential mindlin NULL 1.0 {mu} rolling sds {kr} {gr} {mur} {"twisting marshall " if s.twist else ""}damping {"viscoelastic" if k > 0 else "coeff_restitution"}"
+        n = f"dmt {s.E} {1 * math.sqrt(s.E / RHO) / s.d ** 2} {s.nu} {gam}" if k > 0 else f"hertz/material {s.E} {s.cor} {s.nu}"
+        return f"{n} tangential mindlin NULL 1.0 {mu} rolling sds {kr} {gr} {mur} {"twisting marshall " if s.twist else ""}damping {os.environ.get("DAMP", "viscoelastic") if k > 0 else "coeff_restitution"}"
     def pair(s, mu=None, mur=None, k=None):
         mu = s.mu if mu is None else mu; mur = s.mur if mur is None else mur; k = s.k if k is None else k
         s.c("pair_style granular"); s.c("pair_coeff * * " + s.law(mu, mur, k))

@@ -9,7 +9,7 @@ def play(need, n, r, spread=.3, day=.1, flat=False):
 
 
 def judge(e, r):
-    lo, hi = e["low", "turning"], e["high", "turning"]; return verdict_height(int(lo[1].sum()), len(lo[1]), int(hi[1].sum()), len(hi[1])), verdict_wheels(lo[0], e["low", "taped"][0], r, 1-e["low", "taped"][1].mean())
+    lo, hi = e["low", "turning"], e["high", "turning"]; return verdict_height(int(lo[1].sum()), len(lo[1]), int(hi[1].sum()), len(hi[1])), verdict_wheels(lo[0], e["low", "taped"][0], r, 1-min(lo[1].mean(), e["low", "taped"][1].mean()))
 
 
 if __name__ == "__main__":

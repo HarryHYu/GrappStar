@@ -24,6 +24,7 @@ Which one stands where, and which are used by nothing: [WHERE_THEY_BELONG.md](WH
 | launcher_motor.jpg | The launcher from the motor side, with its gears. |
 | winch.jpg | The winch with the line on its drum, close up. |
 | next_ways.jpg | Three drawings for the page "What comes next": the garden kit for the screw (in the picture it is 10 cm deep; pressed only as hard as a 3 kg rover can, it stops after about 2.6 cm by our sums), the scoop, the light launcher. Drawn by `src/ways/export.py` and `src/ways/render.js` from the teams' own drawings. Nothing of it is built. |
+| front_loop.webp | The short moving picture at the top of the front page: the dart flies, the drills go in (the good case), the rover winds itself toward it, the springs throw |
 | flight.jpg, flight_tall.jpg | The dart in the air, as calculated, seen from the front, the line behind it and the launcher on the ground below. The camera flies along, so the field is blurred. The far part of the line is drawn thicker so that you can still see it. |
 | drills.jpg | How it should look in the good case: the dart in the soil from the side, both drills all the way in, its leg swung over. |
 | dart_studio.jpg | The dart alone, folded the way it should fly. |

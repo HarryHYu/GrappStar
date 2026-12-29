@@ -113,3 +113,28 @@ def test_broken_rover_camera_file_gives_no_false_target(tmp_path, d):
     assert r["ok"] and 0.1 < r["target"]["range_m"] < 20, r
     assert a.cam_model.uncalibrated
     assert any("rovercam.json" in n for n in a.cfg.notes)
+
+
+# ---------------------------------------------------------------- a rover picture that stands still
+
+def test_no_target_from_a_picture_that_stands_still(tmp_path):
+    """The camera hangs but its driver goes on sending the last picture: frames arrive, everything reads green, and the
+    rover has moved since. No target from that. A live camera always has some noise."""
+    from grappstar.sim.world import default_rover_model
+    from grappstar.video.camera import Camera
+    from grappstar.video.frame import Frame
+    rng = np.random.default_rng(0)
+    img = rng.integers(0, 255, (720, 1280, 3), dtype=np.uint8)
+    cam = Camera("rover", lambda: None, quality=False, start=False)
+    a = App(AppConfig(runs_dir=str(tmp_path)))
+    a.cam_model, a.cams = default_rover_model(1280, 720), {"rover": cam}
+    now = time.time()
+    for k in range(60):                                  # live: a little noise in each picture
+        cam._handle(Frame(img=img ^ rng.integers(0, 2, img.shape, dtype=np.uint8), t=now - 8 + k / 15, idx=k), now=now - 8 + k / 15)
+    for k in range(60, 121):                             # hangs for 4 s
+        cam._handle(Frame(img=img.copy(), t=now - 8 + k / 15, idx=k), now=now - 8 + k / 15)
+    r = a.act_target_click(0.5, 0.9)
+    assert not r["ok"] and "old" in r["msg"], r
+    assert not a.act_target_auto()["ok"] and a.target is None
+    cam._handle(Frame(img=img[::-1].copy(), t=now, idx=200), now=now)      # it lives again
+    assert a.act_target_click(0.5, 0.9)["ok"]

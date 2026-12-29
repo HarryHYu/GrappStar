@@ -653,9 +653,10 @@ class App:
         return {"ok": True, "msg": "recording stopped", "files": [p for p in paths if p]}
 
     def _old_picture(self, cam: str) -> str:
-        """The page keeps the last picture of a camera that died. It says nothing about where things are now."""
+        """The page keeps the last picture of a camera that died, and a hanging camera can go on sending the same picture
+        (age_s counts from the last picture that was new). It says nothing about where things are now."""
         st = self.cams[cam].status() if cam in self.cams and hasattr(self.cams[cam], "status") else {}
-        if st.get("connected") is False and st.get("age_s") is not None:
+        if st.get("age_s") is not None and (st.get("connected") is False or st["age_s"] > 3.0):
             return f"the {cam} picture is old ({st['age_s']:.0f} s): check the camera cable"
         return ""
 

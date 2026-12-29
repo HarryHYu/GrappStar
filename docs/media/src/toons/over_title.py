@@ -27,7 +27,7 @@ def bu4_title(t, im, m):
     if not k_: return im
     f = font(SMALL * H); mask = Image.new("L", im.size, 0); d = ImageDraw.Draw(mask); T = DN.LAND + t; glow = [Image.new("L", im.size, 0), Image.new("L", im.size, 0)]
     for k in k_:
-        w = WORDS[k][1:]; x = COL_X * W + (0.30 + AFTER[WORDS[k][0]] / 2) * 0.84 * CAP * H + 0.016 * H; y = (COL_Y + ROW * k + CAP) * H; sw = DN.swing(round(T, 5), DN.LAND + lands(k), k); x += 0.0075 * H * max(sw, -0.4) + 0.0012 * H * DN.tremble(T, k)[0]; y += 0.0012 * H * DN.tremble(T, k)[1]; u = out((t - lands(k) + 0.025) / 0.065); n = d.textlength(w, font=f)
+        w = WORDS[k][1:]; x = COL_X * W + (0.30 + AFTER[WORDS[k][0]] / 2) * 0.84 * CAP * H + 0.016 * H; y = (COL_Y + ROW * k + CAP) * H; sw = DN.swing(round(T, 5), DN.LAND + lands(k), k); x += 0.0110 * H * max(sw, -0.4) + 0.0012 * H * DN.tremble(T, k)[0]; y += 0.0012 * H * DN.tremble(T, k)[1]; u = out((t - lands(k) + 0.025) / 0.065); n = d.textlength(w, font=f)
         one = Image.new("L", im.size, 0); ImageDraw.Draw(one).text((x, y), w, font=f, fill=255, anchor="ls"); cut = Image.new("L", im.size, 0); ImageDraw.Draw(cut).rectangle((x - 0.004 * H, 0, x + (n + 0.02 * H) * u, H), fill=255); one = Image.composite(one, Image.new("L", im.size, 0), cut); mask.paste(255, (0, 0), one); glow[k % 2].paste(255, (0, 0), one)
     im = im.copy()
     big = lambda q: ImageChops.add(q.filter(ImageFilter.GaussianBlur(0.010 * H)), q.filter(ImageFilter.GaussianBlur(0.030 * H)))

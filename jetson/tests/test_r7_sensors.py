@@ -41,3 +41,22 @@ def test_no_go_from_the_picture_on_the_rail():
     t_fire = cut[-1].t + 0.05
     res = run_post_flight(cut, None, None, t_fire=t_fire, do_mosaic=False, aim_pitch_deg=34.0)
     assert res["terrain"]["verdict"] == "UNSURE", (res["terrain"]["verdict"], res["terrain"]["cls"], res["terrain"]["score"])
+
+
+# ---------------------------------------------------------------- the attitude in the flight log stands still
+
+@pytest.mark.parametrize("quat", ["last", "start", "zero"])
+def test_stuck_attitude_does_not_bend_the_range(quat):
+    """The rotation report of the BNO085 stops while the accelerometer goes on: every row holds the same attitude (or the
+    start value 1, 0, 0, 0). The nose then seems never to go down and the range came out half as long again."""
+    from grappstar.vision.flight import analyze_flight
+    from grappstar.ballistics import Ballistics
+    frames, truth = _flight()
+    fl = truth["flightlog"]
+    q = {"last": fl["samples"][0][1:5], "start": [1, 0, 0, 0], "zero": [0, 0, 0, 0]}[quat]
+    bad = dict(fl, samples=[[r[0]] + list(q) + list(r[5:]) for r in fl["samples"]])
+    kw = dict(clock_offset_s=truth["clock_offset_s"], ballistics=Ballistics.load(), aim_pitch_deg=34.0)
+    good, res = analyze_flight(frames, fl, **kw), analyze_flight(frames, bad, **kw)
+    assert res.range_m == pytest.approx(good.range_m, rel=0.12), (res.range_m, res.launch_pitch_deg, res.v0)
+    assert res.launch_pitch_deg == pytest.approx(34.0, abs=1.0), (res.range_m, res.launch_pitch_deg, res.v0)
+    assert res.v0 == pytest.approx(good.v0, rel=0.12)

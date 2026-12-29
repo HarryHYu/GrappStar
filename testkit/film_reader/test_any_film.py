@@ -1,6 +1,7 @@
 """python -m unittest test_any_film      (about a minute; needs ffmpeg for the drawn films)"""
 import os, shutil, tempfile, unittest
-import cv2
+try: import cv2
+except ImportError: raise unittest.SkipTest("can not run here: needs OpenCV (pip install opencv-python-headless)")
 import numpy as np
 import digits as D
 import made_any_films as M

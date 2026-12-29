@@ -6,7 +6,7 @@ plan_dart says what clicks in when, and the way of the last centimetres (from th
 import math, json, os, sys
 from anim import *
 from film import shot
-import film, beat, timeline as TL, scenes as Q, worlds as W, shots as SH, films as FI, gs_models as D, gs_mats as G, build_plan as BP, outside2 as O2
+import party as PT, dance as DN, film, beat, timeline as TL, scenes as Q, worlds as W, shots as SH, films as FI, gs_models as D, gs_mats as G, build_plan as BP, outside2 as O2
 at = beat.at; B1, B2 = 0.0, TL.SEC["bu1c_dart"]; B3 = B2 + TL.SEC["bu2c_launcher"]; END = B3 + TL.SEC["bu3c_drop"]; V3 = lambda *a: np.array(a, float)
 BIG = TL.BIG; SZ = 1 / BIG; PIV = V3(W.ROVER[0] + O2.FRONT / 1000, 0.0, W.ROVER[1] + O2.LIFT / 1000)      # front edge of the deck, middle, top of the deck (m, among ground and rover)
 DROP = 0.0; LAND = at(beat.LAND)                                       # the first hit of the song: the frame is home; its second one: the launcher hits the rover
@@ -158,7 +158,7 @@ def camera_at(t):
     """place, target, lens, f-number, sharp at. The keys go round a target, so that the camera goes round the machine and not through it"""
     global _cam
     if _cam is None: _cam = path(keys())
-    v = _cam(t); c, az, el, d, lens, f = v[:3], math.radians(v[3]), math.radians(v[4]), v[5], v[6], v[7]; p = c + d * V3(math.cos(az) * math.cos(el), math.sin(az) * math.cos(el), math.sin(el)); a = np.r_[p, c, lens, f, c]; a[2] += quake(t, LAND, 0.004, 0.45)[2]; return a
+    v = _cam(t); c, az, el, d, lens, f = v[:3], math.radians(v[3]), math.radians(v[4]), v[5], v[6], v[7]; p = c + d * V3(math.cos(az) * math.cos(el), math.sin(az) * math.cos(el), math.sin(el)); return np.r_[p, c, lens, f, c]                     # it never shakes: only the machine does (dance.py)
 
 
 # ------------------------------------------------------------------ the world, once for each shot
@@ -225,6 +225,11 @@ def take(t0, S=None):
     finer(DO + LO, [bpy.data.objects["moon"], rv.body])
     dim = darker([bpy.data.objects["moon"], *new, bpy.data.objects["rocks"], *bpy.data.objects["rocks"].children_recursive, *[o for o in bpy.data.objects if o.name.startswith("rk")], rv.body, *[o for o, _ in rv.wheels]])
     c_ = bpy.context.scene.cycles; c_.denoising_prefilter = "FAST"; c_.denoising_quality = "BALANCED"; c_.adaptive_min_samples = 4; c_.adaptive_threshold = 0.1          # half the time in full HD, no difference to be seen
+    # ---- what dances with the song (party.py)
+    def half(q): b = [np.array([o.matrix_world @ Vector(c) for c in o.bound_box]) for o, *_ in q.items]; b = np.vstack(b); return float((b.max(0) - b.min(0)).max()) * BIG / 2
+    bpy.context.view_layer.update(); PT.ways(PD, 0.26, half); PT.ways(PL, 1.3, half); wheel = {o.name: (centre(o, P @ b), max(o.dimensions[0], o.dimensions[2]) / 2) for q in PL for o, b, P, *_ in q.items if o.name in PT.GEARS}
+    ground = [o for o in [bpy.data.objects["moon"], *new, *bpy.data.objects["rocks"].children_recursive, *[o for o in bpy.data.objects if o.name.startswith("rk")], rv.body, *[o for o, _ in rv.wheels]] if o.type == "MESH"]; lamps = PT.Lamps(DO + LO, ground, size); sparks = PT.Sparks(size); waves = PT.Wave("wave", PT.BLUE, size)
+    motes = [PT.Motes("mote_d", C1, V3(0.150, 0.120, 0.085), 0.222, 260, DROP - 2.6, at(23.9), size, 5), PT.Motes("mote_l", P_(-20, 20, -10), V3(0.70, 0.60, 0.36), 1.17, 420, at(23.9), at(46.6), size, 6)]
     # ---- dust: a ring round the rover, and a spurt under each wheel
     grit = film_base.dust(fl, HIT)
     wh0 = [(o, Vector(c) / 1000, o.matrix_basis.copy()) for o, c in rv.wheels]; root0 = rv.root.matrix_basis.copy(); boss = bpy.data.objects.new("carrier", None); link(boss)
@@ -235,26 +240,30 @@ def take(t0, S=None):
     def machine_at(t): return SIZE.inverted() @ shake(t) @ SIZE @ Matrix.Translation((0, 0, height(t)))
     def rover_at(t): return shake(t) @ root0
     hover = lambda t: 0.004 * math.sin(t * 1.1) * soft((FALL - 0.6 - t) / 1.0)
+    def at_eye(t, p, k): return (Vector(camera_at(t)[:3]) - p) * (k * DN.leap(t))             # on every hit it jumps at the eye: a part of the way, so that it looks 5 per cent bigger for a moment
     def L_at(t):
         k = kick(PL, t, 3.2); a = t - DART_IN
         if 0 < a < 0.6: k = k + V3(-0.83, 0, -0.56) * 4.5 * math.exp(-a / 0.085) * math.sin(a * 6.283 / 0.30)
-        return machine_at(t) @ Matrix.Translation(Vector(OFF / 1000) + Vector((0, 0, hover(t))) + Vector(k) / 1000)
+        x = Matrix.Translation(Vector(OFF / 1000) + Vector((0, 0, hover(t))) + Vector(k) / 1000)
+        if B2 - 0.5 < t < FALL: g = min((FALL - t) / 0.25, 1.0); u, n = PT.nod(t, g * min(PT.wide(camera_at(t)), 1.3), 0.0120, 1.0 * g); c = Vector((-0.04, 0.02, 0.0)); x = Matrix.Translation(at_eye(t, Vector(OFF / 1000), 0.045 * min((FALL - t) / 0.25, 1.0))) @ x @ Matrix.Translation(u + c) @ n @ Matrix.Translation(-c)      # while it hangs in the air every beat makes it nod
+        return machine_at(t) @ x
     def D_at(t):
         if t >= DART_IN: return L_at(t) @ Matrix.Translation(-Vector(OFF / 1000)) @ down
-        M_ = dart_pose(t, seat); return M_ @ Matrix.Translation(Vector(kick(PD, t, 1.5)) / 1000)
+        M_ = dart_pose(t, seat); u, n = PT.nod(t, min(PT.wide(camera_at(t)), 0.26)); return Matrix.Translation(u + at_eye(t, M_ @ MID, 0.055)) @ M_ @ Matrix.Translation(MID + Vector(kick(PD, t, 1.5)) / 1000) @ n @ Matrix.Translation(-MID)
     def fr(i):
         t = t0 + i / FPS; h = 0.25 / FPS
         # joints first (they set the groups back), then the parts
-        u = (t - beat.at(20.6)) / 1.5; dig = 1080 * soft(u) if 0 < u < 1 else 0.0; d.pose(leg=0, augL=-dig, augR=dig); place(d.root, i, t, D_at); place(L.root, i, t, L_at)
+        wd = PT.wide(camera_at(t)); dig = DN.whirl(t, beat.at(20)); d.pose(leg=0, augL=-dig, augR=dig); place(d.root, i, t, D_at); place(L.root, i, t, L_at)
         for q in IT:
-            on, o, a = q.off(t); mv = t < q.click + h or (q.ride and t < IN + 0.1); B_ = t < DOWN + h and any(b for *_, b in q.items)
+            on, o, a = q.off(t); mv = t < DN.QUIET + 0.1 or t < q.click + h or (q.ride and t < IN + 0.1); B_ = t < DOWN + h and any(b for *_, b in q.items)
             for ob_, base, P, Pi, body in q.items:
                 ob_.hide_render = not on
                 if not on: continue
                 def at(s, base=base, P=P, Pi=Pi, body=body):
-                    _, o, a = q.off(s if q.cloud and s < q.cloud.end else max(s, q.click - q.dur)); X = Matrix.Translation(Vector(o) / 1000 + q.c) @ Matrix.Rotation(math.radians(q.spin[1]) * a, 4, Vector(q.spin[0]).normalized()) @ Matrix.Translation(-q.c)
+                    _, o, a = q.off(s if q.cloud and s < q.cloud.end else max(s, q.click - q.dur)); jo, jr = PT.part(q, s, wd); X = Matrix.Translation(Vector(o) / 1000 + q.c + jo) @ (jr or Matrix()) @ Matrix.Rotation(math.radians(q.spin[1]) * a, 4, Vector(q.spin[0]).normalized()) @ Matrix.Translation(-q.c)
                     if q.turns:
                         r = q.turns * 360 * (np.linalg.norm(o) / 60 if np.linalg.norm(o) < 60 else 1.0); c = (P @ base).to_translation() if not ob_.data else q.oc.setdefault(ob_.name, centre(ob_, P @ base)); X = X @ Matrix.Translation(c) @ Matrix.Rotation(math.radians(r), 4, Vector(q.dir)) @ Matrix.Translation(-c)
+                    if ob_.name in wheel: g_ = PT.gear(ob_.name, s, q.click, wheel[ob_.name][1], wd); c = wheel[ob_.name][0]; X = X @ Matrix.Translation(c) @ (g_ or Matrix()) @ Matrix.Translation(-c)
                     if body:
                         bo, n = body_off(s)
                         if n or bo.any(): c = Vector((-0.037, 0, -0.165)); X = Matrix.Translation(Vector(bo) / 1000 + c) @ Matrix.Rotation(math.radians(n), 4, (0, -1, 0)) @ Matrix.Translation(-c) @ X
@@ -278,9 +287,14 @@ def take(t0, S=None):
         if w > 0: A_, B_ = eye(t - h * w), eye(t + h * w); move(cam, i, A_, B_, eye(t))
         else: eye(t)
         # light: the Moon goes dark slowly, the parts stay in the sun; before the drop the light comes back
-        k = 1 - 0.40 * soft((t + 1.0) / 2.2) * (1 - soft((t - beat.at(45.5)) / 2.0)); dim(k)
+        k = 1 - 0.40 * soft((t + 1.0) / 2.2) * (1 - soft((t - beat.at(45.5)) / 2.0)); dim(k * (0.86 + 0.40 * DN.loud(t)) if 0 <= t < FALL else k)
         dart_looks(t, ob, rest, glass)
         e = soft((t + 0.9) / 2.0) * (1 - soft((t - B2 - 0.2) / 2.0)); c = D_at(t) @ Vector((0.08, 0, 0)); rim.location = c + Vector((-0.10, 0.42, 0.34)); E.look_at(rim, c); rim.data.energy = 15.0 * SZ ** 2 * e + 1e-4; key.location = c + Vector((-0.34, -0.50, 0.44)); E.look_at(key, c); key.data.energy = 5.5 * SZ ** 2 * e + 1e-4; e = soft((t - B2 + 0.5) / 2.0) * (1 - soft((t - beat.at(49)) / 1.6)); c = Vector((-0.66, 0, 0.62)); rim2.location = c + Vector((-0.35, 0.9, 0.75)); E.look_at(rim2, c); rim2.data.energy = 26.0 * SZ ** 2 * e + 1e-4
+        g_ = 0.75 + 1.1 * DN.loud(t) if t >= 0 else 1.0; rim.data.energy *= g_; rim2.data.energy *= g_; key.data.energy *= 0.92 + 0.22 * DN.loud(t) if t >= 0 else 1.0
+        eye_ = camera_at(t); lamps.set(t, eye_, world, 1 - soft((t - beat.at(49.5)) / 0.8)); [m_.set(t) for m_ in motes]
+        sparks.set(t, [(q.click, 1.0 if q.big else 0.45, n) for n, q in enumerate(IT + MORE_) if abs(2 * q.click / beat.BEAT - round(2 * q.click / beat.BEAT)) < 0.05 and (q.big or abs(q.click / beat.BEAT - round(q.click / beat.BEAT)) < 0.02) and q.click < LAND], where, eye_[:3], min(wd, 1.2)); st = DN.sting(t)
+        if st: n, a, w = st[0]; hot = n < 24; c = camera_at(t - a)[3:6] if hot else P_(-66, 55, -170) if n < 36 or n > 43 else P_(-40, 10, -168); u = 1 - (1 - a / 0.55) ** 2.2; r_ = (0.20 + 0.75 * u) * (wd if hot else min(wd, 1.3)); waves.set(c, r_, 0.10 * (wd if hot else min(wd, 1.3)), 2.6 * w * (1 - a / 0.55) ** 1.8)
+        else: waves.set((0, 0, 0), 1, 1, 0)
         if hasattr(S, "aura"): S.aura(t, dim, ob, rim, key)                           # film_rise.py: dark before the first click, only edges of light
         fr.glint = None; best = 0.0
         for q in IT + MORE_:
@@ -292,6 +306,7 @@ def take(t0, S=None):
     Dart_ = Part("dart", [], DART_IN, [(1, 0, 0)], big=True); Dart_.items, Dart_.c = [], Vector((0.02, 0, 0.0)); MORE_ = [Dart_] + more_clicks()
     for q, c in zip(MORE_[1:], ((110, 0, 70), (150, 0, 12))): q.items, q.c = [], Vector(c) / 1000
     for q in IT: q.oc, q.done = {}, {}
+    def where(n, s): q = (IT + MORE_)[n]; return L_at(s) @ q.c if q in PL else D_at(s) @ (q.c + (Vector(RIDE[q.ride](s)) / 1000 if q.ride else Vector()))      # where click number n happens
     rides = {i: q.ride for q in PD for i in q.ids}
     def marks(i):
         """for every label that is to be seen: the middle of its part and its four outermost points in the picture; the same for the whole dart and the whole machine"""

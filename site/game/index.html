@@ -19,6 +19,7 @@ button.go{background:var(--o);border-color:var(--o);color:#1b0d06}
 button:focus-visible{outline:3px solid var(--bone);outline-offset:2px}
 #hint{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(30px + env(safe-area-inset-bottom));width:min(94vw,520px);text-align:center;background:#000a;border-radius:12px;padding:9px 12px;pointer-events:none}
 #hint:empty{display:none}
+@media (orientation:portrait){#hint{bottom:auto;top:max(190px,24vh);font-size:17px}}
 #note{position:fixed;left:0;right:0;bottom:calc(5px + env(safe-area-inset-bottom));text-align:center;font-size:11px;font-weight:500;color:var(--dim);pointer-events:none;text-shadow:0 1px 2px #000}
 .screen{position:fixed;inset:0;display:flex;align-items:safe center;justify-content:center;background:#0d0b0ce8;overflow:auto;touch-action:pan-y;padding:16px}
 .screen[hidden],.hud[hidden]{display:none}
@@ -49,6 +50,8 @@ h3{font-size:14px;text-transform:uppercase;color:var(--o);letter-spacing:.05em}
 #acts button{touch-action:none;font-size:14px;padding:6px 10px;min-height:40px}#acts button.on{background:var(--o);border-color:var(--o);color:#1b0d06}
 textarea{width:100%;margin-top:10px;background:#1a1410;color:var(--bone);border:2px solid #4a3a30;border-radius:10px;padding:8px;font:500 14px/1.4 system-ui,sans-serif;resize:none}
 body:has(.screen:not([hidden])) #note{display:none}
+#heads button.look{animation:look .7s ease-in-out infinite alternate}
+@keyframes look{from{box-shadow:0 0 0 0 #ffd23f}to{box-shadow:0 0 0 7px #ffd23f66;border-color:#ffd23f}}
 @media (max-height:500px){
   #hint{font-size:13px;padding:5px 10px;bottom:calc(22px + env(safe-area-inset-bottom));width:min(70vw,520px)}
   h1{font-size:30px}h3{font-size:12px}#grid2{grid-template-columns:repeat(6,1fr)}#grid2 button{min-height:40px}#acts{bottom:calc(58px + env(safe-area-inset-bottom))}.grid{grid-template-columns:repeat(10,1fr);gap:4px;margin:8px 0}.card{width:min(100%,560px)}p{margin:4px 0}.row{margin-top:8px}.stars{font-size:40px}
@@ -202,7 +205,7 @@ function start(i, date) {
   G = { i, L, head, shake: 0, landed: 0, state: "aim", rx: 0, sink: 0, t: 0, throws: 0, hitSomeone: false, depth: 0, taps: 0, T: 0, strain: 0, holding: false, drag: null, dart: null, trail: [], pulses: L.pulses, waves: [], bits: [], say: null, pulled: 0, msg: "", wait: 0, wheel: 0, idle: 0, orbit: 0,
     who: L.who.map(([kind, a, b, v], j) => ({ kind, a, b, v, x: (a + b) / 2, dir: j % 2 ? -1 : 1, jump: 0, curse: 0 })) };
   $("menu").hidden = $("result").hidden = true; $("hud").hidden = false;
-  $("title").textContent = i < 0 ? `Daily ${L.no + 1}: ${L.name}` : i >= 100 ? `Real ${i - 99}. ${L.name}` : `${i + 1}. ${L.name}  ·  ${L.springs} springs`;
+  $("title").textContent = i < 0 ? `Daily ${L.no + 1}: ${L.name}` : i >= 100 ? `Real ${i - 99}. ${L.name}` : `${i + 1}. ${L.name}`;
   Object.assign(G, { sink: L.sink || 0, maxSink: 0, fails: 0, rev: false, reversed: false, dir: 1, tilt: 0, phase: 0, big: null, high: L.lesson === "rope" || L.lesson === "all" ? true : undefined });
   if (L.preset) place0();
   hint(L.tip); heads(); acts(); camTo(true);
@@ -265,7 +268,8 @@ function pulsing(dt) {                                     // the winch pulls in
 }
 function tipped() { G.fails++; G.holding = false; G.T = 0; hum(0); SFX.tip(); G.shake = .4; shout("TIPPED OVER"); G.state = "tipped"; G.wait = 1.2; }
 function hint(t) { if (G && G.L.lesson && t && t !== G.L.tip) return; $("hint").textContent = t; }
-function heads() { const on = !!(G && G.L.heads && !G.L.lesson && G.state === "aim"); if ($("heads").hidden === on) $("heads").hidden = !on; if (G) { $("hDrill").classList.toggle("on", G.head === "drill"); $("hBlade").classList.toggle("on", G.head === "blade"); } }
+function heads() { const on = !!(G && G.L.heads && !G.L.lesson && G.state === "aim"); if ($("heads").hidden === on) $("heads").hidden = !on; if (G) { $("hDrill").classList.toggle("on", G.head === "drill"); $("hBlade").classList.toggle("on", G.head === "blade"); $("hBlade").classList.toggle("look", needBlade()); } }
+const needBlade = () => !!(G && G.L.heads && !G.L.lesson && G.head === "drill" && G.L.soft.every(s => s[3] === "sand"));
 function pick(h) { if (!G || G.state !== "aim") return; G.head = h; heads(); SFX.tick(); hint(h === "drill" ? "Drill head: holds in firm soil, hardly in loose sand." : "Blade head: drag it in gently. Holds in sand, skates on firm ground."); }
 function sparks(x, y, n) { const k = place().k; for (let i = 0; i < n; i++) { const a = .2 + Math.random() * 2.7, v = (1 + Math.random() * 2.2) * k; G.bits.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, t: .15 + Math.random() * .25, col: Math.random() < .5 ? "#fff1c4" : "#ffab3d", r: .012 * k, spark: 1 }); } }
 function bubble(x, y, text, sec = 1.8) { G.say = { x, y, text, t: sec }; }
@@ -293,8 +297,11 @@ function pulse() {
 }
 function miss(text, sound) {
   if (sound) sound();
-  G.state = "miss"; G.wait = 1.5; hint(text);
-  if (G.L.lesson) { G.fails++; shout(/stone/i.test(text) ? "A STONE" : /spin/.test(text) ? "SPINS, NO HOLD" : /skates/.test(text) ? "IT SLIDES HOME" : /ripped/.test(text) ? "RIPPED OUT" : /close/.test(text) ? "TOO CLOSE" : "AGAIN"); }
+  G.state = "miss"; G.wait = 1.6; hint(text);
+  if (G.L.lesson) G.fails++;
+  const stone = /stone/i.test(text), spin = /spin/.test(text), k = place().k;
+  shout(/Ouch/.test(text) ? "OUCH!" : stone ? "CLONK!" : spin ? "SAND SHOWER!" : /skates/.test(text) ? "SURFING HOME!" : /ripped/.test(text) ? "YOINK!" : /close/.test(text) ? "BONK!" : /Hard/.test(text) ? "BOING!" : "BYE BYE!");
+  if (G.dart) G.bounce = { vx: spin ? 0 : (stone ? -2.4 : -1.1) * k, vy: (spin ? .6 : stone ? 3 : 2.2) * k, spin: spin ? 38 : 13, sand: spin };
 }
 function fly(dt) {
   const d = G.dart, P = place(), k = P.k, o = origin(), ts = dt * P.speed;
@@ -326,7 +333,7 @@ function touch() {
   G.grip = patch[2]; G.patch = patch; G.depth = 0; G.taps = 0; G.beat = 0; G.flash = null;
   if (G.head !== "drill") { G.state = "set"; G.T = 0; G.skate = 0; G.firm = G.L.lesson ? G.head === "ride" : !sand; hint("Hold gently to drag the blade in. Let go before the red."); return; }
   if (sand) return miss("The drills spin in loose sand and hold nothing. Try the BLADE head.", SFX.slip);
-  G.state = "drill"; hint("Tap when the closing ring meets the orange ring.");
+  G.state = "drill"; hint("Tap when the ring says NOW!");
 }
 function toWinch() {
   G.state = G.L.pulse ? "pulse" : "winch"; G.phase = .7; G.T = 0; G.strain = 0; G.idle = 0; G.holding = false;
@@ -351,10 +358,10 @@ function drillTap() {
   if (G.state !== "drill" || G.beat < .25) return;
   const p = beatPhase(), off = Math.min(Math.abs(p - .8), 1) * G.L.beat;      // seconds away from the good moment
   G.taps++;
-  let gain, word;
-  if (off < .085) { gain = .24; word = "Perfect"; SFX.good(); tone(880, .15, "triangle", .15); }
-  else if (off < .2) { gain = .18; word = "Good"; SFX.good(); }
-  else { gain = .09; word = "Slipped"; SFX.slip(); }
+  let gain, word; const kind = G.L.easy || G.L.lesson;
+  if (off < .085) { gain = kind ? .36 : .24; word = "Perfect!"; SFX.good(); tone(880, .15, "triangle", .15); }
+  else if (off < .2) { gain = kind ? .3 : .18; word = "Good!"; SFX.good(); }
+  else { gain = kind ? .18 : .09; word = p < .8 && p > .3 ? "Too early" : "Too late"; SFX.slip(); }
   G.depth = Math.min(1, G.depth + gain); G.flash = { text: word, t: .6 };
   const d = G.dart; crumbs(d.x, d.y, 12, rgb(place().soft, 1.5), 1.8); sparks(d.x, land(d.x) + .03, gain > .2 ? 26 : gain > .1 ? 14 : 4); G.shake = gain > .2 ? .24 : .14;
   if (G.depth >= 1 || G.taps >= 8) toWinch();
@@ -381,7 +388,7 @@ function winch(dt) {
     return miss("It ripped out! Pull more gently. Throw again.");
   }
   if (G.shown >= need) {
-    const v = (.24 + (G.shown - need) * .55) * (.5 + L.goal * .22);
+    const v = (.24 + (G.shown - need) * .55) * (.5 + L.goal * .22) * (L.easy && !L.lesson ? 1.9 : 1);
     G.pulled += v * dt; G.rx += v * dt * .55 * Math.min(1, (G.dart.x - G.rx - 1.1 * k * M) > 0 ? 1 : 0); G.sink = Math.max(0, G.sink - dt * .25); G.wheel += dt * 9; G.idle = 0;
     if (Math.random() < dt * 20) crumbs(G.rx - .5 * k, .05 * k, 2, rgb(place().ground, 1.2), 1.6);
   } else {
@@ -389,7 +396,7 @@ function winch(dt) {
     if (G.idle > 1.6 && G.shown < need * .75) { G.sink = Math.min(1, G.sink + dt * L.dig); G.wheel += dt * 16; if (Math.random() < dt * 16) crumbs(G.rx - .5 * k, .05 * k, 2, rgb(place().ground, 1.2), 2.2); }
   }
   hum(G.holding ? .25 + G.T * .75 : 0);
-  if (G.sink >= 1) { hum(0); SFX.sink(); return finish(false); }
+  if (G.sink >= 1) { hum(0); SFX.sink(); shout("GLUG!"); return finish(false); }
   if (G.pulled >= L.goal) { hum(0); return finish(true); }
 }
 
@@ -480,7 +487,13 @@ function step(dt) {
   if (G.L.lesson) { acts(); if (G.rev && G.state === "aim") reverse(dt); else if (G.state === "aim") hum(0); }
   if (G.flash && (G.flash.t -= dt) <= 0) G.flash = null;
   if (G.state === "fly") fly(dt);
-  else if (G.state === "miss") { if ((G.wait -= dt) <= 0) { G.state = "aim"; G.dart = null; G.trail = []; if (G.L.preset) place0(); hint("Swipe to throw again."); } }
+  else if (G.state === "miss") {
+    const d = G.dart, j = G.bounce;
+    if (d && j) {
+      j.vy -= place().g * dt; d.x += j.vx * dt; d.y += j.vy * dt; d.ang += j.spin * dt;
+      const floor = land(d.x) + .07 * place().k; if (d.y < floor) { d.y = floor; j.vy = Math.abs(j.vy) > .6 ? -j.vy * .5 : 0; j.vx *= .65; j.spin *= j.sand ? .97 : .55; }
+      if (j.sand && Math.random() < dt * 40) crumbs(d.x, land(d.x) + .05, 5, "#f0d898", 3.4);
+    } if ((G.wait -= dt) <= 0) { G.state = "aim"; G.dart = null; G.trail = []; G.bounce = null; if (G.L.preset) place0(); hint(needBlade() ? "Sand! Tap the blinking Blade head." : "Swipe to throw again."); } }
   else if (G.state === "pulse") pulsing(dt);
   else if (G.state === "tipped") { if ((G.wait -= dt) <= 0) { G.tilt = 0; G.T = 0; if (G.L.preset) place0(); else G.state = G.L.pulse ? "pulse" : "winch"; } }
   else if (G.state === "drill") { const before = G.beat % G.L.beat; G.beat += dt; const after = G.beat % G.L.beat, at = .8 * G.L.beat; if (before < at && after >= at) tone(220, .06, "sine", .12); }
@@ -667,6 +680,12 @@ function preview() {
 function meter() {
   if (G.state === "pulse") return pulseMeter();
   if (G.state !== "winch" && G.state !== "set") return;
+  if (G.state === "winch" && G.L.easy && !G.L.lesson) {
+    const w = Math.min(W * .7, 320), x = (W - w) / 2, y = H < 500 ? 70 : 104;
+    cx.fillStyle = G.holding ? "#2f8f45" : OR; cx.fillRect(x, y, w, 46); cx.fillStyle = "#fff"; cx.font = "900 26px system-ui,sans-serif"; cx.textAlign = "center"; cx.fillText(G.holding ? "PULLING!" : "HOLD DOWN!", W / 2, y + 32);
+    cx.fillStyle = "#3a2e28"; cx.fillRect(x, y + 50, w, 12); cx.fillStyle = "#7ee08a"; cx.fillRect(x, y + 50, w * clamp(G.pulled / G.L.goal, 0, 1), 12);
+    return;
+  }
   const set = G.state === "set", w = Math.min(W * .86, 420), x = (W - w) / 2, y = (H < 500 ? 80 : 92) + Math.max(0, (H - 700) * .06), px = v => x + clamp(v, 0, 1) * w;
   cx.fillStyle = "#000b"; cx.fillRect(x - 8, y - 22, w + 16, 80);
   cx.font = "700 13px system-ui,sans-serif"; cx.textAlign = "left"; cx.fillStyle = "#f7ead7"; cx.fillText(set ? "DIG IT IN" : "ROPE PULL", x, y - 7);
@@ -692,6 +711,7 @@ function drillRing() {
   const r = p <= .8 ? lerp(R * 2.1, R, p / .8) : lerp(R, R * .62, (p - .8) / .2);
   cx.lineWidth = 7; cx.strokeStyle = OR; cx.beginPath(); cx.arc(x, y, R, 0, 7); cx.stroke();
   cx.lineWidth = 4; cx.strokeStyle = Math.abs(p - .8) * G.L.beat < .2 ? "#fff" : "rgba(247,234,215,.55)"; cx.beginPath(); cx.arc(x, y, r, 0, 7); cx.stroke();
+  if (Math.abs(p - .8) * G.L.beat < .17) { cx.textAlign = "center"; cx.font = "900 26px system-ui,sans-serif"; cx.lineWidth = 5; cx.strokeStyle = "#0d0b0c"; cx.strokeText("NOW!", x, y - R - 12); cx.fillStyle = "#fff"; cx.fillText("NOW!", x, y - R - 12); }
   const by = y - R * 2.1 - 8; cx.fillStyle = "#000b"; cx.fillRect(x - 70, by - 22, 140, 30); cx.fillStyle = "#3a2e28"; cx.fillRect(x - 62, by - 2, 124, 6); cx.fillStyle = OR; cx.fillRect(x - 62, by - 2, 124 * G.depth, 6);
   cx.textAlign = "center"; cx.font = "700 13px system-ui,sans-serif"; cx.fillStyle = "#f7ead7"; cx.fillText(G.flash ? G.flash.text : "DRILLS", x, by - 8);
 }

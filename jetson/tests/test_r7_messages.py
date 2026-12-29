@@ -9,7 +9,7 @@ import pytest
 
 from grappstar.comms.dart import Dart, DartError, DartPoller
 from grappstar.comms.mock_dart import MockDart
-from grappstar.mission import MissionConfig
+from grappstar.mission import Mission, MissionConfig
 from mission_harness import Rig
 
 
@@ -50,6 +50,12 @@ class Line:
     def close(self):
         self.srv.shutdown()
         self.srv.server_close()
+
+
+class Quiet:
+    """A mission log that writes nothing."""
+    def __getattr__(self, name):
+        return lambda *a, **k: None
 
 
 @pytest.fixture
@@ -129,3 +135,22 @@ def test_a_restart_before_the_first_answer_of_the_wait_is_seen(md, up_s):
         md.gap_until = time.time() + 5.0
     with pytest.raises(DartError, match="restarted"):
         d.wait_phase("ANCHORED", 9.0, restart_fails=True)
+
+
+def test_a_restart_at_the_impact_that_nobody_heard_is_seen_before_the_anchor(make):
+    """The plug lets go at the impact and takes the dart's WiFi with it, until the time for the landing (10 s, here 2 s)
+    is over. The program must still fold the arms first (as after a restart it saw), else the anchor ends in "cannot say" and 5 N."""
+    r = make()
+    r.md.t_boot -= 60.0                      # on for a while: this pretend dart runs its clock 20 times too fast
+    r.m.cfg.land_timeout_s = 2.0
+
+    def land():
+        r.md.reboot("brownout")
+        r.md.gap_until = time.time() + 3.5
+        r.world.dart, r.world.loose_m = "free", r.loose_m
+    r._land = land
+    m = r.run(120)
+    assert m.state == "DONE", m.error
+    assert m.shot["landing_sources"] == ["operator"]
+    assert [p for _, p, _ in r.md.requests if p in ("/auto", "/release")] == ["/release", "/auto", "/release"]
+    assert not [t for t, _ in r.answers if "or pull gently" in t]

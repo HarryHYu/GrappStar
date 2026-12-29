@@ -1108,6 +1108,7 @@ class Mission:
                                      "manual dart keys, then Retry")
             self.shot["dart_phase_at_arm"] = s["phase"]
             self.shot["dart_t_ms_at_arm"] = s.get("t_ms")
+            self.shot["dart_restarts"] = getattr(self.dart, "restarts", 0)
             if not s.get("armed"):
                 raise StepFailed("dart did not arm")
         except DartRefused as e:
@@ -1444,10 +1445,14 @@ class Mission:
         self.shot["rope_asked"] = bool(self.cfg.drag_in)
         if self.cfg.drag_in:
             self.rope_clear(DRILLS_PULL)
-        rebooted = self.shot.pop("dart_rebooted", False)
+        s = self.dart.status()
+        # a restart takes the dart's WiFi with it, so wait_landing may have missed it: the count tells it too
+        n = getattr(self.dart, "restarts", 0)
+        rebooted = self.shot.pop("dart_rebooted", False) or n != self.shot.get("dart_restarts", n)
+        self.shot["dart_restarts"] = n
         if rebooted:
             self.dart.safe_stop()              # clears a reboot FAULT before /auto
-        s = self.dart.status()
+            s = self.dart.status()
         if s["phase"] == "FLIGHT":
             # /auto is refused in FLIGHT: the dart's own landing decision ends it (15 s timeout at worst)
             self.log.info("dart still in FLIGHT: waiting for its landing decision")

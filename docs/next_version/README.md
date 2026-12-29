@@ -11,6 +11,7 @@ States: *idea* = text and sums. *Drawn* = the shape exists. *Printable* = a prin
 | Question | The paper that counts | State | What the student does |
 |---|---|---|---|
 | Does today's drill pull itself in? | [BITE_TEST](drill_bite/BITE_TEST.md), sums in [DRILL_BITE](drill_bite/DRILL_BITE.md), **predictions to sign first: [EXPECT](drill_bite/expect/EXPECT.md)** | needs no print | **test, first of all** (folder `1_NOW_the_first_three_days`) |
+| Which print files can go on the printer as they are? | [PRINT_ALL](faster_print/print_all/PRINT_ALL.md): green, yellow, red for each, [tonight's three prints](faster_print/print_all/TONIGHT.html) | sliced with PrusaSlicer, nothing printed | open before a print; red: take the copy in `print_all/fixed` |
 | Which way of printing the one drill keeps its point whole? | [SLICES](drill_bite/print/SLICES.md), the check of two minutes: [PDF](drill_bite/print/PRINT_CHECK.pdf) | sliced, nothing printed | print `HAND_TEST_one_drill_PLA.3mf`, then look at it, before the drill test |
 | What does one drill hold where it stopped? | [PULL_IT_THERE](drill_bite/PULL_IT_THERE.md), the back side of the drill test | needs no print | **3 pulls, right after the drill test,** same garden visit |
 | The ground is dry and hard: does the test still count? | [DRY_GROUND](dry_ground/DRY_GROUND.md) | sums and published tables | water one spot two evenings before, then test. Dry ground alone never counts as a no |

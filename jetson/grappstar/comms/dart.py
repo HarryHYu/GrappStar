@@ -159,8 +159,10 @@ class Dart:
             if asked >= self._asked:        # a slow answer that comes in after a newer one is old: not kept
                 t_ms = s.get("t_ms")
                 if isinstance(t_ms, (int, float)) and self._last_tms is not None:
-                    # its clock went back, or it is more than 3 s behind ours (on again longer than it had been on before)
-                    if t_ms < self._last_tms - 500 or (asked - self._asked) * 1000.0 - (t_ms - self._last_tms) > 3000:
+                    # its clock went back, or it is more than 3 s behind ours (on again longer than it had been on before),
+                    # or it names another reason for its last start
+                    if (t_ms < self._last_tms - 500 or (asked - self._asked) * 1000.0 - (t_ms - self._last_tms) > 3000
+                            or (self.last or {}).get("reset") != s.get("reset")):
                         self.restarts += 1
                 self.last, self.last_t, self._took, self._asked = s, t1, took, asked
                 self._clock_sample(s.get("t_ms"), t1 - took, t1)

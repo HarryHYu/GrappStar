@@ -4,7 +4,7 @@ HERE = pathlib.Path(__file__).resolve().parent
 page = (HERE / "today.html").read_text(encoding="utf-8")
 links = sorted(set(re.findall(r'\["[^"]*"\s*,\s*"([^"]+\.(?:html|pdf|md|3mf))"\]', page)) | set(re.findall(r'href="([^"$#]+)"', page)))
 # files the page may link to although origin/dart-v1 does not have them yet: they go there together with today.html
-NEW = {"jetson_smart/TONIGHT.md", "testkit/hour/hour.html"}
+NEW = {"jetson_smart/TONIGHT.md", "testkit/check_me/check.html", "testkit/check_me/REPEAT.md"}
 bad = []
 for l in links:
     path = os.path.normpath(os.path.join("testkit", l))

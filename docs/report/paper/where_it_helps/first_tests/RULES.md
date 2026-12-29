@@ -33,3 +33,7 @@ A world = one draw of all numbers nobody knows, the same for all rovers in it: a
 Not with a scale and a toy car: alarm in time, stop depth, dead motors, slopes, blade that breaks in a throw. They are in the table, marked.
 
 **Kind to the measurements:** a fixed number is taken as exactly known, and a toy car is taken to behave like a rover of 5 to 10 kg. It does not have to.
+
+## Added after the first run of both sums
+
+One test on a scale gives more than one number. So a third sum, **C**, the same as B with 12,000 worlds for "nothing" and 5 x 1,500 for each line, with numbers held together (both at the same place of their span): pulls on the car forward and back = mixture + k; blade laid and dragged = sits + holds; tipping; line. And steps: first the pulls, then with each of the others. Differences under about 1 of 100 are chance.

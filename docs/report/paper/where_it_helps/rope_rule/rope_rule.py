@@ -1,5 +1,6 @@
 """How high may the rope leave the rover? The formula, the table, and checks against the big sum and against pull.py. CALCULATED, NOT TESTED.  python rope_rule.py -> rope_rule.txt"""
 import math, os, sys; HERE = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [HERE+"/../target", HERE+"/../../../../../jetson_smart"]; from target import *; from smart_rover.pull import Rover, tipping_pull
+HERE = os.path.dirname(os.path.abspath(__file__))
 cos, sin = lambda b: math.cos(math.radians(b)), lambda b: math.sin(math.radians(b))
 def height(a, z, x, b=0.): return 2/3*(a*cos(b)+z*sin(b))/(x*cos(b)+sin(b))
 def model(M): L = .3*(M/5)**(1/3); deck = L/2; return L, .06*(M/5)**.29, deck, (M*.35*L+deck+.05)/(M+1)          # wheelbase, wheel radius, deck, balance point with a 1 kg kit in the middle of the deck

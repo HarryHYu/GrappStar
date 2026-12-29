@@ -102,7 +102,7 @@ Parts help each other, so the lines do not add up. **Whole kits against "alarm a
 | **2. The alarm on the real rover:** 20 dig-ins, how often in time, and how deep it stands then | 40 to 52 | 24 to 34 |
 | **3. Does the blade sit, and what does it hold?** 20 times laid and dragged, on a scale | 40 to 49 | 22 to 32 |
 
-The first one also decides between the two sets, and it needs no launcher and no anchor. Three more things move the answer as much but are not for the sand box: how many slopes go uphill (36 to 53), how often motors are dead (37 to 52), and how often the arm's anchor was set in time (arm 35 to 46).
+**Of the first one, the pull BACK is the part that matters most:** it alone brings the two sets from 17 apart to 4 ([FIRST_TESTS](../first_tests/FIRST_TESTS.md)). The first one also decides between the two sets, and it needs no launcher and no anchor. Three more things move the answer as much but are not for the sand box: how many slopes go uphill (36 to 53), how often motors are dead (37 to 52), and how often the arm's anchor was set in time (arm 35 to 46).
 
 ## How sure is this?
 

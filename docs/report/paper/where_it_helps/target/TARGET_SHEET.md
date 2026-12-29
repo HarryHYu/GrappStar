@@ -22,8 +22,9 @@ What is counted: rovers in dry sand that need **more than reversing**. The alarm
 
 Middle values. Single anchors scatter by about 2.5 times up or down.
 
-- **Aim for: sits in 90 of 100, holds 50 N, line and blade do not fail.** That saves about 20 in every box up to a 1 kg kit.
+- **Aim for: sits in 90 of 100, holds about 55 N, line and blade do not fail more often than we guess.** That saves about 20 in every box up to a 1 kg kit. (50 N gives 19 to 27 by the second program; only the 10 kg rover in the grain simulation stays just under 20.)
 - **Save 30** needs an anchor that sits in 95 of 100 and holds about 70 to 110 N in our guesses. In the grain simulation it is only just reached by an anchor that always sits and is far stronger. Not a realistic goal.
+- "Sits 90" is a little kinder to the designer than it sounds: sand and place differ, so in the sum it is about 85 on average.
 - **If it sits in only 40 of 100:** save 10 needs 20 to 43 N, or 33 to 63 N.
 - The weight of the kit changes little here. That is too kind: a heavier rover digs in more often.
 
@@ -62,5 +63,9 @@ Some wheels stand and hold, the others move, then they change. It needs joints b
 | Alarm, inching, thrown anchor | 40 to 43 | 28 to 34 |
 
 Inching does not clearly win, but it is close, and both together are best. Whether it works on a 5 kg rover is not known.
+
+## Two programs
+
+A second program was written by another helper from the rules, without a look at `target.py`. It needs a little more: on average 0.6 N more for "save 10" and 2 N more (5 %) for "save 20", at most 5 N more in a single box. Its own chance error is about 6 %. Both share the same rules, so this checks the sum, not the guesses. Its table: `second_program.csv`.
 
 Files: `target.py`, all numbers in `target.txt` and `target.csv`. The rules of the sum: [../system/RULES.md](../system/RULES.md).

@@ -6,7 +6,7 @@
  "pull test and new tries": [12, 22, 40, 0, 1],
  "blade with a heavy nose, not the dart": [8, 14, 25, 250, 14],
  "rope 3 cm over the deck, not 55 cm up": [8, 13, 25, 30, 5],
- "rope 5 cm over the GROUND": [8, 13, 25, 40, 5],
+ "rope at a third of the wheelbase": [8, 13, 25, 40, 5],
  "launcher 0.85 kg, not 6 (weight only)": [60, 90, 150, -5400, 35],
  "winch 80 N, not 40": [4, 8, 20, 100, 6],
  "light launcher that cocks itself, with all": [86, 138, 235, 1100, 50],

@@ -17,7 +17,7 @@ if __name__ == "__main__":
             for lv in (1., 1e-9):
                 for two in (False, True):
                     w = rovers(n, 5, dict(P, slope=lv), (kg,), two); m = KIT[size][0]+(KIT[size][1]-KIT[size][0])*w["um"]; W = (kg+m)*G; c, s = np.cos(w["b"]), np.sin(w["b"]); S, D, T = ground(w, w["d"]); L = .3*(kg/5)**(1/3); hold = np.where(w["us"][:, 0] < .85, size*np.exp(.55*w["z1"]), .1*size)*(1-np.tan(w["b"])/np.tan(np.radians(35)))
-                    lev = (.15+.35*w["ux"])*L+.6*w["d"]*.06*(kg/5)**.29; tip = W*(.5*L*c+.35*L*s)/lev*2/3; F = np.where(m <= kg/3, np.minimum(np.minimum(hold, 1.25*size), tip), -1); A = W*(S*c+s); N = np.where(w["dead"], A, np.minimum(A, W*((D-T)*c+s))); own = ~w["dead"] & ((w["k"]*D-T)*c-s <= 0); row.append(round(100*float(((F >= N) & ~own).mean()), 1))
+                    sunk = w["d"]*.06*(kg/5)**.29; lev = np.maximum((.15+.35*w["ux"])*L-sunk, 0)+.6*sunk; tip = W*(.5*L*c+.35*L*s)/lev*2/3; F = np.where(m <= kg/3, np.minimum(np.minimum(hold, 1.25*size), tip), -1); A = W*(S*c+s); N = np.where(w["dead"], A, np.minimum(A, W*((D-T)*c+s))); own = ~w["dead"] & ((w["k"]*D-T)*c-s <= 0); row.append(round(100*float(((F >= N) & ~own).mean()), 1))
             R.append([int(kg), size]+row); o.append(f"{int(kg):4d} kg {size:5d} N   {row[0]:4.0f} | {row[1]:4.0f}      level {row[2]:4.0f} | {row[3]:4.0f}")
     write("map_two.csv", "kg,anchor_N,set1,set2,set1_level,set2_level", R); R = []
     for two in (False, True, "T1"):

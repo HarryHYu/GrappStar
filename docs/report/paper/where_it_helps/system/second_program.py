@@ -75,7 +75,8 @@ def play(c, name, mach, hard, o=BASE, talk=False):
     off = S*cb+sg*sb
     on = off if dead else min(off, (D-T)*cb+sb if side == F else c["k"]*D*cb-T*cb-sb)
     N, Noff = W*max(.1, on), W*max(.1, off)
-    lever = (.55 if rope == 55 else .15*(M/5)**(1/3)+rope/100)+.6*d*.06*(M/5)**.29
+    sink = d*.06*(M/5)**.29
+    lever = max((.55 if rope == 55 else .15*(M/5)**(1/3)+rope/100)-sink, 0)+.6*sink
     tip = W*(.5*L*cb+sg*.35*L*sb)/lever*2/3
     slope = 1-max(0, sg*math.tan(b))/T35
     test = min(1.5*N, winch, tip, Noff) if hard else 5*M

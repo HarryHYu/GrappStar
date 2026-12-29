@@ -4,7 +4,7 @@ from chain import *
 B = dict(M["light launcher, cocks itself"]); T0 = dict(M["today"]); HEAVY = (6.5, 6.5)
 # name: what changes in today's machine alone; what is taken out of the best machine
 PARTS = {"alarm": (dict(alarm=True), dict(alarm=False)), "back straight out": (dict(back=True), dict(back=False)), "alarm and back out": (dict(alarm=True, back=True), dict(alarm=False, back=False)), "wheels turn slowly in the pull": (dict(), dict(wheels=False)),
-         "pull test and new tries": (dict(test=True), dict(test=False)), "blade with a heavy nose, not the dart": (dict(way="B2", mass=HEAVY), dict(way="dart")), "rope 3 cm over the deck, not 55 cm up": (dict(rope=3), dict(rope=.55)), "rope 5 cm over the GROUND": (dict(rope=.05), dict(rope=.05)),
+         "pull test and new tries": (dict(test=True), dict(test=False)), "blade with a heavy nose, not the dart": (dict(way="B2", mass=HEAVY), dict(way="dart")), "rope 3 cm over the deck, not 55 cm up": (dict(rope=3), dict(rope=.55)), "rope at a third of the wheelbase": (dict(rope="third"), dict(rope="third")),
          "launcher 0.85 kg, not 6 (weight only)": (dict(mass=LIGHT), dict(mass=HEAVY)), "winch 80 N, not 40": (dict(winch=80.), dict(winch=40.))}
 LOWHIGH = {"alarm": (.35, .9, "how often the alarm comes in time"), "stop": ((.2, 1.), (0., .6), "how deep it is when it stops after the alarm"), "back": ((.7, 1.3), (.4, .9), "drag of the own track going back"), "hold": (.6, 1.5, "what the blade holds (30 or 75 N, not 50)"), "drag_turning": (1.5, 2/3, "drag of a dug in rover with turning wheels"), "push": (.5, 1.3, "own push of the wheels"),
            "tipping": (.5, 1., "how much of the tipping pull may be used"), "dead": (.3, .05, "motors dead"), "line": (.7, 1., "line runs free"), "whole": (.7, 1.1, "blade stays whole"), "again": (0., 1., "2nd and 3rd throw work"), "throw": (2.4, 4.6, "throw, 2.4 or 4.6 m"), "arm": (.6, 1., "arm works"), "there": (.35/.9, 1.1, "anchor was set before this place"), "down": (0., 1., "all uphill / all downhill"), "sits": (None, None, "how often one try sits: nose 0.35 to 0.80, arm 0.30 to 0.85")}
@@ -17,10 +17,10 @@ def one(two, n, hrs, o):
     for nm, (a, r) in [(k, v) for k, v in PARTS.items()]+[(k, (None, None)) for k in KITS]:
         if nm in KITS: x, y = None, good(g(M[KITS[nm]]))-none
         else:
-            x = good(g(dict(T0, **a)))-good(t); y = good(b)-good(g(dict(B, **r))); y = -y if nm.startswith("rope 5") else y
+            x = good(g(dict(T0, **a)))-good(t); y = good(b)-good(g(dict(B, **r))); y = -y if nm.startswith("rope at") else y
         l, m, h, gr, pr = hrs[nm]; e100 = 100*y/gr if gr > 0 else None; rows.append([1+two, nm, None if x is None else round(x, 1), round(y, 1), gr, None if e100 is None else round(e100, 1), m, round(y/m, 2), round(y/h, 2), round(y/l, 2)])
         o.append(f"{nm:64s}{'' if x is None else format(x, '.1f'):>12s}{y:12.1f}{('no weight' if gr == 0 else 'saves weight') if e100 is None else format(e100, '.1f'):>11s}{y/m:9.2f} ({y/h:.2f} to {y/l:.2f})")
-    lo = dict(B, rope=.05); o.append(f"rope 5 cm over the ground: light launcher {good(g(lo)):.1f}, arm {good(g(dict(A, rope=.05))):.1f}, person {good(g(dict(M['person lays it'], rope=.05))):.1f}. Today's launcher with alarm, back out, heavy nose, low rope, test: {good(g(dict(T0, way='B2', mass=HEAVY, alarm=True, back=True, rope=3, test=True))):.1f}")
+    lo = dict(B, rope="third"); o.append(f"rope at a third of the wheelbase: light launcher {good(g(lo)):.1f}, arm {good(g(dict(A, rope="third"))):.1f}, person {good(g(dict(M['person lays it'], rope="third"))):.1f}. Today's launcher with alarm, back out, heavy nose, low rope, test: {good(g(dict(T0, way='B2', mass=HEAVY, alarm=True, back=True, rope=3, test=True))):.1f}")
     for nm, m in (("light launcher", B), ("arm", A)):
         x = play(w, P, **dict(m, test=False)); y = play(w, P, **m); z = play(w, P, **dict(m, test="hard")); bad = lambda t: 100*(t["pull too weak"].mean()+t["anchor does not sit"].mean())/max(1e-9, t["pull too weak"].mean()+t["anchor does not sit"].mean()+t["anchor"].mean()); o.append(f"  {nm}: pulls that fail because the anchor gives way, of 100 pulls that neither tip nor break: no test {bad(x):.0f}, 5 N per kg {bad(y):.0f}, hard test {bad(z):.0f}")
     U = []; base = (good(b), good(g(A)))

@@ -40,7 +40,7 @@ def stuck(kg, ground, n, r, **o):
 def pull(w, size):
     """same rovers, one anchor: (rope only frees, rope and turning wheels free, limit N, need N of the best way)"""
     q, kg, b = w["q"], w["kg"], w["b"]; lo, hi = MUD.get(size, KIT[size]) if w["ground"] == "mud" else KIT[size]; m = lo+(hi-lo)*w["um"]; W = (kg+m)*w["g"]; L = .3*(kg/5)**(1/3); c, s = np.cos(b), np.sin(b)
-    p = q["sits"] or (.85 if w["ground"] == "dry sand" else .7); hold = np.where(w["usit"] < p, size*np.exp(q["spread"]*w["zh"]), .1*size)*(1-np.tan(b)/np.tan(np.radians(35))); h = (w["uh"]*L if q["rope"] is None else q["rope"])+.6*w["d"]*.06*(kg/5)**.29
+    p = q["sits"] or (.85 if w["ground"] == "dry sand" else .7); hold = np.where(w["usit"] < p, size*np.exp(q["spread"]*w["zh"]), .1*size)*(1-np.tan(b)/np.tan(np.radians(35))); sunk = w["d"]*.06*(kg/5)**.29; h = np.maximum((w["uh"]*L if q["rope"] is None else q["rope"])-sunk, 0)+.6*sunk
     tip = W*(.5*L*c+.35*L*s)/h*q["tipping"]; F = np.minimum(np.minimum(hold, 1.25*size), tip)
     F = np.where(m <= q["carry"]*kg, F, -1.); A = q["need"]*W*(w["S"]*c+s); B = np.where(w["dead"], A, np.minimum(A, q["need"]*W*(w["x"]*c+s))); w["parts"] = (hold, tip, m, W); return F >= A, F >= B, F, B
 

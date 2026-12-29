@@ -75,3 +75,7 @@ Of 100 stuck rovers: how many does the anchor free (rope and slowly turning whee
 | Hold uphill | the same as on the level | **x (1 - tan b / tan 35 deg)** | soil that already leans down holds less (G). Added by me because the one real machine, a 75 N set, brought its rover only from 15 to 17 degrees before the ground at the anchor gave way |
 
 Not in the sum: small anchors need 0.6 to 3 m of dragging until they hold (M). With 4 to 5 m of rope that is enough once, not twice. The wheels get one try backwards and the anchor one try forwards.
+
+## Corrected on 29 December 2026: tipping was counted too hard
+
+When the wheels dig in by d x R, the whole rover sinks with them, and so does the place where the rope leaves it. The sum had left it at its old height above the sand. Now: height that makes it tip = (height of the rope on hard ground - d x R, never under 0) + 0.6 x d x R. Found by the writer of the sum while making the rule for the rope ([rope_rule](rope_rule/ROPE_RULE.md)). Both programs had the mistake, because both follow this page. Old and new values: [RESULT.md](RESULT.md).

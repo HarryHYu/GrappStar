@@ -3,7 +3,7 @@ import csv, json, os, sys, numpy as np
 H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, H+"/.."); sys.dont_write_bytecode = True
 from helps import span, grow, GROUND
 _, S1, D1, PUSH, _ = GROUND["dry sand"]; G = 9.81
-P = dict(alarm=.60, stop=(0., 1.), hold=1., on_top=5., rho=.35, new=.42, corr=.2, line=.9, whole=.9, arm=.85, person=.9, there=1., again=.6, least=.1, fooled=.05, down=.5, throw=3.0, throw_part=(.7, 1.1), drag=(.6, .3, 1.2), front=.5, way=.6, test=5., tries=3, back=(.6, 1.1), dead=.15, tipping=2/3, drag_turning=1., push=1., need=1., slope=1.)
+P = dict(alarm=.60, stop=(0., 1.), hold=1., on_top=5., rho=.35, new=.42, corr=.2, line=.9, whole=.9, arm=.85, person=.9, there=1., again=.6, least=.1, fooled=.05, down=.5, throw=3.0, throw_part=(.7, 1.1), drag=(.6, .3, 1.2), front=.5, way=.6, test=5., tries=3, back=(.6, 1.1), dead=.15, tipping=2/3, drag_turning=1., push=1., need=1., slope=1., sinks=True)
 SITS = dict(A=.15, B1=.15, B2=.60, C=.60, D=.85, dart=1.); HOLD = dict(A=30., B1=30., B2=47., C=50., D=50., dart=6.); WHOLE = dict(B2=.8/.9)
 LIGHT = (.95, 1.25)
 M = {"today": dict(way="dart", mass=(6.26, 6.26), winch=40., rope=.55, test=False, alarm=False, back=False), "today + alarm + back out": dict(way="dart", mass=(6.26, 6.26), winch=40., rope=.55, test=False),
@@ -51,7 +51,7 @@ def play(w, q, way, mass, winch, rope, test, alarm=True, back=True, wheels=True,
     d = np.where(intime, .3+(w["d"]-.3)*u, w["d"]); S, D, Tw = ground(w, d); _, Dl, Tl = ground(w, w["d"]); f = lambda D, T: ~w["dead"] & ((w["k"]*D-T)*c-s <= 0); late = f(Dl, Tl) & back; out1 = f(D, Tw) & back
     W = (kg+mass[0]+(mass[1]-mass[0])*w["um"])*G; rear = way in "CD"
     off = W*(S*c-s if rear else S*c+s)*q["need"]; turn = W*((w["k"]*D-Tw)*c-s if rear else (D-Tw)*c+s)*q["need"]; N = np.maximum(np.where(w["dead"] | (not wheels), off, np.minimum(off, turn)), q["least"]*W)
-    deck = .15*(kg/5)**(1/3); lever = rope if rope < 1 else deck+rope/100; lever = lever+.6*d*R; tip = W*(.5*L*c-.35*L*s if rear else .5*L*c+.35*L*s)/lever*q["tipping"]
+    deck = .15*(kg/5)**(1/3); lever = L/3 if rope == "third" else rope if rope < 1 else deck+rope/100; lever = (np.maximum(lever-d*R, 0) if q["sinks"] else lever)+.6*d*R; tip = W*(.5*L*c-.35*L*s if rear else .5*L*c+.35*L*s)/lever*q["tipping"]
     slope = 1-np.tan(np.maximum(-b if rear else b, 0))/np.tan(np.radians(35)); p = np.clip(SITS[way]+q["corr"]*w["zp"], .02, .98) if way != "dart" else np.ones(n)
     H_ = np.zeros(n); sat = np.zeros(n, bool); done = np.zeros(n, bool); broken = np.zeros(n, bool); passed = np.zeros(n, bool); short = np.zeros(n, bool); mid = HOLD[way]*(q["hold"] if way != "dart" else 1)
     need = np.minimum(.75*W if rear else 1.5*N*w["guess"], np.minimum(np.minimum(winch, tip), W*((ground(w, np.full(n, .3))[0] if rear else S)*c+(-s if rear else s)))) if test == "hard" else q["test"]*kg

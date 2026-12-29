@@ -86,3 +86,7 @@ A second program from this page alone agreed with the first run (by the anchor, 
 | New machines | | **lever**: one simple lever that lays one blade behind, 0.9 to 1.1 kg with winch and blade, sits and works like the arm; **light launcher cocked by hand**: one throw, no test | the honest rivals; three throws need a launcher that cocks itself, and that is not drawn |
 
 Not taken in, only said: an anchor behind brings the rover **back**, one in front brings it **on**; about 15 of 100 pulled on would be stuck again at once. An arm that sets every 4 m sets 14 to 25 times for one stuck rover, and the blade must come home each time or five are carried (+1.2 kg). The launcher needs a written yes from the police registry first.
+
+## Corrected on 29 December 2026: tipping was counted too hard
+
+The rover sinks with its wheels, and the rope exit sinks with it: lever = (height of the rope on hard ground - d x R, never under 0) + 0.6 x d x R. Before, the first bracket was the full height. All heights of the rope (3 or 9 cm over the deck, 55 cm) are now meant on hard ground. "Rope 5 cm over the ground" is replaced by "rope at a third of the wheelbase". Written before the new run.

@@ -29,9 +29,9 @@ a.back{left:8px;font-size:20px}#snd{right:8px;font-size:20px}
 <div id="end" hidden role="dialog" aria-label="Your result">
   <div class="big" id="score"></div>
   <div class="row" id="mine"></div>
-  <div class="sub">🔔 An alarm: about 3 of 10</div>
+  <div class="sub">🔔 An alarm: about 2 of 10 (1 to 3)</div>
   <div class="row" id="theirs"></div>
-  <p class="small">It compares wheel speed with real movement, then you drive straight back. Calculated from guesses, nothing tested: 30 of 100 stuck rovers of 5 to 10 kg in dry sand; with a simulation of sand grains 13 of 100.</p>
+  <p class="small">It compares wheel speed with real movement, then you drive straight back. Calculated from guesses, nothing tested: 19 of 100 stuck rovers of 5 to 10 kg in dry sand as the middle value, 12 to 29.</p>
   <button id="again" aria-label="Play again">↻</button>
 </div>
 <script>
@@ -124,7 +124,7 @@ function finish() {
   state = "end"; const n = results.filter(Boolean).length;
   $("score").textContent = `${n} of 10 rovers saved`; $("score").style.fontSize = "34px";
   $("mine").innerHTML = results.map(r => icon(r, "#3ddc84")).join("");
-  $("theirs").innerHTML = Array.from({ length: 10 }, (_, k) => icon(k < 3, "#ffd23f")).join("");
+  $("theirs").innerHTML = Array.from({ length: 10 }, (_, k) => icon(k < 2, "#ffd23f")).join("");
   $("end").hidden = false;
 }
 

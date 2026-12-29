@@ -1,0 +1,28 @@
+SIMULATED. The car: 2 kg, axles 22 cm apart. Every single try spreads by 30 %, the need and the tipping pull each, the whole day by 10 %. TURNING = the wheels roll freely, no motor.
+
+Tipping pull as a share of the weight: low line (5 cm) 3.42, middle line (18 cm) 0.70, high line (40 cm) 0.29
+
+Comes free (does not tip), of 100 tries:     low turning  middle turning    high turning       low taped
+  set 1, our guesses                                   100              54               3              97    
+  set 2, grain simulation (stretched to 2 kg)           97               3               0              56    
+  set 3, published drag                                100              20               0              97    
+
+CHANCE THAT THE EXPERIMENT SAYS 'holds', in %: height of the line / turning against taped wheels
+  tries for each case                                   4          5          6          8         10         12         15         20
+  set 1, our guesses                             89 /  74   99 /  94   98 /  98  100 / 100  100 / 100  100 / 100  100 / 100  100 / 100
+  set 2, grain simulation (stretched to 2 kg)    86 /  55   99 /  80   98 /  90  100 /  98  100 /  99  100 / 100  100 / 100  100 / 100
+  set 3, published drag                          98 /  27  100 /  43  100 /  54  100 /  68  100 /  80  100 /  87  100 /  94  100 /  98
+
+IF THE PAPER IS WRONG (nothing ever tips; wheels make no difference): says 'WRONG' / wrongly says 'holds', in %
+  height does not matter                          0 /   0    0 /   0    0 /   0  100 /   0  100 /   0  100 /   0  100 /   0  100 /   0
+  turning the wheels does not matter             30 /   2   47 /   2   54 /   3   70 /   3   82 /   2   87 /   2   94 /   3   98 /   2
+
+IF THE PAPER IS RIGHT, how often would we call it wrong, in %
+  set 1, our guesses                            0.0 / 0.0  0.0 / 0.0  0.0 / 0.0  0.0 / 0.0  0.0 / 0.0  0.0 / 0.0  0.0 / 0.0  0.0 / 0.0
+  set 2, grain simulation (stretched to 2 kg)   0.0 / 0.1  0.0 / 0.1  0.0 / 0.0  0.0 / 0.0  0.0 / 0.0  0.0 / 0.0  0.0 / 0.0  0.0 / 0.0
+  set 3, published drag                         0.0 / 2.5  0.0 / 2.7  0.0 / 2.0  0.0 / 2.3  0.0 / 2.3  0.0 / 3.0  0.0 / 2.0  0.0 / 1.1
+
+THE SAME CAR WITH SLOW MOTORS that help (as in the paper): chance to say 'holds', in %
+  set 1, our guesses                             46 /  98   75 / 100   68 / 100   94 / 100   99 / 100  100 / 100  100 / 100  100 / 100
+  set 2, grain simulation (stretched to 2 kg)    98 /  95  100 / 100  100 / 100  100 / 100  100 / 100  100 / 100  100 / 100  100 / 100
+  set 3, published drag                          91 /  73   99 /  92   99 /  98  100 / 100  100 / 100  100 / 100  100 / 100  100 / 100

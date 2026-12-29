@@ -1,0 +1,137 @@
+{
+ "parts": {
+  "side_wheel_side": {
+   "closed": true,
+   "bodies": 1,
+   "size_mm": [
+    120.0,
+    88.0,
+    39.6
+   ],
+   "overhang_mm2": 0.0,
+   "smallest_ring_it_passes_mm": 84.6
+  },
+  "side_pawl_side": {
+   "closed": true,
+   "bodies": 1,
+   "size_mm": [
+    120.0,
+    88.0,
+    4.0
+   ],
+   "overhang_mm2": 26.4,
+   "smallest_ring_it_passes_mm": 79.4
+  },
+  "wheels_rear": {
+   "closed": true,
+   "bodies": 1,
+   "size_mm": [
+    35.0,
+    35.0,
+    71.2
+   ],
+   "overhang_mm2": 90.2,
+   "smallest_ring_it_passes_mm": 35.0
+  },
+  "wheels_front": {
+   "closed": true,
+   "bodies": 1,
+   "size_mm": [
+    35.0,
+    35.0,
+    71.2
+   ],
+   "overhang_mm2": 90.2,
+   "smallest_ring_it_passes_mm": 35.0
+  },
+  "winch": {
+   "closed": true,
+   "bodies": 1,
+   "size_mm": [
+    35.4,
+    35.4,
+    50.0
+   ],
+   "overhang_mm2": 87.2,
+   "smallest_ring_it_passes_mm": 36.0
+  },
+  "pawl": {
+   "closed": true,
+   "bodies": 1,
+   "size_mm": [
+    42.6,
+    31.4,
+    11.0
+   ],
+   "overhang_mm2": 173.6,
+   "smallest_ring_it_passes_mm": 33.3
+  },
+  "anchor_peg": {
+   "closed": true,
+   "bodies": 1,
+   "size_mm": [
+    36.0,
+    36.0,
+    91.0
+   ],
+   "overhang_mm2": 656.1,
+   "smallest_ring_it_passes_mm": 36.0
+  },
+  "anchor_screw": {
+   "closed": true,
+   "bodies": 1,
+   "size_mm": [
+    36.0,
+    36.0,
+    91.0
+   ],
+   "overhang_mm2": 988.9,
+   "smallest_ring_it_passes_mm": 36.0
+  },
+  "anchor_plate": {
+   "closed": true,
+   "bodies": 1,
+   "size_mm": [
+    36.0,
+    92.0,
+    8.0
+   ],
+   "overhang_mm2": 0.0,
+   "smallest_ring_it_passes_mm": 36.9
+  },
+  "anchor_yours_example": {
+   "closed": true,
+   "bodies": 1,
+   "size_mm": [
+    36.0,
+    36.0,
+    91.0
+   ],
+   "smallest_ring_it_passes_mm": 36.0
+  }
+ },
+ "overlaps": {},
+ "no_loose_part_passes_the_32_mm_ring": true,
+ "winch_backwards_collides_mm3": 109.9,
+ "winch_drop_in_with_the_catch_swung_forward_overlaps_it_mm3": 0.0,
+ "pawl_tip_from_the_axis_mm_lowest_highest": {
+  "one_way_round": [
+   10.8,
+   12.55
+  ],
+  "the_other_way": [
+   10.82,
+   12.57
+  ],
+  "teeth_from": 9.6,
+  "teeth_to": 12.6
+ },
+ "pawl_weight_on_the_nose_side_mm": 2.1,
+ "centre_of_mass": [
+  10.1,
+  -1.7,
+  33.3
+ ],
+ "thinnest_bar_or_peg_mm": 5.2,
+ "solid_volume_rover_cm3": 71.3
+}

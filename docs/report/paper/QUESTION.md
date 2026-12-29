@@ -5,7 +5,7 @@ One printer, one luggage scale, one garden, one place with dry sand. All force v
 **Changed on 24 December 2026: the cart (number 4) comes first.** The reasons:
 
 - **Who gets stuck?** Of 25 public reports only 3 were in loose soil, 9 on hard things and 5 in mud. So the pull out of loose ground must be known before anybody builds an anchor for it.
-- **What others measured:** a locked wheel in dry sand needed 0.84 to 0.97 of its load in one laboratory, 0.5 to 0.8 in two others. For a small cart that is dug in and has free wheels we found nothing.
+- **What others measured:** a locked wheel in dry sand needed 0.84 to 0.97 of its load in one laboratory (a second reading of ours from the same paper gave 0.78 to 1.07; which is right is not checked), 0.5 to 0.8 in two others. For a small cart that is dug in and has free wheels we found nothing.
 - **Where our sums were wrong:** for that locked wheel our own sum gave 2 to 2.7 times too little. The share for turning wheels, 0.3, is only our judgement, and all our tables hang on it.
 - It is 28 pulls with no digging of strips, and it is one of the first two tests of the big report anyway.
 
@@ -20,7 +20,7 @@ One printer, one luggage scale, one garden, one place with dry sand. All force v
 
 Number 3 says more about this project. Numbers 4 and 1 can be done **now**, without a working dart, and they do not fall if the dart never works. It also explains a part of number 3: does the thread of a drill help at all when the rope pulls level? So number 3 comes last. If the dart is ready and bites before the plan is signed, choose again.
 
-**The honest control for number 3: a plain tent stake, hammered in by hand.** One of 14 g held 243 N, pulled level in loam at 23 cm depth (measured by others, `anchors_table.csv`). That is more than anything we have drawn. Pull one beside the dart and the plough, in the same soil, and show it in the same picture. It cannot fly or set itself, so it is not a rival. It shows how far a small anchor still is from simple.
+**The honest control for number 3: a plain tent stake, hammered in by hand.** One 23 cm long took a sideways (lever) load of 243 N upright in loam, but only 54 N along its own axis; how deep it stood is not stated (measured by others, `anchors_table.csv`). The sideways load is more than our sums give for anything we have drawn. Pull one beside the dart and the plough, in the same soil, and show it in the same picture. It cannot fly or set itself, so it is not a rival. It shows how far a small anchor still is from simple.
 
 **Fair rule for number 3:** the plough is dragged 60 cm to bury it, then measured over the next 60 cm, as its makers did. The dart is pulled until it lets go. Compare the highest pull of each, and say beside it how much line each one costs. Sheet T2 has this rule since 24 December (stop at 120 cm).
 

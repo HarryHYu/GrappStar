@@ -1,8 +1,11 @@
 # The launcher
 
-- **What lies here:** the drawings, print files and calculations of the launcher with its winch. The drawings are programs. **Nothing of it is printed yet.**
-- **What is old:** `out/base`, `out/show`, `out/display`, `pack` and `site` show older launchers. Print nothing from them.
-- **Where to begin:** with the pictures in [BOOK_1_launcher_by_hand.pdf](print_sets/BOOK_1_launcher_by_hand.pdf), or turn it round on the screen: download [BUILD_IN_3D.html](print_sets/BUILD_IN_3D.html) and open it in a browser.
+This folder is the machine that sits on the rover of [GrappStar](../README.md): springs throw the dart, and a winch on the same motor winds the line in.
+
+- **State:** drawn and calculated. **Nothing of it is printed yet.**
+- **Look first:** the pictures in [BOOK_1_launcher_by_hand.pdf](print_sets/BOOK_1_launcher_by_hand.pdf). To turn it round on screen, download [BUILD_IN_3D.html](print_sets/BUILD_IN_3D.html) and open it in a browser.
+- **The source:** programs that draw every part, in [cad](cad) and [spec/params.py](spec/params.py).
+- **Older launchers:** `out/base`, `out/show`, `out/display`, `pack` and `site`. Print nothing from them.
 
 | You want | Open |
 |---|---|

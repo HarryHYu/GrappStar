@@ -1,0 +1,99 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tow test</title>
+<style>
+body{font:19px/1.4 Arial,sans-serif;margin:0;padding:14px;color:#111;max-width:560px}
+h1{font-size:25px;line-height:1.2;margin:0 0 8px} h2{font-size:21px;margin:20px 0 6px}
+input{font-size:20px;width:100%;box-sizing:border-box;padding:9px 4px;border:2px solid #777;border-radius:6px;text-align:center}
+input.bad{border-color:#c00;background:#fee}
+.row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px} label{display:block;margin:8px 0 3px}
+fieldset{border:2px solid #111;border-radius:8px;margin:12px 0;padding:8px 10px} legend{font-weight:bold}
+.guess{font-weight:bold} details{border:1px solid #999;border-radius:8px;padding:8px 10px;margin:6px 0} summary{font-weight:bold}
+#say,#real{border-left:6px solid #c50;background:#fff5ee;padding:10px;margin:10px 0}
+svg{display:block;width:100%;height:auto} .warn{color:#b00;font-size:17px} .small{font-size:16px;color:#444} button{font-size:18px;padding:10px 14px}
+</style>
+<h1>Tow test: how high may the rope be?</h1>
+<p class="small">Works without internet. Numbers stay on this phone. Open a step to see its drawing.</p>
+<!--STEPS-->
+<h2>Your numbers</h2>
+<div id="sets"></div>
+<p><button id="clear">Empty all</button></p>
+<h2>What came out</h2><div id="say">Type the car's weight, a, and one pull.</div>
+<div id="plot"></div><p class="warn" id="notes"></p>
+<h2>And a real rover?</h2>
+<label for="wb">Wheelbase: front axle to rear axle, in cm</label><input id="wb" inputmode="decimal" autocomplete="off">
+<div id="real">Type the wheelbase.</div>
+<script>
+const SETS = [["h3","Pull at 3 cm",3,"base"],["h6","Pull at 6 cm",6,"base"],["h12","Pull at 12 cm",12,"base"],["front","6 cm, 100 g in front",6,"front"],["rear","6 cm, 100 g at the back",6,"rear"]];
+const W = {base:["Car, with the cardboard","a"], front:["Car with 100 g in front","a now"], rear:["Car with 100 g at the back","a now"]};
+const $ = id => document.getElementById(id);
+let D = {}; try { D = JSON.parse(localStorage.getItem("tip1")) || {}; } catch (e) { D = {}; }
+const save = () => { try { localStorage.setItem("tip1", JSON.stringify(D)); } catch (e) {} };
+const num = s => { const t = String(s ?? "").trim().replace(",", "."); return /^\d+(\.\d+)?$/.test(t) ? parseFloat(t) : null; };
+const LIM = {m:[20,5000,"grams, 20 to 5000"], a:[0.3,40,"cm, 0.3 to 40"], h:[0.5,40,"cm, 0.5 to 40"], p:[1,20000,"grams"], wb:[1,1000,"cm, 1 to 1000"]};
+const kind = k => k === "wb" ? "wb" : k[0] === "m" ? "m" : k[0] === "a" ? "a" : k[0] === "h" ? "h" : "p";
+const val = k => { const x = num(D[k]); if (x === null) return null; const [lo, hi] = LIM[kind(k)]; return x >= lo && x <= hi ? x : null; };
+const esc = s => String(s ?? "").replace(/[&<>"]/g, "");
+const inp = (k, label) => `<input data-k="${k}" inputmode="decimal" autocomplete="off" value="${esc(D[k])}" aria-label="${label}" placeholder="${label}">`;
+function build() {
+  let out = "", last = "";
+  SETS.forEach(([id, title, h, g]) => {
+    if (g !== last) { out += `<fieldset><legend>${W[g][0]}</legend><label>Weight in grams</label>${inp("m_"+g, "grams")}<label>${W[g][1]}: front axle to pencil, cm</label>${inp("a_"+g, "a in cm")}</fieldset>`; last = g; }
+    if (D["h_"+id] === undefined) D["h_"+id] = String(h);
+    out += `<fieldset><legend>${title}</legend><label>Hole above the strip, cm</label>${inp("h_"+id, "height in cm")}<p>My guess: <span class="guess" id="g_${id}">?</span></p><label>Three pulls, grams</label><div class="row">${[1,2,3].map(i => inp("p"+i+"_"+id, "pull "+i)).join("")}</div></fieldset>`;
+  });
+  $("sets").innerHTML = out; $("wb").value = D.wb ?? ""; show();
+}
+const median = a => { const s = [...a].sort((x,y) => x-y), n = s.length; return n % 2 ? s[(n-1)/2] : (s[n/2-1] + s[n/2]) / 2; };
+function show() {
+  const bad = [];
+  document.querySelectorAll("input").forEach(e => {
+    const k = e.dataset.k || "wb", s = String(D[k] ?? "").trim(), ok = !s || val(k) !== null;
+    e.classList.toggle("bad", !ok);
+    if (!ok) bad.push(`"${esc(s).slice(0,12)}" is not a number this can use (${LIM[kind(k)][2]}).`);
+  });
+  const rows = [], notes = [...new Set(bad)];
+  SETS.forEach(([id, title, , g]) => {
+    const m = val("m_"+g), a = val("a_"+g), h = val("h_"+id);
+    const guess = m && a && h ? m * a / h : null;
+    $("g_"+id).textContent = guess ? Math.round(guess) + " g" : "?";
+    const p = [1,2,3].map(i => val("p"+i+"_"+id)).filter(x => x !== null);
+    if (guess && p.length) {
+      const got = median(p); rows.push({id, title, guess, got, n:p.length, m, a});
+      if (p.length < 3) notes.push(`${title}: ${p.length} of 3 pulls so far.`);
+      else if (Math.max(...p) > 1.3 * Math.min(...p)) notes.push(`${title}: your three pulls differ a lot. Pull again, slower, string level.`);
+    }
+  });
+  $("notes").innerHTML = notes.join("<br>");
+  if (!rows.length) { $("say").textContent = "Type the car's weight, a, and one pull."; $("plot").innerHTML = ""; real(null); return; }
+  const r = median(rows.map(x => x.got / x.guess)), pct = Math.round(100 * r), n = rows.reduce((s,x) => s + x.n, 0);
+  let t;
+  if (r >= 0.85 && r <= 1.15) t = `<b>The rule fits:</b> your car tipped at ${pct} % of the guess`;
+  else if (r > 1.15 && r <= 1.4) t = `<b>It tipped later than guessed</b>, at ${pct} % of the guess (friction at the pen, or the string slopes)`;
+  else if (r < 0.85 && r >= 0.6) t = `<b>It tipped earlier than guessed</b>, at ${pct} % of the guess (jerks, or a or h read wrong)`;
+  else t = `<b>Far off</b> (${pct} % of the guess): check that a starts at the front axle, h at the top of the strip, and the string is level`;
+  t += ` (middle of ${rows.length} height${rows.length > 1 ? "s and weights" : ""}, ${n} pull${n > 1 ? "s" : ""}).`;
+  const base = rows.find(x => x.id === "h6"), f = rows.find(x => x.id === "front"), b = rows.find(x => x.id === "rear");
+  if (base && b) t += ` Weight at the back: ${b.got > 1.1 * base.got ? "it held more before tipping, as it should" : "no clear gain, though it should hold more"} (${Math.round(base.got)} → ${Math.round(b.got)} g).`;
+  if (base && f) t += ` Weight in front (it should change little): ${Math.round(base.got)} → ${Math.round(f.got)} g.`;
+  $("say").innerHTML = t; plot(rows); real({r, rows});
+}
+function plot(rows) {
+  const S = 340, L = 46, B = 40, max = Math.max(...rows.flatMap(x => [x.guess, x.got])) * 1.12;
+  const X = v => L + v / max * (S - L - 10), Y = v => S - B - v / max * (S - B - 10);
+  let s = `<svg viewBox="0 0 ${S} ${S}" font-family="Arial" font-size="13"><path d="M${L} 10V${S-B}H${S-10}" fill="none" stroke="#000" stroke-width="2"/><path d="M${X(0)} ${Y(0)}L${X(max)} ${Y(max)}" stroke="#777" stroke-dasharray="6 5" stroke-width="2"/>`;
+  for (let i = 1; i <= 2; i++) { const v = Math.round(max * i / 2.2); s += `<text x="${X(v)}" y="${S-B+16}" text-anchor="middle">${v}</text><text x="${L-5}" y="${Y(v)+4}" text-anchor="end">${v}</text>`; }
+  const tag = {h3:"3", h6:"6", h12:"12", front:"F", rear:"R"};
+  rows.forEach(x => { const left = x.id === "front" || x.id === "rear"; s += `<circle cx="${X(x.guess)}" cy="${Y(x.got)}" r="7" fill="#c50"/><text x="${X(x.guess) + (left ? -18 : 9)}" y="${Y(x.got) + (left ? -6 : 14)}" font-weight="bold">${tag[x.id]}</text>`; });
+  s += `<text x="${(S+L)/2}" y="${S-6}" text-anchor="middle">guess, grams</text><text x="12" y="${S/2}" transform="rotate(-90 12 ${S/2})" text-anchor="middle">pulled, grams</text><text x="${L+8}" y="24">on the line = guess was right</text></svg>`;
+  $("plot").innerHTML = s;
+}
+function real(res) {
+  const wb = val("wb");
+  if (wb === null) { $("real").textContent = "Type the wheelbase."; return; }
+  const h = wb / 3, round = x => x < 10 ? x.toFixed(1) : String(Math.round(x));
+  $("real").innerHTML = `Let the rope leave it <b>no higher than ${round(h)} cm</b> above the ground (a third of ${round(wb)} cm). With the balance point halfway, it then tips only if the pull is more than <b>1.5 times its weight</b> (calculated).` +
+    (res ? ` Your toy tipped at ${Math.round(100*res.r)} % of the guess; that is one toy on one table, not the rover.` : " Not yet checked with your car.") + " On a slope, with jerks or with rear wheels in a hole it tips sooner.";
+}
+document.addEventListener("input", e => { const k = e.target.dataset.k || (e.target.id === "wb" ? "wb" : null); if (!k) return; D[k] = e.target.value; save(); show(); });
+$("clear").onclick = () => { if (confirm("Empty all numbers?")) { D = {}; save(); build(); } };
+build();
+</script>

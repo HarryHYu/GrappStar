@@ -1,0 +1,45 @@
+{
+ "slicer": "PrusaSlicer-2.7.2+UNKNOWN based on Slic3r (with GUI support)",
+ "plate_all_one_colour.3mf": {
+  "time": "4h 4m 51s",
+  "grams": 75.01,
+  "layers": 346,
+  "support": false,
+  "slicer_said": []
+ },
+ "plate_black.3mf": {
+  "time": "2h 0m 34s",
+  "grams": 38.26,
+  "layers": 230,
+  "support": false,
+  "slicer_said": []
+ },
+ "plate_blue.3mf": {
+  "time": "1h 15m 6s",
+  "grams": 17.14,
+  "layers": 346,
+  "support": false,
+  "slicer_said": []
+ },
+ "plate_grey.3mf": {
+  "time": "47m 56s",
+  "grams": 16.1,
+  "layers": 78,
+  "support": false,
+  "slicer_said": []
+ },
+ "plate_orange.3mf": {
+  "time": "19m 4s",
+  "grams": 3.51,
+  "layers": 65,
+  "support": false,
+  "slicer_said": []
+ },
+ "keyring_dart.3mf": {
+  "time": "18m 52s",
+  "grams": 5.09,
+  "layers": 64,
+  "support": false,
+  "slicer_said": []
+ }
+}

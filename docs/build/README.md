@@ -3,6 +3,7 @@
 - **What lies here:** all papers for building and wiring the machine, and the programs that make them.
 - **What is old:** `README_draft.md` and `REPORT.md`, of November. Do not build from them.
 - **Where to begin:** with [START_HERE.md](START_HERE.md): what to print now, what must wait.
+- **Printing needs a computer.** The plastic dart is printed already. The next files, in order: [Print_these_next.zip](../next_version/faster_print/Print_these_next.zip). **The dart first, the launcher later.**
 
 | You want | Open |
 |---|---|
@@ -11,6 +12,7 @@
 | the thin folder: the few pages you really need | [thin](thin/README.md). How sheets are named for the student: [ENVELOPE_WORDS](ENVELOPE_WORDS.md) |
 | what you have at home already | [HAVE_IT](HAVE_IT/README.md) |
 | which sheets left the student folder and who says it now | [DIET](DIET.md) |
+| see how the plastic dart goes together, before you begin | [the dart in 10 pictures](dart_in_10_pictures/DART_IN_10_PICTURES.pdf), one step per picture |
 | the plastic dart in one evening | [DART_ONE_EVENING.pdf](dart_one_evening/DART_ONE_EVENING.pdf), then [SECOND_EVENING.pdf](dart_one_evening/SECOND_EVENING.pdf). Somebody else takes it in the hand: [SHOW_IT.pdf](dart_one_evening/SHOW_IT.pdf), half a page. Does the leg tip it over, without a motor: [LEG_TABLE.pdf](one_motor/leg_table/LEG_TABLE.pdf), one page. [Played through once](dart_one_evening/REHEARSAL.md) |
 | before a paper goes to a judge: which sentences may say that something works | [HONEST_WORDS](HONEST_WORDS.md), checked by `test_honest_words.py` |
 | the launcher's winch, two days | [WINCH_EVENING.pdf](winch_evening/WINCH_EVENING.pdf), only after a yes from the police, first the [page for a parent](../safety/WINCH_FOR_A_PARENT.pdf) |

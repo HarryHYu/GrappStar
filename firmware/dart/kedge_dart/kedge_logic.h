@@ -765,7 +765,7 @@ struct Kedge {
     stopAll(now);
     if (wasSeq) seq = ABORTED;
     if (disarm) {
-      if (flight.flying()) { flight.land(now, "stop"); landed = true; landedFresh = true; uint32_t fr = now + 3000, cap = freezeCap(); log.scheduleFreeze((int32_t)(fr - cap) > 0 ? cap : fr); }
+      if (flight.flying()) { flight.land(now, "stop"); if (io.noteFlight) io.noteFlight(false); landed = true; landedFresh = true; uint32_t fr = now + 3000, cap = freezeCap(); log.scheduleFreeze((int32_t)(fr - cap) > 0 ? cap : fr); }
       armed = false;
     }
     fault = F_NONE;

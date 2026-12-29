@@ -92,7 +92,8 @@ def test_half_of_the_wheels_way_lost_is_seen_even_while_the_speed_keeps_changing
             if w.update(t, v, 0.0, Motion(v * way, sigma_v=.01, ok=True), *((v, 0.0) if measured else ())).warn:
                 out.append(t)
         return out
-    assert 10 < run(EarlyConfig(), True)[0] < 11.5
-    assert not run(EarlyConfig(half=0), True)                            # as it was
-    assert not run(EarlyConfig(), False)                                 # only the order known: the floor is not used
-    assert not run(EarlyConfig(), True, keeps=.6)                        # less than half lost
+    on = EarlyConfig(half=.5)
+    assert 10 < run(on, True)[0] < 11.5
+    assert not run(EarlyConfig(), True)                                  # off unless asked for
+    assert not run(on, False)                                            # only the order known: the floor is not used
+    assert not run(on, True, keeps=.6)                                   # less than half lost

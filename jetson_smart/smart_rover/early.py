@@ -33,7 +33,7 @@ class EarlyConfig:
     clear: float = .25               # the warning goes off when less than this is lost,
     memory_s: float = 30.0           # remember what is usual for so long (seconds of driving), also after a new order. 0 = begin anew each time
     longest_s: float = 4.0           # or after this long: by then the rover is stuck (the other judge says so) or drives in a new way
-    half: float = .5                 # only with a MEASURED wheel speed: warn when this part of the wheels' way is gone, whatever is usual. 0 = off
+    half: float = 0.0                # off (see REAL_SLIP.md). e.g. .5, only with a MEASURED wheel speed: warn when this part of the wheels' way is gone
     half_usual: float = .6           # ... if it usually comes at least this part of the wheels' way (not on ground where it always slips)
     amps_more: float = 0.0           # only with a motor current: the motors take this many times the usual ... 0 = off
     amps_lost: float = .25           # ... and this much of the way is gone: warn (the current alone would cry at every hill)

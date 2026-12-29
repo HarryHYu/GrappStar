@@ -1,6 +1,6 @@
 # Stuck alarm: know that the rover is digging itself in
 
-**Answer: watch the way that is lost (camera ground speed against wheel speed). The project's warning (`smart_rover/early.py`) now also calls when half of the wheels' way is gone: on real dig-ins of a big robot 12 of 18 in place of 10, false alarms almost the same (0.55 in place of 0.51 in 10 minutes), but three times as many calls for slips that passed (116 in place of 38). On the 5 dig-ins never tuned on: 3, as before. In the simulation it hardly changes.**
+**Answer: watch the way that is lost (camera ground speed against wheel speed). The project's warning (`smart_rover/early.py`) can also call when half of the wheels' way is gone (`EarlyConfig.half=.5`, **off by default**: too many calls for the gain). On real dig-ins of a big robot 12 of 18 in place of 10, false alarms almost the same (0.55 in place of 0.51 in 10 minutes), but three times as many calls for slips that passed (116 in place of 38). On the 5 dig-ins never tuned on: 3, as before. In the simulation it hardly changes.**
 
 **A learned detector is not worth it.** At the same number of alarms it beats a 10-line rule by a few points at most.
 
@@ -9,6 +9,8 @@
 **The eye (below) sees made ground pictures well, but on real pictures of another robot it is weak: half-lost then catches 9 of 18, with 8 false alarms.**
 
 **All of it is SIMULATED or taken from another robot. Nothing was measured on our rover.**
+
+**Try it with a toy car in sand: [TRY_IT.md](TRY_IT.md).**
 
 ## The eye: can one webcam see the speed?
 
@@ -45,9 +47,9 @@ The robot's camera looks ahead from 90 cm, not down, 5.5 pictures a second (FoMo
 
 So the numbers further up, made with the satellite, **are too kind**. Averaging over 1 s, which helps a camera looking down, hurt here (8 of 18).
 
-## The project's warning, before and after
+## The project's warning, without and with `half=.5` (off by default)
 
-| | Before | After |
+| | As set | With half |
 |---|---|---|
 | Real, wheel speed measured: in time, of 18 | 10 | **12** |
 | ... of the 5 never tuned on | 3 | 3 |
@@ -140,7 +142,7 @@ state = Alarm(height_m=0.20, tilt_deg=60).update(picture, t, wheel)     # or "bl
 `check` needs numpy only. Nothing commands anything, and never ran on a rover. `rule=False` takes the small net in `model.json`.
 
 ```bash
-python3 -m pytest -q tests          # 14 tests
+python3 -m pytest -q tests          # 23 tests
 python3 present.py                  # the project's warning, before and after (results_present.json)
 python3 study.py                    # everything simulated again, about 2 minutes (figures need matplotlib)
 python3 ../tools/fetch_slip.py F && python3 real.py F      # the real recordings, 160 MB, needs OpenCV too

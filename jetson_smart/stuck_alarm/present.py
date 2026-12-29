@@ -1,5 +1,5 @@
 """The project's own early warning (smart_rover/early.py, DigInWatch) on the simulated drives and on the real ones.
-    python3 present.py          SIMULATED; before (half=0) and after. The real drives: ../tools/real_slip.py"""
+    python3 present.py          SIMULATED; before (as set) and after (half=.5). The real drives: ../tools/real_slip.py"""
 from __future__ import annotations
 
 import json
@@ -48,7 +48,7 @@ def sets():
 if __name__ == "__main__":
     out, data = {}, sets()
     with ProcessPoolExecutor(4) as pool:
-        for name, cfg in (("before", EarlyConfig(half=0)), ("after", EarlyConfig()), ("after_with_current", EarlyConfig(amps_more=1.3))):
+        for name, cfg in (("before", EarlyConfig()), ("after", EarlyConfig(half=.5)), ("after_with_current", EarlyConfig(half=.5, amps_more=1.3))):
             out[name] = on_sim(cfg, data, pool)
             print(name, json.dumps(out[name]), flush=True)
     with open(os.path.join(HERE, "results_present.json"), "w") as f:

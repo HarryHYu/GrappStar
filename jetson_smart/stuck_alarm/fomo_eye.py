@@ -51,7 +51,7 @@ def alarms(q, cam, which, lo, hi):
     """samples at which a new alarm begins, fed from 60 s before the window"""
     a0 = max(0, lo - 600)
     on, out, f, held = False, [], A.Features(1), 0
-    w = DigInWatch(EarlyConfig(half_track_m=RS.HALF, **({"half": 0} if which == "project, before" else {})))
+    w = DigInWatch(EarlyConfig(half_track_m=RS.HALF, **({} if which == "project, before" else {"half": .5})))
     for i in range(a0, hi):
         wheel = q["now_wheel"][i]
         if which.startswith("project"):

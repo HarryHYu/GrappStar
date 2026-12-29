@@ -73,3 +73,5 @@ Opened and read: 1 to 5. **6 to 9, and the press length for the Open Source Rove
 7. <https://farm-ng.com/for-developers>
 8. <https://engineering.usu.edu/mae/students/senior-projects/fall2024-spring2025/projects/usu-mars-rover-2025-sophia>
 9. <https://wevolver.com/specs/starship-technologies-starship-robot>
+
+**Pulled to the side:** this rule is wrong there; see [SIDE.md](SIDE.md).

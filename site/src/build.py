@@ -291,6 +291,7 @@ HAND=dict([
  ('explore_desk/index.html',('GrappStar desk model in 3D','The desk model, to turn and take apart. A computer model, not a photograph.')),
  ('explore/pull_low.html',('Pull low: how high may the rope leave a stuck rover?','Drag the rope up and down and watch when the rover tips over. Calculated from guesses.')),
  ('rescue/teachers.html',('A stuck rover: guess, play, compare','A 20 minute lesson with two small rover games.')),
+ ('pull_low/index.html',('Pull low: a small rover game','Set the height of the rope, then pull. A game, not a simulation of the real machine.')),
  ('explore_rover/index.html',('GrappStar toy rover in 3D','The toy rover, to turn and take apart. A computer model, not a photograph.'))])
 def rem(m): return re.sub(r'([\d.]+)px(?=[/ ;}])',lambda n:f'{float(n[1])/16:.4g}rem',m[0],count=1)
 def paper():
@@ -320,7 +321,7 @@ def stamp():
             t=t[:i]+'</main>\n'+t[i:]
         if '<h1' not in t: t=t.replace('<body>',f'<body>\n<h1 style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)">{tit}</h1>',1)
         t=t.replace('<h3>Stuck for real</h3>','<h3 role="heading" aria-level="2">Stuck for real</h3>')
-        if f.split('/')[0] in ('rescue','stop_in_time'):      # letters that grow with the reader's own setting
+        if f.split('/')[0] in ('rescue','stop_in_time','pull_low'):      # letters that grow with the reader's own setting
             t=re.sub(r'(?s)<style>.*?</style>',lambda s:re.sub(r'(font-size:|font:\s*(?:\d{3} )?)[\d.]+px[/ ;}]',rem,s[0]),t)
         if t!=old: open(p,'w').write(t); print('stamped',f)
     # the study page: its three drawings go inside it, to keep under the upload limit of files

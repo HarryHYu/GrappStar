@@ -159,7 +159,12 @@ The numbers stay in that browser. If the page cannot keep them, it says so at th
 
 ## Do the sums
 
-Once, from the top folder of the project (Python 3.12 or 3.13): `python3 -m venv kedge/.venv && kedge/.venv/bin/pip install -r testkit/requirements.txt`
+Once, from the top folder of the project (Python 3.12 or 3.13):
+
+```
+(cd kedge && python3 -m venv .venv)
+kedge/.venv/bin/python -m pip install -r testkit/requirements.txt
+```
 
 ```
 python3 testkit/analyse.py                     tables, needs numpy

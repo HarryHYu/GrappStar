@@ -33,12 +33,14 @@ Highest pull ÷ weight (times 2 = kg on the scale), 40 runs each. "Free": 5 cm f
 
 "Yes": seen (p < 0.05) in all of 2,000 imagined experiments of ten tries a side. "No": in 7 of 100 or fewer.
 
-## If you have one hour: two cases, ten tries each
+## If you have two hours: two cases, ten tries each
 
 1. **Low line, wheels turning.** We say: comes free at about 1.5 kg.
 2. **High line, wheels turning.** We say: tips at about 0.6 kg, before the car has moved.
 
-**The paper's "pull low" is wrong if** the high line frees the car in more than 3 of 10, or its pull is not clearly under the low line's (we say less than half), or the low line tips the car.
+**Our forecast fails if** the high line frees the car in more than 3 of 10, or its pull is not clearly under the low line's (we say less than half), or the low line tips the car.
+
+**This is not the test of the paper.** What would prove the paper wrong is fixed beforehand in `experiment/PLAN.md`, section 5 (branch `film/launch`); only that rule counts. Twenty tries in sand are about 100 minutes, at a guessed 5 minutes each; the plan has its own shorter version on a table.
 
 **Time left? Middle line, turning.** It is the closest call: free at 0.75, tipping at about 0.78, so on real sand it may well go either way. It also separates the paper's three input sets (free rolling 0.67 / 1.57 / 1.00 against tipping at 0.70).
 

@@ -8,7 +8,7 @@ PIC = """<svg viewBox="0 0 600 130" width="100%" font-family="Liberation Sans, A
 <text x="20" y="66">anchor, 5 cm in</text><text x="340" y="45">luggage scale</text><text x="462" y="112">your hand, low</text><text x="170" y="62">string, flat</text></svg>"""
 BODY = f"""<h1>One hour at the beach: peg, spoon, stick</h1>
 <p><b>Question:</b> which holds more in the same sand: a tent peg, a spoon or a stick? 4 pulls each, 12 pulls.</p>
-<p><b>First:</b> an adult is there. Ask the council or owner and wait for a yes. Never in dunes. Glasses on. Stand <b>beside</b> the string, never in line; never round a hand; no jerks. <b>Never deeper than 5 cm. Stop at 5 kg.</b> Not at 35 °C or more. Fill your holes.</p>
+<p><b>First:</b> an adult is there. Ask the council or owner and wait for a yes. Never in dunes. Glasses on. Stand <b>beside</b> the string, never in line; never round a hand; no jerks. <b>Never deeper than 5 cm. Stop at 3 kg, write 3+.</b> Not at 35 °C or more. Fill your holes.</p>
 <p><b>Take:</b> a tent peg, a spoon, a stick as thick as a finger · 2 m of string that does not stretch (no nylon) · a ruler · a luggage or fishing scale · phone, pen.</p>
 {PIC}
 <ol><li>Mark 5 cm on each piece.</li><li><b>Write your guess:</b> most ______ least ______</li><li>Smooth a fresh patch. Push one piece in to the mark, the spoon with its hollow side toward the pull.</li>

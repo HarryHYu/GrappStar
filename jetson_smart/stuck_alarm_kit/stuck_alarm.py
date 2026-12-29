@@ -9,7 +9,7 @@ What it gets wrong, and what two numbers can never tell: TRICKY.md"""
 
 
 class StuckAlarm:
-    def __init__(self, lost=50, hold=3, long=10, deep=85, start=10, slow=10, missing=10):
+    def __init__(self, lost=50, hold=3, long=10, deep=85, start=30, slow=10, missing=10):
         self.lost = lost          # per cent of the wheels' way that must be missing for "slipping"
         self.hold = hold          # for so many samples in a row (0.1 s each)
         self.long = long          # and this many more: "stop now"

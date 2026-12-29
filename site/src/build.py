@@ -199,7 +199,7 @@ if(!('IntersectionObserver'in window)){v.forEach(function(x){x.autoplay=true;x.p
 var o=new IntersectionObserver(function(es){es.forEach(function(e){var x=e.target;if(e.isIntersecting){var p=x.play();if(p)p.catch(function(){x.controls=true})}else x.pause()})},{threshold:.25});
 v.forEach(function(x){o.observe(x)})})();"""
 # the long pages: the head, "In short" and the sections named here stay open, every other section lies behind its heading
-FOLD=dict(mission=(),dart=(),launcher=('gears',),proof=(),why=(),build=(),next=(),story=(),data=(),films=())
+FOLD=dict(mission=(),dart=(),launcher=(),proof=(),why=(),build=(),next=(),story=(),data=(),films=())
 def fold(name,body):
     if name not in FOLD: return body
     out,depth,start,last,n=[],0,0,0,0
@@ -212,7 +212,7 @@ def fold(name,body):
         sec=body[start:m.end()]; out.append(body[last:start]); last=m.end(); n+=1
         tag=sec[:sec.index('>')]; ident=(re.search(r'\bid="([^"]+)"',tag) or [0,''])[1]
         h=re.search(r'<h2([^>]*)>(.*?)</h2>',sec,re.S); words=len(re.sub(r'<svg.*?</svg>|<[^>]+>',' ',sec,flags=re.S).split())
-        if n==1 or 'class="inshort' in tag or 'class="bench' in tag or ident in FOLD[name] or words<45: out.append(sec); continue
+        if n==1 or 'class="inshort' in tag or ('class="bench' in tag and name not in ('dart','launcher')) or ident in FOLD[name] or words<45: out.append(sec); continue
         if h:
             title=re.sub(r'<[^>]+>','',h.group(2)).strip()
             a=h.group(1); a=a.replace('class="','class="vh ') if 'class="' in a else a+' class="vh"'
@@ -327,6 +327,9 @@ def stamp():
         p=S+f
         if not os.path.exists(p): continue
         t=old=open(p).read()
+        if FACT.get('site_url'):                                # share pictures need the whole address
+            base=FACT['site_url']+(f.rsplit('/',1)[0]+'/' if '/' in f else '')
+            t=re.sub(r'(<meta property="og:image" content=")(?!https?:)',lambda m:m[1]+base,t)
         if 'og:title' not in t: t=t.replace('<title>',share('',tit,desc,'../')+'\n<title>',1)
         if '<noscript' not in t:
             t=t.replace('<body>','<body>\n<noscript><p style="position:relative;z-index:99;max-width:32em;margin:0 auto;padding:16px;background:#181513;color:#f4efe8;font:1rem/1.5 system-ui,sans-serif">This page needs JavaScript. <a href="../dart.html" style="color:#E8622C">See the pictures and numbers instead</a>, or go <a href="../index.html" style="color:#E8622C">back to the start</a>.</p></noscript>',1)

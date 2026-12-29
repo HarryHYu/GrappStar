@@ -72,6 +72,11 @@ HISTORY = [
 MADE_LATER = [
     ("*shot_not_seen.json", "made on the Jetson after a shot nobody saw"),
     ("*.venv*", "Python environment, made by kedge/setup_mac.sh"),
+    ("curve.png", "made by testkit/film_reader/any_film.py"), ("peak.jpg", "made by the film reader"), ("table.csv", "made by the film reader"),
+    ("review.html", "made by the film reader"), ("corrections.json", "saved from the film reader's review page"), ("myfilm.mp4", "a name in an example command"),
+    ("my_table.csv", "the student's own numbers of the pull experiment"), ("my_net.py", "a name in an example command"),
+    ("try_alarm.csv", "written by the alarm's desk test"), ("drive.csv", "written by the alarm kit on a drive"), ("OUT.mp4", "a name in an example command"),
+    ("*parts/toons/still_*.jpg", "made by the film program on a render machine"), ("*preview_ID.mp4", "a name in an example command"),
     ("*spec/motor_measured.json", "made by base/tools/measure_photo.py from the photos"),
     ("*motor_measured.json", "the same"), ("work/check_*.jpg", "made by photo.py motor solve"),
     ("picture.jpg", "made by base/tools/motor_day.py"), ("sentence.txt", "made by base/tools/motor_day.py"), ("*4_FIRST_check_sheet_PLA.3mf", "made by base/tools/motor_day.py"),

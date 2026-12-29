@@ -1,0 +1,288 @@
+{
+ "tracks": [
+  {
+   "look": 0.1,
+   "events": 8,
+   "in_time": 6,
+   "lo": 3.0,
+   "hi": 8.0,
+   "other_per10": 13.6,
+   "minutes": 191.2
+  },
+  {
+   "look": 0.2,
+   "events": 8,
+   "in_time": 7,
+   "lo": 5.0,
+   "hi": 8.0,
+   "other_per10": 13.9,
+   "minutes": 191.2
+  },
+  {
+   "look": 0.3,
+   "events": 8,
+   "in_time": 7,
+   "lo": 5.0,
+   "hi": 8.0,
+   "other_per10": 13.5,
+   "minutes": 191.2
+  },
+  {
+   "look": 0.4,
+   "events": 8,
+   "in_time": 5,
+   "lo": 2.0,
+   "hi": 7.0,
+   "other_per10": 12.4,
+   "minutes": 191.2
+  },
+  {
+   "look": 0.5,
+   "events": 8,
+   "in_time": 5,
+   "lo": 2.0,
+   "hi": 7.0,
+   "other_per10": 11.5,
+   "minutes": 191.2
+  },
+  {
+   "look": 0.6,
+   "events": 8,
+   "in_time": 5,
+   "lo": 2.0,
+   "hi": 7.024999999999864,
+   "other_per10": 10.4,
+   "minutes": 191.2
+  },
+  {
+   "look": 0.8,
+   "events": 8,
+   "in_time": 5,
+   "lo": 2.0,
+   "hi": 7.0,
+   "other_per10": 8.9,
+   "minutes": 191.2
+  },
+  {
+   "look": 1.0,
+   "events": 8,
+   "in_time": 5,
+   "lo": 2.0,
+   "hi": 7.0,
+   "other_per10": 8.2,
+   "minutes": 191.2
+  },
+  {
+   "look": 1.5,
+   "events": 8,
+   "in_time": 3,
+   "lo": 1.0,
+   "hi": 6.0,
+   "other_per10": 6.1,
+   "minutes": 191.2
+  },
+  {
+   "look": 2.0,
+   "events": 8,
+   "in_time": 3,
+   "lo": 0.0,
+   "hi": 6.0,
+   "other_per10": 5.2,
+   "minutes": 191.2
+  }
+ ],
+ "tyres": [
+  {
+   "look": 0.1,
+   "events": 3,
+   "in_time": 3,
+   "lo": 3.0,
+   "hi": 3.0,
+   "other_per10": 3.1,
+   "minutes": 408.4
+  },
+  {
+   "look": 0.2,
+   "events": 3,
+   "in_time": 3,
+   "lo": 3.0,
+   "hi": 3.0,
+   "other_per10": 3.5,
+   "minutes": 408.4
+  },
+  {
+   "look": 0.3,
+   "events": 3,
+   "in_time": 2,
+   "lo": 0.0,
+   "hi": 3.0,
+   "other_per10": 3.8,
+   "minutes": 408.4
+  },
+  {
+   "look": 0.4,
+   "events": 3,
+   "in_time": 2,
+   "lo": 0.0,
+   "hi": 3.0,
+   "other_per10": 3.6,
+   "minutes": 408.4
+  },
+  {
+   "look": 0.5,
+   "events": 3,
+   "in_time": 2,
+   "lo": 0.0,
+   "hi": 3.0,
+   "other_per10": 2.7,
+   "minutes": 408.4
+  },
+  {
+   "look": 0.6,
+   "events": 3,
+   "in_time": 2,
+   "lo": 0.0,
+   "hi": 3.0,
+   "other_per10": 2.2,
+   "minutes": 408.4
+  },
+  {
+   "look": 0.8,
+   "events": 3,
+   "in_time": 2,
+   "lo": 0.0,
+   "hi": 3.0,
+   "other_per10": 1.6,
+   "minutes": 408.4
+  },
+  {
+   "look": 1.0,
+   "events": 3,
+   "in_time": 1,
+   "lo": 0.0,
+   "hi": 3.0,
+   "other_per10": 1.4,
+   "minutes": 408.4
+  },
+  {
+   "look": 1.5,
+   "events": 3,
+   "in_time": 0,
+   "lo": 0.0,
+   "hi": 0.0,
+   "other_per10": 1.1,
+   "minutes": 408.4
+  },
+  {
+   "look": 2.0,
+   "events": 3,
+   "in_time": 0,
+   "lo": 0.0,
+   "hi": 0.0,
+   "other_per10": 0.7,
+   "minutes": 408.4
+  }
+ ],
+ "rope": [
+  {
+   "look": 0.1,
+   "events": 1,
+   "in_time": 1,
+   "lo": 1.0,
+   "hi": 1.0,
+   "other_per10": 201.6,
+   "minutes": 1.0
+  },
+  {
+   "look": 0.2,
+   "events": 1,
+   "in_time": 1,
+   "lo": 1.0,
+   "hi": 1.0,
+   "other_per10": 96.0,
+   "minutes": 1.0
+  },
+  {
+   "look": 0.3,
+   "events": 1,
+   "in_time": 1,
+   "lo": 1.0,
+   "hi": 1.0,
+   "other_per10": 115.2,
+   "minutes": 1.0
+  },
+  {
+   "look": 0.4,
+   "events": 1,
+   "in_time": 1,
+   "lo": 1.0,
+   "hi": 1.0,
+   "other_per10": 67.2,
+   "minutes": 1.0
+  },
+  {
+   "look": 0.5,
+   "events": 1,
+   "in_time": 1,
+   "lo": 1.0,
+   "hi": 1.0,
+   "other_per10": 67.2,
+   "minutes": 1.0
+  },
+  {
+   "look": 0.6,
+   "events": 1,
+   "in_time": 1,
+   "lo": 1.0,
+   "hi": 1.0,
+   "other_per10": 57.6,
+   "minutes": 1.0
+  },
+  {
+   "look": 0.8,
+   "events": 1,
+   "in_time": 1,
+   "lo": 1.0,
+   "hi": 1.0,
+   "other_per10": 57.6,
+   "minutes": 1.0
+  },
+  {
+   "look": 1.0,
+   "events": 1,
+   "in_time": 1,
+   "lo": 1.0,
+   "hi": 1.0,
+   "other_per10": 57.6,
+   "minutes": 1.0
+  },
+  {
+   "look": 1.5,
+   "events": 1,
+   "in_time": 1,
+   "lo": 1.0,
+   "hi": 1.0,
+   "other_per10": 48.0,
+   "minutes": 1.0
+  },
+  {
+   "look": 2.0,
+   "events": 1,
+   "in_time": 1,
+   "lo": 1.0,
+   "hi": 1.0,
+   "other_per10": 48.0,
+   "minutes": 1.0
+  }
+ ],
+ "fixed rule, quiet 0 s": {
+  "in_time": 10,
+  "events": 12,
+  "other_per10": 7.1
+ },
+ "fixed rule, quiet 3 s": {
+  "in_time": 10,
+  "events": 12,
+  "other_per10": 5.1
+ }
+}

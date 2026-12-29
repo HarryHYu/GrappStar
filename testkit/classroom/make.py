@@ -266,12 +266,31 @@ def main():
     json.dump(rep, open(os.path.join(HERE, "check.json"), "w"), indent=1); plates()
     print(json.dumps(rep, indent=1))
 
+def lighter(f, parts):
+    """on the plate with everything, the rover's parts get 3 walls and 20 % (the program's per-object settings); the anchors stay solid.
+    A program that ignores this prints the rover solid too: slower, never weaker."""
+    import re, zipfile
+    with zipfile.ZipFile(f) as z: files = {n: z.read(n) for n in z.namelist()}
+    text = files["Metadata/model_settings.config"].decode()
+    for n in parts:
+        own = "".join(f'\n    <metadata key="{k}" value="{v}"/>' for k, v in (("wall_loops", "3"), ("sparse_infill_density", "20%"), ("sparse_infill_pattern", "gyroid")))
+        text, k = re.subn(rf'(<object id="\d+">\s*<metadata key="name" value="{n}"/>)', lambda m: m.group(1) + own, text)
+        assert k == 1, n
+    files["Metadata/model_settings.config"] = text.encode()
+    with zipfile.ZipFile(f, "w", zipfile.ZIP_DEFLATED) as z:
+        for n, b in files.items(): z.writestr(n, b)
+
 def plates():
+    sys.path.insert(0, os.path.join(HERE, "..", "..", "docs", "next_version", "faster_print"))
+    from settings_inside import add as settings                 # PLA, layers, walls, infill and brim go into the print file itself
     for name, names in PLATES.items():
         sc = trimesh.Scene()
         for n, t, x, y in pack([(n, tm(printing(n))) for n in names]):
             T = np.eye(4); T[0, 3], T[1, 3] = x, y; sc.add_geometry(t, node_name=n, geom_name=n, transform=T)
         sc.export(os.path.join(HERE, f"{name}.3mf"))
+        rover_only, f = name == "plate_1_rover", os.path.join(HERE, f"{name}.3mf")
+        settings(f, layer=.28 if "draft" in name else .2, walls=3 if rover_only else 2, infill=20 if rover_only else 100, brim=0 if "draft" in name else 3)
+        if "draft" in name: lighter(f, [n for n in names if not n.startswith("anchor")])
         print(name, "size", [round(float(v), 1) for v in sc.extents])
 
 def dump(path):

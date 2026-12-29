@@ -1,0 +1,108 @@
+# All runs, one line each. Make the boxes (pack) first. The shear boxes c_... : pack=D5 vs=0.05, gamma, p and seed stand in their names.
+python scale_grains.py pack D3 d=3 mupack=0.1 rollpack=0.01
+python scale_grains.py pack D4 d=4 mupack=0.1 rollpack=0.01
+python scale_grains.py pack D5 d=5.3 mupack=0.1 rollpack=0.01
+python scale_grains.py pack E5 d=5.3 mupack=0.1 rollpack=0.01 seed=2
+python scale_grains.py pack L4 d=4 mupack=0.5 rollpack=0.1
+python scale_grains.py pack M3 d=3 mupack=0.3 rollpack=0
+python scale_grains.py pack M4 d=4 mupack=0.3 rollpack=0
+python scale_grains.py pack M5 d=5.3 mupack=0.3 rollpack=0
+python scale_grains.py pack N5 d=5.3 mupack=0.3 rollpack=0 seed=2
+python scale_grains.py pull F3_0 pack=D3 gamma=0 free=1
+python scale_grains.py pull F3_20 pack=D3 gamma=11.32 free=1 way=15
+python scale_grains.py pull F4_0 pack=D4 gamma=0 free=1
+python scale_grains.py pull F4_2 pack=D4 gamma=1.89 free=1
+python scale_grains.py pull F4_7.5 pack=D4 gamma=7.55 free=1
+python scale_grains.py pull F5_0.5 pack=D5 gamma=0.5 free=1
+python scale_grains.py pull F5_0.8 pack=D5 gamma=0.8 free=1 way=18
+python scale_grains.py pull F5_10 pack=D5 gamma=10 free=1
+python scale_grains.py pull F5_10w pack=D5 gamma=10 free=1 way=18
+python scale_grains.py pull F5_2.5 pack=D5 gamma=2.5 free=1
+python scale_grains.py pull F5_20 pack=D5 gamma=20 free=1
+python scale_grains.py pull F5_20w pack=D5 gamma=20 free=1 way=18
+python scale_grains.py pull F5_30 pack=D5 gamma=30 free=1
+python scale_grains.py pull F5_5 pack=D5 gamma=5 free=1
+python scale_grains.py pull F5_5w pack=D5 gamma=5 free=1 way=18
+python scale_grains.py pull F5a pack=D5 gamma=0 free=1
+python scale_grains.py pull F5b pack=D5 gamma=1 free=1
+python scale_grains.py pull FL4_0 pack=L4 gamma=0 free=1
+python scale_grains.py pull FL4_2 pack=L4 gamma=1.89 free=1
+python scale_grains.py pull FL4_7.5 pack=L4 gamma=7.55 free=1
+python scale_grains.py pull G5_0 pack=E5 gamma=0 free=1
+python scale_grains.py pull G5_2.5 pack=E5 gamma=2.5 free=1 way=18
+python scale_grains.py pull G5_20 pack=E5 gamma=20 free=1 way=18
+python scale_grains.py pull GMoonF_2.5 pack=E5 g=1.62 v=0.0122 gamma=2.5 free=1 way=18
+python scale_grains.py pull GS2.5_20 pack=E5 size=2.5 v=0.0474 gamma=50 free=1 way=18
+python scale_grains.py pull GS4_20 pack=E5 size=4 v=0.06 gamma=80 free=1 way=18
+python scale_grains.py pull KM1_9 pack=M5 mu=0.5 roll=0.25 free=1 gamma=15.2 way=18 E=4e7
+python scale_grains.py pull KM4_9 pack=M5 mu=0.5 roll=0.25 free=1 gamma=60.8 way=18 size=4 v=0.06 E=4e7
+python scale_grains.py pull M1.5_9 pack=M5 mu=0.5 roll=0.25 free=1 gamma=22.8 way=18 size=1.5 v=0.0367
+python scale_grains.py pull M1_0 pack=M5 mu=0.5 roll=0.25 free=1 gamma=0
+python scale_grains.py pull M1_15 pack=M5 mu=0.5 roll=0.25 free=1 gamma=25.3 way=18
+python scale_grains.py pull M1_5 pack=M5 mu=0.5 roll=0.25 free=1 gamma=8.4 way=18
+python scale_grains.py pull M1_9 pack=M5 mu=0.5 roll=0.25 free=1 gamma=15.2 way=18
+python scale_grains.py pull M2.5_0 pack=M5 mu=0.5 roll=0.25 free=1 gamma=0 size=2.5 v=0.0474
+python scale_grains.py pull M2.5_15 pack=M5 mu=0.5 roll=0.25 free=1 gamma=63.3 way=18 size=2.5 v=0.0474
+python scale_grains.py pull M2.5_5 pack=M5 mu=0.5 roll=0.25 free=1 gamma=21.1 way=18 size=2.5 v=0.0474
+python scale_grains.py pull M2.5_9 pack=M5 mu=0.5 roll=0.25 free=1 gamma=38 way=18 size=2.5 v=0.0474
+python scale_grains.py pull M4_0 pack=M5 mu=0.5 roll=0.25 free=1 gamma=0 size=4 v=0.06
+python scale_grains.py pull M4_15 pack=M5 mu=0.5 roll=0.25 free=1 gamma=101.2 way=18 size=4 v=0.06
+python scale_grains.py pull M4_5 pack=M5 mu=0.5 roll=0.25 free=1 gamma=33.7 way=18 size=4 v=0.06
+python scale_grains.py pull M4_9 pack=M5 mu=0.5 roll=0.25 free=1 gamma=60.8 way=18 size=4 v=0.06
+python scale_grains.py pull MEarth_2.5 pack=M5 mu=0.5 roll=0.25 free=1 gamma=2.5 way=16
+python scale_grains.py pull MM3_9 pack=M3 gamma=8.6 way=16 mu=0.5 roll=0.25 free=1
+python scale_grains.py pull MM3s_9 pack=M3 gamma=15.2 way=16 size=1.7667 v=0.0399 mu=0.5 roll=0.25 free=1
+python scale_grains.py pull MM4_9 pack=M4 gamma=11.46 way=18 mu=0.5 roll=0.25 free=1
+python scale_grains.py pull MM4s_9 pack=M4 gamma=15.2 way=18 size=1.325 v=0.0345 mu=0.5 roll=0.25 free=1
+python scale_grains.py pull MMars_2.5 pack=M5 mu=0.5 roll=0.25 free=1 g=3.71 v=0.0184 gamma=2.5 way=16
+python scale_grains.py pull MMoonS1.5_2.5 pack=M5 mu=0.5 roll=0.25 free=1 g=1.62 size=1.5 v=0.0149 gamma=3.75 way=16
+python scale_grains.py pull MMoonS2.5_2.5 pack=M5 mu=0.5 roll=0.25 free=1 g=1.62 size=2.5 v=0.0193 gamma=6.25 way=16
+python scale_grains.py pull MMoonS2_2.5 pack=M5 mu=0.5 roll=0.25 free=1 g=1.62 size=2 v=0.01725 gamma=5 way=16
+python scale_grains.py pull MMoon_0 pack=M5 mu=0.5 roll=0.25 free=1 g=1.62 v=0.0122 gamma=0
+python scale_grains.py pull MMoon_2.5 pack=M5 mu=0.5 roll=0.25 free=1 g=1.62 v=0.0122 gamma=2.5 way=16
+python scale_grains.py pull MN1_9 pack=N5 gamma=15.2 way=18 mu=0.5 roll=0.25 free=1
+python scale_grains.py pull MN2.5_9 pack=N5 gamma=38 way=18 size=2.5 v=0.0474 mu=0.5 roll=0.25 free=1
+python scale_grains.py pull MN4_9 pack=N5 gamma=60.8 way=18 size=4 v=0.06 mu=0.5 roll=0.25 free=1
+python scale_grains.py pull MarsF_0 pack=D5 g=3.71 v=0.0184 gamma=0 free=1
+python scale_grains.py pull MarsF_0.8 pack=D5 g=3.71 v=0.0184 gamma=0.8 free=1 way=18
+python scale_grains.py pull MarsF_2.5 pack=D5 g=3.71 v=0.0184 gamma=2.5 free=1 way=18
+python scale_grains.py pull MarsF_5 pack=D5 g=3.71 v=0.0184 gamma=5 free=1 way=18
+python scale_grains.py pull MarsP_0 pack=D5 g=3.71 v=0.0184 gamma=0
+python scale_grains.py pull MarsP_2.5 pack=D5 g=3.71 v=0.0184 gamma=2.5 way=18
+python scale_grains.py pull Mlight2.5 pack=M5 mu=0.5 roll=0.25 free=1 gamma=38 way=18 size=2.5 v=0.0474 mass_dart=0.129
+python scale_grains.py pull Mlight4 pack=M5 mu=0.5 roll=0.25 free=1 gamma=60.8 way=18 size=4 v=0.06 mass_dart=0.129
+python scale_grains.py pull MoonF_0 pack=D5 g=1.62 v=0.0122 gamma=0 free=1
+python scale_grains.py pull MoonF_0.8 pack=D5 g=1.62 v=0.0122 gamma=0.8 free=1 way=18
+python scale_grains.py pull MoonF_2.5 pack=D5 g=1.62 v=0.0122 gamma=2.5 free=1 way=18
+python scale_grains.py pull MoonP_0 pack=D5 g=1.62 v=0.0122 gamma=0
+python scale_grains.py pull MoonP_2.5 pack=D5 g=1.62 v=0.0122 gamma=2.5 way=18
+python scale_grains.py pull NMoon_2.5 pack=N5 mu=0.5 roll=0.25 free=1 g=1.62 v=0.0122 gamma=2.5 way=16
+python scale_grains.py pull P4_0 pack=D4 gamma=0
+python scale_grains.py pull P5_10 pack=D5 gamma=10
+python scale_grains.py pull P5_2.5 pack=D5 gamma=2.5
+python scale_grains.py pull P5_20 pack=D5 gamma=20 way=18
+python scale_grains.py pull P5_30 pack=D5 gamma=30
+python scale_grains.py pull P5_5 pack=D5 gamma=5
+python scale_grains.py pull P5a pack=D5 gamma=0
+python scale_grains.py pull P5b pack=D5 gamma=1
+python scale_grains.py pull S1.5_0 pack=D5 size=1.5 v=0.0367 gamma=0 free=1
+python scale_grains.py pull S1.5_20 pack=D5 size=1.5 v=0.0367 gamma=30 free=1 way=18
+python scale_grains.py pull S2.5P_20 pack=D5 size=2.5 v=0.0474 gamma=50 way=18
+python scale_grains.py pull S2.5_0 pack=D5 size=2.5 v=0.0474 gamma=0 free=1
+python scale_grains.py pull S2.5_20 pack=D5 size=2.5 v=0.0474 gamma=50 free=1 way=18
+python scale_grains.py pull S4P_0 pack=D5 size=4 v=0.06 gamma=0
+python scale_grains.py pull S4P_20 pack=D5 size=4 v=0.06 gamma=80 way=18
+python scale_grains.py pull S4_0 pack=D5 size=4 v=0.06 gamma=0 free=1
+python scale_grains.py pull S4_20 pack=D5 size=4 v=0.06 gamma=80 free=1 way=18
+python scale_grains.py pull UM1_9 pack=M5 mu=0.5 roll=0.25 free=1 gamma=15.2 way=18 mus=0.2
+python scale_grains.py pull V5_0 pack=D5 gamma=0 free=1 v=0.015
+python scale_grains.py pull V5_2.5 pack=D5 gamma=2.5 free=1 v=0.015
+python scale_grains.py pull VM4_9 pack=M5 mu=0.5 roll=0.25 free=1 gamma=60.8 way=18 size=4 v=0.03
+python scale_grains.py shear m_0_1000 pack=M5 mu=0.5 roll=0.25 vs=0.05 p=1000
+python scale_grains.py shear m_0_300 pack=M5 mu=0.5 roll=0.25 vs=0.05 p=300
+python scale_grains.py shear m_0_3000 pack=M5 mu=0.5 roll=0.25 vs=0.05 p=3000
+python scale_grains.py shear m_9_1000 pack=M5 mu=0.5 roll=0.25 vs=0.05 p=1000 gamma=15.2
+python scale_grains.py shear m_9_1001 pack=M5 mu=0.5 roll=0.25 vs=0.05 p=1000 gamma=15.2 seed=2
+python scale_grains.py shear m_9_3000 pack=M5 mu=0.5 roll=0.25 vs=0.05 p=3000 gamma=15.2
+python scale_grains.py shear m_9_3001 pack=M5 mu=0.5 roll=0.25 vs=0.05 p=3000 gamma=15.2 seed=2
+python scale_grains.py shear m_9_6000 pack=M5 mu=0.5 roll=0.25 vs=0.05 p=6000 gamma=15.2

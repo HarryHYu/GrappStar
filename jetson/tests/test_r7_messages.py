@@ -194,3 +194,22 @@ def test_a_short_wifi_gap_in_a_gentle_tow_does_not_condemn_the_anchor(md):
         assert m.take_up(5.0, moving=True, rover_moved=True)["evt"] == "LIMIT"
     finally:
         p.stop()
+
+
+def test_a_silent_dart_that_anchors_by_itself_is_not_pulled(make):
+    """It was told to anchor on landing. "Retrieve and reshoot" while its WiFi is away: nobody knows, so no pull before the release."""
+    r = make(verdict="NO_GO", cfg=MissionConfig(auto_anchor_on_landing=True))
+    pulls = []
+    r.base.on_line = lambda d, o: pulls.append((r.md.phase, o["max_n"])) if o.get("until") == "seated" else None
+
+    def verdict(p):
+        if not pulls and not r.md.gap_until:
+            r.md.gap_until = time.time() + 2.5
+            return "Retrieve and reshoot"
+        return "Abort"
+    r.policy["Landing zone:"] = verdict
+    r.policy["Dart is home"] = "Abort"
+    r.policy["dart unreachable for release"] = "Retry"
+    r.policy["RETRIEVE failed"] = "Abort"
+    r.run(120)
+    assert pulls and pulls[0][0] != "ANCHORED", f"pulled at (dart phase, N): {pulls}"

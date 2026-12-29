@@ -1893,7 +1893,8 @@ class Mission:
             ph = self.dart.status()["phase"]
         except DartError:
             ph = None
-        if ph in ("ANCHORING", "ANCHORED") or self.dart_anchored:
+        # a silent dart that was told to anchor on landing: it probably did, so no pull before it has let go
+        if ph in ("ANCHORING", "ANCHORED") or self.dart_anchored or (ph is None and self.cfg.auto_anchor_on_landing):
             self.dart_anchored = True
             self._do("RELEASE", self.release_dart)
         self.bring_home()

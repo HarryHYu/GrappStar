@@ -21,7 +21,9 @@ EDGE_LEVEL = 70            # strength from which a brightness step counts as a s
 STONE_EDGES = 0.075        # this part of the square is outline -> stone
 STONE_PALE = 0.12          # this part is grey or whitish and clearly different from the earth around -> stone
 EARTH_PART = 0.55          # this part must have earth colour before it may be called soft
-DARK = 35                  # mean brightness below: cannot tell
+DARK = 70                  # mean brightness below: not called soft or stone (dim pictures hide stones)
+BLACK = 35                 # mean brightness below: cannot tell at all
+SHARP = 8.0                # the whole view is smoother than this (blurred, out of focus): cannot tell anything
 MIN_CELL_PIXELS = 18       # a square narrower than this in the camera picture is too far
 MIN_INSIDE = 0.85
 
@@ -35,6 +37,8 @@ def features(view):
     grey = cv2.GaussianBlur(view, (0, 0), 1.0)
     grey = cv2.cvtColor(grey, cv2.COLOR_BGR2GRAY)
     grey = cv2.medianBlur(grey, 5)                                   # the grain of earth and sand goes away, outlines stay
+    gain = min(max(125.0 / max(float(np.median(grey)), 1.0), 0.7), 2.0)       # the same stone gives the same outline in weak light
+    grey = cv2.convertScaleAbs(grey, alpha=gain)
     gx, gy = cv2.Sobel(grey, cv2.CV_32F, 1, 0), cv2.Sobel(grey, cv2.CV_32F, 0, 1)
     edge = cv2.magnitude(gx, gy) > EDGE_LEVEL
     pale = (s < 45) & (v > 60)
@@ -45,6 +49,9 @@ def judge(view, inside, cell_widths):
     """view, inside: from Camera.top_view; cell_widths: width in camera pixels of a square per row. Returns labels[ROWS, COLS]"""
     green, earth, edge, pale, v = features(view)
     out = np.full((ROWS, COLS), UNKNOWN, np.uint8)
+    core = cv2.erode(inside, np.ones((5, 5), np.uint8)) > 0             # not the black rim where the picture ends
+    if core.any() and cv2.Laplacian(cv2.cvtColor(view, cv2.COLOR_BGR2GRAY), cv2.CV_32F)[core].var() < SHARP:
+        return out
     for r in range(ROWS):
         if cell_widths[r] < MIN_CELL_PIXELS:
             continue
@@ -54,11 +61,13 @@ def judge(view, inside, cell_widths):
             if seen.mean() < MIN_INSIDE:
                 continue
             bright = v[sl][seen]
-            if bright.mean() < DARK or (bright >= 253).mean() > 0.5:
+            if bright.mean() < BLACK or (bright >= 253).mean() > 0.5:
                 continue
             g, e = green[sl][seen].mean(), earth[sl][seen].mean()
             if g >= GRASS_PART:
-                out[r, c] = GRASS
+                out[r, c] = GRASS                        # grass is still seen in shade, and it is never a "go"
+            elif bright.mean() < DARK:
+                continue
             elif (edge[sl][seen] & ~green[sl][seen]).mean() >= STONE_EDGES or (pale[sl][seen].mean() >= STONE_PALE and e >= 0.25):
                 out[r, c] = STONE
             elif e >= EARTH_PART:

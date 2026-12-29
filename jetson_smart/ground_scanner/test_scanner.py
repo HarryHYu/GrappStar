@@ -168,3 +168,76 @@ def test_it_cannot_move_or_send_anything():
             src = f.read()
         for word in ("import serial", "import socket", "urllib", "requests", "grappstar", "subprocess"):
             assert word not in src, (name, word)
+
+
+class FakeWatcher:
+    def __init__(self, ok=True, boxes=(), name="person", score=0.6):
+        self.ok, self.boxes, self.net, self.name, self.score = ok, boxes, 1, name, score
+
+    def look(self, img):
+        from types import SimpleNamespace as N
+        return N(ok=self.ok, why="too dark or covered: x", alive=lambda: [N(box=b, name=self.name, score=self.score) for b in self.boxes])
+
+
+def test_a_person_takes_the_circle_away_and_greys_the_squares_behind():
+    pic = plain(EARTH)
+    free = scanner.Scanner(Camera(), people=scanner.People(False, FakeWatcher()))
+    free(pic.copy())
+    assert free.spot is not None
+    one = scanner.Scanner(Camera(), people=scanner.People(False, FakeWatcher(boxes=[(0, 0, W / 2, H)])))
+    one(pic.copy())
+    assert one.spot is None
+    assert (one.labels[:, 0:3][free.labels[:, 0:3] == SOFT] == UNKNOWN).any() and (one.labels[:, 6:] == SOFT).any()
+
+
+def test_no_eyes_for_people_no_circle():
+    s = scanner.Scanner(Camera(), people=scanner.People(False, FakeWatcher(ok=False)))
+    s(plain(EARTH))
+    assert s.spot is None
+
+
+def test_the_project_start_command_knows_scan(tmp_path):
+    photo, out = str(tmp_path / "g.png"), str(tmp_path / "o.png")
+    cv2.imwrite(photo, plain(EARTH))
+    start = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "start.py")
+    import subprocess
+    r = subprocess.run([sys.executable, "-B", start, "scan", "--video", photo, "--save", out, "--settings", str(tmp_path / "s.json")], capture_output=True, text=True, timeout=60)
+    assert r.returncode == 0, r.stdout + r.stderr
+    assert os.path.exists(out)
+
+
+def test_dim_and_blurred_pictures_do_not_hide_stones_as_soft():
+    cam = Camera(0.6, 30)
+    pic = plain(EARTH, 10)
+    put(pic, cam, 3, 6, (25, 45, 75), 0.6)                            # a dark brown stone
+    for light in (1.0, 0.7, 0.45):
+        assert look((pic * light).astype(np.uint8), cam)[3, 6] != SOFT, light
+    assert SOFT not in seen_values(look(cv2.GaussianBlur(pic, (0, 0), 5), cam))
+
+
+def test_wild_numbers_are_pulled_back(tmp_path):
+    cam = Camera.load(str(tmp_path / "none.json"), height=-1.0, tilt=float("nan"), hfov=0.0)
+    assert (cam.height, cam.tilt, cam.hfov) == (0.10, 25.0, 30.0)
+
+
+def test_one_lost_picture_does_not_end_it():
+    good = plain(EARTH)
+
+    class Cap:
+        answers = [(False, None), (True, good)]
+
+        def read(self):
+            return self.answers.pop(0)
+
+        def release(self):
+            pass
+
+    s = scanner.Source.__new__(scanner.Source)
+    s.cap, s.still, s.live, s.number = Cap(), None, True, 0
+    assert s.read() is not None
+
+
+def test_a_stone_that_looks_like_a_bird_does_not_hide_the_circle():
+    s = scanner.Scanner(Camera(), people=scanner.People(False, FakeWatcher(boxes=[(0, 0, W, H)], name="bird", score=0.7)))
+    s(plain(EARTH))
+    assert s.spot is not None

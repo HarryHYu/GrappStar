@@ -10,7 +10,9 @@ It only looks and draws. It is not connected to any motor or launcher and sends 
 import argparse
 import glob
 import os
+import queue
 import sys
+import threading
 import time
 
 try:
@@ -23,7 +25,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 from draw import screen                                   # noqa: E402
 from ground import Camera, ROWS                           # noqa: E402
-from judge import Steady, best_spot, judge, load_network  # noqa: E402
+from judge import UNKNOWN, Steady, best_spot, judge, load_network  # noqa: E402
 
 NAME = "ground scanner (q = quit)"
 FILM_FPS = 20
@@ -34,7 +36,7 @@ NO_CAMERA = """NO CAMERA. Do these in order:
   1. Pull the USB plug of the webcam out, put it into another USB socket (on the Jetson a blue one), wait 5 seconds.
   2. Close every other program that uses the camera (the other GrappStar programs too).
   3. Type:  ls /dev/video*     Nothing listed: the Jetson does not see the camera. Try the cable or the camera on a laptop.
-  4. Listed, but still no picture: python3 scanner.py --camera 1   (or 2)"""
+  4. Listed, but still no picture: python3 ~/GrappStar/jetson_smart/start.py scan --camera 1   (or 2)"""
 
 
 def looks(camera_number, width, height):
@@ -65,12 +67,14 @@ def open_camera(number, width=1280, height=720):
 class Source:
     """pictures from the webcam, a film, or one photo"""
     def __init__(self, video=None, number=None):
+        self.number = number
         self.cap, self.still, self.live = None, None, video is None
         if video is None:
             got = open_camera(number)
             if not got:
                 sys.exit(NO_CAMERA)
             self.cap, _, n = got
+            self.number = n
             self.name = "camera %d" % n
         else:
             self.name = video
@@ -84,32 +88,74 @@ class Source:
         if self.still is not None:
             return self.still.copy()
         ok, frame = self.cap.read()
-        return frame if ok else None
+        if ok or not self.live:
+            return frame if ok else None
+        print("The camera stopped giving pictures, trying again ...")
+        end = time.monotonic() + 8
+        while time.monotonic() < end:                       # one lost picture, or a plug that moved
+            ok, frame = self.cap.read()
+            if ok:
+                return frame
+            time.sleep(0.3)
+            got = open_camera(self.number)
+            if got:
+                self.cap.release()
+                self.cap = got[0]
+                return got[1]
+        return None
 
     def close(self):
         if self.cap is not None:
             self.cap.release()
 
 
+def free_name(folder, ending):
+    """a name that is not taken yet: two presses in one second must not overwrite"""
+    stem = os.path.join(folder, time.strftime("scan_%Y%m%d_%H%M%S"))
+    path, n = stem + ending, 1
+    while os.path.exists(path):
+        n += 1
+        path = "%s_%d%s" % (stem, n, ending)
+    return path
+
+
 class Film:
     """1080p, plays back in real time: a slow computer writes a picture twice instead of speeding the film up"""
     def __init__(self, folder):
         os.makedirs(folder, exist_ok=True)
-        self.path = os.path.join(folder, time.strftime("scan_%Y%m%d_%H%M%S.mp4"))
+        self.path = free_name(folder, ".mp4")
         self.writer = cv2.VideoWriter(self.path, cv2.VideoWriter_fourcc(*"mp4v"), FILM_FPS, (1920, 1080))
         if not self.writer.isOpened():
             raise OSError("cannot write " + self.path)
         self.start, self.written = None, 0
+        # writing runs beside the picture; if the disk or the encoder is slow, pictures are left out, the screen never waits
+        self.todo = queue.Queue(maxsize=4)
+        self.thread = threading.Thread(target=self._write, daemon=True)
+        self.thread.start()
+
+    def _write(self):
+        while True:
+            item = self.todo.get()
+            if item is None:
+                return
+            picture, times = item
+            big = fit(picture, 1920, 1080)
+            for _ in range(times):
+                self.writer.write(big)
 
     def add(self, picture, now):
         self.start = now if self.start is None else self.start
         due = int((now - self.start) * FILM_FPS) + 1
-        big = fit(picture, 1920, 1080)
-        while self.written < due:
-            self.writer.write(big)
-            self.written += 1
+        if due > self.written:
+            try:
+                self.todo.put_nowait((picture.copy(), due - self.written))
+                self.written = due
+            except queue.Full:
+                pass                                        # the next picture fills the gap
 
     def close(self):
+        self.todo.put(None)
+        self.thread.join(timeout=30)
         self.writer.release()
 
 
@@ -126,10 +172,71 @@ def fit(picture, width, height):
     return out
 
 
+SURE = {"person": 0.25, "cat": 0.45, "dog": 0.45}   # stones and clumps often look like a "bird" or "sheep" to the small model
+
+
+class People:
+    """the project's own check for people and animals (smart_rover/seeing.py). Its rule holds here too: no eyes for people, no circle.
+    With a webcam it runs beside the picture, so that the picture stays fast; with a film, every 5th picture."""
+    def __init__(self, live, watcher=None):
+        self.live, self.result, self.thread, self.n, self.when = live, None, None, 0, 0.0
+        if watcher is None:
+            sys.path.insert(0, os.path.dirname(HERE))
+            try:
+                from smart_rover.seeing import Watcher
+                watcher = Watcher()
+            except Exception as e:                        # the folder smart_rover or the model is missing
+                print("The check for people does not load, so no circle is drawn:", e)
+        self.watcher = watcher
+
+    def _look(self, frame):
+        try:
+            look = self.watcher.look(frame)
+            answer = ("" if look.ok else "no circle: " + look.why.split(":")[0], [s.box for s in look.alive() if s.score >= SURE.get(s.name, 2.0)] if look.ok else [])
+        except Exception as e:
+            print("The check for people failed:", e)
+            answer = ("no circle: people cannot be checked", [])
+        self.result, self.when = answer, time.monotonic()
+
+    def close(self):
+        """wait for a running look: ending Python in the middle of one crashes OpenCV"""
+        if self.thread is not None:
+            self.thread.join(timeout=10)
+
+    def __call__(self, frame):
+        """-> (why there must be no circle, or "", boxes of people and animals)"""
+        if self.watcher is None:
+            return "no circle: people cannot be checked", []
+        if not self.live:
+            if self.n % 5 == 0:
+                self._look(frame)
+            self.n += 1
+        elif self.thread is None or not self.thread.is_alive():
+            self.thread = threading.Thread(target=self._look, args=(frame.copy(),), daemon=True)
+            self.thread.start()
+        if self.result is None or (self.live and time.monotonic() - self.when > 3):
+            return "no circle: still looking for people", []
+        why, boxes = self.result
+        return ("a person or pet: no circle", boxes) if boxes else (why, boxes)
+
+
+def hide(labels, camera, boxes, w, h):
+    """squares behind a person or animal in the picture: it cannot see that ground"""
+    for r in range(labels.shape[0]):
+        for c in range(labels.shape[1]):
+            p = camera.cell_corners(r, c, w, h)
+            if p is None:
+                continue
+            x, y = p.mean(axis=0)
+            if any(a <= x <= u and b <= y <= v for a, b, u, v in boxes):
+                labels[r, c] = UNKNOWN
+    return labels
+
+
 class Scanner:
     """one picture in, one finished screen out"""
-    def __init__(self, camera, network=None):
-        self.camera, self.steady = camera, Steady()
+    def __init__(self, camera, network=None, people=None):
+        self.camera, self.steady, self.people = camera, Steady(), people
         self.judge = load_network(network) if network else judge
         self.labels, self.spot = None, None
 
@@ -140,8 +247,11 @@ class Scanner:
         view, inside = self.camera.top_view(frame)
         widths = [self.camera.pixels_per_cell(r, w, h) for r in range(ROWS)]
         self.labels = self.steady(self.judge(view, inside, widths))
-        self.spot = best_spot(self.labels, self.camera, w, h)
-        return screen(frame, self.camera, self.labels, self.spot, note, show_horizon)
+        why, boxes = self.people(frame) if self.people else ("", [])
+        if boxes:
+            self.labels = hide(self.labels.copy(), self.camera, boxes, w, h)
+        self.spot = None if why else best_spot(self.labels, self.camera, w, h)
+        return screen(frame, self.camera, self.labels, self.spot, note, show_horizon, why or "no good spot seen")
 
 
 def key(k, camera):
@@ -167,13 +277,15 @@ def check(a):
         return 1
     cap, frame, n = got
     cap.release()
-    s = Scanner(Camera.load(a.settings, height=a.height, tilt=a.tilt, hfov=a.hfov))
+    s = Scanner(Camera.load(a.settings, height=a.height, tilt=a.tilt, hfov=a.hfov), people=People(True))
     t = time.perf_counter()
     for _ in range(20):
         s(frame.copy())
+    s.people.close()
     print("camera   %d, %d x %d" % (n, frame.shape[1], frame.shape[0]))
     print("speed    %.0f pictures a second can be judged and drawn" % (20 / (time.perf_counter() - t)))
-    print("ALL THERE. Start:  python3 scanner.py")
+    print("people   %s" % ("can be checked" if s.people.watcher and s.people.watcher.net is not None else "CANNOT be checked: no circle will be drawn"))
+    print("ALL THERE. Start:  python3 ~/GrappStar/jetson_smart/start.py scan")
     return 0
 
 
@@ -193,8 +305,8 @@ def main(argv=None):
     if a.check:
         return check(a)
     camera = Camera.load(a.settings, height=a.height, tilt=a.tilt, hfov=a.hfov)
-    scanner = Scanner(camera, a.net)
     source = Source(a.video, a.camera)
+    scanner = Scanner(camera, a.net, People(source.live))
     if a.save:
         return to_file(scanner, source, a.save)
 
@@ -202,16 +314,15 @@ def main(argv=None):
     full = not a.window
     if full:
         cv2.setWindowProperty(NAME, cv2.WND_PROP_FULLSCREEN, cv2.WINDOW_FULLSCREEN)
-    film, set_until, message, message_until, frame = None, 0.0, "", 0.0, None
+    film, set_until, message, message_until = None, 0.0, "", 0.0
+    seen_window = False
     try:
         while True:
-            new = source.read()
-            if new is None:
-                if frame is None or source.live:
-                    print("The camera or film gave no more pictures.")
-                    break
+            frame = source.read()
+            if frame is None:
+                if source.live:
+                    print(NO_CAMERA)
                 break
-            frame = new
             now = time.monotonic()
             out = scanner(frame, message if now < message_until else "", now < set_until)
             if film:
@@ -222,39 +333,52 @@ def main(argv=None):
                 cv2.circle(shown, (shown.shape[1] - 30, 30), 11, (40, 40, 230), -1, cv2.LINE_AA)
             cv2.imshow(NAME, shown)
             k = cv2.waitKey(1) & 0xFF
-            if k in (ord("q"), 27):
+            if k in (ord("q"), ord("Q"), 27):
                 break
             if key(k, camera):
-                camera.save(a.settings)
+                try:
+                    camera.save(a.settings)
+                except OSError as e:
+                    print("settings not saved:", e)
                 scanner.steady.clear()
                 set_until = message_until = now + 4
                 message = "camera %.2f m high, looks down %.0f degrees" % (camera.height, camera.tilt)
-            elif k == ord("f"):
+            elif k in (ord("f"), ord("F")):
                 full = not full
                 cv2.setWindowProperty(NAME, cv2.WND_PROP_FULLSCREEN, cv2.WINDOW_FULLSCREEN if full else cv2.WINDOW_NORMAL)
-            elif k == ord("r"):
+            elif k in (ord("r"), ord("R")):
                 if film:
                     film.close()
                     message, film = "saved " + film.path, None
                 else:
-                    film = Film(OUT)
-                    message = "recording"
+                    try:
+                        film = Film(OUT)
+                        message = "recording"
+                    except OSError as e:
+                        message = "COULD NOT RECORD: %s" % e
                 print(message)
                 message_until = now + 2
-            elif k == ord("p"):
-                os.makedirs(OUT, exist_ok=True)
-                path = os.path.join(OUT, time.strftime("scan_%Y%m%d_%H%M%S.png"))
-                ok = cv2.imwrite(path, fit(out, 1920, 1080))
-                message = ("saved " if ok else "COULD NOT SAVE ") + path
+            elif k in (ord("p"), ord("P")):
+                try:
+                    os.makedirs(OUT, exist_ok=True)
+                    path = free_name(OUT, ".png")
+                    ok = cv2.imwrite(path, fit(out, 1920, 1080))
+                    message = ("saved " if ok else "COULD NOT SAVE ") + path
+                except OSError as e:
+                    message = "COULD NOT SAVE: %s" % e
                 print(message)
                 message_until = now + 2
-            if cv2.getWindowProperty(NAME, cv2.WND_PROP_VISIBLE) < 1:
+            visible = cv2.getWindowProperty(NAME, cv2.WND_PROP_VISIBLE)
+            if seen_window and visible == 0:
                 break
+            seen_window = seen_window or visible >= 1
     finally:
         if film:
             film.close()
             print("saved", film.path)
         source.close()
+        if scanner.people:
+            scanner.people.close()
         cv2.destroyAllWindows()
     return 0
 

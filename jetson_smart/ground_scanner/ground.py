@@ -11,6 +11,8 @@ CELL = 0.20                          # metres, side of one square
 COLS = 10                            # squares from left to right (2 m)
 ROWS = 12                            # squares from near to far
 CELL_PX = 32                         # pixels per square in the view from above
+LIMITS = {"height": (0.10, 2.0), "tilt": (5.0, 70.0), "hfov": (30.0, 130.0)}
+STANDARD = {"height": 0.50, "tilt": 25.0, "hfov": 72.0}
 
 
 class Camera:
@@ -91,4 +93,7 @@ class Camera:
             except (OSError, ValueError, AttributeError, TypeError):
                 print("settings file not readable, using the standard values:", path)
         d.update({k: v for k, v in given.items() if v is not None})
+        for k, (low, high) in LIMITS.items():
+            if k in d:
+                d[k] = min(max(d[k], low), high) if math.isfinite(d[k]) else STANDARD[k]
         return cls(**d)

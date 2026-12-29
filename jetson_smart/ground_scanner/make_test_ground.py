@@ -2,6 +2,7 @@
 Needs Blender as a Python module (bpy). Not needed on the Jetson.
 
     python make_test_ground.py OUTFOLDER --seeds 1 2 3        pictures + what is really there
+    python make_test_ground.py OUTFOLDER --seeds 201 --hard   stones with the colour of the earth
     python make_test_ground.py OUTFOLDER --count              the scanner judges them, table of right and wrong"""
 import argparse
 import json
@@ -48,7 +49,7 @@ def truth(stones, grass, cam):
     return out
 
 
-def draw(seed, folder):
+def draw(seed, folder, hard=False):
     import bpy
     from mathutils import Vector, noise
     r = random.Random(seed + 1000)
@@ -76,6 +77,8 @@ def draw(seed, folder):
     k = r.uniform(0.7, 1.25)
     soil = material("soil", (0.11 * k, 0.055 * k, 0.025 * k), (0.24 * k, 0.13 * k, 0.06 * k), r.uniform(25, 60))
     rock = material("rock", (0.17, 0.16, 0.15), (0.42, 0.40, 0.37), 30, 0.8)
+    if hard:                                                     # stones with nearly the colour of the earth
+        rock = material("rock", (0.13 * k, 0.07 * k, 0.035 * k), (0.28 * k, 0.17 * k, 0.09 * k), 30, 0.85)
     leaf = material("leaf", (0.035, 0.12, 0.012), (0.12, 0.33, 0.035), 40, 0.7)
 
     def mesh(name, verts, faces, mat):
@@ -188,10 +191,11 @@ if __name__ == "__main__":
     p.add_argument("folder")
     p.add_argument("--seeds", type=int, nargs="*")
     p.add_argument("--count", action="store_true")
+    p.add_argument("--hard", action="store_true", help="stones with the colour of the earth")
     a = p.parse_args()
     os.makedirs(a.folder, exist_ok=True)
     if a.count:
         report(count(a.folder, a.seeds))
     else:
         for s in a.seeds or [1]:
-            draw(s, a.folder)
+            draw(s, a.folder, a.hard)

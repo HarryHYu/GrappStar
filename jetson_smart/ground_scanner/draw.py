@@ -64,13 +64,13 @@ def ring(picture, camera, spot):
     return picture
 
 
-def screen(picture, camera, labels, spot, note="", show_horizon=False):
+def screen(picture, camera, labels, spot, note="", show_horizon=False, why="no good spot seen"):
     h, w = picture.shape[:2]
     grid(picture, camera, labels)
     if spot is not None:
         ring(picture, camera, spot)
     else:
-        words(picture, "no good spot seen", w / 2, h * 0.09, 1.3, "middle")
+        words(picture, why, w / 2, h * 0.09, 1.3, "middle")
     words(picture, "computer guess, not measured", w * 0.985, h * 0.965, 0.9, "right")
     if show_horizon:                                   # while height and tilt are being set
         y = int(camera.horizon(w, h))

@@ -51,5 +51,6 @@ TEXT = open(os.path.join(HERE, "text.html"), encoding="utf-8").read()
 vals = dict(sets=sets, hidden=hidden, conf=conf, compare=compare, curve=curve, eve_px=pct(P["everyday"]["pixel_accuracy"]), rob_px=pct(P["robot"]["pixel_accuracy"]),
             rob_had=rob["had_a_spot"], rob_n=rob["pictures"], rob_given=rob["given"], rob_good=rob["given_really_soft"], exc_had=exc["had_a_spot"], exc_given=exc["given"], exc_good=exc["given_really_soft"],
             eve_given=eve["given"], eve_good=eve["given_really_soft"], eve_had=eve["had_a_spot"], ms4=N["speed"]["this_machine_ms"], ms1=N["speed"]["one_core_ms"])
-for k, v in vals.items(): TEXT = TEXT.replace("{" + k + "}", str(v))
+vals["curvetext"] = open(os.path.join(HERE, "curve_text.html"), encoding="utf-8").read().strip()
+for k, v in sorted(vals.items(), key=lambda kv: kv[0] != "curvetext"): TEXT = TEXT.replace("{" + k + "}", str(v))
 open(os.path.join(HERE, "paper.html"), "w", encoding="utf-8").write(TEXT)

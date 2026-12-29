@@ -53,7 +53,7 @@
 | What is built: a plastic dart in full size, printed. An older one was tried for fit, with nine faults found | "It works", "it holds", "it pulls a rover out". Not with "will" either |
 | What ran on the table: five motors, a current sensor, a camera, USB and WiFi with older programs. Only what you have a photo or a note of | Our kilos or metres as results. They are sums |
 | What was calculated, with the word "calculated". That the guesses were written down before any test | That computer tests of the programs are tests of the machine |
-| What the sums say against us: in settled, moist garden soil the black dart gets past 2 cm in roughly 10 to 30 of 100 places | That nobody has done this before |
+| What the sums say against us: in settled, moist garden soil the black dart may get past 2 cm hardly ever | That nobody has done this before |
 
 **How sure.** About the ground: not at all. For one thick stick in settled soil our guess is 6.1 kg, and the range is 1.5 to 11. Two of our own sums do not agree if the drill goes in: about 3 tries of 10, or 6.
 

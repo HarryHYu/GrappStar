@@ -1,0 +1,71 @@
+# Read the scale from a film
+
+You pull an anchor out of the ground with a digital luggage scale and film the display with a phone. This program reads the
+numbers and gives you a table and a curve: kilograms over time, the highest value, the value after it slipped, and the
+picture of the highest moment.
+
+**It has only been tried on films drawn by a computer, never on a real one. Check the highest value with your own eyes.**
+
+## One command
+
+```
+pip install -r requirements.txt          (once)
+python read.py myfilm.mp4
+```
+
+Then open the folder `myfilm_result`:
+
+| File | What it is |
+|---|---|
+| `summary.txt` | highest value, value after slipping, how much it could read |
+| `curve.png` | kilograms over time. **Orange ticks: not sure there** |
+| `peak.jpg` | the picture of the highest moment. **Look at it** |
+| `table.csv` | every picture of the film |
+| `review.html` | open in a browser: the doubtful pictures, you type what you see |
+
+It would rather say **not sure** than guess. After typing in `review.html`, put `corrections.json` next to the film and run:
+
+```
+python read.py myfilm.mp4 --corrections corrections.json
+```
+
+## How to film
+
+- Phone **upright over the display or straight in front**, display big: at least a quarter of the width of the picture.
+- **No shiny spot** on the display. Turn your back to the sun, or shade it. This matters most.
+- Good light, hold still, 1080p. Keep the whole display in the picture, with its frame.
+- If the scale shakes so much that you cannot read it on the phone yourself, the program cannot either.
+- Switch the scale's **hold** function off (it freezes the number).
+
+## If it goes wrong
+
+| What you see | What to do |
+|---|---|
+| "kg or lb? not sure" | `python read.py myfilm.mp4 --unit kg` |
+| almost everything is not sure | `python read.py myfilm.mp4 --mark`, open the page it names, click the 4 corners of the display, run the command it shows |
+| still nothing | use `review.html`, or read the film by eye |
+
+## No digital scale: spring or rubber band
+
+Two dots of tape, **red** at the top end, **green** at the bottom. Hang known weights on it at the start of the film (2 litres of
+water = 2 kg), then pull. `--cal 1.0=0` means: at second 1.0 nothing hung on it.
+
+```
+python spring.py myfilm.mp4 --cal 1.0=0 --cal 4.0=2
+```
+
+Beyond your biggest weight it is a guess, and it says so. A rubber band stretches unevenly and creeps: weigh before **and**
+after, use three weights, and trust it less than a spring.
+
+## How it reads (for the curious)
+
+1. Looks for the lit panel (or a clump of bright digits), straightens it, and follows it as your hand shakes.
+2. Cuts out each digit. **Two readers** look at it: a tiny network (trained on digits this program draws itself, `digits.py`)
+   and a check of the seven bars. They must agree.
+3. Says "not sure" if there is glare, a half lit bar, ink where nothing belongs, or a digit near the edge.
+4. A number counts only if a picture next to it says the same. A lost first digit (12.35 -> 2.35) is looked for.
+
+## How well
+
+`python make_films.py` draws films with known numbers and counts. The last full run is in [RESULTS.md](RESULTS.md).
+Tests: `python -m unittest test_scale_reader` (needs ffmpeg).

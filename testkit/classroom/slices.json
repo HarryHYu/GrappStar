@@ -1,0 +1,36 @@
+{
+ "slicer": "PrusaSlicer-2.7.2+UNKNOWN based on Slic3r (with GUI support)",
+ "plate_1_rover": {
+  "time": "3h 21m 59s",
+  "grams": 63.85,
+  "layers": 356,
+  "support": false,
+  "slicer_said": []
+ },
+ "plate_2_anchors": {
+  "time": "1h 46m 20s",
+  "grams": 30.4,
+  "layers": 455,
+  "support": false,
+  "slicer_said": []
+ },
+ "plate_draft_all": {
+  "time": "2h 56m 24s",
+  "grams": 90.93,
+  "layers": 325,
+  "support": false,
+  "slicer_said": []
+ },
+ "draft_settings": {
+  "layer_height": 0.28,
+  "perimeters": 2,
+  "fill_density": "5%",
+  "top_solid_layers": 3,
+  "bottom_solid_layers": 3,
+  "brim_width": 0,
+  "support_material": 0,
+  "external_perimeter_speed": 120,
+  "filament_max_volumetric_speed": 18,
+  "extrusion_width": 0.55
+ }
+}

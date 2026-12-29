@@ -1,0 +1,17 @@
+CALCULATED FROM GUESSES. Light launcher, one throw.
+SET 1
+  can reverse without any alarm: 15.3 of 100 that cannot go on forward; motors dead 18, uphill 56
+  of the OTHERS: saved by alarm and reversing 16.3, by the thrown anchor after that 17.1; arm every 4 m: alarm 13.6, anchor 23.4, stays out 18.1
+  the other order, thrown anchor without alarm: 16.8; alarm and anchor together 33.4
+  of all: thrown anchor alone, no alarm, no reversing: 18.9
+  all uphill: alarm and reversing 43 (without alarm 26), thrown anchor 9
+  all downhill: alarm and reversing 12 (without alarm 2), thrown anchor 22
+  thrown anchor, one guess changed: from (11.325000000000001, 'whole', 0.7) to (18.7075, 'push', 0.5)
+SET 2
+  can reverse without any alarm: 6.4 of 100 that cannot go on forward; motors dead 16, uphill 51
+  of the OTHERS: saved by alarm and reversing 6.3, by the thrown anchor after that 15.2; arm every 4 m: alarm 5.2, anchor 24.2, stays out 18.2
+  the other order, thrown anchor without alarm: 10.6; alarm and anchor together 21.5
+  of all: thrown anchor alone, no alarm, no reversing: 11.5
+  all uphill: alarm and reversing 20 (without alarm 11), thrown anchor 10
+  all downhill: alarm and reversing 4 (without alarm 1), thrown anchor 19
+  thrown anchor, one guess changed: from (7.704999999999999, 'drag_turning', 1.5) to (17.3925, 'whole', 1.1)

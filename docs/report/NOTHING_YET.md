@@ -17,6 +17,7 @@ Marks: **any** false after any first number. **drill, screw, garden, cart, scoop
 - [stays] `docs/report/GrappStar_Report.md` No shot has ever been fired.
 - [drill] `docs/report/GrappStar_Report.md` No drill of the dart has been in soil.
 - [stays] `docs/report/GrappStar_Report.md` So every number for distance, turning upright and holding force in this report comes from a calculation or a simulation.
+- [stays] `docs/report/GrappStar_Report.md` …All calculated from guesses, nothing tested. ## Summary **The answer today: most likely, build none of our machin…
 - [stays] `docs/report/GrappStar_Report.md` These are guesses, not measured chances.
 - [drill] `docs/report/GrappStar_Report.md` Nothing is tested.
 - [drill] `docs/report/GrappStar_Report.md` nobody has tried one drill yet
@@ -26,11 +27,12 @@ Marks: **any** false after any first number. **drill, screw, garden, cart, scoop
 - [stays] `docs/report/GrappStar_Report.md` Not tested with a real dart.](fig/fig16_ground.png "170 mm") Program 4.7 compared its tilt with level ground.
 - [screw] `docs/report/GrappStar_Report.md` Nobody we found has measured a small turning screw in garden soil.
 - [any] `docs/report/GrappStar_Report.md` Nothing of ours is measured yet.
-- [cart] `docs/report/GrappStar_Report.md` Nobody we found has measured it on a rover that is dug in.**
+- [cart] `docs/report/GrappStar_Report.md` **Nobody we found has measured it on a rover that is dug in.**
 - [any] `docs/report/GrappStar_Report.md` What is untested, and known weak points **Untested:** everything in sections 7 and 8.
 - [stays] `docs/report/GrappStar_Report.md` What our sums say, nothing tested
 - [stays] `docs/report/GrappStar_Report.md` all guesses before the first test, and the program that judges them
 - [any] `docs/report/short/SHORT_REPORT.md` Nothing has been tried in soil or sand yet.
+- [stays] `docs/report/short/SHORT_REPORT.md` All calculated from guesses, nothing tested.
 - [any] `docs/report/short/SHORT_REPORT.md` We have not tested this yet.
 - [cart] `docs/report/short/SHORT_REPORT.md` White marks: our own guesses and sums, never tested.
 - [cart] `docs/report/short/SHORT_REPORT.md` **May**, because we found nobody who measured it on a robot that is dug in. ## So what gets it out?

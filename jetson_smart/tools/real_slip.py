@@ -114,7 +114,7 @@ def alarms(q, cfg, seed, alone, scatter=None):
     for i, t in enumerate(q["t"]):
         m = Motion(q["seen"][i] * np.sign(q["now_wheel"][i] or 1) * (1 + sd * r.normal()) + .012 * r.normal(), q["yaw"][i], sigma_v=.02, ok=bool(q["ok"][i]))
         a = (src[i], q["now_turn"][i], m) if alone else (src[i], q["now_turn"][i], m, src[i], q["now_turn"][i])
-        on = w.update(t, *a).warn
+        on = w.update(t, *a, current=float(q["now_cur"][i]) if np.isfinite(q["now_cur"][i]) else None).warn
         if on and not was:
             out.append(i)
         was = on

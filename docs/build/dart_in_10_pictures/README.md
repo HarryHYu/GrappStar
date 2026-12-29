@@ -12,7 +12,7 @@ Colours: grey is already there, orange and yellow go on now, red is taken away, 
 | Longest screw before it hits the bottom | caps 9.8 and 11.8, tail cover and holder about 8 mm: **no 10 mm screw on tail or holder** |
 | Head above the surface | caps 1.75 mm, holder 0.3, tail flush |
 
-Taking apart, not in the one-evening page: lid slides 4 mm back and only then lifts. Both six-sided pieces out before the leg. A stuck
+Taking apart: lid slides 4 mm back and only then lifts. Both six-sided pieces out before the leg. A stuck
 six-sided piece: a screw 3 or 4 turns in, pull on the screw. Trays: push at their front edge, never pull the thin tongues.
 
 Made by `make.py` (needs numpy, trimesh, manifold3d, numba, matplotlib, shapely, pillow).

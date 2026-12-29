@@ -47,3 +47,6 @@ hours_motor_side = 33
 hours_after_photos = 5
 hours_strong = 22
 hours_strong_motor = 5
+
+# the address the site has once it is online, with a slash at the end; empty until then (shared links then may show no picture)
+site_url =

@@ -1,0 +1,11 @@
+{'settled loam': (0.6, 2.2), 'dug bed': (0.2, 1.0)}
+settled loam  top=None rope 0N: past2 3/16 allin 0/1 | rope 1N: past2 15/26 allin 0/1 | rope 3N: past2 3/16 allin 0/1
+settled loam  top=1.0 rope 0N: past2 1/4 allin 0/1 | rope 1N: past2 1/11 allin 0/1 | rope 3N: past2 1/4 allin 0/1
+settled loam  top=0.5 rope 0N: past2 3/16 allin 0/1 | rope 1N: past2 15/26 allin 0/1 | rope 3N: past2 3/16 allin 0/1
+settled loam  top=0.02 rope 0N: past2 96/41 allin 9/1 | rope 1N: past2 97/48 allin 10/1 | rope 3N: past2 98/41 allin 16/1
+settled loam  top=1.5 rope 0N: past2 0/4 allin 0/1 | rope 1N: past2 0/11 allin 0/1 | rope 3N: past2 0/4 allin 0/1
+dug bed       top=None rope 0N: past2 15/46 allin 9/6 | rope 1N: past2 40/81 allin 21/10 | rope 3N: past2 15/46 allin 9/7
+dug bed       top=1.0 rope 0N: past2 1/23 allin 0/4 | rope 1N: past2 4/55 allin 1/9 | rope 3N: past2 1/23 allin 0/4
+dug bed       top=0.5 rope 0N: past2 15/46 allin 9/6 | rope 1N: past2 40/81 allin 21/10 | rope 3N: past2 15/46 allin 9/7
+dug bed       top=0.02 rope 0N: past2 96/66 allin 42/12 | rope 1N: past2 100/90 allin 44/18 | rope 3N: past2 96/66 allin 54/14
+dug bed       top=1.5 rope 0N: past2 0/18 allin 0/4 | rope 1N: past2 1/42 allin 0/9 | rope 3N: past2 0/18 allin 0/4

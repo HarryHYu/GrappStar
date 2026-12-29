@@ -79,3 +79,21 @@ def test_it_remembers_what_is_usual_after_a_new_speed():
         return out
     assert run(30.0) and 20.5 < run(30.0)[0] < 22.0
     assert not run(0.0)
+
+
+def test_half_of_the_wheels_way_lost_is_seen_even_while_the_speed_keeps_changing():
+    """the floor under the rest (EarlyConfig.half), only with a MEASURED wheel speed: on real wheels the speed jumps all the time"""
+    def run(cfg, measured, keeps=.35):
+        w, out = DigInWatch(cfg), []
+        for i in range(200):
+            t = i / 10
+            v = .2 if t < 10 or int(t * 2) % 2 else .3                   # from 10 s on a new speed every half second
+            way = .9 if t < 10 else keeps
+            if w.update(t, v, 0.0, Motion(v * way, sigma_v=.01, ok=True), *((v, 0.0) if measured else ())).warn:
+                out.append(t)
+        return out
+    on = EarlyConfig(half=.5)
+    assert 10 < run(on, True)[0] < 11.5
+    assert not run(EarlyConfig(), True)                                  # off unless asked for
+    assert not run(on, False)                                            # only the order known: the floor is not used
+    assert not run(on, True, keeps=.6)                                   # less than half lost

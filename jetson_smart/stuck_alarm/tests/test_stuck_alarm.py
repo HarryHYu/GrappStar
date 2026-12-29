@@ -69,3 +69,40 @@ def test_simulation_is_sane():
     assert 0 < (d["ponr"] >= 0).mean() < 1              # some get stuck, some do not
     assert np.all(d["wheel"] >= 0) and np.all((d["depth"] >= 0) & (d["depth"] <= 1.3001))
     assert np.all(np.diff(d["turns"], axis=1) >= 0)
+
+
+def moving_pictures(speeds, seed=0):
+    """a webcam 20 cm up, 60 degrees down, over a speckled ground: one picture every 1/15 s"""
+    cv2 = pytest.importorskip("cv2")
+    import eye as E
+    r = np.random.default_rng(seed)
+    ground = cv2.GaussianBlur(r.integers(0, 255, (3000, 1200)).astype(np.uint8), (0, 0), 3)
+    ground = cv2.normalize(ground, None, 20, 235, cv2.NORM_MINMAX)
+    cam, ppm, x = E.webcam(640, 480, .20, 60), 1000.0, 0.0
+    R = cam.rotation()
+    for i, v in enumerate(speeds):
+        x += v / 15
+        H = cam.K() @ np.column_stack([R.T[:, 0], R.T[:, 1], R.T @ np.array([0, -x, -.20])])
+        T = np.array([[1 / ppm, 0, -.6], [0, -1 / ppm, 2.6], [0, 0, 1]])
+        yield cv2.warpPerspective(ground, H @ T, (640, 480)), i / 15
+
+
+def test_the_eye_sees_the_speed():
+    import eye as E
+    e = E.eye()
+    got = [e.update(img, t) for img, t in moving_pictures([.2] * 30)]
+    assert got[-1].ok and abs(got[-1].v - .2) < .02
+
+
+def test_the_alarm_from_pictures():
+    import eye as E
+    a = E.Alarm()
+    states = [a.update(img, t, .2) for img, t in moving_pictures([.2] * 60 + [.02] * 45)]
+    assert set(states[20:60]) == {"ok"} and states[-1] in ("warning", "stop")
+
+
+def test_a_covered_lens_is_blind_not_stuck():
+    import eye as E
+    a = E.Alarm()
+    states = [a.update(img if i < 45 else np.full((480, 640), 8, np.uint8), t, .2) for i, (img, t) in enumerate(moving_pictures([.2] * 90))]
+    assert states[-1] == "blind" and "warning" not in states and "stop" not in states

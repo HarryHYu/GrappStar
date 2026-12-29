@@ -68,5 +68,4 @@ Read by `test_honest_words.py`. Each one is true as it stands: a thing somebody 
 - `docs/report/short/SHORT_REPORT.md` Only the black marks are measured, by other people.
 - `docs/report/short/SHORT_REPORT.md` That works surprisingly well.
 - `docs/report/short/SHORT_REPORT.md` There it was: a line that said that each drill can hold 25 N.
-- `docs/report/short/SHORT_REPORT.md` Two plastic darts were printed, the parts of one were tried for fit.
 - `docs/report/short/SHORT_REPORT.md` We tried our camera warning on other people's films: it came in time in 1 of 8 cases at best.

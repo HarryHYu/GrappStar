@@ -308,7 +308,7 @@ def learn(path, shows, out):
         if len(S) >= 90:
             break
     if len(S) < 10:
-        raise SystemExit("I do not see the four marks of the frame on the scale. Is it flat, whole and in the picture?")
+        raise SystemExit("I do not see the four marks of the frame on the scale. Is it flat, whole and in the picture? (No printed frame at all? Then: python3 any_film.py FILM)")
     m = np.median(np.stack(S), 0).astype(np.uint8)
     for turned in (False, True):                                      # some displays have bright digits on dark
         L = fit(255 - m if turned else m, shows)
@@ -402,7 +402,7 @@ def judge(T, P, S, V, slips, keep, signs, L):
     seen = np.array([p is not None for p in P])
     out["curve"] = [(t, None, k) for t, k in zip(T, ok)]
     if seen.mean() < .5:
-        why.append("the marks on the sheet or on the frame are hidden or blurred")
+        why.append("the marks on the sheet or on the frame are hidden or blurred (filmed without the board? then: python3 any_film.py FILM)")
         return out
     size = float(np.median([s for s in S if s]))
     if not .95 < size < 1.4:

@@ -4,7 +4,7 @@
 
 **Two things first:** an adult has the plans of cables and pipes (byda.com.au), and the drill test of the thin folder, page 4, is done.
 
-**The day before, an adult is near. All of it, else the hour is too short:** print **01a twice**: you need only the widest smooth stick and its spare. A hole beside the field: dark and moist down to 15 cm? If not: water, two evenings before, another day. Mark 10 places with twigs, 2 rows, 40 cm apart, 3 m free to pull. Ten bits of paper as slips, 81 to 90, big numbers. Scale: 2 litres show about 2.0 kg, a second bottle: more, lift: less. Cord 2 m with end loops. Phone charged. **Your own guess: ______ kg**
+**The day before, an adult is near. All of it, else the hour is too short:** print **01a twice**: you need only the widest smooth stick and its spare. A hole beside the field: dark and moist down to 15 cm? If not: water, two evenings before, another day. Mark 8 places with twigs, 2 rows, 40 cm apart, 3 m free to pull. Eight bits of paper as slips, 81 to 88 (88 is a spare), big numbers. Scale: 2 litres show about 2.0 kg, a second bottle: more, lift: less. Cord 2 m with end loops. Phone charged. **Your own guess: ______ kg**
 
 **Pack:** sticks, slips, cord, small towel, scale, board with a ruler taped on, hammer, block of wood, screwdriver, trowel, phone on a stand, glasses for both, gloves, hat, this page, pen. In its own plastic bag: the scale's spare battery.
 
@@ -22,11 +22,11 @@
 | **81** | | out / 15 kg / broke / stone / other | **85** | | out / 15 kg / broke / stone / other |
 | **82** | | out / 15 kg / broke / stone / other | **86** | | out / 15 kg / broke / stone / other |
 | **83** | | out / 15 kg / broke / stone / other | **87** | | out / 15 kg / broke / stone / other |
-| **84** | | out / 15 kg / broke / stone / other | <b>8\_\_</b> | | out / 15 kg / broke / stone / other |
+| **84** | | out / 15 kg / broke / stone / other | **88** | | out / 15 kg / broke / stone / other |
 
 Date ____________ &nbsp; Soil: settled / firm lawn / dug bed &nbsp; Rain ____ days ago, watered ____ litres a square metre
 
-**In the evening.** The films show the kilos: the highest in the first 5 cm on the ruler. **Fewer than five good pulls? Tonight only copy the films to the computer, nobody reads them.** A second hour in the same ground goes on with the next slip, then read all. Phone page: the button **"Only one hour"** at the top. 15 kg: tap "limit". Broke, stone, other: tap "stone", the word into the note. Then "Save all results", give it to the chat. Or a photo of this page.
+**In the evening.** The films show the kilos: the highest in the first 5 cm on the ruler. **Fewer than five good pulls? Tonight only copy the films to the computer, nobody reads them.** A second hour in the same ground goes on with the next slip, then read all. Phone page **ENTER_PULLS.html** (docs/next_version/anchor_tests/results): the button **"Only one hour"** at the top. 15 kg: tap "limit". Broke, stone, other: tap "stone", the word into the note. Then "Save all results", give it to the chat. Or a photo of this page.
 
 **The rule, fixed on 24 December before any pull.** At least five good pulls, else no answer. The mark: **settled soil 2.7 kg**, dug bed 1.0, firm lawn 6.4. All over the mark: nearer to the high sum. None over it: nearer to the low sum. Mixed: not decided.
 

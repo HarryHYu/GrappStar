@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0d0b0c">
+<meta property="og:type" content="website">
+<meta property="og:title" content="GrappStar: stuck rover, a game">
+<meta property="og:description" content="Your rover is stuck. Throw the anchor, drill it in, winch yourself out. A game, not a simulation of the real machine.">
+<meta property="og:image" content="../media/press/grappstar-dart-holding.jpg">
+<meta property="og:image:alt" content="Computer picture: the dart holding in dark soil">
+<meta name="twitter:card" content="summary_large_image">
+<title>GrappStar: stuck rover</title>
+<meta name="description" content="A small game: throw the anchor dart, drill it in, winch your stuck rover out. On a field, a beach, Mars and the Moon.">
+<link rel="icon" href="../logo.svg" type="image/svg+xml">
+<style>
+:root{--o:#E8622C;--bone:#f7ead7;--dim:#bfab93;--ink:#0d0b0c;--blue:#2f6fe0}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden;background:var(--ink);color:var(--bone);font:600 16px/1.35 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;touch-action:none;user-select:none;-webkit-user-select:none}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
+.hud{position:fixed;left:0;right:0;top:0;display:flex;gap:8px;align-items:center;padding:calc(8px + env(safe-area-inset-top)) 10px 8px;pointer-events:none}
+.hud b{flex:1;font-size:15px;text-shadow:0 2px 4px #000;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+button{font:inherit;color:var(--bone);background:#241c19;border:2px solid #4a3a30;border-radius:10px;padding:8px 14px;min-height:42px;cursor:pointer;pointer-events:auto}
+button.go{background:var(--o);border-color:var(--o);color:#1b0d06}
+button:focus-visible{outline:3px solid var(--bone);outline-offset:2px}
+#hint{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(30px + env(safe-area-inset-bottom));width:min(94vw,520px);text-align:center;background:#000a;border-radius:12px;padding:9px 12px;pointer-events:none}
+#hint:empty{display:none}
+@media (orientation:portrait){#hint{bottom:auto;top:max(190px,24vh);font-size:17px}}
+#note{position:fixed;left:0;right:0;bottom:calc(5px + env(safe-area-inset-bottom));text-align:center;font-size:11px;font-weight:500;color:var(--dim);pointer-events:none;text-shadow:0 1px 2px #000}
+.screen{position:fixed;inset:0;display:flex;align-items:safe center;justify-content:center;background:#0d0b0ce8;overflow:auto;touch-action:pan-y;padding:16px}
+.screen[hidden],.hud[hidden]{display:none}
+.card{width:min(100%,460px);text-align:center;margin:auto}
+h1{font-size:clamp(34px,11vw,56px);letter-spacing:.02em;line-height:1;text-transform:uppercase}
+h1 span{color:var(--o)}
+h2{font-size:28px;margin-bottom:6px;text-transform:uppercase}
+p{margin:8px 0;color:var(--dim);font-weight:500}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:14px 0}
+.grid button{padding:6px 0;min-height:56px;line-height:1.1}
+.grid em{display:block;font-style:normal;font-size:10px;color:var(--dim)}
+#bDel{font-size:13px;padding:5px 10px;min-height:34px}
+.grid small{display:block;font-size:11px;color:var(--o);letter-spacing:1px}
+.grid button:disabled{opacity:.35;cursor:default}
+.row{display:flex;gap:10px;justify-content:center;margin-top:14px;flex-wrap:wrap}
+.stars{font-size:52px;color:var(--o);letter-spacing:6px}
+.stars i{color:#4a3a30;font-style:normal}
+.stars b{display:inline-block;animation:land .45s cubic-bezier(.3,1.6,.5,1) both}
+@keyframes land{from{opacity:0;transform:translateY(-60px) scale(2.6) rotate(-50deg)}to{opacity:1;transform:none}}
+#result{background:#0d0b0ca8}
+#heads{position:fixed;left:50%;transform:translateX(-50%);top:calc(60px + env(safe-area-inset-top));display:flex;gap:8px;white-space:nowrap}
+#heads[hidden]{display:none}
+#heads button.on{background:var(--o);border-color:var(--o);color:#1b0d06}
+h3{font-size:14px;text-transform:uppercase;color:var(--o);letter-spacing:.05em}
+#grid2{grid-template-columns:repeat(6,1fr);margin-top:6px}
+#acts{position:fixed;left:0;right:0;bottom:calc(88px + env(safe-area-inset-bottom));display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:0 8px;pointer-events:none}
+#acts[hidden]{display:none}
+#acts button{touch-action:none;font-size:14px;padding:6px 10px;min-height:40px}#acts button.on{background:var(--o);border-color:var(--o);color:#1b0d06}
+textarea{width:100%;margin-top:10px;background:#1a1410;color:var(--bone);border:2px solid #4a3a30;border-radius:10px;padding:8px;font:500 14px/1.4 system-ui,sans-serif;resize:none}
+body:has(.screen:not([hidden])) #note{display:none}
+@media (min-width:1000px) and (min-height:650px){#hint{font-size:28px;width:min(80vw,960px)}.hud b{font-size:28px}button{font-size:22px;min-height:60px}.card{width:min(100%,620px)}p{font-size:22px}.grid button{font-size:24px;min-height:70px}h3{font-size:20px}#note{font-size:16px}}
+#heads button.look{animation:look .7s ease-in-out infinite alternate}
+@keyframes look{from{box-shadow:0 0 0 0 #ffd23f}to{box-shadow:0 0 0 7px #ffd23f66;border-color:#ffd23f}}
+@media (max-height:500px){
+  #hint{font-size:13px;padding:5px 10px;bottom:calc(22px + env(safe-area-inset-bottom));width:min(70vw,520px)}
+  h1{font-size:30px}h3{font-size:12px}#grid2{grid-template-columns:repeat(6,1fr)}#grid2 button{min-height:40px}#acts{bottom:calc(58px + env(safe-area-inset-bottom))}.grid{grid-template-columns:repeat(10,1fr);gap:4px;margin:8px 0}.card{width:min(100%,560px)}p{margin:4px 0}.row{margin-top:8px}.stars{font-size:40px}
+}
+@media (max-width: 380px) { #title { font-size: 13px } }
+@media (max-width: 340px) { #title { font-size: 11px; white-space: normal } .hud { gap: 5px } .hud button { padding: 6px 9px; min-width: 42px } }
+/* one thumb: on an upright phone the choice buttons sit at the bottom, under the rover */
+@media (orientation:portrait){#heads{top:auto;bottom:calc(30px + env(safe-area-inset-bottom))}#acts{bottom:calc(28px + env(safe-area-inset-bottom));gap:6px}}
+</style>
+</head>
+<body>
+<main style="display:contents">
+<noscript><p style="position:relative;z-index:99;max-width:32em;margin:0 auto;padding:16px;background:#181513;color:#f4efe8;font:1rem/1.5 system-ui,sans-serif">This page needs JavaScript. <a href="../machine.html" style="color:#E8622C">See the pictures and numbers instead</a>, or go <a href="../index.html" style="color:#E8622C">back to the start</a>.</p></noscript>
+<canvas id="c" aria-label="Game field. Swipe to throw, tap to drill, hold to winch. The space bar taps and holds too."></canvas>
+<div class="hud" id="hud" hidden><button id="bMenu" aria-label="Levels">☰</button><b id="title"></b><button id="bAgain" aria-label="Start this level again">↻</button><button id="bMute" aria-label="Sound on or off">🔊</button></div>
+<div id="heads" hidden><button id="hDrill">▼ Drill head</button><button id="hBlade">◣ Blade head</button></div>
+<div id="acts" hidden></div>
+<div id="hint" role="status"></div>
+<div id="note">A game, not a simulation of the real machine.</div>
+<div class="screen" id="menu"><div class="card">
+  <h1>Grapp<span>Star</span></h1>
+  <p>Your rover is stuck. Throw the anchor, drill it in, winch yourself out.</p>
+  <div class="grid" id="grid"></div>
+  <p id="total"></p>
+  <h3 role="heading" aria-level="2">Stuck for real</h3>
+  <div class="grid" id="grid2"></div>
+  <div class="row"><button class="go" id="bPlay">Play</button><button id="bDaily">Daily throw</button><button id="bMute2">Sound: on</button></div>
+  <p><button id="bDel" hidden>Delete best times</button></p>
+  <p style="font-size:12px">A game, not a simulation of the real machine.</p>
+  <p style="font-size:13px"><a href="../index.html" style="color:var(--dim);pointer-events:auto;display:inline-block;padding:12px">← Back to GrappStar</a></p>
+</div></div>
+<div class="screen" id="result" hidden><div class="card">
+  <h2 id="rTitle"></h2><div class="stars" id="rStars"></div><p id="rText"></p>
+  <div id="share" hidden><textarea id="shareText" rows="3" readonly aria-label="Your result"></textarea><div class="row"><button id="bCopy">Share</button></div></div>
+  <p id="rStop" hidden><a href="../stop_in_time/index.html" style="color:var(--o);font-weight:700;pointer-events:auto">▶ One more game: STOP IN TIME</a></p>
+  <div class="row"><button id="rMenu">Levels</button><button id="rAgain">Again</button><button class="go" id="rNext">Next</button></div>
+</div></div>
+</main>
+<script>
+"use strict";
+(() => {
+const $ = id => document.getElementById(id), cv = $("c"), cx = cv.getContext("2d");
+const clamp = (v, a, b) => v < a ? a : v > b ? b : v, lerp = (a, b, t) => a + (b - a) * t;
+const hash = n => { const s = Math.sin(n * 127.1 + 311.7) * 43758.5453; return s - Math.floor(s); };
+const OR = "#E8622C", BLUE = "#2f6fe0", M = 1.25;          // M: rover and dart are drawn and thrown this much larger
+
+/* ---------- places ---------- */
+const PLACES = {
+  field: { g: 9.81, k: 1,   sky: ["#10161a", "#3a3430"], far: "#1d2620", ground: [92, 62, 42], soft: [58, 38, 26], stone: [128, 122, 112], speed: .8 },
+  beach: { g: 9.81, k: 1,   sky: ["#0d1620", "#4a3a34"], far: "#14303a", ground: [176, 142, 96], soft: [120, 92, 62], stone: [122, 118, 116], speed: .8 },
+  mars:  { g: 3.71, k: 1.6, sky: ["#1a0f0e", "#6a3a28"], far: "#4a2418", ground: [160, 78, 44], soft: [108, 46, 28], stone: [112, 68, 52], speed: 1.15 },
+  moon:  { g: 1.62, k: 2.4, sky: ["#000000", "#08080c"], far: "#2a2a2e", ground: [120, 118, 116], soft: [70, 69, 70], stone: [168, 166, 160], speed: 1.7 }
+};
+const SPEED = [0, 3.8, 6.0, 7.2];      // m/s with 1, 2, 3 springs (calculated for the planned launcher)
+
+/* ---------- levels ----------
+   soft: [from, to, grip]  stones: [x, radius]  who: [kind, from, to, speed]
+   need/top: the pull must stay between them (0..1)  dig: how fast the rover sinks when the pull is too weak
+   see: how much of the flight path is shown  pulses: rope pulses in flight  beat: seconds of the drill beat  */
+const LEVELS = [
+  { name: "The wet field", place: "field", springs: 2, easy: 1, soft: [[.9, 9, 1]], stones: [], who: [], need: .18, top: 1.3, dig: 0, see: .75, pulses: 0, beat: 1.05, goal: 1.1, surge: 0, wind: 0, tip: "Swipe up and to the right, then let go." },
+  { name: "Stones", place: "field", springs: 2, easy: 1, soft: [[1.7, 3.6, 1], [3.9, 5.2, .9]], stones: [[1.45, .17], [3.75, .16]], who: [], need: .25, top: 1.3, dig: 0, see: .7, pulses: 0, beat: 1.0, goal: 1.3, surge: 0, wind: 0, tip: "Land on the soft soil. Stones do not take the drills." },
+  { name: "Mind the neighbour", place: "field", springs: 3, easy: 1, soft: [[3.2, 6, 1]], stones: [[2.7, .18], [6.3, .24]], who: [["astro", 2.0, 2.6, .35]], need: .28, top: 1.3, dig: 0, see: .65, pulses: 1, beat: .95, goal: 1.4, surge: 0, wind: 0, tip: "Throw over him. In flight, tap once: the rope pulses and the dart falls shorter." },
+  { name: "Dry sand", place: "beach", springs: 2, heads: 1, soft: [[2.2, 3.7, .95, "sand"]], stones: [[1.7, .18], [4.2, .22]], who: [["pirate", 4.8, 5.5, .3]], need: .34, top: .86, dig: .1, see: .55, pulses: 1, beat: .92, goal: 1.4, surge: 0, wind: 0, tip: "Loose sand: drills do not hold. Choose the BLADE head." },
+  { name: "Wet shore", place: "beach", springs: 3, heads: 1, soft: [[2.8, 4.4, .9]], stones: [[2.4, .22], [5.0, .28]], who: [["pirate", 1.5, 2.0, .35]], need: .38, top: .83, dig: .12, see: .45, pulses: 2, beat: .9, goal: 1.6, surge: .02, wind: -.9, tip: "Firm ground: a blade skates on it. Pick the head. The wind pushes back." },
+  { name: "Red drift", place: "mars", springs: 2, heads: 1, soft: [[6.4, 9, 1, "sand"]], stones: [[4.6, .45], [10, .5]], who: [["martian", 3.0, 4.0, .7]], need: .38, top: .83, dig: .11, see: .45, pulses: 2, beat: .9, goal: 2.2, surge: .03, wind: 0, tip: "A loose drift. Which head holds in it?" },
+  { name: "Behind the hump", place: "mars", springs: 3, heads: 1, soft: [[7.2, 8.4, .92, "sand"], [8.6, 9.8, .92]], stones: [[6.4, .55], [10.6, .7], [12, .5]], who: [["martian", 3.6, 5.6, 1.2]], need: .4, top: .81, dig: .12, see: .38, pulses: 3, beat: .86, goal: 2.4, surge: .04, wind: 0, tip: "Two patches, sand and soil. Land in one with the right head." },
+  { name: "One sixth", place: "moon", springs: 2, heads: 1, soft: [[13, 17, 1]], stones: [[9.5, .7], [19, .9]], who: [["astro", 6, 8, .7]], need: .4, top: .81, dig: .1, see: .38, pulses: 3, beat: .9, goal: 3, surge: .03, wind: 0, tip: "On the Moon it flies a long way. Do not swipe TOO hard." },
+  { name: "Crater rim", place: "moon", springs: 3, heads: 1, soft: [[14.8, 18, .9, "sand"]], stones: [[13.4, 1], [19.4, 1.1], [23, .9]], who: [["astro", 8, 11, 1.1]], need: .42, top: .82, dig: .11, see: .34, pulses: 3, beat: .86, goal: 3.2, surge: .04, wind: 0, tip: "Deep dust. You know which head." },
+  { name: "The long night", place: "moon", springs: 3, heads: 1, soft: [[18.8, 21.4, .86]], stones: [[9, .8], [17.6, 1.1], [23, 1.2], [26, 1]], who: [["astro", 5.5, 8, 1.5], ["martian", 12, 15.5, 1.8]], need: .44, top: .8, dig: .12, see: .28, pulses: 3, beat: .8, goal: 3.6, surge: .05, wind: 0, tip: "Everything you have learned." }
+];
+
+/* ---------- "Stuck for real": six short levels, one idea each; at most 12 words of text ---------- */
+const flat = { springs: 2, stones: [], who: [], need: .2, top: 1.3, dig: 0, see: .7, pulses: 0, beat: 1.0, surge: 0, wind: 0, goal: 1.2, soft: [[1.6, 4.5, 1]] };
+const PACK = [
+  { ...flat, lesson: "back", name: "Back out first", place: "beach", sink: .3, tip: "Stuck? Before anything else, hold Reverse.",
+    learn: "Driving straight back out is the cheapest rescue: try it first." },
+  { ...flat, lesson: "rope", preset: 1, name: "High rope", place: "field", tip: "Hold to winch. If it tips, lower the rope.",
+    learn: "A rope that leaves high tips the rover over its nose: keep it low." },
+  { ...flat, lesson: "blade", name: "Two blades", place: "beach", heads: 1, easy: 1, soft: [[1.7, 4.4, 1, "sand"]], tip: "Pick a blade, throw, then hold gently.",
+    learn: "A blade that rides on top slides home; one that dives holds." },
+  { ...flat, lesson: "wheels", preset: 1, pulse: 1, name: "Wheels and winch", place: "field", sink: .1, goal: 2.4, tip: "Hold only while the winch pulls.",
+    learn: "Wheels turning slowly with the pull help a lot; alone they dig in." },
+  { ...flat, lesson: "ground", labels: 1, name: "Choose the ground", place: "beach", springs: 3, soft: [[1.6, 3.2, .9, "sand"], [3.8, 5.6, 1]], stones: [[3.45, .2]], tip: "Loose sand does not hold the drills. Find firm soil.",
+    learn: "The same anchor holds far more in firm soil than in loose sand." },
+  { ...flat, lesson: "all", pulse: 1, heads: 1, easy: 1, name: "All together", place: "moon", sink: .6, goal: 2.8, soft: [[9, 17, 1, "sand"]], tip: "Reverse, lower the rope, diving blade, wheels with the winch.",
+    learn: "Back out first; then rope low, anchor that holds, wheels with the pull." }
+];
+
+/* ---------- the daily throw: the same place for everybody, made from the date ---------- */
+const today = () => new Date().toISOString().slice(0, 10);
+const groundOf = date => { let h = 2166136261; for (const c of date) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return (h >>> 0) % 200; };
+function dailyLevel(date, no = groundOf(date)) {                 // 200 grounds; the date picks one, the same for everybody
+  let n = no * 97 + 11;
+  const r = () => hash(n++ * 1.37), place = ["field", "beach", "mars", "moon"][Math.floor(r() * 4)], springs = r() < .5 ? 2 : 3;
+  const P = PLACES[place], reach = SPEED[springs] ** 2 / P.g, k = P.k, far = no % 2 === 1, sand = r() < .4;
+  const a = reach * (far ? .5 : .45 + r() * .2), b = reach * (far ? 1.02 : Math.min(1, a / reach + .24));
+  return { name: far ? "longest rope" : "fastest rescue", far, date, no, place, springs, heads: 1, soft: [[a, b, .92, sand ? "sand" : ""]], stones: [[a - .5 * k, .18 * k], [b + .55 * k, .24 * k]], who: [[["astro", "pirate", "martian"][Math.floor(r() * 3)], reach * .2, reach * .34, .4 * k]],
+    need: .38, top: .83, dig: .11, see: .36, pulses: 2, beat: .9, goal: 1.3 + k, surge: .03, wind: place === "beach" ? -.6 : 0, tip: far ? "Today: the LONGEST rope that still gets you out." : "Today: the FASTEST rescue." };
+}
+
+/* ---------- kept in the browser ---------- */
+let save = { best: {}, mute: false };
+try { save = Object.assign(save, JSON.parse(localStorage.getItem("grappstar-game")) || {}); } catch (e) {}
+if (!save.time) save.time = Object.fromEntries(Object.entries(save.best).filter(([, b]) => b.t).map(([i, b]) => [i, b.t]));
+const keep = () => { try { localStorage.setItem("grappstar-game", JSON.stringify(save)); } catch (e) {} };
+
+/* ---------- sound, all made here ---------- */
+let ac = null, motor = null, tapped = false;
+for (const n of ["pointerdown", "keydown"]) addEventListener(n, () => { tapped = true; }, true);
+const audio = () => { if (!tapped) return null; if (!ac) { try { ac = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { return null; } } if (ac.state === "suspended") ac.resume(); return ac; };
+function tone(f, dur, type = "sine", vol = .2, to = 0, at = 0) {
+  const a = audio(); if (!a || save.mute) return;
+  const t = a.currentTime + at, o = a.createOscillator(), g = a.createGain();
+  o.type = type; o.frequency.setValueAtTime(f, t); if (to) o.frequency.exponentialRampToValueAtTime(to, t + dur);
+  g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(.001, t + dur);
+  o.connect(g).connect(a.destination); o.start(t); o.stop(t + dur + .02);
+}
+function noise(dur, freq, vol = .3, at = 0) {
+  const a = audio(); if (!a || save.mute) return;
+  const n = Math.floor(a.sampleRate * dur), b = a.createBuffer(1, n, a.sampleRate), d = b.getChannelData(0);
+  for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / n) ** 2;
+  const s = a.createBufferSource(), f = a.createBiquadFilter(), g = a.createGain();
+  s.buffer = b; f.type = "lowpass"; f.frequency.value = freq; g.gain.value = vol;
+  s.connect(f).connect(g).connect(a.destination); s.start(a.currentTime + at);
+}
+const SFX = {
+  throw: () => { tone(420, .22, "triangle", .3, 90); noise(.25, 2400, .2); },
+  thud: () => { noise(.3, 320, .8); tone(90, .2, "sine", .4, 40); },
+  clank: () => { tone(780, .3, "square", .12, 500); tone(1170, .25, "triangle", .12); noise(.1, 4000, .2); },
+  pulse: () => { tone(160, .18, "sawtooth", .18, 320); tone(320, .12, "triangle", .15, 160, .08); },
+  good: () => { tone(330, .12, "square", .1, 500); noise(.18, 900, .3); },
+  slip: () => { tone(140, .15, "square", .1, 90); },
+  snap: () => { noise(.4, 3000, .6); tone(600, .4, "sawtooth", .2, 60); },
+  beep: () => { for (let i = 0; i < 4; i++) tone(1000, .09, "square", .12, 0, i * .12); },
+  star: i => { const f = [988, 1175, 1397][i]; tone(f, .07, "square", .1); tone(f * 1.335, .28, "square", .1, 0, .07); },     // a coin
+  hit: () => { noise(.12, 1500, .6); tone(220, .16, "square", .2, 80); },
+  out: () => { tone(280, .35, "triangle", .3, 1100); noise(.2, 1200, .25); },
+  tip: () => { tone(240, .45, "sawtooth", .2, 50); noise(.45, 700, .8, .15); },
+  sink: () => { tone(120, .8, "sawtooth", .2, 35); noise(.8, 200, .5); },
+  tick: () => tone(1500, .03, "square", .05)
+};
+function hum(level) {                                      // the winch motor, louder and higher with the pull
+  const a = ac; if (!a) return;
+  if (!motor) { const o = a.createOscillator(), f = a.createBiquadFilter(), g = a.createGain(); o.type = "sawtooth"; f.type = "lowpass"; f.frequency.value = 500; g.gain.value = 0; o.connect(f).connect(g).connect(a.destination); o.start(); motor = { o, g }; }
+  motor.o.frequency.setTargetAtTime(55 + level * 110, a.currentTime, .05);
+  motor.g.gain.setTargetAtTime(save.mute || level <= 0 ? 0 : .05 + level * .05, a.currentTime, .05);
+}
+
+/* ---------- the state of one level ---------- */
+let G = null, W = 0, H = 0, DPR = 1, cam = { x: 2, y: 1, z: 60 }, clock = 0;
+const place = () => PLACES[G.L.place];
+const land = x => { const k = place().k; return (Math.sin(x * 1.7 / k) * .045 + Math.sin(x * .63 / k + 2) * .07 - .06) * k * clamp((x - .9 * k) / k, 0, 1); };
+const origin = () => { const k = place().k; return { x: G.rx + .28 * k * M, y: (.86 - G.sink * .14) * k * M }; };
+
+function start(i, date) {
+  const L = i < 0 ? dailyLevel(date || today()) : i >= 100 ? PACK[i - 100] : LEVELS[i], head = G && G.i === i ? G.head : L.lesson && L.heads ? "ride" : "drill";
+  G = { i, L, head, shake: 0, landed: 0, state: "aim", rx: 0, sink: 0, t: 0, throws: 0, hitSomeone: false, depth: 0, taps: 0, T: 0, strain: 0, holding: false, drag: null, dart: null, trail: [], pulses: L.pulses, waves: [], bits: [], say: null, pulled: 0, msg: "", wait: 0, wheel: 0, idle: 0, orbit: 0,
+    who: L.who.map(([kind, a, b, v], j) => ({ kind, a, b, v, x: (a + b) / 2, dir: j % 2 ? -1 : 1, jump: 0, curse: 0 })) };
+  $("menu").hidden = $("result").hidden = true; $("hud").hidden = false;
+  $("title").textContent = i < 0 ? `Daily ${L.no + 1}: ${L.name}` : i >= 100 ? `Real ${i - 99}. ${L.name}` : `${i + 1}. ${L.name}`;
+  Object.assign(G, { sink: L.sink || 0, maxSink: 0, fails: 0, rev: false, reversed: false, dir: 1, tilt: 0, phase: 0, big: null, high: L.lesson === "rope" || L.lesson === "all" ? true : undefined });
+  if (L.preset) place0();
+  hint(L.tip); heads(); acts(); camTo(true);
+}
+function place0() {                                        // the anchor is already in the ground
+  const k = place().k, x = 3.1 * k;
+  G.dart = { x, y: land(x) + .07 * k * M, ang: -.12 }; G.depth = 1; G.grip = 1; G.patch = G.L.soft[0]; G.head = "drill"; toWinch();
+}
+const shout = text => { G.big = { text, t: 1.5 }; };
+function acts() {                                          // the buttons of "Stuck for real"
+  const box = $("acts"), L = G && G.L, list = [];
+  if (L && L.lesson) {
+    const calm = G.state === "aim" || (L.preset && G.state === "winch" && G.T < .05);
+    if ((L.lesson === "back" || L.lesson === "all") && G.state === "aim" && !G.reversed) list.push(["◀ Reverse (hold)", G.rev, "rev"]);
+    if (G.high !== undefined && calm) list.push(["Rope high", G.high, "hi"], ["Rope low", !G.high, "lo"]);
+    if (L.heads && G.state === "aim") list.push(["Blade on top", G.head === "ride", "ride"], ["Blade that dives", G.head === "dive", "dive"]);
+  }
+  const key = list.map(a => a[2] + (a[1] ? 1 : 0)).join();
+  if (box.dataset.key === key) return;
+  box.dataset.key = key; box.hidden = !list.length;
+  const have = [...box.children];
+  if (have.map(b => b.dataset.a).join() !== list.map(a => a[2]).join()) {
+    box.textContent = "";
+    for (const [label, , a] of list) {
+      const b = document.createElement("button"); b.textContent = label; b.dataset.a = a;
+      if (a === "rev") { b.addEventListener("pointerdown", e => { e.preventDefault(); audio(); G.rev = true; }); for (const n of ["pointerup", "pointercancel", "pointerleave"]) b.addEventListener(n, () => { if (G) G.rev = false; }); }
+      else b.onclick = () => { audio(); act(a); };
+      box.appendChild(b);
+    }
+  }
+  list.forEach(([, on], i) => box.children[i].classList.toggle("on", !!on));
+}
+function act(a) {
+  if (a === "hi" || a === "lo") { G.high = a === "hi"; SFX.tick(); }
+  else if (a === "ride" || a === "dive") { G.head = a; SFX.tick(); }
+  else if (a === "rev") G.rev = true;
+}
+const eye = () => {                                        // where the rope leaves the rover, high on a post or low at the nose
+  const k = place().k * M, x = (G.high ? .2 : .5) * k, y = (G.high ? 1.15 : .3) * k, px = .32 * k, py = .15 * k, c = Math.cos(-G.tilt), sn = Math.sin(-G.tilt);
+  return { x: G.rx + px + c * (x - px) - sn * (y - py), y: py + sn * (x - px) + c * (y - py) };
+};
+function reverse(dt) {
+  const k = place().k;
+  G.sink = Math.max(G.L.lesson === "all" ? .25 : 0, G.sink - dt * .35); G.rx -= dt * .65 * k; G.wheel -= dt * 9; hum(.4);
+  if (Math.random() < dt * 20) crumbs(G.rx + .4 * k, .05 * k, 2, rgb(place().ground, 1.2), 1.6);
+  if (G.L.lesson === "all" && G.rx < -.4 * k) { G.rev = false; G.reversed = true; hum(0); SFX.slip(); shout("NOT ENOUGH YET"); }
+  else if (G.rx < -1.1 * k) { G.rev = false; G.reversed = true; G.dir = -1; hum(0); finish(true); }
+}
+function pulsing(dt) {                                     // the winch pulls in beats; hold to let the wheels turn
+  const L = G.L, k = place().k; G.phase += dt / 1.5; const pull = G.phase % 1 < .55, on = G.holding;
+  if (pull && G.wasPull === false) SFX.pulse(); G.wasPull = pull;
+  G.shown = G.T = pull ? .6 : .1; hum(pull ? .35 : 0);
+  if (on) G.wheel += dt * (pull ? 8 : 18);
+  if (G.high && pull) { G.tilt = Math.min(1.4, G.tilt + dt * (on ? 1.7 : 1.1)); if (G.tilt >= 1.4) return tipped(); return; }
+  G.tilt = Math.max(0, G.tilt - dt * 3);
+  if (pull && on) { G.pulled += dt * .9; G.rx += dt * .55 * k * (G.dart.x - G.rx > 1.6 * k ? 1 : 0); G.sink = Math.max(0, G.sink - dt * .3); if (Math.random() < dt * 14) crumbs(G.rx - .5 * k, .05 * k, 2, rgb(place().ground, 1.2), 1.6); }
+  else if (!pull && on) { G.sink = Math.min(1, G.sink + dt * .9); G.maxSink = Math.max(G.maxSink, G.sink); if (Math.random() < dt * 22) crumbs(G.rx - .5 * k, .05 * k, 2, rgb(place().ground, 1.2), 2.4); }
+  if (G.sink >= 1) { hum(0); SFX.sink(); return finish(false); }
+  if (G.pulled >= L.goal) { hum(0); return finish(true); }
+}
+function tipped() { G.fails++; G.holding = false; G.T = 0; hum(0); SFX.tip(); G.shake = .4; shout("TIPPED OVER"); G.state = "tipped"; G.wait = 1.2; }
+function hint(t) { if (G && G.L.lesson && t && t !== G.L.tip) return; $("hint").textContent = t; }
+function heads() { const on = !!(G && G.L.heads && !G.L.lesson && G.state === "aim"); if ($("heads").hidden === on) $("heads").hidden = !on; if (G) { $("hDrill").classList.toggle("on", G.head === "drill"); $("hBlade").classList.toggle("on", G.head === "blade"); $("hBlade").classList.toggle("look", needBlade()); } }
+const needBlade = () => !!(G && G.L.heads && !G.L.lesson && G.head === "drill" && G.L.soft.every(s => s[3] === "sand"));
+function pick(h) { if (!G || G.state !== "aim") return; G.head = h; heads(); SFX.tick(); hint(h === "drill" ? "Drill head: holds in firm soil, hardly in loose sand." : "Blade head: drag it in gently. Holds in sand, skates on firm ground."); }
+function sparks(x, y, n) { const k = place().k; for (let i = 0; i < n; i++) { const a = .2 + Math.random() * 2.7, v = (1 + Math.random() * 2.2) * k; G.bits.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, t: .15 + Math.random() * .25, col: Math.random() < .5 ? "#fff1c4" : "#ffab3d", r: .012 * k, spark: 1 }); } }
+function bubble(x, y, text, sec = 1.8) { G.say = { x, y, text, t: sec }; }
+function crumbs(x, y, n, col, up = 2) { const k = place().k; for (let i = 0; i < n; i++) G.bits.push({ x, y, vx: (Math.random() - .5) * up * k, vy: Math.random() * up * k, t: .5 + Math.random() * .7, col, r: (.015 + Math.random() * .03) * k }); }
+
+/* ---------- throwing ---------- */
+function aimFrom(drag) {                                   // swipe direction = throw direction, swipe length = speed
+  const dx = drag.x - drag.x0, dy = drag.y - drag.y0, len = Math.hypot(dx, dy), full = Math.min(W, H) * .42;
+  if (len < 18) return null;
+  const a = clamp(Math.atan2(-dy, dx), .14, 1.4), p = clamp(len / full, 0, 1);
+  return { a, p, v: SPEED[G.L.springs] * (.4 + .6 * p), over: len / full };
+}
+function fire(aim) {
+  if (G.L.place === "moon" && aim.over > 1.75) { orbit(); return; }
+  const o = origin();
+  G.dart = { x: o.x, y: o.y, vx: Math.cos(aim.a) * aim.v, vy: Math.sin(aim.a) * aim.v, ang: aim.a };
+  G.trail = [[o.x, o.y]]; G.state = "fly"; G.throws++; G.pulses = G.L.pulses; G.waves = []; G.sinceTrail = 0;
+  SFX.throw(); hint(G.pulses ? `Tap to pulse the rope (${G.pulses} left)` : "");
+}
+function orbit() { G.state = "orbit"; G.orbit = 0; SFX.throw(); hint("That was too strong..."); const o = origin(); G.dart = { x: o.x, y: o.y, vx: 16, vy: 7, ang: .4 }; G.trail = [[o.x, o.y]]; }
+function pulse() {
+  if (G.state !== "fly" || G.pulses <= 0) return;
+  G.pulses--; G.dart.vx *= .62; if (G.dart.vy > 0) G.dart.vy *= .7;
+  G.waves.push(0); SFX.pulse(); hint(G.pulses ? `Tap to pulse the rope (${G.pulses} left)` : "");
+}
+function miss(text, sound) {
+  if (sound) sound();
+  G.state = "miss"; G.wait = 1.6; hint(text);
+  if (G.L.lesson) G.fails++;
+  const stone = /stone/i.test(text), spin = /spin/.test(text), k = place().k;
+  shout(/Ouch/.test(text) ? "OUCH!" : stone ? "CLONK!" : spin ? "SAND SHOWER!" : /skates/.test(text) ? "SURFING HOME!" : /ripped/.test(text) ? "YOINK!" : /close/.test(text) ? "BONK!" : /Hard/.test(text) ? "BOING!" : "BYE BYE!");
+  if (G.dart) G.bounce = { vx: spin ? 0 : (stone ? -2.4 : -1.1) * k, vy: (spin ? .6 : stone ? 3 : 2.2) * k, spin: spin ? 38 : 13, sand: spin };
+}
+function fly(dt) {
+  const d = G.dart, P = place(), k = P.k, o = origin(), ts = dt * P.speed;
+  for (let n = 0; n < 4; n++) {
+    const s = ts / 4;
+    d.vx += G.L.wind * s; d.vy -= P.g * s; d.x += d.vx * s; d.y += d.vy * s; d.ang = Math.atan2(d.vy, d.vx);
+    for (const w of G.who) {
+      if (Math.hypot(d.x - w.x, d.y - (land(w.x) + .62 * k)) < .34 * k) {
+        w.curse = 2.2; w.jump = 1; G.hitSomeone = true; bubble(w.x, land(w.x) + 1.55 * k, "#@%&*!", 2);
+        d.vx = -d.vx * .15; return miss("Ouch. That costs a star. Throw again.", () => { SFX.hit(); SFX.beep(); });
+      }
+    }
+    for (const [sx, r] of G.L.stones) {
+      if (Math.hypot(d.x - sx, d.y - (land(sx) + r * .45)) < r + .03 * k) { crumbs(d.x, d.y, 14, "#ffd9a0"); return miss("Clank. A stone. Throw again.", SFX.clank); }
+    }
+    if (d.y <= land(d.x) + .06 * k) return touch();
+    if (d.x > o.x + 60 || d.x < -3) return miss("Gone. Try again.");
+  }
+  G.sinceTrail += ts; if (G.sinceTrail > .02) { G.trail.push([d.x, d.y]); G.sinceTrail = 0; }
+}
+function touch() {
+  const d = G.dart, k = place().k; d.y = land(d.x) + .07 * k * M; d.ang = -.12;
+  let patch = G.L.soft.find(([a, b]) => d.x >= a && d.x <= b);
+  crumbs(d.x, d.y, 34, rgb(place().ground, 1.35), 2.6); SFX.thud(); G.shake = .3;
+  if (d.x - G.rx < 1.0 * k * M) return miss("Too close: no room to pull. Throw farther.");
+  if (!patch && G.L.easy) patch = [0, 0, .8];                              // the first levels forgive
+  if (!patch) return miss("Hard ground: nothing gets in. Aim for the soft patches.");
+  const sand = patch[3] === "sand";
+  G.grip = patch[2]; G.patch = patch; G.depth = 0; G.taps = 0; G.beat = 0; G.flash = null;
+  if (G.head !== "drill") { G.state = "set"; G.T = 0; G.skate = 0; G.firm = G.L.lesson ? G.head === "ride" : !sand; hint("Hold gently to drag the blade in. Let go before the red."); return; }
+  if (sand) return miss("The drills spin in loose sand and hold nothing. Try the BLADE head.", SFX.slip);
+  G.state = "drill"; hint("Tap when the ring says NOW!");
+}
+function toWinch() {
+  G.state = G.L.pulse ? "pulse" : "winch"; G.phase = .7; G.T = 0; G.strain = 0; G.idle = 0; G.holding = false;
+  hint(G.L.top > 1 ? "Hold to winch. The wheels help." : "Hold to winch, let go to rest. Keep the needle in the green.");
+}
+function setBlade(dt) {                                                  // the blade digs in while it is dragged gently
+  const d = G.dart, k = place().k;
+  G.T = clamp(G.T + (G.holding ? .5 : -.85) * dt, 0, 1); G.shown = G.T; G.need = .14; G.top = .68;
+  hum(G.holding ? .2 + G.T * .6 : 0);
+  if (G.T > G.need && G.T <= G.top) {
+    d.x -= dt * (G.head === "ride" ? .5 : .14) * k; d.ang = -.12 + G.depth * .35; d.y = land(d.x) + (.07 - G.depth * .05) * k * M;
+    if (Math.random() < dt * 30) crumbs(d.x - .2 * k, land(d.x), 2, rgb(place().soft, 1.5), 1.2);
+    if (G.firm) { G.skate += dt; if (Math.random() < dt * 25) sparks(d.x, land(d.x), 2); if (G.skate > 1.1) { hum(0); G.holding = false; return miss("The blade skates over firm ground. Try the DRILL head.", SFX.clank); } }
+    else { const was = G.depth; G.depth = Math.min(1, G.depth + dt * .55); if (Math.floor(was * 4) < Math.floor(G.depth * 4)) SFX.good(); }
+  } else if (G.T > G.top) { G.depth = Math.max(0, G.depth - dt * .5); G.shake = .12; if (Math.random() < dt * 8) SFX.slip(); }
+  if (G.depth >= 1) { SFX.good(); G.shake = .25; toWinch(); }
+}
+
+/* ---------- drilling: tap on the beat ---------- */
+const beatPhase = () => (G.beat % G.L.beat) / G.L.beat;          // 1 = on the beat
+function drillTap() {
+  if (G.state !== "drill" || G.beat < .25) return;
+  const p = beatPhase(), off = Math.min(Math.abs(p - .8), 1) * G.L.beat;      // seconds away from the good moment
+  G.taps++;
+  let gain, word; const kind = G.L.easy || G.L.lesson;
+  if (off < .085) { gain = kind ? .36 : .24; word = "Perfect!"; SFX.good(); tone(880, .15, "triangle", .15); }
+  else if (off < .2) { gain = kind ? .3 : .18; word = "Good!"; SFX.good(); }
+  else { gain = kind ? .18 : .09; word = p < .8 && p > .3 ? "Too early" : "Too late"; SFX.slip(); }
+  G.depth = Math.min(1, G.depth + gain); G.flash = { text: word, t: .6 };
+  const d = G.dart; crumbs(d.x, d.y, 12, rgb(place().soft, 1.5), 1.8); sparks(d.x, land(d.x) + .03, gain > .2 ? 26 : gain > .1 ? 14 : 4); G.shake = gain > .2 ? .24 : .14;
+  if (G.depth >= 1 || G.taps >= 8) toWinch();
+}
+
+/* ---------- winching ---------- */
+const topNow = () => Math.min(1.4, G.L.top * (.72 + .28 * G.depth) * (.8 + .2 * G.grip) * (G.L.top > 1 ? 1 : 1.04));
+function winch(dt) {
+  const L = G.L, k = place().k;
+  if (G.high !== undefined) {                              // high rope: the pull tips the rover before it moves it
+    G.tilt = G.high && G.holding ? Math.min(1.4, G.tilt + dt * 1.2) : Math.max(0, G.tilt - dt * 3);
+    if (G.tilt >= 1.4) return tipped();
+    if (G.high) { G.T = G.shown = clamp(G.T + (G.holding ? .62 : -.85) * dt, 0, 1); G.need = .2; G.top = 1.3; hum(G.holding ? .3 + G.T * .5 : 0); return; }
+  }
+  G.T = clamp(G.T + (G.holding ? .62 : -.85) * dt, 0, 1);
+  const bump = L.surge * Math.max(0, Math.sin(G.t * 2.3) * Math.sin(G.t * 3.7 + 1)) * 2.2;     // the rover jerks on stones
+  G.shown = clamp(G.T + (G.T > .2 ? bump : 0), 0, 1.1);
+  const top = topNow(), need = Math.min(L.need, top - .14);
+  G.need = need; G.top = top;
+  if (G.shown > top) { G.strain += dt * (1 + (G.shown - top) * 7); if (Math.random() < dt * 14) { crumbs(G.dart.x - .2 * k, land(G.dart.x), 2, rgb(place().soft, 1.3), 1); SFX.tick(); } }
+  else G.strain = Math.max(0, G.strain - dt * .8);
+  if (G.strain > .85) {
+    G.T = 0; G.strain = 0; hum(0); G.holding = false; G.shake = .4; SFX.snap(); crumbs(G.dart.x, G.dart.y, 30, rgb(place().soft, 1.3), 3); G.dart.x -= .5 * k; G.dart.ang = .7;
+    return miss("It ripped out! Pull more gently. Throw again.");
+  }
+  if (G.shown >= need) {
+    const v = (.24 + (G.shown - need) * .55) * (.5 + L.goal * .22) * (L.easy && !L.lesson ? 1.9 : 1);
+    G.pulled += v * dt; G.rx += v * dt * .55 * Math.min(1, (G.dart.x - G.rx - 1.1 * k * M) > 0 ? 1 : 0); G.sink = Math.max(0, G.sink - dt * .25); G.wheel += dt * 9; G.idle = 0;
+    if (Math.random() < dt * 20) crumbs(G.rx - .5 * k, .05 * k, 2, rgb(place().ground, 1.2), 1.6);
+  } else {
+    G.idle += dt;
+    if (G.idle > 1.6 && G.shown < need * .75) { G.sink = Math.min(1, G.sink + dt * L.dig); G.wheel += dt * 16; if (Math.random() < dt * 16) crumbs(G.rx - .5 * k, .05 * k, 2, rgb(place().ground, 1.2), 2.2); }
+  }
+  hum(G.holding ? .25 + G.T * .75 : 0);
+  if (G.sink >= 1) { hum(0); SFX.sink(); shout("GLUG!"); return finish(false); }
+  if (G.pulled >= L.goal) { hum(0); return finish(true); }
+}
+
+/* ---------- the end of a level ---------- */
+function finish(won) {
+  G.state = won ? "won" : "lost"; G.wait = won ? 1.1 : .9; hint(won ? "Free!" : "Dug in to the axles."); G.won = won;
+  if (won) { SFX.out(); crumbs(G.rx, .1, 40, rgb(place().ground, 1.3), 3); }
+}
+function showResult() {
+  const i = G.i, L = G.L, won = G.won, daily = i < 0;
+  let stars = 0, why = [];
+  if (won) {
+    stars = 3;
+    if (G.throws > 1) { stars--; why.push(`${G.throws} throws`); }
+    if (G.hitSomeone) { stars--; why.push("someone got hit"); }
+    if (G.depth < .92) { stars--; why.push("drills not fully in"); }
+    stars = Math.max(1, stars);
+    if (!daily && !L.lesson) { const old = save.best[i]; if (!old || stars > old.s) save.best[i] = { s: stars }; }
+  }
+  if (L.lesson && won) {
+    stars = 3 - Math.min(2, G.fails);
+    if (L.lesson === "back" && G.dir > 0) stars = 1;
+    if (L.lesson === "wheels" || L.lesson === "all") stars -= G.maxSink > .65 ? 2 : G.maxSink > .3 ? 1 : 0;
+    if (L.lesson === "all" && !G.reversed) stars--;
+    stars = Math.max(1, stars);
+    const old = save.best[i]; if (!old || stars > old.s) save.best[i] = { s: stars };
+  }
+  if (won && !daily) { const t = Math.round(G.t * 10) / 10; if (!save.time[i] || t < save.time[i]) save.time[i] = t; keep(); }
+  G.stars = stars; G.state = "over"; heads(); acts();
+  $("result").hidden = false; $("hint").textContent = "";
+  $("rTitle").textContent = won ? (i === LEVELS.length - 1 || i === 105 ? "You made it home" : "Out!") : "Stuck fast";
+  $("rStars").innerHTML = Array.from({ length: 3 }, (_, n) => n < stars ? `<b style="animation-delay:${n * .35}s">★</b>` : "<i>★</i>").join("");
+  let text = won ? `${G.t.toFixed(1)} s${why.length ? " · " + why.join(", ") : " · clean run"}` : "Too little pull and the wheels dig the rover in. Hold the winch a bit longer.";
+  if (won && !daily && !L.lesson) text += ` · best time ${save.time[i]} s`;
+  $("share").hidden = !(daily && won);
+  if (daily && won) {
+    const val = L.far ? G.rope : G.t, old = save.daily;
+    if (!old || old.d !== L.date || (L.far ? val > old.v : val < old.v)) { save.daily = { d: L.date, v: Math.round(val * 10) / 10 }; keep(); }
+    text = `Rope ${G.rope.toFixed(1)} m · ${G.t.toFixed(1)} s · best today ${save.daily.v} ${L.far ? "m" : "s"}`;
+    $("shareText").value = [`GrappStar daily ${L.date}, ground ${L.no + 1}`, "🟥".repeat(Math.min(G.throws - 1, 9)) + "🟩  throws: " + G.throws,
+      "🟨".repeat(stars) + "⬜".repeat(3 - stars) + "  " + (L.far ? `rope ${G.rope.toFixed(1)} m` : `${G.t.toFixed(1)} s`)].join("\n"); $("bCopy").textContent = "Share";
+  }
+  if (L.lesson) text = won ? L.learn : "Wheels without the pull only dig. Try again.";
+  $("rText").textContent = text;
+  $("rStop").hidden = !(won && (i === LEVELS.length - 1 || i === 105));   // the end of the big game
+  $("rNext").hidden = daily || !won || i === LEVELS.length - 1 || i === 105;
+  (won ? $("rNext").hidden ? $("rMenu") : $("rNext") : $("rAgain")).focus({ preventScroll: true });
+  for (let n = 0; n < stars; n++) setTimeout(() => SFX.star(n), n * 350 + 200);
+}
+const open = i => i === 0 || !!save.best[i - 1];
+const timeTag = i => save.time[i] ? `<em>${save.time[i]} s</em>` : "";
+let sure = 0;
+function delButton() { const any = Object.keys(save.time).length || save.daily; $("bDel").hidden = !any; $("bDel").textContent = sure ? "Tap again to delete" : "Delete best times"; }
+function menu() {
+  sure = 0; delButton();
+  hum(0); $("menu").hidden = false; $("result").hidden = true; $("hud").hidden = true; $("heads").hidden = true; hint("");
+  const grid = $("grid"); grid.textContent = "";
+  LEVELS.forEach((L, i) => {
+    const b = document.createElement("button"), s = save.best[i] ? save.best[i].s : 0;
+    b.innerHTML = `${i + 1}<small>${"★".repeat(s) || (open(i) ? "·" : "🔒")}</small>${timeTag(i)}`; b.disabled = !open(i); b.title = L.name; b.setAttribute("aria-label", `Level ${i + 1}, ${L.name}${open(i) ? "" : ", locked"}`);
+    b.onclick = () => { audio(); start(i); }; grid.appendChild(b);
+  });
+  const g2 = $("grid2"); g2.textContent = ""; $("acts").hidden = true; $("acts").dataset.key = "";
+  PACK.forEach((L, i) => {
+    const b = document.createElement("button"), s = save.best[100 + i] ? save.best[100 + i].s : 0;
+    b.innerHTML = `${i + 1}<small>${"★".repeat(s) || "·"}</small>${timeTag(100 + i)}`; b.title = L.name; b.setAttribute("aria-label", `Stuck for real ${i + 1}, ${L.name}`);
+    b.onclick = () => { audio(); start(100 + i); }; g2.appendChild(b);
+  });
+  const sum = LEVELS.reduce((a, _, i) => a + (save.best[i] ? save.best[i].s : 0), 0);
+  $("total").textContent = sum ? `${sum} of ${LEVELS.length * 3} stars` : "Field, beach, Mars, Moon.";
+}
+
+/* ---------- one step ---------- */
+function step(dt) {
+  clock += dt;
+  if (!G) return;
+  G.shake = Math.max(0, G.shake - dt); heads();
+  if (G.state !== "over" && G.state !== "won" && G.state !== "lost") G.t += dt;
+  if (G.state === "winch") G.rope = Math.max(G.rope || 0, G.dart.x - G.rx);
+  for (const w of G.who) {
+    w.curse = Math.max(0, w.curse - dt); w.jump = Math.max(0, w.jump - dt * 2);
+    if (!w.curse && w.b > w.a) { w.x += w.dir * w.v * dt; if (w.x > w.b) { w.x = w.b; w.dir = -1; } if (w.x < w.a) { w.x = w.a; w.dir = 1; } }
+  }
+  for (const b of G.bits) { b.t -= dt; b.vy -= place().g * dt; b.x += b.vx * dt; b.y += b.vy * dt; if (b.y < land(b.x)) { b.y = land(b.x); b.vx *= .6; b.vy = 0; } }
+  G.bits = G.bits.filter(b => b.t > 0);
+  G.waves = G.waves.map(w => w + dt * 2.6).filter(w => w < 1);
+  if (G.say && (G.say.t -= dt) <= 0) G.say = null;
+  if (G.big && (G.big.t -= dt) <= 0) G.big = null;
+  if (G.L.lesson) { acts(); if (G.rev && G.state === "aim") reverse(dt); else if (G.state === "aim") hum(0); }
+  if (G.flash && (G.flash.t -= dt) <= 0) G.flash = null;
+  if (G.state === "fly") fly(dt);
+  else if (G.state === "miss") {
+    const d = G.dart, j = G.bounce;
+    if (d && j) {
+      j.vy -= place().g * dt; d.x += j.vx * dt; d.y += j.vy * dt; d.ang += j.spin * dt;
+      const floor = land(d.x) + .07 * place().k; if (d.y < floor) { d.y = floor; j.vy = Math.abs(j.vy) > .6 ? -j.vy * .5 : 0; j.vx *= .65; j.spin *= j.sand ? .97 : .55; }
+      if (j.sand && Math.random() < dt * 40) crumbs(d.x, land(d.x) + .05, 5, "#f0d898", 3.4);
+    } if ((G.wait -= dt) <= 0) { G.state = "aim"; G.dart = null; G.trail = []; G.bounce = null; if (G.L.preset) place0(); hint(needBlade() ? "Sand! Tap the blinking Blade head." : "Swipe to throw again."); } }
+  else if (G.state === "pulse") pulsing(dt);
+  else if (G.state === "tipped") { if ((G.wait -= dt) <= 0) { G.tilt = 0; G.T = 0; if (G.L.preset) place0(); else G.state = G.L.pulse ? "pulse" : "winch"; } }
+  else if (G.state === "drill") { const before = G.beat % G.L.beat; G.beat += dt; const after = G.beat % G.L.beat, at = .8 * G.L.beat; if (before < at && after >= at) tone(220, .06, "sine", .12); }
+  else if (G.state === "set") setBlade(dt);
+  else if (G.state === "winch") winch(dt);
+  else if (G.state === "orbit") {
+    const before = G.orbit; G.orbit += dt;
+    if (G.orbit < 1.4) { G.dart.x += G.dart.vx * dt; G.dart.y += G.dart.vy * dt; G.trail.push([G.dart.x, G.dart.y]); }
+    if (before < 1.4 && G.orbit >= 1.4) { hint("...it went once round the Moon."); for (let i = 0; i < 6; i++) tone(900, .04, "square", .08, 0, i * .25); G.trail = []; }
+    if (before < 3.6 && G.orbit >= 3.6) { const o = origin(); G.dart = { x: o.x - 14, y: o.y + 4, vx: 0, vy: 0, ang: -.3 }; hint("1 hour 48 minutes later."); }
+    if (G.orbit >= 3.6 && G.orbit < 4.4) { const u = (G.orbit - 3.6) / .8, o = origin(); G.dart.x = lerp(o.x - 14, o.x - .4, u); G.dart.y = lerp(o.y + 4, o.y + .6, u); }
+    if (before < 4.4 && G.orbit >= 4.4) { SFX.clank(); SFX.beep(); crumbs(G.dart.x, G.dart.y, 24, "#ffd9a0", 3); bubble(G.rx + 1, 2.2 * place().k, "#@%&*!", 2); }
+    if (G.orbit >= 5.8) { G.state = "aim"; G.dart = null; G.trail = []; hint("A bit more gently this time."); }
+  }
+  else if (G.state === "won") { G.rx += dt * 1.2 * place().k * G.dir; G.wheel += dt * 14; G.sink = Math.max(0, G.sink - dt); if ((G.wait -= dt) <= 0) showResult(); }
+  else if (G.state === "lost") { if ((G.wait -= dt) <= 0) showResult(); }
+}
+
+/* ---------- camera ---------- */
+function view() {
+  const k = place().k, tall = H > W, ground = H < 500 ? .64 : tall ? .68 : .76, reach = SPEED[G.L.springs] ** 2 / place().g * 1.15;
+  const soft = G.L.soft, all = Math.min(reach, Math.max(...soft.map(s => Math.min(s[1], s[0] + 6 * k)), ...G.L.stones.map(s => s[0] + s[1])));
+  // upright phone: aim close up, only as far as the soft ground; the flight zooms out by itself
+  const near = (G.L.heads || G.L.labels) && soft.length > 1 ? soft[soft.length - 1][1] : Math.min(soft[0][1], soft[0][0] + 1.8 * k);
+  let x0 = -.95 * k * M, x1 = (tall ? Math.max(2.7 * k, near) : Math.max(all, near)) + (G.L.lesson ? .9 : .45) * k, top = Math.max((x1 - x0) * .42, (tall ? 2.6 : 3.2) * k);
+  if (G.state === "fly" && G.dart) { x1 = Math.max(x1, G.dart.x + 1.2 * k, tall ? all : 0); top = Math.max(top, G.dart.y + .8 * k); }
+  if (G.L.lesson && G.state === "aim") x0 = Math.min(x0, G.rx - .95 * k * M);
+  if (G.state === "orbit") { x0 = -4 * k; x1 = 12 * k; top = 7 * k; }
+  if (G.state === "drill" || G.state === "set") { const c = G.dart.x, w = (tall ? 2.1 : 3.4) * k * M; x0 = c - w / 2; x1 = c + w / 2; top = 1.6 * k; }
+  if (G.state === "winch" || G.state === "pulse" || G.state === "tipped") { x0 = G.rx - .9 * k * M; x1 = G.dart.x + .7 * k; top = 2.4 * k; }
+  if (G.state === "won" || G.state === "lost" || G.state === "over") { x0 = G.rx - 2.2 * k; x1 = G.rx + 2.2 * k; top = 2.4 * k; }
+  const z = Math.min(W / (x1 - x0), H * (ground - .14) / top);
+  return { x: (x0 + x1) / 2, y: (ground - .5) * H / z, z };
+}
+function camTo(now) { if (!G || !W) return; const v = view(), u = now ? 1 : .08; cam.x = lerp(cam.x, v.x, u); cam.y = lerp(cam.y, v.y, u); cam.z = lerp(cam.z, v.z, u); }
+const SX = x => (x - cam.x) * cam.z + W / 2, SY = y => H / 2 - (y - cam.y) * cam.z;
+
+/* ---------- drawing, low poly ---------- */
+const rgb = (c, f = 1) => `rgb(${clamp(c[0] * f, 0, 255) | 0},${clamp(c[1] * f, 0, 255) | 0},${clamp(c[2] * f, 0, 255) | 0})`;
+function poly(pts, fill) { cx.beginPath(); cx.moveTo(pts[0][0], pts[0][1]); for (let i = 1; i < pts.length; i++) cx.lineTo(pts[i][0], pts[i][1]); cx.closePath(); cx.fillStyle = fill; cx.fill(); }
+const ngon = (x, y, r, n, turn = 0, sq = 1) => Array.from({ length: n }, (_, i) => { const a = turn + i / n * Math.PI * 2; return [x + Math.cos(a) * r, y + Math.sin(a) * r * sq]; });
+function gem(x, y, r, n, col, turn = 0, sq = 1) {                  // a faceted ball: one triangle per side, lit from the upper left
+  const p = ngon(x, y, r, n, turn, sq), c = [x - r * .18, y + r * .2 * sq];
+  for (let i = 0; i < n; i++) { const a = p[i], b = p[(i + 1) % n], mx = (a[0] + b[0]) / 2 - x, my = (a[1] + b[1]) / 2 - y; poly([c, a, b], rgb(col, 1 + (my - mx * .6) / r * .28)); }
+}
+const at = (x, y, s, rot, fn) => { const j = G.shake > 0 ? G.shake * 16 : 0; cx.save(); cx.translate(SX(x) + Math.sin(clock * 95 + x * 7) * j, SY(y) + Math.cos(clock * 83 + x * 3) * j * .6); cx.scale(cam.z * s, -cam.z * s); if (rot) cx.rotate(rot); fn(); cx.restore(); };   // local metres, y up
+
+function sky() {
+  const P = place(), g = cx.createLinearGradient(0, 0, 0, H * .8); g.addColorStop(0, P.sky[0]); g.addColorStop(1, P.sky[1]); cx.fillStyle = g; cx.fillRect(0, 0, W, H);
+  const night = G.L.place === "moon" || G.L.place === "mars";
+  if (night) for (let i = 0; i < 90; i++) { cx.fillStyle = `rgba(247,234,215,${.2 + hash(i + 3) * .6})`; cx.fillRect(hash(i) * W, hash(i + 77) * H * .6, 1.6, 1.6); }
+  if (G.L.place === "moon") { const x = W * .78, y = H * .2, r = Math.min(W, H) * .065; gem(x, y, r, 14, [40, 100, 190], .2); gem(x - r * .3, y - r * .1, r * .42, 6, [90, 140, 90], 1); gem(x + r * .35, y + r * .35, r * .25, 5, [225, 230, 235]); }
+  if (G.L.place === "field" || G.L.place === "beach") gem(W * .82, H * .2, Math.min(W, H) * .045, 9, [240, 170, 90], .3);
+  const base = SY(0);
+  for (let layer = 0; layer < 2; layer++) {
+    const w = 130 + layer * 60, off = (cam.x * cam.z * (.08 + layer * .12)) % w, h0 = (G.L.place === "beach" && !layer) ? 14 : H * (.14 - layer * .06);
+    const pts = [[-w, H]]; for (let i = -1; i < W / w + 2; i++) { const n = Math.floor((cam.x * cam.z * (.08 + layer * .12)) / w) + i; pts.push([i * w - off, base - h0 * (.4 + hash(n * 3 + layer) * .9) - (1 - layer) * 16]); } pts.push([W + w, H]);
+    cx.globalAlpha = layer ? .95 : .7; poly(pts, P.far); cx.globalAlpha = 1;
+  }
+  if (G.L.place === "beach") { cx.fillStyle = "rgba(90,150,170,.28)"; for (let i = 0; i < 24; i++) cx.fillRect((hash(i) * W + clock * 8) % W, base - 8 - hash(i + 5) * 24, 22, 2); }
+}
+function ground() {
+  const P = place(), k = P.k, step = .42 * k, x0 = Math.floor((cam.x - W / 2 / cam.z) / step) - 1, x1 = x0 + Math.ceil(W / cam.z / step) + 3;
+  const depth = [0, 18, 60, 150, H];                                        // rows of facets, in pixels below the surface
+  for (let r = 0; r < depth.length - 1; r++) for (let i = x0; i < x1; i++) {
+    const a = i * step, b = a + step, ja = (hash(i * 13 + r) - .5) * step * cam.z * .6, jb = (hash((i + 1) * 13 + r) - .5) * step * cam.z * .6, jc = (hash(i * 13 + r + 1) - .5) * step * cam.z * .6, jd = (hash((i + 1) * 13 + r + 1) - .5) * step * cam.z * .6;
+    const A = [SX(a) + (r ? ja : 0), SY(land(a)) + depth[r]], B = [SX(b) + (r ? jb : 0), SY(land(b)) + depth[r]], C = [SX(b) + jd, SY(land(b)) + depth[r + 1]], D = [SX(a) + jc, SY(land(a)) + depth[r + 1]];
+    const f = 1.08 - r * .2; poly([A, B, C], rgb(P.ground, f + (hash(i * 7 + r * 31) - .5) * .16)); poly([A, C, D], rgb(P.ground, f - .07 + (hash(i * 11 + r * 17) - .5) * .16));
+  }
+  for (const [a, b, grip, kind] of G.L.soft) {
+    const sand = kind === "sand", col = sand ? (G.L.place === "mars" ? [214, 128, 72] : G.L.place === "moon" ? [196, 190, 176] : [232, 204, 134]) : P.soft;
+    const n = Math.max(3, Math.round((b - a) / (.22 * k))), top = [], low = [];
+    for (let i = 0; i <= n; i++) { const x = lerp(a, b, i / n), e = i === 0 || i === n; top.push([SX(x), SY(land(x)) - (e ? 0 : 2 + hash(i + a) * 5)]); low.push([SX(x), SY(land(x)) + (e ? 3 : 24 + hash(i + b) * 14)]); }
+    poly([...top, ...low.reverse()], rgb(col, sand ? 1 : .55 + grip * .25));
+    if (sand) { cx.strokeStyle = rgb(col, .7); cx.lineWidth = 2; for (let j = 0; j < 3; j++) { cx.beginPath(); for (let i = 0; i <= n * 3; i++) { const x = lerp(a, b, i / n / 3), y = SY(land(x)) + 4 + j * 7 + Math.sin(i * 1.4 + j) * 2.5; i ? cx.lineTo(SX(x), y) : cx.moveTo(SX(x), y); } cx.stroke(); } }
+    for (let i = 0; i < n * 2; i++) { const x = lerp(a, b, hash(i + a * 9)); gem(SX(x), SY(land(x)) + hash(i + 40) * 18, (sand ? 1 : 2) + hash(i) * (sand ? 1.5 : 3), 5, col, i, .8); }
+    cx.strokeStyle = OR; cx.lineWidth = 3; cx.setLineDash([9, 7]); cx.beginPath(); for (let i = 0; i <= n; i++) { const x = lerp(a, b, i / n); i ? cx.lineTo(SX(x), SY(land(x)) - 8) : cx.moveTo(SX(x), SY(land(x)) - 8); } cx.globalAlpha = G.state === "aim" ? .8 : .25; cx.stroke(); cx.setLineDash([]); cx.globalAlpha = 1;
+    if (G.state === "aim") {                                                  // an arrow and a word over the soft ground
+      const m = Math.min((a + b) / 2, a + 1.6 * k), x = SX(m), y = SY(land(m)) - 26 - Math.abs(Math.sin(clock * 2.5)) * 6;
+      poly([[x - 9, y - 10], [x + 9, y - 10], [x, y + 4]], OR); cx.font = "700 12px system-ui,sans-serif"; cx.textAlign = "center"; cx.fillStyle = "#f7ead7"; cx.fillText(!(G.L.heads || G.L.labels) ? "SOFT" : sand ? "LOOSE SAND" : "FIRM SOIL", x, y - 15);
+    }
+  }
+  for (const [sx, r] of G.L.stones) at(sx, land(sx) + r * .42, 1, 0, () => { gem(0, 0, r * 1.08, 7, P.stone, hash(sx) * 3, .82); gem(-r * .28, r * .2, r * .5, 5, P.stone.map(v => v * 1.12), 1, .8); });
+}
+function rover() {
+  const k = place().k, dip = G.sink * .16;
+  at(G.rx, 0, k * M, 0, () => {
+    if (G.tilt) { cx.translate(.32, .15); cx.rotate(-G.tilt); cx.translate(-.32, -.15); }
+    if (G.high !== undefined && G.high) { poly([[.14, .4], [.27, .4], [.23, 1.15], [.18, 1.15]], "#2f6fe0"); gem(.2, 1.15, .07, 7, [50, 105, 215]); }
+    if (G.high === false) gem(.5, .3, .07, 7, [50, 105, 215]);
+    const wheel = x => { const y = .15 - dip; gem(x, y, .16, 9, [34, 30, 30], -G.wheel); gem(x, y, .075, 6, [105, 108, 114], -G.wheel); for (let i = 0; i < 6; i++) { const a = -G.wheel + i * 1.047; poly([[x + Math.cos(a) * .14, y + Math.sin(a) * .14], [x + Math.cos(a + .25) * .19, y + Math.sin(a + .25) * .19], [x + Math.cos(a + .5) * .14, y + Math.sin(a + .5) * .14]], "#171313"); } };
+    [-.42, -.05, .32].forEach(wheel);
+    cx.translate(0, -dip);
+    poly([[-.62, .22], [.52, .22], [.62, .34], [.48, .42], [-.62, .42]], "#2b2a2e"); poly([[-.62, .42], [.48, .42], [.62, .34], [.5, .45], [-.6, .45]], "#4a4a52");
+    poly([[-.58, .45], [.0, .45], [-.02, .485], [-.56, .485]], "#1b3a70"); for (let i = 1; i < 6; i++) poly([[-.58 + i * .093, .45], [-.572 + i * .093, .45], [-.57 + i * .093, .485], [-.578 + i * .093, .485]], "#6d92d8");
+    poly([[.06, .45], [.14, .45], [.2, .68], [.15, .7]], "#2a5fc4"); poly([[.34, .45], [.26, .45], [.22, .68], [.28, .7]], "#3d7ef0");
+    cx.save(); cx.translate(.22, .7); cx.rotate(.62); poly([[-.36, -.035], [.34, -.035], [.34, .035], [-.36, .035]], "#d5d8de"); poly([[-.36, -.035], [.34, -.035], [.34, -.005], [-.36, -.005]], "#9aa0a9"); poly([[.0, .03], [.14, .03], [.14, .085], [.0, .085]], OR); if (G.state === "aim") dartShape(.2, .085, 0, G.head); cx.restore();
+    gem(.22, .68, .085, 8, [50, 105, 215]); gem(.22, .68, .032, 6, [30, 30, 34]);
+    poly([[.44, .45], [.465, .45], [.465, .72], [.44, .72]], "#b8bcc4"); poly([[.41, .72], [.5, .72], [.5, .79], [.41, .79]], "#1d1b1f"); gem(.49, .755, .018, 6, [120, 220, 160]);
+  });
+}
+function dartShape(x, y, ang, head) {
+  cx.save(); cx.translate(x, y); cx.rotate(ang);
+  poly([[-.2, -.055], [.14, -.055], [.14, .055], [-.2, .055]], "#2a2526"); poly([[-.2, .02], [.14, .02], [.14, .055], [-.2, .055]], "#4a4346");
+  if (head === "ride") { poly([[.12, -.03], [.34, -.075], [.35, -.05], [.14, .02]], "#9aa3ae"); poly([[.14, .02], [.35, -.05], [.3, -.02]], "#d8dee6"); poly([[.1, -.06], [.16, -.06], [.16, .06], [.1, .06]], OR); }
+  else if (head === "blade" || head === "dive") { poly([[.12, .055], [.2, .09], [.3, -.13], [.2, -.14], [.12, -.055]], "#9aa3ae"); poly([[.2, .09], [.3, -.13], [.25, -.12]], "#d8dee6"); poly([[.1, -.06], [.16, -.06], [.16, .06], [.1, .06]], OR); }
+  else {
+    poly([[.14, -.055], [.23, -.025], [.23, .025], [.14, .055]], OR);
+    for (const s of [1, -1]) { poly([[-.19, s * .055], [.06, s * .055], [.06, s * .085], [-.19, s * .085]], "#b9481c"); for (let i = 0; i < 4; i++) poly([[-.19 + i * .06, s * .055], [-.13 + i * .06, s * .1], [-.14 + i * .06, s * .055]], OR); }
+  }
+  cx.restore();
+}
+function ropeLine(pts, waves) {
+  if (pts.length < 2) return;
+  cx.lineCap = cx.lineJoin = "round";
+  const path = () => { cx.beginPath(); pts.forEach(([x, y], i) => i ? cx.lineTo(SX(x), SY(y)) : cx.moveTo(SX(x), SY(y))); };
+  path(); cx.strokeStyle = "#5c2009"; cx.lineWidth = 4.6; cx.stroke(); path(); cx.strokeStyle = OR; cx.lineWidth = 2.6; cx.stroke();
+  for (const w of waves) { const p = pts[Math.floor(w * (pts.length - 1))]; gem(SX(p[0]), SY(p[1]), 8 * (1 - w * .4), 8, [255, 200, 150]); }
+}
+function rope() {
+  if (!G.dart) return;
+  const o = G.high !== undefined && G.state !== "fly" && G.state !== "orbit" ? eye() : origin(), d = G.dart, k = place().k, tail = [d.x - Math.cos(d.ang) * .2 * k * M, d.y - Math.sin(d.ang) * .2 * k * M];
+  let pts;
+  if (G.state === "fly" || G.state === "orbit") pts = [[o.x, o.y], ...G.trail.slice(1).map((p, i, a) => { const u = (i + 1) / (a.length + 1); return [p[0], p[1] - Math.sin(u * Math.PI) * .12 * k + Math.sin(u * 17 + clock * 14) * .025 * k * Math.sin(u * Math.PI)]; }), tail];
+  else {
+    const taut = G.state === "winch" || G.state === "set" || G.state === "pulse" || G.state === "tipped" ? clamp(G.T * 1.7, 0, 1) : G.state === "won" ? .3 : 0, n = 40;
+    pts = Array.from({ length: n + 1 }, (_, i) => { const u = i / n, x = lerp(o.x, tail[0], u), line = lerp(o.y, tail[1], u), lie = Math.max(land(x) + .03 * k, lerp(o.y, tail[1], Math.min(1, u * 3.2))); let y = lerp(Math.min(line, lie), line, taut); if (G.state === "winch" && G.shown > G.top) y += Math.sin(u * 40 + clock * 60) * .025 * k * Math.sin(u * Math.PI); return [x, y]; });
+  }
+  ropeLine(pts, G.waves);
+}
+function dart() {
+  if (!G.dart) return;
+  const d = G.dart, k = place().k, sunk = G.head === "drill" && (G.state === "drill" || G.state === "winch" || G.state === "won") ? G.depth : 0, strain = G.state === "winch" ? G.strain : 0;
+  at(d.x + Math.sin(clock * 70) * strain * .03 * k, d.y, k * M, d.ang, () => dartShape(0, 0, 0, G.head));
+  if ((G.head === "blade" || G.head === "dive") && (G.state === "set" || G.state === "winch" || G.state === "pulse") && G.depth > .1) at(d.x + .16 * k, land(d.x), k * M, 0, () => gem(0, 0, .05 + G.depth * .09, 8, G.patch && G.patch[3] === "sand" ? [200, 165, 105] : [110, 80, 55], 0, .5));
+  if (sunk) at(d.x, land(d.x), k * M, 0, () => {                       // the two drills going into the soil, in a cut view
+    const len = .28 * sunk; poly([[-.2, 0], [.2, 0], [.14, -len - .08], [-.14, -len - .08]], "rgba(0,0,0,.35)");
+    for (const x of [-.08, .08]) { poly([[x - .018, 0], [x + .018, 0], [x + .006, -len], [x - .006, -len]], "#b9481c"); for (let y = .03; y < len; y += .05) { const s = Math.sin(y * 60 - clock * (G.state === "drill" ? 8 : 0)) * .006; poly([[x - .045, -y + s], [x + .045, -y - .025 + s], [x, -y - .03 + s]], OR); } }
+  });
+}
+function beardFace(x, y, r) {
+  gem(x, y, r, 10, [232, 169, 135]); poly([[x - r * .98, y - r * .05], [x - r * .5, y - r * .25], [x + r * .2, y - r * .18], [x + r * .98, y - r * .05], [x + r * .6, y - r * .9], [x, y - r * 1.15], [x - r * .65, y - r * .85]], "#b9501f");
+  for (const s of [-1, 1]) { gem(x + s * r * .34, y + r * .22, r * .29, 9, [251, 250, 245]); gem(x + s * r * .34 + r * .08, y + r * .2, r * .11, 7, [30, 70, 100]); poly([[x + s * r * .08, y + r * .52], [x + s * r * .66, y + r * .62], [x + s * r * .62, y + r * .76], [x + s * r * .1, y + r * .66]], "#a54518"); }
+  gem(x + r * .12, y - r * .06, r * .22, 7, [226, 127, 99]);
+}
+function person(w) {
+  const k = place().k, won = G.state === "won" || (G.state === "over" && G.won), near = G.state === "fly" && Math.abs(G.dart.x - w.x) < 1.3 * k;
+  const up = w.curse || won || near, y = land(w.x) + Math.abs(Math.sin(w.jump * 3.14)) * .35 * k + (won ? Math.abs(Math.sin(clock * 7)) * .18 * k : 0), walk = up || G.state === "miss" ? 0 : Math.sin(clock * w.v * 9);
+  at(w.x, y, k, 0, () => {
+    cx.scale(w.dir, near ? .84 : 1);                                       // he ducks
+    if (G.state === "miss" && !w.curse) cx.rotate(Math.sin(clock * 9) * .05);   // and laughs at a bad throw
+    const leg = (x, s, col) => poly([[x - .07, .36], [x + .07, .36], [x + .075 + s * .06, .0], [x - .055 + s * .06, .0]], col);
+    const raise = w.curse || won || near;
+    const arm = (x, swing, col, hand) => { const hy = raise ? .98 : .42, hx = x * (raise ? 1.9 : 1.55) + swing; poly([[x - .06, .68], [x + .06, .68], [hx + .045, hy], [hx - .045, hy]], col); gem(hx, hy, .055, 6, hand); };
+    if (w.kind === "astro") {
+      leg(-.1, walk, "#b9bdc4"); leg(.1, -walk, "#eceae4"); poly([[-.3, .42], [-.2, .42], [-.2, .8], [-.3, .76]], "#9aa0a6"); gem(0, .53, .25, 10, [236, 234, 228], 0, 1.05);
+      poly([[-.02, .56], [.17, .56], [.17, .66], [-.02, .66]], "#9aa0a6"); ["#ff3b30", "#ffd23f", "#3ddc84"].forEach((c, i) => poly([[.0 + i * .055, .59], [.035 + i * .055, .59], [.035 + i * .055, .625], [.0 + i * .055, .625]], c));
+      arm(-.2, walk * .06, "#cfd0d2", [154, 160, 166]); arm(.2, -walk * .06, "#f6f4ee", [154, 160, 166]);
+      gem(0, .95, .27, 12, [236, 234, 228]); beardFace(.04, .96, .18); cx.globalAlpha = .28; gem(.04, .95, .22, 12, [255, 190, 80]); cx.globalAlpha = 1; poly([[-.08, 1.1], [-.04, 1.12], [-.1, .98]], "rgba(255,255,255,.7)"); poly([[-.02, 1.2], [.02, 1.2], [.03, 1.32], [.01, 1.32]], "#9aa0a6"); gem(.02, 1.33, .03, 6, [255, 106, 19]);
+    } else if (w.kind === "pirate") {
+      leg(-.09, walk, "#2a1c14"); leg(.09, -walk, "#3a2a1e"); gem(0, .55, .23, 10, [31, 42, 68], 0, 1.15);
+      for (let i = 0; i < 5; i++) poly([[0, .38 + i * .08], [.19 - Math.abs(i - 2) * .02, .39 + i * .08], [.19 - Math.abs(i - 2) * .02, .43 + i * .08], [0, .42 + i * .08]], i % 2 ? "#efe6cf" : "#b8322c");
+      poly([[-.18, .4], [.2, .4], [.2, .45], [-.18, .45]], "#2a1c14"); poly([[.08, .395], [.15, .395], [.15, .455], [.08, .455]], "#e0a526");
+      arm(-.2, walk * .06, "#18223a", [232, 169, 135]); arm(.2, -walk * .06, "#25345a", [232, 169, 135]); beardFace(.02, .94, .22);
+      poly([[-.36, 1.07], [-.17, 1.27], [.02, 1.3], [.22, 1.26], [.4, 1.07], [.14, 1.12], [-.1, 1.12]], "#1b1a20"); poly([[-.36, 1.07], [-.1, 1.12], [.14, 1.12], [.4, 1.07], [.13, 1.085], [-.1, 1.085]], "#e0a526"); gem(.02, 1.2, .045, 7, [242, 238, 226]);
+    } else {
+      leg(-.07, walk, "#3f8f3a"); leg(.07, -walk, "#57b04a"); gem(0, .48, .16, 8, [95, 180, 70], 0, 1.2); arm(-.14, walk * .1, "#4a9c40", [110, 200, 80]); arm(.14, -walk * .1, "#63bd50", [110, 200, 80]);
+      gem(0, .9, .28, 9, [120, 205, 85], .3, .9); for (const s of [-1, 1]) { poly([[s * .1, 1.1], [s * .13, 1.1], [s * .24, 1.34], [s * .22, 1.35]], "#3f8f3a"); gem(s * .235, 1.36, .045, 6, [232, 98, 44]); gem(s * .11 + .03, .93, .085, 8, [20, 26, 22], 0, 1.25); gem(s * .11 + .055, .96, .024, 5, [255, 255, 255]); }
+      poly(w.curse ? [[-.06, .76], [.13, .76], [.04, .68]] : [[-.07, .77], [.13, .78], [.04, .745]], "#1c4a1c");
+    }
+  });
+}
+function preview() {
+  if (G.state !== "aim" || !G.drag) return;
+  const aim = aimFrom(G.drag); if (!aim) return;
+  const P = place(), o = origin(), over = G.L.place === "moon" && aim.over > 1.75;
+  let x = o.x, y = o.y, vx = Math.cos(aim.a) * aim.v, vy = Math.sin(aim.a) * aim.v;
+  const T = (vy + Math.sqrt(vy * vy + 2 * P.g * (o.y - land(o.x + 3)))) / P.g, n = 22;
+  for (let i = 1; i <= n; i++) { const t = T * G.L.see * i / n, px = o.x + vx * t + .5 * G.L.wind * t * t, py = o.y + vy * t - .5 * P.g * t * t; cx.globalAlpha = 1 - i / n * .7; gem(SX(px), SY(py), 4.5 - i * .1, 6, over ? [255, 90, 60] : [247, 234, 215]); }
+  cx.globalAlpha = 1;
+  cx.font = "700 14px system-ui,sans-serif"; cx.textAlign = "center"; cx.fillStyle = over ? "#ff8a66" : "#f7ead7";
+  cx.fillText(over ? "TOO STRONG?" : `${aim.v.toFixed(1)} m/s`, SX(o.x), SY(o.y) - 46);
+}
+function meter() {
+  if (G.state === "pulse") return pulseMeter();
+  if (G.state !== "winch" && G.state !== "set") return;
+  if (G.state === "winch" && G.L.easy && !G.L.lesson) {
+    const w = Math.min(W * .7, 320), x = (W - w) / 2, y = H < 500 ? 70 : 104;
+    cx.fillStyle = G.holding ? "#2f8f45" : OR; cx.fillRect(x, y, w, 46); cx.fillStyle = "#fff"; cx.font = "900 26px system-ui,sans-serif"; cx.textAlign = "center"; cx.fillText(G.holding ? "PULLING!" : "HOLD DOWN!", W / 2, y + 32);
+    cx.fillStyle = "#3a2e28"; cx.fillRect(x, y + 50, w, 12); cx.fillStyle = "#7ee08a"; cx.fillRect(x, y + 50, w * clamp(G.pulled / G.L.goal, 0, 1), 12);
+    return;
+  }
+  const set = G.state === "set", w = Math.min(W * .86, 420), x = (W - w) / 2, y = (H < 500 ? 80 : 92) + Math.max(0, (H - 700) * .06), px = v => x + clamp(v, 0, 1) * w;
+  cx.fillStyle = "#000b"; cx.fillRect(x - 8, y - 22, w + 16, 80);
+  cx.font = "700 13px system-ui,sans-serif"; cx.textAlign = "left"; cx.fillStyle = "#f7ead7"; cx.fillText(set ? "DIG IT IN" : "ROPE PULL", x, y - 7);
+  if (G.high) { cx.textAlign = "right"; cx.fillStyle = "#ff6a50"; cx.fillText(G.tilt > .05 ? "TIPPING" : "ROPE HIGH", x + w, y - 7); }
+  else { cx.textAlign = "right"; cx.fillStyle = G.shown > G.top ? "#ff6a50" : G.shown >= G.need ? "#7ee08a" : "#e8c07a"; cx.fillText(set ? (G.shown > G.top ? "TOO HARD, IT SKIPS" : G.shown >= G.need ? (G.firm ? "SKATING" : "DIGGING IN") : "PULL A LITTLE") : G.shown > G.top ? "RIPPING OUT!" : G.shown >= G.need ? "MOVING" : G.sink > .02 ? "DIGGING IN" : "TOO WEAK", x + w, y - 7); }
+  cx.fillStyle = "#6a5230"; cx.fillRect(x, y, w, 18); cx.fillStyle = "#2f8f45"; cx.fillRect(px(G.need), y, px(G.top) - px(G.need), 18); if (G.top < 1) { cx.fillStyle = "#a8321e"; cx.fillRect(px(G.top), y, x + w - px(G.top), 18); }
+  poly([[px(G.shown) - 6, y - 5], [px(G.shown) + 6, y - 5], [px(G.shown) + 2, y + 24], [px(G.shown) - 2, y + 24]], "#fff");
+  cx.fillStyle = "#3a2e28"; cx.fillRect(x, y + 28, w, 8); cx.fillStyle = OR; cx.fillRect(x, y + 28, w * clamp(set ? G.depth : G.pulled / G.L.goal, 0, 1), 8);
+  cx.fillRect(x, y + 41, w * clamp(G.strain / .85, 0, 1), 4);
+  cx.textAlign = "left"; cx.font = "600 11px system-ui,sans-serif"; cx.fillStyle = "#bfab93"; cx.fillText(set ? "blade in" : "way out", x, y + 55); if (G.sink > .02) { cx.textAlign = "right"; cx.fillStyle = "#e8c07a"; cx.fillText(`sunk ${Math.round(G.sink * 100)}%`, x + w, y + 55); }
+}
+function pulseMeter() {
+  const pull = G.phase % 1 < .55, w = Math.min(W * .8, 360), x = (W - w) / 2, y = H < 500 ? 62 : 100, left = pull ? 1 - (G.phase % 1) / .55 : (G.phase % 1 - .55) / .45;
+  cx.fillStyle = "#000b"; cx.fillRect(x - 8, y - 8, w + 16, 78);
+  cx.fillStyle = pull ? OR : "#3a2e28"; cx.fillRect(x, y, w, 40); cx.fillStyle = pull ? "#1b0d06" : "#bfab93"; cx.font = "800 24px system-ui,sans-serif"; cx.textAlign = "center"; cx.fillText(pull ? "PULL: HOLD" : "WAIT: LET GO", W / 2, y + 28);
+  cx.fillStyle = "#f7ead7"; cx.fillRect(x, y + 43, w * left, 4);
+  cx.fillStyle = "#3a2e28"; cx.fillRect(x, y + 52, w, 10); cx.fillStyle = "#7ee08a"; cx.fillRect(x, y + 52, w * clamp(G.pulled / G.L.goal, 0, 1), 10);
+  if (G.sink > .05) { cx.fillStyle = "#ff6a50"; cx.fillRect(x, y + 64, w * G.sink, 4); }
+}
+function drillRing() {
+  if (G.state !== "drill") return;
+  const k = place().k, x = SX(G.dart.x), y = SY(land(G.dart.x) + .12 * k * M), R = Math.min(W, H) * .13, p = beatPhase();
+  const r = p <= .8 ? lerp(R * 2.1, R, p / .8) : lerp(R, R * .62, (p - .8) / .2);
+  cx.lineWidth = 7; cx.strokeStyle = OR; cx.beginPath(); cx.arc(x, y, R, 0, 7); cx.stroke();
+  cx.lineWidth = 4; cx.strokeStyle = Math.abs(p - .8) * G.L.beat < .2 ? "#fff" : "rgba(247,234,215,.55)"; cx.beginPath(); cx.arc(x, y, r, 0, 7); cx.stroke();
+  if (Math.abs(p - .8) * G.L.beat < .17) { cx.textAlign = "center"; cx.font = "900 26px system-ui,sans-serif"; cx.lineWidth = 5; cx.strokeStyle = "#0d0b0c"; cx.strokeText("NOW!", x, y - R - 12); cx.fillStyle = "#fff"; cx.fillText("NOW!", x, y - R - 12); }
+  const by = y - R * 2.1 - 8; cx.fillStyle = "#000b"; cx.fillRect(x - 70, by - 22, 140, 30); cx.fillStyle = "#3a2e28"; cx.fillRect(x - 62, by - 2, 124, 6); cx.fillStyle = OR; cx.fillRect(x - 62, by - 2, 124 * G.depth, 6);
+  cx.textAlign = "center"; cx.font = "700 13px system-ui,sans-serif"; cx.fillStyle = "#f7ead7"; cx.fillText(G.flash ? G.flash.text : "DRILLS", x, by - 8);
+}
+function draw() {
+  cx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  if (!G) { cx.fillStyle = "#0d0b0c"; cx.fillRect(0, 0, W, H); return; }
+  sky(); ground();
+  for (const w of G.who) person(w);
+  rope(); rover(); dart();
+  for (const b of G.bits) {
+    if (b.spark) { cx.strokeStyle = b.col; cx.lineWidth = 2.5; cx.beginPath(); cx.moveTo(SX(b.x), SY(b.y)); cx.lineTo(SX(b.x - b.vx * .045), SY(b.y - b.vy * .045)); cx.stroke(); }
+    else { cx.fillStyle = b.col; cx.fillRect(SX(b.x), SY(b.y), Math.max(2, b.r * cam.z), Math.max(2, b.r * cam.z)); }
+  }
+  preview(); drillRing(); meter();
+  if (G.big) { cx.font = `800 ${Math.min(30, W / 13)}px system-ui,sans-serif`; cx.textAlign = "center"; cx.lineWidth = 6; cx.strokeStyle = "#0d0b0c"; cx.strokeText(G.big.text, W / 2, H * .36); cx.fillStyle = "#ffd23f"; cx.fillText(G.big.text, W / 2, H * .36); }
+  if (G.state === "aim" && !G.drag && G.i === 0 && G.throws === 0) {             // show the swipe
+    const u = (clock % 1.6) / 1.6, o = origin(), x = SX(o.x) + 20 + u * 90, y = SY(o.y) - 10 - u * 75;
+    cx.globalAlpha = 1 - u; gem(x, y, 15, 10, [247, 234, 215]); cx.strokeStyle = "#f7ead7"; cx.lineWidth = 4; cx.beginPath(); cx.moveTo(SX(o.x) + 20, SY(o.y) - 10); cx.lineTo(x, y); cx.stroke(); cx.globalAlpha = 1;
+  }
+  if (G.state === "orbit" && G.orbit > 1.4 && G.orbit < 3.6) { const x = W / 2, y = H * .34, r = 34; gem(x, y, r, 14, [235, 226, 210]); cx.strokeStyle = "#241c19"; cx.lineWidth = 4; for (const [a, l] of [[G.orbit * 14, r * .75], [G.orbit * 1.2, r * .5]]) { cx.beginPath(); cx.moveTo(x, y); cx.lineTo(x + Math.sin(a) * l, y - Math.cos(a) * l); cx.stroke(); } }
+  if (G.say) {
+    const x = clamp(SX(G.say.x), 60, W - 60), y = clamp(SY(G.say.y), 90, H - 90); cx.font = "800 22px system-ui,sans-serif"; const w = cx.measureText(G.say.text).width + 24;
+    poly([[x - w / 2, y - 22], [x + w / 2, y - 26], [x + w / 2 - 4, y + 12], [x + 10, y + 12], [x, y + 24], [x - 4, y + 12], [x - w / 2 + 3, y + 14]], "#f7ead7"); cx.fillStyle = "#1b0d06"; cx.textAlign = "center"; cx.fillText(G.say.text, x, y + 3);
+  }
+}
+
+/* ---------- hands ---------- */
+function press(x, y) {
+  audio(); if (!G) return;
+  if (G.state === "aim") G.drag = { x0: x, y0: y, x, y };
+  else if (G.state === "fly") pulse();
+  else if (G.state === "drill") drillTap();
+  else if (G.state === "winch" || G.state === "set" || G.state === "pulse") G.holding = true;
+}
+function move(x, y) { if (G && G.drag) { G.drag.x = x; G.drag.y = y; } }
+function lift() {
+  if (!G) return;
+  G.rev = false;
+  G.holding = false;
+  if (G.drag) { const aim = G.state === "aim" && aimFrom(G.drag); G.drag = null; if (aim) fire(aim); }
+}
+let finger = null;
+cv.addEventListener("pointerdown", e => { e.preventDefault(); if (finger !== null) return; finger = e.pointerId; try { cv.setPointerCapture(e.pointerId); } catch (x) {} press(e.clientX, e.clientY); });
+cv.addEventListener("pointermove", e => { if (e.pointerId === finger) move(e.clientX, e.clientY); });
+for (const n of ["pointerup", "pointercancel"]) cv.addEventListener(n, e => { if (e.pointerId !== finger) return; finger = null; if (n === "pointercancel" && G) G.drag = null; lift(); });
+cv.addEventListener("contextmenu", e => e.preventDefault());
+let key = { a: .75, p: .75 };
+addEventListener("keydown", e => {
+  if (!G || !$("menu").hidden || !$("result").hidden) return;
+  if (e.target.tagName === "BUTTON" && (e.code === "Space" || e.code === "Enter")) return;
+  if (G.L.lesson) { const a = { KeyR: "rev", KeyH: "hi", KeyL: "lo", KeyD: "dive", KeyB: "ride" }[e.code]; if (a && (a !== "rev" || G.L.lesson === "back" || G.L.lesson === "all") && !(a === "rev" && G.reversed) && !((a === "hi" || a === "lo") && G.high === undefined) && !((a === "dive" || a === "ride") && !G.L.heads)) { if (G.state === "aim" || a === "hi" || a === "lo") act(a); return; } }
+  if (e.code === "KeyD" || e.code === "KeyB") { if (G.L.heads) pick(e.code === "KeyD" ? "drill" : "blade"); return; }
+  if (G.state === "aim" && /^Arrow/.test(e.code)) {                             // arrows aim, space throws
+    e.preventDefault(); if (e.code === "ArrowUp") key.a = Math.min(1.4, key.a + .05); if (e.code === "ArrowDown") key.a = Math.max(.14, key.a - .05); if (e.code === "ArrowRight") key.p = Math.min(1, key.p + .04); if (e.code === "ArrowLeft") key.p = Math.max(.1, key.p - .04);
+    const len = key.p * Math.min(W, H) * .42; G.drag = { x0: 0, y0: 0, x: Math.cos(key.a) * len, y: -Math.sin(key.a) * len, keys: true }; return;
+  }
+  if (e.code !== "Space" && e.code !== "Enter") return;
+  e.preventDefault(); if (e.repeat) return;
+  if (G.state === "aim") { if (G.drag) lift(); } else press(0, 0);
+});
+addEventListener("keyup", e => { if (G && (e.code === "Space" || e.code === "Enter")) G.holding = false; if (G && e.code === "KeyR") G.rev = false; });
+addEventListener("blur", () => { if (G) { G.holding = false; G.drag = null; } finger = null; });
+
+function muted() { $("bMute").textContent = save.mute ? "🔇" : "🔊"; $("bMute2").textContent = "Sound: " + (save.mute ? "off" : "on"); if (save.mute) hum(0); }
+$("bMute").onclick = $("bMute2").onclick = () => { save.mute = !save.mute; keep(); muted(); };
+$("bMenu").onclick = $("rMenu").onclick = () => { G = null; menu(); };
+$("bAgain").onclick = $("rAgain").onclick = () => start(G.i, G.L.date);
+$("hDrill").onclick = () => pick("drill"); $("hBlade").onclick = () => pick("blade");
+$("bDel").onclick = () => { if (!sure) { sure = 1; return delButton(); } save.time = {}; delete save.daily; keep(); menu(); };
+$("bDaily").onclick = () => { audio(); start(-1); };
+$("bCopy").onclick = async () => { const t = $("shareText"); try { await navigator.clipboard.writeText(t.value); } catch (e) { t.select(); document.execCommand("copy"); } $("bCopy").textContent = "Copied"; };
+$("rNext").onclick = () => start(G.i >= 100 ? Math.min(G.i + 1, 105) : Math.min(G.i + 1, LEVELS.length - 1));
+$("bPlay").onclick = () => { audio(); let i = LEVELS.findIndex((_, j) => !save.best[j]); start(i < 0 ? 0 : i); };
+
+function size() { DPR = Math.min(2, window.devicePixelRatio || 1); W = innerWidth; H = innerHeight; cv.width = W * DPR; cv.height = H * DPR; camTo(true); }
+addEventListener("resize", size);
+let last = 0;
+function frame(now) {
+  const dt = Math.min(.05, (now - last) / 1000 || 0); last = now;
+  if (!document.hidden) { step(dt); camTo(false); draw(); }
+  if (!G || (G.state !== "winch" && G.state !== "pulse" && G.state !== "set" && !G.rev)) hum(0);
+  requestAnimationFrame(frame);
+}
+size(); muted(); menu(); requestAnimationFrame(frame);
+
+// for tests only: a page opened with #test can be driven without a clock
+if (location.hash === "#test") window.TEST = { get G() { return G; }, PACK, act, LEVELS, pick, dailyLevel, groundOf, today, start, fire, step, drillTap, pulse, beatPhase, save, SPEED, hold: h => { G.holding = h; }, aimAt: () => ({ W, H }), draw: () => { camTo(true); draw(); } };
+})();
+</script>
+</body>
+</html>

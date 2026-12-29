@@ -188,7 +188,7 @@ def gears():
     g -= cyly(3.4, GY0 - 1, GY0 + 0.8, PIV[0], PIV[2]) - cyly(2.0, GY0 - 2, GY0 + 2, PIV[0], PIV[2])
     # the pivot pin goes through frame, rail, frame; its split end clicks behind the far plate
     tip = FY1 + 0.25
-    pin = cyly(2.5, GY1 - 0.5, tip + 1.6, PIV[0], PIV[2]) + cyly(2.5, tip, tip + 0.8, PIV[0], PIV[2], r2=2.95) + cyly(2.95, tip + 0.8, tip + 1.9, PIV[0], PIV[2], r2=2.2)
+    pin = cyly(2.5, GY1 - 0.5, tip + 1.6, PIV[0], PIV[2]) + cyly(2.5, tip, tip + 0.8, PIV[0], PIV[2], r2=2.85) + cyly(2.85, tip + 0.8, tip + 1.9, PIV[0], PIV[2], r2=2.2)
     pin -= box(-0.55, 0.55, tip - 9, tip + 3, PIV[2] - 4, PIV[2] + 4)
     g += pin
     g -= cyly(3.6, GY0 - 1, GY0 + 0.8, dx, dz) - cyly(2.2, GY0 - 2, GY0 + 2, dx, dz)

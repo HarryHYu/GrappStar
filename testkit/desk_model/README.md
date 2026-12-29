@@ -51,6 +51,8 @@ A few roofs are bridged without support: the dart's groove in the rail (it lies 
 
 Parts that slide or slot have 0.25 mm of room on each side. Meant to be tight: the axle in the right drill, the pegs under the A-frame, the barbs of nose and pivot pin, the tilt clicks. The hinges are made snug (0.08 to 0.12 mm), so that drills and leg stay where you put them.
 
+**The weakest place** is the split end of the pivot pin: it is printed upright, so its layers lie across it. Push it in straight, once. If it breaks off, the pin still holds by friction.
+
 **If something does not fit:** printers differ. Print the dart first (black and orange, small). Too tight: scale the hole part up by 1 %, or open the hole with a 3 mm drill bit. Too loose: scale the pin by 101 %.
 
 ## What the program checks

@@ -1,0 +1,12 @@
+10589 rescues played step by step in the yard, rope and turning wheels, anchor not too heavy for the rover. Of 100: free by the quick sum | free in the yard | anchor torn out in the yard
+  dry sand      2124   26.6 |  26.6 |  59.7
+  moist sand    2121   34.0 |  33.9 |  52.2
+  garden soil   2099   31.1 |  31.1 |  56.7
+  mud           2123   26.8 |  26.9 |  58.3
+  Moon dust     2122   53.1 |  53.3 |  30.9
+  6 N           3000   10.2 |  10.3 |  79.3
+  40 N          2789   34.1 |  34.4 |  50.7
+  75 N          2631   43.6 |  43.6 |  40.5
+  200 N         2169   56.7 |  56.5 |  27.7
+  all          10589   34.3 |  34.4 |  51.6
+  same answer in 99.8 of 100; quick sum says free, yard says no: 0.0; the other way round: 0.1

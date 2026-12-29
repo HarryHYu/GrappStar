@@ -544,6 +544,23 @@ class SimTest(unittest.TestCase):
         finally:
             self.sim_set(imu_gone=0); self.get("/stop")
 
+    def test_175_accelerometer_reports_missing_is_no_live_sensor(self):
+        """The request for the accelerometer reports was lost (chip reset, bad moment on the bus) while the attitude reports came
+        back. The old gravity must not pass for a live reading: a dart on its back was then "upright" and drilled into the air,
+        and an armed dart could not see its launch."""
+        self.get("/stop"); self.sim_set(kick_pos=0, deploy_pos=0, pose=0); time.sleep(1.0)
+        try:
+            self.sim_set(acc_dead=1); self.sim_set(pose=180); time.sleep(1.6)
+            s = self.get_status()
+            self.assertFalse(s["imu_ok"], s)
+            self.assertNotEqual(s["orient"], "upright", s)
+            self.assertRefused("/arm?auto=0", "no IMU")
+            self.sim_set(acc_dead=0)                         # heard at the next try (every 2 s)
+            s = self.wait_for(lambda s: s["imu_ok"], 5.0, "accelerometer asked for again", poll=0.1)
+            time.sleep(0.5); self.assertGreater(self.get_status()["tilt_deg"], 150)
+        finally:
+            self.sim_set(acc_dead=0, pose=0); self.get("/stop"); self.get("/arm?on=0"); time.sleep(2.5)
+
     def test_18_stuck_i2c_bus_leaves_the_web_server_alive(self):
         """A data line held low: every transfer takes 20 ms and fails, so a tick is longer than its 5 ms period."""
         self.get("/stop"); time.sleep(0.6)

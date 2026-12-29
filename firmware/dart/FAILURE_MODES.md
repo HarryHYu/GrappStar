@@ -44,6 +44,7 @@ A fault stays on (phase `FAULT`, everything off, disarmed) until `/stop`, `/auto
 | INA219 with the wrong resistor (R010, R050) | nothing: all currents read too low, no motor ever "stalls" | nothing | read the marking (WIRING.md) | no |
 | BNO085 (tilt sensor) missing at power-on | no answer | `/arm` refused; the rest works; no righting; the drills always run the full 25 s | check wires 26, 28, 30, 32, power on again | sim |
 | BNO085 goes silent, or a wire to it opens | 1 s without data | `imu_ok` false, asked again every 2 s (at most 3 tries each time, so the motor checks go on). `/auto` waits up to 4 s for it, then anchors as the dart lies. An armed dart then cannot see its launch or landing | the Jetson does not fire while `imu_ok` is false; after a shot send `/auto` | logic, sim |
+| BNO085 sends only the attitude, the accelerometer reports are missing (the request was lost) | 1 s without an accelerometer report | as the line above: `imu_ok` false, no arming, asked again every 2 s | the same | sim |
 | BNO085 axes set wrong | nothing | may try to right a dart that lies well | BENCH_TEST steps 2 and 7 | no |
 | Sensor bus stuck | both sensors silent for 1 s | clocks the bus free and restarts it, at most every 3 s. The page and STOP go on working | if it stays: plug out, a wire is shorted | code |
 
@@ -64,7 +65,7 @@ A fault stays on (phase `FAULT`, everything off, disarmed) until `/stop`, `/auto
 | Program crash, or the safety task hangs for 2 s | watchdog | restarts with motors off, fault `WATCHDOG` | `/stop`, look at `reset` | sim |
 | Web page part hangs | 30 s without a sign of life, nothing moving, not armed | restarts. Until then key-driven motors stop on their own timer | wait | code |
 | WiFi lost while a key is held | station gone, or no repeat for 350 ms | motor stops | connect again | logic, sim |
-| WiFi lost during an anchor or release | the same | **carries on to the end by itself**, with all its limits | connect again, read `/status` | logic, sim |
+| WiFi lost during an anchor or release that was started over WiFi | nothing heard for 3 s | **motors off** (v5.1), `seq` `aborted`, `link_stopped` names the step; the worm gears hold leg and arms. Not after the landing by itself or from the USB console: those carry on to the end | connect again, read `/status`, then `/auto` or `/release` | logic, sim |
 | A phone or program opens a connection and sends nothing | nothing | the web server waits for it up to 5 s, so a STOP can come through late; current, stall and time limits keep working | send STOP again; one phone on the dart at a time | sim |
 | Two people press different things | the last stop wins: a key still held elsewhere is locked until it is let go | `409` | agree who drives | logic |
 | Armed and dropped | free fall before the hit | not taken as a launch | still: disarm before carrying it | logic, fuzz |

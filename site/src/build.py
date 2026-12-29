@@ -197,7 +197,7 @@ def page(name):
     tit='GrappStar, a student project: an anchor that a stuck rover throws for itself' if name=='index' else meta['title']+', GrappStar'
     if 'front' in meta: return front(name,meta,body,tit)
     html=f'''<!DOCTYPE html>
-<html lang="en" class="nojs">
+<html lang="en" class="nojs" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">

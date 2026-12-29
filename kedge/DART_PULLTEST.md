@@ -96,6 +96,7 @@ much. After five pulls with the stick and five with the dart in the same soil yo
    - the dart slides back (the tail moves toward you). **It may slide 3 to 5 cm once, with one small jerk, before it holds** (simulated): note the scale, then go on pulling. Slides on, or slides a second time: stop, or
    - the nose lifts more than about 15 degrees (the web page pitch, or by eye: the nose clearly off the ground), or
    - the scale reaches **4 kg (about 40 N), black or plastic dart**: stop there and write "held 4 kg". That is all the winch's program ever pulls. Above it nobody has tried the drills: calculated, they keep 2 times when one holds alone at 4 kg, not more (`round11/socket/SOCKET.md`). It was 8 kg here before. **Black dart warmer than your hand, or a month in the open: stop at 2 kg** (calculated, `../docs/review/dart11/DRY_WET_HOT.md`).
+   - **First the hang test with one spare arm (10 minutes, testkit/hang_test). Until a black arm has held 6 litres: stop at 2.5 kg with the black dart, 2 kg with the plastic one. Calculated, nothing broken yet.**
 6. Pull the line slack. Look at the pods: both should still be at their deploy stops, the caps tight, nothing cracked.
 7. Repeat 10 times in new spots in the same soil (3 give only a first look). Then the other soil. The full sheet is `testkit/protocols/T2_pull_out.pdf`. **The very first pull of the strong dart has its own page: `round11/first_pull/FIRST_REAL_PULL.pdf`.**
 

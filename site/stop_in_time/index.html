@@ -25,6 +25,7 @@ a.back{left:8px;font-size:1.25rem}#snd{right:8px;font-size:1.25rem}
 .big{font-size:3.25rem;font-weight:900;color:#E8622C;line-height:1}
 .row{display:flex;gap:3px;justify-content:center}.row svg{width:30px;height:20px}
 .sub{font-size:1.25rem}.small{font-size:0.8125rem;color:#bfab93;max-width:330px}
+@media (min-width:1000px) and (min-height:600px){.big{font-size:4rem}#score{font-size:64px!important}.row svg{width:66px;height:44px}.sub{font-size:2.25rem}.small{font-size:1.25rem;max-width:760px}a.back,#snd{min-width:66px;min-height:66px;font-size:2rem}}
 #again{position:static;font-size:1.875rem;padding:0 34px;min-height:64px;background:#E8622C;border-color:#E8622C;color:#1b0d06}
 </style>
 </head>
@@ -38,9 +39,10 @@ a.back{left:8px;font-size:1.25rem}#snd{right:8px;font-size:1.25rem}
 <div id="end" hidden role="dialog" aria-label="Your result">
   <div class="big" id="score"></div>
   <div class="row" id="mine"></div>
-  <div class="sub">🔔 An alarm: about 3 of 10</div>
+  <div class="sub">🔔 An alarm: about 2 of 10<br><span style="font-size:.75em">(1 to 3)</span></div>
   <div class="row" id="theirs"></div>
-  <p class="small">It compares wheel speed with real movement, then you drive straight back. Calculated from guesses, nothing tested: 30 of 100 stuck rovers of 5 to 10 kg in dry sand; with a simulation of sand grains 13 of 100.</p>
+  <p class="small" style="color:#f7ead7">Your score and the alarm cannot be compared: this is a game.</p>
+  <p class="small">It compares wheel speed with real movement, then you drive straight back. Calculated from guesses, nothing tested: 19 of 100 stuck rovers of 5 to 10 kg in dry sand as the middle value, 12 to 29.</p>
   <button id="again" aria-label="Play again">↻</button>
 </div>
 </main>
@@ -129,16 +131,22 @@ function dust(s) {
   const dir = state === "back" ? 1 : -1, n = 1 + Math.floor(s * 4);
   for (let k = 0; k < n; k++) bits.push({ wheel: Math.random() < .5 ? -1 : 1, x: 0, y: 0, vx: dir * (.3 + Math.random() * (1 + s * 3)), vy: -(.5 + Math.random() * (1 + s * 4)), t: .25 + Math.random() * .5, r: .02 + Math.random() * .035 * (1 + s) });
 }
-const icon = (on, col) => `<svg viewBox="0 0 30 20" aria-hidden="true"><path d="M3 4h20l5 6H3z" fill="${on ? col : "#3d302a"}"/><circle cx="8" cy="14" r="5" fill="${on ? col : "#3d302a"}"/><circle cx="22" cy="14" r="5" fill="${on ? col : "#3d302a"}"/></svg>`;
+const icon = (on, col, lost) => `<svg viewBox="0 0 30 20" aria-hidden="true"><path d="M3 4h20l5 6H3z" fill="${on ? col : "#3d302a"}"/><circle cx="8" cy="14" r="5" fill="${on ? col : "#3d302a"}"/><circle cx="22" cy="14" r="5" fill="${on ? col : "#3d302a"}"/>${lost ? '<path d="M8 3l14 14M22 3L8 17" stroke="#f7ead7" stroke-width="3"/>' : on ? '<path d="M9 9l4 5 8-9" fill="none" stroke="#0d0b0c" stroke-width="3"/>' : ""}</svg>`;
 function finish() {
   state = "end"; const n = results.filter(Boolean).length;
   $("score").textContent = `${n} of 10 rovers saved`; $("score").style.fontSize = "34px";
-  $("mine").innerHTML = results.map(r => icon(r, "#3ddc84")).join("");
-  $("theirs").innerHTML = Array.from({ length: 10 }, (_, k) => icon(k < 3, "#ffd23f")).join("");
+  $("mine").innerHTML = results.map(r => icon(r, "#3ddc84", !r)).join("");
+  $("theirs").innerHTML = Array.from({ length: 10 }, (_, k) => icon(k < 2, "#ffd23f")).join("");
   $("end").hidden = false;
 }
 
 /* ---------- drawing ---------- */
+function lift(ax, ay, r) {                                    // a finger going up, again and again: let go
+  const q = (clock * 1.8) % 1, x = ax + r * 1.5, y = ay - q * r * 1.1;
+  cx.fillStyle = "#f7ead7"; cx.strokeStyle = "#0d0b0c"; cx.lineWidth = 3;
+  cx.beginPath(); cx.roundRect ? cx.roundRect(x - r * .2, y - r * .7, r * .4, r * 1.1, r * .2) : cx.rect(x - r * .2, y - r * .7, r * .4, r * 1.1); cx.stroke(); cx.fill();
+  cx.beginPath(); cx.moveTo(x - r * .45, y - r * .95); cx.lineTo(x, y - r * 1.4); cx.lineTo(x + r * .45, y - r * .95); cx.lineWidth = 8; cx.stroke(); cx.strokeStyle = "#f7ead7"; cx.lineWidth = 4; cx.stroke();
+}
 let W = 0, H = 0, DPR = 1;
 const poly = (pts, col) => { cx.beginPath(); pts.forEach(([a, b], k) => k ? cx.lineTo(a, b) : cx.moveTo(a, b)); cx.closePath(); cx.fillStyle = col; cx.fill(); };
 const gem = (x, y, r, n, col, turn = 0) => { for (let k = 0; k < n; k++) { const a = turn + k / n * 6.2832, b = turn + (k + 1) / n * 6.2832, f = 1 + .35 * Math.cos((a + b) / 2 + 2.3); poly([[x, y], [x + Math.cos(a) * r, y + Math.sin(a) * r], [x + Math.cos(b) * r, y + Math.sin(b) * r]], `rgb(${col.map(v => Math.min(255, v * f) | 0)})`); } };
@@ -183,6 +191,7 @@ function draw() {
     gem(ax, ay, r, 16, holding ? [247, 234, 215] : [232, 98, 44]);
     const d = back ? -1 : 1; poly([[ax - d * r * .3, ay - r * .45], [ax + d * r * .5, ay], [ax - d * r * .3, ay + r * .45]], "#1b0d06");
     if (back) { cx.strokeStyle = "#3ddc84"; cx.lineWidth = 6; cx.beginPath(); cx.arc(ax, ay, r + 9, -1.57, -1.57 + 6.283 * clamp(away / need, 0, 1)); cx.stroke(); }
+    if (holding && slip > .15 && (results.filter(Boolean).length < 2 || i < 2)) lift(ax, ay, r);
     if (!i && !back && !holding && drive === 0) { cx.fillStyle = "#f7ead7"; const q = ay - r - 34 + Math.sin(clock * 6) * 6; poly([[ax - 12, q], [ax + 12, q], [ax, q + 16]], "#f7ead7"); }
   }
   // the big sign after a patch
@@ -196,9 +205,9 @@ function draw() {
     cx.stroke();
   }
   // ten rovers
-  const s = Math.min(26, (W - 20) / 10);
+  const s = Math.min(W > 700 && H > 600 ? 62 : 26, (W - 20) / 10);
   for (let k = 0; k < 10; k++) { const a = W / 2 - 5 * s + k * s + 2, b = 62, col = k < results.length ? (results[k] ? "#3ddc84" : "#e85032") : k < i || (k === i && state === "early") ? "#8a807a" : "#3d302a";
-    cx.fillStyle = col; cx.fillRect(a + 1, b, s - 7, s * .22); cx.beginPath(); cx.arc(a + 4, b + s * .3, s * .14, 0, 7); cx.arc(a + s - 8, b + s * .3, s * .14, 0, 7); cx.fill(); if (k === i) { cx.strokeStyle = "#f7ead7"; cx.lineWidth = 1.5; cx.strokeRect(a - 2, b - 4, s - 2, s * .7); } }
+    cx.fillStyle = col; cx.fillRect(a + 1, b, s - 7, s * .22); cx.beginPath(); cx.arc(a + 4, b + s * .3, s * .14, 0, 7); cx.arc(a + s - 8, b + s * .3, s * .14, 0, 7); cx.fill(); if (k < results.length) { cx.strokeStyle = results[k] ? "#0d0b0c" : "#f7ead7"; cx.lineWidth = s * .1; cx.beginPath(); if (results[k]) { cx.moveTo(a + s * .2, b + s * .1); cx.lineTo(a + s * .32, b + s * .24); cx.lineTo(a + s * .55, b - s * .04); } else { cx.moveTo(a + s * .15, b - s * .05); cx.lineTo(a + s * .55, b + s * .4); cx.moveTo(a + s * .55, b - s * .05); cx.lineTo(a + s * .15, b + s * .4); } cx.stroke(); } if (k === i) { cx.strokeStyle = "#f7ead7"; cx.lineWidth = 1.5; cx.strokeRect(a - 2, b - 4, s - 2, s * .7); } }
 }
 /* turned-back rovers count as not saved: keep the row honest */
 const settle = () => { while (results.length < i) results.push(false); };

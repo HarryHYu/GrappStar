@@ -1,0 +1,34 @@
+{
+ "everyday": {
+  "pictures": 334,
+  "had_a_spot": 31,
+  "found_when_had": 19,
+  "given": 26,
+  "given_really_soft": 19,
+  "given_near_stone": 3
+ },
+ "car": {
+  "pictures": 300,
+  "had_a_spot": 4,
+  "found_when_had": 3,
+  "given": 3,
+  "given_really_soft": 3,
+  "given_near_stone": 0
+ },
+ "robot": {
+  "pictures": 215,
+  "had_a_spot": 35,
+  "found_when_had": 0,
+  "given": 3,
+  "given_really_soft": 0,
+  "given_near_stone": 3
+ },
+ "excavator": {
+  "pictures": 192,
+  "had_a_spot": 125,
+  "found_when_had": 77,
+  "given": 90,
+  "given_really_soft": 69,
+  "given_near_stone": 2
+ }
+}

@@ -1,0 +1,74 @@
+{
+ "0": {
+  "robot": {
+   "pixel_accuracy": 0.7377058993918724,
+   "soft_found": 0.45007024775506144,
+   "hard_called_soft": 0.27182789026688703
+  },
+  "excavator": {
+   "pixel_accuracy": 0.4603927093713533,
+   "soft_found": 0.6256197572817165,
+   "hard_called_soft": 0.3681650329932332
+  }
+ },
+ "60": {
+  "robot": {
+   "pixel_accuracy": 0.7502144884613441,
+   "soft_found": 0.5097687819835403,
+   "hard_called_soft": 0.28975129392922966
+  },
+  "excavator": {
+   "pixel_accuracy": 0.6354932554892243,
+   "soft_found": 0.8738611265911754,
+   "hard_called_soft": 0.3662976440179959
+  }
+ },
+ "170": {
+  "robot": {
+   "pixel_accuracy": 0.7467323411935706,
+   "soft_found": 0.41712730452443114,
+   "hard_called_soft": 0.19633578809360547
+  },
+  "excavator": {
+   "pixel_accuracy": 0.6779357326162688,
+   "soft_found": 0.810524106659281,
+   "hard_called_soft": 0.36659243817945475
+  }
+ },
+ "510": {
+  "robot": {
+   "pixel_accuracy": 0.7663474194748628,
+   "soft_found": 0.40780399208098195,
+   "hard_called_soft": 0.1647232389191966
+  },
+  "excavator": {
+   "pixel_accuracy": 0.710781796251335,
+   "soft_found": 0.7321749911256618,
+   "hard_called_soft": 0.3266982191630217
+  }
+ },
+ "first": {
+  "robot": {
+   "pixel_accuracy": 0.7262936207315134,
+   "soft_found": 0.38326666431020934,
+   "hard_called_soft": 0.24516115562485805
+  },
+  "excavator": {
+   "pixel_accuracy": 0.5315836026850691,
+   "soft_found": 0.6109324941873551,
+   "hard_called_soft": 0.392839897129233
+  }
+ },
+ "final": {
+  "robot": {
+   "pixel_accuracy": 0.794152278412147,
+   "soft_found": 0.46973598538291716,
+   "hard_called_soft": 0.12628644890516574
+  },
+  "excavator": {
+   "pixel_accuracy": 0.7155495417968736,
+   "soft_found": 0.6986858887383808,
+   "hard_called_soft": 0.18710590817081033
+  }
+ }
+}

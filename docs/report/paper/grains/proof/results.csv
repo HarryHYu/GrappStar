@@ -1,0 +1,16 @@
+case,packing,simulated,unit,measured_by_others,source,grain_mm,friction,rolling,settle_friction,seed,solid_share,tool_width_mm,speed_m_s,box_mm
+"plate uplift, depth 1 width",s1_loose_8,2.8,pull / weight of sand above,2.5,"Fadl 1981, 76.2 mm plate",6.4,.5,.25,.5,1,0.549,50.8,.02,200
+"plate uplift, depth 1 width",s1_loose_12,2.61,pull / weight of sand above,2.5,"Fadl 1981, 76.2 mm plate",4.2,.5,.25,.5,1,0.55,50.8,.02,200
+"plate uplift, depth 1 width",s1_dense_8,3.52,pull / weight of sand above,3.8,"Fadl 1981, 76.2 mm plate",6.4,.5,.25,.2,1,0.615,50.8,.02,200
+"plate uplift, depth 1 width",s1_dense_12,3.25,pull / weight of sand above,3.8,"Fadl 1981, 76.2 mm plate",4.2,.5,.25,.2,1,0.616,50.8,.02,200
+"plate uplift, depth 2 widths",c1_C_loose,3.19,pull / weight of sand above,3.8,"Fadl 1981, 76.2 mm plate",6.4,.5,.25,.5,1,0.555,50.8,.03,230
+"plate uplift, depth 2 widths",p2_med,6.9,pull / weight of sand above,5.2,"Fadl 1981, 76.2 mm plate",6.4,.5,.25,.3,1,0.604,50.8,.03,230
+"plate uplift, depth 2 widths",p2_dense,8.36,pull / weight of sand above,8.3,"Fadl 1981, 76.2 mm plate",6.4,.5,.25,.2,1,0.615,50.8,.03,230
+"plate uplift, depth 2 widths",c1_C_dense,9.98,pull / weight of sand above,none (denser than any test),"Fadl 1981, 76.2 mm plate",6.4,.5,.25,.1,1,0.631,50.8,.03,230
+"plate uplift, depth 2 widths",B76_loose,3.48,pull / weight of sand above,3.8,"Fadl 1981, 76.2 mm plate",9.5,.5,.25,.5,1,0.556,76.2,.036,345
+"plate uplift, depth 2 widths",B76_dense,9.23,pull / weight of sand above,8.3,"Fadl 1981, 76.2 mm plate",9.5,.5,.25,.2,1,0.617,76.2,.036,345
+heap from a lifted tube,heap_C,30.06,"degrees, from the height",32 to 33,"Kamegaya and Nishioka 2024, Toyoura sand",3.0,.5,.25,.5,1,,,0.05,
+heap from a lifted tube,heap_C_s2,32.64,"degrees, from the height",32 to 33,"Kamegaya and Nishioka 2024, Toyoura sand",3.0,.5,.25,.5,2,,,0.05,
+heap from a lifted tube,heap_C_s3,32.05,"degrees, from the height",32 to 33,"Kamegaya and Nishioka 2024, Toyoura sand",3.0,.5,.25,.5,3,,,0.05,
+heap from a lifted tube,heap_C_fine,30.9,"degrees, from the height",32 to 33,"Kamegaya and Nishioka 2024, Toyoura sand",2.2,.5,.25,.5,1,,,0.05,
+upright plate dragged 1 cm,g_dense,31.97,"N, highest within 1 cm",about 26.5,"Gravish 2014 fig. 3a, glass beads, read off a graph",6.0,.5,.25,.2,1,0.615,,.08,260

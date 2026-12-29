@@ -67,6 +67,10 @@ All are over 32 mm; the closest is the catch at 33.3 mm. Wheels are 35 mm, the h
 
 [contest.md](contest.md): "draw your own anchor" with the same 48 squares of card for everyone, simulated under four rules.
 
+## The class table on a phone
+
+[results.html](results.html), one offline file: each group types anchor, weight, soil or salt and ten pulls, and copies one text; the teacher pastes all texts in and gets the table (best hold per gram first) and a chart to print. It flags typing faults and keeps no names; nothing leaves the phone. Tried with eight made-up groups only.
+
 ## No printer
 
 The same lesson with a rover from card: page 3 of the lesson, cutting sheet [no_printer_sheet.pdf](no_printer_sheet.pdf) (A4, print at 100 %, two groups). `no_printer.py` draws it and plays the measurements through (`no_printer_check.txt`). By our sums only; nobody has built one.

@@ -24,7 +24,7 @@ The moving pictures are made by computer. In real life no part of this machine h
 | **Comes next** | Small trials by hand: does a dug-in toy car back out, how hard are the first 5 cm of soil, can one drill get in? Put the plastic dart together and weigh it. Weigh the springs and the motor, the two biggest guesses. |
 
 **Changed 29 December:** in a newer sum for 5 to 10 kg rovers in dry sand, stopping early and backing out frees 12 to 29 of 100; a light thrown anchor, not built, adds 14 to 17.
-Calculated from guesses. **Today's launcher is a test bench: by our own sums it is too heavy and pulls too high to free a small rover.** All numbers, and where each comes from: [docs/NUMBERS.md](docs/NUMBERS.md). The idea is not new: a university team built a spring-thrown anchor. Dragged 60 cm to bury it, [it held](https://doi.org/10.1109/ICRA55743.2025.11128100) 75 N in dry beach sand.
+Calculated from guesses. **Today's launcher is a test bench: by our own sums it is too heavy and pulls too high to free a small rover.** All numbers, and where each comes from: [docs/NUMBERS.md](docs/NUMBERS.md). The idea is not new: a [German patent of 1986](https://patents.google.com/patent/DE3617566A1/en) already has a thrown, screwed-in anchor and a winch, and a university team built a spring-thrown anchor. Dragged 60 cm to bury it, [it held](https://doi.org/10.1109/ICRA55743.2025.11128100) 75 N in dry beach sand.
 
 ## You want ... open ...
 

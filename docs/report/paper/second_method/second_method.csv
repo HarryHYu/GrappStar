@@ -1,0 +1,6 @@
+ground,c_kPa,force_theory_low_N,force_theory_middle_N,force_theory_high_N,force_theory_unscaled_N,soil_program_N,old_sum_10pct_N,old_sum_middle_N,old_sum_90pct_N,all_simulated_or_calculated
+dry loose sand,0,3.7,5.6,7.5,10.9,4.2,3,4,5,yes
+dry firm sand,0.15,8.0,11.6,17.7,27.9,5.9,5,6,8,yes
+damp sand,1.25,17.7,24.0,31.7,80.9,11.8,10,14,19,yes
+dug bed,2,13.9,18.7,24.5,60.7,15.2,12,17,23,yes
+settled moist loam,5,33.5,46.9,63.7,172.1,28.4,26,38,53,yes

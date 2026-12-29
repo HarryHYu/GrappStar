@@ -49,6 +49,7 @@ Only the black marks are measured, by other people. The white ones are our guess
 <!-- DECIDE (cart): the chart shows guesses. Where do your cart numbers lie against them, and will you add them as marks of their own? -->
 ![Needed: our test cart of 5 kilograms, sunk to its axles in level dry sand. Black marks: measured by others. White marks: our own guesses and sums, never tested. The bars show how far each number may be off. The light scoop here is not the heavier one of the table below.](fig_short.png "full")
 
+- The idea is old: a [German patent of 1986](https://patents.google.com/patent/DE3617566A1/en) already has a thrown anchor that legs stand up, a screw driven in and a winch [R31].
 - In 2025 a university team working with NASA built a robot that throws a small plough [R1]. Dragged, not thrown, it held **75 N** on average (58 to 90) in dry sand. Our sums give our dart less.
 - A plain tent stake of 14 grams (shop value), upright, took a sideways (lever) load of **108 N** in sandy soil and 243 N in loam, but only 37 and 54 N along its own axis (one article, means of 6 pulls, depth not stated [R28]). By our sums nothing we have drawn holds as much as the sideways load. But a person must push it in.
 - We put our guesses for sticks and screws beside 96 pulls that others measured. In dry sand and settled soil ours lie inside theirs; in lawn and damp sand they do not. Why: how well does soil stick to itself?
@@ -97,4 +98,4 @@ Our ranges, in kilograms: stick 1.5 to 11; cart locked 2.5 to 11.5, free 1.3 to 
 
 @@STUDENT What did the tests show, and what will I do next? (after January; with photos)
 
-*A student set the goals, decided, printed and built. An AI tool (Claude) made most drawings, sums and this text; the student must check it. Sources (R1 to R30) and nine more mistakes: long report.*
+*A student set the goals, decided, printed and built. An AI tool (Claude) made most drawings, sums and this text; the student must check it. Sources (R1 to R31) and nine more mistakes: long report.*

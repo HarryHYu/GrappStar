@@ -57,7 +57,7 @@ class Camera:
     def cell_centre(self, row, col, w, h):
         return ((col - COLS / 2 + 0.5) * CELL, self.start(w, h) + (row + 0.5) * CELL)
 
-    def top_view(self, picture):
+    def top_view(self, picture, px=CELL_PX):
         """the ground seen from straight above. Returns (view, inside): row 0 of the view is the NEAREST row of the grid.
         inside = 255 where the view shows a real picture point"""
         import cv2                                          # only here, so that make_test_ground.py runs inside Blender
@@ -66,7 +66,7 @@ class Camera:
         x0, x1, z1 = -COLS / 2 * CELL, COLS / 2 * CELL, z0 + ROWS * CELL
         ground = [(x0, z0), (x1, z0), (x1, z1), (x0, z1)]
         src = np.array([self.project(x, z, w, h) for x, z in ground], np.float32)
-        W, H = COLS * CELL_PX, ROWS * CELL_PX
+        W, H = COLS * px, ROWS * px
         dst = np.array([(0, 0), (W, 0), (W, H), (0, H)], np.float32)
         m = cv2.getPerspectiveTransform(src, dst)
         view = cv2.warpPerspective(picture, m, (W, H), flags=cv2.INTER_LINEAR)

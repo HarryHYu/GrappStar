@@ -31,6 +31,12 @@ node site/explore/src/poster.js site/explore && node site/explore/src/loop.js si
 npm i three@0.188.0 esbuild && npx esbuild site/explore/src/main.js --bundle --minify --format=iife --outfile=site/explore/app.js    # only if main.js changed
 ```
 
+## Three pages and the website
+
+A row at the top leads from each page to the other two (`row` in `machine.json`, `src/models.json`, `src/thumbs/`).
+`python site/explore/src/for_site.py <website folder>` writes the copy that lies online: 8 files, no AR files (so no button), a way back home.
+On a slow phone: the shapes are prepared in slices, a moving step rests after three runs, slow drawing lowers the resolution, leaving a page frees WebGL.
+
 ## On a real table, and when it goes online
 
 - `ar/grappstar.usdz` / `.glb`: launcher with dart, 50 × 41 × 34 cm. `ar/grappstar_dart.usdz` / `.glb`: the dart, 160 mm body (173 mm with the rope end). **Not yet tried on a real phone.**

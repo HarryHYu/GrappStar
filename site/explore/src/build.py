@@ -55,7 +55,16 @@ page = open(os.path.join(HERE, "page.html")).read()
 brand = CFG.get("brand") or html.escape(CFG["name"]).replace("Star", "<b>Star</b>")
 views = CFG["views"] + ([dict(id="how", label="How it works")] if CFG.get("how") else [])
 buttons = "\n".join(f'    <button data-view="{v["id"]}" aria-pressed="{str(i == 0).lower()}">{html.escape(v["label"])}</button>' for i, v in enumerate(views))
-for k, v in dict(name=html.escape(CFG["name"]), brand=brand, description=html.escape(CFG.get("description", "")), hint=html.escape(CFG.get("hint", "")), note=html.escape(CFG.get("note", "")), buttons=buttons, **{"try": TRY if CFG.get("try") else ""}).items():
+# the row of the three models (only where the config says which of them this one is)
+row = f'<p>{html.escape(CFG.get("hint", ""))}</p>'
+if CFG.get("row"):
+    cards = []
+    for m in json.load(open(os.path.join(HERE, "models.json"))):
+        pic = base64.b64encode(open(os.path.join(HERE, "thumbs", m["id"] + ".jpg"), "rb").read()).decode()
+        here = ' aria-current="page"' if m["id"] == CFG["row"] else ""
+        cards.append(f'<a href="../{m["id"]}/index.html"{here}><img src="data:image/jpeg;base64,{pic}" alt="">{html.escape(m["name"])}</a>')
+    row = '<nav id="models" aria-label="The three models">' + "".join(cards) + "</nav>"
+for k, v in dict(row=row, name=html.escape(CFG["name"]), brand=brand, description=html.escape(CFG.get("description", "")), note=html.escape(CFG.get("note", "")), buttons=buttons, **{"try": TRY if CFG.get("try") else ""}).items():
     page = page.replace("{{" + k + "}}", v)
 open(os.path.join(OUT, "index.html"), "w").write(page)
 print(f"parts {len(out_parts)}  meshes {len(meshes)}  triangles {tris}  raw {len(blob)/1e6:.2f} MB  gz {len(packed)/1e6:.2f} MB  model.js {len(js)/1e6:.2f} MB")

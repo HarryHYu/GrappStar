@@ -34,11 +34,12 @@ const mats = {};
 function material(key, ghost = 0, hot = false) {
   const id = key + "|" + ghost + "|" + hot; if (mats[id]) return mats[id];
   const [c, metal, rough, alpha] = M.mats[key];
-  const m = new THREE.MeshStandardMaterial({ color: c, metalness: metal, roughness: rough, transparent: !!ghost || alpha !== undefined, opacity: ghost || (alpha ?? 1), depthWrite: !ghost && alpha === undefined, side: THREE.DoubleSide, forceSinglePass: true });
+  const m = new THREE.MeshStandardMaterial({ color: c, metalness: metal, roughness: rough, transparent: !!ghost || alpha !== undefined, opacity: ghost || (alpha ?? 1), depthWrite: !ghost && alpha === undefined, side: ghost ? THREE.FrontSide : THREE.DoubleSide, forceSinglePass: true });
   if (hot) { m.color.copy(HOT); m.emissive.copy(HOT); m.emissiveIntensity = 0.25; m.polygonOffset = true; m.polygonOffsetFactor = -2; m.polygonOffsetUnits = -2; }
   return (mats[id] = m);
 }
-function build(buf) {
+async function build(buf) {
+  let since = performance.now();
   M.parts.forEach((p, i) => { const g = new THREE.Group(); machine.add(g); parts.push({ ...p, i, group: g, meshes: [], box: new THREE.Box3(), shown: true, ghost: 0 }); });
   for (const [pi, mat, joint, vo, vn, io, ic] of M.meshes) {
     const q = new Int16Array(buf, vo, vn * 3), pos = new Float32Array(vn * 3);
@@ -47,6 +48,7 @@ function build(buf) {
     geo = toCreasedNormals(geo, Math.PI * 38 / 180);
     const p = parts[pi], mesh = new THREE.Mesh(geo, material(mat)); mesh.matrixAutoUpdate = false; mesh.userData = { part: p, joint, mat };
     p.group.add(mesh); p.meshes.push(mesh); geo.computeBoundingBox(); p.box.union(geo.boundingBox); pick.push(mesh);
+    if (performance.now() - since > 40) { await new Promise(r => setTimeout(r)); since = performance.now(); }
   }
   for (const p of parts) p.c = p.box.getCenter(new V3());
   layout();
@@ -183,12 +185,13 @@ canvas.addEventListener("pointerdown", e => { fingers++; down = fingers === 1 ? 
 addEventListener("pointercancel", () => { fingers = 0; down = null; });
 addEventListener("pointerup", e => {
   fingers = Math.max(0, fingers - 1); if (!down || e.target !== canvas) return;
-  if (Math.hypot(e.clientX - down[0], e.clientY - down[1]) < 8 && performance.now() - down[2] < 600) select(partAt(e.clientX, e.clientY));
+  if (ready && Math.hypot(e.clientX - down[0], e.clientY - down[1]) < 8 && performance.now() - down[2] < 600) select(partAt(e.clientX, e.clientY));
   down = null;
 });
 $("#card button").onclick = () => select(null);
 document.querySelectorAll("nav button").forEach(b => b.onclick = () => ready && setView(b.dataset.view));
 $("#apart").addEventListener("input", e => {
+  if (!ready) return;
   apart = e.target.value / 1000; place(apart); show();
   fit(visibleBox(apart), camera.position.clone().sub(controls.target).toArray(), 1.02, true);
 });
@@ -239,7 +242,7 @@ const STEPS = [
   ["Drill", "The arms fold down and the drills screw in, in 9 to 15 seconds. By our sums they pass 2 cm in only 10 to 30 of 100 garden places, and go all the way in in 0 or 1.", 4.0],
   ["Pull", "The drum winds the rope in. Drills all the way in would hold 38 N (20 to 60) in settled, moist soil, by our sums. Today this would not free a rover stuck in sand.", 3.6],
 ];
-let cur = 0, t0 = 0, playing = false;
+let cur = 0, t0 = 0, playing = false, runs = 0;
 const LEN = 2 * 120 + 0, GROUND = -318, LAND = 980;
 let soil = null;
 const rover = new THREE.Group(), wheels = [], extras = new THREE.Group(); world.add(extras);
@@ -383,7 +386,7 @@ function step(i, play = true) {
   document.querySelectorAll(".step").forEach((b, k) => b.setAttribute("aria-pressed", k === i));
   $("#how h2").textContent = `${i + 1}. ${STEPS[i][0]}`; $("#how p").textContent = STEPS[i][1];
   fit(howBox(i), i === 0 ? [-0.15, -1, 0.3] : i === 4 ? [0.8, -1, 0.3] : i >= 2 && i <= 3 ? [0.3, -1, 0.2] : camDir("how"), 1.0);
-  t0 = performance.now() + 650; playing = play; frame(i, play ? 0 : 1);
+  t0 = performance.now() + 650; playing = play; runs = 3; frame(i, play ? 0 : 1);
 }
 function enterHow(quick) { extras.visible = rover.visible = rope.visible = true; step(0); if (quick && fly) fly.t -= 1000; }
 function leaveHow() {
@@ -426,7 +429,7 @@ function buildStep(i, quick = false) {
     boxes.push(p.box.clone().translate(at)); if (mv) boxes.push(p.box.clone().translate(at.clone().add(new V3(mv[0], mv[1], mv[2]))));
   }
   fit(boxes, s.camera ?? camDir("steps"), 1.04, quick);
-  playing = true; bt0 = performance.now() + 500; buildFrame(bs, 0);
+  playing = true; runs = 3; bt0 = performance.now() + 500; buildFrame(bs, 0);
 }
 if (BUILD.length && !CFG.how) BUILD.forEach((s, i) => { const b = document.createElement("button"); b.className = "step"; b.textContent = i + 1; b.setAttribute("aria-label", s.title); b.onclick = () => buildStep(i); $("#how .steps").append(b); });
 $("#back").onclick = () => buildStep(bs - 1);
@@ -434,6 +437,11 @@ $("#next").onclick = () => buildStep(bs === BUILD.length - 1 ? 0 : bs + 1);
 addEventListener("keydown", e => { if (view === "steps" && (e.key === "ArrowRight" || e.key === "ArrowLeft")) buildStep(bs + (e.key === "ArrowRight" ? 1 : -1)); });
 
 // ------------------------------------------------------------------ run
+let left = false;
+addEventListener("pagehide", () => { left = true; renderer.dispose(); renderer.forceContextLoss(); });
+addEventListener("pageshow", e => { if (e.persisted) location.reload(); });
+canvas.addEventListener("webglcontextlost", e => { e.preventDefault(); });
+canvas.addEventListener("webglcontextrestored", () => { if (!left) location.reload(); });
 let lastW = 0, lastH = 0, bench = false, quickLoop = false, balls = null;
 const LOOP_EL = 0.45;
 function loopFrame(u) {                                                       // u = 0..1, the last picture leads back into the first
@@ -460,32 +468,43 @@ function loopFrame(u) {                                                       //
 function resize() {
   const w = innerWidth, h = innerHeight; if (w === lastW && h === lastH) return; lastW = w; lastH = h;
   renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix();
-  if (parts.length) { if (view === "how") step(cur, false); else if (view === "steps") buildStep(bs, true); else if (view === "try") fit(tryIt.box(), camDir("try"), 1.0, true); else fit(visibleBox(apart), camDir(view), 1.02, true); }
+  if (ready) { if (view === "how") step(cur, false); else if (view === "steps") buildStep(bs, true); else if (view === "try") fit(tryIt.box(), camDir("try"), 1.0, true); else fit(visibleBox(apart), camDir(view), 1.02, true); }
   redraw();
 }
 addEventListener("resize", resize);
+let sharp = Math.min(devicePixelRatio, 2), before = 0, slow = 0;
+function pace(now) {                                                        // many slow pictures one after another: draw with fewer pixels from then on
+  if (dirty && before && now - before < 400) slow = now - before > 45 ? slow + 1 : Math.max(0, slow - 1);
+  before = dirty ? now : 0;
+  if (slow < 12 || sharp <= 1 || window.GS_SHOTS) return;
+  slow = 0; sharp = Math.max(1, sharp - 0.5); renderer.setPixelRatio(sharp); renderer.setSize(innerWidth, innerHeight, false); dirty = true;
+}
 function tick(now) {
   if (fly) {
     const u = ease((now - fly.t) / 650); camera.position.lerpVectors(fly.p0, fly.p1, u); controls.target.lerpVectors(fly.c0, fly.c1, u); if (u >= 1) fly = null; dirty = true;
   }
   if (view === "steps") {                                                    // the new part slides in, rests, and does it again; it glows all the time
-    if (playing) { const u = (now - bt0) / 1700; buildFrame(bs, clamp(u)); if (u >= 2.2) bt0 = now + 150; dirty = true; }
-    for (const m of glows) m.emissiveIntensity = 0.32 + 0.3 * Math.sin(now / 230);
+    if (playing) {
+      const u = (now - bt0) / 1700; buildFrame(bs, clamp(u)); if (u >= 2.2) { bt0 = now + 150; if (--runs <= 0) { playing = false; buildFrame(bs, 1); } }
+      for (const m of glows) m.emissiveIntensity = playing ? 0.32 + 0.3 * Math.sin(now / 230) : 0.4;
+      dirty = true;
+    }
   }
-  else if (view === "how" && playing) { const t = (now - t0) / (STEPS[cur][2] * 1000); frame(cur, clamp(t)); if (t >= 1.35) t0 = now + 200; }      // each step runs again and again
+  else if (view === "how" && playing) { const t = (now - t0) / (STEPS[cur][2] * 1000); frame(cur, clamp(t)); if (t >= 1.35) { t0 = now + 200; if (--runs <= 0) { playing = false; frame(cur, 1); } } }      // each step runs again and again
   controls.update();
+  pace(now);
   if (dirty || bench) { dirty = false; renderer.render(scene, camera); names(); }
   requestAnimationFrame(tick);
 }
 
 (async () => {
   const started = performance.now();
-  try { build(await unpack()); }
+  try { await build(await unpack()); }
   catch (e) { $("#load").textContent = "This browser cannot show the model"; throw e; }
-  if (CFG.how) stage(); if (CFG.try) tryIt = makeTry(CFG.try, scene, parts, redraw); resize(); ready = true; setView(CFG.views[0].id, true); renderer.render(scene, camera); $("#load").hidden = true; $("#poster").hidden = true;
+  if (CFG.how) stage(); if (CFG.try) tryIt = makeTry(CFG.try, scene, parts, redraw); resize(); await new Promise(r => setTimeout(r)); ready = true; setView(CFG.views[0].id, true); await new Promise(r => setTimeout(r)); await renderer.compileAsync(scene, camera); renderer.render(scene, camera); $("#load").hidden = true; $("#poster").hidden = true;
   requestAnimationFrame(tick);
   window.GS = {                                                                   // for the tests and the loop
-    ready: performance.now() - started, parts, select, setView, step, loopFrame, buildStep, tryIt: () => tryIt, buildShow: t => { playing = false; window.GS.settle(); buildFrame(bs, t); }, at: () => bs, camera, frame: (i, t) => { playing = false; window.GS.settle(); frame(i, t); },
+    ready: performance.now() - started, parts, select, setView, step, loopFrame, buildStep, sharp: () => sharp, tryIt: () => tryIt, buildShow: t => { playing = false; window.GS.settle(); buildFrame(bs, t); }, at: () => bs, camera, frame: (i, t) => { playing = false; window.GS.settle(); frame(i, t); },
     settle: () => { if (fly) { camera.position.copy(fly.p1); controls.target.copy(fly.c1); fly = null; controls.update(); } dirty = true; },
     apart: v => { $("#apart").value = v * 1000; $("#apart").dispatchEvent(new Event("input")); }, partAt, info: () => renderer.info.render,
     fps: ms => new Promise(res => { let n = 0; const t = performance.now(); bench = true; const c = () => { camera.position.sub(controls.target).applyAxisAngle(new V3(0, 0, 1), 0.02).add(controls.target); n++; if (performance.now() - t < ms) requestAnimationFrame(c); else { bench = false; res(n * 1000 / (performance.now() - t)); } }; requestAnimationFrame(c); }),

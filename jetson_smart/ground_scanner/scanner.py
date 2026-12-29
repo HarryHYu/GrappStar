@@ -127,7 +127,7 @@ class Film:
         self.writer = cv2.VideoWriter(self.path, cv2.VideoWriter_fourcc(*"mp4v"), FILM_FPS, (1920, 1080))
         if not self.writer.isOpened():
             raise OSError("cannot write " + self.path)
-        self.start, self.written = None, 0
+        self.start, self.written, self.broken = None, 0, ""
         # writing runs beside the picture; if the disk or the encoder is slow, pictures are left out, the screen never waits
         self.todo = queue.Queue(maxsize=4)
         self.thread = threading.Thread(target=self._write, daemon=True)
@@ -139,9 +139,15 @@ class Film:
             if item is None:
                 return
             picture, times = item
-            big = fit(picture, 1920, 1080)
-            for _ in range(times):
-                self.writer.write(big)
+            if self.broken:
+                continue
+            try:
+                big = fit(picture, 1920, 1080)
+                for _ in range(times):
+                    self.writer.write(big)
+            except Exception as e:
+                self.broken = "RECORDING BROKE: %s (press f twice to start again)" % str(e).split("\n")[0][:80]
+                print(self.broken)
 
     def add(self, picture, now):
         self.start = now if self.start is None else self.start
@@ -276,7 +282,8 @@ class Scanner:
         if boxes:
             self.labels = hide(self.labels.copy(), self.camera, boxes, w, h)
         self.spot = None if why else best_spot(self.labels, self.camera, w, h)
-        return screen(frame, self.camera, self.labels, self.spot, note, show_horizon, why or "no good spot seen")
+        return screen(frame, self.camera, self.labels, self.spot, note, show_horizon, why or "no good spot seen",
+                      "  |  ".join(t for t in (self.warning, getattr(self.camera, "problem", "")) if t))
 
 
 def key(k, camera):
@@ -358,8 +365,6 @@ def main(argv=None):
         cv2.setWindowProperty(NAME, cv2.WND_PROP_FULLSCREEN, cv2.WINDOW_FULLSCREEN)
     film, set_until, message, message_until = None, 0.0, "", 0.0
     seen_window = False
-    if scanner.warning:
-        message, message_until = scanner.warning, time.monotonic() + 12
     try:
         while True:
             frame = source.read()
@@ -371,6 +376,8 @@ def main(argv=None):
             out = scanner(frame, message if now < message_until else "", now < set_until)
             if film:
                 film.add(out, now)
+                if film.broken:
+                    message, message_until = film.broken, now + 2
             shown = out
             if film:                                        # the red dot is only on the screen, not in the film
                 shown = out.copy()

@@ -1,0 +1,49 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Does it drive back out?</title>
+<style>
+[hidden]{display:none!important} *{box-sizing:border-box} body{font:19px/1.4 Arial,Helvetica,sans-serif;margin:0;padding:12px;color:#111;max-width:560px}
+h1{font-size:25px;margin:2px 0 8px} ol{margin:6px 0;padding-left:22px} a{color:#06c}
+#n{font-size:46px;font-weight:bold;text-align:center;line-height:1.15;margin:6px 0 0} #try{text-align:center;margin:0 0 6px}
+.b{display:grid;grid-template-columns:1fr 1fr;gap:10px} button{font:inherit;border:3px solid #111;border-radius:14px;background:#fff;color:#111;padding:8px;min-height:48px;cursor:pointer}
+.b button{min-height:110px;font-size:28px;font-weight:bold} #yes{background:#111;color:#fff}
+#dots{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:10px 0} #dots i{width:26px;height:26px;border-radius:50%;border:3px solid #111} #dots i.y{background:#111} #dots i.x{border-color:#bbb}
+#say{border-left:6px solid #c50;background:#fff0e6;padding:10px;margin:10px 0} .small{font-size:16px;color:#444} .row{display:flex;gap:8px;margin:8px 0} .row button{flex:1}
+</style>
+<h1>Does it drive back out?</h1>
+<ol><li>Roll it forward one car length.</li><li>Let it spin in to the tape mark.</li><li>Slowly backwards. Tap what happened.</li></ol>
+<p class="small"><a href="DRIVE_BACK.pdf">Drawing and rules</a>. Radio car only; pushing by hand is no answer.</p>
+<div id="n" aria-live="polite"></div><p id="try"></p>
+<div class="b"><button id="yes">OUT</button><button id="no">NOT OUT</button></div>
+<div id="dots"></div>
+<div id="say" hidden></div>
+<div class="row"><button id="undo">Undo last</button><button id="clear">Start again</button></div>
+<p class="small">A toy car is much lighter than a 5 kg rover: a hint about this toy in this sand, not a proof. Works without internet; stays on this phone.</p>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+let L = [];
+try { const o = JSON.parse(localStorage.getItem("back1")); if (Array.isArray(o)) L = o.filter(x => x === 0 || x === 1).slice(0, 20); } catch (e) {}
+const save = () => { try { localStorage.setItem("back1", JSON.stringify(L)); } catch (e) {} };
+function show() {
+  const n = L.length, out = L.reduce((s, x) => s + x, 0), first = L.slice(0, 10).reduce((s, x) => s + x, 0);
+  const more = n > 10 || (n === 10 && first >= 4 && first <= 6), goal = more ? 20 : 10, done = n >= goal;
+  $("n").textContent = `${out} out of ${n}`;
+  $("try").textContent = done ? "Done." : `Try ${n + 1} of ${goal}`;
+  $("yes").disabled = $("no").disabled = done;
+  $("dots").innerHTML = Array.from({length:goal}, (_, i) => `<i class="${i >= n ? "x" : L[i] ? "y" : ""}"></i>`).join("");
+  let t = "";
+  if (done) {
+    const share = out / n;
+    t = share >= 0.7 ? `<b>Out ${out} of ${n}:</b> this speaks for our guess, that a dug-in car mostly drives back out.`
+      : share <= 0.3 ? `<b>Out ${out} of ${n}:</b> this speaks for the grain simulation, that it mostly stays stuck.`
+      : `<b>Out ${out} of ${n}:</b> this decides nothing. The answer is somewhere between.`;
+    t += " One toy, one sand.";
+  } else if (more) t = `${first} of the first 10: that decides nothing yet. Do ten more.`;
+  $("say").hidden = !t; $("say").innerHTML = t;
+}
+const add = x => { L.push(x); save(); show(); };
+$("yes").onclick = () => add(1); $("no").onclick = () => add(0);
+$("undo").onclick = () => { L.pop(); save(); show(); };
+$("clear").onclick = () => { if (confirm("Empty all tries?")) { L = []; save(); show(); } };
+show();
+</script>
+</html>

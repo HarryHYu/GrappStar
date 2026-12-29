@@ -1,5 +1,5 @@
 """Writes STUCK_CAR.pdf (A4): how to pull a dug-in toy car, its table, and the anchor counts.  python stuck_car.py   (needs chromium; set CHROME if it is not on the path)
-The order of the 30 pulls is mixed once, with a fixed seed: 5 pulls of every wheel state at each of the two depths."""
+Order: back and forward take turns (rows 1 to 20), then wheels blocked (21 to 30). Which of the two depths comes when is mixed once with a fixed seed, 5 of each."""
 import os, pathlib, random, shutil, subprocess
 
 HERE = pathlib.Path(__file__).resolve().parent
@@ -10,13 +10,13 @@ dots = '<defs><pattern id="s" width="9" height="9" patternUnits="userSpaceOnUse"
 sand = lambda x, y, w, h: f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="#fff" opacity="0.55"/><rect x="{x}" y="{y}" width="{w}" height="{h}" fill="url(#s)"/>' + L(x, y, x + w, y, 2)
 svg = lambda h, body: f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 {h}" width="100%" font-family="Liberation Sans">{dots}{body}</svg>'
 
-# ---- digging in: the wheel is 90 units high; a third = 30, to the axle = 45
+# ---- digging in: the wheel is 90 units high, radius 45; 0.4 of the radius = 18, to the axle = 45
 def wheel(x, level, title, frac):
     top = 135 - level
     return (C(x, 90, 45) + C(x, 90, 5, "#000") + sand(x - 90, top, 180, 160 - top) + L(x + 62, top, x + 62, 135, 2) + L(x + 55, top, x + 69, top, 2) + L(x + 55, 135, x + 69, 135, 2)
             + T(x + 74, 135 - level / 2 + 5, frac) + T(x, 24, title, "middle", 17))
-dig = svg(165, wheel(120, 30, "Third of the wheel", "⅓") + wheel(390, 45, "To the middle (axle)", "½")
-          + T(500, 60, "depth = sand top to") + T(500, 79, "bottom of wheel,") + T(500, 98, "divided by the") + T(500, 117, "wheel height"))
+dig = svg(165, wheel(120, 18, "0.4 of the wheel radius", "0.4") + wheel(390, 45, "To the axle (1.0)", "1.0")
+          + T(500, 60, "depth = sand top to") + T(500, 79, "bottom of wheel,") + T(500, 98, "divided by the") + T(500, 117, "wheel radius"))
 # ---- the pull, from the side
 pull = svg(215, sand(0, 150, 700, 40) + '<path d="M60 112 L75 88 L150 85 L165 112 L195 118 L195 140 L55 140 Z" fill="#fff" stroke="#000" stroke-width="2.5"/>'
            + C(85, 140, 30, "#fff") + C(170, 140, 30, "#fff") + sand(30, 150, 200, 40) + '<ellipse cx="112" cy="78" rx="34" ry="14" fill="#fff" stroke="#000" stroke-width="2.5"/>'
@@ -27,22 +27,25 @@ pull = svg(215, sand(0, 150, 700, 40) + '<path d="M60 112 L75 88 L150 85 L165 11
 above = svg(95, '<rect x="30" y="30" width="90" height="46" fill="#fff" stroke="#000" stroke-width="2.5"/>' + L(120, 53, 470, 53, 2.5) + C(500, 53, 13) + C(478, 20, 13, "#000") + T(498, 25, "you: beside the string") + T(75, 92, "car", "middle") + T(290, 45, "string about 1 m", "middle") + T(520, 62, "helper films the scale"))
 
 HOW = f"""<h1>The stuck toy car: what pull frees it?</h1>
-<p>One afternoon on dry beach sand. A toy car or any cart on wheels, <b>1 to 5 kg</b> with its load (stones or water bottles). Tie the load on. <b>Weigh car and load together.</b></p>
-<p><b>Safe:</b> an adult is there. Ask the owner or council first; no yes, no digging (use a big box of sand). Never in dunes. Never dig deeper than 5 cm: take a car whose wheels are 10 cm high at most. Glasses, closed shoes, gloves. Before 10 or after 4. Stand beside the string, never in line with it. No jerks, never round a hand. <b>Stop</b> at <b>6 kg</b> for a car up to 2 kg, at <b>15 kg</b> for a heavier one (towel over the string above 5 kg), at <b>6 kg</b> whenever a helper turns wheels by hand; stop if anything bends or cracks. Fill your holes.</p>
-<h2>1. Dig in</h2>{dig}
-<p>Smooth a fresh patch. Stick a tape mark on one wheel at ⅓ and at ½ of its height. Scoop a small pit for each wheel, set the car in, push the sand back and pat it until it reaches the mark on <b>all four</b> wheels. Measure one with the ruler.</p>
-<h2>2. Set the wheels</h2>
-<p><b>Blocked:</b> wheels taped so they cannot turn. <b>Free:</b> no tape. <b>Turning:</b> radio car, a little throttle, the same each time. No radio car: a helper (gloves) turns the wheels slowly by hand, from the side; if that does not work, leave these rows out and say so.</p>
+<p>One afternoon in dry sand, at the beach or in a box (sand at least three wheel radii deep). A toy car or cart on wheels, up to 5 kg with its load. Tie the load on. <b>Weigh car and load together.</b> The same car and the same sand for everything.</p>
+<p><b>Safe:</b> an adult is there. Ask the owner or council first; no yes, no digging (use a box of sand). Never in dunes. Never dig deeper than 5 cm: wheels 10 cm high at most. Glasses, closed shoes, gloves. Before 10 or after 4. Stand beside the string, never in line with it. No jerks, never round a hand. <b>Stop</b> at <b>6 kg</b> for a car up to 2 kg, at <b>15 kg</b> for a heavier one (towel over the string above 5 kg); stop if anything bends or cracks. Fill your holes.</p>
+<h2>1. Make a track, then dig in</h2>{dig}
+<p>Stick a tape mark on one wheel at 0.4 and at 1.0 of its radius. <b>Roll the car forward one car length</b> through smooth sand, so that it has its own track. Then press it in until the sand reaches the mark on <b>all four</b> wheels.</p>
+<h2>2. In this order</h2>
+<p><b>Back:</b> string on the back, pull the car backwards in its own track, wheels turning slowly backwards (radio car, a little throttle). <b>Forward:</b> the same, string on the front. They take turns in the list. <b>Then blocked:</b> wheels taped so they cannot turn, pull forward.</p>
+<p><b>No radio car?</b> Back and forward with turning wheels cannot be done: turning them by hand or pushing is not the same. Do the blocked rows, and say that the others were not done.</p>
 <h2>3. Pull</h2>{pull}{above}
-<p>Zero the scale lying level. Pull <b>slowly</b> (about 1 cm a second) until the car has moved one wheel height. Film the display: a scale that freezes its first number is no good, use a fish scale with a needle. <b>Only a kitchen scale:</b> run the string over a lying bottle to a hanging bag, pour water in until the car moves, weigh the bag.</p>
-<p><b>Keep the order of the list.</b> Fresh sand every time. Write every pull, also the odd ones (and why). <b>Film once:</b> digging in, one pull, the scale.</p>"""
+<p>Zero the scale lying level. Pull <b>slowly</b> (about 1 cm a second) until the car has moved one wheel height. Film the display: a scale that freezes its first number is no good. <b>Only a kitchen scale:</b> stand a full bottle on it, lead a string from the bottle over a smooth pencil and level to the car, and pull the car's other string: <b>what the scale loses is the pull</b> (the bottle must be heavier than the pull).</p>
+<p><b>Keep the order of the list.</b> Smooth the sand the same way every time. Write every pull, also the odd ones (and why). <b>Film once:</b> digging in, one pull, the scale.</p>"""
 
-rows = [(s, d) for s in ("blocked", "free", "turning") for d in ("⅓", "½") for _ in range(5)]
-random.Random(7).shuffle(rows)
+def depths():
+    d = ["0.4"] * 5 + ["1.0"] * 5; rng.shuffle(d); return d
+rng = random.Random(7); b, f, k = depths(), depths(), depths()
+rows = [x for i in range(10) for x in (("back", b[i]), ("forward", f[i]))] + [("blocked", d) for d in k]
 car = "".join(f"<tr><td>{i}</td><td>{s}</td><td>{d}</td>" + "<td></td>" * 4 + "</tr>" for i, (s, d) in enumerate(rows, 1))
 TABLE = f"""<h1>Car pulls</h1><p>Sand: dry / damp &nbsp;&nbsp; Date: ______ &nbsp;&nbsp; Wheel height: ____ cm &nbsp;&nbsp; Scale: ______________</p>
-<table class="car"><tr><th>No.</th><th>wheels</th><th>depth aimed (wheel heights)</th><th>depth measured</th><th>weight kg</th><th>highest pull kg</th><th>pull ÷ weight</th></tr>{car}</table>
-<p>Afterwards you may say: "A __ kg toy car, dug in to __ of its wheels in dry sand, took about __ times its weight to pull out (middle of __ pulls, wheels ______)." One car and one beach: say so.</p>"""
+<table class="car"><tr><th>No.</th><th>pull</th><th>depth aimed (wheel radii)</th><th>depth measured</th><th>weight kg</th><th>highest pull kg</th><th>pull ÷ weight</th></tr>{car}</table>
+<p>Afterwards you may say: "A __ kg toy car, dug in to __ of its wheels in dry sand, took about __ times its weight to pull out (middle of __ pulls, back / forward / blocked)." One car and one beach: say so.</p>"""
 
 nums = "".join(f"<th>{i}</th>" for i in range(1, 11))
 def grid(title):
@@ -58,7 +61,7 @@ ANCHOR = f"""<h1>Anchor counts: laid and thrown</h1>
 
 CSS = """@page{size:A4;margin:10mm 12mm} body{font:11pt/1.32 'Liberation Sans',Arial,sans-serif;color:#000;margin:0}
 h1{font-size:18pt;margin:0 0 4pt} h2{font-size:12.5pt;margin:6pt 0 2pt} h3{font-size:11.5pt;margin:8pt 0 3pt} p{margin:3pt 0}
-section{break-after:page} section:last-child{break-after:auto} svg{display:block;margin:2pt 0}
+section{break-after:page} section:last-child{break-after:auto} svg{display:block;margin:2pt auto;width:86%}
 table{border-collapse:collapse;width:100%;table-layout:fixed} td,th{border:1px solid #000;padding:0 3pt;height:19pt;text-align:center;font-size:10.5pt} th{font-weight:bold;padding:2pt}
 .car th:first-child{width:8%} .n th:first-child{width:28%} .n td{height:20pt} .n td:first-child{text-align:left}"""
 page = HERE / "_car.html"; page.write_text(f"<!doctype html><meta charset=utf-8><title>Stuck car</title><style>{CSS}</style><section>{HOW}</section><section>{TABLE}</section><section>{ANCHOR}</section>", encoding="utf-8")

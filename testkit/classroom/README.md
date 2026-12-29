@@ -12,6 +12,7 @@ The whole idea on a table: **a rover pulls itself towards an anchor in sand.** A
 | For building | [how_it_goes_together.pdf](how_it_goes_together.pdf), one page, five pictures and the click |
 | The fourth anchor | [draw_your_own_card.pdf](draw_your_own_card.pdf) (two cards on a page) and [draw_your_own.scad](draw_your_own.scad) |
 | For the teacher | [teacher_answers.pdf](teacher_answers.pdf), half a page |
+| A whole lesson | [lesson_45_minutes.pdf](lesson_45_minutes.pdf), minute by minute, and [the students' page](lesson_student_page.pdf); the numbers checked by `lesson_check.py` |
 
 ## Print
 
@@ -52,8 +53,7 @@ The fourth anchor is printed by itself: draw it, save the STL, print it standing
 **The 32 mm ring:** a program turns every loose part in all directions and finds the smallest ring it would pass (`check.json`).
 All are over 32 mm; the closest is the catch at 33.3 mm. Wheels are 35 mm, the hand wheel and the knobs 36 mm, the catch is as wide as the rover inside.
 
-**After a break, honestly:** the big ends (wheels, knobs, hand wheel, catch body, the flat plate's blade) stay over 32 mm.
-A **snapped bar, axle, anchor shaft, mast tip or thin piece of your own anchor can pass the ring**. Check every set before children get it. The thread is 1 m long: watch small children with it.
+**Age: meant for students of 12 and older, not a toy for children under three** (a snapped bar, axle, shaft or mast tip can be a small part; not tested to any toy standard). The thread is 1 m long.
 
 ## Every part
 
@@ -67,7 +67,7 @@ A **snapped bar, axle, anchor shaft, mast tip or thin piece of your own anchor c
 
 - Rover about 65 g, its middle of weight about 35 mm behind the front axle (front wheels at the book).
 - The body turns about the front axle. The back lifts when pull x (distance of the line from the axle) is more than weight x 35 mm.
-- Rover on books, level with the sand. High line: about 75 mm from the axle, so **about 30 g**. Low line: about 1 cm, so **more than 200 g**.
+- Rover on books, level with the sand. High line: about 75 mm from the axle, so **about 30 g**. Low line: about 1 cm, so **about 190 g**.
 - Anchors, 45 mm deep in dry sand, pulled sideways about 35 mm over the sand (Broms' sum for a short pile): flat plate 34 mm **about 110 g**, screw 16 mm **about 55 g**, peg 10 mm **about 35 g**. Half or double would not surprise us.
 
 ## Not checked
@@ -80,4 +80,5 @@ Nothing is printed. That the clicks are neither too stiff nor too loose, that th
     python draft.py                       # slices.json                  (prusa-slicer)
     python make.py --dump parts.npz       # then, with a Python that has Blender:  python render.py parts.npz TMPDIR
     python pictures.py TMPDIR             # pictures/*.webp
-    python sheet.py                       # the four .pdf                (reportlab, pillow, Liberation Sans)
+    python lesson_check.py                # lesson_check.txt
+    python sheet.py                       # the six .pdf                (reportlab, pillow, Liberation Sans)

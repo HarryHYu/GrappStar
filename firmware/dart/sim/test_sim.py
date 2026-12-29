@@ -578,6 +578,26 @@ class SimTest(unittest.TestCase):
             self.sim_set(bus_stuck=0)
         self.wait_for(lambda s: s["ina_ok"] and s["imu_ok"], 5.0, "both sensors back", poll=0.2)
 
+    def test_185_a_silent_connection_blocks_neither_stop_nor_the_anchor(self):
+        """A browser opens a spare connection and sends nothing on it. The ESP32 web server then serves nobody else for 5 s: STOP
+        came through late, and a running anchor, asked for all the time, heard nothing for 3 s and stopped half way."""
+        self.get("/stop"); self.sim_set(kick_pos=0, deploy_pos=0, pose=0, ground=1e9); time.sleep(1.0)
+        spare = []
+        try:
+            self.assertEqual(self.get("/auto")[0], 200); time.sleep(0.5)
+            spare.append(socket.create_connection(("127.0.0.1", self.port)))
+            t0 = time.time()
+            while time.time() - t0 < 5.0:                    # the Jetson goes on asking
+                s = self.get("/status", timeout=8); time.sleep(0.2)
+            s = self.get_status()
+            self.assertIsNone(s["link_stopped"], s); self.assertEqual(s["phase"], "ANCHORING", s)
+            spare.append(socket.create_connection(("127.0.0.1", self.port))); time.sleep(0.1)
+            t = time.time(); self.assertEqual(self.get("/stop", timeout=8)[0], 200)
+            self.assertLess(time.time() - t, 1.5, "STOP behind a silent connection")
+        finally:
+            for c in spare: c.close()
+            self.get("/stop"); self.sim_set(ground=-1, deploy_pos=0)
+
     def test_190_v51_a_step_stops_when_nothing_is_heard(self):
         self.get("/stop"); self.sim_set(kick_pos=0, deploy_pos=0, pose=0, ground=1e9)
         self.assertEqual(self.get("/auto")[0], 200)

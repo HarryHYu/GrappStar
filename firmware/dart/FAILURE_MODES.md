@@ -66,7 +66,7 @@ A fault stays on (phase `FAULT`, everything off, disarmed) until `/stop`, `/auto
 | Web page part hangs | 30 s without a sign of life, nothing moving, not armed | restarts. Until then key-driven motors stop on their own timer | wait | code |
 | WiFi lost while a key is held | station gone, or no repeat for 350 ms | motor stops | connect again | logic, sim |
 | WiFi lost during an anchor or release that was started over WiFi | nothing heard for 3 s | **motors off** (v5.1), `seq` `aborted`, `link_stopped` names the step; the worm gears hold leg and arms. Not after the landing by itself or from the USB console: those carry on to the end | connect again, read `/status`, then `/auto` or `/release` | logic, sim |
-| A phone or program opens a connection and sends nothing | nothing | the web server waits for it up to 5 s, so a STOP can come through late; current, stall and time limits keep working | send STOP again; one phone on the dart at a time | sim |
+| A phone or program opens a connection and sends nothing | 1 s without a byte from it | closes that connection, so a STOP waits 1 s for each one at most (it was 5 s, and a running step then stopped for "no WiFi"); current, stall and time limits keep working | send STOP again; one phone on the dart at a time | sim |
 | Two people press different things | the last stop wins: a key still held elsewhere is locked until it is let go | `409` | agree who drives | logic |
 | Armed and dropped | free fall before the hit | not taken as a launch | still: disarm before carrying it | logic, fuzz |
 | Armed and knocked hard | over 4 g for 20 ms | counts as a launch, ends about 2.4 s later as a soft landing: disarmed, **no** drilling | arm again; the Jetson checks `ARMED` before the shot | logic |

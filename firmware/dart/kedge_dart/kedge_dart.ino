@@ -69,7 +69,17 @@ bool inaPresent = false, bnoPresent = false;
 float roll = 0, pitch = 0;
 float quat[4] = {1, 0, 0, 0}, accV[3] = {0, 0, 9.81f};
 uint32_t lastImuMs = 0, lastQuatMs = 0, lastImuRetry = 0, imuNow = 0;   // imuNow: the tick's time, used for every IMU event
-WebServer web(80);
+// The web server holds one connection at a time, and one that sends nothing (browsers open spare ones) for 5 s. Meanwhile no STOP
+// comes through, and a running step stops itself after 3 s without a request. So such a connection is closed after 1 s.
+class Web : public WebServer {
+ public:
+  Web() : WebServer(80) {}
+  void serve() {
+    if (_currentStatus == HC_WAIT_READ && !_currentClient.available() && millis() - _statusChange > 1000) _currentClient.stop();
+    handleClient();
+  }
+};
+Web web;
 kedge::Kedge K;
 // v5.0: kept over a restart. The drill motors' rest in flash (also over a pulled plug: it then starts where it was); "launch seen"
 // in RTC memory, which keeps through a short restart only, so a check word says whether it can be believed
@@ -486,7 +496,7 @@ void setup() {
 void loop() {
   loopBeat = millis();
   if (Serial.available()) { char c = Serial.read(); if (c != '\n' && c != '\r') { reply = ""; handleKey(c, K.tu.serialRunMs); } }
-  web.handleClient();
+  web.serve();
   ArduinoOTA.handle();
   reply = ""; drainLog();                              // print sequence events from the tick task
   delay(1);

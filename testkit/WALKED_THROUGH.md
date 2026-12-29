@@ -25,7 +25,7 @@ Five days on a phone (390 x 844), only what `dart-v1` held. No real phone, no re
 |---|---|
 | `base/print_sets/BOOK_1_launcher_by_hand.pdf` page 1: "the police have answered?" An answer is not a yes | made by `base/tools`; a test still expects this sentence: change both together |
 | `ready/HOW_TO_OPEN_AND_PRINT.pdf` says "print in the order of the first column" and never "police" | made by `base/tools/ready_to_print.py` |
-| `Later.zip` and its page: it asks only for an answer of the police, not for a written yes | kept byte for byte on purpose (`LATER_STAYS`) |
+| `Later.zip` and its page: the older sentence, waiting only for an answer | kept byte for byte on purpose (`LATER_STAYS`) |
 | START_HERE: "12 prints, the longest 11 h 35", sheets say 11 h 30; soft parts "yes" there, after 15 January in Later.zip | numbers and dates: the owner of the print lists |
 | `GrappStar_Build_Guide` copies START_HERE: not rebuilt | rebuild with `make_guide.py` |
 | `today.html` and the other pages cannot simply be opened on a phone; downloaded alone, its links are dead | needs the pages online: the owner's decision |

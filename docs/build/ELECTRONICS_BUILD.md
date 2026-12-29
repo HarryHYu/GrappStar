@@ -470,6 +470,22 @@ every joint, and the USB plug goes straight into the XIAO.
 
 Each step starts POWER OFF (section 2 rule 1). "Check" lines must all pass before the next step.
 
+**Eight mistakes that somebody who never soldered is likely to make.** Iron in one hand, solder in the other: the board and the wire must hold still by
+themselves (helping hands or tape). All checks are on the meter, the first seven with the ON plug out. The values come from the circuit, nothing was measured.
+
+| Mistake | Put the probes | Right | Wrong | Else it breaks |
+|---|---|---|---|---|
+| Solder joins two neighbour pads | beep: each pad and the one next to it | silent (GND to 3V3 may chirp) | steady beep, about 0 ohm | wrong motor runs; 5V to GND: the converter is shorted |
+| A joint that does not hold | beep: the pad and the far end of its wire | steady beep | silent, or beeps only when pressed | that motor or sensor is dead |
+| Driver pads counted from the wrong end or row | beep: XIAO D0 and the pad named AIN1 (the map in D8) | beeps | silent there, beeps on another pad | the wrong motor moves |
+| The 3V3 wire on VIN or VMM instead of SLP | beep: XIAO 3V3 and each driver's VIN and VMM | silent | beeps | 8 V on 3.3 V: small computer and sensors die |
+| Converter pads taken by their place, not their print | beep: XIAO GND and the pads printed OUT- and OUT+ | OUT- beeps, OUT+ does not | the other way round | 5 V reversed: small computer and video sender die |
+| Diode turned round | diode test: red on OUT+, black on XIAO 5V | 0.15 to 0.45 V | OL | nothing powers up; a diode bridged reads 0 and USB pushes into the converter |
+| Wires 8 and 12 crossed at the last joints | beep: ON socket pin 2 and IN+, then IN- (the check in D13) | IN+ beeps, IN- does not | the other way round | the battery the wrong way round on every board: they burn |
+| A cell turned round (volts, cells in) | charge socket: pin 2 to pin 1, pin 3 to pin 2 (D12) | 3.7 to 4.2 V each | minus or 0 | the spring shorts the cell |
+
+The meter can not see these, so look twice: INA219 VIN+ and VIN- swapped (to the meter the big resistor is a wire), the capacitor turned round, a motor's two wires swapped.
+
 **D1. POWER OFF. Parts check and prep (no soldering to each other yet).**
 - Meter each board on beep: the INA219 VIN+ to VIN- reads almost 0 ohm (that is the shunt, correct); every other pair
   of power pads must not beep steadily: DRV8833 VM to GND, MP1584 IN+ to IN-, MP1584 OUT+ to OUT-, BMS P+ to P-.
@@ -579,6 +595,8 @@ solder from above. No wire longer than the list says: every spare loop has to fi
 2. 23: to DRV#1 **SLP** (the pad you found in D1; never VIN or VMM), together with 24, which goes on to DRV#2 SLP. Both are fitted.
 3. 33 to 36: D0, D1, D2, D3 to DRV#1 AIN1, AIN2, BIN1, BIN2 (purple, grey, purple, grey).
 4. 37, 38: D8, D9 to DRV#2 AIN1, AIN2 only. No bridge to BIN1 / BIN2. DRV#2 BIN1, BIN2, BOUT1, BOUT2 stay empty.
+- **Check (beep), the map,** before anything else: one probe stays on the XIAO pin, the other on the driver pad by its NAME. D0 to AIN1, D1 to AIN2, D2 to BIN1,
+  D3 to BIN2 (all DRV#1), D8 to AIN1, D9 to AIN2 (DRV#2). Each beeps at its own pad and at none of the other names.
 - Check (beep): 3V3 beeps to both SLP pads. SLP does NOT beep to VIN on either board. D0 to D1, D1 to D2, D2 to D3, D4 to D5,
   D8 to D9: none beep. DRV#2 AIN1 to BIN1 and AIN2 to BIN2: none beep. XIAO D6 and D7 beep to nothing. 3V3 to GND: no
   steady beep.
@@ -593,6 +611,7 @@ solder from above. No wire longer than the list says: every spare loop has to fi
    the square ones: one for the wire in, the other for the wire on). If IN- and OUT- did not beep in D4, 13 goes to IN-.
 3. MP1584 **OUT+**: 15 and 18 together. 15 goes to the Schottky anode (the end WITHOUT the stripe). 16: Schottky cathode
    (stripe) to XIAO **5V**, short: the diode sits at the XIAO. Heat shrink over the diode and both joints.
+- **Check (beep), before you go on:** XIAO GND beeps to the pad PRINTED **OUT-** and not to OUT+ (one short chirp is the capacitor).
 - Check (diode test): red probe on MP1584 OUT+, black on XIAO 5V: 0.15 to 0.45 V. Probes swapped: a much higher
   reading or `OL` (in the circuit the other boards can give some reading; the loose-diode test in D1 is the real one).
 
@@ -641,6 +660,7 @@ named below. **A piece of card over the cells while you solder and cut; shake th
 the right. **One layer of Kapton over wires 3, 4 and 6 on the cells**, and a finger along the lower deck's underside: no sharp point.
 Both decks slide in from the tail together (run sheet step 4.9), never by force. Then charge pin 3 to pin 1 once more: the volts of D12, cells cold, cap back on. Then, on top of deck 2 (step 4.10; which way each wire lies: 4.4):
 1. 8 to MP1584 **IN+** (same pad as 9). 12 to MP1584 **IN-**.
+   **Check (beep) now, before anything lies on top,** ON plug out: ON socket **pin 2** (not pin 1, that one is live) beeps to IN+ and not to IN-.
 2. Deploy motor: 39 (red) to DRV#1 AOUT1, 40 (black) to AOUT2, back along the MP1584's RIGHT edge.
 3. Leg motor: 41 (red) to DRV#1 BOUT1, 42 (black) to BOUT2: across in front of deck 2, back along the MP1584's LEFT edge, then across
    between the two boards.

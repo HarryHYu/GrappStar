@@ -4,6 +4,7 @@
 
 | You are | Open this one file |
 |---|---|
+| new to the project | [one hour that counts](NEW_TEAMMATE.md) |
 | a judge | [the short report](report/short/SHORT_REPORT.md), 8 minutes |
 | a robot or soil researcher | [the full report](report/GrappStar_Report.md), with sources and sums |
 | a parent | [is it dangerous?](safety/FOR_A_PARENT.md), 4 minutes |
@@ -14,6 +15,7 @@
 
 **Everything else, only if you want to know more:**
 
+- [Repeat our numbers yourself](REPEAT_OUR_NUMBERS.md): twelve of them, by one program
 - [All numbers of the machine in one list](NUMBERS.md), and [those of the tests](build/TEST_NUMBERS.md)
 - [What the machine cannot do yet](learn/NOT_YET.md), one page with numbers from the simulation
 - [The best argument against it](learn/AGAINST.md), and [every sum done by hand](learn/KNOW_YOUR_MACHINE.md)

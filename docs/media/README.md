@@ -67,6 +67,7 @@ Which one stands where, and which are used by nothing: [WHERE_THEY_BELONG.md](WH
 | cart_sand.jpg, cart_sand_tall.jpg | The test cart with water bottles, sunk to its axles in dry sand, a luggage scale on its cord. Drawn, **nothing pulled yet**. |
 | story_lineup.jpg | The dart's versions 29 to 37 side by side, folded, at one scale. The newest one (round 11) is not in it. |
 | dart_turning.webp | The dart, version 37, turning round once. |
+| front_loop.webp | The loop on the front page, 7 seconds, from the newest film pictures: the dart in the air, drilling (the good case), the rover winding itself in, the throw. |
 | what_works.png | A map: which help for which rover in dry sand. Calculated from guesses, not tested. |
 | dart_cutout.png, launcher_cutout.png | The dart and the launcher with no background, to put on a page or a poster. |
 

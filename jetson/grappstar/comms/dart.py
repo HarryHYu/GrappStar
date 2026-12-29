@@ -326,6 +326,12 @@ class Dart:
                                                   "(another client holding it?)")
                     if e.reason.startswith("stalled"):
                         moved = True
+                        try:
+                            ev = str(self.status().get("event") or "")
+                        except DartError:
+                            ev = ""             # not heard: taken as the end stop, as before
+                        if "draws no current" in ev:    # same refusal, but an open wire: the motor never moved
+                            raise DartError(f"the dart says: {ev}")
                         break           # the motor reached its end stop: the normal end of a hold
                     if e.reason.startswith("hold limit"):
                         moved = True    # the 8 s manual cap ended the move UNFINISHED (fw-dart f5487cd): raise

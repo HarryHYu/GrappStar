@@ -6,7 +6,7 @@
 
 ## The sweet spot, in one sentence
 
-**A rover of about 5 to 10 kg in loose dry sand on nearly level ground, wheels still turning slowly, with an anchor that really holds 40 N (5 kg) to 75 N (7 to 10 kg), a set of at most a third of the rover's weight, and a rope that leaves low: there the anchor frees about 22 to 27 of 100 stuck rovers that would not get out alone, and 41 to 47 on level ground.**
+**A rover of 5 to 10 kg in loose dry sand, on level or nearly level ground, wheels still turning slowly, a set of at most a third of its weight, a rope that leaves low, and an anchor that really holds 40 N (5 kg) to 75 N (7 to 10 kg): of 100 stuck rovers 41 to 47 come out only because of it on level ground, and 22 to 27 over our whole mixture of slopes up to 20 degrees.**
 
 The highest numbers on Earth stand further right (45 kg with 1000 N: 31 to 38). But that set weighs 5 to 12 kg, nobody here has an anchor like that, and a rover of that size can carry a bought winch.
 

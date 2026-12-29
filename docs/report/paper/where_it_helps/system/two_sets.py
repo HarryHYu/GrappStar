@@ -20,11 +20,11 @@ if __name__ == "__main__":
                     lev = (.15+.35*w["ux"])*L+.6*w["d"]*.06*(kg/5)**.29; tip = W*(.5*L*c+.35*L*s)/lev*2/3; F = np.where(m <= kg/3, np.minimum(np.minimum(hold, 1.25*size), tip), -1); A = W*(S*c+s); N = np.where(w["dead"], A, np.minimum(A, W*((D-T)*c+s))); own = ~w["dead"] & ((w["k"]*D-T)*c-s <= 0); row.append(round(100*float(((F >= N) & ~own).mean()), 1))
             R.append([int(kg), size]+row); o.append(f"{int(kg):4d} kg {size:5d} N   {row[0]:4.0f} | {row[1]:4.0f}      level {row[2]:4.0f} | {row[3]:4.0f}")
     write("map_two.csv", "kg,anchor_N,set1,set2,set1_level,set2_level", R); R = []
-    for two in (False, True):
-        w = rovers(n, 1, P, two=two); o.append(f"\nCHAIN, SET {1+two}: out in all | by the anchor | stays out | gives up. Test: none / 5 N per kg / hard (1.5 times the need)"); o.append(f"  without any anchor, alarm and back out: {good(pc(play(w, P, 'B2', (0, 0), 80., 3, True, anchor=False))):.0f}; back out without alarm: {good(pc(play(w, P, 'B2', (0, 0), 80., 3, True, alarm=False, anchor=False))):.0f}")
+    for two in (False, True, "T1"):
+        no = {False: "1", True: "2", "T1": "2 with the push of set 1"}[two]; w = rovers(n, 1, P, two=two); o.append(f"\nCHAIN, SET {no}: out in all | by the anchor | stays out | gives up. Test: none / 5 N per kg / hard (1.5 times the need)"); o.append(f"  without any anchor, alarm and back out: {good(pc(play(w, P, 'B2', (0, 0), 80., 3, True, anchor=False))):.0f}; back out without alarm: {good(pc(play(w, P, 'B2', (0, 0), 80., 3, True, alarm=False, anchor=False))):.0f}")
         for nm, m in M.items():
             row = []
-            for test in ((False, True, "hard") if m["way"] != "dart" else (False,)):
-                t = pc(play(w, P, **dict(m, test=test))); R.append([1+two, nm, {False: "none", True: "5 N per kg"}.get(test, test)]+[round(x, 1) for x in (good(t), t["anchor"], t.get("stays out, safe", 0), t["gives up, no anchor passed the test"], t["would tip over"], t["pull too weak"]+t["anchor does not sit"])]); row.append(f"{good(t):3.0f} | {t['anchor']:4.1f} | {t.get('stays out, safe', 0):3.0f} | {t['gives up, no anchor passed the test']:3.0f}")
+            for test in ((False, True, "hard") if m["test"] else (False,)):
+                t = pc(play(w, P, **dict(m, test=test))); R.append([no, nm, {False: "none", True: "5 N per kg"}.get(test, test)]+[round(x, 1) for x in (good(t), t["anchor"], t.get("stays out, safe", 0), t["gives up, no anchor passed the test"], t["would tip over"], t["pull too weak"]+t["anchor does not sit"])]); row.append(f"{good(t):3.0f} | {t['anchor']:4.1f} | {t.get('stays out, safe', 0):3.0f} | {t['gives up, no anchor passed the test']:3.0f}")
             o.append(f"  {nm:36s}"+"   /   ".join(row))
     write("chain_two.csv", "set,machine,test,out_all,out_by_anchor,stays_out,gives_up,would_tip,too_weak_or_not_sitting", R); open(H+"/two_sets.txt", "w").write("\n".join(o)+"\n"); print("\n".join(o))

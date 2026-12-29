@@ -1,27 +1,33 @@
 set,unknown,launcher_low,launcher,launcher_high,arm_low,arm,arm_high
-1,motors dead,54.0,67.1,75.9,55.2,67.5,75.7
-1,how often the alarm comes in time,55.2,67.1,75.2,59.2,67.5,73.3
-1,"how often one try sits: nose 0.35 to 0.90, arm 0.40 to 0.95",63.2,67.1,68.2,53.0,67.5,70.3
-1,drag of a dug in rover with turning wheels,60.9,67.1,72.3,62.9,67.5,71.4
-1,how deep it is when it stops after the alarm,59.8,67.1,70.2,62.7,67.5,69.5
-1,what the blade holds,64.7,67.1,68.0,58.1,67.5,69.3
-1,drag of the own track going back,65.4,67.1,70.1,64.8,67.5,71.3
-1,own push of the wheels,62.9,67.1,68.0,64.2,67.5,68.2
-1,how much of the tipping pull may be used,65.2,67.1,69.5,65.7,67.5,70.1
-1,arm works,67.1,67.1,67.1,63.9,67.5,69.7
-1,blade stays whole,63.6,67.1,69.3,67.5,67.5,67.5
-1,anchor was set before this place,67.1,67.1,67.1,63.5,67.5,68.9
-1,line runs free,65.8,67.1,67.5,67.5,67.5,67.5
-2,drag of a dug in rover with turning wheels,19.0,46.9,66.5,34.7,54.7,67.4
-2,own push of the wheels,26.4,46.9,55.7,42.7,54.7,60.7
-2,how often the alarm comes in time,36.0,46.9,54.5,45.5,54.7,61.0
-2,motors dead,38.4,46.9,52.7,45.1,54.7,61.5
-2,drag of the own track going back,42.8,46.9,55.7,47.3,54.7,64.7
-2,how deep it is when it stops after the alarm,38.5,46.9,54.8,48.4,54.7,58.9
-2,"how often one try sits: nose 0.35 to 0.90, arm 0.40 to 0.95",40.3,46.9,48.8,41.8,54.7,57.1
-2,what the blade holds,41.7,46.9,49.2,45.6,54.7,56.7
-2,how much of the tipping pull may be used,41.7,46.9,51.1,51.2,54.7,57.7
-2,arm works,46.9,46.9,46.9,46.9,54.7,59.5
-2,anchor was set before this place,46.9,46.9,46.9,45.8,54.7,57.7
-2,blade stays whole,41.2,46.9,50.2,54.7,54.7,54.7
-2,line runs free,44.9,46.9,47.7,54.7,54.7,54.7
+1,all uphill / all downhill,50.8,43.2,32.9,50.8,41.6,30.4
+1,motors dead,34.8,43.2,48.8,33.8,41.6,47.6
+1,drag of a dug in rover with turning wheels,36.1,43.2,50.1,35.5,41.6,47.7
+1,how often the alarm comes in time,36.6,43.2,50.5,36.9,41.6,47.1
+1,"how often one try sits: nose 0.35 to 0.80, arm 0.30 to 0.85",38.2,43.2,46.3,30.7,41.6,46.6
+1,"what the blade holds (30 or 75 N, not 50)",38.5,43.2,45.6,30.7,41.6,46.7
+1,drag of the own track going back,40.3,43.2,48.2,38.1,41.6,47.4
+1,how deep it is when it stops after the alarm,40.4,43.2,49.2,39.9,41.6,45.8
+1,own push of the wheels,36.6,43.2,45.1,37.7,41.6,43.1
+1,how much of the tipping pull may be used,40.9,43.2,46.3,39.0,41.6,44.8
+1,blade stays whole,39.0,43.2,48.1,41.6,41.6,41.6
+1,anchor was set before this place,43.2,43.2,43.2,34.0,41.6,42.9
+1,line runs free,40.8,43.2,44.2,38.9,41.6,43.0
+1,2nd and 3rd throw work,38.7,43.2,45.5,41.6,41.6,41.6
+1,arm works,43.2,43.2,43.2,38.0,41.6,43.9
+1,"throw, 2.4 or 4.6 m",41.8,43.2,43.4,41.6,41.6,41.6
+2,drag of a dug in rover with turning wheels,10.7,26.4,43.4,16.3,30.1,43.6
+2,own push of the wheels,15.0,26.4,33.6,20.6,30.1,35.6
+2,drag of the own track going back,23.2,26.4,35.1,24.2,30.1,40.6
+2,"what the blade holds (30 or 75 N, not 50)",21.2,26.4,29.1,20.7,30.1,34.6
+2,"how often one try sits: nose 0.35 to 0.80, arm 0.30 to 0.85",21.5,26.4,29.4,20.9,30.1,34.1
+2,all uphill / all downhill,29.4,26.4,23.2,36.8,30.1,23.0
+2,how often the alarm comes in time,21.7,26.4,31.8,26.1,30.1,34.6
+2,motors dead,21.7,26.4,29.5,24.4,30.1,33.7
+2,how deep it is when it stops after the alarm,23.5,26.4,31.6,28.0,30.1,34.0
+2,how much of the tipping pull may be used,23.0,26.4,29.7,26.4,30.1,33.5
+2,anchor was set before this place,26.4,26.4,26.4,19.2,30.1,31.8
+2,line runs free,24.0,26.4,27.5,26.1,30.1,32.0
+2,blade stays whole,22.2,26.4,31.5,30.1,30.1,30.1
+2,arm works,26.4,26.4,26.4,24.8,30.1,33.2
+2,2nd and 3rd throw work,22.0,26.4,28.7,30.1,30.1,30.1
+2,"throw, 2.4 or 4.6 m",25.1,26.4,26.7,30.1,30.1,30.1

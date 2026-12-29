@@ -27,7 +27,7 @@ def grain(kg, d):
 def ground(w, d):
     """S, D, T at depth d: set 1, or set 2 if the rovers were drawn for it"""
     if "zg" not in w: return np.maximum(grow(d, w["s0"], w["s1"], 2), w["s0"]), grow(d, w["d0"], w["d1"], 2), w["T"]
-    S, F, X = grain(w["kg"], d); f = span((1., .7, 1.4), w["zg"]); B = w["belly"]*np.clip((d-.8)/.7, 0, None); return S*f+B, F*f*w["dt"]+B, (F-X+w["dT"])*w["push"]
+    S, F, X = grain(w["kg"], d); f = span((1., .7, 1.4), w["zg"]); B = w["belly"]*np.clip((d-.8)/.7, 0, None); return S*f+B, F*f*w["dt"]+B, (w["T"] if w.get("push_of_set_1") else (F-X+w["dT"])*w["push"])
 
 
 def rovers(n, seed, q, weights=(5., 7., 10.), two=False):
@@ -37,9 +37,10 @@ def rovers(n, seed, q, weights=(5., 7., 10.), two=False):
         k = 2*n; kg = r.choice(weights, k); d = r.uniform(.3, 1.5, k); b = np.radians(np.where(r.random(k) < .5, r.uniform(0, 2, k), r.uniform(2, 20, k)))*q["slope"]*np.where(r.random(k) < q["down"], -1, 1); zs = r.standard_normal(k); s0 = span((.72, .5, .97), zs); s1 = (5/kg)**.15*span(S1, zs)
         d0 = r.uniform(.05, .2, k); d1 = q["drag_turning"]*span(D1, r.standard_normal(k)); T = q["push"]*r.uniform(*PUSH, k); dead = r.random(k) < q["dead"]; w = dict(kg=kg, d=d, b=b, s0=s0, s1=s1, d0=d0, d1=d1, T=T, dead=dead)
         if two: w.update(zg=r.standard_normal(k), dT=r.uniform(-.13, .13, k), belly=r.uniform(.1, .4, k), dt=np.full(k, q["drag_turning"]), push=np.full(k, q["push"]))
-        _, D, T = ground(w, d); i = np.flatnonzero(dead | ((D-T)*np.cos(b)+np.sin(b) > 0)); keep.append({a: v[i] for a, v in w.items()}); have += len(i)
+        w.update(push_of_set_1=True) if two == "T1" else None; _, D, T = ground(w, d); i = np.flatnonzero(dead | ((D-T)*np.cos(b)+np.sin(b) > 0)); keep.append({a: v[i] for a, v in w.items() if a != "push_of_set_1"}); have += len(i)
     w = {a: np.concatenate([p[a] for p in keep])[:n] for a in keep[0]}
-    w.update(ua=r.random(n), ustop=r.uniform(0, 1, n), k=r.uniform(*q["back"], n), um=r.random(n), z1=r.standard_normal(n), z2=r.standard_normal((n, 3)), zp=r.standard_normal(n), us=r.random((n, 3)), ul=r.random((n, 3)), uw=r.random((n, 3)), ut=r.uniform(*q["throw_part"], (n, 3)), zd=r.standard_normal((n, 3)), ux=r.random(n), uthere=r.random(n), ul1=r.random(n), uf=r.random((n, 3)), ua2=r.random((n, 3)))
+    if two == "T1": w["push_of_set_1"] = True
+    w.update(ua=r.random(n), ustop=r.uniform(0, 1, n), k=r.uniform(*q["back"], n), um=r.random(n), z1=r.standard_normal(n), z2=r.standard_normal((n, 3)), zp=r.standard_normal(n), us=r.random((n, 3)), ul=r.random((n, 3)), uw=r.random((n, 3)), ut=r.uniform(*q["throw_part"], (n, 3)), zd=r.standard_normal((n, 3)), ux=r.random(n), uthere=r.random(n), ul1=r.random(n), guess=r.uniform(.7, 1.4, n), uf=r.random((n, 3)), ua2=r.random((n, 3)))
     return w
 
 
@@ -53,7 +54,7 @@ def play(w, q, way, mass, winch, rope, test, alarm=True, back=True, wheels=True,
     deck = .15*(kg/5)**(1/3); lever = rope if rope < 1 else deck+rope/100; lever = lever+.6*d*R; tip = W*(.5*L*c-.35*L*s if rear else .5*L*c+.35*L*s)/lever*q["tipping"]
     slope = 1-np.tan(np.maximum(-b if rear else b, 0))/np.tan(np.radians(35)); p = np.clip(SITS[way]+q["corr"]*w["zp"], .02, .98) if way != "dart" else np.ones(n)
     H_ = np.zeros(n); sat = np.zeros(n, bool); done = np.zeros(n, bool); broken = np.zeros(n, bool); passed = np.zeros(n, bool); short = np.zeros(n, bool); mid = HOLD[way]*(q["hold"] if way != "dart" else 1)
-    need = np.minimum(1.5*N, np.minimum(np.minimum(winch, tip), W*(S*c+(-s if rear else s)))) if test == "hard" else q["test"]*kg
+    need = np.minimum(.75*W if rear else 1.5*N*w["guess"], np.minimum(np.minimum(winch, tip), W*((ground(w, np.full(n, .3))[0] if rear else S)*c+(-s if rear else s)))) if test == "hard" else q["test"]*kg
     if way == "C": broken |= (w["ux"] > q["arm"]) | (w["ul1"] > q["line"])
     for t in range(q["tries"] if test else 1):
         go = ~done & ~broken; sits = w["us"][:, t] < p; h = np.where(sits, mid*np.exp(q["rho"]*w["z1"]+q["new"]*w["z2"][:, t]), min(q["on_top"], mid))*slope

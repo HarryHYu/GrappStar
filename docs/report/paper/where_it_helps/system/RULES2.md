@@ -36,3 +36,10 @@ In this chain: the winch pulls 1.5 x N on the anchor while the wheels are **bloc
 1. Set 1 against set 2: S and X at 5, 7, 10 kg and four depths, and how far apart.
 2. The map of the first study, dry sand, 5 to 30 kg, with both.
 3. The chain with both, for all machines, and with 25 N and the hard test.
+
+## Changes after the attack, written before the third run
+
+- All changes at the end of [RULES.md](RULES.md) count here too (slopes both ways, alarm 0.60 and so on).
+- **Hard test load:** nobody knows the need exactly. In front: the guess of the need is wrong by x 0.7 to 1.4. Behind: tested before the crossing, so one fixed load of 0.75 of the weight, at most what the blocked wheels hold at d = 0.3.
+- 1 bad anchor in 20 passes, as with the light test. So the reported "33 to 2 failed pulls" is not a result of this chain.
+- A look beside it: set 2 with the push T of set 1, because F - X comes from a rover on a rope, not from one that backs out alone.

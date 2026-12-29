@@ -1,79 +1,97 @@
 CALCULATED FROM GUESSES (set 1) OR FROM A ROUGH GRAIN SIMULATION (set 2). Hours and grams are guesses too (hours.json). 'Per 100 g' and 'per hour' use the column 'out of best'.
 
-===== SET 1. Out of 100: light launcher with heavy nose 67.1 (anchor 12.1), arm 67.5, today 3.6, no anchor at all but alarm and back out 55.0
+===== SET 1. Out of 100: light launcher that cocks itself 43.2 (anchor 14.0), arm 41.6, today 0.8, no anchor at all but alarm and back out 29.1
 part                                                              into today out of best  per 100 g      per hour (range)
-alarm                                                                   15.5        26.4  no weight     4.40 (1.76 to 8.80)
-back straight out                                                       23.1        16.0  no weight    15.98 (7.99 to 31.97)
-alarm and back out                                                      52.4        36.7  no weight     5.24 (2.16 to 9.16)
-wheels turn slowly in the pull                                           0.0        11.6  no weight     5.80 (2.32 to 11.60)
-pull test and new tries                                                 -0.5         3.1  no weight     0.62 (0.26 to 1.04)
-blade with a heavy nose, not the dart                                    7.4        10.2        3.4     0.85 (0.34 to 1.71)
-rope 3 cm over the deck, not 55 cm up                                    0.0         6.0       19.9     0.99 (0.40 to 1.99)
-rope 5 cm over the GROUND                                                0.0         3.7        9.1     0.46 (0.18 to 0.91)
-launcher 0.7 kg, not 6 (weight only)                                     2.2         2.0saves weight     0.04 (0.02 to 0.07)
-winch 80 N, not 40                                                       0.0         0.6        0.6     0.07 (0.03 to 0.14)
-light launcher, blade, low rope, wheels, test (all together)                        12.1        1.2     0.15 (0.07 to 0.24)
-arm, blade, low rope, wheels, test (all together)                                   12.5        0.8     0.21 (0.09 to 0.36)
-rope 5 cm over the ground: light launcher 70.8, arm 71.5, person 76.4. Today's launcher with alarm, back out, heavy nose, low rope, test: 63.4
-  light launcher: pulls that fail because the anchor gives way, of 100 pulls that neither tip nor break: no test 35, 25 N 14, hard test 0
-  arm: pulls that fail because the anchor gives way, of 100 pulls that neither tip nor break: no test 22, 25 N 3, hard test 0
+alarm                                                                    1.0        15.0  no weight     0.83 (0.50 to 1.50)
+back straight out                                                       15.0        18.8  no weight     1.71 (0.94 to 3.14)
+alarm and back out                                                      29.2        25.6  no weight     0.88 (0.51 to 1.60)
+wheels turn slowly in the pull                                           0.0        12.5  no weight     1.04 (0.62 to 2.08)
+pull test and new tries                                                 -0.3         1.4  no weight     0.06 (0.03 to 0.11)
+blade with a heavy nose, not the dart                                    7.2        11.8        4.7     0.84 (0.47 to 1.47)
+rope 3 cm over the deck, not 55 cm up                                    0.0         6.1       20.2     0.47 (0.24 to 0.76)
+rope 5 cm over the GROUND                                                0.0         4.6       11.6     0.36 (0.19 to 0.58)
+launcher 0.85 kg, not 6 (weight only)                                    2.7         1.5saves weight     0.02 (0.01 to 0.02)
+winch 80 N, not 40                                                       0.0         0.5        0.5     0.06 (0.02 to 0.12)
+light launcher that cocks itself, with all                                          14.0        1.3     0.10 (0.06 to 0.16)
+light launcher cocked by hand, one throw, no test                                   12.6        1.1     0.21 (0.12 to 0.32)
+bought arm, sets every 4 m, with all                                                12.5        0.7     0.12 (0.07 to 0.20)
+bought arm, camera chooses where, with all                                           4.8        0.3     0.05 (0.03 to 0.08)
+lever, sets every 4 m, with all                                                     12.6        1.3     0.15 (0.09 to 0.24)
+rope 5 cm over the ground: light launcher 47.8, arm 46.2, person 59.5. Today's launcher with alarm, back out, heavy nose, low rope, test: 39.8
+  light launcher: pulls that fail because the anchor gives way, of 100 pulls that neither tip nor break: no test 46, 5 N per kg 18, hard test 5
+  arm: pulls that fail because the anchor gives way, of 100 pulls that neither tip nor break: no test 47, 5 N per kg 8, hard test 6
 UNKNOWNS, low / as written / high: light launcher | arm
-  motors dead                                                        54 /  67 /  76  |   55 /  68 /  76
-  how often the alarm comes in time                                  55 /  67 /  75  |   59 /  68 /  73
-  how often one try sits: nose 0.35 to 0.90, arm 0.40 to 0.95        63 /  67 /  68  |   53 /  68 /  70
-  drag of a dug in rover with turning wheels                         61 /  67 /  72  |   63 /  68 /  71
-  how deep it is when it stops after the alarm                       60 /  67 /  70  |   63 /  68 /  70
-  what the blade holds                                               65 /  67 /  68  |   58 /  68 /  69
-  drag of the own track going back                                   65 /  67 /  70  |   65 /  68 /  71
-  own push of the wheels                                             63 /  67 /  68  |   64 /  68 /  68
-  how much of the tipping pull may be used                           65 /  67 /  70  |   66 /  68 /  70
-  arm works                                                          67 /  67 /  67  |   64 /  68 /  70
-  blade stays whole                                                  64 /  67 /  69  |   68 /  68 /  68
-  anchor was set before this place                                   67 /  67 /  67  |   64 /  68 /  69
-  line runs free                                                     66 /  67 /  68  |   68 /  68 /  68
+  all uphill / all downhill                                          51 /  43 /  33  |   51 /  42 /  30
+  motors dead                                                        35 /  43 /  49  |   34 /  42 /  48
+  drag of a dug in rover with turning wheels                         36 /  43 /  50  |   36 /  42 /  48
+  how often the alarm comes in time                                  37 /  43 /  50  |   37 /  42 /  47
+  how often one try sits: nose 0.35 to 0.80, arm 0.30 to 0.85        38 /  43 /  46  |   31 /  42 /  47
+  what the blade holds (30 or 75 N, not 50)                          38 /  43 /  46  |   31 /  42 /  47
+  drag of the own track going back                                   40 /  43 /  48  |   38 /  42 /  47
+  how deep it is when it stops after the alarm                       40 /  43 /  49  |   40 /  42 /  46
+  own push of the wheels                                             37 /  43 /  45  |   38 /  42 /  43
+  how much of the tipping pull may be used                           41 /  43 /  46  |   39 /  42 /  45
+  blade stays whole                                                  39 /  43 /  48  |   42 /  42 /  42
+  anchor was set before this place                                   43 /  43 /  43  |   34 /  42 /  43
+  line runs free                                                     41 /  43 /  44  |   39 /  42 /  43
+  2nd and 3rd throw work                                             39 /  43 /  46  |   42 /  42 /  42
+  arm works                                                          43 /  43 /  43  |   38 /  42 /  44
+  throw, 2.4 or 4.6 m                                                42 /  43 /  43  |   42 /  42 /  42
 BY WEIGHT, out in all / by the anchor: 
-  today                               5 kg 4/4   7 kg 4/4   10 kg 3/3
-  today + alarm + back out            5 kg 57/1   7 kg 56/1   10 kg 55/1
-  light launcher, heavy nose          5 kg 68/12   7 kg 67/12   10 kg 66/12
-  light launcher, blade as our scoop  5 kg 61/6   7 kg 60/5   10 kg 59/4
-  arm                                 5 kg 68/15   7 kg 67/15   10 kg 67/16
-  person lays it                      5 kg 71/19   7 kg 70/19   10 kg 71/20
+  today                               5 kg 1/1   7 kg 1/1   10 kg 0/0
+  today + alarm + back out            5 kg 31/1   7 kg 31/1   10 kg 29/0
+  light launcher, cocks itself        5 kg 46/17   7 kg 44/14   10 kg 40/11
+  light launcher, cocked by hand      5 kg 43/14   7 kg 42/12   10 kg 40/12
+  light launcher, blade as our scoop  5 kg 35/6   7 kg 34/4   10 kg 31/3
+  arm, sets every 4 m                 5 kg 47/20   7 kg 43/17   10 kg 35/14
+  arm, camera chooses where           5 kg 36/8   7 kg 35/7   10 kg 31/5
+  lever, sets every 4 m               5 kg 47/20   7 kg 43/18   10 kg 35/14
+  person lays it                      5 kg 57/30   7 kg 53/27   10 kg 42/22
 
-===== SET 2. Out of 100: light launcher with heavy nose 46.9 (anchor 19.6), arm 54.7, today 0.6, no anchor at all but alarm and back out 27.3
+===== SET 2. Out of 100: light launcher that cocks itself 26.4 (anchor 14.1), arm 30.1, today 0.3, no anchor at all but alarm and back out 12.3
 part                                                              into today out of best  per 100 g      per hour (range)
-alarm                                                                    2.8        25.0  no weight     4.17 (1.67 to 8.35)
-back straight out                                                       10.9        12.3  no weight    12.33 (6.16 to 24.66)
-alarm and back out                                                      27.1        31.4  no weight     4.48 (1.85 to 7.85)
-wheels turn slowly in the pull                                           0.0        19.6  no weight     9.80 (3.92 to 19.59)
-pull test and new tries                                                 -0.1         5.6  no weight     1.13 (0.47 to 1.88)
-blade with a heavy nose, not the dart                                    2.2        18.7        6.2     1.56 (0.62 to 3.12)
-rope 3 cm over the deck, not 55 cm up                                    0.0        15.3       51.0     2.55 (1.02 to 5.10)
-rope 5 cm over the GROUND                                                0.0         5.5       13.9     0.69 (0.28 to 1.39)
-launcher 0.7 kg, not 6 (weight only)                                     0.5         5.5saves weight     0.11 (0.05 to 0.18)
-winch 80 N, not 40                                                       0.0         1.3        1.3     0.17 (0.07 to 0.33)
-light launcher, blade, low rope, wheels, test (all together)                        19.6        1.9     0.24 (0.11 to 0.39)
-arm, blade, low rope, wheels, test (all together)                                   27.4        1.8     0.46 (0.20 to 0.78)
-rope 5 cm over the ground: light launcher 52.4, arm 58.9, person 66.7. Today's launcher with alarm, back out, heavy nose, low rope, test: 36.2
-  light launcher: pulls that fail because the anchor gives way, of 100 pulls that neither tip nor break: no test 42, 25 N 20, hard test 0
-  arm: pulls that fail because the anchor gives way, of 100 pulls that neither tip nor break: no test 26, 25 N 3, hard test 0
+alarm                                                                    0.4        10.7  no weight     0.59 (0.36 to 1.07)
+back straight out                                                        6.3         8.6  no weight     0.78 (0.43 to 1.44)
+alarm and back out                                                      12.5        15.5  no weight     0.53 (0.31 to 0.97)
+wheels turn slowly in the pull                                           0.0        14.1  no weight     1.18 (0.71 to 2.35)
+pull test and new tries                                                 -0.1         1.6  no weight     0.07 (0.04 to 0.13)
+blade with a heavy nose, not the dart                                    2.7        12.9        5.2     0.92 (0.52 to 1.61)
+rope 3 cm over the deck, not 55 cm up                                    0.0         9.3       31.0     0.72 (0.37 to 1.16)
+rope 5 cm over the GROUND                                                0.0         5.0       12.5     0.38 (0.20 to 0.62)
+launcher 0.85 kg, not 6 (weight only)                                    0.8         2.6saves weight     0.03 (0.02 to 0.04)
+winch 80 N, not 40                                                       0.0         0.8        0.8     0.10 (0.04 to 0.20)
+light launcher that cocks itself, with all                                          14.1        1.3     0.10 (0.06 to 0.16)
+light launcher cocked by hand, one throw, no test                                   12.5        1.1     0.20 (0.12 to 0.32)
+bought arm, sets every 4 m, with all                                                17.8        1.0     0.17 (0.10 to 0.29)
+bought arm, camera chooses where, with all                                           6.9        0.4     0.07 (0.04 to 0.11)
+lever, sets every 4 m, with all                                                     18.0        1.8     0.21 (0.12 to 0.35)
+rope 5 cm over the ground: light launcher 31.4, arm 34.7, person 49.0. Today's launcher with alarm, back out, heavy nose, low rope, test: 20.7
+  light launcher: pulls that fail because the anchor gives way, of 100 pulls that neither tip nor break: no test 47, 5 N per kg 19, hard test 5
+  arm: pulls that fail because the anchor gives way, of 100 pulls that neither tip nor break: no test 50, 5 N per kg 9, hard test 7
 UNKNOWNS, low / as written / high: light launcher | arm
-  drag of a dug in rover with turning wheels                         19 /  47 /  66  |   35 /  55 /  67
-  own push of the wheels                                             26 /  47 /  56  |   43 /  55 /  61
-  how often the alarm comes in time                                  36 /  47 /  54  |   46 /  55 /  61
-  motors dead                                                        38 /  47 /  53  |   45 /  55 /  62
-  drag of the own track going back                                   43 /  47 /  56  |   47 /  55 /  65
-  how deep it is when it stops after the alarm                       38 /  47 /  55  |   48 /  55 /  59
-  how often one try sits: nose 0.35 to 0.90, arm 0.40 to 0.95        40 /  47 /  49  |   42 /  55 /  57
-  what the blade holds                                               42 /  47 /  49  |   46 /  55 /  57
-  how much of the tipping pull may be used                           42 /  47 /  51  |   51 /  55 /  58
-  arm works                                                          47 /  47 /  47  |   47 /  55 /  60
-  anchor was set before this place                                   47 /  47 /  47  |   46 /  55 /  58
-  blade stays whole                                                  41 /  47 /  50  |   55 /  55 /  55
-  line runs free                                                     45 /  47 /  48  |   55 /  55 /  55
+  drag of a dug in rover with turning wheels                         11 /  26 /  43  |   16 /  30 /  44
+  own push of the wheels                                             15 /  26 /  34  |   21 /  30 /  36
+  drag of the own track going back                                   23 /  26 /  35  |   24 /  30 /  41
+  what the blade holds (30 or 75 N, not 50)                          21 /  26 /  29  |   21 /  30 /  35
+  how often one try sits: nose 0.35 to 0.80, arm 0.30 to 0.85        22 /  26 /  29  |   21 /  30 /  34
+  all uphill / all downhill                                          29 /  26 /  23  |   37 /  30 /  23
+  how often the alarm comes in time                                  22 /  26 /  32  |   26 /  30 /  35
+  motors dead                                                        22 /  26 /  30  |   24 /  30 /  34
+  how deep it is when it stops after the alarm                       24 /  26 /  32  |   28 /  30 /  34
+  how much of the tipping pull may be used                           23 /  26 /  30  |   26 /  30 /  34
+  anchor was set before this place                                   26 /  26 /  26  |   19 /  30 /  32
+  line runs free                                                     24 /  26 /  28  |   26 /  30 /  32
+  blade stays whole                                                  22 /  26 /  32  |   30 /  30 /  30
+  arm works                                                          26 /  26 /  26  |   25 /  30 /  33
+  2nd and 3rd throw work                                             22 /  26 /  29  |   30 /  30 /  30
+  throw, 2.4 or 4.6 m                                                25 /  26 /  27  |   30 /  30 /  30
 BY WEIGHT, out in all / by the anchor: 
-  today                               5 kg 0/0   7 kg 1/1   10 kg 1/1
-  today + alarm + back out            5 kg 20/0   7 kg 28/0   10 kg 35/0
-  light launcher, heavy nose          5 kg 43/23   7 kg 47/20   10 kg 51/16
-  light launcher, blade as our scoop  5 kg 29/9   7 kg 35/7   10 kg 41/6
-  arm                                 5 kg 52/33   7 kg 55/29   10 kg 57/25
-  person lays it                      5 kg 58/39   7 kg 61/35   10 kg 62/30
+  today                               5 kg 0/0   7 kg 0/0   10 kg 0/0
+  today + alarm + back out            5 kg 9/1   7 kg 13/1   10 kg 17/0
+  light launcher, cocks itself        5 kg 25/16   7 kg 27/15   10 kg 28/11
+  light launcher, cocked by hand      5 kg 22/13   7 kg 25/13   10 kg 28/11
+  light launcher, blade as our scoop  5 kg 14/5   7 kg 16/4   10 kg 19/3
+  arm, sets every 4 m                 5 kg 31/23   7 kg 31/21   10 kg 28/16
+  arm, camera chooses where           5 kg 17/9   7 kg 20/8   10 kg 21/6
+  lever, sets every 4 m               5 kg 31/23   7 kg 32/21   10 kg 28/16
+  person lays it                      5 kg 43/35   7 kg 42/31   10 kg 35/23

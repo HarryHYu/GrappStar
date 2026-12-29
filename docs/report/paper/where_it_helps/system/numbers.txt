@@ -1,91 +1,126 @@
 CALCULATED FROM GUESSES. 40000 rovers of 5, 7, 10 kg in dry sand that would be stuck for good. Of 100:
 
-today: out 4
+today: out 1
      0.0  backs out, also without the alarm
      0.0  backs out because of the alarm
-     3.6  anchor
+     0.8  anchor
      0.0  no anchor there
     18.7  breaks or line jams
-    64.9  would tip over
+    64.4  would tip over
      0.0  gives up, no anchor passed the test
      0.0  anchor does not sit
-    12.8  pull too weak
+    16.1  pull too weak
 
-today + alarm + back out: out 56
-    26.1  backs out, also without the alarm
-    28.9  backs out because of the alarm
-     1.0  anchor
+today + alarm + back out: out 30
+    15.3  backs out, also without the alarm
+    13.8  backs out because of the alarm
+     0.9  anchor
      0.0  no anchor there
-     8.5  breaks or line jams
-    30.0  would tip over
+    13.2  breaks or line jams
+    42.9  would tip over
      0.0  gives up, no anchor passed the test
      0.0  anchor does not sit
-     5.5  pull too weak
+    13.9  pull too weak
 
-light launcher, heavy nose: out 67
-    26.1  backs out, also without the alarm
-    28.9  backs out because of the alarm
-    12.1  anchor
+light launcher, cocks itself: out 43
+    15.3  backs out, also without the alarm
+    13.8  backs out because of the alarm
+    14.0  anchor
      0.0  no anchor there
-     8.3  breaks or line jams
-    22.7  would tip over
+    34.6  breaks or line jams
+    19.2  would tip over
      0.0  gives up, no anchor passed the test
-     1.0  anchor does not sit
-     0.9  pull too weak
-
-light launcher, blade as our scoop: out 60
-    26.1  backs out, also without the alarm
-    28.9  backs out because of the alarm
-     5.1  anchor
-     0.0  no anchor there
-    13.3  breaks or line jams
-    19.7  would tip over
-     0.0  gives up, no anchor passed the test
-     6.6  anchor does not sit
+     2.6  anchor does not sit
      0.4  pull too weak
 
-arm: out 68, stays out 6
-     5.9  stays out, safe
-    24.6  backs out, also without the alarm
-    27.2  backs out because of the alarm
-    15.7  anchor
-     4.5  no anchor there
-     6.2  breaks or line jams
-    15.4  would tip over
+light launcher, cocked by hand: out 42
+    15.3  backs out, also without the alarm
+    13.8  backs out because of the alarm
+    12.6  anchor
+     0.0  no anchor there
+    20.8  breaks or line jams
+    26.8  would tip over
      0.0  gives up, no anchor passed the test
-     0.0  anchor does not sit
+     9.4  anchor does not sit
+     1.2  pull too weak
+
+light launcher, blade as our scoop: out 33
+    15.3  backs out, also without the alarm
+    13.8  backs out because of the alarm
+     4.1  anchor
+     0.0  no anchor there
+    38.5  breaks or line jams
+    17.3  would tip over
+     0.0  gives up, no anchor passed the test
+    10.5  anchor does not sit
      0.5  pull too weak
 
-person lays it: out 71, stays out 6
-     6.0  stays out, safe
-    24.6  backs out, also without the alarm
-    27.2  backs out because of the alarm
-    18.9  anchor
-     4.5  no anchor there
-     0.0  breaks or line jams
-    18.5  would tip over
+arm, sets every 4 m: out 42, stays out 18
+    17.7  stays out, safe
+    12.9  backs out, also without the alarm
+    11.6  backs out because of the alarm
+    17.1  anchor
+     7.2  no anchor there
+    15.0  breaks or line jams
+    16.9  would tip over
      0.0  gives up, no anchor passed the test
-     0.0  anchor does not sit
+     1.1  anchor does not sit
      0.4  pull too weak
 
+arm, camera chooses where: out 34, stays out 7
+     6.9  stays out, safe
+    14.4  backs out, also without the alarm
+    13.0  backs out because of the alarm
+     6.6  anchor
+    46.1  no anchor there
+     5.9  breaks or line jams
+     6.5  would tip over
+     0.0  gives up, no anchor passed the test
+     0.4  anchor does not sit
+     0.2  pull too weak
+
+lever, sets every 4 m: out 42, stays out 18
+    17.7  stays out, safe
+    12.9  backs out, also without the alarm
+    11.6  backs out because of the alarm
+    17.2  anchor
+     7.2  no anchor there
+    15.0  breaks or line jams
+    16.9  would tip over
+     0.0  gives up, no anchor passed the test
+     1.1  anchor does not sit
+     0.3  pull too weak
+
+person lays it: out 51, stays out 17
+    16.9  stays out, safe
+    13.1  backs out, also without the alarm
+    11.8  backs out because of the alarm
+    26.0  anchor
+     7.2  no anchor there
+     0.0  breaks or line jams
+    24.3  would tip over
+     0.0  gives up, no anchor passed the test
+     0.5  anchor does not sit
+     0.3  pull too weak
+
 ALL WAYS, weight of the light set, winch 80 N. Out in all (by the anchor); + s = stays out. Columns: rope 3 / 9 cm over the deck / 55 cm over the ground
-  A   test     wheels turning   60 ( 5)  /   60 ( 5)  /   58 ( 3)
-  A   test     wheels off       55 ( 0)  /   55 ( 0)  /   55 ( 0)
-  A   no test  wheels turning   58 ( 3)  /   58 ( 3)  /   57 ( 2)
-  A   no test  wheels off       55 ( 0)  /   55 ( 0)  /   55 ( 0)
-  B1  test     wheels turning   60 ( 5)  /   60 ( 5)  /   58 ( 3)
-  B1  test     wheels off       55 ( 0)  /   55 ( 0)  /   55 ( 0)
-  B1  no test  wheels turning   58 ( 3)  /   58 ( 3)  /   57 ( 2)
-  B1  no test  wheels off       55 ( 0)  /   55 ( 0)  /   55 ( 0)
-  B2  test     wheels turning   67 (12)  /   66 (11)  /   61 ( 6)
-  B2  test     wheels off       55 ( 0)  /   55 ( 0)  /   55 ( 0)
-  B2  no test  wheels turning   64 ( 9)  /   63 ( 8)  /   60 ( 5)
-  B2  no test  wheels off       55 ( 0)  /   55 ( 0)  /   55 ( 0)
-  C   test     wheels turning   68 (16) +6  /   66 (14) +6  /   62 (10) +6
-  C   test     wheels off       54 ( 2) +6  /   52 ( 1) +6  /   52 ( 0) +6
-  C   no test  wheels turning   69 (14)  /   68 (13)  /   65 (10)
-  C   no test  wheels off       56 ( 1)  /   55 ( 0)  /   55 ( 0)
-  D   test     wheels turning   71 (19) +6  /   69 (17) +6  /   64 (12) +6
-  D   test     wheels off       54 ( 2) +6  /   53 ( 1) +6  /   52 ( 0) +6
-  D   no test  wheels turning   71 (16)  /   69 (14)  /   66 (11)
-  D   no test  wheels off       57 ( 2)  /   56 ( 1)  /   55 ( 0)
+  A   test     wheels turning   33 ( 4)  /   33 ( 4)  /   32 ( 3)
+  A   test     wheels off       30 ( 0)  /   29 ( 0)  /   29 ( 0)
+  A   no test  wheels turning   33 ( 4)  /   33 ( 4)  /   32 ( 3)
+  A   no test  wheels off       29 ( 0)  /   29 ( 0)  /   29 ( 0)
+  B1  test     wheels turning   33 ( 4)  /   33 ( 4)  /   32 ( 3)
+  B1  test     wheels off       30 ( 0)  /   29 ( 0)  /   29 ( 0)
+  B1  no test  wheels turning   33 ( 4)  /   33 ( 4)  /   32 ( 3)
+  B1  no test  wheels off       29 ( 0)  /   29 ( 0)  /   29 ( 0)
+  B2  test     wheels turning   43 (14)  /   41 (12)  /   37 ( 8)
+  B2  test     wheels off       31 ( 2)  /   30 ( 1)  /   29 ( 0)
+  B2  no test  wheels turning   42 (13)  /   40 (11)  /   37 ( 8)
+  B2  no test  wheels off       30 ( 1)  /   30 ( 0)  /   29 ( 0)
+  C   test     wheels turning   42 (17) +18  /   40 (15) +18  /   34 ( 9) +18
+  C   test     wheels off       26 ( 1) +18  /   25 ( 0) +18  /   25 ( 0) +18
+  C   no test  wheels turning   43 (13)  /   41 (12)  /   37 ( 8)
+  C   no test  wheels off       30 ( 1)  /   29 ( 0)  /   29 ( 0)
+  D   test     wheels turning   51 (26) +17  /   47 (23) +17  /   39 (14) +17
+  D   test     wheels off       27 ( 2) +17  /   25 ( 0) +17  /   25 ( 0) +17
+  D   no test  wheels turning   51 (22)  /   49 (20)  /   42 (13)
+  D   no test  wheels off       30 ( 1)  /   30 ( 0)  /   29 ( 0)

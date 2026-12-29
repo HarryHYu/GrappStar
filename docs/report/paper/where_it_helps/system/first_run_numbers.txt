@@ -1,0 +1,85 @@
+CALCULATED FROM GUESSES. 40000 rovers of 5, 7, 10 kg in dry sand that would be stuck for good. Of 100:
+
+today: out 4
+     0.0  backs out, also without the alarm
+     0.0  backs out because of the alarm
+     3.6  anchor
+     0.0  no anchor there
+    18.7  breaks or line jams
+    64.9  would tip over
+     0.0  anchor does not sit
+    12.8  pull too weak
+
+today + alarm + back out: out 56
+    26.1  backs out, also without the alarm
+    28.9  backs out because of the alarm
+     1.0  anchor
+     0.0  no anchor there
+     8.5  breaks or line jams
+    30.0  would tip over
+     0.0  anchor does not sit
+     5.5  pull too weak
+
+light launcher, heavy nose: out 67
+    26.1  backs out, also without the alarm
+    28.9  backs out because of the alarm
+    12.1  anchor
+     0.0  no anchor there
+     8.3  breaks or line jams
+    22.7  would tip over
+     1.0  anchor does not sit
+     0.9  pull too weak
+
+light launcher, blade as our scoop: out 60
+    26.1  backs out, also without the alarm
+    28.9  backs out because of the alarm
+     5.1  anchor
+     0.0  no anchor there
+    13.3  breaks or line jams
+    19.7  would tip over
+     6.6  anchor does not sit
+     0.4  pull too weak
+
+arm: out 68, stays out 6
+     5.9  stays out, safe
+    24.6  backs out, also without the alarm
+    27.2  backs out because of the alarm
+    15.7  anchor
+     4.5  no anchor there
+     6.2  breaks or line jams
+    15.4  would tip over
+     0.0  anchor does not sit
+     0.5  pull too weak
+
+person lays it: out 71, stays out 6
+     6.0  stays out, safe
+    24.6  backs out, also without the alarm
+    27.2  backs out because of the alarm
+    18.9  anchor
+     4.5  no anchor there
+     0.0  breaks or line jams
+    18.5  would tip over
+     0.0  anchor does not sit
+     0.4  pull too weak
+
+ALL WAYS, weight of the light set, winch 80 N. Out in all (by the anchor); + s = stays out. Columns: rope 3 / 9 cm over the deck / 55 cm over the ground
+  A   test     wheels turning   60 ( 5)  /   60 ( 5)  /   58 ( 3)
+  A   test     wheels off       55 ( 0)  /   55 ( 0)  /   55 ( 0)
+  A   no test  wheels turning   58 ( 3)  /   58 ( 3)  /   57 ( 2)
+  A   no test  wheels off       55 ( 0)  /   55 ( 0)  /   55 ( 0)
+  B1  test     wheels turning   60 ( 5)  /   60 ( 5)  /   58 ( 3)
+  B1  test     wheels off       55 ( 0)  /   55 ( 0)  /   55 ( 0)
+  B1  no test  wheels turning   58 ( 3)  /   58 ( 3)  /   57 ( 2)
+  B1  no test  wheels off       55 ( 0)  /   55 ( 0)  /   55 ( 0)
+  B2  test     wheels turning   67 (12)  /   66 (11)  /   61 ( 6)
+  B2  test     wheels off       55 ( 0)  /   55 ( 0)  /   55 ( 0)
+  B2  no test  wheels turning   64 ( 9)  /   63 ( 8)  /   60 ( 5)
+  B2  no test  wheels off       55 ( 0)  /   55 ( 0)  /   55 ( 0)
+  C   test     wheels turning   68 (16) +6  /   66 (14) +6  /   62 (10) +6
+  C   test     wheels off       54 ( 2) +6  /   52 ( 1) +6  /   52 ( 0) +6
+  C   no test  wheels turning   69 (14)  /   68 (13)  /   65 (10)
+  C   no test  wheels off       56 ( 1)  /   55 ( 0)  /   55 ( 0)
+  D   test     wheels turning   71 (19) +6  /   69 (17) +6  /   64 (12) +6
+  D   test     wheels off       54 ( 2) +6  /   53 ( 1) +6  /   52 ( 0) +6
+  D   no test  wheels turning   71 (16)  /   69 (14)  /   66 (11)
+  D   no test  wheels off       57 ( 2)  /   56 ( 1)  /   55 ( 0)

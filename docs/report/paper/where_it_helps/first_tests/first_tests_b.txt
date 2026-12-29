@@ -1,0 +1,12 @@
+SUM B: all worlds, rovers out of 100: middle 36, 5th to 95th 22 to 52, width 30.7. Width if one number is known, and how much narrower
+  mix       25.5   - 5.1    17 %
+  k         27.8   - 2.8     9 %
+  dead      28.3   - 2.4     8 %
+  alarm     28.5   - 2.2     7 %
+  hold      28.8   - 1.9     6 %
+  down      28.8   - 1.8     6 %
+  tip       28.9   - 1.8     6 %
+  whole     29.1   - 1.6     5 %
+  line      29.4   - 1.2     4 %
+  sits      29.6   - 1.1     3 %
+  stop      29.8   - 0.8     3 %

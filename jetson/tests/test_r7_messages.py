@@ -1,0 +1,115 @@
+"""Messages between the rover computer and the dart that come late, twice, in the wrong order or not at all."""
+import threading
+import time
+import urllib.error
+import urllib.request
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+
+import pytest
+
+from grappstar.comms.dart import Dart, DartError, DartPoller
+from grappstar.comms.mock_dart import MockDart
+from grappstar.mission import MissionConfig
+from mission_harness import Rig
+
+
+class Line:
+    """A bad radio between a client and a dart: the dart gets every request at once and acts, bad(path) says what happens to
+    the answer: a number = it comes that many seconds late, "lost" = never."""
+
+    def __init__(self, host):
+        self.bad, line = (lambda path: 0.0), self
+
+        class H(BaseHTTPRequestHandler):
+            def log_message(self, *a):
+                pass
+
+            def do_GET(self):
+                what = line.bad(self.path)
+                try:
+                    with urllib.request.urlopen(f"http://{host}{self.path}", timeout=5) as r:
+                        code, body = r.status, r.read()
+                except urllib.error.HTTPError as e:
+                    code, body = e.code, e.read()
+                if what == "lost":
+                    time.sleep(3.0)
+                    return
+                time.sleep(what)
+                try:
+                    self.send_response(code)
+                    self.send_header("Content-Length", str(len(body)))
+                    self.end_headers()
+                    self.wfile.write(body)
+                except OSError:
+                    pass
+        self.srv = ThreadingHTTPServer(("127.0.0.1", 0), H)
+        self.srv.daemon_threads = True
+        self.host = f"127.0.0.1:{self.srv.server_address[1]}"
+        threading.Thread(target=self.srv.serve_forever, daemon=True).start()
+
+    def close(self):
+        self.srv.shutdown()
+        self.srv.server_close()
+
+
+@pytest.fixture
+def md():
+    m = MockDart().start()
+    yield m
+    m.stop()
+
+
+@pytest.fixture
+def line(md):
+    x = Line(md.host)
+    yield x
+    x.close()
+
+
+@pytest.fixture
+def make(tmp_path):
+    rigs = []
+
+    def f(**kw):
+        rigs.append(Rig(tmp_path, **kw))
+        return rigs[-1]
+    yield f
+    for r in rigs:
+        if r.m.thread and r.m.thread.is_alive():
+            r.m.abort("end of the test")
+        r.close()
+
+
+# ------------------------------------------------------------------ an answer from before the command
+@pytest.mark.parametrize("before, command, phase, seq", [
+    ("aborted", "auto", "ANCHORED", None),          # said "aborted", and nobody stopped the drills, which had just begun
+    ("released", "release", "IDLE", "released")])   # said "released" at the start of the release: the winch pulls next
+def test_a_status_from_before_the_command_does_not_end_the_wait(md, line, before, command, phase, seq):
+    md.seq, md.scale = before, 2.0
+    d = Dart(line.host)
+    first = [0.5]
+    line.bad = lambda path: first.pop() if path == "/status" and first else 0.0
+    threading.Thread(target=d.status, daemon=True).start()      # the poller asks, the dart answers, the answer is slow
+    time.sleep(0.1)
+    getattr(d, command)()
+    s = d.wait_phase(phase, 10, want_seq=seq, restart_fails=True)
+    assert md.seq_t0 is None and s["seq"] == md.seq, f"/{command} was taken for finished, the dart is at {md.seq!r}"
+
+
+def test_answers_in_the_wrong_order_are_not_a_restart(md, line):
+    """A slow answer comes in after a newer one: the dart's clock seems to jump back."""
+    md.drill_s = 5.0
+    d = Dart(line.host)
+    d.status()
+    n = [0]
+
+    def bad(path):
+        n[0] += path == "/status"
+        return 0.9 if path == "/status" and n[0] % 4 == 1 else 0.0
+    line.bad = bad
+    p = DartPoller(d).start()
+    try:
+        d.auto()
+        assert d.wait_phase("ANCHORED", 10, restart_fails=True)["phase"] == "ANCHORED"
+    finally:
+        p.stop()

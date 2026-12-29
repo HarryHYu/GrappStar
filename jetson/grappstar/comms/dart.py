@@ -82,6 +82,9 @@ class Dart:
         self.last_error = ""
         self._lock = threading.Lock()
         self._rate_lock = threading.Lock()
+        self._took = 0.0                # s from the question to the answer of the latest status
+        self._asked = -1e9              # when it was asked for (time.monotonic())
+        self._try = threading.local()   # when this thread sent its last request (the last try counts)
         self._status_sent = -1e9        # time.monotonic(): a clock that is set back must not make a caller wait
         self.stop_owed = False          # a /stop was asked for and the dart has not answered it yet
         self._clock: list = []
@@ -92,6 +95,7 @@ class Dart:
         tries = 1 + (self.retries if retries is None else retries)
         err: Optional[Exception] = None
         for i in range(tries):
+            self._try.t = time.monotonic()
             try:
                 with urllib.request.urlopen(self.base + path, timeout=timeout or self.timeout) as r:
                     body = r.read().decode("utf-8", errors="replace")
@@ -137,9 +141,10 @@ class Dart:
             if wait > 0:
                 time.sleep(wait)
             self._status_sent = time.monotonic()
-        t0 = time.time()
+        self._try.t = time.monotonic()
         body = self._get("/status")
-        t1 = time.time()
+        t1, asked = time.time(), self._try.t
+        took = time.monotonic() - asked
         try:
             s = json.loads(body)
         except ValueError as e:
@@ -149,18 +154,19 @@ class Dart:
             raise DartError("status is not a JSON object")
         s["phase"] = derive_phase(s)
         with self._lock:
-            self.last, self.last_t = s, t1
-            self._clock_sample(s.get("t_ms"), t0, t1)
+            if asked >= self._asked:        # a slow answer that comes in after a newer one is old: not kept
+                self.last, self.last_t, self._took, self._asked = s, t1, took, asked
+                self._clock_sample(s.get("t_ms"), t1 - took, t1)
         return s
 
     def status_cached(self, max_age: float = 0.3, newer_than: float = 0.0) -> dict:
-        """The latest /status when it is under max_age s old and was read after newer_than (time.time(); a wait passes
-        its start, so a status from before the command it waits on never counts), else a new GET. The App's DartPoller
+        """The latest /status when it is under max_age s old and was asked for after newer_than (time.time(); a wait passes
+        its start, so a status from before the command it waits on never counts, however late it came), else a new GET. The App's DartPoller
         keeps it fresh at 5 Hz. API.md: the dart serves one request at a time and must not be polled faster than 5 Hz
         in total, so every wait on the dart reads through this instead of adding its own GETs on top of the poller."""
         with self._lock:
-            s, t = self.last, self.last_t
-        if s is not None and t > newer_than and time.time() - t < max_age:
+            s, t, asked_t = self.last, self.last_t, self.last_t - self._took
+        if s is not None and asked_t > newer_than and time.time() - t < max_age:
             return dict(s)
         return self.status()
 

@@ -6,7 +6,44 @@
 
 **"Half of the way lost, alone" is not new:** [REAL_SLIP](../REAL_SLIP.md) had it already (15 of 18, 4.1 false alarms in 10 minutes). It catches the most and calls the most.
 
+**The eye (below) sees made ground pictures well, but on real pictures of another robot it is weak: half-lost then catches 9 of 18, with 8 false alarms.**
+
 **All of it is SIMULATED or taken from another robot. Nothing was measured on our rover.**
+
+## The eye: can one webcam see the speed?
+
+**Yes on flat ground pictures, only half the time on the big robot's real pictures.** It is the project's own eye (`smart_rover/camera_motion.py`) set to look down, with its answer averaged over 1 s: `eye.py`.
+
+**Put the webcam 20 cm up, looking 45 to 60 degrees down, beside or ahead of a wheel.** Light: a small lamp beside the lens. Up to 0.6 m/s.
+
+| MADE pictures (20 cm, 60 degrees) | answers | wrong of the answers | middle error | stopped read as driving |
+|---|---|---|---|---|
+| sand, soil, gravel, grass, mud, raked even sand | 93 % | 0 % | 0.1 cm/s | 0 % |
+| rough shaking | 90 % | 5 % | 0.7 cm/s | 3 % |
+| wet glints / own shadow / dust / sun | 83 to 97 % | 0 % | 0.1 cm/s | 0 % |
+| lens covered after 1 s | 39 % (only before) | 0 % | | 0 % |
+| 10 lux / 3 lux / 1 lux | 93 / 88 / 53 % | 0 % | | 0 % |
+| 0.6 / 0.9 / 1.3 m/s | 83 / 60 / 0 % | 0 % | | |
+
+"Wrong" = off by more than a quarter and 2 cm/s. Straight down also works (2 to 4 % wrong). Real ground photos ([Poly Haven](https://polyhaven.com), CC0) moved at a known speed under a modelled webcam. **This is kind to the eye:** the ground is flat, grass and stones have no height, no rolling shutter, no autofocus, and the camera noise is a rough model (could be 3 times off, so trust no light under 10 lux). Blender was not used.
+
+A simpler eye of its own was tried: 2.5 times faster, but wrong more often on wet and shaken pictures (4 and 15 % against 0 and 5 %), and it first read a covered lens as standing. Dropped.
+
+**Speed:** 16 to 40 ms a picture on one 2.1 GHz server core. On a Jetson Orin Nano's CPU perhaps twice that, under the 66 ms of 15 pictures a second. **Not measured on a Jetson.**
+
+### The 18 real dig-ins with the camera instead of the satellite
+
+The robot's camera looks ahead from 90 cm, not down, 5.5 pictures a second (FoMo, CC BY 4.0). `fomo_eye.py`.
+
+**The eye answers 45 % of the time, and 27 % of its answers are wrong. It does not know well enough that it is blind.** Demanding more points before it answers: 25 % answered, still 20 % wrong.
+
+| In time, of 18 (false = an alarm before any slip) | Satellite | Camera |
+|---|---|---|
+| Project's warning, before | 8 | 4 (1 false) |
+| Project's warning, with "half" | 10 | 6 (1 false) |
+| Half of the way lost, alone | 12 (2 false) | 9 (**8 false**) |
+
+So the numbers further up, made with the satellite, **are too kind**. Averaging over 1 s, which helps a camera looking down, hurt here (8 of 18).
 
 ## The project's warning, before and after
 
@@ -95,15 +132,20 @@ Four wheels, two axles, on soft ground: pressure and sinkage after Bekker, push 
 ```python
 from stuck_alarm import check
 state = check(current, wheel, camera, pitch, cmd)   # arrays at 10 a second -> "ok", "warning" or "stop"
+
+from eye import Alarm                                # the same, straight from webcam pictures (needs OpenCV)
+state = Alarm(height_m=0.20, tilt_deg=60).update(picture, t, wheel)     # or "blind"
 ```
 
-It needs numpy only, commands nothing, and never ran on a rover. `rule=False` takes the small net in `model.json`.
+`check` needs numpy only. Nothing commands anything, and never ran on a rover. `rule=False` takes the small net in `model.json`.
 
 ```bash
-python3 -m pytest -q tests          # 11 tests
+python3 -m pytest -q tests          # 14 tests
 python3 present.py                  # the project's warning, before and after (results_present.json)
 python3 study.py                    # everything simulated again, about 2 minutes (figures need matplotlib)
 python3 ../tools/fetch_slip.py F && python3 real.py F      # the real recordings, 160 MB, needs OpenCV too
 ```
 
-All numbers: `results.json`, `results_real.json`.
+The eye again: `python3 eye_test.py F --fetch`, then `python3 eye_test.py F`; `python3 fomo_pictures.py F` (1146 pictures) and `python3 fomo_eye.py F`.
+
+All numbers: `results.json`, `results_real.json`, `results_eye.json`, `results_fomo_eye.json`.

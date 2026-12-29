@@ -1,0 +1,362 @@
+{
+ "place h=0.1 tilt=90": {
+  "clips": 60,
+  "answered": 0.812,
+  "wrong_of_answers": 0.0274,
+  "error_cm_s_median": 0.59,
+  "error_share_median": 0.048,
+  "says_stopped_while_driving": 0.0,
+  "says_driving_while_stopped": 0.0,
+  "ms_per_picture": 18.6
+ },
+ "place h=0.1 tilt=60": {
+  "clips": 60,
+  "answered": 0.917,
+  "wrong_of_answers": 0.0,
+  "error_cm_s_median": 0.24,
+  "error_share_median": 0.013,
+  "says_stopped_while_driving": 0.0,
+  "says_driving_while_stopped": 0.0,
+  "ms_per_picture": 17.9
+ },
+ "place h=0.1 tilt=45": {
+  "clips": 60,
+  "answered": 0.933,
+  "wrong_of_answers": 0.0,
+  "error_cm_s_median": 0.07,
+  "error_share_median": 0.005,
+  "says_stopped_while_driving": 0.0,
+  "says_driving_while_stopped": 0.0,
+  "ms_per_picture": 17.1
+ },
+ "place h=0.2 tilt=90": {
+  "clips": 60,
+  "answered": 0.933,
+  "wrong_of_answers": 0.0216,
+  "error_cm_s_median": 0.55,
+  "error_share_median": 0.031,
+  "says_stopped_while_driving": 0.0,
+  "says_driving_while_stopped": 0.0,
+  "ms_per_picture": 16.7
+ },
+ "place h=0.2 tilt=60": {
+  "clips": 60,
+  "answered": 0.933,
+  "wrong_of_answers": 0.0,
+  "error_cm_s_median": 0.11,
+  "error_share_median": 0.006,
+  "says_stopped_while_driving": 0.0,
+  "says_driving_while_stopped": 0.0,
+  "ms_per_picture": 16.1
+ },
+ "place h=0.2 tilt=45": {
+  "clips": 60,
+  "answered": 0.933,
+  "wrong_of_answers": 0.0,
+  "error_cm_s_median": 0.05,
+  "error_share_median": 0.003,
+  "says_stopped_while_driving": 0.0,
+  "says_driving_while_stopped": 0.0,
+  "ms_per_picture": 16.0
+ },
+ "place h=0.35 tilt=90": {
+  "clips": 60,
+  "answered": 0.933,
+  "wrong_of_answers": 0.0409,
+  "error_cm_s_median": 0.45,
+  "error_share_median": 0.03,
+  "says_stopped_while_driving": 0.0,
+  "says_driving_while_stopped": 0.0486,
+  "ms_per_picture": 15.9
+ },
+ "place h=0.35 tilt=60": {
+  "clips": 60,
+  "answered": 0.933,
+  "wrong_of_answers": 0.0,
+  "error_cm_s_median": 0.1,
+  "error_share_median": 0.005,
+  "says_stopped_while_driving": 0.0,
+  "says_driving_while_stopped": 0.0,
+  "ms_per_picture": 15.9
+ },
+ "place h=0.35 tilt=45": {
+  "clips": 60,
+  "answered": 0.933,
+  "wrong_of_answers": 0.0,
+  "error_cm_s_median": 0.03,
+  "error_share_median": 0.002,
+  "says_stopped_while_driving": 0.0,
+  "says_driving_while_stopped": 0.0,
+  "ms_per_picture": 17.2
+ },
+ "plain": {
+  "clips": 60,
+  "answered": 0.933,
+  "wrong_of_answers": 0.0,
+  "error_cm_s_median": 0.11,
+  "error_share_median": 0.006,
+  "says_stopped_while_driving": 0.0,
+  "says_driving_while_stopped": 0.0,
+  "ms_per_picture": 17.6
+ },
+ "ground sand (of the simpler eye, not kept)": {
+  "clips": 10,
+  "answered": 1.0,
+  "wrong_of_answers": 0.0,
+  "error_cm_s_median": 0.17,
+  "error_share_median": 0.01,
+  "says_stopped_while_driving": 0.0,
+  "says_driving_while_stopped": 0.0
+ },
+ "ground soil (of the simpler eye, not kept)": {
+  "clips": 10,
+  "answered": 1.0,
+  "wrong_of_answers": 0.0,
+  "error_cm_s_median": 0.18,
+  "error_share_median": 0.011,
+  "says_stopped_while_driving": 0.0,
+  "says_driving_while_stopped": 0.0
+ },
+ "ground gravel (of the simpler eye, not kept)": {
+  "clips": 10,
+  "answered": 1.0,
+  "wrong_of_answers": 0.0,
+  "error_cm_s_median": 0.21,
+  "error_share_median": 0.013,
+  "says_stopped_while_driving": 0.0,
+  "says_driving_while_stopped": 0.0
+ },
+ "ground grass (of the simpler eye, not kept)": {
+  "clips": 10,
+  "answered": 1.0,
+  "wrong_of_answers": 0.0,
+  "error_cm_s_median": 0.19,
+  "error_share_median": 0.009,
+  "says_stopped_while_driving": 0.0,
+  "says_driving_while_stopped": 0.0
+ },
+ "ground mud (of the simpler eye, not kept)": {
+  "clips": 10,
+  "answered": 1.0,
+  "wrong_of_answers": 0.0,
+  "error_cm_s_median": 0.23,
+  "error_share_median": 0.01,
+  "says_stopped_while_driving": 0.0,
+  "says_driving_while_stopped": 0.0
+ },
+ "ground even_sand (of the simpler eye, not kept)": {
+  "clips": 10,
+  "answered": 1.0,
+  "wrong_of_answers": 0.0,
+  "error_cm_s_median": 0.21,
+  "error_share_median": 0.017,
+  "says_stopped_while_driving": 0.0,
+  "says_driving_while_stopped": 0.0
+ },
+ "rough": {
+  "clips": 60,
+  "answered": 0.898,
+  "wrong_of_answers": 0.0518,
+  "error_cm_s_median": 0.65,
+  "error_share_median": 0.033,
+  "says_stopped_while_driving": 0.0,
+  "says_driving_while_stopped": 0.0288,
+  "ms_per_picture": 17.8
+ },
+ "own_shadow": {
+  "clips": 60,
+  "answered": 0.967,
+  "wrong_of_answers": 0.0,
+  "error_cm_s_median": 0.11,
+  "error_share_median": 0.006,
+  "says_stopped_while_driving": 0.0,
+  "says_driving_while_stopped": 0.0,
+  "ms_per_picture": 21.4
+ },
+ "wet": {
+  "clips": 60,
+  "answered": 0.901,
+  "wrong_of_answers": 0.0008,
+  "error_cm_s_median": 0.14,
+  "error_share_median": 0.009,
+  "says_stopped_while_driving": 0.0,
+  "says_driving_while_stopped": 0.0,
+  "ms_per_picture": 23.1
+ },
+ "dust": {
+  "clips": 60,
+  "answered": 0.833,
+  "wrong_of_answers": 0.0,
+  "error_cm_s_median": 0.12,
+  "error_share_median": 0.006,
+  "says_stopped_while_driving": 0.0,
+  "says_driving_while_stopped": 0.0,
+  "ms_per_picture": 18.4
+ },
+ "sun": {
+  "clips": 60,
+  "answered": 0.833,
+  "wrong_of_answers": 0.0,
+  "error_cm_s_median": 0.12,
+  "error_share_median": 0.006,
+  "says_stopped_while_driving": 0.0,
+  "says_driving_while_stopped": 0.0,
+  "ms_per_picture": 28.4
+ },
+ "covered": {
+  "clips": 60,
+  "answered": 0.387,
+  "wrong_of_answers": 0.0,
+  "error_cm_s_median": 0.15,
+  "error_share_median": 0.008,
+  "says_stopped_while_driving": 0.0,
+  "says_driving_while_stopped": 0.0,
+  "ms_per_picture": 9.8
+ },
+ "light 100 lux": {
+  "clips": 60,
+  "answered": 0.933,
+  "wrong_of_answers": 0.0,
+  "error_cm_s_median": 0.12,
+  "error_share_median": 0.006,
+  "says_stopped_while_driving": 0.0,
+  "says_driving_while_stopped": 0.0,
+  "ms_per_picture": 24.9
+ },
+ "light 30 lux": {
+  "clips": 60,
+  "answered": 0.967,
+  "wrong_of_answers": 0.0,
+  "error_cm_s_median": 0.12,
+  "error_share_median": 0.007,
+  "says_stopped_while_driving": 0.0,
+  "says_driving_while_stopped": 0.0,
+  "ms_per_picture": 37.0
+ },
+ "light 10 lux": {
+  "clips": 60,
+  "answered": 0.933,
+  "wrong_of_answers": 0.0,
+  "error_cm_s_median": 0.12,
+  "error_share_median": 0.007,
+  "says_stopped_while_driving": 0.0,
+  "says_driving_while_stopped": 0.0,
+  "ms_per_picture": 24.3
+ },
+ "light 3 lux": {
+  "clips": 60,
+  "answered": 0.882,
+  "wrong_of_answers": 0.0016,
+  "error_cm_s_median": 0.15,
+  "error_share_median": 0.011,
+  "says_stopped_while_driving": 0.0,
+  "says_driving_while_stopped": 0.0,
+  "ms_per_picture": 42.9
+ },
+ "light 1 lux": {
+  "clips": 60,
+  "answered": 0.531,
+  "wrong_of_answers": 0.0,
+  "error_cm_s_median": 0.17,
+  "error_share_median": 0.019,
+  "says_stopped_while_driving": 0.0,
+  "says_driving_while_stopped": 0.0,
+  "ms_per_picture": 24.2
+ },
+ "light 0.3 lux": {
+  "clips": 60,
+  "answered": 0.008,
+  "wrong_of_answers": 0.0,
+  "error_cm_s_median": 0.95,
+  "error_share_median": null,
+  "says_stopped_while_driving": null,
+  "says_driving_while_stopped": null,
+  "ms_per_picture": 17.0
+ },
+ "speed 0.6": {
+  "clips": 12,
+  "answered": 0.833,
+  "wrong_of_answers": 0.0,
+  "error_cm_s_median": 0.2,
+  "error_share_median": 0.003,
+  "says_stopped_while_driving": 0.0,
+  "says_driving_while_stopped": null,
+  "ms_per_picture": 19.1
+ },
+ "speed 0.9": {
+  "clips": 12,
+  "answered": 0.601,
+  "wrong_of_answers": 0.0,
+  "error_cm_s_median": 0.48,
+  "error_share_median": 0.005,
+  "says_stopped_while_driving": 0.0,
+  "says_driving_while_stopped": null,
+  "ms_per_picture": 26.5
+ },
+ "speed 1.3": {
+  "clips": 12,
+  "answered": 0.0,
+  "wrong_of_answers": null,
+  "error_cm_s_median": null,
+  "error_share_median": null,
+  "says_stopped_while_driving": null,
+  "says_driving_while_stopped": null,
+  "ms_per_picture": 23.6
+ },
+ "best": {
+  "height_m": 0.2,
+  "tilt_deg": 60
+ },
+ "a_simpler_eye_tried_and_dropped": {
+  "plain": {
+   "clips": 60,
+   "answered": 1.0,
+   "wrong_of_answers": 0.0,
+   "error_cm_s_median": 0.2,
+   "error_share_median": 0.012,
+   "says_stopped_while_driving": 0.0,
+   "says_driving_while_stopped": 0.0,
+   "ms_per_picture": 6.7
+  },
+  "rough": {
+   "clips": 60,
+   "answered": 0.997,
+   "wrong_of_answers": 0.154,
+   "error_cm_s_median": 1.42,
+   "error_share_median": 0.092,
+   "says_stopped_while_driving": 0.0,
+   "says_driving_while_stopped": 0.0382,
+   "ms_per_picture": 6.4
+  },
+  "wet": {
+   "clips": 60,
+   "answered": 0.931,
+   "wrong_of_answers": 0.0358,
+   "error_cm_s_median": 0.19,
+   "error_share_median": 0.018,
+   "says_stopped_while_driving": 0.0627,
+   "says_driving_while_stopped": 0.0,
+   "ms_per_picture": 9.8
+  },
+  "covered": {
+   "clips": 60,
+   "answered": 1.0,
+   "wrong_of_answers": 0.5389,
+   "error_cm_s_median": 2.98,
+   "error_share_median": 0.678,
+   "says_stopped_while_driving": 0.4861,
+   "says_driving_while_stopped": 0.0,
+   "ms_per_picture": 13.9
+  },
+  "light 1 lux": {
+   "clips": 60,
+   "answered": 0.833,
+   "wrong_of_answers": 0.0,
+   "error_cm_s_median": 0.2,
+   "error_share_median": 0.01,
+   "says_stopped_while_driving": 0.0,
+   "says_driving_while_stopped": 0.0,
+   "ms_per_picture": 8.7
+  }
+ }
+}

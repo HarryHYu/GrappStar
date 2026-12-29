@@ -37,7 +37,7 @@ Made by `docs/build/test_same_numbers.py` from its list. **Change nothing here b
 | Black dart past 2 cm in a freshly dug bed | **31 / 71 of 100** | README_long.md, testkit/README.md, AGAINST.md, HARDNESS.md |
 | The same in damp sand | **86 / 100 of 100** | README_long.md, testkit/README.md, AGAINST.md |
 | Flat line of the drill test | **20 degrees** | BITE_TEST.md, T1_drill_bite.md, enter_words.js |
-| Time of the drill test by hand | **20 minutes** | BITE_TEST.md, TODAY.md, START_HERE.md, FOR_A_PARENT.md, testkit/README.md, README_long.md, index.html, GrappStar_Report.md, KNOW_YOUR_MACHINE.md |
+| Time of the drill test by hand | **20 minutes** | BITE_TEST.md, TODAY.md, START_HERE.md, FOR_A_PARENT.md, testkit/README.md, README_long.md, mission.html, GrappStar_Report.md, KNOW_YOUR_MACHINE.md |
 | Pull on the rope while the dart drills | **200 / 300 g** | T1_drill_bite.md, DART_PULLTEST.md, START_HERE.md, TEST_PLAN.md, enter_words.js |
 | Way of the first number | **5 cm** | GARDEN_PULL_TEST.md, T2_pull_out.md, testkit/README.md, anchor_c/TEST_SHEET.pdf, SAND_DAY.md, ONE_MORNING.md |
 | Ploughs and scoops: way to dig in, end of the pull | **60 / 120 cm** | GARDEN_PULL_TEST.md, anchor_c/TEST_SHEET.pdf, ONE_SCOOP.md, one_scoop/TEST_SHEET.pdf, SAND_DAY.md, SAND_DAY.pdf, HOW_TO.md |

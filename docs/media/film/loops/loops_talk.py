@@ -78,32 +78,31 @@ class Contest:
     def frames(s, times, spp):
         for t in times:
             f = Flat((246, 232, 208), (226, 206, 178)); grams = []
-            poured = 85 * lin((t - 0.9) / 4.4)
+            poured = 85 * lin((t - 0.1) / 4.6)
             for i, (name, holds) in enumerate(s.lanes):
-                y = 84 + i * 200; g = min(poured, holds); grams.append(g); gone = lin((t - 0.9 - 4.4 * holds / 85) / 0.35); slip = 70 * soft(gone)
+                y = 84 + i * 200; g = min(poured, holds); grams.append(g); gone = lin((t - 0.1 - 4.6 * holds / 85) / 0.35); slip = 70 * soft(gone)
                 f.box(432, y + 52, 855, y + 170, (170, 200, 215, 90), r=8)
                 f.box(438, y + 76, 849, y + 164, (238, 238, 232), r=4, w=0)
                 ax = 540 + slip; top = y + 46
-                f.box(ax - 5, top, ax + 5, y + 140, (60, 140, 220)); f.dot(ax, top, 9, (60, 140, 220))
-                if name == "plate": f.box(ax - 9, y + 92, ax + 11, y + 154, (40, 110, 200), r=3)
+                f.box(ax - 9, top, ax + 9, y + 140, (60, 140, 220)); f.dot(ax, top, 15, (60, 140, 220))
+                if name == "plate": f.box(ax - 30, y + 90, ax + 32, y + 160, (40, 110, 200), r=5, w=4)
                 elif name == "screw":
-                    for k in range(4): f.poly([(ax - 17 + k, y + 96 + k * 15), (ax + 17 - k, y + 106 + k * 15), (ax + 14 - k, y + 111 + k * 15), (ax - 14 + k, y + 101 + k * 15)], (40, 110, 200), w=2)
-                else: f.poly([(ax - 7, y + 130), (ax + 7, y + 130), (ax, y + 160)], (40, 110, 200))
+                    for k in range(3): f.poly([(ax - 34 + 4 * k, y + 88 + k * 23), (ax + 34 - 4 * k, y + 104 + k * 23), (ax + 28 - 4 * k, y + 115 + k * 23), (ax - 28 + 4 * k, y + 99 + k * 23)], (40, 110, 200), w=3)
+                else: f.poly([(ax - 14, y + 118), (ax + 14, y + 118), (ax, y + 162)], (40, 110, 200))
                 f.line([(615, y + 76), (615, y + 40)], (196, 150, 100, 255), 6)                          # the toothpick: stop here
                 cup = y + 92 + (slip if gone else 0); edge = 862
-                f.line([(ax, y + 58), (edge, y + 52), (edge + 18, y + 60), (edge + 20, cup)], (255, 122, 26, 255), 5)
+                f.line([(ax, y + 58), (edge, y + 52), (edge + 18, y + 60), (edge + 20, cup)], (255, 122, 26, 255), 9)
                 f.poly([(edge - 6, cup), (edge + 48, cup), (edge + 41, cup + 66), (edge + 1, cup + 66)], (255, 255, 255, 235))
                 lv = 58 * g / 85
                 if lv > 2: f.poly([(edge - 2, cup + 66 - lv), (edge + 44, cup + 66 - lv), (edge + 41, cup + 64), (edge + 1, cup + 64)], (90, 165, 235, 255), w=0)
-                if t > 0.9 and gone == 0: f.line([(edge + 34, y + 20), (edge + 34, cup + 62 - lv)], (90, 165, 235, 220), 5)
+                if t > 0.1 and gone == 0: f.line([(edge + 34, y + 20), (edge + 34, cup + 62 - lv)], (90, 165, 235, 255), 11)
                 if name == "plate" and t > 5.8: f.box(425, y + 30, 940, y + 182, None, r=14, edge=(255, 170, 30), w=7)
             wide, sq = both(f)
             for im, square in ((wide, False), (sq, True)):
-                words(im, "Which holds most?", 0.5, 34 / 720, 52, 1.0 - ramp(t, 5.6, 5.9)); words(im, "The plate!", 0.5, 34 / 720, 60, ramp(t, 5.9, 6.2), (255, 214, 90))
+                words(im, "Which holds most?", 0.5, 38 / 720, 66, 1.0 - ramp(t, 5.6, 5.9)); words(im, "The plate!", 0.5, 38 / 720, 72, ramp(t, 5.9, 6.2), (255, 214, 90))
                 for i, (name, holds) in enumerate(s.lanes):
                     y = 84 + i * 200; x = 0.03 if square else 0.235
-                    words(im, name, x, (y + 72) / 720, 42, 1.0, anchor="lm")
-                    words(im, f"{int(round(grams[i]))} g", x, (y + 128) / 720, 50, ramp(t, 0.9, 1.2), (255, 214, 90), anchor="lm")
+                    words(im, f"{int(round(grams[i]))} g", x, (y + 108) / 720, 70 if square else 80, 1.0, (255, 214, 90), anchor="lm")
                 words(im, "by our sums", 0.975, 700 / 720, 28, 1.0, anchor="rm")
             yield wide, sq
 
@@ -163,46 +162,52 @@ class Y1986:
 class TooLate:
     """a rover drives into soft ground; from "half of the way lost" to standstill: 1.1 s (docs/report/paper/alarm_study: 12 events, recordings of others)"""
     name, sec, blend = "toolate", 8.0, 0.6
-    W, C = 1.50, (0.0, 0.13)
-    T0, V, HALF = 2.2, 0.085, 1.1                                           # the wheels keep turning; the way over ground is lost from T0 on, all of it 2 x 1.1 s later
+    W, C = 1.15, (0.0, 0.12)
+    T0, V, HALF = 0.5, 0.06, 1.1                                           # the wheels keep turning; the way over ground is lost from T0 on, all of it 2 x 1.1 s later
 
     def x(s, t):
-        a = -0.055; t1 = 0.5
+        a = 0.03; t1 = 0.2
         d = s.V * (min(max(t - t1, 0), s.T0 - t1))
         u = min(max(t - s.T0, 0), 2 * s.HALF); return a + d + s.V * (u - u * u / (4 * s.HALF))
 
-    def dug(s, t): return lin((t - s.T0) / (2 * s.HALF + 1.2)) ** 0.8
+    def dug(s, t): return lin(t / 3.2) ** 0.7
 
     def ground(s, t, x, face=1.0):
-        x = np.asarray(x, float); d = 0.058 * s.dug(t); z = 0.0012 * np.sin(x * 140) * np.sin(x * 57 + 1.0); stop = s.x(9)
+        x = np.asarray(x, float); d = 0.075 * s.dug(t); z = 0.0012 * np.sin(x * 140) * np.sin(x * 57 + 1.0); stop = s.x(9)
         for w in (-0.268, -0.088, 0.092):
             q = x - (stop + w); z = z - d * face * np.exp(-(q / 0.058) ** 2) + 0.55 * d * np.exp(-((q + 0.085) / 0.032) ** 2)
         return z
 
-    def turning(s, t): return max(t - 0.5, 0) * s.V if t < 6.0 else 5.5 * s.V
+    def turning(s, t): return max(min(t, 6.0), 0) * 0.45                    # spinning: much faster than it gets along
 
     def set(s, t):
         dx = s.x(t); h = [float(s.ground(t, dx + w)) for w in (-0.268, -0.088, 0.092)]; zz = sum(h) / 3; th = -math.atan2(h[2] - h[0], 0.36)
         s.rv.root.matrix_basis = Matrix.Translation((dx - 0.088, 0.23, zz)) @ Matrix.Rotation(th, 4, "Y") @ Matrix.Translation((0.088, 0, 0)) @ s.base
         for i, (o, c) in enumerate(s.rv.wheels): o.matrix_basis = Matrix.Translation(Vector(c) / 1000) @ Matrix.Rotation(s.turning(t) / 0.072 + 0.4 * i, 4, "Y")
         s.sand.set(s.ground(t, s.sand.x, 0.34))
+        age = t - s.born; on = (age > 0) & (age < 1.0); a = np.maximum(age, 0); x = s.x(9) + s.wh - 0.05 + s.v * np.cos(s.ang) * a; z = s.v * np.sin(s.ang) * a - G_EARTH / 2 * a ** 2
+        on &= z > s.ground(t, x, 0.34) - 0.002; P = np.c_[x, s.y, z]; move_verts(s.dust, (s.o[None] * np.where(on, s.size, 0.0)[:, None, None] + P[:, None]).reshape(-1, 3))
 
     def frames(s, times, spp):
         sc = start(1280, 720, spp, s.W, s.C); s.rv = Q.rover0(0.0); s.base = s.rv.root.matrix_basis.copy()
         s.sand = Slab("sand", -0.9, 0.9, -0.33, grainy("top", "#96713f", "#c9a066"), grainy("cut", "#7c5a33", "#bb9360"), deep=0.62)
         back = sky(1280, 720, (108, 160, 214), (214, 226, 236)); last = raw = None; p = os.path.join(OUT, "toolate_raw.png")
+        g = np.random.default_rng(9); n = 900; o = np.array([(1, 0, 0), (-1, 0, 0), (0, 1, 0), (0, -1, 0), (0, 0, 1), (0, 0, -1)], float); fc = [(0, 2, 4), (2, 1, 4), (1, 3, 4), (3, 0, 4), (2, 0, 5), (1, 2, 5), (3, 1, 5), (0, 3, 5)]
+        s.born = g.uniform(-0.3, 5.6, n); s.ang = np.radians(g.uniform(112, 165, n)); s.v = g.uniform(0.4, 1.0, n); s.y = g.uniform(-0.01, 0.06, n); s.size = g.uniform(0.005, 0.010, n); s.wh = np.array((-0.268, -0.088, 0.092))[g.integers(0, 3, n)]
+        s.o = o; s.dust = obj("dust", np.zeros((6 * n, 3)), [[6 * i + q for q in t] for i in range(n) for t in fc], mat("grain", "#8f6a3a", 0.8))
         for t in times:
             tm = min(t, 6.0)
             if tm != last: s.set(tm); raw = back.copy(); raw.alpha_composite(shoot(sc, p)); last = tm
             wide = raw.copy(); sq = wide.crop((280, 0, 1000, 720)); half = s.T0 + s.HALF; clock = min(max(t - half, 0), s.HALF)
             for im, square in ((wide, False), (sq, True)):
                 on = ramp(t, half - 0.15, half)
-                words(im, "half the way lost", 0.5, 0.09, 54, on * (1 - ramp(t, half + s.HALF - 0.1, half + s.HALF)), (255, 214, 90))
-                words(im, "standstill", 0.5, 0.09, 66, ramp(t, half + s.HALF, half + s.HALF + 0.2), (255, 112, 80))
-                words(im, f"{clock:.1f} s", 0.5, 0.24, 130, on)
-                words(im, "Too late?", 0.5, 0.09, 74, ramp(t, 0.4, 0.8) * (1 - ramp(t, half - 0.5, half - 0.2)))
-                words(im, "Mostly, yes.", 0.5, 0.40, 62, ramp(t, 5.3, 5.6), (255, 150, 110))
-                words(im, "12 events, recordings of others", 0.5, 0.93, 30, 1.0)
+                gone = 1 - ramp(t, 5.0, 5.3)
+                words(im, "half the way lost", 0.5, 0.09, 62, on * (1 - ramp(t, half + s.HALF - 0.1, half + s.HALF)), (255, 214, 90))
+                words(im, "standstill", 0.5, 0.09, 74, ramp(t, half + s.HALF, half + s.HALF + 0.2) * gone, (255, 112, 80))
+                words(im, f"{clock:.1f} s", 0.5, 0.25, 150, on)
+                words(im, "Too late?", 0.5, 0.11, 110, 1 - ramp(t, half - 0.4, half - 0.2), (255, 112, 80))
+                words(im, "Mostly, yes.", 0.5, 0.09, 74, ramp(t, 5.3, 5.6), (255, 150, 110))
+                words(im, "12 events, recordings of others", 0.5, 0.93, 36, ramp(t, 5.3, 5.6))
             yield wide, sq
 
 

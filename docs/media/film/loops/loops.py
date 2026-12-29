@@ -306,7 +306,7 @@ class Anchor:
 class Throw:
     """the same throw on Earth, Mars and the Moon, one lane each, the same scale in all three"""
     name, sec, blend = "throw", 7.0, 0.5
-    T0 = 0.7
+    T0 = 0.15                                                               # the darts are in the air from the first moment
     lanes = (("Earth", 5.0, G_EARTH, (112, 166, 220), (206, 224, 238), "#6f8f45", "#a9bd68", 0),
              ("Mars", 14.0, 3.72, (188, 134, 96), (226, 186, 146), "#8a4226", "#c06a42", 0),
              ("Moon", 32.0, 1.62, (6, 8, 14), (22, 26, 38), "#6c6c70", "#a4a4a8", 70))
@@ -352,7 +352,7 @@ class Throw:
         def P(x, z): return ((x - s.X0) / (s.X1 - s.X0) * W * k, H * k / 2 - (z - s.mid(W)) / (s.X1 - s.X0) * W * k)
         u = lin((t - s.T0) / s.flight(i))
         for j in range(1, int(u * s.lanes[i][1] * 1.6) + 1):
-            q = j / (s.lanes[i][1] * 1.6); x, y = P(*s.path(i, q)); d.ellipse([x - 8, y - 8, x + 8, y + 8], fill=(255, 255, 255, 235), outline=(40, 30, 20, 220), width=3)
+            q = j / (s.lanes[i][1] * 1.6); x, y = P(*s.path(i, q)); d.ellipse([x - 12, y - 12, x + 12, y + 12], fill=(255, 255, 255, 240), outline=(40, 30, 20, 230), width=4)
         x, z = s.path(i, u); x1, z1 = s.path(i, max(u - 0.02, 0.0)) if u > 0 else s.path(i, 0.0); x2, z2 = s.path(i, min(u + 0.02, 1.0))
         a = math.atan2(z2 - z1, x2 - x1); c, q = math.cos(a), math.sin(a); cx, cy = P(x, z)
         def dart(pts, col): d.polygon([(cx + (px * c - py * q) * k * scale, cy - (px * q + py * c) * k * scale) for px, py in pts], fill=col, outline=(30, 20, 14, 255))
@@ -365,14 +365,14 @@ class Throw:
 
     def frame(s, plates, t, square):
         W, H = (720, 720) if square else (1280, 720); im = Image.new("RGBA", (W, H), (18, 14, 12, 255)); lh = 240
-        for i in range(3): im.alpha_composite(s.lane(plates[i], i, t, 1.25 if square else 1.45), (0, i * lh))
+        for i in range(3): im.alpha_composite(s.lane(plates[i], i, t, 2.3 if square else 2.4), (0, i * lh))
         for y in (lh, 2 * lh): ImageDraw.Draw(im).line([(0, y), (W, y)], fill=(20, 14, 10, 255), width=4)
         for i, lane in enumerate(s.lanes):
             y = (i * lh + 36) / H; land = s.T0 + s.flight(i)
-            words(im, lane[0], 0.025, y, 44, 1.0, anchor="lm")
-            words(im, f"{int(lane[1])} m", 0.245 if square else 0.155, y, 56, ramp(t, land, land + 0.25), (255, 214, 90), anchor="lm")
-        words(im, "Same throw", 0.975, 36 / H, 44, 1.0 - ramp(t, 1.5, 1.8), anchor="rm")
-        words(im, "by our sums", 0.975, 36 / H, 28, ramp(t, 1.9, 2.2), anchor="rm")
+            words(im, lane[0], 0.025, y, 56, 1.0, anchor="lm")
+            words(im, f"{int(lane[1])} m", 0.27 if square else 0.17, y, 78, ramp(t, land, land + 0.25), (255, 214, 90), anchor="lm")
+        words(im, "How far?", 0.685 if square else 0.62, 118 / H, 88 if square else 100, 1.0 - ramp(t, 4.6, 4.9))
+        words(im, "by our sums", 0.975, 36 / H, 30, ramp(t, 4.9, 5.2), anchor="rm")
         return im
 
 
